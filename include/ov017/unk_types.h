@@ -194,18 +194,18 @@ public:
 
 ThunderJugemLightning *CreateThunderJugemLightningObject(Vector *a);
 
-extern ThunderJugemFn data_ov017_02133e40;
-extern ThunderJugemFn data_ov017_02133e60;
-extern ThunderJugemFn data_ov017_02133e70;
-extern ThunderJugemFn data_ov017_02133e78;
-extern const TileBoundsRecord data_ov017_02133928;
-extern const TileBoundsRecord data_ov017_02133938;
-extern const ColliderParams data_ov017_02133948;
+extern ThunderJugemFn gThunderJugemDefaultFuncEntry;
+extern ThunderJugemFn gCircleAndSwoopFuncEntry;
+extern ThunderJugemFn gDefeatFuncEntry;
+extern ThunderJugemFn gSpinToHomeHeightFuncEntry;
+extern const TileBoundsRecord gThunderJugemTopBounds;
+extern const TileBoundsRecord gThunderJugemSideBounds;
+extern const ColliderParams gThunderJugemColliderParams;
 extern const ColliderParams data_ov017_02133964;
-extern const u8 data_ov017_02133894[4];
-extern const s16 data_ov017_02133898[2];
-extern const s32 data_ov017_021338ac[2];
-extern const s32 data_ov017_021338b4[2];
-extern const s32 data_ov017_021338dc[2];
+extern const u8 gDefeatBounceVolumeByCount[4];
+extern const s16 gAngleYBySide[2];
+extern const s32 gDefeatVelocityXByIndex[2];
+extern const s32 gSpinTargetVelocityXByFacing[2];
+extern const s32 gTargetVelocityXByRightOfCenter[2];
 
 extern s32 data_ov017_02133cf8[2];

@@ -75,7 +75,7 @@ static inline TileContactVoidNoArgFn data_ov000_020c6f18_inline() {
 extern "C" const s32 gFixedScaleFactors[5] = {0x0, 0x400, 0x800, 0x1000, 0x2000};
 extern "C" const u8 gSlopeClassByShape[20] = {0x3, 0x3, 0x2, 0x2, 0x2, 0x2, 0x4, 0x4, 0x4, 0x4,
                                               0x0, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x0};
-u32 data_ov000_020c6f78[2] = {0x88b90000, 0x48d90000};
+u32 gCornerLeftNeighborMasks[2] = {0x88b90000, 0x48d90000};
 static inline Unk020a8d20Fn data_ov000_020c6fa0_inline() {
     return &TileContact::AdvanceCornerRight;
 }
@@ -85,7 +85,7 @@ static inline Unk020a8d20Fn data_ov000_020c6f90_inline() {
     return &TileContact::AdvanceCornerLeft;
 }
 extern "C" const s32 gSlopeClassScales[5] = {0x1000, 0x1a00, 0x2b00, 0x3000, 0x1a00};
-extern "C" const s32 data_ov000_020c25fc[6] = {0x10000, 0x0, 0x8000, 0x18000, 0x8000, -0x8000};
+extern "C" const s32 gOffsetXByTileValue[6] = {0x10000, 0x0, 0x8000, 0x18000, 0x8000, -0x8000};
 static inline TileContactVoidNoArgFn data_ov000_020c6f40_inline() {
     return &TileContact::NopHandler;
 }
@@ -187,12 +187,12 @@ static inline TileContactVoidNoArgFn data_ov000_020c6f30_inline() {
 static inline TileContactVoidNoArgFn data_ov000_020c6f38_inline() {
     return &TileContact::NopHandler;
 }
-u16 data_ov000_020cab10;
-u32 data_ov000_020c6f68[2] = {0x200000, 0x400000};
+u16 gLastTileBlockRow;
+u32 gCornerRightOwnTileMasks[2] = {0x200000, 0x400000};
 static inline TileContactVoidNoArgFn data_ov000_020c6ff0_inline() {
     return &TileContact::NopHandler;
 }
-u16 data_ov000_020cab0c;
+u16 gLastTileBlockColumn;
 s32 data_ov000_020cab18;
 static inline TileContactVoidNoArgFn data_ov000_020c6fd0_inline() {
     return &TileContact::ApplyRightDrift;
@@ -200,12 +200,12 @@ static inline TileContactVoidNoArgFn data_ov000_020c6fd0_inline() {
 static inline Unk020a8d20Fn data_ov000_020c6fc0_inline() {
     return &TileContact::AdvanceCrawlUnderside;
 }
-u32 data_ov000_020c6fa8[2] = {0x400000, 0x200000};
+u32 gCornerLeftOwnTileMasks[2] = {0x400000, 0x200000};
 static inline TileContactVoidNoArgFn data_ov000_020c6f70_inline() {
     return &TileContact::NopHandler;
 }
 s32 gContactStamp;
-u32 data_ov000_020c6f80[2] = {0x48d90000, 0x88b90000};
+u32 gCornerRightNeighborMasks[2] = {0x48d90000, 0x88b90000};
 TileContactVoidNoArgFn data_ov000_020cab5c[17] = {
     data_ov000_020c6fd0_inline(), data_ov000_020c6fc8_inline(), data_ov000_020c6f40_inline(),
     data_ov000_020c6fb8_inline(), data_ov000_020c6f18_inline(), data_ov000_020c6fd8_inline(),
@@ -220,7 +220,7 @@ static inline TileContactVoidNoArgFn data_ov000_020c6f58_inline() {
 static inline Unk020a8d20Fn data_ov000_020c6fe0_inline() {
     return &TileContact::AdvanceCrawlTop;
 }
-Unk020a8d20Fn data_ov000_020cab1c[4] = {
+Unk020a8d20Fn gCrawlAdvanceBySide[4] = {
     data_ov000_020c6fe0_inline(),
     data_ov000_020c6fb0_inline(),
     data_ov000_020c6fc0_inline(),
@@ -232,7 +232,7 @@ static inline TileContactVoidNoArgFn data_ov000_020c6fd8_inline() {
 static inline Unk020a8d20Fn data_ov000_020c6fb0_inline() {
     return &TileContact::AdvanceCrawlRight;
 }
-Unk020a8d20Fn data_ov000_020cab3c[4] = {
+Unk020a8d20Fn gCornerAdvanceBySide[4] = {
     data_ov000_020c6f48_inline(),
     data_ov000_020c6fa0_inline(),
     data_ov000_020c6f98_inline(),
@@ -549,8 +549,8 @@ u32 TileContact::RefreshContactFlags(u32 a) {
     TileContact *t = this;
     u32 contactBits;
     u32 probeFlags;
-    data_ov000_020cab10 = 0xffff;
-    data_ov000_020cab0c = 0xffff;
+    gLastTileBlockRow = 0xffff;
+    gLastTileBlockColumn = 0xffff;
     t->mPrevUndersideTileRank = t->mUndersideTileRank;
     t->mUndersideTileRank = 16;
     contactBits = 0;
@@ -595,8 +595,8 @@ u32 TileContact::RefreshContactFlags(u32 a) {
 u32 TileContact::ProbeTilePoint(const TileBoundsRecord *bounds, u32 flags) {
     u32 contactBits = ProbeUndersideTile(bounds->mFirst, bounds->mSecond, flags) & 0x7fffffff;
     Unk020abcfcF strikeRecord;
-    data_ov000_020cab10 = 0xffff;
-    data_ov000_020cab0c = 0xffff;
+    gLastTileBlockRow = 0xffff;
+    gLastTileBlockColumn = 0xffff;
     strikeRecord.mUnk_08 = 0;
     contactBits |= ProbeUndersideBumpTile(bounds->mFirst, bounds->mSecond, flags, &strikeRecord);
     if (strikeRecord.mUnk_08 != 0 && (strikeRecord.mUnk_08 & 0x40000)) {
@@ -645,8 +645,8 @@ u32 TileContact::ProbeTileSpan(const TileBoundsRecord *bounds, u32 flags) {
     if (contactBits & TILE_CONTACT_UNDERSIDE_MASK) {
         undersideHitCount++;
     }
-    data_ov000_020cab10 = 0xffff;
-    data_ov000_020cab0c = 0xffff;
+    gLastTileBlockRow = 0xffff;
+    gLastTileBlockColumn = 0xffff;
     offsetY = bounds->mThirdValues[0];
     if (contactBits & 0x80000000) {
         v1 -= 0x1000;
@@ -985,9 +985,9 @@ void TileContact::KeepBestUndersideTile(u32 tileValue) {
 
 s32 TileContact::TrySetTileBlock(s32 tileColumn, s32 tileRow) {
     u32 x = tileColumn & 0xfff0;
-    if (data_ov000_020cab0c != (u16) x || data_ov000_020cab10 != (u16) (tileRow & 0xfff0)) {
-        data_ov000_020cab0c = x;
-        data_ov000_020cab10 = tileRow & 0xfff0;
+    if (gLastTileBlockColumn != (u16) x || gLastTileBlockRow != (u16) (tileRow & 0xfff0)) {
+        gLastTileBlockColumn = x;
+        gLastTileBlockRow = tileRow & 0xfff0;
         return 1;
     }
     return 0;
@@ -1598,12 +1598,12 @@ u32 TileContact::AdvanceCrawl() {
     tileRow = (-positionY & ~0xffff) >> 12;
     result = 0;
     if (tileColumn != mCrawlTileColumn || tileRow != mCrawlTileRow) {
-        result = (this->*data_ov000_020cab3c[mCrawlSide])();
+        result = (this->*gCornerAdvanceBySide[mCrawlSide])();
     }
     if (result != 0) {
         return result;
     }
-    return (this->*data_ov000_020cab1c[mCrawlSide])();
+    return (this->*gCrawlAdvanceBySide[mCrawlSide])();
 }
 
 u32 TileContact::AdvanceCrawlTop() {
@@ -1693,8 +1693,8 @@ u32 TileContact::AdvanceCrawlUnderside() {
     u32 requestFlags;
     u32 result;
 
-    data_ov000_020cab10 = 0xffff;
-    data_ov000_020cab0c = 0xffff;
+    gLastTileBlockRow = 0xffff;
+    gLastTileBlockColumn = 0xffff;
     mDamageFlags &= ~2;
     requestFlags = mUndersideBounds->mFlags;
     result = ForceSnapToUndersideSlope(requestFlags & ~0x7c00000);
@@ -1809,7 +1809,7 @@ u32 TileContact::AdvanceCornerRight() {
     neighborColumn = x - 16;
     crawlDirection = mCrawlDirection;
     result = 0;
-    if (data_ov000_020c6f80[crawlDirection] & GetTileValueAt((u16) neighborColumn, y)) {
+    if (gCornerRightNeighborMasks[crawlDirection] & GetTileValueAt((u16) neighborColumn, y)) {
         if (crawlDirection != 0) {
             mCrawlSide = TILE_CONTACT_CRAWL_SIDE_TOP;
             mPosition->y = -y << 12;
@@ -1825,7 +1825,7 @@ u32 TileContact::AdvanceCornerRight() {
         SetCrawlTile(this, neighborColumn, y);
     } else {
         crawlDirection = mCrawlDirection;
-        if (data_ov000_020c6f68[crawlDirection] & GetTileValueAt(x, y)) {
+        if (gCornerRightOwnTileMasks[crawlDirection] & GetTileValueAt(x, y)) {
             if (crawlDirection == 0) {
                 mCrawlSide = TILE_CONTACT_CRAWL_SIDE_TOP;
                 mSlopeAngle = 0;
@@ -1889,7 +1889,7 @@ u32 TileContact::AdvanceCornerLeft() {
     neighborColumn = x + 16;
     crawlDirection = mCrawlDirection;
     result = 0;
-    if (data_ov000_020c6f78[crawlDirection] & GetTileValueAt((u16) neighborColumn, y)) {
+    if (gCornerLeftNeighborMasks[crawlDirection] & GetTileValueAt((u16) neighborColumn, y)) {
         if (crawlDirection != 0) {
             mCrawlSide = TILE_CONTACT_CRAWL_SIDE_UNDERSIDE;
             mPosition->y = -(0xffff + (y << 12));
@@ -1905,7 +1905,7 @@ u32 TileContact::AdvanceCornerLeft() {
         SetCrawlTile(this, neighborColumn, y);
     } else {
         crawlDirection = mCrawlDirection;
-        if (data_ov000_020c6fa8[crawlDirection] & GetTileValueAt(x, y)) {
+        if (gCornerLeftOwnTileMasks[crawlDirection] & GetTileValueAt(x, y)) {
             if (crawlDirection != 0) {
                 mCrawlSide = TILE_CONTACT_CRAWL_SIDE_TOP;
                 mSlopeAngle = 0;
@@ -2341,7 +2341,7 @@ u32 TileContact::ProbeDoorEntrance(Vector *position) {
         position->x = x & 0xffff0000;
         position->y = y;
         position->z = z;
-        position->x += data_ov000_020c25fc[tileValue & 0xff];
+        position->x += gOffsetXByTileValue[tileValue & 0xff];
         if (ResolveEntryAtPositionForSlot(position->x, position->y + 0x1000, mOwnerSlot) != 0) {
             SetSlotEntryById(gEntryId, mOwnerSlot);
             return data_ov000_020c7050[tileValue & 0xff];
@@ -2525,7 +2525,7 @@ u32 GetTileBitsAlongDirection(s32 startX, s32 b, s32 length, s32 directionIndex)
     b = -b;
     cursorX = startX;
     cursorY = b;
-    testMask = data_ov000_020c70c0[directionIndex].mUnk_04;
+    testMask = gTestMasksByDirection[directionIndex].mUnk_04;
     i = 0;
     if (length > 0) {
         do {
@@ -2541,13 +2541,13 @@ u32 GetTileBitsAlongDirection(s32 startX, s32 b, s32 length, s32 directionIndex)
                 return tileValue;
             }
             i += 0x10000;
-            cursorX += data_ov000_020c70a0[directionIndex].mUnk_00 << 16;
-            cursorY += data_ov000_020c70a0[directionIndex].mUnk_04 << 16;
-            testMask = data_ov000_020c70c0[directionIndex].mUnk_00;
+            cursorX += gCursorStepByDirection[directionIndex].mUnk_00 << 16;
+            cursorY += gCursorStepByDirection[directionIndex].mUnk_04 << 16;
+            testMask = gTestMasksByDirection[directionIndex].mUnk_00;
         } while (i < length);
     }
-    endColumn = (length * data_ov000_020c70a0[directionIndex].mUnk_00 + startX) >> 12;
-    endRow = (length * data_ov000_020c70a0[directionIndex].mUnk_04 + b) >> 12;
+    endColumn = (length * gCursorStepByDirection[directionIndex].mUnk_00 + startX) >> 12;
+    endRow = (length * gCursorStepByDirection[directionIndex].mUnk_04 + b) >> 12;
     tileValue = GetTileValueAt(endColumn, endRow);
     if (tileValue & 0x8000000) {
         return tileValue & (1 << ((endColumn & 8) >> 3) + ((endRow & 8) >> 2));

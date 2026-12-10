@@ -19,24 +19,24 @@ _Z15GetGoalWinCountv kind:function(arm,size=0x1c) addr:0x02153a64
 _Z20GetEntryArchiveIndexv kind:function(arm,size=0x1c) addr:0x02153a80
 _Z12GetGoalCountv kind:function(arm,size=0x1c) addr:0x02153a9c
 _ZN14SettingsScreen31DrawEntriesAndBackButtonWrapperEv kind:function(arm,size=0xc) addr:0x02153ab8
-_ZN14SettingsScreen19func_ov052_02153ac4Ev kind:function(arm,size=0xc) addr:0x02153ac4
+_ZN14SettingsScreen28DrawEntriesForSlideOutToRowsEv kind:function(arm,size=0xc) addr:0x02153ac4
 _ZN14SettingsScreen21DrawByManualSelectionEv kind:function(arm,size=0x34) addr:0x02153ad0
-_ZN14SettingsScreen19func_ov052_02153b04Ev kind:function(arm,size=0x34) addr:0x02153b04
-_ZN14SettingsScreen19func_ov052_02153b38Ev kind:function(arm,size=0xc) addr:0x02153b38
+_ZN14SettingsScreen34DrawByManualForUntilTransitionDoneEv kind:function(arm,size=0x34) addr:0x02153b04
+_ZN14SettingsScreen35DrawEntriesForHoldThenConfirmOrBackEv kind:function(arm,size=0xc) addr:0x02153b38
 _ZN14SettingsScreen24DrawEntriesAndBackButtonEv kind:function(arm,size=0x1b8) addr:0x02153b44
-_ZN14SettingsScreen19func_ov052_02153cfcEv kind:function(arm,size=0xc) addr:0x02153cfc
-_ZN14SettingsScreen19func_ov052_02153d08Ev kind:function(arm,size=0xc) addr:0x02153d08
+_ZN14SettingsScreen30DrawEntriesForSlideInToEntriesEv kind:function(arm,size=0xc) addr:0x02153cfc
+_ZN14SettingsScreen28DrawEntriesForResetBgScreensEv kind:function(arm,size=0xc) addr:0x02153d08
 _ZN14SettingsScreen25DrawRowsAndButtonsWrapperEv kind:function(arm,size=0xc) addr:0x02153d14
-_ZN14SettingsScreen19func_ov052_02153d20Ev kind:function(arm,size=0xc) addr:0x02153d20
-_ZN14SettingsScreen19func_ov052_02153d2cEv kind:function(arm,size=0xc) addr:0x02153d2c
-_ZN14SettingsScreen19func_ov052_02153d38Ev kind:function(arm,size=0xc) addr:0x02153d38
-_ZN14SettingsScreen19func_ov052_02153d44Ev kind:function(arm,size=0xc) addr:0x02153d44
-_ZN14SettingsScreen19func_ov052_02153d50Ev kind:function(arm,size=0xc) addr:0x02153d50
+_ZN14SettingsScreen30DrawRowsForEaseOffsetThenResetEv kind:function(arm,size=0xc) addr:0x02153d20
+_ZN14SettingsScreen28DrawRowsForSlideOutToEntriesEv kind:function(arm,size=0xc) addr:0x02153d2c
+_ZN14SettingsScreen34DrawEntriesForEnterEntryInputStateEv kind:function(arm,size=0xc) addr:0x02153d38
+_ZN14SettingsScreen27DrawRowsForConfirmShiftBackEv kind:function(arm,size=0xc) addr:0x02153d44
+_ZN14SettingsScreen27DrawRowsForConfirmShiftAwayEv kind:function(arm,size=0xc) addr:0x02153d50
 _ZN14SettingsScreen18DrawRowsAndButtonsEv kind:function(arm,size=0x4c4) addr:0x02153d5c
-_ZN14SettingsScreen19func_ov052_02154220Ev kind:function(arm,size=0xc) addr:0x02154220
-_ZN14SettingsScreen19func_ov052_0215422cEv kind:function(arm,size=0xc) addr:0x0215422c
-_ZN14SettingsScreen19func_ov052_02154238Ev kind:function(arm,size=0xc) addr:0x02154238
-_ZN14SettingsScreen19func_ov052_02154244Ev kind:function(arm,size=0xc) addr:0x02154244
+_ZN14SettingsScreen25DrawRowsForEnterRowsStateEv kind:function(arm,size=0xc) addr:0x02154220
+_ZN14SettingsScreen24DrawRowsForSlideInToRowsEv kind:function(arm,size=0xc) addr:0x0215422c
+_ZN14SettingsScreen33DrawRowsForUntilParticipantsReadyEv kind:function(arm,size=0xc) addr:0x02154238
+_ZN14SettingsScreen28DrawRowsForSlideInUntilReadyEv kind:function(arm,size=0xc) addr:0x02154244
 _ZN14SettingsScreen10DrawObjectEv kind:function(arm,size=0x250) addr:0x02154250
 _ZN14SettingsScreen33AdvanceEaseOffsetAndRestoreSubBg1Ev kind:function(arm,size=0xac) addr:0x021544a0
 _ZN14SettingsScreen21AdvanceSlideOutToRowsEv kind:function(arm,size=0x50) addr:0x0215454c
@@ -229,9 +229,9 @@ _ZN15RoundScoreboardD0Ev kind:function(arm,size=0x50) addr:0x0215adcc
 _ZN15RoundScoreboardD1Ev kind:function(arm,size=0x48) addr:0x0215ae1c
 _ZN15RoundScoreboardC1Ev kind:function(arm,size=0x58) addr:0x0215ae64
 _Z21CreateRoundScoreboardv kind:function(arm,size=0x28) addr:0x0215aebc
-data_ov052_0215aee4 kind:data(any) addr:0x0215aee4
-data_ov052_0215aee8 kind:data(any) addr:0x0215aee8
-data_ov052_0215aeec kind:data(any) addr:0x0215aeec
+gGoalCountByLevel kind:data(any) addr:0x0215aee4
+gGoalWinCountByLevel kind:data(any) addr:0x0215aee8
+gEntryArchiveIndexByEntry kind:data(any) addr:0x0215aeec
 gEntryOffsetX kind:data(any) addr:0x0215aef4
 gEntryOffsetY kind:data(any) addr:0x0215af00
 gLivesByLevel kind:data(word[3]) addr:0x0215af0c
@@ -263,9 +263,9 @@ data_ov052_0215b628 kind:data(any) addr:0x0215b628
 @3933 kind:data(any) addr:0x0215b688 local
 @3927 kind:data(any) addr:0x0215b690 local
 @3921 kind:data(any) addr:0x0215b698 local
-data_ov052_0215b6a0 kind:data(any) addr:0x0215b6a0
+gManualSelectionOamIndex kind:data(any) addr:0x0215b6a0
 @3753 kind:data(any) addr:0x0215b6a8 local
-data_ov052_0215b6b0 kind:data(any) addr:0x0215b6b0
+gManualSelectionOamEntries kind:data(any) addr:0x0215b6b0
 @3777 kind:data(any) addr:0x0215b6b8 local
 data_ov052_0215b6c0 kind:data(any) addr:0x0215b6c0
 @3891 kind:data(any) addr:0x0215b6c8 local
@@ -292,13 +292,13 @@ data_ov052_0215b728 kind:data(any) addr:0x0215b728
 @3765 kind:data(any) addr:0x0215b770 local
 @3789 kind:data(any) addr:0x0215b778 local
 @3795 kind:data(any) addr:0x0215b780 local
-data_ov052_0215b788 kind:data(any) addr:0x0215b788
-data_ov052_0215b794 kind:data(any) addr:0x0215b794
-data_ov052_0215b7a0 kind:data(any) addr:0x0215b7a0
-data_ov052_0215b7ac kind:data(any) addr:0x0215b7ac
-data_ov052_0215b7b8 kind:data(any) addr:0x0215b7b8
-data_ov052_0215b7c4 kind:data(any) addr:0x0215b7c4
-data_ov052_0215b7d8 kind:data(any) addr:0x0215b7d8
+gLivesLevelOamIndex kind:data(any) addr:0x0215b788
+gLivesLevelOamEntries kind:data(any) addr:0x0215b794
+gFirstRowLevelOamEntries kind:data(any) addr:0x0215b7a0
+gSecondRowLevelOamIndex kind:data(any) addr:0x0215b7ac
+gSecondRowLevelOamEntries kind:data(any) addr:0x0215b7b8
+gDecidedRoundCountOamEntries kind:data(any) addr:0x0215b7c4
+gEntryOamEntries kind:data(any) addr:0x0215b7d8
 data_ov052_0215b7ec kind:data(any) addr:0x0215b7ec
 _ZTV14SettingsScreen kind:data(word[20]) addr:0x0215b80c
 data_ov052_0215b85c kind:data(any) addr:0x0215b85c
@@ -512,7 +512,7 @@ data_ov052_0215c828 kind:data(word[8]) addr:0x0215c828
 data_ov052_0215c848 kind:data(any) addr:0x0215c848
 data_ov052_0215c84c kind:data(word[8]) addr:0x0215c84c
 gBackgroundPalette kind:bss(size=0x4) addr:0x0215c880
-data_ov052_0215c884 kind:bss(size=0x1) addr:0x0215c884
+gDecidedRoundCount kind:bss(size=0x1) addr:0x0215c884
 gManualSelection kind:bss(size=0x1) addr:0x0215c888
 gSecondRowLevel kind:bss(size=0x1) addr:0x0215c88c
 gSelectedEntry kind:bss(size=0x1) addr:0x0215c890

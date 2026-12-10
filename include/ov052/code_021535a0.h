@@ -19,17 +19,17 @@ void CreateArchiveHeap(void);
 Heap *GetArchiveHeap(void);
 void InitMainScreenVram(void);
 
-extern void *data_ov052_0215b7c4[5];
-extern void *data_ov052_0215b7d8[5];
-extern void *data_ov052_0215b7a0[3];
-extern s32 data_ov052_0215b7ac[3];
-extern void *data_ov052_0215b7b8[3];
+extern void *gDecidedRoundCountOamEntries[5];
+extern void *gEntryOamEntries[5];
+extern void *gFirstRowLevelOamEntries[3];
+extern s32 gSecondRowLevelOamIndex[3];
+extern void *gSecondRowLevelOamEntries[3];
 extern s32 data_ov052_0215b618[2];
 extern void *data_ov052_0215b628[2];
-extern s32 data_ov052_0215b788[3];
-extern void *data_ov052_0215b794[3];
-extern s32 data_ov052_0215b6a0[2];
-extern void *data_ov052_0215b6b0[2];
+extern s32 gLivesLevelOamIndex[3];
+extern void *gLivesLevelOamEntries[3];
+extern s32 gManualSelectionOamIndex[2];
+extern void *gManualSelectionOamEntries[2];
 extern s32 data_ov052_0215b7ec[8];
 extern void *data_ov052_0215b728[2];
 

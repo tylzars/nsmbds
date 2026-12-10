@@ -118,7 +118,7 @@ void RoundScoreboard::UpdateRoundWinner() {
                 slotPlayer->FlagSelfAndOtherSlotObject();
                 gWinsBySlot[winnerIndex]++;
                 gLastWinnerSlot = winnerIndex;
-                data_ov052_0215c884++;
+                gDecidedRoundCount++;
                 data_ov000_020cacb4[0] = 1;
                 data_ov000_020cacb4[1] = 1;
                 mWinnerSlot = winnerIndex;

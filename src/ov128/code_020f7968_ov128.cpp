@@ -60,11 +60,16 @@ const s32 *gFollowerTargetYByCount[4] = {gFollowerTargetYSingle, gFollowerTarget
                                          gFollowerTargetYTriple};
 
 KindTableRecord gClimbSceneRecord = {{CreateClimbScene, 355, 355}, 1, 12, gClimbSceneArchiveSlots};
-u8 *gPlayerSequenceImages[8] = {gStartImages,        gFlyImages, gHurtImages,     gFallImages,
-                                data_ov128_02100af4, gTopImages, gCrashEndImages, gCrashImages};
-u8 *gPlayerSequenceFrameCounts[8] = {gStartImageFrameCounts,    gFlyImageFrameCounts,  gHurtImageFrameCounts,
-                                     gFallImageFrameCounts,     data_ov128_02100b08,   gTopImageFrameCounts,
-                                     gCrashEndImageFrameCounts, gCrashImageFrameCounts};
+u8 *gPlayerSequenceImages[8] = {gStartImages, gFlyImages,      gHurtImages, gFallImages, gNeverSelectedSequenceImages,
+                                gTopImages,   gCrashEndImages, gCrashImages};
+u8 *gPlayerSequenceFrameCounts[8] = {gStartImageFrameCounts,
+                                     gFlyImageFrameCounts,
+                                     gHurtImageFrameCounts,
+                                     gFallImageFrameCounts,
+                                     gNeverSelectedSequenceFrameCounts,
+                                     gTopImageFrameCounts,
+                                     gCrashEndImageFrameCounts,
+                                     gCrashImageFrameCounts};
 
 s32 UnkStruct_020f7968::TryInitOnCreate() {
     gMainDispcntFlags |= 8;
@@ -1640,9 +1645,9 @@ Unk020f7968Fn gObstacleStateAdvanceFuncs[4] = {func_ov128_020f83b8_inline(), fun
                                                func_ov128_020f8174_inline(), func_ov128_020f8078_inline()};
 
 u8 gFallImageFrameCounts[4] = {4, 4, 5, 5};
-u8 data_ov128_02100b08[4] = {9, 6, 4, 120};
+u8 gNeverSelectedSequenceFrameCounts[4] = {9, 6, 4, 120};
 u8 gFlyImageFrameCounts[4] = {120, 4, 4, 0};
-u8 data_ov128_02100af4[4] = {26, 27, 28, 15};
+u8 gNeverSelectedSequenceImages[4] = {26, 27, 28, 15};
 u8 gStartImages[4] = {0, 1, 2, 1};
 u8 gFallImages[4] = {6, 7, 9, 10};
 u8 gStartImageFrameCounts[4] = {12, 12, 12, 12};

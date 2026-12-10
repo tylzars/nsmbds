@@ -1982,12 +1982,12 @@ _ZTV17DraggedActorScene kind:data(word[40]) addr:0x02100a48
 gFlyImageFrameCounts kind:data(any) addr:0x02100ae8
 gFlyImages kind:data(any) addr:0x02100aec
 gFallImageFrameCounts kind:data(any) addr:0x02100af0
-data_ov128_02100af4 kind:data(any) addr:0x02100af4
+gNeverSelectedSequenceImages kind:data(any) addr:0x02100af4
 gStartImages kind:data(any) addr:0x02100af8
 gStartImageFrameCounts kind:data(any) addr:0x02100afc
 gCrashEndImageFrameCounts kind:data(any) addr:0x02100b00
 gFallImages kind:data(any) addr:0x02100b04
-data_ov128_02100b08 kind:data(any) addr:0x02100b08
+gNeverSelectedSequenceFrameCounts kind:data(any) addr:0x02100b08
 gCrashEndImages kind:data(any) addr:0x02100b0c
 gCrashImages kind:data(any) addr:0x02100b10
 gCrashImageFrameCounts kind:data(any) addr:0x02100b18

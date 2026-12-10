@@ -10,5 +10,5 @@ typedef struct Unk02119ed4 {
     /* 0a */ s16 mUnk_0a;
 } Unk02119ed4;
 
-extern const u32 data_ov010_021226a0[];
+extern const u32 gDeathAndShootStopSoundIds[];
 extern const u32 gDeathRiseSoundIds[];

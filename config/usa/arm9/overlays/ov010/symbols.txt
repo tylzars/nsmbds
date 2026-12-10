@@ -1772,7 +1772,7 @@ gKnockBackAnimationFrameLimits kind:data(any) addr:0x02122684
 gGiantPowerSoundIdByCharacter kind:data(any) addr:0x02122688
 gAnimationFileIdByCharacter kind:data(any) addr:0x02122690
 gSpinJumpSoundIds kind:data(any) addr:0x02122698
-data_ov010_021226a0 kind:data(any) addr:0x021226a0
+gDeathAndShootStopSoundIds kind:data(any) addr:0x021226a0
 gTileSideContactFlagByFacing kind:data(any) addr:0x021226a8
 gTargetSpeedByFacingTable kind:data(any) addr:0x021226b0
 gMonkeyStartSoundIds kind:data(any) addr:0x021226b8

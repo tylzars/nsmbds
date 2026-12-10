@@ -100,24 +100,24 @@ public:
     void RefreshDrawOffsetFromEntry();
     void ConfirmSelectedEntry();
     void DrawEntriesAndBackButtonWrapper();
-    void func_ov052_02153ac4();
+    void DrawEntriesForSlideOutToRows();
     void DrawByManualSelection();
-    void func_ov052_02153b04();
-    void func_ov052_02153b38();
+    void DrawByManualForUntilTransitionDone();
+    void DrawEntriesForHoldThenConfirmOrBack();
     void DrawEntriesAndBackButton();
-    void func_ov052_02153cfc();
-    void func_ov052_02153d08();
+    void DrawEntriesForSlideInToEntries();
+    void DrawEntriesForResetBgScreens();
     void DrawRowsAndButtonsWrapper();
-    void func_ov052_02153d20();
-    void func_ov052_02153d2c();
-    void func_ov052_02153d38();
-    void func_ov052_02153d44();
-    void func_ov052_02153d50();
+    void DrawRowsForEaseOffsetThenReset();
+    void DrawRowsForSlideOutToEntries();
+    void DrawEntriesForEnterEntryInputState();
+    void DrawRowsForConfirmShiftBack();
+    void DrawRowsForConfirmShiftAway();
     void DrawRowsAndButtons();
-    void func_ov052_02154220();
-    void func_ov052_0215422c();
-    void func_ov052_02154238();
-    void func_ov052_02154244();
+    void DrawRowsForEnterRowsState();
+    void DrawRowsForSlideInToRows();
+    void DrawRowsForUntilParticipantsReady();
+    void DrawRowsForSlideInUntilReady();
     void AdvanceEaseOffsetAndRestoreSubBg1();
     void AdvanceSlideOutToRows();
     void LoadSettingFilesByState();
@@ -496,7 +496,7 @@ public:
     /* 212 */ u8 pad_212[0x2];
 };
 
-extern u8 data_ov052_0215c884;
+extern u8 gDecidedRoundCount;
 
 extern u8 gManualSelection;
 
@@ -508,9 +508,9 @@ extern u8 gFirstRowLevel;
 
 extern u8 gUsedEntryMask;
 
-extern const u8 data_ov052_0215aee4[4];
-extern const u8 data_ov052_0215aee8[4];
-extern const u8 data_ov052_0215aeec[8];
+extern const u8 gGoalCountByLevel[4];
+extern const u8 gGoalWinCountByLevel[4];
+extern const u8 gEntryArchiveIndexByEntry[8];
 extern const u8 gSelectionPaletteOffsets[4];
 extern const u8 gBg1BitsByIndex[8];
 extern const s32 gSearchMessageByKind[3];

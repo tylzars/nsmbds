@@ -15,8 +15,8 @@ u32 TileContact::ProbeTopTilePoint(const TileBoundsRecord *bounds, u32 requestFl
     Unk01ffeff4D pending;
 
     result = ProbeTopTile(bounds->mFirst, bounds->mSecond, requestFlags) & ~0x80000000;
-    data_ov000_020cab10 = 0xffff;
-    data_ov000_020cab0c = 0xffff;
+    gLastTileBlockRow = 0xffff;
+    gLastTileBlockColumn = 0xffff;
     pending.mUnk_08 = 0;
     result |= ProbeTopBumpTile(bounds->mFirst, bounds->mSecond, requestFlags, &pending);
     if (pending.mUnk_08 != 0 && (pending.mUnk_08 & 0x40000)) {
@@ -51,8 +51,8 @@ u32 TileContact::ProbeTopTileSpan(const TileBoundsRecord *b, u32 c) {
         } while (g < e);
     }
     h |= ProbeTopTile(e, f, c);
-    data_ov000_020cab10 = 0xffff;
-    data_ov000_020cab0c = 0xffff;
+    gLastTileBlockRow = 0xffff;
+    gLastTileBlockColumn = 0xffff;
     f = b->mThirdValues[0];
     if (h & 0x80000000) {
         d -= 0x1000;

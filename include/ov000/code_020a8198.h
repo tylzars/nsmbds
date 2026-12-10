@@ -3,13 +3,13 @@
 #include "types.h"
 #include "ov000/code_020a94c8.h"
 
-extern u32 data_ov000_020c6f68[];
-extern u32 data_ov000_020c6f78[];
-extern u32 data_ov000_020c6f80[];
-extern u32 data_ov000_020c6fa8[];
+extern u32 gCornerRightOwnTileMasks[];
+extern u32 gCornerLeftNeighborMasks[];
+extern u32 gCornerRightNeighborMasks[];
+extern u32 gCornerLeftOwnTileMasks[];
 extern const s16 gUndersideSlopeAngles[38];
-extern u16 data_ov000_020cab0c;
-extern u16 data_ov000_020cab10;
+extern u16 gLastTileBlockColumn;
+extern u16 gLastTileBlockRow;
 extern s32 gContactStamp;
-extern Unk020a8d20Fn data_ov000_020cab1c[];
-extern Unk020a8d20Fn data_ov000_020cab3c[];
+extern Unk020a8d20Fn gCrawlAdvanceBySide[];
+extern Unk020a8d20Fn gCornerAdvanceBySide[];

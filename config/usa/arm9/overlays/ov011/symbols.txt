@@ -189,13 +189,13 @@ data_ov011_0212e220 kind:data(any) addr:0x0212e220
 data_ov011_0212e224 kind:data(any) addr:0x0212e224
 gTexturePatternFileIdByCharacter kind:data(any) addr:0x0212e228
 gSideSigns kind:data(any) addr:0x0212e230
-data_ov011_0212e238 kind:data(any) addr:0x0212e238
+gDownBitByFacing kind:data(any) addr:0x0212e238
 data_ov011_0212e240 kind:data(any) addr:0x0212e240
 gSlopeSideKeyMasks kind:data(any) addr:0x0212e248
-data_ov011_0212e250 kind:data(any) addr:0x0212e250
+gContactFlagByIndex kind:data(any) addr:0x0212e250
 data_ov011_0212e258 kind:data(any) addr:0x0212e258
 gUnscaledViewBounds kind:data(any) addr:0x0212e268
-data_ov011_0212e278 kind:data(any) addr:0x0212e278
+gJumpSpeedAddBySpeedRow kind:data(any) addr:0x0212e278
 data_ov011_0212e2b8 kind:data(any) addr:0x0212e2b8
 data_ov011_0212e2f8 kind:data(any) addr:0x0212e2f8
 data_ov011_0212e338 kind:data(any) addr:0x0212e338

@@ -5306,7 +5306,7 @@ BOOL SlotPlayer::AdvanceDeath(s32 flag) {
             BlockActions();
             mUnk_b68 = flag != 0;
             StartDeadPose();
-            StopSoundById(data_ov010_021226a0[mTableSetIndex]);
+            StopSoundById(gDeathAndShootStopSoundIds[mTableSetIndex]);
             StartSoundStacked(0x152, &mPos);
             StopSequenceForCurrentSlot(0);
             StartDeath();
@@ -7556,7 +7556,7 @@ BOOL SlotPlayer::AdvanceHang(s32 funcArgument) {
                     s32 horizontalBits = GetHorizontalDownBits();
                     if (IsUpKeyDown() != 0 ||
                         (horizontalBits != 0 && (GetXBlockedContactFlags(this) &
-                                                 data_ov011_0212e250[data_ov011_0212e224[horizontalBits]]) != 0)) {
+                                                 gContactFlagByIndex[data_ov011_0212e224[horizontalBits]]) != 0)) {
                         mCurrentFuncStep++;
                         StartSoundStacked(gHangUpSoundIds[mTableSetIndex], &mPos);
                         StartAnm(PLAYER_ANIMATION_HANG_UP, 0, 0, IsGiantInJump(this) != 0 ? 0x1000 : 0x3000, 0);
@@ -7816,9 +7816,9 @@ s32 SlotPlayer::ComputeJumpSpeed() {
         s32 speedMagnitude = mMoveSpeed < 0 ? -mMoveSpeed : mMoveSpeed;
         s32 speedRow = (speedMagnitude >> 11) & 15;
         if (IsGiantInJump(this) != 0) {
-            jumpSpeed = data_ov011_0212e278[speedRow] + 0x5000;
+            jumpSpeed = gJumpSpeedAddBySpeedRow[speedRow] + 0x5000;
         } else {
-            jumpSpeed = data_ov011_0212e278[speedRow] + 0x3000;
+            jumpSpeed = gJumpSpeedAddBySpeedRow[speedRow] + 0x3000;
         }
     } else if ((mContactFlags & 0x30000) != 0) {
         if ((mContactFlags & 0x20000) != 0) {
@@ -7832,7 +7832,7 @@ s32 SlotPlayer::ComputeJumpSpeed() {
             jumpSpeed = mPowerRecord->mJumpSpeed + 0x480;
         } else {
             s32 magnitudeForRow = mMoveSpeed < 0 ? -mMoveSpeed : mMoveSpeed;
-            jumpSpeed = mPowerRecord->mJumpSpeed + data_ov011_0212e278[(magnitudeForRow >> 11) & 15];
+            jumpSpeed = mPowerRecord->mJumpSpeed + gJumpSpeedAddBySpeedRow[(magnitudeForRow >> 11) & 15];
         }
     }
     if (IsTinyInJump(this) != 0) {
@@ -9257,7 +9257,7 @@ BOOL SlotPlayer::AdvanceBlueShellSlide(s32 unusedArgument) {
                     }
                 }
             }
-            if ((mContactFlags & data_ov011_0212e250[mFacing]) != 0) {
+            if ((mContactFlags & gContactFlagByIndex[mFacing]) != 0) {
                 if (mTargetSpeed != 0 && func_ov010_02111180_inline(mMoveSpeed) > 0x400) {
                     s32 reverseFactor = -1;
                     mMoveSpeed = mMoveSpeed * reverseFactor;
@@ -11264,7 +11264,7 @@ BOOL SlotPlayer::AdvancePush(s32 unusedArgument) {
                 mWallContactFrames = 0;
                 return TRUE;
             }
-            if (mWallContactFrames == 0 || (data_ov011_0212e238[mFacing] & GetSlotPlayerDownBits(this)) == 0) {
+            if (mWallContactFrames == 0 || (gDownBitByFacing[mFacing] & GetSlotPlayerDownBits(this)) == 0) {
                 s32 funcArgument = 1;
                 SetCurrentFunc(func_ov010_02115aac_inline58(), (s32) (&funcArgument));
                 return TRUE;
@@ -11448,7 +11448,7 @@ BOOL SlotPlayer::AdvanceShootFlight(s32 actionArgument) {
             }
             if (mIsQuarterAngleLaunch != 0 && mVelocity.y <= 0) {
                 if ((mContactFlags & SLOT_PLAYER_STATE_CONTACT_FLAG_POSITIVE_Y_BLOCKED) != 0) {
-                    StopSoundById(data_ov010_021226a0[mTableSetIndex]);
+                    StopSoundById(gDeathAndShootStopSoundIds[mTableSetIndex]);
                 }
                 SetCurrentFunc(func_ov010_021135b8_inline17(), 0);
                 return TRUE;
@@ -16500,7 +16500,7 @@ BOOL SlotPlayer::TryStartJump() {
 
 BOOL SlotPlayer::IsDirectionIntoWallContact() {
     u8 facingIndex = mFacing;
-    if ((data_ov011_0212e238[facingIndex] & GetDirectionDownBits()) != 0) {
+    if ((gDownBitByFacing[facingIndex] & GetDirectionDownBits()) != 0) {
         if (facingIndex == 0) {
             if ((mUnk_778 & PLAYER_FLAG_ADDED_X_NEGATIVE) != 0) {
                 return TRUE;

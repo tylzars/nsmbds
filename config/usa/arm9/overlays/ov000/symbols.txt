@@ -742,7 +742,7 @@ gSlopeClassByShape kind:data(any) addr:0x020c25ac
 gSlopeSideByShape kind:data(any) addr:0x020c25c0
 gSlopeClassScales kind:data(any) addr:0x020c25d4
 gFixedScaleFactors kind:data(any) addr:0x020c25e8
-data_ov000_020c25fc kind:data(any) addr:0x020c25fc
+gOffsetXByTileValue kind:data(any) addr:0x020c25fc
 gSlopeAnglesByShape kind:data(any) addr:0x020c2614
 gUndersideSlopeAngles kind:data(any) addr:0x020c2660
 gNeighborSlopeRules kind:data(any) addr:0x020c26ac
@@ -832,15 +832,15 @@ gOverlapFuncTable kind:data(any) addr:0x020c6efc
 @3589 kind:data(any) addr:0x020c6f50 local
 @3715 kind:data(any) addr:0x020c6f58 local
 @3601 kind:data(any) addr:0x020c6f60 local
-data_ov000_020c6f68 kind:data(any) addr:0x020c6f68
+gCornerRightOwnTileMasks kind:data(any) addr:0x020c6f68
 @3709 kind:data(any) addr:0x020c6f70 local
-data_ov000_020c6f78 kind:data(any) addr:0x020c6f78
-data_ov000_020c6f80 kind:data(any) addr:0x020c6f80
+gCornerLeftNeighborMasks kind:data(any) addr:0x020c6f78
+gCornerRightNeighborMasks kind:data(any) addr:0x020c6f80
 @3655 kind:data(any) addr:0x020c6f88 local
 @3625 kind:data(any) addr:0x020c6f90 local
 @3673 kind:data(any) addr:0x020c6f98 local
 @3619 kind:data(any) addr:0x020c6fa0 local
-data_ov000_020c6fa8 kind:data(any) addr:0x020c6fa8
+gCornerLeftOwnTileMasks kind:data(any) addr:0x020c6fa8
 @3733 kind:data(any) addr:0x020c6fb0 local
 @3667 kind:data(any) addr:0x020c6fb8 local
 @3703 kind:data(any) addr:0x020c6fc0 local
@@ -859,8 +859,8 @@ data_ov000_020c7040 kind:data(any) addr:0x020c7040
 data_ov000_020c7050 kind:data(any) addr:0x020c7050
 data_ov000_020c7068 kind:data(any) addr:0x020c7068
 data_ov000_020c7080 kind:data(any) addr:0x020c7080
-data_ov000_020c70a0 kind:data(any) addr:0x020c70a0
-data_ov000_020c70c0 kind:data(any) addr:0x020c70c0
+gCursorStepByDirection kind:data(any) addr:0x020c70a0
+gTestMasksByDirection kind:data(any) addr:0x020c70c0
 data_ov000_020c70e0 kind:data(any) addr:0x020c70e0
 data_ov000_020c7100 kind:data(any) addr:0x020c7100
 data_ov000_020c7134 kind:data(any) addr:0x020c7134
@@ -1321,12 +1321,12 @@ gLightVectors kind:bss(size=0x40) addr:0x020caa84
 gColliderTail kind:bss addr:0x020caac4
 gColliderHead kind:bss addr:0x020caac8
 gOverlapFuncs kind:bss(size=0x40) addr:0x020caacc
-data_ov000_020cab0c kind:bss(size=0x2) addr:0x020cab0c
-data_ov000_020cab10 kind:bss(size=0x2) addr:0x020cab10
+gLastTileBlockColumn kind:bss(size=0x2) addr:0x020cab0c
+gLastTileBlockRow kind:bss(size=0x2) addr:0x020cab10
 gContactStamp kind:bss addr:0x020cab14
 data_ov000_020cab18 kind:bss addr:0x020cab18
-data_ov000_020cab1c kind:bss addr:0x020cab1c
-data_ov000_020cab3c kind:bss addr:0x020cab3c
+gCrawlAdvanceBySide kind:bss addr:0x020cab1c
+gCornerAdvanceBySide kind:bss addr:0x020cab3c
 data_ov000_020cab5c kind:bss(size=0x88) addr:0x020cab5c
 gBoundsListTail kind:bss addr:0x020cabe4
 gBoundsListHead kind:bss addr:0x020cabe8
