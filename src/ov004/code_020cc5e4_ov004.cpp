@@ -46,7 +46,7 @@ DropSlot::DropSlot() {
 DropSlot::~DropSlot() {}
 
 s32 GameOverScreen::TryInitOnCreate() {
-    gLayoutFiles[0] = (Unk02003bf8E *) AcquireHeapFileInActiveSlots(FILE_UISTUDIO_UI_O_1P_GAMEOVER_U_BNCL, 0);
+    gLayoutFiles[0] = (LayoutFile *) AcquireHeapFileInActiveSlots(FILE_UISTUDIO_UI_O_1P_GAMEOVER_U_BNCL, 0);
     for (s32 i = 0; i < 8; i++) {
         mSlots[i].mSlotIndex = i;
     }

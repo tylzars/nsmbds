@@ -400,7 +400,7 @@ UnkStruct_020ee7d0::UnkStruct_020ee7d0() {}
 BallScene::BallScene() : mUnk_5c74(FILE_SNOWBALL_SNOWMAN_HEAD_NSBMD), mModelHeader(0) {}
 
 s32 BallScene::TryInitOnCreate() {
-    func_02006674(1);
+    SetIrqsPerFrame(1);
     reg_GX_POWCNT = reg_GX_POWCNT & ~0x8000;
     mMainOnBottom = 1;
     reg_G2_BG2CNT = (reg_G2_BG2CNT & 0x43) | 0x5214;

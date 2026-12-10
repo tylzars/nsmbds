@@ -97,7 +97,7 @@ s32 HubScreen::TryInitOnCreate() {
     for (s32 buttonIndex = 0; buttonIndex < 2; buttonIndex++, button++) {
         button->InitHubButton(buttonIndex);
     }
-    func_02006674(1);
+    SetIrqsPerFrame(1);
     if (gMusicId != 17) {
         StartMusicOrStopIfNegative(17);
     }

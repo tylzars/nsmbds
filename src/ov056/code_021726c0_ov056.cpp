@@ -171,7 +171,7 @@ void ThrowingBros::AdvanceRotationToFacing() {
     if (mIsRotatingToFacing == 0) {
         return;
     }
-    if (AdvanceRotationToLimit(gFacingAngleY, data_ov000_020c4ed0) != 0) {
+    if (AdvanceRotationToLimit(gFacingAngleY, gRotateYawPerCallByFacing) != 0) {
         mIsRotatingToFacing = 0;
     }
 }

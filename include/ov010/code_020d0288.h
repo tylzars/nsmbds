@@ -28,7 +28,7 @@ struct Unk020d0be4A {
 };
 
 class ContentObject;
-typedef BOOL (ContentObject::*Unk020d0be4Fn)();
+typedef BOOL (ContentObject::*ContentObjectFn)();
 
 #define CONTENT_OBJECT_SCALE_STEP_GROW_Y 0
 #define CONTENT_OBJECT_SCALE_STEP_SHRINK_Y 1
@@ -82,13 +82,13 @@ public:
     void AdvanceEndTimerAndToggle();
     void StartEndTimerWhenTwoSlots();
     void AdvanceHandlerFuncOrDefault();
-    BOOL SetHandlerFunc(Unk020d0be4Fn a);
+    BOOL SetHandlerFunc(ContentObjectFn a);
 
     /* 3f4 */ Unk020d0be4A *mParent;
     /* 3f8 */ ModelRenderAnimation mModelAndAnimation;
     /* 4a0 */ ModelRender mModelRender;
     /* 530 */ TileBoundsRecord mTopBounds;
-    /* 53c */ Unk020d0be4Fn mHandlerFunc;
+    /* 53c */ ContentObjectFn mHandlerFunc;
     /* 544 */ struct SlotPlayer *mCollisionObject;
     /* 548 */ Vector mModelScale;
     /* 558 */ PlaneVector mHomePos;

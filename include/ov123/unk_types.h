@@ -22,16 +22,16 @@ extern Unk0218c7c0Fn data_ov123_0218f7d8;
 extern Unk0218c7c0Fn data_ov123_0218f7e0;
 
 class ChildBlock;
-typedef BOOL (ChildBlock::*Unk0218f564Fn)();
+typedef BOOL (ChildBlock::*ChildBlockFn)();
 
-extern Unk0218f564Fn gChildBlockCycleUntilBumpFuncEntry;
-extern Unk0218f564Fn gChildBlockMarkOnBumpFuncEntry;
-extern Unk0218f564Fn gChildBlockUntilParentFlagFuncEntry;
-extern Unk0218f564Fn gChildBlockBumpDownFuncEntry;
-extern Unk0218f564Fn gChildBlockHopAndSignalFuncEntry;
-extern Unk0218f564Fn gChildBlockBumpUpFuncEntry;
-extern Unk0218f564Fn gChildBlockNoContactsFuncEntry;
-extern Unk0218f564Fn gChildBlockOnParentFlagsFuncEntry;
+extern ChildBlockFn gChildBlockCycleUntilBumpFuncEntry;
+extern ChildBlockFn gChildBlockMarkOnBumpFuncEntry;
+extern ChildBlockFn gChildBlockUntilParentFlagFuncEntry;
+extern ChildBlockFn gChildBlockBumpDownFuncEntry;
+extern ChildBlockFn gChildBlockHopAndSignalFuncEntry;
+extern ChildBlockFn gChildBlockBumpUpFuncEntry;
+extern ChildBlockFn gChildBlockNoContactsFuncEntry;
+extern ChildBlockFn gChildBlockOnParentFlagsFuncEntry;
 
 extern const u32 data_ov123_0218f110[6];
 extern const u8 gChildBlockAboveImageIndices[4];
@@ -124,14 +124,14 @@ public:
     BOOL KnockBackContactSlotsOnStrike();
     BOOL TryStartBump();
     void AdvanceCurrentFuncOrDefault();
-    BOOL SetCurrentFunc(Unk0218f564Fn *a);
+    BOOL SetCurrentFunc(ChildBlockFn *a);
 
     /* 41c */ UnkStruct_ov123_0218c7c0 *mParent;
     /* 420 */ Bounds mBounds;
     /* 48c */ BoundsRecord mBoundsRecord;
     /* 4a8 */ Vector mBoundsScale;
     /* 4b8 */ Vector mHomePos;
-    /* 4c8 */ Unk0218f564Fn *mCurrentFuncEntry;
+    /* 4c8 */ ChildBlockFn *mCurrentFuncEntry;
     /* 4cc */ s32 mTargetX;
     /* 4d0 */ u8 mPendingChoice;
     // 0 = none; set by AdvanceMarkOnBump, handled and cleared by ProcessPendingChoiceAndCode.

@@ -139,7 +139,7 @@ void ValueTableScene::SetupBanksAndLoadObjFiles() {
     gSubDispcntFlags = 16;
     ResetButtonsParticlesAndTileSlots();
     RemoveButtonsOfKind(47);
-    func_02006674(1);
+    SetIrqsPerFrame(1);
 }
 
 void ValueTableScene::DrawTally(s32 unusedA, s32 unusedB, s32 unusedC) {
@@ -453,7 +453,7 @@ s32 ValueTableScene::TryPassCreateGate() {
     mTopValueBeaten = 0;
     ResetCoordsAndOverrideKind();
     SetupBanksAndLoadObjFiles();
-    func_02024ad0(&gWindowFade);
+    SetActiveObjectFade(&gWindowFade);
     gWindowFade.func_ov130_02135230(0);
     data_0208b588 = 0;
     data_0208b58c = 0;
@@ -677,7 +677,7 @@ void ValueTableScene::AdvanceButtons() {
             CloseButtonPanel();
             break;
         case 1:
-            func_02024ad0(&gWindowFade);
+            SetActiveObjectFade(&gWindowFade);
             gWindowFade.func_ov130_02135230(1);
             RequestNextScene();
             if (mSecondButtonLatch == 0) {

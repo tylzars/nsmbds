@@ -206,9 +206,9 @@ s32 PlainEntryPickScreen::TryInitOnCreate() {
     mChoiceLatch = FALSE;
     gMainDispcntFlags = 15;
     gSubDispcntFlags = 29;
-    func_02006674(1);
+    SetIrqsPerFrame(1);
     if (data_ov130_0213ace4 != 0) {
-        func_02024ad0(&gWindowFade);
+        SetActiveObjectFade(&gWindowFade);
     }
     data_ov130_0213ace4 = 0;
     StopAndStartOutputEffect();
@@ -665,7 +665,7 @@ void PlainEntryPickScreen::UpdateCellPick() {
     RequestObjectIfChangedWithValue(337, 0, 0);
     LoadPickedCellPalette(recordIndex);
     StartSound(NCS_SE_SYS_DECIDE);
-    func_02024ad0(&gWindowFade);
+    SetActiveObjectFade(&gWindowFade);
     gWindowFade.func_ov130_02135230(0);
     StopMusic(30);
     mChoiceLatch = TRUE;

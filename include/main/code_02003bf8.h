@@ -30,7 +30,7 @@ struct Unk02003bf8B {
     /* 4 */ u32 mUnk_04;
 };
 
-struct Unk02003bf8E {
+struct LayoutFile {
     /* 0 */ u8 pad_0[8];
     /* 8 */ Unk02003bf8B mEntries[1];
 };
@@ -57,7 +57,7 @@ struct Unk0203974c {
 extern Unk0203974c gAnimationTables;
 extern OamSourceEntry *gSubScreenEntryLists[7];
 
-void func_02004564(Unk02055978 *a, Unk02003bf8E *b, void *c);
+void func_02004564(Unk02055978 *a, LayoutFile *b, void *c);
 void func_0200429c(Unk02003bf8D *out, s32 idx);
 void AddMainOamEntriesAtEntryPos(s32 idx, void *a, s32 b, u8 c, u8 d, s32 e, u16 f, void *g, u8 h, s32 dx, s32 dy);
 void AddSubOamEntriesAtEntryPos(s32 idx, void *a, s32 b, u8 c, u8 d, s32 e, u16 f, void *g, u8 h, s32 dx, s32 dy);

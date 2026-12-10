@@ -48,7 +48,7 @@
 
 inline EndFadeProcess::~EndFadeProcess() {}
 
-s32 FindOrAddMatrix(Unk020247c8 *records, s32 *usedCountPointer, s32 *matrix) {
+s32 FindOrAddMatrix(OamRecord *records, s32 *usedCountPointer, s32 *matrix) {
     u32 *matrixWords = (u32 *) matrix;
     u16 firstValue = matrixWords[0] >> 4;
     u16 secondValue = matrixWords[1] >> 4;
@@ -56,7 +56,7 @@ s32 FindOrAddMatrix(Unk020247c8 *records, s32 *usedCountPointer, s32 *matrix) {
     u16 fourthValue = matrixWords[3] >> 4;
     s32 usedCount = *usedCountPointer;
     for (s32 i = 0; i < usedCount; i = i + 4U) {
-        Unk020247c8 *groupRecords = &records[i];
+        OamRecord *groupRecords = &records[i];
         if (firstValue == groupRecords[0].mUnk_06 && secondValue == groupRecords[1].mUnk_06 &&
             thirdValue == groupRecords[2].mUnk_06 && fourthValue == groupRecords[3].mUnk_06) {
             return i >> 2;
@@ -66,7 +66,7 @@ s32 FindOrAddMatrix(Unk020247c8 *records, s32 *usedCountPointer, s32 *matrix) {
     if (usedCount >= 128) {
         return -1;
     }
-    Unk020247c8 *newRecords = &records[usedCount];
+    OamRecord *newRecords = &records[usedCount];
     newRecords[0].mUnk_06 = matrix[0] >> 4;
     newRecords[1].mUnk_06 = matrix[1] >> 4;
     newRecords[2].mUnk_06 = matrix[2] >> 4;

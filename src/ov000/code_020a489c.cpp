@@ -1301,7 +1301,7 @@ u32 TileContact::RefreshPlayerContacts(Unk020a94c8D *a) {
     r = 0;
     mDamageFlags = 0;
     mUnk_a8 &= ~2;
-    if ((u32) (data_02088bd8 - gContactStamp) > 1) {
+    if ((u32) (gCourseFrames - gContactStamp) > 1) {
         mPrevPos.mX = a->mUnk_70;
         mPrevPos.mY = a->mUnk_74;
     }
@@ -3704,5 +3704,5 @@ BOOL IsTileRunKind(u32 tileValue, s32 b, s32 c) {
 }
 
 void SetContactStamp(void) {
-    gContactStamp = data_02088bd8;
+    gContactStamp = gCourseFrames;
 }

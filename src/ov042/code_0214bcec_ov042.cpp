@@ -784,7 +784,7 @@ s32 Bombhei::DrawObject() {
     u16 fuseRemaining = mFuseTimer;
     if (fuseRemaining != 0) {
         if (fuseRemaining < 60) {
-            if ((data_02088bd8 & 2) != 0) {
+            if ((gCourseFrames & 2) != 0) {
                 NNS_G3dMdlSetMdlFogEnableFlagAll(mBombheiNsbmdAndNsbca.mModelResource, 1);
                 mBombheiNsbmdAndNsbca.DrawWithScale(&mDrawScale);
                 NNS_G3dMdlSetMdlFogEnableFlagAll(mBombheiNsbmdAndNsbca.mModelResource, 0);

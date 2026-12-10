@@ -87,7 +87,7 @@ BOOL FallingBlock::AdvanceJitterThenFall() {
                 mOffsetX = 0;
             }
             if (mVerticalAcceleration == 0) {
-                if ((data_02088bd8 & 2) != 0) {
+                if ((gCourseFrames & 2) != 0) {
                     mOffsetX ^= 0x1000;
                 }
             } else {

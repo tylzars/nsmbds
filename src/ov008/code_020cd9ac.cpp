@@ -632,7 +632,7 @@ WorldMapNode gWorld5Nodes[24] = {
     {data_ov008_020e5d28, 0x6a, 0x0, 0x10, 0x8},   {data_ov008_020e5ad0, 0xb2, 0x0, 0x13, 0x8},
     {data_ov008_020e5b90, 0xb0, 0x0, 0x12, 0x8},   {data_ov008_020e5e60, 0xb9, 0x0, 0xf}};
 WorldMapNodeExit data_ov008_020e5b48[2] = {{0x4, 0x10, 0x40}, {0xff, 0x0, 0x0}};
-WorldMapTables data_ov008_020e79c4[8] = {
+WorldMapTables gWorldMapTables[8] = {
     {gWorld1Nodes, gWorld1Paths, gWorld1RoamingEntries, gWorld1NodePositionsAndReveals, gWorld1DragonPositions,
      gWorld1BuildingPositions, gWorld1KinokoPositions, gWorld1ScriptPairs, 0x13, 0x17},
     {gWorld2Nodes, gWorld2Paths, gWorld2RoamingEntries, gWorld2NodePositionsAndReveals, gWorld2DragonPositions,
@@ -1243,7 +1243,7 @@ void WorldMapScene::RecordTouchedEntry() {
     if (!func_ov008_020d0788_inline1()) {
         return;
     }
-    s32 touchedIndex = RectTableFindContaining(data_02085884[1], gTouchX[0], gTouchY[0]);
+    s32 touchedIndex = RectTableFindContaining(gRectTables[1], gTouchX[0], gTouchY[0]);
     switch (touchedIndex) {
         case 0:
         case 1:
@@ -1383,17 +1383,17 @@ s32 WorldMapScene::TryInitOnCreate() {
     ShutDownConnection();
     gCurrentSlot = 0;
     gCourseSetupFlags = gCourseSetupFlags & 0x7fffffff;
-    gCurrentNodes = data_ov008_020e79c4[worldIndex].mNodes;
-    gCurrentPaths = data_ov008_020e79c4[worldIndex].mPaths;
-    gCurrentRoamingEntries = data_ov008_020e79c4[worldIndex].mRoamingEntries;
-    gCurrentNodePositionsAndReveals = data_ov008_020e79c4[worldIndex].mNodePositionsAndReveals;
-    gCurrentDragonPositions = data_ov008_020e79c4[worldIndex].mDragonPositions;
-    gCurrentBuildingPositions = data_ov008_020e79c4[worldIndex].mBuildingPositions;
-    gCurrentKinokoPositions = data_ov008_020e79c4[worldIndex].mKinokoPositions;
-    gCurrentScriptPairs = data_ov008_020e79c4[worldIndex].mScriptPairs;
-    gCurrentNodeCount = data_ov008_020e79c4[worldIndex].mNodeCount;
-    gCurrentPathCount = data_ov008_020e79c4[worldIndex].mPathCount;
-    gCurrentFlags = data_ov008_020e79c4[worldIndex].mFlags;
+    gCurrentNodes = gWorldMapTables[worldIndex].mNodes;
+    gCurrentPaths = gWorldMapTables[worldIndex].mPaths;
+    gCurrentRoamingEntries = gWorldMapTables[worldIndex].mRoamingEntries;
+    gCurrentNodePositionsAndReveals = gWorldMapTables[worldIndex].mNodePositionsAndReveals;
+    gCurrentDragonPositions = gWorldMapTables[worldIndex].mDragonPositions;
+    gCurrentBuildingPositions = gWorldMapTables[worldIndex].mBuildingPositions;
+    gCurrentKinokoPositions = gWorldMapTables[worldIndex].mKinokoPositions;
+    gCurrentScriptPairs = gWorldMapTables[worldIndex].mScriptPairs;
+    gCurrentNodeCount = gWorldMapTables[worldIndex].mNodeCount;
+    gCurrentPathCount = gWorldMapTables[worldIndex].mPathCount;
+    gCurrentFlags = gWorldMapTables[worldIndex].mFlags;
     gWorldMapFlags = 0;
     gIsMapHandlersEnabled = 0;
     data_ov008_020ee414 = 0;
@@ -1474,8 +1474,8 @@ s32 WorldMapScene::TryInitOnCreate() {
         u32 f;
         u8 g;
         for (f = 0; f < 8; f++) {
-            for (g = 0; g < (u8) data_ov008_020e79c4[f].mNodeCount; g++) {
-                u8 h = data_ov008_020e79c4[f].mNodes[g].mKind;
+            for (g = 0; g < (u8) gWorldMapTables[f].mNodeCount; g++) {
+                u8 h = gWorldMapTables[f].mNodes[g].mKind;
                 if (h >= 0x11 && h <= 0x13) {
                     gSaveCache.mFirstEntryFlags.mFlagsByEntry[f][g] &= ~0xc0;
                 }
@@ -1589,7 +1589,7 @@ s32 WorldMapScene::TryInitOnCreate() {
     LoadFilesAndTexPlttBase();
     func_ov008_020d20ac();
     func_ov008_020db28c();
-    gLayoutFiles[0] = (Unk02003bf8E *) AcquireHeapFileInActiveSlots(FILE_UISTUDIO_UI_O_1P_COURSE_SELECT_U_BNCL, 0);
+    gLayoutFiles[0] = (LayoutFile *) AcquireHeapFileInActiveSlots(FILE_UISTUDIO_UI_O_1P_COURSE_SELECT_U_BNCL, 0);
     ClearFileTableLoadedFlags();
     data_02087700 = 0x80;
     LoadFileTableToObjVramOnce(0);
@@ -2285,8 +2285,8 @@ u32 CountFirstLowBitsAndCombineFlags(void) {
         u32 worldSetCount;
         u32 worldTotalCount;
         worldTotalCount = 0;
-        u16 nodeCount = data_ov008_020e79c4[worldIndex].mNodeCount;
-        entry = data_ov008_020e79c4[worldIndex].mNodes;
+        u16 nodeCount = gWorldMapTables[worldIndex].mNodeCount;
+        entry = gWorldMapTables[worldIndex].mNodes;
         worldSetCount = 0;
         u8 entryCount = nodeCount;
         for (u8 entryIndex = 0; entryIndex < entryCount; entryIndex++) {
@@ -2319,8 +2319,8 @@ u32 ComputeSecondTotalAndCombineFlags(void) {
     u8 entryCount;
     u8 worldIndex;
     for (worldIndex = 0; worldIndex < 8; worldIndex++) {
-        entryCount = data_ov008_020e79c4[worldIndex].mPathCount;
-        entry = data_ov008_020e79c4[worldIndex].mPaths;
+        entryCount = gWorldMapTables[worldIndex].mPathCount;
+        entry = gWorldMapTables[worldIndex].mPaths;
         for (u8 entryIndex = 0; entryIndex < entryCount; entryIndex++) {
             if ((entry->mBits & 2) != 0) {
                 if ((u8) (gSaveCache.mSecondEntryFlags.mFlagsByEntry[worldIndex][entryIndex] & 0x80) != 0) {
@@ -2359,8 +2359,8 @@ u32 CountFirstHighBitsAndCombineFlags(void) {
     u8 entryCount;
     u8 worldIndex;
     for (worldIndex = 0; worldIndex < 8; worldIndex++) {
-        entryCount = data_ov008_020e79c4[worldIndex].mNodeCount;
-        entry = data_ov008_020e79c4[worldIndex].mNodes;
+        entryCount = gWorldMapTables[worldIndex].mNodeCount;
+        entry = gWorldMapTables[worldIndex].mNodes;
         for (u8 entryIndex = 0; entryIndex < entryCount; entryIndex++) {
             if ((entry->mBits & 1) != 0) {
                 b++;
@@ -2396,8 +2396,8 @@ u32 CountSecondHighBitsAndCombineFlags(void) {
     u8 entryCount;
     u8 worldIndex;
     for (worldIndex = 0; worldIndex < 8; worldIndex++) {
-        entryCount = data_ov008_020e79c4[worldIndex].mPathCount;
-        entry = data_ov008_020e79c4[worldIndex].mPaths;
+        entryCount = gWorldMapTables[worldIndex].mPathCount;
+        entry = gWorldMapTables[worldIndex].mPaths;
         for (u8 entryIndex = 0; entryIndex < entryCount; entryIndex++) {
             if ((entry->mBits & 0xc0) == 0) {
                 b++;
@@ -2481,8 +2481,8 @@ void StopSeqAndRequestScene(u32 sceneNumber, u32 sceneValue) {
 }
 
 BOOL IsAnyFlaggedEntryHighBitSet(s32 worldIndex) {
-    WorldMapNode *entry = data_ov008_020e79c4[worldIndex].mNodes;
-    u8 entryCount = data_ov008_020e79c4[worldIndex].mNodeCount;
+    WorldMapNode *entry = gWorldMapTables[worldIndex].mNodes;
+    u8 entryCount = gWorldMapTables[worldIndex].mNodeCount;
     for (u8 entryIndex = 0; entryIndex < entryCount; entryIndex++) {
         if ((entry->mBits & 0x10) != 0 &&
             (u8) (gSaveCache.mFirstEntryFlags.mFlagsByEntry[worldIndex][entryIndex] & 0x80) != 0) {
@@ -2494,19 +2494,19 @@ BOOL IsAnyFlaggedEntryHighBitSet(s32 worldIndex) {
 }
 
 WorldMapNodeExit *GetEntryRecords(s32 worldIndex, s32 entryIndex) {
-    return data_ov008_020e79c4[worldIndex].mNodes[entryIndex].mRecords;
+    return gWorldMapTables[worldIndex].mNodes[entryIndex].mRecords;
 }
 
 u16 GetWorldNodeCount(s32 worldIndex) {
-    return data_ov008_020e79c4[worldIndex].mNodeCount;
+    return gWorldMapTables[worldIndex].mNodeCount;
 }
 
 u16 GetEntryBits(s32 worldIndex, s32 entryIndex, u32 mask) {
-    return mask & data_ov008_020e79c4[worldIndex].mNodes[entryIndex].mBits;
+    return mask & gWorldMapTables[worldIndex].mNodes[entryIndex].mBits;
 }
 
 u8 GetPathBits(s32 worldIndex, s32 pathIndex, u32 mask) {
-    return mask & data_ov008_020e79c4[worldIndex].mPaths[pathIndex].mBits;
+    return mask & gWorldMapTables[worldIndex].mPaths[pathIndex].mBits;
 }
 
 inline WorldMapScene::~WorldMapScene() {}

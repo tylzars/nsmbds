@@ -100,7 +100,7 @@ s32 CourseIntroScreen::TryInitOnCreate() {
     mLayoutFileCopy = AllocFromHeapEx(gMainHeap, heapBlockSize, -4);
     MI_CpuCopy8(v1, mLayoutFileCopy, heapBlockSize);
     FreeBlockIfNotNull(v1);
-    gLayoutFiles[0] = (Unk02003bf8E *) mLayoutFileCopy;
+    gLayoutFiles[0] = (LayoutFile *) mLayoutFileCopy;
     ClearFileTableLoadedFlags();
     data_02087700 = 0x1c000;
     LoadFileTableToObjVramOnce(2);

@@ -224,7 +224,7 @@ BOOL Bakubaku::AdvanceRotateYawIfFlipped() {
 }
 
 void Bakubaku::AdvancePatrolMovement() {
-    if ((data_02088bd8 & 7) == 0) {
+    if ((gCourseFrames & 7) == 0) {
         u8 tableIndex = (mVerticalReversalCount & 1) & 0xff;
         mVelocity.y += data_ov046_021483fc[tableIndex];
         if (mVelocity.y == data_ov046_02148404[tableIndex]) {

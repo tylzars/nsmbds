@@ -263,14 +263,14 @@ void SettingsScreen::LoadSettingFilesByState() {
     if (mState == SETTINGS_SCREEN_STATE_SLIDE_IN_UNTIL_READY ||
         mState == SETTINGS_SCREEN_STATE_EASE_OFFSET_AND_RESTORE_SUB_BG1) {
         void *firstFileData = AcquireHeapFileInActiveSlots(FILE_MENU_TITLE_USA_UI_O_2P_GAME_SETTING01_D_BNBL, 0);
-        func_02004564(
-            0, (Unk02003bf8E *) AcquireHeapFileInActiveSlots(FILE_MENU_TITLE_USA_UI_O_2P_GAME_SETTING01_D_BNCL, 0),
-            firstFileData);
+        func_02004564(0,
+                      (LayoutFile *) AcquireHeapFileInActiveSlots(FILE_MENU_TITLE_USA_UI_O_2P_GAME_SETTING01_D_BNCL, 0),
+                      firstFileData);
     } else {
         void *secondFileData = AcquireHeapFileInActiveSlots(FILE_MENU_TITLE_USA_UI_O_2P_GAME_SETTING02_D_BNBL, 0);
-        func_02004564(
-            0, (Unk02003bf8E *) AcquireHeapFileInActiveSlots(FILE_MENU_TITLE_USA_UI_O_2P_GAME_SETTING02_D_BNCL, 0),
-            secondFileData);
+        func_02004564(0,
+                      (LayoutFile *) AcquireHeapFileInActiveSlots(FILE_MENU_TITLE_USA_UI_O_2P_GAME_SETTING02_D_BNCL, 0),
+                      secondFileData);
     }
     mUnk_70 = gLayoutFiles[1]->mEntries;
 }
@@ -486,7 +486,7 @@ void SettingsScreen::AdvanceRowLevelsAndSelectedRow() {
     e = mState;
     f = mSelectedRow;
     if ((j != 0 && gTouchChanged[0] != 0) ? (1) : (0)) {
-        switch (RectTableFindContaining(data_02085884[1], gTouchX[0], gTouchY[0])) {
+        switch (RectTableFindContaining(gRectTables[1], gTouchX[0], gTouchY[0])) {
             case 2:
                 mSelectedRow = 0;
                 if (gFirstRowLevel == 0) {
@@ -751,7 +751,7 @@ void SettingsScreen::AdvanceSelectedEntryByInput() {
     b = mState;
     s32 d;
     if (gTouchDown[0] != 0 && gTouchChanged[0] != 0 ? 1 : 0) {
-        d = RectTableFindContaining(data_02085884[1], gTouchX[0], gTouchY[0]);
+        d = RectTableFindContaining(gRectTables[1], gTouchX[0], gTouchY[0]);
         switch (d) {
             case 0:
             case 1:
@@ -989,7 +989,7 @@ void SettingsScreen::DrawRowsAndButtons() {
     AddSubOamEntriesAtEntryPos(data_ov052_0215b6a0[gManualSelection], data_ov052_0215b6b0[gManualSelection], 0, a, 0, 0,
                                0, 0, 0, 0, z);
     if (IsMultiBootParentActive() == 1) {
-        s32 c = RectTableFindContaining(data_02085884[1], gTouchX[0], gTouchY[0]);
+        s32 c = RectTableFindContaining(gRectTables[1], gTouchX[0], gTouchY[0]);
         u8 d0 = 0;
         u8 d1 = 0;
         u8 d2 = 0;

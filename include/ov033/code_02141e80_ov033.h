@@ -11,7 +11,7 @@ struct ProcessKindRecord;
 
 class Wiggler;
 
-typedef BOOL (Wiggler::*Unk021446e4Fn)();
+typedef BOOL (Wiggler::*WigglerFn)();
 
 struct SegmentColliderRow {
     /* 00 */ s32 mOffsetX;
@@ -67,7 +67,7 @@ public:
     BOOL AdvanceFlipOver();
     BOOL AdvanceMoveAlongGround();
     void AdvanceCurrentFunc();
-    BOOL SetCurrentFunc(Unk021446e4Fn a);
+    BOOL SetCurrentFunc(WigglerFn a);
 
     /* 3f4 */ u32 mEmitterHandle;
     /* 3f8 */ s32 mAnimationSpeed;
@@ -82,7 +82,7 @@ public:
     /* 404 */ u8 mIsPulsing;
     /* 405 */ s8 mCurrentFuncStep;
     /* 406 */ u8 pad_406[2];
-    /* 408 */ Unk021446e4Fn mCurrentFunc;
+    /* 408 */ WigglerFn mCurrentFunc;
     /* 410 */ ColliderParams mColliderParams;
     /* 42c */ TileContact mSegmentContact;
     /* 4e4 */ FixedTileBoundsRecord mSegmentSpanBounds;

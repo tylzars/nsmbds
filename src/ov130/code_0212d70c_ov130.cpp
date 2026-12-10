@@ -129,7 +129,7 @@ s32 EntryScreen::TryInitOnCreate() {
     SetSubBg3Scroll(0, 0);
     gMainDispcntFlags = 0x1e;
     gSubDispcntFlags = 0x1c;
-    func_02006674(1);
+    SetIrqsPerFrame(1);
     mPopupMenu.InitButtonsForSlot(0);
     if (gMusicId != 0x11) {
         StartMusicOrStopIfNegative(0x11);
@@ -228,7 +228,7 @@ s32 EntryScreen::AdvanceOnExecute() {
                     }
                     SetStoredEntryIndex(takenEntryIndex);
                     SetRoundCount(mRoundCount);
-                    func_02024ad0(&gWindowFade);
+                    SetActiveObjectFade(&gWindowFade);
                     gWindowFade.func_ov130_02135230(0);
                     data_ov130_02137de4 = 332;
                     RequestObjectIfChangedWithValue(332, 0, 0x7fff);

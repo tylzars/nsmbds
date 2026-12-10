@@ -123,7 +123,7 @@ void ITestKuiGroup::func_ov120_0218d780() {
     for (s32 v1 = 0; v1 < 12; v1++) {
         if (mMembers[v1] != NULL) {
             if (mMembers[v1]->IsInsideNearestSlotView() != 0) {
-                mStartStamp = data_02088bd8;
+                mStartStamp = gCourseFrames;
                 mUnk_00 = 1;
                 return;
             }
@@ -136,7 +136,7 @@ BOOL ITestKuiGroup::AddMember(ITestKui *member) {
         return FALSE;
     }
     if (mMemberCount == 0) {
-        mStartStamp = data_02088bd8;
+        mStartStamp = gCourseFrames;
     }
     for (s32 slot = 0; slot < 12; slot++) {
         if (mMembers[slot] == NULL) {
@@ -193,7 +193,7 @@ void ITestKui::AdvanceMotion() {
     u32 cycleFrame;
     if (((mUnk_08 >> 24) & 3) == 0) {
         ITestKuiGroup *v2 = &gGroups[mGroupIndex];
-        cycleFrame = (mCycleOffset + data_02088bd8 - v2->mStartStamp) %
+        cycleFrame = (mCycleOffset + gCourseFrames - v2->mStartStamp) %
                      (mUnk_610 + mDelayFrameCount + mUnk_618 + mHoldFrameCount);
     } else {
         s32 n = mUnk_610 + mDelayFrameCount + mUnk_618 + mHoldFrameCount;
@@ -334,7 +334,7 @@ s32 ITestKui::ComputeCycleStage(s32 *outFrame, u8 *outHoldStart, u32 cycleFrame)
 }
 
 BOOL ITestKui::AdvanceNormalState() {
-    s32 v1 = data_02088bd8;
+    s32 v1 = gCourseFrames;
     if (v1 != gLastUpdateStamp) {
         AdvanceGroups(0);
         gLastUpdateStamp = v1;

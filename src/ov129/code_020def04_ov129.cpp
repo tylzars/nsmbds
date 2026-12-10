@@ -76,7 +76,7 @@ Process *func_ov129_020e093c(void) {
 }
 
 s32 MultiRingPieceScene::TryInitOnCreate() {
-    func_02006674(1);
+    SetIrqsPerFrame(1);
     reg_G2_BG2CNT = (reg_G2_BG2CNT & 0x43) | 0x1414;
     reg_G2_BG2CNT = reg_G2_BG2CNT & ~0x40;
     reg_G2_BG2OFS = 0;

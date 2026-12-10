@@ -103,7 +103,7 @@ s32 ValueExchangeScreen::TryInitOnCreate() {
     RegisterMessageScreenCallbacks();
     SetGgidAndTryStartParentEntry();
     mState = 0;
-    func_02006674(1);
+    SetIrqsPerFrame(1);
     mElapsedFrames = 0;
     gScreenTransitionHolder.mScreenTransition.mLevel[0] = 0x1000;
     gScreenTransitionHolder.mScreenTransition.mLevel[1] = 0x1000;

@@ -313,7 +313,7 @@ void SubScreenPanel::LoadSubScreenGraphics(s32 b) {
             GXS_LoadBGPltt(p, 0, 0x40);
             FreeBlockIfNotNull(p);
             q = AcquireHeapFileInActiveSlots(FILE_DAT_2D_UI_O_2P_GAME_IN_D_BNBL, 0);
-            func_02004564(0, (Unk02003bf8E *) AcquireHeapFileInActiveSlots(FILE_DAT_2D_UI_O_2P_GAME_IN_D_BNCL, 0), q);
+            func_02004564(0, (LayoutFile *) AcquireHeapFileInActiveSlots(FILE_DAT_2D_UI_O_2P_GAME_IN_D_BNCL, 0), q);
             LoadCompressedFileInto(FILE_DAT_2D_UI_O_2P_GAME_IN_D_NCG_BIN, SUB_OBJ_VRAM_PTR);
             LoadCompressedFileInto(FILE_DAT_2D_D_2D_UI_O_2P_GAME_IN_O_UD_NCL_BIN, SUB_OBJ_PLTT_PTR);
         }
@@ -427,7 +427,7 @@ void SubScreenPanel::RefreshSlotPanel(s32 b) {
     if (func_020c01f4_inline1(b) == 0) {
         return;
     }
-    v5 = RectTableFindContaining(data_02085884[1], gTouchX[b], gTouchY[b]);
+    v5 = RectTableFindContaining(gRectTables[1], gTouchX[b], gTouchY[b]);
     v6 = func_020c03c8_inline1();
     if (v6 == 0 && v5 != 0) {
         return;
@@ -512,7 +512,7 @@ void SubScreenPanel::StartIfTouchedOrPressed(s32 b) {
         return;
     }
     if (func_020c01f4_inline1(0)) {
-        if (RectTableFindContaining(data_02085884[1], gTouchX[0], gTouchY[0]) == 1) {
+        if (RectTableFindContaining(gRectTables[1], gTouchX[0], gTouchY[0]) == 1) {
             v1 = 1;
         }
     } else if ((data_02087650[0].mPressedBits & 1) != 0) {

@@ -50,10 +50,10 @@ OamSourceEntry *gSubScreenEntryLists[7] = {gSecondPartEntries,       &gTargetEnt
                                            gFirstPartEntries,        &gFirstMarkerEntry, &gSecondMarkerFirstEntry,
                                            &gSecondMarkerSecondEntry};
 
-void func_02004564(Unk02055978 *a, Unk02003bf8E *b, void *c) {
+void func_02004564(Unk02055978 *a, LayoutFile *b, void *c) {
     data_02085894[1] = a;
     gLayoutFiles[1] = b;
-    data_02085884[1] = (Unk02055a0c *) c;
+    gRectTables[1] = (Unk02055a0c *) c;
 }
 
 void func_020042d8(Unk02003bf8B *a, Unk02003bf8B *b, s32 c, PlaneVector *d, u16 e, s32 v1, s32 v2, u8 f, s32 g) {
@@ -175,7 +175,7 @@ void SubScreenAnimation::LoadSubScreen() {
     Unk02003bf8D secondPartEntry;
     Unk02003bf8D targetEntry;
     Unk02003bf8D firstPartEntry;
-    Unk02003bf8E *positionFile;
+    LayoutFile *positionFile;
     void *backgroundPalette;
     void *objectPalette;
     s32 playerIndex;
@@ -183,7 +183,7 @@ void SubScreenAnimation::LoadSubScreen() {
     GXS_SetGraphicsMode(0);
     reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & 0xffcfffef) | 0x10;
     reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & 0x43) | 0x100;
-    positionFile = (Unk02003bf8E *) LoadFileToHeapAndStoreCache(FILE_MENU_COMMON_USA_UI_O_2P_GAME_DL_BOOT_D_BNCL);
+    positionFile = (LayoutFile *) LoadFileToHeapAndStoreCache(FILE_MENU_COMMON_USA_UI_O_2P_GAME_DL_BOOT_D_BNCL);
     gLayoutFiles[0] = positionFile;
     func_0200429c(&secondPartEntry, 0);
     mSecondPartPosX = secondPartEntry.x;
@@ -428,5 +428,5 @@ UnkStruct_02026014::~UnkStruct_02026014() {}
 
 u8 data_02085880[4];
 Unk02055978 *data_02085894[2];
-Unk02055a0c *data_02085884[2];
-Unk02003bf8E *gLayoutFiles[2];
+Unk02055a0c *gRectTables[2];
+LayoutFile *gLayoutFiles[2];

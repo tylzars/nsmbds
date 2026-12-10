@@ -916,7 +916,7 @@ BOOL Kuribo::AdvanceGrow(s32 a) {
         if (mModel.mFrameIndexCounter.IsAtEnd() != 0) {
             StartDefaultActionWithGroundMove(GetObjectBySlot(0));
             data_ov000_020ca880 &= ~1;
-            data_ov000_020ca898 &= ~0x10;
+            gTimeRemainingGateFlags &= ~0x10;
             PlaceAndAddMiddleBounds();
             PlaceAndAddLeftBounds();
             PlaceAndAddRightBounds();

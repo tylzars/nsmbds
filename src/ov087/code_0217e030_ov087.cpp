@@ -292,9 +292,9 @@ void CurrentParticle::Draw() {
     v1.mX = mPos.mX;
     v1.mY = mPos.mY;
     if ((mDirectionIndex & 2) != 0) {
-        v1.mY = v1.mY + (gParticleSwayOffsets[((u32) data_02088bd8 & 0xc) >> 2] << 12);
+        v1.mY = v1.mY + (gParticleSwayOffsets[((u32) gCourseFrames & 0xc) >> 2] << 12);
     } else {
-        v1.mX = v1.mX + (gParticleSwayOffsets[((u32) data_02088bd8 & 0xc) >> 2] << 12);
+        v1.mX = v1.mX + (gParticleSwayOffsets[((u32) gCourseFrames & 0xc) >> 2] << 12);
     }
     PlaneVector v2(0x1000, 0x1000);
     AddMainOamEntriesScrolled(data_ov054_0216f714, v1.mX, v1.mY, 0x20, 0, 3, &v2, 0, 0, 0);

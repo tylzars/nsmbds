@@ -69,7 +69,7 @@ void CameraScene::SetupBanksAndLoadObjFiles() {
     GXS_LoadOBJPltt(v1, 256, 256);
     FreeBlockIfNotNull(v1);
     ResetButtonsParticlesAndTileSlots();
-    func_02006674(1);
+    SetIrqsPerFrame(1);
     G3X_SetFog(0, 0, 2, 4096);
     ResetVramAllocators();
     RemoveButtonsOfKind(47);

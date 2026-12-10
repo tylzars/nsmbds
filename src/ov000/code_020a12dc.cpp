@@ -419,7 +419,7 @@ void CourseScene::AdvanceActiveState() {
     }
     AdvanceToonTable();
     if (!((u8) (gExecuteBlockedMask & 0x26))) {
-        data_02088bd8 += 1;
+        gCourseFrames += 1;
         UpdateProjectilePool();
         UpdateModelProjectilePool();
         UpdateFlagTimers();
@@ -460,7 +460,7 @@ void CourseScene::AdvanceActiveState() {
         } else {
             s32 timeLeft = gTimeRemaining;
             if (timeLeft != 0) {
-                if (data_ov000_020ca898 == 0) {
+                if (gTimeRemainingGateFlags == 0) {
                     gTimeRemaining -= 0x5c;
                     if (gTimeRemaining <= 0) {
                         gTimeRemaining = 0;
@@ -821,7 +821,7 @@ void CourseScene::AdvancePauseMenuState() {
 void CourseScene::AdvanceCourseEndState() {
     func_0200a814();
     RefreshTouchState();
-    data_02088bd8 += 1;
+    gCourseFrames += 1;
     mEmitterManagers.AdvanceEmitterManagers();
     UpdateSlotKindsOrRemoveInPool();
     UpdateTransientPool();
@@ -1103,7 +1103,7 @@ Unk020c6ddc gScaleLevelParams[4] = {
     {0x600, 0x6a0, 0x38, 0x60}, {0x600, 0x6a0, 0x38, 0x60}, {0x600, 0x500, 0x2e, 0x60}, {0x600, 0x6a0, 0x2e, 0x60}};
 Unk020c6d44 gPausePanelByPage[10] = {{1, 0}, {2, 1}, {4, 0}, {2, 1}, {2, 1}, {2, 1}, {2, 1}, {2, 1}, {3, 0}, {3, 0}};
 u8 data_ov000_020ca87c;
-u8 data_ov000_020ca898;
+u8 gTimeRemainingGateFlags;
 u8 data_ov000_020ca890;
 WorldObject *gSceneDriver;
 u32 gSavedFramePlttVramState[2];

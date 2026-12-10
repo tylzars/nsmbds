@@ -49,7 +49,7 @@ s32 Swing::TryInitOnCreate() {
     mScale.z = v2;
     mAngleAmplitude = v1.mUnk_18 << 10;
     mWaveAnglePerCall = v1.mUnk_14 << 6;
-    mWaveAngle = (u16) (v1.mUnk_10 << 12) + mWaveAnglePerCall * data_02088bd8;
+    mWaveAngle = (u16) (v1.mUnk_10 << 12) + mWaveAnglePerCall * gCourseFrames;
     mRotation.mAngleZ = MUL_FIXED12_ROUNDED(mAngleAmplitude, data_02080304[(mWaveAngle >> 4) * 2]);
     mLine.SetupFromArgs(this, 0, 0, -0x70000, 0x40000, -0x40000, mRotation.mAngleZ, 0, &mScale);
     mLine.AddToList();

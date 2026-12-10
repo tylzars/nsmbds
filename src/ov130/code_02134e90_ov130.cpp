@@ -75,7 +75,7 @@ void UnkStruct_02139140::RequestEntryScene(s32 entryIndex) {
         func_02024ab8();
         RequestObjectIfChangedWithValue(entryCode, 0, 0);
     } else {
-        func_02024ad0(&gWindowFade);
+        SetActiveObjectFade(&gWindowFade);
         gWindowFade.func_ov130_02135230(0);
         data_ov130_0213ace4 = 1;
         gNextObjectId = gMenuEntryCodes[entryIndex];
@@ -105,10 +105,10 @@ s32 UnkStruct_02139140::TryInitOnCreate() {
     u8 v1 = data_ov130_0213ace4;
     data_ov130_0213ace0 = 0;
     if (v1 != 0) {
-        func_02024ad0(&gWindowFade);
+        SetActiveObjectFade(&gWindowFade);
     }
     data_ov130_0213ace4 = 0;
-    func_02006674(1);
+    SetIrqsPerFrame(1);
     return 1;
 }
 

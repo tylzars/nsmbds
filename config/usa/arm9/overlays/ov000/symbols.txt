@@ -500,7 +500,7 @@ _ZN11TileMapView35ReplaceSixAndHighTileValuesAtRandomEP14TileRectWriter kind:fun
 _ZN11TileMapView28ReplaceSixTileValuesAtRandomEP14TileRectWriter kind:function(arm,size=0x4c) addr:0x020b5930
 _ZN11TileMapView19GetOrCreateTilePageEP14TileRectWriter kind:function(arm,size=0x14c) addr:0x020b597c
 _ZN11TileMapView23GetPathOffsetHorizontalEi kind:function(arm,size=0x10) addr:0x020b5ac8
-_ZN11TileMapView17AdvancePathScrollEP12Unk020bbbdcGP6VectorS3_i kind:function(arm,size=0x1ec) addr:0x020b5ad8
+_ZN11TileMapView17AdvancePathScrollEP13ViewTransformP6VectorS3_i kind:function(arm,size=0x1ec) addr:0x020b5ad8
 _ZN11TileMapView31AdvanceToNextPathPointIfReachedEP6Vectori kind:function(arm,size=0xb8) addr:0x020b5cc4
 _ZN11TileMapView15StartPathScrollEjt kind:function(arm,size=0x110) addr:0x020b5d7c
 _ZN11TileMapView22AdvanceToNextPathPointEP6Vectori kind:function(arm,size=0x2f0) addr:0x020b5e8c
@@ -542,7 +542,7 @@ _ZN11TileMapView16UpdateSlotScrollEP6VectorS1_h kind:function(arm,size=0x320) ad
 _Z23ComputeZoomScrollOffsetPvi kind:function(arm,size=0x78) addr:0x020b8bdc
 _Z31ComputeVerticalScrollPlusOffsetPvi kind:function(arm,size=0x20) addr:0x020b8c54
 _Z34ComputeNegatedViewBottomPlusOffsetPvi kind:function(arm,size=0x34) addr:0x020b8c74
-_Z16WriteZoomedPointPviiP6VectorP12Unk020bbbdcG kind:function(arm,size=0x80) addr:0x020b8ca8
+_Z16WriteZoomedPointPviiP6VectorP13ViewTransform kind:function(arm,size=0x80) addr:0x020b8ca8
 _ZN11TileMapView27RefreshBg3FromTopCopyHalvesEi kind:function(arm,size=0x11c) addr:0x020b8d28
 _ZN11TileMapView30RefreshBg3FromBottomCopyHalvesEi kind:function(arm,size=0x12c) addr:0x020b8e44
 _ZN11TileMapView17RefreshBg3FromTopEi kind:function(arm,size=0x78) addr:0x020b8f70
@@ -550,17 +550,17 @@ _ZN11TileMapView20RefreshBg3FromBottomEi kind:function(arm,size=0x7c) addr:0x020
 _ZN11TileMapView19func_ov000_020b9064Ei kind:function(arm,size=0x78) addr:0x020b9064
 _ZN11TileMapView19func_ov000_020b90dcEi kind:function(arm,size=0x7c) addr:0x020b90dc
 _ZN11TileMapView31RefreshBg3ParallaxAndSwapHalvesEi kind:function(arm,size=0x1ac) addr:0x020b9158
-_ZN11TileMapView20UpdateVerticalScrollEP12Unk020bbbdcGP6Vectori kind:function(arm,size=0x124) addr:0x020b9304
-_ZN11TileMapView19func_ov000_020b9428EP12Unk020bbbdcGii kind:function(arm,size=0x22c) addr:0x020b9428
+_ZN11TileMapView20UpdateVerticalScrollEP13ViewTransformP6Vectori kind:function(arm,size=0x124) addr:0x020b9304
+_ZN11TileMapView19func_ov000_020b9428EP13ViewTransformii kind:function(arm,size=0x22c) addr:0x020b9428
 _ZN11TileMapView21ApproachFollowOffsetsEi kind:function(arm,size=0x1cc) addr:0x020b9654
 _ZN11TileMapView22AdvanceVerticalCatchUpEii kind:function(arm,size=0xe0) addr:0x020b9820
-_ZN11TileMapView19func_ov000_020b9900EP12Unk020bbbdcGii kind:function(arm,size=0xf8) addr:0x020b9900
+_ZN11TileMapView19func_ov000_020b9900EP13ViewTransformii kind:function(arm,size=0xf8) addr:0x020b9900
 _ZN11TileMapView25AdvanceHorizontalToTargetEP6Vectori kind:function(arm,size=0xb0) addr:0x020b99f8
-_ZN11TileMapView22UpdateHorizontalScrollEP12Unk020bbbdcGP6VectorS3_i kind:function(arm,size=0x21c) addr:0x020b9aa8
+_ZN11TileMapView22UpdateHorizontalScrollEP13ViewTransformP6VectorS3_i kind:function(arm,size=0x21c) addr:0x020b9aa8
 _ZN11TileMapView24AdvanceHorizontalCatchUpEiii kind:function(arm,size=0x14c) addr:0x020b9cc4
 _ZN11TileMapView21AdvanceHorizontalLeadEiP6Vectori kind:function(arm,size=0x148) addr:0x020b9e10
 _ZN11TileMapView22AdvanceKeyScrollOffsetEi kind:function(arm,size=0x25c) addr:0x020b9f58
-_ZN11TileMapView19func_ov000_020ba1b4EP12Unk020bbbdcGii kind:function(arm,size=0x188) addr:0x020ba1b4
+_ZN11TileMapView19func_ov000_020ba1b4EP13ViewTransformii kind:function(arm,size=0x188) addr:0x020ba1b4
 _ZN11TileMapView30RefreshBg1FromTopAndBg1ControlEi kind:function(arm,size=0x160) addr:0x020ba33c
 _ZN11TileMapView33RefreshBg1FromBottomAndBg1ControlEi kind:function(arm,size=0x168) addr:0x020ba49c
 _ZN11TileMapView17RefreshBg1FromTopEi kind:function(arm,size=0x78) addr:0x020ba604
@@ -789,7 +789,7 @@ data_ov000_020c4ec0 kind:data(any) addr:0x020c4ec0
 gSignByDirection kind:data(any) addr:0x020c4ec4
 gFacingAngleY kind:data(any) addr:0x020c4ec8
 data_ov000_020c4ecc kind:data(any) addr:0x020c4ecc
-data_ov000_020c4ed0 kind:data(any) addr:0x020c4ed0
+gRotateYawPerCallByFacing kind:data(any) addr:0x020c4ed0
 gSideVelocityX kind:data(any) addr:0x020c4ed4
 data_ov000_020c4ed8 kind:data(any) addr:0x020c4ed8
 data_ov000_020c4ee0 kind:data(any) addr:0x020c4ee0
@@ -1280,7 +1280,7 @@ data_ov000_020ca888 kind:bss(size=0x1) addr:0x020ca888
 gFadeOutRequestedSlotBits kind:bss(size=0x1) addr:0x020ca88c
 data_ov000_020ca890 kind:bss(size=0x1) addr:0x020ca890
 data_ov000_020ca894 kind:bss(size=0x1) addr:0x020ca894
-data_ov000_020ca898 kind:bss(size=0x1) addr:0x020ca898
+gTimeRemainingGateFlags kind:bss(size=0x1) addr:0x020ca898
 gMenuChoiceIndex kind:bss(size=0x1) addr:0x020ca89c
 gMenuCursorRow kind:bss(size=0x1) addr:0x020ca8a0
 gMenuPage kind:bss(size=0x1) addr:0x020ca8a4
@@ -1429,7 +1429,7 @@ gZoomFactorMax kind:bss addr:0x020cae24
 @8640 kind:bss addr:0x020cae44 local
 data_ov000_020cae50 kind:bss addr:0x020cae50
 gSlotRectLeftRightFixed kind:bss addr:0x020cae60
-data_ov000_020cae70 kind:bss addr:0x020cae70
+gSlotRectTopBottomNegatedFixed kind:bss addr:0x020cae70
 data_ov000_020cae80 kind:bss addr:0x020cae80
 data_ov000_020cae98 kind:bss addr:0x020cae98
 gSlotViewCenterPos kind:bss addr:0x020caeb8

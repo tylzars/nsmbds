@@ -244,7 +244,7 @@ void RoundBanner::AdvanceStart() {
             gExecuteBlockedMask &= ~2;
             data_ov000_020ca8d0 |= 0x2000;
         }
-        data_ov000_020ca898 &= ~1;
+        gTimeRemainingGateFlags &= ~1;
         mStep = 6;
         mTimer = 1;
         return;

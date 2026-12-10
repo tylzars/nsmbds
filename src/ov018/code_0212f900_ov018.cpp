@@ -323,7 +323,7 @@ BOOL Bosspuku::AdvanceUntilBitSet(s32 a) {
             mViewLeftX = gViewLeft[0];
             mViewRightX = mViewLeftX + 0x100000;
             data_ov000_020ca880 &= ~1;
-            data_ov000_020ca898 &= ~0x10;
+            gTimeRemainingGateFlags &= ~0x10;
             SetCurrentFunc(&Bosspuku::AdvanceMoveBetweenLimits, 0);
             for (s32 i = 0; i < 4; i++) {
                 mActorActive[i] = 0;

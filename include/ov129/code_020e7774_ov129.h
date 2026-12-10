@@ -4,7 +4,7 @@
 #include "ov127/code_02099c38_ov127.h"
 #include "ov127/data_ov127.h"
 
-struct Unk020247c8;
+struct OamRecord;
 class MultiFindScene;
 
 s32 StartOrRenewEntryId(s32 entryId, s32 b, s32 c, s16 frameCount);

@@ -642,7 +642,7 @@ BOOL Gasagoso::AdvanceReverseFacingToJump() {
             mVelocity.y = v2;
             v2 = 1;
         }
-        if (AdvanceRotationToLimit(gFacingAngleY, data_ov000_020c4ed0) != 0 && v2 != 0) {
+        if (AdvanceRotationToLimit(gFacingAngleY, gRotateYawPerCallByFacing) != 0 && v2 != 0) {
             SetCurrentFunc(&gJumpFuncEntry);
         }
         mColliderOffsetHorizontal = 0;
@@ -771,7 +771,7 @@ BOOL Gasagoso::AdvanceReverseFacingToMove() {
         if (mMainTileContact.RefreshTopContactWithLine() != 0) {
             mVelocity.y = 0;
         }
-        if (AdvanceRotationToLimit(gFacingAngleY, data_ov000_020c4ed0) != 0) {
+        if (AdvanceRotationToLimit(gFacingAngleY, gRotateYawPerCallByFacing) != 0) {
             if (mIsAtWall != 0) {
                 mReverseTimer = 0x10;
             } else {

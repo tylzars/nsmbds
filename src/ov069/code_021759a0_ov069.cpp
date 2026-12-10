@@ -361,7 +361,7 @@ void Gorem::RefreshHeadBoundsFromNode() {
 
 BOOL Gorem::AdvanceRotationIfRotating() {
     if (mRotatingToLimit != 0) {
-        if (AdvanceRotationToLimit(gFacingAngleY, data_ov000_020c4ed0) != 0) {
+        if (AdvanceRotationToLimit(gFacingAngleY, gRotateYawPerCallByFacing) != 0) {
             mRotatingToLimit = 0;
             return TRUE;
         }
@@ -772,7 +772,7 @@ BOOL Gorem::AdvanceFlipFacingAndRotate() {
             CreateLandingEmitterIfAirborne();
         }
         if ((mMainTileContact.mContactFlags & TILE_CONTACT_TOP_MASK) != 0) {
-            if (AdvanceRotationToLimit(gFacingAngleY, data_ov000_020c4ed0) != 0) {
+            if (AdvanceRotationToLimit(gFacingAngleY, gRotateYawPerCallByFacing) != 0) {
                 SetCurrentFunc(&gStrideFuncEntry);
                 mStrideTimer = ((AdvanceRandomAndSetCallerWrapper() >> 16) & 0x1f) + 0x30;
             }

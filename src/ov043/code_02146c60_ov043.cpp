@@ -121,7 +121,7 @@ BOOL UnkStruct_02148b1c::AdvanceTiltBonesUntilPlayerNear(s32 a) {
                     nearestPlayerPtr->StartGoalJumpSurpriseOrFacingZero(1);
                     data_ov000_020ca880 = data_ov000_020ca880 | 1;
                     StopSeqAndClearRequest(30);
-                    data_ov000_020ca898 = data_ov000_020ca898 | 0x10;
+                    gTimeRemainingGateFlags = gTimeRemainingGateFlags | 0x10;
                     data_ov000_020ca8d0 = data_ov000_020ca8d0 | 0x8000;
                     s32 zoneRect[4];
                     FindZoneRectById(0, zoneRect);
@@ -258,7 +258,7 @@ BOOL UnkStruct_02148b1c::AdvanceRotateToFirstAngle(s32 a) {
         mStateCounter = 0;
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (step != -1) {
-        mKoopaJrRotation.mAngleY = mKoopaJrRotation.mAngleY + data_ov000_020c4ed0[0];
+        mKoopaJrRotation.mAngleY = mKoopaJrRotation.mAngleY + gRotateYawPerCallByFacing[0];
         if (mKoopaJrRotation.mAngleY == gFacingAngleY[0]) {
             SetCurrentFunc(&UnkStruct_02148b1c::AdvancePotSequence, 0);
         }
@@ -371,7 +371,7 @@ BOOL UnkStruct_02148b1c::AdvanceRotateToSecondAngle(s32 a) {
         mKoopaJrModel.StartAnimation(3, 0, 0x800, 0);
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (step != -1) {
-        mKoopaJrRotation.mAngleY = mKoopaJrRotation.mAngleY + data_ov000_020c4ed0[1];
+        mKoopaJrRotation.mAngleY = mKoopaJrRotation.mAngleY + gRotateYawPerCallByFacing[1];
         if (mKoopaJrRotation.mAngleY == -0x4000) {
             SetCurrentFunc(&UnkStruct_02148b1c::AdvanceUntilSignaled, 0);
         }

@@ -28,23 +28,23 @@
 #include "code_01ffc968.h"
 
 static inline Unk020e561cFn data_ov129_02119fec_inline() {
-    return &UnkStruct_020e561c::AdvanceRun;
+    return &MultiJumpScene::AdvanceRun;
 }
 
 static inline Unk020e561cFn data_ov129_02119ffc_inline() {
-    return &UnkStruct_020e561c::NopHandler;
+    return &MultiJumpScene::NopHandler;
 }
 
 static inline Unk020e561cFn data_ov129_02119ff4_inline() {
-    return &UnkStruct_020e561c::AdvanceCountdownThenStartRun;
+    return &MultiJumpScene::AdvanceCountdownThenStartRun;
 }
 
 static inline Unk020e561cFn data_ov129_0211a004_inline() {
-    return &UnkStruct_020e561c::AdvanceUntilAllHiddenThenShowResult;
+    return &MultiJumpScene::AdvanceUntilAllHiddenThenShowResult;
 }
 
 static inline Unk020e561cFn data_ov129_02119fe4_inline() {
-    return &UnkStruct_020e561c::AdvanceFinishTimerThenStartResult;
+    return &MultiJumpScene::AdvanceFinishTimerThenStartResult;
 }
 
 s32 data_ov129_0211a00c[4] = {0x13, 0x1c, 0x11, 0x2f};
@@ -59,7 +59,7 @@ UnkStruct_020e589c::UnkStruct_020e589c() {}
 UnkStruct_020e58d4::UnkStruct_020e58d4() {}
 
 Process *func_ov129_020e701c(void) {
-    return new UnkStruct_020e561c();
+    return new MultiJumpScene();
 }
 
 void StartContactCounterTokens(MultiCharacter *addCharacter, MultiCharacter *removeCharacter) {
@@ -80,7 +80,7 @@ void RemoveFromCounterAndStartToken(MultiCharacter *character) {
     StartFallOutCounterRemoveToken(startPos, character->GetPlayerIndex());
 }
 
-void UnkStruct_020e561c::ResetForStartCode(s32 a) {
+void MultiJumpScene::ResetForStartCode(s32 a) {
     ShowLocalCharacterIndicator();
     ResetCharacters();
     gFloaterCount = 3;
@@ -115,11 +115,11 @@ void UnkStruct_020e561c::ResetForStartCode(s32 a) {
     StartCountdown();
 }
 
-s32 UnkStruct_020e561c::TryAllowSceneFinish(s32 a) {
+s32 MultiJumpScene::TryAllowSceneFinish(s32 a) {
     return 1;
 }
 
-void UnkStruct_020e561c::LoadMainBg2() {
+void MultiJumpScene::LoadMainBg2() {
     void *bg2Chars = LoadFileToHeapAndStoreCache(FILE_JUMP_D_2D_MG_BG_JUMP_NCG_BIN);
     void *bg2Screen = LoadFileToHeapAndStoreCache(FILE_JUMP_D_2D_MG_BG_JUMP_NSC_BIN);
     void *backgroundPalette = LoadFileToHeapAndStoreCache(FILE_JUMP_D_2D_MG_BG_JUMP_NCL_BIN);
@@ -136,7 +136,7 @@ void UnkStruct_020e561c::LoadMainBg2() {
     FreeBlockIfNotNull(backgroundPalette);
 }
 
-s32 UnkStruct_020e561c::TryInitOnCreate() {
+s32 MultiJumpScene::TryInitOnCreate() {
     void *objChars = LoadFileToHeapAndStoreCache(FILE_JUMP_US_D_2D_MG_JUMP_NCG_BIN);
     void *objPalette = LoadFileToHeapAndStoreCache(FILE_JUMP_D_2D_MGVS_JUMP_NCL_BIN);
     UncompressToHalfwords(objChars, OBJ_VRAM_PTR);
@@ -188,7 +188,7 @@ s32 UnkStruct_020e561c::TryInitOnCreate() {
     return TRUE;
 }
 
-void UnkStruct_020e561c::StartCountdown() {
+void MultiJumpScene::StartCountdown() {
     mTimer = 120;
     mSecondsRemaining = 60;
     mSecondFrames = 0;
@@ -197,7 +197,7 @@ void UnkStruct_020e561c::StartCountdown() {
     mHandlerFunc = data_ov129_02119ff4_inline();
 }
 
-void UnkStruct_020e561c::AdvanceCountdownThenStartRun() {
+void MultiJumpScene::AdvanceCountdownThenStartRun() {
     mTimer--;
     if (mTimer == 0) {
         PlaceCharactersAndStartLaunch();
@@ -206,13 +206,13 @@ void UnkStruct_020e561c::AdvanceCountdownThenStartRun() {
     AdvanceFloatersAndPushApart();
 }
 
-void UnkStruct_020e561c::StartRun() {
+void MultiJumpScene::StartRun() {
     mTimer = 240;
     mPenMarkers.ShowMarkers(-1);
     mHandlerFunc = data_ov129_02119fec_inline();
 }
 
-void UnkStruct_020e561c::AdvanceRun() {
+void MultiJumpScene::AdvanceRun() {
     s32 countBefore = gScore;
     mScrollY += mScrollYPerCall;
     s32 isLaunchDue = 0;
@@ -279,14 +279,14 @@ void UnkStruct_020e561c::AdvanceRun() {
     }
 }
 
-void UnkStruct_020e561c::StartFinishTimer() {
+void MultiJumpScene::StartFinishTimer() {
     mTimer = 32;
     SetLowMusicTargetBigStepFlagOn();
     mPenMarkers.HideMarkers(-1);
     mHandlerFunc = data_ov129_02119fe4_inline();
 }
 
-void UnkStruct_020e561c::AdvanceFinishTimerThenStartResult() {
+void MultiJumpScene::AdvanceFinishTimerThenStartResult() {
     mScrollY += mScrollYPerCall;
     AdvanceFloatersAndPushApart();
     AdvanceCharactersAndContacts();
@@ -309,7 +309,7 @@ void UnkStruct_020e561c::AdvanceFinishTimerThenStartResult() {
     mHandlerFunc = data_ov129_0211a004_inline();
 }
 
-void UnkStruct_020e561c::AdvanceUntilAllHiddenThenShowResult() {
+void MultiJumpScene::AdvanceUntilAllHiddenThenShowResult() {
     if (DoAllCharactersHidden() && IsEveryFloaterParked()) {
         if (mEntriesAndCounters.DoCounterValuesMatch()) {
             StartLiveSceneState(12);
@@ -324,9 +324,9 @@ void UnkStruct_020e561c::AdvanceUntilAllHiddenThenShowResult() {
     AdvanceCharactersAndContacts();
 }
 
-void UnkStruct_020e561c::NopHandler() {}
+void MultiJumpScene::NopHandler() {}
 
-s32 UnkStruct_020e561c::AdvanceOnExecute() {
+s32 MultiJumpScene::AdvanceOnExecute() {
     mEmitterHandle = KeepEmitterWithExpireAllKeeper(mEmitterHandle, 3, 524288, 1048576, -589824, 0);
     ParticleEmitter *v1 = func_02022a04(mEmitterHandle);
     if (v1 != NULL) {
@@ -356,7 +356,7 @@ void SetBothGlobalLights(void) {
     NNS_G3dGlbLightVector(1, secondLightVector.x, secondLightVector.y, secondLightVector.z);
 }
 
-s32 UnkStruct_020e561c::DrawObject() {
+s32 MultiJumpScene::DrawObject() {
     PlaneVector *entriesOffset = &mEntriesAndCounters.mOffset;
     s32 secondsHorizontal = (entriesOffset->mX >> 12) + 128;
     s32 screenOffset = GetScreenGap();
@@ -375,7 +375,7 @@ s32 UnkStruct_020e561c::DrawObject() {
     return 1;
 }
 
-s32 UnkStruct_020e561c::Release() {
+s32 MultiJumpScene::Release() {
     return 1;
 }
 
@@ -601,7 +601,7 @@ void UnkStruct_020e58d4::DrawLiveItem() {
     DrawNumberByDivision(swayedHorizontal + 16, positionVertical, 5, -1, -1, 0, glyphBase);
 }
 
-s32 UnkStruct_020e561c::TryContinueVBlankWrite() {
+s32 MultiJumpScene::TryContinueVBlankWrite() {
     if (!MultiCameraScene::TryContinueVBlankWrite()) {
         return 0;
     }
@@ -659,4 +659,4 @@ UnkStruct_020e5864::~UnkStruct_020e5864() {}
 
 UnkStruct_020e582c::~UnkStruct_020e582c() {}
 
-inline UnkStruct_020e561c::~UnkStruct_020e561c() {}
+inline MultiJumpScene::~MultiJumpScene() {}

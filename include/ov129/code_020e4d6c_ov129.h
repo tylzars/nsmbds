@@ -88,13 +88,13 @@ public:
     /* 46 */ u8 pad_46[0x2];
 };
 
-class UnkStruct_020e561c;
-typedef void (UnkStruct_020e561c::*Unk020e561cFn)();
+class MultiJumpScene;
+typedef void (MultiJumpScene::*Unk020e561cFn)();
 
-class UnkStruct_020e561c : public MultiCameraScene {
+class MultiJumpScene : public MultiCameraScene {
 public:
-    UnkStruct_020e561c() {}
-    virtual ~UnkStruct_020e561c();
+    MultiJumpScene() {}
+    virtual ~MultiJumpScene();
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
     virtual s32 AdvanceOnExecute();

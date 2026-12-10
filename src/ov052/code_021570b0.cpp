@@ -147,7 +147,7 @@ s32 OpponentSearchScreen::TryInitOnCreate() {
     mSecondTextPanel.LoadMessages(2);
     SetPage(&gInitialPage);
     mNextPageTimer = 0;
-    func_02006674(1);
+    SetIrqsPerFrame(1);
     ResetHeapAndLoadGroup(0x24);
     LoadGroupSixAndSetPlayableCountTwo();
     StartSeqUnlessCurrent(BGM_VS_SELECT, 0);
@@ -238,7 +238,7 @@ void OpponentSearchScreen::SetPage(Page *page) {
 
 void OpponentSearchScreen::EnterInitialPage() {
     void *bnblFile = AcquireHeapFileInActiveSlots(FILE_UISTUDIO_UI_O_2P_GAME_BOOT_SELECT01_D_BNBL, 0);
-    func_02004564(0, (Unk02003bf8E *) AcquireHeapFileInActiveSlots(FILE_UISTUDIO_UI_O_2P_GAME_BOOT_SELECT01_D_BNCL, 0),
+    func_02004564(0, (LayoutFile *) AcquireHeapFileInActiveSlots(FILE_UISTUDIO_UI_O_2P_GAME_BOOT_SELECT01_D_BNCL, 0),
                   bnblFile);
     reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | (gDispcntLayerBits << 8);
     reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | 0x1800;
@@ -290,7 +290,7 @@ void OpponentSearchScreen::AdvanceInitialPage() {
             isNewTouch = 0;
         }
         if (isNewTouch) {
-            pressedIndex = RectTableFindContaining(data_02085884[1], gTouchX[0], gTouchY[0]);
+            pressedIndex = RectTableFindContaining(gRectTables[1], gTouchX[0], gTouchY[0]);
         }
     }
     switch (pressedIndex) {
@@ -333,7 +333,7 @@ void OpponentSearchScreen::NopDrawInitialPage() {}
 void OpponentSearchScreen::EnterSecondPage() {
     void *bnblFile = AcquireHeapFileInActiveSlots(FILE_UISTUDIO_UI_O_2P_GAME_BOOT_SELECT02_D_BNBL, 0);
     s32 messageIndex;
-    func_02004564(0, (Unk02003bf8E *) AcquireHeapFileInActiveSlots(FILE_UISTUDIO_UI_O_2P_GAME_BOOT_SELECT02_D_BNCL, 0),
+    func_02004564(0, (LayoutFile *) AcquireHeapFileInActiveSlots(FILE_UISTUDIO_UI_O_2P_GAME_BOOT_SELECT02_D_BNCL, 0),
                   bnblFile);
     reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | (gDispcntLayerBits << 8);
     reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | 0x1800;
@@ -382,7 +382,7 @@ void OpponentSearchScreen::AdvanceSecondPage() {
             isNewTouch = 0;
         }
         if (isNewTouch) {
-            pressedIndex = RectTableFindContaining(data_02085884[1], gTouchX[0], gTouchY[0]);
+            pressedIndex = RectTableFindContaining(gRectTables[1], gTouchX[0], gTouchY[0]);
         }
     }
     switch (pressedIndex) {
@@ -451,7 +451,7 @@ void OpponentSearchScreen::AdvanceThirdPage() {
     }
     if ((data_02087650[data_02087634].mPressedBits & 2) != 0 ||
         ((gTouchDown[0] != 0 && gTouchChanged[0] != 0) ? (1) : (0)) &&
-            RectTableFindContaining(data_02085884[1], gTouchX[0], gTouchY[0]) == 2) {
+            RectTableFindContaining(gRectTables[1], gTouchX[0], gTouchY[0]) == 2) {
         mIsGoingBack = 1;
         mButtons[2].StartNudge();
         RequestPageAndStartTimer(&gSecondPage, 30, 1);
@@ -559,7 +559,7 @@ void OpponentSearchScreen::AdvanceFourthPage() {
                     isNewTouch = 0;
                 }
                 if (isNewTouch) {
-                    pressedIndex = RectTableFindContaining(data_02085884[1], gTouchX[0], gTouchY[0]);
+                    pressedIndex = RectTableFindContaining(gRectTables[1], gTouchX[0], gTouchY[0]);
                 }
             }
             switch (pressedIndex) {
@@ -646,7 +646,7 @@ void OpponentSearchScreen::AdvanceEntryRequestPage() {
     mTextPanel.AdvanceCycle();
     if ((data_02087650[data_02087634].mPressedBits & 2) != 0 ||
         ((gTouchRecords[gTouchRecordIndex].mDown != 0 && gTouchRecords[gTouchRecordIndex].mDownChanged != 0 ? 1 : 0) &&
-         RectTableFindContaining(data_02085884[1], gTouchRecords[gTouchRecordIndex].mX,
+         RectTableFindContaining(gRectTables[1], gTouchRecords[gTouchRecordIndex].mX,
                                  gTouchRecords[gTouchRecordIndex].mY) == 2)) {
         mIsGoingBack = 1;
         mButtons[2].StartNudge();

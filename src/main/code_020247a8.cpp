@@ -13,10 +13,10 @@ const u8 data_02026cd4[12] = {0x8, 0x10, 0x20, 0x40, 0x8, 0x8, 0x10, 0x20, 0x10,
 
 void InitScreenOamBuffers(void) {
     if (gOamBufferFirstScreen == 0) {
-        gOamBufferFirstScreen = (Unk020247c8 *) func_02044a8c(0x400, 32);
+        gOamBufferFirstScreen = (OamRecord *) func_02044a8c(0x400, 32);
     }
     if (gOamBufferSecondScreen == 0) {
-        gOamBufferSecondScreen = (Unk020247c8 *) func_02044a8c(0x400, 32);
+        gOamBufferSecondScreen = (OamRecord *) func_02044a8c(0x400, 32);
     }
     ResetScreenOamBuffers();
 }
@@ -45,7 +45,7 @@ void FlushScreenOamBuffers(void) {
 }
 
 void ResetScreenOamBuffers(void) {
-    Unk020247c8 *p = gOamBufferFirstScreen;
+    OamRecord *p = gOamBufferFirstScreen;
     p->mUnk_00 = 0xc0;
     p->mUnk_04 = 0;
     MIi_CpuCopy32(gOamBufferFirstScreen, gOamBufferFirstScreen + 1, 24);
@@ -64,7 +64,7 @@ static inline u32 func_020247c8_inline(s32 k, s32 j, u32 b) {
 void AddCenteredScreenOamEntry(u32 screenIndex, u32 centerX, u32 centerY, u32 tile, u32 palette, s32 attributes,
                                u32 priority) {
     s32 j;
-    Unk020247c8 *entry;
+    OamRecord *entry;
     s32 *countPtr;
     s32 k;
     if (screenIndex == 0) {
@@ -101,8 +101,8 @@ u8 GetOamHeight(u32 shape, u32 size) {
 #pragma thumb off
 
 u8 data_0208b5f8;
-Unk020247c8 *gOamBufferFirstScreen;
-Unk020247c8 *gOamBufferSecondScreen;
+OamRecord *gOamBufferFirstScreen;
+OamRecord *gOamBufferSecondScreen;
 s32 data_0208b610;
 s32 data_0208b5fc;
 s32 data_0208b60c;

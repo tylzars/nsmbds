@@ -13,7 +13,7 @@
 struct ProcessKindRecord;
 
 class Wakaba;
-typedef BOOL (Wakaba::*Unk0217c6b8Fn)();
+typedef BOOL (Wakaba::*WakabaFn)();
 
 class Collider;
 
@@ -47,7 +47,7 @@ public:
     BOOL AdvanceHoldBeforeEntry();
     void UpdateSegmentPositions();
     BOOL AdvanceCurrentFuncOrDefault();
-    BOOL SetCurrentFunc(Unk0217c6b8Fn *a);
+    BOOL SetCurrentFunc(WakabaFn *a);
 
     /* 4a0 */ ModelRender mSideModel;
     /* 530 */ ModelRender mSegmentModel;
@@ -68,8 +68,8 @@ public:
     /* 1295 */ s8 mTailPathLag;
     /* 1296 */ u8 pad_1296[2];
     /* 1298 */ Collider mBodyCollider;
-    /* 1348 */ Unk0217c6b8Fn *mCurrentFuncEntry;
-    /* 134c */ Unk0217c6b8Fn *mPrevFuncEntry;
+    /* 1348 */ WakabaFn *mCurrentFuncEntry;
+    /* 134c */ WakabaFn *mPrevFuncEntry;
     /* 1350 */ Vector mTailPos;
     /* 1360 */ Vector mEntryAcceleration;
     /* 1370 */ Vector mSegmentPositions[3];
@@ -117,11 +117,11 @@ struct Unk0217c690 {
 
 extern Unk0217c690 gPathDirectionByFacing[4];
 extern ProcessKindRecord gWakabaRecord;
-extern Unk0217c6b8Fn gLookAroundAfterEntryFuncEntry;
-extern Unk0217c6b8Fn gFallFuncEntry;
-extern Unk0217c6b8Fn gCrawlFuncEntry;
-extern Unk0217c6b8Fn gLandingFuncEntry;
-extern Unk0217c6b8Fn gDefeatedFallFuncEntry;
-extern Unk0217c6b8Fn gEntryMoveFuncEntry;
-extern Unk0217c6b8Fn gLookAroundAfterLandingFuncEntry;
-extern Unk0217c6b8Fn gHoldBeforeEntryFuncEntry;
+extern WakabaFn gLookAroundAfterEntryFuncEntry;
+extern WakabaFn gFallFuncEntry;
+extern WakabaFn gCrawlFuncEntry;
+extern WakabaFn gLandingFuncEntry;
+extern WakabaFn gDefeatedFallFuncEntry;
+extern WakabaFn gEntryMoveFuncEntry;
+extern WakabaFn gLookAroundAfterLandingFuncEntry;
+extern WakabaFn gHoldBeforeEntryFuncEntry;

@@ -662,7 +662,7 @@ BOOL SandWorm::AdvanceIntroEnd() {
             StartDefaultActionWithGroundMove(GetObjectBySlot(mGrabbedSlot));
             mUnk_97e = 0;
             data_ov000_020ca880 &= ~1;
-            data_ov000_020ca898 &= ~0x10;
+            gTimeRemainingGateFlags &= ~0x10;
         }
         if (mHandlerTimer != 0) {
             mHandlerTimer--;

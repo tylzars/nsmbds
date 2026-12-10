@@ -545,7 +545,7 @@ extern const s32 data_ov000_020c21e0[54];
 extern const u16 data_ov000_020c22b8[326];
 extern s16 data_ov000_020c4ecc[2];
 extern u8 data_ov000_020c4ec0[4];
-extern s16 data_ov000_020c4ed0[2];
+extern s16 gRotateYawPerCallByFacing[2];
 extern s8 gSignByDirection[4];
 extern s16 gSideVelocityX[2];
 extern s16 gFacingAngleY[2];

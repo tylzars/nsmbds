@@ -201,7 +201,7 @@ void func_02006690(void) {
     data_02085acc |= 4;
 }
 
-void func_02006674(s32 a) {
+void SetIrqsPerFrame(s32 a) {
     gIrqsPerFrame = a;
     data_02039810 = a;
 }

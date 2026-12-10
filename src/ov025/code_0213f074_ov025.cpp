@@ -394,7 +394,7 @@ BOOL Gesso::AdvanceNormalState() {
     s32 v1 = 0x800;
     if (mVisible != 0) {
         s32 scaleY = mScale.y;
-        mScale.y = (data_02088bd8 & 0x20) != 0 ? scaleY + 0x20 : scaleY - 0x20;
+        mScale.y = (gCourseFrames & 0x20) != 0 ? scaleY + 0x20 : scaleY - 0x20;
         if (mKindNumber == PROCESS_KIND_GESSO) {
             if (mDetachTimer != 0) {
                 mDetachTimer = mDetachTimer - 1;

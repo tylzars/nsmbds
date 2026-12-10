@@ -68,12 +68,12 @@ typedef struct Unk02057268B {
     /* 10 */ NNSG2dFontCodeMap *mUnk_10;
 } Unk02057268B;
 
-typedef struct Unk02057268 {
+typedef struct NNSG2dFont {
     /* 00 */ Unk02057268B *mUnk_00;
     /* 04 */ u16 (*mUnk_04)(u16 **);
     /* 08 */ u16 mUnk_08;
     /* 0a */ u16 mUnk_0a;
-} Unk02057268;
+} NNSG2dFont;
 
 typedef struct Unk02057430A {
     /* 00 */ u32 mUnk_00;
@@ -101,12 +101,12 @@ s32 NNS_GfdFreeFrmPlttVram(void);
 u32 NNS_GfdAllocFrmPlttVram(u32 szByte, u32 bPltt4, u32 allocFrom);
 void NNS_GfdInitFrmPlttVramManager(u32 szByte, u32 useAsDefault);
 Unk02057210A *FindPartByTag(NNSiFndArchiveHeader *a, u32 b);
-void *NNS_G2dFontGetCharWidthsFromIndex(Unk02057268 *pFont, u32 idx);
-u16 NNS_G2dFontFindGlyphIndex(Unk02057268 *pFont, u32 code);
-void NNS_G2dFontInitUTF16(Unk02057268 *pFont, void *pNftrFile);
+void *NNS_G2dFontGetCharWidthsFromIndex(NNSG2dFont *pFont, u32 idx);
+u16 NNS_G2dFontFindGlyphIndex(NNSG2dFont *pFont, u32 code);
+void NNS_G2dFontInitUTF16(NNSG2dFont *pFont, void *pNftrFile);
 u16 GetGlyphIndex(NNSG2dFontCodeMap *pMap, u32 code);
 void NNSi_G2dUnpackNFT(NNSiFndArchiveHeader *file);
-u32 NNSi_G2dGetUnpackedFont(NNSiFndArchiveHeader *file, Unk02057268 *fontOut);
+u32 NNSi_G2dGetUnpackedFont(NNSiFndArchiveHeader *file, NNSG2dFont *fontOut);
 
 #ifdef __cplusplus
 }

@@ -90,7 +90,7 @@ s32 DropBinScene::TryInitOnCreate() {
     MIi_CpuClear16(512, G2S_GetBG2ScrPtr(), 2048);
     mTargetAmount = 0;
     mShownAmount = mTargetAmount;
-    func_02006674(1);
+    SetIrqsPerFrame(1);
     ResetAllRecords();
     InitBins();
     InitActor();
@@ -190,15 +190,15 @@ void DropBinScene::AdvanceDropsBinsUntilAllTouched() {
 
 static inline Unk020ce2dcGFn func_ov128_020d0940_inline();
 static inline Unk020ce2dcGFn func_ov128_020d05c8_inline();
-static inline Unk020ce2dcFn func_ov128_020cffbc_inline();
+static inline DropBinSceneIndexFn func_ov128_020cffbc_inline();
 static inline Unk020ce2dcGFn func_ov128_020d078c_inline();
 static inline Unk020ce2dcGFn func_ov128_020d0a74_inline();
-static inline Unk020ce2dcFn func_ov128_020cfd38_inline();
+static inline DropBinSceneIndexFn func_ov128_020cfd38_inline();
 static inline Unk020ce2dcGFn func_ov128_020d06d4_inline();
 static inline Unk020ce2dcGFn func_ov128_020d0aac_inline();
-static inline Unk020ce2dcFn func_ov128_020ced54_inline();
+static inline DropBinSceneIndexFn func_ov128_020ced54_inline();
 
-static inline Unk020ce2dcFn func_ov128_020cf5e0_inline() {
+static inline DropBinSceneIndexFn func_ov128_020cf5e0_inline() {
     return &DropBinScene::AdvanceBinImageAndHandleTouch;
 }
 
@@ -1216,24 +1216,24 @@ void DropBinScene::AdvanceTimerAndAlternatingOffset() {
 
 inline DropBinScene::~DropBinScene() {}
 
-static inline Unk020ce2dcFn func_ov128_020ce7b8_inline() {
+static inline DropBinSceneIndexFn func_ov128_020ce7b8_inline() {
     return &DropBinScene::AdvanceSpinnerTimerThenFall;
 }
 
-static inline Unk020ce2dcFn func_ov128_020cfd3c_inline() {
+static inline DropBinSceneIndexFn func_ov128_020cfd3c_inline() {
     return &DropBinScene::AdvanceDropIntoBin;
 }
 
-static inline Unk020ce2dcFn func_ov128_020cfdf0_inline() {
+static inline DropBinSceneIndexFn func_ov128_020cfdf0_inline() {
     return &DropBinScene::AdvanceDropSeekBin;
 }
 
 s32 data_ov128_020ff0c0[2] = {0x2d, 0x2f};
-static inline Unk020ce2dcFn func_ov128_020d01b8_inline() {
+static inline DropBinSceneIndexFn func_ov128_020d01b8_inline() {
     return &DropBinScene::AdvanceDropTimerThenFall;
 }
 
-static inline Unk020ce2dcFn func_ov128_020ce820_inline() {
+static inline DropBinSceneIndexFn func_ov128_020ce820_inline() {
     return &DropBinScene::AdvanceSpinnerRise;
 }
 
@@ -1245,7 +1245,7 @@ static inline Unk020ce2dcGFn func_ov128_020d0940_inline() {
     return &DropBinScene::AdvanceDropsBinsUntilAllTouched;
 }
 
-static inline Unk020ce2dcFn func_ov128_020ceb3c_inline() {
+static inline DropBinSceneIndexFn func_ov128_020ceb3c_inline() {
     return &DropBinScene::ClearActorImageIndex;
 }
 
@@ -1253,42 +1253,42 @@ static inline Unk020ce2dcGFn func_ov128_020d05c8_inline() {
     return &DropBinScene::AdvanceFinishAfterTimerOrTouch;
 }
 
-static inline Unk020ce2dcFn func_ov128_020cfbb0_inline() {
+static inline DropBinSceneIndexFn func_ov128_020cfbb0_inline() {
     return &DropBinScene::AdvanceDropRiseThenAddToAmount;
 }
 
-static inline Unk020ce2dcFn func_ov128_020ceb54_inline() {
+static inline DropBinSceneIndexFn func_ov128_020ceb54_inline() {
     return &DropBinScene::AdvanceActorCycleThenTimer;
 }
 
-static inline Unk020ce2dcFn func_ov128_020cf504_inline() {
+static inline DropBinSceneIndexFn func_ov128_020cf504_inline() {
     return &DropBinScene::AdvanceBinJump;
 }
 
-Unk020ce2dcFn gDropStateAdvanceFuncs[6] = {func_ov128_020d01b8_inline(), func_ov128_020cffbc_inline(),
-                                           func_ov128_020cfdf0_inline(), func_ov128_020cfd3c_inline(),
-                                           func_ov128_020cfd38_inline(), func_ov128_020cfbb0_inline()};
+DropBinSceneIndexFn gDropStateAdvanceFuncs[6] = {func_ov128_020d01b8_inline(), func_ov128_020cffbc_inline(),
+                                                 func_ov128_020cfdf0_inline(), func_ov128_020cfd3c_inline(),
+                                                 func_ov128_020cfd38_inline(), func_ov128_020cfbb0_inline()};
 
-static inline Unk020ce2dcFn func_ov128_020cf4f0_inline() {
+static inline DropBinSceneIndexFn func_ov128_020cf4f0_inline() {
     return &DropBinScene::func_ov128_020cf4f0;
 }
 
-static inline Unk020ce2dcFn func_ov128_020cffbc_inline() {
+static inline DropBinSceneIndexFn func_ov128_020cffbc_inline() {
     return &DropBinScene::AdvanceDropFallThroughRows;
 }
 
-static inline Unk020ce2dcFn func_ov128_020cea58_inline() {
+static inline DropBinSceneIndexFn func_ov128_020cea58_inline() {
     return &DropBinScene::AdvanceActorSequenceAndUnblock;
 }
 
-Unk020ce2dcFn gBinStateAdvanceFuncs[3] = {func_ov128_020cf5e0_inline(), func_ov128_020cf504_inline(),
-                                          func_ov128_020cf4f0_inline()};
+DropBinSceneIndexFn gBinStateAdvanceFuncs[3] = {func_ov128_020cf5e0_inline(), func_ov128_020cf504_inline(),
+                                                func_ov128_020cf4f0_inline()};
 
 static inline Unk020ce2dcGFn func_ov128_020d078c_inline() {
     return &DropBinScene::AdvanceDropsBinsThenSetLatestValue;
 }
 
-static inline Unk020ce2dcFn func_ov128_020ce8e8_inline() {
+static inline DropBinSceneIndexFn func_ov128_020ce8e8_inline() {
     return &DropBinScene::func_ov128_020ce8e8;
 }
 
@@ -1296,17 +1296,17 @@ static inline Unk020ce2dcGFn func_ov128_020d0a74_inline() {
     return &DropBinScene::AdvanceDropsAndBinsBeforeTouch;
 }
 
-static inline Unk020ce2dcFn func_ov128_020cec44_inline() {
+static inline DropBinSceneIndexFn func_ov128_020cec44_inline() {
     return &DropBinScene::AdvanceActorSequenceThenNextState;
 }
 
-static inline Unk020ce2dcFn func_ov128_020cfd38_inline() {
+static inline DropBinSceneIndexFn func_ov128_020cfd38_inline() {
     return &DropBinScene::func_ov128_020cfd38;
 }
 
-Unk020ce2dcFn gActorStateAdvanceFuncs[5] = {func_ov128_020ced54_inline(), func_ov128_020cec44_inline(),
-                                            func_ov128_020ceb54_inline(), func_ov128_020ceb3c_inline(),
-                                            func_ov128_020cea58_inline()};
+DropBinSceneIndexFn gActorStateAdvanceFuncs[5] = {func_ov128_020ced54_inline(), func_ov128_020cec44_inline(),
+                                                  func_ov128_020ceb54_inline(), func_ov128_020ceb3c_inline(),
+                                                  func_ov128_020cea58_inline()};
 
 static inline Unk020ce2dcGFn func_ov128_020d06d4_inline() {
     return &DropBinScene::AdvanceTimerThenBlankBinTiles;
@@ -1316,13 +1316,13 @@ static inline Unk020ce2dcGFn func_ov128_020d0aac_inline() {
     return &DropBinScene::NopHandler;
 }
 
-static inline Unk020ce2dcFn func_ov128_020ced54_inline() {
+static inline DropBinSceneIndexFn func_ov128_020ced54_inline() {
     return &DropBinScene::AdvanceActorTimer;
 }
 
-static inline Unk020ce2dcFn func_ov128_020ce5fc_inline() {
+static inline DropBinSceneIndexFn func_ov128_020ce5fc_inline() {
     return &DropBinScene::AdvanceSpinnerFall;
 }
 
-Unk020ce2dcFn gSpinnerStateAdvanceFuncs[4] = {func_ov128_020ce8e8_inline(), func_ov128_020ce820_inline(),
-                                              func_ov128_020ce7b8_inline(), func_ov128_020ce5fc_inline()};
+DropBinSceneIndexFn gSpinnerStateAdvanceFuncs[4] = {func_ov128_020ce8e8_inline(), func_ov128_020ce820_inline(),
+                                                    func_ov128_020ce7b8_inline(), func_ov128_020ce5fc_inline()};

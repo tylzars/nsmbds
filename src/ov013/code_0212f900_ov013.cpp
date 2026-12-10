@@ -1423,7 +1423,7 @@ BOOL KoopaNew::AdvanceFallToGround(s32 a) {
 void KoopaNew::func_ov013_0213694c() {
     StartDefaultActionWithGroundMove(GetObjectBySlot(0));
     data_ov000_020ca880 &= ~1;
-    data_ov000_020ca898 &= ~0x10;
+    gTimeRemainingGateFlags &= ~0x10;
 }
 
 BOOL KoopaNew::AdvanceIntroLandingFirstKind(s32 a) {

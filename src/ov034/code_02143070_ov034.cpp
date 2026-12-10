@@ -290,7 +290,7 @@ BOOL Battan::AdvanceFlipFacingAndRotateYaw() {
             mVelocity.y = 0;
         }
         mMainTileContact.RefreshSideContactFlags(0, 0);
-        if (AdvanceRotationToLimit(gFacingAngleY, data_ov000_020c4ed0) != 0) {
+        if (AdvanceRotationToLimit(gFacingAngleY, gRotateYawPerCallByFacing) != 0) {
             if (mIsFastAfterFlip != 0) {
                 SetCurrentFunc(&data_ov034_02145524);
             } else {

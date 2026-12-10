@@ -92,7 +92,7 @@ s32 LiveScene::TryPassCreateGate() {
     if (!EndFadeProcess::TryPassCreateGate()) {
         return 0;
     }
-    func_02024ad0(&gWindowFade);
+    SetActiveObjectFade(&gWindowFade);
     gWindowFade.func_ov130_02135230(0);
     data_0208b588 = 0;
     data_0208b58c = 0;
@@ -214,7 +214,7 @@ void LiveScene::SetupBanksAndLoadObjFiles() {
     gSubDispcntFlags = 16;
     ResetButtonsParticlesAndTileSlots();
     RemoveButtonsOfKind(47);
-    func_02006674(1);
+    SetIrqsPerFrame(1);
 }
 
 s32 LiveScene::GetOpenCount() {

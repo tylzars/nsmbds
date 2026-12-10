@@ -6,7 +6,7 @@
 
 class Process;
 
-class UnkStruct_020f55ac;
+class DraggedActorScene;
 
 struct Decor {
     /* 00 */ s32 mPosX;

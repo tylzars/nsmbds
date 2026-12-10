@@ -8,7 +8,7 @@
 
 class Process;
 
-class UnkStruct_020f31d8;
+class RisingTargetScene;
 
 Process *func_ov128_020f5434();
 
@@ -82,12 +82,12 @@ public:
     /* 68 */ s32 mBlinkRemaining;
 };
 
-class UnkStruct_020f55ac;
-typedef void (UnkStruct_020f55ac::*Unk020f55acFn)();
+class DraggedActorScene;
+typedef void (DraggedActorScene::*Unk020f55acFn)();
 
-class UnkStruct_020f55ac : public ValueTableScene {
+class DraggedActorScene : public ValueTableScene {
 public:
-    virtual ~UnkStruct_020f55ac();
+    virtual ~DraggedActorScene();
     virtual s32 TryInitOnCreate();
     virtual s32 AdvanceOnExecute();
     virtual s32 DrawObject();

@@ -104,23 +104,23 @@ void LoadSubObjGraphicsFiles(void) {
 }
 
 void Upload1PGameInSubObjGraphics(void) {
-    gLayoutFiles[1] = (Unk02003bf8E *) FindSlotFileData(FILE_UISTUDIO_UI_O_1P_GAME_IN_D_BNCL);
-    data_02085884[1] = (Unk02055a0c *) FindSlotFileData(FILE_UISTUDIO_UI_O_1P_GAME_IN_D_BNBL);
+    gLayoutFiles[1] = (LayoutFile *) FindSlotFileData(FILE_UISTUDIO_UI_O_1P_GAME_IN_D_BNCL);
+    gRectTables[1] = (Unk02055a0c *) FindSlotFileData(FILE_UISTUDIO_UI_O_1P_GAME_IN_D_BNBL);
     MIi_CpuCopyFast(gSubObjGraphicsData, SUB_OBJ_VRAM_PTR, gSubObjGraphicsSize);
     MIi_CpuCopyFast(gSubObjPaletteData, SUB_OBJ_PLTT_PTR, gSubObjPaletteSize);
 }
 
 void UploadMenuOptionSubObjGraphics(void) {
-    gLayoutFiles[1] = (Unk02003bf8E *) FindSlotFileData(FILE_UISTUDIO_UI_O_MENU_OPTION_D_BNCL);
-    data_02085884[1] = (Unk02055a0c *) FindSlotFileData(FILE_UISTUDIO_UI_O_MENU_OPTION_D_BNBL);
+    gLayoutFiles[1] = (LayoutFile *) FindSlotFileData(FILE_UISTUDIO_UI_O_MENU_OPTION_D_BNCL);
+    gRectTables[1] = (Unk02055a0c *) FindSlotFileData(FILE_UISTUDIO_UI_O_MENU_OPTION_D_BNBL);
     MIi_CpuCopyFast(gMenuOptionGraphicsData, SUB_OBJ_VRAM_PTR, gMenuOptionGraphicsSize);
     MIi_CpuCopyFast(gMenuOptionPaletteData, SUB_OBJ_PLTT_PTR, gMenuOptionPaletteSize);
 }
 
 void UploadSubObjGraphicsAndPalette(void) {
     data_02085894[1] = (Unk02055978 *) FindSlotFileData(FILE_UISTUDIO_UI_O_1P_COURSE_SELECT_D_NCE_BNCD);
-    gLayoutFiles[1] = (Unk02003bf8E *) FindSlotFileData(FILE_UISTUDIO_UI_O_1P_COURSE_SELECT_D_BNCL);
-    data_02085884[1] = (Unk02055a0c *) FindSlotFileData(FILE_UISTUDIO_UI_O_1P_COURSE_SELECT_D_BNBL);
+    gLayoutFiles[1] = (LayoutFile *) FindSlotFileData(FILE_UISTUDIO_UI_O_1P_COURSE_SELECT_D_BNCL);
+    gRectTables[1] = (Unk02055a0c *) FindSlotFileData(FILE_UISTUDIO_UI_O_1P_COURSE_SELECT_D_BNBL);
     GXS_LoadOBJ(func_020559c0(data_02085894[1]), 0, func_020559b8(data_02085894[1]));
     MIi_CpuCopyFast(gSubObjPaletteData, SUB_OBJ_PLTT_PTR, gSubObjPaletteSize);
 }
@@ -551,10 +551,10 @@ void TileMapView::ResetSlot(Vector *b, s32 c, BOOL d) {
         AdvanceFlagFadeImagesAndBg3Cycle();
     }
     if (GetSlotRectTop(c) != 0xffff) {
-        data_ov000_020cae70[c][0] = (GetSlotRectTop(c) << 12) * -1;
+        gSlotRectTopBottomNegatedFixed[c][0] = (GetSlotRectTop(c) << 12) * -1;
     }
     if (GetSlotRectBottom(c) != 0xffff) {
-        data_ov000_020cae70[c][1] = (GetSlotRectBottom(c) << 12) * -1;
+        gSlotRectTopBottomNegatedFixed[c][1] = (GetSlotRectBottom(c) << 12) * -1;
     }
     if (GetSlotRectLeft(c) != 0xffff) {
         gSlotRectLeftRightFixed[c][0] = GetSlotRectLeft(c) << 12;
@@ -600,7 +600,7 @@ void TileMapView::ResetSlot(Vector *b, s32 c, BOOL d) {
     mRegionIndex[c] = e;
     p = func_0201f340(FindRectById(e, 0)->mUnk_09);
     if (p->mUnk_12 != 15) {
-        mUnk_7244[c].mMinVerticalTarget = -0xc0000 - data_ov000_020cae70[c][1] - (p->mUnk_12 << 16);
+        mUnk_7244[c].mMinVerticalTarget = -0xc0000 - gSlotRectTopBottomNegatedFixed[c][1] - (p->mUnk_12 << 16);
     }
     f = GetRectBg1BackgroundId(e);
     u16 u = GetBg1EntryOrFirst(f)->mHorizontalMode;
@@ -642,13 +642,13 @@ void TileMapView::ResetSlot(Vector *b, s32 c, BOOL d) {
     v.z = 0;
     RefreshViewMatrix(c);
     RefreshViewSize(c);
-    data_ov000_020cad74[c] = -data_ov000_020cae70[c][0];
-    mBottomBound[c] = -data_ov000_020cae70[c][1];
-    k = -data_ov000_020cae70[c][0];
+    data_ov000_020cad74[c] = -gSlotRectTopBottomNegatedFixed[c][0];
+    mBottomBound[c] = -gSlotRectTopBottomNegatedFixed[c][1];
+    k = -gSlotRectTopBottomNegatedFixed[c][0];
     data_ov000_020cadc4[c] = gSlotRectLeftRightFixed[c][0];
     data_ov000_020cadf4[c] = gSlotRectLeftRightFixed[c][1];
     mPrevTopTarget[c] = k;
-    mPrevBottomTarget[c] = -data_ov000_020cae70[c][1];
+    mPrevBottomTarget[c] = -gSlotRectTopBottomNegatedFixed[c][1];
     mPrevLeftTarget[c] = gSlotRectLeftRightFixed[c][0];
     mPrevRightTarget[c] = gSlotRectLeftRightFixed[c][1];
     mPrevLeadPosition[c] = 0;

@@ -24,7 +24,7 @@ BOOL LoadWakabaFiles(void) {
     return TRUE;
 }
 
-BOOL Wakaba::SetCurrentFunc(Unk0217c6b8Fn *newFuncEntry) {
+BOOL Wakaba::SetCurrentFunc(WakabaFn *newFuncEntry) {
     if (mCurrentFuncEntry != newFuncEntry) {
         if (mCurrentFuncEntry != 0) {
             mCurrentFuncStep = -1;
@@ -1025,62 +1025,62 @@ s32 Wakaba::Release() {
     return TRUE;
 }
 
-Unk0217c6b8Fn gCrawlFuncEntry;
+WakabaFn gCrawlFuncEntry;
 const TileBoundsRecord gSideBounds = {0, 0x4000, 0x4000};
-Unk0217c6b8Fn gEntryMoveFuncEntry;
-Unk0217c6b8Fn gLookAroundAfterLandingFuncEntry;
+WakabaFn gEntryMoveFuncEntry;
+WakabaFn gLookAroundAfterLandingFuncEntry;
 const ColliderParams gHeadColliderParams = {0, 0x8000, 0x6000, 0x6000, 4,
                                             0, 0xd3,   0xfffe, 0,      ResolveEnemyOrPlayerContact};
 const s32 gEntryStartOffsetY[4] = {-0x20000, 0x8000, -0x18000, -0x18000};
-Unk0217c6b8Fn gDefeatedFallFuncEntry;
+WakabaFn gDefeatedFallFuncEntry;
 s16 gLookAngleZByFacing[2] = {0x1000, -0x1000};
 const s32 gEntryAccelerationX[4] = {0, 0, 0x400, -0x400};
 const s32 gEntryAccelerationY[4] = {0x400, -0x400, 0, 0};
 ProcessKindRecord gWakabaRecord = {{CreateWakaba, 0x7e, 0x91}, LoadWakabaFiles};
-Unk0217c6b8Fn gHoldBeforeEntryFuncEntry;
+WakabaFn gHoldBeforeEntryFuncEntry;
 const s16 gEntryAngleY[4] = {0, -0x8000, 0x2000, -0x2000};
 const s32 gEntryTargetOffsetX[4] = {0, 0, 0x12000, -0x2000};
-Unk0217c6b8Fn gLandingFuncEntry;
+WakabaFn gLandingFuncEntry;
 const s32 gAfterLookShiftX[4] = {0, 0, 0x4000, -0x4000};
 const ColliderParams gBodyColliderParams = {0, 0x2000, 0x4000, 0x4000, 4,
                                             0, 0xc3,   0xfffe, 0,      ResolveEnemyOrPlayerContact};
 const s32 gEntryTargetOffsetY[4] = {0, -0x10000, 0, 0};
-Unk0217c6b8Fn gFallFuncEntry;
+WakabaFn gFallFuncEntry;
 const s32 gEntryStartOffsetX[4] = {0x10000, 0x10000, -0x8000, 0x18000};
 const TileBoundsRecord gEmptyBounds = {0, 0, 0, {0}};
 const s16 gEntryAngleX[4] = {0, -0x8000, 0, 0};
-Unk0217c6b8Fn gLookAroundAfterEntryFuncEntry;
+WakabaFn gLookAroundAfterEntryFuncEntry;
 Unk0217c690 gPathDirectionByFacing[4] = {{0x1000, 0}, {0, 0x1000}, {-0x1000, 0}, {0, -0x1000}};
 
-static inline Unk0217c6b8Fn data_ov077_0217c67c_inline() {
+static inline WakabaFn data_ov077_0217c67c_inline() {
     return &Wakaba::AdvanceHoldBeforeEntry;
 }
 
-static inline Unk0217c6b8Fn data_ov077_0217c66c_inline() {
+static inline WakabaFn data_ov077_0217c66c_inline() {
     return &Wakaba::AdvanceEntryMove;
 }
 
-static inline Unk0217c6b8Fn data_ov077_0217c664_inline() {
+static inline WakabaFn data_ov077_0217c664_inline() {
     return &Wakaba::AdvanceDefeatedFall;
 }
 
-static inline Unk0217c6b8Fn data_ov077_0217c644_inline() {
+static inline WakabaFn data_ov077_0217c644_inline() {
     return &Wakaba::AdvanceLookAroundAfterLanding;
 }
 
-static inline Unk0217c6b8Fn data_ov077_0217c64c_inline() {
+static inline WakabaFn data_ov077_0217c64c_inline() {
     return &Wakaba::AdvanceLookAroundAfterEntry;
 }
 
-static inline Unk0217c6b8Fn data_ov077_0217c654_inline() {
+static inline WakabaFn data_ov077_0217c654_inline() {
     return &Wakaba::AdvanceFall;
 }
 
-static inline Unk0217c6b8Fn data_ov077_0217c674_inline() {
+static inline WakabaFn data_ov077_0217c674_inline() {
     return &Wakaba::AdvanceLanding;
 }
 
-static inline Unk0217c6b8Fn data_ov077_0217c65c_inline() {
+static inline WakabaFn data_ov077_0217c65c_inline() {
     return &Wakaba::AdvanceCrawl;
 }
 

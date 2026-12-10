@@ -358,7 +358,7 @@ BOOL PulsingMushroom::AdvanceHoldAfterQuiverNarrowed() {
 
 void PulsingMushroom::EnterStateByCyclePosition() {
     s32 quiverSine;
-    s32 counterValue = data_02088bd8;
+    s32 counterValue = gCourseFrames;
     if ((mUnk_08 & 0x10) != 0) {
         counterValue = counterValue + 174;
     }

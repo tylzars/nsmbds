@@ -270,7 +270,7 @@ BOOL Pukupuku::AdvanceBobAndRotateToVelocity() {
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (mCurrentFuncStep != -1) {
-        if ((data_02088bd8 & 7) == 0) {
+        if ((gCourseFrames & 7) == 0) {
             u8 tableIndex = mBobTableIndex & 1;
             if (mHasCoinTrail != 0) {
                 mVelocity.y = mVelocity.y + data_ov025_02141400[tableIndex];
@@ -548,7 +548,7 @@ BOOL Pukupuku::AdvanceAccelerateAndBob() {
         mTargetVelocity.x = data_ov025_02141430[mFacing];
         mSpeedPerCall = 0x80;
     } else if (mCurrentFuncStep != -1) {
-        if ((data_02088bd8 & 7) == 0) {
+        if ((gCourseFrames & 7) == 0) {
             u8 tableIndex = mBobTableIndex & 1;
             mVelocity.y = mVelocity.y + data_ov025_02141400[tableIndex];
             if (tableIndex == 0) {

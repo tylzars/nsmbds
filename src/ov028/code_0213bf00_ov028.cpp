@@ -478,7 +478,7 @@ BOOL KoopaJr::TryFinishRotation(s32 a) {
     if (mRotating != 0) {
         u8 v1 = 0;
         if (a == 0) {
-            if (AdvanceRotationToLimit(gFacingAngleY, data_ov000_020c4ed0) != 0) {
+            if (AdvanceRotationToLimit(gFacingAngleY, gRotateYawPerCallByFacing) != 0) {
                 v1++;
             }
         } else {
@@ -765,7 +765,7 @@ BOOL KoopaJr::AdvanceIntro() {
             if ((v2->mMainTileContact.mContactFlags & TILE_CONTACT_TOP_MASK) != 0) {
                 v2->StartGoalJumpSurpriseOrFacingZero(0);
                 data_ov000_020ca880 = data_ov000_020ca880 | 1;
-                data_ov000_020ca898 = data_ov000_020ca898 | 0x10;
+                gTimeRemainingGateFlags = gTimeRemainingGateFlags | 0x10;
                 mIntroStep = 1;
                 data_ov000_020ca28c = 1;
             }
@@ -778,7 +778,7 @@ BOOL KoopaJr::AdvanceIntro() {
                 StartDefaultActionWithGroundMove(v2);
                 StartSeqRememberingId(BGM_KUPPAJR);
                 data_ov000_020ca880 = data_ov000_020ca880 & ~1;
-                data_ov000_020ca898 = data_ov000_020ca898 & ~0x10;
+                gTimeRemainingGateFlags = gTimeRemainingGateFlags & ~0x10;
                 mAttackTimer = 0;
                 data_ov000_020ca28c = 0;
                 mJumpBeforeRun = 1;

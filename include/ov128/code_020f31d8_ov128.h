@@ -74,15 +74,15 @@ public:
     /* 6c0 */ ParticlePool mParticlePool;
 };
 
-class UnkStruct_020f31d8;
+class RisingTargetScene;
 struct KindTableRecord;
-typedef void (UnkStruct_020f31d8::*Unk020f31d8Fn)();
+typedef void (RisingTargetScene::*Unk020f31d8Fn)();
 
 extern KindTableRecord data_ov128_02100938;
 
-class UnkStruct_020f31d8 : public ValueTableScene {
+class RisingTargetScene : public ValueTableScene {
 public:
-    virtual ~UnkStruct_020f31d8() {}
+    virtual ~RisingTargetScene() {}
     virtual s32 TryInitOnCreate();
     virtual s32 AdvanceOnExecute();
     virtual s32 DrawObject();

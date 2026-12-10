@@ -85,7 +85,7 @@ extern s32 data_ov000_020cadac[2];
 extern s32 gLeftBoundOverrides[2];
 extern s32 data_ov000_020cade4[2];
 extern s32 gSlotRectLeftRightFixed[2][2];
-extern s32 data_ov000_020cae70[2][2];
+extern s32 gSlotRectTopBottomNegatedFixed[2][2];
 extern TileMapViewVoidNoArgFn data_ov000_020cae80[3];
 extern u16 data_ov000_020cae98[16];
 extern TileMapViewIndexFn data_ov000_020caf80[6];

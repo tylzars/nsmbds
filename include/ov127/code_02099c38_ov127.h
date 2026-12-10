@@ -3,7 +3,7 @@
 #include "types.h"
 
 struct OamSourceEntry;
-struct Unk020247c8;
+struct OamRecord;
 
 struct Unk02099f14A {
     /* 00 */ u32 mUnk_00;
@@ -21,13 +21,12 @@ void DrawEntriesOnLower(void *entries, s32 column, s32 row, s32 paletteBank, s32
 void DrawMatrixEntryOnLower(void *entry, s32 column, s32 row, s32 paletteBank, s32 priority, void *matrix);
 void DrawMatrixEntryOnLowerAsIs(void *entry, s32 column, s32 row, void *matrix);
 void DrawEntriesOnUpper(void *entries, s32 column, s32 row, s32 paletteBank, s32 priority);
-Unk020247c8 *DrawScaledEntryOnUpper(void *entry, s32 column, s32 row, s32 paletteBank, s32 priority, s32 scale,
-                                    u16 angle);
+OamRecord *DrawScaledEntryOnUpper(void *entry, s32 column, s32 row, s32 paletteBank, s32 priority, s32 scale,
+                                  u16 angle);
 void DrawMatrixEntryOnUpper(void *entry, s32 column, s32 row, s32 paletteBank, s32 priority, void *matrix);
 void DrawMatrixEntryOnUpperAsIs(void *entry, s32 column, s32 row, void *matrix);
 void DrawEntriesOnBoth(void *entries, s32 column, s32 row, s32 paletteBank, s32 priority);
-Unk020247c8 *DrawScaledEntryByRow(void *entry, s32 column, s32 row, s32 paletteBank, s32 priority, s32 scale,
-                                  u16 angle);
+OamRecord *DrawScaledEntryByRow(void *entry, s32 column, s32 row, s32 paletteBank, s32 priority, s32 scale, u16 angle);
 void DrawMatrixEntryOnBoth(void *entry, s32 column, s32 row, s32 paletteBank, s32 priority, void *matrix);
 void DrawMatrixEntryOnBothPaletteOnly(void *entry, s32 column, s32 row, s32 paletteBank, void *matrix);
 void DrawMatrixEntryOnBothAsIs(void *entry, s32 column, s32 row, void *matrix);

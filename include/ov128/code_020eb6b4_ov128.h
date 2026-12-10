@@ -10,7 +10,7 @@
 typedef void (RoamerTrapScene::*Unk020e90c0FnB)();
 
 extern Unk020e90c0FnB gRoundStateAdvanceFuncs[];
-extern Unk020e90c0Fn gRoamerStateAdvanceFuncs[];
+extern RoamerTrapSceneIndexFn gRoamerStateAdvanceFuncs[];
 extern const s32 gRoamerCountByPattern[];
 extern const s32 gRoamerSpeedKindByPattern[];
 extern const s32 gRoamerStartKindByPattern[];
@@ -67,7 +67,7 @@ public:
 
     /* 2eac */ Unk020ee494Fn mHandlerFunc;
     /* 2eb4 */ RibbonCharacter mSlots[4];
-    /* 3374 */ UnkStruct_020c2740 mUnk_3374[3];
+    /* 3374 */ Ribbon mUnk_3374[3];
     /* 3d40 */ StackedNumberPopup mStackedPopups[5];
     /* 3e30 */ SideBlink mSideBlink;
     /* 3e3c */ s32 mTimer;

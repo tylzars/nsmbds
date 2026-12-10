@@ -126,7 +126,7 @@ BOOL Basabasa::AdvanceDiveState() {
                 SetCurrentFunc(&Basabasa::func_ov027_0213c5a0);
             }
         }
-        mRotation.mAngleY = mRotation.mAngleY + (data_ov000_020c4ed0[mFacing] << 2);
+        mRotation.mAngleY = mRotation.mAngleY + (gRotateYawPerCallByFacing[mFacing] << 2);
     }
     return TRUE;
 }
@@ -148,7 +148,7 @@ BOOL Basabasa::func_ov027_0213c5a0() {
         AdvancePosByVelocity();
         s32 v2 = mRotation.mAngleY;
         if (v2 != gFacingAngleY[mFacing]) {
-            mRotation.mAngleY = v2 + (data_ov000_020c4ed0[mFacing] << 2);
+            mRotation.mAngleY = v2 + (gRotateYawPerCallByFacing[mFacing] << 2);
         } else {
             u16 v3 = (u16) mRotation.mAngleX - 0x800;
             if (v3 > 0x8000) {

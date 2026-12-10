@@ -241,18 +241,18 @@ _Z19ResetArrayAndSpeedsji kind:function(arm,size=0xe8) addr:0x020c249c
 _Z24RefreshSpeedsFromSquaredi kind:function(arm,size=0x118) addr:0x020c2584
 _Z18RefreshHeightByRowi kind:function(arm,size=0x2c) addr:0x020c269c
 _ZN15RibbonCharacter12TryInitArrayEi kind:function(arm,size=0x78) addr:0x020c26c8
-_ZN18UnkStruct_020c274018RefreshGridOffsetsEP6VectorS1_ kind:function(arm,size=0x100) addr:0x020c2740
-_ZN18UnkStruct_020c274017UpdateGridNormalsEv kind:function(arm,size=0x1d4) addr:0x020c2840
-_ZN18UnkStruct_020c274014DrawVertexGridEv kind:function(arm,size=0x458) addr:0x020c2a14
-_ZN18UnkStruct_020c274018AdvanceHandlerFuncEv kind:function(arm,size=0x34) addr:0x020c2e6c
-_ZN18UnkStruct_020c274028AdvanceAlphaFadeAndGrowScaleEv kind:function(arm,size=0x60) addr:0x020c2ea0
-_ZN18UnkStruct_020c274030SetAlphaFadeAndGrowHandlerFuncEv kind:function(arm,size=0x1c) addr:0x020c2f00
-_ZN18UnkStruct_020c274027AdvanceAlphaFadeAndMoveGridEv kind:function(arm,size=0x1fc) addr:0x020c2f1c
-_ZN18UnkStruct_020c274023SetAlphaFadeHandlerFuncEv kind:function(arm,size=0x1c) addr:0x020c3118
-_ZN18UnkStruct_020c274030AdvanceApplyTargetsAndMoveGridEv kind:function(arm,size=0x200) addr:0x020c3134
-_ZN18UnkStruct_020c274033SetApplyTargetsAndMoveHandlerFuncEv kind:function(arm,size=0x1c) addr:0x020c3334
-_ZN18UnkStruct_020c274019ApplyCrossedTargetsEv kind:function(arm,size=0x688) addr:0x020c3350
-_ZN18UnkStruct_020c274015SetupFromPointsEP10TouchPointS1_ kind:function(arm,size=0x8c0) addr:0x020c39d8
+_ZN6Ribbon18RefreshGridOffsetsEP6VectorS1_ kind:function(arm,size=0x100) addr:0x020c2740
+_ZN6Ribbon17UpdateGridNormalsEv kind:function(arm,size=0x1d4) addr:0x020c2840
+_ZN6Ribbon14DrawVertexGridEv kind:function(arm,size=0x458) addr:0x020c2a14
+_ZN6Ribbon18AdvanceHandlerFuncEv kind:function(arm,size=0x34) addr:0x020c2e6c
+_ZN6Ribbon28AdvanceAlphaFadeAndGrowScaleEv kind:function(arm,size=0x60) addr:0x020c2ea0
+_ZN6Ribbon30SetAlphaFadeAndGrowHandlerFuncEv kind:function(arm,size=0x1c) addr:0x020c2f00
+_ZN6Ribbon27AdvanceAlphaFadeAndMoveGridEv kind:function(arm,size=0x1fc) addr:0x020c2f1c
+_ZN6Ribbon23SetAlphaFadeHandlerFuncEv kind:function(arm,size=0x1c) addr:0x020c3118
+_ZN6Ribbon30AdvanceApplyTargetsAndMoveGridEv kind:function(arm,size=0x200) addr:0x020c3134
+_ZN6Ribbon33SetApplyTargetsAndMoveHandlerFuncEv kind:function(arm,size=0x1c) addr:0x020c3334
+_ZN6Ribbon19ApplyCrossedTargetsEv kind:function(arm,size=0x688) addr:0x020c3350
+_ZN6Ribbon15SetupFromPointsEP10TouchPointS1_ kind:function(arm,size=0x8c0) addr:0x020c39d8
 _Z11DrawRibbonsv kind:function(arm,size=0xf4) addr:0x020c4298
 _Z14AdvanceRibbonsv kind:function(arm,size=0x40) addr:0x020c438c
 _Z29ClearRibbonStatusesExceptLasti kind:function(arm,size=0x28) addr:0x020c43cc
@@ -260,8 +260,8 @@ _Z19UploadRibbonTexturev kind:function(arm,size=0x78) addr:0x020c43f4
 _Z16SetupFixedRibbonv kind:function(arm,size=0x5c) addr:0x020c446c
 _Z24TryAllocRibbonFromPointsP10TouchPointS0_ kind:function(arm,size=0x41c) addr:0x020c44c8
 __arraydtor$1778 kind:function(arm,size=0x24) addr:0x020c48e4 local
-_ZN18UnkStruct_020c2740D1Ev kind:function(arm,size=0x24) addr:0x020c4908 weak
-_ZN18UnkStruct_020c2740C1Ev kind:function(arm,size=0x2c) addr:0x020c492c weak
+_ZN6RibbonD1Ev kind:function(arm,size=0x24) addr:0x020c4908 weak
+_ZN6RibbonC1Ev kind:function(arm,size=0x2c) addr:0x020c492c weak
 _ZN15LaneBridgeSceneD1Ev kind:function(arm,size=0xbc) addr:0x020c4958 weak
 _ZN15LaneBridgeSceneD0Ev kind:function(arm,size=0xc4) addr:0x020c4a14 weak
 _ZN18UnkStruct_020c4ad8D1Ev kind:function(arm,size=0x14) addr:0x020c4ad8
@@ -1094,25 +1094,25 @@ _ZN9BallScene20AdvanceToRandomStateEi kind:function(arm,size=0x68) addr:0x020f2f
 _ZN9BallScene15AdvanceDriftersEv kind:function(arm,size=0xdc) addr:0x020f2f74
 _ZN9BallScene13ResetDriftersEv kind:function(arm,size=0x15c) addr:0x020f3050
 _Z19func_ov128_020f31acv kind:function(arm,size=0x2c) addr:0x020f31ac
-_ZN18UnkStruct_020f31d8D1Ev kind:function(arm,size=0xd4) addr:0x020f31d8 weak
-_ZN18UnkStruct_020f31d8D0Ev kind:function(arm,size=0xdc) addr:0x020f32ac weak
+_ZN17RisingTargetSceneD1Ev kind:function(arm,size=0xd4) addr:0x020f31d8 weak
+_ZN17RisingTargetSceneD0Ev kind:function(arm,size=0xdc) addr:0x020f32ac weak
 _ZN12RisingTargetD1Ev kind:function(arm,size=0x54) addr:0x020f3388
-_ZN18UnkStruct_020f31d814AdvanceTargetsEv kind:function(arm,size=0x38) addr:0x020f33dc
-_ZN18UnkStruct_020f31d833ReportScoreAndEnterAdvanceTargetsEv kind:function(arm,size=0x4c) addr:0x020f3414
-_ZN18UnkStruct_020f31d818AdvanceResultTimerEv kind:function(arm,size=0x64) addr:0x020f3460
-_ZN18UnkStruct_020f31d816StartResultTimerEv kind:function(arm,size=0x28) addr:0x020f34c4
-_ZN18UnkStruct_020f31d815AdvanceEndTimerEv kind:function(arm,size=0x74) addr:0x020f34ec
-_ZN18UnkStruct_020f31d813StartEndTimerEv kind:function(arm,size=0x30) addr:0x020f3560
-_ZN18UnkStruct_020f31d812AdvanceRoundEv kind:function(arm,size=0x42c) addr:0x020f3590
-_ZN18UnkStruct_020f31d810StartRoundEv kind:function(arm,size=0x2c) addr:0x020f39bc
-_ZN18UnkStruct_020f31d816AdvanceCountdownEv kind:function(arm,size=0xbc) addr:0x020f39e8
-_ZN18UnkStruct_020f31d814StartCountdownEv kind:function(arm,size=0x44) addr:0x020f3aa4
-_ZN18UnkStruct_020f31d817ResetForStartCodeEi kind:function(arm,size=0x13c) addr:0x020f3ae8
-_ZN18UnkStruct_020f31d820DrawSecondsRemainingEv kind:function(arm,size=0xc8) addr:0x020f3c24
-_ZN18UnkStruct_020f31d813DrawCountdownEv kind:function(arm,size=0x78) addr:0x020f3cec
-_ZN18UnkStruct_020f31d810DrawObjectEv kind:function(arm,size=0x74) addr:0x020f3d64
-_ZN18UnkStruct_020f31d816AdvanceOnExecuteEv kind:function(arm,size=0x5c) addr:0x020f3dd8
-_ZN18UnkStruct_020f31d815TryInitOnCreateEv kind:function(arm,size=0x280) addr:0x020f3e34
+_ZN17RisingTargetScene14AdvanceTargetsEv kind:function(arm,size=0x38) addr:0x020f33dc
+_ZN17RisingTargetScene33ReportScoreAndEnterAdvanceTargetsEv kind:function(arm,size=0x4c) addr:0x020f3414
+_ZN17RisingTargetScene18AdvanceResultTimerEv kind:function(arm,size=0x64) addr:0x020f3460
+_ZN17RisingTargetScene16StartResultTimerEv kind:function(arm,size=0x28) addr:0x020f34c4
+_ZN17RisingTargetScene15AdvanceEndTimerEv kind:function(arm,size=0x74) addr:0x020f34ec
+_ZN17RisingTargetScene13StartEndTimerEv kind:function(arm,size=0x30) addr:0x020f3560
+_ZN17RisingTargetScene12AdvanceRoundEv kind:function(arm,size=0x42c) addr:0x020f3590
+_ZN17RisingTargetScene10StartRoundEv kind:function(arm,size=0x2c) addr:0x020f39bc
+_ZN17RisingTargetScene16AdvanceCountdownEv kind:function(arm,size=0xbc) addr:0x020f39e8
+_ZN17RisingTargetScene14StartCountdownEv kind:function(arm,size=0x44) addr:0x020f3aa4
+_ZN17RisingTargetScene17ResetForStartCodeEi kind:function(arm,size=0x13c) addr:0x020f3ae8
+_ZN17RisingTargetScene20DrawSecondsRemainingEv kind:function(arm,size=0xc8) addr:0x020f3c24
+_ZN17RisingTargetScene13DrawCountdownEv kind:function(arm,size=0x78) addr:0x020f3cec
+_ZN17RisingTargetScene10DrawObjectEv kind:function(arm,size=0x74) addr:0x020f3d64
+_ZN17RisingTargetScene16AdvanceOnExecuteEv kind:function(arm,size=0x5c) addr:0x020f3dd8
+_ZN17RisingTargetScene15TryInitOnCreateEv kind:function(arm,size=0x280) addr:0x020f3e34
 _ZN12ParticlePool4DrawEv kind:function(arm,size=0x8c) addr:0x020f40b4
 _ZN12ParticlePool7AdvanceEv kind:function(arm,size=0xc0) addr:0x020f4140
 _ZN12ParticlePool8AddBurstEP11PlaneVector kind:function(arm,size=0x198) addr:0x020f4200
@@ -1133,26 +1133,26 @@ _ZN12RisingTarget27StartParticlesAndScorePopupEii kind:function(arm,size=0x1bc) 
 _ZN12RisingTarget5ResetEP11PlaneVector kind:function(arm,size=0x74) addr:0x020f53c0
 _Z19func_ov128_020f5434v kind:function(arm,size=0x108) addr:0x020f5434
 _ZN12RisingTargetC1Ev kind:function(arm,size=0x70) addr:0x020f553c
-_ZN18UnkStruct_020f55acD1Ev kind:function(arm,size=0xac) addr:0x020f55ac weak
-_ZN18UnkStruct_020f55acD0Ev kind:function(arm,size=0xb4) addr:0x020f5658 weak
+_ZN17DraggedActorSceneD1Ev kind:function(arm,size=0xac) addr:0x020f55ac weak
+_ZN17DraggedActorSceneD0Ev kind:function(arm,size=0xb4) addr:0x020f5658 weak
 _ZN8EdgeShotD1Ev kind:function(arm,size=0x14) addr:0x020f570c
 _ZN6FallerD1Ev kind:function(arm,size=0x14) addr:0x020f5720
-_ZN18UnkStruct_020f55ac17AdvanceTrailStateEv kind:function(arm,size=0x168) addr:0x020f5734
-_ZN18UnkStruct_020f55ac22AdvanceDropperSequenceEv kind:function(arm,size=0x16c) addr:0x020f589c
-_ZN18UnkStruct_020f55ac14AdvanceDropperEv kind:function(arm,size=0x3a4) addr:0x020f5a08
-_ZN18UnkStruct_020f55ac17AdvanceActorStateEv kind:function(arm,size=0x44) addr:0x020f5dac
-_ZN18UnkStruct_020f55ac22EnterAdvanceActorStateEv kind:function(arm,size=0x2c) addr:0x020f5df0
-_ZN18UnkStruct_020f55ac15AdvanceEndTimerEv kind:function(arm,size=0x74) addr:0x020f5e1c
-_ZN18UnkStruct_020f55ac13StartEndTimerEv kind:function(arm,size=0x30) addr:0x020f5e90
-_ZN18UnkStruct_020f55ac12AdvanceRoundEv kind:function(arm,size=0x3ac) addr:0x020f5ec0
-_ZN18UnkStruct_020f55ac10EnterRoundEv kind:function(arm,size=0x20) addr:0x020f626c
-_ZN18UnkStruct_020f55ac16AdvanceCountdownEv kind:function(arm,size=0xc0) addr:0x020f628c
-_ZN18UnkStruct_020f55ac14StartCountdownEv kind:function(arm,size=0x44) addr:0x020f634c
-_ZN18UnkStruct_020f55ac17ResetForStartCodeEi kind:function(arm,size=0x240) addr:0x020f6390
-_ZN18UnkStruct_020f55ac13DrawCountdownEv kind:function(arm,size=0x78) addr:0x020f65d0
-_ZN18UnkStruct_020f55ac10DrawObjectEv kind:function(arm,size=0x128) addr:0x020f6648
-_ZN18UnkStruct_020f55ac16AdvanceOnExecuteEv kind:function(arm,size=0xac) addr:0x020f6770
-_ZN18UnkStruct_020f55ac15TryInitOnCreateEv kind:function(arm,size=0x31c) addr:0x020f681c
+_ZN17DraggedActorScene17AdvanceTrailStateEv kind:function(arm,size=0x168) addr:0x020f5734
+_ZN17DraggedActorScene22AdvanceDropperSequenceEv kind:function(arm,size=0x16c) addr:0x020f589c
+_ZN17DraggedActorScene14AdvanceDropperEv kind:function(arm,size=0x3a4) addr:0x020f5a08
+_ZN17DraggedActorScene17AdvanceActorStateEv kind:function(arm,size=0x44) addr:0x020f5dac
+_ZN17DraggedActorScene22EnterAdvanceActorStateEv kind:function(arm,size=0x2c) addr:0x020f5df0
+_ZN17DraggedActorScene15AdvanceEndTimerEv kind:function(arm,size=0x74) addr:0x020f5e1c
+_ZN17DraggedActorScene13StartEndTimerEv kind:function(arm,size=0x30) addr:0x020f5e90
+_ZN17DraggedActorScene12AdvanceRoundEv kind:function(arm,size=0x3ac) addr:0x020f5ec0
+_ZN17DraggedActorScene10EnterRoundEv kind:function(arm,size=0x20) addr:0x020f626c
+_ZN17DraggedActorScene16AdvanceCountdownEv kind:function(arm,size=0xc0) addr:0x020f628c
+_ZN17DraggedActorScene14StartCountdownEv kind:function(arm,size=0x44) addr:0x020f634c
+_ZN17DraggedActorScene17ResetForStartCodeEi kind:function(arm,size=0x240) addr:0x020f6390
+_ZN17DraggedActorScene13DrawCountdownEv kind:function(arm,size=0x78) addr:0x020f65d0
+_ZN17DraggedActorScene10DrawObjectEv kind:function(arm,size=0x128) addr:0x020f6648
+_ZN17DraggedActorScene16AdvanceOnExecuteEv kind:function(arm,size=0xac) addr:0x020f6770
+_ZN17DraggedActorScene15TryInitOnCreateEv kind:function(arm,size=0x31c) addr:0x020f681c
 _ZN6Faller14IsWithinRadiusEP11PlaneVector kind:function(arm,size=0x78) addr:0x020f6b38
 _ZN6Faller4DrawEv kind:function(arm,size=0x78) addr:0x020f6bb0
 _ZN6Faller7AdvanceEv kind:function(arm,size=0xc8) addr:0x020f6c28
@@ -1978,7 +1978,7 @@ data_ov128_021009ec kind:data(any) addr:0x021009ec
 @2716 kind:data(any) addr:0x02100a24 local
 @2782 kind:data(any) addr:0x02100a2c local
 data_ov128_02100a34 kind:data(any) addr:0x02100a34
-_ZTV18UnkStruct_020f55ac kind:data(word[40]) addr:0x02100a48
+_ZTV17DraggedActorScene kind:data(word[40]) addr:0x02100a48
 gFlyImageFrameCounts kind:data(any) addr:0x02100ae8
 gFlyImages kind:data(any) addr:0x02100aec
 gFallImageFrameCounts kind:data(any) addr:0x02100af0
@@ -2424,4 +2424,4 @@ _ZTV12CatcherScene kind:data(word[40]) addr:0x020ffe04
 _ZTV9GridScene kind:data(word[40]) addr:0x02100470
 _ZTV15RoamerTrapScene kind:data(any) addr:0x02100624
 _ZTV11RibbonScene kind:data(word[40]) addr:0x02100710
-_ZTV18UnkStruct_020f31d8 kind:data(word[40]) addr:0x0210094c
+_ZTV17RisingTargetScene kind:data(word[40]) addr:0x0210094c

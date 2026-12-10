@@ -29,27 +29,27 @@ const s32 gChainCountByLatestValue[10] = {0x3, 0x4, 0x5, 0x4, 0x6, 0x3, 0x4, 0x5
 
 s32 data_ov128_020ff1a4[2] = {0x10, 0x2f};
 
-static inline const Unk020d0f3cFn &func_ov128_020d3734_inline9() {
+static inline const ChainFn &func_ov128_020d3734_inline9() {
     return &Chain::AdvanceHeadAngleToTargetAngle;
 }
 
-static inline const Unk020d0f3cFn &func_ov128_020d3734_inline7() {
+static inline const ChainFn &func_ov128_020d3734_inline7() {
     return &Chain::AdvanceHeadAngleToTargetAngle;
 }
 
-static inline const Unk020d0f3cFn &func_ov128_020d1d0c_inline2() {
+static inline const ChainFn &func_ov128_020d1d0c_inline2() {
     return &Chain::AdvanceReactionStartTimerThenShrink;
 }
 
-static inline const Unk020d0f3cFn &func_ov128_020d200c_inline() {
+static inline const ChainFn &func_ov128_020d200c_inline() {
     return &Chain::AdvanceHeadAngleAndBlinkThenResume;
 }
 
-static inline const Unk020d0f3cFn &func_ov128_020d1e18_inline2() {
+static inline const ChainFn &func_ov128_020d1e18_inline2() {
     return &Chain::AdvanceHeadAngleAndBlink;
 }
 
-static inline const Unk020d0f3cFn &func_ov128_020d1d0c_inline1() {
+static inline const ChainFn &func_ov128_020d1d0c_inline1() {
     return &Chain::AdvanceReactionStartTimerThenShrink;
 }
 
@@ -65,7 +65,7 @@ static inline const Unk020d0eacFn &func_ov128_020d4024_inline1() {
     return &ChainScene::AdvanceTouchOrCountdown;
 }
 
-static inline const Unk020d0f3cFn &func_ov128_020d3734_inline5() {
+static inline const ChainFn &func_ov128_020d3734_inline5() {
     return &Chain::AdvanceHeadAngleToTargetAngle;
 }
 
@@ -77,15 +77,15 @@ static inline const Unk020d0eacFn &func_ov128_020d3edc_inline1() {
     return &ChainScene::func_ov128_020d3edc;
 }
 
-static inline const Unk020d0f3cFn &func_ov128_020d3734_inline2() {
+static inline const ChainFn &func_ov128_020d3734_inline2() {
     return &Chain::AdvanceHeadAngleToTargetAngle;
 }
 
-static inline const Unk020d0f3cFn &func_ov128_020d3734_inline1() {
+static inline const ChainFn &func_ov128_020d3734_inline1() {
     return &Chain::AdvanceHeadAngleToTargetAngle;
 }
 
-static inline const Unk020d0f3cFn &func_ov128_020d1f54_inline3() {
+static inline const ChainFn &func_ov128_020d1f54_inline3() {
     return &Chain::AdvanceReactionStartTimerThenReact;
 }
 
@@ -97,7 +97,7 @@ static inline const Unk020d0eacFn &func_ov128_020d3f00_inline2() {
     return &ChainScene::AdvanceRevealThenEnterByTouch;
 }
 
-static inline const Unk020d0f3cFn &func_ov128_020d1f54_inline2() {
+static inline const ChainFn &func_ov128_020d1f54_inline2() {
     return &Chain::AdvanceReactionStartTimerThenReact;
 }
 
@@ -109,31 +109,31 @@ static inline const Unk020d0eacFn &func_ov128_020d43f8_inline2() {
     return &ChainScene::AdvanceStartTimerThenEnterTouch;
 }
 
-static inline const Unk020d0f3cFn &func_ov128_020d3734_inline3() {
+static inline const ChainFn &func_ov128_020d3734_inline3() {
     return &Chain::AdvanceHeadAngleToTargetAngle;
 }
 
-static inline const Unk020d0f3cFn &func_ov128_020d1c68_inline() {
+static inline const ChainFn &func_ov128_020d1c68_inline() {
     return &Chain::AdvanceMoveThenShrink;
 }
 
-static inline const Unk020d0f3cFn &func_ov128_020d1f54_inline4() {
+static inline const ChainFn &func_ov128_020d1f54_inline4() {
     return &Chain::AdvanceReactionStartTimerThenReact;
 }
 
-static inline const Unk020d0f3cFn &func_ov128_020d1e18_inline1() {
+static inline const ChainFn &func_ov128_020d1e18_inline1() {
     return &Chain::AdvanceHeadAngleAndBlink;
 }
 
-static inline const Unk020d0f3cFn &func_ov128_020d306c_inline() {
+static inline const ChainFn &func_ov128_020d306c_inline() {
     return &Chain::WrapRowAtEdges;
 }
 
-static inline const Unk020d0f3cFn &func_ov128_020d3734_inline10() {
+static inline const ChainFn &func_ov128_020d3734_inline10() {
     return &Chain::AdvanceHeadAngleToTargetAngle;
 }
 
-static inline const Unk020d0f3cFn &func_ov128_020d3734_inline4() {
+static inline const ChainFn &func_ov128_020d3734_inline4() {
     return &Chain::AdvanceHeadAngleToTargetAngle;
 }
 
@@ -141,7 +141,7 @@ static inline const Unk020d0eacFn &func_ov128_020d3edc_inline2() {
     return &ChainScene::func_ov128_020d3edc;
 }
 
-static inline const Unk020d0f3cFn &func_ov128_020d330c_inline2() {
+static inline const ChainFn &func_ov128_020d330c_inline2() {
     return &Chain::AdvanceTargetAngleToRandomPoint;
 }
 
@@ -149,23 +149,23 @@ static inline const Unk020d0eacFn &func_ov128_020d3e14_inline() {
     return &ChainScene::NopHandler;
 }
 
-static inline const Unk020d0f3cFn &func_ov128_020d3500_inline() {
+static inline const ChainFn &func_ov128_020d3500_inline() {
     return &Chain::func_ov128_020d3500;
 }
 
-static inline const Unk020d0f3cFn &func_ov128_020d3734_inline8() {
+static inline const ChainFn &func_ov128_020d3734_inline8() {
     return &Chain::AdvanceHeadAngleToTargetAngle;
 }
 
-static inline const Unk020d0f3cFn &func_ov128_020d3734_inline6() {
+static inline const ChainFn &func_ov128_020d3734_inline6() {
     return &Chain::AdvanceHeadAngleToTargetAngle;
 }
 
-static inline const Unk020d0f3cFn &func_ov128_020d1f54_inline1() {
+static inline const ChainFn &func_ov128_020d1f54_inline1() {
     return &Chain::AdvanceReactionStartTimerThenReact;
 }
 
-static inline const Unk020d0f3cFn &func_ov128_020d330c_inline1() {
+static inline const ChainFn &func_ov128_020d330c_inline1() {
     return &Chain::AdvanceTargetAngleToRandomPoint;
 }
 

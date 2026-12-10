@@ -18,7 +18,7 @@ struct Unk020bbbdcB {
     /* 24 */ s32 mUnk_24;
 };
 
-struct Unk020bbbdcG {
+struct ViewTransform {
     /* 00 */ u16 mUnk_00;
     /* 02 */ u16 mUnk_02;
     /* 04 */ s16 mCenterX;
@@ -30,7 +30,7 @@ struct Unk020bbbdcG {
 };
 
 struct Unk020bbbdcH {
-    /* 00 */ Unk020bbbdcG mViews[2];
+    /* 00 */ ViewTransform mViews[2];
 };
 
 struct Unk020bbbdcI {

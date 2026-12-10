@@ -96,7 +96,7 @@ s32 StartupScreen::TryInitOnCreate() {
     mState = 0;
     mSelectionOffTimer = 0;
     mStateHoldTimer = 0;
-    func_02006674(1);
+    SetIrqsPerFrame(1);
     if (func_0200563c() == 0) {
         ResetHeapAndLoadSeqAndGroupZero(-1);
         StartSoundId(SE_SYS_NINTENDO_LOGO, 0);

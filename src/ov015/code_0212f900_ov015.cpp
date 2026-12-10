@@ -810,7 +810,7 @@ BOOL BossPackun::AdvanceIntro(s32 a) {
             SetCurrentFunc(func_ov015_02134638_inline(), 0);
             StartDefaultActionWithGroundMove(GetObjectBySlot(0));
             data_ov000_020ca880 &= ~1;
-            data_ov000_020ca898 &= ~0x10;
+            gTimeRemainingGateFlags &= ~0x10;
         } else if (mCounter == 0 && ((u32) mModelAndAnimation.mFrameIndexCounter.mFramePosition << 4) >> 16 == 35) {
             mCounter = 1;
             SetSurpriseRequested(1);
@@ -851,7 +851,7 @@ BOOL BossPackun::AdvanceIntroWithPrelude(s32 a) {
                     SetCurrentFunc(func_ov015_02134630_inline(), 0);
                     StartDefaultActionWithGroundMove(GetObjectBySlot(0));
                     data_ov000_020ca880 &= ~1;
-                    data_ov000_020ca898 &= ~0x10;
+                    gTimeRemainingGateFlags &= ~0x10;
                 } else if (mCounter == 0 &&
                            ((u32) mModelAndAnimation.mFrameIndexCounter.mFramePosition << 4) >> 16 == 90) {
                     mCounter = 1;
@@ -1584,7 +1584,7 @@ BOOL BossPackun::AdvanceDefeatScaleUpThenDown(s32 a) {
     if (mCurrentFuncStep == 0) {
         GetObjectBySlot(0)->mStompChainCount = 0;
         data_ov000_020ca298 = 0;
-        data_ov000_020ca898 |= 0x10;
+        gTimeRemainingGateFlags |= 0x10;
         StopSeqAndClearRequest(0x3c);
         mIsExecuteHoldSkipped = 1;
         CreateSecondEmitterAt(0x19, mPos);

@@ -193,7 +193,7 @@ BOOL NetNokonoko::AdvanceRotateToOtherDepth(s32 a) {
         mCollider.mDepthFilter = data_ov000_020c4ec0[mDepthIndex];
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (mCurrentFuncStep != -1) {
-        s32 rotationStep = gSignByDirection[mDepthIndex] * data_ov000_020c4ed0[mFacing];
+        s32 rotationStep = gSignByDirection[mDepthIndex] * gRotateYawPerCallByFacing[mFacing];
         if ((mUnk_08 & 0x1000) != 0) {
             rotationStep = rotationStep << 1;
         }
@@ -250,7 +250,7 @@ BOOL NetNokonoko::AdvanceJumpRotateYawAndLand(s32 a) {
         mVelocity.y = 0x2000;
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (mCurrentFuncStep != -1) {
-        s32 rotationStep = gSignByDirection[mDepthIndex] * data_ov000_020c4ed0[mFacing];
+        s32 rotationStep = gSignByDirection[mDepthIndex] * gRotateYawPerCallByFacing[mFacing];
         if (mRotation.mAngleY != data_ov034_02144f58[mDepthIndex]) {
             if ((mUnk_08 & 0x1000) != 0) {
                 rotationStep = rotationStep << 1;

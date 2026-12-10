@@ -209,7 +209,7 @@ s32 EntryPickScreen::TryInitOnCreate() {
     mSelectedTimer = 0;
     mSelectedIndex = gSelectedEntryGroup;
     mChoiceLatch = FALSE;
-    func_02006674(1);
+    SetIrqsPerFrame(1);
     data_ov130_0213ace4 = 0;
     gMainDispcntFlags = 29;
     gSubDispcntFlags = 29;
@@ -644,7 +644,7 @@ void EntryPickScreen::UpdateCellPick() {
     gPickedLevelImageGroupPlusOne = gEntryCellRecords[gPickedRecordIndex].mLevelImageGroupPlusOne;
     LoadPickedCellPalette(recordIndex);
     StartSound(NCS_SE_SYS_DECIDE);
-    func_02024ad0(&gWindowFade);
+    SetActiveObjectFade(&gWindowFade);
     gWindowFade.func_ov130_02135230(0);
     RequestObjectIfChangedWithValue(0x151, 0, 0);
     StopMusic(30);

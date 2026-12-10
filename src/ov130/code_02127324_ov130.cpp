@@ -106,7 +106,7 @@ s32 TitleScreen::TryInitOnCreate() {
     mBackButton.InitBackButton(0xe5, 0xa7, 1, 0);
     mBottomMarkers.InitBottomMarkers();
     SetMenuLevel(0);
-    func_02006674(1);
+    SetIrqsPerFrame(1);
     mState = 0;
     if (gHasReadBlocks == 0) {
         s32 v2 = ReadValueTableBlock(&gSaveCache.mValueTableBlock);

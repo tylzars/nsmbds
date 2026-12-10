@@ -19,7 +19,7 @@ struct Unk02015258;
 Unk02015258 *CreateLinesCanvasIfLayoutChanged(s32 layoutId, s32 useOptionsLayout, void *messages);
 
 extern ScreenTransitionHolder gScreenTransitionHolder;
-extern u8 data_ov000_020ca898;
+extern u8 gTimeRemainingGateFlags;
 extern u8 data_ov000_020ca880;
 struct LoadedFile;
 extern LoadedFile *gMessageFile;

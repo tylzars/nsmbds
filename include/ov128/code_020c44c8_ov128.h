@@ -3,6 +3,6 @@
 #include "types.h"
 
 struct TouchPoint;
-class UnkStruct_020c2740;
+class Ribbon;
 
-UnkStruct_020c2740 *TryAllocRibbonFromPoints(TouchPoint *firstPoint, TouchPoint *secondPoint);
+Ribbon *TryAllocRibbonFromPoints(TouchPoint *firstPoint, TouchPoint *secondPoint);

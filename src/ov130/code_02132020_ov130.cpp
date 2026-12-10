@@ -139,7 +139,7 @@ s32 PickedEntryScreen::TryInitOnCreate() {
         SetSubBg2Scroll(0, 0);
         SetSubBg3Scroll(0, 0);
         gSubDispcntFlags = 28;
-        func_02006674(1);
+        SetIrqsPerFrame(1);
         SetupTextTargetsAndClearMap(BG1_CHAR_U8(), 0, 15, BG1_SCR_U16(), 34, 28, 2);
         RenderTextToScreenMap(gFirstTextIndex, 0, 0, 1, 0);
         SetScreenMapTarget(BG1_SCR_U16(), 0xc2, 28, 12);
@@ -203,7 +203,7 @@ s32 PickedEntryScreen::TryInitOnCreate() {
             mStartDelayTimer = 2;
         }
     }
-    func_02024ad0(&gWindowFade);
+    SetActiveObjectFade(&gWindowFade);
     return 1;
 }
 
@@ -347,12 +347,12 @@ s32 PickedEntryScreen::AdvanceOnExecute() {
                     data_ov130_0213acb4 = mNumber;
                 }
                 gSelectedLevel = mSelectedIndex;
-                func_02024ad0(&gWindowFade);
+                SetActiveObjectFade(&gWindowFade);
                 gWindowFade.func_ov130_02135230(0);
                 RequestObjectIfChangedWithValue(gNextObjectId, 0, 0);
                 StartSound(NCS_SE_SYS_DECIDE);
             } else if (mBackButton.TryTakeBackPress(slotIndex) != 0) {
-                func_02024ad0(&gWindowFade);
+                SetActiveObjectFade(&gWindowFade);
                 gWindowFade.func_ov130_02135230(1);
                 RequestObjectIfChangedWithValue(0x150, 0, 0);
                 StartSound(NCS_SE_SYS_TITLE_RETBUTTON);
@@ -375,14 +375,14 @@ s32 PickedEntryScreen::AdvanceOnExecute() {
                 mCycle = 0;
             }
             if (mBackButton.TryTakeBackPress(-1) != 0) {
-                func_02024ad0(&gWindowFade);
+                SetActiveObjectFade(&gWindowFade);
                 gWindowFade.func_ov130_02135230(1);
                 RequestObjectIfChangedWithValue(0x153, 0, 0);
                 StartSound(NCS_SE_SYS_TITLE_RETBUTTON);
             } else {
                 BOOL isTouchStarted = func_ov130_02133578_inlineB(gTouchRecordIndex);
                 if (isTouchStarted != 0) {
-                    func_02024ad0(&gWindowFade);
+                    SetActiveObjectFade(&gWindowFade);
                     gWindowFade.func_ov130_02135230(0);
                     RequestObjectIfChangedWithValue(
                         gPickedPlainEntryCell.mObjectId,

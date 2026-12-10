@@ -9,7 +9,7 @@ class Process;
 class GridScene;
 
 class RoamerTrapScene;
-typedef void (RoamerTrapScene::*Unk020e90c0Fn)(s32);
+typedef void (RoamerTrapScene::*RoamerTrapSceneIndexFn)(s32);
 
 extern const u8 gDasherFirstRunStates[];
 extern const u16 gDasherStandFrameCounts[];
@@ -18,8 +18,8 @@ extern const u8 gIntroActorMoveImages[];
 extern const u16 gBlinkStepFrameCounts[];
 extern OamSourceEntry *gDasherImages[];
 extern OamSourceEntry *gDasherEndPoseImages[];
-extern Unk020e90c0Fn gIntroActorStateAdvanceFuncs[];
-extern Unk020e90c0Fn gDasherStateAdvanceFuncs[];
+extern RoamerTrapSceneIndexFn gIntroActorStateAdvanceFuncs[];
+extern RoamerTrapSceneIndexFn gDasherStateAdvanceFuncs[];
 
 #define ROAMER_TRAP_SCENE_STATE_START_THEN_ENTER_INTRO 0
 #define ROAMER_TRAP_SCENE_STATE_INTRO 1

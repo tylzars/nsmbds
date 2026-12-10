@@ -1047,7 +1047,7 @@ MultiBallScene::MultiBallScene() {}
 MultiBallScene::~MultiBallScene() {}
 
 s32 MultiBallScene::TryInitOnCreate() {
-    func_02006674(1);
+    SetIrqsPerFrame(1);
     reg_GX_POWCNT &= ~0x8000;
     mMainOnBottom = TRUE;
     reg_G2_BG2CNT = (reg_G2_BG2CNT & 0x43) | 0x5214;

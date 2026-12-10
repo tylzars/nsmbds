@@ -144,7 +144,7 @@ BOOL UnkStruct_02146734::AdvanceUntilPlayerNear() {
                 nearestPlayer->StartGoalJumpSurpriseOrFacingZero(1);
                 data_ov000_020ca880 |= 1;
                 StopSeqAndClearRequest(30);
-                data_ov000_020ca898 |= 0x10;
+                gTimeRemainingGateFlags |= 0x10;
                 if (mKind == 5) {
                     ReactiveObject *t = (ReactiveObject *) FindNextObjectOfKind(PROCESS_KIND_CHOROTANK, 0);
                     Vector *w = &t->mPos;
@@ -218,7 +218,7 @@ BOOL UnkStruct_02146734::AdvanceRotateToFacing() {
         mFacing = mFacing ^ 1;
         mModel.StartAnimation(2, 0, 0x800, 0);
     } else if (mCurrentFuncStep != -1) {
-        if (AdvanceRotationToLimit(gFacingAngleY, data_ov000_020c4ed0) != 0) {
+        if (AdvanceRotationToLimit(gFacingAngleY, gRotateYawPerCallByFacing) != 0) {
             if (mKind == 2) {
                 SetCurrentFunc(&gJumpSequenceFuncEntry);
             } else {
@@ -622,7 +622,7 @@ BOOL UnkStruct_02146734::AdvanceFlagSequence() {
                 }
                 break;
             case 4:
-                mRotation.mAngleY = mRotation.mAngleY + data_ov000_020c4ed0[0];
+                mRotation.mAngleY = mRotation.mAngleY + gRotateYawPerCallByFacing[0];
                 if (mRotation.mAngleY == gFacingAngleY[0]) {
                     mVelocity.x = 0x2000;
                     mStateCounter = 18;

@@ -69,7 +69,7 @@ public:
 
     /* 18 */ TextRenderer *mRenderer;
     /* 1c */ u32 mResult;
-    /* 20 */ Unk02057268 *mFont;
+    /* 20 */ NNSG2dFont *mFont;
     /* 24 */ u8 mLetterSpacing;
     /* 28 */ u32 mLineIndex;
     /* 2c */ u32 mLinesSeen;
@@ -83,8 +83,8 @@ public:
     void InsertNicknameText(TextCommand *);
     u32 GetCharacterAdvance(u32 a);
     u32 CountLines(u8 *a);
-    s32 MeasureLineWidth(u8 *a, Unk02057268 *b, u32 c, u32 d);
-    u32 MeasureCurrentLineWidth(TextRenderer *b, Unk02057268 *c, u32 d);
+    s32 MeasureLineWidth(u8 *a, NNSG2dFont *b, u32 c, u32 d);
+    u32 MeasureCurrentLineWidth(TextRenderer *b, NNSG2dFont *c, u32 d);
 };
 
 class Unk02015258 {
@@ -101,7 +101,7 @@ public:
     /* 018 */ u32 mWidthInTiles;
     /* 01c */ u32 mHeightInTiles;
     /* 020 */ CanvasText mText;
-    /* 144 */ Unk02057268 *mFont;
+    /* 144 */ NNSG2dFont *mFont;
     /* 148 */ u32 mAlignment;
     /* 14c */ u8 mColorPaletteIndices[4];
     /* 150 */ u8 mLetterSpacing;
@@ -158,7 +158,7 @@ public:
     TextSystem() {}
     ~TextSystem();
 
-    /* 00 */ Unk02057268 mFonts[2];
+    /* 00 */ NNSG2dFont mFonts[2];
     /* 18 */ EntryParser mEntryParser;
     /* 70 */ TextRenderer mTextRenderer;
 };
@@ -173,6 +173,6 @@ void RenderTextCanvases(void);
 void LoadFontsAndResetTextSources(void);
 TextRenderer *GetTextRenderer(void);
 EntryParser *GetEntryParser(void);
-Unk02057268 *GetSecondFont(void);
-Unk02057268 *GetFirstFont(void);
+NNSG2dFont *GetSecondFont(void);
+NNSG2dFont *GetFirstFont(void);
 void GetBlockDimensions(u32 *a, u32 *b, u32 c);

@@ -120,7 +120,7 @@ s32 UnkStruct_0203d330::TryInitOnCreate() {
     mElementSetupFrames = 0;
     mSetupElementCount = 0;
     mHasElements = 0;
-    func_02006674(1);
+    SetIrqsPerFrame(1);
     return 1;
 }
 

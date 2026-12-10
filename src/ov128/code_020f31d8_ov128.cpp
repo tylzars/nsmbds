@@ -34,7 +34,7 @@ static inline void func_ov128_020efb20_inline(void *p, u16 v, u32 n) {
 RisingTarget::RisingTarget() {}
 
 Process *func_ov128_020f5434() {
-    return new UnkStruct_020f31d8;
+    return new RisingTargetScene;
 }
 
 s32 data_ov128_0210092c[3] = {38, 46, 47};
@@ -495,7 +495,7 @@ void ParticlePool::Draw() {
     }
 }
 
-s32 UnkStruct_020f31d8::TryInitOnCreate() {
+s32 RisingTargetScene::TryInitOnCreate() {
     reg_G2_BG3CNT = reg_G2_BG3CNT & ~3;
     reg_G2_BG3CNT = (reg_G2_BG3CNT & 0x43) | 0x1210;
     void *fileData = LoadFileToHeapAndStoreCache(FILE_VS_MOGURA_D_2D_MGVS_BG_MOGURA_UP_NCG_BIN);
@@ -541,7 +541,7 @@ s32 UnkStruct_020f31d8::TryInitOnCreate() {
     return 1;
 }
 
-s32 UnkStruct_020f31d8::AdvanceOnExecute() {
+s32 RisingTargetScene::AdvanceOnExecute() {
     if (mHandlerFunc != 0) {
         (this->*mHandlerFunc)();
     }
@@ -549,7 +549,7 @@ s32 UnkStruct_020f31d8::AdvanceOnExecute() {
     return 1;
 }
 
-s32 UnkStruct_020f31d8::DrawObject() {
+s32 RisingTargetScene::DrawObject() {
     DrawNumberAndEntry(mScore, 6);
     DrawEntryAndNumber(mShownTopValue);
     DrawCountdown();
@@ -561,7 +561,7 @@ s32 UnkStruct_020f31d8::DrawObject() {
     return 1;
 }
 
-void UnkStruct_020f31d8::DrawCountdown() {
+void RisingTargetScene::DrawCountdown() {
     s32 countdown = mCountdownRemaining;
     if (countdown > 240) {
         return;
@@ -576,7 +576,7 @@ void UnkStruct_020f31d8::DrawCountdown() {
     DrawNumberWithMatrix(128, 96, seconds, -1, -1, 2048, 0);
 }
 
-void UnkStruct_020f31d8::DrawSecondsRemaining() {
+void RisingTargetScene::DrawSecondsRemaining() {
     if (mRoundFramesRemaining < 0) {
         return;
     }
@@ -588,7 +588,7 @@ void UnkStruct_020f31d8::DrawSecondsRemaining() {
     }
 }
 
-void UnkStruct_020f31d8::ResetForStartCode(s32 a) {
+void RisingTargetScene::ResetForStartCode(s32 a) {
     gGainStartsAvailable = 1;
     gPenaltyTouchCount = 0;
     mScore = 0;
@@ -603,21 +603,21 @@ void UnkStruct_020f31d8::ResetForStartCode(s32 a) {
     mCountdownRemaining = 0;
     mRoundFramesRemaining = -1;
     mEndTimer = 0;
-    mHandlerFunc = &UnkStruct_020f31d8::StartCountdown;
+    mHandlerFunc = &RisingTargetScene::StartCountdown;
     mResultTimer = 0;
 }
 
-void UnkStruct_020f31d8::StartCountdown() {
+void RisingTargetScene::StartCountdown() {
     if (mBlinkCycles == 0) {
         mIsEntryEnabled = 1;
         mBlinkCycles = 1;
         mEntryBlinkFrames = 0;
     }
-    mHandlerFunc = &UnkStruct_020f31d8::AdvanceCountdown;
+    mHandlerFunc = &RisingTargetScene::AdvanceCountdown;
     mCountdownRemaining = 241;
 }
 
-void UnkStruct_020f31d8::AdvanceCountdown() {
+void RisingTargetScene::AdvanceCountdown() {
     mCountdownRemaining--;
     if (mCountdownRemaining == 60) {
         OpenButton(13, 128, 96, 0, -1, 16);
@@ -626,16 +626,16 @@ void UnkStruct_020f31d8::AdvanceCountdown() {
         StartSound(NCS_SE_SYS_START_COUNT_1);
     } else if (mCountdownRemaining <= 0) {
         RemoveButtonsOfKind(13);
-        mHandlerFunc = &UnkStruct_020f31d8::StartRound;
+        mHandlerFunc = &RisingTargetScene::StartRound;
     }
 }
 
-void UnkStruct_020f31d8::StartRound() {
+void RisingTargetScene::StartRound() {
     mRoundFramesRemaining = 1800;
-    mHandlerFunc = &UnkStruct_020f31d8::AdvanceRound;
+    mHandlerFunc = &RisingTargetScene::AdvanceRound;
 }
 
-void UnkStruct_020f31d8::AdvanceRound() {
+void RisingTargetScene::AdvanceRound() {
     for (s32 i = 0; i < 10; i++) {
         if (gGainStartsAvailable <= 0) {
             break;
@@ -701,7 +701,7 @@ void UnkStruct_020f31d8::AdvanceRound() {
     if (mRoundFramesRemaining > 0) {
         mRoundFramesRemaining--;
     } else {
-        mHandlerFunc = &UnkStruct_020f31d8::StartEndTimer;
+        mHandlerFunc = &RisingTargetScene::StartEndTimer;
     }
     s32 framesRemainingAfterStep = mRoundFramesRemaining;
     if (framesRemainingAfterStep % 60 != 0) {
@@ -721,16 +721,16 @@ void UnkStruct_020f31d8::AdvanceRound() {
     }
 }
 
-void UnkStruct_020f31d8::StartEndTimer() {
+void RisingTargetScene::StartEndTimer() {
     mIsEntryEnabled = 0;
-    mHandlerFunc = &UnkStruct_020f31d8::AdvanceEndTimer;
+    mHandlerFunc = &RisingTargetScene::AdvanceEndTimer;
     mEndTimer = 60;
 }
 
-void UnkStruct_020f31d8::AdvanceEndTimer() {
+void RisingTargetScene::AdvanceEndTimer() {
     mEndTimer--;
     if (mEndTimer <= 0) {
-        mHandlerFunc = &UnkStruct_020f31d8::StartResultTimer;
+        mHandlerFunc = &RisingTargetScene::StartResultTimer;
         mRoundFramesRemaining = -1;
     }
     for (s32 i = 0; i < 20; i++) {
@@ -738,24 +738,24 @@ void UnkStruct_020f31d8::AdvanceEndTimer() {
     }
 }
 
-void UnkStruct_020f31d8::StartResultTimer() {
+void RisingTargetScene::StartResultTimer() {
     mResultTimer = 44;
-    mHandlerFunc = &UnkStruct_020f31d8::AdvanceResultTimer;
+    mHandlerFunc = &RisingTargetScene::AdvanceResultTimer;
 }
 
-void UnkStruct_020f31d8::AdvanceResultTimer() {
+void RisingTargetScene::AdvanceResultTimer() {
     if (mResultTimer > 0) {
         mResultTimer--;
     } else {
-        mHandlerFunc = &UnkStruct_020f31d8::ReportScoreAndEnterAdvanceTargets;
+        mHandlerFunc = &RisingTargetScene::ReportScoreAndEnterAdvanceTargets;
     }
     for (s32 i = 0; i < 20; i++) {
         mTargets[i].Advance();
     }
 }
 
-void UnkStruct_020f31d8::ReportScoreAndEnterAdvanceTargets() {
-    mHandlerFunc = &UnkStruct_020f31d8::AdvanceTargets;
+void RisingTargetScene::ReportScoreAndEnterAdvanceTargets() {
+    mHandlerFunc = &RisingTargetScene::AdvanceTargets;
     SetLatestValueAndBeatBestIfLive(mScore);
     if (mScore >= mShownTopValue) {
         mShownTopValue = mScore;
@@ -763,7 +763,7 @@ void UnkStruct_020f31d8::ReportScoreAndEnterAdvanceTargets() {
     StartStateAndClearRevealIfLive(16);
 }
 
-void UnkStruct_020f31d8::AdvanceTargets() {
+void RisingTargetScene::AdvanceTargets() {
     for (s32 i = 0; i < 20; i++) {
         mTargets[i].Advance();
     }

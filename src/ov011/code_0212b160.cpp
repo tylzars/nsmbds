@@ -719,14 +719,14 @@ void SlotPlayerState::func_ov011_0212b954() {
 
 void SlotPlayerState::BlockActions() {
     data_ov000_020ca880 |= 0x10;
-    data_ov000_020ca898 |= 0x40;
+    gTimeRemainingGateFlags |= 0x40;
     mActionsBlocked = 1;
     mCollider.mDisabledBits |= COLLIDER_DISABLED_ACTIONS_BLOCKED;
 }
 
 void SlotPlayerState::UnblockActions() {
     data_ov000_020ca880 &= ~0x10;
-    data_ov000_020ca898 &= ~0x40;
+    gTimeRemainingGateFlags &= ~0x40;
     mActionsBlocked = 0;
     mCollider.mDisabledBits &= ~COLLIDER_DISABLED_ACTIONS_BLOCKED;
 }

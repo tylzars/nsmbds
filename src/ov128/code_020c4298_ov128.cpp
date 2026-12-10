@@ -70,7 +70,7 @@ u8 gRibbonTextureImage[1024] = {
 
 u32 gRibbonTextureOffset;
 RibbonCharacter *gRibbonTargets[5];
-UnkStruct_020c2740 gRibbons[4];
+Ribbon gRibbons[4];
 u32 gRibbonTexPlttOffset;
 
 inline Vector::Vector() {}
@@ -83,13 +83,13 @@ static inline s32 func_ov128_020c44c8_inline(TouchPoint *p) {
     return a;
 }
 
-inline UnkStruct_020c2740::UnkStruct_020c2740() {
+inline Ribbon::Ribbon() {
     mStatus = 0;
 }
 
-inline UnkStruct_020c2740::~UnkStruct_020c2740() {}
+inline Ribbon::~Ribbon() {}
 
-UnkStruct_020c2740 *TryAllocRibbonFromPoints(TouchPoint *firstPoint, TouchPoint *secondPoint) {
+Ribbon *TryAllocRibbonFromPoints(TouchPoint *firstPoint, TouchPoint *secondPoint) {
     TouchPoint c = firstPoint->ComputeDifference(secondPoint);
     if (func_ov128_020c44c8_inline(&c) < 8) {
         return 0;

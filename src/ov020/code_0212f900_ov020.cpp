@@ -420,7 +420,7 @@ BOOL DamagingEdgeMover::EnterFuncByCyclePosition() {
     span = cruiseFrameCount * 2 + rampFrameCount * 4;
     span += mTravelLegs[0].mPauseFrameCount;
     span += mTravelLegs[1].mPauseFrameCount;
-    frameCounter = data_02088bd8;
+    frameCounter = gCourseFrames;
     if (span == 0) {
         cyclePosition = 0;
     } else {

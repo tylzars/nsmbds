@@ -90,7 +90,7 @@ s32 LobbyKindScreen::TryInitOnCreate() {
     mSecondLobbyKindButton.InitLobbyKindButton(1);
     mHasStartedButtonMoves = 0;
     mBackButton.InitBackButton(232, 170, 1, 0);
-    func_02006674(1);
+    SetIrqsPerFrame(1);
     SetMusicVolumeTargetAndIsReached(70, -233472);
     return 1;
 }

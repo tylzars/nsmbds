@@ -185,7 +185,7 @@ s32 RoundResultScreen::TryInitOnCreate() {
         LoadCompressedFileInto(FILE_MENU_TITLE_USA_D_2D_UI_O_2P_GAME_RESULT_WIN_B_U_NSC_BIN, G2_GetBG1ScrPtr());
         LoadCompressedFileInto(FILE_MENU_TITLE_USA_D_2D_UI_O_2P_GAME_RESULT_FLAG_WIN_B_U_NSC_BIN, G2_GetBG2ScrPtr());
         gLayoutFiles[0] =
-            (Unk02003bf8E *) AcquireHeapFileInActiveSlots(FILE_MENU_TITLE_USA_UI_O_2P_GAME_RESULT_WIN_U_BNCL, 0);
+            (LayoutFile *) AcquireHeapFileInActiveSlots(FILE_MENU_TITLE_USA_UI_O_2P_GAME_RESULT_WIN_U_BNCL, 0);
         mPaletteSeries =
             (u8 *) AcquireHeapFileInActiveSlots(FILE_MENU_TITLE_D_2D_UI_O_2P_GAME_RESULT_B_U_TEN_NCL_BIN, 0);
         mBg1BitsIndex = 2;
@@ -196,7 +196,7 @@ s32 RoundResultScreen::TryInitOnCreate() {
         LoadCompressedFileInto(FILE_MENU_TITLE_USA_D_2D_UI_O_2P_GAME_RESULT_LOSE_B_U_NSC_BIN, G2_GetBG1ScrPtr());
         LoadCompressedFileInto(FILE_MENU_TITLE_USA_D_2D_UI_O_2P_GAME_RESULT_FLAG_LOSE_B_U_NSC_BIN, G2_GetBG2ScrPtr());
         gLayoutFiles[0] =
-            (Unk02003bf8E *) AcquireHeapFileInActiveSlots(FILE_MENU_TITLE_USA_UI_O_2P_GAME_RESULT_LOSE_U_BNCL, 0);
+            (LayoutFile *) AcquireHeapFileInActiveSlots(FILE_MENU_TITLE_USA_UI_O_2P_GAME_RESULT_LOSE_U_BNCL, 0);
         MIi_CpuCopy32(BG_PLTT_U8 + 0x160, BG_PLTT_U8 + 0x140, 0x20);
         mBg1BitsIndex = 0;
         mBg1BitsTimer = 0;
@@ -234,8 +234,8 @@ s32 RoundResultScreen::TryInitOnCreate() {
     LoadCompressedFileInto(FILE_MENU_TITLE_USA_UI_O_2P_GAME_RESULT_O_D_NCG_BIN, SUB_OBJ_VRAM_PTR);
     LoadCompressedFileInto(FILE_MENU_TITLE_D_2D_UI_O_2P_GAME_RESULT_O_D_NCL_BIN, SUB_OBJ_PLTT_PTR);
     reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x300010) | 0x10;
-    gLayoutFiles[1] = (Unk02003bf8E *) AcquireHeapFileInActiveSlots(FILE_MENU_TITLE_USA_UI_O_2P_GAME_RESULT_D_BNCL, 0);
-    data_02085884[1] = (Unk02055a0c *) AcquireHeapFileInActiveSlots(FILE_MENU_TITLE_USA_UI_O_2P_GAME_RESULT_D_BNBL, 0);
+    gLayoutFiles[1] = (LayoutFile *) AcquireHeapFileInActiveSlots(FILE_MENU_TITLE_USA_UI_O_2P_GAME_RESULT_D_BNCL, 0);
+    gRectTables[1] = (Unk02055a0c *) AcquireHeapFileInActiveSlots(FILE_MENU_TITLE_USA_UI_O_2P_GAME_RESULT_D_BNBL, 0);
     reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | 0x1400;
     reg_G2S_DB_BG2CNT = (reg_G2S_DB_BG2CNT & ~3) | 2;
     reg_G2S_DB_BG2OFS = 0;
@@ -322,7 +322,7 @@ void RoundResultScreen::AdvanceButtonInput() {
         isNewTouch = 0;
     }
     if (isNewTouch) {
-        s32 touchedButton = RectTableFindContaining(data_02085884[1], gTouchX[0], gTouchY[0]);
+        s32 touchedButton = RectTableFindContaining(gRectTables[1], gTouchX[0], gTouchY[0]);
         switch (touchedButton) {
             case 0:
             case 1:

@@ -946,8 +946,8 @@ _ZN15MultiLivesScene17ResetForStartCodeEi kind:function(arm,size=0x100) addr:0x0
 _Z35RemoveLifeAndStartMarkerOfCharacterP14MultiCharacter kind:function(arm,size=0x68) addr:0x020e54e8
 _Z19func_ov129_020e5550v kind:function(arm,size=0x90) addr:0x020e5550
 _ZN14RiseSwayMarkerC1Ev kind:function(arm,size=0x3c) addr:0x020e55e0
-_ZN18UnkStruct_020e561cD1Ev kind:function(arm,size=0x104) addr:0x020e561c weak
-_ZN18UnkStruct_020e561cD0Ev kind:function(arm,size=0x10c) addr:0x020e5720 weak
+_ZN14MultiJumpSceneD1Ev kind:function(arm,size=0x104) addr:0x020e561c weak
+_ZN14MultiJumpSceneD0Ev kind:function(arm,size=0x10c) addr:0x020e5720 weak
 _ZN18UnkStruct_020e582cD1Ev kind:function(arm,size=0x38) addr:0x020e582c
 _ZN18UnkStruct_020e5864D1Ev kind:function(arm,size=0x38) addr:0x020e5864
 _ZN18UnkStruct_020e589cD1Ev kind:function(arm,size=0x38) addr:0x020e589c
@@ -958,7 +958,7 @@ _Z30StartFallOutCounterRemoveTokenR11PlaneVectors kind:function(arm,size=0x58) a
 _Z30StartContactCounterRemoveTokenR11PlaneVectors kind:function(arm,size=0x5c) addr:0x020e59fc
 _Z27StartContactCounterAddTokenR11PlaneVectors kind:function(arm,size=0x5c) addr:0x020e5a58
 _Z20StartCounterAddTokenR11PlaneVectorss kind:function(arm,size=0x60) addr:0x020e5ab4
-_ZN18UnkStruct_020e561c22TryContinueVBlankWriteEv kind:function(arm,size=0x9c) addr:0x020e5b14
+_ZN14MultiJumpScene22TryContinueVBlankWriteEv kind:function(arm,size=0x9c) addr:0x020e5b14
 _ZN18UnkStruct_020e58d412DrawLiveItemEv kind:function(arm,size=0x100) addr:0x020e5bb0
 _ZN18UnkStruct_020e58d414UpdateLiveItemEv kind:function(arm,size=0xa0) addr:0x020e5cb0
 _ZN18UnkStruct_020e58d419StartAtPosWithIndexEP11PlaneVectors kind:function(arm,size=0x6c) addr:0x020e5d50
@@ -971,22 +971,22 @@ _ZN18UnkStruct_020e586420StartAtPosWithAmountEP11PlaneVectorss kind:function(arm
 _ZN18UnkStruct_020e582c12DrawLiveItemEv kind:function(arm,size=0xdc) addr:0x020e609c
 _ZN18UnkStruct_020e582c14UpdateLiveItemEv kind:function(arm,size=0x54) addr:0x020e6178
 _ZN18UnkStruct_020e582c20StartAtPosWithAmountEP11PlaneVectorss kind:function(arm,size=0x5c) addr:0x020e61cc
-_ZN18UnkStruct_020e561c7ReleaseEv kind:function(arm,size=0x8) addr:0x020e6228
-_ZN18UnkStruct_020e561c10DrawObjectEv kind:function(arm,size=0xf4) addr:0x020e6230
+_ZN14MultiJumpScene7ReleaseEv kind:function(arm,size=0x8) addr:0x020e6228
+_ZN14MultiJumpScene10DrawObjectEv kind:function(arm,size=0xf4) addr:0x020e6230
 _Z19SetBothGlobalLightsv kind:function(arm,size=0xf8) addr:0x020e6324
-_ZN18UnkStruct_020e561c16AdvanceOnExecuteEv kind:function(arm,size=0xf4) addr:0x020e641c
-_ZN18UnkStruct_020e561c10NopHandlerEv kind:function(arm,size=0x4) addr:0x020e6510
-_ZN18UnkStruct_020e561c35AdvanceUntilAllHiddenThenShowResultEv kind:function(arm,size=0x9c) addr:0x020e6514
-_ZN18UnkStruct_020e561c33AdvanceFinishTimerThenStartResultEv kind:function(arm,size=0x10c) addr:0x020e65b0
-_ZN18UnkStruct_020e561c16StartFinishTimerEv kind:function(arm,size=0x48) addr:0x020e66bc
-_ZN18UnkStruct_020e561c10AdvanceRunEv kind:function(arm,size=0x204) addr:0x020e6704
-_ZN18UnkStruct_020e561c8StartRunEv kind:function(arm,size=0x44) addr:0x020e6908
-_ZN18UnkStruct_020e561c28AdvanceCountdownThenStartRunEv kind:function(arm,size=0x38) addr:0x020e694c
-_ZN18UnkStruct_020e561c14StartCountdownEv kind:function(arm,size=0x4c) addr:0x020e6984
-_ZN18UnkStruct_020e561c15TryInitOnCreateEv kind:function(arm,size=0x2b8) addr:0x020e69d0
-_ZN18UnkStruct_020e561c11LoadMainBg2Ev kind:function(arm,size=0xe4) addr:0x020e6c88
-_ZN18UnkStruct_020e561c19TryAllowSceneFinishEi kind:function(arm,size=0x8) addr:0x020e6d6c
-_ZN18UnkStruct_020e561c17ResetForStartCodeEi kind:function(arm,size=0x1a0) addr:0x020e6d74
+_ZN14MultiJumpScene16AdvanceOnExecuteEv kind:function(arm,size=0xf4) addr:0x020e641c
+_ZN14MultiJumpScene10NopHandlerEv kind:function(arm,size=0x4) addr:0x020e6510
+_ZN14MultiJumpScene35AdvanceUntilAllHiddenThenShowResultEv kind:function(arm,size=0x9c) addr:0x020e6514
+_ZN14MultiJumpScene33AdvanceFinishTimerThenStartResultEv kind:function(arm,size=0x10c) addr:0x020e65b0
+_ZN14MultiJumpScene16StartFinishTimerEv kind:function(arm,size=0x48) addr:0x020e66bc
+_ZN14MultiJumpScene10AdvanceRunEv kind:function(arm,size=0x204) addr:0x020e6704
+_ZN14MultiJumpScene8StartRunEv kind:function(arm,size=0x44) addr:0x020e6908
+_ZN14MultiJumpScene28AdvanceCountdownThenStartRunEv kind:function(arm,size=0x38) addr:0x020e694c
+_ZN14MultiJumpScene14StartCountdownEv kind:function(arm,size=0x4c) addr:0x020e6984
+_ZN14MultiJumpScene15TryInitOnCreateEv kind:function(arm,size=0x2b8) addr:0x020e69d0
+_ZN14MultiJumpScene11LoadMainBg2Ev kind:function(arm,size=0xe4) addr:0x020e6c88
+_ZN14MultiJumpScene19TryAllowSceneFinishEi kind:function(arm,size=0x8) addr:0x020e6d6c
+_ZN14MultiJumpScene17ResetForStartCodeEi kind:function(arm,size=0x1a0) addr:0x020e6d74
 _Z30RemoveFromCounterAndStartTokenP14MultiCharacter kind:function(arm,size=0x84) addr:0x020e6f14
 _Z25StartContactCounterTokensP14MultiCharacterS0_ kind:function(arm,size=0x84) addr:0x020e6f98
 _Z19func_ov129_020e701cv kind:function(arm,size=0x160) addr:0x020e701c
@@ -2583,7 +2583,7 @@ _ZTV18UnkStruct_020e589c kind:data(word[6]) addr:0x0211a078
 data_ov129_0211a080 kind:data(word[4]) addr:0x0211a080
 _ZTV18UnkStruct_020e582c kind:data(word[6]) addr:0x0211a090
 data_ov129_0211a098 kind:data(word[4]) addr:0x0211a098
-_ZTV18UnkStruct_020e561c kind:data(word[34]) addr:0x0211a0a8
+_ZTV14MultiJumpScene kind:data(word[34]) addr:0x0211a0a8
 data_ov129_0211a0b0 kind:data(word[32]) addr:0x0211a0b0
 gMultiTargetFirstFlagsLevelZero kind:data(any) addr:0x0211a130
 gMultiLayoutStylesLevelZero kind:data(any) addr:0x0211a138

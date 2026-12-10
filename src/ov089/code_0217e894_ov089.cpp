@@ -94,7 +94,7 @@ BOOL WCannon::AdvanceUntilPlayerCarried() {
                     v3.x = mPos.x;
                     v3.y = mPos.y + 0x18000;
                     player->StartApproachTargetPosAndFlag(&v3);
-                    data_ov000_020ca898 = data_ov000_020ca898 | 0x10;
+                    gTimeRemainingGateFlags = gTimeRemainingGateFlags | 0x10;
                     data_ov000_020ca880 = data_ov000_020ca880 | 0x10;
                 }
             }

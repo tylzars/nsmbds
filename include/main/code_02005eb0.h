@@ -57,7 +57,7 @@ extern "C" {
 u32 OS_GetProcMode(void);
 u32 OS_GetDTCMAddress(void);
 void func_02006444(u32 a);
-void func_02006674(s32 a);
+void SetIrqsPerFrame(s32 a);
 u32 AdvanceRandomAndCount(void);
 void SetCoinCount(s32 a, u32 b);
 void SetScore(s32 a, u32 b);

@@ -95,7 +95,7 @@ s32 LaneBridgeScene::TryInitOnCreate() {
     mInkMap = (u8(*)[344]) func_02044a6c(88064);
     mBottomY = 152;
     mLineColor = 2;
-    func_02006674(1);
+    SetIrqsPerFrame(1);
     reg_G2_BG0CNT = (reg_G2_BG0CNT & 0x43) | 0x2c18;
     reg_G2_BG0CNT &= ~0x40;
     reg_G2_BG0OFS = 0;

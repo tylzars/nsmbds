@@ -282,7 +282,7 @@ void TitleMenu::NotifyEndRequested() {
 void TitleMenu::LoadMenuTitleSubScreenFiles() {
     MIi_CpuClearFast(0xc0, SUB_OAM_PTR, 0x400);
     void *a = AcquireHeapFileInActiveSlots(FILE_UISTUDIO_UI_O_MENU_TITLE_D_BNBL, 0);
-    func_02004564(0, (Unk02003bf8E *) AcquireHeapFileInActiveSlots(FILE_UISTUDIO_UI_O_MENU_TITLE_D_BNCL, 0), a);
+    func_02004564(0, (LayoutFile *) AcquireHeapFileInActiveSlots(FILE_UISTUDIO_UI_O_MENU_TITLE_D_BNCL, 0), a);
     reg_GXS_DB_DISPCNT = reg_GXS_DB_DISPCNT & 0xffcfffef;
     LoadCompressedFileInto(FILE_UISTUDIO_UI_O_MENU_TITLE_O_D_NCG_BIN, SUB_OBJ_VRAM_PTR);
     LoadCompressedFileInto(FILE_UISTUDIO_D_2D_UI_O_MENU_TITLE_O_D_NCL_BIN, SUB_OBJ_PLTT_PTR);
@@ -362,7 +362,7 @@ void TitleMenu::AdvanceMenuSelectionInput() {
     s32 touchResult;
 
     if (gTouchDown[0] != 0 && gTouchChanged[0] != 0 ? 1 : 0) {
-        touchResult = RectTableFindContaining(data_02085884[1], gTouchX[0], gTouchY[0]);
+        touchResult = RectTableFindContaining(gRectTables[1], gTouchX[0], gTouchY[0]);
         if (touchResult >= 0 && touchResult <= 3) {
             switch (touchResult) {
                 case 0:
@@ -509,7 +509,7 @@ void TitleMenu::AdvanceSlotList() {
 void TitleMenu::LoadMenuSelectSubScreenFiles() {
     MIi_CpuClearFast(0xc0, SUB_OAM_PTR, 0x400);
     void *a = AcquireHeapFileInActiveSlots(FILE_UISTUDIO_UI_O_MENU_SELECT_D_BNBL, 0);
-    func_02004564(0, (Unk02003bf8E *) AcquireHeapFileInActiveSlots(FILE_UISTUDIO_UI_O_MENU_SELECT_D_BNCL, 0), a);
+    func_02004564(0, (LayoutFile *) AcquireHeapFileInActiveSlots(FILE_UISTUDIO_UI_O_MENU_SELECT_D_BNCL, 0), a);
     reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & 0xffcfffef) | 0x10;
     LoadCompressedFileInto(FILE_UISTUDIO_UI_O_MENU_SELECT_O_D_NCG_BIN, SUB_OBJ_VRAM_PTR);
     LoadCompressedFileInto(FILE_UISTUDIO_D_2D_UI_O_MENU_SELECT_O_D_NCL_BIN, SUB_OBJ_PLTT_PTR);
@@ -573,7 +573,7 @@ void TitleMenu::AdvanceSlotListSelectionInput() {
             mIsBackEntry = 1;
             mBackButtonImageIndex = 1;
         } else {
-            touchResult = RectTableFindContaining(data_02085884[1], gTouchX[0], gTouchY[0]);
+            touchResult = RectTableFindContaining(gRectTables[1], gTouchX[0], gTouchY[0]);
             switch (touchResult) {
                 case 0:
                 case 1:
@@ -949,7 +949,7 @@ void TitleMenu::AdvanceSlotPairFirstSelectionInput() {
         if (IsTouchInRect() == 1) {
             CancelSlotPairFirst();
         } else {
-            touchResult = RectTableFindContaining(data_02085884[1], gTouchX[0], gTouchY[0]);
+            touchResult = RectTableFindContaining(gRectTables[1], gTouchX[0], gTouchY[0]);
             switch (touchResult) {
                 case 0:
                 case 1:
@@ -1051,7 +1051,7 @@ void TitleMenu::AdvanceSlotPairSecondSelectionInput() {
         if (IsTouchInRect() == 1) {
             CancelSlotPairSecond();
         } else {
-            touchResult = RectTableFindContaining(data_02085884[1], gTouchX[0], gTouchY[0]);
+            touchResult = RectTableFindContaining(gRectTables[1], gTouchX[0], gTouchY[0]);
             switch (touchResult) {
                 case 1:
                 case 2:
@@ -1134,7 +1134,7 @@ void TitleMenu::AdvanceSlotPairChoiceInput() {
     u16 c;
 
     if (gTouchDown[0] != 0 && gTouchChanged[0] != 0 ? 1 : 0) {
-        switch (RectTableFindContaining(data_02085884[1], gTouchX[0], gTouchY[0])) {
+        switch (RectTableFindContaining(gRectTables[1], gTouchX[0], gTouchY[0])) {
             case 3:
                 if (gTouchX[0] >= 40) {
                     AcceptSlotPairChoice();
@@ -1564,7 +1564,7 @@ void TitleMenu::AdvanceSingleSlotSelectionInput() {
         if (IsTouchInRect() == 1) {
             CancelSingleSlot();
         } else {
-            touchResult = RectTableFindContaining(data_02085884[1], gTouchX[0], gTouchY[0]);
+            touchResult = RectTableFindContaining(gRectTables[1], gTouchX[0], gTouchY[0]);
             switch (touchResult) {
                 case 0:
                 case 1:
@@ -1627,7 +1627,7 @@ void TitleMenu::AdvanceSingleSlotChoiceInput() {
     u16 c;
 
     if (gTouchDown[0] != 0 && gTouchChanged[0] != 0 ? 1 : 0) {
-        switch (RectTableFindContaining(data_02085884[1], gTouchX[0], gTouchY[0])) {
+        switch (RectTableFindContaining(gRectTables[1], gTouchX[0], gTouchY[0])) {
             case 3:
                 if (gTouchX[0] >= 40) {
                     AcceptSingleSlotChoice();
@@ -1959,7 +1959,7 @@ void TitleMenu::AdvanceButtonRows() {
 
 void TitleMenu::ResetButtonRows() {
     void *a = AcquireHeapFileInActiveSlots(FILE_UISTUDIO_UI_O_MENU_OPTION_D_BNBL, 0);
-    func_02004564(0, (Unk02003bf8E *) AcquireHeapFileInActiveSlots(FILE_UISTUDIO_UI_O_MENU_OPTION_D_BNCL, 0), a);
+    func_02004564(0, (LayoutFile *) AcquireHeapFileInActiveSlots(FILE_UISTUDIO_UI_O_MENU_OPTION_D_BNCL, 0), a);
     reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & 0xffcfffef) | 0x10;
     LoadCompressedFileInto(FILE_UISTUDIO_UI_O_MENU_OPTION_O_D_NCG_BIN, SUB_OBJ_VRAM_PTR);
     LoadCompressedFileInto(FILE_UISTUDIO_D_2D_UI_O_MENU_OPTION_O_D_NCL_BIN, SUB_OBJ_PLTT_PTR);
@@ -1996,7 +1996,7 @@ void TitleMenu::AdvanceButtonRowsSelectionInput() {
     b = mSecondRowFlag;
 
     if (gTouchDown[0] != 0 && gTouchChanged[0] != 0 ? 1 : 0) {
-        switch (RectTableFindContaining(data_02085884[1], gTouchX[0], gTouchY[0])) {
+        switch (RectTableFindContaining(gRectTables[1], gTouchX[0], gTouchY[0])) {
             case 0:
             case 3:
                 mButtonRowsSelected = 0;
@@ -2439,7 +2439,7 @@ void TitleMenu::DrawButtonRows() {
     if (mStep == 0) {
         return;
     }
-    a = RectTableFindContaining(data_02085884[1], gTouchX[0], gTouchY[0]);
+    a = RectTableFindContaining(gRectTables[1], gTouchX[0], gTouchY[0]);
     f = mButtonRowsSelected != 0;
     c = mFirstButtonOffset;
     AddSubOamEntriesAtEntryPos(2, data_ov054_0216e3cc, 0, f, 0, 0, 0, 0, 0, c, 0);
@@ -3301,7 +3301,7 @@ void TitleSequence::StartHanaAnimationOnPass(WorldObject *passingObject) {
 }
 
 void TitleLogo::LoadMenuTitleLogoUBncl() {
-    gLayoutFiles[0] = (Unk02003bf8E *) AcquireHeapFileInActiveSlots(FILE_UISTUDIO_UI_O_MENU_TITLE_LOGO_U_BNCL, 0);
+    gLayoutFiles[0] = (LayoutFile *) AcquireHeapFileInActiveSlots(FILE_UISTUDIO_UI_O_MENU_TITLE_LOGO_U_BNCL, 0);
 }
 
 void TitleLogo::ResetParts() {

@@ -207,7 +207,7 @@ BOOL BombMenbo::AdvanceFlipFacingYawThenEnterState() {
         mVelocity.x = 0;
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (v1 != -1) {
-        mRotation.mAngleY = mRotation.mAngleY + data_ov000_020c4ed0[mFacing];
+        mRotation.mAngleY = mRotation.mAngleY + gRotateYawPerCallByFacing[mFacing];
         if (mRotation.mAngleY == gFacingAngleY[mFacing]) {
             if (mUnk_4b5 != 0) {
                 if (data_ov000_020ca294 != 0) {

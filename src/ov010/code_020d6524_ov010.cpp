@@ -42,7 +42,7 @@ s32 ScrollEdgeMarker::TryInitOnCreate() {
         attributeRect.mBottom = -(mPos.y >> 12);
         s16 bottomRow = attributeRect.mBottom;
         bottomRow = (s32) bottomRow;
-        viewTopLimit = -data_ov000_020cae70[slot][0] >> 12;
+        viewTopLimit = -gSlotRectTopBottomNegatedFixed[slot][0] >> 12;
         s16 v1 = mUnk_08 & 0xff0;
         attributeRect.mTop = bottomRow - v1;
         if (viewTopLimit > attributeRect.mTop) {

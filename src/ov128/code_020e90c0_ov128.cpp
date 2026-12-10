@@ -47,14 +47,14 @@ static inline Unk020e90c0FnB func_ov128_020ec258_inline();
 static inline Unk020e90c0FnB func_ov128_020ec054_inline();
 static inline Unk020e90c0FnB func_ov128_020ec238_inline();
 static inline Unk020e90c0FnB func_ov128_020ec1ac_inline();
-static inline Unk020e90c0Fn func_ov128_020eb82c_inline();
-static inline Unk020e90c0Fn func_ov128_020eb0dc_inline();
+static inline RoamerTrapSceneIndexFn func_ov128_020eb82c_inline();
+static inline RoamerTrapSceneIndexFn func_ov128_020eb0dc_inline();
 static inline Unk020e90c0FnB func_ov128_020ebf58_inline();
-static inline Unk020e90c0Fn func_ov128_020e9d44_inline();
-static inline Unk020e90c0Fn func_ov128_020eb7b0_inline();
-static inline Unk020e90c0Fn func_ov128_020e9f6c_inline();
+static inline RoamerTrapSceneIndexFn func_ov128_020e9d44_inline();
+static inline RoamerTrapSceneIndexFn func_ov128_020eb7b0_inline();
+static inline RoamerTrapSceneIndexFn func_ov128_020e9f6c_inline();
 
-static inline Unk020e90c0Fn func_ov128_020e9c98_inline() {
+static inline RoamerTrapSceneIndexFn func_ov128_020e9c98_inline() {
     return &RoamerTrapScene::AdvanceTimerThenEndIntro;
 }
 
@@ -1586,23 +1586,23 @@ void RoamerTrapScene::EnterDasherEndPose() {
     mIsCountdownShown = 0;
 }
 
-static inline Unk020e90c0Fn func_ov128_020e93a4_inline() {
+static inline RoamerTrapSceneIndexFn func_ov128_020e93a4_inline() {
     return &RoamerTrapScene::AdvanceRunOutThenEnterStop;
 }
 
-static inline Unk020e90c0Fn func_ov128_020eb49c_inline() {
+static inline RoamerTrapSceneIndexFn func_ov128_020eb49c_inline() {
     return &RoamerTrapScene::AdvanceFadeThenEnterMoveAndTrap;
 }
 
-static inline Unk020e90c0Fn func_ov128_020eb420_inline() {
+static inline RoamerTrapSceneIndexFn func_ov128_020eb420_inline() {
     return &RoamerTrapScene::AdvanceMoveReverseAndTrap;
 }
 
-static inline Unk020e90c0Fn func_ov128_020eb354_inline() {
+static inline RoamerTrapSceneIndexFn func_ov128_020eb354_inline() {
     return &RoamerTrapScene::AdvanceMoveAndTrapUntilTimer;
 }
 
-static inline Unk020e90c0Fn func_ov128_020eb2d4_inline() {
+static inline RoamerTrapSceneIndexFn func_ov128_020eb2d4_inline() {
     return &RoamerTrapScene::AdvanceTimerThenAddBurstAndRemove;
 }
 
@@ -1610,7 +1610,7 @@ Unk020e90c0FnB gRoundStateAdvanceFuncs[5] = {func_ov128_020ec258_inline(), func_
                                              func_ov128_020ec1ac_inline(), func_ov128_020ec054_inline(),
                                              func_ov128_020ebf58_inline()};
 
-static inline Unk020e90c0Fn func_ov128_020eae98_inline() {
+static inline RoamerTrapSceneIndexFn func_ov128_020eae98_inline() {
     return &RoamerTrapScene::AdvanceTimerThenReverseAndFade;
 }
 
@@ -1618,11 +1618,11 @@ static inline Unk020e90c0FnB func_ov128_020ec258_inline() {
     return &RoamerTrapScene::AdvanceStartThenEnterIntro;
 }
 
-static inline Unk020e90c0Fn func_ov128_020e96ac_inline() {
+static inline RoamerTrapSceneIndexFn func_ov128_020e96ac_inline() {
     return &RoamerTrapScene::AdvanceRunLeft;
 }
 
-static inline Unk020e90c0Fn func_ov128_020ea0c8_inline() {
+static inline RoamerTrapSceneIndexFn func_ov128_020ea0c8_inline() {
     return &RoamerTrapScene::AdvanceStartThenEnterMoveIn;
 }
 
@@ -1630,7 +1630,7 @@ static inline Unk020e90c0FnB func_ov128_020ec054_inline() {
     return &RoamerTrapScene::AdvanceNumberingThenEnterResult;
 }
 
-static inline Unk020e90c0Fn func_ov128_020e9ed0_inline() {
+static inline RoamerTrapSceneIndexFn func_ov128_020e9ed0_inline() {
     return &RoamerTrapScene::AdvanceStandThenEnterLower;
 }
 
@@ -1638,73 +1638,73 @@ static inline Unk020e90c0FnB func_ov128_020ec238_inline() {
     return &RoamerTrapScene::AdvanceIntro;
 }
 
-static inline Unk020e90c0Fn func_ov128_020e9344_inline() {
+static inline RoamerTrapSceneIndexFn func_ov128_020e9344_inline() {
     return &RoamerTrapScene::func_ov128_020e9344;
 }
 
-Unk020e90c0Fn gRoamerStateAdvanceFuncs[8] = {func_ov128_020eb82c_inline(), func_ov128_020eb7b0_inline(),
-                                             func_ov128_020eb49c_inline(), func_ov128_020eb420_inline(),
-                                             func_ov128_020eb354_inline(), func_ov128_020eb2d4_inline(),
-                                             func_ov128_020eb0dc_inline(), func_ov128_020eae98_inline()};
+RoamerTrapSceneIndexFn gRoamerStateAdvanceFuncs[8] = {func_ov128_020eb82c_inline(), func_ov128_020eb7b0_inline(),
+                                                      func_ov128_020eb49c_inline(), func_ov128_020eb420_inline(),
+                                                      func_ov128_020eb354_inline(), func_ov128_020eb2d4_inline(),
+                                                      func_ov128_020eb0dc_inline(), func_ov128_020eae98_inline()};
 
 static inline Unk020e90c0FnB func_ov128_020ec1ac_inline() {
     return &RoamerTrapScene::AdvanceDrawingAndCountdown;
 }
 
-static inline Unk020e90c0Fn func_ov128_020eb82c_inline() {
+static inline RoamerTrapSceneIndexFn func_ov128_020eb82c_inline() {
     return &RoamerTrapScene::AdvanceSetupThenEnterMove;
 }
 
-static inline Unk020e90c0Fn func_ov128_020e9348_inline() {
+static inline RoamerTrapSceneIndexFn func_ov128_020e9348_inline() {
     return &RoamerTrapScene::AdvanceStopAndLoadImages;
 }
 
-static inline Unk020e90c0Fn func_ov128_020e9960_inline() {
+static inline RoamerTrapSceneIndexFn func_ov128_020e9960_inline() {
     return &RoamerTrapScene::AdvanceRiseThenEnterTimer;
 }
 
-static inline Unk020e90c0Fn func_ov128_020eb0dc_inline() {
+static inline RoamerTrapSceneIndexFn func_ov128_020eb0dc_inline() {
     return &RoamerTrapScene::AdvanceFadeThenEnterReverseTimer;
 }
 
-Unk020e90c0Fn gIntroActorStateAdvanceFuncs[5] = {func_ov128_020ea0c8_inline(), func_ov128_020e9f6c_inline(),
-                                                 func_ov128_020e9ed0_inline(), func_ov128_020e9d44_inline(),
-                                                 func_ov128_020e9c98_inline()};
+RoamerTrapSceneIndexFn gIntroActorStateAdvanceFuncs[5] = {func_ov128_020ea0c8_inline(), func_ov128_020e9f6c_inline(),
+                                                          func_ov128_020e9ed0_inline(), func_ov128_020e9d44_inline(),
+                                                          func_ov128_020e9c98_inline()};
 
 static inline Unk020e90c0FnB func_ov128_020ebf58_inline() {
     return &RoamerTrapScene::AdvanceResultTimerThenChangeTally;
 }
 
-static inline Unk020e90c0Fn func_ov128_020e9d44_inline() {
+static inline RoamerTrapSceneIndexFn func_ov128_020e9d44_inline() {
     return &RoamerTrapScene::AdvanceLowerThenRise;
 }
 
-static inline Unk020e90c0Fn func_ov128_020e94b8_inline() {
+static inline RoamerTrapSceneIndexFn func_ov128_020e94b8_inline() {
     return &RoamerTrapScene::AdvanceTimerThenEnterOppositeRun;
 }
 
-static inline Unk020e90c0Fn func_ov128_020eb7b0_inline() {
+static inline RoamerTrapSceneIndexFn func_ov128_020eb7b0_inline() {
     return &RoamerTrapScene::AdvanceMoveUntilIntroEnds;
 }
 
-static inline Unk020e90c0Fn func_ov128_020e9588_inline() {
+static inline RoamerTrapSceneIndexFn func_ov128_020e9588_inline() {
     return &RoamerTrapScene::AdvanceRunRight;
 }
 
-static inline Unk020e90c0Fn func_ov128_020e91f8_inline() {
+static inline RoamerTrapSceneIndexFn func_ov128_020e91f8_inline() {
     return &RoamerTrapScene::AdvanceEndPoseRiseThenImages;
 }
 
-static inline Unk020e90c0Fn func_ov128_020e9f6c_inline() {
+static inline RoamerTrapSceneIndexFn func_ov128_020e9f6c_inline() {
     return &RoamerTrapScene::AdvanceMoveInThenEnterPose;
 }
 
 s32 data_ov128_02100510[2] = {0x19, 0x2f};
-static inline Unk020e90c0Fn func_ov128_020e97e8_inline() {
+static inline RoamerTrapSceneIndexFn func_ov128_020e97e8_inline() {
     return &RoamerTrapScene::AdvanceTimerThenEnterRandomRun;
 }
 
-Unk020e90c0Fn gDasherStateAdvanceFuncs[9] = {
+RoamerTrapSceneIndexFn gDasherStateAdvanceFuncs[9] = {
     func_ov128_020e9960_inline(), func_ov128_020e97e8_inline(), func_ov128_020e96ac_inline(),
     func_ov128_020e9588_inline(), func_ov128_020e94b8_inline(), func_ov128_020e93a4_inline(),
     func_ov128_020e9348_inline(), func_ov128_020e9344_inline(), func_ov128_020e91f8_inline()};

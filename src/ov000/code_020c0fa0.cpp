@@ -99,7 +99,7 @@ void AdvanceSelectionInput(void) {
 
     RefreshTouchState();
     if (func_020c18f0_inline1() && ((reg_GX_POWCNT & 0x8000) >> 15) == 1) {
-        switch (RectTableFindContaining(data_02085884[1], gTouchX[0], gTouchY[0])) {
+        switch (RectTableFindContaining(gRectTables[1], gTouchX[0], gTouchY[0])) {
             case 0:
             case 3:
                 gSelectedRow = 0;
@@ -311,7 +311,7 @@ void DrawSelectionRows(void) {
     if (((reg_GX_POWCNT & 0x8000) >> 15) == 0) {
         touchedRect = -1;
     } else {
-        touchedRect = RectTableFindContaining(data_02085884[1], gTouchX[0], gTouchY[0]);
+        touchedRect = RectTableFindContaining(gRectTables[1], gTouchX[0], gTouchY[0]);
     }
     f = gSelectedRow != 0;
     firstRowOffsetX = gFirstRowOffsetX;

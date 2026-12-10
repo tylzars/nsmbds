@@ -53,7 +53,7 @@ void AddOamEntryWithMatrix(s32 listIndex, void *entries, s32 anchorColumn, s32 a
                            s32 lowerField, void *matrix) {
     OamSourceEntry *v1 = (OamSourceEntry *) entries;
     OamSourceEntry *o = (OamSourceEntry *) entries;
-    Unk020247c8 *v4;
+    OamRecord *v4;
     s32 *v3;
     s32 *v2;
     s32 v5;
@@ -134,12 +134,12 @@ void AddOamEntryWithMatrix(s32 listIndex, void *entries, s32 anchorColumn, s32 a
     *v2 += 1;
 }
 
-Unk020247c8 *AddOamEntryWithScaleAndAngle(s32 listIndex, void *entries, s32 anchorColumn, s32 anchorRow, s32 upperField,
-                                          s32 lowerField, s32 scale, u16 angle) {
+OamRecord *AddOamEntryWithScaleAndAngle(s32 listIndex, void *entries, s32 anchorColumn, s32 anchorRow, s32 upperField,
+                                        s32 lowerField, s32 scale, u16 angle) {
     OamSourceEntry *v1 = (OamSourceEntry *) entries;
     OamSourceEntry *o = (OamSourceEntry *) entries;
     s32 v7;
-    Unk020247c8 *v4;
+    OamRecord *v4;
     s32 v5;
     s32 v6;
     s32 *v3;

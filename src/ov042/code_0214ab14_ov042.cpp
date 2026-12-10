@@ -141,7 +141,7 @@ BOOL ObjRotCannon::AdvanceFlipFacingAndRotate(s32 segmentIndex) {
             return 1;
         }
         u8 directionBit = (mRotationDirectionMask & segmentBit) >> segmentIndex;
-        mYawAngles[segmentIndex] += data_ov000_020c4ed0[directionBit];
+        mYawAngles[segmentIndex] += gRotateYawPerCallByFacing[directionBit];
     }
     return 1;
 }

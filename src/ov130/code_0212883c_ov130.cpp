@@ -164,7 +164,7 @@ s32 LobbyScreen::TryInitOnCreate() {
     mStartFrames = 0;
     mSlideInEntryCount = 0;
     mIsStartCounting = 0;
-    func_02006674(1);
+    SetIrqsPerFrame(1);
     SetMusicVolumeTargetAndIsReached(70, -0x39000);
     return 1;
 }

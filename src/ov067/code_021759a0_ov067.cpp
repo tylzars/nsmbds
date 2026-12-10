@@ -139,7 +139,7 @@ BOOL BigPukupuku::func_ov067_02176150() {
     if (v1 == 0) {
         mCurrentFuncStep = v1 + 1;
     } else if (v1 != -1) {
-        if ((data_02088bd8 & 7) == 0) {
+        if ((gCourseFrames & 7) == 0) {
             u8 v2 = mUnk_4cf & 1;
             if (mUnk_4c4 != 0) {
                 mVelocity.y = mVelocity.y + data_ov067_021766b8[v2];

@@ -46,7 +46,7 @@ void MultiCameraScene::SetupBanksAndLoadObjFiles() {
     ResetVramAllocators();
     ResetButtonsParticlesAndTileSlots();
     InitSubOamGrid();
-    func_02006674(1);
+    SetIrqsPerFrame(1);
     GX_SetGraphicsMode(1, 0, 1);
     GXS_SetGraphicsMode(5);
     reg_GX_DISPCNT = reg_GX_DISPCNT & 0xffcfffef;

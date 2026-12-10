@@ -324,7 +324,7 @@ BOOL TryStartJingleAndSetVolumeTargets(s32 jingleId, s32 b, s32 c, s32 amount, s
 void StartMusicOrStopIfNegative(s32 a);
 void AddOamEntriesWithScaleAndAngle(s32 a, void *b, s32 c, s32 d, s32 e, s32 f, s32 g, s32 h, s32 i, s32 j);
 void AddOamEntriesToSecondListEx(void *a, s32 b, s32 c, s32 d, s32 e);
-struct Unk020247c8;
+struct OamRecord;
 void AddOamEntryWithMatrix(s32 a, void *b, s32 c, s32 d, s32 e, s32 f, void *g);
 
 void WriteQuaternionBetweenVectors(Quaternion *a, Vector *b, Vector *c);

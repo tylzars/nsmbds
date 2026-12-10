@@ -403,7 +403,7 @@ extern "C" s8 gSignByDirection[4] = {1, -1, 0, 0};
 extern "C" s16 gFacingAngleY[2] = {0x2000, -8192};
 extern "C" s16 data_ov000_020c4ecc[2] = {0xc00, -3072};
 extern "C" u8 data_ov000_020c4ec0[4] = {0, 1, 0, 0};
-extern "C" s16 data_ov000_020c4ed0[2] = {0x400, -1024};
+extern "C" s16 gRotateYawPerCallByFacing[2] = {0x400, -1024};
 extern "C" s16 gSideVelocityX[2] = {0x1000, -4096};
 extern "C" s32 data_ov000_020c4ed8[2] = {0x80000, -1048576};
 extern "C" u16 data_ov000_020c4ee0[14] = {0x64,  0x62,  0xc6,  0xc7,  0xc3,  0xc4,  0xda,
@@ -1276,7 +1276,7 @@ BOOL ReactiveObject::AdvanceSlideState() {
         ApproachTargetVelocityX();
     }
     AdvanceVelocityY();
-    mRotation.mAngleY += data_ov000_020c4ed0[mFacing];
+    mRotation.mAngleY += gRotateYawPerCallByFacing[mFacing];
     AdvanceVisualsAfterMove();
     RequestEndIfOutOfBounds((u32) ((mFlags & REACTIVE_OBJECT_FLAG_NO_END_OUT_OF_BOUNDS) << 15) >> 16);
     return TRUE;

@@ -213,7 +213,7 @@ void SetScreenGap(s32 a);
 void DrawMatrixEntryOnUpperAsIs(void *a, s32 b, s32 c, void *d);
 void DrawEachEntryOnLowerWithMatrix(OamSourceEntry *a, s32 b, s32 c, void *d);
 void RequestNextScene(void);
-struct Unk020247c8;
+struct OamRecord;
 void StartSound(s32 soundId);
 void StartSound2(s32 a);
 s32 StartOrRenewEntryId(s32 entryId, s32 b, s32 c, s16 frameCount);
@@ -387,7 +387,7 @@ extern s32 gHeightByRow[];
 extern s32 gStartPositionIndex;
 
 class RibbonCharacter;
-typedef void (RibbonCharacter::*Unk020c2008Fn)();
+typedef void (RibbonCharacter::*RibbonCharacterFn)();
 
 extern NNSG3dResFileHeader **gRibbonAnimationTable[];
 
@@ -487,7 +487,7 @@ public:
     /* 74 */ s32 mUnk_74;
     /* 78 */ s16 mTimer;
     /* 7a */ u8 pad_7a[0x2];
-    /* 7c */ Unk020c2008Fn mHandlerFunc;
+    /* 7c */ RibbonCharacterFn mHandlerFunc;
     /* 84 */ ModelRenderDefaultScaleAnimation mModelAndAnimation;
 };
 
@@ -967,7 +967,7 @@ typedef struct Spinner {
 #define SPINNER_STATE_FALL 3
 
 class DropBinScene;
-typedef void (DropBinScene::*Unk020ce2dcFn)(s32);
+typedef void (DropBinScene::*DropBinSceneIndexFn)(s32);
 
 class DropBinScene : public ValueTableScene {
 public:
@@ -1069,7 +1069,7 @@ public:
 typedef void (DropBinScene::*Unk020ce2dcGFn)();
 
 class Chain;
-typedef void (Chain::*Unk020d0f3cFn)();
+typedef void (Chain::*ChainFn)();
 extern s32 gInitialTargetAmount;
 extern u16 data_ov128_02105d20;
 extern u16 gSharedAppearanceBits;
@@ -1112,9 +1112,9 @@ public:
     void InitAtAlternatingSide(s32 a);
     void InitForMoveKind(s32 a, s32 b);
 
-    /* 00 */ Unk020d0f3cFn mHandlerFunc;
-    /* 08 */ Unk020d0f3cFn mMoveHandlerFunc;
-    /* 10 */ Unk020d0f3cFn mResumeHandlerFunc;
+    /* 00 */ ChainFn mHandlerFunc;
+    /* 08 */ ChainFn mMoveHandlerFunc;
+    /* 10 */ ChainFn mResumeHandlerFunc;
     /* 18 */ PlaneVector mSegmentPos[5];
     /* 54 */ s32 mSpeed;
     /* 58 */ s32 mTargetSpeed;
@@ -1219,7 +1219,7 @@ void ClearScoreAndStartFloaters(void *a, s32 b);
 extern OamSourceEntry *data_ov128_02101508;
 
 extern Unk020ce2dcGFn gGameStateAdvanceFuncs[];
-extern Unk020ce2dcFn gBinStateAdvanceFuncs[];
-extern Unk020ce2dcFn gDropStateAdvanceFuncs[];
-extern Unk020ce2dcFn gSpinnerStateAdvanceFuncs[];
-extern Unk020ce2dcFn gActorStateAdvanceFuncs[];
+extern DropBinSceneIndexFn gBinStateAdvanceFuncs[];
+extern DropBinSceneIndexFn gDropStateAdvanceFuncs[];
+extern DropBinSceneIndexFn gSpinnerStateAdvanceFuncs[];
+extern DropBinSceneIndexFn gActorStateAdvanceFuncs[];

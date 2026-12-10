@@ -87,7 +87,7 @@ BOOL Hanabi::AdvanceFlipFacingAndRotateYaw() {
         if (mMainTileContact.RefreshTopContactWithLine() != 0) {
             mVelocity.y = 0;
         }
-        s32 v2 = data_ov000_020c4ed0[mFacing];
+        s32 v2 = gRotateYawPerCallByFacing[mFacing];
         if (mUnk_4f0 != 0) {
             mUnk_4e0 = KeepOrAddEmitterEntry(mUnk_4e0, 0xb0, mUnk_4cc, 0, 0, 0, 0);
             mUnk_4e4 = KeepOrAddEmitterEntry(mUnk_4e4, 0xb1, mUnk_4cc, 0, 0, 0, 0);
@@ -252,7 +252,7 @@ BOOL Hanabi::AdvanceRiseAndRotateYaw() {
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (mCurrentFuncStep != -1) {
         AdvancePositionByAngle();
-        mRotation.mAngleY = mRotation.mAngleY + (data_ov000_020c4ed0[mFacing] << 2);
+        mRotation.mAngleY = mRotation.mAngleY + (gRotateYawPerCallByFacing[mFacing] << 2);
         if (mUnk_4ec == 0) {
             SetCurrentFunc(&Hanabi::AdvanceBurstEnlargeColliderThenEnd);
             return TRUE;
@@ -340,7 +340,7 @@ BOOL Hanabi::AdvanceNormalState() {
     if (mUnk_4ec != 0) {
         mUnk_4ec = mUnk_4ec - 1;
         if (mUnk_4ec > 0xe0) {
-            if (data_02088bd8 & 4) {
+            if (gCourseFrames & 4) {
                 *mHanabiNsbtp.mAnimationObject = 0x1000;
             } else {
                 *mHanabiNsbtp.mAnimationObject = 0;
@@ -348,7 +348,7 @@ BOOL Hanabi::AdvanceNormalState() {
         } else if (mUnk_4ec > 0x30) {
             *mHanabiNsbtp.mAnimationObject = 0x1000;
         } else {
-            if (data_02088bd8 & 2) {
+            if (gCourseFrames & 2) {
                 *mHanabiNsbtp.mAnimationObject = 0x1000;
             } else {
                 *mHanabiNsbtp.mAnimationObject = 0;

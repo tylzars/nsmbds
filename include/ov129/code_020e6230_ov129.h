@@ -8,7 +8,7 @@
 
 class Process;
 
-class UnkStruct_020e561c;
+class MultiJumpScene;
 
 struct MultiFindLockout {
     /* 00 */ s32 mTimer;

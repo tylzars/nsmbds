@@ -85,7 +85,7 @@ void CourseScene::InitCourseSetup() {
     data_ov000_020cadfc[0] = 0;
     data_ov000_020cadfc[1] = 0;
     func_0201de54(data_02085a5c);
-    gLayoutFiles[0] = (Unk02003bf8E *) data_ov000_020ca8d4;
+    gLayoutFiles[0] = (LayoutFile *) data_ov000_020ca8d4;
     gExecuteBlockedMask = 6;
     gDrawBlockedMask = 0;
     gTileMapViewEnabled = 1;
@@ -97,9 +97,9 @@ void CourseScene::InitCourseSetup() {
             gTimeRemaining = timeLimitSeconds << 12;
         }
     }
-    data_ov000_020ca898 = 1;
+    gTimeRemainingGateFlags = 1;
     if ((u32) (flatIndex - 0xb0) <= 3) {
-        data_ov000_020ca898 |= 0x20;
+        gTimeRemainingGateFlags |= 0x20;
     }
     gMenuOpen = 0;
     data_ov000_020ca880 = 8;

@@ -177,7 +177,7 @@ BOOL TogeMetBody::func_ov068_02177ba4(s32 a) {
         mVelocity.z = 0;
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (v1 != -1) {
-        mRotation.mAngleY = mRotation.mAngleY + data_ov000_020c4ed0[mUnk_7bc];
+        mRotation.mAngleY = mRotation.mAngleY + gRotateYawPerCallByFacing[mUnk_7bc];
         if (mRotation.mAngleY == gFacingAngleY[mUnk_7bc]) {
             SetCurrentFunc(&TogeMetBody::func_ov068_02177cb0, 0);
             return TRUE;

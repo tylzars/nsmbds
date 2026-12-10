@@ -37,7 +37,7 @@ typedef struct WorldMapTables {
     /* 24 */ u16 mFlags;
     /* 26 */ u8 pad_26[2];
 } WorldMapTables;
-extern WorldMapTables data_ov008_020e79c4[];
+extern WorldMapTables gWorldMapTables[];
 
 typedef struct Unk020e2d58 {
     /* 00 */ s32 mX;

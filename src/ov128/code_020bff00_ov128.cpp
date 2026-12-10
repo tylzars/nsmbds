@@ -18,28 +18,28 @@
 #include "code_02059220.h"
 #include "code_0205a70c.h"
 #include "code_01ffc968.h"
-static inline Unk020c2008Fn func_ov128_020fe6c0_inline();
-static inline Unk020c2008Fn func_ov128_020fe620_inline();
-static inline Unk020c2008Fn func_ov128_020fe678_inline();
-static inline Unk020c2008Fn func_ov128_020fe688_inline();
-static inline Unk020c2008Fn func_ov128_020fe690_inline();
+static inline RibbonCharacterFn func_ov128_020fe6c0_inline();
+static inline RibbonCharacterFn func_ov128_020fe620_inline();
+static inline RibbonCharacterFn func_ov128_020fe678_inline();
+static inline RibbonCharacterFn func_ov128_020fe688_inline();
+static inline RibbonCharacterFn func_ov128_020fe690_inline();
 static inline void func_ov128_020c18f4_inline(RibbonCharacter *p);
 static inline BOOL func_ov128_020bff08_inline2(RibbonCharacter *p);
 static inline BOOL func_ov128_020bff08_inline1(RibbonCharacter *p);
-static inline Unk020c2008Fn func_ov128_020fe648_inline();
+static inline RibbonCharacterFn func_ov128_020fe648_inline();
 static inline BOOL func_ov128_020c21d4_inline();
 static inline void func_ov128_020c01bc_inline2(RibbonCharacter *p);
-static inline Unk020c2008Fn func_ov128_020fe698_inline();
-static inline Unk020c2008Fn func_ov128_020fe660_inline();
+static inline RibbonCharacterFn func_ov128_020fe698_inline();
+static inline RibbonCharacterFn func_ov128_020fe660_inline();
 static inline void func_ov128_020c1a24_inline(RibbonCharacter *p);
-static inline Unk020c2008Fn func_ov128_020fe6b0_inline();
-static inline Unk020c2008Fn func_ov128_020fe658_inline();
+static inline RibbonCharacterFn func_ov128_020fe6b0_inline();
+static inline RibbonCharacterFn func_ov128_020fe658_inline();
 static inline BOOL func_ov128_020c1d4c_inline(RibbonCharacter *p);
-static inline Unk020c2008Fn func_ov128_020fe670_inline();
-static inline Unk020c2008Fn func_ov128_020fe618_inline();
+static inline RibbonCharacterFn func_ov128_020fe670_inline();
+static inline RibbonCharacterFn func_ov128_020fe618_inline();
 static inline void func_ov128_020c01bc_inline1(RibbonCharacter *p);
-static inline Unk020c2008Fn func_ov128_020fe6b8_inline();
-static inline Unk020c2008Fn func_ov128_020fe630_inline();
+static inline RibbonCharacterFn func_ov128_020fe6b8_inline();
+static inline RibbonCharacterFn func_ov128_020fe630_inline();
 
 inline Vector::Vector() {}
 
@@ -62,11 +62,11 @@ NNSG3dResFileHeader *gRibbonWalkAnimation;
 // starts at 3, lowered when a fall-out ends; at 0 the owner starts its end timer.
 s32 gFallOutsRemaining = 3;
 NNSG3dResFileHeader *gRibbonJmpedAnimation;
-static inline Unk020c2008Fn func_ov128_020fe688_inline() {
+static inline RibbonCharacterFn func_ov128_020fe688_inline() {
     return &RibbonCharacter::ResetIfBelowBottom;
 }
 static s32 data_ov128_unused_05[2] = {1, 1}; // no code reads it; the link drops it
-static inline Unk020c2008Fn func_ov128_020fe690_inline() {
+static inline RibbonCharacterFn func_ov128_020fe690_inline() {
     return &RibbonCharacter::AdvanceMoveRightThenRise;
 }
 NNSG3dResFileHeader **gRibbonAnimationTable[] = {&gRibbonJumpAnimation, &gRibbonAlternateJumpAnimation,
@@ -76,7 +76,7 @@ NNSG3dResFileHeader *data_ov128_02104c88;
 NNSG3dResFileHeader *gRibbonTurnAnimation;
 static s32 data_ov128_unused_06[2] = {1, 1}; // no code reads it; the link drops it
 RibbonCharacter *gArray;
-static inline Unk020c2008Fn func_ov128_020fe618_inline() {
+static inline RibbonCharacterFn func_ov128_020fe618_inline() {
     return &RibbonCharacter::AdvanceFallingMove;
 }
 NNSG3dResFileHeader *gRibbonRollJumpAnimation;
@@ -103,7 +103,7 @@ static s32 data_ov128_unused_00[2] = {1, 1}; // no code reads it; the link drops
 static s32 data_ov128_unused_07[2] = {1, 1}; // no code reads it; the link drops it
 // objects in the right-side handler or moving offscreen; the owner's side swap is blocked while non-zero.
 s32 gSideSwapBlockCount;
-static inline Unk020c2008Fn func_ov128_020fe648_inline() {
+static inline RibbonCharacterFn func_ov128_020fe648_inline() {
     return &RibbonCharacter::AdvanceRisingMove;
 }
 static inline BOOL func_ov128_020bff08_inline1(RibbonCharacter *p) {
@@ -128,21 +128,21 @@ static inline void func_ov128_020c1a24_inline(RibbonCharacter *p) {
     p->mHandlerFunc = func_ov128_020fe690_inline();
 }
 NNSG3dResFileHeader *gRibbonRollJumpEndAnimation;
-static inline Unk020c2008Fn func_ov128_020fe6b0_inline() {
+static inline RibbonCharacterFn func_ov128_020fe6b0_inline() {
     return &RibbonCharacter::AdvanceMoveToRightLimitAndTurn;
 }
 s32 gArrayCount;
-static inline Unk020c2008Fn func_ov128_020fe660_inline() {
+static inline RibbonCharacterFn func_ov128_020fe660_inline() {
     return &RibbonCharacter::AdvanceRisingMoveWithFrameSounds;
 }
 // row index stored from the owner's side value; a right-side landing or approach on this row ends in
 // StartMoveOffscreen.
 s16 gOffscreenRow;
 NNSG3dResFileHeader *gRibbonStruggleAnimation;
-static inline Unk020c2008Fn func_ov128_020fe6b8_inline() {
+static inline RibbonCharacterFn func_ov128_020fe6b8_inline() {
     return &RibbonCharacter::AdvanceMoveLeftThenRise;
 }
-static inline Unk020c2008Fn func_ov128_020fe6c0_inline() {
+static inline RibbonCharacterFn func_ov128_020fe6c0_inline() {
     return &RibbonCharacter::AdvanceMoveOffscreenThenReset;
 }
 AnimationFile gRibbonRollJumpAnimationFile(0xd308);
@@ -150,7 +150,7 @@ AnimationFile gRibbonStruggleAnimationFile(0xd30b);
 // created with id 0xd30a, not read anywhere in this file.
 AnimationFile data_ov128_02104d0c(0xd30a);
 s32 gHeightByRow[2] = {gInitialHeightByRow.mFirstRowHeight, gInitialHeightByRow.mSecondRowHeight};
-static inline Unk020c2008Fn func_ov128_020fe620_inline() {
+static inline RibbonCharacterFn func_ov128_020fe620_inline() {
     return &RibbonCharacter::AdvanceFallOut;
 }
 static s32 data_ov128_unused_04[2] = {1, 1}; // no code reads it; the link drops it
@@ -171,12 +171,12 @@ s32 gGravity = gInitialGravity;
 s32 gLaunchSpeedX = gInitialLaunchSpeedX;
 s32 gLaunchSpeedY = gInitialLaunchSpeedY;
 const Vec3 gRibbonModelDrawScale = {0x2000, 0x2000, 0x2000};
-static inline Unk020c2008Fn func_ov128_020fe658_inline() {
+static inline RibbonCharacterFn func_ov128_020fe658_inline() {
     return &RibbonCharacter::SetYToFirstRowHeight;
 }
 static s32 data_ov128_unused_02[2] = {1, 1}; // no code reads it; the link drops it
 s32 gMaxSpeedY = gInitialMaxSpeedY;
-static inline Unk020c2008Fn func_ov128_020fe670_inline() {
+static inline RibbonCharacterFn func_ov128_020fe670_inline() {
     return &RibbonCharacter::AdvanceMoveToLeftLimitAndTurn;
 }
 NNSG3dResFileHeader *gRibbonWjmpAnimation;
@@ -184,7 +184,7 @@ const s32 gInitialLaunchSpeedY = 0x4800;
 const Unk020fb2f8 gStartPositions[6] = {{-0x50000, 0x100000, 0}, {-0x30000, 0x100000, 0}, {0x10000, 0x100000, 0},
                                         {0x10000, 0x100000, 0},  {0x30000, 0x100000, 0},  {0x50000, 0x100000, 0}};
 const s32 gInitialGravity = 0xe0;
-static inline Unk020c2008Fn func_ov128_020fe630_inline() {
+static inline RibbonCharacterFn func_ov128_020fe630_inline() {
     return &RibbonCharacter::AdvanceRisingMove;
 }
 const s32 gInitialVelocityYLimit = -0x2400;
@@ -193,14 +193,14 @@ static s32 data_ov128_unused_03[2] = {1, 1}; // no code reads it; the link drops
 static inline BOOL func_ov128_020c1d4c_inline(RibbonCharacter *p) {
     return p->mHandlerFunc == &RibbonCharacter::SetYToFirstRowHeight;
 }
-static inline Unk020c2008Fn func_ov128_020fe678_inline() {
+static inline RibbonCharacterFn func_ov128_020fe678_inline() {
     return &RibbonCharacter::AdvanceLandOnRow;
 }
 const s32 gInitialLaunchSpeedX = 0xc00;
 s32 gStartPositionIndex;
 const Unk020fb2e4 gInitialHeightByRow = {0x28000, -0x98000};
 NNSG3dResFileHeader *gRibbonTrnedAnimation;
-static inline Unk020c2008Fn func_ov128_020fe698_inline() {
+static inline RibbonCharacterFn func_ov128_020fe698_inline() {
     return &RibbonCharacter::AdvanceApproachRowHeight;
 }
 const s32 gRemovalTimerLength = 0x14;

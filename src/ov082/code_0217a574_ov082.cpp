@@ -94,7 +94,7 @@ BOOL Gabon::AdvanceTurnState() {
         if (mMainTileContact.RefreshTopContactWithLine() != 0) {
             mVelocity.y = 0;
         }
-        mRotation.mAngleY = mRotation.mAngleY + data_ov000_020c4ed0[mFacing];
+        mRotation.mAngleY = mRotation.mAngleY + gRotateYawPerCallByFacing[mFacing];
         if (mRotation.mAngleY == gGabonYawByFacing[mFacing]) {
             SetCurrentFunc(&Gabon::AdvanceHoldThenProjectileFlight);
             return TRUE;

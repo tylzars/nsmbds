@@ -48,5 +48,5 @@ public:
 
 extern "C" {
 void func_02024ab8(void);
-void func_02024ad0(void *a);
+void SetActiveObjectFade(void *a);
 }

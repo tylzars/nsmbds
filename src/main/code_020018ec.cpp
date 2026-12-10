@@ -27,9 +27,9 @@ s32 UnkStruct_020ceb64::TryInitOnCreate() {
     mUnk_64 = 0;
     mUnk_6c = 0;
     mUnk_66 = 0;
-    func_02006674(1);
+    SetIrqsPerFrame(1);
     gObjectFade.mUnk_0c = 0;
-    func_02024ad0(&mUnk_70);
+    SetActiveObjectFade(&mUnk_70);
     gSecondStartupThreadDone = StartThreadOrRunDirectly((void (*)(u32)) LoadOverlayAndSetHandlers, 0, 15, NULL, 0x1000);
     return TRUE;
 }

@@ -14,95 +14,95 @@
 #include "code_02044cc8.h"
 #include "main/file_ids.h"
 
-static inline Unk021446e4Fn func_ov033_02141e80_inline19() {
+static inline WigglerFn func_ov033_02141e80_inline19() {
     return &Wiggler::AdvanceMoveAlongGround;
 }
 
-static inline Unk021446e4Fn func_ov033_02141e80_inline15() {
+static inline WigglerFn func_ov033_02141e80_inline15() {
     return &Wiggler::AdvanceMoveAlongGround;
 }
 
-static inline Unk021446e4Fn func_ov033_02141e80_inline22() {
+static inline WigglerFn func_ov033_02141e80_inline22() {
     return &Wiggler::AdvanceFlipOver;
 }
 
-static inline Unk021446e4Fn func_ov033_02141e80_inline9() {
+static inline WigglerFn func_ov033_02141e80_inline9() {
     return &Wiggler::AdvanceFlipOver;
 }
 
-static inline Unk021446e4Fn func_ov033_02141e80_inline10() {
+static inline WigglerFn func_ov033_02141e80_inline10() {
     return &Wiggler::AdvanceFlipBack;
 }
 
-static inline Unk021446e4Fn func_ov033_02141e80_inline14() {
+static inline WigglerFn func_ov033_02141e80_inline14() {
     return &Wiggler::AdvanceAfterStomp;
 }
 
-static inline Unk021446e4Fn func_ov033_02141e80_inline17() {
+static inline WigglerFn func_ov033_02141e80_inline17() {
     return &Wiggler::AdvanceReverse;
 }
 
-static inline Unk021446e4Fn func_ov033_02141e80_inline16() {
+static inline WigglerFn func_ov033_02141e80_inline16() {
     return &Wiggler::AdvanceReverse;
 }
 
-static inline Unk021446e4Fn func_ov033_02141e80_inline20() {
+static inline WigglerFn func_ov033_02141e80_inline20() {
     return &Wiggler::AdvanceReverse;
 }
 
-static inline Unk021446e4Fn func_ov033_02141e80_inline1() {
+static inline WigglerFn func_ov033_02141e80_inline1() {
     return &Wiggler::AdvanceReverse;
 }
 
-static inline Unk021446e4Fn func_ov033_02141e80_inline12() {
+static inline WigglerFn func_ov033_02141e80_inline12() {
     return &Wiggler::AdvanceMoveAlongGround;
 }
 
-static inline Unk021446e4Fn func_ov033_02141e80_inline13() {
+static inline WigglerFn func_ov033_02141e80_inline13() {
     return &Wiggler::AdvanceReverse;
 }
 
-static inline Unk021446e4Fn func_ov033_02141e80_inline11() {
+static inline WigglerFn func_ov033_02141e80_inline11() {
     return &Wiggler::AdvanceAfterStomp;
 }
 
-static inline Unk021446e4Fn func_ov033_02141e80_inline2() {
+static inline WigglerFn func_ov033_02141e80_inline2() {
     return &Wiggler::AdvanceReverse;
 }
 
-static inline Unk021446e4Fn func_ov033_02141e80_inline3() {
+static inline WigglerFn func_ov033_02141e80_inline3() {
     return &Wiggler::AdvanceReverse;
 }
 
-static inline Unk021446e4Fn func_ov033_02141e80_inline4() {
+static inline WigglerFn func_ov033_02141e80_inline4() {
     return &Wiggler::AdvanceFlipBack;
 }
 
-static inline Unk021446e4Fn func_ov033_02141e80_inline5() {
+static inline WigglerFn func_ov033_02141e80_inline5() {
     return &Wiggler::AdvanceMoveAlongGround;
 }
 
-static inline Unk021446e4Fn func_ov033_02141e80_inline8() {
+static inline WigglerFn func_ov033_02141e80_inline8() {
     return &Wiggler::AdvanceMoveAlongGround;
 }
 
-static inline Unk021446e4Fn func_ov033_02141e80_inline7() {
+static inline WigglerFn func_ov033_02141e80_inline7() {
     return &Wiggler::AdvanceMoveAlongGround;
 }
 
-static inline Unk021446e4Fn func_ov033_02141e80_inline21() {
+static inline WigglerFn func_ov033_02141e80_inline21() {
     return &Wiggler::AdvanceReverse;
 }
 
-static inline Unk021446e4Fn func_ov033_02141e80_inline6() {
+static inline WigglerFn func_ov033_02141e80_inline6() {
     return &Wiggler::AdvanceMoveAlongGround;
 }
 
-static inline Unk021446e4Fn func_ov033_02141e80_inline18() {
+static inline WigglerFn func_ov033_02141e80_inline18() {
     return &Wiggler::AdvanceFlipOver;
 }
 
-static inline BOOL func_ov033_02142714_inline(Unk021446e4Fn *a, Unk021446e4Fn b) {
+static inline BOOL func_ov033_02142714_inline(WigglerFn *a, WigglerFn b) {
     return *a == b;
 }
 
@@ -165,7 +165,7 @@ BOOL LoadWigglerFiles(void) {
     return TRUE;
 }
 
-BOOL Wiggler::SetCurrentFunc(Unk021446e4Fn newFunc) {
+BOOL Wiggler::SetCurrentFunc(WigglerFn newFunc) {
     if (mCurrentFunc != 0) {
         mCurrentFuncStep = -1;
         (this->*mCurrentFunc)();

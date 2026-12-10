@@ -6,13 +6,13 @@
 
 class RibbonCharacter;
 
-class UnkStruct_020c2740;
-typedef void (UnkStruct_020c2740::*Unk020c2740Fn)();
+class Ribbon;
+typedef void (Ribbon::*Unk020c2740Fn)();
 
-class UnkStruct_020c2740 {
+class Ribbon {
 public:
-    UnkStruct_020c2740();
-    ~UnkStruct_020c2740();
+    Ribbon();
+    ~Ribbon();
     void RefreshGridOffsets(Vector *a, Vector *b);
     void UpdateGridNormals();
     void DrawVertexGrid();
@@ -52,7 +52,7 @@ public:
     /* 342 */ u8 pad_342[0x2];
 };
 
-extern UnkStruct_020c2740 gRibbons[4];
+extern Ribbon gRibbons[4];
 extern RibbonCharacter *gRibbonTargets[5];
 extern const s32 gRibbonGridWeights[16];
 extern const u16 gRibbonDiffuseColors[4];

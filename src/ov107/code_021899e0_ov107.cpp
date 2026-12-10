@@ -67,7 +67,7 @@ s32 PendulumChain::TryInitOnCreate() {
     }
     if (mRiderDriven == 0) {
         mAmplitude = spawnParams.mStartAmplitude << 10;
-        mPhase = mPhasePerCall * data_02088bd8 + (s16) (spawnParams.mPhaseOffset << 12);
+        mPhase = mPhasePerCall * gCourseFrames + (s16) (spawnParams.mPhaseOffset << 12);
         RefreshAngle();
         for (historyIndex = 0; historyIndex < 32; historyIndex++) {
             mAngleHistory[historyIndex] = mRotation.mAngleZ;

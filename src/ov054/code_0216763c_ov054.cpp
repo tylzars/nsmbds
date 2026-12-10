@@ -53,7 +53,7 @@ BOOL FallingPlatform::AdvanceJitterThenFall() {
                 mVerticalAcceleration = -0x300;
                 mOffsetX = 0;
             } else if (mVerticalAcceleration == 0) {
-                if ((data_02088bd8 & 2) != 0) {
+                if ((gCourseFrames & 2) != 0) {
                     mOffsetX ^= 0x1000;
                 }
             }

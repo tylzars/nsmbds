@@ -208,7 +208,7 @@ public:
     void DrawQuadGrid(s32 b);
     void AdvanceFlagFadeImagesAndBg3Cycle();
     void UpdateSlotScroll(Vector *b, Vector *c, u8 d);
-    s32 func_ov000_020b9428(Unk020bbbdcG *b, s32 c, s32 d);
+    s32 func_ov000_020b9428(ViewTransform *b, s32 c, s32 d);
     void ApproachFollowOffsets(s32 b);
     s32 AdvanceVerticalCatchUp(s32 b, s32 c);
     s32 AdvanceHorizontalCatchUp(s32 b, s32 c, s32 d);
@@ -220,7 +220,7 @@ public:
     void SetAllDisplayLayers(u32 b);
     void LoadBg1AndBg3ScreenData();
     s32 GetPathOffsetHorizontal(s32 a);
-    void AdvancePathScroll(Unk020bbbdcG *a, Vector *b, Vector *c, s32 d);
+    void AdvancePathScroll(ViewTransform *a, Vector *b, Vector *c, s32 d);
     void AdvanceToNextPathPointIfReached(Vector *a, s32 b);
     void StartPathScroll(u32 a, u16 b);
     void StartScrollCatchUpAndClearOffsets(s32 a);
@@ -246,8 +246,8 @@ public:
     void CycleBg2SixTileImages(void);
     void CycleBg1ThreeTileImageSetLow(void);
     void CycleBg1FourTileImageSet(void);
-    void UpdateVerticalScroll(Unk020bbbdcG *a, Vector *b, s32 c);
-    void UpdateHorizontalScroll(Unk020bbbdcG *a, Vector *b, Vector *c, s32 d);
+    void UpdateVerticalScroll(ViewTransform *a, Vector *b, s32 c);
+    void UpdateHorizontalScroll(ViewTransform *a, Vector *b, Vector *c, s32 d);
     void CycleBg2TenTileImages();
     void CycleBg2QuarterTileImages();
     void CycleBg2HoldTileImages();
@@ -255,8 +255,8 @@ public:
     void CopyBg2FrameImages(s32 b);
     void InsertSortedScrollEdge(s32 b, s32 c, u8 d, s32 e);
     void RefreshBg3ParallaxAndSwapHalves(s32 b);
-    s32 func_ov000_020b9900(Unk020bbbdcG *b, s32 c, s32 d);
-    s32 func_ov000_020ba1b4(Unk020bbbdcG *b, s32 c, s32 d);
+    s32 func_ov000_020b9900(ViewTransform *b, s32 c, s32 d);
+    s32 func_ov000_020ba1b4(ViewTransform *b, s32 c, s32 d);
     void RefreshBg1HorizontalAutoScroll(s32 b);
     void RefreshBg1HorizontalParallax(s32 b);
     void LoadThemeFilesAndResetBg3Sequence(u32 b);

@@ -57,7 +57,7 @@ void AddOamEntriesWithScaleAndAngle(s32 listIndex, void *entries, s32 anchorColu
     s32 v9;
     s32 v10;
     s32 v7;
-    Unk020247c8 *v4;
+    OamRecord *v4;
     s32 v5;
     s32 v6;
     s32 v8;

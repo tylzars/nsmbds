@@ -169,13 +169,13 @@ struct FindRound {
 };
 
 class FindScene;
-typedef void (FindScene::*Unk020d5a10Fn)(s32);
-extern Unk020d5a10Fn gFindCurtainMoveStepAdvanceFuncs[];
-extern Unk020d5a10Fn gFindCurtainStateAdvanceFuncs[];
-extern Unk020d5a10Fn gFindWindowStateAdvanceFuncs[];
+typedef void (FindScene::*FindSceneIndexFn)(s32);
+extern FindSceneIndexFn gFindCurtainMoveStepAdvanceFuncs[];
+extern FindSceneIndexFn gFindCurtainStateAdvanceFuncs[];
+extern FindSceneIndexFn gFindWindowStateAdvanceFuncs[];
 typedef void (FindScene::*Unk020d5a10FnB)();
 extern Unk020d5a10FnB gFindStateAdvanceFuncs[];
-extern Unk020d5a10Fn gFindPieceStateAdvanceFuncs[];
+extern FindSceneIndexFn gFindPieceStateAdvanceFuncs[];
 
 class FindScene : public ValueTableScene {
 public:

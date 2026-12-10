@@ -229,9 +229,9 @@ s32 TallyScreen::TryInitOnCreate() {
     } else {
         mChoiceIndex = GetChoiceIndex();
     }
-    func_02024ad0(&gWindowFade);
+    SetActiveObjectFade(&gWindowFade);
     gWindowFade.func_ov130_02135230(0);
-    func_02006674(1);
+    SetIrqsPerFrame(1);
     StartMusicOrStopIfNegative(0x16);
     FlushAndEnableG3x();
     mEmitterManagers.InitEmitterManagers(0);
@@ -419,7 +419,7 @@ s32 TallyScreen::AdvanceOnExecute() {
         case TALLY_SCREEN_STATE_FADE_OUT:
             mTimer = mTimer - gIrqsPerFrame;
             if (mTimer == 0) {
-                func_02024ad0(&gWindowFade);
+                SetActiveObjectFade(&gWindowFade);
                 gWindowFade.func_ov130_02135230(0);
                 gWindowFade.StartFadeOut(1, 0);
                 mState = TALLY_SCREEN_STATE_FADE_IN;
@@ -436,7 +436,7 @@ s32 TallyScreen::AdvanceOnExecute() {
                     mTallyRows[rowIndex].RefreshRank(mIndices);
                 }
                 mLowerTableRow = mCount - 1 - mTopTieCount;
-                func_02024ad0(&gWindowFade);
+                SetActiveObjectFade(&gWindowFade);
                 gWindowFade.func_ov130_02135230(0);
                 gWindowFade.StartFadeIn(1, 0);
                 mBannerKind = 2;
@@ -563,7 +563,7 @@ s32 TallyScreen::AdvanceOnExecute() {
                     if (rowIndex >= mCount) {
                         break;
                     }
-                    func_02024ad0(&gWindowFade);
+                    SetActiveObjectFade(&gWindowFade);
                     gWindowFade.func_ov130_02135230(0);
                     RequestObjectIfChangedWithValue(0x14c, 0, 0);
                     func_0200e7b8(0);
@@ -604,7 +604,7 @@ s32 TallyScreen::AdvanceOnExecute() {
                 mContinueButton.UpdateItem();
                 mExitButton.UpdateItem();
                 if (mContinueButton.TryTakeContinuePress(mChoiceIndex) != 0) {
-                    func_02024ad0(&gWindowFade);
+                    SetActiveObjectFade(&gWindowFade);
                     gWindowFade.func_ov130_02135230(0);
                     RequestObjectIfChangedWithValue(gNextObjectId, 0, 0);
                     StartSound(NCS_SE_SYS_DECIDE);

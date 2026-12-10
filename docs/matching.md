@@ -47,7 +47,7 @@
   (ContentObject::func_v0).
 - `this` and the loop's bases in the lowest saved registers, the counter and a kept result after them, a clamped value
   last -> the clamped value and its second set in an inner block are two locals declared before the counter, and the
-  kept result comes from an inline call (UnkStruct_020c2740::ApplyCrossedTargets,
+  kept result comes from an inline call (Ribbon::ApplyCrossedTargets,
   MultiRibbon::ApplyCrossedTargets).
 - A loop's counter, a sum and a count in r1, r2 and r8, its inner counter after them -> the three are locals of the
   block that holds the loop, declared sum, counter, count (TallyScreen::func_v0).
@@ -108,7 +108,7 @@
 - A member loaded again although its value is at hand, or two loads of one value in a compare and the statement after it
   -> the compare or read goes through a pointer to const or a static inline taking `const T *` (AdvanceMoveWithMicLift,
   StartFromSideDuringPlay, StartFromSideAtGameStart, FindTopContacts, UnkStruct_02100d04::AdvanceCardDragsAndFinishes, func_0201f624,
-  UnkStruct_020c2740::SetupFromPoints, MultiRibbon::SetupFromPoints).
+  Ribbon::SetupFromPoints, MultiRibbon::SetupFromPoints).
 - A shift or sum of a local computed again after a call -> one of the two goes through a static inline whose parameter
   is a const reference (RefreshLines).
 - A table index in ip and the element pointer in a lower register -> the index has its own local (`s32 n = a[i].n;
@@ -328,7 +328,7 @@
 - Members loaded in another order than their uses, the sums after them -> each sum in the declaration of its own local,
   in the order of the loads, and a product's sum in two steps (`v = a * 5; v += b;`) (MultiPiece::func_v0).
 - Two shifted members joined with a constant, the two loads in each other's registers -> the last `orr` operand first:
-  `(b << 16) | ((a << 24) | K)` (ScrollingQuadGrid::func_v9, UnkStruct_020c2740::DrawVertexGrid,
+  `(b << 16) | ((a << 24) | K)` (ScrollingQuadGrid::func_v9, Ribbon::DrawVertexGrid,
   MultiRibbon::DrawVertexGrid).
 - A sum of a global and a shifted difference compared with a member, its three loads in rotated registers -> the shifted
   difference first (`((m - k) << 12) + g`; BossPackun::AdvanceChaseThenLeap).
@@ -422,7 +422,7 @@
   difference is computed before the first one and its `if (v < 0) v = -v`, and each arm of the outer `if` has its own
   local (Wakaba::AdvanceCrawl).
 - `4096 - v` made between the compare and the moves of an abs value -> a local for it before the abs values, each abs
-  value in a local of its own (UnkStruct_020c2740::SetupFromPoints, MultiRibbon::SetupFromPoints).
+  value in a local of its own (Ribbon::SetupFromPoints, MultiRibbon::SetupFromPoints).
 - Two halves whose signs are fixed under conditions interleaved -> a local for each, both divided first, then the two
   `if`s.
 - A quotient by ten made twice, the second multiplied with `smull` -> `n % 10`, not `n - n / 10 * 10`
@@ -530,7 +530,7 @@
   (Chain::DrawSegmentsInRow, MultiChain::DrawSegmentsInRow).
 - A value summed in each turn of the outer loop in a stack slot after the counter, other stepped values in registers
   below the counter -> products of the counters (`i * k`, `j * 256 - 384`), no stepped variables; their order follows
-  the lines (UnkStruct_020c2740::SetupFromPoints, MultiRibbon::SetupFromPoints).
+  the lines (Ribbon::SetupFromPoints, MultiRibbon::SetupFromPoints).
 - The first value of a stepped loop variable stored after the branch that skips the loop, not before its compare -> a
   product of the counter in the condition (`d + h * 3 >= e`), no stepped variable
   (TileMapView::WriteEntryRow).
@@ -585,7 +585,7 @@
 - A limit kept on the stack -> a local set with the pointers (HangingStrip::UpdateOffsetsAndVelocities).
 - A row number kept as a counter of its own (+4) and the bases `this + N` added again in every outer iteration -> the
   row spelled out at each use, `p = &a[c * 4]`, `t[(c + 1) * 4 + l]`, no local for it
-  (UnkStruct_020c2740::DrawVertexGrid, MultiRibbon::DrawVertexGrid).
+  (Ribbon::DrawVertexGrid, MultiRibbon::DrawVertexGrid).
 - Two coordinates of a nested loop, the parts made from the outer counter not taken out of the inner loop -> both made
   in the inner loop from the parameters (`s32 y = b - 1 + i;`, `s32 y = b - k + i;`), no counter beside `i`
   (MultiCatcherScene::PlotBandPixel, MultiRoamerTrapScene::func_v18, RoamerTrapScene::func_v18).
@@ -649,7 +649,7 @@
 - An early return where a later part of the function runs without it -> a large `if` that ends before the last part, not
   around it; the larger `if` gives `popeq` where this gives `beq` to that part (NNS_G3dDraw1Mat1Shp).
 - The end of the function written out in both arms -> a `return` at the end of the first arm
-  (UnkStruct_020c2740::SetupFromPoints, MultiRibbon::SetupFromPoints).
+  (Ribbon::SetupFromPoints, MultiRibbon::SetupFromPoints).
 - The last block of a function, inside an `if`: an address sum stands before a store that comes out in front of it ->
   the block ends with a `return` of its own (CourseScene::AdvancePauseMenuState).
 - A last constant in r0 and the base of its store in r1 (`mov r0, #1; strb r0, [r1]`) -> the function returns that
@@ -955,7 +955,7 @@
   block -> the object and that call in an inner scope of their own, `{ C v(x, y); f(&v); }`
   (UnkStruct_02100d04::AdvanceCardDragsAndFinishes, WNegi::func_v0).
 - A 16-byte frame slot above the other temporaries that nothing writes, a member set from one value three times -> the
-  member is assigned a constructed vector (`m = T(k, k, k)`; UnkStruct_020c2740::SetupFromPoints,
+  member is assigned a constructed vector (`m = T(k, k, k)`; Ribbon::SetupFromPoints,
   MultiRibbon::SetupFromPoints).
 - A 16-byte frame slot below the other vectors that nothing writes -> a vector local built from the values and then
   copied into the member, in a branch without calls; 16 bytes too many per set -> an inline setter instead of `v =
@@ -968,7 +968,7 @@
 - Two members whose values are both made first, the second stored before the first -> an inline setter (a, b)
   (Collider::ResolveSlotObjectContact).
 - Four bytes of frame below the first vector that nothing writes, two halfwords swapped -> a halfword pair (TouchPoint)
-  in the swap, its members set one by one (UnkStruct_020c2740::SetupFromPoints,
+  in the swap, its members set one by one (Ribbon::SetupFromPoints,
   MultiRibbon::SetupFromPoints).
 - An 8-byte frame that nothing writes -> a halfword pair with a constructor and a destructor (TouchPoint;
   ConvertToWorldPos).
@@ -1057,7 +1057,7 @@
   store and the pointer step (`*p = x; v += 0x10; p++;`).
 - A post-indexed load `ldr rX, [rY], #4` in a block whose values stand in their source order (three loads of a vector x,
   y, z, then their shifts) -> the read and the step are two statements, `x = *p; p++;`, not `x = *p++`
-  (UnkStruct_020c2740::DrawVertexGrid, MultiRibbon::DrawVertexGrid).
+  (Ribbon::DrawVertexGrid, MultiRibbon::DrawVertexGrid).
 - `mov r, #0` before a search loop although the variable is already 0 there -> `g = 0;` written again (PrintHaltScreenInfo).
 - A test of a point against a rectangle -> the far edges computed first, then a pointer to the point and its two fields,
   then one `&&` chain on the array elements (IsObjectInRect, IsObjectInRectBounds).

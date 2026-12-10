@@ -300,7 +300,7 @@ BOOL Donketu::AdvanceFlipFacingAndRotateYaw() {
         if (RefreshSurfaceVelocity() != 0) {
             mVelocity.y = 0;
         }
-        if (AdvanceRotationToLimit(gFacingAngleY, data_ov000_020c4ed0) != 0) {
+        if (AdvanceRotationToLimit(gFacingAngleY, gRotateYawPerCallByFacing) != 0) {
             SetCurrentFunc(&data_ov036_021438e0);
         }
         mModel.mFrameIndexCounter.AdvanceFrame();
@@ -467,7 +467,7 @@ BOOL Donketu::AdvanceFlipFacingAndSetColliderBox() {
             mPos.x = mPrevPos.x;
         }
         mMainTileContact.RefreshSideContactFlags(0, 0);
-        if (AdvanceRotationToLimit(gFacingAngleY, data_ov000_020c4ed0) != 0) {
+        if (AdvanceRotationToLimit(gFacingAngleY, gRotateYawPerCallByFacing) != 0) {
             if (mIsBlocked != 0) {
                 mFlipDelayTimer = 0x10;
             } else {

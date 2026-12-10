@@ -34,119 +34,119 @@ u16 gMatTexPlttBaseAddend;
 ProcessKindRecord gContentChildRecord = {{CreateContentChild, 0x20, 0x2d}, LoadContentFiles};
 ProcessKindRecord gContentObjectRecord = {{CreateContentObject, 0x1f, 0x2c}, LoadContentFiles};
 
-static inline Unk020d0be4Fn func_ov010_02124338_inline() {
+static inline ContentObjectFn func_ov010_02124338_inline() {
     return &ContentObject::AdvanceGrowTileTrail;
 }
 
-static inline Unk020d0be4Fn func_ov010_02124330_inline() {
+static inline ContentObjectFn func_ov010_02124330_inline() {
     return &ContentObject::AdvanceRun;
 }
 
-static inline Unk020d0be4Fn func_ov010_02124328_inline() {
+static inline ContentObjectFn func_ov010_02124328_inline() {
     return &ContentObject::AdvanceRunAndJump;
 }
 
-static inline Unk020d0be4Fn func_ov010_02124320_inline() {
+static inline ContentObjectFn func_ov010_02124320_inline() {
     return &ContentObject::AdvanceRunAfterAnimation;
 }
 
-static inline Unk020d0be4Fn func_ov010_02124318_inline() {
+static inline ContentObjectFn func_ov010_02124318_inline() {
     return &ContentObject::AdvanceFallAndStay;
 }
 
-static inline Unk020d0be4Fn func_ov010_02124310_inline() {
+static inline ContentObjectFn func_ov010_02124310_inline() {
     return &ContentObject::AdvanceRun;
 }
 
-static inline Unk020d0be4Fn func_ov010_021242b0_inline() {
+static inline ContentObjectFn func_ov010_021242b0_inline() {
     return &ContentObject::AdvanceFallPulseThenResetByKind;
 }
 
-static inline Unk020d0be4Fn func_ov010_02124300_inline() {
+static inline ContentObjectFn func_ov010_02124300_inline() {
     return &ContentObject::AdvanceFallPulseThenResetByKind;
 }
 
-static inline Unk020d0be4Fn func_ov010_021242a0_inline() {
+static inline ContentObjectFn func_ov010_021242a0_inline() {
     return &ContentObject::AdvanceDropInFromAbove;
 }
 
-static inline Unk020d0be4Fn func_ov010_02124278_inline() {
+static inline ContentObjectFn func_ov010_02124278_inline() {
     return &ContentObject::AdvanceLaunch;
 }
 
-static inline Unk020d0be4Fn func_ov010_02124290_inline() {
+static inline ContentObjectFn func_ov010_02124290_inline() {
     return &ContentObject::AdvanceDropInFromAbove;
 }
 
-static inline Unk020d0be4Fn func_ov010_021242e0_inline() {
+static inline ContentObjectFn func_ov010_021242e0_inline() {
     return &ContentObject::AdvanceDropInFromAbove;
 }
 
-static inline Unk020d0be4Fn func_ov010_02124298_inline() {
+static inline ContentObjectFn func_ov010_02124298_inline() {
     return &ContentObject::AdvanceRunAfterAnimation;
 }
 
-static inline Unk020d0be4Fn func_ov010_02124308_inline() {
+static inline ContentObjectFn func_ov010_02124308_inline() {
     return &ContentObject::AdvanceLower;
 }
 
-static inline Unk020d0be4Fn func_ov010_02124348_inline() {
+static inline ContentObjectFn func_ov010_02124348_inline() {
     return &ContentObject::AdvanceRiseAndAddCoin;
 }
 
-static inline Unk020d0be4Fn func_ov010_02124340_inline() {
+static inline ContentObjectFn func_ov010_02124340_inline() {
     return &ContentObject::AdvanceFallAndStay;
 }
 
-static inline Unk020d0be4Fn func_ov010_021242c0_inline() {
+static inline ContentObjectFn func_ov010_021242c0_inline() {
     return &ContentObject::AdvanceUntilParentFlag;
 }
 
-static inline Unk020d0be4Fn func_ov010_021242b8_inline() {
+static inline ContentObjectFn func_ov010_021242b8_inline() {
     return &ContentObject::AdvanceGrowTileTrail;
 }
 
-static inline Unk020d0be4Fn func_ov010_02124280_inline() {
+static inline ContentObjectFn func_ov010_02124280_inline() {
     return &ContentObject::AdvanceMoveToChildHome;
 }
 
-static inline Unk020d0be4Fn func_ov010_021242f8_inline() {
+static inline ContentObjectFn func_ov010_021242f8_inline() {
     return &ContentObject::AdvanceFallAndStay;
 }
 
-static inline Unk020d0be4Fn func_ov010_02124270_inline() {
+static inline ContentObjectFn func_ov010_02124270_inline() {
     return &ContentObject::AdvanceFallFromCreation;
 }
 
-static inline Unk020d0be4Fn func_ov010_021242e8_inline() {
+static inline ContentObjectFn func_ov010_021242e8_inline() {
     return &ContentObject::AdvanceFlipFacingAndCreate;
 }
 
-static inline Unk020d0be4Fn func_ov010_021242d0_inline() {
+static inline ContentObjectFn func_ov010_021242d0_inline() {
     return &ContentObject::AdvanceRiseIntoPlace;
 }
 
-static inline Unk020d0be4Fn func_ov010_021242c8_inline() {
+static inline ContentObjectFn func_ov010_021242c8_inline() {
     return &ContentObject::AdvanceUntilFlagSet;
 }
 
-static inline Unk020d0be4Fn func_ov010_02124268_inline() {
+static inline ContentObjectFn func_ov010_02124268_inline() {
     return &ContentObject::AdvanceRise;
 }
 
-static inline Unk020d0be4Fn func_ov010_021242f0_inline() {
+static inline ContentObjectFn func_ov010_021242f0_inline() {
     return &ContentObject::AdvanceRunAfterAnimation;
 }
 
-static inline Unk020d0be4Fn func_ov010_021242d8_inline() {
+static inline ContentObjectFn func_ov010_021242d8_inline() {
     return &ContentObject::AdvanceRunAndJump;
 }
 
-static inline Unk020d0be4Fn func_ov010_02124288_inline() {
+static inline ContentObjectFn func_ov010_02124288_inline() {
     return &ContentObject::AdvanceFlyUntilPlayerContact;
 }
 
-static inline Unk020d0be4Fn func_ov010_021242a8_inline() {
+static inline ContentObjectFn func_ov010_021242a8_inline() {
     return &ContentObject::AdvanceLaunch;
 }
 
@@ -207,7 +207,7 @@ void RecordSlotOrReverseVelocityX(Collider *self, Collider *other) {
     }
 }
 
-BOOL ContentObject::SetHandlerFunc(Unk020d0be4Fn newFunc) {
+BOOL ContentObject::SetHandlerFunc(ContentObjectFn newFunc) {
     if (mHandlerFunc != newFunc) {
         mHandlerFunc = newFunc;
         mHandlerFuncStep = 0;

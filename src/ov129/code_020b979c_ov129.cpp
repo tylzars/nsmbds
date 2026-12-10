@@ -74,7 +74,7 @@ void UnkStruct_020b979c::SetupBanksAndLoadObjFiles() {
     GXS_LoadOBJPltt(p, 0x100, 0x100);
     FreeBlockIfNotNull(p);
     ResetButtonsParticlesAndTileSlots();
-    func_02006674(1);
+    SetIrqsPerFrame(1);
     G3X_SetFog(0, 0, 2, 0x1000);
     ResetVramAllocators();
     RemoveButtonsOfKind(47);

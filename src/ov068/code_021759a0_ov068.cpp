@@ -434,7 +434,7 @@ BOOL Met::AdvanceFlipFacingAndRotateYaw(s32 a) {
             }
             targetAngle = gMetCeilingYawByFacing[mFacing];
         }
-        mRotation.mAngleY = mRotation.mAngleY + data_ov000_020c4ed0[mFacing];
+        mRotation.mAngleY = mRotation.mAngleY + gRotateYawPerCallByFacing[mFacing];
         if (mRotation.mAngleY == targetAngle) {
             SetCurrentFunc(mPrevFunc, 0);
             return TRUE;

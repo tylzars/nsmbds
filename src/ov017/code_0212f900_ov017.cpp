@@ -778,7 +778,7 @@ BOOL ThunderJugem::AdvanceIntroEnd() {
         if (mFirstTimer == 0) {
             StartDefaultActionWithGroundMove(GetObjectBySlot(mUnk_581));
             data_ov000_020ca880 &= ~1;
-            data_ov000_020ca898 &= ~0x10;
+            gTimeRemainingGateFlags &= ~0x10;
             SetCurrentFunc(&data_ov017_02133e60);
             mEdgeZoomActive = 1;
             mUnk_534 &= ~1;

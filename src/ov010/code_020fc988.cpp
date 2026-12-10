@@ -5280,7 +5280,7 @@ BOOL SlotPlayer::AdvanceApproachPointAction(s32 b) {
 
 void SlotPlayer::StartDeath() {
     s8 slot = mOwnerSlot;
-    data_ov000_020ca898 |= 8;
+    gTimeRemainingGateFlags |= 8;
     data_ov000_020caca0[slot] = 1;
     SetDeathStarted(slot, 1);
     mUnk_7a9 = 5;
@@ -17903,7 +17903,7 @@ void SlotPlayer::AddCenterTransient() {
     if (mCenterTransientTimer != 0) {
         return;
     }
-    u32 tableIndex = ((u32) data_02088bd8 >> 2) & 0xf;
+    u32 tableIndex = ((u32) gCourseFrames >> 2) & 0xf;
     Vector emitterPos = ComputeCenterPos();
     emitterPos.x = emitterPos.x + gCenterTransientOffsetXTable[tableIndex];
     emitterPos.y = emitterPos.y + data_ov010_02122aec[tableIndex];

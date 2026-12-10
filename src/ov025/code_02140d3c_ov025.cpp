@@ -60,7 +60,7 @@ BOOL GessoChild::AdvanceLifetimeMoveAndAnimation() {
             RequestEndAndAdjustEntry(1);
             return TRUE;
         }
-        if ((data_02088bd8 & 7) == 0) {
+        if ((gCourseFrames & 7) == 0) {
             s32 verticalIndex = mUnk_4a6 & 1;
             mVelocity.y = mVelocity.y + (-data_ov025_02141524[verticalIndex] << 8);
             if (mVelocity.y == -data_ov025_02141538[verticalIndex]) {
@@ -122,7 +122,7 @@ s32 GessoChild::DrawObject() {
     drawPos.x = mPos.x;
     drawPos.y = mPos.y;
     drawPos.z = mPos.z;
-    drawPos.y = drawPos.y - (gGessoChildBobOffsetByFrame[((u32) data_02088bd8 >> 1) & 15] << 12);
+    drawPos.y = drawPos.y - (gGessoChildBobOffsetByFrame[((u32) gCourseFrames >> 1) & 15] << 12);
     drawRotation.mAngleX = mRotation.mAngleX;
     drawRotation.mAngleY = mRotation.mAngleY;
     drawRotation.mAngleZ = mRotation.mAngleZ;

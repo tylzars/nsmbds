@@ -3,7 +3,7 @@
 #include "types.h"
 #include "main/code_0200da60.h"
 
-struct Unk020247c8;
+struct OamRecord;
 
 class VirtualRoot {
 public:
@@ -50,8 +50,8 @@ public:
 extern BrightnessFade *data_0208b614;
 extern s32 data_0208b600;
 extern s32 data_0208b60c;
-extern Unk020247c8 *gOamBufferFirstScreen;
-extern Unk020247c8 *gOamBufferSecondScreen;
+extern OamRecord *gOamBufferFirstScreen;
+extern OamRecord *gOamBufferSecondScreen;
 extern s32 data_0208b610;
 extern s32 data_0208b5fc;
 extern u32 gRequestedObjectArgument;

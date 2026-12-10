@@ -184,7 +184,7 @@ BOOL Crasher::AdvanceAnimationSpeed(s32 a) {
 
 BOOL Crasher::AdvancePendingRotation() {
     if (mIsRotationPending != 0) {
-        if (AdvanceRotationToLimit(gFacingAngleY, data_ov000_020c4ed0) != 0) {
+        if (AdvanceRotationToLimit(gFacingAngleY, gRotateYawPerCallByFacing) != 0) {
             mIsRotationPending = 0;
             return TRUE;
         }
@@ -255,7 +255,7 @@ BOOL Crasher::AdvanceFlipFacingState() {
             mVelocity.y = 0;
         }
         mMainTileContact.RefreshSideContactFlags(0, 0);
-        if (AdvanceRotationToLimit(gFacingAngleY, data_ov000_020c4ed0) != 0) {
+        if (AdvanceRotationToLimit(gFacingAngleY, gRotateYawPerCallByFacing) != 0) {
             SetCurrentFunc(&gCrasherDefaultFuncEntry);
         }
         mModel.mFrameIndexCounter.AdvanceFrame();

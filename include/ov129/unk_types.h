@@ -1466,7 +1466,7 @@ extern u16 gMultiSharedAppearanceBits;
 extern u16 gMultiSharedAppearanceIndices[];
 extern u16 gMultiAppearanceByIndex[];
 extern void *gMultiSegmentImages[];
-struct Unk020247c8;
+struct OamRecord;
 
 extern void *gObjPlttFile;
 
@@ -1538,7 +1538,7 @@ void DisableAllVramBanks(void);
 void ClearBgScrolls(void);
 void ResetButtonsParticlesAndTileSlots(void);
 void DrawEntryOnScreenWithNullMatrix(void *a, s32 b, s32 c, s32 d, s32 e);
-Unk020247c8 *DrawScaledEntryByRow(void *a, s32 b, s32 c, s32 d, s32 e, s32 f, u16 g);
+OamRecord *DrawScaledEntryByRow(void *a, s32 b, s32 c, s32 d, s32 e, s32 f, u16 g);
 void AddOamEntriesToSecondList(void *a, s32 b, s32 c);
 void AddOamEntriesToSecondListEx(void *a, s32 b, s32 c, s32 d, s32 e);
 extern const s32 gPaletteByPlayer[];

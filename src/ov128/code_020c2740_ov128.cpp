@@ -33,7 +33,7 @@ static inline s32 func_ov128_020c39d8_inline3(s32 a, s32 b) {
     return ((s64) a * b + 0x800) >> 12;
 }
 
-void UnkStruct_020c2740::SetupFromPoints(TouchPoint *firstPoint, TouchPoint *secondPoint) {
+void Ribbon::SetupFromPoints(TouchPoint *firstPoint, TouchPoint *secondPoint) {
     mFirstPoint.mPosX = firstPoint->mPosX;
     mFirstPoint.mPosY = firstPoint->mPosY;
     mSecondPoint.mPosX = secondPoint->mPosX;
@@ -180,7 +180,7 @@ static inline s32 func_ov128_020c3350_inline3(s32 a, s32 b) {
     return ((s64) a * b + 0x800) >> 12;
 }
 
-BOOL UnkStruct_020c2740::ApplyCrossedTargets() {
+BOOL Ribbon::ApplyCrossedTargets() {
     s32 z;
     s32 z2;
     for (s32 j = 0; j < 5; j++) {
@@ -290,11 +290,11 @@ BOOL UnkStruct_020c2740::ApplyCrossedTargets() {
     return FALSE;
 }
 
-void UnkStruct_020c2740::SetApplyTargetsAndMoveHandlerFunc() {
-    mHandlerFunc = &UnkStruct_020c2740::AdvanceApplyTargetsAndMoveGrid;
+void Ribbon::SetApplyTargetsAndMoveHandlerFunc() {
+    mHandlerFunc = &Ribbon::AdvanceApplyTargetsAndMoveGrid;
 }
 
-void UnkStruct_020c2740::AdvanceApplyTargetsAndMoveGrid() {
+void Ribbon::AdvanceApplyTargetsAndMoveGrid() {
     ApplyCrossedTargets();
     mAngle = mAngle + mAngleStep;
     s32 a = data_02080304[(mAngle >> 4) * 2];
@@ -324,11 +324,11 @@ void UnkStruct_020c2740::AdvanceApplyTargetsAndMoveGrid() {
     SetAlphaFadeAndGrowHandlerFunc();
 }
 
-void UnkStruct_020c2740::SetAlphaFadeHandlerFunc() {
-    mHandlerFunc = &UnkStruct_020c2740::AdvanceAlphaFadeAndMoveGrid;
+void Ribbon::SetAlphaFadeHandlerFunc() {
+    mHandlerFunc = &Ribbon::AdvanceAlphaFadeAndMoveGrid;
 }
 
-void UnkStruct_020c2740::AdvanceAlphaFadeAndMoveGrid() {
+void Ribbon::AdvanceAlphaFadeAndMoveGrid() {
     if (data_0208b668 & 1) {
         if (ApproachTargetValueByte(&mAlpha, 0, 1) != 0) {
             mStatus = 0;
@@ -359,11 +359,11 @@ s32 data_ov128_020fe708 = -310;
 s32 data_ov128_020fe704 = -310;
 s32 data_ov128_020fe700 = 280;
 
-void UnkStruct_020c2740::SetAlphaFadeAndGrowHandlerFunc() {
-    mHandlerFunc = &UnkStruct_020c2740::AdvanceAlphaFadeAndGrowScale;
+void Ribbon::SetAlphaFadeAndGrowHandlerFunc() {
+    mHandlerFunc = &Ribbon::AdvanceAlphaFadeAndGrowScale;
 }
 
-void UnkStruct_020c2740::AdvanceAlphaFadeAndGrowScale() {
+void Ribbon::AdvanceAlphaFadeAndGrowScale() {
     if (ApproachTargetValueByte(&mAlpha, 0, 1) != 0) {
         mStatus = 0;
         return;
@@ -374,7 +374,7 @@ void UnkStruct_020c2740::AdvanceAlphaFadeAndGrowScale() {
     UpdateGridNormals();
 }
 
-void UnkStruct_020c2740::AdvanceHandlerFunc() {
+void Ribbon::AdvanceHandlerFunc() {
     (this->*mHandlerFunc)();
 }
 
@@ -383,7 +383,7 @@ static inline void func_ov128_020c2a14_inline(s16 x, s16 y, s16 z) {
     reg_G3_VTX_16 = (u16) z;
 }
 
-void UnkStruct_020c2740::DrawVertexGrid() {
+void Ribbon::DrawVertexGrid() {
     MtxFx43 b;
     MtxFx43 a;
     WriteTranslationMatrix(&gScratchMatrix, mCenter.x, mCenter.y, mCenter.z);
@@ -446,7 +446,7 @@ void UnkStruct_020c2740::DrawVertexGrid() {
     }
 }
 
-void UnkStruct_020c2740::UpdateGridNormals() {
+void Ribbon::UpdateGridNormals() {
     Vec3 *point = mGridPoints;
     Vec3 *normal = mGridNormals;
     u32 *packedNormal = mGridPackedNormals;
@@ -482,7 +482,7 @@ void UnkStruct_020c2740::UpdateGridNormals() {
     }
 }
 
-void UnkStruct_020c2740::RefreshGridOffsets(Vector *hitPoint, Vector *hitNormal) {
+void Ribbon::RefreshGridOffsets(Vector *hitPoint, Vector *hitNormal) {
     s32 row;
     s64 normalDot = -VEC_DotProduct(hitNormal, &mCrossDirection);
     s32 *offset = mGridOffsets;

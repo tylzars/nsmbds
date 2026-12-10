@@ -54,7 +54,7 @@ BOOL EndFadeProcess::func_02024e50() {
     if (Process::TryPassCreateGate() == 0) {
         return 0;
     }
-    func_02024ad0(&gObjectFade);
+    SetActiveObjectFade(&gObjectFade);
     gActiveEndFade = 0;
     if (gIsSoundEngineReady != 0) {
         ResetMusicAndJingleState();
@@ -93,7 +93,7 @@ void EndFadeProcess::ProcessDeleteResult(s32 b) {
         data_0203d2ac = 0;
     }
     if (c->mKindNumber == 0x146) {
-        func_02024ad0(&gObjectFade);
+        SetActiveObjectFade(&gObjectFade);
     }
     if (gIsEndFadeRequested != 0) {
         ResetMenuArchivesAndSound();
@@ -218,7 +218,7 @@ BOOL CreateRequestedObjectIfPending(void) {
     return 0;
 }
 
-void func_02024ad0(void *a) {
+void SetActiveObjectFade(void *a) {
     BrightnessFade *b = (BrightnessFade *) a;
     if (data_0208b614 != 0) {
         if (data_0208b614->IsFadeClear() != 0) {
@@ -232,7 +232,7 @@ void func_02024ad0(void *a) {
 }
 
 void func_02024ab8(void) {
-    func_02024ad0(&gObjectFade);
+    SetActiveObjectFade(&gObjectFade);
     gObjectFade.mUnk_08 = 0;
 }
 

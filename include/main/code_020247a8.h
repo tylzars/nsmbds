@@ -2,7 +2,7 @@
 
 #include "types.h"
 
-struct Unk020247c8 {
+struct OamRecord {
     /* 00 */ u32 mUnk_00;
     /* 04 */ u16 mUnk_04;
     /* 06 */ u16 mUnk_06;

@@ -93,7 +93,7 @@ s32 MultiDropBinScene::TryInitOnCreate() {
     GXS_LoadOBJPltt(objPaletteFile, 0, 256);
     FreeBlockIfNotNull(objCharFile);
     FreeBlockIfNotNull(objPaletteFile);
-    func_02006674(1);
+    SetIrqsPerFrame(1);
     ResetAllRecords();
     InitBins();
     InitActor();

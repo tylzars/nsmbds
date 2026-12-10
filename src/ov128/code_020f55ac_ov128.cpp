@@ -37,7 +37,7 @@ EdgeShot::EdgeShot() {}
 Faller::Faller() {}
 
 Process *func_ov128_020f7860() {
-    return new UnkStruct_020f55ac();
+    return new DraggedActorScene();
 }
 
 s32 data_ov128_021009ec[2] = {36, 47};
@@ -385,7 +385,7 @@ BOOL Faller::IsWithinRadius(PlaneVector *targetPos) {
     return firstSquare + secondSquare <= 3211264;
 }
 
-s32 UnkStruct_020f55ac::TryInitOnCreate() {
+s32 DraggedActorScene::TryInitOnCreate() {
     u8 *bg3SecondBlockPtr;
     u8 *bg2SecondBlockPtr;
     SetScreenGap(64);
@@ -443,7 +443,7 @@ s32 UnkStruct_020f55ac::TryInitOnCreate() {
     return 1;
 }
 
-s32 UnkStruct_020f55ac::AdvanceOnExecute() {
+s32 DraggedActorScene::AdvanceOnExecute() {
     mDropperEntry.AdvanceImage();
     mTrailEntry.AdvanceImage();
     AdvanceDropper();
@@ -458,7 +458,7 @@ s32 UnkStruct_020f55ac::AdvanceOnExecute() {
     return 1;
 }
 
-s32 UnkStruct_020f55ac::DrawObject() {
+s32 DraggedActorScene::DrawObject() {
     DrawNumberAndEntry(GetLatestValueIfLive(), 6);
     DrawEntryAndNumber(GetTopValueIfLive());
     DrawCountdown();
@@ -482,7 +482,7 @@ s32 UnkStruct_020f55ac::DrawObject() {
     return 1;
 }
 
-void UnkStruct_020f55ac::DrawCountdown() {
+void DraggedActorScene::DrawCountdown() {
     if (mCountdownRemaining > 240 || mCountdownRemaining <= 60) {
         return;
     }
@@ -493,7 +493,7 @@ void UnkStruct_020f55ac::DrawCountdown() {
     DrawNumberWithMatrix(128, 96, seconds, -1, -1, 2048, 0);
 }
 
-void UnkStruct_020f55ac::ResetForStartCode(s32 a) {
+void DraggedActorScene::ResetForStartCode(s32 a) {
     SetLatestValueAndBeatBestIfLive(0);
     for (s32 i = 0; i < gPresentParticipantCount; i++) {
         PlaneVector startPos(0x80000, 0x80000);
@@ -507,7 +507,7 @@ void UnkStruct_020f55ac::ResetForStartCode(s32 a) {
     }
     mCountdownRemaining = 0;
     mEndTimer = 0;
-    mHandlerFunc = &UnkStruct_020f55ac::StartCountdown;
+    mHandlerFunc = &DraggedActorScene::StartCountdown;
     mShotProgressPerCall = 10;
     mShotProgress = 0;
     mAtTargetFrames = 0;
@@ -532,17 +532,17 @@ void UnkStruct_020f55ac::ResetForStartCode(s32 a) {
     mPlayingDropperSoundId = 0;
 }
 
-void UnkStruct_020f55ac::StartCountdown() {
+void DraggedActorScene::StartCountdown() {
     if (mBlinkCycles == 0) {
         mIsEntryEnabled = 1;
         mBlinkCycles = 1;
         mEntryBlinkFrames = 0;
     }
-    mHandlerFunc = &UnkStruct_020f55ac::AdvanceCountdown;
+    mHandlerFunc = &DraggedActorScene::AdvanceCountdown;
     mCountdownRemaining = 241;
 }
 
-void UnkStruct_020f55ac::AdvanceCountdown() {
+void DraggedActorScene::AdvanceCountdown() {
     mCountdownRemaining--;
     if (mCountdownRemaining == 60) {
         OpenButton(13, 128, 96, 0, -1, 16);
@@ -551,16 +551,16 @@ void UnkStruct_020f55ac::AdvanceCountdown() {
         StartSound(NCS_SE_SYS_START_COUNT_1);
     } else if (mCountdownRemaining <= 0) {
         RemoveButtonsOfKind(13);
-        mHandlerFunc = &UnkStruct_020f55ac::EnterRound;
+        mHandlerFunc = &DraggedActorScene::EnterRound;
     }
     mActor.RefreshTouchAndAdvanceState();
 }
 
-void UnkStruct_020f55ac::EnterRound() {
-    mHandlerFunc = &UnkStruct_020f55ac::AdvanceRound;
+void DraggedActorScene::EnterRound() {
+    mHandlerFunc = &DraggedActorScene::AdvanceRound;
 }
 
-void UnkStruct_020f55ac::AdvanceRound() {
+void DraggedActorScene::AdvanceRound() {
     mRoundFrames++;
     if (mRoundFrames >= 999999) {
         mRoundFrames = 999999;
@@ -582,7 +582,7 @@ void UnkStruct_020f55ac::AdvanceRound() {
         }
     }
     if (mActor.mState != DRAGGED_ACTOR_STATE_CYCLE_IMAGES) {
-        mHandlerFunc = &UnkStruct_020f55ac::StartEndTimer;
+        mHandlerFunc = &DraggedActorScene::StartEndTimer;
     }
     mShotProgressPerCall = (mRoundFrames / 120 + 10) / 2;
     if (mShotProgressPerCall > 400) {
@@ -643,34 +643,34 @@ void UnkStruct_020f55ac::AdvanceRound() {
     }
 }
 
-void UnkStruct_020f55ac::StartEndTimer() {
+void DraggedActorScene::StartEndTimer() {
     mIsEntryEnabled = 0;
-    mHandlerFunc = &UnkStruct_020f55ac::AdvanceEndTimer;
+    mHandlerFunc = &DraggedActorScene::AdvanceEndTimer;
     mEndTimer = 60;
 }
 
-void UnkStruct_020f55ac::AdvanceEndTimer() {
+void DraggedActorScene::AdvanceEndTimer() {
     mEndTimer--;
     if (mEndTimer <= 0) {
-        mHandlerFunc = &UnkStruct_020f55ac::EnterAdvanceActorState;
+        mHandlerFunc = &DraggedActorScene::EnterAdvanceActorState;
     }
     for (s32 i = 0; i < gPresentParticipantCount; i++) {
         mActor.AdvanceState();
     }
 }
 
-void UnkStruct_020f55ac::EnterAdvanceActorState() {
-    mHandlerFunc = &UnkStruct_020f55ac::AdvanceActorState;
+void DraggedActorScene::EnterAdvanceActorState() {
+    mHandlerFunc = &DraggedActorScene::AdvanceActorState;
     StartStateAndClearRevealIfLive(18);
 }
 
-void UnkStruct_020f55ac::AdvanceActorState() {
+void DraggedActorScene::AdvanceActorState() {
     for (s32 i = 0; i < gPresentParticipantCount; i++) {
         mActor.AdvanceState();
     }
 }
 
-void UnkStruct_020f55ac::AdvanceDropper() {
+void DraggedActorScene::AdvanceDropper() {
     s32 speedMagnitude;
     s32 velocityCopy = mDropperVelocityX;
     s32 brakeDistance = 0;
@@ -756,7 +756,7 @@ void UnkStruct_020f55ac::AdvanceDropper() {
     SetMainBg3Scroll(128 - mDropperPosX / 4096, 0);
 }
 
-void UnkStruct_020f55ac::AdvanceDropperSequence() {
+void DraggedActorScene::AdvanceDropperSequence() {
     s32 atTargetFrames = mAtTargetFrames;
     if (atTargetFrames == 60) {
         mDropperSequenceIndex = 1;
@@ -777,7 +777,7 @@ void UnkStruct_020f55ac::AdvanceDropperSequence() {
     }
 }
 
-void UnkStruct_020f55ac::AdvanceTrailState() {
+void DraggedActorScene::AdvanceTrailState() {
     s32 trailState = mTrailState;
     switch (trailState) {
         case -1:
@@ -823,4 +823,4 @@ Faller::~Faller() {}
 
 EdgeShot::~EdgeShot() {}
 
-inline UnkStruct_020f55ac::~UnkStruct_020f55ac() {}
+inline DraggedActorScene::~DraggedActorScene() {}

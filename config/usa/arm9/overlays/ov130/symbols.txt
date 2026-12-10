@@ -169,7 +169,7 @@ _ZN13FrameSequence14SetupFromTableEP18FrameSequenceTableihhh kind:function(arm,s
 _ZN13FrameSequenceD0Ev kind:function(arm,size=0x2c) addr:0x02125ae8
 _ZN13FrameSequenceD1Ev kind:function(arm,size=0x1c) addr:0x02125b14
 _ZN13FrameSequenceC1Ev kind:function(arm,size=0x1c) addr:0x02125b30
-_Z15FindOrAddMatrixP11Unk020247c8PiS1_ kind:function(arm,size=0xdc) addr:0x02125b4c
+_Z15FindOrAddMatrixP9OamRecordPiS1_ kind:function(arm,size=0xdc) addr:0x02125b4c
 _Z30AddOamEntriesWithScaleAndAngleiPviiiiiiii kind:function(arm,size=0x668) addr:0x02125c28
 _Z25AddOamEntriesToSecondListPvii kind:function(arm,size=0x4c) addr:0x02126290
 _Z27AddOamEntriesToSecondListExPviiii kind:function(arm,size=0x50) addr:0x021262dc

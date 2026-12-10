@@ -201,7 +201,7 @@ BOOL Gamaguchi::AdvanceAnimationUntilPlayerWithin() {
         if (IsPlayerWithinXYDistance(0x50000, 0x40000) != 0) {
             SetCurrentFunc(&data_ov080_0217db20);
         }
-        AdvanceRotationToLimit(gFacingAngleY, data_ov000_020c4ed0);
+        AdvanceRotationToLimit(gFacingAngleY, gRotateYawPerCallByFacing);
         mModel.mFrameIndexCounter.AdvanceFrame();
     }
     return TRUE;
@@ -309,7 +309,7 @@ BOOL Gamaguchi::AdvanceHopWithSoundAndEmitters() {
             Vector v4(mPos.x + data_ov080_0217d300[mFacing], mPos.y, mPos.z);
             CreateEmitterAt(0x6e, &v4);
         }
-        AdvanceRotationToLimit(gFacingAngleY, data_ov000_020c4ed0);
+        AdvanceRotationToLimit(gFacingAngleY, gRotateYawPerCallByFacing);
         if (((mModel.mFrameIndexCounter.mFramePosition + 0x1000) & -0x1000) != 0x8000 || mHopStep != 0) {
             if (!func_ov080_0217c5f8_inline(mCurrentFuncEntry, &data_ov080_0217db18)) {
                 mModel.mFrameIndexCounter.AdvanceFrame();

@@ -118,7 +118,7 @@ struct SlotSummary {
 
 extern SaveCache gSaveCache;
 extern s32 data_02088bd4;
-extern s32 data_02088bd8;
+extern s32 gCourseFrames;
 
 extern u8 data_0203bce0[];
 extern u16 data_0203bd30;

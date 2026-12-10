@@ -199,11 +199,11 @@ u32 GetMessageFileId(u32 a) {
     return gMessageFileIds[a];
 }
 
-void LoadFontWrapper(Unk02057268 *a, u32 b) {
+void LoadFontWrapper(NNSG2dFont *a, u32 b) {
     LoadFont(a, b);
 }
 
-void LoadFont(Unk02057268 *a, u32 b) {
+void LoadFont(NNSG2dFont *a, u32 b) {
     NNS_G2dFontInitUTF16(a, LoadFileToHeapAndStoreCache(b));
 }
 
@@ -681,7 +681,7 @@ Unk02015258::~Unk02015258() {
     CloseCanvas();
 }
 
-void ResetCanvas(Unk02015258 *a, u32 b, s32 c, s32 d, Unk02057268 *e) {
+void ResetCanvas(Unk02015258 *a, u32 b, s32 c, s32 d, NNSG2dFont *e) {
     u32 i;
 
     a->mPixelBuffer = 0;
@@ -747,7 +747,7 @@ TextMeasurer::TextMeasurer(TextRenderer *b) : mRenderer(b), mResult(0), mFont(0)
 
 TextMeasurer::~TextMeasurer() {}
 
-u32 TextMeasurer::MeasureCurrentLineWidth(TextRenderer *b, Unk02057268 *c, u32 d) {
+u32 TextMeasurer::MeasureCurrentLineWidth(TextRenderer *b, NNSG2dFont *c, u32 d) {
     mMeasureKind = 0;
     mResult = 0;
     mFont = c;
@@ -760,7 +760,7 @@ u32 TextMeasurer::MeasureCurrentLineWidth(TextRenderer *b, Unk02057268 *c, u32 d
     return mResult;
 }
 
-s32 TextMeasurer::MeasureLineWidth(u8 *a, Unk02057268 *b, u32 c, u32 d) {
+s32 TextMeasurer::MeasureLineWidth(u8 *a, NNSG2dFont *b, u32 c, u32 d) {
     mMeasureKind = 1;
     mResult = 0;
     mFont = b;
@@ -790,7 +790,7 @@ u32 TextMeasurer::CountLines(u8 *a) {
 }
 
 u32 TextMeasurer::GetCharacterAdvance(u32 a) {
-    Unk02057268 *font = mFont;
+    NNSG2dFont *font = mFont;
     u32 glyphIndex = NNS_G2dFontFindGlyphIndex(font, (u16) a);
     if (glyphIndex == 0xffff) {
         glyphIndex = font->mUnk_00->mUnk_02;
@@ -917,7 +917,7 @@ Unk02015258 *CreateCanvasFromEntry(TextRenderer *a, u32 b, s32 c, s32 d, void *e
     return p;
 }
 
-Unk02015258 *CreateCanvasFromText(TextRenderer *a, u32 b, s32 c, s32 d, TextBuffer *e, Unk02057268 *f) {
+Unk02015258 *CreateCanvasFromText(TextRenderer *a, u32 b, s32 c, s32 d, TextBuffer *e, NNSG2dFont *f) {
     Unk02015258 *p = a->FindFreeCanvas();
     if (p != 0) {
         u32 r = 0;
@@ -1055,13 +1055,13 @@ Unk02015258 *TextRenderer::FindFreeCanvas() {
     return freeCanvas;
 }
 
-static inline Unk02057268 *func_0201518c_inline(Unk02015258 *s) {
+static inline NNSG2dFont *func_0201518c_inline(Unk02015258 *s) {
     return s->mFont;
 }
 
 void TextRenderer::DrawCharacter(Unk02016c7c *a) {
     Unk02015258 *canvas = mCurrentCanvas;
-    Unk02057268 *font = func_0201518c_inline(canvas);
+    NNSG2dFont *font = func_0201518c_inline(canvas);
     u32 character = a->mCode;
     if (character == 10) {
         mCursorRow += canvas->mLineSpacing + 16;
@@ -1300,11 +1300,11 @@ void TextRenderer::SetColorIndex(TextCommand *a) {
     mColorIndex = ReadPayloadHalfwordWrapper(a);
 }
 
-Unk02057268 *GetFirstFont(void) {
+NNSG2dFont *GetFirstFont(void) {
     return &gTextSystem.mFonts[0];
 }
 
-Unk02057268 *GetSecondFont(void) {
+NNSG2dFont *GetSecondFont(void) {
     return &gTextSystem.mFonts[1];
 }
 
