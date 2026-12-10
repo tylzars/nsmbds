@@ -23,7 +23,7 @@ BOOL LoadJugemAndTogezoFilesWrapper(void) {
     return TRUE;
 }
 
-BOOL JugemCreator::SetCurrentFunc(Unk0217895cFn *newFuncEntry) {
+BOOL JugemCreator::SetCurrentFunc(JugemCreatorFn *newFuncEntry) {
     if (mCurrentFuncEntry != newFuncEntry) {
         if (mCurrentFuncEntry != NULL) {
             mCurrentFuncStep = -1;
@@ -204,4 +204,4 @@ s32 JugemCreator::AdvanceOnExecute() {
 }
 
 ProcessKindRecord gJugemCreatorRecord = {{CreateJugemCreator, 0x3b, 0x49}, LoadJugemAndTogezoFilesWrapper};
-Unk0217895cFn gJugemCreatorInRectFuncEntry = &JugemCreator::AdvanceCreateWhileInRect;
+JugemCreatorFn gJugemCreatorInRectFuncEntry = &JugemCreator::AdvanceCreateWhileInRect;

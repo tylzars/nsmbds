@@ -19,8 +19,8 @@ extern "C" const ColliderParams gStarCoinRaisedColliderParams = {0, -4096, 0xc00
                                                                  0, 0x93,  0x400,  0x8000, NULL};
 extern "C" const ColliderParams gStarCoinColliderParams = {0, -12288, 0xc000, 0xf000, 6, 0, 0x93, 0x400, 0x8000, NULL};
 ProcessKindRecord gStarCoinRecord = {{CreateStarCoin, 0x43, 0x9f}, LoadStarCoinFiles};
-Unk0216d030Fn gStarCoinDefaultFuncEntry = &StarCoin::AdvanceSpinUntilCollected;
-Unk0216d030Fn gRiseHoldAndFallFuncEntry = &StarCoin::AdvanceRiseHoldAndFall;
+StarCoinFn gStarCoinDefaultFuncEntry = &StarCoin::AdvanceSpinUntilCollected;
+StarCoinFn gRiseHoldAndFallFuncEntry = &StarCoin::AdvanceRiseHoldAndFall;
 
 inline Vector::Vector() {}
 
@@ -38,7 +38,7 @@ BOOL LoadStarCoinFiles(void) {
     return TRUE;
 }
 
-BOOL StarCoin::SetCurrentFunc(Unk0216d030Fn *newFuncEntry) {
+BOOL StarCoin::SetCurrentFunc(StarCoinFn *newFuncEntry) {
     if (mCurrentFuncEntry != newFuncEntry) {
         if (mCurrentFuncEntry != NULL) {
             mCurrentFuncStep = -1;

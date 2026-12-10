@@ -51,7 +51,7 @@ static inline Unk0209dba8Fn func_ov127_020b1a0c_inline() {
     return &PathModel::AdvanceAlongPath;
 }
 
-static inline Unk0209dcacFn func_ov127_020b1a04_inline() {
+static inline DealerFn func_ov127_020b1a04_inline() {
     return &Dealer::AdvanceFail;
 }
 
@@ -59,7 +59,7 @@ static inline Unk0209dba8Fn func_ov127_020b1a1c_inline() {
     return &PathModel::AdvanceAlongPath;
 }
 
-static inline Unk0209dcacFn func_ov127_020b19e4_inline() {
+static inline DealerFn func_ov127_020b19e4_inline() {
     return &Dealer::AdvanceShuffleThenDeal;
 }
 
@@ -75,19 +75,19 @@ static inline BOOL func_ov127_0209dfc4_inline2(Dealer *dealer) {
     return dealer->mHandlerFunc != &Dealer::AdvanceDealCycles;
 }
 
-static inline Unk0209dcacFn func_ov127_020b1a34_inline() {
+static inline DealerFn func_ov127_020b1a34_inline() {
     return &Dealer::AdvanceDealCycles;
 }
 
-static inline Unk0209dcacFn func_ov127_020b1a14_inline() {
+static inline DealerFn func_ov127_020b1a14_inline() {
     return &Dealer::NopHandler;
 }
 
-static inline Unk0209dcacFn func_ov127_020b19dc_inline() {
+static inline DealerFn func_ov127_020b19dc_inline() {
     return &Dealer::AdvanceWin;
 }
 
-static inline Unk0209dcacFn func_ov127_020b19cc_inline() {
+static inline DealerFn func_ov127_020b19cc_inline() {
     return &Dealer::AdvanceDealSequence;
 }
 

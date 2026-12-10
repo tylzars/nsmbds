@@ -33,7 +33,7 @@ inline UnkStruct_021256bc::~UnkStruct_021256bc() {}
 
 inline Vector::Vector() {}
 
-const Unk02181cd0A gRiderStartedQuadVelocities[3][4] = {
+const RiderStartedQuadVelocity gRiderStartedQuadVelocities[3][4] = {
     {{0, 0x1000}, {0, -0x1000}, {0x1000, 0}, {-0x1000, 0}},
     {{0, 0x800}, {0, -0x800}, {0x800, 0}, {-0x800, 0}},
     {{0, 0x400}, {0, -0x400}, {0x400, 0}, {-0x400, 0}},
@@ -116,9 +116,9 @@ BOOL RiderStartedQuad::AdvanceShownState(s32 a) {
 BOOL RiderStartedQuad::AdvanceMovingState(s32 a) {
     s8 step = mCurrentFuncStep;
     s32 velocityY;
-    const Unk02181cd0A *c;
-    const Unk02181cd0A *d;
-    const Unk02181cd0A *e;
+    const RiderStartedQuadVelocity *c;
+    const RiderStartedQuadVelocity *d;
+    const RiderStartedQuadVelocity *e;
     s32 targetVelocityY;
     if (step == 0) {
         mCurrentFuncStep = step + 1;
@@ -127,7 +127,7 @@ BOOL RiderStartedQuad::AdvanceMovingState(s32 a) {
             speedIndex = 2;
         }
         u32 directionIndex = (mCreationParam & 0x30000) >> 16;
-        const Unk02181cd0A *speedRow = gRiderStartedQuadVelocities[speedIndex];
+        const RiderStartedQuadVelocity *speedRow = gRiderStartedQuadVelocities[speedIndex];
         e = speedRow + directionIndex;
         velocityY = e->mVelocityY;
         d = &speedRow[directionIndex];

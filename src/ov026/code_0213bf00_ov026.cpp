@@ -26,7 +26,7 @@ Process *CreateHanabi(void) {
     return new Hanabi;
 }
 
-void Hanabi::SetCurrentFunc(Unk0213d88cFn newFunc) {
+void Hanabi::SetCurrentFunc(HanabiFn newFunc) {
     if (mCurrentFunc != 0) {
         mCurrentFuncStep = -1;
         (this->*mCurrentFunc)();

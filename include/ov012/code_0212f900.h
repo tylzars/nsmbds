@@ -13,7 +13,7 @@ class GoalFlag;
 class Yajirusi;
 
 typedef BOOL (GoalFlag::*GoalFlagFn)();
-typedef BOOL (Yajirusi::*Unk02132200Fn)();
+typedef BOOL (Yajirusi::*YajirusiFn)();
 
 class GoalFlag : public AnimatedModelObject {
 public:
@@ -68,9 +68,9 @@ public:
     BOOL func_ov012_02130d84();
     BOOL func_ov012_02130dc0();
     void AdvanceCurrentFuncOrDefault();
-    BOOL SetCurrentFunc(Unk02132200Fn *a);
+    BOOL SetCurrentFunc(YajirusiFn *a);
 
-    /* 4a0 */ Unk02132200Fn *mCurrentFuncEntry;
+    /* 4a0 */ YajirusiFn *mCurrentFuncEntry;
     /* 4a4 */ u8 mUnk_4a4;
     /* 4a5 */ s8 mCurrentFuncStep;
 };
@@ -79,7 +79,7 @@ extern GoalFlagFn gGoalFlagLowerFlagFuncEntry;
 extern GoalFlagFn gGoalFlagUntilGrabbedFuncEntry;
 extern GoalFlagFn gGoalFlagKnockedAwayFuncEntry;
 extern GoalFlagFn gGoalFlagAtBottomFuncEntry;
-extern Unk02132200Fn data_ov012_02132520;
+extern YajirusiFn data_ov012_02132520;
 
 extern const ColliderParams gGoalFlagColliderParams;
 extern const ColliderParams gGoalFlagTopColliderParams;

@@ -68,7 +68,7 @@ public:
 
 class Kabochan;
 
-typedef BOOL (Kabochan::*Unk02179894Fn)(s32);
+typedef BOOL (Kabochan::*KabochanFn)(s32);
 
 class Collider;
 
@@ -94,12 +94,12 @@ public:
     void UpdateScaleFromPulse();
     BOOL UpdatePulseAndScale();
     void AdvanceCurrentFuncOrDefault(s32 a);
-    BOOL SetCurrentFunc(Unk02179894Fn a, s32 b);
+    BOOL SetCurrentFunc(KabochanFn a, s32 b);
 
     /* 3f4 */ ModelRenderAnimation mKabochanNsbmdAndNsbca;
     /* 49c */ AnimationHolderBase mKabochanNsbtp;
     /* 4b4 */ u8 pad_4b4[0xc];
-    /* 4c0 */ Unk02179894Fn mCurrentFunc;
+    /* 4c0 */ KabochanFn mCurrentFunc;
     /* 4c8 */ s8 mCurrentFuncStep;
     /* 4c9 */ u8 mStompsRemaining;
     /* 4ca */ s8 mPulseTimer;

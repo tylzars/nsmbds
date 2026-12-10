@@ -158,7 +158,7 @@ public:
 
 class KaitenWaku;
 
-typedef BOOL (KaitenWaku::*Unk021897a0Fn)();
+typedef BOOL (KaitenWaku::*KaitenWakuFn)();
 
 // KaitenWaku: kaiten waku is Japanese for rotating frame.
 class KaitenWaku : public ReactiveObject {
@@ -182,12 +182,12 @@ public:
     void StartFlip();
     void AttachPlayer(s32 a);
     void AdvanceCurrentFuncOrDefault();
-    BOOL SetCurrentFunc(Unk021897a0Fn *a);
+    BOOL SetCurrentFunc(KaitenWakuFn *a);
 
     /* 3f4 */ RotatedStrip mStrip;
     /* 42c */ ModelRender mIWakuSNsbmd;
     /* 4bc */ ModelRender mBackModel;
-    /* 54c */ Unk021897a0Fn *mCurrentFuncEntry;
+    /* 54c */ KaitenWakuFn *mCurrentFuncEntry;
     /* 550 */ s32 mContactObjectIds[16];
     /* 590 */ s32 mCarriedObjectIds[16];
     /* 5d0 */ Vector mBackPos;
@@ -234,5 +234,5 @@ extern const StopRecord data_ov100_02188ef0[4];
 extern const s16 gKaitenAmiRotationSteps[2];
 extern const s16 gKaitenWakuRotationSteps[2];
 extern const s32 gCarriedDepths[2];
-extern Unk021897a0Fn gFlipFuncEntry;
-extern Unk021897a0Fn data_ov100_021899c8;
+extern KaitenWakuFn gFlipFuncEntry;
+extern KaitenWakuFn data_ov100_021899c8;

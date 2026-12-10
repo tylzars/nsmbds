@@ -198,16 +198,16 @@ public:
     /* 9c */ TextPanel mTextPanel;
 };
 
-typedef void (OpponentSearchScreen::*Unk021570b0Fn)();
+typedef void (OpponentSearchScreen::*OpponentSearchScreenFn)();
 
 struct Page {
     Page() : mEnterFunc(0), mHandlerFunc(0), mDrawFunc(0), mUnk_18(0) {}
-    Page(Unk021570b0Fn a, Unk021570b0Fn b, Unk021570b0Fn c)
+    Page(OpponentSearchScreenFn a, OpponentSearchScreenFn b, OpponentSearchScreenFn c)
         : mEnterFunc(a), mHandlerFunc(b), mDrawFunc(c), mUnk_18(0) {}
 
-    /* 00 */ Unk021570b0Fn mEnterFunc;
-    /* 08 */ Unk021570b0Fn mHandlerFunc;
-    /* 10 */ Unk021570b0Fn mDrawFunc;
+    /* 00 */ OpponentSearchScreenFn mEnterFunc;
+    /* 08 */ OpponentSearchScreenFn mHandlerFunc;
+    /* 10 */ OpponentSearchScreenFn mDrawFunc;
     /* 18 */ s32 mUnk_18;
 };
 

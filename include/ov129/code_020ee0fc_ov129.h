@@ -49,7 +49,7 @@ public:
 };
 
 class MultiPieceScene;
-typedef void (MultiPieceScene::*Unk020f07e4Fn)();
+typedef void (MultiPieceScene::*MultiPieceSceneFn)();
 
 class MultiPieceScene : public MultiSingleCameraScene {
 public:
@@ -75,7 +75,7 @@ public:
     void AdvanceDealThenCountdown();
     void ResetTimersAndEnterDealState();
 
-    /* 97c */ Unk020f07e4Fn mHandlerFunc;
+    /* 97c */ MultiPieceSceneFn mHandlerFunc;
     /* 984 */ Dealer mDealer;
     /* cf4 */ MultiPiece mPiecesOfFirstPlayer[80];
     /* 20f4 */ MultiPiece mPiecesOfSecondPlayer[80];

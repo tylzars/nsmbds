@@ -4,8 +4,8 @@
 #include "ov042/code_02147af0_ov042.h"
 #include "ov000/code_020986e0.h"
 
-extern Unk02151d88Fn gDefeatedFlightFuncEntry;
-extern Unk02151d88Fn gAdvanceCreateOrBreakApartFunc;
+extern KillerCannonFn gDefeatedFlightFuncEntry;
+extern KillerCannonFn gAdvanceCreateOrBreakApartFunc;
 extern const s32 gCreateVerticalOffsetByKind[2];
 
 BOOL LoadMagKillerNsbmd(void);

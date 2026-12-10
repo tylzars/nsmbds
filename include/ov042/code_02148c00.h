@@ -14,7 +14,7 @@ public:
 };
 
 class Killer;
-typedef BOOL (Killer::*Unk0214929cFn)();
+typedef BOOL (Killer::*KillerFn)();
 
 class Collider;
 class SlotPlayer;
@@ -42,7 +42,7 @@ public:
     void InitSlopeLine();
     BOOL TryResolveSlopeLineContacts();
     void AdvanceCurrentFuncOrDefault();
-    BOOL SetCurrentFunc(Unk0214929cFn *a);
+    BOOL SetCurrentFunc(KillerFn *a);
 
     /* 3f4 */ ModelRender mModel;
     /* 484 */ TwoPointLine mSlopeLine;
@@ -52,7 +52,7 @@ public:
     /* 5ac */ s32 mColliderHalfWidth;
     /* 5b0 */ s32 mColliderHalfHeight;
     /* 5b4 */ u8 pad_5b4[0x10];
-    /* 5c4 */ Unk0214929cFn *mCurrentFuncEntry;
+    /* 5c4 */ KillerFn *mCurrentFuncEntry;
     /* 5c8 */ s32 mIsSmall;
     /* 5cc */ u32 mEmitterHandle;
     /* 5d0 */ s32 mHighParamNibble;
@@ -86,4 +86,4 @@ extern const ColliderParams gSmallShotColliderParams;
 extern const s32 gVelocityYByFixedHeading[8];
 extern const s32 gSlopeLineByFacing[8];
 extern const s32 gVelocityXByFixedHeading[8];
-extern Unk0214929cFn gAdvanceFlyAndCreateEmitterFunc;
+extern KillerFn gAdvanceFlyAndCreateEmitterFunc;

@@ -40,7 +40,7 @@ static inline s32 func_ov128_020c51b4_inline(s32 value) {
     return value < 0 ? -value : value;
 }
 
-static inline BOOL func_ov128_020c51b4_inlineB(Unk02021514 *touchRecord) {
+static inline BOOL func_ov128_020c51b4_inlineB(TouchRecord *touchRecord) {
     if (touchRecord->mDown == 0 && touchRecord->mDownChanged != 0) {
         return TRUE;
     }

@@ -10,7 +10,7 @@
 class Process;
 
 class StarCoin;
-typedef BOOL (StarCoin::*Unk0216d030Fn)();
+typedef BOOL (StarCoin::*StarCoinFn)();
 
 struct Unk0216d030A {
     /* 00 */ s32 mUnk_00;
@@ -35,10 +35,10 @@ public:
     BOOL TryCollectOnContact();
     void Collect();
     void AdvanceCurrentFuncOrDefault();
-    BOOL SetCurrentFunc(Unk0216d030Fn *a);
+    BOOL SetCurrentFunc(StarCoinFn *a);
 
     /* 4a0 */ TargetPath mUnk_4a0;
-    /* 4cc */ Unk0216d030Fn *mCurrentFuncEntry;
+    /* 4cc */ StarCoinFn *mCurrentFuncEntry;
     /* 4d0 */ Vector mUnk_4d0;
     /* 4e0 */ Vector mHomePos;
     /* 4f0 */ Vector mPointValuePos;
@@ -58,7 +58,7 @@ public:
 };
 
 class JumpStep;
-typedef BOOL (JumpStep::*Unk0216d168Fn)();
+typedef BOOL (JumpStep::*JumpStepFn)();
 
 class JumpStep : public ModelObject {
 public:
@@ -86,11 +86,11 @@ public:
     BOOL IsLaunchInputGiven(SlotPlayer *a, s32 b);
     BOOL UpdateCompressAndCarry();
     void AdvanceCurrentFuncOrDefault();
-    BOOL SetCurrentFunc(Unk0216d168Fn *a);
+    BOOL SetCurrentFunc(JumpStepFn *a);
     BOOL TryCatchPlayerOnTop(Collider *a, SlotPlayer *b);
     static BOOL LoadJumpStepNsbmd();
 
-    /* 4a0 */ Unk0216d168Fn *mCurrentFuncEntry;
+    /* 4a0 */ JumpStepFn *mCurrentFuncEntry;
     /* 4a4 */ s32 mColliderOffsetX;
     /* 4a8 */ s32 mColliderOffsetY;
     /* 4ac */ s32 mColliderHalfWidth;
@@ -117,7 +117,7 @@ public:
     /* 506 */ u8 mCompressTimer;
 };
 
-extern Unk0216d030Fn gStarCoinDefaultFuncEntry;
-extern Unk0216d030Fn gRiseHoldAndFallFuncEntry;
+extern StarCoinFn gStarCoinDefaultFuncEntry;
+extern StarCoinFn gRiseHoldAndFallFuncEntry;
 
 Process *CreateStarCoin(void);

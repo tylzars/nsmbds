@@ -27,23 +27,23 @@
 #include "ov129/code_020bd4d8_ov129.h"
 #include "code_01ffc968.h"
 
-static inline Unk020e561cFn data_ov129_02119fec_inline() {
+static inline MultiJumpSceneFn data_ov129_02119fec_inline() {
     return &MultiJumpScene::AdvanceRun;
 }
 
-static inline Unk020e561cFn data_ov129_02119ffc_inline() {
+static inline MultiJumpSceneFn data_ov129_02119ffc_inline() {
     return &MultiJumpScene::NopHandler;
 }
 
-static inline Unk020e561cFn data_ov129_02119ff4_inline() {
+static inline MultiJumpSceneFn data_ov129_02119ff4_inline() {
     return &MultiJumpScene::AdvanceCountdownThenStartRun;
 }
 
-static inline Unk020e561cFn data_ov129_0211a004_inline() {
+static inline MultiJumpSceneFn data_ov129_0211a004_inline() {
     return &MultiJumpScene::AdvanceUntilAllHiddenThenShowResult;
 }
 
-static inline Unk020e561cFn data_ov129_02119fe4_inline() {
+static inline MultiJumpSceneFn data_ov129_02119fe4_inline() {
     return &MultiJumpScene::AdvanceFinishTimerThenStartResult;
 }
 

@@ -3,17 +3,17 @@
 #include "ov129/code_02107dfc_ov129.h"
 #include "ov129/unk_types.h"
 
-extern Unk021087acFn gAdvanceRouletteFunc;
+extern MultiMissileSceneFn gAdvanceRouletteFunc;
 extern SupplyFn gAdvanceTouchNearInMissileFunc;
 extern SupplyFn gSupplyNopHandlerFunc;
 extern Unk021089d0Fn gAdvanceSlideAndTickFunc;
 extern SupplyFn data_ov129_0211b5d0;
 extern SupplyFn data_ov129_0211b5d8;
 extern SupplyFn gAdvanceTouchNearInPushFunc;
-extern Unk021087acFn gNopHandlerAfterResultFunc;
+extern MultiMissileSceneFn gNopHandlerAfterResultFunc;
 extern ThrowerFn gAdvanceRotationToFrontFunc;
-extern Unk021087acFn gAdvanceSecondsThenEnterEndFunc;
-extern Unk021087acFn gAdvanceEndTimerThenEnterResultFunc;
+extern MultiMissileSceneFn gAdvanceSecondsThenEnterEndFunc;
+extern MultiMissileSceneFn gAdvanceEndTimerThenEnterResultFunc;
 extern Unk021089d0Fn gAdvanceHoldThenStartPlayersFunc;
 extern ThrowerFn gAdvanceRunToTargetInClampFunc;
 extern ThrowerFn gNopHandlerInClampFunc;
@@ -29,6 +29,6 @@ extern ThrowerFn gAdvanceRunTowardTouchFunc;
 extern ThrowerFn gAdvanceTouchFunc;
 extern ThrowerFn gAdvanceRunToTargetFunc;
 extern ThrowerFn gNopHandlerInStandFunc;
-extern Unk021087acFn gAdvanceCountdownThenEnterMainFunc;
+extern MultiMissileSceneFn gAdvanceCountdownThenEnterMainFunc;
 extern Unk021089d0Fn gAdvanceSlideAndTickInDrawFunc;
 extern SupplyFn gAdvanceScaleDownThenEnterReadyFunc;

@@ -137,7 +137,7 @@ u16 GetFallbackGlyphIndex(void) {
     return 0xeb;
 }
 
-void ConvertTextToGlyphs(ParticipantInfo *text, Unk020188d0 *out) {
+void ConvertTextToGlyphs(ParticipantInfo *text, ConvertedText *out) {
     s32 count;
     u8 width;
     s32 i;
@@ -210,7 +210,7 @@ u32 GetCommandWidth(u16 *command) {
     switch (command[0] >> 8) {
         case 1:
             if (commandValue == 1) {
-                Unk020188d0 convertedText;
+                ConvertedText convertedText;
                 ParticipantInfo *participantInfo;
                 if (gParticipantInfos[gCommandRecordIndex].mIsFilled == 0) {
                     participantInfo = NULL;
@@ -260,7 +260,7 @@ void AppendCommandGlyphs(u16 *command) {
     switch (command[0] >> 8) {
         case 1:
             if (commandValue == 1) {
-                Unk020188d0 convertedText;
+                ConvertedText convertedText;
                 s32 i;
                 ParticipantInfo *participantInfo;
                 if (gParticipantInfos[gCommandRecordIndex].mIsFilled == 0) {
@@ -369,7 +369,7 @@ void RenderTextToScreenMap(u32 textIndex, u16 tileOffset, u16 mapOffset, u32 ali
 }
 
 void ParticipantInfo::RenderTextToTiles(u8 *tiles, s32 widthTiles, u32 alignment, u32 maskSelect) {
-    Unk020188d0 convertedText;
+    ConvertedText convertedText;
     s32 startPixelOffset;
     s32 i;
     u8 *copyDestination;
@@ -418,7 +418,7 @@ void RenderEntryTextToScreenMap(u32 entryIndex, u16 mapOffset, s32 widthTiles, u
 }
 
 void ParticipantInfo::RenderTextToObjVram(s32 destination, s32 slot, s32 alignment, u8 maskSelect) {
-    Unk020188d0 convertedText;
+    ConvertedText convertedText;
     ConvertTextToGlyphs(this, &convertedText);
     if (convertedText.mGlyphCount != 0) {
         s32 startPixelOffset;

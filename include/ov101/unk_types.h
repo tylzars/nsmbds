@@ -15,7 +15,7 @@ class Burner1x6;
 class ITekkyu;
 
 typedef BOOL (Burner1x3::*Unk02185cd8Fn)(s32);
-typedef BOOL (Burner1x6::*Unk02186a00Fn)(s32);
+typedef BOOL (Burner1x6::*Burner1x6Fn)(s32);
 typedef BOOL (ITekkyu::*Unk02187180Fn)(s32);
 
 struct Unk021872a8 {
@@ -94,7 +94,7 @@ public:
     BOOL AdvanceBurnerShown(s32 a);
     BOOL AdvanceBurnerHidden(s32 a);
     void AdvanceCurrentFuncOrDefault(s32 a);
-    BOOL SetCurrentFunc(Unk02186a00Fn a, s32 b);
+    BOOL SetCurrentFunc(Burner1x6Fn a, s32 b);
 
     /* 3f4 */ ModelRender mBurner1x6RightNsbmd;
     /* 484 */ ModelRender mFireCannonNsbmd;
@@ -104,8 +104,8 @@ public:
     /* 55c */ s16 mEmitterDirection[3];
     /* 562 */ u8 pad_562[2];
     /* 564 */ Bounds mBounds;
-    /* 5d0 */ Unk02186a00Fn mCurrentFunc;
-    /* 5d8 */ Unk02186a00Fn mPrevFunc;
+    /* 5d0 */ Burner1x6Fn mCurrentFunc;
+    /* 5d8 */ Burner1x6Fn mPrevFunc;
     /* 5e0 */ s32 mUnk_5e0;
     /* 5e4 */ u32 mEmitterHandle;
     /* 5e8 */ s16 mTimer;

@@ -26,7 +26,7 @@ BOOL LoadPukupukuFilesWrapper(void) {
     return TRUE;
 }
 
-BOOL PukupukuCreator::SetCurrentFunc(Unk021416c4Fn *newFuncEntry) {
+BOOL PukupukuCreator::SetCurrentFunc(PukupukuCreatorFn *newFuncEntry) {
     if (mCurrentFuncEntry != newFuncEntry) {
         if (mCurrentFuncEntry != NULL) {
             mCurrentFuncStep = -1;
@@ -511,5 +511,5 @@ s32 PukupukuCreator::AdvanceOnExecute() {
 
 inline PukupukuCreator::~PukupukuCreator() {}
 
-Unk021416c4Fn gPukupukuCreatorInRectFuncEntry = &PukupukuCreator::AdvanceCreateWhileInRect;
-Unk021416c4Fn gPukupukuCreatorRunsFuncEntry = &PukupukuCreator::AdvanceCreateRuns;
+PukupukuCreatorFn gPukupukuCreatorInRectFuncEntry = &PukupukuCreator::AdvanceCreateWhileInRect;
+PukupukuCreatorFn gPukupukuCreatorRunsFuncEntry = &PukupukuCreator::AdvanceCreateRuns;

@@ -9,7 +9,7 @@
 #include "ov000/code_020abcfc.h"
 
 class ObjRotCannon;
-typedef BOOL (ObjRotCannon::*Unk0214ab14Fn)(s32);
+typedef BOOL (ObjRotCannon::*ObjRotCannonFn)(s32);
 
 class MagKiller : public Killer {
 public:
@@ -28,7 +28,7 @@ public:
     virtual s32 TryCreateModelsOrLocateTexture();
     virtual BOOL AdvanceNormalState();
     virtual BOOL IsOutsideView();
-    BOOL SetCurrentFunc(Unk0214ab14Fn a, s32 b);
+    BOOL SetCurrentFunc(ObjRotCannonFn a, s32 b);
     void AdvanceCurrentFunc(s32 a);
     BOOL AdvanceFallWithSpin(s32 a);
     BOOL AdvanceFlipFacingAndRotate(s32 a);
@@ -46,7 +46,7 @@ public:
     /* 468 */ Vector mFallPositions[8];
     /* 4e8 */ Vector mFallVelocities[8];
     /* 568 */ ModelRender mModels[2];
-    /* 688 */ Unk0214ab14Fn mCurrentFuncs[8];
+    /* 688 */ ObjRotCannonFn mCurrentFuncs[8];
     /* 6c8 */ BoundsRecord mBoundsRecord;
     /* 6e4 */ s16 mPitchAngles[8];
     /* 6f4 */ s16 mYawAngles[8];

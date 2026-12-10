@@ -7,8 +7,8 @@
 class Process;
 
 extern const ColliderParams gJumpStepColliderParams;
-extern Unk0216d168Fn gJumpStepDefaultFuncEntry;
-extern Unk0216d168Fn gJumpStepNopFuncEntry;
+extern JumpStepFn gJumpStepDefaultFuncEntry;
+extern JumpStepFn gJumpStepNopFuncEntry;
 extern EntranceColliderFn gEntranceColliderFuncEntry;
 
 void WriteJumpStepNodeScale(NNSG3dRS *renderState);

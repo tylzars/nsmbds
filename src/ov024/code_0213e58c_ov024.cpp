@@ -23,7 +23,7 @@ BOOL LoadFirebar1Files(void) {
     return TRUE;
 }
 
-BOOL Firebar1::SetCurrentFunc(Unk0213f93cFn *newFuncEntry) {
+BOOL Firebar1::SetCurrentFunc(Firebar1Fn *newFuncEntry) {
     if (mCurrentFuncEntry != newFuncEntry) {
         if (mCurrentFuncEntry != NULL) {
             mCurrentFuncStep = -1;
@@ -226,7 +226,7 @@ s32 Firebar1::Release() {
     return TRUE;
 }
 
-Unk0213f93cFn data_ov024_0213fac0 = &Firebar1::AdvanceBarRotation;
+Firebar1Fn data_ov024_0213fac0 = &Firebar1::AdvanceBarRotation;
 
 const ColliderParams data_ov024_0213f230 = {0, 0x8000, 0x4000, 0x4000, 4, 0, 0x83, 4, 0, ResolveEnemyOrPlayerContact};
 ProcessKindRecord gFirebar1Record = {{CreateFirebar1, 0x41, 0x4f}, LoadFirebar1Files};

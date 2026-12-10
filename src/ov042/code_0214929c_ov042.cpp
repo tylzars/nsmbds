@@ -15,7 +15,7 @@
 #include "code_02044cc8.h"
 #include "ov042/code_0214929c_ov042.h"
 
-Unk0214929cFn gAdvanceFlyAndCreateEmitterFunc = &Killer::AdvanceFlyAndCreateEmitter;
+KillerFn gAdvanceFlyAndCreateEmitterFunc = &Killer::AdvanceFlyAndCreateEmitter;
 
 const u16 gTiltSpeedPerCallByKind[2] = {0x100, 0x200};
 const s16 gShotYawByFacing[2] = {0x4000, -0x4000};
@@ -58,7 +58,7 @@ BOOL LoadMagKillerNsbmd(void) {
     return 1;
 }
 
-BOOL Killer::SetCurrentFunc(Unk0214929cFn *newFuncEntry) {
+BOOL Killer::SetCurrentFunc(KillerFn *newFuncEntry) {
     if (mCurrentFuncEntry != newFuncEntry) {
         if (mCurrentFuncEntry != 0) {
             mCurrentFuncStep = -1;

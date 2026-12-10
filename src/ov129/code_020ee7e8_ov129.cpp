@@ -33,27 +33,27 @@
 #include "main/code_02023f80.h"
 #include "ov127/code_02099c38_ov127.h"
 
-static inline Unk020f07e4Fn func_ov129_0211a764_inline() {
+static inline MultiPieceSceneFn func_ov129_0211a764_inline() {
     return &MultiPieceScene::AdvanceDealThenCountdown;
 }
 
 KindTableRecord data_ov129_0211a78c = {{func_ov129_020f09f4, 0x17f, 0x17f}, 2, 6, data_ov129_0211a77c};
 
-static inline Unk020f07e4Fn func_ov129_0211a74c_inline() {
+static inline MultiPieceSceneFn func_ov129_0211a74c_inline() {
     return &MultiPieceScene::AdvanceTimerThenShowResult;
 }
 
-static inline Unk020f07e4Fn func_ov129_0211a75c_inline() {
+static inline MultiPieceSceneFn func_ov129_0211a75c_inline() {
     return &MultiPieceScene::AdvanceSecondsAndPieces;
 }
 
-static inline Unk020f07e4Fn func_ov129_0211a754_inline() {
+static inline MultiPieceSceneFn func_ov129_0211a754_inline() {
     return &MultiPieceScene::AdvanceClearingPieces;
 }
 
 s32 gMultiKindCount;
 
-static inline Unk020f07e4Fn func_ov129_0211a73c_inline();
+static inline MultiPieceSceneFn func_ov129_0211a73c_inline();
 
 MultiPiece::MultiPiece() : mPrevPiece(NULL), mNextPiece(NULL) {}
 
@@ -167,7 +167,7 @@ u16 gMultiPieceImageIndices[46] = {0, 0,   0,   0, 0, 0, 1,    2,   4, 3, 0, 1, 
                                    1, 2,   8,   7, 0, 1, 2,    0xa, 9, 0, 1, 2,    0xc,  0xb, 0, 1,
                                    2, 0xe, 0xd, 0, 1, 2, 0x10, 0xf, 0, 1, 2, 0x12, 0x11, 0};
 
-static inline Unk020f07e4Fn func_ov129_0211a744_inline() {
+static inline MultiPieceSceneFn func_ov129_0211a744_inline() {
     return &MultiPieceScene::NopHandler;
 }
 
@@ -382,7 +382,7 @@ void MultiPieceScene::AdvanceTimerThenShowResult() {
 
 s32 gMultiPiecesPerKind;
 
-static inline Unk020f07e4Fn func_ov129_0211a73c_inline() {
+static inline MultiPieceSceneFn func_ov129_0211a73c_inline() {
     return &MultiPieceScene::EnterClearingWhenNoneFlyingOrBusy;
 }
 

@@ -22,10 +22,10 @@ extern const u32 gRideHeightCapFileIds[];
 class RockingMushroom;
 class TravelingRockingMushroom;
 typedef BOOL (RockingMushroom::*Unk02184c9cFn)(s32);
-typedef BOOL (TravelingRockingMushroom::*Unk02184dccFn)();
+typedef BOOL (TravelingRockingMushroom::*TravelingRockingMushroomFn)();
 
-extern Unk02184dccFn data_ov090_021855e0;
-extern Unk02184dccFn gTravelFuncEntry;
+extern TravelingRockingMushroomFn data_ov090_021855e0;
+extern TravelingRockingMushroomFn gTravelFuncEntry;
 extern const u32 gMinHeights[];
 extern const TileBoundsRecord gTravelingBounds;
 
@@ -232,9 +232,9 @@ public:
     BOOL AdvanceTravel();
     BOOL AdvanceUntilRiddenThenTravel();
     void AdvanceCurrentFuncOrDefault();
-    BOOL SetCurrentFunc(Unk02184dccFn *a);
+    BOOL SetCurrentFunc(TravelingRockingMushroomFn *a);
 
-    /* 700 */ Unk02184dccFn *mCurrentFuncEntry;
+    /* 700 */ TravelingRockingMushroomFn *mCurrentFuncEntry;
     /* 704 */ TileFollower mTileFollower;
     /* 778 */ s32 mTargetSpeedByFacing[2];
     /* 780 */ s32 mSpeedMultiplier;

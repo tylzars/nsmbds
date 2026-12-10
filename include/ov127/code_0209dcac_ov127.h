@@ -10,7 +10,7 @@
 struct NNSG3dResFileHeader;
 
 class Dealer;
-typedef void (Dealer::*Unk0209dcacFn)();
+typedef void (Dealer::*DealerFn)();
 
 class Dealer {
 public:
@@ -37,7 +37,7 @@ public:
     BOOL LoadModelsAndStart();
     void HideNodesNotInMask(NNSG3dRS *renderState);
 
-    /* 00 */ Unk0209dcacFn mHandlerFunc;
+    /* 00 */ DealerFn mHandlerFunc;
     /* 08 */ Vector mUnk_08;
     /* 18 */ Rotation mUnk_18;
     /* 24 */ s16 mMode;

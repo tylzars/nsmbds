@@ -22,7 +22,7 @@ BOOL LoadYajirusiFiles(void) {
     return 1;
 }
 
-BOOL Yajirusi::SetCurrentFunc(Unk02132200Fn *a) {
+BOOL Yajirusi::SetCurrentFunc(YajirusiFn *a) {
     if (mCurrentFuncEntry != a) {
         if (mCurrentFuncEntry != 0) {
             mCurrentFuncStep = -1;
@@ -135,7 +135,7 @@ s32 Yajirusi::Release() {
     return 1;
 }
 
-Unk02132200Fn data_ov012_02132520 = &Yajirusi::func_ov012_02130d84;
+YajirusiFn data_ov012_02132520 = &Yajirusi::func_ov012_02130d84;
 
 const s32 data_ov012_02131f2c[3] = {0, -0x20000, 0x20000};
 const s16 data_ov012_02131f38[8] = {0, 0x2000, 0x4000, 0x6000, -0x8000, -0x6000, -0x4000, -0x2000};

@@ -11,7 +11,7 @@ struct ProcessKindRecord;
 
 class Firebar1;
 
-typedef BOOL (Firebar1::*Unk0213f93cFn)();
+typedef BOOL (Firebar1::*Firebar1Fn)();
 
 class Collider;
 
@@ -29,11 +29,11 @@ public:
     virtual void ResolveContactWithPlayer(Collider *a, ReactiveObject *b);
     BOOL AdvanceBarRotation();
     void AdvanceCurrentFuncOrDefault();
-    BOOL SetCurrentFunc(Unk0213f93cFn *a);
+    BOOL SetCurrentFunc(Firebar1Fn *a);
 
     /* 3f4 */ ModelRender mFirebar1Nsbmd;
     /* 484 */ AnimationHolder mFirebar1Nsbtp;
-    /* 4b0 */ Unk0213f93cFn *mCurrentFuncEntry;
+    /* 4b0 */ Firebar1Fn *mCurrentFuncEntry;
     /* 4b4 */ Collider mUnk_4b4[32];
     /* 1ab4 */ Vector mUnk_1ab4[32];
     /* 1cb4 */ u8 pad_1cb4[4];
@@ -47,7 +47,7 @@ public:
 };
 
 extern const ColliderParams data_ov024_0213f230;
-extern Unk0213f93cFn data_ov024_0213fac0;
+extern Firebar1Fn data_ov024_0213fac0;
 
 BOOL LoadFirebar1Files(void);
 Process *CreateFirebar1(void);

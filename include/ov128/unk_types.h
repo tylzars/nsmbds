@@ -408,7 +408,7 @@ NNSG3dResFileHeader *AcquireFileHeader(ReferenceCountedFile *referenceCountedFil
 void *func_ov130_02124a5c(void *a, u32 b);
 ReferenceCountedFile *func_ov130_02124a48(ReferenceCountedFile *referenceCountedFile);
 
-typedef struct Unk02105d34 {
+typedef struct RiseMarker {
     /* 00 */ s32 mPosX;
     /* 04 */ s32 mPosY;
     /* 08 */ s32 mVelocityY;
@@ -418,8 +418,8 @@ typedef struct Unk02105d34 {
     /* 0f */ u8 mBonusSecondsRemaining;
     /* 10 */ u8 mIsShown;
     /* 11 */ u8 pad_11[0x3];
-} Unk02105d34;
-extern Unk02105d34 gRiseMarker[];
+} RiseMarker;
+extern RiseMarker gRiseMarker[];
 
 class Piece;
 extern Piece *gFirstTouchedPiece;

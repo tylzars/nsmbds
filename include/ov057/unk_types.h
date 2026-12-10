@@ -75,7 +75,7 @@ public:
 };
 
 class WanwanChain;
-typedef void (WanwanChain::*Unk02173200Fn)(Vector *);
+typedef void (WanwanChain::*WanwanChainFn)(Vector *);
 
 class WanwanChain {
 public:
@@ -95,7 +95,7 @@ public:
     void UpdateLinksFall(Vector *a);
     BOOL TryInitModelRenderObject();
 
-    /* 000 */ Unk02173200Fn mHandlerFunc;
+    /* 000 */ WanwanChainFn mHandlerFunc;
     /* 008 */ Vector mAnchorPos;
     /* 018 */ ChainLink mLinks[7];
     /* 1a0 */ PlaneVector mTrailPositions[32];

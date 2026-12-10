@@ -9,7 +9,7 @@
 #include "main/code_020018ec.h"
 
 class KillerCannon;
-typedef BOOL (KillerCannon::*Unk02151d88Fn)();
+typedef BOOL (KillerCannon::*KillerCannonFn)();
 
 // KillerCannon: houdai is Japanese for a gun battery or gun emplacement.
 class KillerCannon : public ReactiveObject {
@@ -27,7 +27,7 @@ public:
     BOOL TryCreateWhenTimerEnds();
     void AdvancePulseScale();
     void AdvanceCurrentFuncOrDefault();
-    BOOL SetCurrentFunc(Unk02151d88Fn *a);
+    BOOL SetCurrentFunc(KillerCannonFn *a);
 
     /* 3f4 */ ModelRender mIKillerHoudaiNsbmd;
     /* 484 */ ModelRender mIKillerAshibaNsbmd;
@@ -45,7 +45,7 @@ public:
     /* 924 */ Rotation mTopPartAngle;
     /* 930 */ Rotation mMiddlePartAngle;
     /* 93c */ Rotation mSegmentAngle[16];
-    /* 9fc */ Unk02151d88Fn *mCurrentFuncEntry;
+    /* 9fc */ KillerCannonFn *mCurrentFuncEntry;
     /* a00 */ Vector mPulseScale;
     /* a10 */ s32 mMinScale;
     /* a14 */ s32 mMaxScale;

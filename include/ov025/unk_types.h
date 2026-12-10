@@ -8,7 +8,7 @@
 
 class PukupukuCreator;
 
-typedef BOOL (PukupukuCreator::*Unk021416c4Fn)();
+typedef BOOL (PukupukuCreator::*PukupukuCreatorFn)();
 
 // PukupukuCreator: not visible; it creates objects of kind 0x1c (Pukupuku) outside the views of the player slots while
 // a player is inside the zone rectangle of its creation word.
@@ -28,10 +28,10 @@ public:
     void CreateChildAtRightEdge(SlotPlayer *a, s32 b);
     BOOL IsInsideRect(SlotPlayer *a);
     void AdvanceCurrentFuncOrDefault();
-    BOOL SetCurrentFunc(Unk021416c4Fn *a);
+    BOOL SetCurrentFunc(PukupukuCreatorFn *a);
 
     /* 3f4 */ s32 mChildIds[2];
-    /* 3fc */ Unk021416c4Fn *mCurrentFuncEntry;
+    /* 3fc */ PukupukuCreatorFn *mCurrentFuncEntry;
     /* 400 */ Vector mPrevFirstPlayerPos;
     /* 410 */ Vector mPrevSecondPlayerPos;
     /* 420 */ s32 mTravelDistance;
@@ -154,8 +154,8 @@ extern const TileBoundsRecord gPukupukuCrawlTileBounds;
 extern const s32 gPukupukuCrawlStartOffsetX[];
 extern const ColliderParams gPukupukuColliderParams[];
 
-extern Unk021416c4Fn gPukupukuCreatorInRectFuncEntry;
-extern Unk021416c4Fn gPukupukuCreatorRunsFuncEntry;
+extern PukupukuCreatorFn gPukupukuCreatorInRectFuncEntry;
+extern PukupukuCreatorFn gPukupukuCreatorRunsFuncEntry;
 extern u16 gPukupukuTexPlttBase;
 extern PukupukuFn gPukupukuHopFuncEntry;
 extern PukupukuFn gPukupukuUntilNearFuncEntry;

@@ -74,7 +74,7 @@ s32 TryGetDownTouchIndex(u32 *outIndex) {
 s32 TryGetChangedDownTouchIndex(u32 *outIndex) {
     u32 i;
     for (i = 0; i < 4; i++) {
-        Unk02021514 *p = &gTouchRecords[(s64) i];
+        TouchRecord *p = &gTouchRecords[(s64) i];
         s32 t = gTouchRecords[i].mDown != 0 && gTouchRecords[(s64) i].mDownChanged != 0;
         if (t != 0) {
             if (outIndex != NULL) {
@@ -88,5 +88,5 @@ s32 TryGetChangedDownTouchIndex(u32 *outIndex) {
 }
 
 u8 gTouchRecordIndex;
-Unk02021514 gTouchRecords[4];
+TouchRecord gTouchRecords[4];
 Unk02021654 *data_0208b4d8[4];

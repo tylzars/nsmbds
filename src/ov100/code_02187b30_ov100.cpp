@@ -93,7 +93,7 @@ BOOL LoadKaitenWakuFiles(void) {
     return TRUE;
 }
 
-BOOL KaitenWaku::SetCurrentFunc(Unk021897a0Fn *newFuncEntry) {
+BOOL KaitenWaku::SetCurrentFunc(KaitenWakuFn *newFuncEntry) {
     if (mCurrentFuncEntry != newFuncEntry) {
         if (mCurrentFuncEntry != NULL) {
             mCurrentFuncStep = -1;
@@ -106,8 +106,8 @@ BOOL KaitenWaku::SetCurrentFunc(Unk021897a0Fn *newFuncEntry) {
     return TRUE;
 }
 
-Unk021897a0Fn data_ov100_021899c8 = &KaitenWaku::AdvanceUntilTriggered;
-Unk021897a0Fn gFlipFuncEntry = &KaitenWaku::AdvanceFlip;
+KaitenWakuFn data_ov100_021899c8 = &KaitenWaku::AdvanceUntilTriggered;
+KaitenWakuFn gFlipFuncEntry = &KaitenWaku::AdvanceFlip;
 
 void KaitenWaku::AdvanceCurrentFuncOrDefault() {
     if (mCurrentFuncEntry == NULL) {

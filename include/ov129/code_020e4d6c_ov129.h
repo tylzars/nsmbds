@@ -89,7 +89,7 @@ public:
 };
 
 class MultiJumpScene;
-typedef void (MultiJumpScene::*Unk020e561cFn)();
+typedef void (MultiJumpScene::*MultiJumpSceneFn)();
 
 class MultiJumpScene : public MultiCameraScene {
 public:
@@ -112,7 +112,7 @@ public:
     void AdvanceCountdownThenStartRun();
     void StartCountdown();
 
-    /* f04 */ Unk020e561cFn mHandlerFunc;
+    /* f04 */ MultiJumpSceneFn mHandlerFunc;
     /* f0c */ MultiCharacter mCharacters[4];
     /* 136c */ Floater mFloaters[6];
     /* 1b64 */ MultiJumpCounterAddToken mCounterAddTokens[16];

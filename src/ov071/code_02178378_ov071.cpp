@@ -64,7 +64,7 @@ s32 Kabochan::TryCreateModelsOrLocateTexture() {
                                      mKabochanNsbmdAndNsbca.mTextureResource) != 0;
 }
 
-BOOL Kabochan::SetCurrentFunc(Unk02179894Fn newFunc, s32 funcArgument) {
+BOOL Kabochan::SetCurrentFunc(KabochanFn newFunc, s32 funcArgument) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
             mCurrentFuncStep = -1;
@@ -95,7 +95,7 @@ void Kabochan::ResolveEnemyContact(Collider *a, ReactiveObject *b) {
     s32 halfOverlapColumn = mCollider.mHalfOverlapColumns[4];
     u8 facing = mFacing;
     if ((facing == 1 && halfOverlapColumn > 0) || (facing == 0 && halfOverlapColumn < 0)) {
-        Unk02179894Fn flipFunc = &Kabochan::AdvanceFlipFacingAndRotateYaw;
+        KabochanFn flipFunc = &Kabochan::AdvanceFlipFacingAndRotateYaw;
         BOOL isFlipping = mCurrentFunc == flipFunc;
         if (isFlipping != 0) {
             return;
@@ -145,7 +145,7 @@ void Kabochan::ResolveContactWithPlayer(Collider *collider, ReactiveObject *reac
         if (mFacing == overlapSignBit) {
             return;
         }
-        Unk02179894Fn flipFunc = &Kabochan::AdvanceFlipFacingAndRotateYaw;
+        KabochanFn flipFunc = &Kabochan::AdvanceFlipFacingAndRotateYaw;
         BOOL isFlipping = mCurrentFunc == flipFunc;
         if (isFlipping != 0) {
             return;
@@ -157,7 +157,7 @@ void Kabochan::ResolveContactWithPlayer(Collider *collider, ReactiveObject *reac
         }
         u8 previousFacing = mFacing;
         u8 nearestHorizontalSignBit = GetNearestHorizontalSignBit(this, &mPos);
-        Unk02179894Fn flipFunc = &Kabochan::AdvanceFlipFacingAndRotateYaw;
+        KabochanFn flipFunc = &Kabochan::AdvanceFlipFacingAndRotateYaw;
         BOOL isFlipping = mCurrentFunc == flipFunc;
         if (isFlipping != 0) {
             mFacing = nearestHorizontalSignBit;

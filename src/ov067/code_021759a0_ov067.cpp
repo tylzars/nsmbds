@@ -21,9 +21,9 @@
 
 inline Vector::Vector() {}
 
-Unk021759a0Fn data_ov067_021768a4 = &BigPukupuku::AdvanceVelocityYFromTablesAndMove;
+BigPukupukuFn data_ov067_021768a4 = &BigPukupuku::AdvanceVelocityYFromTablesAndMove;
 
-Unk021759a0Fn data_ov067_021768ac = &BigPukupuku::func_ov067_02175cfc;
+BigPukupukuFn data_ov067_021768ac = &BigPukupuku::func_ov067_02175cfc;
 
 u16 gBigPukupukuTexPlttBase;
 const u16 data_ov067_02176698[2] = {0, 0x20};
@@ -65,7 +65,7 @@ BOOL LoadBigPukupukuFilesAndTexPlttBase(void) {
     return TRUE;
 }
 
-BOOL BigPukupuku::SetCurrentFunc(Unk021759a0Fn *newFuncEntry) {
+BOOL BigPukupuku::SetCurrentFunc(BigPukupukuFn *newFuncEntry) {
     if (mCurrentFuncEntry != newFuncEntry) {
         if (mCurrentFuncEntry != NULL) {
             mCurrentFuncStep = -1;

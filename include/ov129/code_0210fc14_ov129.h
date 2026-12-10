@@ -130,8 +130,8 @@ struct ReflectingImage {
 #define MULTI_ROAMER_TRAP_SCENE_STATE_RESULT_THEN_MESSAGE_OR_RANK 4
 
 class MultiRoamerTrapScene;
-typedef void (MultiRoamerTrapScene::*Unk02110428Fn)(s32);
-typedef void (MultiRoamerTrapScene::*Unk02110428FnB)();
+typedef void (MultiRoamerTrapScene::*MultiRoamerTrapSceneIndexFn)(s32);
+typedef void (MultiRoamerTrapScene::*MultiRoamerTrapSceneVoidNoArgFn)();
 
 // MultiRoamerTrapScene: up to 24 roamers; the own touch strokes are drawn into the sub-screen BG0 chars, and a roamer
 // with two of five sample points on stroke pixels (centre included) or already in the trapped mask of a player is
@@ -276,9 +276,9 @@ extern void *data_ov129_02120bf0[];
 extern const u8 gMultiIntroActorStandImages[];
 extern const u16 gMultiBlinkStepFrameCounts[];
 extern const s32 gExtraImageIndices[];
-extern Unk02110428Fn gReflectingImageStateAdvanceFuncs[];
-extern Unk02110428FnB gMultiRoundStateAdvanceFuncs[];
-extern Unk02110428Fn gMultiRoamerStateAdvanceFuncs[];
+extern MultiRoamerTrapSceneIndexFn gReflectingImageStateAdvanceFuncs[];
+extern MultiRoamerTrapSceneVoidNoArgFn gMultiRoundStateAdvanceFuncs[];
+extern MultiRoamerTrapSceneIndexFn gMultiRoamerStateAdvanceFuncs[];
 extern const s32 gMultiRoamerSpeedKindByPattern[];
 extern const s32 gMultiRoamerStartKindByPattern[];
 extern const s32 gMultiRoamerCountByPattern[];

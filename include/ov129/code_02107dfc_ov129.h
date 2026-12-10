@@ -53,7 +53,7 @@ public:
 };
 
 class MultiMissileScene;
-typedef void (MultiMissileScene::*Unk021087acFn)();
+typedef void (MultiMissileScene::*MultiMissileSceneFn)();
 
 class MultiMissileScene : public MultiCameraScene {
 public:
@@ -77,7 +77,7 @@ public:
     void AdvanceRouletteThenEnterCountdown();
     void EnterRouletteOrCountdownState();
 
-    /* f04 */ Unk021087acFn mHandlerFunc;
+    /* f04 */ MultiMissileSceneFn mHandlerFunc;
     /* f0c */ s32 mTeamTableIndex;
     /* f10 */ s16 mSecondsRemaining;
     /* f12 */ s16 mSecondFramesRemaining;

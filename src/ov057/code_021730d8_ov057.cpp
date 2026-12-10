@@ -6,15 +6,15 @@
 #include "code_01ffcedc.h"
 #include "autoload_3/data_0208b6e8.h"
 
-static inline Unk02173200Fn GetFollowTrailFunc() {
+static inline WanwanChainFn GetFollowTrailFunc() {
     return &WanwanChain::AdvanceFollowTrail;
 }
 
-static inline Unk02173200Fn GetStretchToAnchorFunc() {
+static inline WanwanChainFn GetStretchToAnchorFunc() {
     return &WanwanChain::AdvanceStretchToAnchor;
 }
 
-static inline Unk02173200Fn GetWaveFunc() {
+static inline WanwanChainFn GetWaveFunc() {
     return &WanwanChain::AdvanceWave;
 }
 
@@ -26,7 +26,7 @@ static inline Unk021730d8Fn GetLinkNopHandlerFunc() {
     return &ChainLink::NopHandler;
 }
 
-static inline Unk02173200Fn GetChainNopHandlerFunc() {
+static inline WanwanChainFn GetChainNopHandlerFunc() {
     return &WanwanChain::NopHandler;
 }
 

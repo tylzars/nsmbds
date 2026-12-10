@@ -25,8 +25,8 @@ ProcessKindRecord gJumpStepRecord = {{CreateJumpStep, 0xed, 0x32}, JumpStep::Loa
 
 inline Vector::Vector() {}
 
-Unk0216d168Fn gJumpStepDefaultFuncEntry = &JumpStep::AdvanceCompressAndLaunch;
-Unk0216d168Fn gJumpStepNopFuncEntry = &JumpStep::NopHandler;
+JumpStepFn gJumpStepDefaultFuncEntry = &JumpStep::AdvanceCompressAndLaunch;
+JumpStepFn gJumpStepNopFuncEntry = &JumpStep::NopHandler;
 
 inline ModelObject::~ModelObject() {}
 
@@ -84,7 +84,7 @@ void ResolveJumpStepPlayerContact(Collider *jumpStepCollider, Collider *playerCo
     }
 }
 
-BOOL JumpStep::SetCurrentFunc(Unk0216d168Fn *funcEntry) {
+BOOL JumpStep::SetCurrentFunc(JumpStepFn *funcEntry) {
     if (mCurrentFuncEntry != funcEntry) {
         if (mCurrentFuncEntry != 0) {
             mCurrentFuncStep = -1;

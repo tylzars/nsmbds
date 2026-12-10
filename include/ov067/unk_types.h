@@ -8,7 +8,7 @@
 class BigPukupuku;
 class Collider;
 
-typedef BOOL (BigPukupuku::*Unk021759a0Fn)();
+typedef BOOL (BigPukupuku::*BigPukupukuFn)();
 
 class BigPukupuku : public AnimatedModelObject {
 public:
@@ -29,9 +29,9 @@ public:
     BOOL AdvanceVelocityYFromTablesAndMove();
     BOOL ClampHeightToLimit();
     void AdvanceCurrentFuncOrDefault();
-    BOOL SetCurrentFunc(Unk021759a0Fn *a);
+    BOOL SetCurrentFunc(BigPukupukuFn *a);
 
-    /* 4bc */ Unk021759a0Fn *mCurrentFuncEntry;
+    /* 4bc */ BigPukupukuFn *mCurrentFuncEntry;
     /* 4c0 */ s32 mVariant;
     /* 4c4 */ s32 mBobKind;
     /* 4c8 */ s32 mUnk_4c8;
@@ -54,5 +54,5 @@ extern const s32 data_ov067_021766c8[2];
 extern const s32 data_ov067_021766d0[2];
 extern const ColliderParams data_ov067_021766d8;
 extern u16 gBigPukupukuTexPlttBase;
-extern Unk021759a0Fn data_ov067_021768a4;
-extern Unk021759a0Fn data_ov067_021768ac;
+extern BigPukupukuFn data_ov067_021768a4;
+extern BigPukupukuFn data_ov067_021768ac;

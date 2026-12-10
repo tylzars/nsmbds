@@ -55,7 +55,7 @@ s8 func_ov101_02186ab4(u32 initWord) {
 }
 
 Burner1x6::Burner1x6() {
-    Unk02186a00Fn v1 = 0;
+    Burner1x6Fn v1 = 0;
     mCurrentFunc = v1;
     mPrevFunc = v1;
     mDirection = func_ov101_02186ab4(mCreationParam);
@@ -121,7 +121,7 @@ s32 Burner1x6::DrawObject() {
     ConcatRotationMatrixZ(&gScratchMatrix, drawRotation.mAngleZ);
     mFireCannonNsbmd.mDrawMatrix = gScratchMatrix;
     mFireCannonNsbmd.DrawWithScale(&mFireCannonScale);
-    Unk02186a00Fn shownFunc = &Burner1x6::AdvanceBurnerShown;
+    Burner1x6Fn shownFunc = &Burner1x6::AdvanceBurnerShown;
     BOOL isBurnerShown = mCurrentFunc == shownFunc;
     if (isBurnerShown != 0) {
         const Unk0218738c *offsetRow = &gBurner1x6OffsetByDirection[mDirection];
@@ -151,7 +151,7 @@ BOOL Burner1x6::AdvanceNormalState() {
     return TRUE;
 }
 
-BOOL Burner1x6::SetCurrentFunc(Unk02186a00Fn newFunc, s32 funcArgument) {
+BOOL Burner1x6::SetCurrentFunc(Burner1x6Fn newFunc, s32 funcArgument) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
             mCurrentFuncStep = -1;

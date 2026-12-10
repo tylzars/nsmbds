@@ -6,7 +6,7 @@
 #include "ov000/unk_types.h"
 
 class ITestKui;
-typedef s32 (ITestKui::*Unk0218df24Fn)(s32);
+typedef s32 (ITestKui::*ITestKuiFn)(s32);
 
 class ITestKuiGroup {
 public:
@@ -60,8 +60,8 @@ public:
     /* 5f2 */ s8 mAtOrBelowLimit;
     /* 5f3 */ u8 mGroupIndex;
     /* 5f4 */ s32 mHomeCoord;
-    /* 5f8 */ Unk0218df24Fn mUnk_5f8;
-    /* 600 */ Unk0218df24Fn mUnk_600;
+    /* 5f8 */ ITestKuiFn mUnk_5f8;
+    /* 600 */ ITestKuiFn mUnk_600;
     /* 608 */ u32 mCycleOffset;
     /* 60c */ u32 mCycleFrameIndex;
     /* 610 */ s32 mUnk_610;
@@ -72,7 +72,7 @@ public:
 
 struct Unk0218ded4 {
     /* 00 */ s32 mFrameCount;
-    /* 04 */ Unk0218df24Fn mCurveFunc;
+    /* 04 */ ITestKuiFn mCurveFunc;
 };
 
 extern ITestKuiGroup gGroups[3];
@@ -93,8 +93,8 @@ extern const s16 gLongEaseTable[112];
 void StartShakeOnMatchingSlots(s32 a, u8 b);
 void AddSurfaceRipple(s32 ripplePosition, s32 amplitudeIndex);
 
-extern Unk0218df24Fn gComputeLinearDecreaseFunc;
-extern Unk0218df24Fn gLookupShortEaseFunc;
-extern Unk0218df24Fn gLookupLongEaseFunc;
-extern Unk0218df24Fn gLookupMediumEaseFunc;
-extern Unk0218df24Fn gLookupShortEaseReversedFunc;
+extern ITestKuiFn gComputeLinearDecreaseFunc;
+extern ITestKuiFn gLookupShortEaseFunc;
+extern ITestKuiFn gLookupLongEaseFunc;
+extern ITestKuiFn gLookupMediumEaseFunc;
+extern ITestKuiFn gLookupShortEaseReversedFunc;

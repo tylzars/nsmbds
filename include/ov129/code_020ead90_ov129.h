@@ -36,13 +36,13 @@ struct Unk020ead90B {
 };
 
 class MultiPairScene;
-typedef void (MultiPairScene::*Unk020ead90Fn)(s32);
-typedef void (MultiPairScene::*Unk020ead90FnB)();
+typedef void (MultiPairScene::*MultiPairSceneIndexFn)(s32);
+typedef void (MultiPairScene::*MultiPairSceneVoidNoArgFn)();
 
-extern Unk020ead90Fn gMultiPairCardStateAdvanceFuncs[];
-extern Unk020ead90FnB gMultiPairResultStepAdvanceFuncs[];
-extern Unk020ead90FnB gMultiPairStateAdvanceFuncs[];
-extern Unk020ead90FnB gMultiPairDealStepAdvanceFuncs[];
+extern MultiPairSceneIndexFn gMultiPairCardStateAdvanceFuncs[];
+extern MultiPairSceneVoidNoArgFn gMultiPairResultStepAdvanceFuncs[];
+extern MultiPairSceneVoidNoArgFn gMultiPairStateAdvanceFuncs[];
+extern MultiPairSceneVoidNoArgFn gMultiPairDealStepAdvanceFuncs[];
 extern void *gMultiCardImages[];
 extern const s32 gMultiThirdRowEndCounts[];
 extern const s32 gMultiFourthRowEndCounts[];

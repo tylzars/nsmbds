@@ -750,7 +750,7 @@ void GridScene::ToggleCellAndNeighboursAtTouch() {
     s32 blockRow;
     s32 rowIndex;
     s32 isTouchStarted;
-    Unk02021514 *touchRecord;
+    TouchRecord *touchRecord;
     s32 columnIndex;
     if (mBusyCellCount != 0) {
         return;

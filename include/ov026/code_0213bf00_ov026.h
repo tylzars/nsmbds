@@ -10,7 +10,7 @@ struct ProcessKindRecord;
 
 class Hanabi;
 
-typedef BOOL (Hanabi::*Unk0213d88cFn)();
+typedef BOOL (Hanabi::*HanabiFn)();
 
 class Collider;
 
@@ -41,13 +41,13 @@ public:
     BOOL AdvanceFlipFacingAndRotateYaw();
     BOOL AdvanceMoveUntilTopLostOrSide();
     void AdvanceCurrentFunc();
-    void SetCurrentFunc(Unk0213d88cFn a);
+    void SetCurrentFunc(HanabiFn a);
 
     /* 3f4 */ ModelRenderAnimation mHanabiNsbmdAndNsbca;
     /* 49c */ AnimationHolderBase mHanabiNsbtp;
     /* 4b4 */ u8 pad_4b4[8];
-    /* 4bc */ Unk0213d88cFn mCurrentFunc;
-    /* 4c4 */ Unk0213d88cFn mPrevFunc;
+    /* 4bc */ HanabiFn mCurrentFunc;
+    /* 4c4 */ HanabiFn mPrevFunc;
     /* 4cc */ Vector mUnk_4cc;
     /* 4dc */ u32 mUnk_4dc;
     /* 4e0 */ u32 mUnk_4e0;
@@ -63,7 +63,7 @@ public:
     /* 4f5 */ u8 pad_4f5[3];
 };
 
-static inline BOOL func_ov026_0213c1d4_inline(Unk0213d88cFn *a, Unk0213d88cFn b) {
+static inline BOOL func_ov026_0213c1d4_inline(HanabiFn *a, HanabiFn b) {
     return *a == b;
 }
 

@@ -35,7 +35,7 @@ static inline void func_ov057_0217501c_inline1(Wanwan *wanwanObject);
 static inline WanwanFn func_ov057_021756e8_inline();
 static inline WanwanFn func_ov057_02175728_inline();
 static inline WanwanFn GetLungeFunc();
-static inline Unk02173200Fn func_ov057_02175738_inline();
+static inline WanwanChainFn func_ov057_02175738_inline();
 
 static inline void func_ov057_0217501c_inline2(Wanwan *wanwanObject) {
     if (wanwanObject->mCurrentFunc == &Wanwan::AdvanceFlyApart) {
@@ -64,7 +64,7 @@ static inline WanwanFn func_ov057_02175730_inline() {
     return &Wanwan::AdvanceFlyApart;
 }
 
-static inline Unk02173200Fn GetHangFunc() {
+static inline WanwanChainFn GetHangFunc() {
     return &WanwanChain::AdvanceHang;
 }
 
@@ -789,6 +789,6 @@ static inline WanwanFn GetLungeFunc() {
     return &Wanwan::AdvanceLunge;
 }
 
-static inline Unk02173200Fn func_ov057_02175738_inline() {
+static inline WanwanChainFn func_ov057_02175738_inline() {
     return &WanwanChain::AdvanceStretchToAnchor;
 }

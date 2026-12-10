@@ -16,7 +16,7 @@ struct Unk02021338 {
     /* 0c */ s32 mZ;
 };
 
-struct Unk02021514 {
+struct TouchRecord {
     /* 00 */ u8 mDown;
     /* 01 */ u8 mDownChanged;
     /* 02 */ u8 mX;
@@ -109,7 +109,7 @@ extern u32 gStripTextureImageParam;
 extern s32 gStripPointCount;
 extern u32 gStripTexturePaletteBase;
 extern Vector gStripScale;
-extern Unk02021514 gTouchRecords[];
+extern TouchRecord gTouchRecords[];
 extern Unk02021654 *data_0208b4d8[];
 
 extern "C" {}

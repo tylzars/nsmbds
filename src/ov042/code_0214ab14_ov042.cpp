@@ -37,8 +37,8 @@ s32 ObjRotCannon::TryCreateModelsOrLocateTexture() {
     return mModels[1].InitModelRenderObject(FindSlotFileData(FILE_ENEMY_OBJ_ROT_CANNON_B_NSBMD), 0, 0) != 0;
 }
 
-BOOL ObjRotCannon::SetCurrentFunc(Unk0214ab14Fn newFunc, s32 segmentIndex) {
-    Unk0214ab14Fn *currentSlot = &mCurrentFuncs[segmentIndex];
+BOOL ObjRotCannon::SetCurrentFunc(ObjRotCannonFn newFunc, s32 segmentIndex) {
+    ObjRotCannonFn *currentSlot = &mCurrentFuncs[segmentIndex];
     if (*currentSlot != newFunc) {
         if (mCurrentFuncs[segmentIndex] != 0) {
             mCurrentFuncSteps[segmentIndex] = -1;
@@ -79,7 +79,7 @@ BOOL ObjRotCannon::AdvanceCreateShotThenRotate(s32 segmentIndex) {
             for (neighbourIndex = segmentIndex + 1; neighbourIndex < mSegmentCount; neighbourIndex++) {
                 u8 neighbourBit = (followerMaskCopy & (1 << neighbourIndex)) >> neighbourIndex;
                 if (neighbourBit == 0) {
-                    Unk0214ab14Fn rotateFunc = &ObjRotCannon::AdvanceFlipFacingAndRotate;
+                    ObjRotCannonFn rotateFunc = &ObjRotCannon::AdvanceFlipFacingAndRotate;
                     BOOL isRotating = mCurrentFuncs[neighbourIndex] == rotateFunc;
                     if (isRotating) {
                         SetCurrentFunc(&ObjRotCannon::AdvanceFlipFacingAndRotate, segmentIndex);
@@ -90,7 +90,7 @@ BOOL ObjRotCannon::AdvanceCreateShotThenRotate(s32 segmentIndex) {
             for (neighbourIndex = segmentIndex - 1; neighbourIndex >= 0; neighbourIndex--) {
                 u8 neighbourBitBelow = (followerMaskCopy & (1 << neighbourIndex)) >> neighbourIndex;
                 if (neighbourBitBelow == 0) {
-                    Unk0214ab14Fn rotateFuncBelow = &ObjRotCannon::AdvanceFlipFacingAndRotate;
+                    ObjRotCannonFn rotateFuncBelow = &ObjRotCannon::AdvanceFlipFacingAndRotate;
                     BOOL isRotatingBelow = mCurrentFuncs[neighbourIndex] == rotateFuncBelow;
                     if (isRotatingBelow) {
                         SetCurrentFunc(&ObjRotCannon::AdvanceFlipFacingAndRotate, segmentIndex);

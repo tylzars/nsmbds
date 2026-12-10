@@ -1307,7 +1307,7 @@ u16 data_ov128_02105d20;
 s16 gSharedAppearanceCount;
 u16 gSharedAppearanceBits;
 u16 gSharedAppearanceIndices[4];
-Unk02105d34 gRiseMarker[1];
+RiseMarker gRiseMarker[1];
 u16 gAppearanceByIndex[16];
 Unk02105d94 gDropMarkers[16];
 
@@ -1400,14 +1400,14 @@ void DrawDropMarkers(void) {
 }
 
 void ClearRiseMarker(void) {
-    Unk02105d34 *riseMarker;
-    riseMarker = (Unk02105d34 *) (&gRiseMarker[0]);
+    RiseMarker *riseMarker;
+    riseMarker = (RiseMarker *) (&gRiseMarker[0]);
     riseMarker->mIsActive = 0;
     riseMarker->mIsShown = 0;
 }
 
 void StartRiseMarker(s32 markerX, s32 markerY) {
-    Unk02105d34 *marker = gRiseMarker;
+    RiseMarker *marker = gRiseMarker;
     if (marker->mIsActive != 0) {
         return;
     }
@@ -1481,7 +1481,7 @@ void UpdateRiseMarker(s32 *secondsRemaining) {
 }
 
 void DrawRiseMarker(void) {
-    Unk02105d34 *riseMarker = gRiseMarker;
+    RiseMarker *riseMarker = gRiseMarker;
     if (riseMarker->mIsShown != 1) {
         return;
     }

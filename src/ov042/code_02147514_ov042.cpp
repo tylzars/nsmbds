@@ -30,9 +30,9 @@ const s32 gCreateVerticalOffsetByKind[2] = {0x30000, 0x18000};
 ProcessKindRecord gMagnumBatteryRecord = {{CreateMagnumBattery, 0xf9, 0x25}, LoadMagnumBatteryFiles};
 const s32 gPartVelocityXPairs[8] = {-0x7000, 0x7000, -0x6000, 0x6000, -0x6800, 0x6800, -0x7800, 0x7800};
 const s32 gVelocityXPerCallBySide[2] = {0x100, -0x100};
-Unk02151d88Fn gAdvanceCreateOrBreakApartFunc = &KillerCannon::AdvanceCreateOrBreakApart;
+KillerCannonFn gAdvanceCreateOrBreakApartFunc = &KillerCannon::AdvanceCreateOrBreakApart;
 ProcessKindRecord gKillerCannonRecord = {{CreateKillerCannon, 0xf8, 0x24}, LoadKillerCannonFiles};
-Unk02151d88Fn gDefeatedFlightFuncEntry = &KillerCannon::AdvanceDefeatedFlightState;
+KillerCannonFn gDefeatedFlightFuncEntry = &KillerCannon::AdvanceDefeatedFlightState;
 const s32 gPartVelocityYTable[4] = {0x4000, 0x3800, 0x3000, 0x4800};
 
 Process *CreateKillerCannon() {
@@ -107,7 +107,7 @@ BOOL LoadMagnumBatteryFiles(void) {
     return 1;
 }
 
-BOOL KillerCannon::SetCurrentFunc(Unk02151d88Fn *newFuncEntry) {
+BOOL KillerCannon::SetCurrentFunc(KillerCannonFn *newFuncEntry) {
     if (mCurrentFuncEntry != newFuncEntry) {
         if (mCurrentFuncEntry != 0) {
             mCurrentFuncStep = -1;

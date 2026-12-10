@@ -199,12 +199,12 @@ class RiderStartedQuad;
 typedef void (RiderStartedQuad::*Unk02182454Fn)();
 typedef BOOL (RiderStartedQuad::*Unk02182454FnA)(s32);
 
-struct Unk02181cd0A {
+struct RiderStartedQuadVelocity {
     /* 00 */ s32 mVelocityX;
     /* 04 */ s32 mVelocityY;
 };
 
-extern const Unk02181cd0A gRiderStartedQuadVelocities[3][4];
+extern const RiderStartedQuadVelocity gRiderStartedQuadVelocities[3][4];
 
 class RiderStartedQuad : public ThreePartQuadObject {
 public:

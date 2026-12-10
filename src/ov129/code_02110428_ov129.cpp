@@ -27,29 +27,29 @@ static inline const s16 *func_ov129_02112668_inline(s32 i) {
 s32 data_ov129_0211b97c[3] = {0x19, 0x2c, 0x2f};
 const s32 gMultiRoamerStartKindByPattern[5] = {0, 0, 0, 0, 0};
 const u8 gMultiIntroActorStandImages[8] = {0, 1, 2, 3, 4, 3, 2, 1};
-Unk02110428FnB gMultiRoundStateAdvanceFuncs[5] = {
+MultiRoamerTrapSceneVoidNoArgFn gMultiRoundStateAdvanceFuncs[5] = {
     &MultiRoamerTrapScene::AdvanceStartThenEnterIntro, &MultiRoamerTrapScene::AdvanceIntro,
     &MultiRoamerTrapScene::AdvanceDrawingAndCountdown, &MultiRoamerTrapScene::AdvanceNumberingThenEnterResult,
     &MultiRoamerTrapScene::AdvanceResultThenMessageOrRank};
 const s32 gMultiRoamerCountByPattern[15] = {6, 0xa, 3, 0xc, 4, 0xa, 0x10, 4, 0x14, 5, 0xc, 0x14, 5, 0x18, 6};
 const s32 gMultiRoamerSpeedKindByPattern[5] = {1, 3, 7, 1, 7};
 KindTableRecord gMultiRoamerTrapSceneRecord = {{CreateMultiRoamerTrapScene, 0x173, 0x173}, 1, 0xb, data_ov129_0211b97c};
-Unk02110428Fn gMultiRoamerStateAdvanceFuncs[8] = {
+MultiRoamerTrapSceneIndexFn gMultiRoamerStateAdvanceFuncs[8] = {
     &MultiRoamerTrapScene::AdvanceSetupThenEnterMove,        &MultiRoamerTrapScene::AdvanceMoveUntilIntroEnds,
     &MultiRoamerTrapScene::AdvanceFadeThenEnterMoveAndTrap,  &MultiRoamerTrapScene::AdvanceMoveStopAndTrap,
     &MultiRoamerTrapScene::AdvanceMoveAndTrapUntilTimer,     &MultiRoamerTrapScene::AdvanceTimerThenAddBurstAndRemove,
     &MultiRoamerTrapScene::AdvanceFadeThenEnterReverseTimer, &MultiRoamerTrapScene::AdvanceTimerThenReverseAndFade};
 s32 gMultiStampMask[8] = {0x111100, 0x1111110, 0x11111111, 0x11111111, 0x11111111, 0x11111111, 0x1111110, 0x111100};
-Unk02110428Fn gMultiIntroActorStateAdvanceFuncs[5] = {
+MultiRoamerTrapSceneIndexFn gMultiIntroActorStateAdvanceFuncs[5] = {
     &MultiRoamerTrapScene::AdvanceStartThenEnterMoveIn, &MultiRoamerTrapScene::AdvanceMoveInThenEnterPose,
     &MultiRoamerTrapScene::AdvanceStandThenEnterLower, &MultiRoamerTrapScene::AdvanceLowerThenRise,
     &MultiRoamerTrapScene::AdvanceTimerThenEndIntro};
 const u8 gMultiIntroActorMoveImages[8] = {0, 1, 2, 3, 4, 3, 2, 1};
 const s32 gExtraImageIndices[8] = {0, 1, 2, 3, 4, 3, 2, 1};
 const u16 gMultiBlinkStepFrameCounts[8] = {0x18, 0x18, 8, 8, 4, 4, 4, 4};
-Unk02110428Fn gReflectingImageStateAdvanceFuncs[3] = {&MultiRoamerTrapScene::AdvanceStartThenEnterMove,
-                                                      &MultiRoamerTrapScene::AdvanceMoveAndReflect,
-                                                      &MultiRoamerTrapScene::AdvanceStopReflectingImage};
+MultiRoamerTrapSceneIndexFn gReflectingImageStateAdvanceFuncs[3] = {&MultiRoamerTrapScene::AdvanceStartThenEnterMove,
+                                                                    &MultiRoamerTrapScene::AdvanceMoveAndReflect,
+                                                                    &MultiRoamerTrapScene::AdvanceStopReflectingImage};
 const s32 gMultiTrapPointOffsets[10] = {0, 0, -6, -6, -6, 6, 6, -6, 6, 6};
 
 Process *CreateMultiRoamerTrapScene() {

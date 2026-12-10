@@ -17,8 +17,8 @@ extern const BoundsRect gJugemPartBounds[2];
 class SlotPlayer;
 
 class JugemCreator;
-typedef BOOL (JugemCreator::*Unk0217895cFn)();
-extern Unk0217895cFn gJugemCreatorInRectFuncEntry;
+typedef BOOL (JugemCreator::*JugemCreatorFn)();
+extern JugemCreatorFn gJugemCreatorInRectFuncEntry;
 
 class JugemCreator : public ReactiveObject {
 public:
@@ -32,9 +32,9 @@ public:
     Unk0209bf10B *CreateChildAtRightEdge(SlotPlayer *a);
     BOOL IsInsideRect(SlotPlayer *a);
     void AdvanceCurrentFuncOrDefault();
-    BOOL SetCurrentFunc(Unk0217895cFn *a);
+    BOOL SetCurrentFunc(JugemCreatorFn *a);
 
-    /* 3f4 */ Unk0217895cFn *mCurrentFuncEntry;
+    /* 3f4 */ JugemCreatorFn *mCurrentFuncEntry;
     /* 3f8 */ ReactiveObject *mFirstChild;
     /* 3fc */ ReactiveObject *mSecondChild;
     /* 400 */ s32 mFirstChildId;
