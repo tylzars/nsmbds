@@ -137,7 +137,7 @@ void func_02004f3c(void) {
     InitBackupAndStoreString((void *) 0xd01, data_02039808);
     ClearSaveCache();
     InitFileSystem();
-    func_020097d0();
+    LoadStartupArchiveSlotList();
     if (a != 0) {
         OS_DisableIrqMask(0x100000);
     }

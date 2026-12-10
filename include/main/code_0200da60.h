@@ -4,10 +4,10 @@
 #include "main/code_0200bed4.h"
 #include "main/code_02006b64.h"
 
-struct Unk0200dee0 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ void (*mUnk_08)(void);
+struct RowFifteenOverlayEntry {
+    /* 00 */ s32 mSetsCourseSetupFlag;
+    /* 04 */ s32 mOverlayId;
+    /* 08 */ void (*mFileBufferSetupFunction)(void);
 };
 
 // EndHook: gEndHook, when set, gets NotifyEndFadeRequestCleared from ClearEndFadeRequestAndNotifyHook; base body empty.
@@ -24,7 +24,7 @@ extern const u32 gOamFillWords[2];
 extern u32 gMainPrevMatrixRecordCount;
 extern const u8 gOverlayIdRowOrder[16];
 extern const s32 gOverlayIdTable[16][10];
-extern const Unk0200dee0 data_0202633c[10];
+extern const RowFifteenOverlayEntry gRowFifteenOverlayEntries[10];
 extern s32 (*gLoadKindOverlaysHook)(s32 a);
 extern void (*gReleaseKindOverlaysHook)(s32 a);
 
@@ -34,7 +34,7 @@ void ResetOamBuffers(void);
 void func_0200e50c(void);
 }
 void RefreshZoomAndFourMatrices(void);
-void func_0200dee0(u8 *rowSelections, s32 shouldLoad);
+void LoadOrReleaseOverlaysByRowValues(u8 *rowSelections, s32 shouldLoad);
 void SetupKindOverlayHooks(void);
 void ReleaseOverlaysForHighKind(s32 kindNumber);
 s32 LoadOverlaysForHighKind(s32 kindNumber);

@@ -115,7 +115,7 @@ s32 UnkStruct_02139140::TryInitOnCreate() {
 s32 UnkStruct_02139140::Release() {
     if (func_02023328(gRequestedObjectId) == 0 && gRequestedObjectId != 0x151) {
         func_ov130_02122f60();
-        func_020097ec();
+        UnloadUnloadableArchiveSlotList();
     }
     return 1;
 }

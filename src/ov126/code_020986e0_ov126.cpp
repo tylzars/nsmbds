@@ -54,7 +54,7 @@ s32 PlainEntryPickScreen::Release() {
     func_ov130_02122f60();
     if (func_0202334c(gRequestedObjectId) == 0) {
         UnloadArchiveSlot(20);
-        func_020097ec();
+        UnloadUnloadableArchiveSlotList();
     }
     data_ov130_021395e8 = 0;
     return 1;
@@ -70,7 +70,7 @@ s32 PlainEntryPickScreen::TryInitOnCreate() {
     u8 *subBg2Screen;
     u8 *copyDestination;
     s32 i;
-    func_02009800();
+    TryLoadUnloadableArchiveSlotList();
     TryLoadArchiveSlotNegativeAlignment(20, 0);
     data_ov130_0213ace0 = 0;
     SetupSoundGroup(2, 0);

@@ -76,7 +76,7 @@ s32 LobbyScreen::TryInitOnCreate() {
     if (mKind == 0) {
         mUnloadsArchiveSlotList = 0;
     } else {
-        func_02009800();
+        TryLoadUnloadableArchiveSlotList();
         mUnloadsArchiveSlotList = 1;
     }
     func_02024ee0();
@@ -318,7 +318,7 @@ s32 LobbyScreen::AdvanceOnExecute() {
             if (func_ov130_02128fb8_inline_b() == 0) {
                 mState = LOBBY_SCREEN_STATE_RENEW_SOUND_UNTIL_READY;
                 mStateCounter = 0;
-                func_02009800();
+                TryLoadUnloadableArchiveSlotList();
                 mUnloadsArchiveSlotList = 1;
                 break;
             }
@@ -363,20 +363,20 @@ s32 LobbyScreen::AdvanceOnExecute() {
                 StopAndStartOutputEffect();
                 func_ov130_02122f60();
                 SetupSoundGroupWithOne(2);
-                func_0200e7c4(0);
+                SetOwnSyncBitWrapper(0);
                 mState = LOBBY_SCREEN_STATE_WAIT_OUTPUT_EFFECT;
                 mStateCounter = 60;
             }
             break;
         case LOBBY_SCREEN_STATE_WAIT_OUTPUT_EFFECT:
-            if (func_0200e7ac(0) == 0) {
+            if (DoesAllHaveSyncBitWrapper(0) == 0) {
                 mStateCounter -= 1;
                 if (mStateCounter == 0) {
                     gStatusBits |= 0x8000;
                 }
                 break;
             }
-            func_0200e7b8(0);
+            ClearOwnSyncBitWrapper(0);
             InitByteExchangeRandomState();
             func_0200edd4(1);
             data_ov130_02137de4 = 0x14a;
@@ -465,7 +465,7 @@ s32 LobbyScreen::DrawObject() {
 s32 LobbyScreen::Release() {
     if (gRequestedObjectId == 0x14d) {
         if (mUnloadsArchiveSlotList != 0) {
-            func_020097ec();
+            UnloadUnloadableArchiveSlotList();
         }
     } else if (gRequestedObjectId == 0x14a) {
         ClearFourWordTable();

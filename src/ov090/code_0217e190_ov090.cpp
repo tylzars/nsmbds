@@ -85,18 +85,18 @@ void LoadIKinokoKukiUNsbtx(void) {
     AcquireHeapFileInActiveSlots(FILE_ENEMY_I_KINOKO_KUKI_U_NSBTX, 0);
 }
 
-BOOL UnkStruct_0217ec74::TryLocateIKinokoKukiUTexture() {
+BOOL RideHeightStalkBodyDrawer::TryLocateIKinokoKukiUTexture() {
     return mTextureHolder.LocateTexture(FindSlotFileData(FILE_ENEMY_I_KINOKO_KUKI_U_NSBTX)) != 0;
 }
 
-void UnkStruct_0217ec74::RefreshTextureParams() {
+void RideHeightStalkBodyDrawer::RefreshTextureParams() {
     u32 texImageParam = mTextureHolder.GetTexImageParam(0);
     mTexImageParam = texImageParam;
     mDerivedTexImageParam = (texImageParam & -0x3900000) | (((texImageParam & 0xffff) + 32) & 0xffff) | 0x820000;
     mTexPlttBase = mTextureHolder.GetPlttBase(0);
 }
 
-void UnkStruct_0217ec74::DrawAtPositionWithHeights(Vector *drawPos, s32 maxHeight, s32 height) {
+void RideHeightStalkBodyDrawer::DrawAtPositionWithHeights(Vector *drawPos, s32 maxHeight, s32 height) {
     SetTranslateScaleAndAttr(*drawPos, &gDrawScale);
     u32 shiftedTexCoordT = (u16) (maxHeight << 8 >> 16) << 16;
     s32 vertexY = height << 10 >> 16;

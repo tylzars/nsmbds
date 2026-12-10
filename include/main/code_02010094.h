@@ -67,9 +67,9 @@ extern u8 data_020887f4;
 extern u8 gCurrentStage;
 extern s8 gRegionCode;
 
-void func_02001698(void);
-void func_0200163c(void);
-void func_020014f0(void);
+void AdvanceParentSessionByStep(void);
+void AdvanceFakeScanConnection(void);
+void AdvanceParticipantConnection(void);
 void NopConnectionStateHandler(void);
 BOOL TryStartParentSessionWithInfo(Unk02010aa8 *parentInfo);
 BOOL TryCreateMessageThread(void);

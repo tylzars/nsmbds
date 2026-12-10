@@ -439,13 +439,13 @@ void SettingsScreen::AdvanceSlideInUntilReady() {
         mState = SETTINGS_SCREEN_STATE_SLIDE_IN_TO_ROWS;
         return;
     }
-    func_0200e7c4(1);
+    SetOwnSyncBitWrapper(1);
     mState = SETTINGS_SCREEN_STATE_UNTIL_PARTICIPANTS_READY;
 }
 
 void SettingsScreen::AdvanceUntilParticipantsReady() {
-    if (func_0200e7ac(1) != 0) {
-        func_0200e7b8(1);
+    if (DoesAllHaveSyncBitWrapper(1) != 0) {
+        ClearOwnSyncBitWrapper(1);
         mState = SETTINGS_SCREEN_STATE_SLIDE_IN_TO_ROWS;
     }
 }

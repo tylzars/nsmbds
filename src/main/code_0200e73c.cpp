@@ -94,14 +94,14 @@ u32 TryEntryToParent(u32 parentIndex) {
     return 1;
 }
 
-void func_0200f170(void) {
+void SetOwnIndexLevelAndStartState5(void) {
     gOwnParticipantIndex = func_02046c28();
     gConnectionLevel = 1;
     data_020887f4 = 1;
     StartConnectionState(5);
 }
 
-void func_0200f144(void) {
+void ClearOwnPayloadAndStartState6(void) {
     MI_CpuFill8(gOwnParticipantRecord.mPayload.mBytes, 0, sizeof(gOwnParticipantRecord.mPayload));
     StartConnectionState(6);
 }
@@ -448,15 +448,15 @@ TouchData GetParticipantTouch(u32 participantIndex) {
     return touchData;
 }
 
-void func_0200e7c4(u32 bit) {
+void SetOwnSyncBitWrapper(u32 bit) {
     SetOwnSyncBit(bit);
 }
 
-void func_0200e7b8(u32 bit) {
+void ClearOwnSyncBitWrapper(u32 bit) {
     ClearOwnSyncBit(bit);
 }
 
-s32 func_0200e7ac(u32 bit) {
+s32 DoesAllHaveSyncBitWrapper(u32 bit) {
     return DoesEveryParticipantHaveSyncBit(bit);
 }
 
@@ -471,6 +471,6 @@ void InitByteExchangeRandomState(void) {
     gRandomAdvanceCount = 0;
 }
 
-BOOL func_0200e73c(void) {
+BOOL AdvanceRandomSeedSyncWrapper(void) {
     return AdvanceRandomSeedSync();
 }

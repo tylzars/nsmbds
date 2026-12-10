@@ -52,9 +52,9 @@ _ZN19RideHeightCapDrawer28SetupWithOffsetAndWidthIndexEii kind:function(arm,size
 _ZN19RideHeightCapDrawer15RefreshVertexYsEi kind:function(arm,size=0x1c) addr:0x0217ebf4
 _ZN19RideHeightCapDrawer28TryLocateTextureByTableIndexEj kind:function(arm,size=0x34) addr:0x0217ec10
 _Z30LoadRideHeightMushroomCapFilesv kind:function(arm,size=0x30) addr:0x0217ec44
-_ZN18UnkStruct_0217ec7425DrawAtPositionWithHeightsEP6Vectorii kind:function(arm,size=0x13c) addr:0x0217ec74
-_ZN18UnkStruct_0217ec7420RefreshTextureParamsEv kind:function(arm,size=0x54) addr:0x0217edb0
-_ZN18UnkStruct_0217ec7428TryLocateIKinokoKukiUTextureEv kind:function(arm,size=0x2c) addr:0x0217ee04
+_ZN25RideHeightStalkBodyDrawer25DrawAtPositionWithHeightsEP6Vectorii kind:function(arm,size=0x13c) addr:0x0217ec74
+_ZN25RideHeightStalkBodyDrawer20RefreshTextureParamsEv kind:function(arm,size=0x54) addr:0x0217edb0
+_ZN25RideHeightStalkBodyDrawer28TryLocateIKinokoKukiUTextureEv kind:function(arm,size=0x2c) addr:0x0217ee04
 _Z21LoadIKinokoKukiUNsbtxv kind:function(arm,size=0x14) addr:0x0217ee30
 _ZN24RideHeightMushroomDrawer9SetHeightEi kind:function(arm,size=0x28) addr:0x0217ee44
 _ZN24RideHeightMushroomDrawer14DrawAtPositionEP6Vector kind:function(arm,size=0xb8) addr:0x0217ee6c

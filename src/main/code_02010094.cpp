@@ -406,13 +406,13 @@ void AdvanceConnection(void) {
         case 0:
             break;
         case 1:
-            func_02001698();
+            AdvanceParentSessionByStep();
             break;
         case 2:
-            func_0200163c();
+            AdvanceFakeScanConnection();
             break;
         case 3:
-            func_020014f0();
+            AdvanceParticipantConnection();
             break;
         case 4:
             AdvanceConnectionParentEntry();
@@ -421,7 +421,7 @@ void AdvanceConnection(void) {
             ExchangeAndReadParticipantRecords(2);
             CheckParticipantsAndSeeds();
             if (func_02010a14_inline(gConnectionLevel)) {
-                func_0200f144();
+                ClearOwnPayloadAndStartState6();
             }
             break;
         case 6:

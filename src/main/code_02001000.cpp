@@ -15,7 +15,7 @@ static inline BOOL func_02001000_inline_b(void) {
     return r;
 }
 
-void func_02001698(void) {
+void AdvanceParentSessionByStep(void) {
     u32 advanceResult;
 
     switch (gConnectionStep) {
@@ -49,7 +49,7 @@ void func_02001698(void) {
     }
 }
 
-void func_0200163c(void) {
+void AdvanceFakeScanConnection(void) {
     if (gConnectionStep != 1) {
         return;
     }
@@ -61,7 +61,7 @@ void func_0200163c(void) {
     }
 }
 
-void func_020014f0(void) {
+void AdvanceParticipantConnection(void) {
     u32 participantBits;
     s32 participantBitCount;
     s32 participantIndex;
@@ -232,5 +232,5 @@ void func_02001000(void) {
     }
     TryClearEntryFlag();
     ResetStages();
-    func_0200f170();
+    SetOwnIndexLevelAndStartState5();
 }

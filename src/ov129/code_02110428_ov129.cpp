@@ -248,13 +248,13 @@ void MultiRoamerTrapScene::AdvanceNumberingThenEnterResult() {
             return;
         }
         mStateCounter = 0;
-        func_0200e7c4(0);
+        SetOwnSyncBitWrapper(0);
         return;
     }
-    if (func_0200e7ac(0) == 0) {
+    if (DoesAllHaveSyncBitWrapper(0) == 0) {
         return;
     }
-    func_0200e7b8(0);
+    ClearOwnSyncBitWrapper(0);
     ClearOrderNumbers();
     mState = MULTI_ROAMER_TRAP_SCENE_STATE_RESULT_THEN_MESSAGE_OR_RANK;
     mTimer = 0x60;

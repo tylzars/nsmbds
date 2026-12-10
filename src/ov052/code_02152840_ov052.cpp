@@ -28,7 +28,7 @@ u16 gBackgroundPalette[2];
 
 void ReleaseAlternateFilesAndResetTempo(void) {
     NopCourseScene();
-    func_0200dee0((u8 *) gCourseTables[13], 0);
+    LoadOrReleaseOverlaysByRowValues((u8 *) gCourseTables[13], 0);
     ReleaseAllSlotFiles(gAlternateFileSlots, 0x80);
     TrySetTempoRatio(0x100);
 }
@@ -89,7 +89,7 @@ s32 TwoPlayerCourseIntroScreen::TryInitOnCreate() {
 s32 TwoPlayerCourseIntroScreen::Release() {
     ReleaseAllSlotFiles(gAlternateFileSlots, 0x80);
     gScreenTransitionHolder.mScreenTransition.EnableSubScreenBothSlots();
-    func_0200e7b8(0);
+    ClearOwnSyncBitWrapper(0);
     ToggleSeqIdOverride();
     return 1;
 }
@@ -111,9 +111,9 @@ s32 TwoPlayerCourseIntroScreen::AdvanceOnExecute() {
         mShownFrames++;
     }
     if (IsQueuedCallbackDone(-1) != 0 && mShownFrames >= 0x70) {
-        func_0200e7c4(0);
+        SetOwnSyncBitWrapper(0);
     }
-    if (func_0200e7ac(0) != 0) {
+    if (DoesAllHaveSyncBitWrapper(0) != 0) {
         RequestObjectAndFadeOut(3, mCreationParam);
     }
     return 1;

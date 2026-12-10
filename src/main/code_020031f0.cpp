@@ -155,13 +155,13 @@ s32 ValueExchangeScreen::AdvanceOnExecute() {
                 }
             }
             if (allReceived != 0) {
-                func_0200e7c4(0);
+                SetOwnSyncBitWrapper(0);
                 mState = 4;
             }
             break;
         case 4:
-            if (func_0200e7ac(0) != 0) {
-                func_0200e7b8(0);
+            if (DoesAllHaveSyncBitWrapper(0) != 0) {
+                ClearOwnSyncBitWrapper(0);
                 InitByteExchangeRandomState();
                 ClearSeqIdOverride();
                 participantInfo = gParticipantInfos;

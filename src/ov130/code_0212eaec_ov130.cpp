@@ -143,7 +143,7 @@ s32 RouletteScreen::AdvanceOnExecute() {
     lastCellIndex = mEntryIndex == 3 ? 7 : 5;
     switch (mState) {
         case 0:
-            if (func_0200e73c() != 0) {
+            if (AdvanceRandomSeedSyncWrapper() != 0) {
                 mState = ROULETTE_SCREEN_STATE_WAIT_FADE_CLEAR;
             }
             break;

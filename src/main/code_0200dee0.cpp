@@ -17,7 +17,7 @@
 
 const u8 gOverlayIdRowOrder[16] = {15, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14};
 
-const Unk0200dee0 data_0202633c[10] = {
+const RowFifteenOverlayEntry gRowFifteenOverlayEntries[10] = {
     {0, -1, 0},
     {1, 55, SetFileBufferToOverlayArray},
     {1, -1, 0},
@@ -294,7 +294,7 @@ void SetupKindOverlayHooks(void) {
     }
 }
 
-void func_0200dee0(u8 *rowSelections, s32 shouldLoad) {
+void LoadOrReleaseOverlaysByRowValues(u8 *rowSelections, s32 shouldLoad) {
     s32 hasFlaggedEntry;
     s32 flaggedColumn;
     s32 row;
@@ -322,7 +322,7 @@ void func_0200dee0(u8 *rowSelections, s32 shouldLoad) {
                 }
             }
             if (row == 15) {
-                if (data_0202633c[column].mUnk_00 != 0) {
+                if (gRowFifteenOverlayEntries[column].mSetsCourseSetupFlag != 0) {
                     hasFlaggedEntry = 1;
                     gCourseSetupFlags |= 0x40;
                     flaggedColumn = column;
@@ -334,15 +334,15 @@ void func_0200dee0(u8 *rowSelections, s32 shouldLoad) {
     if (hasFlaggedEntry == 0) {
         return;
     }
-    if (data_0202633c[flaggedColumn].mUnk_04 == -1) {
+    if (gRowFifteenOverlayEntries[flaggedColumn].mOverlayId == -1) {
         return;
     }
     if (shouldLoad != 0) {
-        TryLoadOverlayUnlessNone(data_0202633c[flaggedColumn].mUnk_04);
-        if (data_0202633c[flaggedColumn].mUnk_08 != 0) {
+        TryLoadOverlayUnlessNone(gRowFifteenOverlayEntries[flaggedColumn].mOverlayId);
+        if (gRowFifteenOverlayEntries[flaggedColumn].mFileBufferSetupFunction != 0) {
             SetFileBufferToOverlayArray();
         }
     } else {
-        DecrementOverlayCountUnlessNone(data_0202633c[flaggedColumn].mUnk_04);
+        DecrementOverlayCountUnlessNone(gRowFifteenOverlayEntries[flaggedColumn].mOverlayId);
     }
 }

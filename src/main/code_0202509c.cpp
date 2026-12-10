@@ -32,7 +32,7 @@ UnkStruct_0203d330 *func_0202584c(void) {
 }
 
 void LoadTwoOverlaysIfFlagSet(s32 a) {
-    if (func_02009800() == 0) {
+    if (TryLoadUnloadableArchiveSlotList() == 0) {
         return;
     }
     LoadOverlayOrHalt((u32) SDK_OVERLAY_OV127_ID);
@@ -172,7 +172,7 @@ s32 UnkStruct_0203d330::AdvanceOnExecute() {
             break;
         case 1:
             if (IsQueuedCallbackDone(-1)) {
-                func_0200e7c4(0);
+                SetOwnSyncBitWrapper(0);
                 mState = 2;
                 mStateCounter = 60;
             } else {
@@ -183,8 +183,8 @@ s32 UnkStruct_0203d330::AdvanceOnExecute() {
             }
             break;
         case 2:
-            if (func_0200e7ac(0)) {
-                func_0200e7b8(0);
+            if (DoesAllHaveSyncBitWrapper(0)) {
+                ClearOwnSyncBitWrapper(0);
                 InitByteExchangeRandomState();
                 RunOrQueueCallbackWithStage(func_ov130_02122770, 0, 90, 1);
                 data_ov130_02137de4 = 0x14a;

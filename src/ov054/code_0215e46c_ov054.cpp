@@ -53,7 +53,7 @@ void CourseScene::InitCourseSetup() {
             func_ov000_020a3114();
             func_0201ec88(flatIndex);
         }
-        func_0200dee0((u8 *) gCourseTables[13], 1);
+        LoadOrReleaseOverlaysByRowValues((u8 *) gCourseTables[13], 1);
         data_02085a80 = 0;
         gStartEntrySetup.mEntryIds[1] = ((u8 *) &params)[1];
         gStartEntrySetup.mEntryIds[0] = gStartEntrySetup.mEntryIds[1];

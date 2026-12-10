@@ -142,7 +142,7 @@ u8 PopupMenu::UpdateMenu() {
                     }
                 }
                 if (v3 != 0) {
-                    func_0200e7c4(0);
+                    SetOwnSyncBitWrapper(0);
                     mTransitionState = 2;
                     if (mState == POPUP_MENU_STATE_OUTPUT_LEVEL_BUTTONS) {
                         PrintMainScreenMessage(155);
@@ -152,8 +152,8 @@ u8 PopupMenu::UpdateMenu() {
                 }
             }
         } else {
-            if (func_0200e7ac(0) != 0) {
-                func_0200e7b8(0);
+            if (DoesAllHaveSyncBitWrapper(0) != 0) {
+                ClearOwnSyncBitWrapper(0);
                 EnterMenuState(mNextState);
             }
         }

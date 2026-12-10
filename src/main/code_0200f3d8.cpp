@@ -40,7 +40,7 @@ void AdvanceConnectionParentEntry(void) {
             if (!(exchangeResult & 16)) {
                 UpdateParticipantFlagsAndCount();
                 if (exchangeResult & 1) {
-                    func_0200f170();
+                    SetOwnIndexLevelAndStartState5();
                 } else if (!(*gParticipantFlags & 1)) {
                     if (gIsMultiBootOrFakeScan != 0) {
                         gStatusBits |= 2;
@@ -93,7 +93,7 @@ void AdvanceConnectionStageExchange(void) {
         if (ConnectionMB_IsMultiBootChild() == 0) {
             ResetStages();
         }
-        func_0200f170();
+        SetOwnIndexLevelAndStartState5();
         return;
     }
     if (exchangeResult & 4) {

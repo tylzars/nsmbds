@@ -15,8 +15,8 @@ struct LoadedFile {
     /* 18 */ s32 mUnk_18;
 };
 
-extern const s32 data_020262d0[3];
-extern const s32 data_020262dc[4];
+extern const s32 gStartupArchiveSlotList[3];
+extern const s32 gUnloadableArchiveSlotList[4];
 
 extern "C" {
 void IC_InvalidateRange(void *a, u32 b);
@@ -27,9 +27,9 @@ void DC_StoreRange(const void *a, u32 b);
 void HaltWithRegisters(void);
 
 void InvalidateOverlayCaches(FSOverlayInfo *a);
-void func_020097d0(void);
-void func_020097ec(void);
-BOOL func_02009800(void);
+void LoadStartupArchiveSlotList(void);
+void UnloadUnloadableArchiveSlotList(void);
+BOOL TryLoadUnloadableArchiveSlotList(void);
 void *LoadFileIdToHeapCallback(u32 a);
 void func_02009828(void *a, u32 b);
 void SetFileLoadCallback(void);

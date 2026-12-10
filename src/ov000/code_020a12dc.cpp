@@ -195,17 +195,17 @@ s32 CourseScene::TryInitOnCreate() {
             return 0;
         }
         if (func_ov000_020a3b08_inline2()) {
-            func_0200e7c4(0);
+            SetOwnSyncBitWrapper(0);
         }
         data_02088b54 = 0;
         mWorkAreaReady = 1;
     }
     if (func_ov000_020a3b08_inline2()) {
-        if (func_0200e7ac(0) == 0) {
+        if (DoesAllHaveSyncBitWrapper(0) == 0) {
             return -1;
         }
     }
-    func_0200e7b8(0);
+    ClearOwnSyncBitWrapper(0);
     BOOL hasLinkSessionKind = gLinkSessionKind != 0;
     if (hasLinkSessionKind) {
         func_02012768();

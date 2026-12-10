@@ -246,8 +246,8 @@ void MultiGridScene::AdvanceRoundEndState() {
     if (activeCount != 0) {
         return;
     }
-    func_0200e7c4(0);
-    if (func_0200e7ac(0) == 0) {
+    SetOwnSyncBitWrapper(0);
+    if (DoesAllHaveSyncBitWrapper(0) == 0) {
         return;
     }
     if (mStateCounter == 0) {
@@ -258,7 +258,7 @@ void MultiGridScene::AdvanceRoundEndState() {
         return;
     }
     mStateCounter = 64;
-    func_0200e7b8(0);
+    ClearOwnSyncBitWrapper(0);
     if (mIsSolvedByLocalPlayer != 0) {
         mState = MULTI_GRID_STATE_SOLVED_BLINK;
         mPenMarkers.HideMarkers(-1);
@@ -276,7 +276,7 @@ void MultiGridScene::AdvanceHintState() {
         mStateCounter--;
         return;
     }
-    func_0200e7c4(0);
+    SetOwnSyncBitWrapper(0);
     mState = MULTI_GRID_STATE_SYNC;
     mStateCounter = 0;
 }
@@ -287,13 +287,13 @@ void MultiGridScene::AdvanceSolvedBlinkState() {
         mStateCounter--;
         return;
     }
-    func_0200e7c4(0);
+    SetOwnSyncBitWrapper(0);
     mState = MULTI_GRID_STATE_SYNC;
     mStateCounter = 0;
 }
 
 void MultiGridScene::AdvanceSyncThenMessageOrScroll() {
-    if (func_0200e7ac(0) == 0) {
+    if (DoesAllHaveSyncBitWrapper(0) == 0) {
         return;
     }
     if (mSecondsRemaining != 0) {
@@ -309,7 +309,7 @@ void MultiGridScene::AdvanceSyncThenMessageOrScroll() {
     } else {
         mState = MULTI_GRID_STATE_SCROLL;
         mStateCounter = 0;
-        func_0200e7b8(0);
+        ClearOwnSyncBitWrapper(0);
         mEntriesAndCounters.StartOffsetMove(0x28000);
         if (mEntriesAndCounters.DoCounterValuesMatch()) {
             return;
@@ -577,7 +577,7 @@ void MultiGridScene::ResetRoundState() {
     SetByte(mSolvedByte.mUnk_04, 0);
     SetByte(mReleaseByte.mUnk_04, 0);
     SetByte(mPenaltyByte.mUnk_04, 0);
-    func_0200e7b8(0);
+    ClearOwnSyncBitWrapper(0);
     mIsScrollStarted = FALSE;
     mPenMarkers.HideMarkers(-1);
 }

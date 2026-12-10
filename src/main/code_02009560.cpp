@@ -16,8 +16,8 @@
 #include "code_02066e98.h"
 #include "code_0206b180.h"
 
-const s32 data_020262d0[3] = {0x8, 0xa, 0x2f};
-const s32 data_020262dc[4] = {0x1b, 0x18, 0xb, 0x2f};
+const s32 gStartupArchiveSlotList[3] = {0x8, 0xa, 0x2f};
+const s32 gUnloadableArchiveSlotList[4] = {0x1b, 0x18, 0xb, 0x2f};
 
 void *LoadFileIntoSlot(FileSlot *a, u32 b, u8 c) {
     u32 t;
@@ -410,16 +410,16 @@ void *LoadFileIdToHeapCallback(u32 fileId) {
     return LoadFileIdToHeapAndStoreCache(fileId);
 }
 
-BOOL func_02009800(void) {
-    return TryLoadArchiveSlotList(data_020262dc, 0, 0);
+BOOL TryLoadUnloadableArchiveSlotList(void) {
+    return TryLoadArchiveSlotList(gUnloadableArchiveSlotList, 0, 0);
 }
 
-void func_020097ec(void) {
-    UnloadArchiveSlotList(data_020262dc);
+void UnloadUnloadableArchiveSlotList(void) {
+    UnloadArchiveSlotList(gUnloadableArchiveSlotList);
 }
 
-void func_020097d0(void) {
-    TryLoadArchiveSlotList(data_020262d0, 0, 0);
+void LoadStartupArchiveSlotList(void) {
+    TryLoadArchiveSlotList(gStartupArchiveSlotList, 0, 0);
 }
 
 void InvalidateOverlayCaches(FSOverlayInfo *overlayInfo) {

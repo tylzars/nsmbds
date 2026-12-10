@@ -91,7 +91,7 @@ void InitSystemBeforeMainLoop(void) {
     InitConnectionState(4);
     InitBackupAndStoreString((void *) 0xd01, gBackupString);
     InitFileSystem();
-    func_020097d0();
+    LoadStartupArchiveSlotList();
     if (a != 0) {
         OS_DisableIrqMask(0x100000);
     }

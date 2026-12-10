@@ -162,7 +162,7 @@ public:
     /* 16 */ s16 mMiddleEndVertexX;
 };
 
-class UnkStruct_0217ec74 {
+class RideHeightStalkBodyDrawer {
 public:
     void DrawAtPositionWithHeights(Vector *a, s32 b, s32 c);
     void RefreshTextureParams();
@@ -182,7 +182,7 @@ public:
     BOOL TryLocateTextures(u32 a);
 
     /* 00 */ RideHeightCapDrawer mCapDrawer;
-    /* 18 */ UnkStruct_0217ec74 mStalkBody;
+    /* 18 */ RideHeightStalkBodyDrawer mStalkBody;
     /* 2c */ s32 mMaxHeight;
     /* 30 */ s32 mHeight;
 };

@@ -67,7 +67,7 @@ void SetupCourseEntries(u32 packedValue) {
     } else {
         ResetHeapAndLoadFixedSeqs();
     }
-    func_0200dee0((u8 *) gCourseTables[13], 1);
+    LoadOrReleaseOverlaysByRowValues((u8 *) gCourseTables[13], 1);
     data_02085a80 = 0;
     gStartEntrySetup.mEntryIds[1] = ((u8 *) &packedValue)[1];
     gStartEntrySetup.mEntryIds[0] = gStartEntrySetup.mEntryIds[1];

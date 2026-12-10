@@ -262,7 +262,7 @@ s32 RoundResultScreen::TryInitOnCreate() {
 
 s32 RoundResultScreen::Release() {
     mTextPanel.ReleaseMessages();
-    func_0200e7b8(0);
+    ClearOwnSyncBitWrapper(0);
     if (mSelectedButton != 0) {
         ReleaseAllSlotFilesInBothSets();
         if (data_0208ae58 != 0) {
@@ -558,15 +558,15 @@ void RoundResultScreen::AdvanceUntilSeqSlotEmpty() {
     if (IsCurrentSeqSlotEmpty() == 0) {
         return;
     }
-    func_0200e7c4(0);
+    SetOwnSyncBitWrapper(0);
     mStartupFunc = GetRoundResultScreenUntilParticipantsReadyFunc();
 }
 
 void RoundResultScreen::AdvanceUntilParticipantsReady() {
-    if (func_0200e7ac(0) == 0) {
+    if (DoesAllHaveSyncBitWrapper(0) == 0) {
         return;
     }
-    func_0200e7b8(0);
+    ClearOwnSyncBitWrapper(0);
     mIsReady = 1;
     StartSeqUnlessCurrent(BGM_VS_FAN_LOOP, 0);
     mStartupFunc = 0;

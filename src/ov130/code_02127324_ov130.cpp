@@ -65,7 +65,7 @@ s32 TitleScreen::TryInitOnCreate() {
     reg_GX_DISPCNT = reg_GX_DISPCNT & ~0x7000000;
     reg_GX_DISPCNT = reg_GX_DISPCNT & ~0x38000000;
     reg_GX_POWCNT = reg_GX_POWCNT | 0x8000;
-    func_02009800();
+    TryLoadUnloadableArchiveSlotList();
     reg_G2_BG3CNT = (reg_G2_BG3CNT & 0x43) | 0x88;
     LoadCompressedFileInto(FILE_MG_ENTRY_D_2D_MGVS_BG_TITLE_NCG_BIN, G2_GetBG3CharPtr());
     void *fileData = LoadFileToHeapAndStoreCache(FILE_MG_ENTRY_D_2D_MGVS_BG_TITLE_NCL_BIN);
@@ -198,7 +198,7 @@ s32 TitleScreen::DrawObject() {
 }
 
 s32 TitleScreen::Release() {
-    func_020097ec();
+    UnloadUnloadableArchiveSlotList();
     gSceneHooks = NULL;
     return 1;
 }

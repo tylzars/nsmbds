@@ -821,14 +821,14 @@ void OpponentSearchScreen::AdvanceConnectPage() {
                 }
             }
             if (hasAllBits) {
-                func_0200e7c4(0);
+                SetOwnSyncBitWrapper(0);
                 mStep = OPPONENT_SEARCH_CONNECT_STEP_REQUEST_OBJECT;
             }
             break;
         }
         case OPPONENT_SEARCH_CONNECT_STEP_REQUEST_OBJECT:
-            if (func_0200e7ac(0) != 0) {
-                func_0200e7b8(0);
+            if (DoesAllHaveSyncBitWrapper(0) != 0) {
+                ClearOwnSyncBitWrapper(0);
                 InitByteExchangeRandomState();
                 ClearSeqIdOverride();
                 if (IsAnyParticipantMultiBootChild() == 0) {

@@ -96,7 +96,7 @@ s32 LiveScene::TryPassCreateGate() {
     gWindowFade.RequestFadeKind(0);
     data_0208b588 = 0;
     data_0208b58c = 0;
-    if (!func_0200e73c()) {
+    if (!AdvanceRandomSeedSyncWrapper()) {
         return 0;
     }
     u8 presentParticipantCount = gPresentParticipantCount;

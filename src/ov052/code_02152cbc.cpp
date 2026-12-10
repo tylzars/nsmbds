@@ -55,7 +55,7 @@ void CourseScene::InitUpperFileIdSetup() {
         data_02085a3c = splitResult;
         func_ov000_020a3114();
     }
-    func_0200dee0((u8 *) gCourseTables[13], 1);
+    LoadOrReleaseOverlaysByRowValues((u8 *) gCourseTables[13], 1);
     u8 slotEntryIds[2];
     slotEntryIds[1] = ((u8 *) &params)[1];
     slotEntryIds[0] = slotEntryIds[1];

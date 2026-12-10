@@ -534,14 +534,14 @@ s32 TallyScreen::AdvanceOnExecute() {
                         if ((u8) (gTouchRecords[gOwnParticipantIndex].mY - mPromptPosY + 32) >= 48) {
                             break;
                         }
-                        func_0200e7c4(0);
+                        SetOwnSyncBitWrapper(0);
                         mIsLeaveStarted = 1;
                         StartSound(NCS_SE_SYS_TITLE_BUTTON);
                     } else {
                         if (mIsNextRequested != 0) {
                             break;
                         }
-                        if (func_0200e7ac(0) == 0) {
+                        if (DoesAllHaveSyncBitWrapper(0) == 0) {
                             break;
                         }
                         for (v3 = 0; v3 < mCount; v3++) {
@@ -550,7 +550,7 @@ s32 TallyScreen::AdvanceOnExecute() {
                         func_02024ab8();
                         RequestObjectIfChangedWithValue(0x14a, 0, 0x7fff);
                         StartSound(NCS_SE_SYS_DECIDE);
-                        func_0200e7b8(0);
+                        ClearOwnSyncBitWrapper(0);
                         mIsNextRequested = 1;
                     }
                 } else {
@@ -567,7 +567,7 @@ s32 TallyScreen::AdvanceOnExecute() {
                     SetActiveObjectFade(&gWindowFade);
                     gWindowFade.RequestFadeKind(0);
                     RequestObjectIfChangedWithValue(0x14c, 0, 0);
-                    func_0200e7b8(0);
+                    ClearOwnSyncBitWrapper(0);
                     mIsNextRequested = 1;
                 }
             } else if (mIsGoalReached != 0) {
@@ -582,14 +582,14 @@ s32 TallyScreen::AdvanceOnExecute() {
                     if ((u8) (gTouchRecords[gOwnParticipantIndex].mY - mPromptPosY + 32) >= 48) {
                         break;
                     }
-                    func_0200e7c4(0);
+                    SetOwnSyncBitWrapper(0);
                     mIsLeaveStarted = 1;
                     StartSound(NCS_SE_SYS_TITLE_BUTTON);
                 } else {
                     if (mIsNextRequested != 0) {
                         break;
                     }
-                    if (func_0200e7ac(0) == 0) {
+                    if (DoesAllHaveSyncBitWrapper(0) == 0) {
                         break;
                     }
                     for (v3 = 0; v3 < mCount; v3++) {
@@ -598,7 +598,7 @@ s32 TallyScreen::AdvanceOnExecute() {
                     func_02024ab8();
                     RequestObjectIfChangedWithValue(0x14a, 0, 0x7fff);
                     StartSound(NCS_SE_SYS_DECIDE);
-                    func_0200e7b8(0);
+                    ClearOwnSyncBitWrapper(0);
                     mIsNextRequested = 1;
                 }
             } else {

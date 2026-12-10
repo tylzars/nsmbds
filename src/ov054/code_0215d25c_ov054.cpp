@@ -42,13 +42,13 @@ HammerBrosFn gHammerBrosFuncEntry = &HammerBros::AdvanceJumpAndThrowHammers;
 inline HammerBros::~HammerBros() {}
 
 void func_ov054_0215e444(void) {
-    func_0200dee0((u8 *) gCourseTables[13], 0);
+    LoadOrReleaseOverlaysByRowValues((u8 *) gCourseTables[13], 0);
     ReleaseAllSlotFilesInBothSets();
 }
 
 void func_ov054_0215e3a4(void) {
     NopCourseScene();
-    func_0200dee0((u8 *) gCourseTables[13], 0);
+    LoadOrReleaseOverlaysByRowValues((u8 *) gCourseTables[13], 0);
     ReleaseAllSlotFiles(gAlternateFileSlots, 0x80);
     if ((u8) (data_02085a20 & 2) != 0) {
         ReleaseAllSlotFiles(data_02086a30, 0x80);

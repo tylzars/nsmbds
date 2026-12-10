@@ -105,18 +105,18 @@ void MultiSceneStateMachine::DrawByDrawFunc() {
 }
 
 s32 MultiSceneStateMachine::DoAllPlayersHaveSyncBit() {
-    return func_0200e7ac(0);
+    return DoesAllHaveSyncBitWrapper(0);
 }
 
 s32 MultiSceneStateMachine::SetSyncBitAndDoAllPlayersHaveIt() {
     mIsSyncBitSet = 1;
-    func_0200e7c4(0);
+    SetOwnSyncBitWrapper(0);
     return DoAllPlayersHaveSyncBit();
 }
 
 void MultiSceneStateMachine::ClearSyncBit() {
     mIsSyncBitSet = 0;
-    func_0200e7b8(0);
+    ClearOwnSyncBitWrapper(0);
 }
 
 BOOL MultiSceneStateMachine::DoAllPlayersHaveFlag() {

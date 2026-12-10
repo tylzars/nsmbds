@@ -208,7 +208,7 @@ s32 PickedEntryScreen::TryInitOnCreate() {
 }
 
 void PickedEntryScreen::NotifyEndRequested() {
-    func_0200e7b8(0);
+    ClearOwnSyncBitWrapper(0);
 }
 
 s32 PickedEntryScreen::Release() {
@@ -270,11 +270,11 @@ s32 PickedEntryScreen::AdvanceOnExecute() {
             return 1;
         }
         if (mIsControlsShown == 0) {
-            if (func_0200e7ac(0) == 0) {
-                func_0200e7c4(0);
+            if (DoesAllHaveSyncBitWrapper(0) == 0) {
+                SetOwnSyncBitWrapper(0);
                 return 1;
             }
-            func_0200e7b8(0);
+            ClearOwnSyncBitWrapper(0);
             mIsControlsShown = 1;
             if (gPickedLevelImageGroupPlusOne != 0) {
                 mIncreaseLevelButton.StartSlideIn();
