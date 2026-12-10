@@ -22,38 +22,40 @@
 #include "code_02063894.h"
 #include "code_02066e64.h"
 
-static inline void func_ov129_020c7574_inline(PlaneVector *p, s32 x, s32 y) {
-    p->mX = x;
-    p->mY = y;
+static inline void func_ov129_020c7574_inline(PlaneVector *planeVector, s32 x, s32 y) {
+    planeVector->mX = x;
+    planeVector->mY = y;
 }
 
-static inline s32 func_ov129_020c6b74_inline(s32 a) {
-    return a < 0 ? -a : a;
+static inline s32 func_ov129_020c6b74_inline(s32 value) {
+    return value < 0 ? -value : value;
 }
 
-static inline s32 func_ov129_020c6b74_inline2(MultiTokenScene *p, PlaneVector *a, PlaneVector *b) {
+static inline s32 func_ov129_020c6b74_inline2(MultiTokenScene *multiTokenScene, PlaneVector *firstPoint,
+                                              PlaneVector *secondPoint) {
     PlaneVector v1;
-    v1.mX = a->mX;
-    v1.mY = a->mY;
+    v1.mX = firstPoint->mX;
+    v1.mY = firstPoint->mY;
     PlaneVector v2;
-    v2.mX = b->mX;
-    v2.mY = b->mY;
-    return p->DoesLineTouchInk(&v1, &v2) == 0;
+    v2.mX = secondPoint->mX;
+    v2.mY = secondPoint->mY;
+    return multiTokenScene->DoesLineTouchInk(&v1, &v2) == 0;
 }
 
-static inline s32 func_ov129_020c6b74_inline3(MultiTokenScene *p, PlaneVector *a, PlaneVector *b) {
+static inline s32 func_ov129_020c6b74_inline3(MultiTokenScene *multiTokenScene, PlaneVector *firstPoint,
+                                              PlaneVector *secondPoint) {
     PlaneVector v1;
-    v1.mX = a->mX;
-    v1.mY = a->mY;
+    v1.mX = firstPoint->mX;
+    v1.mY = firstPoint->mY;
     PlaneVector v2;
-    v2.mX = b->mX;
-    v2.mY = b->mY;
-    return p->DoesLineTouchInk(&v1, &v2) == 1;
+    v2.mX = secondPoint->mX;
+    v2.mY = secondPoint->mY;
+    return multiTokenScene->DoesLineTouchInk(&v1, &v2) == 1;
 }
 
-static inline s32 func_ov129_020c69f4_inline(s32 a) {
-    if (gTouchRecords[a].mDown != 0) {
-        if (gTouchRecords[a].mDownChanged != 0) {
+static inline s32 func_ov129_020c69f4_inline(s32 touchIndex) {
+    if (gTouchRecords[touchIndex].mDown != 0) {
+        if (gTouchRecords[touchIndex].mDownChanged != 0) {
             return 1;
         }
     }
@@ -74,12 +76,12 @@ Process *func_ov129_020c952c() {
     return new MultiTokenScene();
 }
 
-void MultiTokenScene::ProcessDeleteResult(s32 a) {
-    if (a == 2) {
+void MultiTokenScene::ProcessDeleteResult(s32 deleteResult) {
+    if (deleteResult == 2) {
         func_02044a50(mStrokeMap);
         func_02044a50(mInkMap);
     }
-    LiveScene::ProcessDeleteResult(a);
+    LiveScene::ProcessDeleteResult(deleteResult);
 }
 
 s32 MultiTokenScene::TryInitOnCreate() {
@@ -1140,7 +1142,7 @@ void MultiTokenScene::AdvanceBridgeDrawing() {
 void MultiTokenScene::RefreshSpeedUpFromTouch() {
     s32 i;
     s32 j;
-    s32 a;
+    s32 tokenIndex;
     for (j = 0; j < 4; j++) {
         mIsTokenSpeedUp[j] = 0;
     }
@@ -1161,14 +1163,14 @@ void MultiTokenScene::RefreshSpeedUpFromTouch() {
                 if (mSpeedUpHoldFramesByPlayer[i] < 5) {
                     mSpeedUpHoldFramesByPlayer[i]++;
                 } else {
-                    for (a = 0; a < 4; a++) {
-                        if (mTokens[a].mY < -16) {
+                    for (tokenIndex = 0; tokenIndex < 4; tokenIndex++) {
+                        if (mTokens[tokenIndex].mY < -16) {
                             if (mIsMirroredByPlayer[i] == 1) {
-                                mIsTokenSpeedUp[a] = 1;
+                                mIsTokenSpeedUp[tokenIndex] = 1;
                             }
                         } else {
                             if (mIsMirroredByPlayer[i] == 0) {
-                                mIsTokenSpeedUp[a] = 1;
+                                mIsTokenSpeedUp[tokenIndex] = 1;
                             }
                         }
                     }
@@ -1184,125 +1186,125 @@ void MultiTokenScene::RefreshSpeedUpFromTouch() {
     }
 }
 
-void MultiTokenScene::StampLinePoint(s32 a, s32 b, s32 c, s32 d) {
+void MultiTokenScene::StampLinePoint(s32 column, s32 row, s32 color, s32 d) {
     if (mIsProbingLine == 1) {
-        s32 columnStart = a * 336;
-        if ((mInkMap + columnStart)[b + 184] >= 3) {
+        s32 columnStart = column * 336;
+        if ((mInkMap + columnStart)[row + 184] >= 3) {
             mProbeTouchedInk = 1;
         }
-        if (a != mLastProbePoint.mX || b != mLastProbePoint.mY) {
-            if (a == mLastProbePoint.mX - 1 && b == mLastProbePoint.mY - 1) {
-                if ((mInkMap + (a + 1) * 336)[b + 184] >= 3) {
+        if (column != mLastProbePoint.mX || row != mLastProbePoint.mY) {
+            if (column == mLastProbePoint.mX - 1 && row == mLastProbePoint.mY - 1) {
+                if ((mInkMap + (column + 1) * 336)[row + 184] >= 3) {
                     mProbeTouchedInk = 1;
-                } else if ((mInkMap + columnStart)[b + 185] >= 3) {
-                    mProbeTouchedInk = 1;
-                }
-            } else if (a == mLastProbePoint.mX + 1 && b == mLastProbePoint.mY - 1) {
-                if ((mInkMap + (a - 1) * 336)[b + 184] >= 3) {
-                    mProbeTouchedInk = 1;
-                } else if ((mInkMap + columnStart)[b + 185] >= 3) {
+                } else if ((mInkMap + columnStart)[row + 185] >= 3) {
                     mProbeTouchedInk = 1;
                 }
-            } else if (a == mLastProbePoint.mX - 1 && b == mLastProbePoint.mY + 1) {
-                if ((mInkMap + (a + 1) * 336)[b + 184] >= 3) {
+            } else if (column == mLastProbePoint.mX + 1 && row == mLastProbePoint.mY - 1) {
+                if ((mInkMap + (column - 1) * 336)[row + 184] >= 3) {
                     mProbeTouchedInk = 1;
-                } else if ((mInkMap + columnStart)[b + 183] >= 3) {
+                } else if ((mInkMap + columnStart)[row + 185] >= 3) {
                     mProbeTouchedInk = 1;
                 }
-            } else if (a == mLastProbePoint.mX + 1 && b == mLastProbePoint.mY + 1) {
-                if ((mInkMap + (a - 1) * 336)[b + 184] >= 3) {
+            } else if (column == mLastProbePoint.mX - 1 && row == mLastProbePoint.mY + 1) {
+                if ((mInkMap + (column + 1) * 336)[row + 184] >= 3) {
                     mProbeTouchedInk = 1;
-                } else if ((mInkMap + columnStart)[b + 183] >= 3) {
+                } else if ((mInkMap + columnStart)[row + 183] >= 3) {
+                    mProbeTouchedInk = 1;
+                }
+            } else if (column == mLastProbePoint.mX + 1 && row == mLastProbePoint.mY + 1) {
+                if ((mInkMap + (column - 1) * 336)[row + 184] >= 3) {
+                    mProbeTouchedInk = 1;
+                } else if ((mInkMap + columnStart)[row + 183] >= 3) {
                     mProbeTouchedInk = 1;
                 }
             }
         }
-        mLastProbePoint.mX = a;
-        mLastProbePoint.mY = b;
+        mLastProbePoint.mX = column;
+        mLastProbePoint.mY = row;
         return;
     }
     if (mIsWritingInk == 1) {
         if (mIsMirroredByPlayer[gOwnParticipantIndex] == 1) {
-            Scene::StampLinePoint(255 - a, -32 - b, c, 4);
+            Scene::StampLinePoint(255 - column, -32 - row, color, 4);
         } else {
-            Scene::StampLinePoint(a, b, c, 4);
+            Scene::StampLinePoint(column, row, color, 4);
         }
-        if (a < 0 || a >= 256 || b < -184 || b >= 152) {
+        if (column < 0 || column >= 256 || row < -184 || row >= 152) {
             return;
         }
-        (mInkMap + a * 336)[b + 184] = mInkId;
+        (mInkMap + column * 336)[row + 184] = mInkId;
         return;
     }
     if (mHasBridgeSecondByPlayer[mCurrentPlayer] == 1) {
         if (mIsMirroredByPlayer[gOwnParticipantIndex] == 1) {
-            Scene::StampLinePoint(255 - a, -32 - b, c, 2);
+            Scene::StampLinePoint(255 - column, -32 - row, color, 2);
         } else {
-            Scene::StampLinePoint(a, b, c, 2);
+            Scene::StampLinePoint(column, row, color, 2);
         }
         return;
     }
-    s32 mapRow = b + 184;
+    s32 mapRow = row + 184;
     if (mIsDrawingLayout != 0) {
         if (mIsMirroredByPlayer[gOwnParticipantIndex] == 1) {
-            Scene::StampLinePoint(255 - a, -32 - b, c, 4);
+            Scene::StampLinePoint(255 - column, -32 - row, color, 4);
         } else {
-            Scene::StampLinePoint(a, b, c, 4);
+            Scene::StampLinePoint(column, row, color, 4);
         }
-        if (a >= 0 && a < 256 && mapRow >= 0 && mapRow < 336) {
-            (mInkMap + a * 336)[mapRow] = mInkId;
+        if (column >= 0 && column < 256 && mapRow >= 0 && mapRow < 336) {
+            (mInkMap + column * 336)[mapRow] = mInkId;
         }
     } else {
-        if (a < 0 || a >= 256 || mapRow < 0 || mapRow >= 336) {
+        if (column < 0 || column >= 256 || mapRow < 0 || mapRow >= 336) {
             if (mIsMirroredByPlayer[gOwnParticipantIndex] == 1) {
-                Scene::StampLinePoint(255 - a, -32 - b, c, 4);
+                Scene::StampLinePoint(255 - column, -32 - row, color, 4);
             } else {
-                Scene::StampLinePoint(a, b, c, 4);
+                Scene::StampLinePoint(column, row, color, 4);
             }
             return;
         }
-        if (a == 32 || a == 96 || a == 160 || a == 224) {
+        if (column == 32 || column == 96 || column == 160 || column == 224) {
             if (mHasBridgeFirstByPlayer[mCurrentPlayer] == 0) {
                 mHasBridgeFirstByPlayer[mCurrentPlayer] = 1;
-                (&mBridgeFirstPoints[mCurrentPlayer])->mX = a;
-                (&mBridgeFirstPoints[mCurrentPlayer])->mY = b;
-                (&mBridgeSecondPoints[mCurrentPlayer])->mX = a;
-                (&mBridgeSecondPoints[mCurrentPlayer])->mY = b;
+                (&mBridgeFirstPoints[mCurrentPlayer])->mX = column;
+                (&mBridgeFirstPoints[mCurrentPlayer])->mY = row;
+                (&mBridgeSecondPoints[mCurrentPlayer])->mX = column;
+                (&mBridgeSecondPoints[mCurrentPlayer])->mY = row;
                 return;
             }
             if (mHasBridgeSecondByPlayer[mCurrentPlayer] != 0) {
                 return;
             }
-            if (a == mBridgeFirstPoints[mCurrentPlayer].mX) {
-                mBridgeSecondPoints[mCurrentPlayer].mY = b;
+            if (column == mBridgeFirstPoints[mCurrentPlayer].mX) {
+                mBridgeSecondPoints[mCurrentPlayer].mY = row;
                 return;
             }
             mHasBridgeSecondByPlayer[mCurrentPlayer] = 1;
-            (&mBridgeSecondPoints[mCurrentPlayer])->mX = a;
-            (&mBridgeSecondPoints[mCurrentPlayer])->mY = b;
+            (&mBridgeSecondPoints[mCurrentPlayer])->mX = column;
+            (&mBridgeSecondPoints[mCurrentPlayer])->mY = row;
             return;
         }
         if (mHasBridgeFirstByPlayer[mCurrentPlayer] == 0) {
             if (mIsMirroredByPlayer[gOwnParticipantIndex] == 1) {
-                Scene::StampLinePoint(255 - a, -32 - b, c, 2);
+                Scene::StampLinePoint(255 - column, -32 - row, color, 2);
             } else {
-                Scene::StampLinePoint(a, b, c, 2);
+                Scene::StampLinePoint(column, row, color, 2);
             }
             return;
         }
-        u8 existingInkId = (mStrokeMap + a * 336)[mapRow];
+        u8 existingInkId = (mStrokeMap + column * 336)[mapRow];
         if ((existingInkId != 0 && mInkId != existingInkId) ||
-            ((existingInkId = (mInkMap + a * 336)[mapRow]) != 0 && mInkId != existingInkId)) {
+            ((existingInkId = (mInkMap + column * 336)[mapRow]) != 0 && mInkId != existingInkId)) {
             mHasBridgeFirstByPlayer[mCurrentPlayer] = 0;
             mHasBridgeSecondByPlayer[mCurrentPlayer] = 1;
             return;
         }
     }
     if (mIsMirroredByPlayer[gOwnParticipantIndex] == 1) {
-        Scene::StampLinePoint(255 - a, -32 - b, c, 2);
+        Scene::StampLinePoint(255 - column, -32 - row, color, 2);
     } else {
-        Scene::StampLinePoint(a, b, c, 2);
+        Scene::StampLinePoint(column, row, color, 2);
     }
-    (mStrokeMap + a * 336)[mapRow] = mInkId;
+    (mStrokeMap + column * 336)[mapRow] = mInkId;
 }
 
 void MultiTokenScene::CancelStroke() {

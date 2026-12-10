@@ -33,7 +33,7 @@ BOOL VerticalMover::SetCurrentFunc(Unk02125decFn newFunc, s32 funcArgument) {
         mCurrentFuncStep = 0;
         (this->*mCurrentFunc)(funcArgument);
     }
-    return 1;
+    return TRUE;
 }
 
 void VerticalMover::AdvanceCurrentFunc(s32 funcArgument) {
@@ -53,7 +53,7 @@ BOOL VerticalMover::AdvanceHiddenState(s32 funcArgument) {
             SetCurrentFunc(&VerticalMover::AdvanceMovingState, 0);
         }
     }
-    return 1;
+    return TRUE;
 }
 
 BOOL VerticalMover::AdvanceMovingState(s32 funcArgument) {
@@ -115,7 +115,7 @@ BOOL VerticalMover::AdvanceMovingState(s32 funcArgument) {
             }
         }
     }
-    return 1;
+    return TRUE;
 }
 
 extern "C" const s16 gVerticalMoverMaxSpeeds[2] = {0x1000, 0x800};
@@ -147,9 +147,9 @@ s32 VerticalMover::TryInitOnCreate() {
     mLimitYs[1] = mLimitYs[1] + mPos.y;
     mMaxSpeed = gVerticalMoverMaxSpeeds[(initWord & 0x1000000) >> 24];
     mCurrentFunc = 0;
-    u32 v4 = initWord & 0x10000000;
-    mFlagGated = v4;
-    if (v4 != 0) {
+    u32 gatedFlag = initWord & 0x10000000;
+    mFlagGated = gatedFlag;
+    if (gatedFlag != 0) {
         SetCurrentFunc(&VerticalMover::AdvanceHiddenState, 0);
     } else {
         SetCurrentFunc(&VerticalMover::AdvanceMovingState, 0);
@@ -160,5 +160,5 @@ s32 VerticalMover::TryInitOnCreate() {
 BOOL VerticalMover::AdvanceNormalState() {
     AdvanceCurrentFunc(0);
     UnkStruct_02125c9c::AdvanceNormalState();
-    return 1;
+    return TRUE;
 }

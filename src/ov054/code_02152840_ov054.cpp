@@ -95,20 +95,20 @@ s32 CourseIntroScreen::TryInitOnCreate() {
     reg_G2_BG2CNT = (reg_G2_BG2CNT & ~3) | 1;
     reg_G2_BG3CNT = (reg_G2_BG3CNT & ~3) | 2;
     GX_LoadBGPltt(gCourseIntroMainBgPalette, 0, 2);
-    void *v1 = LoadFileToHeapAndStoreCache(FILE_UISTUDIO_UI_O_1P_COURSE_DEMO_U_BNCL);
-    u32 heapBlockSize = GetHeapBlockSize(gMainHeap, (s32) v1);
+    void *layoutFile = LoadFileToHeapAndStoreCache(FILE_UISTUDIO_UI_O_1P_COURSE_DEMO_U_BNCL);
+    u32 heapBlockSize = GetHeapBlockSize(gMainHeap, (s32) layoutFile);
     mLayoutFileCopy = AllocFromHeapEx(gMainHeap, heapBlockSize, -4);
-    MI_CpuCopy8(v1, mLayoutFileCopy, heapBlockSize);
-    FreeBlockIfNotNull(v1);
+    MI_CpuCopy8(layoutFile, mLayoutFileCopy, heapBlockSize);
+    FreeBlockIfNotNull(layoutFile);
     gLayoutFiles[0] = (LayoutFile *) mLayoutFileCopy;
     ClearFileTableLoadedFlags();
     data_02087700 = 0x1c000;
     LoadFileTableToObjVramOnce(2);
-    void *v3 = func_0204c0c4(0x200);
-    LoadCompressedFileInto(FILE_UISTUDIO_D_2D_UI_O_1P_COURSE_IN_DEMO_O_U_NCL_BIN, v3);
-    FlushCacheRangeOrAll(v3, 0x200);
-    GX_LoadOBJPltt(v3, 0, 0x200);
-    func_0204c0ac(v3);
+    void *paletteBuffer = func_0204c0c4(0x200);
+    LoadCompressedFileInto(FILE_UISTUDIO_D_2D_UI_O_1P_COURSE_IN_DEMO_O_U_NCL_BIN, paletteBuffer);
+    FlushCacheRangeOrAll(paletteBuffer, 0x200);
+    GX_LoadOBJPltt(paletteBuffer, 0, 0x200);
+    func_0204c0ac(paletteBuffer);
     GXS_LoadBGPltt(gCourseIntroSubBgPalette, 0, 2);
     mStartTick = OS_GetTick();
     gScreenTransitionHolder.mScreenTransition.DisableSubScreenBothSlots();
@@ -134,24 +134,24 @@ s32 CourseIntroScreen::Release() {
 void CourseIntroScreen::NotifyEndRequested() {}
 
 s32 CourseIntroScreen::DrawObject() {
-    Unk0216efe4 a;
+    Unk0216efe4 entryCopy;
     AddMainOamEntriesAtEntryPos(30, data_ov054_0216cd24[gSaveCache.mWorldIndex], 0, 0, 0, 0, 0, 0, 0, 0, 0);
     AddMainOamEntriesAtEntryPos(31, data_ov054_0216cd20[data_02085a9c], 0, 0, 0, 0, 0, 0, 0, 0, 0);
     AddMainOamEntriesAtEntryPos(29, &data_ov054_0216f054, 0, 0, 0, 0, 0, 0, 0, 0, 0);
-    OamSourceEntry *v1 = gCourseIntroEntriesDefault;
+    OamSourceEntry *baseEntry = gCourseIntroEntriesDefault;
     if (GetSlotCharacter(0) == 1) {
-        v1 = gCourseIntroEntriesCharacterOne;
+        baseEntry = gCourseIntroEntriesCharacterOne;
     }
-    s32 v2 = func_02020570(0);
-    s32 v3 = v2 / 10;
-    MI_CpuCopy8(v1, &a, sizeof(Unk0216efe4));
-    a.mUnk_04 = gDigitEntries[v2 % 10]->mT;
-    if (v3 > 0) {
-        a.mUnk_0c = gDigitEntries[v3]->mT;
+    s32 number = func_02020570(0);
+    s32 tensDigit = number / 10;
+    MI_CpuCopy8(baseEntry, &entryCopy, sizeof(Unk0216efe4));
+    entryCopy.mUnk_04 = gDigitEntries[number % 10]->mT;
+    if (tensDigit > 0) {
+        entryCopy.mUnk_0c = gDigitEntries[tensDigit]->mT;
     } else {
-        a.mUnk_0a = 0x100;
+        entryCopy.mUnk_0a = 0x100;
     }
-    AddMainOamEntriesAtEntryPos(32, &a, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+    AddMainOamEntriesAtEntryPos(32, &entryCopy, 0, 0, 0, 0, 0, 0, 0, 0, 0);
     return 1;
 }
 

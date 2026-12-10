@@ -26,7 +26,7 @@ BOOL LoadWakabaFiles(void) {
 
 BOOL Wakaba::SetCurrentFunc(WakabaFn *newFuncEntry) {
     if (mCurrentFuncEntry != newFuncEntry) {
-        if (mCurrentFuncEntry != 0) {
+        if (mCurrentFuncEntry != NULL) {
             mCurrentFuncStep = -1;
             (this->*(*mCurrentFuncEntry))();
         }
@@ -39,7 +39,7 @@ BOOL Wakaba::SetCurrentFunc(WakabaFn *newFuncEntry) {
 }
 
 BOOL Wakaba::AdvanceCurrentFuncOrDefault() {
-    if (mCurrentFuncEntry == 0) {
+    if (mCurrentFuncEntry == NULL) {
         SetCurrentFunc(&gHoldBeforeEntryFuncEntry);
     }
     return (this->*(*mCurrentFuncEntry))();
@@ -71,27 +71,27 @@ void Wakaba::UpdateSegmentPositions() {
     }
 }
 
-void Wakaba::ResolveContactWithPlayer(Collider *a, ReactiveObject *b) {
-    if (GetBlueShellSlideKind(b) == 1) {
+void Wakaba::ResolveContactWithPlayer(Collider *collider, ReactiveObject *reactiveObject) {
+    if (GetBlueShellSlideKind(reactiveObject) == 1) {
         return;
     }
-    s32 v1 = ResolveStompContact(a, 0x480, 0, 1);
-    if (v1 == 1) {
+    s32 stompResult = ResolveStompContact(collider, 0x480, 0, 1);
+    if (stompResult == 1) {
         ReactiveObject::ReactToEnemyContact();
         mBehaviorState = 0;
         mVelocity.y = mVelocity.y >> 1;
         SetCurrentFunc(&gDefeatedFallFuncEntry);
         return;
     }
-    if (v1 != 0) {
+    if (stompResult != 0) {
         return;
     }
-    if (b->func_v25(this, 0, 0x4000, 0) == 0) {
+    if (reactiveObject->func_v25(this, 0, 0x4000, 0) == 0) {
         return;
     }
-    mRightOfPlayer = IsRightOfOther(b);
+    mRightOfPlayer = IsRightOfOther(reactiveObject);
     mReflectTimer = 2;
-    b->mMoveSpeed = 0;
+    reactiveObject->mMoveSpeed = 0;
 }
 
 void Wakaba::ReactToProjectile() {
@@ -118,8 +118,8 @@ void Wakaba::ReactToBlueShellSlide() {
     SetCurrentFunc(&gDefeatedFallFuncEntry);
 }
 
-void Wakaba::StartDefeatedFlight(s32 a, s32 b, s32 c, u8 d) {
-    ReactiveObject::StartDefeatedFlight(a, b, c, d);
+void Wakaba::StartDefeatedFlight(s32 horizontalVelocity, s32 verticalVelocity, s32 verticalAcceleration, u8 d) {
+    ReactiveObject::StartDefeatedFlight(horizontalVelocity, verticalVelocity, verticalAcceleration, d);
     mBehaviorState = 0;
     SetCurrentFunc(&gDefeatedFallFuncEntry);
 }
@@ -321,8 +321,8 @@ BOOL Wakaba::AdvanceLookAroundAfterEntry() {
     return TRUE;
 }
 
-static inline BOOL func_ov077_0217b078_inline(s32 a, s32 b) {
-    return a == b;
+static inline BOOL func_ov077_0217b078_inline(s32 facing, s32 entryKind) {
+    return facing == entryKind;
 }
 
 BOOL Wakaba::AdvanceFall() {
@@ -885,18 +885,18 @@ BOOL Wakaba::AdvanceDefeatedFall() {
 }
 
 BOOL Wakaba::AdvanceNormalState() {
-    BoundsRect a;
+    BoundsRect endBoundsRect;
 
     if (mReflectTimer != 0) {
         mReflectTimer = mReflectTimer - 1;
     }
     AdvanceCurrentFuncOrDefault();
     UpdateSegmentPositions();
-    a.mOffsetX = mBoundsOffset.mX << 12;
-    a.mOffsetY = mBoundsOffset.mY << 12;
-    a.mHalfWidth = mEndBoundsSize.mX << 11;
-    a.mHalfHeight = mEndBoundsSize.mY << 11;
-    if (IsBoundsOutsideView(&mPos, &a, 0) != 0) {
+    endBoundsRect.mOffsetX = mBoundsOffset.mX << 12;
+    endBoundsRect.mOffsetY = mBoundsOffset.mY << 12;
+    endBoundsRect.mHalfWidth = mEndBoundsSize.mX << 11;
+    endBoundsRect.mHalfHeight = mEndBoundsSize.mY << 11;
+    if (IsBoundsOutsideView(&mPos, &endBoundsRect, 0) != 0) {
         RequestEndAndAdjustEntry(mDefeated);
     }
     return TRUE;
@@ -965,26 +965,26 @@ s32 Wakaba::TryInitOnCreate() {
 }
 
 s32 Wakaba::DrawObject() {
-    Vector a = mPos;
-    Rotation b = mRotation;
+    Vector drawPos = mPos;
+    Rotation drawRotation = mRotation;
 
     RefreshDrawScale();
     if (mReflectTimer != 0) {
         if (mRightOfPlayer == 0) {
-            b.mAngleY = 0x2000;
+            drawRotation.mAngleY = 0x2000;
         } else {
-            b.mAngleY = -0x2000;
+            drawRotation.mAngleY = -0x2000;
         }
     }
-    CallWrapPositionFunc(&a, &b, 1);
-    WriteTranslationMatrix(&gScratchMatrix, a.x, a.y, a.z);
-    ConcatRotationMatrixZ(&gScratchMatrix, b.mAngleZ);
+    CallWrapPositionFunc(&drawPos, &drawRotation, 1);
+    WriteTranslationMatrix(&gScratchMatrix, drawPos.x, drawPos.y, drawPos.z);
+    ConcatRotationMatrixZ(&gScratchMatrix, drawRotation.mAngleZ);
     if (mFacing != 0) {
-        ConcatRotationMatrixX(&gScratchMatrix, b.mAngleX);
+        ConcatRotationMatrixX(&gScratchMatrix, drawRotation.mAngleX);
     } else {
-        ConcatRotationMatrixX(&gScratchMatrix, -b.mAngleX);
+        ConcatRotationMatrixX(&gScratchMatrix, -drawRotation.mAngleX);
     }
-    ConcatRotationMatrixY(&gScratchMatrix, b.mAngleY);
+    ConcatRotationMatrixY(&gScratchMatrix, drawRotation.mAngleY);
     if (mSideModelShown == 0) {
         mModel.mDrawMatrix = gScratchMatrix;
         mModel.DrawWithScale(&mDrawScale);
@@ -992,22 +992,22 @@ s32 Wakaba::DrawObject() {
         mSideModel.mDrawMatrix = gScratchMatrix;
         mSideModel.DrawWithScale(&mDrawScale);
     }
-    b.mAngleX = 0;
-    b.mAngleY = 0;
-    b.mAngleZ = mRotation.mAngleZ;
+    drawRotation.mAngleX = 0;
+    drawRotation.mAngleY = 0;
+    drawRotation.mAngleZ = mRotation.mAngleZ;
     for (s32 i = 0; i < 3; i++) {
-        a.x = mSegmentPositions[i].x;
-        a.y = mSegmentPositions[i].y;
-        a.z = mSegmentPositions[i].z;
-        CallWrapPositionFunc(&a, &b, 1);
-        WriteTranslationMatrix(&gScratchMatrix, a.x, a.y, a.z);
-        ConcatRotationMatrixY(&gScratchMatrix, b.mAngleY);
+        drawPos.x = mSegmentPositions[i].x;
+        drawPos.y = mSegmentPositions[i].y;
+        drawPos.z = mSegmentPositions[i].z;
+        CallWrapPositionFunc(&drawPos, &drawRotation, 1);
+        WriteTranslationMatrix(&gScratchMatrix, drawPos.x, drawPos.y, drawPos.z);
+        ConcatRotationMatrixY(&gScratchMatrix, drawRotation.mAngleY);
         if (mFacing != 0) {
-            ConcatRotationMatrixX(&gScratchMatrix, b.mAngleX);
+            ConcatRotationMatrixX(&gScratchMatrix, drawRotation.mAngleX);
         } else {
-            ConcatRotationMatrixX(&gScratchMatrix, -b.mAngleX);
+            ConcatRotationMatrixX(&gScratchMatrix, -drawRotation.mAngleX);
         }
-        ConcatRotationMatrixZ(&gScratchMatrix, b.mAngleZ);
+        ConcatRotationMatrixZ(&gScratchMatrix, drawRotation.mAngleZ);
         mSegmentModel.mDrawMatrix = gScratchMatrix;
         mSegmentModel.DrawWithScale(&mScale);
     }

@@ -41,17 +41,17 @@ BOOL LoadBurner1x6Files(void) {
     return TRUE;
 }
 
-void func_ov101_02186ac4(Collider *a, Collider *b) {
-    ReactiveObject *v1 = (ReactiveObject *) a->mOwner;
-    ReactiveObject *v2 = (ReactiveObject *) b->mOwner;
-    BOOL v3 = v2->mGroup == 1;
+void func_ov101_02186ac4(Collider *ownCollider, Collider *otherCollider) {
+    ReactiveObject *ownOwner = (ReactiveObject *) ownCollider->mOwner;
+    ReactiveObject *otherOwner = (ReactiveObject *) otherCollider->mOwner;
+    BOOL v3 = otherOwner->mGroup == 1;
     if (v3 != 0) {
-        v2->func_v25(v1, 0, 0x4000, 0);
+        otherOwner->func_v25(ownOwner, 0, 0x4000, 0);
     }
 }
 
-s8 func_ov101_02186ab4(u32 a) {
-    return a & 3;
+s8 func_ov101_02186ab4(u32 initWord) {
+    return initWord & 3;
 }
 
 Burner1x6::Burner1x6() {
@@ -121,16 +121,16 @@ s32 Burner1x6::DrawObject() {
     ConcatRotationMatrixZ(&gScratchMatrix, drawRotation.mAngleZ);
     mFireCannonNsbmd.mDrawMatrix = gScratchMatrix;
     mFireCannonNsbmd.DrawWithScale(&mFireCannonScale);
-    Unk02186a00Fn v4 = &Burner1x6::AdvanceBurnerShown;
-    BOOL v5 = mCurrentFunc == v4;
-    if (v5 != 0) {
+    Unk02186a00Fn shownFunc = &Burner1x6::AdvanceBurnerShown;
+    BOOL isBurnerShown = mCurrentFunc == shownFunc;
+    if (isBurnerShown != 0) {
         const Unk0218738c *offsetRow = &gBurner1x6OffsetByDirection[mDirection];
-        s32 v6 = mPos.x + offsetRow->mOffsetX;
-        s32 v8 = mPos.z + offsetRow->mOffsetZ;
-        s32 v7 = mPos.y + offsetRow->mOffsetY;
-        drawPos.x = v6;
-        drawPos.z = v8;
-        drawPos.y = v7;
+        s32 drawX = mPos.x + offsetRow->mOffsetX;
+        s32 drawZ = mPos.z + offsetRow->mOffsetZ;
+        s32 drawY = mPos.y + offsetRow->mOffsetY;
+        drawPos.x = drawX;
+        drawPos.z = drawZ;
+        drawPos.y = drawY;
         drawRotation.mAngleX = mRotation.mAngleX;
         drawRotation.mAngleY = mRotation.mAngleY;
         drawRotation.mAngleZ = mRotation.mAngleZ;
@@ -151,25 +151,25 @@ BOOL Burner1x6::AdvanceNormalState() {
     return TRUE;
 }
 
-BOOL Burner1x6::SetCurrentFunc(Unk02186a00Fn newFunc, s32 b) {
+BOOL Burner1x6::SetCurrentFunc(Unk02186a00Fn newFunc, s32 funcArgument) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
             mCurrentFuncStep = -1;
-            (this->*mCurrentFunc)(b);
+            (this->*mCurrentFunc)(funcArgument);
         }
         mPrevFunc = mCurrentFunc;
         mCurrentFunc = newFunc;
         mCurrentFuncStep = 0;
-        (this->*mCurrentFunc)(b);
+        (this->*mCurrentFunc)(funcArgument);
     }
     return TRUE;
 }
 
-void Burner1x6::AdvanceCurrentFuncOrDefault(s32 a) {
+void Burner1x6::AdvanceCurrentFuncOrDefault(s32 funcArgument) {
     if (mCurrentFunc == 0) {
         SetCurrentFunc(&Burner1x6::AdvanceBurnerHidden, 0);
     }
-    (this->*mCurrentFunc)(a);
+    (this->*mCurrentFunc)(funcArgument);
 }
 
 BOOL Burner1x6::AdvanceBurnerHidden(s32 a) {

@@ -62,7 +62,7 @@ void LivePool::RemoveFromActiveList(UnkStruct_02119958 *object) {
         return;
     }
     UnkStruct_02119958 *current = previous->mNext;
-    while (current != 0) {
+    while (current != NULL) {
         if (current == object) {
             previous->mNext = object->mNext;
             return;
@@ -76,32 +76,32 @@ void LivePool::ClearSlots() {
     for (s32 i = 0; i < mSlotCount; i++) {
         mSlots[i]->mIsActive = 0;
     }
-    mActiveList = 0;
+    mActiveList = NULL;
 }
 
 void LivePool::func_ov129_020bf920() {
-    for (UnkStruct_02119958 *v1 = mActiveList; v1 != 0; v1 = v1->mNext) {
-        v1->UpdateLiveItem();
+    for (UnkStruct_02119958 *liveItem = mActiveList; liveItem != NULL; liveItem = liveItem->mNext) {
+        liveItem->UpdateLiveItem();
     }
 }
 
 void LivePool::func_ov129_020bf8f0() {
-    for (UnkStruct_02119958 *v1 = mActiveList; v1 != 0; v1 = v1->mNext) {
-        v1->DrawLiveItem();
+    for (UnkStruct_02119958 *liveItem = mActiveList; liveItem != NULL; liveItem = liveItem->mNext) {
+        liveItem->DrawLiveItem();
     }
 }
 
-void UnkStruct_020bf8a4::StartFromRecord(Unk020bbb7cA *a) {
-    PlaneVector v1;
-    v1.mX = a->mStartPos.mX;
-    v1.mY = a->mStartPos.mY;
-    StartAtPosWithIndex(&v1, a->mPlayerIndex);
+void UnkStruct_020bf8a4::StartFromRecord(Unk020bbb7cA *startRecord) {
+    PlaneVector startPos;
+    startPos.mX = startRecord->mStartPos.mX;
+    startPos.mY = startRecord->mStartPos.mY;
+    StartAtPosWithIndex(&startPos, startRecord->mPlayerIndex);
 }
 
-void LivePool::StartFirstFreeSlotAtPos(PlaneVector *position, s16 b) {
-    Unk020bbb7cA v1;
-    v1.mStartPos.mX = position->mX;
-    v1.mStartPos.mY = position->mY;
-    v1.mPlayerIndex = b;
-    StartFirstFreeSlot(&v1);
+void LivePool::StartFirstFreeSlotAtPos(PlaneVector *position, s16 playerIndex) {
+    Unk020bbb7cA startRecord;
+    startRecord.mStartPos.mX = position->mX;
+    startRecord.mStartPos.mY = position->mY;
+    startRecord.mPlayerIndex = playerIndex;
+    StartFirstFreeSlot(&startRecord);
 }
