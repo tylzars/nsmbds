@@ -63,7 +63,7 @@ public:
 #define SETTINGS_SCREEN_STATE_CONFIRM_SHIFT_BACK 18
 #define SETTINGS_SCREEN_STATE_ENTER_ENTRY_INPUT 19
 
-class SettingsScreen : public UnkStruct_020137b8 {
+class SettingsScreen : public ScreenTransitionProcess {
 public:
     SettingsScreen();
     virtual ~SettingsScreen();
@@ -151,7 +151,7 @@ typedef void (RoundResultScreen::*Unk02155d64Fn)();
 #define ROUND_RESULT_SCREEN_STATE_BUTTON_OFFSET_SHRINK 4
 #define ROUND_RESULT_SCREEN_STATE_HOLD_THEN_REQUEST_SCENE 5
 
-class RoundResultScreen : public UnkStruct_020137b8 {
+class RoundResultScreen : public ScreenTransitionProcess {
 public:
     RoundResultScreen();
     virtual ~RoundResultScreen();
@@ -224,7 +224,7 @@ struct Page {
 #define OPPONENT_SEARCH_KIND_FIND_ENTRY 2
 #define OPPONENT_SEARCH_KIND_UNDECIDED 3
 
-class OpponentSearchScreen : public UnkStruct_020137b8 {
+class OpponentSearchScreen : public ScreenTransitionProcess {
 public:
     OpponentSearchScreen() {}
     virtual s32 TryInitOnCreate();

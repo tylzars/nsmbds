@@ -17,11 +17,11 @@
 #include "code_02061ac4.h"
 #include "code_02067258.h"
 
-UnkStruct_020b9ce0::UnkStruct_020b9ce0() {}
+MultiCameraScene::MultiCameraScene() {}
 
-UnkStruct_020b9ce0::~UnkStruct_020b9ce0() {}
+MultiCameraScene::~MultiCameraScene() {}
 
-void UnkStruct_020b9ce0::SetupBanksAndLoadObjFiles() {
+void MultiCameraScene::SetupBanksAndLoadObjFiles() {
     reg_GXS_DB_DISPCNT |= 0x10000;
     data_0208b594 = 16;
     data_0208b590 = 16;
@@ -55,7 +55,7 @@ void UnkStruct_020b9ce0::SetupBanksAndLoadObjFiles() {
     if (localPlayerForFirst == 255) {
         firstCamera = gFirstCamera;
     } else {
-        firstCamera = &((UnkStruct_020b9ce0 *) gLiveScene)->mCameras[localPlayerForFirst * 2];
+        firstCamera = &((MultiCameraScene *) gLiveScene)->mCameras[localPlayerForFirst * 2];
     }
     gFirstCamera = firstCamera;
     Camera *secondCamera;
@@ -63,17 +63,17 @@ void UnkStruct_020b9ce0::SetupBanksAndLoadObjFiles() {
     if (localPlayerForSecond == 255) {
         secondCamera = gSecondCamera;
     } else {
-        secondCamera = &((UnkStruct_020b9ce0 *) gLiveScene)->mCameras[localPlayerForSecond * 2 + 1];
+        secondCamera = &((MultiCameraScene *) gLiveScene)->mCameras[localPlayerForSecond * 2 + 1];
     }
     gSecondCamera = secondCamera;
     gCurrentCamera = firstCamera;
 }
 
-void UnkStruct_020b9ce0::ClearMainOamOnly() {
+void MultiCameraScene::ClearMainOamOnly() {
     data_0208b5f8 = 0;
 }
 
-s32 UnkStruct_020b9ce0::TryPassCreateGate() {
+s32 MultiCameraScene::TryPassCreateGate() {
     if (!UnkStruct_020b9698::TryPassCreateGate()) {
         return 0;
     }
@@ -81,7 +81,7 @@ s32 UnkStruct_020b9ce0::TryPassCreateGate() {
     return 1;
 }
 
-void UnkStruct_020b9ce0::ProcessCreateResult(s32 a) {
+void MultiCameraScene::ProcessCreateResult(s32 a) {
     if (a == 2) {
         mEmitterManagers.InitEmitterManagers(0);
     }
@@ -89,7 +89,7 @@ void UnkStruct_020b9ce0::ProcessCreateResult(s32 a) {
     UnkStruct_020b9698::ProcessCreateResult(a);
 }
 
-s32 UnkStruct_020b9ce0::TryPassExecuteGate() {
+s32 MultiCameraScene::TryPassExecuteGate() {
     if (!UnkStruct_020b9698::TryPassExecuteGate()) {
         return 0;
     }
@@ -99,7 +99,7 @@ s32 UnkStruct_020b9ce0::TryPassExecuteGate() {
     return 1;
 }
 
-s32 UnkStruct_020b9ce0::TryPassDrawGate() {
+s32 MultiCameraScene::TryPassDrawGate() {
     if (!UnkStruct_020b9698::TryPassDrawGate()) {
         return 0;
     }
@@ -107,7 +107,7 @@ s32 UnkStruct_020b9ce0::TryPassDrawGate() {
     return 1;
 }
 
-void UnkStruct_020b9ce0::ProcessDrawResult(s32 a) {
+void MultiCameraScene::ProcessDrawResult(s32 a) {
     s32 scanline = reg_GX_VCOUNT;
     if (scanline > 185 && scanline <= 192) {
         do {
@@ -117,7 +117,7 @@ void UnkStruct_020b9ce0::ProcessDrawResult(s32 a) {
     UnkStruct_0203d2d0::ProcessDrawResult(a);
 }
 
-void UnkStruct_020b9ce0::ProcessDeleteResult(s32 a) {
+void MultiCameraScene::ProcessDeleteResult(s32 a) {
     if (a == 2) {
         reg_G3_LIGHT_VECTOR = 0x296a5800;
         reg_G3_LIGHT_COLOR = 0x7fff;
@@ -131,7 +131,7 @@ void UnkStruct_020b9ce0::ProcessDeleteResult(s32 a) {
     UnkStruct_020b9698::ProcessDeleteResult(a);
 }
 
-s32 UnkStruct_020b9ce0::TryContinueVBlankWrite() {
+s32 MultiCameraScene::TryContinueVBlankWrite() {
     if (!UnkStruct_020b9698::TryContinueVBlankWrite()) {
         return 0;
     }
@@ -164,10 +164,10 @@ s32 UnkStruct_020b9ce0::TryContinueVBlankWrite() {
     return 1;
 }
 
-s32 UnkStruct_020b9ce0::UpdateOnVBlank() {
+s32 MultiCameraScene::UpdateOnVBlank() {
     return UnkStruct_020b9698::UpdateOnVBlank() != 0;
 }
 
-s32 UnkStruct_020b9ce0::GetScreenMode() {
+s32 MultiCameraScene::GetScreenMode() {
     return 2;
 }

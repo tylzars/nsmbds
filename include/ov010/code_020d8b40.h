@@ -48,12 +48,12 @@ Process *CreateCoin(void);
 
 void TakeOnUndersideContact(Coin *self, ReactiveObject *other);
 
-extern Unk02125228Fn gMoveThenFallFuncEntry;
-extern Unk02125228Fn gAngledMoveWithTrailFuncEntry;
-extern Unk02125228Fn gUntilCreatorGoneFuncEntry;
-extern Unk02125228Fn gStraightMoveFuncEntry;
-extern Unk02125228Fn gCollectedThenAddCoinFuncEntry;
-extern Unk02125228Fn gScatterThenSlideFuncEntry;
-extern Unk02125228Fn gScatterFuncEntry;
-extern Unk02125228Fn gStationaryFuncEntry;
-extern Unk02125228Fn gFallToFacingSideFuncEntry;
+extern CoinFn gMoveThenFallFuncEntry;
+extern CoinFn gAngledMoveWithTrailFuncEntry;
+extern CoinFn gUntilCreatorGoneFuncEntry;
+extern CoinFn gStraightMoveFuncEntry;
+extern CoinFn gCollectedThenAddCoinFuncEntry;
+extern CoinFn gScatterThenSlideFuncEntry;
+extern CoinFn gScatterFuncEntry;
+extern CoinFn gStationaryFuncEntry;
+extern CoinFn gFallToFacingSideFuncEntry;

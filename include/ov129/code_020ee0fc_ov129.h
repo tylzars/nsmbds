@@ -7,7 +7,7 @@
 
 class Process;
 
-class UnkStruct_020ec240;
+class MultiRisingTargetScene;
 
 class PlayerPieces {
 public:
@@ -48,13 +48,13 @@ public:
     /* 6a */ u8 pad_6a[0x2];
 };
 
-class UnkStruct_020f07e4;
-typedef void (UnkStruct_020f07e4::*Unk020f07e4Fn)();
+class MultiPieceScene;
+typedef void (MultiPieceScene::*Unk020f07e4Fn)();
 
-class UnkStruct_020f07e4 : public UnkStruct_020b979c {
+class MultiPieceScene : public UnkStruct_020b979c {
 public:
-    UnkStruct_020f07e4() {}
-    virtual ~UnkStruct_020f07e4();
+    MultiPieceScene() {}
+    virtual ~MultiPieceScene();
     virtual s32 TryInitOnCreate();
     virtual s32 AdvanceOnExecute();
     virtual s32 DrawObject();

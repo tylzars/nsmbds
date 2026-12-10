@@ -9,7 +9,7 @@ struct ProcessKind;
 class FixedOrthographicCamera;
 
 // StaffrollScene: loads the staffroll files, creates the StaffrollAndEnd object and advances the sub screen and fade.
-class StaffrollScene : public UnkStruct_020137b8 {
+class StaffrollScene : public ScreenTransitionProcess {
 public:
     StaffrollScene() {}
     virtual ~StaffrollScene();

@@ -38,59 +38,59 @@
 #include "code_02066e98.h"
 #include "ov000/code_020a12dc.h"
 
-static inline Unk020bf958Fn func_ov000_020ca004_inline() {
+static inline SubScreenPanelIndexFn func_ov000_020ca004_inline() {
     return &SubScreenPanel::GrowBoxScaleFromZero;
 }
 
 u32 data_ov000_020cc0d4;
 
-static inline Unk020bf958Fn func_ov000_020c9ff4_inline() {
+static inline SubScreenPanelIndexFn func_ov000_020c9ff4_inline() {
     return &SubScreenPanel::ShrinkButtonScale;
 }
 
-static inline Unk020bf958Fn func_ov000_020ca0e4_inline() {
+static inline SubScreenPanelIndexFn func_ov000_020ca0e4_inline() {
     return &SubScreenPanel::RefreshBoxScaleFromTable;
 }
 
-static inline Unk020bf958Fn func_ov000_020ca02c_inline() {
+static inline SubScreenPanelIndexFn func_ov000_020ca02c_inline() {
     return &SubScreenPanel::RefreshSlotPanel;
 }
 
-static inline Unk020bf958Fn func_ov000_020ca034_inline() {
+static inline SubScreenPanelIndexFn func_ov000_020ca034_inline() {
     return &SubScreenPanel::func_ov000_020bfd38;
 }
 
 extern "C" const s32 data_ov000_020c2d88[3] = {0x0, 0x83, 0x42};
 
-static inline Unk020bf958Fn func_ov000_020ca04c_inline() {
+static inline SubScreenPanelIndexFn func_ov000_020ca04c_inline() {
     return &SubScreenPanel::AdvanceFadeOutAfterTimer;
 }
 
 void *data_ov000_020ca00c[2] = {data_ov054_0216f424, data_ov054_0216f474};
 
-static inline Unk020bf958Fn func_ov000_020ca0ec_inline() {
+static inline SubScreenPanelIndexFn func_ov000_020ca0ec_inline() {
     return &SubScreenPanel::RefreshBoxScaleFromTable;
 }
 
-static inline Unk020bf958Fn func_ov000_020ca08c_inline() {
+static inline SubScreenPanelIndexFn func_ov000_020ca08c_inline() {
     return &SubScreenPanel::EnterNextBoxState;
 }
 
-static inline Unk020bf958Fn func_ov000_020ca084_inline() {
+static inline SubScreenPanelIndexFn func_ov000_020ca084_inline() {
     return &SubScreenPanel::ResetBoxState;
 }
 
-static inline Unk020bf958Fn func_ov000_020ca0dc_inline() {
+static inline SubScreenPanelIndexFn func_ov000_020ca0dc_inline() {
     return &SubScreenPanel::RefreshBoxScaleFromTable;
 }
 
 void *data_ov000_020c9fe4[2] = {data_ov054_0216f374, data_ov052_0215c2dc};
 
-static inline Unk020bf958Fn func_ov000_020ca074_inline() {
+static inline SubScreenPanelIndexFn func_ov000_020ca074_inline() {
     return &SubScreenPanel::EnterBoxResetScaleState;
 }
 
-static inline Unk020bf958Fn func_ov000_020c9fd4_inline() {
+static inline SubScreenPanelIndexFn func_ov000_020c9fd4_inline() {
     return &SubScreenPanel::GrowButtonScale;
 }
 
@@ -100,33 +100,33 @@ void *data_ov000_020ca104[2] = {data_ov054_0216f3d4, data_ov054_0216f3fc};
 extern "C" const s32 data_ov000_020c2e38[12] = {0x1, 0x3, 0x8, 0xa, 0xd, 0x10, 0x0, 0x0, 0x2, 0x4, 0x8, 0x10};
 extern "C" const u16 data_ov000_020c2d68[4] = {0x80e0, 0x80e1, 0x8100, 0x8101};
 
-static inline Unk020bf958Fn func_ov000_020ca114_inline() {
+static inline SubScreenPanelIndexFn func_ov000_020ca114_inline() {
     return &SubScreenPanel::func_ov000_020bfd88;
 }
 
-static inline Unk020bf958Fn func_ov000_020c9fec_inline() {
+static inline SubScreenPanelIndexFn func_ov000_020c9fec_inline() {
     return &SubScreenPanel::MoveButtonAfterTimer;
 }
 
-static inline Unk020bf958Fn func_ov000_020ca054_inline() {
+static inline SubScreenPanelIndexFn func_ov000_020ca054_inline() {
     return &SubScreenPanel::EnterBoxFallState;
 }
 
-static inline Unk020bf958Fn func_ov000_020c9fdc_inline() {
+static inline SubScreenPanelIndexFn func_ov000_020c9fdc_inline() {
     return &SubScreenPanel::StartIfTouchedOrPressed;
 }
 
-static inline Unk020bf958Fn func_ov000_020c9fc4_inline() {
+static inline SubScreenPanelIndexFn func_ov000_020c9fc4_inline() {
     return &SubScreenPanel::DrawBoxAndProgressBarWrapper;
 }
 
 extern "C" const u32 data_ov000_020c2dbc[6] = {0x1099, 0x1088, 0x1089, 0x108b, 0x1081, 0x1085};
 
-static inline Unk020bf958Fn func_ov000_020ca11c_inline() {
+static inline SubScreenPanelIndexFn func_ov000_020ca11c_inline() {
     return &SubScreenPanel::func_ov000_020bfd60;
 }
 
-static inline Unk020bf958Fn func_ov000_020ca044_inline() {
+static inline SubScreenPanelIndexFn func_ov000_020ca044_inline() {
     return &SubScreenPanel::EnterBoxGrowToNormalState;
 }
 
@@ -136,7 +136,7 @@ u32 data_ov000_020cc0e8[2];
 extern "C" const u16 data_ov000_020c2d70[6] = {0x1f, 0x1f, 0x1f, 0x1f, 0x1f, 0x0};
 extern "C" const s32 data_ov000_020c2dd4[6] = {0x2, 0x9, 0xc, 0xd, 0x10, 0x10};
 
-static inline Unk020bf958Fn func_ov000_020ca0f4_inline() {
+static inline SubScreenPanelIndexFn func_ov000_020ca0f4_inline() {
     return &SubScreenPanel::DrawBoxProgressAndButton;
 }
 
@@ -146,29 +146,29 @@ u16 data_ov000_020cc0d0[2];
 u8 data_ov000_020cc0b4;
 u32 data_ov000_020ca01c[2] = {0xe, 0x3};
 
-static inline Unk020bf958Fn func_ov000_020ca0d4_inline() {
+static inline SubScreenPanelIndexFn func_ov000_020ca0d4_inline() {
     return &SubScreenPanel::DrawBoxProgressAndScrollSubBgs;
 }
 
-static inline Unk020bf958Fn func_ov000_020ca0cc_inline() {
+static inline SubScreenPanelIndexFn func_ov000_020ca0cc_inline() {
     return &SubScreenPanel::GrowBoxScaleToNormal;
 }
 
-static inline Unk020bf958Fn func_ov000_020ca0c4_inline() {
+static inline SubScreenPanelIndexFn func_ov000_020ca0c4_inline() {
     return &SubScreenPanel::ResetBoxScale;
 }
 
 u8 data_ov000_020cc0b8;
 
-static inline Unk020bf958Fn func_ov000_020ca0b4_inline() {
+static inline SubScreenPanelIndexFn func_ov000_020ca0b4_inline() {
     return &SubScreenPanel::ResetBoxState;
 }
 
-static inline Unk020bf958Fn func_ov000_020ca0ac_inline() {
+static inline SubScreenPanelIndexFn func_ov000_020ca0ac_inline() {
     return &SubScreenPanel::ShrinkBoxScaleToNormal;
 }
 
-static inline Unk020bf958Fn func_ov000_020ca0a4_inline() {
+static inline SubScreenPanelIndexFn func_ov000_020ca0a4_inline() {
     return &SubScreenPanel::AdvanceCurrentSlotFadeOutAfterTimer;
 }
 
@@ -177,17 +177,17 @@ extern "C" const s32 data_ov000_020c2ef8[18] = {0x2, 0x6, 0xb,  0xd, 0x10, 0x10,
 extern "C" const s32 data_ov000_020c2f40[18] = {0x2, 0x6, 0xb,  0xd, 0x10, 0x10, 0x1, 0x3, 0x6,
                                                 0x9, 0xd, 0x10, 0x0, 0x0,  0x2,  0x4, 0x8, 0x10};
 
-static inline Unk020bf958Fn func_ov000_020ca064_inline() {
+static inline SubScreenPanelIndexFn func_ov000_020ca064_inline() {
     return &SubScreenPanel::CreateObjectAndResetBox;
 }
 
-static inline Unk020bf958Fn func_ov000_020ca06c_inline() {
+static inline SubScreenPanelIndexFn func_ov000_020ca06c_inline() {
     return &SubScreenPanel::EnterBoxShrinkToNormalState;
 }
 
 extern "C" const u32 data_ov000_020c2da8[5] = {0x1088, 0x1089, 0x108b, 0x1099, 0x1085};
 
-static inline Unk020bf958Fn func_ov000_020ca09c_inline() {
+static inline SubScreenPanelIndexFn func_ov000_020ca09c_inline() {
     return &SubScreenPanel::MoveButtonIn;
 }
 
@@ -201,20 +201,20 @@ PlaneVector data_ov000_020cc164[4] = {
 extern "C" const s32 data_ov000_020c2e68[18] = {0x3, 0xa,  0xe,  0xf, 0x10, 0x10, 0x3,  0x8,  0xc,
                                                 0xe, 0x10, 0x10, 0x8, 0xe,  0xf,  0x10, 0x10, 0x10};
 
-static inline Unk020bf958Fn func_ov000_020ca0fc_inline() {
+static inline SubScreenPanelIndexFn func_ov000_020ca0fc_inline() {
     return &SubScreenPanel::func_ov000_020bfdb0;
 }
 
 extern "C" const u16 data_ov000_020c2d7c[6] = {0x1f, 0x1f, 0x1f, 0x1f, 0x1f, 0x1f};
 
-static inline Unk020bf958Fn func_ov000_020c9fcc_inline() {
+static inline SubScreenPanelIndexFn func_ov000_020c9fcc_inline() {
     return &SubScreenPanel::RefreshBoxScaleFromTable;
 }
 
 extern "C" const s32 data_ov000_020c2e08[12] = {0x3, 0xa, 0xe, 0xf, 0x10, 0x10, 0x8, 0xe, 0xf, 0x10, 0x10, 0x10};
 u32 data_ov000_020cc0e0[2];
 
-static inline Unk020bf958Fn func_ov000_020c9ffc_inline() {
+static inline SubScreenPanelIndexFn func_ov000_020c9ffc_inline() {
     return &SubScreenPanel::EnterNextBoxState;
 }
 
@@ -222,7 +222,7 @@ extern "C" const u32 data_ov000_020c2f88[20] = {0x10cc, 0x1198, 0x1264, 0x1330, 
                                                 0x1660, 0x172c, 0x17f8, 0x17f8, 0x172c, 0x1660, 0x1594,
                                                 0x14c8, 0x13fc, 0x1330, 0x1264, 0x1198, 0x10cc};
 
-static inline Unk020bf958Fn func_ov000_020ca094_inline() {
+static inline SubScreenPanelIndexFn func_ov000_020ca094_inline() {
     return &SubScreenPanel::StartHintAndEnterNextBoxState;
 }
 
@@ -230,7 +230,7 @@ extern "C" const u8 data_ov000_020c2dec[28] = {0x0,  0x4,  0x6,  0x8,  0xa,  0xc
                                                0x16, 0x18, 0x1a, 0x1c, 0x1e, 0x1c, 0x1a, 0x18, 0x16, 0x14,
                                                0x12, 0x10, 0xe,  0xc,  0xa,  0x8,  0x6,  0x4};
 
-static inline Unk020bf958Fn func_ov000_020ca0bc_inline() {
+static inline SubScreenPanelIndexFn func_ov000_020ca0bc_inline() {
     return &SubScreenPanel::AdvanceBoxFall;
 }
 
@@ -375,10 +375,10 @@ void SubScreenPanel::LoadSubScreenGraphics(s32 b) {
 }
 
 void SubScreenPanel::AdvanceButtonState(s32 b) {
-    static Unk020bf958Fn v1[8] = {func_ov000_020ca02c_inline(), func_ov000_020c9fec_inline(),
-                                  func_ov000_020ca09c_inline(), func_ov000_020c9fdc_inline(),
-                                  func_ov000_020c9fd4_inline(), func_ov000_020c9ff4_inline(),
-                                  func_ov000_020ca04c_inline(), func_ov000_020ca0a4_inline()};
+    static SubScreenPanelIndexFn v1[8] = {func_ov000_020ca02c_inline(), func_ov000_020c9fec_inline(),
+                                          func_ov000_020ca09c_inline(), func_ov000_020c9fdc_inline(),
+                                          func_ov000_020c9fd4_inline(), func_ov000_020c9ff4_inline(),
+                                          func_ov000_020ca04c_inline(), func_ov000_020ca0a4_inline()};
 
     (this->*v1[mButtonState[b]])(b);
 }
@@ -589,15 +589,15 @@ void func_ov000_020bffdc(s32 a, u32 b) {
     }
 }
 
-static inline Unk020bf958Fn func_ov000_020ca03c_inline() {
+static inline SubScreenPanelIndexFn func_ov000_020ca03c_inline() {
     return &SubScreenPanel::DrawPanelOrBoxAndProgressBar;
 }
 
 void SubScreenPanel::DrawByButtonState(s32 b) {
-    static Unk020bf958Fn v1[8] = {func_ov000_020ca03c_inline(), func_ov000_020ca0d4_inline(),
-                                  func_ov000_020ca0f4_inline(), func_ov000_020ca0fc_inline(),
-                                  func_ov000_020ca114_inline(), func_ov000_020ca11c_inline(),
-                                  func_ov000_020ca034_inline(), func_ov000_020c9fc4_inline()};
+    static SubScreenPanelIndexFn v1[8] = {func_ov000_020ca03c_inline(), func_ov000_020ca0d4_inline(),
+                                          func_ov000_020ca0f4_inline(), func_ov000_020ca0fc_inline(),
+                                          func_ov000_020ca114_inline(), func_ov000_020ca11c_inline(),
+                                          func_ov000_020ca034_inline(), func_ov000_020c9fc4_inline()};
 
     if (b != gCurrentSlot) {
         return;
@@ -688,21 +688,21 @@ u8 SubScreenPanel::ComputeDigitCount(u32 b) {
     return v1;
 }
 
-static inline Unk020bf958Fn func_ov000_020ca014_inline() {
+static inline SubScreenPanelIndexFn func_ov000_020ca014_inline() {
     return &SubScreenPanel::ShrinkBoxScaleFromNormal;
 }
 
 void SubScreenPanel::AdvanceBoxState(s32 b) {
-    static Unk020bf958Fn v1[10] = {func_ov000_020c9fcc_inline(), func_ov000_020ca0ec_inline(),
-                                   func_ov000_020ca0e4_inline(), func_ov000_020ca0dc_inline(),
-                                   func_ov000_020ca014_inline(), func_ov000_020ca0cc_inline(),
-                                   func_ov000_020ca0c4_inline(), func_ov000_020ca0bc_inline(),
-                                   func_ov000_020ca004_inline(), func_ov000_020ca0ac_inline()};
-    static Unk020bf958Fn v2[10] = {func_ov000_020c9ffc_inline(), func_ov000_020ca094_inline(),
-                                   func_ov000_020ca08c_inline(), func_ov000_020ca084_inline(),
-                                   func_ov000_020ca044_inline(), func_ov000_020ca074_inline(),
-                                   func_ov000_020ca054_inline(), func_ov000_020ca064_inline(),
-                                   func_ov000_020ca06c_inline(), func_ov000_020ca0b4_inline()};
+    static SubScreenPanelIndexFn v1[10] = {func_ov000_020c9fcc_inline(), func_ov000_020ca0ec_inline(),
+                                           func_ov000_020ca0e4_inline(), func_ov000_020ca0dc_inline(),
+                                           func_ov000_020ca014_inline(), func_ov000_020ca0cc_inline(),
+                                           func_ov000_020ca0c4_inline(), func_ov000_020ca0bc_inline(),
+                                           func_ov000_020ca004_inline(), func_ov000_020ca0ac_inline()};
+    static SubScreenPanelIndexFn v2[10] = {func_ov000_020c9ffc_inline(), func_ov000_020ca094_inline(),
+                                           func_ov000_020ca08c_inline(), func_ov000_020ca084_inline(),
+                                           func_ov000_020ca044_inline(), func_ov000_020ca074_inline(),
+                                           func_ov000_020ca054_inline(), func_ov000_020ca064_inline(),
+                                           func_ov000_020ca06c_inline(), func_ov000_020ca0b4_inline()};
 
     (this->*v1[data_ov000_020cc0e0[b]])(b);
     if (GetSlotStoredPower(b) == 0) {

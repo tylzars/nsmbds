@@ -17,9 +17,9 @@
 #include "main/code_02008a6c.h"
 
 #pragma thumb on
-UnkStruct_02023a8c::~UnkStruct_02023a8c() {}
+BrightnessFade::~BrightnessFade() {}
 
-void UnkStruct_02023a8c::UpdateFade() {
+void BrightnessFade::UpdateFade() {
     s32 a = mUnk_04;
     func_02023934();
     if (mUnk_04 != a) {
@@ -34,7 +34,7 @@ void UnkStruct_02023a8c::UpdateFade() {
     }
 }
 
-s32 UnkStruct_02023a8c::StartFadeIn(s32 a, s32 b) {
+s32 BrightnessFade::StartFadeIn(s32 a, s32 b) {
     if (a == 0) {
         mUnk_08 = -0x1000;
     } else {
@@ -43,7 +43,7 @@ s32 UnkStruct_02023a8c::StartFadeIn(s32 a, s32 b) {
     return IsFadeClear();
 }
 
-s32 UnkStruct_02023a8c::StartFadeOut(s32 a, s32 b) {
+s32 BrightnessFade::StartFadeOut(s32 a, s32 b) {
     if (a == 0) {
         mUnk_08 = 0x1000;
     } else {
@@ -52,36 +52,36 @@ s32 UnkStruct_02023a8c::StartFadeOut(s32 a, s32 b) {
     return IsFaded();
 }
 
-s32 UnkStruct_02023a8c::IsFadeClear() {
+s32 BrightnessFade::IsFadeClear() {
     if (mUnk_04 == 0) {
         return 1;
     }
     return 0;
 }
 
-s32 UnkStruct_02023a8c::IsFaded() {
+s32 BrightnessFade::IsFaded() {
     if (mUnk_04 == 0x1000) {
         return 1;
     }
     return 0;
 }
 
-s32 UnkStruct_02023a8c::IsFading() {
+s32 BrightnessFade::IsFading() {
     if (IsFadeClear() == 0 && IsFaded() == 0) {
         return 1;
     }
     return 0;
 }
 
-void UnkStruct_02023a8c::SetFaded() {
+void BrightnessFade::SetFaded() {
     mUnk_04 = 0x1000;
 }
 
-void UnkStruct_02023a8c::SetFadeClear() {
+void BrightnessFade::SetFadeClear() {
     mUnk_04 = 0;
 }
 
-void UnkStruct_02023a8c::func_02023934() {
+void BrightnessFade::func_02023934() {
     s32 a = mUnk_08;
     s32 b = a >= 0 ? 0x1000 : 0;
     if (a < 0) {

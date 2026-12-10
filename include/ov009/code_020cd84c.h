@@ -35,7 +35,7 @@ typedef void (TitleMenu::*Unk020ce6c4Fn)();
 #define TITLE_MENU_SINGLE_SLOT_ENTRY_INDEX_FIRST_BUTTON 4
 #define TITLE_MENU_SINGLE_SLOT_ENTRY_INDEX_SECOND_BUTTON 5
 
-class TitleMenu : public UnkStruct_020137b8 {
+class TitleMenu : public ScreenTransitionProcess {
 public:
     TitleMenu();
     virtual ~TitleMenu();

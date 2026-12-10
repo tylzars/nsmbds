@@ -4,13 +4,13 @@
 #include "main/code_020018ec.h"
 
 class UnkStruct_02023920;
-class UnkStruct_02023a8c;
+class BrightnessFade;
 class EndResetHook;
 
 struct SoundEntryPool;
 
 extern UnkStruct_02023920 gObjectFade;
-extern UnkStruct_02023a8c gEndFade;
+extern BrightnessFade gEndFade;
 extern EndResetHook gEndResetHook;
 extern SoundEntryPool gSoundEntryPool;
 extern u8 data_0203d2ac;

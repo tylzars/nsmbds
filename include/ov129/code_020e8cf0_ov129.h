@@ -9,4 +9,4 @@ extern const s32 gMultiKindAngleSpeeds[];
 extern const s32 gMultiFixedAngleSpeeds[];
 extern const u16 gMultiCorrectSoundIdsByTier[];
 extern u8 *gMultiPatternPieceStatesByLevel[];
-extern Unk020e7260Fn gMultiFindPieceStateAdvanceFuncs[];
+extern MultiFindSceneIndexFn gMultiFindPieceStateAdvanceFuncs[];

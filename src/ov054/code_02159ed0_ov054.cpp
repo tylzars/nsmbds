@@ -234,12 +234,12 @@ BOOL FlyingBlock::TryCreateContent(s32 a) {
         }
         u32 v5 = (((mUnk_08 >> 24) & 0xf) << 16) & 0xf0000;
         gCreationFlagHandles.mUnk_00 = ((Unk0209bf10B *) this)->mFlagHandles;
-        data_ov000_020ca2cc.mUnk_00 = 0;
+        gCreationFlagMask.mUnk_00 = 0;
         if (gCreationFlagHandles.mUnk_00b[0] != 0) {
-            data_ov000_020ca2cc.mUnk_00 |= (u64) 1 << (gCreationFlagHandles.mUnk_00b[0] - 1);
+            gCreationFlagMask.mUnk_00 |= (u64) 1 << (gCreationFlagHandles.mUnk_00b[0] - 1);
         }
         if (gCreationFlagHandles.mUnk_00b[1] != 0) {
-            data_ov000_020ca2cc.mUnk_00 |= (u64) 1 << (gCreationFlagHandles.mUnk_00b[1] - 1);
+            gCreationFlagMask.mUnk_00 |= (u64) 1 << (gCreationFlagHandles.mUnk_00b[1] - 1);
         }
         Unk0209bf10B *childObject = CreateObjectByKind(gChildKindIds[mKind - 4], v5 | 0x10000100, &contentPosition);
         if (childObject == 0) {
@@ -248,7 +248,7 @@ BOOL FlyingBlock::TryCreateContent(s32 a) {
         func_02022244(burstPosition);
         StartSoundId(SE_OBJ_SWITCH_APP, &contentPosition);
         childObject->mFlagHandles = gCreationFlagHandles.mUnk_00;
-        childObject->mFlagMask = data_ov000_020ca2cc.mUnk_00;
+        childObject->mFlagMask = gCreationFlagMask.mUnk_00;
         mChildId = childObject->mId;
     } else {
         if (a == 0x80000) {

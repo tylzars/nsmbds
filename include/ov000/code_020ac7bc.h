@@ -10,11 +10,11 @@ class TileMapView;
 typedef void (TileMapView::*Unk020c356cFn)();
 struct TileRectWriter;
 typedef void (TileMapView::*Unk020c356cFnB)(TileRectWriter *);
-typedef void (TileMapView::*Unk020c356cFnC)(s32);
+typedef void (TileMapView::*TileMapViewIndexFn)(s32);
 
 extern Unk020c356cFnB data_ov000_020cb640[76];
 
-extern Unk020c356cFnC data_ov000_020caf58[5];
+extern TileMapViewIndexFn data_ov000_020caf58[5];
 
 class PlaneVector;
 
@@ -88,8 +88,8 @@ extern s32 gSlotRectLeftRightFixed[2][2];
 extern s32 data_ov000_020cae70[2][2];
 extern Unk020c356cFn data_ov000_020cae80[3];
 extern u16 data_ov000_020cae98[16];
-extern Unk020c356cFnC data_ov000_020caf80[6];
-extern Unk020c356cFnC data_ov000_020cafb0[6];
+extern TileMapViewIndexFn data_ov000_020caf80[6];
+extern TileMapViewIndexFn data_ov000_020cafb0[6];
 extern u16 *gTilePages[128];
 extern u16 *data_ov000_020cb1e0[128];
 extern Unk020c356cFn data_ov000_020cb3e0[76];

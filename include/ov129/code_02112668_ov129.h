@@ -34,7 +34,7 @@ typedef void (MultiFallOutScene::*Unk0211baacFn)();
 
 // MultiFallOutScene: pen swipes of up to four players, mirrored for odd-numbered players and allocated as ribbons; the
 // round ends when a side counter of gFallOutsRemainingBySide reaches 0.
-class MultiFallOutScene : public UnkStruct_020b9ce0 {
+class MultiFallOutScene : public MultiCameraScene {
 public:
     MultiFallOutScene() {}
     virtual ~MultiFallOutScene();

@@ -21,7 +21,7 @@
 #include "registers.h"
 #include "code_02060e68.h"
 
-inline UnkStruct_02023a8c::UnkStruct_02023a8c() {
+inline BrightnessFade::BrightnessFade() {
     mUnk_04 = 0;
     mUnk_08 = 0;
 }

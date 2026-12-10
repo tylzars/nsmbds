@@ -34,58 +34,58 @@ extern "C" const u16 gBlockSequenceImageIndices[12] = {0, 1, 2, 0, 3, 4, 5, 0, 6
 
 inline Vector::Vector() {}
 
-Unk02169a28Fn gBlockBumpUpFuncEntry;
-Unk02169a28Fn gBlockBumpDownFuncEntry;
+BlockFn gBlockBumpUpFuncEntry;
+BlockFn gBlockBumpDownFuncEntry;
 
-static inline Unk02169a28Fn func_ov054_02171000_inline() {
+static inline BlockFn func_ov054_02171000_inline() {
     return &Block::AdvanceFallUntilGrounded;
 }
 
-Unk02169a28Fn gBlockUntilTimerEndsFuncEntry;
-Unk02169a28Fn gBlockActivateFuncEntry;
-Unk02169a28Fn gBlockHoldThenResetFuncEntry;
+BlockFn gBlockUntilTimerEndsFuncEntry;
+BlockFn gBlockActivateFuncEntry;
+BlockFn gBlockHoldThenResetFuncEntry;
 
-static inline Unk02169a28Fn func_ov054_02170ff0_inline() {
+static inline BlockFn func_ov054_02170ff0_inline() {
     return &Block::AdvanceFallUntilContact;
 }
 
-Unk02169a28Fn gBlockFallUntilContactFuncEntry;
-Unk02169a28Fn gBlockFallUntilGroundedFuncEntry;
+BlockFn gBlockFallUntilContactFuncEntry;
+BlockFn gBlockFallUntilGroundedFuncEntry;
 
-static inline Unk02169a28Fn func_ov054_02170fe8_inline() {
+static inline BlockFn func_ov054_02170fe8_inline() {
     return &Block::AdvanceActivate;
 }
 
-Unk02169a28Fn gBlockHideUntilFlagClearFuncEntry;
-Unk02169a28Fn gBlockContactResponseFuncEntry;
+BlockFn gBlockHideUntilFlagClearFuncEntry;
+BlockFn gBlockContactResponseFuncEntry;
 
-static inline Unk02169a28Fn func_ov054_02170fd8_inline() {
+static inline BlockFn func_ov054_02170fd8_inline() {
     return &Block::AdvanceEndOrHide;
 }
 
-static inline Unk02169a28Fn func_ov054_02170ff8_inline() {
+static inline BlockFn func_ov054_02170ff8_inline() {
     return &Block::AdvanceHoldThenReset;
 }
 
-static inline Unk02169a28Fn func_ov054_02170fe0_inline() {
+static inline BlockFn func_ov054_02170fe0_inline() {
     return &Block::AdvanceUntilTimerEnds;
 }
 
-Unk02169a28Fn gBlockEndOrHideFuncEntry;
+BlockFn gBlockEndOrHideFuncEntry;
 
-static inline Unk02169a28Fn func_ov054_02171018_inline() {
+static inline BlockFn func_ov054_02171018_inline() {
     return &Block::AdvanceContactResponse;
 }
 
-static inline Unk02169a28Fn func_ov054_02171008_inline() {
+static inline BlockFn func_ov054_02171008_inline() {
     return &Block::AdvanceBumpDown;
 }
 
-static inline Unk02169a28Fn func_ov054_02170fd0_inline() {
+static inline BlockFn func_ov054_02170fd0_inline() {
     return &Block::AdvanceHideUntilFlagClear;
 }
 
-static inline Unk02169a28Fn func_ov054_02171010_inline() {
+static inline BlockFn func_ov054_02171010_inline() {
     return &Block::AdvanceBumpUp;
 }
 
@@ -345,7 +345,7 @@ s32 Block::ReactToHazard() {
     }
 }
 
-BOOL Block::SetCurrentFunc(Unk02169a28Fn *a) {
+BOOL Block::SetCurrentFunc(BlockFn *a) {
     if (mCurrentFuncEntry != a) {
         if (mCurrentFuncEntry != 0) {
             mCurrentFuncStep = -1;
@@ -810,7 +810,7 @@ void Block::SetupTileForm() {
 
 BOOL Block::TryEnterStartState() {
     if (mIsFlagInverted == 0) {
-        if ((data_ov000_020ca2cc.mUnk_00 & gFlags) != 0) {
+        if ((gCreationFlagMask.mUnk_00 & gFlags) != 0) {
             if (mDurationTens == 0) {
                 return 0;
             }
@@ -824,7 +824,7 @@ BOOL Block::TryEnterStartState() {
         if (gFlags == 0) {
             flagsAreClear = 1;
         }
-        if ((data_ov000_020ca2cc.mUnk_00 & flagsAreClear) != 0) {
+        if ((gCreationFlagMask.mUnk_00 & flagsAreClear) != 0) {
             if (mDurationTens == 0) {
                 return 0;
             }
@@ -969,7 +969,7 @@ s32 Block::TryInitOnCreate() {
         mFlagIndex = 0;
     }
     if (gCreationFlagHandles.mUnk_00b[1] != 0) {
-        data_ov000_020ca2cc.mUnk_00 &= ~((u64) 1 << (gCreationFlagHandles.mUnk_00b[1] - 1));
+        gCreationFlagMask.mUnk_00 &= ~((u64) 1 << (gCreationFlagHandles.mUnk_00b[1] - 1));
     }
     if (mIsTileKind == 0) {
         mUnk_5e6 = func_ov000_02098798(0);

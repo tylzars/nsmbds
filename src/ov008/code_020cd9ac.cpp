@@ -1785,7 +1785,7 @@ s32 WorldMapScene::DrawObject() {
 
 void WorldMapScene::ProcessExecuteResult(s32 a) {
     gScaleWave.AdvanceWave();
-    UnkStruct_020137b8::ProcessExecuteResult(a);
+    ScreenTransitionProcess::ProcessExecuteResult(a);
 }
 
 s32 WorldMapScene::AdvanceOnExecute() {

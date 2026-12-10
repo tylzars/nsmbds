@@ -55,7 +55,7 @@ public:
 class UnkStruct_021087ac;
 typedef void (UnkStruct_021087ac::*Unk021087acFn)();
 
-class UnkStruct_021087ac : public UnkStruct_020b9ce0 {
+class UnkStruct_021087ac : public MultiCameraScene {
 public:
     void LoadBgAndObjGraphics();
     virtual ~UnkStruct_021087ac();

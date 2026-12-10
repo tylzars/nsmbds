@@ -106,10 +106,10 @@ public:
     /* 24 */ PlaneVector mTargetPos;
 };
 
-class UnkStruct_020e0a30 : public UnkStruct_020b9698 {
+class MultiChainScene : public UnkStruct_020b9698 {
 public:
-    UnkStruct_020e0a30() {}
-    virtual ~UnkStruct_020e0a30();
+    MultiChainScene() {}
+    virtual ~MultiChainScene();
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
     virtual s32 AdvanceOnExecute();

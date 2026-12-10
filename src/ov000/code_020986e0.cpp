@@ -773,7 +773,7 @@ s32 data_ov000_020ca2b4;
 s32 data_ov000_020ca2b0;
 u32 data_ov000_020ca2c0;
 u8 *data_ov000_020ca2ac;
-Unk0209bf10C data_ov000_020ca2cc;
+Unk0209bf10C gCreationFlagMask;
 u8 gRedCoinCounts[8];
 s32 gPrevEntryEdgeY[2];
 s32 gPrevEntryViewTop[2];
@@ -2517,12 +2517,12 @@ Unk0209bf10B *CreateObjectFromEntry(Unk0209b040A *a, Unk0209b040B *b, u8 *c, u16
     Vector l(((a->mUnk_02 << 4) + b->mUnk_00) << 12, -(((a->mUnk_04 << 4) + b->mUnk_02) << 12), 0x80000);
     data_ov000_020ca2ac = c;
     gCreationFlagHandles.mUnk_00 = a->mUnk_06;
-    data_ov000_020ca2cc.mUnk_00 = 0;
+    gCreationFlagMask.mUnk_00 = 0;
     if (gCreationFlagHandles.mUnk_00b[0] != 0) {
-        data_ov000_020ca2cc.mUnk_00 |= (u64) 1 << (gCreationFlagHandles.mUnk_00b[0] - 1);
+        gCreationFlagMask.mUnk_00 |= (u64) 1 << (gCreationFlagHandles.mUnk_00b[0] - 1);
     }
     if (gCreationFlagHandles.mUnk_00b[1] != 0) {
-        data_ov000_020ca2cc.mUnk_00 |= (u64) 1 << (gCreationFlagHandles.mUnk_00b[1] - 1);
+        gCreationFlagMask.mUnk_00 |= (u64) 1 << (gCreationFlagHandles.mUnk_00b[1] - 1);
     }
     r = (Unk0209bf10B *) CreateWithStartValues(data_ov000_020c22b8[a->mUnk_00], a->mUnk_08, &l, 0, 0, 0);
     if (r != 0) {
@@ -2531,7 +2531,7 @@ Unk0209bf10B *CreateObjectFromEntry(Unk0209b040A *a, Unk0209b040B *b, u8 *c, u16
             r->mEntryFlagsPointer = c;
             r->mEntryTimerPointer = d;
             r->mFlagHandles = gCreationFlagHandles.mUnk_00;
-            r->mFlagMask = data_ov000_020ca2cc.mUnk_00;
+            r->mFlagMask = gCreationFlagMask.mUnk_00;
             r->mFlags = b->mUnk_10;
             r->mUnk_2c8 = b->mUnk_12;
             r->mUnk_3e0 = 0;

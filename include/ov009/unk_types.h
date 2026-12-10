@@ -11,7 +11,7 @@
 #include "code_0204baf0.h"
 
 class TitleLogoPart;
-typedef void (TitleLogoPart::*Unk020cc85cFn)(s32);
+typedef void (TitleLogoPart::*TitleLogoPartFn)(s32);
 struct TitleSequence;
 typedef void (TitleSequence::*Unk020dbbb0Fn)();
 
@@ -114,7 +114,7 @@ public:
     void ResetFromTable(s32 a);
 
     /* 00 */ s32 mStateNumber;
-    /* 04 */ Unk020cc85cFn mStateHandler;
+    /* 04 */ TitleLogoPartFn mStateHandler;
     /* 0c */ s32 mStateFrames;
     /* 10 */ s32 mOffset;
     /* 14 */ s32 mOffsetPerFrame;

@@ -10,7 +10,7 @@
 #include "ov000/code_020a6c28.h"
 
 class Met;
-typedef BOOL (Met::*Unk02179194Fn)(s32);
+typedef BOOL (Met::*MetFn)(s32);
 
 class Collider;
 
@@ -45,12 +45,12 @@ public:
     BOOL AdvanceMoveAlongCeiling(s32 a);
     BOOL AdvanceMoveOnGround(s32 a);
     void AdvanceUpsideDownPitchAndFunc(s32 a);
-    BOOL SetCurrentFunc(Unk02179194Fn a, s32 b);
+    BOOL SetCurrentFunc(MetFn a, s32 b);
 
     /* 3f4 */ ModelRenderAnimation mMetBodyNsbmdAndMetNsbca;
     /* 49c */ ModelRender mMetShellNsbmd;
-    /* 52c */ Unk02179194Fn mCurrentFunc;
-    /* 534 */ Unk02179194Fn mPrevFunc;
+    /* 52c */ MetFn mCurrentFunc;
+    /* 534 */ MetFn mPrevFunc;
     /* 53c */ ColliderParams mColliderParams;
     /* 558 */ TileBoundsRecord mUndersideBounds;
     /* 564 */ TileBoundsRecord mTopBounds;

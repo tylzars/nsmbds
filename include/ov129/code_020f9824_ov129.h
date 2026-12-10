@@ -251,12 +251,12 @@ public:
 };
 
 typedef void (MultiGridScene::*Unk020f9824Fn)(s32);
-typedef void (MultiGridScene::*Unk020f9824FnB)();
+typedef void (MultiGridScene::*MultiGridSceneVoidNoArgFn)();
 
 extern Unk020f9824Fn gMultiGridCellStateAdvanceFuncs[];
-extern Unk020f9824FnB gMultiGridStateAdvanceFuncs[];
+extern MultiGridSceneVoidNoArgFn gMultiGridStateAdvanceFuncs[];
 extern Unk020f9824Fn gMultiGridOffsetStepAdvanceFuncs[];
-extern Unk020f9824FnB gMultiTouchCounterStepAdvanceFuncs[];
+extern MultiGridSceneVoidNoArgFn gMultiTouchCounterStepAdvanceFuncs[];
 extern void *gMultiCellEntries[];
 extern const s32 gMultiLargeStepOffsets[];
 extern const s32 gMultiSmallStepOffsets[];

@@ -2,7 +2,7 @@
 
 #include "types.h"
 
-class UnkStruct_02023a8c;
+class BrightnessFade;
 class UnkStruct_02023e00;
 
 extern u8 data_0208b584;
@@ -26,7 +26,7 @@ extern s16 gMainBg0ScrollX;
 extern s16 gSubBg0ScrollY;
 extern s16 gSubBg1ScrollY;
 extern s16 gSubBg2ScrollY;
-extern UnkStruct_02023a8c *data_0208b5dc;
-extern UnkStruct_02023a8c *gActiveObjectFade;
-extern UnkStruct_02023a8c *gActiveEndFade;
+extern BrightnessFade *data_0208b5dc;
+extern BrightnessFade *gActiveObjectFade;
+extern BrightnessFade *gActiveEndFade;
 extern UnkStruct_02023e00 *gSceneHooks;

@@ -5,7 +5,7 @@
 #include "ov011/data_ov011.h"
 #include "ov127/data_ov127.h"
 
-class UnkStruct_02023a8c;
+class BrightnessFade;
 
 class Process;
 

@@ -4491,7 +4491,7 @@ alias data_020391e8 _ZTV11PlaneVector 8
 alias data_020391f8 _ZTV8Rotation 8
 alias data_0203968c _ZTV19ValueExchangeScreen 8
 alias data_0203bce0 _ZTV24EndOnFailedCreateProcess 8
-alias data_0203bd40 _ZTV18UnkStruct_020137b8 8
+alias data_0203bd40 _ZTV23ScreenTransitionProcess 8
 alias data_ov008_020e9958 _ZTV12RoamingModel 8
 alias data_ov129_021188b4 _ZTV18EntriesAndCounters 8
 alias data_ov129_0211b508 _ZTV9MultiBall 8

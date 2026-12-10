@@ -280,10 +280,10 @@ public:
     virtual void ProcessCreateResult(s32 a);
 };
 
-class UnkStruct_020137b8 : public EndOnFailedCreateProcess {
+class ScreenTransitionProcess : public EndOnFailedCreateProcess {
 public:
-    UnkStruct_020137b8();
-    virtual ~UnkStruct_020137b8();
+    ScreenTransitionProcess();
+    virtual ~ScreenTransitionProcess();
     virtual s32 TryPassCreateGate();
     virtual void ProcessCreateResult(s32 a);
     virtual s32 TryPassDeleteGate();
@@ -297,7 +297,7 @@ public:
     /* 60 */ u32 mUnk_60;
 };
 
-class ValueExchangeScreen : public UnkStruct_020137b8 {
+class ValueExchangeScreen : public ScreenTransitionProcess {
 public:
     ValueExchangeScreen() {}
     virtual ~ValueExchangeScreen() {}

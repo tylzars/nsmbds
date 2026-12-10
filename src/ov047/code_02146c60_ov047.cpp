@@ -115,7 +115,7 @@ s32 Dossy::TryInitOnCreate() {
     for (i = 0; i < 4; i++) {
         mAllLines[i]->mTileType = 11;
     }
-    if (data_ov000_020ca2cc.mUnk_00 == 0 || (gFlags & data_ov000_020ca2cc.mUnk_00) != 0) {
+    if (gCreationFlagMask.mUnk_00 == 0 || (gFlags & gCreationFlagMask.mUnk_00) != 0) {
         mRotation.mAngleY = gDossyAngleYByFacing[mFacing];
         mState = 2;
         for (i = 0; i < 4; i++) {

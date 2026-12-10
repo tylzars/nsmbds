@@ -92,13 +92,13 @@ public:
     /* 000 */ MultiPile mPiles[4];
 };
 
-class UnkStruct_020ec240;
-typedef void (UnkStruct_020ec240::*Unk020ec240Fn)();
+class MultiRisingTargetScene;
+typedef void (MultiRisingTargetScene::*Unk020ec240Fn)();
 
-class UnkStruct_020ec240 : public UnkStruct_020b9698 {
+class MultiRisingTargetScene : public UnkStruct_020b9698 {
 public:
-    UnkStruct_020ec240() {}
-    virtual ~UnkStruct_020ec240();
+    MultiRisingTargetScene() {}
+    virtual ~MultiRisingTargetScene();
     virtual s32 TryInitOnCreate();
     virtual s32 AdvanceOnExecute();
     virtual s32 DrawObject();

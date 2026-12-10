@@ -4,7 +4,7 @@
 
 class Process;
 
-class UnkStruct_020c5f08;
+class MultiTokenScene;
 
 Process *func_ov129_020c952c();
 Process *func_ov129_020c961c();

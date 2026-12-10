@@ -16,74 +16,74 @@
 
 inline Vector::Vector() {}
 
-static inline const Unk02125228Fn &data_ov010_021251d8_inline() {
+static inline const CoinFn &data_ov010_021251d8_inline() {
     return &Coin::AdvanceStraightMove;
 }
 
-static inline const Unk02125228Fn &data_ov010_021251c8_inline() {
+static inline const CoinFn &data_ov010_021251c8_inline() {
     return &Coin::AdvanceDropFall;
 }
 
-static inline const Unk02125228Fn &data_ov010_021251b0_inline() {
+static inline const CoinFn &data_ov010_021251b0_inline() {
     return &Coin::AdvanceMoveThenFall;
 }
 
-static inline const Unk02125228Fn &data_ov010_021251d0_inline() {
+static inline const CoinFn &data_ov010_021251d0_inline() {
     return &Coin::AdvanceScatterThenSlide;
 }
 
-static inline const Unk02125228Fn &data_ov010_021251f0_inline() {
+static inline const CoinFn &data_ov010_021251f0_inline() {
     return &Coin::AdvanceCollectedThenAddCoin;
 }
 
-static inline const Unk02125228Fn &data_ov010_021251e0_inline() {
+static inline const CoinFn &data_ov010_021251e0_inline() {
     return &Coin::AdvanceFallToFacingSide;
 }
 
-static inline const Unk02125228Fn &data_ov010_021251b8_inline() {
+static inline const CoinFn &data_ov010_021251b8_inline() {
     return &Coin::AdvanceScatter;
 }
 
-static inline const Unk02125228Fn &data_ov010_021251a8_inline() {
+static inline const CoinFn &data_ov010_021251a8_inline() {
     return &Coin::AdvanceStationary;
 }
 
-static inline const Unk02125228Fn &data_ov010_021251e8_inline() {
+static inline const CoinFn &data_ov010_021251e8_inline() {
     return &Coin::AdvanceUntilCreatorGone;
 }
 
-static inline const Unk02125228Fn &data_ov010_021251c0_inline() {
+static inline const CoinFn &data_ov010_021251c0_inline() {
     return &Coin::AdvanceAngledMoveWithTrail;
 }
 
 extern "C" const s32 gScatterThresholdByLevel[3] = {0x1000, 0x3000, 0x4000};
-Unk02125228Fn gAngledMoveWithTrailFuncEntry;
+CoinFn gAngledMoveWithTrailFuncEntry;
 extern "C" const s32 gScatterSubtractByLevel[3] = {0, 0x1000, 0x4000};
-Unk02125228Fn gUntilCreatorGoneFuncEntry;
+CoinFn gUntilCreatorGoneFuncEntry;
 extern "C" const s32 gTrailOffsetXByCount[3] = {0, 0x30000, 0x18000};
-Unk02125228Fn gFallToFacingSideFuncEntry;
+CoinFn gFallToFacingSideFuncEntry;
 extern "C" const s32 gTrailOffsetYByCount[3] = {0, 0, 0x10000};
 extern "C" const s32 gScatterVelocityYByRandom[8] = {0x3800, 0x4000, 0x2800, 0x3000, 0x2000, 0x2c00, 0x3400, 0x3c00};
 extern "C" const TileBoundsRecord gCoinSideBounds = {0, 0x8000, 0x8000};
-Unk02125228Fn gScatterFuncEntry;
+CoinFn gScatterFuncEntry;
 extern "C" const s32 gLandingVelocityY[4] = {0, 0x2000, 0x1000, 0};
-Unk02125228Fn gScatterThenSlideFuncEntry;
+CoinFn gScatterThenSlideFuncEntry;
 extern "C" const s32 gScatterMaskByLevel[3] = {0x1fff, 0x3fff, 0x7fff};
 extern "C" const s32 gSideVelocityXByFacing[2] = {0x1000, -4096};
-Unk02125228Fn gStraightMoveFuncEntry;
+CoinFn gStraightMoveFuncEntry;
 extern "C" const s16 gMoveAngleByIndex[4] = {0, 0x1000, 0x2000, 0};
 BoundsRecord gCoinBoundsRecord = {-0x8000, 0x10000, 0x8000, 0, NULL, (Unk020abcfcFn) TakeOnUndersideContact, 0};
 extern "C" const s32 gSlideSpeedBySlope[5] = {0x800, 0x600, 0x400, 0x200, 0};
-Unk02125228Fn gMoveThenFallFuncEntry;
+CoinFn gMoveThenFallFuncEntry;
 extern "C" const TileBoundsRecord gCoinTopBounds = {0, 0, 0};
-Unk02125228Fn gStationaryFuncEntry;
+CoinFn gStationaryFuncEntry;
 extern "C" const s32 gContentVelocityX[5] = {-1365, -768, 0, 0x300, 0x555};
-Unk02125228Fn gCollectedThenAddCoinFuncEntry;
+CoinFn gCollectedThenAddCoinFuncEntry;
 extern "C" const s32 gDropVelocityXByFacing[2] = {0x555, -1365};
 extern "C" const s32 gContentVelocityY[5] = {0x555, 0x6aa, 0x800, 0x6aa, 0x555};
 extern "C" const s32 gStraightVelocityXByFacing[2] = {0x1800, -6144};
 ProcessKindRecord gCoinRecord = {{CreateCoin, 0x42, 0x9e}, 0};
-Unk02125228Fn gDropFallFuncEntry;
+CoinFn gDropFallFuncEntry;
 extern "C" const TileBoundsRecord gCoinUndersideBounds = {0, 0, 0x10000};
 
 struct Init {
@@ -106,7 +106,7 @@ Process *CreateCoin(void) {
     return new Coin();
 }
 
-BOOL Coin::SetCurrentFunc(Unk02125228Fn *a) {
+BOOL Coin::SetCurrentFunc(CoinFn *a) {
     if (mCurrentFuncEntry != a) {
         if (mCurrentFuncEntry != 0) {
             mCurrentFuncStep = -1;

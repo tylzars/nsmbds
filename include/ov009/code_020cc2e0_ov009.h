@@ -13,7 +13,7 @@ struct Unk020d9684 {
 
 extern const s32 data_ov009_020d966c[][2];
 extern const Unk020d9684 data_ov009_020d9684[][2];
-extern Unk020cc85cFn gOffsetStateHandlers[];
+extern TitleLogoPartFn gOffsetStateHandlers[];
 extern Unk020dbbb0Fn gStateHandlers[];
 extern s32 data_ov009_020da620;
 extern void *data_ov009_020da814[2];

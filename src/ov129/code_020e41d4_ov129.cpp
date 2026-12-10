@@ -28,7 +28,7 @@
 RiseSwayMarker::RiseSwayMarker() {}
 
 Process *func_ov129_020e5550(void) {
-    return new UnkStruct_020e41d4();
+    return new MultiLivesScene();
 }
 
 void RemoveLifeAndStartMarkerOfCharacter(MultiCharacter *character) {
@@ -39,7 +39,7 @@ void RemoveLifeAndStartMarkerOfCharacter(MultiCharacter *character) {
     RemoveLifeAndStartMarkerAtPos(startPos, character->GetPlayerIndex());
 }
 
-void UnkStruct_020e41d4::ResetForStartCode(s32 restartArg) {
+void MultiLivesScene::ResetForStartCode(s32 restartArg) {
     ShowLocalCharacterIndicator();
     ResetCharacters();
     gCharacterGravityPerScale = 192;
@@ -63,11 +63,11 @@ void UnkStruct_020e41d4::ResetForStartCode(s32 restartArg) {
     ResetScrollAndTimers();
 }
 
-s32 UnkStruct_020e41d4::TryAllowSceneFinish(s32 a) {
+s32 MultiLivesScene::TryAllowSceneFinish(s32 a) {
     return 1;
 }
 
-void UnkStruct_020e41d4::LoadMainBg1ToBg3() {
+void MultiLivesScene::LoadMainBg1ToBg3() {
     void *bg3Chars = LoadFileToHeapAndStoreCache(FILE_VS_STEP_ON_D_2D_MGVS_BG_STEP_ON_NCG_BIN);
     void *bg3Screen = LoadFileToHeapAndStoreCache(FILE_VS_STEP_ON_D_2D_MGVS_BG_STEP_ON_NSC_BIN);
     void *bg2Screen = LoadFileToHeapAndStoreCache(FILE_VS_STEP_ON_D_2D_MGVS_BG_STEP_ON_POLE_NSC_BIN);
@@ -95,7 +95,7 @@ void UnkStruct_020e41d4::LoadMainBg1ToBg3() {
     FreeBlockIfNotNull(backgroundPalette);
 }
 
-s32 UnkStruct_020e41d4::TryInitOnCreate() {
+s32 MultiLivesScene::TryInitOnCreate() {
     void *objChars = LoadFileToHeapAndStoreCache(FILE_VS_STEP_ON_US_D_2D_MGVS_STEP_ON_NCG_BIN);
     void *objPalette = LoadFileToHeapAndStoreCache(FILE_VS_STEP_ON_D_2D_MGVS_STEP_ON_NCL_BIN);
     func_02067258(objChars, OBJ_VRAM_PTR);
@@ -136,7 +136,7 @@ s32 UnkStruct_020e41d4::TryInitOnCreate() {
     return TRUE;
 }
 
-void UnkStruct_020e41d4::AddGravityToCharactersAndScroll() {
+void MultiLivesScene::AddGravityToCharactersAndScroll() {
     s32 scaleSquared = (s32) (((s64) mLaunchGravityScale * mLaunchGravityScale + 0x800) >> 12);
     s32 gravity = (s32) (((s64) scaleSquared * -768 + 0x800) >> 12);
     if (gravity < -10240) {
@@ -165,7 +165,7 @@ void UnkStruct_020e41d4::AddGravityToCharactersAndScroll() {
 s32 data_ov129_02119f20[4] = {0x13, 0x1c, 0x2a, 0x2f};
 Unk0201f3a4B data_ov129_02119f30 = {{func_ov129_020e5550, 0x167, 0x167}, 1, 0xc, data_ov129_02119f20};
 
-void UnkStruct_020e41d4::ResetScrollAndTimers() {
+void MultiLivesScene::ResetScrollAndTimers() {
     mTimer = 120;
     mUnk_1716 = 60;
     mLaunchScaleFrames = 0;
@@ -176,10 +176,10 @@ void UnkStruct_020e41d4::ResetScrollAndTimers() {
     mLaunchGravityScale = 4608;
     mBottomRaise = 1048576;
     mBottomRaiseTarget = 0;
-    mHandlerFunc = &UnkStruct_020e41d4::AdvanceBottomRaiseThenStartLaunch;
+    mHandlerFunc = &MultiLivesScene::AdvanceBottomRaiseThenStartLaunch;
 }
 
-void UnkStruct_020e41d4::AdvanceBottomRaiseThenStartLaunch() {
+void MultiLivesScene::AdvanceBottomRaiseThenStartLaunch() {
     if (ApproachTargetValue(&mTileCycleCounter, 16384, 1024)) {
         mTileCycleCounter = 0;
     }
@@ -201,13 +201,13 @@ void UnkStruct_020e41d4::AdvanceBottomRaiseThenStartLaunch() {
     }
 }
 
-void UnkStruct_020e41d4::EnterUntilAtMostOneHasLives() {
+void MultiLivesScene::EnterUntilAtMostOneHasLives() {
     mTimer = 240;
     mPenMarkers.ShowMarkers(-1);
-    mHandlerFunc = &UnkStruct_020e41d4::AdvanceUntilAtMostOneHasLives;
+    mHandlerFunc = &MultiLivesScene::AdvanceUntilAtMostOneHasLives;
 }
 
-void UnkStruct_020e41d4::AdvanceUntilAtMostOneHasLives() {
+void MultiLivesScene::AdvanceUntilAtMostOneHasLives() {
     if (ApproachTargetValue(&mTileCycleCounter, 16384, 1024)) {
         mTileCycleCounter = 0;
     }
@@ -238,7 +238,7 @@ void UnkStruct_020e41d4::AdvanceUntilAtMostOneHasLives() {
     StartOffscreenAndEnterFinishTimer();
 }
 
-void UnkStruct_020e41d4::StartOffscreenAndEnterFinishTimer() {
+void MultiLivesScene::StartOffscreenAndEnterFinishTimer() {
     SetLowMusicTargetBigStepFlagOn();
     mTimer = 90;
     mPenMarkers.HideMarkers(-1);
@@ -251,17 +251,17 @@ void UnkStruct_020e41d4::StartOffscreenAndEnterFinishTimer() {
         }
     }
     StartRiseOrLowerCharactersOffscreen(livingFlags);
-    mHandlerFunc = &UnkStruct_020e41d4::AdvanceFinishTimerThenEnterResult;
+    mHandlerFunc = &MultiLivesScene::AdvanceFinishTimerThenEnterResult;
 }
 
-void UnkStruct_020e41d4::AdvanceFinishTimerThenEnterResult() {
+void MultiLivesScene::AdvanceFinishTimerThenEnterResult() {
     AdvanceCharactersAndContacts();
     if (ApproachTargetValueHalfword(&mTimer, 0, 1)) {
-        mHandlerFunc = &UnkStruct_020e41d4::AdvanceUntilAllHiddenThenShowResult;
+        mHandlerFunc = &MultiLivesScene::AdvanceUntilAllHiddenThenShowResult;
     }
 }
 
-void UnkStruct_020e41d4::AdvanceUntilAllHiddenThenShowResult() {
+void MultiLivesScene::AdvanceUntilAllHiddenThenShowResult() {
     if (DoAllCharactersHidden()) {
         if (mIconOffsetY == (GetScreenGap() << 12) + 786432) {
             if (mLivesRemaining[gOwnParticipantIndex] != 0) {
@@ -282,15 +282,15 @@ void UnkStruct_020e41d4::AdvanceUntilAllHiddenThenShowResult() {
                     func_ov129_020b91cc(10);
                 }
             }
-            mHandlerFunc = &UnkStruct_020e41d4::NopHandler;
+            mHandlerFunc = &MultiLivesScene::NopHandler;
         }
     }
     AdvanceCharactersAndContacts();
 }
 
-void UnkStruct_020e41d4::NopHandler() {}
+void MultiLivesScene::NopHandler() {}
 
-s32 UnkStruct_020e41d4::AdvanceOnExecute() {
+s32 MultiLivesScene::AdvanceOnExecute() {
     AdvanceLifeLostTimersAndIcons();
     PTR_AT(UnkStruct_020bba38, this, 0x15ac)->func_ov129_020bf920();
     mPenMarkers.AdvanceFollowPensWrapper();
@@ -306,7 +306,7 @@ void SetGlobalLight(void) {
     NNS_G3dGlbLightVector(0, lightVector.x, lightVector.y, lightVector.z);
 }
 
-void UnkStruct_020e41d4::AdvanceLifeLostTimersAndIcons() {
+void MultiLivesScene::AdvanceLifeLostTimersAndIcons() {
     s32 isLastLifeTimerDone = 0;
     for (s32 i = 0; i < 4; i++) {
         if (gParticipantFlags[i] & 2) {
@@ -329,7 +329,7 @@ void UnkStruct_020e41d4::AdvanceLifeLostTimersAndIcons() {
     }
 }
 
-void UnkStruct_020e41d4::DrawLifeIcons() {
+void MultiLivesScene::DrawLifeIcons() {
     s32 livesRemaining;
     s32 iconHorizontal;
     s32 j;
@@ -372,7 +372,7 @@ void UnkStruct_020e41d4::DrawLifeIcons() {
     }
 }
 
-s32 UnkStruct_020e41d4::DrawObject() {
+s32 MultiLivesScene::DrawObject() {
     DrawLifeIcons();
     PTR_AT(UnkStruct_020bba38, this, 0x15ac)->func_ov129_020bf8f0();
     mPenMarkers.DrawMarkers();
@@ -381,7 +381,7 @@ s32 UnkStruct_020e41d4::DrawObject() {
     return 1;
 }
 
-s32 UnkStruct_020e41d4::Release() {
+s32 MultiLivesScene::Release() {
     return 1;
 }
 
@@ -425,8 +425,8 @@ void RiseSwayMarker::DrawLiveItem() {
     DrawEntriesOnLower(data_ov129_0211bd24[3], (mPos.mX + swayOffset) >> 12, mPos.mY >> 12, noValue, noValue);
 }
 
-s32 UnkStruct_020e41d4::TryContinueVBlankWrite() {
-    if (!UnkStruct_020b9ce0::TryContinueVBlankWrite()) {
+s32 MultiLivesScene::TryContinueVBlankWrite() {
+    if (!MultiCameraScene::TryContinueVBlankWrite()) {
         return 0;
     }
     if (gCurrentCameraIndex == 0) {
@@ -467,7 +467,7 @@ s32 UnkStruct_020e41d4::TryContinueVBlankWrite() {
 }
 
 void RemoveLifeAndStartMarkerAtPos(PlaneVector &pos, s16 playerIndex) {
-    UnkStruct_020e41d4 *scene = (UnkStruct_020e41d4 *) gLiveScene;
+    MultiLivesScene *scene = (MultiLivesScene *) gLiveScene;
     UnkStruct_020bba38 *markerSlots = PTR_AT(UnkStruct_020bba38, scene, 0x15ac);
     if (scene->mLivesRemaining[playerIndex] != 0) {
         scene->mLivesRemaining[playerIndex]--;
@@ -478,4 +478,4 @@ void RemoveLifeAndStartMarkerAtPos(PlaneVector &pos, s16 playerIndex) {
 
 RiseSwayMarker::~RiseSwayMarker() {}
 
-inline UnkStruct_020e41d4::~UnkStruct_020e41d4() {}
+inline MultiLivesScene::~MultiLivesScene() {}

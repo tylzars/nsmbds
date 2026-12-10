@@ -1032,45 +1032,45 @@ void *gPairCardImageEntryLists[23] = {gImageEntryLists.mUnk_00,
                                       gImageEntryLists.mUnk_54,
                                       gImageEntryLists.mUnk_58};
 
-static inline Unk020db350Fn0 func_ov128_020dafa0_inline();
-static inline Unk020db350Fn0 func_ov128_020daf80_inline();
-static inline Unk020db350Fn0 func_ov128_020daf3c_inline();
-static inline Unk020db350Fn0 func_ov128_020daf18_inline();
-static inline Unk020db350Fn0 func_ov128_020da330_inline();
-static inline Unk020db350Fn0 func_ov128_020da4c0_inline();
-static inline Unk020db350Fn0 func_ov128_020da198_inline();
-static inline Unk020db350Fn0 func_ov128_020da728_inline();
-static inline Unk020db350Fn0 func_ov128_020da21c_inline();
-static inline Unk020db350Fn0 func_ov128_020dafe8_inline();
-static inline Unk020db350Fn0 func_ov128_020da890_inline();
-static inline Unk020db350Fn0 func_ov128_020da0cc_inline();
+static inline PairSceneVoidNoArgFn func_ov128_020dafa0_inline();
+static inline PairSceneVoidNoArgFn func_ov128_020daf80_inline();
+static inline PairSceneVoidNoArgFn func_ov128_020daf3c_inline();
+static inline PairSceneVoidNoArgFn func_ov128_020daf18_inline();
+static inline PairSceneVoidNoArgFn func_ov128_020da330_inline();
+static inline PairSceneVoidNoArgFn func_ov128_020da4c0_inline();
+static inline PairSceneVoidNoArgFn func_ov128_020da198_inline();
+static inline PairSceneVoidNoArgFn func_ov128_020da728_inline();
+static inline PairSceneVoidNoArgFn func_ov128_020da21c_inline();
+static inline PairSceneVoidNoArgFn func_ov128_020dafe8_inline();
+static inline PairSceneVoidNoArgFn func_ov128_020da890_inline();
+static inline PairSceneVoidNoArgFn func_ov128_020da0cc_inline();
 static inline Unk020db350Fn func_ov128_020d9cac_inline();
 
 static inline Unk020db350Fn func_ov128_020d955c_inline() {
     return &PairScene::func_ov128_020d955c;
 }
 
-static inline Unk020db350Fn0 func_ov128_020da824_inline() {
+static inline PairSceneVoidNoArgFn func_ov128_020da824_inline() {
     return &PairScene::AdvanceDealFirstRow;
 }
 
-static inline Unk020db350Fn0 func_ov128_020da578_inline() {
+static inline PairSceneVoidNoArgFn func_ov128_020da578_inline() {
     return &PairScene::AdvanceOpenRevealCards;
 }
 
-static inline Unk020db350Fn0 func_ov128_020d9f80_inline() {
+static inline PairSceneVoidNoArgFn func_ov128_020d9f80_inline() {
     return &PairScene::AdvanceUntilTouchThenEnd;
 }
 
-static inline Unk020db350Fn0 func_ov128_020da6bc_inline() {
+static inline PairSceneVoidNoArgFn func_ov128_020da6bc_inline() {
     return &PairScene::AdvanceDealFourthRow;
 }
 
-Unk020db350Fn0 gPairStateAdvanceFuncs[5] = {func_ov128_020dafe8_inline(), func_ov128_020dafa0_inline(),
-                                            func_ov128_020daf80_inline(), func_ov128_020daf3c_inline(),
-                                            func_ov128_020daf18_inline()};
+PairSceneVoidNoArgFn gPairStateAdvanceFuncs[5] = {func_ov128_020dafe8_inline(), func_ov128_020dafa0_inline(),
+                                                  func_ov128_020daf80_inline(), func_ov128_020daf3c_inline(),
+                                                  func_ov128_020daf18_inline()};
 
-static inline Unk020db350Fn0 func_ov128_020da434_inline() {
+static inline PairSceneVoidNoArgFn func_ov128_020da434_inline() {
     return &PairScene::AdvanceCardsBackToSlot;
 }
 
@@ -1078,7 +1078,7 @@ static inline Unk020db350Fn func_ov128_020d9dec_inline2() {
     return &PairScene::AdvanceCardToSlot;
 }
 
-static inline Unk020db350Fn0 func_ov128_020da3a8_inline() {
+static inline PairSceneVoidNoArgFn func_ov128_020da3a8_inline() {
     return &PairScene::EnterMatchStateWhenCardsAtSlot;
 }
 
@@ -1086,11 +1086,11 @@ static inline Unk020db350Fn func_ov128_020d9560_inline() {
     return &PairScene::AdvanceMistakeIconFly;
 }
 
-static inline Unk020db350Fn0 func_ov128_020dafa0_inline() {
+static inline PairSceneVoidNoArgFn func_ov128_020dafa0_inline() {
     return &PairScene::AdvanceDealStepAndCards;
 }
 
-static inline Unk020db350Fn0 func_ov128_020da7a4_inline() {
+static inline PairSceneVoidNoArgFn func_ov128_020da7a4_inline() {
     return &PairScene::AdvanceDealSecondRow;
 }
 
@@ -1098,11 +1098,11 @@ static inline Unk020db350Fn func_ov128_020d96d8_inline() {
     return &PairScene::AdvanceMistakeIconWait;
 }
 
-static inline Unk020db350Fn0 func_ov128_020daf80_inline() {
+static inline PairSceneVoidNoArgFn func_ov128_020daf80_inline() {
     return &PairScene::AdvanceCardsAndResolvePair;
 }
 
-static inline Unk020db350Fn0 func_ov128_020daf3c_inline() {
+static inline PairSceneVoidNoArgFn func_ov128_020daf3c_inline() {
     return &PairScene::AdvanceResultStep;
 }
 
@@ -1110,13 +1110,13 @@ static inline Unk020db350Fn func_ov128_020d9c18_inline() {
     return &PairScene::func_ov128_020d9c18;
 }
 
-Unk020db350Fn0 gPairDealStepAdvanceFuncs[10] = {func_ov128_020da890_inline(), func_ov128_020da824_inline(),
-                                                func_ov128_020da7a4_inline(), func_ov128_020da728_inline(),
-                                                func_ov128_020da6bc_inline(), func_ov128_020da578_inline(),
-                                                func_ov128_020da4c0_inline(), func_ov128_020da434_inline(),
-                                                func_ov128_020da3a8_inline(), func_ov128_020da330_inline()};
+PairSceneVoidNoArgFn gPairDealStepAdvanceFuncs[10] = {func_ov128_020da890_inline(), func_ov128_020da824_inline(),
+                                                      func_ov128_020da7a4_inline(), func_ov128_020da728_inline(),
+                                                      func_ov128_020da6bc_inline(), func_ov128_020da578_inline(),
+                                                      func_ov128_020da4c0_inline(), func_ov128_020da434_inline(),
+                                                      func_ov128_020da3a8_inline(), func_ov128_020da330_inline()};
 
-static inline Unk020db350Fn0 func_ov128_020daf18_inline() {
+static inline PairSceneVoidNoArgFn func_ov128_020daf18_inline() {
     return &PairScene::AdvanceCardsAndTimer;
 }
 
@@ -1124,18 +1124,18 @@ static inline Unk020db350Fn func_ov128_020d9a70_inline() {
     return &PairScene::AdvanceCardSlideOff;
 }
 
-static inline Unk020db350Fn0 func_ov128_020da330_inline() {
+static inline PairSceneVoidNoArgFn func_ov128_020da330_inline() {
     return &PairScene::AdvanceTimerThenEnterMatchState;
 }
 
-static inline Unk020db350Fn0 func_ov128_020da4c0_inline() {
+static inline PairSceneVoidNoArgFn func_ov128_020da4c0_inline() {
     return &PairScene::AdvanceCloseRevealCards;
 }
 
-Unk020db350Fn0 gPairResultStepAdvanceFuncs[4] = {func_ov128_020da21c_inline(), func_ov128_020da198_inline(),
-                                                 func_ov128_020da0cc_inline(), func_ov128_020d9f80_inline()};
+PairSceneVoidNoArgFn gPairResultStepAdvanceFuncs[4] = {func_ov128_020da21c_inline(), func_ov128_020da198_inline(),
+                                                       func_ov128_020da0cc_inline(), func_ov128_020d9f80_inline()};
 
-static inline Unk020db350Fn0 func_ov128_020da198_inline() {
+static inline PairSceneVoidNoArgFn func_ov128_020da198_inline() {
     return &PairScene::AdvanceTimerThenStartAddAmount;
 }
 
@@ -1143,11 +1143,11 @@ static inline Unk020db350Fn func_ov128_020d9c1c_inline() {
     return &PairScene::AdvanceCardOpen;
 }
 
-static inline Unk020db350Fn0 func_ov128_020da728_inline() {
+static inline PairSceneVoidNoArgFn func_ov128_020da728_inline() {
     return &PairScene::AdvanceDealThirdRow;
 }
 
-static inline Unk020db350Fn0 func_ov128_020da21c_inline() {
+static inline PairSceneVoidNoArgFn func_ov128_020da21c_inline() {
     return &PairScene::AdvanceResultTimerThenChangeTally;
 }
 
@@ -1155,7 +1155,7 @@ static inline Unk020db350Fn func_ov128_020d9b90_inline() {
     return &PairScene::AdvanceCardClose;
 }
 
-static inline Unk020db350Fn0 func_ov128_020dafe8_inline() {
+static inline PairSceneVoidNoArgFn func_ov128_020dafe8_inline() {
     return &PairScene::SetupCardsAndEnterDealState;
 }
 
@@ -1168,11 +1168,11 @@ Unk020db350Fn gPairCardStateAdvanceFuncs[7] = {func_ov128_020d9dec_inline2(), fu
                                                func_ov128_020d9c18_inline(),  func_ov128_020d9b90_inline(),
                                                func_ov128_020d9a70_inline()};
 
-static inline Unk020db350Fn0 func_ov128_020da890_inline() {
+static inline PairSceneVoidNoArgFn func_ov128_020da890_inline() {
     return &PairScene::StartDealSequence;
 }
 
-static inline Unk020db350Fn0 func_ov128_020da0cc_inline() {
+static inline PairSceneVoidNoArgFn func_ov128_020da0cc_inline() {
     return &PairScene::OpenRemainingCardsAndShowPrompt;
 }
 

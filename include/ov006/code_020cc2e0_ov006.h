@@ -5,7 +5,7 @@
 
 struct ProcessKind;
 
-class UnkStruct_020cc300 : public UnkStruct_020137b8 {
+class UnkStruct_020cc300 : public ScreenTransitionProcess {
 public:
     UnkStruct_020cc300() {}
     virtual ~UnkStruct_020cc300() {}

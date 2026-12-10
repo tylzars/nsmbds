@@ -137,12 +137,12 @@ s32 UnkStruct_021087ac::TryInitOnCreate() {
             if ((u8) i == 255) {
                 firstCameraPtr = gFirstCamera;
             } else {
-                firstCameraPtr = &((UnkStruct_020b9ce0 *) gLiveScene)->mCameras[(u8) i * 2];
+                firstCameraPtr = &((MultiCameraScene *) gLiveScene)->mCameras[(u8) i * 2];
             }
             if ((u8) i == 255) {
                 secondCameraPtr = gSecondCamera;
             } else {
-                secondCameraPtr = &((UnkStruct_020b9ce0 *) gLiveScene)->mCameras[(u8) i * 2 + 1];
+                secondCameraPtr = &((MultiCameraScene *) gLiveScene)->mCameras[(u8) i * 2 + 1];
             }
             if (GetTeamOfPlayer(i) == 0) {
                 s32 firstCameraOffset = (data_ov129_0211b5ac >> 1) + 97 << 12;
@@ -408,7 +408,7 @@ s32 UnkStruct_021087ac::Release() {
 }
 
 s32 UnkStruct_021087ac::TryContinueVBlankWrite() {
-    if (UnkStruct_020b9ce0::TryContinueVBlankWrite() == 0) {
+    if (MultiCameraScene::TryContinueVBlankWrite() == 0) {
         return 0;
     }
     if (gCurrentCameraIndex == 0) {

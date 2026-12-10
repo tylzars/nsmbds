@@ -19,7 +19,7 @@ struct Unk020cd118 {
 #define ENTRY_MENU_PROCESS_ROW_CHOICE 4
 #define ENTRY_MENU_PROCESS_ROW_KEY_SETTING 7
 #define ENTRY_MENU_PROCESS_ROW_LIVES 11
-class EntryMenuProcess : public UnkStruct_020137b8 {
+class EntryMenuProcess : public ScreenTransitionProcess {
 public:
     EntryMenuProcess() {}
     virtual ~EntryMenuProcess() {}

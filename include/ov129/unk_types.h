@@ -178,10 +178,10 @@ public:
     /* 188 */ UnkStruct_02023180 mEmitterManagers;
 };
 
-class UnkStruct_020b9ce0 : public UnkStruct_020b9698 {
+class MultiCameraScene : public UnkStruct_020b9698 {
 public:
-    UnkStruct_020b9ce0();
-    virtual ~UnkStruct_020b9ce0();
+    MultiCameraScene();
+    virtual ~MultiCameraScene();
     virtual s32 TryPassCreateGate();
     virtual void ProcessCreateResult(s32 a);
     virtual void ProcessDeleteResult(s32 a);
@@ -1455,8 +1455,8 @@ extern s32 gMultiChainCount;
 
 class MultiChain;
 typedef void (MultiChain::*Unk020e0b50Fn)();
-class UnkStruct_020e0a30;
-typedef void (UnkStruct_020e0a30::*Unk020e0a30Fn)();
+class MultiChainScene;
+typedef void (MultiChainScene::*Unk020e0a30Fn)();
 extern void *data_ov129_0211bd24[];
 extern void *data_ov129_0211bccc[];
 extern const s16 gMultiMoveKindByLatestValue[];

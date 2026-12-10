@@ -602,7 +602,7 @@ void UnkStruct_020e58d4::DrawLiveItem() {
 }
 
 s32 UnkStruct_020e561c::TryContinueVBlankWrite() {
-    if (!UnkStruct_020b9ce0::TryContinueVBlankWrite()) {
+    if (!MultiCameraScene::TryContinueVBlankWrite()) {
         return 0;
     }
     if (gCurrentCameraIndex == 0) {

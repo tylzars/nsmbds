@@ -14,7 +14,7 @@ class Process;
 struct ProcessKind;
 struct ProcessKindRecord;
 
-class CourseIntroScreen : public UnkStruct_020137b8 {
+class CourseIntroScreen : public ScreenTransitionProcess {
 public:
     CourseIntroScreen();
     virtual ~CourseIntroScreen();

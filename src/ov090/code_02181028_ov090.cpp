@@ -457,7 +457,7 @@ s32 RideHeightMushroom::TryInitOnCreate() {
     mMovesBothWays = movesBothWays;
     mDrawFunc = func_ov090_02181028_inline15();
     mCurrentFunc = 0;
-    if (data_ov000_020ca2cc.mUnk_00 != 0) {
+    if (gCreationFlagMask.mUnk_00 != 0) {
         mIsFlagControlled = 1;
         SetCurrentFunc(func_ov090_02181028_inline16(), 0);
     } else {

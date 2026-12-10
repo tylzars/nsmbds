@@ -30,52 +30,52 @@
 s32 data_ov129_02119c8c[4] = {0x16, 0x25, 0xf, 0x2f};
 Unk0201f3a4B data_ov129_02119c9c = {{func_ov129_020e093c, 0x16c, 0x16c}, 2, 0xf, data_ov129_02119c8c};
 static inline const Unk020def04Fn &data_ov129_02119c84_inline() {
-    return &UnkStruct_020def04::EnterUntilCycleDone;
+    return &MultiRingPieceScene::EnterUntilCycleDone;
 }
 
 static inline const Unk020def04Fn &data_ov129_02119c7c_inline() {
-    return &UnkStruct_020def04::AdvanceUntilCycleDone;
+    return &MultiRingPieceScene::AdvanceUntilCycleDone;
 }
 
 static inline const Unk020def04Fn &data_ov129_02119c74_inline() {
-    return &UnkStruct_020def04::StartNextPlayer;
+    return &MultiRingPieceScene::StartNextPlayer;
 }
 
 static inline const Unk020def04Fn &data_ov129_02119c6c_inline() {
-    return &UnkStruct_020def04::AdvanceDraggingAndTakePieces;
+    return &MultiRingPieceScene::AdvanceDraggingAndTakePieces;
 }
 
 static inline const Unk020def04Fn &data_ov129_02119c64_inline() {
-    return &UnkStruct_020def04::StartRankMessage;
+    return &MultiRingPieceScene::StartRankMessage;
 }
 
 static inline const Unk020def04Fn &data_ov129_02119c44_inline() {
-    return &UnkStruct_020def04::StartResultTimerAndAdjustCounters;
+    return &MultiRingPieceScene::StartResultTimerAndAdjustCounters;
 }
 
 static inline const Unk020def04Fn &data_ov129_02119c54_inline() {
-    return &UnkStruct_020def04::NopHandler;
+    return &MultiRingPieceScene::NopHandler;
 }
 
 static inline const Unk020def04Fn &data_ov129_02119c4c_inline() {
-    return &UnkStruct_020def04::AdvanceTimerThenNextRoundOrEnd;
+    return &MultiRingPieceScene::AdvanceTimerThenNextRoundOrEnd;
 }
 
 static inline const Unk020def04Fn &data_ov129_02119c5c_inline() {
-    return &UnkStruct_020def04::StartNextPlayer;
+    return &MultiRingPieceScene::StartNextPlayer;
 }
 
 static inline const Unk020def04Fn &data_ov129_02119c3c_inline() {
-    return &UnkStruct_020def04::StartNextPlayer;
+    return &MultiRingPieceScene::StartNextPlayer;
 }
 
 RingPiece::RingPiece() {}
 
 Process *func_ov129_020e093c(void) {
-    return new UnkStruct_020def04();
+    return new MultiRingPieceScene();
 }
 
-s32 UnkStruct_020def04::TryInitOnCreate() {
+s32 MultiRingPieceScene::TryInitOnCreate() {
     func_02006674(1);
     reg_G2_BG2CNT = (reg_G2_BG2CNT & 0x43) | 0x1414;
     reg_G2_BG2CNT = reg_G2_BG2CNT & ~0x40;
@@ -138,7 +138,7 @@ s32 UnkStruct_020def04::TryInitOnCreate() {
     return TRUE;
 }
 
-s32 UnkStruct_020def04::AdvanceOnExecute() {
+s32 MultiRingPieceScene::AdvanceOnExecute() {
     mEntriesAndCounters.AdvanceBlinkingAndOffsetMove();
     mPlayerCycle.AdvanceCycleToTargetPlayer();
     mFirstPieceSequence.AdvanceImage();
@@ -164,7 +164,7 @@ s32 UnkStruct_020def04::AdvanceOnExecute() {
     return 1;
 }
 
-s32 UnkStruct_020def04::DrawObject() {
+s32 MultiRingPieceScene::DrawObject() {
     mPlayerCycle.DrawCurrentPlayer();
     mEntriesAndCounters.DrawEntriesAndCounters();
     if (mIsRoundShown == 1) {
@@ -257,7 +257,7 @@ s32 UnkStruct_020def04::DrawObject() {
     return 1;
 }
 
-void UnkStruct_020def04::ResetForStartCode(s32 restartArg) {
+void MultiRingPieceScene::ResetForStartCode(s32 restartArg) {
     if (restartArg == -1) {
         mCycleCount = 0;
         mRoundIndex = 0;
@@ -348,7 +348,7 @@ void UnkStruct_020def04::ResetForStartCode(s32 restartArg) {
     mNextPlayerTimer = 0;
 }
 
-void UnkStruct_020def04::AdvanceFallingPieces() {
+void MultiRingPieceScene::AdvanceFallingPieces() {
     mAreAllPiecesGone = 1;
     for (s32 i = 0; i < 21; i++) {
         if (mPieces[i].mIsActive == 0) {
@@ -379,7 +379,7 @@ void UnkStruct_020def04::AdvanceFallingPieces() {
     }
 }
 
-void UnkStruct_020def04::ReplaceShownKind(s32 kind) {
+void MultiRingPieceScene::ReplaceShownKind(s32 kind) {
     if (mShownKind >= 0) {
         RemoveButtonsOfKind(mShownKind);
     }
@@ -390,7 +390,7 @@ void UnkStruct_020def04::ReplaceShownKind(s32 kind) {
     OpenButton(mShownKind, 128, 24, 0, -1, 16);
 }
 
-BOOL UnkStruct_020def04::IsTouchPressedInNextPlayerBox() {
+BOOL MultiRingPieceScene::IsTouchPressedInNextPlayerBox() {
     if (mPiecesRemaining <= 0) {
         return 0;
     }
@@ -424,19 +424,19 @@ BOOL UnkStruct_020def04::IsTouchPressedInNextPlayerBox() {
     return 0;
 }
 
-void UnkStruct_020def04::EnterUntilCycleDone() {
+void MultiRingPieceScene::EnterUntilCycleDone() {
     mCycleCount += 1;
     mHandlerFunc = data_ov129_02119c7c_inline();
 }
 
-void UnkStruct_020def04::AdvanceUntilCycleDone() {
+void MultiRingPieceScene::AdvanceUntilCycleDone() {
     BOOL isCycleDone = mPlayerCycle.mTimer < 0;
     if (isCycleDone) {
         mHandlerFunc = data_ov129_02119c74_inline();
     }
 }
 
-void UnkStruct_020def04::StartNextPlayer() {
+void MultiRingPieceScene::StartNextPlayer() {
     if (mPiecesTakenCount > 0) {
         mUnk_23fe = 0;
     }
@@ -457,7 +457,7 @@ void UnkStruct_020def04::StartNextPlayer() {
     mHandlerFunc = data_ov129_02119c6c_inline();
 }
 
-void UnkStruct_020def04::AdvanceDraggingAndTakePieces() {
+void MultiRingPieceScene::AdvanceDraggingAndTakePieces() {
     u8 touchPixelTop;
     if (mNextPlayerTimer > 0) {
         mNextPlayerTimer -= 1;
@@ -623,7 +623,7 @@ void UnkStruct_020def04::AdvanceDraggingAndTakePieces() {
     AdvanceFallingPieces();
 }
 
-void UnkStruct_020def04::StartResultTimerAndAdjustCounters() {
+void MultiRingPieceScene::StartResultTimerAndAdjustCounters() {
     mResultTimer = 120;
     mUnk_2400 = 0;
     mUnk_23ff = 1;
@@ -649,7 +649,7 @@ void UnkStruct_020def04::StartResultTimerAndAdjustCounters() {
     }
 }
 
-void UnkStruct_020def04::AdvanceTimerThenNextRoundOrEnd() {
+void MultiRingPieceScene::AdvanceTimerThenNextRoundOrEnd() {
     u32 randomValue;
     if (mResultTimer > 0) {
         mResultTimer -= 1;
@@ -668,7 +668,7 @@ void UnkStruct_020def04::AdvanceTimerThenNextRoundOrEnd() {
     AdvanceFallingPieces();
 }
 
-void UnkStruct_020def04::StartRankMessage() {
+void MultiRingPieceScene::StartRankMessage() {
     mUnk_23ff = 0;
     mEntriesAndCounters.StartOffsetMove(163840);
     ReplaceShownKind(-1);
@@ -691,9 +691,9 @@ void UnkStruct_020def04::StartRankMessage() {
     mHandlerFunc = data_ov129_02119c54_inline();
 }
 
-void UnkStruct_020def04::NopHandler() {}
+void MultiRingPieceScene::NopHandler() {}
 
-BOOL UnkStruct_020def04::DoesAnotherRoundRemain() {
+BOOL MultiRingPieceScene::DoesAnotherRoundRemain() {
     u32 roundLimit = 3;
     switch (data_ov130_02139600) {
         case 1:
@@ -708,4 +708,4 @@ BOOL UnkStruct_020def04::DoesAnotherRoundRemain() {
 
 RingPiece::~RingPiece() {}
 
-inline UnkStruct_020def04::~UnkStruct_020def04() {}
+inline MultiRingPieceScene::~MultiRingPieceScene() {}

@@ -5,7 +5,7 @@
 
 struct ProcessKind;
 
-class TwoPlayerCourseIntroScreen : public UnkStruct_020137b8 {
+class TwoPlayerCourseIntroScreen : public ScreenTransitionProcess {
 public:
     TwoPlayerCourseIntroScreen();
     virtual ~TwoPlayerCourseIntroScreen();

@@ -90,7 +90,7 @@ extern WorldPair gWorldPairs[9];
 
 // WorldMapScene: the process of the world map screen; it creates the camera, the map object and the node marker process
 // and runs one of five state handlers chosen by gState.
-class WorldMapScene : public UnkStruct_020137b8 {
+class WorldMapScene : public ScreenTransitionProcess {
 public:
     WorldMapScene() {}
     virtual ~WorldMapScene();

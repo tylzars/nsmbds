@@ -18,99 +18,99 @@
 #include "main/code_020204d0.h"
 #include "code_02044cc8.h"
 
-static inline Unk02179194Fn func_ov068_021759a0_inline14() {
+static inline MetFn func_ov068_021759a0_inline14() {
     return &Met::AdvanceFlipFacingAndRotateYaw;
 }
 
-static inline Unk02179194Fn func_ov068_021759a0_inline5() {
+static inline MetFn func_ov068_021759a0_inline5() {
     return &Met::AdvanceMoveAlongCeiling;
 }
 
-static inline Unk02179194Fn func_ov068_021759a0_inline24() {
+static inline MetFn func_ov068_021759a0_inline24() {
     return &Met::AdvanceUpsideDownUntilRecovered;
 }
 
-static inline Unk02179194Fn func_ov068_021759a0_inline9() {
+static inline MetFn func_ov068_021759a0_inline9() {
     return &Met::AdvanceUpsideDownUntilRecovered;
 }
 
-static inline Unk02179194Fn func_ov068_021759a0_inline23() {
+static inline MetFn func_ov068_021759a0_inline23() {
     return &Met::AdvanceUpsideDownUntilRecovered;
 }
 
-static inline Unk02179194Fn func_ov068_021759a0_inline20() {
+static inline MetFn func_ov068_021759a0_inline20() {
     return &Met::AdvanceMoveOnGround;
 }
 
-static inline Unk02179194Fn func_ov068_021759a0_inline11() {
+static inline MetFn func_ov068_021759a0_inline11() {
     return &Met::AdvanceMoveAlongCeiling;
 }
 
-static inline Unk02179194Fn func_ov068_021759a0_inline10() {
+static inline MetFn func_ov068_021759a0_inline10() {
     return &Met::AdvanceMoveOnGround;
 }
 
-static inline Unk02179194Fn func_ov068_021759a0_inline1() {
+static inline MetFn func_ov068_021759a0_inline1() {
     return &Met::AdvanceFlipFacingAndRotateYaw;
 }
 
-static inline Unk02179194Fn func_ov068_021759a0_inline2() {
+static inline MetFn func_ov068_021759a0_inline2() {
     return &Met::AdvanceUpsideDownUntilRecovered;
 }
 
-static inline Unk02179194Fn func_ov068_021759a0_inline3() {
+static inline MetFn func_ov068_021759a0_inline3() {
     return &Met::AdvanceFlipFacingAndRotateYaw;
 }
 
-static inline Unk02179194Fn func_ov068_021759a0_inline18() {
+static inline MetFn func_ov068_021759a0_inline18() {
     return &Met::AdvanceFlipFacingAndRotateYaw;
 }
 
-static inline Unk02179194Fn func_ov068_021759a0_inline15() {
+static inline MetFn func_ov068_021759a0_inline15() {
     return &Met::AdvanceMoveAlongCeiling;
 }
 
-static inline Unk02179194Fn func_ov068_021759a0_inline21() {
+static inline MetFn func_ov068_021759a0_inline21() {
     return &Met::AdvanceMoveAlongCeiling;
 }
 
-static inline Unk02179194Fn func_ov068_021759a0_inline6() {
+static inline MetFn func_ov068_021759a0_inline6() {
     return &Met::AdvanceUpsideDownUntilRecovered;
 }
 
-static inline Unk02179194Fn func_ov068_021759a0_inline16() {
+static inline MetFn func_ov068_021759a0_inline16() {
     return &Met::AdvanceUpsideDownUntilRecovered;
 }
 
-static inline Unk02179194Fn func_ov068_021759a0_inline22() {
+static inline MetFn func_ov068_021759a0_inline22() {
     return &Met::AdvanceFlipFacingAndRotateYaw;
 }
 
-static inline Unk02179194Fn func_ov068_021759a0_inline8() {
+static inline MetFn func_ov068_021759a0_inline8() {
     return &Met::AdvanceMoveOnGround;
 }
 
-static inline Unk02179194Fn func_ov068_021759a0_inline17() {
+static inline MetFn func_ov068_021759a0_inline17() {
     return &Met::AdvanceMoveOnGround;
 }
 
-static inline Unk02179194Fn func_ov068_021759a0_inline7() {
+static inline MetFn func_ov068_021759a0_inline7() {
     return &Met::AdvanceMoveOnGround;
 }
 
-static inline Unk02179194Fn func_ov068_021759a0_inline19() {
+static inline MetFn func_ov068_021759a0_inline19() {
     return &Met::AdvanceUpsideDownUntilRecovered;
 }
 
-static inline Unk02179194Fn func_ov068_021759a0_inline12() {
+static inline MetFn func_ov068_021759a0_inline12() {
     return &Met::AdvanceMoveAlongCeiling;
 }
 
-static inline Unk02179194Fn func_ov068_021759a0_inline13() {
+static inline MetFn func_ov068_021759a0_inline13() {
     return &Met::AdvanceMoveOnGround;
 }
 
-static inline Unk02179194Fn func_ov068_021759a0_inline4() {
+static inline MetFn func_ov068_021759a0_inline4() {
     return &Met::AdvanceFlipFacingAndRotateYaw;
 }
 
@@ -120,7 +120,7 @@ Process *CreateMet(void) {
     return new Met;
 }
 
-BOOL Met::SetCurrentFunc(Unk02179194Fn newFunc, s32 b) {
+BOOL Met::SetCurrentFunc(MetFn newFunc, s32 b) {
     if (mCurrentFunc != newFunc || b != 0) {
         if (mCurrentFunc != 0) {
             mCurrentFuncStep = -1;
@@ -175,7 +175,7 @@ BOOL Met::AdvanceMoveOnGround(s32 a) {
 }
 
 void Met::StartSlideFromStriker(ReactiveObject *striker) {
-    Unk02179194Fn shellFunc = func_ov068_021759a0_inline2();
+    MetFn shellFunc = func_ov068_021759a0_inline2();
     BOOL isShellFunc = mCurrentFunc == shellFunc;
     if (isShellFunc != 0) {
         ReactiveObject::StartSlideFromStriker(striker);
@@ -260,7 +260,7 @@ BOOL Met::AdvanceMoveAlongCeiling(s32 a) {
 
 void Met::StartSlide() {
     ReactiveObject::StartSlide();
-    Unk02179194Fn ceilingFunc = func_ov068_021759a0_inline5();
+    MetFn ceilingFunc = func_ov068_021759a0_inline5();
     BOOL isCeilingFunc = mCurrentFunc == ceilingFunc;
     if (isCeilingFunc != 0) {
         mUndersideBounds.mFlags = mUndersideBounds.mFlags | 0x2400000;
@@ -505,7 +505,7 @@ s32 Met::TryInitOnCreate() {
 BOOL Met::AdvanceNormalState() {
     AdvanceUpsideDownPitchAndFunc(0);
     RefreshFallSlowdownAndAddRipple(-0x300);
-    Unk02179194Fn f = func_ov068_021759a0_inline12();
+    MetFn f = func_ov068_021759a0_inline12();
     BOOL e = mCurrentFunc == f;
     if (e != 0) {
         mVerticalTarget = 0x4000;
@@ -516,20 +516,20 @@ BOOL Met::AdvanceNormalState() {
 
 void Met::ResolveContactWithPlayer(Collider *collider, ReactiveObject *otherObject) {
     u8 contactSide = ((mCollider.mHalfOverlapColumns[0] & 0x80000000) >> 31) ^ 1;
-    Unk02179194Fn groundFunc = func_ov068_021759a0_inline13();
+    MetFn groundFunc = func_ov068_021759a0_inline13();
     BOOL isGroundFunc = mCurrentFunc == groundFunc;
     if (isGroundFunc) {
         goto hit;
     }
     {
-        Unk02179194Fn flipFacingFunc = func_ov068_021759a0_inline14();
+        MetFn flipFacingFunc = func_ov068_021759a0_inline14();
         BOOL isFlipFacingFunc = mCurrentFunc == flipFacingFunc;
         if (isFlipFacingFunc) {
             goto hit;
         }
     }
     {
-        Unk02179194Fn ceilingFunc = func_ov068_021759a0_inline15();
+        MetFn ceilingFunc = func_ov068_021759a0_inline15();
         BOOL isCeilingFunc = mCurrentFunc == ceilingFunc;
         if (isCeilingFunc == 0) {
             goto miss;
@@ -552,7 +552,7 @@ hit: {
         if (mFacing != contactSide) {
             return;
         }
-        Unk02179194Fn sameGroundFunc = func_ov068_021759a0_inline17();
+        MetFn sameGroundFunc = func_ov068_021759a0_inline17();
         BOOL isSameGroundFunc = mCurrentFunc == sameGroundFunc;
         if (isSameGroundFunc == 0) {
             return;
@@ -564,7 +564,7 @@ hit: {
     return;
 }
 miss: {
-    Unk02179194Fn shellFunc = func_ov068_021759a0_inline19();
+    MetFn shellFunc = func_ov068_021759a0_inline19();
     BOOL isShellFunc = mCurrentFunc == shellFunc;
     if (isShellFunc == 0) {
         return;
@@ -597,10 +597,10 @@ BOOL Met::TryResolveContactAndSetFacing(ReactiveObject *otherObject) {
 
 void Met::ResolveEnemyContact(Collider *collider, ReactiveObject *otherObject) {
     s32 contactDirection = mCollider.mHalfOverlapColumns[4];
-    Unk02179194Fn groundFunc = func_ov068_021759a0_inline20();
+    MetFn groundFunc = func_ov068_021759a0_inline20();
     BOOL isGroundFunc = mCurrentFunc == groundFunc;
     if (isGroundFunc == 0) {
-        Unk02179194Fn ceilingFunc = func_ov068_021759a0_inline21();
+        MetFn ceilingFunc = func_ov068_021759a0_inline21();
         BOOL isCeilingFunc = mCurrentFunc == ceilingFunc;
         if (isCeilingFunc == 0) {
             return;

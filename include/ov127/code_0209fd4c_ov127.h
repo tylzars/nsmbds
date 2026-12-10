@@ -8,7 +8,7 @@
 struct FloaterParams;
 
 class Floater;
-typedef void (Floater::*Unk020a04a4Fn)();
+typedef void (Floater::*FloaterFn)();
 
 #define FLOATER_PATTERN_KIND_REFLECT_VERTICALLY 2
 #define FLOATER_PATTERN_KIND_REFLECT_IN_FIXED_BOX 3
@@ -77,7 +77,7 @@ public:
     /* 24 */ s32 mHomePosY;
     /* 28 */ s32 mHomePosZ;
     /* 2c */ s32 mPatternKind;
-    /* 30 */ Unk020a04a4Fn mHandlerFunc;
+    /* 30 */ FloaterFn mHandlerFunc;
     /* 38 */ ModelRenderDefaultScaleAnimation mModel;
     /* e4 */ Vector mPos;
     /* f4 */ Vector mVelocity;

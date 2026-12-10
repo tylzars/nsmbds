@@ -39,8 +39,8 @@ u8 GetShapeIndexForCharacter(s32 character) {
     return gCharacterShapeIndices[character];
 }
 
-UnkStruct_020137b8::UnkStruct_020137b8() {
-    UnkStruct_020137b8 *p;
+ScreenTransitionProcess::ScreenTransitionProcess() {
+    ScreenTransitionProcess *p;
 
     p = this;
     p->mGateBlockFlags |= PROCESS_FLAG_BLOCK_CHILD_EXECUTE;
@@ -50,7 +50,7 @@ UnkStruct_020137b8::UnkStruct_020137b8() {
     data_02088f34 = 0;
 }
 
-UnkStruct_020137b8::~UnkStruct_020137b8() {
+ScreenTransitionProcess::~ScreenTransitionProcess() {
     if (data_02088f34 != 0) {
         if (func_020137b8_inline5()) {
             if (func_02046c5c() != 0) {
@@ -72,7 +72,7 @@ UnkStruct_020137b8::~UnkStruct_020137b8() {
     }
 }
 
-s32 UnkStruct_020137b8::TryPassCreateGate() {
+s32 ScreenTransitionProcess::TryPassCreateGate() {
     if (Process::TryPassCreateGate() == 0) {
         return 0;
     }
@@ -84,7 +84,7 @@ s32 UnkStruct_020137b8::TryPassCreateGate() {
     return 1;
 }
 
-void UnkStruct_020137b8::ProcessCreateResult(s32 b) {
+void ScreenTransitionProcess::ProcessCreateResult(s32 b) {
     UploadObjPltt(mUnk_5c, mUnk_60, 1);
     if (b == 2) {
         gScreenTransition = &gScreenTransitionHolder.mScreenTransition;
@@ -92,7 +92,7 @@ void UnkStruct_020137b8::ProcessCreateResult(s32 b) {
     EndOnFailedCreateProcess::ProcessCreateResult(b);
 }
 
-s32 UnkStruct_020137b8::TryPassDeleteGate() {
+s32 ScreenTransitionProcess::TryPassDeleteGate() {
     if (this->Process::TryPassDeleteGate() == 0) {
         return 0;
     }
@@ -100,7 +100,7 @@ s32 UnkStruct_020137b8::TryPassDeleteGate() {
     return 1;
 }
 
-void UnkStruct_020137b8::ProcessDeleteResult(s32 b) {
+void ScreenTransitionProcess::ProcessDeleteResult(s32 b) {
     if (b == 2) {
         data_0203bd28 = 0;
     }
@@ -119,7 +119,7 @@ static inline BOOL func_020137b8_inline5() {
     return func_020137b8_inline4() && gConnectionState != 8;
 }
 
-s32 UnkStruct_020137b8::TryPassExecuteGate() {
+s32 ScreenTransitionProcess::TryPassExecuteGate() {
     s32 i;
 
     if (this->Process::TryPassExecuteGate() == 0) {
@@ -169,11 +169,11 @@ s32 UnkStruct_020137b8::TryPassExecuteGate() {
     return 1;
 }
 
-void UnkStruct_020137b8::ProcessExecuteResult(s32 a) {
+void ScreenTransitionProcess::ProcessExecuteResult(s32 a) {
     Process::ProcessExecuteResult(a);
 }
 
-s32 UnkStruct_020137b8::TryPassDrawGate() {
+s32 ScreenTransitionProcess::TryPassDrawGate() {
     if (this->Process::TryPassDrawGate() == 0) {
         return 0;
     }
@@ -181,7 +181,7 @@ s32 UnkStruct_020137b8::TryPassDrawGate() {
     return 1;
 }
 
-void UnkStruct_020137b8::ProcessDrawResult(s32 a) {
+void ScreenTransitionProcess::ProcessDrawResult(s32 a) {
     Process::ProcessDrawResult(a);
 }
 

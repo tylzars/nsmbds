@@ -11,10 +11,10 @@ public:
     virtual ~VirtualRoot();
 };
 
-class UnkStruct_02023a8c : public VirtualRoot {
+class BrightnessFade : public VirtualRoot {
 public:
-    UnkStruct_02023a8c();
-    virtual ~UnkStruct_02023a8c();
+    BrightnessFade();
+    virtual ~BrightnessFade();
     virtual void UpdateFade();
     virtual s32 StartFadeIn(s32 a, s32 b);
     virtual s32 StartFadeOut(s32 a, s32 b);
@@ -29,7 +29,7 @@ public:
     /* 08 */ s32 mUnk_08;
 };
 
-class UnkStruct_02023920 : public UnkStruct_02023a8c {
+class UnkStruct_02023920 : public BrightnessFade {
 public:
     UnkStruct_02023920();
     virtual ~UnkStruct_02023920();
@@ -47,7 +47,7 @@ public:
     u32 mUnk_04;
 };
 
-extern UnkStruct_02023a8c *data_0208b614;
+extern BrightnessFade *data_0208b614;
 extern s32 data_0208b600;
 extern s32 data_0208b60c;
 extern Unk020247c8 *gOamBufferFirstScreen;

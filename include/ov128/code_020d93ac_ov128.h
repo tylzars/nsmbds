@@ -78,10 +78,10 @@ extern u16 gCardSlotsSixteen[];
 extern u16 gCardSlotsTwenty[];
 extern s32 data_ov128_020ff744[];
 
-typedef void (PairScene::*Unk020db350Fn0)();
-extern Unk020db350Fn0 gPairResultStepAdvanceFuncs[];
-extern Unk020db350Fn0 gPairStateAdvanceFuncs[];
-extern Unk020db350Fn0 gPairDealStepAdvanceFuncs[];
+typedef void (PairScene::*PairSceneVoidNoArgFn)();
+extern PairSceneVoidNoArgFn gPairResultStepAdvanceFuncs[];
+extern PairSceneVoidNoArgFn gPairStateAdvanceFuncs[];
+extern PairSceneVoidNoArgFn gPairDealStepAdvanceFuncs[];
 extern Unk0201f3a4B gPairSceneRecord;
 
 class PairScene : public CameraScene {

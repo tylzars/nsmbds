@@ -31,28 +31,28 @@
 
 static inline Unk020a8d20Fn data_ov000_020c6f50_inline();
 static inline Unk020a8d20Fn data_ov000_020c6f48_inline();
-static inline Unk020a6c28VFn data_ov000_020c6f60_inline();
-static inline Unk020a6c28VFn data_ov000_020c6f20_inline();
-static inline Unk020a6c28VFn data_ov000_020c6f18_inline();
+static inline TileContactVoidNoArgFn data_ov000_020c6f60_inline();
+static inline TileContactVoidNoArgFn data_ov000_020c6f20_inline();
+static inline TileContactVoidNoArgFn data_ov000_020c6f18_inline();
 static inline Unk020a8d20Fn data_ov000_020c6fa0_inline();
 static inline Unk020a8d20Fn data_ov000_020c6f90_inline();
-static inline Unk020a6c28VFn data_ov000_020c6f40_inline();
-static inline Unk020a6c28VFn data_ov000_020c6fe8_inline();
-static inline Unk020a6c28VFn data_ov000_020c6f28_inline();
-static inline Unk020a6c28VFn data_ov000_020c6ff8_inline();
-static inline Unk020a6c28VFn data_ov000_020c6f88_inline();
-static inline Unk020a6c28VFn data_ov000_020c6fc8_inline();
-static inline Unk020a6c28VFn data_ov000_020c6fb8_inline();
+static inline TileContactVoidNoArgFn data_ov000_020c6f40_inline();
+static inline TileContactVoidNoArgFn data_ov000_020c6fe8_inline();
+static inline TileContactVoidNoArgFn data_ov000_020c6f28_inline();
+static inline TileContactVoidNoArgFn data_ov000_020c6ff8_inline();
+static inline TileContactVoidNoArgFn data_ov000_020c6f88_inline();
+static inline TileContactVoidNoArgFn data_ov000_020c6fc8_inline();
+static inline TileContactVoidNoArgFn data_ov000_020c6fb8_inline();
 static inline Unk020a8d20Fn data_ov000_020c6f98_inline();
-static inline Unk020a6c28VFn data_ov000_020c6f30_inline();
-static inline Unk020a6c28VFn data_ov000_020c6f38_inline();
-static inline Unk020a6c28VFn data_ov000_020c6ff0_inline();
-static inline Unk020a6c28VFn data_ov000_020c6fd0_inline();
+static inline TileContactVoidNoArgFn data_ov000_020c6f30_inline();
+static inline TileContactVoidNoArgFn data_ov000_020c6f38_inline();
+static inline TileContactVoidNoArgFn data_ov000_020c6ff0_inline();
+static inline TileContactVoidNoArgFn data_ov000_020c6fd0_inline();
 static inline Unk020a8d20Fn data_ov000_020c6fc0_inline();
-static inline Unk020a6c28VFn data_ov000_020c6f70_inline();
-static inline Unk020a6c28VFn data_ov000_020c6f58_inline();
+static inline TileContactVoidNoArgFn data_ov000_020c6f70_inline();
+static inline TileContactVoidNoArgFn data_ov000_020c6f58_inline();
 static inline Unk020a8d20Fn data_ov000_020c6fe0_inline();
-static inline Unk020a6c28VFn data_ov000_020c6fd8_inline();
+static inline TileContactVoidNoArgFn data_ov000_020c6fd8_inline();
 static inline Unk020a8d20Fn data_ov000_020c6fb0_inline();
 
 static inline Unk020a8d20Fn data_ov000_020c6f50_inline() {
@@ -63,13 +63,13 @@ static inline Unk020a8d20Fn data_ov000_020c6f48_inline() {
 }
 extern "C" const u8 gTileRankByKind[20] = {0x3, 0x5, 0xd, 0x4, 0x0, 0x1, 0x2,  0x6, 0x7, 0x8,
                                            0x9, 0xa, 0xb, 0xc, 0xe, 0xf, 0x10, 0x0, 0x0, 0x0};
-static inline Unk020a6c28VFn data_ov000_020c6f60_inline() {
+static inline TileContactVoidNoArgFn data_ov000_020c6f60_inline() {
     return &TileContact::NopHandler;
 }
-static inline Unk020a6c28VFn data_ov000_020c6f20_inline() {
+static inline TileContactVoidNoArgFn data_ov000_020c6f20_inline() {
     return &TileContact::NopHandler;
 }
-static inline Unk020a6c28VFn data_ov000_020c6f18_inline() {
+static inline TileContactVoidNoArgFn data_ov000_020c6f18_inline() {
     return &TileContact::ApplySinkDrift;
 }
 extern "C" const s32 gFixedScaleFactors[5] = {0x0, 0x400, 0x800, 0x1000, 0x2000};
@@ -86,7 +86,7 @@ static inline Unk020a8d20Fn data_ov000_020c6f90_inline() {
 }
 extern "C" const s32 gSlopeClassScales[5] = {0x1000, 0x1a00, 0x2b00, 0x3000, 0x1a00};
 extern "C" const s32 data_ov000_020c25fc[6] = {0x10000, 0x0, 0x8000, 0x18000, 0x8000, -0x8000};
-static inline Unk020a6c28VFn data_ov000_020c6f40_inline() {
+static inline TileContactVoidNoArgFn data_ov000_020c6f40_inline() {
     return &TileContact::NopHandler;
 }
 extern "C" const SlopeAngles gSlopeAnglesByShape[19] = {
@@ -94,17 +94,17 @@ extern "C" const SlopeAngles gSlopeAnglesByShape[19] = {
     {-0x12ea, 0x12ea}, {0x2d16, -0x2d16}, {0x2d16, -0x2d16}, {-0x2d16, 0x2d16}, {-0x2d16, 0x2d16},
     {0x0, 0x0},        {0x9fb, -0x9fb},   {0x9fb, -0x9fb},   {0x9fb, -0x9fb},   {0x9fb, -0x9fb},
     {-0x9fb, 0x9fb},   {-0x9fb, 0x9fb},   {-0x9fb, 0x9fb},   {-0x9fb, 0x9fb}};
-static inline Unk020a6c28VFn data_ov000_020c6fe8_inline() {
+static inline TileContactVoidNoArgFn data_ov000_020c6fe8_inline() {
     return &TileContact::NopHandler;
 }
-static inline Unk020a6c28VFn data_ov000_020c6f28_inline() {
+static inline TileContactVoidNoArgFn data_ov000_020c6f28_inline() {
     return &TileContact::NopHandler;
 }
 extern "C" const s16 gUndersideSlopeAngles[38] = {
     0x6000,  -0x2000, -0x6000, 0x2000,  0x6d16,  -0x12ea, 0x6d16,  -0x12ea, -0x6d16, 0x12ea, -0x6d16, 0x12ea, 0x52ea,
     -0x2d16, 0x52ea,  -0x2d16, -0x52ea, 0x2d16,  -0x52ea, 0x2d16,  -0x8000, 0x0,     0x7605, -0x9fb,  0x7605, -0x9fb,
     0x7605,  -0x9fb,  0x7605,  -0x9fb,  -0x7605, 0x9fb,   -0x7605, 0x9fb,   -0x7605, 0x9fb,  -0x7605, 0x9fb};
-static inline Unk020a6c28VFn data_ov000_020c6ff8_inline() {
+static inline TileContactVoidNoArgFn data_ov000_020c6ff8_inline() {
     return &TileContact::NopHandler;
 }
 extern "C" const NeighborSlopeRule gNeighborSlopeRules[8][2] = {
@@ -112,7 +112,7 @@ extern "C" const NeighborSlopeRule gNeighborSlopeRules[8][2] = {
     {{0x8000, 0xd, 0xc}, {0x8000, 0x10, 0x11}}, {{0x8000, 0xe, 0xd}, {0x8000, 0xf, 0x10}},
     {{0xa57e, 0x0, 0x0}, {0x5a82, 0x1, 0x1}},   {{0x8000, 0x2, 0x3}, {0x8000, 0x5, 0x4}},
     {{0xb619, 0x6, 0x7}, {0x49e7, 0x8, 0x9}},   {{0x8000, 0xb, 0xe}, {0x8000, 0x12, 0xf}}};
-static inline Unk020a6c28VFn data_ov000_020c6f88_inline() {
+static inline TileContactVoidNoArgFn data_ov000_020c6f88_inline() {
     return &TileContact::NopHandler;
 }
 extern "C" const s32 gSlopeAccelerationScales[19][2] = {
@@ -130,7 +130,7 @@ extern "C" const SlopeOrigin gSlopeOrigins[19] = {{0x0, -0x10000}, {0x0, 0x0},  
                                                   {0x8000, 0x0},   {0x0, 0x0},     {0x0, 0x0},      {0x0, -0x10000},
                                                   {0x0, -0xc000},  {0x0, -0x8000}, {0x0, -0x4000},  {0x0, 0x0},
                                                   {0x0, -0x4000},  {0x0, -0x8000}, {0x0, -0xc000}};
-static inline Unk020a6c28VFn data_ov000_020c6fc8_inline() {
+static inline TileContactVoidNoArgFn data_ov000_020c6fc8_inline() {
     return &TileContact::ApplyLeftDrift;
 }
 extern "C" const UndersideSlopeProfile gForcedUndersideProfiles[19] = {
@@ -139,7 +139,7 @@ extern "C" const UndersideSlopeProfile gForcedUndersideProfiles[19] = {
     {0x20000, -0x2000, 0x1000}, {0x10000, -0x2000, 0x1000}, {0x10000, 0x0, 0x0},     {0x0, 0x400, 0x1000},
     {0x4000, 0x400, 0x1000},    {0x8000, 0x400, 0x1000},    {0xc000, 0x400, 0x1000}, {0x10000, -0x400, 0x1000},
     {0xc000, -0x400, 0x1000},   {0x8000, -0x400, 0x1000},   {0x4000, -0x400, 0x1000}};
-static inline Unk020a6c28VFn data_ov000_020c6fb8_inline() {
+static inline TileContactVoidNoArgFn data_ov000_020c6fb8_inline() {
     return &TileContact::NopHandler;
 }
 extern "C" const TopSlopeProfile gTopSlopeProfiles[19] = {{0x10000, -0x1000, 0x1000},
@@ -181,32 +181,32 @@ extern "C" const s32 gSlopeRunScales[19][6] = {
 static inline Unk020a8d20Fn data_ov000_020c6f98_inline() {
     return &TileContact::AdvanceCornerUnderside;
 }
-static inline Unk020a6c28VFn data_ov000_020c6f30_inline() {
+static inline TileContactVoidNoArgFn data_ov000_020c6f30_inline() {
     return &TileContact::NopHandler;
 }
-static inline Unk020a6c28VFn data_ov000_020c6f38_inline() {
+static inline TileContactVoidNoArgFn data_ov000_020c6f38_inline() {
     return &TileContact::NopHandler;
 }
 u16 data_ov000_020cab10;
 u32 data_ov000_020c6f68[2] = {0x200000, 0x400000};
-static inline Unk020a6c28VFn data_ov000_020c6ff0_inline() {
+static inline TileContactVoidNoArgFn data_ov000_020c6ff0_inline() {
     return &TileContact::NopHandler;
 }
 u16 data_ov000_020cab0c;
 s32 data_ov000_020cab18;
-static inline Unk020a6c28VFn data_ov000_020c6fd0_inline() {
+static inline TileContactVoidNoArgFn data_ov000_020c6fd0_inline() {
     return &TileContact::ApplyRightDrift;
 }
 static inline Unk020a8d20Fn data_ov000_020c6fc0_inline() {
     return &TileContact::AdvanceCrawlUnderside;
 }
 u32 data_ov000_020c6fa8[2] = {0x400000, 0x200000};
-static inline Unk020a6c28VFn data_ov000_020c6f70_inline() {
+static inline TileContactVoidNoArgFn data_ov000_020c6f70_inline() {
     return &TileContact::NopHandler;
 }
 s32 gContactStamp;
 u32 data_ov000_020c6f80[2] = {0x48d90000, 0x88b90000};
-Unk020a6c28VFn data_ov000_020cab5c[17] = {
+TileContactVoidNoArgFn data_ov000_020cab5c[17] = {
     data_ov000_020c6fd0_inline(), data_ov000_020c6fc8_inline(), data_ov000_020c6f40_inline(),
     data_ov000_020c6fb8_inline(), data_ov000_020c6f18_inline(), data_ov000_020c6fd8_inline(),
     data_ov000_020c6f58_inline(), data_ov000_020c6f60_inline(), data_ov000_020c6f20_inline(),
@@ -214,7 +214,7 @@ Unk020a6c28VFn data_ov000_020cab5c[17] = {
     data_ov000_020c6fe8_inline(), data_ov000_020c6f38_inline(), data_ov000_020c6ff0_inline(),
     data_ov000_020c6f28_inline(), data_ov000_020c6ff8_inline(),
 };
-static inline Unk020a6c28VFn data_ov000_020c6f58_inline() {
+static inline TileContactVoidNoArgFn data_ov000_020c6f58_inline() {
     return &TileContact::NopHandler;
 }
 static inline Unk020a8d20Fn data_ov000_020c6fe0_inline() {
@@ -226,7 +226,7 @@ Unk020a8d20Fn data_ov000_020cab1c[4] = {
     data_ov000_020c6fc0_inline(),
     data_ov000_020c6f50_inline(),
 };
-static inline Unk020a6c28VFn data_ov000_020c6fd8_inline() {
+static inline TileContactVoidNoArgFn data_ov000_020c6fd8_inline() {
     return &TileContact::NopHandler;
 }
 static inline Unk020a8d20Fn data_ov000_020c6fb0_inline() {

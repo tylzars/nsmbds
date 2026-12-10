@@ -164,7 +164,7 @@ public:
 };
 
 class Block;
-typedef BOOL (Block::*Unk02169a28Fn)();
+typedef BOOL (Block::*BlockFn)();
 
 class Block : public AnimatedModelObject {
 public:
@@ -196,7 +196,7 @@ public:
     void EnterActivateStateAfterTwoContacts();
     void SetupBounds();
     void AdvanceCurrentFuncOrDefault();
-    BOOL SetCurrentFunc(Unk02169a28Fn *a);
+    BOOL SetCurrentFunc(BlockFn *a);
     void StartBumpOrFlip();
     void StartTopPlayersJump();
 
@@ -207,7 +207,7 @@ public:
     /* 4e4 */ s32 mColliderHalfHeight;
     /* 4e8 */ Bounds mBounds;
     /* 554 */ Vector mBoundsScale;
-    /* 564 */ Unk02169a28Fn *mCurrentFuncEntry;
+    /* 564 */ BlockFn *mCurrentFuncEntry;
     /* 568 */ s32 mHasTickSound;
     /* 56c */ PlaneVector mPointValuePos;
     /* 578 */ s32 mUnk_578;
@@ -362,16 +362,16 @@ extern Unk0217084cFn gFlagGateDefaultFuncEntry;
 extern Unk0217084cFn gWriteFlagSequenceFuncEntry;
 extern Unk0217084cFn gWriteOnPlayerConditionsFuncEntry;
 extern Unk0217084cFn gWriteTimedFlagFuncEntry;
-extern Unk02169a28Fn gBlockEndOrHideFuncEntry;
-extern Unk02169a28Fn gBlockFallUntilContactFuncEntry;
-extern Unk02169a28Fn gBlockHoldThenResetFuncEntry;
-extern Unk02169a28Fn gBlockActivateFuncEntry;
-extern Unk02169a28Fn gBlockUntilTimerEndsFuncEntry;
-extern Unk02169a28Fn gBlockFallUntilGroundedFuncEntry;
-extern Unk02169a28Fn gBlockBumpDownFuncEntry;
-extern Unk02169a28Fn gBlockBumpUpFuncEntry;
-extern Unk02169a28Fn gBlockContactResponseFuncEntry;
-extern Unk02169a28Fn gBlockHideUntilFlagClearFuncEntry;
+extern BlockFn gBlockEndOrHideFuncEntry;
+extern BlockFn gBlockFallUntilContactFuncEntry;
+extern BlockFn gBlockHoldThenResetFuncEntry;
+extern BlockFn gBlockActivateFuncEntry;
+extern BlockFn gBlockUntilTimerEndsFuncEntry;
+extern BlockFn gBlockFallUntilGroundedFuncEntry;
+extern BlockFn gBlockBumpDownFuncEntry;
+extern BlockFn gBlockBumpUpFuncEntry;
+extern BlockFn gBlockContactResponseFuncEntry;
+extern BlockFn gBlockHideUntilFlagClearFuncEntry;
 void ResolveBlockBottomContact(Block *block, ReactiveObject *other);
 void ResolveBlockTopContact(Block *block, SlotPlayer *other);
 void ResolveBlockSideContact(Block *block, ReactiveObject *other);

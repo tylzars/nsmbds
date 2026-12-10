@@ -5,7 +5,7 @@
 
 class PieceZoneScene;
 struct Unk0201f3a4B;
-typedef void (PieceZoneScene::*Unk020cbb38Fn)(s32);
+typedef void (PieceZoneScene::*PieceZoneSceneIndexFn)(s32);
 typedef void (PieceZoneScene::*Unk020cbb38FnB)();
 
 typedef struct Unk020cbb38A {
@@ -188,11 +188,11 @@ public:
 extern Unk020cbb38FnB gMainStepAdvanceFuncs[];
 extern Unk020cbb38FnB gMainStateAdvanceFuncs[];
 extern const u16 gPieceAddDelays[];
-extern Unk020cbb38Fn gTopActorStateAdvanceFuncs[];
-extern Unk020cbb38Fn gZoneActorStateAdvanceFuncs[];
-extern Unk020cbb38Fn gEntranceActorStateAdvanceFuncs[];
-extern Unk020cbb38Fn gPieceStepAdvanceFuncs[];
-extern Unk020cbb38Fn gPieceStateAdvanceFuncs[];
+extern PieceZoneSceneIndexFn gTopActorStateAdvanceFuncs[];
+extern PieceZoneSceneIndexFn gZoneActorStateAdvanceFuncs[];
+extern PieceZoneSceneIndexFn gEntranceActorStateAdvanceFuncs[];
+extern PieceZoneSceneIndexFn gPieceStepAdvanceFuncs[];
+extern PieceZoneSceneIndexFn gPieceStateAdvanceFuncs[];
 extern u8 *gPieceFrameIndicesSideZero[];
 extern u8 *gPieceFrameIndicesSideOne[];
 extern u8 *gPieceFrameLengths[];

@@ -29,7 +29,7 @@ MultiRisingTarget::MultiRisingTarget() {}
 MultiPile::MultiPile() {}
 
 Process *func_ov129_020ee638(void) {
-    return new UnkStruct_020ec240();
+    return new MultiRisingTargetScene();
 }
 
 void MultiRisingTarget::Reset(PlaneVector *homePos) {
@@ -605,7 +605,7 @@ void MultiParticlePool::Draw() {
     }
 }
 
-s32 UnkStruct_020ec240::TryInitOnCreate() {
+s32 MultiRisingTargetScene::TryInitOnCreate() {
     reg_G2_BG3CNT = reg_G2_BG3CNT & ~3;
     reg_G2_BG3CNT = (reg_G2_BG3CNT & 0x43) | 0x1210;
     void *fileData = LoadFileToHeapAndStoreCache(FILE_VS_MOGURA_D_2D_MGVS_BG_MOGURA_UP_NCG_BIN);
@@ -654,7 +654,7 @@ s32 UnkStruct_020ec240::TryInitOnCreate() {
     return 1;
 }
 
-s32 UnkStruct_020ec240::AdvanceOnExecute() {
+s32 MultiRisingTargetScene::AdvanceOnExecute() {
     if (mHandlerFunc != 0) {
         (this->*mHandlerFunc)();
     }
@@ -663,7 +663,7 @@ s32 UnkStruct_020ec240::AdvanceOnExecute() {
     return 1;
 }
 
-s32 UnkStruct_020ec240::DrawObject() {
+s32 MultiRisingTargetScene::DrawObject() {
     mEntriesAndCounters.DrawEntriesAndCounters();
     DrawCountdown();
     DrawSecondsRemaining();
@@ -674,7 +674,7 @@ s32 UnkStruct_020ec240::DrawObject() {
     return 1;
 }
 
-void UnkStruct_020ec240::DrawCountdown() {
+void MultiRisingTargetScene::DrawCountdown() {
     s32 countdown = mCountdownRemaining;
     if (countdown > 240) {
         return;
@@ -689,7 +689,7 @@ void UnkStruct_020ec240::DrawCountdown() {
     DrawFourDigitNumberWithMatrix(128, 96, seconds, -1, -1, 2048, 0, 0);
 }
 
-void UnkStruct_020ec240::DrawSecondsRemaining() {
+void MultiRisingTargetScene::DrawSecondsRemaining() {
     if (mRoundFramesRemaining < 0) {
         return;
     }
@@ -701,7 +701,7 @@ void UnkStruct_020ec240::DrawSecondsRemaining() {
     }
 }
 
-void UnkStruct_020ec240::ResetForStartCode(s32 a) {
+void MultiRisingTargetScene::ResetForStartCode(s32 a) {
     gMultiPenaltyTouchCount = 0;
     mEntriesAndCounters.ClearBlinkValuesAndOffset();
     for (s32 i = 0; i < 20; i++) {
@@ -715,18 +715,18 @@ void UnkStruct_020ec240::ResetForStartCode(s32 a) {
     mCountdownRemaining = 0;
     mRoundFramesRemaining = -1;
     mEndTimer = 0;
-    mHandlerFunc = &UnkStruct_020ec240::StartCountdown;
+    mHandlerFunc = &MultiRisingTargetScene::StartCountdown;
     mResultTimer = 0;
     gThirdKindX = 128;
     gThirdKindY = 160;
 }
 
-void UnkStruct_020ec240::StartCountdown() {
-    mHandlerFunc = &UnkStruct_020ec240::AdvanceCountdown;
+void MultiRisingTargetScene::StartCountdown() {
+    mHandlerFunc = &MultiRisingTargetScene::AdvanceCountdown;
     mCountdownRemaining = 241;
 }
 
-void UnkStruct_020ec240::AdvanceCountdown() {
+void MultiRisingTargetScene::AdvanceCountdown() {
     mCountdownRemaining--;
     if (mCountdownRemaining == 60) {
         OpenButton(13, 128, 96, 0, -1, 16);
@@ -735,16 +735,16 @@ void UnkStruct_020ec240::AdvanceCountdown() {
         StartSound(NCS_SE_SYS_START_COUNT_1);
     } else if (mCountdownRemaining <= 0) {
         RemoveButtonsOfKind(13);
-        mHandlerFunc = &UnkStruct_020ec240::StartRound;
+        mHandlerFunc = &MultiRisingTargetScene::StartRound;
     }
 }
 
-void UnkStruct_020ec240::StartRound() {
+void MultiRisingTargetScene::StartRound() {
     mRoundFramesRemaining = 1800;
-    mHandlerFunc = &UnkStruct_020ec240::AdvanceRound;
+    mHandlerFunc = &MultiRisingTargetScene::AdvanceRound;
 }
 
-void UnkStruct_020ec240::AdvanceRound() {
+void MultiRisingTargetScene::AdvanceRound() {
     u32 randomValue = (AdvanceRandomAndSetCaller() >> 16 & 0x7fff) * (mRoundFramesRemaining / 96 * 3 + 10) >> 15;
     s32 riseKind = 0;
     if (data_ov130_02139600 == 0) {
@@ -809,20 +809,20 @@ void UnkStruct_020ec240::AdvanceRound() {
             StartSound(NCS_SE_VS_COUNT_A2);
         }
     } else {
-        mHandlerFunc = &UnkStruct_020ec240::StartEndTimer;
+        mHandlerFunc = &MultiRisingTargetScene::StartEndTimer;
     }
 }
 
-void UnkStruct_020ec240::StartEndTimer() {
+void MultiRisingTargetScene::StartEndTimer() {
     SetLowMusicTargetBigStepFlagOn();
-    mHandlerFunc = &UnkStruct_020ec240::AdvanceEndTimer;
+    mHandlerFunc = &MultiRisingTargetScene::AdvanceEndTimer;
     mEndTimer = 60;
 }
 
-void UnkStruct_020ec240::AdvanceEndTimer() {
+void MultiRisingTargetScene::AdvanceEndTimer() {
     mEndTimer--;
     if (mEndTimer <= 0) {
-        mHandlerFunc = &UnkStruct_020ec240::StartResultTimer;
+        mHandlerFunc = &MultiRisingTargetScene::StartResultTimer;
         mRoundFramesRemaining = -1;
     }
     for (s32 i = 0; i < 20; i++) {
@@ -830,25 +830,25 @@ void UnkStruct_020ec240::AdvanceEndTimer() {
     }
 }
 
-void UnkStruct_020ec240::StartResultTimer() {
+void MultiRisingTargetScene::StartResultTimer() {
     mEntriesAndCounters.StartOffsetMove(163840);
     mResultTimer = 44;
-    mHandlerFunc = &UnkStruct_020ec240::AdvanceResultTimer;
+    mHandlerFunc = &MultiRisingTargetScene::AdvanceResultTimer;
 }
 
-void UnkStruct_020ec240::AdvanceResultTimer() {
+void MultiRisingTargetScene::AdvanceResultTimer() {
     if (mResultTimer > 0) {
         mResultTimer--;
     } else {
-        mHandlerFunc = &UnkStruct_020ec240::ShowRankAndEnterAdvanceTargets;
+        mHandlerFunc = &MultiRisingTargetScene::ShowRankAndEnterAdvanceTargets;
     }
     for (s32 i = 0; i < 20; i++) {
         mTargets[i].Advance();
     }
 }
 
-void UnkStruct_020ec240::ShowRankAndEnterAdvanceTargets() {
-    mHandlerFunc = &UnkStruct_020ec240::AdvanceTargets;
+void MultiRisingTargetScene::ShowRankAndEnterAdvanceTargets() {
+    mHandlerFunc = &MultiRisingTargetScene::AdvanceTargets;
     if (mEntriesAndCounters.DoCounterValuesMatch() == 1) {
         func_ov129_020b91cc(12);
         return;
@@ -856,7 +856,7 @@ void UnkStruct_020ec240::ShowRankAndEnterAdvanceTargets() {
     func_ov129_020b91cc(ComputeCounterRankIfLive(func_02046c28()) + 13);
 }
 
-void UnkStruct_020ec240::AdvanceTargets() {
+void MultiRisingTargetScene::AdvanceTargets() {
     for (s32 i = 0; i < 20; i++) {
         mTargets[i].Advance();
     }
@@ -866,4 +866,4 @@ MultiPile::~MultiPile() {}
 
 MultiRisingTarget::~MultiRisingTarget() {}
 
-inline UnkStruct_020ec240::~UnkStruct_020ec240() {}
+inline MultiRisingTargetScene::~MultiRisingTargetScene() {}

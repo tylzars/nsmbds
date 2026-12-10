@@ -572,7 +572,7 @@ extern u32 data_ov000_020ca2c0;
 extern s32 gPrevEntryViewLeft[2];
 extern s32 gPrevEntryEdgeX[2];
 extern u32 data_ov000_020ca2c4[2];
-extern Unk0209bf10C data_ov000_020ca2cc;
+extern Unk0209bf10C gCreationFlagMask;
 extern s32 gPrevEntryEdgeY[2];
 extern s32 gPrevEntryViewTop[2];
 extern u8 gRedCoinCounts[8];

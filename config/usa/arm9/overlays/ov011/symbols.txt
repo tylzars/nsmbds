@@ -188,7 +188,7 @@ data_ov011_0212e21c kind:data(any) addr:0x0212e21c
 data_ov011_0212e220 kind:data(any) addr:0x0212e220
 data_ov011_0212e224 kind:data(any) addr:0x0212e224
 gTexturePatternFileIdByCharacter kind:data(any) addr:0x0212e228
-data_ov011_0212e230 kind:data(any) addr:0x0212e230
+gSideSigns kind:data(any) addr:0x0212e230
 data_ov011_0212e238 kind:data(any) addr:0x0212e238
 data_ov011_0212e240 kind:data(any) addr:0x0212e240
 data_ov011_0212e248 kind:data(any) addr:0x0212e248

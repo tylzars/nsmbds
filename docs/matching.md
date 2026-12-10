@@ -82,7 +82,7 @@
 - The same two values made twice from the members, only the scratch registers rotated -> the second pair goes into the
   locals of the first, the members read without pointers (MultiPieceZoneScene::ReflectAtWallsAndCorners).
 - A local picked from two others, it and the local declared next in each other's registers -> if/else instead of `?:`
-  (UnkStruct_020e41d4::DrawLifeIcons).
+  (MultiLivesScene::DrawLifeIcons).
 - A value replaced on a condition by a conditional load and used once more,
   in a register after those of the named locals -> `c = k != 0 ? m : c;`, not `if (k != 0) { c = m; }`
   (TextRenderer::BlitGlyph).
@@ -207,7 +207,7 @@
 - A member's address in one register and a copy of it in another -> the copy comes from the local (`v2 = mThicknesses; v4 =
   v2;`), and an end pointer is one expression, `v7 = mCurveEnd - 1` (ClampThicknesses).
 - A pointer kept in a register for the second store while the first store uses the base and the whole offset -> one
-  pointer local, stored through, then `p += n`, then stored through again (UnkStruct_020e41d4::func_v24).
+  pointer local, stored through, then `p += n`, then stored through again (MultiLivesScene::func_v24).
 - A store `strh r0, [r3, r1]` whose base and index were built first, the stored value loaded after the base -> step one
   pointer (`q = table[r] + a; q += b; *q = value;`), not two indexes in one expression (QueueTileWriteWithTimer).
 - A store index whose two parts are added to the base one after the other (`add r2, r2, r1, lsl #1; strh [r2, r3]`) -> a
@@ -408,7 +408,7 @@
   product (`f(v < 0 ? -v : v, t)`), not a local changed by an `if` (AdvanceSlip).
 - `cmp rX, #0; rsblt rX, rX, #0` of one abs value and `subs; rsbmi; movpl` of others, the differences in the wrong
   registers -> one inline `return a < 0 ? -a : a` for all of them, not `if (a < 0) a = -a`
-  (UnkStruct_020c5f08::AdvanceBridgeDrawing, LaneBridgeScene::AdvanceBridgeDrawing).
+  (MultiTokenScene::AdvanceBridgeDrawing, LaneBridgeScene::AdvanceBridgeDrawing).
 - `rsblt rA, rB, #0` then `movge rA, rB` is `v = x < 0 ? -x : x`; `mov rA, rB` ahead of the compare is a copy followed
   by an `if`.
 - Absolute value of a member of a local pair (`rsbmi`/`lslmi`/`asrmi` in place) -> `if (d.x < 0) d.x = -d.x;` on the
@@ -590,7 +590,7 @@
   in the inner loop from the parameters (`s32 y = b - 1 + i;`, `s32 y = b - k + i;`), no counter beside `i`
   (MultiCatcherScene::PlotBandPixel, MultiRoamerTrapScene::func_v18, RoamerTrapScene::func_v18).
 - `d += 16` folded into the calls of the loop after it, where it should stay before the loop -> a second local `e = d;`
-  for the loop (UnkStruct_020e41d4::DrawLifeIcons).
+  for the loop (MultiLivesScene::DrawLifeIcons).
 - The shifts of a 16-bit loop value and of its limit mixed in another order -> the limit in an s32 local (`h = (s16) g;`
   with g an s32 set from `(u16) (k + 0x170)`) and the loop on a u16 copy of the start value
   (TileMapView::ToggleMirrorAndBuildScreen).
@@ -761,7 +761,7 @@
 - A value left in r3 (or the next argument register) up to a call through a pointer, with the pointer itself in ip ->
   the value is one more argument of the call (NNSi_G3dFuncSbc_SHP, NNSi_G3dFuncSbc_MAT).
 - A block that leaves r0 alone up to a call with no arguments, `this` in r0 since the entry -> the callee is a member
-  (UnkStruct_020b9ce0::func_v5). A call whose r1 is never set -> the callee has no parameter
+  (MultiCameraScene::func_v5). A call whose r1 is never set -> the callee has no parameter
   (DamagingEdgeMover::func_v0).
 - A call that looks like it has one argument less in a second arm: r0 can still hold the 0 stored to the stack just
   before, so the first argument is 0, not the other arm's value.

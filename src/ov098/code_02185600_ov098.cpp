@@ -315,7 +315,7 @@ s32 UnkStruct_021894a8::TryInitOnCreate() {
     mCurveStartPos.z = mPos.z - 0x20000;
     mCurve.InitAtPosition(&mCurveStartPos, mFirstCurveExtent, mSecondCurveExtent);
     u16 startedCount = 0;
-    if (gCreationFlagHandles.mUnk_00 == 0 || (data_ov000_020ca2cc.mUnk_00 & gFlags) != 0) {
+    if (gCreationFlagHandles.mUnk_00 == 0 || (gCreationFlagMask.mUnk_00 & gFlags) != 0) {
         mCurve.StartCycle(0, 0);
         startedCount++;
     }

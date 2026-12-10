@@ -26,17 +26,17 @@ struct RingPiece {
     /* 2e */ u8 pad_2e[0x2];
 };
 
-class UnkStruct_020def04;
-typedef void (UnkStruct_020def04::*Unk020def04Fn)();
+class MultiRingPieceScene;
+typedef void (MultiRingPieceScene::*Unk020def04Fn)();
 
-class UnkStruct_020def04 : public UnkStruct_020b979c {
+class MultiRingPieceScene : public UnkStruct_020b979c {
 public:
-    UnkStruct_020def04() {}
+    MultiRingPieceScene() {}
     virtual s32 TryInitOnCreate();
     virtual s32 AdvanceOnExecute();
     virtual s32 DrawObject();
     virtual void ResetForStartCode(s32 a);
-    virtual ~UnkStruct_020def04();
+    virtual ~MultiRingPieceScene();
     BOOL DoesAnotherRoundRemain();
     void NopHandler();
     void StartRankMessage();

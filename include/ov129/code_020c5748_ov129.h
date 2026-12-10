@@ -25,10 +25,10 @@ extern u16 gMultiRibbonTexPlttColors[16];
 #define TOKEN_SCENE_STATE_END_TIMER 2
 #define TOKEN_SCENE_STATE_COUNT_DOWN_AFTER_END 3
 
-class UnkStruct_020c5f08 : public UnkStruct_020b9698 {
+class MultiTokenScene : public UnkStruct_020b9698 {
 public:
-    UnkStruct_020c5f08() {}
-    virtual ~UnkStruct_020c5f08();
+    MultiTokenScene() {}
+    virtual ~MultiTokenScene();
     virtual s32 TryInitOnCreate();
     virtual void ProcessDeleteResult(s32 a);
     virtual s32 AdvanceOnExecute();

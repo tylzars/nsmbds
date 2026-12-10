@@ -164,7 +164,7 @@ s32 VerticalQuadMover::TryInitOnCreate() {
     u32 flagGated = params & 0x10000000;
     mFlagGated = flagGated;
     if (flagGated != 0) {
-        if ((data_ov000_020ca2cc.mUnk_00 & gFlags) != 0) {
+        if ((gCreationFlagMask.mUnk_00 & gFlags) != 0) {
             ((TileFollowerPlatform *) this)->SetScaleFull();
             SetCurrentFunc(&VerticalQuadMover::AdvanceMovingState, 0);
         } else {

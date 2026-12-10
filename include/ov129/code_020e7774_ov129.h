@@ -16,10 +16,10 @@ extern const s32 gMultiSideStartVelocitiesY[];
 extern const s32 gMultiSideVelocityChanges[];
 extern const s32 gMultiReflectSpeeds[];
 
-typedef void (MultiFindScene::*Unk020e7260Fn)(s32);
-extern Unk020e7260Fn gMultiCurtainMoveStepAdvanceFuncs[];
-extern Unk020e7260Fn gMultiFindCurtainStateAdvanceFuncs[];
-extern Unk020e7260Fn gMultiFindWindowStateAdvanceFuncs[];
+typedef void (MultiFindScene::*MultiFindSceneIndexFn)(s32);
+extern MultiFindSceneIndexFn gMultiCurtainMoveStepAdvanceFuncs[];
+extern MultiFindSceneIndexFn gMultiFindCurtainStateAdvanceFuncs[];
+extern MultiFindSceneIndexFn gMultiFindWindowStateAdvanceFuncs[];
 
 void WriteMultiCircleWindowNextLine(void);
 void WriteMultiCircleWindowFirstLine(void);

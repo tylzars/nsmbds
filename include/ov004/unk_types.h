@@ -28,7 +28,7 @@ public:
     /* 1d */ u8 pad_1d[3];
 };
 
-class UnkStruct_020cc59c : public UnkStruct_020137b8 {
+class UnkStruct_020cc59c : public ScreenTransitionProcess {
 public:
     UnkStruct_020cc59c();
     virtual ~UnkStruct_020cc59c();

@@ -52,28 +52,28 @@
 #include "ov000/code_020a3a5c.h"
 
 static inline Unk020dbbb0Fn h_020da624();
-static inline Unk020cc85cFn h_020da62c();
+static inline TitleLogoPartFn h_020da62c();
 static inline Unk020ce6c4Fn h_020da634();
 static inline Unk020ce6c4Fn h_020da63c();
 static inline Unk020dbbb0Fn h_020da644();
-static inline Unk020cc85cFn h_020da64c();
+static inline TitleLogoPartFn h_020da64c();
 static inline Unk020ce6c4Fn h_020da654();
 static inline Unk020dbbb0Fn h_020da65c();
-static inline Unk020cc85cFn h_020da664();
+static inline TitleLogoPartFn h_020da664();
 static inline Unk020ce6c4Fn h_020da66c();
 static inline Unk020dbbb0Fn h_020da674();
 static inline Unk020dbbb0Fn h_020da67c();
 static inline Unk020ce6c4Fn h_020da684();
 static inline Unk020dbbb0Fn h_020da68c();
 static inline Unk020ce6c4Fn h_020da694();
-static inline Unk020cc85cFn h_020da69c();
-static inline Unk020cc85cFn h_020da6a4();
+static inline TitleLogoPartFn h_020da69c();
+static inline TitleLogoPartFn h_020da6a4();
 static inline Unk020ce6c4Fn h_020da6ac();
 static inline Unk020dbbb0Fn h_020da6b4();
 static inline Unk020ce6c4Fn h_020da6bc();
 static inline Unk020ce6c4Fn h_020da6c4();
 static inline Unk020ce6c4Fn h_020da6cc();
-static inline Unk020cc85cFn h_020da6d4();
+static inline TitleLogoPartFn h_020da6d4();
 static inline Unk020dbbb0Fn h_020da6dc();
 static inline Unk020dbbb0Fn h_020da6e4();
 static inline Unk020dbbb0Fn h_020da6ec();
@@ -86,27 +86,27 @@ static inline Unk020dbbb0Fn h_020da71c();
 static inline Unk020dbbb0Fn h_020da724();
 static inline Unk020dbbb0Fn h_020da72c();
 static inline Unk020dbbb0Fn h_020da734();
-static inline Unk020cc85cFn h_020da73c();
+static inline TitleLogoPartFn h_020da73c();
 static inline Unk020ce6c4Fn h_020da744();
 static inline Unk020ce6c4Fn h_020da74c();
 static inline Unk020ce6c4Fn h_020da754();
 static inline Unk020ce6c4Fn h_020da75c();
 static inline Unk020ce6c4Fn h_020da764();
 static inline Unk020ce6c4Fn h_020da76c();
-static inline Unk020cc85cFn h_020da774();
+static inline TitleLogoPartFn h_020da774();
 static inline Unk020ce6c4Fn h_020da77c();
-static inline Unk020cc85cFn h_020da784();
+static inline TitleLogoPartFn h_020da784();
 static inline Unk020ce6c4Fn h_020da78c();
-static inline Unk020cc85cFn h_020da794();
+static inline TitleLogoPartFn h_020da794();
 static inline Unk020ce6c4Fn h_020da79c();
 static inline Unk020ce6c4Fn h_020da7a4();
 static inline Unk020ce6c4Fn h_020da7ac();
 static inline Unk020ce6c4Fn h_020da7b4();
-static inline Unk020cc85cFn h_020da7bc();
+static inline TitleLogoPartFn h_020da7bc();
 static inline Unk020ce6c4Fn h_020da7c4();
-static inline Unk020cc85cFn h_020da7cc();
+static inline TitleLogoPartFn h_020da7cc();
 static inline Unk020dbbb0Fn h_020da7d4();
-static inline Unk020cc85cFn h_020da7dc();
+static inline TitleLogoPartFn h_020da7dc();
 static inline Unk020dbbb0Fn h_020da7e4();
 static inline Unk020dbbb0Fn h_020da7ec();
 static inline Unk020ce6c4Fn h_020da7f4();
@@ -136,13 +136,13 @@ static inline Unk020ce6c4Fn h_020da8c4();
 static inline Unk020ce6c4Fn h_020da8cc();
 static inline Unk020ce6c4Fn h_020da8d4();
 static inline Unk020ce6c4Fn h_020da8dc();
-static inline Unk020cc85cFn h_020da8e4();
+static inline TitleLogoPartFn h_020da8e4();
 static inline Unk020ce6c4Fn h_020da8ec();
 static inline Unk020dbbb0Fn h_020da8f4();
 static inline Unk020ce6c4Fn h_020da904();
 static inline Unk020dbbb0Fn h_020da90c();
 static inline Unk020ce6c4Fn h_020da914();
-static inline Unk020cc85cFn h_020da91c();
+static inline TitleLogoPartFn h_020da91c();
 static inline Unk020ce6c4Fn h_020da924();
 static inline Unk020ce6c4Fn h_020da934();
 static inline Unk020ce6c4Fn h_020da93c();
@@ -154,7 +154,7 @@ static inline Unk020dbbb0Fn h_020da96c();
 static inline Unk020ce6c4Fn h_020da974();
 static inline Unk020ce6c4Fn h_020da97c();
 static inline Unk020ce6c4Fn h_020da984();
-static inline Unk020cc85cFn h_020da98c();
+static inline TitleLogoPartFn h_020da98c();
 static inline Unk020ce6c4Fn h_020da994();
 static inline Unk020ce6c4Fn h_020da99c();
 static inline Unk020dbbb0Fn h_020da9a4();
@@ -176,7 +176,7 @@ const u8 data_ov009_020d9620[4][2] = {{1, 2}, {0, 2}, {0, 1}, {0, 0}};
 const u32 data_ov009_020d9628[2] = {0x2e, 0x39};
 const s32 data_ov009_020d965c[4] = {0x1000, 0, 0, 0x1000};
 OamSourceEntry data_ov009_020daa54[3] = {{0x81ef00ef, 0xe10a}, {0x81ef00ef, 0xe11a}, {0x81f100f1, 0xffffe12a}};
-static inline Unk020cc85cFn h_020da62c() {
+static inline TitleLogoPartFn h_020da62c() {
     return &TitleLogoPart::SecondStopAtZeroAndSwitchTable;
 }
 static inline Unk020dbbb0Fn h_020da674() {
@@ -311,7 +311,7 @@ static inline Unk020ce6c4Fn h_020da6bc() {
 static inline Unk020ce6c4Fn h_020da974() {
     return &TitleMenu::AdvanceSlotPairSecondSelectionInput;
 }
-static inline Unk020cc85cFn h_020da7dc() {
+static inline TitleLogoPartFn h_020da7dc() {
     return &TitleLogoPart::FirstFinishSlide;
 }
 void *data_ov009_020daa08[3] = {data_ov054_0216e584, data_ov054_0216e504, data_ov054_0216e544};
@@ -453,7 +453,7 @@ void TitleMenu::AdvanceMenuSlideOutAndOpenEntry() {
     }
 }
 
-static inline Unk020cc85cFn h_020da64c() {
+static inline TitleLogoPartFn h_020da64c() {
     return &TitleLogoPart::SecondStopAtZero;
 }
 static inline Unk020ce6c4Fn h_020da9dc() {
@@ -481,10 +481,10 @@ static inline Unk020dbbb0Fn h_020da9a4() {
 static inline Unk020ce6c4Fn h_020da99c() {
     return &TitleMenu::ResetSlotPair;
 }
-static inline Unk020cc85cFn h_020da91c() {
+static inline TitleLogoPartFn h_020da91c() {
     return &TitleLogoPart::SecondStartSlide;
 }
-static inline Unk020cc85cFn h_020da98c() {
+static inline TitleLogoPartFn h_020da98c() {
     return &TitleLogoPart::ThirdRequestViewOscillation;
 }
 static inline Unk020ce6c4Fn h_020da984() {
@@ -836,10 +836,10 @@ static inline Unk020ce6c4Fn h_020da74c() {
     return &TitleMenu::AdvanceSlotPairSecondSlideOut;
 }
 s32 data_ov009_020da9fc[3] = {5, 3, 4};
-static inline Unk020cc85cFn h_020da8e4() {
+static inline TitleLogoPartFn h_020da8e4() {
     return &TitleLogoPart::NopStateHandler;
 }
-static inline Unk020cc85cFn h_020da73c() {
+static inline TitleLogoPartFn h_020da73c() {
     return &TitleLogoPart::SecondStartRise;
 }
 TitleMenu *data_ov009_020dbba8;
@@ -1935,7 +1935,7 @@ static inline Unk020ce6c4Fn h_020da7b4() {
     return &TitleMenu::AdvanceMenuHold;
 }
 s32 data_ov009_020da80c[2] = {14, 15};
-static inline Unk020cc85cFn h_020da7bc() {
+static inline TitleLogoPartFn h_020da7bc() {
     return &TitleLogoPart::ThirdStopAtLimit;
 }
 static inline Unk020ce6c4Fn h_020da7fc() {
@@ -2170,7 +2170,7 @@ static inline Unk020ce6c4Fn h_020da964() {
 static inline Unk020dbbb0Fn h_020da68c() {
     return &TitleSequence::NopStateHandler;
 }
-static inline Unk020cc85cFn h_020da774() {
+static inline TitleLogoPartFn h_020da774() {
     return &TitleLogoPart::ThirdStopAtZeroAndSwitchTable;
 }
 static inline Unk020ce6c4Fn h_020da76c() {
@@ -2229,7 +2229,7 @@ static inline Unk020dbbb0Fn h_020da6e4() {
 }
 void *data_ov009_020da81c[2] = {data_ov054_0216e3ac, data_ov054_0216e3bc};
 s32 data_ov009_020da954[2] = {16, 17};
-static inline Unk020cc85cFn h_020da6d4() {
+static inline TitleLogoPartFn h_020da6d4() {
     return &TitleLogoPart::ThirdReverseAtLimit;
 }
 static inline Unk020ce6c4Fn h_020da7f4() {
@@ -2238,7 +2238,7 @@ static inline Unk020ce6c4Fn h_020da7f4() {
 static inline Unk020ce6c4Fn h_020da7ac() {
     return &TitleMenu::AdvanceMenuEntryOffsetShrink;
 }
-static inline Unk020cc85cFn h_020da7cc() {
+static inline TitleLogoPartFn h_020da7cc() {
     return &TitleLogoPart::FirstNotifyAfterFrames;
 }
 static inline Unk020ce6c4Fn h_020da894() {
@@ -2248,10 +2248,10 @@ static inline Unk020ce6c4Fn h_020da8d4() {
     return &TitleMenu::AdvanceSingleSlotSlideIn;
 }
 u16 data_ov009_020dbb88[2];
-static inline Unk020cc85cFn h_020da794() {
+static inline TitleLogoPartFn h_020da794() {
     return &TitleLogoPart::FirstStartSlide;
 }
-static inline Unk020cc85cFn h_020da784() {
+static inline TitleLogoPartFn h_020da784() {
     return &TitleLogoPart::SecondReverseAtLimit;
 }
 static inline Unk020ce6c4Fn h_020da684() {
@@ -2264,7 +2264,7 @@ void *data_ov009_020da8fc[2] = {data_ov054_0216e42c, data_ov054_0216e3ec};
 static inline Unk020ce6c4Fn h_020da744() {
     return &TitleMenu::AdvanceSlotPairDeclineSlideOut;
 }
-static inline Unk020cc85cFn h_020da664() {
+static inline TitleLogoPartFn h_020da664() {
     return &TitleLogoPart::ThirdStartRise;
 }
 static inline Unk020dbbb0Fn h_020da724() {
@@ -3766,13 +3766,13 @@ void ViewOscillation::RequestSmallest() {
 }
 
 u8 gMenuSelected;
-static inline Unk020cc85cFn h_020da69c() {
+static inline TitleLogoPartFn h_020da69c() {
     return &TitleLogoPart::ThirdStopAtZero;
 }
 static inline Unk020ce6c4Fn h_020da6ac() {
     return &TitleMenu::AdvanceButtonRows;
 }
-Unk020cc85cFn gOffsetStateHandlers[16] = {
+TitleLogoPartFn gOffsetStateHandlers[16] = {
     h_020da794(), h_020da7dc(), h_020da7cc(), h_020da91c(), h_020da784(), h_020da62c(), h_020da73c(), h_020da64c(),
     h_020da6a4(), h_020da6d4(), h_020da7bc(), h_020da98c(), h_020da774(), h_020da664(), h_020da69c(), h_020da8e4(),
 };
@@ -3783,7 +3783,7 @@ TitleSequence *data_ov009_020dbbac;
 static inline Unk020ce6c4Fn h_020da63c() {
     return &TitleMenu::AdvanceSingleSlot;
 }
-static inline Unk020cc85cFn h_020da6a4() {
+static inline TitleLogoPartFn h_020da6a4() {
     return &TitleLogoPart::ThirdStartSlide;
 }
 void *data_ov009_020daa34[4] = {data_ov009_020db4ac, data_ov009_020db56c, data_ov009_020db34c, data_ov009_020db3fc};

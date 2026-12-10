@@ -5,7 +5,7 @@
 
 struct SubScreenPanel;
 
-typedef void (SubScreenPanel::*Unk020bf958Fn)(s32);
+typedef void (SubScreenPanel::*SubScreenPanelIndexFn)(s32);
 
 extern void *data_ov000_020ca00c[];
 extern void *data_ov000_020ca104[];

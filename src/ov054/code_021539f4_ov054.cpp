@@ -227,7 +227,7 @@ s32 RedCoin::TryInitOnCreate() {
     mBoundsOffset.mY = 8;
     mViewBoundsSize.mX = 0x10;
     mViewBoundsSize.mY = 0x10;
-    if ((data_ov000_020ca2cc.mUnk_00 & gFlags) == 0) {
+    if ((gCreationFlagMask.mUnk_00 & gFlags) == 0) {
         mIsEnabled = 0;
         SetCurrentFunc(&gRedCoinUntilFlagSetFuncEntry);
     } else {

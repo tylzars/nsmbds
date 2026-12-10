@@ -168,7 +168,7 @@ public:
 extern void (FixedOrthographicCamera::*gFixedOrthographicCameraStateFuncs[])();
 extern void (FixedOrthographicCamera::*gFixedOrthographicCameraEnterFuncs[])();
 
-class SaveSlotScene : public UnkStruct_020137b8 {
+class SaveSlotScene : public ScreenTransitionProcess {
 public:
     SaveSlotScene() {}
     virtual ~SaveSlotScene();
@@ -182,7 +182,7 @@ public:
     /* 68 */ s32 mSelectedIndex;
 };
 
-class WorldSelectScene : public UnkStruct_020137b8 {
+class WorldSelectScene : public ScreenTransitionProcess {
 public:
     WorldSelectScene() {}
     virtual ~WorldSelectScene();

@@ -399,7 +399,7 @@ s32 PlainRideHeightMushroom::TryInitOnCreate() {
     mMovesBothWays = ((creationValue & 0x1000) >> 12);
     mDrawFunc = func_ov049_021471dc_inline11();
     mCurrentFunc = 0;
-    if (data_ov000_020ca2cc.mUnk_00 != 0) {
+    if (gCreationFlagMask.mUnk_00 != 0) {
         mIsFlagControlled = 1;
         SetCurrentFunc(func_ov049_021471dc_inline12(), 0);
     } else {

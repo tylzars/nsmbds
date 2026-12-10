@@ -27,7 +27,7 @@ struct Unk020a94c8D {
 class PlaneVector;
 
 typedef u32 (TileContact::*Unk020a8d20Fn)();
-typedef void (TileContact::*Unk020a6c28VFn)();
+typedef void (TileContact::*TileContactVoidNoArgFn)();
 
 extern s32 data_ov000_020cab18;
 extern Unk020cac04Fn gFindTopContactsFunc;

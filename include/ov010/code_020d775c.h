@@ -11,7 +11,7 @@ class CrossWatcher;
 class ScrollingQuadGrid;
 
 class Coin;
-typedef BOOL (Coin::*Unk02125228Fn)();
+typedef BOOL (Coin::*CoinFn)();
 
 class Coin : public ReactiveObject {
 public:
@@ -26,7 +26,7 @@ public:
     virtual void RequestEndOnEvent(ReactiveObject *a);
     void StartDropFall(s32 a, u8 b);
     void DrawExtraEntry();
-    BOOL SetCurrentFunc(Unk02125228Fn *a);
+    BOOL SetCurrentFunc(CoinFn *a);
     void InitPulseAndExtraScale();
     BOOL AdvanceFallToFacingSide();
     BOOL AdvanceCollectedThenAddCoin();
@@ -50,7 +50,7 @@ public:
     /* 408 */ Vector mTilePos;
     /* 418 */ PlaneVector mPulseScale;
     /* 424 */ PlaneVector mExtraScale;
-    /* 430 */ Unk02125228Fn *mCurrentFuncEntry;
+    /* 430 */ CoinFn *mCurrentFuncEntry;
     /* 434 */ Vector mUnk_434;
     /* 444 */ Bounds mBounds;
     /* 4b0 */ s32 mExtraScalePerCall;
@@ -114,7 +114,7 @@ Process *CreateCrossWatcher(void);
 
 void StartZoomChange(s32 target, s32 frameCount, u8 slot, u8 useClamp);
 
-extern Unk02125228Fn gDropFallFuncEntry;
+extern CoinFn gDropFallFuncEntry;
 
 extern const s32 gDropVelocityXByFacing[2];
 extern const s32 gStraightVelocityXByFacing[2];

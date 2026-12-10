@@ -43,7 +43,7 @@ static inline const Unk020e0b50Fn &data_ov129_02119e14_inline() {
 }
 
 static inline const Unk020e0a30Fn &data_ov129_02119e0c_inline() {
-    return &UnkStruct_020e0a30::func_ov129_020e358c;
+    return &MultiChainScene::func_ov129_020e358c;
 }
 
 static inline const Unk020e0b50Fn &data_ov129_02119ddc_inline() {
@@ -51,19 +51,19 @@ static inline const Unk020e0b50Fn &data_ov129_02119ddc_inline() {
 }
 
 static inline const Unk020e0a30Fn &data_ov129_02119dfc_inline() {
-    return &UnkStruct_020e0a30::AdvanceStartTimerThenEnterTouch;
+    return &MultiChainScene::AdvanceStartTimerThenEnterTouch;
 }
 
 static inline const Unk020e0a30Fn &data_ov129_02119df4_inline() {
-    return &UnkStruct_020e0a30::AdvanceTouchOrCountdown;
+    return &MultiChainScene::AdvanceTouchOrCountdown;
 }
 
 static inline const Unk020e0a30Fn &data_ov129_02119dec_inline() {
-    return &UnkStruct_020e0a30::NopHandler;
+    return &MultiChainScene::NopHandler;
 }
 
 static inline const Unk020e0a30Fn &data_ov129_02119de4_inline() {
-    return &UnkStruct_020e0a30::AdvanceRevealThenEnterByTouch;
+    return &MultiChainScene::AdvanceRevealThenEnterByTouch;
 }
 
 static inline const Unk020e0b50Fn &data_ov129_02119d6c_inline() {
@@ -71,15 +71,15 @@ static inline const Unk020e0b50Fn &data_ov129_02119d6c_inline() {
 }
 
 static inline const Unk020e0a30Fn &data_ov129_02119dd4_inline() {
-    return &UnkStruct_020e0a30::AdvanceTouchOrCountdown;
+    return &MultiChainScene::AdvanceTouchOrCountdown;
 }
 
 static inline const Unk020e0a30Fn &data_ov129_02119dcc_inline() {
-    return &UnkStruct_020e0a30::AdvanceRevealThenEnterByTouch;
+    return &MultiChainScene::AdvanceRevealThenEnterByTouch;
 }
 
 static inline const Unk020e0a30Fn &data_ov129_02119dc4_inline() {
-    return &UnkStruct_020e0a30::NopHandler;
+    return &MultiChainScene::NopHandler;
 }
 
 static inline const Unk020e0b50Fn &data_ov129_02119d5c_inline() {
@@ -87,7 +87,7 @@ static inline const Unk020e0b50Fn &data_ov129_02119d5c_inline() {
 }
 
 static inline const Unk020e0a30Fn &data_ov129_02119db4_inline() {
-    return &UnkStruct_020e0a30::AdvanceStartTimerThenEnterTouch;
+    return &MultiChainScene::AdvanceStartTimerThenEnterTouch;
 }
 
 static inline const Unk020e0b50Fn &data_ov129_02119dac_inline() {
@@ -111,7 +111,7 @@ static inline const Unk020e0b50Fn &data_ov129_02119d94_inline() {
 }
 
 static inline const Unk020e0a30Fn &data_ov129_02119dbc_inline() {
-    return &UnkStruct_020e0a30::func_ov129_020e358c;
+    return &MultiChainScene::func_ov129_020e358c;
 }
 
 static inline const Unk020e0b50Fn &data_ov129_02119e04_inline() {
@@ -162,10 +162,10 @@ CounterAddToken::CounterAddToken() {}
 CounterRemoveToken::CounterRemoveToken() {}
 
 Process *func_ov129_020e4064(void) {
-    return new UnkStruct_020e0a30();
+    return new MultiChainScene();
 }
 
-void UnkStruct_020e0a30::LoadMainAndSubBg3() {
+void MultiChainScene::LoadMainAndSubBg3() {
     void *backgroundChars = LoadFileToHeapAndStoreCache(FILE_HANASAGASE_D_2D_MG_BG_HANA_SAGASE1_NCG_BIN);
     void *bgScreen = LoadFileToHeapAndStoreCache(FILE_HANASAGASE_D_2D_MG_BG_HANA_SAGASE1_NSC_BIN);
     void *backgroundPalette = LoadFileToHeapAndStoreCache(FILE_HANASAGASE_D_2D_MG_BG_HANA_SAGASE1_NCL_BIN);
@@ -192,7 +192,7 @@ void UnkStruct_020e0a30::LoadMainAndSubBg3() {
     FreeBlockIfNotNull(backgroundPalette);
 }
 
-s32 UnkStruct_020e0a30::TryInitOnCreate() {
+s32 MultiChainScene::TryInitOnCreate() {
     LoadMainAndSubBg3();
     void *objChars = LoadFileToHeapAndStoreCache(FILE_HANASAGASE_D_2D_MG_HANA_SAGASE_NCG_BIN);
     void *objPalette = LoadFileToHeapAndStoreCache(FILE_HANASAGASE_D_2D_MG_HANA_SAGASE_NCL_BIN);
@@ -226,7 +226,7 @@ s32 UnkStruct_020e0a30::TryInitOnCreate() {
     return 1;
 }
 
-void UnkStruct_020e0a30::ResetForStartCode(s32 resultCode) {
+void MultiChainScene::ResetForStartCode(s32 resultCode) {
     if (resultCode == 4) {
         mRoundIndex++;
         if ((u32) mRoundIndex > 9998) {
@@ -239,7 +239,7 @@ void UnkStruct_020e0a30::ResetForStartCode(s32 resultCode) {
     InitChainsAndTarget();
 }
 
-void UnkStruct_020e0a30::InitChainsAndTarget() {
+void MultiChainScene::InitChainsAndTarget() {
     s32 latestValue = mRoundIndex;
     s32 targetIndex;
     s32 randomValue;
@@ -310,18 +310,18 @@ void UnkStruct_020e0a30::InitChainsAndTarget() {
     mHandlerFunc = data_ov129_02119dfc_inline();
 }
 
-void UnkStruct_020e0a30::AdvanceStartTimerThenEnterTouch() {
+void MultiChainScene::AdvanceStartTimerThenEnterTouch() {
     if (ApproachTargetValue(&mStartTimer, 0, 1)) {
         EnterTouch();
     }
 }
 
-void UnkStruct_020e0a30::EnterTouch() {
+void MultiChainScene::EnterTouch() {
     mTimer = 1200;
     mHandlerFunc = data_ov129_02119df4_inline();
 }
 
-BOOL UnkStruct_020e0a30::TryTargetChainTouchByPlayer(s32 playerIndex) {
+BOOL MultiChainScene::TryTargetChainTouchByPlayer(s32 playerIndex) {
     if (!ApproachTargetValue(&mPlayerMissTimers[playerIndex], 0, 1)) {
         return 0;
     }
@@ -369,7 +369,7 @@ BOOL UnkStruct_020e0a30::TryTargetChainTouchByPlayer(s32 playerIndex) {
 
 s16 gMultiSharedAppearanceCount;
 
-void UnkStruct_020e0a30::AdvanceTouchOrCountdown() {
+void MultiChainScene::AdvanceTouchOrCountdown() {
     for (s32 i = 0; i < 4; i++) {
         s32 playerIndex = GetPlayerInOrder(i);
         if ((gParticipantFlags[playerIndex] & 2) && TryTargetChainTouchByPlayer(playerIndex)) {
@@ -395,7 +395,7 @@ void UnkStruct_020e0a30::AdvanceTouchOrCountdown() {
     }
 }
 
-void UnkStruct_020e0a30::EnterReveal() {
+void MultiChainScene::EnterReveal() {
     for (s32 i = 0; i < gMultiChainCount; i++) {
         mChains[i].mEnabled = 0;
     }
@@ -407,7 +407,7 @@ void UnkStruct_020e0a30::EnterReveal() {
     mHandlerFunc = data_ov129_02119de4_inline();
 }
 
-void UnkStruct_020e0a30::AdvanceRevealThenEnterByTouch() {
+void MultiChainScene::AdvanceRevealThenEnterByTouch() {
     mTimer--;
     if (mTimer == 0) {
         if (mIsTargetTouched != 0) {
@@ -432,19 +432,19 @@ void UnkStruct_020e0a30::AdvanceRevealThenEnterByTouch() {
     }
 }
 
-void UnkStruct_020e0a30::EnterNopHandler() {
+void MultiChainScene::EnterNopHandler() {
     mHandlerFunc = data_ov129_02119dec_inline();
 }
 
-void UnkStruct_020e0a30::NopHandler() {}
+void MultiChainScene::NopHandler() {}
 
-void UnkStruct_020e0a30::func_ov129_020e3590() {
+void MultiChainScene::func_ov129_020e3590() {
     mHandlerFunc = data_ov129_02119e0c_inline();
 }
 
-void UnkStruct_020e0a30::func_ov129_020e358c() {}
+void MultiChainScene::func_ov129_020e358c() {}
 
-s32 UnkStruct_020e0a30::AdvanceOnExecute() {
+s32 MultiChainScene::AdvanceOnExecute() {
     data_ov129_02121edc += 2048;
     (this->*mHandlerFunc)();
     for (s32 i = 0; i < gMultiChainCount; i++) {
@@ -459,7 +459,7 @@ s32 UnkStruct_020e0a30::AdvanceOnExecute() {
     return 1;
 }
 
-s32 UnkStruct_020e0a30::DrawObject() {
+s32 MultiChainScene::DrawObject() {
     mEntriesAndCounters.DrawEntriesAndCounters();
     PTR_AT(UnkStruct_020bba38, this, 0xd44)->func_ov129_020bf8f0();
     PTR_AT(UnkStruct_020bba38, this, 0xe50)->func_ov129_020bf8f0();
@@ -486,7 +486,7 @@ s32 UnkStruct_020e0a30::DrawObject() {
     return 1;
 }
 
-s32 UnkStruct_020e0a30::Release() {
+s32 MultiChainScene::Release() {
     return 1;
 }
 
@@ -1369,4 +1369,4 @@ CounterAddToken::~CounterAddToken() {}
 
 MultiChain::~MultiChain() {}
 
-inline UnkStruct_020e0a30::~UnkStruct_020e0a30() {}
+inline MultiChainScene::~MultiChainScene() {}

@@ -13,7 +13,7 @@
 
 class Process;
 
-class UnkStruct_020e41d4;
+class MultiLivesScene;
 
 extern s32 *data_ov129_0211bcc0;
 
@@ -91,7 +91,7 @@ public:
 class UnkStruct_020e561c;
 typedef void (UnkStruct_020e561c::*Unk020e561cFn)();
 
-class UnkStruct_020e561c : public UnkStruct_020b9ce0 {
+class UnkStruct_020e561c : public MultiCameraScene {
 public:
     UnkStruct_020e561c() {}
     virtual ~UnkStruct_020e561c();

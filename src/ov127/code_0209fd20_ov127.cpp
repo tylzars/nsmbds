@@ -21,18 +21,18 @@
 #include "code_02059220.h"
 #include "code_0205a70c.h"
 
-static inline const Unk020a04a4Fn &func_ov127_020a2d48_inline();
-static inline const Unk020a04a4Fn &func_ov127_020a0de4_inline();
-static inline const Unk020a04a4Fn &func_ov127_020a263c_inline();
-static inline const Unk020a04a4Fn &func_ov127_020a24ac_inline();
-static inline const Unk020a04a4Fn &func_ov127_020a23e0_inline();
-static inline const Unk020a04a4Fn &func_ov127_020a2278_inline2();
-static inline const Unk020a04a4Fn &func_ov127_020a1e90_inline();
-static inline const Unk020a04a4Fn &func_ov127_020a1a0c_inline();
-static inline const Unk020a04a4Fn &func_ov127_020a16c8_inline();
-static inline const Unk020a04a4Fn &func_ov127_020a0de4_inline2();
-static inline const Unk020a04a4Fn &func_ov127_020a0f94_inline3();
-static inline const Unk020a04a4Fn &func_ov127_020a0bf0_inline4();
+static inline const FloaterFn &func_ov127_020a2d48_inline();
+static inline const FloaterFn &func_ov127_020a0de4_inline();
+static inline const FloaterFn &func_ov127_020a263c_inline();
+static inline const FloaterFn &func_ov127_020a24ac_inline();
+static inline const FloaterFn &func_ov127_020a23e0_inline();
+static inline const FloaterFn &func_ov127_020a2278_inline2();
+static inline const FloaterFn &func_ov127_020a1e90_inline();
+static inline const FloaterFn &func_ov127_020a1a0c_inline();
+static inline const FloaterFn &func_ov127_020a16c8_inline();
+static inline const FloaterFn &func_ov127_020a0de4_inline2();
+static inline const FloaterFn &func_ov127_020a0f94_inline3();
+static inline const FloaterFn &func_ov127_020a0bf0_inline4();
 
 static inline BOOL func_ov127_020a3128_inline(u16 a, s32 b) {
     return a == b;
@@ -104,12 +104,12 @@ BOOL Floater::TryInitModelAndAnimation() {
     EnterParkedState();
     return 1;
 }
-static inline const Unk020a04a4Fn &func_ov127_020a158c_inline() {
+static inline const FloaterFn &func_ov127_020a158c_inline() {
     return &Floater::AdvanceEdgesClockwise;
 }
 
 ModelFile gFloaterModelFile(FILE_P_HEYHO_P_HEYHO_MINI_NSBMD);
-static inline const Unk020a04a4Fn &func_ov127_020a0bf0_inline() {
+static inline const FloaterFn &func_ov127_020a0bf0_inline() {
     return &Floater::NopHandler;
 }
 
@@ -192,11 +192,11 @@ void Floater::AdvanceApproachAtGameStart() {
         StartSoundWithPanFromFixedX(NCS_SE_MGS_HEIHOFLY, mPos.x + 0x80000);
     }
 }
-static inline const Unk020a04a4Fn &func_ov127_020a2930_inline() {
+static inline const FloaterFn &func_ov127_020a2930_inline() {
     return &Floater::AdvanceApproachDuringPlay;
 }
 
-static inline const Unk020a04a4Fn &func_ov127_020a0f94_inline2() {
+static inline const FloaterFn &func_ov127_020a0f94_inline2() {
     return &Floater::AdvanceDodge;
 }
 const FloaterParams gStartLayouts[15][3] = {
@@ -394,11 +394,11 @@ void Floater::AdvanceFlyAwayThenPark() {
         EnterParkedState();
     }
 }
-static inline const Unk020a04a4Fn &func_ov127_020a0bf0_inline6() {
+static inline const FloaterFn &func_ov127_020a0bf0_inline6() {
     return &Floater::NopHandler;
 }
 
-static inline const Unk020a04a4Fn &func_ov127_020a25b8_inline() {
+static inline const FloaterFn &func_ov127_020a25b8_inline() {
     return &Floater::AdvanceWaveInPlace;
 }
 
@@ -597,11 +597,11 @@ void Floater::AdvanceVShapeShuttle() {
     }
     StartSquashOrPushOnContact();
 }
-static inline const Unk020a04a4Fn &func_ov127_020a1d50_inline() {
+static inline const FloaterFn &func_ov127_020a1d50_inline() {
     return &Floater::AdvanceReflectInBounds;
 }
 
-static inline const Unk020a04a4Fn &func_ov127_020a2d48_inline() {
+static inline const FloaterFn &func_ov127_020a2d48_inline() {
     return &Floater::AdvanceApproachAtGameStart;
 }
 
@@ -642,11 +642,11 @@ static inline void func_ov127_020a0f94_inline(Vector *a, const Vec3 &b) {
     a->z = b.z;
 }
 s32 gFloaterCount;
-static inline const Unk020a04a4Fn &func_ov127_020a1440_inline2() {
+static inline const FloaterFn &func_ov127_020a1440_inline2() {
     return &Floater::AdvanceEdgesCounterclockwise;
 }
 
-static inline const Unk020a04a4Fn &func_ov127_020a0bf0_inline2() {
+static inline const FloaterFn &func_ov127_020a0bf0_inline2() {
     return &Floater::NopHandler;
 }
 
@@ -733,11 +733,11 @@ void Floater::AdvanceDiagonalShuttleFalling() {
 }
 void *data_ov127_020b8654;
 s32 gIsScorePopupEnabled;
-static inline const Unk020a04a4Fn &func_ov127_020a1e90_inline() {
+static inline const FloaterFn &func_ov127_020a1e90_inline() {
     return &Floater::AdvanceVShapeShuttle;
 }
 s32 gActiveFloaterCount;
-static inline const Unk020a04a4Fn &func_ov127_020a0bf0_inline5() {
+static inline const FloaterFn &func_ov127_020a0bf0_inline5() {
     return &Floater::NopHandler;
 }
 
@@ -822,7 +822,7 @@ void Floater::AdvanceDiagonalShuttleRising() {
     }
     StartSquashOrPushOnContact();
 }
-static inline const Unk020a04a4Fn &func_ov127_020a0bf0_inline3() {
+static inline const FloaterFn &func_ov127_020a0bf0_inline3() {
     return &Floater::NopHandler;
 }
 
@@ -908,7 +908,7 @@ const FloaterParams gLateAppearRecords[9][5] = {
      {0x1000, {0x1000, 0, 0}, {-0xc0000, 0xc0000, -0xc0000, 0xc0000}, {0, -0x60000, 0}, 1},
      {0x1000, {0x2000, 0, 0}, {-0xc0000, 0xc0000, -0xc0000, 0xc0000}, {0, -0x60000, 0}, 0xa},
      {0x1000, {0x2000, 0, 0}, {-0xc0000, 0xc0000, -0xc0000, 0xc0000}, {0, -0x30000, 0}, 0xa}}};
-static inline const Unk020a04a4Fn &func_ov127_020a23e0_inline() {
+static inline const FloaterFn &func_ov127_020a23e0_inline() {
     return &Floater::AdvanceReflectVertically;
 }
 
@@ -949,7 +949,7 @@ void Floater::AdvanceEdgesCounterclockwise() {
     }
     StartSquashOrPushOnContact();
 }
-static inline const Unk020a04a4Fn &func_ov127_020a24ac_inline() {
+static inline const FloaterFn &func_ov127_020a24ac_inline() {
     return &Floater::AdvanceWaveAcross;
 }
 
@@ -1140,7 +1140,7 @@ void Floater::AddScoreAndPark() {
     }
     EnterParkedState();
 }
-static inline const Unk020a04a4Fn &func_ov127_020a2278_inline2() {
+static inline const FloaterFn &func_ov127_020a2278_inline2() {
     return &Floater::AdvanceReflectInFixedBox;
 }
 
@@ -1412,11 +1412,11 @@ void DrawFloaters() {
         gFloaters[i].DrawModelUnlessParked();
     }
 }
-static inline const Unk020a04a4Fn &func_ov127_020a263c_inline() {
+static inline const FloaterFn &func_ov127_020a263c_inline() {
     return &Floater::AdvanceFlyAwayThenPark;
 }
 
-static inline const Unk020a04a4Fn &func_ov127_020a0de4_inline() {
+static inline const FloaterFn &func_ov127_020a0de4_inline() {
     return &Floater::AdvanceSquash;
 }
 
@@ -1434,11 +1434,11 @@ void StartParkedFloaterFromLateRecords() {
         }
     }
 }
-static inline const Unk020a04a4Fn &func_ov127_020a1a0c_inline() {
+static inline const FloaterFn &func_ov127_020a1a0c_inline() {
     return &Floater::AdvanceDiagonalShuttleFalling;
 }
 
-static inline const Unk020a04a4Fn &func_ov127_020a16c8_inline() {
+static inline const FloaterFn &func_ov127_020a16c8_inline() {
     return &Floater::AdvanceDiagonalShuttleRising;
 }
 
@@ -1463,7 +1463,7 @@ void StartAllFloatersFlyAway() {
         gFloaters[i].StartFlyAway();
     }
 }
-static inline const Unk020a04a4Fn &func_ov127_020a0bf0_inline4() {
+static inline const FloaterFn &func_ov127_020a0bf0_inline4() {
     return &Floater::NopHandler;
 }
 
@@ -1494,11 +1494,11 @@ BOOL IsEveryFloaterParked() {
     }
     return 1;
 }
-static inline const Unk020a04a4Fn &func_ov127_020a0de4_inline2() {
+static inline const FloaterFn &func_ov127_020a0de4_inline2() {
     return &Floater::AdvanceSquash;
 }
 
-static inline const Unk020a04a4Fn &func_ov127_020a0f94_inline3() {
+static inline const FloaterFn &func_ov127_020a0f94_inline3() {
     return &Floater::AdvanceDodge;
 }
 

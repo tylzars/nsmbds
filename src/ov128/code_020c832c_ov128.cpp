@@ -1629,19 +1629,19 @@ void PieceZoneScene::DrawFixedEntry() {
     }
 }
 
-Unk020cbb38Fn gPieceStepAdvanceFuncs[5];
+PieceZoneSceneIndexFn gPieceStepAdvanceFuncs[5];
 
-Unk020cbb38Fn gEntranceActorStateAdvanceFuncs[4];
+PieceZoneSceneIndexFn gEntranceActorStateAdvanceFuncs[4];
 
-Unk020cbb38Fn gPieceStateAdvanceFuncs[7];
+PieceZoneSceneIndexFn gPieceStateAdvanceFuncs[7];
 
 Unk020cbb38FnB gMainStateAdvanceFuncs[5];
 
-Unk020cbb38Fn gTopActorStateAdvanceFuncs[4];
+PieceZoneSceneIndexFn gTopActorStateAdvanceFuncs[4];
 
 Unk020cbb38FnB gMainStepAdvanceFuncs[4];
 
-Unk020cbb38Fn gZoneActorStateAdvanceFuncs[4];
+PieceZoneSceneIndexFn gZoneActorStateAdvanceFuncs[4];
 
 static inline Unk020cbb38FnB AdvanceTimerThenMovePiecesToEdge_inline() {
     return &PieceZoneScene::AdvanceTimerThenMovePiecesToEdge;
@@ -1651,47 +1651,47 @@ static inline Unk020cbb38FnB SetFlagsOnceAndEnterState_inline() {
     return &PieceZoneScene::SetFlagsOnceAndEnterState;
 }
 
-static inline Unk020cbb38Fn AdvanceLifeTimerAndMove_inline() {
+static inline PieceZoneSceneIndexFn AdvanceLifeTimerAndMove_inline() {
     return &PieceZoneScene::AdvanceLifeTimerAndMove;
 }
 
-static inline Unk020cbb38Fn AdvanceEntranceFrameUp_inline() {
+static inline PieceZoneSceneIndexFn AdvanceEntranceFrameUp_inline() {
     return &PieceZoneScene::AdvanceEntranceFrameUp;
 }
 
-static inline Unk020cbb38Fn AdvanceMoveToGridSlot_inline() {
+static inline PieceZoneSceneIndexFn AdvanceMoveToGridSlot_inline() {
     return &PieceZoneScene::AdvanceMoveToGridSlot;
 }
 
-static inline Unk020cbb38Fn AdvanceZoneHoldCounterDown_inline() {
+static inline PieceZoneSceneIndexFn AdvanceZoneHoldCounterDown_inline() {
     return &PieceZoneScene::AdvanceZoneHoldCounterDown;
 }
 
-static inline Unk020cbb38Fn AdvanceMoveInZone_inline() {
+static inline PieceZoneSceneIndexFn AdvanceMoveInZone_inline() {
     return &PieceZoneScene::AdvanceMoveInZone;
 }
 
-static inline Unk020cbb38Fn AdvanceTimerThenStartRemoval_inline() {
+static inline PieceZoneSceneIndexFn AdvanceTimerThenStartRemoval_inline() {
     return &PieceZoneScene::AdvanceTimerThenStartRemoval;
 }
 
-static inline Unk020cbb38Fn ClearTopActorCounter_inline() {
+static inline PieceZoneSceneIndexFn ClearTopActorCounter_inline() {
     return &PieceZoneScene::ClearTopActorCounter;
 }
 
-static inline Unk020cbb38Fn AdvanceMoveOffScreen_inline() {
+static inline PieceZoneSceneIndexFn AdvanceMoveOffScreen_inline() {
     return &PieceZoneScene::AdvanceMoveOffScreen;
 }
 
-static inline Unk020cbb38Fn func_ov128_020ca084_inline() {
+static inline PieceZoneSceneIndexFn func_ov128_020ca084_inline() {
     return &PieceZoneScene::NopStateHandler;
 }
 
-static inline Unk020cbb38Fn ClearZoneActorCounter_inline() {
+static inline PieceZoneSceneIndexFn ClearZoneActorCounter_inline() {
     return &PieceZoneScene::ClearZoneActorCounter;
 }
 
-static inline Unk020cbb38Fn AdvanceTopFrameUp_inline() {
+static inline PieceZoneSceneIndexFn AdvanceTopFrameUp_inline() {
     return &PieceZoneScene::AdvanceTopFrameUp;
 }
 static inline Unk020cbb38FnB AdvanceEntranceActorsAndPieces_inline() {
@@ -1710,27 +1710,27 @@ static inline Unk020cbb38FnB AdvanceTimerThenAddGainedToValue_inline() {
     return &PieceZoneScene::AdvanceTimerThenAddGainedToValue;
 }
 
-static inline Unk020cbb38Fn AdvanceTimerThenShow_inline() {
+static inline PieceZoneSceneIndexFn AdvanceTimerThenShow_inline() {
     return &PieceZoneScene::AdvanceTimerThenShow;
 }
 
-static inline Unk020cbb38Fn AdvanceZoneFrameDown_inline() {
+static inline PieceZoneSceneIndexFn AdvanceZoneFrameDown_inline() {
     return &PieceZoneScene::AdvanceZoneFrameDown;
 }
 
-static inline Unk020cbb38Fn AdvanceDragUntilRelease_inline() {
+static inline PieceZoneSceneIndexFn AdvanceDragUntilRelease_inline() {
     return &PieceZoneScene::AdvanceDragUntilRelease;
 }
 
-static inline Unk020cbb38Fn func_ov128_020c8cec_inline() {
+static inline PieceZoneSceneIndexFn func_ov128_020c8cec_inline() {
     return &PieceZoneScene::func_ov128_020c8cec;
 }
 
-static inline Unk020cbb38Fn AdvanceEntranceFrameDown_inline() {
+static inline PieceZoneSceneIndexFn AdvanceEntranceFrameDown_inline() {
     return &PieceZoneScene::AdvanceEntranceFrameDown;
 }
 
-static inline Unk020cbb38Fn AdvanceByStep_inline() {
+static inline PieceZoneSceneIndexFn AdvanceByStep_inline() {
     return &PieceZoneScene::AdvanceByStep;
 }
 
@@ -1738,7 +1738,7 @@ static inline Unk020cbb38FnB SetupActorsThenEnterState_inline() {
     return &PieceZoneScene::SetupActorsThenEnterState;
 }
 
-static inline Unk020cbb38Fn func_ov128_020c9ec4_inline() {
+static inline PieceZoneSceneIndexFn func_ov128_020c9ec4_inline() {
     return &PieceZoneScene::func_ov128_020c9ec4;
 }
 
@@ -1746,7 +1746,7 @@ static inline Unk020cbb38FnB AdvanceTimerThenFinish_inline() {
     return &PieceZoneScene::AdvanceTimerThenFinish;
 }
 
-static inline Unk020cbb38Fn ClearEntranceActorCounter_inline() {
+static inline PieceZoneSceneIndexFn ClearEntranceActorCounter_inline() {
     return &PieceZoneScene::ClearEntranceActorCounter;
 }
 
@@ -1754,23 +1754,23 @@ static inline Unk020cbb38FnB AdvanceStepAndActors_inline() {
     return &PieceZoneScene::AdvanceStepAndActors;
 }
 
-static inline Unk020cbb38Fn AdvanceTopFrameDown_inline() {
+static inline PieceZoneSceneIndexFn AdvanceTopFrameDown_inline() {
     return &PieceZoneScene::AdvanceTopFrameDown;
 }
 
-static inline Unk020cbb38Fn AdvanceMoveToSideEdge_inline() {
+static inline PieceZoneSceneIndexFn AdvanceMoveToSideEdge_inline() {
     return &PieceZoneScene::AdvanceMoveToSideEdge;
 }
 
-static inline Unk020cbb38Fn AdvanceZoneFrameUpThenHold_inline() {
+static inline PieceZoneSceneIndexFn AdvanceZoneFrameUpThenHold_inline() {
     return &PieceZoneScene::AdvanceZoneFrameUpThenHold;
 }
 
-static inline Unk020cbb38Fn func_ov128_020c878c_inline() {
+static inline PieceZoneSceneIndexFn func_ov128_020c878c_inline() {
     return &PieceZoneScene::func_ov128_020c878c;
 }
 
-static inline Unk020cbb38Fn AdvanceHoldStateOnRemoval_inline() {
+static inline PieceZoneSceneIndexFn AdvanceHoldStateOnRemoval_inline() {
     return &PieceZoneScene::AdvanceHoldStateOnRemoval;
 }
 

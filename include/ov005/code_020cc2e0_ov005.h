@@ -24,7 +24,7 @@ struct ProcessKind;
 #define SAVE_RESET_SCENE_STATE_TIMER_BEFORE_NEXT_ENTRY 10
 #define SAVE_RESET_SCENE_STATE_UNTIL_PRESSED_BEFORE_NEXT_ENTRY 11
 
-class SaveResetScene : public UnkStruct_020137b8 {
+class SaveResetScene : public ScreenTransitionProcess {
 public:
     SaveResetScene();
     virtual ~SaveResetScene();

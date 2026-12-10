@@ -106,12 +106,12 @@ s32 MultiFallOutScene::TryInitOnCreate() {
             if ((u8) i == 255) {
                 firstCamera = gFirstCamera;
             } else {
-                firstCamera = &((UnkStruct_020b9ce0 *) gLiveScene)->mCameras[(u8) i * 2];
+                firstCamera = &((MultiCameraScene *) gLiveScene)->mCameras[(u8) i * 2];
             }
             if ((u8) i == 255) {
                 secondCamera = gSecondCamera;
             } else {
-                secondCamera = &((UnkStruct_020b9ce0 *) gLiveScene)->mCameras[(u8) i * 2 + 1];
+                secondCamera = &((MultiCameraScene *) gLiveScene)->mCameras[(u8) i * 2 + 1];
             }
             if (GetPlayerSide(i) == 0) {
                 firstCamera->mCamTarget.x = v7;
@@ -407,7 +407,7 @@ BOOL MultiFallOutScene::TryAllocRibbonForPlayer(TouchPoint *startPoint, TouchPoi
 }
 
 s32 MultiFallOutScene::TryContinueVBlankWrite() {
-    if (UnkStruct_020b9ce0::TryContinueVBlankWrite() == 0) {
+    if (MultiCameraScene::TryContinueVBlankWrite() == 0) {
         return 0;
     }
     if (gCurrentCameraIndex == 0) {
@@ -425,7 +425,7 @@ s32 MultiFallOutScene::TryContinueVBlankWrite() {
 }
 
 s32 MultiFallOutScene::UpdateOnVBlank() {
-    return UnkStruct_020b9ce0::UpdateOnVBlank() != 0;
+    return MultiCameraScene::UpdateOnVBlank() != 0;
 }
 
 s32 MultiFallOutScene::TryContinueFrameStart() {

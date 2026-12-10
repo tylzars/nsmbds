@@ -7,7 +7,7 @@
 
 class Process;
 
-class UnkStruct_020f07e4;
+class MultiPieceScene;
 
 extern const s32 gBonusSparkVelocityXs[];
 extern const s32 gBonusSparkVelocityYs[];

@@ -130,7 +130,7 @@ struct MultiDrifter {
 
 // MultiBallScene: creates a MultiBall for each participant slot, advances and draws them, moves 50 MultiDrifter records
 // and writes the tile rows of the map.
-class MultiBallScene : public UnkStruct_020b9ce0 {
+class MultiBallScene : public MultiCameraScene {
 public:
     MultiBallScene();
     virtual ~MultiBallScene();
@@ -209,11 +209,11 @@ public:
     /* be44 */ MultiDrifter mDrifters[50];
 };
 
-typedef void (MultiBallScene::*Unk02105e3cFn)(s32);
-extern Unk02105e3cFn gMultiDrifterVerticalAdvanceFuncs[];
-extern Unk02105e3cFn gMultiDrifterStateAdvanceFuncs[];
-extern Unk02105e3cFn gMultiDrifterSlowStepAdvanceFuncs[];
-extern Unk02105e3cFn gMultiDrifterFastStepAdvanceFuncs[];
+typedef void (MultiBallScene::*MultiBallSceneFn)(s32);
+extern MultiBallSceneFn gMultiDrifterVerticalAdvanceFuncs[];
+extern MultiBallSceneFn gMultiDrifterStateAdvanceFuncs[];
+extern MultiBallSceneFn gMultiDrifterSlowStepAdvanceFuncs[];
+extern MultiBallSceneFn gMultiDrifterFastStepAdvanceFuncs[];
 extern const u8 gMultiDrifterFastNextStep[];
 extern const u8 gMultiDrifterSlowNextStep[];
 extern const s32 gMultiDrifterNextState[];

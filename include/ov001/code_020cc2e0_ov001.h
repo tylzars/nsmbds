@@ -5,7 +5,7 @@
 
 struct ProcessKind;
 
-class StartupScreen : public UnkStruct_020137b8 {
+class StartupScreen : public ScreenTransitionProcess {
 public:
     StartupScreen() {}
     virtual ~StartupScreen() {}

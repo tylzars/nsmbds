@@ -34,21 +34,21 @@
 #include "ov127/code_02099c38_ov127.h"
 
 static inline Unk020f07e4Fn func_ov129_0211a764_inline() {
-    return &UnkStruct_020f07e4::AdvanceDealThenCountdown;
+    return &MultiPieceScene::AdvanceDealThenCountdown;
 }
 
 Unk0201f3a4B data_ov129_0211a78c = {{func_ov129_020f09f4, 0x17f, 0x17f}, 2, 6, data_ov129_0211a77c};
 
 static inline Unk020f07e4Fn func_ov129_0211a74c_inline() {
-    return &UnkStruct_020f07e4::AdvanceTimerThenShowResult;
+    return &MultiPieceScene::AdvanceTimerThenShowResult;
 }
 
 static inline Unk020f07e4Fn func_ov129_0211a75c_inline() {
-    return &UnkStruct_020f07e4::AdvanceSecondsAndPieces;
+    return &MultiPieceScene::AdvanceSecondsAndPieces;
 }
 
 static inline Unk020f07e4Fn func_ov129_0211a754_inline() {
-    return &UnkStruct_020f07e4::AdvanceClearingPieces;
+    return &MultiPieceScene::AdvanceClearingPieces;
 }
 
 s32 gMultiKindCount;
@@ -58,10 +58,10 @@ static inline Unk020f07e4Fn func_ov129_0211a73c_inline();
 MultiPiece::MultiPiece() : mPrevPiece(NULL), mNextPiece(NULL) {}
 
 Process *func_ov129_020f09f4(void) {
-    return new UnkStruct_020f07e4();
+    return new MultiPieceScene();
 }
 
-s32 UnkStruct_020f07e4::TryInitOnCreate() {
+s32 MultiPieceScene::TryInitOnCreate() {
     SetScreenGap(32);
     LoadMainBg3();
     LoadSubBg3();
@@ -86,7 +86,7 @@ s32 UnkStruct_020f07e4::TryInitOnCreate() {
     return 1;
 }
 
-void UnkStruct_020f07e4::ResetForStartCode(s32 a) {
+void MultiPieceScene::ResetForStartCode(s32 a) {
     mPlayerPieces[0].mOtherPlayerPieces = &mPlayerPieces[1];
     mPlayerPieces[1].mOtherPlayerPieces = &mPlayerPieces[0];
     mPlayerPieces[0].mPlayerIndex = 0;
@@ -107,11 +107,11 @@ void UnkStruct_020f07e4::ResetForStartCode(s32 a) {
     ResetTimersAndEnterDealState();
 }
 
-s32 UnkStruct_020f07e4::TryAllowSceneFinish(s32 a) {
+s32 MultiPieceScene::TryAllowSceneFinish(s32 a) {
     return 1;
 }
 
-void UnkStruct_020f07e4::ResetTimersAndEnterDealState() {
+void MultiPieceScene::ResetTimersAndEnterDealState() {
     mSecondsRemaining = 60;
     mSecondsUntilRefill = 6;
     mSecondTimer = 20;
@@ -122,7 +122,7 @@ void UnkStruct_020f07e4::ResetTimersAndEnterDealState() {
     mHandlerFunc = func_ov129_0211a764_inline();
 }
 
-void UnkStruct_020f07e4::AdvanceDealThenCountdown() {
+void MultiPieceScene::AdvanceDealThenCountdown() {
     static PlaneVector countPanelTarget(0xe8000, 0x60000);
     if (mDealProgress < 1) {
         return;
@@ -168,7 +168,7 @@ u16 gMultiPieceImageIndices[46] = {0, 0,   0,   0, 0, 0, 1,    2,   4, 3, 0, 1, 
                                    2, 0xe, 0xd, 0, 1, 2, 0x10, 0xf, 0, 1, 2, 0x12, 0x11, 0};
 
 static inline Unk020f07e4Fn func_ov129_0211a744_inline() {
-    return &UnkStruct_020f07e4::NopHandler;
+    return &MultiPieceScene::NopHandler;
 }
 
 void *gMultiPieceImages[38] = {gImageEntryLists.mUnk_00,
@@ -211,12 +211,12 @@ void *gMultiPieceImages[38] = {gImageEntryLists.mUnk_00,
                                gImageEntryLists.mUnk_a4};
 s32 data_ov129_0211a77c[4] = {0x12, 0xe, 0xd, 0x2f};
 
-void UnkStruct_020f07e4::EnterRoundState() {
+void MultiPieceScene::EnterRoundState() {
     mDealProgress = 0;
     mHandlerFunc = func_ov129_0211a75c_inline();
 }
 
-void UnkStruct_020f07e4::AdvanceSecondsAndPieces() {
+void MultiPieceScene::AdvanceSecondsAndPieces() {
     if (ApproachTargetValue(&mSecondTimer, 0, 1) != 0) {
         mSecondTimer = 60;
         if (ApproachTargetValue(&mSecondsRemaining, 0, 1) != 0) {
@@ -296,7 +296,7 @@ void UnkStruct_020f07e4::AdvanceSecondsAndPieces() {
     }
 }
 
-void UnkStruct_020f07e4::EndRound() {
+void MultiPieceScene::EndRound() {
     mPlayerPieces[0].mHasMatchingPair = 0;
     mPlayerPieces[1].mHasMatchingPair = 0;
     mPlayerPieces[0].mIsEnded = 1;
@@ -305,7 +305,7 @@ void UnkStruct_020f07e4::EndRound() {
     mHandlerFunc = func_ov129_0211a73c_inline();
 }
 
-void UnkStruct_020f07e4::EnterClearingWhenNoneFlyingOrBusy() {
+void MultiPieceScene::EnterClearingWhenNoneFlyingOrBusy() {
     if (mPlayerPieces[0].mFirstFlyingPiece != NULL) {
         return;
     }
@@ -321,12 +321,12 @@ void UnkStruct_020f07e4::EnterClearingWhenNoneFlyingOrBusy() {
     EnterClearingState();
 }
 
-void UnkStruct_020f07e4::EnterClearingState() {
+void MultiPieceScene::EnterClearingState() {
     mTimer = 4;
     mHandlerFunc = func_ov129_0211a754_inline();
 }
 
-void UnkStruct_020f07e4::AdvanceClearingPieces() {
+void MultiPieceScene::AdvanceClearingPieces() {
     s32 clearedFlags[2] = {0, 0};
     if (ApproachTargetValueHalfword(&mTimer, 0, 1) != 0) {
         for (s32 playerIndex = 0; playerIndex < 2; playerIndex++) {
@@ -349,12 +349,12 @@ void UnkStruct_020f07e4::AdvanceClearingPieces() {
     EnterResultState();
 }
 
-void UnkStruct_020f07e4::EnterResultState() {
+void MultiPieceScene::EnterResultState() {
     mTimer = 60;
     mHandlerFunc = func_ov129_0211a74c_inline();
 }
 
-void UnkStruct_020f07e4::AdvanceTimerThenShowResult() {
+void MultiPieceScene::AdvanceTimerThenShowResult() {
     static PlaneVector countPanelTarget(0x80000, 0x20000);
     if (ApproachTargetPairByDistance(&mCountPos, &countPanelTarget, 0x4000) == 0) {
         return;
@@ -383,16 +383,16 @@ void UnkStruct_020f07e4::AdvanceTimerThenShowResult() {
 s32 gMultiPiecesPerKind;
 
 static inline Unk020f07e4Fn func_ov129_0211a73c_inline() {
-    return &UnkStruct_020f07e4::EnterClearingWhenNoneFlyingOrBusy;
+    return &MultiPieceScene::EnterClearingWhenNoneFlyingOrBusy;
 }
 
-void UnkStruct_020f07e4::EnterNopState() {
+void MultiPieceScene::EnterNopState() {
     mHandlerFunc = func_ov129_0211a744_inline();
 }
 
-void UnkStruct_020f07e4::NopHandler() {}
+void MultiPieceScene::NopHandler() {}
 
-s32 UnkStruct_020f07e4::AdvanceOnExecute() {
+s32 MultiPieceScene::AdvanceOnExecute() {
     (this->*mHandlerFunc)();
     mDealer.AdvanceHandlerLightsAndPathModel();
     for (s32 playerIndex = 0; playerIndex < 2; playerIndex++) {
@@ -401,7 +401,7 @@ s32 UnkStruct_020f07e4::AdvanceOnExecute() {
     return 1;
 }
 
-s32 UnkStruct_020f07e4::DrawObject() {
+s32 MultiPieceScene::DrawObject() {
     mUnk_c0.ResetView();
     if (IsValueBetweenInclusive(mCountdownSecondsRemaining, 1, 3) != 0) {
         DrawFourDigitNumberWithMatrix(128, 96, mCountdownSecondsRemaining, 1, -1, 2048, 0, 60);
@@ -420,7 +420,7 @@ s32 UnkStruct_020f07e4::DrawObject() {
     return 1;
 }
 
-void UnkStruct_020f07e4::DrawCountPanels() {
+void MultiPieceScene::DrawCountPanels() {
     if ((data_0208b594 & 8) == 0) {
         return;
     }
@@ -436,7 +436,7 @@ void UnkStruct_020f07e4::DrawCountPanels() {
     }
 }
 
-void UnkStruct_020f07e4::DrawEntriesAndPiecesToStart() {
+void MultiPieceScene::DrawEntriesAndPiecesToStart() {
     s16 entryHorizontal;
     s32 playerIndex;
     s16 entryVertical;
@@ -1100,4 +1100,4 @@ BOOL PlayerPieces::RemoveLastVisiblePieceUnlessEmpty() {
 
 MultiPiece::~MultiPiece() {}
 
-inline UnkStruct_020f07e4::~UnkStruct_020f07e4() {}
+inline MultiPieceScene::~MultiPieceScene() {}

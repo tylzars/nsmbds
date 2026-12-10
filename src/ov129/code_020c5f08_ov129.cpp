@@ -31,7 +31,7 @@ static inline s32 func_ov129_020c6b74_inline(s32 a) {
     return a < 0 ? -a : a;
 }
 
-static inline s32 func_ov129_020c6b74_inline2(UnkStruct_020c5f08 *p, UnkStruct_020030d8 *a, UnkStruct_020030d8 *b) {
+static inline s32 func_ov129_020c6b74_inline2(MultiTokenScene *p, UnkStruct_020030d8 *a, UnkStruct_020030d8 *b) {
     PlaneVector v1;
     v1.mX = a->mX;
     v1.mY = a->mY;
@@ -41,7 +41,7 @@ static inline s32 func_ov129_020c6b74_inline2(UnkStruct_020c5f08 *p, UnkStruct_0
     return p->DoesLineTouchInk(&v1, &v2) == 0;
 }
 
-static inline s32 func_ov129_020c6b74_inline3(UnkStruct_020c5f08 *p, PlaneVector *a, PlaneVector *b) {
+static inline s32 func_ov129_020c6b74_inline3(MultiTokenScene *p, PlaneVector *a, PlaneVector *b) {
     PlaneVector v1;
     v1.mX = a->mX;
     v1.mY = a->mY;
@@ -67,14 +67,14 @@ Unk0201f3a4B data_ov129_02118e0c = {{func_ov129_020c952c, 0x16b, 0x16b}, 1, 0xa,
 Unk0201f3a4B data_ov129_02118e20 = {{func_ov129_020c961c, 0x16a, 0x16a}, 1, 0xa, data_ov129_02118dfc};
 
 Process *func_ov129_020c961c() {
-    return new UnkStruct_020c5f08();
+    return new MultiTokenScene();
 }
 
 Process *func_ov129_020c952c() {
-    return new UnkStruct_020c5f08();
+    return new MultiTokenScene();
 }
 
-void UnkStruct_020c5f08::ProcessDeleteResult(s32 a) {
+void MultiTokenScene::ProcessDeleteResult(s32 a) {
     if (a == 2) {
         func_02044a50(mStrokeMap);
         func_02044a50(mInkMap);
@@ -82,7 +82,7 @@ void UnkStruct_020c5f08::ProcessDeleteResult(s32 a) {
     UnkStruct_020b9698::ProcessDeleteResult(a);
 }
 
-s32 UnkStruct_020c5f08::TryInitOnCreate() {
+s32 MultiTokenScene::TryInitOnCreate() {
     mStrokeMap = (u8 *) func_02044a6c(0x15000);
     mInkMap = (u8 *) func_02044a6c(0x15000);
     mBottomY = 152;
@@ -150,7 +150,7 @@ s32 UnkStruct_020c5f08::TryInitOnCreate() {
     return 1;
 }
 
-void UnkStruct_020c5f08::ResetForStartCode(s32 a) {
+void MultiTokenScene::ResetForStartCode(s32 a) {
     mUnk_358 = 0;
     mRoundIndex = 0;
     if ((u32) mRoundIndex > 9998) {
@@ -160,7 +160,7 @@ void UnkStruct_020c5f08::ResetForStartCode(s32 a) {
     SetupLayout();
 }
 
-s32 UnkStruct_020c5f08::AdvanceOnExecute() {
+s32 MultiTokenScene::AdvanceOnExecute() {
     switch (mState) {
         case TOKEN_SCENE_STATE_SETUP_THEN_MOVE_TOKENS:
             SetupLayout();
@@ -218,7 +218,7 @@ s32 UnkStruct_020c5f08::AdvanceOnExecute() {
     return 1;
 }
 
-s32 UnkStruct_020c5f08::DrawObject() {
+s32 MultiTokenScene::DrawObject() {
     mPenMarkers.DrawMarkers();
     data_0208b594 = data_0208b594 | 1;
     data_0208b590 = data_0208b590 | 1;
@@ -226,7 +226,7 @@ s32 UnkStruct_020c5f08::DrawObject() {
     return 1;
 }
 
-void UnkStruct_020c5f08::DrawLanesAndTokens() {
+void MultiTokenScene::DrawLanesAndTokens() {
     mCorrectFigureShownFrames = mCorrectFigureShownFrames + 1;
     if (mCorrectFigureShownFrames >= 6) {
         mCorrectFigureShownFrames = 0;
@@ -320,7 +320,7 @@ void UnkStruct_020c5f08::DrawLanesAndTokens() {
     DrawEntriesOnBoth(data_ov127_020b3f80, 248, 96, -1, 0);
 }
 
-void UnkStruct_020c5f08::SetupLayout() {
+void MultiTokenScene::SetupLayout() {
     mCurrentPlayer = 0;
     mFailed = 0;
     if (mUnk_358 > 9999) {
@@ -434,7 +434,7 @@ void UnkStruct_020c5f08::SetupLayout() {
     mPenMarkers.ShowMarkers(-1);
 }
 
-void UnkStruct_020c5f08::ShuffleLanesAndResetTokens() {
+void MultiTokenScene::ShuffleLanesAndResetTokens() {
     if (mTokenCount == 1) {
         s32 swapIndex = (AdvanceRandomAndSetCaller() >> 16 & 0x7fff) * 4 >> 15;
         s32 swapValue = mTokenLanes[0];
@@ -468,7 +468,7 @@ void UnkStruct_020c5f08::ShuffleLanesAndResetTokens() {
     mUnk_350 = 0;
 }
 
-void UnkStruct_020c5f08::SaveBg0CharsOfCurrentPlayer() {
+void MultiTokenScene::SaveBg0CharsOfCurrentPlayer() {
     if (mIsMirroredByPlayer[mCurrentPlayer] == 1) {
         if (mIsMirroredByPlayer[gOwnParticipantIndex] == 1) {
             SaveSubBg0Chars();
@@ -484,17 +484,17 @@ void UnkStruct_020c5f08::SaveBg0CharsOfCurrentPlayer() {
     }
 }
 
-void UnkStruct_020c5f08::SaveSubBg0Chars() {
+void MultiTokenScene::SaveSubBg0Chars() {
     u8 *savedChars = SUB_BG0_CHAR_U8() + 0x6000;
     MIi_CpuCopy16(G2S_GetBG0CharPtr(), (void *) savedChars, 0x6000);
 }
 
-void UnkStruct_020c5f08::SaveMainBg0Chars() {
+void MultiTokenScene::SaveMainBg0Chars() {
     u8 *savedChars = BG0_CHAR_U8() + 0xc000;
     MIi_CpuCopy16(G2_GetBG0CharPtr(), (void *) savedChars, 0x6000);
 }
 
-void UnkStruct_020c5f08::RestoreBg0CharsOfCurrentPlayer() {
+void MultiTokenScene::RestoreBg0CharsOfCurrentPlayer() {
     if (mIsMirroredByPlayer[mCurrentPlayer] == 1) {
         if (mIsMirroredByPlayer[gOwnParticipantIndex] == 1) {
             RestoreSubBg0Chars();
@@ -510,17 +510,17 @@ void UnkStruct_020c5f08::RestoreBg0CharsOfCurrentPlayer() {
     }
 }
 
-void UnkStruct_020c5f08::RestoreSubBg0Chars() {
+void MultiTokenScene::RestoreSubBg0Chars() {
     u8 *bg0Chars = SUB_BG0_CHAR_U8();
     MIi_CpuCopy16(SUB_BG0_CHAR_U8() + 0x6000, (void *) bg0Chars, 0x6000);
 }
 
-void UnkStruct_020c5f08::RestoreMainBg0Chars() {
+void MultiTokenScene::RestoreMainBg0Chars() {
     u8 *bg0Chars = BG0_CHAR_U8();
     MIi_CpuCopy16(BG0_CHAR_U8() + 0xc000, (void *) bg0Chars, 0x6000);
 }
 
-void UnkStruct_020c5f08::AdvanceToken(s32 tokenIndex) {
+void MultiTokenScene::AdvanceToken(s32 tokenIndex) {
     if (mTokenStartTimers[tokenIndex] > 0) {
         mTokenStartTimers[tokenIndex]--;
     }
@@ -831,7 +831,7 @@ void UnkStruct_020c5f08::AdvanceToken(s32 tokenIndex) {
     }
 }
 
-BOOL UnkStruct_020c5f08::TryStepToken(s32 tokenIndex, s32 direction) {
+BOOL MultiTokenScene::TryStepToken(s32 tokenIndex, s32 direction) {
     s32 column = mTokens[tokenIndex].mX;
     s32 mapRow = mTokens[tokenIndex].mY + 184;
     switch (direction) {
@@ -888,7 +888,7 @@ BOOL UnkStruct_020c5f08::TryStepToken(s32 tokenIndex, s32 direction) {
     return FALSE;
 }
 
-BOOL UnkStruct_020c5f08::DoesLineTouchInk(PlaneVector *firstPoint, PlaneVector *secondPoint) {
+BOOL MultiTokenScene::DoesLineTouchInk(PlaneVector *firstPoint, PlaneVector *secondPoint) {
     mProbeTouchedInk = 0;
     mIsProbingLine = 1;
     func_ov129_020c7574_inline(&mLastProbePoint, firstPoint->mX, firstPoint->mY);
@@ -897,7 +897,7 @@ BOOL UnkStruct_020c5f08::DoesLineTouchInk(PlaneVector *firstPoint, PlaneVector *
     return mProbeTouchedInk;
 }
 
-void UnkStruct_020c5f08::AdvanceBridgeDrawing() {
+void MultiTokenScene::AdvanceBridgeDrawing() {
     if (mInkId >= 255) {
         return;
     }
@@ -1137,7 +1137,7 @@ void UnkStruct_020c5f08::AdvanceBridgeDrawing() {
     }
 }
 
-void UnkStruct_020c5f08::RefreshSpeedUpFromTouch() {
+void MultiTokenScene::RefreshSpeedUpFromTouch() {
     s32 i;
     s32 j;
     s32 a;
@@ -1184,7 +1184,7 @@ void UnkStruct_020c5f08::RefreshSpeedUpFromTouch() {
     }
 }
 
-void UnkStruct_020c5f08::StampLinePoint(s32 a, s32 b, s32 c, s32 d) {
+void MultiTokenScene::StampLinePoint(s32 a, s32 b, s32 c, s32 d) {
     if (mIsProbingLine == 1) {
         s32 columnStart = a * 336;
         if ((mInkMap + columnStart)[b + 184] >= 3) {
@@ -1305,7 +1305,7 @@ void UnkStruct_020c5f08::StampLinePoint(s32 a, s32 b, s32 c, s32 d) {
     (mStrokeMap + a * 336)[mapRow] = mInkId;
 }
 
-void UnkStruct_020c5f08::CancelStroke() {
+void MultiTokenScene::CancelStroke() {
     if (mIsMirroredByPlayer[mCurrentPlayer] == 1) {
         for (s32 i = 0; i < 256; i++) {
             for (s32 j = 0; j < 168; j++) {
@@ -1327,7 +1327,7 @@ void UnkStruct_020c5f08::CancelStroke() {
     mHasBridgeFirstByPlayer[mCurrentPlayer] = 0;
 }
 
-void UnkStruct_020c5f08::SetupCorrectLanes(s32 correctCount) {
+void MultiTokenScene::SetupCorrectLanes(s32 correctCount) {
     s32 i = 0;
     while (i < 2) {
         if (correctCount > 4) {
@@ -1359,7 +1359,7 @@ void UnkStruct_020c5f08::SetupCorrectLanes(s32 correctCount) {
     }
 }
 
-s32 UnkStruct_020c5f08::ComputeLaneFromX(s32 column) {
+s32 MultiTokenScene::ComputeLaneFromX(s32 column) {
     switch (column) {
         case 32:
             return 0;
@@ -1374,7 +1374,7 @@ s32 UnkStruct_020c5f08::ComputeLaneFromX(s32 column) {
     }
 }
 
-void UnkStruct_020c5f08::ShuffleCorrectLanesOfEnd(s32 endIndex, s32 laneIndex) {
+void MultiTokenScene::ShuffleCorrectLanesOfEnd(s32 endIndex, s32 laneIndex) {
     if (mTokenCount == 2) {
         s32 wrongLaneNumber = ((AdvanceRandomAndSetCaller() >> 16 & 0x7fff) * 2 >> 15) + 1;
         s32 wrongLaneIndex = 0;
@@ -1413,10 +1413,10 @@ void UnkStruct_020c5f08::ShuffleCorrectLanesOfEnd(s32 endIndex, s32 laneIndex) {
     }
 }
 
-void UnkStruct_020c5f08::func_v32() {}
+void MultiTokenScene::func_v32() {}
 
-s32 UnkStruct_020c5f08::func_v33() {
+s32 MultiTokenScene::func_v33() {
     return (u8) mUnk_08 == 1;
 }
 
-inline UnkStruct_020c5f08::~UnkStruct_020c5f08() {}
+inline MultiTokenScene::~MultiTokenScene() {}

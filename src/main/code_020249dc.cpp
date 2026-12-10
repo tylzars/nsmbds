@@ -219,7 +219,7 @@ BOOL CreateRequestedObjectIfPending(void) {
 }
 
 void func_02024ad0(void *a) {
-    UnkStruct_02023a8c *b = (UnkStruct_02023a8c *) a;
+    BrightnessFade *b = (BrightnessFade *) a;
     if (data_0208b614 != 0) {
         if (data_0208b614->IsFadeClear() != 0) {
             b->SetFadeClear();
@@ -250,7 +250,7 @@ void EndResetHook::NotifyEndFadeRequestCleared() {
 }
 #pragma thumb off
 
-inline UnkStruct_02023a8c::UnkStruct_02023a8c() {
+inline BrightnessFade::BrightnessFade() {
     mUnk_04 = 0x1000;
     mUnk_08 = 0;
 }
@@ -260,8 +260,8 @@ inline UnkStruct_02023920::UnkStruct_02023920() {
 }
 
 UnkStruct_02023920 gObjectFade;
-UnkStruct_02023a8c gEndFade;
-UnkStruct_02023a8c *data_0208b614;
+BrightnessFade gEndFade;
+BrightnessFade *data_0208b614;
 Process *data_0208b61c;
 u32 gRequestedObjectArgument;
 EndResetHook gEndResetHook;

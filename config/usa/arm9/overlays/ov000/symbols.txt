@@ -1250,7 +1250,7 @@ data_ov000_020ca2b8 kind:bss addr:0x020ca2b8
 data_ov000_020ca2bc kind:bss addr:0x020ca2bc
 data_ov000_020ca2c0 kind:bss addr:0x020ca2c0
 data_ov000_020ca2c4 kind:bss addr:0x020ca2c4
-data_ov000_020ca2cc kind:bss addr:0x020ca2cc
+gCreationFlagMask kind:bss addr:0x020ca2cc
 gRedCoinCounts kind:bss addr:0x020ca2d4
 gPrevEntryEdgeY kind:bss addr:0x020ca2dc
 gPrevEntryViewTop kind:bss addr:0x020ca2e4
