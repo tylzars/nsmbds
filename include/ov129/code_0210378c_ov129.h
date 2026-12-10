@@ -219,7 +219,7 @@ extern const u8 gMultiDrifterSlowNextStep[];
 extern const s32 gMultiDrifterNextState[];
 
 Process *CreateMultiBallScene();
-void StartSoundWithVolumeAndFixedXPan(s32 soundId, s32 b, s32 volume);
+void StartSoundWithVolumeAndFixedXPan(s32 soundId, s32 positionX, s32 volume);
 
 extern ModelFile gBallModelFile;
 extern void *data_ov129_0211e5a0[];

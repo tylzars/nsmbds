@@ -87,16 +87,16 @@ s32 gJingleVolume;
 NNSSndArc gSoundArc;
 u8 gCaptureBuffer[0x1000];
 
-void MoveVolumeUnlessMuted(NNSSndHandle *a, s32 b, s32 c) {
+void MoveVolumeUnlessMuted(NNSSndHandle *handle, s32 b, s32 c) {
     if (gIsVolumeMuted != 0) {
         b = 0;
         c = b;
     }
-    NNS_SndPlayerMoveVolume(a, b, c);
+    NNS_SndPlayerMoveVolume(handle, b, c);
 }
 
-s32 LoadArcGroup(u32 a, void *b) {
-    return NNS_SndArcLoadGroup(a, b);
+s32 LoadArcGroup(u32 groupId, void *heap) {
+    return NNS_SndArcLoadGroup(groupId, heap);
 }
 
 void InitSoundEngineWithZero(void) {
@@ -140,20 +140,20 @@ void AdvanceSound(void) {
     NNS_SndMain();
 }
 
-void StartMusicOrStopIfNegative(s32 a) {
+void StartMusicOrStopIfNegative(s32 musicId) {
     data_ov130_02139664 = 0;
     data_ov130_02139644 = 0;
-    if (a < 0) {
+    if (musicId < 0) {
         NNS_SndPlayerStopSeq(&gMusicHandle, 0);
     } else {
-        if (gJingleId < 0 || gMusicId < 0 || gLastStartedMusicId != a) {
-            StartArcPlayerSeq(&gMusicHandle, a);
+        if (gJingleId < 0 || gMusicId < 0 || gLastStartedMusicId != musicId) {
+            StartArcPlayerSeq(&gMusicHandle, musicId);
         }
         MoveVolumeUnlessMuted(&gMusicHandle, 127, 0);
         NNS_SndPlayerStopSeq(&gJingleHandle, 0);
     }
-    gMusicId = a;
-    gLastStartedMusicId = a;
+    gMusicId = musicId;
+    gLastStartedMusicId = musicId;
     ResetMusicAndJingleState();
 }
 
@@ -167,23 +167,23 @@ void SaveAndEqualizeVolumeTargets(void) {
     if (gSavedMusicVolumeTarget >= 0) {
         return;
     }
-    s8 v1 = gMusicVolumeTarget;
-    s8 v2 = gJingleVolumeTarget;
-    gSavedMusicVolumeTarget = v1;
-    gSavedJingleVolumeTarget = v2;
+    s8 musicVolumeTarget = gMusicVolumeTarget;
+    s8 jingleVolumeTarget = gJingleVolumeTarget;
+    gSavedMusicVolumeTarget = musicVolumeTarget;
+    gSavedJingleVolumeTarget = jingleVolumeTarget;
     gMusicVolumeTarget = 64;
     gJingleVolumeTarget = 64;
     gVolumeStep = 0xc999;
 }
 
 void RestoreSavedVolumeTargets(void) {
-    s8 v1 = gSavedMusicVolumeTarget;
-    if (v1 < 0) {
+    s8 savedMusicVolumeTarget = gSavedMusicVolumeTarget;
+    if (savedMusicVolumeTarget < 0) {
         return;
     }
-    s8 v2 = gSavedJingleVolumeTarget;
-    gMusicVolumeTarget = v1;
-    gJingleVolumeTarget = v2;
+    s8 savedJingleVolumeTarget = gSavedJingleVolumeTarget;
+    gMusicVolumeTarget = savedMusicVolumeTarget;
+    gJingleVolumeTarget = savedJingleVolumeTarget;
     gSavedMusicVolumeTarget = -1;
 }
 
@@ -206,31 +206,32 @@ BOOL SetMusicVolumeTargetAndIsReached(s32 volume, s32 amount) {
     return gMusicVolume == gMusicVolumeTarget << 12;
 }
 
-BOOL TryStartJingleAndSetVolumeTargets(s32 jingleId, s32 b, s32 c, s32 amount, s32 e) {
-    if (c == 0) {
+BOOL TryStartJingleAndSetVolumeTargets(s32 jingleId, s32 musicVolumeTarget, s32 jingleVolumeTarget, s32 amount, s32 e) {
+    if (jingleVolumeTarget == 0) {
         if (e == 0) {
-            s32 v1 = gJingleId;
-            if ((v1 >= 0 && v1 != jingleId) ||
-                (gJingleVolume == 0 && gMusicVolumeTarget == b && gMusicVolume == b << 12)) {
+            s32 currentJingleId = gJingleId;
+            if ((currentJingleId >= 0 && currentJingleId != jingleId) ||
+                (gJingleVolume == 0 && gMusicVolumeTarget == musicVolumeTarget &&
+                 gMusicVolume == musicVolumeTarget << 12)) {
                 return TRUE;
             }
         }
     } else {
-        s32 v2 = gJingleId;
-        if (v2 < 0 || e != 0) {
-            if (v2 != jingleId) {
+        s32 activeJingleId = gJingleId;
+        if (activeJingleId < 0 || e != 0) {
+            if (activeJingleId != jingleId) {
                 gJingleId = jingleId;
                 StartArcPlayerSeq(&gJingleHandle, jingleId);
             }
-        } else if (v2 != jingleId) {
+        } else if (activeJingleId != jingleId) {
             return FALSE;
         }
     }
-    s32 v3 = gMusicVolume;
-    gMusicVolumeTarget = b;
-    gJingleVolumeTarget = c;
+    s32 musicVolume = gMusicVolume;
+    gMusicVolumeTarget = musicVolumeTarget;
+    gJingleVolumeTarget = jingleVolumeTarget;
     gVolumeStep = amount;
-    if (v3 == b << 12 && gJingleVolume == c << 12) {
+    if (musicVolume == musicVolumeTarget << 12 && gJingleVolume == jingleVolumeTarget << 12) {
         return TRUE;
     }
     return FALSE;
@@ -248,40 +249,40 @@ void SetupTrackVolumePitchAndPan(NNSSndHandle *handle, s32 flags, s32 volume, s3
     }
 }
 
-s32 StartSoundSeqArc(s32 a, s32 b) {
-    return StartSeqArcGated(&gSoundHandle, a, b);
+s32 StartSoundSeqArc(s32 archiveIndex, s32 index) {
+    return StartSeqArcGated(&gSoundHandle, archiveIndex, index);
 }
 
-void StartSoundSeqArcAndSetupTracks(s32 a, s32 b, s32 flags, s32 volume, s32 pitch, s32 pan) {
-    StartSeqArcGated(&gSoundHandle, a, b);
+void StartSoundSeqArcAndSetupTracks(s32 archiveIndex, s32 index, s32 flags, s32 volume, s32 pitch, s32 pan) {
+    StartSeqArcGated(&gSoundHandle, archiveIndex, index);
     SetupTrackVolumePitchAndPan(&gSoundHandle, flags, volume, pitch, pan);
 }
 
-void StartSoundSeqArcAndSetTrackPan(s32 a, s32 b, s32 c, s32 d) {
-    StartSeqArcGated(&gSoundHandle, a, b);
-    NNS_SndPlayerSetTrackPan(&gSoundHandle, c, d);
+void StartSoundSeqArcAndSetTrackPan(s32 archiveIndex, s32 index, s32 tracks, s32 pan) {
+    StartSeqArcGated(&gSoundHandle, archiveIndex, index);
+    NNS_SndPlayerSetTrackPan(&gSoundHandle, tracks, pan);
 }
 
 void StartSound(s32 soundId) {
     StartSoundSeqArc(1, soundId);
 }
 
-void StartSound2(s32 a) {
-    StartSoundSeqArc(1, a);
+void StartSound2(s32 soundId) {
+    StartSoundSeqArc(1, soundId);
 }
 
-void StartSoundWithPanFromFixedX(s32 soundId, s32 b) {
-    s32 pan = ComputeSoundPanFromFixedX(b);
+void StartSoundWithPanFromFixedX(s32 soundId, s32 positionX) {
+    s32 pan = ComputeSoundPanFromFixedX(positionX);
     StartSoundSeqArcAndSetupTracks(1, soundId, 4, 0, 0, pan);
 }
 
-void StartSoundWithVolumeAndFixedXPan(s32 soundId, s32 b, s32 volume) {
-    s32 pan = ComputeSoundPanFromFixedX(b);
+void StartSoundWithVolumeAndFixedXPan(s32 soundId, s32 positionX, s32 volume) {
+    s32 pan = ComputeSoundPanFromFixedX(positionX);
     StartSoundSeqArcAndSetupTracks(1, soundId, 5, volume, 0, pan);
 }
 
-s32 ComputeSoundPanFromFixedX(s32 a) {
-    s32 pan = a * 76 / 0x100000 + 26;
+s32 ComputeSoundPanFromFixedX(s32 positionX) {
+    s32 pan = positionX * 76 / 0x100000 + 26;
     if (pan < 26) {
         return 26;
     }
@@ -296,21 +297,21 @@ void StartSoundAndSetupTracks(s32 soundId, s32 flags, s32 volume, s32 pitch, s32
 }
 
 // Sets the renewed flag of the entry found by id, or starts a new entry from the other arguments when none exists.
-s32 StartOrRenewEntryId(s32 entryId, s32 b, s32 c, s16 frameCount) {
+s32 StartOrRenewEntryId(s32 entryId, s32 archiveIndex, s32 index, s16 frameCount) {
     SoundEntry *v1 = gSoundEntryPool.FindEntryById(entryId);
     if (v1 != NULL) {
         v1->mIsRenewed = 1;
         return v1->mId;
     }
-    return gSoundEntryPool.StartEntryInFreeSlot(b, c, frameCount);
+    return gSoundEntryPool.StartEntryInFreeSlot(archiveIndex, index, frameCount);
 }
 
-s32 StartOrRenewEntryIdAndSetupTracks(s32 entryId, s32 b, s32 c, s32 flags, s32 volume, s32 pitch, s32 pan,
+s32 StartOrRenewEntryIdAndSetupTracks(s32 entryId, s32 archiveIndex, s32 c, s32 flags, s32 volume, s32 pitch, s32 pan,
                                       s16 frameCount) {
     s32 v1;
     SoundEntry *v2;
     SoundEntry *i;
-    c = StartOrRenewEntryId(entryId, b, c, frameCount);
+    c = StartOrRenewEntryId(entryId, archiveIndex, c, frameCount);
     v1 = c;
     i = gSoundEntryPool.FindEntryById(v1);
     v2 = i;
@@ -320,8 +321,8 @@ s32 StartOrRenewEntryIdAndSetupTracks(s32 entryId, s32 b, s32 c, s32 flags, s32 
     return v1;
 }
 
-s32 StartOrRenewSoundEntryId(s32 entryId, s32 b, s16 frameCount) {
-    return StartOrRenewEntryId(entryId, 1, b, frameCount);
+s32 StartOrRenewSoundEntryId(s32 entryId, s32 index, s16 frameCount) {
+    return StartOrRenewEntryId(entryId, 1, index, frameCount);
 }
 
 // Not on the child path: group 0 is loaded, its heap state kept, then group 1; later groups restore it first.
@@ -358,57 +359,58 @@ void SetupSoundGroup(s32 groupId, u8 b) {
     data_ov130_02139630 = 0;
 }
 
-void SetupSoundGroupWithOne(s32 a) {
-    SetupSoundGroup(a, 1);
+void SetupSoundGroupWithOne(s32 groupId) {
+    SetupSoundGroup(groupId, 1);
 }
 
 void func_ov130_02122f60(void) {
     data_ov130_02139630 = 0;
 }
 
-s32 StartSeqArcGated(void *a, u32 b, s32 c) {
+s32 StartSeqArcGated(void *handle, u32 archiveIndex, s32 index) {
     if (gIsSoundEngineReady == 0) {
         return 1;
     }
-    return NNS_SndArcPlayerStartSeqArc(a, b, c);
+    return NNS_SndArcPlayerStartSeqArc(handle, archiveIndex, index);
 }
 
-s32 StartArcPlayerSeq(void *a, u32 b) {
-    return NNS_SndArcPlayerStartSeq(a, b);
+s32 StartArcPlayerSeq(void *handle, u32 sequenceIndex) {
+    return NNS_SndArcPlayerStartSeq(handle, sequenceIndex);
 }
 
 void ClearPlayableSeqCounts(void) {
-    u32 v1;
-    for (v1 = 0; v1 < 22; v1++) {
-        NNS_SndPlayerSetPlayableSeqCount(gPlayableSeqCounts[v1].mPlayerNo, 0);
+    u32 rowIndex;
+    for (rowIndex = 0; rowIndex < 22; rowIndex++) {
+        NNS_SndPlayerSetPlayableSeqCount(gPlayableSeqCounts[rowIndex].mPlayerNo, 0);
     }
 }
 
 void StopSeqsAndClearCountsExceptOne(void) {
-    u32 v1;
-    for (v1 = 0; v1 < 22; v1++) {
-        s32 v2 = gPlayableSeqCounts[v1].mPlayerNo;
-        if (v2 != 13) {
-            func_0205de34(v2, 0);
-            NNS_SndPlayerSetPlayableSeqCount(v2, 0);
+    u32 rowIndex;
+    for (rowIndex = 0; rowIndex < 22; rowIndex++) {
+        s32 playerNo = gPlayableSeqCounts[rowIndex].mPlayerNo;
+        if (playerNo != 13) {
+            func_0205de34(playerNo, 0);
+            NNS_SndPlayerSetPlayableSeqCount(playerNo, 0);
         }
         SND_FlushCommand(1);
     }
 }
 
 void SetPlayableSeqCounts(void) {
-    u32 v1;
-    for (v1 = 0; v1 < 22; v1++) {
-        NNS_SndPlayerSetPlayableSeqCount(gPlayableSeqCounts[v1].mPlayerNo, gPlayableSeqCounts[v1].mPlayableSeqCount);
+    u32 rowIndex;
+    for (rowIndex = 0; rowIndex < 22; rowIndex++) {
+        NNS_SndPlayerSetPlayableSeqCount(gPlayableSeqCounts[rowIndex].mPlayerNo,
+                                         gPlayableSeqCounts[rowIndex].mPlayableSeqCount);
     }
 }
 
 void ResetMusicAndJingleState(void) {
-    s32 v1 = gJingleId;
+    s32 jingleId = gJingleId;
     gMusicVolume = 0x7f000;
     gMusicVolumeTarget = 127;
     gVolumeStep = 0x7f000;
-    if (v1 >= 0) {
+    if (jingleId >= 0) {
         gJingleId = -1;
         NNS_SndPlayerStopSeq(&gJingleHandle, 0);
     }
@@ -438,13 +440,13 @@ BOOL SetLowMusicTargetSmallStepFlagOff(void) {
     return SetMusicVolumeTargetAndIsReached(30, 0x555);
 }
 
-void SoundEntry::StartEntry(s32 entryId, s32 c, s32 d, s16 frameCount) {
+void SoundEntry::StartEntry(s32 entryId, s32 archiveIndex, s32 index, s16 frameCount) {
     mId = entryId;
     mStopFrameCount = frameCount;
     mIsRenewed = 1;
-    mPrev = 0;
-    mNext = 0;
-    StartSeqArcGated(&mHandle, c, d);
+    mPrev = NULL;
+    mNext = NULL;
+    StartSeqArcGated(&mHandle, archiveIndex, index);
 }
 
 void SoundEntry::StopEntry() {
@@ -453,25 +455,25 @@ void SoundEntry::StopEntry() {
 }
 
 void SoundEntryPool::InitEntries() {
-    SoundEntry *v1;
-    s32 v2;
-    v1 = mEntries;
+    SoundEntry *entry;
+    s32 bucketIndex;
+    entry = mEntries;
     do {
-        v1->mId = 0;
-        v1++;
-    } while (v1 != (SoundEntry *) mBucketHeads);
+        entry->mId = 0;
+        entry++;
+    } while (entry != (SoundEntry *) mBucketHeads);
     mLastId = 0;
     mFreeSearchIndex = 0;
-    for (v2 = 0; v2 < 16; v2++) {
-        mBucketHeads[v2] = 0;
+    for (bucketIndex = 0; bucketIndex < 16; bucketIndex++) {
+        mBucketHeads[bucketIndex] = NULL;
     }
 }
 
 void SoundEntryPool::InitEntrySndHandles() {
-    SoundEntry *v1 = mEntries;
-    s32 v2;
-    for (v2 = 0; v2 < 64; v2++, v1++) {
-        NNS_SndHandleInit(&v1->mHandle);
+    SoundEntry *entry = mEntries;
+    s32 entryIndex;
+    for (entryIndex = 0; entryIndex < 64; entryIndex++, entry++) {
+        NNS_SndHandleInit(&entry->mHandle);
     }
 }
 
@@ -491,44 +493,44 @@ void SoundEntryPool::ExpireEntriesNotRenewed() {
     }
 }
 
-void RemoveAllSoundEntries(SoundEntryPool *a) {
-    SoundEntry *entry = a->mEntries;
+void RemoveAllSoundEntries(SoundEntryPool *soundEntryPool) {
+    SoundEntry *entry = soundEntryPool->mEntries;
     s32 entryIndex;
     for (entryIndex = 0; entryIndex < 64; entryIndex++, entry++) {
         if (entry->mId != 0) {
             entry->mIsRenewed = 0;
-            a->RemoveEntry(entry);
-            a->mFreeSearchIndex = entryIndex;
+            soundEntryPool->RemoveEntry(entry);
+            soundEntryPool->mFreeSearchIndex = entryIndex;
         }
     }
 }
 
 SoundEntry *SoundEntryPool::FindEntryById(s32 entryId) {
-    SoundEntry *v1;
+    SoundEntry *entry;
     if (entryId == 0) {
         return NULL;
     }
-    v1 = mBucketHeads[entryId & 15];
-    if (v1 != NULL) {
+    entry = mBucketHeads[entryId & 15];
+    if (entry != NULL) {
         do {
-            if (entryId == v1->mId) {
-                return v1;
+            if (entryId == entry->mId) {
+                return entry;
             }
-            v1 = v1->mNext;
-        } while (v1 != NULL);
+            entry = entry->mNext;
+        } while (entry != NULL);
     }
     return NULL;
 }
 
-s32 SoundEntryPool::StartEntryInFreeSlot(s32 b, s32 c, s16 frameCount) {
-    s32 v1;
-    for (v1 = 0; v1 < 64; v1++) {
+s32 SoundEntryPool::StartEntryInFreeSlot(s32 archiveIndex, s32 index, s16 frameCount) {
+    s32 slotsTried;
+    for (slotsTried = 0; slotsTried < 64; slotsTried++) {
         if (mEntries[mFreeSearchIndex].mId == 0) {
             mLastId = mLastId + 1;
             if (mLastId == 0) {
                 mLastId = mLastId + 1;
             }
-            mEntries[mFreeSearchIndex].StartEntry(mLastId, b, c, frameCount);
+            mEntries[mFreeSearchIndex].StartEntry(mLastId, archiveIndex, index, frameCount);
             AddEntryToBucket(&mEntries[mFreeSearchIndex]);
             return mLastId;
         }
@@ -539,7 +541,7 @@ s32 SoundEntryPool::StartEntryInFreeSlot(s32 b, s32 c, s16 frameCount) {
 
 void SoundEntryPool::AddEntryToBucket(SoundEntry *entry) {
     s32 bucket = entry->mId & 15;
-    if (mBucketHeads[bucket] == 0) {
+    if (mBucketHeads[bucket] == NULL) {
         mBucketHeads[bucket] = entry;
     } else {
         mBucketHeads[bucket]->mPrev = entry;
@@ -549,15 +551,15 @@ void SoundEntryPool::AddEntryToBucket(SoundEntry *entry) {
 }
 
 void SoundEntryPool::RemoveEntry(SoundEntry *entry) {
-    SoundEntry *v1 = entry->mPrev;
-    SoundEntry *v2 = entry->mNext;
-    if (v1 == NULL) {
-        mBucketHeads[entry->mId & 15] = v2;
+    SoundEntry *prevEntry = entry->mPrev;
+    SoundEntry *nextEntry = entry->mNext;
+    if (prevEntry == NULL) {
+        mBucketHeads[entry->mId & 15] = nextEntry;
     } else {
-        v1->mNext = v2;
+        prevEntry->mNext = nextEntry;
     }
-    if (v2 != NULL) {
-        v2->mPrev = v1;
+    if (nextEntry != NULL) {
+        nextEntry->mPrev = prevEntry;
     }
     entry->StopEntry();
 }

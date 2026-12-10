@@ -319,9 +319,9 @@ extern Camera *gFirstCamera;
 extern Camera *gSecondCamera;
 extern Camera *gSceneSecondCamera;
 void AddNumberPopup(s32 a, s32 b, s32 c);
-void StartSoundWithPanFromFixedX(s32 soundId, s32 b);
-BOOL TryStartJingleAndSetVolumeTargets(s32 jingleId, s32 b, s32 c, s32 amount, s32 e);
-void StartMusicOrStopIfNegative(s32 a);
+void StartSoundWithPanFromFixedX(s32 soundId, s32 positionX);
+BOOL TryStartJingleAndSetVolumeTargets(s32 jingleId, s32 musicVolumeTarget, s32 jingleVolumeTarget, s32 amount, s32 e);
+void StartMusicOrStopIfNegative(s32 musicId);
 void AddOamEntriesWithScaleAndAngle(s32 a, void *b, s32 c, s32 d, s32 e, s32 f, s32 g, s32 h, s32 i, s32 j);
 void AddOamEntriesToSecondListEx(void *a, s32 b, s32 c, s32 d, s32 e);
 struct OamRecord;
@@ -331,7 +331,7 @@ void WriteQuaternionBetweenVectors(Quaternion *quat, Vector *firstVector, Vector
 void WriteRotationMatrixAtOrigin(Quaternion *quat, MtxFx43 *matrix);
 
 void func_ov128_020bb608(s32 a, s32 b, s32 c);
-void StartSound2(s32 a);
+void StartSound2(s32 soundId);
 void *func_ov130_02124a5c(void *a, u32 b);
 void *func_ov130_021249ec(void *a, u32 b);
 ReferenceCountedFile *func_ov130_02124a48(ReferenceCountedFile *a);

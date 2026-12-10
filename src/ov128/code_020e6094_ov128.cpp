@@ -53,10 +53,10 @@ static inline s32 func_ov128_020e0554_inline2(s32 recordIndex) {
 static inline BOOL func_ov128_020dbe9c_inline(u8 recordIndex) {
     if (gTouchRecords[recordIndex].mDown != 0) {
         if (gTouchRecords[recordIndex].mDownChanged != 0) {
-            return 1;
+            return TRUE;
         }
     }
-    return 0;
+    return FALSE;
 }
 
 static inline BOOL func_ov128_020dbe9c_inline2(u8 recordIndex) {
@@ -741,7 +741,7 @@ void GridScene::ToggleCellAndNeighboursAtTouch() {
     s32 penHorizontal;
     s32 penVertical;
     s32 v4;
-    s32 v5;
+    s32 penVerticalOffset;
     s32 gridSide;
     s32 columnCount;
     s32 rowCount;
@@ -774,8 +774,8 @@ void GridScene::ToggleCellAndNeighboursAtTouch() {
     penVertical = touchRecord->mY;
     do {
         v4 = penHorizontal - (mCellPosX[cell] >> 12);
-        v5 = penVertical - (mCellPosY[cell] >> 12);
-        if (v4 < -16 || v4 > 16 || v5 < -16 || v5 > 16) {
+        penVerticalOffset = penVertical - (mCellPosY[cell] >> 12);
+        if (v4 < -16 || v4 > 16 || penVerticalOffset < -16 || penVerticalOffset > 16) {
             continue;
         }
         mTouchedCells[mTouchedCellCount] = cell;
@@ -1054,7 +1054,7 @@ void GridScene::AdvanceRebuildScrambledCells() {
     s32 scrambleCellCount;
     s32 v3;
     s32 v4;
-    s32 v5;
+    s32 valueIndex;
     s32 scrambleIndex;
     s32 scrambleCell;
     s32 columnCount;
@@ -1089,11 +1089,11 @@ void GridScene::AdvanceRebuildScrambledCells() {
 
     if (v2 > 0) {
         patternCells = gPatternCells[mPatternIndex];
-        v5 = 0;
+        valueIndex = 0;
         do {
-            scrambledValues[v5] = *(patternCells++);
-            v5++;
-        } while (v5 < v2);
+            scrambledValues[valueIndex] = *(patternCells++);
+            valueIndex++;
+        } while (valueIndex < v2);
     }
     scrambleCellCount = mScrambleCellCount;
     scrambleIndex = 0;

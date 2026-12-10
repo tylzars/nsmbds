@@ -301,4 +301,4 @@ extern MultiDropBinSceneIndexFn gMultiBinStateAdvanceFuncs[];
 extern MultiDropBinSceneIndexFn gMultiActorStateAdvanceFuncs[];
 extern MultiDropBinSceneVoidNoArgFn gMultiGameStateAdvanceFuncs[];
 extern MultiDropBinSceneIndexFn gMultiDropStateAdvanceFuncs[];
-void StartSoundSeqArcAndSetTrackPan(s32 a, s32 b, s32 c, s32 d);
+void StartSoundSeqArcAndSetTrackPan(s32 archiveIndex, s32 index, s32 tracks, s32 pan);

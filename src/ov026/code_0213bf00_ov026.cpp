@@ -62,7 +62,7 @@ BOOL Hanabi::AdvanceMoveUntilTopLostOrSide() {
             SetCurrentFunc(&Hanabi::AdvanceFlipFacingAndRotateYaw);
             return TRUE;
         }
-        if (mMainTileContact.RefreshSideContactFlags(0, 0) != 0) {
+        if (mMainTileContact.RefreshSideContactFlags(NULL, 0) != 0) {
             SetCurrentFunc(&Hanabi::AdvanceFlipFacingAndRotateYaw);
             return TRUE;
         }
@@ -87,7 +87,7 @@ BOOL Hanabi::AdvanceFlipFacingAndRotateYaw() {
         if (mMainTileContact.RefreshTopContactWithLine() != 0) {
             mVelocity.y = 0;
         }
-        s32 v2 = gRotateYawPerCallByFacing[mFacing];
+        s32 yawPerCall = gRotateYawPerCallByFacing[mFacing];
         if (mUnk_4f0 != 0) {
             mUnk_4e0 = KeepOrAddEmitterEntry(mUnk_4e0, 0xb0, mUnk_4cc, 0, 0, 0, 0);
             mUnk_4e4 = KeepOrAddEmitterEntry(mUnk_4e4, 0xb1, mUnk_4cc, 0, 0, 0, 0);
@@ -95,10 +95,10 @@ BOOL Hanabi::AdvanceFlipFacingAndRotateYaw() {
                 SetCurrentFunc(&Hanabi::AdvanceIgnitedStandUntilTimerEnds);
                 return TRUE;
             }
-            v2 = v2 << 2;
+            yawPerCall = yawPerCall << 2;
             StartSoundIdUnlessRunning(SE_EMY_HANABI_IGNITION, &mPos);
         }
-        mRotation.mAngleY = mRotation.mAngleY + v2;
+        mRotation.mAngleY = mRotation.mAngleY + yawPerCall;
         if (mRotation.mAngleY == gFacingAngleY[mFacing]) {
             if (mUnk_4f0 != 0) {
                 SetCurrentFunc(&Hanabi::AdvanceIgnitedMoveUntilFlipOrTimer);
@@ -176,35 +176,35 @@ BOOL Hanabi::AdvanceIgnitedMoveUntilFlipOrTimer() {
             SetCurrentFunc(&Hanabi::AdvanceIgnitedStandUntilTimerEnds);
             return TRUE;
         }
-        if (mMainTileContact.RefreshSideContactFlags(0, 0) != 0) {
+        if (mMainTileContact.RefreshSideContactFlags(NULL, 0) != 0) {
             mUnk_4f1 = 0x20;
             mUnk_4e8 = 0x30000;
             SetCurrentFunc(&Hanabi::AdvanceFlipFacingAndRotateYaw);
             return TRUE;
         }
         if ((mUnk_08 & 1) != 0) {
-            s32 v1;
-            mUnk_4f2 = FindNearestSlotObject(&v1, 0)->mOwnerSlot;
-            s32 v2;
-            if (v1 < 0) {
-                v2 = -v1;
+            s32 horizontalOffset;
+            mUnk_4f2 = FindNearestSlotObject(&horizontalOffset, NULL)->mOwnerSlot;
+            s32 absHorizontalOffset;
+            if (horizontalOffset < 0) {
+                absHorizontalOffset = -horizontalOffset;
             } else {
-                v2 = v1;
+                absHorizontalOffset = horizontalOffset;
             }
-            if (v2 >= 0x30) {
+            if (absHorizontalOffset >= 0x30) {
                 if (mUnk_4f1 != 0) {
                     mUnk_4f1 = mUnk_4f1 - 1;
-                } else if ((((v1 & 0x80000000) >> 31) ^ mFacing) != 0) {
+                } else if ((((horizontalOffset & 0x80000000) >> 31) ^ mFacing) != 0) {
                     SetCurrentFunc(&Hanabi::AdvanceFlipFacingAndRotateYaw);
                     return TRUE;
                 }
             }
         } else {
-            s32 v3 = mVelocity.x;
-            if (v3 < 0) {
-                v3 = -v3;
+            s32 absVelocityX = mVelocity.x;
+            if (absVelocityX < 0) {
+                absVelocityX = -absVelocityX;
             }
-            mUnk_4e8 = mUnk_4e8 - v3;
+            mUnk_4e8 = mUnk_4e8 - absVelocityX;
             if (mUnk_4e8 < 0) {
                 mUnk_4e8 = 0x30000;
                 SetCurrentFunc(&Hanabi::AdvanceFlipFacingAndRotateYaw);
@@ -265,10 +265,10 @@ BOOL Hanabi::AdvanceRiseAndRotateYaw() {
 BOOL Hanabi::AdvanceBurstEnlargeColliderThenEnd() {
     if (mCurrentFuncStep == 0) {
         {
-            Vector a = ComputeVectorSum(mPos, mCenterOffset);
-            CreateEmitterAt(0xb2, &a);
-            CreateEmitterAt(0xb3, &a);
-            CreateEmitterAt(0xb4, &a);
+            Vector emitterPosition = ComputeVectorSum(mPos, mCenterOffset);
+            CreateEmitterAt(0xb2, &emitterPosition);
+            CreateEmitterAt(0xb3, &emitterPosition);
+            CreateEmitterAt(0xb4, &emitterPosition);
         }
         StartSoundId(SE_OBJ_HANABI_DON, &mPos);
         mUnk_4f1 = 0;
@@ -297,15 +297,15 @@ BOOL LoadHanabiFiles(void) {
 }
 
 s32 Hanabi::TryCreateModelsOrLocateTexture() {
-    NNSG3dResFileHeader *v1 = FindSlotFileData(FILE_ENEMY_HANABI_NSBMD);
-    NNSG3dResFileHeader *v2 = FindSlotFileData(FILE_ENEMY_HANABI_NSBCA);
-    if (mHanabiNsbmdAndNsbca.TryInitModelAndAnm(v1, v2, 0, 0, 0) == 0) {
+    NNSG3dResFileHeader *modelFileData = FindSlotFileData(FILE_ENEMY_HANABI_NSBMD);
+    NNSG3dResFileHeader *animationFileData = FindSlotFileData(FILE_ENEMY_HANABI_NSBCA);
+    if (mHanabiNsbmdAndNsbca.TryInitModelAndAnm(modelFileData, animationFileData, 0, 0, 0) == 0) {
         return FALSE;
     }
-    void *v3 = FindSlotFileData(FILE_ENEMY_HANABI_NSBTP);
+    void *patternFileData = FindSlotFileData(FILE_ENEMY_HANABI_NSBTP);
     if (((AnimationHolder *) &mHanabiNsbtp)
-            ->InitAnimationObject(&mHanabiNsbmdAndNsbca.mRenderObject, v3, 0, mHanabiNsbmdAndNsbca.mTextureResource) ==
-        0) {
+            ->InitAnimationObject(&mHanabiNsbmdAndNsbca.mRenderObject, patternFileData, 0,
+                                  mHanabiNsbmdAndNsbca.mTextureResource) == 0) {
         return FALSE;
     }
     *mHanabiNsbtp.mAnimationObject = 0;
@@ -328,7 +328,7 @@ s32 Hanabi::TryInitOnCreate() {
     mStompSoundId = 0x6f;
     mCollider.SetupCollider(this, &data_ov026_0213d7a0, 0);
     mCollider.AddToColliderList();
-    mMainTileContact.SetBoundsFromObject(this, &data_ov026_0213d788, 0, &data_ov026_0213d794, 0);
+    mMainTileContact.SetBoundsFromObject(this, &data_ov026_0213d788, NULL, &data_ov026_0213d794, NULL);
     mUnk_4dc = 0;
     mUnk_4e0 = 0;
     mUnk_4e4 = 0;
@@ -363,21 +363,22 @@ BOOL Hanabi::AdvanceNormalState() {
     return TRUE;
 }
 
-void Hanabi::ResolveContactWithPlayer(Collider *a, ReactiveObject *b) {
-    u8 v1 = (a->mHalfOverlapColumns[0] & 0x80000000) >> 31;
-    s32 v2 = ResolveStompContact(a, 0x480, 1, 0);
-    if (v2 != 0) {
-        if (v2 == 1) {
-            mOwnerSlot = b->mOwnerSlot;
+void Hanabi::ResolveContactWithPlayer(Collider *collider, ReactiveObject *reactiveObject) {
+    u8 overlapSignBit = (collider->mHalfOverlapColumns[0] & 0x80000000) >> 31;
+    s32 stompResult = ResolveStompContact(collider, 0x480, 1, 0);
+    if (stompResult != 0) {
+        if (stompResult == 1) {
+            mOwnerSlot = reactiveObject->mOwnerSlot;
             mContactSide = mFacing;
             mPendingReactions = mPendingReactions | REACTIVE_OBJECT_REACTION_STOMP;
         }
     } else {
-        if (GetBlueShellSlideKind(b) == 1) {
-            if ((v1 == 0 && b->mMoveSpeed > 0) || (v1 != 0 && b->mMoveSpeed < 0)) {
-                b->mMoveSpeed = 0;
+        if (GetBlueShellSlideKind(reactiveObject) == 1) {
+            if ((overlapSignBit == 0 && reactiveObject->mMoveSpeed > 0) ||
+                (overlapSignBit != 0 && reactiveObject->mMoveSpeed < 0)) {
+                reactiveObject->mMoveSpeed = 0;
             }
-            if (mFacing == v1) {
+            if (mFacing == overlapSignBit) {
                 return;
             }
             if (!func_ov026_0213c1d4_inline(&mCurrentFunc, &Hanabi::AdvanceMoveUntilTopLostOrSide)) {
@@ -385,40 +386,40 @@ void Hanabi::ResolveContactWithPlayer(Collider *a, ReactiveObject *b) {
             }
             SetCurrentFunc(&Hanabi::AdvanceFlipFacingAndRotateYaw);
         } else {
-            TryResolveContactAndReflect(b);
+            TryResolveContactAndReflect(reactiveObject);
         }
     }
 }
 
-BOOL Hanabi::TryResolveContactAndReflect(ReactiveObject *a) {
-    if (a->func_v25(this, 0, 0x4000, 0) != 0) {
-        u8 v1 = IsRightOfOther(a);
+BOOL Hanabi::TryResolveContactAndReflect(ReactiveObject *reactiveObject) {
+    if (reactiveObject->func_v25(this, 0, 0x4000, 0) != 0) {
+        u8 isRightOfOther = IsRightOfOther(reactiveObject);
         mReflectTimer = 2;
         mReflectAngleY = mRotation.mAngleY;
-        if (mFacing != v1) {
-            mReflectAngleY = gFacingAngleY[v1];
+        if (mFacing != isRightOfOther) {
+            mReflectAngleY = gFacingAngleY[isRightOfOther];
         }
         return TRUE;
     }
     return FALSE;
 }
 
-void Hanabi::ResolveEnemyContact(Collider *a, ReactiveObject *b) {
-    if (b->mKindNumber == PROCESS_KIND_W_YOUGAN) {
+void Hanabi::ResolveEnemyContact(Collider *collider, ReactiveObject *reactiveObject) {
+    if (reactiveObject->mKindNumber == PROCESS_KIND_W_YOUGAN) {
         IgniteAndTryJump();
         return;
     }
-    s32 v1 = a->mHalfOverlapColumns[4];
+    s32 halfOverlapColumn = collider->mHalfOverlapColumns[4];
     if (!func_ov026_0213c1d4_inline(&mCurrentFunc, &Hanabi::AdvanceMoveUntilTopLostOrSide)) {
         return;
     }
-    if (b->mKindNumber == PROCESS_KIND_HANABI) {
-        if (((Hanabi *) b)->mUnk_4f0 != 0) {
+    if (reactiveObject->mKindNumber == PROCESS_KIND_HANABI) {
+        if (((Hanabi *) reactiveObject)->mUnk_4f0 != 0) {
             return;
         }
     }
-    u8 v3 = mFacing;
-    if ((v3 == 1 && v1 > 0) || (v3 == 0 && v1 < 0)) {
+    u8 facing = mFacing;
+    if ((facing == 1 && halfOverlapColumn > 0) || (facing == 0 && halfOverlapColumn < 0)) {
         mUnk_4e8 = 0x30000;
         SetCurrentFunc(&Hanabi::AdvanceFlipFacingAndRotateYaw);
         return;
@@ -453,21 +454,21 @@ void Hanabi::ReactToProjectile() {
 }
 
 s32 Hanabi::DrawObject() {
-    Vector a = mPos;
-    Rotation b = mRotation;
+    Vector drawPosition = mPos;
+    Rotation drawRotation = mRotation;
     if (func_ov026_0213c1d4_inline(&mCurrentFunc, &Hanabi::AdvanceBurstEnlargeColliderThenEnd)) {
         return TRUE;
     }
     if (mReflectTimer != 0) {
-        b.mAngleY = mReflectAngleY;
+        drawRotation.mAngleY = mReflectAngleY;
     }
-    CallWrapPositionFunc(&a, &b, 1);
-    WriteTranslationMatrix(&gScratchMatrix, a.x, a.y, a.z);
-    ConcatRotationMatrixY(&gScratchMatrix, b.mAngleY);
+    CallWrapPositionFunc(&drawPosition, &drawRotation, 1);
+    WriteTranslationMatrix(&gScratchMatrix, drawPosition.x, drawPosition.y, drawPosition.z);
+    ConcatRotationMatrixY(&gScratchMatrix, drawRotation.mAngleY);
     ConcatTranslationMatrix(&gScratchMatrix, 0, 0x8000, 0);
-    ConcatRotationMatrixX(&gScratchMatrix, b.mAngleX);
+    ConcatRotationMatrixX(&gScratchMatrix, drawRotation.mAngleX);
     ConcatTranslationMatrix(&gScratchMatrix, 0, -0x8000, 0);
-    ConcatRotationMatrixZ(&gScratchMatrix, b.mAngleZ);
+    ConcatRotationMatrixZ(&gScratchMatrix, drawRotation.mAngleZ);
     RefreshDrawScale();
     mHanabiNsbmdAndNsbca.mDrawMatrix = gScratchMatrix;
     if (mIsOutsideView != 0) {
@@ -488,47 +489,47 @@ s32 Hanabi::Release() {
     return TRUE;
 }
 
-void ResolveHanabiContact(Collider *a, Collider *b) {
-    Hanabi *v1 = (Hanabi *) a->mOwner;
-    ReactiveObject *v2 = (ReactiveObject *) b->mOwner;
-    u8 v3 = v1->IsLeftOfOther(v2);
-    PlaneVector *v4 = &a->mBoxCenter;
-    PlaneVector *v5 = &b->mBoxCenter;
-    v1->mOwnContactPoint.mX = v4->mX;
-    v1->mOwnContactPoint.mY = v4->mY;
-    v1->mOtherContactPoint.mX = v5->mX;
-    v1->mOtherContactPoint.mY = v5->mY;
-    if (v2->mGroup == WORLD_OBJECT_GROUP_REACTIVE_OBJECT) {
-        if ((b->mParams.mSecondCategoryMask & 0x400) == 0) {
+void ResolveHanabiContact(Collider *ownCollider, Collider *otherCollider) {
+    Hanabi *hanabi = (Hanabi *) ownCollider->mOwner;
+    ReactiveObject *otherObject = (ReactiveObject *) otherCollider->mOwner;
+    u8 isLeftOfOther = hanabi->IsLeftOfOther(otherObject);
+    PlaneVector *ownBoxCenter = &ownCollider->mBoxCenter;
+    PlaneVector *otherBoxCenter = &otherCollider->mBoxCenter;
+    hanabi->mOwnContactPoint.mX = ownBoxCenter->mX;
+    hanabi->mOwnContactPoint.mY = ownBoxCenter->mY;
+    hanabi->mOtherContactPoint.mX = otherBoxCenter->mX;
+    hanabi->mOtherContactPoint.mY = otherBoxCenter->mY;
+    if (otherObject->mGroup == WORLD_OBJECT_GROUP_REACTIVE_OBJECT) {
+        if ((otherCollider->mParams.mSecondCategoryMask & 0x400) == 0) {
             return;
         }
-        v2->mContactSide = v3 ^ 1;
-        v2->SetOwnerSlot(v1->mUnk_4f2);
-        v2->mPendingReactions = v2->mPendingReactions | REACTIVE_OBJECT_REACTION_ENEMY_CONTACT;
-        a->mDisabledBits = a->mDisabledBits | COLLIDER_DISABLED_UNTIL_CONTACTS_CLEARED;
-        if (v2->mScoreKind == REACTIVE_OBJECT_SCORE_KIND_NO_SCORE) {
+        otherObject->mContactSide = isLeftOfOther ^ 1;
+        otherObject->SetOwnerSlot(hanabi->mUnk_4f2);
+        otherObject->mPendingReactions = otherObject->mPendingReactions | REACTIVE_OBJECT_REACTION_ENEMY_CONTACT;
+        ownCollider->mDisabledBits = ownCollider->mDisabledBits | COLLIDER_DISABLED_UNTIL_CONTACTS_CLEARED;
+        if (otherObject->mScoreKind == REACTIVE_OBJECT_SCORE_KIND_NO_SCORE) {
             return;
         }
-        u8 v6 = v1->mChainCount;
-        if (v6 < 8) {
-            v6 = v6 + 1;
+        u8 chainCount = hanabi->mChainCount;
+        if (chainCount < 8) {
+            chainCount = chainCount + 1;
         }
-        v1->mChainCount = v6;
-        if (v2->mScoreKind == 0) {
-            v2->AddScoreAtOffsetUnlessTwoSlots(v6, 0, 0x18000, v1->mUnk_4f2);
-        } else if (v2->mScoreKind == 1) {
-            v2->AddScoreAtOffset(v6, 0, 0x18000, v1->mUnk_4f2);
+        hanabi->mChainCount = chainCount;
+        if (otherObject->mScoreKind == 0) {
+            otherObject->AddScoreAtOffsetUnlessTwoSlots(chainCount, 0, 0x18000, hanabi->mUnk_4f2);
+        } else if (otherObject->mScoreKind == 1) {
+            otherObject->AddScoreAtOffset(chainCount, 0, 0x18000, hanabi->mUnk_4f2);
         }
-        if (v6 < 8) {
-            StartSoundId(0x70 + v6, &v2->mPos);
+        if (chainCount < 8) {
+            StartSoundId(0x70 + chainCount, &otherObject->mPos);
         } else {
-            StartSoundId(SE_EMY_KAME_HIT_7, &v2->mPos);
+            StartSoundId(SE_EMY_KAME_HIT_7, &otherObject->mPos);
         }
-    } else if (v2->mGroup == 1) {
-        if (IsColliderOffViewTop(v1->mPos.y, a, v2->mOwnerSlot) != 0) {
+    } else if (otherObject->mGroup == 1) {
+        if (IsColliderOffViewTop(hanabi->mPos.y, ownCollider, otherObject->mOwnerSlot) != 0) {
             return;
         }
-        v2->func_v25(v1, 0, 0x4000, 0);
+        otherObject->func_v25(hanabi, 0, 0x4000, 0);
     }
 }
 

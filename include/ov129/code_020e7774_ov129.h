@@ -7,7 +7,7 @@
 struct OamRecord;
 class MultiFindScene;
 
-s32 StartOrRenewEntryId(s32 entryId, s32 b, s32 c, s16 frameCount);
+s32 StartOrRenewEntryId(s32 entryId, s32 archiveIndex, s32 index, s16 frameCount);
 
 extern const s32 gMultiCurtainStartXs[];
 extern const s32 gMultiRandomAngleSpeeds[];

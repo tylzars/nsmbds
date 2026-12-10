@@ -1550,10 +1550,10 @@ extern void *data_ov129_0211d540;
 void DrawMatrixEntryOnUpperAsIs(void *a, s32 b, s32 c, void *d);
 s32 SetLowMusicTargetSmallStepFlagOff(void);
 s32 CountPlayingSeqsOfPlayerOne(void);
-s32 ComputeSoundPanFromFixedX(s32 a);
-void StartSoundWithPanFromFixedX(s32 soundId, s32 b);
+s32 ComputeSoundPanFromFixedX(s32 positionX);
+void StartSoundWithPanFromFixedX(s32 soundId, s32 positionX);
 void StartSoundAndSetupTracks(s32 soundId, s32 flags, s32 volume, s32 pitch, s32 pan);
-void StartSoundSeqArcAndSetupTracks(s32 a, s32 b, s32 flags, s32 volume, s32 pitch, s32 pan);
+void StartSoundSeqArcAndSetupTracks(s32 archiveIndex, s32 index, s32 flags, s32 volume, s32 pitch, s32 pan);
 void ResetKindCoordsAndLayer(void);
 void SetupCaptureForSubObjBanks(void);
 void SetupCaptureForSubBgBanks(void);
@@ -1569,8 +1569,8 @@ typedef struct Unk02115078 {
 } Unk02115078;
 extern const Unk02115078 gMultiWrongFigureFrameOrder;
 void StopSeqsOfFivePlayers(s32 frameCount);
-void StartSound2(s32 a);
-s32 StartOrRenewEntryIdAndSetupTracks(s32 entryId, s32 b, s32 c, s32 flags, s32 volume, s32 pitch, s32 pan,
+void StartSound2(s32 soundId);
+s32 StartOrRenewEntryIdAndSetupTracks(s32 entryId, s32 archiveIndex, s32 c, s32 flags, s32 volume, s32 pitch, s32 pan,
                                       s16 frameCount);
 void StorePlayerRankOrLast(u8 playerIndex, u8 rank);
 void AdvanceFloatersAndPushApart(void);

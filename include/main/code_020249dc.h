@@ -16,7 +16,7 @@ extern SoundEntryPool gSoundEntryPool;
 extern u8 data_0203d2ac;
 
 void ResetMenuArchivesAndSound(void);
-void RemoveAllSoundEntries(SoundEntryPool *a);
+void RemoveAllSoundEntries(SoundEntryPool *soundEntryPool);
 void ResetMusicAndJingleState(void);
 void StopAndResetWindowFade(void);
 

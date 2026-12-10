@@ -112,17 +112,17 @@ BOOL func_ov120_0218d818(void) {
 }
 
 void ITestKuiGroup::AdvanceMembers() {
-    for (s32 v1 = 0; v1 < 12; v1++) {
-        if (mMembers[v1] != NULL) {
-            mMembers[v1]->AdvanceMotion();
+    for (s32 slot = 0; slot < 12; slot++) {
+        if (mMembers[slot] != NULL) {
+            mMembers[slot]->AdvanceMotion();
         }
     }
 }
 
 void ITestKuiGroup::func_ov120_0218d780() {
-    for (s32 v1 = 0; v1 < 12; v1++) {
-        if (mMembers[v1] != NULL) {
-            if (mMembers[v1]->IsInsideNearestSlotView() != 0) {
+    for (s32 slot = 0; slot < 12; slot++) {
+        if (mMembers[slot] != NULL) {
+            if (mMembers[slot]->IsInsideNearestSlotView() != 0) {
                 mStartStamp = gCourseFrames;
                 mUnk_00 = 1;
                 return;
@@ -185,38 +185,38 @@ BOOL ITestKui::IsInsideNearestSlotView() {
         {0xe0000, 0, 0x1c0000, 0x20000},
         {0xfff20000, 0, 0x1c0000, 0x20000},
     };
-    SlotPlayer *nearestSlotObject = FindNearestSlotObject(0, 0);
+    SlotPlayer *nearestSlotObject = FindNearestSlotObject(NULL, NULL);
     return IsBoundsOutsideView(&mPos, &boundsRects[mUnk_3f3], nearestSlotObject->mOwnerSlot) == 0;
 }
 
 void ITestKui::AdvanceMotion() {
     u32 cycleFrame;
     if (((mUnk_08 >> 24) & 3) == 0) {
-        ITestKuiGroup *v2 = &gGroups[mGroupIndex];
-        cycleFrame = (mCycleOffset + gCourseFrames - v2->mStartStamp) %
+        ITestKuiGroup *group = &gGroups[mGroupIndex];
+        cycleFrame = (mCycleOffset + gCourseFrames - group->mStartStamp) %
                      (mUnk_610 + mDelayFrameCount + mUnk_618 + mHoldFrameCount);
     } else {
-        s32 n = mUnk_610 + mDelayFrameCount + mUnk_618 + mHoldFrameCount;
+        s32 cycleLength = mUnk_610 + mDelayFrameCount + mUnk_618 + mHoldFrameCount;
         mCycleFrameIndex++;
-        mCycleFrameIndex %= n;
+        mCycleFrameIndex %= cycleLength;
         cycleFrame = mCycleFrameIndex;
     }
-    s32 v3 = 0;
+    s32 stageFrame = 0;
     u8 holdStart = 0;
     s32 offset;
-    switch (ComputeCycleStage(&v3, &holdStart, cycleFrame)) {
+    switch (ComputeCycleStage(&stageFrame, &holdStart, cycleFrame)) {
         case 0:
             offset = 0;
             break;
         case 1: {
-            s32 k = v3;
+            s32 k = stageFrame;
             offset = (this->*mUnk_5f8)(k);
         } break;
         case 2:
             offset = 0x100000;
             break;
         case 3: {
-            s32 k = v3;
+            s32 k = stageFrame;
             offset = (this->*mUnk_600)(k);
         } break;
         case -1:
@@ -257,14 +257,14 @@ void ITestKui::AdvanceMotion() {
     if (mAtOrBelowLimit == atOrBelowLimit) {
         return;
     }
-    Vector v8;
-    v8.x = mPos.x;
-    v8.y = yLimit;
-    v8.z = 0x200000;
+    Vector emitterPosition;
+    emitterPosition.x = mPos.x;
+    emitterPosition.y = yLimit;
+    emitterPosition.z = 0x200000;
     StartSoundId(SE_OBJ_SPRAY, &mPos);
     if (atOrBelowLimit != 0) {
-        CreateEmitterAt(0x110, &v8);
-        CreateEmitterAt(0x111, &v8);
+        CreateEmitterAt(0x110, &emitterPosition);
+        CreateEmitterAt(0x111, &emitterPosition);
         AddSurfaceRipple(mPos.x, 3);
     } else {
         AddSurfaceRipple(mPos.x, 2);
@@ -284,8 +284,8 @@ s32 ITestKui::LookupLongEase(s32 frame) {
     return gLongEaseTable[frame] << 12;
 }
 
-s32 ITestKui::ComputeLinearDecrease(s32 a) {
-    return 0x100000 - (0x100000 / mUnk_610) * a;
+s32 ITestKui::ComputeLinearDecrease(s32 frame) {
+    return 0x100000 - (0x100000 / mUnk_610) * frame;
 }
 
 s32 ITestKui::LookupShortEaseReversed(s32 frame) {
@@ -312,21 +312,21 @@ void ITestKui::StartShakeAndSoundOncePerUpdate() {
 }
 
 s32 ITestKui::ComputeCycleStage(s32 *outFrame, u8 *outHoldStart, u32 cycleFrame) {
-    s32 v1[5];
-    v1[0] = 0;
-    v1[1] = mDelayFrameCount;
-    v1[2] = v1[1] + mUnk_618;
-    v1[3] = v1[2] + mHoldFrameCount;
-    v1[4] = v1[3] + mUnk_610;
+    s32 stageBounds[5];
+    stageBounds[0] = 0;
+    stageBounds[1] = mDelayFrameCount;
+    stageBounds[2] = stageBounds[1] + mUnk_618;
+    stageBounds[3] = stageBounds[2] + mHoldFrameCount;
+    stageBounds[4] = stageBounds[3] + mUnk_610;
     *outHoldStart = 0;
-    if (cycleFrame == v1[2]) {
+    if (cycleFrame == stageBounds[2]) {
         *outHoldStart = 1;
     }
-    for (s32 v2 = 0; v2 < 4; v2++) {
-        if (cycleFrame >= v1[v2]) {
-            if (cycleFrame < v1[v2 + 1]) {
-                *outFrame = cycleFrame - v1[v2];
-                return v2;
+    for (s32 stage = 0; stage < 4; stage++) {
+        if (cycleFrame >= stageBounds[stage]) {
+            if (cycleFrame < stageBounds[stage + 1]) {
+                *outFrame = cycleFrame - stageBounds[stage];
+                return stage;
             }
         }
     }
@@ -334,10 +334,10 @@ s32 ITestKui::ComputeCycleStage(s32 *outFrame, u8 *outHoldStart, u32 cycleFrame)
 }
 
 BOOL ITestKui::AdvanceNormalState() {
-    s32 v1 = gCourseFrames;
-    if (v1 != gLastUpdateStamp) {
+    s32 courseFrames = gCourseFrames;
+    if (courseFrames != gLastUpdateStamp) {
         AdvanceGroups(0);
-        gLastUpdateStamp = v1;
+        gLastUpdateStamp = courseFrames;
     }
     RequestEndIfOutOfBounds(0);
     return TRUE;
@@ -427,20 +427,20 @@ s32 ITestKui::TryInitOnCreate() {
 }
 
 void ITestKui::InitCurves() {
-    static Unk0218ded4 v1[3] = {
+    static Unk0218ded4 risingCurves[3] = {
         {0x30, &ITestKui::LookupMediumEase},
         {0x1b, &ITestKui::LookupShortEase},
         {0x70, &ITestKui::LookupLongEase},
     };
-    static Unk0218ded4 v2[3] = {
+    static Unk0218ded4 fallingCurves[3] = {
         {0x6e, &ITestKui::ComputeLinearDecrease},
         {0x1b, &ITestKui::LookupShortEaseReversed},
         {0xc8, &ITestKui::func_ov120_0218d230},
     };
-    mUnk_618 = v1[mGroupIndex].mFrameCount;
-    mUnk_5f8 = v1[mGroupIndex].mCurveFunc;
-    mUnk_610 = v2[mGroupIndex].mFrameCount;
-    mUnk_600 = v2[mGroupIndex].mCurveFunc;
+    mUnk_618 = risingCurves[mGroupIndex].mFrameCount;
+    mUnk_5f8 = risingCurves[mGroupIndex].mCurveFunc;
+    mUnk_610 = fallingCurves[mGroupIndex].mFrameCount;
+    mUnk_600 = fallingCurves[mGroupIndex].mCurveFunc;
 }
 
 void ITestKui::InitColliders() {
@@ -504,35 +504,35 @@ void ITestKui::InitCycleFrames() {
 }
 
 s32 GetTotalMemberCount(void) {
-    s32 v1 = 0;
-    for (s32 v2 = 0; v2 < 3; v2++) {
-        v1 += gGroups[v2].mMemberCount;
+    s32 totalCount = 0;
+    for (s32 groupIndex = 0; groupIndex < 3; groupIndex++) {
+        totalCount += gGroups[groupIndex].mMemberCount;
     }
-    return v1;
+    return totalCount;
 }
 
 s32 ITestKui::DrawObject() {
-    Vector v1(mPos);
-    Rotation v2 = mRotation;
+    Vector drawPosition(mPos);
+    Rotation drawRotation = mRotation;
     if (mUnk_3f3 == 0) {
-        v1.y = v1.y + 0xe0000;
-        v2.mAngleZ = 0;
+        drawPosition.y = drawPosition.y + 0xe0000;
+        drawRotation.mAngleZ = 0;
     } else if (mUnk_3f3 == 1) {
-        v1.y = v1.y - 0xe0000;
-        v2.mAngleZ = -0x8000;
+        drawPosition.y = drawPosition.y - 0xe0000;
+        drawRotation.mAngleZ = -0x8000;
     } else if (mUnk_3f3 == 2) {
-        v1.x = v1.x + 0xe0000;
-        v2.mAngleZ = -0x4000;
+        drawPosition.x = drawPosition.x + 0xe0000;
+        drawRotation.mAngleZ = -0x4000;
     } else if (mUnk_3f3 == 3) {
-        v1.x = v1.x - 0xe0000;
-        v2.mAngleZ = 0x4000;
+        drawPosition.x = drawPosition.x - 0xe0000;
+        drawRotation.mAngleZ = 0x4000;
     }
-    WriteTranslationMatrix(&gScratchMatrix, v1.x, v1.y, v1.z);
-    ConcatRotationMatrixY(&gScratchMatrix, v2.mAngleY);
-    ConcatRotationMatrixZ(&gScratchMatrix, v2.mAngleZ);
+    WriteTranslationMatrix(&gScratchMatrix, drawPosition.x, drawPosition.y, drawPosition.z);
+    ConcatRotationMatrixY(&gScratchMatrix, drawRotation.mAngleY);
+    ConcatRotationMatrixZ(&gScratchMatrix, drawRotation.mAngleZ);
     mITestKuiNsbmd.mDrawMatrix = gScratchMatrix;
-    ModelRender *p = &mITestKuiNsbmd;
-    p->DrawWithScale(&mScale);
+    ModelRender *modelRender = &mITestKuiNsbmd;
+    modelRender->DrawWithScale(&mScale);
     return TRUE;
 }
 

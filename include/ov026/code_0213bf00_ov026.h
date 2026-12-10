@@ -67,7 +67,7 @@ static inline BOOL func_ov026_0213c1d4_inline(Unk0213d88cFn *a, Unk0213d88cFn b)
     return *a == b;
 }
 
-void ResolveHanabiContact(Collider *a, Collider *b);
+void ResolveHanabiContact(Collider *ownCollider, Collider *otherCollider);
 BOOL LoadHanabiFiles(void);
 Process *CreateHanabi(void);
 

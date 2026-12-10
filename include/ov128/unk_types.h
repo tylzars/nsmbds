@@ -191,10 +191,10 @@ typedef struct BridgeLayout {
 extern const BridgeLayout gLayouts[];
 void SaveAndEqualizeVolumeTargets(void);
 void StopMusic(s32 frameCount);
-void StartSoundSeqArcAndSetupTracks(s32 a, s32 b, s32 flags, s32 volume, s32 pitch, s32 pan);
-s32 ComputeSoundPanFromFixedX(s32 a);
-void StartSound2(s32 a);
-s32 StartOrRenewEntryIdAndSetupTracks(s32 entryId, s32 b, s32 c, s32 flags, s32 volume, s32 pitch, s32 pan,
+void StartSoundSeqArcAndSetupTracks(s32 archiveIndex, s32 index, s32 flags, s32 volume, s32 pitch, s32 pan);
+s32 ComputeSoundPanFromFixedX(s32 positionX);
+void StartSound2(s32 soundId);
+s32 StartOrRenewEntryIdAndSetupTracks(s32 entryId, s32 archiveIndex, s32 c, s32 flags, s32 volume, s32 pitch, s32 pan,
                                       s16 frameCount);
 
 extern OamSourceEntry *data_ov128_02100e44[];
@@ -215,8 +215,8 @@ void DrawEachEntryOnLowerWithMatrix(OamSourceEntry *a, s32 b, s32 c, void *d);
 void RequestNextScene(void);
 struct OamRecord;
 void StartSound(s32 soundId);
-void StartSound2(s32 a);
-s32 StartOrRenewEntryId(s32 entryId, s32 b, s32 c, s16 frameCount);
+void StartSound2(s32 soundId);
+s32 StartOrRenewEntryId(s32 entryId, s32 archiveIndex, s32 index, s16 frameCount);
 extern const s32 gCurtainStartXs[];
 extern const s32 gReflectSpeeds[];
 extern const u16 gCorrectSoundIdsByTier[];
@@ -400,7 +400,7 @@ typedef struct Unk020fb2f8 {
 } Unk020fb2f8;
 extern const Unk020fb2f8 gStartPositions[];
 
-void StartSoundWithPanFromFixedX(s32 soundId, s32 b);
+void StartSoundWithPanFromFixedX(s32 soundId, s32 positionX);
 
 void AddFallMarker(s32 a, s32 b);
 NNSG3dResFileHeader *func_ov130_02124a00(ReferenceCountedFile *a);
@@ -1197,7 +1197,7 @@ typedef struct Unk02105d94 {
 } Unk02105d94;
 extern Unk02105d94 gDropMarkers[];
 
-void StartSoundSeqArcAndSetTrackPan(s32 a, s32 b, s32 c, s32 d);
+void StartSoundSeqArcAndSetTrackPan(s32 archiveIndex, s32 index, s32 tracks, s32 pan);
 void DrawMatrixEntryOnBothPaletteOnly(void *a, s32 b, s32 c, s32 d, void *e);
 
 BOOL IsEveryCharacterHidden();

@@ -8,7 +8,7 @@ extern u8 gIsVolumeMuted;
 
 void SetPlayableSeqCounts(void);
 void ClearPlayableSeqCounts(void);
-void SetupSoundGroupWithOne(s32 a);
+void SetupSoundGroupWithOne(s32 groupId);
 void StartSound(s32 soundId);
 void AdvanceSound(void);
 void InitSoundEngineWithZero(void);
