@@ -78,9 +78,9 @@ s32 SaveResetScene::TryInitOnCreate() {
     mMessages = LoadFileToHeapAndStoreCache(GetMessageFileId(2));
     mChoicePanel.HidePanel();
     mChoicePanel.CreateOptionTexts();
-    u32 a = mCreationParam & 0xff;
+    u32 messageIndex = mCreationParam & 0xff;
     mEntryMask = mCreationParam & SAVE_RESET_SCENE_ENTRY_SLOTS_AND_VALUE_TABLE;
-    switch (a) {
+    switch (messageIndex) {
         case 6:
         case 8:
         case 15:
@@ -92,7 +92,7 @@ s32 SaveResetScene::TryInitOnCreate() {
             mState = SAVE_RESET_SCENE_STATE_TIMER_BEFORE_PRESS;
             mTimer = 120;
             if (mEntryMask != SAVE_RESET_SCENE_ENTRY_SLOTS_AND_VALUE_TABLE) {
-                a = 0;
+                messageIndex = 0;
                 ReadArgumentTextsForCheckMask();
             }
             break;
@@ -114,8 +114,8 @@ s32 SaveResetScene::TryInitOnCreate() {
             mState = SAVE_RESET_SCENE_STATE_WAIT_TO_ENABLE_LCD;
             break;
     }
-    SetupMessage(a);
-    if (a == 0) {
+    SetupMessage(messageIndex);
+    if (messageIndex == 0) {
         RefreshLineOffsetForBitCount();
     }
     StartSoundId(SE_SYS_WARNING, NULL);
@@ -313,8 +313,8 @@ void SaveResetScene::SetupMessage(s32 messageIndex) {
     } else {
         mChoicePanel.SetupLinesLayout();
     }
-    s32 b = mMessageIndex;
-    mChoicePanel.CreateLinesCanvas(mMessages, &b);
+    s32 entryIndex = mMessageIndex;
+    mChoicePanel.CreateLinesCanvas(mMessages, &entryIndex);
 }
 
 void SaveResetScene::ReadArgumentTextsForCheckMask() {

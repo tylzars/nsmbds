@@ -52,23 +52,23 @@ Vector::~Vector() {}
 Rotation::~Rotation() {}
 
 int main(void) {
-    u32 a;
+    u32 mainFunctionIndex;
     u32 b;
     u32 c;
 
     if (ConnectionMB_IsMultiBootChild() != 0) {
         if (DoesParentGgidMatchAnyInfo() != 0) {
-            a = 0;
+            mainFunctionIndex = 0;
         } else {
-            a = 1;
+            mainFunctionIndex = 1;
         }
         b = 0;
     } else {
-        a = SYSTEM_WORK_PTR->mUnk_020 & 0xf;
+        mainFunctionIndex = SYSTEM_WORK_PTR->mUnk_020 & 0xf;
         b = (SYSTEM_WORK_PTR->mUnk_020 & 0xf00) >> 8;
     }
     c = (SYSTEM_WORK_PTR->mUnk_020 & 0xf0000) >> 16;
-    SetMainFunctionIndex(a);
+    SetMainFunctionIndex(mainFunctionIndex);
     func_0200564c(b);
     func_0200562c(c);
     while (1) {

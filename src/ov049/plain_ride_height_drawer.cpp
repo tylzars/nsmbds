@@ -6,8 +6,8 @@
 
 inline Vector::Vector() {}
 
-static inline void func_ov049_02146c60_inline1(s16 s, s16 t) {
-    reg_G3_TEXCOORD = s | (t << 16);
+static inline void func_ov049_02146c60_inline1(s16 coordS, s16 coordT) {
+    reg_G3_TEXCOORD = coordS | (coordT << 16);
 }
 
 static inline void func_ov049_02146c60_inline2(s16 x, s16 y, s16 z) {

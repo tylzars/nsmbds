@@ -190,11 +190,11 @@ s32 EntryTableAnimation::AdvanceEntryTable() {
     return reachedEnd;
 }
 
-void EntryTableAnimation::AddCurrentRowMainOamEntries(s32 anchorColumn, s32 anchorRow, u8 flags, u8 d,
+void EntryTableAnimation::AddCurrentRowMainOamEntries(s32 anchorColumn, s32 anchorRow, u8 flags, u8 addend,
                                                       u8 listRecordIndex, PlaneVector *scale, u16 angle,
                                                       RotationCenter *rotationCenter, u8 optionBits) {
-    AddMainOamEntriesScrolled(mTable[mTableIndex].mEntries, anchorColumn, anchorRow, flags, d, listRecordIndex, scale,
-                              angle, rotationCenter, optionBits);
+    AddMainOamEntriesScrolled(mTable[mTableIndex].mEntries, anchorColumn, anchorRow, flags, addend, listRecordIndex,
+                              scale, angle, rotationCenter, optionBits);
 }
 
 void EntryTableAnimation::AddCurrentRowSubOamEntries(s32 anchorColumn, s32 anchorRow, s32 flags, u8 addend,

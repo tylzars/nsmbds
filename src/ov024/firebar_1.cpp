@@ -58,16 +58,16 @@ BOOL Firebar1::AdvanceBarRotation() {
         mCurrentFuncStep = step + 1;
         mFirebar1Nsbtp.StartAnimation(0, 0, 0x1000, 0);
     } else if (step != -1) {
-        s32 v2;
+        s32 angleStep;
         if (mBarAngleStepMode == 0) {
-            v2 = 0xc0;
+            angleStep = 0xc0;
         } else {
-            v2 = 0x100;
+            angleStep = 0x100;
         }
         if (mIsAngleDecreasing == 0) {
-            mBarAngle = (s16) mBarAngle + v2;
+            mBarAngle = (s16) mBarAngle + angleStep;
         } else {
-            mBarAngle = (s16) mBarAngle - v2;
+            mBarAngle = (s16) mBarAngle - angleStep;
         }
         u8 i = 0;
         s32 multiplier = 12;
@@ -89,9 +89,9 @@ BOOL Firebar1::AdvanceBarRotation() {
                 s32 k = i + mBarSegmentCount;
                 s32 x = mUnk_1ab4[k].x;
                 s32 y = mUnk_1ab4[k].y + 0x8000;
-                Collider *q = &mUnk_4b4[k];
-                q->mParams.mOffsetX = x;
-                q->mParams.mOffsetY = y;
+                Collider *oppositeCollider = &mUnk_4b4[k];
+                oppositeCollider->mParams.mOffsetX = x;
+                oppositeCollider->mParams.mOffsetY = y;
             }
             multiplier += 12;
         }

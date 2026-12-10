@@ -81,11 +81,11 @@ BOOL GoombaOrBombheiCreator::AdvanceCreateOnTimerOrEnd() {
         s32 verticalOffset;
         FindNearestSlotObject(&horizontalOffset, &verticalOffset);
         if (mFacing == FACING_RIGHT) {
-            s32 c = horizontalOffset;
-            if (c < 0) {
-                c = -c;
+            s32 horizontalDistance = horizontalOffset;
+            if (horizontalDistance < 0) {
+                horizontalDistance = -horizontalDistance;
             }
-            if (c < 28) {
+            if (horizontalDistance < 28) {
                 return TRUE;
             }
         } else if (mFacing == 2) {

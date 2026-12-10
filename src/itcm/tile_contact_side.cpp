@@ -11,7 +11,7 @@
 #include "ov000/code_020adc74.h"
 #include "ov000/code_020b2408.h"
 
-u32 TileContact::SnapToTopSlope(u32 b, s32 canRetryNeighbors) {
+u32 TileContact::SnapToTopSlope(u32 requestFlags, s32 canRetryNeighbors) {
     u32 neighborTile;
     u32 z;
     s32 slopeShape;
@@ -107,7 +107,7 @@ again:
             surfaceDepth = gTopSlopeProfiles[slopeShape].mLeftDepth +
                            (s32) (((s64) (posX & 0xffff) * gTopSlopeProfiles[slopeShape].mDepthSlope + 0x800) >> 12);
             if ((workY & 0xffff) >= surfaceDepth - 1) {
-                slopeSnapSkipBits = GetSlopeSnapSkipBits(tileValue, b);
+                slopeSnapSkipBits = GetSlopeSnapSkipBits(tileValue, requestFlags);
                 if (slopeSnapSkipBits != 0) {
                     resultBits = slopeSnapSkipBits & 0x8000000;
                     goto done;
@@ -116,9 +116,9 @@ again:
                 if (tileValue & 0x80000000) {
                     resultBits |= 0x40000000;
                 } else {
-                    b &= ~0x60000000;
+                    requestFlags &= ~0x60000000;
                 }
-                if (b & 0x20000000) {
+                if (requestFlags & 0x20000000) {
                     if (mOwner != NULL && mVelocity->y > 0) {
                         PlaneVector ownerOffset = ComputeRotatedPair(
                             mOwner->mPrevPos.x - (gSlopeOrigins[slopeShape].mOffsetX + (tileColumn << 12)),
@@ -126,12 +126,12 @@ again:
                             -gSlopeAnglesByShape[slopeShape].mAngle);
                         if (ownerOffset.mY > -0x1000) {
                             mVelocity->y = -128;
-                            b &= ~0x20000000;
+                            requestFlags &= ~0x20000000;
                             resultBits |= 0x80;
                         }
                     }
                 }
-                if (!(b & 0xe0000000)) {
+                if (!(requestFlags & 0xe0000000)) {
                     surfaceY = (workY & 0xffff0000) + surfaceDepth;
                     if (surfaceY + mPosition->y > 0xc000) {
                         goto done;
@@ -419,11 +419,11 @@ u32 TileContact::ProbeSideTile(s32 columnOffset, s32 rowOffset, u32 requestFlags
                 return 0;
             }
         } else if ((tileValue & 0x1000000) && (requestFlags & 0x1800) && !(u8) (mUnk_a8 & 2)) {
-            u8 v = 0;
+            u8 direction = 0;
             if (mVelocity->x < 0) {
-                v = 1;
+                direction = 1;
             }
-            t = CreateTileRun(tileValue, tileColumn, tileRow, v, mOwnerSlot);
+            t = CreateTileRun(tileValue, tileColumn, tileRow, direction, mOwnerSlot);
             if (t >= 0) {
                 mUnk_a8 |= 2;
                 if (t == 0) {

@@ -498,8 +498,8 @@ BOOL KoopaKey::AdvanceNormalState() {
 }
 
 void KoopaKey::UpdateCarriedPlacement() {
-    s32 b = 0x4000;
-    s32 a = -0x2000;
+    s32 depthOffset = 0x4000;
+    s32 verticalOffset = -0x2000;
     if (mCurrentFuncEntry != &gKoopaKeyCarriedFuncEntry) {
         return;
     }
@@ -510,16 +510,16 @@ void KoopaKey::UpdateCarriedPlacement() {
     SlotPlayer *slotPlayer = GetObjectBySlot(data_ov000_020ca298);
     s32 power = slotPlayer->mPower;
     if (func_ov040_021450e0_inline(power, 0)) {
-        b += 0x1000;
+        depthOffset += 0x1000;
         if (slotPlayer->IsDownKeyDownWrapper()) {
-            a += 0x2000;
+            verticalOffset += 0x2000;
         }
     } else if (func_ov040_021450e0_inline(power, 1)) {
         if (slotPlayer->IsDownKeyDownWrapper()) {
-            a += 0x1000;
+            verticalOffset += 0x1000;
         }
     }
-    PlaceAtCarrier(b, a, 0);
+    PlaceAtCarrier(depthOffset, verticalOffset, 0);
 }
 
 s32 KoopaKey::DrawObject() {

@@ -93,11 +93,11 @@ void ValueExchangeScreen::SetupMainAndSubScreens() {
 }
 
 s32 ValueExchangeScreen::TryInitOnCreate() {
-    u16 s;
+    u16 paletteEntry;
 
-    s = 0;
+    paletteEntry = 0;
     gScreenTransitionHolder.mScreenTransition.SetupTransition(SCREEN_TRANSITION_MODE_BRIGHTNESS_BLEND, 1, 0);
-    GX_LoadBGPltt(&s, 0, 2);
+    GX_LoadBGPltt(&paletteEntry, 0, 2);
     data_02088f30 = 0;
     SetupMainAndSubScreens();
     RegisterMessageScreenCallbacks();

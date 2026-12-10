@@ -515,27 +515,27 @@ void ThunderJugem::StartNextAttack() {
 }
 
 BOOL ThunderJugem::IsRightOfBoundsCenter(s32 pointX, s32 slotIndex) {
-    s32 c;
+    s32 viewCenterX;
     s32 viewLeft = gViewLeft[slotIndex];
-    c = gViewWidth[slotIndex];
-    c = viewLeft + (c >> 1);
+    viewCenterX = gViewWidth[slotIndex];
+    viewCenterX = viewLeft + (viewCenterX >> 1);
     u32 wrapMask = gWrapMask;
-    s32 horizontalDistance = c - pointX;
+    s32 horizontalDistance = viewCenterX - pointX;
     s32 halfWrap = (s32) (wrapMask + 1) >> 1;
     if (horizontalDistance < 0) {
         horizontalDistance = -horizontalDistance;
     }
     if (horizontalDistance > halfWrap) {
-        c = gViewWidth[slotIndex];
-        c = viewLeft + (c >> 1);
+        viewCenterX = gViewWidth[slotIndex];
+        viewCenterX = viewLeft + (viewCenterX >> 1);
         if (pointX < halfWrap) {
             pointX += wrapMask + 0x1000;
-        } else if (c < halfWrap) {
-            c = c + (wrapMask + 0x1000);
-            c = (u32) c;
+        } else if (viewCenterX < halfWrap) {
+            viewCenterX = viewCenterX + (wrapMask + 0x1000);
+            viewCenterX = (u32) viewCenterX;
         }
     }
-    return pointX > c;
+    return pointX > viewCenterX;
 }
 
 s32 ThunderJugem::AddSlotOffsetAndWrap(s32 pointX, s32 slotIndex) {

@@ -541,9 +541,9 @@ s32 PickupCoin::DrawObject() {
         if (mBlinkHidden != 0) {
             return TRUE;
         }
-        s32 a = 0;
+        s32 oamFlags = 0;
         if (mUnk_3ea != 0) {
-            a = 32;
+            oamFlags = 32;
         }
         PlaneVector drawScale;
         drawScale.mX = mScale.x;
@@ -551,8 +551,8 @@ s32 PickupCoin::DrawObject() {
         Vector drawPos(mPos);
         Rotation rotation(mRotation);
         CallWrapPositionFunc(&drawPos, &rotation, 1);
-        AddMainOamEntriesScrolled(gFileTableSlot11Tables3[0], drawPos.x, drawPos.y + 0x10000, a, 0, 3, &drawScale,
-                                  rotation.mAngleX, NULL, 0);
+        AddMainOamEntriesScrolled(gFileTableSlot11Tables3[0], drawPos.x, drawPos.y + 0x10000, oamFlags, 0, 3,
+                                  &drawScale, rotation.mAngleX, NULL, 0);
     }
     return TRUE;
 }

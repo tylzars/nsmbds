@@ -96,7 +96,7 @@ static inline void func_ov008_020ccd7c_inline(Vector *vector, s32 xValue, s32 yV
 
 s32 WorldSelectCamera::AdvanceOnExecute() {
     Vector a;
-    Vector b;
+    Vector rotatedDistance;
     NNS_G3dGeFlushBuffer();
     AdvanceState();
     if ((data_02087650[data_02087634].mDownBits & DOWN_AND_PRESSED_BITS_R) != 0 ||
@@ -122,16 +122,16 @@ s32 WorldSelectCamera::AdvanceOnExecute() {
     mCamTarget.x = 0;
     mCamTarget.y = 0;
     mCamTarget.z = 0;
-    b.x = 0;
-    b.y = 0;
-    b.z = mDistance;
+    rotatedDistance.x = 0;
+    rotatedDistance.y = 0;
+    rotatedDistance.z = mDistance;
     mRotation.mAngleX = mPitchAngle;
     mRotation.mAngleY = 0;
     mRotation.mAngleZ = 0;
     WriteRotationsYXZ(&gScratchMatrix, mRotation.mAngleX, mRotation.mAngleY, mRotation.mAngleZ);
-    MTX_MultVec43(&b, &gScratchMatrix, &b);
-    func_ov000_020a0aac_inline(b, a);
-    func_ov008_020ccd7c_inline(&mCamPos, b.x, b.y, b.z);
+    MTX_MultVec43(&rotatedDistance, &gScratchMatrix, &rotatedDistance);
+    func_ov000_020a0aac_inline(rotatedDistance, a);
+    func_ov008_020ccd7c_inline(&mCamPos, rotatedDistance.x, rotatedDistance.y, rotatedDistance.z);
     func_02062f5c(0x2c7, 0xfc2, 0x1555, 0x1000, 0x800000, 0x1000, 1, NULL);
     func_02062f5c(0x2c7, 0xfc2, 0x1555, 0x1000, 0x800000, 0x1000, 0, &data_027e00d0);
     NNS_G3dGlb.mFlag = NNS_G3dGlb.mFlag & ~0x50;

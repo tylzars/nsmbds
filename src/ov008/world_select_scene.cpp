@@ -34,7 +34,7 @@ Process *CreateWorldSelectScene(void) {
 ProcessKind gWorldSelectSceneRecord = {CreateWorldSelectScene, 8, 0x10};
 
 s32 WorldSelectScene::TryInitOnCreate() {
-    u8 b;
+    u8 fillByte;
     u32 creationParam = mCreationParam;
     gWorldMapCreationValue = creationParam;
     gSaveCache.mCourseIndex = 0;
@@ -107,9 +107,9 @@ s32 WorldSelectScene::TryInitOnCreate() {
     func_ov008_020cd478();
     LoadMainObjPalette(0xc0080787, 0, 0);
     u8 *objVramPtr = (u8 *) HW_OBJ_VRAM;
-    b = 0xff;
+    fillByte = 0xff;
     for (s32 i = 0; i < 0x80; i++) {
-        MI_CpuCopy8(&b, objVramPtr, 1);
+        MI_CpuCopy8(&fillByte, objVramPtr, 1);
         objVramPtr++;
     }
     gFadeInBlendPlane1 = 0x10;
@@ -119,9 +119,9 @@ s32 WorldSelectScene::TryInitOnCreate() {
     s32 k;
     u8 *subBgCharPtr = SUB_BG0_CHAR_U8();
     k = 0;
-    b = 0;
+    fillByte = 0;
     for (; k < 0x20; k++) {
-        MI_CpuCopy8(&b, subBgCharPtr, 1);
+        MI_CpuCopy8(&fillByte, subBgCharPtr, 1);
         subBgCharPtr++;
     }
     gCameraObject = (WorldObject *) CreateChildOrNullIfEndRequested(PROCESS_KIND_WORLD_SELECT_CAMERA, this, 0, 0);

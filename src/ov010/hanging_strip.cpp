@@ -114,21 +114,21 @@ void HangingStrip::UpdateOffsetsAndVelocities() {
     clampOffsetCursor = mOffsetsX;
     curvatureCursor = curvaturePtr + 1;
     do {
-        s32 t = MUL_FIXED12_ROUNDED(*clampVelocityCursor, velocityFactor);
-        if (t < 0) {
+        s32 nextVelocity = MUL_FIXED12_ROUNDED(*clampVelocityCursor, velocityFactor);
+        if (nextVelocity < 0) {
             if (clampOffsetCursor[1] < 0) {
-                if (t < -clampLimit) {
-                    t = -clampLimit;
+                if (nextVelocity < -clampLimit) {
+                    nextVelocity = -clampLimit;
                 }
             }
         } else if (clampOffsetCursor[1] > 0) {
-            if (t > clampLimit) {
-                t = clampLimit;
+            if (nextVelocity > clampLimit) {
+                nextVelocity = clampLimit;
             }
         }
         clampLimit += MUL_FIXED12_ROUNDED(mPointSpacing, 0xcc);
-        *clampVelocityCursor = t;
-        clampOffsetCursor[1] = clampOffsetCursor[1] + t;
+        *clampVelocityCursor = nextVelocity;
+        clampOffsetCursor[1] = clampOffsetCursor[1] + nextVelocity;
         clampOffsetCursor[1] = clampOffsetCursor[1] + MUL_FIXED12_ROUNDED(*curvatureCursor, 0x4cc);
         s32 offsetDelta = clampOffsetCursor[0] - clampOffsetCursor[1];
         if (offsetDelta < 0) {

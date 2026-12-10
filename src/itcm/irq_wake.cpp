@@ -10,31 +10,31 @@
 #include "code_01ff8548.h"
 
 void IrqWakeThreads(void) {
-    u32 *p;
+    u32 *words;
 
     OS_WakeupThread(&gIrqCountThreadQueue);
     OS_WakeupThread(&gNextIrqThreadQueue);
-    p = (u32 *) data_027e0000 + 0xc00;
-    p[0x3fe] |= 1;
+    words = (u32 *) data_027e0000 + 0xc00;
+    words[0x3fe] |= 1;
 }
 
 void IrqWakeThreadsAndStopOrResetDma(void) {
-    u32 *p;
+    u32 *words;
 
     OS_WakeupThread(&gIrqCountThreadQueue);
     OS_WakeupThread(&gNextIrqThreadQueue);
-    p = (u32 *) data_027e0000 + 0xc00;
-    p[0x3fe] |= 1;
+    words = (u32 *) data_027e0000 + 0xc00;
+    words[0x3fe] |= 1;
     gTileMapView->StopOrResetDmaChannels();
 }
 
 void IrqWakeThreadsAndWriteScroll(void) {
-    u32 *p;
+    u32 *words;
 
     OS_WakeupThread(&gIrqCountThreadQueue);
     OS_WakeupThread(&gNextIrqThreadQueue);
-    p = (u32 *) data_027e0000 + 0xc00;
-    p[0x3fe] |= 1;
+    words = (u32 *) data_027e0000 + 0xc00;
+    words[0x3fe] |= 1;
     gIrqTitleSequence->mScrollingBackground.WriteScrollAndTileData();
 }
 

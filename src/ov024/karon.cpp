@@ -415,17 +415,17 @@ BOOL Karon::AdvanceHeadReattach() {
                 mHeadPos.y = mHeadNodePos.y;
                 mHeadPos.z = mHeadNodePos.z;
             } else {
-                Vector a = ComputeVectorDifference(mHeadNodePos, mHeadPos);
-                a.z = 0;
+                Vector headDelta = ComputeVectorDifference(mHeadNodePos, mHeadPos);
+                headDelta.z = 0;
                 {
-                    Vector normalized = NormalizeUnlessZero(a);
-                    a.x = normalized.x;
-                    a.y = normalized.y;
-                    a.z = normalized.z;
+                    Vector normalized = NormalizeUnlessZero(headDelta);
+                    headDelta.x = normalized.x;
+                    headDelta.y = normalized.y;
+                    headDelta.z = normalized.z;
                 }
-                a.MultiplyInPlace(0x2000);
-                mHeadPos.x = mHeadPos.x + a.x;
-                mHeadPos.y = mHeadPos.y + a.y;
+                headDelta.MultiplyInPlace(0x2000);
+                mHeadPos.x = mHeadPos.x + headDelta.x;
+                mHeadPos.y = mHeadPos.y + headDelta.y;
                 s32 distanceX = mHeadNodePos.x - mHeadPos.x;
                 if (distanceX < 0) {
                     distanceX = -distanceX;
@@ -720,10 +720,10 @@ KaronFn gKaronHeadReattachFuncEntry = &Karon::AdvanceHeadReattach;
 
 const s16 gKaronAngleYByFacing[2] = {0x2000, -0x2000};
 
-void Karon::ProcessExecuteResult(s32 a) {
+void Karon::ProcessExecuteResult(s32 result) {
     u8 blockedBits = gExecuteBlockedMask & mGroupMask;
     if (blockedBits == 0 && mEndRequested == 0) {
         TryAddToParentLists(&mHeadTileContact);
     }
-    ReactiveObject::ProcessExecuteResult(a);
+    ReactiveObject::ProcessExecuteResult(result);
 }

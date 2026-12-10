@@ -48,7 +48,7 @@ void LoadOverlaysAndSetMenuLevel(s32 a) {
 
 s32 NameplateScreen::TryInitOnCreate() {
     u32 copySize;
-    void *p;
+    void *fileData;
     u32 *subBg3Destination;
 
     ((void (*)(void *)) DisableEachVramBankWrapper)(this);
@@ -68,28 +68,28 @@ s32 NameplateScreen::TryInitOnCreate() {
     reg_G2_BG2CNT = (reg_G2_BG2CNT & 0x43) | 0x108;
     reg_G2_BG3CNT = (reg_G2_BG3CNT & 0x43) | 8;
     reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & 0x43) | 0x108;
-    p = LoadFileToHeapAndStoreCache(FILE_MENU_COMMON_USA_D_2D_MGVS_BG_MENU_COMMON_NCG_BIN);
-    copySize = *(u32 *) p >> 8;
-    UncompressToHalfwords(p, G2_GetBG3CharPtr());
+    fileData = LoadFileToHeapAndStoreCache(FILE_MENU_COMMON_USA_D_2D_MGVS_BG_MENU_COMMON_NCG_BIN);
+    copySize = *(u32 *) fileData >> 8;
+    UncompressToHalfwords(fileData, G2_GetBG3CharPtr());
     subBg3Destination = SUB_BG3_CHAR_U32();
     MIi_CpuCopyFast(G2_GetBG3CharPtr(), subBg3Destination, copySize);
-    FreeBlockIfNotNull(p);
-    p = LoadFileToHeapAndStoreCache(FILE_MENU_COMMON_D_2D_MGVS_BG_MENU_COMMON_J_NCL_BIN);
-    GX_LoadBGPltt(p, 0, 0x200);
-    GXS_LoadBGPltt(p, 0, 0x200);
-    FreeBlockIfNotNull(p);
+    FreeBlockIfNotNull(fileData);
+    fileData = LoadFileToHeapAndStoreCache(FILE_MENU_COMMON_D_2D_MGVS_BG_MENU_COMMON_J_NCL_BIN);
+    GX_LoadBGPltt(fileData, 0, 0x200);
+    GXS_LoadBGPltt(fileData, 0, 0x200);
+    FreeBlockIfNotNull(fileData);
     LoadCompressedFileInto(FILE_MENU_COMMON_D_2D_MGVS_BG_LAYER_MESSAGE01_NSC_BIN, G2_GetBG1ScrPtr());
     LoadCompressedFileInto(FILE_MENU_COMMON_D_2D_MGVS_BG_LAYER01_NSC_BIN, G2_GetBG2ScrPtr());
-    p = LoadFileToHeapAndStoreCache(FILE_MENU_COMMON_D_2D_MGVS_BG_MENU_COMMON01_NSC_BIN);
-    copySize = *(u32 *) p >> 8;
-    UncompressToHalfwords(p, G2_GetBG3ScrPtr());
+    fileData = LoadFileToHeapAndStoreCache(FILE_MENU_COMMON_D_2D_MGVS_BG_MENU_COMMON01_NSC_BIN);
+    copySize = *(u32 *) fileData >> 8;
+    UncompressToHalfwords(fileData, G2_GetBG3ScrPtr());
     subBg3Destination = SUB_BG3_SCR_U32();
     MIi_CpuCopyFast(G2_GetBG3ScrPtr(), subBg3Destination, copySize);
-    FreeBlockIfNotNull(p);
+    FreeBlockIfNotNull(fileData);
     LoadCompressedFileInto(FILE_MENU_COMMON_USA_D_2D_MGVS_MENU_COMMON_NCE_NCG_BIN, SUB_OBJ_VRAM_PTR);
-    p = LoadFileToHeapAndStoreCache(FILE_MENU_COMMON_D_2D_MGVS_MENU_COMMON_J_NCL_BIN);
-    GXS_LoadOBJPltt(p, 0, 0x200);
-    FreeBlockIfNotNull(p);
+    fileData = LoadFileToHeapAndStoreCache(FILE_MENU_COMMON_D_2D_MGVS_MENU_COMMON_J_NCL_BIN);
+    GXS_LoadOBJPltt(fileData, 0, 0x200);
+    FreeBlockIfNotNull(fileData);
     reg_G2_BG1CNT &= ~3;
     reg_G2_BG1CNT = (reg_G2_BG1CNT & ~3) | 1;
     reg_G2_BG2CNT = (reg_G2_BG2CNT & ~3) | 2;

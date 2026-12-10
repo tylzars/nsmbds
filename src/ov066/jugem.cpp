@@ -133,7 +133,7 @@ void Jugem::AdvanceCurrentFunc(s32 funcArgument) {
     (this->*mCurrentFunc)(funcArgument);
 }
 
-BOOL Jugem::AdvanceFlyOff(s32 a) {
+BOOL Jugem::AdvanceFlyOff(s32 funcArgument) {
     s32 offsetToPlayer[2];
     if (mDefeatFlags & 2) {
         return TRUE;
@@ -161,7 +161,7 @@ BOOL Jugem::AdvanceFlyOff(s32 a) {
     return TRUE;
 }
 
-BOOL Jugem::AdvanceGrowIn(s32 a) {
+BOOL Jugem::AdvanceGrowIn(s32 funcArgument) {
     s32 offsetToPlayer[2];
     SlotPlayer *player = FindFollowedPlayer(mFollowMode, &offsetToPlayer[0], &offsetToPlayer[1]);
     s8 step = mCurrentFuncStep;
@@ -268,7 +268,7 @@ void Jugem::RefreshTargetVelocity(s32 slot) {
     }
 }
 
-BOOL Jugem::AdvanceFollowPlayer(s32 a) {
+BOOL Jugem::AdvanceFollowPlayer(s32 funcArgument) {
     s32 offsetToPlayer[2];
     if (mDefeatFlags & 2) {
         return TRUE;
@@ -353,7 +353,7 @@ void Jugem::SetThrownVelocity(ReactiveObject *togezo) {
     togezo->mVelocity.z = 0;
 }
 
-BOOL Jugem::AdvanceCreateAndThrow(s32 a) {
+BOOL Jugem::AdvanceCreateAndThrow(s32 funcArgument) {
     s32 offsetToPlayer[2];
     if (mDefeatFlags & 2) {
         return TRUE;
@@ -445,7 +445,7 @@ BOOL Jugem::UpdateCloudLifetime() {
     return FALSE;
 }
 
-BOOL Jugem::AdvanceEmptyCloud(s32 a) {
+BOOL Jugem::AdvanceEmptyCloud(s32 funcArgument) {
     s32 horizontalScale;
     s32 verticalScale;
     s8 step = mCurrentFuncStep;
@@ -489,7 +489,7 @@ BOOL Jugem::AdvanceEmptyCloud(s32 a) {
     return TRUE;
 }
 
-BOOL Jugem::AdvanceCarryRider(s32 a) {
+BOOL Jugem::AdvanceCarryRider(s32 funcArgument) {
     s32 horizontalScale;
     s32 verticalScale;
     SlotPlayer *rider = GetObjectBySlot(mRiderSlot);

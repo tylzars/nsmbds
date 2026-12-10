@@ -39,7 +39,7 @@ void ObjCork::AdvanceCurrentFunc(s32 funcArgument) {
     (this->*mCurrentFunc)(funcArgument);
 }
 
-BOOL ObjCork::func_ov059_02174514(s32 a) {
+BOOL ObjCork::func_ov059_02174514(s32 funcArgument) {
     s8 step = mCurrentFuncStep;
     if (step == 0) {
         mCurrentFuncStep = step + 1;
@@ -47,7 +47,7 @@ BOOL ObjCork::func_ov059_02174514(s32 a) {
     return TRUE;
 }
 
-BOOL ObjCork::AdvanceMoveSpinAndEmit(s32 a) {
+BOOL ObjCork::AdvanceMoveSpinAndEmit(s32 funcArgument) {
     s8 step = mCurrentFuncStep;
     if (step == 0) {
         mCurrentFuncStep = step + 1;

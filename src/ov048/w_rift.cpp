@@ -155,7 +155,7 @@ void WRift::UpdateOffsetAndPosY() {
     mOffsetAccelerationY = acceleration;
 }
 
-BOOL WRift::AdvanceTiltState(s32 a) {
+BOOL WRift::AdvanceTiltState(s32 funcArgument) {
     s8 step = mCurrentFuncStep;
     if (step == 0) {
         mCurrentFuncStep = step + 1;

@@ -126,7 +126,7 @@ void ResolvePlainRideHeightPlayerContact(Collider *ownCollider, Collider *otherC
     }
 }
 
-void PlainRideHeightMushroom::ResolveContactWithPlayer(Collider *a, ReactiveObject *b) {
+void PlainRideHeightMushroom::ResolveContactWithPlayer(Collider *collider, ReactiveObject *reactiveObject) {
     mPlayerTouched = 1;
 }
 
@@ -239,7 +239,7 @@ BOOL PlainRideHeightMushroom::TryEnterRemovedState() {
     return FALSE;
 }
 
-BOOL PlainRideHeightMushroom::AdvanceRemoved(s32 a) {
+BOOL PlainRideHeightMushroom::AdvanceRemoved(s32 funcArgument) {
     s8 funcStep = mCurrentFuncStep;
     if (funcStep == 0) {
         mCurrentFuncStep = funcStep + 1;
@@ -262,7 +262,7 @@ BOOL PlainRideHeightMushroom::AdvanceRemoved(s32 a) {
     return TRUE;
 }
 
-BOOL PlainRideHeightMushroom::AdvanceUntilRidden(s32 a) {
+BOOL PlainRideHeightMushroom::AdvanceUntilRidden(s32 funcArgument) {
     s8 funcStep = mCurrentFuncStep;
     if (funcStep == 0) {
         mCurrentFuncStep = funcStep + 1;
@@ -283,7 +283,7 @@ BOOL PlainRideHeightMushroom::AdvanceUntilRidden(s32 a) {
     return TRUE;
 }
 
-BOOL PlainRideHeightMushroom::AdvanceOneWayToRiddenHeight(s32 a) {
+BOOL PlainRideHeightMushroom::AdvanceOneWayToRiddenHeight(s32 funcArgument) {
     s8 funcStep = mCurrentFuncStep;
     if (funcStep == 0) {
         mCurrentFuncStep = funcStep + 1;
@@ -295,7 +295,7 @@ BOOL PlainRideHeightMushroom::AdvanceOneWayToRiddenHeight(s32 a) {
     return TRUE;
 }
 
-BOOL PlainRideHeightMushroom::AdvanceTowardRiddenHeight(s32 a) {
+BOOL PlainRideHeightMushroom::AdvanceTowardRiddenHeight(s32 funcArgument) {
     s8 funcStep = mCurrentFuncStep;
     if (funcStep == 0) {
         mCurrentFuncStep = funcStep + 1;
@@ -318,7 +318,7 @@ BOOL PlainRideHeightMushroom::AdvanceTowardRiddenHeight(s32 a) {
     return TRUE;
 }
 
-BOOL PlainRideHeightMushroom::AdvanceTowardStartHeight(s32 a) {
+BOOL PlainRideHeightMushroom::AdvanceTowardStartHeight(s32 funcArgument) {
     s8 funcStep = mCurrentFuncStep;
     if (funcStep == 0) {
         mCurrentFuncStep = funcStep + 1;

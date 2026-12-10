@@ -58,8 +58,8 @@ s32 GameOverScreen::TryInitOnCreate() {
     mChoicePanel.CreateOptionTexts();
     void *messageData = LoadFileToHeapAndStoreCache(GetMessageFileId(3));
     mChoicePanel.SetupLinesLayout();
-    s32 v = 12;
-    mChoicePanel.CreateLinesCanvas(messageData, &v);
+    s32 entryIndex = 12;
+    mChoicePanel.CreateLinesCanvas(messageData, &entryIndex);
     FreeBlockIfNotNull(messageData);
     return 1;
 }

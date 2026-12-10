@@ -145,7 +145,7 @@ void Met::AdvanceUpsideDownPitchAndFunc(s32 funcArgument) {
     (this->*mCurrentFunc)(funcArgument);
 }
 
-BOOL Met::AdvanceMoveOnGround(s32 a) {
+BOOL Met::AdvanceMoveOnGround(s32 funcArgument) {
     s8 step = mCurrentFuncStep;
     if (step == 0) {
         mModelKind = 0;
@@ -207,7 +207,7 @@ BOOL Met::AdvanceSlideState() {
     return TRUE;
 }
 
-BOOL Met::AdvanceMoveAlongCeiling(s32 a) {
+BOOL Met::AdvanceMoveAlongCeiling(s32 funcArgument) {
     s8 step = mCurrentFuncStep;
     if (step == 0) {
         mModelKind = 1;
@@ -369,7 +369,7 @@ BOOL Met::AdvanceRecoveryCountdown() {
     return FALSE;
 }
 
-BOOL Met::AdvanceUpsideDownUntilRecovered(s32 a) {
+BOOL Met::AdvanceUpsideDownUntilRecovered(s32 funcArgument) {
     s8 step = mCurrentFuncStep;
     if (step == 0) {
         mModelKind = 2;
@@ -409,7 +409,7 @@ BOOL Met::AdvanceUpsideDownUntilRecovered(s32 a) {
     return TRUE;
 }
 
-BOOL Met::AdvanceFlipFacingAndRotateYaw(s32 a) {
+BOOL Met::AdvanceFlipFacingAndRotateYaw(s32 funcArgument) {
     s8 step = mCurrentFuncStep;
     if (step == 0) {
         mMetBodyNsbmdAndMetNsbca.StartAnimation(0, 0, 0x1c00, 0);
@@ -673,8 +673,8 @@ void Met::AdvanceVisualsAfterMove() {
     }
 }
 
-void Met::StartDefeatedFlight(s32 a, s32 b, s32 c, u8 d) {
-    ReactiveObject::StartDefeatedFlight(a, b, c, d);
+void Met::StartDefeatedFlight(s32 horizontalVelocity, s32 verticalVelocity, s32 verticalAcceleration, u8 d) {
+    ReactiveObject::StartDefeatedFlight(horizontalVelocity, verticalVelocity, verticalAcceleration, d);
     mModelKind = 2;
 }
 

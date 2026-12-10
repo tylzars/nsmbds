@@ -64,7 +64,7 @@ void Bilikyu::UpdateBobOffset() {
     }
 }
 
-BOOL Bilikyu::AdvanceElecShown(s32 a) {
+BOOL Bilikyu::AdvanceElecShown(s32 funcArgument) {
     s8 step = mCurrentFuncStep;
     if (step == 0) {
         mBilikyuNsbmdAndNsbca.StartAnimation(0, 0, 0x800, 0);
@@ -79,7 +79,7 @@ BOOL Bilikyu::AdvanceElecShown(s32 a) {
     return TRUE;
 }
 
-BOOL Bilikyu::AdvanceElecHidden(s32 a) {
+BOOL Bilikyu::AdvanceElecHidden(s32 funcArgument) {
     s8 step = mCurrentFuncStep;
     if (step == 0) {
         mBilikyuNsbmdAndNsbca.StartAnimation(1, 0x40000000, 0x800, 0);

@@ -488,8 +488,8 @@ s32 UnkStruct_02148b1c::TryInitOnCreate() {
 void UnkStruct_02148b1c::RefreshNodePosition() {
     MtxFx43 nodeMatrix;
     mPotModel.TryGetNodeMatrix(1, &nodeMatrix);
-    Vec3 b = {0, 0, 0};
-    MTX_MultVec43(&b, &nodeMatrix, &mNodePosition);
+    Vec3 nodeOrigin = {0, 0, 0};
+    MTX_MultVec43(&nodeOrigin, &nodeMatrix, &mNodePosition);
 }
 
 s32 UnkStruct_02148b1c::DrawObject() {

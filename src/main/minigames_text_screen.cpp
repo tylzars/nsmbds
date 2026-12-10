@@ -193,16 +193,16 @@ s32 AdvanceSoundAndHideScreensOnPressed(void) {
 }
 
 void SetupTextScreenByMultiBootRole(void) {
-    u32 a;
+    u32 textIndex;
     u32 subBg1ScrollY;
     if (ConnectionMB_IsMultiBootChild() != 0) {
-        a = 0xa5;
+        textIndex = 0xa5;
         subBg1ScrollY = 8;
     } else {
-        a = 0xa6;
+        textIndex = 0xa6;
         subBg1ScrollY = 0;
     }
-    SetupScreensAndRenderText(a, subBg1ScrollY);
+    SetupScreensAndRenderText(textIndex, subBg1ScrollY);
     EnableLcdPowerAndRestoreBacklight();
     if (gIsSoundEngineReady != 0) {
         SetPlayableSeqCounts();
@@ -214,7 +214,7 @@ void SetupTextScreenByMultiBootRole(void) {
     ClearSleepStateDelayedUpdateLoop();
 }
 
-void ShowTextScreenAndRestoreLcd(u32 a, u32 subBg1ScrollY, BOOL useFullSetup) {
+void ShowTextScreenAndRestoreLcd(u32 textIndex, u32 subBg1ScrollY, BOOL useFullSetup) {
     BOOL y = FALSE;
     BOOL x = FALSE;
     u8 connectionState = gConnectionState;
@@ -228,7 +228,7 @@ void ShowTextScreenAndRestoreLcd(u32 a, u32 subBg1ScrollY, BOOL useFullSetup) {
         ShutDownConnection();
     }
     if (useFullSetup) {
-        SetupScreensAndRenderText(a, subBg1ScrollY);
+        SetupScreensAndRenderText(textIndex, subBg1ScrollY);
     } else {
         gMainDispcntFlags = 8;
         gSubDispcntFlags = 8;
@@ -240,7 +240,7 @@ void ShowTextScreenAndRestoreLcd(u32 a, u32 subBg1ScrollY, BOOL useFullSetup) {
             u16 *subBg1Screen = SUB_BG1_SCR_U16();
             SetupTextTargetsAndClearMap(subBg1Char, 0, 15, subBg1Screen, 228, 24, 12);
         }
-        RenderTextToScreenMap(a, 0, 0, 1, 0);
+        RenderTextToScreenMap(textIndex, 0, 0, 1, 0);
         SetSubBg1Scroll(0, subBg1ScrollY);
         SetSubBg2Scroll(0, 0);
         reg_G2S_DB_BG1OFS = 0x01ff0000 & (subBg1ScrollY << 16);

@@ -198,8 +198,9 @@ s32 Togepuku::TryInitOnCreate() {
 
 void Togepuku::AddRippleEmittersSoundOnCrossing() {
     s32 surfaceHeight = gSurfaceHeights[gCurrentSlot];
-    s32 v1 = gPrevSurfaceHeights[gCurrentSlot];
-    if ((mPrevPos.y <= v1 && surfaceHeight < mPos.y) || (mPos.y < surfaceHeight && v1 <= mPrevPos.y)) {
+    s32 prevSurfaceHeight = gPrevSurfaceHeights[gCurrentSlot];
+    if ((mPrevPos.y <= prevSurfaceHeight && surfaceHeight < mPos.y) ||
+        (mPos.y < surfaceHeight && prevSurfaceHeight <= mPrevPos.y)) {
         AddSurfaceRipple(mPos.x, 2);
         Vector emitterPos;
         func_ov010_02105640_inline(emitterPos, mPos.x, surfaceHeight, mPos.z);

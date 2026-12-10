@@ -302,8 +302,8 @@ void DrawSelectionRows(void) {
     s32 firstRowOffsetX;
     s32 thirdRowOffset;
     s32 i;
-    u8 e;
-    u8 f;
+    u8 addend;
+    u8 rowNotSelected;
 
     if (gSelectionScreenState == 2) {
         return;
@@ -313,74 +313,74 @@ void DrawSelectionRows(void) {
     } else {
         touchedRect = RectTableFindContaining(gRectTables[1], gTouchX[0], gTouchY[0]);
     }
-    f = gSelectedRow != 0;
+    rowNotSelected = gSelectedRow != 0;
     firstRowOffsetX = gFirstRowOffsetX;
-    AddSubOamEntriesAtEntryPos(2, data_ov054_0216e3cc, 0, f, 0, 0, 0, NULL, 0, firstRowOffsetX, 0);
-    AddSubOamEntriesAtEntryPos(gFirstRowValuePosIndices[gFirstRowValue], gFirstRowValueOamEntries[gFirstRowValue], 0, f,
-                               0, 0, 0, NULL, 0, firstRowOffsetX, 0);
-    AddSubOamEntriesAtEntryPos(0, data_ov054_0216e5c4, 0, f, 0, 0, 0, NULL, 0, firstRowOffsetX, 0);
+    AddSubOamEntriesAtEntryPos(2, data_ov054_0216e3cc, 0, rowNotSelected, 0, 0, 0, NULL, 0, firstRowOffsetX, 0);
+    AddSubOamEntriesAtEntryPos(gFirstRowValuePosIndices[gFirstRowValue], gFirstRowValueOamEntries[gFirstRowValue], 0,
+                               rowNotSelected, 0, 0, 0, NULL, 0, firstRowOffsetX, 0);
+    AddSubOamEntriesAtEntryPos(0, data_ov054_0216e5c4, 0, rowNotSelected, 0, 0, 0, NULL, 0, firstRowOffsetX, 0);
     for (i = 0; i < 2; i++) {
         if ((i == 0 && touchedRect == 2) || (i == 1 && touchedRect == 3) ||
             (gSelectedRow == 0 &&
              ((i == 0 && (data_02087650[data_02087634].mDownBits & DOWN_AND_PRESSED_BITS_LEFT) != 0) ||
               (i == 1 && (data_02087650[data_02087634].mDownBits & DOWN_AND_PRESSED_BITS_RIGHT) != 0)))) {
-            e = 1;
+            addend = 1;
         } else if (gSelectedRow == 0) {
-            e = 0;
+            addend = 0;
         } else {
-            e = 2;
+            addend = 2;
         }
-        AddSubOamEntriesAtEntryPos(gFirstRowPairPosIndices[i], gRowPairOamEntries[i], 0, e, 0, 0, 0, NULL, 0,
+        AddSubOamEntriesAtEntryPos(gFirstRowPairPosIndices[i], gRowPairOamEntries[i], 0, addend, 0, 0, 0, NULL, 0,
                                    firstRowOffsetX, 0);
     }
     secondRowOffsetX = gFirstRowOffsetX + gSecondRowExtraOffsetX;
     if (gSecondRowValue == 1) {
         if (gSelectedRow == 1) {
-            e = 0xfd;
+            addend = 0xfd;
         } else {
-            e = 0xff;
+            addend = 0xff;
         }
     } else {
         if (gSelectedRow == 1) {
-            e = 0xfe;
+            addend = 0xfe;
         } else {
-            e = 0;
+            addend = 0;
         }
     }
-    AddSubOamEntriesAtEntryPos(9, data_ov054_0216e40c, 0, e, 0, 0, 0, NULL, 0, secondRowOffsetX, 0);
-    f = gSelectedRow != 1;
-    AddSubOamEntriesAtEntryPos(6, data_ov054_0216e49c, 0, f, 0, 0, 0, NULL, 0, secondRowOffsetX, 0);
+    AddSubOamEntriesAtEntryPos(9, data_ov054_0216e40c, 0, addend, 0, 0, 0, NULL, 0, secondRowOffsetX, 0);
+    rowNotSelected = gSelectedRow != 1;
+    AddSubOamEntriesAtEntryPos(6, data_ov054_0216e49c, 0, rowNotSelected, 0, 0, 0, NULL, 0, secondRowOffsetX, 0);
     for (i = 0; i < 2; i++) {
         AddSubOamEntriesAtEntryPos(gSecondRowValuePairPosIndices[gSecondRowValue][i], gSecondRowValuePairOamEntries[i],
-                                   0, f, 0, 0, 0, NULL, 0, secondRowOffsetX, 0);
+                                   0, rowNotSelected, 0, 0, 0, NULL, 0, secondRowOffsetX, 0);
     }
     AddSubOamEntriesAtEntryPos(gSecondRowValuePosIndices[gSecondRowValue], gSecondRowValueOamEntries[gSecondRowValue],
-                               0, f, 0, 0, 0, NULL, 0, secondRowOffsetX, 0);
-    AddSubOamEntriesAtEntryPos(1, data_ov054_0216e674, 0, f, 0, 0, 0, NULL, 0, secondRowOffsetX, 0);
+                               0, rowNotSelected, 0, 0, 0, NULL, 0, secondRowOffsetX, 0);
+    AddSubOamEntriesAtEntryPos(1, data_ov054_0216e674, 0, rowNotSelected, 0, 0, 0, NULL, 0, secondRowOffsetX, 0);
     for (i = 0; i < 2; i++) {
         if ((i == 0 && touchedRect == 4) || (i == 1 && touchedRect == 5) ||
             (gSelectedRow == 1 &&
              ((i == 0 && (data_02087650[data_02087634].mDownBits & DOWN_AND_PRESSED_BITS_LEFT) != 0) ||
               (i == 1 && (data_02087650[data_02087634].mDownBits & DOWN_AND_PRESSED_BITS_RIGHT) != 0)))) {
-            e = 1;
+            addend = 1;
         } else if (gSelectedRow == 1) {
-            e = 0;
+            addend = 0;
         } else {
-            e = 2;
+            addend = 2;
         }
-        AddSubOamEntriesAtEntryPos(gSecondRowPairPosIndices[i], gRowPairOamEntries[i], 0, e, 0, 0, 0, NULL, 0,
+        AddSubOamEntriesAtEntryPos(gSecondRowPairPosIndices[i], gRowPairOamEntries[i], 0, addend, 0, 0, 0, NULL, 0,
                                    secondRowOffsetX, 0);
     }
     if (gSelectedRow == 2) {
         if ((u8) (gSelectionScreenState + 251) <= 1) {
-            e = 2;
+            addend = 2;
         } else {
-            e = 0;
+            addend = 0;
         }
     } else {
-        e = 1;
+        addend = 1;
     }
     thirdRowOffset = gThirdRowOffset;
-    AddSubOamEntriesAtEntryPos(0x12, data_ov054_0216e4cc, 0, e, 0, 0, 0, NULL, 0, thirdRowOffset,
+    AddSubOamEntriesAtEntryPos(0x12, data_ov054_0216e4cc, 0, addend, 0, 0, 0, NULL, 0, thirdRowOffset,
                                gThirdRowExtraOffsetY + thirdRowOffset);
 }

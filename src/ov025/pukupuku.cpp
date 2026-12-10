@@ -19,8 +19,8 @@
 inline Vector::Vector() {}
 
 static inline BOOL func_02098a10_inline(ReactiveObject *reactiveObject) {
-    SlotPlayer *p = (SlotPlayer *) reactiveObject;
-    return p->mInvulnerableTimer != 0 || p->mSecondInvulnerableTimer != 0;
+    SlotPlayer *slotPlayer = (SlotPlayer *) reactiveObject;
+    return slotPlayer->mInvulnerableTimer != 0 || slotPlayer->mSecondInvulnerableTimer != 0;
 }
 
 const u8 gPukupukuCrawlSides[] = {0, 1, 2, 3};

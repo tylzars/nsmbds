@@ -15,7 +15,7 @@ void StartSound(s32 soundId);
 void StopMusic(s32 frameCount);
 void AdvanceSound(void);
 
-void ShowTextScreenAndRestoreLcd(u32 a, u32 subBg1ScrollY, BOOL useFullSetup);
+void ShowTextScreenAndRestoreLcd(u32 textIndex, u32 subBg1ScrollY, BOOL useFullSetup);
 void SetupTextScreenByMultiBootRole(void);
 s32 AdvanceSoundAndHideScreensOnPressed(void);
 void SetupScreensAndRenderText(u32 textIndex, u32 subBg1ScrollY);

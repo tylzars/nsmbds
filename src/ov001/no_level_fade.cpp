@@ -9,7 +9,7 @@ NoLevelFade::NoLevelFade() {
 
 void NoLevelFade::func_ov001_020cd094() {}
 
-s32 NoLevelFade::StartFadeIn(s32 a, s32 b) {
+s32 NoLevelFade::StartFadeIn(s32 stepDivisor, s32 b) {
     mState = 1;
     return 1;
 }

@@ -75,14 +75,14 @@ void FlagTileRect::RefreshTiles(s32 useTableValue, s32 skipEffects) {
                 if (skipEffects == 0) {
                     if (useTableValue == 0) {
                         if (mTileIndex != 2) {
-                            u16 v10 = 0;
+                            u16 breakVariant = 0;
                             if (mTileIndex == 4) {
-                                v10 = 2;
+                                breakVariant = 2;
                             }
                             if (mTileIndex == 3) {
-                                v10 = 1;
+                                breakVariant = 1;
                             }
-                            AddBreakTransientAndScore(tileX << 12, (-tileY) << 12, 2, 1, 0, 3, v10);
+                            AddBreakTransientAndScore(tileX << 12, (-tileY) << 12, 2, 1, 0, 3, breakVariant);
                         }
                     } else {
                         emitterPosition.y = (-(tileY + 8)) << 12;

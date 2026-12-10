@@ -170,10 +170,10 @@ void NinePartQuad::DrawVerticalEdges() {
 }
 
 static inline void func_ov010_020f8e78_inline(s32 x, s32 y, s32 z) {
-    Vector v = Vector(x, y, z);
-    reg_G3_MTX_TRANS = v.x;
-    reg_G3_MTX_TRANS = v.y;
-    reg_G3_MTX_TRANS = v.z;
+    Vector translation = Vector(x, y, z);
+    reg_G3_MTX_TRANS = translation.x;
+    reg_G3_MTX_TRANS = translation.y;
+    reg_G3_MTX_TRANS = translation.z;
 }
 
 void NinePartQuad::DrawCenter() {
@@ -273,7 +273,7 @@ void SegmentChain::AdvanceCurrentFunc(s32 funcArgument) {
     (this->*mCurrentFunc)(funcArgument);
 }
 
-BOOL SegmentChain::AdvanceUntilCarriedFound(s32 a) {
+BOOL SegmentChain::AdvanceUntilCarriedFound(s32 funcArgument) {
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep++;
     } else if (mCurrentFuncStep != -1) {
@@ -284,7 +284,7 @@ BOOL SegmentChain::AdvanceUntilCarriedFound(s32 a) {
     return TRUE;
 }
 
-BOOL SegmentChain::AdvanceUntilCarriedBitSet(s32 a) {
+BOOL SegmentChain::AdvanceUntilCarriedBitSet(s32 funcArgument) {
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep++;
         SlotPlayer *carried = (SlotPlayer *) mCarried;
@@ -300,7 +300,7 @@ BOOL SegmentChain::AdvanceUntilCarriedBitSet(s32 a) {
     return TRUE;
 }
 
-BOOL SegmentChain::AdvanceCarryUntilTimer(s32 a) {
+BOOL SegmentChain::AdvanceCarryUntilTimer(s32 funcArgument) {
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep++;
         mTimer = 0x10;
@@ -319,7 +319,7 @@ BOOL SegmentChain::AdvanceCarryUntilTimer(s32 a) {
     return TRUE;
 }
 
-BOOL SegmentChain::AdvanceCarryToTargetAngle(s32 a) {
+BOOL SegmentChain::AdvanceCarryToTargetAngle(s32 funcArgument) {
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep++;
         mTargetAngle = mParams->mTargetAngle;
@@ -341,7 +341,7 @@ BOOL SegmentChain::AdvanceCarryToTargetAngle(s32 a) {
     return TRUE;
 }
 
-BOOL SegmentChain::AdvanceUntilZoomMatchesMinCalls(s32 a) {
+BOOL SegmentChain::AdvanceUntilZoomMatchesMinCalls(s32 funcArgument) {
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep++;
         mTimer = 0x80;
@@ -367,7 +367,7 @@ BOOL SegmentChain::AdvanceUntilZoomMatchesMinCalls(s32 a) {
     return TRUE;
 }
 
-BOOL SegmentChain::AdvanceSquashGrowth(s32 a) {
+BOOL SegmentChain::AdvanceSquashGrowth(s32 funcArgument) {
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep++;
         mTimer = 8;
@@ -403,7 +403,7 @@ BOOL SegmentChain::AdvanceSquashGrowth(s32 a) {
     return TRUE;
 }
 
-BOOL SegmentChain::AdvanceSquashShrink(s32 a) {
+BOOL SegmentChain::AdvanceSquashShrink(s32 funcArgument) {
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep++;
         mTimer = 8;
@@ -419,7 +419,7 @@ BOOL SegmentChain::AdvanceSquashShrink(s32 a) {
     return TRUE;
 }
 
-BOOL SegmentChain::AdvanceAngleToUpright(s32 a) {
+BOOL SegmentChain::AdvanceAngleToUpright(s32 funcArgument) {
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep++;
         mTargetAngle = 0x4000;

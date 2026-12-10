@@ -23,11 +23,11 @@
 #include "code_02046644.h"
 
 s32 SecondStartupScreen::TryInitOnCreate() {
-    u16 s;
+    u16 paletteEntry;
 
-    s = 0;
-    GX_LoadBGPltt(&s, 0, 2);
-    GXS_LoadBGPltt(&s, 0, 2);
+    paletteEntry = 0;
+    GX_LoadBGPltt(&paletteEntry, 0, 2);
+    GXS_LoadBGPltt(&paletteEntry, 0, 2);
     gMainDispcntFlags = 0;
     gSubDispcntFlags = 0;
     reg_GX_DISPCNT &= ~0x1f00;

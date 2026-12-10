@@ -68,7 +68,7 @@ void BalanceA::UpdateTiltSpeed() {
     mTiltSpeed = newTiltSpeed;
 }
 
-BOOL BalanceA::AdvanceTiltState(s32 a) {
+BOOL BalanceA::AdvanceTiltState(s32 funcArgument) {
     s8 currentStep = mCurrentFuncStep;
     if (currentStep == 0) {
         mCurrentFuncStep = currentStep + 1;
@@ -93,7 +93,7 @@ BOOL BalanceA::AdvanceTiltState(s32 a) {
     return TRUE;
 }
 
-BOOL BalanceA::AdvanceFallState(s32 a) {
+BOOL BalanceA::AdvanceFallState(s32 funcArgument) {
     s8 currentStep = mCurrentFuncStep;
     if (currentStep == 0) {
         mCurrentFuncStep = currentStep + 1;

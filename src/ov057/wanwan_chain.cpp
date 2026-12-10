@@ -163,7 +163,7 @@ void WanwanChain::AdvanceStretchToAnchor(Vector *headPos) {
     }
 }
 
-void WanwanChain::AdvanceWave(Vector *a) {
+void WanwanChain::AdvanceWave(Vector *headPos) {
     s16 waveSine = data_02080304[(mWaveAngle >> 4) * 2];
     s32 linkAngle = 0x924;
     ChainLink *link = mLinks;
@@ -213,7 +213,7 @@ void WanwanChain::AdvanceFollowTrail(Vector *headPos) {
     }
 }
 
-void WanwanChain::NopHandler(Vector *a) {}
+void WanwanChain::NopHandler(Vector *headPos) {}
 
 void WanwanChain::Init(Vector *anchorPos) {
     mHandlerFunc = GetStretchToAnchorFunc();

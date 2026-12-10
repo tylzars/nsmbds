@@ -3998,7 +3998,7 @@ void SlotPlayer::StopAndPlaceBehindLayer() {
     mPos.z = -0x80000;
 }
 
-BOOL SlotPlayer::AdvanceEntranceBehindLayer(s32 b) {
+BOOL SlotPlayer::AdvanceEntranceBehindLayer(s32 funcArgument) {
     s8 slot = mOwnerSlot;
     s8 createdSlot = slot;
     Vector createPosition;
@@ -4047,7 +4047,7 @@ BOOL SlotPlayer::AdvanceEntranceBehindLayer(s32 b) {
     return TRUE;
 }
 
-BOOL SlotPlayer::AdvanceStopThenEntranceOrEndLevel(s32 b) {
+BOOL SlotPlayer::AdvanceStopThenEntranceOrEndLevel(s32 funcArgument) {
     switch (mActionFuncStep) {
         case 0:
             mActionFuncStep++;
@@ -4075,7 +4075,7 @@ void SlotPlayer::SetupEntranceRise() {
     mRotation.mAngleY = ComputeFacingAngle(mFacing);
 }
 
-BOOL SlotPlayer::AdvanceEntranceRise(s32 b) {
+BOOL SlotPlayer::AdvanceEntranceRise(s32 funcArgument) {
     switch (mActionFuncStep) {
         case 0:
             mActionFuncStep++;
@@ -4104,7 +4104,7 @@ void SlotPlayer::SetupPeaPlantEntrance() {
     mRotation.mAngleY = -0x8000;
 }
 
-BOOL SlotPlayer::AdvancePeaPlantEntrance(s32 b) {
+BOOL SlotPlayer::AdvancePeaPlantEntrance(s32 funcArgument) {
     switch (mActionFuncStep) {
         case 0:
             mActionFuncStep++;
@@ -4221,7 +4221,7 @@ static inline BOOL func_ov010_0211b5c8_inline(s32 value, s32 expected) {
     return value == expected;
 }
 
-BOOL SlotPlayer::AdvanceGoalPole(s32 b) {
+BOOL SlotPlayer::AdvanceGoalPole(s32 funcArgument) {
     switch (mActionFuncStep) {
         case 0: {
             if (func_ov010_0211b5c8_inline(mPower, SLOT_PLAYER_STATE_POWER_GIANT)) {
@@ -4456,7 +4456,7 @@ BOOL SlotPlayer::AdvanceGoalPole(s32 b) {
     return TRUE;
 }
 
-BOOL SlotPlayer::AdvanceBlockedThenStoreShapeIndex(s32 b) {
+BOOL SlotPlayer::AdvanceBlockedThenStoreShapeIndex(s32 funcArgument) {
     switch (mActionFuncStep) {
         case 0:
             mActionFuncStep++;
@@ -4489,7 +4489,7 @@ BOOL SlotPlayer::AdvanceBlockedThenStoreShapeIndex(s32 b) {
     return TRUE;
 }
 
-BOOL SlotPlayer::AdvanceTimeUp(s32 b) {
+BOOL SlotPlayer::AdvanceTimeUp(s32 funcArgument) {
     switch (mActionFuncStep) {
         case 0:
             mActionFuncStep++;
@@ -4514,7 +4514,7 @@ BOOL SlotPlayer::AdvanceTimeUp(s32 b) {
     return TRUE;
 }
 
-BOOL SlotPlayer::AdvanceBlockedThenCreateRoundBanner(s32 b) {
+BOOL SlotPlayer::AdvanceBlockedThenCreateRoundBanner(s32 funcArgument) {
     switch (mActionFuncStep) {
         case 0:
             mActionFuncStep++;
@@ -4538,7 +4538,7 @@ BOOL SlotPlayer::AdvanceBlockedThenCreateRoundBanner(s32 b) {
     return TRUE;
 }
 
-BOOL SlotPlayer::AdvanceBlockedWithoutAnimation(s32 b) {
+BOOL SlotPlayer::AdvanceBlockedWithoutAnimation(s32 funcArgument) {
     switch (mActionFuncStep) {
         case 0:
             mActionFuncStep++;
@@ -4552,7 +4552,7 @@ BOOL SlotPlayer::AdvanceBlockedWithoutAnimation(s32 b) {
     return TRUE;
 }
 
-BOOL SlotPlayer::AdvanceJrCrearPowerChangeSurprise(s32 b) {
+BOOL SlotPlayer::AdvanceJrCrearPowerChangeSurprise(s32 funcArgument) {
     switch (mActionFuncStep) {
         case 0:
             mActionFuncStep++;
@@ -4678,7 +4678,7 @@ BOOL SlotPlayer::AdvanceJrCrearPowerChangeSurprise(s32 b) {
     return TRUE;
 }
 
-BOOL SlotPlayer::AdvanceGoalJumpFacingZero(s32 b) {
+BOOL SlotPlayer::AdvanceGoalJumpFacingZero(s32 funcArgument) {
     switch (mActionFuncStep) {
         case 0:
             mActionFuncStep++;
@@ -4721,7 +4721,7 @@ BOOL SlotPlayer::AdvanceGoalJumpFacingZero(s32 b) {
     return TRUE;
 }
 
-BOOL SlotPlayer::AdvanceGoalJumpThenSurprise(s32 b) {
+BOOL SlotPlayer::AdvanceGoalJumpThenSurprise(s32 funcArgument) {
     switch (mActionFuncStep) {
         case 0:
             mActionFuncStep++;
@@ -4768,7 +4768,7 @@ BOOL SlotPlayer::AdvanceGoalJumpThenSurprise(s32 b) {
     return TRUE;
 }
 
-BOOL SlotPlayer::AdvanceGoalJumpFacingAim(s32 b) {
+BOOL SlotPlayer::AdvanceGoalJumpFacingAim(s32 funcArgument) {
     switch (mActionFuncStep) {
         case 0:
             mActionFuncStep++;
@@ -4815,7 +4815,7 @@ BOOL SlotPlayer::AdvanceGoalJumpFacingAim(s32 b) {
     return TRUE;
 }
 
-BOOL SlotPlayer::AdvanceBossKeyGetEscortShyKiss(s32 b) {
+BOOL SlotPlayer::AdvanceBossKeyGetEscortShyKiss(s32 funcArgument) {
     switch (mActionFuncStep) {
         case 0: {
             mActionFuncStep++;
@@ -5153,7 +5153,7 @@ BOOL SlotPlayer::AdvanceShootFlightAction(s32 funcArgument) {
     return TRUE;
 }
 
-BOOL SlotPlayer::AdvanceStoppedFacing(s32 b) {
+BOOL SlotPlayer::AdvanceStoppedFacing(s32 funcArgument) {
     switch (mActionFuncStep) {
         case 0:
             mActionFuncStep++;
@@ -5170,7 +5170,7 @@ BOOL SlotPlayer::AdvanceStoppedFacing(s32 b) {
     return TRUE;
 }
 
-BOOL SlotPlayer::AdvanceStoppedAnimation(s32 b) {
+BOOL SlotPlayer::AdvanceStoppedAnimation(s32 funcArgument) {
     switch (mActionFuncStep) {
         case 0:
             mActionFuncStep++;
@@ -5186,7 +5186,7 @@ BOOL SlotPlayer::AdvanceStoppedAnimation(s32 b) {
     return TRUE;
 }
 
-BOOL SlotPlayer::AdvanceApproachPointAction(s32 b) {
+BOOL SlotPlayer::AdvanceApproachPointAction(s32 funcArgument) {
     switch (mActionFuncStep) {
         case 0:
             mActionFuncStep++;
@@ -5284,7 +5284,7 @@ BOOL SlotPlayer::AdvanceDeath(s32 flag) {
     return TRUE;
 }
 
-BOOL SlotPlayer::AdvanceDeathRiseWithSound(s32 b) {
+BOOL SlotPlayer::AdvanceDeathRiseWithSound(s32 funcArgument) {
     switch (mActionFuncStep) {
         case 0: {
             mActionFuncStep++;
@@ -5338,7 +5338,7 @@ BOOL SlotPlayer::AdvanceDeathRiseWithSound(s32 b) {
     return TRUE;
 }
 
-BOOL SlotPlayer::AdvanceDeathAfterPowerChange(s32 b) {
+BOOL SlotPlayer::AdvanceDeathAfterPowerChange(s32 funcArgument) {
     SkipEmitterAdvanceUnlessPowerChange();
     switch (mActionFuncStep) {
         case 0: {
@@ -5390,7 +5390,7 @@ BOOL SlotPlayer::AdvanceDeathAfterPowerChange(s32 b) {
     return TRUE;
 }
 
-BOOL SlotPlayer::AdvanceDeathAtFixedDepth(s32 b) {
+BOOL SlotPlayer::AdvanceDeathAtFixedDepth(s32 funcArgument) {
     Vector position;
     SkipEmitterAdvanceUnlessPowerChange();
     switch (mActionFuncStep) {
@@ -5928,7 +5928,7 @@ static inline BOOL func_ov010_02118554_inline2(u8 levelFlags) {
     return (levelFlags & SCREEN_TRANSITION_LEVEL_FLAG_FADE_IN_BUSY) == 0;
 }
 
-BOOL SlotPlayer::AdvanceEntranceSetupAndStart(s32 b) {
+BOOL SlotPlayer::AdvanceEntranceSetupAndStart(s32 funcArgument) {
     Vector unusedPos;
     s32 slot = mOwnerSlot;
     if (mActionFuncStep != -1) {
@@ -8312,7 +8312,7 @@ BOOL SlotPlayer::AdvanceFall(s32 jumpParams) {
     return TRUE;
 }
 
-BOOL SlotPlayer::AdvanceWallSlide(s32 b) {
+BOOL SlotPlayer::AdvanceWallSlide(s32 funcArgument) {
     Vector offsetPosition;
     switch (mCurrentFuncStep) {
         case 0:
@@ -8356,7 +8356,7 @@ BOOL SlotPlayer::AdvanceWallSlide(s32 b) {
     return TRUE;
 }
 
-BOOL SlotPlayer::AdvanceWallJump(s32 b) {
+BOOL SlotPlayer::AdvanceWallJump(s32 funcArgument) {
     switch (mCurrentFuncStep) {
         case 0:
             mCurrentFuncStep++;
@@ -14817,7 +14817,7 @@ void SlotPlayer::PlaceAtOffsetFromPointWithAngles(Vector *anchorPoint, s32 first
     func_ov010_02105640_inline(mPos, anchorPoint->x + offsetX, anchorPoint->y + offsetY, anchorPoint->z + offsetZ);
 }
 
-BOOL SlotPlayer::TryLaunchFromCarriedState(ReactiveObject *b, s32 speed, s32 firstAngle, s16 facingAngle,
+BOOL SlotPlayer::TryLaunchFromCarriedState(ReactiveObject *reactiveObject, s32 speed, s32 firstAngle, s16 facingAngle,
                                            s32 useShootFlight, s32 g, s16 h) {
     SlotPlayerFn shootPoseFunc = GetAdvanceShootPoseFromPlaceAtOffsetFromPointWithAngles();
     if (func_ov010_02105558_inline2(&mCurrentFunc, &shootPoseFunc)) {

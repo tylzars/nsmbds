@@ -111,8 +111,8 @@ void CreateBuildingEmitter(WorldMap *worldMap, s32 buildingIndex) {
     emitterPos.z = worldMap->mBuildingPos[buildingIndex].z;
     if (buildingIndex == 3) {
         emitterPos.z = emitterPos.z - 0x2d000;
-        s32 c = 0x2f000;
-        CreateEmitterAtWithWord(gBuildingEmitterKinds[buildingIndex], &emitterPos, &c);
+        s32 callbackWord = 0x2f000;
+        CreateEmitterAtWithWord(gBuildingEmitterKinds[buildingIndex], &emitterPos, &callbackWord);
     } else {
         CreateEmitterAt(gBuildingEmitterKinds[buildingIndex], &emitterPos);
     }

@@ -124,7 +124,7 @@ u32 TryClearPositionsAndWriteSlot(u32 slotIndex, SlotSaveBlock *block) {
     return TryWriteMarkedSlotSaveBlockWrapper(slotIndex, block);
 }
 
-void NopSlotSaveBlock(u32 a, SlotSaveBlock *b) {}
+void NopSlotSaveBlock(u32 slotIndex, SlotSaveBlock *slotSaveBlock) {}
 
 void RefreshSlotSummaries(SlotSummary *summaries) {
     SlotSaveBlock savedCache = gSaveCache;
@@ -231,7 +231,7 @@ void RemoveMatchingRoamingEntry(u8 kind) {
     }
 }
 
-s32 GetObjectId9(s32 a) {
+s32 GetObjectId9(s32 selectedIndex) {
     return 9;
 }
 

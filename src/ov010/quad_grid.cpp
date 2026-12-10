@@ -182,7 +182,7 @@ void LoadTextureParamTable(void *a) {
     } while (sourceRow < rowsEnd);
 }
 
-s32 func_ov010_020f4658(void *a) {
+s32 func_ov010_020f4658(void *quadGrid) {
     return 1;
 }
 
@@ -213,12 +213,11 @@ void InitQuadGrid(QuadGrid *owner) {
     FillQuadGridWithEntry(owner, 0);
 }
 
-void FlushAndDrawQuadGrid(QuadGrid *owner, void *pos, void *c, u32 alpha, u16 e) {
+void FlushAndDrawQuadGrid(QuadGrid *owner, void *pos, void *viewCenterOffset, u32 alpha, u16 rotationAngle) {
     NNS_G3dGeFlushBuffer();
     G3_LoadMtx43(&gViewMatrix);
-    DrawQuadGrid(&owner->mCells[0][0], (Vector *) pos, (s32) c, alpha, e);
+    DrawQuadGrid(&owner->mCells[0][0], (Vector *) pos, (s32) viewCenterOffset, alpha, rotationAngle);
 }
-
 
 s32 FillQuadGrid(void *grid, s32 value) {
     s32 *cell;
@@ -228,7 +227,7 @@ s32 FillQuadGrid(void *grid, s32 value) {
     return value;
 }
 
-void DrawQuadGrid(TextureParams **cells, Vector *pos, s32 c, u32 alpha, u16 e) {
+void DrawQuadGrid(TextureParams **cells, Vector *pos, s32 viewCenterOffset, u32 alpha, u16 rotationAngle) {
     s16 rowY;
     s16 columnX;
     s32 translateDepth = pos->z;

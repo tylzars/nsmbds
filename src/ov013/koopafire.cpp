@@ -93,7 +93,7 @@ BOOL Koopafire::SetCurrentFunc(KoopafireFn newFunc, s32 funcArgument) {
     return TRUE;
 }
 
-void Koopafire::RequestEndOnEvent(ReactiveObject *a) {
+void Koopafire::RequestEndOnEvent(ReactiveObject *other) {
     Vector burstPos;
     func_ov013_02139e40_inline(&burstPos, mPos.x, mPos.y, 0x101000);
     CreateEmitters121And122At(burstPos);

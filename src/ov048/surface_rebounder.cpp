@@ -49,7 +49,7 @@ void SurfaceRebounder::AdvanceCurrentFuncOrDefault() {
     (this->*(*mCurrentFuncEntry))();
 }
 
-void SurfaceRebounder::ResolveContactWithPlayer(Collider *a, ReactiveObject *reactiveObject) {
+void SurfaceRebounder::ResolveContactWithPlayer(Collider *collider, ReactiveObject *reactiveObject) {
     if (func_ov048_02148524_inline((SlotPlayer *) reactiveObject)) {
         return;
     }
@@ -245,9 +245,9 @@ BOOL SurfaceRebounder::AdvanceNormalState() {
 }
 
 s32 SurfaceRebounder::DrawObject() {
-    u16 v1 = mUnk_4d6;
-    if (mReflectTimer != 0 && v1 == 0) {
-        v1 = v1 + 16;
+    u16 oamFlags = mUnk_4d6;
+    if (mReflectTimer != 0 && oamFlags == 0) {
+        oamFlags = oamFlags + 16;
     }
     PlaneVector scale;
     scale.mX = 0x1000;
@@ -257,13 +257,14 @@ s32 SurfaceRebounder::DrawObject() {
     rotationCenter.mCenterY = 0;
     Vector drawPos(mPos.x, mPos.y + 0x8000, 0);
     if (mIsHidden == 0) {
-        AddMainOamEntriesScrolled(data_ov054_0216fd78[mImageIndex], drawPos.x, drawPos.y, v1 & 0xff, 0, 3, &scale,
+        AddMainOamEntriesScrolled(data_ov054_0216fd78[mImageIndex], drawPos.x, drawPos.y, oamFlags & 0xff, 0, 3, &scale,
                                   mRotation.mAngleX, &rotationCenter, 0);
     }
     for (u8 i = 0; i < 8; i++) {
         if (mTrailIsActive[i] != 0) {
             AddMainOamEntriesScrolled(data_ov054_0216fd78[mTrailImageIndices[i] + 7], mTrailPositions[i].x,
-                                      mTrailPositions[i].y, v1, 0, 3, &scale, mRotation.mAngleX, &rotationCenter, 0);
+                                      mTrailPositions[i].y, oamFlags, 0, 3, &scale, mRotation.mAngleX, &rotationCenter,
+                                      0);
         }
     }
     return 1;

@@ -87,7 +87,7 @@ BOOL BellowsCorkParent::TryClaimAttachedPlayer() {
     return FALSE;
 }
 
-BOOL BellowsCorkParent::AdvanceUntilBellowsContact(s32 a) {
+BOOL BellowsCorkParent::AdvanceUntilBellowsContact(s32 funcArgument) {
     s8 step = mCurrentFuncStep;
     if (step == 0) {
         mCurrentFuncStep = step + 1;
@@ -105,7 +105,7 @@ BOOL BellowsCorkParent::AdvanceUntilBellowsContact(s32 a) {
     return TRUE;
 }
 
-BOOL BellowsCorkParent::AdvanceGrowHeight(s32 a) {
+BOOL BellowsCorkParent::AdvanceGrowHeight(s32 funcArgument) {
     s8 step = mCurrentFuncStep;
     if (step == 0) {
         mCurrentFuncStep = step + 1;
@@ -128,7 +128,7 @@ BOOL BellowsCorkParent::AdvanceGrowHeight(s32 a) {
     return TRUE;
 }
 
-BOOL BellowsCorkParent::AdvanceLaunchCorkThenReduceHeight(s32 a) {
+BOOL BellowsCorkParent::AdvanceLaunchCorkThenReduceHeight(s32 funcArgument) {
     s8 step = mCurrentFuncStep;
     if (step == 0) {
         mCurrentFuncStep = step + 1;
@@ -153,7 +153,7 @@ BOOL BellowsCorkParent::AdvanceLaunchCorkThenReduceHeight(s32 a) {
     return TRUE;
 }
 
-BOOL BellowsCorkParent::AdvanceUntilPlayerClaimed(s32 a) {
+BOOL BellowsCorkParent::AdvanceUntilPlayerClaimed(s32 funcArgument) {
     s8 step = mCurrentFuncStep;
     if (step == 0) {
         mCurrentFuncStep = step + 1;

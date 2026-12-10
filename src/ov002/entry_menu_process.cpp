@@ -69,8 +69,8 @@ BOOL EntryMenuProcess::TryCreateModelsOrLocateTexture() {
 
 s32 EntryMenuProcess::Release() {
     ReleaseAllSlotFilesInBothSets();
-    u16 a = 0;
-    GX_LoadBGPltt(&a, 0, 2);
+    u16 paletteEntry = 0;
+    GX_LoadBGPltt(&paletteEntry, 0, 2);
     return 1;
 }
 

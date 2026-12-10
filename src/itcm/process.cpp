@@ -40,7 +40,7 @@ BOOL Process::TryPassExecuteGate() {
     return TRUE;
 }
 
-void Process::ProcessExecuteResult(s32 a) {}
+void Process::ProcessExecuteResult(s32 result) {}
 
 s32 Process::DrawObject() {
     return 1;
@@ -53,7 +53,7 @@ s32 Process::TryPassDrawGate() {
     return 1;
 }
 
-void Process::ProcessDrawResult(s32 a) {}
+void Process::ProcessDrawResult(s32 result) {}
 
 static inline BOOL func_01ffd290_inline(u8 lifecycleState) {
     BOOL result;

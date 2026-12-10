@@ -107,7 +107,7 @@ void HammerBros::AdvanceCurrentFuncOrDefault() {
     (this->*(*mCurrentFuncEntry))();
 }
 
-void HammerBros::ResolveEnemyContact(Collider *a, ReactiveObject *b) {}
+void HammerBros::ResolveEnemyContact(Collider *collider, ReactiveObject *reactiveObject) {}
 
 void HammerBros::ResolveContactWithPlayer(Collider *collider, ReactiveObject *reactiveObject) {
     if (mBehaviorState == REACTIVE_OBJECT_BEHAVIOR_STATE_DEFEATED_FLIGHT) {

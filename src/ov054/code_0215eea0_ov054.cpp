@@ -52,15 +52,15 @@ void CourseIntroScreen::LoadCourseFiles() {
 
 void SetupCourseEntries(u32 packedValue) {
     data_02085e0c = 1;
-    s32 v1 = func_0201fbfc(((u16 *) &packedValue)[1]);
-    if (v1 != gCurrentFlatItemIndex) {
-        s32 v2;
-        SplitFlatItemIndex(v1, NULL, NULL, &v2);
-        gCurrentFlatItemIndex = v1;
-        gFlagTableIndex = v2;
+    s32 flatItemIndex = func_0201fbfc(((u16 *) &packedValue)[1]);
+    if (flatItemIndex != gCurrentFlatItemIndex) {
+        s32 flagTableIndex;
+        SplitFlatItemIndex(flatItemIndex, NULL, NULL, &flagTableIndex);
+        gCurrentFlatItemIndex = flatItemIndex;
+        gFlagTableIndex = flagTableIndex;
         LoadCourseTablesAndPathsIfLinked();
     }
-    SetStuckWatchMode(v1);
+    SetStuckWatchMode(flatItemIndex);
     func_0204dad8(GetSlotCharacter(gCurrentSlot));
     if ((data_02085acc & 0x20) == 0) {
         CreatePlayerHeapOrLoadSequences();
