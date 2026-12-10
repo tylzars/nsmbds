@@ -105,30 +105,30 @@ gKabochanSideBounds kind:data(any) addr:0x021792c8
 gKabochanColliderParams kind:data(any) addr:0x021792d4
 __sinit_code_021759a0_ov071.cpp kind:function(arm,size=0x68) addr:0x021792f0 local
 .p__sinit_code_021759a0_ov071.cpp kind:data(word) addr:0x02179358 local
-@3482 kind:data(any) addr:0x02179360 local
-@3480 kind:data(any) addr:0x02179368 local
-@3478 kind:data(any) addr:0x02179370 local
+@3486 kind:data(any) addr:0x02179360 local
+@3484 kind:data(any) addr:0x02179368 local
+@3482 kind:data(any) addr:0x02179370 local
 gBalloonTeresaRecord kind:data(any) addr:0x02179378 ambiguous
 gModelBalloonTeresaRecord kind:data(any) addr:0x02179384 ambiguous
 _ZTV13BalloonTeresa kind:data(word[71]) addr:0x02179390
 _ZTV18ModelBalloonTeresa kind:data(word[71]) addr:0x021794ac weak
-@3559 kind:data(any) addr:0x021795c8 local
+@3563 kind:data(any) addr:0x021795c8 local
 gFingerRecord kind:data(any) addr:0x021795d0 ambiguous
-@3358 kind:data(any) addr:0x021796f0 local
-@3402 kind:data(any) addr:0x021796f8 local
-@3443 kind:data(any) addr:0x02179700 local
-@3340 kind:data(any) addr:0x02179708 local
+@3362 kind:data(any) addr:0x021796f0 local
+@3406 kind:data(any) addr:0x021796f8 local
+@3447 kind:data(any) addr:0x02179700 local
+@3344 kind:data(any) addr:0x02179708 local
 gFingerTargetRecord kind:data(any) addr:0x02179710 ambiguous
-@3704 kind:data(any) addr:0x02179830 local
-@3690 kind:data(any) addr:0x02179838 local
-@3768 kind:data(any) addr:0x02179840 local
-@3737 kind:data(any) addr:0x02179848 local
-@3753 kind:data(any) addr:0x02179850 local
-@3628 kind:data(any) addr:0x02179858 local
-@3598 kind:data(any) addr:0x02179860 local
-@3636 kind:data(any) addr:0x02179868 local
-@3682 kind:data(any) addr:0x02179870 local
-@3674 kind:data(any) addr:0x02179878 local
+@3708 kind:data(any) addr:0x02179830 local
+@3694 kind:data(any) addr:0x02179838 local
+@3772 kind:data(any) addr:0x02179840 local
+@3741 kind:data(any) addr:0x02179848 local
+@3757 kind:data(any) addr:0x02179850 local
+@3632 kind:data(any) addr:0x02179858 local
+@3602 kind:data(any) addr:0x02179860 local
+@3640 kind:data(any) addr:0x02179868 local
+@3686 kind:data(any) addr:0x02179870 local
+@3678 kind:data(any) addr:0x02179878 local
 gKabochanRecord kind:data(any) addr:0x02179880 ambiguous
 gBalloonTeresaGrowFuncEntry kind:bss addr:0x021799a0
 gBalloonTeresaDefaultFuncEntry kind:bss addr:0x021799a8

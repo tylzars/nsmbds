@@ -664,7 +664,7 @@
   branch, or a chain that ends in one compare against zero -> an inline returning a `BOOL` (func_ov010_020fcacc,
   FindTopContacts).
 - Zeros loaded on each failed part of a test, then `cmp r0, #0` (`ldreq r0, [sp]`, `movne r0, r4`) -> the test is an
-  inline function with `return 0` for each part and `return 1` at the end (Unk020a70a0::ProbeTilesInRect).
+  inline function with `return 0` for each part and `return 1` at the end (Collider::ProbeTilesInRect).
 - `x == 4 ? 1 : 0` tested `!= 0` keeps a zero in each stack slot (SinkingSurface::UpdateTargetsFromRiders).
 - A 0/1 value in the other order -> `switch` with the default first, stored from an s32 (TallyScreen::func_v6,
   AdvancePowerModelChange).

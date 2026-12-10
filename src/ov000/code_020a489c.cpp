@@ -2380,7 +2380,7 @@ u32 GetTileBitsAlongSpan(u32 startX, s32 posY, s32 spanLength, u32 mask) {
     return GetTileBitsAtWrappedPos(startX + spanLength, posY, mask);
 }
 
-void Unk020a70a0::ProbeTilesInRect(u32 requestFlags, u8 direction, s8 ownerSlot, u8 ownerGroup) {
+void Collider::ProbeTilesInRect(u32 requestFlags, u8 direction, s8 ownerSlot, u8 ownerGroup) {
     u16 x0;
     u16 n1;
     u16 n2;
@@ -2404,12 +2404,12 @@ void Unk020a70a0::ProbeTilesInRect(u32 requestFlags, u8 direction, s8 ownerSlot,
     s32 blockColumn;
     s32 g;
     s8 objectSlot;
-    object = mUnk_04;
+    object = mOwner;
     tileRunCreated = 0;
-    y = -(object->mPos.y + mUnk_18 + mUnk_20) >> 12;
-    x0 = (object->mPos.x + mUnk_14 - mUnk_1c) >> 12;
-    n1 = mUnk_1c >> 11;
-    n2 = mUnk_20 >> 11;
+    y = -(object->mPos.y + mParams.mOffsetY + mParams.mHalfHeight) >> 12;
+    x0 = (object->mPos.x + mParams.mOffsetX - mParams.mHalfWidth) >> 12;
+    n1 = mParams.mHalfWidth >> 11;
+    n2 = mParams.mHalfHeight >> 11;
     m1 = requestFlags & 0x1800;
     m2 = requestFlags & 0x2000;
     m3 = requestFlags & 0x4000000;

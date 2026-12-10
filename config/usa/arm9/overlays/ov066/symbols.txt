@@ -52,25 +52,25 @@ gJugemDefeatedColliderParams kind:data(any) addr:0x021788cc
 gJugemPartBounds kind:data(any) addr:0x021788e8
 __sinit_code_021759a0_ov066.cpp kind:function(arm,size=0x24) addr:0x02178908 local
 .p__sinit_code_021759a0_ov066.cpp kind:data(word) addr:0x0217892c local
-@3321 kind:data(any) addr:0x02178940 local
+@3325 kind:data(any) addr:0x02178940 local
 gJugemCreatorRecord kind:data(any) addr:0x02178948 ambiguous
-@3524 kind:data(any) addr:0x02178a68 local
-@3559 kind:data(any) addr:0x02178a70 local
-@3503 kind:data(any) addr:0x02178a78 local
-@3496 kind:data(any) addr:0x02178a80 local
-@3510 kind:data(any) addr:0x02178a88 local
-@3608 kind:data(any) addr:0x02178a90 local
-@3601 kind:data(any) addr:0x02178a98 local
-@3594 kind:data(any) addr:0x02178aa0 local
-@3587 kind:data(any) addr:0x02178aa8 local
-@3580 kind:data(any) addr:0x02178ab0 local
-@3573 kind:data(any) addr:0x02178ab8 local
-@3566 kind:data(any) addr:0x02178ac0 local
-@3517 kind:data(any) addr:0x02178ac8 local
-@3552 kind:data(any) addr:0x02178ad0 local
-@3545 kind:data(any) addr:0x02178ad8 local
-@3538 kind:data(any) addr:0x02178ae0 local
-@3531 kind:data(any) addr:0x02178ae8 local
+@3528 kind:data(any) addr:0x02178a68 local
+@3563 kind:data(any) addr:0x02178a70 local
+@3507 kind:data(any) addr:0x02178a78 local
+@3500 kind:data(any) addr:0x02178a80 local
+@3514 kind:data(any) addr:0x02178a88 local
+@3612 kind:data(any) addr:0x02178a90 local
+@3605 kind:data(any) addr:0x02178a98 local
+@3598 kind:data(any) addr:0x02178aa0 local
+@3591 kind:data(any) addr:0x02178aa8 local
+@3584 kind:data(any) addr:0x02178ab0 local
+@3577 kind:data(any) addr:0x02178ab8 local
+@3570 kind:data(any) addr:0x02178ac0 local
+@3521 kind:data(any) addr:0x02178ac8 local
+@3556 kind:data(any) addr:0x02178ad0 local
+@3549 kind:data(any) addr:0x02178ad8 local
+@3542 kind:data(any) addr:0x02178ae0 local
+@3535 kind:data(any) addr:0x02178ae8 local
 gJugemRecord kind:data(any) addr:0x02178af0 ambiguous
 gJugemCreatorInRectFuncEntry kind:bss(size=0x8) addr:0x02178c20
 _ZTV12JugemCreator kind:data(word[69]) addr:0x02178954

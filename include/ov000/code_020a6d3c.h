@@ -32,17 +32,6 @@ extern TilePair gColumnPairTailTilePairs[13];
 extern TilePair gColumnTailTilePairs[13];
 extern u16 data_ov000_020c7168[50];
 
-struct Unk020a70a0 {
-    void ProbeTilesInRect(u32 requestFlags, u8 direction, s8 ownerSlot, u8 ownerGroup);
-    /* 00 */ u8 pad_00[4];
-    /* 04 */ WorldObject *mUnk_04;
-    /* 08 */ u8 pad_08[0xc];
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ s32 mUnk_20;
-};
-
 BOOL IsInFlaggedTileOrBelowLimit(s32 posX, s32 b, s32 *outY, s32 tableIndex);
 u32 GetTileBitsAlongDirection(s32 startX, s32 b, s32 length, s32 directionIndex);
 u32 GetTileBitsAlongSpan(u32 startX, s32 posY, s32 spanLength, u32 mask);

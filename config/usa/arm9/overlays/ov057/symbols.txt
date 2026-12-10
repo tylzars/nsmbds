@@ -86,37 +86,37 @@ gWanwanAwayVelocityXByFacing kind:data(any) addr:0x021754f4
 gWanwanAccelerationXByFacing kind:data(any) addr:0x021754fc
 gWanwanMaxVelocityXByFacing kind:data(any) addr:0x02175504
 gWanwanColliderParams kind:data(any) addr:0x0217550c
-@2906 kind:data(any) addr:0x02175540 local
-@2913 kind:data(any) addr:0x02175548 local
-@2892 kind:data(any) addr:0x02175550 local
-@2899 kind:data(any) addr:0x02175558 local
+@2910 kind:data(any) addr:0x02175540 local
+@2917 kind:data(any) addr:0x02175548 local
+@2896 kind:data(any) addr:0x02175550 local
+@2903 kind:data(any) addr:0x02175558 local
 gWanwanAnchorRecord kind:data(any) addr:0x02175560 ambiguous
-@3091 kind:data(any) addr:0x02175680 local
-@3084 kind:data(any) addr:0x02175688 local
-@3077 kind:data(any) addr:0x02175690 local
-@3070 kind:data(any) addr:0x02175698 local
-@3063 kind:data(any) addr:0x021756a0 local
-@3098 kind:data(any) addr:0x021756a8 local
-@3841 kind:data(any) addr:0x021756b0 local
-@3762 kind:data(any) addr:0x021756b8 local
-@3846 kind:data(any) addr:0x021756c0 local
-@3730 kind:data(any) addr:0x021756c8 local
-@3309 kind:data(any) addr:0x021756d0 local
-@3295 kind:data(any) addr:0x021756d8 local
-@3877 kind:data(any) addr:0x021756e0 local
-@3863 kind:data(any) addr:0x021756e8 local
-@3783 kind:data(any) addr:0x021756f0 local
-@3776 kind:data(any) addr:0x021756f8 local
-@3769 kind:data(any) addr:0x02175700 local
-@3257 kind:data(any) addr:0x02175708 local
-@3755 kind:data(any) addr:0x02175710 local
-@3281 kind:data(any) addr:0x02175718 local
-@3720 kind:data(any) addr:0x02175720 local
-@3870 kind:data(any) addr:0x02175728 local
-@3302 kind:data(any) addr:0x02175730 local
-@3884 kind:data(any) addr:0x02175738 local
-@3288 kind:data(any) addr:0x02175740 local
-@3274 kind:data(any) addr:0x02175748 local
+@3095 kind:data(any) addr:0x02175680 local
+@3088 kind:data(any) addr:0x02175688 local
+@3081 kind:data(any) addr:0x02175690 local
+@3074 kind:data(any) addr:0x02175698 local
+@3067 kind:data(any) addr:0x021756a0 local
+@3102 kind:data(any) addr:0x021756a8 local
+@3845 kind:data(any) addr:0x021756b0 local
+@3766 kind:data(any) addr:0x021756b8 local
+@3850 kind:data(any) addr:0x021756c0 local
+@3734 kind:data(any) addr:0x021756c8 local
+@3313 kind:data(any) addr:0x021756d0 local
+@3299 kind:data(any) addr:0x021756d8 local
+@3881 kind:data(any) addr:0x021756e0 local
+@3867 kind:data(any) addr:0x021756e8 local
+@3787 kind:data(any) addr:0x021756f0 local
+@3780 kind:data(any) addr:0x021756f8 local
+@3773 kind:data(any) addr:0x02175700 local
+@3261 kind:data(any) addr:0x02175708 local
+@3759 kind:data(any) addr:0x02175710 local
+@3285 kind:data(any) addr:0x02175718 local
+@3724 kind:data(any) addr:0x02175720 local
+@3874 kind:data(any) addr:0x02175728 local
+@3306 kind:data(any) addr:0x02175730 local
+@3888 kind:data(any) addr:0x02175738 local
+@3292 kind:data(any) addr:0x02175740 local
+@3278 kind:data(any) addr:0x02175748 local
 gWanwanRecord kind:data(any) addr:0x02175750 ambiguous
 _ZTV12WanwanAnchor kind:data(word[69]) addr:0x0217556c
 _ZTV6Wanwan kind:data(word[69]) addr:0x0217575c

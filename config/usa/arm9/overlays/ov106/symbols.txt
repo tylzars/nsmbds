@@ -28,21 +28,21 @@ _ZN7SPulley23DrawModelAtTwoPositionsEv kind:function(arm,size=0x118) addr:0x0218
 _ZN7SPulley30TryCreateModelsOrLocateTextureEv kind:function(arm,size=0x48) addr:0x0218abf0
 _Z34LoadSPulleyFilesAndResetNextZIndexv kind:function(arm,size=0x2c) addr:0x0218ac38
 _Z13CreateSPulleyv kind:function(arm,size=0x60) addr:0x0218ac64
-@3345 kind:data(any) addr:0x0218ace0 local
-@3349 kind:data(any) addr:0x0218ace8 local
-@3312 kind:data(any) addr:0x0218acf0 local
-@3307 kind:data(any) addr:0x0218acf8 local
-@3287 kind:data(any) addr:0x0218ad00 local
-@3280 kind:data(any) addr:0x0218ad08 local
-@3328 kind:data(any) addr:0x0218ad10 local
-@3206 kind:data(any) addr:0x0218ad18 local
-@3202 kind:data(any) addr:0x0218ad20 local
-@3194 kind:data(any) addr:0x0218ad28 local
-@3178 kind:data(any) addr:0x0218ad30 local
-@3163 kind:data(any) addr:0x0218ad38 local
-@3154 kind:data(any) addr:0x0218ad40 local
-@3145 kind:data(any) addr:0x0218ad48 local
-@3137 kind:data(any) addr:0x0218ad50 local
-@3222 kind:data(any) addr:0x0218ad58 local
+@3349 kind:data(any) addr:0x0218ace0 local
+@3353 kind:data(any) addr:0x0218ace8 local
+@3316 kind:data(any) addr:0x0218acf0 local
+@3311 kind:data(any) addr:0x0218acf8 local
+@3291 kind:data(any) addr:0x0218ad00 local
+@3284 kind:data(any) addr:0x0218ad08 local
+@3332 kind:data(any) addr:0x0218ad10 local
+@3210 kind:data(any) addr:0x0218ad18 local
+@3206 kind:data(any) addr:0x0218ad20 local
+@3198 kind:data(any) addr:0x0218ad28 local
+@3182 kind:data(any) addr:0x0218ad30 local
+@3167 kind:data(any) addr:0x0218ad38 local
+@3158 kind:data(any) addr:0x0218ad40 local
+@3149 kind:data(any) addr:0x0218ad48 local
+@3141 kind:data(any) addr:0x0218ad50 local
+@3226 kind:data(any) addr:0x0218ad58 local
 gSPulleyRecord kind:data(any) addr:0x0218ad60 ambiguous
 _ZTV7SPulley kind:data(any) addr:0x0218ad6c

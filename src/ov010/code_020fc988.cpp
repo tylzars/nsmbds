@@ -2170,7 +2170,7 @@ BOOL SlotPlayer::AdvancePowerGrow() {
         mSecondCollider.mParams.mHalfHeight = 0x34800;
         mSecondCollider.mParams.mOffsetX = 0;
         mSecondCollider.mParams.mOffsetY = 0x34800;
-        ((Unk020a70a0 *) &mSecondCollider)->ProbeTilesInRect(0x6502800, mFacing, mOwnerSlot, mGroup);
+        mSecondCollider.ProbeTilesInRect(0x6502800, mFacing, mOwnerSlot, mGroup);
     } else {
         AdvanceAnimation();
     }
@@ -10281,7 +10281,7 @@ BOOL SlotPlayer::AdvanceSlip(s32 funcArgument) {
                 mSecondCollider.mParams.mSecondCategory = 5;
                 ScanSecondColliderOnPlayerDepth();
                 if (func_ov010_0210efdc_inline1(mPower, SLOT_PLAYER_STATE_POWER_GIANT)) {
-                    ((Unk020a70a0 *) &mSecondCollider)->ProbeTilesInRect(0x6500000, mFacing, mOwnerSlot, 0);
+                    mSecondCollider.ProbeTilesInRect(0x6500000, mFacing, mOwnerSlot, 0);
                 }
             } else {
                 if (IsAnimationAtEnd() != 0) {

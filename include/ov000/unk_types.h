@@ -84,6 +84,7 @@ public:
     void ResolveGessoContact(Collider *b);
     void ResolveRideHeightPlayerContact(Collider *b);
     BOOL TrySetPairOverlapAtX(Collider *otherCollider, s32 thisColumn, s32 otherColumn);
+    void ProbeTilesInRect(u32 requestFlags, u8 direction, s8 ownerSlot, u8 ownerGroup);
 
     /* 04 */ WorldObject *mOwner;
     /* 08 */ u8 pad_08[4];
