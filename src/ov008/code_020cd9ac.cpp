@@ -1144,25 +1144,25 @@ void WorldMapScene::DrawEntries() {
     for (s32 j = 0; j < 8; j++) {
         func_020042d8(&(mEntries + 0x2d)[j], NULL, 1, 0, 0, -gSubBgScrollHorizontal, 0, 0, 0x10);
     }
-    u32 c = (u32) (mDrawFrames / 3) % 7;
+    u32 stepIndex = (u32) (mDrawFrames / 3) % 7;
     mDrawFrames++;
     func_020042d8(&(mEntries + 0x38)[gSaveCache.mWorldIndex], NULL, 1, 0, 0, -gSubBgScrollHorizontal,
-                  data_ov008_020e2d70[c], 0, 0x10);
+                  data_ov008_020e2d70[stepIndex], 0, 0x10);
     for (s32 worldIndex = 0; worldIndex < 8; worldIndex++) {
-        PlaneVector *p;
+        PlaneVector *selectedScale;
         if (worldIndex != gTouchedWorldIndex) {
             static PlaneVector v1(0x1000, 0x1000);
-            p = &v1;
+            selectedScale = &v1;
         } else {
-            static PlaneVector v2;
-            v2.mX = gScaleWave.mScaleFactor;
-            v2.mY = gScaleWave.mScaleFactor;
-            p = &v2;
+            static PlaneVector waveScale;
+            waveScale.mX = gScaleWave.mScaleFactor;
+            waveScale.mY = gScaleWave.mScaleFactor;
+            selectedScale = &waveScale;
         }
-        PlaneVector scale = *p;
-        s32 v3 = worldIndex != gTouchedWorldIndex ? 0 : (0x1000 - gScaleWave.mScaleFactor) << 4;
+        PlaneVector scale = *selectedScale;
+        s32 shiftedScaleDeficit = worldIndex != gTouchedWorldIndex ? 0 : (0x1000 - gScaleWave.mScaleFactor) << 4;
         u8 d = 0;
-        s32 e = v3 >> 12;
+        s32 drawOffset = shiftedScaleDeficit >> 12;
         if ((u16) (gSaveCache.mWorldFlags.mWords[worldIndex] & 0x40) != 0) {
             switch (worldIndex) {
                 case 0:
@@ -1183,7 +1183,8 @@ void WorldMapScene::DrawEntries() {
                     break;
             }
         }
-        func_020042d8(&(mEntries + 0x25)[worldIndex], NULL, 1, &scale, 0, e - gSubBgScrollHorizontal, e, d, 0x10);
+        func_020042d8(&(mEntries + 0x25)[worldIndex], NULL, 1, &scale, 0, drawOffset - gSubBgScrollHorizontal,
+                      drawOffset, d, 0x10);
     }
     for (s32 flagIndex = 0; flagIndex < 9; flagIndex++) {
         u8 f;
@@ -1471,13 +1472,13 @@ s32 WorldMapScene::TryInitOnCreate() {
         }
     }
     if ((creationValue & 0x200) != 0) {
-        u32 f;
-        u8 g;
-        for (f = 0; f < 8; f++) {
-            for (g = 0; g < (u8) gWorldMapTables[f].mNodeCount; g++) {
-                u8 h = gWorldMapTables[f].mNodes[g].mKind;
-                if (h >= 0x11 && h <= 0x13) {
-                    gSaveCache.mFirstEntryFlags.mFlagsByEntry[f][g] &= ~0xc0;
+        u32 tableIndex;
+        u8 nodeIndex;
+        for (tableIndex = 0; tableIndex < 8; tableIndex++) {
+            for (nodeIndex = 0; nodeIndex < (u8) gWorldMapTables[tableIndex].mNodeCount; nodeIndex++) {
+                u8 nodeKind = gWorldMapTables[tableIndex].mNodes[nodeIndex].mKind;
+                if (nodeKind >= 0x11 && nodeKind <= 0x13) {
+                    gSaveCache.mFirstEntryFlags.mFlagsByEntry[tableIndex][nodeIndex] &= ~0xc0;
                 }
             }
         }
@@ -1485,11 +1486,11 @@ s32 WorldMapScene::TryInitOnCreate() {
     if ((creationValue & 0x100) != 0) {
         gWorldMapFlags |= 0x80;
     }
-    u32 j = data_02085acc;
-    if ((j & 4) != 0) {
+    u32 stateBits = data_02085acc;
+    if ((stateBits & 4) != 0) {
         gWorldMapFlags |= 0x100;
     }
-    if ((j & 8) != 0) {
+    if ((stateBits & 8) != 0) {
         RestoreSavedGameState();
         CopyGameCountersToCache();
     }
@@ -1548,13 +1549,13 @@ s32 WorldMapScene::TryInitOnCreate() {
     reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & 0x43) | 0x910;
     LoadCompressedFileInto(FILE_UISTUDIO_D_2D_UI_O_1P_COURSE_SELECT_B_D_NCG_BIN, G2S_GetBG0CharPtr());
     s32 currentWorldIndex = gSaveCache.mWorldIndex;
-    u32 l = GetSubBg0MapMaskFileId(currentWorldIndex);
-    LoadCompressedFileInto(l, G2S_GetBG0ScrPtr());
-    l = GetSubBg1MapFileId(currentWorldIndex);
-    LoadCompressedFileInto(l, G2S_GetBG1ScrPtr());
+    u32 mapFileId = GetSubBg0MapMaskFileId(currentWorldIndex);
+    LoadCompressedFileInto(mapFileId, G2S_GetBG0ScrPtr());
+    mapFileId = GetSubBg1MapFileId(currentWorldIndex);
+    LoadCompressedFileInto(mapFileId, G2S_GetBG1ScrPtr());
     LoadCompressedFileInto(FILE_UISTUDIO_D_2D_UI_O_COURSE_SELECT_WAKU_D_NSC_BIN, G2S_GetBG2ScrPtr());
-    s32 m = gSaveCache.mUnk_38;
-    LoadCompressedFileInto(data_ov008_020e2d44[m], G2S_GetBG3ScrPtr());
+    s32 fileIdIndex = gSaveCache.mUnk_38;
+    LoadCompressedFileInto(data_ov008_020e2d44[fileIdIndex], G2S_GetBG3ScrPtr());
     MI_CpuFill8(SUB_BG0_SCR_U8() + 0x800, 0, 0x800);
     MI_CpuFill8(SUB_BG1_SCR_U8() + 0x800, 0, 0x800);
     MI_CpuFill8(SUB_BG2_SCR_U8() + 0x800, 0, 0x800);
@@ -1655,18 +1656,18 @@ s32 WorldMapScene::DrawObject() {
     if (mIsWindowVisible != 0) {
         switch (gWindowDrawMode) {
             case 1: {
-                u8 d = gMenuSubState;
-                if (d == 2) {
+                u8 menuSubState = gMenuSubState;
+                if (menuSubState == 2) {
                     break;
                 }
-                u8 e = mSelectedIndex;
-                s32 f = 1;
-                if (d != 0) {
-                    e = gSelectedChoiceIndex;
-                    f = 2;
+                u8 selectedIndex = mSelectedIndex;
+                s32 drawMode = 1;
+                if (menuSubState != 0) {
+                    selectedIndex = gSelectedChoiceIndex;
+                    drawMode = 2;
                 }
                 if (gWindowScale == 0x1000) {
-                    DrawLinesAndOptionsByMode(f, e);
+                    DrawLinesAndOptionsByMode(drawMode, selectedIndex);
                 }
                 v1 = 1;
                 break;
@@ -1698,75 +1699,75 @@ s32 WorldMapScene::DrawObject() {
     AddMainOamEntriesAtEntryPos(2, data_ov008_020e6d70[data_02085a9c], 0, 0, 0, 0, 0, 0, 0, 0, 0);
     AddMainOamEntriesAtEntryPos(0, data_ov054_0216e9c4, 0, 0, 0, 0, 0, 0, 0, 0, 0);
     if ((u16) (gCurrentNodes[gSaveCache.mCourseIndex].mBits & 1) != 0) {
-        u8 g = 1;
-        u32 h = GetCourseLowBits(worldIndex, courseIndex);
-        u8 i = 0;
+        u8 courseBit = 1;
+        u32 courseBits = GetCourseLowBits(worldIndex, courseIndex);
+        u8 rememberedBits = 0;
         if (IsRememberedCourseCurrent() != 0) {
-            i = data_02085a34 & ~h;
-            h = h | i;
+            rememberedBits = data_02085a34 & ~courseBits;
+            courseBits = courseBits | rememberedBits;
         }
         s32 j = 0;
         do {
-            if ((h & g) != 0) {
-                s32 k = 1;
-                if ((i & g) != 0 && (data_0208b668 & 8) != 0) {
-                    k = 0;
+            if ((courseBits & courseBit) != 0) {
+                s32 isDrawn = 1;
+                if ((rememberedBits & courseBit) != 0 && (data_0208b668 & 8) != 0) {
+                    isDrawn = 0;
                 }
-                if (k != 0) {
+                if (isDrawn != 0) {
                     AddMainOamEntriesAtEntryPos(data_ov008_020e5ec0[j], &data_ov054_0216e734, 0, 0, 0, 0, 0, 0, 0, 0,
                                                 0);
                 }
             } else {
                 AddMainOamEntriesAtEntryPos(data_ov008_020e5ec0[j], &data_ov054_0216e74c, 0, 0, 0, 0, 0, 0, 0, 0, 0);
             }
-            g = g << 1;
+            courseBit = courseBit << 1;
             j++;
         } while (j < 3);
     }
     if (gDisplayedValueDrawMode != 0) {
         s32 l;
-        void *m;
+        void *valueEntries;
         if ((gSaveCache.mProgressFlags & SLOT_SAVE_PROGRESS_FLAG_SKIP_DISPLAYED_VALUE_COUNT) != 0) {
             l = 12;
-            m = data_ov054_0216e9fc;
+            valueEntries = data_ov054_0216e9fc;
         } else if (mDisplayedValue < 100) {
-            m = &gWorldMapValueTwoDigitEntries;
+            valueEntries = &gWorldMapValueTwoDigitEntries;
             l = 6;
         } else {
-            m = &gWorldMapValueThreeDigitEntries;
+            valueEntries = &gWorldMapValueThreeDigitEntries;
             l = 6;
         }
         if (gDisplayedValueDrawMode == 2) {
-            s32 r = gDisplayedValueScale;
-            mDrawScale.mX = r;
-            mDrawScale.mY = r;
+            s32 scaleValue = gDisplayedValueScale;
+            mDrawScale.mX = scaleValue;
+            mDrawScale.mY = scaleValue;
         } else {
-            s32 r = 0x1000;
-            mDrawScale.mX = r;
-            mDrawScale.mY = r;
+            s32 scaleValue = 0x1000;
+            mDrawScale.mX = scaleValue;
+            mDrawScale.mY = scaleValue;
         }
         if (mDrawScale.mX != 0) {
-            AddMainOamEntriesAtEntryPos(l, m, 0, 0, 0, (s32) &mDrawScale, 0, 0, 0, 0, 0);
+            AddMainOamEntriesAtEntryPos(l, valueEntries, 0, 0, 0, (s32) &mDrawScale, 0, 0, 0, 0, 0);
         }
         if (l == 6) {
-            s16 n = mScaleAngle - 0xe434;
-            if (n < 0) {
-                n = -n;
+            s16 angleOffset = mScaleAngle - 0xe434;
+            if (angleOffset < 0) {
+                angleOffset = -angleOffset;
             }
-            if (n > 0xccc || gIsRequirementMet != 0) {
+            if (angleOffset > 0xccc || gIsRequirementMet != 0) {
                 mScaleAngle += 0xccc;
             } else {
                 mScaleAngle = 0xe434;
             }
-            s32 o = MUL_FIXED12_ROUNDED(data_02080304[(mScaleAngle >> 4) * 2], 0x260) + 0x1180;
-            mDrawScale.mX = o;
-            mDrawScale.mY = o;
+            s32 pulseScale = MUL_FIXED12_ROUNDED(data_02080304[(mScaleAngle >> 4) * 2], 0x260) + 0x1180;
+            mDrawScale.mX = pulseScale;
+            mDrawScale.mY = pulseScale;
             AddMainOamEntriesAtEntryPos(10, &data_ov054_0216e744, 0, 0, 0, (s32) &mDrawScale, 0, 0, 0, 0, 0);
         }
     }
-    void *q = data_ov008_020e64d4[GetSlotStoredPower(currentSlot)];
-    if (q != NULL) {
-        AddMainOamEntriesAtEntryPos(7, q, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+    void *storedPowerEntry = data_ov008_020e64d4[GetSlotStoredPower(currentSlot)];
+    if (storedPowerEntry != NULL) {
+        AddMainOamEntriesAtEntryPos(7, storedPowerEntry, 0, 0, 0, 0, 0, 0, 0, 0, 0);
     }
     AddMainOamEntriesAtEntryPos(7, data_ov054_0216e974, 0, 0, 0, 0, 0, 0, 0, 0, 0);
     if (data_02085a10 != 0) {
@@ -1939,20 +1940,20 @@ void WorldMapScene::AdvanceMenuState() {
     u8 subState = gMenuSubState;
     switch (subState) {
         case 0: {
-            u16 b = gRepeatBits[0];
-            if ((b & 0x80) != 0) {
+            u16 repeatBits = gRepeatBits[0];
+            if ((repeatBits & 0x80) != 0) {
                 if (mSelectedIndex < mMaxSelectedIndex) {
                     StartSoundId(SE_SYS_CURSOR, 0);
                     mSelectedIndex = mSelectedIndex + 1;
                 }
-            } else if ((b & 0x40) != 0 && mSelectedIndex != 0) {
+            } else if ((repeatBits & 0x40) != 0 && mSelectedIndex != 0) {
                 StartSoundId(SE_SYS_CURSOR, 0);
                 mSelectedIndex = mSelectedIndex - 1;
             }
-            u16 c = data_02087650[data_02087634].mPressedBits;
-            if ((c & 8) != 0) {
+            u16 pressedBits = data_02087650[data_02087634].mPressedBits;
+            if ((pressedBits & 8) != 0) {
                 mClosePending = 1;
-            } else if ((c & 1) != 0) {
+            } else if ((pressedBits & 1) != 0) {
                 if (mSelectedIndex == GetMenuEntryIndex(0)) {
                     mClosePending = 1;
                 } else {
@@ -1971,7 +1972,7 @@ void WorldMapScene::AdvanceMenuState() {
                         gSelectedChoiceIndex = 1;
                     }
                 }
-            } else if ((c & 2) != 0) {
+            } else if ((pressedBits & 2) != 0) {
                 mClosePending = 1;
             }
             break;
@@ -1979,14 +1980,14 @@ void WorldMapScene::AdvanceMenuState() {
         case 1:
             switch (mSaveStep) {
                 case 0: {
-                    u16 b = gRepeatBits[0];
-                    if (((b & 0x10) != 0 && gSelectedChoiceIndex == 0) ||
-                        ((b & 0x20) != 0 && gSelectedChoiceIndex == 1)) {
+                    u16 repeatBits = gRepeatBits[0];
+                    if (((repeatBits & 0x10) != 0 && gSelectedChoiceIndex == 0) ||
+                        ((repeatBits & 0x20) != 0 && gSelectedChoiceIndex == 1)) {
                         StartSoundId(SE_SYS_CURSOR, 0);
                         gSelectedChoiceIndex = gSelectedChoiceIndex ^ 1;
                     }
-                    u16 c = data_02087650[data_02087634].mPressedBits;
-                    if ((c & 1) != 0) {
+                    u16 pressedBits = data_02087650[data_02087634].mPressedBits;
+                    if ((pressedBits & 1) != 0) {
                         StartSoundId(SE_SYS_DECIDE, 0);
                         if (gSelectedChoiceIndex != 0) {
                             gMenuSubState = 0;
@@ -1998,7 +1999,7 @@ void WorldMapScene::AdvanceMenuState() {
                             mSaveWriteTimer = 0x78;
                             gSleepFlags |= 0x10;
                         }
-                    } else if ((c & 2) != 0) {
+                    } else if ((pressedBits & 2) != 0) {
                         StartSoundId(SE_SYS_BACK, 0);
                         gMenuSubState = 0;
                     }
@@ -2028,20 +2029,21 @@ void WorldMapScene::AdvanceMenuState() {
             }
             break;
         case 3: {
-            u16 b = gRepeatBits[0];
-            if (((b & 0x10) != 0 && gSelectedChoiceIndex == 0) || ((b & 0x20) != 0 && gSelectedChoiceIndex == 1)) {
+            u16 repeatBits = gRepeatBits[0];
+            if (((repeatBits & 0x10) != 0 && gSelectedChoiceIndex == 0) ||
+                ((repeatBits & 0x20) != 0 && gSelectedChoiceIndex == 1)) {
                 StartSoundId(SE_SYS_CURSOR, 0);
                 gSelectedChoiceIndex = gSelectedChoiceIndex ^ 1;
             }
-            u16 c = data_02087650[data_02087634].mPressedBits;
-            if ((c & 1) != 0) {
+            u16 pressedBits = data_02087650[data_02087634].mPressedBits;
+            if ((pressedBits & 1) != 0) {
                 StartSoundId(SE_SYS_DECIDE, 0);
                 if (gSelectedChoiceIndex == 0) {
                     StopSeqAndRequestScene(4, 0);
                     return;
                 }
                 gMenuSubState = 0;
-            } else if ((c & 2) != 0) {
+            } else if ((pressedBits & 2) != 0) {
                 StartSoundId(SE_SYS_BACK, 0);
                 gMenuSubState = 0;
             }
@@ -2352,10 +2354,10 @@ u32 ComputeSecondTotalAndCombineFlags(void) {
 
 u32 CountFirstHighBitsAndCombineFlags(void) {
     WorldMapNode *entry;
-    u32 a = 0;
-    u32 b = 0;
-    u32 c = 0;
-    u32 d = 0;
+    u32 bit0HighSetCount = 0;
+    u32 bit0Count = 0;
+    u32 kind16HighSetCount = 0;
+    u32 kind16Count = 0;
     u8 entryCount;
     u8 worldIndex;
     for (worldIndex = 0; worldIndex < 8; worldIndex++) {
@@ -2363,36 +2365,36 @@ u32 CountFirstHighBitsAndCombineFlags(void) {
         entry = gWorldMapTables[worldIndex].mNodes;
         for (u8 entryIndex = 0; entryIndex < entryCount; entryIndex++) {
             if ((entry->mBits & 1) != 0) {
-                b++;
+                bit0Count++;
                 if ((u8) (gSaveCache.mFirstEntryFlags.mFlagsByEntry[worldIndex][entryIndex] & 0x80) != 0) {
-                    a++;
+                    bit0HighSetCount++;
                 }
             }
             if (entry->mKind == 0x10) {
-                d++;
+                kind16Count++;
                 if ((u8) (gSaveCache.mFirstEntryFlags.mFlagsByEntry[worldIndex][entryIndex] & 0x80) != 0) {
-                    c++;
+                    kind16HighSetCount++;
                 }
             }
             entry++;
         }
     }
-    if (a != b) {
-        return a;
+    if (bit0HighSetCount != bit0Count) {
+        return bit0HighSetCount;
     }
     gSaveCache.mProgressFlags |= SLOT_SAVE_PROGRESS_FLAG_FIRST_NODES_HIGH_SET;
-    if (c == d) {
+    if (kind16HighSetCount == kind16Count) {
         gSaveCache.mProgressFlags |= SLOT_SAVE_PROGRESS_FLAG_FIRST_KIND_HIGH_SET;
     }
-    return a;
+    return bit0HighSetCount;
 }
 
 u32 CountSecondHighBitsAndCombineFlags(void) {
     WorldMapPath *entry;
-    u32 a = 0;
-    u32 b = 0;
-    u32 d = 0;
-    u32 c = 0;
+    u32 topClearHighSetCount = 0;
+    u32 topClearCount = 0;
+    u32 bit1HighSetCount = 0;
+    u32 bit1Count = 0;
     u8 entryCount;
     u8 worldIndex;
     for (worldIndex = 0; worldIndex < 8; worldIndex++) {
@@ -2400,27 +2402,27 @@ u32 CountSecondHighBitsAndCombineFlags(void) {
         entry = gWorldMapTables[worldIndex].mPaths;
         for (u8 entryIndex = 0; entryIndex < entryCount; entryIndex++) {
             if ((entry->mBits & 0xc0) == 0) {
-                b++;
+                topClearCount++;
                 if ((u8) (gSaveCache.mSecondEntryFlags.mFlagsByEntry[worldIndex][entryIndex] & 0x80) != 0) {
-                    a++;
+                    topClearHighSetCount++;
                 }
                 if ((entry->mBits & 2) != 0) {
                     if ((u8) (gSaveCache.mSecondEntryFlags.mFlagsByEntry[worldIndex][entryIndex] & 0x80) != 0) {
-                        d++;
+                        bit1HighSetCount++;
                     }
-                    c++;
+                    bit1Count++;
                 }
             }
             entry++;
         }
     }
-    if (a == b) {
+    if (topClearHighSetCount == topClearCount) {
         gSaveCache.mProgressFlags |= SLOT_SAVE_PROGRESS_FLAG_SECOND_PATHS_HIGH_SET;
     }
-    if (d == c) {
+    if (bit1HighSetCount == bit1Count) {
         gSaveCache.mProgressFlags |= SLOT_SAVE_PROGRESS_FLAG_SECOND_REQUIRED_HIGH_SET;
     }
-    return a;
+    return topClearHighSetCount;
 }
 
 void CombineWorldFlagBitsThrough(u32 lastWorldIndex) {
@@ -2462,11 +2464,11 @@ void CreateCanvasForSubState(void) {
     }
 }
 
-void DrawLinesAndOptionsByMode(s32 a, s32 b) {
-    switch (a) {
+void DrawLinesAndOptionsByMode(s32 drawMode, s32 selectedIndex) {
+    switch (drawMode) {
         case 1:
         case 2:
-            data_ov008_020ee58c.DrawSelectedEdges(b, 0, 0);
+            data_ov008_020ee58c.DrawSelectedEdges(selectedIndex, 0, 0);
             break;
         case 3:
             func_02014824(0, 0);

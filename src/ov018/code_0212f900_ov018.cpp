@@ -26,16 +26,16 @@
 #include "ov000/code_020a12dc.h"
 #include "ov000/code_020acd84.h"
 
-static inline BOOL func_ov018_021318d8_inline(s32 a, s32 b) {
-    return a == b;
+static inline BOOL func_ov018_021318d8_inline(s32 firstValue, s32 secondValue) {
+    return firstValue == secondValue;
 }
 
-static inline BOOL func_ov018_021317f0_inline(Unk0213250cFn *a, Unk0213250cFn *b) {
-    return *a == *b;
+static inline BOOL func_ov018_021317f0_inline(Unk0213250cFn *leftFunc, Unk0213250cFn *rightFunc) {
+    return *leftFunc == *rightFunc;
 }
 
-static inline BOOL func_ov018_0212fbd4_inline(Unk0213250cFn *a, Unk0213250cFn *b) {
-    return *a == *b;
+static inline BOOL func_ov018_0212fbd4_inline(Unk0213250cFn *leftFunc, Unk0213250cFn *rightFunc) {
+    return *leftFunc == *rightFunc;
 }
 
 inline Vector::Vector() {}
@@ -60,17 +60,17 @@ BOOL Bosspuku::LoadBosspukuFiles() {
     AcquireHeapFileInActiveSlots(FILE_ENEMY_BOSSPUKU_NSBTP, 0);
     LoadPukupukuFiles();
     LoadKoopaKeyNsbmd();
-    return 1;
+    return TRUE;
 }
 
 s32 Bosspuku::TryCreateModelsOrLocateTexture() {
-    NNSG3dResFileHeader *a = FindSlotFileData(FILE_ENEMY_BOSSPUKU_NSBMD);
-    NNSG3dResFileHeader *b = FindSlotFileData(FILE_ENEMY_BOSSPUKU_NSBCA);
-    if (mBosspukuNsbmdAndNsbca.TryInitModelAndAnm(a, b, 0, 0, 0) == 0) {
+    NNSG3dResFileHeader *modelFileData = FindSlotFileData(FILE_ENEMY_BOSSPUKU_NSBMD);
+    NNSG3dResFileHeader *animationFileData = FindSlotFileData(FILE_ENEMY_BOSSPUKU_NSBCA);
+    if (mBosspukuNsbmdAndNsbca.TryInitModelAndAnm(modelFileData, animationFileData, 0, 0, 0) == 0) {
         return 0;
     }
-    void *c = FindSlotFileData(FILE_ENEMY_BOSSPUKU_NSBTP);
-    return mBosspukuNsbtp.InitAnimationObjectAndCounter(&mBosspukuNsbmdAndNsbca.mRenderObject, c, 0,
+    void *patternFileData = FindSlotFileData(FILE_ENEMY_BOSSPUKU_NSBTP);
+    return mBosspukuNsbtp.InitAnimationObjectAndCounter(&mBosspukuNsbmdAndNsbca.mRenderObject, patternFileData, 0,
                                                         mBosspukuNsbmdAndNsbca.mTextureResource) != 0;
 }
 
@@ -98,13 +98,13 @@ void Bosspuku::AddDamageAndStartHurt(s32 amount) {
     mAnimationKind = 2;
 }
 
-void Bosspuku::ResolveContactWithPlayer(Collider *a, ReactiveObject *b) {
-    SlotPlayer *p = (SlotPlayer *) b;
-    Vector *q = &p->mPos;
-    Vector v;
-    v.x = q->x;
-    v.y = q->y;
-    v.z = q->z;
+void Bosspuku::ResolveContactWithPlayer(Collider *collider, ReactiveObject *reactiveObject) {
+    SlotPlayer *slotPlayer = (SlotPlayer *) reactiveObject;
+    Vector *slotPlayerPosPtr = &slotPlayer->mPos;
+    Vector slotPlayerPos;
+    slotPlayerPos.x = slotPlayerPosPtr->x;
+    slotPlayerPos.y = slotPlayerPosPtr->y;
+    slotPlayerPos.z = slotPlayerPosPtr->z;
     if (mFlashRemaining != 0) {
         return;
     }
@@ -112,46 +112,46 @@ void Bosspuku::ResolveContactWithPlayer(Collider *a, ReactiveObject *b) {
         return;
     }
     s32 r = 0;
-    if (GetBlueShellSlideKind(b) == 1) {
-        s32 i = GetNearestHorizontalSignBit(this, &mPos);
-        PlaneVector w;
-        w.mX = gBosspukuKnockBackSpeed[i];
-        w.mY = 0x2000;
-        p->KnockBackOrNudgeLight(&w);
+    if (GetBlueShellSlideKind(reactiveObject) == 1) {
+        s32 nearestHorizontalSignBit = GetNearestHorizontalSignBit(this, &mPos);
+        PlaneVector knockBack;
+        knockBack.mX = gBosspukuKnockBackSpeed[nearestHorizontalSignBit];
+        knockBack.mY = 0x2000;
+        slotPlayer->KnockBackOrNudgeLight(&knockBack);
         mKnockBackTimer = 8;
         StartSoundId(SE_PLY_CLASH_2, &mPos);
-        CreateEmitterAt(0x56, &v);
-        CreateEmitterAt(0x57, &v);
+        CreateEmitterAt(0x56, &slotPlayerPos);
+        CreateEmitterAt(0x57, &slotPlayerPos);
     } else {
         Unk0213250cFn t = &Bosspuku::AdvanceJumpArc;
         if (func_ov018_021317f0_inline(&mCurrentFunc, &t)) {
-            s32 k = mStompSoundId;
-            if (p->mPower == SLOT_PLAYER_STATE_POWER_TINY) {
+            s32 savedStompSoundId = mStompSoundId;
+            if (slotPlayer->mPower == SLOT_PLAYER_STATE_POWER_TINY) {
                 mStompSoundId = -1;
             }
-            r = ResolveStompContact(a, 0x480, 1, 1);
-            mStompSoundId = k;
+            r = ResolveStompContact(collider, 0x480, 1, 1);
+            mStompSoundId = savedStompSoundId;
         }
         if (r == 1) {
-            if (func_ov018_021318d8_inline(p->mPower, SLOT_PLAYER_STATE_POWER_GIANT)) {
+            if (func_ov018_021318d8_inline(slotPlayer->mPower, SLOT_PLAYER_STATE_POWER_GIANT)) {
                 StartSoundId(SE_EMY_BOSS_FUMARE, &mPos);
                 AddDamageAndStartHurt(90);
                 AddGaugeValueClamped(0, 10);
             } else {
-                if (func_ov018_021318d8_inline(p->mPower, SLOT_PLAYER_STATE_POWER_TINY)) {
+                if (func_ov018_021318d8_inline(slotPlayer->mPower, SLOT_PLAYER_STATE_POWER_TINY)) {
                     StartSoundId(SE_EMY_KURIBO_FUMU, &mPos);
-                    CreateEmitterAt(0xe2, &v);
+                    CreateEmitterAt(0xe2, &slotPlayerPos);
                 }
                 AddDamageAndStartHurt(30);
             }
             if (mDamage < 90) {
-                if (v.x < mPos.x) {
+                if (slotPlayerPos.x < mPos.x) {
                     r = 0;
                 } else if (r == 1) {
                     r = 1;
                 }
             } else {
-                if (func_ov018_021318d8_inline(p->mPower, SLOT_PLAYER_STATE_POWER_GIANT)) {
+                if (func_ov018_021318d8_inline(slotPlayer->mPower, SLOT_PLAYER_STATE_POWER_GIANT)) {
                     SetCurrentFunc(&Bosspuku::AdvanceDefeatSquash, 0);
                 } else {
                     SetCurrentFunc(&Bosspuku::AdvanceDefeatFog, 0);
@@ -159,45 +159,45 @@ void Bosspuku::ResolveContactWithPlayer(Collider *a, ReactiveObject *b) {
             }
         } else if (r == 2) {
             StartSoundId(SE_PLY_JUMP_3, &mPos);
-        } else if (func_ov018_021318d8_inline(p->mPower, SLOT_PLAYER_STATE_POWER_GIANT)) {
+        } else if (func_ov018_021318d8_inline(slotPlayer->mPower, SLOT_PLAYER_STATE_POWER_GIANT)) {
             if (mGiantContactHandled == 0) {
                 r = 1;
                 if (mFacing == 0) {
-                    if (mPos.x > v.x) {
+                    if (mPos.x > slotPlayerPos.x) {
                         r = 0;
                     }
                 } else {
-                    if (mPos.x < v.x) {
+                    if (mPos.x < slotPlayerPos.x) {
                         r = 0;
                     }
                 }
-                p->mMoveSpeed = GetNearestHorizontalSignBit(this, &mPos) != 0 ? -0x3000 : 0x3000;
+                slotPlayer->mMoveSpeed = GetNearestHorizontalSignBit(this, &mPos) != 0 ? -0x3000 : 0x3000;
                 if (r != 0) {
                     mVelocity.x = -mVelocity.x;
                 }
                 mGiantContactHandled = 1;
                 mMainTileContact.mContactFlags = 0;
-                Vector u(mPos);
+                Vector emitterPos(mPos);
                 if (mFacing == 0) {
-                    if (mPos.x > v.x) {
-                        u.x = u.x - 0x10000;
+                    if (mPos.x > slotPlayerPos.x) {
+                        emitterPos.x = emitterPos.x - 0x10000;
                     } else {
-                        u.x = u.x + 0x10000;
+                        emitterPos.x = emitterPos.x + 0x10000;
                     }
                 } else {
-                    if (mPos.x < v.x) {
-                        u.x = u.x + 0x10000;
+                    if (mPos.x < slotPlayerPos.x) {
+                        emitterPos.x = emitterPos.x + 0x10000;
                     } else {
-                        u.x = u.x - 0x10000;
+                        emitterPos.x = emitterPos.x - 0x10000;
                     }
                 }
-                CreateSecondEmitterAt(8, u);
-                CreateSecondEmitterAt(9, u);
-                CreateSecondEmitterAt(10, u);
+                CreateSecondEmitterAt(8, emitterPos);
+                CreateSecondEmitterAt(9, emitterPos);
+                CreateSecondEmitterAt(10, emitterPos);
                 StartSoundId(SE_PLY_CLASH_2, &mPos);
             }
         } else {
-            p->TryTakeDamage(this, 0, 0x4000, 0);
+            slotPlayer->TryTakeDamage(this, 0, 0x4000, 0);
         }
     }
 }
@@ -226,16 +226,16 @@ void Bosspuku::ReactToBlueShellSlide() {
     if (mKnockBackTimer != 0) {
         return;
     }
-    SlotPlayer *p = GetObjectBySlot(mOwnerSlot);
-    Vector *q = &p->mPos;
-    Vector v;
-    v.x = q->x;
-    v.y = q->y;
-    v.z = q->z;
+    SlotPlayer *slotPlayer = GetObjectBySlot(mOwnerSlot);
+    Vector *slotPlayerPosPtr = &slotPlayer->mPos;
+    Vector slotPlayerPos;
+    slotPlayerPos.x = slotPlayerPosPtr->x;
+    slotPlayerPos.y = slotPlayerPosPtr->y;
+    slotPlayerPos.z = slotPlayerPosPtr->z;
     StartSoundId(SE_EMY_BOSS_DAMAGE, &mPos);
     AddDamageAndStartHurt(30);
-    p->mMoveSpeed = -p->mMoveSpeed;
-    p->TryJumpWithSpeed(0x4480, 0, 1, 1, 0);
+    slotPlayer->mMoveSpeed = -slotPlayer->mMoveSpeed;
+    slotPlayer->TryJumpWithSpeed(0x4480, 0, 1, 1, 0);
     if (mDamage >= 90) {
         mBosspukuNsbmdAndNsbca.StartAnimation(0, 0x40000000, 0x800, 0);
         mBosspukuNsbtp.StartAnimation(0, 0x40000000, 0x800, 0);
@@ -250,13 +250,13 @@ void Bosspuku::ReactToGroundPoundDive() {
     if (mFlashRemaining != 0) {
         return;
     }
-    SlotPlayer *p = GetObjectBySlot(mOwnerSlot);
-    Vector *q = &p->mPos;
-    Vector v;
-    v.x = q->x;
-    v.y = q->y;
-    v.z = q->z;
-    if (func_ov018_021318d8_inline(p->mPower, SLOT_PLAYER_STATE_POWER_GIANT)) {
+    SlotPlayer *slotPlayer = GetObjectBySlot(mOwnerSlot);
+    Vector *slotPlayerPosPtr = &slotPlayer->mPos;
+    Vector emitterPos;
+    emitterPos.x = slotPlayerPosPtr->x;
+    emitterPos.y = slotPlayerPosPtr->y;
+    emitterPos.z = slotPlayerPosPtr->z;
+    if (func_ov018_021318d8_inline(slotPlayer->mPower, SLOT_PLAYER_STATE_POWER_GIANT)) {
         StartSoundId(SE_EMY_BOSS_FUMARE, &mPos);
         StartSoundId(SE_PLY_HIP_ATTACK_H, &mPos);
         AddDamageAndStartHurt(90);
@@ -266,25 +266,25 @@ void Bosspuku::ReactToGroundPoundDive() {
         AddDamageAndStartHurt(60);
     }
     if (mDamage < 90) {
-        p->TryJumpWithSpeed(0x4480, 0, 1, 1, 0);
-        p->mMoveSpeed = mFacing != 0 ? -0x3000 : 0x3000;
+        slotPlayer->TryJumpWithSpeed(0x4480, 0, 1, 1, 0);
+        slotPlayer->mMoveSpeed = mFacing != 0 ? -0x3000 : 0x3000;
     } else {
-        p->TryJumpWithSpeed(0x4480, 0, 1, 1, 0);
-        p->mMoveSpeed = mFacing != 0 ? 0x1800 : -0x1800;
+        slotPlayer->TryJumpWithSpeed(0x4480, 0, 1, 1, 0);
+        slotPlayer->mMoveSpeed = mFacing != 0 ? 0x1800 : -0x1800;
     }
-    v.z += 0x40000;
-    if (func_ov018_021318d8_inline(p->mPower, SLOT_PLAYER_STATE_POWER_TINY) ||
-        func_ov018_021318d8_inline(p->mPower, 0)) {
-        CreateEmitterAt(0xe2, &v);
+    emitterPos.z += 0x40000;
+    if (func_ov018_021318d8_inline(slotPlayer->mPower, SLOT_PLAYER_STATE_POWER_TINY) ||
+        func_ov018_021318d8_inline(slotPlayer->mPower, 0)) {
+        CreateEmitterAt(0xe2, &emitterPos);
     } else {
-        CreateEmitterAt(0xe1, &v);
+        CreateEmitterAt(0xe1, &emitterPos);
     }
     if (mDamage >= 90) {
         mBosspukuNsbmdAndNsbca.StartAnimation(0, 0x40000000, 0x800, 0);
         mBosspukuNsbtp.StartAnimation(0, 0x40000000, 0x800, 0);
         mPreviousAnimationKind = mAnimationKind;
         mAnimationKind = 2;
-        if (func_ov018_021318d8_inline(p->mPower, SLOT_PLAYER_STATE_POWER_GIANT)) {
+        if (func_ov018_021318d8_inline(slotPlayer->mPower, SLOT_PLAYER_STATE_POWER_GIANT)) {
             SetCurrentFunc(&Bosspuku::AdvanceDefeatSquash, 0);
         } else {
             SetCurrentFunc(&Bosspuku::AdvanceDefeatFog, 0);
@@ -292,16 +292,16 @@ void Bosspuku::ReactToGroundPoundDive() {
     }
 }
 
-BOOL Bosspuku::SetCurrentFunc(Unk0213250cFn newFunc, s32 b) {
+BOOL Bosspuku::SetCurrentFunc(Unk0213250cFn newFunc, s32 funcArgument) {
     if (!(mCurrentFunc == newFunc)) {
         if (mCurrentFunc != 0) {
             mCurrentFuncStep = -1;
-            (this->*mCurrentFunc)(b);
+            (this->*mCurrentFunc)(funcArgument);
         }
         mCurrentFunc = newFunc;
         if (mCurrentFunc != 0) {
             mCurrentFuncStep = 0;
-            (this->*mCurrentFunc)(b);
+            (this->*mCurrentFunc)(funcArgument);
         }
     }
     return TRUE;
@@ -333,7 +333,7 @@ BOOL Bosspuku::AdvanceUntilBitSet(s32 a) {
             mUnk_57a = 1;
         }
     }
-    return 1;
+    return TRUE;
 }
 
 BOOL Bosspuku::AdvanceMoveBetweenLimits(s32 a) {
@@ -343,71 +343,71 @@ BOOL Bosspuku::AdvanceMoveBetweenLimits(s32 a) {
         mUnk_579 = 0;
         mCurrentFuncStep++;
     } else if (mCurrentFuncStep != -1) {
-        SlotPlayer *p = FindNearestSlotObject(0, 0);
-        s8 r = p->mOwnerSlot;
+        SlotPlayer *nearestSlotPlayer = FindNearestSlotObject(0, 0);
+        s8 ownerSlot = nearestSlotPlayer->mOwnerSlot;
         AdvancePosByVelocity();
         ApproachTargetVelocityX();
-        s32 g = gSurfaceHeights[gCurrentSlot];
-        if (mPos.y + 0xc000 < g) {
+        s32 surfaceHeight = gSurfaceHeights[gCurrentSlot];
+        if (mPos.y + 0xc000 < surfaceHeight) {
             mVelocity.y += 0x200;
             if (mVelocity.y > 0x400) {
                 mVelocity.y = 0x400;
             }
         } else {
-            mPos.y = g - 0xc000;
+            mPos.y = surfaceHeight - 0xc000;
             mVelocity.y = 0;
             mSpeedPerCall = 0x200;
         }
-        s32 t = mVelocity.x;
-        if (mTargetVelocity.x == t) {
-            if ((t > 0 && gViewLeft[r] + gViewWidth[r] - 0x30000 < mPos.x) ||
-                (t < 0 && gViewLeft[r] + 0x30000 > mPos.x)) {
+        s32 velocityX = mVelocity.x;
+        if (mTargetVelocity.x == velocityX) {
+            if ((velocityX > 0 && gViewLeft[ownerSlot] + gViewWidth[ownerSlot] - 0x30000 < mPos.x) ||
+                (velocityX < 0 && gViewLeft[ownerSlot] + 0x30000 > mPos.x)) {
                 mTargetVelocity.x = -mTargetVelocity.x;
             }
         }
         mFacing = (mVelocity.x & 0x80000000) >> 31;
         if (mTargetVelocity.x > 0 && mVelocity.x > -0x200) {
             mRotation.mAngleY += 0x800;
-            s16 m = gFacingAngleY[0];
-            if (mRotation.mAngleY > m) {
-                mRotation.mAngleY = m;
+            s16 facingAngleLimit = gFacingAngleY[0];
+            if (mRotation.mAngleY > facingAngleLimit) {
+                mRotation.mAngleY = facingAngleLimit;
             }
         } else if (mTargetVelocity.x < 0 && mVelocity.x < 0x200) {
             mRotation.mAngleY -= 0x800;
-            s16 m = gFacingAngleY[1];
-            if (mRotation.mAngleY < m) {
-                mRotation.mAngleY = m;
+            s16 facingAngleLimit = gFacingAngleY[1];
+            if (mRotation.mAngleY < facingAngleLimit) {
+                mRotation.mAngleY = facingAngleLimit;
             }
         }
         s32 v = mVelocity.x;
         if ((v < 0 ? -v : v) > 0x1000) {
-            s16 w = ComputeAngleFromComponents(-mVelocity.y, v * gSignByDirection[mFacing]);
-            mRotation.mAngleX = w;
-            ApproachTargetAngleByDivisorNoMin(&mRotation.mAngleX, w, 0x40, 0x800);
+            s16 angleX = ComputeAngleFromComponents(-mVelocity.y, v * gSignByDirection[mFacing]);
+            mRotation.mAngleX = angleX;
+            ApproachTargetAngleByDivisorNoMin(&mRotation.mAngleX, angleX, 0x40, 0x800);
         }
         mBosspukuNsbmdAndNsbca.mFrameIndexCounter.AdvanceFrame();
         if (mRotation.mAngleY == gFacingAngleY[mFacing]) {
-            BOOL k = 1;
+            BOOL isWithinViewLimits = TRUE;
             if (mFacing == 0) {
                 if (mPos.x > mViewRightX - 0x70000) {
-                    k = 0;
+                    isWithinViewLimits = FALSE;
                 }
             } else {
                 if (mPos.x < mViewLeftX + 0x70000) {
-                    k = 0;
+                    isWithinViewLimits = FALSE;
                 }
             }
-            if (k != 0 && AdvanceActionOrder(3) == 0) {
+            if (isWithinViewLimits != 0 && AdvanceActionOrder(3) == 0) {
                 mUnk_579 = 1;
                 SetCurrentFunc(&Bosspuku::AdvanceDiveThenRise, 0);
             }
         }
     }
-    return 1;
+    return TRUE;
 }
 
 BOOL Bosspuku::AdvanceDiveThenRise(s32 a) {
-    SlotPlayer *p = FindNearestSlotObject(0, 0);
+    SlotPlayer *nearestSlotPlayer = FindNearestSlotObject(0, 0);
     if (mCurrentFuncStep == 0) {
         mBosspukuNsbmdAndNsbca.StartAnimation(4, 0, 0x800, 0);
         mAnimationKind = 1;
@@ -415,34 +415,34 @@ BOOL Bosspuku::AdvanceDiveThenRise(s32 a) {
         mVerticalTarget = -0x3000;
         mCurrentFuncStep++;
     } else if (mCurrentFuncStep != -1) {
-        s8 v7 = p->mOwnerSlot;
+        s8 ownerSlot = nearestSlotPlayer->mOwnerSlot;
         AdvancePosByVelocity();
         ApproachTargetVelocityY();
-        Vector *e = &gSlotViewVelocity[v7];
-        mPos.x += e->x;
-        s32 g = gSurfaceHeights[gCurrentSlot];
-        if (mPos.y + 0xc000 > g) {
-            Vector x(mPos.x, g, mPos.z);
-            s32 h = 0x1800;
+        Vector *viewVelocity = &gSlotViewVelocity[ownerSlot];
+        mPos.x += viewVelocity->x;
+        s32 surfaceHeight = gSurfaceHeights[gCurrentSlot];
+        if (mPos.y + 0xc000 > surfaceHeight) {
+            Vector x(mPos.x, surfaceHeight, mPos.z);
+            s32 startScale = 0x1800;
             CreateEmitterAt(0x10e, &x);
             CreateEmitterAt(0x10f, &x);
             CreateEmitterAt(0x113, &x);
             x.y = x.y - 0x8000;
-            CreateWithStartValues(PROCESS_KIND_EF_WATER, 0, &x, 0, &h, 0);
+            CreateWithStartValues(PROCESS_KIND_EF_WATER, 0, &x, 0, &startScale, 0);
             StartSoundId(SE_OBJ_SPRAY, &mPos);
             AddSurfaceRipple(mPos.x, 3);
             SetCurrentFunc(&Bosspuku::AdvanceJumpArc, 0);
-            return 1;
+            return TRUE;
         }
         if (mVelocity.y == mVerticalTarget) {
             mVerticalTarget = 0x4e00;
         }
-        s16 t = ComputeAngleFromComponents(-mVelocity.y, mVelocity.x * gSignByDirection[mFacing]);
-        mRotation.mAngleX = t;
-        ApproachTargetAngleByDivisorNoMin(&mRotation.mAngleX, t, 8, 0x1000);
+        s16 angleX = ComputeAngleFromComponents(-mVelocity.y, mVelocity.x * gSignByDirection[mFacing]);
+        mRotation.mAngleX = angleX;
+        ApproachTargetAngleByDivisorNoMin(&mRotation.mAngleX, angleX, 8, 0x1000);
         mBosspukuNsbmdAndNsbca.mFrameIndexCounter.AdvanceFrame();
     }
-    return 1;
+    return TRUE;
 }
 
 const s32 gBosspukuScoreKindByDamageLevel[4] = {4, 5, 6, 6};
@@ -450,16 +450,16 @@ const s32 gBosspukuScoreKindByDamageLevel[4] = {4, 5, 6, 6};
 BOOL Bosspuku::AdvanceJumpArc(s32 a) {
     FindNearestSlotObject(0, 0);
     if (mCurrentFuncStep == 0) {
-        u8 v3 = AdvanceRandomAndSetCaller() & 3;
-        s32 v4 = gBosspukuJumpVelocities[v3];
-        mVelocity.y = v4;
-        mVerticalTarget = -v4;
+        u8 jumpIndex = AdvanceRandomAndSetCaller() & 3;
+        s32 jumpVelocity = gBosspukuJumpVelocities[jumpIndex];
+        mVelocity.y = jumpVelocity;
+        mVerticalTarget = -jumpVelocity;
         mUnk_510 = mVelocity.x;
-        s32 v5 = mVelocity.x;
-        if (v5 < 0) {
-            v5 = -v5;
+        s32 absVelocityX = mVelocity.x;
+        if (absVelocityX < 0) {
+            absVelocityX = -absVelocityX;
         }
-        if (v5 < 0x1c00) {
+        if (absVelocityX < 0x1c00) {
             mVelocity.x = gSignByDirection[mFacing] * 0x1c00;
         }
         mVerticalAcceleration = -0x300;
@@ -474,21 +474,21 @@ BOOL Bosspuku::AdvanceJumpArc(s32 a) {
             ComputeAngleFromComponents(-mVelocity.y, mVelocity.x * gSignByDirection[mFacing]);
             ApproachTargetAngleByDivisorNoMin(&mRotation.mAngleX, 0, 8, 0x2000);
         }
-        u32 v = 0;
+        u32 topContact = 0;
         if (mGiantContactHandled == 0 && mPos.x > mViewLeftX + 0x20000 && mPos.x < mViewRightX - 0x20000 &&
             mPos.y + 0x5000 >= gSurfaceHeights[gCurrentSlot]) {
-            v = mMainTileContact.RefreshTopContactWithLine();
+            topContact = mMainTileContact.RefreshTopContactWithLine();
         } else {
             mMainTileContact.mContactFlags = 0;
         }
-        if (v != 0) {
+        if (topContact != 0) {
             StartSoundId(SE_EMY_PUKU_HANE, &mPos);
             StartShakeOnMatchingSlots(4, mContainingRectId);
-            Vector w(mNodeOffsetPosition);
-            w.y = w.y - 0x18000;
-            CreateSecondEmitterAt(11, w);
-            CreateSecondEmitterAt(12, w);
-            CreateSecondEmitterAt(13, w);
+            Vector emitterPos(mNodeOffsetPosition);
+            emitterPos.y = emitterPos.y - 0x18000;
+            CreateSecondEmitterAt(11, emitterPos);
+            CreateSecondEmitterAt(12, emitterPos);
+            CreateSecondEmitterAt(13, emitterPos);
             mVelocity.y = 0x3000;
         }
         if (mVelocity.y < 0) {
@@ -496,22 +496,22 @@ BOOL Bosspuku::AdvanceJumpArc(s32 a) {
                 FinishActorAction(3);
                 mUnk_579 = 0;
             }
-            s32 v6 = gSurfaceHeights[gCurrentSlot];
-            if (mPos.y + 0xc000 < v6) {
-                Vector x(mPos.x, v6, mPos.z);
-                s32 h = 0x1800;
+            s32 surfaceHeight = gSurfaceHeights[gCurrentSlot];
+            if (mPos.y + 0xc000 < surfaceHeight) {
+                Vector x(mPos.x, surfaceHeight, mPos.z);
+                s32 startScale = 0x1800;
                 CreateEmitterAt(0x10e, &x);
                 CreateEmitterAt(0x10f, &x);
                 CreateEmitterAt(0x113, &x);
                 x.y = x.y - 0x8000;
-                CreateWithStartValues(PROCESS_KIND_EF_WATER, 0, &x, 0, &h, 0);
+                CreateWithStartValues(PROCESS_KIND_EF_WATER, 0, &x, 0, &startScale, 0);
                 StartSoundId(SE_OBJ_SPRAY, &mPos);
                 AddSurfaceRipple(mPos.x, 3);
                 mVelocity.x = gBosspukuMoveVelocityByLevel[mDamage / 30][mFacing];
                 mVelocity.y = -0x1800;
                 mGiantContactHandled = 0;
                 SetCurrentFunc(&Bosspuku::AdvanceMoveBetweenLimits, 0);
-                return 1;
+                return TRUE;
             }
         }
         mBosspukuNsbmdAndNsbca.mFrameIndexCounter.AdvanceFrame();
@@ -524,7 +524,7 @@ BOOL Bosspuku::AdvanceJumpArc(s32 a) {
             }
         }
     }
-    return 1;
+    return TRUE;
 }
 
 BOOL Bosspuku::AdvanceDefeatSquash(s32 a) {
@@ -550,13 +550,13 @@ BOOL Bosspuku::AdvanceDefeatSquash(s32 a) {
             mSquashScale.x -= 0x400;
             mSquashScale.y += 0x200;
         }
-        Vector v(mSquashScale);
-        if (v.y <= 0) {
-            v.y = 0x200;
+        Vector clampedSquashScale(mSquashScale);
+        if (clampedSquashScale.y <= 0) {
+            clampedSquashScale.y = 0x200;
         }
-        mDrawScale.x = MUL_FIXED12_ROUNDED(v.x, mScale.x);
-        mDrawScale.y = MUL_FIXED12_ROUNDED(v.y, mScale.y);
-        mDrawScale.z = MUL_FIXED12_ROUNDED(v.z, mScale.z);
+        mDrawScale.x = MUL_FIXED12_ROUNDED(clampedSquashScale.x, mScale.x);
+        mDrawScale.y = MUL_FIXED12_ROUNDED(clampedSquashScale.y, mScale.y);
+        mDrawScale.z = MUL_FIXED12_ROUNDED(clampedSquashScale.z, mScale.z);
         mSquashFrames++;
         if (mSquashFrames == 7) {
             GetObjectBySlot(0)->TryJumpWithSpeed(0x6480, 0, 1, 1, 0);
@@ -569,7 +569,7 @@ BOOL Bosspuku::AdvanceDefeatSquash(s32 a) {
             SetCurrentFunc(&Bosspuku::AdvanceDefeatFog, 0);
         }
     }
-    return 1;
+    return TRUE;
 }
 
 const u8 gBosspukuActionOrders[8][4] = {{0, 2, 1, 3}, {1, 3, 2, 0}, {3, 2, 1, 0}, {2, 0, 3, 1},
@@ -615,9 +615,9 @@ BOOL Bosspuku::AdvanceDefeatFog(s32 a) {
                     mFogPulseCount = 0;
                     G3X_SetFog(1, 0, 2, 0x1800);
                     mFogTableByte = 0x80;
-                    u32 v1 = mFogTableByte;
+                    u32 fogByte = mFogTableByte;
                     for (s32 i = 0; i < 8; i++) {
-                        mFogTable[i] = v1 << 24 | v1 << 16 | v1 << 8 | v1;
+                        mFogTable[i] = fogByte << 24 | fogByte << 16 | fogByte << 8 | fogByte;
                     }
                     G3X_SetFogTable(mFogTable);
                     reg_G3X_FOG_COLOR = 0x1f7fff;
@@ -650,28 +650,28 @@ BOOL Bosspuku::AdvanceDefeatFog(s32 a) {
                     }
                 }
                 if (mPos.y < gSurfaceHeights[gCurrentSlot] && mDefeatStep == BOSSPUKU_DEFEAT_STEP_FALL) {
-                    Vector v(mPos);
-                    CreateWithStartValues(PROCESS_KIND_KOOPA_KEY, 0, &v, 0, 0, 0);
+                    Vector keySpawnPos(mPos);
+                    CreateWithStartValues(PROCESS_KIND_KOOPA_KEY, 0, &keySpawnPos, 0, 0, 0);
                     mDefeatStep = BOSSPUKU_DEFEAT_STEP_FALL_AFTER_KEY;
                     mDefeatTimerRunning = 0;
-                    CreateSecondEmitterAt(0, v);
-                    CreateSecondEmitterAt(1, v);
-                    CreateSecondEmitterAt(2, v);
-                    CreateSecondEmitterAt(3, v);
-                    CreateSecondEmitterAt(4, v);
-                    CreateSecondEmitterAt(5, v);
+                    CreateSecondEmitterAt(0, keySpawnPos);
+                    CreateSecondEmitterAt(1, keySpawnPos);
+                    CreateSecondEmitterAt(2, keySpawnPos);
+                    CreateSecondEmitterAt(3, keySpawnPos);
+                    CreateSecondEmitterAt(4, keySpawnPos);
+                    CreateSecondEmitterAt(5, keySpawnPos);
                     func_02021f30();
                     RequestEndAndAdjustEntry(1);
                 }
                 if (mPos.y - 0x10000 < gSurfaceHeights[gCurrentSlot] && mUnk_579 == 0) {
                     mUnk_579 = 1;
                     Vector x(mPos.x, gSurfaceHeights[gCurrentSlot], mPos.z);
-                    s32 h = 0x1800;
+                    s32 startScale = 0x1800;
                     CreateEmitterAt(0x10e, &x);
                     CreateEmitterAt(0x10f, &x);
                     CreateEmitterAt(0x113, &x);
                     x.y = x.y - 0x8000;
-                    CreateWithStartValues(PROCESS_KIND_EF_WATER, 0, &x, 0, &h, 0);
+                    CreateWithStartValues(PROCESS_KIND_EF_WATER, 0, &x, 0, &startScale, 0);
                     StartSoundId(SE_OBJ_SPRAY, &mPos);
                     AddSurfaceRipple(mPos.x, 3);
                     Vector y(mPos);
@@ -730,9 +730,9 @@ BOOL Bosspuku::AdvanceDefeatFog(s32 a) {
                         mFogState = 4;
                     }
                 }
-                u32 v2 = mFogTableByte;
+                u32 fogByte = mFogTableByte;
                 for (s32 i = 0; i < 8; i++) {
-                    mFogTable[i] = v2 << 24 | v2 << 16 | v2 << 8 | v2;
+                    mFogTable[i] = fogByte << 24 | fogByte << 16 | fogByte << 8 | fogByte;
                 }
                 G3X_SetFogTable(mFogTable);
                 if (mFirstDefeatEmitterEntry == 0) {
@@ -745,66 +745,67 @@ BOOL Bosspuku::AdvanceDefeatFog(s32 a) {
             }
         }
     }
-    return 1;
+    return TRUE;
 }
 
-void Bosspuku::AdvanceCurrentFunc(s32 a) {
-    (this->*mCurrentFunc)(a);
+void Bosspuku::AdvanceCurrentFunc(s32 funcArgument) {
+    (this->*mCurrentFunc)(funcArgument);
 }
 
-Unk02130324 *Bosspuku::CreateChild(s32 a) {
-    Vector v(mChildCreatePos.x, mChildCreatePos.y, 0x80000);
-    Unk02130324 *r = (Unk02130324 *) CreateWithStartValues(PROCESS_KIND_SURFACE_JUMPER, a | 0x10, &v, 0, 0, 0);
-    mActorActive[a] = 0;
-    return r;
+Unk02130324 *Bosspuku::CreateChild(s32 childIndex) {
+    Vector spawnPos(mChildCreatePos.x, mChildCreatePos.y, 0x80000);
+    Unk02130324 *createdChild =
+        (Unk02130324 *) CreateWithStartValues(PROCESS_KIND_SURFACE_JUMPER, childIndex | 0x10, &spawnPos, 0, 0, 0);
+    mActorActive[childIndex] = 0;
+    return createdChild;
 }
 
-void Bosspuku::ClearChild(s32 a) {
-    if (a == 0) {
+void Bosspuku::ClearChild(s32 childIndex) {
+    if (childIndex == 0) {
         mFirstChildId = 0;
-        mFirstChild = 0;
-    } else if (a == 1) {
+        mFirstChild = NULL;
+    } else if (childIndex == 1) {
         mSecondChildId = 0;
-        mSecondChild = 0;
-    } else if (a == 2) {
+        mSecondChild = NULL;
+    } else if (childIndex == 2) {
         mThirdChildId = 0;
-        mThirdChild = 0;
+        mThirdChild = NULL;
     }
     if (mUnk_57a >= 4) {
         mChildCreateTimer = 120;
     }
 }
 
-BOOL Bosspuku::AdvanceActionOrder(s32 a) {
+BOOL Bosspuku::AdvanceActionOrder(s32 actorIndex) {
     if (mActionOrderTimer == 0) {
         u8 orderIndex = mActionOrderIndex;
         u8 nextActor = mActionOrder[orderIndex];
-        if (a == nextActor) {
-            BOOL otherActive = 0;
+        if (actorIndex == nextActor) {
+            BOOL otherActive = FALSE;
             for (s32 i = 0; i < 4; i++) {
-                if (i != a && mActorActive[i] != 0) {
-                    otherActive = 1;
+                if (i != actorIndex && mActorActive[i] != 0) {
+                    otherActive = TRUE;
                 }
             }
             if (otherActive == 0) {
-                mActorActive[a] = 1;
+                mActorActive[actorIndex] = 1;
                 mActionOrderIndex++;
             }
             return otherActive;
         }
         switch (nextActor) {
             case 0:
-                if (mFirstChild == 0 && mChildCreated[0] != 0) {
+                if (mFirstChild == NULL && mChildCreated[0] != 0) {
                     mActionOrderIndex = orderIndex + 1;
                 }
                 break;
             case 1:
-                if (mSecondChild == 0 && mChildCreated[1] != 0) {
+                if (mSecondChild == NULL && mChildCreated[1] != 0) {
                     mActionOrderIndex = orderIndex + 1;
                 }
                 break;
             case 2:
-                if (mThirdChild == 0 && mChildCreated[2] != 0) {
+                if (mThirdChild == NULL && mChildCreated[2] != 0) {
                     mActionOrderIndex = orderIndex + 1;
                 }
                 break;
@@ -815,11 +816,11 @@ BOOL Bosspuku::AdvanceActionOrder(s32 a) {
     } else {
         mActionOrderTimer--;
     }
-    return 1;
+    return TRUE;
 }
 
-void Bosspuku::FinishActorAction(s32 a) {
-    mActorActive[a] = 0;
+void Bosspuku::FinishActorAction(s32 actorIndex) {
+    mActorActive[actorIndex] = 0;
     if (mActionOrderIndex < 4) {
         return;
     }
@@ -837,29 +838,29 @@ void Bosspuku::UpdateChildCreation() {
     if (mUnk_57a == 0) {
         return;
     }
-    Unk02130324 *p = 0;
+    Unk02130324 *createdChild = NULL;
     if (mChildCreateTimer == 0) {
-        if (mFirstChild == 0 && mChildCreated[0] == 0) {
-            p = CreateChild(0);
-            mFirstChildId = p->mUnk_04;
+        if (mFirstChild == NULL && mChildCreated[0] == 0) {
+            createdChild = CreateChild(0);
+            mFirstChildId = createdChild->mUnk_04;
             mFirstChild = FindObjectById(mFirstChildId);
             mChildCreated[0] = 1;
-        } else if (mSecondChild == 0 && mChildCreated[1] == 0) {
-            p = CreateChild(1);
-            mSecondChildId = p->mUnk_04;
+        } else if (mSecondChild == NULL && mChildCreated[1] == 0) {
+            createdChild = CreateChild(1);
+            mSecondChildId = createdChild->mUnk_04;
             mSecondChild = FindObjectById(mSecondChildId);
             mChildCreated[1] = 1;
-        } else if (mThirdChild == 0 && mChildCreated[2] == 0) {
-            p = CreateChild(2);
-            mThirdChildId = p->mUnk_04;
+        } else if (mThirdChild == NULL && mChildCreated[2] == 0) {
+            createdChild = CreateChild(2);
+            mThirdChildId = createdChild->mUnk_04;
             mThirdChild = FindObjectById(mThirdChildId);
             mChildCreated[2] = 1;
             mUnk_57a = 0;
         }
-        if (p == 0) {
+        if (createdChild == NULL) {
             return;
         }
-        p->mUnk_49c = mId;
+        createdChild->mUnk_49c = mId;
         if (mUnk_57a < 4) {
             mUnk_57a++;
             mChildCreateTimer = 80;
@@ -884,15 +885,15 @@ BOOL Bosspuku::AdvanceNormalState() {
     Unk0213250cFn t = &Bosspuku::AdvanceUntilBitSet;
     if (!func_ov018_0212fbd4_inline(&mCurrentFunc, &t)) {
         {
-            Vector v(mNodeOffsetPosition);
-            SetAimPosFromVector(&v);
+            Vector nodeOffsetPosCopy(mNodeOffsetPosition);
+            SetAimPosFromVector(&nodeOffsetPosCopy);
         }
         SetAimRequested(1);
     }
     if (mKnockBackTimer != 0) {
         mKnockBackTimer--;
     }
-    return 1;
+    return TRUE;
 }
 
 s32 Bosspuku::TryInitOnCreate() {
@@ -916,9 +917,9 @@ s32 Bosspuku::TryInitOnCreate() {
     mUnk_579 = 0;
     mVelocity.x = gBosspukuMoveVelocityByLevel[mDamage / 30][mFacing];
     mTargetVelocity.x = mVelocity.x;
-    mFirstChild = 0;
-    mSecondChild = 0;
-    mSecondChild = 0;
+    mFirstChild = NULL;
+    mSecondChild = NULL;
+    mSecondChild = NULL;
     mFirstChildId = 0;
     mSecondChildId = 0;
     mThirdChildId = 0;
@@ -963,30 +964,30 @@ void Bosspuku::UpdateFlash() {
 }
 
 void Bosspuku::RefreshNodeOffsetPosition() {
-    MtxFx43 m;
-    mBosspukuNsbmdAndNsbca.TryGetNodeMatrix(1, &m);
-    Vec3 t = gNodeOffset;
-    MTX_MultVec43(&t, &m, &mNodeOffsetPosition);
+    MtxFx43 nodeMatrix;
+    mBosspukuNsbmdAndNsbca.TryGetNodeMatrix(1, &nodeMatrix);
+    Vec3 nodeOffset = gNodeOffset;
+    MTX_MultVec43(&nodeOffset, &nodeMatrix, &mNodeOffsetPosition);
 }
 
 s32 Bosspuku::DrawObject() {
-    Vector a(mPos);
-    Rotation b = mRotation;
-    CallWrapPositionFunc(&a, &b, 1);
-    WriteTranslationMatrix(&gScratchMatrix, a.x, a.y, a.z);
-    ConcatRotationsYXZ(&gScratchMatrix, b.mAngleX, b.mAngleY, b.mAngleZ);
+    Vector drawPos(mPos);
+    Rotation drawRotation = mRotation;
+    CallWrapPositionFunc(&drawPos, &drawRotation, 1);
+    WriteTranslationMatrix(&gScratchMatrix, drawPos.x, drawPos.y, drawPos.z);
+    ConcatRotationsYXZ(&gScratchMatrix, drawRotation.mAngleX, drawRotation.mAngleY, drawRotation.mAngleZ);
     if (mDrawScaleOverride == 0) {
         RefreshDrawScale();
     }
     mBosspukuNsbmdAndNsbca.mDrawMatrix = gScratchMatrix;
     if (mFlashToggle != 0) {
         NNS_G3dMdlSetMdlFogEnableFlagAll(mBosspukuNsbmdAndNsbca.mModelResource, 1);
-        ModelRenderAnimation *p = &mBosspukuNsbmdAndNsbca;
-        p->DrawWithScale(&mDrawScale);
+        ModelRenderAnimation *modelAnimation = &mBosspukuNsbmdAndNsbca;
+        modelAnimation->DrawWithScale(&mDrawScale);
         NNS_G3dMdlSetMdlFogEnableFlagAll(mBosspukuNsbmdAndNsbca.mModelResource, 0);
     } else {
-        ModelRenderAnimation *p = &mBosspukuNsbmdAndNsbca;
-        p->DrawWithScale(&mDrawScale);
+        ModelRenderAnimation *modelAnimation = &mBosspukuNsbmdAndNsbca;
+        modelAnimation->DrawWithScale(&mDrawScale);
     }
     RefreshNodeOffsetPosition();
     return 1;

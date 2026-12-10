@@ -19,27 +19,27 @@ Process *CreateSineWaveSurface(void) {
 }
 
 void WaveSurface::ComputeWaveValues() {
-    u16 v1 = mWaveAngle;
-    s32 *v2 = &mWaveValues[1];
-    s32 *v3 = v2 + 32;
+    u16 sampleAngle = mWaveAngle;
+    s32 *fillCursor = &mWaveValues[1];
+    s32 *fillEnd = fillCursor + 32;
     do {
-        *v2++ = (data_02080304[(v1 >> 4) * 2] << 4) + 0x20000;
-        v1 += 0x2000;
-    } while (v2 < v3);
-    s32 *v5 = &mWaveValues[0];
-    s32 *v4 = &mWaveValues[33];
-    *v5 = 0x30000;
-    *--v4 = 0x30000;
-    v5++;
-    s32 v6 = 0;
-    s32 *v7 = v5 + 4;
+        *fillCursor++ = (data_02080304[(sampleAngle >> 4) * 2] << 4) + 0x20000;
+        sampleAngle += 0x2000;
+    } while (fillCursor < fillEnd);
+    s32 *headCursor = &mWaveValues[0];
+    s32 *tailCursor = &mWaveValues[33];
+    *headCursor = 0x30000;
+    *--tailCursor = 0x30000;
+    headCursor++;
+    s32 edgeWeight = 0;
+    s32 *headEnd = headCursor + 4;
     do {
-        *v5 = MUL_FIXED12_ROUNDED(*v5 - 0x30000, v6) + 0x30000;
-        v5++;
-        v4--;
-        *v4 = MUL_FIXED12_ROUNDED(*v4 - 0x30000, v6) + 0x30000;
-        v6 += 0x400;
-    } while (v5 < v7);
+        *headCursor = MUL_FIXED12_ROUNDED(*headCursor - 0x30000, edgeWeight) + 0x30000;
+        headCursor++;
+        tailCursor--;
+        *tailCursor = MUL_FIXED12_ROUNDED(*tailCursor - 0x30000, edgeWeight) + 0x30000;
+        edgeWeight += 0x400;
+    } while (headCursor < headEnd);
 }
 
 s32 SineWaveSurface::TryInitOnCreate() {

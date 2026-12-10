@@ -1303,11 +1303,11 @@ gDisplayedValueScale kind:bss addr:0x020ee410
 data_ov008_020ee414 kind:bss addr:0x020ee414
 gCurrentNodeCount kind:bss addr:0x020ee418
 gCurrentBuildingPositions kind:bss addr:0x020ee41c
-_ZGVv2$4076 kind:bss addr:0x020ee420 local
+_ZGVwaveScale$4076 kind:bss addr:0x020ee420 local
 gCurrentNodes kind:bss addr:0x020ee424
 gCurrentFlags kind:bss addr:0x020ee428
 @4079 kind:bss addr:0x020ee42c local
-v2$4076 kind:bss addr:0x020ee438 local
+waveScale$4076 kind:bss addr:0x020ee438 local
 @3956 kind:bss addr:0x020ee444 local
 @3904 kind:bss addr:0x020ee450 local
 @3962 kind:bss addr:0x020ee45c local

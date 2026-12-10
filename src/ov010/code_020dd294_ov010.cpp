@@ -68,7 +68,7 @@ BOOL HorizontalMover::SetCurrentFunc(Unk02125f48Fn newFunc, s32 funcArgument) {
         mCurrentFuncStep = 0;
         (this->*mCurrentFunc)(funcArgument);
     }
-    return 1;
+    return TRUE;
 }
 
 void HorizontalMover::AdvanceCurrentFunc(s32 funcArgument) {
@@ -98,10 +98,10 @@ void ResolveHorizontalSideContact(HorizontalMover *mover, SlotPlayer *other) {
     if ((gCourseEndFlags & COURSE_END_SLOT_BITS) == 0) {
         s32 otherKind = other->mGroup;
         if (func_ov010_020dcb2c_inline(otherKind, 2) != 0) {
-            s32 v2 = mover->mBoundsLength + 0x1000;
-            s32 v3 = (v2 >> 1) + mover->mPos.x;
-            s32 v4 = (vu32) (v3 + mover->mOffsetX);
-            if (other->mPos.x < v4) {
+            s32 spanLength = mover->mBoundsLength + 0x1000;
+            s32 boundsMidX = (spanLength >> 1) + mover->mPos.x;
+            s32 shiftedMidX = (vu32) (boundsMidX + mover->mOffsetX);
+            if (other->mPos.x < shiftedMidX) {
                 other->mPushedSideBits = other->mPushedSideBits | 2;
             } else {
                 other->mPushedSideBits = other->mPushedSideBits | 1;
@@ -111,11 +111,11 @@ void ResolveHorizontalSideContact(HorizontalMover *mover, SlotPlayer *other) {
         if (func_ov010_020dcb2c_inline(otherKind, 1) == 0) {
             return;
         }
-        s32 v2 = mover->mBoundsLength + 0x1000;
-        s32 v3 = func_ov010_020dda58_inline(mover) + (v2 >> 1);
-        s32 v4 = (vu32) v3 + mover->mOffsetX;
+        s32 spanLength = mover->mBoundsLength + 0x1000;
+        s32 boundsMidX = func_ov010_020dda58_inline(mover) + (spanLength >> 1);
+        s32 shiftedMidX = (vu32) boundsMidX + mover->mOffsetX;
         otherHorizontal = other->mPos.x;
-        if (otherHorizontal < v4) {
+        if (otherHorizontal < shiftedMidX) {
             if (mover->mVelocityX < 0) {
                 other->mMoverPushedSideBits = other->mMoverPushedSideBits | 4;
             }
@@ -155,7 +155,7 @@ BOOL HorizontalMover::AdvanceHiddenState(s32 funcArgument) {
             SetCurrentFunc(func_ov010_02125f10_inline(), 0);
         }
     }
-    return 1;
+    return TRUE;
 }
 
 BOOL HorizontalMover::AdvanceMovingState(s32 funcArgument) {
@@ -213,7 +213,7 @@ BOOL HorizontalMover::AdvanceMovingState(s32 funcArgument) {
             }
         }
     }
-    return 1;
+    return TRUE;
 }
 
 s32 HorizontalMover::TryInitOnCreate() {
@@ -221,27 +221,27 @@ s32 HorizontalMover::TryInitOnCreate() {
         return 0;
     }
     u32 initWord = mUnk_08;
-    u32 v2 = (initWord & 0xf) + 1;
-    if (v2 < 2) {
-        v2 = 2;
+    u32 lengthUnits = (initWord & 0xf) + 1;
+    if (lengthUnits < 2) {
+        lengthUnits = 2;
     }
-    s32 v3 = 1 << ((initWord & 0x3000) >> 12);
-    SetupSizeFromUnits(v2, v3);
-    s32 length = v2 << 16;
+    s32 heightUnits = 1 << ((initWord & 0x3000) >> 12);
+    SetupSizeFromUnits(lengthUnits, heightUnits);
+    s32 length = lengthUnits << 16;
     s32 halfLength = length >> 1;
     mHalfLength = halfLength;
-    mPos.y = mPos.y - (v3 << 15);
+    mPos.y = mPos.y - (heightUnits << 15);
     mOverlapBox.mOffsetX = halfLength;
     mOverlapBox.mOffsetY = 0;
     mOverlapBox.mHalfWidth = halfLength;
-    mOverlapBox.mHalfHeight = v3 << 15;
+    mOverlapBox.mHalfHeight = heightUnits << 15;
     mOffsetX = 0;
     mCenterOffset.x = halfLength;
     mCenterOffset.y = 0;
     mCenterOffset.z = 0;
     mBoundsLength = length - 0x2000;
-    mBounds.InitWithBounds(this, 0x1000, v3 << 15, length - 0x2000, 0x1000 - (v3 << 15), ResolveHorizontalTopContact,
-                           (BoundsContactFn) ResolveHorizontalUndersideContact,
+    mBounds.InitWithBounds(this, 0x1000, heightUnits << 15, length - 0x2000, 0x1000 - (heightUnits << 15),
+                           ResolveHorizontalTopContact, (BoundsContactFn) ResolveHorizontalUndersideContact,
                            (BoundsContactFn) ResolveHorizontalSideContact, 0, 0xff, 0);
     mBounds.mOptionFlags = BOUNDS_OPTION_FLAG_STORE_PENDING_SHIFT;
     if ((initWord & 0x100000) != 0) {
@@ -263,9 +263,9 @@ s32 HorizontalMover::TryInitOnCreate() {
     mVelocityX = 0;
     mDrawFunc = func_ov010_02125ef8_inline();
     mCurrentFunc = 0;
-    u32 v6 = initWord & 0x10000000;
-    mFlagGated = v6;
-    if (v6 != 0) {
+    u32 gatedBit = initWord & 0x10000000;
+    mFlagGated = gatedBit;
+    if (gatedBit != 0) {
         SetCurrentFunc(func_ov010_02125f18_inline(), 0);
     } else {
         SetCurrentFunc(func_ov010_02125f00_inline(), 0);
@@ -275,25 +275,25 @@ s32 HorizontalMover::TryInitOnCreate() {
 
 BOOL HorizontalMover::AdvanceNormalState() {
     if (RequestEndIfOutOfBounds(0) != 0) {
-        return 1;
+        return TRUE;
     }
     AdvanceCurrentFunc(0);
     {
-        PlaneVector *v1 = &mBounds.mLocalTopLeft;
-        PlaneVector *v2 = &mBounds.mLocalBottomRight;
-        PlaneVector a = *v1;
-        PlaneVector b = *v2;
-        a.mX = mOffsetX + 0x1000;
-        b.mX = mOffsetX + mBoundsLength;
-        PlaneVector c = a;
-        PlaneVector d = b;
+        PlaneVector *topLeftSource = &mBounds.mLocalTopLeft;
+        PlaneVector *bottomRightSource = &mBounds.mLocalBottomRight;
+        PlaneVector topLeft = *topLeftSource;
+        PlaneVector bottomRight = *bottomRightSource;
+        topLeft.mX = mOffsetX + 0x1000;
+        bottomRight.mX = mOffsetX + mBoundsLength;
+        PlaneVector c = topLeft;
+        PlaneVector d = bottomRight;
         mBounds.SetLocalBoundsFromVectors(&c, &d, 0);
     }
     mCenterOffset.x = mHalfLength + mOffsetX;
     mCenterOffset.y = 0;
     mCenterOffset.z = 0;
     mBounds.RefreshBounds();
-    return 1;
+    return TRUE;
 }
 
 s32 HorizontalMover::DrawObject() {
@@ -308,15 +308,15 @@ s32 HorizontalMover::Release() {
 
 BOOL HorizontalMover::IsOutsideView() {
     if (mAlwaysInView != 0) {
-        return 0;
+        return FALSE;
     }
     if (mBehaviorState == REACTIVE_OBJECT_BEHAVIOR_STATE_BEING_CARRIED) {
-        return 0;
+        return FALSE;
     }
     Vector position(mPos);
     position.x = position.x + mOffsetX;
     if (IsBoundsOutsideView(&position, &mOverlapBox, (s8) gCurrentSlot) != 0) {
-        return 1;
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }

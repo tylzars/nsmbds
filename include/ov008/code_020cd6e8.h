@@ -146,7 +146,7 @@ u16 GetWorldNodeCount(s32 worldIndex);
 WorldMapNodeExit *GetEntryRecords(s32 worldIndex, s32 entryIndex);
 BOOL IsAnyFlaggedEntryHighBitSet(s32 worldIndex);
 void StopSeqAndRequestScene(u32 sceneNumber, u32 sceneValue);
-void DrawLinesAndOptionsByMode(s32 a, s32 b);
+void DrawLinesAndOptionsByMode(s32 drawMode, s32 selectedIndex);
 void CreateCanvasForSubState(void);
 Unk02015258 *CreateWorldMapCanvasIfLayoutChanged(s32 messageIndex, s32 useOptionsLayout, void *messageFile);
 u8 GetMenuEntryIndex(s32 entryIndex);

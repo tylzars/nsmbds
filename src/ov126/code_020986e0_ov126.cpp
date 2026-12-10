@@ -68,7 +68,7 @@ s32 PlainEntryPickScreen::TryInitOnCreate() {
     void *paletteData;
     u8 *v3;
     u8 *subBg2Screen;
-    u8 *v5;
+    u8 *copyDestination;
     s32 i;
     func_02009800();
     TryLoadArchiveSlotNegativeAlignment(20, 0);
@@ -181,14 +181,14 @@ s32 PlainEntryPickScreen::TryInitOnCreate() {
     subBg2Screen = SUB_BG2_SCR_U8();
     reg_G2S_DB_BG0CNT = (reg_G2S_DB_BG0CNT & 0x43) | 0x4018;
     reg_G2S_DB_BG2CNT = (reg_G2S_DB_BG2CNT & 0x43) | 0x4c08;
-    v5 = SUB_BG0_SCR_U8() + 0x800;
-    MIi_CpuCopy16(v3 + data_ov130_021395f8 * 0x800, v5, 0x800);
+    copyDestination = SUB_BG0_SCR_U8() + 0x800;
+    MIi_CpuCopy16(v3 + data_ov130_021395f8 * 0x800, copyDestination, 0x800);
     if (gPlainEntryCounts[data_ov130_021395f8] == 5) {
-        v5 = SUB_BG2_SCR_U8() + 0x800;
-        MIi_CpuCopy16(subBg2Screen, v5, 0x800);
+        copyDestination = SUB_BG2_SCR_U8() + 0x800;
+        MIi_CpuCopy16(subBg2Screen, copyDestination, 0x800);
     } else {
-        v5 = SUB_BG2_SCR_U8() + 0x800;
-        MIi_CpuCopy16(subBg2Screen + 0x800, v5, 0x800);
+        copyDestination = SUB_BG2_SCR_U8() + 0x800;
+        MIi_CpuCopy16(subBg2Screen + 0x800, copyDestination, 0x800);
     }
     MIi_CpuClear16(0x3ff, G2S_GetBG0ScrPtr(), 0x800);
     MIi_CpuClear16(0x3ff, G2S_GetBG2ScrPtr(), 0x800);
@@ -291,8 +291,8 @@ inline EndFadeProcess::~EndFadeProcess() {}
 
 BgVBlankWriter gBgVBlankWriter;
 
-static inline BOOL func_ov126_0209983c_inline(s32 a) {
-    return a != 0;
+static inline BOOL func_ov126_0209983c_inline(s32 value) {
+    return value != 0;
 }
 
 s32 PlainEntryPickScreen::AdvanceOnExecute() {
@@ -427,20 +427,20 @@ void BgVBlankWriter::UploadMainAndSubBgPalettes() {
     GXS_LoadBGPltt((u8 *) mSavedBgPalettes + 0x200, 0, 0x200);
 }
 
-void BgVBlankWriter::RequestVBlankWrite(s32 a) {
-    mNextWrite = a;
-    if (a != BG_VBLANK_WRITE_SAVE_PALETTES_AND_CONTROL) {
+void BgVBlankWriter::RequestVBlankWrite(s32 nextWrite) {
+    mNextWrite = nextWrite;
+    if (nextWrite != BG_VBLANK_WRITE_SAVE_PALETTES_AND_CONTROL) {
         return;
     }
-    if (mSubBgPalette != 0) {
+    if (mSubBgPalette != NULL) {
         FreeBlockIfNotNull(mSubBgPalette);
     }
     mSubBgPalette = LoadFileToHeapAndStoreCache(FILE_MENU_COMMON_D_2D_MGVS_BG_MENU_COMMON_J_NCL_BIN);
 }
 
 static inline SubBg2Control func_ov126_020995dc_inline() {
-    volatile SubBg2Control &v1 = *(volatile SubBg2Control *) &reg_G2S_DB_BG2CNT;
-    return v1;
+    volatile SubBg2Control &subBg2Control = *(volatile SubBg2Control *) &reg_G2S_DB_BG2CNT;
+    return subBg2Control;
 }
 
 s32 BgVBlankWriter::TryContinueVBlankWrite() {
@@ -449,8 +449,8 @@ s32 BgVBlankWriter::TryContinueVBlankWrite() {
             CopyBgPalettesAndFlush();
             UploadSubBgPalette();
         case BG_VBLANK_WRITE_SAVE_CONTROL:
-            SubBg2Control v1 = func_ov126_020995dc_inline();
-            mSavedSubBg2Control = v1;
+            SubBg2Control subBg2Control = func_ov126_020995dc_inline();
+            mSavedSubBg2Control = subBg2Control;
             reg_G2S_DB_BG2CNT =
                 mSavedSubBg2Control.mUnk_07 << 7 | reg_G2S_DB_BG2CNT & 0x43 | 0x600 | mSavedSubBg2Control.mUnk_02 << 2;
             break;
@@ -557,14 +557,14 @@ void PlainEntryPickScreen::AdvancePopupMenu() {
     }
 }
 
-static inline BOOL func_ov126_02099184_inline(s32 a) {
-    BOOL v1 = FALSE;
-    if (gTouchRecords[a].mDown != 0) {
-        if (gTouchRecords[a].mDownChanged != 0) {
-            v1 = TRUE;
+static inline BOOL func_ov126_02099184_inline(s32 touchIndex) {
+    BOOL isDownAndChanged = FALSE;
+    if (gTouchRecords[touchIndex].mDown != 0) {
+        if (gTouchRecords[touchIndex].mDownChanged != 0) {
+            isDownAndChanged = TRUE;
         }
     }
-    return v1;
+    return isDownAndChanged;
 }
 
 void PlainEntryPickScreen::UpdateEntrySelection() {
@@ -607,14 +607,14 @@ void PlainEntryPickScreen::UpdateEntrySelection() {
     }
 }
 
-static inline BOOL func_ov126_02098ea8_inline(s32 a) {
-    BOOL v1;
-    if (gTouchRecords[a].mDown != 0 && gTouchRecords[a].mDownChanged != 0) {
-        v1 = TRUE;
+static inline BOOL func_ov126_02098ea8_inline(s32 touchIndex) {
+    BOOL isDownAndChanged;
+    if (gTouchRecords[touchIndex].mDown != 0 && gTouchRecords[touchIndex].mDownChanged != 0) {
+        isDownAndChanged = TRUE;
     } else {
-        v1 = FALSE;
+        isDownAndChanged = FALSE;
     }
-    return v1;
+    return isDownAndChanged;
 }
 
 void PlainEntryPickScreen::UpdateCellPick() {
