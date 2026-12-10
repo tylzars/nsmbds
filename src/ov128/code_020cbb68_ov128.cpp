@@ -121,12 +121,12 @@ s32 UnkStruct_020cbb68::TryInitOnCreate() {
 }
 
 void UnkStruct_020cbb68::ResetForStartCode(s32 a) {
-    mUnk_33d0 = 0;
-    mUnk_33d2[0] = 6;
-    mUnk_33d2[1] = 6;
-    mUnk_33d6[0] = 6;
-    mUnk_33d6[1] = 6;
-    mDealer.StartShuffleThenDeal(4, 5, &mUnk_33d0);
+    mDiceStartCount = 0;
+    mTouchDiceTopValues[0] = 6;
+    mTouchDiceTopValues[1] = 6;
+    mNoTouchDiceTopValues[0] = 6;
+    mNoTouchDiceTopValues[1] = 6;
+    mDealer.StartShuffleThenDeal(4, 5, &mDiceStartCount);
     mDealer.mUnk_2ea = 1;
     mDealer.mUnk_24 = 2;
     SetAllValueWeights(5);
@@ -245,7 +245,7 @@ void UnkStruct_020cbb68::AdvanceStateAndDice() {
                 break;
             }
             {
-                s32 a = mUnk_33d0;
+                s32 a = mDiceStartCount;
                 if (a > 0) {
                     s32 b = a - 1;
                     if (a != 0) {
@@ -359,15 +359,15 @@ void UnkStruct_020cbb68::AdvanceStateAndDice() {
                 if (a == 0) {
                     break;
                 }
-                mUnk_33d0 = 0;
+                mDiceStartCount = 0;
                 mDealer.mUnk_2ea = 0;
-                mDealer.StartDeal(a, &mUnk_33d0);
+                mDealer.StartDeal(a, &mDiceStartCount);
             } else {
                 s32 a = mTouchDice->GetFirstIndexByState(DIE_STATE_REPLACED_OFFSCREEN);
                 if (a > -1) {
-                    if (mUnk_33d0 != 0) {
+                    if (mDiceStartCount != 0) {
                         mTouchDice[a].mState = DIE_STATE_MOVE_TO_HOME;
-                        mUnk_33d0--;
+                        mDiceStartCount--;
                     }
                 }
             }
@@ -395,15 +395,15 @@ void UnkStruct_020cbb68::AdvanceStateAndDice() {
                 if (a == 0) {
                     break;
                 }
-                mUnk_33d0 = 0;
+                mDiceStartCount = 0;
                 mDealer.mUnk_2ea = 0;
-                mDealer.StartDeal(a, &mUnk_33d0);
+                mDealer.StartDeal(a, &mDiceStartCount);
             } else {
                 s32 a = mNoTouchDice->GetFirstIndexByState(DIE_STATE_REPLACED_OFFSCREEN);
                 if (a > -1) {
-                    if (mUnk_33d0 != 0) {
+                    if (mDiceStartCount != 0) {
                         mNoTouchDice[a].mState = DIE_STATE_MOVE_TO_HOME;
-                        mUnk_33d0--;
+                        mDiceStartCount--;
                     }
                 }
             }
@@ -459,19 +459,19 @@ void UnkStruct_020cbb68::AdvanceStateAndDice() {
             if (mTimer != 0) {
                 break;
             }
-            s32 a = mNoTouchDice->ComputeRepeatKindAndTopValues(mUnk_33d6);
-            s32 b = mTouchDice->ComputeRepeatKindAndTopValues(mUnk_33d2);
+            s32 a = mNoTouchDice->ComputeRepeatKindAndTopValues(mNoTouchDiceTopValues);
+            s32 b = mTouchDice->ComputeRepeatKindAndTopValues(mTouchDiceTopValues);
             if (gConfirmLatch != 0 && gConfirmLatch != 0) {
                 OpenButton(a + 39, 128, 72, 0, -1, 1);
                 OpenButton(b + 39, 128, 120, 0, -1, 2);
                 if (a != b) {
-                    mUnk_33d6[0] = 6;
-                    mUnk_33d6[1] = 6;
-                    mUnk_33d2[0] = 6;
-                    mUnk_33d2[1] = 6;
-                } else if (mUnk_33d6[0] != mUnk_33d2[0]) {
-                    mUnk_33d6[1] = 6;
-                    mUnk_33d2[1] = 6;
+                    mNoTouchDiceTopValues[0] = 6;
+                    mNoTouchDiceTopValues[1] = 6;
+                    mTouchDiceTopValues[0] = 6;
+                    mTouchDiceTopValues[1] = 6;
+                } else if (mNoTouchDiceTopValues[0] != mTouchDiceTopValues[0]) {
+                    mNoTouchDiceTopValues[1] = 6;
+                    mTouchDiceTopValues[1] = 6;
                 }
             }
             s32 c = mTouchDice->CompareByRepeats(mNoTouchDice);
@@ -580,14 +580,14 @@ s32 UnkStruct_020cbb68::DrawObject() {
     s32 c;
     for (c = 4; c >= 0; c--) {
         s32 d = mTouchDice[c].mValue;
-        if (!((mUnk_33d2[0] == d || mUnk_33d2[1] == d) && (mAlternatingFrames & 8) == 0)) {
+        if (!((mTouchDiceTopValues[0] == d || mTouchDiceTopValues[1] == d) && (mAlternatingFrames & 8) == 0)) {
             mTouchDice[c].DrawDieImage();
         }
     }
     s32 e;
     for (e = 4; e >= 0; e--) {
         s32 f = mNoTouchDice[e].mValue;
-        if (!((mUnk_33d6[0] == f || mUnk_33d6[1] == f) && (mAlternatingFrames & 8) == 0)) {
+        if (!((mNoTouchDiceTopValues[0] == f || mNoTouchDiceTopValues[1] == f) && (mAlternatingFrames & 8) == 0)) {
             mNoTouchDice[e].DrawDieImage();
         }
     }
@@ -1081,17 +1081,18 @@ void UnkStruct_020cbb68::DrawValueColumnAndConfirmButton() {
         s32 b;
         for (b = 0; b < 6; b++) {
             s32 c = 0;
-            if ((b == mUnk_33d6[0] && b == mUnk_33d2[0]) || (b == mUnk_33d6[1] && b == mUnk_33d2[1])) {
+            if ((b == mNoTouchDiceTopValues[0] && b == mTouchDiceTopValues[0]) ||
+                (b == mNoTouchDiceTopValues[1] && b == mTouchDiceTopValues[1])) {
                 if ((mAlternatingFrames & 16) != 0) {
                     c = 1;
                 } else {
                     c = 2;
                 }
-            } else if (b == mUnk_33d6[0] || b == mUnk_33d6[1]) {
+            } else if (b == mNoTouchDiceTopValues[0] || b == mNoTouchDiceTopValues[1]) {
                 if ((mAlternatingFrames & 16) != 0) {
                     c = 2;
                 }
-            } else if (b == mUnk_33d2[0] || b == mUnk_33d2[1]) {
+            } else if (b == mTouchDiceTopValues[0] || b == mTouchDiceTopValues[1]) {
                 if ((mAlternatingFrames & 16) != 0) {
                     c = 1;
                 }

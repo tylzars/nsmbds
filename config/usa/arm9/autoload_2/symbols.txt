@@ -1779,12 +1779,12 @@ gFakeChildState kind:data(any) addr:0x02085204
 data_02085208 kind:data(word[6]) addr:0x02085208
 @4494 kind:data(any) addr:0x02085220 local
 data_02085224 kind:data(any) addr:0x02085224
-@1361 kind:data(any) addr:0x02085228 local
-@1366 kind:data(any) addr:0x02085230 local
-@1381 kind:data(any) addr:0x02085238 local
-@1371 kind:data(any) addr:0x02085240 local
-@1376 kind:data(any) addr:0x02085248 local
-@1386 kind:data(any) addr:0x02085250 local
+@1363 kind:data(any) addr:0x02085228 local
+@1368 kind:data(any) addr:0x02085230 local
+@1383 kind:data(any) addr:0x02085238 local
+@1373 kind:data(any) addr:0x02085240 local
+@1378 kind:data(any) addr:0x02085248 local
+@1388 kind:data(any) addr:0x02085250 local
 _ZTV7Process kind:data(word[20]) addr:0x02085258
 data_02085260 kind:data(word[2]) addr:0x02085260
 gLoopProcNumber kind:data(any) addr:0x020852a8
@@ -1792,13 +1792,13 @@ data_020852ac kind:data(byte[5]) addr:0x020852ac
 data_020852b4 kind:data(byte[5]) addr:0x020852b4
 data_020852bc kind:data(byte[7]) addr:0x020852bc
 data_020852c4 kind:data(byte[7]) addr:0x020852c4
-@1729 kind:data(any) addr:0x020852cc local
-@1717 kind:data(any) addr:0x020852d4 local
-@1721 kind:data(any) addr:0x020852dc local
-@1733 kind:data(any) addr:0x020852e4 local
+@1731 kind:data(any) addr:0x020852cc local
+@1719 kind:data(any) addr:0x020852d4 local
+@1723 kind:data(any) addr:0x020852dc local
+@1735 kind:data(any) addr:0x020852e4 local
 data_020852ec kind:data(byte[8]) addr:0x020852ec
 data_020852f4 kind:data(byte[8]) addr:0x020852f4
-@1725 kind:data(any) addr:0x020852fc local
+@1727 kind:data(any) addr:0x020852fc local
 data_02085304 kind:data(any) addr:0x02085304
 data_02085308 kind:data(any) addr:0x02085308
 data_0208530c kind:data(any) addr:0x0208530c

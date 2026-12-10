@@ -219,7 +219,7 @@ void DropBinScene::AdvanceDropsBinsThenSetLatestValue() {
         }
     }
     for (i = 0; i < 24; i++) {
-        if (mBins[i].mState == BIN_STATE_JUMP && mBins[i].mUnk_15 != 0) {
+        if (mBins[i].mState == BIN_STATE_JUMP && mBins[i].mIsActive != 0) {
             busyCount++;
         }
     }
@@ -263,7 +263,7 @@ void DropBinScene::AdvanceTimerThenBlankBinTiles() {
     mTimer = 192;
     mState = DROP_BIN_SCENE_STATE_FINISH_AFTER_TIMER_OR_TOUCH;
     for (s32 i = 0; i < 24; i++) {
-        if (mBins[i].mUnk_15 != 0) {
+        if (mBins[i].mIsActive != 0) {
             mBins[i].mImageIndex = BIN_IMAGE_INDEX_BLANK;
             WriteBinTiles(i);
         }
@@ -329,7 +329,7 @@ void DropBinScene::ResetAllRecords() {
         mBins[j].mPosX = 0;
         mBins[j].mPosY = 0;
         mBins[j].mState = 0;
-        mBins[j].mUnk_15 = 0;
+        mBins[j].mIsActive = 0;
         mBins[j].mIsShown = 0;
         mBins[j].mDropCount = 0;
         mBins[j].mIsBlocked = 0;
@@ -620,7 +620,7 @@ void DropBinScene::InitBins() {
     for (d = 0, c = 0, i = 0; i < 24; i++) {
         mBins[i].mPosX = (c * 32 + 16) << 12;
         mBins[i].mPosY = gBinRowY[d] << 12;
-        mBins[i].mUnk_15 = 1;
+        mBins[i].mIsActive = 1;
         mBins[i].mIsShown = 0;
         mBins[i].mImageIndex = 0;
         mBins[i].mImageShownFrames = 0;
@@ -730,7 +730,7 @@ void DropBinScene::AdvanceBinJump(s32 binIndex) {
 }
 
 void DropBinScene::func_ov128_020cf4f0(s32 a) {
-    mBins[a].mUnk_15 = 0;
+    mBins[a].mIsActive = 0;
 }
 
 void DropBinScene::DrawBinsAndCounts() {

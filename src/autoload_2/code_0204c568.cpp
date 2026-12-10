@@ -89,8 +89,8 @@ Process::Process() : mLinks(this) {
     AddTreeLinkAsLastChildOrRoot(&gConnectTree, &mLinks, data_0208faf8);
     AddObjectLinkToFront(&gObjectIdLists[mLinks.ComputeIdListIndex()], &mLinks.mIdLink);
     e = data_0208fb98[mKindNumber];
-    func_0204d2ac_inline(&mLinks.mFirstPriorityLink, e->mUnk_00.mFirstPriority);
-    func_0204d2ac_inline(&mLinks.mSecondPriorityLink, e->mUnk_00.mSecondPriority);
+    func_0204d2ac_inline(&mLinks.mFirstPriorityLink, e->mKind.mFirstPriority);
+    func_0204d2ac_inline(&mLinks.mSecondPriorityLink, e->mKind.mSecondPriority);
     p = GetParent();
     if (p != 0) {
         if ((p->mGateBlockFlags & PROCESS_FLAG_BLOCK_CHILD_EXECUTE) ||
@@ -386,7 +386,7 @@ Process *func_0204c9a4(u16 a, ObjectLinks *b, u32 c, u32 d) {
     gCreatingObjectStep = 2;
     func_0204ca80(a, b, c, d);
     gCreatingObjectStep = 3;
-    r = data_0208fb98[a]->mUnk_00.mCreateFunc();
+    r = data_0208fb98[a]->mKind.mCreateFunc();
     if (r == 0) {
         gCreatingObjectStep = 0;
         gCreatingObjectId = 0xffff;

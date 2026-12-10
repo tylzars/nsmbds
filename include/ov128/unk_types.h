@@ -561,9 +561,9 @@ public:
     /* 328c */ NoTouchDie mNoTouchDice[5];
     /* 33cc */ s16 mState;
     /* 33ce */ s16 mTimer;
-    /* 33d0 */ s16 mUnk_33d0;
-    /* 33d2 */ s16 mUnk_33d2[2];
-    /* 33d6 */ s16 mUnk_33d6[2];
+    /* 33d0 */ s16 mDiceStartCount;
+    /* 33d2 */ s16 mTouchDiceTopValues[2];
+    /* 33d6 */ s16 mNoTouchDiceTopValues[2];
     /* 33da */ s16 mAlternatingFrames;
     /* 33dc */ s16 mShownHighestTallyCount;
     /* 33de */ u8 mUnk_33de;
@@ -843,7 +843,7 @@ typedef struct Bin {
     /* 10 */ u16 mImageShownFrames;
     /* 12 */ u8 pad_12[0x2];
     /* 14 */ u8 mState;
-    /* 15 */ u8 mUnk_15;
+    /* 15 */ u8 mIsActive;
     /* 16 */ u8 mIsShown;
     /* 17 */ u8 mDropCount;
     /* 18 */ u8 mIsBlocked;

@@ -20,13 +20,13 @@ struct Unk0201f518 {
 };
 
 struct Unk0201f3a4B {
-    /* 00 */ ProcessKind mUnk_00;
+    /* 00 */ ProcessKind mKind;
     union {
         /* 08 */ s32 mMusicKind;
         void (*mLoadFunc)(void);
     };
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 *mUnk_10;
+    /* 0c */ s32 mMusicId;
+    /* 10 */ s32 *mArchiveSlotList;
 };
 
 BOOL func_0201f60c(s32 a);

@@ -78,7 +78,7 @@ ValueTableScene::ValueTableScene() {
     mBestValueCopy = 0;
     mInsertIndex = -1;
     SetTopValueIfLive(UnpackTableValue(GetTableSlot(), 0));
-    TryLoadArchiveSlotList(data_0208fb98[mKindNumber]->mUnk_10, 0, 0);
+    TryLoadArchiveSlotList(data_0208fb98[mKindNumber]->mArchiveSlotList, 0, 0);
 }
 
 ValueTableScene::~ValueTableScene() {
@@ -477,7 +477,7 @@ void ValueTableScene::ProcessDeleteResult(s32 result) {
             RestoreSavedVolumeTargets();
             StopMusic(1);
         }
-        UnloadArchiveSlotList(data_0208fb98[mKindNumber]->mUnk_10);
+        UnloadArchiveSlotList(data_0208fb98[mKindNumber]->mArchiveSlotList);
     }
     UnkStruct_02099be0::ProcessDeleteResult(result);
 }

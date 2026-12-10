@@ -43,7 +43,7 @@ UnkStruct_02099be0::UnkStruct_02099be0() {
     gActiveScene = this;
     mUnk_7c = 0;
     Unk0201f3a4B *p = data_0208fb98[mKindNumber];
-    mMusicId = p->mUnk_0c;
+    mMusicId = p->mMusicId;
     mMusicKind = p->mMusicKind;
 }
 

@@ -208,9 +208,9 @@ void LoadNextObjectArchivesAndSoundGroup(s32 a) {
     if (v1 != v2) {
         v3 = data_0208fb98[v2];
         if (v1 == 0x181) {
-            TryLoadArchiveSlotList(v3->mUnk_10, 0, 0);
+            TryLoadArchiveSlotList(v3->mArchiveSlotList, 0, 0);
         } else {
-            TryReloadArchiveSlotList(v3->mUnk_10, data_0208fb98[v1]->mUnk_10, 1, 0);
+            TryReloadArchiveSlotList(v3->mArchiveSlotList, data_0208fb98[v1]->mArchiveSlotList, 1, 0);
         }
         data_0203d31c = v2;
     }
@@ -220,7 +220,7 @@ void LoadNextObjectArchivesAndSoundGroup(s32 a) {
     if (v3 == NULL) {
         return;
     }
-    SetupSoundGroupByCode(v3->mUnk_0c);
+    SetupSoundGroupByCode(v3->mMusicId);
 }
 
 s32 QueueNextObjectArchiveLoad(void) {

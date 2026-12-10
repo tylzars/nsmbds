@@ -1519,21 +1519,21 @@ data_02039824 kind:data(any) addr:0x02039824
 data_02039828 kind:data(any) addr:0x02039828
 gMainFunctions kind:data(any) addr:0x02039830
 data_02039838 kind:data(word[24]) addr:0x02039838
-@1524 kind:data(any) addr:0x02039898 local
-@1525 kind:data(any) addr:0x020398b0 local
-@1526 kind:data(byte[21]) addr:0x020398c0 local
-@1527 kind:data(byte[10]) addr:0x020398d8 local
-@1528 kind:data(byte[9]) addr:0x020398e4 local
-@1529 kind:data(byte[9]) addr:0x020398f0 local
-@1530 kind:data(byte[9]) addr:0x020398fc local
-@1531 kind:data(byte[9]) addr:0x02039908 local
-@1532 kind:data(byte[6]) addr:0x02039914 local
-@1533 kind:data(any) addr:0x0203991c local
-@1534 kind:data(any) addr:0x0203992c local
-@1535 kind:data(any) addr:0x02039938 local
-@1536 kind:data(byte[15]) addr:0x02039944 local
-@1551 kind:data(byte[10]) addr:0x02039954 local
-@1563 kind:data(byte[5]) addr:0x02039960 local
+@1526 kind:data(any) addr:0x02039898 local
+@1527 kind:data(any) addr:0x020398b0 local
+@1528 kind:data(byte[21]) addr:0x020398c0 local
+@1529 kind:data(byte[10]) addr:0x020398d8 local
+@1530 kind:data(byte[9]) addr:0x020398e4 local
+@1531 kind:data(byte[9]) addr:0x020398f0 local
+@1532 kind:data(byte[9]) addr:0x020398fc local
+@1533 kind:data(byte[9]) addr:0x02039908 local
+@1534 kind:data(byte[6]) addr:0x02039914 local
+@1535 kind:data(any) addr:0x0203991c local
+@1536 kind:data(any) addr:0x0203992c local
+@1537 kind:data(any) addr:0x02039938 local
+@1538 kind:data(byte[15]) addr:0x02039944 local
+@1553 kind:data(byte[10]) addr:0x02039954 local
+@1565 kind:data(byte[5]) addr:0x02039960 local
 gWrapPositionFunc kind:data(any) addr:0x02039968
 data_0203996c kind:data(any) addr:0x0203996c
 gWrapPositionFuncs kind:data(any) addr:0x02039970
