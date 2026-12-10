@@ -23,8 +23,6 @@ extern Unk02077340G *mbrsp;
 #include "autoload_3/data_02097ecc.h"
 #include "autoload_3/data_02097f00.h"
 #include "autoload_3/data_02097f80.h"
-extern u32 sLockFunc;
-extern u32 sUnlockFunc;
 extern Unk02098048 *p_mbi_param;
 #include "autoload_3/data_02098040.h"
 #include "code_02075688.h"
@@ -372,7 +370,7 @@ void MBi_SetBeaconRecvStatusBuffer(void *a) {
     mbrsp = a;
 }
 
-void SetScanLockFunctions(u32 lockFunction, u32 unlockFunction) {
+void SetScanLockFunctions(void (*lockFunction)(void *), void (*unlockFunction)(void)) {
     sLockFunc = lockFunction;
     sUnlockFunc = unlockFunction;
 }

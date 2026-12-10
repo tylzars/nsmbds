@@ -159,7 +159,7 @@ u8 MBi_GetAttribute(void);
 s32 MBi_IsStarted(void);
 void MBi_CheckWmErrcode(u16 a, s32 b);
 void MBi_SetBeaconRecvStatusBuffer(void *a);
-void SetScanLockFunctions(u32 lockFunction, u32 unlockFunction);
+void SetScanLockFunctions(void (*lockFunction)(void *), void (*unlockFunction)(void));
 void MBi_MakeGameInfo(Unk02077340 *entry, MBGameRegistry *params, void *record);
 u32 MBi_ReadIconInfo(const u8 *path, void *buffer, s32 isLarge);
 void MB_UpdateGameInfoMember(Unk02077340 *entry, const void *records, u32 recordMask, u16 value);

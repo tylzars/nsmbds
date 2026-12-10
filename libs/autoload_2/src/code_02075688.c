@@ -22,8 +22,6 @@ extern Unk02097edc *mbrsp;
 #include "code_02077340.h"
 #include "code_0207a13c.h"
 #include "code_01ffd798.h"
-extern void (*sLockFunc)(void *a);
-extern void (*sUnlockFunc)(void);
 
 #include "main/halt_with_registers.h"
 #include "code_0207e138.h"

@@ -403,7 +403,7 @@ void SetupFakeChild(Unk0207b6e4 *workBuffer, void *userRecord) {
     MI_CpuCopy8(userRecord, mbf_work->mUnk_05c4, 22);
     MBi_SetBeaconRecvStatusBuffer(mbf_work->mUnk_05e8);
     MB_InitRecvGameInfoStatus();
-    SetScanLockFunctions((u32) MBFi_ScanLock, (u32) MBFi_ScanUnlock);
+    SetScanLockFunctions((void (*)(void *)) MBFi_ScanLock, MBFi_ScanUnlock);
 }
 
 void StartFakeChildEnd(void) {
