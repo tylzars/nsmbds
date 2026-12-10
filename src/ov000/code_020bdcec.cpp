@@ -48,7 +48,7 @@ inline SubScreenPanelIndexFn SubScreenPanel::ShrinkButtonScaleFunc() {
     return &SubScreenPanel::ShrinkButtonScale;
 }
 
-inline SubScreenPanelIndexFn SubScreenPanel::RefreshBoxScaleFromTableForThirdBoxStateFunc() {
+inline SubScreenPanelIndexFn SubScreenPanel::RefreshBoxScaleFromTableForBoxState2Func() {
     return &SubScreenPanel::RefreshBoxScaleFromTable;
 }
 
@@ -68,19 +68,19 @@ inline SubScreenPanelIndexFn SubScreenPanel::AdvanceFadeOutAfterTimerFunc() {
 
 OamSourceEntry *gLivesDigitEntriesByCharacter[2] = {gLivesDigitEntriesCharacterZero, gLivesDigitEntriesCharacterOne};
 
-inline SubScreenPanelIndexFn SubScreenPanel::RefreshBoxScaleFromTableForSecondBoxStateFunc() {
+inline SubScreenPanelIndexFn SubScreenPanel::RefreshBoxScaleFromTableForBoxState1Func() {
     return &SubScreenPanel::RefreshBoxScaleFromTable;
 }
 
-inline SubScreenPanelIndexFn SubScreenPanel::EnterNextBoxStateForThirdBoxStateFunc() {
+inline SubScreenPanelIndexFn SubScreenPanel::EnterNextBoxStateForBoxState2Func() {
     return &SubScreenPanel::EnterNextBoxState;
 }
 
-inline SubScreenPanelIndexFn SubScreenPanel::ResetBoxStateForFourthBoxStateFunc() {
+inline SubScreenPanelIndexFn SubScreenPanel::ResetBoxStateForBoxState3Func() {
     return &SubScreenPanel::ResetBoxState;
 }
 
-inline SubScreenPanelIndexFn SubScreenPanel::RefreshBoxScaleFromTableForFourthBoxStateFunc() {
+inline SubScreenPanelIndexFn SubScreenPanel::RefreshBoxScaleFromTableForBoxState3Func() {
     return &SubScreenPanel::RefreshBoxScaleFromTable;
 }
 
@@ -161,7 +161,7 @@ inline SubScreenPanelIndexFn SubScreenPanel::ResetBoxScaleFunc() {
 
 u8 gStarCoinPulseFlags;
 
-inline SubScreenPanelIndexFn SubScreenPanel::ResetBoxStateForLastBoxStateFunc() {
+inline SubScreenPanelIndexFn SubScreenPanel::ResetBoxStateForBoxState9Func() {
     return &SubScreenPanel::ResetBoxState;
 }
 
@@ -208,7 +208,7 @@ inline SubScreenPanelIndexFn SubScreenPanel::DrawBoxProgressAndButtonForStartFun
 
 extern "C" const u16 gPickedCreateKinds[6] = {0x1f, 0x1f, 0x1f, 0x1f, 0x1f, 0x1f};
 
-inline SubScreenPanelIndexFn SubScreenPanel::RefreshBoxScaleFromTableForFirstBoxStateFunc() {
+inline SubScreenPanelIndexFn SubScreenPanel::RefreshBoxScaleFromTableForBoxState0Func() {
     return &SubScreenPanel::RefreshBoxScaleFromTable;
 }
 
@@ -216,7 +216,7 @@ extern "C" const s32 gPickLimitsMoreCoinsGoalCount3[12] = {0x3, 0xa, 0xe, 0xf,  
                                                            0x8, 0xe, 0xf, 0x10, 0x10, 0x10};
 u32 gBoxStates[2];
 
-inline SubScreenPanelIndexFn SubScreenPanel::EnterNextBoxStateForFirstBoxStateFunc() {
+inline SubScreenPanelIndexFn SubScreenPanel::EnterNextBoxStateForBoxState0Func() {
     return &SubScreenPanel::EnterNextBoxState;
 }
 
@@ -704,26 +704,26 @@ inline SubScreenPanelIndexFn SubScreenPanel::ShrinkBoxScaleFromNormalFunc() {
 }
 
 void SubScreenPanel::AdvanceBoxState(s32 slot) {
-    static SubScreenPanelIndexFn v1[10] = {SubScreenPanel::RefreshBoxScaleFromTableForFirstBoxStateFunc(),
-                                           SubScreenPanel::RefreshBoxScaleFromTableForSecondBoxStateFunc(),
-                                           SubScreenPanel::RefreshBoxScaleFromTableForThirdBoxStateFunc(),
-                                           SubScreenPanel::RefreshBoxScaleFromTableForFourthBoxStateFunc(),
+    static SubScreenPanelIndexFn v1[10] = {SubScreenPanel::RefreshBoxScaleFromTableForBoxState0Func(),
+                                           SubScreenPanel::RefreshBoxScaleFromTableForBoxState1Func(),
+                                           SubScreenPanel::RefreshBoxScaleFromTableForBoxState2Func(),
+                                           SubScreenPanel::RefreshBoxScaleFromTableForBoxState3Func(),
                                            SubScreenPanel::ShrinkBoxScaleFromNormalFunc(),
                                            SubScreenPanel::GrowBoxScaleToNormalFunc(),
                                            SubScreenPanel::ResetBoxScaleFunc(),
                                            SubScreenPanel::AdvanceBoxFallFunc(),
                                            SubScreenPanel::GrowBoxScaleFromZeroFunc(),
                                            SubScreenPanel::ShrinkBoxScaleToNormalFunc()};
-    static SubScreenPanelIndexFn timerZeroFuncs[10] = {SubScreenPanel::EnterNextBoxStateForFirstBoxStateFunc(),
+    static SubScreenPanelIndexFn timerZeroFuncs[10] = {SubScreenPanel::EnterNextBoxStateForBoxState0Func(),
                                                        SubScreenPanel::StartHintAndEnterNextBoxStateFunc(),
-                                                       SubScreenPanel::EnterNextBoxStateForThirdBoxStateFunc(),
-                                                       SubScreenPanel::ResetBoxStateForFourthBoxStateFunc(),
+                                                       SubScreenPanel::EnterNextBoxStateForBoxState2Func(),
+                                                       SubScreenPanel::ResetBoxStateForBoxState3Func(),
                                                        SubScreenPanel::EnterBoxGrowToNormalStateFunc(),
                                                        SubScreenPanel::EnterBoxResetScaleStateFunc(),
                                                        SubScreenPanel::EnterBoxFallStateFunc(),
                                                        SubScreenPanel::CreateObjectAndResetBoxFunc(),
                                                        SubScreenPanel::EnterBoxShrinkToNormalStateFunc(),
-                                                       SubScreenPanel::ResetBoxStateForLastBoxStateFunc()};
+                                                       SubScreenPanel::ResetBoxStateForBoxState9Func()};
 
     (this->*v1[gBoxStates[slot]])(slot);
     if (GetSlotStoredPower(slot) == 0) {

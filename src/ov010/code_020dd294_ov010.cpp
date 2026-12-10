@@ -24,19 +24,31 @@ inline UnkStruct_02125b80::~UnkStruct_02125b80() {}
 ProcessKindRecord data_ov010_02125f28 = {{CreateHorizontalMover, 0xa7, 0xce}, LoadNinePartQuadFilesWrapper};
 ProcessKindRecord data_ov010_02125f34 = {{func_ov010_020ddd38, 0xa6, 0xcd}, LoadNinePartQuadFilesWrapper};
 
-inline Unk02125f48FnB HorizontalMover::NopDrawFromHidden() { return &HorizontalMover::NopDraw; }
+inline Unk02125f48FnB HorizontalMover::GetNopDrawFromAdvanceHiddenState() {
+    return &HorizontalMover::NopDraw;
+}
 
 extern "C" const s16 gHorizontalMoverMaxSpeeds[2] = {0x1000, 0x800};
 
-inline Unk02125f48Fn HorizontalMover::MovingFromHidden() { return &HorizontalMover::AdvanceMovingState; }
+inline Unk02125f48Fn HorizontalMover::GetAdvanceMovingStateFromAdvanceHiddenState() {
+    return &HorizontalMover::AdvanceMovingState;
+}
 
-inline Unk02125f48Fn HorizontalMover::HiddenFromMoving() { return &HorizontalMover::AdvanceHiddenState; }
+inline Unk02125f48Fn HorizontalMover::GetAdvanceHiddenStateFromAdvanceMovingState() {
+    return &HorizontalMover::AdvanceHiddenState;
+}
 
-inline Unk02125f48Fn HorizontalMover::HiddenFromInit() { return &HorizontalMover::AdvanceHiddenState; }
+inline Unk02125f48Fn HorizontalMover::GetAdvanceHiddenStateFromTryInitOnCreate() {
+    return &HorizontalMover::AdvanceHiddenState;
+}
 
-inline Unk02125f48FnB HorizontalMover::DrawFromMovingAndInit() { return &HorizontalMover::FlushAndDraw; }
+inline Unk02125f48FnB HorizontalMover::GetFlushAndDrawFromAdvanceMovingStateAndTryInitOnCreate() {
+    return &HorizontalMover::FlushAndDraw;
+}
 
-inline Unk02125f48Fn HorizontalMover::MovingFromInit() { return &HorizontalMover::AdvanceMovingState; }
+inline Unk02125f48Fn HorizontalMover::GetAdvanceMovingStateFromTryInitOnCreate() {
+    return &HorizontalMover::AdvanceMovingState;
+}
 
 Process *func_ov010_020ddd38(void) {
     return new HorizontalMover();
@@ -133,14 +145,14 @@ BOOL HorizontalMover::AdvanceHiddenState(s32 funcArgument) {
     s32 step = mCurrentFuncStep;
     if (step == 0) {
         mCurrentFuncStep = step + 1;
-        mDrawFunc = NopDrawFromHidden();
+        mDrawFunc = GetNopDrawFromAdvanceHiddenState();
         mOffsetX = 0;
         mVelocityX = 0;
         mFacing = mStartLimitIndex;
         mBounds.RemoveFromList();
     } else if (step != -1) {
         if ((gFlags & mFlagMask) != 0) {
-            SetCurrentFunc(MovingFromHidden(), 0);
+            SetCurrentFunc(GetAdvanceMovingStateFromAdvanceHiddenState(), 0);
         }
     }
     return TRUE;
@@ -160,7 +172,7 @@ BOOL HorizontalMover::AdvanceMovingState(s32 funcArgument) {
     step = mCurrentFuncStep;
     if (step == 0) {
         mCurrentFuncStep = step + 1;
-        mDrawFunc = DrawFromMovingAndInit();
+        mDrawFunc = GetFlushAndDrawFromAdvanceMovingStateAndTryInitOnCreate();
         mBounds.AddToList();
     } else if (step != -1) {
         direction = mFacing & 1;
@@ -197,7 +209,7 @@ BOOL HorizontalMover::AdvanceMovingState(s32 funcArgument) {
         mOffsetX = offset;
         if (mFlagGated != 0) {
             if ((gFlags & mFlagMask) == 0) {
-                SetCurrentFunc(HiddenFromMoving(), 0);
+                SetCurrentFunc(GetAdvanceHiddenStateFromAdvanceMovingState(), 0);
             }
         }
     }
@@ -249,14 +261,14 @@ s32 HorizontalMover::TryInitOnCreate() {
     }
     mMaxSpeed = gHorizontalMoverMaxSpeeds[(initWord & 0x1000000) >> 24];
     mVelocityX = 0;
-    mDrawFunc = DrawFromMovingAndInit();
+    mDrawFunc = GetFlushAndDrawFromAdvanceMovingStateAndTryInitOnCreate();
     mCurrentFunc = 0;
     u32 gatedBit = initWord & 0x10000000;
     mFlagGated = gatedBit;
     if (gatedBit != 0) {
-        SetCurrentFunc(HiddenFromInit(), 0);
+        SetCurrentFunc(GetAdvanceHiddenStateFromTryInitOnCreate(), 0);
     } else {
-        SetCurrentFunc(MovingFromInit(), 0);
+        SetCurrentFunc(GetAdvanceMovingStateFromTryInitOnCreate(), 0);
     }
     return 1;
 }

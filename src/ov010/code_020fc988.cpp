@@ -118,7 +118,7 @@ inline SlotPlayerFn SlotPlayer::GetAdvanceFallFromAdvanceTreeClimbSecond() {
     return &SlotPlayer::AdvanceFall;
 }
 
-inline SlotPlayerFn SlotPlayer::GetAdvanceWallJumpFromTryStartWallSlideOrJumpThird() {
+inline SlotPlayerFn SlotPlayer::GetAdvanceWallJumpFromTryStartWallSlideOrJumpRightTimer() {
     return &SlotPlayer::AdvanceWallJump;
 }
 
@@ -244,7 +244,7 @@ inline SlotPlayerFn SlotPlayer::GetAdvanceSpinJumpFromTryEnterSpinJumpWithParams
     return &SlotPlayer::AdvanceSpinJump;
 }
 
-inline SlotPlayerVoidNoArgFn SlotPlayer::GetSetupExitPipeLeftFromSetupByEntranceTypeSecond() {
+inline SlotPlayerVoidNoArgFn SlotPlayer::GetSetupExitPipeLeftForEntranceType18() {
     return &SlotPlayer::SetupExitPipeLeft;
 }
 
@@ -486,15 +486,15 @@ inline SlotPlayerFn SlotPlayer::GetAdvanceGroundMoveFromStartEntranceBehindLayer
     return &SlotPlayer::AdvanceGroundMove;
 }
 
-inline SlotPlayerVoidNoArgFn SlotPlayer::GetStartDefaultActionAtDepthZeroFromStartActionByEntranceTypeFirst() {
+inline SlotPlayerVoidNoArgFn SlotPlayer::GetStartDefaultActionAtDepthZeroForEntranceType0() {
     return &SlotPlayer::StartDefaultActionAtDepthZero;
 }
 
-inline SlotPlayerVoidNoArgFn SlotPlayer::GetStartDefaultActionAtDepthZeroFromStartActionByEntranceTypeSecond() {
+inline SlotPlayerVoidNoArgFn SlotPlayer::GetStartDefaultActionAtDepthZeroForEntranceType1() {
     return &SlotPlayer::StartDefaultActionAtDepthZero;
 }
 
-inline SlotPlayerVoidNoArgFn SlotPlayer::GetStartExitFirstDoorFromStartActionByEntranceTypeFirst() {
+inline SlotPlayerVoidNoArgFn SlotPlayer::GetStartExitFirstDoorForEntranceType2() {
     return &SlotPlayer::StartExitFirstDoor;
 }
 
@@ -537,11 +537,11 @@ const PowerBoundsSet gPowerBoundsSetRows1256 = {{
     {0x300009, 0x10000, 0x1000, 0x2000},
 }};
 
-inline SlotPlayerVoidNoArgFn SlotPlayer::GetStartDefaultActionAtDepthZeroFromStartActionByEntranceTypeFourth() {
+inline SlotPlayerVoidNoArgFn SlotPlayer::GetStartDefaultActionAtDepthZeroForEntranceType9() {
     return &SlotPlayer::StartDefaultActionAtDepthZero;
 }
 
-inline SlotPlayerVoidNoArgFn SlotPlayer::GetStartDefaultActionAtDepthZeroFromStartActionByEntranceTypeFifth() {
+inline SlotPlayerVoidNoArgFn SlotPlayer::GetStartDefaultActionAtDepthZeroForEntranceType10() {
     return &SlotPlayer::StartDefaultActionAtDepthZero;
 }
 
@@ -549,7 +549,7 @@ inline SlotPlayerFn SlotPlayer::GetAdvanceGroundMoveFromAdvancePowerRevert() {
     return &SlotPlayer::AdvanceGroundMove;
 }
 
-inline SlotPlayerVoidNoArgFn SlotPlayer::GetStartExitFirstDoorFromStartActionByEntranceTypeSecond() {
+inline SlotPlayerVoidNoArgFn SlotPlayer::GetStartExitFirstDoorForEntranceType12() {
     return &SlotPlayer::StartExitFirstDoor;
 }
 
@@ -606,19 +606,19 @@ inline SlotPlayerVoidNoArgFn SlotPlayer::GetSetupExitFirstDoor() {
     return &SlotPlayer::SetupExitFirstDoor;
 }
 
-inline SlotPlayerVoidNoArgFn SlotPlayer::GetSetupExitPipeUpFromSetupByEntranceTypeFirst() {
+inline SlotPlayerVoidNoArgFn SlotPlayer::GetSetupExitPipeUpForEntranceType3() {
     return &SlotPlayer::SetupExitPipeUp;
 }
 
-inline SlotPlayerVoidNoArgFn SlotPlayer::GetSetupExitPipeDownFromSetupByEntranceTypeFirst() {
+inline SlotPlayerVoidNoArgFn SlotPlayer::GetSetupExitPipeDownForEntranceType4() {
     return &SlotPlayer::SetupExitPipeDown;
 }
 
-inline SlotPlayerVoidNoArgFn SlotPlayer::GetSetupExitPipeLeftFromSetupByEntranceTypeFirst() {
+inline SlotPlayerVoidNoArgFn SlotPlayer::GetSetupExitPipeLeftForEntranceType5() {
     return &SlotPlayer::SetupExitPipeLeft;
 }
 
-inline SlotPlayerVoidNoArgFn SlotPlayer::GetSetupExitPipeRightFromSetupByEntranceTypeFirst() {
+inline SlotPlayerVoidNoArgFn SlotPlayer::GetSetupExitPipeRightForEntranceType6() {
     return &SlotPlayer::SetupExitPipeRight;
 }
 
@@ -634,11 +634,11 @@ inline SlotPlayerVoidNoArgFn SlotPlayer::GetSetupExitSecondDoor() {
     return &SlotPlayer::SetupExitSecondDoor;
 }
 
-inline SlotPlayerVoidNoArgFn SlotPlayer::GetSetupExitPipeUpFromSetupByEntranceTypeSecond() {
+inline SlotPlayerVoidNoArgFn SlotPlayer::GetSetupExitPipeUpForEntranceType16() {
     return &SlotPlayer::SetupExitPipeUp;
 }
 
-inline SlotPlayerVoidNoArgFn SlotPlayer::GetSetupExitPipeDownFromSetupByEntranceTypeSecond() {
+inline SlotPlayerVoidNoArgFn SlotPlayer::GetSetupExitPipeDownForEntranceType17() {
     return &SlotPlayer::SetupExitPipeDown;
 }
 
@@ -646,7 +646,7 @@ inline SlotPlayerFn SlotPlayer::GetAdvanceGroundMoveFromStartStopInPlaceAction()
     return &SlotPlayer::AdvanceGroundMove;
 }
 
-inline SlotPlayerVoidNoArgFn SlotPlayer::GetSetupExitPipeRightFromSetupByEntranceTypeSecond() {
+inline SlotPlayerVoidNoArgFn SlotPlayer::GetSetupExitPipeRightForEntranceType19() {
     return &SlotPlayer::SetupExitPipeRight;
 }
 
@@ -842,11 +842,11 @@ inline SlotPlayerFn SlotPlayer::GetAdvanceHangFromAdvanceGroundPound() {
     return &SlotPlayer::AdvanceHang;
 }
 
-inline SlotPlayerFn SlotPlayer::GetAdvanceBlueShellSlideFromAdvanceGroundPoundFirst() {
+inline SlotPlayerFn SlotPlayer::GetAdvanceBlueShellSlideFromAdvanceGroundPoundDiveStep() {
     return &SlotPlayer::AdvanceBlueShellSlide;
 }
 
-inline SlotPlayerFn SlotPlayer::GetAdvanceSlipFromAdvanceGroundPoundFirst() {
+inline SlotPlayerFn SlotPlayer::GetAdvanceSlipFromAdvanceGroundPoundDiveStep() {
     return &SlotPlayer::AdvanceSlip;
 }
 
@@ -862,7 +862,7 @@ inline SlotPlayerFn SlotPlayer::GetAdvanceGroundMoveFromAdvanceGroundPound() {
     return &SlotPlayer::AdvanceGroundMove;
 }
 
-inline SlotPlayerFn SlotPlayer::GetAdvanceSlipFromAdvanceGroundPoundSecond() {
+inline SlotPlayerFn SlotPlayer::GetAdvanceSlipFromAdvanceGroundPoundStopStep() {
     return &SlotPlayer::AdvanceSlip;
 }
 
@@ -874,7 +874,7 @@ inline SlotPlayerFn SlotPlayer::GetAdvanceTreeOrRopeClimbFromTryEnterAttachedSta
     return &SlotPlayer::AdvanceTreeOrRopeClimb;
 }
 
-inline SlotPlayerFn SlotPlayer::GetAdvanceBlueShellSlideFromAdvanceGroundPoundThird() {
+inline SlotPlayerFn SlotPlayer::GetAdvanceBlueShellSlideFromAdvanceGroundPoundStopStepOnSlideSlope() {
     return &SlotPlayer::AdvanceBlueShellSlide;
 }
 
@@ -963,7 +963,7 @@ inline SlotPlayerFn SlotPlayer::GetAdvanceWallSlide() {
     return &SlotPlayer::AdvanceWallSlide;
 }
 
-inline SlotPlayerFn SlotPlayer::GetAdvanceBlueShellSlideFromAdvanceGroundPoundSecond() {
+inline SlotPlayerFn SlotPlayer::GetAdvanceBlueShellSlideFromAdvanceGroundPoundStopStepNoDownKey() {
     return &SlotPlayer::AdvanceBlueShellSlide;
 }
 
@@ -975,7 +975,7 @@ inline SlotPlayerFn SlotPlayer::GetAdvanceFallFromAdvanceAddProjectileFirst() {
     return &SlotPlayer::AdvanceFall;
 }
 
-inline SlotPlayerFn SlotPlayer::GetAdvanceWallJumpFromTryStartWallSlideOrJumpFirst() {
+inline SlotPlayerFn SlotPlayer::GetAdvanceWallJumpFromTryStartWallSlideOrJumpSideContact() {
     return &SlotPlayer::AdvanceWallJump;
 }
 
@@ -1027,11 +1027,11 @@ inline SlotPlayerFn SlotPlayer::GetAdvanceGroundMoveFromAdvanceBuriedDamageSecon
     return &SlotPlayer::AdvanceGroundMove;
 }
 
-inline SlotPlayerFn SlotPlayer::GetAdvanceFacingReversalFromStartReversalByKeyOrGroundMoveFirst() {
+inline SlotPlayerFn SlotPlayer::GetAdvanceFacingReversalFromStartReversalByKeyOrGroundMoveForLeftKey() {
     return &SlotPlayer::AdvanceFacingReversal;
 }
 
-inline SlotPlayerFn SlotPlayer::GetAdvanceFacingReversalFromStartReversalByKeyOrGroundMoveSecond() {
+inline SlotPlayerFn SlotPlayer::GetAdvanceFacingReversalFromStartReversalByKeyOrGroundMoveForRightKey() {
     return &SlotPlayer::AdvanceFacingReversal;
 }
 
@@ -1238,7 +1238,7 @@ inline SlotPlayerFn SlotPlayer::GetAdvanceFallFromAdvanceTreeOrRopeClimbSecond()
     return &SlotPlayer::AdvanceFall;
 }
 
-inline SlotPlayerVoidNoArgFn SlotPlayer::GetStartDefaultActionAtDepthZeroFromStartActionByEntranceTypeThird() {
+inline SlotPlayerVoidNoArgFn SlotPlayer::GetStartDefaultActionAtDepthZeroForEntranceType8() {
     return &SlotPlayer::StartDefaultActionAtDepthZero;
 }
 
@@ -1471,7 +1471,7 @@ inline SlotPlayerFn SlotPlayer::GetAdvanceDeathAtFixedDepthFromTryStartDamageRea
     return &SlotPlayer::AdvanceDeathAtFixedDepth;
 }
 
-inline SlotPlayerFn SlotPlayer::GetAdvanceDeathFromTryStartDamageReactionSecond() {
+inline SlotPlayerFn SlotPlayer::GetAdvanceDeathFromTryStartDamageReactionDefaultKindPower0Or4() {
     return &SlotPlayer::AdvanceDeath;
 }
 
@@ -1541,11 +1541,11 @@ inline SlotPlayerFn SlotPlayer::GetAdvanceDeathAtFixedDepthFromStartDeathAtFixed
     return &SlotPlayer::AdvanceDeathAtFixedDepth;
 }
 
-inline SlotPlayerFn SlotPlayer::GetAdvancePlaceAtEntranceFromRemoveLifeAndStartActionFirst() {
+inline SlotPlayerFn SlotPlayer::GetAdvancePlaceAtEntranceFromRemoveLifeAndStartActionInLinkSession() {
     return &SlotPlayer::AdvancePlaceAtEntrance;
 }
 
-inline SlotPlayerFn SlotPlayer::GetAdvancePlaceAtEntranceFromRemoveLifeAndStartActionSecond() {
+inline SlotPlayerFn SlotPlayer::GetAdvancePlaceAtEntranceFromRemoveLifeAndStartActionNoLinkSession() {
     return &SlotPlayer::AdvancePlaceAtEntrance;
 }
 
@@ -1671,7 +1671,7 @@ inline SlotPlayerFn SlotPlayer::GetAdvanceGroundMoveFromAdvanceEShockThenDamageF
     return &SlotPlayer::AdvanceGroundMove;
 }
 
-inline SlotPlayerFn SlotPlayer::GetAdvanceDeathFromTryStartDamageReactionFirst() {
+inline SlotPlayerFn SlotPlayer::GetAdvanceDeathFromTryStartDamageReactionKind5() {
     return &SlotPlayer::AdvanceDeath;
 }
 
@@ -1679,7 +1679,7 @@ inline SlotPlayerFn SlotPlayer::GetAdvanceGroundMoveFromAdvanceAddProjectileSeco
     return &SlotPlayer::AdvanceGroundMove;
 }
 
-inline SlotPlayerFn SlotPlayer::GetAdvanceWallJumpFromTryStartWallSlideOrJumpSecond() {
+inline SlotPlayerFn SlotPlayer::GetAdvanceWallJumpFromTryStartWallSlideOrJumpLeftTimer() {
     return &SlotPlayer::AdvanceWallJump;
 }
 
@@ -5578,7 +5578,7 @@ inline SlotPlayerFn SlotPlayer::GetAdvanceFallFromAdvanceTreeOrRopeClimbThird() 
     return &SlotPlayer::AdvanceFall;
 }
 
-inline SlotPlayerVoidNoArgFn SlotPlayer::GetStartDefaultActionAtDepthZeroFromStartActionByEntranceTypeSixth() {
+inline SlotPlayerVoidNoArgFn SlotPlayer::GetStartDefaultActionAtDepthZeroForEntranceType11() {
     return &SlotPlayer::StartDefaultActionAtDepthZero;
 }
 
@@ -5600,19 +5600,19 @@ inline SlotPlayerFn SlotPlayer::GetAdvanceGroundMoveFromStartPowerChange() {
 
 void SlotPlayer::StartActionByEntranceType(u8 entranceType) {
     static SlotPlayerVoidNoArgFn startFuncs[22] = {
-        GetStartDefaultActionAtDepthZeroFromStartActionByEntranceTypeFirst(),
-        GetStartDefaultActionAtDepthZeroFromStartActionByEntranceTypeSecond(),
-        GetStartExitFirstDoorFromStartActionByEntranceTypeFirst(),
+        GetStartDefaultActionAtDepthZeroForEntranceType0(),
+        GetStartDefaultActionAtDepthZeroForEntranceType1(),
+        GetStartExitFirstDoorForEntranceType2(),
         GetStartExitPipeUp(),
         GetStartExitPipeDown(),
         GetStartExitPipeLeft(),
         GetStartExitPipeRight(),
         GetStartDefaultActionAndJump(),
-        GetStartDefaultActionAtDepthZeroFromStartActionByEntranceTypeThird(),
-        GetStartDefaultActionAtDepthZeroFromStartActionByEntranceTypeFourth(),
-        GetStartDefaultActionAtDepthZeroFromStartActionByEntranceTypeFifth(),
-        GetStartDefaultActionAtDepthZeroFromStartActionByEntranceTypeSixth(),
-        GetStartExitFirstDoorFromStartActionByEntranceTypeSecond(),
+        GetStartDefaultActionAtDepthZeroForEntranceType8(),
+        GetStartDefaultActionAtDepthZeroForEntranceType9(),
+        GetStartDefaultActionAtDepthZeroForEntranceType10(),
+        GetStartDefaultActionAtDepthZeroForEntranceType11(),
+        GetStartExitFirstDoorForEntranceType12(),
         GetStartEntranceBehindLayer(),
         GetStartExitWithoutDoor(),
         GetStartExitSecondDoor(),
@@ -5654,10 +5654,10 @@ void SlotPlayer::SetupByEntranceType(u8 entranceType) {
         0,
         0,
         GetSetupExitFirstDoor(),
-        GetSetupExitPipeUpFromSetupByEntranceTypeFirst(),
-        GetSetupExitPipeDownFromSetupByEntranceTypeFirst(),
-        GetSetupExitPipeLeftFromSetupByEntranceTypeFirst(),
-        GetSetupExitPipeRightFromSetupByEntranceTypeFirst(),
+        GetSetupExitPipeUpForEntranceType3(),
+        GetSetupExitPipeDownForEntranceType4(),
+        GetSetupExitPipeLeftForEntranceType5(),
+        GetSetupExitPipeRightForEntranceType6(),
         0,
         0,
         0,
@@ -5667,10 +5667,10 @@ void SlotPlayer::SetupByEntranceType(u8 entranceType) {
         GetStopAndPlaceBehindLayer(),
         GetSetupExitWithoutDoor(),
         GetSetupExitSecondDoor(),
-        GetSetupExitPipeUpFromSetupByEntranceTypeSecond(),
-        GetSetupExitPipeDownFromSetupByEntranceTypeSecond(),
-        GetSetupExitPipeLeftFromSetupByEntranceTypeSecond(),
-        GetSetupExitPipeRightFromSetupByEntranceTypeSecond(),
+        GetSetupExitPipeUpForEntranceType16(),
+        GetSetupExitPipeDownForEntranceType17(),
+        GetSetupExitPipeLeftForEntranceType18(),
+        GetSetupExitPipeRightForEntranceType19(),
         GetSetupEntranceRise(),
         GetSetupPeaPlantEntrance(),
     };
@@ -8780,9 +8780,9 @@ BOOL SlotPlayer::AdvanceGroundPound(s32 startsAtHalt) {
                             if (func_ov010_02111f78_inline(this, SLOT_PLAYER_STATE_POWER_BLUE_SHELL)) {
                                 s32 currentMoveSpeed = mMoveSpeed;
                                 mMoveSpeed = currentMoveSpeed < 0 ? -0x2c00 : 0x2c00;
-                                SetCurrentFunc(GetAdvanceBlueShellSlideFromAdvanceGroundPoundFirst(), 0);
+                                SetCurrentFunc(GetAdvanceBlueShellSlideFromAdvanceGroundPoundDiveStep(), 0);
                             } else {
-                                SetCurrentFunc(GetAdvanceSlipFromAdvanceGroundPoundFirst(), 0);
+                                SetCurrentFunc(GetAdvanceSlipFromAdvanceGroundPoundDiveStep(), 0);
                             }
                             return TRUE;
                         }
@@ -8816,7 +8816,7 @@ BOOL SlotPlayer::AdvanceGroundPound(s32 startsAtHalt) {
                 case SLOT_PLAYER_GROUND_POUND_STEP_STOP:
                     if (IsDownKeyDownWrapper() == 0) {
                         if (func_ov010_02111f78_inline(this, SLOT_PLAYER_STATE_POWER_BLUE_SHELL)) {
-                            SetCurrentFunc(GetAdvanceBlueShellSlideFromAdvanceGroundPoundSecond(), 0);
+                            SetCurrentFunc(GetAdvanceBlueShellSlideFromAdvanceGroundPoundStopStepNoDownKey(), 0);
                             return TRUE;
                         }
                         if (IsAnimationAtEnd() != 0) {
@@ -8844,9 +8844,10 @@ BOOL SlotPlayer::AdvanceGroundPound(s32 startsAtHalt) {
                                 if (func_ov010_02111f78_inline(this, SLOT_PLAYER_STATE_POWER_BLUE_SHELL)) {
                                     s32 currentMoveSpeed = mMoveSpeed;
                                     mMoveSpeed = currentMoveSpeed < 0 ? -0x2c00 : 0x2c00;
-                                    SetCurrentFunc(GetAdvanceBlueShellSlideFromAdvanceGroundPoundThird(), 0);
+                                    SetCurrentFunc(GetAdvanceBlueShellSlideFromAdvanceGroundPoundStopStepOnSlideSlope(),
+                                                   0);
                                 } else {
-                                    SetCurrentFunc(GetAdvanceSlipFromAdvanceGroundPoundSecond(), 0);
+                                    SetCurrentFunc(GetAdvanceSlipFromAdvanceGroundPoundStopStep(), 0);
                                 }
                                 return TRUE;
                             }
@@ -10088,12 +10089,14 @@ void StartReversalByKeyOrGroundMove(SlotPlayer *slotPlayer, s32 funcArgument, s3
         slotPlayer->mMoveSpeed > 0) {
         slotPlayer->mFacing = FACING_LEFT;
         slotPlayer->mRotation.mAngleY = slotPlayer->ComputeFacingAngle(0);
-        slotPlayer->SetCurrentFunc(SlotPlayer::GetAdvanceFacingReversalFromStartReversalByKeyOrGroundMoveFirst(), 0);
+        slotPlayer->SetCurrentFunc(SlotPlayer::GetAdvanceFacingReversalFromStartReversalByKeyOrGroundMoveForLeftKey(),
+                                   0);
     } else if (((ReactiveObject *) slotPlayer)->IsRightKeyDown() != 0 && slotPlayer->mFacing != FACING_RIGHT &&
                slotPlayer->mMoveSpeed < 0) {
         slotPlayer->mFacing = FACING_RIGHT;
         slotPlayer->mRotation.mAngleY = slotPlayer->ComputeFacingAngle(1);
-        slotPlayer->SetCurrentFunc(SlotPlayer::GetAdvanceFacingReversalFromStartReversalByKeyOrGroundMoveSecond(), 0);
+        slotPlayer->SetCurrentFunc(SlotPlayer::GetAdvanceFacingReversalFromStartReversalByKeyOrGroundMoveForRightKey(),
+                                   0);
     } else {
         slotPlayer->SetCurrentFunc(SlotPlayer::GetAdvanceGroundMoveFromStartReversalByKeyOrGroundMove(),
                                    (s32) &funcArgument);
@@ -15074,7 +15077,7 @@ BOOL SlotPlayer::TryStartDamageReaction(ColliderObject *other, s32 c, s32 d, s32
                 SetActionFunc(GetAdvanceDeathAfterPowerChange(), 0);
                 break;
             case 5:
-                SetActionFunc(GetAdvanceDeathFromTryStartDamageReactionFirst(), 0);
+                SetActionFunc(GetAdvanceDeathFromTryStartDamageReactionKind5(), 0);
                 break;
             case 6:
                 SetActionFunc(GetAdvanceDeathAtFixedDepthFromTryStartDamageReaction(), 0);
@@ -15082,7 +15085,7 @@ BOOL SlotPlayer::TryStartDamageReaction(ColliderObject *other, s32 c, s32 d, s32
             default: {
                 s32 power = mPower;
                 if (power == 0 || power == 4) {
-                    SetActionFunc(GetAdvanceDeathFromTryStartDamageReactionSecond(), 0);
+                    SetActionFunc(GetAdvanceDeathFromTryStartDamageReactionDefaultKindPower0Or4(), 0);
                 } else {
                     ((ReactiveObject *) this)->RemoveCoinsCreateSecondPickupCoin(0, 0);
                     RequestPowerOneForListedPowers();
@@ -15265,13 +15268,13 @@ void SlotPlayer::RemoveLifeAndStartAction() {
             return;
         }
         UnlinkObjectIfLinked();
-        SetActionFunc(GetAdvancePlaceAtEntranceFromRemoveLifeAndStartActionFirst(), 1);
+        SetActionFunc(GetAdvancePlaceAtEntranceFromRemoveLifeAndStartActionInLinkSession(), 1);
     } else {
         if (RemoveLifeOnce() == 0) {
             return;
         }
         UnlinkObjectIfLinked();
-        SetActionFunc(GetAdvancePlaceAtEntranceFromRemoveLifeAndStartActionSecond(), 1);
+        SetActionFunc(GetAdvancePlaceAtEntranceFromRemoveLifeAndStartActionNoLinkSession(), 1);
     }
 }
 
@@ -16518,7 +16521,7 @@ BOOL SlotPlayer::TryStartWallSlideOrJump() {
                 }
                 if ((mPrevContactFlags & SLOT_PLAYER_STATE_CONTACT_FLAG_NEGATIVE_Y_BLOCKED) == 0 &&
                     IsJumpKeyPressed() != 0) {
-                    SetCurrentFunc(GetAdvanceWallJumpFromTryStartWallSlideOrJumpFirst(), 0);
+                    SetCurrentFunc(GetAdvanceWallJumpFromTryStartWallSlideOrJumpSideContact(), 0);
                     return TRUE;
                 }
             }
@@ -16526,12 +16529,12 @@ BOOL SlotPlayer::TryStartWallSlideOrJump() {
         if ((mPrevContactFlags & SLOT_PLAYER_STATE_CONTACT_FLAG_NEGATIVE_Y_BLOCKED) == 0 && IsJumpKeyPressed() != 0) {
             if (mWallJumpLeftTimer != 0) {
                 mFacing = FACING_LEFT;
-                SetCurrentFunc(GetAdvanceWallJumpFromTryStartWallSlideOrJumpSecond(), 0);
+                SetCurrentFunc(GetAdvanceWallJumpFromTryStartWallSlideOrJumpLeftTimer(), 0);
                 return TRUE;
             }
             if (mWallJumpRightTimer != 0) {
                 mFacing = FACING_RIGHT;
-                SetCurrentFunc(GetAdvanceWallJumpFromTryStartWallSlideOrJumpThird(), 0);
+                SetCurrentFunc(GetAdvanceWallJumpFromTryStartWallSlideOrJumpRightTimer(), 0);
                 return TRUE;
             }
         }

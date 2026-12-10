@@ -6419,7 +6419,7 @@ s32 data_ov000_020cae04[2];
 s32 data_ov000_020caddc[2];
 u16 gQuadGridTileList[4] = {0x93, 0x94, 0x29, 0xffff};
 s32 gViewWidth[2];
-inline RandomTileValueFn TileMapView::ReplaceSixTileValuesAtRandomForScreen13Func() {
+inline RandomTileValueFn TileMapView::ReplaceSixTileValuesAtRandomForTableIndex13Func() {
     return &TileMapView::ReplaceSixTileValuesAtRandom;
 }
 s32 gSlotRightBounds[2];
@@ -6427,16 +6427,16 @@ s32 data_ov000_020cadcc[2];
 s32 gSurfaceHeights[2];
 s32 gScrollEdgeY[2];
 s32 gViewLeft[2];
-inline RandomTileValueFn TileMapView::ReplaceSixTileValuesAtRandomForScreen33Func() {
+inline RandomTileValueFn TileMapView::ReplaceSixTileValuesAtRandomForTableIndex33Func() {
     return &TileMapView::ReplaceSixTileValuesAtRandom;
 }
-inline RandomTileValueFn TileMapView::ReplaceTileValueFromSixAndFourTableAtRandomForScreen66Func() {
+inline RandomTileValueFn TileMapView::ReplaceTileValueFromSixAndFourTableAtRandomForTableIndex66Func() {
     return &TileMapView::func_ov000_020b5810;
 }
-inline TileMapViewVoidNoArgFn TileMapView::CycleIndexEveryEightCallsForScreen53Func() {
+inline TileMapViewVoidNoArgFn TileMapView::CycleIndexEveryEightCallsForTableIndex53Func() {
     return &TileMapView::CycleIndexEveryEightCalls;
 }
-inline RandomTileValueFn TileMapView::ReplaceTileValueFromTileMapViewTableAtRandomForScreen2Func() {
+inline RandomTileValueFn TileMapView::ReplaceTileValueFromTileMapViewTableAtRandomForTableIndex2Func() {
     return &TileMapView::func_ov000_020b585c;
 }
 inline TileMapViewIndexFn TileMapView::RefreshBg1FromTopAndBg1ControlFunc() {
@@ -6445,31 +6445,31 @@ inline TileMapViewIndexFn TileMapView::RefreshBg1FromTopAndBg1ControlFunc() {
 inline TileMapViewVoidNoArgFn TileMapView::CycleBg1FourTileImagesFunc() {
     return &TileMapView::CycleBg1FourTileImages;
 }
-inline RandomTileValueFn TileMapView::ReplaceTileValueFromSixAndFourTableAtRandomForScreen60Func() {
+inline RandomTileValueFn TileMapView::ReplaceTileValueFromSixAndFourTableAtRandomForTableIndex60Func() {
     return &TileMapView::func_ov000_020b5810;
 }
 u8 *gSavedBg3ScreenBySlot[2];
 s32 gScrollEdgeX[2];
-inline RandomTileValueFn TileMapView::ReplaceFourTileValuesAtRandomForScreen25Func() {
+inline RandomTileValueFn TileMapView::ReplaceFourTileValuesAtRandomForTableIndex25Func() {
     return &TileMapView::ReplaceFourTileValuesAtRandom;
 }
 inline TileMapViewIndexFn TileMapView::RefreshBg3FromTopCopyHalvesFunc() {
     return &TileMapView::RefreshBg3FromTopCopyHalves;
 }
-inline RandomTileValueFn TileMapView::ReplaceFourTileValuesAtRandomForScreen24Func() {
+inline RandomTileValueFn TileMapView::ReplaceFourTileValuesAtRandomForTableIndex24Func() {
     return &TileMapView::ReplaceFourTileValuesAtRandom;
 }
 s32 gZoom[2];
-inline RandomTileValueFn TileMapView::ReplaceTileValueFromSixAndFourTableAtRandomForScreen64Func() {
+inline RandomTileValueFn TileMapView::ReplaceTileValueFromSixAndFourTableAtRandomForTableIndex64Func() {
     return &TileMapView::func_ov000_020b5810;
 }
 inline TileMapViewVoidNoArgFn TileMapView::CycleBg3ThreeTileImageSetFunc() {
     return &TileMapView::CycleBg3ThreeTileImageSet;
 }
-inline RandomTileValueFn TileMapView::ReplaceThreeTileValuesAtRandomForScreen54Func() {
+inline RandomTileValueFn TileMapView::ReplaceThreeTileValuesAtRandomForTableIndex54Func() {
     return &TileMapView::ReplaceThreeTileValuesAtRandom;
 }
-inline RandomTileValueFn TileMapView::ReplaceSixTileValuesAtRandomForScreen34Func() {
+inline RandomTileValueFn TileMapView::ReplaceSixTileValuesAtRandomForTableIndex34Func() {
     return &TileMapView::ReplaceSixTileValuesAtRandom;
 }
 inline TileMapViewIndexFn TileMapView::RefreshBg1FromBottomAndBg1ControlFunc() {
@@ -6480,7 +6480,7 @@ u16 gBg3SequenceLengths[4] = {0x16, 0x10, 0x2, 0x0};
 inline TileMapViewVoidNoArgFn TileMapView::CycleBg1FiveTileImageSetFunc() {
     return &TileMapView::CycleBg1FiveTileImageSet;
 }
-inline RandomTileValueFn TileMapView::ReplaceSixTileValuesAtRandomForScreen16Func() {
+inline RandomTileValueFn TileMapView::ReplaceSixTileValuesAtRandomForTableIndex16Func() {
     return &TileMapView::ReplaceSixTileValuesAtRandom;
 }
 inline TileMapViewIndexFn TileMapView::RefreshBg1FromBottomFunc() {
@@ -6491,13 +6491,13 @@ s32 gBottomBoundOverrides[2];
 inline TileMapViewIndexFn TileMapView::TileMapViewRefreshBg1FromBottomFunc() {
     return &TileMapView::TileMapViewRefreshBg1FromBottom;
 }
-inline RandomTileValueFn TileMapView::ReplaceSixTileValuesAtRandomForScreen0Func() {
+inline RandomTileValueFn TileMapView::ReplaceSixTileValuesAtRandomForTableIndex0Func() {
     return &TileMapView::ReplaceSixTileValuesAtRandom;
 }
-inline RandomTileValueFn TileMapView::ReplaceSixTileValuesAtRandomForScreen50Func() {
+inline RandomTileValueFn TileMapView::ReplaceSixTileValuesAtRandomForTableIndex50Func() {
     return &TileMapView::ReplaceSixTileValuesAtRandom;
 }
-inline RandomTileValueFn TileMapView::ReplaceSixTileValuesAtRandomForScreen38Func() {
+inline RandomTileValueFn TileMapView::ReplaceSixTileValuesAtRandomForTableIndex38Func() {
     return &TileMapView::ReplaceSixTileValuesAtRandom;
 }
 inline TileMapViewVoidNoArgFn TileMapView::CycleBg3FiveTileImageSetForScreen45Func() {
@@ -6518,31 +6518,31 @@ inline TileMapViewVoidNoArgFn TileMapView::CycleBg1SixTileImageSetFunc() {
 inline TileMapViewVoidNoArgFn TileMapView::CycleBg3FourTileImagesFunc() {
     return &TileMapView::CycleBg3FourTileImages;
 }
-inline RandomTileValueFn TileMapView::ReplaceTileValueFromTileMapViewTableAtRandomForScreen52Func() {
+inline RandomTileValueFn TileMapView::ReplaceTileValueFromTileMapViewTableAtRandomForTableIndex52Func() {
     return &TileMapView::func_ov000_020b585c;
 }
 inline TileMapViewVoidNoArgFn TileMapView::CycleBg3FiveTileImageSetForScreen41Func() {
     return &TileMapView::CycleBg3FiveTileImageSet;
 }
-inline RandomTileValueFn TileMapView::ReplaceTileValueFromSixAndFourTableAtRandomForScreen9Func() {
+inline RandomTileValueFn TileMapView::ReplaceTileValueFromSixAndFourTableAtRandomForTableIndex9Func() {
     return &TileMapView::func_ov000_020b5810;
 }
-inline RandomTileValueFn TileMapView::ReplaceSixTileValuesAtRandomForScreen8Func() {
+inline RandomTileValueFn TileMapView::ReplaceSixTileValuesAtRandomForTableIndex8Func() {
     return &TileMapView::ReplaceSixTileValuesAtRandom;
 }
-inline RandomTileValueFn TileMapView::ReplaceTileValueFromTileMapViewTableAtRandomForScreen57Func() {
+inline RandomTileValueFn TileMapView::ReplaceTileValueFromTileMapViewTableAtRandomForTableIndex57Func() {
     return &TileMapView::func_ov000_020b585c;
 }
 inline TileMapViewVoidNoArgFn TileMapView::CycleFourBgPalettesForHandler1Func() {
     return &TileMapView::CycleFourBgPalettes;
 }
-inline RandomTileValueFn TileMapView::ReplaceTileValueFromTileMapViewTableAtRandomForScreen6Func() {
+inline RandomTileValueFn TileMapView::ReplaceTileValueFromTileMapViewTableAtRandomForTableIndex6Func() {
     return &TileMapView::func_ov000_020b585c;
 }
-inline RandomTileValueFn TileMapView::ReplaceSixAndHighTileValuesAtRandomForScreen36Func() {
+inline RandomTileValueFn TileMapView::ReplaceSixAndHighTileValuesAtRandomForTableIndex36Func() {
     return &TileMapView::ReplaceSixAndHighTileValuesAtRandom;
 }
-inline TileMapViewVoidNoArgFn TileMapView::CycleIndexEveryEightCallsForScreen20Func() {
+inline TileMapViewVoidNoArgFn TileMapView::CycleIndexEveryEightCallsForTableIndex20Func() {
     return &TileMapView::CycleIndexEveryEightCalls;
 }
 inline TileMapViewVoidNoArgFn TileMapView::AdvanceBg2ImagePhasesFunc() {
@@ -6554,19 +6554,19 @@ inline TileMapViewVoidNoArgFn TileMapView::CycleBg2SixTileImagesFunc() {
 inline TileMapViewIndexFn TileMapView::TileMapViewRefreshBg3FromBottomFunc() {
     return &TileMapView::TileMapViewRefreshBg3FromBottom;
 }
-inline RandomTileValueFn TileMapView::ReplaceSixAndHighTileValuesAtRandomForScreen3Func() {
+inline RandomTileValueFn TileMapView::ReplaceSixAndHighTileValuesAtRandomForTableIndex3Func() {
     return &TileMapView::ReplaceSixAndHighTileValuesAtRandom;
 }
-inline RandomTileValueFn TileMapView::ReplaceSixTileValuesAtRandomForScreen31Func() {
+inline RandomTileValueFn TileMapView::ReplaceSixTileValuesAtRandomForTableIndex31Func() {
     return &TileMapView::ReplaceSixTileValuesAtRandom;
 }
 inline TileMapViewIndexFn TileMapView::RefreshBg1FromTopFunc() {
     return &TileMapView::RefreshBg1FromTop;
 }
-inline RandomTileValueFn TileMapView::ReplaceSixAndHighTileValuesAtRandomForScreen73Func() {
+inline RandomTileValueFn TileMapView::ReplaceSixAndHighTileValuesAtRandomForTableIndex73Func() {
     return &TileMapView::ReplaceSixAndHighTileValuesAtRandom;
 }
-inline RandomTileValueFn TileMapView::ReplaceSixTileValuesAtRandomForScreen75Func() {
+inline RandomTileValueFn TileMapView::ReplaceSixTileValuesAtRandomForTableIndex75Func() {
     return &TileMapView::ReplaceSixTileValuesAtRandom;
 }
 s32 gLeftScrollBounds[2];
@@ -6582,10 +6582,10 @@ inline TileMapViewVoidNoArgFn TileMapView::CycleTwoBgPalettesFunc() {
 inline TileMapViewVoidNoArgFn TileMapView::AdvanceBg3ImageSequenceForScreen16Func() {
     return &TileMapView::AdvanceBg3ImageSequence;
 }
-inline RandomTileValueFn TileMapView::ReplaceTileValueFromTileMapViewTableAtRandomForScreen53Func() {
+inline RandomTileValueFn TileMapView::ReplaceTileValueFromTileMapViewTableAtRandomForTableIndex53Func() {
     return &TileMapView::func_ov000_020b585c;
 }
-inline RandomTileValueFn TileMapView::ReplaceSixTileValuesAtRandomForScreen12Func() {
+inline RandomTileValueFn TileMapView::ReplaceSixTileValuesAtRandomForTableIndex12Func() {
     return &TileMapView::ReplaceSixTileValuesAtRandom;
 }
 inline TileMapViewVoidNoArgFn TileMapView::CycleFourBgPalettesForHandler2Func() {
@@ -6597,7 +6597,7 @@ inline TileMapViewIndexFn TileMapView::ApproachZeroOffsetsFunc() {
 inline TileMapViewIndexFn TileMapView::ToggleMirrorAndBuildScreenFunc() {
     return &TileMapView::ToggleMirrorAndBuildScreen;
 }
-inline RandomTileValueFn TileMapView::ReplaceSixTileValuesAtRandomForScreen56Func() {
+inline RandomTileValueFn TileMapView::ReplaceSixTileValuesAtRandomForTableIndex56Func() {
     return &TileMapView::ReplaceSixTileValuesAtRandom;
 }
 inline TileMapViewIndexFn TileMapView::AdvanceRotationAndStartSoundFunc() {
@@ -6605,19 +6605,19 @@ inline TileMapViewIndexFn TileMapView::AdvanceRotationAndStartSoundFunc() {
 }
 u16 gFlagFadeStepFrames[4] = {0x10, 0x4, 0x4, 0x10};
 u16 gBg3FourTileImageOffsets[4] = {0x0, 0x6, 0x20, 0x26};
-inline RandomTileValueFn TileMapView::ReplaceTileValueFromSixAndFourTableAtRandomForScreen48Func() {
+inline RandomTileValueFn TileMapView::ReplaceTileValueFromSixAndFourTableAtRandomForTableIndex48Func() {
     return &TileMapView::func_ov000_020b5810;
 }
-inline RandomTileValueFn TileMapView::ReplaceFourHighTileValuesAtRandomForScreen17Func() {
+inline RandomTileValueFn TileMapView::ReplaceFourHighTileValuesAtRandomForTableIndex17Func() {
     return &TileMapView::ReplaceFourHighTileValuesAtRandom;
 }
 inline TileMapViewVoidNoArgFn TileMapView::AdvanceBg3ImageSequenceForScreen15Func() {
     return &TileMapView::AdvanceBg3ImageSequence;
 }
-inline TileMapViewVoidNoArgFn TileMapView::CycleIndexEveryEightCallsForScreen2Func() {
+inline TileMapViewVoidNoArgFn TileMapView::CycleIndexEveryEightCallsForTableIndex2Func() {
     return &TileMapView::CycleIndexEveryEightCalls;
 }
-inline RandomTileValueFn TileMapView::ReplaceSixTileValuesAtRandomForScreen40Func() {
+inline RandomTileValueFn TileMapView::ReplaceSixTileValuesAtRandomForTableIndex40Func() {
     return &TileMapView::ReplaceSixTileValuesAtRandom;
 }
 inline TileMapViewIndexFn TileMapView::StartMirrorTransitionIfChangedFunc() {
@@ -6626,22 +6626,22 @@ inline TileMapViewIndexFn TileMapView::StartMirrorTransitionIfChangedFunc() {
 inline TileMapViewVoidNoArgFn TileMapView::CycleBg1ThreeTileImageSetHighForScreen39Func() {
     return &TileMapView::CycleBg1ThreeTileImageSetHigh;
 }
-inline RandomTileValueFn TileMapView::ReplaceFourHighTileValuesAtRandomForScreen28Func() {
+inline RandomTileValueFn TileMapView::ReplaceFourHighTileValuesAtRandomForTableIndex28Func() {
     return &TileMapView::ReplaceFourHighTileValuesAtRandom;
 }
 inline TileMapViewIndexFn TileMapView::EnterRotationStateFunc() {
     return &TileMapView::EnterRotationState;
 }
-inline RandomTileValueFn TileMapView::ReplaceFourHighTileValuesAtRandomForScreen26Func() {
+inline RandomTileValueFn TileMapView::ReplaceFourHighTileValuesAtRandomForTableIndex26Func() {
     return &TileMapView::ReplaceFourHighTileValuesAtRandom;
 }
-inline TileMapViewVoidNoArgFn TileMapView::CycleIndexEveryEightCallsForScreen52Func() {
+inline TileMapViewVoidNoArgFn TileMapView::CycleIndexEveryEightCallsForTableIndex52Func() {
     return &TileMapView::CycleIndexEveryEightCalls;
 }
-inline RandomTileValueFn TileMapView::ReplaceSixTileValuesAtRandomForScreen37Func() {
+inline RandomTileValueFn TileMapView::ReplaceSixTileValuesAtRandomForTableIndex37Func() {
     return &TileMapView::ReplaceSixTileValuesAtRandom;
 }
-inline TileMapViewVoidNoArgFn TileMapView::CycleIndexEveryEightCallsForScreen47Func() {
+inline TileMapViewVoidNoArgFn TileMapView::CycleIndexEveryEightCallsForTableIndex47Func() {
     return &TileMapView::CycleIndexEveryEightCalls;
 }
 inline TileMapViewIndexFn TileMapView::RefreshBg3FromBottomCopyHalvesFunc() {
@@ -6651,7 +6651,7 @@ inline TileMapViewIndexFn TileMapView::RefreshBg3FromTopFunc() {
     return &TileMapView::RefreshBg3FromTop;
 }
 u8 gFlagFadeMasks[4] = {0x1, 0x2, 0x4, 0x0};
-inline RandomTileValueFn TileMapView::ReplaceThreeTileValuesAtRandomForScreen19Func() {
+inline RandomTileValueFn TileMapView::ReplaceThreeTileValuesAtRandomForTableIndex19Func() {
     return &TileMapView::ReplaceThreeTileValuesAtRandom;
 }
 u8 data_ov000_020cac9c;
@@ -6685,14 +6685,14 @@ LineScrollRow gBg1LineScrollRowsKind21[4] = {
     {0x7fff, {}, 0x1000, 0x0, {}},
 };
 s32 gHorizontalScrollOffset;
-inline RandomTileValueFn TileMapView::ReplaceSixTileValuesAtRandomForScreen14Func() {
+inline RandomTileValueFn TileMapView::ReplaceSixTileValuesAtRandomForTableIndex14Func() {
     return &TileMapView::ReplaceSixTileValuesAtRandom;
 }
-inline TileMapViewVoidNoArgFn TileMapView::CycleIndexEveryEightCallsForScreen6Func() {
+inline TileMapViewVoidNoArgFn TileMapView::CycleIndexEveryEightCallsForTableIndex6Func() {
     return &TileMapView::CycleIndexEveryEightCalls;
 }
 u8 gNegativeYBlockedLatch[2];
-inline RandomTileValueFn TileMapView::ReplaceThreeTileValuesAtRandomForScreen11Func() {
+inline RandomTileValueFn TileMapView::ReplaceThreeTileValuesAtRandomForTableIndex11Func() {
     return &TileMapView::ReplaceThreeTileValuesAtRandom;
 }
 u32 gTileImageFileIds[76] = {
@@ -6922,7 +6922,7 @@ u16 gColumnBitMasks[16] = {
 u16 gBg1FourTileImageOffsets[8] = {
     0x0, 0x4, 0x8, 0xc, 0x40, 0x44, 0x48, 0x4c,
 };
-inline RandomTileValueFn TileMapView::ReplaceSixAndHighTileValuesAtRandomForScreen35Func() {
+inline RandomTileValueFn TileMapView::ReplaceSixAndHighTileValuesAtRandomForTableIndex35Func() {
     return &TileMapView::ReplaceSixAndHighTileValuesAtRandom;
 }
 u16 gTileValueTable[140] = {
@@ -6948,7 +6948,7 @@ u16 gBg1SixTileImageOffsets[8] = {
     0x0, 0x4, 0x8, 0xc, 0x60, 0x64, 0x68, 0x6c,
 };
 u16 gGlobalTimerRemaining;
-inline RandomTileValueFn TileMapView::ReplaceSixTileValuesAtRandomForScreen27Func() {
+inline RandomTileValueFn TileMapView::ReplaceSixTileValuesAtRandomForTableIndex27Func() {
     return &TileMapView::ReplaceSixTileValuesAtRandom;
 }
 inline TileMapViewVoidNoArgFn TileMapView::CycleBg1ThreeTileImageSetHighForScreen32Func() {
@@ -7082,15 +7082,11 @@ u8 data_ov000_020cacd0[2];
 TileMapViewVoidNoArgFn gFileAndHandlerTableHandlers[76] = {
     0,
     TileMapView::CycleBg2SixTileImagesFunc(),
-    TileMapView::CycleIndexEveryEightCallsForScreen2Func(),
+    TileMapView::CycleIndexEveryEightCallsForTableIndex2Func(),
     0,
     0,
     0,
-    TileMapView::CycleIndexEveryEightCallsForScreen6Func(),
-    0,
-    0,
-    0,
-    0,
+    TileMapView::CycleIndexEveryEightCallsForTableIndex6Func(),
     0,
     0,
     0,
@@ -7100,7 +7096,11 @@ TileMapViewVoidNoArgFn gFileAndHandlerTableHandlers[76] = {
     0,
     0,
     0,
-    TileMapView::CycleIndexEveryEightCallsForScreen20Func(),
+    0,
+    0,
+    0,
+    0,
+    TileMapView::CycleIndexEveryEightCallsForTableIndex20Func(),
     0,
     0,
     TileMapView::AdvanceFlagFadeImagesAndBg3CycleFunc(),
@@ -7127,13 +7127,13 @@ TileMapViewVoidNoArgFn gFileAndHandlerTableHandlers[76] = {
     0,
     0,
     0,
-    TileMapView::CycleIndexEveryEightCallsForScreen47Func(),
+    TileMapView::CycleIndexEveryEightCallsForTableIndex47Func(),
     0,
     0,
     0,
     0,
-    TileMapView::CycleIndexEveryEightCallsForScreen52Func(),
-    TileMapView::CycleIndexEveryEightCallsForScreen53Func(),
+    TileMapView::CycleIndexEveryEightCallsForTableIndex52Func(),
+    TileMapView::CycleIndexEveryEightCallsForTableIndex53Func(),
     0,
     0,
     0,
@@ -7265,7 +7265,7 @@ TileMapViewVoidNoArgFn gBg3ScreenHandlers[76] = {
     0,
     0,
 };
-inline RandomTileValueFn TileMapView::ReplaceThreeTileValuesAtRandomForScreen51Func() {
+inline RandomTileValueFn TileMapView::ReplaceThreeTileValuesAtRandomForTableIndex51Func() {
     return &TileMapView::ReplaceThreeTileValuesAtRandom;
 }
 LineScrollRow gBg1LineScrollRowsKind11[3] = {
@@ -7365,7 +7365,7 @@ LineScrollRow gBg3LineScrollRowsKind8[3] = {
     {0x158, {}, 0x200, 0x3, {}},
     {0x7fff, {}, 0x1000, 0x0, {}},
 };
-inline RandomTileValueFn TileMapView::ReplaceTileValueFromTileMapViewTableAtRandomForScreen5Func() {
+inline RandomTileValueFn TileMapView::ReplaceTileValueFromTileMapViewTableAtRandomForTableIndex5Func() {
     return &TileMapView::func_ov000_020b585c;
 }
 LineScrollRow gBg1LineScrollRowsKind12[3] = {
@@ -7387,82 +7387,82 @@ u8 gQuadGridValuesTile70[144] = {
     0x3c, 0x3b, 0x0,  0x0,  0x0,  0x0,  0x1d, 0x1e, 0x21, 0x24, 0x23, 0x26, 0x31, 0x32, 0x33, 0x38, 0x37, 0x3a,
 };
 RandomTileValueFn gRandomTileValueHandlers[76] = {
-    TileMapView::ReplaceSixTileValuesAtRandomForScreen0Func(),
+    TileMapView::ReplaceSixTileValuesAtRandomForTableIndex0Func(),
     0,
-    TileMapView::ReplaceTileValueFromTileMapViewTableAtRandomForScreen2Func(),
-    TileMapView::ReplaceSixAndHighTileValuesAtRandomForScreen3Func(),
+    TileMapView::ReplaceTileValueFromTileMapViewTableAtRandomForTableIndex2Func(),
+    TileMapView::ReplaceSixAndHighTileValuesAtRandomForTableIndex3Func(),
     0,
-    TileMapView::ReplaceTileValueFromTileMapViewTableAtRandomForScreen5Func(),
-    TileMapView::ReplaceTileValueFromTileMapViewTableAtRandomForScreen6Func(),
+    TileMapView::ReplaceTileValueFromTileMapViewTableAtRandomForTableIndex5Func(),
+    TileMapView::ReplaceTileValueFromTileMapViewTableAtRandomForTableIndex6Func(),
     0,
-    TileMapView::ReplaceSixTileValuesAtRandomForScreen8Func(),
-    TileMapView::ReplaceTileValueFromSixAndFourTableAtRandomForScreen9Func(),
-    TileMapView::ReplaceTileValueFromSixAndFourTableAtRandomForScreen10Func(),
-    TileMapView::ReplaceThreeTileValuesAtRandomForScreen11Func(),
-    TileMapView::ReplaceSixTileValuesAtRandomForScreen12Func(),
-    TileMapView::ReplaceSixTileValuesAtRandomForScreen13Func(),
-    TileMapView::ReplaceSixTileValuesAtRandomForScreen14Func(),
-    TileMapView::ReplaceSixTileValuesAtRandomForScreen15Func(),
-    TileMapView::ReplaceSixTileValuesAtRandomForScreen16Func(),
-    TileMapView::ReplaceFourHighTileValuesAtRandomForScreen17Func(),
+    TileMapView::ReplaceSixTileValuesAtRandomForTableIndex8Func(),
+    TileMapView::ReplaceTileValueFromSixAndFourTableAtRandomForTableIndex9Func(),
+    TileMapView::ReplaceTileValueFromSixAndFourTableAtRandomForTableIndex10Func(),
+    TileMapView::ReplaceThreeTileValuesAtRandomForTableIndex11Func(),
+    TileMapView::ReplaceSixTileValuesAtRandomForTableIndex12Func(),
+    TileMapView::ReplaceSixTileValuesAtRandomForTableIndex13Func(),
+    TileMapView::ReplaceSixTileValuesAtRandomForTableIndex14Func(),
+    TileMapView::ReplaceSixTileValuesAtRandomForTableIndex15Func(),
+    TileMapView::ReplaceSixTileValuesAtRandomForTableIndex16Func(),
+    TileMapView::ReplaceFourHighTileValuesAtRandomForTableIndex17Func(),
     0,
-    TileMapView::ReplaceThreeTileValuesAtRandomForScreen19Func(),
-    TileMapView::ReplaceTileValueFromSixAndFourTableAtRandomForScreen20Func(),
-    0,
-    0,
-    0,
-    TileMapView::ReplaceFourTileValuesAtRandomForScreen24Func(),
-    TileMapView::ReplaceFourTileValuesAtRandomForScreen25Func(),
-    TileMapView::ReplaceFourHighTileValuesAtRandomForScreen26Func(),
-    TileMapView::ReplaceSixTileValuesAtRandomForScreen27Func(),
-    TileMapView::ReplaceFourHighTileValuesAtRandomForScreen28Func(),
-    0,
-    0,
-    TileMapView::ReplaceSixTileValuesAtRandomForScreen31Func(),
-    0,
-    TileMapView::ReplaceSixTileValuesAtRandomForScreen33Func(),
-    TileMapView::ReplaceSixTileValuesAtRandomForScreen34Func(),
-    TileMapView::ReplaceSixAndHighTileValuesAtRandomForScreen35Func(),
-    TileMapView::ReplaceSixAndHighTileValuesAtRandomForScreen36Func(),
-    TileMapView::ReplaceSixTileValuesAtRandomForScreen37Func(),
-    TileMapView::ReplaceSixTileValuesAtRandomForScreen38Func(),
-    0,
-    TileMapView::ReplaceSixTileValuesAtRandomForScreen40Func(),
+    TileMapView::ReplaceThreeTileValuesAtRandomForTableIndex19Func(),
+    TileMapView::ReplaceTileValueFromSixAndFourTableAtRandomForTableIndex20Func(),
     0,
     0,
     0,
+    TileMapView::ReplaceFourTileValuesAtRandomForTableIndex24Func(),
+    TileMapView::ReplaceFourTileValuesAtRandomForTableIndex25Func(),
+    TileMapView::ReplaceFourHighTileValuesAtRandomForTableIndex26Func(),
+    TileMapView::ReplaceSixTileValuesAtRandomForTableIndex27Func(),
+    TileMapView::ReplaceFourHighTileValuesAtRandomForTableIndex28Func(),
     0,
     0,
+    TileMapView::ReplaceSixTileValuesAtRandomForTableIndex31Func(),
     0,
+    TileMapView::ReplaceSixTileValuesAtRandomForTableIndex33Func(),
+    TileMapView::ReplaceSixTileValuesAtRandomForTableIndex34Func(),
+    TileMapView::ReplaceSixAndHighTileValuesAtRandomForTableIndex35Func(),
+    TileMapView::ReplaceSixAndHighTileValuesAtRandomForTableIndex36Func(),
+    TileMapView::ReplaceSixTileValuesAtRandomForTableIndex37Func(),
+    TileMapView::ReplaceSixTileValuesAtRandomForTableIndex38Func(),
     0,
-    TileMapView::ReplaceTileValueFromSixAndFourTableAtRandomForScreen48Func(),
-    0,
-    TileMapView::ReplaceSixTileValuesAtRandomForScreen50Func(),
-    TileMapView::ReplaceThreeTileValuesAtRandomForScreen51Func(),
-    TileMapView::ReplaceTileValueFromTileMapViewTableAtRandomForScreen52Func(),
-    TileMapView::ReplaceTileValueFromTileMapViewTableAtRandomForScreen53Func(),
-    TileMapView::ReplaceThreeTileValuesAtRandomForScreen54Func(),
-    0,
-    TileMapView::ReplaceSixTileValuesAtRandomForScreen56Func(),
-    TileMapView::ReplaceTileValueFromTileMapViewTableAtRandomForScreen57Func(),
-    0,
-    0,
-    TileMapView::ReplaceTileValueFromSixAndFourTableAtRandomForScreen60Func(),
-    0,
-    0,
-    0,
-    TileMapView::ReplaceTileValueFromSixAndFourTableAtRandomForScreen64Func(),
-    0,
-    TileMapView::ReplaceTileValueFromSixAndFourTableAtRandomForScreen66Func(),
+    TileMapView::ReplaceSixTileValuesAtRandomForTableIndex40Func(),
     0,
     0,
     0,
     0,
     0,
     0,
-    TileMapView::ReplaceSixAndHighTileValuesAtRandomForScreen73Func(),
     0,
-    TileMapView::ReplaceSixTileValuesAtRandomForScreen75Func(),
+    TileMapView::ReplaceTileValueFromSixAndFourTableAtRandomForTableIndex48Func(),
+    0,
+    TileMapView::ReplaceSixTileValuesAtRandomForTableIndex50Func(),
+    TileMapView::ReplaceThreeTileValuesAtRandomForTableIndex51Func(),
+    TileMapView::ReplaceTileValueFromTileMapViewTableAtRandomForTableIndex52Func(),
+    TileMapView::ReplaceTileValueFromTileMapViewTableAtRandomForTableIndex53Func(),
+    TileMapView::ReplaceThreeTileValuesAtRandomForTableIndex54Func(),
+    0,
+    TileMapView::ReplaceSixTileValuesAtRandomForTableIndex56Func(),
+    TileMapView::ReplaceTileValueFromTileMapViewTableAtRandomForTableIndex57Func(),
+    0,
+    0,
+    TileMapView::ReplaceTileValueFromSixAndFourTableAtRandomForTableIndex60Func(),
+    0,
+    0,
+    0,
+    TileMapView::ReplaceTileValueFromSixAndFourTableAtRandomForTableIndex64Func(),
+    0,
+    TileMapView::ReplaceTileValueFromSixAndFourTableAtRandomForTableIndex66Func(),
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    TileMapView::ReplaceSixAndHighTileValuesAtRandomForTableIndex73Func(),
+    0,
+    TileMapView::ReplaceSixTileValuesAtRandomForTableIndex75Func(),
 };
 LineScrollRow gBg3LineScrollRowsKind14[3] = {
     {0x27, {}, 0x400, 0x2, {}},
@@ -7477,10 +7477,10 @@ u32 gTileFlagFileIds[76] = {
     0x53, 0x53,       0x39,       0x45,       0x3f, 0x5d,       0x65, 0x48, 0x3a, 0x63,       0x62,       0x52, 0x3b,
     0x53, 0x3b,       0x4b,       0x4b,       0x4b, 0x4b,       0x4b, 0x4b, 0x33, 0x4a,       0xc204004d,
 };
-inline RandomTileValueFn TileMapView::ReplaceSixTileValuesAtRandomForScreen15Func() {
+inline RandomTileValueFn TileMapView::ReplaceSixTileValuesAtRandomForTableIndex15Func() {
     return &TileMapView::ReplaceSixTileValuesAtRandom;
 }
-inline RandomTileValueFn TileMapView::ReplaceTileValueFromSixAndFourTableAtRandomForScreen10Func() {
+inline RandomTileValueFn TileMapView::ReplaceTileValueFromSixAndFourTableAtRandomForTableIndex10Func() {
     return &TileMapView::func_ov000_020b5810;
 }
 LineScrollRow gBg3LineScrollRowsKind7[1] = {
@@ -7516,7 +7516,7 @@ TileMapViewIndexFn gMirrorTransitionStateHandlers[5] = {
     TileMapView::ToggleMirrorAndBuildScreenFunc(),
 };
 s32 gLeftBoundOverrides[2];
-inline RandomTileValueFn TileMapView::ReplaceTileValueFromSixAndFourTableAtRandomForScreen20Func() {
+inline RandomTileValueFn TileMapView::ReplaceTileValueFromSixAndFourTableAtRandomForTableIndex20Func() {
     return &TileMapView::func_ov000_020b5810;
 }
 TileMapView *gTileMapView;

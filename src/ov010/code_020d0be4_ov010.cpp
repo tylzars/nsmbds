@@ -34,7 +34,7 @@ u16 gMatTexPlttBaseAddend;
 ProcessKindRecord gContentChildRecord = {{CreateContentChild, 0x20, 0x2d}, LoadContentFiles};
 ProcessKindRecord gContentObjectRecord = {{CreateContentObject, 0x1f, 0x2c}, LoadContentFiles};
 
-inline ContentObjectFn ContentObject::GetGrowTileTrailFromTryInitOnCreateSecond() {
+inline ContentObjectFn ContentObject::GetGrowTileTrailFromTryInitOnCreateInMode10() {
     return &ContentObject::AdvanceGrowTileTrail;
 }
 
@@ -58,27 +58,27 @@ inline ContentObjectFn ContentObject::GetRunFromDropUntilContact() {
     return &ContentObject::AdvanceRun;
 }
 
-inline ContentObjectFn ContentObject::GetFallPulseThenResetByKindFromTryInitOnCreateSecond() {
+inline ContentObjectFn ContentObject::GetFallPulseThenResetByKindFromTryInitOnCreateAfterModeBlocks() {
     return &ContentObject::AdvanceFallPulseThenResetByKind;
 }
 
-inline ContentObjectFn ContentObject::GetFallPulseThenResetByKindFromTryInitOnCreateFirst() {
+inline ContentObjectFn ContentObject::GetFallPulseThenResetByKindFromTryInitOnCreateInMode5() {
     return &ContentObject::AdvanceFallPulseThenResetByKind;
 }
 
-inline ContentObjectFn ContentObject::GetDropInFromAboveFromTryInitOnCreateFirst() {
+inline ContentObjectFn ContentObject::GetDropInFromAboveFromTryInitOnCreateInMode5() {
     return &ContentObject::AdvanceDropInFromAbove;
 }
 
-inline ContentObjectFn ContentObject::GetLaunchFromTryInitOnCreateSecond() {
+inline ContentObjectFn ContentObject::GetLaunchFromTryInitOnCreateAfterModeBlocks() {
     return &ContentObject::AdvanceLaunch;
 }
 
-inline ContentObjectFn ContentObject::GetDropInFromAboveFromTryInitOnCreateSecond() {
+inline ContentObjectFn ContentObject::GetDropInFromAboveFromTryInitOnCreateViewRelative() {
     return &ContentObject::AdvanceDropInFromAbove;
 }
 
-inline ContentObjectFn ContentObject::GetDropInFromAboveFromTryInitOnCreateThird() {
+inline ContentObjectFn ContentObject::GetDropInFromAboveFromTryInitOnCreateInitBit80() {
     return &ContentObject::AdvanceDropInFromAbove;
 }
 
@@ -102,7 +102,7 @@ inline ContentObjectFn ContentObject::GetUntilParentFlagFromRiseIntoPlace() {
     return &ContentObject::AdvanceUntilParentFlag;
 }
 
-inline ContentObjectFn ContentObject::GetGrowTileTrailFromTryInitOnCreateFirst() {
+inline ContentObjectFn ContentObject::GetGrowTileTrailFromTryInitOnCreateInMode18() {
     return &ContentObject::AdvanceGrowTileTrail;
 }
 
@@ -146,7 +146,7 @@ inline ContentObjectFn ContentObject::GetFlyUntilPlayerContactFromInitPrizeKind(
     return &ContentObject::AdvanceFlyUntilPlayerContact;
 }
 
-inline ContentObjectFn ContentObject::GetLaunchFromTryInitOnCreateFirst() {
+inline ContentObjectFn ContentObject::GetLaunchFromTryInitOnCreateInMode5() {
     return &ContentObject::AdvanceLaunch;
 }
 
@@ -1752,7 +1752,7 @@ BOOL ContentObject::TryInitOnCreate() {
         mHomePos.mY = mPos.y + 0x80000;
         mHeightLimited = 1;
         mDirection = 2;
-        SetHandlerFunc(GetGrowTileTrailFromTryInitOnCreateFirst());
+        SetHandlerFunc(GetGrowTileTrailFromTryInitOnCreateInMode18());
         mDrawFlags = 0x20;
         mUnk_5cf = 0;
         mGroupMask &= ~4;
@@ -1770,7 +1770,7 @@ BOOL ContentObject::TryInitOnCreate() {
         mHomePos.mX = mPos.x;
         mHomePos.mY = mPos.y + 0x8000;
         mModelVisible = 1;
-        SetHandlerFunc(GetGrowTileTrailFromTryInitOnCreateSecond());
+        SetHandlerFunc(GetGrowTileTrailFromTryInitOnCreateInMode10());
         mDrawFlags = 0x20;
         if (initBit80 != 0) {
             mHandlerFuncStep = 2;
@@ -1819,7 +1819,7 @@ BOOL ContentObject::TryInitOnCreate() {
         if (initBit80 != 0) {
             mModelAndAnimation.StartAnimation(1, 0, 0x1000, 0);
             mPos.y = -0x20000 - gViewTop[mSlotIndex];
-            SetHandlerFunc(GetDropInFromAboveFromTryInitOnCreateFirst());
+            SetHandlerFunc(GetDropInFromAboveFromTryInitOnCreateInMode5());
             mModelVisible = 0;
         } else if (mStartVariant == 1) {
             mStartKind = 3;
@@ -1835,12 +1835,12 @@ BOOL ContentObject::TryInitOnCreate() {
             mVelocity.x = gRunSpeedByFacing[mFacing];
             return TRUE;
         } else if (mStartKind == 5) {
-            SetHandlerFunc(GetLaunchFromTryInitOnCreateFirst());
+            SetHandlerFunc(GetLaunchFromTryInitOnCreateInMode5());
             mModelVisible = 0;
             mVelocity.y = 0x4000;
             mVelocity.x = gRunSpeedByFacing[mFacing];
         } else if (mStartKind == 6) {
-            SetHandlerFunc(GetFallPulseThenResetByKindFromTryInitOnCreateFirst());
+            SetHandlerFunc(GetFallPulseThenResetByKindFromTryInitOnCreateInMode5());
             mModelVisible = 0;
             mVelocity.y = -0x4000;
             mVelocity.x = gRunSpeedByFacing[mFacing];
@@ -1855,7 +1855,7 @@ BOOL ContentObject::TryInitOnCreate() {
     }
     if (mViewRelative != 0) {
         mViewRelativePosX = mPos.x - gViewLeft[mSlotIndex];
-        SetHandlerFunc(GetDropInFromAboveFromTryInitOnCreateSecond());
+        SetHandlerFunc(GetDropInFromAboveFromTryInitOnCreateViewRelative());
         mDrawFlags = 0;
         return TRUE;
     }
@@ -1868,7 +1868,7 @@ BOOL ContentObject::TryInitOnCreate() {
     }
     if (initBit80 != 0) {
         mPos.y = -0x20000 - gViewTop[mSlotIndex];
-        SetHandlerFunc(GetDropInFromAboveFromTryInitOnCreateThird());
+        SetHandlerFunc(GetDropInFromAboveFromTryInitOnCreateInitBit80());
         mDrawFlags = 0;
         return TRUE;
     }
@@ -1925,13 +1925,13 @@ BOOL ContentObject::TryInitOnCreate() {
         return TRUE;
     }
     if (mStartKind == 5) {
-        SetHandlerFunc(GetLaunchFromTryInitOnCreateSecond());
+        SetHandlerFunc(GetLaunchFromTryInitOnCreateAfterModeBlocks());
         mVelocity.y = 0x4000;
         mVelocity.x = gRunSpeedByFacing[mFacing];
         return TRUE;
     }
     if (mStartKind == 6) {
-        SetHandlerFunc(GetFallPulseThenResetByKindFromTryInitOnCreateSecond());
+        SetHandlerFunc(GetFallPulseThenResetByKindFromTryInitOnCreateAfterModeBlocks());
         mVelocity.y = -0x4000;
         mVelocity.x = gRunSpeedByFacing[mFacing];
         return TRUE;

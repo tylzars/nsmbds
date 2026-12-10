@@ -55,31 +55,31 @@ inline RoundBannerFn RoundBanner::InitRecordAndYOnCreate() {
     return &RoundBanner::InitRecordAndY;
 }
 
-inline RoundBannerFn RoundBanner::NopDrawForStart() {
+inline RoundBannerFn RoundBanner::NopDrawForState0() {
     return &RoundBanner::NopDraw;
 }
 
-inline RoundBannerFn RoundBanner::DrawAtPositionForSlideIn() {
+inline RoundBannerFn RoundBanner::DrawAtPositionForState1() {
     return &RoundBanner::DrawAtPosition;
 }
 
-inline RoundBannerFn RoundBanner::DrawWithStretchForDropIn() {
+inline RoundBannerFn RoundBanner::DrawWithStretchForState2() {
     return &RoundBanner::DrawWithStretch;
 }
 
-inline RoundBannerFn RoundBanner::DrawAtScreenCenterForScaleIn() {
+inline RoundBannerFn RoundBanner::DrawAtScreenCenterForState3() {
     return &RoundBanner::DrawAtScreenCenter;
 }
 
-inline RoundBannerFn RoundBanner::DrawAtCenterXForRecordAndY() {
+inline RoundBannerFn RoundBanner::DrawAtCenterXForState4() {
     return &RoundBanner::DrawAtCenterX;
 }
 
-inline RoundBannerFn RoundBanner::DrawAtPositionForSlideInWithHold() {
+inline RoundBannerFn RoundBanner::DrawAtPositionForState5() {
     return &RoundBanner::DrawAtPosition;
 }
 
-inline RoundBannerFn RoundBanner::DrawWithStretchForDropInWithHold() {
+inline RoundBannerFn RoundBanner::DrawWithStretchForState6() {
     return &RoundBanner::DrawWithStretch;
 }
 
@@ -149,13 +149,9 @@ s32 RoundBanner::Release() {
 void RoundBanner::NotifyEndRequested() {}
 
 s32 RoundBanner::DrawObject() {
-    static RoundBannerFn handlers[7] = {NopDrawForStart(),
-                                        DrawAtPositionForSlideIn(),
-                                        DrawWithStretchForDropIn(),
-                                        DrawAtScreenCenterForScaleIn(),
-                                        DrawAtCenterXForRecordAndY(),
-                                        DrawAtPositionForSlideInWithHold(),
-                                        DrawWithStretchForDropInWithHold()};
+    static RoundBannerFn handlers[7] = {
+        NopDrawForState0(),       DrawAtPositionForState1(), DrawWithStretchForState2(), DrawAtScreenCenterForState3(),
+        DrawAtCenterXForState4(), DrawAtPositionForState5(), DrawWithStretchForState6()};
     (this->*handlers[mState])();
     return 1;
 }
