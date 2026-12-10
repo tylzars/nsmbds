@@ -84,7 +84,7 @@ void OS_InitThread(void) {
     data_02094384.mJoinQueue.mHead = 0;
     data_020942b4.mUnk_00 = 0;
     data_020942b4.mUnk_02 = 0;
-    *((Unk020942b4 **) (((OSSystemWork *) 0x027ffc00)->mUnk_398 + 8)) = &data_020942b4;
+    ((OSSystemWork *) 0x027ffc00)->mUnk_3a0 = &data_020942b4;
     OS_SetSwitchThreadCallback(0);
     OS_CreateThread(&OSi_IdleThread, (void (*)(u32)) OSi_IdleThreadProc, 0, data_02094444 + sizeof(data_02094444),
                     sizeof(data_02094444), 31);

@@ -85,7 +85,7 @@ s32 MB_Init(u32 buffer, MBUserInfo *user, u32 ggid, u32 tgid, u32 dmaNo) {
         tgid = WM_GetNextTgid();
     }
     h = OS_DisableInterrupts();
-    WM_DMA_NO = dmaNo;
+    gDmaNo = dmaNo;
     p_mbi_param = f;
     data_0209804c = g;
     MIi_CpuClear32(0, f, 0x1e00);
@@ -168,7 +168,7 @@ s32 MBi_StartCommon(void) {
     MBi_SetMaxScanTime(10);
     if (data_0209804c->mUnk_1320 == 0) {
         do {
-            a = WM_Initialize(wmBuf, p_mbi_param->mUnk_508, WM_DMA_NO);
+            a = WM_Initialize(wmBuf, p_mbi_param->mUnk_508, gDmaNo);
         } while (a == 4);
         if (a != 2) {
             return 8;

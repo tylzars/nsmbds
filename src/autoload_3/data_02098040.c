@@ -3,7 +3,7 @@
 #include "code_02078f50.h"
 #include "code_02074b6c.h"
 
-u16 WM_DMA_NO;
+u16 gDmaNo;
 Unk0209804c *data_0209804c;
 void *wmBuf;
 Unk02098048 *p_mbi_param;

@@ -90,7 +90,7 @@ void MBi_ChildCallback(WirelessMessage *a) {
                             f[e].mUnk_c0.mGameInfo = a->mGameInfo;
                             c = &b->mUnk_600[e];
                             DC_InvalidateRange(c, 0xc0);
-                            MI_DmaCopy16(WM_DMA_NO, b->mUnk_440, c, 0xc0);
+                            MI_DmaCopy16(gDmaNo, b->mUnk_440, c, 0xc0);
                             b->mUnk_5ec = e;
                             goto done;
                         }
@@ -101,7 +101,7 @@ void MBi_ChildCallback(WirelessMessage *a) {
                         MIi_CpuCopy16(a, &c->mUnk_c0, 0xb8);
                         c = &b->mUnk_600[e];
                         DC_InvalidateRange(c, 0xc0);
-                        MI_DmaCopy16(WM_DMA_NO, b->mUnk_440, c, 0xc0);
+                        MI_DmaCopy16(gDmaNo, b->mUnk_440, c, 0xc0);
                         b->mUnk_5ec = e;
                     }
                 done:

@@ -194,7 +194,9 @@ typedef union RTCRawData {
 
 // The shared system memory block both processors use: cartridge, boot, user, arena and clock info, ROM header, locks.
 typedef struct OSSystemWork {
-    /* 000 */ u8 mUnk_000[0x20];
+    /* 000 */ u8 mUnk_000[0x10];
+    /* 010 */ u16 mUnk_010;
+    /* 012 */ u8 mUnk_012[0xe];
     /* 020 */ u32 mUnk_020;
     /* 024 */ u8 mUnk_024[0xc];
     /* 030 */ CTRDGModuleInfo mCartridgeModuleInfo;
@@ -211,7 +213,9 @@ typedef struct OSSystemWork {
     /* 390 */ u32 mMicLastAddress;
     /* 394 */ u16 mMicSamplingData;
     /* 396 */ u16 mWmCallbackControl;
-    /* 398 */ u8 mUnk_398[0x10];
+    /* 398 */ u8 mUnk_398[8];
+    /* 3a0 */ struct Unk020942b4 *mUnk_3a0;
+    /* 3a4 */ u8 mUnk_3a4[4];
     /* 3a8 */ vu16 mButtonXY;
     /* 3aa */ u16 mTouchPanel[2];
     /* 3ae */ u8 mUnk_3ae[2];

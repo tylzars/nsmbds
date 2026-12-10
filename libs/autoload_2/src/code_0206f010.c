@@ -21,7 +21,7 @@ void CARDi_CheckPulledOutCore(u32 id) {
     u32 c;
     u32 *d;
 
-    if (*(u16 *) &SYSTEM_WORK->mUnk_000[0x10] == 0) {
+    if (SYSTEM_WORK->mUnk_010 == 0) {
         d = (u32 *) 0x027ff800;
     } else {
         d = (u32 *) SYSTEM_WORK;
