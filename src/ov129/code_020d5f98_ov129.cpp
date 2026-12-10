@@ -37,11 +37,21 @@ const Unk021155a4 data_ov129_02115594 = {1, 1, 1, 1};
 s32 gMultiReplacedValueCounts[6];
 
 const Unk0211554c gGroupStartPosYByPlayerCount = {0, -0x40000, -0x80000};
-void *gMultiDieImages[15] = {data_ov127_020b2d40.mUnk_00, data_ov127_020b2d40.mUnk_04, data_ov127_020b2d40.mUnk_08,
-                             data_ov127_020b2d40.mUnk_14, data_ov127_020b2d40.mUnk_18, data_ov127_020b2d40.mUnk_34,
-                             data_ov127_020b2d40.mUnk_38, data_ov127_020b2d40.mUnk_2c, data_ov127_020b2d40.mUnk_30,
-                             data_ov127_020b2d40.mUnk_1c, data_ov127_020b2d40.mUnk_20, data_ov127_020b2d40.mUnk_24,
-                             data_ov127_020b2d40.mUnk_28, data_ov127_020b2d40.mUnk_0c, data_ov127_020b2d40.mUnk_10};
+void *gMultiDieImages[15] = {gImageEntryLists.mUnk_00,
+                             gImageEntryLists.mSecondFrameEntries,
+                             gImageEntryLists.mThirdFrameEntries,
+                             gImageEntryLists.mUnk_14,
+                             gImageEntryLists.mUnk_18,
+                             gImageEntryLists.mUnk_34,
+                             gImageEntryLists.mUnk_38,
+                             gImageEntryLists.mUnk_2c,
+                             gImageEntryLists.mUnk_30,
+                             gImageEntryLists.mUnk_1c,
+                             gImageEntryLists.mUnk_20,
+                             gImageEntryLists.mUnk_24,
+                             gImageEntryLists.mUnk_28,
+                             gImageEntryLists.mUnk_0c,
+                             gImageEntryLists.mUnk_10};
 const Unk021155a4 data_ov129_021155a4 = {1, 1, 1, 1};
 const Unk021155c4 data_ov129_021155c4 = {0, 1, 2, 3, 4};
 u16 gMultiDieImageIndices[36] = {0, 0, 0, 0, 0, 0,   1, 2, 4, 3, 0,   1,   2, 6, 5, 0,   1,   2,
@@ -1466,9 +1476,9 @@ void UnkStruct_020d9000::DrawValueColumnAndConfirmButton() {
         return;
     }
     if (mPlayerDice[data_020887f0].DoesEveryDieHaveState(MULTI_DIE_STATE_SETTLE_AT_HOME_UNTIL_TAPPED) == 0) {
-        DrawEntriesOnLower(data_ov127_020b3320.mUnk_00, 128, 48, -1, -1);
+        DrawEntriesOnLower(gConfirmButtonEntries.mNotAllDiceHomeEntries, 128, 48, -1, -1);
     } else {
-        DrawEntriesOnLower(data_ov127_020b3320.mUnk_04, 128, 48, -1, -1);
+        DrawEntriesOnLower(gConfirmButtonEntries.mAllDiceHomeEntries, 128, 48, -1, -1);
     }
 }
 

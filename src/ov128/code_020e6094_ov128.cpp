@@ -1616,8 +1616,9 @@ void GridScene::DrawParticles() {
 
 inline GridScene::~GridScene() {}
 
-void *gCellEntries[6] = {data_ov127_020b3d54.mUnk_00, data_ov127_020b3d54.mUnk_04, data_ov127_020b3d54.mUnk_08,
-                         data_ov127_020b3d80.mUnk_00, data_ov127_020b3d80.mUnk_04, data_ov127_020b3d80.mUnk_08};
+void *gCellEntries[6] = {gCellZeroEntries.mStillEntries,      gCellZeroEntries.mSecondFrameEntries,
+                         gCellZeroEntries.mThirdFrameEntries, gCellOneEntries.mStillEntries,
+                         gCellOneEntries.mSecondFrameEntries, gCellOneEntries.mThirdFrameEntries};
 
 static inline Unk020e6094FnB func_ov128_020e8510_inline();
 static inline Unk020e6094FnB func_ov128_020e6b64_inline();

@@ -3,10 +3,10 @@
 #include "types.h"
 #include "main/code_0200bed4.h"
 
-typedef struct Unk020b2d40 {
+typedef struct ImageEntryLists {
     /* 00 */ void *mUnk_00;
-    /* 04 */ void *mUnk_04;
-    /* 08 */ void *mUnk_08;
+    /* 04 */ void *mSecondFrameEntries;
+    /* 08 */ void *mThirdFrameEntries;
     /* 0c */ void *mUnk_0c;
     /* 10 */ void *mUnk_10;
     /* 14 */ void *mUnk_14;
@@ -27,9 +27,9 @@ typedef struct Unk020b2d40 {
     /* 50 */ void *mUnk_50;
     /* 54 */ void *mUnk_54;
     /* 58 */ void *mUnk_58;
-    /* 5c */ void *mUnk_5c;
-    /* 60 */ void *mUnk_60;
-    /* 64 */ void *mUnk_64;
+    /* 5c */ void *mOpponentFirstFrameEntries;
+    /* 60 */ void *mOpponentSecondFrameEntries;
+    /* 64 */ void *mOpponentThirdFrameEntries;
     /* 68 */ void *mUnk_68;
     /* 6c */ void *mUnk_6c;
     /* 70 */ void *mUnk_70;
@@ -50,47 +50,47 @@ typedef struct Unk020b2d40 {
     /* ac */ void *mUnk_ac;
     /* b0 */ void *mUnk_b0;
     /* b4 */ void *mUnk_b4;
-} Unk020b2d40;
+} ImageEntryLists;
 
-typedef struct Unk020b3320 {
-    /* 00 */ void *mUnk_00;
-    /* 04 */ void *mUnk_04;
-} Unk020b3320;
+typedef struct ConfirmButtonEntries {
+    /* 00 */ void *mNotAllDiceHomeEntries;
+    /* 04 */ void *mAllDiceHomeEntries;
+} ConfirmButtonEntries;
 
-typedef struct Unk020b3d54 {
-    /* 00 */ void *mUnk_00;
-    /* 04 */ void *mUnk_04;
-    /* 08 */ void *mUnk_08;
-} Unk020b3d54;
+typedef struct CellZeroEntries {
+    /* 00 */ void *mStillEntries;
+    /* 04 */ void *mSecondFrameEntries;
+    /* 08 */ void *mThirdFrameEntries;
+} CellZeroEntries;
 
-typedef struct Unk020b3d80 {
-    /* 00 */ void *mUnk_00;
-    /* 04 */ void *mUnk_04;
-    /* 08 */ void *mUnk_08;
-} Unk020b3d80;
+typedef struct CellOneEntries {
+    /* 00 */ void *mStillEntries;
+    /* 04 */ void *mSecondFrameEntries;
+    /* 08 */ void *mThirdFrameEntries;
+} CellOneEntries;
 
-typedef struct Unk020b3f20 {
-    /* 00 */ void *mUnk_00;
-    /* 04 */ void *mUnk_04;
-} Unk020b3f20;
+typedef struct ChainHeadShrinkEntries {
+    /* 00 */ void *mHeadMoveShrinkEntries;
+    /* 04 */ void *mHeadReactionShrinkEntries;
+} ChainHeadShrinkEntries;
 
-typedef struct Unk020b49c4 {
-    /* 00 */ void *mUnk_00;
-    /* 04 */ void *mUnk_04;
-    /* 08 */ void *mUnk_08;
-    /* 0c */ void *mUnk_0c;
-} Unk020b49c4;
+typedef struct RisingGainEntries {
+    /* 00 */ void *mRiseFirstEntries;
+    /* 04 */ void *mRiseSecondEntries;
+    /* 08 */ void *mPressedFirstEntries;
+    /* 0c */ void *mPressedSecondEntries;
+} RisingGainEntries;
 
-typedef struct Unk020b4a14 {
-    /* 00 */ void *mUnk_00;
-    /* 04 */ void *mUnk_04;
-    /* 08 */ void *mUnk_08;
-    /* 0c */ void *mUnk_0c;
-    /* 10 */ void *mUnk_10;
-    /* 14 */ void *mUnk_14;
-    /* 18 */ void *mUnk_18;
-    /* 1c */ void *mUnk_1c;
-} Unk020b4a14;
+typedef struct RisingPenaltyEntries {
+    /* 00 */ void *mRiseFirstEntries;
+    /* 04 */ void *mRiseSecondEntries;
+    /* 08 */ void *mRiseThirdEntries;
+    /* 0c */ void *mRiseFourthEntries;
+    /* 10 */ void *mPressedFirstEntries;
+    /* 14 */ void *mPressedSecondEntries;
+    /* 18 */ void *mPressedThirdEntries;
+    /* 1c */ void *mPressedFourthEntries;
+} RisingPenaltyEntries;
 
 struct FrameSequenceRow;
 struct FrameSequenceTable;
@@ -249,7 +249,7 @@ extern s32 data_ov127_020b2ce0[];
 extern s32 data_ov127_020b2cf8[];
 extern s32 data_ov127_020b2d10[];
 extern s32 data_ov127_020b2d28[];
-extern Unk020b2d40 data_ov127_020b2d40;
+extern ImageEntryLists gImageEntryLists;
 
 extern s32 data_ov127_020b2df8[];
 extern s32 data_ov127_020b2e00[];
@@ -313,7 +313,7 @@ extern void *data_ov127_020b32c4[];
 extern void *data_ov127_020b32dc;
 extern s32 data_ov127_020b32e0[];
 
-extern Unk020b3320 data_ov127_020b3320;
+extern ConfirmButtonEntries gConfirmButtonEntries;
 extern s32 data_ov127_020b3328[];
 extern s32 data_ov127_020b33d8[];
 
@@ -425,12 +425,12 @@ extern s32 data_ov127_020b3cec[];
 
 extern s32 data_ov127_020b3d44[];
 extern s32 data_ov127_020b3d4c[];
-extern Unk020b3d54 data_ov127_020b3d54;
+extern CellZeroEntries gCellZeroEntries;
 extern s32 data_ov127_020b3d60[];
 
 extern s32 data_ov127_020b3d70[];
 extern s32 data_ov127_020b3d78[];
-extern Unk020b3d80 data_ov127_020b3d80;
+extern CellOneEntries gCellOneEntries;
 extern s32 data_ov127_020b3d8c[];
 extern s32 data_ov127_020b3d9c[];
 extern s32 data_ov127_020b3dac[];
@@ -476,7 +476,7 @@ extern s32 data_ov127_020b3f04[];
 extern s32 data_ov127_020b3f0c[];
 extern void *data_ov127_020b3f14[];
 
-extern Unk020b3f20 data_ov127_020b3f20;
+extern ChainHeadShrinkEntries gChainHeadShrinkEntries;
 extern s32 data_ov127_020b3f28[];
 extern s32 data_ov127_020b3f30[];
 extern s32 data_ov127_020b3f38[];
@@ -581,7 +581,7 @@ extern s32 data_ov127_020b4984[];
 extern s32 data_ov127_020b4994[];
 extern s32 data_ov127_020b49a4[];
 extern s32 data_ov127_020b49b4[];
-extern Unk020b49c4 data_ov127_020b49c4;
+extern RisingGainEntries gRisingGainEntries;
 
 extern s32 data_ov127_020b49d4[];
 extern s32 data_ov127_020b49dc[];
@@ -591,7 +591,7 @@ extern s32 data_ov127_020b49f4[];
 extern s32 data_ov127_020b49fc[];
 extern s32 data_ov127_020b4a04[];
 extern s32 data_ov127_020b4a0c[];
-extern Unk020b4a14 data_ov127_020b4a14;
+extern RisingPenaltyEntries gRisingPenaltyEntries;
 
 extern void *data_ov127_020b4a34[];
 extern s32 data_ov127_020b4a38[];

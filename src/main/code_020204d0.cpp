@@ -66,7 +66,7 @@ s32 LoadMarioMatTextureParams(void) {
     }
 
     m = PTR_AT(NNSG3dResMdl, (s = NNS_G3dGetMdlSet((NNSG3dResFileHeader *) func_02009c64(0xc52b06da, 1))),
-                   *((u32 *) ((u8 *) s + s->mDict.mOfsEntry + 12)));
+               *((u32 *) ((u8 *) s + s->mDict.mOfsEntry + 12)));
     t = func_020207f4_inline3(m);
     for (i = 0; i < t->mUnk_04.mNumEntry; i++) {
         b = func_020207f4_inline4(t, i);

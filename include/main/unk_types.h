@@ -161,9 +161,7 @@ extern u8 data_ov000_020ca87c;
 
 extern u8 data_ov000_020ca888;
 
-
 struct Unk02022cb4;
-
 
 extern s32 data_ov000_020cacf8;
 
@@ -193,11 +191,9 @@ extern s32 gActiveFloaterCount;
 
 extern s16 gSecondTextIndex;
 
-
 extern s16 gPickedTableIndex;
 
 extern s16 gFirstTextIndex;
-
 
 extern u8 data_ov130_0213ace0;
 

@@ -53,7 +53,6 @@ typedef struct PlayableSeqCountRow {
 } PlayableSeqCountRow;
 extern PlayableSeqCountRow gPlayableSeqCounts[];
 
-
 class WindowFade;
 extern WindowFade data_ov130_0213ad08;
 
@@ -1147,7 +1146,6 @@ extern const u8 gTitleButtonHalfSizes[2][2];
 extern const u16 gTitleButtonImageIndices[2];
 
 extern const s16 gTitleButtonStartPositions[2][2];
-
 
 extern char *gMenuEntryLabels[];
 

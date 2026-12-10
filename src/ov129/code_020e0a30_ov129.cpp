@@ -824,10 +824,17 @@ s16 gMultiMoveKind;
 u16 gMultiSharedAppearanceBits;
 u16 gMultiSharedAppearanceIndices[4];
 u16 gMultiAppearanceByIndex[16];
-void *gMultiSegmentImages[11] = {data_ov127_020b3e0c,         data_ov127_020b3e18,    data_ov127_020b3e00,
-                                 data_ov127_020b3e3c[0],      data_ov127_020b3e48,    data_ov127_020b3f20.mUnk_00,
-                                 data_ov127_020b3f20.mUnk_04, data_ov127_020b3eb4[0], data_ov127_020b3eb4[3],
-                                 data_ov127_020b3eb4[6],      data_ov127_020b3eb4[9]};
+void *gMultiSegmentImages[11] = {data_ov127_020b3e0c,
+                                 data_ov127_020b3e18,
+                                 data_ov127_020b3e00,
+                                 data_ov127_020b3e3c[0],
+                                 data_ov127_020b3e48,
+                                 gChainHeadShrinkEntries.mHeadMoveShrinkEntries,
+                                 gChainHeadShrinkEntries.mHeadReactionShrinkEntries,
+                                 data_ov127_020b3eb4[0],
+                                 data_ov127_020b3eb4[3],
+                                 data_ov127_020b3eb4[6],
+                                 data_ov127_020b3eb4[9]};
 
 u8 UnkStruct_020e0b50::ClampAnchorPosAndGetEdges() {
     u8 edgeBits = 0;

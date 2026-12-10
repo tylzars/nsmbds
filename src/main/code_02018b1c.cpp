@@ -160,8 +160,7 @@ s32 ModelRender::GetNodeIndexByName(u8 *a) {
 
 BOOL TryGetNodeMatrixFromDict(NNSG3dResDict *a, s32 b, MtxFx43 *c) {
     NNSG3dResDictEntryHeader *e = PTR_AT(NNSG3dResDictEntryHeader, a, a->mOfsEntry);
-    s32 v =
-        (*(u16 *) PTR_AT(u8, a, PTR_AT(NNSG3dResDictEntryHeader, e, e->mSizeUnit * b)->mUnk_04) & 0xf800) >> 11;
+    s32 v = (*(u16 *) PTR_AT(u8, a, PTR_AT(NNSG3dResDictEntryHeader, e, e->mSizeUnit * b)->mUnk_04) & 0xf800) >> 11;
     s32 w;
     if (v == 31) {
         return FALSE;
@@ -194,8 +193,7 @@ BOOL ModelRender::TryGetNodePosition(s32 a, Vector *b) {
 BOOL ModelRender::TryRestoreNodeMatrix(s32 a) {
     NNSG3dResDict *d = &mModelResource->mNodeInfo;
     NNSG3dResDictEntryHeader *e = PTR_AT(NNSG3dResDictEntryHeader, d, d->mOfsEntry);
-    s32 v =
-        (*(u16 *) PTR_AT(u8, d, PTR_AT(NNSG3dResDictEntryHeader, e, e->mSizeUnit * a)->mUnk_04) & 0xf800) >> 11;
+    s32 v = (*(u16 *) PTR_AT(u8, d, PTR_AT(NNSG3dResDictEntryHeader, e, e->mSizeUnit * a)->mUnk_04) & 0xf800) >> 11;
     s32 w;
     if (v == 31) {
         return FALSE;

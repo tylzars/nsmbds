@@ -38,13 +38,29 @@ s32 data_ov129_0211a450[4] = {0x12, 0xe, 0xd, 0x2f};
 u16 gMultiCardSlotsSixteen[32] = {0x50, 0xa8, 0x70, 0xa8, 0x90, 0xa8, 0xb0, 0xa8, 0x50, 0x78, 0x70,
                                   0x78, 0x90, 0x78, 0xb0, 0x78, 0x50, 0x48, 0x70, 0x48, 0x90, 0x48,
                                   0xb0, 0x48, 0x50, 0x18, 0x70, 0x18, 0x90, 0x18, 0xb0, 0x18};
-void *gMultiCardImages[23] = {
-    data_ov127_020b2d40.mUnk_00, data_ov127_020b2d40.mUnk_04, data_ov127_020b2d40.mUnk_08, data_ov127_020b2d40.mUnk_2c,
-    data_ov127_020b2d40.mUnk_30, data_ov127_020b2d40.mUnk_34, data_ov127_020b2d40.mUnk_38, data_ov127_020b2d40.mUnk_0c,
-    data_ov127_020b2d40.mUnk_10, data_ov127_020b2d40.mUnk_14, data_ov127_020b2d40.mUnk_18, data_ov127_020b2d40.mUnk_24,
-    data_ov127_020b2d40.mUnk_28, data_ov127_020b2d40.mUnk_1c, data_ov127_020b2d40.mUnk_20, data_ov127_020b2d40.mUnk_3c,
-    data_ov127_020b2d40.mUnk_40, data_ov127_020b2d40.mUnk_44, data_ov127_020b2d40.mUnk_48, data_ov127_020b2d40.mUnk_4c,
-    data_ov127_020b2d40.mUnk_50, data_ov127_020b2d40.mUnk_54, data_ov127_020b2d40.mUnk_58};
+void *gMultiCardImages[23] = {gImageEntryLists.mUnk_00,
+                              gImageEntryLists.mSecondFrameEntries,
+                              gImageEntryLists.mThirdFrameEntries,
+                              gImageEntryLists.mUnk_2c,
+                              gImageEntryLists.mUnk_30,
+                              gImageEntryLists.mUnk_34,
+                              gImageEntryLists.mUnk_38,
+                              gImageEntryLists.mUnk_0c,
+                              gImageEntryLists.mUnk_10,
+                              gImageEntryLists.mUnk_14,
+                              gImageEntryLists.mUnk_18,
+                              gImageEntryLists.mUnk_24,
+                              gImageEntryLists.mUnk_28,
+                              gImageEntryLists.mUnk_1c,
+                              gImageEntryLists.mUnk_20,
+                              gImageEntryLists.mUnk_3c,
+                              gImageEntryLists.mUnk_40,
+                              gImageEntryLists.mUnk_44,
+                              gImageEntryLists.mUnk_48,
+                              gImageEntryLists.mUnk_4c,
+                              gImageEntryLists.mUnk_50,
+                              gImageEntryLists.mUnk_54,
+                              gImageEntryLists.mUnk_58};
 u16 *gMultiCardSlotTables[3] = {gMultiCardSlotsSixteen, gMultiCardSlotsEighteen, gMultiCardSlotsTwenty};
 const s32 gMultiFirstRowEndCounts[3] = {4, 6, 5};
 const s32 gMultiSecondRowEndCounts[3] = {8, 0xc, 0xa};

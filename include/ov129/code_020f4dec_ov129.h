@@ -87,7 +87,6 @@ struct MultiThrownShot {
     /* 41 */ u8 pad_41[0x3];
 };
 
-
 struct MultiCatcher {
     /* 00 */ s32 mPosX;
     /* 04 */ s32 mPosY;

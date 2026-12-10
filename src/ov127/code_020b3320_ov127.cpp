@@ -1,6 +1,6 @@
 #include "ov127/data_ov127.h"
 
-Unk020b3320 data_ov127_020b3320 = {data_ov127_020b3328, data_ov127_020b33d8};
+ConfirmButtonEntries gConfirmButtonEntries = {data_ov127_020b3328, data_ov127_020b33d8};
 s32 data_ov127_020b3328[44] = {-0x7e3fbf08, 0x1c0, -0x7e1fbf08, 0x1c4,  -0x7fffbf08, 0x1c8, -0x7fdfbf08, 0x1cc,
                                0x41b880f0,  0x106, 0x404080f0,  0x108,  0x41d880f0,  0x107, 0x41e080f0,  0x107,
                                0x41e880f0,  0x107, 0x41f080f0,  0x107,  0x41f880f0,  0x107, 0x400080f0,  0x107,

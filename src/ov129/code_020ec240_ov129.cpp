@@ -267,18 +267,18 @@ void MultiRisingTarget::Draw() {
                 break;
             }
             if (offsetRow >= 0x10000) {
-                DrawEntriesOnLower(data_ov127_020b49c4.mUnk_00, (mHomePos.mX >> 12) + (mOffset.mX >> 12),
+                DrawEntriesOnLower(gRisingGainEntries.mRiseFirstEntries, (mHomePos.mX >> 12) + (mOffset.mX >> 12),
                                    (mHomePos.mY >> 12) + (offsetRow >> 12), -1, 3);
                 break;
             }
             if (offsetRow >= 0x8000) {
-                DrawEntriesOnLower(data_ov127_020b49c4.mUnk_00, (mHomePos.mX >> 12) + (mOffset.mX >> 12),
+                DrawEntriesOnLower(gRisingGainEntries.mRiseFirstEntries, (mHomePos.mX >> 12) + (mOffset.mX >> 12),
                                    (mHomePos.mY >> 12) + (offsetRow >> 12), -1, 2);
                 break;
             }
-            DrawEntriesOnLower(data_ov127_020b49c4.mUnk_00, (mHomePos.mX >> 12) + (mOffset.mX >> 12),
+            DrawEntriesOnLower(gRisingGainEntries.mRiseFirstEntries, (mHomePos.mX >> 12) + (mOffset.mX >> 12),
                                (mHomePos.mY >> 12) + (offsetRow >> 12), -1, 2);
-            DrawEntriesOnLower(data_ov127_020b49c4.mUnk_04, (mHomePos.mX >> 12) + (mOffset.mX >> 12),
+            DrawEntriesOnLower(gRisingGainEntries.mRiseSecondEntries, (mHomePos.mX >> 12) + (mOffset.mX >> 12),
                                (mHomePos.mY >> 12) + (mOffset.mY >> 12), -1, 3);
             break;
         }
@@ -288,13 +288,13 @@ void MultiRisingTarget::Draw() {
                 DrawMatrixEntryOnLower(data_ov129_0211bc44[30], (mHomePos.mX >> 12) + (mOffset.mX >> 12),
                                        (mHomePos.mY >> 12) + (mOffset.mY >> 12) - 20, -1, 0, 0);
             }
-            DrawEntriesOnLower(data_ov127_020b49c4.mUnk_08, (mHomePos.mX >> 12) + (mOffset.mX >> 12),
+            DrawEntriesOnLower(gRisingGainEntries.mPressedFirstEntries, (mHomePos.mX >> 12) + (mOffset.mX >> 12),
                                (mHomePos.mY >> 12) + (mOffset.mY >> 12), -1, 2);
             s32 offsetRow = mOffset.mY;
             if (offsetRow >= 0x8000) {
                 break;
             }
-            DrawEntriesOnLower(data_ov127_020b49c4.mUnk_0c, (mHomePos.mX >> 12) + (mOffset.mX >> 12),
+            DrawEntriesOnLower(gRisingGainEntries.mPressedSecondEntries, (mHomePos.mX >> 12) + (mOffset.mX >> 12),
                                (mHomePos.mY >> 12) + (offsetRow >> 12), -1, 3);
             break;
         }
@@ -302,33 +302,33 @@ void MultiRisingTarget::Draw() {
         case MULTI_RISING_TARGET_STATE_PENALTY_RISE: {
             s32 offsetRow = mOffset.mY;
             if (offsetRow >= 0x18000) {
-                DrawEntriesOnLower(data_ov127_020b4a14.mUnk_00, (mHomePos.mX >> 12) + (mOffset.mX >> 12),
+                DrawEntriesOnLower(gRisingPenaltyEntries.mRiseFirstEntries, (mHomePos.mX >> 12) + (mOffset.mX >> 12),
                                    (mHomePos.mY >> 12) + (offsetRow >> 12), -1, 3);
                 break;
             }
             if (offsetRow >= 0x10000) {
-                DrawEntriesOnLower(data_ov127_020b4a14.mUnk_00, (mHomePos.mX >> 12) + (mOffset.mX >> 12),
+                DrawEntriesOnLower(gRisingPenaltyEntries.mRiseFirstEntries, (mHomePos.mX >> 12) + (mOffset.mX >> 12),
                                    (mHomePos.mY >> 12) + (offsetRow >> 12), -1, 3);
-                DrawEntriesOnLower(data_ov127_020b4a14.mUnk_04, (mHomePos.mX >> 12) + (mOffset.mX >> 12),
+                DrawEntriesOnLower(gRisingPenaltyEntries.mRiseSecondEntries, (mHomePos.mX >> 12) + (mOffset.mX >> 12),
                                    (mHomePos.mY >> 12) + (mOffset.mY >> 12), -1, 3);
                 break;
             }
             if (offsetRow >= 0x8000) {
-                DrawEntriesOnLower(data_ov127_020b4a14.mUnk_00, (mHomePos.mX >> 12) + (mOffset.mX >> 12),
+                DrawEntriesOnLower(gRisingPenaltyEntries.mRiseFirstEntries, (mHomePos.mX >> 12) + (mOffset.mX >> 12),
                                    (mHomePos.mY >> 12) + (offsetRow >> 12), -1, 1);
-                DrawEntriesOnLower(data_ov127_020b4a14.mUnk_04, (mHomePos.mX >> 12) + (mOffset.mX >> 12),
+                DrawEntriesOnLower(gRisingPenaltyEntries.mRiseSecondEntries, (mHomePos.mX >> 12) + (mOffset.mX >> 12),
                                    (mHomePos.mY >> 12) + (mOffset.mY >> 12), -1, 3);
-                DrawEntriesOnLower(data_ov127_020b4a14.mUnk_08, (mHomePos.mX >> 12) + (mOffset.mX >> 12),
+                DrawEntriesOnLower(gRisingPenaltyEntries.mRiseThirdEntries, (mHomePos.mX >> 12) + (mOffset.mX >> 12),
                                    (mHomePos.mY >> 12) + (mOffset.mY >> 12), -1, 3);
                 break;
             }
-            DrawEntriesOnLower(data_ov127_020b4a14.mUnk_00, (mHomePos.mX >> 12) + (mOffset.mX >> 12),
+            DrawEntriesOnLower(gRisingPenaltyEntries.mRiseFirstEntries, (mHomePos.mX >> 12) + (mOffset.mX >> 12),
                                (mHomePos.mY >> 12) + (offsetRow >> 12), -1, 1);
-            DrawEntriesOnLower(data_ov127_020b4a14.mUnk_04, (mHomePos.mX >> 12) + (mOffset.mX >> 12),
+            DrawEntriesOnLower(gRisingPenaltyEntries.mRiseSecondEntries, (mHomePos.mX >> 12) + (mOffset.mX >> 12),
                                (mHomePos.mY >> 12) + (mOffset.mY >> 12), -1, 2);
-            DrawEntriesOnLower(data_ov127_020b4a14.mUnk_08, (mHomePos.mX >> 12) + (mOffset.mX >> 12),
+            DrawEntriesOnLower(gRisingPenaltyEntries.mRiseThirdEntries, (mHomePos.mX >> 12) + (mOffset.mX >> 12),
                                (mHomePos.mY >> 12) + (mOffset.mY >> 12), -1, 3);
-            DrawEntriesOnLower(data_ov127_020b4a14.mUnk_0c, (mHomePos.mX >> 12) + (mOffset.mX >> 12),
+            DrawEntriesOnLower(gRisingPenaltyEntries.mRiseFourthEntries, (mHomePos.mX >> 12) + (mOffset.mX >> 12),
                                (mHomePos.mY >> 12) + (mOffset.mY >> 12), -1, 3);
             break;
         }
@@ -338,17 +338,17 @@ void MultiRisingTarget::Draw() {
                 DrawMatrixEntryOnLower(data_ov129_0211bc44[30], (mHomePos.mX >> 12) + (mOffset.mX >> 12),
                                        (mHomePos.mY >> 12) + (mOffset.mY >> 12) - 28, -1, 0, 0);
             }
-            DrawEntriesOnLower(data_ov127_020b4a14.mUnk_10, (mHomePos.mX >> 12) + (mOffset.mX >> 12),
+            DrawEntriesOnLower(gRisingPenaltyEntries.mPressedFirstEntries, (mHomePos.mX >> 12) + (mOffset.mX >> 12),
                                (mHomePos.mY >> 12) + (mOffset.mY >> 12), -1, 1);
-            DrawEntriesOnLower(data_ov127_020b4a14.mUnk_14, (mHomePos.mX >> 12) + (mOffset.mX >> 12),
+            DrawEntriesOnLower(gRisingPenaltyEntries.mPressedSecondEntries, (mHomePos.mX >> 12) + (mOffset.mX >> 12),
                                (mHomePos.mY >> 12) + (mOffset.mY >> 12), -1, 3);
             s32 offsetRow = mOffset.mY;
             if (offsetRow >= 0x8000) {
                 break;
             }
-            DrawEntriesOnLower(data_ov127_020b4a14.mUnk_18, (mHomePos.mX >> 12) + (mOffset.mX >> 12),
+            DrawEntriesOnLower(gRisingPenaltyEntries.mPressedThirdEntries, (mHomePos.mX >> 12) + (mOffset.mX >> 12),
                                (mHomePos.mY >> 12) + (offsetRow >> 12), -1, 3);
-            DrawEntriesOnLower(data_ov127_020b4a14.mUnk_1c, (mHomePos.mX >> 12) + (mOffset.mX >> 12),
+            DrawEntriesOnLower(gRisingPenaltyEntries.mPressedFourthEntries, (mHomePos.mX >> 12) + (mOffset.mX >> 12),
                                (mHomePos.mY >> 12) + (mOffset.mY >> 12), -1, 3);
             break;
         }

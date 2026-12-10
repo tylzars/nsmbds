@@ -1296,10 +1296,17 @@ Unk02105d34 gRiseMarker[1];
 u16 gAppearanceByIndex[16];
 Unk02105d94 gDropMarkers[16];
 
-void *gSegmentImages[11] = {data_ov127_020b3e0c,         data_ov127_020b3e18,    data_ov127_020b3e00,
-                            data_ov127_020b3e3c[0],      data_ov127_020b3e48,    data_ov127_020b3f20.mUnk_00,
-                            data_ov127_020b3f20.mUnk_04, data_ov127_020b3eb4[0], data_ov127_020b3eb4[3],
-                            data_ov127_020b3eb4[6],      data_ov127_020b3eb4[9]};
+void *gSegmentImages[11] = {data_ov127_020b3e0c,
+                            data_ov127_020b3e18,
+                            data_ov127_020b3e00,
+                            data_ov127_020b3e3c[0],
+                            data_ov127_020b3e48,
+                            gChainHeadShrinkEntries.mHeadMoveShrinkEntries,
+                            gChainHeadShrinkEntries.mHeadReactionShrinkEntries,
+                            data_ov127_020b3eb4[0],
+                            data_ov127_020b3eb4[3],
+                            data_ov127_020b3eb4[6],
+                            data_ov127_020b3eb4[9]};
 
 void ClearInactiveDropMarkers(void) {
     for (s32 i = 0; i < 16; i++) {

@@ -656,7 +656,7 @@ data_ov127_020b2ce0 kind:data(any) addr:0x020b2ce0
 data_ov127_020b2cf8 kind:data(any) addr:0x020b2cf8
 data_ov127_020b2d10 kind:data(any) addr:0x020b2d10
 data_ov127_020b2d28 kind:data(any) addr:0x020b2d28
-data_ov127_020b2d40 kind:data(word[46]) addr:0x020b2d40
+gImageEntryLists kind:data(word[46]) addr:0x020b2d40
 data_ov127_020b2df8 kind:data(any) addr:0x020b2df8
 data_ov127_020b2e00 kind:data(any) addr:0x020b2e00
 data_ov127_020b2e08 kind:data(any) addr:0x020b2e08
@@ -712,7 +712,7 @@ data_ov127_020b32b4 kind:data(any) addr:0x020b32b4
 data_ov127_020b32c4 kind:data(word[6]) addr:0x020b32c4
 data_ov127_020b32dc kind:data(any) addr:0x020b32dc
 data_ov127_020b32e0 kind:data(any) addr:0x020b32e0
-data_ov127_020b3320 kind:data(any) addr:0x020b3320
+gConfirmButtonEntries kind:data(any) addr:0x020b3320
 data_ov127_020b3328 kind:data(any) addr:0x020b3328
 data_ov127_020b33d8 kind:data(word[44]) addr:0x020b33d8
 data_ov127_020b3488 kind:data(any) addr:0x020b3488
@@ -806,11 +806,11 @@ data_ov127_020b3ca4 kind:data(any) addr:0x020b3ca4
 data_ov127_020b3cec kind:data(any) addr:0x020b3cec
 data_ov127_020b3d44 kind:data(any) addr:0x020b3d44
 data_ov127_020b3d4c kind:data(any) addr:0x020b3d4c
-data_ov127_020b3d54 kind:data(any) addr:0x020b3d54
+gCellZeroEntries kind:data(any) addr:0x020b3d54
 data_ov127_020b3d60 kind:data(any) addr:0x020b3d60
 data_ov127_020b3d70 kind:data(any) addr:0x020b3d70
 data_ov127_020b3d78 kind:data(any) addr:0x020b3d78
-data_ov127_020b3d80 kind:data(any) addr:0x020b3d80
+gCellOneEntries kind:data(any) addr:0x020b3d80
 data_ov127_020b3d8c kind:data(any) addr:0x020b3d8c
 data_ov127_020b3d9c kind:data(any) addr:0x020b3d9c
 data_ov127_020b3dac kind:data(any) addr:0x020b3dac
@@ -850,7 +850,7 @@ data_ov127_020b3efc kind:data(any) addr:0x020b3efc
 data_ov127_020b3f04 kind:data(any) addr:0x020b3f04
 data_ov127_020b3f0c kind:data(any) addr:0x020b3f0c
 data_ov127_020b3f14 kind:data(word[3]) addr:0x020b3f14
-data_ov127_020b3f20 kind:data(any) addr:0x020b3f20
+gChainHeadShrinkEntries kind:data(any) addr:0x020b3f20
 data_ov127_020b3f28 kind:data(any) addr:0x020b3f28
 data_ov127_020b3f30 kind:data(any) addr:0x020b3f30
 data_ov127_020b3f38 kind:data(any) addr:0x020b3f38
@@ -945,7 +945,7 @@ data_ov127_020b4984 kind:data(any) addr:0x020b4984
 data_ov127_020b4994 kind:data(any) addr:0x020b4994
 data_ov127_020b49a4 kind:data(any) addr:0x020b49a4
 data_ov127_020b49b4 kind:data(any) addr:0x020b49b4
-data_ov127_020b49c4 kind:data(word[4]) addr:0x020b49c4
+gRisingGainEntries kind:data(word[4]) addr:0x020b49c4
 data_ov127_020b49d4 kind:data(any) addr:0x020b49d4
 data_ov127_020b49dc kind:data(any) addr:0x020b49dc
 data_ov127_020b49e4 kind:data(any) addr:0x020b49e4
@@ -954,7 +954,7 @@ data_ov127_020b49f4 kind:data(any) addr:0x020b49f4
 data_ov127_020b49fc kind:data(any) addr:0x020b49fc
 data_ov127_020b4a04 kind:data(any) addr:0x020b4a04
 data_ov127_020b4a0c kind:data(any) addr:0x020b4a0c
-data_ov127_020b4a14 kind:data(any) addr:0x020b4a14
+gRisingPenaltyEntries kind:data(any) addr:0x020b4a14
 data_ov127_020b4a34 kind:data(any) addr:0x020b4a34
 data_ov127_020b4a38 kind:data(any) addr:0x020b4a38
 data_ov127_020b4a40 kind:data(any) addr:0x020b4a40

@@ -171,17 +171,44 @@ static inline Unk020f07e4Fn func_ov129_0211a744_inline() {
     return &UnkStruct_020f07e4::NopHandler;
 }
 
-void *gMultiPieceImages[38] = {
-    data_ov127_020b2d40.mUnk_00, data_ov127_020b2d40.mUnk_04, data_ov127_020b2d40.mUnk_08, data_ov127_020b2d40.mUnk_2c,
-    data_ov127_020b2d40.mUnk_30, data_ov127_020b2d40.mUnk_34, data_ov127_020b2d40.mUnk_38, data_ov127_020b2d40.mUnk_0c,
-    data_ov127_020b2d40.mUnk_10, data_ov127_020b2d40.mUnk_14, data_ov127_020b2d40.mUnk_18, data_ov127_020b2d40.mUnk_24,
-    data_ov127_020b2d40.mUnk_28, data_ov127_020b2d40.mUnk_1c, data_ov127_020b2d40.mUnk_20, data_ov127_020b2d40.mUnk_3c,
-    data_ov127_020b2d40.mUnk_40, data_ov127_020b2d40.mUnk_44, data_ov127_020b2d40.mUnk_48, data_ov127_020b2d40.mUnk_5c,
-    data_ov127_020b2d40.mUnk_60, data_ov127_020b2d40.mUnk_64, data_ov127_020b2d40.mUnk_88, data_ov127_020b2d40.mUnk_8c,
-    data_ov127_020b2d40.mUnk_90, data_ov127_020b2d40.mUnk_94, data_ov127_020b2d40.mUnk_68, data_ov127_020b2d40.mUnk_6c,
-    data_ov127_020b2d40.mUnk_70, data_ov127_020b2d40.mUnk_74, data_ov127_020b2d40.mUnk_80, data_ov127_020b2d40.mUnk_84,
-    data_ov127_020b2d40.mUnk_78, data_ov127_020b2d40.mUnk_7c, data_ov127_020b2d40.mUnk_98, data_ov127_020b2d40.mUnk_9c,
-    data_ov127_020b2d40.mUnk_a0, data_ov127_020b2d40.mUnk_a4};
+void *gMultiPieceImages[38] = {gImageEntryLists.mUnk_00,
+                               gImageEntryLists.mSecondFrameEntries,
+                               gImageEntryLists.mThirdFrameEntries,
+                               gImageEntryLists.mUnk_2c,
+                               gImageEntryLists.mUnk_30,
+                               gImageEntryLists.mUnk_34,
+                               gImageEntryLists.mUnk_38,
+                               gImageEntryLists.mUnk_0c,
+                               gImageEntryLists.mUnk_10,
+                               gImageEntryLists.mUnk_14,
+                               gImageEntryLists.mUnk_18,
+                               gImageEntryLists.mUnk_24,
+                               gImageEntryLists.mUnk_28,
+                               gImageEntryLists.mUnk_1c,
+                               gImageEntryLists.mUnk_20,
+                               gImageEntryLists.mUnk_3c,
+                               gImageEntryLists.mUnk_40,
+                               gImageEntryLists.mUnk_44,
+                               gImageEntryLists.mUnk_48,
+                               gImageEntryLists.mOpponentFirstFrameEntries,
+                               gImageEntryLists.mOpponentSecondFrameEntries,
+                               gImageEntryLists.mOpponentThirdFrameEntries,
+                               gImageEntryLists.mUnk_88,
+                               gImageEntryLists.mUnk_8c,
+                               gImageEntryLists.mUnk_90,
+                               gImageEntryLists.mUnk_94,
+                               gImageEntryLists.mUnk_68,
+                               gImageEntryLists.mUnk_6c,
+                               gImageEntryLists.mUnk_70,
+                               gImageEntryLists.mUnk_74,
+                               gImageEntryLists.mUnk_80,
+                               gImageEntryLists.mUnk_84,
+                               gImageEntryLists.mUnk_78,
+                               gImageEntryLists.mUnk_7c,
+                               gImageEntryLists.mUnk_98,
+                               gImageEntryLists.mUnk_9c,
+                               gImageEntryLists.mUnk_a0,
+                               gImageEntryLists.mUnk_a4};
 s32 data_ov129_0211a77c[4] = {0x12, 0xe, 0xd, 0x2f};
 
 void UnkStruct_020f07e4::EnterRoundState() {
@@ -401,10 +428,10 @@ void UnkStruct_020f07e4::DrawCountPanels() {
         s32 panelHorizontal = (s16) (mCountPos.mX >> 12);
         s32 panelVertical = (s16) (mCountPos.mY >> 12);
         if (playerIndex == data_020887f0) {
-            DrawEntriesOnLower(data_ov127_020b2d40.mUnk_00, panelHorizontal, panelVertical, -1, -1);
+            DrawEntriesOnLower(gImageEntryLists.mUnk_00, panelHorizontal, panelVertical, -1, -1);
         } else {
             panelVertical = (s16) (192 - panelVertical);
-            DrawEntriesOnUpper(data_ov127_020b2d40.mUnk_00, panelHorizontal, panelVertical, -1, -1);
+            DrawEntriesOnUpper(gImageEntryLists.mUnk_00, panelHorizontal, panelVertical, -1, -1);
         }
     }
 }

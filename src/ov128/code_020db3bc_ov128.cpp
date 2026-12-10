@@ -95,12 +95,25 @@ Piece *gLastVisiblePiece;
 Unk020feb50 data_ov128_020ff9a0 = {func_ov128_020dcaf4, 351, 351, 2, 6, data_ov128_020ff984};
 s32 gPiecesToStartRemaining = 0x50;
 s32 gActivePieceCountFixed = 0x14000;
-void *gPieceImages[19] = {
-    data_ov127_020b2d40.mUnk_00, data_ov127_020b2d40.mUnk_04, data_ov127_020b2d40.mUnk_08, data_ov127_020b2d40.mUnk_2c,
-    data_ov127_020b2d40.mUnk_30, data_ov127_020b2d40.mUnk_34, data_ov127_020b2d40.mUnk_38, data_ov127_020b2d40.mUnk_0c,
-    data_ov127_020b2d40.mUnk_10, data_ov127_020b2d40.mUnk_14, data_ov127_020b2d40.mUnk_18, data_ov127_020b2d40.mUnk_24,
-    data_ov127_020b2d40.mUnk_28, data_ov127_020b2d40.mUnk_1c, data_ov127_020b2d40.mUnk_20, data_ov127_020b2d40.mUnk_3c,
-    data_ov127_020b2d40.mUnk_40, data_ov127_020b2d40.mUnk_44, data_ov127_020b2d40.mUnk_48};
+void *gPieceImages[19] = {gImageEntryLists.mUnk_00,
+                          gImageEntryLists.mSecondFrameEntries,
+                          gImageEntryLists.mThirdFrameEntries,
+                          gImageEntryLists.mUnk_2c,
+                          gImageEntryLists.mUnk_30,
+                          gImageEntryLists.mUnk_34,
+                          gImageEntryLists.mUnk_38,
+                          gImageEntryLists.mUnk_0c,
+                          gImageEntryLists.mUnk_10,
+                          gImageEntryLists.mUnk_14,
+                          gImageEntryLists.mUnk_18,
+                          gImageEntryLists.mUnk_24,
+                          gImageEntryLists.mUnk_28,
+                          gImageEntryLists.mUnk_1c,
+                          gImageEntryLists.mUnk_20,
+                          gImageEntryLists.mUnk_3c,
+                          gImageEntryLists.mUnk_40,
+                          gImageEntryLists.mUnk_44,
+                          gImageEntryLists.mUnk_48};
 s32 data_ov128_020ff970 = 1;
 
 s32 UnkStruct_020db3bc::TryInitOnCreate() {

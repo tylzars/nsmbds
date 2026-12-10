@@ -490,8 +490,9 @@ u16 gMultiCellPosYGridSix[36] = {0x10, 0x10, 0x10, 0x10, 0x10, 0x10, 0x30, 0x30,
                                  0x50, 0x50, 0x50, 0x50, 0x50, 0x50, 0x70, 0x70, 0x70, 0x70, 0x70, 0x70,
                                  0x90, 0x90, 0x90, 0x90, 0x90, 0x90, 0xb0, 0xb0, 0xb0, 0xb0, 0xb0, 0xb0};
 
-void *gMultiCellEntries[6] = {data_ov127_020b3d54.mUnk_00, data_ov127_020b3d54.mUnk_04, data_ov127_020b3d54.mUnk_08,
-                              data_ov127_020b3d80.mUnk_00, data_ov127_020b3d80.mUnk_04, data_ov127_020b3d80.mUnk_08};
+void *gMultiCellEntries[6] = {gCellZeroEntries.mStillEntries,      gCellZeroEntries.mSecondFrameEntries,
+                              gCellZeroEntries.mThirdFrameEntries, gCellOneEntries.mStillEntries,
+                              gCellOneEntries.mSecondFrameEntries, gCellOneEntries.mThirdFrameEntries};
 
 static inline Unk020f9824FnB func_ov129_020fc140_inline();
 static inline Unk020f9824FnB func_ov129_020fbcd8_inline();
