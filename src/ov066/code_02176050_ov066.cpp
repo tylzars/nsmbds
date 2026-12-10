@@ -297,7 +297,7 @@ BOOL Jugem::AdvanceFollowPlayer(s32 a) {
         if (mTimer != 0) {
             mTimer = mTimer - 1;
         } else {
-            if (CountByRegisteredId(this, 0x28) < 4) {
+            if (CountByRegisteredId(this, PROCESS_KIND_TOGEZO) < 4) {
                 SetCurrentFunc(data_ov066_02178ad0_inline(), 0);
                 return TRUE;
             }

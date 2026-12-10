@@ -229,7 +229,7 @@ BOOL Bombhei::AdvanceMoveUntilWall(s32 handlerArg) {
         }
         mMainTileContact.RefreshContactFlags(mMainTileContact.mContactFlags);
         RefreshSideContactsByMove();
-        if ((mMainTileContact.mContactFlags & (0x15 << mFacing)) != 0) {
+        if ((mMainTileContact.mContactFlags & (TILE_CONTACT_SIDE_RIGHT_MASK << mFacing)) != 0) {
             SetCurrentFunc(func_ov042_0214bcec_inline32(), 0);
             return 1;
         }
@@ -340,7 +340,7 @@ BOOL Bombhei::AdvanceSlideAndHalveAtWalls(s32 handlerArg) {
         }
         mMainTileContact.RefreshContactFlags(contactBits);
         RefreshSideContactsByMove();
-        if ((mMainTileContact.mContactFlags & (0x15 << mFacing)) != 0) {
+        if ((mMainTileContact.mContactFlags & (TILE_CONTACT_SIDE_RIGHT_MASK << mFacing)) != 0) {
             mFacing ^= 1;
             mRotation.mAngleY = data_ov000_020c4ec8[mFacing];
             mVelocity.x = -mVelocity.x >> 1;
@@ -439,7 +439,7 @@ BOOL Bombhei::AdvanceMoveAndReverseAtWalls(s32 a) {
         mMainTileContact.RefreshContactFlags(contactBits);
         RefreshSideContactsByMove();
         u8 facingBit = mFacing;
-        if ((mMainTileContact.mContactFlags & (0x15 << facingBit)) != 0) {
+        if ((mMainTileContact.mContactFlags & (TILE_CONTACT_SIDE_RIGHT_MASK << facingBit)) != 0) {
             mFacing = facingBit ^ 1;
             mRotation.mAngleY = data_ov000_020c4ec8[mFacing];
             mVelocity.x = -mVelocity.x;

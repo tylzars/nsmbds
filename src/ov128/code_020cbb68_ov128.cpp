@@ -273,7 +273,7 @@ void UnkStruct_020cbb68::AdvanceStateAndDice() {
             u8 c = data_0208b4c4;
             s32 d = data_0208b4c8[c].mX;
             s32 e = data_0208b4c8[c].mY;
-            if (mTouchDice->DoesEveryDieHaveState(2) != 0) {
+            if (mTouchDice->DoesEveryDieHaveState(DIE_STATE_SETTLE_AT_HOME_UNTIL_TAPPED) != 0) {
                 s32 f = d - 128;
                 if (f < 0) {
                     f = -f;
@@ -321,7 +321,7 @@ void UnkStruct_020cbb68::AdvanceStateAndDice() {
                 SetTableFirstTwoIfLive(g, h);
                 s32 i = 0;
                 for (s32 j = 0; j < 5; j++) {
-                    if (mTouchDice[j].mState == 3) {
+                    if (mTouchDice[j].mState == DIE_STATE_RAISED_UNTIL_CONFIRMED) {
                         i++;
                     }
                 }
@@ -337,7 +337,7 @@ void UnkStruct_020cbb68::AdvanceStateAndDice() {
 
         case 5:
             if (gConfirmLatch != 0) {
-                if (mTouchDice->DoesEveryDieHaveState(2) != 0) {
+                if (mTouchDice->DoesEveryDieHaveState(DIE_STATE_SETTLE_AT_HOME_UNTIL_TAPPED) != 0) {
                     if (mDealer.IsReady() != 0) {
                         mState++;
                         break;
@@ -345,7 +345,7 @@ void UnkStruct_020cbb68::AdvanceStateAndDice() {
                 }
             }
             if (mDealer.IsReady() != 0) {
-                s32 a = mTouchDice->CountWithState(6);
+                s32 a = mTouchDice->CountWithState(DIE_STATE_REPLACED_OFFSCREEN);
                 if (a == 0) {
                     break;
                 }
@@ -353,10 +353,10 @@ void UnkStruct_020cbb68::AdvanceStateAndDice() {
                 mDealer.mUnk_2ea = 0;
                 mDealer.StartDeal(a, mUnk_33d0);
             } else {
-                s32 a = mTouchDice->GetFirstIndexByState(6);
+                s32 a = mTouchDice->GetFirstIndexByState(DIE_STATE_REPLACED_OFFSCREEN);
                 if (a > -1) {
                     if (mUnk_33d0[0] != 0) {
-                        mTouchDice[a].mState = 5;
+                        mTouchDice[a].mState = DIE_STATE_MOVE_TO_HOME;
                         mUnk_33d0[0]--;
                     }
                 }
@@ -381,7 +381,7 @@ void UnkStruct_020cbb68::AdvanceStateAndDice() {
                 break;
             }
             if (mDealer.IsReady() != 0) {
-                s32 a = mNoTouchDice->CountWithState(6);
+                s32 a = mNoTouchDice->CountWithState(DIE_STATE_REPLACED_OFFSCREEN);
                 if (a == 0) {
                     break;
                 }
@@ -389,10 +389,10 @@ void UnkStruct_020cbb68::AdvanceStateAndDice() {
                 mDealer.mUnk_2ea = 0;
                 mDealer.StartDeal(a, mUnk_33d0);
             } else {
-                s32 a = mNoTouchDice->GetFirstIndexByState(6);
+                s32 a = mNoTouchDice->GetFirstIndexByState(DIE_STATE_REPLACED_OFFSCREEN);
                 if (a > -1) {
                     if (mUnk_33d0[0] != 0) {
-                        mNoTouchDice[a].mState = 5;
+                        mNoTouchDice[a].mState = DIE_STATE_MOVE_TO_HOME;
                         mUnk_33d0[0]--;
                     }
                 }
@@ -402,7 +402,7 @@ void UnkStruct_020cbb68::AdvanceStateAndDice() {
         case 8: {
             mIsEntryEnabled = 0;
             for (s32 a = 0; a < 5; a++) {
-                mNoTouchDice[a].mState = 2;
+                mNoTouchDice[a].mState = DIE_STATE_SETTLE_AT_HOME_UNTIL_TAPPED;
             }
 
             mState++;
@@ -420,8 +420,8 @@ void UnkStruct_020cbb68::AdvanceStateAndDice() {
         }
 
         case 10:
-            if (mTouchDice->DoesEveryDieHaveState(8) != 0) {
-                if (mNoTouchDice->DoesEveryDieHaveState(8) != 0) {
+            if (mTouchDice->DoesEveryDieHaveState(DIE_STATE_AT_TARGET_COLUMN) != 0) {
+                if (mNoTouchDice->DoesEveryDieHaveState(DIE_STATE_AT_TARGET_COLUMN) != 0) {
                     mTimer = 20;
                     mState++;
                 }
@@ -810,7 +810,7 @@ void Die::StartRerollSingleValues() {
     s32 d;
     for (d = 0; d < 5; d++) {
         if (b[this[d].mValue] == 1) {
-            this[d].mState = 4;
+            this[d].mState = DIE_STATE_MOVE_OFFSCREEN_AND_REPLACE;
         }
     }
 }
@@ -918,7 +918,7 @@ BOOL SortByRepeatsAndSetTargets(NoTouchDie *a) {
 void Die::StartMoveAllToRowY() {
     s32 b;
     for (b = 0; b < 5; b++) {
-        this[b].mState = 9;
+        this[b].mState = DIE_STATE_MOVE_TO_ROW_Y;
     }
 }
 
@@ -975,7 +975,7 @@ void Die::AdvanceState() {
         BOOL b = ApproachTargetValue(&mPos.mX, mHomePos.mX, mSpeedPerCall.mX);
         if (b != 0 && a != 0) {
             func_ov130_021232a8(NCS_SE_MGM_C_TURN_ONLY);
-            mState = 2;
+            mState = DIE_STATE_SETTLE_AT_HOME_UNTIL_TAPPED;
             mIsRevealed = 1;
         }
     }
@@ -985,38 +985,38 @@ void Die::AdvanceState() {
         ApproachTargetValue(&mImageIndexFixed, 0, 0x200);
     }
     u8 c = mState;
-    if (c == 3) {
+    if (c == DIE_STATE_RAISED_UNTIL_CONFIRMED) {
         ApproachTargetValue(&mPos.mY, mHomePos.mY - 0x10000, 0x2000);
-    } else if (c == 5) {
+    } else if (c == DIE_STATE_MOVE_TO_HOME) {
         BOOL a = ApproachTargetValue(&mPos.mY, mHomePos.mY, mSpeedPerCall.mY);
         BOOL b = ApproachTargetValue(&mPos.mX, mHomePos.mX, mSpeedPerCall.mX);
         if (b != 0 && a != 0) {
             func_ov130_021232a8(NCS_SE_MGM_C_TURN_ONLY);
-            mState = 2;
+            mState = DIE_STATE_SETTLE_AT_HOME_UNTIL_TAPPED;
             mIsRevealed = 1;
         }
-    } else if (c == 2) {
+    } else if (c == DIE_STATE_SETTLE_AT_HOME_UNTIL_TAPPED) {
         ApproachTargetValue(&mPos.mY, mHomePos.mY, 0x4000);
-    } else if (c == 4 && mImageIndexFixed == 0) {
+    } else if (c == DIE_STATE_MOVE_OFFSCREEN_AND_REPLACE && mImageIndexFixed == 0) {
         if (ApproachTargetValue(&mPos.mY, GetOffscreenPosY(), 0x8000) != 0) {
             mPos.mX = 0x80000;
-            mState = 6;
+            mState = DIE_STATE_REPLACED_OFFSCREEN;
             mValue = ComputeWeightedPickAndLowerWeight();
         }
-    } else if (c == 7) {
+    } else if (c == DIE_STATE_MOVE_TO_TARGET_COLUMN) {
         if (ApproachTargetValue(&mPos.mX, mTargetPos.mX, 0x6000) != 0) {
-            mState = 8;
+            mState = DIE_STATE_AT_TARGET_COLUMN;
         }
-    } else if (c == 9) {
+    } else if (c == DIE_STATE_MOVE_TO_ROW_Y) {
         ApproachTargetValue(&mPos.mY, 0x80000, 0x6000);
-    } else if (c == 10) {
+    } else if (c == DIE_STATE_TIMER_THEN_MOVE_TO_TARGET_X) {
         if (func_0204354c(&mTimer, 0, 1) != 0) {
             ApproachTargetValue(&mPos.mX, mTargetPos.mX, mSpeedPerCall.mX);
         }
     }
     if (gConfirmEvent != 0) {
-        if (mState == 3) {
-            mState = 4;
+        if (mState == DIE_STATE_RAISED_UNTIL_CONFIRMED) {
+            mState = DIE_STATE_MOVE_OFFSCREEN_AND_REPLACE;
             mIsRevealed = 0;
         }
         return;
@@ -1044,12 +1044,12 @@ void Die::AdvanceState() {
     if (g <= 7 || g >= 41 || h <= -1 || h >= 49) {
         return;
     }
-    if (f == 2) {
+    if (f == DIE_STATE_SETTLE_AT_HOME_UNTIL_TAPPED) {
         StartSound(NCS_SE_MGM_C_UP);
-        mState = 3;
+        mState = DIE_STATE_RAISED_UNTIL_CONFIRMED;
     } else {
         StartSound(NCS_SE_MGM_C_DOWN);
-        mState = 2;
+        mState = DIE_STATE_SETTLE_AT_HOME_UNTIL_TAPPED;
     }
 }
 
@@ -1096,7 +1096,7 @@ void UnkStruct_020cbb68::DrawValueColumnAndConfirmButton() {
     if (mTouchDice->DoesEveryDieShowFinalImage() == 0) {
         return;
     }
-    if (mTouchDice->DoesEveryDieHaveState(2) == 0) {
+    if (mTouchDice->DoesEveryDieHaveState(DIE_STATE_SETTLE_AT_HOME_UNTIL_TAPPED) == 0) {
         DrawEntriesOnLower(data_ov127_020b3320.mUnk_00, 128, 88, -1, -1);
     } else {
         DrawEntriesOnLower(data_ov127_020b3320.mUnk_04, 128, 88, -1, -1);
@@ -1106,7 +1106,7 @@ void UnkStruct_020cbb68::DrawValueColumnAndConfirmButton() {
 void NoTouchDie::StartMoveToColumn(s32 columnIndex) {
     mTargetPos.mX = (columnIndex * 40 + 44) << 12;
     mTargetPos.mY = 0x80000;
-    mState = 7;
+    mState = DIE_STATE_MOVE_TO_TARGET_COLUMN;
 }
 
 void NoTouchDie::StartMoveOffLeft() {
@@ -1115,7 +1115,7 @@ void NoTouchDie::StartMoveOffLeft() {
     mTimer = (0x80000 - mPos.mX) / 0x10000;
     mSpeedPerCall.mX = 0x10000;
     mSpeedPerCall.mY = 0;
-    mState = 10;
+    mState = DIE_STATE_TIMER_THEN_MOVE_TO_TARGET_X;
 }
 
 s32 NoTouchDie::GetOffscreenPosY() {
@@ -1132,7 +1132,7 @@ void NoTouchDie::AdvanceState() {
         ApproachTargetValue(&mImageIndexFixed, 0, 0x200);
     }
     u8 a = mState;
-    if (a == 5) {
+    if (a == DIE_STATE_MOVE_TO_HOME) {
         BOOL b = ApproachTargetValue(&mPos.mY, mHomePos.mY, mSpeedPerCall.mY);
         BOOL c = ApproachTargetValue(&mPos.mX, mHomePos.mX, mSpeedPerCall.mX);
         if (b == 0) {
@@ -1141,18 +1141,18 @@ void NoTouchDie::AdvanceState() {
         if (c != 0) {
             mState = 1;
         }
-    } else if (a == 4 && mImageIndexFixed == 0) {
+    } else if (a == DIE_STATE_MOVE_OFFSCREEN_AND_REPLACE && mImageIndexFixed == 0) {
         if (ApproachTargetValue(&mPos.mY, GetOffscreenPosY(), 0x8000) == 0) {
             return;
         }
         mPos.mX = 0x80000;
-        mState = 6;
+        mState = DIE_STATE_REPLACED_OFFSCREEN;
         mValue = ComputeWeightedPickAndLowerWeight();
-    } else if (a == 7) {
+    } else if (a == DIE_STATE_MOVE_TO_TARGET_COLUMN) {
         if (ApproachTargetValue(&mPos.mX, mTargetPos.mX, 0x6000) != 0) {
-            mState = 8;
+            mState = DIE_STATE_AT_TARGET_COLUMN;
         }
-    } else if (a == 9) {
+    } else if (a == DIE_STATE_MOVE_TO_ROW_Y) {
         ApproachTargetValue(&mPos.mY, 0x10000, 0x6000);
     } else if (a == 1) {
         if (mTimer != 0) {
@@ -1161,7 +1161,7 @@ void NoTouchDie::AdvanceState() {
             ApproachTargetValue(&mPos.mY, mHomePos.mY, mSpeedPerCall.mY);
             ApproachTargetValue(&mPos.mX, mHomePos.mX, mSpeedPerCall.mX);
         }
-    } else if (a == 10) {
+    } else if (a == DIE_STATE_TIMER_THEN_MOVE_TO_TARGET_X) {
         if (func_0204354c(&mTimer, 0, 1) != 0) {
             ApproachTargetValue(&mPos.mX, mTargetPos.mX, mSpeedPerCall.mX);
         }

@@ -35,6 +35,7 @@ struct Unk020f53e4A {
 };
 
 #define MULTI_RUNNER_STEP_RUN_TO_STOP_COLUMN 2
+#define MULTI_RUNNER_IMAGE_INDEX_STAND 16
 
 struct MultiRunner {
     /* 00 */ s32 mPosX;
@@ -85,6 +86,7 @@ struct MultiThrownShot {
     /* 40 */ u8 mKind;
     /* 41 */ u8 pad_41[0x3];
 };
+
 
 struct MultiCatcher {
     /* 00 */ s32 mPosX;

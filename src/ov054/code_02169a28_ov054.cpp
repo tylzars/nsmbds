@@ -223,13 +223,13 @@ void ResolveBlockColliderContact(Collider *ownCollider, Collider *otherCollider)
         other->mVelocity.y = -0x3000;
     } else if (other->mGroup == WORLD_OBJECT_GROUP_REACTIVE_OBJECT) {
         u16 kindNumber = other->mKindNumber;
-        if (kindNumber == 0x4c) {
+        if (kindNumber == PROCESS_KIND_MORAY_BIG) {
             return;
         }
         if (kindNumber == 0x4b) {
             return;
         }
-        if (kindNumber == 0x1c) {
+        if (kindNumber == PROCESS_KIND_PUKUPUKU) {
             return;
         }
         if (kindNumber == 0x1d) {

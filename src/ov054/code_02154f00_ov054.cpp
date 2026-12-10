@@ -304,14 +304,14 @@ BOOL JumpStep::AdvanceThrownReverseKeepSpeedState() {
         mVelocity.y = -0xd00;
     }
     u8 v1 = mFacing;
-    if ((mMainTileContact.mContactFlags & (0x15 << v1)) != 0) {
+    if ((mMainTileContact.mContactFlags & (TILE_CONTACT_SIDE_RIGHT_MASK << v1)) != 0) {
         mFacing = v1 ^ 1;
         mVelocity.x = -mVelocity.x;
         mTargetVelocity.x = -mTargetVelocity.x;
         StartSoundId(SE_OBJ_KOURA, &mPos);
     }
     RefreshFallSlowdownAndAddRipple(-0x300);
-    RequestEndIfOutOfBounds((u32) ((mFlags & 2) << 15) >> 16);
+    RequestEndIfOutOfBounds((u32) ((mFlags & REACTIVE_OBJECT_FLAG_NO_END_OUT_OF_BOUNDS) << 15) >> 16);
     return 1;
 }
 

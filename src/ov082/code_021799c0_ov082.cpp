@@ -113,7 +113,7 @@ BOOL IYukidama::func_ov082_0217a0ac(s32 a) {
             return TRUE;
         }
         mMainTileContact.RefreshSideContactFlags(0, 0);
-        if ((mMainTileContact.mContactFlags & (0x15 << mFacing)) != 0) {
+        if ((mMainTileContact.mContactFlags & (TILE_CONTACT_SIDE_RIGHT_MASK << mFacing)) != 0) {
             mPendingReactions = mPendingReactions | REACTIVE_OBJECT_REACTION_ENEMY_CONTACT;
             return TRUE;
         }
@@ -257,14 +257,14 @@ BOOL IYukidama::AdvanceDefeatedFlightState() {
     AdvanceVelocityY();
     AdvancePositionByAngle();
     RefreshFallSlowdownAndAddRipple(-0x300);
-    RequestEndIfOutOfBounds((u32) ((mFlags & 2) << 15) >> 16);
+    RequestEndIfOutOfBounds((u32) ((mFlags & REACTIVE_OBJECT_FLAG_NO_END_OUT_OF_BOUNDS) << 15) >> 16);
     return TRUE;
 }
 
 BOOL IYukidama::AdvanceSoundStartedFlightState() {
     AdvancePosByVelocity();
     AdvanceVelocityY();
-    RequestEndIfOutOfBounds((u32) ((mFlags & 2) << 15) >> 16);
+    RequestEndIfOutOfBounds((u32) ((mFlags & REACTIVE_OBJECT_FLAG_NO_END_OUT_OF_BOUNDS) << 15) >> 16);
     return TRUE;
 }
 

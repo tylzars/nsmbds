@@ -165,7 +165,7 @@ BOOL Met::AdvanceMoveOnGround(s32 a) {
         if ((mMainTileContact.mContactFlags & TILE_CONTACT_TOP_MASK) != 0) {
             mVelocity.y = 0;
         }
-        if ((mMainTileContact.mContactFlags & (0x15 << mFacing)) != 0) {
+        if ((mMainTileContact.mContactFlags & (TILE_CONTACT_SIDE_RIGHT_MASK << mFacing)) != 0) {
             SetCurrentFunc(func_ov068_021759a0_inline1(), 0);
             return TRUE;
         }
@@ -195,7 +195,7 @@ void Met::StartSlideFromStriker(ReactiveObject *striker) {
     mTargetVelocity.x = 0;
     mTargetVelocity.y = -0x4800;
     mTargetVelocity.z = 0;
-    mBehaviorState = 9;
+    mBehaviorState = REACTIVE_OBJECT_BEHAVIOR_STATE_SLIDE;
 }
 
 BOOL Met::AdvanceSlideState() {
@@ -245,7 +245,7 @@ BOOL Met::AdvanceMoveAlongCeiling(s32 a) {
             StartSlideFromStriker((ReactiveObject *) nearestPlayer);
             return TRUE;
         }
-        if ((mMainTileContact.mContactFlags & (0x15 << mFacing)) != 0) {
+        if ((mMainTileContact.mContactFlags & (TILE_CONTACT_SIDE_RIGHT_MASK << mFacing)) != 0) {
             SetCurrentFunc(func_ov068_021759a0_inline4(), 0);
             return TRUE;
         }
@@ -393,7 +393,7 @@ BOOL Met::AdvanceUpsideDownUntilRecovered(s32 a) {
         if ((mMainTileContact.mContactFlags & TILE_CONTACT_UNDERSIDE_MASK) != 0) {
             mVelocity.y = 0;
         }
-        if ((mMainTileContact.mContactFlags & (0x15 << mFacing)) != 0) {
+        if ((mMainTileContact.mContactFlags & (TILE_CONTACT_SIDE_RIGHT_MASK << mFacing)) != 0) {
             mFacing ^= 1;
             mVelocity.x = -mVelocity.x;
             mTargetVelocity.x = -mTargetVelocity.x;

@@ -386,7 +386,7 @@ BOOL KoopaTroopa::AdvanceJumpOnLanding() {
         if ((mMainTileContact.mContactFlags & TILE_CONTACT_UNDERSIDE_MASK) != 0) {
             mVelocity.y = 0;
         }
-        if ((mMainTileContact.mContactFlags & (0x15 << mFacing)) != 0) {
+        if ((mMainTileContact.mContactFlags & (TILE_CONTACT_SIDE_RIGHT_MASK << mFacing)) != 0) {
             SetCurrentFunc(func_ov010_021261a4_inline());
             return 1;
         }
@@ -419,7 +419,7 @@ BOOL KoopaTroopa::AdvanceReverseThenPrevFunc() {
         if ((mMainTileContact.mContactFlags & TILE_CONTACT_UNDERSIDE_MASK) != 0) {
             mVelocity.y = 0;
         }
-        if ((mMainTileContact.mContactFlags & (0x15 << mFacing)) != 0) {
+        if ((mMainTileContact.mContactFlags & (TILE_CONTACT_SIDE_RIGHT_MASK << mFacing)) != 0) {
             mCurrentFuncStep = 0;
             return 1;
         }
@@ -465,7 +465,7 @@ BOOL KoopaTroopa::AdvanceGroundMove() {
             }
             mIsGrounded = 0;
         }
-        if ((mMainTileContact.mContactFlags & (0x15 << mFacing)) != 0) {
+        if ((mMainTileContact.mContactFlags & (TILE_CONTACT_SIDE_RIGHT_MASK << mFacing)) != 0) {
             SetCurrentFunc(func_ov010_0212618c_inline());
             return 1;
         }
@@ -529,7 +529,7 @@ BOOL KoopaTroopa::AdvanceUntilCounterEnds() {
         if ((mMainTileContact.mContactFlags & TILE_CONTACT_UNDERSIDE_MASK) != 0) {
             mVelocity.y = 0;
         }
-        if ((mMainTileContact.mContactFlags & 0x15 << mFacing) != 0) {
+        if ((mMainTileContact.mContactFlags & TILE_CONTACT_SIDE_RIGHT_MASK << mFacing) != 0) {
             mFacing ^= 1;
             mVelocity.x = -mVelocity.x;
             mTargetVelocity.x = -mTargetVelocity.x;
@@ -983,9 +983,9 @@ s32 KoopaTroopa::DrawObject() {
 s32 KoopaTroopa::ReactToHazard() {
     StartSoundId(SE_EMY_KAME_KERU, &mPos);
     if (mBehaviorState != 0) {
-        if (mBehaviorState == 9) {
+        if (mBehaviorState == REACTIVE_OBJECT_BEHAVIOR_STATE_SLIDE) {
             StopSlide();
-        } else if (mBehaviorState == 7) {
+        } else if (mBehaviorState == REACTIVE_OBJECT_BEHAVIOR_STATE_THROWN_REVERSE_KEEP_SPEED) {
             StopBeingThrown();
         } else if (mBehaviorState == REACTIVE_OBJECT_BEHAVIOR_STATE_BEING_CARRIED) {
             StopBeingCarried();
@@ -1084,7 +1084,7 @@ void KoopaTroopa::SetupDirectionAndKind(s32 direction, u32 kind) {
     KoopaTroopa::StartSlide();
     mCollider.mParams.mCategoryMask = mCollider.mParams.mCategoryMask & ~0x10;
     mFlags = 0x8000;
-    mBehaviorState = 9;
+    mBehaviorState = REACTIVE_OBJECT_BEHAVIOR_STATE_SLIDE;
 }
 
 void KoopaTroopa::SetColliderFlag() {

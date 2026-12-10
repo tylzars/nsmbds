@@ -244,7 +244,7 @@ void ChainScene::InitChainsAndTarget() {
     } else {
         s32 v = ComputeRandomMoveKind();
         gMoveKind = v;
-        if (v == 3) {
+        if (v == MOVE_KIND_THREE_COLUMN_GRID) {
             gChainCount = 15;
         } else {
             gChainCount = (AdvanceRandomAndSetCallerShifted() * 3 >> 12) + 3;
@@ -314,7 +314,7 @@ void ChainScene::AdvanceTouchOrCountdown() {
             } else {
                 func_ov130_021232a8(NCS_SE_MGS_HNIKORI);
             }
-            if (gMoveKind == 0) {
+            if (gMoveKind == MOVE_KIND_AT_ALTERNATING_SIDE) {
                 q.mX -= 163840;
             }
             StartRiseMarker(q.mX, q.mY);
@@ -347,7 +347,7 @@ void ChainScene::AdvanceTouchOrCountdown() {
             StartSound(NCS_SE_SYS_BUZZER);
             PlaneVector *w = &d->mSegmentPos[0];
             PlaneVector r = *w;
-            if (gMoveKind == 0) {
+            if (gMoveKind == MOVE_KIND_AT_ALTERNATING_SIDE) {
                 r.mX -= 163840;
             }
             AddDropMarker(r.mX, r.mY);
@@ -503,16 +503,16 @@ void Chain::InitForMoveKind(s32 a, s32 b) {
     }
     mAppearance = RefreshAppearance(a, 255);
     switch (gMoveKind) {
-        case 0:
+        case MOVE_KIND_AT_ALTERNATING_SIDE:
             InitAtAlternatingSide(a);
             break;
-        case 1:
+        case MOVE_KIND_ROW_WITH_RANDOM_TARGET_ANGLE:
             InitRowWithRandomTargetAngle(a);
             break;
-        case 2:
+        case MOVE_KIND_RANDOM_POSITIONS:
             InitRandomPositions(a);
             break;
-        case 3:
+        case MOVE_KIND_THREE_COLUMN_GRID:
         default:
             InitInThreeColumnGrid(a);
             break;

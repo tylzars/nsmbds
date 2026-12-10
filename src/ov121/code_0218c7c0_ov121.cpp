@@ -117,7 +117,7 @@ BOOL IronBall::func_ov121_0218cd6c() {
             mFacing = 1;
         }
         mMainTileContact.RefreshSideContactFlags(0, 0);
-        if ((mMainTileContact.mContactFlags & (0x15 << mFacing)) != 0) {
+        if ((mMainTileContact.mContactFlags & (TILE_CONTACT_SIDE_RIGHT_MASK << mFacing)) != 0) {
             if ((mMainTileContact.mContactFlags & TILE_CONTACT_TOP_MASK) != 0) {
                 mUnk_4a4 = 1;
             }

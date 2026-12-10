@@ -48,7 +48,7 @@ void UnkStruct_02189604::RecordContactAndScoreChain(UnkStruct_02189604 *self, Re
     if (!isKindTwo) {
         return;
     }
-    if (contactObject->mBehaviorState == 5) {
+    if (contactObject->mBehaviorState == REACTIVE_OBJECT_BEHAVIOR_STATE_BEING_CARRIED) {
         return;
     }
     if (contactObject->mKindNumber == 250) {

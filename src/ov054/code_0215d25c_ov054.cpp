@@ -108,7 +108,7 @@ void HammerBros::AdvanceCurrentFuncOrDefault() {
 void HammerBros::ResolveEnemyContact(Collider *a, ReactiveObject *b) {}
 
 void HammerBros::ResolveContactWithPlayer(Collider *a, ReactiveObject *b) {
-    if (mBehaviorState == 2) {
+    if (mBehaviorState == REACTIVE_OBJECT_BEHAVIOR_STATE_DEFEATED_FLIGHT) {
         return;
     }
     s32 v1 = this->ResolveStompContact(a, 0x480, 1, 0);

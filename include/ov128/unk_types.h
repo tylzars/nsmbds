@@ -510,6 +510,16 @@ public:
     /* 84 */ ModelRenderDefaultScaleAnimation mModelAndAnimation;
 };
 
+#define DIE_STATE_SETTLE_AT_HOME_UNTIL_TAPPED 2
+#define DIE_STATE_RAISED_UNTIL_CONFIRMED 3
+#define DIE_STATE_MOVE_OFFSCREEN_AND_REPLACE 4
+#define DIE_STATE_MOVE_TO_HOME 5
+#define DIE_STATE_REPLACED_OFFSCREEN 6
+#define DIE_STATE_MOVE_TO_TARGET_COLUMN 7
+#define DIE_STATE_AT_TARGET_COLUMN 8
+#define DIE_STATE_MOVE_TO_ROW_Y 9
+#define DIE_STATE_TIMER_THEN_MOVE_TO_TARGET_X 10
+
 class Die {
 public:
     Die() {}
@@ -726,6 +736,11 @@ extern s32 data_ov128_02105c18;
 
 extern s32 gConfirmLatch;
 
+#define MOVE_KIND_AT_ALTERNATING_SIDE 0
+#define MOVE_KIND_ROW_WITH_RANDOM_TARGET_ANGLE 1
+#define MOVE_KIND_RANDOM_POSITIONS 2
+#define MOVE_KIND_THREE_COLUMN_GRID 3
+
 extern s16 gMoveKind;
 
 extern s16 gSharedAppearanceCount;
@@ -834,6 +849,8 @@ extern s32 gStackedPopupCount;
 extern s32 gGainStartsAvailable;
 
 extern s32 gPenaltyTouchCount;
+
+#define BIN_DROP_COUNT_LIMIT 2
 
 typedef struct Bin {
     /* 00 */ s32 mPosX;

@@ -180,7 +180,7 @@ void Bakubaku::StartDefeatedFlight(s32 a, s32 b, s32 c, u8 d) {
     mVelocity.y = b;
     mVelocity.z = 0;
     mMainTileContact.mContactFlags = 0;
-    mBehaviorState = 2;
+    mBehaviorState = REACTIVE_OBJECT_BEHAVIOR_STATE_DEFEATED_FLIGHT;
 }
 
 BOOL Bakubaku::AdvancePatrolDirection() {

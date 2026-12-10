@@ -1261,7 +1261,7 @@ void UnkStruct_020d5a10::AdvanceCorrectPopup() {
             mCorrectPopup.mStep++;
             ValueTableScene *v1 = gLiveObject;
             if (v1 != 0) {
-                if (v1->mTallyCount < 9999) {
+                if (v1->mTallyCount < VALUE_TABLE_SCENE_TALLY_COUNT_MAX) {
                     v1->mTallyCount++;
                 }
                 if (v1->mTallyCount > v1->mHighestTallyCount) {

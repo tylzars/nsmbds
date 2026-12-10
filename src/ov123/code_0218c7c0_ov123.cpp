@@ -193,7 +193,7 @@ BOOL UnkStruct_ov123_0218c7c0::AdvanceChildMaskAndRepick() {
             }
             if (otherBlocksMask == (mUnk_514 & allButSecondMask)) {
                 SetCurrentFunc(&data_ov123_0218f7d8);
-            } else if (CountByRegisteredId(this, 32) == 0) {
+            } else if (CountByRegisteredId(this, PROCESS_KIND_CONTENT_CHILD) == 0) {
                 SetCurrentFunc(&data_ov123_0218f7d0);
             }
         }
@@ -247,7 +247,7 @@ BOOL UnkStruct_ov123_0218c7c0::AdvanceUntilRegisteredIdOrTimeout() {
         }
     } else if (v1 != -1) {
         if (mTimeoutLatch == 0) {
-            if (CountByRegisteredId(this, 32) != 0) {
+            if (CountByRegisteredId(this, PROCESS_KIND_CONTENT_CHILD) != 0) {
                 SetCurrentFunc(&data_ov123_0218f7e0);
             } else if (mFirstTimer == 0) {
                 StopSeqAndClearRequest(30);
@@ -332,9 +332,9 @@ BOOL UnkStruct_ov123_0218c7c0::AdvanceUntilNoRegisteredIds() {
     if (v1 == 0) {
         mCurrentFuncStep = v1 + 1;
     } else if (v1 != -1) {
-        s32 v2 = CountByRegisteredId(this, 0x44);
-        s32 v3 = CountByRegisteredId(this, 0x58);
-        s32 v4 = CountByRegisteredId(this, 0x59);
+        s32 v2 = CountByRegisteredId(this, PROCESS_KIND_THROWING_BROS);
+        s32 v3 = CountByRegisteredId(this, PROCESS_KIND_FIRE_BROS);
+        s32 v4 = CountByRegisteredId(this, PROCESS_KIND_BOOMERANG_BROS);
         s32 v5 = CountByRegisteredId(this, 0x46);
         s32 v6 = CountByRegisteredId(this, 0x5b);
         if (v2 + v3 + v4 + v5 + v6 == 0) {

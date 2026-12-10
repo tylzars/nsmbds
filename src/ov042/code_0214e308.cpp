@@ -349,7 +349,7 @@ BOOL Togezo::AdvanceRollAndReflect() {
         if ((mMainTileContact.mContactFlags & TILE_CONTACT_UNDERSIDE_MASK) != 0) {
             mVelocity.y = 0;
         }
-        if ((mMainTileContact.mContactFlags & (0x15 << mFacing)) != 0) {
+        if ((mMainTileContact.mContactFlags & (TILE_CONTACT_SIDE_RIGHT_MASK << mFacing)) != 0) {
             mFacing ^= 1;
             mRotation.mAngleY = data_ov000_020c4ec8[mFacing];
             mVelocity.x = -mVelocity.x;
@@ -458,7 +458,7 @@ BOOL Togezo::AdvanceMoveUntilWallOrTile() {
             SetCurrentFunc(func_ov042_0214e308_inline32());
             return 1;
         }
-        if ((mMainTileContact.mContactFlags & (0x15 << mFacing)) != 0) {
+        if ((mMainTileContact.mContactFlags & (TILE_CONTACT_SIDE_RIGHT_MASK << mFacing)) != 0) {
             SetCurrentFunc(func_ov042_0214e308_inline31());
             return 1;
         }
@@ -521,7 +521,7 @@ BOOL Togezo::AdvanceUpsideDownUntilRecovered() {
         if ((mMainTileContact.mContactFlags & TILE_CONTACT_UNDERSIDE_MASK) != 0) {
             mVelocity.y = 0;
         }
-        if ((mMainTileContact.mContactFlags & (0x15 << mFacing)) != 0) {
+        if ((mMainTileContact.mContactFlags & (TILE_CONTACT_SIDE_RIGHT_MASK << mFacing)) != 0) {
             mFacing ^= 1;
             mVelocity.x = -mVelocity.x;
             mTargetVelocity.x = -mTargetVelocity.x;
@@ -650,7 +650,7 @@ void Togezo::StartSlideFromStriker(ReactiveObject *striker) {
         mMainTileContact.SetBoundsFromObject(this, &gCeilingSlideTopBounds, &mUndersideBounds, &mSideBounds, 0);
     }
     mMainTileContact.mOwnerSlot = mOwnerSlot;
-    mBehaviorState = 9;
+    mBehaviorState = REACTIVE_OBJECT_BEHAVIOR_STATE_SLIDE;
 }
 
 inline Vector::Vector() {}

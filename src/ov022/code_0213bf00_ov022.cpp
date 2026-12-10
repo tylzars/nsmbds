@@ -55,7 +55,7 @@ void GoombaOrBombheiCreator::CreateGoombaUnlessAtLimit() {
 }
 
 void GoombaOrBombheiCreator::CreateBombheiUnlessAtLimit() {
-    if (CountByRegisteredId(this, 0x23) >= 8) {
+    if (CountByRegisteredId(this, PROCESS_KIND_BOMBHEI) >= 8) {
         return;
     }
     u32 creationValue = mFacing | 0x40000000;

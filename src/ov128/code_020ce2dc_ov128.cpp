@@ -508,7 +508,7 @@ void DropBinScene::AdvanceDropSeekBin(s32 dropIndex) {
     for (i = 0; i < 8; i++) {
         s32 f = e + i;
         if ((mBins[f].mPosX >> 12) - h > -6 && (mBins[f].mPosX >> 12) - h < 6 && mBins[f].mIsBlocked == 0 &&
-            (s32) mBins[f].mDropCount <= 2) {
+            (s32) mBins[f].mDropCount <= BIN_DROP_COUNT_LIMIT) {
             mBins[f].mDropCount++;
             mDrops[dropIndex].mState = DROP_STATE_INTO_BIN;
             mDrops[dropIndex].mVelocityY = 512;

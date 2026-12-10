@@ -1785,7 +1785,7 @@ void MultiCatcherScene::AdvanceRunners() {
 }
 
 void MultiCatcherScene::ShowAndEnterStand(s32 runnerIndex) {
-    mRunners[runnerIndex].mImageIndex = 16;
+    mRunners[runnerIndex].mImageIndex = MULTI_RUNNER_IMAGE_INDEX_STAND;
     mRunners[runnerIndex].mSequenceIndex = 0;
     mRunners[runnerIndex].mImageShownFrames = 0;
     mRunners[runnerIndex].mIsShown = 1;
@@ -1803,7 +1803,7 @@ void MultiCatcherScene::AdvanceStandOrEndPoseImages(s32 runnerIndex) {
                 mRunners[runnerIndex].mSequenceIndex = 0;
                 if (mRunners[runnerIndex].mCyclesRemaining == 0) {
                     mRunners[runnerIndex].mState = MULTI_RUNNER_STATE_ENTER_RANDOM_END_MOVE;
-                    mRunners[runnerIndex].mImageIndex = 16;
+                    mRunners[runnerIndex].mImageIndex = MULTI_RUNNER_IMAGE_INDEX_STAND;
                     return;
                 }
                 mRunners[runnerIndex].mCyclesRemaining--;
@@ -1993,7 +1993,7 @@ void MultiCatcherScene::EnterRandomEndMove(s32 runnerIndex) {
     }
     mRunners[runnerIndex].mLastMoveKind = isRunning;
     mRunners[runnerIndex].mStep = 0;
-    mRunners[runnerIndex].mImageIndex = 16;
+    mRunners[runnerIndex].mImageIndex = MULTI_RUNNER_IMAGE_INDEX_STAND;
     mRunners[runnerIndex].mSequenceIndex = 0;
     mRunners[runnerIndex].mImageShownFrames = 0;
     mRunners[runnerIndex].mUnk_1a = 1;
@@ -2018,7 +2018,7 @@ void MultiCatcherScene::StartRunIfShotBelow(s32 runnerIndex) {
         mRunners[runnerIndex].mState = MULTI_RUNNER_STATE_RUN_RIGHT;
         mRunners[runnerIndex].mStep = 0;
         mRunners[runnerIndex].mVelocityX = 0x1800;
-        mRunners[runnerIndex].mImageIndex = 16;
+        mRunners[runnerIndex].mImageIndex = MULTI_RUNNER_IMAGE_INDEX_STAND;
         mRunners[runnerIndex].mSequenceIndex = 0;
         mRunners[runnerIndex].mImageShownFrames = 0;
         mRunners[runnerIndex].mUnk_1a = 1;
@@ -2026,7 +2026,7 @@ void MultiCatcherScene::StartRunIfShotBelow(s32 runnerIndex) {
         mRunners[runnerIndex].mState = MULTI_RUNNER_STATE_RUN_LEFT;
         mRunners[runnerIndex].mStep = 0;
         mRunners[runnerIndex].mVelocityX = -0x1800;
-        mRunners[runnerIndex].mImageIndex = 16;
+        mRunners[runnerIndex].mImageIndex = MULTI_RUNNER_IMAGE_INDEX_STAND;
         mRunners[runnerIndex].mSequenceIndex = 0;
         mRunners[runnerIndex].mImageShownFrames = 0;
         mRunners[runnerIndex].mUnk_1a = 0;

@@ -412,8 +412,8 @@ void LaneBridgeScene::DrawLanesAndTokens() {
 void LaneBridgeScene::SetupLayout() {
     mAllSolved = 0;
     mFailed = 0;
-    if (mCurrentValue > 9999) {
-        mCurrentValue = 9999;
+    if (mCurrentValue > LANE_BRIDGE_SCENE_CURRENT_VALUE_MAX) {
+        mCurrentValue = LANE_BRIDGE_SCENE_CURRENT_VALUE_MAX;
     }
     s32 a = 0;
     s32 b = mRoundIndex;
@@ -713,8 +713,8 @@ void LaneBridgeScene::AdvanceTokens() {
                     }
                     mSolvedCount++;
                     mCurrentValue++;
-                    if (mCurrentValue > 9999) {
-                        mCurrentValue = 9999;
+                    if (mCurrentValue > LANE_BRIDGE_SCENE_CURRENT_VALUE_MAX) {
+                        mCurrentValue = LANE_BRIDGE_SCENE_CURRENT_VALUE_MAX;
                     }
                     switch (gLayouts[mLayoutIndex].mSolvedSpeedUpKind) {
                         case BRIDGE_LAYOUT_SOLVED_SPEED_UP_NONE:

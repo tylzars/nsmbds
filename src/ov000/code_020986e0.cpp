@@ -953,7 +953,7 @@ BOOL ReactiveObject::AdvanceBeingCarriedState() {
                 AdvanceVisualsAfterMove();
                 return 1;
             }
-            if (!(mMainTileContact.mContactFlags & 0x15 << mFacing)) {
+            if (!(mMainTileContact.mContactFlags & TILE_CONTACT_SIDE_RIGHT_MASK << mFacing)) {
                 mPos.x += data_ov000_020c4ec4[mFacing] * 0x6000;
             }
             mVerticalAcceleration = -0x300;
@@ -978,7 +978,7 @@ BOOL ReactiveObject::AdvanceBeingCarriedState() {
                 AdvanceVisualsAfterMove();
                 return 1;
             }
-            if (!(mMainTileContact.mContactFlags & 0x15 << mFacing)) {
+            if (!(mMainTileContact.mContactFlags & TILE_CONTACT_SIDE_RIGHT_MASK << mFacing)) {
                 mPos.x += data_ov000_020c4ec4[mFacing] * 0x6000;
             }
             mPos.y += 0x2000;
@@ -1074,7 +1074,7 @@ BOOL ReactiveObject::AdvanceThrownReverseKeepSpeedState() {
         mVelocity.y = -0xd00;
     }
     u8 t = mFacing;
-    if (mMainTileContact.mContactFlags & (0x15 << t)) {
+    if (mMainTileContact.mContactFlags & (TILE_CONTACT_SIDE_RIGHT_MASK << t)) {
         mFacing = t ^ 1;
         mVelocity.x = -mVelocity.x;
         mTargetVelocity.x = -mTargetVelocity.x;
@@ -1109,7 +1109,7 @@ BOOL ReactiveObject::AdvanceThrownReverseHalfSpeedState() {
     } else if (contactFlags & TILE_CONTACT_UNDERSIDE_MASK) {
         mVelocity.y = -0xd00;
     }
-    if (mMainTileContact.mContactFlags & (0x15 << mFacing)) {
+    if (mMainTileContact.mContactFlags & (TILE_CONTACT_SIDE_RIGHT_MASK << mFacing)) {
         s32 speedX = mVelocity.x;
         s32 speedMagnitude = speedX < 0 ? -speedX : speedX;
         mVelocity.x = -speedX;
@@ -1261,7 +1261,7 @@ BOOL ReactiveObject::AdvanceSlideState() {
     } else if (k & TILE_CONTACT_UNDERSIDE_MASK) {
         mVelocity.y = -0xa00;
     }
-    if (mMainTileContact.mContactFlags & (0x15 << mFacing)) {
+    if (mMainTileContact.mContactFlags & (TILE_CONTACT_SIDE_RIGHT_MASK << mFacing)) {
         mFacing ^= 1;
         mVelocity.x = -mVelocity.x;
         mTargetVelocity.x = -mTargetVelocity.x;

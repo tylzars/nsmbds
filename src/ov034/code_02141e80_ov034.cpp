@@ -124,7 +124,7 @@ BOOL NetNokonoko::AdvanceMoveAlongXUntilNoFlaggedTile(s32 a) {
             mTravelledDistanceX = mTravelledDistanceX + (mPos.x - mPrevPos.x);
         }
         mMainTileContact.RefreshSideContactFlags(0, 0);
-        if ((mMainTileContact.mContactFlags & (0x15 << mFacing)) != 0) {
+        if ((mMainTileContact.mContactFlags & (TILE_CONTACT_SIDE_RIGHT_MASK << mFacing)) != 0) {
             mTravelledDistanceX = 0;
             mFacing = mFacing ^ 1;
             mVelocity.x = -mVelocity.x;

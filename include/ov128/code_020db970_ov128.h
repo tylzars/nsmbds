@@ -78,6 +78,8 @@ struct Flyer {
     /* 1b */ u8 pad_1b[0x1];
 };
 
+#define MOVER_CYCLE_COUNT_LIMIT 2
+
 struct Mover {
     /* 00 */ s32 mPosX;
     /* 04 */ s32 mPosY;
@@ -116,6 +118,8 @@ struct DragShot {
     /* 36 */ u8 mIsShown;
     /* 37 */ u8 mSentAwayCount;
 };
+
+#define BURST_ENTRY_KIND_ALTERNATE_IMAGES 2
 
 struct BurstEntry {
     /* 00 */ s32 mPosX;
@@ -224,6 +228,7 @@ struct ValuePopup {
 
 #define RUNNER_LAST_MOVE_KIND_NONE 255
 #define RUNNER_SAME_KIND_COUNT_LIMIT 2
+#define RUNNER_STEP_RUN_TO_FINAL_LIMIT 2
 
 struct Runner {
     /* 00 */ s32 mPosX;

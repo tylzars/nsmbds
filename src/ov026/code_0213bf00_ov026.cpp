@@ -442,7 +442,7 @@ BOOL Hanabi::AdvanceDefeatedFlightState() {
     AdvanceVelocityY();
     AdvancePosByVelocity();
     AdvanceVisualsAfterMove();
-    RequestEndIfOutOfBounds((u32) ((mFlags & 2) << 15) >> 16);
+    RequestEndIfOutOfBounds((u32) ((mFlags & REACTIVE_OBJECT_FLAG_NO_END_OUT_OF_BOUNDS) << 15) >> 16);
     return TRUE;
 }
 

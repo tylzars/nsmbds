@@ -231,7 +231,7 @@ s32 Sanbo::TryInitOnCreate() {
 void Sanbo::StartDefeatedFlight() {
     mDefeated = 1;
     mPos.z = 0x180000;
-    mBehaviorState = 2;
+    mBehaviorState = REACTIVE_OBJECT_BEHAVIOR_STATE_DEFEATED_FLIGHT;
     mVelocity.x = data_ov000_020c4ed4[mFacing] / 2;
     mVelocity.y = 0x3000;
     mVelocity.z = 0;
@@ -262,7 +262,7 @@ void Sanbo::StartSoundStartedFlight() {
         }
     }
     mMainTileContact.mContactFlags = 0;
-    mBehaviorState = 3;
+    mBehaviorState = REACTIVE_OBJECT_BEHAVIOR_STATE_SOUND_STARTED_FLIGHT;
     StartSoundId(SE_PLY_STAR_ATTACK, &mPos);
     mPos.z = 0x180000;
 }

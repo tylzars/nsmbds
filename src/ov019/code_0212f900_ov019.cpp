@@ -1442,7 +1442,7 @@ void Chorotank::AdvanceChoropuAim() {
         if (mBombThrowTimer != 0) {
             mBombThrowTimer--;
         } else if (mChoropuRotation.mAngleY == data_ov000_020c4ec8[mChoropuFacing] &&
-                   CountByRegisteredId(this, 0x23) < 4) {
+                   CountByRegisteredId(this, PROCESS_KIND_BOMBHEI) < 4) {
             SetChoropuCurrentFunc(func_ov019_021327a4_inline());
             return;
         }

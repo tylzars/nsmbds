@@ -48,7 +48,7 @@ void SledgeBros::AdvanceCurrentFuncOrDefault() {
 }
 
 void SledgeBros::ResolveContactWithPlayer(Collider *a, ReactiveObject *b) {
-    if (mBehaviorState == 2) {
+    if (mBehaviorState == REACTIVE_OBJECT_BEHAVIOR_STATE_DEFEATED_FLIGHT) {
         return;
     }
     s32 v1 = ResolveStompContact(a, 0x480, 1, 0);

@@ -800,7 +800,7 @@ void ShotScene::SendFallerAwayIfNearShot(s32 fallerIndex) {
                     sentAwayIndex = 5;
                 }
                 StartSoundWithPanFromFixedX(gSoundIdBySentAwayCount[sentAwayIndex], mFallers[fallerIndex].mPosX);
-                AddBurst(mFallers[fallerIndex].mPosX, mFallers[fallerIndex].mPosY, 2,
+                AddBurst(mFallers[fallerIndex].mPosX, mFallers[fallerIndex].mPosY, BURST_ENTRY_KIND_ALTERNATE_IMAGES,
                          gScoreBySentAwayCount[sentAwayIndex], 0);
                 mShots[shotIndex].mSentAwayCount++;
                 return;
@@ -1074,7 +1074,8 @@ void ShotScene::AdvanceFallerTimerThenBurst(s32 fallerIndex) {
         if (mFallers[fallerIndex].mTimer != 0) {
             return;
         }
-        AddBurst(mFallers[fallerIndex].mPosX, mFallers[fallerIndex].mPosY, 2, gScoreBySentAwayCount[0], 0);
+        AddBurst(mFallers[fallerIndex].mPosX, mFallers[fallerIndex].mPosY, BURST_ENTRY_KIND_ALTERNATE_IMAGES,
+                 gScoreBySentAwayCount[0], 0);
         StartSoundWithPanFromFixedX(NCS_SE_MGM_BAKUHATSU, mFallers[fallerIndex].mPosX);
     } else {
         mFallers[fallerIndex].mIsActive = 0;
@@ -1149,7 +1150,8 @@ void ShotScene::RemoveFallerAndBurstIfNearTarget(s32 fallerIndex) {
             if (deltaColumn >= -16 && deltaColumn <= 24 && deltaRow >= -16 && deltaRow <= 24) {
                 mFallers[fallerIndex].mIsActive = 0;
                 mFallers[fallerIndex].mIsShown = 0;
-                AddBurst(mTargets[targetIndex].mPosX, mTargets[targetIndex].mPosY, 2, 0, targetIndex + 1);
+                AddBurst(mTargets[targetIndex].mPosX, mTargets[targetIndex].mPosY, BURST_ENTRY_KIND_ALTERNATE_IMAGES, 0,
+                         targetIndex + 1);
                 StartMoversCycle(0);
                 StartSoundWithPanFromFixedX(NCS_SE_MGM_KINO_DEAD, mFallers[fallerIndex].mPosX);
                 return;
@@ -1345,7 +1347,7 @@ void ShotScene::AdvanceMoverCycleThenRestart(s32 moverIndex) {
         mMovers[moverIndex].mCycleCount = 0;
         return;
     }
-    if (mMovers[moverIndex].mCycleCount >= 2) {
+    if (mMovers[moverIndex].mCycleCount >= MOVER_CYCLE_COUNT_LIMIT) {
         mMovers[moverIndex].mState = MOVER_STATE_START_IN_RANDOM_DIRECTION;
         mMovers[moverIndex].mCycleCount = 0;
     }
@@ -1644,7 +1646,7 @@ void ShotScene::AdvanceBursts() {
                 mBursts[burstIndex].mImageShownFrames = 0;
                 mBursts[burstIndex].mImageIndex++;
                 endImageIndex = 3;
-                if (mBursts[burstIndex].mKind == 2) {
+                if (mBursts[burstIndex].mKind == BURST_ENTRY_KIND_ALTERNATE_IMAGES) {
                     endImageIndex = 5;
                 }
                 targetNumber = mBursts[burstIndex].mTargetNumber;
@@ -1674,7 +1676,7 @@ void ShotScene::DrawBursts() {
             drawHorizontal = mBursts[burstIndex].mPosX >> 12;
             drawVertical = mBursts[burstIndex].mPosY >> 12;
             imageIndex = mBursts[burstIndex].mImageIndex;
-            if (mBursts[burstIndex].mKind != 2) {
+            if (mBursts[burstIndex].mKind != BURST_ENTRY_KIND_ALTERNATE_IMAGES) {
                 DrawEntriesOnBoth(data_ov128_02101268[imageIndex], drawHorizontal, drawVertical, -1, -1);
             } else {
                 DrawEntriesOnBoth(data_ov127_020b3160[imageIndex], drawHorizontal, drawVertical, -1, -1);
@@ -1844,7 +1846,7 @@ void ShotScene::StartFallerBurstsIfShotNearFlyer(s32 flyerIndex) {
                 mFreezeTimer = 0x20;
                 mShots[shotIndex].mIsActive = 0;
                 mShots[shotIndex].mIsShown = 0;
-                AddBurst(mFlyers[flyerIndex].mPosX, mFlyers[flyerIndex].mPosY, 2, 0, 0);
+                AddBurst(mFlyers[flyerIndex].mPosX, mFlyers[flyerIndex].mPosY, BURST_ENTRY_KIND_ALTERNATE_IMAGES, 0, 0);
                 for (fallerIndex = 0; fallerIndex < 30; fallerIndex++) {
                     if (mFallers[fallerIndex].mIsActive != 0 &&
                         mFallers[fallerIndex].mState != FALLER_ENTRY_STATE_TIMER_THEN_START_FALL &&

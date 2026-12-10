@@ -249,7 +249,7 @@ s32 RideHeightMushroom::GetRiderContactCode() {
         while (attachment != 0) {
             ReactiveObject *owner = attachment->mOwner;
             if (owner->mGroup == 1) {
-                if ((owner)->mMainTileContact.mContactFlags & 8000) {
+                if ((owner)->mMainTileContact.mContactFlags & TILE_CONTACT_TOP_MASK) {
                     return 1;
                 }
                 return 2;

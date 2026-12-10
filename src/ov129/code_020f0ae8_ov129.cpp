@@ -1147,7 +1147,7 @@ void MultiFlyerShotScene::RemoveFlyerAndAddBurstIfShotNear(s32 flyerIndex) {
         if (!mShots[i].mIsActive) {
             continue;
         }
-        if (mShots[i].mState < 2) {
+        if (mShots[i].mState < SHOT_STATE_FLIGHT_THEN_ENTER_REMOVE) {
             continue;
         }
         s32 horizontalDifference = mFlyers[flyerIndex].mPosX - mShots[i].mPosX >> 12;

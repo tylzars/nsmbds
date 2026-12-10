@@ -692,7 +692,7 @@ BOOL KoopaJr::TryStartAttack() {
         if (mAttackTimer == 0 && mRotating == 0) {
             u32 v6 = AdvanceAttackIndex();
             if (v6 == 2) {
-                if (CountByRegisteredId(this, 0x5e) >= 11) {
+                if (CountByRegisteredId(this, PROCESS_KIND_KOOPA_TROOPA) >= 11) {
                     v6 = 1;
                 }
             }

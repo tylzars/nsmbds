@@ -295,7 +295,7 @@ void RoamerTrapScene::AdvanceResultTimerThenChangeTally() {
         StartStateAndClearRevealIfLive(0);
         ValueTableScene *liveObject = gLiveObject;
         if (liveObject != NULL) {
-            if (liveObject->mTallyCount < 9999) {
+            if (liveObject->mTallyCount < VALUE_TABLE_SCENE_TALLY_COUNT_MAX) {
                 liveObject->mTallyCount++;
             }
             if (liveObject->mTallyCount > liveObject->mHighestTallyCount) {

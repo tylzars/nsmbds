@@ -64,7 +64,7 @@ BOOL GasagosoCreator::IsInsideRect(SlotPlayer *a) {
 }
 
 Process *GasagosoCreator::CreateChildPairNearPlayer(SlotPlayer *player) {
-    if (CountByRegisteredId(this, 0x75) >= 6) {
+    if (CountByRegisteredId(this, PROCESS_KIND_GASAGOSO) >= 6) {
         return NULL;
     }
     Vector createPos;

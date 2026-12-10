@@ -1948,7 +1948,7 @@ void ShotScene::AdvanceRunLeft(s32 runnerIndex) {
                 mRunners[runnerIndex].mStep = 0;
                 mRunners[runnerIndex].mCyclesRemaining--;
             } else {
-                mRunners[runnerIndex].mStep = 2;
+                mRunners[runnerIndex].mStep = RUNNER_STEP_RUN_TO_FINAL_LIMIT;
             }
         } else {
             mRunners[runnerIndex].mImageIndex = gRunnerReverseImagesFromLeft[mRunners[runnerIndex].mSequenceIndex];
@@ -1966,7 +1966,7 @@ void ShotScene::AdvanceRunLeft(s32 runnerIndex) {
     }
     mRunners[runnerIndex].mPosX += mRunners[runnerIndex].mVelocityX;
     column = mRunners[runnerIndex].mPosX >> 12;
-    if (mRunners[runnerIndex].mStep == 2) {
+    if (mRunners[runnerIndex].mStep == RUNNER_STEP_RUN_TO_FINAL_LIMIT) {
         if (column <= gRunnerLeftLimitsX[runnerIndex + 4]) {
             mRunners[runnerIndex].mPosX = gRunnerLeftLimitsX[runnerIndex + 4] << 12;
             mRunners[runnerIndex].mVelocityX = 0;
@@ -2008,7 +2008,7 @@ void ShotScene::AdvanceRunRight(s32 runnerIndex) {
                 mRunners[runnerIndex].mStep = 0;
                 mRunners[runnerIndex].mCyclesRemaining--;
             } else {
-                mRunners[runnerIndex].mStep = 2;
+                mRunners[runnerIndex].mStep = RUNNER_STEP_RUN_TO_FINAL_LIMIT;
             }
         } else {
             mRunners[runnerIndex].mImageIndex = gRunnerReverseImagesFromRight[mRunners[runnerIndex].mSequenceIndex];
@@ -2026,7 +2026,7 @@ void ShotScene::AdvanceRunRight(s32 runnerIndex) {
     }
     mRunners[runnerIndex].mPosX += mRunners[runnerIndex].mVelocityX;
     column = mRunners[runnerIndex].mPosX >> 12;
-    if (mRunners[runnerIndex].mStep == 2) {
+    if (mRunners[runnerIndex].mStep == RUNNER_STEP_RUN_TO_FINAL_LIMIT) {
         if (column >= gRunnerRightLimitsX[runnerIndex + 4]) {
             mRunners[runnerIndex].mPosX = gRunnerRightLimitsX[runnerIndex + 4] << 12;
             mRunners[runnerIndex].mVelocityX = 0;

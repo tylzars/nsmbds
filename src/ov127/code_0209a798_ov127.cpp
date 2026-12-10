@@ -493,7 +493,7 @@ void DrawParticlePool(void) {
 }
 
 TouchButton::TouchButton() {
-    mKind = 47;
+    mKind = TOUCH_BUTTON_KIND_REMOVED;
 }
 
 void TouchButton::StartSlideFromTop() {
