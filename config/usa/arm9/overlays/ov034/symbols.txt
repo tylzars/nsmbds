@@ -43,7 +43,7 @@ _ZN6Battan30AdvanceMoveFastUntilPlayerNearEv kind:function(arm,size=0x140) addr:
 _ZN6Battan29AdvanceFlipFacingAndRotateYawEv kind:function(arm,size=0xf8) addr:0x021443b8
 _ZN6Battan27AdvancePatrolFlipOrMoveFastEv kind:function(arm,size=0x1cc) addr:0x021444b0
 _ZN6Battan23IsTileEmptyAtFacingSideEPK16TileBoundsRecord kind:function(arm,size=0x48) addr:0x0214467c
-_ZN6Battan19func_ov034_021446c4Ev kind:function(arm,size=0xd0) addr:0x021446c4
+_ZN6Battan31StartWalkSoundAtAnimationFramesEv kind:function(arm,size=0xd0) addr:0x021446c4
 _ZN6Battan25ResolveTiltedSlotContactsEv kind:function(arm,size=0x6c) addr:0x02144794
 _ZN6Battan28ResolveTiltedContactWithSlotEi kind:function(arm,size=0x17c) addr:0x02144800
 _ZN6Battan12NudgeUpLightEv kind:function(arm,size=0x4) addr:0x0214497c
@@ -64,14 +64,14 @@ data_ov034_02144f5c kind:data(any) addr:0x02144f5c
 data_ov034_02144f68 kind:data(any) addr:0x02144f68
 data_ov034_02144f74 kind:data(any) addr:0x02144f74
 data_ov034_02144f80 kind:data(word[7]) addr:0x02144f80
-data_ov034_02144f9c kind:data(any) addr:0x02144f9c
-data_ov034_02144fa0 kind:data(any) addr:0x02144fa0
-data_ov034_02144fa8 kind:data(any) addr:0x02144fa8
-data_ov034_02144fb0 kind:data(any) addr:0x02144fb0
-data_ov034_02144fb8 kind:data(any) addr:0x02144fb8
-data_ov034_02144fc0 kind:data(any) addr:0x02144fc0
-data_ov034_02144fc8 kind:data(any) addr:0x02144fc8
-data_ov034_02144fd4 kind:data(any) addr:0x02144fd4
+gBattanAlternateYawStep kind:data(any) addr:0x02144f9c
+gBattanFastVelocityByFacing kind:data(any) addr:0x02144fa0
+gBattanVelocityByFacing kind:data(any) addr:0x02144fa8
+gBattanTileOffsetXByFacing kind:data(any) addr:0x02144fb0
+gBattanCoinOffsetXByFacing kind:data(any) addr:0x02144fb8
+gBattanPlayerDistanceByIndex kind:data(any) addr:0x02144fc0
+gBattanTopBounds kind:data(any) addr:0x02144fc8
+gBattanSideBounds kind:data(any) addr:0x02144fd4
 data_ov034_02144fe0 kind:data(any) addr:0x02144fe0
 __sinit_code_02143070_ov034.cpp kind:function(arm,size=0x1b8) addr:0x02144ffc local
 .p__sinit_code_02143070_ov034.cpp kind:data(word) addr:0x021451b4 local
@@ -99,18 +99,18 @@ gNetNokonokoRecord kind:data(any) addr:0x02145200
 @3702 kind:data(any) addr:0x02145380 local
 gBattanRecord kind:data(any) addr:0x02145388
 gNetNokonokoTexPlttBase kind:bss(size=0x2) addr:0x021454c0
-data_ov034_021454c4 kind:bss addr:0x021454c4
-data_ov034_021454cc kind:bss addr:0x021454cc
-data_ov034_021454d4 kind:bss addr:0x021454d4
-data_ov034_021454dc kind:bss addr:0x021454dc
-data_ov034_021454e4 kind:bss addr:0x021454e4
-data_ov034_021454ec kind:bss addr:0x021454ec
-data_ov034_021454f4 kind:bss addr:0x021454f4
-data_ov034_021454fc kind:bss addr:0x021454fc
-data_ov034_02145504 kind:bss addr:0x02145504
-data_ov034_0214550c kind:bss addr:0x0214550c
+gFlipFacingAndRotateYawFuncEntry kind:bss addr:0x021454c4
+gTiltedTimerAlternateYawFuncEntry kind:bss addr:0x021454cc
+gCreateCoinsThenRequestEndFuncEntry kind:bss addr:0x021454d4
+gResetYawAndTiltBackToZeroFuncEntry kind:bss addr:0x021454dc
+gTiltToLimitAndShakeSlotsFuncEntry kind:bss addr:0x021454e4
+gJumpThenTiltAndShakeFuncEntry kind:bss addr:0x021454ec
+gBattanUntilPlayerNearFuncEntry kind:bss addr:0x021454f4
+gTiltBackToZeroFuncEntry kind:bss addr:0x021454fc
+gTiltedTimerAlternateDrawYawFuncEntry kind:bss addr:0x02145504
+gPatrolFlipOrMoveFastFuncEntry kind:bss addr:0x0214550c
 data_ov034_02145514 kind:bss addr:0x02145514
-data_ov034_0214551c kind:bss addr:0x0214551c
-data_ov034_02145524 kind:bss(size=0x8) addr:0x02145524
+gJumpThenTiltToLimitFuncEntry kind:bss addr:0x0214551c
+gMoveFastUntilPlayerNearFuncEntry kind:bss(size=0x8) addr:0x02145524
 _ZTV11NetNokonoko kind:data(word[69]) addr:0x0214520c
 _ZTV6Battan kind:data(word[71]) addr:0x02145394

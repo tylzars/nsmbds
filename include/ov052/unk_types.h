@@ -166,9 +166,9 @@ public:
     void CycleBg1BitsByTable();
     void CycleBg1BitsAndPalette();
     void WriteSelectionPalette(s32 a);
-    void func_ov052_02155f88();
-    void func_ov052_02155f94();
-    void func_ov052_02155fa0();
+    void DrawWinsAndButtonsWrapperHold();
+    void DrawWinsAndButtonsWrapperOffsetShrink();
+    void DrawWinsAndButtonsWrapperOffsetGrow();
     void DrawWinsAndButtons();
     void DrawWinsAndButtonsWrapper();
     void NopDraw();
@@ -511,8 +511,8 @@ extern u8 gUsedEntryMask;
 extern const u8 data_ov052_0215aee4[4];
 extern const u8 data_ov052_0215aee8[4];
 extern const u8 data_ov052_0215aeec[8];
-extern const u8 data_ov052_0215af18[4];
-extern const u8 data_ov052_0215af1c[8];
+extern const u8 gSelectionPaletteOffsets[4];
+extern const u8 gBg1BitsByIndex[8];
 extern const s32 gSearchMessageByKind[3];
 
 extern Page gSecondPage;

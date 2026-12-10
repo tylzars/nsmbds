@@ -62,7 +62,7 @@ extern "C" OamSourceEntry gScoreDigitEntries[18] = {
     {0x478005, 0x12}, {0x3f8006, 0x12},   {0x378007, 0x12},        {0x708001, 0x12}, {0x688002, 0x12},
     {0x608003, 0x12}, {0x588004, 0x12},   {0x508005, 0x12},        {0x488006, 0x12}, {0x408007, 0x12},
     {0x388008, 0x12}, {0x8003400b, 0x66}, {0x4023000b, 0xffff006e}};
-extern "C" OamSourceEntry *data_ov054_0216f554[48] = {
+extern "C" OamSourceEntry *gDecimalDigitEntryLists[48] = {
     data_ov054_0216f1d4,  data_ov054_0216f234,  data_ov054_0216f1b4,  data_ov054_0216f334,  data_ov054_0216f1a4,
     data_ov054_0216f254,  data_ov054_0216f1e4,  data_ov054_0216f1f4,  data_ov054_0216f204,  data_ov054_0216f344,
     data_ov054_0216f394,  data_ov054_0216f324,  data_ov054_0216f224,  data_ov054_0216f304,  data_ov054_0216f264,

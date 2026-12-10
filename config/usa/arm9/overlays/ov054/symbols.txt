@@ -973,7 +973,7 @@ data_ov054_0216f3fc kind:data(any) addr:0x0216f3fc
 data_ov054_0216f424 kind:data(any) addr:0x0216f424
 data_ov054_0216f474 kind:data(any) addr:0x0216f474
 gScoreDigitEntries kind:data(any) addr:0x0216f4c4
-data_ov054_0216f554 kind:data(word[48]) addr:0x0216f554 ambiguous
+gDecimalDigitEntryLists kind:data(word[48]) addr:0x0216f554 ambiguous
 data_ov054_0216f614 kind:data(any) addr:0x0216f614
 data_ov054_0216f61c kind:data(any) addr:0x0216f61c
 data_ov054_0216f624 kind:data(any) addr:0x0216f624

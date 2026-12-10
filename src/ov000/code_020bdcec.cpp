@@ -393,8 +393,8 @@ void SubScreenPanel::RefreshSlotPanel(s32 slot) {
     BOOL isLinkSession;
 
     if (!func_020c03c8_inline1()) {
-        WriteDecimalDigitTiles(gScoreDigitEntries, data_ov054_0216f554, GetScore(slot), 8, 1);
-        WriteDecimalDigitTiles((OamSourceEntry *) data_ov000_020ca00c[data_02085a50], data_ov054_0216f554,
+        WriteDecimalDigitTiles(gScoreDigitEntries, gDecimalDigitEntryLists, GetScore(slot), 8, 1);
+        WriteDecimalDigitTiles((OamSourceEntry *) data_ov000_020ca00c[data_02085a50], gDecimalDigitEntryLists,
                                func_02020570(slot), 2, 3);
     } else {
         slotWins = gWinsBySlot[slot];

@@ -3,13 +3,13 @@
 #include "types.h"
 #include "main/code_0200bed4.h"
 
-extern s32 data_ov052_0215bbd4[3];
-extern OamSourceEntry *data_ov052_0215bbf8[3];
-extern OamSourceEntry *data_ov052_0215bbe0[3];
-extern s32 data_ov052_0215bb94[2];
-extern OamSourceEntry *data_ov052_0215bbc8[3];
-extern OamSourceEntry *data_ov052_0215bbbc[3];
-extern s32 data_ov052_0215bbec[3];
-extern s32 data_ov052_0215bb4c[2];
-extern OamSourceEntry data_ov052_0215bcf4[12];
-extern OamSourceEntry data_ov052_0215bd54[12];
+extern s32 gOwnWinsOamIndexIfLastWinner[3];
+extern OamSourceEntry *gOwnWinsOamEntriesKindZero[3];
+extern OamSourceEntry *gOtherWinsOamEntriesKindZero[3];
+extern s32 gOtherWinsOamIndexIfLastWinner[2];
+extern OamSourceEntry *gOwnWinsOamEntriesKindOne[3];
+extern OamSourceEntry *gOtherWinsOamEntriesKindOne[3];
+extern s32 gOtherWinsOamIndexIfNotLastWinner[3];
+extern s32 gOwnWinsOamIndexIfNotLastWinner[2];
+extern OamSourceEntry gFirstButtonOamEntries[12];
+extern OamSourceEntry gSecondButtonOamEntries[12];

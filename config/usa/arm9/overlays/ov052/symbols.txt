@@ -75,9 +75,9 @@ _ZN17RoundResultScreen24AdvanceUntilSeqSlotEmptyEv kind:function(arm,size=0x38) 
 _ZN17RoundResultScreen19CycleBg1BitsByTableEv kind:function(arm,size=0x98) addr:0x02155dec
 _ZN17RoundResultScreen22CycleBg1BitsAndPaletteEv kind:function(arm,size=0xd0) addr:0x02155e84
 _ZN17RoundResultScreen21WriteSelectionPaletteEi kind:function(arm,size=0x34) addr:0x02155f54
-_ZN17RoundResultScreen19func_ov052_02155f88Ev kind:function(arm,size=0xc) addr:0x02155f88
-_ZN17RoundResultScreen19func_ov052_02155f94Ev kind:function(arm,size=0xc) addr:0x02155f94
-_ZN17RoundResultScreen19func_ov052_02155fa0Ev kind:function(arm,size=0xc) addr:0x02155fa0
+_ZN17RoundResultScreen29DrawWinsAndButtonsWrapperHoldEv kind:function(arm,size=0xc) addr:0x02155f88
+_ZN17RoundResultScreen37DrawWinsAndButtonsWrapperOffsetShrinkEv kind:function(arm,size=0xc) addr:0x02155f94
+_ZN17RoundResultScreen35DrawWinsAndButtonsWrapperOffsetGrowEv kind:function(arm,size=0xc) addr:0x02155fa0
 _ZN17RoundResultScreen18DrawWinsAndButtonsEv kind:function(arm,size=0x398) addr:0x02155fac
 _ZN17RoundResultScreen25DrawWinsAndButtonsWrapperEv kind:function(arm,size=0xc) addr:0x02156344
 _ZN17RoundResultScreen7NopDrawEv kind:function(arm,size=0x4) addr:0x02156350
@@ -235,8 +235,8 @@ data_ov052_0215aeec kind:data(any) addr:0x0215aeec
 gEntryOffsetX kind:data(any) addr:0x0215aef4
 gEntryOffsetY kind:data(any) addr:0x0215af00
 gLivesByLevel kind:data(word[3]) addr:0x0215af0c
-data_ov052_0215af18 kind:data(any) addr:0x0215af18
-data_ov052_0215af1c kind:data(word[2]) addr:0x0215af1c
+gSelectionPaletteOffsets kind:data(any) addr:0x0215af18
+gBg1BitsByIndex kind:data(word[2]) addr:0x0215af1c
 gSearchMessageByKind kind:data(word[3]) addr:0x0215af24
 gCoinIconsLayoutByCharacter kind:data(any) addr:0x0215af30
 __sinit_code_021535a0.cpp kind:function(arm,size=0x34) addr:0x0215af88 local
@@ -339,7 +339,7 @@ data_ov052_0215bb24 kind:data(any) addr:0x0215bb24
 @1908 kind:data(any) addr:0x0215bb34 local
 @1932 kind:data(any) addr:0x0215bb3c local
 @1962 kind:data(any) addr:0x0215bb44 local
-data_ov052_0215bb4c kind:data(any) addr:0x0215bb4c
+gOwnWinsOamIndexIfNotLastWinner kind:data(any) addr:0x0215bb4c
 @1902 kind:data(any) addr:0x0215bb54 local
 @1920 kind:data(any) addr:0x0215bb5c local
 @1896 kind:data(any) addr:0x0215bb64 local
@@ -348,17 +348,17 @@ data_ov052_0215bb74 kind:data(any) addr:0x0215bb74
 @1914 kind:data(any) addr:0x0215bb7c local
 @1926 kind:data(any) addr:0x0215bb84 local
 @1884 kind:data(any) addr:0x0215bb8c local
-data_ov052_0215bb94 kind:data(any) addr:0x0215bb94
+gOtherWinsOamIndexIfLastWinner kind:data(any) addr:0x0215bb94
 data_ov052_0215bb9c kind:data(any) addr:0x0215bb9c
 data_ov052_0215bba4 kind:data(any) addr:0x0215bba4
 data_ov052_0215bbac kind:data(any) addr:0x0215bbac
 @1956 kind:data(any) addr:0x0215bbb4 local
-data_ov052_0215bbbc kind:data(any) addr:0x0215bbbc
-data_ov052_0215bbc8 kind:data(any) addr:0x0215bbc8
-data_ov052_0215bbd4 kind:data(any) addr:0x0215bbd4
-data_ov052_0215bbe0 kind:data(any) addr:0x0215bbe0
-data_ov052_0215bbec kind:data(any) addr:0x0215bbec
-data_ov052_0215bbf8 kind:data(any) addr:0x0215bbf8
+gOtherWinsOamEntriesKindOne kind:data(any) addr:0x0215bbbc
+gOwnWinsOamEntriesKindOne kind:data(any) addr:0x0215bbc8
+gOwnWinsOamIndexIfLastWinner kind:data(any) addr:0x0215bbd4
+gOtherWinsOamEntriesKindZero kind:data(any) addr:0x0215bbe0
+gOtherWinsOamIndexIfNotLastWinner kind:data(any) addr:0x0215bbec
+gOwnWinsOamEntriesKindZero kind:data(any) addr:0x0215bbf8
 data_ov052_0215bc04 kind:data(any) addr:0x0215bc04
 data_ov052_0215bc14 kind:data(any) addr:0x0215bc14
 data_ov052_0215bc24 kind:data(any) addr:0x0215bc24
@@ -368,8 +368,8 @@ data_ov052_0215bc5c kind:data(any) addr:0x0215bc5c
 data_ov052_0215bc74 kind:data(any) addr:0x0215bc74
 data_ov052_0215bc8c kind:data(any) addr:0x0215bc8c
 _ZTV17RoundResultScreen kind:data(any) addr:0x0215bca4
-data_ov052_0215bcf4 kind:data(any) addr:0x0215bcf4
-data_ov052_0215bd54 kind:data(word[24]) addr:0x0215bd54
+gFirstButtonOamEntries kind:data(any) addr:0x0215bcf4
+gSecondButtonOamEntries kind:data(word[24]) addr:0x0215bd54
 @2641 kind:data(any) addr:0x0215bdb4 local
 @2639 kind:data(any) addr:0x0215bdbc local
 @2670 kind:data(any) addr:0x0215bdc4 local

@@ -47,7 +47,7 @@ BOOL Battan::SetCurrentFunc(BattanFn *newFuncEntry) {
 
 void Battan::AdvanceCurrentFuncOrDefault() {
     if (mCurrentFuncEntry == NULL) {
-        SetCurrentFunc(&data_ov034_0214550c);
+        SetCurrentFunc(&gPatrolFlipOrMoveFastFuncEntry);
     }
     (this->*(*mCurrentFuncEntry))();
 }
@@ -83,7 +83,7 @@ void Battan::BurstAddScoreAndHideForSlot(s32 slot) {
         CreateEmitterAt(4, &emitterPos);
     }
     s32 coinVerticalPos = mPos.y + 0x4000;
-    s32 coinHorizontalPos = mPos.x + data_ov034_02144fb8[mFacing];
+    s32 coinHorizontalPos = mPos.x + gBattanCoinOffsetXByFacing[mFacing];
     Vector coinPos;
     coinPos.x = coinHorizontalPos;
     coinPos.y = coinVerticalPos;
@@ -91,7 +91,7 @@ void Battan::BurstAddScoreAndHideForSlot(s32 slot) {
     CreateWithStartValues(PROCESS_KIND_COIN, 3, &coinPos, 0, 0, 0);
     AddScoreAtOffsetUnlessTwoSlots(1, 0, 0x18000, slot);
     StartSoundId(SE_EMY_BATTAN_BREAK, &mPos);
-    SetCurrentFunc(&data_ov034_021454d4);
+    SetCurrentFunc(&gCreateCoinsThenRequestEndFuncEntry);
     mVisible = 0;
     mCollider.RemoveFromColliderList();
 }
@@ -106,16 +106,16 @@ BOOL Battan::ResolveContactWithSlot(s32 slot) {
         if (isGiant != 0) {
             BurstAddScoreAndHideForSlot(slot);
             AddGaugeValueClamped((s8) slot, 10);
-        } else if (mCurrentFuncEntry != &data_ov034_021454fc) {
+        } else if (mCurrentFuncEntry != &gTiltBackToZeroFuncEntry) {
             if (((ReactiveObject *) slotPlayer)->func_v25(this, 0, 0x4000, 0) != 0) {
                 BattanFn *currentEntry = mCurrentFuncEntry;
-                if (func_ov034_02144a6c_inline(currentEntry, &data_ov034_0214550c) != 0 ||
-                    func_ov034_02144a6c_inline(currentEntry, &data_ov034_021454c4) != 0 ||
-                    func_ov034_02144a6c_inline(currentEntry, &data_ov034_02145524) != 0 ||
-                    func_ov034_02144a6c_inline(currentEntry, &data_ov034_0214551c) != 0) {
+                if (func_ov034_02144a6c_inline(currentEntry, &gPatrolFlipOrMoveFastFuncEntry) != 0 ||
+                    func_ov034_02144a6c_inline(currentEntry, &gFlipFacingAndRotateYawFuncEntry) != 0 ||
+                    func_ov034_02144a6c_inline(currentEntry, &gMoveFastUntilPlayerNearFuncEntry) != 0 ||
+                    func_ov034_02144a6c_inline(currentEntry, &gJumpThenTiltToLimitFuncEntry) != 0) {
                     mFacing = GetNearestHorizontalSignBit(this, &mPos);
-                    if (func_ov034_02144a6c_inline(mCurrentFuncEntry, &data_ov034_021454c4) != 0) {
-                        SetCurrentFunc(&data_ov034_0214550c);
+                    if (func_ov034_02144a6c_inline(mCurrentFuncEntry, &gFlipFacingAndRotateYawFuncEntry) != 0) {
+                        SetCurrentFunc(&gPatrolFlipOrMoveFastFuncEntry);
                     }
                     mRotation.mAngleY = gFacingAngleY[mFacing];
                 }
@@ -136,8 +136,8 @@ BOOL Battan::ResolveSlotContactsAndFlipFacing() {
         s32 halfOverlap = mCollider.mHalfOverlapColumns[4];
         u8 facing = mFacing;
         if ((facing == 1 && halfOverlap > 0) || (facing == 0 && halfOverlap < 0)) {
-            if (mCurrentFuncEntry != &data_ov034_021454c4) {
-                SetCurrentFunc(&data_ov034_021454c4);
+            if (mCurrentFuncEntry != &gFlipFacingAndRotateYawFuncEntry) {
+                SetCurrentFunc(&gFlipFacingAndRotateYawFuncEntry);
                 return TRUE;
             }
         }
@@ -176,11 +176,11 @@ BOOL Battan::ResolveTiltedContactWithSlot(s32 slot) {
             BurstAddScoreAndHideForSlot(slot);
             return TRUE;
         } else {
-            if (mCurrentFuncEntry != &data_ov034_021454cc && mCurrentFuncEntry != &data_ov034_02145504 &&
-                (resultBits & 4) != 0) {
+            if (mCurrentFuncEntry != &gTiltedTimerAlternateYawFuncEntry &&
+                mCurrentFuncEntry != &gTiltedTimerAlternateDrawYawFuncEntry && (resultBits & 4) != 0) {
                 ((ReactiveObject *) slotPlayer)->func_v25(this, 0, 0x4000, 0);
             }
-            if (mCurrentFuncEntry == &data_ov034_021454e4 || mCurrentFuncEntry == &data_ov034_02145514) {
+            if (mCurrentFuncEntry == &gTiltToLimitAndShakeSlotsFuncEntry || mCurrentFuncEntry == &data_ov034_02145514) {
                 ((ReactiveObject *) slotPlayer)->func_v25(this, 0, 0x4000, 0);
             }
         }
@@ -204,8 +204,8 @@ BOOL Battan::ResolveTiltedSlotContacts() {
     return FALSE;
 }
 
-void Battan::func_ov034_021446c4() {
-    if (mCurrentFuncEntry == &data_ov034_02145524) {
+void Battan::StartWalkSoundAtAnimationFrames() {
+    if (mCurrentFuncEntry == &gMoveFastUntilPlayerNearFuncEntry) {
         if (mFirstTimer != 0) {
             return;
         }
@@ -227,7 +227,7 @@ void Battan::func_ov034_021446c4() {
 }
 
 BOOL Battan::IsTileEmptyAtFacingSide(const TileBoundsRecord *tileBoundsRecord) {
-    return GetTileValueAtFixedPos(mPos.x + tileBoundsRecord->mFirst + data_ov034_02144fb0[mFacing],
+    return GetTileValueAtFixedPos(mPos.x + tileBoundsRecord->mFirst + gBattanTileOffsetXByFacing[mFacing],
                                   mPos.y + tileBoundsRecord->mSecond - 0x4000) == 0;
 }
 
@@ -235,7 +235,7 @@ BOOL Battan::AdvancePatrolFlipOrMoveFast() {
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
         mModel.StartAnimation(3, 0, 0x800, 0);
-        mVelocity.x = data_ov034_02144fa8[mFacing];
+        mVelocity.x = gBattanVelocityByFacing[mFacing];
         mVelocity.y = 0;
         mVelocity.z = 0;
         mIsFastAfterFlip = 0;
@@ -248,30 +248,30 @@ BOOL Battan::AdvancePatrolFlipOrMoveFast() {
         } else {
             mPos.x = mPrevPos.x;
         }
-        if (IsTileEmptyAtFacingSide(&data_ov034_02144fc8) != 0) {
+        if (IsTileEmptyAtFacingSide(&gBattanTopBounds) != 0) {
             mPos.x = mPrevPos.x;
-            SetCurrentFunc(&data_ov034_021454c4);
+            SetCurrentFunc(&gFlipFacingAndRotateYawFuncEntry);
         }
         if (mMainTileContact.RefreshSideContactFlags(0, 0) != 0) {
-            SetCurrentFunc(&data_ov034_021454c4);
+            SetCurrentFunc(&gFlipFacingAndRotateYawFuncEntry);
         }
         mPatrolFrames = mPatrolFrames + 1;
         if (mPatrolFrames >= 0xc0) {
-            SetCurrentFunc(&data_ov034_021454c4);
+            SetCurrentFunc(&gFlipFacingAndRotateYawFuncEntry);
             mPatrolFrames = 0;
         }
         if (IsPlayerWithinDistance(0x80000) != 0) {
             u8 nearestSide = GetNearestHorizontalSignBit(this, &mPos);
             if (mFacing == nearestSide) {
-                if (mCurrentFuncEntry == &data_ov034_0214550c) {
-                    SetCurrentFunc(&data_ov034_02145524);
+                if (mCurrentFuncEntry == &gPatrolFlipOrMoveFastFuncEntry) {
+                    SetCurrentFunc(&gMoveFastUntilPlayerNearFuncEntry);
                 }
-            } else if (mCurrentFuncEntry == &data_ov034_0214550c) {
-                SetCurrentFunc(&data_ov034_021454c4);
+            } else if (mCurrentFuncEntry == &gPatrolFlipOrMoveFastFuncEntry) {
+                SetCurrentFunc(&gFlipFacingAndRotateYawFuncEntry);
                 mIsFastAfterFlip = 1;
             }
         }
-        func_ov034_021446c4();
+        StartWalkSoundAtAnimationFrames();
         mModel.mFrameIndexCounter.AdvanceFrame();
     }
     return TRUE;
@@ -293,12 +293,12 @@ BOOL Battan::AdvanceFlipFacingAndRotateYaw() {
         mMainTileContact.RefreshSideContactFlags(0, 0);
         if (AdvanceRotationToLimit(gFacingAngleY, gRotateYawPerCallByFacing) != 0) {
             if (mIsFastAfterFlip != 0) {
-                SetCurrentFunc(&data_ov034_02145524);
+                SetCurrentFunc(&gMoveFastUntilPlayerNearFuncEntry);
             } else {
-                SetCurrentFunc(&data_ov034_0214550c);
+                SetCurrentFunc(&gPatrolFlipOrMoveFastFuncEntry);
             }
         }
-        func_ov034_021446c4();
+        StartWalkSoundAtAnimationFrames();
         mModel.mFrameIndexCounter.AdvanceFrame();
     }
     return TRUE;
@@ -308,7 +308,7 @@ BOOL Battan::AdvanceMoveFastUntilPlayerNear() {
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
         mModel.mFrameIndexCounter.mSpeedPerCall = 0x2000;
-        mVelocity.x = data_ov034_02144fa0[mFacing];
+        mVelocity.x = gBattanFastVelocityByFacing[mFacing];
         mIsFastAfterFlip = 0;
     } else if (mCurrentFuncStep != -1) {
         ResolveSlotContactsAndFlipFacing();
@@ -319,21 +319,21 @@ BOOL Battan::AdvanceMoveFastUntilPlayerNear() {
         } else {
             mPos.x = mPrevPos.x;
         }
-        if (IsTileEmptyAtFacingSide(&data_ov034_02144fc8) != 0) {
+        if (IsTileEmptyAtFacingSide(&gBattanTopBounds) != 0) {
             mPos.x = mPrevPos.x;
-            SetCurrentFunc(&data_ov034_021454c4);
+            SetCurrentFunc(&gFlipFacingAndRotateYawFuncEntry);
         }
         if (mMainTileContact.RefreshSideContactFlags(0, 0) != 0) {
-            SetCurrentFunc(&data_ov034_021454c4);
+            SetCurrentFunc(&gFlipFacingAndRotateYawFuncEntry);
         }
         s32 distanceIndex = 0;
         if (mStartsStill == 0) {
             distanceIndex = mKind != 0;
         }
-        if (IsPlayerWithinDistance(data_ov034_02144fc0[distanceIndex]) != 0) {
-            SetCurrentFunc(&data_ov034_0214551c);
+        if (IsPlayerWithinDistance(gBattanPlayerDistanceByIndex[distanceIndex]) != 0) {
+            SetCurrentFunc(&gJumpThenTiltToLimitFuncEntry);
         }
-        func_ov034_021446c4();
+        StartWalkSoundAtAnimationFrames();
         mModel.mFrameIndexCounter.AdvanceFrame();
     }
     return TRUE;
@@ -397,7 +397,7 @@ BOOL Battan::AdvanceTiltToLimitAndCreateEmitters() {
         }
         if (mRotation.mAngleX >= BATTAN_TILT_ANGLE_LIMIT) {
             mRotation.mAngleX = BATTAN_TILT_ANGLE_LIMIT;
-            SetCurrentFunc(&data_ov034_02145504);
+            SetCurrentFunc(&gTiltedTimerAlternateDrawYawFuncEntry);
             CreateEmittersAtOffsetPosition();
             StartSoundId(SE_EMY_BATTAN_FALLDOWN, &mPos);
         }
@@ -432,11 +432,11 @@ BOOL Battan::AdvanceTiltedTimerAlternateDrawYaw() {
                     mAlternateFrames = 0;
                     mAlternateIndex = mAlternateIndex ^ 1;
                 }
-                mDrawYawOffset = mDrawYawOffset + data_ov034_02144f9c[mAlternateIndex];
+                mDrawYawOffset = mDrawYawOffset + gBattanAlternateYawStep[mAlternateIndex];
             }
         } else {
             mDrawYawOffset = 0;
-            SetCurrentFunc(&data_ov034_021454fc);
+            SetCurrentFunc(&gTiltBackToZeroFuncEntry);
         }
         mModel.mFrameIndexCounter.AdvanceFrame();
     }
@@ -470,7 +470,7 @@ BOOL Battan::AdvanceTiltBackToZero() {
             mCollider.mParams.mHalfHeight = mUprightCollider[3];
         }
         if (mModel.mFrameIndexCounter.IsAtEnd() != 0 && mRotation.mAngleX == 0) {
-            SetCurrentFunc(&data_ov034_0214550c);
+            SetCurrentFunc(&gPatrolFlipOrMoveFastFuncEntry);
         }
         if (mKind == 0) {
             mDrawOffset.mY = mRotation.mAngleX;
@@ -492,7 +492,7 @@ BOOL Battan::AdvanceUntilPlayerNear() {
             mVelocity.y = 0;
         }
         if (IsPlayerWithinDistance(0x48000) != 0) {
-            SetCurrentFunc(&data_ov034_021454ec);
+            SetCurrentFunc(&gJumpThenTiltAndShakeFuncEntry);
         }
     }
     return TRUE;
@@ -512,7 +512,7 @@ BOOL Battan::AdvanceJumpThenTiltAndShake() {
             mVerticalAcceleration = 0;
         }
         if (mModel.mFrameIndexCounter.IsAtEnd() != 0 && mVelocity.y == 0) {
-            SetCurrentFunc(&data_ov034_021454e4);
+            SetCurrentFunc(&gTiltToLimitAndShakeSlotsFuncEntry);
         }
         mModel.mFrameIndexCounter.AdvanceFrame();
     }
@@ -550,7 +550,7 @@ BOOL Battan::AdvanceTiltToLimitAndShakeSlots() {
         }
         if (mRotation.mAngleX >= BATTAN_TILT_ANGLE_LIMIT) {
             mRotation.mAngleX = BATTAN_TILT_ANGLE_LIMIT;
-            SetCurrentFunc(&data_ov034_021454cc);
+            SetCurrentFunc(&gTiltedTimerAlternateYawFuncEntry);
             CreateEmittersAtOffsetPosition();
             StartShakeOnMatchingSlots(3, mContainingRectId);
             StartSoundId(SE_EMY_BATTAN_FALLDOWN, &mPos);
@@ -586,10 +586,10 @@ BOOL Battan::AdvanceTiltedTimerAlternateYaw() {
                     mAlternateFrames = 0;
                     mAlternateIndex = mAlternateIndex ^ 1;
                 }
-                mRotation.mAngleY = mRotation.mAngleY + data_ov034_02144f9c[mAlternateIndex];
+                mRotation.mAngleY = mRotation.mAngleY + gBattanAlternateYawStep[mAlternateIndex];
             }
         } else {
-            SetCurrentFunc(&data_ov034_021454dc);
+            SetCurrentFunc(&gResetYawAndTiltBackToZeroFuncEntry);
         }
         mModel.mFrameIndexCounter.AdvanceFrame();
     }
@@ -613,7 +613,7 @@ BOOL Battan::AdvanceResetYawAndTiltBackToZero() {
             mRotation.mAngleX = 0;
         }
         if (mModel.mFrameIndexCounter.IsAtEnd() != 0 && mRotation.mAngleX == 0) {
-            SetCurrentFunc(&data_ov034_021454f4);
+            SetCurrentFunc(&gBattanUntilPlayerNearFuncEntry);
         }
         mDrawOffset.mY = mRotation.mAngleX << 1;
         mModel.mFrameIndexCounter.AdvanceFrame();
@@ -629,7 +629,7 @@ BOOL Battan::AdvanceCreateCoinsThenRequestEnd() {
         mCoinCreateCount = mCoinCreateCount + 1;
         if (mCoinCreateCount < 4) {
             s32 coinVerticalPos = mPos.y + 0x4000;
-            s32 coinHorizontalPos = mPos.x + data_ov034_02144fb8[mFacing];
+            s32 coinHorizontalPos = mPos.x + gBattanCoinOffsetXByFacing[mFacing];
             Vector coinPos;
             coinPos.x = coinHorizontalPos;
             coinPos.y = coinVerticalPos;
@@ -651,19 +651,19 @@ s32 Battan::TryCreateModelsOrLocateTexture() {
     return FALSE;
 }
 
-BattanFn data_ov034_021454c4;
-BattanFn data_ov034_021454d4;
-BattanFn data_ov034_021454cc;
-BattanFn data_ov034_021454dc;
-BattanFn data_ov034_02145524;
-BattanFn data_ov034_0214551c;
+BattanFn gFlipFacingAndRotateYawFuncEntry;
+BattanFn gCreateCoinsThenRequestEndFuncEntry;
+BattanFn gTiltedTimerAlternateYawFuncEntry;
+BattanFn gResetYawAndTiltBackToZeroFuncEntry;
+BattanFn gMoveFastUntilPlayerNearFuncEntry;
+BattanFn gJumpThenTiltToLimitFuncEntry;
 BattanFn data_ov034_02145514;
-BattanFn data_ov034_0214550c;
-BattanFn data_ov034_02145504;
-BattanFn data_ov034_021454fc;
-BattanFn data_ov034_021454f4;
-BattanFn data_ov034_021454ec;
-BattanFn data_ov034_021454e4;
+BattanFn gPatrolFlipOrMoveFastFuncEntry;
+BattanFn gTiltedTimerAlternateDrawYawFuncEntry;
+BattanFn gTiltBackToZeroFuncEntry;
+BattanFn gBattanUntilPlayerNearFuncEntry;
+BattanFn gJumpThenTiltAndShakeFuncEntry;
+BattanFn gTiltToLimitAndShakeSlotsFuncEntry;
 
 static inline BattanFn func_ov034_02144278_inline() {
     return &Battan::AdvanceMoveFastUntilPlayerNear;
@@ -719,19 +719,19 @@ static inline BattanFn func_ov034_02143c40_inline() {
 
 struct Init {
     Init() {
-        data_ov034_0214550c = func_ov034_021444b0_inline();
-        data_ov034_021454c4 = func_ov034_021443b8_inline();
-        data_ov034_02145524 = func_ov034_02144278_inline();
-        data_ov034_0214551c = func_ov034_021441b0_inline();
+        gPatrolFlipOrMoveFastFuncEntry = func_ov034_021444b0_inline();
+        gFlipFacingAndRotateYawFuncEntry = func_ov034_021443b8_inline();
+        gMoveFastUntilPlayerNearFuncEntry = func_ov034_02144278_inline();
+        gJumpThenTiltToLimitFuncEntry = func_ov034_021441b0_inline();
         data_ov034_02145514 = func_ov034_02144030_inline();
-        data_ov034_02145504 = func_ov034_02143f0c_inline();
-        data_ov034_021454fc = func_ov034_02143db0_inline();
-        data_ov034_021454f4 = func_ov034_02143d08_inline();
-        data_ov034_021454ec = func_ov034_02143c40_inline();
-        data_ov034_021454e4 = func_ov034_02143ad0_inline();
-        data_ov034_021454cc = func_ov034_021439a8_inline();
-        data_ov034_021454dc = func_ov034_021438b4_inline();
-        data_ov034_021454d4 = func_ov034_021437f4_inline();
+        gTiltedTimerAlternateDrawYawFuncEntry = func_ov034_02143f0c_inline();
+        gTiltBackToZeroFuncEntry = func_ov034_02143db0_inline();
+        gBattanUntilPlayerNearFuncEntry = func_ov034_02143d08_inline();
+        gJumpThenTiltAndShakeFuncEntry = func_ov034_02143c40_inline();
+        gTiltToLimitAndShakeSlotsFuncEntry = func_ov034_02143ad0_inline();
+        gTiltedTimerAlternateYawFuncEntry = func_ov034_021439a8_inline();
+        gResetYawAndTiltBackToZeroFuncEntry = func_ov034_021438b4_inline();
+        gCreateCoinsThenRequestEndFuncEntry = func_ov034_021437f4_inline();
     }
 };
 static Init sInit;
@@ -804,7 +804,7 @@ s32 Battan::TryInitOnCreate() {
     mViewBoundsSize.mX = 0xc0;
     mViewBoundsSize.mY = 0x20;
     mFacing = GetNearestHorizontalSignBit(this, &mPos);
-    mVelocity.x = data_ov034_02144fa8[mFacing];
+    mVelocity.x = gBattanVelocityByFacing[mFacing];
     mVelocity.y = 0;
     mVelocity.z = 0;
     mTargetVelocity.x = 0x4000;
@@ -814,14 +814,14 @@ s32 Battan::TryInitOnCreate() {
     mPatrolFrames = 0;
     mIsFastAfterFlip = 0;
     if (mStartsStill == 0) {
-        mMainTileContact.SetBoundsFromObject(this, &data_ov034_02144fc8, 0, &data_ov034_02144fd4, 0);
+        mMainTileContact.SetBoundsFromObject(this, &gBattanTopBounds, 0, &gBattanSideBounds, 0);
         mRotation.mAngleY = gFacingAngleY[mFacing];
-        SetCurrentFunc(&data_ov034_0214550c);
+        SetCurrentFunc(&gPatrolFlipOrMoveFastFuncEntry);
     } else {
-        mMainTileContact.SetBoundsFromObject(this, &data_ov034_02144fc8, 0, 0, 0);
+        mMainTileContact.SetBoundsFromObject(this, &gBattanTopBounds, 0, 0, 0);
         mRotation.mAngleY = 0;
         mVelocity.x = 0;
-        SetCurrentFunc(&data_ov034_021454f4);
+        SetCurrentFunc(&gBattanUntilPlayerNearFuncEntry);
     }
     return TRUE;
 }
@@ -859,14 +859,14 @@ s32 Battan::DrawObject() {
     return TRUE;
 }
 
-const s16 data_ov034_02144f9c[2] = {0x200, -0x200};
-const s32 data_ov034_02144fb8[2] = {0x18000, -0x18000};
-const s32 data_ov034_02144fb0[2] = {0x10000, -0x10000};
-const s32 data_ov034_02144fc0[2] = {0x28000, 0x40000};
-const s32 data_ov034_02144fa8[2] = {0x400, -0x400};
-const s32 data_ov034_02144fa0[2] = {0x1000, -0x1000};
-const TileBoundsRecord data_ov034_02144fc8 = {0, 0, 0};
-const TileBoundsRecord data_ov034_02144fd4 = {0, 0x10000, 0x18000};
+const s16 gBattanAlternateYawStep[2] = {0x200, -0x200};
+const s32 gBattanCoinOffsetXByFacing[2] = {0x18000, -0x18000};
+const s32 gBattanTileOffsetXByFacing[2] = {0x10000, -0x10000};
+const s32 gBattanPlayerDistanceByIndex[2] = {0x28000, 0x40000};
+const s32 gBattanVelocityByFacing[2] = {0x400, -0x400};
+const s32 gBattanFastVelocityByFacing[2] = {0x1000, -0x1000};
+const TileBoundsRecord gBattanTopBounds = {0, 0, 0};
+const TileBoundsRecord gBattanSideBounds = {0, 0x10000, 0x18000};
 const ColliderParams data_ov034_02144fe0 = {0, 0, 0, 0, 4, 0, 0x93, 0, 0, RecordPlayerContact};
 
 ProcessKindRecord gBattanRecord = {{CreateBattan, 0x49, 0x55}, LoadBattanFiles};
