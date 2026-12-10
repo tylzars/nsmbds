@@ -1261,7 +1261,7 @@ gRibbonTextureCoords kind:data(any) addr:0x020fb35c
 gRibbonGridWeights kind:data(word[16]) addr:0x020fb39c
 gWrongFigureFrameOrder kind:data(any) addr:0x020fb3dc
 gFigureShownFrameLimits kind:data(any) addr:0x020fb410
-@2717 kind:data(any) addr:0x020fb448 local
+@2666 kind:data(any) addr:0x020fb448 local
 gLayouts kind:data(word[70]) addr:0x020fb4a0
 gZoneActorY kind:data(any) addr:0x020fb5b8
 gZoneActorX kind:data(any) addr:0x020fb5c0
@@ -1571,40 +1571,40 @@ gPieceExpiringFrameIndicesSideZero kind:data(any) addr:0x020fec28
 gPieceRemovalFrameIndicesSideOne kind:data(any) addr:0x020fec2c
 gPieceRemovalFrameLengths kind:data(any) addr:0x020fec34
 gPieceRemovalFrameIndicesSideZero kind:data(any) addr:0x020fec3c
-@3462 kind:data(any) addr:0x020fec44 local
-@3468 kind:data(any) addr:0x020fec4c local
-@3510 kind:data(any) addr:0x020fec54 local
-@3474 kind:data(any) addr:0x020fec5c local
-@3480 kind:data(any) addr:0x020fec64 local
-@3408 kind:data(any) addr:0x020fec6c local
-@3516 kind:data(any) addr:0x020fec74 local
+@3411 kind:data(any) addr:0x020fec44 local
+@3417 kind:data(any) addr:0x020fec4c local
+@3459 kind:data(any) addr:0x020fec54 local
+@3423 kind:data(any) addr:0x020fec5c local
+@3429 kind:data(any) addr:0x020fec64 local
+@3357 kind:data(any) addr:0x020fec6c local
+@3465 kind:data(any) addr:0x020fec74 local
 data_ov128_020fec7c kind:data(any) addr:0x020fec7c
-@3402 kind:data(any) addr:0x020fec84 local
-@3396 kind:data(any) addr:0x020fec8c local
-@3390 kind:data(any) addr:0x020fec94 local
-@3384 kind:data(any) addr:0x020fec9c local
-@3378 kind:data(any) addr:0x020feca4 local
-@3372 kind:data(any) addr:0x020fecac local
-@3366 kind:data(any) addr:0x020fecb4 local
-@3420 kind:data(any) addr:0x020fecbc local
-@3522 kind:data(any) addr:0x020fecc4 local
-@3432 kind:data(any) addr:0x020feccc local
-@3492 kind:data(any) addr:0x020fecd4 local
-@3354 kind:data(any) addr:0x020fecdc local
-@3438 kind:data(any) addr:0x020fece4 local
-@3444 kind:data(any) addr:0x020fecec local
-@3426 kind:data(any) addr:0x020fecf4 local
-@3336 kind:data(any) addr:0x020fecfc local
-@3486 kind:data(any) addr:0x020fed04 local
-@3498 kind:data(any) addr:0x020fed0c local
-@3414 kind:data(any) addr:0x020fed14 local
-@3342 kind:data(any) addr:0x020fed1c local
-@3348 kind:data(any) addr:0x020fed24 local
-@3450 kind:data(any) addr:0x020fed2c local
-@3456 kind:data(any) addr:0x020fed34 local
-@3360 kind:data(any) addr:0x020fed3c local
-@3504 kind:data(any) addr:0x020fed44 local
-@3528 kind:data(any) addr:0x020fed4c local
+@3351 kind:data(any) addr:0x020fec84 local
+@3345 kind:data(any) addr:0x020fec8c local
+@3339 kind:data(any) addr:0x020fec94 local
+@3333 kind:data(any) addr:0x020fec9c local
+@3327 kind:data(any) addr:0x020feca4 local
+@3321 kind:data(any) addr:0x020fecac local
+@3315 kind:data(any) addr:0x020fecb4 local
+@3369 kind:data(any) addr:0x020fecbc local
+@3471 kind:data(any) addr:0x020fecc4 local
+@3381 kind:data(any) addr:0x020feccc local
+@3441 kind:data(any) addr:0x020fecd4 local
+@3303 kind:data(any) addr:0x020fecdc local
+@3387 kind:data(any) addr:0x020fece4 local
+@3393 kind:data(any) addr:0x020fecec local
+@3375 kind:data(any) addr:0x020fecf4 local
+@3285 kind:data(any) addr:0x020fecfc local
+@3435 kind:data(any) addr:0x020fed04 local
+@3447 kind:data(any) addr:0x020fed0c local
+@3363 kind:data(any) addr:0x020fed14 local
+@3291 kind:data(any) addr:0x020fed1c local
+@3297 kind:data(any) addr:0x020fed24 local
+@3399 kind:data(any) addr:0x020fed2c local
+@3405 kind:data(any) addr:0x020fed34 local
+@3309 kind:data(any) addr:0x020fed3c local
+@3453 kind:data(any) addr:0x020fed44 local
+@3477 kind:data(any) addr:0x020fed4c local
 gPieceFrameIndicesSideZero kind:data(any) addr:0x020fed54
 gPieceFrameIndicesSideOne kind:data(any) addr:0x020fed64
 gPieceFrameLengths kind:data(any) addr:0x020fed74

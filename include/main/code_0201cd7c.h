@@ -6,14 +6,14 @@
 class Vector;
 
 class PointLine;
+class ThreePartLine;
+class CircleLine;
 
 class LineAttachment;
 
 class ReactiveObject;
 
 class WorldObject;
-
-struct Unk0201c1e4B;
 
 typedef s32 (LineAttachment::*LineAttachmentSnapFn)(PointLine *, s32, s32, s32);
 typedef s32 (LineAttachment::*Unk0201d49cFn)(PointLine *, s32, u32, s32, s32);
@@ -38,10 +38,10 @@ public:
     void RefreshAngle(s16 angle, u32 lineBits);
     u16 GetLineBits(u16 mask);
     BOOL IsWithinDistanceOfLineEnd(s32 maxDistance, s32 fromStart);
-    BOOL TrySnapToFlatLineWithBounds(Unk0201c1e4B *line, s32 topResult, s32 c, s32 wrapOffset);
-    BOOL TrySnapToCircleLowerHalf(Unk0201c1e4B *line, s32 b, s32 c, s32 d);
-    BOOL TrySnapToCircleUpperHalf(Unk0201c1e4B *line, s32 b, s32 c, s32 d);
-    BOOL TrySnapToThreePartLine(Unk0201c1e4B *line, s32 topResult, s32 lineFlags, s32 d);
+    BOOL TrySnapToFlatLineWithBounds(PointLine *line, s32 topResult, s32 c, s32 wrapOffset);
+    BOOL TrySnapToCircleLowerHalf(CircleLine *line, s32 b, s32 c, s32 d);
+    BOOL TrySnapToCircleUpperHalf(CircleLine *line, s32 b, s32 c, s32 d);
+    BOOL TrySnapToThreePartLine(ThreePartLine *line, s32 topResult, s32 lineFlags, s32 d);
     BOOL TrySnapToLineByKind(PointLine *line, BOOL topResult, BOOL lineFlags, BOOL extendEnds);
     BOOL TrySnapToLineByKindWithWrap(PointLine *line, BOOL topResult, BOOL lineFlags, BOOL extendEnds);
     BOOL TrySnapToSlopedLine(PointLine *line, BOOL topResult, u32 lineFlags, BOOL wrapOffset, BOOL extendEnds);
@@ -63,11 +63,16 @@ public:
     /* 33 */ u8 mPositionOnly;
 };
 
-typedef BOOL (LineAttachment::*Unk0201c1e4Fn)(Unk0201c1e4B *, s32, s32, s32);
+typedef BOOL (LineAttachment::*ThreePartSnapFn)(ThreePartLine *, s32, s32, s32);
+typedef BOOL (LineAttachment::*CircleSnapFn)(CircleLine *, s32, s32, s32);
+typedef BOOL (LineAttachment::*FlatSnapFn)(PointLine *, s32, s32, s32);
 
 struct Unk0208aebc {
     Unk0201d49cFn mSnapHandlers[4][2];
-    Unk0201c1e4Fn mUnk_40[8];
+    ThreePartSnapFn mThreePartHandlers[2];
+    CircleSnapFn mCircleHandlers[4];
+    FlatSnapFn mFlatHandler;
+    u8 pad_78[8];
 };
 
 extern Unk0208aebc gLineSnapHandlers;

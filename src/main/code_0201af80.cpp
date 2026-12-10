@@ -3,7 +3,6 @@
 #include "ov000/code_020986e0.h"
 #include "main/code_0201b518.h"
 #include "main/code_020a0edc.h"
-#include "main/code_0201c1e4.h"
 #include "main/code_02025a44.h"
 #include "main/unk_types.h"
 #include "autoload_2/code_02045760.h"
@@ -433,17 +432,17 @@ Unk0208aebc gLineSnapHandlers = {
         {&LineAttachment::TrySnapToSlopedLine, &LineAttachment::TrySnapToSlopedLine},
         {&LineAttachment::TrySnapToRotatedLine, &LineAttachment::TrySnapToSlopedLine},
     },
-    {&LineAttachment::TrySnapToThreePartLine, &LineAttachment::TrySnapToThreePartLine,
-     &LineAttachment::TrySnapToCircleUpperHalf, &LineAttachment::TrySnapToCircleUpperHalf,
-     &LineAttachment::TrySnapToCircleLowerHalf, &LineAttachment::TrySnapToCircleLowerHalf,
-     &LineAttachment::TrySnapToFlatLineWithBounds},
+    {&LineAttachment::TrySnapToThreePartLine, &LineAttachment::TrySnapToThreePartLine},
+    {&LineAttachment::TrySnapToCircleUpperHalf, &LineAttachment::TrySnapToCircleUpperHalf,
+     &LineAttachment::TrySnapToCircleLowerHalf, &LineAttachment::TrySnapToCircleLowerHalf},
+    {&LineAttachment::TrySnapToFlatLineWithBounds},
 };
 
 LineAttachmentSnapFn gHandler;
 
 inline Vector::Vector() {}
 
-BOOL LineAttachment::TrySnapToThreePartLine(Unk0201c1e4B *line, s32 topResult, s32 lineFlags, s32 d) {
+BOOL LineAttachment::TrySnapToThreePartLine(ThreePartLine *line, s32 topResult, s32 lineFlags, s32 d) {
     if (lineFlags & 2) {
         return FALSE;
     }
@@ -457,24 +456,24 @@ BOOL LineAttachment::TrySnapToThreePartLine(Unk0201c1e4B *line, s32 topResult, s
     if (mLayer == line->mLayer || mLayer == LINE_ATTACHMENT_LAYER_ANY || line->mLayer == POINT_LINE_LAYER_ANY) {
         if ((lineFlags & 1) == 0 && mOwner != line->mOwner && wrappedPosition.x > line->mUnk_20.mX &&
             wrappedPosition.x < line->mUnk_14.mX) {
-            if (wrappedPosition.x < line->mUnk_74) {
+            if (wrappedPosition.x < line->mFirstInnerPoint.mX) {
                 offsetFromPart.mX = wrappedPosition.x - line->mUnk_20.mX;
-                partSpan.mX = line->mUnk_74 - line->mUnk_20.mX;
-                partSpan.mY = line->mUnk_78 - line->mUnk_20.mY;
+                partSpan.mX = line->mFirstInnerPoint.mX - line->mUnk_20.mX;
+                partSpan.mY = line->mFirstInnerPoint.mY - line->mUnk_20.mY;
                 offsetFromPart.mY = FX_Div((s32) (((s64) offsetFromPart.mX * partSpan.mY + 0x800) >> 12), partSpan.mX);
                 lineHeight = offsetFromPart.mY + line->mUnk_20.mY;
-            } else if (wrappedPosition.x < line->mUnk_80) {
-                offsetFromPart.mX = wrappedPosition.x - line->mUnk_74;
-                partSpan.mX = line->mUnk_80 - line->mUnk_74;
-                partSpan.mY = line->mUnk_84 - line->mUnk_78;
+            } else if (wrappedPosition.x < line->mSecondInnerPoint.mX) {
+                offsetFromPart.mX = wrappedPosition.x - line->mFirstInnerPoint.mX;
+                partSpan.mX = line->mSecondInnerPoint.mX - line->mFirstInnerPoint.mX;
+                partSpan.mY = line->mSecondInnerPoint.mY - line->mFirstInnerPoint.mY;
                 offsetFromPart.mY = FX_Div((s32) (((s64) offsetFromPart.mX * partSpan.mY + 0x800) >> 12), partSpan.mX);
-                lineHeight = offsetFromPart.mY + line->mUnk_78;
+                lineHeight = offsetFromPart.mY + line->mFirstInnerPoint.mY;
             } else {
-                offsetFromPart.mX = wrappedPosition.x - line->mUnk_80;
-                partSpan.mX = line->mUnk_14.mX - line->mUnk_80;
-                partSpan.mY = line->mUnk_14.mY - line->mUnk_84;
+                offsetFromPart.mX = wrappedPosition.x - line->mSecondInnerPoint.mX;
+                partSpan.mX = line->mUnk_14.mX - line->mSecondInnerPoint.mX;
+                partSpan.mY = line->mUnk_14.mY - line->mSecondInnerPoint.mY;
                 offsetFromPart.mY = FX_Div((s32) (((s64) offsetFromPart.mX * partSpan.mY + 0x800) >> 12), partSpan.mX);
-                lineHeight = offsetFromPart.mY + line->mUnk_84;
+                lineHeight = offsetFromPart.mY + line->mSecondInnerPoint.mY;
             }
             if (wrappedPosition.y <= lineHeight + 0x1000 && wrappedPosition.y >= lineHeight - 0x8000 &&
                 (topResult == 0 || wrappedPosition.y < lineHeight)) {
@@ -499,7 +498,7 @@ static inline BOOL func_0201c39c_inline(u8 group) {
     return group == 1;
 }
 
-BOOL LineAttachment::TrySnapToCircleUpperHalf(Unk0201c1e4B *line, s32 b, s32 c, s32 d) {
+BOOL LineAttachment::TrySnapToCircleUpperHalf(CircleLine *line, s32 b, s32 c, s32 d) {
     Vector *position = mPosition;
     u16 lineBits = line->mLineFlags;
     s32 distanceFromCenter;
@@ -522,21 +521,21 @@ BOOL LineAttachment::TrySnapToCircleUpperHalf(Unk0201c1e4B *line, s32 b, s32 c, 
             PlaneVector offsetFromCenter;
             offsetFromCenter.mX = position->x;
             offsetFromCenter.mY = position->y;
-            Unk0201c1e4A *center = &line->mUnk_68;
-            offsetFromCenter.mX -= center->mUnk_00;
-            offsetFromCenter.mY -= center->mUnk_04;
+            s32 *center = &line->mCenter.mX;
+            offsetFromCenter.mX -= center[0];
+            offsetFromCenter.mY -= center[1];
             distanceFromCenter = ComputeLength(offsetFromCenter);
-            radius = line->mUnk_7c;
+            radius = line->mRadius;
             if (lineBits & 1) {
                 if (distanceFromCenter <= radius && offsetFromCenter.mY >= 0) {
                     s64 squaredHeight = (s64) radius * radius;
                     squaredHeight -= (s64) offsetFromCenter.mX * offsetFromCenter.mX;
                     heightOffset = ComputeSquareRoot(squaredHeight);
-                    if (position->y <= heightOffset + line->mUnk_68.mUnk_04 &&
-                        data_0208ae98 < heightOffset + line->mUnk_68.mUnk_04) {
+                    if (position->y <= heightOffset + line->mCenter.mY &&
+                        data_0208ae98 < heightOffset + line->mCenter.mY) {
                         mCenterOffset.mX = offsetFromCenter.mX;
                         mCenterOffset.mY = heightOffset;
-                        position->y = heightOffset + line->mUnk_68.mUnk_04;
+                        position->y = heightOffset + line->mCenter.mY;
                         data_0208ae98 = position->y;
                         RefreshAngle((s16) (ComputeAngleFromComponents(heightOffset, offsetFromCenter.mX) - 0x4000),
                                      lineBits);
@@ -545,17 +544,18 @@ BOOL LineAttachment::TrySnapToCircleUpperHalf(Unk0201c1e4B *line, s32 b, s32 c, 
                 }
             } else if (distanceFromCenter <= radius + 0x1000 && distanceFromCenter > radius - 0x8000) {
                 angleFromCenter = ComputeAngleFromComponents(offsetFromCenter.mY, offsetFromCenter.mX);
-                if (angleFromCenter >= 0 && (u16) (angleFromCenter - (line->mAngle - line->mUnk_80)) < line->mUnk_84) {
+                if (angleFromCenter >= 0 &&
+                    (u16) (angleFromCenter - (line->mAngle - line->mStartAngleOffset)) < line->mAngleSpan) {
                     if (gLineAttachmentPointLine == line) {
                         s64 squaredHeight = (s64) radius * radius;
                         squaredHeight -= (s64) offsetFromCenter.mX * offsetFromCenter.mX;
                         heightOffset = ComputeSquareRoot(squaredHeight);
-                        if (data_0208ae98 >= heightOffset + line->mUnk_68.mUnk_04) {
+                        if (data_0208ae98 >= heightOffset + line->mCenter.mY) {
                             return FALSE;
                         }
                         mCenterOffset.mX = offsetFromCenter.mX;
                         mCenterOffset.mY = heightOffset;
-                        position->y = heightOffset + line->mUnk_68.mUnk_04;
+                        position->y = heightOffset + line->mCenter.mY;
                         data_0208ae98 = position->y;
                         RefreshAngle((s16) (ComputeAngleFromComponents(heightOffset, offsetFromCenter.mX) - 0x4000),
                                      lineBits);
@@ -563,13 +563,13 @@ BOOL LineAttachment::TrySnapToCircleUpperHalf(Unk0201c1e4B *line, s32 b, s32 c, 
                         sineIndex = ((u16) angleFromCenter >> 4) << 1;
                         circleOffsetHorizontal = (s32) (((s64) radius * data_02080304[sineIndex + 1] + 0x800) >> 12);
                         circleOffsetVertical = (s32) (((s64) radius * data_02080304[sineIndex] + 0x800) >> 12);
-                        if (data_0208ae98 >= circleOffsetVertical + line->mUnk_68.mUnk_04) {
+                        if (data_0208ae98 >= circleOffsetVertical + line->mCenter.mY) {
                             return FALSE;
                         }
                         mCenterOffset.mX = circleOffsetHorizontal;
                         mCenterOffset.mY = circleOffsetVertical;
-                        position->x = circleOffsetHorizontal + line->mUnk_68.mUnk_00;
-                        position->y = circleOffsetVertical + line->mUnk_68.mUnk_04;
+                        position->x = circleOffsetHorizontal + line->mCenter.mX;
+                        position->y = circleOffsetVertical + line->mCenter.mY;
                         data_0208ae98 = position->y;
                         RefreshAngle((s16) (angleFromCenter - 0x4000), lineBits);
                     }
@@ -581,7 +581,7 @@ BOOL LineAttachment::TrySnapToCircleUpperHalf(Unk0201c1e4B *line, s32 b, s32 c, 
     return FALSE;
 }
 
-BOOL LineAttachment::TrySnapToCircleLowerHalf(Unk0201c1e4B *line, s32 b, s32 c, s32 d) {
+BOOL LineAttachment::TrySnapToCircleLowerHalf(CircleLine *line, s32 b, s32 c, s32 d) {
     Vector *position = mPosition;
     u16 lineBits = line->mLineFlags;
     s32 distanceFromCenter;
@@ -604,21 +604,21 @@ BOOL LineAttachment::TrySnapToCircleLowerHalf(Unk0201c1e4B *line, s32 b, s32 c, 
             PlaneVector offsetFromCenter;
             offsetFromCenter.mX = position->x;
             offsetFromCenter.mY = position->y;
-            Unk0201c1e4A *center = &line->mUnk_68;
-            offsetFromCenter.mX -= center->mUnk_00;
-            offsetFromCenter.mY -= center->mUnk_04;
+            s32 *center = &line->mCenter.mX;
+            offsetFromCenter.mX -= center[0];
+            offsetFromCenter.mY -= center[1];
             distanceFromCenter = ComputeLength(offsetFromCenter);
-            radius = line->mUnk_7c;
+            radius = line->mRadius;
             if (lineBits & 1) {
                 if (distanceFromCenter >= radius) {
                     s64 squaredHeight = (s64) radius * radius;
                     squaredHeight -= (s64) offsetFromCenter.mX * offsetFromCenter.mX;
                     heightOffset = -ComputeSquareRoot(squaredHeight);
-                    if (position->y <= heightOffset + line->mUnk_68.mUnk_04 &&
-                        data_0208ae98 < heightOffset + line->mUnk_68.mUnk_04) {
+                    if (position->y <= heightOffset + line->mCenter.mY &&
+                        data_0208ae98 < heightOffset + line->mCenter.mY) {
                         mCenterOffset.mX = offsetFromCenter.mX;
                         mCenterOffset.mY = heightOffset;
-                        position->y = heightOffset + line->mUnk_68.mUnk_04;
+                        position->y = heightOffset + line->mCenter.mY;
                         data_0208ae98 = position->y;
                         RefreshAngle((s16) (ComputeAngleFromComponents(heightOffset, offsetFromCenter.mX) + 0x4000),
                                      lineBits);
@@ -626,30 +626,31 @@ BOOL LineAttachment::TrySnapToCircleLowerHalf(Unk0201c1e4B *line, s32 b, s32 c, 
                 }
             } else if (distanceFromCenter >= radius - 0x1000 && distanceFromCenter < radius + 0x8000) {
                 angleFromCenter = ComputeAngleFromComponents(offsetFromCenter.mY, offsetFromCenter.mX);
-                if (angleFromCenter < 0 && (u16) (angleFromCenter - (line->mAngle - line->mUnk_80)) < line->mUnk_84) {
+                if (angleFromCenter < 0 &&
+                    (u16) (angleFromCenter - (line->mAngle - line->mStartAngleOffset)) < line->mAngleSpan) {
                     if (gLineAttachmentPointLine != line || angleFromCenter > -0x1000 || angleFromCenter < -0x7000) {
                         sineIndex = ((u16) angleFromCenter >> 4) << 1;
                         circleOffsetHorizontal = (s32) (((s64) radius * data_02080304[sineIndex + 1] + 0x800) >> 12);
                         circleOffsetVertical = (s32) (((s64) radius * data_02080304[sineIndex] + 0x800) >> 12);
-                        if (data_0208ae98 >= circleOffsetVertical + line->mUnk_68.mUnk_04) {
+                        if (data_0208ae98 >= circleOffsetVertical + line->mCenter.mY) {
                             return FALSE;
                         }
                         mCenterOffset.mX = circleOffsetHorizontal;
                         mCenterOffset.mY = circleOffsetVertical;
-                        position->x = circleOffsetHorizontal + line->mUnk_68.mUnk_00;
-                        position->y = circleOffsetVertical + line->mUnk_68.mUnk_04;
+                        position->x = circleOffsetHorizontal + line->mCenter.mX;
+                        position->y = circleOffsetVertical + line->mCenter.mY;
                         data_0208ae98 = position->y;
                         RefreshAngle((s16) (angleFromCenter + 0x4000), lineBits);
                     } else {
                         s64 squaredHeight = (s64) radius * radius;
                         squaredHeight -= (s64) offsetFromCenter.mX * offsetFromCenter.mX;
                         heightOffset = -ComputeSquareRoot(squaredHeight);
-                        if (data_0208ae98 >= heightOffset + line->mUnk_68.mUnk_04) {
+                        if (data_0208ae98 >= heightOffset + line->mCenter.mY) {
                             return FALSE;
                         }
                         mCenterOffset.mX = offsetFromCenter.mX;
                         mCenterOffset.mY = heightOffset;
-                        position->y = heightOffset + line->mUnk_68.mUnk_04;
+                        position->y = heightOffset + line->mCenter.mY;
                         data_0208ae98 = position->y;
                         RefreshAngle((s16) (ComputeAngleFromComponents(heightOffset, offsetFromCenter.mX) + 0x4000),
                                      lineBits);
@@ -662,7 +663,7 @@ BOOL LineAttachment::TrySnapToCircleLowerHalf(Unk0201c1e4B *line, s32 b, s32 c, 
     return FALSE;
 }
 
-BOOL LineAttachment::TrySnapToFlatLineWithBounds(Unk0201c1e4B *line, s32 topResult, s32 c, s32 wrapOffset) {
+BOOL LineAttachment::TrySnapToFlatLineWithBounds(PointLine *line, s32 topResult, s32 c, s32 wrapOffset) {
     Vector bounds;
     Vector *position;
     s32 lineHeight;
