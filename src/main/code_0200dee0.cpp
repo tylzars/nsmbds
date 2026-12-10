@@ -92,7 +92,7 @@ void UpdateEndFadeRequest(void) {
         return;
     }
     if (data_0203ab70 != 0) {
-        if (data_02087630 == 0) {
+        if (gIsEndFadeBitsHeld == 0) {
             data_0203ab70 = 0;
         }
         return;
@@ -100,7 +100,7 @@ void UpdateEndFadeRequest(void) {
     if (data_0203ab6c != 0) {
         return;
     }
-    if (data_02087630 == 0) {
+    if (gIsEndFadeBitsHeld == 0) {
         return;
     }
     if (ConnectionMB_IsMultiBootChild() != 0) {

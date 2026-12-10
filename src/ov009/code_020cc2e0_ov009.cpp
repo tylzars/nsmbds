@@ -3073,7 +3073,7 @@ void TitleSequence::Update() {
         mLogo.AdvanceParts();
         if (data_ov009_020dbba8->mCreationParam == 0 && mSkipUpdate == 0) {
             RefreshTouchState();
-            if (func_0200a4c8(NULL, 0xffff) || (gTouchDown[0] != 0 && gTouchChanged[0] != 0 ? 1 : 0) ||
+            if (TryFindPressedParticipant(NULL, 0xffff) || (gTouchDown[0] != 0 && gTouchChanged[0] != 0 ? 1 : 0) ||
                 data_ov009_020dbb80 != 0) {
                 SkipToLogoScreen();
             }
@@ -3226,7 +3226,7 @@ void TitleSequence::AdvanceNoInputFrames() {
     }
     s32 frameLimit = data_ov009_020da620 == 0 ? 600 : 300;
     RefreshTouchState();
-    if (func_0200a4c8(NULL, 0xffff) || (gTouchDown[0] != 0 && gTouchChanged[0] != 0 ? 1 : 0) ||
+    if (TryFindPressedParticipant(NULL, 0xffff) || (gTouchDown[0] != 0 && gTouchChanged[0] != 0 ? 1 : 0) ||
         data_ov009_020dbb80 != 0) {
         mStateFrames = 0;
     }

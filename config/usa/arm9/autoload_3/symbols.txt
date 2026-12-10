@@ -125,7 +125,7 @@ gSlotBufferRemaining kind:bss addr:0x02085e14
 @823 kind:bss addr:0x02085e24 local
 gAlternateFileSlots kind:bss addr:0x02085e30
 data_02086a30 kind:bss(size=0xc00) addr:0x02086a30
-data_02087630 kind:bss(size=0x1) addr:0x02087630
+gIsEndFadeBitsHeld kind:bss(size=0x1) addr:0x02087630
 data_02087634 kind:bss(size=0x1) addr:0x02087634
 gRepeatTimers kind:bss addr:0x02087638
 gReleasedBits kind:bss addr:0x02087640

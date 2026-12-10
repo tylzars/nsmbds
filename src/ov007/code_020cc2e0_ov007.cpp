@@ -85,8 +85,8 @@ s32 UnkStruct_020cc5d8::AdvanceOnExecute() {
         }
         RequestObjectAndFadeOut(2, 0);
     }
-    func_0200a42c(&mSelectedIndex, 6);
-    func_0200a3d0(&mChoiceIndices[mSelectedIndex], 6);
+    MoveIndexByDownUpRepeat(&mSelectedIndex, 6);
+    MoveIndexByRightLeftRepeat(&mChoiceIndices[mSelectedIndex], 6);
     s32 k;
     u16 b = data_02087650[data_02087634].mPressedBits;
     if ((b & 0xf03) != 0) {

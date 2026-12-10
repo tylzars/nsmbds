@@ -20,4 +20,4 @@ extern const TileRecord gCycleTileRecords[1];
 extern const TileRecord gSubCanvasTileRecords[4];
 extern const TileRecord gTwoMainCanvasTileRecords[5];
 extern const TileRecord gTwoSubCanvasTileRecords[4];
-extern UnkStruct_02016428 gArgumentSourceText;
+extern NicknameText gArgumentSourceText;

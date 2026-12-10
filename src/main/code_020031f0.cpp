@@ -21,7 +21,7 @@
 #include "code_02060f04.h"
 #include "main/code_020132a0.h"
 
-s32 data_02039678 = 1;
+s32 gIsSubScreenUpdateEnabled = 1;
 ProcessKind gValueExchangeScreenRecord = {CreateValueExchangeScreen, 1, 8};
 
 Process *CreateValueExchangeScreen(void) {
@@ -40,7 +40,7 @@ void LoadOverlaysArchivesAndSoundGroup(s32 param_0) {
     UnloadArchiveSlot(5);
 }
 
-void func_020037b4(s32 p) {
+void RunStartupThenLoadOverlays(s32 p) {
     InitSoundLoadOverlayFilesAndHooks(0);
     LoadOverlaysArchivesAndSoundGroup(0);
     data_0208ae58 = 1;
@@ -120,13 +120,13 @@ s32 ValueExchangeScreen::AdvanceOnExecute() {
     s32 i;
     ParticipantInfo *participantInfo;
 
-    if (data_02039678 != 0) {
+    if (gIsSubScreenUpdateEnabled != 0) {
         mSubScreenAnimation.UpdateSubScreen();
     }
     switch (mState) {
         case 0:
             if (func_020032c8_inline(gConnectionLevel)) {
-                RunOrQueueCallbackWithStage(func_020037b4, 0, 90, 2);
+                RunOrQueueCallbackWithStage(RunStartupThenLoadOverlays, 0, 90, 2);
                 mState = 1;
                 mElapsedFrames = 0;
             } else {

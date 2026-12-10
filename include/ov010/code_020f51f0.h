@@ -11,7 +11,7 @@ struct TextureParams;
 class TiledPartQuadBar;
 
 class HiddenBlock;
-typedef BOOL (HiddenBlock::*Unk021271f0Fn)();
+typedef BOOL (HiddenBlock::*HiddenBlockFn)();
 
 class HiddenBlock : public ReactiveObject {
 public:
@@ -21,9 +21,9 @@ public:
     BOOL AdvanceCreateOnUpwardContact();
     BOOL IsOffsetTileValueZero();
     void AdvanceCurrentFuncOrDefault();
-    BOOL SetCurrentFunc(Unk021271f0Fn *a);
+    BOOL SetCurrentFunc(HiddenBlockFn *a);
 
-    /* 3f4 */ Unk021271f0Fn *mCurrentFuncEntry;
+    /* 3f4 */ HiddenBlockFn *mCurrentFuncEntry;
     /* 3f8 */ s32 mUnk_3f8;
     /* 3fc */ s32 mOffsetTileCountX;
     /* 400 */ s32 mOffsetDirectionX;
@@ -50,7 +50,7 @@ public:
     /* 36 */ u8 pad_36[2];
 };
 
-extern Unk021271f0Fn gDefaultCurrentFunc;
+extern HiddenBlockFn gDefaultCurrentFunc;
 extern const ColliderParams data_ov010_02122568;
 extern const ColliderParams gHiddenBlockColliderParams;
 extern const u32 gIDokanTextureIndices[6];

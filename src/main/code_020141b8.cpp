@@ -558,9 +558,9 @@ u8 *CanvasText::GetTextBuffer() {
     return mTextBuffer;
 }
 
-UnkStruct_02016428::UnkStruct_02016428() {}
+NicknameText::NicknameText() {}
 
-UnkStruct_02016428::~UnkStruct_02016428() {}
+NicknameText::~NicknameText() {}
 
 void WriteOwnerNickname(void *destination) {
     UnkStruct_02016258 *o = (UnkStruct_02016258 *) destination;
@@ -591,11 +591,11 @@ void WriteText(void *destination, void *source, u32 length) {
     }
 }
 
-u32 UnkStruct_02016428::GetTextBufferSize() {
+u32 NicknameText::GetTextBufferSize() {
     return 22;
 }
 
-u8 *UnkStruct_02016428::GetTextBuffer() {
+u8 *NicknameText::GetTextBuffer() {
     return mTextBuffer;
 }
 

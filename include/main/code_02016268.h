@@ -116,10 +116,10 @@ public:
     /* 24 */ u8 mTextBuffer[0x100];
 };
 
-class UnkStruct_02016428 : public TextBuffer {
+class NicknameText : public TextBuffer {
 public:
-    UnkStruct_02016428();
-    virtual ~UnkStruct_02016428();
+    NicknameText();
+    virtual ~NicknameText();
     virtual u32 GetTextBufferSize();
     virtual u8 *GetTextBuffer();
 

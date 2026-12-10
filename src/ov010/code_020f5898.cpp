@@ -200,7 +200,7 @@ u32 TextureHolder::GetTexImageParam(u32 index) {
     return value & 0x3ff0ffff;
 }
 
-Unk021271f0Fn gDefaultCurrentFunc = &HiddenBlock::AdvanceCreateOnUpwardContact;
+HiddenBlockFn gDefaultCurrentFunc = &HiddenBlock::AdvanceCreateOnUpwardContact;
 
 u32 TextureHolder::GetPlttBase(u32 index) {
     u32 value;
@@ -338,7 +338,7 @@ void Collider::ShiftPlayerAndFlagUpwardContact(Collider *self, Collider *otherCo
     other->mPos.z = shiftedPos.z;
 }
 
-BOOL HiddenBlock::SetCurrentFunc(Unk021271f0Fn *newEntry) {
+BOOL HiddenBlock::SetCurrentFunc(HiddenBlockFn *newEntry) {
     if (mCurrentFuncEntry != newEntry) {
         if (mCurrentFuncEntry != 0) {
             mCurrentFuncStep = -1;

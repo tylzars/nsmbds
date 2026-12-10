@@ -13,7 +13,7 @@ class Vector;
 
 class TextPanel;
 
-typedef void (TextPanel::*Unk02017768Fn)();
+typedef void (TextPanel::*TextPanelFn)();
 
 class TextPanel {
 public:
@@ -43,7 +43,7 @@ public:
 
     /* 04 */ void *mMessages;
 // Called by Draw; every Setup method sets it and Reset clears it.
-    /* 08 */ Unk02017768Fn mDrawFunc;
+    /* 08 */ TextPanelFn mDrawFunc;
     /* 10 */ OamSourceEntry mOamEntries[16];
     /* 90 */ OamSourceEntry mCycleOamEntry;
     // The position of the first entry set in AddCanvasSubOamEntrySet, AddTwoCanvasSubOamEntrySets (plus a constant) and

@@ -13,16 +13,16 @@ void UpdateInputAndRepeatBits(void) {
     u32 pressedBits;
     u32 bitMask;
 
-    data_02087630 = 0;
+    gIsEndFadeBitsHeld = 0;
     if (gIsEndFadeRequested != 0) {
         for (i = 0; i < 4; i++) {
-            func_0200a508(i, 0);
+            UpdateDownPressedReleasedBits(i, 0);
         }
         return;
     }
     data_02087634 = gOwnParticipantIndex;
     for (i = 0; i < 4; i++) {
-        func_0200a508(i, GetParticipantDownBits(i));
+        UpdateDownPressedReleasedBits(i, GetParticipantDownBits(i));
     }
     for (k = 0; k < 4; k++) {
         pressedBits = data_02087650[k].mPressedBits;
@@ -45,10 +45,10 @@ void UpdateInputAndRepeatBits(void) {
     }
 }
 
-void func_0200a508(u32 participantIndex, u32 b) {
+void UpdateDownPressedReleasedBits(u32 participantIndex, u32 b) {
     u16 previousDownBits;
     u32 changedBits;
-    Unk02087650 *participantInput;
+    DownAndPressedBits *participantInput;
     if ((b & 0x30) == 0x30) {
         b &= ~0x30;
     }
@@ -56,7 +56,7 @@ void func_0200a508(u32 participantIndex, u32 b) {
         b &= ~0xc0;
     }
     if ((b & 0x30c) == 0x30c && participantIndex == data_02087634) {
-        data_02087630 = 1;
+        gIsEndFadeBitsHeld = 1;
     }
     participantInput = &data_02087650[participantIndex];
     previousDownBits = participantInput->mDownBits;
@@ -67,7 +67,7 @@ void func_0200a508(u32 participantIndex, u32 b) {
     gReleasedBits[participantIndex] = previousDownBits & changedBits;
 }
 
-BOOL func_0200a4c8(u32 *outParticipantIndex, u32 bitMask) {
+BOOL TryFindPressedParticipant(u32 *outParticipantIndex, u32 bitMask) {
     u32 i;
 
     for (i = 0; i < 4; i++) {
@@ -81,7 +81,7 @@ BOOL func_0200a4c8(u32 *outParticipantIndex, u32 bitMask) {
     return FALSE;
 }
 
-BOOL func_0200a488(u32 *outParticipantIndex, u32 bitMask) {
+BOOL TryFindDownParticipant(u32 *outParticipantIndex, u32 bitMask) {
     u32 i;
 
     for (i = 0; i < 4; i++) {
@@ -95,7 +95,7 @@ BOOL func_0200a488(u32 *outParticipantIndex, u32 bitMask) {
     return FALSE;
 }
 
-void func_0200a42c(s32 *indexPtr, s32 count) {
+void MoveIndexByDownUpRepeat(s32 *indexPtr, s32 count) {
     u16 repeatBits;
 
     repeatBits = gRepeatBits[0];
@@ -112,7 +112,7 @@ void func_0200a42c(s32 *indexPtr, s32 count) {
     }
 }
 
-void func_0200a3d0(s32 *indexPtr, s32 count) {
+void MoveIndexByRightLeftRepeat(s32 *indexPtr, s32 count) {
     u16 repeatBits;
 
     repeatBits = gRepeatBits[0];
@@ -130,8 +130,8 @@ void func_0200a3d0(s32 *indexPtr, s32 count) {
 }
 
 u8 data_02087634;
-u8 data_02087630;
+u8 gIsEndFadeBitsHeld;
 u16 gReleasedBits[4];
 u16 gRepeatTimers[4];
 u16 gRepeatBits[4];
-Unk02087650 data_02087650[4];
+DownAndPressedBits data_02087650[4];

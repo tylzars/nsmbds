@@ -165,11 +165,11 @@ public:
     /* 28 */ s32 mCallCount;
 };
 
-void func_0200a3d0(s32 *indexPtr, s32 count);
-void func_0200a42c(s32 *indexPtr, s32 count);
-BOOL func_0200a488(u32 *outParticipantIndex, u32 bitMask);
-BOOL func_0200a4c8(u32 *outParticipantIndex, u32 bitMask);
-void func_0200a508(u32 participantIndex, u32 b);
+void MoveIndexByRightLeftRepeat(s32 *indexPtr, s32 count);
+void MoveIndexByDownUpRepeat(s32 *indexPtr, s32 count);
+BOOL TryFindDownParticipant(u32 *outParticipantIndex, u32 bitMask);
+BOOL TryFindPressedParticipant(u32 *outParticipantIndex, u32 bitMask);
+void UpdateDownPressedReleasedBits(u32 participantIndex, u32 b);
 void UpdateInputAndRepeatBits(void);
 u32 ReadInputBufferBits(s32 slotIndex);
 void SetActionMasksByButtonLayout(u32 buttonLayout, u32 slotIndex);

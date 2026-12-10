@@ -134,7 +134,7 @@ void TextPanel::SetupMainCanvasWrapper(s32 *entryIndexPtr) {
     SetupMainCanvas(entryIndexPtr, 0xeb8, 0);
 }
 
-UnkStruct_02016428 gArgumentSourceText;
+NicknameText gArgumentSourceText;
 
 const TileRecord gSubCanvasTileRecords[4] = {{0x0, 0x0, 0x0, 0x0, 0xc0004000},
                                              {0x8, 0x0, 0x20, 0x0, 0xc0004000},

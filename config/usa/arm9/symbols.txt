@@ -87,7 +87,7 @@ _ZN19ValueExchangeScreen16AdvanceOnExecuteEv kind:function(arm,size=0x1fc) addr:
 _ZN19ValueExchangeScreen15TryInitOnCreateEv kind:function(arm,size=0xbc) addr:0x020034c4
 _ZN19ValueExchangeScreen22SetupMainAndSubScreensEv kind:function(arm,size=0x21c) addr:0x02003580
 _Z23ReceiveSlotValueWrapperiP19ValueExchangeScreen kind:function(arm,size=0x18) addr:0x0200379c
-_Z13func_020037b4i kind:function(arm,size=0x30) addr:0x020037b4
+_Z26RunStartupThenLoadOverlaysi kind:function(arm,size=0x30) addr:0x020037b4
 _Z33LoadOverlaysArchivesAndSoundGroupi kind:function(arm,size=0x60) addr:0x020037e4
 _Z25CreateValueExchangeScreenv kind:function(arm,size=0x34) addr:0x02003844
 _ZN18UnkStruct_02026014D1Ev kind:function(arm,size=0x4) addr:0x02003878
@@ -336,11 +336,11 @@ _ZN8FileSlotD1Ev kind:function(arm,size=0x50) addr:0x0200a308
 _ZN8FileSlotC1Ev kind:function(arm,size=0x30) addr:0x0200a358
 __arraydtor$822 kind:function(arm,size=0x24) addr:0x0200a388 local
 __arraydtor$820 kind:function(arm,size=0x24) addr:0x0200a3ac local
-_Z13func_0200a3d0Pii kind:function(arm,size=0x5c) addr:0x0200a3d0
-_Z13func_0200a42cPii kind:function(arm,size=0x5c) addr:0x0200a42c
-_Z13func_0200a488Pjj kind:function(arm,size=0x40) addr:0x0200a488
-_Z13func_0200a4c8Pjj kind:function(arm,size=0x40) addr:0x0200a4c8
-_Z13func_0200a508jj kind:function(arm,size=0x8c) addr:0x0200a508
+_Z26MoveIndexByRightLeftRepeatPii kind:function(arm,size=0x5c) addr:0x0200a3d0
+_Z23MoveIndexByDownUpRepeatPii kind:function(arm,size=0x5c) addr:0x0200a42c
+_Z22TryFindDownParticipantPjj kind:function(arm,size=0x40) addr:0x0200a488
+_Z25TryFindPressedParticipantPjj kind:function(arm,size=0x40) addr:0x0200a4c8
+_Z29UpdateDownPressedReleasedBitsjj kind:function(arm,size=0x8c) addr:0x0200a508
 _Z24UpdateInputAndRepeatBitsv kind:function(arm,size=0x150) addr:0x0200a594
 _Z19ReadInputBufferBitsi kind:function(arm,size=0xa0) addr:0x0200a6e4
 _Z28SetActionMasksByButtonLayoutjj kind:function(arm,size=0x90) addr:0x0200a784
@@ -715,13 +715,13 @@ _ZN12ArgumentText17GetTextBufferSizeEv kind:function(arm,size=0x8) addr:0x020163
 _ZN12ArgumentTextD0Ev kind:function(arm,size=0x28) addr:0x020163c0
 _ZN12ArgumentTextD1Ev kind:function(arm,size=0x20) addr:0x020163e8
 _ZN12ArgumentTextC1Ev kind:function(arm,size=0x20) addr:0x02016408
-_ZN18UnkStruct_0201642813GetTextBufferEv kind:function(arm,size=0x8) addr:0x02016428
-_ZN18UnkStruct_0201642817GetTextBufferSizeEv kind:function(arm,size=0x8) addr:0x02016430
+_ZN12NicknameText13GetTextBufferEv kind:function(arm,size=0x8) addr:0x02016428
+_ZN12NicknameText17GetTextBufferSizeEv kind:function(arm,size=0x8) addr:0x02016430
 _Z9WriteTextPvS_j kind:function(arm,size=0x7c) addr:0x02016438
 _Z18WriteOwnerNicknamePv kind:function(arm,size=0x80) addr:0x020164b4
-_ZN18UnkStruct_02016428D0Ev kind:function(arm,size=0x28) addr:0x02016534
-_ZN18UnkStruct_02016428D1Ev kind:function(arm,size=0x20) addr:0x0201655c
-_ZN18UnkStruct_02016428C1Ev kind:function(arm,size=0x20) addr:0x0201657c
+_ZN12NicknameTextD0Ev kind:function(arm,size=0x28) addr:0x02016534
+_ZN12NicknameTextD1Ev kind:function(arm,size=0x20) addr:0x0201655c
+_ZN12NicknameTextC1Ev kind:function(arm,size=0x20) addr:0x0201657c
 _ZN10CanvasText13GetTextBufferEv kind:function(arm,size=0x8) addr:0x0201659c
 _ZN10CanvasText17GetTextBufferSizeEv kind:function(arm,size=0x8) addr:0x020165a4
 _ZN10CanvasTextD0Ev kind:function(arm,size=0x28) addr:0x020165ac
@@ -1353,15 +1353,15 @@ _Z26DisableEachVramBankWrapperv kind:function(thumb,size=0x8) addr:0x02024ee0
 _Z13func_02024ee8v kind:function(thumb,size=0x8) addr:0x02024ee8
 _ZN14EndFadeProcessC2Ev kind:function(thumb,size=0x2c) addr:0x02024ef0
 _Z13func_02024f1cv kind:function(arm,size=0x24) addr:0x02024f1c
-_ZN18UnkStruct_0203d330D1Ev kind:function(arm,size=0x38) addr:0x02024f40 weak
-_ZN18UnkStruct_0203d330D0Ev kind:function(arm,size=0x40) addr:0x02024f78 weak
-_ZN18UnkStruct_0203d3307ReleaseEv kind:function(arm,size=0x48) addr:0x02024fb8
-_ZN18UnkStruct_0203d33010DrawObjectEv kind:function(arm,size=0x9c) addr:0x02025000
-_ZN18UnkStruct_0203d33016AdvanceOnExecuteEv kind:function(arm,size=0x34c) addr:0x0202509c
-_ZN18UnkStruct_0203d33015TryInitOnCreateEv kind:function(arm,size=0x3f8) addr:0x020253e8
+_ZN15NameplateScreenD1Ev kind:function(arm,size=0x38) addr:0x02024f40 weak
+_ZN15NameplateScreenD0Ev kind:function(arm,size=0x40) addr:0x02024f78 weak
+_ZN15NameplateScreen7ReleaseEv kind:function(arm,size=0x48) addr:0x02024fb8
+_ZN15NameplateScreen10DrawObjectEv kind:function(arm,size=0x9c) addr:0x02025000
+_ZN15NameplateScreen16AdvanceOnExecuteEv kind:function(arm,size=0x34c) addr:0x0202509c
+_ZN15NameplateScreen15TryInitOnCreateEv kind:function(arm,size=0x3f8) addr:0x020253e8
 _Z27LoadOverlaysAndSetMenuLeveli kind:function(arm,size=0x28) addr:0x020257e0
 _Z24LoadTwoOverlaysIfFlagSeti kind:function(arm,size=0x44) addr:0x02025808
-_Z13func_0202584cv kind:function(arm,size=0x2c) addr:0x0202584c
+_Z21CreateNameplateScreenv kind:function(arm,size=0x2c) addr:0x0202584c
 @ET@func_0207ea9c kind:data(byte[5]) addr:0x02025878 local
 @ET@func_0207ec78 kind:data(byte[8]) addr:0x02025880 local
 @ET@func_0207ed64 kind:data(byte[5]) addr:0x02025888 local
@@ -1487,7 +1487,7 @@ _ZTV6Vector kind:data(any) addr:0x02039200
 data_02039208 kind:data(word[2]) addr:0x02039208
 data_02039210 kind:data(any) addr:0x02039210
 gBg1CharDataCompressed kind:data(any) addr:0x02039218
-data_02039678 kind:data(any) addr:0x02039678
+gIsSubScreenUpdateEnabled kind:data(any) addr:0x02039678
 gValueExchangeScreenRecord kind:data(any) addr:0x0203967c
 _ZTV19ValueExchangeScreen kind:data(any) addr:0x02039684
 data_0203968c kind:data(word[18]) addr:0x0203968c
@@ -1713,7 +1713,7 @@ _ZTV10TextReader kind:data(any) addr:0x0203c09c
 _ZTV18UnkStruct_02016258 kind:data(any) addr:0x0203c0bc
 _ZTV12ArgumentText kind:data(any) addr:0x0203c0e4
 _ZTV10TextBuffer kind:data(any) addr:0x0203c10c
-_ZTV18UnkStruct_02016428 kind:data(any) addr:0x0203c134
+_ZTV12NicknameText kind:data(any) addr:0x0203c134
 _ZTV10CanvasText kind:data(any) addr:0x0203c15c
 handlerTable$2174 kind:data(any) addr:0x0203c184 local
 gLineTileRecords kind:data(any) addr:0x0203c1e4
@@ -1815,7 +1815,7 @@ _ZTV14EndFadeProcess kind:data(word[20]) addr:0x0203d2c8
 gNextObjectId kind:data(any) addr:0x0203d318
 data_0203d31c kind:data(any) addr:0x0203d31c
 data_0203d320 kind:data(any) addr:0x0203d320
-_ZTV18UnkStruct_0203d330 kind:data(word[20]) addr:0x0203d328
+_ZTV15NameplateScreen kind:data(word[20]) addr:0x0203d328
 data_0203d378 kind:data(any) addr:0x0203d378
 data_0203d380 kind:data(any) addr:0x0203d380
 data_0203d388 kind:data(any) addr:0x0203d388

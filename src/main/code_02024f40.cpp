@@ -6,11 +6,11 @@
 
 u16 gNextObjectId = 0x181;
 u16 data_0203d31c = 0x181;
-Unk0203d320 data_0203d320 = {func_0202584c, 0x1470147};
+Unk0203d320 data_0203d320 = {CreateNameplateScreen, 0x1470147};
 
 inline EndFadeProcess::~EndFadeProcess() {}
 
-s32 UnkStruct_0203d330::DrawObject() {
+s32 NameplateScreen::DrawObject() {
     s32 i;
     if (mElements != NULL && mHasElements != 0) {
         for (i = 0; i < 4; i++) {
@@ -26,7 +26,7 @@ s32 UnkStruct_0203d330::DrawObject() {
     return 1;
 }
 
-s32 UnkStruct_0203d330::Release() {
+s32 NameplateScreen::Release() {
     if (mElements != NULL) {
         delete[] mElements;
         mElements = NULL;

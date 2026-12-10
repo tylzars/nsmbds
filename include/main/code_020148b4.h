@@ -129,7 +129,7 @@ public:
     /* 15e6 */ u8 mPassPixelValue;
     /* 15e7 */ u8 mUnk_15e7;
     /* 15e8 */ u32 mColorIndex;
-    /* 15ec */ UnkStruct_02016428 mNicknameText;
+    /* 15ec */ NicknameText mNicknameText;
     /* 1628 */ UnkStruct_02016258 mNumberText;
     /* 1664 */ ArgumentText mArgumentTexts[4];
     /* 17f4 */ TextMeasurer mMeasurer;

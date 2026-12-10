@@ -6,9 +6,9 @@
 
 class SlidingPlayerNameplate;
 
-class UnkStruct_0203d330 : public EndFadeProcess {
+class NameplateScreen : public EndFadeProcess {
 public:
-    virtual ~UnkStruct_0203d330() {}
+    virtual ~NameplateScreen() {}
     virtual s32 Release();
     virtual s32 DrawObject();
     virtual s32 TryInitOnCreate();
@@ -26,7 +26,7 @@ public:
 };
 
 struct Unk0203d320 {
-    UnkStruct_0203d330 *(*mUnk_00)(void);
+    NameplateScreen *(*mUnk_00)(void);
     u32 mUnk_04;
 };
 

@@ -27,8 +27,8 @@ static inline BOOL func_0202509c_inline(void) {
     return gConnectionLevel == 2;
 }
 
-UnkStruct_0203d330 *func_0202584c(void) {
-    return new UnkStruct_0203d330();
+NameplateScreen *CreateNameplateScreen(void) {
+    return new NameplateScreen();
 }
 
 void LoadTwoOverlaysIfFlagSet(s32 a) {
@@ -46,7 +46,7 @@ void LoadOverlaysAndSetMenuLevel(s32 a) {
     LoadTwoOverlaysIfFlagSet(0);
 }
 
-s32 UnkStruct_0203d330::TryInitOnCreate() {
+s32 NameplateScreen::TryInitOnCreate() {
     u32 n;
     void *p;
     u32 *q;
@@ -124,7 +124,7 @@ s32 UnkStruct_0203d330::TryInitOnCreate() {
     return 1;
 }
 
-s32 UnkStruct_0203d330::AdvanceOnExecute() {
+s32 NameplateScreen::AdvanceOnExecute() {
 
     mScrollPosX += 0x800;
     gMainBg1ScrollX = (mScrollPosX >> 12) & 0x1ff;

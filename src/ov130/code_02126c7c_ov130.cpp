@@ -55,7 +55,7 @@ inline EndFadeProcess::~EndFadeProcess() {}
 const s16 gEntryMenuRepeatFrameCounts[6] = {0x14, 0xc, 8, 6, 4, 0};
 
 void EntryMenuScreen::PickSelectedOrTouchedEntry() {
-    if (func_0200a4c8(NULL, 1) != 0) {
+    if (TryFindPressedParticipant(NULL, 1) != 0) {
         StartSound(NCS_SE_SYS_DECIDE);
         RequestEntryScene(mSelectedEntryIndex);
         return;
@@ -92,13 +92,13 @@ void EntryMenuScreen::PickSelectedOrTouchedEntry() {
 }
 
 BOOL EntryMenuScreen::TryAdvanceUpRepeat() {
-    if (func_0200a4c8(NULL, 0x40) != 0) {
+    if (TryFindPressedParticipant(NULL, 0x40) != 0) {
         mUpRepeatFrames = 0;
         mUpRepeatStage = 0;
         mUpRepeatFrameCount = gEntryMenuRepeatFrameCounts[mUpRepeatStage];
         return TRUE;
     }
-    if (func_0200a488(NULL, 0x40) != 0) {
+    if (TryFindDownParticipant(NULL, 0x40) != 0) {
         if (ApproachTargetValueHalfword(&mUpRepeatFrames, mUpRepeatFrameCount, 1) != 0) {
             mUpRepeatFrames = 0;
             mUpRepeatFrameCount = gEntryMenuRepeatFrameCounts[mUpRepeatStage];
@@ -114,13 +114,13 @@ BOOL EntryMenuScreen::TryAdvanceUpRepeat() {
 }
 
 BOOL EntryMenuScreen::TryAdvanceDownRepeat() {
-    if (func_0200a4c8(NULL, 0x80) != 0) {
+    if (TryFindPressedParticipant(NULL, 0x80) != 0) {
         mDownRepeatFrames = 0;
         mDownRepeatStage = 0;
         mDownRepeatFrameCount = gEntryMenuRepeatFrameCounts[mDownRepeatStage];
         return TRUE;
     }
-    if (func_0200a488(NULL, 0x80) != 0) {
+    if (TryFindDownParticipant(NULL, 0x80) != 0) {
         if (ApproachTargetValueHalfword(&mDownRepeatFrames, mDownRepeatFrameCount, 1) != 0) {
             mDownRepeatFrameCount = gEntryMenuRepeatFrameCounts[mDownRepeatStage];
             ApproachTargetValueHalfword(&mDownRepeatStage, 4, 1);

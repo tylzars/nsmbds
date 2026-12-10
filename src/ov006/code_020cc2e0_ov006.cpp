@@ -72,10 +72,10 @@ s32 UnkStruct_020cc300::AdvanceOnExecute() {
         StopSeqAndClearRequest(30);
         RequestObjectAndFadeOut(2, 0);
     }
-    func_0200a42c(&mSelectedIndex, 2);
+    MoveIndexByDownUpRepeat(&mSelectedIndex, 2);
     switch (mSelectedIndex) {
         case 0: {
-            func_0200a3d0(&mFirstIndex, 0x70);
+            MoveIndexByRightLeftRepeat(&mFirstIndex, 0x70);
             u16 a = data_02087650[data_02087634].mPressedBits;
             if ((a & 2) != 0) {
                 StopSeqAndAllSeqArcSlots();
@@ -85,7 +85,7 @@ s32 UnkStruct_020cc300::AdvanceOnExecute() {
             break;
         }
         case 1: {
-            func_0200a3d0(&mSecondIndex, 0x1c3);
+            MoveIndexByRightLeftRepeat(&mSecondIndex, 0x1c3);
             u16 a = data_02087650[data_02087634].mPressedBits;
             if ((a & 2) != 0) {
                 StopSeqAndAllSeqArcSlots();

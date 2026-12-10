@@ -149,7 +149,7 @@ s32 ScreenTransitionProcess::TryPassExecuteGate() {
             gScreenTransitionHolder.mScreenTransition.StartFadeOut(32, i);
         }
     }
-    if (data_02087630 != 0) {
+    if (gIsEndFadeBitsHeld != 0) {
         if (data_02088f2c != 0 && data_02088f30 != 0) {
             if (ConnectionMB_IsMultiBootChild() != 0) {
                 gStatusBits |= 0x8000;

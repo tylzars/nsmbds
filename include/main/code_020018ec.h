@@ -14,7 +14,7 @@ class ValueExchangeScreen;
 class SubScreenAnimation;
 
 extern u8 gSecondStartupThreadDone;
-extern s32 data_02039678;
+extern s32 gIsSubScreenUpdateEnabled;
 extern ProcessKind gValueExchangeScreenRecord;
 extern ScreenTransitionHolder gScreenTransitionHolder;
 extern s32 data_0208ae58;
@@ -323,6 +323,6 @@ void operator delete(void *a);
 
 int main(void);
 void ReceiveSlotValueWrapper(s32 slotIndex, ValueExchangeScreen *screen);
-void func_020037b4(s32 p);
+void RunStartupThenLoadOverlays(s32 p);
 void LoadOverlaysArchivesAndSoundGroup(s32 a);
 Process *CreateValueExchangeScreen(void);

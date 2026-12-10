@@ -476,7 +476,7 @@ void SettingsScreen::AdvanceRowLevelsAndSelectedRow() {
     u8 startSelectedRow;
     u8 startState;
     u8 startFirstRowLevel = gFirstRowLevel;
-    Unk02087650 *inputRecord;
+    DownAndPressedBits *inputRecord;
     u8 startSecondRowLevel = gSecondRowLevel;
     u8 startLivesLevel = gLivesLevel;
     u8 touchDown;
