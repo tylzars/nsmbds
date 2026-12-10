@@ -3,8 +3,8 @@
 #include "registers.h"
 #include "code_0206f53c.h"
 #include "code_02055adc.h"
+#include "code_020664ac.h"
 
-u32 OS_GetTickLo(void);
 extern volatile u64 OSi_TickCounter;
 
 // Fills the eight words of buffer with values that change from run to run: the tick counter, the vertical counter,
