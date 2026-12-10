@@ -132,12 +132,12 @@ void PlayerCounter::StartTokensFromAmountToTally(s32 amountToMove) {
     mAmount = mAmount - amountToMove;
 }
 
-void PlayerCounter::GiveUpWithTally(s32 a) {
-    if (mTally < a) {
-        s32 b = a - mTally;
-        mTally = mTally + b;
-        gTallyTotal = gTallyTotal + b;
-        mAmount = mAmount - b;
+void PlayerCounter::GiveUpWithTally(s32 targetTally) {
+    if (mTally < targetTally) {
+        s32 missingTally = targetTally - mTally;
+        mTally = mTally + missingTally;
+        gTallyTotal = gTallyTotal + missingTally;
+        mAmount = mAmount - missingTally;
     }
     if (mTally > gHighestTally) {
         gHighestTally = mTally;
@@ -147,32 +147,32 @@ void PlayerCounter::GiveUpWithTally(s32 a) {
 }
 
 PlaneVector PlayerCounter::GetAmountPos() {
-    PlaneVector v1;
-    v1.mX = mAmountPos.mX;
-    v1.mY = mAmountPos.mY;
-    return v1;
+    PlaneVector amountPos;
+    amountPos.mX = mAmountPos.mX;
+    amountPos.mY = mAmountPos.mY;
+    return amountPos;
 }
 
 PlaneVector PlayerCounter::GetTouchPos() {
-    PlaneVector v1;
-    v1.mX = mTouchPos.mX;
-    v1.mY = mTouchPos.mY;
-    v1.mY += mOffsetY;
-    return v1;
+    PlaneVector touchPos;
+    touchPos.mX = mTouchPos.mX;
+    touchPos.mY = mTouchPos.mY;
+    touchPos.mY += mOffsetY;
+    return touchPos;
 }
 
 PlaneVector PlayerCounter::GetTallyPos() {
-    PlaneVector v1;
-    v1.mX = mTallyPos.mX;
-    v1.mY = mTallyPos.mY;
-    return v1;
+    PlaneVector tallyPos;
+    tallyPos.mX = mTallyPos.mX;
+    tallyPos.mY = mTallyPos.mY;
+    return tallyPos;
 }
 
 PlaneVector PlayerCounter::GetMarkerPos() {
-    PlaneVector v1;
-    v1.mX = mMarkerPos.mX;
-    v1.mY = mMarkerPos.mY;
-    return v1;
+    PlaneVector markerPos;
+    markerPos.mX = mMarkerPos.mX;
+    markerPos.mY = mMarkerPos.mY;
+    return markerPos;
 }
 
 PlaneVector ComputeAmountPosOfPlayer(s32 playerIndex) {
@@ -262,7 +262,7 @@ LivePool::LivePool() {
 }
 
 LivePool::~LivePool() {
-    gLivePool = 0;
+    gLivePool = NULL;
 }
 
 void LivePool::StartToken(PlaneVector *pos, s16 playerIndex, s16 remainingSigned) {

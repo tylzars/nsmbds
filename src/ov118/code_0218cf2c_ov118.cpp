@@ -77,14 +77,14 @@ void SavageLift::SetCurrentFunc(Unk0218fd9cFn newFunc, s32 argument) {
 }
 
 BOOL SavageLift::IsRiddenByGroupOne() {
-    LineAttachment *v1 = mLine.mFirstRider;
-    while (v1 != 0) {
-        ReactiveObject *v2 = v1->mOwner;
-        if (v2->mGroup == 1) {
+    LineAttachment *attachment = mLine.mFirstRider;
+    while (attachment != NULL) {
+        ReactiveObject *owner = attachment->mOwner;
+        if (owner->mGroup == 1) {
             GetObjectBySlot(mCollider.mContactSlot);
             return TRUE;
         }
-        v1 = v1->mNextObject;
+        attachment = attachment->mNextObject;
     }
     return FALSE;
 }
@@ -287,8 +287,8 @@ BOOL SavageLift::AdvanceNormalState() {
 
 void SavageLift::AdvanceCurrentFuncWithArgument() {
     if (mCurrentFunc != 0) {
-        s32 v1 = gSequenceTable[mSequenceTableIndex].mFuncArgument;
-        (this->*mCurrentFunc)(v1);
+        s32 funcArgument = gSequenceTable[mSequenceTableIndex].mFuncArgument;
+        (this->*mCurrentFunc)(funcArgument);
     }
 }
 
@@ -298,8 +298,8 @@ BOOL LoadSavageLiftNsbmd(void) {
 }
 
 s32 SavageLift::TryCreateModelsOrLocateTexture() {
-    NNSG3dResFileHeader *v1 = FindSlotFileData(FILE_ENEMY_SAVAGE_LIFT_NSBMD);
-    return mSavageLiftNsbmd.InitModelRenderObject(v1, 0, 0) != 0;
+    NNSG3dResFileHeader *modelFileData = FindSlotFileData(FILE_ENEMY_SAVAGE_LIFT_NSBMD);
+    return mSavageLiftNsbmd.InitModelRenderObject(modelFileData, 0, 0) != 0;
 }
 
 s32 SavageLift::TryInitOnCreate() {
@@ -333,16 +333,16 @@ void SavageLift::InitAngleLine() {
     mLine.AddToList();
 }
 
-void SavageLift::SetLineAngle(s32 a) {
-    mLine.mAngle = a;
+void SavageLift::SetLineAngle(s32 angle) {
+    mLine.mAngle = angle;
 }
 
-void SavageLift::CombineLineFlags(s32 a) {
-    mLine.mLineFlags = mLine.mLineFlags | a;
+void SavageLift::CombineLineFlags(s32 flagBits) {
+    mLine.mLineFlags = mLine.mLineFlags | flagBits;
 }
 
-void SavageLift::ClearLineFlagBits(s32 a) {
-    mLine.mLineFlags = mLine.mLineFlags & ~a;
+void SavageLift::ClearLineFlagBits(s32 flagBits) {
+    mLine.mLineFlags = mLine.mLineFlags & ~flagBits;
 }
 
 ProcessKindRecord gSavageLiftRecord = {{CreateSavageLift, 0xd7, 0x107}, LoadSavageLiftNsbmd};
@@ -351,11 +351,11 @@ const Unk0218fa8c gSequenceTable[14] = {{1, 0},          {5, 0},        {2, 0x80
                                         {4, 0x10000000}, {2, 0x400040}, {4, 0},        {0, 0}};
 
 s32 SavageLift::DrawObject() {
-    Vector v1 = mPos;
-    Rotation v2 = mRotation;
-    WriteTranslationMatrix(&gScratchMatrix, v1.x, v1.y, v1.z);
-    ConcatRotationMatrixY(&gScratchMatrix, v2.mAngleY);
-    ConcatRotationMatrixZ(&gScratchMatrix, v2.mAngleZ);
+    Vector drawPos = mPos;
+    Rotation drawRotation = mRotation;
+    WriteTranslationMatrix(&gScratchMatrix, drawPos.x, drawPos.y, drawPos.z);
+    ConcatRotationMatrixY(&gScratchMatrix, drawRotation.mAngleY);
+    ConcatRotationMatrixZ(&gScratchMatrix, drawRotation.mAngleZ);
     mSavageLiftNsbmd.mDrawMatrix = gScratchMatrix;
     mSavageLiftNsbmd.DrawWithScale(&mScale);
     return TRUE;

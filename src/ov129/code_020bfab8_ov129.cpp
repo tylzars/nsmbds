@@ -31,7 +31,7 @@ EntriesAndCounters::EntriesAndCounters() {
 }
 
 EntriesAndCounters::~EntriesAndCounters() {
-    gLiveCounters = 0;
+    gLiveCounters = NULL;
 }
 
 void EntriesAndCounters::ResetAll() {
@@ -122,17 +122,18 @@ void EntriesAndCounters::DrawEntriesAndCounters() {
             if (mUsesSixDigitDraw == 1) {
                 DrawEntryOnScreenWithNullMatrix(gLocalMarkerEntries[markerIndex], markerLeftColumn - 16, markerLine,
                                                 drawMode, -1);
-                s32 v14 = (mMarkerRightPosX + mOffset.mX) >> 12;
+                s32 markerRightColumn = (mMarkerRightPosX + mOffset.mX) >> 12;
                 if (mIsMarkerOnCounterLine == 0) {
-                    v14 += 8;
+                    markerRightColumn += 8;
                 } else if (mLocalAlignment == 0) {
-                    v14 += digitCount * 4 + 2;
+                    markerRightColumn += digitCount * 4 + 2;
                 } else if (mLocalAlignment == 1) {
-                    v14 += 8;
+                    markerRightColumn += 8;
                 } else {
-                    v14 += digitCount << 3;
+                    markerRightColumn += digitCount << 3;
                 }
-                DrawEntryOnScreenWithNullMatrix(gLocalMarkerEntries[markerIndex + 2], v14, markerLine, drawMode, -1);
+                DrawEntryOnScreenWithNullMatrix(gLocalMarkerEntries[markerIndex + 2], markerRightColumn, markerLine,
+                                                drawMode, -1);
             } else {
                 if (mIsMarkerOnCounterLine == 0) {
                     markerLeftColumn -= 14;
@@ -141,17 +142,18 @@ void EntriesAndCounters::DrawEntriesAndCounters() {
                 }
                 DrawEntryOnScreenWithNullMatrix(gLocalMarkerEntries[markerIndex], markerLeftColumn, markerLine,
                                                 drawMode, -1);
-                s32 v14 = (mMarkerRightPosX + mOffset.mX) >> 12;
+                s32 markerRightColumn = (mMarkerRightPosX + mOffset.mX) >> 12;
                 if (mIsMarkerOnCounterLine == 0) {
-                    v14 += 12;
+                    markerRightColumn += 12;
                 } else if (mLocalAlignment == 0) {
-                    v14 += digitCount * 8 + 2;
+                    markerRightColumn += digitCount * 8 + 2;
                 } else if (mLocalAlignment == 1) {
-                    v14 += 12;
+                    markerRightColumn += 12;
                 } else {
-                    v14 += digitCount << 4;
+                    markerRightColumn += digitCount << 4;
                 }
-                DrawEntryOnScreenWithNullMatrix(gLocalMarkerEntries[markerIndex + 2], v14, markerLine, drawMode, -1);
+                DrawEntryOnScreenWithNullMatrix(gLocalMarkerEntries[markerIndex + 2], markerRightColumn, markerLine,
+                                                drawMode, -1);
             }
         }
     }
@@ -159,8 +161,8 @@ void EntriesAndCounters::DrawEntriesAndCounters() {
 
 s32 EntriesAndCounters::ComputeCounterPosY(s32 playerIndex) {
     if (mHasOffsetMoveStarted != 0) {
-        s32 v1 = GetScreenGap();
-        return mOffset.mY + mCounters[playerIndex].mPosY + 786432 + (v1 << 12);
+        s32 screenGap = GetScreenGap();
+        return mOffset.mY + mCounters[playerIndex].mPosY + 786432 + (screenGap << 12);
     } else {
         return mOffset.mY + mCounters[playerIndex].mPosY;
     }
@@ -248,7 +250,7 @@ void EntriesAndCounters::SetSixDigitDrawAndGlyphBases() {
 }
 
 void AddToCounterIfLive(s32 playerIndex, s32 amount) {
-    if (gLiveCounters == 0) {
+    if (gLiveCounters == NULL) {
         return;
     }
     if ((gParticipantFlags[playerIndex] & 2) == 0) {
@@ -258,7 +260,7 @@ void AddToCounterIfLive(s32 playerIndex, s32 amount) {
 }
 
 void RemoveFromCounterIfLive(s32 playerIndex, s32 amount) {
-    if (gLiveCounters == 0) {
+    if (gLiveCounters == NULL) {
         return;
     }
     if ((gParticipantFlags[playerIndex] & 2) == 0) {
@@ -268,20 +270,20 @@ void RemoveFromCounterIfLive(s32 playerIndex, s32 amount) {
 }
 
 void HideCounterIfLive(s32 playerIndex) {
-    if (gLiveCounters != 0) {
+    if (gLiveCounters != NULL) {
         gLiveCounters->HideCounter(playerIndex);
     }
 }
 
 s16 GetCounterValueIfLive(s32 playerIndex) {
-    if (gLiveCounters == 0) {
+    if (gLiveCounters == NULL) {
         return 0;
     }
     return gLiveCounters->GetCounterValue(playerIndex);
 }
 
 u8 ComputeCounterRankIfLive(s32 playerIndex) {
-    if (gLiveCounters == 0) {
+    if (gLiveCounters == NULL) {
         return 3;
     }
     return gLiveCounters->ComputeCounterRank(playerIndex);
@@ -306,7 +308,7 @@ void EntriesAndCounters::StopEntryBlinking(s32 playerIndex) {
 }
 
 void StartBlinkingIfLive(s32 playerIndex, u8 blinkCycles) {
-    if (gLiveCounters != 0) {
+    if (gLiveCounters != NULL) {
         gLiveCounters->StartBlinking(playerIndex, blinkCycles);
     }
 }
@@ -338,10 +340,10 @@ void EntriesAndCounters::StartOffsetMove(s32 targetY) {
     mHasOffsetMoveStarted = mIsOffsetMoving;
     for (s32 i = 0; i < 4; i++) {
         if ((gParticipantFlags[i] & 2) != 0 && mEntries[i].mDrawMode == 1) {
-            s32 v1 = GetScreenGap();
-            mEntries[i].mPosY = -(786432 - mEntries[i].mPosY + (v1 << 12));
+            s32 screenGap = GetScreenGap();
+            mEntries[i].mPosY = -(786432 - mEntries[i].mPosY + (screenGap << 12));
             mEntries[i].mDrawMode = 255;
-            mCounters[i].mPosY = -(786432 - mCounters[i].mPosY + (v1 << 12));
+            mCounters[i].mPosY = -(786432 - mCounters[i].mPosY + (screenGap << 12));
             mCounters[i].mDrawMode = 255;
         }
     }
@@ -349,8 +351,8 @@ void EntriesAndCounters::StartOffsetMove(s32 targetY) {
     mOffsetTargetY = targetY + (GetScreenGap() << 12);
 }
 
-s16 EntriesAndCounters::GetCounterValue(s32 a) {
-    return mCounters[a].mValue;
+s16 EntriesAndCounters::GetCounterValue(s32 playerIndex) {
+    return mCounters[playerIndex].mValue;
 }
 
 void EntriesAndCounters::PlaceEntriesAndCountersAtFixedY() {
@@ -559,11 +561,11 @@ BOOL EntriesAndCounters::IsCounterHighest(s32 playerIndex) {
     for (s32 i = 0; i < 4; i++) {
         if ((gParticipantFlags[i] & 2) != 0 && i != playerIndex) {
             if (ownValue < mCounters[i].mValue) {
-                return 0;
+                return FALSE;
             }
         }
     }
-    return 1;
+    return TRUE;
 }
 
 BOOL EntriesAndCounters::DoCounterValuesMatch() {
@@ -571,9 +573,9 @@ BOOL EntriesAndCounters::DoCounterValuesMatch() {
     for (s32 i = 1; i < 4; i++) {
         if ((gParticipantFlags[i] & 2) != 0) {
             if (firstValue != mCounters[i].mValue) {
-                return 0;
+                return FALSE;
             }
         }
     }
-    return 1;
+    return TRUE;
 }

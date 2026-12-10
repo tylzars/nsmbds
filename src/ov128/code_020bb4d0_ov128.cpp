@@ -37,15 +37,15 @@ static inline void *GetObjVram() {
     return OBJ_VRAM_PTR;
 }
 
-static inline void *GetObjPlttCopy(ValueTableScene *a) {
-    return a->mObjPlttCopy;
+static inline void *GetObjPlttCopy(ValueTableScene *scene) {
+    return scene->mObjPlttCopy;
 }
 
-static inline s16 func_ov128_020b9850_inline(s16 a) {
-    if (a < 0) {
-        a = -a;
+static inline s16 func_ov128_020b9850_inline(s16 value) {
+    if (value < 0) {
+        value = -value;
     }
-    return a;
+    return value;
 }
 
 void SetupSubBgBanksAndCapture(void) {

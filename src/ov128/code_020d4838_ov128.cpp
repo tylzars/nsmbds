@@ -19,28 +19,28 @@ Process *CreateChainScene(void) {
 }
 
 void ChainScene::LoadMainAndSubBg3() {
-    void *v1 = LoadFileToHeapAndStoreCache(FILE_HANASAGASE_D_2D_MG_BG_HANA_SAGASE1_NCG_BIN);
-    void *v2 = LoadFileToHeapAndStoreCache(FILE_HANASAGASE_D_2D_MG_BG_HANA_SAGASE1_NSC_BIN);
-    void *v3 = LoadFileToHeapAndStoreCache(FILE_HANASAGASE_D_2D_MG_BG_HANA_SAGASE1_NCL_BIN);
+    void *charData = LoadFileToHeapAndStoreCache(FILE_HANASAGASE_D_2D_MG_BG_HANA_SAGASE1_NCG_BIN);
+    void *screenData = LoadFileToHeapAndStoreCache(FILE_HANASAGASE_D_2D_MG_BG_HANA_SAGASE1_NSC_BIN);
+    void *paletteData = LoadFileToHeapAndStoreCache(FILE_HANASAGASE_D_2D_MG_BG_HANA_SAGASE1_NCL_BIN);
     reg_G2_BG3CNT = (reg_G2_BG3CNT & ~3) | 1;
     reg_G2_BG3CNT = (reg_G2_BG3CNT & 0x43) | 0x1214;
-    UncompressToHalfwords(v1, G2_GetBG3CharPtr());
-    GX_LoadBG3Scr(v2, 0, 2048);
-    GX_LoadBGPltt(v3, 96, 416);
+    UncompressToHalfwords(charData, G2_GetBG3CharPtr());
+    GX_LoadBG3Scr(screenData, 0, 2048);
+    GX_LoadBGPltt(paletteData, 96, 416);
     gMainDispcntFlags |= 8;
-    FreeBlockIfNotNull(v1);
-    FreeBlockIfNotNull(v2);
-    FreeBlockIfNotNull(v3);
-    v1 = LoadFileToHeapAndStoreCache(FILE_HANASAGASE_D_2D_MG_BG_HANA_SAGASE2_NCG_BIN);
-    v2 = LoadFileToHeapAndStoreCache(FILE_HANASAGASE_D_2D_MG_BG_HANA_SAGASE2_NSC_BIN);
-    v3 = LoadFileToHeapAndStoreCache(FILE_HANASAGASE_D_2D_MG_BG_HANA_SAGASE2_NCL_BIN);
+    FreeBlockIfNotNull(charData);
+    FreeBlockIfNotNull(screenData);
+    FreeBlockIfNotNull(paletteData);
+    charData = LoadFileToHeapAndStoreCache(FILE_HANASAGASE_D_2D_MG_BG_HANA_SAGASE2_NCG_BIN);
+    screenData = LoadFileToHeapAndStoreCache(FILE_HANASAGASE_D_2D_MG_BG_HANA_SAGASE2_NSC_BIN);
+    paletteData = LoadFileToHeapAndStoreCache(FILE_HANASAGASE_D_2D_MG_BG_HANA_SAGASE2_NCL_BIN);
     reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & ~3) | 2;
     reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & 0x43) | 0x614;
-    UncompressToHalfwords(v1, G2S_GetBG3CharPtr());
-    GXS_LoadBG3Scr(v2, 0, 2048);
-    GXS_LoadBGPltt(v3, 96, 416);
+    UncompressToHalfwords(charData, G2S_GetBG3CharPtr());
+    GXS_LoadBG3Scr(screenData, 0, 2048);
+    GXS_LoadBGPltt(paletteData, 96, 416);
     gSubDispcntFlags |= 8;
-    FreeBlockIfNotNull(v1);
-    FreeBlockIfNotNull(v2);
-    FreeBlockIfNotNull(v3);
+    FreeBlockIfNotNull(charData);
+    FreeBlockIfNotNull(screenData);
+    FreeBlockIfNotNull(paletteData);
 }
