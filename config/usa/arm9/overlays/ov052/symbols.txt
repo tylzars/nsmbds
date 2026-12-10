@@ -520,17 +520,17 @@ gFirstRowLevel kind:bss(size=0x1) addr:0x0215c894
 gUsedEntryMask kind:bss(size=0x1) addr:0x0215c898
 gLivesLevel kind:bss(size=0x1) addr:0x0215c89c
 gWinsBySlot kind:bss(size=0x2) addr:0x0215c8a0
-_ZGVdata_ov052_0215c960$4490 kind:bss addr:0x0215c8a4 local
-_ZGVdata_ov052_0215c8c0$4130 kind:bss addr:0x0215c8a8 local
+_ZGVdrawHandlersByState$4490 kind:bss addr:0x0215c8a4 local
+_ZGVadvanceHandlersByState$4130 kind:bss addr:0x0215c8a8 local
 data_ov052_0215c8ac kind:bss addr:0x0215c8ac
 @4485 kind:bss addr:0x0215c8b4 local
-data_ov052_0215c8c0$4130 kind:bss addr:0x0215c8c0 local
-data_ov052_0215c960$4490 kind:bss(size=0xa0) addr:0x0215c960 local
-_ZGVdata_ov052_0215ca0c$2285 kind:bss addr:0x0215ca00 local
-_ZGVdata_ov052_0215ca3c$2167 kind:bss addr:0x0215ca04 local
+advanceHandlersByState$4130 kind:bss addr:0x0215c8c0 local
+drawHandlersByState$4490 kind:bss(size=0xa0) addr:0x0215c960 local
+_ZGVdrawHandlersByState$2285 kind:bss addr:0x0215ca00 local
+_ZGVadvanceHandlersByState$2167 kind:bss addr:0x0215ca04 local
 gLastWinnerSlot kind:bss addr:0x0215ca08
-data_ov052_0215ca0c$2285 kind:bss addr:0x0215ca0c local
-data_ov052_0215ca3c$2167 kind:bss(size=0x30) addr:0x0215ca3c local
+drawHandlersByState$2285 kind:bss addr:0x0215ca0c local
+advanceHandlersByState$2167 kind:bss(size=0x30) addr:0x0215ca3c local
 gSecondPage kind:bss addr:0x0215ca6c
 gOpponentLeftPage kind:bss addr:0x0215ca88
 gThirdPage kind:bss addr:0x0215caa4

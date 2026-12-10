@@ -282,7 +282,7 @@ s32 RoundResultScreen::Release() {
 void RoundResultScreen::NotifyEndRequested() {}
 
 s32 RoundResultScreen::AdvanceOnExecute() {
-    static RoundResultScreenFn data_ov052_0215ca3c[6] = {
+    static RoundResultScreenFn advanceHandlersByState[6] = {
         GetEnterSlideInStateFunc(), GetSlideInButtonsFunc(),     GetButtonInputFunc(),
         GetButtonOffsetGrowFunc(),  GetButtonOffsetShrinkFunc(), GetHoldThenRequestSceneFunc(),
     };
@@ -292,7 +292,7 @@ s32 RoundResultScreen::AdvanceOnExecute() {
     } else {
         CycleBg1BitsByTable();
     }
-    (this->*data_ov052_0215ca3c[mState])();
+    (this->*advanceHandlersByState[mState])();
     if (mStartupFunc) {
         (this->*mStartupFunc)();
     }
@@ -411,7 +411,7 @@ void RoundResultScreen::AdvanceHoldThenRequestScene() {
 }
 
 s32 RoundResultScreen::DrawObject() {
-    static RoundResultScreenFn data_ov052_0215ca0c[6] = {
+    static RoundResultScreenFn drawHandlersByState[6] = {
         GetNopDrawFunc(),
         GetDrawWinsAndButtonsWrapperFunc(),
         GetDrawWinsAndButtonsFunc(),
@@ -420,7 +420,7 @@ s32 RoundResultScreen::DrawObject() {
         GetDrawHoldThenRequestSceneFunc(),
     };
     RefreshTouchState();
-    (this->*data_ov052_0215ca0c[mState])();
+    (this->*drawHandlersByState[mState])();
     return 1;
 }
 

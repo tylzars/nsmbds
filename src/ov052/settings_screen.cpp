@@ -411,7 +411,7 @@ void SettingsScreen::AdvanceSlideTowardZero() {
 }
 
 s32 SettingsScreen::AdvanceOnExecute() {
-    static SettingsScreenFn data_ov052_0215c8c0[20] = {
+    static SettingsScreenFn advanceHandlersByState[20] = {
         GetSlideInUntilReadyFunc(),       GetUntilParticipantsReadyFunc(),       GetEnterRowsStateFunc(),
         GetRowLevelsAndSelectedRowFunc(), GetHoldThenManualOrRandomEntryFunc(),  GetResetBgScreensAndStateFunc(),
         GetSelectedEntryByInputFunc(),    GetHoldThenConfirmOrBackFunc(),        GetUntilTransitionDoneFunc(),
@@ -424,7 +424,7 @@ s32 SettingsScreen::AdvanceOnExecute() {
     if (mTimer > 0) {
         mTimer--;
     }
-    (this->*data_ov052_0215c8c0[mState])();
+    (this->*advanceHandlersByState[mState])();
     return 1;
 }
 
@@ -910,7 +910,7 @@ extern "C" const u16 gEntryOffsetX[6] = {0x14, 0x60, 0xac, 0x38, 0x88, 0x0};
 ReservedByte data_ov052_0215c8ac;
 
 s32 SettingsScreen::DrawObject() {
-    static SettingsScreenFn data_ov052_0215c960[20] = {
+    static SettingsScreenFn drawHandlersByState[20] = {
         GetDrawRowsForSlideInUntilReadyFunc(),
         GetDrawRowsForUntilParticipantsReadyFunc(),
         GetDrawRowsForEnterRowsStateFunc(),
@@ -932,7 +932,7 @@ s32 SettingsScreen::DrawObject() {
         GetDrawRowsForConfirmShiftBackFunc(),
         GetDrawEntriesForEnterEntryInputStateFunc(),
     };
-    (this->*data_ov052_0215c960[mState])();
+    (this->*drawHandlersByState[mState])();
     return 1;
 }
 
