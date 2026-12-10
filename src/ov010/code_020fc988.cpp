@@ -17120,7 +17120,7 @@ s32 SlotPlayer::TryInitOnCreate() {
     slotPlayer->mRequestedPower = slotPlayer->mPower;
     slotPlayer->mPrevPower = slotPlayer->mRequestedPower;
     slotPlayer->mFacing =
-        slotPlayer->mPos.x <= ComputeViewCenterX(slotPlayer->mOwnerSlot) ? UNK_020986e0_A_0 : UNK_020986e0_A_1;
+        slotPlayer->mPos.x <= ComputeViewCenterX(slotPlayer->mOwnerSlot) ? FACING_RIGHT : FACING_LEFT;
     s32 heapSize = 0x700;
     if (FindSlotFileData(FILE_ENEMY_W_TOBIRA_NSBMD) != NULL || FindSlotFileData(FILE_ENEMY_W_TOBIRA_O_NSBMD) != NULL) {
         heapSize += 0x100;

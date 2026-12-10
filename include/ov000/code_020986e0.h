@@ -93,6 +93,7 @@ public:
     /* 2c0 */ s32 mUnk_2c0;
 };
 
+enum Facing { FACING_RIGHT, FACING_LEFT };
 enum Unk020986e0A { UNK_020986e0_A_0, UNK_020986e0_A_1 };
 
 #define REACTIVE_OBJECT_REACTION_ENEMY_CONTACT 0x40
