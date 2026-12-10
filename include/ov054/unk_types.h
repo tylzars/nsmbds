@@ -288,17 +288,40 @@ public:
     /* 3f8 */ u64 mFlagMask;
     /* 400 */ u64 mPrevMaskedFlags;
     /* 408 */ u32 mParameter;
-    /* 40c */ u16 mUnk_40c;
+    /* 40c */ union {
+        u16 mUnk_40c;
+        u16 mUnk_40cd;
+    };
     /* 40e */ u16 mPeriodFrameCounts;
     /* 410 */ u8 pad_410[2];
     /* 412 */ u8 mState;
     /* 413 */ u8 mNextFlagIndex;
     /* 414 */ u8 mOutputFlagIndex;
-    /* 415 */ u8 mUnk_415;
-    /* 416 */ u8 mUnk_416;
-    /* 417 */ u8 mUnk_417;
-    /* 418 */ u8 mUnk_418;
-    /* 419 */ u8 mUnk_419;
+    /* 415 */ union {
+        u8 mUnk_415;
+        u8 mUnk_415b;
+        u8 mUnk_415c;
+        u8 mUnk_415d;
+    };
+    /* 416 */ union {
+        u8 mUnk_416;
+        u8 mUnk_416b;
+        u8 mUnk_416c;
+        u8 mUnk_416d;
+    };
+    /* 417 */ union {
+        u8 mUnk_417;
+        u8 mUnk_417b;
+        u8 mUnk_417c;
+    };
+    /* 418 */ union {
+        u8 mUnk_418;
+        u8 mUnk_418c;
+    };
+    /* 419 */ union {
+        u8 mUnk_419;
+        u8 mUnk_419d;
+    };
     /* 41a */ s8 mCurrentFuncStep;
     /* 41b */ u8 pad_41b;
 };
