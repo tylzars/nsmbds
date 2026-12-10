@@ -221,7 +221,7 @@ s32 SlotPlayerState::GetPressedDirectionJumpRunBits() {
 }
 
 BOOL SlotPlayerState::IsJumpKeyPressedRecently() {
-    s32 *entryPtr = data_0208b3d4[mOwnerSlot];
+    s32 *entryPtr = gJumpPressedHistory[mOwnerSlot];
     s32 i;
     for (i = 0; i < 4; i++, entryPtr++) {
         if (*entryPtr != 0) {

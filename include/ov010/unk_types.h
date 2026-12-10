@@ -421,7 +421,7 @@ public:
 class JumpStartParams {
 public:
     JumpStartParams();
-    JumpStartParams(s32 a, u8 b, u8 c, u8 d, s8 e);
+    JumpStartParams(s32 jumpSpeed, u8 withSound, u8 refreshChain, u8 forceSpeed, s8 jumpKind);
     virtual ~JumpStartParams();
 
     /* 04 */ s32 mJumpSpeed;
@@ -434,7 +434,7 @@ public:
 class SpinJumpStartParams {
 public:
     SpinJumpStartParams();
-    SpinJumpStartParams(s32 a, s16 b, u8 c);
+    SpinJumpStartParams(s32 jumpSpeed, s16 spinAnglePerCall, u8 withSound);
     virtual ~SpinJumpStartParams();
 
     /* 04 */ s32 mJumpSpeed;

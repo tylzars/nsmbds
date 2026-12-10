@@ -17259,10 +17259,10 @@ BOOL SlotPlayer::TryStartTimeUp() {
                 CreateWithStartValues(PROCESS_KIND_ROUND_BANNER, ComputeCreateArgument(3, mTableSetIndex, 0), 0, 0, 0,
                                       0);
             }
-            return 1;
+            return TRUE;
         }
     }
-    return 0;
+    return FALSE;
 }
 
 static inline BOOL func_ov010_020ff6d0_inline1(SlotPlayer *a) {
@@ -17389,7 +17389,7 @@ BOOL SlotPlayer::AdvanceSlotTimersAndBlink() {
         if (gInvincibleTimers[mOwnerSlot] > 25) {
             CreateTrackedEmittersAtCenter();
         }
-        return 1;
+        return TRUE;
     }
     func_ov011_0212b984();
     if (gInvincibleTimers[mOwnerSlot] != 0) {
@@ -17402,7 +17402,7 @@ BOOL SlotPlayer::AdvanceSlotTimersAndBlink() {
     } else if (func_ov010_020ff2d4_inline1(this)) {
         mUnk_7b5 = 1;
     } else if (mUnk_b76 >= 60) {
-        if ((data_02088bd4 & 4) != 0) {
+        if ((gCourseSceneFrames & 4) != 0) {
             mUnk_7b5 = 0;
         } else {
             mUnk_7b5 = 1;
@@ -17423,7 +17423,7 @@ BOOL SlotPlayer::AdvanceSlotTimersAndBlink() {
     } else {
         mUnk_7b5 = 1;
     }
-    return 0;
+    return FALSE;
 }
 
 void SlotPlayer::AdvanceEmitterTimers() {
@@ -17651,43 +17651,43 @@ BOOL SlotPlayer::DoesAnimationReachListedFrame() {
         case PLAYER_ANIMATION_WALK:
             if (mTableSetIndex == 1) {
                 if (DoesAnimationReachFrame(0xf) != 0 || DoesAnimationReachFrame(0x2d) != 0) {
-                    return 1;
+                    return TRUE;
                 }
             } else {
                 if (DoesAnimationReachFrame(9) != 0 || DoesAnimationReachFrame(0x22) != 0) {
-                    return 1;
+                    return TRUE;
                 }
             }
             break;
         case PLAYER_ANIMATION_CARRY_WALK:
             if (DoesAnimationReachFrame(0xf) != 0 || DoesAnimationReachFrame(0x2d) != 0) {
-                return 1;
+                return TRUE;
             }
             break;
         case PLAYER_ANIMATION_RUN:
             if (mTableSetIndex == 1) {
                 if (DoesAnimationReachFrame(0xf) != 0 || DoesAnimationReachFrame(0x2d) != 0) {
-                    return 1;
+                    return TRUE;
                 }
             } else {
                 if (DoesAnimationReachFrame(7) != 0 || DoesAnimationReachFrame(0x26) != 0) {
-                    return 1;
+                    return TRUE;
                 }
             }
             break;
         case PLAYER_ANIMATION_B_DASH:
         case PLAYER_ANIMATION_B_DASH_TWO:
             if (DoesAnimationReachFrame(7) != 0 || DoesAnimationReachFrame(0x28) != 0) {
-                return 1;
+                return TRUE;
             }
             break;
         case PLAYER_ANIMATION_BIG_WALK:
             if (DoesAnimationReachFrame(5) != 0 || DoesAnimationReachFrame(0x19) != 0) {
-                return 1;
+                return TRUE;
             }
             break;
     }
-    return 0;
+    return FALSE;
 }
 
 static inline BOOL func_ov010_020fe118_inline(SlotPlayer *a) {
@@ -17931,7 +17931,7 @@ void SlotPlayer::AddCenterTransient() {
     u32 tableIndex = ((u32) gCourseFrames >> 2) & 0xf;
     Vector emitterPos = ComputeCenterPos();
     emitterPos.x = emitterPos.x + gCenterTransientOffsetXTable[tableIndex];
-    emitterPos.y = emitterPos.y + data_ov010_02122aec[tableIndex];
+    emitterPos.y = emitterPos.y + gCenterTransientOffsetYTable[tableIndex];
     if (AddTransientForSlotToPool(0x14, &emitterPos, mOwnerSlot) != 0) {
         mCenterTransientTimer = 4;
     }
@@ -17963,9 +17963,9 @@ void SlotPlayer::AdvanceScaleYState() {
 
 void SlotPlayer::AdvanceInputFrameCounters() {
     if (IsRunMaskDown() != 0 && IsRunMaskPressed() == 0) {
-        mUnk_bb7 = 10;
-    } else if (mUnk_bb7 != 0) {
-        mUnk_bb7 = mUnk_bb7 - 1;
+        mRunDownTimer = 10;
+    } else if (mRunDownTimer != 0) {
+        mRunDownTimer = mRunDownTimer - 1;
     }
     DecrementByteUnlessZero(&mCarryKeyTimer);
     if (IsCarryKeyPressedSettingOneOrTwo() != 0) {
@@ -18065,7 +18065,7 @@ BOOL SlotPlayer::AdvanceOnExecute() {
         } else {
             mUnk_7b5 = 1;
         }
-        return 1;
+        return TRUE;
     }
     if ((mUnk_77c & 0x80) != 0) {
         ClearInputBits();
@@ -18165,10 +18165,10 @@ BOOL SlotPlayer::AdvanceOnExecute() {
     if ((mUnk_77c & 0x80) != 0 || (mUnk_780 & 0x100000) != 0) {
         RefreshInputBits();
     }
-    s8 v1 = mOwnerSlot;
-    data_0208b3d4[v1][mJumpKeyHistoryIndex] = IsJumpKeyPressed();
-    s8 v2 = mOwnerSlot;
-    data_0208b3f4[v2][mJumpKeyHistoryIndex] = IsJumpKeyDown();
+    s8 pressedHistorySlot = mOwnerSlot;
+    gJumpPressedHistory[pressedHistorySlot][mJumpKeyHistoryIndex] = IsJumpKeyPressed();
+    s8 downHistorySlot = mOwnerSlot;
+    gJumpDownHistory[downHistorySlot][mJumpKeyHistoryIndex] = IsJumpKeyDown();
     mJumpKeyHistoryIndex = mJumpKeyHistoryIndex + 1;
     if (mJumpKeyHistoryIndex >= 4) {
         mJumpKeyHistoryIndex = 0;
@@ -18179,7 +18179,7 @@ BOOL SlotPlayer::AdvanceOnExecute() {
     mUnk_784 &= ~0x10;
     mMoverPushedSideBits = 0;
     mPathProgressTracker.RefreshSlotProgress();
-    return 1;
+    return TRUE;
 }
 
 BOOL SlotPlayer::RefreshCarryAnimationBlend() {
@@ -18195,7 +18195,7 @@ BOOL SlotPlayer::RefreshCarryAnimationBlend() {
     } else {
         mCharacterModel.DisableOverlay();
     }
-    return 1;
+    return TRUE;
 }
 
 void SlotPlayer::ClearAngleRecords() {
@@ -18216,16 +18216,16 @@ static inline BOOL func_ov010_020fd00c_inline(SlotPlayer *a) {
 }
 
 void SlotPlayer::DrawModelWithViewFlag() {
-    BOOL v1;
+    BOOL wrapDrawFlag;
     BOOL drawFlag;
     MtxFx43 *matrix = &gScratchMatrix;
     if (gWrapLevel == 1) {
-        v1 = mUnk_7b5 == 0;
-        DrawModel(v1);
+        wrapDrawFlag = mUnk_7b5 == 0;
+        DrawModel(wrapDrawFlag);
         if (gDrawPosition.x < 0x30000) {
             gDrawPosition.x += 0x100000;
             matrix->mRows[3].x = gDrawPosition.x;
-            DrawModel(v1);
+            DrawModel(wrapDrawFlag);
             return;
         }
         if (gDrawPosition.x <= 0xd0000) {
@@ -18233,7 +18233,7 @@ void SlotPlayer::DrawModelWithViewFlag() {
         }
         gDrawPosition.x -= 0x100000;
         matrix->mRows[3].x = gDrawPosition.x;
-        DrawModel(v1);
+        DrawModel(wrapDrawFlag);
         return;
     }
     if (mUnk_7b5 == 0) {
@@ -18246,7 +18246,7 @@ void SlotPlayer::DrawModelWithViewFlag() {
     DrawModel(drawFlag);
 }
 
-void SlotPlayer::DrawModel(s32 drawFlag) {
+void SlotPlayer::DrawModel(BOOL drawFlag) {
     mCharacterModel.Draw(&gScratchMatrix, &gDrawModelScale, mPaletteRow, drawFlag,
                          (u16) ((mDiffuseColor.mChannels[0] >> 8) | ((mDiffuseColor.mChannels[1] >> 8) << 5) |
                                 ((mDiffuseColor.mChannels[2] >> 8) << 10)),
@@ -18268,8 +18268,8 @@ static inline s32 func_ov010_020fcacc_inline3(s32 a, s32 b) {
 }
 
 BOOL SlotPlayer::DrawObject() {
-    MtxFx43 v3;
-    s32 v4;
+    MtxFx43 rotationMatrix;
+    s32 rotationOffsetY;
     if (func_ov010_020fcacc_inline1(this)) {
         PlaceAtSlotObject();
     }
@@ -18283,8 +18283,8 @@ BOOL SlotPlayer::DrawObject() {
             func_ov010_020fcacc_inline3(func_ov010_020fcacc_inline3(mScale.y, mDrawScaleFactor), mDrawScaleYFactor),
             mScaleYFactor),
         func_ov010_020fcacc_inline3(func_ov010_020fcacc_inline3(mScale.z, mDrawScaleFactor), mDrawScaleXZFactor));
-    Rotation v1(mRotation);
-    CallWrapPositionFunc(&gDrawPosition, &v1, 1);
+    Rotation drawRotation(mRotation);
+    CallWrapPositionFunc(&gDrawPosition, &drawRotation, 1);
     switch (mAnimationIndex) {
         case PLAYER_ANIMATION_LOW_WALK:
             gDrawPosition.y += 0x4000;
@@ -18296,19 +18296,19 @@ BOOL SlotPlayer::DrawObject() {
             break;
     }
     gDrawPosition.y = gDrawPosition.y + mModelVerticalOffset;
-    s32 v5 = 0;
+    s32 rotationOffsetZ = 0;
     if (func_ov010_020fcacc_inline2(this, func_ov010_02115aac_inline73())) {
-        v4 = 0;
+        rotationOffsetY = 0;
     } else {
         switch (mAnimationIndex) {
             case PLAYER_ANIMATION_TREE_START:
             case PLAYER_ANIMATION_TREE_WAIT:
             case PLAYER_ANIMATION_TREE_CLIMB:
             case PLAYER_ANIMATION_ROPE_SWING:
-                v4 = 0;
+                rotationOffsetY = 0;
                 break;
             case PLAYER_ANIMATION_SHOOT:
-                v4 = MUL_FIXED12_ROUNDED(mPowerScale, 0x2000);
+                rotationOffsetY = MUL_FIXED12_ROUNDED(mPowerScale, 0x2000);
                 break;
             case 0x70:
             case PLAYER_ANIMATION_NET_WAIT:
@@ -18316,32 +18316,32 @@ BOOL SlotPlayer::DrawObject() {
             case 0x75:
                 switch (mPower) {
                     case 0:
-                        v5 = -0x2000;
+                        rotationOffsetZ = -0x2000;
                         break;
                     case SLOT_PLAYER_STATE_POWER_GIANT:
                         break;
                     case SLOT_PLAYER_STATE_POWER_TINY:
                     default:
-                        v5 = -0x1000;
+                        rotationOffsetZ = -0x1000;
                         break;
                 }
                 break;
             default:
-                v4 = MUL_FIXED12_ROUNDED(mPowerScale, 0x8000);
+                rotationOffsetY = MUL_FIXED12_ROUNDED(mPowerScale, 0x8000);
                 break;
         }
     }
     WriteRotationMatrixZ(&gScratchMatrix, mSlopeTiltAngle);
-    ConcatRotationMatrixY(&gScratchMatrix, v1.mAngleY);
-    ConcatTranslationMatrix(&gScratchMatrix, 0, v4, v5);
-    ConcatRotationMatrixX(&gScratchMatrix, -v1.mAngleX);
-    ConcatTranslationMatrix(&gScratchMatrix, 0, -v4, 0);
-    ConcatRotationMatrixZ(&gScratchMatrix, v1.mAngleZ);
-    v3 = gScratchMatrix;
+    ConcatRotationMatrixY(&gScratchMatrix, drawRotation.mAngleY);
+    ConcatTranslationMatrix(&gScratchMatrix, 0, rotationOffsetY, rotationOffsetZ);
+    ConcatRotationMatrixX(&gScratchMatrix, -drawRotation.mAngleX);
+    ConcatTranslationMatrix(&gScratchMatrix, 0, -rotationOffsetY, 0);
+    ConcatRotationMatrixZ(&gScratchMatrix, drawRotation.mAngleZ);
+    rotationMatrix = gScratchMatrix;
     func_020449f8(&gScratchMatrix, gDrawModelScale.x, gDrawModelScale.y, gDrawModelScale.z);
     mAttachMatrix = gScratchMatrix;
     WriteTranslationMatrix(&gScratchMatrix, gDrawPosition.x, gDrawPosition.y, gDrawPosition.z);
-    MTX_Concat43(&v3, &gScratchMatrix, &gScratchMatrix);
+    MTX_Concat43(&rotationMatrix, &gScratchMatrix, &gScratchMatrix);
     if ((mUnk_77c & 0x1000) != 0) {
         mCharacterModel.mDrawFlags |= CHARACTER_MODEL_DRAW_FLAG_PART_INDEX_LOW;
     } else {
@@ -18353,19 +18353,19 @@ BOOL SlotPlayer::DrawObject() {
         mCharacterModel.mDrawFlags &= ~CHARACTER_MODEL_DRAW_FLAG_SHELL;
     }
     DrawModelWithViewFlag();
-    if ((mUnk_780 & 0x2000000) != 0 && mFirstTobira != 0) {
+    if ((mUnk_780 & 0x2000000) != 0 && mFirstTobira != NULL) {
         mFirstTobira->DrawModel();
     }
-    if ((mUnk_780 & 0x4000000) != 0 && mSecondTobira != 0) {
+    if ((mUnk_780 & 0x4000000) != 0 && mSecondTobira != NULL) {
         mSecondTobira->DrawModel();
     }
-    return 1;
+    return TRUE;
 }
 
 void SlotPlayer::NotifyEndRequested() {}
 
 BOOL SlotPlayer::Release() {
-    return 1;
+    return TRUE;
 }
 
 Vector ComputeHalfHeightOffset(s32 power) {
@@ -18380,12 +18380,12 @@ JumpStartParams::JumpStartParams() {
     mJumpKind = 0;
 }
 
-JumpStartParams::JumpStartParams(s32 a, u8 b, u8 c, u8 d, s8 e) {
-    mJumpSpeed = a;
-    mWithSound = b;
-    mRefreshChain = c;
-    mForceSpeed = d;
-    mJumpKind = e;
+JumpStartParams::JumpStartParams(s32 jumpSpeed, u8 withSound, u8 refreshChain, u8 forceSpeed, s8 jumpKind) {
+    mJumpSpeed = jumpSpeed;
+    mWithSound = withSound;
+    mRefreshChain = refreshChain;
+    mForceSpeed = forceSpeed;
+    mJumpKind = jumpKind;
 }
 
 JumpStartParams::~JumpStartParams() {}
@@ -18396,10 +18396,10 @@ SpinJumpStartParams::SpinJumpStartParams() {
     mWithSound = 1;
 }
 
-SpinJumpStartParams::SpinJumpStartParams(s32 a, s16 b, u8 c) {
-    mJumpSpeed = a;
-    mSpinAnglePerCall = b;
-    mWithSound = c;
+SpinJumpStartParams::SpinJumpStartParams(s32 jumpSpeed, s16 spinAnglePerCall, u8 withSound) {
+    mJumpSpeed = jumpSpeed;
+    mSpinAnglePerCall = spinAnglePerCall;
+    mWithSound = withSound;
 }
 
 SpinJumpStartParams::~SpinJumpStartParams() {}
@@ -18420,7 +18420,7 @@ static inline SlotPlayerFn func_ov010_0210bef0_inline2() {
     return &SlotPlayer::AdvanceMonkey;
 }
 
-const u32 data_ov010_02122aec[16] = {
+const u32 gCenterTransientOffsetYTable[16] = {
     0,          0x10000,    0xfffe0000, 0x30000, 0xffff0000, 0xfffd0000, 0x20000, 0x40000,
     0xfffc0000, 0xfffe0000, 0x10000,    0x30000, 0xfffd0000, 0xffff0000, 0x20000, 0x40000,
 };

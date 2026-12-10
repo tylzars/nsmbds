@@ -209,8 +209,8 @@ void ResetAllSlots(void) {
         }
         SetSlotPower(i, 0);
         for (j = 0; j < 4; j++) {
-            data_0208b3d4[i][j] = 0;
-            data_0208b3f4[i][j] = 0;
+            gJumpPressedHistory[i][j] = 0;
+            gJumpDownHistory[i][j] = 0;
         }
     }
 }

@@ -285,7 +285,7 @@ void PackTableValue(u32 tableIndex, s32 valueIndex, u32 value) {
 }
 
 void func_02012768(void) {
-    data_02088bd4 = 0;
+    gCourseSceneFrames = 0;
     gCourseFrames = 0;
 }
 
@@ -324,5 +324,5 @@ void ResetSoundState(void) {
 }
 
 s32 gCourseFrames;
-s32 data_02088bd4;
+s32 gCourseSceneFrames;
 SaveCache gSaveCache;

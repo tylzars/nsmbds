@@ -147,7 +147,7 @@ public:
     virtual BOOL Release();
     virtual void NotifyEndRequested();
     virtual BOOL DrawObject();
-    void DrawModel(s32 b);
+    void DrawModel(BOOL b);
     void DrawModelWithViewFlag();
     void StartSoundByPower();
     void ClearAngleRecords();
@@ -833,7 +833,7 @@ public:
     /* bb4 */ u8 mSlopeClass;
     /* bb5 */ u8 pad_bb5;
     /* bb6 */ s8 mPaletteRow;
-    /* bb7 */ u8 mUnk_bb7;
+    /* bb7 */ u8 mRunDownTimer;
     /* bb8 */ u8 mDefaultActionDelayTimer;
     /* bb9 */ u8 mUnk_bb9;
     /* bba */ u8 mCarryKeyTimer;

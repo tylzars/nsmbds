@@ -1021,7 +1021,7 @@ void SubScreenPanel::DrawAndAdvanceProgressMarkers() {
     if (slotMarkerX > 212) {
         slotMarkerX = 212;
     }
-    if ((markerMask & data_02088bd4) != 0) {
+    if ((markerMask & gCourseSceneFrames) != 0) {
         AddSubOamEntriesAtEntryPos(7, data_ov000_020ca104[data_02085a50], 0, 0, 0, 0, 0, 0, 0,
                                    slotMarkerX - gSubBgScrollHorizontal, 6);
     }
@@ -1165,13 +1165,13 @@ void SubScreenPanel::DrawProgressBar(s32 b, s32 c) {
 
     if (gCurrentSlot == 0) {
         for (i = 0; i < 2; i++) {
-            if (gMenuOpen == 1 || IsDeathStarted(i) != 1 || (data_02088bd4 & 4) == 0) {
+            if (gMenuOpen == 1 || IsDeathStarted(i) != 1 || (gCourseSceneFrames & 4) == 0) {
                 DrawPlayerProgressMarker(i, b, c);
             }
         }
     } else {
         for (i = 1; i >= 0; i--) {
-            if (gMenuOpen == 1 || IsDeathStarted(i) != 1 || (data_02088bd4 & 4) == 0) {
+            if (gMenuOpen == 1 || IsDeathStarted(i) != 1 || (gCourseSceneFrames & 4) == 0) {
                 DrawPlayerProgressMarker(i, b, c);
             }
         }

@@ -389,7 +389,7 @@ void CourseScene::DrawPauseMenu() {
 }
 
 s32 CourseScene::AdvanceOnExecute() {
-    data_02088bd4 += 1;
+    gCourseSceneFrames += 1;
     (this->*gCourseSceneAdvanceHandlers[mState])();
     RefreshCounterDigits();
     ((SubScreen *) &mSubScreen)->AdvanceSubScreen();

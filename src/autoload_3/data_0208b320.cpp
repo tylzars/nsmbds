@@ -27,6 +27,6 @@ s32 gLivesRemaining[2];
 s32 gMoveTargetPos[3];
 s32 gAimPos[3];
 u16 gMatTexPlttBaseTable[12];
-s32 data_0208b3d4[2][4];
-s32 data_0208b3f4[2][4];
+s32 gJumpPressedHistory[2][4];
+s32 gJumpDownHistory[2][4];
 s32 gMatTexImageParamTable[32];

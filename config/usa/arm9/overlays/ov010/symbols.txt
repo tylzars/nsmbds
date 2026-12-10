@@ -1827,7 +1827,7 @@ gJumpStartAnimationTable kind:data(any) addr:0x021229fc
 gTimerDigitBurstCircles5 kind:data(any) addr:0x02122a34
 gRandomEmitterIdRows kind:data(any) addr:0x02122a70
 gCenterTransientOffsetXTable kind:data(any) addr:0x02122aac
-data_ov010_02122aec kind:data(any) addr:0x02122aec
+gCenterTransientOffsetYTable kind:data(any) addr:0x02122aec
 gTimerDigitBurstCircles6 kind:data(any) addr:0x02122b2c
 gTimerDigitBurstCircles7 kind:data(any) addr:0x02122b74
 gTimerDigitBurstCircles8 kind:data(any) addr:0x02122bc8
