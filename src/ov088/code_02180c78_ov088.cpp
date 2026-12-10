@@ -4,36 +4,36 @@
 #include "main/code_02009560.h"
 #include "ov088/unk_types.h"
 
-static inline void func_ov088_02180d2c_inline1(u32 t, u16 x, u16 y) {
-    reg_G3_TEXCOORD = t;
+static inline void func_ov088_02180d2c_inline1(u32 texCoord, u16 x, u16 y) {
+    reg_G3_TEXCOORD = texCoord;
     reg_G3_VTX_XY = x | (y << 16);
 }
 
-static inline void func_ov088_02180d2c_inline2(u32 t, u16 x, u16 y, u16 z) {
-    reg_G3_TEXCOORD = t;
+static inline void func_ov088_02180d2c_inline2(u32 texCoord, u16 x, u16 y, u16 z) {
+    reg_G3_TEXCOORD = texCoord;
     reg_G3_VTX_16 = x | (y << 16);
     reg_G3_VTX_16 = z;
 }
 
-void Unk0218258cA::RefreshTexCoords(s32 a, s32 b) {
-    u16 v1 = (a << 24) >> 16;
-    mUnk_10 = v1 | 0x1000000;
-    u16 v2 = (b << 24) >> 16;
-    mUnk_14 = v1;
-    mUnk_18 = v2 << 16;
-    mUnk_1c = (v2 << 16) | 0x100;
+void Unk0218258cA::RefreshTexCoords(s32 sizeX, s32 sizeY) {
+    u16 texCoordX = (sizeX << 24) >> 16;
+    mUnk_10 = texCoordX | 0x1000000;
+    u16 texCoordY = (sizeY << 24) >> 16;
+    mUnk_14 = texCoordX;
+    mUnk_18 = texCoordY << 16;
+    mUnk_1c = (texCoordY << 16) | 0x100;
 }
 
-void Unk0218258cA::RefreshVertexPositions(s32 a, s32 b) {
-    s32 v1 = a << 9;
-    s32 v2 = -v1;
-    mRightEdge = v1;
-    s32 v3 = v2 + 0x400;
-    mLeftEdge = v2;
-    u32 v4 = b << 10;
+void Unk0218258cA::RefreshVertexPositions(s32 sizeX, s32 sizeY) {
+    s32 rightEdge = sizeX << 9;
+    s32 leftEdge = -rightEdge;
+    mRightEdge = rightEdge;
+    s32 leftInnerEdge = leftEdge + 0x400;
+    mLeftEdge = leftEdge;
+    u32 v4 = sizeY << 10;
     s32 v5 = -v4;
-    mLeftInnerEdge = v3;
-    mRightInnerEdge = -v3;
+    mLeftInnerEdge = leftInnerEdge;
+    mRightInnerEdge = -leftInnerEdge;
     v5 = v5 - 0x600;
     mBottomEdge = v5;
 }
@@ -64,13 +64,13 @@ BOOL TextureHolder::TryLocateObjLiftBlockTexture() {
     return LocateTexture(FindSlotFileData(FILE_ENEMY_OBJ_LIFT_BLOCK_NSBTX)) != 0;
 }
 
-void Unk0218258cA::InitQuadsFromSize(s32 a, s32 b) {
-    RefreshTexCoords(a, b);
-    RefreshVertexPositions(a, b);
+void Unk0218258cA::InitQuadsFromSize(s32 sizeX, s32 sizeY) {
+    RefreshTexCoords(sizeX, sizeY);
+    RefreshVertexPositions(sizeX, sizeY);
     WriteTextureParams(&mTextureHolder, &mTextureParams, 0x30000, 0, 0);
 }
 
-void Unk0218258cA::DrawQuadsAtPosition(Vector *a) {
-    SetTranslateScaleAndAttr(*a, &gDrawScale);
+void Unk0218258cA::DrawQuadsAtPosition(Vector *drawPosition) {
+    SetTranslateScaleAndAttr(*drawPosition, &gDrawScale);
     DrawQuads();
 }

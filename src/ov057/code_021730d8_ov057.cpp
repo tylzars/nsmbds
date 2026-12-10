@@ -32,43 +32,43 @@ static inline Unk02173200Fn GetChainNopHandlerFunc() {
 
 inline Vector::Vector() {}
 
-static inline void SubtractVector(Vector *a, Vec3 &b) {
-    VEC_Subtract(a, &b, a);
+static inline void SubtractVector(Vector *minuend, Vec3 &subtrahend) {
+    VEC_Subtract(minuend, &subtrahend, minuend);
 }
 
-static inline void StoreTrailAndStepBack(WanwanChain *p, s32 &i, const Vector &v) {
-    PlaneVector *v1 = p->mTrailPositions;
-    v1 += i;
-    v1->mX = v.x;
-    v1->mY = v.y;
+static inline void StoreTrailAndStepBack(WanwanChain *chain, s32 &i, const Vector &position) {
+    PlaneVector *entry = chain->mTrailPositions;
+    entry += i;
+    entry->mX = position.x;
+    entry->mY = position.y;
     i--;
 }
 
-static inline void StoreTrailWrappedAndStepBack(WanwanChain *p, s32 &i, const Vector &v) {
+static inline void StoreTrailWrappedAndStepBack(WanwanChain *chain, s32 &i, const Vector &position) {
     i &= 0x1f;
-    PlaneVector *v1 = p->mTrailPositions;
-    v1 += i;
-    v1->mX = v.x;
-    v1->mY = v.y;
+    PlaneVector *entry = chain->mTrailPositions;
+    entry += i;
+    entry->mX = position.x;
+    entry->mY = position.y;
     i--;
 }
 
-static inline void FillTrail(WanwanChain *p, const Vector &v) {
-    s32 x = v.x;
-    s32 y = v.y;
-    PlaneVector *v1 = p->mTrailPositions;
-    PlaneVector *v2 = v1 + 32;
-    for (; v1 < v2; v1++) {
-        v1->mX = x;
-        v1->mY = y;
+static inline void FillTrail(WanwanChain *chain, const Vector &position) {
+    s32 x = position.x;
+    s32 y = position.y;
+    PlaneVector *entry = chain->mTrailPositions;
+    PlaneVector *entriesEnd = entry + 32;
+    for (; entry < entriesEnd; entry++) {
+        entry->mX = x;
+        entry->mY = y;
     }
 }
 
-static inline void StoreTrail(WanwanChain *p, s32 i, const Vector &v) {
-    PlaneVector *q = p->mTrailPositions;
-    q += i;
-    q->mX = v.x;
-    q->mY = v.y;
+static inline void StoreTrail(WanwanChain *chain, s32 i, const Vector &position) {
+    PlaneVector *entry = chain->mTrailPositions;
+    entry += i;
+    entry->mX = position.x;
+    entry->mY = position.y;
 }
 
 BOOL LoadWanwanChainNsbmd(void) {
@@ -304,10 +304,10 @@ void WanwanChain::StartFollowTrail(Vector *headPos) {
 }
 
 void WanwanChain::StartFlyingApart() {
-    ChainLink *v1 = mLinks;
-    ChainLink *v2 = v1 + 7;
-    for (; v1 < v2; v1++) {
-        v1->StartFlyingApart();
+    ChainLink *link = mLinks;
+    ChainLink *linksEnd = link + 7;
+    for (; link < linksEnd; link++) {
+        link->StartFlyingApart();
     }
     mHandlerFunc = GetChainNopHandlerFunc();
 }

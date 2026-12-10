@@ -31,8 +31,8 @@
 const u32 gCapTextureFileIds[] = {FILE_ENEMY_I_KINOKO_ASHIBA_NSBTX, FILE_ENEMY_I_KINOKO_ASHIBA2_NSBTX,
                                   FILE_ENEMY_I_KINOKO_ASHIB_S_NSBTX};
 
-static inline void func_ov090_0217db60_inline1(s16 s, s16 t) {
-    reg_G3_TEXCOORD = s | (t << 16);
+static inline void func_ov090_0217db60_inline1(s16 horizontalTextureCoord, s16 verticalTextureCoord) {
+    reg_G3_TEXCOORD = horizontalTextureCoord | (verticalTextureCoord << 16);
 }
 
 static inline void func_ov090_0217db60_inline2(s16 x, s16 y, s16 z) {
@@ -48,8 +48,8 @@ inline Vector::Vector() {}
 
 RockingMushroomDrawer::~RockingMushroomDrawer() {}
 
-void LoadRockingMushroomDrawerFiles(u32 a) {
-    LoadCapTextureFileByTableIndex(a);
+void LoadRockingMushroomDrawerFiles(u32 tableIndex) {
+    LoadCapTextureFileByTableIndex(tableIndex);
     LoadTextureByIdWrapper(0x53b);
 }
 
@@ -79,12 +79,12 @@ void RockingMushroomDrawer::SetHeight(s32 height) {
     mStalkBand.mLength = height;
 }
 
-BOOL LoadTextureByIdWrapper(u32 a) {
-    return LoadTextureById(a);
+BOOL LoadTextureByIdWrapper(u32 textureId) {
+    return LoadTextureById(textureId);
 }
 
-BOOL StalkBand::TryLocateTextureByIdWrapper(u32 a) {
-    return ((CurveBand *) this)->TryLocateTextureById(a);
+BOOL StalkBand::TryLocateTextureByIdWrapper(u32 textureId) {
+    return ((CurveBand *) this)->TryLocateTextureById(textureId);
 }
 
 void StalkBand::RefreshControlPoints(s32 angle) {
@@ -139,12 +139,12 @@ void AngledCapDrawer::SetupWithOffsetAndWidthIndex(s32 offset, s32 widthIndex) {
 }
 
 void AngledCapDrawer::DrawAtAngle(Vector *drawPos, s32 angle) {
-    s32 v1 = drawPos->z;
-    s32 v2 = drawPos->y;
-    s32 v3 = drawPos->x;
-    reg_G3_MTX_TRANS = v3;
-    reg_G3_MTX_TRANS = v2;
-    reg_G3_MTX_TRANS = v1;
+    s32 posZ = drawPos->z;
+    s32 posY = drawPos->y;
+    s32 posX = drawPos->x;
+    reg_G3_MTX_TRANS = posX;
+    reg_G3_MTX_TRANS = posY;
+    reg_G3_MTX_TRANS = posZ;
     ApplyRotZByAngle(angle);
     reg_G3_MTX_SCALE = 0x40000;
     reg_G3_MTX_SCALE = 0x40000;
@@ -157,35 +157,35 @@ void AngledCapDrawer::DrawAtAngle(Vector *drawPos, s32 angle) {
     s16 leftEdge = mLeftVertexX;
     s16 top = mTopVertexY;
     s16 bottom = mBottomVertexY;
-    s16 v8 = leftEdge + 0x800;
+    s16 segmentRightX = leftEdge + 0x800;
     func_ov090_0217db60_inline1(0, 0);
     func_ov090_0217db60_inline2(leftEdge, top, 0);
     func_ov090_0217db60_inline1(0, 0x180);
     func_ov090_0217db60_inline3(leftEdge, bottom);
     func_ov090_0217db60_inline1(0x200, 0x180);
-    func_ov090_0217db60_inline3(v8, bottom);
+    func_ov090_0217db60_inline3(segmentRightX, bottom);
     func_ov090_0217db60_inline1(0x200, 0);
-    func_ov090_0217db60_inline3(v8, top);
-    s16 v10 = mMiddleEndVertexX;
-    while (v8 < v10) {
+    func_ov090_0217db60_inline3(segmentRightX, top);
+    s16 middleEndX = mMiddleEndVertexX;
+    while (segmentRightX < middleEndX) {
         func_ov090_0217db60_inline1(0x200, 0);
-        func_ov090_0217db60_inline3(v8, top);
+        func_ov090_0217db60_inline3(segmentRightX, top);
         func_ov090_0217db60_inline1(0x200, 0x180);
-        func_ov090_0217db60_inline3(v8, bottom);
-        v8 += 0x800;
+        func_ov090_0217db60_inline3(segmentRightX, bottom);
+        segmentRightX += 0x800;
         func_ov090_0217db60_inline1(0x400, 0x180);
-        func_ov090_0217db60_inline3(v8, bottom);
+        func_ov090_0217db60_inline3(segmentRightX, bottom);
         func_ov090_0217db60_inline1(0x400, 0);
-        func_ov090_0217db60_inline3(v8, top);
+        func_ov090_0217db60_inline3(segmentRightX, top);
     }
     func_ov090_0217db60_inline1(0x600, 0);
-    func_ov090_0217db60_inline3(v8, top);
+    func_ov090_0217db60_inline3(segmentRightX, top);
     func_ov090_0217db60_inline1(0x600, 0x180);
-    func_ov090_0217db60_inline3(v8, bottom);
-    v8 += 0x800;
+    func_ov090_0217db60_inline3(segmentRightX, bottom);
+    segmentRightX += 0x800;
     func_ov090_0217db60_inline1(0x800, 0x180);
-    func_ov090_0217db60_inline3(v8, bottom);
+    func_ov090_0217db60_inline3(segmentRightX, bottom);
     func_ov090_0217db60_inline1(0x800, 0);
-    func_ov090_0217db60_inline3(v8, top);
+    func_ov090_0217db60_inline3(segmentRightX, top);
     reg_G3_END_VTXS = 0;
 }

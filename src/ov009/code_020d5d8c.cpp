@@ -177,34 +177,34 @@ s32 TitleCharacter::TryInitOnCreate() {
     return TryCreateFittedHeap(0x700, gProcessHeap);
 }
 
-void func_ov009_020d75ac(TitleCharacter *a) {
-    a->mPos.x = -0x40000;
-    a->mPos.y = -0xa0000;
-    a->mPos.z = 0;
-    a->mRotation.mAngleX = 0;
-    a->mRotation.mAngleY = 0x4000;
-    a->mRotation.mAngleZ = 0;
-    a->mMoveRotation.mAngleX = 0;
-    a->mMoveRotation.mAngleY = 0x4000;
-    a->mMoveRotation.mAngleZ = 0;
-    a->mScale.x = 0x2000;
-    a->mScale.y = 0x2000;
-    a->mScale.z = 0x2000;
-    a->mModel.func_ov009_020d46d0(1);
-    a->mVerticalAcceleration = 0;
-    a->mVerticalTarget = 0;
-    a->mVelocity.y = 0;
-    if ((a->mUnk_08 & 2) == 0) {
-        a->mModel.StartAnimation(0, 0);
-        a->mMoveSpeed = 0x800;
-        a->mTargetSpeed = 0x800;
-        a->mSpeedPerCall = 0;
-        a->SetState(TITLE_CHARACTER_STATE_STOP_ON_CREATOR_HALT);
+void func_ov009_020d75ac(TitleCharacter *titleCharacter) {
+    titleCharacter->mPos.x = -0x40000;
+    titleCharacter->mPos.y = -0xa0000;
+    titleCharacter->mPos.z = 0;
+    titleCharacter->mRotation.mAngleX = 0;
+    titleCharacter->mRotation.mAngleY = 0x4000;
+    titleCharacter->mRotation.mAngleZ = 0;
+    titleCharacter->mMoveRotation.mAngleX = 0;
+    titleCharacter->mMoveRotation.mAngleY = 0x4000;
+    titleCharacter->mMoveRotation.mAngleZ = 0;
+    titleCharacter->mScale.x = 0x2000;
+    titleCharacter->mScale.y = 0x2000;
+    titleCharacter->mScale.z = 0x2000;
+    titleCharacter->mModel.func_ov009_020d46d0(1);
+    titleCharacter->mVerticalAcceleration = 0;
+    titleCharacter->mVerticalTarget = 0;
+    titleCharacter->mVelocity.y = 0;
+    if ((titleCharacter->mUnk_08 & 2) == 0) {
+        titleCharacter->mModel.StartAnimation(0, 0);
+        titleCharacter->mMoveSpeed = 0x800;
+        titleCharacter->mTargetSpeed = 0x800;
+        titleCharacter->mSpeedPerCall = 0;
+        titleCharacter->SetState(TITLE_CHARACTER_STATE_STOP_ON_CREATOR_HALT);
     } else {
-        a->mModel.StartAnimation(0x11, 0);
-        a->mMoveSpeed = 0;
-        a->mSpeedPerCall = 0;
-        a->SetState(TITLE_CHARACTER_STATE_START_MOVING_ON_CREATOR_STATE);
+        titleCharacter->mModel.StartAnimation(0x11, 0);
+        titleCharacter->mMoveSpeed = 0;
+        titleCharacter->mSpeedPerCall = 0;
+        titleCharacter->SetState(TITLE_CHARACTER_STATE_START_MOVING_ON_CREATOR_STATE);
     }
 }
 
@@ -237,10 +237,10 @@ s32 TitleCharacter::AdvanceOnExecute() {
     mVelocity.x = mVelocity.x - mCreator->mScrollSpeed;
     AdvancePosFromSpeed(0);
     mPos.z = 0;
-    u32 v1 = mModel.mCharacterModel.GetAnimationFrameIndex();
+    u32 frameBefore = mModel.mCharacterModel.GetAnimationFrameIndex();
     (this->*mStateHandler)();
     mModel.AdvanceAnimation();
-    StartSoundOnAnimationFrames(v1);
+    StartSoundOnAnimationFrames(frameBefore);
     if (mScale.x != 0x200) {
         mCreator->StartHanaAnimationOnPass(this);
     }
@@ -248,8 +248,8 @@ s32 TitleCharacter::AdvanceOnExecute() {
 }
 
 void TitleCharacter::StartSoundOnAnimationFrames(u32 frameBefore) {
-    BackgroundPriority v1 = mCreator->mBackgroundPriority;
-    if (v1.mBackgroundTwoInFront != 0) {
+    BackgroundPriority backgroundPriority = mCreator->mBackgroundPriority;
+    if (backgroundPriority.mBackgroundTwoInFront != 0) {
         return;
     }
     u32 frameAfter = mModel.mCharacterModel.GetAnimationFrameIndex();
@@ -332,10 +332,10 @@ void TitleCharacter::StartMovingAfterAnimationEnd() {
 
 void TitleCharacter::AdvanceShrinkAndIncreaseAngle() {
     mObjectId = KeepOrAddEmitterEntry(mObjectId, 7, mPos, NULL, NULL, NULL, NULL);
-    s32 v1 = mScale.x - 0x29;
-    mScale.x = v1;
-    mScale.y = v1;
-    mScale.z = v1;
+    s32 shrunkScale = mScale.x - 0x29;
+    mScale.x = shrunkScale;
+    mScale.y = shrunkScale;
+    mScale.z = shrunkScale;
     if (mStateFrames > 0x3c) {
         mAngle += 0x180;
         mPos.y = -0xa0000 - data_02080304[((u16) (s16) mAngle >> 4) * 2] * 0x14;
@@ -349,10 +349,10 @@ void TitleCharacter::AdvanceShrinkAndIncreaseAngle() {
 }
 
 void TitleCharacter::AdvanceShrinkAndDecreaseAngle() {
-    s32 v1 = mScale.x - 8;
-    mScale.x = v1;
-    mScale.y = v1;
-    mScale.z = v1;
+    s32 shrunkScale = mScale.x - 8;
+    mScale.x = shrunkScale;
+    mScale.y = shrunkScale;
+    mScale.z = shrunkScale;
     mAngle -= 0x140;
     mPos.y = -0xa0000 - data_02080304[((u16) (s16) mAngle >> 4) * 2] * 0x14;
     if (mAngle >= -0x600) {
@@ -410,13 +410,13 @@ void TitleCharacter::StartMovingAfterAnimationFrame() {
 }
 
 void TitleCharacter::AdvanceGrowAndIncreaseAngle() {
-    s32 v1 = mScale.x + 8;
-    if (v1 > 0x2000) {
-        v1 = 0x2000;
+    s32 grownScale = mScale.x + 8;
+    if (grownScale > 0x2000) {
+        grownScale = 0x2000;
     }
-    mScale.x = v1;
-    mScale.y = v1;
-    mScale.z = v1;
+    mScale.x = grownScale;
+    mScale.y = grownScale;
+    mScale.z = grownScale;
     mAngle += 0x140;
     mPos.y = -0xa0000 - data_02080304[((u16) (s16) mAngle >> 4) * 2] * 0x14;
     if (mAngle < 0x5000) {
@@ -427,13 +427,13 @@ void TitleCharacter::AdvanceGrowAndIncreaseAngle() {
 
 void TitleCharacter::AdvanceGrowAndDecreaseAngle() {
     mObjectId = KeepOrAddEmitterEntry(mObjectId, 7, mPos, NULL, NULL, NULL, NULL);
-    s32 v1 = mScale.x + 0x42;
-    if (v1 > 0x2000) {
-        v1 = 0x2000;
+    s32 grownScale = mScale.x + 0x42;
+    if (grownScale > 0x2000) {
+        grownScale = 0x2000;
     }
-    mScale.x = v1;
-    mScale.y = v1;
-    mScale.z = v1;
+    mScale.x = grownScale;
+    mScale.y = grownScale;
+    mScale.z = grownScale;
     mAngle -= 0x180;
     if (mAngle < 0) {
         mAngle = 0;
@@ -911,9 +911,9 @@ void TitleCharacter::AdvanceAroundCircle() {
     mPos.y = -(data_02080304[((u16) (s16) mAngle >> 4) * 2 + 1] * 0xf6 + 0x181000);
 }
 
-void TitleCharacter::SetState(s32 a) {
-    mStateNumber = a;
+void TitleCharacter::SetState(s32 stateNumber) {
+    mStateNumber = stateNumber;
     mObjectId = 0;
-    mStateHandler = data_ov009_020dbfbc[a];
+    mStateHandler = data_ov009_020dbfbc[stateNumber];
     mStateFrames = 0;
 }

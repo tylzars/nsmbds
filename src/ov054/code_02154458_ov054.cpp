@@ -38,13 +38,13 @@ BOOL LoadStarCoinFiles(void) {
     return TRUE;
 }
 
-BOOL StarCoin::SetCurrentFunc(Unk0216d030Fn *a) {
-    if (mCurrentFuncEntry != a) {
-        if (mCurrentFuncEntry != 0) {
+BOOL StarCoin::SetCurrentFunc(Unk0216d030Fn *newFuncEntry) {
+    if (mCurrentFuncEntry != newFuncEntry) {
+        if (mCurrentFuncEntry != NULL) {
             mCurrentFuncStep = -1;
             (this->*(*mCurrentFuncEntry))();
         }
-        mCurrentFuncEntry = a;
+        mCurrentFuncEntry = newFuncEntry;
         mCurrentFuncStep = 0;
         (this->*(*mCurrentFuncEntry))();
     }
@@ -52,7 +52,7 @@ BOOL StarCoin::SetCurrentFunc(Unk0216d030Fn *a) {
 }
 
 void StarCoin::AdvanceCurrentFuncOrDefault() {
-    if (mCurrentFuncEntry == 0) {
+    if (mCurrentFuncEntry == NULL) {
         SetCurrentFunc(&gStarCoinDefaultFuncEntry);
     }
     (this->*(*mCurrentFuncEntry))();
@@ -68,11 +68,11 @@ void StarCoin::Collect() {
     SetPointValue(mPointValuePos.x, mPointValuePos.y, 1);
     StartSoundId(SE_OBJ_GET_DRAGON_COIN, &mPos);
     if (mFlagHandle != 0) {
-        BOOL v2 = 0;
+        BOOL v2 = FALSE;
         if (mUnk_504 == 0) {
-            v2 = 1;
+            v2 = TRUE;
         }
-        WriteFlagAndFlagTimer((u8) (mFlagHandle - 1), mDurationTens, 1, 0, v2);
+        WriteFlagAndFlagTimer((u8) (mFlagHandle - 1), mDurationTens, TRUE, 0, v2);
     }
     Vector position = mPos;
     CreateEmitterAt(0xf8, &position);
@@ -88,8 +88,8 @@ void StarCoin::Collect() {
 }
 
 BOOL StarCoin::TryCollectOnContact() {
-    u16 v1 = mCollider.mContactCategoryBits & 3;
-    if (v1 == 0) {
+    u16 maskedContactBits = mCollider.mContactCategoryBits & 3;
+    if (maskedContactBits == 0) {
         return FALSE;
     }
     Collect();
@@ -105,15 +105,15 @@ void StarCoin::ReactToEnemyContact() {
 
 s32 StarCoin::ReactToHazard() {}
 
-BOOL StarCoin::IsVerticallyOutsideView(Vector *a, Unk0216d030A *b, s32 c) {
+BOOL StarCoin::IsVerticallyOutsideView(Vector *objectPos, Unk0216d030A *bounds, s32 slotIndex) {
     PlaneVector extentOffset;
     PlaneVector extentSize;
     Vector position;
-    extentOffset.mY = b->mUnk_04;
-    extentSize.mY = b->mUnk_0c;
-    position.y = a->y + extentOffset.mY;
-    return (u32) (extentSize.mY * 2 - (position.y + extentSize.mY + gViewTop[c])) >
-           (u32) (gViewHeight[c] + extentSize.mY * 2);
+    extentOffset.mY = bounds->mUnk_04;
+    extentSize.mY = bounds->mUnk_0c;
+    position.y = objectPos->y + extentOffset.mY;
+    return (u32) (extentSize.mY * 2 - (position.y + extentSize.mY + gViewTop[slotIndex])) >
+           (u32) (gViewHeight[slotIndex] + extentSize.mY * 2);
 }
 
 BOOL StarCoin::AdvanceSpinUntilCollected() {
@@ -176,19 +176,19 @@ BOOL StarCoin::AdvanceRiseHoldAndFall() {
             if (mFallsUpward == 0) {
                 AdvanceVelocityY();
             } else {
-                s32 v1 = mVelocity.y + 0x700;
-                if (v1 > mTargetVelocity.y) {
-                    v1 = mTargetVelocity.y;
+                s32 newVelocityY = mVelocity.y + 0x700;
+                if (newVelocityY > mTargetVelocity.y) {
+                    newVelocityY = mTargetVelocity.y;
                 }
-                mVelocity.y = v1;
+                mVelocity.y = newVelocityY;
             }
             AdvancePositionByAngle();
-            Unk0216d030A v2;
-            v2.mUnk_00 = mBoundsOffset.mX << 12;
-            v2.mUnk_04 = mBoundsOffset.mY << 12;
-            v2.mUnk_08 = mEndBoundsSize.mX << 11;
-            v2.mUnk_0c = 0x80000;
-            if (IsVerticallyOutsideView(&mPos, &v2, (s8) gCurrentSlot) != 0) {
+            Unk0216d030A bounds;
+            bounds.mUnk_00 = mBoundsOffset.mX << 12;
+            bounds.mUnk_04 = mBoundsOffset.mY << 12;
+            bounds.mUnk_08 = mEndBoundsSize.mX << 11;
+            bounds.mUnk_0c = 0x80000;
+            if (IsVerticallyOutsideView(&mPos, &bounds, (s8) gCurrentSlot) != 0) {
                 data_ov000_020cc0b8 = gStarCoinBitByIndex[mCoinIndex];
                 mIsNewlyCollected = 0;
                 this->RequestEnd();
@@ -219,8 +219,8 @@ s32 StarCoin::TryInitOnCreate() {
         *gLastEntryFlagsPointer |= 1;
         return FALSE;
     }
-    u32 v1 = mUnk_08;
-    mCoinIndex = (v1 >> 8) & 0xf;
+    u32 parameter = mUnk_08;
+    mCoinIndex = (parameter >> 8) & 0xf;
     mIsAlreadyCollected = 0;
     if (GetCurrentCourseLowBit(mCoinIndex) != 0) {
         mIsAlreadyCollected = 1;
@@ -233,18 +233,18 @@ s32 StarCoin::TryInitOnCreate() {
     if (gRegionTransitionRecordNumber[0] != 0) {
         return FALSE;
     }
-    mUnk_504 = (v1 >> 20) & 0xf;
+    mUnk_504 = (parameter >> 20) & 0xf;
     mPos.x += 0x10000;
     mPos.y -= 0x10000;
     mPos.z = 0x180000;
-    mDepthKind = (v1 >> 12) & 0xf;
+    mDepthKind = (parameter >> 12) & 0xf;
     mRotation.mAngleY = gSpinRotation.mAngleY;
     mIsNewlyCollected = 0;
     mScoreKind = REACTIVE_OBJECT_SCORE_KIND_NO_SCORE;
-    if ((v1 & 0xf) != 0) {
+    if ((parameter & 0xf) != 0) {
         mPos.y -= 0x8000;
     }
-    if (((v1 >> 4) & 0xf) != 0) {
+    if (((parameter >> 4) & 0xf) != 0) {
         mPos.x += 0x8000;
     }
     mHomePos.x = mPos.x;
@@ -253,7 +253,7 @@ s32 StarCoin::TryInitOnCreate() {
     mScale.x = 0x1000;
     mScale.y = 0x1000;
     mScale.z = 0x1000;
-    if (((v1 >> 16) & 0xf) != 0) {
+    if (((parameter >> 16) & 0xf) != 0) {
         mCollider.SetupCollider(this, &gStarCoinRaisedColliderParams, 0);
     } else {
         mCollider.SetupCollider(this, &gStarCoinColliderParams, 0);
@@ -282,8 +282,8 @@ s32 StarCoin::TryInitOnCreate() {
 
 BOOL StarCoin::AdvanceNormalState() {
     AdvanceCurrentFuncOrDefault();
-    BOOL v1 = mCurrentFuncEntry == &gRiseHoldAndFallFuncEntry;
-    if (v1 == 0) {
+    BOOL isRiseHoldAndFall = mCurrentFuncEntry == &gRiseHoldAndFallFuncEntry;
+    if (isRiseHoldAndFall == 0) {
         RequestEndIfOutOfBounds(0);
     }
     return TRUE;

@@ -10,7 +10,7 @@ extern const KinojiEntryTableRow gKinojiEntryTable[];
 Process *CreateTitleCharacter(void);
 BOOL LoadPeachFiles(void);
 Process *CreatePeach(void);
-void func_ov009_020d75ac(TitleCharacter *a);
+void func_ov009_020d75ac(TitleCharacter *titleCharacter);
 void ResetTitlePeach(Peach *peach);
 BOOL LoadKinojiFiles(void);
 void ResetTitleKinoji(Kinoji *kinoji);
