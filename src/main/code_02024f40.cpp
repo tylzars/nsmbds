@@ -12,7 +12,7 @@ inline EndFadeProcess::~EndFadeProcess() {}
 
 s32 UnkStruct_0203d330::DrawObject() {
     s32 i;
-    if (mElements != 0 && mHasElements != 0) {
+    if (mElements != NULL && mHasElements != 0) {
         for (i = 0; i < 4; i++) {
             mElements[i].DrawItem();
         }
@@ -27,9 +27,9 @@ s32 UnkStruct_0203d330::DrawObject() {
 }
 
 s32 UnkStruct_0203d330::Release() {
-    if (mElements != 0) {
+    if (mElements != NULL) {
         delete[] mElements;
-        mElements = 0;
+        mElements = NULL;
     }
     ClearFourWordTable();
     func_02024f1c();

@@ -16,23 +16,23 @@ static inline BOOL func_02001000_inline_b(void) {
 }
 
 void func_02001698(void) {
-    u32 a;
+    u32 advanceResult;
 
     switch (gConnectionStep) {
         case 0:
-            a = AdvanceMultiBootParentSession(2);
+            advanceResult = AdvanceMultiBootParentSession(2);
             CopyChildInfoAndCountParticipants();
-            if (a == 0) {
+            if (advanceResult == 0) {
                 gStatusBits = 0x1000;
             }
             break;
         case 1:
-            a = AdvanceMultiBootParentSession(3);
+            advanceResult = AdvanceMultiBootParentSession(3);
             CopyChildInfoAndCountParticipants();
-            if (a == 5) {
+            if (advanceResult == 5) {
                 data_0208880c = gPresentParticipantCount;
                 TryCreateMessageThread();
-            } else if (a == 0) {
+            } else if (advanceResult == 0) {
                 gStatusBits = 0x1000;
             }
             break;
@@ -62,9 +62,9 @@ void func_0200163c(void) {
 }
 
 void func_020014f0(void) {
-    u32 a;
-    s32 b;
-    s32 c;
+    u32 participantBits;
+    s32 participantBitCount;
+    s32 participantIndex;
 
     if ((ExchangeAndReadParticipantRecords(1) & 0x10) == 0) {
         UpdateParticipantFlagsAndCount();
@@ -75,20 +75,20 @@ void func_020014f0(void) {
     if (gIsMultiBootOrFakeScan == 0) {
         return;
     }
-    a = func_02046ba8();
-    b = 0;
-    for (c = 0; c < gMaxParticipantCount; c++) {
-        if (a & (1 << c)) {
-            b++;
-            gParticipantFlags[c] |= 4;
-        } else if (gParticipantFlags[c] & 4) {
+    participantBits = func_02046ba8();
+    participantBitCount = 0;
+    for (participantIndex = 0; participantIndex < gMaxParticipantCount; participantIndex++) {
+        if (participantBits & (1 << participantIndex)) {
+            participantBitCount++;
+            gParticipantFlags[participantIndex] |= 4;
+        } else if (gParticipantFlags[participantIndex] & 4) {
             gStatusBits = 8;
         }
     }
     if (gConnectionStep != 1) {
         return;
     }
-    if (b < data_0208880c) {
+    if (participantBitCount < data_0208880c) {
         data_02088844++;
         if (data_02088844 > 600) {
             gStatusBits = 8;
@@ -128,10 +128,10 @@ void CopyChildInfoAndCountParticipants(void) {
 
 BOOL TryCreateMessageThread(void) {
     if (!func_02001000_inline()) {
-        return 0;
+        return FALSE;
     }
     if (func_02001000_inline_b() && gConnectionState != 1) {
-        return 0;
+        return FALSE;
     }
     TryDisableWirelessOutsideConnection();
     WriteParticipantInfo(gParticipantInfos);
@@ -147,47 +147,47 @@ BOOL TryCreateMessageThread(void) {
             gConnectionStep = 1;
         }
         CreateMessageThread();
-        return 1;
+        return TRUE;
     }
     gParticipantInfos->mIsFilled = 0;
-    return 0;
+    return FALSE;
 }
 
 BOOL TryStartParentSessionWithInfo(Unk02010aa8 *parentInfo) {
     if (!func_02001000_inline()) {
-        return 0;
+        return FALSE;
     }
     if (func_02001000_inline_b()) {
-        return 0;
+        return FALSE;
     }
     TryDisableWirelessOutsideConnection();
     parentInfo->mUnk_1c = data_020887e8;
     if (TryStartMultiBootParentSession(gSessionGgid, (u32) parentInfo) == 0) {
-        return 0;
+        return FALSE;
     }
     ResetConnectionAndParticipants(1);
     gOwnParticipantIndex = 0;
     gIsMultiBootOrFakeScan = 1;
     StartConnectionState(1);
     gParticipantFlags[0] |= 2;
-    return 1;
+    return TRUE;
 }
 
 BOOL TryStartFakeScanConnection(void) {
     if (!func_02001000_inline()) {
-        return 0;
+        return FALSE;
     }
     if (func_02001000_inline_b()) {
-        return 0;
+        return FALSE;
     }
     TryDisableWirelessOutsideConnection();
     if (TryStartFakeScan(gSessionGgid) == 0) {
-        return 0;
+        return FALSE;
     }
     ResetConnectionAndParticipants(0);
     gIsMultiBootOrFakeScan = 1;
     StartConnectionState(2);
-    return 1;
+    return TRUE;
 }
 
 void func_020010a8(void) {
@@ -200,28 +200,28 @@ void func_020010a8(void) {
     }
 }
 
-u8 *func_02001050(u32 a) {
-    u8 *b = (u8 *) FindParentEntry(a);
-    u8 *c;
+u8 *func_02001050(u32 entryIndex) {
+    u8 *parentEntry = (u8 *) FindParentEntry(entryIndex);
+    u8 *infoRecord;
 
-    if (b != NULL) {
+    if (parentEntry != NULL) {
         if (IsFakeScanActive() == 0) {
-            c = b + 0x50;
+            infoRecord = parentEntry + 0x50;
         } else {
-            c = (u8 *) GetFakeParentGameInfoTable() + a * 0x4c0 + 0x220;
+            infoRecord = (u8 *) GetFakeParentGameInfoTable() + entryIndex * 0x4c0 + 0x220;
         }
-        if (c[1] != 0) {
-            return c;
+        if (infoRecord[1] != 0) {
+            return infoRecord;
         }
     }
     return NULL;
 }
 
-u8 *func_0200102c(u32 a) {
-    u8 *b = (u8 *) FindParentEntry(a);
+u8 *func_0200102c(u32 entryIndex) {
+    u8 *parentEntry = (u8 *) FindParentEntry(entryIndex);
 
-    if (b != NULL) {
-        return b + 4;
+    if (parentEntry != NULL) {
+        return parentEntry + 4;
     }
     return NULL;
 }

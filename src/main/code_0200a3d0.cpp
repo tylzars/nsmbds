@@ -45,86 +45,86 @@ void UpdateInputAndRepeatBits(void) {
     }
 }
 
-void func_0200a508(u32 a, u32 b) {
-    u16 o;
-    u32 t;
-    Unk02087650 *d;
+void func_0200a508(u32 participantIndex, u32 b) {
+    u16 previousDownBits;
+    u32 changedBits;
+    Unk02087650 *participantInput;
     if ((b & 0x30) == 0x30) {
         b &= ~0x30;
     }
     if ((b & 0xc0) == 0xc0) {
         b &= ~0xc0;
     }
-    if ((b & 0x30c) == 0x30c && a == data_02087634) {
+    if ((b & 0x30c) == 0x30c && participantIndex == data_02087634) {
         data_02087630 = 1;
     }
-    d = &data_02087650[a];
-    o = d->mDownBits;
-    t = b ^ o;
-    d->mDownBits = b;
-    b &= t;
-    d->mPressedBits = b;
-    gReleasedBits[a] = o & t;
+    participantInput = &data_02087650[participantIndex];
+    previousDownBits = participantInput->mDownBits;
+    changedBits = b ^ previousDownBits;
+    participantInput->mDownBits = b;
+    b &= changedBits;
+    participantInput->mPressedBits = b;
+    gReleasedBits[participantIndex] = previousDownBits & changedBits;
 }
 
-BOOL func_0200a4c8(u32 *a, u32 b) {
+BOOL func_0200a4c8(u32 *outParticipantIndex, u32 bitMask) {
     u32 i;
 
     for (i = 0; i < 4; i++) {
-        if (b & data_02087650[i].mPressedBits) {
-            if (a != 0) {
-                *a = i;
+        if (bitMask & data_02087650[i].mPressedBits) {
+            if (outParticipantIndex != NULL) {
+                *outParticipantIndex = i;
             }
-            return 1;
+            return TRUE;
         }
     }
-    return 0;
+    return FALSE;
 }
 
-BOOL func_0200a488(u32 *a, u32 b) {
+BOOL func_0200a488(u32 *outParticipantIndex, u32 bitMask) {
     u32 i;
 
     for (i = 0; i < 4; i++) {
-        if (b & data_02087650[i].mDownBits) {
-            if (a != 0) {
-                *a = i;
+        if (bitMask & data_02087650[i].mDownBits) {
+            if (outParticipantIndex != NULL) {
+                *outParticipantIndex = i;
             }
-            return 1;
+            return TRUE;
         }
     }
-    return 0;
+    return FALSE;
 }
 
-void func_0200a42c(s32 *a, s32 b) {
-    u16 k;
+void func_0200a42c(s32 *indexPtr, s32 count) {
+    u16 repeatBits;
 
-    k = gRepeatBits[0];
-    if (k & 0x80) {
-        (*a)++;
-        if (*a >= b) {
-            *a = 0;
+    repeatBits = gRepeatBits[0];
+    if (repeatBits & 0x80) {
+        (*indexPtr)++;
+        if (*indexPtr >= count) {
+            *indexPtr = 0;
         }
-    } else if (k & 0x40) {
-        (*a)--;
-        if (*a < 0) {
-            *a = b - 1;
+    } else if (repeatBits & 0x40) {
+        (*indexPtr)--;
+        if (*indexPtr < 0) {
+            *indexPtr = count - 1;
         }
     }
 }
 
-void func_0200a3d0(s32 *a, s32 b) {
-    u16 k;
+void func_0200a3d0(s32 *indexPtr, s32 count) {
+    u16 repeatBits;
 
-    k = gRepeatBits[0];
-    if (k & 0x10) {
-        (*a)++;
-        if (*a >= b) {
-            *a = 0;
+    repeatBits = gRepeatBits[0];
+    if (repeatBits & 0x10) {
+        (*indexPtr)++;
+        if (*indexPtr >= count) {
+            *indexPtr = 0;
         }
-    } else if (k & 0x20) {
-        (*a)--;
-        if (*a < 0) {
-            *a = b - 1;
+    } else if (repeatBits & 0x20) {
+        (*indexPtr)--;
+        if (*indexPtr < 0) {
+            *indexPtr = count - 1;
         }
     }
 }

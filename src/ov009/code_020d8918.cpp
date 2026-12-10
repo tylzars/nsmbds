@@ -29,19 +29,19 @@ s32 SLogo::TryInitOnCreate() {
     return TryCreateFittedHeap(0x40, gProcessHeap);
 }
 
-void ResetTitleSLogo(SLogo *a) {
-    a->mPos.x = 0x81000;
-    a->mPos.y = -0x80000;
-    a->mPos.z = 0;
-    a->mScale.x = 0x800;
-    a->mScale.y = 0x800;
-    a->mScale.z = 0x800;
-    a->SetState(S_LOGO_STATE_START_BLEND_ALPHA_ON_CREATOR_STATE);
+void ResetTitleSLogo(SLogo *logo) {
+    logo->mPos.x = 0x81000;
+    logo->mPos.y = -0x80000;
+    logo->mPos.z = 0;
+    logo->mScale.x = 0x800;
+    logo->mScale.y = 0x800;
+    logo->mScale.z = 0x800;
+    logo->SetState(S_LOGO_STATE_START_BLEND_ALPHA_ON_CREATOR_STATE);
 }
 
 s32 SLogo::TryCreateModelsOrLocateTexture() {
-    void *v1 = FindSlotFileData(FILE_ENEMY_S_LOGO_NSBMD);
-    return mSLogoNsbmd.InitModelRenderObject((NNSG3dResFileHeader *) v1, 0, 0) != 0;
+    void *modelFileData = FindSlotFileData(FILE_ENEMY_S_LOGO_NSBMD);
+    return mSLogoNsbmd.InitModelRenderObject((NNSG3dResFileHeader *) modelFileData, 0, 0) != 0;
 }
 
 s32 SLogo::Release() {
@@ -98,9 +98,9 @@ void SLogo::AdvanceFadeInThenSetCreatorState() {
 
 void SLogo::NopStateHandler() {}
 
-void SLogo::SetState(s32 a) {
-    mStateNumber = a;
-    mStateHandler = data_ov009_020dc188[a];
+void SLogo::SetState(s32 stateNumber) {
+    mStateNumber = stateNumber;
+    mStateHandler = data_ov009_020dc188[stateNumber];
 }
 
 BOOL LoadSLogoNsbmd(void) {

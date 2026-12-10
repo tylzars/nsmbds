@@ -41,16 +41,16 @@
 #include "code_02066e98.h"
 #include "code_01ffa438.h"
 
-static inline BOOL func_ov129_020e933c_inline(s32 a) {
-    if (gTouchRecords[a].mDown != 0 && gTouchRecords[a].mDownChanged != 0) {
-        return 1;
+static inline BOOL func_ov129_020e933c_inline(s32 participantIndex) {
+    if (gTouchRecords[participantIndex].mDown != 0 && gTouchRecords[participantIndex].mDownChanged != 0) {
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
-static inline void func_ov129_020e933c_inlineB(LivePool *a, PlaneVector *b, s16 c) {
-    PlaneVector v1 = *b;
-    a->StartFirstFreeSlotAtPos(&v1, c);
+static inline void func_ov129_020e933c_inlineB(LivePool *livePool, PlaneVector *startPos, s16 c) {
+    PlaneVector v1 = *startPos;
+    livePool->StartFirstFreeSlotAtPos(&v1, c);
 }
 
 MultiFindCounterAddToken::MultiFindCounterAddToken() {}

@@ -53,19 +53,19 @@ static inline BOOL func_0200e198_inline(void) {
 }
 
 u32 AdvanceRandomAndSetCaller(void) {
-    register u32 a;
+    register u32 callerAddress;
 
-    asm { mov a, lr }
-    gRandomCallerAddress = a;
+    asm { mov callerAddress, lr }
+    gRandomCallerAddress = callerAddress;
     gRandomAdvanceCount++;
     AdvanceRandomState(&gByteExchangeRandomState.mStateWord);
 }
 
 s32 AdvanceRandomAndSetCallerShifted(void) {
-    register u32 a;
+    register u32 callerAddress;
 
-    asm { mov a, lr }
-    gRandomCallerAddress = a;
+    asm { mov callerAddress, lr }
+    gRandomCallerAddress = callerAddress;
     gRandomAdvanceCount++;
     return (AdvanceRandomState(&gByteExchangeRandomState.mStateWord) & 0x7fffffff) >> 19;
 }
@@ -79,11 +79,11 @@ BOOL func_0200e660(s32 a) {
 }
 
 void ClearEndFadeRequestAndNotifyHook(void) {
-    EndHook *p = gEndHook;
+    EndHook *endHook = gEndHook;
 
     gIsEndFadeRequested = 0;
-    if (p != NULL) {
-        p->NotifyEndFadeRequestCleared();
+    if (endHook != NULL) {
+        endHook->NotifyEndFadeRequestCleared();
     }
 }
 
@@ -294,55 +294,55 @@ void SetupKindOverlayHooks(void) {
     }
 }
 
-void func_0200dee0(u8 *a, s32 b) {
-    s32 f;
-    s32 g;
-    s32 j;
-    s32 k;
+void func_0200dee0(u8 *rowSelections, s32 shouldLoad) {
+    s32 hasFlaggedEntry;
+    s32 flaggedColumn;
+    s32 row;
+    s32 column;
     s32 i;
-    const u8 *p;
+    const u8 *rowOrderCursor;
 
     gCourseSetupFlags &= ~0x40;
-    f = 0;
+    hasFlaggedEntry = 0;
     gSlotBufferNext = 0;
     gSlotBufferRemaining = 0;
-    if (a == NULL) {
+    if (rowSelections == NULL) {
         return;
     }
-    p = gOverlayIdRowOrder;
+    rowOrderCursor = gOverlayIdRowOrder;
     for (i = 0; i < 16; i++) {
-        j = *p;
-        k = a[j] - 1;
-        if (k >= 0 && k < 10) {
-            if (gOverlayIdTable[j][k] != -1) {
-                if (b != 0) {
-                    TryLoadOverlayUnlessNone(gOverlayIdTable[j][k]);
+        row = *rowOrderCursor;
+        column = rowSelections[row] - 1;
+        if (column >= 0 && column < 10) {
+            if (gOverlayIdTable[row][column] != -1) {
+                if (shouldLoad != 0) {
+                    TryLoadOverlayUnlessNone(gOverlayIdTable[row][column]);
                 } else {
-                    DecrementOverlayCountUnlessNone(gOverlayIdTable[j][k]);
+                    DecrementOverlayCountUnlessNone(gOverlayIdTable[row][column]);
                 }
             }
-            if (j == 15) {
-                if (data_0202633c[k].mUnk_00 != 0) {
-                    f = 1;
+            if (row == 15) {
+                if (data_0202633c[column].mUnk_00 != 0) {
+                    hasFlaggedEntry = 1;
                     gCourseSetupFlags |= 0x40;
-                    g = k;
+                    flaggedColumn = column;
                 }
             }
         }
-        p++;
+        rowOrderCursor++;
     }
-    if (f == 0) {
+    if (hasFlaggedEntry == 0) {
         return;
     }
-    if (data_0202633c[g].mUnk_04 == -1) {
+    if (data_0202633c[flaggedColumn].mUnk_04 == -1) {
         return;
     }
-    if (b != 0) {
-        TryLoadOverlayUnlessNone(data_0202633c[g].mUnk_04);
-        if (data_0202633c[g].mUnk_08 != 0) {
+    if (shouldLoad != 0) {
+        TryLoadOverlayUnlessNone(data_0202633c[flaggedColumn].mUnk_04);
+        if (data_0202633c[flaggedColumn].mUnk_08 != 0) {
             SetFileBufferToOverlayArray();
         }
     } else {
-        DecrementOverlayCountUnlessNone(data_0202633c[g].mUnk_04);
+        DecrementOverlayCountUnlessNone(data_0202633c[flaggedColumn].mUnk_04);
     }
 }

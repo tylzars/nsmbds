@@ -197,7 +197,7 @@ extern void *data_ov009_020daa6c[];
 extern OamSourceEntry data_ov009_020daa54[];
 extern u16 data_ov009_020dbb88[];
 
-void ResetTitleSLogo(SLogo *a);
+void ResetTitleSLogo(SLogo *logo);
 void ResetTitleSHana(SHana *sHana);
 void ResetTitleTtlBird(TtlBird *ttlBird);
 BOOL LoadSLogoNsbmd(void);

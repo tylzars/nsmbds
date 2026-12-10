@@ -23,7 +23,7 @@ void *gLinkLevelTiles[4][2] = {{data_0203bf1c, data_0203be1c},
                                {data_0203be9c, data_0203bf5c}};
 
 void ResetConnectionStateAndParentId(void) {
-    OwnerInfo o;
+    OwnerInfo ownerInfo;
 
     gConnectionState = 0;
     gConnectionStep = 0;
@@ -35,14 +35,14 @@ void ResetConnectionStateAndParentId(void) {
     MI_CpuFill8(gParentId, 0xff, sizeof(gParentId));
     MI_CpuFill8(gParticipantFlags, 0, gMaxParticipantCount);
     data_02088834 = 0;
-    OS_GetOwnerInfo(&o);
-    data_020887e8 = o.mLanguage;
+    OS_GetOwnerInfo(&ownerInfo);
+    data_020887e8 = ownerInfo.mLanguage;
 }
 
-void *FindParentEntry(u8 a) {
+void *FindParentEntry(u8 parentIndex) {
     Unk0208c0c0 *p;
 
-    if (a >= 4) {
+    if (parentIndex >= 4) {
         return NULL;
     }
     if (IsFakeScanActive()) {
@@ -50,42 +50,42 @@ void *FindParentEntry(u8 a) {
     } else {
         p = func_02047194();
     }
-    p += a;
+    p += parentIndex;
     if (p->mUnk_00 == 0) {
         return NULL;
     }
     return p;
 }
 
-u32 TryEntryToParent(u32 a) {
-    Unk0208c0c0 *p;
+u32 TryEntryToParent(u32 parentIndex) {
+    Unk0208c0c0 *parentEntries;
     u8 i;
 
     if (IsFakeScanActive()) {
-        p = RefreshFakeParentTables();
+        parentEntries = RefreshFakeParentTables();
     } else {
-        p = func_02047194();
+        parentEntries = func_02047194();
     }
-    if (a >= 4) {
+    if (parentIndex >= 4) {
         for (i = 0; i < 4; i++) {
-            if (p[i].mUnk_00 != 0) {
-                a = i;
+            if (parentEntries[i].mUnk_00 != 0) {
+                parentIndex = i;
                 break;
             }
         }
-        if (a >= 4) {
+        if (parentIndex >= 4) {
             return 0;
         }
     }
     if (IsFakeScanActive()) {
-        if (!TryEntryToFakeParent((void *) a)) {
+        if (!TryEntryToFakeParent((void *) parentIndex)) {
             return 0;
         }
-        MI_CpuCopy8(p[a].mUnk_04, gParentId, sizeof(gParentId));
+        MI_CpuCopy8(parentEntries[parentIndex].mUnk_04, gParentId, sizeof(gParentId));
         gConnectionStep = 1;
         return 1;
     }
-    if (!func_02046fdc(a)) {
+    if (!func_02046fdc(parentIndex)) {
         gStatusBits = 1;
         return 0;
     }
@@ -107,22 +107,22 @@ void func_0200f144(void) {
 }
 
 void RunMessageThread(u32 a) {
-    OSMessage m;
+    OSMessage message;
 
     while (1) {
-        if (!OS_ReceiveMessage(&gMessageThreadQueue, &m, 0)) {
+        if (!OS_ReceiveMessage(&gMessageThreadQueue, &message, 0)) {
             if (gMessageThreadBusy != 0) {
                 OS_LockMutex((struct OSMutex *) &gMutexHolder);
                 gMessageThreadBusy = 0;
                 ResetStagesIfChildAndThreadFlagOff();
                 OS_UnlockMutex((struct OSMutex *) &gMutexHolder);
             }
-            OS_ReceiveMessage(&gMessageThreadQueue, &m, 1);
+            OS_ReceiveMessage(&gMessageThreadQueue, &message, 1);
         }
         gMessageThreadBusy = 1;
-        if (m == (OSMessage) 1) {
+        if (message == (OSMessage) 1) {
             RunQueuedCallback(&gCallbackQueue);
-        } else if (m == (OSMessage) 2) {
+        } else if (message == (OSMessage) 2) {
             return;
         }
     }
@@ -154,7 +154,7 @@ void DeleteMessageThread(void) {
     gMessageThreadCreated = 0;
 }
 
-s32 RunOrQueueCallbackWithStage(void (*a)(s32), s32 b, s32 c, u32 d) {
+s32 RunOrQueueCallbackWithStage(void (*callbackFunction)(s32), s32 callbackArgument, s32 timeLimit, u32 stage) {
     s32 entryIndex;
     BOOL f = FALSE;
     BOOL t = FALSE;
@@ -167,20 +167,20 @@ s32 RunOrQueueCallbackWithStage(void (*a)(s32), s32 b, s32 c, u32 d) {
     }
 
     if (!f) {
-        a(b);
+        callbackFunction(callbackArgument);
         return 1;
     }
-    entryIndex = QueueCallback(&gCallbackQueue, a, b, c);
+    entryIndex = QueueCallback(&gCallbackQueue, callbackFunction, callbackArgument, timeLimit);
     if (entryIndex >= 0) {
-        RequestStage(d);
+        RequestStage(stage);
         OS_SendMessage(&gMessageThreadQueue, (OSMessage) 1, 0);
     }
     return entryIndex;
 }
 
-BOOL IsQueuedCallbackDone(s32 a) {
-    if (a >= 0) {
-        return IsCallbackEntryDone(&gCallbackQueue, a);
+BOOL IsQueuedCallbackDone(s32 entryIndex) {
+    if (entryIndex >= 0) {
+        return IsCallbackEntryDone(&gCallbackQueue, entryIndex);
     }
     if (IsEveryCallbackEntryDone(&gCallbackQueue) && gMessageThreadBusy == 0) {
         return TRUE;
@@ -188,7 +188,7 @@ BOOL IsQueuedCallbackDone(s32 a) {
     return FALSE;
 }
 
-void func_0200edd4(u32 a) {
+void func_0200edd4(u32 stage) {
     BOOL f = FALSE;
     BOOL t = FALSE;
 
@@ -205,7 +205,7 @@ void func_0200edd4(u32 a) {
     if (gCurrentStage == 2) {
         return;
     }
-    RequestStage(a);
+    RequestStage(stage);
 }
 
 void ResetStagesIfChildAndThreadFlagOff(void) {
@@ -260,9 +260,9 @@ void ResetStages(void) {
 
 BOOL IsAnyParticipantMultiBootChild(void) {
     s32 i;
-    u8 n;
+    u8 maxParticipantCount;
     ParticipantInfo *entry;
-    for (i = 0, n = gMaxParticipantCount; i < n; i++) {
+    for (i = 0, maxParticipantCount = gMaxParticipantCount; i < maxParticipantCount; i++) {
         entry = &gParticipantInfos[i];
         if (entry->mIsMultiBootChild != 0) {
             return TRUE;
@@ -273,19 +273,19 @@ BOOL IsAnyParticipantMultiBootChild(void) {
 }
 
 u32 ComputeParentGgid(void) {
-    u8 *p;
-    BootInfo *b = &SYSTEM_WORK_PTR->mWmBootBuf;
-    BOOL t = b->mBootType == BOOT_INFO_BOOT_TYPE_MULTIBOOT_CHILD;
+    u8 *parentBssDesc;
+    BootInfo *bootInfo = &SYSTEM_WORK_PTR->mWmBootBuf;
+    BOOL isMultiBootChild = bootInfo->mBootType == BOOT_INFO_BOOT_TYPE_MULTIBOOT_CHILD;
 
-    if (t) {
-        p = b->mParentBssDesc;
+    if (isMultiBootChild) {
+        parentBssDesc = bootInfo->mParentBssDesc;
     } else {
-        p = NULL;
+        parentBssDesc = NULL;
     }
-    return p[15] << 24 | p[14] << 16 | p[13] << 8 | p[12];
+    return parentBssDesc[15] << 24 | parentBssDesc[14] << 16 | parentBssDesc[13] << 8 | parentBssDesc[12];
 }
 
-SharedRecord *FindParticipantRecordOrOwn(u32 a) {
+SharedRecord *FindParticipantRecordOrOwn(u32 participantIndex) {
     BOOL f = FALSE;
     BOOL t = FALSE;
 
@@ -297,23 +297,23 @@ SharedRecord *FindParticipantRecordOrOwn(u32 a) {
     }
 
     if (f) {
-        SharedRecord *p = (SharedRecord *) FindParticipantRecord((u16) a);
-        if (p) {
-            return p;
+        SharedRecord *participantRecord = (SharedRecord *) FindParticipantRecord((u16) participantIndex);
+        if (participantRecord) {
+            return participantRecord;
         }
-        if (a == gOwnParticipantIndex) {
+        if (participantIndex == gOwnParticipantIndex) {
             return &gOwnParticipantRecord;
         }
         return NULL;
     }
-    if (a == gOwnParticipantIndex) {
+    if (participantIndex == gOwnParticipantIndex) {
         return &gOwnParticipantRecord;
     }
     return NULL;
 }
 
-u32 GetParticipantPayloadCode(u32 a) {
-    SharedRecord *record = FindParticipantRecordOrOwn(a);
+u32 GetParticipantPayloadCode(u32 participantIndex) {
+    SharedRecord *record = FindParticipantRecordOrOwn(participantIndex);
 
     if (record != NULL) {
         return record->mPayloadCode;
@@ -330,55 +330,55 @@ u32 GetParticipantRandomSeed(u32 participantIndex) {
     return 0;
 }
 
-void SetOwnPayloadByte(u32 a, u32 b) {
-    gOwnParticipantRecord.mPayload.mBytes[a] = b;
+void SetOwnPayloadByte(u32 byteIndex, u32 value) {
+    gOwnParticipantRecord.mPayload.mBytes[byteIndex] = value;
 }
 
-u32 GetParticipantPayloadByte(u32 a, u32 b) {
-    SharedRecord *record = FindParticipantRecordOrOwn(a);
+u32 GetParticipantPayloadByte(u32 participantIndex, u32 byteIndex) {
+    SharedRecord *record = FindParticipantRecordOrOwn(participantIndex);
 
     if (record != NULL && (record->mPayloadCode & 0xf) == 3) {
-        return record->mPayload.mBytes[b];
+        return record->mPayload.mBytes[byteIndex];
     }
     return 0;
 }
 
-void UploadObjTilePair(void *a, const void *b, const void *c, u32 d, u8 e) {
-    u32 m;
+void UploadObjTilePair(void *vramBase, const void *firstTile, const void *secondTile, u32 tileIndex, u8 isSubDisplay) {
+    u32 objMappingBits;
     u8 *destination;
-    u32 s;
+    u32 tileStride;
 
-    if (e) {
-        m = reg_GXS_DB_DISPCNT & 0x300010;
+    if (isSubDisplay) {
+        objMappingBits = reg_GXS_DB_DISPCNT & 0x300010;
     } else {
-        m = reg_GX_DISPCNT & 0x300010;
+        objMappingBits = reg_GX_DISPCNT & 0x300010;
     }
-    if (m == 0) {
-        destination = (u8 *) a + d * 32;
-        MIi_CpuCopyFast(b, destination, 0x40);
-        MIi_CpuCopyFast(c, destination + 0x400, 0x40);
+    if (objMappingBits == 0) {
+        destination = (u8 *) vramBase + tileIndex * 32;
+        MIi_CpuCopyFast(firstTile, destination, 0x40);
+        MIi_CpuCopyFast(secondTile, destination + 0x400, 0x40);
         return;
     }
-    switch (m) {
+    switch (objMappingBits) {
         case 0x100010:
-            s = 64;
+            tileStride = 64;
             break;
         case 0x200010:
-            s = 128;
+            tileStride = 128;
             break;
         case 0x300010:
-            s = 256;
+            tileStride = 256;
             break;
         default:
-            s = 32;
+            tileStride = 32;
             break;
     }
-    destination = (u8 *) a + s * d;
-    MIi_CpuCopyFast(b, destination, 0x40);
-    MIi_CpuCopyFast(c, destination + 0x40, 0x40);
+    destination = (u8 *) vramBase + tileStride * tileIndex;
+    MIi_CpuCopyFast(firstTile, destination, 0x40);
+    MIi_CpuCopyFast(secondTile, destination + 0x40, 0x40);
 }
 
-void UploadObjPltt(u32 a, u32 b, u32 c) {
+void UploadObjPltt(u32 a, u32 paletteIndex, u32 isSubDisplay) {
     BOOL f = FALSE;
     BOOL t = FALSE;
 
@@ -392,15 +392,15 @@ void UploadObjPltt(u32 a, u32 b, u32 c) {
     if (!f && !IsWirelessEnabled()) {
         return;
     }
-    if (c != 0) {
-        GXS_LoadOBJPltt(&data_0203bf9c[9], b * 32 + 0x12, 14);
+    if (isSubDisplay != 0) {
+        GXS_LoadOBJPltt(&data_0203bf9c[9], paletteIndex * 32 + 0x12, 14);
     } else {
-        GX_LoadOBJPltt(&data_0203bf9c[9], b * 32 + 0x12, 14);
+        GX_LoadOBJPltt(&data_0203bf9c[9], paletteIndex * 32 + 0x12, 14);
     }
 }
 
-void DrawLinkLevelTiles(u32 a, u32 b, u8 c) {
-    u32 i;
+void DrawLinkLevelTiles(u32 tileIndex, u32 b, u8 isSubDisplay) {
+    u32 linkLevel;
 
     if (!(gConnectionInitBits & 2)) {
         return;
@@ -416,13 +416,14 @@ void DrawLinkLevelTiles(u32 a, u32 b, u8 c) {
     if (!f && !IsWirelessEnabled()) {
         return;
     }
-    i = GetLinkLevel();
-    UploadObjTilePair(c ? HW_DB_OBJ_VRAM : OBJ_VRAM_PTR, gLinkLevelTiles[i][0], gLinkLevelTiles[i][1], a, c);
-    gLinkLevelOamCallback(a, b);
+    linkLevel = GetLinkLevel();
+    UploadObjTilePair(isSubDisplay ? HW_DB_OBJ_VRAM : OBJ_VRAM_PTR, gLinkLevelTiles[linkLevel][0],
+                      gLinkLevelTiles[linkLevel][1], tileIndex, isSubDisplay);
+    gLinkLevelOamCallback(tileIndex, b);
 }
 
-u32 GetParticipantDownBits(u32 a) {
-    SharedRecord *record = FindParticipantRecordOrOwn(a);
+u32 GetParticipantDownBits(u32 participantIndex) {
+    SharedRecord *record = FindParticipantRecordOrOwn(participantIndex);
 
     if (record != NULL) {
         return record->mDownBits;
@@ -430,33 +431,33 @@ u32 GetParticipantDownBits(u32 a) {
     return 0;
 }
 
-TouchData GetParticipantTouch(u32 a) {
-    TouchData s;
-    SharedRecord *record = FindParticipantRecordOrOwn(a);
+TouchData GetParticipantTouch(u32 participantIndex) {
+    TouchData touchData;
+    SharedRecord *record = FindParticipantRecordOrOwn(participantIndex);
     if (record != NULL) {
-        s.mDown = record->mTouchDown;
-        s.mX = record->mTouchX;
-        s.mY = record->mTouchY;
-        s.mUnk_06 = 0;
+        touchData.mDown = record->mTouchDown;
+        touchData.mX = record->mTouchX;
+        touchData.mY = record->mTouchY;
+        touchData.mUnk_06 = 0;
     } else {
-        s.mDown = 0;
-        s.mX = 0xff;
-        s.mY = 0xff;
-        s.mUnk_06 = 3;
+        touchData.mDown = 0;
+        touchData.mX = 0xff;
+        touchData.mY = 0xff;
+        touchData.mUnk_06 = 3;
     }
-    return s;
+    return touchData;
 }
 
-void func_0200e7c4(u32 p) {
-    SetOwnSyncBit(p);
+void func_0200e7c4(u32 bit) {
+    SetOwnSyncBit(bit);
 }
 
-void func_0200e7b8(u32 p) {
-    ClearOwnSyncBit(p);
+void func_0200e7b8(u32 bit) {
+    ClearOwnSyncBit(bit);
 }
 
-s32 func_0200e7ac(u32 p) {
-    return DoesEveryParticipantHaveSyncBit(p);
+s32 func_0200e7ac(u32 bit) {
+    return DoesEveryParticipantHaveSyncBit(bit);
 }
 
 void func_0200e798(void) {

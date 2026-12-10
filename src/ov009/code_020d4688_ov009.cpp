@@ -43,9 +43,9 @@ BOOL TitleCharacterModel::TryInitModel(u8 characterIndex, s32 animationIndex) {
     return TRUE;
 }
 
-void TitleCharacterModel::DrawWithScale(Vector *a) {
+void TitleCharacterModel::DrawWithScale(Vector *scale) {
     mCharacterModel.mDrawFlags = mCharacterModel.mDrawFlags & ~0x10;
-    mCharacterModel.Draw(&gScratchMatrix, a, mBodyRow[1], 0, gMaterialDiffuse, gMaterialAmbient, 0);
+    mCharacterModel.Draw(&gScratchMatrix, scale, mBodyRow[1], 0, gMaterialDiffuse, gMaterialAmbient, 0);
 }
 
 void TitleCharacterModel::AdvanceAnimation() {
@@ -96,11 +96,11 @@ void TitleCharacterModel::StartTexturePatternAnimation(s32 animationIndex) {
                                        row->mSpeedPerCall, row->mStartFrame);
 }
 
-void TitleCharacterModel::func_ov009_020d46d0(s32 a) {
-    if (a == mBodyRowIndex) {
+void TitleCharacterModel::func_ov009_020d46d0(s32 bodyRowIndex) {
+    if (bodyRowIndex == mBodyRowIndex) {
         return;
     }
-    mBodyRowIndex = a;
+    mBodyRowIndex = bodyRowIndex;
     mBodyRow = data_ov009_020d96cc[mBodyRowIndex];
     SetBodyIndex(mBodyRow[0]);
 }

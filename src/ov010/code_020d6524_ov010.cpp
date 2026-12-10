@@ -43,8 +43,8 @@ s32 ScrollEdgeMarker::TryInitOnCreate() {
         s16 bottomRow = attributeRect.mBottom;
         bottomRow = (s32) bottomRow;
         viewTopLimit = -gSlotRectTopBottomNegatedFixed[slot][0] >> 12;
-        s16 v1 = mUnk_08 & 0xff0;
-        attributeRect.mTop = bottomRow - v1;
+        s16 rectHeight = mUnk_08 & 0xff0;
+        attributeRect.mTop = bottomRow - rectHeight;
         if (viewTopLimit > attributeRect.mTop) {
             attributeRect.mTop = viewTopLimit;
         }
@@ -62,7 +62,7 @@ s32 ScrollEdgeMarker::TryInitOnCreate() {
     } else {
         gTileMapView->InsertSortedScrollEdge(mPos.x + 0x10000, (u16) (initWord & 1), mContainingRectId, slot);
     }
-    if (gLastEntryFlagsPointer != 0) {
+    if (gLastEntryFlagsPointer != NULL) {
         *gLastEntryFlagsPointer |= 1;
     }
     return 0;
@@ -70,5 +70,5 @@ s32 ScrollEdgeMarker::TryInitOnCreate() {
 
 BOOL ScrollEdgeMarker::AdvanceNormalState() {
     this->RequestEndIfOutOfBounds(2);
-    return 1;
+    return TRUE;
 }

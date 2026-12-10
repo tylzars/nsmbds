@@ -3,8 +3,8 @@
 #include "types.h"
 
 void func_02001000(void);
-u8 *func_0200102c(u32 a);
-u8 *func_02001050(u32 a);
+u8 *func_0200102c(u32 entryIndex);
+u8 *func_02001050(u32 entryIndex);
 void func_020010a8(void);
 BOOL TryStartFakeScanConnection(void);
 void func_020014f0(void);

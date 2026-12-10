@@ -58,7 +58,7 @@ void BulgeCurveStrip::InitControlPoints(s32 curveLength, s32 endDistance, u16 en
 }
 
 void BulgeCurveStrip::DrawCurveStripAt(Vector *position) {
-    PlaneVector *e =
+    PlaneVector *curveEnd =
         WriteCurveFromControlPoints((PlaneVector *) this, &mControlPoints[3], &mControlPoints[3], 8, 0x200);
     s32 z = position->z;
     s32 y = position->y;
@@ -74,41 +74,42 @@ void BulgeCurveStrip::DrawCurveStripAt(Vector *position) {
     reg_G3_POLYGON_ATTR = 0x1f00c0;
     reg_G3_TEXIMAGE_PARAM = 0;
     reg_G3_BEGIN_VTXS = 3;
-    PlaneVector *p = &mControlPoints[3];
-    s32 x0 = p->mX;
-    s32 f = x0 + 0x1000;
-    s32 g = p->mY + 0x80000;
-    u16 h = (u16) ((s16) (g >> 6));
-    reg_G3_VTX_16 = (u16) ((s16) (f >> 6)) | (h << 16);
+    PlaneVector *curvePoint = &mControlPoints[3];
+    s32 firstX = curvePoint->mX;
+    s32 firstOffsetX = firstX + 0x1000;
+    s32 firstOffsetY = curvePoint->mY + 0x80000;
+    u16 firstScaledY = (u16) ((s16) (firstOffsetY >> 6));
+    reg_G3_VTX_16 = (u16) ((s16) (firstOffsetX >> 6)) | (firstScaledY << 16);
     reg_G3_VTX_16 = 0;
-    reg_G3_VTX_XY = (u16) ((s16) ((x0 - 0x1000) >> 6)) | (h << 16);
-    while (p < e) {
-        s32 u = p->mX + 0x1000;
-        u16 k = (u16) ((s16) (p->mY >> 6));
-        reg_G3_VTX_XY = (u16) ((s16) (u >> 6)) | (k << 16);
-        reg_G3_VTX_XY = (u16) ((s16) ((u - 0x2000) >> 6)) | (k << 16);
-        p++;
+    reg_G3_VTX_XY = (u16) ((s16) ((firstX - 0x1000) >> 6)) | (firstScaledY << 16);
+    while (curvePoint < curveEnd) {
+        s32 offsetX = curvePoint->mX + 0x1000;
+        u16 scaledY = (u16) ((s16) (curvePoint->mY >> 6));
+        reg_G3_VTX_XY = (u16) ((s16) (offsetX >> 6)) | (scaledY << 16);
+        reg_G3_VTX_XY = (u16) ((s16) ((offsetX - 0x2000) >> 6)) | (scaledY << 16);
+        curvePoint++;
     }
     reg_G3_END_VTXS = 0;
 }
 
 void TipCurveStrip::DrawCurveStrip() {
-    PlaneVector *e = WriteCurveFromControlPoints(mControlPoints, &mControlPoints[4], &mControlPoints[4], 4, 0x400);
+    PlaneVector *curveEnd =
+        WriteCurveFromControlPoints(mControlPoints, &mControlPoints[4], &mControlPoints[4], 4, 0x400);
     reg_G3_BEGIN_VTXS = 3;
-    PlaneVector *p = &mControlPoints[4];
-    s32 a = p->mX + 0x1000;
-    s32 y = p->mY + 0x80000;
-    u16 h = (u16) ((s16) (y >> 5));
-    reg_G3_VTX_16 = (u16) ((s16) (a >> 5)) | (h << 16);
+    PlaneVector *curvePoint = &mControlPoints[4];
+    s32 firstOffsetX = curvePoint->mX + 0x1000;
+    s32 y = curvePoint->mY + 0x80000;
+    u16 firstScaledY = (u16) ((s16) (y >> 5));
+    reg_G3_VTX_16 = (u16) ((s16) (firstOffsetX >> 5)) | (firstScaledY << 16);
     reg_G3_VTX_16 = 0;
-    reg_G3_VTX_XY = (u16) ((s16) ((a - 0x2000) >> 5)) | (h << 16);
+    reg_G3_VTX_XY = (u16) ((s16) ((firstOffsetX - 0x2000) >> 5)) | (firstScaledY << 16);
     do {
-        s32 u = p->mX + 0x1000;
-        u16 g = (u16) ((s16) (p->mY >> 5));
-        reg_G3_VTX_XY = (u16) ((s16) (u >> 5)) | (g << 16);
-        reg_G3_VTX_XY = (u16) ((s16) ((u - 0x2000) >> 5)) | (g << 16);
-        p++;
-    } while (p < e);
+        s32 offsetX = curvePoint->mX + 0x1000;
+        u16 scaledY = (u16) ((s16) (curvePoint->mY >> 5));
+        reg_G3_VTX_XY = (u16) ((s16) (offsetX >> 5)) | (scaledY << 16);
+        reg_G3_VTX_XY = (u16) ((s16) ((offsetX - 0x2000) >> 5)) | (scaledY << 16);
+        curvePoint++;
+    } while (curvePoint < curveEnd);
     reg_G3_END_VTXS = 0;
 }
 
@@ -117,9 +118,9 @@ void TipCurveStrip::DrawTipQuad() {
     reg_G3_VTX_16 = 0x40000080;
     reg_G3_VTX_16 = 0;
     reg_G3_VTX_XY = 0x4000ff80;
-    u16 h = (s16) (mOffset.y >> 5);
-    reg_G3_VTX_XY = (u16) ((s16) ((mOffset.x - 0x1000) >> 5)) | (h << 16);
-    reg_G3_VTX_XY = (u16) ((s16) ((mOffset.x + 0x1000) >> 5)) | (h << 16);
+    u16 scaledY = (s16) (mOffset.y >> 5);
+    reg_G3_VTX_XY = (u16) ((s16) ((mOffset.x - 0x1000) >> 5)) | (scaledY << 16);
+    reg_G3_VTX_XY = (u16) ((s16) ((mOffset.x + 0x1000) >> 5)) | (scaledY << 16);
     reg_G3_END_VTXS = 0;
 }
 

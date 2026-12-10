@@ -37,13 +37,13 @@ Process *CreateRedCoin(void) {
     return new RedCoin;
 }
 
-BOOL RedCoin::SetCurrentFunc(Unk0216cef8Fn *b) {
-    if (mCurrentFuncEntry != b) {
-        if (mCurrentFuncEntry != 0) {
+BOOL RedCoin::SetCurrentFunc(Unk0216cef8Fn *newFuncEntry) {
+    if (mCurrentFuncEntry != newFuncEntry) {
+        if (mCurrentFuncEntry != NULL) {
             mCurrentFuncStep = -1;
             (this->*(*mCurrentFuncEntry))();
         }
-        mCurrentFuncEntry = b;
+        mCurrentFuncEntry = newFuncEntry;
         mCurrentFuncStep = 0;
         (this->*(*mCurrentFuncEntry))();
     }
@@ -51,7 +51,7 @@ BOOL RedCoin::SetCurrentFunc(Unk0216cef8Fn *b) {
 }
 
 void RedCoin::AdvanceCurrentFuncOrDefault() {
-    if (mCurrentFuncEntry == 0) {
+    if (mCurrentFuncEntry == NULL) {
         SetCurrentFunc(&gRedCoinDefaultFuncEntry);
     }
     (this->*(*mCurrentFuncEntry))();
@@ -97,7 +97,7 @@ void RedCoin::CreateContentByPower() {
     if (powerClass == 2) {
         StartSoundId(SE_SYS_STOCK_ITEM_USE, &mPos);
     }
-    CreateWithStartValues(PROCESS_KIND_CONTENT_OBJECT, gRedCoinContentKinds[powerClass], &position, 0, 0, 0);
+    CreateWithStartValues(PROCESS_KIND_CONTENT_OBJECT, gRedCoinContentKinds[powerClass], &position, NULL, NULL, NULL);
 }
 
 BOOL RedCoin::AdvanceUntilFlagSet() {
@@ -262,8 +262,9 @@ s32 RedCoin::DrawObject() {
             return TRUE;
         }
         u8 cycleFrame = gCycleFrameIndex;
-        u8 v3 = ComputeStateDrawFlags(0);
-        AddMainOamEntriesScrolled(data_ov011_0212f180[cycleFrame + 15], mPos.x, mPos.y + 0x8000, v3, 1, 3, 0, 0, 0, 0);
+        u8 drawFlags = ComputeStateDrawFlags(0);
+        AddMainOamEntriesScrolled(data_ov011_0212f180[cycleFrame + 15], mPos.x, mPos.y + 0x8000, drawFlags, 1, 3, 0, 0,
+                                  0, 0);
     }
     return TRUE;
 }

@@ -47,7 +47,7 @@ s32 Dossy::TryInitOnCreate() {
     Unk021482f4A spawnParams = *(Unk021482f4A *) &mUnk_08;
     s32 i;
     for (i = 0; i < 4; i++) {
-        mAllLines[i] = 0;
+        mAllLines[i] = NULL;
     }
     if (spawnParams.mUnk_00 != 0xff) {
         if (data_02085a1c != 0) {
@@ -129,8 +129,9 @@ s32 Dossy::TryInitOnCreate() {
 }
 
 s32 Dossy::TryCreateModelsOrLocateTexture() {
-    NNSG3dResFileHeader *v1 = FindSlotFileData(FILE_ENEMY_DOSSY_NSBMD);
-    return mDossyNsbmdAndNsbca.TryInitModelAndAnmEntries(v1, FindSlotFileData(FILE_ENEMY_DOSSY_NSBCA), 0, 0, 0) != 0;
+    NNSG3dResFileHeader *modelFileData = FindSlotFileData(FILE_ENEMY_DOSSY_NSBMD);
+    return mDossyNsbmdAndNsbca.TryInitModelAndAnmEntries(modelFileData, FindSlotFileData(FILE_ENEMY_DOSSY_NSBCA), 0, 0,
+                                                         0) != 0;
 }
 
 s32 Dossy::Release() {
@@ -145,8 +146,8 @@ s32 Dossy::Release() {
 
 void Dossy::NotifyEndRequested() {}
 
-static inline BOOL func_ov047_02147840_inline(ReactiveObject *a) {
-    return a->mGroup == 1;
+static inline BOOL func_ov047_02147840_inline(ReactiveObject *reactiveObject) {
+    return reactiveObject->mGroup == 1;
 }
 
 s32 Dossy::DrawObject() {

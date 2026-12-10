@@ -40,9 +40,9 @@ void CrowCreator::AdvanceCurrentFunc() {
 s32 CrowCreator::CreateChildAtViewEdgeAndSetBounds(ReactiveObject *slotObject) {
     Vector createPos;
     s8 slotIndex = slotObject->mOwnerSlot;
-    Vector *r = &gSlotViewVelocity[slotIndex];
-    s32 v2 = r->x;
-    u8 signBit = (v2 & 0x80000000) >> 31;
+    Vector *slotViewVelocity = &gSlotViewVelocity[slotIndex];
+    s32 viewVelocityX = slotViewVelocity->x;
+    u8 signBit = (viewVelocityX & 0x80000000) >> 31;
     s32 viewWidth = gViewWidth[slotIndex];
     s32 viewLeft = gViewLeft[slotIndex];
     s32 halfWidth = viewWidth >> 1;
@@ -50,7 +50,8 @@ s32 CrowCreator::CreateChildAtViewEdgeAndSetBounds(ReactiveObject *slotObject) {
     createPos.x = createPos.x + gSignByDirection[signBit] * (halfWidth + 0x20000);
     createPos.y = mPos.y;
     createPos.z = 0x80000;
-    ReactiveObject *createdObject = (ReactiveObject *) CreateWithStartValues(PROCESS_KIND_CROW, 0, &createPos, 0, 0, 0);
+    ReactiveObject *createdObject =
+        (ReactiveObject *) CreateWithStartValues(PROCESS_KIND_CROW, 0, &createPos, NULL, NULL, NULL);
     if (createdObject == NULL) {
         return 0;
     }

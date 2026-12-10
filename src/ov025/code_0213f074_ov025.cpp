@@ -73,21 +73,21 @@ s32 Gesso::TryCreateModelsOrLocateTexture() {
     return TRUE;
 }
 
-BOOL Gesso::SetCurrentFunc(Unk0213f074Fn newFunc, s32 b) {
+BOOL Gesso::SetCurrentFunc(Unk0213f074Fn newFunc, s32 funcArgument) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
             mCurrentFuncStep = -1;
-            (this->*mCurrentFunc)(b);
+            (this->*mCurrentFunc)(funcArgument);
         }
         mCurrentFunc = newFunc;
         mCurrentFuncStep = 0;
-        (this->*mCurrentFunc)(b);
+        (this->*mCurrentFunc)(funcArgument);
     }
     return TRUE;
 }
 
-void Gesso::AdvanceCurrentFunc(s32 a) {
-    (this->*mCurrentFunc)(a);
+void Gesso::AdvanceCurrentFunc(s32 funcArgument) {
+    (this->*mCurrentFunc)(funcArgument);
 }
 
 BOOL Gesso::AdvanceGrowIn(s32 a) {
@@ -187,8 +187,8 @@ BOOL Gesso::AdvanceSink(s32 a) {
     return TRUE;
 }
 
-static inline BOOL func_0213f5fc_inline(s32 a, s32 b) {
-    return a == b;
+static inline BOOL func_0213f5fc_inline(s32 first, s32 second) {
+    return first == second;
 }
 
 BOOL Gesso::AdvanceRise(s32 a) {
@@ -391,7 +391,7 @@ void Gesso::UpdateSegmentsAndHistory() {
 }
 
 BOOL Gesso::AdvanceNormalState() {
-    s32 v1 = 0x800;
+    s32 childScale = 0x800;
     if (mVisible != 0) {
         s32 scaleY = mScale.y;
         mScale.y = (gCourseFrames & 0x20) != 0 ? scaleY + 0x20 : scaleY - 0x20;
@@ -435,7 +435,8 @@ BOOL Gesso::AdvanceNormalState() {
                 for (s32 i = 1; i < 5; i++) {
                     if ((mChildHandledBits & (1 << i)) == 0) {
                         mChildHandledBits |= (u8) (1 << i);
-                        CreateWithStartValues(PROCESS_KIND_GESSO_CHILD, (i - 1) | 0xff0, &mChildStartPos, 0, &v1, 0);
+                        CreateWithStartValues(PROCESS_KIND_GESSO_CHILD, (i - 1) | 0xff0, &mChildStartPos, NULL,
+                                              &childScale, NULL);
                     }
                 }
             }
@@ -539,11 +540,11 @@ void ResolveGessoContact(Collider *gessoCollider, Collider *otherCollider) {
     }
 }
 
-void Gesso::StartDefeatedFlight(s32 a, s32 b, s32 c, u8 d) {
+void Gesso::StartDefeatedFlight(s32 a, s32 verticalVelocity, s32 verticalAcceleration, u8 d) {
     for (s32 i = 0; i < mSegmentCount; i++) {
         mSegmentColliders[i].RemoveFromColliderList();
     }
-    ReactiveObject::StartDefeatedFlight(0, b, c, d);
+    ReactiveObject::StartDefeatedFlight(0, verticalVelocity, verticalAcceleration, d);
     mDetachTimer = 0;
     mTargetVelocity.y = -0x4000;
     mVerticalAcceleration = -0x300;
@@ -551,8 +552,8 @@ void Gesso::StartDefeatedFlight(s32 a, s32 b, s32 c, u8 d) {
     mRotation.mAngleX = -0x8000;
 }
 
-void Gesso::StartDefeatedFlightWithSound(s32 a, s32 b, s32 c) {
-    StartDefeatedFlight(a, b, c, 0);
+void Gesso::StartDefeatedFlightWithSound(s32 horizontalVelocity, s32 verticalVelocity, s32 verticalAcceleration) {
+    StartDefeatedFlight(horizontalVelocity, verticalVelocity, verticalAcceleration, 0);
     StartSoundId(SE_PLY_STAR_ATTACK, &mPos);
 }
 
@@ -588,7 +589,8 @@ void Gesso::ReactToProjectile() {
         coinPos.x = segmentEntry->x;
         coinPos.y = segmentEntry->y;
         coinPos.z = segmentEntry->z;
-        ReactiveObject *coin = (ReactiveObject *) CreateWithStartValues(PROCESS_KIND_COIN, 5, &coinPos, 0, 0, 0);
+        ReactiveObject *coin =
+            (ReactiveObject *) CreateWithStartValues(PROCESS_KIND_COIN, 5, &coinPos, NULL, NULL, NULL);
         if (coin != NULL) {
             coin->mPos.x = coin->mPos.x - 0x8000;
         }

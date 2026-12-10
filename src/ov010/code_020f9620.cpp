@@ -81,7 +81,7 @@ void StartShakeOnMatchingSlots(s32 presetIndex, u8 matchValue) {
     s32 slotIndex;
     for (slotIndex = 0; slotIndex < 2; slotIndex++) {
         SlotPlayer *slotObject = GetObjectBySlot(slotIndex);
-        if (slotObject != 0 && matchValue == slotObject->mContainingRectId) {
+        if (slotObject != NULL && matchValue == slotObject->mContainingRectId) {
             StartShake(presetIndex, matchValue, slotIndex, 0);
         }
     }
@@ -91,7 +91,7 @@ void StartShakeOnSlotAndMatchingOther(s32 presetIndex, u32 matchValue, u32 slotI
     StartShake(presetIndex, matchValue, slotIndex, 1);
     slotIndex ^= 1;
     SlotPlayer *otherObject = GetObjectBySlot(slotIndex);
-    if (otherObject == 0) {
+    if (otherObject == NULL) {
         return;
     }
     if (matchValue != otherObject->mContainingRectId) {
@@ -142,12 +142,12 @@ BOOL TextureHolder::TryLocateAllNinePartQuadTexture() {
     TextureHolder *holder = this;
     do {
         if (holder->LocateTexture(FindSlotFileData(*idCursor)) == 0) {
-            return 0;
+            return FALSE;
         }
         holder++;
         idCursor++;
     } while (holder < holdersEnd);
-    return 1;
+    return TRUE;
 }
 
 Shake gShakes[2];

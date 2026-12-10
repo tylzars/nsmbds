@@ -116,9 +116,9 @@ s32 ValueExchangeScreen::TryInitOnCreate() {
 
 s32 ValueExchangeScreen::AdvanceOnExecute() {
     s32 s;
-    s32 f;
+    s32 allReceived;
     s32 i;
-    ParticipantInfo *p;
+    ParticipantInfo *participantInfo;
 
     if (data_02039678 != 0) {
         mSubScreenAnimation.UpdateSubScreen();
@@ -147,14 +147,14 @@ s32 ValueExchangeScreen::AdvanceOnExecute() {
             }
             break;
         case 3:
-            f = 1;
+            allReceived = 1;
             for (i = 0; i < 2; i++) {
                 if ((mReceivedMask & (1 << i)) == 0) {
-                    f = 0;
+                    allReceived = 0;
                     break;
                 }
             }
-            if (f != 0) {
+            if (allReceived != 0) {
                 func_0200e7c4(0);
                 mState = 4;
             }
@@ -164,11 +164,11 @@ s32 ValueExchangeScreen::AdvanceOnExecute() {
                 func_0200e7b8(0);
                 InitByteExchangeRandomState();
                 ClearSeqIdOverride();
-                p = gParticipantInfos;
-                if (p->mIsFilled == 0) {
-                    p = NULL;
+                participantInfo = gParticipantInfos;
+                if (participantInfo->mIsFilled == 0) {
+                    participantInfo = NULL;
                 }
-                WriteText(&gArgumentSourceText, &p->mNickName, p->mNickNameLength);
+                WriteText(&gArgumentSourceText, &participantInfo->mNickName, participantInfo->mNickNameLength);
                 gScreenTransitionHolder.mScreenTransition.mUnk_5c4 = 0;
                 gScreenTransitionHolder.mScreenTransition.mFullLevelBrightness = -16;
                 RequestObjectAndFadeOut(5, 0);

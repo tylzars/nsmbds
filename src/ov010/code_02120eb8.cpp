@@ -11,8 +11,8 @@
 
 ProcessKindRecord data_ov010_021291bc = {{func_ov010_021213e0, 0x10b, 0x110}, LoadPartQuadBarFilesWrapper};
 
-static inline BOOL func_ov010_021213a0_inline(ReactiveObject *a) {
-    return a->mGroup == 1;
+static inline BOOL func_ov010_021213a0_inline(ReactiveObject *reactiveObject) {
+    return reactiveObject->mGroup == 1;
 }
 
 Process *func_ov010_021213e0(void) {
@@ -20,7 +20,7 @@ Process *func_ov010_021213e0(void) {
 }
 
 void FlagSameSlotContact(GrowingPartQuadBar *owner, ReactiveObject *other) {
-    if (other == 0) {
+    if (other == NULL) {
         return;
     }
     if (func_ov010_021213a0_inline(other) == 0) {
@@ -33,7 +33,7 @@ void FlagSameSlotContact(GrowingPartQuadBar *owner, ReactiveObject *other) {
 
 BOOL LoadPartQuadBarFilesWrapper(void) {
     LoadPartQuadBarFiles();
-    return 1;
+    return TRUE;
 }
 
 GrowingPartQuadBar::GrowingPartQuadBar() {
@@ -65,8 +65,8 @@ s32 GrowingPartQuadBar::TryInitOnCreate() {
 s32 GrowingPartQuadBar::DrawObject() {
     if (mPartQuadBarLength != 0) {
         Vector drawPos(mPos.x, mPos.y + (mPartQuadBarLength >> 1), mPos.z);
-        Rotation v2(mRotation);
-        CallWrapPositionFunc(&drawPos, &v2, 1);
+        Rotation drawRotation(mRotation);
+        CallWrapPositionFunc(&drawPos, &drawRotation, 1);
         NNS_G3dGeFlushBuffer();
         G3_LoadMtx43(&gViewMatrix);
         DrawAtSnappedPos(&mPartQuadBar, &drawPos, 0);
@@ -92,7 +92,7 @@ BOOL GrowingPartQuadBar::SetCurrentFunc(Unk021291d0Fn newFunc, s32 argument) {
         mCurrentFuncStep = 0;
         (this->*mCurrentFunc)(argument);
     }
-    return 1;
+    return TRUE;
 }
 
 BOOL GrowingPartQuadBar::AdvanceCurrentFuncOrDefault(s32 argument) {
@@ -111,7 +111,7 @@ BOOL GrowingPartQuadBar::AdvanceToBlinkOnSlotSignal(s32 argument) {
             SetCurrentFunc(&GrowingPartQuadBar::AdvanceTimerBlinkAndRequestEnd, 0);
         }
     }
-    return 1;
+    return TRUE;
 }
 
 BOOL GrowingPartQuadBar::AdvanceGrowPartQuadBarLength(s32 argument) {
@@ -137,5 +137,5 @@ BOOL GrowingPartQuadBar::AdvanceGrowPartQuadBarLength(s32 argument) {
             mPartQuadBar.mLength = mPartQuadBarLength;
             break;
     }
-    return 1;
+    return TRUE;
 }

@@ -28,7 +28,7 @@ s32 CrossWatcher::TryInitOnCreate() {
     mDistanceLimitX = ((params & 0xf00000) >> 20) << 16;
     for (s32 slotIndex = 0; slotIndex < 2; slotIndex++) {
         SlotPlayer *slotObject = GetObjectBySlot(slotIndex);
-        if (slotObject != 0) {
+        if (slotObject != NULL) {
             if (mPos.x > slotObject->mPos.x) {
                 mOnLeft[2] = 1;
             } else {
@@ -53,8 +53,8 @@ s32 CrossWatcher::AdvanceOnExecute() {
     if (!this->RequestEndIfOutOfBounds(0)) {
         for (s32 slotIndex = 0; slotIndex < 2; slotIndex++) {
             SlotPlayer *slotObject = GetObjectBySlot(slotIndex);
-            if (slotObject != 0) {
-                u8 v3 = slotObject->mOwnerSlot;
+            if (slotObject != NULL) {
+                u8 ownerSlot = slotObject->mOwnerSlot;
                 s32 slotObjectX = slotObject->mPos.x;
                 s32 slotObjectY = slotObject->mPos.y;
                 if (mBandHeight == 0 || (slotObjectY >= mPos.y && slotObjectY < mPos.y + mBandHeight)) {
@@ -62,13 +62,13 @@ s32 CrossWatcher::AdvanceOnExecute() {
                         if (slotObjectX > mRightX) {
                             if (mDistanceLimitX == 0 || slotObjectX < mPos.x + mDistanceLimitX) {
                                 mOnLeft[slotIndex] = 0;
-                                StartZoomChange(mCrossRightValue, mCrossDivisor, v3, 1);
+                                StartZoomChange(mCrossRightValue, mCrossDivisor, ownerSlot, 1);
                             }
                         }
                     } else if (slotObjectX < mLeftX) {
                         if (mDistanceLimitX == 0 || slotObjectX > mPos.x - mDistanceLimitX) {
                             mOnLeft[slotIndex] = 1;
-                            StartZoomChange(mCrossLeftValue, mCrossDivisor, v3, 1);
+                            StartZoomChange(mCrossLeftValue, mCrossDivisor, ownerSlot, 1);
                         }
                     }
                 }

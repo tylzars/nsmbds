@@ -34,7 +34,7 @@ void ResetOamBuffers(void);
 void func_0200e50c(void);
 }
 void RefreshZoomAndFourMatrices(void);
-void func_0200dee0(u8 *a, s32 b);
+void func_0200dee0(u8 *rowSelections, s32 shouldLoad);
 void SetupKindOverlayHooks(void);
 void ReleaseOverlaysForHighKind(s32 kindNumber);
 s32 LoadOverlaysForHighKind(s32 kindNumber);

@@ -94,8 +94,8 @@ void PathProgressTracker::RefreshProgressFromPosition() {
     gRememberedProgress = mProgress;
 }
 
-static inline s16 ReadPointY(PathPoint *v7) {
-    return *((volatile s16 *) (&v7->mY));
+static inline s16 ReadPointY(PathPoint *pathPoint) {
+    return *((volatile s16 *) (&pathPoint->mY));
 }
 
 s32 PathProgressTracker::ComputeProgress(u8 rectId) {
@@ -112,11 +112,11 @@ s32 PathProgressTracker::ComputeProgress(u8 rectId) {
         mRectId = rectId;
         u32 pathId = GetRectPathId(rectId);
         if (pathId == 0) {
-            mPath = 0;
+            mPath = NULL;
         } else {
             mPath = FindProgressPathById(pathId);
         }
-        if (mPath != 0) {
+        if (mPath != NULL) {
             mPathStartOffset = gPathEntries[pathId - 1].mStartOffset;
             mSegmentIndex = mPath->GetNearestPointIndex(&mOwner->mPos);
             mPointCount = mPath->mPointCount;
@@ -124,7 +124,7 @@ s32 PathProgressTracker::ComputeProgress(u8 rectId) {
                 progress = FX_Div(mPathStartOffset + mPath->ComputeLengthToPoint(mSegmentIndex), gPathTotalLength);
             }
             if (mPointCount < 2) {
-                mPath = 0;
+                mPath = NULL;
             } else {
                 if (mSegmentIndex >= mPointCount - 1) {
                     mSegmentIndex--;
@@ -133,7 +133,7 @@ s32 PathProgressTracker::ComputeProgress(u8 rectId) {
             }
         }
     }
-    if (mPath != 0) {
+    if (mPath != NULL) {
         s32 stepAllowed = 1;
         while (1) {
             points = (PathPoint *) gCourseTables[11] + mPath->mFirstPointIndex;
