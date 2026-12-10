@@ -99,7 +99,7 @@ void RisingTarget::StartParticlesAndScorePopup(s32 touchIndex, s32 scoreChange) 
 
 BOOL RisingTarget::TryStartRise(s32 kind) {
     if (kind != 0 && mState != 0) {
-        return 0;
+        return FALSE;
     }
     mIsFast = 0;
     if (kind == 2) {
@@ -115,7 +115,7 @@ BOOL RisingTarget::TryStartRise(s32 kind) {
         mOffset.mY = 0x20000;
     }
     mStateFrames = 0;
-    return 1;
+    return TRUE;
 }
 
 void RisingTarget::Advance() {
@@ -283,10 +283,10 @@ BOOL RisingTarget::IsPressedWithinRadius(s32 touchIndex) {
         isNewPress = 1;
     }
     if (isNewPress == 0) {
-        return 0;
+        return FALSE;
     }
     if (mOffset.mY >= 0x18000) {
-        return 0;
+        return FALSE;
     }
     s32 firstDelta = gTouchRecords[touchIndex].mX - (mHomePos.mX >> 12);
     s32 secondDelta = gTouchRecords[touchIndex].mY - (mHomePos.mY >> 12);
@@ -295,14 +295,14 @@ BOOL RisingTarget::IsPressedWithinRadius(s32 touchIndex) {
 
 BOOL RisingTarget::IsGainPressed(s32 touchIndex) {
     if (mState != RISING_TARGET_STATE_GAIN_RISE) {
-        return 0;
+        return FALSE;
     }
     return IsPressedWithinRadius(touchIndex);
 }
 
 BOOL RisingTarget::IsPenaltyPressed(s32 touchIndex) {
     if (mState != RISING_TARGET_STATE_PENALTY_RISE) {
-        return 0;
+        return FALSE;
     }
     return IsPressedWithinRadius(touchIndex);
 }

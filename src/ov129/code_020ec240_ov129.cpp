@@ -363,10 +363,10 @@ BOOL MultiRisingTarget::IsPressedWithinRadius(s32 playerIndex) {
         }
     }
     if (isNewPress == 0) {
-        return 0;
+        return FALSE;
     }
     if (mOffset.mY >= 0x18000) {
-        return 0;
+        return FALSE;
     }
     s32 horizontalDelta = gTouchRecords[playerIndex].mX - (mHomePos.mX >> 12);
     s32 verticalDelta = gTouchRecords[playerIndex].mY - (mHomePos.mY >> 12);
@@ -376,14 +376,14 @@ BOOL MultiRisingTarget::IsPressedWithinRadius(s32 playerIndex) {
 
 BOOL MultiRisingTarget::IsGainPressed(s32 playerIndex) {
     if (mState != 1) {
-        return 0;
+        return FALSE;
     }
     return IsPressedWithinRadius(playerIndex);
 }
 
 BOOL MultiRisingTarget::IsPenaltyPressed(s32 playerIndex) {
     if (mState != MULTI_RISING_TARGET_STATE_PENALTY_RISE) {
-        return 0;
+        return FALSE;
     }
     return IsPressedWithinRadius(playerIndex);
 }

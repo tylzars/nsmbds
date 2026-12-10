@@ -27,12 +27,12 @@
 #include "autoload_3/data_0208b584.h"
 #include "ov127/code_02099c38_ov127.h"
 
-static inline s32 func_ov129_020f4128_inline1(s32 k) {
-    return gTouchRecords[k].mX;
+static inline s32 func_ov129_020f4128_inline1(s32 touchRecordIndex) {
+    return gTouchRecords[touchRecordIndex].mX;
 }
 
-static inline s32 func_ov129_020f4128_inline2(s32 k) {
-    return gTouchRecords[k].mY;
+static inline s32 func_ov129_020f4128_inline2(s32 touchRecordIndex) {
+    return gTouchRecords[touchRecordIndex].mY;
 }
 
 s32 data_ov129_0211a93c[3] = {0x27, 0x1d, 0x2f};
@@ -1766,16 +1766,16 @@ void MultiFlyerShotScene::FollowFlyerAndRefreshTilt(s32 markerIndex) {
     RefreshTiltEaseState(markerIndex);
 }
 
-void MultiFlyerShotScene::func_ov129_020f1700(s32 a) {
-    AdvanceTiltEase(a);
-    s32 idx = mFlyerMarkers[a].mFlyerIndex;
-    mFlyerMarkers[a].mPosX = mFlyers[idx].mPosX;
+void MultiFlyerShotScene::func_ov129_020f1700(s32 markerIndex) {
+    AdvanceTiltEase(markerIndex);
+    s32 idx = mFlyerMarkers[markerIndex].mFlyerIndex;
+    mFlyerMarkers[markerIndex].mPosX = mFlyers[idx].mPosX;
     if (gOwnParticipantIndex != 0) {
-        mFlyerMarkers[a].mPosY = mFlyers[idx].mPosY - 0x18000;
+        mFlyerMarkers[markerIndex].mPosY = mFlyers[idx].mPosY - 0x18000;
     } else {
-        mFlyerMarkers[a].mPosY = mFlyers[idx].mPosY + 0x18000;
+        mFlyerMarkers[markerIndex].mPosY = mFlyers[idx].mPosY + 0x18000;
     }
-    RefreshTiltEaseState(a);
+    RefreshTiltEaseState(markerIndex);
 }
 
 void MultiFlyerShotScene::RefreshTiltEaseState(s32 markerIndex) {

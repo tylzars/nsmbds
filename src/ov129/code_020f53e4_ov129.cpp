@@ -30,12 +30,12 @@ static inline void func_020f53e4_v0_inline(void *destination, u16 data, u32 size
     MIi_CpuClear16(data, destination, size);
 }
 
-static inline s32 func_ov129_020f8484_inline1(s32 k) {
-    return gTouchRecords[k].mX;
+static inline s32 func_ov129_020f8484_inline1(s32 touchRecordIndex) {
+    return gTouchRecords[touchRecordIndex].mX;
 }
 
-static inline s32 func_ov129_020f8484_inline2(s32 k) {
-    return gTouchRecords[k].mY;
+static inline s32 func_ov129_020f8484_inline2(s32 touchRecordIndex) {
+    return gTouchRecords[touchRecordIndex].mY;
 }
 
 Process *CreateMultiCatcherScene(void) {

@@ -7,7 +7,7 @@ class RandomState;
 
 extern RandomState gTickSeededRandomState;
 
-void SetCaptureOutputEffect(u32 a);
+void SetCaptureOutputEffect(u32 effectType);
 
 void SetCaptureOutputFromLevel(u32 a);
 void InitRandomFromTicks(void);

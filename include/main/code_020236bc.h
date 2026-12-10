@@ -12,5 +12,5 @@ void func_020236bc(void);
 void NopAfterG3xInit(void);
 void ResetG3xAndSetIdentity(void);
 void InitG3xTextureBanksAndMatrix(void);
-void InitG3xAndG3d(u32 a);
-void SetCaptureOutputEffect(u32 a);
+void InitG3xAndG3d(u32 clearAlpha);
+void SetCaptureOutputEffect(u32 effectType);

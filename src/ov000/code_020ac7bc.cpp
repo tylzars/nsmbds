@@ -42,7 +42,7 @@ u32 TileContact::FindTopContacts(u32 requestFlags, s32 xShift) {
     Bounds *bounds;
     s32 boundsRight;
     s32 boundsTop;
-    u32 f;
+    u32 boundsValue;
     u32 boundsBottom;
     s32 verticalOverlap;
     u32 bumpKind;
@@ -101,10 +101,10 @@ u32 TileContact::FindTopContacts(u32 requestFlags, s32 xShift) {
         if (topSpan.z < (s32) boundsBottom) {
             goto next;
         }
-        f = bounds->mUnk_60;
-        if (f & 0x20000) {
+        boundsValue = bounds->mUnk_60;
+        if (boundsValue & 0x20000) {
             if (requestFlags & 0x100000) {
-                if (f != 0x20002) {
+                if (boundsValue != 0x20002) {
                     Vector coinTilePos;
                     coinTilePos.x = boundsLeft;
                     coinTilePos.y = bounds->mTopLeft.mY;
@@ -119,23 +119,23 @@ u32 TileContact::FindTopContacts(u32 requestFlags, s32 xShift) {
             if ((u8) (bounds->mOptionFlags & 0x80)) {
                 contactFlags |= 0x40;
             }
-            if ((requestFlags & 0x2002000) == 0x2002000 && (f & 0x1c0000)) {
+            if ((requestFlags & 0x2002000) == 0x2002000 && (boundsValue & 0x1c0000)) {
                 contactFlags = 0x20000000;
                 if (!(u8) (bounds->mOptionFlags & BOUNDS_OPTION_FLAG_NO_BUMP)) {
                     bumpKind = 1;
-                    if (f & 0x40000) {
+                    if (boundsValue & 0x40000) {
                         bumpKind = 0;
                     }
-                    if (f & 0x80000) {
+                    if (boundsValue & 0x80000) {
                         bumpKind = 2;
                     }
                     CreateTimedBumpAndAddScore((boundsLeft + boundsRight) >> 1, (boundsTop + (s32) boundsBottom) >> 1,
                                                3, bumpKind, GetOwnerGroup(), *mOwnerSlotPtr, 0);
                 }
             } else {
-                if ((f & 0x40000) && (requestFlags & 0x400000)) {
+                if ((boundsValue & 0x40000) && (requestFlags & 0x400000)) {
                     contactFlags |= 0x80000000;
-                } else if (f & 0x100000) {
+                } else if (boundsValue & 0x100000) {
                     if (requestFlags & 0x2000000) {
                         contactFlags |= 0x10000000;
                     } else if (requestFlags & 0x1000000) {
@@ -143,7 +143,7 @@ u32 TileContact::FindTopContacts(u32 requestFlags, s32 xShift) {
                     }
                 }
                 if ((requestFlags & 0xc0000000) == 0) {
-                    if ((f & 0x1000000) && mOwner != NULL && func_ov000_020ac7bc_inline1(mOwner)) {
+                    if ((boundsValue & 0x1000000) && mOwner != NULL && func_ov000_020ac7bc_inline1(mOwner)) {
                         verticalOverlap = topSpan.z - boundsTop;
                         bounds->mOwner->mPos.y += verticalOverlap;
                         if (((SlotPlayerState *) mOwner)->mUnk_778 & PLAYER_FLAG_GROUND_POUND_DIVE) {
@@ -174,9 +174,9 @@ u32 TileContact::FindTopContacts(u32 requestFlags, s32 xShift) {
         bounds = bounds->mNext;
     }
     if (hasContact != 0) {
-        s32 t = mPosition->y + 0x8000;
-        if (position.y >= t) {
-            position.y = t;
+        s32 positionYLimit = mPosition->y + 0x8000;
+        if (position.y >= positionYLimit) {
+            position.y = positionYLimit;
         }
         *mPosition = position;
     }

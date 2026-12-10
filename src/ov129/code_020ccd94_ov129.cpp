@@ -244,7 +244,7 @@ BOOL UnkStruct_020ccd94::TryAssignRanksAndStartRankTimer() {
         if (differentRankCount == 0) {
             mIsAllTied = 1;
         }
-        return 1;
+        return TRUE;
     }
     for (s32 i = 0; i < 4; i++) {
         if (GetParticipantByte(i, mRankTimerDoneByte.mUnk_04) == 0 && (gParticipantFlags[i] & 2) != 0) {
@@ -275,7 +275,7 @@ BOOL UnkStruct_020ccd94::TryAssignRanksAndStartRankTimer() {
     }
     mNextRank += rankedCount;
     if (pendingCount != 0) {
-        return 0;
+        return FALSE;
     }
     for (s32 i = 0; i < 4; i++) {
         if (mRankByPlayer[i] == 255 && (gParticipantFlags[i] & 2) != 0) {
@@ -292,7 +292,7 @@ BOOL UnkStruct_020ccd94::TryAssignRanksAndStartRankTimer() {
     if (notFirstCount == 0) {
         mIsAllTied = 1;
     }
-    return 1;
+    return TRUE;
 }
 
 void UnkStruct_020ccd94::ResetScroll() {

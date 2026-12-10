@@ -124,11 +124,11 @@ BOOL MultiSceneStateMachine::DoAllPlayersHaveFlag() {
     for (i = 0; i < 4; i++) {
         if (gParticipantFlags[i] & 2) {
             if ((GetParticipantByte(i, mReservedByte.mUnk_04) & 64) == 0) {
-                return 0;
+                return FALSE;
             }
         }
     }
-    return 1;
+    return TRUE;
 }
 
 void MultiSceneStateMachine::SetReservedByte(s8 value) {
@@ -540,12 +540,12 @@ BOOL MultiSceneStateMachine::TryLatchSceneAllowsFinish() {
         if (gLiveScene != 0) {
             if (gLiveScene->TryAllowSceneFinish(mState) != 0) {
                 mSceneAllowsFinishLatch = 1;
-                return 1;
+                return TRUE;
             }
         }
-        return 0;
+        return FALSE;
     }
-    return 1;
+    return TRUE;
 }
 
 void MultiSceneStateMachine::DrawAlternatingEntryIfSyncBitNotSet() {
@@ -558,8 +558,8 @@ void MultiSceneStateMachine::DrawAlternatingEntryIfSyncBitNotSet() {
     gLiveScene->DrawAlternatingEntry(224, 160);
 }
 
-void SetKindLayer(s32 a) {
-    gKindLayer = a;
+void SetKindLayer(s32 kindLayer) {
+    gKindLayer = kindLayer;
 }
 
 void SetupCaptureForSubBgBanks(void) {

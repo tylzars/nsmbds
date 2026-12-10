@@ -15,30 +15,30 @@ FileSlot::FileSlot() {
     mReferenceCount = 0;
     mId = 0xffff;
     mUnk_0a = 0;
-    mHeap = 0;
-    mData = 0;
+    mHeap = NULL;
+    mData = NULL;
 }
 
 FileSlot::~FileSlot() {
     mId = 0xffff;
     mReferenceCount = 0;
-    if (mData != 0) {
+    if (mData != NULL) {
         FreeSlotHeapBlock(this);
-        mHeap = 0;
-        mData = 0;
+        mHeap = NULL;
+        mData = NULL;
         mSize = 0;
     }
 }
 
-void *FileSlot::func_0200a234(u32 a, u32 b) {
-    if (b == 1) {
-        mData = LoadCompressedFileToHeap(a);
+void *FileSlot::func_0200a234(u32 fileId, u32 loadMode) {
+    if (loadMode == 1) {
+        mData = LoadCompressedFileToHeap(fileId);
     } else {
-        mData = LoadFileToHeapAndStoreCache(a);
+        mData = LoadFileToHeapAndStoreCache(fileId);
     }
-    if (mData != 0) {
-        mId = a;
-        mUnk_0a = b;
+    if (mData != NULL) {
+        mId = fileId;
+        mUnk_0a = loadMode;
         mHeap = gCurrentHeap;
         mSize = GetHeapBlockSize(gCurrentHeap, (s32) mData);
         DC_StoreRange(mData, mSize);

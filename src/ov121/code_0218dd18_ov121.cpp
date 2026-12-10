@@ -19,14 +19,14 @@ s32 IronBallStarter::TryInitOnCreate() {
 // If the tile at the position has bit 0x10000: sets the start request of the first IronBall with the same group id.
 BOOL IronBallStarter::AdvanceNormalState() {
     if (GetTileValueAtFixedPos(mPos.x, mPos.y) & 0x10000) {
-        IronBall *p = (IronBall *) FindNextObjectOfKind(PROCESS_KIND_IRON_BALL, NULL);
-        while (p != NULL) {
-            if (mUnk_3f3 == p->mGroupId) {
-                p->mStartRequested = 1;
+        IronBall *ironBall = (IronBall *) FindNextObjectOfKind(PROCESS_KIND_IRON_BALL, NULL);
+        while (ironBall != NULL) {
+            if (mUnk_3f3 == ironBall->mGroupId) {
+                ironBall->mStartRequested = 1;
                 RequestEndAndAdjustEntry(0);
                 return TRUE;
             }
-            p = (IronBall *) FindNextObjectOfKind(PROCESS_KIND_IRON_BALL, p);
+            ironBall = (IronBall *) FindNextObjectOfKind(PROCESS_KIND_IRON_BALL, ironBall);
         }
     }
     RequestEndIfOutOfBounds(0);

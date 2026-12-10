@@ -11,15 +11,15 @@
 #include "code_02062f5c.h"
 #include "code_01ff9010.h"
 
-void SetCaptureOutputEffect(u32 a) {
+void SetCaptureOutputEffect(u32 effectType) {
     if (gIsSoundEngineReady == 0) {
         return;
     }
-    NNS_SndCaptureChangeOutputEffect(a);
-    gGuardedCaptureOutputEffect = a;
+    NNS_SndCaptureChangeOutputEffect(effectType);
+    gGuardedCaptureOutputEffect = effectType;
 }
 
-void InitG3xAndG3d(u32 a) {
+void InitG3xAndG3d(u32 clearAlpha) {
     NNS_G3dGeUseFastDma(1);
     NNS_G3dGeFlushBuffer();
     G3X_Init();
@@ -29,7 +29,7 @@ void InitG3xAndG3d(u32 a) {
     reg_G3X_DISP3DCNT = (reg_G3X_DISP3DCNT & ~0x3000) | 0x10;
     reg_G3X_DISP3DCNT = (reg_G3X_DISP3DCNT & ~0x3000) | 8;
     reg_G3X_DISP3DCNT = reg_G3X_DISP3DCNT & 0xcfdf;
-    G3X_SetClearColor(0, a, 0x7fff, 63, 0);
+    G3X_SetClearColor(0, clearAlpha, 0x7fff, 63, 0);
     reg_G3_VIEWPORT = 0xbfff0000;
     func_02062f5c(0x579, 0xf09, 0x1555, 0x1000, 0x3e8000, 0x1000, 1, 0);
     reg_G3_MTX_STORE = 0;

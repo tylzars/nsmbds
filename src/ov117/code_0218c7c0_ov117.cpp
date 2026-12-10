@@ -18,11 +18,11 @@ Process *CreateIDokanYajirushi(void) {
     return new IDokanYajirushi;
 }
 
-BOOL IDokanYajirushi::AdvanceHandlerFuncIfNotNull(s32 a) {
+BOOL IDokanYajirushi::AdvanceHandlerFuncIfNotNull(s32 funcArgument) {
     if (mHandlerFunc == 0) {
         return TRUE;
     }
-    return (this->*mHandlerFunc)(a);
+    return (this->*mHandlerFunc)(funcArgument);
 }
 
 s32 IDokanYajirushi::TryInitOnCreate() {

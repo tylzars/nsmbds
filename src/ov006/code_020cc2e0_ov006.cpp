@@ -76,22 +76,22 @@ s32 SoundStartScene::AdvanceOnExecute() {
     switch (mSelectedIndex) {
         case 0: {
             MoveIndexByRightLeftRepeat(&mFirstIndex, 0x70);
-            u16 a = data_02087650[data_02087634].mPressedBits;
-            if ((a & 2) != 0) {
+            u16 pressedBits = data_02087650[data_02087634].mPressedBits;
+            if ((pressedBits & 2) != 0) {
                 StopSeqAndAllSeqArcSlots();
-            } else if ((a & 1) != 0) {
+            } else if ((pressedBits & 1) != 0) {
                 StartSeqUnlessCurrent(mFirstIndex, 0);
             }
             break;
         }
         case 1: {
             MoveIndexByRightLeftRepeat(&mSecondIndex, 0x1c3);
-            u16 a = data_02087650[data_02087634].mPressedBits;
-            if ((a & 2) != 0) {
+            u16 pressedBits = data_02087650[data_02087634].mPressedBits;
+            if ((pressedBits & 2) != 0) {
                 StopSeqAndAllSeqArcSlots();
-            } else if ((a & 1) != 0) {
+            } else if ((pressedBits & 1) != 0) {
                 StartSoundId(mSecondIndex, 0);
-            } else if ((a & 0x400) != 0) {
+            } else if ((pressedBits & 0x400) != 0) {
                 StartSoundIdStacked(mSecondIndex, 0);
             }
             break;
