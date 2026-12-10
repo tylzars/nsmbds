@@ -43,7 +43,7 @@ Process *CreateRiderStartedQuad(void) {
     return new RiderStartedQuad();
 }
 
-BOOL RiderStartedQuad::SetCurrentFunc(Unk02182454FnA newFunc, s32 funcArgument) {
+BOOL RiderStartedQuad::SetCurrentFunc(RiderStartedQuadFn newFunc, s32 funcArgument) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
             mCurrentFuncStep = -1;

@@ -23,7 +23,7 @@ Process *CreateTimedBump(void) {
     return new TimedBump();
 }
 
-BOOL TimedBump::SetCurrentFunc(Unk020d5240Fn newFunc, u8 slot) {
+BOOL TimedBump::SetCurrentFunc(TimedBumpFn newFunc, u8 slot) {
     if (mCurrentFuncs[slot] != newFunc) {
         if (mCurrentFuncs[slot] != 0) {
             mCurrentFuncSteps[slot] = -1;

@@ -8,7 +8,7 @@ class Togepuku;
 class TogepukuCreator;
 
 typedef BOOL (Togepuku::*TogepukuFn)();
-typedef BOOL (TogepukuCreator::*Unk021737bcFn)();
+typedef BOOL (TogepukuCreator::*TogepukuCreatorFn)();
 
 // Togepuku: toge is Japanese for a spike.
 class Togepuku : public ReactiveObject {
@@ -49,9 +49,9 @@ public:
     BOOL AdvanceCreateWhileInRect();
     s32 CreateChildAtViewEdge(ReactiveObject *a);
     void AdvanceCurrentFunc();
-    BOOL SetCurrentFunc(Unk021737bcFn a);
+    BOOL SetCurrentFunc(TogepukuCreatorFn a);
 
-    /* 3f4 */ Unk021737bcFn mCurrentFunc;
+    /* 3f4 */ TogepukuCreatorFn mCurrentFunc;
     /* 3fc */ s32 mChildId;
     /* 400 */ u16 mCreateTimer;
     /* 402 */ u8 mRectId;

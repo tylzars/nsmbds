@@ -13,8 +13,8 @@
 
 class Kuruma4;
 
-typedef void (Kuruma4::*Unk02188054Fn)();
-typedef BOOL (Kuruma4::*Unk02188054FnA)(s32);
+typedef void (Kuruma4::*Kuruma4VoidNoArgFn)();
+typedef BOOL (Kuruma4::*Kuruma4Fn)(s32);
 
 void LoadWTutaNsbtx(void);
 
@@ -58,7 +58,7 @@ public:
     void UpdateAnglePerCallFromRider();
     void ReduceAnglePerCallTowardZero();
     void AdvanceCurrentFunc(s32 a);
-    BOOL SetCurrentFunc(Unk02188054FnA a, s32 b);
+    BOOL SetCurrentFunc(Kuruma4Fn a, s32 b);
     void FlushBufferAndDrawWithModel();
     void NopDraw();
     void AddLinesToList();
@@ -77,8 +77,8 @@ public:
     /* 3f4 */ ModelRender mKuruma4Nsbmd;
     /* 484 */ ThreePartQuad mKurumaLiftNsbtx;
     /* 4b8 */ Kuruma4Line mLines[4];
-    /* 6e8 */ Unk02188054Fn mDrawFunc;
-    /* 6f0 */ Unk02188054FnA mCurrentFunc;
+    /* 6e8 */ Kuruma4VoidNoArgFn mDrawFunc;
+    /* 6f0 */ Kuruma4Fn mCurrentFunc;
     /* 6f8 */ TileFollower mTileFollower;
     /* 76c */ Vector mHomePos;
     /* 77c */ s32 mFlagGated;
@@ -90,7 +90,7 @@ public:
 
 class Barrel;
 
-typedef BOOL (Barrel::*Unk0218821cFn)(s32);
+typedef BOOL (Barrel::*BarrelFn)(s32);
 
 class Barrel : public ReactiveObject {
 public:
@@ -110,10 +110,10 @@ public:
     BOOL AdvanceTinyRiderAtSurfaceState(s32 a);
     BOOL AdvanceFollowSurfaceState(s32 a);
     BOOL TryUpdateRiderPower();
-    void SetCurrentFunc(Unk0218821cFn a, s32 b);
+    void SetCurrentFunc(BarrelFn a, s32 b);
 
     /* 3f4 */ ModelRender mBarrelNsbmd;
-    /* 484 */ Unk0218821cFn mCurrentFunc;
+    /* 484 */ BarrelFn mCurrentFunc;
     /* 48c */ s16 mCurrentFuncStep;
     /* 48e */ u8 pad_48e[2];
     /* 490 */ s32 mSurfaceY;

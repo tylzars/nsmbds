@@ -51,7 +51,7 @@ BOOL RockingMushroom::TryCreateModelsOrLocateTexture() {
     return mDrawer.TryLocateTextures(mTextureTableIndex);
 }
 
-BOOL RockingMushroom::SetCurrentFunc(Unk02184c9cFn newFunc, s32 b) {
+BOOL RockingMushroom::SetCurrentFunc(RockingMushroomFn newFunc, s32 b) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
             mCurrentFuncStep = -1;

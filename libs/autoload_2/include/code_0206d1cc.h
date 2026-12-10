@@ -7,12 +7,12 @@
 extern "C" {
 #endif
 
-typedef struct Unk0206d1cc {
+typedef struct PMiWork {
     /* 00 */ volatile s32 mUnk_00;
     /* 04 */ PMCallback mUnk_04;
     /* 08 */ void *mUnk_08;
     /* 0c */ u32 *mUnk_0c;
-} Unk0206d1cc;
+} PMiWork;
 
 typedef struct Unk0206d2c4 {
     /* 00 */ u16 mUnk_00;

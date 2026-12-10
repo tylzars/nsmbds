@@ -26,7 +26,7 @@ Process *CreateBombMenbo(void) {
     return new BombMenbo;
 }
 
-BOOL BombMenbo::SetCurrentFunc(Unk02143b04Fn newFunc) {
+BOOL BombMenbo::SetCurrentFunc(BombMenboFn newFunc) {
     if (mCurrentFunc != 0) {
         mCurrentFuncStep = -1;
         (this->*mCurrentFunc)();

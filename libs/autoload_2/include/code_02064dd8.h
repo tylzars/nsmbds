@@ -71,14 +71,13 @@ typedef struct OSThread {
     /* bc */ u32 mUnk_bc;
 } OSThread;
 
-
-typedef struct Unk020942b4 {
+typedef struct OSThreadInfo {
     /* 00 */ u16 mUnk_00;
     /* 02 */ u16 mUnk_02;
     /* 04 */ OSThread *mUnk_04;
     /* 08 */ OSThread *mUnk_08;
     /* 0c */ void (*mUnk_0c)(OSThread *, OSThread *);
-} Unk020942b4;
+} OSThreadInfo;
 
 u32 OS_GetThreadParameter(OSThread *a);
 void OS_SetThreadParameter(OSThread *a, u32 b);

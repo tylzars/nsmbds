@@ -25,7 +25,7 @@ public:
     /* 04 */ Vector mPos;
 };
 
-struct Unk0212db78A {
+struct CharacterModelSet {
     /* 00 */ ModelRender *mUnk_00;
     /* 04 */ ModelRender *mUnk_04[4];
 };
@@ -105,7 +105,7 @@ public:
     /* 024 */ NNSG3dAnmObj *mPartAnimationObject;
     /* 028 */ FrameCounter mBodyFrameCounter;
     /* 034 */ FrameCounter mOverlayFrameCounter;
-    /* 040 */ Unk0212db78A mModelSets[2];
+    /* 040 */ CharacterModelSet mModelSets[2];
     /* 068 */ FrameCounter mPartFrameCounter;
     /* 074 */ CapModel mCapModel;
     /* 138 */ ShellModel mShellModel;

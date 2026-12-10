@@ -20,7 +20,7 @@ class PendulumPlatform;
 
 typedef void (SunaSurface::*SunaSurfaceFn)();
 typedef void (HeightBump::*Unk0218629cFn)();
-typedef BOOL (PendulumPlatform::*Unk02188aacFn)(s32);
+typedef BOOL (PendulumPlatform::*PendulumPlatformFn)(s32);
 
 struct Unk02185fc8A {
     u32 mUnk_00 : 24;
@@ -173,7 +173,7 @@ public:
     void UpdateAngleFromPhase();
     s32 ComputeRiderInputs(s32 *a, s32 *b, s32 *c);
     void AdvanceCurrentFunc(s32 a);
-    BOOL SetCurrentFunc(Unk02188aacFn a, s32 b);
+    BOOL SetCurrentFunc(PendulumPlatformFn a, s32 b);
     void SetRenderObjectCallback(NNSG3dSbcCallBackFunc a);
     void SetRenderObjectUser(void *a);
     BOOL AdvanceRiderDriven(s32 a);
@@ -184,7 +184,7 @@ public:
     /* 4a8 */ StraightLine mLine;
     /* 504 */ TileFollower mTileFollower;
     /* 578 */ Rotation mNodeRotation;
-    /* 584 */ Unk02188aacFn mCurrentFunc;
+    /* 584 */ PendulumPlatformFn mCurrentFunc;
     /* 58c */ s32 mUnk_58c;
     /* 590 */ s16 mPhase;
     /* 592 */ s16 mPhasePerCall;

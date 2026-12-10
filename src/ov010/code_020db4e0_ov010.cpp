@@ -24,7 +24,7 @@ Process *CreateVerticalQuadMover(void) {
     return new VerticalQuadMover();
 }
 
-BOOL VerticalQuadMover::SetCurrentFunc(Unk02125918Fn newFunc, s32 funcArgument) {
+BOOL VerticalQuadMover::SetCurrentFunc(VerticalQuadMoverFn newFunc, s32 funcArgument) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
             mCurrentFuncStep = -1;

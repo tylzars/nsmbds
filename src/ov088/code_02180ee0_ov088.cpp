@@ -65,7 +65,7 @@ BOOL WNegi::TryCreateModelsOrLocateTexture() {
     return mQuadDrawer.mTextureHolder.TryLocateObjLiftBlockTexture();
 }
 
-BOOL WNegi::SetCurrentFunc(Unk0218258cFnA newFunc, s32 funcArgument) {
+BOOL WNegi::SetCurrentFunc(WNegiFn newFunc, s32 funcArgument) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
             mCurrentFuncStep = -1;

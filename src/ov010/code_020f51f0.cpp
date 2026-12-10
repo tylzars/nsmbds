@@ -24,7 +24,7 @@ void NopPartQuadBarUndersideContact(void) {}
 
 void NopPartQuadBarSideContact(void) {}
 
-BOOL TiledPartQuadBar::SetCurrentFunc(Unk021270c8Fn newFunc, s32 handlerArg) {
+BOOL TiledPartQuadBar::SetCurrentFunc(TiledPartQuadBarFn newFunc, s32 handlerArg) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
             mCurrentFuncStep = -1;

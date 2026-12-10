@@ -27,7 +27,7 @@ BOOL WRift::TryCreateModelsOrLocateTexture() {
     return mModels[1].InitModelRenderObject(FindSlotFileData(FILE_ENEMY_W_RIFT_NSBMD), 0, 0) != 0;
 }
 
-BOOL WRift::SetCurrentFunc(Unk021487fcFn newFunc, s32 funcArgument) {
+BOOL WRift::SetCurrentFunc(WRiftFn newFunc, s32 funcArgument) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
             mCurrentFuncStep = -1;

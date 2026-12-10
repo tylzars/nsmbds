@@ -62,7 +62,7 @@ void PendulumPlatform::SetRenderObjectCallback(NNSG3dSbcCallBackFunc sbcCallback
     mWNegiNsbmd.SetRenderObjectCallback(sbcCallback, 0, 6, 2);
 }
 
-BOOL PendulumPlatform::SetCurrentFunc(Unk02188aacFn newFunc, s32 funcArgument) {
+BOOL PendulumPlatform::SetCurrentFunc(PendulumPlatformFn newFunc, s32 funcArgument) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
             mCurrentFuncStep = -1;

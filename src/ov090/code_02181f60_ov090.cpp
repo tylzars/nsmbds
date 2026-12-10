@@ -144,7 +144,7 @@ BOOL PulsingMushroom::TryCreateModelsOrLocateTexture() {
     return mDrawer.TryLocateTextures();
 }
 
-BOOL PulsingMushroom::SetCurrentFunc(Unk02185244Fn newFunc, s32 funcArg) {
+BOOL PulsingMushroom::SetCurrentFunc(PulsingMushroomFn newFunc, s32 funcArg) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
             mCurrentFuncStep = -1;

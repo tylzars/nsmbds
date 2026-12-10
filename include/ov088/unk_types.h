@@ -14,8 +14,8 @@ class MirroredLinePair;
 class AJiku;
 
 typedef void (MirroredLinePair::*MirroredLinePairFn)();
-typedef void (AJiku::*Unk021821b4Fn)();
-typedef BOOL (AJiku::*Unk021821b4FnA)(s32);
+typedef void (AJiku::*AJikuVoidNoArgFn)();
+typedef BOOL (AJiku::*AJikuFn)(s32);
 
 struct CreationParamFields {
     u32 mUnk_00 : 4;
@@ -121,14 +121,14 @@ public:
     void RemoveLinesFromList();
     void InitLines();
     void AdvanceCurrentFunc(s32 a);
-    BOOL SetCurrentFunc(Unk021821b4FnA a, s32 b);
+    BOOL SetCurrentFunc(AJikuFn a, s32 b);
     void FlushBufferAndDrawWithModel();
     void NopDraw();
 
     /* 3f4 */ ModelRender mAJikuNsbmd;
     /* 484 */ ThreePartQuad mWheelLiftNsbtx;
-    /* 4b8 */ Unk021821b4Fn mDrawFunc;
-    /* 4c0 */ Unk021821b4FnA mCurrentFunc;
+    /* 4b8 */ AJikuVoidNoArgFn mDrawFunc;
+    /* 4c0 */ AJikuFn mCurrentFunc;
     /* 4c8 */ AngleLine mLines[4];
     /* 688 */ s32 mFlagGated;
     /* 68c */ s16 mAnglePerCall;
@@ -196,8 +196,8 @@ public:
 };
 
 class RiderStartedQuad;
-typedef void (RiderStartedQuad::*Unk02182454Fn)();
-typedef BOOL (RiderStartedQuad::*Unk02182454FnA)(s32);
+typedef void (RiderStartedQuad::*RiderStartedQuadVoidNoArgFn)();
+typedef BOOL (RiderStartedQuad::*RiderStartedQuadFn)(s32);
 
 struct RiderStartedQuadVelocity {
     /* 00 */ s32 mVelocityX;
@@ -220,12 +220,12 @@ public:
     BOOL AdvanceHiddenState(s32 a);
     BOOL TryCombineRiderPushedSideBit();
     void AdvanceCurrentFunc(s32 a);
-    BOOL SetCurrentFunc(Unk02182454FnA a, s32 b);
+    BOOL SetCurrentFunc(RiderStartedQuadFn a, s32 b);
 
     /* 430 */ AngleLine mLine;
     /* 4a0 */ Vector mDrawOffset;
-    /* 4b0 */ Unk02182454FnA mCurrentFunc;
-    /* 4b8 */ Unk02182454Fn mDrawFunc;
+    /* 4b0 */ RiderStartedQuadFn mCurrentFunc;
+    /* 4b8 */ RiderStartedQuadVoidNoArgFn mDrawFunc;
     /* 4c0 */ Vector mHomePos;
     /* 4d0 */ s32 mLength;
     /* 4d4 */ s32 mFlagGated;
@@ -236,7 +236,7 @@ public:
 };
 
 class WNegi;
-typedef BOOL (WNegi::*Unk0218258cFnA)(s32);
+typedef BOOL (WNegi::*WNegiFn)(s32);
 
 extern const s16 gWNegiAnglesPerCall[2][4];
 extern const s16 gWNegiFollowerSpeeds[2][4];
@@ -278,7 +278,7 @@ public:
     void CarryFlaggedPlayers();
     void RecordSlotCarried(u32 a);
     void AdvanceCurrentFunc(s32 a);
-    BOOL SetCurrentFunc(Unk0218258cFnA a, s32 b);
+    BOOL SetCurrentFunc(WNegiFn a, s32 b);
     void ResolveSideContact(ReactiveObject *b, Bounds *c);
     void RecordContactAndCarriedSlot(ReactiveObject *b);
 
@@ -291,7 +291,7 @@ public:
     /* 668 */ Vector mPrevPos;
     /* 678 */ u8 mIsSlotCarried[2];
     /* 67a */ u8 pad_67a[2];
-    /* 67c */ Unk0218258cFnA mCurrentFunc;
+    /* 67c */ WNegiFn mCurrentFunc;
     /* 684 */ s16 mAnglePerCall;
     /* 686 */ s16 mNodeAngleZ;
     /* 688 */ s8 mCurrentFuncStep;

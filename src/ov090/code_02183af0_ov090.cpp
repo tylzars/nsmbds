@@ -236,7 +236,7 @@ BOOL TiltingMushroom::TryCreateModelsOrLocateTexture() {
     return mCap.mCapDrawer.TryLocateTextureByTableIndex(2);
 }
 
-BOOL TiltingMushroom::SetCurrentFunc(Unk021854d4Fn newFunc, s32 funcArgument) {
+BOOL TiltingMushroom::SetCurrentFunc(TiltingMushroomFn newFunc, s32 funcArgument) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
             mCurrentFuncStep = -1;

@@ -34,7 +34,7 @@ Process *CreateIYukidama(void) {
     return new IYukidama;
 }
 
-BOOL IYukidama::SetCurrentFunc(Unk0217b93cFn newFunc, s32 funcArgument) {
+BOOL IYukidama::SetCurrentFunc(IYukidamaFn newFunc, s32 funcArgument) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
             mCurrentFuncStep = -1;

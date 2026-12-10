@@ -43,7 +43,7 @@ public:
 };
 
 class TiledPartQuadBar;
-typedef BOOL (TiledPartQuadBar::*Unk021270c8Fn)(s32);
+typedef BOOL (TiledPartQuadBar::*TiledPartQuadBarFn)(s32);
 
 class TiledPartQuadBar : public ReactiveObject {
 public:
@@ -57,7 +57,7 @@ public:
     BOOL AdvanceMoveAndShorten(s32 a);
     BOOL AdvanceEndTimerAlternateOffset(s32 a);
     BOOL AdvanceRotateAndAccelerate(s32 a);
-    BOOL SetCurrentFunc(Unk021270c8Fn a, s32 b);
+    BOOL SetCurrentFunc(TiledPartQuadBarFn a, s32 b);
 
     /* 3f4 */ PartQuadBar mPartQuadBar;
     /* 5e0 */ Bounds mBounds;
@@ -65,7 +65,7 @@ public:
     /* 65c */ Vector mHomePos;
     /* 66c */ s32 mDrawOffsetX;
     /* 670 */ s32 mOffsetTileCount;
-    /* 674 */ Unk021270c8Fn mCurrentFunc;
+    /* 674 */ TiledPartQuadBarFn mCurrentFunc;
     /* 67c */ s16 mCurrentFuncStep;
     /* 67e */ u8 pad_67e[2];
     /* 680 */ s32 mLengthInTiles;

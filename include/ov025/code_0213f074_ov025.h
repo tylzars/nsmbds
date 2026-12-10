@@ -12,7 +12,7 @@ struct ProcessKindRecord;
 #define GESSO_HISTORY_LENGTH 0x30
 class Gesso;
 
-typedef BOOL (Gesso::*Unk0213f074Fn)(s32);
+typedef BOOL (Gesso::*GessoFn)(s32);
 
 class SlotPlayer;
 
@@ -45,10 +45,10 @@ public:
     BOOL AdvanceSink(s32 a);
     BOOL AdvanceGrowIn(s32 a);
     void AdvanceCurrentFunc(s32 a);
-    BOOL SetCurrentFunc(Unk0213f074Fn a, s32 b);
+    BOOL SetCurrentFunc(GessoFn a, s32 b);
 
     /* 3f4 */ ModelRenderAnimation mGessoNsbmdAndNsbca[5];
-    /* 73c */ Unk0213f074Fn mCurrentFunc;
+    /* 73c */ GessoFn mCurrentFunc;
     /* 744 */ ColliderParams mColliderParams;
     /* 760 */ Collider mSegmentColliders[5];
     /* ad0 */ Vector mChildStartPos;

@@ -26,7 +26,7 @@ BOOL BalanceA::TryCreateModelsOrLocateTexture() {
     return mBalanceANsbmd.InitModelRenderObject(FindSlotFileData(FILE_ENEMY_BALANCEA_NSBMD), 0, 0) != 0;
 }
 
-BOOL BalanceA::SetCurrentFunc(Unk02148934Fn newFunc, s32 funcArgument) {
+BOOL BalanceA::SetCurrentFunc(BalanceAFn newFunc, s32 funcArgument) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
             mCurrentFuncStep = -1;

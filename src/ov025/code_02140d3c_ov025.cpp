@@ -33,7 +33,7 @@ BOOL GessoChild::TryCreateModelsOrLocateTexture() {
     return mGessoNsbmdAndNsbca.TryInitModelAndAnm(modelFileData, animationFileData, 0, 0, 0) != 0;
 }
 
-BOOL GessoChild::SetCurrentFunc(Unk02140d3cFn newFunc) {
+BOOL GessoChild::SetCurrentFunc(GessoChildFn newFunc) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
             mCurrentFuncStep = -1;

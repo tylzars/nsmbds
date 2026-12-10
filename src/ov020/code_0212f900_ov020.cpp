@@ -52,7 +52,7 @@ BOOL DamagingEdgeMover::TryCreateModelsOrLocateTexture() {
     return mNinePartTextureParts->TryLocateAllNinePartQuadTexture();
 }
 
-BOOL DamagingEdgeMover::SetCurrentFunc(Unk021330a4Fn newFunc, s32 funcArgument) {
+BOOL DamagingEdgeMover::SetCurrentFunc(DamagingEdgeMoverFn newFunc, s32 funcArgument) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
             mCurrentFuncStep = -1;

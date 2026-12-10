@@ -11,7 +11,7 @@ struct ProcessKindRecord;
 
 class VPakkun;
 
-typedef BOOL (VPakkun::*Unk02143a00Fn)(s32);
+typedef BOOL (VPakkun::*VPakkunFn)(s32);
 
 class VPakkun : public ReactiveObject {
 public:
@@ -40,7 +40,7 @@ public:
     BOOL AdvanceRotateToFacing();
     void RefreshFacingAndYaw();
     void AdvanceCurrentFuncOrDefault(s32 a);
-    BOOL SetCurrentFunc(Unk02143a00Fn a, s32 b);
+    BOOL SetCurrentFunc(VPakkunFn a, s32 b);
     BOOL AdvanceBurstAndRequestEnd(s32 a);
     BOOL AdvanceReverseMoveAndAnimation(s32 a);
     BOOL AdvanceRotateAndAddProjectiles(s32 a);
@@ -48,7 +48,7 @@ public:
     BOOL AdvanceHoldThenForwardMove(s32 a);
 
     /* 3f4 */ ModelRenderAnimation mVPakkunNsbmdAndNsbca;
-    /* 49c */ Unk02143a00Fn mCurrentFunc;
+    /* 49c */ VPakkunFn mCurrentFunc;
     /* 4a4 */ Vector mUnk_4a4;
     /* 4b4 */ Vector mUnk_4b4;
     /* 4c4 */ PlaneVector mUnk_4c4;

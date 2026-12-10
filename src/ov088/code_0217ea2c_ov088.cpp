@@ -67,7 +67,7 @@ void AJiku::FlushBufferAndDrawWithModel() {
     mAJikuNsbmd.DrawWithScale(&mScale);
 }
 
-BOOL AJiku::SetCurrentFunc(Unk021821b4FnA newFunc, s32 funcArgument) {
+BOOL AJiku::SetCurrentFunc(AJikuFn newFunc, s32 funcArgument) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
             mCurrentFuncStep = -1;

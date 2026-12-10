@@ -33,7 +33,7 @@ BOOL BigIronBall::TryCreateModelsOrLocateTexture() {
     return TRUE;
 }
 
-BOOL BigIronBall::SetCurrentFunc(Unk0218e0e4Fn newFunc) {
+BOOL BigIronBall::SetCurrentFunc(BigIronBallFn newFunc) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
             mCurrentFuncStep = -1;

@@ -74,7 +74,7 @@ extern const TileBoundsRecord gMetCeilingSlideTopBounds;
 extern const ColliderParams gMetColliderParams;
 
 class TogeMetBody;
-typedef BOOL (TogeMetBody::*Unk021792e4Fn)(s32);
+typedef BOOL (TogeMetBody::*TogeMetBodyFn)(s32);
 
 class Collider;
 
@@ -96,10 +96,10 @@ public:
     BOOL ReverseCrawlAndTurn(s32 a);
     BOOL AdvanceCrawl(s32 a);
     void AdvanceCurrentFunc(s32 a);
-    BOOL SetCurrentFunc(Unk021792e4Fn a, s32 b);
+    BOOL SetCurrentFunc(TogeMetBodyFn a, s32 b);
 
     /* 3f4 */ ModelRenderAnimation mTogeMetBodyNsbmdAndMetNsbca;
-    /* 49c */ Unk021792e4Fn mCurrentFunc;
+    /* 49c */ TogeMetBodyFn mCurrentFunc;
     /* 4a4 */ Vector mCrawlPos;
     /* 4b4 */ PlaneVector mPathPoints[64];
     /* 7b4 */ s32 mDirectionSign;

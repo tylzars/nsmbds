@@ -2,4 +2,4 @@
 #include "code_0206c170.h"
 
 u16 micInitialized;
-Unk020961b4 micWork;
+MICWork micWork;

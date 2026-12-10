@@ -21,7 +21,7 @@ OSThread *OS_SelectThread(void) {
 void OSi_RescheduleThread(void) {
     OSThread *a;
     OSThread *b;
-    Unk020942b4 *c;
+    OSThreadInfo *c;
 
     c = &data_020942b4;
     if (OSi_RescheduleCount != 0) {

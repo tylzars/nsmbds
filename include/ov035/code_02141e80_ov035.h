@@ -11,8 +11,8 @@ struct ProcessKindRecord;
 class BombMenbo;
 class Bakudan;
 
-typedef BOOL (BombMenbo::*Unk02143b04Fn)();
-typedef BOOL (Bakudan::*Unk02143c2cFn)(s32);
+typedef BOOL (BombMenbo::*BombMenboFn)();
+typedef BOOL (Bakudan::*BakudanFn)(s32);
 
 class Collider;
 
@@ -41,10 +41,10 @@ public:
     BOOL AdvanceFlipFacingYawThenEnterState();
     BOOL func_ov035_02142944();
     BOOL AdvanceCurrentFunc();
-    BOOL SetCurrentFunc(Unk02143b04Fn a);
+    BOOL SetCurrentFunc(BombMenboFn a);
 
     /* 3f4 */ ModelRenderAnimation mBombMenboNsbmdAndNsbca;
-    /* 49c */ Unk02143b04Fn mCurrentFunc;
+    /* 49c */ BombMenboFn mCurrentFunc;
     /* 4a4 */ Vector mUnk_4a4;
     /* 4b4 */ u8 mUnk_4b4;
     /* 4b5 */ u8 mHitSideContact;
@@ -79,12 +79,12 @@ public:
     void func_ov035_02143484();
     BOOL AdvanceFallWithRipple(s32 a);
     void AdvanceCurrentFunc(s32 a);
-    BOOL SetCurrentFunc(Unk02143c2cFn a, s32 b);
+    BOOL SetCurrentFunc(BakudanFn a, s32 b);
 
     /* 3f4 */ ModelRenderAnimation mBakudanNsbmdAndNsbca;
     /* 49c */ AnimationHolderBase mBakudanNsbtp;
     /* 4b4 */ u8 pad_4b4[8];
-    /* 4bc */ Unk02143c2cFn mCurrentFunc;
+    /* 4bc */ BakudanFn mCurrentFunc;
     /* 4c4 */ s32 mUnk_4c4;
     /* 4c8 */ s16 mCurrentFuncStep;
     /* 4ca */ u8 pad_4ca[2];

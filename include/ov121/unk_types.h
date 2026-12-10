@@ -5,7 +5,7 @@
 #include "main/code_02018fb8.h"
 
 class IronBall;
-typedef BOOL (IronBall::*Unk0218dfbcFn)();
+typedef BOOL (IronBall::*IronBallFn)();
 
 class IronBall : public ReactiveObject {
 public:
@@ -20,10 +20,10 @@ public:
     BOOL func_ov121_0218cd6c();
     void RefreshSpeedFromSlope();
     void AdvanceCurrentFunc();
-    BOOL SetCurrentFunc(Unk0218dfbcFn a);
+    BOOL SetCurrentFunc(IronBallFn a);
 
     /* 3f4 */ ModelRender mIronBallNsbmd;
-    /* 484 */ Unk0218dfbcFn mCurrentFunc;
+    /* 484 */ IronBallFn mCurrentFunc;
     /* 48c */ s32 mColliderX;
     /* 490 */ s32 mColliderY;
     /* 494 */ s32 mColliderExtentX;
@@ -39,7 +39,7 @@ public:
 };
 
 class BigIronBall;
-typedef BOOL (BigIronBall::*Unk0218e0e4Fn)();
+typedef BOOL (BigIronBall::*BigIronBallFn)();
 
 class BigIronBall : public ReactiveObject {
 public:
@@ -54,10 +54,10 @@ public:
     BOOL func_ov121_0218d850();
     void RefreshSpeedFromSlope();
     void AdvanceCurrentFunc();
-    BOOL SetCurrentFunc(Unk0218e0e4Fn a);
+    BOOL SetCurrentFunc(BigIronBallFn a);
 
     /* 3f4 */ ModelRender mBigIronBallNsbmd;
-    /* 484 */ Unk0218e0e4Fn mCurrentFunc;
+    /* 484 */ BigIronBallFn mCurrentFunc;
     /* 48c */ s32 mColliderX;
     /* 490 */ s32 mColliderY;
     /* 494 */ s32 mColliderExtentX;

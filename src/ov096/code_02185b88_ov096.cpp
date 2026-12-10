@@ -210,7 +210,7 @@ void Kuruma4::FlushBufferAndDrawWithModel() {
     mKuruma4Nsbmd.DrawWithScale(&v2);
 }
 
-BOOL Kuruma4::SetCurrentFunc(Unk02188054FnA newFunc, s32 b) {
+BOOL Kuruma4::SetCurrentFunc(Kuruma4Fn newFunc, s32 b) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
             mCurrentFuncStep = -1;

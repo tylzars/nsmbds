@@ -73,7 +73,7 @@ BOOL Gesso::TryCreateModelsOrLocateTexture() {
     return TRUE;
 }
 
-BOOL Gesso::SetCurrentFunc(Unk0213f074Fn newFunc, s32 funcArgument) {
+BOOL Gesso::SetCurrentFunc(GessoFn newFunc, s32 funcArgument) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
             mCurrentFuncStep = -1;

@@ -9,8 +9,8 @@
 class WRift;
 class BalanceA;
 class SurfaceRebounder;
-typedef BOOL (WRift::*Unk021487fcFn)(s32);
-typedef BOOL (BalanceA::*Unk02148934Fn)(s32);
+typedef BOOL (WRift::*WRiftFn)(s32);
+typedef BOOL (BalanceA::*BalanceAFn)(s32);
 typedef BOOL (SurfaceRebounder::*SurfaceRebounderFn)();
 
 extern const u16 gWRiftTiltAngleLimits[4];
@@ -38,9 +38,9 @@ public:
     void UpdateAccelerationsFromRiders();
     s32 ComputeRestoringAcceleration();
     void AdvanceCurrentFunc(s32 a);
-    BOOL SetCurrentFunc(Unk021487fcFn a, s32 b);
+    BOOL SetCurrentFunc(WRiftFn a, s32 b);
 
-    /* 3f4 */ Unk021487fcFn mCurrentFunc;
+    /* 3f4 */ WRiftFn mCurrentFunc;
 // Slot 0 is the W_kusari model, slot 1 the W_rift model.
     /* 3fc */ ModelRender mModels[2];
     /* 51c */ AngleLine mLine;
@@ -69,9 +69,9 @@ public:
     BOOL AdvanceTiltState(s32 a);
     void UpdateTiltSpeed();
     void AdvanceCurrentFunc(s32 a);
-    BOOL SetCurrentFunc(Unk02148934Fn a, s32 b);
+    BOOL SetCurrentFunc(BalanceAFn a, s32 b);
 
-    /* 3f4 */ Unk02148934Fn mCurrentFunc;
+    /* 3f4 */ BalanceAFn mCurrentFunc;
     /* 3fc */ ModelRender mBalanceANsbmd;
     /* 48c */ AngleLine mUnk_48c;
     /* 4fc */ u8 pad_4fc[4];

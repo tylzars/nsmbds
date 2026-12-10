@@ -207,7 +207,7 @@ void CharacterModel::Draw(MtxFx43 *matrix, Vector *scale, u32 paletteRow, BOOL d
     NNSG3dResMatData *bodyMatData;
     NNSG3dResMatData *partMatData0;
     NNSG3dResMatData *partMatData2;
-    Unk0212db78A *modelSet;
+    CharacterModelSet *modelSet;
     ModelRender *bodyModel;
     ModelRender *partModel;
     NNSG3dAnmObj *currentAnimationObject;
@@ -361,7 +361,7 @@ void CharacterModel::ApplyMaterialTextureIds() {
     NNSG3dResMatData *matData;
     u32 *partIndexBases;
     u32 *bodyIndices;
-    Unk0212db78A *modelSets;
+    CharacterModelSet *modelSets;
     bodyIndices = data_ov011_0212f850[mCharacterIndex];
     modelSets = mModelSets;
     for (i = 0; i < 2; i++) {

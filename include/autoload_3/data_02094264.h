@@ -3,7 +3,7 @@
 #include "types.h"
 
 typedef struct OSThread OSThread;
-typedef struct Unk020942b4 Unk020942b4;
+typedef struct OSThreadInfo OSThreadInfo;
 
 extern u32 sSubBGExtPltt;
 extern u32 data_020942b0;
@@ -25,5 +25,5 @@ extern u32 data_02094274;
 extern u32 data_02094270;
 extern u32 sOBJExtPltt;
 extern u32 data_02094268;
-extern Unk020942b4 data_020942b4;
+extern OSThreadInfo data_020942b4;
 extern OSThread OSi_IdleThread;

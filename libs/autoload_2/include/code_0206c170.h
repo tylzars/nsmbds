@@ -6,7 +6,7 @@
 extern "C" {
 #endif
 
-typedef struct Unk020961b4 {
+typedef struct MICWork {
     /* 00 */ vu32 mUnk_00;
     /* 04 */ void (*mUnk_04)(u32, u32);
     /* 08 */ u32 mUnk_08;
@@ -14,7 +14,7 @@ typedef struct Unk020961b4 {
     /* 10 */ void (*mUnk_10)(u32, u32);
     /* 14 */ u32 mUnk_14;
     /* 18 */ u16 *mUnk_18;
-} Unk020961b4;
+} MICWork;
 
 typedef union Unk0206c200 {
     struct {

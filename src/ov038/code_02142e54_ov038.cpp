@@ -20,7 +20,7 @@ BOOL LoadCrowFilesWrapper(void) {
     return TRUE;
 }
 
-BOOL CrowCreator::SetCurrentFunc(Unk021434a4Fn newFunc) {
+BOOL CrowCreator::SetCurrentFunc(CrowCreatorFn newFunc) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
             mCurrentFuncStep = -1;

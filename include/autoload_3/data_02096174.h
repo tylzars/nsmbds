@@ -2,7 +2,7 @@
 
 #include "types.h"
 
-typedef struct Unk02096178 Unk02096178;
+typedef struct TouchPanelSamplingState TouchPanelSamplingState;
 
 extern u16 data_02096174;
-extern Unk02096178 gTouchPanelState;
+extern TouchPanelSamplingState gTouchPanelState;

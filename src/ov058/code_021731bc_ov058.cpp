@@ -16,7 +16,7 @@ BOOL LoadTogepukuFilesWrapper(void) {
     return TRUE;
 }
 
-BOOL TogepukuCreator::SetCurrentFunc(Unk021737bcFn newFunc) {
+BOOL TogepukuCreator::SetCurrentFunc(TogepukuCreatorFn newFunc) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
             mCurrentFuncStep = -1;

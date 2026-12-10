@@ -21,7 +21,7 @@ extern const u32 gRideHeightCapFileIds[];
 
 class RockingMushroom;
 class TravelingRockingMushroom;
-typedef BOOL (RockingMushroom::*Unk02184c9cFn)(s32);
+typedef BOOL (RockingMushroom::*RockingMushroomFn)(s32);
 typedef BOOL (TravelingRockingMushroom::*TravelingRockingMushroomFn)();
 
 extern TravelingRockingMushroomFn data_ov090_021855e0;
@@ -203,12 +203,12 @@ public:
     BOOL IsPlayerOnLines();
     void RefreshLines(PlaneVector *a, s32 b);
     void AdvanceCurrentFunc(s32 a);
-    BOOL SetCurrentFunc(Unk02184c9cFn a, s32 b);
+    BOOL SetCurrentFunc(RockingMushroomFn a, s32 b);
 
     /* 3f4 */ AngleLine mLines[3];
     /* 544 */ RockingMushroomDrawer mDrawer;
     /* 6c8 */ Vector mDrawPos;
-    /* 6d8 */ Unk02184c9cFn mCurrentFunc;
+    /* 6d8 */ RockingMushroomFn mCurrentFunc;
     /* 6e0 */ s32 mTopLineRise;
     /* 6e4 */ s32 mHeightAmplitude;
     /* 6e8 */ s32 mMinHeight;
@@ -331,7 +331,7 @@ public:
 };
 
 class PulsingMushroom;
-typedef BOOL (PulsingMushroom::*Unk02185244Fn)();
+typedef BOOL (PulsingMushroom::*PulsingMushroomFn)();
 
 extern const s32 gExtraWidthAmplitudes[];
 
@@ -360,12 +360,12 @@ public:
     BOOL func_ov090_0218306c(LineAttachment *a);
     s32 ComputeExtraWidthAndSetCapThickness(u16 a);
     void AdvanceCurrentFunc(s32 a);
-    BOOL SetCurrentFunc(Unk02185244Fn a, s32 b);
+    BOOL SetCurrentFunc(PulsingMushroomFn a, s32 b);
 
     /* 3f4 */ AngleLine mLines[3];
     /* 544 */ PulsingMushroomDrawer mDrawer;
     /* 6d8 */ Vector mUnk_6d8;
-    /* 6e8 */ Unk02185244Fn mCurrentFunc;
+    /* 6e8 */ PulsingMushroomFn mCurrentFunc;
     /* 6f0 */ s32 mExtraWidthAmplitude;
     /* 6f4 */ s32 mExtraWidth;
     /* 6f8 */ s32 mDrawExtraWidth;
@@ -404,7 +404,7 @@ public:
 
 class TiltingMushroom;
 class MushroomCap;
-typedef BOOL (TiltingMushroom::*Unk021854d4Fn)(s32);
+typedef BOOL (TiltingMushroom::*TiltingMushroomFn)(s32);
 
 extern u32 data_ov090_02185484[];
 
@@ -455,9 +455,9 @@ public:
     BOOL AdvanceCurrentFunc(s32 a);
     void AdvanceTiltAngle(s32 a);
     BOOL AdvanceTilt(s32 a);
-    BOOL SetCurrentFunc(Unk021854d4Fn a, s32 b);
+    BOOL SetCurrentFunc(TiltingMushroomFn a, s32 b);
 
-    /* 3f4 */ Unk021854d4Fn mCurrentFunc;
+    /* 3f4 */ TiltingMushroomFn mCurrentFunc;
     /* 3fc */ s16 mCurrentFuncStep;
     /* 3fe */ s16 mTiltAngle;
     /* 400 */ s16 mAppliedTiltAngle;

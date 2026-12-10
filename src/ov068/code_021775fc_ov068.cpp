@@ -95,7 +95,7 @@ BOOL TogeMetBody::TryCreateModelsOrLocateTexture() {
     return TRUE;
 }
 
-BOOL TogeMetBody::SetCurrentFunc(Unk021792e4Fn newFunc, s32 funcArgument) {
+BOOL TogeMetBody::SetCurrentFunc(TogeMetBodyFn newFunc, s32 funcArgument) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
             mCurrentFuncStep = -1;

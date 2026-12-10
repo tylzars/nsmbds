@@ -39,7 +39,7 @@ BOOL Barrel::TryCreateModelsOrLocateTexture() {
     return mBarrelNsbmd.InitModelRenderObject(FindSlotFileData(FILE_ENEMY_BARREL_NSBMD), 0, 0) != 0;
 }
 
-void Barrel::SetCurrentFunc(Unk0218821cFn newFunc, s32 funcArgument) {
+void Barrel::SetCurrentFunc(BarrelFn newFunc, s32 funcArgument) {
     if (mCurrentFunc == newFunc) {
         return;
     }

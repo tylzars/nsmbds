@@ -53,7 +53,7 @@ BOOL FSnake::TryCreateModelsOrLocateTexture() {
     return TRUE;
 }
 
-BOOL FSnake::SetCurrentFunc(Unk0213ed58Fn newFunc, s32 funcArgument) {
+BOOL FSnake::SetCurrentFunc(FSnakeFn newFunc, s32 funcArgument) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
             mCurrentFuncStep = -1;

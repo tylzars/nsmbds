@@ -8,7 +8,7 @@ struct ProcessKindRecord;
 
 class GessoChild;
 
-typedef BOOL (GessoChild::*Unk02140d3cFn)();
+typedef BOOL (GessoChild::*GessoChildFn)();
 
 class GessoChild : public ReactiveObject {
 public:
@@ -24,10 +24,10 @@ public:
     virtual void StartDefeatedFlight(s32 a, s32 b, s32 c, u8 d);
     BOOL AdvanceLifetimeMoveAndAnimation();
     void AdvanceCurrentFunc();
-    BOOL SetCurrentFunc(Unk02140d3cFn a);
+    BOOL SetCurrentFunc(GessoChildFn a);
 
     /* 3f4 */ ModelRenderAnimation mGessoNsbmdAndNsbca;
-    /* 49c */ Unk02140d3cFn mCurrentFunc;
+    /* 49c */ GessoChildFn mCurrentFunc;
     /* 4a4 */ s16 mUnk_4a4;
     /* 4a6 */ s16 mUnk_4a6;
     /* 4a8 */ s8 mCurrentFuncStep;

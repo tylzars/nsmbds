@@ -375,7 +375,7 @@ public:
 };
 
 class ShellGreenB;
-typedef void (ShellGreenB::*Unk020d598cFn)();
+typedef void (ShellGreenB::*ShellGreenBFn)();
 
 class ShellGreenB : public WorldObject {
 public:
@@ -394,7 +394,7 @@ public:
     void MoveLeftOnCreatorState();
 
     /* 120 */ ModelRender mShellGreenBNsbmd;
-    /* 1b0 */ Unk020d598cFn mStateHandler;
+    /* 1b0 */ ShellGreenBFn mStateHandler;
     /* 1b8 */ s32 mStateNumber;
     /* 1bc */ TitleSequence *mCreator;
     /* 1c0 */ s32 mStateFrames;

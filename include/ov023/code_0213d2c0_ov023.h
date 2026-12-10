@@ -8,7 +8,7 @@
 
 class FSnake;
 
-typedef BOOL (FSnake::*Unk0213ed58Fn)(s32);
+typedef BOOL (FSnake::*FSnakeFn)(s32);
 
 extern const s16 data_ov023_0213eadc[2];
 extern const TileBoundsRecord data_ov023_0213eae0;
@@ -46,7 +46,7 @@ public:
     void InitTrail();
     void ResetPointHistory();
     void AdvanceCurrentFunc(s32 a);
-    BOOL SetCurrentFunc(Unk0213ed58Fn a, s32 b);
+    BOOL SetCurrentFunc(FSnakeFn a, s32 b);
 
     /* 3f4 */ ModelRender mFSnakeNsbmd;
     /* 484 */ ModelRender mFBodyNsbmd;
@@ -54,7 +54,7 @@ public:
     /* 52c */ u8 pad_52c[0x534 - 0x52c];
     /* 534 */ AnimationHolderBase mFBodyNsbtp;
     /* 54c */ u8 pad_54c[0x554 - 0x54c];
-    /* 554 */ Unk0213ed58Fn mCurrentFunc;
+    /* 554 */ FSnakeFn mCurrentFunc;
     /* 55c */ Collider mTrailColliders[4];
     /* 81c */ PlaneVector mTrailPoints[4];
 // ring of 64 points, one written per call at mHistoryIndex & 63

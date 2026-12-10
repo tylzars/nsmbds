@@ -64,7 +64,7 @@ BOOL VPakkun::TryCreateModelsOrLocateTexture() {
     return mVPakkunNsbmdAndNsbca.TryInitModelAndAnm(modelFileData, animationFileData, 0, 0, 0) != 0;
 }
 
-BOOL VPakkun::SetCurrentFunc(Unk02143a00Fn newFunc, s32 funcArgument) {
+BOOL VPakkun::SetCurrentFunc(VPakkunFn newFunc, s32 funcArgument) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
             mCurrentFuncStep = -1;

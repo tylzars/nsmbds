@@ -13,7 +13,7 @@ public:
 };
 
 class TimedBump;
-typedef BOOL (TimedBump::*Unk020d5240Fn)(u8);
+typedef BOOL (TimedBump::*TimedBumpFn)(u8);
 
 class TimedBump : public BumpingBlock {
 public:
@@ -27,12 +27,12 @@ public:
     BOOL AdvanceBumpUntilTimerEnds(u8 a);
     void JumpOrKnockBackContactSlots();
     void AdvanceCurrentFuncOrDefault(u8 a);
-    BOOL SetCurrentFunc(Unk020d5240Fn a, u8 b);
+    BOOL SetCurrentFunc(TimedBumpFn a, u8 b);
 
     /* 41c */ Bounds mBounds;
     /* 488 */ BoundsRecord mBoundsRecord;
     /* 4a4 */ Vector mBoundsScale;
-    /* 4b4 */ Unk020d5240Fn mCurrentFuncs[5];
+    /* 4b4 */ TimedBumpFn mCurrentFuncs[5];
     /* 4dc */ u16 mEndTimer;
     /* 4de */ u8 pad_4de[2];
     /* 4e0 */ u16 mUnk_4e0;

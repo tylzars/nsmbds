@@ -2,7 +2,7 @@
 
 #include "types.h"
 
-typedef struct Unk020961b4 Unk020961b4;
+typedef struct MICWork MICWork;
 
 extern u16 micInitialized;
-extern Unk020961b4 micWork;
+extern MICWork micWork;

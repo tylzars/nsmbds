@@ -9,7 +9,7 @@
 #include "ov000/unk_types.h"
 
 class IYukidama;
-typedef BOOL (IYukidama::*Unk0217b93cFn)(s32);
+typedef BOOL (IYukidama::*IYukidamaFn)(s32);
 
 class Gabon;
 typedef BOOL (Gabon::*GabonFn)();
@@ -31,10 +31,10 @@ public:
     virtual void StartDefeatedFlight(s32 a, s32 b, s32 c, u8 d);
     BOOL AdvanceRollAndGrow(s32 a);
     void AdvanceCurrentFunc(s32 a);
-    BOOL SetCurrentFunc(Unk0217b93cFn a, s32 b);
+    BOOL SetCurrentFunc(IYukidamaFn a, s32 b);
 
     /* 3f4 */ ModelRender mIYukidamaNsbmd;
-    /* 484 */ Unk0217b93cFn mCurrentFunc;
+    /* 484 */ IYukidamaFn mCurrentFunc;
     /* 48c */ FixedTileBoundsRecord mUnk_48c;
     /* 49c */ FixedTileBoundsRecord mUnk_49c;
     /* 4ac */ FixedTileBoundsRecord mUnk_4ac;

@@ -88,7 +88,7 @@ BOOL Bakudan::AdvanceDefeatedFlightState() {
     return TRUE;
 }
 
-BOOL Bakudan::SetCurrentFunc(Unk02143c2cFn newFunc, s32 funcArgument) {
+BOOL Bakudan::SetCurrentFunc(BakudanFn newFunc, s32 funcArgument) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
             mCurrentFuncStep = -1;

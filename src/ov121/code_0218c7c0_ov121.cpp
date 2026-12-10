@@ -32,7 +32,7 @@ BOOL IronBall::TryCreateModelsOrLocateTexture() {
     return TRUE;
 }
 
-BOOL IronBall::SetCurrentFunc(Unk0218dfbcFn newFunc) {
+BOOL IronBall::SetCurrentFunc(IronBallFn newFunc) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
             mCurrentFuncStep = -1;

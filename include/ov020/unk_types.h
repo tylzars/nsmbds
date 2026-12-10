@@ -15,7 +15,7 @@
 class DamagingEdgeMover;
 class PickupCoin;
 
-typedef BOOL (DamagingEdgeMover::*Unk021330a4Fn)(s32);
+typedef BOOL (DamagingEdgeMover::*DamagingEdgeMoverFn)(s32);
 typedef BOOL (PickupCoin::*PickupCoinFn)();
 
 struct TravelLeg {
@@ -65,7 +65,7 @@ public:
     void SetupEdgeColliders(s32 a, s32 b);
     void SetEdgeColliderOffsets(s32 a, s32 b);
     void AdvanceCurrentFunc(s32 a);
-    BOOL SetCurrentFunc(Unk021330a4Fn a, s32 b);
+    BOOL SetCurrentFunc(DamagingEdgeMoverFn a, s32 b);
 
     /* 3f4 */ TextureHolder mNinePartTextureParts[5];
     /* 41c */ u8 pad_41c[0x4bc - 0x41c];
@@ -77,7 +77,7 @@ public:
     /* 834 */ TravelLeg mTravelLegs[2];
     /* 84c */ PlaneVector mEdgeColliderOffsets[3];
     /* 870 */ PlaneVector mBodyCorners[2];
-    /* 888 */ Unk021330a4Fn mCurrentFunc;
+    /* 888 */ DamagingEdgeMoverFn mCurrentFunc;
     /* 890 */ TravelLeg *mCurrentLeg;
     /* 894 */ s32 mRightLineX;
     /* 898 */ s32 mCurrentSpeedPerFrame;

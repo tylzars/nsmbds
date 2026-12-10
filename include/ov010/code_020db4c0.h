@@ -10,7 +10,7 @@
 #include "autoload_2/code_0204c568.h"
 
 class VerticalQuadMover;
-typedef BOOL (VerticalQuadMover::*Unk02125918Fn)(s32);
+typedef BOOL (VerticalQuadMover::*VerticalQuadMoverFn)(s32);
 
 class VerticalQuadMover : public ThreePartQuadObject {
 public:
@@ -23,13 +23,13 @@ public:
     BOOL AdvanceMovingState(s32 a);
     BOOL AdvanceHiddenState(s32 a);
     void AdvanceCurrentFunc(s32 a);
-    BOOL SetCurrentFunc(Unk02125918Fn a, s32 b);
+    BOOL SetCurrentFunc(VerticalQuadMoverFn a, s32 b);
 
     /* 430 */ AngleLine mLine;
     /* 4a0 */ s32 mLimitYs[2];
     /* 4a8 */ Vector mHomePos;
     /* 4b8 */ Vector mDrawOffset;
-    /* 4c8 */ Unk02125918Fn mCurrentFunc;
+    /* 4c8 */ VerticalQuadMoverFn mCurrentFunc;
     /* 4d0 */ s32 mLength;
     /* 4d4 */ s32 mFlagGated;
     /* 4d8 */ s16 mMaxSpeed;
@@ -40,7 +40,7 @@ public:
 };
 
 class HorizontalQuadMover;
-typedef BOOL (HorizontalQuadMover::*Unk02125a6cFn)(s32);
+typedef BOOL (HorizontalQuadMover::*HorizontalQuadMoverFn)(s32);
 
 class HorizontalQuadMover : public ThreePartQuadObject {
 public:
@@ -54,9 +54,9 @@ public:
     BOOL AdvanceMovingState(s32 a);
     BOOL AdvanceHiddenState(s32 a);
     void AdvanceCurrentFunc(s32 a);
-    BOOL SetCurrentFunc(Unk02125a6cFn a, s32 b);
+    BOOL SetCurrentFunc(HorizontalQuadMoverFn a, s32 b);
 
-    /* 430 */ Unk02125a6cFn mCurrentFunc;
+    /* 430 */ HorizontalQuadMoverFn mCurrentFunc;
     /* 438 */ AngleLine mLine;
     /* 4a8 */ BoundsRect mOverlapBox;
     /* 4b8 */ Vector mDrawOffset;

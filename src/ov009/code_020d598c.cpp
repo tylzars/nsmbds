@@ -13,7 +13,7 @@ inline Vector::Vector() {}
 
 ProcessKindRecord gShellGreenBRecord = {{CreateShellGreenB, 0x133, 0x12a}, LoadShellGreenBNsbmd};
 
-Unk020d598cFn data_ov009_020dbf9c[4] = {
+ShellGreenBFn data_ov009_020dbf9c[4] = {
     &ShellGreenB::MoveLeftOnCreatorState,
     &ShellGreenB::StopAtLeftLimit,
     &ShellGreenB::RequestViewOscillationAfterFrames,

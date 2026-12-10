@@ -30,7 +30,7 @@ Process *CreateHorizontalQuadMover(void) {
     return new HorizontalQuadMover();
 }
 
-BOOL HorizontalQuadMover::SetCurrentFunc(Unk02125a6cFn newFunc, s32 funcArgument) {
+BOOL HorizontalQuadMover::SetCurrentFunc(HorizontalQuadMoverFn newFunc, s32 funcArgument) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
             mCurrentFuncStep = -1;

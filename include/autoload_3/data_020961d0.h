@@ -3,9 +3,9 @@
 #include "types.h"
 
 typedef struct PMSleepCallbackInfo PMSleepCallbackInfo;
-typedef struct Unk0206d1cc Unk0206d1cc;
+typedef struct PMiWork PMiWork;
 
-extern Unk0206d1cc PMi_Work;
+extern PMiWork PMi_Work;
 extern PMSleepCallbackInfo *PMi_PostSleepCallbackList;
 extern u32 PMi_LCDCount;
 extern PMSleepCallbackInfo *PMi_PreSleepCallbackList;

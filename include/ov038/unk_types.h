@@ -10,7 +10,7 @@ class Crow;
 class CrowCreator;
 
 typedef BOOL (Crow::*CrowFn)();
-typedef BOOL (CrowCreator::*Unk021434a4Fn)();
+typedef BOOL (CrowCreator::*CrowCreatorFn)();
 
 class Collider;
 
@@ -59,9 +59,9 @@ public:
     BOOL AdvanceCreateWhileInRect();
     s32 CreateChildAtViewEdgeAndSetBounds(ReactiveObject *a);
     void AdvanceCurrentFunc();
-    BOOL SetCurrentFunc(Unk021434a4Fn a);
+    BOOL SetCurrentFunc(CrowCreatorFn a);
 
-    /* 3f4 */ Unk021434a4Fn mCurrentFunc;
+    /* 3f4 */ CrowCreatorFn mCurrentFunc;
     /* 3fc */ s32 mChildId;
     /* 400 */ u16 mCreateTimer;
     /* 402 */ u8 mRectId;
