@@ -859,15 +859,15 @@ static inline Unk020148b4A data_0203bfd4_inline() {
 }
 
 void TextMeasurer::ProcessCommand(TextCommand *command) {
-    static MeasurerCommandEntry v2[6] = {
+    static MeasurerCommandEntry handlerTable[6] = {
         {1, 0, data_0203bfec_inline()}, {1, 1, data_0203c014_inline()}, {1, 2, data_0203bfcc_inline()},
         {1, 3, data_0203c00c_inline()}, {1, 4, data_0203bff4_inline()}, {1, 5, data_0203bfe4_inline()},
     };
     u32 commandType = command->mCommandType;
     u32 commandId = command->mCommandId;
-    MeasurerCommandEntry *tableEnd = v2 + 6;
+    MeasurerCommandEntry *tableEnd = handlerTable + 6;
     MeasurerCommandEntry *entry;
-    for (entry = v2; entry < tableEnd; entry++) {
+    for (entry = handlerTable; entry < tableEnd; entry++) {
         if (entry->mCommandType == commandType && entry->mCommandId == commandId) {
             Unk02015ec0Fn *handlerSlot = &entry->mHandlerFunc;
             (this->**handlerSlot)(command);
@@ -1029,16 +1029,16 @@ void TextRenderer::ProcessCharacter(Unk02016c7c *decodedCharacter) {
 }
 
 void TextRenderer::ProcessCommand(TextCommand *command) {
-    static RendererCommandEntry v2[7] = {
+    static RendererCommandEntry handlerTable[7] = {
         {1, 0, data_0203bfdc_inline()},    {1, 1, data_0203bffc_inline()}, {1, 2, data_0203bfc4_inline()},
         {1, 3, data_0203c01c_inline()},    {1, 4, data_0203bfbc_inline()}, {1, 5, data_0203bfd4_inline()},
         {0xff, 0, data_0203c004_inline()},
     };
     u32 commandType = command->mCommandType;
     u32 commandId = command->mCommandId;
-    RendererCommandEntry *tableEnd = v2 + 7;
+    RendererCommandEntry *tableEnd = handlerTable + 7;
     RendererCommandEntry *entry;
-    for (entry = v2; entry < tableEnd; entry++) {
+    for (entry = handlerTable; entry < tableEnd; entry++) {
         if (entry->mCommandType == commandType && entry->mCommandId == commandId) {
             Unk020148b4A *handlerSlot = &entry->mHandlerFunc;
             (this->**handlerSlot)(command);

@@ -1715,9 +1715,9 @@ _ZTV12ArgumentText kind:data(any) addr:0x0203c0e4
 _ZTV10TextBuffer kind:data(any) addr:0x0203c10c
 _ZTV18UnkStruct_02016428 kind:data(any) addr:0x0203c134
 _ZTV10CanvasText kind:data(any) addr:0x0203c15c
-v2$2174 kind:data(any) addr:0x0203c184 local
+handlerTable$2174 kind:data(any) addr:0x0203c184 local
 gLineTileRecords kind:data(any) addr:0x0203c1e4
-v2$2390 kind:data(word[28]) addr:0x0203c244 local
+handlerTable$2390 kind:data(word[28]) addr:0x0203c244 local
 @990 kind:data(any) addr:0x0203c2b4 local
 @958 kind:data(any) addr:0x0203c2bc local
 @1046 kind:data(any) addr:0x0203c2c4 local
