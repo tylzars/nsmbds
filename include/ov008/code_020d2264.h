@@ -114,7 +114,7 @@ public:
     void EnterRemoveRoaming();
     void EnterRoamingMove();
     void FinishRoamingPath(s32 a);
-    void StartRoamingPath(s32 a, Unk020ee424A *b);
+    void StartRoamingPath(s32 a, WorldMapNodeExit *b);
     void AdvanceNodeOpen();
     void EnterNodeOpen();
     void AdvanceBuildingEntry();
@@ -172,7 +172,7 @@ public:
     /* 2040 */ Vector mBridgePos;
     /* 2050 */ Vector mWindowScaleAndAlpha;
     /* 2060 */ PlaneVector mScrollIndicatorOffset;
-    /* 206c */ Unk020ee424A *mTakenExit;
+    /* 206c */ WorldMapNodeExit *mTakenExit;
     /* 2070 */ void (WorldMap::*mStateFunc)();
     u8 ComputeRandomChoiceWrapper();
     void PickRoamingExits();

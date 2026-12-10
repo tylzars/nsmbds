@@ -2,7 +2,7 @@
 
 #include "types.h"
 
-struct Unk020ee3fc;
+struct WorldMapNodePosition;
 
 typedef struct WorldPair {
     /* 00 */ s32 mFirstWorldIndex;
@@ -10,6 +10,6 @@ typedef struct WorldPair {
     /* 08 */ s32 mBit;
 } WorldPair;
 
-extern Unk020ee3fc *data_ov008_020ee41c;
+extern WorldMapNodePosition *gCurrentBuildingPositions;
 
 void SetLightAndMaterialFromTable(u32 a);

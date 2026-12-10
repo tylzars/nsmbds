@@ -14,30 +14,30 @@ struct Unk020e2dfc;
 struct WorldPair;
 
 class Unk02015258;
-struct Unk020ee3b4;
-struct Unk020ee3fc;
-struct Unk020ee404;
-struct Unk020ee408;
-struct Unk020ee424;
-struct Unk020ee424A;
+struct WorldMapPath;
+struct WorldMapNodePosition;
+struct WorldMapPathPosition;
+struct WorldMapNodeRevealPosition;
+struct WorldMapNode;
+struct WorldMapNodeExit;
 class ChoicePanel;
 class WorldSelectRing;
 
-typedef struct Unk020e79c4 {
-    /* 00 */ Unk020ee424 *mNodes;
-    /* 04 */ Unk020ee3b4 *mPaths;
+typedef struct WorldMapTables {
+    /* 00 */ WorldMapNode *mNodes;
+    /* 04 */ WorldMapPath *mPaths;
     /* 08 */ u8 (*mRoamingEntries)[2];
-    /* 0c */ Unk020ee408 *mNodePositionsAndReveals;
-    /* 10 */ Unk020ee404 *mDragonPositions;
-    /* 14 */ Unk020ee3fc *mBuildingPositions;
-    /* 18 */ Unk020ee3fc *mKinokoPositions;
+    /* 0c */ WorldMapNodeRevealPosition *mNodePositionsAndReveals;
+    /* 10 */ WorldMapPathPosition *mDragonPositions;
+    /* 14 */ WorldMapNodePosition *mBuildingPositions;
+    /* 18 */ WorldMapNodePosition *mKinokoPositions;
     /* 1c */ u8 **mScriptPairs;
     /* 20 */ u16 mNodeCount;
     /* 22 */ u16 mPathCount;
-    /* 24 */ u16 mUnk_24;
+    /* 24 */ u16 mFlags;
     /* 26 */ u8 pad_26[2];
-} Unk020e79c4;
-extern Unk020e79c4 data_ov008_020e79c4[];
+} WorldMapTables;
+extern WorldMapTables data_ov008_020e79c4[];
 
 typedef struct Unk020e2d58 {
     /* 00 */ s32 mX;
@@ -130,7 +130,7 @@ public:
     /* 87c */ u8 mSelectedIndex;
     /* 87d */ u8 mMaxSelectedIndex;
     /* 87e */ u8 mIsWindowVisible;
-    /* 87f */ u8 mUnk_87f;
+    /* 87f */ u8 mSaveStep;
     /* 880 */ u8 mMenuStep;
     /* 881 */ u8 pad_881[0x1];
     /* 882 */ u16 mDrawFrames;
@@ -143,12 +143,12 @@ Process *CreateWorldSelectRing(void);
 u8 GetPathBits(s32 worldIndex, s32 pathIndex, u32 mask);
 u16 GetEntryBits(s32 worldIndex, s32 entryIndex, u32 mask);
 u16 GetWorldNodeCount(s32 worldIndex);
-Unk020ee424A *GetEntryRecords(s32 worldIndex, s32 entryIndex);
+WorldMapNodeExit *GetEntryRecords(s32 worldIndex, s32 entryIndex);
 BOOL IsAnyFlaggedEntryHighBitSet(s32 worldIndex);
 void StopSeqAndRequestScene(u32 sceneNumber, u32 sceneValue);
 void DrawLinesAndOptionsByMode(s32 a, s32 b);
 void CreateCanvasForSubState(void);
-Unk02015258 *CreateWorldMapCanvasIfLayoutChanged(s32 messageIndex, s32 b, void *c);
+Unk02015258 *CreateWorldMapCanvasIfLayoutChanged(s32 messageIndex, s32 useOptionsLayout, void *messageFile);
 u8 GetMenuEntryIndex(s32 entryIndex);
 void CombineWorldFlagBitsThrough(u32 lastWorldIndex);
 u32 CountSecondHighBitsAndCombineFlags(void);

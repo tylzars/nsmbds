@@ -4,4 +4,4 @@
 
 class WorldMap;
 
-extern WorldMap *data_ov008_020ee3c0;
+extern WorldMap *gWorldMap;

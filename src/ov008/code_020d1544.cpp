@@ -56,7 +56,7 @@ inline CameraProcess::~CameraProcess() {}
 inline UnkStruct_020e5940::~UnkStruct_020e5940() {}
 
 void func_ov008_020d21d0(s32 a, s32 b) {
-    u8 v1 = data_ov008_020ee424[b].mKind;
+    u8 v1 = gCurrentNodes[b].mKind;
     u32 c = data_02088bdc.mWorldIndex;
     if (b == 0) {
         if ((u16) (data_02088bdc.mWorldFlags.mWords[c] & 0x1000) != 0) {
@@ -205,7 +205,7 @@ s32 WorldMapCamera::AdvanceOnExecute() {
     AdvanceState();
     s32 d = mTargetPos.x;
     s32 e = mTargetMinHorizontal;
-    u8 f = data_ov008_020ee394;
+    u8 f = gIsScrolling;
     if (d <= e) {
         d = e;
         f = 0;
@@ -216,15 +216,15 @@ s32 WorldMapCamera::AdvanceOnExecute() {
     if (f != 0) {
         StartSoundIdUnlessRunning(SE_SYS_CAMERA_MOVE, 0);
     }
-    data_ov008_020ee3c4 = d;
+    gClampedCameraHorizontal = d;
     mRotation.mAngleX = mViewOffset.x >> 4;
-    s32 g = MUL_FIXED12_ROUNDED(mViewOffset.z, data_ov008_020ee3dc);
+    s32 g = MUL_FIXED12_ROUNDED(mViewOffset.z, gViewOffsetZScale);
     b.x = d;
     b.y = mTargetPos.y;
     b.z = mTargetPos.z + g;
     WriteRotationMatrixX(&data_0208b6e8, mRotation.mAngleX);
     MTX_MultVec43(&b, &data_0208b6e8, &b);
-    if ((data_ov008_020ee428 & 4) == 0) {
+    if ((gCurrentFlags & 4) == 0) {
         if (b.z < 0) {
             mCamUp.x = 0;
             mCamUp.y = -0x1000;
@@ -247,7 +247,7 @@ s32 WorldMapCamera::AdvanceOnExecute() {
     data_ov000_020caa54 = data_0208b6e8;
     func_ov000_020a0aac_inline(b, a);
     Vector c;
-    s32 h = data_ov008_020ee3ec;
+    s32 h = gCameraShakeAmount;
     if (h != 0) {
         u32 i = AdvanceRandomAndSetCaller();
         i = ((i & 0x7fff) << 3) >> 15;
@@ -274,9 +274,9 @@ void WorldMapCamera::AdvanceFollowScrollTarget() {
     if (mViewIndex != 0) {
         return;
     }
-    mTargetPos.x = data_ov008_020ee48c.x;
-    mTargetPos.y = data_ov008_020ee48c.y;
-    mTargetPos.z = data_ov008_020ee48c.z;
+    mTargetPos.x = gCameraTargetPos.x;
+    mTargetPos.y = gCameraTargetPos.y;
+    mTargetPos.z = gCameraTargetPos.z;
 }
 
 void WorldMapCamera::EnterToggleViewState() {
@@ -303,14 +303,14 @@ void WorldMapCamera::AdvanceEaseToView() {
         targetValues.y = 0;
         targetValues.z = 0;
     } else {
-        targetValues.x = data_ov008_020ee48c.x;
-        targetValues.y = data_ov008_020ee48c.y;
-        targetValues.z = data_ov008_020ee48c.z;
+        targetValues.x = gCameraTargetPos.x;
+        targetValues.y = gCameraTargetPos.y;
+        targetValues.z = gCameraTargetPos.z;
     }
     s32 targetRemaining = mTargetPos.ApproachTarget(&targetValues, 0x200, 0x100000, 0x200);
     mEaseFrames = mEaseFrames + 1;
     if (offsetRemaining == 0 && angleRemaining == 0 && targetRemaining == 0) {
-        data_ov008_020ee3d0 = 1;
+        gIsMapHandlersEnabled = 1;
         SetState(WORLD_MAP_CAMERA_STATE_FOLLOW_SCROLL_TARGET);
     }
 }

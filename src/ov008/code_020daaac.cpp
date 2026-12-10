@@ -6,8 +6,8 @@ Process *CreateWorldMap(void) {
     return new WorldMap();
 }
 
-BOOL Unk020ee424A::func_ov008_020db164() {
-    u16 v1 = data_ov008_020ee424[mDestinationNodeIndex].mBits;
+BOOL WorldMapNodeExit::func_ov008_020db164() {
+    u16 v1 = gCurrentNodes[mDestinationNodeIndex].mBits;
     if ((u16) (v1 & 8) == 0) {
         return FALSE;
     }
@@ -20,12 +20,12 @@ BOOL Unk020ee424A::func_ov008_020db164() {
     return TRUE;
 }
 
-BOOL Unk020ee424A::func_ov008_020db0f8() {
+BOOL WorldMapNodeExit::func_ov008_020db0f8() {
     if ((mExitBits & 0x10) != 0) {
         return FALSE;
     }
     if ((u8) (data_02088bdc.mSecondEntryFlags.mFlagsByEntry[data_02088bdc.mWorldIndex][mPathIndex] & 0x40) == 0) {
-        if ((u8) (data_ov008_020ee3b4[mPathIndex].mBits & 1) != 0) {
+        if ((u8) (gCurrentPaths[mPathIndex].mBits & 1) != 0) {
             return FALSE;
         }
     }
@@ -107,7 +107,7 @@ void PickRandomRoamingExit(u8 *a, s32 b, u8 *c, u8 *d, s32 *e, s32 f) {
 }
 
 void WorldMap::PickRoamingExits() {
-    Unk020ee424A *p;
+    WorldMapNodeExit *p;
     s32 worldIndex;
     s32 w;
     s32 v1;
@@ -147,7 +147,7 @@ void WorldMap::PickRoamingExits() {
         v5[i] = t1;
         w = t1;
         if (w != 0xff) {
-            p = data_ov008_020ee424[w].mRecords;
+            p = gCurrentNodes[w].mRecords;
             n = 0;
             for (e = 0; e < 4; p++, e++) {
                 if (p->mDestinationNodeIndex == 0xff) {
@@ -159,7 +159,7 @@ void WorldMap::PickRoamingExits() {
                         v3[i][n] = p->mDestinationNodeIndex;
                         n++;
                     } else {
-                        Unk020ee424A *t = data_ov008_020ee424[p->mDestinationNodeIndex].mRecords;
+                        WorldMapNodeExit *t = gCurrentNodes[p->mDestinationNodeIndex].mRecords;
                         s32 b;
                         for (b = 0; b < 4; t++, b++) {
                             if (t->mDestinationNodeIndex == 0xff) {

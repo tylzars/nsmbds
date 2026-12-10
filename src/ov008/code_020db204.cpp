@@ -142,15 +142,14 @@ s32 ScriptedCursor::TryInitOnCreate() {
     mCursorModel.StartAnimation(0, 0, 0x1000, 0);
     Unk020daaacB v1 = *(Unk020daaacB *) &mUnk_08;
     mScriptIndex = v1.mUnk_00;
-    mScriptPairPtr = data_ov008_020ee3c8[mScriptIndex];
+    mScriptPairPtr = gCurrentScriptPairs[mScriptIndex];
     mIsAnimationReversed = 0;
     s32 v3 = 0x1000;
     if ((mScriptPairPtr[1] & 0x10) != 0) {
         mIsAnimationReversed = 1;
         v3 = -v3;
     }
-    mPlayerCursorNsbmdAndMoveNsbca.StartAnimation(data_ov008_020ee3b4[mScriptPairPtr[0]].mAnimationIndex, 0x40000000,
-                                                  v3, 0);
+    mPlayerCursorNsbmdAndMoveNsbca.StartAnimation(gCurrentPaths[mScriptPairPtr[0]].mAnimationIndex, 0x40000000, v3, 0);
     mPlayerCursorNsbmdAndMoveNsbca.mRenderObject.mFlag = mPlayerCursorNsbmdAndMoveNsbca.mRenderObject.mFlag | 4;
     if (mIsAnimationReversed != 0) {
         mPlayerCursorNsbmdAndMoveNsbca.mFrameIndexCounter.mFramePosition =
@@ -223,18 +222,18 @@ s32 ScriptedCursor::DrawObject() {
                 mCursorModel.DrawWithMatrixAndScale(&v2, &mScale);
             }
         } else {
-            Vector v3(data_ov008_020ee48c.x, data_ov008_020ee48c.y, data_ov008_020ee48c.z);
+            Vector v3(gCameraTargetPos.x, gCameraTargetPos.y, gCameraTargetPos.z);
             mRemainingDistance = ApproachTargetValueByFraction(&mNodePos.x, v3.x, 0x200, 0x10000, 0x4400);
         }
-        data_ov008_020ee48c.x = mNodePos.x;
-        data_ov008_020ee48c.y = 0;
-        data_ov008_020ee48c.z = 0;
+        gCameraTargetPos.x = mNodePos.x;
+        gCameraTargetPos.y = 0;
+        gCameraTargetPos.z = 0;
     }
     return 1;
 }
 
 s32 ScriptedCursor::AdvanceOnExecute() {
-    if (data_ov008_020ee384 != 0) {
+    if (gIsMapPaused != 0) {
         return 1;
     }
     if ((data_ov008_020ee3d8 & 1) != 0) {
@@ -246,7 +245,7 @@ s32 ScriptedCursor::AdvanceOnExecute() {
 void ScriptedCursor::NopStateHandler() {}
 
 void ScriptedCursor::AdvanceStartOnHandlersEnabled() {
-    if (data_ov008_020ee3d0 == 0) {
+    if (gIsMapHandlersEnabled == 0) {
         return;
     }
     SetState(SCRIPTED_CURSOR_STATE_FOLLOW_PATH);
@@ -258,7 +257,7 @@ void ScriptedCursor::EnterFollowPath() {
     mIsInAir = 0;
     u8 v1 = mScriptPairPtr[1];
     if ((v1 & 4) != 0) {
-        data_ov008_020ee3b0 = v1 & 3;
+        gBuildingIndex = v1 & 3;
     }
 }
 
@@ -312,7 +311,7 @@ void ScriptedCursor::AdvanceFollowPath() {
     }
     u8 v5 = mScriptPairPtr[1];
     if ((v5 & 4) != 0) {
-        data_ov008_020ee3b0 = v5 & 3;
+        gBuildingIndex = v5 & 3;
         data_ov008_020ee3d8 = data_ov008_020ee3d8 | 0x10;
     } else if ((v5 & 8) != 0) {
         mScale.x = 0x1000;
@@ -327,7 +326,7 @@ void ScriptedCursor::AdvanceFollowPath() {
         StartSoundId(SE_VOC_MAP_P_HELP, 0);
     }
     if (mScriptPairPtr[0] == 0xff) {
-        if ((u16) (data_ov008_020ee424[data_02088bdc.mCourseIndex].mBits & 0x10) != 0) {
+        if ((u16) (gCurrentNodes[data_02088bdc.mCourseIndex].mBits & 0x10) != 0) {
             this->RequestEnd();
             return;
         }
@@ -340,8 +339,7 @@ void ScriptedCursor::AdvanceFollowPath() {
         mIsAnimationReversed = 1;
         v6 = -v6;
     }
-    mPlayerCursorNsbmdAndMoveNsbca.StartAnimation(data_ov008_020ee3b4[mScriptPairPtr[0]].mAnimationIndex, 0x40000000,
-                                                  v6, 0);
+    mPlayerCursorNsbmdAndMoveNsbca.StartAnimation(gCurrentPaths[mScriptPairPtr[0]].mAnimationIndex, 0x40000000, v6, 0);
     if (mIsAnimationReversed != 0) {
         mPlayerCursorNsbmdAndMoveNsbca.mFrameIndexCounter.mFramePosition =
             mPlayerCursorNsbmdAndMoveNsbca.mFrameIndexCounter.GetFrameCount() << 12;
@@ -360,8 +358,8 @@ void ScriptedCursor::AdvanceHideTimer() {
     }
     mIsModelShown = 0;
     if ((data_ov008_020ee3d8 & 8) != 0) {
-        data_ov008_020ee3e8 = data_ov008_020ee48c.x;
-        data_ov008_020ee3ac = 1;
+        gCameraHorizontal = gCameraTargetPos.x;
+        gIsTargetFromCameraHorizontal = 1;
         this->RequestEnd();
     } else {
         SetState(SCRIPTED_CURSOR_STATE_END_TIMER);
@@ -384,7 +382,7 @@ void ScriptedCursor::AdvanceEndTimer() {
     if (mTimer != 0) {
         return;
     }
-    data_ov008_020ee3e8 = data_ov008_020ee48c.x;
+    gCameraHorizontal = gCameraTargetPos.x;
     this->RequestEnd();
 }
 

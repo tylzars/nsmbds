@@ -441,7 +441,7 @@ const Unk020dc408 *GetNodeEntrySet(s32 worldIndex) {
 
 u32 ComputeFlaggedPathMask(void) {
     u32 mask = 0;
-    s32 nodeCount = data_ov008_020ee400;
+    s32 nodeCount = gCurrentPathCount;
     s32 node;
     u32 worldIndex = data_02088bdc.mWorldIndex;
     for (node = 0; node < nodeCount; node++) {

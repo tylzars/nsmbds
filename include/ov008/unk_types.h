@@ -8,7 +8,7 @@
 #include "main/code_02018fb8.h"
 #include "main/code_02018b1c.h"
 
-extern Vector data_ov008_020ee48c;
+extern Vector gCameraTargetPos;
 
 // ScaleWave: a scale factor of 0x1000 plus a sine of mWaveAngle times mAmplitude; mMode selects the timer length and
 // the end test.
@@ -227,43 +227,43 @@ public:
 
 extern s32 gTextureCount;
 
-extern u8 data_ov008_020ee374;
+extern u8 gMenuSubState;
 
-extern u8 data_ov008_020ee378;
+extern u8 gIsSaveChoiceEntered;
 
-extern u8 data_ov008_020ee37c;
+extern u8 gIsEnterPending;
 
-extern u8 data_ov008_020ee380;
+extern u8 gIsChoicePanelStarted;
 
-extern u8 data_ov008_020ee384;
+extern u8 gIsMapPaused;
 
 extern u8 data_ov008_020ee388;
 
 extern u8 data_ov008_020ee38c;
 
-extern u8 data_ov008_020ee390;
+extern u8 gWorldFirstNodesLowSetMask;
 
-extern u8 data_ov008_020ee394;
+extern u8 gIsScrolling;
 
-extern u8 data_ov008_020ee398;
+extern u8 gWindowDrawMode;
 
-extern u8 data_ov008_020ee39c;
+extern u8 gIsRequirementMet;
 
-extern u8 data_ov008_020ee3a0;
+extern u8 gDisplayedValueDrawMode;
 
-extern u8 data_ov008_020ee3a4;
+extern u8 gSelectedChoiceIndex;
 
 extern u8 data_ov008_020ee3a8;
 
-extern u8 data_ov008_020ee3ac;
+extern u8 gIsTargetFromCameraHorizontal;
 
-extern u8 data_ov008_020ee3b0;
+extern u8 gBuildingIndex;
 
-extern s32 data_ov008_020ee3b8;
+extern s32 gCanvasMessageIndex;
 
 extern s32 gTargetWorldIndex;
 
-extern s32 data_ov008_020ee3d0;
+extern s32 gIsMapHandlersEnabled;
 
 // ButtonCombo: counts steps of a table of eight getters; at the eighth step it flips one global flag.
 class ButtonCombo {
@@ -280,32 +280,32 @@ extern ButtonCombo gButtonCombo;
 
 extern s32 data_ov008_020ee3d8;
 
-extern s32 data_ov008_020ee3dc;
+extern s32 gViewOffsetZScale;
 
-extern s32 data_ov008_020ee3ec;
+extern s32 gCameraShakeAmount;
 
 extern s32 gState;
 
-extern s32 data_ov008_020ee400;
+extern s32 gCurrentPathCount;
 
-typedef struct Unk020ee408 {
+typedef struct WorldMapNodeRevealPosition {
     /* 00 */ u8 mRevealPathIndices[2][4];
     /* 08 */ u16 mRevealFocusNodeIndices[2];
     /* 0c */ s32 mPosX;
     /* 10 */ s32 mPosY;
     /* 14 */ s32 mPosZ;
-} Unk020ee408;
-extern Unk020ee408 *data_ov008_020ee408;
+} WorldMapNodeRevealPosition;
+extern WorldMapNodeRevealPosition *gCurrentNodePositionsAndReveals;
 
-extern u8 (*data_ov008_020ee40c)[2];
+extern u8 (*gCurrentRoamingEntries)[2];
 
-extern s32 data_ov008_020ee410;
+extern s32 gDisplayedValueScale;
 
 extern s32 data_ov008_020ee414;
 
-extern s32 data_ov008_020ee418;
+extern s32 gCurrentNodeCount;
 
-extern s32 data_ov008_020ee428;
+extern s32 gCurrentFlags;
 
 extern u16 gTexPlttBase;
 
@@ -325,58 +325,58 @@ extern u8 data_ov008_020f15b4;
 
 extern s32 gTextureFrameCount;
 
-typedef struct Unk020ee3b4 {
+typedef struct WorldMapPath {
     /* 00 */ u8 mAnimationIndex;
     /* 01 */ u8 mRequiredCount;
     /* 02 */ u8 mBits;
     /* 03 */ u8 pad_03;
-} Unk020ee3b4;
-extern Unk020ee3b4 *data_ov008_020ee3b4;
+} WorldMapPath;
+extern WorldMapPath *gCurrentPaths;
 
-extern s32 data_ov008_020ee3c4;
+extern s32 gClampedCameraHorizontal;
 
-extern s32 data_ov008_020ee3e0;
+extern s32 gWindowScale;
 
-extern s32 data_ov008_020ee3e8;
+extern s32 gCameraHorizontal;
 
 typedef struct Unk020ee3f4 Unk020ee3f4;
-extern Unk020ee3f4 *data_ov008_020ee3f4;
+extern Unk020ee3f4 *gWorldMapMessageFile;
 
-typedef struct Unk020ee3fc {
+typedef struct WorldMapNodePosition {
     /* 00 */ s32 mNodeIndex;
     /* 04 */ s32 mPosX;
     /* 08 */ s32 mPosY;
     /* 0c */ s32 mPosZ;
-} Unk020ee3fc;
-extern Unk020ee3fc *data_ov008_020ee3fc;
+} WorldMapNodePosition;
+extern WorldMapNodePosition *gCurrentKinokoPositions;
 
-typedef struct Unk020ee404 {
+typedef struct WorldMapPathPosition {
     /* 00 */ s32 mPathIndex;
     /* 04 */ s32 mPosX;
     /* 08 */ s32 mPosY;
     /* 0c */ s32 mPosZ;
-} Unk020ee404;
-extern Unk020ee404 *data_ov008_020ee404;
+} WorldMapPathPosition;
+extern WorldMapPathPosition *gCurrentDragonPositions;
 
-typedef struct Unk020ee424A {
+typedef struct WorldMapNodeExit {
     BOOL func_ov008_020db0f8();
     BOOL func_ov008_020db164();
     /* 00 */ u8 mDestinationNodeIndex;
     /* 01 */ u8 mPathIndex;
     /* 02 */ u16 mExitBits;
-} Unk020ee424A;
+} WorldMapNodeExit;
 
-extern u8 **data_ov008_020ee3c8;
+extern u8 **gCurrentScriptPairs;
 
-typedef struct Unk020ee424 {
-    /* 00 */ Unk020ee424A *mRecords;
+typedef struct WorldMapNode {
+    /* 00 */ WorldMapNodeExit *mRecords;
     /* 04 */ u16 mFlatItemIndex;
     /* 06 */ u8 mCameraNodeIndex;
     /* 07 */ u8 mKind;
     /* 08 */ u16 mBits;
     /* 0a */ u8 pad_0a[2];
-} Unk020ee424;
-extern Unk020ee424 *data_ov008_020ee424;
+} WorldMapNode;
+extern WorldMapNode *gCurrentNodes;
 
 extern s32 gFadeFrames;
 
