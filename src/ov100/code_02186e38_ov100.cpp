@@ -51,7 +51,7 @@ s32 TriLift::DrawObject() {
     return TRUE;
 }
 
-const StopTable gTriLiftStopTable = {data_ov100_02188eb8, 3};
-const StopRecord data_ov100_02188eb8[3] = {
+const StopTable gTriLiftStopTable = {gTriLiftStopRecords, 3};
+const StopRecord gTriLiftStopRecords[3] = {
     {0xd000, 0x18000, -0x18000, 0}, {0xd000, 0x18000, -0x18000, 0x5555}, {0xd000, 0x18000, -0x18000, 0xaaaa}};
 ProcessKindRecord gTriLiftRecord = {{CreateTriLift, 0xb4, 0xdb}, LoadTriLiftNsbmd};

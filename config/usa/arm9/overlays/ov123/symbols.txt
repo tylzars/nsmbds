@@ -82,7 +82,7 @@ data_ov123_0218f7a0 kind:bss addr:0x0218f7a0
 data_ov123_0218f7a8 kind:bss addr:0x0218f7a8
 data_ov123_0218f7b0 kind:bss addr:0x0218f7b0
 data_ov123_0218f7b8 kind:bss addr:0x0218f7b8
-data_ov123_0218f7c0 kind:bss addr:0x0218f7c0
+gAdvanceUntilChildMaskSetFuncEntry kind:bss addr:0x0218f7c0
 data_ov123_0218f7c8 kind:bss addr:0x0218f7c8
 gRegisteredIdOrTimeoutFuncEntry kind:bss addr:0x0218f7d0
 data_ov123_0218f7d8 kind:bss addr:0x0218f7d8

@@ -6,7 +6,7 @@ OamSourceEntry *gOamSourceEntries[22] = {
     data_ov128_02100d74, data_ov128_02100d6c, data_ov128_02100d64, data_ov128_02100d8c, data_ov128_02100d54,
     data_ov128_02100d4c, data_ov128_02100d44, data_ov128_02100d3c, data_ov128_02100d34, data_ov128_02100d7c,
     data_ov128_02100d9c, data_ov128_02100db4, data_ov128_02100d5c, data_ov128_02100d1c, data_ov128_02100dcc,
-    data_ov128_02100d2c, data_ov128_02100d24};
+    gOamSource20Entries, data_ov128_02100d24};
 OamSourceEntry data_ov128_02100dcc[4] = {
     {0x41e000f8, 0x8254}, {0x81f040f8, 0x8256}, {0x801040f8, 0x825a}, {0x403000f8, 0xffff825e}};
 OamSourceEntry data_ov128_02100d9c[3] = {{0x41f90003, 0xf24d}, {0x81f040f0, 0xf210}, {0x81f04000, 0xfffff207}};
@@ -29,4 +29,4 @@ OamSourceEntry data_ov128_02100d0c[1] = {{0x41f800f8, 0xfffff20b}};
 OamSourceEntry data_ov128_02100cf4[1] = {{0x41f040fc, 0xffff8296}};
 OamSourceEntry data_ov128_02100cfc[1] = {{0x81f040f8, 0xffffe2db}};
 OamSourceEntry data_ov128_02100d3c[1] = {{0x41f800f8, 0xffffe29c}};
-OamSourceEntry data_ov128_02100d2c[1] = {{0x81f000f0, 0xffff8203}};
+OamSourceEntry gOamSource20Entries[1] = {{0x81f000f0, 0xffff8203}};

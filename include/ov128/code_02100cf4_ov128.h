@@ -10,7 +10,7 @@ extern OamSourceEntry data_ov128_02100d0c[1];
 extern OamSourceEntry data_ov128_02100d14[1];
 extern OamSourceEntry data_ov128_02100d1c[1];
 extern OamSourceEntry data_ov128_02100d24[1];
-extern OamSourceEntry data_ov128_02100d2c[1];
+extern OamSourceEntry gOamSource20Entries[1];
 extern OamSourceEntry data_ov128_02100d34[1];
 extern OamSourceEntry data_ov128_02100d3c[1];
 extern OamSourceEntry data_ov128_02100d44[1];

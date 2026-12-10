@@ -9,7 +9,7 @@ class MultiRibbon;
 #define MULTI_RIBBON_STATUS_FREE 0
 #define MULTI_RIBBON_STATUS_NO_CROSSING 1
 #define MULTI_RIBBON_STATUS_CROSSING_APPLIED 3
-typedef void (MultiRibbon::*Unk020c3ab0Fn)();
+typedef void (MultiRibbon::*MultiRibbonFn)();
 
 // MultiRibbon: a 4x4 grid of vertices between two touch points; a target that crosses its line is written a contact
 // kind, and once the crossing is used up or the timer runs out the slot fades and frees itself.
@@ -30,7 +30,7 @@ public:
     BOOL ApplyCrossedTargets();
     void SetupFromPoints(TouchPoint *firstPoint, TouchPoint *secondPoint, s32 isMirrored);
 
-    /* 00 */ Unk020c3ab0Fn mHandlerFunc;
+    /* 00 */ MultiRibbonFn mHandlerFunc;
     /* 08 */ Vector mCenter;
     /* 18 */ Vector mCrossDirection;
     /* 28 */ Vector mDirection;

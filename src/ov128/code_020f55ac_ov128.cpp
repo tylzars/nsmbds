@@ -40,9 +40,9 @@ Process *func_ov128_020f7860() {
     return new DraggedActorScene();
 }
 
-s32 data_ov128_021009ec[2] = {36, 47};
+s32 gDraggedActorSceneArchiveSlots[2] = {36, 47};
 
-KindTableRecord data_ov128_02100a34 = {{func_ov128_020f7860, 357, 357}, 1, 30, data_ov128_021009ec};
+KindTableRecord data_ov128_02100a34 = {{func_ov128_020f7860, 357, 357}, 1, 30, gDraggedActorSceneArchiveSlots};
 
 void EdgeShot::Clear() {
     mPos.mX = 0;

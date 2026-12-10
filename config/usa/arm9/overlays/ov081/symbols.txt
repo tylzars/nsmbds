@@ -55,7 +55,7 @@ data_ov081_0217b638 kind:data(any) addr:0x0217b638
 gPakkunNodeOffset kind:data(any) addr:0x0217b644
 data_ov081_0217b650 kind:data(word[7]) addr:0x0217b650
 gPakkunAngleYPerCallByFacing kind:data(any) addr:0x0217b66c
-data_ov081_0217b670 kind:data(any) addr:0x0217b670
+gAngleYStopByFacing kind:data(any) addr:0x0217b670
 data_ov081_0217b674 kind:data(any) addr:0x0217b674
 data_ov081_0217b680 kind:data(any) addr:0x0217b680
 gPakkunBoundsRecord kind:data(any) addr:0x0217b68c

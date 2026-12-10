@@ -296,7 +296,7 @@ BOOL UnkStruct_ov123_0218c7c0::AdvanceCreateBlockUntilBumpReady() {
         } else if (mStep == 2) {
             if (mIsBumpReady != 0) {
                 StartDefaultActionWithGroundMove(GetObjectBySlot(0));
-                SetCurrentFunc(&data_ov123_0218f7c0);
+                SetCurrentFunc(&gAdvanceUntilChildMaskSetFuncEntry);
             }
         }
         mModel.mFrameIndexCounter.AdvanceFrame();
@@ -460,7 +460,7 @@ Unk0218c7c0Fn gChildMaskRepickFuncEntry = &UnkStruct_ov123_0218c7c0::AdvanceChil
 Unk0218c7c0Fn data_ov123_0218f7d8 = &UnkStruct_ov123_0218c7c0::AdvanceUntilWaitTimerEnds;
 Unk0218c7c0Fn gRegisteredIdOrTimeoutFuncEntry = &UnkStruct_ov123_0218c7c0::AdvanceUntilRegisteredIdOrTimeout;
 Unk0218c7c0Fn data_ov123_0218f7c8 = &UnkStruct_ov123_0218c7c0::AdvanceCreateBlockUntilBumpReady;
-Unk0218c7c0Fn data_ov123_0218f7c0 = &UnkStruct_ov123_0218c7c0::AdvanceUntilChildMaskSet;
+Unk0218c7c0Fn gAdvanceUntilChildMaskSetFuncEntry = &UnkStruct_ov123_0218c7c0::AdvanceUntilChildMaskSet;
 Unk0218c7c0Fn data_ov123_0218f7b8 = &UnkStruct_ov123_0218c7c0::AdvanceFrameOnly;
 Unk0218c7c0Fn data_ov123_0218f7b0 = &UnkStruct_ov123_0218c7c0::AdvanceUntilNoRegisteredIds;
 Unk0218c7c0Fn data_ov123_0218f7a8 = &UnkStruct_ov123_0218c7c0::AdvanceRequestEndAfterFirstTimer;

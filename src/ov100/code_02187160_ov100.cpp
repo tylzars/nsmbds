@@ -51,9 +51,9 @@ s32 SquareLift::DrawObject() {
     return TRUE;
 }
 
-const StopTable gSquareLiftStopTable = {data_ov100_02188ef0, 4};
-const StopRecord data_ov100_02188ef0[4] = {{0x18000, 0x18000, -0x18000, 0},
-                                           {0x18000, 0x18000, -0x18000, 0x4000},
-                                           {0x18000, 0x18000, -0x18000, 0x8000},
-                                           {0x18000, 0x18000, -0x18000, 0xc000}};
+const StopTable gSquareLiftStopTable = {gSquareLiftStopRecords, 4};
+const StopRecord gSquareLiftStopRecords[4] = {{0x18000, 0x18000, -0x18000, 0},
+                                              {0x18000, 0x18000, -0x18000, 0x4000},
+                                              {0x18000, 0x18000, -0x18000, 0x8000},
+                                              {0x18000, 0x18000, -0x18000, 0xc000}};
 ProcessKindRecord gSquareLiftRecord = {{CreateSquareLift, 0xb5, 0xdc}, LoadSquareLiftNsbmd};

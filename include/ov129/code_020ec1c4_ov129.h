@@ -93,7 +93,7 @@ public:
 };
 
 class MultiRisingTargetScene;
-typedef void (MultiRisingTargetScene::*Unk020ec240Fn)();
+typedef void (MultiRisingTargetScene::*MultiRisingTargetSceneFn)();
 
 class MultiRisingTargetScene : public LiveScene {
 public:
@@ -123,7 +123,7 @@ public:
     /* 3d90 */ s32 mRoundFramesRemaining;
     /* 3d94 */ s32 mEndTimer;
     /* 3d98 */ s32 mResultTimer;
-    /* 3d9c */ Unk020ec240Fn mHandlerFunc;
+    /* 3d9c */ MultiRisingTargetSceneFn mHandlerFunc;
 };
 
 Process *func_ov129_020ec1c4(void);

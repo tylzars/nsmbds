@@ -15,7 +15,7 @@ struct Unk0218e0c4A {
 class IDokanYajirushi;
 class WBen;
 
-typedef BOOL (IDokanYajirushi::*Unk0218def4Fn)(s32);
+typedef BOOL (IDokanYajirushi::*IDokanYajirushiFn)(s32);
 typedef BOOL (WBen::*WBenFn)(s32);
 
 class IDokanYajirushi : public ReactiveObject {
@@ -29,7 +29,7 @@ public:
     virtual BOOL AdvanceNormalState();
     BOOL AdvanceHandlerFuncIfNotNull(s32 funcArgument);
 
-    /* 3f4 */ Unk0218def4Fn mHandlerFunc;
+    /* 3f4 */ IDokanYajirushiFn mHandlerFunc;
     /* 3fc */ u8 pad_3fc[8];
     /* 404 */ u8 mDrawBits;
     /* 405 */ u8 pad_405;

@@ -522,7 +522,7 @@ void CardHandScene::DrawResultLinesAndNet() {
     if (lineCount < 2 || lineCount >= visibleLineCount) {
         return;
     }
-    DrawEntriesOnLower(data_ov129_0211d50c, 128, lineRow - 10, -1, -1);
+    DrawEntriesOnLower(gAfterLinesEntries, 128, lineRow - 10, -1, -1);
     func_ov129_020b9194(144, lineRow + 4, -1, -1);
     s32 netAmount = mLocalNetAmount;
     void *signEntry = gMultiEntryLists[10];

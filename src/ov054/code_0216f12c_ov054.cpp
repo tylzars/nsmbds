@@ -1,47 +1,47 @@
 #include "ov054/code_0216f12c_ov054.h"
 
-extern "C" OamSourceEntry data_ov054_0216f144 = {0xc1e000e0, 0xffff9088};
-extern "C" OamSourceEntry data_ov054_0216f15c = {0xc1e000e0, 0xffffd148};
+extern "C" OamSourceEntry gBoxContentPower1Entry = {0xc1e000e0, 0xffff9088};
+extern "C" OamSourceEntry gBoxContentPower5Entry = {0xc1e000e0, 0xffffd148};
 extern "C" OamSourceEntry data_ov054_0216f16c = {0x1f800f8, 0xffff01f8};
-extern "C" OamSourceEntry data_ov054_0216f154 = {0xc1e000e0, 0xffffa0c8};
+extern "C" OamSourceEntry gBoxContentPower2Entry = {0xc1e000e0, 0xffffa0c8};
 extern "C" OamSourceEntry gRememberedMarkerEntry = {0x81f380e0, 0xffff11e8};
 extern "C" OamSourceEntry data_ov054_0216f12c = {0x41f800f8, 0xffff11c4};
-extern "C" OamSourceEntry data_ov054_0216f134 = {0x81f000f0, 0xffffc188};
-extern "C" OamSourceEntry data_ov054_0216f14c = {0xc1e000e0, 0xffffb108};
+extern "C" OamSourceEntry gBoxContentPower4Entry = {0x81f000f0, 0xffffc188};
+extern "C" OamSourceEntry gBoxContentPower3Entry = {0xc1e000e0, 0xffffb108};
 extern "C" OamSourceEntry gCollectibleEntry = {0x81f000f0, 0xffff51b4};
 extern "C" OamSourceEntry gDecimalDigit8Entries[2] = {{0x80f8, 0x10}, {0x180f9, 0xffff0010}};
 extern "C" OamSourceEntry gDecimalDigit3Entries[2] = {{0x80f8, 6}, {0x180f9, 0xffff0006}};
-extern "C" OamSourceEntry data_ov054_0216f324[2] = {{0x41f700f7, 0x601a}, {0x41f800f8, 0xffff601a}};
-extern "C" OamSourceEntry data_ov054_0216f314[2] = {{0x41f700f7, 0x61e4}, {0x41f800f8, 0xffff61e4}};
+extern "C" OamSourceEntry gWorldAndNodeKind1Entries[2] = {{0x41f700f7, 0x601a}, {0x41f800f8, 0xffff601a}};
+extern "C" OamSourceEntry gWorldAndNodeKind11Entries[2] = {{0x41f700f7, 0x61e4}, {0x41f800f8, 0xffff61e4}};
 extern "C" OamSourceEntry gDecimalDigit5Entries[2] = {{0x80f8, 0xa}, {0x180f9, 0xffff000a}};
-extern "C" OamSourceEntry data_ov054_0216f2c4[2] = {{0x41e840fc, 0x198}, {0x840fc, 0xffff019c}};
-extern "C" OamSourceEntry data_ov054_0216f2d4[2] = {{0x41f700f7, 0x803a}, {0x41f800f8, 0xffff803e}};
-extern "C" OamSourceEntry data_ov054_0216f2f4[2] = {{0x41f700f7, 0x8042}, {0x41f800f8, 0xffff8042}};
-extern "C" OamSourceEntry data_ov054_0216f304[2] = {{0x41f700f7, 0x6022}, {0x41f800f8, 0xffff6022}};
-extern "C" OamSourceEntry data_ov054_0216f2b4[2] = {{0x41f700f7, 0x6036}, {0x41f800f8, 0xffff6036}};
-extern "C" OamSourceEntry data_ov054_0216f2a4[2] = {{0x41f700f7, 0x6032}, {0x41f800f8, 0xffff6032}};
-extern "C" OamSourceEntry data_ov054_0216f294[2] = {{0x41f700f7, 0x61e0}, {0x41f800f8, 0xffff61e0}};
+extern "C" OamSourceEntry gBoxContentPower0Entries[2] = {{0x41e840fc, 0x198}, {0x840fc, 0xffff019c}};
+extern "C" OamSourceEntry gWorldAndNodeKind22Entries[2] = {{0x41f700f7, 0x803a}, {0x41f800f8, 0xffff803e}};
+extern "C" OamSourceEntry gWorldAndNodeKind15Entries[2] = {{0x41f700f7, 0x8042}, {0x41f800f8, 0xffff8042}};
+extern "C" OamSourceEntry gWorldAndNodeKind3Entries[2] = {{0x41f700f7, 0x6022}, {0x41f800f8, 0xffff6022}};
+extern "C" OamSourceEntry gWorldAndNodeKind8Entries[2] = {{0x41f700f7, 0x6036}, {0x41f800f8, 0xffff6036}};
+extern "C" OamSourceEntry gWorldAndNodeKind7Entries[2] = {{0x41f700f7, 0x6032}, {0x41f800f8, 0xffff6032}};
+extern "C" OamSourceEntry gWorldAndNodeKind10Entries[2] = {{0x41f700f7, 0x61e0}, {0x41f800f8, 0xffff61e0}};
 extern "C" OamSourceEntry gDecimalDigit4Entries[2] = {{0x80f8, 8}, {0x180f9, 0xffff0008}};
-extern "C" OamSourceEntry data_ov054_0216f274[2] = {{0x41f700f7, 0x602e}, {0x41f800f8, 0xffff602e}};
-extern "C" OamSourceEntry data_ov054_0216f264[2] = {{0x41f700f7, 0x6026}, {0x41f800f8, 0xffff6026}};
-extern "C" OamSourceEntry data_ov054_0216f194[2] = {{0x41f700f7, 0x8016}, {0x41f800f8, 0xffff8016}};
+extern "C" OamSourceEntry gWorldAndNodeKind6Entries[2] = {{0x41f700f7, 0x602e}, {0x41f800f8, 0xffff602e}};
+extern "C" OamSourceEntry gWorldAndNodeKind4Entries[2] = {{0x41f700f7, 0x6026}, {0x41f800f8, 0xffff6026}};
+extern "C" OamSourceEntry gWorldAndNodeKind13Entries[2] = {{0x41f700f7, 0x8016}, {0x41f800f8, 0xffff8016}};
 extern "C" OamSourceEntry gStuckWatchEntries[2] = {{0x41f04000, 0x21f0}, {0x41f040f8, 0xffff21f4}};
 extern "C" OamSourceEntry gDecimalDigit1Entries[2] = {{0x80f8, 2}, {0x180f9, 0xffff0002}};
-extern "C" OamSourceEntry data_ov054_0216f224[2] = {{0x41f700f7, 0x601e}, {0x41f800f8, 0xffff601e}};
+extern "C" OamSourceEntry gWorldAndNodeKind2Entries[2] = {{0x41f700f7, 0x601e}, {0x41f800f8, 0xffff601e}};
 extern "C" OamSourceEntry gDecimalDigit7Entries[2] = {{0x80f8, 0xe}, {0x180f9, 0xffff000e}};
-extern "C" OamSourceEntry data_ov054_0216f214[2] = {{0x41f700f7, 0x61dc}, {0x41f800f8, 0xffff61dc}};
-extern "C" OamSourceEntry data_ov054_0216f244[2] = {{0x41f700f7, 0x805a}, {0x41f800f8, 0xffff805a}};
+extern "C" OamSourceEntry gWorldAndNodeKind9Entries[2] = {{0x41f700f7, 0x61dc}, {0x41f800f8, 0xffff61dc}};
+extern "C" OamSourceEntry gWorldAndNodeKind14Entries[2] = {{0x41f700f7, 0x805a}, {0x41f800f8, 0xffff805a}};
 extern "C" OamSourceEntry data_ov054_0216f284[2] = {{0x41f700f7, 0x8046}, {0x41f800f8, 0xffff804a}};
-extern "C" OamSourceEntry data_ov054_0216f2e4[2] = {{0x41f700f7, 0x602a}, {0x41f800f8, 0xffff602a}};
+extern "C" OamSourceEntry gWorldAndNodeKind5Entries[2] = {{0x41f700f7, 0x602a}, {0x41f800f8, 0xffff602a}};
 extern "C" OamSourceEntry gDecimalDigit9Entries[2] = {{0x80f8, 0x12}, {0x180f9, 0xffff0012}};
 extern "C" OamSourceEntry gDecimalDigit2Entries[2] = {{0x80f8, 4}, {0x180f9, 0xffff0004}};
-extern "C" OamSourceEntry data_ov054_0216f174[2] = {{0x41f700f7, 0x804e}, {0x41f800f8, 0xffff804e}};
-extern "C" OamSourceEntry data_ov054_0216f184[2] = {{0x41f700f7, 0x8052}, {0x41f800f8, 0xffff8056}};
+extern "C" OamSourceEntry gWorldAndNodeKind12Entries[2] = {{0x41f700f7, 0x804e}, {0x41f800f8, 0xffff804e}};
+extern "C" OamSourceEntry gWorldAndNodeKind16Entries[2] = {{0x41f700f7, 0x8052}, {0x41f800f8, 0xffff8056}};
 extern "C" OamSourceEntry gDecimalDigit0Entries[2] = {{0x80f8, 0}, {0x180f9, 0xffff0000}};
 extern "C" OamSourceEntry gDecimalDigit6Entries[2] = {{0x80f8, 0xc}, {0x180f9, 0xffff000c}};
 extern "C" OamSourceEntry gBoxFrameEntriesNoLink[4] = {
     {0xb0000000, 0x51c8}, {0xa1e00000, 0x51c8}, {0x900000e0, 0x51c8}, {0x81e000e0, 0xffff51c8}};
-extern "C" OamSourceEntry data_ov054_0216f394[4] = {
+extern "C" OamSourceEntry gWorldAndNodeKind21Entries[4] = {
     {0xe8000, 0x14}, {0xf8001, 0x14}, {0x40000000, 0x8016}, {0x40010001, 0xffff8016}};
 extern "C" OamSourceEntry gBoxHintEntries[4] = {
     {0x204010, 0x19e}, {0x80004000, 0x1a0}, {0x80204000, 0x1a8}, {0x40400000, 0xffff01b0}};
@@ -72,41 +72,41 @@ extern "C" OamSourceEntry *gDecimalDigitEntryLists[48] = {gDecimalDigit0Entries,
                                                           gDecimalDigit7Entries,
                                                           gDecimalDigit8Entries,
                                                           gDecimalDigit9Entries,
-                                                          data_ov054_0216f394,
-                                                          data_ov054_0216f324,
-                                                          data_ov054_0216f224,
-                                                          data_ov054_0216f304,
-                                                          data_ov054_0216f264,
-                                                          data_ov054_0216f2e4,
-                                                          data_ov054_0216f274,
-                                                          data_ov054_0216f2a4,
-                                                          data_ov054_0216f2b4,
-                                                          data_ov054_0216f2d4,
-                                                          data_ov054_0216f2f4,
+                                                          gWorldAndNodeKind21Entries,
+                                                          gWorldAndNodeKind1Entries,
+                                                          gWorldAndNodeKind2Entries,
+                                                          gWorldAndNodeKind3Entries,
+                                                          gWorldAndNodeKind4Entries,
+                                                          gWorldAndNodeKind5Entries,
+                                                          gWorldAndNodeKind6Entries,
+                                                          gWorldAndNodeKind7Entries,
+                                                          gWorldAndNodeKind8Entries,
+                                                          gWorldAndNodeKind22Entries,
+                                                          gWorldAndNodeKind15Entries,
                                                           data_ov054_0216f284,
-                                                          data_ov054_0216f174,
-                                                          data_ov054_0216f184,
-                                                          data_ov054_0216f194,
-                                                          data_ov054_0216f244,
+                                                          gWorldAndNodeKind12Entries,
+                                                          gWorldAndNodeKind16Entries,
+                                                          gWorldAndNodeKind13Entries,
+                                                          gWorldAndNodeKind14Entries,
                                                           data_ov054_0216f354,
                                                           gScoreDigitEntries,
                                                           gLivesDigitEntriesCharacterZero,
                                                           gLivesDigitEntriesCharacterOne,
-                                                          &data_ov054_0216f144,
-                                                          &data_ov054_0216f154,
-                                                          &data_ov054_0216f14c,
-                                                          &data_ov054_0216f15c,
-                                                          &data_ov054_0216f134,
-                                                          data_ov054_0216f2c4,
+                                                          &gBoxContentPower1Entry,
+                                                          &gBoxContentPower2Entry,
+                                                          &gBoxContentPower3Entry,
+                                                          &gBoxContentPower5Entry,
+                                                          &gBoxContentPower4Entry,
+                                                          gBoxContentPower0Entries,
                                                           gBoxHintEntries,
                                                           &gCollectibleEntry,
                                                           &data_ov054_0216f12c,
                                                           gBoxFrameEntriesNoLink,
                                                           gProgressMarkerEntriesCharacterZero,
                                                           gProgressMarkerEntriesCharacterOne,
-                                                          data_ov054_0216f214,
-                                                          data_ov054_0216f294,
-                                                          data_ov054_0216f314,
+                                                          gWorldAndNodeKind9Entries,
+                                                          gWorldAndNodeKind10Entries,
+                                                          gWorldAndNodeKind11Entries,
                                                           &gRememberedMarkerEntry,
                                                           gStuckWatchEntries,
                                                           &data_ov054_0216f16c};

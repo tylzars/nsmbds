@@ -3,6 +3,6 @@
 #include "types.h"
 #include "main/code_0200bed4.h"
 
-extern OamSourceEntry data_ov128_02101260[1];
-extern OamSourceEntry data_ov128_02101274[4];
-extern OamSourceEntry data_ov128_02101294[6];
+extern OamSourceEntry gBurstImage0Entries[1];
+extern OamSourceEntry gBurstImage2Entries[4];
+extern OamSourceEntry gBurstImage1Entries[6];

@@ -43,10 +43,10 @@ s32 func_0204e5ac(s32 a) {
         if (data_0208fbd8 == -1 || a == 4 || a == 28 || a == 5 || a == 20 || a == 22 || a == 19 || a == 111 || a == 33
             || a == 34 || a == 108 || a == 8) {
             NNS_SndArcPlayerStartSeq(p, a);
-            data_0208fbf0 = 0;
-            data_0208fbcc = -1;
+            gTempoRaised = 0;
+            gSeqStartDelayCount = -1;
         } else {
-            data_0208fbcc = 30;
+            gSeqStartDelayCount = 30;
         }
         data_0208fc08[i].mUnk_08 = 1;
     } else if (a == 2 || a == 3 || a == 18) {
@@ -54,9 +54,9 @@ s32 func_0204e5ac(s32 a) {
         p = &data_0208fc08[i];
         NNS_SndPlayerStopSeq(&p->mUnk_00, 1);
         NNS_SndArcPlayerStartSeq(p, a);
-        data_0208fbf0 = 0;
+        gTempoRaised = 0;
         data_0208fc08[i].mUnk_08 = 1;
-        data_0208fbcc = -1;
+        gSeqStartDelayCount = -1;
     } else if (func_0204e3f8()) {
         if (data_0208fc08[i].mUnk_04 != 0) {
             NNS_SndPlayerPause(&data_0208fc08[i].mUnk_00, 0);
@@ -108,10 +108,10 @@ s32 func_0204e4d0(Unk0208fc08 *p, s32 a) {
     }
     NNS_SndPlayerSetTempoRatio(&p->mUnk_00, a);
     if (a == 256) {
-        data_0208fbf0 = 0;
+        gTempoRaised = 0;
     }
     if (a == 358) {
-        data_0208fbf0 = 1;
+        gTempoRaised = 1;
     }
     return 1;
 }

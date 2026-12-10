@@ -1,21 +1,21 @@
 #include "ov127/data_ov127.h"
 
 OamSourceEntry *gOtherParticipantEntryLists[4] = {data_ov127_020b22a8, data_ov127_020b2348, data_ov127_020b2368,
-                                                  data_ov127_020b2188};
+                                                  gOtherParticipant3Entries};
 OamSourceEntry *gOwnParticipantEntryLists[4] = {data_ov127_020b2388, data_ov127_020b23d8, data_ov127_020b2428,
                                                 data_ov127_020b2450};
 OamSourceEntry data_ov127_020b22a8[4] = {
     {-0x7e03bf08, 0xa011}, {-0x7fe3bf08, 0xa015}, {0x3c80f8, 0xa019}, {-0x7e43bf08, -0x6000}};
 OamSourceEntry data_ov127_020b2348[4] = {
     {-0x7e03bf08, 0xb011}, {-0x7fe3bf08, 0xb015}, {0x3c80f8, 0xb019}, {-0x7e43bf08, -0x5000}};
-OamSourceEntry data_ov127_020b2308[4] = {
+OamSourceEntry gKind4Entries[4] = {
     {-0x7e31ff10, 0x8000}, {-0x7e16ff10, 0x9004}, {-0x7ffcff10, 0xa008}, {-0x7fe8ff10, -0x4ff4}};
-OamSourceEntry *gPlayerEntryLists[8] = {data_ov127_020b20d4, data_ov127_020b20bc, data_ov127_020b20a4,
-                                        data_ov127_020b2228, data_ov127_020b2248, data_ov127_020b2268,
-                                        data_ov127_020b2024, data_ov127_020b2014};
-OamSourceEntry data_ov127_020b22e8[4] = {
+OamSourceEntry *gPlayerEntryLists[8] = {gPlayerCountAboveOneEntries, gPlayerCountOneOrLessEntries, gPlayerIndex0Entries,
+                                        data_ov127_020b2228,         data_ov127_020b2248,          data_ov127_020b2268,
+                                        gAfterPlayerEntries,         gPlayerTrailingEntries};
+OamSourceEntry gKind2Entries[4] = {
     {0x41e300f8, 0xc000}, {0x41f200f8, 0xc002}, {0x41fe00f8, 0xc004}, {0x400900f8, -0x3ffa}};
-OamSourceEntry data_ov127_020b2328[4] = {
+OamSourceEntry gKind17Entries[4] = {
     {-0x3e7fbf10, 0x9000}, {-0x3e3fbf10, 0x9008}, {-0x3fffbf10, 0x9010}, {-0x3fbfbf10, -0x6fe8}};
 OamSourceEntry data_ov127_020b2268[4] = {
     {-0x7fff7f10, 0xc008}, {0x401080f0, 0xc00a}, {-0x7e177f10, 0xc00b}, {0x41f880f0, -0x3ff3}};
@@ -25,72 +25,72 @@ OamSourceEntry data_ov127_020b2248[4] = {
     {-0x7fff7f10, 0x8005}, {0x401080f0, 0x8007}, {-0x7e177f10, 0x800b}, {0x41f880f0, -0x7ff3}};
 OamSourceEntry data_ov127_020b2228[4] = {
     {-0x7fff7f10, 0xb002}, {0x401080f0, 0xb004}, {-0x7e177f10, 0xb00b}, {0x41f880f0, -0x4ff3}};
-OamSourceEntry data_ov127_020b2288[4] = {
+OamSourceEntry gKind12Entries[4] = {
     {-0x7e34ff10, 0xc000}, {-0x7e19ff10, 0xc004}, {-0x7e03ff10, 0xc008}, {-0x7febff10, -0x3ff4}};
 OamSourceEntry data_ov127_020b2388[5] = {
     {-0x7e43bf08, 0xa000}, {-0x7e23bf08, 0xa004}, {-0x7e03bf08, 0xa008}, {-0x7fe3bf08, 0xa00c}, {0x3c80f8, -0x5ff0}};
-OamSourceEntry data_ov127_020b23b0[5] = {
+OamSourceEntry gKind13Entries[5] = {
     {-0x7e3fff10, 0xa000}, {-0x7e24ff10, 0xa004}, {-0x7e0dff10, 0xa008}, {-0x7ff6ff10, 0xa00c}, {-0x7fdfff10, -0x5ffc}};
 OamSourceEntry data_ov127_020b23d8[5] = {
     {-0x7e43bf08, 0xb000}, {-0x7e23bf08, 0xb004}, {-0x7e03bf08, 0xb008}, {-0x7fe3bf08, 0xb00c}, {0x3c80f8, -0x4ff0}};
-OamSourceEntry data_ov127_020b24c8[5] = {
+OamSourceEntry gKind14Entries[5] = {
     {0x41e000f8, 0x8000}, {0x41ef00f8, 0x8002}, {0x41fa00f8, 0x8004}, {0x400400f8, 0x8006}, {0x401000f8, -0x7ff8}};
-OamSourceEntry data_ov127_020b2400[5] = {
+OamSourceEntry gKind40Entries[5] = {
     {0x41e100f8, 0xc000}, {0x41f400f8, 0xc002}, {0x400200f8, 0xc004}, {0x400c00f8, 0xc006}, {0x401100f8, -0x3ff8}};
 OamSourceEntry data_ov127_020b2428[5] = {
     {-0x7e43bf08, 0x8000}, {-0x7e23bf08, 0x8004}, {-0x7e03bf08, 0x8008}, {-0x7fe3bf08, 0x800c}, {0x3c80f8, -0x7ff0}};
 OamSourceEntry data_ov127_020b2450[5] = {
     {-0x7e43bf08, 0xc000}, {-0x7e23bf08, 0xc004}, {-0x7e03bf08, 0xc008}, {-0x7fe3bf08, 0xc00c}, {0x3c80f8, -0x3ff0}};
-OamSourceEntry data_ov127_020b2478[5] = {
+OamSourceEntry gKind25Entries[5] = {
     {-0x7e47bf08, 0xa000}, {-0x7e27bf08, 0xa004}, {-0x7e07bf08, 0xa008}, {-0x7fe7bf08, 0xa00c}, {0x403800f8, -0x5ff0}};
-OamSourceEntry data_ov127_020b24a0[5] = {
+OamSourceEntry gKind3Entries[5] = {
     {-0x7e3aff10, 0x8000}, {-0x7e24ff10, 0x9004}, {-0x7e12ff10, 0xa008}, {-0x7ff8ff10, 0xb00c}, {-0x7fe0ff10, -0x3ff0}};
-OamSourceEntry data_ov127_020b24f0[6] = {{0x41db00f8, 0xc000}, {0x41f200f8, 0xc002}, {0x400000f8, 0xc004},
-                                         {0x400a00f8, 0xc006}, {0x400f00f8, 0xc008}, {0x401900f8, -0x3ff6}};
-OamSourceEntry data_ov127_020b2520[6] = {{-0x7e5aff10, 0x9000}, {-0x7e44ff10, 0x9004}, {-0x7e2bff10, 0x9004},
-                                         {-0x7ff7ff10, 0x9008}, {-0x7fdcff10, 0x900c}, {-0x7fc4ff10, -0x6ff0}};
-OamSourceEntry data_ov127_020b2550[7] = {{-0x7fceff10, 0xa014}, {-0x7fe3ff10, 0x9010}, {-0x7ffaff10, 0x800c},
-                                         {-0x7e0cff10, 0xc004}, {-0x7e21ff10, 0xb008}, {-0x7e33ff10, 0x8004},
-                                         {-0x7e49ff10, -0x6000}};
-OamSourceEntry data_ov127_020b2588[7] = {{-0x7fb37f10, 0xa018}, {-0x7e57ff10, 0xa000}, {-0x7e42ff10, 0xa004},
-                                         {-0x7e29ff10, 0xa008}, {-0x7ffcff10, 0xa00c}, {-0x7fe4ff10, 0xa010},
-                                         {-0x7fd2ff10, -0x5fec}};
-OamSourceEntry data_ov127_020b25c0[7] = {{-0x7e60ff10, 0x9000}, {-0x7e4bff10, 0x9004}, {-0x7e32ff10, 0x9008},
-                                         {-0x7e06ff10, 0x900c}, {-0x7fecff10, 0x9004}, {-0x7fd2ff10, 0x9010},
-                                         {-0x7fbcff10, -0x6fec}};
-OamSourceEntry data_ov127_020b2638[8] = {{-0x7e61ff10, 0x8000}, {-0x7e48ff10, 0x9004}, {-0x7e2fff10, 0xa008},
-                                         {-0x7e17ff10, 0xb00c}, {-0x7e02ff10, 0xc010}, {-0x7fe9ff10, 0x8014},
-                                         {-0x7fd2ff10, 0x9018}, {-0x7fbdff10, -0x5fe4}};
-OamSourceEntry data_ov127_020b26b8[8] = {{0x400c00f8, 0xc008}, {0x41c800f8, 0xc000}, {0x41de00f8, 0xc002},
-                                         {0x41ea00f8, 0xc004}, {0x41fc00f8, 0xc006}, {0x401b00f8, 0xc00a},
-                                         {0x402000f8, 0xc00c}, {0x402a00f8, -0x3ff2}};
-OamSourceEntry data_ov127_020b26f8[8] = {{0x41c800f8, 0xc000}, {0x41e000f8, 0xc002}, {0x41ec00f8, 0xc004},
-                                         {0x41fe00f8, 0xc006}, {0x400e00f8, 0xc008}, {0x401d00f8, 0xc00a},
-                                         {0x402200f8, 0xc00c}, {0x402c00f8, -0x3ff2}};
-OamSourceEntry data_ov127_020b2778[8] = {{-0x7e73bf08, 0xa000}, {-0x7e53bf08, 0xa004}, {-0x7e33bf08, 0xa008},
-                                         {-0x7e13bf08, 0xa00c}, {-0x7ff3bf08, 0xa010}, {-0x7fd3bf08, 0xa014},
-                                         {-0x7fb3bf08, 0xa018}, {0x6c80f8, -0x5fe4}};
-OamSourceEntry data_ov127_020b27b8[8] = {{-0x7e70ff10, 0x9000}, {-0x7e54ff10, 0x9004}, {-0x7e3cff10, 0x9008},
-                                         {-0x7e23ff10, 0x900c}, {-0x7ff9ff10, 0x9010}, {-0x7fddff10, 0x9014},
-                                         {-0x7fc7ff10, 0x900c}, {-0x7faeff10, -0x6fe8}};
-OamSourceEntry data_ov127_020b25f8[8] = {{-0x7fb17f10, 0xa018}, {-0x7e5dff10, 0xa000}, {-0x7e47ff10, 0xa004},
-                                         {-0x7e31ff10, 0xa008}, {-0x7e1fff10, 0xa00c}, {-0x7e09ff10, 0xa010},
-                                         {-0x7fe4ff10, 0xa014}, {-0x7fcfff10, -0x5ff4}};
-OamSourceEntry data_ov127_020b2678[8] = {{-0x7e057f10, 0x901c}, {-0x7e62ff10, 0x9000}, {-0x7e4bff10, 0x9004},
-                                         {-0x7e38ff10, 0x9008}, {-0x7e1fff10, 0x900c}, {-0x7ffeff10, 0x9010},
-                                         {-0x7fd5ff10, 0x9014}, {-0x7fbaff10, -0x6fe8}};
-OamSourceEntry data_ov127_020b2738[8] = {{0x402b00f8, 0xc00e}, {0x402100f8, 0xc00c}, {0x1c80f8, 0xc00a},
-                                         {0x400d00f8, 0xc008}, {0x41fd00f8, 0xc006}, {0x41eb00f8, 0xc004},
-                                         {0x41df00f8, 0xc002}, {0x41ca00f8, -0x4000}};
-OamSourceEntry data_ov127_020b2840[9] = {{0x41e800f8, 0xa006}, {0x41c900f8, 0xa000}, {0x41d700f8, 0xa002},
-                                         {0x41dd00f8, 0xa004}, {0x41fb00f8, 0xa008}, {0x400a00f8, 0xa00a},
-                                         {0x401500f8, 0xa00c}, {0x402200f8, 0xa00e}, {0x402d00f8, -0x5ff0}};
-OamSourceEntry data_ov127_020b27f8[9] = {{0x41cb00f8, 0xc000}, {0x41da00f8, 0xc002}, {0x41e600f8, 0xc004},
-                                         {0x41ed00f8, 0xc006}, {0x41f900f8, 0xc008}, {0x400800f8, 0xc00a},
-                                         {0x401400f8, 0xc00c}, {0x401f00f8, 0xc00e}, {0x402900f8, -0x3ff0}};
-OamSourceEntry data_ov127_020b2888[9] = {{-0x7e60ff10, 0x8000}, {-0x7e4eff10, 0x9004}, {-0x7e3fff10, 0xa007},
-                                         {-0x7e2dff10, 0xb00a}, {-0x7e09ff10, 0xc00e}, {-0x7ff4ff10, 0x9012},
-                                         {-0x7fe2ff10, 0xa015}, {-0x7fd0ff10, 0xb018}, {-0x7fbeff10, -0x3fe5}};
-OamSourceEntry data_ov127_020b28d0[10] = {
+OamSourceEntry gKind41Entries[6] = {{0x41db00f8, 0xc000}, {0x41f200f8, 0xc002}, {0x400000f8, 0xc004},
+                                    {0x400a00f8, 0xc006}, {0x400f00f8, 0xc008}, {0x401900f8, -0x3ff6}};
+OamSourceEntry gKind11Entries[6] = {{-0x7e5aff10, 0x9000}, {-0x7e44ff10, 0x9004}, {-0x7e2bff10, 0x9004},
+                                    {-0x7ff7ff10, 0x9008}, {-0x7fdcff10, 0x900c}, {-0x7fc4ff10, -0x6ff0}};
+OamSourceEntry gKind24Entries[7] = {{-0x7fceff10, 0xa014}, {-0x7fe3ff10, 0x9010}, {-0x7ffaff10, 0x800c},
+                                    {-0x7e0cff10, 0xc004}, {-0x7e21ff10, 0xb008}, {-0x7e33ff10, 0x8004},
+                                    {-0x7e49ff10, -0x6000}};
+OamSourceEntry gKind9Entries[7] = {{-0x7fb37f10, 0xa018}, {-0x7e57ff10, 0xa000}, {-0x7e42ff10, 0xa004},
+                                   {-0x7e29ff10, 0xa008}, {-0x7ffcff10, 0xa00c}, {-0x7fe4ff10, 0xa010},
+                                   {-0x7fd2ff10, -0x5fec}};
+OamSourceEntry gKind10Entries[7] = {{-0x7e60ff10, 0x9000}, {-0x7e4bff10, 0x9004}, {-0x7e32ff10, 0x9008},
+                                    {-0x7e06ff10, 0x900c}, {-0x7fecff10, 0x9004}, {-0x7fd2ff10, 0x9010},
+                                    {-0x7fbcff10, -0x6fec}};
+OamSourceEntry gKind6Entries[8] = {{-0x7e61ff10, 0x8000}, {-0x7e48ff10, 0x9004}, {-0x7e2fff10, 0xa008},
+                                   {-0x7e17ff10, 0xb00c}, {-0x7e02ff10, 0xc010}, {-0x7fe9ff10, 0x8014},
+                                   {-0x7fd2ff10, 0x9018}, {-0x7fbdff10, -0x5fe4}};
+OamSourceEntry gKind42Entries[8] = {{0x400c00f8, 0xc008}, {0x41c800f8, 0xc000}, {0x41de00f8, 0xc002},
+                                    {0x41ea00f8, 0xc004}, {0x41fc00f8, 0xc006}, {0x401b00f8, 0xc00a},
+                                    {0x402000f8, 0xc00c}, {0x402a00f8, -0x3ff2}};
+OamSourceEntry gKind44Entries[8] = {{0x41c800f8, 0xc000}, {0x41e000f8, 0xc002}, {0x41ec00f8, 0xc004},
+                                    {0x41fe00f8, 0xc006}, {0x400e00f8, 0xc008}, {0x401d00f8, 0xc00a},
+                                    {0x402200f8, 0xc00c}, {0x402c00f8, -0x3ff2}};
+OamSourceEntry gKind20Entries[8] = {{-0x7e73bf08, 0xa000}, {-0x7e53bf08, 0xa004}, {-0x7e33bf08, 0xa008},
+                                    {-0x7e13bf08, 0xa00c}, {-0x7ff3bf08, 0xa010}, {-0x7fd3bf08, 0xa014},
+                                    {-0x7fb3bf08, 0xa018}, {0x6c80f8, -0x5fe4}};
+OamSourceEntry gKind8Entries[8] = {{-0x7e70ff10, 0x9000}, {-0x7e54ff10, 0x9004}, {-0x7e3cff10, 0x9008},
+                                   {-0x7e23ff10, 0x900c}, {-0x7ff9ff10, 0x9010}, {-0x7fddff10, 0x9014},
+                                   {-0x7fc7ff10, 0x900c}, {-0x7faeff10, -0x6fe8}};
+OamSourceEntry gKind16Entries[8] = {{-0x7fb17f10, 0xa018}, {-0x7e5dff10, 0xa000}, {-0x7e47ff10, 0xa004},
+                                    {-0x7e31ff10, 0xa008}, {-0x7e1fff10, 0xa00c}, {-0x7e09ff10, 0xa010},
+                                    {-0x7fe4ff10, 0xa014}, {-0x7fcfff10, -0x5ff4}};
+OamSourceEntry gKind15Entries[8] = {{-0x7e057f10, 0x901c}, {-0x7e62ff10, 0x9000}, {-0x7e4bff10, 0x9004},
+                                    {-0x7e38ff10, 0x9008}, {-0x7e1fff10, 0x900c}, {-0x7ffeff10, 0x9010},
+                                    {-0x7fd5ff10, 0x9014}, {-0x7fbaff10, -0x6fe8}};
+OamSourceEntry gKind45Entries[8] = {{0x402b00f8, 0xc00e}, {0x402100f8, 0xc00c}, {0x1c80f8, 0xc00a},
+                                    {0x400d00f8, 0xc008}, {0x41fd00f8, 0xc006}, {0x41eb00f8, 0xc004},
+                                    {0x41df00f8, 0xc002}, {0x41ca00f8, -0x4000}};
+OamSourceEntry gKind7Entries[9] = {{0x41e800f8, 0xa006}, {0x41c900f8, 0xa000}, {0x41d700f8, 0xa002},
+                                   {0x41dd00f8, 0xa004}, {0x41fb00f8, 0xa008}, {0x400a00f8, 0xa00a},
+                                   {0x401500f8, 0xa00c}, {0x402200f8, 0xa00e}, {0x402d00f8, -0x5ff0}};
+OamSourceEntry gKind43Entries[9] = {{0x41cb00f8, 0xc000}, {0x41da00f8, 0xc002}, {0x41e600f8, 0xc004},
+                                    {0x41ed00f8, 0xc006}, {0x41f900f8, 0xc008}, {0x400800f8, 0xc00a},
+                                    {0x401400f8, 0xc00c}, {0x401f00f8, 0xc00e}, {0x402900f8, -0x3ff0}};
+OamSourceEntry gKind5Entries[9] = {{-0x7e60ff10, 0x8000}, {-0x7e4eff10, 0x9004}, {-0x7e3fff10, 0xa007},
+                                   {-0x7e2dff10, 0xb00a}, {-0x7e09ff10, 0xc00e}, {-0x7ff4ff10, 0x9012},
+                                   {-0x7fe2ff10, 0xa015}, {-0x7fd0ff10, 0xb018}, {-0x7fbeff10, -0x3fe5}};
+OamSourceEntry gKind19Entries[10] = {
     {-0x7e7bff10, 0x9000}, {-0x7e65ff10, 0x9004}, {-0x7e4fff10, 0x9008}, {-0x7e3dff10, 0x900c}, {-0x7e27ff10, 0x9010},
     {-0x7e06ff10, 0x9014}, {-0x7ff0ff10, 0x900c}, {-0x7fceff10, 0x9018}, {-0x7fb7ff10, 0x9004}, {-0x7fa2ff10, -0x6fe4}};

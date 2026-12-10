@@ -5,7 +5,7 @@
 s32 data_0208fbfc;
 s32 data_0208fbf8;
 s32 gPlayerVolume;
-s32 data_0208fbf0;
+s32 gTempoRaised;
 s32 data_0208fbec;
 s32 data_0208fbe8;
 s32 data_0208fbe4;
@@ -14,7 +14,7 @@ s32 data_0208fbdc;
 s32 data_0208fbd8;
 s32 data_0208fbd4;
 s32 data_0208fbd0;
-s32 data_0208fbcc;
+s32 gSeqStartDelayCount;
 s32 gCaptureOutputEffect;
 s32 data_0208fbc4;
 s32 data_0208fbc0;

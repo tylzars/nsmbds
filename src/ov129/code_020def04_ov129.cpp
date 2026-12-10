@@ -268,7 +268,7 @@ void MultiRingPieceScene::ResetForStartCode(s32 restartArg) {
         mRoundIndex += 1;
     }
     mPlayerCycle.StartCycleToTargetPlayer(mFirstPlayer);
-    mFirstPieceSequence.SetupFromTable(&data_ov129_02120d10, 1, 1, 1, 1);
+    mFirstPieceSequence.SetupFromTable(&gFirstPieceSequenceTable, 1, 1, 1, 1);
     mFirstPieceSequence.mIsRunning = 0;
     mFirstPieceSequence.mScreenGap = GetScreenGap();
     mSecondPieceSequence.SetupFromTable(&gMultiRingPieceSceneSequenceTable, 1, 1, 1, 1);

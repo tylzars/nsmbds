@@ -33,7 +33,7 @@ public:
 };
 
 class RibbonScene;
-typedef void (RibbonScene::*Unk020ee494Fn)();
+typedef void (RibbonScene::*RibbonSceneFn)();
 
 class RibbonScene : public TwoCameraScene {
 public:
@@ -65,7 +65,7 @@ public:
     void AdvanceScriptedSwipe();
     void EnterScriptedSwipe();
 
-    /* 2eac */ Unk020ee494Fn mHandlerFunc;
+    /* 2eac */ RibbonSceneFn mHandlerFunc;
     /* 2eb4 */ RibbonCharacter mSlots[4];
     /* 3374 */ Ribbon mUnk_3374[3];
     /* 3d40 */ StackedNumberPopup mStackedPopups[5];

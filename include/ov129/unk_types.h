@@ -297,7 +297,7 @@ typedef struct MultiLayerScroll {
 
 class RankRows;
 
-typedef void (RankRows::*Unk020c0c04Fn)();
+typedef void (RankRows::*RankRowsFn)();
 
 struct RankRow {
     /* 00 */ s32 mValue;
@@ -337,7 +337,7 @@ public:
     void ClearRowsAndHandler();
     void ResetAll();
 
-    /* 00 */ Unk020c0c04Fn mHandlerFunc;
+    /* 00 */ RankRowsFn mHandlerFunc;
     /* 08 */ RankRow mRows[4];
     /* 88 */ u16 mTimer;
     /* 8a */ u16 mBlinkFrames;

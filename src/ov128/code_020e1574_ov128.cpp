@@ -63,31 +63,31 @@ Process *CreateCatcherScene(void) {
 const u8 gShotGroundImages[4] = {0x1, 0x2, 0x3, 0x4};
 const u8 gRunnerReverseImagesFromRight[4] = {0x6, 0x5, 0x4, 0x0};
 const u8 gRunnerReverseImagesFromLeft[4] = {0x4, 0x5, 0x6, 0x0};
-const s32 data_ov128_020fb9b8[2] = {0xc00, 0xc00};
-const s32 data_ov128_020fb9b0[2] = {-0x50, -0x90};
-const s32 data_ov128_020fb9d8[2] = {-0x50, -0x90};
+const s32 gCatcherSpeedLimitsX1[2] = {0xc00, 0xc00};
+const s32 gCatcherEndRowsY0[2] = {-0x50, -0x90};
+const s32 gCatcherEndRowsY5[2] = {-0x50, -0x90};
 const s32 gRunnerStartX[2] = {0x40, 0xc0};
 const u8 gRunnerRunRightImages[8] = {0x7, 0x8, 0x9, 0xa, 0x9, 0x8, 0x0, 0x0};
 const u8 gRunnerRunLeftImages[8] = {0x0, 0x1, 0x2, 0x3, 0x2, 0x1, 0x0, 0x0};
-const s32 data_ov128_020fb9d0[2] = {-0x80, -0x80};
+const s32 gCatcherDescentRowsY3[2] = {-0x80, -0x80};
 const s32 gCatcherEndRowsY4[2] = {-0x50, -0x90};
-const s32 data_ov128_020fb9e0[2] = {-0x50, -0x90};
+const s32 gCatcherEndRowsY3[2] = {-0x50, -0x90};
 const u8 gCatcherCountByLayout[8] = {0x2, 0x2, 0x2, 0x2, 0x2, 0x2, 0x0, 0x0};
 const s32 gCatcherSweepRowsY[2] = {-0x68, -0x98};
-const s32 data_ov128_020fba50[2] = {0xc00, 0xc00};
-const s32 data_ov128_020fba48[2] = {-0x48, -0xa8};
-const s32 data_ov128_020fba40[2] = {-0x80, -0x80};
-const s32 data_ov128_020fba38[2] = {-0x48, -0xa8};
-const s32 data_ov128_020fba30[2] = {0xc00, 0xc00};
-const s32 data_ov128_020fba28[2] = {-0x68, -0x98};
-const s32 data_ov128_020fba20[2] = {-0x68, -0x98};
+const s32 gCatcherSpeedLimitsX4[2] = {0xc00, 0xc00};
+const s32 gCatcherDescentRowsY0[2] = {-0x48, -0xa8};
+const s32 gCatcherDescentRowsY1[2] = {-0x80, -0x80};
+const s32 gCatcherDescentRowsY2[2] = {-0x48, -0xa8};
+const s32 gCatcherSpeedLimitsX3[2] = {0xc00, 0xc00};
+const s32 gCatcherDescentRowsY4[2] = {-0x68, -0x98};
+const s32 gCatcherDescentRowsY5[2] = {-0x68, -0x98};
 const u8 gRunnerEndPoseImages[8] = {0xb, 0xc, 0xd, 0xe, 0xf, 0xe, 0xd, 0xc};
 const u8 gRunnerEndPoseImageShownFrames[8] = {0x4, 0x2, 0x3, 0x2, 0x4, 0x2, 0x3, 0x2};
-const s32 data_ov128_020fba08[2] = {0x2000, 0x800};
-const s32 data_ov128_020fba00[2] = {0xc00, 0xc00};
-const s32 data_ov128_020fb9c8[2] = {0xc00, 0xc00};
-const s32 data_ov128_020fb9f0[2] = {-0x50, -0x90};
-const s32 data_ov128_020fb9e8[2] = {-0x50, -0x90};
+const s32 gCatcherSpeedLimitsX2[2] = {0x2000, 0x800};
+const s32 gCatcherSpeedLimitsX5[2] = {0xc00, 0xc00};
+const s32 gCatcherSpeedLimitsX0[2] = {0xc00, 0xc00};
+const s32 gCatcherEndRowsY1[2] = {-0x50, -0x90};
+const s32 gCatcherEndRowsY2[2] = {-0x50, -0x90};
 const s32 gCatcherExitVelocityX[3] = {0x400, -0x400, 0x0};
 const u16 data_ov128_020fba64[8] = {0x10, 0x13, 0x14, 0x13, 0x14, 0x13, 0x10, 0x0};
 const u16 data_ov128_020fba74[8] = {0x10, 0x11, 0x12, 0x11, 0x12, 0x11, 0x10, 0x0};
@@ -108,12 +108,12 @@ const s32 gRunnerLeftLimitsX[6] = {0x20, 0xa0, 0x28, 0xa8, 0x40, 0xc0};
 const s32 gRunnerRightLimitsX[6] = {0x60, 0xe0, 0x58, 0xd8, 0x40, 0xc0};
 s32 data_ov128_020ffd9c[3] = {29, 43, 47};
 KindTableRecord gCatcherSceneRecord = {{CreateCatcherScene, 343, 343}, 1, 7, data_ov128_020ffd9c};
-const s32 *gCatcherSpeedLimitsX[6] = {data_ov128_020fb9c8, data_ov128_020fb9b8, data_ov128_020fba08,
-                                      data_ov128_020fba30, data_ov128_020fba50, data_ov128_020fba00};
-const s32 *gCatcherEndRowsY[6] = {data_ov128_020fb9b0, data_ov128_020fb9f0, data_ov128_020fb9e8,
-                                  data_ov128_020fb9e0, gCatcherEndRowsY4,   data_ov128_020fb9d8};
-const s32 *gCatcherDescentRowsY[6] = {data_ov128_020fba48, data_ov128_020fba40, data_ov128_020fba38,
-                                      data_ov128_020fb9d0, data_ov128_020fba28, data_ov128_020fba20};
+const s32 *gCatcherSpeedLimitsX[6] = {gCatcherSpeedLimitsX0, gCatcherSpeedLimitsX1, gCatcherSpeedLimitsX2,
+                                      gCatcherSpeedLimitsX3, gCatcherSpeedLimitsX4, gCatcherSpeedLimitsX5};
+const s32 *gCatcherEndRowsY[6] = {gCatcherEndRowsY0, gCatcherEndRowsY1, gCatcherEndRowsY2,
+                                  gCatcherEndRowsY3, gCatcherEndRowsY4, gCatcherEndRowsY5};
+const s32 *gCatcherDescentRowsY[6] = {gCatcherDescentRowsY0, gCatcherDescentRowsY1, gCatcherDescentRowsY2,
+                                      gCatcherDescentRowsY3, gCatcherDescentRowsY4, gCatcherDescentRowsY5};
 
 s32 CatcherScene::TryInitOnCreate() {
     ShotScene *storage = (ShotScene *) this;

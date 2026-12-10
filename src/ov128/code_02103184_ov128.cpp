@@ -1,14 +1,14 @@
 #include "main/code_0200bed4.h"
 #include "ov128/code_02103184_ov128.h"
 
-OamSourceEntry data_ov128_021039b0[30] = {
+OamSourceEntry gPieceFrame13Entries[30] = {
     {0x500dd, 0x6417},    {0x1f200dd, 0x6437},  {0x81ef40d4, 0x6413}, {0x41ef40e4, 0x6453}, {0x500800e2, 0x6410},
     {0x100080e2, 0x6412}, {0x100840f2, 0x6450}, {0x100000f2, 0x6452}, {0x500800fa, 0x6c70}, {0x100080fa, 0x6c72},
     {0x41e800e2, 0x6410}, {0x1f880e2, 0x6412},  {0x1e840f2, 0x6450},  {0x1f800f2, 0x6452},  {0x41e800fa, 0x6c70},
     {0x1f880fa, 0x6c72},  {0x41ea0004, 0x6c76}, {0x1fa8004, 0x6c78},  {0x50060004, 0x6c76}, {0x11fe8004, 0x6c78},
     {0x81e580e2, 0x64da}, {0x900b80e2, 0x64da}, {0x1e84001, 0x1cb0},  {0x1f80001, 0x1cb2},  {0x10084001, 0x1cb0},
     {0x10000001, 0x1cb2}, {0x21e84009, 0x1cb0}, {0x21f80009, 0x1cb2}, {0x30084009, 0x1cb0}, {0x30000009, 0xffff1cb2}};
-OamSourceEntry data_ov128_02103e60[30] = {
+OamSourceEntry gPieceFrame15Entries[30] = {
     {0x500de, 0x6417},    {0x1f200de, 0x6437},  {0x81ef40d5, 0x6413}, {0x41ef40e5, 0x6453}, {0x500800e3, 0x6410},
     {0x100080e3, 0x6412}, {0x100840f3, 0x6450}, {0x100000f3, 0x6452}, {0x500800fb, 0x6c70}, {0x100080fb, 0x6c72},
     {0x41e800e3, 0x6410}, {0x1f880e3, 0x6412},  {0x1e840f3, 0x6450},  {0x1f800f3, 0x6452},  {0x41e800fb, 0x6c70},
@@ -22,7 +22,7 @@ OamSourceEntry data_ov128_02103aa0[30] = {
     {0x1f880fb, 0x6c72},  {0x41ea0004, 0x6c73}, {0x1fa8004, 0x6c75},  {0x50060004, 0x6c73}, {0x11fe8004, 0x6c75},
     {0x81e580e3, 0x64d0}, {0x900b80e3, 0x64d0}, {0x1e84001, 0x1cb0},  {0x1f80001, 0x1cb2},  {0x10084001, 0x1cb0},
     {0x10000001, 0x1cb2}, {0x21e84009, 0x1cb0}, {0x21f80009, 0x1cb2}, {0x30084009, 0x1cb0}, {0x30000009, 0xffff1cb2}};
-OamSourceEntry data_ov128_02103b90[30] = {
+OamSourceEntry gPieceFrame14Entries[30] = {
     {0x500dd, 0x6417},    {0x1f200dd, 0x6437},  {0x81ef40d4, 0x6413}, {0x41ef40e4, 0x6453}, {0x41e800e2, 0x6410},
     {0x500800e2, 0x6410}, {0x100080e2, 0x6412}, {0x100840f2, 0x6450}, {0x100000f2, 0x6452}, {0x500800fa, 0x6c70},
     {0x100080fa, 0x6c72}, {0x1f880e2, 0x6412},  {0x1e840f2, 0x6450},  {0x1f800f2, 0x6452},  {0x41e800fa, 0x6c70},
@@ -50,7 +50,7 @@ OamSourceEntry data_ov128_02103f50[30] = {
     {0x1f880f9, 0x6c72},  {0x41ea0004, 0x6c79}, {0x1fa8004, 0x6c7b},  {0x50060004, 0x6c79}, {0x11fe8004, 0x6c7b},
     {0x81e580e1, 0x64d6}, {0x900b80e1, 0x64d6}, {0x1e84001, 0x1cb0},  {0x1f80001, 0x1cb2},  {0x10084001, 0x1cb0},
     {0x10000001, 0x1cb2}, {0x21e84009, 0x1cb0}, {0x21f80009, 0x1cb2}, {0x30084009, 0x1cb0}, {0x30000009, 0xffff1cb2}};
-OamSourceEntry data_ov128_02104040[30] = {
+OamSourceEntry gPieceFrame12Entries[30] = {
     {0x500dc, 0x6417},    {0x1f200dc, 0x6437},  {0x81ef40d3, 0x6413}, {0x41ef40e3, 0x6453}, {0x500800e1, 0x6410},
     {0x100080e1, 0x6412}, {0x100840f1, 0x6450}, {0x100000f1, 0x6452}, {0x500800f9, 0x6c70}, {0x100080f9, 0x6c72},
     {0x41e800e1, 0x6410}, {0x1f880e1, 0x6412},  {0x1e840f1, 0x6450},  {0x1f800f1, 0x6452},  {0x41e800f9, 0x6c70},
@@ -114,20 +114,20 @@ OamSourceEntry data_ov128_021038d0[28] = {
     {0x1e84001, 0x1cb0},  {0x1f80001, 0x1cb2},  {0x10084001, 0x1cb0},    {0x10000001, 0x1cb2}, {0x21e84009, 0x1cb0},
     {0x21f80009, 0x1cb2}, {0x30084009, 0x1cb0}, {0x30000009, 0xffff1cb2}};
 OamSourceEntry *data_ov128_02103270[16] = {
-    data_ov128_02103550, data_ov128_02103710, data_ov128_02103630, data_ov128_021037f0,
-    data_ov128_021038d0, data_ov128_02103390, data_ov128_02103470, data_ov128_021032b0,
-    data_ov128_02103aa0, data_ov128_02103c80, data_ov128_02103d70, data_ov128_02103f50,
-    data_ov128_02104040, data_ov128_021039b0, data_ov128_02103b90, data_ov128_02103e60};
-OamSourceEntry *data_ov128_02103250[8] = {data_ov128_021031a8, data_ov128_02103220, data_ov128_02103208,
-                                          data_ov128_021031f0, data_ov128_02103238, data_ov128_021031c0,
-                                          data_ov128_02103190, data_ov128_021031d8};
-OamSourceEntry data_ov128_021031d8[3] = {{0x91f040f2, 0x7174}, {0x51f04002, 0x71b4}, {0x91f04000, 0xffff61d8}};
+    data_ov128_02103550,  data_ov128_02103710,  data_ov128_02103630,  data_ov128_021037f0,
+    data_ov128_021038d0,  data_ov128_02103390,  data_ov128_02103470,  data_ov128_021032b0,
+    data_ov128_02103aa0,  data_ov128_02103c80,  data_ov128_02103d70,  data_ov128_02103f50,
+    gPieceFrame12Entries, gPieceFrame13Entries, gPieceFrame14Entries, gPieceFrame15Entries};
+OamSourceEntry *data_ov128_02103250[8] = {gThrownShotImage1Entries, gThrownShotImage2Entries, gThrownShotImage3Entries,
+                                          data_ov128_021031f0,      data_ov128_02103238,      data_ov128_021031c0,
+                                          gThrownShotImage7Entries, gThrownShotImage8Entries};
+OamSourceEntry gThrownShotImage8Entries[3] = {{0x91f040f2, 0x7174}, {0x51f04002, 0x71b4}, {0x91f04000, 0xffff61d8}};
 OamSourceEntry data_ov128_021031f0[3] = {{0x81f040f2, 0x7174}, {0x41f04002, 0x71b4}, {0x81f04000, 0xffff61d8}};
-OamSourceEntry data_ov128_021031a8[3] = {{0x81f040f0, 0x716c}, {0x41f04000, 0x71ac}, {0x81f04000, 0xffff61cc}};
-OamSourceEntry data_ov128_02103220[3] = {{0x81f040f1, 0x7174}, {0x41f04001, 0x71b4}, {0x81f04000, 0xffff61d0}};
-OamSourceEntry data_ov128_02103190[3] = {{0x91f040f0, 0x7170}, {0x51f04000, 0x71b0}, {0x91f040fe, 0xffff61d4}};
-OamSourceEntry data_ov128_02103208[3] = {{0x81f040f0, 0x7170}, {0x41f04000, 0x71b0}, {0x81f040fe, 0xffff61d4}};
+OamSourceEntry gThrownShotImage1Entries[3] = {{0x81f040f0, 0x716c}, {0x41f04000, 0x71ac}, {0x81f04000, 0xffff61cc}};
+OamSourceEntry gThrownShotImage2Entries[3] = {{0x81f040f1, 0x7174}, {0x41f04001, 0x71b4}, {0x81f04000, 0xffff61d0}};
+OamSourceEntry gThrownShotImage7Entries[3] = {{0x91f040f0, 0x7170}, {0x51f04000, 0x71b0}, {0x91f040fe, 0xffff61d4}};
+OamSourceEntry gThrownShotImage3Entries[3] = {{0x81f040f0, 0x7170}, {0x41f04000, 0x71b0}, {0x81f040fe, 0xffff61d4}};
 OamSourceEntry data_ov128_02103238[3] = {{0x91f040f0, 0x716c}, {0x51f04000, 0x71ac}, {0x91f04000, 0xffff61cc}};
 OamSourceEntry data_ov128_021031c0[3] = {{0x91f040f1, 0x7174}, {0x51f04001, 0x71b4}, {0x91f04000, 0xffff61d0}};
-OamSourceEntry data_ov128_02103188[1] = {{0x81f000f0, 0xffff7158}};
-OamSourceEntry *data_ov128_02103184 = data_ov128_02103188;
+OamSourceEntry gThrownShotImage0Entry[1] = {{0x81f000f0, 0xffff7158}};
+OamSourceEntry *data_ov128_02103184 = gThrownShotImage0Entry;

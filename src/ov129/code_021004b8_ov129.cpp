@@ -21,8 +21,8 @@ static inline u8 func_ov129_02100d04_inline(const TouchRecord *touchRecord) {
     return touchRecord->mDown;
 }
 
-s32 data_ov129_0211b3b8[5] = {0x12, 0xe, 0xd, 0x21, 0x2f};
-KindTableRecord data_ov129_0211b3cc = {{func_ov129_02102ec4, 0x175, 0x175}, 2, 6, data_ov129_0211b3b8};
+s32 gMultiDraggableCardSceneArchiveSlots[5] = {0x12, 0xe, 0xd, 0x21, 0x2f};
+KindTableRecord data_ov129_0211b3cc = {{func_ov129_02102ec4, 0x175, 0x175}, 2, 6, gMultiDraggableCardSceneArchiveSlots};
 
 DraggableCard::DraggableCard() {}
 
