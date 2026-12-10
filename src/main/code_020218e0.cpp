@@ -68,7 +68,7 @@ void func_020232bc(ReactiveObject *reactiveObject, Vector *position) {
 }
 
 UnkStruct_02023180::UnkStruct_02023180() {
-    gEmitterManagers = (Unk02021d78C *) this;
+    gEmitterManagers = (EmitterManagers *) this;
     mFirstEmitterManager = NULL;
     mSecondEmitterManager = NULL;
     mUnk_75c.mUnk_00 = 0;
@@ -372,7 +372,7 @@ u32 KeepEmitterWithExpireAllKeeper(u32 handle, u32 emitterIndex, s32 positionX, 
 }
 
 void KeepEmitter227At(s32 positionX, s32 positionY, s32 positionZ) {
-    Unk02021d78C *emitterManagers = gEmitterManagers;
+    EmitterManagers *emitterManagers = gEmitterManagers;
     u32 handle = emitterManagers->mUnk_75c;
     s32 *keeper = emitterManagers->mUnk_760;
     u32 newHandle;
@@ -389,7 +389,7 @@ void KeepEmitter227At(s32 positionX, s32 positionY, s32 positionZ) {
 }
 
 void KeepEmitter213At(s32 positionX, s32 positionY, s32 positionZ) {
-    Unk02021d78C *emitterManagers = gEmitterManagers;
+    EmitterManagers *emitterManagers = gEmitterManagers;
     u32 handle = emitterManagers->mUnk_77c;
     s32 *keeper = emitterManagers->mUnk_780;
     u32 newHandle;
@@ -406,7 +406,7 @@ void KeepEmitter213At(s32 positionX, s32 positionY, s32 positionZ) {
 }
 
 void KeepEmitter212At(s32 positionX, s32 positionY, s32 positionZ) {
-    Unk02021d78C *emitterManagers = gEmitterManagers;
+    EmitterManagers *emitterManagers = gEmitterManagers;
     u32 handle = emitterManagers->mUnk_788;
     s32 *keeper = emitterManagers->mUnk_78c;
     u32 newHandle;
@@ -423,7 +423,7 @@ void KeepEmitter212At(s32 positionX, s32 positionY, s32 positionZ) {
 }
 
 void KeepEmitters113And114At(s32 positionX, s32 positionY, s32 positionZ) {
-    Unk02021d78C *emitterManagers = gEmitterManagers;
+    EmitterManagers *emitterManagers = gEmitterManagers;
     u32 handle = emitterManagers->mUnk_794;
     s32 *keeper = emitterManagers->mUnk_798;
     u32 newHandle;
@@ -452,7 +452,7 @@ void KeepEmitters113And114At(s32 positionX, s32 positionY, s32 positionZ) {
 }
 
 void KeepEmitters111And112At(s32 positionX, s32 positionY, s32 positionZ) {
-    Unk02021d78C *emitterManagers = gEmitterManagers;
+    EmitterManagers *emitterManagers = gEmitterManagers;
     u32 handle = emitterManagers->mUnk_7ac;
     s32 *keeper = emitterManagers->mUnk_7b0;
     u32 newHandle;
@@ -481,7 +481,7 @@ void KeepEmitters111And112At(s32 positionX, s32 positionY, s32 positionZ) {
 }
 
 void KeepEmitter235At(s32 positionX, s32 positionY, s32 positionZ) {
-    Unk02021d78C *emitterManagers = gEmitterManagers;
+    EmitterManagers *emitterManagers = gEmitterManagers;
     u32 handle = emitterManagers->mUnk_7c4;
     s32 *keeper = emitterManagers->mUnk_7c8;
     u32 newHandle;
@@ -498,7 +498,7 @@ void KeepEmitter235At(s32 positionX, s32 positionY, s32 positionZ) {
 }
 
 u32 KeepEmitter207At(s32 positionX, s32 positionY, s32 positionZ) {
-    Unk02021d78C *emitterManagers = gEmitterManagers;
+    EmitterManagers *emitterManagers = gEmitterManagers;
     u32 handle = emitterManagers->mUnk_7d0;
     s32 *keeper = emitterManagers->mUnk_7d4;
     u32 newHandle;
@@ -516,7 +516,7 @@ u32 KeepEmitter207At(s32 positionX, s32 positionY, s32 positionZ) {
 }
 
 void KeepEmitter156At(s32 positionX, s32 positionY, s32 positionZ) {
-    Unk02021d78C *emitterManagers = gEmitterManagers;
+    EmitterManagers *emitterManagers = gEmitterManagers;
     u32 handle = emitterManagers->mUnk_7e8;
     s32 *keeper = &emitterManagers->mUnk_7ec;
     u32 newHandle;
@@ -533,7 +533,7 @@ void KeepEmitter156At(s32 positionX, s32 positionY, s32 positionZ) {
 }
 
 void KeepEmitter218At(s32 positionX, s32 positionY, s32 positionZ) {
-    Unk02021d78C *emitterManagers = gEmitterManagers;
+    EmitterManagers *emitterManagers = gEmitterManagers;
     u32 handle = emitterManagers->mEmitOnStartHandle;
     s32 *keeper = emitterManagers->mEmitOnStartExpireKeeper;
     u32 newHandle;
@@ -669,7 +669,7 @@ u32 func_02021f7c(u32 handle, u32 emitterIndex, Vector &position, s16 *optionalH
 }
 
 void func_02021f58(s32 a) {
-    Unk02021d78C *emitterManagers = gEmitterManagers;
+    EmitterManagers *emitterManagers = gEmitterManagers;
 
     if (emitterManagers == NULL) {
         return;
@@ -680,7 +680,7 @@ void func_02021f58(s32 a) {
 }
 
 void func_02021f30(void) {
-    Unk02021d78C *emitterManagers = gEmitterManagers;
+    EmitterManagers *emitterManagers = gEmitterManagers;
 
     if (emitterManagers == NULL) {
         return;
@@ -936,6 +936,6 @@ u32 gEmitterPoolCursor;
 u32 gEmitterPoolEnd;
 LoadedFile *gMgvsEmitterResourceFile;
 SPLManager *gActiveEmitterManager;
-Unk02021d78C *gEmitterManagers;
+EmitterManagers *gEmitterManagers;
 LoadedFile *gEmitterResourceFile;
 u32 *gEmitterPool;

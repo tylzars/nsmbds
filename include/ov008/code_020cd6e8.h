@@ -10,7 +10,7 @@
 
 class Process;
 
-struct Unk020e2dfc;
+struct ButtonComboStep;
 struct WorldPair;
 
 class Unk02015258;
@@ -39,33 +39,33 @@ typedef struct WorldMapTables {
 } WorldMapTables;
 extern WorldMapTables gWorldMapTables[];
 
-typedef struct Unk020e2d58 {
+typedef struct RoamingOffset {
     /* 00 */ s32 mX;
     /* 04 */ s32 mY;
     /* 08 */ s32 mZ;
-} Unk020e2d58;
-extern const Unk020e2d58 gRoamingOffsets[];
+} RoamingOffset;
+extern const RoamingOffset gRoamingOffsets[];
 
-typedef struct Unk020e6bf0 {
+typedef struct LightDirection {
     /* 00 */ s32 mX;
     /* 04 */ s32 mY;
     /* 08 */ s32 mZ;
-} Unk020e6bf0;
-extern Unk020e6bf0 gLightDirections[];
+} LightDirection;
+extern LightDirection gLightDirections[];
 
-typedef struct Unk020e6714 {
+typedef struct TargetHorizontalLimit {
     /* 00 */ s32 mTargetMinHorizontal;
     /* 04 */ s32 mTargetMaxHorizontal;
-} Unk020e6714;
-extern Unk020e6714 gTargetHorizontalLimits[];
+} TargetHorizontalLimit;
+extern TargetHorizontalLimit gTargetHorizontalLimits[];
 
-typedef struct Unk020e77a4 {
+typedef struct ViewTableEntry {
     /* 00 */ s32 mViewOffsetY;
     /* 04 */ s32 mViewOffsetZ;
     /* 08 */ s32 mViewOffsetX;
     /* 0c */ s32 mAngleDegrees;
-} Unk020e77a4;
-extern Unk020e77a4 gViewTable[][2];
+} ViewTableEntry;
+extern ViewTableEntry gViewTable[][2];
 
 extern const s32 gRoamingExtraAmplitudes[];
 extern u32 gWorldMapSeqIds[];
@@ -80,7 +80,7 @@ extern const s32 gEntryOffsetYByStep[7];
 extern const u32 gFogTable[8];
 extern const u32 gProgressFlagMasks[9];
 extern const s16 gEntryOffsetYByFrame[22];
-extern const Unk020e2dfc gButtonComboSteps[8];
+extern const ButtonComboStep gButtonComboSteps[8];
 extern s8 gTouchedWorldIndex;
 extern u8 gMaxSelectedIndexByPanel[4];
 extern s32 gOamEntryPosByCourseBit[3];

@@ -8,7 +8,7 @@
 
 inline StraightLine::~StraightLine() {}
 
-inline Unk0201a544Fn LineRider::AdvanceAlongSegmentedLineFunc() {
+inline LineRiderU32S32ArgFn LineRider::AdvanceAlongSegmentedLineFunc() {
     return &LineRider::AdvanceAlongSegmentedLine;
 }
 
@@ -52,7 +52,8 @@ void LineRider::AdvanceLastLineTimer() {
 }
 
 BOOL LineRider::TryAttachToLine(SegmentedLine *line) {
-    static Unk0201a834Fn attachFuncs[2] = {&LineRider::TryAttachToStraightLine, &LineRider::TryAttachToSegmentedLine};
+    static LineRiderBoolSegmentedLineArgFn attachFuncs[2] = {&LineRider::TryAttachToStraightLine,
+                                                             &LineRider::TryAttachToSegmentedLine};
 
     return (this->*attachFuncs[line->mIsSegmented])(line);
 }
@@ -243,8 +244,8 @@ u32 LineRider::AdvanceAlongLine(s32 distance) {
     if (mLine == NULL) {
         return 2;
     }
-    static Unk0201a544Fn advanceFuncs[2] = {&LineRider::AdvanceAlongStraightLine,
-                                            LineRider::AdvanceAlongSegmentedLineFunc()};
+    static LineRiderU32S32ArgFn advanceFuncs[2] = {&LineRider::AdvanceAlongStraightLine,
+                                                   LineRider::AdvanceAlongSegmentedLineFunc()};
     mLastLineTimer = 30;
     return (this->*advanceFuncs[mLine->mIsSegmented])(distance);
 }

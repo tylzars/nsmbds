@@ -6,7 +6,7 @@
 class Vector;
 class KoopaNew;
 
-struct Unk0213b414 {
+struct SpeedXBySide {
     /* 00 */ s32 mSpeedXBySide[2];
 };
 

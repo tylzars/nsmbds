@@ -77,8 +77,8 @@ Process *CreateLaneBridgeScene(void) {
     return new LaneBridgeScene();
 }
 
-const Unk020fb3dc gWrongFigureFrameOrder = {{0, 1, 2, 3, 2, 1, 0, 1, 2, 3, 2, 1, 0}};
-const Unk020fb410 gFigureShownFrameLimits = {{2, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 1, 1, 1}};
+const WrongFigureFrameOrder gWrongFigureFrameOrder = {{0, 1, 2, 3, 2, 1, 0, 1, 2, 3, 2, 1, 0}};
+const FigureShownFrameLimits gFigureShownFrameLimits = {{2, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 1, 1, 1}};
 const BridgeLayout gLayouts[10] = {
     {1, 1, 1, 1, 0, 0, 1}, {1, 1, 3, 2, 0, 0, 1}, {2, 2, 1, 1, 0, 3, 1}, {1, 1, 4, 2, 1, 0, 0}, {3, 3, 3, 1, 0, 2, 1},
     {2, 2, 3, 2, 0, 2, 1}, {1, 1, 6, 2, 1, 0, 1}, {3, 3, 4, 1, 0, 1, 1}, {2, 1, 1, 1, 0, 3, 1}, {3, 2, 4, 2, 0, 4, 0}};
@@ -332,13 +332,13 @@ s32 LaneBridgeScene::AdvanceOnExecute() {
 }
 
 s32 LaneBridgeScene::DrawObject() {
-    Unk020fb410 c;
+    FigureShownFrameLimits c;
     DrawTally(224, 20, 1);
     if (mState == LANE_BRIDGE_STATE_RESULT_TIMER && mResultTimer == 0) {
         gMainDispcntFlags &= ~1;
         gSubDispcntFlags &= ~1;
         if (mAllSolved == 1) {
-            Unk020fb410 figureShownFrameLimits = gFigureShownFrameLimits;
+            FigureShownFrameLimits figureShownFrameLimits = gFigureShownFrameLimits;
             for (s32 laneIndex = 0; laneIndex < 4; laneIndex++) {
                 if (mCorrectLanes[laneIndex] != 0) {
                     mCorrectFigureShownFrames[laneIndex]++;
@@ -372,8 +372,8 @@ s32 LaneBridgeScene::DrawObject() {
 }
 
 void LaneBridgeScene::DrawLanesAndTokens() {
-    Unk020fb3dc c;
-    Unk020fb3dc wrongFigureFrameOrder = gWrongFigureFrameOrder;
+    WrongFigureFrameOrder c;
+    WrongFigureFrameOrder wrongFigureFrameOrder = gWrongFigureFrameOrder;
     for (s32 laneIndex = 0; laneIndex < 4; laneIndex++) {
         if (mCorrectLanes[laneIndex] != 0) {
             mCorrectFigureShownFrames[laneIndex]++;

@@ -10,7 +10,7 @@
 #include "main/code_02018fb8.h"
 #include "code_02057b94.h"
 
-struct Unk0217fd20B {
+struct WCannonCreationBits {
     u32 mUnk_00 : 4;
     u32 mUnk_04 : 24;
     u32 mUnk_28 : 4;

@@ -19,7 +19,7 @@ extern const TextureSource gTextureSourceTable[];
 extern TextureParams gTextureParamTable[];
 
 class PartQuadBar;
-typedef void (PartQuadBar::*Unk020f6528Fn)(Vector *, u16);
+typedef void (PartQuadBar::*PartQuadBarFn)(Vector *, u16);
 
 class PartQuadBar {
 public:
@@ -36,7 +36,7 @@ public:
     /* 000 */ TextureParams mTextureParams[0x38];
     /* 1c0 */ TextureParams *mPartTextureParams[6];
     /* 1d8 */ TextureParams **mPartTextureParamsEnd;
-    /* 1dc */ Unk020f6528Fn mDrawFunc;
+    /* 1dc */ PartQuadBarFn mDrawFunc;
     /* 1e4 */ s32 mLength;
     /* 1e8 */ u8 mShapeBits;
     /* 1e9 */ u8 mFirstPartKind;

@@ -9,7 +9,7 @@
 #include "ov000/unk_types.h"
 
 class WaterlandUzu;
-typedef BOOL (WaterlandUzu::*Unk0217f8b0Fn)(s32);
+typedef BOOL (WaterlandUzu::*WaterlandUzuFn)(s32);
 
 class CurrentParticle {
 public:
@@ -86,12 +86,12 @@ public:
     BOOL AdvanceTimerThenShrinkState(s32 a);
     void StartSoundAboveUnlessRunning();
     BOOL AdvanceCurrentFuncOrDefault(s32 funcArgument);
-    BOOL SetCurrentFunc(Unk0217f8b0Fn newFunc, s32 funcArgument);
+    BOOL SetCurrentFunc(WaterlandUzuFn newFunc, s32 funcArgument);
 
     /* 3f4 */ ModelRenderAnimation mWaterlandUzuNsbmdAndNsbca;
     /* 49c */ AnimationHolder mWaterlandUzuNsbta;
-    /* 4c8 */ Unk0217f8b0Fn mCurrentFunc;
-    /* 4d0 */ Unk0217f8b0Fn mPrevFunc;
+    /* 4c8 */ WaterlandUzuFn mCurrentFunc;
+    /* 4d0 */ WaterlandUzuFn mPrevFunc;
     /* 4d8 */ u8 pad_4d8[4];
     /* 4dc */ s16 mTimer;
     /* 4de */ u8 pad_4de[6];

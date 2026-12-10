@@ -360,7 +360,7 @@ BOOL WCannon::AdvanceNormalState() {
     if (mIsPlayerCarried != 0) {
         SlotPlayer *carriedPlayer = GetObjectBySlot(mCarriedSlot);
         carriedPlayer->TryEnterCarriedStateAtPoint(this, &mCarryPos, (s16) -mNodeAngleZ, (s16) (mNodeAngleX + 0x4400));
-        Unk0217fd20B v2 = *(Unk0217fd20B *) &mCreationParam;
+        WCannonCreationBits v2 = *(WCannonCreationBits *) &mCreationParam;
         u32 v3 = v2.mUnk_28;
         s32 worldIndex;
         if (v3 != 0) {

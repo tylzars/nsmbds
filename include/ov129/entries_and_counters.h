@@ -3,7 +3,7 @@
 #include "types.h"
 #include "main/code_020030d8.h"
 
-struct Unk020bfab8A {
+struct BlinkingEntry {
     /* 00 */ s32 mPosX;
     /* 04 */ s32 mPosY;
     /* 08 */ u16 mBlinkFrames;
@@ -17,7 +17,7 @@ struct Unk020bfab8A {
     /* 12 */ u8 pad_12[0x2];
 };
 
-struct Unk020bfab8B {
+struct BlinkingCounter {
     /* 00 */ s32 mPosX;
     /* 04 */ s32 mPosY;
     /* 08 */ s16 mValue;
@@ -70,8 +70,8 @@ public:
     /* 04 */ PlaneVector mOffset;
     /* 10 */ s32 mOffsetSpeedPerCall;
     /* 14 */ s32 mOffsetTargetY;
-    /* 18 */ Unk020bfab8A mEntries[4];
-    /* 68 */ Unk020bfab8B mCounters[4];
+    /* 18 */ BlinkingEntry mEntries[4];
+    /* 68 */ BlinkingCounter mCounters[4];
     /* c8 */ s32 mLocalEntryPosX;
     /* cc */ s32 mLocalEntryPosY;
     /* d0 */ u8 mIsLocalEntryShown;

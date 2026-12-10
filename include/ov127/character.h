@@ -7,7 +7,7 @@
 #include "ov130/code_02124a70_ov130.h"
 
 class Character;
-typedef void (Character::*Unk020a4bb0Fn)();
+typedef void (Character::*CharacterFn)();
 
 class Character : public ContactTarget {
 public:
@@ -47,7 +47,7 @@ public:
     /* 47 */ u8 mIsVisible;
     /* 48 */ s16 mScreenPosX;
     /* 4a */ s16 mScreenPosY;
-    /* 4c */ Unk020a4bb0Fn mHandlerFunc;
+    /* 4c */ CharacterFn mHandlerFunc;
     /* 54 */ s32 mAnimationIndex;
     /* 58 */ u8 pad_58[0x4];
     /* 5c */ ModelRenderDefaultScaleAnimation mModelAndAnimation;

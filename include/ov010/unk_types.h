@@ -55,7 +55,7 @@ public:
 };
 
 class Projectile;
-typedef BOOL (Projectile::*Unk020e3c0cFn)(s32);
+typedef BOOL (Projectile::*ProjectileFn)(s32);
 
 class Projectile {
 public:
@@ -73,7 +73,7 @@ public:
     void CreateEmittersAndRemove();
     void SetupSlotKind();
     BOOL AdvanceSlotKind(s32 a);
-    BOOL SetCurrentFunc(Unk020e3c0cFn func, s32 argument);
+    BOOL SetCurrentFunc(ProjectileFn func, s32 argument);
     void Update();
     void RemoveFromPool();
     BOOL SetupAtPosition(s8 kind, Vector *pos, u8 direction, Vector *unusedPos, u8 poolIndex);
@@ -83,7 +83,7 @@ public:
         ::operator delete(a);
     }
 
-    /* 04 */ Unk020e3c0cFn mCurrentFunc;
+    /* 04 */ ProjectileFn mCurrentFunc;
     /* 0c */ Vector mPos;
     /* 1c */ Vector mPrevPos;
     /* 2c */ Vector mVelocity;

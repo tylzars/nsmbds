@@ -427,12 +427,12 @@ s32 ITestKui::TryInitOnCreate() {
 }
 
 void ITestKui::InitCurves() {
-    static Unk0218ded4 risingCurves[3] = {
+    static ITestKuiCurve risingCurves[3] = {
         {0x30, &ITestKui::LookupMediumEase},
         {0x1b, &ITestKui::LookupShortEase},
         {0x70, &ITestKui::LookupLongEase},
     };
-    static Unk0218ded4 fallingCurves[3] = {
+    static ITestKuiCurve fallingCurves[3] = {
         {0x6e, &ITestKui::ComputeLinearDecrease},
         {0x1b, &ITestKui::LookupShortEaseReversed},
         {0xc8, &ITestKui::func_ov120_0218d230},

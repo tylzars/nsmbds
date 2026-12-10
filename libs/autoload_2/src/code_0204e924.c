@@ -93,7 +93,7 @@ void func_0204f2d4(void) {
 
 void func_0204f20c(u8 *a) {
     s32 i;
-    Unk0204de10 *p;
+    SeqArcSlot *p;
 
     if (data_0208fba8 != 0) {
         return;
@@ -134,7 +134,7 @@ s32 func_0204f194(s32 a) {
 void func_0204ef5c(void) {
     s32 i;
     u32 *handles;
-    Unk0204de10 *p;
+    SeqArcSlot *p;
 
     if (data_0208fbbc != 0) {
         return;
@@ -254,7 +254,7 @@ s32 func_0204ecbc(s32 a) {
 
 void func_0204e924(void) {
     s32 i;
-    Unk0204de10 *p;
+    SeqArcSlot *p;
     s16 *h;
     u32 a;
     s32 b;

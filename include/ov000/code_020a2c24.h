@@ -7,15 +7,15 @@
 class CourseScene;
 struct OamSourceEntry;
 
-struct Unk020c6d44 {
+struct PausePanelPage {
     /* 00 */ s32 mPanelKind;
     /* 04 */ s32 mUsesChoiceIndex;
 };
 
 typedef void (CourseScene::*CourseSceneFn)();
 
-extern Unk020c6d44 gLinkPausePanelByPage[];
-extern Unk020c6d44 gPausePanelByPage[];
+extern PausePanelPage gLinkPausePanelByPage[];
+extern PausePanelPage gPausePanelByPage[];
 extern OamSourceEntry *gCourseValueDigitEntryLists[];
 extern CourseSceneFn gCourseSceneAdvanceHandlers[];
 extern CourseSceneFn gCourseSceneDrawHandlers[];

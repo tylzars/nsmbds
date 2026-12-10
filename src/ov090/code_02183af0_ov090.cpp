@@ -32,7 +32,7 @@
 
 inline Vector::Vector() {}
 
-const Unk02184c00 gAngleAccelerations = {{3, 6, 0xc, 0x180}};
+const AngleAccelerations gAngleAccelerations = {{3, 6, 0xc, 0x180}};
 
 ProcessKindRecord gTiltingMushroomRecord = {{CreateTiltingMushroom, 0x69, 0xa5}, LoadTiltingMushroomFiles};
 u32 gStalkStripTextureCoords[] = {0x6400000, 0x6400180, 0x5780000, 0x5780180, 0x4b00000, 0x4b00180,
@@ -303,7 +303,7 @@ void TiltingMushroom::AdvanceTiltAngle(s32 side) {
             break;
         case TILTING_MUSHROOM_SIDE_INCREASE_TILT_ANGLE:
             if (mSide == 0) {
-                Unk02184c00 accelerationTable = gAngleAccelerations;
+                AngleAccelerations accelerationTable = gAngleAccelerations;
                 mAngleAcceleration = accelerationTable.mUnk_00[mCreationParam & 3];
             }
             mAngleSpeed = mAngleSpeed + mAngleAcceleration;
@@ -318,7 +318,7 @@ void TiltingMushroom::AdvanceTiltAngle(s32 side) {
             break;
         case TILTING_MUSHROOM_SIDE_DECREASE_TILT_ANGLE:
             if (mSide == 0) {
-                Unk02184c00 accelerationTable = gAngleAccelerations;
+                AngleAccelerations accelerationTable = gAngleAccelerations;
                 mAngleAcceleration = accelerationTable.mUnk_00[mCreationParam & 3];
             }
             mAngleSpeed = mAngleSpeed + mAngleAcceleration;
@@ -349,7 +349,7 @@ s32 TiltingMushroom::TryInitOnCreate() {
     mAppliedTiltAngle = 0x8001;
     mSide = 0;
     mAngleSpeed = 0;
-    Unk02184c00 accelerationTable = gAngleAccelerations;
+    AngleAccelerations accelerationTable = gAngleAccelerations;
     mAngleAcceleration = accelerationTable.mUnk_00[mCreationParam & 3];
     s32 drawDepth = mPos.z;
     s32 drawHorizontal = mPos.x;

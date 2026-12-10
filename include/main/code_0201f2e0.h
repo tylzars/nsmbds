@@ -4,7 +4,7 @@
 #include "main/smoothed_value.h"
 #include "autoload_2/process_create_delete.h"
 
-struct Unk0201f340 {
+struct FollowRecord {
     /* 00 */ s32 mUnk_00;
     /* 04 */ s32 mUnk_04;
     /* 08 */ s32 mUnk_08;
@@ -38,5 +38,5 @@ u32 ComputeFlatItemIndex(u32 group, u32 subgroup, u32 item);
 u8 func_0201f518(s32 byteSelector);
 BOOL SplitFlatItemIndex(s32 flatIndex, s32 *group, s32 *subgroup, s32 *item);
 void RunObjectKindLoadFuncs(void);
-Unk0201f340 *func_0201f340(u32 lookupKey);
+FollowRecord *func_0201f340(u32 lookupKey);
 BackgroundEntry *GetBg1EntryOrFirst(u32 backgroundId);

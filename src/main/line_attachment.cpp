@@ -167,7 +167,7 @@ BOOL LineAttachment::TrySnapToLineByKindWithWrap(PointLine *line, BOOL topResult
     s32 tableColumn;
     u8 lineKind;
     u8 groupBits;
-    Unk0201d49cFn *handlerEntry;
+    LineAttachmentSnapHandlerFn *handlerEntry;
 
     groupBits = gExecuteBlockedMask & 0x24;
     tableColumn = 0;
@@ -425,7 +425,7 @@ PointLine *gListHead;
 LineAttachmentSnapFn gHandlers[3] = {&LineAttachment::TrySnapToLineByKind, &LineAttachment::TrySnapToLineByKindWithWrap,
                                      &LineAttachment::TrySnapToLineByKindWithWrap};
 
-Unk0208aebc gLineSnapHandlers = {
+LineSnapHandlers gLineSnapHandlers = {
     {
         {&LineAttachment::TrySnapToSlopedLine, &LineAttachment::TrySnapToSlopedLine},
         {&LineAttachment::TrySnapToRotatedLine, &LineAttachment::TrySnapToSlopedLine},

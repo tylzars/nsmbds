@@ -2,11 +2,11 @@
 
 #include "types.h"
 
-typedef struct Unk020fb2e4 {
+typedef struct HeightByRow {
     /* 00 */ s32 mFirstRowHeight;
     /* 04 */ s32 mSecondRowHeight;
-} Unk020fb2e4;
-extern const Unk020fb2e4 gInitialHeightByRow;
+} HeightByRow;
+extern const HeightByRow gInitialHeightByRow;
 
 extern const s32 gInitialLaunchSpeedY;
 extern const s32 gInitialGravity;

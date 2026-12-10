@@ -3,17 +3,17 @@
 #include "types.h"
 #include "ov127/data_ov127.h"
 
-typedef struct Unk021155c4 {
+typedef struct DieOrder {
     /* 00 */ s32 mIndices[5];
-} Unk021155c4;
+} DieOrder;
 
-typedef struct Unk02115534 {
+typedef struct YByPlayerCount {
     /* 00 */ s32 mYByPlayerCount[3];
-} Unk02115534;
+} YByPlayerCount;
 
-extern const Unk02115534 gPayoutStartPosYByPlayerCount;
-extern const Unk02115534 gPayoutSpacingYByPlayerCount;
-extern const Unk021155c4 gInitialDieOrder;
+extern const YByPlayerCount gPayoutStartPosYByPlayerCount;
+extern const YByPlayerCount gPayoutSpacingYByPlayerCount;
+extern const DieOrder gInitialDieOrder;
 extern s32 gMultiValueWeights[];
 extern void **gMultiValueImageLists[];
 extern u16 gMultiDieImageIndices[];

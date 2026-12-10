@@ -12,7 +12,7 @@ inline Vector::Vector() {}
 const s8 data_ov009_020d96cc[2][2] = {{1, 0}, {0, 0}};
 const u32 gFileAnimationIndexByAnimation[18] = {0x0, 0x2, 0x1, 0x3, 0x4, 0x5, 0x6, 0x7,  0x8,
                                                 0x9, 0xa, 0xb, 0xc, 0xd, 0xe, 0xf, 0x10, 0x11};
-const Unk020d9718 gTitleAnimationRecords[18] = {
+const TitleAnimationRecord gTitleAnimationRecords[18] = {
     {0x6e5, 0x0, 0x2000, 0x0, 0x5, 0x0},        {0x6e5, 0x2, 0x3000, 0x0, 0x5, 0x0},
     {0x6e5, 0x1, 0x4000, 0x0, 0x5, 0x0},        {0x6e5, 0x3, 0x1000, 0x40000000, 0x5, 0x0},
     {0x6e5, 0x4, 0x1000, 0x40000000, 0x5, 0x0}, {0x6e5, 0x5, 0x1000, 0x40000000, 0x5, 0x0},
@@ -54,7 +54,7 @@ void TitleCharacterModel::AdvanceAnimation() {
 
 void TitleCharacterModel::StartAnimation(s32 animationIndex, s32 keepCurrentFrame) {
     mAnimationIndex = animationIndex;
-    const Unk020d9718 *tableRow = &gTitleAnimationRecords[mAnimationIndex];
+    const TitleAnimationRecord *tableRow = &gTitleAnimationRecords[mAnimationIndex];
     u16 startFrame;
     if (keepCurrentFrame == 0) {
         if (tableRow->mAnimationSpeed >= 0) {

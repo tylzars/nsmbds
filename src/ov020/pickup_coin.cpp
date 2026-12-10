@@ -161,12 +161,12 @@ BOOL PickupCoin::TryCountAndSortPositions() {
         for (counter = 0; counter < i; counter++) {
             s32 compareCount = i - counter;
             for (j = 0; j < compareCount; j++) {
-                Unk0209da0c *current = &gCoinPositions[j];
-                Unk0209da0c *following = &gCoinPositions[j + 1];
+                CoinPosition *current = &gCoinPositions[j];
+                CoinPosition *following = &gCoinPositions[j + 1];
                 if (current->mSortKey > following->mSortKey) {
                     s32 tempFirst = current->mPosX;
                     s32 tempSecond = current->mPosY;
-                    u16 tempThird = (*(volatile Unk0209da0c *) current).mSortKey;
+                    u16 tempThird = (*(volatile CoinPosition *) current).mSortKey;
                     current->mPosX = following->mPosX;
                     current->mPosY = following->mPosY;
                     current->mSortKey = following->mSortKey;

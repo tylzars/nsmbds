@@ -27,7 +27,7 @@ struct Path {
     /* 06 */ u16 mBits;
 };
 
-struct Unk0209da0c {
+struct CoinPosition {
     /* 00 */ s32 mPosX;
     /* 04 */ s32 mPosY;
     /* 08 */ u16 mSortKey;
@@ -51,7 +51,7 @@ struct ObjectKindRow {
 };
 
 extern u16 gCourseTablesRoamingValues[];
-extern Unk0209da0c gCoinPositions[];
+extern CoinPosition gCoinPositions[];
 extern ObjectKindRow gKindIndexRows[326];
 
 void LoadAndSetupCourseTables(s32 flatIndex, s32 doEntryAndPathWork);

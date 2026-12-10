@@ -1425,7 +1425,7 @@ void SubScreenPanel::ResetMarkerPulse() {
 }
 
 void SubScreenPanel::AdvanceMarkerPulse() {
-    Unk020c090cC *pulse;
+    MarkerPulse *pulse;
     u8 progressMarkerPresent;
     u16 angle;
     s32 m;

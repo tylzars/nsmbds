@@ -186,14 +186,14 @@ BOOL AddMainOamEntriesWithScale(OamSourceEntry *entries, s32 anchorColumn, s32 a
     }
     if (absElementX < 0x1000 || (matrix.mElements[3] < 0 ? -matrix.mElements[3] : matrix.mElements[3]) < 0x1000 ||
         angle != 0) {
-        Unk0200c600A pivot;
+        CopyableRotationCenter pivot;
         pivot.mCenterX = 0;
         pivot.mCenterY = 0;
         if (rotationCenter != NULL) {
             pivot.mCenterX = rotationCenter->mCenterX;
             pivot.mCenterY = rotationCenter->mCenterY;
         }
-        Unk0200c600A pivotCopy = pivot;
+        CopyableRotationCenter pivotCopy = pivot;
         return func_0200c7d4(entries, anchorColumn, anchorRow, flags, addend, listRecordIndex, matrix.mElements, -1,
                              angle, &pivotCopy, optionBits);
     } else {
@@ -256,14 +256,14 @@ void AddMainOamEntriesScrolled(OamSourceEntry *entries, s32 anchorColumn, s32 an
         absElementX = -absElementX;
     }
     if (absElementX < 0x1000 || (matrix[3] < 0 ? -matrix[3] : matrix[3]) < 0x1000 || angle != 0) {
-        Unk0200c600A pivot;
+        CopyableRotationCenter pivot;
         pivot.mCenterX = 0;
         pivot.mCenterY = 0;
         if (rotationCenter != NULL) {
             pivot.mCenterX = rotationCenter->mCenterX;
             pivot.mCenterY = rotationCenter->mCenterY;
         }
-        Unk0200c600A pivotCopy = pivot;
+        CopyableRotationCenter pivotCopy = pivot;
         func_0200c7d4(entries, anchorColumn, anchorRow, flags, addend, listRecordIndex, matrix, matrixIndex, angle,
                       &pivotCopy, optionBits);
     } else {

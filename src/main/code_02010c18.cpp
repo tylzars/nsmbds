@@ -470,7 +470,7 @@ u32 gParticipantMasks[4];
 RandomState gByteExchangeRandomState;
 MessageQueue gSendQueue;
 u8 gReceiveHandlerIndices[4];
-Unk02088adc gExchangeHandlers[4];
+ExchangeHandler gExchangeHandlers[4];
 u8 gOwnSyncFlags;
 u8 gRandomSeedSyncState;
 u8 gReceiveLengths[4];

@@ -31,7 +31,7 @@ public:
 };
 
 class PartDropper;
-typedef void (PartDropper::*Unk0209f540Fn)();
+typedef void (PartDropper::*PartDropperFn)();
 
 class PartDropper {
 public:
@@ -50,7 +50,7 @@ public:
     void AdvanceHandlerAndFallingParts();
     BOOL InitModelAndFallingParts();
 
-    /* 00 */ Unk0209f540Fn mHandlerFunc;
+    /* 00 */ PartDropperFn mHandlerFunc;
     /* 08 */ FallingPart mFallingParts[22];
     /* 13f8 */ ModelRenderDefaultScaleAnimation mModel;
     /* 14a4 */ ModelFile mModelFile;

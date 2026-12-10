@@ -6,7 +6,7 @@
 #include "main/code_02018fb8.h"
 #include "main/code_020a0edc.h"
 
-struct Unk0218e0c4A {
+struct WBenCreationBits {
     u32 mFacing : 4;
     u32 mUnk_04 : 24;
     u32 mUnk_28 : 4;

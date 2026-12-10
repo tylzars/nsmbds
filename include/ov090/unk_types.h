@@ -11,10 +11,10 @@
 #include "main/code_0201cd7c.h"
 #include "code_0204baf0.h"
 
-typedef struct Unk02184c00 {
+typedef struct AngleAccelerations {
     /* 00 */ s16 mUnk_00[4];
-} Unk02184c00;
-extern const Unk02184c00 gAngleAccelerations;
+} AngleAccelerations;
+extern const AngleAccelerations gAngleAccelerations;
 
 extern const u32 gCapTextureFileIds[];
 extern const u32 gRideHeightCapFileIds[];

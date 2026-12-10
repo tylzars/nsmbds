@@ -4,12 +4,12 @@
 #include "main/bounds_outside_view.h"
 #include "types.h"
 
-struct Unk0216fa18 {
+struct ScatteredPartTable {
     /* 00 */ void *mUnk_00;
     /* 04 */ s32 mUnk_04;
 };
 
-struct Unk0216fe34 {
+struct ScatteredPartRow {
     /* 00 */ void *mUnk_00;
     /* 04 */ s32 mUnk_04;
     /* 08 */ s32 mUnk_08;
@@ -145,8 +145,8 @@ extern FileTableEntry data_ov054_0216fcb0[2];
 extern OamSourceEntry *gHandleOrKindEntries[10];
 extern OamSourceEntry *gImageIndexOamEntries[12];
 extern FileTableEntry data_ov054_0216fdd4[3];
-extern Unk0216fe34 gScatteredPartVariant1Rows[4];
-extern Unk0216fe34 gScatteredPartVariant0Rows[4];
+extern ScatteredPartRow gScatteredPartVariant1Rows[4];
+extern ScatteredPartRow gScatteredPartVariant0Rows[4];
 extern FileTableEntry data_ov054_0216fe04[3];
 extern FileTableEntry data_ov054_0216fe94[5];
 extern OamSourceEntry *gImageEntries[29];

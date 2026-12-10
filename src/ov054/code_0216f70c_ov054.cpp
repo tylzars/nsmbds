@@ -96,8 +96,8 @@ extern "C" OamSourceEntry gImageEntry22[2] = {{0x81f020f0, 0x6130}, {0xc1e020e0,
 extern "C" OamSourceEntry gImageEntry23[2] = {{0x81f020f0, 0x6138}, {0xc1e020e0, 0xffff6150}};
 extern "C" OamSourceEntry gImageEntry24[2] = {{0x81f020f0, 0x6140}, {0xc1e020e0, 0xffff6150}};
 extern "C" OamSourceEntry gFlagEntranceEntries[2] = {{0x81f020d0, 0x1000}, {0x81f060f0, 0xffff1008}};
-extern "C" Unk0216fa18 gScatteredPartEntryTables[2] = {{gScatteredPartVariant1Rows, 4},
-                                                       {gScatteredPartVariant0Rows, 4}};
+extern "C" ScatteredPartTable gScatteredPartEntryTables[2] = {{gScatteredPartVariant1Rows, 4},
+                                                              {gScatteredPartVariant0Rows, 4}};
 extern "C" OamSourceEntry gContentObjectFrameEntry0[2] = {{0x81f020ee, 0x1000}, {0x81f020f0, 0xffff1008}};
 extern "C" OamSourceEntry gContentObjectFrameEntry2[2] = {{0x81f160f7, 0x1011}, {0x81f020f0, 0xffff1008}};
 extern "C" OamSourceEntry gImageEntry25[2] = {{0x81f020f0, 0x6148}, {0xc1e020e0, 0xffff6150}};
@@ -169,14 +169,14 @@ extern "C" OamSourceEntry *gImageIndexOamEntries[12] = {
 extern "C" FileTableEntry data_ov054_0216fdd4[3] = {{0x692, &data_ov054_0216f6c4, 1, 0},
                                                     {0x697, &gTimeUpTextEntriesPtr, 1, 0},
                                                     {FILE_TABLE_ENTRY_END_FILE_ID, NULL, 1, 0}};
-extern "C" Unk0216fe34 gScatteredPartVariant1Rows[4] = {{&gScatteredPartVariant1Entry0, 3, 0},
-                                                        {&gScatteredPartVariant1Entry1, 3, 0},
-                                                        {&gScatteredPartVariant1Entry2, 3, 0},
-                                                        {&gScatteredPartVariant1Entry3, 3, 0}};
-extern "C" Unk0216fe34 gScatteredPartVariant0Rows[4] = {{&gScatteredPartVariant0Entry0, 3, 0},
-                                                        {&gScatteredPartVariant0Entry1, 3, 0},
-                                                        {&gScatteredPartVariant0Entry2, 3, 0},
-                                                        {&gScatteredPartVariant0Entry3, 3, 0}};
+extern "C" ScatteredPartRow gScatteredPartVariant1Rows[4] = {{&gScatteredPartVariant1Entry0, 3, 0},
+                                                             {&gScatteredPartVariant1Entry1, 3, 0},
+                                                             {&gScatteredPartVariant1Entry2, 3, 0},
+                                                             {&gScatteredPartVariant1Entry3, 3, 0}};
+extern "C" ScatteredPartRow gScatteredPartVariant0Rows[4] = {{&gScatteredPartVariant0Entry0, 3, 0},
+                                                             {&gScatteredPartVariant0Entry1, 3, 0},
+                                                             {&gScatteredPartVariant0Entry2, 3, 0},
+                                                             {&gScatteredPartVariant0Entry3, 3, 0}};
 extern "C" FileTableEntry data_ov054_0216fe04[3] = {{0x68e, &data_ov054_0216f6c4, 1, 0},
                                                     {0x697, &gTimeUpTextEntriesPtr, 1, 0},
                                                     {FILE_TABLE_ENTRY_END_FILE_ID, NULL, 1, 0}};

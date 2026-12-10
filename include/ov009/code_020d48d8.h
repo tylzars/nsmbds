@@ -4,7 +4,7 @@
 #include "ov009/unk_types.h"
 #include "fixed12.h"
 
-extern Unk020d5238Fn gTitleFlasherStateHandlers[];
+extern TitleFlasherFn gTitleFlasherStateHandlers[];
 extern TitleKoopajrFn gTitleKoopajrStateHandlers[];
 extern ShellGreenBFn gShellGreenBStateHandlerTable[];
 extern TitleCharacterFn gTitleCharacterStateHandlerTable[];

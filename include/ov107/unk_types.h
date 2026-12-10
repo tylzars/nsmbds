@@ -11,7 +11,7 @@ class PendulumChain;
 
 typedef s32 (PendulumChain::*PendulumChainFn)();
 
-struct Unk0218a3b0A {
+struct PendulumChainCreationBits {
     /* 00 */ u32 mExtraLengthCount : 4;
     /* 04 */ u32 mStartAmplitude : 4;
     /* 08 */ u32 mPhaseOffset : 4;

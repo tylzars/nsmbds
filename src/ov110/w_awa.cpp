@@ -21,7 +21,7 @@
 #include "main/code_020204d0.h"
 #include "code_02044cc8.h"
 
-typedef Vector (*Unk02045bdcFn)(const Vector &, const Vec3 &);
+typedef Vector (*ComputeVectorFn)(const Vector &, const Vec3 &);
 
 inline Vector::Vector() {}
 
@@ -71,9 +71,9 @@ void WAwa::ResolveContactWithPlayer(Collider *collider, ReactiveObject *reactive
     Vector reactiveCenterOffset = *reactiveCenterOffsetPtr;
     Vector *ownerCenterOffsetPtr = &owner->mCenterOffset;
     Vector ownerCenterOffset = *ownerCenterOffsetPtr;
-    Vector v6 = ((Unk02045bdcFn) ComputeVectorDifference)(
-        ((Unk02045bdcFn) ComputeVectorSum)(ownerPos, ownerCenterOffset),
-        ((Unk02045bdcFn) ComputeVectorSum)(reactivePos, reactiveCenterOffset));
+    Vector v6 = ((ComputeVectorFn) ComputeVectorDifference)(
+        ((ComputeVectorFn) ComputeVectorSum)(ownerPos, ownerCenterOffset),
+        ((ComputeVectorFn) ComputeVectorSum)(reactivePos, reactiveCenterOffset));
     v6.z = 0;
     v6 = NormalizeUnlessZero(v6);
     v6.MultiplyInPlace(0x1700);

@@ -3,7 +3,7 @@
 #include "types.h"
 #include "code_02064dd8.h"
 
-struct Unk0208c0c0;
+struct ParentEntry;
 
 #ifdef __cplusplus
 extern "C" {
@@ -16,7 +16,7 @@ typedef struct Unk0208c3c0 {
     /* 4c4 */ vu32 mUnk_4c4;
 } Unk0208c3c0;
 
-void AddScannedParentDescription(Unk0208c0c0 *a);
+void AddScannedParentDescription(ParentEntry *a);
 u32 func_02047694(void);
 u32 func_020476a4(void);
 void func_020476ec(u16 *a);

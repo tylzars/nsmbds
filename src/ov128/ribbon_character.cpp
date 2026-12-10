@@ -167,8 +167,8 @@ inline RibbonCharacterFn RibbonCharacter::GetAdvanceMoveToLeftLimitAndTurnFunc()
 }
 NNSG3dResFileHeader *gRibbonWjmpAnimation;
 const s32 gInitialLaunchSpeedY = 0x4800;
-const Unk020fb2f8 gStartPositions[6] = {{-0x50000, 0x100000, 0}, {-0x30000, 0x100000, 0}, {0x10000, 0x100000, 0},
-                                        {0x10000, 0x100000, 0},  {0x30000, 0x100000, 0},  {0x50000, 0x100000, 0}};
+const StartPosition gStartPositions[6] = {{-0x50000, 0x100000, 0}, {-0x30000, 0x100000, 0}, {0x10000, 0x100000, 0},
+                                          {0x10000, 0x100000, 0},  {0x30000, 0x100000, 0},  {0x50000, 0x100000, 0}};
 const s32 gInitialGravity = 0xe0;
 inline RibbonCharacterFn RibbonCharacter::GetAdvanceRisingMoveFromStartRisingMove() {
     return &RibbonCharacter::AdvanceRisingMove;
@@ -184,7 +184,7 @@ inline RibbonCharacterFn RibbonCharacter::GetAdvanceLandOnRowFunc() {
 }
 const s32 gInitialLaunchSpeedX = 0xc00;
 s32 gStartPositionIndex;
-const Unk020fb2e4 gInitialHeightByRow = {0x28000, -0x98000};
+const HeightByRow gInitialHeightByRow = {0x28000, -0x98000};
 NNSG3dResFileHeader *gRibbonTrnedAnimation;
 inline RibbonCharacterFn RibbonCharacter::GetAdvanceApproachRowHeightFunc() {
     return &RibbonCharacter::AdvanceApproachRowHeight;
@@ -952,7 +952,7 @@ void RibbonCharacter::AdvanceMoveOffscreenThenReset() {
     if (gStartPositionIndex >= 6) {
         gStartPositionIndex = 0;
     }
-    const Unk020fb2f8 *startPosition = &gStartPositions[gStartPositionIndex];
+    const StartPosition *startPosition = &gStartPositions[gStartPositionIndex];
     mPos.x = startPosition->mX;
     mPos.y = startPosition->mY;
     mPos.z = startPosition->mZ;

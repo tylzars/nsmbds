@@ -6,12 +6,24 @@
 #include "code_01ffcedc.h"
 #include "autoload_3/data_0208b6e8.h"
 
-inline WanwanChainFn WanwanChain::GetFollowTrailFunc() { return &WanwanChain::AdvanceFollowTrail; }
-inline WanwanChainFn WanwanChain::GetStretchToAnchorFunc() { return &WanwanChain::AdvanceStretchToAnchor; }
-inline WanwanChainFn WanwanChain::GetWaveFunc() { return &WanwanChain::AdvanceWave; }
-inline Unk021730d8Fn ChainLink::GetFallFunc() { return &ChainLink::AdvanceFall; }
-inline Unk021730d8Fn ChainLink::GetLinkNopHandlerFunc() { return &ChainLink::NopHandler; }
-inline WanwanChainFn WanwanChain::GetChainNopHandlerFunc() { return &WanwanChain::NopHandler; }
+inline WanwanChainFn WanwanChain::GetFollowTrailFunc() {
+    return &WanwanChain::AdvanceFollowTrail;
+}
+inline WanwanChainFn WanwanChain::GetStretchToAnchorFunc() {
+    return &WanwanChain::AdvanceStretchToAnchor;
+}
+inline WanwanChainFn WanwanChain::GetWaveFunc() {
+    return &WanwanChain::AdvanceWave;
+}
+inline ChainLinkFn ChainLink::GetFallFunc() {
+    return &ChainLink::AdvanceFall;
+}
+inline ChainLinkFn ChainLink::GetLinkNopHandlerFunc() {
+    return &ChainLink::NopHandler;
+}
+inline WanwanChainFn WanwanChain::GetChainNopHandlerFunc() {
+    return &WanwanChain::NopHandler;
+}
 
 inline Vector::Vector() {}
 

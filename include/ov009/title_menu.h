@@ -3,7 +3,7 @@
 #include "types.h"
 #include "ov009/unk_types.h"
 
-struct Unk020d9684 {
+struct LogoPartDrawEntry {
     /* 00 */ s32 mEntryIndex;
     /* 04 */ void *mOamEntries;
     /* 08 */ u8 mUnk_08;
@@ -12,7 +12,7 @@ struct Unk020d9684 {
 };
 
 extern const s32 gLogoPartResetTable[][2];
-extern const Unk020d9684 gLogoPartDrawEntries[][2];
+extern const LogoPartDrawEntry gLogoPartDrawEntries[][2];
 extern TitleLogoPartFn gOffsetStateHandlers[];
 extern TitleSequenceFn gStateHandlers[];
 extern s32 gIsShortNoInputLimit;

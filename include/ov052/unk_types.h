@@ -376,12 +376,12 @@ public:
 
 class WinMarks;
 
-typedef BOOL (WinMarks::*Unk02159680Fn)(PlayerPanel *);
-typedef void (WinMarks::*Unk02159680FnB)(PlayerPanel *);
+typedef BOOL (WinMarks::*WinMarksBoolPlayerPanelArgFn)(PlayerPanel *);
+typedef void (WinMarks::*WinMarksVoidPlayerPanelArgFn)(PlayerPanel *);
 
 struct WinMarksStateEntry {
-    /* 00 */ Unk02159680Fn mEnterFunc;
-    /* 08 */ Unk02159680FnB mStateFunc;
+    /* 00 */ WinMarksBoolPlayerPanelArgFn mEnterFunc;
+    /* 08 */ WinMarksVoidPlayerPanelArgFn mStateFunc;
 };
 
 #define WIN_MARKS_STATE_SHOW_WINS 1
@@ -393,15 +393,15 @@ class WinMarks {
 public:
     WinMarks();
     ~WinMarks();
-    static Unk02159680FnB AdvanceNewMarkHiddenFunc();
-    static Unk02159680FnB AdvanceShrinkNewMarkFunc();
-    static Unk02159680FnB AdvanceNewMarkShownFunc();
-    static Unk02159680Fn EnterNewMarkHiddenStateFunc();
-    static Unk02159680Fn EnterHiddenStateFunc();
-    static Unk02159680FnB AdvanceShowWinsFunc();
-    static Unk02159680Fn EnterShrinkNewMarkStateFunc();
-    static Unk02159680Fn EnterShowWinsStateFunc();
-    static Unk02159680Fn EnterNewMarkShownStateFunc();
+    static WinMarksVoidPlayerPanelArgFn AdvanceNewMarkHiddenFunc();
+    static WinMarksVoidPlayerPanelArgFn AdvanceShrinkNewMarkFunc();
+    static WinMarksVoidPlayerPanelArgFn AdvanceNewMarkShownFunc();
+    static WinMarksBoolPlayerPanelArgFn EnterNewMarkHiddenStateFunc();
+    static WinMarksBoolPlayerPanelArgFn EnterHiddenStateFunc();
+    static WinMarksVoidPlayerPanelArgFn AdvanceShowWinsFunc();
+    static WinMarksBoolPlayerPanelArgFn EnterShrinkNewMarkStateFunc();
+    static WinMarksBoolPlayerPanelArgFn EnterShowWinsStateFunc();
+    static WinMarksBoolPlayerPanelArgFn EnterNewMarkShownStateFunc();
 
     void HideMarks(PlayerPanel *panel);
     void StartShowingWins(PlayerPanel *panel);
@@ -419,7 +419,7 @@ public:
     void EnterStateByIndex(s32 stateIndex, PlayerPanel *panel);
     void Init(PlayerPanel *panel);
 
-    /* 00 */ Unk02159680FnB mStateFunc;
+    /* 00 */ WinMarksVoidPlayerPanelArgFn mStateFunc;
     /* 08 */ PlaneVector mMarkScale;
     /* 14 */ s16 mTimer;
     /* 16 */ u8 mShownMarkBits;
@@ -489,12 +489,12 @@ public:
 
 class CoinIcons;
 
-typedef void (CoinIcons::*Unk02159fd4Fn)(PlayerPanel *, s32);
-typedef BOOL (CoinIcons::*Unk02159fd4FnB)();
+typedef void (CoinIcons::*CoinIconsVoidPlayerPanelS32ArgFn)(PlayerPanel *, s32);
+typedef BOOL (CoinIcons::*CoinIconsBoolNoArgFn)();
 
 struct CoinIconsStateEntry {
-    /* 00 */ Unk02159fd4FnB mEnterFunc;
-    /* 08 */ Unk02159fd4Fn mStateFunc;
+    /* 00 */ CoinIconsBoolNoArgFn mEnterFunc;
+    /* 08 */ CoinIconsVoidPlayerPanelS32ArgFn mStateFunc;
 };
 
 #define COIN_ICONS_STATE_FOLLOW_COIN_COUNT 0
@@ -507,16 +507,16 @@ class CoinIcons {
 public:
     CoinIcons();
     ~CoinIcons();
-    static Unk02159fd4FnB EnterBlinkHiddenStateFunc();
-    static Unk02159fd4Fn AdvanceBlinkHiddenFunc();
-    static Unk02159fd4FnB EnterBlinkShownStateFunc();
-    static Unk02159fd4Fn AdvanceBlinkShownFunc();
-    static Unk02159fd4FnB EnterSlideIconsTogetherStateFunc();
-    static Unk02159fd4Fn AdvanceSlideIconsTogetherFunc();
-    static Unk02159fd4FnB EnterSlideIconsApartStateFunc();
-    static Unk02159fd4Fn AdvanceSlideIconsApartFunc();
-    static Unk02159fd4FnB EnterFollowCoinCountStateFunc();
-    static Unk02159fd4Fn AdvanceFollowCoinCountFunc();
+    static CoinIconsBoolNoArgFn EnterBlinkHiddenStateFunc();
+    static CoinIconsVoidPlayerPanelS32ArgFn AdvanceBlinkHiddenFunc();
+    static CoinIconsBoolNoArgFn EnterBlinkShownStateFunc();
+    static CoinIconsVoidPlayerPanelS32ArgFn AdvanceBlinkShownFunc();
+    static CoinIconsBoolNoArgFn EnterSlideIconsTogetherStateFunc();
+    static CoinIconsVoidPlayerPanelS32ArgFn AdvanceSlideIconsTogetherFunc();
+    static CoinIconsBoolNoArgFn EnterSlideIconsApartStateFunc();
+    static CoinIconsVoidPlayerPanelS32ArgFn AdvanceSlideIconsApartFunc();
+    static CoinIconsBoolNoArgFn EnterFollowCoinCountStateFunc();
+    static CoinIconsVoidPlayerPanelS32ArgFn AdvanceFollowCoinCountFunc();
 
     void DrawIcons(PlayerPanel *panel);
     void Update(PlayerPanel *panel, s32 winnerSlot);
@@ -535,7 +535,7 @@ public:
     void StaggerPulseAngles();
     void ResetPulse();
 
-    /* 00 */ Unk02159fd4Fn mStateFunc;
+    /* 00 */ CoinIconsVoidPlayerPanelS32ArgFn mStateFunc;
     /* 08 */ s32 mRowIndex;
     /* 0c */ UnkStruct_02026014 mIconPositions[2][5];
     /* 34 */ PlaneVector mIconScales[6];

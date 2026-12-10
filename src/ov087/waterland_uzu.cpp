@@ -90,7 +90,7 @@ void ResolveWaterlandUzuContact(Collider *collider, Collider *otherCollider) {
 }
 
 WaterlandUzu::WaterlandUzu() {
-    Unk0217f8b0Fn v1 = 0;
+    WaterlandUzuFn v1 = 0;
     mCurrentFunc = v1;
     mPrevFunc = v1;
 }
@@ -144,7 +144,7 @@ BOOL WaterlandUzu::AdvanceNormalState() {
     return TRUE;
 }
 
-BOOL WaterlandUzu::SetCurrentFunc(Unk0217f8b0Fn newFunc, s32 funcArgument) {
+BOOL WaterlandUzu::SetCurrentFunc(WaterlandUzuFn newFunc, s32 funcArgument) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
             mCurrentFuncStep = -1;

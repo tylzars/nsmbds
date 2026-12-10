@@ -26,7 +26,7 @@
 
 void StopMatchingSeqArcSlots(s32 a, s32 b) {
     s32 i;
-    Unk0204de10 *slot;
+    SeqArcSlot *slot;
 
     if (data_0208fbbc == 0 && data_0208fba8 == 0) {
         return;
@@ -44,7 +44,7 @@ void StopMatchingSeqArcSlots(s32 a, s32 b) {
 
 void StopAllSeqArcSlots(s32 fadeSteps) {
     s32 i;
-    Unk0204de10 *slot;
+    SeqArcSlot *slot;
 
     if (data_0208fbbc == 0 && data_0208fba8 == 0) {
         return;

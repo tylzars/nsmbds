@@ -71,7 +71,7 @@ inline TitleSequenceFn TitleSequence::GetRequestTransitionAfterFrames() {
     return &TitleSequence::RequestTransitionAfterFrames;
 }
 
-const Unk020d9684 gLogoPartDrawEntries[3][2] = {
+const LogoPartDrawEntry gLogoPartDrawEntries[3][2] = {
     {{2, data_ov009_020db9fc, 0, 3, 0}, {2, data_ov009_020db9fc, 0, 3, 0}},
     {{1, data_ov009_020dba14, 0, -1, 0}, {1, data_ov009_020db1e4, 0, 5, 0}},
     {{0, data_ov009_020dba2c, 0, -13, 0}, {0, data_ov009_020db214, 0, -7, -3}},
@@ -3438,7 +3438,7 @@ void TitleLogoPart::ResetFromTable(s32 partIndex) {
 }
 
 void TitleLogoPart::Draw(s32 partIndex) {
-    const Unk020d9684 *partEntry = &gLogoPartDrawEntries[partIndex][mAlternateTable];
+    const LogoPartDrawEntry *partEntry = &gLogoPartDrawEntries[partIndex][mAlternateTable];
     u16 angle;
     if (mAlternateTable == 0) {
         angle = mAngle;

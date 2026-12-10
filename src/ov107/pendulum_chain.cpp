@@ -35,7 +35,7 @@ s32 PendulumChain::TryInitOnCreate() {
     if (!TryCreateFittedHeap(0x40, gProcessHeap)) {
         return FALSE;
     }
-    Unk0218a3b0A spawnParams = *(Unk0218a3b0A *) &mCreationParam;
+    PendulumChainCreationBits spawnParams = *(PendulumChainCreationBits *) &mCreationParam;
     mScale.x = 0x1000;
     mScale.y = 0x1000;
     mScale.z = 0x1000;

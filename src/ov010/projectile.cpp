@@ -251,7 +251,7 @@ void Projectile::Update() {
     }
 }
 
-BOOL Projectile::SetCurrentFunc(Unk020e3c0cFn func, s32 argument) {
+BOOL Projectile::SetCurrentFunc(ProjectileFn func, s32 argument) {
     if (mCurrentFunc != func) {
         if (mCurrentFunc != 0) {
             mCurrentFuncStep = -1;

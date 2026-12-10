@@ -31,14 +31,14 @@ BOOL AddSubOamEntriesWithScale(OamSourceEntry *entries, s32 anchorColumn, s32 an
     }
     if (absElement0 < 0x1000 ||
         (scaleMatrix.mElements[3] < 0 ? -scaleMatrix.mElements[3] : scaleMatrix.mElements[3]) < 0x1000 || angle != 0) {
-        Unk0200c600A centerPoint;
+        CopyableRotationCenter centerPoint;
         centerPoint.mCenterX = 0;
         centerPoint.mCenterY = 0;
         if (center != NULL) {
             centerPoint.mCenterX = center->mCenterX;
             centerPoint.mCenterY = center->mCenterY;
         }
-        Unk0200c600A w = centerPoint;
+        CopyableRotationCenter w = centerPoint;
         return AddSubOamEntriesWithScaleAndAngle(entries, anchorColumn, anchorRow, flags, addend, listRecordIndex,
                                                  scaleMatrix.mElements, angle, &w, stopBits);
     } else {

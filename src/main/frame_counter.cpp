@@ -141,15 +141,15 @@ s32 func_0201fbfc(s32 a) {
 
 BOOL TryLoadCourseTables(s32 flatIndex) {
     s32 i;
-    Unk0201fb30 *courseFileData;
+    CourseFileTableEntry *courseFileData;
 
     courseFileData = NULL;
     if (flatIndex < 185 && gCourseTableFileIds[flatIndex] != 0x7a5) {
-        courseFileData = (Unk0201fb30 *) AcquireHeapFileInActiveSlots(gCourseTableFileIds[flatIndex], 0);
+        courseFileData = (CourseFileTableEntry *) AcquireHeapFileInActiveSlots(gCourseTableFileIds[flatIndex], 0);
     }
     if (courseFileData != NULL) {
         for (i = 0; i < 14; i++) {
-            gCourseTables[i] = (Unk0208b168 *) ((u8 *) courseFileData + courseFileData[i].mUnk_00);
+            gCourseTables[i] = (CourseTableRecord *) ((u8 *) courseFileData + courseFileData[i].mUnk_00);
             gTableSizes[i] = courseFileData[i].mUnk_04;
             gTableRecordCounts[i] = _u32_div_f(gTableSizes[i], gTableRecordSizes[i]);
         }

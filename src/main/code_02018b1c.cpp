@@ -327,12 +327,12 @@ BOOL ModelRenderAnimationBlend::TryInitModelAndAnmEntries(NNSG3dResFileHeader *m
     return TRUE;
 }
 
-void ModelRenderAnimationBlend::AddAnimationObjectEntry(Unk02018fb8B *entry) {
+void ModelRenderAnimationBlend::AddAnimationObjectEntry(AnimationObjectEntry *entry) {
     NNS_G3dRenderObjAddAnmObj(&mRenderObject, entry->mAnimationObject);
     entry->mAdded = 1;
 }
 
-void ModelRenderAnimationBlend::RemoveAnimationObjectEntry(Unk02018fb8B *entry) {
+void ModelRenderAnimationBlend::RemoveAnimationObjectEntry(AnimationObjectEntry *entry) {
     if (entry->mAdded == 0) {
         return;
     }

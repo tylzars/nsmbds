@@ -13,10 +13,10 @@ class WorldMap;
 typedef void (WorldMap::*WorldMapFn)();
 struct ProcessKindRecord;
 
-typedef struct Unk020d2264C {
+typedef struct RevealObject {
     /* 00 */ u32 mObjectId;
     /* 04 */ u32 mUnk_04;
-} Unk020d2264C;
+} RevealObject;
 
 typedef RoamingModel Unk020d2264D;
 
@@ -307,7 +307,7 @@ public:
     /* 2230 */ s32 mObjectIds[2];
     /* 2238 */ s32 mFixedObjectIds[2][3];
     /* 2250 */ s32 mOnGroundObjectIds[2];
-    /* 2258 */ Unk020d2264C mRevealObjects[2];
+    /* 2258 */ RevealObject mRevealObjects[2];
     /* 2268 */ s32 mRequiredCount;
     /* 226c */ s32 mScriptIndex;
     /* 2270 */ s32 mMapAnimationFileId;

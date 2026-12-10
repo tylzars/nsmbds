@@ -12,14 +12,14 @@ class RandomState;
 struct OSThread;
 struct OSMutex;
 struct ParticipantRecord;
-struct Unk0208c0c0;
+struct ParentEntry;
 
 struct CallbackQueue;
 class MutexHolder;
 class UnkStruct_02088920;
 struct Unk02046e98;
 
-struct Unk0200fae0A {
+struct NickName {
     /* 00 */ u16 mUnk_00[10];
 };
 
@@ -29,7 +29,7 @@ struct ParticipantInfo {
     void RenderTextToTiles(u8 *tiles, s32 widthTiles, u32 alignment, u32 maskSelect);
     /* 00 */ u8 mUnk_00;
     /* 01 */ u8 mNickNameLength;
-    /* 02 */ Unk0200fae0A mNickName;
+    /* 02 */ NickName mNickName;
     /* 16 */ u8 mMacAddress[6];
     /* 1c */ u8 mIsMultiBootChild;
     /* 1d */ u8 mIsFilled;

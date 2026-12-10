@@ -43,7 +43,7 @@ BOOL BellowsCorkParent::TryCreateModelsOrLocateTexture() {
     return TryFillIDokanTextureParams(mDrawer.mTextureParams);
 }
 
-BOOL BellowsCorkParent::SetCurrentFunc(Unk0217472cFn newFunc, s32 funcArgument) {
+BOOL BellowsCorkParent::SetCurrentFunc(BellowsCorkParentFn newFunc, s32 funcArgument) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
             mCurrentFuncStep = -1;

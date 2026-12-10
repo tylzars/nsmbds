@@ -8,7 +8,7 @@
 #pragma define_section ITCM ".text" ".bss" abs32 RWX
 #pragma section ITCM begin
 
-s32 RunGatedPass(Process *process, Unk01ffd524FnA second, Unk01ffd524FnA first, Unk01ffd524FnB apply) {
+s32 RunGatedPass(Process *process, ProcessS32NoArgFn second, ProcessS32NoArgFn first, ProcessVoidS32ArgFn apply) {
     s32 value;
     s32 state;
 
@@ -160,13 +160,14 @@ s32 Process::AdvanceListMembership() {
 }
 
 s32 Process::RunExecutePass() {
-    return RunGatedPass(this, *(Unk01ffd524FnA *) gAdvanceOnExecuteMethod,
-                        *(Unk01ffd524FnA *) gTryPassExecuteGateMethod, *(Unk01ffd524FnB *) gProcessExecuteResultMethod);
+    return RunGatedPass(this, *(ProcessS32NoArgFn *) gAdvanceOnExecuteMethod,
+                        *(ProcessS32NoArgFn *) gTryPassExecuteGateMethod,
+                        *(ProcessVoidS32ArgFn *) gProcessExecuteResultMethod);
 }
 
 s32 Process::RunDrawPass() {
-    return RunGatedPass(this, *(Unk01ffd524FnA *) gDrawObjectMethod, *(Unk01ffd524FnA *) gTryPassDrawGateMethod,
-                        *(Unk01ffd524FnB *) gProcessDrawResultMethod);
+    return RunGatedPass(this, *(ProcessS32NoArgFn *) gDrawObjectMethod, *(ProcessS32NoArgFn *) gTryPassDrawGateMethod,
+                        *(ProcessVoidS32ArgFn *) gProcessDrawResultMethod);
 }
 
 #pragma section ITCM end

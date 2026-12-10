@@ -75,8 +75,8 @@ public:
     /* 6a */ u8 pad_6a[2];
 };
 
-typedef u32 (LineRider::*Unk0201a544Fn)(s32);
-typedef BOOL (LineRider::*Unk0201a834Fn)(SegmentedLine *);
+typedef u32 (LineRider::*LineRiderU32S32ArgFn)(s32);
+typedef BOOL (LineRider::*LineRiderBoolSegmentedLineArgFn)(SegmentedLine *);
 
 class LineRider {
 public:
@@ -89,7 +89,7 @@ public:
     u32 AdvanceAlongSegmentedLine(s32 distance);
     u32 AdvanceAlongStraightLine(s32 distance);
     u32 AdvanceAlongLine(s32 distance);
-    static Unk0201a544Fn AdvanceAlongSegmentedLineFunc();
+    static LineRiderU32S32ArgFn AdvanceAlongSegmentedLineFunc();
     BOOL TryAttachToSegmentedLine(SegmentedLine *line);
     BOOL TryAttachToStraightLine(SegmentedLine *line);
     BOOL TryAttachToLine(SegmentedLine *line);

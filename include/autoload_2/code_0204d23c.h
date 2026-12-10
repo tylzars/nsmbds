@@ -94,12 +94,12 @@ public:
     s32 RunDrawPass();
     s32 RunCreatePass();
     void RunCreateOrQueue();
-    static Unk01ffd524FnA TryInitOnCreateFunc();
-    static Unk01ffd524FnA TryPassCreateGateFunc();
-    static Unk01ffd524FnB ProcessCreateResultFunc();
-    static Unk01ffd524FnA ReleaseFunc();
-    static Unk01ffd524FnA TryPassDeleteGateFunc();
-    static Unk01ffd524FnB ProcessDeleteResultFunc();
+    static ProcessS32NoArgFn TryInitOnCreateFunc();
+    static ProcessS32NoArgFn TryPassCreateGateFunc();
+    static ProcessVoidS32ArgFn ProcessCreateResultFunc();
+    static ProcessS32NoArgFn ReleaseFunc();
+    static ProcessS32NoArgFn TryPassDeleteGateFunc();
+    static ProcessVoidS32ArgFn ProcessDeleteResultFunc();
     Process *GetParent();
     void RequestEnd();
     void func_ov010_020d823c(void *creatorId);

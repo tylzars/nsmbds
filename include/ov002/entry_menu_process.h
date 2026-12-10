@@ -5,7 +5,7 @@
 
 struct ProcessKind;
 
-struct Unk020cd118 {
+struct EntryMenuRow {
     /* 00 */ char *mUnk_00;
     /* 04 */ u16 mObjectIdOnOtherBit;
     /* 06 */ u16 mObjectIdOnLowBit;
@@ -61,7 +61,7 @@ public:
     /* 22c */ s32 mRoamingEntriesSetting;
 };
 
-extern const Unk020cd118 gEntryTable[];
+extern const EntryMenuRow gEntryTable[];
 extern u8 gSlotCharacterPairs[][2];
 extern s32 data_ov002_020cd300;
 extern s32 gSlotSetupIndex;

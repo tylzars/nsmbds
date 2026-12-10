@@ -18,7 +18,7 @@ Process *CreateFlagRamp() {
 }
 
 s32 FlagRamp::TryInitOnCreate() {
-    Unk021864e4A creationValue = *(Unk021864e4A *) &mCreationParam;
+    FlagRampCreationBits creationValue = *(FlagRampCreationBits *) &mCreationParam;
     mFacing = creationValue.mUnk_00 >> 28 & 1;
     mScale.x = 0x1000;
     mScale.y = 0x1000;

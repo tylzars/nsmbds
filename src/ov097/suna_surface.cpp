@@ -36,7 +36,7 @@ Process *CreateSunaSurface(void) {
 
 s32 SunaSurface::TryInitOnCreate() {
     u32 i;
-    Unk02185fc8A creationValue = *(Unk02185fc8A *) &mCreationParam;
+    SunaSurfaceCreationBits creationValue = *(SunaSurfaceCreationBits *) &mCreationParam;
     if (!TryCreateFittedHeap(0x40, gProcessHeap)) {
         return FALSE;
     }

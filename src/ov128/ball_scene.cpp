@@ -67,7 +67,7 @@ BallSceneFn gDrifterVerticalStepAdvanceFuncs[3] = {&BallScene::AdvanceVerticalTo
                                                    &BallScene::AdvanceVerticalToTarget,
                                                    &BallScene::AdvanceVerticalRemainingThenLower};
 
-const Unk020fbc28 gTileEntries[33] = {
+const TileEntryQuad gTileEntries[33] = {
     {61952, 61952, 61952, 61952}, {62400, 62401, 62432, 62433}, {62403, 62404, 62435, 62436},
     {62307, 62308, 62339, 62340}, {62310, 62311, 62342, 62343}, {62211, 62212, 62243, 62244},
     {62214, 62215, 62246, 62247}, {62412, 62413, 62444, 62445}, {62313, 62314, 62345, 62346},

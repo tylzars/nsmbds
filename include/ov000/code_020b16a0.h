@@ -24,7 +24,7 @@ struct Unk020b16a0A {
     /* 98 */ s32 mUnk_98[4];
 };
 
-struct Unk020b16a0D {
+struct BgWave {
     /* 00 */ u16 mAnglePerCall;
     /* 02 */ u16 mAngle;
     /* 04 */ s32 mAmplitude;

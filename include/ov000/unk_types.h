@@ -213,15 +213,15 @@ extern s32 gSubScreenStateBySlot[];
 extern u16 *gTileChangeFlagTables[4];
 extern ReservedByte gTileMapViewReservedByte;
 
-struct Unk020b16a0B {
+struct BgScrolls {
     /* 00 */ s32 mUnk_00;
     /* 04 */ s32 mBg1Scroll;
     /* 08 */ s32 mMainScroll;
     /* 0c */ s32 mBg3Scroll;
 };
 
-extern Unk020b16a0B gHorizontalScrolls[2];
-extern Unk020b16a0B gVerticalScrolls[2];
+extern BgScrolls gHorizontalScrolls[2];
+extern BgScrolls gVerticalScrolls[2];
 extern Vector gSlotViewCenterPos[2];
 extern Vector gSlotViewVelocity[2];
 

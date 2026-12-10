@@ -117,8 +117,8 @@ public:
     void StartAnimationBlend(NNSG3dResFileHeader *animationFile, s32 animationIndex, s32 blendLength, s32 counterFlags,
                              s32 animationSpeed, u16 startFrame);
     void AdvanceAnimationBlend();
-    void RemoveAnimationObjectEntry(Unk02018fb8B *entry);
-    void AddAnimationObjectEntry(Unk02018fb8B *entry);
+    void RemoveAnimationObjectEntry(AnimationObjectEntry *entry);
+    void AddAnimationObjectEntry(AnimationObjectEntry *entry);
     BOOL TryInitModelAndAnmEntries(NNSG3dResFileHeader *modelFile, NNSG3dResFileHeader *animationFile, u32 modelIndex,
                                    s32 animationIndex, s32 polygonId);
 
@@ -126,7 +126,7 @@ public:
     /* 9c */ NNSG3dResFileHeader *mAnimationFile;
     /* a0 */ AnimationResource *mAnimationResource;
     /* a4 */ AnimationResource *mPreviousAnimationResource;
-    /* a8 */ Unk02018fb8B mAnimationEntries[2];
+    /* a8 */ AnimationObjectEntry mAnimationEntries[2];
     /* b8 */ s32 mAnimationIndex;
     /* bc */ s32 mPreviousAnimationIndex;
     /* c0 */ s32 mBlendRatio;

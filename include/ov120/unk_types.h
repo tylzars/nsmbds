@@ -70,7 +70,7 @@ public:
     /* 61c */ s32 mHoldFrameCount;
 };
 
-struct Unk0218ded4 {
+struct ITestKuiCurve {
     /* 00 */ s32 mFrameCount;
     /* 04 */ ITestKuiFn mCurveFunc;
 };

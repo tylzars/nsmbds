@@ -11,13 +11,13 @@
 
 struct NNSG3dResFileHeader;
 
-typedef struct Unk020fbc28 {
+typedef struct TileEntryQuad {
     /* 00 */ u16 mTopLeft;
     /* 02 */ u16 mTopRight;
     /* 04 */ u16 mBottomLeft;
     /* 06 */ u16 mBottomRight;
-} Unk020fbc28;
-extern const Unk020fbc28 gTileEntries[];
+} TileEntryQuad;
+extern const TileEntryQuad gTileEntries[];
 extern OamSourceEntry *gDrifterParticleImages[];
 
 void WriteQuaternionBetweenVectors(Quaternion *quat, Vector *firstVector, Vector *secondVector);

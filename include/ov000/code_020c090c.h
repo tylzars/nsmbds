@@ -12,7 +12,7 @@ struct Unk020c090cB {
     };
 };
 
-struct Unk020c090cC {
+struct MarkerPulse {
     /* 00 */ s32 mUnk_00;
     /* 04 */ s32 mFirstScale;
     /* 08 */ s32 mSecondScale;
@@ -163,7 +163,7 @@ struct SubScreenPanel {
     /* ae */ u8 mInitialWins[2];
     /* b0 */ u8 mIsContentShown[2];
     /* b2 */ u8 mUnk_b2[2];
-    /* b4 */ Unk020c090cC mMarkerPulse;
+    /* b4 */ MarkerPulse mMarkerPulse;
     /* c4 */ Unk020c090cB mCollectibleScales[3];
     /* e8 */ s32 mCollectiblePulseIndex[3];
     /* f4 */ u8 mCollectiblePulseCount[3];

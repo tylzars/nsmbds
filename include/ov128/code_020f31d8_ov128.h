@@ -76,7 +76,7 @@ public:
 
 class RisingTargetScene;
 struct KindTableRecord;
-typedef void (RisingTargetScene::*Unk020f31d8Fn)();
+typedef void (RisingTargetScene::*RisingTargetSceneFn)();
 
 extern KindTableRecord data_ov128_02100938;
 
@@ -108,5 +108,5 @@ public:
     /* 3c54 */ s32 mResultTimer;
     /* 3c58 */ s32 mScore;
     /* 3c5c */ s32 mShownTopValue;
-    /* 3c60 */ Unk020f31d8Fn mHandlerFunc;
+    /* 3c60 */ RisingTargetSceneFn mHandlerFunc;
 };

@@ -13,7 +13,7 @@ class ReactiveObject;
 struct Unk020abcfcF;
 class SlotPlayer;
 
-struct Unk01ffeff4D;
+struct TileStrikeRecord;
 
 #define TILE_BOUNDS_RECORD_FLAG_NO_SINK_DRIFT 0x20000
 #define TILE_BOUNDS_RECORD_FLAG_NO_SIDE_DRIFT 0x10000
@@ -59,7 +59,7 @@ public:
     u32 ProbeSideTilePoint(const TileBoundsRecord *bounds, u32 side, u32 requestFlags);
     u32 RefreshSideContactFlags(u32 *velocityPtr, u32 extraFlags);
     u32 SnapToTopSlope(u32 b, s32 canRetryNeighbors);
-    u32 ProbeTopBumpTile(s32 offsetX, s32 offsetY, u32 requestFlags, Unk01ffeff4D *pending);
+    u32 ProbeTopBumpTile(s32 offsetX, s32 offsetY, u32 requestFlags, TileStrikeRecord *pending);
     u32 ProbeTopTile(s32 b, s32 c, u32 requestFlags);
     u32 ProbeTopTileSpan(const TileBoundsRecord *bounds, u32 requestFlags);
     u32 ProbeTopTilePoint(const TileBoundsRecord *bounds, u32 requestFlags);
@@ -146,13 +146,13 @@ public:
     s32 GetSlopeShapeIndex();
     u32 GetSideTileType(u32 sideIndex);
     u32 GetUndersideTileType();
-    static Unk020a8d20Fn AdvanceCrawlLeftFunc();
-    static Unk020a8d20Fn AdvanceCornerTopFunc();
+    static TileContactU32NoArgFn AdvanceCrawlLeftFunc();
+    static TileContactU32NoArgFn AdvanceCornerTopFunc();
     static TileContactVoidNoArgFn NopHandlerForTileRank7Func();
     static TileContactVoidNoArgFn NopHandlerForTileRank8Func();
     static TileContactVoidNoArgFn ApplySinkDriftFunc();
-    static Unk020a8d20Fn AdvanceCornerRightFunc();
-    static Unk020a8d20Fn AdvanceCornerLeftFunc();
+    static TileContactU32NoArgFn AdvanceCornerRightFunc();
+    static TileContactU32NoArgFn AdvanceCornerLeftFunc();
     static TileContactVoidNoArgFn NopHandlerForTileRank2Func();
     static TileContactVoidNoArgFn NopHandlerForTileRank12Func();
     static TileContactVoidNoArgFn NopHandlerForTileRank15Func();
@@ -160,17 +160,17 @@ public:
     static TileContactVoidNoArgFn NopHandlerForTileRank9Func();
     static TileContactVoidNoArgFn ApplyLeftDriftFunc();
     static TileContactVoidNoArgFn NopHandlerForTileRank3Func();
-    static Unk020a8d20Fn AdvanceCornerUndersideFunc();
+    static TileContactU32NoArgFn AdvanceCornerUndersideFunc();
     static TileContactVoidNoArgFn NopHandlerForTileRank10Func();
     static TileContactVoidNoArgFn NopHandlerForTileRank13Func();
     static TileContactVoidNoArgFn NopHandlerForTileRank14Func();
     static TileContactVoidNoArgFn ApplyRightDriftFunc();
-    static Unk020a8d20Fn AdvanceCrawlUndersideFunc();
+    static TileContactU32NoArgFn AdvanceCrawlUndersideFunc();
     static TileContactVoidNoArgFn NopHandlerForTileRank11Func();
     static TileContactVoidNoArgFn NopHandlerForTileRank6Func();
-    static Unk020a8d20Fn AdvanceCrawlTopFunc();
+    static TileContactU32NoArgFn AdvanceCrawlTopFunc();
     static TileContactVoidNoArgFn NopHandlerForTileRank5Func();
-    static Unk020a8d20Fn AdvanceCrawlRightFunc();
+    static TileContactU32NoArgFn AdvanceCrawlRightFunc();
 
     /* 04 */ ReactiveObject *mOwner;
     /* 08 */ const TileBoundsRecord *mTopBounds;

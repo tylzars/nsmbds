@@ -37,7 +37,9 @@ inline RoundResultScreenFn RoundResultScreen::GetUntilSeqSlotEmptyFunc() {
     return &RoundResultScreen::AdvanceUntilSeqSlotEmpty;
 }
 
-inline RoundResultScreenFn RoundResultScreen::GetButtonInputFunc() { return &RoundResultScreen::AdvanceButtonInput; }
+inline RoundResultScreenFn RoundResultScreen::GetButtonInputFunc() {
+    return &RoundResultScreen::AdvanceButtonInput;
+}
 
 inline RoundResultScreenFn RoundResultScreen::GetHoldThenRequestSceneFunc() {
     return &RoundResultScreen::AdvanceHoldThenRequestScene;
@@ -94,7 +96,9 @@ inline RoundResultScreenFn RoundResultScreen::GetDrawButtonOffsetGrowFunc() {
 
 OamSourceEntry gOwnWinsOamEntriesKindOne0[1] = {{0x81f000f0, 0xffff1347}};
 OamSourceEntry gOwnWinsOamEntriesKindZero0[1] = {{0x81f000f0, 0xffff1342}};
-inline RoundResultScreenFn RoundResultScreen::GetNopDrawFunc() { return &RoundResultScreen::NopDraw; }
+inline RoundResultScreenFn RoundResultScreen::GetNopDrawFunc() {
+    return &RoundResultScreen::NopDraw;
+}
 
 OamSourceEntry gFirstButtonOamEntries[12] = {{0x81b040f8, 0},    {0x81d040f8, 8},    {0x81f040f8, 0x10},
                                              {0x801040f8, 0x18}, {0x803040f8, 0x20}, {0x406080f0, 0x28},
@@ -236,7 +240,7 @@ s32 RoundResultScreen::TryInitOnCreate() {
     LoadCompressedFileInto(FILE_MENU_TITLE_D_2D_UI_O_2P_GAME_RESULT_O_D_NCL_BIN, SUB_OBJ_PLTT_PTR);
     reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x300010) | 0x10;
     gLayoutFiles[1] = (LayoutFile *) AcquireHeapFileInActiveSlots(FILE_MENU_TITLE_USA_UI_O_2P_GAME_RESULT_D_BNCL, 0);
-    gRectTables[1] = (Unk02055a0c *) AcquireHeapFileInActiveSlots(FILE_MENU_TITLE_USA_UI_O_2P_GAME_RESULT_D_BNBL, 0);
+    gRectTables[1] = (RectTable *) AcquireHeapFileInActiveSlots(FILE_MENU_TITLE_USA_UI_O_2P_GAME_RESULT_D_BNBL, 0);
     reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | 0x1400;
     reg_G2S_DB_BG2CNT = (reg_G2S_DB_BG2CNT & ~3) | 2;
     reg_G2S_DB_BG2OFS = 0;

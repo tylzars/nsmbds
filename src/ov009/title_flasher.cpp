@@ -20,7 +20,7 @@ ProcessKindRecord gTitleFlasherRecord = {{CreateTitleFlasher, 0x131, 0xb}, NopLo
 
 const s32 gFlashPositionsX[3] = {0xc0000, 0xb1000, 0xcf000};
 
-Unk020d5238Fn gTitleFlasherStateHandlers[4] = {
+TitleFlasherFn gTitleFlasherStateHandlers[4] = {
     &TitleFlasher::AdvanceUntilApproach,
     &TitleFlasher::AdvanceApproach,
     &TitleFlasher::AdvanceFlashes,

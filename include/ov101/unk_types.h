@@ -14,11 +14,11 @@ class Burner1x3;
 class Burner1x6;
 class ITekkyu;
 
-typedef BOOL (Burner1x3::*Unk02185cd8Fn)(s32);
+typedef BOOL (Burner1x3::*Burner1x3Fn)(s32);
 typedef BOOL (Burner1x6::*Burner1x6Fn)(s32);
 typedef BOOL (ITekkyu::*ITekkyuFn)(s32);
 
-struct Unk021872a8 {
+struct BurnerOffset {
     /* 00 */ s32 mOffsetX;
     /* 04 */ s32 mOffsetY;
     /* 08 */ s32 mOffsetZ;
@@ -33,7 +33,7 @@ struct Unk0218738c {
 extern const s16 gBurner1x3AngleZByDirection[];
 extern const s16 gBurner1x3FireCannonAngleZ[];
 extern const BoundsRecord gBurner1x3BoundsRecord;
-extern const Unk021872a8 gBurner1x3OffsetByDirection[];
+extern const BurnerOffset gBurner1x3OffsetByDirection[];
 extern const ColliderParams gBurner1x3ColliderParams[];
 extern const s16 gBurner1x6AngleZByDirection[];
 extern const s16 gFireCannonAngleZByDirection[];
@@ -57,7 +57,7 @@ public:
     virtual BOOL AdvanceNormalState();
     BOOL AdvanceAnimationAndSound(s32 a);
     void AdvanceCurrentFuncOrDefault(s32 funcArgument);
-    BOOL SetCurrentFunc(Unk02185cd8Fn newFunc, s32 funcArgument);
+    BOOL SetCurrentFunc(Burner1x3Fn newFunc, s32 funcArgument);
 
     /* 3f4 */ ModelRender mBurner1x3RightNsbmd;
     /* 484 */ ModelRender mFireCannonNsbmd;
@@ -65,8 +65,8 @@ public:
     /* 540 */ Vector mFireCannonScale;
     /* 550 */ Rotation mFireCannonRotation;
     /* 55c */ Bounds mBounds;
-    /* 5c8 */ Unk02185cd8Fn mCurrentFunc;
-    /* 5d0 */ Unk02185cd8Fn mPrevFunc;
+    /* 5c8 */ Burner1x3Fn mCurrentFunc;
+    /* 5d0 */ Burner1x3Fn mPrevFunc;
     /* 5d8 */ u8 pad_5d8[0x10];
     /* 5e8 */ s8 mCurrentFuncStep;
     /* 5e9 */ s8 mDirection;

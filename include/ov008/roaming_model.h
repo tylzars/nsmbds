@@ -36,23 +36,23 @@ typedef struct NodePositionTable {
 } NodePositionTable;
 
 typedef BOOL (NodeMarker::*NodeMarkerEnterFn)(s32, s32);
-typedef BOOL (NodeMarker::*Unk020dcd88B)(BlinkTimers *);
-typedef BOOL (NodeCursor::*Unk020dc6a0A)(PlayerNodeMarker *, BlinkTimers *);
-typedef BOOL (PlayerNodeMarker::*Unk020dc9d0A)(BlinkTimers *);
+typedef BOOL (NodeMarker::*NodeMarkerBlinkHandlerFn)(BlinkTimers *);
+typedef BOOL (NodeCursor::*NodeCursorStateFn)(PlayerNodeMarker *, BlinkTimers *);
+typedef BOOL (PlayerNodeMarker::*PlayerNodeMarkerStateFn)(BlinkTimers *);
 
 typedef struct BlinkStateEntry {
     /* 00 */ NodeMarkerEnterFn mEnterFunc;
-    /* 08 */ Unk020dcd88B mBlinkHandlerFunc;
+    /* 08 */ NodeMarkerBlinkHandlerFn mBlinkHandlerFunc;
 } BlinkStateEntry;
 
 typedef struct CursorStateEntry {
-    /* 00 */ Unk020dc6a0A mEnterFunc;
-    /* 08 */ Unk020dc6a0A mStateHandlerFunc;
+    /* 00 */ NodeCursorStateFn mEnterFunc;
+    /* 08 */ NodeCursorStateFn mStateHandlerFunc;
 } CursorStateEntry;
 
 typedef struct PlayerStateEntry {
-    /* 00 */ Unk020dc9d0A mEnterFunc;
-    /* 08 */ Unk020dc9d0A mStateHandlerFunc;
+    /* 00 */ PlayerNodeMarkerStateFn mEnterFunc;
+    /* 08 */ PlayerNodeMarkerStateFn mStateHandlerFunc;
 } PlayerStateEntry;
 
 extern const NodeEntrySet gNodeEntrySetWorld2;
@@ -255,7 +255,7 @@ public:
     void RefreshNodePos(NodePosition *outPos, u32 nodeIndex);
     void InitMarker(s32 state, s32 nodeIndex, s32 entryIndex, s32 timerIndex);
 
-    /* 00 */ Unk020dcd88B mBlinkHandlerFunc;
+    /* 00 */ NodeMarkerBlinkHandlerFn mBlinkHandlerFunc;
     /* 08 */ NodePosition mPos;
     /* 0c */ s32 mEntryIndex;
     /* 10 */ u8 mIsVisible;
@@ -278,7 +278,7 @@ public:
     PlayerNodeMarker *FindMarkerOnNode(PlayerNodeMarker *markers);
     void InitCursor(BlinkTimers *timers);
 
-    /* 18 */ Unk020dc6a0A mStateHandlerFunc;
+    /* 18 */ NodeCursorStateFn mStateHandlerFunc;
     /* 20 */ PlayerNodeMarker *mMarkerOnNode;
     /* 24 */ u8 mNodeIndex;
     /* 25 */ u8 pad_25[3];
@@ -298,7 +298,7 @@ public:
     void ShowSteady();
     void InitPlayerMarker(s32 playerIndex, BlinkTimers *timers);
 
-    /* 18 */ Unk020dc9d0A mStateHandlerFunc;
+    /* 18 */ PlayerNodeMarkerStateFn mStateHandlerFunc;
     /* 20 */ s32 mPlayerIndex;
     /* 24 */ s32 mStateNumber;
     /* 28 */ u8 mNodeIndex;

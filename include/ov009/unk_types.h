@@ -332,7 +332,7 @@ public:
 };
 
 class TitleFlasher;
-typedef void (TitleFlasher::*Unk020d5238Fn)();
+typedef void (TitleFlasher::*TitleFlasherFn)();
 
 #define TITLE_FLASHER_STATE_APPROACH 1
 #define TITLE_FLASHER_STATE_FLASHES 2
@@ -615,7 +615,7 @@ public:
 };
 
 class Peach;
-typedef void (Peach::*Unk020d76e0Fn)();
+typedef void (Peach::*PeachFn)();
 
 class Peach : public WorldObject {
 public:
@@ -639,7 +639,7 @@ public:
     void StartOnCreatorHalt();
 
     /* 120 */ ModelRenderAnimation mPeachNsbmdAndPeachTtlNsbca;
-    /* 1c8 */ Unk020d76e0Fn mStateHandler;
+    /* 1c8 */ PeachFn mStateHandler;
     /* 1d0 */ s32 mStateNumber;
     /* 1d4 */ TitleSequence *mCreator;
     /* 1d8 */ s32 mStateFrames;
@@ -718,7 +718,7 @@ public:
 };
 
 class SLogo;
-typedef void (SLogo::*Unk020d8918Fn)();
+typedef void (SLogo::*SLogoFn)();
 
 #define S_LOGO_STATE_START_BLEND_ALPHA_ON_CREATOR_STATE 0
 #define S_LOGO_STATE_FADE_IN_THEN_SET_CREATOR_STATE 1
@@ -739,13 +739,13 @@ public:
     virtual BOOL TryCreateModelsOrLocateTexture();
 
     /* 120 */ ModelRender mSLogoNsbmd;
-    /* 1b0 */ Unk020d8918Fn mStateHandler;
+    /* 1b0 */ SLogoFn mStateHandler;
     /* 1b8 */ s32 mStateNumber;
     /* 1bc */ TitleSequence *mCreator;
     /* 1c0 */ s32 mFadeAlpha;
 };
 
-extern Unk020d8918Fn gSLogoStateHandlerTable[];
+extern SLogoFn gSLogoStateHandlerTable[];
 
 // SHana: hana is Japanese for flower; the stems s_hana1, s_hana2 and s_hana are the two flower models and their
 // animation file.

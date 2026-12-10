@@ -7,7 +7,7 @@
 #include "ov129/entries_and_counters.h"
 #include "ov127/code_0209dcac_ov127.h"
 
-struct Unk020ead90A {
+struct MultiPairCard {
     /* 00 */ s32 mPosX;
     /* 04 */ s32 mPosY;
     /* 08 */ s32 mSpeedPerCall;
@@ -93,7 +93,7 @@ public:
     /* 0cec */ EntriesAndCounters mEntriesAndCounters;
     /* 0de8 */ PenMarkers mPenMarkers;
     /* 0e28 */ PlayerCycle mPlayerCycle;
-    /* 0e3c */ Unk020ead90A mCards[20];
+    /* 0e3c */ MultiPairCard mCards[20];
     /* 101c */ Unk020ead90B mUnk_101c[3];
     /* 1058 */ u8 pad_1058[0xc];
     /* 1064 */ u8 mUnk_1064;

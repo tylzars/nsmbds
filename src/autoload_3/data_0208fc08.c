@@ -7,4 +7,4 @@ Unk0208fc08 data_0208fc18;
 Unk0208fc08 data_0208fc08[1];
 NNSSndArc data_0208fc28;
 NNSSndArc data_0208fcb8;
-Unk0204de10 data_0208fd48[16];
+SeqArcSlot data_0208fd48[16];

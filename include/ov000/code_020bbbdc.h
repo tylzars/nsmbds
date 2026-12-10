@@ -29,11 +29,11 @@ struct ViewTransform {
     /* 14 */ s32 mMatrixBottomRight;
 };
 
-struct Unk020bbbdcH {
+struct SlotView {
     /* 00 */ ViewTransform mViews[2];
 };
 
-struct Unk020bbbdcI {
+struct ScrollCatchUp {
     /* 00 */ s32 mSavedHorizontalScroll;
     /* 04 */ s32 mSavedVerticalScroll;
     /* 08 */ s32 mHorizontalGap;
@@ -43,7 +43,7 @@ struct Unk020bbbdcI {
     /* 12 */ u8 pad_12[2];
 };
 
-struct Unk020bbbdcJ {
+struct ScrollLimits {
     /* 00 */ s32 mTopLimit;
     /* 04 */ s32 mBottomLimit;
     /* 08 */ s32 mLeftLimit;
@@ -56,7 +56,7 @@ struct ImageStep {
     /* 02 */ u16 mStepFrames;
 };
 
-struct Unk020ac7bcB {
+struct TileMapViewShake {
     /* 00 */ s32 mTargetAmplitude;
     /* 04 */ s32 mAmplitude;
     /* 08 */ s32 mDecayFraction;
@@ -64,14 +64,14 @@ struct Unk020ac7bcB {
     /* 10 */ s32 mMinDecayPerCall;
 };
 
-struct Unk020bbbdcK {
+struct TileWriteRecord {
     /* 00 */ u16 mX;
     /* 02 */ u16 mY;
     /* 04 */ u16 mWriteDelayTimer;
     /* 06 */ u16 mTileValueIndex;
 };
 
-typedef void (TileMapView::*Unk020bbbdcFn)(u32);
+typedef void (TileMapView::*TileMapViewVoidU32ArgFn)(u32);
 
 extern s32 gBottomBoundOverrides[];
 extern s32 gScrollEdgeX[];

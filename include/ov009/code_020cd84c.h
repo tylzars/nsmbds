@@ -12,7 +12,7 @@ struct TouchRectTable {
     /* 00 */ TouchRect mRects[2];
 };
 
-struct Unk020ce6c4A {
+struct TitleMenuOffsetEntry {
     /* 00 */ s32 mOffsetX;
     /* 04 */ s32 mOffsetY;
     /* 08 */ s32 mUnk_08;
@@ -247,10 +247,10 @@ public:
     /* a0 */ s32 mFirstRowLevel;
     /* a4 */ s32 mSecondRowFlag;
     /* a8 */ s32 mSlotPanelTargetY[3];
-    /* b4 */ Unk020ce6c4A mMenuEntries[4];
-    /* f4 */ Unk020ce6c4A mSlotPanels[3];
-    /* 124 */ Unk020ce6c4A mUnk_124[2];
-    /* 144 */ Unk020ce6c4A mUnk_144[2];
+    /* b4 */ TitleMenuOffsetEntry mMenuEntries[4];
+    /* f4 */ TitleMenuOffsetEntry mSlotPanels[3];
+    /* 124 */ TitleMenuOffsetEntry mUnk_124[2];
+    /* 144 */ TitleMenuOffsetEntry mUnk_144[2];
     /* 164 */ SlotSummary mSlotInfos[3];
     /* 1ac */ TitleSequence mTitleSequence;
     /* ab4 */ TextPanel mTextPanel;

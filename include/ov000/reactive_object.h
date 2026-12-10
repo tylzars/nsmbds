@@ -357,7 +357,7 @@ struct Unk0209dab8A {
     /* 41a */ u16 mUnk_41a;
 };
 
-struct Unk0209dab8B {
+struct TileStrikeEntry {
     /* 00 */ s32 mObjectId;
     /* 04 */ s32 mPosX;
     /* 08 */ s32 mPosY;
@@ -378,7 +378,7 @@ void CreateFallingBlockOrPlatform(u32 posX, s32 posY, s32 c);
 void CreateRandomViewTopObjectCreator(void);
 
 extern TileMapView *gTileMapView;
-extern Unk0209dab8B gTileStrikeEntries[];
+extern TileStrikeEntry gTileStrikeEntries[];
 
 struct EntryScanRange {
     /* 00 */ s32 mEdgeX;

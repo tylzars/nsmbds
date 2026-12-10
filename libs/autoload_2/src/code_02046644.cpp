@@ -588,7 +588,7 @@ static inline BOOL func_0204785c_inline(u64 t) {
     return r;
 }
 
-static inline BOOL func_020472a8_inline(Unk0208c0c0 *a, Unk0208c0c0 *b) {
+static inline BOOL func_020472a8_inline(ParentEntry *a, ParentEntry *b) {
     BOOL r;
 
     if (a->mUnk_04[0] == b->mUnk_04[0] && a->mUnk_04[1] == b->mUnk_04[1] && a->mUnk_04[2] == b->mUnk_04[2] &&
@@ -2961,7 +2961,7 @@ u32 TryStartParentWithUserGameInfo(u32 a, u8 b, u32 c, u16 d) {
     return 1;
 }
 
-void AddScannedParentDescription(Unk0208c0c0 *a) {
+void AddScannedParentDescription(ParentEntry *a) {
     u32 i;
 
     if (IsScanGameInfoMatch((struct Unk0207ce20 *) a) != 0) {
@@ -2970,12 +2970,12 @@ void AddScannedParentDescription(Unk0208c0c0 *a) {
     }
     for (i = 0; i < data_0208b798; i++) {
         if (func_020472a8_inline(&data_0208c0c0[i], a)) {
-            MI_CpuCopy8(a, &data_0208c0c0[i], sizeof(Unk0208c0c0));
+            MI_CpuCopy8(a, &data_0208c0c0[i], sizeof(ParentEntry));
             return;
         }
     }
     if (data_0208b798 < 4) {
-        MI_CpuCopy8(a, &data_0208c0c0[data_0208b798], sizeof(Unk0208c0c0));
+        MI_CpuCopy8(a, &data_0208c0c0[data_0208b798], sizeof(ParentEntry));
         data_0208b798++;
     }
 }
@@ -3009,7 +3009,7 @@ u32 TryStartParentScan(u32 a, u8 *b) {
     return 0;
 }
 
-Unk0208c0c0 *GetParentEntries(void) {
+ParentEntry *GetParentEntries(void) {
     return data_0208c0c0;
 }
 

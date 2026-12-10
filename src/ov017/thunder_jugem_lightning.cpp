@@ -13,7 +13,7 @@ Process *CreateThunderJugemLightning(void) {
     return new ThunderJugemLightning();
 }
 
-BOOL ThunderJugemLightning::SetCurrentFunc(Unk02133d1cFn newFunc, s32 funcArgument) {
+BOOL ThunderJugemLightning::SetCurrentFunc(ThunderJugemLightningFn newFunc, s32 funcArgument) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
             mCurrentFuncStep = -1;

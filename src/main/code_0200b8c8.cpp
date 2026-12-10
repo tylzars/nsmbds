@@ -24,7 +24,7 @@ BOOL AddSubOamEntriesWithScaleAndAngle(OamSourceEntry *entries, s32 anchorColumn
     s32 cosine;
     u32 sizeTableIndex;
     s32 cosTimesScaleRow;
-    Unk0200c600A v6[3];
+    CopyableRotationCenter v6[3];
     if (gSubMatrixRecordCount >= 128) {
         return FALSE;
     }

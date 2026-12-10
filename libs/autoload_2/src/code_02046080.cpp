@@ -24,8 +24,8 @@ static inline BOOL func_02046090_inline(u64 a) {
     return b;
 }
 
-Unk0208c0c0 *RefreshFakeParentTables(void) {
-    Unk0208c0c0 a;
+ParentEntry *RefreshFakeParentTables(void) {
+    ParentEntry a;
     Unk0208e7e0 b;
     u16 i;
     if (gFakeScanState != 3) {
@@ -35,7 +35,7 @@ Unk0208c0c0 *RefreshFakeParentTables(void) {
                 if (MB_FakeGetParentBssDesc(i, &a)) {
                     data_0208c0c0[i] = a;
                 } else {
-                    MI_CpuFill8(&data_0208c0c0[i], 0, sizeof(Unk0208c0c0));
+                    MI_CpuFill8(&data_0208c0c0[i], 0, sizeof(ParentEntry));
                 }
                 if (MB_FakeGetParentGameInfo(i, &b)) {
                     data_0208e7e0[i] = b;

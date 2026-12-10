@@ -1050,7 +1050,7 @@ const s32 gEntryStartOffsetX[4] = {0x10000, 0x10000, -0x8000, 0x18000};
 const TileBoundsRecord gEmptyBounds = {0, 0, 0, {0}};
 const s16 gEntryAngleX[4] = {0, -0x8000, 0, 0};
 WakabaFn gLookAroundAfterEntryFuncEntry;
-Unk0217c690 gPathDirectionByFacing[4] = {{0x1000, 0}, {0, 0x1000}, {-0x1000, 0}, {0, -0x1000}};
+PathDirection gPathDirectionByFacing[4] = {{0x1000, 0}, {0, 0x1000}, {-0x1000, 0}, {0, -0x1000}};
 
 inline WakabaFn Wakaba::GetAdvanceHoldBeforeEntryFunc() {
     return &Wakaba::AdvanceHoldBeforeEntry;

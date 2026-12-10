@@ -4,7 +4,7 @@
 
 class SlotPlayer;
 
-struct Unk020c6ddc {
+struct ScaleLevelParams {
     /* 00 */ s32 mZoomTarget;
     /* 04 */ s32 mUnk_04;
     /* 08 */ u8 mFirstBannerY;
@@ -12,7 +12,7 @@ struct Unk020c6ddc {
     /* 0a */ u8 pad_0a[2];
 };
 
-extern Unk020c6ddc gScaleLevelParams[];
+extern ScaleLevelParams gScaleLevelParams[];
 
 void UpdateSlotKindsOrRemoveInPool(void);
 void StartZoomChange(s32 target, s32 frameCount, u8 slot, u8 useClamp);

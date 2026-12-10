@@ -127,7 +127,7 @@ void InitSlotInput(void) {
     s32 i;
     s32 j;
     s32 maskBits[3];
-    Unk020876b0 *maskEntry;
+    SlotActionMasks *maskEntry;
 
     gSlotHistoryIndex = 0;
     for (i = 0; i < 2; i++) {
@@ -261,4 +261,4 @@ u8 *gInputBytePtr;
 s32 gInputBytesRemaining;
 u16 gSlotPressedBitsHistory[2][4];
 u16 gSlotDownBitsHistory[2][4];
-Unk020876b0 gSlotActionMasks[2] = {0};
+SlotActionMasks gSlotActionMasks[2] = {0};

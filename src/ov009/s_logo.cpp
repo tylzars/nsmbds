@@ -15,7 +15,7 @@ inline Vector::Vector() {}
 
 ProcessKindRecord gSLogoRecord = {{CreateSLogo, 0x137, 0x12e}, LoadSLogoNsbmd};
 
-Unk020d8918Fn gSLogoStateHandlerTable[3] = {
+SLogoFn gSLogoStateHandlerTable[3] = {
     &SLogo::StartBlendAlphaOnCreatorState,
     &SLogo::AdvanceFadeInThenSetCreatorState,
     &SLogo::NopStateHandler,

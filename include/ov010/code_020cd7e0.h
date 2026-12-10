@@ -16,7 +16,7 @@ struct PointValue {
     /* 06 */ u16 mValue;
 };
 
-struct Unk02123c88 {
+struct CameraLevelParams {
     /* 00 */ s32 mHalfWidth;
     /* 04 */ s32 mHeightOffset;
     /* 08 */ s16 mTiltAngle;
@@ -75,6 +75,6 @@ extern s32 data_ov010_02129324;
 extern void (CourseCamera::*gCamStateEnterFuncs[])();
 extern void (CourseCamera::*gCamStateUpdateFuncs[])();
 extern ProcessKind gCourseCameraRecord;
-extern Unk02123c88 gCameraLevelParams[4];
+extern CameraLevelParams gCameraLevelParams[4];
 extern ProcessKindRecord gSceneDriverRecord;
 extern MtxFx44 data_027e00d0;

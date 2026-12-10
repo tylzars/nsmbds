@@ -30,14 +30,14 @@ public:
     /* 7a */ u8 pad_7a[0x2];
 };
 
-struct Unk0203d320 {
+struct NameplateScreenRecord {
     NameplateScreen *(*mUnk_00)(void);
     u32 mUnk_04;
 };
 
 extern u16 gNextObjectId;
 extern u16 gLoadedObjectId;
-extern Unk0203d320 gNameplateScreenRecord;
+extern NameplateScreenRecord gNameplateScreenRecord;
 
 extern "C" {
 void ClearFourWordTable(void);

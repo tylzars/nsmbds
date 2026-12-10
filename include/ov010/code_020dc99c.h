@@ -36,8 +36,8 @@ public:
 };
 
 class HorizontalMover;
-typedef BOOL (HorizontalMover::*Unk02125f48Fn)(s32);
-typedef void (HorizontalMover::*Unk02125f48FnB)();
+typedef BOOL (HorizontalMover::*HorizontalMoverBoolS32ArgFn)(s32);
+typedef void (HorizontalMover::*HorizontalMoverVoidNoArgFn)();
 
 class HorizontalMover : public UnkStruct_02125b80 {
 public:
@@ -53,16 +53,16 @@ public:
     void FlushAndDraw();
     void NopDraw();
     void AdvanceCurrentFunc(s32 funcArgument);
-    BOOL SetCurrentFunc(Unk02125f48Fn newFunc, s32 funcArgument);
-    Unk02125f48FnB GetNopDrawFromAdvanceHiddenState();
-    Unk02125f48Fn GetAdvanceMovingStateFromAdvanceHiddenState();
-    Unk02125f48Fn GetAdvanceHiddenStateFromAdvanceMovingState();
-    Unk02125f48Fn GetAdvanceHiddenStateFromTryInitOnCreate();
-    Unk02125f48FnB GetFlushAndDrawFromAdvanceMovingStateAndTryInitOnCreate();
-    Unk02125f48Fn GetAdvanceMovingStateFromTryInitOnCreate();
+    BOOL SetCurrentFunc(HorizontalMoverBoolS32ArgFn newFunc, s32 funcArgument);
+    HorizontalMoverVoidNoArgFn GetNopDrawFromAdvanceHiddenState();
+    HorizontalMoverBoolS32ArgFn GetAdvanceMovingStateFromAdvanceHiddenState();
+    HorizontalMoverBoolS32ArgFn GetAdvanceHiddenStateFromAdvanceMovingState();
+    HorizontalMoverBoolS32ArgFn GetAdvanceHiddenStateFromTryInitOnCreate();
+    HorizontalMoverVoidNoArgFn GetFlushAndDrawFromAdvanceMovingStateAndTryInitOnCreate();
+    HorizontalMoverBoolS32ArgFn GetAdvanceMovingStateFromTryInitOnCreate();
 
-    /* 4bc */ Unk02125f48Fn mCurrentFunc;
-    /* 4c4 */ Unk02125f48FnB mDrawFunc;
+    /* 4bc */ HorizontalMoverBoolS32ArgFn mCurrentFunc;
+    /* 4c4 */ HorizontalMoverVoidNoArgFn mDrawFunc;
     /* 4cc */ Bounds mBounds;
     /* 538 */ BoundsRect mOverlapBox;
     /* 548 */ s32 mBoundsLength;

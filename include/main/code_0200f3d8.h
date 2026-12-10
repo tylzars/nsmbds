@@ -14,7 +14,7 @@ struct Unk02046e98 {
     /* 05 */ u8 pad_05[3];
     /* 08 */ u8 mUnk_08;
     /* 09 */ u8 mNickNameLength;
-    /* 0a */ Unk0200fae0A mNickName;
+    /* 0a */ NickName mNickName;
     /* 1e */ u8 mMacAddress[6];
     /* 24 */ u8 mIsMultiBootChild;
 };

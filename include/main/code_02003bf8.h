@@ -10,16 +10,16 @@ class PlaneVector;
 
 class Vector;
 
-struct Unk02003bf8D {
+struct CopyableS16Point {
     /* 0 */ s16 x;
     /* 2 */ s16 y;
 
-    Unk02003bf8D() {}
-    Unk02003bf8D(const Unk02003bf8D &a) {
+    CopyableS16Point() {}
+    CopyableS16Point(const CopyableS16Point &a) {
         x = a.x;
         y = a.y;
     }
-    ~Unk02003bf8D() {}
+    ~CopyableS16Point() {}
 };
 
 #define LAYOUT_ENTRY_X_MODE_NO_SHIFT 0
@@ -66,7 +66,7 @@ extern Unk0203974c gAnimationTables;
 extern OamSourceEntry *gSubScreenEntryLists[7];
 
 void SetSecondLayoutSet(Unk02055978 *a, LayoutFile *layoutFile, void *rectTable);
-void GetFirstLayoutEntryPos(Unk02003bf8D *out, s32 idx);
+void GetFirstLayoutEntryPos(CopyableS16Point *out, s32 idx);
 void AddMainOamEntriesAtEntryPos(s32 idx, void *sourceEntries, s32 flags, u8 addend, u8 listRecordIndex, s32 scale,
                                  u16 angle, void *rotationCenter, u8 optionBits, s32 dx, s32 dy);
 void AddSubOamEntriesAtEntryPos(s32 idx, void *sourceEntries, s32 flags, u8 addend, u8 listRecordIndex, s32 scale,

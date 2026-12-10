@@ -59,7 +59,7 @@ public:
 };
 
 class ChainLink;
-typedef void (ChainLink::*Unk021730d8Fn)();
+typedef void (ChainLink::*ChainLinkFn)();
 
 class ChainLink {
 public:
@@ -70,10 +70,10 @@ public:
     void ResetToIdle();
     void AdvanceFall();
     void NopHandler();
-    Unk021730d8Fn GetLinkNopHandlerFunc();
-    Unk021730d8Fn GetFallFunc();
+    ChainLinkFn GetLinkNopHandlerFunc();
+    ChainLinkFn GetFallFunc();
 
-    /* 00 */ Unk021730d8Fn mHandlerFunc;
+    /* 00 */ ChainLinkFn mHandlerFunc;
     /* 08 */ Vector mPos;
     /* 18 */ Vector mDrawPos;
     /* 28 */ PlaneVector mVelocity;

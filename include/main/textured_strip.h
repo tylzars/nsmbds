@@ -72,7 +72,7 @@ struct EmitterEntryTable {
     /* 708 */ EmitterEntry *mChainHeads[16];
 };
 
-struct Unk02021d78C {
+struct EmitterManagers {
     /* 000 */ u8 pad_000[0xc];
     /* 00c */ SPLManager *mFirstEmitterManager;
     /* 010 */ SPLManager *mSecondEmitterManager;

@@ -2,7 +2,7 @@
 
 #include "types.h"
 
-struct Unk0208c0c0;
+struct ParentEntry;
 
 #ifdef __cplusplus
 extern "C" {
@@ -37,7 +37,7 @@ ParticipantRecord *FindParticipantRecord(u32 a);
 u32 TryShareParticipantRecords(void *a);
 u32 func_02046f9c(void);
 u32 func_02046fdc(u32 a);
-Unk0208c0c0 *GetParentEntries(void);
+ParentEntry *GetParentEntries(void);
 u32 TryStartParentScan(u32 a, u8 *b);
 
 u16 func_0204afdc(void);

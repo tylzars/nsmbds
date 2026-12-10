@@ -783,9 +783,9 @@ s32 gPrevEntryViewLeft[2];
 s32 gPrevEntryEdgeX[2];
 u32 gKnockUpRectMasks[2];
 u16 data_ov000_020ca2fc[24];
-Unk0209dab8B gTileStrikeEntries[10] = {};
+TileStrikeEntry gTileStrikeEntries[10] = {};
 u8 gEntryFlagTable[0x100];
-Unk0209da0c gCoinPositions[32] = {};
+CoinPosition gCoinPositions[32] = {};
 u16 gEntryTimerTable[0x100];
 
 inline Vector::Vector() {}

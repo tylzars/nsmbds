@@ -13,14 +13,14 @@ struct TileRecord {
     /* 08 */ u32 mShapeSizeBits;
 };
 
-struct Unk02014dbcA {
+struct GlyphWidth {
     /* 00 */ u8 mLeftOffset;
     /* 01 */ u8 mUnk_01;
     /* 02 */ s8 mAdvance;
 };
 
 struct GlyphSource {
-    /* 00 */ Unk02014dbcA *mWidths;
+    /* 00 */ GlyphWidth *mWidths;
     /* 04 */ u8 *mBitmap;
 };
 

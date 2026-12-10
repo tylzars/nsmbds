@@ -251,8 +251,8 @@ extern WTurntableFn gStateAdvanceFuncs[];
 extern WTurntableFn gStateEnterFuncs[];
 extern const ColliderParams gFlagEntranceColliderParams;
 void ResolveFlagEntranceContact(Collider *collider, Collider *otherCollider);
-struct Unk0218fa8c {
+struct SequenceTableEntry {
     /* 00 */ u8 mKind;
     /* 04 */ s32 mFuncArgument;
 };
-extern const Unk0218fa8c gSequenceTable[14];
+extern const SequenceTableEntry gSequenceTable[14];

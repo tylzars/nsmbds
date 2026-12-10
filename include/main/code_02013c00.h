@@ -12,7 +12,7 @@ class WorldObject;
 
 class SlotPlayer;
 
-struct Unk02020608B {
+struct HeavyKnockBackParams {
     /* 00 */ PlaneVector *mKnockBackVector;
     /* 04 */ s32 mLosesUpToThreeCoins;
     /* 08 */ s32 mUnk_08;

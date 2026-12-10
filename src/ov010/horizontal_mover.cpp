@@ -24,29 +24,29 @@ inline UnkStruct_02125b80::~UnkStruct_02125b80() {}
 ProcessKindRecord data_ov010_02125f28 = {{CreateHorizontalMover, 0xa7, 0xce}, LoadNinePartQuadFilesWrapper};
 ProcessKindRecord data_ov010_02125f34 = {{func_ov010_020ddd38, 0xa6, 0xcd}, LoadNinePartQuadFilesWrapper};
 
-inline Unk02125f48FnB HorizontalMover::GetNopDrawFromAdvanceHiddenState() {
+inline HorizontalMoverVoidNoArgFn HorizontalMover::GetNopDrawFromAdvanceHiddenState() {
     return &HorizontalMover::NopDraw;
 }
 
 extern "C" const s16 gHorizontalMoverMaxSpeeds[2] = {0x1000, 0x800};
 
-inline Unk02125f48Fn HorizontalMover::GetAdvanceMovingStateFromAdvanceHiddenState() {
+inline HorizontalMoverBoolS32ArgFn HorizontalMover::GetAdvanceMovingStateFromAdvanceHiddenState() {
     return &HorizontalMover::AdvanceMovingState;
 }
 
-inline Unk02125f48Fn HorizontalMover::GetAdvanceHiddenStateFromAdvanceMovingState() {
+inline HorizontalMoverBoolS32ArgFn HorizontalMover::GetAdvanceHiddenStateFromAdvanceMovingState() {
     return &HorizontalMover::AdvanceHiddenState;
 }
 
-inline Unk02125f48Fn HorizontalMover::GetAdvanceHiddenStateFromTryInitOnCreate() {
+inline HorizontalMoverBoolS32ArgFn HorizontalMover::GetAdvanceHiddenStateFromTryInitOnCreate() {
     return &HorizontalMover::AdvanceHiddenState;
 }
 
-inline Unk02125f48FnB HorizontalMover::GetFlushAndDrawFromAdvanceMovingStateAndTryInitOnCreate() {
+inline HorizontalMoverVoidNoArgFn HorizontalMover::GetFlushAndDrawFromAdvanceMovingStateAndTryInitOnCreate() {
     return &HorizontalMover::FlushAndDraw;
 }
 
-inline Unk02125f48Fn HorizontalMover::GetAdvanceMovingStateFromTryInitOnCreate() {
+inline HorizontalMoverBoolS32ArgFn HorizontalMover::GetAdvanceMovingStateFromTryInitOnCreate() {
     return &HorizontalMover::AdvanceMovingState;
 }
 
@@ -58,7 +58,7 @@ Process *CreateHorizontalMover(void) {
     return new HorizontalMover();
 }
 
-BOOL HorizontalMover::SetCurrentFunc(Unk02125f48Fn newFunc, s32 funcArgument) {
+BOOL HorizontalMover::SetCurrentFunc(HorizontalMoverBoolS32ArgFn newFunc, s32 funcArgument) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
             mCurrentFuncStep = -1;

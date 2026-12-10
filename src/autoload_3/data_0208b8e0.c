@@ -14,7 +14,7 @@ ParticipantRecord gParticipantRecords[4];
 u8 data_0208bb40[0x100] __attribute__((aligned(32)));
 u8 data_0208bc40[0x200];
 u8 data_0208be40[0x280];
-Unk0208c0c0 data_0208c0c0[4];
+ParentEntry data_0208c0c0[4];
 Unk0208c3c0 data_0208c3c0;
 WMDataSharingInfo data_0208d0c0;
 WMDataSharingInfo data_0208c8a0 __attribute__((aligned(32)));

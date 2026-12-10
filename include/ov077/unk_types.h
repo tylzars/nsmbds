@@ -125,12 +125,12 @@ extern const ColliderParams gHeadColliderParams;
 extern const ColliderParams gBodyColliderParams;
 extern s16 gLookAngleZByFacing[2];
 
-struct Unk0217c690 {
+struct PathDirection {
     /* 00 */ s32 mUnk_00;
     /* 04 */ s32 mUnk_04;
 };
 
-extern Unk0217c690 gPathDirectionByFacing[4];
+extern PathDirection gPathDirectionByFacing[4];
 extern ProcessKindRecord gWakabaRecord;
 extern WakabaFn gLookAroundAfterEntryFuncEntry;
 extern WakabaFn gFallFuncEntry;

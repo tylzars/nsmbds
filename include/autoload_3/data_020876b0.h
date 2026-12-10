@@ -2,7 +2,7 @@
 
 #include "types.h"
 
-struct Unk020876b0 {
+struct SlotActionMasks {
     /* 00 */ u16 mUnk_00;
     /* 02 */ u16 mJumpMask;
     /* 04 */ u16 mUnk_04;
@@ -17,4 +17,4 @@ struct Unk020876b0 {
     /* 16 */ u16 mRunMask;
 };
 
-extern Unk020876b0 gSlotActionMasks[2];
+extern SlotActionMasks gSlotActionMasks[2];

@@ -40,7 +40,7 @@ extern void *gParticleEntries[];
 #define GRID_MARKER_STEP_RISE 0
 #define GRID_MARKER_STEP_LOWER 1
 
-struct Unk020e6094A {
+struct GridParticle {
     /* 00 */ s32 mPosX;
     /* 04 */ s32 mPosY;
     /* 08 */ s32 mVelocityX;
@@ -55,7 +55,7 @@ struct Unk020e6094A {
     /* 17 */ u8 pad_17[0x1];
 };
 
-struct Unk020e6094D {
+struct GridOffsetStep {
     /* 00 */ s32 mOffsetY;
     /* 04 */ u16 mStepFrames;
     /* 06 */ u8 mIsActive;
@@ -182,7 +182,7 @@ public:
     /* 2546 */ u8 mMarkerStep;
     /* 2547 */ u8 pad_2547[0x1];
     /* 2548 */ s32 mUnk_2548;
-    /* 254c */ Unk020e6094D mOffsetSteps[1];
+    /* 254c */ GridOffsetStep mOffsetSteps[1];
     /* 2558 */ s32 mScrollY;
     /* 255c */ s32 mUnk_255c;
     /* 2560 */ s32 mScrollVelocityY;
@@ -190,7 +190,7 @@ public:
     /* 2565 */ u8 mScrollStep;
     /* 2566 */ u8 mScrollFrames;
     /* 2567 */ u8 mParticleTimer;
-    /* 2568 */ Unk020e6094A mParticles[64];
+    /* 2568 */ GridParticle mParticles[64];
     /* 2b68 */ s32 mState;
     /* 2b6c */ s32 mTouchCounterSlideOutCount;
     /* 2b70 */ s32 mHasPattern;

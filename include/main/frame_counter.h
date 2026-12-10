@@ -4,7 +4,7 @@
 #include "main/code_02012638.h"
 #include "main/code_020a0edc.h"
 
-struct Unk0201fb30 {
+struct CourseFileTableEntry {
     /* 00 */ u32 mUnk_00;
     /* 04 */ u32 mUnk_04;
 };

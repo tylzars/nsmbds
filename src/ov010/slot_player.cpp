@@ -9618,7 +9618,7 @@ static inline BOOL func_ov010_021103b8_inline2(SlotPlayer *slotPlayer) {
 }
 
 BOOL SlotPlayer::AdvanceKnockBackHeavy(s32 recordArgument) {
-    Unk02020608B *record = (Unk02020608B *) recordArgument;
+    HeavyKnockBackParams *record = (HeavyKnockBackParams *) recordArgument;
     s32 moveSpeed;
     switch (mCurrentFuncStep) {
         case 0:

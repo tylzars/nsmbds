@@ -9,7 +9,7 @@
 struct NNSG3dResFileHeader;
 struct NNSG3dResMatData;
 
-struct Unk02018fb8B {
+struct AnimationObjectEntry {
     /* 00 */ NNSG3dAnmObj *mAnimationObject;
     /* 04 */ u8 mAdded;
 };
@@ -137,14 +137,14 @@ public:
     virtual void DrawWithoutTransformSetup();
     BOOL TryInitModelAndAnmEntries(NNSG3dResFileHeader *modelFile, NNSG3dResFileHeader *animationFile, u32 modelIndex,
                                    s32 animationIndex, s32 e);
-    void AddAnimationObjectEntry(Unk02018fb8B *a);
-    void RemoveAnimationObjectEntry(Unk02018fb8B *a);
+    void AddAnimationObjectEntry(AnimationObjectEntry *a);
+    void RemoveAnimationObjectEntry(AnimationObjectEntry *a);
     void AdvanceAnimationBlend();
     void StartAnimationBlend(s32 animationIndex, s32 b, s32 c, s32 d, u16 e);
 
     /* 90 */ FrameCounter mFrameIndexCounter;
     /* 9c */ NNSG3dResFileHeader *mAnimationFile;
-    /* a0 */ Unk02018fb8B mAnimationEntries[2];
+    /* a0 */ AnimationObjectEntry mAnimationEntries[2];
     /* b0 */ s32 mAnimationIndex;
     /* b4 */ s32 mPreviousAnimationIndex;
     /* b8 */ s32 mBlendRatio;

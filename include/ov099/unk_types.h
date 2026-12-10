@@ -18,7 +18,7 @@ union PuyoLiftCreationView {
     PuyoLiftCreationWord mFields;
 };
 
-struct Unk021864e4A {
+struct FlagRampCreationBits {
     u32 mUnk_00;
 };
 

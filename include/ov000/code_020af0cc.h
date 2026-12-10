@@ -5,7 +5,7 @@
 class TileMapView;
 class QuadGrid;
 
-struct Unk020af0ccA {
+struct PendingScreenWrite {
     /* 00 */ u16 *mFirstScreenEntryPtr;
     /* 04 */ u16 *mSecondScreenEntryPtr;
     /* 08 */ u16 mSourceOffset;

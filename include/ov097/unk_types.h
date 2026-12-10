@@ -19,10 +19,10 @@ class HeightBump;
 class PendulumPlatform;
 
 typedef void (SunaSurface::*SunaSurfaceFn)();
-typedef void (HeightBump::*Unk0218629cFn)();
+typedef void (HeightBump::*HeightBumpFn)();
 typedef BOOL (PendulumPlatform::*PendulumPlatformFn)(s32);
 
-struct Unk02185fc8A {
+struct SunaSurfaceCreationBits {
     u32 mUnk_00 : 24;
     u32 mShapeIndex : 4;
     u32 mEaseKind : 4;
@@ -88,10 +88,10 @@ public:
     void Reset();
     void AdvanceRiseAndFall();
     void NopHandler();
-    Unk0218629cFn RiseAndFallFromStartRise();
-    Unk0218629cFn NopFromReset();
+    HeightBumpFn RiseAndFallFromStartRise();
+    HeightBumpFn NopFromReset();
 
-    /* 00 */ Unk0218629cFn mUnk_00;
+    /* 00 */ HeightBumpFn mUnk_00;
     /* 08 */ s32 mCenterX;
     /* 0c */ s32 mRiseSpeed;
     /* 10 */ s32 mHeight;

@@ -546,12 +546,12 @@ void RunObjectKindLoadFuncs(void) {
     }
 }
 
-Unk0201f340 *func_0201f340(u32 lookupKey) {
-    Unk0201f340 *entry;
+FollowRecord *func_0201f340(u32 lookupKey) {
+    FollowRecord *entry;
     u32 i;
     u32 entryCount;
-    Unk0201f340 *firstEntry;
-    firstEntry = (Unk0201f340 *) gCourseTables[1];
+    FollowRecord *firstEntry;
+    firstEntry = (FollowRecord *) gCourseTables[1];
     entryCount = gTableRecordCounts[1];
     entry = firstEntry;
     for (i = 0; i < entryCount; i++, entry++) {

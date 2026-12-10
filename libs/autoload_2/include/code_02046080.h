@@ -7,7 +7,7 @@
 extern "C" {
 #endif
 
-typedef struct Unk0208c0c0 {
+typedef struct ParentEntry {
     /* 00 */ u16 mUnk_00;
     /* 02 */ u16 mUnk_02;
     /* 04 */ u8 mUnk_04[6];
@@ -23,7 +23,7 @@ typedef struct Unk0208c0c0 {
     /* 3c */ u16 mUnk_3c;
     /* 3e */ u16 mUnk_3e;
     /* 40 */ u32 mUnk_40[32];
-} Unk0208c0c0;
+} ParentEntry;
 
 typedef struct Unk0208e7e0 {
     /* 000 */ u16 mUnk_000[428];
@@ -49,9 +49,9 @@ BOOL func_02046220(void);
 BOOL TryEntryToFakeParent(void *a);
 BOOL TryEndFakeScanAndFreeBuffer(void);
 Unk0208e7e0 *GetFakeParentGameInfoTable(void);
-Unk0208c0c0 *RefreshFakeParentTables(void);
+ParentEntry *RefreshFakeParentTables(void);
 
-extern Unk0208c0c0 data_0208c0c0[4];
+extern ParentEntry data_0208c0c0[4];
 
 #ifdef __cplusplus
 }

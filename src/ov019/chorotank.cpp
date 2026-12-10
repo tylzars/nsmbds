@@ -77,7 +77,7 @@ const s16 gChorotankBodyYawStepsBySide[5][2] = {
     {0x380, -0x380}, {0x300, -0x300}, {0x280, -0x280}, {0x200, -0x200}, {0x180, -0x180}};
 const ColliderParams gChorotankColliderParams = {0, 0x9000, 0x8000, 0x8000, 4,
                                                  0, 0x93,   0xffde, 0,      ResolveEnemyOrPlayerContact};
-const Unk0213746cC gChorotankTireOffsets[3] = {{0, -0x9000, 0xe000}, {0, -0x9000, 0}, {0, -0x9000, -0xe000}};
+const ChorotankTireOffset gChorotankTireOffsets[3] = {{0, -0x9000, 0xe000}, {0, -0x9000, 0}, {0, -0x9000, -0xe000}};
 
 static inline BOOL func_ov019_0212f99c_inline(s32 firstValue, s32 secondValue) {
     if (firstValue == secondValue) {
@@ -1887,7 +1887,7 @@ s32 Chorotank::DrawObject() {
     return 1;
 }
 
-void SetJointTranslation(NNSG3dJntAnmResult *jointResult, Unk0213746cC *tireOffset) {
+void SetJointTranslation(NNSG3dJntAnmResult *jointResult, ChorotankTireOffset *tireOffset) {
     jointResult->mTrans.x = tireOffset->mUnk_00;
     jointResult->mTrans.y = tireOffset->mUnk_04;
     jointResult->mTrans.z = tireOffset->mUnk_08;
@@ -1911,12 +1911,12 @@ void WriteTireNodeOffsetsAndRotations(NNSG3dRS *nodeCallbackState) {
             break;
 
         case 2:
-            SetJointTranslation(jointAnimResult, (Unk0213746cC *) chorotank->mTireOffsets + 1);
+            SetJointTranslation(jointAnimResult, (ChorotankTireOffset *) chorotank->mTireOffsets + 1);
             ConcatJointRotation(jointAnimResult, (Rotation *) chorotank->mTireRotations + 1);
             break;
 
         case 3:
-            SetJointTranslation(jointAnimResult, (Unk0213746cC *) chorotank->mTireOffsets + 2);
+            SetJointTranslation(jointAnimResult, (ChorotankTireOffset *) chorotank->mTireOffsets + 2);
             ConcatJointRotation(jointAnimResult, (Rotation *) chorotank->mTireRotations + 2);
             break;
     }

@@ -55,7 +55,7 @@ void (ScriptedCursor::*gScriptedCursorStateFuncs[])() = {
     ScriptedCursor::AdvanceHideTimerFunc(), ScriptedCursor::AdvanceEndTimerFunc()};
 
 const u16 gTexturePaletteOffsetByKind[2] = {0, 0xffff};
-Unk020e98d8 gCursorFilePairs[2] = {{0x61c, 0x61b}, {0x61e, 0x61d}};
+CursorFilePair gCursorFilePairs[2] = {{0x61c, 0x61b}, {0x61e, 0x61d}};
 
 inline Vector::Vector() {}
 

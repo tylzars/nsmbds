@@ -798,7 +798,7 @@ u32 TextMeasurer::GetCharacterAdvance(u32 characterCode) {
     if (glyphIndex == 0xffff) {
         glyphIndex = font->mUnk_00->mUnk_02;
     }
-    Unk02014dbcA *glyphWidths = (Unk02014dbcA *) NNS_G2dFontGetCharWidthsFromIndex(font, glyphIndex);
+    GlyphWidth *glyphWidths = (GlyphWidth *) NNS_G2dFontGetCharWidthsFromIndex(font, glyphIndex);
     return glyphWidths->mAdvance + mLetterSpacing;
 }
 
@@ -1066,7 +1066,7 @@ void TextRenderer::DrawCharacter(DecodedCharacter *decodedCharacter) {
         glyphIndex = font->mUnk_00->mUnk_02;
     }
     GlyphSource glyph;
-    glyph.mWidths = (Unk02014dbcA *) NNS_G2dFontGetCharWidthsFromIndex(font, glyphIndex);
+    glyph.mWidths = (GlyphWidth *) NNS_G2dFontGetCharWidthsFromIndex(font, glyphIndex);
     GlyphBitmapInfo *glyphTable = font->mUnk_00->mUnk_08;
     glyph.mBitmap = (u8 *) glyphTable + 8 + glyphIndex * glyphTable->mGlyphByteSize;
     BlitGlyph(&glyph);

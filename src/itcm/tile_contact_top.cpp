@@ -12,7 +12,7 @@
 
 u32 TileContact::ProbeTopTilePoint(const TileBoundsRecord *bounds, u32 requestFlags) {
     u32 result;
-    Unk01ffeff4D pending;
+    TileStrikeRecord pending;
 
     result = ProbeTopTile(bounds->mFirst, bounds->mSecond, requestFlags) & ~0x80000000;
     gLastTileBlockRow = 0xffff;
@@ -32,7 +32,7 @@ u32 TileContact::ProbeTopTileSpan(const TileBoundsRecord *bounds, u32 requestFla
     s32 spanEnd;
     s32 f;
     s32 probeOffset;
-    Unk01ffeff4D pending;
+    TileStrikeRecord pending;
     spanEnd = bounds->mSecond;
     f = bounds->mFirst;
     result = 0;
@@ -218,7 +218,7 @@ u32 TileContact::ProbeTopTile(s32 b, s32 c, u32 requestFlags) {
     return result;
 }
 
-u32 TileContact::ProbeTopBumpTile(s32 offsetX, s32 offsetY, u32 requestFlags, Unk01ffeff4D *pending) {
+u32 TileContact::ProbeTopBumpTile(s32 offsetX, s32 offsetY, u32 requestFlags, TileStrikeRecord *pending) {
     Vector *position;
     s32 probeY;
     u16 tileY;

@@ -16,7 +16,7 @@ class ReactiveObject;
 class WorldObject;
 
 typedef s32 (LineAttachment::*LineAttachmentSnapFn)(PointLine *, s32, s32, s32);
-typedef s32 (LineAttachment::*Unk0201d49cFn)(PointLine *, s32, u32, s32, s32);
+typedef s32 (LineAttachment::*LineAttachmentSnapHandlerFn)(PointLine *, s32, u32, s32, s32);
 
 #define LINE_ATTACHMENT_FLAG_NOT_CARRIED 4
 #define LINE_ATTACHMENT_FLAG_NO_THREE_PART_LINE 2
@@ -67,15 +67,15 @@ typedef BOOL (LineAttachment::*ThreePartSnapFn)(ThreePartLine *, s32, s32, s32);
 typedef BOOL (LineAttachment::*CircleSnapFn)(CircleLine *, s32, s32, s32);
 typedef BOOL (LineAttachment::*FlatSnapFn)(PointLine *, s32, s32, s32);
 
-struct Unk0208aebc {
-    Unk0201d49cFn mSnapHandlers[4][2];
+struct LineSnapHandlers {
+    LineAttachmentSnapHandlerFn mSnapHandlers[4][2];
     ThreePartSnapFn mThreePartHandlers[2];
     CircleSnapFn mCircleHandlers[4];
     FlatSnapFn mFlatHandler;
     u8 pad_78[8];
 };
 
-extern Unk0208aebc gLineSnapHandlers;
+extern LineSnapHandlers gLineSnapHandlers;
 
 void SetHandler(s32 handlerIndex);
 

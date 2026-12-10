@@ -15,7 +15,7 @@ struct BoundsRect {
     /* 0c */ s32 mHalfHeight;
 };
 
-struct Unk0208b168 {
+struct CourseTableRecord {
     /* 00 */ u8 mUnk_00;
     /* 01 */ u8 mUnk_01;
     /* 02 */ u16 mBits;
@@ -60,11 +60,11 @@ public:
 extern FileSlot gAlternateFileSlots[128];
 extern FileSlot data_02086a30[128];
 
-class Unk02039208A : public Vec3 {
+class CopyableVec3 : public Vec3 {
 public:
 #if !__option(dont_inline)
-    Unk02039208A() {}
-    Unk02039208A(const Vec3 &a) {
+    CopyableVec3() {}
+    CopyableVec3(const Vec3 &a) {
         x = a.x;
         y = a.y;
         z = a.z;
@@ -72,7 +72,7 @@ public:
 #endif
 };
 
-class Vector : public Unk02039208A {
+class Vector : public CopyableVec3 {
 public:
     Vector();
     s32 ApproachTarget(Vector *target, s32 fraction, s32 maxLength, s32 minLength);
@@ -100,7 +100,7 @@ public:
         z = a.z;
     }
 #if !__option(dont_inline)
-    Vector(const Vec3 *a) : Unk02039208A(*a) {}
+    Vector(const Vec3 *a) : CopyableVec3(*a) {}
 #endif
     virtual ~Vector();
 };

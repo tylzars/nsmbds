@@ -6,7 +6,7 @@
 
 u16 gNextObjectId = 0x181;
 u16 gLoadedObjectId = 0x181;
-Unk0203d320 gNameplateScreenRecord = {CreateNameplateScreen, 0x1470147};
+NameplateScreenRecord gNameplateScreenRecord = {CreateNameplateScreen, 0x1470147};
 
 inline EndFadeProcess::~EndFadeProcess() {}
 

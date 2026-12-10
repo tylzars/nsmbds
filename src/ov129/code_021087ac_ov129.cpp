@@ -330,12 +330,12 @@ void MultiMissileScene::AdvanceEndTimerThenEnterResult() {
         winningTeam = opposingTeamIndex;
     }
     if (teamScores[localTeamIndex] != teamScores[opposingTeamIndex]) {
-        Unk021160e0 loserPoseOrders = gLoserPoseOrders;
+        LoserPoseOrders loserPoseOrders = gLoserPoseOrders;
         s32 orderIndex = AdvanceRandomAndSetCallerShifted() * 2 >> 12;
         s32 startPoseIndex = AdvanceRandomAndSetCallerShifted() * 3 >> 12;
         s32 i = 0;
         Thrower *throwerPtr = mPlayers;
-        Unk021160e0A *poseOrderPtr = &loserPoseOrders.mPoseOrders[orderIndex];
+        PoseOrder *poseOrderPtr = &loserPoseOrders.mPoseOrders[orderIndex];
         for (; i < 4; i++) {
             if (gParticipantFlags[i] & 2) {
                 if (winningTeam == GetTeamOfPlayer(i)) {
@@ -377,7 +377,7 @@ s32 MultiMissileScene::DrawObject() {
         if (localThrowerPtr->mAmmoCount != 0 || localThrowerPtr->IsAmmoCountShown() != 0) {
             DrawNumberByDivision(0xe4, 8, mPlayers[gOwnParticipantIndex].mAmmoCount, 0, 0, 2, 0);
             DrawMatrixEntryOnLowerAsIs(gMultiEntryLists[1], 0xd5, 8, NULL);
-            Unk0211610c halfScaleMatrix = gHalfScaleMatrix;
+            HalfScaleMatrix halfScaleMatrix = gHalfScaleMatrix;
             DrawMatrixEntryOnLowerAsIs(data_ov129_0211e988.mFirstEntries, 0xc5, 8, &halfScaleMatrix);
         }
     }
@@ -1190,7 +1190,7 @@ void Missile::Start(Vector *startPosPtr, Vector *targetPosPtr, s32 playerIndex) 
     func_ov000_020a0aac_inline(mPos, mVelocity.ComputeMultiplied(0x4000));
 }
 
-const Unk021160e0 gLoserPoseOrders = {0, 1, 2, 2, 1, 0};
+const LoserPoseOrders gLoserPoseOrders = {0, 1, 2, 2, 1, 0};
 static s32 data_ov129_unused_00[2] = {1, 1}; // no code reads it; the link drops it
 s32 gSupplyCount;
 static s32 data_ov129_unused_08[2] = {1, 1}; // no code reads it; the link drops it
@@ -1209,7 +1209,7 @@ AnimationFile gWinnerAnmFile(0xe005);
 AnimationFile gLoserFirstAnmFile(0xe002);
 AnimationFile gLoserSecondAnmFile(0xe003);
 AnimationFile gLoserThirdAnmFile(0xe004);
-const Unk0211610c gHalfScaleMatrix = {0x800, 0, 0, 0x800};
+const HalfScaleMatrix gHalfScaleMatrix = {0x800, 0, 0, 0x800};
 ModelFile gHeadModelFile(FILE_SNOWWAR_YOSHI_HEAD_NSBMD);
 AnimationFile gHeadAnmFile(0xe000);
 ModelFile gMissileModelFile(FILE_SNOWWAR_YUKIDAMA_NSBMD);

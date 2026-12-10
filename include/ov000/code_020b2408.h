@@ -13,7 +13,7 @@
 #include "main/file_slot.h"
 #include "ov000/code_020af0cc.h"
 
-struct Unk020b7f28A {
+struct RegionScrollEdges {
     /* 0x00 */ s32 mLeftEdges[4][2];
     /* 0x20 */ s32 mRightEdges[4][2];
     /* 0x40 */ u8 mLeftEdgeCounts[2];
@@ -590,20 +590,20 @@ public:
     /* 5b4 */ s32 mPrevLeadPosition[2];
     /* 5bc */ u16 mHorizontalLeadPixels[2];
     /* 5c0 */ PathScroll mPathScroll[2];
-    /* 638 */ Unk020b16a0D mBg1Wave[2];
-    /* 658 */ Unk020b16a0D mBg3Wave[2];
+    /* 638 */ BgWave mBg1Wave[2];
+    /* 658 */ BgWave mBg3Wave[2];
     /* 678 */ s32 mBg1LineOffsets[2][4];
     /* 698 */ s32 mBg3LineOffsets[2][4];
-    /* 6b8 */ Unk020bbbdcK mTileWriteRecords[64];
+    /* 6b8 */ TileWriteRecord mTileWriteRecords[64];
     /* 8b8 */ u16 mTileWriteRecordIndex;
     /* 8ba */ u8 pad_8ba[2];
-    /* 8bc */ Unk020af0ccA mPendingScreenWrites[64];
+    /* 8bc */ PendingScreenWrite mPendingScreenWrites[64];
     /* bbc */ QuadGrid mQuadGrid;
     /* 19d8 */ AttributeRect mAttributeRects[16][4][16];
     /* 71d8 */ s32 mBg1ParallaxLimit[2];
     /* 71e0 */ s32 mBg3ParallaxLimit[2];
     /* 71e8 */ s32 mLastLeftBoundOverrides[2];
-    /* 71f0 */ Unk020bbbdcI mScrollCatchUps[2];
+    /* 71f0 */ ScrollCatchUp mScrollCatchUps[2];
     /* 7218 */ s32 mBg1ScreenBlock[2];
     /* 7220 */ s32 mBg3ScreenBlock[2];
     /* 7228 */ u16 mFillOffset[2];
@@ -613,7 +613,7 @@ public:
     /* 7240 */ u8 mKeyScrollSoundOn[2];
     /* 7242 */ u8 mHorizontalLimited[2];
     /* 7244 */ VerticalFollow mVerticalFollows[2];
-    /* 7294 */ Unk020b7f28A mRegionScrollEdges[16];
+    /* 7294 */ RegionScrollEdges mRegionScrollEdges[16];
     /* 76d4 */ u8 mUnk_76d4[2];
     /* 76d6 */ u8 mUnk_76d6[2];
     /* 76d8 */ ScrollZone mScrollZones[16];
@@ -621,7 +621,7 @@ public:
     /* 781a */ u8 pad_781a[2];
     /* 781c */ s32 mZoneOffset[2];
     /* 7824 */ RegionRecord mRegionRecords[16];
-    /* a864 */ Unk020bbbdcH mSlotViews[2];
+    /* a864 */ SlotView mSlotViews[2];
     /* a8c4 */ s32 mFollowOffsetOverride[2];
     /* a8cc */ u16 *mMirrorBuffer;
     /* a8d0 */ s32 mMirrorCenterX;
@@ -636,12 +636,12 @@ public:
     /* a8ed */ u8 pad_a8ed[3];
     /* a8f0 */ u8 mBg3HalvesSwapped[2];
     /* a8f2 */ u8 pad_a8f2[2];
-    /* a8f4 */ Unk020bbbdcJ mScrollLimits[2];
+    /* a8f4 */ ScrollLimits mScrollLimits[2];
     /* a91c */ s32 mAutoScrollSpeed[2];
     /* a924 */ s32 mUnk_a924[2];
     /* a92c */ s32 mAutoScrollOffset[2];
     /* a934 */ s32 mUnk_a934[2];
-    /* a93c */ Unk020ac7bcB mShake;
+    /* a93c */ TileMapViewShake mShake;
 };
 
 #define ZOOM_STATE_EDGE 1

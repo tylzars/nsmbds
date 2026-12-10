@@ -316,7 +316,7 @@ void Kuribo::ResolveBoundsContacts() {
     s32 hasGroupOneRider = 0;
     s32 hasGroupZeroRider = 0;
     SlotPlayer *groupOneRider;
-    Unk02132264A *riderNode = (Unk02132264A *) mMiddleBounds.mFirstRider;
+    RiderNode *riderNode = (RiderNode *) mMiddleBounds.mFirstRider;
     while (riderNode != NULL) {
         SlotPlayer *rider = riderNode->mUnk_04;
         if (rider->mGroup == 1) {
@@ -327,7 +327,7 @@ void Kuribo::ResolveBoundsContacts() {
         }
         riderNode = riderNode->mUnk_0c;
     }
-    riderNode = (Unk02132264A *) mRightBounds.mFirstRider;
+    riderNode = (RiderNode *) mRightBounds.mFirstRider;
     while (riderNode != NULL) {
         SlotPlayer *rider = riderNode->mUnk_04;
         if (rider->mGroup == 1) {
@@ -338,7 +338,7 @@ void Kuribo::ResolveBoundsContacts() {
         }
         riderNode = riderNode->mUnk_0c;
     }
-    riderNode = (Unk02132264A *) mLeftBounds.mFirstRider;
+    riderNode = (RiderNode *) mLeftBounds.mFirstRider;
     while (riderNode != NULL) {
         SlotPlayer *rider = riderNode->mUnk_04;
         if (rider->mGroup == 1) {

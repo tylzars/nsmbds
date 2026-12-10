@@ -33,22 +33,22 @@ s32 (*gLoadKindOverlaysHook)(u16 a);
 u16 gPendingKindNumber;
 s32 data_02085224 = 1;
 
-inline Unk01ffd524FnB Process::ProcessCreateResultFunc() {
+inline ProcessVoidS32ArgFn Process::ProcessCreateResultFunc() {
     return &Process::ProcessCreateResult;
 }
-inline Unk01ffd524FnA Process::ReleaseFunc() {
+inline ProcessS32NoArgFn Process::ReleaseFunc() {
     return &Process::Release;
 }
-inline Unk01ffd524FnA Process::TryInitOnCreateFunc() {
+inline ProcessS32NoArgFn Process::TryInitOnCreateFunc() {
     return &Process::TryInitOnCreate;
 }
-inline Unk01ffd524FnA Process::TryPassDeleteGateFunc() {
+inline ProcessS32NoArgFn Process::TryPassDeleteGateFunc() {
     return &Process::TryPassDeleteGate;
 }
-inline Unk01ffd524FnA Process::TryPassCreateGateFunc() {
+inline ProcessS32NoArgFn Process::TryPassCreateGateFunc() {
     return &Process::TryPassCreateGate;
 }
-inline Unk01ffd524FnB Process::ProcessDeleteResultFunc() {
+inline ProcessVoidS32ArgFn Process::ProcessDeleteResultFunc() {
     return &Process::ProcessDeleteResult;
 }
 

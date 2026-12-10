@@ -11,7 +11,7 @@ class BellowsCorkParent;
 class ObjBellows;
 class ObjCork;
 
-typedef BOOL (BellowsCorkParent::*Unk0217472cFn)(s32);
+typedef BOOL (BellowsCorkParent::*BellowsCorkParentFn)(s32);
 typedef BOOL (ObjBellows::*ObjBellowsFn)(s32);
 typedef BOOL (ObjCork::*ObjCorkFn)(s32);
 
@@ -43,12 +43,12 @@ public:
     BOOL AdvanceUntilBellowsContact(s32 a);
     BOOL TryClaimAttachedPlayer();
     void AdvanceCurrentFunc(s32 funcArgument);
-    BOOL SetCurrentFunc(Unk0217472cFn newFunc, s32 funcArgument);
+    BOOL SetCurrentFunc(BellowsCorkParentFn newFunc, s32 funcArgument);
 
 // mDrawer: draws with the I_dokan texture (dokan is Japanese for a pipe).
     /* 3f4 */ Unk0217472cA mDrawer;
     /* 42c */ Bounds mBounds;
-    /* 498 */ Unk0217472cFn mCurrentFunc;
+    /* 498 */ BellowsCorkParentFn mCurrentFunc;
     /* 4a0 */ ObjCork *mCork;
     /* 4a4 */ ObjBellows *mBellows;
     /* 4a8 */ ReactiveObject *mLine;

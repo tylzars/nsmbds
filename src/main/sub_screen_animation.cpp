@@ -50,7 +50,7 @@ OamSourceEntry *gSubScreenEntryLists[7] = {gSecondPartEntries,       &gTargetEnt
 void SetSecondLayoutSet(Unk02055978 *a, LayoutFile *layoutFile, void *rectTable) {
     data_02085894[1] = a;
     gLayoutFiles[1] = layoutFile;
-    gRectTables[1] = (Unk02055a0c *) rectTable;
+    gRectTables[1] = (RectTable *) rectTable;
 }
 
 void AddOamEntriesForLayoutEntry(LayoutEntry *layoutEntry, LayoutEntry *alternateEntry, s32 useSubScreen,
@@ -149,7 +149,7 @@ void AddOamEntriesForLayoutEntry(LayoutEntry *layoutEntry, LayoutEntry *alternat
     } while (i < recordCount);
 }
 
-void GetFirstLayoutEntryPos(Unk02003bf8D *outPos, s32 entryIndex) {
+void GetFirstLayoutEntryPos(CopyableS16Point *outPos, s32 entryIndex) {
     LayoutEntry *layoutEntries = gLayoutFiles[0]->mEntries;
     outPos->x = layoutEntries[entryIndex].mX;
     outPos->y = layoutEntries[entryIndex].mY;
@@ -175,9 +175,9 @@ void AddSubOamEntriesAtEntryPos(s32 entryIndex, void *sourceEntries, s32 flags, 
 }
 
 void SubScreenAnimation::LoadSubScreen() {
-    Unk02003bf8D secondPartEntry;
-    Unk02003bf8D targetEntry;
-    Unk02003bf8D firstPartEntry;
+    CopyableS16Point secondPartEntry;
+    CopyableS16Point targetEntry;
+    CopyableS16Point firstPartEntry;
     LayoutFile *positionFile;
     void *backgroundPalette;
     void *objectPalette;
@@ -431,5 +431,5 @@ UnkStruct_02026014::~UnkStruct_02026014() {}
 
 u8 data_02085880[4];
 Unk02055978 *data_02085894[2];
-Unk02055a0c *gRectTables[2];
+RectTable *gRectTables[2];
 LayoutFile *gLayoutFiles[2];

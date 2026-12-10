@@ -26,10 +26,10 @@ inline Vector::Vector() {}
 ProcessKind gCourseCameraRecord = {CreateCourseCamera, 0x13c, 0x0};
 s32 data_ov010_02129320;
 s32 data_ov010_02129324;
-Unk02123c88 gCameraLevelParams[4] = {{0x25555, 0x15000, -0xf00, 0x38},
-                                     {0x25555, 0x15000, -0xf00, 0x38},
-                                     {0x2e555, 0x1c000, -0xf00, 0x2e},
-                                     {0x2e555, 0x1c000, -0xf00, 0x2e}};
+CameraLevelParams gCameraLevelParams[4] = {{0x25555, 0x15000, -0xf00, 0x38},
+                                           {0x25555, 0x15000, -0xf00, 0x38},
+                                           {0x2e555, 0x1c000, -0xf00, 0x2e},
+                                           {0x2e555, 0x1c000, -0xf00, 0x2e}};
 void (CourseCamera::*gCamStateEnterFuncs[2])() = {&CourseCamera::NopHandler, &CourseCamera::EnterFollowState};
 void (CourseCamera::*gCamStateUpdateFuncs[2])() = {&CourseCamera::AdvanceViewState, &CourseCamera::AdvanceFollowState};
 

@@ -17,7 +17,7 @@ inline Vector::Vector() {}
 const s16 gBurner1x3FireCannonAngleZ[4] = {0, 0, 0x4000, 0x4000};
 const s16 gBurner1x3AngleZByDirection[4] = {0, -0x8000, 0x4000, -0x4000};
 const BoundsRecord gBurner1x3BoundsRecord = {-0x8000, 0x8000, 0x8000, -0x8000, 0, 0, 0};
-const Unk021872a8 gBurner1x3OffsetByDirection[4] = {{0x8000, 0, 0}, {-0x8000, 0, 0}, {0, 0x8000, 0}, {0, -0x8000, 0}};
+const BurnerOffset gBurner1x3OffsetByDirection[4] = {{0x8000, 0, 0}, {-0x8000, 0, 0}, {0, 0x8000, 0}, {0, -0x8000, 0}};
 const ColliderParams gBurner1x3ColliderParams[4] = {{0x1c000, 0, 0x14000, 0x5000, 4, 0, 1, 0, 0, func_ov101_02185d9c},
                                                     {-0x1c000, 0, 0x14000, 0x5000, 4, 0, 1, 0, 0, func_ov101_02185d9c},
                                                     {0, 0x1c000, 0x5000, 0x14000, 4, 0, 1, 0, 0, func_ov101_02185d9c},
@@ -49,7 +49,7 @@ s8 GetDirectionFromCreationParam(u32 directionBits) {
 }
 
 Burner1x3::Burner1x3() {
-    Unk02185cd8Fn v1 = 0;
+    Burner1x3Fn v1 = 0;
     mCurrentFunc = v1;
     mPrevFunc = v1;
     mDirection = GetDirectionFromCreationParam(mCreationParam);
@@ -100,7 +100,7 @@ s32 Burner1x3::TryInitOnCreate() {
 }
 
 s32 Burner1x3::DrawObject() {
-    const Unk021872a8 *offsetRow = &gBurner1x3OffsetByDirection[mDirection];
+    const BurnerOffset *offsetRow = &gBurner1x3OffsetByDirection[mDirection];
     Vector drawPos(mPos.x + offsetRow->mOffsetX, mPos.y + offsetRow->mOffsetY, mPos.z + offsetRow->mOffsetZ);
     Rotation drawRotation = mRotation;
     CallWrapPositionFunc(&drawPos, &drawRotation, 0);
@@ -129,7 +129,7 @@ BOOL Burner1x3::AdvanceNormalState() {
     return TRUE;
 }
 
-BOOL Burner1x3::SetCurrentFunc(Unk02185cd8Fn newFunc, s32 funcArgument) {
+BOOL Burner1x3::SetCurrentFunc(Burner1x3Fn newFunc, s32 funcArgument) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
             mCurrentFuncStep = -1;

@@ -15,5 +15,5 @@ extern u32 gEmitterPoolCursor;
 extern LoadedFile *gMgvsEmitterResourceFile;
 extern SPLManager *gActiveEmitterManager;
 extern u32 gEmitterPoolEnd;
-extern Unk02021d78C *gEmitterManagers;
+extern EmitterManagers *gEmitterManagers;
 extern LoadedFile *gEmitterResourceFile;

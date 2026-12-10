@@ -212,7 +212,7 @@ void CoinIcons::Init(PlayerPanel *panel) {
     s32 i;
     s32 j;
     s32 k;
-    Unk02003bf8D position;
+    CopyableS16Point position;
     mShownIconBits = 0;
     mRowIndex = 0;
     for (i = 0; i < 2; i++) {
@@ -476,10 +476,10 @@ void CoinIcons::DrawIcons(PlayerPanel *panel) {
     s32 goalCount = GetGoalCount();
     s32 scaleOffset = 0;
     s32 i;
-    Unk02003bf8D iconPosition;
+    CopyableS16Point iconPosition;
     const CoinIconsLayout *layout = &gCoinIconsLayoutByCharacter[panel->mCharacter];
     if (mRowIndex == 1) {
-        Unk02003bf8D markerPosition;
+        CopyableS16Point markerPosition;
         GetFirstLayoutEntryPos(&markerPosition, layout->mMarkerIndex);
         iconPosition = markerPosition;
         AddMainOamEntriesWithScale(gCoinIconsOamEntries[1], iconPosition.x, iconPosition.y, scaleOffset, 0, 0,
@@ -637,8 +637,8 @@ void LifeIcons::DrawIcons(PlayerPanel *panel) {
     s32 i;
     for (i = 0; i < mLivesRemaining; i++, positionIndexPtr++) {
         if ((mShownIconBits >> i) & 1) {
-            volatile Unk02003bf8D drawPosition;
-            Unk02003bf8D decodedPosition;
+            volatile CopyableS16Point drawPosition;
+            CopyableS16Point decodedPosition;
             GetFirstLayoutEntryPos(&decodedPosition, *positionIndexPtr);
             drawPosition.x = decodedPosition.x;
             drawPosition.y = decodedPosition.y;
@@ -813,39 +813,39 @@ inline LifeIconsStateFn LifeIcons::AdvanceBlinkHiddenFunc() {
     return &LifeIcons::AdvanceBlinkHidden;
 }
 
-inline Unk02159680FnB WinMarks::AdvanceNewMarkHiddenFunc() {
+inline WinMarksVoidPlayerPanelArgFn WinMarks::AdvanceNewMarkHiddenFunc() {
     return &WinMarks::AdvanceNewMarkHidden;
 }
 
-inline Unk02159fd4FnB CoinIcons::EnterBlinkHiddenStateFunc() {
+inline CoinIconsBoolNoArgFn CoinIcons::EnterBlinkHiddenStateFunc() {
     return &CoinIcons::EnterBlinkHiddenState;
 }
 
-inline Unk02159fd4Fn CoinIcons::AdvanceBlinkHiddenFunc() {
+inline CoinIconsVoidPlayerPanelS32ArgFn CoinIcons::AdvanceBlinkHiddenFunc() {
     return &CoinIcons::AdvanceBlinkHidden;
 }
 
-inline Unk02159fd4FnB CoinIcons::EnterBlinkShownStateFunc() {
+inline CoinIconsBoolNoArgFn CoinIcons::EnterBlinkShownStateFunc() {
     return &CoinIcons::EnterBlinkShownState;
 }
 
-inline Unk02159fd4Fn CoinIcons::AdvanceBlinkShownFunc() {
+inline CoinIconsVoidPlayerPanelS32ArgFn CoinIcons::AdvanceBlinkShownFunc() {
     return &CoinIcons::AdvanceBlinkShown;
 }
 
-inline Unk02159fd4FnB CoinIcons::EnterSlideIconsTogetherStateFunc() {
+inline CoinIconsBoolNoArgFn CoinIcons::EnterSlideIconsTogetherStateFunc() {
     return &CoinIcons::EnterSlideIconsTogetherState;
 }
 
-inline Unk02159fd4Fn CoinIcons::AdvanceSlideIconsTogetherFunc() {
+inline CoinIconsVoidPlayerPanelS32ArgFn CoinIcons::AdvanceSlideIconsTogetherFunc() {
     return &CoinIcons::AdvanceSlideIconsTogether;
 }
 
-inline Unk02159fd4FnB CoinIcons::EnterSlideIconsApartStateFunc() {
+inline CoinIconsBoolNoArgFn CoinIcons::EnterSlideIconsApartStateFunc() {
     return &CoinIcons::EnterSlideIconsApartState;
 }
 
-inline Unk02159fd4Fn CoinIcons::AdvanceSlideIconsApartFunc() {
+inline CoinIconsVoidPlayerPanelS32ArgFn CoinIcons::AdvanceSlideIconsApartFunc() {
     return &CoinIcons::AdvanceSlideIconsApart;
 }
 
@@ -863,7 +863,7 @@ inline LifeIconsEnterFn LifeIcons::EnterBlinkShownStateFunc() {
 
 ProcessKind data_ov052_0215c67c = {CreateRoundScoreboard, 0x130, 5};
 
-inline Unk02159680FnB WinMarks::AdvanceShrinkNewMarkFunc() {
+inline WinMarksVoidPlayerPanelArgFn WinMarks::AdvanceShrinkNewMarkFunc() {
     return &WinMarks::AdvanceShrinkNewMark;
 }
 
@@ -871,7 +871,7 @@ inline LifeIconsStateFn LifeIcons::AdvanceLastLifeHiddenFunc() {
     return &LifeIcons::AdvanceLastLifeHidden;
 }
 
-inline Unk02159680FnB WinMarks::AdvanceNewMarkShownFunc() {
+inline WinMarksVoidPlayerPanelArgFn WinMarks::AdvanceNewMarkShownFunc() {
     return &WinMarks::AdvanceNewMarkShown;
 }
 
@@ -879,23 +879,23 @@ inline LifeIconsEnterFn LifeIcons::EnterLastLifeHiddenStateFunc() {
     return &LifeIcons::EnterLastLifeHiddenState;
 }
 
-inline Unk02159680Fn WinMarks::EnterNewMarkHiddenStateFunc() {
+inline WinMarksBoolPlayerPanelArgFn WinMarks::EnterNewMarkHiddenStateFunc() {
     return &WinMarks::EnterNewMarkHiddenState;
 }
 
-inline Unk02159680Fn WinMarks::EnterHiddenStateFunc() {
+inline WinMarksBoolPlayerPanelArgFn WinMarks::EnterHiddenStateFunc() {
     return &WinMarks::EnterHiddenState;
 }
 
-inline Unk02159680FnB WinMarks::AdvanceShowWinsFunc() {
+inline WinMarksVoidPlayerPanelArgFn WinMarks::AdvanceShowWinsFunc() {
     return &WinMarks::AdvanceShowWins;
 }
 
-inline Unk02159fd4FnB CoinIcons::EnterFollowCoinCountStateFunc() {
+inline CoinIconsBoolNoArgFn CoinIcons::EnterFollowCoinCountStateFunc() {
     return &CoinIcons::EnterFollowCoinCountState;
 }
 
-inline Unk02159680Fn WinMarks::EnterShrinkNewMarkStateFunc() {
+inline WinMarksBoolPlayerPanelArgFn WinMarks::EnterShrinkNewMarkStateFunc() {
     return &WinMarks::EnterShrinkNewMarkState;
 }
 
@@ -912,11 +912,11 @@ inline LifeIconsEnterFn LifeIcons::EnterLastLifeShownStateFunc() {
     return &LifeIcons::EnterLastLifeShownState;
 }
 
-inline Unk02159680Fn WinMarks::EnterShowWinsStateFunc() {
+inline WinMarksBoolPlayerPanelArgFn WinMarks::EnterShowWinsStateFunc() {
     return &WinMarks::EnterShowWinsState;
 }
 
-inline Unk02159680Fn WinMarks::EnterNewMarkShownStateFunc() {
+inline WinMarksBoolPlayerPanelArgFn WinMarks::EnterNewMarkShownStateFunc() {
     return &WinMarks::EnterNewMarkShownState;
 }
 
@@ -940,7 +940,7 @@ inline LifeIconsEnterFn LifeIcons::EnterRemoveLifeStateFunc() {
     return &LifeIcons::EnterRemoveLifeState;
 }
 
-inline Unk02159fd4Fn CoinIcons::AdvanceFollowCoinCountFunc() {
+inline CoinIconsVoidPlayerPanelS32ArgFn CoinIcons::AdvanceFollowCoinCountFunc() {
     return &CoinIcons::AdvanceFollowCoinCount;
 }
 

@@ -5,15 +5,15 @@
 
 class KoopaNew;
 
-struct Unk0213b540 {
+struct HeapSizeByKind {
     /* 00 */ s32 mHeapSizeByKind[3];
 };
 
-struct Unk0213b5b4 {
+struct HeadParticleIdPair {
     /* 00 */ u32 mFirstParticleId;
     /* 04 */ u32 mSecondParticleId;
 };
 
 void SetAttackRaised(s32 value);
 
-extern const Unk0213b5b4 gHeadParticleIdsByKind[3];
+extern const HeadParticleIdPair gHeadParticleIdsByKind[3];

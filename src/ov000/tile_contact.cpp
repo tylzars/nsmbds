@@ -29,11 +29,10 @@
 #include "main/code_02006b64.h"
 #include "ov000/tile_map_view_ov000.h"
 
-
-inline Unk020a8d20Fn TileContact::AdvanceCrawlLeftFunc() {
+inline TileContactU32NoArgFn TileContact::AdvanceCrawlLeftFunc() {
     return &TileContact::AdvanceCrawlLeft;
 }
-inline Unk020a8d20Fn TileContact::AdvanceCornerTopFunc() {
+inline TileContactU32NoArgFn TileContact::AdvanceCornerTopFunc() {
     return &TileContact::AdvanceCornerTop;
 }
 extern "C" const u8 gTileRankByKind[20] = {0x3, 0x5, 0xd, 0x4, 0x0, 0x1, 0x2,  0x6, 0x7, 0x8,
@@ -51,12 +50,12 @@ extern "C" const s32 gFixedScaleFactors[5] = {0x0, 0x400, 0x800, 0x1000, 0x2000}
 extern "C" const u8 gSlopeClassByShape[20] = {0x3, 0x3, 0x2, 0x2, 0x2, 0x2, 0x4, 0x4, 0x4, 0x4,
                                               0x0, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x0};
 u32 gCornerLeftNeighborMasks[2] = {0x88b90000, 0x48d90000};
-inline Unk020a8d20Fn TileContact::AdvanceCornerRightFunc() {
+inline TileContactU32NoArgFn TileContact::AdvanceCornerRightFunc() {
     return &TileContact::AdvanceCornerRight;
 }
 extern "C" const u8 gSlopeSideByShape[20] = {0x1, 0x0, 0x1, 0x1, 0x0, 0x0, 0x1, 0x1, 0x0, 0x0,
                                              0x0, 0x1, 0x1, 0x1, 0x1, 0x0, 0x0, 0x0, 0x0, 0x0};
-inline Unk020a8d20Fn TileContact::AdvanceCornerLeftFunc() {
+inline TileContactU32NoArgFn TileContact::AdvanceCornerLeftFunc() {
     return &TileContact::AdvanceCornerLeft;
 }
 extern "C" const s32 gSlopeClassScales[5] = {0x1000, 0x1a00, 0x2b00, 0x3000, 0x1a00};
@@ -153,7 +152,7 @@ extern "C" const s32 gSlopeRunScales[19][6] = {
     {0xb00, 0x1400, 0xb00, 0x1400, 0xb00, 0x1800},    {0x1400, 0xb00, 0x1400, 0xb00, 0x1800, 0xb00},
     {0x1400, 0xb00, 0x1400, 0xb00, 0x1800, 0xb00},    {0x1400, 0xb00, 0x1400, 0xb00, 0x1800, 0xb00},
     {0x1400, 0xb00, 0x1400, 0xb00, 0x1800, 0xb00}};
-inline Unk020a8d20Fn TileContact::AdvanceCornerUndersideFunc() {
+inline TileContactU32NoArgFn TileContact::AdvanceCornerUndersideFunc() {
     return &TileContact::AdvanceCornerUnderside;
 }
 inline TileContactVoidNoArgFn TileContact::NopHandlerForTileRank10Func() {
@@ -172,7 +171,7 @@ s32 gIsTileProbeBitsMasked;
 inline TileContactVoidNoArgFn TileContact::ApplyRightDriftFunc() {
     return &TileContact::ApplyRightDrift;
 }
-inline Unk020a8d20Fn TileContact::AdvanceCrawlUndersideFunc() {
+inline TileContactU32NoArgFn TileContact::AdvanceCrawlUndersideFunc() {
     return &TileContact::AdvanceCrawlUnderside;
 }
 u32 gCornerLeftOwnTileMasks[2] = {0x400000, 0x200000};
@@ -195,10 +194,10 @@ TileContactVoidNoArgFn data_ov000_020cab5c[17] = {
 inline TileContactVoidNoArgFn TileContact::NopHandlerForTileRank6Func() {
     return &TileContact::NopHandler;
 }
-inline Unk020a8d20Fn TileContact::AdvanceCrawlTopFunc() {
+inline TileContactU32NoArgFn TileContact::AdvanceCrawlTopFunc() {
     return &TileContact::AdvanceCrawlTop;
 }
-Unk020a8d20Fn gCrawlAdvanceBySide[4] = {
+TileContactU32NoArgFn gCrawlAdvanceBySide[4] = {
     TileContact::AdvanceCrawlTopFunc(),
     TileContact::AdvanceCrawlRightFunc(),
     TileContact::AdvanceCrawlUndersideFunc(),
@@ -207,10 +206,10 @@ Unk020a8d20Fn gCrawlAdvanceBySide[4] = {
 inline TileContactVoidNoArgFn TileContact::NopHandlerForTileRank5Func() {
     return &TileContact::NopHandler;
 }
-inline Unk020a8d20Fn TileContact::AdvanceCrawlRightFunc() {
+inline TileContactU32NoArgFn TileContact::AdvanceCrawlRightFunc() {
     return &TileContact::AdvanceCrawlRight;
 }
-Unk020a8d20Fn gCornerAdvanceBySide[4] = {
+TileContactU32NoArgFn gCornerAdvanceBySide[4] = {
     TileContact::AdvanceCornerTopFunc(),
     TileContact::AdvanceCornerRightFunc(),
     TileContact::AdvanceCornerUndersideFunc(),

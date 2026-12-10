@@ -105,14 +105,14 @@ void LoadSubObjGraphicsFiles(void) {
 
 void Upload1PGameInSubObjGraphics(void) {
     gLayoutFiles[1] = (LayoutFile *) FindSlotFileData(FILE_UISTUDIO_UI_O_1P_GAME_IN_D_BNCL);
-    gRectTables[1] = (Unk02055a0c *) FindSlotFileData(FILE_UISTUDIO_UI_O_1P_GAME_IN_D_BNBL);
+    gRectTables[1] = (RectTable *) FindSlotFileData(FILE_UISTUDIO_UI_O_1P_GAME_IN_D_BNBL);
     MIi_CpuCopyFast(gSubObjGraphicsData, SUB_OBJ_VRAM_PTR, gSubObjGraphicsSize);
     MIi_CpuCopyFast(gSubObjPaletteData, SUB_OBJ_PLTT_PTR, gSubObjPaletteSize);
 }
 
 void UploadMenuOptionSubObjGraphics(void) {
     gLayoutFiles[1] = (LayoutFile *) FindSlotFileData(FILE_UISTUDIO_UI_O_MENU_OPTION_D_BNCL);
-    gRectTables[1] = (Unk02055a0c *) FindSlotFileData(FILE_UISTUDIO_UI_O_MENU_OPTION_D_BNBL);
+    gRectTables[1] = (RectTable *) FindSlotFileData(FILE_UISTUDIO_UI_O_MENU_OPTION_D_BNBL);
     MIi_CpuCopyFast(gMenuOptionGraphicsData, SUB_OBJ_VRAM_PTR, gMenuOptionGraphicsSize);
     MIi_CpuCopyFast(gMenuOptionPaletteData, SUB_OBJ_PLTT_PTR, gMenuOptionPaletteSize);
 }
@@ -120,7 +120,7 @@ void UploadMenuOptionSubObjGraphics(void) {
 void UploadSubObjGraphicsAndPalette(void) {
     data_02085894[1] = (Unk02055978 *) FindSlotFileData(FILE_UISTUDIO_UI_O_1P_COURSE_SELECT_D_NCE_BNCD);
     gLayoutFiles[1] = (LayoutFile *) FindSlotFileData(FILE_UISTUDIO_UI_O_1P_COURSE_SELECT_D_BNCL);
-    gRectTables[1] = (Unk02055a0c *) FindSlotFileData(FILE_UISTUDIO_UI_O_1P_COURSE_SELECT_D_BNBL);
+    gRectTables[1] = (RectTable *) FindSlotFileData(FILE_UISTUDIO_UI_O_1P_COURSE_SELECT_D_BNBL);
     GXS_LoadOBJ(func_020559c0(data_02085894[1]), 0, func_020559b8(data_02085894[1]));
     MIi_CpuCopyFast(gSubObjPaletteData, SUB_OBJ_PLTT_PTR, gSubObjPaletteSize);
 }
@@ -450,10 +450,10 @@ void TileMapView::ResetSlot(Vector *position, s32 slot, BOOL isInitOnCreate) {
     u32 bg3BackgroundId;
     u32 followRecordId;
     s32 k;
-    Unk0201f340 *followRecord;
+    FollowRecord *followRecord;
     u8 q;
     BoundsRect *t;
-    Unk020bbbdcH *slotView;
+    SlotView *slotView;
 
     gGlobalTimerId = 0;
     RequestSoundEndIfLastRequest(18);
@@ -677,7 +677,7 @@ s32 TileMapViewProcess::TryInitOnCreate() {
     u8 partIndex;
     u8 entryIndex;
     u8 *charData;
-    Unk020bbbdcK *record;
+    TileWriteRecord *record;
 
     for (i = 0; i < 2; i++) {
         gHorizontalScrolls[i].mMainScroll = 0;
@@ -1296,7 +1296,7 @@ inline Bg3ScreenFn TileMapView::SetAllDisplayLayersForScreen20Func() {
 inline Bg3ScreenFn TileMapView::SetAllDisplayLayersForScreen21Func() {
     return &TileMapView::SetAllDisplayLayers;
 }
-Unk020c9388 gTileMapViewProcessRecord = {CreateTileMapViewProcess, 0x123012f, 0};
+TileMapViewProcessRecord gTileMapViewProcessRecord = {CreateTileMapViewProcess, 0x123012f, 0};
 inline Bg3ScreenFn TileMapView::SetAllDisplayLayersForScreen23Func() {
     return &TileMapView::SetAllDisplayLayers;
 }

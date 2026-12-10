@@ -1311,7 +1311,7 @@ u16 gSharedAppearanceBits;
 u16 gSharedAppearanceIndices[4];
 RiseMarker gRiseMarker[1];
 u16 gAppearanceByIndex[16];
-Unk02105d94 gDropMarkers[16];
+DropMarker gDropMarkers[16];
 
 void *gSegmentImages[11] = {data_ov127_020b3e0c,
                             data_ov127_020b3e18,

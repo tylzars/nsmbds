@@ -5,7 +5,7 @@
 
 class TiledPartQuadBar;
 
-struct Unk020f4734A {
+struct TiledPartQuadBarCreationBits {
     u32 mLengthInTiles : 8;
     u32 mSplitTileCount : 8;
     u32 mKind : 6;

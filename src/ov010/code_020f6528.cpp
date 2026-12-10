@@ -794,19 +794,19 @@ BOOL TryFillPartQuadBarTextureParams(TextureParams *textureParams) {
     return TRUE;
 }
 
-static inline const Unk020f6528Fn &DrawSingleHorizontalPtr() {
+static inline const PartQuadBarFn &DrawSingleHorizontalPtr() {
     return &PartQuadBar::DrawSingleHorizontal;
 }
 
-static inline const Unk020f6528Fn &DrawSingleVerticalPtr() {
+static inline const PartQuadBarFn &DrawSingleVerticalPtr() {
     return &PartQuadBar::DrawSingleVertical;
 }
 
-static inline const Unk020f6528Fn &DrawDoubleVerticalPtr() {
+static inline const PartQuadBarFn &DrawDoubleVerticalPtr() {
     return &PartQuadBar::DrawDoubleVertical;
 }
 
-static inline const Unk020f6528Fn &DrawDoubleHorizontalPtr() {
+static inline const PartQuadBarFn &DrawDoubleHorizontalPtr() {
     return &PartQuadBar::DrawDoubleHorizontal;
 }
 

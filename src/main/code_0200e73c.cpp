@@ -40,7 +40,7 @@ void ResetConnectionStateAndParentId(void) {
 }
 
 void *FindParentEntry(u8 parentIndex) {
-    Unk0208c0c0 *p;
+    ParentEntry *p;
 
     if (parentIndex >= 4) {
         return NULL;
@@ -58,7 +58,7 @@ void *FindParentEntry(u8 parentIndex) {
 }
 
 u32 TryEntryToParent(u32 parentIndex) {
-    Unk0208c0c0 *parentEntries;
+    ParentEntry *parentEntries;
     u8 i;
 
     if (IsFakeScanActive()) {

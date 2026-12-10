@@ -17,14 +17,14 @@ typedef struct Unk020daaacB {
     u32 pad_04 : 28;
 } Unk020daaacB;
 
-typedef struct Unk020e98d8 {
+typedef struct CursorFilePair {
     /* 00 */ u32 mModelFileId;
     /* 04 */ u32 mAnimationFileId;
-} Unk020e98d8;
+} CursorFilePair;
 
 extern const u16 gTexturePaletteOffsetByKind[2];
 extern ProcessKindRecord gScriptedCursorRecord;
-extern Unk020e98d8 gCursorFilePairs[2];
+extern CursorFilePair gCursorFilePairs[2];
 extern s32 gSecondAnimationIndices[2];
 extern s32 gBodyAnimationIndices[2][2];
 

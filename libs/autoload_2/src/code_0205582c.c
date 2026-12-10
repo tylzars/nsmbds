@@ -2,11 +2,11 @@
 #include "autoload_3/data_0208fe88.h"
 #include "code_01ffc9dc.h"
 
-u16 RectTableGetCount(Unk02055a0c *table) {
+u16 RectTableGetCount(RectTable *table) {
     return table->mUnk_06;
 }
 
-s32 RectTableFindContaining(Unk02055a0c *table, s32 pointX, s32 pointY) {
+s32 RectTableFindContaining(RectTable *table, s32 pointX, s32 pointY) {
     s32 i;
     Unk02055a0cEntry *d;
     s32 e;

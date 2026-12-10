@@ -10,7 +10,7 @@ class Togezo;
 class ThunderJugem;
 class ThunderJugemLightning;
 
-typedef BOOL (ThunderJugemLightning::*Unk02133d1cFn)(s32);
+typedef BOOL (ThunderJugemLightning::*ThunderJugemLightningFn)(s32);
 
 class ThunderJugemLightning : public ReactiveObject {
 public:
@@ -22,10 +22,10 @@ public:
     virtual BOOL AdvanceNormalState();
     BOOL AdvanceStrike(s32 a);
     void AdvanceCurrentFunc(s32 funcArgument);
-    BOOL SetCurrentFunc(Unk02133d1cFn newFunc, s32 funcArgument);
+    BOOL SetCurrentFunc(ThunderJugemLightningFn newFunc, s32 funcArgument);
     void SetOwner(ThunderJugem *owner);
 
-    /* 3f4 */ Unk02133d1cFn mCurrentFunc;
+    /* 3f4 */ ThunderJugemLightningFn mCurrentFunc;
     /* 3fc */ ThunderJugem *mOwner;
     /* 400 */ Vector mContactPositions[2];
     /* 420 */ s32 mColliderOffsetX;

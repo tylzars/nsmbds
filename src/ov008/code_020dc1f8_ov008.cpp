@@ -513,8 +513,9 @@ u32 GetSubBg0MapMaskFileId(s32 worldIndex) {
 BlinkStateEntry gBlinkStateEntries[4] = {
     {(NodeMarkerEnterFn) &NodeMarker::EnterHiddenState, 0},
     {(NodeMarkerEnterFn) &NodeMarker::EnterShownState, 0},
-    {(NodeMarkerEnterFn) &NodeMarker::EnterHiddenBlinkState, (Unk020dcd88B) &NodeMarker::AdvanceHiddenBlink},
-    {(NodeMarkerEnterFn) &NodeMarker::EnterShownBlinkState, (Unk020dcd88B) &NodeMarker::AdvanceShownBlink}};
+    {(NodeMarkerEnterFn) &NodeMarker::EnterHiddenBlinkState,
+     (NodeMarkerBlinkHandlerFn) &NodeMarker::AdvanceHiddenBlink},
+    {(NodeMarkerEnterFn) &NodeMarker::EnterShownBlinkState, (NodeMarkerBlinkHandlerFn) &NodeMarker::AdvanceShownBlink}};
 
 const NodeTileEntry data_ov008_020e2f74 = {0x40000, data_ov008_020e3240, 4};
 const NodePosition gNodePositionsWorld7[19] = {{0x1b, 0x37}, {0x33, 0x37}, {0x4b, 0x37}, {0x6f, 0x37}, {0x8f, 0x37},
@@ -685,13 +686,13 @@ const NodeTileEntry data_ov008_020e30b8 = {0x800, data_ov008_020e353c, 8};
 const NodeTileEntry data_ov008_020e3148 = {0x8000, data_ov008_020e357c, 8};
 const NodeTileEntry data_ov008_020e3094 = {0x8000, data_ov008_020e3ec4, 34};
 PlayerStateEntry gPlayerStateEntries[2] = {
-    {&PlayerNodeMarker::EnterSlowState, (Unk020dc9d0A) &PlayerNodeMarker::AdvanceSlowState},
-    {&PlayerNodeMarker::EnterFastState, (Unk020dc9d0A) &PlayerNodeMarker::AdvanceFastState}};
+    {&PlayerNodeMarker::EnterSlowState, (PlayerNodeMarkerStateFn) &PlayerNodeMarker::AdvanceSlowState},
+    {&PlayerNodeMarker::EnterFastState, (PlayerNodeMarkerStateFn) &PlayerNodeMarker::AdvanceFastState}};
 
 CursorStateEntry gCursorStateEntries[3] = {
-    {(Unk020dc6a0A) &NodeCursor::EnterNodeState, (Unk020dc6a0A) &NodeCursor::AdvanceNodeState},
-    {&NodeCursor::EnterTravelState, (Unk020dc6a0A) &NodeCursor::AdvanceTravelState},
-    {&NodeCursor::EnterOccupiedState, (Unk020dc6a0A) &NodeCursor::AdvanceOccupiedState}};
+    {(NodeCursorStateFn) &NodeCursor::EnterNodeState, (NodeCursorStateFn) &NodeCursor::AdvanceNodeState},
+    {&NodeCursor::EnterTravelState, (NodeCursorStateFn) &NodeCursor::AdvanceTravelState},
+    {&NodeCursor::EnterOccupiedState, (NodeCursorStateFn) &NodeCursor::AdvanceOccupiedState}};
 
 const u16 data_ov008_020e31f0[4][2] = {{0x111, 0}, {0x131, 0}, {0x151, 0}, {0x171, 0}};
 const NodeTileEntry data_ov008_020e3034 = {0x200000, data_ov008_020e35bc, 8};

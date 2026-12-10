@@ -11,10 +11,10 @@ static inline BOOL func_ov097_0218629c_inline(HeightBump *heightBump, s32 bumpCo
     return hasNopHandler;
 }
 
-inline Unk0218629cFn HeightBump::NopFromReset() {
+inline HeightBumpFn HeightBump::NopFromReset() {
     return &HeightBump::NopHandler;
 }
-inline Unk0218629cFn HeightBump::RiseAndFallFromStartRise() {
+inline HeightBumpFn HeightBump::RiseAndFallFromStartRise() {
     return &HeightBump::AdvanceRiseAndFall;
 }
 

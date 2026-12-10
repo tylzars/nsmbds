@@ -102,11 +102,11 @@ ValueGauge::~ValueGauge() {}
 
 s32 ValueGauge::TryInitOnCreate() {
     gValueGauge = this;
-    Unk02003bf8D anchorPos;
+    CopyableS16Point anchorPos;
     GetFirstLayoutEntryPos(&anchorPos, 3);
     mAnchorPosX = anchorPos.x;
     mAnchorPosY = anchorPos.y;
-    Unk02003bf8D fillPos;
+    CopyableS16Point fillPos;
     GetFirstLayoutEntryPos(&fillPos, 4);
     mFillPosX = fillPos.x;
     mFillPosY = fillPos.y;

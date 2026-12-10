@@ -2,7 +2,7 @@
 
 #include "types.h"
 
-struct Unk02088adc {
+struct ExchangeHandler {
     /* 00 */ void (*mReceiveFunc)(u32 a, u32 b);
     /* 04 */ u32 mUserData;
     /* 08 */ u8 *mBuffers[4];

@@ -156,10 +156,10 @@ void StopMicSampleAnalysis(void);
 void SetButtonShownByKind(s32 kind, u8 shownValue);
 void StartSoundAndSetupTracks(s32 soundId, s32 flags, s32 volume, s32 pitch, s32 pan);
 
-typedef struct Unk020fb410 {
+typedef struct FigureShownFrameLimits {
     /* 00 */ s32 mShownFrameLimits[14];
-} Unk020fb410;
-extern const Unk020fb410 gFigureShownFrameLimits;
+} FigureShownFrameLimits;
+extern const FigureShownFrameLimits gFigureShownFrameLimits;
 extern OamSourceEntry *data_ov128_02104348[];
 extern OamSourceEntry *gPieceZoneSceneOamEntryTable[];
 extern OamSourceEntry *gPieceZoneSceneOamEntry;
@@ -170,10 +170,10 @@ extern const s32 gEntranceActorY[];
 extern const s32 gCycleActorY[];
 extern OamSourceEntry *data_ov128_021042d0[];
 
-typedef struct Unk020fb3dc {
+typedef struct WrongFigureFrameOrder {
     /* 00 */ s32 mImageIndices[13];
-} Unk020fb3dc;
-extern const Unk020fb3dc gWrongFigureFrameOrder;
+} WrongFigureFrameOrder;
+extern const WrongFigureFrameOrder gWrongFigureFrameOrder;
 
 #define BRIDGE_LAYOUT_SOLVED_SPEED_UP_NONE 0
 #define BRIDGE_LAYOUT_SOLVED_SPEED_UP_EVERY_OTHER_SOLVED 1
@@ -396,12 +396,12 @@ extern NNSG3dResFileHeader **gRibbonAnimationTable[];
 
 extern const Vec3 gRibbonModelDrawScale;
 
-typedef struct Unk020fb2f8 {
+typedef struct StartPosition {
     /* 00 */ s32 mX;
     /* 04 */ s32 mY;
     /* 08 */ s32 mZ;
-} Unk020fb2f8;
-extern const Unk020fb2f8 gStartPositions[];
+} StartPosition;
+extern const StartPosition gStartPositions[];
 
 void StartSoundWithPanFromFixedX(s32 soundId, s32 positionX);
 
@@ -1260,7 +1260,7 @@ public:
     /* 2f50 */ u8 mIsTargetTouched;
 };
 
-typedef struct Unk02105d94 {
+typedef struct DropMarker {
     /* 00 */ s32 mPosX;
     /* 04 */ s32 mPosY;
     /* 08 */ s32 mVelocityY;
@@ -1269,8 +1269,8 @@ typedef struct Unk02105d94 {
     /* 0f */ u8 mIsShown;
     /* 10 */ u8 mIsHolding;
     /* 11 */ u8 pad_11[0x3];
-} Unk02105d94;
-extern Unk02105d94 gDropMarkers[];
+} DropMarker;
+extern DropMarker gDropMarkers[];
 
 void StartSoundSeqArcAndSetTrackPan(s32 archiveIndex, s32 index, s32 tracks, s32 pan);
 void DrawMatrixEntryOnBothPaletteOnly(void *entry, s32 column, s32 row, s32 paletteBank, void *matrix);

@@ -12,7 +12,7 @@ inline Vector::Vector() {}
 
 ProcessKindRecord gPeachRecord = {{CreatePeach, 0x135, 0x12c}, LoadPeachFiles};
 
-Unk020d76e0Fn gPeachStateHandlerTable[9] = {
+PeachFn gPeachStateHandlerTable[9] = {
     &Peach::StartOnCreatorHalt,
     &Peach::StopAndStartNoticeAfterFrames,
     &Peach::StartNoticeWaitAfterNoticeEnd,

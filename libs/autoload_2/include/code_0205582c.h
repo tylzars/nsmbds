@@ -18,11 +18,11 @@ typedef struct Unk02055a0cEntry {
     /* 05 */ u8 mUnk_05;
 } Unk02055a0cEntry;
 
-typedef struct Unk02055a0c {
+typedef struct RectTable {
     /* 00 */ u8 mUnk_00[6];
     /* 06 */ u16 mUnk_06;
     /* 08 */ Unk02055a0cEntry mUnk_08[1];
-} Unk02055a0c;
+} RectTable;
 
 typedef struct Unk02055978 {
     /* 00 */ u8 mUnk_00[4];
@@ -46,8 +46,8 @@ u32 func_020559b8(Unk02055978 *a);
 void *func_020559c0(Unk02055978 *a);
 void *func_020559cc(Unk02055978 *a, s32 b);
 u16 func_020559f4(Unk02055978 *a, s32 b);
-s32 RectTableFindContaining(Unk02055a0c *table, s32 pointX, s32 pointY);
-u16 RectTableGetCount(Unk02055a0c *table);
+s32 RectTableFindContaining(RectTable *table, s32 pointX, s32 pointY);
+u16 RectTableGetCount(RectTable *table);
 
 #ifdef __cplusplus
 }

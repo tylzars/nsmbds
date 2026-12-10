@@ -137,7 +137,7 @@ BOOL func_0204e3f8(void) {
     return data_0208fc08[data_0208fbf8].mUnk_00.mPlayer != 0;
 }
 
-Unk0204de10 *func_0204e358(s32 a) {
+SeqArcSlot *func_0204e358(s32 a) {
     s32 i;
     s32 r;
 
@@ -155,7 +155,7 @@ Unk0204de10 *func_0204e358(s32 a) {
     return 0;
 }
 
-Unk0204de10 *func_0204e304(s32 a, s32 b) {
+SeqArcSlot *func_0204e304(s32 a, s32 b) {
     s32 i;
 
     for (i = 0; i < 16; i++) {
@@ -171,7 +171,7 @@ s32 func_0204e2f8(s32 a, s32 b, s32 *p, s32 c) {
 }
 
 s32 func_0204de10(s32 a, s32 b, s32 *p, s32 c) {
-    Unk0204de10 *e;
+    SeqArcSlot *e;
     s32 f;
     s32 h;
     s32 g;

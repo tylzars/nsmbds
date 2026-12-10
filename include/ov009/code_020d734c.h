@@ -3,7 +3,7 @@
 #include "types.h"
 #include "ov009/unk_types.h"
 
-extern Unk020d76e0Fn gPeachStateHandlerTable[];
+extern PeachFn gPeachStateHandlerTable[];
 extern KinojiEntryFn gKinojiEntryStateHandlers[];
 extern const KinojiEntryTableRow gKinojiEntryTable[];
 

@@ -25,7 +25,7 @@ char data_ov002_020cd230[] = "MGVS";
 char data_ov002_020cd290[] = "ENDIN";
 char data_ov002_020cd258[] = "KINOK";
 char data_ov002_020cd260[] = "GOVER";
-const Unk020cd118 gEntryTable[14] = {
+const EntryMenuRow gEntryTable[14] = {
     {data_ov002_020cd258, 0x9, 0x9, 0xa000}, {data_ov002_020cd288, 0x9, 0x9, 0xc000},
     {data_ov002_020cd238, 0x9, 0x9, 0xa001}, {data_ov002_020cd280, 0x8, 0x8, 0x0},
     {data_ov002_020cd228, 0x7, 0x7, 0x0},    {data_ov002_020cd248, 0x4, 0x4, 0x0},

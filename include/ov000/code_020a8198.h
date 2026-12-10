@@ -11,5 +11,5 @@ extern const s16 gUndersideSlopeAngles[38];
 extern u16 gLastTileBlockColumn;
 extern u16 gLastTileBlockRow;
 extern s32 gContactStamp;
-extern Unk020a8d20Fn gCrawlAdvanceBySide[];
-extern Unk020a8d20Fn gCornerAdvanceBySide[];
+extern TileContactU32NoArgFn gCrawlAdvanceBySide[];
+extern TileContactU32NoArgFn gCornerAdvanceBySide[];

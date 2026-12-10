@@ -63,7 +63,7 @@ const u16 gAccelerateToBoundAnimationByKind[3] = {2, 2, 2};
 const u16 gRotateBackAnimationByKind[3] = {1, 1, 1};
 const u16 gJumpAnimationByKind[3] = {8, 7, 8};
 const s32 gBodyScaleByIndex[2] = {0x1440, 0x1b00};
-const Unk0213b414 gJumpSpeedXByDirection = {{-2048, 0x800}};
+const SpeedXBySide gJumpSpeedXByDirection = {{-2048, 0x800}};
 const u32 gJumpFramePosThirdKind[2] = {0x2f000, 0x29800};
 const CarryHeightTable gCarryHeightByScale = {{0xc000, 0x10000}};
 const PushXBySideTable gPushXBySide = {{0x2000, -8192}};
@@ -102,13 +102,13 @@ const BoundEdgeOffsetTable gMaxBoundEdgeOffsets = {{{-98304, 0x18000}, {-131072,
 const u32 gTripleParticleFirstIdByKind[3] = {0, 3, 0xc};
 const u32 gTripleParticleSecondIdByKind[3] = {1, 4, 0xd};
 const u32 gTripleParticleThirdIdByKind[3] = {2, 5, 0xe};
-const Unk0213b540 gKoopaNewHeapSizeByKind = {{0x100, 0xc0, 0xc0}};
+const HeapSizeByKind gKoopaNewHeapSizeByKind = {{0x100, 0xc0, 0xc0}};
 const BoundEdgeOffsetTable gMinBoundEdgeOffsets = {{{0x30000, -196608}, {0x38000, -229376}}};
 const s16 gAttackTimersFirstKind[8] = {0x19, 0xc, 0x19, 0x19, 0x19, 0xc, 0xc, 0x19};
 const s16 gAttackTimersSecondKind[8] = {0xc, 6, 0xc, 0xc, 0xc, 6, 6, 0xc};
 const s16 gAttackTimersThirdKind[8] = {0x15, 0xa, 0x15, 0x15, 0x15, 0xa, 0xa, 0x15};
 const PieceModelFileIdTable gPieceModelFileIds = {{0x4d2, 0x4d3, 0x4d4, 0x4d5, 0x4d6, 0x4d7}};
-const Unk0213b5b4 gHeadParticleIdsByKind[3] = {{3, 4}, {6, 7}, {0x11, 0x12}};
+const HeadParticleIdPair gHeadParticleIdsByKind[3] = {{3, 4}, {6, 7}, {0x11, 0x12}};
 const ColliderParams gBodyBoxSmall = {-0x5000, 0x16000, 0xd000, 0x16000, 4, 0, 0x93, 2, 0, ResolveEnemyOrPlayerContact};
 const ColliderParams gHeadBoxSmall = {0x7000, 0, 0x10000, 0xa000, 4, 0, 0x93, 2, 0, ResolveEnemyOrPlayerContact};
 const ColliderParams gBodyBoxLarge = {-0x8000, 0x1d000, 0x12000, 0x1d000, 4,
@@ -1864,7 +1864,7 @@ BOOL KoopaNew::AdvanceLanding(s32 a) {
 }
 
 void KoopaNew::StartJump() {
-    Unk0213b414 speedsBySide = gJumpSpeedXByDirection;
+    SpeedXBySide speedsBySide = gJumpSpeedXByDirection;
     s32 riseSpeed = gJumpSpeedYByKind[mKind];
     mIsHeadAngleEnabled = 1;
     mFaceTimer = 0;
@@ -3284,7 +3284,7 @@ BOOL KoopaNew::AdvanceDefeatThirdKind(s32 a) {
 
 s32 KoopaNew::TryInitOnCreate() {
     SetupKindFuncs();
-    Unk0213b540 heapSizes = gKoopaNewHeapSizeByKind;
+    HeapSizeByKind heapSizes = gKoopaNewHeapSizeByKind;
     if (TryCreateFittedHeap(heapSizes.mHeapSizeByKind[mKind], gProcessHeap) == 0) {
         return 0;
     }

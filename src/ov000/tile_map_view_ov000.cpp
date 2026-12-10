@@ -5356,8 +5356,8 @@ void TileMapView::WriteTileValueFromTable(u16 pixelX, u16 pixelY, u16 valueIndex
     }
     r = gPendingScreenWriteCount;
     if (r < 0x40) {
-        Unk020af0ccA *pendingWrites = p->mPendingScreenWrites;
-        Unk020af0ccA *e2 = &pendingWrites[r];
+        PendingScreenWrite *pendingWrites = p->mPendingScreenWrites;
+        PendingScreenWrite *e2 = &pendingWrites[r];
 
         pendingWrites[r].mFirstScreenEntryPtr = p->GetBg2ScreenEntryPtr(pixelX, (pixelY & 0xfff0));
         e2->mSecondScreenEntryPtr = p->GetBg2ScreenEntryPtr(pixelX, (u16) (pixelY & 0xfff0) + 8);
@@ -5660,7 +5660,7 @@ void TileMapView::ApplyPendingScreenChanges() {
     u16 mirroredTop;
     u16 *screenEntries;
     u16 i;
-    Unk020af0ccA *pendingWrite;
+    PendingScreenWrite *pendingWrite;
 
     if (gMirrorTransitionState == 5) {
         p->MoveReactiveObjectsToMirroredScroll(slotIndex);
@@ -5705,7 +5705,7 @@ void TileMapView::ApplyPendingScreenChanges() {
 void TileMapView::AdvanceTileWriteTimers() {
     Vector soundPosition;
     u16 i;
-    Unk020bbbdcK *record;
+    TileWriteRecord *record;
 
     for (i = 0; i < 0x40; i++) {
         record = mTileWriteRecords + i;
@@ -5723,7 +5723,7 @@ void TileMapView::AdvanceTileWriteTimers() {
 
 void TileMapView::QueueTileWriteWithTimer(u32 tile, u16 pixelX, u16 pixelY) {
     u16 recordIndex;
-    Unk020bbbdcK *record;
+    TileWriteRecord *record;
     u32 pageIndex;
     u16 *tilePtr;
 
@@ -6164,7 +6164,7 @@ void TileMapView::RefreshScaledScroll(s32 slotIndex) {
 }
 
 void TileMapView::StartShake() {
-    Unk020ac7bcB *shake = &mShake;
+    TileMapViewShake *shake = &mShake;
 
     mShake.mTargetAmplitude = 0;
     shake->mAmplitude = 0x1800;
@@ -6174,7 +6174,7 @@ void TileMapView::StartShake() {
 }
 
 void TileMapView::RefreshShakeOffset(PlaneVector *offset) {
-    Unk020ac7bcB *shake;
+    TileMapViewShake *shake;
     u32 directionIndex;
 
     offset->mX = 0;
@@ -6732,7 +6732,7 @@ LineScrollRow gBg1LineScrollRowsKind4[2] = {
 };
 s32 gViewTop[2];
 u8 gDeathStartedForScroll[2];
-Unk020b16a0B gHorizontalScrolls[2];
+BgScrolls gHorizontalScrolls[2];
 s32 data_ov000_020cadac[2];
 u16 data_ov000_020c7250[2] = {0xa, 0xa};
 TileMapViewIndexFn gBg1VerticalModeHandlers[6] = {
@@ -7167,7 +7167,7 @@ LineScrollRow gBg1LineScrollRowsKind15[4] = {
     {0x16c, {}, 0x400, 0x3, {}},
     {0x7fff, {}, 0x1000, 0x0, {}},
 };
-Unk020b16a0B gVerticalScrolls[2];
+BgScrolls gVerticalScrolls[2];
 LineScrollRow gBg3LineScrollRowsKind17[2] = {
     {0x147, {}, 0x400, 0x2, {}},
     {0x7fff, {}, 0x1000, 0x0, {}},

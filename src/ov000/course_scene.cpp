@@ -1101,9 +1101,9 @@ struct Unk020a3a0c {
 };
 
 u16 gLinkLoadEntryIds[2] = {0x21, 0x181};
-Unk020c6ddc gScaleLevelParams[4] = {
+ScaleLevelParams gScaleLevelParams[4] = {
     {0x600, 0x6a0, 0x38, 0x60}, {0x600, 0x6a0, 0x38, 0x60}, {0x600, 0x500, 0x2e, 0x60}, {0x600, 0x6a0, 0x2e, 0x60}};
-Unk020c6d44 gPausePanelByPage[10] = {{1, 0}, {2, 1}, {4, 0}, {2, 1}, {2, 1}, {2, 1}, {2, 1}, {2, 1}, {3, 0}, {3, 0}};
+PausePanelPage gPausePanelByPage[10] = {{1, 0}, {2, 1}, {4, 0}, {2, 1}, {2, 1}, {2, 1}, {2, 1}, {2, 1}, {3, 0}, {3, 0}};
 u8 data_ov000_020ca87c;
 u8 gTimeRemainingGateFlags;
 u8 gMenuNumberPageIsOptionsLayout;
@@ -1118,7 +1118,7 @@ u32 gShakeNudgeRectMask;
 StartEntrySetup gStartEntrySetup;
 Vector gSlotEntryPositions[2];
 u16 gNonLinkLoadEntryIds[6] = {0xed, 0x9e, 0x9f, 0x12e, 0x181, 0};
-Unk020c6d44 gLinkPausePanelByPage[2] = {{1, 0}, {2, 1}};
+PausePanelPage gLinkPausePanelByPage[2] = {{1, 0}, {2, 1}};
 u32 gExtendedPaletteFileIds[2][4] = {{0xc0140115, 0xc0100113, 0xc0120116, 0xc0130117},
                                      {0xc006069f, 0xc003069e, 0xc00406a0, 0xc00506a1}};
 s32 gMenuLayoutIds[4][2] = {{0xa, 0xb}, {7, 7}, {7, 7}, {6, 6}};

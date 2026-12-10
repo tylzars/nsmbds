@@ -87,13 +87,13 @@ struct RotationCenter {
     /* 02 */ s16 mCenterY;
 };
 
-struct Unk0200c600A : RotationCenter {
-    Unk0200c600A() {}
-    Unk0200c600A(const Unk0200c600A &a) {
+struct CopyableRotationCenter : RotationCenter {
+    CopyableRotationCenter() {}
+    CopyableRotationCenter(const CopyableRotationCenter &a) {
         mCenterX = a.mCenterX;
         mCenterY = a.mCenterY;
     }
-    ~Unk0200c600A() {}
+    ~CopyableRotationCenter() {}
 };
 
 inline s32 func_0200b8c8_inline(s32 a, s32 b) {

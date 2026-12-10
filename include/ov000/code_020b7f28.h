@@ -15,4 +15,4 @@ s32 ComputeNegatedViewBottomPlusOffset(void *tileMapView, s32 slotIndex);
 s32 ComputeVerticalScrollPlusOffset(void *tileMapView, s32 slotIndex);
 s32 ComputeZoomScrollOffset(void *tileMapView, s32 slotIndex);
 void LoadCompressedFileUnlessLoaded(void *tileMapView, s32 tableIndex);
-typedef void (TileMapView::*Unk020b7f28Fn)(u8);
+typedef void (TileMapView::*TileMapViewVoidU8ArgFn)(u8);

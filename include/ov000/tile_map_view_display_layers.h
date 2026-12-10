@@ -17,7 +17,7 @@ public:
     virtual void NotifyEndRequested();
 };
 
-struct Unk020c9388 {
+struct TileMapViewProcessRecord {
     /* 00 */ TileMapViewProcess *(*mUnk_00)(void);
     /* 04 */ u32 mUnk_04;
     /* 08 */ BOOL (*mUnk_08)(void);
@@ -31,4 +31,4 @@ void Upload1PGameInSubObjGraphics(void);
 class TileMapView;
 class Vector;
 
-extern Unk020c9388 gTileMapViewProcessRecord;
+extern TileMapViewProcessRecord gTileMapViewProcessRecord;

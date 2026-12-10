@@ -32,7 +32,7 @@ static inline u8 *func_ov129_020d87a0_inline() {
 s32 gMultiValueWeights[6] = {5, 5, 5, 5, 5, 5};
 const Unk0211554c gGroupSpacingYByPlayerCount = {0, 0x40000, 0x40000};
 s32 gPlayerOrderIndex;
-const Unk021155a4 gInitialTopAmountFlags = {1, 1, 1, 1};
+const IsTopByPlayer gInitialTopAmountFlags = {1, 1, 1, 1};
 
 s32 gMultiReplacedValueCounts[6];
 
@@ -52,14 +52,14 @@ void *gMultiDieImages[15] = {gImageEntryLists.mFirstFrameEntries,
                              gImageEntryLists.mUnk_28,
                              gImageEntryLists.mUnk_0c,
                              gImageEntryLists.mUnk_10};
-const Unk021155a4 gInitialRankMessageFlags = {1, 1, 1, 1};
-const Unk021155c4 gInitialDieOrder = {0, 1, 2, 3, 4};
+const IsTopByPlayer gInitialRankMessageFlags = {1, 1, 1, 1};
+const DieOrder gInitialDieOrder = {0, 1, 2, 3, 4};
 u16 gMultiDieImageIndices[36] = {0, 0, 0, 0, 0, 0,   1, 2, 4, 3, 0,   1,   2, 6, 5, 0,   1,   2,
                                  8, 7, 0, 1, 2, 0xa, 9, 0, 1, 2, 0xc, 0xb, 0, 1, 2, 0xe, 0xd, 0};
 s32 data_ov129_02121d98;
 const s16 gMultiAmountByRepeatKind[8] = {0, 2, 3, 4, 8, 0xa, 0x10, 0};
 KindTableRecord data_ov129_0211981c = {{CreateMultiDiceScene, 0x174, 0x174}, 2, 6, data_ov129_021197f8};
-const Unk02115534 gPayoutStartPosYByPlayerCount = {0, -0x40, -0x80};
+const YByPlayerCount gPayoutStartPosYByPlayerCount = {0, -0x40, -0x80};
 
 LiveToken::LiveToken() {}
 
@@ -447,10 +447,10 @@ void MultiDiceScene::StartDiceRerolls() {
     mHandlerFunc = GetAdvanceDiceRerollsFromStartDiceRerolls();
 }
 
-const Unk02115534 gPayoutSpacingYByPlayerCount = {0, 0x40, 0x40};
+const YByPlayerCount gPayoutSpacingYByPlayerCount = {0, 0x40, 0x40};
 void **gMultiValueImageLists[6] = {gValueImageList0, gValueImageList1, gValueImageList2,
                                    gValueImageList3, gValueImageList4, gValueImageList5};
-const Unk021155a4 gInitialWinnerFlags = {1, 1, 1, 1};
+const IsTopByPlayer gInitialWinnerFlags = {1, 1, 1, 1};
 s32 gFinalCounterPosXByPlayer[4] = {0x16000, 0x56000, 0x96000, 0xd6000};
 const u32 gChangeIconFileIds[4] = {0xcd0a, 0xcd0b, 0xcd0c, 0xcd0d};
 const u32 gKonomamaIconFileIds[4] = {0xcd0e, 0xcd0f, 0xcd10, 0xcd11};
@@ -589,7 +589,7 @@ void MultiDiceScene::AdvanceTimerThenStartPayout() {
     if (ApproachTargetValueHalfword(&mTimer, 0, 1) == 0) {
         return;
     }
-    Unk021155a4 winnerFlags = gInitialWinnerFlags;
+    IsTopByPlayer winnerFlags = gInitialWinnerFlags;
     s32 bestRepeatKind = 0;
     s32 isTie;
     s32 winnerCount;
@@ -736,7 +736,7 @@ void MultiDiceScene::AdvanceCountersToFinalPositions() {
 
 void MultiDiceScene::FlagTopAmountAndStartRankTimer() {
     RemoveButtonsOfKind(47);
-    Unk021155a4 topFlags = gInitialTopAmountFlags;
+    IsTopByPlayer topFlags = gInitialTopAmountFlags;
     u8 displayBits = gMainDispcntFlags;
     if ((displayBits & 8) != 0) {
         gMainDispcntFlags = displayBits & ~8;
@@ -780,7 +780,7 @@ void MultiDiceScene::AdvanceTimerThenStartRankMessage() {
     if (ApproachTargetValueHalfword(&mTimer, 0, 1) == 0) {
         return;
     }
-    Unk021155a4 topFlags = gInitialRankMessageFlags;
+    IsTopByPlayer topFlags = gInitialRankMessageFlags;
     s32 v2 = 0;
     s32 v3 = 0;
     s32 isAllEqual = 1;
@@ -837,8 +837,8 @@ s32 MultiDiceScene::DrawObject() {
         DrawNumberPlusOneAndEntry(mShownRoundIndex, 237, 17, -1, -1);
     }
     mUnk_c0.ResetView();
-    Unk02115534 startPosYTable = gPayoutStartPosYByPlayerCount;
-    Unk02115534 spacingYTable = gPayoutSpacingYByPlayerCount;
+    YByPlayerCount startPosYTable = gPayoutStartPosYByPlayerCount;
+    YByPlayerCount spacingYTable = gPayoutSpacingYByPlayerCount;
     s32 spacingY = spacingYTable.mYByPlayerCount[gPresentParticipantCount - 2];
     s32 nextDrawY = startPosYTable.mYByPlayerCount[gPresentParticipantCount - 2];
     s32 localDrawX = 144;
@@ -1228,7 +1228,7 @@ s32 MultiDie::SortByRepeatsAndSetTargets() {
             }
         }
     }
-    Unk021155c4 order = gInitialDieOrder;
+    DieOrder order = gInitialDieOrder;
     for (sortEnd = 4; sortEnd > 0; sortEnd--) {
         for (k = 0; k < sortEnd; k++) {
             leftIndex = order.mIndices[k];

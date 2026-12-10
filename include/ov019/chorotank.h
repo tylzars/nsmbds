@@ -51,7 +51,7 @@ struct ScrollLimitTracker {
     /* 1f */ u8 pad_1f;
 };
 
-struct Unk0213746cC {
+struct ChorotankTireOffset {
     /* 00 */ s32 mUnk_00;
     /* 04 */ s32 mUnk_04;
     /* 08 */ s32 mUnk_08;
@@ -262,7 +262,7 @@ public:
     /* ae0 */ Bounds mShotColliders[3];
     /* c24 */ BoundsRecord mBodyColliderBounds[3];
     /* c78 */ BoundsRecord mShotColliderBounds[3];
-    /* ccc */ Unk0213746cC mTireOffsets[3];
+    /* ccc */ ChorotankTireOffset mTireOffsets[3];
     /* cf0 */ Rotation mTireRotations[3];
     /* d14 */ Vector mShotNodeOffsets[3];
     /* d44 */ Vector mBodyPos[3];
@@ -310,7 +310,7 @@ class Process;
 
 extern const s16 gChorotankBodyYawStepsBySide[][2];
 
-extern const Unk0213746cC gChorotankTireOffsets[];
+extern const ChorotankTireOffset gChorotankTireOffsets[];
 extern const TileBoundsRecord gChorotankTileBounds;
 
 extern const u8 gChorotankAllReadyBits[];
@@ -329,7 +329,7 @@ void ExplodeBombheiOnContact(Chorotank *a, SlotPlayer *b);
 void ResolveBodyTopContact(Chorotank *chorotank, SlotPlayer *slotPlayer);
 void WriteTireNodeOffsetsAndRotations(NNSG3dRS *nodeCallbackState);
 void ConcatJointRotation(NNSG3dJntAnmResult *jointResult, Rotation *rotation);
-void SetJointTranslation(NNSG3dJntAnmResult *jointResult, Unk0213746cC *tireOffset);
+void SetJointTranslation(NNSG3dJntAnmResult *jointResult, ChorotankTireOffset *tireOffset);
 Process *CreateChorotank();
 void ResolveThirdShotColliderContact(Chorotank *chorotank, SlotPlayer *slotPlayer);
 void ResolveSecondShotColliderContact(Chorotank *chorotank, SlotPlayer *slotPlayer);

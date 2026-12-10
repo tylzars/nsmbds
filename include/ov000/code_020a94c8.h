@@ -12,7 +12,7 @@ typedef u32 (TileContact::*TileContactFindContactsFn)(u32, s32);
 
 class PlaneVector;
 
-typedef u32 (TileContact::*Unk020a8d20Fn)();
+typedef u32 (TileContact::*TileContactU32NoArgFn)();
 typedef void (TileContact::*TileContactVoidNoArgFn)();
 
 extern s32 gIsTileProbeBitsMasked;
