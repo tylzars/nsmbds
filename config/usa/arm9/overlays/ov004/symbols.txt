@@ -31,9 +31,9 @@ __sinit_code_020cc5e4_ov004.cpp kind:function(arm,size=0x58) addr:0x020ccc58 loc
 .p__sinit_code_020cc5e4_ov004.cpp kind:data(word) addr:0x020cccb0 local
 gGameOverSceneRecord kind:data(any) addr:0x020cccc0
 _ZTV13GameOverScene kind:data(word[20]) addr:0x020cccc8
-@1275 kind:data(any) addr:0x020ccd18 local
-@1277 kind:data(any) addr:0x020ccd20 local
-@1273 kind:data(any) addr:0x020ccd28 local
+@1279 kind:data(any) addr:0x020ccd18 local
+@1281 kind:data(any) addr:0x020ccd20 local
+@1277 kind:data(any) addr:0x020ccd28 local
 gGameOverScreenRecord kind:data(any) addr:0x020ccd30 ambiguous
 gDropSlotOamSources kind:data(any) addr:0x020ccd3c
 _ZTV14GameOverScreen kind:data(word[22]) addr:0x020ccd5c

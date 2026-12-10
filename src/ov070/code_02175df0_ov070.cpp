@@ -16,9 +16,9 @@ inline Vector::Vector() {}
 
 static const s32 data_ov070_unused[2] = {0, 0};
 
-static inline const KeronpaFn &func_ov070_02176904_inline1();
-static inline const KeronpaFn &func_ov070_02176a58_inline1();
-static inline const KeronpaFn &func_ov070_02176904_inline2();
+static inline const KeronpaFn &GetAdvanceShootSegmentFromAdvanceChase();
+static inline const KeronpaFn &GetAdvanceChaseFromAdvanceShootSegment();
+static inline const KeronpaFn &GetAdvanceShootSegmentFromDrawObject();
 
 static inline BOOL func_ov070_0217606c_inline(ReactiveObject *reactiveObject) {
     SlotPlayer *slotPlayer = (SlotPlayer *) reactiveObject;
@@ -131,15 +131,15 @@ void Keronpa::UpdateChaseVelocity() {
     mTargetVelocity.y = nextVelocityVertical;
 }
 
-static inline const KeronpaFn &func_ov070_02176770_inline2() {
+inline const KeronpaFn &Keronpa::GetAdvanceFallFromReactToEnemyContact() {
     return &Keronpa::AdvanceFall;
 }
 
-static inline const KeronpaFn &func_ov070_02176a58_inline3() {
+inline const KeronpaFn &Keronpa::GetAdvanceChaseFromDrawObject() {
     return &Keronpa::AdvanceChase;
 }
 
-static inline const KeronpaFn &func_ov070_02176808_inline1() {
+inline const KeronpaFn &Keronpa::GetAdvanceBurstFromAdvanceChase() {
     return &Keronpa::AdvanceBurst;
 }
 
@@ -155,9 +155,9 @@ BOOL Keronpa::AdvanceChase(s32 a) {
         }
         if (mTimer == 0) {
             if (mSegmentsRemaining != 0) {
-                SetCurrentFunc(func_ov070_02176904_inline1(), 0);
+                SetCurrentFunc(GetAdvanceShootSegmentFromAdvanceChase(), 0);
             } else {
-                SetCurrentFunc(func_ov070_02176808_inline1(), 0);
+                SetCurrentFunc(GetAdvanceBurstFromAdvanceChase(), 0);
             }
         }
     }
@@ -185,7 +185,7 @@ BOOL Keronpa::AdvanceShootSegment(s32 a) {
         } else if (mTimer == 0) {
             mSegmentsRemaining = mSegmentsRemaining - 1;
             mTimer = 0xc0;
-            SetCurrentFunc(func_ov070_02176a58_inline1(), 0);
+            SetCurrentFunc(GetAdvanceChaseFromAdvanceShootSegment(), 0);
         }
     }
     return TRUE;
@@ -193,15 +193,15 @@ BOOL Keronpa::AdvanceShootSegment(s32 a) {
 
 ProcessKindRecord gKeronpaRecord = {{CreateKeronpa, 0x6c, 0x7c}, LoadKeronpaAndKeronpaBodyFiles};
 
-static inline const KeronpaFn &func_ov070_02176770_inline1() {
+inline const KeronpaFn &Keronpa::GetAdvanceFallFromReactToStomp() {
     return &Keronpa::AdvanceFall;
 }
 
-static inline const KeronpaFn &func_ov070_02176a58_inline2() {
+inline const KeronpaFn &Keronpa::GetAdvanceChaseFromTryInitOnCreate() {
     return &Keronpa::AdvanceChase;
 }
 
-static inline const KeronpaFn &func_ov070_02176808_inline2() {
+inline const KeronpaFn &Keronpa::GetAdvanceBurstFromDrawObject() {
     return &Keronpa::AdvanceBurst;
 }
 
@@ -287,7 +287,7 @@ s32 Keronpa::TryInitOnCreate() {
     mSegmentSpacing = 8;
     mTimer = 0x40;
     mCurrentFunc = 0;
-    SetCurrentFunc(func_ov070_02176a58_inline2(), 0);
+    SetCurrentFunc(GetAdvanceChaseFromTryInitOnCreate(), 0);
     InitTrail();
     mSegmentsRemaining = 4;
     mTrailIndex = 0;
@@ -316,11 +316,11 @@ BOOL Keronpa::AdvanceNormalState() {
 }
 
 s32 Keronpa::DrawObject() {
-    if (mCurrentFunc == func_ov070_02176808_inline2()) {
+    if (mCurrentFunc == GetAdvanceBurstFromDrawObject()) {
         return TRUE;
     }
     RefreshDrawScale();
-    if (mCurrentFunc == func_ov070_02176a58_inline3() && mSegmentsRemaining == 0 && mTimer < 0x40 &&
+    if (mCurrentFunc == GetAdvanceChaseFromDrawObject() && mSegmentsRemaining == 0 && mTimer < 0x40 &&
         ((mTimer >> 2) & 1) != 0) {
         return TRUE;
     }
@@ -342,7 +342,7 @@ s32 Keronpa::DrawObject() {
         mKeronpaBodyNsbmd.DrawWithScale(&segmentScale);
         depth = depth - 0x1000;
     }
-    if (mCurrentFunc == func_ov070_02176904_inline2()) {
+    if (mCurrentFunc == GetAdvanceShootSegmentFromDrawObject()) {
         s32 tableIndex = mAimAngle >> 4;
         s32 framesUntilShot = mTimer - 1;
         s32 growScale = 0x1000;
@@ -357,44 +357,44 @@ s32 Keronpa::DrawObject() {
     return TRUE;
 }
 
-static inline const KeronpaFn &func_ov070_02176770_inline4() {
+inline const KeronpaFn &Keronpa::GetAdvanceFallFromReactToPlayerAttack() {
     return &Keronpa::AdvanceFall;
 }
 
-static inline const KeronpaFn &func_ov070_02176904_inline2() {
+inline const KeronpaFn &Keronpa::GetAdvanceShootSegmentFromDrawObject() {
     return &Keronpa::AdvanceShootSegment;
 }
 
-static inline const KeronpaFn &func_ov070_02176a58_inline1() {
+inline const KeronpaFn &Keronpa::GetAdvanceChaseFromAdvanceShootSegment() {
     return &Keronpa::AdvanceChase;
 }
 
-static inline const KeronpaFn &func_ov070_02176770_inline5() {
+inline const KeronpaFn &Keronpa::GetAdvanceFallFromReactToMovingPlayer() {
     return &Keronpa::AdvanceFall;
 }
 
-static inline const KeronpaFn &func_ov070_02176770_inline7() {
+inline const KeronpaFn &Keronpa::GetAdvanceFallFromReactToPowerThreeContact() {
     return &Keronpa::AdvanceFall;
 }
 
-static inline const KeronpaFn &func_ov070_02176770_inline3() {
+inline const KeronpaFn &Keronpa::GetAdvanceFallFromReactToProjectile() {
     return &Keronpa::AdvanceFall;
 }
 
-static inline const KeronpaFn &func_ov070_02176770_inline6() {
+inline const KeronpaFn &Keronpa::GetAdvanceFallFromReactToBlueShellSlide() {
     return &Keronpa::AdvanceFall;
 }
 
-static inline const KeronpaFn &func_ov070_02176808_inline3() {
+inline const KeronpaFn &Keronpa::GetAdvanceBurstFromResolveContactWithPlayer() {
     return &Keronpa::AdvanceBurst;
 }
 
-static inline const KeronpaFn &func_ov070_02176904_inline1() {
+inline const KeronpaFn &Keronpa::GetAdvanceShootSegmentFromAdvanceChase() {
     return &Keronpa::AdvanceShootSegment;
 }
 
 void Keronpa::ResolveContactWithPlayer(Collider *collider, ReactiveObject *otherObject) {
-    if (mCurrentFunc == func_ov070_02176808_inline3()) {
+    if (mCurrentFunc == GetAdvanceBurstFromResolveContactWithPlayer()) {
         if (func_ov070_0217606c_inline(otherObject)) {
             return;
         }
@@ -419,43 +419,43 @@ void Keronpa::ResolveContactWithPlayer(Collider *collider, ReactiveObject *other
 }
 
 void Keronpa::ReactToStomp() {
-    SetCurrentFunc(func_ov070_02176770_inline1(), 0);
+    SetCurrentFunc(GetAdvanceFallFromReactToStomp(), 0);
 }
 
 void Keronpa::ReactToEnemyContact() {
     ReactiveObject::ReactToEnemyContact();
     mBehaviorState = 0;
-    SetCurrentFunc(func_ov070_02176770_inline2(), 0);
+    SetCurrentFunc(GetAdvanceFallFromReactToEnemyContact(), 0);
 }
 
 void Keronpa::ReactToProjectile() {
     ReactiveObject::ReactToProjectile();
     mBehaviorState = 0;
-    SetCurrentFunc(func_ov070_02176770_inline3(), 0);
+    SetCurrentFunc(GetAdvanceFallFromReactToProjectile(), 0);
 }
 
 void Keronpa::ReactToPlayerAttack() {
     ReactiveObject::ReactToPlayerAttack();
     mBehaviorState = 0;
-    SetCurrentFunc(func_ov070_02176770_inline4(), 0);
+    SetCurrentFunc(GetAdvanceFallFromReactToPlayerAttack(), 0);
 }
 
 void Keronpa::ReactToMovingPlayer() {
     ReactiveObject::ReactToMovingPlayer();
     mBehaviorState = 0;
-    SetCurrentFunc(func_ov070_02176770_inline5(), 0);
+    SetCurrentFunc(GetAdvanceFallFromReactToMovingPlayer(), 0);
 }
 
 void Keronpa::ReactToBlueShellSlide() {
     ReactiveObject::ReactToBlueShellSlide();
     mBehaviorState = 0;
-    SetCurrentFunc(func_ov070_02176770_inline6(), 0);
+    SetCurrentFunc(GetAdvanceFallFromReactToBlueShellSlide(), 0);
 }
 
 void Keronpa::ReactToPowerThreeContact() {
     ReactiveObject::ReactToPowerThreeContact();
     mBehaviorState = 0;
-    SetCurrentFunc(func_ov070_02176770_inline7(), 0);
+    SetCurrentFunc(GetAdvanceFallFromReactToPowerThreeContact(), 0);
 }
 
 const ColliderParams gKeronpaColliderParams = {0, 0, 0x8000, 0x8000, 5, 0, 0x93, 0x402, 0, ResolveEnemyOrPlayerContact};

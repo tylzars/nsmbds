@@ -87,6 +87,11 @@ struct MultiFindCircleWindow {
     /* 0a */ u8 pad_0a[0xa];
 };
 
+class MultiFindScene;
+
+typedef void (MultiFindScene::*MultiFindSceneIndexFn)(s32);
+typedef void (MultiFindScene::*MultiFindSceneVoidNoArgFn)();
+
 class MultiFindScene : public LiveScene {
 public:
     MultiFindScene() {}
@@ -143,6 +148,28 @@ public:
     void AdvanceSecondsPiecesTouchAndPopups();
     void PlacePiecesAndAdvanceCurtains();
     void AdvanceStartTimerThenStartCurtains();
+    static MultiFindSceneIndexFn AdvanceCurtainToCenterTimedFunc();
+    static MultiFindSceneVoidNoArgFn AdvanceSecondsPiecesTouchAndPopupsFunc();
+    static MultiFindSceneIndexFn AdvanceCurtainBackToCenterFunc();
+    static MultiFindSceneIndexFn AdvanceMoveAtRandomAngleFunc();
+    static MultiFindSceneIndexFn AdvanceMoveSideToSideFunc();
+    static MultiFindSceneIndexFn AdvanceMoveAndReflectFunc();
+    static MultiFindSceneIndexFn AdvancePieceBlinkFunc();
+    static MultiFindSceneIndexFn ResetCircleWindowStartValueFunc();
+    static MultiFindSceneIndexFn DisableCircleWindowFunc();
+    static MultiFindSceneIndexFn AdvanceMoveHorizontalFunc();
+    static MultiFindSceneVoidNoArgFn PlacePiecesAndAdvanceCurtainsFunc();
+    static MultiFindSceneIndexFn AdvanceMoveVerticalFunc();
+    static MultiFindSceneIndexFn AdvanceCurtainMoveStepFunc();
+    static MultiFindSceneVoidNoArgFn AdvanceStartTimerThenStartCurtainsFunc();
+    static MultiFindSceneIndexFn AdvanceMoveAtFixedAngleFunc();
+    static MultiFindSceneIndexFn EnterMovementByPatternFunc();
+    static MultiFindSceneIndexFn AdvanceMoveAtKindAngleFunc();
+    static MultiFindSceneIndexFn StartCurtainSlideFunc();
+    static MultiFindSceneIndexFn ClearPieceVelocityFunc();
+    static MultiFindSceneIndexFn AdvanceCurtainToEdgeFunc();
+    static MultiFindSceneVoidNoArgFn AdvanceResultStateFunc();
+    static MultiFindSceneIndexFn GrowCircleWindowFunc();
 
     /* c0 */ EntriesAndCounters mEntriesAndCounters;
     /* 1bc */ MultiFindPenaltyPopup mPenaltyPopups[16];

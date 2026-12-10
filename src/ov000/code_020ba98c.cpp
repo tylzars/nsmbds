@@ -1187,342 +1187,315 @@ s32 GetRectPaletteIndex(u32 rectId) {
     return gBg1ScreenPaletteIndices[screenIndex];
 }
 
-static inline Bg3ScreenFn data_ov000_020c92e8_inline();
-static inline Bg3ScreenFn data_ov000_020c9138_inline();
-static inline Bg3ScreenFn data_ov000_020c9128_inline();
-static inline Bg3ScreenFn data_ov000_020c9130_inline();
-static inline Bg3ScreenFn data_ov000_020c9148_inline();
-static inline Bg3ScreenFn data_ov000_020c91c8_inline();
-static inline Bg3ScreenFn data_ov000_020c9150_inline();
-static inline Bg3ScreenFn data_ov000_020c92f0_inline();
-static inline Bg3ScreenFn data_ov000_020c9328_inline();
-static inline Bg3ScreenFn data_ov000_020c9158_inline();
-static inline Bg3ScreenFn data_ov000_020c9380_inline();
-static inline Bg3ScreenFn data_ov000_020c9378_inline();
-static inline Bg3ScreenFn data_ov000_020c9370_inline();
-static inline Bg3ScreenFn data_ov000_020c9368_inline();
-static inline Bg3ScreenFn data_ov000_020c9360_inline();
-static inline Bg3ScreenFn data_ov000_020c9358_inline();
-static inline Bg3ScreenFn data_ov000_020c9350_inline();
-static inline Bg3ScreenFn data_ov000_020c9348_inline();
-static inline Bg3ScreenFn data_ov000_020c9340_inline();
-static inline Bg3ScreenFn data_ov000_020c9338_inline();
-static inline Bg3ScreenFn data_ov000_020c9330_inline();
-static inline Bg3ScreenFn data_ov000_020c9320_inline();
-static inline Bg3ScreenFn data_ov000_020c9318_inline();
-static inline Bg3ScreenFn data_ov000_020c9310_inline();
-static inline Bg3ScreenFn data_ov000_020c9308_inline();
-static inline Bg3ScreenFn data_ov000_020c9300_inline();
-static inline Bg3ScreenFn data_ov000_020c92f8_inline();
-static inline Bg3ScreenFn data_ov000_020c91e8_inline();
-static inline Bg3ScreenFn data_ov000_020c91f0_inline();
-static inline Bg3ScreenFn data_ov000_020c92e0_inline();
-static inline Bg3ScreenFn data_ov000_020c92d8_inline();
-static inline Bg3ScreenFn data_ov000_020c92c8_inline();
-static inline Bg3ScreenFn data_ov000_020c92c0_inline();
-static inline Bg3ScreenFn data_ov000_020c92b8_inline();
-static inline Bg3ScreenFn data_ov000_020c92a8_inline();
-static inline Bg3ScreenFn data_ov000_020c92a0_inline();
-static inline Bg3ScreenFn data_ov000_020c9298_inline();
-static inline Bg3ScreenFn data_ov000_020c9290_inline();
-static inline Bg3ScreenFn data_ov000_020c9288_inline();
-static inline Bg3ScreenFn data_ov000_020c9280_inline();
-static inline Bg3ScreenFn data_ov000_020c9278_inline();
-static inline Bg3ScreenFn data_ov000_020c9270_inline();
-static inline Bg3ScreenFn data_ov000_020c9268_inline();
-static inline Bg3ScreenFn data_ov000_020c9260_inline();
-static inline Bg3ScreenFn data_ov000_020c9258_inline();
-static inline Bg3ScreenFn data_ov000_020c9250_inline();
-static inline Bg3ScreenFn data_ov000_020c9248_inline();
-static inline Bg3ScreenFn data_ov000_020c9240_inline();
-static inline Bg3ScreenFn data_ov000_020c9238_inline();
-static inline Bg3ScreenFn data_ov000_020c9230_inline();
-static inline Bg3ScreenFn data_ov000_020c9228_inline();
-static inline Bg3ScreenFn data_ov000_020c9220_inline();
-static inline Bg3ScreenFn data_ov000_020c9218_inline();
-static inline Bg3ScreenFn data_ov000_020c9210_inline();
-static inline Bg3ScreenFn data_ov000_020c9208_inline();
-static inline Bg3ScreenFn data_ov000_020c9200_inline();
-static inline Bg3ScreenFn data_ov000_020c91f8_inline();
-static inline Bg3ScreenFn data_ov000_020c9170_inline();
-static inline Bg3ScreenFn data_ov000_020c92d0_inline();
-static inline Bg3ScreenFn data_ov000_020c91e0_inline();
-static inline Bg3ScreenFn data_ov000_020c91d8_inline();
-static inline Bg3ScreenFn data_ov000_020c91d0_inline();
-static inline Bg3ScreenFn data_ov000_020c92b0_inline();
-static inline Bg3ScreenFn data_ov000_020c91c0_inline();
-static inline Bg3ScreenFn data_ov000_020c91b8_inline();
-static inline Bg3ScreenFn data_ov000_020c91b0_inline();
-static inline Bg3ScreenFn data_ov000_020c91a8_inline();
-static inline Bg3ScreenFn data_ov000_020c91a0_inline();
-static inline Bg3ScreenFn data_ov000_020c9198_inline();
-static inline Bg3ScreenFn data_ov000_020c9190_inline();
-static inline Bg3ScreenFn data_ov000_020c9188_inline();
-static inline Bg3ScreenFn data_ov000_020c9180_inline();
-static inline Bg3ScreenFn data_ov000_020c9178_inline();
-static inline Bg3ScreenFn data_ov000_020c9168_inline();
-static inline Bg3ScreenFn data_ov000_020c9160_inline();
-static inline Bg3ScreenFn data_ov000_020c9140_inline();
-
-static inline Bg3ScreenFn data_ov000_020c92e8_inline() {
+inline Bg3ScreenFn TileMapView::SetAllDisplayLayersForScreen47Func() {
     return &TileMapView::SetAllDisplayLayers;
 }
 u16 gSecondPaletteSizes[2] = {0xe0, 0xe0};
 u16 gFirstPaletteSizes[2] = {0xe0, 0xe0};
-static inline Bg3ScreenFn data_ov000_020c9138_inline() {
+inline Bg3ScreenFn TileMapView::SetAllDisplayLayersForScreen34Func() {
     return &TileMapView::SetAllDisplayLayers;
 }
-static inline Bg3ScreenFn data_ov000_020c9128_inline() {
+inline Bg3ScreenFn TileMapView::SetAllDisplayLayersForScreen72Func() {
     return &TileMapView::SetAllDisplayLayers;
 }
-static inline Bg3ScreenFn data_ov000_020c9130_inline() {
+inline Bg3ScreenFn TileMapView::SetAllDisplayLayersForScreen57Func() {
     return &TileMapView::SetAllDisplayLayers;
 }
-static inline Bg3ScreenFn data_ov000_020c9148_inline() {
+inline Bg3ScreenFn TileMapView::SetAllDisplayLayersForScreen33Func() {
     return &TileMapView::SetAllDisplayLayers;
 }
-static inline Bg3ScreenFn data_ov000_020c91c8_inline() {
+inline Bg3ScreenFn TileMapView::SetAllDisplayLayersForScreen51Func() {
     return &TileMapView::SetAllDisplayLayers;
 }
-static inline Bg3ScreenFn data_ov000_020c9150_inline() {
+inline Bg3ScreenFn TileMapView::SetAllDisplayLayersForScreen66Func() {
     return &TileMapView::SetAllDisplayLayers;
 }
-static inline Bg3ScreenFn data_ov000_020c92f0_inline() {
+inline Bg3ScreenFn TileMapView::SetAllDisplayLayersForScreen63Func() {
     return &TileMapView::SetAllDisplayLayers;
 }
 u16 gPaletteCycleIndices[4] = {0x11, 0x3, 0x4c, 0x0};
-static inline Bg3ScreenFn data_ov000_020c9328_inline() {
+inline Bg3ScreenFn TileMapView::SetAllDisplayLayersForScreen7Func() {
     return &TileMapView::SetAllDisplayLayers;
 }
-static inline Bg3ScreenFn data_ov000_020c9158_inline() {
+inline Bg3ScreenFn TileMapView::SetAllDisplayLayersForScreen65Func() {
     return &TileMapView::SetAllDisplayLayers;
 }
 u16 gSecondPaletteIndices[4] = {0x7, 0x1f, 0x4c, 0x0};
 u16 gFirstPaletteIndices[4] = {0x7, 0x1f, 0x4c, 0x0};
-static inline Bg3ScreenFn data_ov000_020c9380_inline() {
+inline Bg3ScreenFn TileMapView::SetAllDisplayLayersForScreen74Func() {
     return &TileMapView::SetAllDisplayLayers;
 }
-static inline Bg3ScreenFn data_ov000_020c9378_inline() {
+inline Bg3ScreenFn TileMapView::SetAllDisplayLayersForScreen38Func() {
     return &TileMapView::SetAllDisplayLayers;
 }
-static inline Bg3ScreenFn data_ov000_020c9370_inline() {
+inline Bg3ScreenFn TileMapView::SetAllDisplayLayersForScreen75Func() {
     return &TileMapView::SetAllDisplayLayers;
 }
-static inline Bg3ScreenFn data_ov000_020c9368_inline() {
+inline Bg3ScreenFn TileMapView::SetAllDisplayLayersForScreen71Func() {
     return &TileMapView::SetAllDisplayLayers;
 }
-static inline Bg3ScreenFn data_ov000_020c9360_inline() {
+inline Bg3ScreenFn TileMapView::SetAllDisplayLayersForScreen0Func() {
     return &TileMapView::SetAllDisplayLayers;
 }
-static inline Bg3ScreenFn data_ov000_020c9358_inline() {
+inline Bg3ScreenFn TileMapView::SetAllDisplayLayersForScreen1Func() {
     return &TileMapView::SetAllDisplayLayers;
 }
-static inline Bg3ScreenFn data_ov000_020c9350_inline() {
+inline Bg3ScreenFn TileMapView::SetAllDisplayLayersForScreen2Func() {
     return &TileMapView::SetAllDisplayLayers;
 }
-static inline Bg3ScreenFn data_ov000_020c9348_inline() {
+inline Bg3ScreenFn TileMapView::SetAllDisplayLayersForScreen3Func() {
     return &TileMapView::SetAllDisplayLayers;
 }
-static inline Bg3ScreenFn data_ov000_020c9340_inline() {
+inline Bg3ScreenFn TileMapView::SetAllDisplayLayersForScreen4Func() {
     return &TileMapView::SetAllDisplayLayers;
 }
-static inline Bg3ScreenFn data_ov000_020c9338_inline() {
+inline Bg3ScreenFn TileMapView::SetAllDisplayLayersForScreen5Func() {
     return &TileMapView::SetAllDisplayLayers;
 }
-static inline Bg3ScreenFn data_ov000_020c9330_inline() {
+inline Bg3ScreenFn TileMapView::SetAllDisplayLayersForScreen6Func() {
     return &TileMapView::SetAllDisplayLayers;
 }
 u32 gSecondPaletteTableFileIds[3] = {0x11b, 0x11c, 0x7a5};
-static inline Bg3ScreenFn data_ov000_020c9320_inline() {
+inline Bg3ScreenFn TileMapView::SetAllDisplayLayersForScreen8Func() {
     return &TileMapView::SetAllDisplayLayers;
 }
-static inline Bg3ScreenFn data_ov000_020c9318_inline() {
+inline Bg3ScreenFn TileMapView::SetAllDisplayLayersForScreen9Func() {
     return &TileMapView::SetAllDisplayLayers;
 }
-static inline Bg3ScreenFn data_ov000_020c9310_inline() {
+inline Bg3ScreenFn TileMapView::SetAllDisplayLayersForScreen10Func() {
     return &TileMapView::SetAllDisplayLayers;
 }
-static inline Bg3ScreenFn data_ov000_020c9308_inline() {
+inline Bg3ScreenFn TileMapView::SetAllDisplayLayersForScreen11Func() {
     return &TileMapView::SetAllDisplayLayers;
 }
-static inline Bg3ScreenFn data_ov000_020c9300_inline() {
+inline Bg3ScreenFn TileMapView::SetAllDisplayLayersForScreen12Func() {
     return &TileMapView::SetAllDisplayLayers;
 }
-static inline Bg3ScreenFn data_ov000_020c92f8_inline() {
+inline Bg3ScreenFn TileMapView::SetAllDisplayLayersForScreen13Func() {
     return &TileMapView::SetAllDisplayLayers;
 }
-static inline Bg3ScreenFn data_ov000_020c91e8_inline() {
+inline Bg3ScreenFn TileMapView::SetAllDisplayLayersForScreen70Func() {
     return &TileMapView::SetAllDisplayLayers;
 }
-static inline Bg3ScreenFn data_ov000_020c91f0_inline() {
+inline Bg3ScreenFn TileMapView::SetAllDisplayLayersForScreen44Func() {
     return &TileMapView::SetAllDisplayLayers;
 }
-static inline Bg3ScreenFn data_ov000_020c92e0_inline() {
+inline Bg3ScreenFn TileMapView::LoadThemeFilesAndResetBg3SequenceForScreen16Func() {
     return &TileMapView::LoadThemeFilesAndResetBg3Sequence;
 }
-static inline Bg3ScreenFn data_ov000_020c92d8_inline() {
+inline Bg3ScreenFn TileMapView::SetAllDisplayLayersForScreen17Func() {
     return &TileMapView::SetAllDisplayLayers;
 }
 u16 gPaletteCycleSizes[2] = {0x200, 0x200};
-static inline Bg3ScreenFn data_ov000_020c92c8_inline() {
+inline Bg3ScreenFn TileMapView::SetAllDisplayLayersForScreen19Func() {
     return &TileMapView::SetAllDisplayLayers;
 }
-static inline Bg3ScreenFn data_ov000_020c92c0_inline() {
+inline Bg3ScreenFn TileMapView::SetAllDisplayLayersForScreen20Func() {
     return &TileMapView::SetAllDisplayLayers;
 }
-static inline Bg3ScreenFn data_ov000_020c92b8_inline() {
+inline Bg3ScreenFn TileMapView::SetAllDisplayLayersForScreen21Func() {
     return &TileMapView::SetAllDisplayLayers;
 }
 Unk020c9388 gTileMapViewProcessRecord = {CreateTileMapViewProcess, 0x123012f, 0};
-static inline Bg3ScreenFn data_ov000_020c92a8_inline() {
+inline Bg3ScreenFn TileMapView::SetAllDisplayLayersForScreen23Func() {
     return &TileMapView::SetAllDisplayLayers;
 }
-static inline Bg3ScreenFn data_ov000_020c92a0_inline() {
+inline Bg3ScreenFn TileMapView::LoadThemeFilesAndResetBg3SequenceForScreen24Func() {
     return &TileMapView::LoadThemeFilesAndResetBg3Sequence;
 }
-static inline Bg3ScreenFn data_ov000_020c9298_inline() {
+inline Bg3ScreenFn TileMapView::LoadThemeFilesAndResetBg3SequenceForScreen25Func() {
     return &TileMapView::LoadThemeFilesAndResetBg3Sequence;
 }
-static inline Bg3ScreenFn data_ov000_020c9290_inline() {
+inline Bg3ScreenFn TileMapView::SetAllDisplayLayersForScreen26Func() {
     return &TileMapView::SetAllDisplayLayers;
 }
-static inline Bg3ScreenFn data_ov000_020c9288_inline() {
+inline Bg3ScreenFn TileMapView::SetAllDisplayLayersForScreen27Func() {
     return &TileMapView::SetAllDisplayLayers;
 }
-static inline Bg3ScreenFn data_ov000_020c9280_inline() {
+inline Bg3ScreenFn TileMapView::SetAllDisplayLayersForScreen28Func() {
     return &TileMapView::SetAllDisplayLayers;
 }
-static inline Bg3ScreenFn data_ov000_020c9278_inline() {
+inline Bg3ScreenFn TileMapView::SetAllDisplayLayersForScreen29Func() {
     return &TileMapView::SetAllDisplayLayers;
 }
-static inline Bg3ScreenFn data_ov000_020c9270_inline() {
+inline Bg3ScreenFn TileMapView::SetAllDisplayLayersForScreen73Func() {
     return &TileMapView::SetAllDisplayLayers;
 }
-static inline Bg3ScreenFn data_ov000_020c9268_inline() {
+inline Bg3ScreenFn TileMapView::LoadThemeFilesAndResetBg3SequenceForScreen15Func() {
     return &TileMapView::LoadThemeFilesAndResetBg3Sequence;
 }
-static inline Bg3ScreenFn data_ov000_020c9260_inline() {
+inline Bg3ScreenFn TileMapView::SetAllDisplayLayersForScreen31Func() {
     return &TileMapView::SetAllDisplayLayers;
 }
-static inline Bg3ScreenFn data_ov000_020c9258_inline() {
+inline Bg3ScreenFn TileMapView::SetAllDisplayLayersForScreen30Func() {
     return &TileMapView::SetAllDisplayLayers;
 }
-static inline Bg3ScreenFn data_ov000_020c9250_inline() {
+inline Bg3ScreenFn TileMapView::SetAllDisplayLayersForScreen68Func() {
     return &TileMapView::SetAllDisplayLayers;
 }
-static inline Bg3ScreenFn data_ov000_020c9248_inline() {
+inline Bg3ScreenFn TileMapView::SetAllDisplayLayersForScreen14Func() {
     return &TileMapView::SetAllDisplayLayers;
 }
-static inline Bg3ScreenFn data_ov000_020c9240_inline() {
+inline Bg3ScreenFn TileMapView::SetAllDisplayLayersForScreen36Func() {
     return &TileMapView::SetAllDisplayLayers;
 }
-static inline Bg3ScreenFn data_ov000_020c9238_inline() {
+inline Bg3ScreenFn TileMapView::SetAllDisplayLayersForScreen37Func() {
     return &TileMapView::SetAllDisplayLayers;
 }
-static inline Bg3ScreenFn data_ov000_020c9230_inline() {
+inline Bg3ScreenFn TileMapView::LoadThemeFilesAndResetBg3SequenceForScreen56Func() {
     return &TileMapView::LoadThemeFilesAndResetBg3Sequence;
 }
-static inline Bg3ScreenFn data_ov000_020c9228_inline() {
+inline Bg3ScreenFn TileMapView::SetAllDisplayLayersForScreen46Func() {
     return &TileMapView::SetAllDisplayLayers;
 }
-static inline Bg3ScreenFn data_ov000_020c9220_inline() {
+inline Bg3ScreenFn TileMapView::SetAllDisplayLayersForScreen40Func() {
     return &TileMapView::SetAllDisplayLayers;
 }
-static inline Bg3ScreenFn data_ov000_020c9218_inline() {
+inline Bg3ScreenFn TileMapView::SetAllDisplayLayersForScreen41Func() {
     return &TileMapView::SetAllDisplayLayers;
 }
-static inline Bg3ScreenFn data_ov000_020c9210_inline() {
+inline Bg3ScreenFn TileMapView::SetAllDisplayLayersForScreen42Func() {
     return &TileMapView::SetAllDisplayLayers;
 }
-static inline Bg3ScreenFn data_ov000_020c9208_inline() {
+inline Bg3ScreenFn TileMapView::SetAllDisplayLayersForScreen43Func() {
     return &TileMapView::SetAllDisplayLayers;
 }
-static inline Bg3ScreenFn data_ov000_020c9200_inline() {
+inline Bg3ScreenFn TileMapView::SetAllDisplayLayersForScreen62Func() {
     return &TileMapView::SetAllDisplayLayers;
 }
-static inline Bg3ScreenFn data_ov000_020c91f8_inline() {
+inline Bg3ScreenFn TileMapView::SetAllDisplayLayersForScreen45Func() {
     return &TileMapView::SetAllDisplayLayers;
 }
-static inline Bg3ScreenFn data_ov000_020c9170_inline() {
+inline Bg3ScreenFn TileMapView::SetAllDisplayLayersForScreen69Func() {
     return &TileMapView::SetAllDisplayLayers;
 }
-static inline Bg3ScreenFn data_ov000_020c92d0_inline() {
+inline Bg3ScreenFn TileMapView::SetAllDisplayLayersForScreen18Func() {
     return &TileMapView::SetAllDisplayLayers;
 }
-static inline Bg3ScreenFn data_ov000_020c91e0_inline() {
+inline Bg3ScreenFn TileMapView::SetAllDisplayLayersForScreen48Func() {
     return &TileMapView::SetAllDisplayLayers;
 }
-static inline Bg3ScreenFn data_ov000_020c91d8_inline() {
+inline Bg3ScreenFn TileMapView::SetAllDisplayLayersForScreen49Func() {
     return &TileMapView::SetAllDisplayLayers;
 }
-static inline Bg3ScreenFn data_ov000_020c91d0_inline() {
+inline Bg3ScreenFn TileMapView::SetAllDisplayLayersForScreen50Func() {
     return &TileMapView::SetAllDisplayLayers;
 }
-static inline Bg3ScreenFn data_ov000_020c92b0_inline() {
+inline Bg3ScreenFn TileMapView::LoadThemeFilesAndResetBg3SequenceForScreen22Func() {
     return &TileMapView::LoadThemeFilesAndResetBg3Sequence;
 }
-static inline Bg3ScreenFn data_ov000_020c91c0_inline() {
+inline Bg3ScreenFn TileMapView::SetAllDisplayLayersForScreen52Func() {
     return &TileMapView::SetAllDisplayLayers;
 }
-static inline Bg3ScreenFn data_ov000_020c91b8_inline() {
+inline Bg3ScreenFn TileMapView::SetAllDisplayLayersForScreen53Func() {
     return &TileMapView::SetAllDisplayLayers;
 }
-static inline Bg3ScreenFn data_ov000_020c91b0_inline() {
+inline Bg3ScreenFn TileMapView::SetAllDisplayLayersForScreen54Func() {
     return &TileMapView::SetAllDisplayLayers;
 }
-static inline Bg3ScreenFn data_ov000_020c91a8_inline() {
+inline Bg3ScreenFn TileMapView::SetAllDisplayLayersForScreen67Func() {
     return &TileMapView::SetAllDisplayLayers;
 }
-static inline Bg3ScreenFn data_ov000_020c91a0_inline() {
+inline Bg3ScreenFn TileMapView::SetAllDisplayLayersForScreen55Func() {
     return &TileMapView::SetAllDisplayLayers;
 }
-static inline Bg3ScreenFn data_ov000_020c9198_inline() {
+inline Bg3ScreenFn TileMapView::SetAllDisplayLayersForScreen35Func() {
     return &TileMapView::SetAllDisplayLayers;
 }
-static inline Bg3ScreenFn data_ov000_020c9190_inline() {
+inline Bg3ScreenFn TileMapView::SetAllDisplayLayersForScreen58Func() {
     return &TileMapView::SetAllDisplayLayers;
 }
-static inline Bg3ScreenFn data_ov000_020c9188_inline() {
+inline Bg3ScreenFn TileMapView::SetAllDisplayLayersForScreen59Func() {
     return &TileMapView::SetAllDisplayLayers;
 }
-static inline Bg3ScreenFn data_ov000_020c9180_inline() {
+inline Bg3ScreenFn TileMapView::SetAllDisplayLayersForScreen61Func() {
     return &TileMapView::SetAllDisplayLayers;
 }
-static inline Bg3ScreenFn data_ov000_020c9178_inline() {
+inline Bg3ScreenFn TileMapView::SetAllDisplayLayersForScreen60Func() {
     return &TileMapView::SetAllDisplayLayers;
 }
-static inline Bg3ScreenFn data_ov000_020c9168_inline() {
+inline Bg3ScreenFn TileMapView::SetAllDisplayLayersForScreen39Func() {
     return &TileMapView::SetAllDisplayLayers;
 }
 Bg3ScreenFn gBg3ScreenResetHandlers[76] = {
-    data_ov000_020c9360_inline(), data_ov000_020c9358_inline(), data_ov000_020c9350_inline(),
-    data_ov000_020c9348_inline(), data_ov000_020c9340_inline(), data_ov000_020c9338_inline(),
-    data_ov000_020c9330_inline(), data_ov000_020c9328_inline(), data_ov000_020c9320_inline(),
-    data_ov000_020c9318_inline(), data_ov000_020c9310_inline(), data_ov000_020c9308_inline(),
-    data_ov000_020c9300_inline(), data_ov000_020c92f8_inline(), data_ov000_020c9248_inline(),
-    data_ov000_020c9268_inline(), data_ov000_020c92e0_inline(), data_ov000_020c92d8_inline(),
-    data_ov000_020c92d0_inline(), data_ov000_020c92c8_inline(), data_ov000_020c92c0_inline(),
-    data_ov000_020c92b8_inline(), data_ov000_020c92b0_inline(), data_ov000_020c92a8_inline(),
-    data_ov000_020c92a0_inline(), data_ov000_020c9298_inline(), data_ov000_020c9290_inline(),
-    data_ov000_020c9288_inline(), data_ov000_020c9280_inline(), data_ov000_020c9278_inline(),
-    data_ov000_020c9258_inline(), data_ov000_020c9260_inline(), data_ov000_020c9140_inline(),
-    data_ov000_020c9148_inline(), data_ov000_020c9138_inline(), data_ov000_020c9198_inline(),
-    data_ov000_020c9240_inline(), data_ov000_020c9238_inline(), data_ov000_020c9378_inline(),
-    data_ov000_020c9168_inline(), data_ov000_020c9220_inline(), data_ov000_020c9218_inline(),
-    data_ov000_020c9210_inline(), data_ov000_020c9208_inline(), data_ov000_020c91f0_inline(),
-    data_ov000_020c91f8_inline(), data_ov000_020c9228_inline(), data_ov000_020c92e8_inline(),
-    data_ov000_020c91e0_inline(), data_ov000_020c91d8_inline(), data_ov000_020c91d0_inline(),
-    data_ov000_020c91c8_inline(), data_ov000_020c91c0_inline(), data_ov000_020c91b8_inline(),
-    data_ov000_020c91b0_inline(), data_ov000_020c91a0_inline(), data_ov000_020c9230_inline(),
-    data_ov000_020c9130_inline(), data_ov000_020c9190_inline(), data_ov000_020c9188_inline(),
-    data_ov000_020c9178_inline(), data_ov000_020c9180_inline(), data_ov000_020c9200_inline(),
-    data_ov000_020c92f0_inline(), data_ov000_020c9160_inline(), data_ov000_020c9158_inline(),
-    data_ov000_020c9150_inline(), data_ov000_020c91a8_inline(), data_ov000_020c9250_inline(),
-    data_ov000_020c9170_inline(), data_ov000_020c91e8_inline(), data_ov000_020c9368_inline(),
-    data_ov000_020c9128_inline(), data_ov000_020c9270_inline(), data_ov000_020c9380_inline(),
-    data_ov000_020c9370_inline(),
+    TileMapView::SetAllDisplayLayersForScreen0Func(),
+    TileMapView::SetAllDisplayLayersForScreen1Func(),
+    TileMapView::SetAllDisplayLayersForScreen2Func(),
+    TileMapView::SetAllDisplayLayersForScreen3Func(),
+    TileMapView::SetAllDisplayLayersForScreen4Func(),
+    TileMapView::SetAllDisplayLayersForScreen5Func(),
+    TileMapView::SetAllDisplayLayersForScreen6Func(),
+    TileMapView::SetAllDisplayLayersForScreen7Func(),
+    TileMapView::SetAllDisplayLayersForScreen8Func(),
+    TileMapView::SetAllDisplayLayersForScreen9Func(),
+    TileMapView::SetAllDisplayLayersForScreen10Func(),
+    TileMapView::SetAllDisplayLayersForScreen11Func(),
+    TileMapView::SetAllDisplayLayersForScreen12Func(),
+    TileMapView::SetAllDisplayLayersForScreen13Func(),
+    TileMapView::SetAllDisplayLayersForScreen14Func(),
+    TileMapView::LoadThemeFilesAndResetBg3SequenceForScreen15Func(),
+    TileMapView::LoadThemeFilesAndResetBg3SequenceForScreen16Func(),
+    TileMapView::SetAllDisplayLayersForScreen17Func(),
+    TileMapView::SetAllDisplayLayersForScreen18Func(),
+    TileMapView::SetAllDisplayLayersForScreen19Func(),
+    TileMapView::SetAllDisplayLayersForScreen20Func(),
+    TileMapView::SetAllDisplayLayersForScreen21Func(),
+    TileMapView::LoadThemeFilesAndResetBg3SequenceForScreen22Func(),
+    TileMapView::SetAllDisplayLayersForScreen23Func(),
+    TileMapView::LoadThemeFilesAndResetBg3SequenceForScreen24Func(),
+    TileMapView::LoadThemeFilesAndResetBg3SequenceForScreen25Func(),
+    TileMapView::SetAllDisplayLayersForScreen26Func(),
+    TileMapView::SetAllDisplayLayersForScreen27Func(),
+    TileMapView::SetAllDisplayLayersForScreen28Func(),
+    TileMapView::SetAllDisplayLayersForScreen29Func(),
+    TileMapView::SetAllDisplayLayersForScreen30Func(),
+    TileMapView::SetAllDisplayLayersForScreen31Func(),
+    TileMapView::SetAllDisplayLayersForScreen32Func(),
+    TileMapView::SetAllDisplayLayersForScreen33Func(),
+    TileMapView::SetAllDisplayLayersForScreen34Func(),
+    TileMapView::SetAllDisplayLayersForScreen35Func(),
+    TileMapView::SetAllDisplayLayersForScreen36Func(),
+    TileMapView::SetAllDisplayLayersForScreen37Func(),
+    TileMapView::SetAllDisplayLayersForScreen38Func(),
+    TileMapView::SetAllDisplayLayersForScreen39Func(),
+    TileMapView::SetAllDisplayLayersForScreen40Func(),
+    TileMapView::SetAllDisplayLayersForScreen41Func(),
+    TileMapView::SetAllDisplayLayersForScreen42Func(),
+    TileMapView::SetAllDisplayLayersForScreen43Func(),
+    TileMapView::SetAllDisplayLayersForScreen44Func(),
+    TileMapView::SetAllDisplayLayersForScreen45Func(),
+    TileMapView::SetAllDisplayLayersForScreen46Func(),
+    TileMapView::SetAllDisplayLayersForScreen47Func(),
+    TileMapView::SetAllDisplayLayersForScreen48Func(),
+    TileMapView::SetAllDisplayLayersForScreen49Func(),
+    TileMapView::SetAllDisplayLayersForScreen50Func(),
+    TileMapView::SetAllDisplayLayersForScreen51Func(),
+    TileMapView::SetAllDisplayLayersForScreen52Func(),
+    TileMapView::SetAllDisplayLayersForScreen53Func(),
+    TileMapView::SetAllDisplayLayersForScreen54Func(),
+    TileMapView::SetAllDisplayLayersForScreen55Func(),
+    TileMapView::LoadThemeFilesAndResetBg3SequenceForScreen56Func(),
+    TileMapView::SetAllDisplayLayersForScreen57Func(),
+    TileMapView::SetAllDisplayLayersForScreen58Func(),
+    TileMapView::SetAllDisplayLayersForScreen59Func(),
+    TileMapView::SetAllDisplayLayersForScreen60Func(),
+    TileMapView::SetAllDisplayLayersForScreen61Func(),
+    TileMapView::SetAllDisplayLayersForScreen62Func(),
+    TileMapView::SetAllDisplayLayersForScreen63Func(),
+    TileMapView::SetAllDisplayLayersForScreen64Func(),
+    TileMapView::SetAllDisplayLayersForScreen65Func(),
+    TileMapView::SetAllDisplayLayersForScreen66Func(),
+    TileMapView::SetAllDisplayLayersForScreen67Func(),
+    TileMapView::SetAllDisplayLayersForScreen68Func(),
+    TileMapView::SetAllDisplayLayersForScreen69Func(),
+    TileMapView::SetAllDisplayLayersForScreen70Func(),
+    TileMapView::SetAllDisplayLayersForScreen71Func(),
+    TileMapView::SetAllDisplayLayersForScreen72Func(),
+    TileMapView::SetAllDisplayLayersForScreen73Func(),
+    TileMapView::SetAllDisplayLayersForScreen74Func(),
+    TileMapView::SetAllDisplayLayersForScreen75Func(),
 };
-static inline Bg3ScreenFn data_ov000_020c9160_inline() {
+inline Bg3ScreenFn TileMapView::SetAllDisplayLayersForScreen64Func() {
     return &TileMapView::SetAllDisplayLayers;
 }
 u32 gFirstPaletteTableFileIds[3] = {0x118, 0x119, 0x7a5};
@@ -1532,7 +1505,7 @@ u8 gBg1ScreenPaletteIndices[76] = {0x0, 0x1, 0x0, 0x1, 0x0, 0x0, 0x0, 0x2, 0x0, 
                                    0x0, 0x0, 0x0, 0x1, 0x1, 0x2, 0x2, 0x1, 0x0, 0x0, 0x0, 0x0, 0x0, 0x1, 0x0, 0x1,
                                    0x0, 0x1, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x1, 0x0, 0x0, 0x1, 0x0, 0x0,
                                    0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x1, 0x0, 0x0};
-static inline Bg3ScreenFn data_ov000_020c9140_inline() {
+inline Bg3ScreenFn TileMapView::SetAllDisplayLayersForScreen32Func() {
     return &TileMapView::SetAllDisplayLayers;
 }
 u32 gBg3ScreenFileIds[76] = {

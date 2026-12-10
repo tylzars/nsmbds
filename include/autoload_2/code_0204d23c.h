@@ -4,6 +4,7 @@
 #include "autoload_2/process_kinds.h"
 #include "autoload_2/code_02043380.h"
 #include "autoload_2/code_0204d428.h"
+#include "itcm/code_01ffd0b0.h"
 
 class Heap;
 
@@ -93,6 +94,12 @@ public:
     s32 RunDrawPass();
     s32 RunCreatePass();
     void RunCreateOrQueue();
+    static Unk01ffd524FnA TryInitOnCreateFunc();
+    static Unk01ffd524FnA TryPassCreateGateFunc();
+    static Unk01ffd524FnB ProcessCreateResultFunc();
+    static Unk01ffd524FnA ReleaseFunc();
+    static Unk01ffd524FnA TryPassDeleteGateFunc();
+    static Unk01ffd524FnB ProcessDeleteResultFunc();
     Process *GetParent();
     void RequestEnd();
     void func_ov010_020d823c(void *creatorId);

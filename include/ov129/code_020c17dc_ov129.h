@@ -48,6 +48,18 @@ public:
     void RefreshSpeedsAddingToSquared(s32 squaredIncrease);
     void RefreshSpeedsFromSquared(s32 speedSquared);
     BOOL TryInitArray(s32 objectCount);
+    const MultiRibbonCharacterFn &GetAdvanceRisingMoveFromAdvanceFallingMove();
+    const MultiRibbonCharacterFn &GetAdvanceTimerThenShowAndLaunchFromStartImpulseMoveWithEmitters();
+    static const MultiRibbonCharacterFn &GetClearPosYFromAddObjectAndStartTimer();
+    const MultiRibbonCharacterFn &GetAdvanceRisingMoveFromStartImpulseMove();
+    const MultiRibbonCharacterFn &GetAdvanceFallingMoveFromStartLaunchAlternatingSide();
+    static const MultiRibbonCharacterFn &GetClearPosYFromDoesEveryObjectHaveClearPosYHandler();
+    const MultiRibbonCharacterFn &GetClearPosYFromResetToStart();
+    const MultiRibbonCharacterFn &GetAdvanceFallingMoveFromStartFallingMove();
+    const MultiRibbonCharacterFn &GetAdvanceFallOutFunc();
+    const MultiRibbonCharacterFn &GetAdvanceTimerThenLaunchAtRandomXFunc();
+    const MultiRibbonCharacterFn &GetAdvanceTimerThenShowAndLaunchFromStartTimerBeforeShowAndLaunch();
+    const MultiRibbonCharacterFn &GetAdvanceRisingMoveWithFrameSoundsFunc();
 
     /* 20 */ Vector mPos;
     /* 30 */ Vector mPrevPos;

@@ -31,111 +31,111 @@ s32 gMultiChainSceneArchiveSlotList[2] = {0x10, 0x2f};
 s32 gMultiChainCount = 3;
 KindTableRecord gMultiChainSceneRecord = {
     {CreateMultiChainScene, 0x166, 0x166}, 1, 0xe, gMultiChainSceneArchiveSlotList};
-static inline const MultiChainFn &data_ov129_02119d7c_inline() {
+inline const MultiChainFn &MultiChain::GetAdvanceReactionStartTimerThenReactFromDrawSegments() {
     return &MultiChain::AdvanceReactionStartTimerThenReact;
 }
 
-static inline const MultiChainFn &data_ov129_02119d8c_inline() {
+inline const MultiChainFn &MultiChain::GetAdvanceReactionStartTimerThenReactFromComputeSegmentDrawArg() {
     return &MultiChain::AdvanceReactionStartTimerThenReact;
 }
 
-static inline const MultiChainFn &data_ov129_02119e14_inline() {
+inline const MultiChainFn &MultiChain::GetAdvanceReactionStartTimerThenShrinkFromStartShrinkOrHeadBlinkAfterMiss() {
     return &MultiChain::AdvanceReactionStartTimerThenShrink;
 }
 
-static inline const MultiChainSceneFn &data_ov129_02119e0c_inline() {
+inline const MultiChainSceneFn &MultiChainScene::GetNopTargetUntouchedHandlerFromEnterNopTargetUntouchedHandler() {
     return &MultiChainScene::NopTargetUntouchedHandler;
 }
 
-static inline const MultiChainFn &data_ov129_02119ddc_inline() {
+inline const MultiChainFn &MultiChain::GetAdvanceHeadAngleToTargetAngleFromTryTargetChainTouchByPlayer() {
     return &MultiChain::AdvanceHeadAngleToTargetAngle;
 }
 
-static inline const MultiChainSceneFn &data_ov129_02119dfc_inline() {
+inline const MultiChainSceneFn &MultiChainScene::GetAdvanceStartTimerThenEnterTouchFromInitChainsAndTarget() {
     return &MultiChainScene::AdvanceStartTimerThenEnterTouch;
 }
 
-static inline const MultiChainSceneFn &data_ov129_02119df4_inline() {
+inline const MultiChainSceneFn &MultiChainScene::GetAdvanceTouchOrCountdownFromEnterTouch() {
     return &MultiChainScene::AdvanceTouchOrCountdown;
 }
 
-static inline const MultiChainSceneFn &data_ov129_02119dec_inline() {
+inline const MultiChainSceneFn &MultiChainScene::GetNopHandlerFromEnterNopHandler() {
     return &MultiChainScene::NopHandler;
 }
 
-static inline const MultiChainSceneFn &data_ov129_02119de4_inline() {
+inline const MultiChainSceneFn &MultiChainScene::GetAdvanceRevealThenEnterByTouchFromEnterReveal() {
     return &MultiChainScene::AdvanceRevealThenEnterByTouch;
 }
 
-static inline const MultiChainFn &data_ov129_02119d6c_inline() {
+inline const MultiChainFn &MultiChain::GetAdvanceHeadAngleAndBlinkFromStartShrinkOrHeadBlinkAfterMiss() {
     return &MultiChain::AdvanceHeadAngleAndBlink;
 }
 
-static inline const MultiChainSceneFn &data_ov129_02119dd4_inline() {
+inline const MultiChainSceneFn &MultiChainScene::GetAdvanceTouchOrCountdownFromDrawObject() {
     return &MultiChainScene::AdvanceTouchOrCountdown;
 }
 
-static inline const MultiChainSceneFn &data_ov129_02119dcc_inline() {
+inline const MultiChainSceneFn &MultiChainScene::GetAdvanceRevealThenEnterByTouchFromDrawObject() {
     return &MultiChainScene::AdvanceRevealThenEnterByTouch;
 }
 
-static inline const MultiChainSceneFn &data_ov129_02119dc4_inline() {
+inline const MultiChainSceneFn &MultiChainScene::GetNopHandlerFromDrawObject() {
     return &MultiChainScene::NopHandler;
 }
 
-static inline const MultiChainFn &data_ov129_02119d5c_inline() {
+inline const MultiChainFn &MultiChain::GetAdvanceHeadAngleAndBlinkFromStartShrinkOrHeadBlink() {
     return &MultiChain::AdvanceHeadAngleAndBlink;
 }
 
-static inline const MultiChainSceneFn &data_ov129_02119db4_inline() {
+inline const MultiChainSceneFn &MultiChainScene::GetAdvanceStartTimerThenEnterTouchFromDrawObject() {
     return &MultiChainScene::AdvanceStartTimerThenEnterTouch;
 }
 
-static inline const MultiChainFn &data_ov129_02119dac_inline() {
+inline const MultiChainFn &MultiChain::GetAdvanceHeadAngleToTargetAngleFromInitAtAlternatingSide() {
     return &MultiChain::AdvanceHeadAngleToTargetAngle;
 }
 
-static inline const MultiChainFn &data_ov129_02119da4_inline() {
+inline const MultiChainFn &MultiChain::GetWrapRandomRowAtEdgesFunc() {
     return &MultiChain::WrapRandomRowAtEdges;
 }
 
-static inline const MultiChainFn &data_ov129_02119d54_inline() {
+inline const MultiChainFn &MultiChain::GetAdvanceMoveThenShrinkFunc() {
     return &MultiChain::AdvanceMoveThenShrink;
 }
 
-static inline const MultiChainFn &data_ov129_02119d84_inline() {
+inline const MultiChainFn &MultiChain::GetAdvanceReactionStartTimerThenShrinkFromComputeSegmentDrawArg() {
     return &MultiChain::AdvanceReactionStartTimerThenShrink;
 }
 
-static inline const MultiChainFn &data_ov129_02119d94_inline() {
+inline const MultiChainFn &MultiChain::GetAdvanceHeadAngleToTargetAngleFromStartShrinkOrHeadBlinkAfterMiss() {
     return &MultiChain::AdvanceHeadAngleToTargetAngle;
 }
 
-static inline const MultiChainSceneFn &data_ov129_02119dbc_inline() {
+inline const MultiChainSceneFn &MultiChainScene::GetNopTargetUntouchedHandlerFromDrawObject() {
     return &MultiChainScene::NopTargetUntouchedHandler;
 }
 
-static inline const MultiChainFn &data_ov129_02119e04_inline() {
+inline const MultiChainFn &MultiChain::GetAdvanceReactionStartTimerThenReactFromStartShrinkOrHeadBlinkAfterMiss() {
     return &MultiChain::AdvanceReactionStartTimerThenReact;
 }
 
-static inline const MultiChainFn &data_ov129_02119d74_inline() {
+inline const MultiChainFn &MultiChain::GetAdvanceHeadAngleToTargetAngleFromAdvanceHeadAngleAndBlink() {
     return &MultiChain::AdvanceHeadAngleToTargetAngle;
 }
 
-static inline const MultiChainFn &data_ov129_02119d3c_inline() {
+inline const MultiChainFn &MultiChain::GetAdvanceHeadAngleToTargetAngleFromAdvanceWaveAngle() {
     return &MultiChain::AdvanceHeadAngleToTargetAngle;
 }
 
-static inline const MultiChainFn &data_ov129_02119d64_inline() {
+inline const MultiChainFn &MultiChain::GetAdvanceHeadAngleToTargetAngleFromStartShrinkOrHeadBlink() {
     return &MultiChain::AdvanceHeadAngleToTargetAngle;
 }
 
-static inline const MultiChainFn &data_ov129_02119d44_inline() {
+inline const MultiChainFn &MultiChain::GetWrapRowAtEdgesFunc() {
     return &MultiChain::WrapRowAtEdges;
 }
 
-static inline const MultiChainFn &data_ov129_02119d4c_inline() {
+inline const MultiChainFn &MultiChain::GetAdvanceTargetAngleToRandomPointFunc() {
     return &MultiChain::AdvanceTargetAngleToRandomPoint;
 }
 
@@ -308,7 +308,7 @@ void MultiChainScene::InitChainsAndTarget() {
     }
 
     mIsTargetTouched = 0;
-    mHandlerFunc = data_ov129_02119dfc_inline();
+    mHandlerFunc = GetAdvanceStartTimerThenEnterTouchFromInitChainsAndTarget();
 }
 
 void MultiChainScene::AdvanceStartTimerThenEnterTouch() {
@@ -319,7 +319,7 @@ void MultiChainScene::AdvanceStartTimerThenEnterTouch() {
 
 void MultiChainScene::EnterTouch() {
     mTimer = 1200;
-    mHandlerFunc = data_ov129_02119df4_inline();
+    mHandlerFunc = GetAdvanceTouchOrCountdownFromEnterTouch();
 }
 
 BOOL MultiChainScene::TryTargetChainTouchByPlayer(s32 playerIndex) {
@@ -336,7 +336,8 @@ BOOL MultiChainScene::TryTargetChainTouchByPlayer(s32 playerIndex) {
             } else {
                 StartSound2(NCS_SE_VS_RIVAL_POINT);
             }
-            if (mTargetChain->mHandlerFunc == data_ov129_02119ddc_inline()) {
+            if (mTargetChain->mHandlerFunc ==
+                MultiChain::GetAdvanceHeadAngleToTargetAngleFromTryTargetChainTouchByPlayer()) {
                 StartSound2(NCS_SE_MGS_HNIKO);
             } else {
                 StartSound2(NCS_SE_MGS_HNIKORI);
@@ -405,7 +406,7 @@ void MultiChainScene::EnterReveal() {
     } else {
         mTimer = 228;
     }
-    mHandlerFunc = data_ov129_02119de4_inline();
+    mHandlerFunc = GetAdvanceRevealThenEnterByTouchFromEnterReveal();
 }
 
 void MultiChainScene::AdvanceRevealThenEnterByTouch() {
@@ -434,13 +435,13 @@ void MultiChainScene::AdvanceRevealThenEnterByTouch() {
 }
 
 void MultiChainScene::EnterNopHandler() {
-    mHandlerFunc = data_ov129_02119dec_inline();
+    mHandlerFunc = GetNopHandlerFromEnterNopHandler();
 }
 
 void MultiChainScene::NopHandler() {}
 
 void MultiChainScene::EnterNopTargetUntouchedHandler() {
-    mHandlerFunc = data_ov129_02119e0c_inline();
+    mHandlerFunc = GetNopTargetUntouchedHandlerFromEnterNopTargetUntouchedHandler();
 }
 
 void MultiChainScene::NopTargetUntouchedHandler() {}
@@ -464,11 +465,11 @@ s32 MultiChainScene::DrawObject() {
     mEntriesAndCounters.DrawEntriesAndCounters();
     PTR_AT(LivePool, this, 0xd44)->DrawLiveItems();
     PTR_AT(LivePool, this, 0xe50)->DrawLiveItems();
-    if (mHandlerFunc == data_ov129_02119dd4_inline()) {
+    if (mHandlerFunc == GetAdvanceTouchOrCountdownFromDrawObject()) {
         for (s32 i = 0; i < gMultiChainCount; i++) {
             mChains[i].DrawSegments();
         }
-    } else if (mHandlerFunc == data_ov129_02119dcc_inline()) {
+    } else if (mHandlerFunc == GetAdvanceRevealThenEnterByTouchFromDrawObject()) {
         if ((mIsTargetTouched != 0 && mTimer < 90) || (mIsTargetTouched == 0 && mTimer < 138)) {
             mTargetChain->DrawSegments();
         } else {
@@ -476,11 +477,12 @@ s32 MultiChainScene::DrawObject() {
                 mChains[i].DrawSegments();
             }
         }
-    } else if (mHandlerFunc == data_ov129_02119dc4_inline() || mHandlerFunc == data_ov129_02119dbc_inline()) {
+    } else if (mHandlerFunc == GetNopHandlerFromDrawObject() ||
+               mHandlerFunc == GetNopTargetUntouchedHandlerFromDrawObject()) {
         mTargetChain->DrawSegments();
     }
     mTargetChain->DrawSegmentsInRow();
-    if (mHandlerFunc != data_ov129_02119db4_inline()) {
+    if (mHandlerFunc != GetAdvanceStartTimerThenEnterTouchFromDrawObject()) {
         DrawMatrixEntryOnUpperAsIs(gMultiEntryLists[3], 128, 16, NULL);
         DrawFourDigitNumberWithMatrix(128, 40, mSecondsRemaining, 1, 0, 2048, 0, 0);
     }
@@ -560,7 +562,7 @@ void MultiChain::InitAtAlternatingSide(s32 chainIndex) {
     mSegmentAngle[0] = mTargetAngle - 8192;
     Rotate(headOffset, mSegmentAngle[0]);
     func_ov129_020e2288_inline(&mSegmentPos[0], ComputeSum(mSegmentPos[1], &headOffset.mX));
-    mHandlerFunc = data_ov129_02119dac_inline();
+    mHandlerFunc = GetAdvanceHeadAngleToTargetAngleFromInitAtAlternatingSide();
     mMoveHandlerFunc = mHandlerFunc;
 }
 
@@ -600,7 +602,7 @@ void MultiChain::InitRowWithRandomTargetAngle(s32 chainIndex) {
     RefreshSegmentsFromAnchor();
     mPlayingSoundId = 0;
     mSoundId = 367;
-    mHandlerFunc = data_ov129_02119da4_inline();
+    mHandlerFunc = GetWrapRandomRowAtEdgesFunc();
     mMoveHandlerFunc = mHandlerFunc;
 }
 
@@ -630,7 +632,7 @@ void MultiChain::InitRandomPositions(s32 chainIndex) {
     mTimer = 30;
     mPlayingSoundId = 0;
     mSoundId = 367;
-    mHandlerFunc = data_ov129_02119d4c_inline();
+    mHandlerFunc = GetAdvanceTargetAngleToRandomPointFunc();
     mMoveHandlerFunc = mHandlerFunc;
 }
 
@@ -714,7 +716,7 @@ void MultiChain::InitInThreeColumnGrid(s32 chainIndex) {
     RefreshSegmentsFromAnchor();
     mPlayingSoundId = 0;
     mSoundId = 367;
-    mHandlerFunc = data_ov129_02119d44_inline();
+    mHandlerFunc = GetWrapRowAtEdgesFunc();
     mMoveHandlerFunc = mHandlerFunc;
 }
 
@@ -943,7 +945,8 @@ s32 MultiChain::ComputeSegmentDrawArg(s32 segmentIndex) {
         } else if (reactionTimeLeft > 0) {
             drawArg = 4;
         }
-    } else if (mHandlerFunc == data_ov129_02119d8c_inline() || mHandlerFunc == data_ov129_02119d84_inline()) {
+    } else if (mHandlerFunc == GetAdvanceReactionStartTimerThenReactFromComputeSegmentDrawArg() ||
+               mHandlerFunc == GetAdvanceReactionStartTimerThenShrinkFromComputeSegmentDrawArg()) {
         s16 reactionStartTimerValue = mReactionStartTimer;
         if (reactionStartTimerValue < 16) {
             drawArg = 5;
@@ -968,38 +971,38 @@ void MultiChain::ResetAfterReaction() {
 }
 
 void MultiChain::StartShrinkOrHeadBlink() {
-    if (mHandlerFunc == data_ov129_02119d64_inline()) {
+    if (mHandlerFunc == GetAdvanceHeadAngleToTargetAngleFromStartShrinkOrHeadBlink()) {
         mIsReacting = 0;
         mTimer = 96;
         if (mIsSilent == 0) {
             StartSound2(NCS_SE_MGS_HAJIKE);
         }
-        mHandlerFunc = data_ov129_02119d5c_inline();
+        mHandlerFunc = GetAdvanceHeadAngleAndBlinkFromStartShrinkOrHeadBlink();
         return;
     }
     mHeadImageIndex = 5;
     mShrinkFrames = 0;
     mResumeHandlerFunc = mMoveHandlerFunc;
-    mHandlerFunc = data_ov129_02119d54_inline();
+    mHandlerFunc = GetAdvanceMoveThenShrinkFunc();
 }
 
 void MultiChain::StartShrinkOrHeadBlinkAfterMiss() {
-    if (mHandlerFunc == data_ov129_02119d94_inline()) {
+    if (mHandlerFunc == GetAdvanceHeadAngleToTargetAngleFromStartShrinkOrHeadBlinkAfterMiss()) {
         mIsReacting = 0;
         mTimer = 96;
         if (mIsSilent == 0) {
             StartSound2(NCS_SE_MGS_HAJIKE);
         }
-        mHandlerFunc = data_ov129_02119d6c_inline();
+        mHandlerFunc = GetAdvanceHeadAngleAndBlinkFromStartShrinkOrHeadBlinkAfterMiss();
         return;
     }
-    if (mHandlerFunc != data_ov129_02119e04_inline()) {
+    if (mHandlerFunc != GetAdvanceReactionStartTimerThenReactFromStartShrinkOrHeadBlinkAfterMiss()) {
         mReactionStartTimer = 49;
         mResumeHandlerFunc = mMoveHandlerFunc;
         StartSound2(NCS_SE_MGS_HDAMAGE);
     }
     mShrinkFrames = 0;
-    mHandlerFunc = data_ov129_02119e14_inline();
+    mHandlerFunc = GetAdvanceReactionStartTimerThenShrinkFromStartShrinkOrHeadBlinkAfterMiss();
 }
 
 BOOL MultiChain::IsTouchable() {
@@ -1054,7 +1057,7 @@ void MultiChain::UpdateSpeedAndHandlerFunc() {
 }
 
 void MultiChain::AdvanceWaveAngle() {
-    if (mHandlerFunc == data_ov129_02119d3c_inline() && mIsSilent == 0) {
+    if (mHandlerFunc == GetAdvanceHeadAngleToTargetAngleFromAdvanceWaveAngle() && mIsSilent == 0) {
         s16 waveAngleBefore = mWaveAngle;
         if (waveAngleBefore < 0 && (s16) (waveAngleBefore + mWaveAnglePerCall) > 0) {
             StartSound2(NCS_SE_MGS_HANABUE);
@@ -1090,7 +1093,7 @@ void MultiChain::AdvanceReactionStartTimerThenReact() {
 void MultiChain::AdvanceHeadAngleAndBlink() {
     ApproachTargetValue(&mStiffLevel, 0, 512);
     if (ApproachTargetValueHalfword(&mTimer, 0, 1)) {
-        if (mResumeHandlerFunc == data_ov129_02119d74_inline()) {
+        if (mResumeHandlerFunc == GetAdvanceHeadAngleToTargetAngleFromAdvanceHeadAngleAndBlink()) {
             mIsStiff = 1;
             mStiffLevel = 12288;
             mIsReacting = 0;
@@ -1192,7 +1195,7 @@ void MultiChain::DrawSegments() {
                     puffImageIndex != 0 ? 4096 : FX_Inv((data_02080304[((u16) waveAngle >> 4) * 2] >> 2) + 3072);
                 AddOamEntryWithScaleAndAngle(1, gOamEntriesByImageIndex[puffImageIndex], puffPos.mX >> 12,
                                              puffPos.mY >> 12, -1, -1, puffScale, (u16) segmentAngle);
-            } else if (mHandlerFunc == data_ov129_02119d7c_inline()) {
+            } else if (mHandlerFunc == GetAdvanceReactionStartTimerThenReactFromDrawSegments()) {
                 if (mReactionStartTimer > 26 && mReactionStartTimer < 48) {
                     PlaneVector puffPos(0, -81920);
                     s32 cloudImageIndex = 0;

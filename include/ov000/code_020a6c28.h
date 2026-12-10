@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "ov000/code_020a94c8.h"
 #include "main/code_0201cd7c.h"
 #include "main/code_0200a234.h"
 #include "main/code_020030d8.h"
@@ -145,6 +146,31 @@ public:
     s32 GetSlopeShapeIndex();
     u32 GetSideTileType(u32 sideIndex);
     u32 GetUndersideTileType();
+    static Unk020a8d20Fn AdvanceCrawlLeftFunc();
+    static Unk020a8d20Fn AdvanceCornerTopFunc();
+    static TileContactVoidNoArgFn NopHandlerForTileRank7Func();
+    static TileContactVoidNoArgFn NopHandlerForTileRank8Func();
+    static TileContactVoidNoArgFn ApplySinkDriftFunc();
+    static Unk020a8d20Fn AdvanceCornerRightFunc();
+    static Unk020a8d20Fn AdvanceCornerLeftFunc();
+    static TileContactVoidNoArgFn NopHandlerForTileRank2Func();
+    static TileContactVoidNoArgFn NopHandlerForTileRank12Func();
+    static TileContactVoidNoArgFn NopHandlerForTileRank15Func();
+    static TileContactVoidNoArgFn NopHandlerForTileRank16Func();
+    static TileContactVoidNoArgFn NopHandlerForTileRank9Func();
+    static TileContactVoidNoArgFn ApplyLeftDriftFunc();
+    static TileContactVoidNoArgFn NopHandlerForTileRank3Func();
+    static Unk020a8d20Fn AdvanceCornerUndersideFunc();
+    static TileContactVoidNoArgFn NopHandlerForTileRank10Func();
+    static TileContactVoidNoArgFn NopHandlerForTileRank13Func();
+    static TileContactVoidNoArgFn NopHandlerForTileRank14Func();
+    static TileContactVoidNoArgFn ApplyRightDriftFunc();
+    static Unk020a8d20Fn AdvanceCrawlUndersideFunc();
+    static TileContactVoidNoArgFn NopHandlerForTileRank11Func();
+    static TileContactVoidNoArgFn NopHandlerForTileRank6Func();
+    static Unk020a8d20Fn AdvanceCrawlTopFunc();
+    static TileContactVoidNoArgFn NopHandlerForTileRank5Func();
+    static Unk020a8d20Fn AdvanceCrawlRightFunc();
 
     /* 04 */ ReactiveObject *mOwner;
     /* 08 */ const TileBoundsRecord *mTopBounds;

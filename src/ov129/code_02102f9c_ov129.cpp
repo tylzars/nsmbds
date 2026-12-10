@@ -29,21 +29,6 @@
 #include "code_02066e64.h"
 #include "code_01ffc968.h"
 
-static inline const MultiBallSceneFn &data_ov129_0211b484_inline();
-static inline const MultiBallSceneFn &data_ov129_0211b48c_inline();
-static inline const MultiBallSceneFn &data_ov129_0211b494_inline();
-static inline const MultiBallSceneFn &data_ov129_0211b49c_inline();
-static inline const MultiBallSceneFn &data_ov129_0211b4a4_inline();
-static inline const MultiBallSceneFn &data_ov129_0211b4ac_inline();
-static inline const MultiBallSceneFn &data_ov129_0211b4b4_inline();
-static inline const MultiBallSceneFn &data_ov129_0211b4bc_inline();
-static inline const MultiBallSceneFn &data_ov129_0211b4c4_inline();
-static inline const MultiBallSceneFn &data_ov129_0211b4cc_inline();
-static inline const MultiBallSceneFn &data_ov129_0211b4d4_inline();
-static inline const MultiBallSceneFn &data_ov129_0211b4dc_inline();
-static inline const MultiBallSceneFn &data_ov129_0211b4e4_inline();
-static inline const MultiBallSceneFn &data_ov129_0211b4ec_inline();
-
 u8 gIsSwitchSoundStarted;
 s32 data_ov129_0211b4f4[3] = {0x1f, 0x29, 0x2f};
 KindTableRecord gMultiBallSceneRecord = {{CreateMultiBallScene, 0x169, 0x169}, 1, 9, data_ov129_0211b4f4};
@@ -88,20 +73,21 @@ void MultiBallScene::ResetDrifters() {
     }
 }
 
-static inline const MultiBallSceneFn &data_ov129_0211b4c4_inline() {
+inline const MultiBallSceneFn &MultiBallScene::data_ov129_0211b4c4_inline() {
     return &MultiBallScene::AdvanceVerticalRemainingThenLower;
 }
 
-static inline const MultiBallSceneFn &data_ov129_0211b48c_inline() {
+inline const MultiBallSceneFn &MultiBallScene::data_ov129_0211b48c_inline() {
     return &MultiBallScene::AdvanceFastSteps;
 }
 
-static inline const MultiBallSceneFn &data_ov129_0211b4cc_inline() {
+inline const MultiBallSceneFn &MultiBallScene::data_ov129_0211b4cc_inline() {
     return &MultiBallScene::AdvanceSlowPauseThenRandomStep;
 }
 
-MultiBallSceneFn gMultiDrifterStateAdvanceFuncs[3] = {data_ov129_0211b4bc_inline(), data_ov129_0211b48c_inline(),
-                                                      data_ov129_0211b484_inline()};
+MultiBallSceneFn gMultiDrifterStateAdvanceFuncs[3] = {MultiBallScene::data_ov129_0211b4bc_inline(),
+                                                      MultiBallScene::data_ov129_0211b48c_inline(),
+                                                      MultiBallScene::data_ov129_0211b484_inline()};
 
 void MultiBallScene::AdvanceDrifters() {
     for (s32 i = 0; i < 50; i++) {
@@ -131,24 +117,25 @@ void MultiBallScene::AdvanceToRandomState(s32 drifterIndex) {
     mDrifters[drifterIndex].mHorizontalStep = MULTI_DRIFTER_HORIZONTAL_STEP_PAUSE_THEN_RANDOM_STEP;
 }
 
-static inline const MultiBallSceneFn &data_ov129_0211b484_inline() {
+inline const MultiBallSceneFn &MultiBallScene::data_ov129_0211b484_inline() {
     return &MultiBallScene::AdvanceSlowAndVerticalSteps;
 }
 
-static inline const MultiBallSceneFn &data_ov129_0211b4ac_inline() {
+inline const MultiBallSceneFn &MultiBallScene::data_ov129_0211b4ac_inline() {
     return &MultiBallScene::AdvanceSlowRightThenBrake;
 }
 
-static inline const MultiBallSceneFn &data_ov129_0211b4ec_inline() {
+inline const MultiBallSceneFn &MultiBallScene::data_ov129_0211b4ec_inline() {
     return &MultiBallScene::AdvanceFastLeftThenBrake;
 }
 
-static inline const MultiBallSceneFn &data_ov129_0211b4e4_inline() {
+inline const MultiBallSceneFn &MultiBallScene::data_ov129_0211b4e4_inline() {
     return &MultiBallScene::AdvanceFastBrake;
 }
 
-MultiBallSceneFn gMultiDrifterFastStepAdvanceFuncs[4] = {data_ov129_0211b4d4_inline(), data_ov129_0211b4b4_inline(),
-                                                         data_ov129_0211b4ec_inline(), data_ov129_0211b4e4_inline()};
+MultiBallSceneFn gMultiDrifterFastStepAdvanceFuncs[4] = {
+    MultiBallScene::data_ov129_0211b4d4_inline(), MultiBallScene::data_ov129_0211b4b4_inline(),
+    MultiBallScene::data_ov129_0211b4ec_inline(), MultiBallScene::data_ov129_0211b4e4_inline()};
 
 void MultiBallScene::AdvanceFastSteps(s32 drifterIndex) {
     (this->*gMultiDrifterFastStepAdvanceFuncs[mDrifters[drifterIndex].mHorizontalStep])(drifterIndex);
@@ -248,39 +235,41 @@ void MultiBallScene::AdvanceFastBrake(s32 drifterIndex) {
     mDrifters[drifterIndex].mHorizontalStep = MULTI_DRIFTER_HORIZONTAL_STEP_PAUSE_THEN_RANDOM_STEP;
 }
 
-static inline const MultiBallSceneFn &data_ov129_0211b4d4_inline() {
+inline const MultiBallSceneFn &MultiBallScene::data_ov129_0211b4d4_inline() {
     return &MultiBallScene::AdvanceFastPauseThenRandomStep;
 }
 
-static inline const MultiBallSceneFn &data_ov129_0211b494_inline() {
+inline const MultiBallSceneFn &MultiBallScene::data_ov129_0211b494_inline() {
     return &MultiBallScene::AdvanceSlowBrake;
 }
 
-static inline const MultiBallSceneFn &data_ov129_0211b4b4_inline() {
+inline const MultiBallSceneFn &MultiBallScene::data_ov129_0211b4b4_inline() {
     return &MultiBallScene::AdvanceFastRightThenBrake;
 }
 
-static inline const MultiBallSceneFn &data_ov129_0211b4bc_inline() {
+inline const MultiBallSceneFn &MultiBallScene::data_ov129_0211b4bc_inline() {
     return &MultiBallScene::AdvanceToRandomState;
 }
 
-MultiBallSceneFn gMultiDrifterSlowStepAdvanceFuncs[4] = {data_ov129_0211b4cc_inline(), data_ov129_0211b4ac_inline(),
-                                                         data_ov129_0211b49c_inline(), data_ov129_0211b494_inline()};
+MultiBallSceneFn gMultiDrifterSlowStepAdvanceFuncs[4] = {
+    MultiBallScene::data_ov129_0211b4cc_inline(), MultiBallScene::data_ov129_0211b4ac_inline(),
+    MultiBallScene::data_ov129_0211b49c_inline(), MultiBallScene::data_ov129_0211b494_inline()};
 
-static inline const MultiBallSceneFn &data_ov129_0211b49c_inline() {
+inline const MultiBallSceneFn &MultiBallScene::data_ov129_0211b49c_inline() {
     return &MultiBallScene::AdvanceSlowLeftThenBrake;
 }
 
-static inline const MultiBallSceneFn &data_ov129_0211b4a4_inline() {
+inline const MultiBallSceneFn &MultiBallScene::data_ov129_0211b4a4_inline() {
     return &MultiBallScene::AdvanceVerticalToRandomTarget;
 }
 
-static inline const MultiBallSceneFn &data_ov129_0211b4dc_inline() {
+inline const MultiBallSceneFn &MultiBallScene::data_ov129_0211b4dc_inline() {
     return &MultiBallScene::AdvanceVerticalToTarget;
 }
 
-MultiBallSceneFn gMultiDrifterVerticalAdvanceFuncs[3] = {data_ov129_0211b4a4_inline(), data_ov129_0211b4dc_inline(),
-                                                         data_ov129_0211b4c4_inline()};
+MultiBallSceneFn gMultiDrifterVerticalAdvanceFuncs[3] = {MultiBallScene::data_ov129_0211b4a4_inline(),
+                                                         MultiBallScene::data_ov129_0211b4dc_inline(),
+                                                         MultiBallScene::data_ov129_0211b4c4_inline()};
 
 void MultiBallScene::AdvanceSlowAndVerticalSteps(s32 drifterIndex) {
     (this->*gMultiDrifterSlowStepAdvanceFuncs[mDrifters[drifterIndex].mHorizontalStep])(drifterIndex);

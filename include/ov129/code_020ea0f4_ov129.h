@@ -1,10 +1,7 @@
 #pragma once
 
 #include "types.h"
-
-class MultiFindScene;
-
-typedef void (MultiFindScene::*MultiFindSceneVoidNoArgFn)();
+#include "ov129/code_020e6230_ov129.h"
 
 extern u8 gMultiTargetKindTable[];
 extern u16 gMultiTargetKindTileIndices[];

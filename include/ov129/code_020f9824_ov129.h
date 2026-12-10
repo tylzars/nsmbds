@@ -96,6 +96,10 @@ public:
 // MultiGridScene: a grid of cells whose values a touch toggles together with the neighbouring cells until they equal
 // the target values; the cells are scrambled from a pattern, a 60 second countdown runs and mState selects one of ten
 // handlers.
+class MultiGridScene;
+typedef void (MultiGridScene::*MultiGridSceneVoidNoArgFn)();
+typedef void (MultiGridScene::*MultiGridSceneIndexFn)(s32);
+
 class MultiGridScene : public LiveScene {
 public:
     MultiGridScene() {}
@@ -165,6 +169,28 @@ public:
     BOOL TryAddScrambleToHistory();
     void ResetScrambleHistory();
     void ResetRoundState();
+    static MultiGridSceneVoidNoArgFn EnterShowCellsStateFunc();
+    static MultiGridSceneVoidNoArgFn AdvanceSolvedBlinkStateFunc();
+    static MultiGridSceneIndexFn AdvanceCellBlinkFunc();
+    static MultiGridSceneVoidNoArgFn AdvanceRoundEndStateFunc();
+    static MultiGridSceneVoidNoArgFn AdvanceScrollThenShowRankFunc();
+    static MultiGridSceneIndexFn AdvanceLargeOffsetStepFunc();
+    static MultiGridSceneVoidNoArgFn AdvanceTouchCounterSlideInFunc();
+    static MultiGridSceneIndexFn AdvanceCellNoneStateFunc();
+    static MultiGridSceneVoidNoArgFn NopTouchCounterStepHandlerFunc();
+    static MultiGridSceneVoidNoArgFn AdvanceUndoStateFunc();
+    static MultiGridSceneVoidNoArgFn AdvanceSyncThenMessageOrScrollFunc();
+    static MultiGridSceneVoidNoArgFn AdvanceMismatchThenEnterUndoStateFunc();
+    static MultiGridSceneVoidNoArgFn AdvanceTouchCounterSlideOutFunc();
+    static MultiGridSceneIndexFn NopOffsetStepHandlerFunc();
+    static MultiGridSceneVoidNoArgFn StartTouchCounterSlideInFunc();
+    static MultiGridSceneVoidNoArgFn AdvanceTouchStateFunc();
+    static MultiGridSceneVoidNoArgFn AdvanceHintStateFunc();
+    static MultiGridSceneIndexFn AdvanceCellFlipFunc();
+    static MultiGridSceneIndexFn AdvanceCellSlideFunc();
+    static MultiGridSceneIndexFn AdvanceSmallOffsetStepThenFinishFunc();
+    static MultiGridSceneVoidNoArgFn AdvanceShowCellsStateFunc();
+    static MultiGridSceneVoidNoArgFn AdvanceTouchCounterHoldFunc();
 
     /* c0 */ ReservedByte mSolvedByte;
     /* c8 */ ReservedByte mReleaseByte;
@@ -249,9 +275,6 @@ public:
     /* f50 */ u8 mIsCountdownShown;
     /* f51 */ u8 mIsSolved;
 };
-
-typedef void (MultiGridScene::*MultiGridSceneIndexFn)(s32);
-typedef void (MultiGridScene::*MultiGridSceneVoidNoArgFn)();
 
 extern MultiGridSceneIndexFn gMultiGridCellStateAdvanceFuncs[];
 extern MultiGridSceneVoidNoArgFn gMultiGridStateAdvanceFuncs[];

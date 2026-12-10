@@ -35,12 +35,12 @@ data_ov108_0218adac kind:data(any) addr:0x0218adac
 gCrasherColliderParams kind:data(any) addr:0x0218adb4
 __sinit_code_021899e0_ov108.cpp kind:function(arm,size=0xd0) addr:0x0218add0 local
 .p__sinit_code_021899e0_ov108.cpp kind:data(word) addr:0x0218aea0 local
-@3701 kind:data(any) addr:0x0218aec0 local
-@3711 kind:data(any) addr:0x0218aec8 local
-@3709 kind:data(any) addr:0x0218aed0 local
-@3707 kind:data(any) addr:0x0218aed8 local
-@3705 kind:data(any) addr:0x0218aee0 local
-@3703 kind:data(any) addr:0x0218aee8 local
+@3708 kind:data(any) addr:0x0218aec0 local
+@3718 kind:data(any) addr:0x0218aec8 local
+@3716 kind:data(any) addr:0x0218aed0 local
+@3714 kind:data(any) addr:0x0218aed8 local
+@3712 kind:data(any) addr:0x0218aee0 local
+@3710 kind:data(any) addr:0x0218aee8 local
 gCrasherRecord kind:data(any) addr:0x0218aef0 ambiguous
 gCrasherDefaultFuncEntry kind:bss addr:0x0218b020
 data_ov108_0218b028 kind:bss addr:0x0218b028

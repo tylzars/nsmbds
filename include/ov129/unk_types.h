@@ -412,6 +412,23 @@ public:
     void AdvanceFollowerBurst(s32 playerIndex, s32 followerIndex);
     void AdvanceFollowers(s32 playerIndex);
     void SetupFollowersAndFlyImageSequence();
+    static Unk020ccd94FnB AdvanceMicStateStepsFunc();
+    static Unk020ccd94FnC StartCountdownAndLocalMarkerFunc();
+    static Unk020ccd94Fn AdvanceTimerFlippingDirectionFunc();
+    static Unk020ccd94FnC EnterEndStateOrAdvanceRunFunc();
+    static Unk020ccd94Fn AdvanceMoveToSideEdgeFunc();
+    static Unk020ccd94Fn AdvanceMicFlyUntilTopFunc();
+    static Unk020ccd94Fn AdvanceTimerThenSetCrashEndImagesFunc();
+    static Unk020ccd94FnB EnterMicStateOrAdvanceOffsetsFunc();
+    static Unk020ccd94Fn EnterFlyStateAfterCountdownFunc();
+    static Unk020ccd94FnB EnterFollowStateAtPlayerFunc();
+    static Unk020ccd94FnC AdvanceCountdownThenStartRunFunc();
+    static Unk020ccd94FnC AdvanceCounterThenShowRankMessageFunc();
+    static Unk020ccd94Fn AdvanceTimerThenEnterMoveStateFunc();
+    static Unk020ccd94Fn AdvanceRiseThenStandAtTopFunc();
+    static Unk020ccd94Fn EnterFlyStateWhenHurtImagesEndFunc();
+    static Unk020ccd94Fn AdvanceFallUntilGroundFunc();
+    static Unk020ccd94Fn AdvanceOrbitFunc();
     s32 ComputeFollowerTargetOffsetY(s32 playerIndex, s32 followerIndex);
     s32 ComputeFollowerTargetOffsetX(s32 playerIndex, s32 followerIndex);
     void StartFallIfOneFollowerLive(s32 playerIndex);
@@ -633,6 +650,27 @@ public:
     void SetupEntranceActorsThenEnterState();
     void SetPlayerSides();
     void ResetAll();
+    static MultiPieceZoneSceneIndexFn AdvanceEntranceFrameUpFunc();
+    static MultiPieceZoneSceneIndexFn AdvanceTimerThenShowFunc();
+    static MultiPieceZoneSceneIndexFn ClearEntranceActorCounterFunc();
+    static MultiPieceZoneSceneIndexFn NopZoneTileBlockStateHandlerFunc();
+    static MultiPieceZoneSceneVoidNoArgFn AdvancePiecesAndEntranceActorsFunc();
+    static MultiPieceZoneSceneVoidNoArgFn SetupEntranceActorsThenEnterStateFunc();
+    static MultiPieceZoneSceneIndexFn SetRiseSpeedAndNextStepFunc();
+    static MultiPieceZoneSceneIndexFn AdvanceEntranceFrameDownFunc();
+    static MultiPieceZoneSceneIndexFn StopZoneTileBlockAndWriteFunc();
+    static MultiPieceZoneSceneIndexFn AdvanceDragUntilReleaseFunc();
+    static MultiPieceZoneSceneIndexFn AdvanceTimerThenStartRemovalFunc();
+    static MultiPieceZoneSceneIndexFn NopStateHandlerFunc();
+    static MultiPieceZoneSceneIndexFn AdvanceMoveInZoneFunc();
+    static MultiPieceZoneSceneIndexFn AdvanceFallToTargetYFunc();
+    static MultiPieceZoneSceneIndexFn AdvanceZoneTileBlockImageFunc();
+    static MultiPieceZoneSceneVoidNoArgFn AdvanceMainStateFunc();
+    static MultiPieceZoneSceneIndexFn AdvanceRiseOffscreenThenRelocateFunc();
+    static MultiPieceZoneSceneIndexFn NopEntranceActorStateHandlerFunc();
+    static MultiPieceZoneSceneIndexFn AdvanceRestartPieceFunc();
+    static MultiPieceZoneSceneIndexFn AdvanceByStepFunc();
+    static MultiPieceZoneSceneIndexFn AdvanceLifeTimerAndMoveFunc();
 
     /* c0 */ MultiZonePiece mPieces[84];
     /* 1710 */ MultiEntranceActor mEntranceActors[4];
@@ -738,6 +776,7 @@ typedef struct TileCycle {
 #define PADDLE_BALL_SCENE_STATE_ENDED 2
 
 class PaddleBallScene;
+typedef void (PaddleBallScene::*PaddleBallSceneVoidNoArgFn)();
 typedef void (PaddleBallScene::*PaddleBallSceneIndexFn)(s32);
 
 class PaddleBallScene : public LiveScene {
@@ -791,6 +830,18 @@ public:
     void EnterMainState();
     void SetPlayerSides();
     void ResetAll();
+    static PaddleBallSceneVoidNoArgFn EnterMainStateFunc();
+    static PaddleBallSceneIndexFn AdvanceShowThenMoveFunc();
+    static PaddleBallSceneIndexFn AdvanceByStepFunc();
+    static PaddleBallSceneIndexFn AdvanceTimerThenStartRemovalFunc();
+    static PaddleBallSceneIndexFn AdvanceMoveAndLandFunc();
+    static PaddleBallSceneIndexFn AdvanceStartDragIfDownFunc();
+    static PaddleBallSceneIndexFn NopStateHandlerFunc();
+    static PaddleBallSceneIndexFn AdvanceDragUntilReleaseFunc();
+    static PaddleBallSceneIndexFn AdvanceMoveThenNextStepFunc();
+    static PaddleBallSceneVoidNoArgFn AdvanceMainStateFunc();
+    static PaddleBallSceneVoidNoArgFn AdvanceEndedStateFunc();
+    static PaddleBallSceneIndexFn AdvanceReflectedMoveAndLandFunc();
 
     /* c0 */ PaddleBall mBalls[16];
     /* 4c0 */ Paddle mPaddles[2];
@@ -812,7 +863,6 @@ public:
     /* 67a */ u8 pad_67a[0x2];
 };
 
-typedef void (PaddleBallScene::*PaddleBallSceneVoidNoArgFn)();
 extern PaddleBallSceneVoidNoArgFn gBallGameStateFuncs[];
 extern const s32 gEdgePointPosX[];
 extern const s32 gEdgePointPosY[];

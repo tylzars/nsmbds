@@ -820,48 +820,35 @@ void TextMeasurer::ProcessCharacter(DecodedCharacter *decodedCharacter) {
     }
 }
 
-static inline TextRendererFn data_0203bfbc_inline();
-static inline TextRendererFn data_0203bfc4_inline();
-static inline TextMeasurerFn data_0203bfcc_inline();
-static inline TextRendererFn data_0203bfd4_inline();
-static inline TextRendererFn data_0203bfdc_inline();
-static inline TextMeasurerFn data_0203bfe4_inline();
-static inline TextMeasurerFn data_0203bfec_inline();
-static inline TextMeasurerFn data_0203bff4_inline();
-static inline TextRendererFn data_0203bffc_inline();
-static inline TextRendererFn data_0203c004_inline();
-static inline TextMeasurerFn data_0203c00c_inline();
-static inline TextMeasurerFn data_0203c014_inline();
-static inline TextRendererFn data_0203c01c_inline();
-
-static inline TextRendererFn data_0203bfdc_inline() {
+inline TextRendererFn TextRenderer::InsertNicknameTextFunc() {
     return &TextRenderer::InsertNicknameText;
 }
 
-static inline TextRendererFn data_0203bfbc_inline() {
+inline TextRendererFn TextRenderer::InsertThirdArgumentTextFunc() {
     return &TextRenderer::InsertThirdArgumentText;
 }
 
-static inline TextRendererFn data_0203bffc_inline() {
+inline TextRendererFn TextRenderer::InsertNumberTextFunc() {
     return &TextRenderer::InsertNumberText;
 }
 
-static inline TextMeasurerFn data_0203bfec_inline() {
+inline TextMeasurerFn TextMeasurer::InsertNicknameTextFunc() {
     return &TextMeasurer::InsertNicknameText;
 }
 
-static inline TextMeasurerFn data_0203bfe4_inline() {
+inline TextMeasurerFn TextMeasurer::InsertFourthArgumentTextFunc() {
     return &TextMeasurer::InsertFourthArgumentText;
 }
 
-static inline TextRendererFn data_0203bfd4_inline() {
+inline TextRendererFn TextRenderer::InsertFourthArgumentTextFunc() {
     return &TextRenderer::InsertFourthArgumentText;
 }
 
 void TextMeasurer::ProcessCommand(TextCommand *command) {
     static MeasurerCommandEntry handlerTable[6] = {
-        {1, 0, data_0203bfec_inline()}, {1, 1, data_0203c014_inline()}, {1, 2, data_0203bfcc_inline()},
-        {1, 3, data_0203c00c_inline()}, {1, 4, data_0203bff4_inline()}, {1, 5, data_0203bfe4_inline()},
+        {1, 0, TextMeasurer::InsertNicknameTextFunc()},      {1, 1, TextMeasurer::InsertNumberTextFunc()},
+        {1, 2, TextMeasurer::InsertFirstArgumentTextFunc()}, {1, 3, TextMeasurer::InsertSecondArgumentTextFunc()},
+        {1, 4, TextMeasurer::InsertThirdArgumentTextFunc()}, {1, 5, TextMeasurer::InsertFourthArgumentTextFunc()},
     };
     u32 commandType = command->mCommandType;
     u32 commandId = command->mCommandId;
@@ -1030,9 +1017,10 @@ void TextRenderer::ProcessCharacter(DecodedCharacter *decodedCharacter) {
 
 void TextRenderer::ProcessCommand(TextCommand *command) {
     static RendererCommandEntry handlerTable[7] = {
-        {1, 0, data_0203bfdc_inline()},    {1, 1, data_0203bffc_inline()}, {1, 2, data_0203bfc4_inline()},
-        {1, 3, data_0203c01c_inline()},    {1, 4, data_0203bfbc_inline()}, {1, 5, data_0203bfd4_inline()},
-        {0xff, 0, data_0203c004_inline()},
+        {1, 0, TextRenderer::InsertNicknameTextFunc()},      {1, 1, TextRenderer::InsertNumberTextFunc()},
+        {1, 2, TextRenderer::InsertFirstArgumentTextFunc()}, {1, 3, TextRenderer::InsertSecondArgumentTextFunc()},
+        {1, 4, TextRenderer::InsertThirdArgumentTextFunc()}, {1, 5, TextRenderer::InsertFourthArgumentTextFunc()},
+        {0xff, 0, TextRenderer::SetColorIndexFunc()},
     };
     u32 commandType = command->mCommandType;
     u32 commandId = command->mCommandId;
@@ -1568,27 +1556,27 @@ u32 ChoicePanel::GetLineCount() {
     return mLineCount;
 }
 
-static inline TextRendererFn data_0203bfc4_inline() {
+inline TextRendererFn TextRenderer::InsertFirstArgumentTextFunc() {
     return &TextRenderer::InsertFirstArgumentText;
 }
 
-static inline TextMeasurerFn data_0203bff4_inline() {
+inline TextMeasurerFn TextMeasurer::InsertThirdArgumentTextFunc() {
     return &TextMeasurer::InsertThirdArgumentText;
 }
 
-static inline TextMeasurerFn data_0203c00c_inline() {
+inline TextMeasurerFn TextMeasurer::InsertSecondArgumentTextFunc() {
     return &TextMeasurer::InsertSecondArgumentText;
 }
 
-static inline TextRendererFn data_0203c004_inline() {
+inline TextRendererFn TextRenderer::SetColorIndexFunc() {
     return &TextRenderer::SetColorIndex;
 }
 
-static inline TextMeasurerFn data_0203c014_inline() {
+inline TextMeasurerFn TextMeasurer::InsertNumberTextFunc() {
     return &TextMeasurer::InsertNumberText;
 }
 
-static inline TextMeasurerFn data_0203bfcc_inline() {
+inline TextMeasurerFn TextMeasurer::InsertFirstArgumentTextFunc() {
     return &TextMeasurer::InsertFirstArgumentText;
 }
 
@@ -1598,7 +1586,7 @@ TileRecord gLineTileRecords[8] = {
     {0x10, 8, 0x120, 0, 0xc0004000}, {0x18, 8, 0x140, 0, 0x80000000},
 };
 
-static inline TextRendererFn data_0203c01c_inline() {
+inline TextRendererFn TextRenderer::InsertSecondArgumentTextFunc() {
     return &TextRenderer::InsertSecondArgumentText;
 }
 

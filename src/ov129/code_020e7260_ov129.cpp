@@ -61,117 +61,108 @@ Process *CreateMultiFindScene(void) {
     return new MultiFindScene();
 }
 
-static inline MultiFindSceneVoidNoArgFn func_ov129_020ea730_inline();
-static inline MultiFindSceneVoidNoArgFn func_ov129_020ea76c_inline();
-static inline MultiFindSceneIndexFn func_ov129_020e8214_inline();
-static inline MultiFindSceneIndexFn func_ov129_020e9060_inline();
-static inline MultiFindSceneIndexFn func_ov129_020e825c_inline();
-static inline MultiFindSceneIndexFn func_ov129_020e8f4c_inline();
-static inline MultiFindSceneVoidNoArgFn func_ov129_020ea49c_inline();
-static inline MultiFindSceneIndexFn func_ov129_020e87e4_inline();
-static inline MultiFindSceneIndexFn func_ov129_020e91e4_inline();
-static inline MultiFindSceneIndexFn func_ov129_020e91d0_inline();
-static inline MultiFindSceneIndexFn func_ov129_020e80fc_inline();
-static inline MultiFindSceneIndexFn func_ov129_020e7a98_inline();
-
-static inline MultiFindSceneIndexFn func_ov129_020e7eb4_inline() {
+inline MultiFindSceneIndexFn MultiFindScene::AdvanceCurtainToCenterTimedFunc() {
     return &MultiFindScene::AdvanceCurtainToCenterTimed;
 }
 
 u8 gMultiTargetKindTable[32] = {0, 3, 1, 2, 0, 3, 1, 2, 3, 0, 2, 0, 3, 1, 2, 0,
                                 1, 3, 2, 1, 3, 1, 2, 1, 0, 1, 2, 1, 1, 0, 0, 0};
 
-static inline MultiFindSceneVoidNoArgFn func_ov129_020ea6f0_inline() {
+inline MultiFindSceneVoidNoArgFn MultiFindScene::AdvanceSecondsPiecesTouchAndPopupsFunc() {
     return &MultiFindScene::AdvanceSecondsPiecesTouchAndPopups;
 }
 
-static inline MultiFindSceneIndexFn func_ov129_020e7f9c_inline() {
+inline MultiFindSceneIndexFn MultiFindScene::AdvanceCurtainBackToCenterFunc() {
     return &MultiFindScene::AdvanceCurtainBackToCenter;
 }
 
-static inline MultiFindSceneIndexFn func_ov129_020e8bd0_inline() {
+inline MultiFindSceneIndexFn MultiFindScene::AdvanceMoveAtRandomAngleFunc() {
     return &MultiFindScene::AdvanceMoveAtRandomAngle;
 }
 
-static inline MultiFindSceneIndexFn func_ov129_020e89a0_inline() {
+inline MultiFindSceneIndexFn MultiFindScene::AdvanceMoveSideToSideFunc() {
     return &MultiFindScene::AdvanceMoveSideToSide;
 }
-MultiFindSceneVoidNoArgFn gMultiFindStateAdvanceFuncs[4] = {func_ov129_020ea76c_inline(), func_ov129_020ea730_inline(),
-                                                            func_ov129_020ea6f0_inline(), func_ov129_020ea49c_inline()};
+MultiFindSceneVoidNoArgFn gMultiFindStateAdvanceFuncs[4] = {
+    MultiFindScene::AdvanceStartTimerThenStartCurtainsFunc(), MultiFindScene::PlacePiecesAndAdvanceCurtainsFunc(),
+    MultiFindScene::AdvanceSecondsPiecesTouchAndPopupsFunc(), MultiFindScene::AdvanceResultStateFunc()};
 
-static inline MultiFindSceneIndexFn func_ov129_020e87e4_inline() {
+inline MultiFindSceneIndexFn MultiFindScene::AdvanceMoveAndReflectFunc() {
     return &MultiFindScene::AdvanceMoveAndReflect;
 }
 
-static inline MultiFindSceneIndexFn func_ov129_020e8734_inline() {
+inline MultiFindSceneIndexFn MultiFindScene::AdvancePieceBlinkFunc() {
     return &MultiFindScene::AdvancePieceBlink;
 }
 
-static inline MultiFindSceneIndexFn func_ov129_020e7afc_inline() {
+inline MultiFindSceneIndexFn MultiFindScene::ResetCircleWindowStartValueFunc() {
     return &MultiFindScene::ResetCircleWindowStartValue;
 }
 
-static inline MultiFindSceneIndexFn func_ov129_020e7a08_inline() {
+inline MultiFindSceneIndexFn MultiFindScene::DisableCircleWindowFunc() {
     return &MultiFindScene::DisableCircleWindow;
 }
 
-static inline MultiFindSceneIndexFn func_ov129_020e8cf0_inline() {
+inline MultiFindSceneIndexFn MultiFindScene::AdvanceMoveHorizontalFunc() {
     return &MultiFindScene::AdvanceMoveHorizontal;
 }
 
-static inline MultiFindSceneVoidNoArgFn func_ov129_020ea730_inline() {
+inline MultiFindSceneVoidNoArgFn MultiFindScene::PlacePiecesAndAdvanceCurtainsFunc() {
     return &MultiFindScene::PlacePiecesAndAdvanceCurtains;
 }
 u8 gMultiPatternPieceStatesLevelZero[8] = {0, 0, 0, 0, 3, 0, 4, 0};
 
 s32 gMultiFindSceneArchiveSlotList[2] = {0x17, 0x2f};
 
-static inline MultiFindSceneIndexFn func_ov129_020e8e2c_inline() {
+inline MultiFindSceneIndexFn MultiFindScene::AdvanceMoveVerticalFunc() {
     return &MultiFindScene::AdvanceMoveVertical;
 }
 
 u16 gMultiTargetKindTileIndices[4] = {0x308, 0x300, 0x318, 0x310};
 
 MultiFindSceneIndexFn gMultiFindPieceStateAdvanceFuncs[10] = {
-    func_ov129_020e91e4_inline(), func_ov129_020e91d0_inline(), func_ov129_020e9060_inline(),
-    func_ov129_020e8f4c_inline(), func_ov129_020e8e2c_inline(), func_ov129_020e8cf0_inline(),
-    func_ov129_020e8bd0_inline(), func_ov129_020e89a0_inline(), func_ov129_020e87e4_inline(),
-    func_ov129_020e8734_inline()};
+    MultiFindScene::EnterMovementByPatternFunc(),   MultiFindScene::ClearPieceVelocityFunc(),
+    MultiFindScene::AdvanceMoveAtFixedAngleFunc(),  MultiFindScene::AdvanceMoveAtKindAngleFunc(),
+    MultiFindScene::AdvanceMoveVerticalFunc(),      MultiFindScene::AdvanceMoveHorizontalFunc(),
+    MultiFindScene::AdvanceMoveAtRandomAngleFunc(), MultiFindScene::AdvanceMoveSideToSideFunc(),
+    MultiFindScene::AdvanceMoveAndReflectFunc(),    MultiFindScene::AdvancePieceBlinkFunc()};
 
-static inline MultiFindSceneIndexFn func_ov129_020e8214_inline() {
+inline MultiFindSceneIndexFn MultiFindScene::AdvanceCurtainMoveStepFunc() {
     return &MultiFindScene::AdvanceCurtainMoveStep;
 }
-static inline MultiFindSceneVoidNoArgFn func_ov129_020ea76c_inline() {
+inline MultiFindSceneVoidNoArgFn MultiFindScene::AdvanceStartTimerThenStartCurtainsFunc() {
     return &MultiFindScene::AdvanceStartTimerThenStartCurtains;
 }
 
-static inline MultiFindSceneIndexFn func_ov129_020e9060_inline() {
+inline MultiFindSceneIndexFn MultiFindScene::AdvanceMoveAtFixedAngleFunc() {
     return &MultiFindScene::AdvanceMoveAtFixedAngle;
 }
-MultiFindSceneIndexFn gMultiFindCurtainStateAdvanceFuncs[3] = {
-    func_ov129_020e825c_inline(), func_ov129_020e8214_inline(), func_ov129_020e7eb4_inline()};
+MultiFindSceneIndexFn gMultiFindCurtainStateAdvanceFuncs[3] = {MultiFindScene::StartCurtainSlideFunc(),
+                                                               MultiFindScene::AdvanceCurtainMoveStepFunc(),
+                                                               MultiFindScene::AdvanceCurtainToCenterTimedFunc()};
 
 u8 gMultiTargetFirstFlagsLevelZero[8] = {0, 0, 0, 0, 0, 1, 0, 0};
 
-static inline MultiFindSceneIndexFn func_ov129_020e91e4_inline() {
+inline MultiFindSceneIndexFn MultiFindScene::EnterMovementByPatternFunc() {
     return &MultiFindScene::EnterMovementByPattern;
 }
 
-MultiFindSceneIndexFn gMultiCurtainMoveStepAdvanceFuncs[2] = {func_ov129_020e80fc_inline(),
-                                                              func_ov129_020e7f9c_inline()};
+MultiFindSceneIndexFn gMultiCurtainMoveStepAdvanceFuncs[2] = {MultiFindScene::AdvanceCurtainToEdgeFunc(),
+                                                              MultiFindScene::AdvanceCurtainBackToCenterFunc()};
 
-static inline MultiFindSceneIndexFn func_ov129_020e8f4c_inline() {
+inline MultiFindSceneIndexFn MultiFindScene::AdvanceMoveAtKindAngleFunc() {
     return &MultiFindScene::AdvanceMoveAtKindAngle;
 }
 
-static inline MultiFindSceneIndexFn func_ov129_020e825c_inline() {
+inline MultiFindSceneIndexFn MultiFindScene::StartCurtainSlideFunc() {
     return &MultiFindScene::StartCurtainSlide;
 }
 
 u8 gMultiLayoutStylesLevelZero[8] = {1, 2, 4, 3, 3, 0, 3, 0};
 
-MultiFindSceneIndexFn gMultiFindWindowStateAdvanceFuncs[3] = {
-    func_ov129_020e7afc_inline(), func_ov129_020e7a98_inline(), func_ov129_020e7a08_inline()};
+MultiFindSceneIndexFn gMultiFindWindowStateAdvanceFuncs[3] = {MultiFindScene::ResetCircleWindowStartValueFunc(),
+                                                              MultiFindScene::GrowCircleWindowFunc(),
+                                                              MultiFindScene::DisableCircleWindowFunc()};
 
 s32 MultiFindScene::TryInitOnCreate() {
     void *bg3Chars = LoadFileToHeapAndStoreCache(FILE_MG_LUIGI_D_2D_MG_BG_LUIGI1_NCG_BIN);
@@ -487,7 +478,7 @@ void MultiFindScene::RefreshTargetKindAndTiles() {
     }
 }
 
-static inline MultiFindSceneIndexFn func_ov129_020e91d0_inline() {
+inline MultiFindSceneIndexFn MultiFindScene::ClearPieceVelocityFunc() {
     return &MultiFindScene::ClearPieceVelocity;
 }
 u8 gMultiTargetFirstFlagsLevelOne[12] = {0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0};
@@ -700,15 +691,15 @@ const s32 gMultiVerticalSpeeds[4] = {0xe00, 0xe00, 0xe00, 0xe00};
 const s32 gMultiHorizontalSpeeds[4] = {0xe00, 0xe00, 0xe00, 0xe00};
 const s32 gMultiSideVelocityLimits[4] = {0x1000, 0xc00, 0x800, 0xe00};
 const s32 gMultiSideStartVelocitiesY[4] = {-0xe00, 0xa00, 0x800, 0xc00};
-static inline MultiFindSceneIndexFn func_ov129_020e80fc_inline() {
+inline MultiFindSceneIndexFn MultiFindScene::AdvanceCurtainToEdgeFunc() {
     return &MultiFindScene::AdvanceCurtainToEdge;
 }
 
-static inline MultiFindSceneVoidNoArgFn func_ov129_020ea49c_inline() {
+inline MultiFindSceneVoidNoArgFn MultiFindScene::AdvanceResultStateFunc() {
     return &MultiFindScene::AdvanceResultState;
 }
 
-static inline MultiFindSceneIndexFn func_ov129_020e7a98_inline() {
+inline MultiFindSceneIndexFn MultiFindScene::GrowCircleWindowFunc() {
     return &MultiFindScene::GrowCircleWindow;
 }
 

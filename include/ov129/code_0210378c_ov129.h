@@ -11,6 +11,7 @@
 class Process;
 
 class MultiBallScene;
+typedef void (MultiBallScene::*MultiBallSceneFn)(s32);
 
 // MultiBall: one per participant slot of MultiBallScene; keeps a position, velocity and radius, turns its model by the
 // speed over the radius and draws it scaled by the radius.
@@ -145,6 +146,20 @@ public:
     void ResetGame();
     void ResetDrifters();
     void RefreshRanks();
+    static const MultiBallSceneFn &data_ov129_0211b4c4_inline();
+    static const MultiBallSceneFn &data_ov129_0211b48c_inline();
+    static const MultiBallSceneFn &data_ov129_0211b4cc_inline();
+    static const MultiBallSceneFn &data_ov129_0211b484_inline();
+    static const MultiBallSceneFn &data_ov129_0211b4ac_inline();
+    static const MultiBallSceneFn &data_ov129_0211b4ec_inline();
+    static const MultiBallSceneFn &data_ov129_0211b4e4_inline();
+    static const MultiBallSceneFn &data_ov129_0211b4d4_inline();
+    static const MultiBallSceneFn &data_ov129_0211b494_inline();
+    static const MultiBallSceneFn &data_ov129_0211b4b4_inline();
+    static const MultiBallSceneFn &data_ov129_0211b4bc_inline();
+    static const MultiBallSceneFn &data_ov129_0211b49c_inline();
+    static const MultiBallSceneFn &data_ov129_0211b4a4_inline();
+    static const MultiBallSceneFn &data_ov129_0211b4dc_inline();
     s32 GetRank(s32 playerIndex);
     BOOL IsAllTied();
     void DrawDrifters();
@@ -209,7 +224,6 @@ public:
     /* be44 */ MultiDrifter mDrifters[50];
 };
 
-typedef void (MultiBallScene::*MultiBallSceneFn)(s32);
 extern MultiBallSceneFn gMultiDrifterVerticalAdvanceFuncs[];
 extern MultiBallSceneFn gMultiDrifterStateAdvanceFuncs[];
 extern MultiBallSceneFn gMultiDrifterSlowStepAdvanceFuncs[];

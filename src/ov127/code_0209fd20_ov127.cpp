@@ -21,19 +21,6 @@
 #include "code_02059220.h"
 #include "code_0205a70c.h"
 
-static inline const FloaterFn &func_ov127_020a2d48_inline();
-static inline const FloaterFn &func_ov127_020a0de4_inline();
-static inline const FloaterFn &func_ov127_020a263c_inline();
-static inline const FloaterFn &func_ov127_020a24ac_inline();
-static inline const FloaterFn &func_ov127_020a23e0_inline();
-static inline const FloaterFn &func_ov127_020a2278_inline2();
-static inline const FloaterFn &func_ov127_020a1e90_inline();
-static inline const FloaterFn &func_ov127_020a1a0c_inline();
-static inline const FloaterFn &func_ov127_020a16c8_inline();
-static inline const FloaterFn &func_ov127_020a0de4_inline2();
-static inline const FloaterFn &func_ov127_020a0f94_inline3();
-static inline const FloaterFn &func_ov127_020a0bf0_inline4();
-
 static inline BOOL func_ov127_020a3128_inline(u16 kindNumber, s32 comparedKind) {
     return kindNumber == comparedKind;
 }
@@ -104,12 +91,12 @@ BOOL Floater::TryInitModelAndAnimation() {
     EnterParkedState();
     return TRUE;
 }
-static inline const FloaterFn &func_ov127_020a158c_inline() {
+inline const FloaterFn &Floater::GetAdvanceEdgesClockwiseFunc() {
     return &Floater::AdvanceEdgesClockwise;
 }
 
 ModelFile gFloaterModelFile(FILE_P_HEYHO_P_HEYHO_MINI_NSBMD);
-static inline const FloaterFn &func_ov127_020a0bf0_inline() {
+inline const FloaterFn &Floater::GetNopHandlerFromStartFlyAway() {
     return &Floater::NopHandler;
 }
 
@@ -135,7 +122,7 @@ void Floater::StartFromSideAtGameStart(const FloaterParams *params) {
     mRotation.mAngleY = 0;
     mTimer = 8;
     mIsBumped = 0;
-    mHandlerFunc = func_ov127_020a2d48_inline();
+    mHandlerFunc = GetAdvanceApproachAtGameStartFunc();
 }
 
 void Floater::AdvanceApproachAtGameStart() {
@@ -192,11 +179,11 @@ void Floater::AdvanceApproachAtGameStart() {
         StartSoundWithPanFromFixedX(NCS_SE_MGS_HEIHOFLY, mPos.x + 0x80000);
     }
 }
-static inline const FloaterFn &func_ov127_020a2930_inline() {
+inline const FloaterFn &Floater::GetAdvanceApproachDuringPlayFunc() {
     return &Floater::AdvanceApproachDuringPlay;
 }
 
-static inline const FloaterFn &func_ov127_020a0f94_inline2() {
+inline const FloaterFn &Floater::GetAdvanceDodgeFromStartDodge() {
     return &Floater::AdvanceDodge;
 }
 const FloaterParams gStartLayouts[15][3] = {
@@ -287,7 +274,7 @@ void Floater::StartFromSideDuringPlay(const FloaterParams *params) {
     mScale = mStartScale;
     mRotation.mAngleY = 0;
     mIsBumped = 0;
-    mHandlerFunc = func_ov127_020a2930_inline();
+    mHandlerFunc = GetAdvanceApproachDuringPlayFunc();
 }
 
 void Floater::AdvanceApproachDuringPlay() {
@@ -352,10 +339,10 @@ void Floater::AdvanceApproachDuringPlay() {
 }
 
 void Floater::StartFlyAway() {
-    if (mHandlerFunc == func_ov127_020a0bf0_inline()) {
+    if (mHandlerFunc == GetNopHandlerFromStartFlyAway()) {
         return;
     }
-    if (mHandlerFunc == func_ov127_020a0de4_inline()) {
+    if (mHandlerFunc == GetAdvanceSquashFromStartFlyAway()) {
         return;
     }
     static Vector leftOffset(-0x100000, 0, 0);
@@ -375,7 +362,7 @@ void Floater::StartFlyAway() {
     mScaleFactors.x = 0x1400;
     mScaleFactors.y = 0x1400;
     mScaleFactors.z = 0x1400;
-    mHandlerFunc = func_ov127_020a263c_inline();
+    mHandlerFunc = GetAdvanceFlyAwayThenParkFunc();
 }
 
 void Floater::AdvanceFlyAwayThenPark() {
@@ -394,17 +381,17 @@ void Floater::AdvanceFlyAwayThenPark() {
         EnterParkedState();
     }
 }
-static inline const FloaterFn &func_ov127_020a0bf0_inline6() {
+inline const FloaterFn &Floater::GetNopHandlerFromIsEveryFloaterParked() {
     return &Floater::NopHandler;
 }
 
-static inline const FloaterFn &func_ov127_020a25b8_inline() {
+inline const FloaterFn &Floater::GetAdvanceWaveInPlaceFunc() {
     return &Floater::AdvanceWaveInPlace;
 }
 
 void Floater::StartWaveInPlace() {
     mRotation.mAngleY = 0;
-    mHandlerFunc = func_ov127_020a25b8_inline();
+    mHandlerFunc = GetAdvanceWaveInPlaceFunc();
 }
 
 void Floater::AdvanceWaveInPlace() {
@@ -419,7 +406,7 @@ void Floater::StartWaveAcross() {
     mVelocity.x = 0x800;
     mVelocity.y = 0;
     mVelocity.z = 0;
-    mHandlerFunc = func_ov127_020a24ac_inline();
+    mHandlerFunc = GetAdvanceWaveAcrossFunc();
 }
 
 void Floater::AdvanceWaveAcross() {
@@ -443,7 +430,7 @@ void Floater::StartReflectVertically() {
     mVelocity.x = 0;
     mVelocity.y = 0x800;
     mVelocity.z = 0;
-    mHandlerFunc = func_ov127_020a23e0_inline();
+    mHandlerFunc = GetAdvanceReflectVerticallyFunc();
     mRotation.mAngleY = 0;
 }
 
@@ -465,7 +452,7 @@ void Floater::StartReflectInFixedBox() {
     mVelocity.x = mStartVelocityX;
     mVelocity.y = mStartVelocityY;
     mVelocity.z = mStartVelocityZ;
-    mHandlerFunc = func_ov127_020a2278_inline2();
+    mHandlerFunc = GetAdvanceReflectInFixedBoxFunc();
 }
 
 void Floater::AdvanceReflectInFixedBox() {
@@ -543,7 +530,7 @@ void Floater::StartVShapeShuttle() {
     } else {
         mVelocity.MultiplyInPlace(mSpeed);
     }
-    mHandlerFunc = func_ov127_020a1e90_inline();
+    mHandlerFunc = GetAdvanceVShapeShuttleFunc();
 }
 
 static inline void func_ov127_020a1440_inline(Vector *position, Vec3 *delta) {
@@ -597,11 +584,11 @@ void Floater::AdvanceVShapeShuttle() {
     }
     StartSquashOrPushOnContact();
 }
-static inline const FloaterFn &func_ov127_020a1d50_inline() {
+inline const FloaterFn &Floater::GetAdvanceReflectInBoundsFunc() {
     return &Floater::AdvanceReflectInBounds;
 }
 
-static inline const FloaterFn &func_ov127_020a2d48_inline() {
+inline const FloaterFn &Floater::GetAdvanceApproachAtGameStartFunc() {
     return &Floater::AdvanceApproachAtGameStart;
 }
 
@@ -609,7 +596,7 @@ void Floater::StartReflectInBounds() {
     mVelocity.x = mStartVelocityX;
     mVelocity.y = mStartVelocityY;
     mVelocity.z = mStartVelocityZ;
-    mHandlerFunc = func_ov127_020a1d50_inline();
+    mHandlerFunc = GetAdvanceReflectInBoundsFunc();
 }
 
 void Floater::AdvanceReflectInBounds() {
@@ -642,11 +629,11 @@ static inline void func_ov127_020a0f94_inline(Vector *dest, const Vec3 &source) 
     dest->z = source.z;
 }
 s32 gFloaterCount;
-static inline const FloaterFn &func_ov127_020a1440_inline2() {
+inline const FloaterFn &Floater::GetAdvanceEdgesCounterclockwiseFunc() {
     return &Floater::AdvanceEdgesCounterclockwise;
 }
 
-static inline const FloaterFn &func_ov127_020a0bf0_inline2() {
+inline const FloaterFn &Floater::GetNopHandlerFromEnterParkedState() {
     return &Floater::NopHandler;
 }
 
@@ -690,7 +677,7 @@ void Floater::StartDiagonalShuttleFalling() {
     } else {
         mVelocity.MultiplyInPlace(mSpeed);
     }
-    mHandlerFunc = func_ov127_020a1a0c_inline();
+    mHandlerFunc = GetAdvanceDiagonalShuttleFallingFunc();
 }
 
 void Floater::AdvanceDiagonalShuttleFalling() {
@@ -733,11 +720,11 @@ void Floater::AdvanceDiagonalShuttleFalling() {
 }
 void *data_ov127_020b8654;
 s32 gIsScorePopupEnabled;
-static inline const FloaterFn &func_ov127_020a1e90_inline() {
+inline const FloaterFn &Floater::GetAdvanceVShapeShuttleFunc() {
     return &Floater::AdvanceVShapeShuttle;
 }
 s32 gActiveFloaterCount;
-static inline const FloaterFn &func_ov127_020a0bf0_inline5() {
+inline const FloaterFn &Floater::GetNopHandlerFromStartParkedFloaterFromEarlyRecords() {
     return &Floater::NopHandler;
 }
 
@@ -781,7 +768,7 @@ void Floater::StartDiagonalShuttleRising() {
     } else {
         mVelocity.MultiplyInPlace(mSpeed);
     }
-    mHandlerFunc = func_ov127_020a16c8_inline();
+    mHandlerFunc = GetAdvanceDiagonalShuttleRisingFunc();
 }
 
 void Floater::AdvanceDiagonalShuttleRising() {
@@ -822,7 +809,7 @@ void Floater::AdvanceDiagonalShuttleRising() {
     }
     StartSquashOrPushOnContact();
 }
-static inline const FloaterFn &func_ov127_020a0bf0_inline3() {
+inline const FloaterFn &Floater::GetNopHandlerFromDrawModelUnlessParked() {
     return &Floater::NopHandler;
 }
 
@@ -831,7 +818,7 @@ void Floater::StartEdgesClockwise() {
     mVelocity.x = mStartVelocityX;
     mVelocity.y = mStartVelocityY;
     mVelocity.z = mStartVelocityZ;
-    mHandlerFunc = func_ov127_020a158c_inline();
+    mHandlerFunc = GetAdvanceEdgesClockwiseFunc();
 }
 
 void Floater::AdvanceEdgesClockwise() {
@@ -908,7 +895,7 @@ const FloaterParams gLateAppearRecords[9][5] = {
      {0x1000, {0x1000, 0, 0}, {-0xc0000, 0xc0000, -0xc0000, 0xc0000}, {0, -0x60000, 0}, 1},
      {0x1000, {0x2000, 0, 0}, {-0xc0000, 0xc0000, -0xc0000, 0xc0000}, {0, -0x60000, 0}, 0xa},
      {0x1000, {0x2000, 0, 0}, {-0xc0000, 0xc0000, -0xc0000, 0xc0000}, {0, -0x30000, 0}, 0xa}}};
-static inline const FloaterFn &func_ov127_020a23e0_inline() {
+inline const FloaterFn &Floater::GetAdvanceReflectVerticallyFunc() {
     return &Floater::AdvanceReflectVertically;
 }
 
@@ -919,7 +906,7 @@ void Floater::StartEdgesCounterclockwise() {
     mVelocity.x = mStartVelocityX;
     mVelocity.y = mStartVelocityY;
     mVelocity.z = mStartVelocityZ;
-    mHandlerFunc = func_ov127_020a1440_inline2();
+    mHandlerFunc = GetAdvanceEdgesCounterclockwiseFunc();
 }
 
 void Floater::AdvanceEdgesCounterclockwise() {
@@ -949,7 +936,7 @@ void Floater::AdvanceEdgesCounterclockwise() {
     }
     StartSquashOrPushOnContact();
 }
-static inline const FloaterFn &func_ov127_020a24ac_inline() {
+inline const FloaterFn &Floater::GetAdvanceWaveAcrossFunc() {
     return &Floater::AdvanceWaveAcross;
 }
 
@@ -962,7 +949,7 @@ void Floater::StartDodge() {
     mVelocity.x = mStartVelocityX;
     mVelocity.y = mStartVelocityY;
     mVelocity.z = mStartVelocityZ;
-    mHandlerFunc = func_ov127_020a0f94_inline2();
+    mHandlerFunc = GetAdvanceDodgeFromStartDodge();
 }
 
 void Floater::AdvanceDodge() {
@@ -1077,7 +1064,7 @@ void Floater::StartSquash() {
         PlaneVector screenPos(screenColumn << 12, screenRow << 12);
         StartCounterAddToken(screenPos, mContactPlayerIndex, 1);
     }
-    mHandlerFunc = func_ov127_020a0de4_inline2();
+    mHandlerFunc = GetAdvanceSquashFromStartSquash();
 }
 
 void Floater::AdvanceSquash() {
@@ -1140,12 +1127,12 @@ void Floater::AddScoreAndPark() {
     }
     EnterParkedState();
 }
-static inline const FloaterFn &func_ov127_020a2278_inline2() {
+inline const FloaterFn &Floater::GetAdvanceReflectInFixedBoxFunc() {
     return &Floater::AdvanceReflectInFixedBox;
 }
 
 void Floater::EnterParkedState() {
-    mHandlerFunc = func_ov127_020a0bf0_inline2();
+    mHandlerFunc = GetNopHandlerFromEnterParkedState();
 }
 
 void Floater::NopHandler() {}
@@ -1163,7 +1150,7 @@ s32 gContactTargetCount;
 ContactTarget *gContactTargets[4];
 
 void Floater::DrawModelUnlessParked() {
-    if (mHandlerFunc == func_ov127_020a0bf0_inline3()) {
+    if (mHandlerFunc == GetNopHandlerFromDrawModelUnlessParked()) {
         return;
     }
     Vector scale = mScaleFactors.ComputeMultiplied(mScale);
@@ -1305,7 +1292,7 @@ BOOL Floater::IsBumpable() {
     BOOL isNotFlyingAway = mHandlerFunc != &Floater::AdvanceFlyAwayThenPark;
     if (isNotFlyingAway) {
         BOOL isNotDodgeTilted = TRUE;
-        BOOL isNotDodging = mHandlerFunc != func_ov127_020a0f94_inline3();
+        BOOL isNotDodging = mHandlerFunc != GetAdvanceDodgeFromIsBumpable();
         if (!isNotDodging) {
             if (mRotation.mAngleY != 0) {
                 isNotDodgeTilted = FALSE;
@@ -1412,11 +1399,11 @@ void DrawFloaters() {
         gFloaters[i].DrawModelUnlessParked();
     }
 }
-static inline const FloaterFn &func_ov127_020a263c_inline() {
+inline const FloaterFn &Floater::GetAdvanceFlyAwayThenParkFunc() {
     return &Floater::AdvanceFlyAwayThenPark;
 }
 
-static inline const FloaterFn &func_ov127_020a0de4_inline() {
+inline const FloaterFn &Floater::GetAdvanceSquashFromStartFlyAway() {
     return &Floater::AdvanceSquash;
 }
 
@@ -1425,7 +1412,7 @@ void StartParkedFloaterFromLateRecords() {
     s32 row;
     s32 column;
     for (i = 0; i < gFloaterCount; i++) {
-        if (gFloaters[i].mHandlerFunc == func_ov127_020a0bf0_inline4()) {
+        if (gFloaters[i].mHandlerFunc == Floater::GetNopHandlerFromStartParkedFloaterFromLateRecords()) {
             row = (AdvanceRandomAndSetCallerShifted() * 9) >> 12;
             column = (AdvanceRandomAndSetCallerShifted() * 5) >> 12;
             gFloaters[i].StartFromSideDuringPlay(&gLateAppearRecords[row][column]);
@@ -1434,11 +1421,11 @@ void StartParkedFloaterFromLateRecords() {
         }
     }
 }
-static inline const FloaterFn &func_ov127_020a1a0c_inline() {
+inline const FloaterFn &Floater::GetAdvanceDiagonalShuttleFallingFunc() {
     return &Floater::AdvanceDiagonalShuttleFalling;
 }
 
-static inline const FloaterFn &func_ov127_020a16c8_inline() {
+inline const FloaterFn &Floater::GetAdvanceDiagonalShuttleRisingFunc() {
     return &Floater::AdvanceDiagonalShuttleRising;
 }
 
@@ -1447,7 +1434,7 @@ void StartParkedFloaterFromEarlyRecords() {
     s32 row;
     s32 column;
     for (i = 0; i < gFloaterCount; i++) {
-        if (gFloaters[i].mHandlerFunc == func_ov127_020a0bf0_inline5()) {
+        if (gFloaters[i].mHandlerFunc == Floater::GetNopHandlerFromStartParkedFloaterFromEarlyRecords()) {
             row = (AdvanceRandomAndSetCallerShifted() * 9) >> 12;
             column = (AdvanceRandomAndSetCallerShifted() << 1) >> 12;
             gFloaters[i].StartFromSideDuringPlay(&gEarlyAppearRecords[row][column]);
@@ -1463,7 +1450,7 @@ void StartAllFloatersFlyAway() {
         gFloaters[i].StartFlyAway();
     }
 }
-static inline const FloaterFn &func_ov127_020a0bf0_inline4() {
+inline const FloaterFn &Floater::GetNopHandlerFromStartParkedFloaterFromLateRecords() {
     return &Floater::NopHandler;
 }
 
@@ -1488,17 +1475,17 @@ const FloaterParams gRandomStartRecords[4][4] = {
 BOOL IsEveryFloaterParked() {
     s32 i;
     for (i = 0; i < gFloaterCount; i++) {
-        if (!(gFloaters[i].mHandlerFunc == func_ov127_020a0bf0_inline6())) {
+        if (!(gFloaters[i].mHandlerFunc == Floater::GetNopHandlerFromIsEveryFloaterParked())) {
             return FALSE;
         }
     }
     return TRUE;
 }
-static inline const FloaterFn &func_ov127_020a0de4_inline2() {
+inline const FloaterFn &Floater::GetAdvanceSquashFromStartSquash() {
     return &Floater::AdvanceSquash;
 }
 
-static inline const FloaterFn &func_ov127_020a0f94_inline3() {
+inline const FloaterFn &Floater::GetAdvanceDodgeFromIsBumpable() {
     return &Floater::AdvanceDodge;
 }
 

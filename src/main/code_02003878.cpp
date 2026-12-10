@@ -19,22 +19,19 @@
 #include "code_0205582c.h"
 #include "main/code_020a0edc.h"
 
-static inline void (SubScreenAnimation::*func_02003bf8_inline())();
-static inline void (SubScreenAnimation::*func_02003b14_inline())();
-
-static inline void (SubScreenAnimation::*func_02003ba0_inline())() {
+inline SubScreenAnimationFn SubScreenAnimation::DrawFirstMarkerFunc() {
     return &SubScreenAnimation::DrawFirstMarker;
 }
 
-static inline void (SubScreenAnimation::*func_020039ec_inline())() {
+inline SubScreenAnimationFn SubScreenAnimation::AdvanceSecondPulseFunc() {
     return &SubScreenAnimation::AdvanceSecondPulse;
 }
 
-static inline void (SubScreenAnimation::*func_02003904_inline())() {
+inline SubScreenAnimationFn SubScreenAnimation::DrawSecondMarkerFunc() {
     return &SubScreenAnimation::DrawSecondMarker;
 }
 
-static inline void (SubScreenAnimation::*func_02003d3c_inline())() {
+inline SubScreenAnimationFn SubScreenAnimation::AdvanceFirstApproachFunc() {
     return &SubScreenAnimation::AdvanceFirstApproach;
 }
 
@@ -261,7 +258,7 @@ void SubScreenAnimation::DrawSubScreen() {
 
 OamSourceEntry gFirstMarkerEntry = {{0x41f800f0}, {0xffff002a}};
 
-static inline void (SubScreenAnimation::*func_02003940_inline())() {
+inline SubScreenAnimationFn SubScreenAnimation::AdvanceLeaveFunc() {
     return &SubScreenAnimation::AdvanceLeave;
 }
 
@@ -273,8 +270,8 @@ void SubScreenAnimation::ResetAnimation() {
     if (mLevel == 0) {
         mTargetAnimation.SetupEntryTable(&gAnimationTables, 0, 2, 0x1000, 0);
     }
-    mHandlerFunc = func_02003d3c_inline();
-    mDrawFunc = func_02003ba0_inline();
+    mHandlerFunc = SubScreenAnimation::AdvanceFirstApproachFunc();
+    mDrawFunc = SubScreenAnimation::DrawFirstMarkerFunc();
 }
 
 void SubScreenAnimation::AdvanceFirstApproach() {
@@ -294,7 +291,7 @@ void SubScreenAnimation::EnterFirstPulseState() {
     if (mLevel == 2) {
         mUnk_68 = 0x2000;
     }
-    mHandlerFunc = func_02003bf8_inline();
+    mHandlerFunc = SubScreenAnimation::AdvanceFirstPulseFunc();
     mDrawFunc = 0;
 }
 
@@ -338,8 +335,8 @@ void SubScreenAnimation::EnterSecondApproachState() {
     mIsFirstMarkerShown = 1;
     mSecondMarkerPosX = mMarkerStartPosX;
     mSecondMarkerPosY = mMarkerStartPosY;
-    mHandlerFunc = func_02003b14_inline();
-    mDrawFunc = func_02003904_inline();
+    mHandlerFunc = SubScreenAnimation::AdvanceSecondApproachFunc();
+    mDrawFunc = SubScreenAnimation::DrawSecondMarkerFunc();
 }
 
 void SubScreenAnimation::AdvanceSecondApproach() {
@@ -349,7 +346,7 @@ void SubScreenAnimation::AdvanceSecondApproach() {
     mSecondMarkerAnimation.AdvanceEntryTable();
 }
 
-static inline void (SubScreenAnimation::*func_02003bf8_inline())() {
+inline SubScreenAnimationFn SubScreenAnimation::AdvanceFirstPulseFunc() {
     return &SubScreenAnimation::AdvanceFirstPulse;
 }
 
@@ -360,7 +357,7 @@ void SubScreenAnimation::EnterSecondPulseState() {
     } else {
         mUnk_68 = 0x1000;
     }
-    mHandlerFunc = func_020039ec_inline();
+    mHandlerFunc = SubScreenAnimation::AdvanceSecondPulseFunc();
     mTimer = 0x28;
     mBlinkTimer = mTimer + 0x20;
     mPulseCount = 0;
@@ -385,13 +382,13 @@ void SubScreenAnimation::AdvanceSecondPulse() {
     }
 }
 
-static inline void (SubScreenAnimation::*func_02003b14_inline())() {
+inline SubScreenAnimationFn SubScreenAnimation::AdvanceSecondApproachFunc() {
     return &SubScreenAnimation::AdvanceSecondApproach;
 }
 
 void SubScreenAnimation::EnterLeaveState() {
     mIsFirstMarkerShown = 1;
-    mHandlerFunc = func_02003940_inline();
+    mHandlerFunc = SubScreenAnimation::AdvanceLeaveFunc();
 }
 
 void SubScreenAnimation::AdvanceLeave() {

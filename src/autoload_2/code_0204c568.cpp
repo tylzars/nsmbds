@@ -33,22 +33,22 @@ s32 (*gLoadKindOverlaysHook)(u16 a);
 u16 gPendingKindNumber;
 s32 data_02085224 = 1;
 
-static inline const Unk01ffd524FnB &data_02085228_inline() {
+inline Unk01ffd524FnB Process::ProcessCreateResultFunc() {
     return &Process::ProcessCreateResult;
 }
-static inline const Unk01ffd524FnA &data_02085230_inline() {
+inline Unk01ffd524FnA Process::ReleaseFunc() {
     return &Process::Release;
 }
-static inline const Unk01ffd524FnA &data_02085240_inline() {
+inline Unk01ffd524FnA Process::TryInitOnCreateFunc() {
     return &Process::TryInitOnCreate;
 }
-static inline const Unk01ffd524FnA &data_02085248_inline() {
+inline Unk01ffd524FnA Process::TryPassDeleteGateFunc() {
     return &Process::TryPassDeleteGate;
 }
-static inline const Unk01ffd524FnA &data_02085238_inline() {
+inline Unk01ffd524FnA Process::TryPassCreateGateFunc() {
     return &Process::TryPassCreateGate;
 }
-static inline const Unk01ffd524FnB &data_02085250_inline() {
+inline Unk01ffd524FnB Process::ProcessDeleteResultFunc() {
     return &Process::ProcessDeleteResult;
 }
 
@@ -341,12 +341,14 @@ void Process::RunCreateOrQueue() {
 }
 
 s32 Process::RunCreatePass() {
-    return RunGatedPass(this, data_02085240_inline(), data_02085238_inline(), data_02085228_inline());
+    return RunGatedPass(this, Process::TryInitOnCreateFunc(), Process::TryPassCreateGateFunc(),
+                        Process::ProcessCreateResultFunc());
 }
 
 s32 Process::RunDeletePass() {
     u16 kindNumber = mKindNumber;
-    s32 result = RunGatedPass(this, data_02085230_inline(), data_02085248_inline(), data_02085250_inline());
+    s32 result = RunGatedPass(this, Process::ReleaseFunc(), Process::TryPassDeleteGateFunc(),
+                              Process::ProcessDeleteResultFunc());
     if (result == 1) {
         RunReleaseKindOverlaysHook(kindNumber);
     }

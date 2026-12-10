@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "ov000/code_020bec0c.h"
 
 struct Unk020c090cB {
     /* 0 */ s32 mUnk_00;
@@ -91,6 +92,42 @@ struct SubScreenPanel {
     void RefreshSlotPanel(s32 slot);
     void AdvanceButtonState(s32 slot);
     void LoadSubScreenGraphics(s32 slot);
+    static SubScreenPanelIndexFn GrowBoxScaleFromZeroFunc();
+    static SubScreenPanelIndexFn ShrinkButtonScaleFunc();
+    static SubScreenPanelIndexFn RefreshBoxScaleFromTableForThirdBoxStateFunc();
+    static SubScreenPanelIndexFn RefreshSlotPanelFunc();
+    static SubScreenPanelIndexFn DrawBoxProgressAndButtonForFadeOutFunc();
+    static SubScreenPanelIndexFn AdvanceFadeOutAfterTimerFunc();
+    static SubScreenPanelIndexFn RefreshBoxScaleFromTableForSecondBoxStateFunc();
+    static SubScreenPanelIndexFn EnterNextBoxStateForThirdBoxStateFunc();
+    static SubScreenPanelIndexFn ResetBoxStateForFourthBoxStateFunc();
+    static SubScreenPanelIndexFn RefreshBoxScaleFromTableForFourthBoxStateFunc();
+    static SubScreenPanelIndexFn EnterBoxResetScaleStateFunc();
+    static SubScreenPanelIndexFn GrowButtonScaleFunc();
+    static SubScreenPanelIndexFn DrawBoxProgressAndButtonForGrowFunc();
+    static SubScreenPanelIndexFn MoveButtonAfterTimerFunc();
+    static SubScreenPanelIndexFn EnterBoxFallStateFunc();
+    static SubScreenPanelIndexFn StartIfTouchedOrPressedFunc();
+    static SubScreenPanelIndexFn DrawBoxAndProgressBarWrapperFunc();
+    static SubScreenPanelIndexFn DrawBoxProgressAndButtonForShrinkFunc();
+    static SubScreenPanelIndexFn EnterBoxGrowToNormalStateFunc();
+    static SubScreenPanelIndexFn DrawBoxProgressAndButtonFunc();
+    static SubScreenPanelIndexFn DrawBoxProgressAndScrollSubBgsFunc();
+    static SubScreenPanelIndexFn GrowBoxScaleToNormalFunc();
+    static SubScreenPanelIndexFn ResetBoxScaleFunc();
+    static SubScreenPanelIndexFn ResetBoxStateForLastBoxStateFunc();
+    static SubScreenPanelIndexFn ShrinkBoxScaleToNormalFunc();
+    static SubScreenPanelIndexFn AdvanceCurrentSlotFadeOutAfterTimerFunc();
+    static SubScreenPanelIndexFn CreateObjectAndResetBoxFunc();
+    static SubScreenPanelIndexFn EnterBoxShrinkToNormalStateFunc();
+    static SubScreenPanelIndexFn MoveButtonInFunc();
+    static SubScreenPanelIndexFn DrawBoxProgressAndButtonForStartFunc();
+    static SubScreenPanelIndexFn RefreshBoxScaleFromTableForFirstBoxStateFunc();
+    static SubScreenPanelIndexFn EnterNextBoxStateForFirstBoxStateFunc();
+    static SubScreenPanelIndexFn StartHintAndEnterNextBoxStateFunc();
+    static SubScreenPanelIndexFn AdvanceBoxFallFunc();
+    static SubScreenPanelIndexFn DrawPanelOrBoxAndProgressBarFunc();
+    static SubScreenPanelIndexFn ShrinkBoxScaleFromNormalFunc();
     /* 00 */ u8 pad_00[4];
     /* 04 */ s32 mRememberedMarkerPrevOffsetYFixed;
 // One per call of the function that steps the remembered marker offset, not per frame; zero when the marker motion

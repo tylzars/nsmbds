@@ -74,6 +74,12 @@ public:
     u32 CountLines(u8 *text);
     s32 MeasureLineWidth(u8 *text, NNSG2dFont *font, u32 letterSpacing, u32 lineIndex);
     u32 MeasureCurrentLineWidth(TextRenderer *renderer, NNSG2dFont *font, u32 letterSpacing);
+    static TextMeasurerFn InsertNicknameTextFunc();
+    static TextMeasurerFn InsertFourthArgumentTextFunc();
+    static TextMeasurerFn InsertThirdArgumentTextFunc();
+    static TextMeasurerFn InsertSecondArgumentTextFunc();
+    static TextMeasurerFn InsertNumberTextFunc();
+    static TextMeasurerFn InsertFirstArgumentTextFunc();
 };
 
 class Unk02015258 {
@@ -140,6 +146,13 @@ public:
     void RenderBusyCanvases();
     void ResetTextSources();
     void ClearArgumentTexts(s32 argumentIndex);
+    static TextRendererFn InsertNicknameTextFunc();
+    static TextRendererFn InsertThirdArgumentTextFunc();
+    static TextRendererFn InsertNumberTextFunc();
+    static TextRendererFn InsertFourthArgumentTextFunc();
+    static TextRendererFn InsertFirstArgumentTextFunc();
+    static TextRendererFn SetColorIndexFunc();
+    static TextRendererFn InsertSecondArgumentTextFunc();
 };
 
 class TextSystem {

@@ -29,64 +29,39 @@
 #include "main/code_02006b64.h"
 #include "ov000/code_020acd84.h"
 
-static inline Unk020a8d20Fn data_ov000_020c6f50_inline();
-static inline Unk020a8d20Fn data_ov000_020c6f48_inline();
-static inline TileContactVoidNoArgFn data_ov000_020c6f60_inline();
-static inline TileContactVoidNoArgFn data_ov000_020c6f20_inline();
-static inline TileContactVoidNoArgFn data_ov000_020c6f18_inline();
-static inline Unk020a8d20Fn data_ov000_020c6fa0_inline();
-static inline Unk020a8d20Fn data_ov000_020c6f90_inline();
-static inline TileContactVoidNoArgFn data_ov000_020c6f40_inline();
-static inline TileContactVoidNoArgFn data_ov000_020c6fe8_inline();
-static inline TileContactVoidNoArgFn data_ov000_020c6f28_inline();
-static inline TileContactVoidNoArgFn data_ov000_020c6ff8_inline();
-static inline TileContactVoidNoArgFn data_ov000_020c6f88_inline();
-static inline TileContactVoidNoArgFn data_ov000_020c6fc8_inline();
-static inline TileContactVoidNoArgFn data_ov000_020c6fb8_inline();
-static inline Unk020a8d20Fn data_ov000_020c6f98_inline();
-static inline TileContactVoidNoArgFn data_ov000_020c6f30_inline();
-static inline TileContactVoidNoArgFn data_ov000_020c6f38_inline();
-static inline TileContactVoidNoArgFn data_ov000_020c6ff0_inline();
-static inline TileContactVoidNoArgFn data_ov000_020c6fd0_inline();
-static inline Unk020a8d20Fn data_ov000_020c6fc0_inline();
-static inline TileContactVoidNoArgFn data_ov000_020c6f70_inline();
-static inline TileContactVoidNoArgFn data_ov000_020c6f58_inline();
-static inline Unk020a8d20Fn data_ov000_020c6fe0_inline();
-static inline TileContactVoidNoArgFn data_ov000_020c6fd8_inline();
-static inline Unk020a8d20Fn data_ov000_020c6fb0_inline();
 
-static inline Unk020a8d20Fn data_ov000_020c6f50_inline() {
+inline Unk020a8d20Fn TileContact::AdvanceCrawlLeftFunc() {
     return &TileContact::AdvanceCrawlLeft;
 }
-static inline Unk020a8d20Fn data_ov000_020c6f48_inline() {
+inline Unk020a8d20Fn TileContact::AdvanceCornerTopFunc() {
     return &TileContact::AdvanceCornerTop;
 }
 extern "C" const u8 gTileRankByKind[20] = {0x3, 0x5, 0xd, 0x4, 0x0, 0x1, 0x2,  0x6, 0x7, 0x8,
                                            0x9, 0xa, 0xb, 0xc, 0xe, 0xf, 0x10, 0x0, 0x0, 0x0};
-static inline TileContactVoidNoArgFn data_ov000_020c6f60_inline() {
+inline TileContactVoidNoArgFn TileContact::NopHandlerForTileRank7Func() {
     return &TileContact::NopHandler;
 }
-static inline TileContactVoidNoArgFn data_ov000_020c6f20_inline() {
+inline TileContactVoidNoArgFn TileContact::NopHandlerForTileRank8Func() {
     return &TileContact::NopHandler;
 }
-static inline TileContactVoidNoArgFn data_ov000_020c6f18_inline() {
+inline TileContactVoidNoArgFn TileContact::ApplySinkDriftFunc() {
     return &TileContact::ApplySinkDrift;
 }
 extern "C" const s32 gFixedScaleFactors[5] = {0x0, 0x400, 0x800, 0x1000, 0x2000};
 extern "C" const u8 gSlopeClassByShape[20] = {0x3, 0x3, 0x2, 0x2, 0x2, 0x2, 0x4, 0x4, 0x4, 0x4,
                                               0x0, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x0};
 u32 gCornerLeftNeighborMasks[2] = {0x88b90000, 0x48d90000};
-static inline Unk020a8d20Fn data_ov000_020c6fa0_inline() {
+inline Unk020a8d20Fn TileContact::AdvanceCornerRightFunc() {
     return &TileContact::AdvanceCornerRight;
 }
 extern "C" const u8 gSlopeSideByShape[20] = {0x1, 0x0, 0x1, 0x1, 0x0, 0x0, 0x1, 0x1, 0x0, 0x0,
                                              0x0, 0x1, 0x1, 0x1, 0x1, 0x0, 0x0, 0x0, 0x0, 0x0};
-static inline Unk020a8d20Fn data_ov000_020c6f90_inline() {
+inline Unk020a8d20Fn TileContact::AdvanceCornerLeftFunc() {
     return &TileContact::AdvanceCornerLeft;
 }
 extern "C" const s32 gSlopeClassScales[5] = {0x1000, 0x1a00, 0x2b00, 0x3000, 0x1a00};
 extern "C" const s32 gOffsetXByTileValue[6] = {0x10000, 0x0, 0x8000, 0x18000, 0x8000, -0x8000};
-static inline TileContactVoidNoArgFn data_ov000_020c6f40_inline() {
+inline TileContactVoidNoArgFn TileContact::NopHandlerForTileRank2Func() {
     return &TileContact::NopHandler;
 }
 extern "C" const SlopeAngles gSlopeAnglesByShape[19] = {
@@ -94,17 +69,17 @@ extern "C" const SlopeAngles gSlopeAnglesByShape[19] = {
     {-0x12ea, 0x12ea}, {0x2d16, -0x2d16}, {0x2d16, -0x2d16}, {-0x2d16, 0x2d16}, {-0x2d16, 0x2d16},
     {0x0, 0x0},        {0x9fb, -0x9fb},   {0x9fb, -0x9fb},   {0x9fb, -0x9fb},   {0x9fb, -0x9fb},
     {-0x9fb, 0x9fb},   {-0x9fb, 0x9fb},   {-0x9fb, 0x9fb},   {-0x9fb, 0x9fb}};
-static inline TileContactVoidNoArgFn data_ov000_020c6fe8_inline() {
+inline TileContactVoidNoArgFn TileContact::NopHandlerForTileRank12Func() {
     return &TileContact::NopHandler;
 }
-static inline TileContactVoidNoArgFn data_ov000_020c6f28_inline() {
+inline TileContactVoidNoArgFn TileContact::NopHandlerForTileRank15Func() {
     return &TileContact::NopHandler;
 }
 extern "C" const s16 gUndersideSlopeAngles[38] = {
     0x6000,  -0x2000, -0x6000, 0x2000,  0x6d16,  -0x12ea, 0x6d16,  -0x12ea, -0x6d16, 0x12ea, -0x6d16, 0x12ea, 0x52ea,
     -0x2d16, 0x52ea,  -0x2d16, -0x52ea, 0x2d16,  -0x52ea, 0x2d16,  -0x8000, 0x0,     0x7605, -0x9fb,  0x7605, -0x9fb,
     0x7605,  -0x9fb,  0x7605,  -0x9fb,  -0x7605, 0x9fb,   -0x7605, 0x9fb,   -0x7605, 0x9fb,  -0x7605, 0x9fb};
-static inline TileContactVoidNoArgFn data_ov000_020c6ff8_inline() {
+inline TileContactVoidNoArgFn TileContact::NopHandlerForTileRank16Func() {
     return &TileContact::NopHandler;
 }
 extern "C" const NeighborSlopeRule gNeighborSlopeRules[8][2] = {
@@ -112,7 +87,7 @@ extern "C" const NeighborSlopeRule gNeighborSlopeRules[8][2] = {
     {{0x8000, 0xd, 0xc}, {0x8000, 0x10, 0x11}}, {{0x8000, 0xe, 0xd}, {0x8000, 0xf, 0x10}},
     {{0xa57e, 0x0, 0x0}, {0x5a82, 0x1, 0x1}},   {{0x8000, 0x2, 0x3}, {0x8000, 0x5, 0x4}},
     {{0xb619, 0x6, 0x7}, {0x49e7, 0x8, 0x9}},   {{0x8000, 0xb, 0xe}, {0x8000, 0x12, 0xf}}};
-static inline TileContactVoidNoArgFn data_ov000_020c6f88_inline() {
+inline TileContactVoidNoArgFn TileContact::NopHandlerForTileRank9Func() {
     return &TileContact::NopHandler;
 }
 extern "C" const s32 gSlopeAccelerationScales[19][2] = {
@@ -130,7 +105,7 @@ extern "C" const SlopeOrigin gSlopeOrigins[19] = {{0x0, -0x10000}, {0x0, 0x0},  
                                                   {0x8000, 0x0},   {0x0, 0x0},     {0x0, 0x0},      {0x0, -0x10000},
                                                   {0x0, -0xc000},  {0x0, -0x8000}, {0x0, -0x4000},  {0x0, 0x0},
                                                   {0x0, -0x4000},  {0x0, -0x8000}, {0x0, -0xc000}};
-static inline TileContactVoidNoArgFn data_ov000_020c6fc8_inline() {
+inline TileContactVoidNoArgFn TileContact::ApplyLeftDriftFunc() {
     return &TileContact::ApplyLeftDrift;
 }
 extern "C" const UndersideSlopeProfile gForcedUndersideProfiles[19] = {
@@ -139,7 +114,7 @@ extern "C" const UndersideSlopeProfile gForcedUndersideProfiles[19] = {
     {0x20000, -0x2000, 0x1000}, {0x10000, -0x2000, 0x1000}, {0x10000, 0x0, 0x0},     {0x0, 0x400, 0x1000},
     {0x4000, 0x400, 0x1000},    {0x8000, 0x400, 0x1000},    {0xc000, 0x400, 0x1000}, {0x10000, -0x400, 0x1000},
     {0xc000, -0x400, 0x1000},   {0x8000, -0x400, 0x1000},   {0x4000, -0x400, 0x1000}};
-static inline TileContactVoidNoArgFn data_ov000_020c6fb8_inline() {
+inline TileContactVoidNoArgFn TileContact::NopHandlerForTileRank3Func() {
     return &TileContact::NopHandler;
 }
 extern "C" const TopSlopeProfile gTopSlopeProfiles[19] = {{0x10000, -0x1000, 0x1000},
@@ -178,65 +153,68 @@ extern "C" const s32 gSlopeRunScales[19][6] = {
     {0xb00, 0x1400, 0xb00, 0x1400, 0xb00, 0x1800},    {0x1400, 0xb00, 0x1400, 0xb00, 0x1800, 0xb00},
     {0x1400, 0xb00, 0x1400, 0xb00, 0x1800, 0xb00},    {0x1400, 0xb00, 0x1400, 0xb00, 0x1800, 0xb00},
     {0x1400, 0xb00, 0x1400, 0xb00, 0x1800, 0xb00}};
-static inline Unk020a8d20Fn data_ov000_020c6f98_inline() {
+inline Unk020a8d20Fn TileContact::AdvanceCornerUndersideFunc() {
     return &TileContact::AdvanceCornerUnderside;
 }
-static inline TileContactVoidNoArgFn data_ov000_020c6f30_inline() {
+inline TileContactVoidNoArgFn TileContact::NopHandlerForTileRank10Func() {
     return &TileContact::NopHandler;
 }
-static inline TileContactVoidNoArgFn data_ov000_020c6f38_inline() {
+inline TileContactVoidNoArgFn TileContact::NopHandlerForTileRank13Func() {
     return &TileContact::NopHandler;
 }
 u16 gLastTileBlockRow;
 u32 gCornerRightOwnTileMasks[2] = {0x200000, 0x400000};
-static inline TileContactVoidNoArgFn data_ov000_020c6ff0_inline() {
+inline TileContactVoidNoArgFn TileContact::NopHandlerForTileRank14Func() {
     return &TileContact::NopHandler;
 }
 u16 gLastTileBlockColumn;
 s32 gIsTileProbeBitsMasked;
-static inline TileContactVoidNoArgFn data_ov000_020c6fd0_inline() {
+inline TileContactVoidNoArgFn TileContact::ApplyRightDriftFunc() {
     return &TileContact::ApplyRightDrift;
 }
-static inline Unk020a8d20Fn data_ov000_020c6fc0_inline() {
+inline Unk020a8d20Fn TileContact::AdvanceCrawlUndersideFunc() {
     return &TileContact::AdvanceCrawlUnderside;
 }
 u32 gCornerLeftOwnTileMasks[2] = {0x400000, 0x200000};
-static inline TileContactVoidNoArgFn data_ov000_020c6f70_inline() {
+inline TileContactVoidNoArgFn TileContact::NopHandlerForTileRank11Func() {
     return &TileContact::NopHandler;
 }
 s32 gContactStamp;
 u32 gCornerRightNeighborMasks[2] = {0x48d90000, 0x88b90000};
 TileContactVoidNoArgFn data_ov000_020cab5c[17] = {
-    data_ov000_020c6fd0_inline(), data_ov000_020c6fc8_inline(), data_ov000_020c6f40_inline(),
-    data_ov000_020c6fb8_inline(), data_ov000_020c6f18_inline(), data_ov000_020c6fd8_inline(),
-    data_ov000_020c6f58_inline(), data_ov000_020c6f60_inline(), data_ov000_020c6f20_inline(),
-    data_ov000_020c6f88_inline(), data_ov000_020c6f30_inline(), data_ov000_020c6f70_inline(),
-    data_ov000_020c6fe8_inline(), data_ov000_020c6f38_inline(), data_ov000_020c6ff0_inline(),
-    data_ov000_020c6f28_inline(), data_ov000_020c6ff8_inline(),
+    TileContact::ApplyRightDriftFunc(),         TileContact::ApplyLeftDriftFunc(),
+    TileContact::NopHandlerForTileRank2Func(),  TileContact::NopHandlerForTileRank3Func(),
+    TileContact::ApplySinkDriftFunc(),          TileContact::NopHandlerForTileRank5Func(),
+    TileContact::NopHandlerForTileRank6Func(),  TileContact::NopHandlerForTileRank7Func(),
+    TileContact::NopHandlerForTileRank8Func(),  TileContact::NopHandlerForTileRank9Func(),
+    TileContact::NopHandlerForTileRank10Func(), TileContact::NopHandlerForTileRank11Func(),
+    TileContact::NopHandlerForTileRank12Func(), TileContact::NopHandlerForTileRank13Func(),
+    TileContact::NopHandlerForTileRank14Func(), TileContact::NopHandlerForTileRank15Func(),
+    TileContact::NopHandlerForTileRank16Func(),
 };
-static inline TileContactVoidNoArgFn data_ov000_020c6f58_inline() {
+inline TileContactVoidNoArgFn TileContact::NopHandlerForTileRank6Func() {
     return &TileContact::NopHandler;
 }
-static inline Unk020a8d20Fn data_ov000_020c6fe0_inline() {
+inline Unk020a8d20Fn TileContact::AdvanceCrawlTopFunc() {
     return &TileContact::AdvanceCrawlTop;
 }
 Unk020a8d20Fn gCrawlAdvanceBySide[4] = {
-    data_ov000_020c6fe0_inline(),
-    data_ov000_020c6fb0_inline(),
-    data_ov000_020c6fc0_inline(),
-    data_ov000_020c6f50_inline(),
+    TileContact::AdvanceCrawlTopFunc(),
+    TileContact::AdvanceCrawlRightFunc(),
+    TileContact::AdvanceCrawlUndersideFunc(),
+    TileContact::AdvanceCrawlLeftFunc(),
 };
-static inline TileContactVoidNoArgFn data_ov000_020c6fd8_inline() {
+inline TileContactVoidNoArgFn TileContact::NopHandlerForTileRank5Func() {
     return &TileContact::NopHandler;
 }
-static inline Unk020a8d20Fn data_ov000_020c6fb0_inline() {
+inline Unk020a8d20Fn TileContact::AdvanceCrawlRightFunc() {
     return &TileContact::AdvanceCrawlRight;
 }
 Unk020a8d20Fn gCornerAdvanceBySide[4] = {
-    data_ov000_020c6f48_inline(),
-    data_ov000_020c6fa0_inline(),
-    data_ov000_020c6f98_inline(),
-    data_ov000_020c6f90_inline(),
+    TileContact::AdvanceCornerTopFunc(),
+    TileContact::AdvanceCornerRightFunc(),
+    TileContact::AdvanceCornerUndersideFunc(),
+    TileContact::AdvanceCornerLeftFunc(),
 };
 
 inline Vector::Vector() {}

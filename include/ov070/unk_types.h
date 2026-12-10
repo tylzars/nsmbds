@@ -58,6 +58,21 @@ public:
     void InitTrail();
     void AdvanceCurrentFunc(s32 funcArgument);
     BOOL SetCurrentFunc(KeronpaFn newFunc, s32 funcArgument);
+    const KeronpaFn &GetAdvanceFallFromReactToEnemyContact();
+    const KeronpaFn &GetAdvanceChaseFromDrawObject();
+    const KeronpaFn &GetAdvanceBurstFromAdvanceChase();
+    const KeronpaFn &GetAdvanceFallFromReactToStomp();
+    const KeronpaFn &GetAdvanceChaseFromTryInitOnCreate();
+    const KeronpaFn &GetAdvanceBurstFromDrawObject();
+    const KeronpaFn &GetAdvanceFallFromReactToPlayerAttack();
+    const KeronpaFn &GetAdvanceShootSegmentFromDrawObject();
+    const KeronpaFn &GetAdvanceChaseFromAdvanceShootSegment();
+    const KeronpaFn &GetAdvanceFallFromReactToMovingPlayer();
+    const KeronpaFn &GetAdvanceFallFromReactToPowerThreeContact();
+    const KeronpaFn &GetAdvanceFallFromReactToProjectile();
+    const KeronpaFn &GetAdvanceFallFromReactToBlueShellSlide();
+    const KeronpaFn &GetAdvanceBurstFromResolveContactWithPlayer();
+    const KeronpaFn &GetAdvanceShootSegmentFromAdvanceChase();
 
     /* 3f4 */ ModelRenderAnimation mKeronpaNsbmdAndNsbca;
     /* 49c */ ModelRender mKeronpaBodyNsbmd;

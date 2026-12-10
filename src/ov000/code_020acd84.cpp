@@ -6403,93 +6403,6 @@ BOOL TileMapView::UpdateStuckWatch() {
 #include "autoload_3/data_0208af3c.h"
 #include "autoload_3/data_02085a04.h"
 #include "main/code_02025a44.h"
-static inline const RandomTileValueFn &data_ov000_020c7274_inline();
-static inline const TileMapViewVoidNoArgFn &data_ov000_020c727c_inline();
-static inline const RandomTileValueFn &data_ov000_020c7284_inline();
-static inline const RandomTileValueFn &data_ov000_020c728c_inline();
-static inline const RandomTileValueFn &data_ov000_020c7294_inline();
-static inline const RandomTileValueFn &data_ov000_020c729c_inline();
-static inline const RandomTileValueFn &data_ov000_020c72a4_inline();
-static inline const RandomTileValueFn &data_ov000_020c72ac_inline();
-static inline const RandomTileValueFn &data_ov000_020c72b4_inline();
-static inline const TileMapViewVoidNoArgFn &data_ov000_020c72bc_inline();
-static inline const RandomTileValueFn &data_ov000_020c72c4_inline();
-static inline const RandomTileValueFn &data_ov000_020c72cc_inline();
-static inline const RandomTileValueFn &data_ov000_020c72d4_inline();
-static inline const RandomTileValueFn &data_ov000_020c72dc_inline();
-static inline const RandomTileValueFn &data_ov000_020c72e4_inline();
-static inline const RandomTileValueFn &data_ov000_020c72ec_inline();
-static inline const TileMapViewVoidNoArgFn &data_ov000_020c72f4_inline();
-static inline const TileMapViewVoidNoArgFn &data_ov000_020c72fc_inline();
-static inline const TileMapViewIndexFn &data_ov000_020c7304_inline();
-static inline const TileMapViewIndexFn &data_ov000_020c730c_inline();
-static inline const RandomTileValueFn &data_ov000_020c7314_inline();
-static inline const TileMapViewVoidNoArgFn &data_ov000_020c731c_inline();
-static inline const RandomTileValueFn &data_ov000_020c732c_inline();
-static inline const TileMapViewIndexFn &data_ov000_020c7334_inline();
-static inline const RandomTileValueFn &data_ov000_020c7344_inline();
-static inline const TileMapViewVoidNoArgFn &data_ov000_020c734c_inline();
-static inline const RandomTileValueFn &data_ov000_020c7354_inline();
-static inline const RandomTileValueFn &data_ov000_020c735c_inline();
-static inline const RandomTileValueFn &data_ov000_020c7364_inline();
-static inline const RandomTileValueFn &data_ov000_020c736c_inline();
-static inline const RandomTileValueFn &data_ov000_020c737c_inline();
-static inline const TileMapViewVoidNoArgFn &data_ov000_020c7384_inline();
-static inline const TileMapViewVoidNoArgFn &data_ov000_020c738c_inline();
-static inline const TileMapViewVoidNoArgFn &data_ov000_020c7394_inline();
-static inline const TileMapViewIndexFn &data_ov000_020c739c_inline();
-static inline const TileMapViewIndexFn &data_ov000_020c73a4_inline();
-static inline const RandomTileValueFn &data_ov000_020c73ac_inline();
-static inline const TileMapViewIndexFn &data_ov000_020c73b4_inline();
-static inline const TileMapViewIndexFn &data_ov000_020c73bc_inline();
-static inline const RandomTileValueFn &data_ov000_020c73c4_inline();
-static inline const RandomTileValueFn &data_ov000_020c73cc_inline();
-static inline const RandomTileValueFn &data_ov000_020c73d4_inline();
-static inline const RandomTileValueFn &data_ov000_020c73dc_inline();
-static inline const TileMapViewVoidNoArgFn &data_ov000_020c73e4_inline();
-static inline const TileMapViewVoidNoArgFn &data_ov000_020c73ec_inline();
-static inline const RandomTileValueFn &data_ov000_020c73f4_inline();
-static inline const TileMapViewVoidNoArgFn &data_ov000_020c73fc_inline();
-static inline const TileMapViewVoidNoArgFn &data_ov000_020c7404_inline();
-static inline const RandomTileValueFn &data_ov000_020c740c_inline();
-static inline const TileMapViewVoidNoArgFn &data_ov000_020c7414_inline();
-static inline const RandomTileValueFn &data_ov000_020c741c_inline();
-static inline const TileMapViewVoidNoArgFn &data_ov000_020c7424_inline();
-static inline const TileMapViewIndexFn &data_ov000_020c742c_inline();
-static inline const TileMapViewIndexFn &data_ov000_020c7434_inline();
-static inline const TileMapViewIndexFn &data_ov000_020c743c_inline();
-static inline const TileMapViewIndexFn &data_ov000_020c7444_inline();
-static inline const TileMapViewIndexFn &data_ov000_020c744c_inline();
-static inline const TileMapViewIndexFn &data_ov000_020c7454_inline();
-static inline const RandomTileValueFn &data_ov000_020c745c_inline();
-static inline const TileMapViewIndexFn &data_ov000_020c7464_inline();
-static inline const TileMapViewVoidNoArgFn &data_ov000_020c746c_inline();
-static inline const RandomTileValueFn &data_ov000_020c7474_inline();
-static inline const TileMapViewIndexFn &data_ov000_020c747c_inline();
-static inline const RandomTileValueFn &data_ov000_020c7484_inline();
-static inline const RandomTileValueFn &data_ov000_020c748c_inline();
-static inline const TileMapViewVoidNoArgFn &data_ov000_020c7494_inline();
-static inline const RandomTileValueFn &data_ov000_020c749c_inline();
-static inline const TileMapViewVoidNoArgFn &data_ov000_020c74a4_inline();
-static inline const RandomTileValueFn &data_ov000_020c74ac_inline();
-static inline const RandomTileValueFn &data_ov000_020c74b4_inline();
-static inline const TileMapViewVoidNoArgFn &data_ov000_020c74bc_inline();
-static inline const TileMapViewVoidNoArgFn &data_ov000_020c74c4_inline();
-static inline const RandomTileValueFn &data_ov000_020c74cc_inline();
-static inline const TileMapViewVoidNoArgFn &data_ov000_020c74dc_inline();
-static inline const TileMapViewVoidNoArgFn &data_ov000_020c74e4_inline();
-static inline const RandomTileValueFn &data_ov000_020c74ec_inline();
-static inline const TileMapViewVoidNoArgFn &data_ov000_020c74f4_inline();
-static inline const TileMapViewVoidNoArgFn &data_ov000_020c74fc_inline();
-static inline const TileMapViewIndexFn &data_ov000_020c7504_inline();
-static inline const RandomTileValueFn &data_ov000_020c750c_inline();
-static inline const RandomTileValueFn &data_ov000_020c7514_inline();
-static inline const TileMapViewIndexFn &data_ov000_020c751c_inline();
-static inline const RandomTileValueFn &data_ov000_020c7524_inline();
-static inline const TileMapViewVoidNoArgFn &data_ov000_020c752c_inline();
-static inline const TileMapViewVoidNoArgFn &data_ov000_020c7534_inline();
-static inline const TileMapViewVoidNoArgFn &data_ov000_020c753c_inline();
-static inline const RandomTileValueFn &data_ov000_020c7544_inline();
 u16 *gSecondBg1LineScrollBuffer;
 Vector gSlotViewCenterPos[2];
 u8 *gTileImageFileBuffer;
@@ -6506,7 +6419,7 @@ s32 data_ov000_020cae04[2];
 s32 data_ov000_020caddc[2];
 u16 gQuadGridTileList[4] = {0x93, 0x94, 0x29, 0xffff};
 s32 gViewWidth[2];
-static inline const RandomTileValueFn &data_ov000_020c737c_inline() {
+inline RandomTileValueFn TileMapView::ReplaceSixTileValuesAtRandomForScreen13Func() {
     return &TileMapView::ReplaceSixTileValuesAtRandom;
 }
 s32 gSlotRightBounds[2];
@@ -6514,231 +6427,231 @@ s32 data_ov000_020cadcc[2];
 s32 gSurfaceHeights[2];
 s32 gScrollEdgeY[2];
 s32 gViewLeft[2];
-static inline const RandomTileValueFn &data_ov000_020c7294_inline() {
+inline RandomTileValueFn TileMapView::ReplaceSixTileValuesAtRandomForScreen33Func() {
     return &TileMapView::ReplaceSixTileValuesAtRandom;
 }
-static inline const RandomTileValueFn &data_ov000_020c72cc_inline() {
+inline RandomTileValueFn TileMapView::ReplaceTileValueFromSixAndFourTableAtRandomForScreen66Func() {
     return &TileMapView::func_ov000_020b5810;
 }
-static inline const TileMapViewVoidNoArgFn &data_ov000_020c74fc_inline() {
+inline TileMapViewVoidNoArgFn TileMapView::CycleIndexEveryEightCallsForScreen53Func() {
     return &TileMapView::CycleIndexEveryEightCalls;
 }
-static inline const RandomTileValueFn &data_ov000_020c750c_inline() {
+inline RandomTileValueFn TileMapView::ReplaceTileValueFromTileMapViewTableAtRandomForScreen2Func() {
     return &TileMapView::func_ov000_020b585c;
 }
-static inline const TileMapViewIndexFn &data_ov000_020c7464_inline() {
+inline TileMapViewIndexFn TileMapView::RefreshBg1FromTopAndBg1ControlFunc() {
     return &TileMapView::RefreshBg1FromTopAndBg1Control;
 }
-static inline const TileMapViewVoidNoArgFn &data_ov000_020c73ec_inline() {
+inline TileMapViewVoidNoArgFn TileMapView::CycleBg1FourTileImagesFunc() {
     return &TileMapView::CycleBg1FourTileImages;
 }
-static inline const RandomTileValueFn &data_ov000_020c72b4_inline() {
+inline RandomTileValueFn TileMapView::ReplaceTileValueFromSixAndFourTableAtRandomForScreen60Func() {
     return &TileMapView::func_ov000_020b5810;
 }
 u8 *gSavedBg3ScreenBySlot[2];
 s32 gScrollEdgeX[2];
-static inline const RandomTileValueFn &data_ov000_020c73dc_inline() {
+inline RandomTileValueFn TileMapView::ReplaceFourTileValuesAtRandomForScreen25Func() {
     return &TileMapView::ReplaceFourTileValuesAtRandom;
 }
-static inline const TileMapViewIndexFn &data_ov000_020c742c_inline() {
+inline TileMapViewIndexFn TileMapView::RefreshBg3FromTopCopyHalvesFunc() {
     return &TileMapView::RefreshBg3FromTopCopyHalves;
 }
-static inline const RandomTileValueFn &data_ov000_020c73d4_inline() {
+inline RandomTileValueFn TileMapView::ReplaceFourTileValuesAtRandomForScreen24Func() {
     return &TileMapView::ReplaceFourTileValuesAtRandom;
 }
 s32 gZoom[2];
-static inline const RandomTileValueFn &data_ov000_020c72c4_inline() {
+inline RandomTileValueFn TileMapView::ReplaceTileValueFromSixAndFourTableAtRandomForScreen64Func() {
     return &TileMapView::func_ov000_020b5810;
 }
-static inline const TileMapViewVoidNoArgFn &data_ov000_020c727c_inline() {
+inline TileMapViewVoidNoArgFn TileMapView::CycleBg3ThreeTileImageSetFunc() {
     return &TileMapView::CycleBg3ThreeTileImageSet;
 }
-static inline const RandomTileValueFn &data_ov000_020c729c_inline() {
+inline RandomTileValueFn TileMapView::ReplaceThreeTileValuesAtRandomForScreen54Func() {
     return &TileMapView::ReplaceThreeTileValuesAtRandom;
 }
-static inline const RandomTileValueFn &data_ov000_020c72ec_inline() {
+inline RandomTileValueFn TileMapView::ReplaceSixTileValuesAtRandomForScreen34Func() {
     return &TileMapView::ReplaceSixTileValuesAtRandom;
 }
-static inline const TileMapViewIndexFn &data_ov000_020c73bc_inline() {
+inline TileMapViewIndexFn TileMapView::RefreshBg1FromBottomAndBg1ControlFunc() {
     return &TileMapView::RefreshBg1FromBottomAndBg1Control;
 }
 s32 data_ov000_020cad7c[2];
 u16 gBg3SequenceLengths[4] = {0x16, 0x10, 0x2, 0x0};
-static inline const TileMapViewVoidNoArgFn &data_ov000_020c7494_inline() {
+inline TileMapViewVoidNoArgFn TileMapView::CycleBg1FiveTileImageSetFunc() {
     return &TileMapView::CycleBg1FiveTileImageSet;
 }
-static inline const RandomTileValueFn &data_ov000_020c73ac_inline() {
+inline RandomTileValueFn TileMapView::ReplaceSixTileValuesAtRandomForScreen16Func() {
     return &TileMapView::ReplaceSixTileValuesAtRandom;
 }
-static inline const TileMapViewIndexFn &data_ov000_020c73a4_inline() {
+inline TileMapViewIndexFn TileMapView::RefreshBg1FromBottomFunc() {
     return &TileMapView::RefreshBg1FromBottom;
 }
 u8 gAttributePageIndicesByTileValue[8] = {0x0, 0xf0, 0xf1, 0xf2, 0xf3, 0xf4, 0x0, 0x0};
 s32 gBottomBoundOverrides[2];
-static inline const TileMapViewIndexFn &data_ov000_020c739c_inline() {
+inline TileMapViewIndexFn TileMapView::TileMapViewRefreshBg1FromBottomFunc() {
     return &TileMapView::TileMapViewRefreshBg1FromBottom;
 }
-static inline const RandomTileValueFn &data_ov000_020c732c_inline() {
+inline RandomTileValueFn TileMapView::ReplaceSixTileValuesAtRandomForScreen0Func() {
     return &TileMapView::ReplaceSixTileValuesAtRandom;
 }
-static inline const RandomTileValueFn &data_ov000_020c7274_inline() {
+inline RandomTileValueFn TileMapView::ReplaceSixTileValuesAtRandomForScreen50Func() {
     return &TileMapView::ReplaceSixTileValuesAtRandom;
 }
-static inline const RandomTileValueFn &data_ov000_020c7514_inline() {
+inline RandomTileValueFn TileMapView::ReplaceSixTileValuesAtRandomForScreen38Func() {
     return &TileMapView::ReplaceSixTileValuesAtRandom;
 }
-static inline const TileMapViewVoidNoArgFn &data_ov000_020c738c_inline() {
+inline TileMapViewVoidNoArgFn TileMapView::CycleBg3FiveTileImageSetForScreen45Func() {
     return &TileMapView::CycleBg3FiveTileImageSet;
 }
-static inline const TileMapViewVoidNoArgFn &data_ov000_020c74c4_inline() {
+inline TileMapViewVoidNoArgFn TileMapView::AdvanceFlagFadeImagesAndBg3CycleFunc() {
     return &TileMapView::AdvanceFlagFadeImagesAndBg3Cycle;
 }
-static inline const TileMapViewVoidNoArgFn &data_ov000_020c7384_inline() {
+inline TileMapViewVoidNoArgFn TileMapView::AdvanceBg3ImageSequenceForScreen56Func() {
     return &TileMapView::AdvanceBg3ImageSequence;
 }
-static inline const TileMapViewIndexFn &data_ov000_020c744c_inline() {
+inline TileMapViewIndexFn TileMapView::TileMapViewRefreshBg3FromTopFunc() {
     return &TileMapView::TileMapViewRefreshBg3FromTop;
 }
-static inline const TileMapViewVoidNoArgFn &data_ov000_020c746c_inline() {
+inline TileMapViewVoidNoArgFn TileMapView::CycleBg1SixTileImageSetFunc() {
     return &TileMapView::CycleBg1SixTileImageSet;
 }
-static inline const TileMapViewVoidNoArgFn &data_ov000_020c752c_inline() {
+inline TileMapViewVoidNoArgFn TileMapView::CycleBg3FourTileImagesFunc() {
     return &TileMapView::CycleBg3FourTileImages;
 }
-static inline const RandomTileValueFn &data_ov000_020c728c_inline() {
+inline RandomTileValueFn TileMapView::ReplaceTileValueFromTileMapViewTableAtRandomForScreen52Func() {
     return &TileMapView::func_ov000_020b585c;
 }
-static inline const TileMapViewVoidNoArgFn &data_ov000_020c7394_inline() {
+inline TileMapViewVoidNoArgFn TileMapView::CycleBg3FiveTileImageSetForScreen41Func() {
     return &TileMapView::CycleBg3FiveTileImageSet;
 }
-static inline const RandomTileValueFn &data_ov000_020c736c_inline() {
+inline RandomTileValueFn TileMapView::ReplaceTileValueFromSixAndFourTableAtRandomForScreen9Func() {
     return &TileMapView::func_ov000_020b5810;
 }
-static inline const RandomTileValueFn &data_ov000_020c7364_inline() {
+inline RandomTileValueFn TileMapView::ReplaceSixTileValuesAtRandomForScreen8Func() {
     return &TileMapView::ReplaceSixTileValuesAtRandom;
 }
-static inline const RandomTileValueFn &data_ov000_020c72ac_inline() {
+inline RandomTileValueFn TileMapView::ReplaceTileValueFromTileMapViewTableAtRandomForScreen57Func() {
     return &TileMapView::func_ov000_020b585c;
 }
-static inline const TileMapViewVoidNoArgFn &data_ov000_020c72f4_inline() {
+inline TileMapViewVoidNoArgFn TileMapView::CycleFourBgPalettesForHandler1Func() {
     return &TileMapView::CycleFourBgPalettes;
 }
-static inline const RandomTileValueFn &data_ov000_020c735c_inline() {
+inline RandomTileValueFn TileMapView::ReplaceTileValueFromTileMapViewTableAtRandomForScreen6Func() {
     return &TileMapView::func_ov000_020b585c;
 }
-static inline const RandomTileValueFn &data_ov000_020c74cc_inline() {
+inline RandomTileValueFn TileMapView::ReplaceSixAndHighTileValuesAtRandomForScreen36Func() {
     return &TileMapView::ReplaceSixAndHighTileValuesAtRandom;
 }
-static inline const TileMapViewVoidNoArgFn &data_ov000_020c74bc_inline() {
+inline TileMapViewVoidNoArgFn TileMapView::CycleIndexEveryEightCallsForScreen20Func() {
     return &TileMapView::CycleIndexEveryEightCalls;
 }
-static inline const TileMapViewVoidNoArgFn &data_ov000_020c74dc_inline() {
+inline TileMapViewVoidNoArgFn TileMapView::AdvanceBg2ImagePhasesFunc() {
     return &TileMapView::AdvanceBg2ImagePhases;
 }
-static inline const TileMapViewVoidNoArgFn &data_ov000_020c734c_inline() {
+inline TileMapViewVoidNoArgFn TileMapView::CycleBg2SixTileImagesFunc() {
     return &TileMapView::CycleBg2SixTileImages;
 }
-static inline const TileMapViewIndexFn &data_ov000_020c7454_inline() {
+inline TileMapViewIndexFn TileMapView::TileMapViewRefreshBg3FromBottomFunc() {
     return &TileMapView::TileMapViewRefreshBg3FromBottom;
 }
-static inline const RandomTileValueFn &data_ov000_020c7344_inline() {
+inline RandomTileValueFn TileMapView::ReplaceSixAndHighTileValuesAtRandomForScreen3Func() {
     return &TileMapView::ReplaceSixAndHighTileValuesAtRandom;
 }
-static inline const RandomTileValueFn &data_ov000_020c7474_inline() {
+inline RandomTileValueFn TileMapView::ReplaceSixTileValuesAtRandomForScreen31Func() {
     return &TileMapView::ReplaceSixTileValuesAtRandom;
 }
-static inline const TileMapViewIndexFn &data_ov000_020c73b4_inline() {
+inline TileMapViewIndexFn TileMapView::RefreshBg1FromTopFunc() {
     return &TileMapView::RefreshBg1FromTop;
 }
-static inline const RandomTileValueFn &data_ov000_020c72d4_inline() {
+inline RandomTileValueFn TileMapView::ReplaceSixAndHighTileValuesAtRandomForScreen73Func() {
     return &TileMapView::ReplaceSixAndHighTileValuesAtRandom;
 }
-static inline const RandomTileValueFn &data_ov000_020c72dc_inline() {
+inline RandomTileValueFn TileMapView::ReplaceSixTileValuesAtRandomForScreen75Func() {
     return &TileMapView::ReplaceSixTileValuesAtRandom;
 }
 s32 gLeftScrollBounds[2];
 u16 gFlagFadeCharOffsets[4] = {0x9680, 0x8680, 0x7680, 0x0};
-static inline const TileMapViewVoidNoArgFn &data_ov000_020c72bc_inline() {
+inline TileMapViewVoidNoArgFn TileMapView::CycleBg1ThreeTileImageSetLowForScreen58Func() {
     return &TileMapView::CycleBg1ThreeTileImageSetLow;
 }
 u16 gThreeRandomTileValues[4] = {0x100, 0x101, 0x102, 0x100};
 s32 gViewHeight[2];
-static inline const TileMapViewVoidNoArgFn &data_ov000_020c731c_inline() {
+inline TileMapViewVoidNoArgFn TileMapView::CycleTwoBgPalettesFunc() {
     return &TileMapView::CycleTwoBgPalettes;
 }
-static inline const TileMapViewVoidNoArgFn &data_ov000_020c753c_inline() {
+inline TileMapViewVoidNoArgFn TileMapView::AdvanceBg3ImageSequenceForScreen16Func() {
     return &TileMapView::AdvanceBg3ImageSequence;
 }
-static inline const RandomTileValueFn &data_ov000_020c7314_inline() {
+inline RandomTileValueFn TileMapView::ReplaceTileValueFromTileMapViewTableAtRandomForScreen53Func() {
     return &TileMapView::func_ov000_020b585c;
 }
-static inline const RandomTileValueFn &data_ov000_020c749c_inline() {
+inline RandomTileValueFn TileMapView::ReplaceSixTileValuesAtRandomForScreen12Func() {
     return &TileMapView::ReplaceSixTileValuesAtRandom;
 }
-static inline const TileMapViewVoidNoArgFn &data_ov000_020c72fc_inline() {
+inline TileMapViewVoidNoArgFn TileMapView::CycleFourBgPalettesForHandler2Func() {
     return &TileMapView::CycleFourBgPalettes;
 }
-static inline const TileMapViewIndexFn &data_ov000_020c7304_inline() {
+inline TileMapViewIndexFn TileMapView::ApproachZeroOffsetsFunc() {
     return &TileMapView::ApproachZeroOffsets;
 }
-static inline const TileMapViewIndexFn &data_ov000_020c730c_inline() {
+inline TileMapViewIndexFn TileMapView::ToggleMirrorAndBuildScreenFunc() {
     return &TileMapView::ToggleMirrorAndBuildScreen;
 }
-static inline const RandomTileValueFn &data_ov000_020c72a4_inline() {
+inline RandomTileValueFn TileMapView::ReplaceSixTileValuesAtRandomForScreen56Func() {
     return &TileMapView::ReplaceSixTileValuesAtRandom;
 }
-static inline const TileMapViewIndexFn &data_ov000_020c7334_inline() {
+inline TileMapViewIndexFn TileMapView::AdvanceRotationAndStartSoundFunc() {
     return &TileMapView::AdvanceRotationAndStartSound;
 }
 u16 gFlagFadeStepFrames[4] = {0x10, 0x4, 0x4, 0x10};
 u16 gBg3FourTileImageOffsets[4] = {0x0, 0x6, 0x20, 0x26};
-static inline const RandomTileValueFn &data_ov000_020c7544_inline() {
+inline RandomTileValueFn TileMapView::ReplaceTileValueFromSixAndFourTableAtRandomForScreen48Func() {
     return &TileMapView::func_ov000_020b5810;
 }
-static inline const RandomTileValueFn &data_ov000_020c73c4_inline() {
+inline RandomTileValueFn TileMapView::ReplaceFourHighTileValuesAtRandomForScreen17Func() {
     return &TileMapView::ReplaceFourHighTileValuesAtRandom;
 }
-static inline const TileMapViewVoidNoArgFn &data_ov000_020c7534_inline() {
+inline TileMapViewVoidNoArgFn TileMapView::AdvanceBg3ImageSequenceForScreen15Func() {
     return &TileMapView::AdvanceBg3ImageSequence;
 }
-static inline const TileMapViewVoidNoArgFn &data_ov000_020c73e4_inline() {
+inline TileMapViewVoidNoArgFn TileMapView::CycleIndexEveryEightCallsForScreen2Func() {
     return &TileMapView::CycleIndexEveryEightCalls;
 }
-static inline const RandomTileValueFn &data_ov000_020c7524_inline() {
+inline RandomTileValueFn TileMapView::ReplaceSixTileValuesAtRandomForScreen40Func() {
     return &TileMapView::ReplaceSixTileValuesAtRandom;
 }
-static inline const TileMapViewIndexFn &data_ov000_020c751c_inline() {
+inline TileMapViewIndexFn TileMapView::StartMirrorTransitionIfChangedFunc() {
     return &TileMapView::StartMirrorTransitionIfChanged;
 }
-static inline const TileMapViewVoidNoArgFn &data_ov000_020c7404_inline() {
+inline TileMapViewVoidNoArgFn TileMapView::CycleBg1ThreeTileImageSetHighForScreen39Func() {
     return &TileMapView::CycleBg1ThreeTileImageSetHigh;
 }
-static inline const RandomTileValueFn &data_ov000_020c740c_inline() {
+inline RandomTileValueFn TileMapView::ReplaceFourHighTileValuesAtRandomForScreen28Func() {
     return &TileMapView::ReplaceFourHighTileValuesAtRandom;
 }
-static inline const TileMapViewIndexFn &data_ov000_020c7504_inline() {
+inline TileMapViewIndexFn TileMapView::EnterRotationStateFunc() {
     return &TileMapView::EnterRotationState;
 }
-static inline const RandomTileValueFn &data_ov000_020c741c_inline() {
+inline RandomTileValueFn TileMapView::ReplaceFourHighTileValuesAtRandomForScreen26Func() {
     return &TileMapView::ReplaceFourHighTileValuesAtRandom;
 }
-static inline const TileMapViewVoidNoArgFn &data_ov000_020c74f4_inline() {
+inline TileMapViewVoidNoArgFn TileMapView::CycleIndexEveryEightCallsForScreen52Func() {
     return &TileMapView::CycleIndexEveryEightCalls;
 }
-static inline const RandomTileValueFn &data_ov000_020c74ec_inline() {
+inline RandomTileValueFn TileMapView::ReplaceSixTileValuesAtRandomForScreen37Func() {
     return &TileMapView::ReplaceSixTileValuesAtRandom;
 }
-static inline const TileMapViewVoidNoArgFn &data_ov000_020c74e4_inline() {
+inline TileMapViewVoidNoArgFn TileMapView::CycleIndexEveryEightCallsForScreen47Func() {
     return &TileMapView::CycleIndexEveryEightCalls;
 }
-static inline const TileMapViewIndexFn &data_ov000_020c7434_inline() {
+inline TileMapViewIndexFn TileMapView::RefreshBg3FromBottomCopyHalvesFunc() {
     return &TileMapView::RefreshBg3FromBottomCopyHalves;
 }
-static inline const TileMapViewIndexFn &data_ov000_020c743c_inline() {
+inline TileMapViewIndexFn TileMapView::RefreshBg3FromTopFunc() {
     return &TileMapView::RefreshBg3FromTop;
 }
 u8 gFlagFadeMasks[4] = {0x1, 0x2, 0x4, 0x0};
-static inline const RandomTileValueFn &data_ov000_020c745c_inline() {
+inline RandomTileValueFn TileMapView::ReplaceThreeTileValuesAtRandomForScreen19Func() {
     return &TileMapView::ReplaceThreeTileValuesAtRandom;
 }
 u8 data_ov000_020cac9c;
@@ -6772,14 +6685,14 @@ LineScrollRow gBg1LineScrollRowsKind21[4] = {
     {0x7fff, {}, 0x1000, 0x0, {}},
 };
 s32 gHorizontalScrollOffset;
-static inline const RandomTileValueFn &data_ov000_020c748c_inline() {
+inline RandomTileValueFn TileMapView::ReplaceSixTileValuesAtRandomForScreen14Func() {
     return &TileMapView::ReplaceSixTileValuesAtRandom;
 }
-static inline const TileMapViewVoidNoArgFn &data_ov000_020c74a4_inline() {
+inline TileMapViewVoidNoArgFn TileMapView::CycleIndexEveryEightCallsForScreen6Func() {
     return &TileMapView::CycleIndexEveryEightCalls;
 }
 u8 gNegativeYBlockedLatch[2];
-static inline const RandomTileValueFn &data_ov000_020c74ac_inline() {
+inline RandomTileValueFn TileMapView::ReplaceThreeTileValuesAtRandomForScreen11Func() {
     return &TileMapView::ReplaceThreeTileValuesAtRandom;
 }
 u32 gTileImageFileIds[76] = {
@@ -6822,16 +6735,24 @@ Unk020b16a0B gHorizontalScrolls[2];
 s32 data_ov000_020cadac[2];
 u16 data_ov000_020c7250[2] = {0xa, 0xa};
 TileMapViewIndexFn gBg1VerticalModeHandlers[6] = {
-    data_ov000_020c739c_inline(), data_ov000_020c747c_inline(), data_ov000_020c73a4_inline(),
-    data_ov000_020c73b4_inline(), data_ov000_020c73bc_inline(), data_ov000_020c7464_inline(),
+    TileMapView::TileMapViewRefreshBg1FromBottomFunc(),
+    TileMapView::TileMapViewRefreshBg1FromTopFunc(),
+    TileMapView::RefreshBg1FromBottomFunc(),
+    TileMapView::RefreshBg1FromTopFunc(),
+    TileMapView::RefreshBg1FromBottomAndBg1ControlFunc(),
+    TileMapView::RefreshBg1FromTopAndBg1ControlFunc(),
 };
 s32 gSlotLeftBounds[2];
 u8 *gBg2CharSourceBlock;
 s32 data_ov000_020cade4[2];
 s32 gRightScrollBounds[2];
 TileMapViewIndexFn gBg3VerticalModeHandlers[6] = {
-    data_ov000_020c7454_inline(), data_ov000_020c744c_inline(), data_ov000_020c7444_inline(),
-    data_ov000_020c743c_inline(), data_ov000_020c7434_inline(), data_ov000_020c742c_inline(),
+    TileMapView::TileMapViewRefreshBg3FromBottomFunc(),
+    TileMapView::TileMapViewRefreshBg3FromTopFunc(),
+    TileMapView::RefreshBg3FromBottomFunc(),
+    TileMapView::RefreshBg3FromTopFunc(),
+    TileMapView::RefreshBg3FromBottomCopyHalvesFunc(),
+    TileMapView::RefreshBg3FromTopCopyHalvesFunc(),
 };
 u16 data_ov000_020c7240[2] = {0x14, 0x30};
 u16 data_ov000_020c7254[2] = {0x4, 0x5};
@@ -7001,7 +6922,7 @@ u16 gColumnBitMasks[16] = {
 u16 gBg1FourTileImageOffsets[8] = {
     0x0, 0x4, 0x8, 0xc, 0x40, 0x44, 0x48, 0x4c,
 };
-static inline const RandomTileValueFn &data_ov000_020c72e4_inline() {
+inline RandomTileValueFn TileMapView::ReplaceSixAndHighTileValuesAtRandomForScreen35Func() {
     return &TileMapView::ReplaceSixAndHighTileValuesAtRandom;
 }
 u16 gTileValueTable[140] = {
@@ -7027,10 +6948,10 @@ u16 gBg1SixTileImageOffsets[8] = {
     0x0, 0x4, 0x8, 0xc, 0x60, 0x64, 0x68, 0x6c,
 };
 u16 gGlobalTimerRemaining;
-static inline const RandomTileValueFn &data_ov000_020c73f4_inline() {
+inline RandomTileValueFn TileMapView::ReplaceSixTileValuesAtRandomForScreen27Func() {
     return &TileMapView::ReplaceSixTileValuesAtRandom;
 }
-static inline const TileMapViewVoidNoArgFn &data_ov000_020c73fc_inline() {
+inline TileMapViewVoidNoArgFn TileMapView::CycleBg1ThreeTileImageSetHighForScreen32Func() {
     return &TileMapView::CycleBg1ThreeTileImageSetHigh;
 }
 u32 gListedTileFlagValues[6] = {
@@ -7042,7 +6963,7 @@ LineScrollRow gBg1LineScrollRowsKind1[2] = {
     {0x7fff, {}, 0x1a00, 0x0, {}},
 };
 u8 gViewScrollMode;
-static inline const TileMapViewIndexFn &data_ov000_020c7444_inline() {
+inline TileMapViewIndexFn TileMapView::RefreshBg3FromBottomFunc() {
     return &TileMapView::RefreshBg3FromBottom;
 }
 u8 gGlobalTimerId;
@@ -7058,7 +6979,7 @@ u32 gEntryDataFileIds[76] = {
 };
 s32 *gSecondBg3LineScrollBuffer;
 s32 gSFlagPosX;
-static inline const TileMapViewIndexFn &data_ov000_020c747c_inline() {
+inline TileMapViewIndexFn TileMapView::TileMapViewRefreshBg1FromTopFunc() {
     return &TileMapView::TileMapViewRefreshBg1FromTop;
 }
 u16 *gBg3SequenceFrameTables[4] = {
@@ -7081,7 +7002,7 @@ u8 gQuadGridValuesTile315[9] = {
 u16 *gPaletteCycleTable;
 TileMapViewVoidNoArgFn gBg1ScreenHandlers[76] = {
     0,
-    data_ov000_020c7414_inline(),
+    TileMapView::CycleBg1ThreeTileImageSetLowForScreen1Func(),
     0,
     0,
     0,
@@ -7096,7 +7017,7 @@ TileMapViewVoidNoArgFn gBg1ScreenHandlers[76] = {
     0,
     0,
     0,
-    data_ov000_020c73ec_inline(),
+    TileMapView::CycleBg1FourTileImagesFunc(),
     0,
     0,
     0,
@@ -7112,14 +7033,14 @@ TileMapViewVoidNoArgFn gBg1ScreenHandlers[76] = {
     0,
     0,
     0,
-    data_ov000_020c73fc_inline(),
+    TileMapView::CycleBg1ThreeTileImageSetHighForScreen32Func(),
     0,
     0,
     0,
     0,
     0,
     0,
-    data_ov000_020c7404_inline(),
+    TileMapView::CycleBg1ThreeTileImageSetHighForScreen39Func(),
     0,
     0,
     0,
@@ -7127,18 +7048,18 @@ TileMapViewVoidNoArgFn gBg1ScreenHandlers[76] = {
     0,
     0,
     0,
-    data_ov000_020c746c_inline(),
+    TileMapView::CycleBg1SixTileImageSetFunc(),
     0,
-    data_ov000_020c7424_inline(),
-    0,
-    0,
+    TileMapView::CycleBg1FourTileImageSetFunc(),
     0,
     0,
     0,
-    data_ov000_020c7494_inline(),
     0,
     0,
-    data_ov000_020c72bc_inline(),
+    TileMapView::CycleBg1FiveTileImageSetFunc(),
+    0,
+    0,
+    TileMapView::CycleBg1ThreeTileImageSetLowForScreen58Func(),
     0,
     0,
     0,
@@ -7160,29 +7081,12 @@ TileMapViewVoidNoArgFn gBg1ScreenHandlers[76] = {
 u8 data_ov000_020cacd0[2];
 TileMapViewVoidNoArgFn gFileAndHandlerTableHandlers[76] = {
     0,
-    data_ov000_020c734c_inline(),
-    data_ov000_020c73e4_inline(),
+    TileMapView::CycleBg2SixTileImagesFunc(),
+    TileMapView::CycleIndexEveryEightCallsForScreen2Func(),
     0,
     0,
     0,
-    data_ov000_020c74a4_inline(),
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    data_ov000_020c74bc_inline(),
-    0,
-    0,
-    data_ov000_020c74c4_inline(),
+    TileMapView::CycleIndexEveryEightCallsForScreen6Func(),
     0,
     0,
     0,
@@ -7196,23 +7100,40 @@ TileMapViewVoidNoArgFn gFileAndHandlerTableHandlers[76] = {
     0,
     0,
     0,
+    TileMapView::CycleIndexEveryEightCallsForScreen20Func(),
     0,
     0,
-    data_ov000_020c74dc_inline(),
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    data_ov000_020c74e4_inline(),
+    TileMapView::AdvanceFlagFadeImagesAndBg3CycleFunc(),
     0,
     0,
     0,
     0,
-    data_ov000_020c74f4_inline(),
-    data_ov000_020c74fc_inline(),
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    TileMapView::AdvanceBg2ImagePhasesFunc(),
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    TileMapView::CycleIndexEveryEightCallsForScreen47Func(),
+    0,
+    0,
+    0,
+    0,
+    TileMapView::CycleIndexEveryEightCallsForScreen52Func(),
+    TileMapView::CycleIndexEveryEightCallsForScreen53Func(),
     0,
     0,
     0,
@@ -7275,22 +7196,15 @@ TileMapViewVoidNoArgFn gBg3ScreenHandlers[76] = {
     0,
     0,
     0,
-    data_ov000_020c752c_inline(),
+    TileMapView::CycleBg3FourTileImagesFunc(),
     0,
     0,
     0,
     0,
     0,
     0,
-    data_ov000_020c7534_inline(),
-    data_ov000_020c753c_inline(),
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
+    TileMapView::AdvanceBg3ImageSequenceForScreen15Func(),
+    TileMapView::AdvanceBg3ImageSequenceForScreen16Func(),
     0,
     0,
     0,
@@ -7308,11 +7222,6 @@ TileMapViewVoidNoArgFn gBg3ScreenHandlers[76] = {
     0,
     0,
     0,
-    data_ov000_020c7394_inline(),
-    0,
-    0,
-    0,
-    data_ov000_020c738c_inline(),
     0,
     0,
     0,
@@ -7320,17 +7229,29 @@ TileMapViewVoidNoArgFn gBg3ScreenHandlers[76] = {
     0,
     0,
     0,
+    TileMapView::CycleBg3FiveTileImageSetForScreen41Func(),
     0,
     0,
     0,
-    data_ov000_020c7384_inline(),
+    TileMapView::CycleBg3FiveTileImageSetForScreen45Func(),
     0,
     0,
     0,
     0,
     0,
     0,
-    data_ov000_020c727c_inline(),
+    0,
+    0,
+    0,
+    0,
+    TileMapView::AdvanceBg3ImageSequenceForScreen56Func(),
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    TileMapView::CycleBg3ThreeTileImageSetFunc(),
     0,
     0,
     0,
@@ -7344,7 +7265,7 @@ TileMapViewVoidNoArgFn gBg3ScreenHandlers[76] = {
     0,
     0,
 };
-static inline const RandomTileValueFn &data_ov000_020c7284_inline() {
+inline RandomTileValueFn TileMapView::ReplaceThreeTileValuesAtRandomForScreen51Func() {
     return &TileMapView::ReplaceThreeTileValuesAtRandom;
 }
 LineScrollRow gBg1LineScrollRowsKind11[3] = {
@@ -7372,7 +7293,7 @@ LineScrollRow gBg1LineScrollRowsKind19[4] = {
     {0x7fff, {}, 0x1000, 0x0, {}},
 };
 u8 gScrollCatchUpRequested[2];
-static inline const TileMapViewVoidNoArgFn &data_ov000_020c7414_inline() {
+inline TileMapViewVoidNoArgFn TileMapView::CycleBg1ThreeTileImageSetLowForScreen1Func() {
     return &TileMapView::CycleBg1ThreeTileImageSetLow;
 }
 LineScrollRow gBg1LineScrollRowsKind3[2] = {
@@ -7430,9 +7351,9 @@ LineScrollRow *gBg3LineScrollRowLists[21] = {
     0,
 };
 TileMapViewVoidNoArgFn gTileMapViewHandlers[3] = {
-    data_ov000_020c731c_inline(),
-    data_ov000_020c72f4_inline(),
-    data_ov000_020c72fc_inline(),
+    TileMapView::CycleTwoBgPalettesFunc(),
+    TileMapView::CycleFourBgPalettesForHandler1Func(),
+    TileMapView::CycleFourBgPalettesForHandler2Func(),
 };
 s32 gVerticalScrollOffsets[2];
 u8 gScrollEdgeKind[2];
@@ -7444,7 +7365,7 @@ LineScrollRow gBg3LineScrollRowsKind8[3] = {
     {0x158, {}, 0x200, 0x3, {}},
     {0x7fff, {}, 0x1000, 0x0, {}},
 };
-static inline const RandomTileValueFn &data_ov000_020c7354_inline() {
+inline RandomTileValueFn TileMapView::ReplaceTileValueFromTileMapViewTableAtRandomForScreen5Func() {
     return &TileMapView::func_ov000_020b585c;
 }
 LineScrollRow gBg1LineScrollRowsKind12[3] = {
@@ -7466,82 +7387,82 @@ u8 gQuadGridValuesTile70[144] = {
     0x3c, 0x3b, 0x0,  0x0,  0x0,  0x0,  0x1d, 0x1e, 0x21, 0x24, 0x23, 0x26, 0x31, 0x32, 0x33, 0x38, 0x37, 0x3a,
 };
 RandomTileValueFn gRandomTileValueHandlers[76] = {
-    data_ov000_020c732c_inline(),
+    TileMapView::ReplaceSixTileValuesAtRandomForScreen0Func(),
     0,
-    data_ov000_020c750c_inline(),
-    data_ov000_020c7344_inline(),
+    TileMapView::ReplaceTileValueFromTileMapViewTableAtRandomForScreen2Func(),
+    TileMapView::ReplaceSixAndHighTileValuesAtRandomForScreen3Func(),
     0,
-    data_ov000_020c7354_inline(),
-    data_ov000_020c735c_inline(),
+    TileMapView::ReplaceTileValueFromTileMapViewTableAtRandomForScreen5Func(),
+    TileMapView::ReplaceTileValueFromTileMapViewTableAtRandomForScreen6Func(),
     0,
-    data_ov000_020c7364_inline(),
-    data_ov000_020c736c_inline(),
-    data_ov000_020c74b4_inline(),
-    data_ov000_020c74ac_inline(),
-    data_ov000_020c749c_inline(),
-    data_ov000_020c737c_inline(),
-    data_ov000_020c748c_inline(),
-    data_ov000_020c7484_inline(),
-    data_ov000_020c73ac_inline(),
-    data_ov000_020c73c4_inline(),
+    TileMapView::ReplaceSixTileValuesAtRandomForScreen8Func(),
+    TileMapView::ReplaceTileValueFromSixAndFourTableAtRandomForScreen9Func(),
+    TileMapView::ReplaceTileValueFromSixAndFourTableAtRandomForScreen10Func(),
+    TileMapView::ReplaceThreeTileValuesAtRandomForScreen11Func(),
+    TileMapView::ReplaceSixTileValuesAtRandomForScreen12Func(),
+    TileMapView::ReplaceSixTileValuesAtRandomForScreen13Func(),
+    TileMapView::ReplaceSixTileValuesAtRandomForScreen14Func(),
+    TileMapView::ReplaceSixTileValuesAtRandomForScreen15Func(),
+    TileMapView::ReplaceSixTileValuesAtRandomForScreen16Func(),
+    TileMapView::ReplaceFourHighTileValuesAtRandomForScreen17Func(),
     0,
-    data_ov000_020c745c_inline(),
-    data_ov000_020c73cc_inline(),
-    0,
-    0,
-    0,
-    data_ov000_020c73d4_inline(),
-    data_ov000_020c73dc_inline(),
-    data_ov000_020c741c_inline(),
-    data_ov000_020c73f4_inline(),
-    data_ov000_020c740c_inline(),
-    0,
-    0,
-    data_ov000_020c7474_inline(),
-    0,
-    data_ov000_020c7294_inline(),
-    data_ov000_020c72ec_inline(),
-    data_ov000_020c72e4_inline(),
-    data_ov000_020c74cc_inline(),
-    data_ov000_020c74ec_inline(),
-    data_ov000_020c7514_inline(),
-    0,
-    data_ov000_020c7524_inline(),
+    TileMapView::ReplaceThreeTileValuesAtRandomForScreen19Func(),
+    TileMapView::ReplaceTileValueFromSixAndFourTableAtRandomForScreen20Func(),
     0,
     0,
     0,
+    TileMapView::ReplaceFourTileValuesAtRandomForScreen24Func(),
+    TileMapView::ReplaceFourTileValuesAtRandomForScreen25Func(),
+    TileMapView::ReplaceFourHighTileValuesAtRandomForScreen26Func(),
+    TileMapView::ReplaceSixTileValuesAtRandomForScreen27Func(),
+    TileMapView::ReplaceFourHighTileValuesAtRandomForScreen28Func(),
     0,
     0,
+    TileMapView::ReplaceSixTileValuesAtRandomForScreen31Func(),
     0,
+    TileMapView::ReplaceSixTileValuesAtRandomForScreen33Func(),
+    TileMapView::ReplaceSixTileValuesAtRandomForScreen34Func(),
+    TileMapView::ReplaceSixAndHighTileValuesAtRandomForScreen35Func(),
+    TileMapView::ReplaceSixAndHighTileValuesAtRandomForScreen36Func(),
+    TileMapView::ReplaceSixTileValuesAtRandomForScreen37Func(),
+    TileMapView::ReplaceSixTileValuesAtRandomForScreen38Func(),
     0,
-    data_ov000_020c7544_inline(),
-    0,
-    data_ov000_020c7274_inline(),
-    data_ov000_020c7284_inline(),
-    data_ov000_020c728c_inline(),
-    data_ov000_020c7314_inline(),
-    data_ov000_020c729c_inline(),
-    0,
-    data_ov000_020c72a4_inline(),
-    data_ov000_020c72ac_inline(),
-    0,
-    0,
-    data_ov000_020c72b4_inline(),
-    0,
-    0,
-    0,
-    data_ov000_020c72c4_inline(),
-    0,
-    data_ov000_020c72cc_inline(),
+    TileMapView::ReplaceSixTileValuesAtRandomForScreen40Func(),
     0,
     0,
     0,
     0,
     0,
     0,
-    data_ov000_020c72d4_inline(),
     0,
-    data_ov000_020c72dc_inline(),
+    TileMapView::ReplaceTileValueFromSixAndFourTableAtRandomForScreen48Func(),
+    0,
+    TileMapView::ReplaceSixTileValuesAtRandomForScreen50Func(),
+    TileMapView::ReplaceThreeTileValuesAtRandomForScreen51Func(),
+    TileMapView::ReplaceTileValueFromTileMapViewTableAtRandomForScreen52Func(),
+    TileMapView::ReplaceTileValueFromTileMapViewTableAtRandomForScreen53Func(),
+    TileMapView::ReplaceThreeTileValuesAtRandomForScreen54Func(),
+    0,
+    TileMapView::ReplaceSixTileValuesAtRandomForScreen56Func(),
+    TileMapView::ReplaceTileValueFromTileMapViewTableAtRandomForScreen57Func(),
+    0,
+    0,
+    TileMapView::ReplaceTileValueFromSixAndFourTableAtRandomForScreen60Func(),
+    0,
+    0,
+    0,
+    TileMapView::ReplaceTileValueFromSixAndFourTableAtRandomForScreen64Func(),
+    0,
+    TileMapView::ReplaceTileValueFromSixAndFourTableAtRandomForScreen66Func(),
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    TileMapView::ReplaceSixAndHighTileValuesAtRandomForScreen73Func(),
+    0,
+    TileMapView::ReplaceSixTileValuesAtRandomForScreen75Func(),
 };
 LineScrollRow gBg3LineScrollRowsKind14[3] = {
     {0x27, {}, 0x400, 0x2, {}},
@@ -7556,10 +7477,10 @@ u32 gTileFlagFileIds[76] = {
     0x53, 0x53,       0x39,       0x45,       0x3f, 0x5d,       0x65, 0x48, 0x3a, 0x63,       0x62,       0x52, 0x3b,
     0x53, 0x3b,       0x4b,       0x4b,       0x4b, 0x4b,       0x4b, 0x4b, 0x33, 0x4a,       0xc204004d,
 };
-static inline const RandomTileValueFn &data_ov000_020c7484_inline() {
+inline RandomTileValueFn TileMapView::ReplaceSixTileValuesAtRandomForScreen15Func() {
     return &TileMapView::ReplaceSixTileValuesAtRandom;
 }
-static inline const RandomTileValueFn &data_ov000_020c74b4_inline() {
+inline RandomTileValueFn TileMapView::ReplaceTileValueFromSixAndFourTableAtRandomForScreen10Func() {
     return &TileMapView::func_ov000_020b5810;
 }
 LineScrollRow gBg3LineScrollRowsKind7[1] = {
@@ -7588,15 +7509,18 @@ LineScrollRow gBg3LineScrollRowsKind6[3] = {
     {0x7fff, {}, 0x1000, 0x0, {}},
 };
 TileMapViewIndexFn gMirrorTransitionStateHandlers[5] = {
-    data_ov000_020c751c_inline(), data_ov000_020c7304_inline(), data_ov000_020c7504_inline(),
-    data_ov000_020c7334_inline(), data_ov000_020c730c_inline(),
+    TileMapView::StartMirrorTransitionIfChangedFunc(),
+    TileMapView::ApproachZeroOffsetsFunc(),
+    TileMapView::EnterRotationStateFunc(),
+    TileMapView::AdvanceRotationAndStartSoundFunc(),
+    TileMapView::ToggleMirrorAndBuildScreenFunc(),
 };
 s32 gLeftBoundOverrides[2];
-static inline const RandomTileValueFn &data_ov000_020c73cc_inline() {
+inline RandomTileValueFn TileMapView::ReplaceTileValueFromSixAndFourTableAtRandomForScreen20Func() {
     return &TileMapView::func_ov000_020b5810;
 }
 TileMapView *gTileMapView;
-static inline const TileMapViewVoidNoArgFn &data_ov000_020c7424_inline() {
+inline TileMapViewVoidNoArgFn TileMapView::CycleBg1FourTileImageSetFunc() {
     return &TileMapView::CycleBg1FourTileImageSet;
 }
 LineScrollRow gBg1LineScrollRowsKind17[3] = {

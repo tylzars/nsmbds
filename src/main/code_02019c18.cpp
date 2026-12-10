@@ -8,7 +8,7 @@
 
 inline StraightLine::~StraightLine() {}
 
-static inline Unk0201a544Fn func_0201a630_inline() {
+inline Unk0201a544Fn LineRider::AdvanceAlongSegmentedLineFunc() {
     return &LineRider::AdvanceAlongSegmentedLine;
 }
 
@@ -243,7 +243,8 @@ u32 LineRider::AdvanceAlongLine(s32 distance) {
     if (mLine == NULL) {
         return 2;
     }
-    static Unk0201a544Fn advanceFuncs[2] = {&LineRider::AdvanceAlongStraightLine, func_0201a630_inline()};
+    static Unk0201a544Fn advanceFuncs[2] = {&LineRider::AdvanceAlongStraightLine,
+                                            LineRider::AdvanceAlongSegmentedLineFunc()};
     mLastLineTimer = 30;
     return (this->*advanceFuncs[mLine->mIsSegmented])(distance);
 }

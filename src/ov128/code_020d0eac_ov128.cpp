@@ -29,143 +29,143 @@ const s32 gChainCountByLatestValue[10] = {0x3, 0x4, 0x5, 0x4, 0x6, 0x3, 0x4, 0x5
 
 s32 data_ov128_020ff1a4[2] = {0x10, 0x2f};
 
-static inline const ChainFn &func_ov128_020d3734_inline9() {
+inline const ChainFn &Chain::GetAdvanceHeadAngleToTargetAngleFromAdvanceHeadAngleAndBlinkThenResume() {
     return &Chain::AdvanceHeadAngleToTargetAngle;
 }
 
-static inline const ChainFn &func_ov128_020d3734_inline7() {
+inline const ChainFn &Chain::GetAdvanceHeadAngleToTargetAngleFromStartShrinkOrHeadBlinkAfterMiss() {
     return &Chain::AdvanceHeadAngleToTargetAngle;
 }
 
-static inline const ChainFn &func_ov128_020d1d0c_inline2() {
+inline const ChainFn &Chain::GetAdvanceReactionStartTimerThenShrinkFromStartShrinkOrHeadBlinkAfterMiss() {
     return &Chain::AdvanceReactionStartTimerThenShrink;
 }
 
-static inline const ChainFn &func_ov128_020d200c_inline() {
+inline const ChainFn &Chain::GetAdvanceHeadAngleAndBlinkThenResumeFunc() {
     return &Chain::AdvanceHeadAngleAndBlinkThenResume;
 }
 
-static inline const ChainFn &func_ov128_020d1e18_inline2() {
+inline const ChainFn &Chain::GetAdvanceHeadAngleAndBlinkFromStartShrinkOrHeadBlinkAfterMiss() {
     return &Chain::AdvanceHeadAngleAndBlink;
 }
 
-static inline const ChainFn &func_ov128_020d1d0c_inline1() {
+inline const ChainFn &Chain::GetAdvanceReactionStartTimerThenShrinkFromComputeSegmentDrawArg() {
     return &Chain::AdvanceReactionStartTimerThenShrink;
 }
 
-static inline const ChainSceneFn &func_ov128_020d3e18_inline1() {
+inline const ChainSceneFn &ChainScene::GetAdvanceUntilTimerOrTouchFromEnterUntilTimerOrTouch() {
     return &ChainScene::AdvanceUntilTimerOrTouch;
 }
 
-static inline const ChainSceneFn &func_ov128_020d43f8_inline1() {
+inline const ChainSceneFn &ChainScene::GetAdvanceStartTimerThenEnterTouchFromInitChainsAndTarget() {
     return &ChainScene::AdvanceStartTimerThenEnterTouch;
 }
 
-static inline const ChainSceneFn &func_ov128_020d4024_inline1() {
+inline const ChainSceneFn &ChainScene::GetAdvanceTouchOrCountdownFromEnterTouch() {
     return &ChainScene::AdvanceTouchOrCountdown;
 }
 
-static inline const ChainFn &func_ov128_020d3734_inline5() {
+inline const ChainFn &Chain::GetAdvanceHeadAngleToTargetAngleFromStartReactionOrHeadBlinkResume() {
     return &Chain::AdvanceHeadAngleToTargetAngle;
 }
 
-static inline const ChainSceneFn &func_ov128_020d3f00_inline1() {
+inline const ChainSceneFn &ChainScene::GetAdvanceRevealThenEnterByTouchFromEnterReveal() {
     return &ChainScene::AdvanceRevealThenEnterByTouch;
 }
 
-static inline const ChainSceneFn &func_ov128_020d3edc_inline1() {
+inline const ChainSceneFn &ChainScene::GetFuncFromEnterNopHandler() {
     return &ChainScene::func_ov128_020d3edc;
 }
 
-static inline const ChainFn &func_ov128_020d3734_inline2() {
+inline const ChainFn &Chain::GetAdvanceHeadAngleToTargetAngleFromTouchOrCountdownTouched() {
     return &Chain::AdvanceHeadAngleToTargetAngle;
 }
 
-static inline const ChainFn &func_ov128_020d3734_inline1() {
+inline const ChainFn &Chain::GetAdvanceHeadAngleToTargetAngleFromTouchOrCountdownTarget() {
     return &Chain::AdvanceHeadAngleToTargetAngle;
 }
 
-static inline const ChainFn &func_ov128_020d1f54_inline3() {
+inline const ChainFn &Chain::GetAdvanceReactionStartTimerThenReactFromStartShrinkOrHeadBlinkAfterMiss() {
     return &Chain::AdvanceReactionStartTimerThenReact;
 }
 
-static inline const ChainSceneFn &func_ov128_020d4024_inline2() {
+inline const ChainSceneFn &ChainScene::GetAdvanceTouchOrCountdownFromDrawObject() {
     return &ChainScene::AdvanceTouchOrCountdown;
 }
 
-static inline const ChainSceneFn &func_ov128_020d3f00_inline2() {
+inline const ChainSceneFn &ChainScene::GetAdvanceRevealThenEnterByTouchFromDrawObject() {
     return &ChainScene::AdvanceRevealThenEnterByTouch;
 }
 
-static inline const ChainFn &func_ov128_020d1f54_inline2() {
+inline const ChainFn &Chain::GetAdvanceReactionStartTimerThenReactFromStartReactionOrHeadBlink() {
     return &Chain::AdvanceReactionStartTimerThenReact;
 }
 
-static inline const ChainSceneFn &func_ov128_020d3e18_inline2() {
+inline const ChainSceneFn &ChainScene::GetAdvanceUntilTimerOrTouchFromDrawObject() {
     return &ChainScene::AdvanceUntilTimerOrTouch;
 }
 
-static inline const ChainSceneFn &func_ov128_020d43f8_inline2() {
+inline const ChainSceneFn &ChainScene::GetAdvanceStartTimerThenEnterTouchFromDrawObject() {
     return &ChainScene::AdvanceStartTimerThenEnterTouch;
 }
 
-static inline const ChainFn &func_ov128_020d3734_inline3() {
+inline const ChainFn &Chain::GetAdvanceHeadAngleToTargetAngleFromInitAtAlternatingSide() {
     return &Chain::AdvanceHeadAngleToTargetAngle;
 }
 
-static inline const ChainFn &func_ov128_020d1c68_inline() {
+inline const ChainFn &Chain::GetAdvanceMoveThenShrinkFunc() {
     return &Chain::AdvanceMoveThenShrink;
 }
 
-static inline const ChainFn &func_ov128_020d1f54_inline4() {
+inline const ChainFn &Chain::GetAdvanceReactionStartTimerThenReactFromDrawSegments() {
     return &Chain::AdvanceReactionStartTimerThenReact;
 }
 
-static inline const ChainFn &func_ov128_020d1e18_inline1() {
+inline const ChainFn &Chain::GetAdvanceHeadAngleAndBlinkFromStartShrinkOrHeadBlink() {
     return &Chain::AdvanceHeadAngleAndBlink;
 }
 
-static inline const ChainFn &func_ov128_020d306c_inline() {
+inline const ChainFn &Chain::GetWrapRowAtEdgesFunc() {
     return &Chain::WrapRowAtEdges;
 }
 
-static inline const ChainFn &func_ov128_020d3734_inline10() {
+inline const ChainFn &Chain::GetAdvanceHeadAngleToTargetAngleFromAdvanceHeadAngleAndBlink() {
     return &Chain::AdvanceHeadAngleToTargetAngle;
 }
 
-static inline const ChainFn &func_ov128_020d3734_inline4() {
+inline const ChainFn &Chain::GetAdvanceHeadAngleToTargetAngleFromStartReactionOrHeadBlinkCheck() {
     return &Chain::AdvanceHeadAngleToTargetAngle;
 }
 
-static inline const ChainSceneFn &func_ov128_020d3edc_inline2() {
+inline const ChainSceneFn &ChainScene::GetFuncFromDrawObject() {
     return &ChainScene::func_ov128_020d3edc;
 }
 
-static inline const ChainFn &func_ov128_020d330c_inline2() {
+inline const ChainFn &Chain::GetAdvanceTargetAngleToRandomPointFromStartReactionOrHeadBlink() {
     return &Chain::AdvanceTargetAngleToRandomPoint;
 }
 
-static inline const ChainSceneFn &func_ov128_020d3e14_inline() {
+inline const ChainSceneFn &ChainScene::GetNopHandlerFunc() {
     return &ChainScene::NopHandler;
 }
 
-static inline const ChainFn &func_ov128_020d3500_inline() {
+inline const ChainFn &Chain::GetFuncFromInitRowWithRandomTargetAngle() {
     return &Chain::func_ov128_020d3500;
 }
 
-static inline const ChainFn &func_ov128_020d3734_inline8() {
+inline const ChainFn &Chain::GetAdvanceHeadAngleToTargetAngleFromAdvanceWaveAngle() {
     return &Chain::AdvanceHeadAngleToTargetAngle;
 }
 
-static inline const ChainFn &func_ov128_020d3734_inline6() {
+inline const ChainFn &Chain::GetAdvanceHeadAngleToTargetAngleFromStartShrinkOrHeadBlink() {
     return &Chain::AdvanceHeadAngleToTargetAngle;
 }
 
-static inline const ChainFn &func_ov128_020d1f54_inline1() {
+inline const ChainFn &Chain::GetAdvanceReactionStartTimerThenReactFromComputeSegmentDrawArg() {
     return &Chain::AdvanceReactionStartTimerThenReact;
 }
 
-static inline const ChainFn &func_ov128_020d330c_inline1() {
+inline const ChainFn &Chain::GetAdvanceTargetAngleToRandomPointFromInitRandomPositions() {
     return &Chain::AdvanceTargetAngleToRandomPoint;
 }
 
@@ -275,7 +275,7 @@ void ChainScene::InitChainsAndTarget() {
     OpenButton(14, 128, 80, 1, -1, 16);
     mSecondTimer = 60;
     mIsTargetTouched = 0;
-    mHandlerFunc = func_ov128_020d43f8_inline1();
+    mHandlerFunc = GetAdvanceStartTimerThenEnterTouchFromInitChainsAndTarget();
 }
 
 void ChainScene::AdvanceStartTimerThenEnterTouch() {
@@ -293,7 +293,7 @@ void ChainScene::AdvanceStartTimerThenEnterTouch() {
 
 void ChainScene::EnterTouch() {
     mTimer = 1200;
-    mHandlerFunc = func_ov128_020d4024_inline1();
+    mHandlerFunc = GetAdvanceTouchOrCountdownFromEnterTouch();
 }
 
 void ChainScene::AdvanceTouchOrCountdown() {
@@ -310,7 +310,7 @@ void ChainScene::AdvanceTouchOrCountdown() {
         if (mTargetChain->IsTouchable() && mTargetChain->IsAnySegmentNearPoint(&touchPoint)) {
             mIsTargetTouched = 1;
             StartSound(NCS_SE_SYS_CORRECT_CHIME);
-            if (mTargetChain->mHandlerFunc == func_ov128_020d3734_inline1()) {
+            if (mTargetChain->mHandlerFunc == Chain::GetAdvanceHeadAngleToTargetAngleFromTouchOrCountdownTarget()) {
                 StartSound2(NCS_SE_MGS_HNIKO);
             } else {
                 StartSound2(NCS_SE_MGS_HNIKORI);
@@ -333,7 +333,8 @@ void ChainScene::AdvanceTouchOrCountdown() {
 
         if (touchedChainIndex != -1) {
             touchedChain = &mChains[touchedChainIndex];
-            if (mChains[touchedChainIndex].mHandlerFunc == func_ov128_020d3734_inline2()) {
+            if (mChains[touchedChainIndex].mHandlerFunc ==
+                Chain::GetAdvanceHeadAngleToTargetAngleFromTouchOrCountdownTouched()) {
                 StartSound2(NCS_SE_MGS_HMEZAME);
             } else {
                 StartSound2(NCS_SE_MGS_HDAMAGE);
@@ -383,7 +384,7 @@ void ChainScene::EnterReveal() {
     } else {
         mTimer = 228;
     }
-    mHandlerFunc = func_ov128_020d3f00_inline1();
+    mHandlerFunc = GetAdvanceRevealThenEnterByTouchFromEnterReveal();
 }
 
 void ChainScene::AdvanceRevealThenEnterByTouch() {
@@ -408,14 +409,14 @@ void ChainScene::AdvanceRevealThenEnterByTouch() {
 }
 
 void ChainScene::EnterNopHandler() {
-    mHandlerFunc = func_ov128_020d3edc_inline1();
+    mHandlerFunc = GetFuncFromEnterNopHandler();
 }
 
 void ChainScene::func_ov128_020d3edc() {}
 
 void ChainScene::EnterUntilTimerOrTouch() {
     mTimer = 180;
-    mHandlerFunc = func_ov128_020d3e18_inline1();
+    mHandlerFunc = GetAdvanceUntilTimerOrTouchFromEnterUntilTimerOrTouch();
 }
 
 void ChainScene::AdvanceUntilTimerOrTouch() {
@@ -435,7 +436,7 @@ void ChainScene::AdvanceUntilTimerOrTouch() {
             return;
         }
     }
-    mHandlerFunc = func_ov128_020d3e14_inline();
+    mHandlerFunc = GetNopHandlerFunc();
 }
 
 void ChainScene::NopHandler() {}
@@ -458,11 +459,11 @@ s32 ChainScene::DrawObject() {
     DrawTally(224, 20, 1);
     DrawDropMarkers();
     DrawRiseMarker();
-    if (mHandlerFunc == func_ov128_020d4024_inline2()) {
+    if (mHandlerFunc == GetAdvanceTouchOrCountdownFromDrawObject()) {
         for (s32 i = 0; i < gChainCount; i++) {
             mChains[i].DrawSegments();
         }
-    } else if (mHandlerFunc == func_ov128_020d3f00_inline2()) {
+    } else if (mHandlerFunc == GetAdvanceRevealThenEnterByTouchFromDrawObject()) {
         if ((mIsTargetTouched != 0 && mTimer < 90) || (mIsTargetTouched == 0 && mTimer < 138)) {
             mTargetChain->DrawSegments();
         } else {
@@ -470,11 +471,11 @@ s32 ChainScene::DrawObject() {
                 mChains[i].DrawSegments();
             }
         }
-    } else if (mHandlerFunc == func_ov128_020d3edc_inline2() || mHandlerFunc == func_ov128_020d3e18_inline2()) {
+    } else if (mHandlerFunc == GetFuncFromDrawObject() || mHandlerFunc == GetAdvanceUntilTimerOrTouchFromDrawObject()) {
         mTargetChain->DrawSegments();
     }
     mTargetChain->DrawSegmentsInRow();
-    if (mHandlerFunc != func_ov128_020d43f8_inline2()) {
+    if (mHandlerFunc != GetAdvanceStartTimerThenEnterTouchFromDrawObject()) {
         DrawMatrixEntryOnUpperAsIs(gOamSourceEntries[3], 128, 16, NULL);
         DrawNumberWithMatrix(128, 40, mSecondsRemaining, 1, -1, 2048, 0);
     }
@@ -555,7 +556,7 @@ void Chain::InitAtAlternatingSide(s32 chainIndex) {
     mSegmentAngle[0] = mTargetAngle - 8192;
     Rotate(firstSegmentOffset, mSegmentAngle[0]);
     func_ov128_020d2ea4_inline(&mSegmentPos[0], ComputeSum(mSegmentPos[1], &firstSegmentOffset.mX));
-    mHandlerFunc = func_ov128_020d3734_inline3();
+    mHandlerFunc = GetAdvanceHeadAngleToTargetAngleFromInitAtAlternatingSide();
     mMoveHandlerFunc = mHandlerFunc;
 }
 
@@ -595,7 +596,7 @@ void Chain::InitRowWithRandomTargetAngle(s32 chainIndex) {
     RefreshSegmentsFromAnchor();
     mPlayingSoundId = 0;
     mSoundId = 367;
-    mHandlerFunc = func_ov128_020d3500_inline();
+    mHandlerFunc = GetFuncFromInitRowWithRandomTargetAngle();
     mMoveHandlerFunc = mHandlerFunc;
 }
 
@@ -625,7 +626,7 @@ void Chain::InitRandomPositions(s32 a) {
     mTimer = 30;
     mPlayingSoundId = 0;
     mSoundId = 367;
-    mHandlerFunc = func_ov128_020d330c_inline1();
+    mHandlerFunc = GetAdvanceTargetAngleToRandomPointFromInitRandomPositions();
     mMoveHandlerFunc = mHandlerFunc;
 }
 
@@ -713,7 +714,7 @@ void Chain::InitInThreeColumnGrid(s32 chainIndex) {
     RefreshSegmentsFromAnchor();
     mPlayingSoundId = 0;
     mSoundId = 367;
-    mHandlerFunc = func_ov128_020d306c_inline();
+    mHandlerFunc = GetWrapRowAtEdgesFunc();
     mMoveHandlerFunc = mHandlerFunc;
 }
 
@@ -928,7 +929,8 @@ s32 Chain::ComputeSegmentDrawArg(s32 a) {
         } else if (reactionTimer > 0) {
             drawArg = 4;
         }
-    } else if (mHandlerFunc == func_ov128_020d1f54_inline1() || mHandlerFunc == func_ov128_020d1d0c_inline1()) {
+    } else if (mHandlerFunc == GetAdvanceReactionStartTimerThenReactFromComputeSegmentDrawArg() ||
+               mHandlerFunc == GetAdvanceReactionStartTimerThenShrinkFromComputeSegmentDrawArg()) {
         s16 reactionStartTimer = mReactionStartTimer;
         if (reactionStartTimer < 16) {
             drawArg = 5;
@@ -945,27 +947,27 @@ s32 Chain::ComputeSegmentDrawArg(s32 a) {
 
 void Chain::StartReactionOrHeadBlink(s32 distance) {
     mReactionCount++;
-    if (mMoveHandlerFunc == func_ov128_020d3734_inline4() && mReactionCount < 3) {
+    if (mMoveHandlerFunc == GetAdvanceHeadAngleToTargetAngleFromStartReactionOrHeadBlinkCheck() && mReactionCount < 3) {
         mIsReacting = 0;
         mTimer = (AdvanceRandomAndSetCaller() & 32) + 96;
         if (mReactionCount == 1) {
-            mResumeHandlerFunc = func_ov128_020d3734_inline5();
+            mResumeHandlerFunc = GetAdvanceHeadAngleToTargetAngleFromStartReactionOrHeadBlinkResume();
             mMoveHandlerFunc = mResumeHandlerFunc;
         } else {
-            mResumeHandlerFunc = func_ov128_020d330c_inline2();
+            mResumeHandlerFunc = GetAdvanceTargetAngleToRandomPointFromStartReactionOrHeadBlink();
             mMoveHandlerFunc = mResumeHandlerFunc;
         }
         if (mIsSilent == 0) {
             StartSound2(NCS_SE_MGS_HAJIKE);
         }
-        mHandlerFunc = func_ov128_020d200c_inline();
+        mHandlerFunc = GetAdvanceHeadAngleAndBlinkThenResumeFunc();
         return;
     }
     s32 distanceInteger = distance >> 12;
     mSpeed = 0;
     mReactionStartTimer = distanceInteger / 4 + 49;
     mResumeHandlerFunc = mMoveHandlerFunc;
-    mHandlerFunc = func_ov128_020d1f54_inline2();
+    mHandlerFunc = GetAdvanceReactionStartTimerThenReactFromStartReactionOrHeadBlink();
 }
 
 void Chain::ResetAfterReaction() {
@@ -978,38 +980,38 @@ void Chain::ResetAfterReaction() {
 }
 
 void Chain::StartShrinkOrHeadBlink() {
-    if (mHandlerFunc == func_ov128_020d3734_inline6()) {
+    if (mHandlerFunc == GetAdvanceHeadAngleToTargetAngleFromStartShrinkOrHeadBlink()) {
         mIsReacting = 0;
         mTimer = 96;
         if (mIsSilent == 0) {
             StartSound2(NCS_SE_MGS_HAJIKE);
         }
-        mHandlerFunc = func_ov128_020d1e18_inline1();
+        mHandlerFunc = GetAdvanceHeadAngleAndBlinkFromStartShrinkOrHeadBlink();
         return;
     }
     mHeadImageIndex = 5;
     mShrinkFrames = 0;
     mResumeHandlerFunc = mMoveHandlerFunc;
-    mHandlerFunc = func_ov128_020d1c68_inline();
+    mHandlerFunc = GetAdvanceMoveThenShrinkFunc();
 }
 
 void Chain::StartShrinkOrHeadBlinkAfterMiss() {
-    if (mHandlerFunc == func_ov128_020d3734_inline7()) {
+    if (mHandlerFunc == GetAdvanceHeadAngleToTargetAngleFromStartShrinkOrHeadBlinkAfterMiss()) {
         mIsReacting = 0;
         mTimer = 96;
         if (mIsSilent == 0) {
             StartSound2(NCS_SE_MGS_HAJIKE);
         }
-        mHandlerFunc = func_ov128_020d1e18_inline2();
+        mHandlerFunc = GetAdvanceHeadAngleAndBlinkFromStartShrinkOrHeadBlinkAfterMiss();
         return;
     }
-    if (mHandlerFunc != func_ov128_020d1f54_inline3()) {
+    if (mHandlerFunc != GetAdvanceReactionStartTimerThenReactFromStartShrinkOrHeadBlinkAfterMiss()) {
         mReactionStartTimer = 49;
         mResumeHandlerFunc = mMoveHandlerFunc;
         StartSound2(NCS_SE_MGS_HDAMAGE);
     }
     mShrinkFrames = 0;
-    mHandlerFunc = func_ov128_020d1d0c_inline2();
+    mHandlerFunc = GetAdvanceReactionStartTimerThenShrinkFromStartShrinkOrHeadBlinkAfterMiss();
 }
 
 BOOL Chain::IsTouchable() {
@@ -1064,7 +1066,7 @@ void Chain::UpdateSpeedAndHandlerFunc() {
 }
 
 void Chain::AdvanceWaveAngle() {
-    if (mHandlerFunc == func_ov128_020d3734_inline8() && mIsSilent == 0) {
+    if (mHandlerFunc == GetAdvanceHeadAngleToTargetAngleFromAdvanceWaveAngle() && mIsSilent == 0) {
         s16 waveAngle = mWaveAngle;
         if (waveAngle < 0 && (s16) (waveAngle + mWaveAnglePerCall) > 0) {
             StartSound2(NCS_SE_MGS_HANABUE);
@@ -1079,7 +1081,7 @@ void Chain::AdvanceHeadAngleAndBlinkThenResume() {
     ApproachTargetValue(&mHeadExtraImageRemaining, 0, 512);
     mTimer--;
     if (mTimer == 0) {
-        if (mResumeHandlerFunc == func_ov128_020d3734_inline9()) {
+        if (mResumeHandlerFunc == GetAdvanceHeadAngleToTargetAngleFromAdvanceHeadAngleAndBlinkThenResume()) {
             mIsStiff = 1;
             mHeadExtraImageRemaining = 12288;
             mIsReacting = 0;
@@ -1136,7 +1138,7 @@ void Chain::AdvanceReactionStartTimerThenReact() {
 void Chain::AdvanceHeadAngleAndBlink() {
     ApproachTargetValue(&mHeadExtraImageRemaining, 0, 512);
     if (ApproachTargetValueHalfword(&mTimer, 0, 1)) {
-        if (mResumeHandlerFunc == func_ov128_020d3734_inline10()) {
+        if (mResumeHandlerFunc == GetAdvanceHeadAngleToTargetAngleFromAdvanceHeadAngleAndBlink()) {
             mIsStiff = 1;
             mHeadExtraImageRemaining = 12288;
             mIsReacting = 0;
@@ -1238,7 +1240,7 @@ void Chain::DrawSegments() {
                                           : FX_Inv((data_02080304[((u16) segmentWaveAngle >> 4) * 2] >> 2) + 3072);
                 AddOamEntryWithScaleAndAngle(1, gOamEntriesByImageIndex[extraImageIndex], headExtraImagePos.mX >> 12,
                                              headExtraImagePos.mY >> 12, -1, -1, extraImageScale, (u16) drawAngle);
-            } else if (mHandlerFunc == func_ov128_020d1f54_inline4()) {
+            } else if (mHandlerFunc == GetAdvanceReactionStartTimerThenReactFromDrawSegments()) {
                 if (mReactionStartTimer > 26 && mReactionStartTimer < 48) {
                     PlaneVector headReactionImagePos(0, -81920);
                     s32 reactionImageIndex = 0;

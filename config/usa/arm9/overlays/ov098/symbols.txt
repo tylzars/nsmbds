@@ -81,26 +81,26 @@ __sinit_code_02185600_ov098.cpp kind:function(arm,size=0x68) addr:0x02189374 loc
 __sinit_code_02186748_ov098.cpp kind:function(arm,size=0x68) addr:0x021893dc local
 .p__sinit_code_02185600_ov098.cpp kind:data(word) addr:0x02189444 local
 .p__sinit_code_02186748_ov098.cpp kind:data(word) addr:0x02189448 local
-@4437 kind:data(any) addr:0x02189460 local
-@4441 kind:data(any) addr:0x02189468 local
-@4439 kind:data(any) addr:0x02189470 local
+@4450 kind:data(any) addr:0x02189460 local
+@4454 kind:data(any) addr:0x02189468 local
+@4452 kind:data(any) addr:0x02189470 local
 gCurveRecord kind:data(any) addr:0x02189478 ambiguous
 gCurveBoundsRecord kind:data(any) addr:0x02189484
 _ZTV18UnkStruct_021894a8 kind:data(word[71]) addr:0x021894a0
-@4541 kind:data(any) addr:0x021895bc local
-@4545 kind:data(any) addr:0x021895c4 local
-@4543 kind:data(any) addr:0x021895cc local
+@4554 kind:data(any) addr:0x021895bc local
+@4558 kind:data(any) addr:0x021895c4 local
+@4556 kind:data(any) addr:0x021895cc local
 gStripRecord kind:data(any) addr:0x021895d4 ambiguous
 gStripBoundsRecord kind:data(any) addr:0x021895e0
 _ZTV18UnkStruct_02189604 kind:data(word[71]) addr:0x021895fc
 gSaggingRopeRecord kind:data(any) addr:0x02189718 ambiguous
-@3442 kind:data(any) addr:0x02189838 local
-@3435 kind:data(any) addr:0x02189840 local
-@3477 kind:data(any) addr:0x02189848 local
-@3470 kind:data(any) addr:0x02189850 local
-@3463 kind:data(any) addr:0x02189858 local
-@3456 kind:data(any) addr:0x02189860 local
-@3449 kind:data(any) addr:0x02189868 local
+@3449 kind:data(any) addr:0x02189838 local
+@3442 kind:data(any) addr:0x02189840 local
+@3484 kind:data(any) addr:0x02189848 local
+@3477 kind:data(any) addr:0x02189850 local
+@3470 kind:data(any) addr:0x02189858 local
+@3463 kind:data(any) addr:0x02189860 local
+@3456 kind:data(any) addr:0x02189868 local
 gMHoleRecord kind:data(any) addr:0x02189870 ambiguous
 gCurveBrokenFuncEntry kind:bss addr:0x021899a0
 gCurveDefaultFuncEntry kind:bss addr:0x021899a8

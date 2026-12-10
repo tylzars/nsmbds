@@ -89,6 +89,7 @@ public:
     u32 AdvanceAlongSegmentedLine(s32 distance);
     u32 AdvanceAlongStraightLine(s32 distance);
     u32 AdvanceAlongLine(s32 distance);
+    static Unk0201a544Fn AdvanceAlongSegmentedLineFunc();
     BOOL TryAttachToSegmentedLine(SegmentedLine *line);
     BOOL TryAttachToStraightLine(SegmentedLine *line);
     BOOL TryAttachToLine(SegmentedLine *line);
