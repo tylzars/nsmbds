@@ -42,8 +42,8 @@ static inline const s16 *func_ov129_02112668_inline(s32 i) {
     return &data_02080304[i];
 }
 
-static inline PlaneVector *func_ov129_0210dfb8_inline(MultiDraggedActor *a) {
-    return &a->mPos;
+static inline PlaneVector *func_ov129_0210dfb8_inline(MultiDraggedActor *multiDraggedActor) {
+    return &multiDraggedActor->mPos;
 }
 
 static inline void func_ov129_0210a924_inline(Vector *vector, const Vec3 &subtrahend) {
@@ -397,7 +397,7 @@ BOOL MultiDraggedActor::TrySeparateFrom(MultiDraggedActor *otherActor) {
         s32 overlap = 0x10000 - ComputeLength(separation);
         if (separation.TryNormalize() != 0) {
             if (overlap - 16 <= 0) {
-                return 0;
+                return FALSE;
             }
             separation.MultiplyInPlace(overlap - 16);
             OffsetPos(PlaneVector(separation.mX, separation.mY));
@@ -406,9 +406,9 @@ BOOL MultiDraggedActor::TrySeparateFrom(MultiDraggedActor *otherActor) {
             OffsetPos(PlaneVector(0x8000, 0));
             otherActor->OffsetPos(PlaneVector(-0x8000, 0));
         }
-        return 1;
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
 void MultiDraggedActor::OffsetPos(const PlaneVector &offset) {
@@ -522,7 +522,7 @@ void MultiFaller::Draw() {
 
 BOOL MultiFaller::IsWithinRadius(PlaneVector *targetPos) {
     if (gSelectedLevel == 0) {
-        return 0;
+        return FALSE;
     }
     PlaneVector delta = ComputePairDifference(&mPos, &targetPos->mX);
     s32 verticalSquare = (s32) (((s64) delta.mY * delta.mY + 0x800) >> 12);

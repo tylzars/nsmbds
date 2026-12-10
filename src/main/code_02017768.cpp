@@ -18,22 +18,22 @@ static inline u8 *func_02017a90_inline2() {
     return SUB_OBJ_VRAM_U8;
 }
 
-static inline void *func_02017a90_inline3(u32 a) {
-    return func_02017a90_inline1() + a;
+static inline void *func_02017a90_inline3(u32 byteOffset) {
+    return func_02017a90_inline1() + byteOffset;
 }
 
-static inline void *func_02017a90_inline4(u32 a) {
-    return func_02017a90_inline2() + a;
+static inline void *func_02017a90_inline4(u32 byteOffset) {
+    return func_02017a90_inline2() + byteOffset;
 }
 
 CharacterText::CharacterText() {}
 
 CharacterText::~CharacterText() {}
 
-void CharacterText::WriteCharacter(u32 a) {
-    u32 n = GetTextBufferSize();
-    MI_CpuFill8(GetTextBuffer(), 0, n);
-    mText[0] = a;
+void CharacterText::WriteCharacter(u32 characterCode) {
+    u32 textBufferSize = GetTextBufferSize();
+    MI_CpuFill8(GetTextBuffer(), 0, textBufferSize);
+    mText[0] = characterCode;
     mText[1] = 0;
 }
 
@@ -58,8 +58,8 @@ TextPanel::TextPanel() {
 
 TextPanel::~TextPanel() {}
 
-void TextPanel::LoadMessages(s32 a) {
-    mMessages = LoadFileToHeapAndStoreCache(GetMessageFileId(a));
+void TextPanel::LoadMessages(s32 messageFileIndex) {
+    mMessages = LoadFileToHeapAndStoreCache(GetMessageFileId(messageFileIndex));
     Reset();
 }
 
@@ -79,9 +79,9 @@ void TextPanel::Reset() {
     ResetOamEntries();
 }
 
-void TextPanel::SetupMainCanvasWithArgument(s32 *a) {
+void TextPanel::SetupMainCanvasWithArgument(s32 *entryIndexPtr) {
     CopyToArgumentText(GetTextRenderer(), 0, &gArgumentSourceText);
-    SetupMainCanvas(a, 0xe34, 1);
+    SetupMainCanvas(entryIndexPtr, 0xe34, 1);
 }
 
 const TileRecord gTwoSubCanvasTileRecords[4] = {{0x0, 0x0, 0x0, 0x0, 0xc0004000},
@@ -130,8 +130,8 @@ void TextPanel::SetupTwoSubCanvases(u32 b, u32 c) {
     mSecondPositionY = 0;
 }
 
-void TextPanel::SetupMainCanvasWrapper(s32 *a) {
-    SetupMainCanvas(a, 0xeb8, 0);
+void TextPanel::SetupMainCanvasWrapper(s32 *entryIndexPtr) {
+    SetupMainCanvas(entryIndexPtr, 0xeb8, 0);
 }
 
 UnkStruct_02016428 gArgumentSourceText;
@@ -146,7 +146,7 @@ const TileRecord gTwoMainCanvasTileRecords[5] = {{0x0, 0x0, 0x0, 0x0, 0x80004000
                                                  {0xc, 0x0, 0x18, 0x0, 0x80004000},
                                                  {0x10, 0x0, 0x20, 0x0, 0x40000000}};
 
-void TextPanel::SetupTwoMainCanvases(s32 a, s32 b, s32 c, s32 d) {
+void TextPanel::SetupTwoMainCanvases(s32 firstPositionX, s32 firstPositionY, s32 secondPositionX, s32 secondPositionY) {
     TextRenderer *renderer;
     s32 firstEntryIndex;
     s32 secondEntryIndex;
@@ -174,10 +174,10 @@ void TextPanel::SetupTwoMainCanvases(s32 a, s32 b, s32 c, s32 d) {
         canvas->mAlignment = 0;
         WriteMainOamSourceEntries(gTwoMainCanvasTileRecords, 5, &mOamEntries[5], 0xedc, 0, 0);
     }
-    mFirstPositionX = a;
-    mFirstPositionY = b;
-    mSecondPositionX = c;
-    mSecondPositionY = d;
+    mFirstPositionX = firstPositionX;
+    mFirstPositionY = firstPositionY;
+    mSecondPositionX = secondPositionX;
+    mSecondPositionY = secondPositionY;
 }
 
 const TileRecord gMainCanvasTileRecords[12] = {
@@ -186,24 +186,25 @@ const TileRecord gMainCanvasTileRecords[12] = {
     {0x8, 0x8, 0xf0, 0x0, 0xc0004000},   {0x10, 0x8, 0x110, 0x0, 0xc0004000}, {0x18, 0x8, 0x130, 0x0, 0x80008000},
     {0x1a, 0x0, 0x138, 0x0, 0x40008000}, {0x1a, 0x4, 0x13c, 0x0, 0x40008000}, {0x1a, 0x8, 0x140, 0x0, 0x40008000}};
 
-void TextPanel::SetupSubCanvas(s32 *a, s32 b, s32 c) {
+void TextPanel::SetupSubCanvas(s32 *entryIndexPtr, s32 firstPositionX, s32 firstPositionY) {
     Unk02015258 *canvas;
 
     mDrawFunc = &TextPanel::AddCanvasSubOamEntrySet;
     ResetOamEntries();
-    canvas = CreateCanvasFromEntry(GetTextRenderer(), (u32) func_02017a90_inline4(0x3000), 0x20, 4, mMessages, a);
+    canvas = CreateCanvasFromEntry(GetTextRenderer(), (u32) func_02017a90_inline4(0x3000), 0x20, 4, mMessages,
+                                   entryIndexPtr);
     if (canvas != NULL) {
         SetCanvasTileRecords(canvas, gSubCanvasTileRecords, 4);
         canvas->mFirstLineRow = ComputeFirstLineRow(0x20, CountCanvasLines(canvas), 0);
         canvas->mAlignment = 1;
         WriteSubOamSourceEntries(gSubCanvasTileRecords, 4, mOamEntries, 0x180, 0, 0);
     }
-    mFirstPositionX = b;
-    mFirstPositionY = c;
+    mFirstPositionX = firstPositionX;
+    mFirstPositionY = firstPositionY;
 }
 
-void TextPanel::SetupMainCanvasAtTileZero(s32 *a) {
-    SetupMainCanvas(a, 0, 0);
+void TextPanel::SetupMainCanvasAtTileZero(s32 *entryIndexPtr) {
+    SetupMainCanvas(entryIndexPtr, 0, 0);
 }
 
 void TextPanel::StartCycle() {
@@ -246,13 +247,13 @@ void TextPanel::StopCycle() {
     mCycleFrameIndex = -1;
 }
 
-void TextPanel::SetupMainCanvas(s32 *a, u32 b, u32 c) {
+void TextPanel::SetupMainCanvas(s32 *entryIndexPtr, u32 baseTile, u32 c) {
     Unk02015258 *canvas;
     u32 lineCount;
 
     mDrawFunc = &TextPanel::AddCycleAndCanvasMainOamEntries;
     ResetOamEntries();
-    canvas = CreateCanvasFromEntry(GetTextRenderer(), (b << 5) + 0x6400000, 0x1b, 0xc, mMessages, a);
+    canvas = CreateCanvasFromEntry(GetTextRenderer(), (baseTile << 5) + 0x6400000, 0x1b, 0xc, mMessages, entryIndexPtr);
     if (canvas == NULL) {
         return;
     }
@@ -263,7 +264,7 @@ void TextPanel::SetupMainCanvas(s32 *a, u32 b, u32 c) {
     canvas->mAlignment = 1;
     canvas->mColorPaletteIndices[1] = 0xb;
     canvas->mColorPaletteIndices[2] = 0xb;
-    WriteMainOamSourceEntries(gMainCanvasTileRecords, 0xc, mOamEntries, (u16) b, (u16) c, 0);
+    WriteMainOamSourceEntries(gMainCanvasTileRecords, 0xc, mOamEntries, (u16) baseTile, (u16) c, 0);
 }
 
 void TextPanel::AddCycleAndCanvasMainOamEntries() {

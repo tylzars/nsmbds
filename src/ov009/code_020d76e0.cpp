@@ -51,9 +51,9 @@ void ResetTitlePeach(Peach *peach) {
 }
 
 s32 Peach::TryCreateModelsOrLocateTexture() {
-    NNSG3dResFileHeader *v1 = FindSlotFileData(FILE_ENEMY_PEACH_NSBMD);
-    NNSG3dResFileHeader *v2 = FindSlotFileData(FILE_ENEMY_PEACH_TTL_NSBCA);
-    return mPeachNsbmdAndPeachTtlNsbca.TryInitModelAndAnm(v1, v2, 0, 0, 0) != 0;
+    NNSG3dResFileHeader *modelFileData = FindSlotFileData(FILE_ENEMY_PEACH_NSBMD);
+    NNSG3dResFileHeader *animationFileData = FindSlotFileData(FILE_ENEMY_PEACH_TTL_NSBCA);
+    return mPeachNsbmdAndPeachTtlNsbca.TryInitModelAndAnm(modelFileData, animationFileData, 0, 0, 0) != 0;
 }
 
 s32 Peach::Release() {
@@ -185,9 +185,9 @@ void Peach::FollowKoopajr() {
     mPos.y = koopajr->mPos.y;
 }
 
-void Peach::SetState(s32 a) {
-    mStateNumber = a;
-    mStateHandler = data_ov009_020dc11c[a];
+void Peach::SetState(s32 stateNumber) {
+    mStateNumber = stateNumber;
+    mStateHandler = data_ov009_020dc11c[stateNumber];
     mStateFrames = 0;
 }
 

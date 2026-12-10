@@ -25,21 +25,21 @@ Process *CreateFallingQuadPlatform(void) {
     return new FallingQuadPlatform;
 }
 
-BOOL FallingQuadPlatform::SetCurrentFunc(Unk0217fa64Fn newFunc, s32 b) {
+BOOL FallingQuadPlatform::SetCurrentFunc(Unk0217fa64Fn newFunc, s32 funcArgument) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
             mCurrentFuncStep = -1;
-            (this->*mCurrentFunc)(b);
+            (this->*mCurrentFunc)(funcArgument);
         }
         mCurrentFunc = newFunc;
         mCurrentFuncStep = 0;
-        (this->*mCurrentFunc)(b);
+        (this->*mCurrentFunc)(funcArgument);
     }
     return TRUE;
 }
 
-void FallingQuadPlatform::AdvanceCurrentFunc(s32 a) {
-    (this->*mCurrentFunc)(a);
+void FallingQuadPlatform::AdvanceCurrentFunc(s32 funcArgument) {
+    (this->*mCurrentFunc)(funcArgument);
 }
 
 BOOL FallingQuadPlatform::IsPlayerOnLine() {
@@ -85,13 +85,13 @@ s32 FallingQuadPlatform::TryInitOnCreate() {
     if (ThreePartQuadObject::TryInitOnCreate() == 0) {
         return 0;
     }
-    s32 v1 = ((mUnk_08 & 3) + 1) * 2;
-    mLength = v1 << 16;
-    mDrawOffset.x = -v1 << 15;
+    s32 lengthUnits = ((mUnk_08 & 3) + 1) * 2;
+    mLength = lengthUnits << 16;
+    mDrawOffset.x = -lengthUnits << 15;
     mDrawOffset.y = 0x8000;
     mDrawOffset.z = 0;
     mThreePartQuad.SetupWithFlipBits(0);
-    s32 halfLength = v1 << 15;
+    s32 halfLength = lengthUnits << 15;
     mLine.SetupFromArgs(this, 0, 0, 0x8000, halfLength + 0x4000, -(halfLength + 0x4000), 0, 0, 0);
     mLine.AddToList();
     mCurrentFunc = 0;
