@@ -4,6 +4,6 @@
 
 class Process;
 
-class UnkStruct_020e7260;
+class MultiFindScene;
 
-Process *func_ov129_020eac90(void);
+Process *CreateMultiFindScene(void);

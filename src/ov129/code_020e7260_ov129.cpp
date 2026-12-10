@@ -53,12 +53,12 @@ static inline void func_ov129_020e933c_inlineB(UnkStruct_020bba38 *a, PlaneVecto
     a->StartFirstFreeSlotAtPos(&v1, c);
 }
 
-UnkStruct_020e7330::UnkStruct_020e7330() {}
+MultiFindCounterAddToken::MultiFindCounterAddToken() {}
 
-UnkStruct_020e7368::UnkStruct_020e7368() {}
+MultiFindCounterRemoveToken::MultiFindCounterRemoveToken() {}
 
-Process *func_ov129_020eac90(void) {
-    return new UnkStruct_020e7260();
+Process *CreateMultiFindScene(void) {
+    return new MultiFindScene();
 }
 
 static inline Unk020e7260FnB func_ov129_020ea730_inline();
@@ -75,59 +75,59 @@ static inline Unk020e7260Fn func_ov129_020e80fc_inline();
 static inline Unk020e7260Fn func_ov129_020e7a98_inline();
 
 static inline Unk020e7260Fn func_ov129_020e7eb4_inline() {
-    return &UnkStruct_020e7260::AdvanceCurtainToCenterTimed;
+    return &MultiFindScene::AdvanceCurtainToCenterTimed;
 }
 
 u8 gMultiTargetKindTable[32] = {0, 3, 1, 2, 0, 3, 1, 2, 3, 0, 2, 0, 3, 1, 2, 0,
                                 1, 3, 2, 1, 3, 1, 2, 1, 0, 1, 2, 1, 1, 0, 0, 0};
 
 static inline Unk020e7260FnB func_ov129_020ea6f0_inline() {
-    return &UnkStruct_020e7260::AdvanceSecondsPiecesTouchAndPopups;
+    return &MultiFindScene::AdvanceSecondsPiecesTouchAndPopups;
 }
 
 static inline Unk020e7260Fn func_ov129_020e7f9c_inline() {
-    return &UnkStruct_020e7260::AdvanceCurtainBackToCenter;
+    return &MultiFindScene::AdvanceCurtainBackToCenter;
 }
 
 static inline Unk020e7260Fn func_ov129_020e8bd0_inline() {
-    return &UnkStruct_020e7260::AdvanceMoveAtRandomAngle;
+    return &MultiFindScene::AdvanceMoveAtRandomAngle;
 }
 
 static inline Unk020e7260Fn func_ov129_020e89a0_inline() {
-    return &UnkStruct_020e7260::AdvanceMoveSideToSide;
+    return &MultiFindScene::AdvanceMoveSideToSide;
 }
 Unk020e7260FnB gMultiFindStateAdvanceFuncs[4] = {func_ov129_020ea76c_inline(), func_ov129_020ea730_inline(),
                                                  func_ov129_020ea6f0_inline(), func_ov129_020ea49c_inline()};
 
 static inline Unk020e7260Fn func_ov129_020e87e4_inline() {
-    return &UnkStruct_020e7260::AdvanceMoveAndReflect;
+    return &MultiFindScene::AdvanceMoveAndReflect;
 }
 
 static inline Unk020e7260Fn func_ov129_020e8734_inline() {
-    return &UnkStruct_020e7260::AdvancePieceBlink;
+    return &MultiFindScene::AdvancePieceBlink;
 }
 
 static inline Unk020e7260Fn func_ov129_020e7afc_inline() {
-    return &UnkStruct_020e7260::func_ov129_020e7afc;
+    return &MultiFindScene::ResetCircleWindowStartValue;
 }
 
 static inline Unk020e7260Fn func_ov129_020e7a08_inline() {
-    return &UnkStruct_020e7260::DisableCircleWindow;
+    return &MultiFindScene::DisableCircleWindow;
 }
 
 static inline Unk020e7260Fn func_ov129_020e8cf0_inline() {
-    return &UnkStruct_020e7260::AdvanceMoveHorizontal;
+    return &MultiFindScene::AdvanceMoveHorizontal;
 }
 
 static inline Unk020e7260FnB func_ov129_020ea730_inline() {
-    return &UnkStruct_020e7260::PlacePiecesAndAdvanceCurtains;
+    return &MultiFindScene::PlacePiecesAndAdvanceCurtains;
 }
 u8 gMultiPatternPieceStatesLevelZero[8] = {0, 0, 0, 0, 3, 0, 4, 0};
 
-s32 data_ov129_0211a1d0[2] = {0x17, 0x2f};
+s32 gMultiFindSceneArchiveSlotList[2] = {0x17, 0x2f};
 
 static inline Unk020e7260Fn func_ov129_020e8e2c_inline() {
-    return &UnkStruct_020e7260::AdvanceMoveVertical;
+    return &MultiFindScene::AdvanceMoveVertical;
 }
 
 u16 gMultiTargetKindTileIndices[4] = {0x308, 0x300, 0x318, 0x310};
@@ -139,14 +139,14 @@ Unk020e7260Fn gMultiFindPieceStateAdvanceFuncs[10] = {func_ov129_020e91e4_inline
                                                       func_ov129_020e87e4_inline(), func_ov129_020e8734_inline()};
 
 static inline Unk020e7260Fn func_ov129_020e8214_inline() {
-    return &UnkStruct_020e7260::AdvanceCurtainMoveStep;
+    return &MultiFindScene::AdvanceCurtainMoveStep;
 }
 static inline Unk020e7260FnB func_ov129_020ea76c_inline() {
-    return &UnkStruct_020e7260::AdvanceStartTimerThenStartCurtains;
+    return &MultiFindScene::AdvanceStartTimerThenStartCurtains;
 }
 
 static inline Unk020e7260Fn func_ov129_020e9060_inline() {
-    return &UnkStruct_020e7260::AdvanceMoveAtFixedAngle;
+    return &MultiFindScene::AdvanceMoveAtFixedAngle;
 }
 Unk020e7260Fn gMultiFindCurtainStateAdvanceFuncs[3] = {func_ov129_020e825c_inline(), func_ov129_020e8214_inline(),
                                                        func_ov129_020e7eb4_inline()};
@@ -154,17 +154,17 @@ Unk020e7260Fn gMultiFindCurtainStateAdvanceFuncs[3] = {func_ov129_020e825c_inlin
 u8 gMultiTargetFirstFlagsLevelZero[8] = {0, 0, 0, 0, 0, 1, 0, 0};
 
 static inline Unk020e7260Fn func_ov129_020e91e4_inline() {
-    return &UnkStruct_020e7260::EnterMovementByPattern;
+    return &MultiFindScene::EnterMovementByPattern;
 }
 
 Unk020e7260Fn gMultiCurtainMoveStepAdvanceFuncs[2] = {func_ov129_020e80fc_inline(), func_ov129_020e7f9c_inline()};
 
 static inline Unk020e7260Fn func_ov129_020e8f4c_inline() {
-    return &UnkStruct_020e7260::AdvanceMoveAtKindAngle;
+    return &MultiFindScene::AdvanceMoveAtKindAngle;
 }
 
 static inline Unk020e7260Fn func_ov129_020e825c_inline() {
-    return &UnkStruct_020e7260::StartCurtainSlide;
+    return &MultiFindScene::StartCurtainSlide;
 }
 
 u8 gMultiLayoutStylesLevelZero[8] = {1, 2, 4, 3, 3, 0, 3, 0};
@@ -172,7 +172,7 @@ u8 gMultiLayoutStylesLevelZero[8] = {1, 2, 4, 3, 3, 0, 3, 0};
 Unk020e7260Fn gMultiFindWindowStateAdvanceFuncs[3] = {func_ov129_020e7afc_inline(), func_ov129_020e7a98_inline(),
                                                       func_ov129_020e7a08_inline()};
 
-s32 UnkStruct_020e7260::TryInitOnCreate() {
+s32 MultiFindScene::TryInitOnCreate() {
     void *bg3Chars = LoadFileToHeapAndStoreCache(FILE_MG_LUIGI_D_2D_MG_BG_LUIGI1_NCG_BIN);
     if (bg3Chars == NULL) {
         return 0;
@@ -243,7 +243,7 @@ s32 UnkStruct_020e7260::TryInitOnCreate() {
     return 1;
 }
 
-s32 UnkStruct_020e7260::AdvanceOnExecute() {
+s32 MultiFindScene::AdvanceOnExecute() {
     (this->*gMultiFindStateAdvanceFuncs[mState])();
     mEntriesAndCounters.AdvanceBlinkingAndOffsetMove();
     PTR_AT(UnkStruct_020bba38, this, 0x504)->func_ov129_020bf920();
@@ -251,8 +251,8 @@ s32 UnkStruct_020e7260::AdvanceOnExecute() {
     return 1;
 }
 
-s32 UnkStruct_020e7260::DrawObject() {
-    func_ov129_020e770c();
+s32 MultiFindScene::DrawObject() {
+    NopBeforeDraw();
     PTR_AT(UnkStruct_020bba38, this, 0x504)->func_ov129_020bf8f0();
     PTR_AT(UnkStruct_020bba38, this, 0x610)->func_ov129_020bf8f0();
     DrawCurtains();
@@ -263,7 +263,7 @@ s32 UnkStruct_020e7260::DrawObject() {
     return 1;
 }
 
-void UnkStruct_020e7260::ResetForStartCode(s32 a) {
+void MultiFindScene::ResetForStartCode(s32 startCode) {
     if (mIsCorrect != 0) {
         mRoundIndex++;
         if ((u32) mRoundIndex > 9998) {
@@ -279,7 +279,7 @@ void UnkStruct_020e7260::ResetForStartCode(s32 a) {
     data_0208b590 &= ~4;
 }
 
-void UnkStruct_020e7260::AdvanceStartTimerThenStartCurtains() {
+void MultiFindScene::AdvanceStartTimerThenStartCurtains() {
     if (mStartTimer != 0) {
         mStartTimer--;
         return;
@@ -289,7 +289,7 @@ void UnkStruct_020e7260::AdvanceStartTimerThenStartCurtains() {
     RefreshTargetKindAndTiles();
 }
 
-void UnkStruct_020e7260::PlacePiecesAndAdvanceCurtains() {
+void MultiFindScene::PlacePiecesAndAdvanceCurtains() {
     PlaceNextPiece();
     if (!AdvanceCurtains()) {
         return;
@@ -300,7 +300,7 @@ void UnkStruct_020e7260::PlacePiecesAndAdvanceCurtains() {
     }
 }
 
-void UnkStruct_020e7260::AdvanceSecondsPiecesTouchAndPopups() {
+void MultiFindScene::AdvanceSecondsPiecesTouchAndPopups() {
     AdvanceSecondsRemaining();
     if (mSecondsRemaining == 0) {
         return;
@@ -311,7 +311,7 @@ void UnkStruct_020e7260::AdvanceSecondsPiecesTouchAndPopups() {
     AdvanceTouchLockouts();
 }
 
-void UnkStruct_020e7260::AdvanceResultState() {
+void MultiFindScene::AdvanceResultState() {
     AdvanceTouchLockouts();
     AdvanceCircleWindow();
     AdvancePenaltyPopups();
@@ -379,7 +379,7 @@ void UnkStruct_020e7260::AdvanceResultState() {
     }
 }
 
-void UnkStruct_020e7260::ResetRoundState() {
+void MultiFindScene::ResetRoundState() {
     for (s32 i = 0; i < 120; i++) {
         mPosX[i] = 0;
         mPosY[i] = 0;
@@ -427,7 +427,7 @@ void UnkStruct_020e7260::ResetRoundState() {
     mResultFrames = 0;
 }
 
-void UnkStruct_020e7260::RefreshPatternIndex() {
+void MultiFindScene::RefreshPatternIndex() {
     mPrevPatternIndex = mPatternIndex;
     s32 patternIndex = mRoundIndex;
     if (data_ov130_02139600 == 0) {
@@ -452,7 +452,7 @@ void UnkStruct_020e7260::RefreshPatternIndex() {
     mPatternIndex = patternIndex;
 }
 
-void UnkStruct_020e7260::RefreshTargetKindAndTiles() {
+void MultiFindScene::RefreshTargetKindAndTiles() {
     s32 tableOffset = 0;
     s32 level = data_ov130_02139600;
     if (mSecondsRemaining >= 20) {
@@ -487,7 +487,7 @@ void UnkStruct_020e7260::RefreshTargetKindAndTiles() {
 }
 
 static inline Unk020e7260Fn func_ov129_020e91d0_inline() {
-    return &UnkStruct_020e7260::ClearPieceVelocity;
+    return &MultiFindScene::ClearPieceVelocity;
 }
 u8 gMultiTargetFirstFlagsLevelOne[12] = {0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0};
 u8 gMultiLayoutStylesLevelOne[12] = {4, 3, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0};
@@ -497,7 +497,7 @@ u16 gMultiPatternPieceCountsLevelZero[8] = {4, 0x10, 0x19, 0x30, 0x30, 0x3c, 0x3
 u16 gMultiPatternPieceCountsLevelOne[10] = {0x19, 0x30, 0x50, 0x30, 0x64, 0x3c, 0x50, 0x50, 0x64, 0x64};
 u16 gMultiPatternPieceCountsLevelTwo[10] = {0x50, 0x64, 0x50, 0x50, 0x64, 0x50, 0x6e, 0x50, 0x6e, 0x5a};
 
-void UnkStruct_020e7260::PlaceNextPiece() {
+void MultiFindScene::PlaceNextPiece() {
     s32 level;
     u16 pieceCount;
     u16 patternIndex;
@@ -605,7 +605,7 @@ void UnkStruct_020e7260::PlaceNextPiece() {
     mKindAngles[3] = ((AdvanceRandomAndSetCaller() >> 16 & 0x7fff) * 16 >> 15) << 12;
 }
 
-void UnkStruct_020e7260::PlacePiecesInFixedLayout() {
+void MultiFindScene::PlacePiecesInFixedLayout() {
     u32 level = data_ov130_02139600;
     if (gMultiLayoutStylesByLevel[level][mPatternIndex] == 1) {
         s32 i = 0;
@@ -700,15 +700,15 @@ const s32 gMultiHorizontalSpeeds[4] = {0xe00, 0xe00, 0xe00, 0xe00};
 const s32 gMultiSideVelocityLimits[4] = {0x1000, 0xc00, 0x800, 0xe00};
 const s32 gMultiSideStartVelocitiesY[4] = {-0xe00, 0xa00, 0x800, 0xc00};
 static inline Unk020e7260Fn func_ov129_020e80fc_inline() {
-    return &UnkStruct_020e7260::AdvanceCurtainToEdge;
+    return &MultiFindScene::AdvanceCurtainToEdge;
 }
 
 static inline Unk020e7260FnB func_ov129_020ea49c_inline() {
-    return &UnkStruct_020e7260::AdvanceResultState;
+    return &MultiFindScene::AdvanceResultState;
 }
 
 static inline Unk020e7260Fn func_ov129_020e7a98_inline() {
-    return &UnkStruct_020e7260::GrowCircleWindow;
+    return &MultiFindScene::GrowCircleWindow;
 }
 
 u8 gMultiLayoutStylesLevelTwo[12];
@@ -721,9 +721,9 @@ u16 *gMultiPatternPieceCountsByLevel[3] = {gMultiPatternPieceCountsLevelZero, gM
                                            gMultiPatternPieceCountsLevelTwo};
 u8 *gMultiTargetFirstFlagsByLevel[3] = {gMultiTargetFirstFlagsLevelZero, gMultiTargetFirstFlagsLevelOne,
                                         gMultiTargetFirstFlagsLevelTwo};
-Unk0201f3a4B data_ov129_0211a2ac = {{func_ov129_020eac90, 0x180, 0x180}, 1, 0xa, data_ov129_0211a1d0};
+Unk0201f3a4B gMultiFindSceneRecord = {{CreateMultiFindScene, 0x180, 0x180}, 1, 0xa, gMultiFindSceneArchiveSlotList};
 
-void UnkStruct_020e7260::AdvancePieceTouch() {
+void MultiFindScene::AdvancePieceTouch() {
     for (s32 i = 0; i < 4; i++) {
         s32 playerIndex = GetPlayerInOrder(i);
         if (mLockouts[playerIndex].mTimer != 0) {
@@ -785,7 +785,7 @@ void UnkStruct_020e7260::AdvancePieceTouch() {
     }
 }
 
-void UnkStruct_020e7260::StartResult(s32 isCorrect) {
+void MultiFindScene::StartResult(s32 isCorrect) {
     mTargetX = mPosX[mTargetNumberOrPlacedCount - 1] >> 12;
     mTargetY = mPosY[mTargetNumberOrPlacedCount - 1] >> 12;
     mIsTargetKindShown = 1;
@@ -806,7 +806,7 @@ void UnkStruct_020e7260::StartResult(s32 isCorrect) {
     mCircleWindow[0].mState = 1;
 }
 
-void UnkStruct_020e7260::AdvancePieces() {
+void MultiFindScene::AdvancePieces() {
     for (s32 i = 0; i < 120; i++) {
         if (mIsActive[i] != 0) {
             (this->*gMultiFindPieceStateAdvanceFuncs[mPieceState[i]])(i);
@@ -814,19 +814,19 @@ void UnkStruct_020e7260::AdvancePieces() {
     }
 }
 
-void UnkStruct_020e7260::EnterMovementByPattern(s32 pieceIndex) {
+void MultiFindScene::EnterMovementByPattern(s32 pieceIndex) {
     u16 patternIndex = mPatternIndex;
     mIsVisible[pieceIndex] = 1;
     mIsStarted[pieceIndex] = 0;
     mPieceState[pieceIndex] = gMultiPatternPieceStatesByLevel[data_ov130_02139600][patternIndex] + 1;
 }
 
-void UnkStruct_020e7260::ClearPieceVelocity(s32 pieceIndex) {
+void MultiFindScene::ClearPieceVelocity(s32 pieceIndex) {
     mVelocityX[pieceIndex] = 0;
     mVelocityY[pieceIndex] = 0;
 }
 
-void UnkStruct_020e7260::WrapPiecePosition(s32 pieceIndex) {
+void MultiFindScene::WrapPiecePosition(s32 pieceIndex) {
     s32 pieceHorizontal = mPosX[pieceIndex] >> 12;
     s32 pieceVertical = mPosY[pieceIndex] >> 12;
     if (pieceHorizontal > 272) {
@@ -843,7 +843,7 @@ void UnkStruct_020e7260::WrapPiecePosition(s32 pieceIndex) {
     }
 }
 
-void UnkStruct_020e7260::AdvanceMoveAtFixedAngle(s32 pieceIndex) {
+void MultiFindScene::AdvanceMoveAtFixedAngle(s32 pieceIndex) {
     if (mIsStarted[pieceIndex] == 0) {
         mAngleOrStep[pieceIndex] = 0x6000;
         mIsStarted[pieceIndex]++;
@@ -861,7 +861,7 @@ void UnkStruct_020e7260::AdvanceMoveAtFixedAngle(s32 pieceIndex) {
     WrapPiecePosition(pieceIndex);
 }
 
-void UnkStruct_020e7260::AdvanceMoveAtKindAngle(s32 pieceIndex) {
+void MultiFindScene::AdvanceMoveAtKindAngle(s32 pieceIndex) {
     if (mIsStarted[pieceIndex] == 0) {
         mAngleOrStep[pieceIndex] = mKindAngles[mKind[pieceIndex]];
         mIsStarted[pieceIndex]++;
@@ -878,7 +878,7 @@ void UnkStruct_020e7260::AdvanceMoveAtKindAngle(s32 pieceIndex) {
     WrapPiecePosition(pieceIndex);
 }
 
-void UnkStruct_020e7260::AdvanceMoveVertical(s32 pieceIndex) {
+void MultiFindScene::AdvanceMoveVertical(s32 pieceIndex) {
     if (mIsStarted[pieceIndex] == 0) {
         mIsStarted[pieceIndex]++;
         if (mColumnDirections[pieceIndex & 7] != 0) {
@@ -899,7 +899,7 @@ void UnkStruct_020e7260::AdvanceMoveVertical(s32 pieceIndex) {
     WrapPiecePosition(pieceIndex);
 }
 
-void UnkStruct_020e7260::AdvanceMoveHorizontal(s32 pieceIndex) {
+void MultiFindScene::AdvanceMoveHorizontal(s32 pieceIndex) {
     if (mIsStarted[pieceIndex] == 0) {
         mIsStarted[pieceIndex]++;
         s32 columnIndex = pieceIndex;
@@ -934,7 +934,7 @@ const s32 gMultiKindAngleSpeeds[4] = {0xe00, 0xa00, 0x600, 0xc00};
 const s32 gMultiRandomAngleSpeeds[4] = {0xe00, 0xa00, 0x600, 0xc00};
 const s32 gMultiReflectSpeeds[4] = {0xe00, 0xa00, 0x600, 0xc00};
 
-void UnkStruct_020e7260::AdvanceMoveAtRandomAngle(s32 pieceIndex) {
+void MultiFindScene::AdvanceMoveAtRandomAngle(s32 pieceIndex) {
     if (mIsStarted[pieceIndex] == 0) {
         mAngleOrStep[pieceIndex] = ((AdvanceRandomAndSetCaller() >> 16 & 0x7fff) * 16 >> 15) << 12;
         mIsStarted[pieceIndex]++;
@@ -952,7 +952,7 @@ void UnkStruct_020e7260::AdvanceMoveAtRandomAngle(s32 pieceIndex) {
     WrapPiecePosition(pieceIndex);
 }
 
-void UnkStruct_020e7260::AdvanceMoveSideToSide(s32 pieceIndex) {
+void MultiFindScene::AdvanceMoveSideToSide(s32 pieceIndex) {
     if (mIsStarted[pieceIndex] == 0) {
         mAngleOrStep[pieceIndex] = 0;
         mIsStarted[pieceIndex]++;
@@ -994,7 +994,7 @@ void UnkStruct_020e7260::AdvanceMoveSideToSide(s32 pieceIndex) {
     WrapPiecePosition(pieceIndex);
 }
 
-void UnkStruct_020e7260::AdvanceMoveAndReflect(s32 pieceIndex) {
+void MultiFindScene::AdvanceMoveAndReflect(s32 pieceIndex) {
     if (mIsStarted[pieceIndex] == 0) {
         mAngleOrStep[pieceIndex] = ((AdvanceRandomAndSetCaller() >> 16 & 0x7fff) * 16 >> 15) << 12;
         mIsStarted[pieceIndex]++;
@@ -1026,7 +1026,7 @@ void UnkStruct_020e7260::AdvanceMoveAndReflect(s32 pieceIndex) {
     }
 }
 
-void UnkStruct_020e7260::AdvancePieceBlink(s32 pieceIndex) {
+void MultiFindScene::AdvancePieceBlink(s32 pieceIndex) {
     mBlinkTimer[pieceIndex]--;
     if ((s16) mBlinkTimer[pieceIndex] < 0) {
         mBlinkTimer[pieceIndex] = 0;
@@ -1043,14 +1043,14 @@ void UnkStruct_020e7260::AdvancePieceBlink(s32 pieceIndex) {
     mIsVisible[pieceIndex] = 1;
 }
 
-void UnkStruct_020e7260::DrawTargetKind() {
+void MultiFindScene::DrawTargetKind() {
     if (mIsTargetKindShown == 0) {
         return;
     }
     DrawMatrixEntryOnLowerAsIs(data_ov127_020b4974[mTargetKind], mTargetX, mTargetY, 0);
 }
 
-void UnkStruct_020e7260::AdvancePenaltyPopups() {
+void MultiFindScene::AdvancePenaltyPopups() {
     for (s32 popupIndex = 0; popupIndex < 16; popupIndex++) {
         if (mPenaltyPopups[popupIndex].mIsActive != 0) {
             if (mPenaltyPopups[popupIndex].mStep == 0) {
@@ -1079,7 +1079,7 @@ void UnkStruct_020e7260::AdvancePenaltyPopups() {
     }
 }
 
-void UnkStruct_020e7260::DrawPieces() {
+void MultiFindScene::DrawPieces() {
     if (mState == 0) {
         return;
     }
@@ -1091,7 +1091,7 @@ void UnkStruct_020e7260::DrawPieces() {
     }
 }
 
-void UnkStruct_020e7260::AdvanceSecondsRemaining() {
+void MultiFindScene::AdvanceSecondsRemaining() {
     if (mSecondsRemaining != 0) {
         mSecondFrames++;
         if (mSecondFrames < 60) {
@@ -1120,7 +1120,7 @@ void UnkStruct_020e7260::AdvanceSecondsRemaining() {
     }
 }
 
-void UnkStruct_020e7260::DrawSecondsRemaining() {
+void MultiFindScene::DrawSecondsRemaining() {
     if (mState < 2) {
         return;
     }
@@ -1128,7 +1128,7 @@ void UnkStruct_020e7260::DrawSecondsRemaining() {
     DrawFourDigitNumberWithMatrix(128, 40, mSecondsRemaining, 1, 0, 0x800, 0, 0);
 }
 
-void UnkStruct_020e7260::StartCurtains() {
+void MultiFindScene::StartCurtains() {
     for (s32 curtainIndex = 0; curtainIndex < 2; curtainIndex++) {
         mCurtains[curtainIndex].mIsActive = 1;
         mCurtains[curtainIndex].mState = 0;
@@ -1139,7 +1139,7 @@ void UnkStruct_020e7260::StartCurtains() {
     }
 }
 
-BOOL UnkStruct_020e7260::AdvanceCurtains() {
+BOOL MultiFindScene::AdvanceCurtains() {
     s32 activeCount = 0;
     for (s32 curtainIndex = 0; curtainIndex < 2; curtainIndex++) {
         if (mCurtains[curtainIndex].mIsActive != 0) {
@@ -1150,7 +1150,7 @@ BOOL UnkStruct_020e7260::AdvanceCurtains() {
     return activeCount == 0;
 }
 
-void UnkStruct_020e7260::StartCurtainSlide(s32 curtainIndex) {
+void MultiFindScene::StartCurtainSlide(s32 curtainIndex) {
     if (mCurtains[curtainIndex].mTimer != 0) {
         mCurtains[curtainIndex].mTimer--;
         if ((s16) mCurtains[curtainIndex].mTimer < 0) {
@@ -1187,11 +1187,11 @@ void UnkStruct_020e7260::StartCurtainSlide(s32 curtainIndex) {
     mCurtains[curtainIndex].mPlayingSoundId = 0;
 }
 
-void UnkStruct_020e7260::AdvanceCurtainMoveStep(s32 curtainIndex) {
+void MultiFindScene::AdvanceCurtainMoveStep(s32 curtainIndex) {
     (this->*gMultiCurtainMoveStepAdvanceFuncs[mCurtains[curtainIndex].mMoveStep])(curtainIndex);
 }
 
-void UnkStruct_020e7260::AdvanceCurtainToEdge(s32 curtainIndex) {
+void MultiFindScene::AdvanceCurtainToEdge(s32 curtainIndex) {
     mCurtains[curtainIndex].mPosX += mCurtains[curtainIndex].mVelocityX;
     s32 curtainHorizontal = mCurtains[curtainIndex].mPosX >> 12;
     if (curtainIndex == 0) {
@@ -1217,7 +1217,7 @@ void UnkStruct_020e7260::AdvanceCurtainToEdge(s32 curtainIndex) {
     }
 }
 
-void UnkStruct_020e7260::AdvanceCurtainBackToCenter(s32 curtainIndex) {
+void MultiFindScene::AdvanceCurtainBackToCenter(s32 curtainIndex) {
     mCurtains[curtainIndex].mMoveFrames++;
     if (mCurtains[curtainIndex].mMoveFrames == 53) {
         func_ov130_021232a8(NCS_SE_MGS_SNR1);
@@ -1256,7 +1256,7 @@ void UnkStruct_020e7260::AdvanceCurtainBackToCenter(s32 curtainIndex) {
     }
 }
 
-void UnkStruct_020e7260::AdvanceCurtainToCenterTimed(s32 curtainIndex) {
+void MultiFindScene::AdvanceCurtainToCenterTimed(s32 curtainIndex) {
     mCurtains[curtainIndex].mMoveFrames++;
     if (mCurtains[curtainIndex].mMoveFrames == 26) {
         func_ov130_021232a8(NCS_SE_MGS_SNR1);
@@ -1288,7 +1288,7 @@ void UnkStruct_020e7260::AdvanceCurtainToCenterTimed(s32 curtainIndex) {
     }
 }
 
-void UnkStruct_020e7260::DrawCurtains() {
+void MultiFindScene::DrawCurtains() {
     for (s32 curtainIndex = 0; curtainIndex < 2; curtainIndex++) {
         if (mCurtains[curtainIndex].mIsVisible != 0) {
             s32 curtainHorizontal = mCurtains[curtainIndex].mPosX >> 12;
@@ -1297,10 +1297,10 @@ void UnkStruct_020e7260::DrawCurtains() {
             for (;;) {
                 Unk02099f14A *drawnImage = (Unk02099f14A *) DrawScaledEntryOnUpper(imageList, curtainHorizontal,
                                                                                    curtainVertical, -1, 1, 0x1000, 0);
-                if (drawnImage != 0) {
-                    u32 v6 = (drawnImage->mUnk_04 << 16) >> 28;
+                if (drawnImage != NULL) {
+                    u32 topNibble = (drawnImage->mUnk_04 << 16) >> 28;
                     drawnImage->mUnk_00 = (drawnImage->mUnk_00 & ~0xc00) | 0x800;
-                    *(u16 *) &drawnImage->mUnk_04 = (*(u16 *) &drawnImage->mUnk_04 & ~0xf000) | (v6 << 12);
+                    *(u16 *) &drawnImage->mUnk_04 = (*(u16 *) &drawnImage->mUnk_04 & ~0xf000) | (topNibble << 12);
                 }
                 if (imageList->mUnk_06 == 0xffff) {
                     break;
@@ -1311,7 +1311,7 @@ void UnkStruct_020e7260::DrawCurtains() {
     }
 }
 
-void UnkStruct_020e7260::AdvanceCorrectPopup() {
+void MultiFindScene::AdvanceCorrectPopup() {
     if (mCorrectPopup.mIsActive == 0) {
         return;
     }
@@ -1354,7 +1354,7 @@ void UnkStruct_020e7260::AdvanceCorrectPopup() {
     }
 }
 
-void UnkStruct_020e7260::StartAndEnableCircleWindow() {
+void MultiFindScene::StartAndEnableCircleWindow() {
     mCircleWindow[0].mIsActive = 1;
     mCircleCenterX = 0x80000;
     mCircleCenterY = 0x60000;
@@ -1384,18 +1384,18 @@ void UnkStruct_020e7260::StartAndEnableCircleWindow() {
     }
 }
 
-void UnkStruct_020e7260::AdvanceCircleWindow() {
+void MultiFindScene::AdvanceCircleWindow() {
     if (mCircleWindow[0].mIsActive == 0) {
         return;
     }
     (this->*gMultiFindWindowStateAdvanceFuncs[mCircleWindow[0].mState])(0);
 }
 
-void UnkStruct_020e7260::func_ov129_020e7afc(s32 a) {
-    mCircleWindow[a].mUnk_04 = 0x1000;
+void MultiFindScene::ResetCircleWindowStartValue(s32 windowIndex) {
+    mCircleWindow[windowIndex].mUnk_04 = 0x1000;
 }
 
-void UnkStruct_020e7260::GrowCircleWindow(s32 windowIndex) {
+void MultiFindScene::GrowCircleWindow(s32 windowIndex) {
     mCircleWindow[windowIndex].mRadius += 0x2000;
     RefreshCircleWindowEdges(windowIndex);
     if (mCircleWindow[windowIndex].mRadius >> 12 < 160) {
@@ -1405,13 +1405,13 @@ void UnkStruct_020e7260::GrowCircleWindow(s32 windowIndex) {
     data_0208b594 &= ~4;
 }
 
-void UnkStruct_020e7260::DisableCircleWindow(s32 windowIndex) {
+void MultiFindScene::DisableCircleWindow(s32 windowIndex) {
     mCircleWindow[windowIndex].mIsActive = 0;
     u16 savedMasterEnable = reg_OS_IME;
     reg_OS_IME = 0;
     OS_DisableIrqMask(2);
     GX_HBlankIntr(0);
-    OS_SetIrqFunction(2, 0);
+    OS_SetIrqFunction(2, NULL);
     if (savedMasterEnable != 0) {
         reg_OS_IME;
         reg_OS_IME = 1;
@@ -1421,7 +1421,7 @@ void UnkStruct_020e7260::DisableCircleWindow(s32 windowIndex) {
     data_0208b590 |= 4;
 }
 
-void UnkStruct_020e7260::RefreshCircleWindowEdges(s32 windowIndex) {
+void MultiFindScene::RefreshCircleWindowEdges(s32 windowIndex) {
     s32 bufferIndex;
     s32 radius;
     s32 line;
@@ -1479,10 +1479,10 @@ void WriteMultiCircleWindowFirstLine(void) {
 
 void WriteMultiCircleWindowNextLine(void) {
     u32 nextLine;
-    u32 a;
-    a = (u32) data_027e0000;
-    a = (s32) a;
-    ((u32 *) (a + 0x3000))[0x3fe] = ((u32 *) ((u32) data_027e0000 + 0x3000))[0x3fe] | 2;
+    u32 baseAddress;
+    baseAddress = (u32) data_027e0000;
+    baseAddress = (s32) baseAddress;
+    ((u32 *) (baseAddress + 0x3000))[0x3fe] = ((u32 *) ((u32) data_027e0000 + 0x3000))[0x3fe] | 2;
     nextLine = reg_GX_VCOUNT + 1;
     if ((s32) nextLine >= 192) {
         WriteMultiCircleWindowFirstLine();
@@ -1497,8 +1497,8 @@ void WriteMultiCircleWindowNextLine(void) {
     MIi_CpuCopy32(gWindowEdgeTables[data_ov130_0213acf4] + nextLine, (u32 *) &reg_G2_WIN0H, 4);
 }
 
-void UnkStruct_020e7260::ProcessDeleteResult(s32 a) {
-    if (a == 2 && (void *) OS_GetIrqFunction(2) == (void *) WriteMultiCircleWindowNextLine) {
+void MultiFindScene::ProcessDeleteResult(s32 deleteResult) {
+    if (deleteResult == 2 && (void *) OS_GetIrqFunction(2) == (void *) WriteMultiCircleWindowNextLine) {
         u16 savedMasterEnable;
         do {
             savedMasterEnable = reg_OS_IME;
@@ -1506,26 +1506,26 @@ void UnkStruct_020e7260::ProcessDeleteResult(s32 a) {
         } while (savedMasterEnable != 0);
         OS_DisableIrqMask(2);
         GX_HBlankIntr(0);
-        OS_SetIrqFunction(2, 0);
+        OS_SetIrqFunction(2, NULL);
         reg_OS_IME;
         reg_OS_IME = 1;
     }
-    UnkStruct_020b9698::ProcessDeleteResult(a);
+    UnkStruct_020b9698::ProcessDeleteResult(deleteResult);
 }
 
-void UnkStruct_020e7260::ClearTouchLockouts() {
+void MultiFindScene::ClearTouchLockouts() {
     for (s32 i = 0; i < 4; i++) {
         mLockouts[i].mTimer = 0;
     }
 }
 
-void UnkStruct_020e7260::StartTouchLockout(s32 touchHorizontal, s32 touchVertical, s32 playerIndex) {
+void MultiFindScene::StartTouchLockout(s32 touchHorizontal, s32 touchVertical, s32 playerIndex) {
     mLockouts[playerIndex].mTouchPosX = touchHorizontal;
     mLockouts[playerIndex].mTouchPosY = touchVertical;
     mLockouts[playerIndex].mTimer = 64;
 }
 
-void UnkStruct_020e7260::AdvanceTouchLockouts() {
+void MultiFindScene::AdvanceTouchLockouts() {
     for (s32 i = 0; i < 4; i++) {
         if (mLockouts[i].mTimer != 0) {
             mLockouts[i].mTimer--;
@@ -1533,9 +1533,9 @@ void UnkStruct_020e7260::AdvanceTouchLockouts() {
     }
 }
 
-void UnkStruct_020e7260::func_ov129_020e770c() {}
+void MultiFindScene::NopBeforeDraw() {}
 
-void UnkStruct_020e7330::StartAtPosWithIndex(PlaneVector *startPos, s16 playerIndex) {
+void MultiFindCounterAddToken::StartAtPosWithIndex(PlaneVector *startPos, s16 playerIndex) {
     mPos.mX = startPos->mX;
     mPos.mY = startPos->mY;
     mTargetPos.mX = mPos.mX;
@@ -1546,7 +1546,7 @@ void UnkStruct_020e7330::StartAtPosWithIndex(PlaneVector *startPos, s16 playerIn
     mTimer = 64;
 }
 
-void UnkStruct_020e7330::UpdateLiveItem() {
+void MultiFindCounterAddToken::UpdateLiveItem() {
     if (ApproachTargetValueHalfword(&mTimer, 0, 1)) {
         AddToCounterIfLive(mPlayerIndex, 1);
         StartBlinkingIfLive(mPlayerIndex, 3);
@@ -1556,7 +1556,7 @@ void UnkStruct_020e7330::UpdateLiveItem() {
     ApproachTargetPairByFractionNoMin(&mPos, &mTargetPos, 2048, 4096);
 }
 
-void UnkStruct_020e7330::DrawLiveItem() {
+void MultiFindCounterAddToken::DrawLiveItem() {
     s32 positionHorizontal = mPos.mX >> 12;
     s32 markerVertical = (mTargetPos.mY + 65536) >> 12;
     if (mPlayerIndex != gOwnParticipantIndex) {
@@ -1599,7 +1599,7 @@ void UnkStruct_020e7330::DrawLiveItem() {
     DrawMatrixEntryOnLowerAsIs(data_ov129_021201a8[glyphBase + 1], clampedHorizontal + 8, clampedVertical + 16, 0);
 }
 
-void UnkStruct_020e7368::StartAtPosWithIndex(PlaneVector *startPos, s16 playerIndex) {
+void MultiFindCounterRemoveToken::StartAtPosWithIndex(PlaneVector *startPos, s16 playerIndex) {
     mPos.mX = startPos->mX;
     mPos.mY = startPos->mY;
     mTargetPos.mX = mPos.mX;
@@ -1610,7 +1610,7 @@ void UnkStruct_020e7368::StartAtPosWithIndex(PlaneVector *startPos, s16 playerIn
     mTimer = 64;
 }
 
-void UnkStruct_020e7368::UpdateLiveItem() {
+void MultiFindCounterRemoveToken::UpdateLiveItem() {
     if (ApproachTargetValueHalfword(&mTimer, 0, 1)) {
         RemoveFromCounterIfLive(mPlayerIndex, 1);
         RemoveFromOwnerList();
@@ -1619,7 +1619,7 @@ void UnkStruct_020e7368::UpdateLiveItem() {
     ApproachTargetPairByFractionNoMin(&mPos, &mTargetPos, 2048, 4096);
 }
 
-void UnkStruct_020e7368::DrawLiveItem() {
+void MultiFindCounterRemoveToken::DrawLiveItem() {
     s32 positionHorizontal = mPos.mX >> 12;
     s32 markerVertical = (mTargetPos.mY - 196608) >> 12;
     if (mPlayerIndex != gOwnParticipantIndex) {
@@ -1662,8 +1662,8 @@ void UnkStruct_020e7368::DrawLiveItem() {
     DrawMatrixEntryOnLowerAsIs(data_ov129_021201a8[glyphBase + 1], clampedHorizontal + 8, clampedVertical + 8, 0);
 }
 
-UnkStruct_020e7368::~UnkStruct_020e7368() {}
+MultiFindCounterRemoveToken::~MultiFindCounterRemoveToken() {}
 
-UnkStruct_020e7330::~UnkStruct_020e7330() {}
+MultiFindCounterAddToken::~MultiFindCounterAddToken() {}
 
-inline UnkStruct_020e7260::~UnkStruct_020e7260() {}
+inline MultiFindScene::~MultiFindScene() {}

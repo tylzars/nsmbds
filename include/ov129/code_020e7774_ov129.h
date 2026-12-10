@@ -5,7 +5,7 @@
 #include "ov127/data_ov127.h"
 
 struct Unk020247c8;
-class UnkStruct_020e7260;
+class MultiFindScene;
 
 s32 StartOrRenewEntryId(s32 entryId, s32 b, s32 c, s16 frameCount);
 
@@ -16,7 +16,7 @@ extern const s32 gMultiSideStartVelocitiesY[];
 extern const s32 gMultiSideVelocityChanges[];
 extern const s32 gMultiReflectSpeeds[];
 
-typedef void (UnkStruct_020e7260::*Unk020e7260Fn)(s32);
+typedef void (MultiFindScene::*Unk020e7260Fn)(s32);
 extern Unk020e7260Fn gMultiCurtainMoveStepAdvanceFuncs[];
 extern Unk020e7260Fn gMultiFindCurtainStateAdvanceFuncs[];
 extern Unk020e7260Fn gMultiFindWindowStateAdvanceFuncs[];

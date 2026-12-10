@@ -690,7 +690,7 @@ void *gKindRecordTable[385] = {&gStartupScreenRecord,
                                &data_ov129_021191a0,
                                &data_ov129_0211b6e8,
                                &data_ov129_0211a78c,
-                               &data_ov129_0211a2ac};
+                               &gMultiFindSceneRecord};
 
 const u16 gDefaultToonTable[32] = {0x315f, 0x315f, 0x29df, 0x16ff, 0x7ff,  0x7ff,  0x7ff,  0x7ff,
                                    0x33ff, 0x7fff, 0x7fff, 0x7fff, 0x6ff8, 0x4fea, 0x4fea, 0x4fea,

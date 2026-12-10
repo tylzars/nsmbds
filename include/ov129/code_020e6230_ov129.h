@@ -10,16 +10,16 @@ class Process;
 
 class UnkStruct_020e561c;
 
-struct Unk020e7260A {
+struct MultiFindLockout {
     /* 00 */ s32 mTimer;
     /* 04 */ s32 mTouchPosX;
     /* 08 */ s32 mTouchPosY;
 };
 
-class UnkStruct_020e7330 : public UnkStruct_020bf8a4 {
+class MultiFindCounterAddToken : public UnkStruct_020bf8a4 {
 public:
-    UnkStruct_020e7330();
-    ~UnkStruct_020e7330();
+    MultiFindCounterAddToken();
+    ~MultiFindCounterAddToken();
     virtual void UpdateLiveItem();
     virtual void DrawLiveItem();
     virtual void StartAtPosWithIndex(PlaneVector *a, s16 b);
@@ -29,10 +29,10 @@ public:
     /* 24 */ PlaneVector mTargetPos;
 };
 
-class UnkStruct_020e7368 : public UnkStruct_020bf8a4 {
+class MultiFindCounterRemoveToken : public UnkStruct_020bf8a4 {
 public:
-    UnkStruct_020e7368();
-    ~UnkStruct_020e7368();
+    MultiFindCounterRemoveToken();
+    ~MultiFindCounterRemoveToken();
     virtual void UpdateLiveItem();
     virtual void DrawLiveItem();
     virtual void StartAtPosWithIndex(PlaneVector *a, s16 b);
@@ -42,7 +42,7 @@ public:
     /* 24 */ PlaneVector mTargetPos;
 };
 
-struct Unk020e7260B {
+struct MultiFindPenaltyPopup {
     /* 00 */ s32 mPosX;
     /* 04 */ s32 mPosY;
     /* 08 */ s32 mVelocityY;
@@ -54,7 +54,7 @@ struct Unk020e7260B {
     /* 13 */ u8 pad_13[0x1];
 };
 
-struct Unk020e7260C {
+struct MultiFindCurtain {
     /* 00 */ s32 mPosX;
     /* 04 */ s32 mPosY;
     /* 08 */ s32 mVelocityX;
@@ -67,7 +67,7 @@ struct Unk020e7260C {
     /* 17 */ u8 mMoveStep;
 };
 
-struct Unk020e7260D {
+struct MultiFindCorrectPopup {
     /* 00 */ s32 mPosX;
     /* 04 */ s32 mPosY;
     /* 08 */ s32 mVelocityY;
@@ -79,7 +79,7 @@ struct Unk020e7260D {
     /* 13 */ u8 mIsVisible;
 };
 
-struct Unk020e7260E {
+struct MultiFindCircleWindow {
     /* 00 */ s32 mRadius;
     /* 04 */ s32 mUnk_04;
     /* 08 */ u8 mIsActive;
@@ -87,23 +87,23 @@ struct Unk020e7260E {
     /* 0a */ u8 pad_0a[0xa];
 };
 
-class UnkStruct_020e7260 : public UnkStruct_020b9698 {
+class MultiFindScene : public UnkStruct_020b9698 {
 public:
-    UnkStruct_020e7260() {}
-    virtual ~UnkStruct_020e7260();
+    MultiFindScene() {}
+    virtual ~MultiFindScene();
     virtual s32 TryInitOnCreate();
     virtual void ProcessDeleteResult(s32 a);
     virtual s32 AdvanceOnExecute();
     virtual s32 DrawObject();
     virtual void ResetForStartCode(s32 a);
-    void func_ov129_020e770c();
+    void NopBeforeDraw();
     void AdvanceTouchLockouts();
     void StartTouchLockout(s32 a, s32 b, s32 c);
     void ClearTouchLockouts();
     void RefreshCircleWindowEdges(s32 a);
     void DisableCircleWindow(s32 a);
     void GrowCircleWindow(s32 a);
-    void func_ov129_020e7afc(s32 a);
+    void ResetCircleWindowStartValue(s32 a);
     void AdvanceCircleWindow();
     void StartAndEnableCircleWindow();
     void AdvanceCorrectPopup();
@@ -145,20 +145,20 @@ public:
     void AdvanceStartTimerThenStartCurtains();
 
     /* c0 */ UnkStruct_020bfab8 mEntriesAndCounters;
-    /* 1bc */ Unk020e7260B mPenaltyPopups[16];
-    /* 2fc */ Unk020e7260C mCurtains[2];
-    /* 32c */ Unk020e7260D mCorrectPopup;
+    /* 1bc */ MultiFindPenaltyPopup mPenaltyPopups[16];
+    /* 2fc */ MultiFindCurtain mCurtains[2];
+    /* 32c */ MultiFindCorrectPopup mCorrectPopup;
     /* 340 */ s32 mCircleCenterX;
     /* 344 */ s32 mCircleCenterY;
     union {
-        /* 348 */ Unk020e7260E mCircleWindow[1];
+        /* 348 */ MultiFindCircleWindow mCircleWindow[1];
         struct {
             /* 348 */ u8 pad_348[0xc];
-            /* 354 */ Unk020e7260A mLockouts[4];
+            /* 354 */ MultiFindLockout mLockouts[4];
         };
     };
-    /* 384 */ UnkStruct_020e7330 mCounterAddTokens[4];
-    /* 444 */ UnkStruct_020e7368 mCounterRemoveTokens[4];
+    /* 384 */ MultiFindCounterAddToken mCounterAddTokens[4];
+    /* 444 */ MultiFindCounterRemoveToken mCounterRemoveTokens[4];
     /* 504 */ u8 pad_504[0x218];
     /* 71c */ s32 mPosX[120];
     /* 8fc */ s32 mPosY[120];
