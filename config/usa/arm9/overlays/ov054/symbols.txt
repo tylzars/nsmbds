@@ -672,7 +672,7 @@ __sinit_code_02169a28_ov054.cpp kind:function(arm,size=0x150) addr:0x0216cafc lo
 gCourseIntroScreenKind kind:data(any) addr:0x0216cca0 ambiguous
 gDigitEntries kind:data(any) addr:0x0216cca8
 _ZTV17CourseIntroScreen kind:data(any) addr:0x0216ccd0
-data_ov054_0216cd20 kind:data(any) addr:0x0216cd20
+gCourseIntroEntriesByNodeKind kind:data(any) addr:0x0216cd20
 data_ov054_0216cd24 kind:data(word[23]) addr:0x0216cd24
 @3995 kind:data(any) addr:0x0216cd80 local
 @3896 kind:data(any) addr:0x0216cd88 local
@@ -892,16 +892,16 @@ gGaugeAnchorEntries kind:data(any) addr:0x0216ed18
 gCourseValueThreeDigitEntries kind:data(any) addr:0x0216ed38
 gGaugeCellEntries kind:data(any) addr:0x0216ed58
 gCounterDigitEntryLists kind:data(word[53]) addr:0x0216ed80
-data_ov054_0216ee54 kind:data(any) addr:0x0216ee54
-data_ov054_0216ee5c kind:data(any) addr:0x0216ee5c
-data_ov054_0216ee64 kind:data(any) addr:0x0216ee64
-data_ov054_0216ee6c kind:data(any) addr:0x0216ee6c
-data_ov054_0216ee74 kind:data(any) addr:0x0216ee74
-data_ov054_0216ee7c kind:data(any) addr:0x0216ee7c
-data_ov054_0216ee84 kind:data(any) addr:0x0216ee84
-data_ov054_0216ee8c kind:data(any) addr:0x0216ee8c
-data_ov054_0216ee94 kind:data(any) addr:0x0216ee94
-data_ov054_0216ee9c kind:data(any) addr:0x0216ee9c
+gDigit9Entry kind:data(any) addr:0x0216ee54
+gDigit1Entry kind:data(any) addr:0x0216ee5c
+gDigit6Entry kind:data(any) addr:0x0216ee64
+gDigit3Entry kind:data(any) addr:0x0216ee6c
+gDigit4Entry kind:data(any) addr:0x0216ee74
+gDigit2Entry kind:data(any) addr:0x0216ee7c
+gDigit5Entry kind:data(any) addr:0x0216ee84
+gDigit8Entry kind:data(any) addr:0x0216ee8c
+gDigit7Entry kind:data(any) addr:0x0216ee94
+gDigit0Entry kind:data(any) addr:0x0216ee9c
 data_ov054_0216eea4 kind:data(any) addr:0x0216eea4
 data_ov054_0216eeb4 kind:data(any) addr:0x0216eeb4
 data_ov054_0216eec4 kind:data(any) addr:0x0216eec4

@@ -321,7 +321,7 @@ gRectFirstEntryIndex kind:bss(size=0x80) addr:0x0208b2a0
 data_0208b320 kind:bss(size=0x1) addr:0x0208b320
 gSlotPowers kind:bss addr:0x0208b324
 gHasDeathStarted kind:bss addr:0x0208b328
-data_0208b32c kind:bss addr:0x0208b32c
+gSlotStoredPowers kind:bss addr:0x0208b32c
 gSlotCharacters kind:bss addr:0x0208b330
 gColorTimers kind:bss addr:0x0208b334
 gIsSurpriseRequested kind:bss addr:0x0208b338
@@ -331,7 +331,7 @@ data_0208b344 kind:bss addr:0x0208b344
 gSlotCount kind:bss addr:0x0208b348
 gIsAimRequested kind:bss addr:0x0208b34c
 gInvincibleTimers kind:bss addr:0x0208b350
-data_0208b354 kind:bss addr:0x0208b354
+gSlotSignals kind:bss addr:0x0208b354
 gObjectBySlot kind:bss addr:0x0208b35c
 gLivesRemaining kind:bss addr:0x0208b364
 gCollectedCoinCounts kind:bss addr:0x0208b36c

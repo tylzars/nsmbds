@@ -3,7 +3,7 @@
 #include "types.h"
 #include "main/code_020046d8.h"
 
-Process *func_ov001_020ccffc(void);
+Process *CreateSecondStartupScreen(void);
 Process *CreateStartupScreen(void);
 extern "C" {
 void InitFileIdRangeFromBuildtime(void);

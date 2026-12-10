@@ -108,7 +108,7 @@ struct Unk0216efe4 {
 };
 
 extern OamSourceEntry *gDigitEntries[];
-extern void *data_ov054_0216cd20[];
+extern void *gCourseIntroEntriesByNodeKind[];
 extern void *data_ov054_0216cd24[];
 extern BoundsRecord gRedCoinBoundsRecord;
 extern u16 gCourseIntroSubBgPalette[];

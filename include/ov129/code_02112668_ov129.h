@@ -30,7 +30,7 @@ public:
 };
 
 class MultiFallOutScene;
-typedef void (MultiFallOutScene::*Unk0211baacFn)();
+typedef void (MultiFallOutScene::*MultiFallOutSceneFn)();
 
 // MultiFallOutScene: pen swipes of up to four players, mirrored for odd-numbered players and allocated as ribbons; the
 // round ends when a side counter of gFallOutsRemainingBySide reaches 0.
@@ -60,7 +60,7 @@ public:
     virtual BOOL TryContinueVBlankWrite();
     virtual s32 UpdateOnVBlank();
 
-    /* f04 */ Unk0211baacFn mHandlerFunc;
+    /* f04 */ MultiFallOutSceneFn mHandlerFunc;
     /* f0c */ MultiRibbonCharacter mSlots[3];
     /* 12e4 */ MultiRibbon mRibbons[6];
     /* 2694 */ FallOutMarker mMarkers[8];

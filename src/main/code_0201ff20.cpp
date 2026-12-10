@@ -133,11 +133,11 @@ u32 GetSlotCharacter(s32 slotIndex) {
 }
 
 void SetSlotStoredPower(s32 slotIndex, u32 storedPower) {
-    data_0208b32c[slotIndex] = storedPower;
+    gSlotStoredPowers[slotIndex] = storedPower;
 }
 
 u32 GetSlotStoredPower(s32 slotIndex) {
-    return data_0208b32c[slotIndex];
+    return gSlotStoredPowers[slotIndex];
 }
 
 void SetDeathStarted(s32 slotIndex, u32 value) {
@@ -217,11 +217,11 @@ s32 AddGaugeValueClamped(s32 slotIndex, s32 amount) {
 }
 
 void SetSlotSignal(s32 slotIndex, s32 signal) {
-    data_0208b354[slotIndex] = signal;
+    gSlotSignals[slotIndex] = signal;
 }
 
 s32 GetSlotSignal(s32 slotIndex) {
-    return data_0208b354[slotIndex];
+    return gSlotSignals[slotIndex];
 }
 
 void SetMoveTargetPos(s32 targetX, s32 targetY, s32 targetZ) {

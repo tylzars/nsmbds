@@ -9394,14 +9394,14 @@ BOOL SlotPlayer::AdvanceAddProjectile(s32 unusedArgument) {
 }
 
 BOOL SlotPlayer::AdvanceKnockBack(s32 recordArgument) {
-    Unk02104d28 *record = (Unk02104d28 *) recordArgument;
+    KnockBackStartParams *record = (KnockBackStartParams *) recordArgument;
     SlotPlayer *slotPlayer = this;
     switch (slotPlayer->mCurrentFuncStep) {
         case 0:
             slotPlayer->mCurrentFuncStep++;
             slotPlayer->mUnk_77c |= 2;
             if (record != NULL) {
-                slotPlayer->mUnk_b50 = record->mUnk_0c;
+                slotPlayer->mUnk_b50 = record->mVariant;
                 slotPlayer->mMoveSpeed =
                     gSideSigns[slotPlayer->mFacing] * (record->mUnk_00.mX * gKnockBackSpeedSigns[slotPlayer->mUnk_b50]);
                 slotPlayer->mVelocity.y = record->mUnk_00.mY;
@@ -15021,16 +15021,16 @@ void SlotPlayer::RequestPowerOneForListedPowers() {
 }
 
 BOOL SlotPlayer::StartKnockBack(SlotPlayer *other, s32 c, s32 d) {
-    Unk02104d28 record(c, d);
+    KnockBackStartParams record(c, d);
     if (other != NULL) {
         s32 distanceAhead = (other->mPos.x - mPos.x) * gSideSigns[mFacing];
         if (distanceAhead < 0) {
-            record.mUnk_0c = 1;
+            record.mVariant = 1;
         } else {
-            record.mUnk_0c = 0;
+            record.mVariant = 0;
         }
     } else {
-        record.mUnk_0c = 0;
+        record.mVariant = 0;
     }
     mRotation.mAngleY = ComputeFacingAngle(mFacing);
     SetCurrentFunc(GetAdvanceKnockBack(), (s32) &record);

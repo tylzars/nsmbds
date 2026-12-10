@@ -70,7 +70,7 @@ struct FlyerMarker {
     /* 11 */ u8 pad_11[0x3];
 };
 
-struct Unk020f0ae8F {
+struct MultiFlyer {
     /* 00 */ s32 mPosX;
     /* 04 */ s32 mPosY;
     /* 08 */ s32 mVelocityX;
@@ -130,7 +130,7 @@ struct MultiShot {
     /* 3e */ u8 pad_3e[0x2];
 };
 
-struct Unk020f0ae8J {
+struct MultiScorePopup {
     /* 00 */ s32 mPosX;
     /* 04 */ s32 mPosY;
     /* 08 */ s32 mVelocityY;
@@ -140,7 +140,7 @@ struct Unk020f0ae8J {
     /* 11 */ u8 pad_11[0x3];
 };
 
-struct Unk020f0ae8H {
+struct MultiBurstEntry {
     /* 00 */ s32 mPosX;
     /* 04 */ s32 mPosY;
     /* 08 */ u16 mImageShownFrames;
@@ -257,10 +257,10 @@ public:
     void ResetPoolsAndTimers();
     void SetCounterLayout();
 
-    /* c0 */ Unk020f0ae8J mScorePopups[10];
+    /* c0 */ MultiScorePopup mScorePopups[10];
     /* 188 */ MultiShot mShots[48];
-    /* d88 */ Unk020f0ae8H mBursts[10];
-    /* e50 */ Unk020f0ae8F mFlyers[10];
+    /* d88 */ MultiBurstEntry mBursts[10];
+    /* e50 */ MultiFlyer mFlyers[10];
     /* 1008 */ Bonus mBonuses[8];
     /* 10e8 */ FlyerMarker mFlyerMarkers[10];
     /* 11b0 */ Unk020f0ae8C mBonusPuffs[64];

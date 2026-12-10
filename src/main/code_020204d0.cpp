@@ -203,9 +203,9 @@ void ResetAllSlots(void) {
         gScores[i] = 0;
         isLinkSession = gLinkSessionKind != 0;
         if (!isLinkSession) {
-            data_0208b32c[i] = 1;
+            gSlotStoredPowers[i] = 1;
         } else {
-            data_0208b32c[i] = 0;
+            gSlotStoredPowers[i] = 0;
         }
         SetSlotPower(i, 0);
         for (j = 0; j < 4; j++) {

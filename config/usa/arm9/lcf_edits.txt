@@ -862,7 +862,7 @@ alias func_ov001_020ccf0c _ZN11NoLevelFadeD0Ev 0
 alias func_ov001_020ccf34 _ZN19SecondStartupScreenD1Ev 0
 alias func_ov001_020ccf84 _ZN19SecondStartupScreenD0Ev 0
 alias func_ov001_020ccfdc _ZN11NoLevelFadeD1Ev 0
-alias func_ov001_020ccffc _Z19func_ov001_020ccffcv 0
+alias CreateSecondStartupScreen _Z25CreateSecondStartupScreenv 0
 alias NopSetFadeClear _ZN11NoLevelFade15NopSetFadeClearEv 0
 alias NopSetFaded _ZN11NoLevelFade11NopSetFadedEv 0
 alias func_ov001_020cd038 _ZN11NoLevelFade19func_ov001_020cd038Ev 0
@@ -4603,7 +4603,7 @@ alias _Z26WM_GetDispersionScanPeriodv WM_GetDispersionScanPeriod 0
 alias _Z28WM_GetDispersionBeaconPeriodv WM_GetDispersionBeaconPeriod 0
 
 
-inner data_ov054_0216cd20 0x60
+inner gCourseIntroEntriesByNodeKind 0x60
 alias data_02097fd0 data_02097f80 0x50
 inner gSubBg2ScrData 0x2b8
 alias data_ov002_020cd2b8 _ZTV16EntryMenuProcess 8

@@ -31,16 +31,15 @@
 #include "code_01ffa9a0.h"
 
 ProcessKind gCourseIntroScreenKind = {CreateCourseIntroScreen, 0xd, 0x14};
-OamSourceEntry *gDigitEntries[10] = {
-    &data_ov054_0216ee9c, &data_ov054_0216ee5c, &data_ov054_0216ee7c, &data_ov054_0216ee6c, &data_ov054_0216ee74,
-    &data_ov054_0216ee84, &data_ov054_0216ee64, &data_ov054_0216ee94, &data_ov054_0216ee8c, &data_ov054_0216ee54};
+OamSourceEntry *gDigitEntries[10] = {&gDigit0Entry, &gDigit1Entry, &gDigit2Entry, &gDigit3Entry, &gDigit4Entry,
+                                     &gDigit5Entry, &gDigit6Entry, &gDigit7Entry, &gDigit8Entry, &gDigit9Entry};
 
-void *data_ov054_0216cd20[24] = {data_ov054_0216eea4, data_ov054_0216eee4, data_ov054_0216eef4, data_ov054_0216ef14,
-                                 data_ov054_0216ef24, data_ov054_0216ef44, data_ov054_0216ef64, data_ov054_0216ef84,
-                                 data_ov054_0216ef94, data_ov054_0216eec4, data_ov054_0216eed4, data_ov054_0216ef74,
-                                 data_ov054_0216eeb4, data_ov054_0216ef04, data_ov054_0216ef34, data_ov054_0216eea4,
-                                 data_ov054_0216ef54, data_ov054_0216eea4, data_ov054_0216eea4, data_ov054_0216eea4,
-                                 data_ov054_0216eea4, data_ov054_0216efc4, data_ov054_0216efa4, data_ov054_0216eea4};
+void *gCourseIntroEntriesByNodeKind[24] = {
+    data_ov054_0216eea4, data_ov054_0216eee4, data_ov054_0216eef4, data_ov054_0216ef14, data_ov054_0216ef24,
+    data_ov054_0216ef44, data_ov054_0216ef64, data_ov054_0216ef84, data_ov054_0216ef94, data_ov054_0216eec4,
+    data_ov054_0216eed4, data_ov054_0216ef74, data_ov054_0216eeb4, data_ov054_0216ef04, data_ov054_0216ef34,
+    data_ov054_0216eea4, data_ov054_0216ef54, data_ov054_0216eea4, data_ov054_0216eea4, data_ov054_0216eea4,
+    data_ov054_0216eea4, data_ov054_0216efc4, data_ov054_0216efa4, data_ov054_0216eea4};
 u16 gCourseIntroSubBgPalette[2];
 u16 gCourseIntroMainBgPalette[2];
 
@@ -136,7 +135,7 @@ void CourseIntroScreen::NotifyEndRequested() {}
 s32 CourseIntroScreen::DrawObject() {
     Unk0216efe4 entryCopy;
     AddMainOamEntriesAtEntryPos(30, data_ov054_0216cd24[gSaveCache.mWorldIndex], 0, 0, 0, 0, 0, NULL, 0, 0, 0);
-    AddMainOamEntriesAtEntryPos(31, data_ov054_0216cd20[gNodeKind], 0, 0, 0, 0, 0, NULL, 0, 0, 0);
+    AddMainOamEntriesAtEntryPos(31, gCourseIntroEntriesByNodeKind[gNodeKind], 0, 0, 0, 0, 0, NULL, 0, 0, 0);
     AddMainOamEntriesAtEntryPos(29, &data_ov054_0216f054, 0, 0, 0, 0, 0, NULL, 0, 0, 0);
     OamSourceEntry *baseEntry = gCourseIntroEntriesDefault;
     if (GetSlotCharacter(0) == 1) {

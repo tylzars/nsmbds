@@ -2,12 +2,14 @@
 #include "ov129/code_020fe950_ov129.h"
 
 FrameSequenceTable gEliminationDropImage = {gEliminationDropRows, 8};
-s32 data_ov129_0211f408[10] = {0x41fc00ea, 0x404e, 0x400700f1, 6, -0x7e11ff13, 0, 0x41f00006, 0xc, 0x41ff00fe, -0xfff2};
-s32 data_ov129_0211f3e0[10] = {0x41fc00e9, 0x404e,     0x400700f1, 0x44,       -0x7e11ff14,
-                               0,          0x41f20004, 0x48,       0x41fe00ff, -0xffb6};
-s32 data_ov129_0211f3b8[10] = {0x400600f1, 0x1004,     0x41fc00e9, 0x404e,     -0x7e11ff14,
-                               0x1000,     0x41fc0000, 0x100a,     0x41ed00fe, -0xeff8};
-s32 data_ov129_0211f430[10] = {0x41fc00ea, 0x404e, 0x400700f1, 6, -0x7e11ff13, 0, 0x41ff0001, 0xe, 0x41ef0001, -0xfff4};
+s32 gQueueKind0Frame5Image[10] = {0x41fc00ea, 0x404e,     0x400700f1, 6,          -0x7e11ff13,
+                                  0,          0x41f00006, 0xc,        0x41ff00fe, -0xfff2};
+s32 gQueueKind0Frame6Image[10] = {0x41fc00e9, 0x404e,     0x400700f1, 0x44,       -0x7e11ff14,
+                                  0,          0x41f20004, 0x48,       0x41fe00ff, -0xffb6};
+s32 gQueueKind1Frame0Image[10] = {0x400600f1, 0x1004,     0x41fc00e9, 0x404e,     -0x7e11ff14,
+                                  0x1000,     0x41fc0000, 0x100a,     0x41ed00fe, -0xeff8};
+s32 gQueueKind0Frame1Image[10] = {0x41fc00ea, 0x404e,     0x400700f1, 6,          -0x7e11ff13,
+                                  0,          0x41ff0001, 0xe,        0x41ef0001, -0xfff4};
 FrameSequenceRow gQueuePieceImagesByKind3[8] = {gQueueKind3Frame0Image, 4, 0, gQueueKind3Frame1Image, 4, 0,
                                                 gQueueKind3Frame2Image, 4, 0, gQueueKind3SharedImage, 4, 0,
                                                 gQueueKind3Frame4Image, 4, 0, gQueueKind3Frame5Image, 4, 0,
@@ -20,11 +22,11 @@ FrameSequenceRow gQueuePieceImagesByKind2[8] = {gQueueKind2Frame0Image, 4, 0, gQ
                                                 gQueueKind2Frame2Image, 4, 0, gQueueKind2SharedImage, 4, 0,
                                                 gQueueKind2Frame4Image, 4, 0, gQueueKind2Frame5Image, 4, 0,
                                                 gQueueKind2Frame6Image, 4, 0, gQueueKind2SharedImage, 4, 0};
-FrameSequenceRow gQueuePieceImagesByKind0[8] = {gQueueKind0Frame0Image, 4, 0, data_ov129_0211f430,    4, 0,
+FrameSequenceRow gQueuePieceImagesByKind0[8] = {gQueueKind0Frame0Image, 4, 0, gQueueKind0Frame1Image, 4, 0,
                                                 gQueueKind0Frame2Image, 4, 0, gQueueKind0SharedImage, 4, 0,
-                                                gQueueKind0Frame4Image, 4, 0, data_ov129_0211f408,    4, 0,
-                                                data_ov129_0211f3e0,    4, 0, gQueueKind0SharedImage, 4, 0};
-FrameSequenceRow gQueuePieceImagesByKind1[8] = {data_ov129_0211f3b8,    4, 0, gQueueKind1Frame1Image, 4, 0,
+                                                gQueueKind0Frame4Image, 4, 0, gQueueKind0Frame5Image, 4, 0,
+                                                gQueueKind0Frame6Image, 4, 0, gQueueKind0SharedImage, 4, 0};
+FrameSequenceRow gQueuePieceImagesByKind1[8] = {gQueueKind1Frame0Image, 4, 0, gQueueKind1Frame1Image, 4, 0,
                                                 gQueueKind1Frame2Image, 4, 0, gQueueKind1SharedImage, 4, 0,
                                                 gQueueKind1Frame4Image, 4, 0, gQueueKind1Frame5Image, 4, 0,
                                                 gQueueKind1Frame6Image, 4, 0, gQueueKind1SharedImage, 4, 0};

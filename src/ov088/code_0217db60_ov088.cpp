@@ -303,19 +303,13 @@ inline MirroredLinePairFn MirroredLinePair::EnterHoldAfterAddSpeedStateFunc() {
     return &MirroredLinePair::EnterHoldAfterAddSpeedState;
 }
 MirroredLinePairFn gMirroredLinePairStateEnterFuncs[6] = {
-    MirroredLinePair::EnterHoldAfterAddSpeedStateFunc(),
-    MirroredLinePair::NopStateHandlerFunc(),
-    MirroredLinePair::EnterSpeedCyclesStateFunc(),
-    MirroredLinePair::EnterHoldAfterSubtractSpeedStateFunc(),
-    MirroredLinePair::NopEnterAngleTowardZeroStateFunc(),
-    MirroredLinePair::EnterAddSpeedToAngleStateFunc(),
+    MirroredLinePair::EnterHoldAfterAddSpeedStateFunc(),  MirroredLinePair::NopStateHandlerFunc(),
+    MirroredLinePair::EnterSpeedCyclesStateFunc(),        MirroredLinePair::EnterHoldAfterSubtractSpeedStateFunc(),
+    MirroredLinePair::NopEnterAngleTowardZeroStateFunc(), MirroredLinePair::EnterAddSpeedToAngleStateFunc(),
 };
 
 MirroredLinePairFn gMirroredLinePairStateAdvanceFuncs[6] = {
-    MirroredLinePair::AdvanceHoldAfterAddSpeedFunc(),
-    MirroredLinePair::AdvanceAngleTowardLimitFunc(),
-    MirroredLinePair::AdvanceSubtractSpeedFromAngleFunc(),
-    MirroredLinePair::AdvanceHoldAfterSubtractSpeedFunc(),
-    MirroredLinePair::AdvanceAngleTowardZeroFunc(),
-    MirroredLinePair::AdvanceAddSpeedToAngleFunc(),
+    MirroredLinePair::AdvanceHoldAfterAddSpeedFunc(),      MirroredLinePair::AdvanceAngleTowardLimitFunc(),
+    MirroredLinePair::AdvanceSubtractSpeedFromAngleFunc(), MirroredLinePair::AdvanceHoldAfterSubtractSpeedFunc(),
+    MirroredLinePair::AdvanceAngleTowardZeroFunc(),        MirroredLinePair::AdvanceAddSpeedToAngleFunc(),
 };

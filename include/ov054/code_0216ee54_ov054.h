@@ -2,16 +2,16 @@
 
 #include "main/code_0200bed4.h"
 
-extern OamSourceEntry data_ov054_0216ee74;
-extern OamSourceEntry data_ov054_0216ee9c;
-extern OamSourceEntry data_ov054_0216ee5c;
-extern OamSourceEntry data_ov054_0216ee7c;
-extern OamSourceEntry data_ov054_0216ee84;
-extern OamSourceEntry data_ov054_0216ee54;
-extern OamSourceEntry data_ov054_0216ee6c;
-extern OamSourceEntry data_ov054_0216ee8c;
-extern OamSourceEntry data_ov054_0216ee64;
-extern OamSourceEntry data_ov054_0216ee94;
+extern OamSourceEntry gDigit4Entry;
+extern OamSourceEntry gDigit0Entry;
+extern OamSourceEntry gDigit1Entry;
+extern OamSourceEntry gDigit2Entry;
+extern OamSourceEntry gDigit5Entry;
+extern OamSourceEntry gDigit9Entry;
+extern OamSourceEntry gDigit3Entry;
+extern OamSourceEntry gDigit8Entry;
+extern OamSourceEntry gDigit6Entry;
+extern OamSourceEntry gDigit7Entry;
 extern OamSourceEntry data_ov054_0216ef54[2];
 extern OamSourceEntry data_ov054_0216ef44[2];
 extern OamSourceEntry data_ov054_0216ef14[2];

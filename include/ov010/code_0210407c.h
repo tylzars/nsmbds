@@ -10,11 +10,11 @@ class JumpStartParams;
 
 extern const u32 gSpinJumpSoundIds[];
 
-struct Unk02104d28 {
-    Unk02104d28(s32 a, s32 b) : mUnk_00(a, b) {}
+struct KnockBackStartParams {
+    KnockBackStartParams(s32 a, s32 b) : mUnk_00(a, b) {}
 
     /* 00 */ PlaneVector mUnk_00;
-    /* 0c */ s16 mUnk_0c;
+    /* 0c */ s16 mVariant;
 };
 
 void StartSpinJumpWithParams(SlotPlayer *player, SpinJumpStartParams *params);

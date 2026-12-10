@@ -1,15 +1,15 @@
 #include "ov054/code_0216ee54_ov054.h"
 
-extern "C" OamSourceEntry data_ov054_0216ee74 = {0x80f8, 0xffff0004};
-extern "C" OamSourceEntry data_ov054_0216ee9c = {0x80f8, 0xffff0000};
-extern "C" OamSourceEntry data_ov054_0216ee5c = {0x80f8, 0xffff0001};
-extern "C" OamSourceEntry data_ov054_0216ee7c = {0x80f8, 0xffff0002};
-extern "C" OamSourceEntry data_ov054_0216ee84 = {0x80f8, 0xffff0005};
-extern "C" OamSourceEntry data_ov054_0216ee54 = {0x80f8, 0xffff0009};
-extern "C" OamSourceEntry data_ov054_0216ee6c = {0x80f8, 0xffff0003};
-extern "C" OamSourceEntry data_ov054_0216ee8c = {0x80f8, 0xffff0008};
-extern "C" OamSourceEntry data_ov054_0216ee64 = {0x80f8, 0xffff0006};
-extern "C" OamSourceEntry data_ov054_0216ee94 = {0x80f8, 0xffff0007};
+extern "C" OamSourceEntry gDigit4Entry = {0x80f8, 0xffff0004};
+extern "C" OamSourceEntry gDigit0Entry = {0x80f8, 0xffff0000};
+extern "C" OamSourceEntry gDigit1Entry = {0x80f8, 0xffff0001};
+extern "C" OamSourceEntry gDigit2Entry = {0x80f8, 0xffff0002};
+extern "C" OamSourceEntry gDigit5Entry = {0x80f8, 0xffff0005};
+extern "C" OamSourceEntry gDigit9Entry = {0x80f8, 0xffff0009};
+extern "C" OamSourceEntry gDigit3Entry = {0x80f8, 0xffff0003};
+extern "C" OamSourceEntry gDigit8Entry = {0x80f8, 0xffff0008};
+extern "C" OamSourceEntry gDigit6Entry = {0x80f8, 0xffff0006};
+extern "C" OamSourceEntry gDigit7Entry = {0x80f8, 0xffff0007};
 extern "C" OamSourceEntry data_ov054_0216ef54[2] = {{0x41f700f7, 0x18}, {0x41f800f8, 0xffff1018}};
 extern "C" OamSourceEntry data_ov054_0216ef44[2] = {{0x41f700f7, 0x1010}, {0x41f800f8, 0xffff1010}};
 extern "C" OamSourceEntry data_ov054_0216ef14[2] = {{0x41f700f7, 0x100e}, {0x41f800f8, 0xffff100e}};
@@ -40,16 +40,16 @@ extern "C" OamSourceEntry data_ov054_0216f054[11] = {
     {0x401000f7, 0x1a},   {0x81bb40f7, 0x1b},   {0x81db40f7, 0x1d},      {0x401100f8, 0x101a},
     {0x81bc40f8, 0x101b}, {0x81dc40f8, 0x101d}, {0x81b040f8, 0x1f},      {0x81d040f8, 0x21},
     {0x81f040f8, 0x23},   {0x801040f8, 0x25},   {0x803040f8, 0xffff0027}};
-extern "C" OamSourceEntry *data_ov054_0216f0ac[32] = {&data_ov054_0216ee9c,
-                                                      &data_ov054_0216ee5c,
-                                                      &data_ov054_0216ee7c,
-                                                      &data_ov054_0216ee6c,
-                                                      &data_ov054_0216ee74,
-                                                      &data_ov054_0216ee84,
-                                                      &data_ov054_0216ee64,
-                                                      &data_ov054_0216ee94,
-                                                      &data_ov054_0216ee8c,
-                                                      &data_ov054_0216ee54,
+extern "C" OamSourceEntry *data_ov054_0216f0ac[32] = {&gDigit0Entry,
+                                                      &gDigit1Entry,
+                                                      &gDigit2Entry,
+                                                      &gDigit3Entry,
+                                                      &gDigit4Entry,
+                                                      &gDigit5Entry,
+                                                      &gDigit6Entry,
+                                                      &gDigit7Entry,
+                                                      &gDigit8Entry,
+                                                      &gDigit9Entry,
                                                       data_ov054_0216efc4,
                                                       data_ov054_0216eee4,
                                                       data_ov054_0216eef4,
