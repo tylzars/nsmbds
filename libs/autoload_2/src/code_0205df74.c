@@ -20,11 +20,11 @@
 #include "code_02067df4.h"
 #include "code_02068474.h"
 
-void NNS_SndStrmFreeChannel(NNSSndStrm *a) {
-    if (a->mChBitMask != 0) {
-        NNS_SndUnlockChannel(a->mChBitMask);
-        a->mChBitMask = 0;
-        a->mNumChannels = 0;
+void NNS_SndStrmFreeChannel(NNSSndStrm *stream) {
+    if (stream->mChBitMask != 0) {
+        NNS_SndUnlockChannel(stream->mChBitMask);
+        stream->mChBitMask = 0;
+        stream->mNumChannels = 0;
     }
 }
 
@@ -37,9 +37,9 @@ void NNS_SndStrmStart(NNSSndStrm *stream) {
     }
 }
 
-void NNS_SndStrmStop(NNSSndStrm *a) {
-    if (a->mActiveFlag != 0) {
-        ForceStopStrm(a);
+void NNS_SndStrmStop(NNSSndStrm *stream) {
+    if (stream->mActiveFlag != 0) {
+        ForceStopStrm(stream);
     }
 }
 
@@ -71,10 +71,10 @@ void ForceStopStrm(NNSSndStrm *stream) {
     ShutdownStrm(stream);
 }
 
-void ShutdownStrm(NNSSndStrm *a) {
-    NNS_SndFreeAlarm(a->mAlarmNo);
-    NNS_FndRemoveListObject(&sStrmList, a);
-    a->mActiveFlag = 0;
+void ShutdownStrm(NNSSndStrm *stream) {
+    NNS_SndFreeAlarm(stream->mAlarmNo);
+    NNS_FndRemoveListObject(&sStrmList, stream);
+    stream->mActiveFlag = 0;
 }
 
 NNSFndList sStrmList;

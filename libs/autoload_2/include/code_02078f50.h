@@ -63,7 +63,7 @@ extern u16 mbi_life_mp;
 extern u16 mbi_life_frame;
 extern u16 *data_02085764;
 
-void MBi_ChildCallback(WirelessMessage *a);
+void MBi_ChildCallback(WirelessMessage *result);
 
 #ifdef __cplusplus
 }

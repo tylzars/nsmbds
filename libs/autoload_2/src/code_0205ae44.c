@@ -25,7 +25,7 @@ void getMdlScale_(NNSG3dJntAnmResult *out) {
     s16 *p;
     u8 *c;
 
-    rs = data_0208feac;
+    rs = NNS_G3dRS;
     nodeInfo = rs->mResNodeInfo;
     c = rs->mC;
     table = PTR_AT(NNSG3dResDictEntryHeader, nodeInfo, nodeInfo->mOfsEntry);
@@ -55,7 +55,7 @@ void getMdlRot_(NNSG3dJntAnmResult *out) {
     s32 x;
     s32 y;
 
-    rs = data_0208feac;
+    rs = NNS_G3dRS;
     nodeInfo = rs->mResNodeInfo;
     table = PTR_AT(NNSG3dResDictEntryHeader, nodeInfo, nodeInfo->mOfsEntry);
     node = PTR_AT(NNSG3dResNodeData, nodeInfo,

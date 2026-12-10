@@ -15,7 +15,7 @@ extern void (*data_02085578[])(NNSG3dRS *, u32);
 void updateHintVec_(u32 *pVec, NNSG3dAnmObj *pAnmObj);
 void G3dDrawInternal_(NNSG3dRS *renderState, NNSG3dRenderObj *renderObj);
 void G3dDrawInternal_Loop_(NNSG3dRS *renderState);
-void NNS_G3dDraw(NNSG3dRenderObj *a);
+void NNS_G3dDraw(NNSG3dRenderObj *renderObj);
 
 #ifdef __cplusplus
 }

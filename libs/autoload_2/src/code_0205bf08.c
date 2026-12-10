@@ -432,7 +432,7 @@ void NNSi_G3dGetJointScaleSi3d(NNSG3dJntAnmResult *a, void *b, u8 *c, u32 d) {
     m = c[2];
     if (d & 4) {
         a->mFlag |= 1;
-        rs = data_0208feac;
+        rs = NNS_G3dRS;
         if (rs->mIsScaleCacheOne[m >> 5] & 1 << (m & 31)) {
             rs->mIsScaleCacheOne[n >> 5] |= 1 << (n & 31);
             a->mFlag |= 0x18;
@@ -445,10 +445,10 @@ void NNSi_G3dGetJointScaleSi3d(NNSG3dJntAnmResult *a, void *b, u8 *c, u32 d) {
     a->mScale.x = p[0];
     a->mScale.y = p[1];
     a->mScale.z = p[2];
-    rs = data_0208feac;
+    rs = NNS_G3dRS;
     if (rs->mIsScaleCacheOne[m >> 5] & 1 << (m & 31)) {
         MIi_CpuCopy32(p, gScaleCache[n], 24);
-        rs = data_0208feac;
+        rs = NNS_G3dRS;
         rs->mIsScaleCacheOne[n >> 5] &= ~(1 << (n & 31));
         a->mFlag |= 0x18;
         return;

@@ -6,29 +6,29 @@
 #include "code_0205803c.h"
 #include "autoload_3/data_0208feac.h"
 
-void NNS_G3dDraw(NNSG3dRenderObj *a) {
+void NNS_G3dDraw(NNSG3dRenderObj *renderObj) {
     NNSG3dRS b;
 
-    if ((a->mFlag & 0x10) == 0x10) {
-        MIi_CpuClear32(0, a->mHintMatAnmExist, 8);
-        MIi_CpuClear32(0, a->mHintJntAnmExist, 8);
-        MIi_CpuClear32(0, a->mHintVisAnmExist, 8);
-        if (a->mAnmMat != 0) {
-            SbcUpdateHintVec_(a->mHintMatAnmExist, a->mAnmMat);
+    if ((renderObj->mFlag & 0x10) == 0x10) {
+        MIi_CpuClear32(0, renderObj->mHintMatAnmExist, 8);
+        MIi_CpuClear32(0, renderObj->mHintJntAnmExist, 8);
+        MIi_CpuClear32(0, renderObj->mHintVisAnmExist, 8);
+        if (renderObj->mAnmMat != 0) {
+            SbcUpdateHintVec_(renderObj->mHintMatAnmExist, renderObj->mAnmMat);
         }
-        if (a->mAnmJnt != 0) {
-            SbcUpdateHintVec_(a->mHintJntAnmExist, a->mAnmJnt);
+        if (renderObj->mAnmJnt != 0) {
+            SbcUpdateHintVec_(renderObj->mHintJntAnmExist, renderObj->mAnmJnt);
         }
-        if (a->mAnmVis != 0) {
-            SbcUpdateHintVec_(a->mHintVisAnmExist, a->mAnmVis);
+        if (renderObj->mAnmVis != 0) {
+            SbcUpdateHintVec_(renderObj->mHintVisAnmExist, renderObj->mAnmVis);
         }
-        a->mFlag &= ~0x10;
+        renderObj->mFlag &= ~0x10;
     }
-    if (data_0208feac != 0) {
-        G3dDrawInternal_(data_0208feac, a);
+    if (NNS_G3dRS != 0) {
+        G3dDrawInternal_(NNS_G3dRS, renderObj);
         return;
     }
-    data_0208feac = &b;
-    G3dDrawInternal_(&b, a);
-    data_0208feac = 0;
+    NNS_G3dRS = &b;
+    G3dDrawInternal_(&b, renderObj);
+    NNS_G3dRS = 0;
 }

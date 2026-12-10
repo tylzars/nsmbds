@@ -12,7 +12,7 @@ void getMdlTrans_(NNSG3dJntAnmResult *out) {
     NNSG3dResNodeData *node;
     const u32 *src;
 
-    rs = data_0208feac;
+    rs = NNS_G3dRS;
     nodeInfo = rs->mResNodeInfo;
     table = PTR_AT(NNSG3dResDictEntryHeader, nodeInfo, nodeInfo->mOfsEntry);
     node = PTR_AT(NNSG3dResNodeData, nodeInfo,

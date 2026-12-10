@@ -564,7 +564,7 @@ sRootListInitialized kind:bss addr:0x0208fe8c
 sRootList kind:bss(size=0xc) addr:0x0208fe90
 data_0208fe9c kind:bss(size=0x2) addr:0x0208fe9c
 data_0208fea0 kind:bss(size=0xc) addr:0x0208fea0
-data_0208feac kind:bss addr:0x0208feac
+NNS_G3dRS kind:bss addr:0x0208feac
 data_0208feb0 kind:bss(size=0xe00) addr:0x0208feb0
 gScaleCache kind:bss(size=0x600) addr:0x02090cb0
 NNS_G3dRSOnGlb kind:bss(size=0x1900) addr:0x020912b0

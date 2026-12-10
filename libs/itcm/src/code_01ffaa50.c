@@ -320,7 +320,7 @@ BOOL getJntSRTAnmResult_(const NNSG3dResJntAnm *jntAnm, u32 node, s32 frame, NNS
             return;
         }
     }
-    (r = data_0208feac)->mFuncJntScale(out, e, r->mC, (out->mFlag & 1) ? (4) : (0));
+    (r = NNS_G3dRS)->mFuncJntScale(out, e, r->mC, (out->mFlag & 1) ? (4) : (0));
 }
 
 BOOL NNSi_G3dAnmCalcNsBca(NNSG3dJntAnmResult *pResult, NNSG3dAnmObj *pAnmObj, u32 dataIdx) {
