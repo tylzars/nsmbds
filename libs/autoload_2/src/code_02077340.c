@@ -105,7 +105,7 @@ s32 MB_Init(u32 buffer, MBUserInfo *user, u32 ggid, u32 tgid, u32 dmaNo) {
 
     MI_CpuCopy8(user, &g->mUnk_1300, 22);
     if (user->mNameLength < 10) {
-        ((MBUserInfo *) g->mUnk_1300)->mName[user->mNameLength] = 0;
+        g->mUnk_1300.mName[user->mNameLength] = 0;
     }
     f->mUnk_500 = 0x100;
     f->mUnk_502 = 8;
@@ -197,7 +197,7 @@ s32 MBi_StartParentCore(u16 a) {
     MB_CommSetParentStateCallback((void (*)(s32, s32, s32))(c));
     data_0209804c->mUnk_1318 = p_mbi_param->mUnk_500 - 6;
     MBi_SetChildMPMaxSize(p_mbi_param->mUnk_502);
-    MBi_SetParentPieceBuffer((Unk0207c414 *) data_0209804c->mUnk_1538);
+    MBi_SetParentPieceBuffer(&data_0209804c->mUnk_1538);
     for (i = 0; i < 15; i++) {
         data_0209804c->mUnk_14e8[i] = 0;
         data_0209804c->mUnk_1526[i] = -1;

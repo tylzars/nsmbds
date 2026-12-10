@@ -439,7 +439,7 @@ s32 MB_RegisterFile(u8 *a, Unk02076170B *b) {
         return 0;
     }
     MBi_MakeGameInfo((struct Unk02077340 *) (data_0209804c->mUnk_1788[idx].mUnk_0e4), (struct MBGameRegistry *) a,
-                     data_0209804c->mUnk_1300);
+                     &data_0209804c->mUnk_1300);
     data_0209804c->mUnk_1788[idx].mUnk_599 = idx;
     MB_AddGameInfo((struct Unk02077340 *) (data_0209804c->mUnk_1788[idx].mUnk_0e4));
     data_0209804c->mUnk_1788[idx].mUnk_597 = data_02097ecc++;

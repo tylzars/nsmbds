@@ -1,6 +1,8 @@
 #pragma once
 
 #include "types.h"
+#include "code_02077340.h"
+#include "code_0207a674.h"
 
 typedef struct Unk02076170B Unk02076170B;
 
@@ -79,7 +81,7 @@ typedef struct Unk02074b6cE {
 typedef struct Unk0209804c {
     /* 0000 */ u8 mUnk_0000[0x400];
     /* 0400 */ u8 mUnk_0400[0xf00];
-    /* 1300 */ u8 mUnk_1300[22];
+    /* 1300 */ MBUserInfo mUnk_1300;
     /* 1316 */ u16 mUnk_1316;
     /* 1318 */ u32 mUnk_1318;
     /* 131c */ u32 mUnk_131c;
@@ -95,7 +97,7 @@ typedef struct Unk0209804c {
     /* 1526 */ s8 mUnk_1526[15];
     /* 1535 */ u8 mUnk_1535;
     /* 1536 */ u16 mUnk_1536;
-    /* 1538 */ u8 mUnk_1538[540];
+    /* 1538 */ Unk0207c414 mUnk_1538;
     /* 1754 */ u16 mUnk_1754[15];
     /* 1772 */ u8 mUnk_1772[22];
     /* 1788 */ Unk02074b6cE mUnk_1788[16];
