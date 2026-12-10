@@ -1691,7 +1691,7 @@ BOOL KoopaJr::AdvanceAnimationAfterSignal() {
         mCurrentFuncStep = mCurrentFuncStep + 1;
         mAttackTimer = 4;
         mEndStep = 0;
-        data_ov000_020ca8d0 = data_ov000_020ca8d0 | COURSE_SCENE_FLAG_COUNTER_OFFSET;
+        gCourseSceneFlags = gCourseSceneFlags | COURSE_SCENE_FLAG_COUNTER_OFFSET;
     } else if (mCurrentFuncStep != -1) {
         AdvanceVelocityY();
         AdvancePositionByAngle();

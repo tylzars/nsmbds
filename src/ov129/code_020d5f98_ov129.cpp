@@ -32,7 +32,7 @@ static inline u8 *func_ov129_020d87a0_inline() {
 s32 gMultiValueWeights[6] = {5, 5, 5, 5, 5, 5};
 const Unk0211554c gGroupSpacingYByPlayerCount = {0, 0x40000, 0x40000};
 s32 gPlayerOrderIndex;
-const Unk021155a4 data_ov129_02115594 = {1, 1, 1, 1};
+const Unk021155a4 gInitialTopAmountFlags = {1, 1, 1, 1};
 
 s32 gMultiReplacedValueCounts[6];
 
@@ -52,8 +52,8 @@ void *gMultiDieImages[15] = {gImageEntryLists.mUnk_00,
                              gImageEntryLists.mUnk_28,
                              gImageEntryLists.mUnk_0c,
                              gImageEntryLists.mUnk_10};
-const Unk021155a4 data_ov129_021155a4 = {1, 1, 1, 1};
-const Unk021155c4 data_ov129_021155c4 = {0, 1, 2, 3, 4};
+const Unk021155a4 gInitialRankMessageFlags = {1, 1, 1, 1};
+const Unk021155c4 gInitialDieOrder = {0, 1, 2, 3, 4};
 u16 gMultiDieImageIndices[36] = {0, 0, 0, 0, 0, 0,   1, 2, 4, 3, 0,   1,   2, 6, 5, 0,   1,   2,
                                  8, 7, 0, 1, 2, 0xa, 9, 0, 1, 2, 0xc, 0xb, 0, 1, 2, 0xe, 0xd, 0};
 s32 data_ov129_02121d98;
@@ -450,7 +450,7 @@ void UnkStruct_020d9000::StartDiceRerolls() {
 const Unk02115534 gPayoutSpacingYByPlayerCount = {0, 0x40, 0x40};
 void **gMultiValueImageLists[6] = {data_ov127_020b3a8c, data_ov127_020b3a50, data_ov127_020b3a14,
                                    data_ov127_020b39b4, data_ov127_020b3930, data_ov127_020b38f4};
-const Unk021155a4 data_ov129_021155b4 = {1, 1, 1, 1};
+const Unk021155a4 gInitialWinnerFlags = {1, 1, 1, 1};
 s32 gFinalCounterPosXByPlayer[4] = {0x16000, 0x56000, 0x96000, 0xd6000};
 const u32 gChangeIconFileIds[4] = {0xcd0a, 0xcd0b, 0xcd0c, 0xcd0d};
 const u32 gKonomamaIconFileIds[4] = {0xcd0e, 0xcd0f, 0xcd10, 0xcd11};
@@ -589,7 +589,7 @@ void UnkStruct_020d9000::AdvanceTimerThenStartPayout() {
     if (ApproachTargetValueHalfword(&mTimer, 0, 1) == 0) {
         return;
     }
-    Unk021155a4 winnerFlags = data_ov129_021155b4;
+    Unk021155a4 winnerFlags = gInitialWinnerFlags;
     s32 bestRepeatKind = 0;
     s32 isTie;
     s32 winnerCount;
@@ -736,7 +736,7 @@ void UnkStruct_020d9000::AdvanceCountersToFinalPositions() {
 
 void UnkStruct_020d9000::FlagTopAmountAndStartRankTimer() {
     RemoveButtonsOfKind(47);
-    Unk021155a4 topFlags = data_ov129_02115594;
+    Unk021155a4 topFlags = gInitialTopAmountFlags;
     u8 displayBits = gMainDispcntFlags;
     if ((displayBits & 8) != 0) {
         gMainDispcntFlags = displayBits & ~8;
@@ -780,7 +780,7 @@ void UnkStruct_020d9000::AdvanceTimerThenStartRankMessage() {
     if (ApproachTargetValueHalfword(&mTimer, 0, 1) == 0) {
         return;
     }
-    Unk021155a4 topFlags = data_ov129_021155a4;
+    Unk021155a4 topFlags = gInitialRankMessageFlags;
     s32 v2 = 0;
     s32 v3 = 0;
     s32 isAllEqual = 1;
@@ -1228,7 +1228,7 @@ s32 MultiDie::SortByRepeatsAndSetTargets() {
             }
         }
     }
-    Unk021155c4 order = data_ov129_021155c4;
+    Unk021155c4 order = gInitialDieOrder;
     for (sortEnd = 4; sortEnd > 0; sortEnd--) {
         for (k = 0; k < sortEnd; k++) {
             leftIndex = order.mIndices[k];

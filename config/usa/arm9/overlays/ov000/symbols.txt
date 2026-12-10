@@ -757,7 +757,7 @@ data_ov000_020c2d68 kind:data(any) addr:0x020c2d68
 data_ov000_020c2d70 kind:data(any) addr:0x020c2d70
 data_ov000_020c2d7c kind:data(any) addr:0x020c2d7c
 data_ov000_020c2d88 kind:data(any) addr:0x020c2d88
-data_ov000_020c2d94 kind:data(any) addr:0x020c2d94
+gSubScreenPanelBg3FileIds kind:data(any) addr:0x020c2d94
 data_ov000_020c2da8 kind:data(any) addr:0x020c2da8
 data_ov000_020c2dbc kind:data(any) addr:0x020c2dbc
 data_ov000_020c2dd4 kind:data(any) addr:0x020c2dd4
@@ -815,8 +815,8 @@ gNonLinkLoadEntryIds kind:data(any) addr:0x020c6d38
 gLinkPausePanelByPage kind:data(any) addr:0x020c6d44
 gExtendedPaletteFileIds kind:data(any) addr:0x020c6d54
 gMenuLayoutIds kind:data(any) addr:0x020c6d74
-data_ov000_020c6d94 kind:data(any) addr:0x020c6d94
-data_ov000_020c6db4 kind:data(any) addr:0x020c6db4
+gMenuPageAndNumberTable kind:data(any) addr:0x020c6d94
+gCourseValueDigitEntryLists kind:data(any) addr:0x020c6db4
 gScaleLevelParams kind:data(any) addr:0x020c6ddc
 gPausePanelByPage kind:data(any) addr:0x020c6e0c
 _ZTV11CourseScene kind:data(word[20]) addr:0x020c6e5c
@@ -1275,10 +1275,10 @@ gFingerTargetActive kind:bss(size=0x1) addr:0x020ca874
 data_ov000_020ca878 kind:bss(size=0x1) addr:0x020ca878
 data_ov000_020ca87c kind:bss(size=0x1) addr:0x020ca87c
 data_ov000_020ca880 kind:bss(size=0x1) addr:0x020ca880
-data_ov000_020ca884 kind:bss(size=0x1) addr:0x020ca884
+gMenuIsPagePreselected kind:bss(size=0x1) addr:0x020ca884
 data_ov000_020ca888 kind:bss(size=0x1) addr:0x020ca888
 gFadeOutRequestedSlotBits kind:bss(size=0x1) addr:0x020ca88c
-data_ov000_020ca890 kind:bss(size=0x1) addr:0x020ca890
+gMenuNumberPageIsOptionsLayout kind:bss(size=0x1) addr:0x020ca890
 data_ov000_020ca894 kind:bss(size=0x1) addr:0x020ca894
 gTimeRemainingGateFlags kind:bss(size=0x1) addr:0x020ca898
 gMenuChoiceIndex kind:bss(size=0x1) addr:0x020ca89c
@@ -1294,7 +1294,7 @@ gCourseEndFlags kind:bss addr:0x020ca8c0
 data_ov000_020ca8c4 kind:bss addr:0x020ca8c4
 gCurrentLayoutId kind:bss addr:0x020ca8c8
 gMessageFile kind:bss addr:0x020ca8cc
-data_ov000_020ca8d0 kind:bss addr:0x020ca8d0
+gCourseSceneFlags kind:bss addr:0x020ca8d0
 data_ov000_020ca8d4 kind:bss addr:0x020ca8d4
 gSavedFramePlttVramState kind:bss addr:0x020ca8d8
 data_ov000_020ca8e0 kind:bss addr:0x020ca8e0
@@ -1466,19 +1466,19 @@ v1$3844 kind:bss addr:0x020cbffc local
 gSubScreenStateBySlot kind:bss addr:0x020cc004
 v2$3849 kind:bss addr:0x020cc00c local
 v1$3907 kind:bss(size=0x58) addr:0x020cc05c local
-data_ov000_020cc0b4 kind:bss(size=0x1) addr:0x020cc0b4
-data_ov000_020cc0b8 kind:bss(size=0x1) addr:0x020cc0b8
+gSubBg3ScreenIndex kind:bss(size=0x1) addr:0x020cc0b4
+gStarCoinPulseFlags kind:bss(size=0x1) addr:0x020cc0b8
 _ZGVv1$4839 kind:bss addr:0x020cc0bc local
 _ZGVtimerZeroFuncs$4399 kind:bss addr:0x020cc0c0 local
 _ZGVv1$4396 kind:bss addr:0x020cc0c4 local
 _ZGVv1$4280 kind:bss addr:0x020cc0c8 local
 _ZGVv1$4105 kind:bss addr:0x020cc0cc local
-data_ov000_020cc0d0 kind:bss addr:0x020cc0d0
+gBoxAngles kind:bss addr:0x020cc0d0
 data_ov000_020cc0d4 kind:bss addr:0x020cc0d4
 gBoxYOffsets kind:bss addr:0x020cc0d8
 gBoxStates kind:bss addr:0x020cc0e0
 gBoxStateTimers kind:bss addr:0x020cc0e8
-data_ov000_020cc0f0 kind:bss addr:0x020cc0f0
+gLastNonNegativeSlotProgress kind:bss addr:0x020cc0f0
 @3985 kind:bss addr:0x020cc0f8 local
 @3988 kind:bss addr:0x020cc104 local
 @3991 kind:bss addr:0x020cc110 local
@@ -1486,7 +1486,7 @@ data_ov000_020cc0f0 kind:bss addr:0x020cc0f0
 @3982 kind:bss addr:0x020cc128 local
 v1$4839 kind:bss addr:0x020cc134 local
 gBoxScales kind:bss addr:0x020cc14c
-data_ov000_020cc164 kind:bss addr:0x020cc164
+gBoxScaleByState kind:bss addr:0x020cc164
 v1$4280 kind:bss addr:0x020cc194 local
 v1$4105 kind:bss addr:0x020cc1d4 local
 v1$4396 kind:bss addr:0x020cc214 local

@@ -348,7 +348,7 @@ data_ov127_020a9964 kind:data(any) addr:0x020a9964
 data_ov127_020a9b48 kind:data(any) addr:0x020a9b48
 data_ov127_020a9d60 kind:data(any) addr:0x020a9d60
 data_ov127_020a9f90 kind:data(any) addr:0x020a9f90
-data_ov127_020aa1f8 kind:data(any) addr:0x020aa1f8
+gParticipantKindChars kind:data(any) addr:0x020aa1f8
 data_ov127_020aa468 kind:data(any) addr:0x020aa468
 data_ov127_020aa6e0 kind:data(any) addr:0x020aa6e0
 data_ov127_020aa95c kind:data(any) addr:0x020aa95c
@@ -356,7 +356,7 @@ data_ov127_020aabe0 kind:data(any) addr:0x020aabe0
 data_ov127_020aae68 kind:data(any) addr:0x020aae68
 data_ov127_020ab110 kind:data(any) addr:0x020ab110 ambiguous
 data_ov127_020ab13c kind:data(any) addr:0x020ab13c ambiguous
-data_ov127_020ab14c kind:data(any) addr:0x020ab14c
+gKindsAfterParticipantChars kind:data(any) addr:0x020ab14c
 data_ov127_020ab490 kind:data(any) addr:0x020ab490
 data_ov127_020ab874 kind:data(any) addr:0x020ab874
 data_ov127_020abc8c kind:data(any) addr:0x020abc8c
@@ -511,8 +511,8 @@ data_ov127_020b1cdc kind:data(any) addr:0x020b1cdc
 data_ov127_020b1ce4 kind:data(any) addr:0x020b1ce4
 data_ov127_020b1cec kind:data(any) addr:0x020b1cec
 data_ov127_020b1cf4 kind:data(any) addr:0x020b1cf4
-data_ov127_020b1cfc kind:data(word[5]) addr:0x020b1cfc
-data_ov127_020b1d10 kind:data(any) addr:0x020b1d10
+gParticleEntryLists kind:data(word[5]) addr:0x020b1cfc
+gButtonEntryLists kind:data(any) addr:0x020b1d10
 data_ov127_020b1d20 kind:data(any) addr:0x020b1d20
 data_ov127_020b1db8 kind:data(any) addr:0x020b1db8
 data_ov127_020b1e50 kind:data(any) addr:0x020b1e50
@@ -565,20 +565,20 @@ data_ov127_020b20ec kind:data(any) addr:0x020b20ec
 data_ov127_020b2104 kind:data(any) addr:0x020b2104
 data_ov127_020b211c kind:data(any) addr:0x020b211c
 data_ov127_020b2134 kind:data(any) addr:0x020b2134
-data_ov127_020b214c kind:data(any) addr:0x020b214c
+gKindsAfterParticipantEntryLists kind:data(any) addr:0x020b214c
 data_ov127_020b2168 kind:data(any) addr:0x020b2168
 data_ov127_020b2188 kind:data(any) addr:0x020b2188
 data_ov127_020b21a8 kind:data(any) addr:0x020b21a8
 data_ov127_020b21c8 kind:data(any) addr:0x020b21c8
 data_ov127_020b21e8 kind:data(word[8]) addr:0x020b21e8
-data_ov127_020b2208 kind:data(any) addr:0x020b2208
-data_ov127_020b2218 kind:data(any) addr:0x020b2218
+gOwnParticipantEntryLists kind:data(any) addr:0x020b2208
+gOtherParticipantEntryLists kind:data(any) addr:0x020b2218
 data_ov127_020b2228 kind:data(any) addr:0x020b2228
 data_ov127_020b2248 kind:data(any) addr:0x020b2248
 data_ov127_020b2268 kind:data(any) addr:0x020b2268
 data_ov127_020b2288 kind:data(any) addr:0x020b2288
 data_ov127_020b22a8 kind:data(any) addr:0x020b22a8
-data_ov127_020b22c8 kind:data(any) addr:0x020b22c8
+gPlayerEntryLists kind:data(any) addr:0x020b22c8
 data_ov127_020b22e8 kind:data(any) addr:0x020b22e8
 data_ov127_020b2308 kind:data(any) addr:0x020b2308
 data_ov127_020b2328 kind:data(any) addr:0x020b2328

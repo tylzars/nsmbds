@@ -115,7 +115,7 @@ void CourseScene::InitCourseSetup() {
     mPulseScale.mX = 0x1000;
     mPulseScale.mY = 0x1000;
     mPulseAngle = 0xe434;
-    data_ov000_020ca890 = 0;
+    gMenuNumberPageIsOptionsLayout = 0;
     if ((gCourseSetupFlags & 2) != 0) {
         data_ov000_020ca878 = 1;
     }
@@ -175,14 +175,14 @@ void CourseScene::InitCourseSetup() {
         gSlotViewVelocity[entrySlot].z = v9;
     }
     gTileMapView = (TileMapView *) CreateChildOrNullIfEndRequested(PROCESS_KIND_TILE_MAP_VIEW_PROCESS, this, 0, 0);
-    data_ov000_020ca8d0 &= ~COURSE_SCENE_FLAG_WRAP_LEVEL_1;
+    gCourseSceneFlags &= ~COURSE_SCENE_FLAG_WRAP_LEVEL_1;
     s32 wrapLevel = 0;
     if ((u8) (gCourseTables[0]->mBits & 0x20) != 0) {
         s32 v14 = gSlotRectLeftRightFixed[gCurrentSlot][1] - 1;
         gWrapMask = v14;
         wrapLevel = 2;
         if (v14 == 0xfffff) {
-            data_ov000_020ca8d0 |= COURSE_SCENE_FLAG_WRAP_LEVEL_1;
+            gCourseSceneFlags |= COURSE_SCENE_FLAG_WRAP_LEVEL_1;
             v14 = 0;
             wrapLevel = 1;
         }
@@ -259,7 +259,7 @@ void CourseScene::InitCourseSetup() {
             gMenuSecondRowEnabled = 1;
         }
     }
-    data_ov000_020ca884 = 0;
+    gMenuIsPagePreselected = 0;
     gChoicePanel.HidePanel();
     gChoicePanel.CreateOptionTexts();
     gChoicePanel.SetupLinesLayout();

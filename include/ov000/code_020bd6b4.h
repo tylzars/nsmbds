@@ -23,7 +23,7 @@ struct Unk020bde4cA {
     /* 00 */ u8 pad_00[4];
     /* 04 */ s32 mUnk_04;
     /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
+    /* 0c */ s32 mRememberedMarkerOffsetY;
     /* 10 */ u8 pad_10[0x74 - 0x10];
     /* 74 */ u8 mUnk_74;
 };
@@ -31,7 +31,7 @@ struct Unk020bde4cA {
 extern const s32 data_ov000_020c2d88[3];
 extern const u16 data_ov000_020c2d68[4];
 extern const u8 data_ov000_020c2dec[28];
-extern const u32 data_ov000_020c2d94[5];
+extern const u32 gSubScreenPanelBg3FileIds[5];
 extern void *data_ov000_020ca05c[];
 extern void *data_ov000_020ca150[12];
 extern u32 data_ov000_020ca180[12];

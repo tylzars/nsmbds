@@ -302,13 +302,13 @@ void SlotPlayerState::ResumeOtherSlotObjects() {
 
 void SlotPlayerState::RequestPauseOtherSlotObjects() {
     if (gCourseSetupFlags & 0x10) {
-        data_ov000_020ca8d0 |= 1;
+        gCourseSceneFlags |= 1;
         PauseOtherSlotObjects();
     }
 }
 
 void SlotPlayerState::RequestResumeOtherSlotObjects() {
-    data_ov000_020ca8d0 |= 4;
+    gCourseSceneFlags |= 4;
     ResumeOtherSlotObjects();
 }
 

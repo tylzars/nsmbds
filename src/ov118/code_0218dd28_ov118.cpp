@@ -110,7 +110,7 @@ void WTurntable::AdvanceFindObject() {
     if (rider != NULL) {
         if (mWasRiderAbsent != 0) {
             mRider = rider;
-            data_ov000_020ca8d0 = data_ov000_020ca8d0 | 1;
+            gCourseSceneFlags = gCourseSceneFlags | 1;
             mGroupMask = mGroupMask & ~4;
             SetState(1);
             if (mUnk_5db == 0) {
@@ -229,7 +229,7 @@ void WTurntable::AdvanceRotateNodesAndFlip() {
             mRider->EnterDefaultAction();
         }
         if (mRiderCarry == 0) {
-            data_ov000_020ca8d0 = data_ov000_020ca8d0 | 4;
+            gCourseSceneFlags = gCourseSceneFlags | 4;
             mGroupMask = mGroupMask | 4;
             SetState(2);
         } else {

@@ -48,9 +48,9 @@ OamSourceEntry data_ov127_020b20d4[3] = {{-0x7fe37f10, 0xa01e}, {-0x3e2bbf10, 0x
 OamSourceEntry data_ov127_020b20ec[3] = {{-0x3e4fbf08, 0xa000}, {-0x3e0fbf08, 0xa008}, {-0x7fcfff08, -0x5ff0}};
 OamSourceEntry data_ov127_020b2134[3] = {{-0x7e27bf08, 0xc00e}, {-0x7e07bf08, 0xc012}, {0x401800f8, -0x3ffc}};
 OamSourceEntry data_ov127_020b2074[3] = {{-0x7e27bf08, 0xc00e}, {-0x7e07bf08, 0xc012}, {0x401800f8, -0x3ff8}};
-OamSourceEntry *data_ov127_020b214c[7] = {data_ov127_020b2104, data_ov127_020b211c, data_ov127_020b2134,
-                                          data_ov127_020b2044, data_ov127_020b2074, data_ov127_020b205c,
-                                          data_ov127_020b208c};
+OamSourceEntry *gKindsAfterParticipantEntryLists[7] = {data_ov127_020b2104, data_ov127_020b211c, data_ov127_020b2134,
+                                                       data_ov127_020b2044, data_ov127_020b2074, data_ov127_020b205c,
+                                                       data_ov127_020b208c};
 OamSourceEntry data_ov127_020b2188[4] = {
     {-0x7e03bf08, 0xc011}, {-0x7fe3bf08, 0xc015}, {0x3c80f8, 0xc019}, {-0x7e43bf08, -0x4000}};
 OamSourceEntry data_ov127_020b21a8[4] = {

@@ -91,7 +91,7 @@ struct SubScreenPanel {
     /* 00 */ u8 pad_00[4];
     /* 04 */ s32 mUnk_04;
     /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
+    /* 0c */ s32 mRememberedMarkerOffsetY;
     /* 10 */ s32 mCreateX[2];
     /* 18 */ s32 mCreateY[2];
     /* 20 */ s32 mHintTimer[3];
@@ -112,7 +112,7 @@ struct SubScreenPanel {
     /* 70 */ u8 mTileFrameTimer;
     /* 71 */ u8 mPaletteIndex;
     /* 72 */ u8 mPaletteTimer;
-    /* 73 */ u8 mUnk_73;
+    /* 73 */ u8 mRememberedMarkerState;
     /* 74 */ u8 mUnk_74;
     /* 75 */ u8 pad_75[0x7c - 0x75];
     /* 7c */ Unk020c090cB mPanelOffset[2];
@@ -128,10 +128,10 @@ struct SubScreenPanel {
 };
 
 extern s32 gCurrentSlot;
-extern u8 data_ov000_020cc0b4;
-extern u8 data_ov000_020cc0b8;
+extern u8 gSubBg3ScreenIndex;
+extern u8 gStarCoinPulseFlags;
 extern u32 data_ov000_020cc0d4;
-extern u16 data_ov000_020cc0d0[];
+extern u16 gBoxAngles[];
 extern u32 gBoxYOffsets[];
 extern u32 gBoxStates[];
 extern u32 gBoxStateTimers[];

@@ -5,10 +5,10 @@
 
 class Process;
 
-extern SandWormFn data_ov016_02133bc0;
-extern SandWormFn data_ov016_02133bd8;
-extern SandWormFn data_ov016_02133c08;
-extern SandWormFn data_ov016_02133c10;
+extern SandWormFn gSandWormSquashFuncEntry;
+extern SandWormFn gSandWormStopThenSubmergeFuncEntry;
+extern SandWormFn gSandWormFallToHiddenFuncEntry;
+extern SandWormFn gSandWormCarryPlayerDownFuncEntry;
 
 BOOL LoadSandWormFiles();
 Process *CreateSandWorm();

@@ -4,25 +4,25 @@
 
 struct ProcessKindRecord;
 
-extern const s16 data_ov016_021336ec[2];
-extern const u8 data_ov016_021336e8[4];
-extern const s16 data_ov016_021336f8[2];
-extern const s16 data_ov016_021336f4[2];
-extern const s16 data_ov016_021336f0[2];
-extern const s32 data_ov016_0213373c[2];
-extern const s32 data_ov016_02133734[2];
-extern const u16 data_ov016_02133704[4];
-extern const u16 data_ov016_0213370c[4];
-extern const u8 data_ov016_02133714[8];
-extern const s32 data_ov016_0213371c[2];
-extern const s32 data_ov016_02133724[2];
-extern const u8 data_ov016_0213372c[8];
-extern const u16 data_ov016_021336fc[4];
-extern const Vec3 data_ov016_02133744;
-extern const Vec3 data_ov016_0213375c;
-extern const Vec3 data_ov016_02133768;
-extern const Vec3 data_ov016_02133750;
-extern const s32 data_ov016_02133774[3];
-extern const Vec3 data_ov016_02133780;
+extern const s16 gSandWormFlipLimitFacingNonZero[2];
+extern const u8 gSandWormSoundVolumes[4];
+extern const s16 gSandWormFlipPerCallFacingZero[2];
+extern const s16 gSandWormFlipLimitFacingZero[2];
+extern const s16 gSandWormFlipPerCallFacingNonZero[2];
+extern const s32 gSandWormBlueShellEmitterOffsetX[2];
+extern const s32 gSandWormGiantEmitterOffsetX[2];
+extern const u16 gSandWormPartialKindHoldTimers[4];
+extern const u16 gSandWormSubmergeHoldTimers[4];
+extern const u8 gSandWormRiseChoiceLevel1[8];
+extern const s32 gSandWormStopThenSubmergeVelocityX[2];
+extern const s32 gSandWormKnockBackX[2];
+extern const u8 gSandWormRiseChoiceAboveLevel1[8];
+extern const u16 gSandWormPartialRiseHoldTimers[4];
+extern const Vec3 gSandWormFirstPartNodeOffset;
+extern const Vec3 gSandWormSecondPartNodeOffset;
+extern const Vec3 gSandWormAimNodeOffset;
+extern const Vec3 gSandWormFourthPartNodeOffset;
+extern const s32 gSandWormScoreByDamageLevel[3];
+extern const Vec3 gSandWormThirdPartNodeOffset;
 
 extern ProcessKindRecord gSandWormRecord;

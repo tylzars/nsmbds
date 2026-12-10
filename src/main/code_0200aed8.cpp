@@ -34,7 +34,7 @@ void CopyMatrix(s32 *source, s32 *destination) {
 // The wrapped x test runs only under the same two conditions as in IsBoundsOutsideViewPadded.
 BOOL IsBoundsOutsideViewPaddedWrapped(Vector *position, const BoundsRect *boundsRect, s8 slotIndex, s32 rectId) {
     u8 k = 0;
-    if (!(data_ov000_020ca8d0 & COURSE_SCENE_FLAG_WRAP_LEVEL_1) && func_0200b0f0(rectId) != 0x27) {
+    if (!(gCourseSceneFlags & COURSE_SCENE_FLAG_WRAP_LEVEL_1) && func_0200b0f0(rectId) != 0x27) {
         u32 viewLeft;
         u32 bound;
         u32 maskPlusOne;
@@ -86,7 +86,7 @@ u16 func_0200b0f0(s32 tableIndex) {
     return data_ov000_020cae98[tableIndex];
 }
 
-// The x test runs only while bit 0x1000 of data_ov000_020ca8d0 is clear and the table value for d is not 0x27.
+// The x test runs only while bit 0x1000 of gCourseSceneFlags is clear and the table value for d is not 0x27.
 BOOL IsBoundsOutsideViewPadded(Vector *position, const BoundsRect *boundsRect, s8 slotIndex, s32 rectId) {
     s32 paddedHalfWidth = boundsRect->mHalfWidth + 0x50000;
     s32 paddedHalfHeight =
@@ -96,7 +96,7 @@ BOOL IsBoundsOutsideViewPadded(Vector *position, const BoundsRect *boundsRect, s
     s32 relX = (position->x + boundsRect->mOffsetX) - o.x - gViewLeft[slotIndex];
     s32 relY = -(py + o.y + gViewTop[slotIndex]);
     Vector u(relX, relY, 0);
-    if (!(data_ov000_020ca8d0 & COURSE_SCENE_FLAG_WRAP_LEVEL_1) && func_0200b0f0(rectId) != 0x27) {
+    if (!(gCourseSceneFlags & COURSE_SCENE_FLAG_WRAP_LEVEL_1) && func_0200b0f0(rectId) != 0x27) {
         if ((u32) (u.x + o.x * 2) > (u32) (gViewWidth[slotIndex] + o.x * 2)) {
             return TRUE;
         }

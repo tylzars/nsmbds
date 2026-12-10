@@ -7,9 +7,9 @@ typedef struct Unk021155a4 {
     /* 00 */ s32 mIsTopByPlayer[4];
 } Unk021155a4;
 
-extern const Unk021155a4 data_ov129_021155a4;
-extern const Unk021155a4 data_ov129_02115594;
-extern const Unk021155a4 data_ov129_021155b4;
+extern const Unk021155a4 gInitialRankMessageFlags;
+extern const Unk021155a4 gInitialTopAmountFlags;
+extern const Unk021155a4 gInitialWinnerFlags;
 extern const s16 gMultiAmountByRepeatKind[];
 extern const u32 gChangeIconFileIds[];
 extern const u32 gKonomamaIconFileIds[];

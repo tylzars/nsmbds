@@ -55,7 +55,7 @@ void FlagStrikeOrResetTimerUnlessBlocked(KillerCannon *cannon, SlotPlayer *other
     if ((u8) (gExecuteBlockedMask & 4) != 0) {
         return;
     }
-    if ((data_ov000_020ca8d0 & 1) != 0) {
+    if ((gCourseSceneFlags & 1) != 0) {
         return;
     }
     BOOL isGiant = other->mPower == SLOT_PLAYER_STATE_POWER_GIANT;
@@ -79,7 +79,7 @@ void FlagStrikeUnlessBlockedOrResetTimer(KillerCannon *cannon, SlotPlayer *other
         if ((u8) (gExecuteBlockedMask & 4) != 0) {
             return;
         }
-        if ((data_ov000_020ca8d0 & 1) != 0) {
+        if ((gCourseSceneFlags & 1) != 0) {
             return;
         }
         s8 slotIndex = other->mOwnerSlot;

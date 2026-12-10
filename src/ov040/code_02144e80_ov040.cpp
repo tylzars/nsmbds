@@ -249,7 +249,7 @@ BOOL KoopaKey::AdvanceCarriedState() {
                 if (mUnk_504 == 0) {
                     if (mUnk_532 == 0) {
                         gCourseEndFlags |= 0x4000000;
-                        data_ov000_020ca8d0 |= COURSE_SCENE_FLAG_COUNTER_OFFSET;
+                        gCourseSceneFlags |= COURSE_SCENE_FLAG_COUNTER_OFFSET;
                     }
                     mUnk_504 = 8;
                     BOOL reachedCountLimit = FALSE;

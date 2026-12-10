@@ -212,7 +212,7 @@ void func_0201e808(u8 a) {
     data_ov000_020cbfc0[gCurrentSlot] = 2;
     data_ov000_020cbfc4[gCurrentSlot] = a;
     gFlatItemIndex = gCurrentFlatItemIndex;
-    data_ov000_020ca8d0 |= 0x400;
+    gCourseSceneFlags |= 0x400;
 }
 
 u32 func_0201e744(void) {

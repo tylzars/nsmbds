@@ -1,7 +1,7 @@
 #include "ov127/data_ov127.h"
 
-OamSourceEntry *data_ov127_020b1d10[4] = {data_ov127_020b1ee8, data_ov127_020b1db8, data_ov127_020b1d20,
-                                          data_ov127_020b1e50};
+OamSourceEntry *gButtonEntryLists[4] = {data_ov127_020b1ee8, data_ov127_020b1db8, data_ov127_020b1d20,
+                                        data_ov127_020b1e50};
 OamSourceEntry data_ov127_020b1db8[19] = {
     {-0x7e3dbf06, 0x9340}, {-0x7e1dbf06, 0x9344}, {-0x7ffdbf06, 0x9348}, {-0x7fddbf06, 0x934c}, {0x403a0002, 0x925e},
     {-0x7fe5bffe, 0x925b}, {-0x7e05bffe, 0x925b}, {-0x7e25bffe, 0x925b}, {-0x7e45bffe, 0x925a}, {0x403a00f2, 0x9258},

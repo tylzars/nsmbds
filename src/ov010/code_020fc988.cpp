@@ -3048,7 +3048,7 @@ BOOL SlotPlayer::AdvanceEnterPipeDownAlongPath(s32 kind) {
         StartSoundStacked(0x16a, &mPos);
         BlockActions();
         RequestPauseOtherSlotObjects();
-        data_ov000_020ca8d0 |= 0x2000;
+        gCourseSceneFlags |= 0x2000;
         switch (kind) {
             case 1:
                 mTargetHeightOffset = -0x12000;
@@ -3261,7 +3261,7 @@ BOOL SlotPlayer::AdvanceEnterPipeUpAlongPath(s32 funcArgument) {
             StartSoundStacked(0x16a, &mPos);
             BlockActions();
             RequestPauseOtherSlotObjects();
-            data_ov000_020ca8d0 |= 0x2000;
+            gCourseSceneFlags |= 0x2000;
             break;
         case -1:
             break;
@@ -3426,7 +3426,7 @@ BOOL SlotPlayer::AdvanceEnterPipeRightAlongPath(s32 funcArgument) {
             StartSoundStacked(0x16a, &mPos);
             BlockActions();
             RequestPauseOtherSlotObjects();
-            data_ov000_020ca8d0 |= 0x2000;
+            gCourseSceneFlags |= 0x2000;
             break;
         case -1:
             mModelVerticalOffset = 0;
@@ -3612,7 +3612,7 @@ BOOL SlotPlayer::AdvanceEnterPipeLeftAlongPath(s32 funcArgument) {
             StartSoundStacked(0x16a, &mPos);
             BlockActions();
             RequestPauseOtherSlotObjects();
-            data_ov000_020ca8d0 |= 0x2000;
+            gCourseSceneFlags |= 0x2000;
             break;
         case -1:
             mModelVerticalOffset = 0;
@@ -4553,7 +4553,7 @@ BOOL SlotPlayer::AdvanceTimeUp(s32 b) {
         case 0:
             mActionFuncStep++;
             BlockActions();
-            data_ov000_020ca8d0 |= 1 << mOwnerSlot;
+            gCourseSceneFlags |= 1 << mOwnerSlot;
             mUnk_b68 = 500;
             if (mOwnerSlot == gCurrentSlot) {
                 StartSoundStacked(0x152, &mPos);
@@ -4578,7 +4578,7 @@ BOOL SlotPlayer::AdvanceBlockedThenCreateRoundBanner(s32 b) {
         case 0:
             mActionFuncStep++;
             BlockActions();
-            data_ov000_020ca8d0 |= 1 << mOwnerSlot;
+            gCourseSceneFlags |= 1 << mOwnerSlot;
             mUnk_b68 = 300;
             StopSequence(0);
             u32 createArgument;
@@ -5502,7 +5502,7 @@ void SlotPlayer::StartEntranceOrEndLevel(s32 b) {
     s32 savedItemIndex = gCurrentFlatItemIndex;
     s32 currentItemIndex = gFlatItemIndex;
     if (currentItemIndex == savedItemIndex) {
-        data_ov000_020ca8d0 |= 0x2000;
+        gCourseSceneFlags |= 0x2000;
         SetActionFunc(func_ov010_0211870c_inline3(), 0);
         return;
     }

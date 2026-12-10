@@ -76,6 +76,6 @@ extern u8 gMenuPage;
 extern u8 gMenuCursorRow;
 extern u8 gMenuChoiceIndex;
 extern u8 gMenuChoiceAccepted;
-extern u8 data_ov000_020ca884;
-extern u8 data_ov000_020ca890;
+extern u8 gMenuIsPagePreselected;
+extern u8 gMenuNumberPageIsOptionsLayout;
 extern u8 gMenuSecondRowEnabled;

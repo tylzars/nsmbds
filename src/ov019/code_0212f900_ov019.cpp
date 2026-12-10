@@ -2164,7 +2164,7 @@ void ResolveBodyTopContact(Chorotank *a, SlotPlayer *b) {
     if ((u8) (gExecuteBlockedMask & 4)) {
         return;
     }
-    if (data_ov000_020ca8d0 & 1) {
+    if (gCourseSceneFlags & 1) {
         return;
     }
     if (!func_ov019_0212f99c_inline(b->mGroup, 1)) {
@@ -2199,7 +2199,7 @@ void ExplodeBombheiOnContact(Chorotank *a, SlotPlayer *b) {
     if ((u8) (gExecuteBlockedMask & 4)) {
         return;
     }
-    if (data_ov000_020ca8d0 & 1) {
+    if (gCourseSceneFlags & 1) {
         return;
     }
     if (!func_ov019_0212f99c_inline(b->mGroup, 2)) {
@@ -2218,7 +2218,7 @@ void ResolveTireContact(Chorotank *a, SlotPlayer *b) {
     if ((u8) (gExecuteBlockedMask & 4)) {
         return;
     }
-    if (data_ov000_020ca8d0 & 1) {
+    if (gCourseSceneFlags & 1) {
         return;
     }
     if (func_ov019_0212f99c_inline(b->mGroup, 1)) {
@@ -2255,7 +2255,7 @@ void ResolveFirstBodyContact(Chorotank *a, SlotPlayer *b) {
     if ((u8) (gExecuteBlockedMask & 4)) {
         return;
     }
-    if (data_ov000_020ca8d0 & 1) {
+    if (gCourseSceneFlags & 1) {
         return;
     }
     if (!func_ov019_0212f99c_inline(b->mGroup, 1)) {
@@ -2296,7 +2296,7 @@ void ResolveSecondBodyContact(Chorotank *a, SlotPlayer *b) {
     if ((u8) (gExecuteBlockedMask & 4)) {
         return;
     }
-    if (data_ov000_020ca8d0 & 1) {
+    if (gCourseSceneFlags & 1) {
         return;
     }
     if (!func_ov019_0212f99c_inline(b->mGroup, 1)) {
@@ -2337,7 +2337,7 @@ void ResolveThirdBodyContact(Chorotank *a, SlotPlayer *b) {
     if ((u8) (gExecuteBlockedMask & 4)) {
         return;
     }
-    if (data_ov000_020ca8d0 & 1) {
+    if (gCourseSceneFlags & 1) {
         return;
     }
     if (!func_ov019_0212f99c_inline(b->mGroup, 1)) {
@@ -2378,7 +2378,7 @@ void ResolveFirstShotColliderContact(Chorotank *a, SlotPlayer *b) {
     if ((u8) (gExecuteBlockedMask & 4)) {
         return;
     }
-    if (data_ov000_020ca8d0 & 1) {
+    if (gCourseSceneFlags & 1) {
         return;
     }
     if (func_ov019_0212f99c_inline(b->mGroup, 1)) {
@@ -2429,7 +2429,7 @@ void ResolveSecondShotColliderContact(Chorotank *a, SlotPlayer *b) {
     if ((u8) (gExecuteBlockedMask & 4)) {
         return;
     }
-    if (data_ov000_020ca8d0 & 1) {
+    if (gCourseSceneFlags & 1) {
         return;
     }
     if (!func_ov019_0212f99c_inline(b->mGroup, 1)) {
@@ -2470,7 +2470,7 @@ void ResolveThirdShotColliderContact(Chorotank *a, SlotPlayer *b) {
     if ((u8) (gExecuteBlockedMask & 4)) {
         return;
     }
-    if (data_ov000_020ca8d0 & 1) {
+    if (gCourseSceneFlags & 1) {
         return;
     }
     if (!func_ov019_0212f99c_inline(b->mGroup, 1)) {

@@ -123,7 +123,7 @@ BOOL UnkStruct_02148b1c::AdvanceTiltBonesUntilPlayerNear(s32 a) {
                     data_ov000_020ca880 = data_ov000_020ca880 | 1;
                     StopSeqAndClearRequest(30);
                     gTimeRemainingGateFlags = gTimeRemainingGateFlags | 0x10;
-                    data_ov000_020ca8d0 = data_ov000_020ca8d0 | COURSE_SCENE_FLAG_COUNTER_OFFSET;
+                    gCourseSceneFlags = gCourseSceneFlags | COURSE_SCENE_FLAG_COUNTER_OFFSET;
                     s32 zoneRect[4];
                     FindZoneRectById(0, zoneRect);
                     s32 rightEdge = zoneRect[0] + zoneRect[2];
@@ -427,7 +427,7 @@ BOOL UnkStruct_02148b1c::AdvanceCreateKoopaJr(s32 a) {
             spawnPosition.z = 0x80000;
             ((Unk0209bf10B *) CreateKoopaJrObject(spawnPosition))->mFlagHandles = carriedValue;
             RequestEnd();
-            data_ov000_020ca8d0 = data_ov000_020ca8d0 & ~COURSE_SCENE_FLAG_COUNTER_OFFSET;
+            gCourseSceneFlags = gCourseSceneFlags & ~COURSE_SCENE_FLAG_COUNTER_OFFSET;
         }
     }
     return TRUE;

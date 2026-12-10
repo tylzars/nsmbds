@@ -19,7 +19,7 @@ extern u16 gLinkLoadEntryIds[];
 extern u16 gNonLinkLoadEntryIds[];
 extern s32 gMenuLayoutIds[][2];
 extern s32 gLinkMenuLayoutIds[];
-extern s32 data_ov000_020c6d94[][2];
+extern s32 gMenuPageAndNumberTable[][2];
 extern u32 gExtendedPaletteFileIds[2][4];
 class SlotPlayer;
 extern SlotPlayer *(*gNearestFinder)(s32 a, s32 b, void *c, void *d);

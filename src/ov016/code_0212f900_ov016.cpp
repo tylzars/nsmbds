@@ -26,27 +26,27 @@
 #include "code_0205a094.h"
 #include "ov000/code_020a12dc.h"
 
-const s16 data_ov016_021336f4[2] = {0, -20480};
-const s16 data_ov016_021336f0[2] = {-1024, 0x400};
-const s16 data_ov016_021336ec[2] = {0, 0x5000};
-const u8 data_ov016_021336e8[4] = {0x7f, 0x46, 0x28, 0};
-const s16 data_ov016_021336f8[2] = {0x400, -1024};
-const u16 data_ov016_021336fc[4] = {0x60, 0x30, 0x20, 0};
-const u16 data_ov016_02133704[4] = {0, 0x10, 8, 0};
-const u16 data_ov016_0213370c[4] = {0x80, 0x60, 0x40, 0};
-const s32 data_ov016_0213373c[2] = {-32768, 0x8000};
-const s32 data_ov016_02133734[2] = {0x8000, -32768};
-const u8 data_ov016_0213372c[8] = {2, 1, 0, 2, 1, 0, 2, 1};
-const s32 data_ov016_02133724[2] = {0x2000, -8192};
-const s32 data_ov016_0213371c[2] = {0x4000, -16384};
-const u8 data_ov016_02133714[8] = {2, 1, 0, 2, 1, 0, 2, 1};
-const Vec3 data_ov016_02133744 = {0xa000, 0x2000, 0};
-const Vec3 data_ov016_02133750 = {0xa000, 0x2000, 0};
-const Vec3 data_ov016_0213375c = {0xa000, 0x2000, 0};
-const Vec3 data_ov016_02133768 = {0xa000, 0x2000, 0};
-const s32 data_ov016_02133774[3] = {4, 5, 6};
-const Vec3 data_ov016_02133780 = {0xa000, 0x2000, 0};
-const ColliderParams data_ov016_0213378c = {0, 0, 0, 0, 4, 0, 0x93, 0xfffe, 0, ResolveEnemyOrPlayerContact};
+const s16 gSandWormFlipLimitFacingZero[2] = {0, -20480};
+const s16 gSandWormFlipPerCallFacingNonZero[2] = {-1024, 0x400};
+const s16 gSandWormFlipLimitFacingNonZero[2] = {0, 0x5000};
+const u8 gSandWormSoundVolumes[4] = {0x7f, 0x46, 0x28, 0};
+const s16 gSandWormFlipPerCallFacingZero[2] = {0x400, -1024};
+const u16 gSandWormPartialRiseHoldTimers[4] = {0x60, 0x30, 0x20, 0};
+const u16 gSandWormPartialKindHoldTimers[4] = {0, 0x10, 8, 0};
+const u16 gSandWormSubmergeHoldTimers[4] = {0x80, 0x60, 0x40, 0};
+const s32 gSandWormBlueShellEmitterOffsetX[2] = {-32768, 0x8000};
+const s32 gSandWormGiantEmitterOffsetX[2] = {0x8000, -32768};
+const u8 gSandWormRiseChoiceAboveLevel1[8] = {2, 1, 0, 2, 1, 0, 2, 1};
+const s32 gSandWormKnockBackX[2] = {0x2000, -8192};
+const s32 gSandWormStopThenSubmergeVelocityX[2] = {0x4000, -16384};
+const u8 gSandWormRiseChoiceLevel1[8] = {2, 1, 0, 2, 1, 0, 2, 1};
+const Vec3 gSandWormFirstPartNodeOffset = {0xa000, 0x2000, 0};
+const Vec3 gSandWormFourthPartNodeOffset = {0xa000, 0x2000, 0};
+const Vec3 gSandWormSecondPartNodeOffset = {0xa000, 0x2000, 0};
+const Vec3 gSandWormAimNodeOffset = {0xa000, 0x2000, 0};
+const s32 gSandWormScoreByDamageLevel[3] = {4, 5, 6};
+const Vec3 gSandWormThirdPartNodeOffset = {0xa000, 0x2000, 0};
+const ColliderParams gSandWormColliderParams = {0, 0, 0, 0, 4, 0, 0x93, 0xfffe, 0, ResolveEnemyOrPlayerContact};
 
 static inline BOOL func_ov016_02132960_inline(s32 a, s32 b) {
     return a == b;
@@ -87,7 +87,7 @@ BOOL SandWorm::SetCurrentFunc(SandWormFn *newFuncEntry) {
 
 void SandWorm::AdvanceCurrentFuncOrDefault() {
     if (mCurrentFuncEntry == 0) {
-        SetCurrentFunc(&data_ov016_02133bd0);
+        SetCurrentFunc(&gSandWormUntilFlagFuncEntry);
     }
     (this->*(*mCurrentFuncEntry))();
 }
@@ -110,7 +110,7 @@ void SandWorm::UpdateFlash() {
 
 BOOL SandWorm::StartHurtOrDefeat(s32 a) {
     if (mDamage >= 0x96) {
-        SetCurrentFunc(&data_ov016_02133bc8);
+        SetCurrentFunc(&gSandWormDefeatFuncEntry);
         s32 d = mAimNodePos.y - mPos.y;
         if (d < 0) {
             d = -d;
@@ -124,7 +124,7 @@ BOOL SandWorm::StartHurtOrDefeat(s32 a) {
         return 1;
     }
     if (a == 0) {
-        SetCurrentFunc(&data_ov016_02133c08);
+        SetCurrentFunc(&gSandWormFallToHiddenFuncEntry);
         mIsFogEnabled = 1;
         mFlashToggle = 0;
         mFlashIntervalTimer = 0;
@@ -143,7 +143,7 @@ void SandWorm::DamageOrKnockBackPlayer(SlotPlayer *b) {
         }
         u8 i = GetNearestHorizontalSignBit(this, &mPos);
         PlaneVector v;
-        v.mX = data_ov016_02133724[i];
+        v.mX = gSandWormKnockBackX[i];
         v.mY = 0x2000;
         b->KnockBackOrNudgeLight(&v);
         mKnockBackTimer = 10;
@@ -152,7 +152,7 @@ void SandWorm::DamageOrKnockBackPlayer(SlotPlayer *b) {
         w.x = s->x;
         w.y = s->y;
         w.z = s->z;
-        w.x = w.x + data_ov016_0213373c[i];
+        w.x = w.x + gSandWormBlueShellEmitterOffsetX[i];
         w.y = w.y + 0x8000;
         w.z = 0x200000;
         CreateEmitterAt(0x56, &w);
@@ -231,7 +231,7 @@ void SandWorm::ReactToStomp() {
             d = -d;
         }
         AddScoreAtOffsetUnlessTwoSlots(6, 0, d + 0x18000, mOwnerSlot);
-        SetCurrentFunc(&data_ov016_02133bc0);
+        SetCurrentFunc(&gSandWormSquashFuncEntry);
         AddGaugeValueClamped(mOwnerSlot, 10);
         StartSoundId(SE_EMY_BOSS_FUMARE, &mPos);
         Vector w(mPos);
@@ -243,27 +243,28 @@ void SandWorm::ReactToStomp() {
         CreateSecondEmitterAt(0x1a, w);
     } else if (mGiantContactResult == 2) {
         mGiantContactResult = 0;
-        SetCurrentFunc(&data_ov016_02133bd8);
+        SetCurrentFunc(&gSandWormStopThenSubmergeFuncEntry);
         u8 i = GetNearestHorizontalSignBit(this, &mPos);
         Vector v;
         s32 e = mAimNodePos.y - 0x10000;
-        v.x = mAimNodePos.x + data_ov016_02133734[i];
+        v.x = mAimNodePos.x + gSandWormGiantEmitterOffsetX[i];
         v.y = e;
         v.z = 0x200000;
         CreateSecondEmitterAt(0xe, v);
         CreateSecondEmitterAt(0xf, v);
         CreateSecondEmitterAt(0x10, v);
         PlaneVector w;
-        w.mX = data_ov016_02133724[i];
+        w.mX = gSandWormKnockBackX[i];
         w.mY = 0x2000;
         GetObjectBySlot(gCurrentSlot)->KnockBackOrNudgeLight(&w);
-        mVelocity.x = data_ov016_0213371c[i ^ 1];
+        mVelocity.x = gSandWormStopThenSubmergeVelocityX[i ^ 1];
     } else {
         SlotPlayer *p = GetObjectBySlot(mStomperSlot);
         Vector *t = &p->mPos;
         Vector v((const Vec3 *) &t->x);
         v = v;
-        if (func_ov016_02132960_inline((s32) mCurrentFuncEntry, (s32) &data_ov016_02133c40) && mRiseTimer != 0) {
+        if (func_ov016_02132960_inline((s32) mCurrentFuncEntry, (s32) &gSandWormRisePartialFuncEntry) &&
+            mRiseTimer != 0) {
             p->EnterDefaultAction();
             p->TryJumpWithSpeed(p->mPowerRecord->mJumpSpeed + 0x580, 0, 1, 1, 0);
             s32 x = p->mMoveSpeed >> 2;
@@ -296,7 +297,7 @@ void SandWorm::ReactToStomp() {
             if (d < 0) {
                 d = -d;
             }
-            AddScoreAtOffsetUnlessTwoSlots(data_ov016_02133774[n], 0, d + 0x18000, mOwnerSlot);
+            AddScoreAtOffsetUnlessTwoSlots(gSandWormScoreByDamageLevel[n], 0, d + 0x18000, mOwnerSlot);
         }
         mStompCount++;
     }
@@ -308,7 +309,7 @@ void SandWorm::ReactToPowerThreeContact() {}
 
 void SandWorm::ReactToGroundPoundDive() {
     u32 a;
-    if (func_ov016_02132960_inline((s32) mCurrentFuncEntry, (s32) (&data_ov016_02133c10))) {
+    if (func_ov016_02132960_inline((s32) mCurrentFuncEntry, (s32) (&gSandWormCarryPlayerDownFuncEntry))) {
         return;
     }
     SlotPlayer *p = GetObjectBySlot(gCurrentSlot);
@@ -341,7 +342,7 @@ void SandWorm::ReactToGroundPoundDive() {
             d = -d;
         }
         AddScoreAtOffsetUnlessTwoSlots(6, 0, d + 0x18000, mOwnerSlot);
-        SetCurrentFunc(&data_ov016_02133bc0);
+        SetCurrentFunc(&gSandWormSquashFuncEntry);
         return;
     }
     if (func_ov016_02132960_inline(s, 4) || func_ov016_02132960_inline(s, 0)) {
@@ -369,7 +370,7 @@ void SandWorm::ReactToGroundPoundDive() {
         mDamage += 0x4b;
     }
     if (mDamage >= 0x96) {
-        SetCurrentFunc(&data_ov016_02133bc8);
+        SetCurrentFunc(&gSandWormDefeatFuncEntry);
         s32 d = mAimNodePos.y - mPos.y;
         if (d < 0) {
             d = -d;
@@ -386,7 +387,7 @@ void SandWorm::ReactToGroundPoundDive() {
         mGrabbedVelocityY = r->mVelocity.y;
         mGrabbedPosY = v.y;
         r->TryEnterInertAction(1);
-        SetCurrentFunc(&data_ov016_02133c10);
+        SetCurrentFunc(&gSandWormCarryPlayerDownFuncEntry);
         mIsFogEnabled = 1;
         mFlashToggle = 0;
         mFlashIntervalTimer = 0;
@@ -423,13 +424,13 @@ void SandWorm::ReactToPlayerAttack() {}
 void SandWorm::ReactToEnemyContact() {}
 
 void SandWorm::ReactToBlueShellSlide() {
-    SetCurrentFunc(&data_ov016_02133bd8);
+    SetCurrentFunc(&gSandWormStopThenSubmergeFuncEntry);
     u8 i = GetNearestHorizontalSignBit(this, &mPos);
     PlaneVector v;
-    v.mX = data_ov016_02133724[i];
+    v.mX = gSandWormKnockBackX[i];
     v.mY = 0x2000;
     GetObjectBySlot(gCurrentSlot)->KnockBackOrNudgeLight(&v);
-    mVelocity.x = data_ov016_0213371c[i ^ 1];
+    mVelocity.x = gSandWormStopThenSubmergeVelocityX[i ^ 1];
     StartSoundId(SE_EMY_BOSS_DAMAGE, &mPos);
     s32 n = GetDamageLevel();
     mDamage += 0x32;
@@ -438,7 +439,7 @@ void SandWorm::ReactToBlueShellSlide() {
         if (d < 0) {
             d = -d;
         }
-        AddScoreAtOffsetUnlessTwoSlots(data_ov016_02133774[n], 0, d + 0x18000, mOwnerSlot);
+        AddScoreAtOffsetUnlessTwoSlots(gSandWormScoreByDamageLevel[n], 0, d + 0x18000, mOwnerSlot);
     } else {
         StartSoundId(SE_EMY_KAME_KERU, &mPos);
     }
@@ -572,18 +573,18 @@ void SandWorm::UpdateOscillation() {
 
 BOOL SandWorm::TryFinishFlipRotation() {
     if (mFacing != 0) {
-        mFlipRotation += data_ov016_021336f0[mFlipDirectionIndex];
+        mFlipRotation += gSandWormFlipPerCallFacingNonZero[mFlipDirectionIndex];
         s16 v = mFlipRotation;
-        if (data_ov016_021336ec[1] <= v || v <= data_ov016_021336ec[0]) {
-            mFlipRotation = data_ov016_021336ec[mFlipDirectionIndex];
+        if (gSandWormFlipLimitFacingNonZero[1] <= v || v <= gSandWormFlipLimitFacingNonZero[0]) {
+            mFlipRotation = gSandWormFlipLimitFacingNonZero[mFlipDirectionIndex];
             return 1;
         }
         return 0;
     }
-    mFlipRotation += data_ov016_021336f8[mFlipDirectionIndex];
+    mFlipRotation += gSandWormFlipPerCallFacingZero[mFlipDirectionIndex];
     s16 v = mFlipRotation;
-    if (data_ov016_021336f4[0] <= v || v <= data_ov016_021336f4[1]) {
-        mFlipRotation = data_ov016_021336f4[mFlipDirectionIndex];
+    if (gSandWormFlipLimitFacingZero[0] <= v || v <= gSandWormFlipLimitFacingZero[1]) {
+        mFlipRotation = gSandWormFlipLimitFacingZero[mFlipDirectionIndex];
         return 1;
     }
     return 0;
@@ -599,7 +600,7 @@ BOOL SandWorm::AdvanceUntilFlag() {
         mVelocity.z = z;
     } else if (s != -1) {
         if ((gFlags & ((u64) 1 << (mFirstFlagHandle - 1))) != 0) {
-            SetCurrentFunc(&data_ov016_02133be8);
+            SetCurrentFunc(&gSandWormIntroRiseFuncEntry);
             StartShakeOnMatchingSlots(7, mContainingRectId);
             mUnk_94c = 1;
             s16 h = (u16) ((mHomePos.x - 0x20000) >> 12);
@@ -640,7 +641,7 @@ BOOL SandWorm::AdvanceIntroRise() {
             if (mModel.mFrameIndexCounter.IsAtEnd() != 0 && f != 0) {
                 ClearShakesWrapper();
                 mUnk_94c = 0;
-                SetCurrentFunc(&data_ov016_02133c00);
+                SetCurrentFunc(&gSandWormIntroEndFuncEntry);
             }
             mModel.mFrameIndexCounter.AdvanceFrame();
         } else if (mHandlerTimer <= 0x20) {
@@ -668,7 +669,7 @@ BOOL SandWorm::AdvanceIntroEnd() {
             mHandlerTimer--;
         } else {
             mAttackTableIndex = ((AdvanceRandomAndSetCaller() & 0x7fff) * 6) >> 15;
-            SetCurrentFunc(&data_ov016_02133c28);
+            SetCurrentFunc(&gSandWormAimAndShootFuncEntry);
         }
         mModel.mFrameIndexCounter.AdvanceFrame();
     }
@@ -739,9 +740,9 @@ BOOL SandWorm::AdvanceRelocateWhileHidden() {
             if (n != 0) {
                 u8 x;
                 if (n == 1) {
-                    x = data_ov016_02133714[mAttackTableIndex];
+                    x = gSandWormRiseChoiceLevel1[mAttackTableIndex];
                 } else {
-                    x = data_ov016_0213372c[mAttackTableIndex];
+                    x = gSandWormRiseChoiceAboveLevel1[mAttackTableIndex];
                 }
                 mAttackTableIndex++;
                 if (mAttackTableIndex >= 6) {
@@ -749,7 +750,7 @@ BOOL SandWorm::AdvanceRelocateWhileHidden() {
                 }
                 if (x == 0) {
                     mTimedFullRise = 1;
-                    SetCurrentFunc(&data_ov016_02133c30);
+                    SetCurrentFunc(&gSandWormRiseFullFuncEntry);
                     AddPartColliders();
                     mRiseTimer = 10;
                     f = 1;
@@ -760,7 +761,7 @@ BOOL SandWorm::AdvanceRelocateWhileHidden() {
                 }
             }
             if (f == 0) {
-                SetCurrentFunc(&data_ov016_02133c40);
+                SetCurrentFunc(&gSandWormRisePartialFuncEntry);
             }
             StartShakeOnMatchingSlots(7, mContainingRectId);
             mUnk_94c = 1;
@@ -808,7 +809,7 @@ BOOL SandWorm::AdvanceRisePartial() {
                 }
             }
             if (mModel.mFrameIndexCounter.IsAtEnd() != 0 && f != 0) {
-                SetCurrentFunc(&data_ov016_02133c38);
+                SetCurrentFunc(&gSandWormPartialRiseHoldFuncEntry);
             }
             mModel.mFrameIndexCounter.AdvanceFrame();
         } else {
@@ -825,7 +826,7 @@ BOOL SandWorm::AdvancePartialRiseHold() {
         s32 z = 0;
         mModel.StartAnimation(z, z, 0x800, z);
         s32 i = GetDamageLevel();
-        mHandlerTimer = data_ov016_021336fc[i];
+        mHandlerTimer = gSandWormPartialRiseHoldTimers[i];
         if (mFacing != GetNearestHorizontalSignBit(this, &mPos)) {
             mFlipping = 1;
             mFlipRotationCount = 0;
@@ -835,7 +836,7 @@ BOOL SandWorm::AdvancePartialRiseHold() {
             mFlipRotationOn = 1;
             mPartialRiseKind = 0;
         } else if (mPartialRiseKind != 0) {
-            mHandlerTimer = data_ov016_02133704[i];
+            mHandlerTimer = gSandWormPartialKindHoldTimers[i];
         }
         if (mFacing != 0) {
             mOscillationFrames = 0;
@@ -852,19 +853,19 @@ BOOL SandWorm::AdvancePartialRiseHold() {
         if (mHandlerTimer == 0 && mFlipping == 0) {
             mNodeRotationActive = 0;
             if (mPartialRiseKind == 1) {
-                SetCurrentFunc(&data_ov016_02133c18);
+                SetCurrentFunc(&gSandWormSubmergeFuncEntry);
             } else if (mPartialRiseKind == 2) {
                 if (mFacing == GetNearestHorizontalSignBit(this, &mPos)) {
-                    SetCurrentFunc(&data_ov016_02133c28);
+                    SetCurrentFunc(&gSandWormAimAndShootFuncEntry);
                 } else {
-                    SetCurrentFunc(&data_ov016_02133c18);
+                    SetCurrentFunc(&gSandWormSubmergeFuncEntry);
                 }
             } else {
                 if (mFacing == GetNearestHorizontalSignBit(this, &mPos)) {
                     mTimedFullRise = 0;
-                    SetCurrentFunc(&data_ov016_02133c30);
+                    SetCurrentFunc(&gSandWormRiseFullFuncEntry);
                 } else {
-                    SetCurrentFunc(&data_ov016_02133c18);
+                    SetCurrentFunc(&gSandWormSubmergeFuncEntry);
                 }
             }
         }
@@ -922,7 +923,7 @@ BOOL SandWorm::AdvanceRiseFull() {
                 }
             }
             if (mModel.mFrameIndexCounter.IsAtEnd() != 0 && f != 0) {
-                SetCurrentFunc(&data_ov016_02133c28);
+                SetCurrentFunc(&gSandWormAimAndShootFuncEntry);
             }
             Vector v(mPos);
             v.y = mHomePos.y - 0x8000;
@@ -977,7 +978,7 @@ BOOL SandWorm::AdvanceAimAndShoot() {
                     mAimAngle = t - 0x1000;
                 }
             } else {
-                SetCurrentFunc(&data_ov016_02133bf0);
+                SetCurrentFunc(&gHoldBeforeSubmergeFuncEntry);
                 mNodeRotationActive = 0;
                 mAimAngleStored = 0;
             }
@@ -995,7 +996,7 @@ BOOL SandWorm::AdvanceAimAndShoot() {
                 StartSoundId(SE_EMY_SB_SHOOT, &mPos);
             }
             if (mModel.mFrameIndexCounter.IsAtEnd() != 0) {
-                SetCurrentFunc(&data_ov016_02133bf0);
+                SetCurrentFunc(&gHoldBeforeSubmergeFuncEntry);
                 mNodeRotationActive = 0;
             }
             mModel.mFrameIndexCounter.AdvanceFrame();
@@ -1010,7 +1011,7 @@ BOOL SandWorm::AdvanceHoldBeforeSubmerge() {
         mCurrentFuncStep = s + 1;
         s32 z = 0;
         mModel.StartAnimation(z, z, 0x800, z);
-        mHandlerTimer = data_ov016_0213370c[GetDamageLevel()];
+        mHandlerTimer = gSandWormSubmergeHoldTimers[GetDamageLevel()];
     } else if (s != -1) {
         UpdateOscillation();
         AdvancePositionByAngle();
@@ -1018,7 +1019,7 @@ BOOL SandWorm::AdvanceHoldBeforeSubmerge() {
             mHandlerTimer--;
         } else {
             mVelocity.x = 0;
-            SetCurrentFunc(&data_ov016_02133c18);
+            SetCurrentFunc(&gSandWormSubmergeFuncEntry);
         }
         mModel.mFrameIndexCounter.AdvanceFrame();
     }
@@ -1053,7 +1054,7 @@ BOOL SandWorm::AdvanceSubmerge() {
                 ClearShakesWrapper();
                 mUnk_94c = 0;
             }
-            SetCurrentFunc(&data_ov016_02133be0);
+            SetCurrentFunc(&gRelocateWhileHiddenFuncEntry);
         }
         mModel.mFrameIndexCounter.AdvanceFrame();
     }
@@ -1091,7 +1092,7 @@ BOOL SandWorm::AdvanceFallToHidden() {
             f = 1;
         }
         if (mModel.mFrameIndexCounter.IsAtEnd() != 0 && f != 0) {
-            SetCurrentFunc(&data_ov016_02133be0);
+            SetCurrentFunc(&gRelocateWhileHiddenFuncEntry);
         }
         mModel.mFrameIndexCounter.AdvanceFrame();
     }
@@ -1132,7 +1133,7 @@ BOOL SandWorm::AdvanceCarryPlayerDown() {
         }
         s32 r = (mModel.mFrameIndexCounter.mFramePosition + 0x1000) & -0x1000;
         if (r == 0xf000) {
-            SetCurrentFunc(&data_ov016_02133c20);
+            SetCurrentFunc(&gSandWormThrowPlayerAwayFuncEntry);
         }
         mModel.mFrameIndexCounter.AdvanceFrame();
     }
@@ -1193,7 +1194,7 @@ BOOL SandWorm::AdvanceThrowPlayerAway() {
         AdvancePositionByAngle();
         if (mModel.mFrameIndexCounter.IsAtEnd() != 0 && f != 0) {
             mVelocity.x = 0;
-            SetCurrentFunc(&data_ov016_02133c18);
+            SetCurrentFunc(&gSandWormSubmergeFuncEntry);
         }
         mModel.mFrameIndexCounter.AdvanceFrame();
     }
@@ -1220,7 +1221,7 @@ BOOL SandWorm::AdvanceStopThenSubmerge() {
             mPos.x = b;
         }
         if (mTargetVelocity.x == mVelocity.x) {
-            SetCurrentFunc(&data_ov016_02133c18);
+            SetCurrentFunc(&gSandWormSubmergeFuncEntry);
         }
         mModel.mFrameIndexCounter.AdvanceFrame();
     }
@@ -1278,7 +1279,7 @@ BOOL SandWorm::AdvanceSquash() {
                 mScale.x = 0x1000;
                 mScale.y = 0x1000;
                 mScale.z = 0x1000;
-                SetCurrentFunc(&data_ov016_02133bc8);
+                SetCurrentFunc(&gSandWormDefeatFuncEntry);
                 RemovePartColliders();
             }
         }
@@ -1300,7 +1301,7 @@ void SandWorm::StartSoundAtFrame() {
     if (r == 0x41000) {
         i = 1;
     }
-    StartSoundIdWithVolume(SE_EMY_ELCJ_DOWN_2, &mPos, data_ov016_021336e8[i]);
+    StartSoundIdWithVolume(SE_EMY_ELCJ_DOWN_2, &mPos, gSandWormSoundVolumes[i]);
 }
 
 BOOL SandWorm::AdvanceDefeat() {
@@ -1338,7 +1339,7 @@ BOOL SandWorm::AdvanceDefeat() {
         }
         StartSoundAtFrame();
         if (r >= 0x40000 && f != 0) {
-            SetCurrentFunc(&data_ov016_02133bf8);
+            SetCurrentFunc(&gSandWormDefeatFinishFuncEntry);
         }
         mModel.mFrameIndexCounter.AdvanceFrame();
     }
@@ -1558,7 +1559,7 @@ s32 SandWorm::TryInitOnCreate() {
     mColliderBounds[0].mUnk_04 = 0;
     mColliderBounds[0].mUnk_08 = 0x8000;
     mColliderBounds[0].mUnk_0c = 0x6000;
-    mCollider.SetupCollider(this, &data_ov016_0213378c, 0);
+    mCollider.SetupCollider(this, &gSandWormColliderParams, 0);
     mCollider.mParams.mOffsetX = mColliderBounds[0].mUnk_00;
     mCollider.mParams.mOffsetY = mColliderBounds[0].mUnk_04;
     mCollider.mParams.mHalfWidth = mColliderBounds[0].mUnk_08;
@@ -1568,7 +1569,7 @@ s32 SandWorm::TryInitOnCreate() {
     mColliderBounds[1].mUnk_04 = 0;
     mColliderBounds[1].mUnk_08 = 0x8000;
     mColliderBounds[1].mUnk_0c = 0x8000;
-    mFirstPartCollider.SetupCollider(this, &data_ov016_0213378c, 0);
+    mFirstPartCollider.SetupCollider(this, &gSandWormColliderParams, 0);
     mFirstPartCollider.mParams.mOffsetX = mColliderBounds[1].mUnk_00;
     mFirstPartCollider.mParams.mOffsetY = mColliderBounds[1].mUnk_04;
     mFirstPartCollider.mParams.mHalfWidth = mColliderBounds[1].mUnk_08;
@@ -1579,7 +1580,7 @@ s32 SandWorm::TryInitOnCreate() {
     mColliderBounds[2].mUnk_04 = 0;
     mColliderBounds[2].mUnk_08 = 0x8000;
     mColliderBounds[2].mUnk_0c = 0x8000;
-    mSecondPartCollider.SetupCollider(this, &data_ov016_0213378c, 0);
+    mSecondPartCollider.SetupCollider(this, &gSandWormColliderParams, 0);
     mSecondPartCollider.mParams.mOffsetX = mColliderBounds[2].mUnk_00;
     mSecondPartCollider.mParams.mOffsetY = mColliderBounds[2].mUnk_04;
     mSecondPartCollider.mParams.mHalfWidth = mColliderBounds[2].mUnk_08;
@@ -1590,7 +1591,7 @@ s32 SandWorm::TryInitOnCreate() {
     mColliderBounds[3].mUnk_04 = 0;
     mColliderBounds[3].mUnk_08 = 0x8000;
     mColliderBounds[3].mUnk_0c = 0x8000;
-    mThirdPartCollider.SetupCollider(this, &data_ov016_0213378c, 0);
+    mThirdPartCollider.SetupCollider(this, &gSandWormColliderParams, 0);
     mThirdPartCollider.mParams.mOffsetX = mColliderBounds[3].mUnk_00;
     mThirdPartCollider.mParams.mOffsetY = mColliderBounds[3].mUnk_04;
     mThirdPartCollider.mParams.mHalfWidth = mColliderBounds[3].mUnk_08;
@@ -1601,7 +1602,7 @@ s32 SandWorm::TryInitOnCreate() {
     mColliderBounds[4].mUnk_04 = 0;
     mColliderBounds[4].mUnk_08 = 0x8000;
     mColliderBounds[4].mUnk_0c = 0x8000;
-    mFourthPartCollider.SetupCollider(this, &data_ov016_0213378c, 0);
+    mFourthPartCollider.SetupCollider(this, &gSandWormColliderParams, 0);
     mFourthPartCollider.mParams.mOffsetX = mColliderBounds[4].mUnk_00;
     mFourthPartCollider.mParams.mOffsetY = mColliderBounds[4].mUnk_04;
     mFourthPartCollider.mParams.mHalfWidth = mColliderBounds[4].mUnk_08;
@@ -1615,7 +1616,7 @@ s32 SandWorm::TryInitOnCreate() {
     mViewBoundsSize.mX = 0x80;
     mViewBoundsSize.mY = 0x80;
     mPendingReactions = 1;
-    SetCurrentFunc(&data_ov016_02133bd0);
+    SetCurrentFunc(&gSandWormUntilFlagFuncEntry);
     return 1;
 }
 
@@ -1699,27 +1700,27 @@ void SandWorm::RefreshNodePositionsAfterDraw() {
     mGroundModel.DrawWithScale(&c);
     mModel.TryGetNodeMatrix(1, &m);
     {
-        Vec3 t = data_ov016_02133744;
+        Vec3 t = gSandWormFirstPartNodeOffset;
         MTX_MultVec43(&t, &m, &mFirstPartPos);
     }
     mModel.TryGetNodeMatrix(2, &m);
     {
-        Vec3 t = data_ov016_0213375c;
+        Vec3 t = gSandWormSecondPartNodeOffset;
         MTX_MultVec43(&t, &m, &mSecondPartPos);
     }
     mModel.TryGetNodeMatrix(3, &m);
     {
-        Vec3 t = data_ov016_02133780;
+        Vec3 t = gSandWormThirdPartNodeOffset;
         MTX_MultVec43(&t, &m, &mThirdPartPos);
     }
     mModel.TryGetNodeMatrix(4, &m);
     {
-        Vec3 t = data_ov016_02133750;
+        Vec3 t = gSandWormFourthPartNodeOffset;
         MTX_MultVec43(&t, &m, &mFourthPartPos);
     }
     mModel.TryGetNodeMatrix(6, &m);
     {
-        Vec3 t = data_ov016_02133768;
+        Vec3 t = gSandWormAimNodeOffset;
         MTX_MultVec43(&t, &m, &mAimNodePos);
     }
     mModel.TryGetNodePosition(8, &mShotNodePos);
@@ -1738,23 +1739,23 @@ s32 SandWorm::Release() {
 
 ProcessKindRecord gSandWormRecord = {{CreateSandWorm, 0x80, 0x92}, LoadSandWormFiles};
 
-SandWormFn data_ov016_02133bc0;
-SandWormFn data_ov016_02133c20;
-SandWormFn data_ov016_02133c28;
-SandWormFn data_ov016_02133c30;
-SandWormFn data_ov016_02133c38;
-SandWormFn data_ov016_02133c18;
-SandWormFn data_ov016_02133c10;
-SandWormFn data_ov016_02133c08;
-SandWormFn data_ov016_02133c00;
-SandWormFn data_ov016_02133bf8;
-SandWormFn data_ov016_02133bf0;
-SandWormFn data_ov016_02133be8;
-SandWormFn data_ov016_02133be0;
-SandWormFn data_ov016_02133bd8;
-SandWormFn data_ov016_02133c40;
-SandWormFn data_ov016_02133bd0;
-SandWormFn data_ov016_02133bc8;
+SandWormFn gSandWormSquashFuncEntry;
+SandWormFn gSandWormThrowPlayerAwayFuncEntry;
+SandWormFn gSandWormAimAndShootFuncEntry;
+SandWormFn gSandWormRiseFullFuncEntry;
+SandWormFn gSandWormPartialRiseHoldFuncEntry;
+SandWormFn gSandWormSubmergeFuncEntry;
+SandWormFn gSandWormCarryPlayerDownFuncEntry;
+SandWormFn gSandWormFallToHiddenFuncEntry;
+SandWormFn gSandWormIntroEndFuncEntry;
+SandWormFn gSandWormDefeatFinishFuncEntry;
+SandWormFn gHoldBeforeSubmergeFuncEntry;
+SandWormFn gSandWormIntroRiseFuncEntry;
+SandWormFn gRelocateWhileHiddenFuncEntry;
+SandWormFn gSandWormStopThenSubmergeFuncEntry;
+SandWormFn gSandWormRisePartialFuncEntry;
+SandWormFn gSandWormUntilFlagFuncEntry;
+SandWormFn gSandWormDefeatFuncEntry;
 
 static inline SandWormFn func_ov016_02130eb8_inline2() {
     return &SandWorm::AdvanceCarryPlayerDown;
@@ -1826,23 +1827,23 @@ static inline SandWormFn func_ov016_02131f74_inline2() {
 
 struct Init {
     Init() {
-        data_ov016_02133bd0 = func_ov016_021320d8_inline2();
-        data_ov016_02133be8 = func_ov016_02131f74_inline2();
-        data_ov016_02133c00 = func_ov016_02131e70_inline2();
-        data_ov016_02133be0 = func_ov016_02131b38_inline3();
-        data_ov016_02133c40 = func_ov016_0213198c_inline2();
-        data_ov016_02133c38 = func_ov016_0213173c_inline2();
-        data_ov016_02133c30 = func_ov016_02131560_inline2();
-        data_ov016_02133c28 = func_ov016_0213131c_inline2();
-        data_ov016_02133bf0 = func_ov016_02131258_inline2();
-        data_ov016_02133c18 = func_ov016_02131128_inline2();
-        data_ov016_02133c08 = func_ov016_02130ff4_inline2();
-        data_ov016_02133c10 = func_ov016_02130eb8_inline2();
-        data_ov016_02133c20 = func_ov016_02130d0c_inline2();
-        data_ov016_02133bd8 = func_ov016_02130c44_inline2();
-        data_ov016_02133bc0 = func_ov016_02130a1c_inline2();
-        data_ov016_02133bc8 = func_ov016_02130840_inline2();
-        data_ov016_02133bf8 = func_ov016_02130434_inline2();
+        gSandWormUntilFlagFuncEntry = func_ov016_021320d8_inline2();
+        gSandWormIntroRiseFuncEntry = func_ov016_02131f74_inline2();
+        gSandWormIntroEndFuncEntry = func_ov016_02131e70_inline2();
+        gRelocateWhileHiddenFuncEntry = func_ov016_02131b38_inline3();
+        gSandWormRisePartialFuncEntry = func_ov016_0213198c_inline2();
+        gSandWormPartialRiseHoldFuncEntry = func_ov016_0213173c_inline2();
+        gSandWormRiseFullFuncEntry = func_ov016_02131560_inline2();
+        gSandWormAimAndShootFuncEntry = func_ov016_0213131c_inline2();
+        gHoldBeforeSubmergeFuncEntry = func_ov016_02131258_inline2();
+        gSandWormSubmergeFuncEntry = func_ov016_02131128_inline2();
+        gSandWormFallToHiddenFuncEntry = func_ov016_02130ff4_inline2();
+        gSandWormCarryPlayerDownFuncEntry = func_ov016_02130eb8_inline2();
+        gSandWormThrowPlayerAwayFuncEntry = func_ov016_02130d0c_inline2();
+        gSandWormStopThenSubmergeFuncEntry = func_ov016_02130c44_inline2();
+        gSandWormSquashFuncEntry = func_ov016_02130a1c_inline2();
+        gSandWormDefeatFuncEntry = func_ov016_02130840_inline2();
+        gSandWormDefeatFinishFuncEntry = func_ov016_02130434_inline2();
     }
 };
 static Init sInit;

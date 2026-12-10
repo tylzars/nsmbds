@@ -267,7 +267,7 @@ BOOL TileClearSwitch::AdvanceClearTilesAndCameraByStep(s32 handlerArg) {
                         data_ov000_020cacf8 = -secondFocusPos.y;
                         gViewScrollMode = 2;
                         StartZoomChange(0x1000, 40, 0, 0);
-                        data_ov000_020ca8d0 = data_ov000_020ca8d0 | COURSE_SCENE_FLAG_COUNTER_OFFSET;
+                        gCourseSceneFlags = gCourseSceneFlags | COURSE_SCENE_FLAG_COUNTER_OFFSET;
                         mStepTimer = 60;
                         mTilesCleared = 0;
                         mStep = 50;
@@ -279,7 +279,7 @@ BOOL TileClearSwitch::AdvanceClearTilesAndCameraByStep(s32 handlerArg) {
                 if (mStepTimer == 0) {
                     if (mTilesCleared == 0) {
                         gCourseEndFlags = gCourseEndFlags | 0x4000000;
-                        data_ov000_020ca8d0 = data_ov000_020ca8d0 | COURSE_SCENE_FLAG_COUNTER_OFFSET;
+                        gCourseSceneFlags = gCourseSceneFlags | COURSE_SCENE_FLAG_COUNTER_OFFSET;
                     }
                     mStepTimer = 8;
                     u32 columnDone = 0;

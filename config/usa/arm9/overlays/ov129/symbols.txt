@@ -1955,10 +1955,10 @@ gGroupSpacingYByPlayerCount kind:data(any) addr:0x02115558
 gMultiAmountByRepeatKind kind:data(any) addr:0x02115564
 gChangeIconFileIds kind:data(any) addr:0x02115574
 gKonomamaIconFileIds kind:data(any) addr:0x02115584
-data_ov129_02115594 kind:data(any) addr:0x02115594
-data_ov129_021155a4 kind:data(any) addr:0x021155a4
-data_ov129_021155b4 kind:data(word[4]) addr:0x021155b4
-data_ov129_021155c4 kind:data(word[5]) addr:0x021155c4
+gInitialTopAmountFlags kind:data(any) addr:0x02115594
+gInitialRankMessageFlags kind:data(any) addr:0x021155a4
+gInitialWinnerFlags kind:data(word[4]) addr:0x021155b4
+gInitialDieOrder kind:data(word[5]) addr:0x021155c4
 gSuitOrderBySuit kind:data(any) addr:0x021155d8
 gOtherStartPosYByPlayerCount kind:data(any) addr:0x021155e0
 gOtherSpacingYByPlayerCount kind:data(word[3]) addr:0x021155ec

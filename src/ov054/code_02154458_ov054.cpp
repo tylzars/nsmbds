@@ -189,7 +189,7 @@ BOOL StarCoin::AdvanceRiseHoldAndFall() {
             bounds.mUnk_08 = mEndBoundsSize.mX << 11;
             bounds.mUnk_0c = 0x80000;
             if (IsVerticallyOutsideView(&mPos, &bounds, (s8) gCurrentSlot) != 0) {
-                data_ov000_020cc0b8 = gStarCoinBitByIndex[mCoinIndex];
+                gStarCoinPulseFlags = gStarCoinBitByIndex[mCoinIndex];
                 mIsNewlyCollected = 0;
                 this->RequestEnd();
             }
@@ -291,7 +291,7 @@ BOOL StarCoin::AdvanceNormalState() {
 
 s32 StarCoin::Release() {
     if (mIsNewlyCollected != 0) {
-        data_ov000_020cc0b8 = gStarCoinBitByIndex[mCoinIndex];
+        gStarCoinPulseFlags = gStarCoinBitByIndex[mCoinIndex];
     }
     return TRUE;
 }

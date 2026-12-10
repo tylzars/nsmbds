@@ -253,7 +253,7 @@ void FlagContactAndFallOnGiant(ObjRotCannon *column, SlotPlayer *touchingObject)
     if ((u8) (gExecuteBlockedMask & 4) != 0) {
         return;
     }
-    if ((data_ov000_020ca8d0 & 1) != 0) {
+    if ((gCourseSceneFlags & 1) != 0) {
         return;
     }
     BOOL isPlayer = touchingObject->mGroup == 1;
@@ -275,7 +275,7 @@ void func_ov042_0214b024(ObjRotCannon *column, SlotPlayer *touchingObject) {
     if ((u8) (gExecuteBlockedMask & 4) != 0) {
         return;
     }
-    if ((data_ov000_020ca8d0 & 1) != 0) {
+    if ((gCourseSceneFlags & 1) != 0) {
         return;
     }
     BOOL isPlayer = touchingObject->mGroup == 1;

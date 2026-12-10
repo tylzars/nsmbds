@@ -69,7 +69,7 @@ BOOL EntranceCollider::TryStartOnPlayerContact() {
             mStep = 2;
             contactSlotPlayer->StartBlockedWithAnimation(1);
             mGroupMask = mGroupMask & ~4;
-            data_ov000_020ca8d0 = data_ov000_020ca8d0 | 1;
+            gCourseSceneFlags = gCourseSceneFlags | 1;
             StartEntrance(mContactPlayer);
             return TRUE;
         }
@@ -82,7 +82,7 @@ BOOL EntranceCollider::TryStartOnPlayerContact() {
                 mContactPlayer = contactSlotPlayer;
                 contactSlotPlayer->StartBlockedWithAnimation(1);
                 mGroupMask = mGroupMask & ~4;
-                data_ov000_020ca8d0 = data_ov000_020ca8d0 | 1;
+                gCourseSceneFlags = gCourseSceneFlags | 1;
             }
         } else {
             if (mTimerKind == 0) {
@@ -92,7 +92,7 @@ BOOL EntranceCollider::TryStartOnPlayerContact() {
                 mContactPlayer = contactSlotPlayer;
                 contactSlotPlayer->StartBlockedWithAnimation(1);
                 mGroupMask = mGroupMask & ~4;
-                data_ov000_020ca8d0 = data_ov000_020ca8d0 | 1;
+                gCourseSceneFlags = gCourseSceneFlags | 1;
                 Vector *contactPlayerPos = &contactSlotPlayer->mPos;
                 Vector soundPos = *contactPlayerPos;
                 StartSoundIdStacked(SE_PLY_CHANGE_SMALL, &soundPos);

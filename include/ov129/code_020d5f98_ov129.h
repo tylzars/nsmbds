@@ -13,7 +13,7 @@ typedef struct Unk02115534 {
 
 extern const Unk02115534 gPayoutStartPosYByPlayerCount;
 extern const Unk02115534 gPayoutSpacingYByPlayerCount;
-extern const Unk021155c4 data_ov129_021155c4;
+extern const Unk021155c4 gInitialDieOrder;
 extern s32 gMultiValueWeights[];
 extern void **gMultiValueImageLists[];
 extern u16 gMultiDieImageIndices[];

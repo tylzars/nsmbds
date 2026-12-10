@@ -169,14 +169,14 @@ void CourseScene::InitUpperFileIdSetup() {
         gSlotViewVelocity[viewSlot].z = v14;
     }
     gTileMapView = (TileMapView *) CreateChildOrNullIfEndRequested(PROCESS_KIND_TILE_MAP_VIEW_PROCESS, this, 0, 0);
-    data_ov000_020ca8d0 &= ~COURSE_SCENE_FLAG_WRAP_LEVEL_1;
+    gCourseSceneFlags &= ~COURSE_SCENE_FLAG_WRAP_LEVEL_1;
     s32 wrapLevel = 0;
     if ((u8) (gCourseTables[0]->mBits & 0x20) != 0) {
         s32 v16 = gSlotRectLeftRightFixed[currentSlot][1] - 1;
         gWrapMask = v16;
         wrapLevel = 2;
         if (v16 == 0xfffff) {
-            data_ov000_020ca8d0 |= COURSE_SCENE_FLAG_WRAP_LEVEL_1;
+            gCourseSceneFlags |= COURSE_SCENE_FLAG_WRAP_LEVEL_1;
             v16 = 0;
             wrapLevel = 1;
         }
@@ -234,7 +234,7 @@ void CourseScene::InitUpperFileIdSetup() {
         TrySetTempoRatio(0x166);
     }
     gMenuSecondRowEnabled = 0;
-    data_ov000_020ca884 = 0;
+    gMenuIsPagePreselected = 0;
     gChoicePanel.HidePanel();
     gChoicePanel.CreateAlternateOptionTexts();
     gChoicePanel.SetupLinesLayout();

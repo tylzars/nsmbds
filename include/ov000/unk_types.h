@@ -29,7 +29,7 @@ typedef struct Unk020cac04 {
 } Unk020cac04;
 class WorldObject;
 
-extern PlaneVector data_ov000_020cc164[4];
+extern PlaneVector gBoxScaleByState[4];
 
 class WorldObject;
 class Collider;

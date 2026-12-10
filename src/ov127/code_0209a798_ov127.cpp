@@ -56,18 +56,53 @@ static inline TouchButtonFn DrawEntriesPulse_inline() {
 }
 
 OamSourceEntry *gKindEntryLists[47] = {
-    data_ov127_020b1d10[0], data_ov127_020b1d10[2], data_ov127_020b1f8c,    data_ov127_020b1fc8,
-    data_ov127_020b1fe4,    data_ov127_020b1fb0,    data_ov127_020b1fb8,    data_ov127_020b1fd0,
-    data_ov127_020b1f84,    data_ov127_020b1fec,    data_ov127_020b1fc0,    data_ov127_020b1fd8,
-    data_ov127_020b1f90,    data_ov127_020b1fbc,    data_ov127_020b1fcc,    data_ov127_020b1fdc,
-    data_ov127_020b1ff8,    data_ov127_020b2000,    data_ov127_020b1fe0,    data_ov127_020b1ff0,
-    data_ov127_020b1f94,    data_ov127_020b1fb4,    data_ov127_020b1fd4,    data_ov127_020b1fe8,
-    data_ov127_020b1fa0,    data_ov127_020b1ffc,    data_ov127_020b1f88,    data_ov127_020b1fc4,
-    data_ov127_020b2208[0], data_ov127_020b2208[1], data_ov127_020b2208[2], data_ov127_020b2208[3],
-    data_ov127_020b214c[0], data_ov127_020b214c[1], data_ov127_020b214c[2], data_ov127_020b214c[3],
-    data_ov127_020b214c[4], data_ov127_020b214c[5], data_ov127_020b214c[6], data_ov127_020b1fa4,
-    data_ov127_020b1f80,    data_ov127_020b1fa8,    data_ov127_020b1fac,    data_ov127_020b1ff4,
-    data_ov127_020b1f98,    data_ov127_020b1f9c,    data_ov127_020b22c8[0],
+    gButtonEntryLists[0],
+    gButtonEntryLists[2],
+    data_ov127_020b1f8c,
+    data_ov127_020b1fc8,
+    data_ov127_020b1fe4,
+    data_ov127_020b1fb0,
+    data_ov127_020b1fb8,
+    data_ov127_020b1fd0,
+    data_ov127_020b1f84,
+    data_ov127_020b1fec,
+    data_ov127_020b1fc0,
+    data_ov127_020b1fd8,
+    data_ov127_020b1f90,
+    data_ov127_020b1fbc,
+    data_ov127_020b1fcc,
+    data_ov127_020b1fdc,
+    data_ov127_020b1ff8,
+    data_ov127_020b2000,
+    data_ov127_020b1fe0,
+    data_ov127_020b1ff0,
+    data_ov127_020b1f94,
+    data_ov127_020b1fb4,
+    data_ov127_020b1fd4,
+    data_ov127_020b1fe8,
+    data_ov127_020b1fa0,
+    data_ov127_020b1ffc,
+    data_ov127_020b1f88,
+    data_ov127_020b1fc4,
+    gOwnParticipantEntryLists[0],
+    gOwnParticipantEntryLists[1],
+    gOwnParticipantEntryLists[2],
+    gOwnParticipantEntryLists[3],
+    gKindsAfterParticipantEntryLists[0],
+    gKindsAfterParticipantEntryLists[1],
+    gKindsAfterParticipantEntryLists[2],
+    gKindsAfterParticipantEntryLists[3],
+    gKindsAfterParticipantEntryLists[4],
+    gKindsAfterParticipantEntryLists[5],
+    gKindsAfterParticipantEntryLists[6],
+    data_ov127_020b1fa4,
+    data_ov127_020b1f80,
+    data_ov127_020b1fa8,
+    data_ov127_020b1fac,
+    data_ov127_020b1ff4,
+    data_ov127_020b1f98,
+    data_ov127_020b1f9c,
+    gPlayerEntryLists[0],
 };
 
 const u8 *gKindChars[47] = {data_ov130_021391cc,
@@ -98,17 +133,17 @@ const u8 *gKindChars[47] = {data_ov130_021391cc,
                             data_ov127_020a9f90,
                             data_ov127_020ab490,
                             data_ov127_020a92b8,
-                            data_ov127_020aa1f8,
-                            data_ov127_020aa1f8,
-                            data_ov127_020aa1f8,
-                            data_ov127_020aa1f8,
-                            data_ov127_020ab14c,
-                            data_ov127_020ab14c,
-                            data_ov127_020ab14c,
-                            data_ov127_020ab14c,
-                            data_ov127_020ab14c,
-                            data_ov127_020ab14c,
-                            data_ov127_020ab14c,
+                            gParticipantKindChars,
+                            gParticipantKindChars,
+                            gParticipantKindChars,
+                            gParticipantKindChars,
+                            gKindsAfterParticipantChars,
+                            gKindsAfterParticipantChars,
+                            gKindsAfterParticipantChars,
+                            gKindsAfterParticipantChars,
+                            gKindsAfterParticipantChars,
+                            gKindsAfterParticipantChars,
+                            gKindsAfterParticipantChars,
                             data_ov127_020a9964,
                             data_ov127_020a978c,
                             data_ov127_020a9b48,
@@ -254,10 +289,10 @@ void Particle::DrawByKind() {
 
 void Particle::DrawEntryByTimer() {
     static void *entryLists[16] = {
-        data_ov127_020b1cfc[0], data_ov127_020b1cfc[0], data_ov127_020b1cfc[0], data_ov127_020b1cfc[0],
-        data_ov127_020b1cfc[0], data_ov127_020b1cfc[4], data_ov127_020b1cfc[4], data_ov127_020b1cfc[3],
-        data_ov127_020b1cfc[2], data_ov127_020b1cfc[1], data_ov127_020b1cfc[2], data_ov127_020b1cfc[2],
-        data_ov127_020b1cfc[3], data_ov127_020b1cfc[4], data_ov127_020b1cfc[4], data_ov127_020b1cfc[0],
+        gParticleEntryLists[0], gParticleEntryLists[0], gParticleEntryLists[0], gParticleEntryLists[0],
+        gParticleEntryLists[0], gParticleEntryLists[4], gParticleEntryLists[4], gParticleEntryLists[3],
+        gParticleEntryLists[2], gParticleEntryLists[1], gParticleEntryLists[2], gParticleEntryLists[2],
+        gParticleEntryLists[3], gParticleEntryLists[4], gParticleEntryLists[4], gParticleEntryLists[0],
     };
     DrawEntryOnScreenWithNullMatrix(entryLists[mTimer & 15], mPos.mX >> 12, mPos.mY >> 12, -1, -1);
 }
@@ -756,11 +791,11 @@ void TouchButton::AdvancePressedProgress() {
 }
 
 void TouchButton::DrawUnpressedEntry() {
-    DrawEntriesOnScreen(data_ov127_020b1d10[mKind == 0 ? 0 : 2], mPos.mUnk_00, mPos.mUnk_02, mScreen, mPriority);
+    DrawEntriesOnScreen(gButtonEntryLists[mKind == 0 ? 0 : 2], mPos.mUnk_00, mPos.mUnk_02, mScreen, mPriority);
 }
 
 void TouchButton::DrawPressedEntry() {
-    DrawEntriesOnScreen(data_ov127_020b1d10[mKind == 0 ? 1 : 3], mPos.mUnk_00, mPos.mUnk_02, mScreen, mPriority);
+    DrawEntriesOnScreen(gButtonEntryLists[mKind == 0 ? 1 : 3], mPos.mUnk_00, mPos.mUnk_02, mScreen, mPriority);
 }
 
 BOOL TouchButton::IsPressFinished() {
@@ -1125,10 +1160,10 @@ void TouchButton::DrawEntriesAndPlayerEntries() {
                     DrawEntriesOnScreen(&mEntries[entryOffset], a[1].mUnk_00 + entryColumn + 41, a[1].mUnk_02 - 16,
                                         mScreen, mPriority);
                     entryColumn += 16;
-                    entryOffset = entryOffset + mUnk_3a;
+                    entryOffset = entryOffset + mAfterPlayerEntryCount;
                 } else if (playerCount > 2 && playerCount != placedCount) {
-                    DrawEntriesOnScreen(&mEntries[mUnk_3c], a[1].mUnk_00 + entryColumn + 32, a[1].mUnk_02 - 10, mScreen,
-                                        mPriority);
+                    DrawEntriesOnScreen(&mEntries[mTrailingEntryIndex], a[1].mUnk_00 + entryColumn + 32,
+                                        a[1].mUnk_02 - 10, mScreen, mPriority);
                 }
             }
             entryColumn += 64;
@@ -1341,10 +1376,10 @@ void TouchButton::Open(s32 kind, s32 column, s32 row, s32 screen, s32 priority, 
         i = mKind - 28;
         if (i == gOwnParticipantIndex) {
             StartSound2(NCS_SE_VS_PLAYER_YOU);
-            entryList = data_ov127_020b2208[i];
+            entryList = gOwnParticipantEntryLists[i];
         } else {
             StartSound2(NCS_SE_VS_PLAYER_OTHERS);
-            entryList = data_ov127_020b2218[i];
+            entryList = gOtherParticipantEntryLists[i];
         }
     } else if (mKind == 21) {
         StartSound2(NCS_SE_VS_PLAYER_PASS);
@@ -1380,7 +1415,7 @@ void TouchButton::Open(s32 kind, s32 column, s32 row, s32 screen, s32 priority, 
         s32 playerCount = 0;
         s32 placedCount = 0;
         s16 entryOffset;
-        OamSourceEntry **playerLists = data_ov127_020b22c8;
+        OamSourceEntry **playerLists = gPlayerEntryLists;
 
         mDrawFunc = DrawEntriesAndPlayerEntries_inline();
         for (i = 0; i < 4; i++) {
@@ -1401,8 +1436,9 @@ void TouchButton::Open(s32 kind, s32 column, s32 row, s32 screen, s32 priority, 
                 placedCount++;
                 entryOffset = entryOffset + mPlayerEntryCounts[i];
                 if (gRegionCode != 74 && playerCount - 1 == placedCount) {
-                    mUnk_3a = CopyEntriesWithTileOffset(playerLists[6], &mEntries[entryOffset], firstTile);
-                    entryOffset = entryOffset + mUnk_3a;
+                    mAfterPlayerEntryCount =
+                        CopyEntriesWithTileOffset(playerLists[6], &mEntries[entryOffset], firstTile);
+                    entryOffset = entryOffset + mAfterPlayerEntryCount;
                 }
             }
         }
@@ -1412,7 +1448,7 @@ void TouchButton::Open(s32 kind, s32 column, s32 row, s32 screen, s32 priority, 
         if (playerCount <= 2) {
             return;
         }
-        mUnk_3c = entryOffset;
+        mTrailingEntryIndex = entryOffset;
         CopyEntriesWithTileOffset(playerLists[7], &mEntries[entryOffset], firstTile);
     }
 }

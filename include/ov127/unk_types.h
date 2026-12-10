@@ -159,8 +159,8 @@ public:
     /* 28 */ s32 mProgressEnd;
     /* 2c */ s16 mEntryCount;
     /* 2e */ s16 mPlayerEntryCounts[6];
-    /* 3a */ s16 mUnk_3a;
-    /* 3c */ s16 mUnk_3c;
+    /* 3a */ s16 mAfterPlayerEntryCount;
+    /* 3c */ s16 mTrailingEntryIndex;
     /* 3e */ s16 mEntranceStyle;
     /* 40 */ s16 mFirstTileSlot;
     /* 42 */ u8 mIsShown;

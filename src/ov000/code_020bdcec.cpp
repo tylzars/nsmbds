@@ -130,8 +130,8 @@ static inline SubScreenPanelIndexFn func_ov000_020ca044_inline() {
     return &SubScreenPanel::EnterBoxGrowToNormalState;
 }
 
-s32 data_ov000_020cc0f0[2];
-extern "C" const u32 data_ov000_020c2d94[5] = {0x755, 0x757, 0x756, 0x758, 0x759};
+s32 gLastNonNegativeSlotProgress[2];
+extern "C" const u32 gSubScreenPanelBg3FileIds[5] = {0x755, 0x757, 0x756, 0x758, 0x759};
 u32 gBoxStateTimers[2];
 extern "C" const u16 data_ov000_020c2d70[6] = {0x1f, 0x1f, 0x1f, 0x1f, 0x1f, 0x0};
 extern "C" const s32 data_ov000_020c2dd4[6] = {0x2, 0x9, 0xc, 0xd, 0x10, 0x10};
@@ -142,8 +142,8 @@ static inline SubScreenPanelIndexFn func_ov000_020ca0f4_inline() {
 
 extern "C" const s32 data_ov000_020c2eb0[18] = {0x3, 0xa,  0xe,  0xf, 0x10, 0x10, 0x3,  0x8,  0xc,
                                                 0xe, 0x10, 0x10, 0x8, 0xe,  0xf,  0x10, 0x10, 0x10};
-u16 data_ov000_020cc0d0[2];
-u8 data_ov000_020cc0b4;
+u16 gBoxAngles[2];
+u8 gSubBg3ScreenIndex;
 u32 data_ov000_020ca01c[2] = {0xe, 0x3};
 
 static inline SubScreenPanelIndexFn func_ov000_020ca0d4_inline() {
@@ -158,7 +158,7 @@ static inline SubScreenPanelIndexFn func_ov000_020ca0c4_inline() {
     return &SubScreenPanel::ResetBoxScale;
 }
 
-u8 data_ov000_020cc0b8;
+u8 gStarCoinPulseFlags;
 
 static inline SubScreenPanelIndexFn func_ov000_020ca0b4_inline() {
     return &SubScreenPanel::ResetBoxState;
@@ -192,7 +192,7 @@ static inline SubScreenPanelIndexFn func_ov000_020ca09c_inline() {
 }
 
 PlaneVector gBoxScales[2];
-PlaneVector data_ov000_020cc164[4] = {
+PlaneVector gBoxScaleByState[4] = {
     PlaneVector(0x1000, 0x1000),
     PlaneVector(0x10cc, 0xefe),
     PlaneVector(0x1199, 0xe66),
@@ -295,7 +295,7 @@ void SubScreenPanel::LoadSubScreenGraphics(s32 slot) {
                 LoadCompressedFileInto(FILE_UISTUDIO_D_2D_UI_O_1P_COURSEMAP_D_NSC_BIN, G2S_GetBG1ScrPtr());
             }
             LoadCompressedFileInto(FILE_UISTUDIO_D_2D_UI_O_1P_GAME_IN_D_NSC_BIN, G2S_GetBG2ScrPtr());
-            data_ov000_020cc0b4 = gSaveCache.mUnk_38;
+            gSubBg3ScreenIndex = gSaveCache.mUnk_38;
             LoadSubBg3Screen();
             paletteFile = LoadCompressedFileToHeap(0x753);
             GXS_LoadBGPltt(paletteFile, 0, 0x120);
@@ -332,7 +332,7 @@ void SubScreenPanel::LoadSubScreenGraphics(s32 slot) {
     randomValue = ((randomValue & 0x7fff) * 90) >> 15;
     gBoxStateTimers[slot] = randomValue;
     func_ov000_020a8de8_inline(gBoxScales[slot], 0x1000, 0x1000);
-    data_ov000_020cc0d0[slot] = 0;
+    gBoxAngles[slot] = 0;
     mHintTimer[slot] = 0;
     gBoxYOffsets[slot] = 0;
     mFallRate[slot] = 0;
@@ -347,11 +347,11 @@ void SubScreenPanel::LoadSubScreenGraphics(s32 slot) {
             mCollectiblePulseIndex[i] = k;
         }
     }
-    data_ov000_020cc0b8 = 0;
+    gStarCoinPulseFlags = 0;
     if (IsRememberedCourseCurrent() != 0) {
-        mUnk_73 = 2;
+        mRememberedMarkerState = 2;
     } else {
-        mUnk_73 = 0;
+        mRememberedMarkerState = 0;
     }
     data_ov000_020cc0d4 = 0;
     mButtonState[slot] = 0;
@@ -415,7 +415,7 @@ void SubScreenPanel::RefreshSlotPanel(s32 slot) {
         }
     }
     if (gSlotProgress[slot] >= 0) {
-        data_ov000_020cc0f0[slot] = gSlotProgress[slot];
+        gLastNonNegativeSlotProgress[slot] = gSlotProgress[slot];
     }
     AdvanceMarkerPulse();
     AdvanceBoxState(slot);
@@ -583,7 +583,7 @@ void SetSlotPowerAndStartBoxState(s32 slot, u32 storedPower) {
     gBoxStates[slot] = 8;
     func_ov000_020a8de8_inline(gBoxScales[slot], 0x1333 - gBoxStateTimers[slot] * 0x133,
                                0x1333 - gBoxStateTimers[slot] * 0x133);
-    data_ov000_020cc0d0[slot] = 0;
+    gBoxAngles[slot] = 0;
     gBoxYOffsets[slot] = 0;
     if (slot == gCurrentSlot) {
         StartSoundId(SE_SYS_STOCK_ITEM, 0);
@@ -723,11 +723,11 @@ void SubScreenPanel::RefreshBoxScaleFromTable(s32 slot) {
     PlaneVector *scaleEntry;
 
     if (IsBoxActive(slot) == 0) {
-        gBoxScales[slot].mX = data_ov000_020cc164[0].mX;
-        gBoxScales[slot].mY = (s32) data_ov000_020cc164[0].mY;
+        gBoxScales[slot].mX = gBoxScaleByState[0].mX;
+        gBoxScales[slot].mY = (s32) gBoxScaleByState[0].mY;
         return;
     }
-    scaleEntry = &data_ov000_020cc164[gBoxStates[slot]];
+    scaleEntry = &gBoxScaleByState[gBoxStates[slot]];
     gBoxScales[slot].mX = scaleEntry->mX;
     gBoxScales[slot].mY = (s32) scaleEntry->mY;
 }
@@ -759,7 +759,7 @@ void SubScreenPanel::AdvanceBoxFall(s32 slot) {
     if (fallRate < 0) {
         fallRate = -fallRate;
     }
-    data_ov000_020cc0d0[slot] += fallRate * -0x600;
+    gBoxAngles[slot] += fallRate * -0x600;
     if (mFallRate[slot] > -16) {
         mFallRate[slot]--;
     }
@@ -797,7 +797,7 @@ void SubScreenPanel::StartHintAndEnterNextBoxState(s32 slot) {
 void SubScreenPanel::ResetBoxState(s32 slot) {
     gBoxStates[slot] = 0;
     gBoxStateTimers[slot] = ((AdvanceRandomAndSetCaller() & 0x7fff) * 41 >> 15) + 90;
-    data_ov000_020cc0d0[slot] = 0;
+    gBoxAngles[slot] = 0;
     gBoxYOffsets[slot] = 0;
     mFallRate[slot] = 0;
 }
@@ -826,8 +826,8 @@ void SubScreenPanel::CreateObjectAndResetBox(s32 slot) {
     createPos.y = mCreateY[slot];
     CreateWithStartValues(mCreateKind[slot], mCreateParam[slot], &createPos, 0, 0, 0);
     SetSlotStoredPower(slot, 0);
-    gBoxScales[slot].mX = data_ov000_020cc164[0].mX;
-    c = data_ov000_020cc164[0].mY;
+    gBoxScales[slot].mX = gBoxScaleByState[0].mX;
+    c = gBoxScaleByState[0].mY;
     c = (s32) c;
     a = c;
     a = (gBoxScales[slot].mY = a);
@@ -1009,7 +1009,7 @@ void SubScreenPanel::DrawAndAdvanceProgressMarkers() {
 
     markerMask = -1;
     if (gSlotProgress[0] < 0) {
-        slotMarkerX = data_ov000_020cc0f0[0] * 212 / 4096;
+        slotMarkerX = gLastNonNegativeSlotProgress[0] * 212 / 4096;
         markerMask = 24;
     } else {
         slotMarkerX = gSlotProgress[0] * 212 / 4096;
@@ -1028,7 +1028,7 @@ void SubScreenPanel::DrawAndAdvanceProgressMarkers() {
         return;
     }
     savedMarkerX = (s32) (gRememberedProgress * 212) / 4096;
-    switch (mUnk_73) {
+    switch (mRememberedMarkerState) {
         case 2:
             AddSubOamEntriesAtEntryPos(8, &data_ov054_0216f164, 0, 0, 0, 0, 0, 0, 0,
                                        savedMarkerX - gSubBgScrollHorizontal, 4);
@@ -1037,17 +1037,17 @@ void SubScreenPanel::DrawAndAdvanceProgressMarkers() {
             if (data_ov000_020cc0d4 == 0) {
                 return;
             }
-            mUnk_73 = 1;
+            mRememberedMarkerState = 1;
             mUnk_04 = -0x52000;
-            mUnk_0c = -0x52;
+            mRememberedMarkerOffsetY = -0x52;
             mUnk_08 = 0;
             mUnk_74 = 0;
             break;
         case 1:
             AddSubOamEntriesAtEntryPos(8, &data_ov054_0216f164, 0, 0, 0, 0, 0, 0, 0,
-                                       savedMarkerX - gSubBgScrollHorizontal, mUnk_0c);
+                                       savedMarkerX - gSubBgScrollHorizontal, mRememberedMarkerOffsetY);
             if (((Unk020bde4cA *) this)->func_ov000_020bde4c() != 0) {
-                mUnk_73 = 2;
+                mRememberedMarkerState = 2;
                 data_ov000_020cc0d4 = 0;
             }
             break;
@@ -1089,9 +1089,9 @@ void SubScreenPanel::DrawCollectiblesAndStartPulses() {
                                    -gSubBgScrollHorizontal, 0);
     }
     for (j = 0; j < 3; j++) {
-        if ((data_ov000_020cc0b8 & (1 << j)) != 0) {
+        if ((gStarCoinPulseFlags & (1 << j)) != 0) {
             mCollectiblePulseIndex[j] = 1;
-            data_ov000_020cc0b8 &= ~(1 << j);
+            gStarCoinPulseFlags &= ~(1 << j);
             StartSoundId(SE_OBJ_STORE_STAR_COIN, 0);
         }
     }
@@ -1137,7 +1137,7 @@ void SubScreenPanel::DrawBoxAndContent(s32 slot) {
     }
     if (mIsContentShown[slot] != 0 && (s32) gBoxYOffsets[slot] > -192) {
         AddSubOamEntriesAtEntryPos(data_ov000_020ca180[v3], data_ov000_020ca150[v3], 0, w, 0,
-                                   (s32) ((u8 *) gBoxScales + slotByteOffset), data_ov000_020cc0d0[slot], 0, 0, screenX,
+                                   (s32) ((u8 *) gBoxScales + slotByteOffset), gBoxAngles[slot], 0, 0, screenX,
                                    screenY + gBoxYOffsets[slot]);
     }
     e = func_020bd6b4_inline1();
@@ -1229,9 +1229,9 @@ void SubScreenPanel::AdvanceMosaicTransition() {
     static Unk020be378Fn v1[3] = {&SubScreenPanel::GrowMosaic, &SubScreenPanel::ReloadBg3ScreenAtFullMosaic,
                                   &SubScreenPanel::ShrinkMosaic};
 
-    if (data_ov000_020cc0b4 & 0x80) {
-        data_ov000_020cc0b4 &= 0x7f;
-        gSaveCache.mUnk_38 = data_ov000_020cc0b4;
+    if (gSubBg3ScreenIndex & 0x80) {
+        gSubBg3ScreenIndex &= 0x7f;
+        gSaveCache.mUnk_38 = gSubBg3ScreenIndex;
         mMosaicState = 1;
         mMosaicTimer = 1;
         mMosaicLevel = 0;
@@ -1286,7 +1286,7 @@ void SubScreenPanel::ShrinkMosaic() {
 }
 
 void SubScreenPanel::LoadSubBg3Screen() {
-    LoadCompressedFileInto(data_ov000_020c2d94[data_ov000_020cc0b4], G2S_GetBG3ScrPtr());
+    LoadCompressedFileInto(gSubScreenPanelBg3FileIds[gSubBg3ScreenIndex], G2S_GetBG3ScrPtr());
 }
 
 u32 SubScreenPanel::IsBoxActive(s32 slot) {
@@ -1376,8 +1376,9 @@ s32 Unk020bde4cA::func_ov000_020bde4c() {
     stepIndex = mUnk_08;
     stepSquared = stepIndex * stepIndex;
     multiplier = (mUnk_74 == 0) ? 1 : 5;
-    newValue = (mUnk_0c << 12) - multiplier * (stepIndex * data_ov000_020c2d88[mUnk_74] - stepSquared * 14);
-    mUnk_0c = newValue >> 12;
+    newValue =
+        (mRememberedMarkerOffsetY << 12) - multiplier * (stepIndex * data_ov000_020c2d88[mUnk_74] - stepSquared * 14);
+    mRememberedMarkerOffsetY = newValue >> 12;
     if (mUnk_74 >= 3) {
         return 1;
     }

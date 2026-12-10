@@ -4636,7 +4636,7 @@ void TileMapView::StartMirrorTransitionIfChanged(s32 slotIndex) {
         return;
     }
     mTrackedFlagValue = flagValue;
-    data_ov000_020ca8d0 |= COURSE_SCENE_FLAG_MIRROR_START;
+    gCourseSceneFlags |= COURSE_SCENE_FLAG_MIRROR_START;
     gMirrorTransitionState = 1;
     mMirrorCenterX = gSlotRectLeftRightFixed[slotIndex][0] +
                      ((gSlotRectLeftRightFixed[slotIndex][1] - gSlotRectLeftRightFixed[slotIndex][0]) >> 1);
@@ -5679,7 +5679,7 @@ void TileMapView::ApplyPendingScreenChanges() {
         p->RefreshBgScrollPositions(slotIndex);
         p->RefreshScaledScroll(slotIndex);
         WriteBgScrollRegisters();
-        data_ov000_020ca8d0 |= COURSE_SCENE_FLAG_MIRROR_END;
+        gCourseSceneFlags |= COURSE_SCENE_FLAG_MIRROR_END;
     }
     if (gRegionMovePending[slotIndex] != 0) {
         p->MovePlayerToRegionPart(slotIndex);

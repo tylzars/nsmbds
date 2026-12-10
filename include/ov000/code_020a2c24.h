@@ -16,7 +16,7 @@ typedef void (CourseScene::*Unk020a1d3cFn)();
 
 extern Unk020c6d44 gLinkPausePanelByPage[];
 extern Unk020c6d44 gPausePanelByPage[];
-extern OamSourceEntry *data_ov000_020c6db4[];
+extern OamSourceEntry *gCourseValueDigitEntryLists[];
 extern Unk020a1d3cFn gCourseSceneAdvanceHandlers[];
 extern Unk020a1d3cFn gCourseSceneDrawHandlers[];
 extern Vector gFingerTargetPos;

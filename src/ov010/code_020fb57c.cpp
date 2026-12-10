@@ -238,11 +238,11 @@ void RoundBanner::AdvanceStart() {
         return;
     }
     if (mStep == 4) {
-        if ((data_ov000_020ca8d0 & 0x4000) != 0 || func_ov010_020fc2b4_inline() != 0) {
+        if ((gCourseSceneFlags & 0x4000) != 0 || func_ov010_020fc2b4_inline() != 0) {
             gExecuteBlockedMask = 0;
         } else {
             gExecuteBlockedMask &= ~2;
-            data_ov000_020ca8d0 |= 0x2000;
+            gCourseSceneFlags |= 0x2000;
         }
         gTimeRemainingGateFlags &= ~1;
         mStep = 6;
