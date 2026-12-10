@@ -1969,7 +1969,7 @@ void TileMapView::AdvancePathOffsetHorizontal(s32 slot) {
         slot);
     gHorizontalScrolls[slot].mMainScroll = s;
     gLeftScrollBounds[slot] = s;
-    data_ov000_020cadec[slot] = s + 0x100000;
+    gRightScrollBounds[slot] = s + 0x100000;
     mPathScroll[slot].mHorizontalOffset = ApproachZero(mPathScroll[slot].mHorizontalOffset, 0x100);
 }
 
@@ -2147,7 +2147,7 @@ void TileMapView::AdvanceToNextPathPoint(Vector *a, s32 slot) {
                     *pointIndexPtr = 0;
                 }
                 gLeftScrollBounds[slot] = 0;
-                data_ov000_020cadec[slot] = 0;
+                gRightScrollBounds[slot] = 0;
                 StartScrollCatchUpAndClearOffsets(slot);
                 return;
 
@@ -2285,7 +2285,7 @@ void TileMapView::AdvancePathScroll(ViewTransform *viewTransform, Vector *b, Vec
         gPathScrollNextPointIndex[slot] = 0;
         gLeftScrollBounds[slot] = 0;
         gLeftBoundOverrides[slot] = 0;
-        data_ov000_020cadec[slot] = 0;
+        gRightScrollBounds[slot] = 0;
         data_ov000_020cade4[slot] = 0;
         StartScrollCatchUpAndClearOffsets(slot);
         return;
@@ -2323,7 +2323,7 @@ void TileMapView::AdvancePathScroll(ViewTransform *viewTransform, Vector *b, Vec
     gPathScrollNextPointIndex[slot] = 0;
     gLeftScrollBounds[slot] = 0;
     gLeftBoundOverrides[slot] = 0;
-    data_ov000_020cadec[slot] = 0;
+    gRightScrollBounds[slot] = 0;
     data_ov000_020cade4[slot] = 0;
     StartScrollCatchUpAndClearOffsets(slot);
 }
@@ -3898,7 +3898,7 @@ void TileMapView::UpdateScrollBounds(s32 xPosition, s32 yPosition, u32 slot, s32
     }
     data_ov000_020cadf4[slot] = steppedBound;
     if ((u8) (gCourseTables[0]->mBits & 0x20) == 0) {
-        data_ov000_020cadec[slot] = e - 0x1000;
+        gRightScrollBounds[slot] = e - 0x1000;
     }
     j = data_ov000_020cadc4[slot];
     k = data_ov000_020cadf4[slot];
@@ -5920,8 +5920,8 @@ void TileMapView::RefreshViewCenter(Vector *centerPos, u16 slotIndex) {
 
     if (gViewScrollMode != 0) {
         if (gViewScrollMode == 2) {
-            view->mCenterX = data_ov000_020cad14 >> 12;
-            view->mCenterY = data_ov000_020cacf8 >> 12;
+            view->mCenterX = gFocusCenterX >> 12;
+            view->mCenterY = gFocusCenterY >> 12;
             return;
         }
         d = data_ov000_020cadc4[slotIndex];
@@ -6117,7 +6117,7 @@ void TileMapView::RefreshScaledScroll(s32 slotIndex) {
             e = scaledLeft + gViewWidth[slotIndex];
             if (data_ov000_020cad9c[slotIndex] > e) {
                 scaledLeft = (e - 1) & -0x1000;
-                data_ov000_020cadec[slotIndex] = scaledLeft;
+                gRightScrollBounds[slotIndex] = scaledLeft;
                 data_ov000_020cade4[slotIndex] = scaledLeft;
             }
         } else if (scrollEdgeKind == 2) {
@@ -6492,7 +6492,7 @@ Vector gSlotViewCenterPos[2];
 u8 *gTileImageFileBuffer;
 volatile u16 gBg1LineScrollKinds[2];
 u8 gQuadGridValuesTilePairs[4] = {0x5e, 0x5a, 0x0, 0x0};
-s32 data_ov000_020cacf8;
+s32 gFocusCenterY;
 u16 data_ov000_020c7244[2] = {0xa, 0xa};
 u16 data_ov000_020cad24[2];
 s32 data_ov000_020cacf0;
@@ -6825,7 +6825,7 @@ TileMapViewIndexFn data_ov000_020caf80[6] = {
 s32 data_ov000_020cadc4[2];
 u8 *gBg2CharSourceBlock;
 s32 data_ov000_020cade4[2];
-s32 data_ov000_020cadec[2];
+s32 gRightScrollBounds[2];
 TileMapViewIndexFn data_ov000_020cafb0[6] = {
     data_ov000_020c7454_inline(), data_ov000_020c744c_inline(), data_ov000_020c7444_inline(),
     data_ov000_020c743c_inline(), data_ov000_020c7434_inline(), data_ov000_020c742c_inline(),
@@ -7563,7 +7563,7 @@ LineScrollRow gBg3LineScrollRowsKind7[1] = {
     {0x7fff, {}, 0x400, 0x2, {}},
 };
 u8 *gFileLoadBuffer = (u8 *) 0x06000000;
-s32 data_ov000_020cad14;
+s32 gFocusCenterX;
 u16 gFlaggedTileValueIndices[16] = {
     0x0, 0x0, 0x0, 0x0, 0x1, 0x1, 0x1, 0xa, 0xb, 0x0, 0x0, 0x0, 0xa, 0xa, 0xa, 0x0,
 };

@@ -134,7 +134,7 @@ u32 TileContact::RefreshTopContactFlags(u32 b) {
     mSlopeSideChangeFlags &= ~1;
     if (mTopBounds != NULL) {
         probeFlags = mTopBounds->mFlags;
-        if (data_ov000_020cab18 != 0) {
+        if (gIsTileProbeBitsMasked != 0) {
             probeFlags &= ~0x1800;
         }
         if (mPrevBestTileRank != 4) {

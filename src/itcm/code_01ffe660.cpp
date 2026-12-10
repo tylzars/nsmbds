@@ -24,7 +24,7 @@ u32 TileContact::RefreshSideContactFlags(u32 *velocityPtr, u32 extraFlags) {
     }
     if (mSideBounds != 0) {
         requestFlags = mSideBounds->mFlags | extraFlags;
-        if (data_ov000_020cab18 != 0) {
+        if (gIsTileProbeBitsMasked != 0) {
             requestFlags &= ~0x1800;
         }
         *(mSideTileRanks + side + 2) = mSideTileRanks[side];

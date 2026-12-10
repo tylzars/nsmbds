@@ -29,7 +29,7 @@ class PlaneVector;
 typedef u32 (TileContact::*Unk020a8d20Fn)();
 typedef void (TileContact::*TileContactVoidNoArgFn)();
 
-extern s32 data_ov000_020cab18;
+extern s32 gIsTileProbeBitsMasked;
 extern Unk020cac04Fn gFindTopContactsFunc;
 extern Unk020a94c8Fn gFindSideContactsFunc;
 extern Unk020cac04Fn gFindUndersideContactsFunc;

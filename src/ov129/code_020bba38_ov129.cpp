@@ -10,7 +10,7 @@
 
 s32 gHighestTally;
 LivePool *gLivePool;
-s32 data_ov129_021219b4;
+s32 gConfirmedCount;
 s32 gTallyTotal;
 s32 data_ov129_021219b8[4];
 PlayerCounter *gPlayerCounters[4];
@@ -29,7 +29,7 @@ void PlayerCounter::DrawMarkerAmountAndTally() {
         DrawEntryByIndex(mPlayerIndex, markerDrawX, markerDrawY, mLayer, -1);
     }
     if (mIsTouchEnabled != 0 && mHasGivenUp == 0 && mPlayerIndex == gOwnParticipantIndex) {
-        if (data_ov129_021219b4 < gPresentParticipantCount && gHighestTally < mTally + mAmount &&
+        if (gConfirmedCount < gPresentParticipantCount && gHighestTally < mTally + mAmount &&
             mRaiseCount < mRaiseLimit) {
             PlaneVector touchPos = GetTouchPos();
             s32 touchDrawY;

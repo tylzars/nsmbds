@@ -165,7 +165,7 @@ void UnkStruct_020d917c::ResetForStartCode(s32 startCode) {
     ResetDeckMasks(5);
     gTallyTotal = 0;
     gHighestTally = 0;
-    data_ov129_021219b4 = 0;
+    gConfirmedCount = 0;
     mTokenPool.ClearSlots();
     Unk0211554c startPosYByCount = gOtherStartPosYByPlayerCount;
     Unk0211554c spacingYByCount = gOtherSpacingYByPlayerCount;

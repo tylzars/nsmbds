@@ -138,13 +138,13 @@ void SledgeBros::CaptureSlot(s32 slotIndex) {
 
 void SledgeBros::ClearCapturedSlots() {
     if (mCapturedSlots[0] >= 0) {
-        (GetObjectBySlot(mCapturedSlots[0]))->func_ov011_0212bbcc();
+        (GetObjectBySlot(mCapturedSlots[0]))->ClearEShockFlag();
         mCapturedSlots[0] = -1;
     }
     if (mCapturedSlots[1] < 0) {
         return;
     }
-    (GetObjectBySlot(mCapturedSlots[1]))->func_ov011_0212bbcc();
+    (GetObjectBySlot(mCapturedSlots[1]))->ClearEShockFlag();
     mCapturedSlots[1] = -1;
 }
 

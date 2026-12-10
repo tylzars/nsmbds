@@ -85,7 +85,7 @@ u32 TileContact::FindUndersideContacts(u32 requestFlags, s32 wrapOffset) {
             bounds->mDepthFilter != BOUNDS_DEPTH_FILTER_ANY) {
             goto next;
         }
-        if (data_ov000_020cab18 != 0 && (f & 0x1c0000)) {
+        if (gIsTileProbeBitsMasked != 0 && (f & 0x1c0000)) {
             goto next;
         }
         if ((u8) (bounds->mScanFlags & BOUNDS_SCAN_FLAGS_EXCLUDED)) {
@@ -232,7 +232,7 @@ u32 TileContact::FindSideContacts(u32 requestFlags, u32 side, s32 wrapOffset) {
             bounds->mDepthFilter != BOUNDS_DEPTH_FILTER_ANY) {
             goto next;
         }
-        if (data_ov000_020cab18 != 0 && (f & 0x1c0000)) {
+        if (gIsTileProbeBitsMasked != 0 && (f & 0x1c0000)) {
             goto next;
         }
         if ((u8) (bounds->mScanFlags & BOUNDS_SCAN_FLAGS_EXCLUDED)) {

@@ -301,7 +301,7 @@ gFlags kind:bss addr:0x0208af3c
 gFlagTimerBits kind:bss addr:0x0208af44
 gFlagTimers kind:bss(size=0x100) addr:0x0208af84
 gEntryId kind:bss(size=0x1) addr:0x0208b084
-data_0208b088 kind:bss addr:0x0208b088
+gIsSlotPathReversed kind:bss addr:0x0208b088
 data_0208b08c kind:bss addr:0x0208b08c
 gSlotPathIds kind:bss addr:0x0208b090
 gSlotEntryIds kind:bss addr:0x0208b094

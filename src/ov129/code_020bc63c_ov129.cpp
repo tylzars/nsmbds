@@ -36,7 +36,7 @@ void PlayerCounter::AdvanceTouchInput() {
         if (ApproachTargetValue(&mGiveUpTimer, 0, 1) == 0) {
             return;
         }
-        data_ov129_021219b4++;
+        gConfirmedCount++;
         mIsConfirmed = 1;
         return;
     }
@@ -52,8 +52,7 @@ void PlayerCounter::AdvanceTouchInput() {
     }
     s32 deltaX = gTouchRecords[playerIndex].mX - (mTouchPos.mX >> 12);
     s32 deltaY = gTouchRecords[playerIndex].mY - (mTouchPos.mY >> 12);
-    if (data_ov129_021219b4 < gPresentParticipantCount && gHighestTally < mTally + mAmount &&
-        mRaiseCount < mRaiseLimit) {
+    if (gConfirmedCount < gPresentParticipantCount && gHighestTally < mTally + mAmount && mRaiseCount < mRaiseLimit) {
         if (deltaX < 0) {
             deltaX = -deltaX;
         }
@@ -71,7 +70,7 @@ void PlayerCounter::AdvanceTouchInput() {
                         return;
                     }
                 }
-                data_ov129_021219b4++;
+                gConfirmedCount++;
                 StartTokensFromAmountToTallyOrSound(gHighestTally - mTally);
                 mIsConfirmed = 1;
                 return;
@@ -96,7 +95,7 @@ void PlayerCounter::AdvanceTouchInput() {
                     StartTokensFromAmountToTallyOrSound(gHighestTally - mTally);
                 }
             }
-            data_ov129_021219b4++;
+            gConfirmedCount++;
             mIsConfirmed = 1;
             return;
         }

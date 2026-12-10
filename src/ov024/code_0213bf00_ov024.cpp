@@ -227,7 +227,7 @@ BOOL Karon::AdvanceFlipFacingAndRotateYaw() {
     if (step == 0) {
         mCurrentFuncStep = step + 1;
         mVelocity.x = 0;
-        mRotation.mAngleY = data_ov011_0212e224[mFacing];
+        mRotation.mAngleY = gFacingByHorizontalBits[mFacing];
         mFacing = mFacing ^ 1;
     } else if (step != -1) {
         AdvanceVelocityY();

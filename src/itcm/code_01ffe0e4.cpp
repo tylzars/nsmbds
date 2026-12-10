@@ -40,7 +40,7 @@ u32 TileContact::ProbeSideTile(s32 columnOffset, s32 rowOffset, u32 requestFlags
     if (mContactFlags & TILE_CONTACT_FLAG_SLOPE) {
         solidMask &= ~0x800000;
     }
-    if (data_ov000_020cab18 != 0) {
+    if (gIsTileProbeBitsMasked != 0) {
         if (tileValue & 0x40000) {
             tileValue &= ~0x10000;
         }

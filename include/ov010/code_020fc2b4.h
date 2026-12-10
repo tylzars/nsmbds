@@ -20,10 +20,10 @@ struct PowerRow {
 };
 
 extern const PowerRow gPowerTable[7];
-extern const BoundsRect data_ov010_0212271c;
-extern const BoundsRect data_ov010_0212272c;
-extern const BoundsRect data_ov010_0212273c;
-extern const BoundsRect data_ov010_021227cc;
+extern const BoundsRect gPowerBoundsRectRow4;
+extern const BoundsRect gPowerBoundsRectRows1256;
+extern const BoundsRect gPowerBoundsRectRow3;
+extern const BoundsRect gPowerBoundsRectRow0;
 extern const u32 gSoundIdByPower[8];
 
 void HideAllWinMarks(void);

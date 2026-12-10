@@ -283,7 +283,7 @@ _ZN11TileRunScan17StartSoundAtCoordEv kind:function(arm,size=0x58) addr:0x020a6b
 _ZN11TileContact14IsOnSlideSlopeEv kind:function(arm,size=0x54) addr:0x020a6b7c
 _ZN11TileContact24IsOnClassThreeSlideSlopeEv kind:function(arm,size=0x58) addr:0x020a6bd0
 _ZN11TileContact18GetSlopeContactBitEv kind:function(arm,size=0xc) addr:0x020a6c28
-_ZN11TileContact19func_ov000_020a6c34Ev kind:function(arm,size=0x34) addr:0x020a6c34
+_ZN11TileContact29HasSlopeContactWithSlopeClassEv kind:function(arm,size=0x34) addr:0x020a6c34
 _ZN11TileContact9IsOnSlopeEv kind:function(arm,size=0x34) addr:0x020a6c68
 _Z19func_ov000_020a6c9cPv kind:function(arm,size=0xc) addr:0x020a6c9c
 _ZN11TileContact13GetOwnerGroupEv kind:function(arm,size=0x14) addr:0x020a6ca8
@@ -1324,7 +1324,7 @@ gOverlapFuncs kind:bss(size=0x40) addr:0x020caacc
 gLastTileBlockColumn kind:bss(size=0x2) addr:0x020cab0c
 gLastTileBlockRow kind:bss(size=0x2) addr:0x020cab10
 gContactStamp kind:bss addr:0x020cab14
-data_ov000_020cab18 kind:bss addr:0x020cab18
+gIsTileProbeBitsMasked kind:bss addr:0x020cab18
 gCrawlAdvanceBySide kind:bss addr:0x020cab1c
 gCornerAdvanceBySide kind:bss addr:0x020cab3c
 data_ov000_020cab5c kind:bss(size=0x88) addr:0x020cab5c
@@ -1373,14 +1373,14 @@ gIsAutoScrollActive kind:bss(size=0x2) addr:0x020cace8
 gGlobalTimerRemaining kind:bss(size=0x2) addr:0x020cacec
 data_ov000_020cacf0 kind:bss addr:0x020cacf0
 data_ov000_020cacf4 kind:bss addr:0x020cacf4
-data_ov000_020cacf8 kind:bss addr:0x020cacf8
+gFocusCenterY kind:bss addr:0x020cacf8
 gHorizontalScrollOffset kind:bss addr:0x020cacfc
 gBg1LineScrollKinds kind:bss addr:0x020cad00
 gSecondPaletteTable kind:bss addr:0x020cad04
 data_ov000_020cad08 kind:bss addr:0x020cad08
 gDisplayLayerMask kind:bss addr:0x020cad0c
 gBg2CharSourceBlock kind:bss addr:0x020cad10
-data_ov000_020cad14 kind:bss addr:0x020cad14
+gFocusCenterX kind:bss addr:0x020cad14
 gSecondBg1LineScrollBuffer kind:bss addr:0x020cad18
 gFirstBg3LineScrollBuffer kind:bss addr:0x020cad1c
 gSecondBg3LineScrollBuffer kind:bss addr:0x020cad20
@@ -1416,7 +1416,7 @@ data_ov000_020cadcc kind:bss addr:0x020cadcc
 data_ov000_020cadd4 kind:bss addr:0x020cadd4
 data_ov000_020caddc kind:bss addr:0x020caddc
 data_ov000_020cade4 kind:bss addr:0x020cade4
-data_ov000_020cadec kind:bss addr:0x020cadec
+gRightScrollBounds kind:bss addr:0x020cadec
 data_ov000_020cadf4 kind:bss addr:0x020cadf4
 gVerticalScrollOffsets kind:bss addr:0x020cadfc
 data_ov000_020cae04 kind:bss addr:0x020cae04

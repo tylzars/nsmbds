@@ -123,9 +123,9 @@ extern u8 data_ov000_020ca888;
 
 struct LoadedFile;
 
-extern s32 data_ov000_020cacf8;
+extern s32 gFocusCenterY;
 
-extern s32 data_ov000_020cad14;
+extern s32 gFocusCenterX;
 
 extern u8 gCycleFrameIndex;
 

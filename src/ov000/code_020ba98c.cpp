@@ -490,7 +490,7 @@ void TileMapView::ResetSlot(Vector *position, s32 slot, BOOL d) {
     mKeyScrollOffset[slot] = 0;
     mKeyScrollRamp[slot] = 0;
     gLeftScrollBounds[slot] = 0;
-    data_ov000_020cadec[slot] = 0;
+    gRightScrollBounds[slot] = 0;
     mUnk_574[slot] = 0;
     gIsAlternateFollowActive[slot] = 0;
     mZoneOffset[slot] = 0;
@@ -684,7 +684,7 @@ s32 TileMapViewProcess::TryInitOnCreate() {
         gVerticalScrolls[i].mMainScroll = 0;
         mKeyScrollOffset[i] = 0;
         gLeftScrollBounds[i] = 0;
-        data_ov000_020cadec[i] = 0;
+        gRightScrollBounds[i] = 0;
         mUnk_574[i] = 0;
         gDeathStartedForScroll[i] = 0;
         gPathScrollNextPointIndex[i] = 0;

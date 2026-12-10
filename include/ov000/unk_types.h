@@ -200,7 +200,7 @@ extern s32 gViewTop[2];
 extern s32 gViewWidth[2];
 extern s32 gZoom[2];
 extern s32 data_ov000_020cadc4[2];
-extern s32 data_ov000_020cadec[2];
+extern s32 gRightScrollBounds[2];
 extern s32 data_ov000_020cadf4[2];
 extern u16 gMaterialAmbient;
 extern u16 gMaterialDiffuse;

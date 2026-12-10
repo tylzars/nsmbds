@@ -3649,7 +3649,7 @@ enterFuncs$2221 kind:bss(size=0xc8) addr:0x021218e0 local
 gHighestTally kind:bss addr:0x021219a8
 gLivePool kind:bss addr:0x021219ac
 gTallyTotal kind:bss addr:0x021219b0
-data_ov129_021219b4 kind:bss addr:0x021219b4
+gConfirmedCount kind:bss addr:0x021219b4
 data_ov129_021219b8 kind:bss addr:0x021219b8
 gPlayerCounters kind:bss(size=0x10) addr:0x021219c8
 gIsEnding kind:bss(size=0x1) addr:0x021219d8

@@ -125,7 +125,7 @@ public:
     u32 ProbePipeEntranceAbove(Vector *a);
     u32 ProbePipeEntranceBelow(Vector *a);
     u32 GetSlopeContactBit();
-    BOOL func_ov000_020a6c34();
+    BOOL HasSlopeContactWithSlopeClass();
     BOOL IsOnSlope();
     BOOL GetSlopeClass();
     BOOL IsOnClassThreeSlideSlope();

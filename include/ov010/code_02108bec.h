@@ -402,7 +402,7 @@ public:
     void PlaceAtPositionWithAngle(s32 b, s32 c, Vector *d);
     void PlaceRotatedAroundCenter(s32 b, s32 c, s32 d);
     BOOL StartRotationAroundPoint(Vector *b);
-    BOOL func_ov010_0210dd18();
+    BOOL IsNetOrPeaPlantWaitElseSetFlag();
     BOOL AdvanceSwim(s32 b);
     void CreateSurfaceEmitters();
     BOOL IsBlockedAboveAlongSpan();
@@ -528,7 +528,7 @@ public:
     BOOL AdvanceGoalPutonCapSecondPart();
     void StartGoalPutonCap();
     BOOL AdvanceFacingAngleToZero();
-    BOOL func_ov010_02117d5c();
+    BOOL IsGoalJumpEdAnimationAtEndWrapper();
     void StartGoalJumpEdAnimation();
     BOOL AdvanceGoalJump();
     void StartGoalJump();

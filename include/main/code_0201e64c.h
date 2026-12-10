@@ -28,7 +28,7 @@ extern u8 gCurrentSubgroup;
 extern u8 gCurrentGroup;
 extern u32 gIndexedFileIds[];
 extern u8 gEntryId;
-extern u8 data_0208b088[];
+extern u8 gIsSlotPathReversed[];
 extern u8 gSlotPathIds[];
 extern s32 gFlatItemIndex;
 extern u8 data_0208b098[4];

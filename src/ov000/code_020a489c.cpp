@@ -193,7 +193,7 @@ static inline TileContactVoidNoArgFn data_ov000_020c6ff0_inline() {
     return &TileContact::NopHandler;
 }
 u16 gLastTileBlockColumn;
-s32 data_ov000_020cab18;
+s32 gIsTileProbeBitsMasked;
 static inline TileContactVoidNoArgFn data_ov000_020c6fd0_inline() {
     return &TileContact::ApplyRightDrift;
 }
@@ -283,7 +283,7 @@ static inline s32 func_ov000_020a6d3c_inline(u32 tileValue, s32 v1) {
 TileContact::TileContact() {
     ResetBounds();
     mLineAttachment = NULL;
-    data_ov000_020cab18 = 0;
+    gIsTileProbeBitsMasked = 0;
 }
 
 TileContact::~TileContact() {}
@@ -559,7 +559,7 @@ u32 TileContact::RefreshContactFlags(u32 a) {
     t->mAttachedTo[1] = NULL;
     if (t->mUndersideBounds != NULL) {
         probeFlags = t->mUndersideBounds->mFlags;
-        if (data_ov000_020cab18 != 0) {
+        if (gIsTileProbeBitsMasked != 0) {
             probeFlags &= ~0x1800;
         }
         if (a & 0x1f40) {
@@ -691,7 +691,7 @@ u32 TileContact::ProbeUndersideTile(s32 offsetX, s32 offsetY, u32 flags) {
     contactBits = 0;
     if (TrySetTileBlock(tileColumn, tileRow)) {
         tileValue = GetTileValueAt(tileColumn, tileRow);
-        if (data_ov000_020cab18 != 0) {
+        if (gIsTileProbeBitsMasked != 0) {
             if (tileValue & 0x40000) {
                 tileValue &= ~0x10000;
             }
@@ -783,7 +783,7 @@ u32 TileContact::ProbeUndersideBumpTile(s32 offsetX, s32 offsetY, u32 flags, Unk
     if (TrySetTileBlock(tileColumn, tileRow)) {
         BOOL v5;
         tileValue = GetTileValueAt(tileColumn, tileRow);
-        if (data_ov000_020cab18 != 0) {
+        if (gIsTileProbeBitsMasked != 0) {
             if (tileValue & 0x40000) {
                 tileValue &= ~0x10000;
             }
@@ -1140,7 +1140,7 @@ u32 TileContact::RefreshPlayerSideContacts(Unk020a94c8D *player) {
     f = 0;
     x = 0;
     probeFlags = sideBounds->mFlags;
-    if (data_ov000_020cab18 != 0) {
+    if (gIsTileProbeBitsMasked != 0) {
         probeFlags &= ~0x1800;
     }
     t = sideBounds->mSecond;
@@ -2375,7 +2375,7 @@ u32 GetSolidBitsAtPosition(s32 posX, s32 posY) {
     u16 x = posX >> 12;
     u16 y = -posY >> 12;
     u32 tileValue = GetTileValueAt(x, y);
-    if (data_ov000_020cab18 != 0) {
+    if (gIsTileProbeBitsMasked != 0) {
         if (tileValue & 0x40000) {
             tileValue &= ~0x10000;
         }
@@ -2659,7 +2659,7 @@ BOOL TileContact::IsOnSlope() {
     return FALSE;
 }
 
-BOOL TileContact::func_ov000_020a6c34() {
+BOOL TileContact::HasSlopeContactWithSlopeClass() {
     if (!(mContactFlags & TILE_CONTACT_FLAG_SLOPE)) {
         return FALSE;
     }

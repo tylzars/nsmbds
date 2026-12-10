@@ -141,7 +141,7 @@ void UnkStruct_020d9000::ResetForStartCode(s32 startCode) {
     ResetMultiValueWeights(5);
     gTallyTotal = 0;
     gHighestTally = 0;
-    data_ov129_021219b4 = 0;
+    gConfirmedCount = 0;
     mTokenPool.ClearSlots();
     Unk0211554c startPosYTable = gGroupStartPosYByPlayerCount;
     Unk0211554c spacingYTable = gGroupSpacingYByPlayerCount;

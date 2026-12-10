@@ -172,13 +172,13 @@ public:
     void UnblockActions();
     void BlockActions();
     void func_ov011_0212b954();
-    void func_ov011_0212b984();
-    void func_ov011_0212b998();
+    void ClearInvincibleDrawFlag();
+    void SetInvincibleDrawFlag();
     void func_ov011_0212b9a8();
     s32 TryRequestPower(s32 b);
     s32 TryRequestAllowedPower(s32 b);
     void StartPowerTimerByPower();
-    void func_ov011_0212bbcc();
+    void ClearEShockFlag();
     s32 TryAddPosY(s32 b);
     void CreateEmitterPair();
     void RequestResumeOtherSlotObjects();
@@ -191,7 +191,7 @@ public:
     s32 GetPressedDirectionJumpRunBits();
     BOOL IsUpKeyDownWithoutHorizontal();
     BOOL IsUpKeyDownWrapper();
-    BOOL func_ov011_0212c5bc();
+    BOOL IsDownKeyDownForApproachWrapper();
     BOOL IsOnlyDownKeyDownViaDirectionBits();
     BOOL IsOnlyDownKeyPressed();
     BOOL IsDownKeyDownWrapper();

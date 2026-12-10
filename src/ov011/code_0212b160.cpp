@@ -192,7 +192,7 @@ BOOL SlotPlayerState::IsOnlyDownKeyDownViaDirectionBits() {
     return IsDownKeyDown();
 }
 
-BOOL SlotPlayerState::func_ov011_0212c5bc() {
+BOOL SlotPlayerState::IsDownKeyDownForApproachWrapper() {
     return IsDownKeyDown();
 }
 
@@ -249,13 +249,13 @@ s16 SlotPlayerState::ComputeFacingAngle(s32 facingIndex) {
     switch (mPower) {
         case SLOT_PLAYER_STATE_POWER_BLUE_SHELL:
             if (mUnk_77c & PLAYER_FLAG_CARRYING) {
-                return data_ov011_0212e21c[facingIndex];
+                return gDefaultFacingAngles[facingIndex];
             }
-            return data_ov011_0212e220[facingIndex];
+            return gBlueShellFacingAngles[facingIndex];
         case SLOT_PLAYER_STATE_POWER_GIANT:
-            return data_ov011_0212e218[facingIndex];
+            return gGiantFacingAngles[facingIndex];
         default:
-            return data_ov011_0212e21c[facingIndex];
+            return gDefaultFacingAngles[facingIndex];
     }
 }
 
@@ -616,7 +616,7 @@ Vector func_ov011_0212bbdc(SlotPlayer *slotPlayer) {
     return position;
 }
 
-void SlotPlayerState::func_ov011_0212bbcc() {
+void SlotPlayerState::ClearEShockFlag() {
     mUnk_780 &= ~0x200;
 }
 
@@ -700,11 +700,11 @@ s32 SlotPlayerState::TryRequestPower(s32 power) {
 
 void SlotPlayerState::func_ov011_0212b9a8() {}
 
-void SlotPlayerState::func_ov011_0212b998() {
+void SlotPlayerState::SetInvincibleDrawFlag() {
     mUnk_780 |= 0x20;
 }
 
-void SlotPlayerState::func_ov011_0212b984() {
+void SlotPlayerState::ClearInvincibleDrawFlag() {
     if (mUnk_780 & 0x20) {
         mUnk_780 &= ~0x20;
     }
@@ -737,7 +737,7 @@ void SlotPlayerState::StartInvincibleTimer(s32 timerValue) {
     }
     gInvincibleTimers[mOwnerSlot] = timerValue;
     RequestSoundForCurrentSlot(2);
-    func_ov011_0212b998();
+    SetInvincibleDrawFlag();
 }
 
 void SlotPlayerState::StartSoundUnlessRunning(u32 soundId, Vector *position) {

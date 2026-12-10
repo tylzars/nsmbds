@@ -53,7 +53,7 @@ void FlagKaitenWakuContact(Collider *wakuCollider, Collider *otherCollider) {
         if (waku->mIsTriggered != 0) {
             return;
         }
-        if (otherOwner->func_ov010_0210dd18() == 0) {
+        if (otherOwner->IsNetOrPeaPlantWaitElseSetFlag() == 0) {
             return;
         }
         s32 horizontalOffset = otherOwner->mPos.x - waku->mPos.x;

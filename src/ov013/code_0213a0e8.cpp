@@ -217,8 +217,8 @@ BOOL TileClearSwitch::AdvanceClearTilesAndCameraByStep(s32 handlerArg) {
                         firstFocusPos.z = firstFocusPlayerPosPtr->z;
                         firstFocusPos.x = firstFocusPos.x + 0x140000;
                         firstFocusPos.y = firstFocusPos.y + 0x30000;
-                        data_ov000_020cad14 = firstFocusPos.x;
-                        data_ov000_020cacf8 = -firstFocusPos.y;
+                        gFocusCenterX = firstFocusPos.x;
+                        gFocusCenterY = -firstFocusPos.y;
                         gViewScrollMode = 2;
                         StartZoomChange(0xc00, 240, 0, 0);
                     } else {
@@ -263,8 +263,8 @@ BOOL TileClearSwitch::AdvanceClearTilesAndCameraByStep(s32 handlerArg) {
                         secondFocusPos.y = secondFocusPlayerPosPtr->y;
                         secondFocusPos.z = secondFocusPlayerPosPtr->z;
                         secondFocusPos.y = secondFocusPos.y + 0x20000;
-                        data_ov000_020cad14 = secondFocusPos.x;
-                        data_ov000_020cacf8 = -secondFocusPos.y;
+                        gFocusCenterX = secondFocusPos.x;
+                        gFocusCenterY = -secondFocusPos.y;
                         gViewScrollMode = 2;
                         StartZoomChange(0x1000, 40, 0, 0);
                         gCourseSceneFlags = gCourseSceneFlags | COURSE_SCENE_FLAG_COUNTER_OFFSET;

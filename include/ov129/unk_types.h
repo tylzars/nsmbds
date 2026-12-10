@@ -1474,7 +1474,7 @@ extern void *gObjCharsFile;
 
 extern s32 gHighestTally;
 
-extern s32 data_ov129_021219b4;
+extern s32 gConfirmedCount;
 
 extern s32 gCharacterCount;
 

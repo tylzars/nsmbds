@@ -130,7 +130,7 @@ u32 ResolveEntryAtPositionForSlot(s32 a, s32 b, s32 slot) {
                 return 0;
             }
             gSlotPathIds[slot] = entry->mUnk_0a;
-            data_0208b088[slot] = entry->mUnk_09;
+            gIsSlotPathReversed[slot] = entry->mUnk_09;
             return 2;
         }
         if (entry->mUnk_11 != 0) {
@@ -461,7 +461,7 @@ void SetSlotPositionAndCopyFlag(s32 slot, s32 b, s32 c) {
     }
 }
 
-u8 data_0208b088[4];
+u8 gIsSlotPathReversed[4];
 u8 gEntryId;
 u8 data_0208b098[4];
 u8 data_0208b08c[4];

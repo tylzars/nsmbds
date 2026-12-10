@@ -365,7 +365,7 @@ void BossPackun::ResolveContactWithPlayer(Collider *ownCollider, ReactiveObject 
                         }
                     } else {
                         stompPushSpeed = 0x3000;
-                        if (otherPos.x >= data_ov000_020cadec[0] - 0x40000) {
+                        if (otherPos.x >= gRightScrollBounds[0] - 0x40000) {
                             stompPushSpeed = -stompPushSpeed;
                         }
                     }
@@ -414,7 +414,7 @@ void BossPackun::ResolveContactWithPlayer(Collider *ownCollider, ReactiveObject 
             }
         } else {
             sidePushSpeed = 0x3000;
-            if (otherPos.x >= data_ov000_020cadec[0] - 0x40000) {
+            if (otherPos.x >= gRightScrollBounds[0] - 0x40000) {
                 sidePushSpeed = -sidePushSpeed;
             }
         }
@@ -551,7 +551,7 @@ void BossPackun::ReactToGroundPoundDive() {
             s32 pushSpeed;
             if (mFacing == 0) {
                 pushSpeed = 0x3000;
-                if (playerPos.x >= data_ov000_020cadec[0] - 0x40000) {
+                if (playerPos.x >= gRightScrollBounds[0] - 0x40000) {
                     pushSpeed = -pushSpeed;
                 }
             } else {
@@ -581,7 +581,7 @@ void BossPackun::ReactToGroundPoundDive() {
         s32 r;
         if (mFacing == 0) {
             r = 0x3000;
-            if (playerPos.x >= data_ov000_020cadec[0] - 0x40000) {
+            if (playerPos.x >= gRightScrollBounds[0] - 0x40000) {
                 r = -r;
             }
         } else {
@@ -692,7 +692,7 @@ s32 BossPackun::ApplyBoundsContactDamage() {
                     }
                 } else {
                     speedAway = 0x3000;
-                    if (playerPos.x >= data_ov000_020cadec[0] - 0x20000) {
+                    if (playerPos.x >= gRightScrollBounds[0] - 0x20000) {
                         speedAway = -speedAway;
                     }
                 }
@@ -978,10 +978,10 @@ BOOL BossPackun::AdvanceChaseThenLeap(s32 startKind) {
                                 isLeapStart = 1;
                                 mVelocity.x = gLeapVelocityXByTierAndFacing[mDamageTaken / 30][mFacing];
                                 mSpeedPerCall = 0x100;
-                                if (mPos.x >= data_ov000_020cadec[0] - 0x30000) {
+                                if (mPos.x >= gRightScrollBounds[0] - 0x30000) {
                                     mVelocity.x = mVelocity.x >> 1;
                                 }
-                                if (mPos.x >= data_ov000_020cadec[0] - 0x20000) {
+                                if (mPos.x >= gRightScrollBounds[0] - 0x20000) {
                                     mVelocity.x = mVelocity.x >> 2;
                                 }
                             }
@@ -1010,7 +1010,7 @@ BOOL BossPackun::AdvanceChaseThenLeap(s32 startKind) {
                 }
                 BOOL isEdgeReached = 0;
                 if (mFacing == 0) {
-                    if (mPos.x >= data_ov000_020cadec[0] - ((mChaseDistance - 24) << 12)) {
+                    if (mPos.x >= gRightScrollBounds[0] - ((mChaseDistance - 24) << 12)) {
                         isEdgeReached = 1;
                     }
                 } else {
@@ -1460,7 +1460,7 @@ BOOL BossPackun::AdvanceJumpAndLand(s32 startKind) {
                         StartSoundId(SE_EMY_BP_FLAP, &mPos);
                     }
                 } else if (mFacing == 0) {
-                    if (mPos.x >= data_ov000_020cadec[0] - 0x10000) {
+                    if (mPos.x >= gRightScrollBounds[0] - 0x10000) {
                         mVelocity.x = -mVelocity.x;
                         mYawKind = 1;
                         mYawSpeed = 0x80;

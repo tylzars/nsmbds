@@ -1308,7 +1308,7 @@ _ZN10SlotPlayer23StopRotationAroundPointEi kind:function(arm,size=0x98) addr:0x0
 _ZN10SlotPlayer24PlaceAtPositionWithAngleEiiP6Vector kind:function(arm,size=0x2c) addr:0x0210db4c
 _ZN10SlotPlayer24PlaceRotatedAroundCenterEiii kind:function(arm,size=0xc4) addr:0x0210db78
 _ZN10SlotPlayer24StartRotationAroundPointEP6Vector kind:function(arm,size=0xdc) addr:0x0210dc3c
-_ZN10SlotPlayer19func_ov010_0210dd18Ev kind:function(arm,size=0x7c) addr:0x0210dd18
+_ZN10SlotPlayer30IsNetOrPeaPlantWaitElseSetFlagEv kind:function(arm,size=0x7c) addr:0x0210dd18
 _ZN10SlotPlayer11AdvanceSwimEi kind:function(arm,size=0x670) addr:0x0210dd94
 _ZN10SlotPlayer21CreateSurfaceEmittersEv kind:function(arm,size=0x114) addr:0x0210e404
 _ZN10SlotPlayer23IsBlockedAboveAlongSpanEv kind:function(arm,size=0x68) addr:0x0210e518
@@ -1441,7 +1441,7 @@ _ZN10SlotPlayer28AdvanceGoalPutonCapFirstPartEv kind:function(arm,size=0xa8) add
 _ZN10SlotPlayer29AdvanceGoalPutonCapSecondPartEv kind:function(arm,size=0x88) addr:0x02117c70
 _ZN10SlotPlayer17StartGoalPutonCapEv kind:function(arm,size=0x3c) addr:0x02117cf8
 _ZN10SlotPlayer24AdvanceFacingAngleToZeroEv kind:function(arm,size=0x28) addr:0x02117d34
-_ZN10SlotPlayer19func_ov010_02117d5cEv kind:function(arm,size=0xc) addr:0x02117d5c
+_ZN10SlotPlayer33IsGoalJumpEdAnimationAtEndWrapperEv kind:function(arm,size=0xc) addr:0x02117d5c
 _ZN10SlotPlayer24StartGoalJumpEdAnimationEv kind:function(arm,size=0x2c) addr:0x02117d68
 _ZN10SlotPlayer15AdvanceGoalJumpEv kind:function(arm,size=0xd0) addr:0x02117d94
 _ZN10SlotPlayer13StartGoalJumpEv kind:function(arm,size=0x80) addr:0x02117e64
@@ -1788,9 +1788,9 @@ gDeathRiseSoundIds kind:data(any) addr:0x02122700
 gBodyOnNetSoundFrames kind:data(any) addr:0x02122708
 data_ov010_0212270a kind:data(any) addr:0x0212270a
 gTimerDigitBurstCircles1 kind:data(any) addr:0x02122710
-data_ov010_0212271c kind:data(any) addr:0x0212271c
-data_ov010_0212272c kind:data(any) addr:0x0212272c
-data_ov010_0212273c kind:data(any) addr:0x0212273c
+gPowerBoundsRectRow4 kind:data(any) addr:0x0212271c
+gPowerBoundsRectRows1256 kind:data(any) addr:0x0212272c
+gPowerBoundsRectRow3 kind:data(any) addr:0x0212273c
 gWaitAnimationFileEntries kind:data(any) addr:0x0212274c
 data_ov010_02122750 kind:data(any) addr:0x02122750
 gWalkAnimationFileEntries kind:data(any) addr:0x0212275c
@@ -1803,7 +1803,7 @@ gKnockBackSpeedSigns kind:data(any) addr:0x0212278c
 gCarryThrowSoundIds kind:data(any) addr:0x0212279c
 gNetAttackBounds kind:data(any) addr:0x021227ac
 gJumpStage1SoundIds kind:data(any) addr:0x021227bc
-data_ov010_021227cc kind:data(any) addr:0x021227cc
+gPowerBoundsRectRow0 kind:data(any) addr:0x021227cc
 gUphillNoInputSpeedPerCallTable kind:data(any) addr:0x021227dc
 gUphillInputSpeedPerCallTable kind:data(any) addr:0x021227f0
 gNotUphillNoInputSpeedPerCallTable kind:data(any) addr:0x02122804
