@@ -179,10 +179,10 @@ BOOL PeachAndSign::AdvanceOhCryFallThankYouAndKiss(s32 argument) {
                     mPeachNsbmdAndNsbca.StartAnimation(1, 0x40000000, 0x1000, 0);
                     mRotation.mAngleY = -0x4000;
                     mAdvanceRequested = 0;
-                    mStep = PEACH_AND_SIGN_FALL_STEP_WAIT_ADVANCE_THEN_START_ANIMATION_ZERO;
+                    mStep = PEACH_AND_SIGN_FALL_STEP_WAIT_ADVANCE_THEN_START_FIRST_ANIMATION;
                 }
                 break;
-            case PEACH_AND_SIGN_FALL_STEP_WAIT_ADVANCE_THEN_START_ANIMATION_ZERO:
+            case PEACH_AND_SIGN_FALL_STEP_WAIT_ADVANCE_THEN_START_FIRST_ANIMATION:
                 if (mAdvanceRequested != 0) {
                     mPeachNsbmdAndNsbca.StartAnimation(0, 0, 0x1000, 0);
                     mAdvanceRequested = 0;
@@ -192,10 +192,10 @@ BOOL PeachAndSign::AdvanceOhCryFallThankYouAndKiss(s32 argument) {
             case PEACH_AND_SIGN_FALL_STEP_TURN_UNTIL_ANGLE:
                 mRotation.mAngleY = mRotation.mAngleY - 0x80;
                 if (mRotation.mAngleY == -0x4980) {
-                    mStep = PEACH_AND_SIGN_FALL_STEP_FACE_SLOT_ZERO_OBJECT_UNTIL_ADVANCE;
+                    mStep = PEACH_AND_SIGN_FALL_STEP_FACE_FIRST_SLOT_OBJECT_UNTIL_ADVANCE;
                 }
                 break;
-            case PEACH_AND_SIGN_FALL_STEP_FACE_SLOT_ZERO_OBJECT_UNTIL_ADVANCE:
+            case PEACH_AND_SIGN_FALL_STEP_FACE_FIRST_SLOT_OBJECT_UNTIL_ADVANCE:
                 if (mAdvanceRequested != 0) {
                     mPeachNsbmdAndNsbca.StartAnimation(6, 0, 0x1000, 0);
                     mRotation.mAngleY = 0x2000;
