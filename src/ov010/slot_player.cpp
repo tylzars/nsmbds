@@ -8443,7 +8443,7 @@ BOOL SlotPlayer::AdvanceSpinJump(s32 spinJumpParams) {
             slotPlayer->CreateSpinJumpEmitterPair();
             gZoomFactorCounts[slotPlayer->mOwnerSlot][2]++;
             slotPlayer->mUnk_778 |= PLAYER_FLAG_SPIN_JUMP;
-            slotPlayer->mUnk_780 |= 4;
+            slotPlayer->mUnk_780 |= PLAYER_FLAG_NO_WALL_SLIDE_OR_JUMP;
             break;
         case -1:
             slotPlayer->SetAfterMoveFunc(0);
@@ -8460,7 +8460,7 @@ BOOL SlotPlayer::AdvanceSpinJump(s32 spinJumpParams) {
             slotPlayer->SetAfterMoveFunc(0);
             switch (slotPlayer->mCurrentFuncStep) {
                 case 1:
-                    slotPlayer->mUnk_780 &= ~0x80;
+                    slotPlayer->mUnk_780 &= ~PLAYER_FLAG_NO_SWIM_START;
                     if ((slotPlayer->mContactFlags & SLOT_PLAYER_STATE_CONTACT_FLAG_NEGATIVE_Y_BLOCKED) != 0) {
                         if (slotPlayer->TryStartSquatSlipOrBlueShellSlide(0) != 0) {
                             return TRUE;
@@ -8504,9 +8504,9 @@ BOOL SlotPlayer::AdvanceSpinJump(s32 spinJumpParams) {
                             ? (slotPlayer->mContactFlags & SLOT_PLAYER_STATE_CONTACT_FLAG_CENTER_UNDER_SURFACE_POS_Y)
                             : (slotPlayer->mSurfaceFlags & SLOT_PLAYER_STATE_SURFACE_FLAG_HEIGHT_UNDER_SURFACE_POS_Y);
                     if (isWaterContact != 0) {
-                        slotPlayer->mUnk_780 &= ~0x80;
+                        slotPlayer->mUnk_780 &= ~PLAYER_FLAG_NO_SWIM_START;
                     } else {
-                        slotPlayer->mUnk_780 |= 0x80;
+                        slotPlayer->mUnk_780 |= PLAYER_FLAG_NO_SWIM_START;
                     }
                     if ((slotPlayer->mSurfaceFlags & 0x100) != 0) {
                         slotPlayer->mVelocity.y = 0;
@@ -9417,13 +9417,13 @@ BOOL SlotPlayer::AdvanceKnockBack(s32 recordArgument) {
             slotPlayer->mUnk_778 |= 0x10000000;
             slotPlayer->mKind = 4;
             slotPlayer->mUnk_77c |= 0x20000;
-            slotPlayer->mUnk_780 |= 0x80;
+            slotPlayer->mUnk_780 |= PLAYER_FLAG_NO_SWIM_START;
             break;
         case -1:
             slotPlayer->mUnk_77c &= ~2;
             slotPlayer->mUnk_778 &= ~0x10000000;
             slotPlayer->mUnk_77c &= ~0x20000;
-            slotPlayer->mUnk_780 &= ~0x80;
+            slotPlayer->mUnk_780 &= ~PLAYER_FLAG_NO_SWIM_START;
             slotPlayer->mKind = 0;
             slotPlayer->mInvulnerableTimer = 0x3c;
             break;

@@ -51,6 +51,22 @@ class Tobira;
 // Bit of SlotPlayerState.mUnk_77c, set while an action hides the model; the per-frame updates set mIsVisible to 0 while
 // it is set.
 #define PLAYER_FLAG_HIDDEN 8
+// Bit of SlotPlayerState.mUnk_778, set by SetTargetPosAndFlag (from GoalFlag::TryStartGrabAndAward); AdvanceDefaultAction
+// starts AdvanceGoalPole while it is set.
+#define PLAYER_FLAG_GOAL_POLE_GRABBED 0x2000
+// Bit of SlotPlayerState.mUnk_778, set by AdvanceGoalPole when its animation ends, with StartTreePose; GoalFlag::AdvanceLowerFlag
+// lowers the flag only while it is set.
+#define PLAYER_FLAG_GOAL_POLE_TREE_POSE_STARTED 0x4000
+// Bit of SlotPlayerState.mUnk_778, set by GoalFlag::AdvanceLowerFlag when the flag reaches its bottom;
+// AdvanceTreeWaitFacingAngle turns the player only while it is set.
+#define PLAYER_FLAG_GOAL_FLAG_AT_BOTTOM 0x8000
+// Bit of SlotPlayerState.mUnk_77c; AdvanceMovement calls mLineRider.TryAttachToListedLine only while it is set.
+#define PLAYER_FLAG_TRY_LINE_ATTACH 0x40
+// Bit of SlotPlayerState.mUnk_780, set while SpinJump, GroundPound, Squat, BlueShellSlide, Swim or ShootFlight runs;
+// TryStartWallSlideOrJump starts no wall slide or wall jump while it is set.
+#define PLAYER_FLAG_NO_WALL_SLIDE_OR_JUMP 4
+// Bit of SlotPlayerState.mUnk_780; TryStartSwim starts nothing while it is set.
+#define PLAYER_FLAG_NO_SWIM_START 0x80
 // Value of SlotPlayerState.mKind set by StartDeath.
 #define SLOT_PLAYER_KIND_DEATH 5
 // Value of SlotPlayerState.mKind set by AdvancePush.
