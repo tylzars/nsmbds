@@ -316,12 +316,12 @@ static inline Unk020cc85cFn h_020da7dc() {
 }
 void *data_ov009_020daa08[3] = {data_ov054_0216e584, data_ov054_0216e504, data_ov054_0216e544};
 static inline Unk020ce6c4Fn h_020da6c4() {
-    return &TitleMenu::AdvanceState2;
+    return &TitleMenu::AdvanceSlotPair;
 }
 static inline Unk020ce6c4Fn h_020da994() {
     return &TitleMenu::ResetMenu;
 }
-void TitleMenu::AdvanceState0() {
+void TitleMenu::AdvanceMenu() {
     static Unk020ce6c4Fn v1[7] = {
         h_020da994(), h_020da6cc(), h_020da79c(), h_020da654(), h_020da7ac(), h_020da7b4(), h_020da7c4(),
     };
@@ -499,7 +499,7 @@ static inline Unk020ce6c4Fn h_020da78c() {
 static inline Unk020dbbb0Fn h_020da96c() {
     return &TitleSequence::MoveLuigiRightAfterFrames;
 }
-void TitleMenu::AdvanceState1() {
+void TitleMenu::AdvanceSlotList() {
     static Unk020ce6c4Fn v1[8] = {
         h_020da634(), h_020da694(), h_020da9dc(), h_020da9d4(), h_020da9cc(), h_020da9c4(), h_020da9bc(), h_020da9b4(),
     };
@@ -883,7 +883,7 @@ static inline Unk020dbbb0Fn h_020da86c() {
 static inline Unk020dbbb0Fn h_020da864() {
     return &TitleSequence::NopStateHandler;
 }
-void TitleMenu::AdvanceState2() {
+void TitleMenu::AdvanceSlotPair() {
     static Unk020ce6c4Fn v1[21] = {
         h_020da99c(), h_020da93c(), h_020da94c(), h_020da984(), h_020da97c(), h_020da974(), h_020da77c(),
         h_020da964(), h_020da95c(), h_020da76c(), h_020da684(), h_020da944(), h_020da764(), h_020da934(),
@@ -1926,7 +1926,7 @@ static inline Unk020dbbb0Fn h_020da824() {
     return &TitleSequence::StartLuigiMovingAfterFrames;
 }
 static inline Unk020ce6c4Fn h_020da7a4() {
-    return &TitleMenu::AdvanceState0;
+    return &TitleMenu::AdvanceMenu;
 }
 static inline Unk020dbbb0Fn h_020da6dc() {
     return &TitleSequence::FinishDemoOrContinueAfterFrames;
@@ -2186,7 +2186,7 @@ static inline Unk020ce6c4Fn h_020da754() {
 }
 s32 data_ov009_020daa24[4] = {1, 2, 3, 4};
 static inline Unk020ce6c4Fn h_020da8ec() {
-    return &TitleMenu::AdvanceState1;
+    return &TitleMenu::AdvanceSlotList;
 }
 static inline Unk020ce6c4Fn h_020da66c() {
     return &TitleMenu::DrawMenu;

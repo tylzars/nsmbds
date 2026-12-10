@@ -47,8 +47,8 @@ public:
     virtual s32 Release();
     virtual s32 AdvanceOnExecute();
     virtual s32 DrawObject();
-    void AdvanceState1();
-    void AdvanceState0();
+    void AdvanceSelection();
+    void AdvanceSlotsAndTimers();
 
     /* 120 */ DropSlot mSlots[8];
     /* 220 */ ChoicePanel mChoicePanel;

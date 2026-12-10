@@ -2555,22 +2555,22 @@ data_ov129_02119e1c kind:data(any) addr:0x02119e1c
 _ZTV15CounterAddToken kind:data(word[6]) addr:0x02119e30
 _ZTV18CounterRemoveToken kind:data(any) addr:0x02119e48
 _ZTV18UnkStruct_020e0a30 kind:data(word[34]) addr:0x02119e60
-@2540 kind:data(any) addr:0x02119ee8 local
-@2669 kind:data(any) addr:0x02119ef0 local
-@2546 kind:data(any) addr:0x02119ef8 local
-@2634 kind:data(any) addr:0x02119f00 local
-@2593 kind:data(any) addr:0x02119f08 local
-@2567 kind:data(any) addr:0x02119f10 local
-@2642 kind:data(any) addr:0x02119f18 local
+@2548 kind:data(any) addr:0x02119ee8 local
+@2677 kind:data(any) addr:0x02119ef0 local
+@2554 kind:data(any) addr:0x02119ef8 local
+@2642 kind:data(any) addr:0x02119f00 local
+@2601 kind:data(any) addr:0x02119f08 local
+@2575 kind:data(any) addr:0x02119f10 local
+@2650 kind:data(any) addr:0x02119f18 local
 data_ov129_02119f20 kind:data(any) addr:0x02119f20
 data_ov129_02119f30 kind:data(any) addr:0x02119f30
 _ZTV14RiseSwayMarker kind:data(any) addr:0x02119f44
 _ZTV18UnkStruct_020e41d4 kind:data(word[34]) addr:0x02119f5c
-@2615 kind:data(any) addr:0x02119fe4 local
-@2591 kind:data(any) addr:0x02119fec local
-@2603 kind:data(any) addr:0x02119ff4 local
-@2597 kind:data(any) addr:0x02119ffc local
-@2609 kind:data(any) addr:0x0211a004 local
+@2623 kind:data(any) addr:0x02119fe4 local
+@2599 kind:data(any) addr:0x02119fec local
+@2611 kind:data(any) addr:0x02119ff4 local
+@2605 kind:data(any) addr:0x02119ffc local
+@2617 kind:data(any) addr:0x0211a004 local
 data_ov129_0211a00c kind:data(any) addr:0x0211a00c
 data_ov129_0211a01c kind:data(any) addr:0x0211a01c
 _ZTV18UnkStruct_020e5864 kind:data(word[6]) addr:0x0211a030
@@ -2588,30 +2588,30 @@ data_ov129_0211a0b0 kind:data(word[32]) addr:0x0211a0b0
 gMultiTargetFirstFlagsLevelZero kind:data(any) addr:0x0211a130
 gMultiLayoutStylesLevelZero kind:data(any) addr:0x0211a138
 gMultiPatternPieceStatesLevelZero kind:data(any) addr:0x0211a140
-@3281 kind:data(any) addr:0x0211a148 local
-@3359 kind:data(any) addr:0x0211a150 local
-@3588 kind:data(any) addr:0x0211a158 local
-@3323 kind:data(any) addr:0x0211a160 local
-@3317 kind:data(any) addr:0x0211a168 local
-@3329 kind:data(any) addr:0x0211a170 local
+@3289 kind:data(any) addr:0x0211a148 local
+@3367 kind:data(any) addr:0x0211a150 local
+@3596 kind:data(any) addr:0x0211a158 local
+@3331 kind:data(any) addr:0x0211a160 local
+@3325 kind:data(any) addr:0x0211a168 local
+@3337 kind:data(any) addr:0x0211a170 local
 gMultiTargetKindTileIndices kind:data(any) addr:0x0211a178
-@3341 kind:data(any) addr:0x0211a180 local
-@3353 kind:data(any) addr:0x0211a188 local
-@3365 kind:data(any) addr:0x0211a190 local
-@3269 kind:data(any) addr:0x0211a198 local
-@3299 kind:data(any) addr:0x0211a1a0 local
-@3764 kind:data(any) addr:0x0211a1a8 local
-@3752 kind:data(any) addr:0x0211a1b0 local
-@3287 kind:data(any) addr:0x0211a1b8 local
-@3293 kind:data(any) addr:0x0211a1c0 local
-@3335 kind:data(any) addr:0x0211a1c8 local
+@3349 kind:data(any) addr:0x0211a180 local
+@3361 kind:data(any) addr:0x0211a188 local
+@3373 kind:data(any) addr:0x0211a190 local
+@3277 kind:data(any) addr:0x0211a198 local
+@3307 kind:data(any) addr:0x0211a1a0 local
+@3772 kind:data(any) addr:0x0211a1a8 local
+@3760 kind:data(any) addr:0x0211a1b0 local
+@3295 kind:data(any) addr:0x0211a1b8 local
+@3301 kind:data(any) addr:0x0211a1c0 local
+@3343 kind:data(any) addr:0x0211a1c8 local
 data_ov129_0211a1d0 kind:data(any) addr:0x0211a1d0
-@3275 kind:data(any) addr:0x0211a1d8 local
-@3311 kind:data(any) addr:0x0211a1e0 local
-@3305 kind:data(any) addr:0x0211a1e8 local
-@3347 kind:data(any) addr:0x0211a1f0 local
-@3758 kind:data(any) addr:0x0211a1f8 local
-@3371 kind:data(any) addr:0x0211a200 local
+@3283 kind:data(any) addr:0x0211a1d8 local
+@3319 kind:data(any) addr:0x0211a1e0 local
+@3313 kind:data(any) addr:0x0211a1e8 local
+@3355 kind:data(any) addr:0x0211a1f0 local
+@3766 kind:data(any) addr:0x0211a1f8 local
+@3379 kind:data(any) addr:0x0211a200 local
 gMultiTargetFirstFlagsLevelOne kind:data(any) addr:0x0211a208
 gMultiTargetFirstFlagsLevelTwo kind:data(any) addr:0x0211a214
 gMultiLayoutStylesLevelOne kind:data(any) addr:0x0211a220

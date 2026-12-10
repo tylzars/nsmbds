@@ -103,7 +103,7 @@ void WTurntable::EnterFindObject() {
     mRiderCarry = 0;
 }
 
-void WTurntable::AdvanceState0() {
+void WTurntable::AdvanceFindObject() {
     s32 riderDistance;
     BOOL isRiderFound = FALSE;
     SlotPlayer *rider = FindMatchingObject(&riderDistance);
@@ -254,7 +254,7 @@ void WTurntable::EnterFindAfterObjectGone() {
     mStep = 0x5a;
 }
 
-void WTurntable::AdvanceState2() {
+void WTurntable::AdvanceFindAfterObjectGone() {
     s32 riderDistance;
     s32 unusedDistance;
     BOOL isRiderFound = FALSE;
@@ -448,7 +448,7 @@ static inline Unk0218ff00Fn data_ov118_0218fee4_inline() {
 }
 
 static inline Unk0218ff00Fn data_ov118_0218feb4_inline() {
-    return &WTurntable::AdvanceState2;
+    return &WTurntable::AdvanceFindAfterObjectGone;
 }
 
 static inline Unk0218ff00Fn data_ov118_0218fedc_inline() {
@@ -460,7 +460,7 @@ static inline Unk0218ff00Fn data_ov118_0218fec4_inline() {
 }
 
 static inline Unk0218ff00Fn data_ov118_0218fecc_inline() {
-    return &WTurntable::AdvanceState0;
+    return &WTurntable::AdvanceFindObject;
 }
 
 static inline Unk0218ff00Fn data_ov118_0218fed4_inline() {

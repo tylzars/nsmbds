@@ -116,11 +116,11 @@ public:
     s32 ComputeSineFactor(s32 a, s32 b);
     void AdvanceState();
     void SetState(s32 a);
-    void AdvanceState2();
+    void AdvanceFindAfterObjectGone();
     void EnterFindAfterObjectGone();
     void AdvanceRotateNodesAndFlip();
     void EnterRotateNodesAndFlip();
-    void AdvanceState0();
+    void AdvanceFindObject();
     void EnterFindObject();
 
     /* 3f4 */ ModelRender mWTurntableNsbmd;

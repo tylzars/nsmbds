@@ -93,7 +93,7 @@ void DropSlot::DrawByState() {
     }
 }
 
-void GameOverScreen::AdvanceState0() {
+void GameOverScreen::AdvanceSlotsAndTimers() {
     if (mMusicStartTimer != 0) {
         mMusicStartTimer = mMusicStartTimer - 1;
         if (mMusicStartTimer == 0) {
@@ -110,7 +110,7 @@ void GameOverScreen::AdvanceState0() {
     }
 }
 
-void GameOverScreen::AdvanceState1() {
+void GameOverScreen::AdvanceSelection() {
     u16 pressedBits = data_02087650[data_02087634].mPressedBits;
     if ((pressedBits & 1) != 0) {
         StartSoundId(SE_SYS_DECIDE, 0);
@@ -138,10 +138,10 @@ void GameOverScreen::AdvanceState1() {
 s32 GameOverScreen::AdvanceOnExecute() {
     switch (mState) {
         case 0:
-            AdvanceState0();
+            AdvanceSlotsAndTimers();
             break;
         case 1:
-            AdvanceState1();
+            AdvanceSelection();
             break;
     }
     return 1;

@@ -46,7 +46,7 @@ public:
     virtual void NotifyEndRequested();
     void AdvanceSlotListSlideIn();
     void LoadMenuSelectSubScreenFiles();
-    void AdvanceState1();
+    void AdvanceSlotList();
     void AdvanceMenuSlideOutAndOpenEntry();
     void AdvanceMenuHold();
     void AdvanceMenuEntryOffsetShrink();
@@ -54,7 +54,7 @@ public:
     void AdvanceMenuSelectionInput();
     void AdvanceMenuSlideInAfterKeysUp();
     void ResetMenu();
-    void AdvanceState0();
+    void AdvanceMenu();
     void LoadMenuTitleSubScreenFiles();
     void DrawButtonRows();
     void DrawSingleSlot();
@@ -118,7 +118,7 @@ public:
     void AdvanceSlotPairFirstSelectionInput();
     void AdvanceSlotPairSlideIn();
     void ResetSlotPair();
-    void AdvanceState2();
+    void AdvanceSlotPair();
     void AdvanceSlotListSlideOutToExtra();
     void AdvanceSlotListSlideOutToMenu();
     void AdvanceSlotListOpenSelected();

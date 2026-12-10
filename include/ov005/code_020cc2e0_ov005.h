@@ -29,7 +29,7 @@ public:
     void AdvanceResetState();
     void AdvanceUntilPressed();
     void AdvanceStateTimer();
-    void AdvanceState1();
+    void AdvanceEnableLcdAndHalt();
 
     /* 64 */ ChoicePanel mChoicePanel;
     /* dc */ void *mMessages;

@@ -160,7 +160,7 @@ s32 SaveResetScene::AdvanceOnExecute() {
             mState = 1;
             break;
         case 1:
-            AdvanceState1();
+            AdvanceEnableLcdAndHalt();
             break;
         case 2:
         case 4:
@@ -184,7 +184,7 @@ s32 SaveResetScene::AdvanceOnExecute() {
     return 1;
 }
 
-void SaveResetScene::AdvanceState1() {
+void SaveResetScene::AdvanceEnableLcdAndHalt() {
     EnableLcdPowerAndRestoreBacklight();
     func_020045cc();
 }
