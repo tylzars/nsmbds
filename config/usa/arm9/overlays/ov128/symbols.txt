@@ -1518,28 +1518,28 @@ gSignedNumberEnabled kind:data(any) addr:0x020fe5c0
 @2239 kind:data(any) addr:0x020fe604 local
 @2266 kind:data(word[2]) addr:0x020fe60c local
 gFallOutsRemaining kind:data(any) addr:0x020fe614
-@2383 kind:data(any) addr:0x020fe618 local
-@2485 kind:data(any) addr:0x020fe620 local
-@2388 kind:data(any) addr:0x020fe628 local
-@2520 kind:data(any) addr:0x020fe630 local
-@2490 kind:data(any) addr:0x020fe638 local
-@2407 kind:data(any) addr:0x020fe640 local
-@2424 kind:data(any) addr:0x020fe648 local
-@2429 kind:data(any) addr:0x020fe650 local
-@2508 kind:data(any) addr:0x020fe658 local
-@2464 kind:data(any) addr:0x020fe660 local
-@2525 kind:data(any) addr:0x020fe668 local
-@2514 kind:data(any) addr:0x020fe670 local
-@2537 kind:data(any) addr:0x020fe678 local
-@2440 kind:data(any) addr:0x020fe680 local
+@2384 kind:data(any) addr:0x020fe618 local
+@2491 kind:data(any) addr:0x020fe620 local
+@2389 kind:data(any) addr:0x020fe628 local
+@2529 kind:data(any) addr:0x020fe630 local
+@2496 kind:data(any) addr:0x020fe638 local
+@2408 kind:data(any) addr:0x020fe640 local
+@2426 kind:data(any) addr:0x020fe648 local
+@2431 kind:data(any) addr:0x020fe650 local
+@2515 kind:data(any) addr:0x020fe658 local
+@2467 kind:data(any) addr:0x020fe660 local
+@2534 kind:data(any) addr:0x020fe668 local
+@2522 kind:data(any) addr:0x020fe670 local
+@2547 kind:data(any) addr:0x020fe678 local
+@2442 kind:data(any) addr:0x020fe680 local
 @2371 kind:data(any) addr:0x020fe688 local
 @2377 kind:data(any) addr:0x020fe690 local
-@2543 kind:data(any) addr:0x020fe698 local
-@2548 kind:data(any) addr:0x020fe6a0 local
+@2554 kind:data(any) addr:0x020fe698 local
+@2559 kind:data(any) addr:0x020fe6a0 local
 @2359 kind:data(any) addr:0x020fe6a8 local
-@2458 kind:data(any) addr:0x020fe6b0 local
-@2470 kind:data(any) addr:0x020fe6b8 local
-@2476 kind:data(any) addr:0x020fe6c0 local
+@2460 kind:data(any) addr:0x020fe6b0 local
+@2474 kind:data(any) addr:0x020fe6b8 local
+@2481 kind:data(any) addr:0x020fe6c0 local
 gRibbonAnimationTable kind:data(any) addr:0x020fe6c8
 _ZTV15RibbonCharacter kind:data(any) addr:0x020fe6d4
 gSetupSmallOffsetPitchCenter kind:data(any) addr:0x020fe6f0
@@ -2316,9 +2316,9 @@ gRibbonJmpedAnimationFile kind:bss addr:0x02104d24
 @2352 kind:bss addr:0x02104d8c local
 @2353 kind:bss addr:0x02104d98 local
 @2354 kind:bss addr:0x02104da4 local
-@2477 kind:bss addr:0x02104db0 local
-@2478 kind:bss addr:0x02104dbc local
-@2479 kind:bss addr:0x02104dc8 local
+@2482 kind:bss addr:0x02104db0 local
+@2483 kind:bss addr:0x02104dbc local
+@2484 kind:bss addr:0x02104dc8 local
 gRibbonTextureOffset kind:bss addr:0x02104dd4
 gRibbonTexPlttOffset kind:bss addr:0x02104dd8
 @1869 kind:bss addr:0x02104ddc local

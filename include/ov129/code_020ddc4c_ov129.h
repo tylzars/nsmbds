@@ -49,6 +49,16 @@ public:
     BOOL IsTouchPressedInNextPlayerBox();
     void ReplaceShownKind(s32 kind);
     void AdvanceFallingPieces();
+    const MultiRingPieceSceneFn &GetEnterUntilCycleDoneFunc();
+    const MultiRingPieceSceneFn &GetAdvanceUntilCycleDoneFunc();
+    const MultiRingPieceSceneFn &GetStartNextPlayerFromAdvanceUntilCycleDone();
+    const MultiRingPieceSceneFn &GetAdvanceDraggingAndTakePiecesFunc();
+    const MultiRingPieceSceneFn &GetStartRankMessageFunc();
+    const MultiRingPieceSceneFn &GetStartResultTimerAndAdjustCountersFunc();
+    const MultiRingPieceSceneFn &GetNopHandlerFunc();
+    const MultiRingPieceSceneFn &GetAdvanceTimerThenNextRoundOrEndFunc();
+    const MultiRingPieceSceneFn &GetStartNextPlayerAfterNextPlayerTimer();
+    const MultiRingPieceSceneFn &GetStartNextPlayerAfterPassPressed();
 
     /* 097c */ RingPiece mPieces[21];
     /* 0d6c */ EntriesAndCounters mEntriesAndCounters;

@@ -52,6 +52,26 @@ public:
     BOOL AdvanceRotateAway(s32 a);
     BOOL AdvanceUntilContactThenRotate(s32 a);
     BOOL SetCurrentFunc(WBenFn newFunc, s32 b);
+    WBenFn GetAdvanceUntilContactThenRotateAfterRotateBackSeventhFacing();
+    WBenFn GetAdvanceQuiverFunc();
+    WBenFn GetAdvanceUntilContactThenRotateAfterRotateBackFifthFacing();
+    WBenFn GetAdvanceRotateBackFunc();
+    WBenFn GetAdvanceRotateAwayFunc();
+    WBenFn GetAdvanceUntilNearestOutOfRangeAfterRotateAwayFirstFacing();
+    WBenFn GetAdvanceUntilNearestOutOfRangeAfterRotateAwaySecondFacing();
+    WBenFn GetAdvanceUntilNearestOutOfRangeAfterRotateAwayThirdFacing();
+    WBenFn GetAdvanceUntilNearestOutOfRangeAfterRotateAwayFourthFacing();
+    WBenFn GetAdvanceUntilNearestOutOfRangeAfterRotateAwayFifthFacing();
+    WBenFn GetAdvanceUntilNearestOutOfRangeAfterRotateAwaySixthFacing();
+    WBenFn GetAdvanceUntilNearestOutOfRangeAfterRotateAwaySeventhFacing();
+    WBenFn GetAdvanceUntilNearestOutOfRangeAfterRotateAwayEighthFacing();
+    WBenFn GetAdvanceUntilContactThenRotateAfterRotateBackEighthFacing();
+    WBenFn GetAdvanceUntilContactThenRotateAfterRotateBackSixthFacing();
+    WBenFn GetAdvanceUntilContactThenRotateAfterRotateBackFirstFacing();
+    WBenFn GetAdvanceUntilContactThenRotateAfterRotateBackSecondFacing();
+    WBenFn GetAdvanceUntilContactThenRotateAfterRotateBackThirdFacing();
+    WBenFn GetAdvanceUntilContactThenRotateAfterRotateBackFourthFacing();
+    WBenFn GetAdvanceUntilContactThenRotateFromTryInitOnCreate();
 
     /* 3f4 */ ModelRender mModels[2];
     /* 514 */ Rotation mSavedRotation;

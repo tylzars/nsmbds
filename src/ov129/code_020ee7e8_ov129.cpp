@@ -33,27 +33,25 @@
 #include "main/code_02023f80.h"
 #include "ov127/code_02099c38_ov127.h"
 
-static inline MultiPieceSceneFn func_ov129_0211a764_inline() {
+inline MultiPieceSceneFn MultiPieceScene::GetAdvanceDealThenCountdownFunc() {
     return &MultiPieceScene::AdvanceDealThenCountdown;
 }
 
 KindTableRecord data_ov129_0211a78c = {{func_ov129_020f09f4, 0x17f, 0x17f}, 2, 6, gMultiPieceSceneArchiveSlotList};
 
-static inline MultiPieceSceneFn func_ov129_0211a74c_inline() {
+inline MultiPieceSceneFn MultiPieceScene::GetAdvanceTimerThenShowResultFunc() {
     return &MultiPieceScene::AdvanceTimerThenShowResult;
 }
 
-static inline MultiPieceSceneFn func_ov129_0211a75c_inline() {
+inline MultiPieceSceneFn MultiPieceScene::GetAdvanceSecondsAndPiecesFunc() {
     return &MultiPieceScene::AdvanceSecondsAndPieces;
 }
 
-static inline MultiPieceSceneFn func_ov129_0211a754_inline() {
+inline MultiPieceSceneFn MultiPieceScene::GetAdvanceClearingPiecesFunc() {
     return &MultiPieceScene::AdvanceClearingPieces;
 }
 
 s32 gMultiKindCount;
-
-static inline MultiPieceSceneFn func_ov129_0211a73c_inline();
 
 MultiPiece::MultiPiece() : mPrevPiece(NULL), mNextPiece(NULL) {}
 
@@ -119,7 +117,7 @@ void MultiPieceScene::ResetTimersAndEnterDealState() {
     mTimer = 30;
     mCountPos.mX = 458752;
     mCountPos.mY = -196608;
-    mHandlerFunc = func_ov129_0211a764_inline();
+    mHandlerFunc = GetAdvanceDealThenCountdownFunc();
 }
 
 void MultiPieceScene::AdvanceDealThenCountdown() {
@@ -167,7 +165,7 @@ u16 gMultiPieceImageIndices[46] = {0, 0,   0,   0, 0, 0, 1,    2,   4, 3, 0, 1, 
                                    1, 2,   8,   7, 0, 1, 2,    0xa, 9, 0, 1, 2,    0xc,  0xb, 0, 1,
                                    2, 0xe, 0xd, 0, 1, 2, 0x10, 0xf, 0, 1, 2, 0x12, 0x11, 0};
 
-static inline MultiPieceSceneFn func_ov129_0211a744_inline() {
+inline MultiPieceSceneFn MultiPieceScene::GetNopHandlerFunc() {
     return &MultiPieceScene::NopHandler;
 }
 
@@ -213,7 +211,7 @@ s32 gMultiPieceSceneArchiveSlotList[4] = {0x12, 0xe, 0xd, 0x2f};
 
 void MultiPieceScene::EnterRoundState() {
     mDealProgress = 0;
-    mHandlerFunc = func_ov129_0211a75c_inline();
+    mHandlerFunc = GetAdvanceSecondsAndPiecesFunc();
 }
 
 void MultiPieceScene::AdvanceSecondsAndPieces() {
@@ -302,7 +300,7 @@ void MultiPieceScene::EndRound() {
     mPlayerPieces[0].mIsEnded = 1;
     mPlayerPieces[1].mIsEnded = 1;
     SetLowMusicTargetBigStepFlagOn();
-    mHandlerFunc = func_ov129_0211a73c_inline();
+    mHandlerFunc = GetEnterClearingWhenNoneFlyingOrBusyFunc();
 }
 
 void MultiPieceScene::EnterClearingWhenNoneFlyingOrBusy() {
@@ -323,7 +321,7 @@ void MultiPieceScene::EnterClearingWhenNoneFlyingOrBusy() {
 
 void MultiPieceScene::EnterClearingState() {
     mTimer = 4;
-    mHandlerFunc = func_ov129_0211a754_inline();
+    mHandlerFunc = GetAdvanceClearingPiecesFunc();
 }
 
 void MultiPieceScene::AdvanceClearingPieces() {
@@ -351,7 +349,7 @@ void MultiPieceScene::AdvanceClearingPieces() {
 
 void MultiPieceScene::EnterResultState() {
     mTimer = 60;
-    mHandlerFunc = func_ov129_0211a74c_inline();
+    mHandlerFunc = GetAdvanceTimerThenShowResultFunc();
 }
 
 void MultiPieceScene::AdvanceTimerThenShowResult() {
@@ -382,12 +380,12 @@ void MultiPieceScene::AdvanceTimerThenShowResult() {
 
 s32 gMultiPiecesPerKind;
 
-static inline MultiPieceSceneFn func_ov129_0211a73c_inline() {
+inline MultiPieceSceneFn MultiPieceScene::GetEnterClearingWhenNoneFlyingOrBusyFunc() {
     return &MultiPieceScene::EnterClearingWhenNoneFlyingOrBusy;
 }
 
 void MultiPieceScene::EnterNopState() {
-    mHandlerFunc = func_ov129_0211a744_inline();
+    mHandlerFunc = GetNopHandlerFunc();
 }
 
 void MultiPieceScene::NopHandler() {}

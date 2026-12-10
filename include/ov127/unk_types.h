@@ -156,6 +156,55 @@ public:
     void func_ov127_0209b6a8();
     void StartPulseWithBurst();
 
+    static TouchButtonFn GetAdvanceFramesThenSlideAndRockFunc();
+    TouchButtonFn GetDrawUnpressedEntryFunc();
+    TouchButtonFn GetDrawEntriesPulseFunc();
+    static TouchButtonFn GetAdvanceGrowAndSlideThenBurstFunc();
+    static TouchButtonFn GetAdvanceSlideThenEnableFunc();
+    static TouchButtonFn GetAdvanceSlideHorizontalFunc();
+    TouchButtonFn GetAdvancePressedProgressFunc();
+    static TouchButtonFn GetStartSlideFromTopFunc();
+    static TouchButtonFn GetStartSlideFromBottomFunc();
+    static TouchButtonFn GetStartSlideFromLeftFunc();
+    static TouchButtonFn GetStartSlideFromRightFunc();
+    static TouchButtonFn GetStartGrowThenPulseWithBurstFirstFunc();
+    static TouchButtonFn GetDrawEntriesScaledShrinkFunc();
+    static TouchButtonFn GetStartGrowThenPulseWithBurstThirdFunc();
+    static TouchButtonFn GetStartShrinkInThenRockSecondFunc();
+    static TouchButtonFn GetStartSlideFromAboveScreenFunc();
+    static TouchButtonFn GetAdvanceGrowThenPulseThirdFunc();
+    TouchButtonFn GetDrawPressedEntryFunc();
+    static TouchButtonFn GetStartSlideDownAndBobFunc();
+    static TouchButtonFn GetAdvanceSlideDownThenBobFunc();
+    static TouchButtonFn GetApproachFinalPosYAfterSlideFromTopFunc();
+    static TouchButtonFn GetAdvanceSlideVerticalFunc();
+    static TouchButtonFn GetApproachFinalPosXThenEnableAfterSlideFromLeftFunc();
+    TouchButtonFn GetAdvanceSlideDownThenBobFromStartSlideDownAndBob();
+    static TouchButtonFn GetAdvanceGrowThenPulseFirstFunc();
+    static TouchButtonFn GetAdvanceShrinkInThenRockFirstFunc();
+    static TouchButtonFn GetAdvanceGrowThenPulseFourthFunc();
+    static TouchButtonFn GetStartGrowAndSlideFunc();
+    static TouchButtonFn GetStartGrowThenPulseFunc();
+    TouchButtonFn GetDrawEntriesAndPlayerMarkerFunc();
+    static TouchButtonFn GetDrawEntriesScaledGrowFirstFunc();
+    static TouchButtonFn GetDrawEntriesBigGrowThenPulseFunc();
+    static TouchButtonFn GetDrawEntriesGrowThenPulseFunc();
+    static TouchButtonFn GetDrawEntriesShrinkInThenRockFunc();
+    static TouchButtonFn GetNopHandlerFunc();
+    static TouchButtonFn GetDrawEntriesAndNumberFunc();
+    static TouchButtonFn GetDrawEntriesBobbingFunc();
+    TouchButtonFn GetDrawEntriesAndPlayerEntriesFunc();
+    static TouchButtonFn GetStartGrowThenPulseWithBurstSecondFunc();
+    static TouchButtonFn GetAdvanceShrinkInThenRockSecondFunc();
+    TouchButtonFn GetApproachProgressThenClearFunc();
+    static TouchButtonFn GetStartShrinkInThenRockFirstFunc();
+    static TouchButtonFn GetStartSlideFromRightAndProgressFunc();
+    static TouchButtonFn GetAdvanceGrowThenPulseSecondFunc();
+    TouchButtonFn GetAdvanceProgressCycleFunc();
+    static TouchButtonFn GetDrawEntriesScaledGrowSecondFunc();
+    TouchButtonFn GetDrawEntriesRockingFunc();
+    static TouchButtonFn GetDrawEntriesGrowAndSpreadFunc();
+
     /* 00 */ TouchButtonFn mHandlerFunc;
     /* 08 */ TouchButtonFn mDrawFunc;
     /* 10 */ Unk020b7260A mPos;
@@ -306,6 +355,11 @@ public:
     void AdvanceWithDragAndGravity();
     void AdvanceByKind();
     void Start(s32 a, s16 b, PlaneVector *c, PlaneVector *d, PlaneVector *e, void (*f)());
+
+    static ParticleFn GetAdvanceBetweenPointsFunc();
+    static ParticleFn GetDrawFixedEntryFunc();
+    static ParticleFn GetDrawEntryByTimerFunc();
+    static ParticleFn GetAdvanceWithDragAndGravityFunc();
 
     /* 00 */ void (*mArrivalFunc)();
     /* 04 */ PlaneVector mPos;

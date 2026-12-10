@@ -29,43 +29,43 @@
 
 s32 data_ov129_02119c8c[4] = {0x16, 0x25, 0xf, 0x2f};
 KindTableRecord data_ov129_02119c9c = {{CreateMultiRingPieceScene, 0x16c, 0x16c}, 2, 0xf, data_ov129_02119c8c};
-static inline const MultiRingPieceSceneFn &data_ov129_02119c84_inline() {
+inline const MultiRingPieceSceneFn &MultiRingPieceScene::GetEnterUntilCycleDoneFunc() {
     return &MultiRingPieceScene::EnterUntilCycleDone;
 }
 
-static inline const MultiRingPieceSceneFn &data_ov129_02119c7c_inline() {
+inline const MultiRingPieceSceneFn &MultiRingPieceScene::GetAdvanceUntilCycleDoneFunc() {
     return &MultiRingPieceScene::AdvanceUntilCycleDone;
 }
 
-static inline const MultiRingPieceSceneFn &data_ov129_02119c74_inline() {
+inline const MultiRingPieceSceneFn &MultiRingPieceScene::GetStartNextPlayerFromAdvanceUntilCycleDone() {
     return &MultiRingPieceScene::StartNextPlayer;
 }
 
-static inline const MultiRingPieceSceneFn &data_ov129_02119c6c_inline() {
+inline const MultiRingPieceSceneFn &MultiRingPieceScene::GetAdvanceDraggingAndTakePiecesFunc() {
     return &MultiRingPieceScene::AdvanceDraggingAndTakePieces;
 }
 
-static inline const MultiRingPieceSceneFn &data_ov129_02119c64_inline() {
+inline const MultiRingPieceSceneFn &MultiRingPieceScene::GetStartRankMessageFunc() {
     return &MultiRingPieceScene::StartRankMessage;
 }
 
-static inline const MultiRingPieceSceneFn &data_ov129_02119c44_inline() {
+inline const MultiRingPieceSceneFn &MultiRingPieceScene::GetStartResultTimerAndAdjustCountersFunc() {
     return &MultiRingPieceScene::StartResultTimerAndAdjustCounters;
 }
 
-static inline const MultiRingPieceSceneFn &data_ov129_02119c54_inline() {
+inline const MultiRingPieceSceneFn &MultiRingPieceScene::GetNopHandlerFunc() {
     return &MultiRingPieceScene::NopHandler;
 }
 
-static inline const MultiRingPieceSceneFn &data_ov129_02119c4c_inline() {
+inline const MultiRingPieceSceneFn &MultiRingPieceScene::GetAdvanceTimerThenNextRoundOrEndFunc() {
     return &MultiRingPieceScene::AdvanceTimerThenNextRoundOrEnd;
 }
 
-static inline const MultiRingPieceSceneFn &data_ov129_02119c5c_inline() {
+inline const MultiRingPieceSceneFn &MultiRingPieceScene::GetStartNextPlayerAfterNextPlayerTimer() {
     return &MultiRingPieceScene::StartNextPlayer;
 }
 
-static inline const MultiRingPieceSceneFn &data_ov129_02119c3c_inline() {
+inline const MultiRingPieceSceneFn &MultiRingPieceScene::GetStartNextPlayerAfterPassPressed() {
     return &MultiRingPieceScene::StartNextPlayer;
 }
 
@@ -327,7 +327,7 @@ void MultiRingPieceScene::ResetForStartCode(s32 restartArg) {
     mCurrentPlayer = -1;
     mDraggedPieceIndex = -1;
     mIsTakeCountOdd = 0;
-    mHandlerFunc = data_ov129_02119c84_inline();
+    mHandlerFunc = GetEnterUntilCycleDoneFunc();
     mCenterImageTimer = 0;
     mResultTimer = 0;
     mCenterImageIndex = 2;
@@ -426,13 +426,13 @@ BOOL MultiRingPieceScene::IsTouchPressedInNextPlayerBox() {
 
 void MultiRingPieceScene::EnterUntilCycleDone() {
     mCycleCount += 1;
-    mHandlerFunc = data_ov129_02119c7c_inline();
+    mHandlerFunc = GetAdvanceUntilCycleDoneFunc();
 }
 
 void MultiRingPieceScene::AdvanceUntilCycleDone() {
     BOOL isCycleDone = mPlayerCycle.mTimer < 0;
     if (isCycleDone) {
-        mHandlerFunc = data_ov129_02119c74_inline();
+        mHandlerFunc = GetStartNextPlayerFromAdvanceUntilCycleDone();
     }
 }
 
@@ -454,7 +454,7 @@ void MultiRingPieceScene::StartNextPlayer() {
     }
     OpenButton(mCurrentPlayer + TOUCH_BUTTON_KIND_PARTICIPANT_FIRST, 128, 184, 0, -1, 4);
     mIsCurrentPlayerStarted = 1;
-    mHandlerFunc = data_ov129_02119c6c_inline();
+    mHandlerFunc = GetAdvanceDraggingAndTakePiecesFunc();
 }
 
 void MultiRingPieceScene::AdvanceDraggingAndTakePieces() {
@@ -462,7 +462,7 @@ void MultiRingPieceScene::AdvanceDraggingAndTakePieces() {
     if (mNextPlayerTimer > 0) {
         mNextPlayerTimer -= 1;
         if (mNextPlayerTimer <= 0) {
-            mHandlerFunc = data_ov129_02119c5c_inline();
+            mHandlerFunc = GetStartNextPlayerAfterNextPlayerTimer();
         }
         AdvanceFallingPieces();
         return;
@@ -480,7 +480,7 @@ void MultiRingPieceScene::AdvanceDraggingAndTakePieces() {
     if (draggedIndex < 0) {
         if (IsTouchPressedInNextPlayerBox()) {
             StartSound2(NCS_SE_VS_PLAYER_PASS);
-            mHandlerFunc = data_ov129_02119c3c_inline();
+            mHandlerFunc = GetStartNextPlayerAfterPassPressed();
         } else {
             BOOL isPressed = FALSE;
             if (gTouchRecords[mCurrentPlayer].mDown != 0) {
@@ -601,7 +601,7 @@ void MultiRingPieceScene::AdvanceDraggingAndTakePieces() {
         if (mResultTimer > 0) {
             mResultTimer -= 1;
             if (mResultTimer <= 0) {
-                mHandlerFunc = data_ov129_02119c44_inline();
+                mHandlerFunc = GetStartResultTimerAndAdjustCountersFunc();
             }
         } else {
             RemoveButtonsOfKind(47);
@@ -627,7 +627,7 @@ void MultiRingPieceScene::StartResultTimerAndAdjustCounters() {
     mResultTimer = 120;
     mIsCurrentPlayerStarted = 0;
     mIsResultShown = 1;
-    mHandlerFunc = data_ov129_02119c4c_inline();
+    mHandlerFunc = GetAdvanceTimerThenNextRoundOrEndFunc();
     for (s32 i = 0; i < 4; i++) {
         if ((gParticipantFlags[i] & 2) != 0) {
             if (mIsTakeCountOdd == 1) {
@@ -662,7 +662,7 @@ void MultiRingPieceScene::AdvanceTimerThenNextRoundOrEnd() {
                 return;
             }
             mIsRoundShown = 0;
-            mHandlerFunc = data_ov129_02119c64_inline();
+            mHandlerFunc = GetStartRankMessageFunc();
         }
     }
     AdvanceFallingPieces();
@@ -688,7 +688,7 @@ void MultiRingPieceScene::StartRankMessage() {
             mCenterImageIndex = 4;
         }
     }
-    mHandlerFunc = data_ov129_02119c54_inline();
+    mHandlerFunc = GetNopHandlerFunc();
 }
 
 void MultiRingPieceScene::NopHandler() {}

@@ -2058,12 +2058,12 @@ gTwoAngleStartFourPlayers kind:data(any) addr:0x02115cc0
 gEllipseStartFourPlayers kind:data(word[16]) addr:0x02115d00
 gMultiLargeStepOffsets kind:data(any) addr:0x02115d40
 gMultiSmallStepOffsets kind:data(word[5]) addr:0x02115d54
-@2619 kind:data(any) addr:0x02115d68 local
-@2580 kind:data(any) addr:0x02115d78 local
-@2562 kind:data(any) addr:0x02115d8c local
-@2603 kind:data(any) addr:0x02115da0 local
-@2560 kind:data(any) addr:0x02115dd0 local
-@2578 kind:data(word[84]) addr:0x02115e60 local
+@2620 kind:data(any) addr:0x02115d68 local
+@2581 kind:data(any) addr:0x02115d78 local
+@2563 kind:data(any) addr:0x02115d8c local
+@2604 kind:data(any) addr:0x02115da0 local
+@2561 kind:data(any) addr:0x02115dd0 local
+@2579 kind:data(word[84]) addr:0x02115e60 local
 gMultiDrifterFastNextStep kind:data(any) addr:0x02115fb0
 gMultiDrifterSlowNextStep kind:data(any) addr:0x02115fb4
 gMultiDrifterNextState kind:data(any) addr:0x02115fb8
@@ -2509,16 +2509,16 @@ data_ov129_02119b38 kind:data(any) addr:0x02119b38
 data_ov129_02119ba0 kind:data(any) addr:0x02119ba0
 _ZTV17MultiDropBinScene kind:data(word[34]) addr:0x02119bb4
 data_ov129_02119bbc kind:data(any) addr:0x02119bbc
-@2665 kind:data(any) addr:0x02119c3c local
-@2645 kind:data(any) addr:0x02119c44 local
-@2655 kind:data(any) addr:0x02119c4c local
-@2650 kind:data(any) addr:0x02119c54 local
-@2660 kind:data(any) addr:0x02119c5c local
-@2640 kind:data(any) addr:0x02119c64 local
-@2635 kind:data(any) addr:0x02119c6c local
-@2630 kind:data(any) addr:0x02119c74 local
-@2625 kind:data(any) addr:0x02119c7c local
-@2620 kind:data(any) addr:0x02119c84 local
+@2675 kind:data(any) addr:0x02119c3c local
+@2651 kind:data(any) addr:0x02119c44 local
+@2663 kind:data(any) addr:0x02119c4c local
+@2657 kind:data(any) addr:0x02119c54 local
+@2669 kind:data(any) addr:0x02119c5c local
+@2645 kind:data(any) addr:0x02119c64 local
+@2639 kind:data(any) addr:0x02119c6c local
+@2633 kind:data(any) addr:0x02119c74 local
+@2627 kind:data(any) addr:0x02119c7c local
+@2621 kind:data(any) addr:0x02119c84 local
 data_ov129_02119c8c kind:data(any) addr:0x02119c8c
 data_ov129_02119c9c kind:data(any) addr:0x02119c9c
 _ZTV19MultiRingPieceScene kind:data(word[34]) addr:0x02119cb0
@@ -2671,12 +2671,12 @@ _ZTV14MultiPairScene kind:data(word[34]) addr:0x0211a5bc
 data_ov129_0211a694 kind:data(any) addr:0x0211a694
 data_ov129_0211a6a0 kind:data(any) addr:0x0211a6a0
 _ZTV22MultiRisingTargetScene kind:data(word[34]) addr:0x0211a6b4
-@2754 kind:data(any) addr:0x0211a73c local
-@2595 kind:data(any) addr:0x0211a744 local
-@2517 kind:data(any) addr:0x0211a74c local
-@2529 kind:data(any) addr:0x0211a754 local
-@2523 kind:data(any) addr:0x0211a75c local
-@2511 kind:data(any) addr:0x0211a764 local
+@2760 kind:data(any) addr:0x0211a73c local
+@2600 kind:data(any) addr:0x0211a744 local
+@2519 kind:data(any) addr:0x0211a74c local
+@2533 kind:data(any) addr:0x0211a754 local
+@2526 kind:data(any) addr:0x0211a75c local
+@2512 kind:data(any) addr:0x0211a764 local
 _ZTV10MultiPiece kind:data(any) addr:0x0211a76c
 gMultiPieceSceneArchiveSlotList kind:data(any) addr:0x0211a77c
 data_ov129_0211a78c kind:data(any) addr:0x0211a78c
@@ -2810,34 +2810,34 @@ gMultiPatternCells kind:data(any) addr:0x0211b05c
 gMultiCellPosXGridSix kind:data(any) addr:0x0211b09c
 gMultiCellPosYGridSix kind:data(any) addr:0x0211b0e4
 _ZTV14MultiGridScene kind:data(word[34]) addr:0x0211b12c
-@2729 kind:data(any) addr:0x0211b1b4 local
-@2735 kind:data(any) addr:0x0211b1bc local
-@2777 kind:data(any) addr:0x0211b1c4 local
-@2789 kind:data(any) addr:0x0211b1cc local
-@2783 kind:data(any) addr:0x0211b1d4 local
+@2743 kind:data(any) addr:0x0211b1b4 local
+@2750 kind:data(any) addr:0x0211b1bc local
+@2799 kind:data(any) addr:0x0211b1c4 local
+@2813 kind:data(any) addr:0x0211b1cc local
+@2806 kind:data(any) addr:0x0211b1d4 local
 data_ov129_0211b1dc kind:data(any) addr:0x0211b1dc
-@2795 kind:data(any) addr:0x0211b1e4 local
-@2771 kind:data(any) addr:0x0211b1ec local
-@2765 kind:data(any) addr:0x0211b1f4 local
-@2759 kind:data(any) addr:0x0211b1fc local
-@2753 kind:data(any) addr:0x0211b204 local
-@2747 kind:data(word[2]) addr:0x0211b20c local
-@2723 kind:data(any) addr:0x0211b214 local
-@2801 kind:data(any) addr:0x0211b21c local
-@2807 kind:data(any) addr:0x0211b224 local
-@2347 kind:data(any) addr:0x0211b22c local
-@2717 kind:data(any) addr:0x0211b234 local
-@2711 kind:data(any) addr:0x0211b23c local
-@2705 kind:data(any) addr:0x0211b244 local
-@2699 kind:data(any) addr:0x0211b24c local
-@2693 kind:data(any) addr:0x0211b254 local
-@2687 kind:data(any) addr:0x0211b25c local
-@2681 kind:data(any) addr:0x0211b264 local
-@2675 kind:data(any) addr:0x0211b26c local
-@2669 kind:data(any) addr:0x0211b274 local
-@2663 kind:data(any) addr:0x0211b27c local
-@2657 kind:data(any) addr:0x0211b284 local
-@2741 kind:data(any) addr:0x0211b28c local
+@2820 kind:data(any) addr:0x0211b1e4 local
+@2792 kind:data(any) addr:0x0211b1ec local
+@2785 kind:data(any) addr:0x0211b1f4 local
+@2778 kind:data(any) addr:0x0211b1fc local
+@2771 kind:data(any) addr:0x0211b204 local
+@2764 kind:data(word[2]) addr:0x0211b20c local
+@2736 kind:data(any) addr:0x0211b214 local
+@2827 kind:data(any) addr:0x0211b21c local
+@2834 kind:data(any) addr:0x0211b224 local
+@2348 kind:data(any) addr:0x0211b22c local
+@2729 kind:data(any) addr:0x0211b234 local
+@2722 kind:data(any) addr:0x0211b23c local
+@2715 kind:data(any) addr:0x0211b244 local
+@2708 kind:data(any) addr:0x0211b24c local
+@2701 kind:data(any) addr:0x0211b254 local
+@2694 kind:data(any) addr:0x0211b25c local
+@2687 kind:data(any) addr:0x0211b264 local
+@2680 kind:data(any) addr:0x0211b26c local
+@2673 kind:data(any) addr:0x0211b274 local
+@2666 kind:data(any) addr:0x0211b27c local
+@2659 kind:data(any) addr:0x0211b284 local
+@2757 kind:data(any) addr:0x0211b28c local
 data_ov129_0211b294 kind:data(any) addr:0x0211b294
 _ZTV10BoardScene kind:data(word[34]) addr:0x0211b2a8
 data_ov129_0211b2b0 kind:data(word[32]) addr:0x0211b2b0
@@ -3774,14 +3774,14 @@ gMultiPairDealStepAdvanceFuncs kind:bss addr:0x02122034
 gMultiPairCardStateAdvanceFuncs kind:bss addr:0x02122064
 gMultiCardImages kind:bss(size=0x5c) addr:0x0212209c
 gMultiPenaltyTouchCount kind:bss(size=0x4) addr:0x021220f8
-_ZGVcountPanelTarget$2729 kind:bss addr:0x021220fc local
-_ZGVcountPanelTarget$2567 kind:bss addr:0x02122100 local
+_ZGVcountPanelTarget$2734 kind:bss addr:0x021220fc local
+_ZGVcountPanelTarget$2571 kind:bss addr:0x02122100 local
 gMultiPiecesPerKind kind:bss addr:0x02122104
 gMultiKindCount kind:bss addr:0x02122108
-@2570 kind:bss addr:0x0212210c local
-countPanelTarget$2567 kind:bss addr:0x02122118 local
-@2732 kind:bss addr:0x02122124 local
-countPanelTarget$2729 kind:bss addr:0x02122130 local
+@2574 kind:bss addr:0x0212210c local
+countPanelTarget$2571 kind:bss addr:0x02122118 local
+@2737 kind:bss addr:0x02122124 local
+countPanelTarget$2734 kind:bss addr:0x02122130 local
 gMultiPieceImages kind:bss addr:0x0212213c
 gMultiFlyerMarkerStateAdvanceFuncs kind:bss addr:0x021221d4
 gMultiFlyerWaveStepAdvanceFuncs kind:bss addr:0x021221e4

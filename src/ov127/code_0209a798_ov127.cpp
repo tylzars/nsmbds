@@ -24,26 +24,13 @@
 #include "ov130/code_02135230_ov130.h"
 #include "ov128/code_02100cf4_ov128.h"
 
-static inline TouchButtonFn StartGrowAndSlide_inline();
-static inline TouchButtonFn StartGrowThenPulse_inline();
-static inline TouchButtonFn NopHandler_inline();
-static inline ParticleFn DrawEntryByTimer_inline();
-static inline ParticleFn AdvanceWithDragAndGravity_inline();
-static inline TouchButtonFn StartGrowThenPulseWithBurst_inline3();
-static inline TouchButtonFn AdvanceShrinkInThenRock_inline2();
-static inline TouchButtonFn StartShrinkInThenRock_inline2();
-static inline TouchButtonFn StartSlideFromRightAndProgress_inline();
-static inline TouchButtonFn AdvanceGrowThenPulse_inline4();
-static inline TouchButtonFn func_ov127_0209c464_inline2();
-static inline TouchButtonFn DrawEntriesGrowAndSpread_inline();
-
-static inline TouchButtonFn AdvanceFramesThenSlideAndRock_inline() {
+inline TouchButtonFn TouchButton::GetAdvanceFramesThenSlideAndRockFunc() {
     return &TouchButton::AdvanceFramesThenSlideAndRock;
 }
 
 const FirstTileTable gSlotFirstTiles = {{0x380, 0x300, 0x340}};
 
-static inline TouchButtonFn DrawUnpressedEntry_inline() {
+inline TouchButtonFn TouchButton::GetDrawUnpressedEntryFunc() {
     return &TouchButton::DrawUnpressedEntry;
 }
 
@@ -51,7 +38,7 @@ inline TouchButton::~TouchButton() {}
 
 TouchButton gButtons[6];
 
-static inline TouchButtonFn DrawEntriesPulse_inline() {
+inline TouchButtonFn TouchButton::GetDrawEntriesPulseFunc() {
     return &TouchButton::DrawEntriesPulse;
 }
 
@@ -159,31 +146,31 @@ inline Particle::~Particle() {}
 
 Particle gParticles[64];
 
-static inline TouchButtonFn AdvanceGrowAndSlideThenBurst_inline() {
+inline TouchButtonFn TouchButton::GetAdvanceGrowAndSlideThenBurstFunc() {
     return &TouchButton::AdvanceGrowAndSlideThenBurst;
 }
 
-static inline ParticleFn AdvanceBetweenPoints_inline() {
+inline ParticleFn Particle::GetAdvanceBetweenPointsFunc() {
     return &Particle::AdvanceBetweenPoints;
 }
 
-static inline ParticleFn DrawFixedEntry_inline() {
+inline ParticleFn Particle::GetDrawFixedEntryFunc() {
     return &Particle::DrawFixedEntry;
 }
 
-static inline TouchButtonFn AdvanceSlideThenEnable_inline() {
+inline TouchButtonFn TouchButton::GetAdvanceSlideThenEnableFunc() {
     return &TouchButton::AdvanceSlideThenEnable;
 }
 
 u8 gTileSlotInUse[2][3];
 
-static inline TouchButtonFn AdvanceSlideHorizontal_inline() {
+inline TouchButtonFn TouchButton::GetAdvanceSlideHorizontalFunc() {
     return &TouchButton::AdvanceSlideHorizontal;
 }
 
 ParticleFn gParticleAdvanceFuncs[2] = {
-    AdvanceWithDragAndGravity_inline(),
-    AdvanceBetweenPoints_inline(),
+    Particle::GetAdvanceWithDragAndGravityFunc(),
+    Particle::GetAdvanceBetweenPointsFunc(),
 };
 
 static inline BOOL AdvancePressedProgress_inline(TouchButton *touchButton) {
@@ -195,31 +182,31 @@ static inline BOOL AdvancePressedProgress_inline(TouchButton *touchButton) {
     return FALSE;
 }
 
-static inline TouchButtonFn AdvancePressedProgress_inline2() {
+inline TouchButtonFn TouchButton::GetAdvancePressedProgressFunc() {
     return &TouchButton::AdvancePressedProgress;
 }
 
-static inline TouchButtonFn StartSlideFromTop_inline() {
+inline TouchButtonFn TouchButton::GetStartSlideFromTopFunc() {
     return &TouchButton::StartSlideFromTop;
 }
 
-static inline TouchButtonFn StartSlideFromBottom_inline() {
+inline TouchButtonFn TouchButton::GetStartSlideFromBottomFunc() {
     return &TouchButton::StartSlideFromBottom;
 }
 
-static inline TouchButtonFn StartSlideFromLeft_inline() {
+inline TouchButtonFn TouchButton::GetStartSlideFromLeftFunc() {
     return &TouchButton::StartSlideFromLeft;
 }
 
-static inline TouchButtonFn StartSlideFromRight_inline() {
+inline TouchButtonFn TouchButton::GetStartSlideFromRightFunc() {
     return &TouchButton::StartSlideFromRight;
 }
 
-static inline TouchButtonFn StartGrowThenPulseWithBurst_inline() {
+inline TouchButtonFn TouchButton::GetStartGrowThenPulseWithBurstFirstFunc() {
     return &TouchButton::StartGrowThenPulseWithBurst;
 }
 
-static inline TouchButtonFn func_ov127_0209bbd8_inline() {
+inline TouchButtonFn TouchButton::GetDrawEntriesScaledShrinkFunc() {
     return &TouchButton::func_ov127_0209bbd8;
 }
 
@@ -297,109 +284,109 @@ void Particle::DrawEntryByTimer() {
     DrawEntryOnScreenWithNullMatrix(entryLists[mTimer & 15], mPos.mX >> 12, mPos.mY >> 12, -1, -1);
 }
 
-static inline TouchButtonFn StartGrowThenPulseWithBurst_inline2() {
+inline TouchButtonFn TouchButton::GetStartGrowThenPulseWithBurstThirdFunc() {
     return &TouchButton::StartGrowThenPulseWithBurst;
 }
 
-static inline TouchButtonFn StartShrinkInThenRock_inline() {
+inline TouchButtonFn TouchButton::GetStartShrinkInThenRockSecondFunc() {
     return &TouchButton::StartShrinkInThenRock;
 }
 
 s32 gShownPlayerMask;
 
-static inline TouchButtonFn StartSlideFromAboveScreen_inline() {
+inline TouchButtonFn TouchButton::GetStartSlideFromAboveScreenFunc() {
     return &TouchButton::StartSlideFromAboveScreen;
 }
 
-static inline TouchButtonFn AdvanceGrowThenPulse_inline() {
+inline TouchButtonFn TouchButton::GetAdvanceGrowThenPulseThirdFunc() {
     return &TouchButton::AdvanceGrowThenPulse;
 }
 
-static inline TouchButtonFn DrawPressedEntry_inline() {
+inline TouchButtonFn TouchButton::GetDrawPressedEntryFunc() {
     return &TouchButton::DrawPressedEntry;
 }
 
-static inline TouchButtonFn StartSlideDownAndBob_inline() {
+inline TouchButtonFn TouchButton::GetStartSlideDownAndBobFunc() {
     return &TouchButton::StartSlideDownAndBob;
 }
 
-static inline TouchButtonFn AdvanceSlideDownThenBob_inline() {
+inline TouchButtonFn TouchButton::GetAdvanceSlideDownThenBobFunc() {
     return &TouchButton::AdvanceSlideDownThenBob;
 }
 
-static inline TouchButtonFn func_ov127_0209c93c_inline() {
+inline TouchButtonFn TouchButton::GetApproachFinalPosYAfterSlideFromTopFunc() {
     return &TouchButton::func_ov127_0209c93c;
 }
 
-static inline TouchButtonFn AdvanceSlideVertical_inline() {
+inline TouchButtonFn TouchButton::GetAdvanceSlideVerticalFunc() {
     return &TouchButton::AdvanceSlideVertical;
 }
 
-static inline TouchButtonFn func_ov127_0209c8dc_inline() {
+inline TouchButtonFn TouchButton::GetApproachFinalPosXThenEnableAfterSlideFromLeftFunc() {
     return &TouchButton::func_ov127_0209c8dc;
 }
 
-static inline TouchButtonFn AdvanceSlideDownThenBob_inline2() {
+inline TouchButtonFn TouchButton::GetAdvanceSlideDownThenBobFromStartSlideDownAndBob() {
     return &TouchButton::AdvanceSlideDownThenBob;
 }
 
-static inline TouchButtonFn AdvanceGrowThenPulse_inline2() {
+inline TouchButtonFn TouchButton::GetAdvanceGrowThenPulseFirstFunc() {
     return &TouchButton::AdvanceGrowThenPulse;
 }
 
 ParticleFn gParticleDrawFuncs[2] = {
-    DrawEntryByTimer_inline(),
-    DrawFixedEntry_inline(),
+    Particle::GetDrawEntryByTimerFunc(),
+    Particle::GetDrawFixedEntryFunc(),
 };
 
-static inline TouchButtonFn AdvanceShrinkInThenRock_inline() {
+inline TouchButtonFn TouchButton::GetAdvanceShrinkInThenRockFirstFunc() {
     return &TouchButton::AdvanceShrinkInThenRock;
 }
 
-static inline TouchButtonFn AdvanceGrowThenPulse_inline3() {
+inline TouchButtonFn TouchButton::GetAdvanceGrowThenPulseFourthFunc() {
     return &TouchButton::AdvanceGrowThenPulse;
 }
 
 TouchButtonFn gStyleStartFuncs[16] = {
     0,
-    StartSlideFromTop_inline(),
-    StartSlideFromBottom_inline(),
-    StartSlideFromLeft_inline(),
-    StartSlideFromRight_inline(),
-    StartGrowThenPulseWithBurst_inline(),
-    StartGrowThenPulseWithBurst_inline3(),
-    StartShrinkInThenRock_inline2(),
-    StartGrowThenPulse_inline(),
-    StartGrowThenPulseWithBurst_inline2(),
-    StartShrinkInThenRock_inline(),
-    StartGrowAndSlide_inline(),
-    StartSlideFromAboveScreen_inline(),
-    NopHandler_inline(),
-    StartSlideFromRightAndProgress_inline(),
-    StartSlideDownAndBob_inline(),
+    TouchButton::GetStartSlideFromTopFunc(),
+    TouchButton::GetStartSlideFromBottomFunc(),
+    TouchButton::GetStartSlideFromLeftFunc(),
+    TouchButton::GetStartSlideFromRightFunc(),
+    TouchButton::GetStartGrowThenPulseWithBurstFirstFunc(),
+    TouchButton::GetStartGrowThenPulseWithBurstSecondFunc(),
+    TouchButton::GetStartShrinkInThenRockFirstFunc(),
+    TouchButton::GetStartGrowThenPulseFunc(),
+    TouchButton::GetStartGrowThenPulseWithBurstThirdFunc(),
+    TouchButton::GetStartShrinkInThenRockSecondFunc(),
+    TouchButton::GetStartGrowAndSlideFunc(),
+    TouchButton::GetStartSlideFromAboveScreenFunc(),
+    TouchButton::GetNopHandlerFunc(),
+    TouchButton::GetStartSlideFromRightAndProgressFunc(),
+    TouchButton::GetStartSlideDownAndBobFunc(),
 };
 
 s16 gSlideSpeedPerCall = 0x10;
 
-static inline TouchButtonFn StartGrowAndSlide_inline() {
+inline TouchButtonFn TouchButton::GetStartGrowAndSlideFunc() {
     return &TouchButton::StartGrowAndSlide;
 }
 
-static inline TouchButtonFn StartGrowThenPulse_inline() {
+inline TouchButtonFn TouchButton::GetStartGrowThenPulseFunc() {
     return &TouchButton::StartGrowThenPulse;
 }
 
 s32 gWasKindOneOrTwoPressed;
 
-static inline TouchButtonFn DrawEntriesAndPlayerMarker_inline() {
+inline TouchButtonFn TouchButton::GetDrawEntriesAndPlayerMarkerFunc() {
     return &TouchButton::DrawEntriesAndPlayerMarker;
 }
 
-static inline TouchButtonFn func_ov127_0209c464_inline() {
+inline TouchButtonFn TouchButton::GetDrawEntriesScaledGrowFirstFunc() {
     return &TouchButton::func_ov127_0209c464;
 }
 
-static inline TouchButtonFn DrawEntriesBigGrowThenPulse_inline() {
+inline TouchButtonFn TouchButton::GetDrawEntriesBigGrowThenPulseFunc() {
     return &TouchButton::DrawEntriesBigGrowThenPulse;
 }
 
@@ -407,52 +394,52 @@ s32 gIsPressEnabled = 1;
 
 TouchButtonFn gStyleAdvanceFuncs[16] = {
     0,
-    func_ov127_0209c93c_inline(),
-    AdvanceSlideVertical_inline(),
-    func_ov127_0209c8dc_inline(),
-    AdvanceSlideThenEnable_inline(),
-    AdvanceGrowThenPulse_inline2(),
-    AdvanceGrowThenPulse_inline4(),
-    AdvanceShrinkInThenRock_inline(),
-    AdvanceGrowThenPulse_inline(),
-    AdvanceGrowThenPulse_inline3(),
-    AdvanceShrinkInThenRock_inline2(),
-    AdvanceGrowAndSlideThenBurst_inline(),
-    AdvanceFramesThenSlideAndRock_inline(),
+    TouchButton::GetApproachFinalPosYAfterSlideFromTopFunc(),
+    TouchButton::GetAdvanceSlideVerticalFunc(),
+    TouchButton::GetApproachFinalPosXThenEnableAfterSlideFromLeftFunc(),
+    TouchButton::GetAdvanceSlideThenEnableFunc(),
+    TouchButton::GetAdvanceGrowThenPulseFirstFunc(),
+    TouchButton::GetAdvanceGrowThenPulseSecondFunc(),
+    TouchButton::GetAdvanceShrinkInThenRockFirstFunc(),
+    TouchButton::GetAdvanceGrowThenPulseThirdFunc(),
+    TouchButton::GetAdvanceGrowThenPulseFourthFunc(),
+    TouchButton::GetAdvanceShrinkInThenRockSecondFunc(),
+    TouchButton::GetAdvanceGrowAndSlideThenBurstFunc(),
+    TouchButton::GetAdvanceFramesThenSlideAndRockFunc(),
     0,
-    AdvanceSlideHorizontal_inline(),
-    AdvanceSlideDownThenBob_inline(),
+    TouchButton::GetAdvanceSlideHorizontalFunc(),
+    TouchButton::GetAdvanceSlideDownThenBobFunc(),
 };
 
-static inline TouchButtonFn DrawEntriesGrowThenPulse_inline() {
+inline TouchButtonFn TouchButton::GetDrawEntriesGrowThenPulseFunc() {
     return &TouchButton::DrawEntriesGrowThenPulse;
 }
 
-static inline TouchButtonFn DrawEntriesShrinkInThenRock_inline() {
+inline TouchButtonFn TouchButton::GetDrawEntriesShrinkInThenRockFunc() {
     return &TouchButton::DrawEntriesShrinkInThenRock;
 }
 
-static inline TouchButtonFn NopHandler_inline() {
+inline TouchButtonFn TouchButton::GetNopHandlerFunc() {
     return &TouchButton::NopHandler;
 }
 
-static inline TouchButtonFn DrawEntriesAndNumber_inline() {
+inline TouchButtonFn TouchButton::GetDrawEntriesAndNumberFunc() {
     return &TouchButton::DrawEntriesAndNumber;
 }
 
-static inline TouchButtonFn DrawEntriesBobbing_inline() {
+inline TouchButtonFn TouchButton::GetDrawEntriesBobbingFunc() {
     return &TouchButton::DrawEntriesBobbing;
 }
 
-static inline ParticleFn DrawEntryByTimer_inline() {
+inline ParticleFn Particle::GetDrawEntryByTimerFunc() {
     return &Particle::DrawEntryByTimer;
 }
 
-static inline ParticleFn AdvanceWithDragAndGravity_inline() {
+inline ParticleFn Particle::GetAdvanceWithDragAndGravityFunc() {
     return &Particle::AdvanceWithDragAndGravity;
 }
 
-static inline TouchButtonFn DrawEntriesAndPlayerEntries_inline() {
+inline TouchButtonFn TouchButton::GetDrawEntriesAndPlayerEntriesFunc() {
     return &TouchButton::DrawEntriesAndPlayerEntries;
 }
 
@@ -462,40 +449,40 @@ TouchButtonFn gStyleDrawFuncs[16] = {
     0,
     0,
     0,
-    func_ov127_0209c464_inline(),
-    DrawEntriesBigGrowThenPulse_inline(),
-    func_ov127_0209bbd8_inline(),
-    func_ov127_0209c464_inline2(),
-    DrawEntriesGrowThenPulse_inline(),
-    DrawEntriesShrinkInThenRock_inline(),
-    DrawEntriesGrowAndSpread_inline(),
+    TouchButton::GetDrawEntriesScaledGrowFirstFunc(),
+    TouchButton::GetDrawEntriesBigGrowThenPulseFunc(),
+    TouchButton::GetDrawEntriesScaledShrinkFunc(),
+    TouchButton::GetDrawEntriesScaledGrowSecondFunc(),
+    TouchButton::GetDrawEntriesGrowThenPulseFunc(),
+    TouchButton::GetDrawEntriesShrinkInThenRockFunc(),
+    TouchButton::GetDrawEntriesGrowAndSpreadFunc(),
     0,
-    DrawEntriesAndNumber_inline(),
+    TouchButton::GetDrawEntriesAndNumberFunc(),
     0,
-    DrawEntriesBobbing_inline(),
+    TouchButton::GetDrawEntriesBobbingFunc(),
 };
 
-static inline TouchButtonFn StartGrowThenPulseWithBurst_inline3() {
+inline TouchButtonFn TouchButton::GetStartGrowThenPulseWithBurstSecondFunc() {
     return &TouchButton::StartGrowThenPulseWithBurst;
 }
 
-static inline TouchButtonFn AdvanceShrinkInThenRock_inline2() {
+inline TouchButtonFn TouchButton::GetAdvanceShrinkInThenRockSecondFunc() {
     return &TouchButton::AdvanceShrinkInThenRock;
 }
 
-static inline TouchButtonFn func_ov127_0209b6a8_inline() {
+inline TouchButtonFn TouchButton::GetApproachProgressThenClearFunc() {
     return &TouchButton::func_ov127_0209b6a8;
 }
 
-static inline TouchButtonFn StartShrinkInThenRock_inline2() {
+inline TouchButtonFn TouchButton::GetStartShrinkInThenRockFirstFunc() {
     return &TouchButton::StartShrinkInThenRock;
 }
 
-static inline TouchButtonFn StartSlideFromRightAndProgress_inline() {
+inline TouchButtonFn TouchButton::GetStartSlideFromRightAndProgressFunc() {
     return &TouchButton::StartSlideFromRightAndProgress;
 }
 
-static inline TouchButtonFn AdvanceGrowThenPulse_inline4() {
+inline TouchButtonFn TouchButton::GetAdvanceGrowThenPulseSecondFunc() {
     return &TouchButton::AdvanceGrowThenPulse;
 }
 
@@ -782,8 +769,8 @@ void TouchButton::StartPressed() {
     }
     mProgress = 0;
     mProgressEnd = 0x10000;
-    mHandlerFunc = AdvancePressedProgress_inline2();
-    mDrawFunc = DrawPressedEntry_inline();
+    mHandlerFunc = GetAdvancePressedProgressFunc();
+    mDrawFunc = GetDrawPressedEntryFunc();
 }
 
 void TouchButton::AdvancePressedProgress() {
@@ -942,8 +929,8 @@ void TouchButton::StartPulseWithBurst() {
     s32 i;
     mProgress = 0;
     mProgressEnd = (mEntryCount + 1) << 14;
-    mHandlerFunc = func_ov127_0209b6a8_inline();
-    mDrawFunc = DrawEntriesPulse_inline();
+    mHandlerFunc = GetApproachProgressThenClearFunc();
+    mDrawFunc = GetDrawEntriesPulseFunc();
     PlaneVector rotatingVelocity;
     rotatingVelocity.mX = 0;
     rotatingVelocity.mY = -0x2000;
@@ -965,19 +952,19 @@ void TouchButton::StartPulseWithBurst() {
     }
 }
 
-static inline TouchButtonFn AdvanceProgressCycle_inline() {
+inline TouchButtonFn TouchButton::GetAdvanceProgressCycleFunc() {
     return &TouchButton::AdvanceProgressCycle;
 }
 
-static inline TouchButtonFn func_ov127_0209c464_inline2() {
+inline TouchButtonFn TouchButton::GetDrawEntriesScaledGrowSecondFunc() {
     return &TouchButton::func_ov127_0209c464;
 }
 
-static inline TouchButtonFn DrawEntriesRocking_inline() {
+inline TouchButtonFn TouchButton::GetDrawEntriesRockingFunc() {
     return &TouchButton::DrawEntriesRocking;
 }
 
-static inline TouchButtonFn DrawEntriesGrowAndSpread_inline() {
+inline TouchButtonFn TouchButton::GetDrawEntriesGrowAndSpreadFunc() {
     return &TouchButton::DrawEntriesGrowAndSpread;
 }
 
@@ -1029,8 +1016,8 @@ void TouchButton::AdvanceFramesThenSlideAndRock() {
 void TouchButton::EnterRockingState() {
     mProgress = 0;
     mProgressEnd = 0x27000;
-    mHandlerFunc = AdvanceProgressCycle_inline();
-    mDrawFunc = DrawEntriesRocking_inline();
+    mHandlerFunc = GetAdvanceProgressCycleFunc();
+    mDrawFunc = GetDrawEntriesRockingFunc();
 }
 
 void TouchButton::AdvanceProgressCycle() {
@@ -1180,7 +1167,7 @@ void TouchButton::StartSlideDownAndBob() {
     if (mScreen == -1) {
         mScreen = 0;
     }
-    mHandlerFunc = AdvanceSlideDownThenBob_inline2();
+    mHandlerFunc = GetAdvanceSlideDownThenBobFromStartSlideDownAndBob();
 }
 
 void TouchButton::AdvanceSlideDownThenBob() {
@@ -1400,11 +1387,11 @@ void TouchButton::Open(s32 kind, s32 column, s32 row, s32 screen, s32 priority, 
         if (mKind - TOUCH_BUTTON_KIND_PARTICIPANT_FIRST == gOwnParticipantIndex) {
             return;
         }
-        mDrawFunc = DrawEntriesAndPlayerMarker_inline();
+        mDrawFunc = GetDrawEntriesAndPlayerMarkerFunc();
         return;
     }
     if ((u32) mKind <= 2) {
-        mDrawFunc = DrawUnpressedEntry_inline();
+        mDrawFunc = GetDrawUnpressedEntryFunc();
         return;
     }
     if (mKind != TOUCH_BUTTON_KIND_PLAYER_ENTRIES) {
@@ -1419,7 +1406,7 @@ void TouchButton::Open(s32 kind, s32 column, s32 row, s32 screen, s32 priority, 
         s16 entryOffset;
         OamSourceEntry **playerLists = gPlayerEntryLists;
 
-        mDrawFunc = DrawEntriesAndPlayerEntries_inline();
+        mDrawFunc = GetDrawEntriesAndPlayerEntriesFunc();
         for (i = 0; i < 4; i++) {
             if ((playerMask & (1 << i)) != 0) {
                 playerCount++;
