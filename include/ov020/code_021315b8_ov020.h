@@ -12,7 +12,7 @@ extern const s32 gLaunchedVelocityXByFacing[];
 extern const s32 gExtraVelocityXByFacing[];
 extern const s32 gUnlaunchedVelocityXByFacing[];
 extern const ColliderParams gPickupCoinColliderParams;
-extern OamSourceEntry *data_ov052_0215c43c;
+extern OamSourceEntry *data_ov052_0215c43c[1];
 
 void LoadNinePartQuadFiles(void);
 

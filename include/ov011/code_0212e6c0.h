@@ -15,11 +15,11 @@ struct Unk0212ef34 {
 
 extern FileTableEntry data_ov009_020db1a4;
 extern FileTableEntry data_ov009_020db1c4;
-extern FileTableEntry data_ov052_0215c4cc;
-extern FileTableEntry data_ov052_0215c52c;
-extern FileTableEntry data_ov052_0215c574;
-extern FileTableEntry data_ov052_0215c5a4;
-extern FileTableEntry data_ov052_0215c5d4;
+extern FileTableEntry data_ov052_0215c4cc[2];
+extern FileTableEntry data_ov052_0215c52c[2];
+extern FileTableEntry data_ov052_0215c574[3];
+extern FileTableEntry data_ov052_0215c5a4[3];
+extern FileTableEntry data_ov052_0215c5d4[6];
 extern FileTableEntry data_ov054_0216fb50;
 extern FileTableEntry data_ov054_0216fb70;
 extern FileTableEntry data_ov054_0216fb90;

@@ -736,7 +736,7 @@ void Transient::AdvanceFrameSequence() {
 void Transient::NopHandler() {}
 
 void Transient::DrawFixedFrame() {
-    AddMainOamEntriesScrolled(&data_ov052_0215c4a8, mPos.x, mPos.y, 12, 0, 1, 0, 0, 0, 0);
+    AddMainOamEntriesScrolled(data_ov052_0215c4a8, mPos.x, mPos.y, 12, 0, 1, 0, 0, 0, 0);
 }
 
 void Transient::AdvanceRiseThenToCountPosition() {

@@ -97,11 +97,11 @@ void TwoPlayerCourseIntroScreen::NotifyEndRequested() {}
 
 s32 TwoPlayerCourseIntroScreen::DrawObject() {
     if (data_0208ae54[data_020887f0] == 0) {
-        func_0200421c(0, &data_ov052_0215c3f8, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+        func_0200421c(0, data_ov052_0215c3f8, 0, 0, 0, 0, 0, 0, 0, 0, 0);
     } else {
-        func_0200421c(1, &data_ov052_0215c418, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+        func_0200421c(1, data_ov052_0215c418, 0, 0, 0, 0, 0, 0, 0, 0, 0);
     }
-    func_0200421c(2, &data_ov052_0215c3e0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+    func_0200421c(2, data_ov052_0215c3e0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
     return 1;
 }
 
