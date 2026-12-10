@@ -2118,7 +2118,7 @@ BOOL KoopaNew::AdvanceRotateThenMoveToEdge(s32 a) {
         mVelocity.x = 0;
         mIsHeadAngleEnabled = 1;
         StartRotateThenMoveToEdgeAnimation();
-        mFacing = 1;
+        mFacing = FACING_LEFT;
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (funcStep != -1) {
         mBodyModel.AdvanceAnimationBlend();
@@ -2161,7 +2161,7 @@ BOOL KoopaNew::AdvanceRotateAndAccelerate(s32 a) {
         mVelocity.z = 0;
         mIsHeadAngleEnabled = 1;
         StartRotateAndAccelerateAnimation();
-        mFacing = 0;
+        mFacing = FACING_RIGHT;
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (funcStep != -1) {
         mBodyModel.AdvanceAnimationBlend();

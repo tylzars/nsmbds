@@ -76,7 +76,7 @@ void Bakudan::StartDefeatedFlight(s32 a, s32 b, s32 c, u8 d) {
 }
 
 BOOL Bakudan::AdvanceDefeatedFlightState() {
-    if (mFacing != 0) {
+    if (mFacing != FACING_RIGHT) {
         mRotation.mAngleZ = mRotation.mAngleZ + 0x300;
     } else {
         mRotation.mAngleZ = mRotation.mAngleZ - 0x300;

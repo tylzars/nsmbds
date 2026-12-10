@@ -550,7 +550,7 @@ BOOL Wakaba::AdvanceCrawl() {
             mTailPath[i].mX = mPos.x;
             mTailPath[i].mY = mPos.y;
         }
-        if (mFacing == 0) {
+        if (mFacing == FACING_RIGHT) {
             if (i < 128) {
                 s32 pathSpacingHorizontal = MUL_FIXED12_ROUNDED(directionHorizontal, 0xa80);
                 s32 pathSpacingVertical = MUL_FIXED12_ROUNDED(directionVertical, 0xa80);
@@ -579,7 +579,7 @@ BOOL Wakaba::AdvanceCrawl() {
         }
         mPathPosIndex = 64;
         mTailPathIndex = 64;
-        if (mFacing != 0) {
+        if (mFacing != FACING_RIGHT) {
             mPathDirection = -1;
             mPathWriteIndex = 57;
             mPathAngleIndex = 71;
@@ -598,7 +598,7 @@ BOOL Wakaba::AdvanceCrawl() {
         mPos.y = mCrawlPath[mPathPosIndex].mY;
         mSurfaceAngle = mMainTileContact.mSlopeAngle;
         mTailPathLag = 8;
-        if (mFacing != 0) {
+        if (mFacing != FACING_RIGHT) {
             mTailPathLag = -8;
         }
         mTailPos.x = mPos.x;
@@ -625,7 +625,7 @@ BOOL Wakaba::AdvanceCrawl() {
                 horizontalSpan = -horizontalSpan;
             }
             if ((surfaceAngle & 0x8000) == 0) {
-                if (mFacing == 0) {
+                if (mFacing == FACING_RIGHT) {
                     v3 = v3 - 0x4000;
                 } else {
                     v3 = v3 + 0x4000;
@@ -633,7 +633,7 @@ BOOL Wakaba::AdvanceCrawl() {
                 mBodyCollider.mParams.mOffsetX = v3;
                 mBodyCollider.mParams.mOffsetY = 0x4000;
             } else {
-                if (mFacing == 0) {
+                if (mFacing == FACING_RIGHT) {
                     v3 = v3 + 0x4000;
                 } else {
                     v3 = v3 - 0x4000;
@@ -651,7 +651,7 @@ BOOL Wakaba::AdvanceCrawl() {
                 verticalSpan = -verticalSpan;
             }
             if ((surfaceAngle & 0x8000) == 0) {
-                if (mFacing == 0) {
+                if (mFacing == FACING_RIGHT) {
                     verticalOffset = verticalOffset - 0x4000;
                 } else {
                     verticalOffset = verticalOffset + 0x4000;
@@ -659,7 +659,7 @@ BOOL Wakaba::AdvanceCrawl() {
                 mBodyCollider.mParams.mOffsetX = -0x4000;
                 mBodyCollider.mParams.mOffsetY = verticalOffset;
             } else {
-                if (mFacing == 0) {
+                if (mFacing == FACING_RIGHT) {
                     verticalOffset = verticalOffset + 0x4000;
                 } else {
                     verticalOffset = verticalOffset - 0x4000;
@@ -693,7 +693,7 @@ BOOL Wakaba::AdvanceCrawl() {
                 mTailPath[mPathWriteIndex].mY = mCrawlPos.y;
                 mPos.x = mCrawlPath[mPathPosIndex].mX;
                 mPos.y = mCrawlPath[mPathPosIndex].mY;
-                if (mFacing != 0) {
+                if (mFacing != FACING_RIGHT) {
                     mRotation.mAngleZ = FX_Atan2Idx(mCrawlPath[mPathAngleIndex].mY - mCrawlPos.y,
                                                     mCrawlPath[mPathAngleIndex].mX - mCrawlPos.x);
                 } else {
@@ -711,7 +711,7 @@ BOOL Wakaba::AdvanceCrawl() {
                         mStateCounter = 0;
                         mUnk_17c4 = 1;
                         mStraightAngle = mRotation.mAngleZ;
-                        if (mFacing == 0) {
+                        if (mFacing == FACING_RIGHT) {
                             mBendAngle = mRotation.mAngleZ + 0xb00;
                         } else {
                             mBendAngle = mRotation.mAngleZ - 0xb00;
@@ -825,7 +825,7 @@ BOOL Wakaba::AdvanceCrawl() {
                 mUnk_1292 &= 0x7f;
                 mTailPos.x = mTailPath[mTailPathIndex].mX;
                 mTailPos.y = mTailPath[mTailPathIndex].mY;
-                if (mFacing != 0) {
+                if (mFacing != FACING_RIGHT) {
                     mRotation.mAngleZ = FX_Atan2Idx(mCrawlPath[mPathAngleIndex].mY - mCrawlPos.y,
                                                     mCrawlPath[mPathAngleIndex].mX - mCrawlPos.x);
                 } else {
@@ -979,7 +979,7 @@ s32 Wakaba::DrawObject() {
     CallWrapPositionFunc(&drawPos, &drawRotation, 1);
     WriteTranslationMatrix(&gScratchMatrix, drawPos.x, drawPos.y, drawPos.z);
     ConcatRotationMatrixZ(&gScratchMatrix, drawRotation.mAngleZ);
-    if (mFacing != 0) {
+    if (mFacing != FACING_RIGHT) {
         ConcatRotationMatrixX(&gScratchMatrix, drawRotation.mAngleX);
     } else {
         ConcatRotationMatrixX(&gScratchMatrix, -drawRotation.mAngleX);
@@ -1002,7 +1002,7 @@ s32 Wakaba::DrawObject() {
         CallWrapPositionFunc(&drawPos, &drawRotation, 1);
         WriteTranslationMatrix(&gScratchMatrix, drawPos.x, drawPos.y, drawPos.z);
         ConcatRotationMatrixY(&gScratchMatrix, drawRotation.mAngleY);
-        if (mFacing != 0) {
+        if (mFacing != FACING_RIGHT) {
             ConcatRotationMatrixX(&gScratchMatrix, drawRotation.mAngleX);
         } else {
             ConcatRotationMatrixX(&gScratchMatrix, -drawRotation.mAngleX);

@@ -309,7 +309,7 @@ BOOL Pukupuku::AdvanceBobAndRotateToVelocity() {
                 velocityDirection.z = normalizedDirection.z;
             }
             s16 targetAngle;
-            if (mFacing != 0) {
+            if (mFacing != FACING_RIGHT) {
                 targetAngle = ComputeAngleFromComponents(velocityDirection.x, -velocityDirection.y) + 0x4000;
             } else {
                 targetAngle = ComputeAngleFromComponents(velocityDirection.x, velocityDirection.y) - 0x4000;
@@ -343,7 +343,7 @@ BOOL Pukupuku::AdvanceChaseSlotObject() {
                 velocityDirection.z = 0;
                 velocityDirection = NormalizeUnlessZero(velocityDirection);
                 s16 velocityAngle;
-                if (mFacing != 0) {
+                if (mFacing != FACING_RIGHT) {
                     velocityAngle = ComputeAngleFromComponents(velocityDirection.x, -velocityDirection.y) + 0x4000;
                 } else {
                     velocityAngle = ComputeAngleFromComponents(velocityDirection.x, velocityDirection.y) - 0x4000;
@@ -355,7 +355,7 @@ BOOL Pukupuku::AdvanceChaseSlotObject() {
             Vector boxCornerMaxXMinY(0, mPos.y - 0x60000, 0);
             Vector boxCornerMinXMaxY(0, mPos.y + 0x60000, 0);
             Vector *slotObjectPosPtr = &slotObject->mPos;
-            if (mFacing == 0) {
+            if (mFacing == FACING_RIGHT) {
                 boxCornerMaxXMinY.x = mPos.x + gPukupukuChaseRangeXByFacing[mFacing];
                 boxCornerMinXMaxY.x = mPos.x + 0xd000;
             } else {
@@ -378,7 +378,7 @@ BOOL Pukupuku::AdvanceChaseSlotObject() {
             slotObjectPos.z = slotObjectPosSource->z;
             Vector vectorToSlotObject = ComputeVectorDifference(slotObjectPos, mPos);
             s16 angleToSlotObject;
-            if (mFacing != 0) {
+            if (mFacing != FACING_RIGHT) {
                 angleToSlotObject = ComputeAngleFromComponents(vectorToSlotObject.x, -vectorToSlotObject.y) + 0x4000;
             } else {
                 angleToSlotObject = ComputeAngleFromComponents(vectorToSlotObject.x, vectorToSlotObject.y) - 0x4000;
@@ -405,7 +405,7 @@ BOOL Pukupuku::AdvanceChaseSlotObject() {
                 mChaseStep = 2;
             }
             TryClampPosY();
-            if (mFacing == 0) {
+            if (mFacing == FACING_RIGHT) {
                 if (mPos.x + 0xd000 >= slotObjectPos.x) {
                     mChaseStep = 2;
                 }
@@ -476,7 +476,7 @@ BOOL Pukupuku::AdvanceHop() {
             velocityDirection.z = normalizedDirection.z;
         }
         s16 targetAngle;
-        if (mFacing != 0) {
+        if (mFacing != FACING_RIGHT) {
             targetAngle = ComputeAngleFromComponents(velocityDirection.x, -velocityDirection.y) + 0x4000;
         } else {
             targetAngle = ComputeAngleFromComponents(velocityDirection.x, velocityDirection.y) - 0x4000;
@@ -524,9 +524,9 @@ BOOL Pukupuku::AdvanceUntilSlotObjectNear() {
             }
             if (absNearestOffsetY <= 0x60) {
                 if (nearestOffsetX < 0) {
-                    mFacing = 0;
+                    mFacing = FACING_RIGHT;
                 } else {
-                    mFacing = 1;
+                    mFacing = FACING_LEFT;
                 }
                 SetCurrentFunc(&gPukupukuAccelerateFuncEntry);
             }
@@ -570,7 +570,7 @@ BOOL Pukupuku::AdvanceAccelerateAndBob() {
             velocityDirection.z = normalizedDirection.z;
         }
         s16 targetAngle;
-        if (mFacing != 0) {
+        if (mFacing != FACING_RIGHT) {
             targetAngle = ComputeAngleFromComponents(velocityDirection.x, -velocityDirection.y) + 0x4000;
         } else {
             targetAngle = ComputeAngleFromComponents(velocityDirection.x, velocityDirection.y) - 0x4000;
@@ -833,7 +833,7 @@ s32 Pukupuku::DrawObject() {
         WriteTranslationMatrix(&gScratchMatrix, drawPosition.x, drawPosition.y, drawPosition.z);
         ConcatRotationMatrixY(&gScratchMatrix, drawRotation.mAngleY);
         ConcatTranslationMatrix(&gScratchMatrix, 0, mRotationOffset.mY, 0);
-        if (mFacing != 0) {
+        if (mFacing != FACING_RIGHT) {
             ConcatRotationMatrixX(&gScratchMatrix, drawRotation.mAngleX);
         } else {
             ConcatRotationMatrixX(&gScratchMatrix, -drawRotation.mAngleX);

@@ -639,7 +639,7 @@ void ThunderJugem::AdvanceCirclePosition() {
     s32 verticalDelta;
     SlotPlayer *nearestSlotObject = FindNearestSlotObject(&horizontalDelta, &verticalDelta);
     mCircleCenter.x = AddSlotOffsetAndWrap(mCircleCenter.x, nearestSlotObject->mOwnerSlot);
-    if (mFacing == 0) {
+    if (mFacing == FACING_RIGHT) {
         mCircleAngle -= 0x800;
     } else {
         mCircleAngle += 0x800;
@@ -775,7 +775,7 @@ BOOL ThunderJugem::AdvanceIntroEnd() {
     if (step == 0) {
         mCurrentFuncStep = step + 1;
         mFirstTimer = 0x20;
-        mFacing = 0;
+        mFacing = FACING_RIGHT;
         mVelocity.x = 0;
         mTargetVelocity.x = gTargetVelocityXByFacing[mFacing];
         mSpeedPerCall = 0x80;
@@ -1173,7 +1173,7 @@ BOOL ThunderJugem::AdvanceKnockBackSpin() {
         AdvancePositionByAngle();
         u8 hasReachedSavedAngle = 0;
         if (mSubStep == 0) {
-            if (mFacing != 0) {
+            if (mFacing != FACING_RIGHT) {
                 mRotation.mAngleY += mKnockBackSpinPerCall;
             } else {
                 mRotation.mAngleY -= mKnockBackSpinPerCall;
@@ -1184,7 +1184,7 @@ BOOL ThunderJugem::AdvanceKnockBackSpin() {
                 if (ApproachTargetAngle(&mRotation.mAngleY, mSavedRotation, spinPerCall) != 0) {
                     hasReachedSavedAngle = 1;
                 }
-            } else if (mFacing != 0) {
+            } else if (mFacing != FACING_RIGHT) {
                 mRotation.mAngleY += spinPerCall;
             } else {
                 mRotation.mAngleY -= spinPerCall;

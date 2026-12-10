@@ -112,9 +112,9 @@ BOOL IronBall::func_ov121_0218cd6c() {
             mVelocity.y = 0;
         }
         if (mVelocity.x > 0) {
-            mFacing = 0;
+            mFacing = FACING_RIGHT;
         } else if (mVelocity.x < 0) {
-            mFacing = 1;
+            mFacing = FACING_LEFT;
         }
         mMainTileContact.RefreshSideContactFlags(NULL, 0);
         if ((mMainTileContact.mContactFlags & (TILE_CONTACT_SIDE_RIGHT_MASK << mFacing)) != 0) {
@@ -125,7 +125,7 @@ BOOL IronBall::func_ov121_0218cd6c() {
                 Vector shiftedPos(mPos);
                 s16 v4 = 20;
                 shiftedPos.y = shiftedPos.y + 0xc000;
-                if (mFacing != 0) {
+                if (mFacing != FACING_RIGHT) {
                     shiftedPos.x = shiftedPos.x - 0xc000;
                     CreateEmitterAtWithHalfword(0x109, shiftedPos, &v4);
                 } else {

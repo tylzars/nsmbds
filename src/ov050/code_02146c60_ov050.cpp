@@ -236,7 +236,7 @@ BOOL SurfaceJumper::AdvanceMoveBelowSurface(s32 a) {
                 if (mUnk_4c2 == 0) {
                     PlaneVector nearestOffset;
                     FindNearestSlotObject(&nearestOffset.mX, &nearestOffset.mY);
-                    if (mFacing == 0) {
+                    if (mFacing == FACING_RIGHT) {
                         if (nearestOffset.mX >= 0x20 && nearestOffset.mX < 0x80) {
                             v8 = 1;
                         }
@@ -381,7 +381,7 @@ BOOL SurfaceJumper::AdvanceJumpArc(s32 a) {
             PlaneVector nearestOffset;
             FindNearestSlotObject(&nearestOffset.mX, &nearestOffset.mY);
             u8 isNearestInRange = 0;
-            if (mFacing == 0) {
+            if (mFacing == FACING_RIGHT) {
                 if (nearestOffset.mX >= -0x20 && nearestOffset.mX <= 0x30) {
                     isNearestInRange = 1;
                 }

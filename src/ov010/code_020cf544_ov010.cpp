@@ -403,7 +403,7 @@ BOOL ContentBlock::func_ov010_020cfdf0() {
 }
 
 void ContentBlock::RefreshOrbitAngleAndPos() {
-    if (mFacing != 0) {
+    if (mFacing != FACING_RIGHT) {
         mOrbitAngle = mOrbitSweep;
         mDrawRotation = -mOrbitSweep;
     } else {

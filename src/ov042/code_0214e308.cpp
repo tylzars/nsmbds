@@ -630,9 +630,9 @@ void Togezo::StartSlideFromStriker(ReactiveObject *striker) {
     mIsUpsideDown = 1;
     mRotation.mAngleX = -0x8000;
     if (striker->mPos.x - mPos.x >= 0) {
-        mFacing = 0;
+        mFacing = FACING_RIGHT;
     } else {
-        mFacing = 1;
+        mFacing = FACING_LEFT;
     }
     mVerticalAcceleration = -0x300;
     mVelocity.x = 0;

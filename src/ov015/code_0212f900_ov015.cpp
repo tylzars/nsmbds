@@ -364,7 +364,7 @@ void BossPackun::ResolveContactWithPlayer(Collider *ownCollider, ReactiveObject 
                 } else {
                     player->TryJumpWithSpeed(0x2480, 0, 0, 1, 0);
                     s32 finalPushSpeed;
-                    if (mFacing != 0) {
+                    if (mFacing != FACING_RIGHT) {
                         finalPushSpeed = 0x1800;
                     } else {
                         finalPushSpeed = -0x1800;
@@ -416,7 +416,7 @@ void BossPackun::ResolveContactWithPlayer(Collider *ownCollider, ReactiveObject 
                 mScalePulseRemaining = 0x18;
                 Vector emitterPos(mColliderAnchorPos);
                 emitterPos.y += 0x10000;
-                if (mFacing == 0) {
+                if (mFacing == FACING_RIGHT) {
                     if (mPos.x > otherPos.x) {
                         emitterPos.x -= 0x10000;
                     } else {
@@ -539,7 +539,7 @@ void BossPackun::ReactToGroundPoundDive() {
         if (mDamageTaken < 0x5a) {
             player->TryJumpWithSpeed(0x4480, 0, 0, 1, 0);
             s32 pushSpeed;
-            if (mFacing == 0) {
+            if (mFacing == FACING_RIGHT) {
                 pushSpeed = 0x3000;
                 if (playerPos.x >= gRightScrollBounds[0] - 0x40000) {
                     pushSpeed = -pushSpeed;
@@ -557,7 +557,7 @@ void BossPackun::ReactToGroundPoundDive() {
         } else {
             player->TryJumpWithSpeed(0x4480, 0, 0, 1, 0);
             s32 finalPushSpeed;
-            if (mFacing != 0) {
+            if (mFacing != FACING_RIGHT) {
                 finalPushSpeed = 0x1800;
             } else {
                 finalPushSpeed = -0x1800;
@@ -569,7 +569,7 @@ void BossPackun::ReactToGroundPoundDive() {
         mHasPlayerContact = 1;
         player->TryTakeDamage(this, 0, 0x4000, 0);
         s32 moveSpeed;
-        if (mFacing == 0) {
+        if (mFacing == FACING_RIGHT) {
             moveSpeed = 0x3000;
             if (playerPos.x >= gRightScrollBounds[0] - 0x40000) {
                 moveSpeed = -moveSpeed;
@@ -696,7 +696,7 @@ s32 BossPackun::ApplyBoundsContactDamage() {
         } else {
             player->TryJumpWithSpeed(0x2480, 0, 0, 1, 0);
             s32 speedBack;
-            if (mFacing != 0) {
+            if (mFacing != FACING_RIGHT) {
                 speedBack = 0x1800;
             } else {
                 speedBack = -0x1800;
@@ -960,7 +960,7 @@ BOOL BossPackun::AdvanceChaseThenLeap(s32 startKind) {
                 }
                 BOOL isLeapStart = FALSE;
                 if (mIsEntryCounted == 0 && mYawKind == 0) {
-                    if (mFacing == 0) {
+                    if (mFacing == FACING_RIGHT) {
                         if (mNearestPlayerOffset.mX >= 32 && mNearestPlayerOffset.mX <= mChaseDistance) {
                             mIsEntryCounted = 1;
                             mEntriesRemaining--;
@@ -999,7 +999,7 @@ BOOL BossPackun::AdvanceChaseThenLeap(s32 startKind) {
                     break;
                 }
                 BOOL isEdgeReached = FALSE;
-                if (mFacing == 0) {
+                if (mFacing == FACING_RIGHT) {
                     if (mPos.x >= gRightScrollBounds[0] - ((mChaseDistance - 24) << 12)) {
                         isEdgeReached = 1;
                     }
@@ -1019,7 +1019,7 @@ BOOL BossPackun::AdvanceChaseThenLeap(s32 startKind) {
                     if (mYawSpeed < 0x400) {
                         mYawSpeed += mYawSpeedPerCall;
                     }
-                    if (mFacing == 0) {
+                    if (mFacing == FACING_RIGHT) {
                         mRotation.mAngleY = mRotation.mAngleY + mYawSpeed;
                         if (mRotation.mAngleY >= 0x2800) {
                             mRotation.mAngleY = 0x2800;
@@ -1120,7 +1120,7 @@ BOOL BossPackun::AdvanceChaseThenLeap(s32 startKind) {
                     if (mYawSpeed < 0x400) {
                         mYawSpeed += mYawSpeedPerCall;
                     }
-                    if (mFacing == 0) {
+                    if (mFacing == FACING_RIGHT) {
                         mRotation.mAngleY = mRotation.mAngleY + mYawSpeed;
                         if (mRotation.mAngleY >= 0x2800) {
                             mRotation.mAngleY = 0x2800;
@@ -1198,7 +1198,7 @@ BOOL BossPackun::AdvanceSlamAndCreateEmitters(s32 a) {
         s32 frameNumber = mModelAndAnimation.mFrameIndexCounter.mFramePosition >> 12;
         if ((u16) frameNumber == 22 && mHasCreatedEmitters == 0) {
             mHasCreatedEmitters = 1;
-            if (mFacing != 0) {
+            if (mFacing != FACING_RIGHT) {
                 CreateSecondEmitterAt(20, mPos);
                 CreateSecondEmitterAt(21, mPos);
             } else {
@@ -1209,7 +1209,7 @@ BOOL BossPackun::AdvanceSlamAndCreateEmitters(s32 a) {
             mDamageableKind = 1;
             StartSoundId(SE_EMY_BP_UPSIDE_DOWN, &mPos);
             StartShakeOnMatchingSlots(6, mContainingRectId);
-            if (mFacing != 0) {
+            if (mFacing != FACING_RIGHT) {
                 func_020220d8(8, mPos, &mPos.y);
                 func_020220d8(9, mPos, &mPos.y);
                 func_020220d8(10, mPos, &mPos.y);
@@ -1411,7 +1411,7 @@ BOOL BossPackun::AdvanceJumpAndLand(s32 startKind) {
                 }
                 if (isLanded) {
                     CreateSecondEmitterAt(0x11, mPos);
-                    if (mFacing == 0) {
+                    if (mFacing == FACING_RIGHT) {
                         mVelocity.x = 0x1800;
                     } else {
                         mVelocity.x = -0x1800;
@@ -1449,7 +1449,7 @@ BOOL BossPackun::AdvanceJumpAndLand(s32 startKind) {
                         mVelocity.y = 0x4800;
                         StartSoundId(SE_EMY_BP_FLAP, &mPos);
                     }
-                } else if (mFacing == 0) {
+                } else if (mFacing == FACING_RIGHT) {
                     if (mPos.x >= gRightScrollBounds[0] - 0x10000) {
                         mVelocity.x = -mVelocity.x;
                         mYawKind = 1;
@@ -1507,7 +1507,7 @@ BOOL BossPackun::AdvanceJumpAndLand(s32 startKind) {
             if (mYawSpeed < 0x400) {
                 mYawSpeed += 0x80;
             }
-            if (mFacing == 0) {
+            if (mFacing == FACING_RIGHT) {
                 mRotation.mAngleY = mRotation.mAngleY + mYawSpeed;
                 if (mRotation.mAngleY >= 0x2800) {
                     mRotation.mAngleY = 0x2800;
@@ -1708,7 +1708,7 @@ BOOL BossPackun::AdvanceDefeatFog(s32 a) {
             case BOSS_PACKUN_DEFEAT_FOG_STEP_UNTIL_FOG_FRAMES:
                 if (mFogFrames >= 0x50) {
                     Vector shiftedAnchorPos(mColliderAnchorPos);
-                    if (mFacing == 0) {
+                    if (mFacing == FACING_RIGHT) {
                         shiftedAnchorPos.x = shiftedAnchorPos.x - 0x10000;
                     } else {
                         shiftedAnchorPos.x = shiftedAnchorPos.x + 0x10000;
@@ -1728,7 +1728,7 @@ BOOL BossPackun::AdvanceDefeatFog(s32 a) {
         if (mIsFogFlashing != 0) {
             mFogFrames++;
             Vector shiftedAnchorPos(mColliderAnchorPos);
-            if (mFacing == 0) {
+            if (mFacing == FACING_RIGHT) {
                 shiftedAnchorPos.x = shiftedAnchorPos.x - 0x10000;
             } else {
                 shiftedAnchorPos.x = shiftedAnchorPos.x + 0x10000;
@@ -1815,7 +1815,7 @@ BOOL BossPackun::AdvanceNormalState() {
         boundsPtr = &mMiddleBounds;
         boundsPtr->RefreshPointsFromOwner();
     } else if (mDamageableKind == 1) {
-        if (mFacing == 0) {
+        if (mFacing == FACING_RIGHT) {
             s32 firstBoundsOffset = mBoundsAnchorPos.x - mPos.x - 0x14000;
             PlaceAndAddFirstBounds(firstBoundsOffset, 0x18000, 0x2000);
             PlaceAndAddMiddleBounds(firstBoundsOffset + 0x1a000, 0x26000);

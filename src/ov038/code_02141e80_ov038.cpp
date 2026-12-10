@@ -47,7 +47,7 @@ BOOL Crow::func_ov038_02142c00() {
         Vector *slotViewVelocity = &gSlotViewVelocity[nearestOwnerSlot];
         mPos.x = mPos.x + slotViewVelocity->x;
         s32 viewCenterX = ComputeViewCenterX(nearestOwnerSlot);
-        if ((mFacing == 0 && mPos.x > viewCenterX + 0x20000) || (mFacing != 0 && mPos.x < viewCenterX - 0x20000)) {
+        if ((mFacing == FACING_RIGHT && mPos.x > viewCenterX + 0x20000) || (mFacing != FACING_RIGHT && mPos.x < viewCenterX - 0x20000)) {
             mUnk_4e6 = nearestOwnerSlot;
             SetCurrentFunc(&Crow::func_ov038_021429cc);
             return TRUE;
@@ -131,8 +131,8 @@ BOOL Crow::AdvanceDiveState() {
         ApproachTargetAngle(&mRotation.mAngleY, targetAngleY, 0x200);
         s16 targetAngleX = ComputeAngleFromComponents(-mVelocity.y, mVelocity.x * gSignByDirection[mFacing]);
         ApproachTargetAngle(&mRotation.mAngleX, targetAngleX, 0x200);
-        if ((mFacing == 0 && mPos.x > slotPlayerPos->x + 0x10000) ||
-            (mFacing != 0 && mPos.x < slotPlayerPos->x - 0x10000)) {
+        if ((mFacing == FACING_RIGHT && mPos.x > slotPlayerPos->x + 0x10000) ||
+            (mFacing != FACING_RIGHT && mPos.x < slotPlayerPos->x - 0x10000)) {
             SetCurrentFunc(&Crow::func_ov038_021425b4);
             return TRUE;
         }

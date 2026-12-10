@@ -135,14 +135,14 @@ BOOL FingerTarget::AdvancePatrolHidden(s32 a) {
             mSpeedPerCall = 0x100;
             mVerticalAcceleration = -0x100;
             mVisible = 0;
-        } else if (mFacing != 0 && mFacing == 1) {
+        } else if (mFacing != FACING_RIGHT && mFacing == FACING_LEFT) {
             if (mLimitMin > mPos.x) {
-                mFacing = 0;
+                mFacing = FACING_RIGHT;
                 mTargetVelocity.x = gFingerTargetVelocityX[mFacing];
             }
         } else {
             if (mLimitMax < mPos.x) {
-                mFacing = 1;
+                mFacing = FACING_LEFT;
                 mTargetVelocity.x = gFingerTargetVelocityX[mFacing];
             }
         }

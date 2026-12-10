@@ -242,7 +242,7 @@ BOOL KoopaTroopa::SetCurrentFunc(KoopaTroopaFn newFunc) {
 void KoopaTroopa::AdvanceAngleThenCurrentFunc() {
     if (mIsHalfRotated != 0) {
         u16 angle = mRotation.mAngleX;
-        if (mFacing != 0) {
+        if (mFacing != FACING_RIGHT) {
             angle = angle - 0x800;
             if (angle < 0x8000) {
                 angle = 0x8000;
@@ -816,7 +816,7 @@ BOOL KoopaTroopa::AdvanceNormalState() {
 void KoopaTroopa::ResolveEnemyContact(Collider *collider, ReactiveObject *other) {
     s32 halfOverlapColumn = mCollider.mHalfOverlapColumns[4];
     if (func_ov010_020de3a8_inline(&mCurrentFunc, GetGroundMoveFromResolveEnemyContact()) != 0) {
-        if ((mFacing == 1 && halfOverlapColumn > 0) || (mFacing == 0 && halfOverlapColumn < 0)) {
+        if ((mFacing == FACING_LEFT && halfOverlapColumn > 0) || (mFacing == FACING_RIGHT && halfOverlapColumn < 0)) {
             SetCurrentFunc(GetFlipDirectionEntryFromResolveEnemyContact());
         }
         return;
@@ -824,7 +824,7 @@ void KoopaTroopa::ResolveEnemyContact(Collider *collider, ReactiveObject *other)
     if (func_ov010_020de3a8_inline(&mCurrentFunc, GetJumpOnLandingFromResolveEnemyContact()) == 0) {
         return;
     }
-    if ((mFacing == 1 && halfOverlapColumn > 0) || (mFacing == 0 && halfOverlapColumn < 0)) {
+    if ((mFacing == FACING_LEFT && halfOverlapColumn > 0) || (mFacing == FACING_RIGHT && halfOverlapColumn < 0)) {
         SetCurrentFunc(GetReverseThenPrevFuncFromResolveEnemyContact());
     }
 }

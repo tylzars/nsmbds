@@ -1161,7 +1161,7 @@ BOOL KoopaJr::AdvanceJumpLanding() {
 BOOL KoopaJr::AdvanceProjectileBegin() {
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
-        if (mFacing != 0) {
+        if (mFacing != FACING_RIGHT) {
             mModel.StartAnimation(5, 0x40000000, 0x800, 0);
         } else {
             mModel.StartAnimation(2, 0x40000000, 0x800, 0);
@@ -1203,7 +1203,7 @@ void KoopaJr::CreateProjectile() {
 BOOL KoopaJr::AdvanceProjectileHold() {
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
-        if (mFacing != 0) {
+        if (mFacing != FACING_RIGHT) {
             mModel.StartAnimation(6, 0, 0x800, 0);
         } else {
             mModel.StartAnimation(3, 0, 0x800, 0);
@@ -1235,7 +1235,7 @@ BOOL KoopaJr::AdvanceProjectileHold() {
 BOOL KoopaJr::AdvanceProjectileThrow() {
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
-        if (mFacing != 0) {
+        if (mFacing != FACING_RIGHT) {
             mModel.StartAnimation(4, 0x40000000, 0x800, 0);
         } else {
             mModel.StartAnimation(1, 0x40000000, 0x800, 0);
@@ -1639,7 +1639,7 @@ BOOL KoopaJr::AdvanceDefeatGroundContacts() {
                 }
             }
         } else {
-            if (mFacing == 0) {
+            if (mFacing == FACING_RIGHT) {
                 mRotation.mAngleX = mRotation.mAngleX + 0x1000;
             } else {
                 mRotation.mAngleX = mRotation.mAngleX - 0x1000;
@@ -1739,7 +1739,7 @@ BOOL KoopaJr::AdvanceRotateToFaceRight() {
         mModel.StartAnimation(0, 0, 0x800, 0);
         mVelocity.x = 0;
         mVelocity.y = 0;
-        mFacing = 0;
+        mFacing = FACING_RIGHT;
         mRotating = 1;
     } else if (mCurrentFuncStep != -1) {
         AdvanceVelocityY();
@@ -2078,7 +2078,7 @@ BOOL KoopaJr::AdvanceNormalState() {
 
 void KoopaJr::RefreshNodePositionsAfterDraw() {
     Vector nodePos;
-    if (mFacing != 0) {
+    if (mFacing != FACING_RIGHT) {
         mModel.TryGetNodePosition(3, &nodePos);
     } else {
         mModel.TryGetNodePosition(6, &nodePos);

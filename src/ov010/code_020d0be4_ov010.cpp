@@ -2106,9 +2106,9 @@ void CreateWithVelocityAtThis(Vector &pos, Vector *velocity) {
     created->mVelocity.x = velocity->x;
     created->mVelocity.y = velocity->y;
     if (velocity->x < 0) {
-        created->mFacing = 1;
+        created->mFacing = FACING_LEFT;
     } else {
-        created->mFacing = 0;
+        created->mFacing = FACING_RIGHT;
     }
 }
 

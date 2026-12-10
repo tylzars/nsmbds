@@ -800,7 +800,7 @@ BOOL ReactiveObject::AdvanceUnusedState() {
 
 BOOL ReactiveObject::AdvanceDefeatedFlightState() {
     if (mSpinByFacing != 0) {
-        if (mFacing != 0) {
+        if (mFacing != FACING_RIGHT) {
             mRotation.mAngleX -= 0x300;
         } else {
             mRotation.mAngleX += 0x300;
@@ -819,7 +819,7 @@ BOOL ReactiveObject::AdvanceDefeatedFlightState() {
 BOOL ReactiveObject::AdvanceSoundStartedFlightState() {
     if (mSpinByFacing != 0) {
         u16 angleX = mRotation.mAngleX;
-        mRotation.mAngleX = mFacing != 0 ? (u16) (angleX - 0xc00) : (u16) (angleX + 0xc00);
+        mRotation.mAngleX = mFacing != FACING_RIGHT ? (u16) (angleX - 0xc00) : (u16) (angleX + 0xc00);
     } else {
         mRotation.mAngleX += 0xc00;
     }

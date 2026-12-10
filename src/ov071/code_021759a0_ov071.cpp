@@ -209,7 +209,7 @@ void BalloonTeresa::UpdateGrowEmitters() {
     s32 scaleAboveMin = (mScale.x - 0xc00) >> 4;
     s16 emitterParamA = scaleAboveMin * 18 + 0x4400;
     s16 emitterParamB = scaleAboveMin * 25 + 0x6000;
-    if (mFacing == 0) {
+    if (mFacing == FACING_RIGHT) {
         mFirstGrowEmitterHandle =
             KeepOrAddEmitterEntry(mFirstGrowEmitterHandle, 12, mGrowEmitterPos, NULL, NULL, &emitterParamA, NULL);
         mSecondGrowEmitterHandle =
@@ -226,7 +226,7 @@ void BalloonTeresa::UpdateShrinkEmitters() {
     s32 scaleAboveMin = (mScale.x - 0xc00) >> 4;
     s16 emitterParamA = scaleAboveMin * 42 + 0x3000;
     s16 emitterParamB = scaleAboveMin * 11 + 0x990;
-    if (mFacing == 0) {
+    if (mFacing == FACING_RIGHT) {
         mFirstShrinkEmitterHandle = func_02021f7c(mFirstShrinkEmitterHandle, 0x11, mShrinkEmitterPos, NULL, NULL,
                                                   &emitterParamA, &emitterParamB, NULL);
     } else {
@@ -839,7 +839,7 @@ s32 BalloonTeresa::DrawObject() {
         CallWrapPositionFunc(&drawPos, &drawRotation, 1);
         u8 oamFlags = 0;
         if (mSequenceKind != 1) {
-            oamFlags = mFacing != 0;
+            oamFlags = mFacing != FACING_RIGHT;
         }
         u8 extraOamFlags = ComputeStateDrawFlags(0);
         PlaneVector drawScale(0x1000, 0x1000);

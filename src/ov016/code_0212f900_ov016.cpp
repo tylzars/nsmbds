@@ -531,7 +531,7 @@ BOOL SandWorm::TryRefreshAimAngle() {
     vectorDifference.z = 0;
     u8 nearestHorizontalSignBit = GetNearestHorizontalSignBit(this, &mPos);
     if (mFacing == nearestHorizontalSignBit) {
-        if (mFacing != 0) {
+        if (mFacing != FACING_RIGHT) {
             mAimAngle = ComputeAngleFromComponents(vectorDifference.x, -vectorDifference.y) + 0xc000;
         } else {
             mAimAngle = ComputeAngleFromComponents(vectorDifference.x, -vectorDifference.y) - 0x4000;
@@ -572,7 +572,7 @@ void SandWorm::UpdateOscillation() {
 }
 
 BOOL SandWorm::TryFinishFlipRotation() {
-    if (mFacing != 0) {
+    if (mFacing != FACING_RIGHT) {
         mFlipRotation += gSandWormFlipPerCallFacingNonZero[mFlipDirectionIndex];
         s16 flipRotation = mFlipRotation;
         if (gSandWormFlipLimitFacingNonZero[1] <= flipRotation || flipRotation <= gSandWormFlipLimitFacingNonZero[0]) {
@@ -838,7 +838,7 @@ BOOL SandWorm::AdvancePartialRiseHold() {
         } else if (mPartialRiseKind != 0) {
             mHandlerTimer = gSandWormPartialKindHoldTimers[damageLevel];
         }
-        if (mFacing != 0) {
+        if (mFacing != FACING_RIGHT) {
             mOscillationFrames = 0;
         } else {
             mOscillationFrames = 0x100;
@@ -948,7 +948,7 @@ BOOL SandWorm::AdvanceAimAndShoot() {
         mAimRotation = 0x1000;
         mAimAngleStored = z;
         mVelocity.y = z;
-        if (mFacing != 0) {
+        if (mFacing != FACING_RIGHT) {
             mOscillationFrames = z;
         } else {
             mOscillationFrames = 0x100;
@@ -959,7 +959,7 @@ BOOL SandWorm::AdvanceAimAndShoot() {
         if (mAimAngleStored == 0) {
             if (TryRefreshAimAngle() != 0) {
                 u16 t;
-                if (mFacing != 0) {
+                if (mFacing != FACING_RIGHT) {
                     t = 0x9000 - mAimAngle;
                 } else {
                     t = mAimAngle + 0x1000;
@@ -972,7 +972,7 @@ BOOL SandWorm::AdvanceAimAndShoot() {
                 }
                 mAimRotation = t;
                 mAimAngleStored = 1;
-                if (mFacing != 0) {
+                if (mFacing != FACING_RIGHT) {
                     mAimAngle = 0x9000 - t;
                 } else {
                     mAimAngle = t - 0x1000;

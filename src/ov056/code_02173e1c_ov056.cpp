@@ -162,7 +162,7 @@ void SledgeBros::AdvanceThrow() {
             return;
         }
         mThrowStep = 3;
-        if (mFacing != 0) {
+        if (mFacing != FACING_RIGHT) {
             mModel.StartAnimation(4, 0x40000000, 0x800, 0);
         } else {
             mModel.StartAnimation(5, 0x40000000, 0x800, 0);
@@ -186,7 +186,7 @@ void SledgeBros::AdvanceThrow() {
         mProjectileScale.x = grownScale;
         mProjectileScale.y = grownScale;
         mProjectileScale.z = grownScale;
-        if (mFacing != 0) {
+        if (mFacing != FACING_RIGHT) {
             mProjectileRotation.mAngleZ -= 0x400;
             if (mProjectileRotation.mAngleZ <= -0x2000) {
                 mProjectileRotation.mAngleZ = -0x2000;
@@ -575,7 +575,7 @@ BOOL SledgeBros::AdvanceNormalState() {
 
 void SledgeBros::RefreshNodePositionsAfterDraw() {
     mModel.TryGetNodePosition(5, &mColliderNodePos);
-    if (mFacing != 0) {
+    if (mFacing != FACING_RIGHT) {
         mModel.TryGetNodePosition(4, &mThrowNodePos);
     } else {
         mModel.TryGetNodePosition(2, &mThrowNodePos);

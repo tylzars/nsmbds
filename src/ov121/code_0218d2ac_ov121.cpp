@@ -77,9 +77,9 @@ BOOL BigIronBall::func_ov121_0218d850() {
         AdvanceVelocityY();
         AdvancePositionByAngle();
         if (mVelocity.x > 0) {
-            mFacing = 0;
+            mFacing = FACING_RIGHT;
         } else {
-            mFacing = 1;
+            mFacing = FACING_LEFT;
         }
         mPrevBits = mMainTileContact.mContactFlags & TILE_CONTACT_TOP_MASK;
         mMainTileContact.RefreshTopContactWithLine();
@@ -118,7 +118,7 @@ BOOL BigIronBall::func_ov121_0218d850() {
                 Vector shiftedPos(mPos);
                 s16 v4 = 30;
                 shiftedPos.y = shiftedPos.y + 0x1c000;
-                if (mFacing != 0) {
+                if (mFacing != FACING_RIGHT) {
                     shiftedPos.x = shiftedPos.x - 0x18000;
                     CreateEmitterAtWithHalfword(0x109, shiftedPos, &v4);
                 } else {

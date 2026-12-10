@@ -334,7 +334,7 @@ void Dossy::UpdateAngleLineFromNode() {
     s32 sideOffset = nodeOffset.y + MUL_FIXED12_ROUNDED(mScale.x, 0x8f3b);
     s32 endDistance;
     s32 startDistance;
-    if (mFacing != 0) {
+    if (mFacing != FACING_RIGHT) {
         endDistance = nodeOffset.x + MUL_FIXED12_ROUNDED(mScale.x, 0x6000);
         startDistance = nodeOffset.x - MUL_FIXED12_ROUNDED(mScale.x, 0x22000);
     } else {
@@ -350,7 +350,7 @@ void Dossy::UpdatePointLinesFromAngleLines() {
     PlaneVector firstPoint;
     PlaneVector secondPoint;
     PlaneVector delta;
-    if (mFacing != 0) {
+    if (mFacing != FACING_RIGHT) {
         firstPoint.mX = mAngleLines[1].mUnk_14.mX - mPos.x - 0x1000;
         firstPoint.mY = mAngleLines[1].mUnk_14.mY - mPos.y;
         secondPoint.mX = mAngleLines[0].mUnk_20.mX - mPos.x;
@@ -374,7 +374,7 @@ void Dossy::UpdatePointLinesFromAngleLines() {
         firstPoint.mY = secondPoint.mY + delta.mY;
     }
     mTwoPointLines[0].SortPointsLeftToRight(firstPoint, secondPoint);
-    if (mFacing != 0) {
+    if (mFacing != FACING_RIGHT) {
         firstPoint.mX = mAngleLines[0].mUnk_14.mX - mPos.x;
         firstPoint.mY = mAngleLines[0].mUnk_14.mY - mPos.y;
         secondPoint = ComputeRotatedPair(MUL_FIXED12_ROUNDED(mScale.x, 0x40000), 0, -0x1800);

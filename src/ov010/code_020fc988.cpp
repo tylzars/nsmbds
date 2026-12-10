@@ -2927,7 +2927,7 @@ BOOL SlotPlayer::AdvanceDefaultAction(s32 funcArgument) {
                         }
                     }
                     if ((mContactFlags & SLOT_PLAYER_STATE_CONTACT_FLAG_NEGATIVE_Y_BLOCKED) != 0) {
-                        if (mRightKeyFrames >= 10 && mFacing == 0) {
+                        if (mRightKeyFrames >= 10 && mFacing == FACING_RIGHT) {
                             mPipeEntranceResult = mMainTileContact.ProbePipeEntranceSide(&mTargetPos, mFacing);
                             switch (mPipeEntranceResult & SLOT_PLAYER_PIPE_ENTRANCE_RESULT_ENTRY_MASK) {
                                 case 1:
@@ -2938,7 +2938,7 @@ BOOL SlotPlayer::AdvanceDefaultAction(s32 funcArgument) {
                                     return TRUE;
                             }
                         }
-                        if (mLeftKeyFrames >= 10 && mFacing == 1) {
+                        if (mLeftKeyFrames >= 10 && mFacing == FACING_LEFT) {
                             mPipeEntranceResult = mMainTileContact.ProbePipeEntranceSide(&mTargetPos, mFacing);
                             switch (mPipeEntranceResult & SLOT_PLAYER_PIPE_ENTRANCE_RESULT_ENTRY_MASK) {
                                 case 1:
@@ -3461,7 +3461,7 @@ BOOL SlotPlayer::AdvanceEnterPipeRightAlongPath(s32 funcArgument) {
 void SlotPlayer::SetupExitPipeLeft() {
     mUnk_77c &= ~PLAYER_FLAG_HIDDEN;
     mUnk_780 |= 1;
-    mFacing = 1;
+    mFacing = FACING_LEFT;
     mRotation.mAngleY = ComputeFacingAngle(mFacing);
     mPos.z = SLOT_PLAYER_PIPE_POS_Z;
 }
@@ -3647,7 +3647,7 @@ BOOL SlotPlayer::AdvanceEnterPipeLeftAlongPath(s32 funcArgument) {
 void SlotPlayer::SetupExitPipeRight() {
     mUnk_77c &= ~PLAYER_FLAG_HIDDEN;
     mUnk_780 |= 1;
-    mFacing = 0;
+    mFacing = FACING_RIGHT;
     mRotation.mAngleY = ComputeFacingAngle(mFacing);
     mPos.z = SLOT_PLAYER_PIPE_POS_Z;
 }
@@ -4130,7 +4130,7 @@ BOOL SlotPlayer::AdvanceStopThenEntranceOrEndLevel(s32 b) {
 void SlotPlayer::SetupEntranceRise() {
     mUnk_77c &= ~PLAYER_FLAG_HIDDEN;
     mUnk_780 |= 1;
-    mFacing = 0;
+    mFacing = FACING_RIGHT;
     mRotation.mAngleY = ComputeFacingAngle(mFacing);
 }
 
@@ -4159,7 +4159,7 @@ BOOL SlotPlayer::AdvanceEntranceRise(s32 b) {
 void SlotPlayer::SetupPeaPlantEntrance() {
     mUnk_77c &= ~PLAYER_FLAG_HIDDEN;
     mUnk_780 |= 1;
-    mFacing = 0;
+    mFacing = FACING_RIGHT;
     mRotation.mAngleY = -0x8000;
 }
 
@@ -4295,7 +4295,7 @@ BOOL SlotPlayer::AdvanceGoalPole(s32 b) {
             }
             BlockActions();
             ClearZoomFactorCounts(mOwnerSlot);
-            mFacing = 0;
+            mFacing = FACING_RIGHT;
             StartActionOnOtherSlots();
             StopSequence(0x20);
             gCourseEndFlags |= 0x10000;
@@ -4765,7 +4765,7 @@ BOOL SlotPlayer::AdvanceGoalJumpFacingZero(s32 b) {
                 if (AdvanceGoalJump() != 0) {
                     mActionFuncStep++;
                     StartAnm(PLAYER_ANIMATION_WAIT, 0, 0, 0x1000, 0);
-                    mFacing = 0;
+                    mFacing = FACING_RIGHT;
                 }
             } else {
                 ApproachFacingAngle(0);
@@ -4808,7 +4808,7 @@ BOOL SlotPlayer::AdvanceGoalJumpThenSurprise(s32 b) {
                 if (AdvanceGoalJump() != 0) {
                     mActionFuncStep++;
                     StartAnm(PLAYER_ANIMATION_BT_WAIT, 1, 0, 0x1000, 0);
-                    mFacing = 0;
+                    mFacing = FACING_RIGHT;
                 }
             } else {
                 ApproachFacingAngle(0);
@@ -4858,7 +4858,7 @@ BOOL SlotPlayer::AdvanceGoalJumpFacingAim(s32 b) {
                 if (AdvanceGoalJump() != 0) {
                     mActionFuncStep++;
                     StartAnm(PLAYER_ANIMATION_WAIT, 0, 0, 0x1000, 0);
-                    mFacing = 0;
+                    mFacing = FACING_RIGHT;
                 }
             } else {
                 mFacing = mPos.x > gAimPos[0];
@@ -4991,7 +4991,7 @@ BOOL SlotPlayer::AdvanceBossKeyGetEscortShyKiss(s32 b) {
                         StartFindAnimation();
                     } else if ((flagWord & 0x40000) != 0) {
                         mActionFuncStep = SLOT_PLAYER_BOSS_KEY_STEP_B_DASH_RIGHT;
-                        mFacing = 0;
+                        mFacing = FACING_RIGHT;
                         mVelocity.x = 0;
                         mVelocity.y = 0;
                         mVelocity.z = 0;
@@ -6403,7 +6403,7 @@ void SlotPlayer::StartRunOrShellInAnimation(s32 isBlueShell) {
 }
 
 void SlotPlayer::StartRunToRight(s32 isBlueShell) {
-    mFacing = 0;
+    mFacing = FACING_RIGHT;
     mVelocity.x = 0;
     mVelocity.y = 0;
     mVelocity.z = 0;
@@ -6706,7 +6706,7 @@ void SlotPlayer::StartBDashAnimation() {
 }
 
 void SlotPlayer::StartBDashToRight() {
-    mFacing = 0;
+    mFacing = FACING_RIGHT;
     mVelocity.x = 0;
     mVelocity.y = 0;
     mVelocity.z = 0;
@@ -7093,11 +7093,11 @@ void SlotPlayer::AdvanceRotationAndRefreshFacing() {
     mPos.x = mDrivenPosX;
     mRotation.mAngleY = mRotation.mAngleY + mDrivenAnglePerCall;
     if (mRotation.mAngleY > -0x5800 && mRotation.mAngleY < -0x2800) {
-        mFacing = 1;
+        mFacing = FACING_LEFT;
         return;
     }
     if (mRotation.mAngleY > 0x2800 && mRotation.mAngleY < 0x5800) {
-        mFacing = 0;
+        mFacing = FACING_RIGHT;
     }
 }
 
@@ -7664,8 +7664,8 @@ BOOL SlotPlayer::AdvanceFacingReversal(s32 handlerArgument) {
                 s32 speed = mMoveSpeed;
                 s32 absoluteSpeed = speed < 0 ? -speed : speed;
                 if ((contactFlags & 0x4000) != 0) {
-                    if ((speed <= -0x2800 && ((ReactiveObject *) this)->IsRightKeyDown() != 0 && mFacing == 0) ||
-                        (mMoveSpeed >= 0x2800 && ((ReactiveObject *) this)->IsLeftKeyDown() != 0 && mFacing == 1)) {
+                    if ((speed <= -0x2800 && ((ReactiveObject *) this)->IsRightKeyDown() != 0 && mFacing == FACING_RIGHT) ||
+                        (mMoveSpeed >= 0x2800 && ((ReactiveObject *) this)->IsLeftKeyDown() != 0 && mFacing == FACING_LEFT)) {
                         mUnk_7b1 = 1;
                         StartAnm(PLAYER_ANIMATION_TURN, 0, 0, 0x1000, 0);
                         mCurrentFuncStep++;
@@ -8068,7 +8068,7 @@ void SlotPlayer::StartFacingReversalOrGroundMove(s32 blendFlag) {
         SetCurrentFunc(func_ov010_02114978_inline1(), 0);
         return;
     }
-    if (mFacing != 0 && mFacing == 1) {
+    if (mFacing != FACING_RIGHT && mFacing == FACING_LEFT) {
         if (moveSpeed > 0) {
             mRotation.mAngleY = ComputeFacingAngle(0);
             SetCurrentFunc(func_ov010_02114978_inline2(), 0);
@@ -8379,7 +8379,7 @@ BOOL SlotPlayer::AdvanceWallSlide(s32 b) {
                 StartSwimOrGroundHandler();
                 return TRUE;
             }
-            if ((mFacing == 0 ? mWallJumpRightTimer : mWallJumpLeftTimer) == 0 ||
+            if ((mFacing == FACING_RIGHT ? mWallJumpRightTimer : mWallJumpLeftTimer) == 0 ||
                 (mContactFlags & SLOT_PLAYER_STATE_CONTACT_FLAG_TOP_CONTACT) != 0) {
                 SetCurrentFunc(func_ov010_021135b8_inline4(), 0);
                 return TRUE;
@@ -9199,9 +9199,9 @@ BOOL SlotPlayer::AdvanceBlueShellSlide(s32 unusedArgument) {
                 mRotation.mAngleY += mMoveSpeed >> 1;
             }
             if (mMoveSpeed < 0) {
-                mFacing = 1;
+                mFacing = FACING_LEFT;
             } else if (mMoveSpeed > 0) {
-                mFacing = 0;
+                mFacing = FACING_RIGHT;
             }
             if ((mContactFlags & SLOT_PLAYER_STATE_CONTACT_FLAG_NEGATIVE_Y_BLOCKED) != 0) {
                 if ((mContactFlags & 0x1000000) != 0) {
@@ -10127,14 +10127,14 @@ BOOL SlotPlayer::IsLeftRightOrUpKeyDownOnGround() {
 }
 
 void StartReversalByKeyOrGroundMove(SlotPlayer *slotPlayer, s32 funcArgument, s32 unusedC, s32 unusedD) {
-    if (((ReactiveObject *) slotPlayer)->IsLeftKeyDown() != 0 && slotPlayer->mFacing != 1 &&
+    if (((ReactiveObject *) slotPlayer)->IsLeftKeyDown() != 0 && slotPlayer->mFacing != FACING_LEFT &&
         slotPlayer->mMoveSpeed > 0) {
-        slotPlayer->mFacing = 1;
+        slotPlayer->mFacing = FACING_LEFT;
         slotPlayer->mRotation.mAngleY = slotPlayer->ComputeFacingAngle(0);
         slotPlayer->SetCurrentFunc(func_ov010_02114978_inline4(), 0);
-    } else if (((ReactiveObject *) slotPlayer)->IsRightKeyDown() != 0 && slotPlayer->mFacing != 0 &&
+    } else if (((ReactiveObject *) slotPlayer)->IsRightKeyDown() != 0 && slotPlayer->mFacing != FACING_RIGHT &&
                slotPlayer->mMoveSpeed < 0) {
-        slotPlayer->mFacing = 0;
+        slotPlayer->mFacing = FACING_RIGHT;
         slotPlayer->mRotation.mAngleY = slotPlayer->ComputeFacingAngle(1);
         slotPlayer->SetCurrentFunc(func_ov010_02114978_inline5(), 0);
     } else {
@@ -11417,9 +11417,9 @@ BOOL SlotPlayer::AdvanceShootFlight(s32 actionArgument) {
             mUnk_b52 = 4;
             mUnk_b54 = 8;
             if (mRotation.mAngleY < 0) {
-                mFacing = 1;
+                mFacing = FACING_LEFT;
             } else {
-                mFacing = 0;
+                mFacing = FACING_RIGHT;
             }
             if (mIsQuarterAngleLaunch != 0) {
                 mRotation.mAngleY = 0;
@@ -11864,7 +11864,7 @@ BOOL SlotPlayer::AdvanceTreeOrRopeClimbDownStep() {
 }
 
 BOOL SlotPlayer::AdvanceRotationToFacingLimit() {
-    if (mFacing == 1) {
+    if (mFacing == FACING_LEFT) {
         mRotation.mAngleY += 0x800;
         s16 upperRotationLimit = gFacingRotationAngles[0];
         if (mRotation.mAngleY >= upperRotationLimit) {
@@ -11890,7 +11890,7 @@ BOOL SlotPlayer::AdvanceTreeOrRopeClimb(s32 funcArgument) {
     if (holderRecord != NULL) {
         mUnk_b52 = holderRecord->mEndBits;
         mUnk_b54 = holderRecord->mUnk_25;
-        if (mFacing == 1) {
+        if (mFacing == FACING_LEFT) {
             mRotation.mAngleX = -mLineRider.GetLineAngle();
             mUnk_b56 = -holderRecord->mUnk_1e;
         } else {
@@ -13142,7 +13142,7 @@ BOOL SlotPlayer::ClampPosXToBounds() {
             mPos.x = leftBound;
             mSurfaceFlags |= SLOT_PLAYER_STATE_SURFACE_FLAG_LEFT_BOUND;
             if (mMoveSpeed < 0) {
-                if (mFacing == 1) {
+                if (mFacing == FACING_LEFT) {
                     mMoveSpeed = -1;
                 } else {
                     mMoveSpeed = 0;
@@ -13155,7 +13155,7 @@ BOOL SlotPlayer::ClampPosXToBounds() {
                 mPos.x = rightBound;
                 mSurfaceFlags |= SLOT_PLAYER_STATE_SURFACE_FLAG_RIGHT_BOUND;
                 if (mMoveSpeed > 0) {
-                    if (mFacing == 0) {
+                    if (mFacing == FACING_RIGHT) {
                         mMoveSpeed = 1;
                     } else {
                         mMoveSpeed = 0;
@@ -13171,7 +13171,7 @@ BOOL SlotPlayer::ClampPosXToBounds() {
             mPos.x = extraLeftBound;
             mSurfaceFlags |= SLOT_PLAYER_STATE_SURFACE_FLAG_LEFT_BOUND;
             if (mMoveSpeed < 0) {
-                if (mFacing == 1) {
+                if (mFacing == FACING_LEFT) {
                     mMoveSpeed = -1;
                 } else {
                     mMoveSpeed = 0;
@@ -13188,7 +13188,7 @@ BOOL SlotPlayer::ClampPosXToBounds() {
             mPos.x = extraRightBound;
             mSurfaceFlags |= SLOT_PLAYER_STATE_SURFACE_FLAG_RIGHT_BOUND;
             if (mMoveSpeed > 0) {
-                if (mFacing == 0) {
+                if (mFacing == FACING_RIGHT) {
                     mMoveSpeed = 1;
                 } else {
                     mMoveSpeed = 0;
@@ -16009,9 +16009,9 @@ BOOL SlotPlayer::RequestStopAndFaceToward(s32 facePosX) {
     mUnk_77c |= 0x100;
     if ((mUnk_77c & 0x200) != 0) {
         if (mPos.x > facePosX) {
-            mFacing = 1;
+            mFacing = FACING_LEFT;
         } else {
-            mFacing = 0;
+            mFacing = FACING_RIGHT;
         }
         StartStoppedFacing();
         return TRUE;
@@ -16564,12 +16564,12 @@ BOOL SlotPlayer::TryStartWallSlideOrJump() {
         }
         if ((mPrevContactFlags & SLOT_PLAYER_STATE_CONTACT_FLAG_NEGATIVE_Y_BLOCKED) == 0 && IsJumpKeyPressed() != 0) {
             if (mWallJumpLeftTimer != 0) {
-                mFacing = 1;
+                mFacing = FACING_LEFT;
                 SetCurrentFunc(func_ov010_02113150_inline3(), 0);
                 return TRUE;
             }
             if (mWallJumpRightTimer != 0) {
-                mFacing = 0;
+                mFacing = FACING_RIGHT;
                 SetCurrentFunc(func_ov010_02113150_inline4(), 0);
                 return TRUE;
             }
@@ -17754,7 +17754,7 @@ void SlotPlayer::CreateEmittersByContactAndSurface() {
             Vector emitterPos(mPos.x, mPos.y + mTopBoundsThird, mPos.z);
             if (surfaceDistance > 0x30000) {
                 if (DoesAnimationReachFrame(0) != 0) {
-                    if (mFacing == 1) {
+                    if (mFacing == FACING_LEFT) {
                         CreateEmitterAt(0x8d, &emitterPos);
                         CreateEmitterAt(0x8e, &emitterPos);
                     } else {
@@ -17762,7 +17762,7 @@ void SlotPlayer::CreateEmittersByContactAndSurface() {
                         CreateEmitterAt(0x8a, &emitterPos);
                     }
                 } else if (DoesAnimationReachFrame(0x13) != 0) {
-                    if (mFacing == 1) {
+                    if (mFacing == FACING_LEFT) {
                         CreateEmitterAt(0x8f, &emitterPos);
                         CreateEmitterAt(0x90, &emitterPos);
                     } else {
@@ -17773,7 +17773,7 @@ void SlotPlayer::CreateEmittersByContactAndSurface() {
             } else if (surfaceDistance < 0x10000) {
                 if (DoesAnimationReachFrame(0) != 0 || DoesAnimationReachFrame(0x13) != 0) {
                     sizeArgument = 0x1800;
-                    func_ov010_02105640_inline(emitterPos, mPos.x + (mFacing == 1 ? -0x10000 : 0x10000), mSurfacePosY,
+                    func_ov010_02105640_inline(emitterPos, mPos.x + (mFacing == FACING_LEFT ? -0x10000 : 0x10000), mSurfacePosY,
                                                mPos.z + 0x20000);
                     CreateEmitterAt(0x10e, &emitterPos);
                     CreateEmitterAt(0x10f, &emitterPos);
@@ -17789,7 +17789,7 @@ void SlotPlayer::CreateEmittersByContactAndSurface() {
                 return;
             }
             if (DoesAnimationReachFrame(0) != 0) {
-                if (mFacing == 1) {
+                if (mFacing == FACING_LEFT) {
                     CreateEmitterAt(0x3b, &mPos);
                 } else {
                     CreateEmitterAt(0x39, &mPos);
@@ -17799,7 +17799,7 @@ void SlotPlayer::CreateEmittersByContactAndSurface() {
             if (DoesAnimationReachFrame(0x13) == 0) {
                 return;
             }
-            if (mFacing == 1) {
+            if (mFacing == FACING_LEFT) {
                 CreateEmitterAt(0x3c, &mPos);
             } else {
                 CreateEmitterAt(0x3a, &mPos);

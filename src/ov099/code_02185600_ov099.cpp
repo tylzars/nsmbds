@@ -132,7 +132,7 @@ void PuyoLift::AdvanceSquashWhileContactState() {
 void PuyoLift::AdvanceLaunchPulseState() {
     s32 target;
     s32 fraction;
-    if (mFacing != 0) {
+    if (mFacing != FACING_RIGHT) {
         target = 0x1400;
         fraction = 0x400;
         if (mScale.y >= 0x1000) {
@@ -163,7 +163,7 @@ void PuyoLift::AdvanceLaunchPulseState() {
     if (ApproachTargetValueByFraction(&mScale.y, target, fraction, 0x800, 0x10) != 0) {
         return;
     }
-    if (mFacing != 0) {
+    if (mFacing != FACING_RIGHT) {
         mHoldTimer = 10;
     } else {
         mHoldTimer = 30;

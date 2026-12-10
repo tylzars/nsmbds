@@ -58,9 +58,9 @@ BOOL IYukidama::AdvanceRollAndGrow(s32 a) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (step != -1) {
         if (mVelocity.x > 0) {
-            mFacing = 0;
+            mFacing = FACING_RIGHT;
         } else {
-            mFacing = 1;
+            mFacing = FACING_LEFT;
         }
         ApproachTargetVelocityX();
         AdvanceVelocityY();

@@ -584,14 +584,14 @@ BOOL Jugem::AdvanceCarryRider(s32 a) {
                 mVerticalTarget = -0x300;
             }
             if (((ReactiveObject *) rider)->IsLeftKeyDown() != 0) {
-                mFacing = 1;
+                mFacing = FACING_LEFT;
                 mSpeedPerCall = 0x100;
                 mTargetVelocity.x = -0x1000;
             } else if (((ReactiveObject *) rider)->IsRightKeyDown() == 0) {
                 mSpeedPerCall = 0x80;
                 mTargetVelocity.x = 0;
             } else {
-                mFacing = 0;
+                mFacing = FACING_RIGHT;
                 mSpeedPerCall = 0x100;
                 mTargetVelocity.x = 0x1000;
             }
@@ -601,7 +601,7 @@ BOOL Jugem::AdvanceCarryRider(s32 a) {
             mTargetVelocity.x = 0;
             mVerticalTarget = -0x300;
         }
-        if (mFacing == 1) {
+        if (mFacing == FACING_LEFT) {
             mRotation.mAngleY = mRotation.mAngleY - 0x200;
             if (mRotation.mAngleY < -0x2000) {
                 mRotation.mAngleY = -0x2000;
@@ -681,7 +681,7 @@ s32 Jugem::TryInitOnCreate() {
     if (mCreationParam & 0x100) {
         s32 slot = player->mOwnerSlot;
         mPos.x = gViewLeft[slot] + MUL_FIXED12_ROUNDED(gZoom[slot], 0x80000);
-        mFacing = 0;
+        mFacing = FACING_RIGHT;
         mScale.x = 1;
         mScale.y = 1;
         mScale.z = 1;

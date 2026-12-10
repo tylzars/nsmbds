@@ -235,7 +235,7 @@ void Bakubaku::AdvancePatrolMovement() {
     direction.z = 0;
     direction = NormalizeUnlessZero(direction);
     s16 angle;
-    if (mFacing != 0) {
+    if (mFacing != FACING_RIGHT) {
         angle = ComputeAngleFromComponents(direction.x, -direction.y) + 0x4000;
     } else {
         angle = ComputeAngleFromComponents(direction.x, direction.y) - 0x4000;
@@ -317,7 +317,7 @@ void Bakubaku::AdvanceTowardNearestSlotObject(s32 speed) {
     u8 nearestHorizontalSignBit = GetNearestHorizontalSignBit(this, &mPos);
     if (mFacing == nearestHorizontalSignBit) {
         s16 targetAngle;
-        if (mFacing != 0) {
+        if (mFacing != FACING_RIGHT) {
             targetAngle = ComputeAngleFromComponents(e.x, -e.y) + 0x4000;
         } else {
             targetAngle = ComputeAngleFromComponents(e.x, e.y) - 0x4000;
@@ -340,7 +340,7 @@ void Bakubaku::AdvanceTowardOffsetToNearest(s32 speed) {
     Vector b(mOffsetToNearest);
     b.z = 0;
     s16 targetAngle;
-    if (mFacing != 0) {
+    if (mFacing != FACING_RIGHT) {
         targetAngle = ComputeAngleFromComponents(b.x, -b.y) + 0x4000;
     } else {
         targetAngle = ComputeAngleFromComponents(b.x, b.y) - 0x4000;

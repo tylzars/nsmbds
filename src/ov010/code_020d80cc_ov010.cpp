@@ -496,7 +496,7 @@ BOOL Coin::AdvanceAngledMoveWithTrail() {
         mCurrentFuncStep = funcStep + 1;
         mVelocity.x = MUL_FIXED12_ROUNDED(data_02080304[((gMoveAngleByIndex[mAngleIndex] >> 4) * 2) + 1], 0x800);
         mVelocity.y = -MUL_FIXED12_ROUNDED(data_02080304[(gMoveAngleByIndex[mAngleIndex] >> 4) * 2], 0x800);
-        if (mFacing != 0) {
+        if (mFacing != FACING_RIGHT) {
             mVelocity.x = -mVelocity.x;
         }
         mTrailPos.x = mPos.x;
@@ -514,7 +514,7 @@ BOOL Coin::AdvanceAngledMoveWithTrail() {
             trailPos.x = trailHorizontal;
             trailPos.y = mTrailPos.y;
             trailPos.z = mTrailPos.z;
-            if (mFacing != 0) {
+            if (mFacing != FACING_RIGHT) {
                 trailPos.x = trailHorizontal + gTrailOffsetXByCount[mTrailRemaining];
             } else {
                 trailPos.x = trailHorizontal - gTrailOffsetXByCount[mTrailRemaining];

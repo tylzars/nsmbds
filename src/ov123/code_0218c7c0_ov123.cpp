@@ -375,7 +375,7 @@ s32 UnkStruct_ov123_0218c7c0::TryInitOnCreate() {
         mScale.x = 0x1000;
         mScale.y = 0x1000;
         mScale.z = 0x1000;
-        mFacing = 1;
+        mFacing = FACING_LEFT;
         mRotation.mAngleY = 0;
         mChildMask = 0;
     }

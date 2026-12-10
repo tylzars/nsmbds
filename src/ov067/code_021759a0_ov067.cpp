@@ -161,7 +161,7 @@ BOOL BigPukupuku::AdvanceVelocityYFromTablesAndMove() {
             velocityDirection.z = 0;
             velocityDirection = NormalizeUnlessZero(velocityDirection);
             s16 targetAngle;
-            if (mFacing != 0) {
+            if (mFacing != FACING_RIGHT) {
                 targetAngle = ComputeAngleFromComponents(velocityDirection.x, -velocityDirection.y) + 0x4000;
             } else {
                 targetAngle = ComputeAngleFromComponents(velocityDirection.x, velocityDirection.y) - 0x4000;
@@ -191,7 +191,7 @@ BOOL BigPukupuku::func_ov067_02175cfc() {
                 velocityDirection.z = 0;
                 velocityDirection = NormalizeUnlessZero(velocityDirection);
                 s16 targetAngle;
-                if (mFacing != 0) {
+                if (mFacing != FACING_RIGHT) {
                     targetAngle = ComputeAngleFromComponents(velocityDirection.x, -velocityDirection.y) + 0x4000;
                 } else {
                     targetAngle = ComputeAngleFromComponents(velocityDirection.x, velocityDirection.y) - 0x4000;
@@ -203,7 +203,7 @@ BOOL BigPukupuku::func_ov067_02175cfc() {
             Vector maxXMinYCorner(0, mPos.y - 0x60000, 0);
             Vector *nearestPosPtr = &nearestSlotObject->mPos;
             Vector minXMaxYCorner(0, mPos.y + 0x60000, 0);
-            if (mFacing == 0) {
+            if (mFacing == FACING_RIGHT) {
                 maxXMinYCorner.x = mPos.x + data_ov067_021766a0[mFacing];
                 minXMaxYCorner.x = mPos.x;
             } else {
@@ -223,7 +223,7 @@ BOOL BigPukupuku::func_ov067_02175cfc() {
             s32 deltaX = nearestPosCopy.x - mPos.x;
             s32 deltaY = nearestPosCopy.y - mPos.y;
             s16 targetAngle;
-            if (mFacing != 0) {
+            if (mFacing != FACING_RIGHT) {
                 targetAngle = ComputeAngleFromComponents(deltaX, -deltaY) + 0x4000;
             } else {
                 targetAngle = ComputeAngleFromComponents(deltaX, deltaY) - 0x4000;
@@ -255,7 +255,7 @@ BOOL BigPukupuku::func_ov067_02175cfc() {
                 mUnk_4ce = 2;
             }
             ClampHeightToLimit();
-            if (mFacing == 0) {
+            if (mFacing == FACING_RIGHT) {
                 if (mPos.x >= nearestPosCopy.x) {
                     mUnk_4ce = 2;
                 }

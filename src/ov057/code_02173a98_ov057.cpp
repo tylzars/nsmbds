@@ -115,9 +115,9 @@ void Process::StartMovingAwayFromAnchor() {
     Wanwan *v1 = (Wanwan *) this;
     s32 offsetFromAnchorX = v1->mPos.x - v1->mAnchorPos.x;
     if (offsetFromAnchorX < 0) {
-        v1->mFacing = 1;
+        v1->mFacing = FACING_LEFT;
     } else {
-        v1->mFacing = 0;
+        v1->mFacing = FACING_RIGHT;
     }
     s32 awayVelocityX = gWanwanAwayVelocityXByFacing[v1->mFacing];
     v1->mVelocity.x = awayVelocityX;
@@ -239,9 +239,9 @@ BOOL Wanwan::AdvancePatrol(s32 argument) {
         AdvanceVelocityY();
         AdvancePosByVelocity();
         s32 distanceFromAnchor = mPos.x - mAnchorPos.x;
-        if (mFacing != 0) {
+        if (mFacing != FACING_RIGHT) {
             if (distanceFromAnchor < -0x3c000) {
-                mFacing = 0;
+                mFacing = FACING_RIGHT;
                 mPos.x = mPrevPos.x;
                 if (mVelocity.x < 0) {
                     mVelocity.x = -mVelocity.x;
@@ -251,7 +251,7 @@ BOOL Wanwan::AdvancePatrol(s32 argument) {
                 mTargetVelocity.z = 0;
             }
         } else if (distanceFromAnchor > 0x3c000) {
-            mFacing = 1;
+            mFacing = FACING_LEFT;
             mPos.x = mPrevPos.x;
             if (mVelocity.x > 0) {
                 mVelocity.x = -mVelocity.x;
@@ -264,7 +264,7 @@ BOOL Wanwan::AdvancePatrol(s32 argument) {
         if (mPos.y < groundHeight) {
             mPos.y = groundHeight;
             StartSoundId(SE_EMY_WANWAN_GACHI, &mPos);
-            if (mFacing != 0) {
+            if (mFacing != FACING_RIGHT) {
                 if (mPos.x <= mHomePos.x) {
                     s32 angleWhenMovingLeft = ComputeAngleToNearestSlotObject();
                     if (mHasChosenDirection != 0 || angleWhenMovingLeft > 0x4000) {
@@ -274,7 +274,7 @@ BOOL Wanwan::AdvancePatrol(s32 argument) {
                         mAngleToSlotObject = angleWhenMovingLeft;
                         SetCurrentFunc(FaceTargetFromPatrolLeft(), 0);
                     } else {
-                        mFacing = 0;
+                        mFacing = FACING_RIGHT;
                         if (mVelocity.x < 0) {
                             mVelocity.x = -mVelocity.x;
                         }
@@ -296,7 +296,7 @@ BOOL Wanwan::AdvancePatrol(s32 argument) {
                         mAngleToSlotObject = angleWhenMovingRight;
                         SetCurrentFunc(FaceTargetFromPatrolRight(), 0);
                     } else {
-                        mFacing = 1;
+                        mFacing = FACING_LEFT;
                         if (mVelocity.x > 0) {
                             mVelocity.x = -mVelocity.x;
                         }
@@ -323,10 +323,10 @@ BOOL Wanwan::AdvanceFaceTarget(s32 argument) {
         mLandingsRemaining = 2;
         s32 angleToSlotObject = mAngleToSlotObject;
         if (angleToSlotObject < 0x4000) {
-            mFacing = 0;
+            mFacing = FACING_RIGHT;
             mTargetPitch = -angleToSlotObject;
         } else {
-            mFacing = 1;
+            mFacing = FACING_LEFT;
             mTargetPitch = angleToSlotObject + 0x8000;
         }
         mVelocity.x = 0;
@@ -450,9 +450,9 @@ BOOL Wanwan::AdvancePatrolAfterLunge(s32 argument) {
         AdvanceVelocityY();
         AdvancePosByVelocity();
         s32 distanceFromAnchor = mPos.x - mAnchorPos.x;
-        if (mFacing != 0) {
+        if (mFacing != FACING_RIGHT) {
             if (distanceFromAnchor < -0x3c000) {
-                mFacing = 0;
+                mFacing = FACING_RIGHT;
                 mPos.x = mPrevPos.x;
                 if (mVelocity.x < 0) {
                     mVelocity.x = -mVelocity.x;
@@ -462,7 +462,7 @@ BOOL Wanwan::AdvancePatrolAfterLunge(s32 argument) {
                 mTargetVelocity.z = 0;
             }
         } else if (distanceFromAnchor > 0x3c000) {
-            mFacing = 1;
+            mFacing = FACING_LEFT;
             mPos.x = mPrevPos.x;
             if (mVelocity.x > 0) {
                 mVelocity.x = -mVelocity.x;
@@ -476,11 +476,11 @@ BOOL Wanwan::AdvancePatrolAfterLunge(s32 argument) {
             mPos.y = groundHeight;
             StartSoundId(SE_EMY_WANWAN_GACHI, &mPos);
             if (mHasLandedOnce != 0) {
-                if (mFacing != 0) {
+                if (mFacing != FACING_RIGHT) {
                     if (mPos.x <= mHomePos.x - 0x8000) {
                         s32 angleWhenMovingLeft = ComputeAngleToNearestSlotObject();
                         if (angleWhenMovingLeft <= 0x4000) {
-                            mFacing = 0;
+                            mFacing = FACING_RIGHT;
                             mHasChosenDirection = 1;
                             SetCurrentFunc(PatrolFromPostLungeLeft(), 0);
                         } else {
@@ -497,7 +497,7 @@ BOOL Wanwan::AdvancePatrolAfterLunge(s32 argument) {
                     if (mPos.x >= mHomePos.x + 0x8000) {
                         s32 angleWhenMovingRight = ComputeAngleToNearestSlotObject();
                         if (angleWhenMovingRight >= 0x4000) {
-                            mFacing = 1;
+                            mFacing = FACING_LEFT;
                             mHasChosenDirection = 1;
                             SetCurrentFunc(PatrolFromPostLungeRight(), 0);
                         } else {
@@ -514,12 +514,12 @@ BOOL Wanwan::AdvancePatrolAfterLunge(s32 argument) {
             } else {
                 mHasLandedOnce = 1;
                 if (mPos.x < mHomePos.x) {
-                    mFacing = 0;
+                    mFacing = FACING_RIGHT;
                     if (mVelocity.x < 0) {
                         mVelocity.x = -mVelocity.x;
                     }
                 } else {
-                    mFacing = 1;
+                    mFacing = FACING_LEFT;
                     if (mVelocity.x > 0) {
                         mVelocity.x = -mVelocity.x;
                     }

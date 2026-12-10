@@ -753,7 +753,7 @@ s32 Chorotank::TryInitOnCreate() {
     mScale.x = 0x1000;
     mScale.y = 0x1000;
     mScale.z = 0x1000;
-    mFacing = 0;
+    mFacing = FACING_RIGHT;
     mAlwaysInView = 1;
     mCarriedBombheiId = 0;
     mVerticalAcceleration = -0x500;

@@ -242,7 +242,7 @@ s32 Kabochan::TryInitOnCreate() {
     mVerticalAcceleration = -0x300;
     mStompsRemaining = 2;
     mFacing = GetNearestHorizontalSignBit(this, &mPos);
-    if (mFacing == 0) {
+    if (mFacing == FACING_RIGHT) {
         mRotation.mAngleY = 0x2000;
         mVelocity.x = 0x800;
         mVelocity.y = 0;

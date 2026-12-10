@@ -162,7 +162,7 @@ void Bosspuku::ResolveContactWithPlayer(Collider *collider, ReactiveObject *reac
         } else if (func_ov018_021318d8_inline(slotPlayer->mPower, SLOT_PLAYER_STATE_POWER_GIANT)) {
             if (mGiantContactHandled == 0) {
                 r = 1;
-                if (mFacing == 0) {
+                if (mFacing == FACING_RIGHT) {
                     if (mPos.x > slotPlayerPos.x) {
                         r = 0;
                     }
@@ -178,7 +178,7 @@ void Bosspuku::ResolveContactWithPlayer(Collider *collider, ReactiveObject *reac
                 mGiantContactHandled = 1;
                 mMainTileContact.mContactFlags = 0;
                 Vector emitterPos(mPos);
-                if (mFacing == 0) {
+                if (mFacing == FACING_RIGHT) {
                     if (mPos.x > slotPlayerPos.x) {
                         emitterPos.x = emitterPos.x - 0x10000;
                     } else {
@@ -267,10 +267,10 @@ void Bosspuku::ReactToGroundPoundDive() {
     }
     if (mDamage < 90) {
         slotPlayer->TryJumpWithSpeed(0x4480, 0, 1, 1, 0);
-        slotPlayer->mMoveSpeed = mFacing != 0 ? -0x3000 : 0x3000;
+        slotPlayer->mMoveSpeed = mFacing != FACING_RIGHT ? -0x3000 : 0x3000;
     } else {
         slotPlayer->TryJumpWithSpeed(0x4480, 0, 1, 1, 0);
-        slotPlayer->mMoveSpeed = mFacing != 0 ? 0x1800 : -0x1800;
+        slotPlayer->mMoveSpeed = mFacing != FACING_RIGHT ? 0x1800 : -0x1800;
     }
     emitterPos.z += 0x40000;
     if (func_ov018_021318d8_inline(slotPlayer->mPower, SLOT_PLAYER_STATE_POWER_TINY) ||
@@ -388,7 +388,7 @@ BOOL Bosspuku::AdvanceMoveBetweenLimits(s32 a) {
         mBosspukuNsbmdAndNsbca.mFrameIndexCounter.AdvanceFrame();
         if (mRotation.mAngleY == gFacingAngleY[mFacing]) {
             BOOL isWithinViewLimits = TRUE;
-            if (mFacing == 0) {
+            if (mFacing == FACING_RIGHT) {
                 if (mPos.x > mViewRightX - 0x70000) {
                     isWithinViewLimits = FALSE;
                 }
@@ -874,7 +874,7 @@ void Bosspuku::UpdateChildCreation() {
 
 BOOL Bosspuku::AdvanceNormalState() {
     AdvanceCurrentFunc(0);
-    mColliderOffsetX = mNodeOffsetPosition.x - mPos.x + ((mFacing != 0 ? -4 : 4) << 12);
+    mColliderOffsetX = mNodeOffsetPosition.x - mPos.x + ((mFacing != FACING_RIGHT ? -4 : 4) << 12);
     mColliderOffsetY = mNodeOffsetPosition.y - mPos.y;
     mCollider.mParams.mOffsetX = mColliderOffsetX;
     mCollider.mParams.mOffsetY = mColliderOffsetY;

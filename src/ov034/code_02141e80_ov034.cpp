@@ -162,7 +162,7 @@ BOOL NetNokonoko::AdvanceMoveAlongYUntilNoFlaggedTile(s32 a) {
             mVelocity.y = -mVelocity.y;
         } else if (GetFlaggedTileValueAtBounds(&data_ov034_02144f74) == 0) {
             mPos.y = mPrevPos.y;
-            if (mFacing != 0) {
+            if (mFacing != FACING_RIGHT) {
                 mFacing = mFacing ^ 1;
                 mVelocity.y = -mVelocity.y;
             }

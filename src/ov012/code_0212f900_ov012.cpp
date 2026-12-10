@@ -195,7 +195,7 @@ BOOL GoalFlag::AdvanceKnockedAway() {
         gPosXClampLimit = mPos.x + 0x48000;
     } else if (step != -1) {
         this->AdvancePositionByAngle();
-        if (mFacing != 0) {
+        if (mFacing != FACING_RIGHT) {
             mRotation.mAngleZ = (s16) mRotation.mAngleZ - 0x800;
         } else {
             mRotation.mAngleZ = (s16) mRotation.mAngleZ + 0x800;

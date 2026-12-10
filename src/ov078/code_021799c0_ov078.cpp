@@ -302,7 +302,7 @@ BOOL Hojiro::AdvanceStopThenAccelerate() {
                 }
                 UpdateCollidersFromAngleZ();
             }
-            if (mFacing != 0) {
+            if (mFacing != FACING_RIGHT) {
                 u8 v2 = 0;
                 if (mUnk_5a0 == 0x4000) {
                     v2++;
@@ -429,7 +429,7 @@ s32 Hojiro::TryInitOnCreate() {
         mViewBoundsSize.mX = 0x80;
         mViewBoundsSize.mY = 0x100;
     } else if (mKind == 3) {
-        mFacing = 0;
+        mFacing = FACING_RIGHT;
         PlaceLeftOfViewByPlayerHeight();
         mEndBoundsSize.mX = 0x80;
         mEndBoundsSize.mY = 0x80;

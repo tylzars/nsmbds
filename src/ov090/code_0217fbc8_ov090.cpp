@@ -171,7 +171,7 @@ s32 TravelingRockingMushroom::TryInitOnCreate() {
         mSpeedMultiplier = ((creationValue >> 24) & 0xf) + 1;
         mFollowsTiles = (creationValue >> 28) & 1;
         mDefeated = (creationValue >> 31) & 1;
-        mFacing = 0;
+        mFacing = FACING_RIGHT;
         s32 speed = MUL_FIXED12_ROUNDED((u32) (mSpeedMultiplier << 12), 0x400);
         mTargetSpeedByFacing[0] = speed;
         mTargetSpeedByFacing[1] = -speed;

@@ -297,9 +297,9 @@ void HammerBros::RefreshFacing() {
         return;
     }
     SlotPlayer *nearestSlotObject = FindNearestSlotObject(NULL, NULL);
-    mFacing = 0;
+    mFacing = FACING_RIGHT;
     if (mPos.x >= (nearestSlotObject->mPos.x & 0xfffff)) {
-        mFacing = 1;
+        mFacing = FACING_LEFT;
     }
 }
 

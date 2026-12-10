@@ -748,9 +748,9 @@ BOOL Goomba::AdvanceToTarget(s32 funcArgument) {
         mTargetX = mPos.x + gTargetOffsetXByDirection[mDirection];
         mTargetY = mPos.y + gTargetOffsetYByDirection[mDirection];
         if (mDirection == 2) {
-            mFacing = 1;
+            mFacing = FACING_LEFT;
         } else if (mDirection == 3) {
-            mFacing = 0;
+            mFacing = FACING_RIGHT;
         } else {
             mFacing = GetNearestHorizontalSignBit(this, &mPos);
         }
@@ -893,7 +893,7 @@ s32 Goomba::DrawObject() {
     Rotation rotation(mRotation);
     CallWrapPositionFunc(&position, &rotation, 1);
     u8 drawFlags = 0;
-    if (mFacing != 0) {
+    if (mFacing != FACING_RIGHT) {
         drawFlags = 1;
     }
     u8 extraDrawFlags;

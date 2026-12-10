@@ -372,7 +372,7 @@ BOOL Killer::AdvanceFlyAndCreateEmitter() {
             if (mStartTimer == 0) {
                 mPos.z = 0xc0000;
             }
-            if (mFacing != 0) {
+            if (mFacing != FACING_RIGHT) {
                 mRotation.mAngleZ = mRotation.mAngleZ - 0x200;
             } else {
                 mRotation.mAngleZ = mRotation.mAngleZ + 0x200;
@@ -533,7 +533,7 @@ s32 Killer::TryInitOnCreate() {
         s32 rightBottomOffset;
         s32 colliderOffset = 0xa000;
         s32 deepBottomOffset = 0x18000;
-        if (mFacing != 0) {
+        if (mFacing != FACING_RIGHT) {
             mColliderOffsetX = colliderOffset;
             mSecondCollider.mParams.mOffsetX = -0x16000;
             mSecondCollider.mParams.mOffsetY = 0;
@@ -564,7 +564,7 @@ s32 Killer::TryInitOnCreate() {
         mSecondCollider.mSecondEdgeEndOffset = rightBottomOffset;
         mSecondCollider.AddToColliderList();
     } else {
-        if (mFacing != 0) {
+        if (mFacing != FACING_RIGHT) {
             mCollider.mParams.mOffsetX = -0x2000;
         } else {
             mCollider.mParams.mOffsetX = 0x2000;

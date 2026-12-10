@@ -198,7 +198,7 @@ void Moray::RefreshSegmentBounds(Vector *firstNode, Vector *secondNode, s32 c, s
     s32 centerVertical;
     s32 halfSpanVertical;
     s32 halfSpanHorizontal;
-    if (mFacing == 0) {
+    if (mFacing == FACING_RIGHT) {
         spanHorizontal = firstNodeOffsetHorizontal - secondNodeOffsetHorizontal;
         spanVertical = firstNodeOffsetVertical - secondNodeOffsetVertical;
         halfSpanHorizontal = spanHorizontal >> 1;
@@ -339,7 +339,7 @@ void Moray::RefreshBodyColliders() {
 
 BOOL Moray::IsBeyondViewEdge(s32 slot) {
     u8 beyondCount = 0;
-    if (mFacing != 0) {
+    if (mFacing != FACING_RIGHT) {
         if (gViewLeft[slot] >= mPos.x + (mEndBoundsSize.mX << 11)) {
             beyondCount++;
         }
@@ -358,7 +358,7 @@ void Moray::FlipAtViewEdge(s32 slot) {
     mFacing = mFacing ^ 1;
     mRotation.mAngleY = gMorayRotationByFacing[mFacing];
     mVelocity.x = gMorayMoveVelocity[mFacing];
-    if (mFacing != 0) {
+    if (mFacing != FACING_RIGHT) {
         mPos.z = 0;
     } else {
         mPos.z = 0x80000;
@@ -375,7 +375,7 @@ BOOL Moray::TryWrapToHomePos() {
     s32 objectLeft = mPos.x - (mEndBoundsSize.mX << 11);
     s32 objectRight = mPos.x + (mEndBoundsSize.mX << 11);
     u8 pastRectCount = 0;
-    if (mFacing != 0) {
+    if (mFacing != FACING_RIGHT) {
         if (objectRight <= rectLeft) {
             pastRectCount++;
         }
@@ -416,7 +416,7 @@ void Moray::StartSoundAtFrame() {
         alignedFramePos == 0x42000) {
         if (mLastSoundFrame != alignedFramePos) {
             if (mHasPartColliders != 0) {
-                if (mFacing == 0) {
+                if (mFacing == FACING_RIGHT) {
                     StartSoundId(SE_EMY_BIG_UTSUBO, &mFirstPartPos);
                 } else {
                     StartSoundId(SE_EMY_BIG_UTSUBO, &mPos);
@@ -490,7 +490,7 @@ BOOL Moray::AdvanceChasePlayer() {
     } else if (funcStep != -1) {
         if (mFirstTimer == 0) {
             Vector playerPos = (GetCurrentSlotObject())->mPos;
-            if (mFacing == 0) {
+            if (mFacing == FACING_RIGHT) {
                 s32 horizontalDistance = playerPos.x - mFirstPartPos.x;
                 if (horizontalDistance < 0) {
                     horizontalDistance = -horizontalDistance;
@@ -570,9 +570,9 @@ BOOL Moray::AdvanceUntilPlayerNear() {
                 verticalDistance = -verticalDistance;
             }
             if (horizontalDistance <= 0x70000 && verticalDistance <= 0x40000) {
-                mFacing = 0;
+                mFacing = FACING_RIGHT;
                 if (nearestPos.x - mPos.x < 0) {
-                    mFacing = 1;
+                    mFacing = FACING_LEFT;
                 }
                 SetCurrentFunc(StrikeFromNear());
             }
@@ -652,7 +652,7 @@ s32 Moray::TryInitOnCreate() {
     }
     if (mKind == 0 || mKind == 2) {
         if (mBoundToRect == 0) {
-            if (mFacing == 0) {
+            if (mFacing == FACING_RIGHT) {
                 return FALSE;
             }
         }
@@ -660,7 +660,7 @@ s32 Moray::TryInitOnCreate() {
     if (TryCreateFittedHeap(0x80, gProcessHeap) == 0) {
         return FALSE;
     }
-    if (mFacing != 0) {
+    if (mFacing != FACING_RIGHT) {
         mPos.z = 0x40000;
     }
     if (mKind == 2) {
