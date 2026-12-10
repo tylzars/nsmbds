@@ -212,7 +212,7 @@ public:
     s32 AdvanceHorizontalCatchUp(s32 b, s32 c, s32 d);
     void AdvanceHorizontalLead(s32 b, Vector *c, s32 d);
     void AdvanceKeyScrollOffset(s32 b);
-    void func_ov000_020bb390();
+    void AdvanceGlobalTimer();
     void ResetSlot(Vector *b, s32 c, BOOL d);
     void SetupRectRecordScroll(s32 b);
     void SetAllDisplayLayers(u32 b);

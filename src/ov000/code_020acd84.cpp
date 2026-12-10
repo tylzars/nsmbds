@@ -1217,7 +1217,7 @@ void TileMapView::func_ov000_020b8184() {
     u8 holdFrame;
     s32 c;
     charData = BG2_CHAR_U8();
-    if (data_ov000_020cac8c & 1) {
+    if (gGlobalTimerId & 1) {
         if (mBg2CopyFlags & 5) {
             mBg2CopyFlags ^= 5;
         }
@@ -1256,7 +1256,7 @@ void TileMapView::CycleBg2HoldTileImages() {
     u32 imageOffset;
     holdFrame = gHoldFrameIndex;
     charData = BG2_CHAR_U8();
-    if (data_ov000_020cac8c & 1) {
+    if (gGlobalTimerId & 1) {
         if ((mBg2CopyFlags & 2) == 0) {
             mBg2CopyFlags |= 2;
         }
@@ -1777,7 +1777,7 @@ void TileMapView::RefreshAlternateImagePair() {
     u8 *charBase;
 
     charBase = BG2_CHAR_U8();
-    if ((data_ov000_020cac8c & 2) || (data_ov000_020cac8c & 4)) {
+    if ((gGlobalTimerId & 2) || (gGlobalTimerId & 4)) {
         if (mAlternatePairLatch != 0) {
             return;
         }
@@ -1798,7 +1798,7 @@ void TileMapView::RefreshAlternateImage() {
     u8 *charBase;
 
     charBase = BG2_CHAR_U8();
-    if (data_ov000_020cac8c & 2) {
+    if (gGlobalTimerId & 2) {
         if (mAlternateImageLatch != 0) {
             return;
         }
@@ -5010,7 +5010,7 @@ void TileMapView::CopyRowToBg2Screen(u16 pixelX, u16 pixelY) {
 u32 TileMapView::ComputeRemappedTileFlags(u32 tileFlags, u32 tile) {
     u8 remapBits;
 
-    remapBits = data_ov000_020cac8c;
+    remapBits = gGlobalTimerId;
     if (remapBits & 1) {
         if (tileFlags == 0x20000) {
             return 0x100000;
@@ -5120,7 +5120,7 @@ void TileMapView::RefreshTileFlags(u32 tile) {
 
     if (tile < 0x100) {
         tileFlags = gTileFlagsBelow100[tile];
-        if (data_ov000_020cac8c != 0) {
+        if (gGlobalTimerId != 0) {
             tileFlags = ComputeRemappedTileFlags(tileFlags, tile);
         }
         if (tile == data_ov000_020c7eac[14]) {
@@ -5240,7 +5240,7 @@ void TileMapView::WriteTileValueFromTable(u16 pixelX, u16 pixelY, u16 valueIndex
     if (valueIndex >= 0x8c) {
         return;
     }
-    if (valueIndex == 2 && (data_ov000_020cac8c & 1)) {
+    if (valueIndex == 2 && (gGlobalTimerId & 1)) {
         AdvanceRandomAndSetCaller();
         valueIndex = 5;
         if (pixelY >= (u32) (-gSurfaceHeights[slotIndex] << 4) >> 16) {
@@ -6835,7 +6835,7 @@ LineScrollRow gBg3LineScrollRowsKind5[2] = {
     {0x1b8, {}, 0x200, 0x2, {}},
     {0x7fff, {}, 0x500, 0x3, {}},
 };
-u16 data_ov000_020cace4;
+u16 gGlobalTimerCycle;
 u16 data_ov000_020cae98[16];
 u8 data_ov000_020cac7c;
 LineScrollRow gBg1LineScrollRowsKind10[5] = {
@@ -7018,7 +7018,7 @@ u32 gAttributePageFileIds[6] = {
 u16 gBg1SixTileImageOffsets[8] = {
     0x0, 0x4, 0x8, 0xc, 0x60, 0x64, 0x68, 0x6c,
 };
-u16 data_ov000_020cacec;
+u16 gGlobalTimerRemaining;
 static inline const RandomTileValueFn &data_ov000_020c73f4_inline() {
     return &TileMapView::ReplaceSixTileValuesAtRandom;
 }
@@ -7037,7 +7037,7 @@ u8 gViewScrollMode;
 static inline const TileMapViewIndexFn &data_ov000_020c7444_inline() {
     return &TileMapView::RefreshBg3FromBottom;
 }
-u8 data_ov000_020cac8c;
+u8 gGlobalTimerId;
 s32 *data_ov000_020cad1c;
 u32 gEntryDataFileIds[76] = {
     0x271, 0xc3000285, 0x277,      0x259, 0x269, 0x2ad, 0x277, 0x2af,      0x271,      0x299,      0x299,

@@ -43,7 +43,7 @@ void CourseScene::InitUpperFileIdSetup() {
     data_02085e0c = 1;
     u32 params = mCreationParam;
     s32 flatIndex = ((u16 *) &params)[1];
-    func_ov000_0209da00();
+    ClearCoinPositionsWrapper();
     gTileMapView->SetGraphicsModeAndBgControl();
     if (data_02085a5c != 0) {
         flatIndex = func_0201fbfc(flatIndex);
@@ -91,7 +91,7 @@ void CourseScene::InitUpperFileIdSetup() {
     gDrawBlockedMask = 0;
     gTileMapViewEnabled = 1;
     gTileMapViewVisible = 1;
-    data_ov000_020ca2c0 = 0;
+    gGlobalReactionFlags = 0;
     if (data_02085a5c != 0) {
         u16 startTime = gCourseTables[0]->mStartTime;
         if (startTime != 0) {

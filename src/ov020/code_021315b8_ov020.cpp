@@ -148,7 +148,7 @@ BOOL PickupCoin::TryCountAndSortPositions() {
     s32 j;
     s32 counter = 0;
     for (i = 0; i < 32; i++) {
-        if (data_ov000_020ca4cc[i].mUnk_08 != 0) {
+        if (gCoinPositions[i].mUnk_08 != 0) {
             counter++;
         }
     }
@@ -161,8 +161,8 @@ BOOL PickupCoin::TryCountAndSortPositions() {
         for (counter = 0; counter < i; counter++) {
             s32 compareCount = i - counter;
             for (j = 0; j < compareCount; j++) {
-                Unk0209da0c *current = &data_ov000_020ca4cc[j];
-                Unk0209da0c *following = &data_ov000_020ca4cc[j + 1];
+                Unk0209da0c *current = &gCoinPositions[j];
+                Unk0209da0c *following = &gCoinPositions[j + 1];
                 if (current->mUnk_08 > following->mUnk_08) {
                     s32 tempFirst = current->mUnk_00;
                     s32 tempSecond = current->mUnk_04;
@@ -230,8 +230,8 @@ void PickupCoin::CreatePlacedCoin(s32 withSound) {
     }
     mUsedPositionMask = mUsedPositionMask & (-1 ^ 1 << mPlacedCoinPositionIndices[coinIndex]);
     Vector coinPos;
-    coinPos.x = data_ov000_020ca4cc[positionIndex].mUnk_00 + 0x10000;
-    coinPos.y = data_ov000_020ca4cc[positionIndex].mUnk_04 - 0x20000;
+    coinPos.x = gCoinPositions[positionIndex].mUnk_00 + 0x10000;
+    coinPos.y = gCoinPositions[positionIndex].mUnk_04 - 0x20000;
     coinPos.z = 0x180000;
     Process *createdCoin = CreateWithStartValues(PROCESS_KIND_SECOND_PICKUP_COIN, 1, &coinPos, NULL, NULL, NULL);
     if (createdCoin != NULL) {

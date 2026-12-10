@@ -257,7 +257,7 @@ void Goomba::StartPlayerStompJump(SlotPlayer *player, s32 inputAmount) {
         CreateEmitterAt(0xf7, &emitterPos);
     }
     player->TryJumpWithSpeed(jumpSpeed, 0, 0, 1, player->mStompJumpKind);
-    data_ov000_020ca290 = 4;
+    gPostStompTimer = 4;
 }
 
 BOOL Goomba::TryClaimContactFromPlayer(Collider *collider, Collider *otherCollider) {

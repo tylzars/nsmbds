@@ -433,8 +433,8 @@ void CourseScene::AdvanceActiveState() {
         goto end;
     }
     if (gCourseEndFlags & COURSE_END_SLOT_BITS) {
-        data_02085aa0 = (gTimeRemaining + 0xfff) >> 12;
-        data_ov000_020ca2c0 |= 0x100;
+        gTimeRemainingRoundedUp = (gTimeRemaining + 0xfff) >> 12;
+        gGlobalReactionFlags |= 0x100;
         mStep = COURSE_SCENE_STEP_GROW_MENU;
         mState = 3;
         goto end;
@@ -551,30 +551,30 @@ void CourseScene::AdvanceActiveState() {
         data_ov000_020ca8d0 &= ~8;
         gExecuteBlockedMask &= ~0x60;
     }
-    data_ov000_020ca2c0 &= ~0x1e;
-    data_ov000_020ca2c4[0] = 0;
-    data_ov000_020ca2c4[1] = 0;
+    gGlobalReactionFlags &= ~0x1e;
+    gKnockUpRectMasks[0] = 0;
+    gKnockUpRectMasks[1] = 0;
     if (data_ov000_020ca8d0 & 0x10) {
         data_ov000_020ca8d0 &= ~0x10;
-        data_ov000_020ca2c0 |= 0xa;
-        data_ov000_020ca2c4[0] = data_ov000_020ca8e0[0];
+        gGlobalReactionFlags |= 0xa;
+        gKnockUpRectMasks[0] = data_ov000_020ca8e0[0];
     }
     if (data_ov000_020ca8d0 & 0x20) {
         data_ov000_020ca8d0 &= ~0x20;
-        data_ov000_020ca2c0 |= 0x14;
-        data_ov000_020ca2c4[1] = data_ov000_020ca8e0[1];
+        gGlobalReactionFlags |= 0x14;
+        gKnockUpRectMasks[1] = data_ov000_020ca8e0[1];
     }
-    data_ov000_020ca284 = 0;
-    data_ov000_020ca2bc = 0;
+    gNudgeKindBits = 0;
+    gNudgeRectMask = 0;
     if (data_ov000_020ca8d0 & 0x40) {
         data_ov000_020ca8d0 &= ~0x40;
-        data_ov000_020ca284 |= 1;
-        data_ov000_020ca2bc = data_ov000_020ca8c4;
+        gNudgeKindBits |= 1;
+        gNudgeRectMask = data_ov000_020ca8c4;
     }
     if (data_ov000_020ca8d0 & 0x80) {
         data_ov000_020ca8d0 &= ~0x80;
-        data_ov000_020ca284 |= 2;
-        data_ov000_020ca2bc = data_ov000_020ca8c4;
+        gNudgeKindBits |= 2;
+        gNudgeRectMask = data_ov000_020ca8c4;
     }
 end:
     if ((gSlotPressedBits[0] & 4) || (gSlotPressedBits[1] & 4)) {

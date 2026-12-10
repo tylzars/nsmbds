@@ -247,7 +247,7 @@ void ContentBlock::FinishBump() {
     if (tileIndex == 1) {
         s32 contentKind = mContentKind;
         if (contentKind == 15) {
-            if (mUnk_50c != data_ov000_020cac8c) {
+            if (mUnk_50c != gGlobalTimerId) {
                 tileIndex = 7;
             }
         }
@@ -477,7 +477,7 @@ s32 ContentBlock::TryInitOnCreate() {
     mViewBoundsSize.mY = 16;
     mBumpKind = (creationParams >> 24) & 3;
     mChainCount = 1;
-    mUnk_50c = data_ov000_020cac8c;
+    mUnk_50c = gGlobalTimerId;
     mCreatorSlot = (creationParams >> 16) & 3;
     mOwnerSlot = mCreatorSlot;
     if (creationParams & 0x800000) {

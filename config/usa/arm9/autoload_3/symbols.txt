@@ -74,7 +74,7 @@ data_02085a90 kind:bss addr:0x02085a90
 gCurrentFlatItemIndex kind:bss addr:0x02085a94
 gWrapLevel kind:bss addr:0x02085a98
 gNodeKind kind:bss addr:0x02085a9c
-data_02085aa0 kind:bss addr:0x02085aa0
+gTimeRemainingRoundedUp kind:bss addr:0x02085aa0
 gWrapMask kind:bss addr:0x02085aa4
 data_02085aa8 kind:bss addr:0x02085aa8
 data_02085aac kind:bss addr:0x02085aac

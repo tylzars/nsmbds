@@ -59,7 +59,7 @@ void Collider::StopPlayerAtGoalFlag(Collider *a, Collider *otherCollider) {
     Vector *playerPos = &player->mPos;
     s32 verticalPosition = playerPos->y;
     s32 depth = playerPos->z;
-    player->mPos = Vector(data_ov000_020ca2b4, verticalPosition, depth);
+    player->mPos = Vector(gHorizontalLimit, verticalPosition, depth);
     player->mMoveSpeed = 0;
 }
 
@@ -298,7 +298,7 @@ s32 GoalFlag::TryInitOnCreate() {
     mScale.z = 0xb30;
 
     mRotation.mAngleY = -0x4000;
-    data_ov000_020ca2b4 = mPos.x + 0x2000;
+    gHorizontalLimit = mPos.x + 0x2000;
     SetCurrentFunc(&gGoalFlagUntilGrabbedFuncEntry);
     mModel.StartAnimation(0, 0, 0x800, 0);
     mPendingReactions = 0;

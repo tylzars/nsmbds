@@ -54,7 +54,7 @@ void ResolveSlideOrThrownContact(Collider *ownCollider, Collider *otherCollider)
 void RecordPlayerContact(Collider *ownCollider, Collider *otherCollider);
 BOOL TryCreateTileRunProcess(s32 posX, s32 posY, u32 c, u32 d, u8 e, u8 f, s8 g);
 u32 AdvanceRandomAndSetCallerWrapper(void);
-void func_ov000_0209a990(Vector *position, u32 scoreIndex, s32 slot);
+void AddStompChainScoreAtPosition(Vector *position, u32 scoreIndex, s32 slot);
 void AddScoreAtPosition(Vector *position, u32 scoreIndex, s32 slot);
 void AddCoinTransient(Vector *position, u32 coinIndex, s32 slot);
 void AddScoreAboveSlotPlayer(s32 scoreIndex, s32 slot);
@@ -190,8 +190,8 @@ public:
     BOOL IsObjectInRect(ReactiveObject *a, u32 b);
     s32 ResolveBlueShellSlideContact(Collider *a, ReactiveObject *b);
     u8 ComputeStateDrawFlags(u32 a);
-    void func_ov000_020988ac(u32 a);
-    void func_ov000_020988d0(u32 a);
+    void ClearIndexBit(u32 a);
+    void SetIndexBit(u32 a);
     void WriteFlagAndFlagTimer(u8 a, s32 b, BOOL c, u8 d, BOOL e);
     void RefreshRectIdAt(Vector *a);
     Vector NormalizeUnlessZero(Vector &a);
@@ -208,7 +208,7 @@ public:
     void RequestEndAndAdjustEntry(u8 a);
     void DecayVelocityOnGround(s32 a, s32 b, s32 c);
 
-    void func_ov000_0209a938(s32 a, s32 b, s32 c, s32 d);
+    void AddStompChainScoreAtOffset(s32 a, s32 b, s32 c, s32 d);
     void AddScoreAtOffsetUnlessTwoSlots(s32 a, s32 b, s32 c, s32 d);
     void AddScoreAtOffset(s32 a, s32 b, s32 c, s32 d);
     u8 IsLeftOfOther(ReactiveObject *a);
@@ -330,7 +330,7 @@ class SlotPlayer;
 
 extern "C" {}
 
-u16 func_ov000_02099590(u32 index);
+u16 GetProcessKindByKindIndex(u32 index);
 u16 *func_ov000_02098788(u32 index);
 s32 GetTileValueAtFixedPos(s32 posX, s32 posY);
 s32 GetBlueShellSlideKind(ColliderObject *collider);
@@ -344,8 +344,8 @@ extern const s16 data_02080304[];
 
 void AddSurfaceRipple(s32 ripplePosition, s32 amplitudeIndex);
 
-void func_ov000_0209da0c(void);
-void func_ov000_0209da00(void);
+void ClearCoinPositions(void);
+void ClearCoinPositionsWrapper(void);
 
 class Process;
 
@@ -524,7 +524,7 @@ extern const s8 data_ov000_020c1f50[8];
 extern const s32 data_ov000_020c1f68[2];
 extern const s32 data_ov000_020c1f60[2];
 extern const s32 data_ov000_020c1f58[2];
-extern const s8 data_ov000_020c1f78[12];
+extern const s8 gStompChainTransientIds[12];
 extern const s32 data_ov000_020c1f9c[3];
 extern const s8 data_ov000_020c1f84[12];
 extern const s8 data_ov000_020c1f90[12];
@@ -535,7 +535,7 @@ extern const s32 data_ov000_020c1fd8[6];
 extern const u8 data_ov000_020c1ff0[32];
 extern const u16 data_ov000_020c2010[16];
 extern const u16 data_ov000_020c2030[16];
-extern const s32 data_ov000_020c2050[10];
+extern const s32 gStompChainScores[10];
 extern const s32 data_ov000_020c2078[10];
 extern const s32 data_ov000_020c20a0[2][5];
 extern const s32 data_ov000_020c20c8[10];
@@ -543,7 +543,7 @@ extern const s32 data_ov000_020c20f0[16];
 extern const s32 data_ov000_020c2130[16];
 extern const u16 data_ov000_020c2170[56];
 extern const s32 data_ov000_020c21e0[54];
-extern const u16 data_ov000_020c22b8[326];
+extern const u16 gProcessKindsByKindIndex[326];
 extern s16 data_ov000_020c4ecc[2];
 extern u8 data_ov000_020c4ec0[4];
 extern s16 gRotateYawPerCallByFacing[2];
@@ -555,24 +555,24 @@ extern u16 data_ov000_020c4ee0[14];
 extern u16 data_ov000_020c5010[326];
 extern u8 data_ov000_020ca29c;
 extern u8 data_ov000_020ca288;
-extern u8 data_ov000_020ca284;
-extern u8 data_ov000_020ca280;
+extern u8 gNudgeKindBits;
+extern u8 gSmallShotCount;
 extern s8 data_ov000_020ca298;
-extern u8 data_ov000_020ca290;
-extern u8 data_ov000_020ca2a0;
+extern u8 gPostStompTimer;
+extern u8 gNextTargetOffsetIndex;
 extern u8 data_ov000_020ca28c;
 extern u8 data_ov000_020ca294;
 extern u16 data_ov000_020ca2a8;
 extern Unk0209bf10D gCreationFlagHandles;
-extern s32 data_ov000_020ca2b4;
+extern s32 gHorizontalLimit;
 extern u32 data_ov000_020ca2b8;
-extern u32 data_ov000_020ca2bc;
+extern u32 gNudgeRectMask;
 extern s32 data_ov000_020ca2b0;
 extern u8 *gLastEntryFlagsPointer;
-extern u32 data_ov000_020ca2c0;
+extern u32 gGlobalReactionFlags;
 extern s32 gPrevEntryViewLeft[2];
 extern s32 gPrevEntryEdgeX[2];
-extern u32 data_ov000_020ca2c4[2];
+extern u32 gKnockUpRectMasks[2];
 extern Unk0209bf10C gCreationFlagMask;
 extern s32 gPrevEntryEdgeY[2];
 extern s32 gPrevEntryViewTop[2];

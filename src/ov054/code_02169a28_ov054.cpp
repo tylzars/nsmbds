@@ -475,13 +475,13 @@ BOOL Block::AdvanceActivate() {
                 CreateEmitterAt(0xff, &emitterPos);
             }
             if (mGlobalTimerId != 0) {
-                data_ov000_020cac8c = mGlobalTimerId;
-                data_ov000_020cacec = mDurationTens * 10;
+                gGlobalTimerId = mGlobalTimerId;
+                gGlobalTimerRemaining = mDurationTens * 10;
                 if (mDurationTens == 0) {
-                    data_ov000_020cace4 = 0xffff;
+                    gGlobalTimerCycle = 0xffff;
                 } else {
                     timerStarted = 1;
-                    data_ov000_020cace4 = 0;
+                    gGlobalTimerCycle = 0;
                 }
             }
             if (mFirstFlagHandle != 0) {
@@ -572,7 +572,7 @@ BOOL Block::AdvanceUntilTimerEnds() {
                 }
             }
         } else {
-            if (data_ov000_020cac8c == 0) {
+            if (gGlobalTimerId == 0) {
                 SetCurrentFunc(&gBlockHoldThenResetFuncEntry);
             }
         }

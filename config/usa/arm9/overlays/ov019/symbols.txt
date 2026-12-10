@@ -86,41 +86,41 @@ _ZN18ScrollLimitTracker16SetTargetOffsetXEi kind:function(arm,size=0x20) addr:0x
 _ZN18ScrollLimitTracker5ResetEP14ReactiveObjectiiiia kind:function(arm,size=0xb4) addr:0x02136f58
 _ZN18ScrollLimitTrackerC1Ev kind:function(arm,size=0x4) addr:0x0213700c
 _Z15CreateChorotankv kind:function(arm,size=0x2c) addr:0x02137010
-data_ov019_0213703c kind:data(any) addr:0x0213703c
-data_ov019_02137040 kind:data(any) addr:0x02137040
-data_ov019_02137044 kind:data(any) addr:0x02137044
-data_ov019_02137048 kind:data(any) addr:0x02137048
+gChorotankAllReadyBits kind:data(any) addr:0x0213703c
+gChorotankChoropuAngleY kind:data(any) addr:0x02137040
+gChorotankFacingAngleY kind:data(any) addr:0x02137044
+gChorotankAngleSpeedLimits kind:data(any) addr:0x02137048
 data_ov019_0213704c kind:data(any) addr:0x0213704c
-data_ov019_02137054 kind:data(any) addr:0x02137054
-data_ov019_0213705c kind:data(any) addr:0x0213705c
-data_ov019_02137064 kind:data(any) addr:0x02137064
-data_ov019_0213706c kind:data(any) addr:0x0213706c
-data_ov019_02137074 kind:data(any) addr:0x02137074
-data_ov019_0213707c kind:data(any) addr:0x0213707c
+gChorotankChoropuVelocityX kind:data(any) addr:0x02137054
+gChorotankChoropuFacingOffsetX kind:data(any) addr:0x0213705c
+gChorotankScrollOffsetsX kind:data(any) addr:0x02137064
+gChorotankVelocityXBySide kind:data(any) addr:0x0213706c
+gChorotankFuseTimers kind:data(any) addr:0x02137074
+gChorotankSmallShotVelocityX kind:data(any) addr:0x0213707c
 data_ov019_02137084 kind:data(any) addr:0x02137084
 data_ov019_02137090 kind:data(any) addr:0x02137090
-data_ov019_0213709c kind:data(any) addr:0x0213709c
-data_ov019_021370a8 kind:data(any) addr:0x021370a8
-data_ov019_021370b4 kind:data(any) addr:0x021370b4
-data_ov019_021370c0 kind:data(any) addr:0x021370c0
-data_ov019_021370cc kind:data(any) addr:0x021370cc
-data_ov019_021370d8 kind:data(any) addr:0x021370d8
-data_ov019_021370e4 kind:data(any) addr:0x021370e4
-data_ov019_021370f0 kind:data(any) addr:0x021370f0
-data_ov019_021370fc kind:data(any) addr:0x021370fc
-data_ov019_02137108 kind:data(any) addr:0x02137108
-data_ov019_02137114 kind:data(any) addr:0x02137114
-data_ov019_02137120 kind:data(any) addr:0x02137120
-data_ov019_0213712c kind:data(any) addr:0x0213712c
-data_ov019_02137138 kind:data(any) addr:0x02137138
-data_ov019_02137144 kind:data(any) addr:0x02137144
-data_ov019_02137150 kind:data(any) addr:0x02137150
-data_ov019_02137160 kind:data(any) addr:0x02137160
-data_ov019_02137170 kind:data(any) addr:0x02137170
-data_ov019_02137180 kind:data(any) addr:0x02137180
-data_ov019_02137190 kind:data(any) addr:0x02137190
-data_ov019_021371a4 kind:data(any) addr:0x021371a4
-data_ov019_021371c0 kind:data(any) addr:0x021371c0
+gChorotankBodyEmitterOffsetsX kind:data(any) addr:0x0213709c
+gChorotankFireAnimationIndices kind:data(any) addr:0x021370a8
+gChorotankChoropuOffsetsY kind:data(any) addr:0x021370b4
+gChorotankAngleSpeedSteps kind:data(any) addr:0x021370c0
+gChorotankAngleSpeedsBySide kind:data(any) addr:0x021370cc
+gChorotankChoropuVelocitiesY kind:data(any) addr:0x021370d8
+gChorotankFallVelocitiesX kind:data(any) addr:0x021370e4
+gChorotankFallVelocitiesY kind:data(any) addr:0x021370f0
+gChorotankGiantFallVelocitiesX kind:data(any) addr:0x021370fc
+gChorotankGiantFallVelocitiesY kind:data(any) addr:0x02137108
+gChorotankFallSpinStepsX kind:data(any) addr:0x02137114
+gChorotankFallSpinStepsZ kind:data(any) addr:0x02137120
+gChorotankShotNodeOffsetsX kind:data(any) addr:0x0213712c
+gChorotankBodyOffsetsY kind:data(any) addr:0x02137138
+gChorotankNodeOffset kind:data(any) addr:0x02137144
+gChorotankBodyColliderHalfSizes kind:data(any) addr:0x02137150
+gChorotankShotColliderHalfSizes kind:data(any) addr:0x02137160
+gChorotankTileBounds kind:data(any) addr:0x02137170
+gChorotankScoreIndices kind:data(any) addr:0x02137180
+gChorotankBodyYawStepsBySide kind:data(any) addr:0x02137190
+gChorotankColliderParams kind:data(any) addr:0x021371a4
+gChorotankTireOffsets kind:data(any) addr:0x021371c0
 __sinit_code_0212f900_ov019.cpp kind:function(arm,size=0xd8) addr:0x021371e4 local
 .p__sinit_code_0212f900_ov019.cpp kind:data(word) addr:0x021372bc local
 @5883 kind:data(any) addr:0x021372e0 local
@@ -167,8 +167,8 @@ __sinit_code_0212f900_ov019.cpp kind:function(arm,size=0xd8) addr:0x021371e4 loc
 @6003 kind:data(any) addr:0x02137428 local
 @6057 kind:data(any) addr:0x02137430 local
 @5913 kind:data(any) addr:0x02137438 local
-data_ov019_02137440 kind:data(any) addr:0x02137440
-data_ov019_0213744c kind:data(any) addr:0x0213744c
+gChorotankBodySideContactFuncs kind:data(any) addr:0x02137440
+gChorotankShotSideContactFuncs kind:data(any) addr:0x0213744c
 gChorotankRecord kind:data(any) addr:0x02137458
-data_ov019_02137580 kind:bss addr:0x02137580
+gChorotankBodyStateFuncs kind:bss addr:0x02137580
 _ZTV9Chorotank kind:data(word[69]) addr:0x02137464

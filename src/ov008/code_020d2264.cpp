@@ -528,7 +528,7 @@ s32 WorldMap::TryInitOnCreate() {
                 }
             } else if ((gWorldMapFlags & 0x100) != 0) {
                 if ((u16) (gCurrentNodes[gSaveCache.mCourseIndex].mBits & 1) != 0) {
-                    s32 valueMod100 = data_02085aa0 % 100;
+                    s32 valueMod100 = gTimeRemainingRoundedUp % 100;
                     for (v6 = 1; v6 < 10; v6++) {
                         if (v6 * 11 == valueMod100) {
                             u8 kinokoModelIndex;

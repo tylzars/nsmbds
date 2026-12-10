@@ -81,13 +81,13 @@ BOOL ObjE3Ring::AdvanceUntilPlayerInside(s32 funcArgument) {
             }
             u8 bits16 = (mCreationParam & 0xf0000) >> 16;
             if (bits16 != 0) {
-                data_ov000_020cac8c = bits16;
+                gGlobalTimerId = bits16;
                 if (bits20 != 0) {
-                    data_ov000_020cacec = 0;
-                    data_ov000_020cace4 = 0xffff;
+                    gGlobalTimerRemaining = 0;
+                    gGlobalTimerCycle = 0xffff;
                 } else {
-                    data_ov000_020cacec = 0x21c;
-                    data_ov000_020cace4 = 0;
+                    gGlobalTimerRemaining = 0x21c;
+                    gGlobalTimerCycle = 0;
                 }
             }
             SetCurrentFunc(&ObjE3Ring::AdvanceShrinkAndRemove, 0);

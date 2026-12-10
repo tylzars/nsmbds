@@ -44,7 +44,7 @@ struct Unk0209b040B {
 };
 
 extern u16 data_0203c83c[];
-extern Unk0209da0c data_ov000_020ca4cc[];
-extern Unk0209b040B data_ov000_020c529c[326];
+extern Unk0209da0c gCoinPositions[];
+extern Unk0209b040B gKindIndexRows[326];
 
 void LoadAndSetupCourseTables(s32 a, s32 b);

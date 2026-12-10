@@ -575,9 +575,9 @@ BOOL Togezo::AdvanceMoveAlongCeiling() {
             mMainTileContact.SetBoundsFromObject(this, &mTopBounds, &mUndersideBounds, &mSideBounds, 0);
         }
     } else {
-        u32 eventBits = data_ov000_020ca2c0;
-        if (((eventBits & 10) != 0 && ((1 << mContainingRectId) & data_ov000_020ca2c4[0]) != 0) ||
-            ((eventBits & 20) != 0 && ((1 << mContainingRectId) & data_ov000_020ca2c4[1]) != 0)) {
+        u32 eventBits = gGlobalReactionFlags;
+        if (((eventBits & 10) != 0 && ((1 << mContainingRectId) & gKnockUpRectMasks[0]) != 0) ||
+            ((eventBits & 20) != 0 && ((1 << mContainingRectId) & gKnockUpRectMasks[1]) != 0)) {
             StartKnockedUpward();
             return TRUE;
         }
@@ -784,9 +784,9 @@ BOOL Togezo::AdvanceFlipFacingAndRotateYaw() {
     } else if (step != -1) {
         mTogezoNsbmdAndNsbca.mFrameIndexCounter.AdvanceFrame();
         if (mModelKind == 4) {
-            u32 eventBits = data_ov000_020ca2c0;
-            if (((eventBits & 10) != 0 && ((1 << mContainingRectId) & data_ov000_020ca2c4[0]) != 0) ||
-                ((eventBits & 20) != 0 && ((1 << mContainingRectId) & data_ov000_020ca2c4[1]) != 0)) {
+            u32 eventBits = gGlobalReactionFlags;
+            if (((eventBits & 10) != 0 && ((1 << mContainingRectId) & gKnockUpRectMasks[0]) != 0) ||
+                ((eventBits & 20) != 0 && ((1 << mContainingRectId) & gKnockUpRectMasks[1]) != 0)) {
                 StartKnockedUpward();
                 return TRUE;
             }

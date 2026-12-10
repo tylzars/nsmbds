@@ -96,7 +96,7 @@ void Killer::StartPlayerStompJump(SlotPlayer *player, s32 inputAmount) {
     } else {
         player->TryJumpWithSpeed(scaledAmount, 0, 0, 1, player->mStompJumpKind);
     }
-    data_ov000_020ca290 = 4;
+    gPostStompTimer = 4;
 }
 
 void Killer::RequestEndOnEvent(ReactiveObject *touchingObject) {
@@ -115,7 +115,7 @@ void Killer::RequestEndOnEvent(ReactiveObject *touchingObject) {
         if (playerPtr->mStompChainCount > SLOT_PLAYER_STATE_STOMP_CHAIN_COUNT_CLAMP) {
             playerPtr->mStompChainCount = SLOT_PLAYER_STATE_STOMP_CHAIN_COUNT_CLAMP;
         }
-        func_ov000_0209a938(playerPtr->mStompChainCount, 0, 0x18000, playerPtr->mOwnerSlot);
+        AddStompChainScoreAtOffset(playerPtr->mStompChainCount, 0, 0x18000, playerPtr->mOwnerSlot);
         func_ov000_020a0aac_inline(burstPosition, centerOffset);
         burstPosition.y = burstPosition.y + 0x4000;
         if (mIsSmall != 0) {
@@ -285,7 +285,7 @@ BOOL Killer::TryResolveSlopeLineContacts() {
                 }
                 kindOneObject->TryJumpWithSpeed(scaledAmount, 0, 0, 1, kindOneObject->mStompJumpKind);
                 StartSoundId(mStompSoundId, &mPos);
-                data_ov000_020ca290 = 4;
+                gPostStompTimer = 4;
                 return 1;
             }
             ResolvePlayerStomp(kindOneObject, 0x480, 0);
@@ -398,7 +398,7 @@ BOOL Killer::AdvanceFlyAndCreateEmitter() {
             } else {
                 emitterOrigin.x = emitterOrigin.x + gSmallRearOffsetXByFacing[mFacing];
                 mEmitterHandle = func_02022364(emitterOrigin.x, emitterOrigin.y, emitterOrigin.z);
-                u8 shotCount = data_ov000_020ca280;
+                u8 shotCount = gSmallShotCount;
                 if (GetSlotCount() != 2) {
                     if (shotCount < 8) {
                         func_02022008(mEmitterHandle, 0x13b);
@@ -438,7 +438,7 @@ s32 Killer::TryInitOnCreate() {
     u32 direction;
     if (mKindNumber == PROCESS_KIND_KILLER) {
         mIsSmall = 1;
-        data_ov000_020ca280++;
+        gSmallShotCount++;
     } else {
         mIsSmall = 0;
     }
@@ -610,7 +610,7 @@ void Killer::NotifyEndRequested() {}
 
 s32 Killer::Release() {
     if (mIsSmall != 0) {
-        data_ov000_020ca280 = data_ov000_020ca280 - 1;
+        gSmallShotCount = gSmallShotCount - 1;
     }
     if (mHasSlopeLineAndCollider != 0) {
         mSlopeLine.RemoveFromList();
@@ -620,7 +620,7 @@ s32 Killer::Release() {
 }
 
 Process *TryCreateSmallShotBelowCount(Vector *position, u32 parameter, u32 maxCount) {
-    if (maxCount != 0 && data_ov000_020ca280 >= maxCount) {
+    if (maxCount != 0 && gSmallShotCount >= maxCount) {
         return 0;
     }
     if (parameter & 0xf0000000) {

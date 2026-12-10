@@ -1002,7 +1002,7 @@ u32 gDispcntLayerBits;
 RandomState gCountedRandomState;
 s32 data_02085a80;
 s32 gCurrentSlot;
-s32 data_02085aa0;
+s32 gTimeRemainingRoundedUp;
 u32 gButtonLayouts[2];
 u8 data_02085adc[8];
 SavedGameState gSavedGameState;

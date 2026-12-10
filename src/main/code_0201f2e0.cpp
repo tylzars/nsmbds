@@ -318,30 +318,30 @@ void LoadAndSetupCourseTables(s32 a, s32 b) {
             }
             if (p->mUnk_00 == 0xd2) {
                 if (c < 32 && p->mUnk_08 != 0) {
-                    data_ov000_020ca4cc[c].mUnk_00 = p->mUnk_02 << 16;
-                    data_ov000_020ca4cc[c].mUnk_04 = -p->mUnk_04 << 16;
-                    data_ov000_020ca4cc[c].mUnk_08 = p->mUnk_08;
+                    gCoinPositions[c].mUnk_00 = p->mUnk_02 << 16;
+                    gCoinPositions[c].mUnk_04 = -p->mUnk_04 << 16;
+                    gCoinPositions[c].mUnk_08 = p->mUnk_08;
                     c++;
                 }
                 *q = 0xff;
                 p->mUnk_00 = 0xffff;
                 continue;
             }
-            if (data_ov000_020c529c[p->mUnk_00].mUnk_12 & 1) {
+            if (gKindIndexRows[p->mUnk_00].mUnk_12 & 1) {
                 if (func_0201f624_inline() != 0) {
                     *q = 0xff;
                     p->mUnk_00 = 0xffff;
                     continue;
                 }
             }
-            if (data_ov000_020c529c[p->mUnk_00].mUnk_12 & 2) {
+            if (gKindIndexRows[p->mUnk_00].mUnk_12 & 2) {
                 if (func_0201f624_inline() == 0) {
                     *q = 0xff;
                     p->mUnk_00 = 0xffff;
                     continue;
                 }
             }
-            k = func_ov000_02099590(p->mUnk_00);
+            k = GetProcessKindByKindIndex(p->mUnk_00);
             v1 = 1;
             if (k == 0x45 || k == 0x105) {
                 v1 = 0;
@@ -365,7 +365,7 @@ void LoadAndSetupCourseTables(s32 a, s32 b) {
                 p->mUnk_00 = 0xffff;
                 continue;
             }
-            if (data_ov000_020c529c[p->mUnk_00].mUnk_12 & 8) {
+            if (gKindIndexRows[p->mUnk_00].mUnk_12 & 8) {
                 *q = 31;
             } else {
                 v.x = p->mUnk_02 << 16;
@@ -534,7 +534,7 @@ void RunObjectKindLoadFuncs(void) {
 
     for (a = 0; a < 0x146; a++) {
         if (f[a] != 0) {
-            k = func_ov000_02099590(a);
+            k = GetProcessKindByKindIndex(a);
             if (gKindRecordsByNumber[k]->mLoadFunc != 0) {
                 gKindRecordsByNumber[k]->mLoadFunc();
             }

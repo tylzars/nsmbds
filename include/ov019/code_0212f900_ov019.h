@@ -227,56 +227,56 @@ public:
 };
 
 extern const s32 data_ov019_0213704c[];
-extern const s32 data_ov019_02137180[];
-extern const s16 data_ov019_02137040[];
-extern const s32 data_ov019_02137054[];
-extern const s32 data_ov019_0213705c[];
-extern const u16 data_ov019_02137074[];
-extern const s32 data_ov019_021370b4[];
-extern const s32 data_ov019_0213712c[];
-extern const Vec3 data_ov019_02137144;
+extern const s32 gChorotankScoreIndices[];
+extern const s16 gChorotankChoropuAngleY[];
+extern const s32 gChorotankChoropuVelocityX[];
+extern const s32 gChorotankChoropuFacingOffsetX[];
+extern const u16 gChorotankFuseTimers[];
+extern const s32 gChorotankChoropuOffsetsY[];
+extern const s32 gChorotankShotNodeOffsetsX[];
+extern const Vec3 gChorotankNodeOffset;
 
 class Process;
 
-extern Unk0213746cFnB data_ov019_02137580[];
-extern const ColliderParams data_ov019_021371a4;
-extern Unk0213746cFnC data_ov019_02137440[];
-extern Unk0213746cFnC data_ov019_0213744c[];
-extern const s16 data_ov019_02137048[];
-extern const s16 data_ov019_021370c0[][2];
-extern const s16 data_ov019_021370cc[][2];
-extern const s32 data_ov019_0213707c[];
+extern Unk0213746cFnB gChorotankBodyStateFuncs[];
+extern const ColliderParams gChorotankColliderParams;
+extern Unk0213746cFnC gChorotankBodySideContactFuncs[];
+extern Unk0213746cFnC gChorotankShotSideContactFuncs[];
+extern const s16 gChorotankAngleSpeedLimits[];
+extern const s16 gChorotankAngleSpeedSteps[][2];
+extern const s16 gChorotankAngleSpeedsBySide[][2];
+extern const s32 gChorotankSmallShotVelocityX[];
 extern const s32 data_ov019_02137084[];
 extern const s32 data_ov019_02137090[];
-extern const s32 data_ov019_0213709c[];
-extern const s32 data_ov019_021370a8[];
-extern const s32 data_ov019_021370d8[];
-extern const s32 data_ov019_021370e4[];
-extern const s32 data_ov019_021370f0[];
-extern const s32 data_ov019_021370fc[];
-extern const s32 data_ov019_02137108[];
-extern const s32 data_ov019_02137114[];
-extern const s32 data_ov019_02137120[];
-extern const s32 data_ov019_02137138[];
-extern const s32 data_ov019_02137150[];
-extern const s32 data_ov019_02137160[];
+extern const s32 gChorotankBodyEmitterOffsetsX[];
+extern const s32 gChorotankFireAnimationIndices[];
+extern const s32 gChorotankChoropuVelocitiesY[];
+extern const s32 gChorotankFallVelocitiesX[];
+extern const s32 gChorotankFallVelocitiesY[];
+extern const s32 gChorotankGiantFallVelocitiesX[];
+extern const s32 gChorotankGiantFallVelocitiesY[];
+extern const s32 gChorotankFallSpinStepsX[];
+extern const s32 gChorotankFallSpinStepsZ[];
+extern const s32 gChorotankBodyOffsetsY[];
+extern const s32 gChorotankBodyColliderHalfSizes[];
+extern const s32 gChorotankShotColliderHalfSizes[];
 
 void StartShakeOnMatchingSlots(s32 a, u8 b);
 class Process;
 
-extern const s16 data_ov019_02137190[][2];
+extern const s16 gChorotankBodyYawStepsBySide[][2];
 
-extern const Unk0213746cC data_ov019_021371c0[];
-extern const TileBoundsRecord data_ov019_02137170;
+extern const Unk0213746cC gChorotankTireOffsets[];
+extern const TileBoundsRecord gChorotankTileBounds;
 
-extern const u8 data_ov019_0213703c[];
-extern const s32 data_ov019_0213706c[];
+extern const u8 gChorotankAllReadyBits[];
+extern const s32 gChorotankVelocityXBySide[];
 
 BOOL LoadKoopaKeyNsbmd();
 BOOL LoadKillerNsbmd();
 BOOL LoadBombheiFiles();
 
-extern const s32 data_ov019_02137064[];
+extern const s32 gChorotankScrollOffsetsX[];
 
 void ResolveFirstShotColliderContact(Chorotank *a, SlotPlayer *b);
 void ResolveFirstBodyContact(Chorotank *a, SlotPlayer *b);

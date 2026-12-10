@@ -630,7 +630,7 @@ BOOL Jugem::AdvanceCarryRider(s32 a) {
                 }
             }
         }
-        s32 horizontalLimit = data_ov000_020ca2b4;
+        s32 horizontalLimit = gHorizontalLimit;
         if (horizontalLimit != 0 && mPos.x > horizontalLimit) {
             mPos.x = horizontalLimit;
             if (mVelocity.x > 0) {

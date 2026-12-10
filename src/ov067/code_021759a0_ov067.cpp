@@ -316,7 +316,7 @@ s32 BigPukupuku::TryInitOnCreate() {
     mIsFogEnabled = 0;
     mUnk_49c = -1;
     mUnk_4c8 = (-((mPos.y + 0x10000) >> 12)) >> 4;
-    func_ov000_020988d0(mUnk_4c8);
+    SetIndexBit(mUnk_4c8);
     mModel.StartAnimation(0, 0, 0x800, 0);
     mFacing = GetNearestHorizontalSignBit(this, &mPos);
     mRotation.mAngleY = data_ov067_0217669c[mFacing];
@@ -363,7 +363,7 @@ void BigPukupuku::NotifyBeforeDraw() {
 }
 
 void BigPukupuku::NotifyEndRequested() {
-    func_ov000_020988ac(mUnk_4c8);
+    ClearIndexBit(mUnk_4c8);
 }
 
 s32 BigPukupuku::Release() {

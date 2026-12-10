@@ -123,20 +123,20 @@ BOOL ViewTopObjectCreator::AdvanceCreateInRect() {
         mCurrentFuncStep = step + 1;
     } else if (step != -1) {
         if (GetSlotCount() == 1) {
-            if ((data_ov000_020ca2c0 & 0x1e) != 0) {
+            if ((gGlobalReactionFlags & 0x1e) != 0) {
                 SlotPlayer *currentSlotPlayer = GetCurrentSlotObject();
                 if (IsInsideRect(currentSlotPlayer) != 0) {
                     StartCreatingFor(currentSlotPlayer);
                 }
             }
         } else {
-            if ((data_ov000_020ca2c0 & 0xa) != 0) {
+            if ((gGlobalReactionFlags & 0xa) != 0) {
                 SlotPlayer *slot0Player = GetObjectBySlot(0);
                 if (IsInsideRect(slot0Player) != 0) {
                     StartCreatingFor(slot0Player);
                 }
             }
-            if ((data_ov000_020ca2c0 & 0x14) != 0) {
+            if ((gGlobalReactionFlags & 0x14) != 0) {
                 SlotPlayer *slot1Player = GetObjectBySlot(1);
                 if (IsInsideRect(slot1Player) != 0) {
                     StartCreatingFor(slot1Player);

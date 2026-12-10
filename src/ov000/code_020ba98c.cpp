@@ -185,16 +185,16 @@ void TileMapView::LoadBgCharFiles() {
     bgCharBase = BG2_CHAR_U8();
     fileIndex = gFileAndHandlerTableIndex;
     if (fileIndex != 0xffff) {
-        if (data_ov000_020c9584[fileIndex] != 0x7a5) {
-            LoadCompressedFileInto(data_ov000_020c9584[fileIndex], bgCharBase + 0x3000);
+        if (gBg2CharFileIds[fileIndex] != 0x7a5) {
+            LoadCompressedFileInto(gBg2CharFileIds[fileIndex], bgCharBase + 0x3000);
         }
         LoadCompressedFileUnlessLoaded(this, fileIndex);
     }
     bgCharBase = BG1_CHAR_U8();
     fileIndex = gCourseTables[0]->mBg1CharFileIndex;
     if (fileIndex != 0xffff) {
-        if (data_ov000_020c9454[fileIndex] != 0x7a5) {
-            LoadCompressedFileInto(data_ov000_020c9454[fileIndex], bgCharBase + 0x9000);
+        if (gBg1CharFileIds[fileIndex] != 0x7a5) {
+            LoadCompressedFileInto(gBg1CharFileIds[fileIndex], bgCharBase + 0x9000);
         }
         LoadCompressedFileUnlessLoaded(this, fileIndex);
     }
@@ -203,8 +203,8 @@ void TileMapView::LoadBgCharFiles() {
     if (fileIndex == 0xffff) {
         return;
     }
-    if (data_ov000_020c96b4[fileIndex] != 0x7a5) {
-        LoadCompressedFileInto(data_ov000_020c96b4[fileIndex], bgCharBase + 0x4000);
+    if (gBg3CharFileIds[fileIndex] != 0x7a5) {
+        LoadCompressedFileInto(gBg3CharFileIds[fileIndex], bgCharBase + 0x4000);
     }
     LoadCompressedFileUnlessLoaded(this, fileIndex);
 }
@@ -212,10 +212,10 @@ void TileMapView::LoadBgCharFiles() {
 void LoadFirstPaletteTable(void *a, u16 paletteIndex) {
     u16 i;
 
-    for (i = 0; data_ov000_020c9110[i] != 0x4c; i++) {
-        if (paletteIndex == data_ov000_020c9110[i]) {
-            gFirstPaletteTable = (u8 *) func_0204c0c4(data_ov000_020c9108[i] << 1);
-            LoadCompressedFileInto(data_ov000_020c9394[i], gFirstPaletteTable);
+    for (i = 0; gFirstPaletteIndices[i] != 0x4c; i++) {
+        if (paletteIndex == gFirstPaletteIndices[i]) {
+            gFirstPaletteTable = (u8 *) func_0204c0c4(gFirstPaletteSizes[i] << 1);
+            LoadCompressedFileInto(gFirstPaletteTableFileIds[i], gFirstPaletteTable);
             return;
         }
     }
@@ -231,10 +231,10 @@ void TileMapView::SetupPaletteCyclesAndModeForIndex(u16 paletteIndex) {
     if (paletteIndex == 17 || paletteIndex == 3) {
         data_ov000_020cac7c = 2;
     }
-    for (i = 0; data_ov000_020c9118[i] != 0x4c; i++) {
-        if (paletteIndex == data_ov000_020c9118[i]) {
-            gPaletteCycleTable = (u16 *) func_0204c0c4(data_ov000_020c910c[i] << 1);
-            LoadCompressedFileInto(data_ov000_020c93a0[i], gPaletteCycleTable);
+    for (i = 0; gPaletteCycleIndices[i] != 0x4c; i++) {
+        if (paletteIndex == gPaletteCycleIndices[i]) {
+            gPaletteCycleTable = (u16 *) func_0204c0c4(gPaletteCycleSizes[i] << 1);
+            LoadCompressedFileInto(gPaletteCycleTableFileIds[i], gPaletteCycleTable);
             for (j = 0; j < 4; j++) {
                 mPaletteCycles[j].mTimer = 0;
                 mPaletteCycles[j].mStepIndex = 0;
@@ -247,10 +247,10 @@ void TileMapView::SetupPaletteCyclesAndModeForIndex(u16 paletteIndex) {
 void LoadSecondPaletteTable(void *a, u16 paletteIndex) {
     u16 i;
 
-    for (i = 0; data_ov000_020c9120[i] != 0x4c; i++) {
-        if (paletteIndex == data_ov000_020c9120[i]) {
-            gSecondPaletteTable = (u8 *) func_0204c0c4(data_ov000_020c9104[i] << 1);
-            LoadCompressedFileInto(data_ov000_020c93ac[i], gSecondPaletteTable);
+    for (i = 0; gSecondPaletteIndices[i] != 0x4c; i++) {
+        if (paletteIndex == gSecondPaletteIndices[i]) {
+            gSecondPaletteTable = (u8 *) func_0204c0c4(gSecondPaletteSizes[i] << 1);
+            LoadCompressedFileInto(gSecondPaletteTableFileIds[i], gSecondPaletteTable);
             return;
         }
     }
@@ -276,8 +276,8 @@ void TileMapView::FreeBuffersAndLoadBgPalettes() {
     paletteBuffer = BG2_SCR_U8();
     backgroundEntry = (BackgroundEntry *) gCourseTables[2];
     paletteIndex = backgroundEntry->mPaletteIndex;
-    if (paletteIndex != 0xffff && data_ov000_020c9a44[paletteIndex] != 0x7a5) {
-        LoadCompressedFileInto(data_ov000_020c9a44[paletteIndex], paletteBuffer);
+    if (paletteIndex != 0xffff && gFirstPaletteFileIds[paletteIndex] != 0x7a5) {
+        LoadCompressedFileInto(gFirstPaletteFileIds[paletteIndex], paletteBuffer);
         LoadFirstPaletteTable(this, paletteIndex);
         FlushCacheRangeOrAll(paletteBuffer, 0x400);
         GX_BeginLoadBGExtPltt();
@@ -287,8 +287,8 @@ void TileMapView::FreeBuffersAndLoadBgPalettes() {
     data_ov000_020cac7c = 0;
     backgroundEntry = (BackgroundEntry *) gCourseTables[3];
     paletteIndex = backgroundEntry->mPaletteIndex;
-    if (paletteIndex != 0xffff && data_ov000_020c9b74[paletteIndex] != 0x7a5) {
-        LoadCompressedFileInto(data_ov000_020c9b74[paletteIndex], paletteBuffer);
+    if (paletteIndex != 0xffff && gCyclePaletteFileIds[paletteIndex] != 0x7a5) {
+        LoadCompressedFileInto(gCyclePaletteFileIds[paletteIndex], paletteBuffer);
         SetupPaletteCyclesAndModeForIndex(paletteIndex);
         FlushCacheRangeOrAll(paletteBuffer, 0x400);
         GX_BeginLoadBGExtPltt();
@@ -300,10 +300,10 @@ void TileMapView::FreeBuffersAndLoadBgPalettes() {
     if (paletteIndex == 0xffff) {
         return;
     }
-    if (data_ov000_020c9ca4[paletteIndex] == 0x7a5) {
+    if (gSecondPaletteFileIds[paletteIndex] == 0x7a5) {
         return;
     }
-    LoadCompressedFileInto(data_ov000_020c9ca4[paletteIndex], paletteBuffer);
+    LoadCompressedFileInto(gSecondPaletteFileIds[paletteIndex], paletteBuffer);
     LoadSecondPaletteTable(this, paletteIndex);
     FlushCacheRangeOrAll(paletteBuffer, 0x400);
     GX_BeginLoadBGExtPltt();
@@ -455,7 +455,7 @@ void TileMapView::ResetSlot(Vector *position, s32 slot, BOOL d) {
     BoundsRect *t;
     Unk020bbbdcH *slotView;
 
-    data_ov000_020cac8c = 0;
+    gGlobalTimerId = 0;
     RequestSoundEndIfLastRequest(18);
     gViewScrollMode = 0;
     data_ov000_020cad08 = 0;
@@ -705,10 +705,10 @@ s32 TileMapViewProcess::TryInitOnCreate() {
         gSlotViewVelocity[i].z = 0;
         mBg3HalvesSwapped[i] = 0;
     }
-    data_ov000_020cac8c = 0;
+    gGlobalTimerId = 0;
     RequestSoundEndIfLastRequest(18);
-    data_ov000_020cacec = 0;
-    data_ov000_020cace4 = 0;
+    gGlobalTimerRemaining = 0;
+    gGlobalTimerCycle = 0;
     data_ov000_020cac9c = 0;
     mShownCycleFrame = 0;
     mUnk_4cc = 0;
@@ -881,26 +881,26 @@ s32 TileMapViewProcess::DrawObject() {
     return 1;
 }
 
-void TileMapView::func_ov000_020bb390() {
+void TileMapView::AdvanceGlobalTimer() {
     u16 remaining;
 
-    remaining = data_ov000_020cacec;
-    if (remaining == 0 && data_ov000_020cac8c == 0) {
+    remaining = gGlobalTimerRemaining;
+    if (remaining == 0 && gGlobalTimerId == 0) {
         return;
     }
-    if (data_ov000_020cac8c != 0) {
+    if (gGlobalTimerId != 0) {
         remaining = remaining - 1;
         if (remaining == 0) {
-            data_ov000_020cac8c = 0;
+            gGlobalTimerId = 0;
             RequestSoundEndIfLastRequest(18);
-        } else if (data_ov000_020cace4 != 0xffff) {
-            data_ov000_020cace4 = data_ov000_020cace4 + 1;
-            if (data_ov000_020cace4 >= 60) {
-                data_ov000_020cace4 = 0;
+        } else if (gGlobalTimerCycle != 0xffff) {
+            gGlobalTimerCycle = gGlobalTimerCycle + 1;
+            if (gGlobalTimerCycle >= 60) {
+                gGlobalTimerCycle = 0;
             }
         }
     }
-    data_ov000_020cacec = remaining;
+    gGlobalTimerRemaining = remaining;
 }
 
 void TileMapView::AdvanceFilledRightWithWrapMask(s32 slot, u16 c) {
@@ -1164,7 +1164,7 @@ s32 TileMapViewProcess::AdvanceOnExecute() {
         }
     }
     if ((u8) (gExecuteBlockedMask & 4) == 0 && (gCourseEndFlags & COURSE_END_SLOT_BITS) == 0) {
-        func_ov000_020bb390();
+        AdvanceGlobalTimer();
         CycleThemeTileImages();
         AdvanceTileWriteTimers();
     } else if ((gCourseEndFlags & COURSE_END_SLOT_BITS) != 0) {
@@ -1266,8 +1266,8 @@ static inline Bg3ScreenFn data_ov000_020c9140_inline();
 static inline Bg3ScreenFn data_ov000_020c92e8_inline() {
     return &TileMapView::SetAllDisplayLayers;
 }
-u16 data_ov000_020c9104[2] = {0xe0, 0xe0};
-u16 data_ov000_020c9108[2] = {0xe0, 0xe0};
+u16 gSecondPaletteSizes[2] = {0xe0, 0xe0};
+u16 gFirstPaletteSizes[2] = {0xe0, 0xe0};
 static inline Bg3ScreenFn data_ov000_020c9138_inline() {
     return &TileMapView::SetAllDisplayLayers;
 }
@@ -1289,15 +1289,15 @@ static inline Bg3ScreenFn data_ov000_020c9150_inline() {
 static inline Bg3ScreenFn data_ov000_020c92f0_inline() {
     return &TileMapView::SetAllDisplayLayers;
 }
-u16 data_ov000_020c9118[4] = {0x11, 0x3, 0x4c, 0x0};
+u16 gPaletteCycleIndices[4] = {0x11, 0x3, 0x4c, 0x0};
 static inline Bg3ScreenFn data_ov000_020c9328_inline() {
     return &TileMapView::SetAllDisplayLayers;
 }
 static inline Bg3ScreenFn data_ov000_020c9158_inline() {
     return &TileMapView::SetAllDisplayLayers;
 }
-u16 data_ov000_020c9120[4] = {0x7, 0x1f, 0x4c, 0x0};
-u16 data_ov000_020c9110[4] = {0x7, 0x1f, 0x4c, 0x0};
+u16 gSecondPaletteIndices[4] = {0x7, 0x1f, 0x4c, 0x0};
+u16 gFirstPaletteIndices[4] = {0x7, 0x1f, 0x4c, 0x0};
 static inline Bg3ScreenFn data_ov000_020c9380_inline() {
     return &TileMapView::SetAllDisplayLayers;
 }
@@ -1331,7 +1331,7 @@ static inline Bg3ScreenFn data_ov000_020c9338_inline() {
 static inline Bg3ScreenFn data_ov000_020c9330_inline() {
     return &TileMapView::SetAllDisplayLayers;
 }
-u32 data_ov000_020c93ac[3] = {0x11b, 0x11c, 0x7a5};
+u32 gSecondPaletteTableFileIds[3] = {0x11b, 0x11c, 0x7a5};
 static inline Bg3ScreenFn data_ov000_020c9320_inline() {
     return &TileMapView::SetAllDisplayLayers;
 }
@@ -1362,7 +1362,7 @@ static inline Bg3ScreenFn data_ov000_020c92e0_inline() {
 static inline Bg3ScreenFn data_ov000_020c92d8_inline() {
     return &TileMapView::SetAllDisplayLayers;
 }
-u16 data_ov000_020c910c[2] = {0x200, 0x200};
+u16 gPaletteCycleSizes[2] = {0x200, 0x200};
 static inline Bg3ScreenFn data_ov000_020c92c8_inline() {
     return &TileMapView::SetAllDisplayLayers;
 }
@@ -1524,8 +1524,8 @@ Bg3ScreenFn data_ov000_020cbd60[76] = {
 static inline Bg3ScreenFn data_ov000_020c9160_inline() {
     return &TileMapView::SetAllDisplayLayers;
 }
-u32 data_ov000_020c9394[3] = {0x118, 0x119, 0x7a5};
-u32 data_ov000_020c93a0[3] = {0x11a, 0x11a, 0x7a5};
+u32 gFirstPaletteTableFileIds[3] = {0x118, 0x119, 0x7a5};
+u32 gPaletteCycleTableFileIds[3] = {0x11a, 0x11a, 0x7a5};
 u8 data_ov000_020c93b8[76] = {0x0, 0x1, 0x0, 0x1, 0x0, 0x0, 0x0, 0x2, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0,
                               0x0, 0x3, 0x3, 0x0, 0x0, 0x0, 0x0, 0x3, 0x0, 0x0, 0x0, 0x0, 0x0, 0x1, 0x0, 0x2,
                               0x0, 0x0, 0x0, 0x1, 0x1, 0x2, 0x2, 0x1, 0x0, 0x0, 0x0, 0x0, 0x0, 0x1, 0x0, 0x1,
@@ -1542,7 +1542,7 @@ u32 data_ov000_020c97e4[76] = {
     0x1f3, 0x1f4,      0x21a, 0x1e9,      0x21f, 0x227,      0x1ff, 0x1ed, 0x21c, 0x1fe, 0x217,      0x1f7, 0x1f8,
     0x1f8, 0x1f5,      0x7a5, 0x7a5,      0x7a5, 0x7a5,      0x7a5, 0x7a5, 0x7a5, 0x7a5, 0xc20801f1,
 };
-u32 data_ov000_020c9a44[76] = {
+u32 gFirstPaletteFileIds[76] = {
     0x131, 0xc3070140, 0x123, 0x120,      0x12d, 0x190,      0x139, 0x191, 0x133, 0x187,      0x189,      0x185, 0x130,
     0x127, 0x127,      0x188, 0x18b,      0x13b, 0xc407013a, 0x124, 0x137, 0x12f, 0x18b,      0x17d,      0x189, 0x189,
     0x125, 0x131,      0x13a, 0xc6080183, 0x182, 0x192,      0x13d, 0x126, 0x122, 0xc107011e, 0x11d,      0x129, 0x12a,
@@ -1550,7 +1550,7 @@ u32 data_ov000_020c9a44[76] = {
     0x134, 0x135,      0x18a, 0x128,      0x188, 0x190,      0x141, 0x12c, 0x186, 0x13f,      0x189,      0x138, 0x139,
     0x139, 0x136,      0x12f, 0x12f,      0x12f, 0x12f,      0x12f, 0x12f, 0x11f, 0x12e,      0xc2070132,
 };
-u32 data_ov000_020c9b74[76] = {
+u32 gCyclePaletteFileIds[76] = {
     0x170, 0xc30c0179, 0x172,      0x166, 0x16d, 0x1b2, 0x172, 0x1b3,      0x170,      0x1aa,      0x1aa,
     0x1a7, 0x170,      0x168,      0x168, 0x1ab, 0x1ad, 0x174, 0xc40c0173, 0x1a7,      0x1a9,      0x16f,
     0x1ad, 0x181,      0x1ac,      0x1ac, 0x174, 0x170, 0x174, 0xc60d01a6, 0x1a5,      0x1b4,      0x179,
@@ -1559,7 +1559,7 @@ u32 data_ov000_020c9b74[76] = {
     0x169, 0x1ab,      0x1b2,      0x17a, 0x16c, 0x1a8, 0x178, 0x177,      0x171,      0x1a9,      0x172,
     0x1a9, 0x16f,      0x16f,      0x16f, 0x16f, 0x16f, 0x16f, 0x165,      0x16e,      0xc20c0170,
 };
-u32 data_ov000_020c9454[76] = {
+u32 gBg1CharFileIds[76] = {
     0x7d, 0xc306008c, 0x6f, 0x6c,       0x79, 0xee,       0x85, 0xef, 0x7f, 0xe5,       0xe7,       0xe3, 0x7c,
     0x73, 0x73,       0xe6, 0xe9,       0x87, 0xc4060086, 0x70, 0x83, 0x7b, 0xe9,       0xc9,       0xe7, 0xe7,
     0x71, 0x7d,       0x86, 0xc60700e1, 0xe0, 0xf0,       0x89, 0x72, 0x6e, 0xc106006a, 0xc106006a, 0x75, 0x76,
@@ -1567,7 +1567,7 @@ u32 data_ov000_020c9454[76] = {
     0x80, 0x81,       0xe8, 0x74,       0xe6, 0xee,       0x8d, 0x78, 0xe4, 0x8b,       0xe7,       0x84, 0x85,
     0x85, 0x82,       0x7b, 0x7b,       0x7b, 0x7b,       0x7b, 0x7b, 0x6b, 0x7a,       0xc206007e,
 };
-u32 data_ov000_020c9584[76] = {
+u32 gBg2CharFileIds[76] = {
     0xbc,  0xc30b00c5, 0xbe,       0xb2,  0xb9,  0x110, 0xbe, 0x111,      0xbc,       0x108,      0x108,
     0x105, 0xbc,       0xb4,       0xb4,  0x109, 0x10b, 0xc0, 0xc40b00bf, 0x105,      0x107,      0xbb,
     0x10b, 0xcd,       0x10a,      0x10a, 0xc0,  0xbc,  0xc0, 0xc60c0104, 0x103,      0x112,      0xc5,
@@ -1584,7 +1584,7 @@ u32 data_ov000_020c9914[76] = {
     0x1d2, 0x1d3,      0x20e, 0x1c6,      0x20c, 0x214,      0x1de, 0x1ca, 0x209, 0x1dd,      0x20d,      0x1d6, 0x1d7,
     0x1d7, 0x1d4,      0x1b5, 0x1b6,      0x1b7, 0x1b8,      0x1b9, 0x1ba, 0x1bd, 0x1cc,      0xc20501d0,
 };
-u32 data_ov000_020c9ca4[76] = {
+u32 gSecondPaletteFileIds[76] = {
     0x152, 0xc30a0161, 0x146, 0x143,      0x150, 0x1a2,      0x15a, 0x1a3, 0x154, 0x199, 0x199,      0x197, 0x151,
     0x14a, 0x14a,      0x19a, 0x19c,      0x15c, 0xc40a015b, 0x147, 0x158, 0x7a5, 0x19c, 0x17f,      0x19b, 0x19b,
     0x148, 0x152,      0x15c, 0xc60b0195, 0x194, 0x1a4,      0x7a5, 0x149, 0x145, 0x7a5, 0x142,      0x14c, 0x14d,
@@ -1592,7 +1592,7 @@ u32 data_ov000_020c9ca4[76] = {
     0x155, 0x156,      0x196, 0x14b,      0x19a, 0x1a1,      0x162, 0x14f, 0x198, 0x160, 0x193,      0x159, 0x15a,
     0x15a, 0x157,      0x7a5, 0x7a5,      0x7a5, 0x7a5,      0x7a5, 0x7a5, 0x7a5, 0x7a5, 0xc20a0153,
 };
-u32 data_ov000_020c96b4[76] = {
+u32 gBg3CharFileIds[76] = {
     0x9e, 0xc30900ad, 0x92,  0x8f,       0x9c,  0x100,      0xa6,  0x101, 0xa0,  0xf7,  0xf7,       0xf5, 0x9d,
     0x96, 0x96,       0xf8,  0xfa,       0xa8,  0xc40900a7, 0x93,  0xa4,  0x7a5, 0xfa,  0xcb,       0xf9, 0xf9,
     0x94, 0x9e,       0xa8,  0xc60a00f3, 0xf2,  0x102,      0x7a5, 0x95,  0x91,  0xa6,  0x8e,       0x98, 0x99,

@@ -9,21 +9,21 @@ typedef void (TileMapView::*Unk020bc67cFn)(s32);
 
 extern u32 data_ov000_020c9914[];
 extern u32 data_ov000_020c97e4[];
-extern u32 data_ov000_020c9a44[];
-extern u32 data_ov000_020c9b74[];
-extern u32 data_ov000_020c9ca4[];
-extern u32 data_ov000_020c9584[];
-extern u32 data_ov000_020c9454[];
-extern u32 data_ov000_020c96b4[];
-extern u16 data_ov000_020c9120[];
-extern u16 data_ov000_020c9104[];
-extern u32 data_ov000_020c93ac[];
-extern u16 data_ov000_020c9118[];
-extern u16 data_ov000_020c910c[];
-extern u32 data_ov000_020c93a0[];
-extern u16 data_ov000_020c9110[];
-extern u16 data_ov000_020c9108[];
-extern u32 data_ov000_020c9394[];
+extern u32 gFirstPaletteFileIds[];
+extern u32 gCyclePaletteFileIds[];
+extern u32 gSecondPaletteFileIds[];
+extern u32 gBg2CharFileIds[];
+extern u32 gBg1CharFileIds[];
+extern u32 gBg3CharFileIds[];
+extern u16 gSecondPaletteIndices[];
+extern u16 gSecondPaletteSizes[];
+extern u32 gSecondPaletteTableFileIds[];
+extern u16 gPaletteCycleIndices[];
+extern u16 gPaletteCycleSizes[];
+extern u32 gPaletteCycleTableFileIds[];
+extern u16 gFirstPaletteIndices[];
+extern u16 gFirstPaletteSizes[];
+extern u32 gFirstPaletteTableFileIds[];
 
 BOOL LoadWYouganNsbmdAndObjVramFiles(void);
 

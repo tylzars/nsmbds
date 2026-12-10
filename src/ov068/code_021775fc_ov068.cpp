@@ -220,9 +220,9 @@ s32 TogeMetBody::DrawObject() {
 }
 
 BOOL TogeMetBody::AdvanceNormalState() {
-    u32 globalBits = data_ov000_020ca2c0;
-    if (((globalBits & 0xa) != 0 && ((1 << mContainingRectId) & data_ov000_020ca2c4[0]) != 0) ||
-        ((globalBits & 0x14) != 0 && ((1 << mContainingRectId) & data_ov000_020ca2c4[1]) != 0)) {
+    u32 globalBits = gGlobalReactionFlags;
+    if (((globalBits & 0xa) != 0 && ((1 << mContainingRectId) & gKnockUpRectMasks[0]) != 0) ||
+        ((globalBits & 0x14) != 0 && ((1 << mContainingRectId) & gKnockUpRectMasks[1]) != 0)) {
         StartKnockedUpward();
         return TRUE;
     }

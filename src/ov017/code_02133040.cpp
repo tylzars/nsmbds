@@ -166,7 +166,7 @@ s32 ThunderJugemLightning::TryInitOnCreate() {
 }
 
 BOOL ThunderJugemLightning::AdvanceNormalState() {
-    if ((data_ov000_020ca2c0 & 0x100) != 0) {
+    if ((gGlobalReactionFlags & 0x100) != 0) {
         RequestEnd();
         return TRUE;
     }

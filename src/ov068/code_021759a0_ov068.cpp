@@ -219,9 +219,9 @@ BOOL Met::AdvanceMoveAlongCeiling(s32 a) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (step != -1) {
         PlaneVector playerOffset;
-        u32 knockUpFlags = data_ov000_020ca2c0;
-        if (((knockUpFlags & 0xa) != 0 && ((1 << mContainingRectId) & data_ov000_020ca2c4[0]) != 0) ||
-            ((knockUpFlags & 0x14) != 0 && ((1 << mContainingRectId) & data_ov000_020ca2c4[1]) != 0)) {
+        u32 knockUpFlags = gGlobalReactionFlags;
+        if (((knockUpFlags & 0xa) != 0 && ((1 << mContainingRectId) & gKnockUpRectMasks[0]) != 0) ||
+            ((knockUpFlags & 0x14) != 0 && ((1 << mContainingRectId) & gKnockUpRectMasks[1]) != 0)) {
             StartKnockedUpward();
             return TRUE;
         }

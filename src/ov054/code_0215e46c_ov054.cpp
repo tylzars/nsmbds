@@ -90,7 +90,7 @@ void CourseScene::InitCourseSetup() {
     gDrawBlockedMask = 0;
     gTileMapViewEnabled = 1;
     gTileMapViewVisible = 1;
-    data_ov000_020ca2c0 = 0;
+    gGlobalReactionFlags = 0;
     if (data_02085a5c != 0) {
         u16 timeLimitSeconds = gCourseTables[0]->mStartTime;
         if (timeLimitSeconds != 0) {

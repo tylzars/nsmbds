@@ -274,7 +274,7 @@ BOOL FlagGate::IsEveryEntryInZoneFlagged() {
     for (; entry->mUnk_00 != 0xffff; entry++, entryFlag++) {
         s32 entryColumn = entry->mUnk_02 << 16;
         s32 entryRow = -(entry->mUnk_04 << 16);
-        if ((data_ov000_020c529c[entry->mUnk_00].mUnk_10 & 0x2000) == 0 && zoneRect[0] <= entryColumn &&
+        if ((gKindIndexRows[entry->mUnk_00].mUnk_10 & 0x2000) == 0 && zoneRect[0] <= entryColumn &&
             entryColumn <= rectRight && zoneRect[1] >= entryRow && entryRow >= rectBottom) {
             if ((*entryFlag & 8) == 0) {
                 return FALSE;

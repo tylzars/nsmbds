@@ -86,9 +86,9 @@ BOOL Basabasa::AdvanceInitialState() {
             StartDefeatedFlight(gSideVelocityX[mFacing], 0, -0x300, 0);
             return TRUE;
         }
-        u32 v5 = data_ov000_020ca2c0;
-        if (((v5 & 0xa) != 0 && ((1 << mContainingRectId) & data_ov000_020ca2c4[0]) != 0) ||
-            ((v5 & 0x14) != 0 && ((1 << mContainingRectId) & data_ov000_020ca2c4[1]) != 0)) {
+        u32 v5 = gGlobalReactionFlags;
+        if (((v5 & 0xa) != 0 && ((1 << mContainingRectId) & gKnockUpRectMasks[0]) != 0) ||
+            ((v5 & 0x14) != 0 && ((1 << mContainingRectId) & gKnockUpRectMasks[1]) != 0)) {
             mFacing = (nearestOffsetX & 0x80000000) >> 31;
             mNearestOwnerSlot = nearestSlotObject->mOwnerSlot;
             SetCurrentFunc(&Basabasa::AdvanceDiveState);

@@ -735,8 +735,8 @@ s32 BalloonTeresa::TryInitOnCreate() {
         mColliderSizeHorizontal = MUL_FIXED12_ROUNDED(mScale.x, 0x9000);
         mColliderSizeVertical = MUL_FIXED12_ROUNDED(mScale.y, 0x9000);
         mCollider.mShapeKind = 1;
-        mTargetOffsetIndex = data_ov000_020ca2a0;
-        data_ov000_020ca2a0 = (mTargetOffsetIndex + 1) & 7;
+        mTargetOffsetIndex = gNextTargetOffsetIndex;
+        gNextTargetOffsetIndex = (mTargetOffsetIndex + 1) & 7;
     }
     mCollider.AddToColliderList();
     mCollider.mParams.mOffsetX = mColliderOffsetHorizontal;
