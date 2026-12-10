@@ -463,9 +463,9 @@ s32 RibbonScene::TryContinueFrameStart() {
     if (ValueTableScene::TryContinueFrameStart() == 0) {
         return 0;
     }
-    if (data_0208b614->IsFadeClear() != 0) {
+    if (gLastSetObjectFade->IsFadeClear() != 0) {
         data_ov128_021006c4 = 0;
-    } else if (data_0208b614->IsFading() != 0) {
+    } else if (gLastSetObjectFade->IsFading() != 0) {
         data_ov128_021006c4 = 1;
     }
     if (data_ov128_021006c4 != 0) {

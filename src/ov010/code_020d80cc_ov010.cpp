@@ -277,7 +277,7 @@ BOOL Coin::AdvanceStationary() {
                     func_ov000_020a0aac_inline(centerPos, centerOffset);
                     centerPos.y += 0x8000;
                     mDefeated = 1;
-                    func_02022220(centerPos);
+                    CreateEmitters121And122At(centerPos);
                     mBounds.RemoveFromList();
                     RequestEndAndAdjustEntry(1);
                 }

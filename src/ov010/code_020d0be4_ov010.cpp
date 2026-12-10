@@ -473,7 +473,7 @@ void ContentObject::EndIfCenterInTile() {
             slotIndex++;
         }
         func_ov000_020a0aac_inline(centerPos, centerOffset);
-        func_02022220(centerPos);
+        CreateEmitters121And122At(centerPos);
         StartSoundId(SE_OBJ_ITEM_DISAPP, &mPos);
         RequestEndAndAdjustEntry(1);
     }

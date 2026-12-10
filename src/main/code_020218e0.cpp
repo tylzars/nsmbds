@@ -546,7 +546,7 @@ void func_02022244(Vector &a) {
     CreateEmitterAt(120, &a);
 }
 
-void func_02022220(Vector &a) {
+void CreateEmitters121And122At(Vector &a) {
     CreateEmitterAt(121, &a);
     CreateEmitterAt(122, &a);
 }

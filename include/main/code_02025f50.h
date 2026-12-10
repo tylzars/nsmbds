@@ -47,7 +47,7 @@ public:
     u32 mUnk_04;
 };
 
-extern BrightnessFade *data_0208b614;
+extern BrightnessFade *gLastSetObjectFade;
 extern s32 data_0208b600;
 extern s32 data_0208b60c;
 extern OamRecord *gOamBufferFirstScreen;

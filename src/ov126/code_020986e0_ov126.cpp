@@ -296,7 +296,7 @@ static inline BOOL func_ov126_0209983c_inline(s32 a) {
 }
 
 s32 PlainEntryPickScreen::AdvanceOnExecute() {
-    if (data_0208b614->IsFadeClear() == 0) {
+    if (gLastSetObjectFade->IsFadeClear() == 0) {
         return 1;
     }
     if (data_ov130_021395e0 == 1) {
@@ -568,7 +568,7 @@ static inline BOOL func_ov126_02099184_inline(s32 a) {
 }
 
 void PlainEntryPickScreen::UpdateEntrySelection() {
-    if (data_0208b614->IsFadeClear() == 0) {
+    if (gLastSetObjectFade->IsFadeClear() == 0) {
         return;
     }
     if (mChoiceLatch != 0) {
@@ -622,7 +622,7 @@ void PlainEntryPickScreen::UpdateCellPick() {
     s32 rowIndex;
     s32 columnIndex;
 
-    if (data_0208b614->IsFadeClear() == 0) {
+    if (gLastSetObjectFade->IsFadeClear() == 0) {
         return;
     }
     if (mChoiceLatch != 0) {
@@ -685,7 +685,7 @@ void PlainEntryPickScreen::RequestObjectIfBackPressed() {
 void func_ov126_02098e60(s32 a) {}
 
 BOOL PlainEntryPickScreen::TryWriteRequestedValueTable() {
-    if (data_ov130_021395e0 == 1 && data_0208b614->IsFadeClear() != 0) {
+    if (data_ov130_021395e0 == 1 && gLastSetObjectFade->IsFadeClear() != 0) {
         gSleepFlags |= 0x10;
         RenderTextToScreenMap(137, 0, 0, 1, 0);
         BOOL isWritten = TryWriteValueTableBlock(&gSaveCache.mValueTableBlock);

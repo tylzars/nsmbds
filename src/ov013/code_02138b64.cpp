@@ -96,7 +96,7 @@ BOOL Koopafire::SetCurrentFunc(Unk02138b6cFn newFunc, s32 handlerArg) {
 void Koopafire::RequestEndOnEvent(ReactiveObject *a) {
     Vector burstPos;
     func_ov013_02139e40_inline(&burstPos, mPos.x, mPos.y, 0x101000);
-    func_02022220(burstPos);
+    CreateEmitters121And122At(burstPos);
     StartSoundId(SE_EMY_KAME_KERU, &mPos);
     RequestEndAndAdjustEntry(1);
 }
@@ -154,7 +154,7 @@ BOOL Koopafire::AdvanceConstantLeftVelocity(s32 handlerArg) {
         if (func_ov013_02139290_inline(mTimer) != 0) {
             Vector burstPos;
             func_ov013_02139e40_inline(&burstPos, mPos.x, mPos.y, 0x101000);
-            func_02022220(burstPos);
+            CreateEmitters121And122At(burstPos);
             RequestEndAndAdjustEntry(1);
             return 1;
         }
@@ -191,7 +191,7 @@ BOOL Koopafire::AdvanceReduceSpeedThenCoast(s32 handlerArg) {
         if (func_ov013_02139290_inline(mTimer) != 0) {
             Vector burstPos;
             func_ov013_02139e40_inline(&burstPos, mPos.x, mPos.y, 0x101000);
-            func_02022220(burstPos);
+            CreateEmitters121And122At(burstPos);
             RequestEndAndAdjustEntry(1);
             return 1;
         }
@@ -257,7 +257,7 @@ BOOL Koopafire::AdvanceMoveLeftThenAimAtPlayer(s32 handlerArg) {
             if (func_ov013_02139290_inline(mTimer) != 0) {
                 Vector burstPos;
                 func_ov013_02139e40_inline(&burstPos, mPos.x, mPos.y, 0x101000);
-                func_02022220(burstPos);
+                CreateEmitters121And122At(burstPos);
                 RequestEndAndAdjustEntry(1);
                 return 1;
             }
@@ -331,7 +331,7 @@ BOOL Koopafire::AdvanceAimAtPointsThenAtPlayer(s32 handlerArg) {
             if (func_ov013_02139290_inline(mTimer) != 0) {
                 Vector burstPos;
                 func_ov013_02139e40_inline(&burstPos, mPos.x, mPos.y, 0x101000);
-                func_02022220(burstPos);
+                CreateEmitters121And122At(burstPos);
                 RequestEndAndAdjustEntry(1);
                 return 1;
             }
@@ -447,7 +447,7 @@ BOOL Koopafire::AdvanceNormalState() {
         if (contactResult == 1) {
             Vector burstPos;
             func_ov013_02138dec_inline(&burstPos, mPos.x, mPos.y, 0x101000);
-            func_02022220(burstPos);
+            CreateEmitters121And122At(burstPos);
         }
         RequestEndAndAdjustEntry(1);
         return 1;

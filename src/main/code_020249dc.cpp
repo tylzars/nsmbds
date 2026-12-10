@@ -135,9 +135,9 @@ s32 EndFadeProcess::TryPassExecuteGate() {
         return 0;
     }
     if (gRequestedObjectId != 0x181) {
-        if (data_0208b614->IsFadeClear() != 0) {
-            data_0208b614->StartFadeOut(30, 0);
-        } else if (data_0208b614->IsFaded() != 0) {
+        if (gLastSetObjectFade->IsFadeClear() != 0) {
+            gLastSetObjectFade->StartFadeOut(30, 0);
+        } else if (gLastSetObjectFade->IsFaded() != 0) {
             this->RequestEnd();
         }
         return 1;
@@ -150,8 +150,8 @@ s32 EndFadeProcess::TryPassExecuteGate() {
             return 0;
         }
     }
-    if (data_0208b614->IsFaded() != 0) {
-        data_0208b614->StartFadeIn(30, 0);
+    if (gLastSetObjectFade->IsFaded() != 0) {
+        gLastSetObjectFade->StartFadeIn(30, 0);
     }
     return 1;
 }
@@ -220,14 +220,14 @@ BOOL CreateRequestedObjectIfPending(void) {
 
 void SetActiveObjectFade(void *a) {
     BrightnessFade *b = (BrightnessFade *) a;
-    if (data_0208b614 != 0) {
-        if (data_0208b614->IsFadeClear() != 0) {
+    if (gLastSetObjectFade != 0) {
+        if (gLastSetObjectFade->IsFadeClear() != 0) {
             b->SetFadeClear();
-        } else if (data_0208b614->IsFaded() != 0) {
+        } else if (gLastSetObjectFade->IsFaded() != 0) {
             b->SetFaded();
         }
     }
-    data_0208b614 = b;
+    gLastSetObjectFade = b;
     gActiveObjectFade = b;
 }
 
@@ -261,7 +261,7 @@ inline BlendBrightnessFade::BlendBrightnessFade() {
 
 BlendBrightnessFade gObjectFade;
 BrightnessFade gEndFade;
-BrightnessFade *data_0208b614;
+BrightnessFade *gLastSetObjectFade;
 Process *data_0208b61c;
 u32 gRequestedObjectArgument;
 EndResetHook gEndResetHook;

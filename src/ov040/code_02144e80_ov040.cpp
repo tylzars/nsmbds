@@ -181,7 +181,7 @@ BOOL KoopaKey::AdvanceBreakTilesDownUntilCount(u32 countLimit) {
     AddBreakTransientAndScore(mUnk_4b8.x, mUnk_4b8.y, 2, 1, 0, 3, 7);
     Vector breakPos(mUnk_4b8);
     breakPos.z = mPos.z;
-    func_02022220(breakPos);
+    CreateEmitters121And122At(breakPos);
     mUnk_4b8.y = mUnk_4b8.y - 0x10000;
     mUnk_532 = mUnk_532 + 1;
     if (mUnk_532 >= countLimit) {
@@ -462,7 +462,7 @@ s32 KoopaKey::TryInitOnCreate() {
         b.y = w2->y;
         b.z = w2->z;
         b.y = b.y + 0x10000;
-        func_02022220(b);
+        CreateEmitters121And122At(b);
         v5->RequestEnd();
         PlainRideHeightMushroom *v6 =
             (PlainRideHeightMushroom *) FindNextObjectOfKind(PROCESS_KIND_PLAIN_RIDE_HEIGHT_MUSHROOM, 0);

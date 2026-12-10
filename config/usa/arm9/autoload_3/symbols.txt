@@ -415,7 +415,7 @@ gOamBufferSecondScreen kind:bss addr:0x0208b604
 gOamBufferFirstScreen kind:bss addr:0x0208b608
 data_0208b60c kind:bss addr:0x0208b60c
 data_0208b610 kind:bss(size=0x4) addr:0x0208b610
-data_0208b614 kind:bss addr:0x0208b614
+gLastSetObjectFade kind:bss addr:0x0208b614
 gRequestedObjectArgument kind:bss addr:0x0208b618
 data_0208b61c kind:bss addr:0x0208b61c
 gEndResetHook kind:bss addr:0x0208b620

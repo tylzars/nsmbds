@@ -147,17 +147,17 @@ BOOL ModelProjectile::ApplyFourthKindContact() {
             emitterPos.z = 0x101000;
             if (GetBlueShellSlideKind(object) == 1) {
                 StartSoundId(SE_OBJ_HIT_KOURA, &mPos);
-                func_02022220(emitterPos);
+                CreateEmitters121And122At(emitterPos);
                 return 1;
             }
             if (GetBlueShellSlideKind(object) == 2) {
                 StartSoundId(SE_OBJ_HIT_KOURA, &mPos);
-                func_02022220(emitterPos);
+                CreateEmitters121And122At(emitterPos);
                 return 1;
             }
             if (func_ov010_020e8410_inline(object)) {
                 StartSoundId(SE_EMY_KAME_KERU, &mPos);
-                func_02022220(emitterPos);
+                CreateEmitters121And122At(emitterPos);
             } else {
                 if (IsColliderOffViewTop(mPos.y, collider, object->mOwnerSlot) != 0) {
                     return 1;

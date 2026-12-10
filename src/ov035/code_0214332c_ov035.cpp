@@ -174,7 +174,7 @@ void Bakudan::func_ov035_02143428() {
     a.y = p->y;
     a.z = p->z;
     a.z = 0x200000;
-    func_02022220(*p);
+    CreateEmitters121And122At(*p);
     RequestEndAndAdjustEntry(1);
 }
 

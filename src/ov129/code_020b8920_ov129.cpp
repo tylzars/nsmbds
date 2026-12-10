@@ -147,7 +147,7 @@ s32 LiveScene::TryPassExecuteGate() {
     }
     AdvanceParticlePool();
     if (mIsFadeClearSkipped == 0) {
-        if (data_0208b614->IsFadeClear() == 0) {
+        if (gLastSetObjectFade->IsFadeClear() == 0) {
             return 0;
         }
     }

@@ -99,7 +99,7 @@ s32 LobbyKindScreen::AdvanceOnExecute() {
     mFirstLobbyKindButton.UpdateItem();
     mSecondLobbyKindButton.UpdateItem();
     mBackButton.UpdateItem();
-    if (data_0208b614->IsFadeClear() == 0 || func_ov130_021282ec_inline() != 0) {
+    if (gLastSetObjectFade->IsFadeClear() == 0 || func_ov130_021282ec_inline() != 0) {
         return 1;
     }
     if (mHasStartedButtonMoves == 0) {

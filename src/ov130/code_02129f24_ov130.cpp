@@ -249,7 +249,7 @@ s32 TallyScreen::AdvanceOnExecute() {
     }
     switch (mState) {
         case TALLY_SCREEN_STATE_WAIT_FADE_CLEAR:
-            if (data_0208b614->IsFadeClear() != 0) {
+            if (gLastSetObjectFade->IsFadeClear() != 0) {
                 GetPressedEntry();
                 mTimer = 30;
                 mIndex = mCount - 1;

@@ -147,7 +147,7 @@ void MultiSceneStateMachine::EnterFadeInThenFinish() {
 void MultiSceneStateMachine::AdvanceFadeInThenFinish() {
     LiveScene *liveScene = gLiveScene;
     if (DoAllPlayersHaveSyncBit() != 0) {
-        data_0208b614->StartFadeIn(30, 0);
+        gLastSetObjectFade->StartFadeIn(30, 0);
         RemoveButtonsOfKind(47);
         liveScene->ResetWithStartCode(mState);
         mTimer = 0;
@@ -165,7 +165,7 @@ void MultiSceneStateMachine::AdvanceFadeInThenFinish() {
     if (SetSyncBitAndDoAllPlayersHaveIt() == 0) {
         return;
     }
-    data_0208b614->StartFadeIn(30, 0);
+    gLastSetObjectFade->StartFadeIn(30, 0);
     RemoveButtonsOfKind(47);
     liveScene->ResetWithStartCode(mState);
     mTimer = 0;
@@ -225,11 +225,11 @@ void MultiSceneStateMachine::EnterTimerThenFadeOut() {
 
 void MultiSceneStateMachine::AdvanceFadeOutThenFinish() {
     LiveScene *liveScene = gLiveScene;
-    if (data_0208b614->IsFaded() != 0) {
+    if (gLastSetObjectFade->IsFaded() != 0) {
         if (TryLatchSceneAllowsFinish() == 0) {
             return;
         }
-        data_0208b614->StartFadeIn(30, 0);
+        gLastSetObjectFade->StartFadeIn(30, 0);
         RemoveButtonsOfKind(47);
         liveScene->ResetWithStartCode(mState);
         mTimer = 0;
@@ -239,10 +239,10 @@ void MultiSceneStateMachine::AdvanceFadeOutThenFinish() {
         return;
     }
     if (DoAllPlayersHaveSyncBit() != 0) {
-        if (data_0208b614->IsFading() != 0) {
+        if (gLastSetObjectFade->IsFading() != 0) {
             return;
         }
-        data_0208b614->StartFadeOut(30, 0);
+        gLastSetObjectFade->StartFadeOut(30, 0);
         return;
     }
     if (mTimer != 0) {
@@ -254,10 +254,10 @@ void MultiSceneStateMachine::AdvanceFadeOutThenFinish() {
     if (SetSyncBitAndDoAllPlayersHaveIt() == 0) {
         return;
     }
-    if (data_0208b614->IsFading() != 0) {
+    if (gLastSetObjectFade->IsFading() != 0) {
         return;
     }
-    data_0208b614->StartFadeOut(30, 0);
+    gLastSetObjectFade->StartFadeOut(30, 0);
 }
 
 void MultiSceneStateMachine::EnterSetFlagByteWithSoundAndKind() {

@@ -2168,7 +2168,7 @@ void ReactiveObject::BurstAndRequestEnd() {
         }
     }
     func_ov000_020a0aac_inline(burstPos, centerOffset);
-    func_02022220(burstPos);
+    CreateEmitters121And122At(burstPos);
     StartSoundId(SE_EMY_KAME_KERU, &burstPos);
     RequestEndAndAdjustEntry(1);
 }
@@ -4167,7 +4167,7 @@ void ReactiveObject::RequestEndOnEvent(ReactiveObject *a) {
         func_ov000_0209a938(aView->mStompChainCount, 0, 0x18000, a->mOwnerSlot);
         func_02098e7c_inline(&v, p);
         v.y += 0x4000;
-        func_02022220(v);
+        CreateEmitters121And122At(v);
         StartSoundId(SE_EMY_KAME_KERU, &v);
         RequestEndAndAdjustEntry(1);
     }

@@ -119,7 +119,7 @@ void Killer::RequestEndOnEvent(ReactiveObject *touchingObject) {
         func_ov000_020a0aac_inline(burstPosition, centerOffset);
         burstPosition.y = burstPosition.y + 0x4000;
         if (mIsSmall != 0) {
-            func_02022220(burstPosition);
+            CreateEmitters121And122At(burstPosition);
         } else {
             func_02022244(burstPosition);
         }

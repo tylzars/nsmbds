@@ -162,8 +162,8 @@ void ValueTableSceneStateMachine::EnterOverridableKindThenFadeOut() {
 
 void ValueTableSceneStateMachine::AdvanceFadeOutThenFinish() {
     ValueTableScene *liveObject = gLiveObject;
-    if (data_0208b614->IsFaded() != 0) {
-        data_0208b614->StartFadeIn(30, 0);
+    if (gLastSetObjectFade->IsFaded() != 0) {
+        gLastSetObjectFade->StartFadeIn(30, 0);
         RemoveButtonsOfKind(47);
         EndJingleAndStartSceneMusic();
         StopMusicOrStartSceneMusic();
@@ -177,7 +177,7 @@ void ValueTableSceneStateMachine::AdvanceFadeOutThenFinish() {
     if (mTimer != 0) {
         return;
     }
-    if (data_0208b614->IsFading() != 0) {
+    if (gLastSetObjectFade->IsFading() != 0) {
         return;
     }
     if (liveObject == NULL) {
@@ -186,7 +186,7 @@ void ValueTableSceneStateMachine::AdvanceFadeOutThenFinish() {
     if (liveObject->TryAllowSceneFinish(mState) == 0) {
         return;
     }
-    data_0208b614->StartFadeOut(30, 0);
+    gLastSetObjectFade->StartFadeOut(30, 0);
 }
 
 void ValueTableSceneStateMachine::EnterTimerThenFadeOut() {
@@ -196,7 +196,7 @@ void ValueTableSceneStateMachine::EnterTimerThenFadeOut() {
 
 void ValueTableSceneStateMachine::AdvanceFadeOutThenFinishNoMusic() {
     ValueTableScene *liveObject;
-    if (data_0208b614->IsFaded() != 0) {
+    if (gLastSetObjectFade->IsFaded() != 0) {
         liveObject = gLiveObject;
         if (liveObject == NULL) {
             return;
@@ -204,7 +204,7 @@ void ValueTableSceneStateMachine::AdvanceFadeOutThenFinishNoMusic() {
         if (liveObject->TryAllowSceneFinish(mState) == 0) {
             return;
         }
-        data_0208b614->StartFadeIn(30, 0);
+        gLastSetObjectFade->StartFadeIn(30, 0);
         RemoveButtonsOfKind(47);
         liveObject->ResetWithStartCode(mState);
         mTimer = 0;
@@ -216,10 +216,10 @@ void ValueTableSceneStateMachine::AdvanceFadeOutThenFinishNoMusic() {
     if (mTimer != 0) {
         return;
     }
-    if (data_0208b614->IsFading() != 0) {
+    if (gLastSetObjectFade->IsFading() != 0) {
         return;
     }
-    data_0208b614->StartFadeOut(30, 0);
+    gLastSetObjectFade->StartFadeOut(30, 0);
 }
 
 void ValueTableSceneStateMachine::EnterKindThenFadeOut() {
@@ -231,7 +231,7 @@ void ValueTableSceneStateMachine::EnterKindThenFadeOut() {
 
 void ValueTableSceneStateMachine::AdvanceFadeOutThenFinishIfAllowed() {
     ValueTableScene *liveObject;
-    if (data_0208b614->IsFaded() != 0) {
+    if (gLastSetObjectFade->IsFaded() != 0) {
         liveObject = gLiveObject;
         if (liveObject == NULL) {
             return;
@@ -239,7 +239,7 @@ void ValueTableSceneStateMachine::AdvanceFadeOutThenFinishIfAllowed() {
         if (liveObject->TryAllowSceneFinish(mState) == 0) {
             return;
         }
-        data_0208b614->StartFadeIn(30, 0);
+        gLastSetObjectFade->StartFadeIn(30, 0);
         RemoveButtonsOfKind(47);
         EndJingleAndStartSceneMusic();
         StopMusicOrStartSceneMusic();
@@ -253,10 +253,10 @@ void ValueTableSceneStateMachine::AdvanceFadeOutThenFinishIfAllowed() {
     if (mTimer != 0) {
         return;
     }
-    if (data_0208b614->IsFading() != 0) {
+    if (gLastSetObjectFade->IsFading() != 0) {
         return;
     }
-    data_0208b614->StartFadeOut(30, 0);
+    gLastSetObjectFade->StartFadeOut(30, 0);
 }
 
 void ValueTableSceneStateMachine::EnterOverridableKindThenShowButtons() {
@@ -275,14 +275,14 @@ void ValueTableSceneStateMachine::EnterOverridableKindThenShowButtons() {
 
 void ValueTableSceneStateMachine::AdvanceButtonChoice() {
     if (TryActivateButtonOfKind(0) != 0) {
-        data_0208b614->StartFadeOut(30, 0);
+        gLastSetObjectFade->StartFadeOut(30, 0);
         mHandlerFunc = &ValueTableSceneStateMachine::AdvanceFinishWhenFadedOut;
         return;
     }
     if (TryActivateButtonOfKind(2) == 0 && TryActivateButtonOfKind(1) == 0) {
         return;
     }
-    if (data_0208b614->IsFading() != 0) {
+    if (gLastSetObjectFade->IsFading() != 0) {
         return;
     }
     SetActiveObjectFade(&gWindowFade);
@@ -302,14 +302,14 @@ void ValueTableSceneStateMachine::AdvanceShowButtons() {
 
 void ValueTableSceneStateMachine::AdvanceFinishWhenFadedOut() {
     ValueTableScene *liveObject;
-    if (data_0208b614->IsFaded() == 0) {
+    if (gLastSetObjectFade->IsFaded() == 0) {
         return;
     }
     liveObject = gLiveObject;
     if (liveObject == NULL) {
         return;
     }
-    data_0208b614->StartFadeIn(30, 0);
+    gLastSetObjectFade->StartFadeIn(30, 0);
     RemoveButtonsOfKind(47);
     EndJingleAndStartSceneMusic();
     StopMusicOrStartSceneMusic();
@@ -419,7 +419,7 @@ void ValueTableSceneStateMachine::AdvanceShowKindThenSwitchFade() {
     if (mTimer != 0) {
         return;
     }
-    if (data_0208b614->IsFading() != 0) {
+    if (gLastSetObjectFade->IsFading() != 0) {
         return;
     }
     SetActiveObjectFade(&gWindowFade);
@@ -565,14 +565,14 @@ void ValueTableSceneStateMachine::AdvanceShowButtonsKindZeroOne() {
 
 void ValueTableSceneStateMachine::func_ov128_020bcd9c() {
     if (TryActivateButtonOfKind(0) != 0) {
-        data_0208b614->StartFadeOut(30, 0);
+        gLastSetObjectFade->StartFadeOut(30, 0);
         mHandlerFunc = &ValueTableSceneStateMachine::AdvanceFinishWhenFadedOut;
         return;
     }
     if (TryActivateButtonOfKind(2) == 0 && TryActivateButtonOfKind(1) == 0) {
         return;
     }
-    if (data_0208b614->IsFading() != 0) {
+    if (gLastSetObjectFade->IsFading() != 0) {
         return;
     }
     SetActiveObjectFade(&gWindowFade);
@@ -590,7 +590,7 @@ void ValueTableSceneStateMachine::EnterLatestValueCentered() {
 
 void ValueTableSceneStateMachine::func_ov128_020bcc40() {
     ValueTableScene *liveObject;
-    if (data_0208b614->IsFaded() != 0) {
+    if (gLastSetObjectFade->IsFaded() != 0) {
         liveObject = gLiveObject;
         if (liveObject == NULL) {
             return;
@@ -598,7 +598,7 @@ void ValueTableSceneStateMachine::func_ov128_020bcc40() {
         if (liveObject->TryAllowSceneFinish(mState) == 0) {
             return;
         }
-        data_0208b614->StartFadeIn(30, 0);
+        gLastSetObjectFade->StartFadeIn(30, 0);
         RemoveButtonsOfKind(47);
         EndJingleAndStartSceneMusic();
         StopMusicOrStartSceneMusic();
@@ -612,10 +612,10 @@ void ValueTableSceneStateMachine::func_ov128_020bcc40() {
     if (mTimer != 0) {
         return;
     }
-    if (data_0208b614->IsFading() != 0) {
+    if (gLastSetObjectFade->IsFading() != 0) {
         return;
     }
-    data_0208b614->StartFadeOut(30, 0);
+    gLastSetObjectFade->StartFadeOut(30, 0);
 }
 
 void ValueTableSceneStateMachine::EnterButtonsWrapper() {
@@ -630,14 +630,14 @@ void ValueTableSceneStateMachine::EnterButtons() {
 void ValueTableSceneStateMachine::AdvanceShowButtonsThenChoice() {
     if (mTimer == 0) {
         if (TryActivateButtonOfKind(0) != 0) {
-            data_0208b614->StartFadeOut(30, 0);
+            gLastSetObjectFade->StartFadeOut(30, 0);
             mHandlerFunc = &ValueTableSceneStateMachine::AdvanceFinishWhenFadedOut;
             return;
         }
         if (TryActivateButtonOfKind(2) == 0 && TryActivateButtonOfKind(1) == 0) {
             return;
         }
-        if (data_0208b614->IsFading() != 0) {
+        if (gLastSetObjectFade->IsFading() != 0) {
             return;
         }
         SetActiveObjectFade(&gWindowFade);
@@ -661,7 +661,7 @@ void ValueTableSceneStateMachine::EnterKindThenLatestValueDigits() {
 
 void ValueTableSceneStateMachine::func_ov128_020bc934() {
     ValueTableScene *liveObject;
-    if (data_0208b614->IsFaded() != 0) {
+    if (gLastSetObjectFade->IsFaded() != 0) {
         liveObject = gLiveObject;
         if (liveObject == NULL) {
             return;
@@ -669,7 +669,7 @@ void ValueTableSceneStateMachine::func_ov128_020bc934() {
         if (liveObject->TryAllowSceneFinish(mState) == 0) {
             return;
         }
-        data_0208b614->StartFadeIn(30, 0);
+        gLastSetObjectFade->StartFadeIn(30, 0);
         EndJingleAndStartSceneMusic();
         StopMusicOrStartSceneMusic();
         liveObject->ResetWithStartCode(mState);
@@ -683,10 +683,10 @@ void ValueTableSceneStateMachine::func_ov128_020bc934() {
     if (mTimer != 0) {
         return;
     }
-    if (data_0208b614->IsFading() != 0) {
+    if (gLastSetObjectFade->IsFading() != 0) {
         return;
     }
-    data_0208b614->StartFadeOut(30, 0);
+    gLastSetObjectFade->StartFadeOut(30, 0);
 }
 
 void ValueTableSceneStateMachine::EnterKindOneSecondThenFadeOut() {

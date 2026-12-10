@@ -403,7 +403,7 @@ s32 LobbyScreen::AdvanceOnExecute() {
             break;
         }
         case LOBBY_SCREEN_STATE_WAIT_FADE_CLEAR:
-            if (data_0208b614->IsFadeClear() != 0) {
+            if (gLastSetObjectFade->IsFadeClear() != 0) {
                 gStatusBits |= 0x8000;
             }
             break;

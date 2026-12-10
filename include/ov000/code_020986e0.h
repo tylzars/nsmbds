@@ -335,7 +335,7 @@ u16 *func_ov000_02098788(u32 a);
 s32 GetTileValueAtFixedPos(s32 a, s32 b);
 s32 GetBlueShellSlideKind(ColliderObject *a);
 BOOL TryUnlinkObject(SlotPlayer *a, ReactiveObject *b);
-void func_02022220(Vector &a);
+void CreateEmitters121And122At(Vector &a);
 void func_020221d8(Vector &a);
 
 extern s32 gCurrentSlot;

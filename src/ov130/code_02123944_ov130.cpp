@@ -260,7 +260,7 @@ void BackButton::InitBackButton(s16 shownColumn, s16 shownRow, s32 isParentOrCho
 }
 
 void BackButton::UpdateItem() {
-    if (data_0208b614->IsFadeClear() != 0) {
+    if (gLastSetObjectFade->IsFadeClear() != 0) {
         if (mIsShown != 0) {
             StartSlideToShownOrStart(1);
         } else {
@@ -276,7 +276,7 @@ void BackButton::DrawItem() {
 
 BOOL BackButton::TryTakeBackPress(s32 slotIndex) {
     BOOL isTaken;
-    if (data_0208b614->IsFadeClear() == 0) {
+    if (gLastSetObjectFade->IsFadeClear() == 0) {
         return FALSE;
     }
     isTaken = TryTakePressUnlessMoving(slotIndex);
@@ -319,7 +319,7 @@ void CornerBadge::InitCornerBadge(s16 shownColumn, s16 shownRow, u8 isDrawn, u8 
 }
 
 void CornerBadge::UpdateItem() {
-    if (data_0208b614->IsFadeClear() != 0 && mIsShown != 0) {
+    if (gLastSetObjectFade->IsFadeClear() != 0 && mIsShown != 0) {
         StartSlideToShownPos();
     }
     MovingWidget::UpdateItem();

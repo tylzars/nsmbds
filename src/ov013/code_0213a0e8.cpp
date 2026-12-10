@@ -137,7 +137,7 @@ BOOL TileClearSwitch::ClearNextTileDown(u32 clearTotal) {
     Vector burstPos(mClearPos);
     burstPos.x = burstPos.x + 0x8000;
     burstPos.y = burstPos.y - 0x8000;
-    func_02022220(burstPos);
+    CreateEmitters121And122At(burstPos);
     mClearPos.y = mClearPos.y - 0x10000;
     mTilesCleared = mTilesCleared + 1;
     if (mTilesCleared >= clearTotal) {
@@ -153,7 +153,7 @@ void TileClearSwitch::ClearTileRowRight() {
         Vector burstPos(mClearPos);
         burstPos.x = burstPos.x + 0x8000;
         burstPos.y = burstPos.y - 0x8000;
-        func_02022220(burstPos);
+        CreateEmitters121And122At(burstPos);
         mClearPos.x = mClearPos.x + 0x10000;
     }
 }
@@ -187,7 +187,7 @@ BOOL TileClearSwitch::AdvanceClearTilesAndCameraByStep(s32 handlerArg) {
             case 0:
                 mTimer = mTimer - 1;
                 if (mTimer == 0) {
-                    func_02022220(mLeftwardClearPos);
+                    CreateEmitters121And122At(mLeftwardClearPos);
                     gTileMapView->WriteTileValueFromTable((u16) (mLeftwardClearPos.x >> 12),
                                                           (u16) (-mLeftwardClearPos.y >> 12), 0, 0);
                     AddBreakTransientAndScore(mLeftwardClearPos.x, mLeftwardClearPos.y, 2, 1, 0, 3, 4);

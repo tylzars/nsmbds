@@ -245,7 +245,7 @@ void IYukidama::ReactToEnemyContact() {
     Vector v1;
     v1 = ComputeVectorSum(mPos, mCenterOffset);
     if (mScale.x < 0xc00) {
-        func_02022220(v1);
+        CreateEmitters121And122At(v1);
     } else {
         func_02022244(v1);
     }

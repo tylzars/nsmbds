@@ -287,7 +287,7 @@ s32 EntryPickScreen::Release() {
 }
 
 s32 EntryPickScreen::AdvanceOnExecute() {
-    if (data_0208b614->IsFadeClear() == 0) {
+    if (gLastSetObjectFade->IsFadeClear() == 0) {
         return 1;
     }
     switch (mState) {
@@ -534,7 +534,7 @@ void EntryPickScreen::AdvanceBackMenu() {
 }
 
 void EntryPickScreen::UpdateEntrySelection() {
-    if (data_0208b614->IsFadeClear() == 0) {
+    if (gLastSetObjectFade->IsFadeClear() == 0) {
         return;
     }
     if (mChoiceLatch != 0) {
@@ -599,7 +599,7 @@ void EntryPickScreen::UpdateCellPick() {
     s32 rowIndex;
     s32 columnIndex;
 
-    if (data_0208b614->IsFadeClear() == 0) {
+    if (gLastSetObjectFade->IsFadeClear() == 0) {
         return;
     }
     if (mChoiceLatch != 0) {

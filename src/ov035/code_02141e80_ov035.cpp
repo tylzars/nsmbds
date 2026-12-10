@@ -332,7 +332,7 @@ void BombMenbo::ReactToStomp() {
     w.x = w.x + q->x;
     w.y = w.y + q->y;
     mCollider.RemoveFromColliderList();
-    func_02022220(w);
+    CreateEmitters121And122At(w);
     RequestEnd();
 }
 
@@ -345,7 +345,7 @@ void BombMenbo::ReactToProjectile() {
     CreateCoinAtCenter();
     AddScoreAtOffsetUnlessTwoSlots(1, q->x, q->y, mOwnerSlot);
     StartSoundId(SE_EMY_KAME_KERU, &w);
-    func_02022220(w);
+    CreateEmitters121And122At(w);
     RequestEnd();
 }
 
@@ -355,7 +355,7 @@ void BombMenbo::ReactToEnemyContact() {
     mCollider.RemoveFromColliderList();
     w.x = w.x + q->x;
     w.y = w.y + q->y;
-    func_02022220(w);
+    CreateEmitters121And122At(w);
     RequestEnd();
 }
 
@@ -375,7 +375,7 @@ void BombMenbo::ReactToPlayerAttack() {
     AddScoreAtOffsetUnlessTwoSlots(p->mAttackChainCount, q->x, q->y, mOwnerSlot);
     StartSoundId(SE_EMY_KAME_KERU, &w);
     CreateCoinAtCenter();
-    func_02022220(w);
+    CreateEmitters121And122At(w);
     RequestEnd();
 }
 
@@ -393,7 +393,7 @@ void BombMenbo::ReactToPowerThreeContact() {
     AddScoreAtOffsetUnlessTwoSlots(1, q->x, q->y, mOwnerSlot);
     AddGaugeValueClamped(mOwnerSlot, 10);
     StartSoundId(SE_PLY_STAR_ATTACK, &w);
-    func_02022220(w);
+    CreateEmitters121And122At(w);
     RequestEnd();
 }
 
@@ -413,7 +413,7 @@ void BombMenbo::ReactToBlueShellSlide() {
     AddScoreAtOffsetUnlessTwoSlots(p->mBlueShellChainCount, q->x, q->y, mOwnerSlot);
     StartSoundId(SE_EMY_KAME_KERU, &w);
     CreateCoinAtCenter();
-    func_02022220(w);
+    CreateEmitters121And122At(w);
     RequestEnd();
 }
 

@@ -365,7 +365,7 @@ void UnkStruct_02146734::ReplaceTileAtMarker(u32 a, BOOL b) {
         Vector particlePos(mTileMarkPos);
         particlePos.x += 0x8000;
         particlePos.y -= 0x8000;
-        func_02022220(particlePos);
+        CreateEmitters121And122At(particlePos);
         StartSoundId(SE_OBJ_BLOCK_BREAK, &particlePos);
     }
     mTileMarkPos.y += 0x10000;
@@ -386,7 +386,7 @@ void UnkStruct_02146734::ReplaceTileAtPosition(u32 a, Vector *b, BOOL c) {
     if (c != 0) {
         particlePos.x += 0x18000;
         particlePos.y -= 0x8000;
-        func_02022220(particlePos);
+        CreateEmitters121And122At(particlePos);
         StartSoundId(SE_OBJ_BLOCK_BREAK, &particlePos);
     }
     if (mKind == 0 || mKind == 4) {
@@ -394,7 +394,7 @@ void UnkStruct_02146734::ReplaceTileAtPosition(u32 a, Vector *b, BOOL c) {
             gTileMapView->WriteTileValueFromTable((b->x + 0x10000) >> 12, -mTileMarkPos.y >> 12, 0x88, 0);
             if (c != 0) {
                 particlePos.y += 0x18000;
-                func_02022220(particlePos);
+                CreateEmitters121And122At(particlePos);
             }
             if (mKind == 4) {
                 gTileMapView->WriteTileValueFromTable((b->x + 0x10000) >> 12, -(mTileMarkPos.y + 0x10000) >> 12, 0x88,
@@ -409,7 +409,7 @@ void UnkStruct_02146734::ReplaceTileAtMarkerWithSound(u32 a) {
     Vector particlePos(mTileMarkPos);
     particlePos.x += 0x8000;
     particlePos.y -= 0x8000;
-    func_02022220(particlePos);
+    CreateEmitters121And122At(particlePos);
     StartSoundId(SE_OBJ_BLOCK_BREAK, &particlePos);
     mTileMarkPos.y += 0x10000;
     mReplacedCount = mReplacedCount + 1;

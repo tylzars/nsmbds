@@ -148,7 +148,7 @@ s32 RouletteScreen::AdvanceOnExecute() {
             }
             break;
         case ROULETTE_SCREEN_STATE_WAIT_FADE_CLEAR:
-            if (data_0208b614->IsFadeClear() != 0) {
+            if (gLastSetObjectFade->IsFadeClear() != 0) {
                 if (mEntryIndex != 4) {
                     mSpinFrameCount = (AdvanceRandomAndSetCaller() >> 16) % 120 + 120;
                     mSpinFrames = 0;

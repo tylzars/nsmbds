@@ -151,7 +151,7 @@ s32 EntryScreen::AdvanceOnExecute() {
     mCornerBadge.UpdateItem();
     switch (mState) {
         case ENTRY_SCREEN_STATE_WAIT_FADE_CLEAR:
-            if (data_0208b614->IsFadeClear() != 0) {
+            if (gLastSetObjectFade->IsFadeClear() != 0) {
                 mTimer = 30;
                 mState = ENTRY_SCREEN_STATE_SLIDE_IN_ENTRY_BUTTONS;
             }

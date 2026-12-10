@@ -140,7 +140,7 @@ s32 TitleScreen::AdvanceOnExecute() {
     mFirstTitleButton.UpdateItem();
     mSecondTitleButton.UpdateItem();
     mBackButton.UpdateItem();
-    if (data_0208b614->IsFadeClear() == 0) {
+    if (gLastSetObjectFade->IsFadeClear() == 0) {
         return 1;
     }
     if (mState == 0) {

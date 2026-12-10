@@ -561,7 +561,7 @@ void Gesso::ReactToEnemyContact() {
     if (segmentIndex != 0) {
         mSegmentColliders[segmentIndex].RemoveFromColliderList();
         mRemovedSegmentBits = mRemovedSegmentBits | (u8) (1 << mContactSegmentIndex);
-        func_02022220(mSegmentPositions[mContactSegmentIndex]);
+        CreateEmitters121And122At(mSegmentPositions[mContactSegmentIndex]);
         StartSoundId(SE_EMY_KAME_KERU, &mSegmentPositions[mContactSegmentIndex]);
     } else {
         ReactiveObject::ReactToEnemyContact();
@@ -573,7 +573,7 @@ void Gesso::ReactToPlayerAttack() {
     if (segmentIndex != 0) {
         mSegmentColliders[segmentIndex].RemoveFromColliderList();
         mRemovedSegmentBits = mRemovedSegmentBits | (u8) (1 << mContactSegmentIndex);
-        func_02022220(mSegmentPositions[mContactSegmentIndex]);
+        CreateEmitters121And122At(mSegmentPositions[mContactSegmentIndex]);
         StartSoundId(SE_EMY_KAME_KERU, &mSegmentPositions[mContactSegmentIndex]);
     } else {
         ReactiveObject::ReactToPlayerAttack();
@@ -594,7 +594,7 @@ void Gesso::ReactToProjectile() {
         }
         mSegmentColliders[mContactSegmentIndex].RemoveFromColliderList();
         mRemovedSegmentBits = mRemovedSegmentBits | (u8) (1 << mContactSegmentIndex);
-        func_02022220(mSegmentPositions[mContactSegmentIndex]);
+        CreateEmitters121And122At(mSegmentPositions[mContactSegmentIndex]);
         StartSoundId(SE_EMY_KAME_KERU, &mSegmentPositions[mContactSegmentIndex]);
     } else {
         ReactiveObject::ReactToProjectile();
@@ -606,7 +606,7 @@ void Gesso::ReactToPowerThreeContact() {
     if (segmentIndex != 0) {
         mSegmentColliders[segmentIndex].RemoveFromColliderList();
         mRemovedSegmentBits = mRemovedSegmentBits | (u8) (1 << mContactSegmentIndex);
-        func_02022220(mSegmentPositions[mContactSegmentIndex]);
+        CreateEmitters121And122At(mSegmentPositions[mContactSegmentIndex]);
         StartSoundId(SE_EMY_KAME_KERU, &mSegmentPositions[mContactSegmentIndex]);
     } else {
         ReactiveObject::ReactToPowerThreeContact();
@@ -618,7 +618,7 @@ void Gesso::func_v47() {
     if (segmentIndex != 0) {
         mSegmentColliders[segmentIndex].RemoveFromColliderList();
         mRemovedSegmentBits = mRemovedSegmentBits | (u8) (1 << mContactSegmentIndex);
-        func_02022220(mSegmentPositions[mContactSegmentIndex]);
+        CreateEmitters121And122At(mSegmentPositions[mContactSegmentIndex]);
         StartSoundId(SE_EMY_KAME_KERU, &mSegmentPositions[mContactSegmentIndex]);
     } else {
         ReactiveObject::func_v47();

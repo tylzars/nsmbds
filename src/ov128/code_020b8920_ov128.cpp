@@ -486,7 +486,7 @@ s32 ValueTableScene::TryPassExecuteGate() {
     if (EndFadeProcess::TryPassExecuteGate() == 0) {
         return 0;
     }
-    if (data_0208b614->IsFadeClear() != 0) {
+    if (gLastSetObjectFade->IsFadeClear() != 0) {
         if (func_0200a4c8(0, 8) != 0 || func_0200a4c8(0, 4) != 0 || func_0200a4c8(0, 1) != 0 ||
             func_0200a4c8(0, 2) != 0) {
             if (GetOpenCount() != 0) {
@@ -511,7 +511,7 @@ s32 ValueTableScene::TryPassExecuteGate() {
     }
     AdvanceParticlePool();
     if (mIsFadeClearSkipped == 0) {
-        if (data_0208b614->IsFadeClear() == 0) {
+        if (gLastSetObjectFade->IsFadeClear() == 0) {
             return 0;
         }
     }

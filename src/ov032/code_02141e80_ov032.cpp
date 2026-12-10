@@ -387,7 +387,7 @@ BOOL VPakkun::AdvanceBurstAndRequestEnd(s32 a) {
         Vector *centerOffset = &mCenterOffset;
         burstPos.x = burstPos.x + centerOffset->x;
         burstPos.y = burstPos.y + centerOffset->y;
-        func_02022220(burstPos);
+        CreateEmitters121And122At(burstPos);
         mCollider.RemoveFromColliderList();
         mUnk_4dc.RemoveFromColliderList();
         RequestEndAndAdjustEntry(1);

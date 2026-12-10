@@ -111,7 +111,7 @@ s32 HubScreen::AdvanceOnExecute() {
     }
     switch (mState) {
         case 0:
-            if (data_0208b614->IsFadeClear() != 0) {
+            if (gLastSetObjectFade->IsFadeClear() != 0) {
                 mButtonDelayTimer = 18;
                 mState = 1;
             }

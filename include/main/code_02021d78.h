@@ -19,7 +19,7 @@ void *CreateSecondEmitterAt(u32 a, Vector &b);
 void func_020221b4(Vector &a);
 void func_020221d8(Vector &a);
 void func_020221fc(Vector &a);
-void func_02022220(Vector &a);
+void CreateEmitters121And122At(Vector &a);
 void func_02022244(Vector &a);
 void func_02022274(s32 a, s32 b, s32 c);
 void func_020222ec(s32 a, s32 b, s32 c);

@@ -432,9 +432,9 @@ s32 MultiFallOutScene::TryContinueFrameStart() {
     if (LiveScene::TryContinueFrameStart() == 0) {
         return 0;
     }
-    if (data_0208b614->IsFadeClear() != 0) {
+    if (gLastSetObjectFade->IsFadeClear() != 0) {
         gIsFrameStartBlockedByFade = 0;
-    } else if (data_0208b614->IsFading() != 0) {
+    } else if (gLastSetObjectFade->IsFading() != 0) {
         gIsFrameStartBlockedByFade = 1;
     }
     if (gIsFrameStartBlockedByFade != 0) {
