@@ -61,7 +61,7 @@ public:
     void RemoveFromColliderList();
     void AddToColliderList();
     void ResetContactsKeepPrevBits();
-    void func_ov000_020a4758(s16 b, s32 c, s32 d);
+    void SetRotatedOffset(s16 b, s32 c, s32 d);
     void SetupCollider(WorldObject *b, const ColliderParams *c, u8 d);
     void ClearListLinks();
     static void ResolveSlotObjectContact(Collider *self, Collider *otherCollider);

@@ -26,6 +26,6 @@ extern s32 data_ov000_020cc0f0[2];
 u8 GetGoalCount(void);
 
 extern "C" {
-void func_ov000_020bf150(s32 a);
+void CreatePickedProcessByCoinsAndSound(s32 slotIndex);
 }
 void func_ov000_020bffdc(s32 a, u32 b);

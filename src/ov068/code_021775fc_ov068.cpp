@@ -150,10 +150,10 @@ BOOL TogeMetBody::func_ov068_02177cb0(s32 a) {
         mTogeMetBodyNsbmdAndMetNsbca.mFrameIndexCounter.AdvanceFrame();
         if (mUnk_7bc != 0) {
             mRotation.mAngleX = FX_Atan2Idx(mUnk_4b4[mUnk_7bb].mY - mUnk_4a4.y, mUnk_4b4[mUnk_7bb].mX - mUnk_4a4.x);
-            mCollider.func_ov000_020a4758(mRotation.mAngleX, 0, 0x8000);
+            mCollider.SetRotatedOffset(mRotation.mAngleX, 0, 0x8000);
         } else {
             mRotation.mAngleX = FX_Atan2Idx(mUnk_4b4[mUnk_7bb].mY - mUnk_4a4.y, mUnk_4a4.x - mUnk_4b4[mUnk_7bb].mX);
-            mCollider.func_ov000_020a4758(-mRotation.mAngleX, 0, 0x8000);
+            mCollider.SetRotatedOffset(-mRotation.mAngleX, 0, 0x8000);
         }
         mBoundsOffset.mX = mCollider.mParams.mOffsetX >> 12;
         mBoundsOffset.mY = mCollider.mParams.mOffsetY >> 12;

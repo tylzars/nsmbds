@@ -874,51 +874,51 @@ void SubScreenPanel::RefreshDigitsAndCollectibleScales(s32 b) {
     }
 }
 
-void func_ov000_020bf150(s32 a) {
-    s32 v2;
-    s32 v3;
-    const s32 *v4;
+void CreatePickedProcessByCoinsAndSound(s32 slotIndex) {
+    s32 coinDifference;
+    s32 roll;
+    const s32 *thresholds;
     s32 i;
-    Vector *p;
-    p = &GetObjectBySlot(a)->mPos;
-    Vector v5(*p);
-    Vector v6(0, 0, 0);
-    v6.x = v5.x & data_02085aa4;
-    v6.y = -0x2000 - gViewTop[a];
-    i = a ^ 1;
-    v2 = (s32) GetCollectedCoinCount(a) - (s32) GetCollectedCoinCount(i);
-    if (v2 < 0) {
-        v2 = -v2;
+    Vector *slotPosPtr;
+    slotPosPtr = &GetObjectBySlot(slotIndex)->mPos;
+    Vector slotPos(*slotPosPtr);
+    Vector createPos(0, 0, 0);
+    createPos.x = slotPos.x & data_02085aa4;
+    createPos.y = -0x2000 - gViewTop[slotIndex];
+    i = slotIndex ^ 1;
+    coinDifference = (s32) GetCollectedCoinCount(slotIndex) - (s32) GetCollectedCoinCount(i);
+    if (coinDifference < 0) {
+        coinDifference = -coinDifference;
     }
-    if ((s32) GetCollectedCoinCount(a) == (s32) GetCollectedCoinCount(i)) {
-        v4 = data_ov000_020c2dd4;
-    } else if ((s32) GetCollectedCoinCount(a) > (s32) GetCollectedCoinCount(i)) {
+    if ((s32) GetCollectedCoinCount(slotIndex) == (s32) GetCollectedCoinCount(i)) {
+        thresholds = data_ov000_020c2dd4;
+    } else if ((s32) GetCollectedCoinCount(slotIndex) > (s32) GetCollectedCoinCount(i)) {
         switch (GetGoalCount()) {
             case 3:
-                v4 = data_ov000_020c2e08;
-                if (v2 >= 2) {
-                    v4 += 6;
+                thresholds = data_ov000_020c2e08;
+                if (coinDifference >= 2) {
+                    thresholds += 6;
                 }
                 break;
 
             case 5:
-                v4 = data_ov000_020c2e68;
-                if (v2 >= 2) {
-                    if (v2 == 2) {
-                        v4 += 6;
+                thresholds = data_ov000_020c2e68;
+                if (coinDifference >= 2) {
+                    if (coinDifference == 2) {
+                        thresholds += 6;
                     } else {
-                        v4 += 12;
+                        thresholds += 12;
                     }
                 }
                 break;
 
             case 10:
-                v4 = data_ov000_020c2eb0;
-                if (v2 >= 3) {
-                    if (v2 <= 4) {
-                        v4 += 6;
+                thresholds = data_ov000_020c2eb0;
+                if (coinDifference >= 3) {
+                    if (coinDifference <= 4) {
+                        thresholds += 6;
                     } else {
-                        v4 += 12;
+                        thresholds += 12;
                     }
                 }
                 break;
@@ -927,38 +927,38 @@ void func_ov000_020bf150(s32 a) {
     } else {
         switch (GetGoalCount()) {
             case 3:
-                v4 = data_ov000_020c2e38;
-                if (v2 >= 2) {
-                    v4 += 6;
+                thresholds = data_ov000_020c2e38;
+                if (coinDifference >= 2) {
+                    thresholds += 6;
                 }
                 break;
 
             case 5:
-                v4 = data_ov000_020c2ef8;
-                if (v2 >= 2) {
-                    if (v2 == 2) {
-                        v4 += 6;
+                thresholds = data_ov000_020c2ef8;
+                if (coinDifference >= 2) {
+                    if (coinDifference == 2) {
+                        thresholds += 6;
                     } else {
-                        v4 += 12;
+                        thresholds += 12;
                     }
                 }
                 break;
 
             case 10:
-                v4 = data_ov000_020c2f40;
-                if (v2 >= 3) {
-                    if (v2 <= 4) {
-                        v4 += 6;
+                thresholds = data_ov000_020c2f40;
+                if (coinDifference >= 3) {
+                    if (coinDifference <= 4) {
+                        thresholds += 6;
                     } else {
-                        v4 += 12;
+                        thresholds += 12;
                     }
                 }
                 break;
         }
     }
-    v3 = (AdvanceRandomAndSetCaller() & 0x7fff) << 4 >> 15;
+    roll = (AdvanceRandomAndSetCaller() & 0x7fff) << 4 >> 15;
     for (i = 0; i < 6; i++) {
-        if (v3 < v4[i]) {
+        if (roll < thresholds[i]) {
             break;
         }
     }
@@ -968,7 +968,7 @@ void func_ov000_020bf150(s32 a) {
             i = 4;
         }
     }
-    CreateWithStartValues(data_ov000_020c2d7c[i], data_ov000_020c2dbc[i] | (a & 1) << 16, &v6, 0, 0, 0);
+    CreateWithStartValues(data_ov000_020c2d7c[i], data_ov000_020c2dbc[i] | (slotIndex & 1) << 16, &createPos, 0, 0, 0);
     StartSoundId(SE_SYS_STOCK_ITEM_USE, 0);
 }
 
@@ -979,7 +979,7 @@ void SubScreenPanel::DrawPanel(s32 b) {
     DrawBoxAndContent(b);
     func_ov000_020beef0();
     if (data_02085a9c != 12 && data_02085a9c != 16 && (data_02085acc & 0x20) == 0) {
-        func_ov000_020becc4();
+        DrawAndAdvanceProgressMarkers();
     }
     DrawLivesDigits();
     DrawScoreDigits();
@@ -1000,34 +1000,35 @@ void SubScreenPanel::func_ov000_020beef0() {
     }
 }
 
-void SubScreenPanel::func_ov000_020becc4() {
-    s32 v2;
-    s32 v1;
-    s32 v4;
+void SubScreenPanel::DrawAndAdvanceProgressMarkers() {
+    s32 markerMask;
+    s32 slotMarkerX;
+    s32 savedMarkerX;
 
-    v2 = -1;
+    markerMask = -1;
     if (gSlotProgress[0] < 0) {
-        v1 = data_ov000_020cc0f0[0] * 212 / 4096;
-        v2 = 24;
+        slotMarkerX = data_ov000_020cc0f0[0] * 212 / 4096;
+        markerMask = 24;
     } else {
-        v1 = gSlotProgress[0] * 212 / 4096;
+        slotMarkerX = gSlotProgress[0] * 212 / 4096;
     }
     if (IsDeathStarted(0) == 1) {
-        v2 = 4;
+        markerMask = 4;
     }
-    if (v1 > 212) {
-        v1 = 212;
+    if (slotMarkerX > 212) {
+        slotMarkerX = 212;
     }
-    if ((v2 & data_02088bd4) != 0) {
-        func_0200419c(7, data_ov000_020ca104[data_02085a50], 0, 0, 0, 0, 0, 0, 0, v1 - gSubBgScrollHorizontal, 6);
+    if ((markerMask & data_02088bd4) != 0) {
+        func_0200419c(7, data_ov000_020ca104[data_02085a50], 0, 0, 0, 0, 0, 0, 0, slotMarkerX - gSubBgScrollHorizontal,
+                      6);
     }
     if (IsRememberedCourseCurrent() == 0) {
         return;
     }
-    v4 = (s32) (data_02085ab8 * 212) / 4096;
+    savedMarkerX = (s32) (data_02085ab8 * 212) / 4096;
     switch (mUnk_73) {
         case 2:
-            func_0200419c(8, &data_ov054_0216f164, 0, 0, 0, 0, 0, 0, 0, v4 - gSubBgScrollHorizontal, 4);
+            func_0200419c(8, &data_ov054_0216f164, 0, 0, 0, 0, 0, 0, 0, savedMarkerX - gSubBgScrollHorizontal, 4);
             break;
         case 0:
             if (data_ov000_020cc0d4 == 0) {
@@ -1040,7 +1041,7 @@ void SubScreenPanel::func_ov000_020becc4() {
             mUnk_74 = 0;
             break;
         case 1:
-            func_0200419c(8, &data_ov054_0216f164, 0, 0, 0, 0, 0, 0, 0, v4 - gSubBgScrollHorizontal, mUnk_0c);
+            func_0200419c(8, &data_ov054_0216f164, 0, 0, 0, 0, 0, 0, 0, savedMarkerX - gSubBgScrollHorizontal, mUnk_0c);
             if (((Unk020bde4cA *) this)->func_ov000_020bde4c() != 0) {
                 mUnk_73 = 2;
                 data_ov000_020cc0d4 = 0;
@@ -1211,7 +1212,7 @@ void SubScreenPanel::DrawButton(s32 b) {
                   mButtonOffset[b].mUnk_04 >> 12);
 }
 
-s32 func_ov000_020be490(void) {
+s32 ComputeSavedProgressX(void) {
     return data_0208588c[1]->mEntries[8].mX + (s32) (data_02085ab8 * 212) / 4096;
 }
 

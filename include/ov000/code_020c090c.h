@@ -47,7 +47,7 @@ struct SubScreenPanel {
     void DrawCollectiblesAndStartPulses();
     void DrawScoreDigits();
     void DrawLivesDigits();
-    void func_ov000_020becc4();
+    void DrawAndAdvanceProgressMarkers();
     void func_ov000_020beef0();
     void DrawPanel(s32 b);
     void RefreshDigitsAndCollectibleScales(s32 b);

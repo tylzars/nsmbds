@@ -42,10 +42,10 @@ void Collider::SetupCollider(WorldObject *b, const ColliderParams *c, u8 d) {
     mDisabledBits = 0;
 }
 
-void Collider::func_ov000_020a4758(s16 b, s32 c, s32 d) {
-    PlaneVector e = func_0200b2ac(c, d, b);
-    mParams.mOffsetX = e.mX;
-    mParams.mOffsetY = e.mY;
+void Collider::SetRotatedOffset(s16 angle, s32 vectorX, s32 vectorY) {
+    PlaneVector rotated = func_0200b2ac(vectorX, vectorY, angle);
+    mParams.mOffsetX = rotated.mX;
+    mParams.mOffsetY = rotated.mY;
 }
 
 void Collider::ResetContactsKeepPrevBits() {
@@ -200,11 +200,11 @@ BOOL IsCenterDistanceWithinSizes(Collider *a, Collider *b) {
     return FALSE;
 }
 
-BOOL func_ov000_020a4328(s32 a, s32 b, s32 c, s32 d) {
-    if (a < c) {
+BOOL IsSpanWithinSpan(s32 firstStart, s32 firstEnd, s32 secondStart, s32 secondEnd) {
+    if (firstStart < secondStart) {
         return FALSE;
     }
-    return b <= d;
+    return firstEnd <= secondEnd;
 }
 
 s32 func_ov000_020a427c(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f) {
@@ -269,7 +269,7 @@ BOOL DoesXSlopeOverlapBox(Collider *a, Collider *b) {
             return 0;
         }
     }
-    if (!func_ov000_020a4328(l, m, s, t)) {
+    if (!IsSpanWithinSpan(l, m, s, t)) {
         if (func_ov000_020a427c(l, o, m, n, s, p) != 2) {
             if (func_ov000_020a427c(l, o, m, n, t, p) != 2) {
                 return 0;
@@ -284,11 +284,11 @@ BOOL DoesXSlopeOverlapBox(Collider *a, Collider *b) {
     return 1;
 }
 
-BOOL func_ov000_020a4088(s32 a, s32 b, s32 c, s32 d) {
-    if (a > c) {
+BOOL IsDescendingSpanWithinSpan(s32 firstStart, s32 firstEnd, s32 secondStart, s32 secondEnd) {
+    if (firstStart > secondStart) {
         return FALSE;
     }
-    return b >= d;
+    return firstEnd >= secondEnd;
 }
 
 s32 func_ov000_020a3fdc(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f) {
@@ -353,7 +353,7 @@ BOOL DoesYSlopeOverlapBox(Collider *a, Collider *b) {
             return 0;
         }
     }
-    if (!func_ov000_020a4088(m, p, s, u)) {
+    if (!IsDescendingSpanWithinSpan(m, p, s, u)) {
         if (func_ov000_020a3fdc(o, m, n, p, l, s) != 1) {
             if (func_ov000_020a3fdc(o, m, n, p, l, u) != 1) {
                 return 0;

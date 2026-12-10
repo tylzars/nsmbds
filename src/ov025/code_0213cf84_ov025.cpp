@@ -446,7 +446,7 @@ BOOL Pukupuku::AdvanceCrawl() {
                 mUnk_d3a = 1;
             }
             ApproachTargetAngleByDivisor(&mRotation.mAngleX, (s16) v1, 8, 0x2000, 0x100);
-            mCollider.func_ov000_020a4758(mRotation.mAngleX, 0, 0x8000);
+            mCollider.SetRotatedOffset(mRotation.mAngleX, 0, 0x8000);
         } else {
             if (mMainTileContact.AdvanceCrawl() != 0) {
                 mUnk_d3a = 0;

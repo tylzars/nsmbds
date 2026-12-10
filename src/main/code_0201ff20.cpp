@@ -60,7 +60,7 @@ BOOL TryAddCoin(s32 slotIndex) {
         if (gCoinCounts[slotIndex] != 7) {
             gCoinCounts[slotIndex]++;
         } else {
-            func_ov000_020bf150(slotIndex);
+            CreatePickedProcessByCoinsAndSound(slotIndex);
             gCoinCounts[slotIndex] = 0;
         }
     } else {

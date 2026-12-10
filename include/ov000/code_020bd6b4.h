@@ -45,4 +45,4 @@ extern UnkStruct_020030d8 data_ov000_020cc14c[2];
 extern u8 gWinsBySlot[2];
 
 void UploadSubObjPalettes(void *a);
-s32 func_ov000_020be490(void);
+s32 ComputeSavedProgressX(void);

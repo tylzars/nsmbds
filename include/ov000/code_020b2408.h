@@ -304,7 +304,7 @@ public:
     u16 func_ov000_020aff70(u16 b, u16 c, u16 d);
     u16 *GetBg2ScreenEntryPtr(u16 b, u16 c);
     void LoadTileMap();
-    void func_ov000_020b04c4();
+    void CopyTilePageIndicesLeftToRight();
     void LoadTileFlagTable();
     void FillBg3AndBg2Screens();
 

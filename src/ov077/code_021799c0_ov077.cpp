@@ -698,7 +698,7 @@ BOOL Wakaba::AdvanceCrawl() {
                     mRotation.mAngleZ = FX_Atan2Idx(mCrawlPos.y - mCrawlPath[mPathAngleIndex].mY,
                                                     mCrawlPos.x - mCrawlPath[mPathAngleIndex].mX);
                 }
-                mCollider.func_ov000_020a4758(mRotation.mAngleZ, 0, 0x8000);
+                mCollider.SetRotatedOffset(mRotation.mAngleZ, 0, 0x8000);
                 if (mSurfaceAngle == mRotation.mAngleZ) {
                     mAlignedFrames = mAlignedFrames + 1;
                     if (mAlignedFrames >= 26) {
@@ -831,7 +831,7 @@ BOOL Wakaba::AdvanceCrawl() {
                                                     mCrawlPos.x - mCrawlPath[mPathAngleIndex].mX);
                 }
                 mStraightAngle = mRotation.mAngleZ;
-                mCollider.func_ov000_020a4758(mRotation.mAngleZ, 0, 0x8000);
+                mCollider.SetRotatedOffset(mRotation.mAngleZ, 0, 0x8000);
                 if ((mRotation.mAngleZ & 0xfff) == 0) {
                     mSurfaceAngle = cornerSlopeAngle;
                     mStep = 0;

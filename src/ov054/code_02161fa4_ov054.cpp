@@ -72,7 +72,7 @@ BOOL CheckpointFlagFlight::AdvanceFlight() {
             Vector v4 = func_ov011_0212bbdc(player);
             mViewPos.y = v4.y + 0x8000 + gViewTop[0];
         }
-        target.x = func_ov000_020be490() << 12;
+        target.x = ComputeSavedProgressX() << 12;
         target.y = -(gViewHeight[0] + 0x20000);
         target.z = 0x200000;
         mPath.StartPath(&target, &mViewPos, 0x60000, 0x40);

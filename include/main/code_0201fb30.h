@@ -27,7 +27,7 @@ extern "C" {
 void ResetPathProgress(void);
 void RefreshPathLengths(void);
 void RefreshPathOffsetsAndTotal(void);
-void func_ov000_020bf150(s32 a);
+void CreatePickedProcessByCoinsAndSound(s32 slotIndex);
 s32 AddGaugeValueClamped(s32 slotIndex, s32 amount);
 s32 _u32_div_f(s32 a, s32 b);
 void SetCoinCount(s32 a, u32 b);
