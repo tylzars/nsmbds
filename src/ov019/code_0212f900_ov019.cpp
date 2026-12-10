@@ -1786,7 +1786,7 @@ s32 Chorotank::DrawObject() {
         b.mAngleX = mRotation.mAngleX;
         b.mAngleY = mRotation.mAngleY;
         b.mAngleZ = mRotation.mAngleZ;
-        func_ov000_020a04c0(&a, &b, 1);
+        CallWrapPositionFunc(&a, &b, 1);
         func_02044814(&data_0208b6e8, a.x, a.y, a.z);
         ConcatRotationsYXZ(&data_0208b6e8, b.mAngleX, b.mAngleY, b.mAngleZ);
         mTireModel.mDrawMatrix = data_0208b6e8;
@@ -1805,7 +1805,7 @@ s32 Chorotank::DrawObject() {
             b.mAngleX = mBodyRotations[i].mAngleX;
             b.mAngleY = mBodyRotations[i].mAngleY;
             b.mAngleZ = mBodyRotations[i].mAngleZ;
-            func_ov000_020a04c0(&a, &b, 1);
+            CallWrapPositionFunc(&a, &b, 1);
             func_02044814(&data_0208b6e8, a.x, a.y, a.z);
             ConcatRotationsYXZ(&data_0208b6e8, b.mAngleX, b.mAngleY, b.mAngleZ);
             mBodyModels[i].mDrawMatrix = data_0208b6e8;
@@ -1823,7 +1823,7 @@ s32 Chorotank::DrawObject() {
         b.mAngleX = mChoropuRotation.mAngleX;
         b.mAngleY = mChoropuRotation.mAngleY;
         b.mAngleZ = mChoropuRotation.mAngleZ;
-        func_ov000_020a04c0(&a, &b, 1);
+        CallWrapPositionFunc(&a, &b, 1);
         func_02044814(&data_0208b6e8, a.x, a.y, a.z);
         ConcatRotationsYXZ(&data_0208b6e8, b.mAngleX, b.mAngleY, b.mAngleZ);
         mChoropuModel.mDrawMatrix = data_0208b6e8;
@@ -1843,7 +1843,7 @@ s32 Chorotank::DrawObject() {
     b.mAngleX = mRotation.mAngleX;
     b.mAngleY = mRotation.mAngleY;
     b.mAngleZ = mRotation.mAngleZ;
-    func_ov000_020a04c0(&a, &b, 1);
+    CallWrapPositionFunc(&a, &b, 1);
     func_02044814(&data_0208b6e8, a.x, a.y, a.z);
     ConcatRotationsYXZ(&data_0208b6e8, b.mAngleX, b.mAngleY, b.mAngleZ);
     mTireModel.mDrawMatrix = data_0208b6e8;
@@ -1870,7 +1870,7 @@ s32 Chorotank::DrawObject() {
             b.mAngleX = mBodyRotations[i].mAngleX;
             b.mAngleY = mBodyRotations[i].mAngleY;
             b.mAngleZ = mBodyRotations[i].mAngleZ;
-            func_ov000_020a04c0(&a, &b, 1);
+            CallWrapPositionFunc(&a, &b, 1);
             func_02044814(&data_0208b6e8, a.x, a.y, a.z);
             ConcatRotationsYXZ(&data_0208b6e8, b.mAngleX, b.mAngleY, b.mAngleZ);
             mBodyModels[i].mDrawMatrix = data_0208b6e8;
@@ -1906,7 +1906,7 @@ s32 Chorotank::DrawObject() {
     b.mAngleX = mChoropuRotation.mAngleX;
     b.mAngleY = mChoropuRotation.mAngleY;
     b.mAngleZ = mChoropuRotation.mAngleZ;
-    func_ov000_020a04c0(&a, &b, 1);
+    CallWrapPositionFunc(&a, &b, 1);
     func_02044814(&data_0208b6e8, a.x, a.y, a.z);
     ConcatRotationsYXZ(&data_0208b6e8, b.mAngleX, b.mAngleY, b.mAngleZ);
     mChoropuModel.mDrawMatrix = data_0208b6e8;
@@ -2160,7 +2160,7 @@ void Chorotank::ReactToBlueShellSlide() {
 }
 
 void ResolveBodyTopContact(Chorotank *a, SlotPlayer *b) {
-    if ((u8) (data_ov000_020ca850 & 4)) {
+    if ((u8) (gExecuteBlockedMask & 4)) {
         return;
     }
     if (data_ov000_020ca8d0 & 1) {
@@ -2195,7 +2195,7 @@ void ResolveBodyTopContact(Chorotank *a, SlotPlayer *b) {
 }
 
 void ExplodeBombheiOnContact(Chorotank *a, SlotPlayer *b) {
-    if ((u8) (data_ov000_020ca850 & 4)) {
+    if ((u8) (gExecuteBlockedMask & 4)) {
         return;
     }
     if (data_ov000_020ca8d0 & 1) {
@@ -2214,7 +2214,7 @@ void ExplodeBombheiOnContact(Chorotank *a, SlotPlayer *b) {
 }
 
 void ResolveTireContact(Chorotank *a, SlotPlayer *b) {
-    if ((u8) (data_ov000_020ca850 & 4)) {
+    if ((u8) (gExecuteBlockedMask & 4)) {
         return;
     }
     if (data_ov000_020ca8d0 & 1) {
@@ -2251,7 +2251,7 @@ void ResolveTireContact(Chorotank *a, SlotPlayer *b) {
 }
 
 void ResolveFirstBodyContact(Chorotank *a, SlotPlayer *b) {
-    if ((u8) (data_ov000_020ca850 & 4)) {
+    if ((u8) (gExecuteBlockedMask & 4)) {
         return;
     }
     if (data_ov000_020ca8d0 & 1) {
@@ -2292,7 +2292,7 @@ void ResolveFirstBodyContact(Chorotank *a, SlotPlayer *b) {
 }
 
 void ResolveSecondBodyContact(Chorotank *a, SlotPlayer *b) {
-    if ((u8) (data_ov000_020ca850 & 4)) {
+    if ((u8) (gExecuteBlockedMask & 4)) {
         return;
     }
     if (data_ov000_020ca8d0 & 1) {
@@ -2333,7 +2333,7 @@ void ResolveSecondBodyContact(Chorotank *a, SlotPlayer *b) {
 }
 
 void ResolveThirdBodyContact(Chorotank *a, SlotPlayer *b) {
-    if ((u8) (data_ov000_020ca850 & 4)) {
+    if ((u8) (gExecuteBlockedMask & 4)) {
         return;
     }
     if (data_ov000_020ca8d0 & 1) {
@@ -2374,7 +2374,7 @@ void ResolveThirdBodyContact(Chorotank *a, SlotPlayer *b) {
 }
 
 void ResolveFirstShotColliderContact(Chorotank *a, SlotPlayer *b) {
-    if ((u8) (data_ov000_020ca850 & 4)) {
+    if ((u8) (gExecuteBlockedMask & 4)) {
         return;
     }
     if (data_ov000_020ca8d0 & 1) {
@@ -2425,7 +2425,7 @@ void ResolveFirstShotColliderContact(Chorotank *a, SlotPlayer *b) {
 }
 
 void ResolveSecondShotColliderContact(Chorotank *a, SlotPlayer *b) {
-    if ((u8) (data_ov000_020ca850 & 4)) {
+    if ((u8) (gExecuteBlockedMask & 4)) {
         return;
     }
     if (data_ov000_020ca8d0 & 1) {
@@ -2466,7 +2466,7 @@ void ResolveSecondShotColliderContact(Chorotank *a, SlotPlayer *b) {
 }
 
 void ResolveThirdShotColliderContact(Chorotank *a, SlotPlayer *b) {
-    if ((u8) (data_ov000_020ca850 & 4)) {
+    if ((u8) (gExecuteBlockedMask & 4)) {
         return;
     }
     if (data_ov000_020ca8d0 & 1) {

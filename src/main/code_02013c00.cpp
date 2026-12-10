@@ -39,8 +39,8 @@ void ScreenTransition::DrawShapeModel(s32 shapeIndex, s32 *scaleAndLevel, s32 di
     Vector position;
     Vector scale;
     s16 h;
-    s32 scaleFactor = data_ov000_020caa3c;
-    WorldObject *p = data_ov000_020caa38;
+    s32 scaleFactor = gCameraZoom;
+    WorldObject *p = gCameraObject;
     s32 currentSlot;
 
     scale.x = (s32) (((s64) scaleAndLevel[0] * scaleFactor + 0x800) >> 12);
@@ -58,7 +58,7 @@ void ScreenTransition::DrawShapeModel(s32 shapeIndex, s32 *scaleAndLevel, s32 di
             position.y = (0x1000 - scaleAndLevel[2]) * -0x100 - 0x60000;
             h = -0x8000;
         }
-        data_0208b6e8 = data_ov000_020caa54;
+        data_0208b6e8 = gCameraRotationMatrix;
         MTX_MultVec43(&position, &data_0208b6e8, &position);
         func_02013c00_inline(&position, p);
     } else if (placementKind == 0) {
@@ -72,7 +72,7 @@ void ScreenTransition::DrawShapeModel(s32 shapeIndex, s32 *scaleAndLevel, s32 di
         } else {
             position.y = t.y + 0x198000;
         }
-        data_0208b6e8 = data_ov000_020caa54;
+        data_0208b6e8 = gCameraRotationMatrix;
         position.z = 0x3f0000;
         MTX_MultVec43(&position, &data_0208b6e8, &position);
         func_02013c00_inline(&position, p);
@@ -101,7 +101,7 @@ void ScreenTransition::DrawShapeModel(s32 shapeIndex, s32 *scaleAndLevel, s32 di
                 position.y = 0xd8000 - y;
             }
         }
-        data_0208b6e8 = data_ov000_020caa54;
+        data_0208b6e8 = gCameraRotationMatrix;
         position.z = 0x3f0000;
         MTX_MultVec43(&position, &data_0208b6e8, &position);
         func_02013c00_inline(&position, p);
@@ -111,7 +111,7 @@ void ScreenTransition::DrawShapeModel(s32 shapeIndex, s32 *scaleAndLevel, s32 di
         position.x = t.x - 0x90000;
         position.y = t.y + 0x78000;
         position.z = 0x3f0000;
-        data_0208b6e8 = data_ov000_020caa54;
+        data_0208b6e8 = gCameraRotationMatrix;
         MTX_MultVec43(&position, &data_0208b6e8, &position);
         func_02013c00_inline(&position, p);
     }
@@ -120,7 +120,7 @@ void ScreenTransition::DrawShapeModel(s32 shapeIndex, s32 *scaleAndLevel, s32 di
         position.y += gViewHeight[currentSlot] / 2;
     }
     func_02044814(&data_0208b6e8, position.x, position.y, position.z);
-    MTX_Concat43(&data_ov000_020caa54, &data_0208b6e8, &data_0208b6e8);
+    MTX_Concat43(&gCameraRotationMatrix, &data_0208b6e8, &data_0208b6e8);
     func_0204485c(&data_0208b6e8, h);
     mShapeModels[shapeIndex].mDrawMatrix = data_0208b6e8;
     NNS_G3dMdlSetMdlDiffAll(mShapeModels[shapeIndex].mModelResource, diffuse);

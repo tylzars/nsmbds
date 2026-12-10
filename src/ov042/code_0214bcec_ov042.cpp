@@ -773,7 +773,7 @@ s32 Bombhei::DrawObject() {
     if (IsCurrentFuncEqual(&mCurrentFunc, GetExplodeAndBreakTilesFunc())) {
         return 1;
     }
-    func_ov000_020a04c0(&drawPosition, &drawAngles, 1);
+    CallWrapPositionFunc(&drawPosition, &drawAngles, 1);
     RefreshDrawScale();
     func_02044814(&data_0208b6e8, drawPosition.x, drawPosition.y, drawPosition.z);
     func_02044888(&data_0208b6e8, drawAngles.mAngleY);
@@ -914,7 +914,7 @@ void ResolveMovingContact(Collider *ownCollider, Collider *otherCollider) {
     bomb->mOtherContactPoint.mY = otherPointPtr->mY;
     if (other->mGroup == WORLD_OBJECT_GROUP_REACTIVE_OBJECT) {
         if ((otherCollider->mParams.mSecondCategoryMask & 0x400) == 0) {
-            u8 colliderBit = ownCollider->mUnk_a5 & 1;
+            u8 colliderBit = ownCollider->mSecondMismatchBits & 1;
             if (colliderBit == 0) {
                 return;
             }
@@ -991,7 +991,7 @@ void ResolveSlidingContact(Collider *ownCollider, Collider *otherCollider) {
     bomb->mOtherContactPoint.mY = otherPointPtr->mY;
     if (other->mGroup == WORLD_OBJECT_GROUP_REACTIVE_OBJECT) {
         if ((otherCollider->mParams.mSecondCategoryMask & 0x400) == 0) {
-            u8 colliderBit = ownCollider->mUnk_a5 & 1;
+            u8 colliderBit = ownCollider->mSecondMismatchBits & 1;
             if (colliderBit == 0) {
                 return;
             }

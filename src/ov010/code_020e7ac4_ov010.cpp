@@ -40,7 +40,7 @@ void IHanmmerKindModel::DrawProjectileModel(s32 projectileAddress) {
     drawPos.y = posAddress->y;
     drawPos.z = posAddress->z;
     Rotation drawRotation(projectile->mRotation);
-    func_ov000_020a04c0(&drawPos, &drawRotation, 1);
+    CallWrapPositionFunc(&drawPos, &drawRotation, 1);
     func_02044814(&data_0208b6e8, drawPos.x, drawPos.y, drawPos.z);
     func_02044888(&data_0208b6e8, drawRotation.mAngleY);
     func_020448b4(&data_0208b6e8, drawRotation.mAngleX);
@@ -98,7 +98,7 @@ BOOL ModelProjectile::AdvanceSecondKind() {
 BOOL ModelProjectile::ApplySecondKindContact() {
     Collider *collider = &gModelProjectileCollider;
     collider->ResetContactsKeepPrevBits();
-    if ((collider->func_ov000_020a445c(&mPos, &gSecondKindColliderParams, 0, 0) & 1) != 0) {
+    if ((collider->RecordContactsAtPosition(&mPos, &gSecondKindColliderParams, 0, 0) & 1) != 0) {
         SlotPlayer *object = GetContactSlotPlayer(collider);
         if (IsColliderOffViewTop(mPos.y, collider, collider->mContactSlot) != 0) {
             return 0;

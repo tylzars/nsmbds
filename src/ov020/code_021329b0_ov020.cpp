@@ -97,7 +97,7 @@ s32 StraightQuadPlatform::DrawObject() {
     static Vector v1(0, 0, 0);
     NNS_G3dGeFlushBuffer();
     Vector v2(mPos);
-    func_ov000_020a04c0(&v2, 0, 1);
+    CallWrapPositionFunc(&v2, 0, 1);
     v2.x = v2.x & -0x1000;
     v2.y = v2.y & -0x1000;
     G3_LoadMtx43(&data_02085b20);

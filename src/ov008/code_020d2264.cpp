@@ -3170,7 +3170,7 @@ void WorldMap::DrawWindow(s32 a) {
     Vector v1;
     Vector v2;
     s32 b;
-    WorldObject *v4 = data_ov000_020caa38;
+    WorldObject *v4 = gCameraObject;
     v1.x = 0;
     v1.y = 0;
     v1.z = -0x10000;
@@ -3180,7 +3180,7 @@ void WorldMap::DrawWindow(s32 a) {
     v2.z = 0x1000;
     MtxFx43 *matrix;
     matrix = &data_0208b6e8;
-    *matrix = data_ov000_020caa54;
+    *matrix = gCameraRotationMatrix;
     u32 d;
     MTX_MultVec43(&v1, matrix, &v1);
     func_ov008_020d2264_inline(&v1, v4);

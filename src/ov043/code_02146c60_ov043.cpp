@@ -491,7 +491,7 @@ s32 UnkStruct_02148b1c::DrawObject() {
     Vector v1(mPos);
     Rotation v2 = mRotation;
     if (mPotHidden == 0) {
-        func_ov000_020a04c0(&v1, &v2, 1);
+        CallWrapPositionFunc(&v1, &v2, 1);
         func_02044814(&data_0208b6e8, v1.x, v1.y, v1.z);
         ConcatRotationsYXZ(&data_0208b6e8, v2.mAngleX, v2.mAngleY, v2.mAngleZ);
         mPotModel.mDrawMatrix = data_0208b6e8;
@@ -504,7 +504,7 @@ s32 UnkStruct_02148b1c::DrawObject() {
     v2.mAngleX = mKoopaJrRotation.mAngleX;
     v2.mAngleY = mKoopaJrRotation.mAngleY;
     v2.mAngleZ = mKoopaJrRotation.mAngleZ;
-    func_ov000_020a04c0(&v1, &v2, 1);
+    CallWrapPositionFunc(&v1, &v2, 1);
     func_02044814(&data_0208b6e8, v1.x, v1.y, v1.z);
     ConcatRotationsYXZ(&data_0208b6e8, v2.mAngleX, v2.mAngleY, v2.mAngleZ);
     mKoopaJrModel.mDrawMatrix = data_0208b6e8;
@@ -521,7 +521,7 @@ s32 UnkStruct_02148b1c::DrawObject() {
             v1.x = mBonePositions[i].x;
             v1.y = mBonePositions[i].y;
             v1.z = mBonePositions[i].z;
-            func_ov000_020a04c0(&v1, &v2, 1);
+            CallWrapPositionFunc(&v1, &v2, 1);
             func_02044814(&data_0208b6e8, v1.x, v1.y, v1.z);
             ConcatRotationsYXZ(&data_0208b6e8, v2.mAngleX, v2.mAngleY, v2.mAngleZ);
             mBoneModels[gBoneModelIndex[i]].mDrawMatrix = data_0208b6e8;

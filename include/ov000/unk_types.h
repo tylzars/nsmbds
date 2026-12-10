@@ -62,8 +62,8 @@ public:
     static void operator delete(void *a) {
         ::operator delete(a);
     }
-    u16 func_ov000_020a445c(Vector *b, const ColliderParams *c, u8 d, s32 e);
-    u16 func_ov000_020a44b0(s32 b);
+    u16 RecordContactsAtPosition(Vector *b, const ColliderParams *c, u8 d, s32 e);
+    u16 RecordListContacts(s32 b);
     void RemoveFromColliderList();
     void AddToColliderList();
     void ResetContactsKeepPrevBits();
@@ -99,7 +99,7 @@ public:
     /* a0 */ u16 mContactCategoryBits;
     /* a2 */ u16 mContactSecondCategoryBits;
     /* a4 */ u8 mDepthFilter;
-    /* a5 */ u8 mUnk_a5;
+    /* a5 */ u8 mSecondMismatchBits;
     /* a6 */ u8 mDisabledBits;
     /* a7 */ s8 mContactSlot;
     /* a8 */ u8 mInList;

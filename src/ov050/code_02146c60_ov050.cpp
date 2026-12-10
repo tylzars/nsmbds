@@ -604,7 +604,7 @@ s32 SurfaceJumper::TryInitOnCreate() {
 s32 SurfaceJumper::DrawObject() {
     Vector drawPos = mPos;
     Rotation rotation = mRotation;
-    func_ov000_020a04c0(&drawPos, &rotation, 1);
+    CallWrapPositionFunc(&drawPos, &rotation, 1);
     func_02044814(&data_0208b6e8, drawPos.x, drawPos.y, drawPos.z);
     ConcatRotationsYXZ(&data_0208b6e8, rotation.mAngleX, rotation.mAngleY, rotation.mAngleZ);
     RefreshDrawScale();

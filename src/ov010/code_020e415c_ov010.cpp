@@ -1081,7 +1081,7 @@ void Transient::DrawThrottledParts() {
     TransientPart *part = mSecondParts;
     for (i = 0; i < mUnk_90; i++) {
         partPos = part->mPos;
-        func_ov000_020a04c0(&partPos, &rotation, 1);
+        CallWrapPositionFunc(&partPos, &rotation, 1);
         AddMainOamEntriesScrolled(data_ov011_0212f23c[(u8) (variant << 2) + part->mDrawFrameIndex], partPos.x,
                                   partPos.y, 0, 0, 1, 0, 0, 0, 0);
         part++;
@@ -1192,7 +1192,7 @@ void Transient::DrawScatteredParts() {
         partPos.x = part->mPos.x;
         partPos.y = part->mPos.y;
         partPos.z = part->mPos.z;
-        func_ov000_020a04c0(&partPos, &rotation, 1);
+        CallWrapPositionFunc(&partPos, &rotation, 1);
         AddMainOamEntriesScrolled(data_ov054_0216fa18[variant ^ 1][0][part->mDrawFrameIndex][0], partPos.x, partPos.y,
                                   part->mDrawBits, 0, 0, 0, 0, 0, 0);
         part++;

@@ -307,7 +307,7 @@ s32 Gabon::DrawObject() {
     if (mReflectTimer != 0) {
         drawRotation.mAngleY = mReflectAngleY;
     }
-    func_ov000_020a04c0(&drawPos, &drawRotation, 1);
+    CallWrapPositionFunc(&drawPos, &drawRotation, 1);
     func_02044814(&data_0208b6e8, drawPos.x, drawPos.y, drawPos.z);
     func_02044888(&data_0208b6e8, drawRotation.mAngleY);
     ConcatTranslationMatrix(&data_0208b6e8, 0, 0x10000, 0);
@@ -334,7 +334,7 @@ s32 Gabon::DrawObject() {
         drawRotation.mAngleX = 0;
         drawRotation.mAngleY = 0;
         drawRotation.mAngleZ = 0;
-        func_ov000_020a04c0(&drawPos, &drawRotation, 1);
+        CallWrapPositionFunc(&drawPos, &drawRotation, 1);
         func_02044814(&data_0208b6e8, drawPos.x, drawPos.y, drawPos.z);
         ConcatRotationsYXZ(&data_0208b6e8, drawRotation.mAngleX, drawRotation.mAngleY, drawRotation.mAngleZ);
         mProjectileModel.mDrawMatrix = data_0208b6e8;

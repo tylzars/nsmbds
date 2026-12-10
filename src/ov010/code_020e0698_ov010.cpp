@@ -891,7 +891,7 @@ BOOL Goomba::AdvanceNormalState() {
 s32 Goomba::DrawObject() {
     Vector position(mPos);
     Rotation rotation(mRotation);
-    func_ov000_020a04c0(&position, &rotation, 1);
+    CallWrapPositionFunc(&position, &rotation, 1);
     u8 drawFlags = 0;
     if (mFacing != 0) {
         drawFlags = 1;

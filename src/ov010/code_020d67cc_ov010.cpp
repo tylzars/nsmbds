@@ -560,10 +560,10 @@ s32 ScrollingQuadGrid::DrawObject() {
     v1.y = mDrawPos.y;
     if ((u8) (data_0208b168[0]->mBits & 0x20)) {
         if (data_02085aa8 >= 0x100000) {
-            func_ov000_020a04c0(&v1, 0, 1);
+            CallWrapPositionFunc(&v1, 0, 1);
         }
     }
-    if ((!(u8) (data_ov000_020ca850 & 4) && gMenuOpen == 0) || (u8) (data_ov000_020ca880 & 8)) {
+    if ((!(u8) (gExecuteBlockedMask & 4) && gMenuOpen == 0) || (u8) (data_ov000_020ca880 & 8)) {
         AdvanceScroll();
     }
     G3_LoadMtx43(&data_02085b20);

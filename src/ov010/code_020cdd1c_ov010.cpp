@@ -53,8 +53,8 @@ void ApplyRectLighting(u32 a) {
 }
 
 s32 CourseCamera::TryInitOnCreate() {
-    data_ov000_020caa3c = 0x1000;
-    MTX_Identity43_(&data_ov000_020caa54);
+    gCameraZoom = 0x1000;
+    MTX_Identity43_(&gCameraRotationMatrix);
     mCamUp.x = 0;
     mCamUp.y = 0x1000;
     mCamUp.z = 0;
@@ -159,7 +159,7 @@ void CourseCamera::AdvanceFollowState() {
     mRotation.mAngleZ = 0;
     func_02044774(&data_0208b6e8, mRotation.mAngleX, mRotation.mAngleY, mRotation.mAngleZ);
     MTX_MultVec43(&offset, &data_0208b6e8, &offset);
-    data_ov000_020caa54 = data_0208b6e8;
+    gCameraRotationMatrix = data_0208b6e8;
     offset.x = offset.x + focus.x;
     offset.y = offset.y + focus.y;
     offset.z = offset.z + focus.z;
@@ -208,5 +208,5 @@ void CourseCamera::SetOrthoProjection(s32 top, s32 bottom, s32 left, s32 right, 
     G3i_OrthoW_(top, bottom, left, right, 0x1000, 0x800000, 0x80000, 1, 0);
     G3i_OrthoW_(top, bottom, left, right, 0x1000, 0x800000, 0x80000, 0, &data_027e00d0);
     NNS_G3dGlb.mFlag = NNS_G3dGlb.mFlag & ~0x50;
-    data_ov000_020caa3c = zoom;
+    gCameraZoom = zoom;
 }

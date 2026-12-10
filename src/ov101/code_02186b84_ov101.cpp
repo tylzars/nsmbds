@@ -79,7 +79,7 @@ s32 ITekkyu::DrawObject() {
     v2.mAngleX = mRotation.mAngleX;
     v2.mAngleY = mRotation.mAngleY;
     v2.mAngleZ = mRotation.mAngleZ;
-    func_ov000_020a04c0(&v1, &v2, 0);
+    CallWrapPositionFunc(&v1, &v2, 0);
     func_02044814(&data_0208b6e8, v1.x, v1.y, v1.z);
     func_0204485c(&data_0208b6e8, v2.mAngleZ);
     mITekkyuNsbmdAndNsbca.mDrawMatrix = data_0208b6e8;

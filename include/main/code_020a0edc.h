@@ -31,7 +31,7 @@ public:
     void AdvanceVelocityY();
     void ApproachTargetVelocityX();
     void AdvancePosByVelocity();
-    BOOL func_ov000_020a06dc(Vector *a, u32 b);
+    BOOL IsBelowViewBottom(Vector *a, u32 b);
     Vector ComputeCenterPos();
     void DecayExtraVelocity();
     void AdvancePosFromSpeed(s32 a);

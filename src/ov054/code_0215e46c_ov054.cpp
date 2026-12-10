@@ -86,8 +86,8 @@ void CourseScene::InitCourseSetup() {
     data_ov000_020cadfc[1] = 0;
     func_0201de54(data_02085a5c);
     data_0208588c[0] = (Unk02003bf8E *) data_ov000_020ca8d4;
-    data_ov000_020ca850 = 6;
-    data_ov000_020ca84c = 0;
+    gExecuteBlockedMask = 6;
+    gDrawBlockedMask = 0;
     gTileMapViewEnabled = 1;
     gTileMapViewVisible = 1;
     data_ov000_020ca2c0 = 0;
@@ -192,7 +192,7 @@ void CourseScene::InitCourseSetup() {
     SetWrapLevel(v13);
     InitOverlapFuncs(v13);
     SetHandler(v13);
-    func_ov000_020acce4(v13);
+    SetFindContactFuncsByWrapLevel(v13);
     ApplyRectLighting(gSlotEntries[gCurrentSlot]->mContainingRectId);
     u32 slotMask = GetSlotMask();
     BOOL v16 = 0;
@@ -210,7 +210,7 @@ void CourseScene::InitCourseSetup() {
                              &gSlotEntryPositions[slotIndex], v18);
         }
     }
-    data_ov000_020caa38 = (WorldObject *) CreateChildOrNullIfEndRequested(PROCESS_KIND_COURSE_CAMERA, this, 0, 0);
+    gCameraObject = (WorldObject *) CreateChildOrNullIfEndRequested(PROCESS_KIND_COURSE_CAMERA, this, 0, 0);
     InitFogAndClearTables();
     NopAfterFogInit();
     gScreenTransitionHolder.mScreenTransition.SetupTransition(2, 0, 0);

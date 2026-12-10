@@ -544,7 +544,7 @@ BOOL FlyingRandomBlock::AdvanceNormalState() {
     if (mCallbackTimer <= 0) {
         if ((mBounds.mContactFlags & 0x20000000) != 0) {
             s32 v1 = gCurrentSlot;
-            if ((u8) (data_ov000_020ca850 & 0x24) != 0) {
+            if ((u8) (gExecuteBlockedMask & 0x24) != 0) {
                 return 1;
             }
             s32 v2 = GetNearestHorizontalSignBit(this, &mPos) ^ 1;
@@ -668,7 +668,7 @@ BOOL FlyingRandomBlock::IsFarFromPlayer() {
 s32 FlyingRandomBlock::DrawObject() {
     Vector v1;
     Rotation v2;
-    func_ov000_020a04c0(&mPos, &mRotation, 1);
+    CallWrapPositionFunc(&mPos, &mRotation, 1);
     v1.x = mPos.x;
     v1.y = mPos.y;
     v1.z = mPos.z;

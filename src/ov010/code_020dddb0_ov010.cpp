@@ -940,7 +940,7 @@ s32 KoopaTroopa::DrawObject() {
     if (mStateNumber == 2) {
         position.y = position.y - 0x6000;
     }
-    func_ov000_020a04c0(&position, &rotation, 1);
+    CallWrapPositionFunc(&position, &rotation, 1);
     RefreshDrawScale();
     PlaneVector drawScale;
     RotationCenter rotationCenter;

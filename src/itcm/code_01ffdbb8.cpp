@@ -63,8 +63,8 @@ void RecordAllPairContacts(void) {
                                     if ((b->mParams.mSecondCategoryMask & d) != 0) {
                                         b->mContactSecondCategoryBits = (u16) (b->mContactSecondCategoryBits | d);
                                     } else {
-                                        a->mUnk_a5 |= 1;
-                                        b->mUnk_a5 |= 2;
+                                        a->mSecondMismatchBits |= 1;
+                                        b->mSecondMismatchBits |= 2;
                                     }
                                 }
                                 if (b->mParams.mSecondCategory != 0) {
@@ -72,8 +72,8 @@ void RecordAllPairContacts(void) {
                                     if ((e & (u16) k) != 0) {
                                         a->mContactSecondCategoryBits |= (u16) k;
                                     } else {
-                                        b->mUnk_a5 |= 1;
-                                        a->mUnk_a5 |= 2;
+                                        b->mSecondMismatchBits |= 1;
+                                        a->mSecondMismatchBits |= 2;
                                     }
                                 }
                                 if (a->mParams.mContactCallback != 0) {

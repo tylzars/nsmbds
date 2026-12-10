@@ -838,7 +838,7 @@ s32 Battan::DrawObject() {
     a.x = a.x + mDrawOffset.mX;
     a.y = a.y + mDrawOffset.mY;
     RefreshDrawScale();
-    func_ov000_020a04c0(&a, &b, 1);
+    CallWrapPositionFunc(&a, &b, 1);
     func_02044814(&data_0208b6e8, a.x, a.y, a.z);
     if (mStartsStill != 0) {
         func_020448b4(&data_0208b6e8, b.mAngleX);

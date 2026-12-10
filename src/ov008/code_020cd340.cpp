@@ -90,7 +90,7 @@ void WorldSelectRing::NotifyEndRequested() {}
 s32 WorldSelectRing::DrawObject() {
     Vector a;
     Vector b;
-    s16 d = *(s16 *) &data_ov000_020caa38->mExtraVelocity.x;
+    s16 d = *(s16 *) &gCameraObject->mExtraVelocity.x;
     a.y = 0;
     for (s32 i = 0; i < 8; i++) {
         u16 e;

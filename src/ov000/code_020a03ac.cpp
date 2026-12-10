@@ -14,12 +14,12 @@
 #include "main/code_020204d0.h"
 #include "ov000/code_020ac7bc.h"
 
-extern "C" SlotPlayer *(*data_ov000_020c6c14[3])(s32 a, s32 b, void *c, void *d) = {
+extern "C" SlotPlayer *(*gNearestFinderTable[3])(s32 a, s32 b, void *c, void *d) = {
     (SlotPlayer * (*) (s32, s32, void *, void *) ) FindNearest,
     (SlotPlayer * (*) (s32, s32, void *, void *) ) FindNearestWrapped,
     (SlotPlayer * (*) (s32, s32, void *, void *) ) FindNearestWrapped,
 };
-extern "C" u8 (*data_ov000_020c6c20[3])(s32 a, s32 b) = {
+extern "C" u8 (*gLessFuncTable[3])(s32 a, s32 b) = {
     (u8(*)(s32, s32)) IsLess,
     (u8(*)(s32, s32)) IsLessWrapped,
     (u8(*)(s32, s32)) IsLessWrapped,
@@ -27,16 +27,16 @@ extern "C" u8 (*data_ov000_020c6c20[3])(s32 a, s32 b) = {
 
 inline Vector::Vector() {}
 
-static inline void func_ov000_020a0edc_inline(Vector *a, Vector *b) {
-    a->x = b->x;
-    a->y = b->y;
-    a->z = b->z;
+static inline void func_ov000_020a0edc_inline(Vector *destination, Vector *source) {
+    destination->x = source->x;
+    destination->y = source->y;
+    destination->z = source->z;
 }
 
-static inline void func_ov000_020a0edc_inline2(Rotation *a, Rotation *b) {
-    a->mAngleX = b->mAngleX;
-    a->mAngleY = b->mAngleY;
-    a->mAngleZ = b->mAngleZ;
+static inline void func_ov000_020a0edc_inline2(Rotation *destination, Rotation *source) {
+    destination->mAngleX = source->mAngleX;
+    destination->mAngleY = source->mAngleY;
+    destination->mAngleZ = source->mAngleZ;
 }
 
 BOOL ReactiveObject::IsAnySlotObjectInSameRect() {
@@ -50,29 +50,29 @@ BOOL ReactiveObject::IsAnySlotObjectInSameRect() {
 }
 
 WorldObject::WorldObject() {
-    if (gStartPosition != 0) {
+    if (gStartPosition != NULL) {
         func_ov000_020a0edc_inline(&mPos, gStartPosition);
         func_ov000_020a0edc_inline(&mPrevPos, gStartPosition);
         mMoveDelta.x = 0;
         mMoveDelta.y = 0;
         mMoveDelta.z = 0;
     }
-    if (data_ov000_020ca860 != 0) {
-        func_ov000_020a0edc_inline2(&mRotation, data_ov000_020ca860);
-        func_ov000_020a0edc_inline2(&mMoveRotation, data_ov000_020ca860);
+    if (gStartRotation != NULL) {
+        func_ov000_020a0edc_inline2(&mRotation, gStartRotation);
+        func_ov000_020a0edc_inline2(&mMoveRotation, gStartRotation);
     }
-    if (data_ov000_020ca868 != 0) {
-        s32 v = *data_ov000_020ca868;
-        mScale.x = v;
-        mScale.y = v;
-        mScale.z = v;
+    if (gStartScale != NULL) {
+        s32 scaleValue = *gStartScale;
+        mScale.x = scaleValue;
+        mScale.y = scaleValue;
+        mScale.z = scaleValue;
     } else {
         mScale.x = 0x1000;
         mScale.y = 0x1000;
         mScale.z = 0x1000;
     }
-    if (data_ov000_020ca864 != 0) {
-        SetOwnerSlot(*data_ov000_020ca864);
+    if (gStartOwnerSlot != NULL) {
+        SetOwnerSlot(*gStartOwnerSlot);
     } else {
         SetOwnerSlot(-1);
     }
@@ -113,7 +113,7 @@ s32 WorldObject::TryPassExecuteGate() {
     if (this->Process::TryPassExecuteGate() == 0) {
         return 0;
     }
-    if (data_ov000_020ca850 & mGroupMask) {
+    if (gExecuteBlockedMask & mGroupMask) {
         return 0;
     }
     {
@@ -133,7 +133,7 @@ void WorldObject::ProcessExecuteResult(s32 b) {
 }
 
 s32 WorldObject::TryPassDrawGate() {
-    if (!this->Process::TryPassDrawGate() || (u8) (data_ov000_020ca84c & (u8) ((1 << mGroup) | 0x80)) != 0) {
+    if (!this->Process::TryPassDrawGate() || (u8) (gDrawBlockedMask & (u8) ((1 << mGroup) | 0x80)) != 0) {
         return 0;
     }
     if (mVisible == 0) {
@@ -146,11 +146,11 @@ void WorldObject::ProcessDrawResult(s32 a) {
     Process::ProcessDrawResult(a);
 }
 
-s32 CountByRegisteredId(void *a, s32 registeredId) {
+s32 CountByRegisteredId(void *unused, s32 registeredId) {
     s32 count = 0;
-    Process *object = FindNextObjectOfKind(registeredId, 0);
+    Process *object = FindNextObjectOfKind(registeredId, NULL);
 
-    while (object != 0) {
+    while (object != NULL) {
         count++;
         object = FindNextObjectOfKind(registeredId, object);
     }
@@ -159,14 +159,14 @@ s32 CountByRegisteredId(void *a, s32 registeredId) {
 
 void SetInitialValueInputs(Vector *position, Rotation *rotation, s32 *scale, s8 *ownerSlot) {
     gStartPosition = position;
-    data_ov000_020ca860 = rotation;
-    data_ov000_020ca868 = scale;
-    data_ov000_020ca864 = ownerSlot;
+    gStartRotation = rotation;
+    gStartScale = scale;
+    gStartOwnerSlot = ownerSlot;
 }
 
 Process *CreateWithStartValues(u16 kind, u32 param, Vector *position, Rotation *rotation, s32 *scale, s8 *ownerSlot) {
     SetInitialValueInputs(position, rotation, scale, ownerSlot);
-    return CreateChildOrNullIfEndRequested(kind, FindNextObjectOfKind(data_0203bd34, 0), param, 2);
+    return CreateChildOrNullIfEndRequested(kind, FindNextObjectOfKind(data_0203bd34, NULL), param, 2);
 }
 
 void WorldObject::SetOwnerSlot(s32 ownerSlot) {
@@ -310,7 +310,7 @@ void WorldObject::ApproachSpeedAndVelocityY() {
     ApproachTargetVelocityY();
 }
 
-void WorldObject::AdvancePosFromSpeed(s32 a) {
+void WorldObject::AdvancePosFromSpeed(s32 unused) {
     RefreshVelocityFromSpeed();
     AdvancePosByVelocity();
 }
@@ -336,7 +336,7 @@ Vector WorldObject::ComputeCenterPos() {
     return center;
 }
 
-BOOL WorldObject::func_ov000_020a06dc(Vector *a, u32 b) {
+BOOL WorldObject::IsBelowViewBottom(Vector *a, u32 b) {
     s32 u = a->x;
     s32 t = gViewTop[b] + gViewHeight[b];
     s32 v = mPos.y + u + 0x18000;
@@ -352,19 +352,19 @@ SlotPlayer *ReactiveObject::FindNearestSlotObject(void *horizontalOut, void *ver
 SlotPlayer *FindNearest(s32 goalColumn, s32 goalRow, s32 *outColumn, s32 *outRow) {
     s32 i;
     s32 smallestDistanceSquared = 0x7fffffff;
-    SlotPlayer *nearest = 0;
+    SlotPlayer *nearest = NULL;
     for (i = 0; i < GetSlotCount(); i++) {
         SlotPlayer *object = GetObjectBySlot(i);
-        if (object != 0) {
+        if (object != NULL) {
             s32 x = (object->mPos.x + object->mCenterOffset.x >> 12) - goalColumn;
             s32 y = (object->mPos.y + object->mCenterOffset.y >> 12) - goalRow;
             s32 distanceSquared = x * x + y * y;
             if (smallestDistanceSquared > distanceSquared) {
-                if (outColumn != 0) {
+                if (outColumn != NULL) {
                     *outColumn = x;
                 }
                 nearest = object;
-                if (outRow != 0) {
+                if (outRow != NULL) {
                     *outRow = y;
                 }
                 smallestDistanceSquared = distanceSquared;
@@ -380,24 +380,24 @@ SlotPlayer *FindNearestWrapped(s32 goalColumn, s32 goalRow, s32 *outColumn, s32 
     s32 y;
     s32 halfPeriod;
     SlotPlayer *object;
-    s32 mask;
+    s32 wrapMask;
     s32 smallestDistanceSquared;
     s32 x;
     s32 distanceSquared;
 
     i = 0;
-    SlotPlayer *nearest = 0;
+    SlotPlayer *nearest = NULL;
 
     goalColumn &= ((s32) gWrapMask) >> 12;
     smallestDistanceSquared = 0x7fffffff;
     for (i = 0; i < GetSlotCount(); i++) {
         object = GetObjectBySlot(i);
-        if (object != 0) {
-            mask = gWrapMask;
+        if (object != NULL) {
+            wrapMask = gWrapMask;
             y = (object->mPos.y + object->mCenterOffset.y) >> 12;
-            halfPeriod = (mask + 1) / 2 >> 12;
+            halfPeriod = (wrapMask + 1) / 2 >> 12;
             x = object->mPos.x + object->mCenterOffset.x;
-            x = (x & mask) >> 12;
+            x = (x & wrapMask) >> 12;
             x -= goalColumn;
             if (x < 0) {
                 if (x < -halfPeriod) {
@@ -409,11 +409,11 @@ SlotPlayer *FindNearestWrapped(s32 goalColumn, s32 goalRow, s32 *outColumn, s32 
             y -= goalRow;
             distanceSquared = x * x + y * y;
             if (smallestDistanceSquared > distanceSquared) {
-                if (outColumn != 0) {
+                if (outColumn != NULL) {
                     *outColumn = x;
                 }
                 nearest = object;
-                if (outRow != 0) {
+                if (outRow != NULL) {
                     *outRow = y;
                 }
                 smallestDistanceSquared = distanceSquared;
@@ -423,16 +423,16 @@ SlotPlayer *FindNearestWrapped(s32 goalColumn, s32 goalRow, s32 *outColumn, s32 
     return nearest;
 }
 
-void SetNearestFinder(u32 a) {
-    gNearestFinder = data_ov000_020c6c14[a];
+void SetNearestFinder(u32 wrapLevel) {
+    gNearestFinder = gNearestFinderTable[wrapLevel];
 }
 
-void func_ov000_020a04c0(void *a, void *b, s32 c) {
-    gWrapPositionFunc(a, c);
+void CallWrapPositionFunc(void *position, void *rotation, s32 addPeriodBelowLimit) {
+    gWrapPositionFunc(position, addPeriodBelowLimit);
 }
 
-void SetWrapPositionFuncWrapper(u32 a) {
-    SetWrapPositionFunc(a);
+void SetWrapPositionFuncWrapper(u32 wrapLevel) {
+    SetWrapPositionFunc(wrapLevel);
 }
 
 u8 ReactiveObject::IsLeftOfOther(ReactiveObject *other) {
@@ -448,30 +448,30 @@ BOOL IsLess(s32 a, s32 b) {
 }
 
 BOOL IsLessWrapped(s32 a, s32 b) {
-    s32 mask = gWrapMask;
-    s32 difference = (a & mask) - (b & mask);
-    s32 halfPeriod = (mask + 1) / 2;
+    s32 wrapMask = gWrapMask;
+    s32 difference = (a & wrapMask) - (b & wrapMask);
+    s32 halfPeriod = (wrapMask + 1) / 2;
     if (difference < 0) {
         return difference >= -halfPeriod;
     }
     return difference > halfPeriod;
 }
 
-void SetLessFunc(u32 a) {
-    gLessFunc = data_ov000_020c6c20[a];
+void SetLessFunc(u32 wrapLevel) {
+    gLessFunc = gLessFuncTable[wrapLevel];
 }
 
-void SetWrapLevel(u32 a) {
-    SetWrapPositionFuncWrapper(a);
-    SetNearestFinder(a);
-    SetLessFunc(a);
+void SetWrapLevel(u32 wrapLevel) {
+    SetWrapPositionFuncWrapper(wrapLevel);
+    SetNearestFinder(wrapLevel);
+    SetLessFunc(wrapLevel);
 }
 
-u8 data_ov000_020ca850;
-u8 data_ov000_020ca84c;
-Rotation *data_ov000_020ca860;
+u8 gExecuteBlockedMask;
+u8 gDrawBlockedMask;
+Rotation *gStartRotation;
 Vector *gStartPosition;
-s32 *data_ov000_020ca868;
-s8 *data_ov000_020ca864;
+s32 *gStartScale;
+s8 *gStartOwnerSlot;
 u8 (*gLessFunc)(s32 a, s32 b);
 SlotPlayer *(*gNearestFinder)(s32 a, s32 b, void *c, void *d);

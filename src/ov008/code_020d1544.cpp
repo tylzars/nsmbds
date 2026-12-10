@@ -123,8 +123,8 @@ Process *CreateWorldMapCamera(void) {
 }
 
 s32 WorldMapCamera::TryInitOnCreate() {
-    data_ov000_020caa3c = 0x1000;
-    MTX_Identity43_(&data_ov000_020caa54);
+    gCameraZoom = 0x1000;
+    MTX_Identity43_(&gCameraRotationMatrix);
     mCamUp.x = 0;
     mCamUp.y = 0x1000;
     mCamUp.z = 0;
@@ -153,7 +153,7 @@ s32 WorldMapCamera::TryInitOnCreate() {
             Vector w(mLightDirection);
             NormalizeAndStoreLightVector(i, &w);
         }
-        data_ov000_020caa40[i] = 0x7fff;
+        gLightColors[i] = 0x7fff;
     }
     NNS_G3dGlbLightVector(0, mLightDirection.x, mLightDirection.y, mLightDirection.z);
     NNS_G3dGlbLightVector(1, mLightDirection.x, mLightDirection.y, mLightDirection.z);
@@ -244,7 +244,7 @@ s32 WorldMapCamera::AdvanceOnExecute() {
     WriteRotationMatrixY(&data_0208b6e8, mRotation.mAngleY);
     func_020448b4(&data_0208b6e8, mRotation.mAngleX);
     MTX_MultVec43(&b, &data_0208b6e8, &b);
-    data_ov000_020caa54 = data_0208b6e8;
+    gCameraRotationMatrix = data_0208b6e8;
     func_ov000_020a0aac_inline(b, a);
     Vector c;
     s32 h = gCameraShakeAmount;

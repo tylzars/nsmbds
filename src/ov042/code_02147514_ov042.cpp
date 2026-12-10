@@ -52,7 +52,7 @@ void FlagStrikeOrResetTimerUnlessBlocked(KillerCannon *cannon, SlotPlayer *other
     if (isTypeOne == 0) {
         return;
     }
-    if ((u8) (data_ov000_020ca850 & 4) != 0) {
+    if ((u8) (gExecuteBlockedMask & 4) != 0) {
         return;
     }
     if ((data_ov000_020ca8d0 & 1) != 0) {
@@ -76,7 +76,7 @@ void FlagStrikeUnlessBlockedOrResetTimer(KillerCannon *cannon, SlotPlayer *other
     }
     BOOL isGiant = other->mPower == SLOT_PLAYER_STATE_POWER_GIANT;
     if (isGiant != 0 && cannon->mKind != 0) {
-        if ((u8) (data_ov000_020ca850 & 4) != 0) {
+        if ((u8) (gExecuteBlockedMask & 4) != 0) {
             return;
         }
         if ((data_ov000_020ca8d0 & 1) != 0) {
@@ -522,7 +522,7 @@ s32 KillerCannon::DrawObject() {
     Rotation angles = mRotation;
     Vector drawPos(mPos);
     Vector drawScale(mScale);
-    func_ov000_020a04c0(&drawPos, &angles, 1);
+    CallWrapPositionFunc(&drawPos, &angles, 1);
     if (mKind == 0) {
         drawPos.z = drawPos.z - 0x1000;
         func_02044814(&data_0208b6e8, drawPos.x, drawPos.y, drawPos.z);
@@ -545,7 +545,7 @@ s32 KillerCannon::DrawObject() {
                 angles.mAngleX = mSegmentAngle[i].mAngleX;
                 angles.mAngleY = mSegmentAngle[i].mAngleY;
                 angles.mAngleZ = mSegmentAngle[i].mAngleZ;
-                func_ov000_020a04c0(&drawPos, &angles, 1);
+                CallWrapPositionFunc(&drawPos, &angles, 1);
                 func_02044814(&data_0208b6e8, drawPos.x, drawPos.y, drawPos.z);
                 ConcatRotationsYXZ(&data_0208b6e8, angles.mAngleX, angles.mAngleY, angles.mAngleZ);
                 mBodyNsbmd.mDrawMatrix = data_0208b6e8;
@@ -557,7 +557,7 @@ s32 KillerCannon::DrawObject() {
         angles.mAngleX = mMiddlePartAngle.mAngleX;
         angles.mAngleY = mMiddlePartAngle.mAngleY;
         angles.mAngleZ = mMiddlePartAngle.mAngleZ;
-        func_ov000_020a04c0(&drawPos, &angles, 1);
+        CallWrapPositionFunc(&drawPos, &angles, 1);
         func_02044814(&data_0208b6e8, drawPos.x, drawPos.y, drawPos.z);
         ConcatRotationsYXZ(&data_0208b6e8, angles.mAngleX, angles.mAngleY, angles.mAngleZ);
         mIKillerAshibaNsbmd.mDrawMatrix = data_0208b6e8;
@@ -567,7 +567,7 @@ s32 KillerCannon::DrawObject() {
         angles.mAngleX = mTopPartAngle.mAngleX;
         angles.mAngleY = mTopPartAngle.mAngleY;
         angles.mAngleZ = mTopPartAngle.mAngleZ;
-        func_ov000_020a04c0(&drawPos, &angles, 1);
+        CallWrapPositionFunc(&drawPos, &angles, 1);
         func_02044814(&data_0208b6e8, drawPos.x, drawPos.y, drawPos.z);
         ConcatRotationsYXZ(&data_0208b6e8, angles.mAngleX, angles.mAngleY, angles.mAngleZ);
         mIKillerHoudaiNsbmd.mDrawMatrix = data_0208b6e8;

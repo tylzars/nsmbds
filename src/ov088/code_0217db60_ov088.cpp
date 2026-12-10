@@ -95,7 +95,7 @@ void MirroredLinePair::NotifyEndRequested() {}
 s32 MirroredLinePair::DrawObject() {
     Vector drawPos = mPos;
     Rotation rotation = mRotation;
-    func_ov000_020a04c0(&drawPos, &rotation, 1);
+    CallWrapPositionFunc(&drawPos, &rotation, 1);
     Vector quadPos;
     Vector origin(0, 0, 0);
     NNS_G3dGeFlushBuffer();

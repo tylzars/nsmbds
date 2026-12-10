@@ -885,7 +885,7 @@ void RefreshSlotViewCenterAndVelocity(SlotPlayer *a, s32 b) {
     data_ov000_020caed8[b].x = a->mVelocity.x;
     data_ov000_020caed8[b].y = a->mVelocity.y;
     data_ov000_020caed8[b].z = a->mVelocity.z;
-    data_ov000_020cacd0[b] = data_ov000_020ca850 & 4;
+    data_ov000_020cacd0[b] = gExecuteBlockedMask & 4;
 }
 
 BOOL SlotPlayerState::RemoveLifeOnce() {

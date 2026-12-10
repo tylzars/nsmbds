@@ -239,9 +239,9 @@ void RoundBanner::AdvanceStart() {
     }
     if (mStep == 4) {
         if ((data_ov000_020ca8d0 & 0x4000) != 0 || func_ov010_020fc2b4_inline() != 0) {
-            data_ov000_020ca850 = 0;
+            gExecuteBlockedMask = 0;
         } else {
-            data_ov000_020ca850 &= ~2;
+            gExecuteBlockedMask &= ~2;
             data_ov000_020ca8d0 |= 0x2000;
         }
         data_ov000_020ca898 &= ~1;

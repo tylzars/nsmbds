@@ -61,7 +61,7 @@ s32 SFlag::TryInitOnCreate() {
 s32 SFlag::DrawObject() {
     Vector a(mPos.x, mPos.y + mUnk_1d8, mPos.z);
     Rotation b = mRotation;
-    func_ov000_020a04c0(&a, &b, 1);
+    CallWrapPositionFunc(&a, &b, 1);
     func_02044814(&data_0208b6e8, a.x, a.y, a.z);
     mSFlagNsbmdAndNsbca.mDrawMatrix = data_0208b6e8;
     mSFlagNsbmdAndNsbca.DrawWithScale(&mScale);

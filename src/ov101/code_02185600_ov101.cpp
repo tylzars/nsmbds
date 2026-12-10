@@ -103,7 +103,7 @@ s32 Burner1x3::DrawObject() {
     const Unk021872a8 *offsetRow = &gBurner1x3OffsetByDirection[mDirection];
     Vector drawPos(mPos.x + offsetRow->mOffsetX, mPos.y + offsetRow->mOffsetY, mPos.z + offsetRow->mOffsetZ);
     Rotation drawRotation = mRotation;
-    func_ov000_020a04c0(&drawPos, &drawRotation, 0);
+    CallWrapPositionFunc(&drawPos, &drawRotation, 0);
     func_02044814(&data_0208b6e8, drawPos.x, drawPos.y, drawPos.z);
     func_0204485c(&data_0208b6e8, drawRotation.mAngleZ);
     mBurner1x3RightNsbmd.mDrawMatrix = data_0208b6e8;
@@ -114,7 +114,7 @@ s32 Burner1x3::DrawObject() {
     drawRotation.mAngleX = mFireCannonRotation.mAngleX;
     drawRotation.mAngleY = mFireCannonRotation.mAngleY;
     drawRotation.mAngleZ = mFireCannonRotation.mAngleZ;
-    func_ov000_020a04c0(&drawPos, &drawRotation, 0);
+    CallWrapPositionFunc(&drawPos, &drawRotation, 0);
     func_02044814(&data_0208b6e8, drawPos.x, drawPos.y, drawPos.z);
     func_0204485c(&data_0208b6e8, drawRotation.mAngleZ);
     mFireCannonNsbmd.mDrawMatrix = data_0208b6e8;

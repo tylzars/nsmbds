@@ -224,7 +224,7 @@ s32 HeightBumpSurface::DrawObject() {
     } while (bump < bumpEnd);
     NNS_G3dGeFlushBuffer();
     Vector drawPos(mPos);
-    func_ov000_020a04c0(&drawPos, NULL, 1);
+    CallWrapPositionFunc(&drawPos, NULL, 1);
     G3_LoadMtx43(&data_02085b20);
     mHeightBand.DrawWithHeights(&drawPos, mColumnHeights, mColumnCount, mLeftX, !isBumpActive);
     if (gWrapLevel == 1) {

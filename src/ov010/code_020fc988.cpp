@@ -15238,7 +15238,7 @@ void SlotPlayer::StartDeathAtFixedDepthBelowView() {
     if (func_ov010_0210407c_inline(mUnk_7a9, 7) != 0) {
         return;
     }
-    if (func_ov000_020a06dc((Vector *) &mViewBounds, mOwnerSlot) == 0) {
+    if (IsBelowViewBottom((Vector *) &mViewBounds, mOwnerSlot) == 0) {
         return;
     }
     if (IsDeathStarted(mOwnerSlot) != 0) {
@@ -17284,7 +17284,7 @@ void SlotPlayer::ScanSecondColliderOnPlayerDepth() {
         mSecondCollider.mDepthFilter = 0;
     }
     SetNopContactCallback();
-    mSecondCollider.func_ov000_020a44b0(0);
+    mSecondCollider.RecordListContacts(0);
 }
 
 void SlotPlayer::ScanSecondColliderOnOtherDepth() {
@@ -17294,7 +17294,7 @@ void SlotPlayer::ScanSecondColliderOnOtherDepth() {
         mSecondCollider.mDepthFilter = 1;
     }
     SetNopContactCallback();
-    mSecondCollider.func_ov000_020a44b0(0);
+    mSecondCollider.RecordListContacts(0);
 }
 
 static inline BOOL func_ov010_020ff0a0_inline(SlotPlayer *a) {
@@ -18260,7 +18260,7 @@ BOOL SlotPlayer::DrawObject() {
             mScaleYFactor),
         func_ov010_020fcacc_inline3(func_ov010_020fcacc_inline3(mScale.z, mDrawScaleFactor), mDrawScaleXZFactor));
     Rotation v1(mRotation);
-    func_ov000_020a04c0(&data_ov010_0212afc0, &v1, 1);
+    CallWrapPositionFunc(&data_ov010_0212afc0, &v1, 1);
     switch (mAnimationIndex) {
         case PLAYER_ANIMATION_LOW_WALK:
             data_ov010_0212afc0.y += 0x4000;

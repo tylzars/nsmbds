@@ -28,7 +28,7 @@ s32 PathWiggler::DrawObject() {
         v2.mAngleX = mRotation.mAngleX;
         v2.mAngleY = mRotation.mAngleY;
         v2.mAngleZ = mRotation.mAngleZ;
-        func_ov000_020a04c0(&v1, &v2, 1);
+        CallWrapPositionFunc(&v1, &v2, 1);
         func_02044814(&data_0208b6e8, v1.x, v1.y, v1.z);
         ConcatRotationsYXZ(&data_0208b6e8, v2.mAngleX, v2.mAngleY, v2.mAngleZ);
         v3.x = mScale.x;

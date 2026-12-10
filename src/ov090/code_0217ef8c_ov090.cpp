@@ -254,7 +254,7 @@ s32 RockingMushroom::DrawObject() {
     G3_LoadMtx43(&data_02085b20);
     Vector drawPos = mDrawPos;
     Rotation rotation = mRotation;
-    func_ov000_020a04c0(&drawPos, &rotation, 1);
+    CallWrapPositionFunc(&drawPos, &rotation, 1);
     mDrawer.DrawAtAngle(&drawPos, mAngle);
     return TRUE;
 }

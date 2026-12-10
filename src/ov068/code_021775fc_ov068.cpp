@@ -203,7 +203,7 @@ void TogeMetBody::NotifyEndRequested() {}
 s32 TogeMetBody::DrawObject() {
     Vector v1 = mPos;
     Rotation v2 = mRotation;
-    func_ov000_020a04c0(&v1, &v2, 1);
+    CallWrapPositionFunc(&v1, &v2, 1);
     RefreshDrawScale();
     func_02044814(&data_0208b6e8, v1.x, v1.y, v1.z);
     func_02044888(&data_0208b6e8, v2.mAngleY);

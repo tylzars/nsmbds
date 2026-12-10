@@ -442,9 +442,9 @@ BOOL Projectile::TryContactForSlot() {
     gSceneDriver->mVelocity.x = mVelocity.x;
     gSceneDriver->SetOwnerSlot(mKind);
     collider->ResetContactsKeepPrevBits();
-    collider->func_ov000_020a445c(&mPos, &gSlotColliderParams, slotObject->mCollider.mDepthFilter, 0);
+    collider->RecordContactsAtPosition(&mPos, &gSlotColliderParams, slotObject->mCollider.mDepthFilter, 0);
     if ((u16) (collider->mContactCategoryBits & 0x331) != 0) {
-        if ((u8) (collider->mUnk_a5 & 1) != 0) {
+        if ((u8) (collider->mSecondMismatchBits & 1) != 0) {
             StartSoundId(SE_OBJ_FIREBALL_DISAPP, &mPos);
         }
         return 1;
@@ -518,7 +518,7 @@ BOOL Projectile::AdvanceDiagonal(s32 a) {
 
 BOOL Projectile::IsOverlappingObject() {
     gProjectileCollider.ResetContactsKeepPrevBits();
-    gProjectileCollider.func_ov000_020a445c(&mPos, &gOverlapColliderParams, 0, 0);
+    gProjectileCollider.RecordContactsAtPosition(&mPos, &gOverlapColliderParams, 0, 0);
     return (u16) (gProjectileCollider.mContactCategoryBits & 1) != 0;
 }
 

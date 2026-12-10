@@ -2,15 +2,15 @@
 
 #include "types.h"
 
-extern void *data_ov000_020ca210[];
-extern void *data_ov000_020ca218[];
-extern void *data_ov000_020ca220[];
-extern s32 data_ov000_020ca228[];
-extern s32 data_ov000_020ca230[];
-extern s32 data_ov000_020ca238[];
-extern s32 data_ov000_020ca240[];
-extern void *data_ov000_020ca24c[];
-extern s32 data_ov000_020ca258[5][2];
+extern void *gRowPairOamEntries[];
+extern void *gSecondRowValueOamEntries[];
+extern void *gSecondRowValuePairOamEntries[];
+extern s32 gSecondRowValuePosIndices[];
+extern s32 gFirstRowPairPosIndices[];
+extern s32 gSecondRowPairPosIndices[];
+extern s32 gFirstRowValuePosIndices[];
+extern void *gFirstRowValueOamEntries[];
+extern s32 gSecondRowValuePairPosIndices[5][2];
 extern u8 gSelectedRow;
 extern s32 gFirstRowOffsetX;
 extern s32 gThirdRowOffset;

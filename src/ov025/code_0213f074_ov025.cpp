@@ -459,7 +459,7 @@ s32 Gesso::DrawObject() {
             segmentRotation.mAngleX = mRotation.mAngleX;
             segmentRotation.mAngleY = mRotation.mAngleY;
             segmentRotation.mAngleZ = mRotation.mAngleZ;
-            func_ov000_020a04c0(&segmentPos, &segmentRotation, 1);
+            CallWrapPositionFunc(&segmentPos, &segmentRotation, 1);
             func_02044814(&data_0208b6e8, segmentPos.x, segmentPos.y, segmentPos.z);
             ConcatRotationsYXZ(&data_0208b6e8, segmentRotation.mAngleX, segmentRotation.mAngleY,
                                segmentRotation.mAngleZ);

@@ -454,7 +454,7 @@ s32 WYougan::DrawObject() {
                 v3.mAngleY = mSlotAngles[i].mAngleY;
                 v3.mAngleZ = mSlotAngles[i].mAngleZ;
                 func_ov010_02105640_inline(mScale, mSlotScales[i].mX, mSlotScales[i].mX, mSlotScales[i].mX);
-                func_ov000_020a04c0(&v2, &v3, 1);
+                CallWrapPositionFunc(&v2, &v3, 1);
                 func_02044814(&data_0208b6e8, v2.x, v2.y, v2.z);
                 ConcatRotationsYXZ(&data_0208b6e8, v3.mAngleX, v3.mAngleY, v3.mAngleZ);
                 mWYouganNsbmd.mDrawMatrix = data_0208b6e8;

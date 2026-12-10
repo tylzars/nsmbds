@@ -56,7 +56,7 @@ s32 LineAttachment::TryFindLine(s32 topResult, s32 lineFlags, s32 extendEnds) {
     s32 isAccepted;
     u8 groupBits;
     Unk0201cd7c *line;
-    groupBits = data_ov000_020ca850 & 0x24;
+    groupBits = gExecuteBlockedMask & 0x24;
     data_0208ae98 = 0x80000000;
     data_0208ae8c = mLine;
     mLine = NULL;
@@ -134,7 +134,7 @@ void LineAttachment::RefreshAngle(s16 angle, u32 lineBits) {
 }
 
 s32 LineAttachment::TrySnapToLineByKind(Unk0201cd7c *line, s32 topResult, s32 lineFlags, s32 extendEnds) {
-    u8 groupBits = data_ov000_020ca850 & 0x24;
+    u8 groupBits = gExecuteBlockedMask & 0x24;
     s32 tableColumn = 0;
     if (groupBits != 0) {
         tableColumn = 1;
@@ -169,7 +169,7 @@ s32 LineAttachment::TrySnapToLineByKindWithWrap(Unk0201cd7c *line, s32 topResult
     u8 groupBits;
     Unk0201d49cFn *handlerEntry;
 
-    groupBits = data_ov000_020ca850 & 0x24;
+    groupBits = gExecuteBlockedMask & 0x24;
     tableColumn = 0;
     if (groupBits != 0) {
         tableColumn = 1;

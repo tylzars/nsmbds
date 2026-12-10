@@ -976,7 +976,7 @@ s32 Wakaba::DrawObject() {
             b.mAngleY = -0x2000;
         }
     }
-    func_ov000_020a04c0(&a, &b, 1);
+    CallWrapPositionFunc(&a, &b, 1);
     func_02044814(&data_0208b6e8, a.x, a.y, a.z);
     func_0204485c(&data_0208b6e8, b.mAngleZ);
     if (mFacing != 0) {
@@ -999,7 +999,7 @@ s32 Wakaba::DrawObject() {
         a.x = mSegmentPositions[i].x;
         a.y = mSegmentPositions[i].y;
         a.z = mSegmentPositions[i].z;
-        func_ov000_020a04c0(&a, &b, 1);
+        CallWrapPositionFunc(&a, &b, 1);
         func_02044814(&data_0208b6e8, a.x, a.y, a.z);
         func_02044888(&data_0208b6e8, b.mAngleY);
         if (mFacing != 0) {

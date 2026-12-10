@@ -108,7 +108,7 @@ void PendulumChain::NotifyEndRequested() {}
 s32 PendulumChain::DrawObject() {
     Vector drawPos(mPos);
     Rotation drawRotation = mRotation;
-    func_ov000_020a04c0(&drawPos, &drawRotation, 1);
+    CallWrapPositionFunc(&drawPos, &drawRotation, 1);
     DrawThroughPoints(&drawPos, 4);
     return TRUE;
 }

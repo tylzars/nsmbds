@@ -49,8 +49,8 @@ Process *CreateOrthographicCamera(void) {
 }
 
 s32 OrthographicCamera::TryInitOnCreate() {
-    data_ov000_020caa3c = 0x1000;
-    MTX_Identity43_(&data_ov000_020caa54);
+    gCameraZoom = 0x1000;
+    MTX_Identity43_(&gCameraRotationMatrix);
     mCamUp.x = 0;
     mCamUp.y = 0x1000;
     mCamUp.z = 0;
@@ -61,7 +61,7 @@ s32 OrthographicCamera::TryInitOnCreate() {
     func_ov009_020daaec_inline1(lightVector);
     for (s32 i = 0; i < 4; i++) {
         func_ov009_020daaec_inline2(i, lightVector);
-        data_ov000_020caa40[i] = 0x7fff;
+        gLightColors[i] = 0x7fff;
     }
     NNS_G3dGlbLightVector(0, lightVector.x, lightVector.y, lightVector.z);
     NNS_G3dGlbLightColor(0, 0x7fff);

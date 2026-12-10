@@ -597,7 +597,7 @@ s32 Killer::DrawObject() {
     Vector drawPosition(mPos);
     Rotation drawAngles = mRotation;
     RefreshDrawScale();
-    func_ov000_020a04c0(&drawPosition, &drawAngles, 1);
+    CallWrapPositionFunc(&drawPosition, &drawAngles, 1);
     func_02044814(&data_0208b6e8, drawPosition.x, drawPosition.y, drawPosition.z);
     ConcatRotationsYXZ(&data_0208b6e8, drawAngles.mAngleX, drawAngles.mAngleY, drawAngles.mAngleZ);
     mModel.mDrawMatrix = data_0208b6e8;

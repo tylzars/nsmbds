@@ -117,7 +117,7 @@ s32 Yajirusi::DrawObject() {
     Vector a(mPos);
     Rotation b(mRotation);
     RefreshDrawScale();
-    func_ov000_020a04c0(&a, &b, 1);
+    CallWrapPositionFunc(&a, &b, 1);
     func_02044814(&data_0208b6e8, a.x, a.y, a.z);
     func_02044888(&data_0208b6e8, b.mAngleY);
     func_020448b4(&data_0208b6e8, b.mAngleX);

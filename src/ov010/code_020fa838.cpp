@@ -86,7 +86,7 @@ void AdvanceEdgeZoom(void) {
     s32 zoom;
     s32 secondX;
     s32 firstX;
-    if ((u8) (data_ov000_020ca850 & 4) != 0) {
+    if ((u8) (gExecuteBlockedMask & 4) != 0) {
         for (i = 0; i < 2; i++) {
             gEdgeZoomRequestXs[i] = 0;
         }
@@ -145,7 +145,7 @@ void AdvanceZoomToNormal(void) {
     s32 i;
     s32 yOffset;
     s32 zoom;
-    if ((u8) (data_ov000_020ca850 & 4) != 0) {
+    if ((u8) (gExecuteBlockedMask & 4) != 0) {
         gZoomState = ZOOM_STATE_EDGE;
         return;
     }

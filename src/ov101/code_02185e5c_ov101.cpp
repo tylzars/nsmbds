@@ -116,7 +116,7 @@ s32 Burner1x6::TryInitOnCreate() {
 s32 Burner1x6::DrawObject() {
     Vector drawPos = mPos;
     Rotation drawRotation = mFireCannonRotation;
-    func_ov000_020a04c0(&drawPos, &drawRotation, 0);
+    CallWrapPositionFunc(&drawPos, &drawRotation, 0);
     func_02044814(&data_0208b6e8, drawPos.x, drawPos.y, drawPos.z);
     func_0204485c(&data_0208b6e8, drawRotation.mAngleZ);
     mFireCannonNsbmd.mDrawMatrix = data_0208b6e8;
@@ -134,7 +134,7 @@ s32 Burner1x6::DrawObject() {
         drawRotation.mAngleX = mRotation.mAngleX;
         drawRotation.mAngleY = mRotation.mAngleY;
         drawRotation.mAngleZ = mRotation.mAngleZ;
-        func_ov000_020a04c0(&drawPos, &drawRotation, 0);
+        CallWrapPositionFunc(&drawPos, &drawRotation, 0);
         func_02044814(&data_0208b6e8, drawPos.x, drawPos.y, drawPos.z);
         func_0204485c(&data_0208b6e8, drawRotation.mAngleZ);
         mBurner1x6RightNsbmd.mDrawMatrix = data_0208b6e8;
@@ -239,7 +239,7 @@ BOOL Burner1x6::AdvanceBurnerShown(s32 a) {
                         break;
                 }
 
-                mCollider.func_ov000_020a44b0(0);
+                mCollider.RecordListContacts(0);
                 break;
         }
     }

@@ -831,7 +831,7 @@ s32 BalloonTeresa::DrawObject() {
         Vector v3(mPos);
         Rotation v4(mRotation);
         v3.y = v3.y + mSineOffset;
-        func_ov000_020a04c0(&v3, &v4, 1);
+        CallWrapPositionFunc(&v3, &v4, 1);
         u8 v5 = 0;
         if (mSequenceKind != 1) {
             v5 = mFacing != 0;

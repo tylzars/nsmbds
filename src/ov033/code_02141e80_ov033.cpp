@@ -811,7 +811,7 @@ s32 Wiggler::DrawObject() {
             segmentRotation.mAngleZ = mSegmentAnglesZ[i];
             segmentPos.y = segmentPos.y - 0x1000;
             segmentPos.z = segmentPos.z - depthOffset;
-            func_ov000_020a04c0(&segmentPos, &segmentRotation, 1);
+            CallWrapPositionFunc(&segmentPos, &segmentRotation, 1);
             func_02044814(&data_0208b6e8, segmentPos.x, segmentPos.y, segmentPos.z);
             func_02044888(&data_0208b6e8, segmentRotation.mAngleY);
             func_020448b4(&data_0208b6e8, segmentRotation.mAngleX);

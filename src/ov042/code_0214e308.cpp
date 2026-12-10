@@ -1194,7 +1194,7 @@ s32 Togezo::DrawObject() {
     }
     Vector drawPos = mPos;
     Rotation drawAngles = mRotation;
-    func_ov000_020a04c0(&drawPos, &drawAngles, 1);
+    CallWrapPositionFunc(&drawPos, &drawAngles, 1);
     RefreshDrawScale();
     if (mModelKind == 1) {
         drawPos.y = drawPos.y + 0x6000;

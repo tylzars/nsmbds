@@ -2751,7 +2751,7 @@ void TitleSequence::InitVramLoadFilesAndEnterState(TitleMenu *a) {
     LoadFilesAndInitEmitterManagers();
     mLogo.LoadMenuTitleLogoUBncl();
     SetLightAndMaterialFromTable(0);
-    data_ov000_020caa38 =
+    gCameraObject =
         (WorldObject *) CreateChildOrNullIfEndRequested(PROCESS_KIND_ORTHOGRAPHIC_CAMERA, data_ov009_020dbba8, 0, 0);
     CreateChildren();
     mScrollingBackground.InitBuffersAndLoadCastleNcg();
@@ -3735,7 +3735,7 @@ void ViewOscillation::Advance() {
         }
         mRequestedKind = 0;
     }
-    WorldObject *p = data_ov000_020caa38;
+    WorldObject *p = gCameraObject;
     mAngle += mAnglePerFrame;
     mAmplitude += mAmplitudePerFrame;
     if (mAmplitude < 0) {

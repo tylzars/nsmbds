@@ -245,7 +245,7 @@ s32 ObjE3Ring::DrawObject() {
     b.mAngleX = mRotation.mAngleX;
     b.mAngleY = mRotation.mAngleY;
     b.mAngleZ = mRotation.mAngleZ;
-    func_ov000_020a04c0(&a, &b, 1);
+    CallWrapPositionFunc(&a, &b, 1);
     func_02044814(&data_0208b6e8, a.x, a.y, a.z);
     func_02044888(&data_0208b6e8, b.mAngleY);
     func_0204485c(&data_0208b6e8, b.mAngleZ);

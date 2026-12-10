@@ -316,8 +316,8 @@ void DrawSelectionRows(void) {
     f = gSelectedRow != 0;
     firstRowOffsetX = gFirstRowOffsetX;
     func_0200419c(2, data_ov054_0216e3cc, 0, f, 0, 0, 0, 0, 0, firstRowOffsetX, 0);
-    func_0200419c(data_ov000_020ca240[gFirstRowValue], data_ov000_020ca24c[gFirstRowValue], 0, f, 0, 0, 0, 0, 0,
-                  firstRowOffsetX, 0);
+    func_0200419c(gFirstRowValuePosIndices[gFirstRowValue], gFirstRowValueOamEntries[gFirstRowValue], 0, f, 0, 0, 0, 0,
+                  0, firstRowOffsetX, 0);
     func_0200419c(0, data_ov054_0216e5c4, 0, f, 0, 0, 0, 0, 0, firstRowOffsetX, 0);
     for (i = 0; i < 2; i++) {
         if ((i == 0 && touchedRect == 2) || (i == 1 && touchedRect == 3) ||
@@ -329,7 +329,7 @@ void DrawSelectionRows(void) {
         } else {
             e = 2;
         }
-        func_0200419c(data_ov000_020ca230[i], data_ov000_020ca210[i], 0, e, 0, 0, 0, 0, 0, firstRowOffsetX, 0);
+        func_0200419c(gFirstRowPairPosIndices[i], gRowPairOamEntries[i], 0, e, 0, 0, 0, 0, 0, firstRowOffsetX, 0);
     }
     secondRowOffsetX = gFirstRowOffsetX + gSecondRowExtraOffsetX;
     if (gSecondRowValue == 1) {
@@ -349,11 +349,11 @@ void DrawSelectionRows(void) {
     f = gSelectedRow != 1;
     func_0200419c(6, data_ov054_0216e49c, 0, f, 0, 0, 0, 0, 0, secondRowOffsetX, 0);
     for (i = 0; i < 2; i++) {
-        func_0200419c(data_ov000_020ca258[gSecondRowValue][i], data_ov000_020ca220[i], 0, f, 0, 0, 0, 0, 0,
-                      secondRowOffsetX, 0);
+        func_0200419c(gSecondRowValuePairPosIndices[gSecondRowValue][i], gSecondRowValuePairOamEntries[i], 0, f, 0, 0,
+                      0, 0, 0, secondRowOffsetX, 0);
     }
-    func_0200419c(data_ov000_020ca228[gSecondRowValue], data_ov000_020ca218[gSecondRowValue], 0, f, 0, 0, 0, 0, 0,
-                  secondRowOffsetX, 0);
+    func_0200419c(gSecondRowValuePosIndices[gSecondRowValue], gSecondRowValueOamEntries[gSecondRowValue], 0, f, 0, 0, 0,
+                  0, 0, secondRowOffsetX, 0);
     func_0200419c(1, data_ov054_0216e674, 0, f, 0, 0, 0, 0, 0, secondRowOffsetX, 0);
     for (i = 0; i < 2; i++) {
         if ((i == 0 && touchedRect == 4) || (i == 1 && touchedRect == 5) ||
@@ -365,7 +365,7 @@ void DrawSelectionRows(void) {
         } else {
             e = 2;
         }
-        func_0200419c(data_ov000_020ca238[i], data_ov000_020ca210[i], 0, e, 0, 0, 0, 0, 0, secondRowOffsetX, 0);
+        func_0200419c(gSecondRowPairPosIndices[i], gRowPairOamEntries[i], 0, e, 0, 0, 0, 0, 0, secondRowOffsetX, 0);
     }
     if (gSelectedRow == 2) {
         if ((u8) (gSelectionScreenState + 251) <= 1) {

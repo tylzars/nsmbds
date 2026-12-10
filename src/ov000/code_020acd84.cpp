@@ -122,7 +122,7 @@ void TileMapView::RefreshBg1HorizontalAutoScroll(s32 b) {
     u32 c;
     u32 d;
     RefreshBg1HorizontalParallax(b);
-    u8 f = data_ov000_020ca850 & 4;
+    u8 f = gExecuteBlockedMask & 4;
     gHorizontalScrolls[b].mBg1Scroll = gHorizontalScrolls[b].mBg1Scroll + (c = mAutoScrollOffset[b]);
     if (f != 0) {
         return;
@@ -316,7 +316,7 @@ void TileMapView::AdvanceKeyScrollOffset(s32 b) {
         mKeyScrollRamp[b] = 0;
         return;
     }
-    if ((u8) (data_ov000_020ca850 & 4) != 0) {
+    if ((u8) (gExecuteBlockedMask & 4) != 0) {
         return;
     }
     x = mKeyScrollRamp[b];
@@ -370,7 +370,7 @@ void TileMapView::AdvanceHorizontalLead(s32 position, Vector *c, s32 slotIndex) 
             lead = Approach(lead, 0x28000, 0x1000);
         }
     } else {
-        if ((u8) (data_ov000_020ca850 & 4) != 0) {
+        if ((u8) (gExecuteBlockedMask & 4) != 0) {
             return;
         }
         if (position != mPrevLeadPosition[slotIndex]) {
@@ -2248,7 +2248,7 @@ void TileMapView::AdvancePathScroll(Unk020bbbdcG *a, Vector *b, Vector *c, s32 d
         StartScrollCatchUpAndClearOffsets(d);
         return;
     }
-    if ((u8) (data_ov000_020ca850 & 4) != 0) {
+    if ((u8) (gExecuteBlockedMask & 4) != 0) {
         return;
     }
     switch (mPathScroll[d].mAxisMode) {
@@ -3868,7 +3868,7 @@ void TileMapView::UpdateScrollBounds(s32 a, s32 b, u32 c, s32 d) {
     }
     if (gZoomState == 0) {
         gZoomFactorMax[c] = 0x1000;
-        if ((u8) (data_ov000_020ca850 & 4) == 0) {
+        if ((u8) (gExecuteBlockedMask & 4) == 0) {
             if (k - data_ov000_020cadc4[c] >= gViewWidth[c]) {
                 if (mBottomBound[c] - data_ov000_020cad74[c] >= gViewHeight[c]) {
                     gZoomFactorMax[c] = 0x1800;
@@ -4133,7 +4133,7 @@ void TileMapView::RefreshLineScrollBuffers(s32 b) {
             }
         }
     }
-    if ((u8) (data_ov000_020ca850 & 4) != 0) {
+    if ((u8) (gExecuteBlockedMask & 4) != 0) {
         c++;
     }
     d = mBg1Wave[b].mAngle;
@@ -5426,7 +5426,7 @@ void TileMapView::DrawQuadGrid(s32 b) {
     w.y = d - w.y;
     w.y += y;
     w.z = 0;
-    func_ov000_020a04c0(&v, 0, 1);
+    CallWrapPositionFunc(&v, 0, 1);
     FlushAndDrawQuadGrid(&mQuadGrid, &v, &w, k, mRotationAngle);
 }
 
@@ -5622,7 +5622,7 @@ void TileMapView::ApplyPendingScreenChanges() {
     if (gRegionMovePending[c] != 0) {
         p->MovePlayerToRegionPart(c);
     }
-    if (data_ov000_020cac7c != 0 && (u8) (data_ov000_020ca850 & 4) == 0 && (data_ov000_020ca8c0 & 3) == 0 &&
+    if (data_ov000_020cac7c != 0 && (u8) (gExecuteBlockedMask & 4) == 0 && (data_ov000_020ca8c0 & 3) == 0 &&
         gMenuOpen == 0) {
         (p->*data_ov000_020cae80[data_ov000_020cac7c - 1])();
     }

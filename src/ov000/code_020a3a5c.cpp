@@ -6,7 +6,7 @@
 #include "ov000/unk_types.h"
 #include "code_020580c4.h"
 
-extern "C" const Unk020c2544 data_ov000_020c2544[6] = {
+extern "C" const LightMaterialRow gLightMaterialTable[6] = {
     {0, -0x1000, -0x1000, 0x7fff, 0x7fff, 0x18c6, 0x212a},
     {-0x300, 0xa00, -0x1000, 0x7ffb, 0x7fff, 0x18c6, 0x212a},
     {0, 0x1000, -0x1000, 0x7fff, 0x7fff, 0x18c6, 0x212a},
@@ -17,25 +17,25 @@ extern "C" const Unk020c2544 data_ov000_020c2544[6] = {
 
 void NormalizeAndStoreLightVector(s32 index, Vector *vector) {
     vector->Normalize();
-    data_ov000_020caa84[index].x = vector->x;
-    data_ov000_020caa84[index].y = vector->y;
-    data_ov000_020caa84[index].z = vector->z;
+    gLightVectors[index].x = vector->x;
+    gLightVectors[index].y = vector->y;
+    gLightVectors[index].z = vector->z;
 }
 
 void SetLightAndMaterialFromTable(u32 tableIndex) {
     if (tableIndex >= 6) {
         tableIndex = 0;
     }
-    const Unk020c2544 *row = &data_ov000_020c2544[tableIndex];
-    Vector lightVector(row->mUnk_00, row->mUnk_02, row->mUnk_04);
+    const LightMaterialRow *row = &gLightMaterialTable[tableIndex];
+    Vector lightVector(row->mLightVectorX, row->mLightVectorY, row->mLightVectorZ);
     lightVector.Normalize();
     NNS_G3dGlbLightVector(0, lightVector.x, lightVector.y, lightVector.z);
-    NNS_G3dGlbLightColor(0, row->mUnk_06);
+    NNS_G3dGlbLightColor(0, row->mLightColor);
     NormalizeAndStoreLightVector(0, &Vector(lightVector.x, lightVector.y, lightVector.z));
-    data_ov000_020caa40[0] = row->mUnk_06;
-    gMaterialDiffuse = row->mUnk_08;
-    gMaterialAmbient = row->mUnk_0a;
-    gMaterialEmission = row->mUnk_0c;
+    gLightColors[0] = row->mLightColor;
+    gMaterialDiffuse = row->mMaterialDiffuse;
+    gMaterialAmbient = row->mMaterialAmbient;
+    gMaterialEmission = row->mMaterialEmission;
     SetMaterialColors();
 }
 
@@ -51,12 +51,12 @@ s32 CameraProcess::DrawObject() {
 
 inline CameraProcess::~CameraProcess() {}
 
-UnkStruct_02003080 data_ov000_020caa84[4];
+UnkStruct_02003080 gLightVectors[4];
 u16 gMaterialDiffuse;
 u16 gMaterialAmbient;
 u16 gMaterialEmission;
 u16 gArchiveHeap;
-WorldObject *data_ov000_020caa38;
-s32 data_ov000_020caa3c;
-u16 data_ov000_020caa40[4];
-MtxFx43 data_ov000_020caa54;
+WorldObject *gCameraObject;
+s32 gCameraZoom;
+u16 gLightColors[4];
+MtxFx43 gCameraRotationMatrix;

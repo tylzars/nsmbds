@@ -27,8 +27,8 @@ Process *CreateWorldSelectCamera(void) {
 }
 
 s32 WorldSelectCamera::TryInitOnCreate() {
-    data_ov000_020caa3c = 0x1000;
-    MTX_Identity43_(&data_ov000_020caa54);
+    gCameraZoom = 0x1000;
+    MTX_Identity43_(&gCameraRotationMatrix);
     mCamUp.x = 0;
     mCamUp.y = 0x1000;
     mCamUp.z = 0;
@@ -47,7 +47,7 @@ s32 WorldSelectCamera::TryInitOnCreate() {
             Vector w(v.x, v.y, v.z);
             NormalizeAndStoreLightVector(i, &w);
         }
-        data_ov000_020caa40[i] = 0x7fff;
+        gLightColors[i] = 0x7fff;
     }
     NNS_G3dGlbLightVector(0, v.x, v.y, v.z);
     NNS_G3dGlbLightVector(1, v.x, v.y, v.z);

@@ -41,7 +41,7 @@ void Bone0KindModel::DrawProjectileModel(s32 projectileAddress) {
     drawPos.y = posAddress->y;
     drawPos.z = posAddress->z;
     Rotation drawRotation(projectile->mRotation);
-    func_ov000_020a04c0(&drawPos, &drawRotation, 1);
+    CallWrapPositionFunc(&drawPos, &drawRotation, 1);
     func_02044814(&data_0208b6e8, drawPos.x, drawPos.y, drawPos.z);
     func_02044888(&data_0208b6e8, drawRotation.mAngleY);
     func_020448b4(&data_0208b6e8, drawRotation.mAngleX);
@@ -105,7 +105,7 @@ BOOL ModelProjectile::AdvanceFifthKind() {
 BOOL ModelProjectile::ApplyFifthKindContact() {
     Collider *collider = &gModelProjectileCollider;
     collider->ResetContactsKeepPrevBits();
-    if ((collider->func_ov000_020a445c(&mPos, &gFifthKindColliderParams, 0, 0) & 1) != 0) {
+    if ((collider->RecordContactsAtPosition(&mPos, &gFifthKindColliderParams, 0, 0) & 1) != 0) {
         SlotPlayer *object = GetContactSlotPlayer(collider);
         if (object != 0) {
             if (!func_ov010_020e8410_inline(object)) {

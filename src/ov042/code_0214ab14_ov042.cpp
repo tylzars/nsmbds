@@ -250,7 +250,7 @@ s32 ObjRotCannon::TryInitOnCreate() {
 const s32 gFallStartVelocityX[8] = {0x1200, 0x1400, 0x1600, 0x1800, 0x1a00, 0x1c00, 0x1e00, 0x2000};
 
 void FlagContactAndFallOnGiant(ObjRotCannon *column, SlotPlayer *touchingObject) {
-    if ((u8) (data_ov000_020ca850 & 4) != 0) {
+    if ((u8) (gExecuteBlockedMask & 4) != 0) {
         return;
     }
     if ((data_ov000_020ca8d0 & 1) != 0) {
@@ -272,7 +272,7 @@ void FlagContactAndFallOnGiant(ObjRotCannon *column, SlotPlayer *touchingObject)
 }
 
 void func_ov042_0214b024(ObjRotCannon *column, SlotPlayer *touchingObject) {
-    if ((u8) (data_ov000_020ca850 & 4) != 0) {
+    if ((u8) (gExecuteBlockedMask & 4) != 0) {
         return;
     }
     if ((data_ov000_020ca8d0 & 1) != 0) {
@@ -326,7 +326,7 @@ s32 ObjRotCannon::DrawObject() {
                 drawAngles.mAngleX = pitchAngle;
                 drawAngles.mAngleY = yawAngle;
                 drawAngles.mAngleZ = 0;
-                func_ov000_020a04c0(&drawPosition, &drawAngles, 1);
+                CallWrapPositionFunc(&drawPosition, &drawAngles, 1);
                 func_02044814(&data_0208b6e8, drawPosition.x, drawPosition.y, drawPosition.z);
                 func_02044888(&data_0208b6e8, drawAngles.mAngleY);
                 ConcatTranslationMatrix(&data_0208b6e8, 0, 0x8000, 0);
@@ -346,7 +346,7 @@ s32 ObjRotCannon::DrawObject() {
             drawAngles.mAngleY = mYawAngles[segmentIndex];
             drawAngles.mAngleX = 0;
             drawAngles.mAngleZ = 0;
-            func_ov000_020a04c0(&drawPosition, &drawAngles, 1);
+            CallWrapPositionFunc(&drawPosition, &drawAngles, 1);
             func_02044814(&data_0208b6e8, drawPosition.x, drawPosition.y, drawPosition.z);
             ConcatRotationsYXZ(&data_0208b6e8, drawAngles.mAngleX, drawAngles.mAngleY, drawAngles.mAngleZ);
             u8 modelIndexIntact = (mFollowerMask & (1 << segmentIndex)) >> segmentIndex;

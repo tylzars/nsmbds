@@ -47,7 +47,7 @@ BOOL func_ov000_020a6c9c(void *a);
 class Rotation;
 class Process;
 Process *CreateWithStartValues(u16 kind, u32 param, Vector *position, Rotation *rotation, s32 *scale, s8 *ownerSlot);
-SlotPlayer *GetContactSlotPlayer(Collider *a);
+SlotPlayer *GetContactSlotPlayer(Collider *collider);
 BOOL IsColliderOffViewTop(s32 ownerY, Collider *collider, s32 slot);
 
 void ResolveSlideOrThrownContact(Collider *ownCollider, Collider *otherCollider);
@@ -497,18 +497,18 @@ public:
 };
 
 class SlotPlayer;
-extern SlotPlayer *(*data_ov000_020c6c14[])(s32 a, s32 b, void *c, void *d);
-extern u8 (*data_ov000_020c6c20[])(s32 a, s32 b);
+extern SlotPlayer *(*gNearestFinderTable[])(s32 a, s32 b, void *c, void *d);
+extern u8 (*gLessFuncTable[])(s32 a, s32 b);
 extern u8 (*gLessFunc)(s32 a, s32 b);
 extern SlotPlayer *(*gNearestFinder)(s32 a, s32 b, void *c, void *d);
 
 void ResolveEnemyOrPlayerContact(Collider *ownCollider, Collider *otherCollider);
 void ResolveCarriedContact(Collider *ownCollider, Collider *otherCollider);
-void SetNearestFinder(u32 a);
-void func_ov000_020a04c0(void *a, void *b, s32 c);
-void SetWrapPositionFuncWrapper(u32 a);
-void SetLessFunc(u32 a);
-void SetWrapLevel(u32 a);
+void SetNearestFinder(u32 wrapLevel);
+void CallWrapPositionFunc(void *position, void *rotation, s32 addPeriodBelowLimit);
+void SetWrapPositionFuncWrapper(u32 wrapLevel);
+void SetLessFunc(u32 wrapLevel);
+void SetWrapLevel(u32 wrapLevel);
 BOOL IsLessWrapped(s32 a, s32 b);
 BOOL IsLess(s32 a, s32 b);
 

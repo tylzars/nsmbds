@@ -94,7 +94,7 @@ public:
 };
 
 extern const u32 gModelIndices[10];
-extern MtxFx43 data_ov000_020caa54;
+extern MtxFx43 gCameraRotationMatrix;
 extern s32 gViewWidth[];
 
 extern "C" {

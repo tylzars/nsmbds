@@ -747,7 +747,7 @@ s32 DamagingEdgeMover::DrawObject() {
     NNS_G3dGeFlushBuffer();
     G3_LoadMtx43(&data_02085b20);
     Vector drawPos(mPos);
-    func_ov000_020a04c0(&drawPos, NULL, 1);
+    CallWrapPositionFunc(&drawPos, NULL, 1);
     if (mIsHorizontal != 0) {
         drawPos.x = drawPos.x + mAxisOffset;
     } else {

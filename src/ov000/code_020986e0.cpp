@@ -1856,7 +1856,7 @@ s32 ReactiveObject::TryPassExecuteGate() {
 }
 
 void ReactiveObject::ProcessExecuteResult(s32 a) {
-    if ((u8) (data_ov000_020ca850 & 0xa6) == 0) {
+    if ((u8) (gExecuteBlockedMask & 0xa6) == 0) {
         mPushedSideBits = 0;
     }
     ColliderObject::ProcessExecuteResult(a);
@@ -3626,7 +3626,7 @@ void ResolveSlideOrThrownContact(Collider *ownCollider, Collider *otherCollider)
             if ((u16) (ownCollider->mContactSecondCategoryBits & COLLIDER_NONZERO_SECOND_CATEGORY_BITS) != 0) {
                 return;
             }
-            if ((u8) (ownCollider->mUnk_a5 & 1) == 0) {
+            if ((u8) (ownCollider->mSecondMismatchBits & 1) == 0) {
                 return;
             }
             if ((u16) (otherCollider->mParams.mFlags & 0x8000) != 0) {

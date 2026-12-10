@@ -27,7 +27,7 @@ s32 ModelObject::DrawObject() {
     drawPos.x = drawPos.x + mDrawOffset.mX;
     drawPos.y = drawPos.y + mDrawOffset.mY;
     this->RefreshDrawScale();
-    func_ov000_020a04c0(&drawPos, &drawAngles, 1);
+    CallWrapPositionFunc(&drawPos, &drawAngles, 1);
     func_02044814(&data_0208b6e8, drawPos.x, drawPos.y, drawPos.z);
     func_02044888(&data_0208b6e8, drawAngles.mAngleY);
     if (mRotationOffset.mY == 0) {

@@ -721,7 +721,7 @@ Unk0213f470Fn gKaronHeadReattachFuncEntry = &Karon::AdvanceHeadReattach;
 const s16 gKaronAngleYByFacing[2] = {0x2000, -0x2000};
 
 void Karon::ProcessExecuteResult(s32 a) {
-    u8 v1 = data_ov000_020ca850 & mGroupMask;
+    u8 v1 = gExecuteBlockedMask & mGroupMask;
     if (v1 == 0 && mEndRequested == 0) {
         TryAddToParentLists(&mHeadTileContact);
     }

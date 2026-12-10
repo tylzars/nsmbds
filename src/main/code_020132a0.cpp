@@ -45,8 +45,8 @@ UnkStruct_020137b8::UnkStruct_020137b8() {
     p = this;
     p->mGateBlockFlags |= PROCESS_FLAG_BLOCK_CHILD_EXECUTE;
     p->mGateBlockFlags |= PROCESS_FLAG_BLOCK_CHILD_DRAW;
-    data_ov000_020ca850 = 0;
-    data_ov000_020ca84c = 0;
+    gExecuteBlockedMask = 0;
+    gDrawBlockedMask = 0;
     data_02088f34 = 0;
 }
 

@@ -1992,7 +1992,7 @@ s32 ContentObject::DrawObject() {
         drawPos.x = mHomePos.mX;
         drawPos.y = mHomePos.mY;
         drawPos.z = 0xe0000;
-        func_ov000_020a04c0(&drawPos, &drawRotation, 1);
+        CallWrapPositionFunc(&drawPos, &drawRotation, 1);
         func_02044814(&data_0208b6e8, drawPos.x, drawPos.y, drawPos.z);
         func_02044888(&data_0208b6e8, drawRotation.mAngleY);
         func_020448b4(&data_0208b6e8, drawRotation.mAngleX);
@@ -2007,7 +2007,7 @@ s32 ContentObject::DrawObject() {
         drawRotation.mAngleX = mRotation.mAngleX;
         drawRotation.mAngleY = mRotation.mAngleY;
         drawRotation.mAngleZ = *&mRotation.mAngleZ;
-        func_ov000_020a04c0(&drawPos, &drawRotation, 1);
+        CallWrapPositionFunc(&drawPos, &drawRotation, 1);
         func_02044814(&data_0208b6e8, drawPos.x, drawPos.y, drawPos.z);
         func_02044888(&data_0208b6e8, drawRotation.mAngleY);
         func_020448b4(&data_0208b6e8, drawRotation.mAngleX);
@@ -2043,7 +2043,7 @@ s32 ContentObject::DrawObject() {
     drawPos.x = mPos.x;
     drawPos.y = mPos.y;
     drawPos.z = mPos.z;
-    func_ov000_020a04c0(&drawPos, &drawRotation, 1);
+    CallWrapPositionFunc(&drawPos, &drawRotation, 1);
     if ((u16) (mKind + 0xfff2) <= 3) {
         AddMainOamEntriesScrolled(data_ov054_0216fa68[frameIndex], drawPos.x,
                                   drawPos.y + (s32) (((s64) drawScale.mY * 0x8000 + 0x800) >> 12),

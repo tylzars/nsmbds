@@ -574,7 +574,7 @@ s32 ContentBlock::AdvanceOnExecute() {
 s32 ContentBlock::DrawObject() {
     Vector a(mPos);
     Rotation b(mRotation);
-    func_ov000_020a04c0(&a, &b, 1);
+    CallWrapPositionFunc(&a, &b, 1);
     s32 v2;
     s32 v1 = data_ov010_02121488[mBlockKind];
     if (v1 == 0) {

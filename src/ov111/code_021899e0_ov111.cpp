@@ -230,13 +230,13 @@ s32 GrowingBlock::DrawObject() {
     Rotation rotation(mRotation);
     drawPos.x = mPos.x;
     drawPos.y = mPos.y;
-    func_ov000_020a04c0(&drawPos, &rotation, 1);
+    CallWrapPositionFunc(&drawPos, &rotation, 1);
     AddMainOamEntriesScrolled(data_ov011_0212f180[mBumpingUp + 19], drawPos.x, drawPos.y + 0x8000, 0x20, 0, 0,
                               &mBumpScale, 0, 0, 0);
     for (s32 height = mHeight; height > 0; height -= 0x10000) {
         drawPos.x = mPos.x;
         drawPos.y = mPos.y + height;
-        func_ov000_020a04c0(&drawPos, &rotation, 1);
+        CallWrapPositionFunc(&drawPos, &rotation, 1);
         AddMainOamEntriesScrolled(data_ov011_0212f180[19], drawPos.x, drawPos.y + 0x8000, 0x20, 0, 0, 0, 0, 0, 0);
     }
     return 1;

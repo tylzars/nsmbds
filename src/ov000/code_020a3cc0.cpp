@@ -8,7 +8,7 @@
 #include "main/code_020204d0.h"
 #include "code_01ffc968.h"
 
-BOOL(*data_ov000_020c6efc[3])
+BOOL(*gOverlapFuncTable[3])
 (Collider *, Collider *) = {TrySetPairOverlap, TrySetPairOverlapWrapped, TrySetPairOverlapWrapped};
 
 Collider::Collider() {
@@ -25,20 +25,20 @@ void Collider::ClearListLinks() {
     mInList = 0;
 }
 
-void Collider::SetupCollider(WorldObject *b, const ColliderParams *c, u8 d) {
-    mOwner = b;
-    mParams.mOffsetX = c->mOffsetX;
-    mParams.mOffsetY = c->mOffsetY;
-    mParams.mHalfWidth = c->mHalfWidth;
-    mParams.mHalfHeight = c->mHalfHeight;
-    mParams.mCategory = c->mCategory;
-    mParams.mSecondCategory = c->mSecondCategory;
-    mParams.mCategoryMask = c->mCategoryMask;
-    mParams.mSecondCategoryMask = c->mSecondCategoryMask;
-    mParams.mFlags = c->mFlags;
-    mParams.mContactCallback = c->mContactCallback;
-    mDepthFilter = d;
-    mUnk_a5 = 0;
+void Collider::SetupCollider(WorldObject *owner, const ColliderParams *params, u8 depthFilter) {
+    mOwner = owner;
+    mParams.mOffsetX = params->mOffsetX;
+    mParams.mOffsetY = params->mOffsetY;
+    mParams.mHalfWidth = params->mHalfWidth;
+    mParams.mHalfHeight = params->mHalfHeight;
+    mParams.mCategory = params->mCategory;
+    mParams.mSecondCategory = params->mSecondCategory;
+    mParams.mCategoryMask = params->mCategoryMask;
+    mParams.mSecondCategoryMask = params->mSecondCategoryMask;
+    mParams.mFlags = params->mFlags;
+    mParams.mContactCallback = params->mContactCallback;
+    mDepthFilter = depthFilter;
+    mSecondMismatchBits = 0;
     mDisabledBits = 0;
 }
 
@@ -53,7 +53,7 @@ void Collider::ResetContactsKeepPrevBits() {
     mPrevContactCategoryBits = mContactCategoryBits;
     mContactCategoryBits = 0;
     mContactSecondCategoryBits = 0;
-    mUnk_a5 = 0;
+    mSecondMismatchBits = 0;
     mDisabledBits &= ~COLLIDER_DISABLED_UNTIL_CONTACTS_CLEARED;
     for (i = 0; i < 10; i++) {
         mHalfOverlapColumns[i] = 0;
@@ -94,59 +94,61 @@ void Collider::RemoveFromColliderList() {
     ClearListLinks();
 }
 
-u16 Collider::func_ov000_020a44b0(s32 b) {
-    Collider *c = gColliderHead;
-    u8 d;
-    u8 e;
-    u16 g;
-    u16 h;
-    u16 j;
-    u16 n;
-    ColliderParams *a;
+u16 Collider::RecordListContacts(s32 unused) {
+    Collider *other = gColliderHead;
+    u8 currentCategoryIndex;
+    u8 secondCategoryIndex;
+    u16 categoryMask;
+    u16 secondCategoryBit;
+    u16 otherSecondMask;
+    u16 otherCategoryMask;
+    ColliderParams *otherParams;
     mPrevContactCategoryBits = mContactCategoryBits;
     if ((u8) (mDisabledBits & COLLIDER_DISABLED_ANY) == 0) {
-        u16 f;
-        d = mParams.mCategory;
-        f = 1 << d;
-        e = mParams.mSecondCategory;
-        g = mParams.mCategoryMask;
-        h = 1 << e;
-        if (c != 0) {
-            u16 i;
+        u16 categoryBit;
+        currentCategoryIndex = mParams.mCategory;
+        categoryBit = 1 << currentCategoryIndex;
+        secondCategoryIndex = mParams.mSecondCategory;
+        categoryMask = mParams.mCategoryMask;
+        secondCategoryBit = 1 << secondCategoryIndex;
+        if (other != NULL) {
+            u16 otherCategoryBit;
             do {
-                u16 m;
-                if (c != this) {
+                u16 otherSecondMaskValue;
+                if (other != this) {
                     if ((u8) (mDisabledBits & COLLIDER_DISABLED_ANY) == 0) {
-                        if ((u8) (c->mDisabledBits & COLLIDER_DISABLED_ANY) == 0) {
-                            ColliderParams *k = &c->mParams;
-                            d = k->mCategory;
-                            i = 1 << d;
-                            n = k->mCategoryMask;
-                            m = *(volatile u16 *) &k->mSecondCategoryMask;
-                            m = (u16) m;
-                            j = m;
-                            if ((g & i) != 0) {
-                                if ((n & f) != 0) {
-                                    a = &c->mParams;
+                        if ((u8) (other->mDisabledBits & COLLIDER_DISABLED_ANY) == 0) {
+                            ColliderParams *otherParamsAlias = &other->mParams;
+                            currentCategoryIndex = otherParamsAlias->mCategory;
+                            otherCategoryBit = 1 << currentCategoryIndex;
+                            otherCategoryMask = otherParamsAlias->mCategoryMask;
+                            otherSecondMaskValue = *(volatile u16 *) &otherParamsAlias->mSecondCategoryMask;
+                            otherSecondMaskValue = (u16) otherSecondMaskValue;
+                            otherSecondMask = otherSecondMaskValue;
+                            if ((categoryMask & otherCategoryBit) != 0) {
+                                if ((otherCategoryMask & categoryBit) != 0) {
+                                    otherParams = &other->mParams;
                                     if (mDepthFilter == COLLIDER_DEPTH_FILTER_ANY ||
-                                        c->mDepthFilter == COLLIDER_DEPTH_FILTER_ANY ||
-                                        mDepthFilter == c->mDepthFilter) {
-                                        if (gOverlapFuncs[(u8) (mShapeKind + c->mShapeKind * 4)](this, c) != 0) {
-                                            mContactCategoryBits |= i;
-                                            c->mContactCategoryBits |= f;
-                                            if (e != 0) {
-                                                if ((j & h) != 0) {
-                                                    c->mContactSecondCategoryBits = c->mContactSecondCategoryBits | h;
+                                        other->mDepthFilter == COLLIDER_DEPTH_FILTER_ANY ||
+                                        mDepthFilter == other->mDepthFilter) {
+                                        if (gOverlapFuncs[(u8) (mShapeKind + other->mShapeKind * 4)](this, other) !=
+                                            0) {
+                                            mContactCategoryBits |= otherCategoryBit;
+                                            other->mContactCategoryBits |= categoryBit;
+                                            if (secondCategoryIndex != 0) {
+                                                if ((otherSecondMask & secondCategoryBit) != 0) {
+                                                    other->mContactSecondCategoryBits =
+                                                        other->mContactSecondCategoryBits | secondCategoryBit;
                                                 } else {
-                                                    mUnk_a5 |= 1;
-                                                    c->mUnk_a5 |= 2;
+                                                    mSecondMismatchBits |= 1;
+                                                    other->mSecondMismatchBits |= 2;
                                                 }
                                             }
-                                            if (mParams.mContactCallback != 0) {
-                                                mParams.mContactCallback(this, c);
+                                            if (mParams.mContactCallback != NULL) {
+                                                mParams.mContactCallback(this, other);
                                             }
-                                            if (a->mContactCallback != 0) {
-                                                a->mContactCallback(c, this);
+                                            if (otherParams->mContactCallback != NULL) {
+                                                otherParams->mContactCallback(other, this);
                                             }
                                         }
                                     }
@@ -155,20 +157,21 @@ u16 Collider::func_ov000_020a44b0(s32 b) {
                         }
                     }
                 }
-                c = c->mNext;
-            } while (c != 0);
+                other = other->mNext;
+            } while (other != NULL);
         }
     }
     return mContactCategoryBits;
 }
 
-u16 Collider::func_ov000_020a445c(Vector *b, const ColliderParams *c, u8 d, s32 e) {
-    SetupCollider(gSceneDriver, c, d);
-    WorldObject *f = gSceneDriver;
-    f->mPos.x = b->x;
-    f->mPos.y = b->y;
-    f->mPos.z = b->z;
-    return func_ov000_020a44b0(e);
+u16 Collider::RecordContactsAtPosition(Vector *position, const ColliderParams *params, u8 depthFilter,
+                                       s32 ignoredByCallee) {
+    SetupCollider(gSceneDriver, params, depthFilter);
+    WorldObject *sharedObject = gSceneDriver;
+    sharedObject->mPos.x = position->x;
+    sharedObject->mPos.y = position->y;
+    sharedObject->mPos.z = position->z;
+    return RecordListContacts(ignoredByCallee);
 }
 
 void InitColliderList(void) {
@@ -177,24 +180,26 @@ void InitColliderList(void) {
     InitOverlapFuncs(0);
 }
 
-BOOL IsCenterDistanceWithinSizes(Collider *a, Collider *b) {
-    WorldObject *f = a->mOwner;
-    WorldObject *g = b->mOwner;
-    if (f == g) {
+BOOL IsCenterDistanceWithinSizes(Collider *first, Collider *second) {
+    WorldObject *firstOwner = first->mOwner;
+    WorldObject *secondOwner = second->mOwner;
+    if (firstOwner == secondOwner) {
         return FALSE;
     }
-    PlaneVector c;
-    PlaneVector d;
-    PlaneVector e;
-    ColliderParams *h = &a->mParams;
-    ColliderParams *i = &b->mParams;
-    c.mX = h->mOffsetX + f->mPos.x;
-    c.mY = h->mOffsetY + f->mPos.y;
-    d.mX = i->mOffsetX + g->mPos.x;
-    d.mY = i->mOffsetY + g->mPos.y;
-    e.mX = d.mX - c.mX;
-    e.mY = d.mY - c.mY;
-    if (ComputeLength(e) <= (h->mHalfWidth + h->mHalfHeight + i->mHalfWidth + i->mHalfHeight) / 2) {
+    PlaneVector firstCenter;
+    PlaneVector secondCenter;
+    PlaneVector centerDelta;
+    ColliderParams *firstParams = &first->mParams;
+    ColliderParams *secondParams = &second->mParams;
+    firstCenter.mX = firstParams->mOffsetX + firstOwner->mPos.x;
+    firstCenter.mY = firstParams->mOffsetY + firstOwner->mPos.y;
+    secondCenter.mX = secondParams->mOffsetX + secondOwner->mPos.x;
+    secondCenter.mY = secondParams->mOffsetY + secondOwner->mPos.y;
+    centerDelta.mX = secondCenter.mX - firstCenter.mX;
+    centerDelta.mY = secondCenter.mY - firstCenter.mY;
+    if (ComputeLength(centerDelta) <=
+        (firstParams->mHalfWidth + firstParams->mHalfHeight + secondParams->mHalfWidth + secondParams->mHalfHeight) /
+            2) {
         return TRUE;
     }
     return FALSE;
@@ -207,81 +212,81 @@ BOOL IsSpanWithinSpan(s32 firstStart, s32 firstEnd, s32 secondStart, s32 secondE
     return firstEnd <= secondEnd;
 }
 
-s32 func_ov000_020a427c(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f) {
-    if (a > e) {
+s32 ClassifyLineYAtX(s32 startX, s32 startY, s32 endX, s32 endY, s32 pointX, s32 pointY) {
+    if (startX > pointX) {
         return 0;
     }
-    if (c < e) {
+    if (endX < pointX) {
         return 0;
     }
-    PlaneVector g;
-    g.mX = c - a;
-    g.mY = d - b;
-    PlaneVector h;
-    h.mX = e - a;
-    h.mY = FX_Div((s32) (((s64) h.mX * g.mY + 0x800) >> 12), g.mX);
-    if (h.mY + b < f) {
+    PlaneVector lineDelta;
+    lineDelta.mX = endX - startX;
+    lineDelta.mY = endY - startY;
+    PlaneVector pointOffset;
+    pointOffset.mX = pointX - startX;
+    pointOffset.mY = FX_Div((s32) (((s64) pointOffset.mX * lineDelta.mY + 0x800) >> 12), lineDelta.mX);
+    if (pointOffset.mY + startY < pointY) {
         return 1;
     }
     return 2;
 }
 
-BOOL DoesBoxOverlapXSlope(Collider *a, Collider *b) {
-    return DoesXSlopeOverlapBox(b, a);
+BOOL DoesBoxOverlapXSlope(Collider *box, Collider *slope) {
+    return DoesXSlopeOverlapBox(slope, box);
 }
 
-BOOL DoesXSlopeOverlapBox(Collider *a, Collider *b) {
-    WorldObject *c = a->mOwner;
-    WorldObject *d = b->mOwner;
-    if (c == d) {
-        return 0;
+BOOL DoesXSlopeOverlapBox(Collider *slope, Collider *box) {
+    WorldObject *slopeOwner = slope->mOwner;
+    WorldObject *boxOwner = box->mOwner;
+    if (slopeOwner == boxOwner) {
+        return FALSE;
     }
-    ColliderParams *e = &a->mParams;
-    ColliderParams *f = &b->mParams;
-    s32 h = e->mOffsetX + c->mPos.x;
-    s32 g = f->mOffsetX + d->mPos.x;
-    s32 i = h - g;
-    if (i < 0) {
-        i = -i;
+    ColliderParams *slopeParams = &slope->mParams;
+    ColliderParams *boxParams = &box->mParams;
+    s32 slopeCenterX = slopeParams->mOffsetX + slopeOwner->mPos.x;
+    s32 boxCenterX = boxParams->mOffsetX + boxOwner->mPos.x;
+    s32 centerDistanceX = slopeCenterX - boxCenterX;
+    if (centerDistanceX < 0) {
+        centerDistanceX = -centerDistanceX;
     }
-    if (i - (e->mHalfWidth + f->mHalfWidth) >= 0) {
-        return 0;
+    if (centerDistanceX - (slopeParams->mHalfWidth + boxParams->mHalfWidth) >= 0) {
+        return FALSE;
     }
-    s32 j = e->mOffsetY + c->mPos.y;
-    s32 k = f->mOffsetY + d->mPos.y;
-    s32 l = h - e->mHalfWidth;
-    s32 m = h + e->mHalfWidth;
-    s32 o = j + a->mFirstEdgeStartOffset;
-    s32 q = j + a->mSecondEdgeStartOffset;
-    s32 n = j + a->mFirstEdgeEndOffset;
-    s32 r = j + a->mSecondEdgeEndOffset;
-    s32 s = g - f->mHalfWidth;
-    s32 t = g + f->mHalfWidth;
-    s32 u = k + f->mHalfHeight;
-    s32 p = k - f->mHalfHeight;
-    if (o <= p) {
-        if (n <= p) {
-            return 0;
+    s32 slopeCenterY = slopeParams->mOffsetY + slopeOwner->mPos.y;
+    s32 boxCenterY = boxParams->mOffsetY + boxOwner->mPos.y;
+    s32 slopeLeft = slopeCenterX - slopeParams->mHalfWidth;
+    s32 slopeRight = slopeCenterX + slopeParams->mHalfWidth;
+    s32 firstEdgeStartY = slopeCenterY + slope->mFirstEdgeStartOffset;
+    s32 secondEdgeStartY = slopeCenterY + slope->mSecondEdgeStartOffset;
+    s32 firstEdgeEndY = slopeCenterY + slope->mFirstEdgeEndOffset;
+    s32 secondEdgeEndY = slopeCenterY + slope->mSecondEdgeEndOffset;
+    s32 boxLeft = boxCenterX - boxParams->mHalfWidth;
+    s32 boxRight = boxCenterX + boxParams->mHalfWidth;
+    s32 boxMaxY = boxCenterY + boxParams->mHalfHeight;
+    s32 boxMinY = boxCenterY - boxParams->mHalfHeight;
+    if (firstEdgeStartY <= boxMinY) {
+        if (firstEdgeEndY <= boxMinY) {
+            return FALSE;
         }
     }
-    if (q >= u) {
-        if (r >= u) {
-            return 0;
+    if (secondEdgeStartY >= boxMaxY) {
+        if (secondEdgeEndY >= boxMaxY) {
+            return FALSE;
         }
     }
-    if (!IsSpanWithinSpan(l, m, s, t)) {
-        if (func_ov000_020a427c(l, o, m, n, s, p) != 2) {
-            if (func_ov000_020a427c(l, o, m, n, t, p) != 2) {
-                return 0;
+    if (!IsSpanWithinSpan(slopeLeft, slopeRight, boxLeft, boxRight)) {
+        if (ClassifyLineYAtX(slopeLeft, firstEdgeStartY, slopeRight, firstEdgeEndY, boxLeft, boxMinY) != 2) {
+            if (ClassifyLineYAtX(slopeLeft, firstEdgeStartY, slopeRight, firstEdgeEndY, boxRight, boxMinY) != 2) {
+                return FALSE;
             }
         }
-        if (func_ov000_020a427c(l, q, m, r, s, u) != 1) {
-            if (func_ov000_020a427c(l, q, m, r, t, u) != 1) {
-                return 0;
+        if (ClassifyLineYAtX(slopeLeft, secondEdgeStartY, slopeRight, secondEdgeEndY, boxLeft, boxMaxY) != 1) {
+            if (ClassifyLineYAtX(slopeLeft, secondEdgeStartY, slopeRight, secondEdgeEndY, boxRight, boxMaxY) != 1) {
+                return FALSE;
             }
         }
     }
-    return 1;
+    return TRUE;
 }
 
 BOOL IsDescendingSpanWithinSpan(s32 firstStart, s32 firstEnd, s32 secondStart, s32 secondEnd) {
@@ -291,85 +296,86 @@ BOOL IsDescendingSpanWithinSpan(s32 firstStart, s32 firstEnd, s32 secondStart, s
     return firstEnd >= secondEnd;
 }
 
-s32 func_ov000_020a3fdc(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f) {
-    if (b < f) {
+s32 ClassifyLineXAtY(s32 startX, s32 startY, s32 endX, s32 endY, s32 pointX, s32 pointY) {
+    if (startY < pointY) {
         return 0;
     }
-    if (d > f) {
+    if (endY > pointY) {
         return 0;
     }
-    PlaneVector g;
-    g.mX = a - c;
-    g.mY = b - d;
-    PlaneVector h;
-    h.mY = f - d;
-    h.mX = FX_Div((s32) (((s64) h.mY * g.mX + 0x800) >> 12), g.mY);
-    if (h.mX + c < e) {
+    PlaneVector endToStartDelta;
+    endToStartDelta.mX = startX - endX;
+    endToStartDelta.mY = startY - endY;
+    PlaneVector pointOffsetFromEnd;
+    pointOffsetFromEnd.mY = pointY - endY;
+    pointOffsetFromEnd.mX =
+        FX_Div((s32) (((s64) pointOffsetFromEnd.mY * endToStartDelta.mX + 0x800) >> 12), endToStartDelta.mY);
+    if (pointOffsetFromEnd.mX + endX < pointX) {
         return 1;
     }
     return 2;
 }
 
-BOOL DoesBoxOverlapYSlope(Collider *a, Collider *b) {
-    return DoesYSlopeOverlapBox(b, a);
+BOOL DoesBoxOverlapYSlope(Collider *box, Collider *slope) {
+    return DoesYSlopeOverlapBox(slope, box);
 }
 
-BOOL DoesYSlopeOverlapBox(Collider *a, Collider *b) {
-    WorldObject *c = a->mOwner;
-    WorldObject *d = b->mOwner;
-    if (c == d) {
-        return 0;
+BOOL DoesYSlopeOverlapBox(Collider *slope, Collider *box) {
+    WorldObject *slopeOwner = slope->mOwner;
+    WorldObject *boxOwner = box->mOwner;
+    if (slopeOwner == boxOwner) {
+        return FALSE;
     }
-    ColliderParams *e = &a->mParams;
-    ColliderParams *f = &b->mParams;
-    s32 g = e->mOffsetY + c->mPos.y;
-    s32 h = f->mOffsetY + d->mPos.y;
-    s32 i = g - h;
-    if (i < 0) {
-        i = -i;
+    ColliderParams *slopeParams = &slope->mParams;
+    ColliderParams *boxParams = &box->mParams;
+    s32 slopeCenterY = slopeParams->mOffsetY + slopeOwner->mPos.y;
+    s32 boxCenterY = boxParams->mOffsetY + boxOwner->mPos.y;
+    s32 centerDistanceY = slopeCenterY - boxCenterY;
+    if (centerDistanceY < 0) {
+        centerDistanceY = -centerDistanceY;
     }
-    if (i - (e->mHalfHeight + f->mHalfHeight) >= 0) {
-        return 0;
+    if (centerDistanceY - (slopeParams->mHalfHeight + boxParams->mHalfHeight) >= 0) {
+        return FALSE;
     }
-    s32 j = e->mOffsetX + c->mPos.x;
-    s32 k = f->mOffsetX + d->mPos.x;
-    s32 o = j + a->mFirstEdgeStartOffset;
-    s32 q = j + a->mSecondEdgeStartOffset;
-    s32 n = j + a->mFirstEdgeEndOffset;
-    s32 r = j + a->mSecondEdgeEndOffset;
-    s32 m = g + e->mHalfHeight;
-    s32 p = g - e->mHalfHeight;
-    s32 t = k - f->mHalfWidth;
-    s32 l = k + f->mHalfWidth;
-    s32 s = h + f->mHalfHeight;
-    s32 u = h - f->mHalfHeight;
-    if (o >= l) {
-        if (n >= l) {
-            return 0;
+    s32 slopeCenterX = slopeParams->mOffsetX + slopeOwner->mPos.x;
+    s32 boxCenterX = boxParams->mOffsetX + boxOwner->mPos.x;
+    s32 firstEdgeStartX = slopeCenterX + slope->mFirstEdgeStartOffset;
+    s32 secondEdgeStartX = slopeCenterX + slope->mSecondEdgeStartOffset;
+    s32 firstEdgeEndX = slopeCenterX + slope->mFirstEdgeEndOffset;
+    s32 secondEdgeEndX = slopeCenterX + slope->mSecondEdgeEndOffset;
+    s32 slopeMaxY = slopeCenterY + slopeParams->mHalfHeight;
+    s32 slopeMinY = slopeCenterY - slopeParams->mHalfHeight;
+    s32 boxLeft = boxCenterX - boxParams->mHalfWidth;
+    s32 boxRight = boxCenterX + boxParams->mHalfWidth;
+    s32 boxMaxY = boxCenterY + boxParams->mHalfHeight;
+    s32 boxMinY = boxCenterY - boxParams->mHalfHeight;
+    if (firstEdgeStartX >= boxRight) {
+        if (firstEdgeEndX >= boxRight) {
+            return FALSE;
         }
     }
-    if (q <= t) {
-        if (r <= t) {
-            return 0;
+    if (secondEdgeStartX <= boxLeft) {
+        if (secondEdgeEndX <= boxLeft) {
+            return FALSE;
         }
     }
-    if (!IsDescendingSpanWithinSpan(m, p, s, u)) {
-        if (func_ov000_020a3fdc(o, m, n, p, l, s) != 1) {
-            if (func_ov000_020a3fdc(o, m, n, p, l, u) != 1) {
-                return 0;
+    if (!IsDescendingSpanWithinSpan(slopeMaxY, slopeMinY, boxMaxY, boxMinY)) {
+        if (ClassifyLineXAtY(firstEdgeStartX, slopeMaxY, firstEdgeEndX, slopeMinY, boxRight, boxMaxY) != 1) {
+            if (ClassifyLineXAtY(firstEdgeStartX, slopeMaxY, firstEdgeEndX, slopeMinY, boxRight, boxMinY) != 1) {
+                return FALSE;
             }
         }
-        if (func_ov000_020a3fdc(q, m, r, p, t, s) != 2) {
-            if (func_ov000_020a3fdc(q, m, r, p, t, u) != 2) {
-                return 0;
+        if (ClassifyLineXAtY(secondEdgeStartX, slopeMaxY, secondEdgeEndX, slopeMinY, boxLeft, boxMaxY) != 2) {
+            if (ClassifyLineXAtY(secondEdgeStartX, slopeMaxY, secondEdgeEndX, slopeMinY, boxLeft, boxMinY) != 2) {
+                return FALSE;
             }
         }
     }
-    return 1;
+    return TRUE;
 }
 
-void InitOverlapFuncs(s32 a) {
-    gOverlapFuncs[0] = data_ov000_020c6efc[a];
+void InitOverlapFuncs(s32 wrapLevel) {
+    gOverlapFuncs[0] = gOverlapFuncTable[wrapLevel];
     gOverlapFuncs[1] = IsCenterDistanceWithinSizes;
     gOverlapFuncs[2] = DoesXSlopeOverlapBox;
     gOverlapFuncs[3] = DoesYSlopeOverlapBox;
@@ -387,29 +393,29 @@ void InitOverlapFuncs(s32 a) {
     gOverlapFuncs[15] = DoesBoxOverlapYSlope;
 }
 
-SlotPlayer *GetContactSlotPlayer(Collider *a) {
-    return GetObjectBySlot(a->mContactSlot);
+SlotPlayer *GetContactSlotPlayer(Collider *collider) {
+    return GetObjectBySlot(collider->mContactSlot);
 }
 
-BOOL Collider::DoesContainCollider(Collider *a) {
-    WorldObject *b = mOwner;
-    WorldObject *c = a->mOwner;
-    s32 *i = &mParams.mOffsetX;
-    s32 *h = &a->mParams.mOffsetX;
-    s32 d = i[0] + b->mPos.x;
-    s32 e = h[0] + c->mPos.x;
-    if (d + i[2] < e + h[2]) {
+BOOL Collider::DoesContainCollider(Collider *other) {
+    WorldObject *ownOwner = mOwner;
+    WorldObject *otherOwner = other->mOwner;
+    s32 *ownParamsInts = &mParams.mOffsetX;
+    s32 *otherParamsInts = &other->mParams.mOffsetX;
+    s32 ownCenterX = ownParamsInts[0] + ownOwner->mPos.x;
+    s32 otherCenterX = otherParamsInts[0] + otherOwner->mPos.x;
+    if (ownCenterX + ownParamsInts[2] < otherCenterX + otherParamsInts[2]) {
         return FALSE;
     }
-    if (d - i[2] > e - h[2]) {
+    if (ownCenterX - ownParamsInts[2] > otherCenterX - otherParamsInts[2]) {
         return FALSE;
     }
-    s32 f = i[1] + b->mPos.y;
-    s32 g = h[1] + c->mPos.y;
-    if (f + i[3] < g + h[3]) {
+    s32 ownCenterY = ownParamsInts[1] + ownOwner->mPos.y;
+    s32 otherCenterY = otherParamsInts[1] + otherOwner->mPos.y;
+    if (ownCenterY + ownParamsInts[3] < otherCenterY + otherParamsInts[3]) {
         return FALSE;
     }
-    return f - i[3] <= g - h[3];
+    return ownCenterY - ownParamsInts[3] <= otherCenterY - otherParamsInts[3];
 }
 
 Collider *gColliderTail;

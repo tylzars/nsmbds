@@ -152,7 +152,7 @@ void SurfaceWaves::UpdateColumnHeights(Vector *b, Vector *c) {
         BOOL v10 = v1->mHandlerFunc == &Ripple::NopHandler;
         if (v10 == 0) {
             Vector v2(v1->mPosX, b->y, b->z);
-            func_ov000_020a04c0(&v2, 0, 1);
+            CallWrapPositionFunc(&v2, 0, 1);
             v2.x -= c->x;
             s32 v3 = v2.x >> 13;
             s32 v5 = 0;
@@ -187,7 +187,7 @@ void SurfaceWaves::Draw(Vector *b, s32 c) {
     v1.z = b->z;
     v1.x &= -0x10000;
     Vector v2 = v1;
-    func_ov000_020a04c0(&v2, 0, 1);
+    CallWrapPositionFunc(&v2, 0, 1);
     if (gWrapLevel == 1) {
         v2.x = -0x10000;
     }

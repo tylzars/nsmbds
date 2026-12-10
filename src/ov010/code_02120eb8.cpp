@@ -66,7 +66,7 @@ s32 UnkStruct_021291d0::DrawObject() {
     if (mPartQuadBarLength != 0) {
         Vector drawPos(mPos.x, mPos.y + (mPartQuadBarLength >> 1), mPos.z);
         Rotation v2(mRotation);
-        func_ov000_020a04c0(&drawPos, &v2, 1);
+        CallWrapPositionFunc(&drawPos, &v2, 1);
         NNS_G3dGeFlushBuffer();
         G3_LoadMtx43(&data_02085b20);
         DrawAtSnappedPos(&mPartQuadBar, &drawPos, 0);

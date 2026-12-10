@@ -503,7 +503,7 @@ BOOL FlyingBlock::AdvanceNormalState() {
     }
     if (mCallbackTimer <= 0) {
         if ((mBounds.mContactFlags & 0x20000000) != 0) {
-            u8 v8 = data_ov000_020ca850 & 0x24;
+            u8 v8 = gExecuteBlockedMask & 0x24;
             s32 v7 = gCurrentSlot;
             if (v8 != 0) {
                 return 1;

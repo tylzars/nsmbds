@@ -152,12 +152,12 @@ _Z6IsLessii kind:function(arm,size=0x10) addr:0x020a0434
 _ZN14ReactiveObject14IsRightOfOtherEPS_ kind:function(arm,size=0x38) addr:0x020a0444
 _ZN14ReactiveObject13IsLeftOfOtherEPS_ kind:function(arm,size=0x38) addr:0x020a047c
 _Z26SetWrapPositionFuncWrapperj kind:function(arm,size=0xc) addr:0x020a04b4
-_Z19func_ov000_020a04c0PvS_i kind:function(arm,size=0x24) addr:0x020a04c0
+_Z20CallWrapPositionFuncPvS_i kind:function(arm,size=0x24) addr:0x020a04c0
 _Z16SetNearestFinderj kind:function(arm,size=0x1c) addr:0x020a04e4
 _Z18FindNearestWrappediiPiS_ kind:function(arm,size=0xf8) addr:0x020a0500
 _Z11FindNearestiiPiS_ kind:function(arm,size=0xa4) addr:0x020a05f8
 _ZN14ReactiveObject21FindNearestSlotObjectEPvS0_ kind:function(arm,size=0x40) addr:0x020a069c
-_ZN11WorldObject19func_ov000_020a06dcEP6Vectorj kind:function(arm,size=0x4c) addr:0x020a06dc
+_ZN11WorldObject17IsBelowViewBottomEP6Vectorj kind:function(arm,size=0x4c) addr:0x020a06dc
 _ZN11WorldObject16ComputeCenterPosEv kind:function(arm,size=0x4c) addr:0x020a0728
 _ZN11WorldObject18DecayExtraVelocityEv kind:function(arm,size=0x68) addr:0x020a0774
 _ZN11WorldObject19AdvancePosFromSpeedEi kind:function(arm,size=0x18) addr:0x020a07dc
@@ -239,16 +239,16 @@ _Z20GetContactSlotPlayerP8Collider kind:function(arm,size=0x10) addr:0x020a3d68
 _Z16InitOverlapFuncsi kind:function(arm,size=0x8c) addr:0x020a3d78
 _Z20DoesYSlopeOverlapBoxP8ColliderS0_ kind:function(arm,size=0x1c0) addr:0x020a3e04
 _Z20DoesBoxOverlapYSlopeP8ColliderS0_ kind:function(arm,size=0x18) addr:0x020a3fc4
-_Z19func_ov000_020a3fdciiiiii kind:function(arm,size=0xac) addr:0x020a3fdc
+_Z16ClassifyLineXAtYiiiiii kind:function(arm,size=0xac) addr:0x020a3fdc
 _Z26IsDescendingSpanWithinSpaniiii kind:function(arm,size=0x1c) addr:0x020a4088
 _Z20DoesXSlopeOverlapBoxP8ColliderS0_ kind:function(arm,size=0x1c0) addr:0x020a40a4
 _Z20DoesBoxOverlapXSlopeP8ColliderS0_ kind:function(arm,size=0x18) addr:0x020a4264
-_Z19func_ov000_020a427ciiiiii kind:function(arm,size=0xac) addr:0x020a427c
+_Z16ClassifyLineYAtXiiiiii kind:function(arm,size=0xac) addr:0x020a427c
 _Z16IsSpanWithinSpaniiii kind:function(arm,size=0x1c) addr:0x020a4328
 _Z27IsCenterDistanceWithinSizesP8ColliderS0_ kind:function(arm,size=0xf0) addr:0x020a4344
 _Z16InitColliderListv kind:function(arm,size=0x28) addr:0x020a4434
-_ZN8Collider19func_ov000_020a445cEP6VectorPK14ColliderParamshi kind:function(arm,size=0x54) addr:0x020a445c
-_ZN8Collider19func_ov000_020a44b0Ei kind:function(arm,size=0x1a8) addr:0x020a44b0
+_ZN8Collider24RecordContactsAtPositionEP6VectorPK14ColliderParamshi kind:function(arm,size=0x54) addr:0x020a445c
+_ZN8Collider18RecordListContactsEi kind:function(arm,size=0x1a8) addr:0x020a44b0
 _ZN8Collider22RemoveFromColliderListEv kind:function(arm,size=0x64) addr:0x020a4658
 _ZN8Collider17AddToColliderListEv kind:function(arm,size=0x58) addr:0x020a46bc
 _ZN8Collider25ResetContactsKeepPrevBitsEv kind:function(arm,size=0x44) addr:0x020a4714
@@ -396,7 +396,7 @@ _ZN11TileContact21FindUndersideContactsEji kind:function(arm,size=0x4c8) addr:0x
 _ZN11TileContact29FindUndersideContactsWithWrapEji kind:function(arm,size=0x6c) addr:0x020ac750
 _ZN11TileContact15FindTopContactsEji kind:function(arm,size=0x4bc) addr:0x020ac7bc
 _ZN11TileContact23FindTopContactsWithWrapEji kind:function(arm,size=0x6c) addr:0x020acc78
-_Z19func_ov000_020acce4i kind:function(arm,size=0xa0) addr:0x020acce4
+_Z30SetFindContactFuncsByWrapLeveli kind:function(arm,size=0xa0) addr:0x020acce4
 _ZN11TileMapViewD1Ev kind:function(arm,size=0x40) addr:0x020acd84 weak
 _ZN11TileMapViewD0Ev kind:function(arm,size=0x48) addr:0x020acdc4 weak
 _ZN11TileMapView16UpdateStuckWatchEv kind:function(arm,size=0x144) addr:0x020ace0c
@@ -736,7 +736,7 @@ data_ov000_020c2130 kind:data(any) addr:0x020c2130
 data_ov000_020c2170 kind:data(any) addr:0x020c2170
 data_ov000_020c21e0 kind:data(any) addr:0x020c21e0
 data_ov000_020c22b8 kind:data(word[163]) addr:0x020c22b8
-data_ov000_020c2544 kind:data(word[21]) addr:0x020c2544
+gLightMaterialTable kind:data(word[21]) addr:0x020c2544
 gTileRankByKind kind:data(any) addr:0x020c2598
 gSlopeClassByShape kind:data(any) addr:0x020c25ac
 gSlopeSideByShape kind:data(any) addr:0x020c25c0
@@ -796,8 +796,8 @@ data_ov000_020c4ee0 kind:data(any) addr:0x020c4ee0
 _ZTV14ReactiveObject kind:data(any) addr:0x020c4efc
 data_ov000_020c5010 kind:data(any) addr:0x020c5010
 data_ov000_020c529c kind:data(word[1630]) addr:0x020c529c
-data_ov000_020c6c14 kind:data(any) addr:0x020c6c14
-data_ov000_020c6c20 kind:data(any) addr:0x020c6c20
+gNearestFinderTable kind:data(any) addr:0x020c6c14
+gLessFuncTable kind:data(any) addr:0x020c6c20
 _ZTV14ColliderObject kind:data(word[22]) addr:0x020c6c84
 gLinkLoadEntryIds kind:data(any) addr:0x020c6cdc
 gLinkMenuLayoutIds kind:data(any) addr:0x020c6ce0
@@ -821,7 +821,7 @@ gScaleLevelParams kind:data(any) addr:0x020c6ddc
 gPausePanelByPage kind:data(any) addr:0x020c6e0c
 _ZTV11CourseScene kind:data(word[20]) addr:0x020c6e5c
 _ZTV13CameraProcess kind:data(word[20]) addr:0x020c6eac
-data_ov000_020c6efc kind:data(any) addr:0x020c6efc
+gOverlapFuncTable kind:data(any) addr:0x020c6efc
 @3611 kind:data(any) addr:0x020c6f18 local
 @3605 kind:data(any) addr:0x020c6f20 local
 @3641 kind:data(any) addr:0x020c6f28 local
@@ -1223,15 +1223,15 @@ gDecimalPlaceValues kind:data(any) addr:0x020ca134
 data_ov000_020ca150 kind:data(any) addr:0x020ca150
 data_ov000_020ca180 kind:data(any) addr:0x020ca180
 data_ov000_020ca1b0 kind:data(word[24]) addr:0x020ca1b0
-data_ov000_020ca210 kind:data(any) addr:0x020ca210
-data_ov000_020ca218 kind:data(any) addr:0x020ca218
-data_ov000_020ca220 kind:data(any) addr:0x020ca220
-data_ov000_020ca228 kind:data(any) addr:0x020ca228
-data_ov000_020ca230 kind:data(any) addr:0x020ca230
-data_ov000_020ca238 kind:data(any) addr:0x020ca238
-data_ov000_020ca240 kind:data(any) addr:0x020ca240
-data_ov000_020ca24c kind:data(any) addr:0x020ca24c
-data_ov000_020ca258 kind:data(any) addr:0x020ca258
+gRowPairOamEntries kind:data(any) addr:0x020ca210
+gSecondRowValueOamEntries kind:data(any) addr:0x020ca218
+gSecondRowValuePairOamEntries kind:data(any) addr:0x020ca220
+gSecondRowValuePosIndices kind:data(any) addr:0x020ca228
+gFirstRowPairPosIndices kind:data(any) addr:0x020ca230
+gSecondRowPairPosIndices kind:data(any) addr:0x020ca238
+gFirstRowValuePosIndices kind:data(any) addr:0x020ca240
+gFirstRowValueOamEntries kind:data(any) addr:0x020ca24c
+gSecondRowValuePairPosIndices kind:data(any) addr:0x020ca258
 data_ov000_020ca280 kind:bss(size=0x1) addr:0x020ca280
 data_ov000_020ca284 kind:bss(size=0x1) addr:0x020ca284
 data_ov000_020ca288 kind:bss(size=0x1) addr:0x020ca288
@@ -1261,14 +1261,14 @@ gTileStrikeEntries kind:bss addr:0x020ca32c
 gEntryFlagTable kind:bss addr:0x020ca3cc
 data_ov000_020ca4cc kind:bss(size=0x180) addr:0x020ca4cc
 gEntryTimerTable kind:bss(size=0x200) addr:0x020ca64c
-data_ov000_020ca84c kind:bss(size=0x1) addr:0x020ca84c
-data_ov000_020ca850 kind:bss(size=0x1) addr:0x020ca850
+gDrawBlockedMask kind:bss(size=0x1) addr:0x020ca84c
+gExecuteBlockedMask kind:bss(size=0x1) addr:0x020ca850
 gLessFunc kind:bss addr:0x020ca854
 gNearestFinder kind:bss addr:0x020ca858
 gStartPosition kind:bss addr:0x020ca85c
-data_ov000_020ca860 kind:bss addr:0x020ca860
-data_ov000_020ca864 kind:bss addr:0x020ca864
-data_ov000_020ca868 kind:bss(size=0x4) addr:0x020ca868
+gStartRotation kind:bss addr:0x020ca860
+gStartOwnerSlot kind:bss addr:0x020ca864
+gStartScale kind:bss(size=0x4) addr:0x020ca868
 data_ov000_020ca86c kind:bss(size=0x1) addr:0x020ca86c
 gMenuOpen kind:bss(size=0x1) addr:0x020ca870
 gFingerTargetActive kind:bss(size=0x1) addr:0x020ca874
@@ -1312,12 +1312,12 @@ gArchiveHeap kind:bss(size=0x2) addr:0x020caa28
 gMaterialAmbient kind:bss(size=0x2) addr:0x020caa2c
 gMaterialDiffuse kind:bss(size=0x2) addr:0x020caa30
 gMaterialEmission kind:bss(size=0x2) addr:0x020caa34
-data_ov000_020caa38 kind:bss addr:0x020caa38
-data_ov000_020caa3c kind:bss addr:0x020caa3c
-data_ov000_020caa40 kind:bss addr:0x020caa40
+gCameraObject kind:bss addr:0x020caa38
+gCameraZoom kind:bss addr:0x020caa3c
+gLightColors kind:bss addr:0x020caa40
 @964 kind:bss addr:0x020caa48 local
-data_ov000_020caa54 kind:bss addr:0x020caa54
-data_ov000_020caa84 kind:bss(size=0x40) addr:0x020caa84
+gCameraRotationMatrix kind:bss addr:0x020caa54
+gLightVectors kind:bss(size=0x40) addr:0x020caa84
 gColliderTail kind:bss addr:0x020caac4
 gColliderHead kind:bss addr:0x020caac8
 gOverlapFuncs kind:bss(size=0x40) addr:0x020caacc

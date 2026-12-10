@@ -96,7 +96,7 @@ void CheckpointFlagFlight::DrawModel() {
             rotation.mAngleX = 0;
             rotation.mAngleY = 0;
             rotation.mAngleZ = angle;
-            func_ov000_020a04c0(&pos, &rotation, 1);
+            CallWrapPositionFunc(&pos, &rotation, 1);
             func_02044814(&data_0208b6e8, pos.x, pos.y, pos.z);
             ConcatRotationsYXZ(&data_0208b6e8, rotation.mAngleX, rotation.mAngleY, rotation.mAngleZ);
             mModel->mDrawMatrix = data_0208b6e8;

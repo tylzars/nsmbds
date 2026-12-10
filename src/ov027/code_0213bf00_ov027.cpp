@@ -249,7 +249,7 @@ s32 Basabasa::DrawObject() {
         b.mAngleY = mReflectAngleY;
     }
     RefreshDrawScale();
-    func_ov000_020a04c0(&a, &b, 1);
+    CallWrapPositionFunc(&a, &b, 1);
     func_02044814(&data_0208b6e8, a.x, a.y, a.z);
     c.x = 0;
     c.y = 0x8000 << v4;

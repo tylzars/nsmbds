@@ -273,8 +273,8 @@ s32 CourseScene::Release() {
     if (data_02088f34 != 0) {
         data_02085a20 = 2;
     }
-    data_ov000_020ca850 = 0;
-    data_ov000_020ca84c = 0;
+    gExecuteBlockedMask = 0;
+    gDrawBlockedMask = 0;
     gTileMapViewEnabled = 1;
     gTileMapViewVisible = 1;
     gWrapMask = -1;
@@ -283,7 +283,7 @@ s32 CourseScene::Release() {
     SetWrapLevel(0);
     InitOverlapFuncs(0);
     SetHandler(0);
-    func_ov000_020acce4(0);
+    SetFindContactFuncsByWrapLevel(0);
     data_02085b18 = 0;
     reg_GX_POWCNT |= 0x8000;
     StopAllSeqArcSlots(0);
@@ -418,7 +418,7 @@ void CourseScene::AdvanceActiveState() {
         }
     }
     AdvanceToonTable();
-    if (!((u8) (data_ov000_020ca850 & 0x26))) {
+    if (!((u8) (gExecuteBlockedMask & 0x26))) {
         data_02088bd8 += 1;
         UpdateProjectilePool();
         UpdateModelProjectilePool();
@@ -515,7 +515,7 @@ void CourseScene::AdvanceActiveState() {
         openRequested = 1;
         gMenuOpen = 1;
         data_02088b54 |= 2;
-        data_ov000_020ca850 |= 0x80;
+        gExecuteBlockedMask |= 0x80;
         mMenuScale = 0x1000;
         mStep = COURSE_SCENE_STEP_MENU_FULL_SIZE;
         mMenuInputEnabled = 0x3c;
@@ -529,27 +529,27 @@ void CourseScene::AdvanceActiveState() {
     }
     if (data_ov000_020ca8d0 & 0x100) {
         data_ov000_020ca8d0 &= ~0x100;
-        data_ov000_020ca850 |= 0x2e;
+        gExecuteBlockedMask |= 0x2e;
     }
     if (data_ov000_020ca8d0 & 0x200) {
         data_ov000_020ca8d0 &= ~0x200;
-        data_ov000_020ca850 &= ~0x2e;
+        gExecuteBlockedMask &= ~0x2e;
     }
     if (data_ov000_020ca8d0 & 1) {
         data_ov000_020ca8d0 &= ~1;
-        data_ov000_020ca850 |= 0xc;
+        gExecuteBlockedMask |= 0xc;
     }
     if (data_ov000_020ca8d0 & 2) {
         data_ov000_020ca8d0 &= ~2;
-        data_ov000_020ca850 |= 0x60;
+        gExecuteBlockedMask |= 0x60;
     }
     if (data_ov000_020ca8d0 & 4) {
         data_ov000_020ca8d0 &= ~4;
-        data_ov000_020ca850 &= ~0xc;
+        gExecuteBlockedMask &= ~0xc;
     }
     if (data_ov000_020ca8d0 & 8) {
         data_ov000_020ca8d0 &= ~8;
-        data_ov000_020ca850 &= ~0x60;
+        gExecuteBlockedMask &= ~0x60;
     }
     data_ov000_020ca2c0 &= ~0x1e;
     data_ov000_020ca2c4[0] = 0;
@@ -597,7 +597,7 @@ void CourseScene::AdvancePauseMenuState() {
                 mMenuScale = 0;
                 gMenuOpen = 0;
                 data_02088b54 &= ~2;
-                data_ov000_020ca850 &= ~0x80;
+                gExecuteBlockedMask &= ~0x80;
                 mState = 1;
                 gCurrentLayoutId = -1;
             }
@@ -1075,7 +1075,7 @@ void func_ov000_020a140c(void) {
 
     if (t & 0x2000) {
         data_ov000_020ca8d0 = t & ~0x2000;
-        data_ov000_020ca850 = 0;
+        gExecuteBlockedMask = 0;
     }
     data_ov000_020ca8d0 |= 0x4000;
     data_ov000_020ca8d0 &= ~4;

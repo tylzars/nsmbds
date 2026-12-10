@@ -4,4 +4,4 @@
 
 class Collider;
 
-extern BOOL (*data_ov000_020c6efc[])(Collider *, Collider *);
+extern BOOL (*gOverlapFuncTable[])(Collider *, Collider *);

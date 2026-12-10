@@ -1157,7 +1157,7 @@ s32 TileMapViewProcess::AdvanceOnExecute() {
             UpdateActiveRegionPart(&v, i);
         }
     }
-    if ((u8) (data_ov000_020ca850 & 4) == 0 && (data_ov000_020ca8c0 & 3) == 0) {
+    if ((u8) (gExecuteBlockedMask & 4) == 0 && (data_ov000_020ca8c0 & 3) == 0) {
         func_ov000_020bb390();
         CycleThemeTileImages();
         AdvanceTileWriteTimers();

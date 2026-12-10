@@ -126,7 +126,7 @@ s32 GessoChild::DrawObject() {
     drawRotation.mAngleX = mRotation.mAngleX;
     drawRotation.mAngleY = mRotation.mAngleY;
     drawRotation.mAngleZ = mRotation.mAngleZ;
-    func_ov000_020a04c0(&drawPos, &drawRotation, 1);
+    CallWrapPositionFunc(&drawPos, &drawRotation, 1);
     func_02044814(&data_0208b6e8, drawPos.x, drawPos.y, drawPos.z);
     ConcatRotationsYXZ(&data_0208b6e8, drawRotation.mAngleX, drawRotation.mAngleY, drawRotation.mAngleZ);
     mGessoNsbmdAndNsbca.mDrawMatrix = data_0208b6e8;
