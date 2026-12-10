@@ -263,10 +263,10 @@ s16 KinojiEntry::ComputeAngleToPoint(Vector *fromPoint, Vector *toPoint) {
 }
 
 BOOL KinojiEntry::AdvanceVerticalMotion() {
-    s32 v1 =
+    s32 offsetY =
         mMotionLinearCoefficient * mMotionFrames - (mMotionQuadraticCoefficient * (mMotionFrames * mMotionFrames) >> 1);
-    mPos.y = mPos.y + v1;
-    if (v1 < 0 && mPos.y < mLandingY) {
+    mPos.y = mPos.y + offsetY;
+    if (offsetY < 0 && mPos.y < mLandingY) {
         mPos.y = mLandingY;
         return TRUE;
     }
@@ -302,18 +302,18 @@ void KinojiEntry::ClampPosX() {
 }
 
 void KinojiEntry::ClampPosYToArea() {
-    s32 v1 = mPos.y;
-    if (v1 < -0x92000) {
+    s32 posY = mPos.y;
+    if (posY < -0x92000) {
         mPos.y = -0x92000;
         return;
     }
-    s32 v2 = mPos.x - 0xbb000;
-    s32 v3 = v1 + 0x17f000;
-    s32 v4 = 0xec64000 - MUL_FIXED12_ROUNDED(v2, v2);
-    if (MUL_FIXED12_ROUNDED(v3, v3) <= v4) {
+    s32 offsetX = mPos.x - 0xbb000;
+    s32 offsetY = posY + 0x17f000;
+    s32 maxOffsetYSquared = 0xec64000 - MUL_FIXED12_ROUNDED(offsetX, offsetX);
+    if (MUL_FIXED12_ROUNDED(offsetY, offsetY) <= maxOffsetYSquared) {
         return;
     }
-    mPos.y = FX_Sqrt(v4) - 0x17f000;
+    mPos.y = FX_Sqrt(maxOffsetYSquared) - 0x17f000;
 }
 
 void KinojiEntry::InitFromTable(s32 tableIndex) {

@@ -379,23 +379,23 @@ void PathTileChain::ResolveEndSideContact(PathTileChain *chain, SlotPlayer *play
     }
 }
 
-void PathTileChain::SetCurrentFunc(Unk0218ba40FnB newFunc, s32 b) {
+void PathTileChain::SetCurrentFunc(Unk0218ba40FnB newFunc, s32 funcArgument) {
     if (mCurrentFunc != 0) {
         mCurrentFuncStep = -1;
-        (this->*mCurrentFunc)(b);
+        (this->*mCurrentFunc)(funcArgument);
     }
     mCurrentFunc = newFunc;
     mCurrentFuncStep = 0;
     if (newFunc != 0) {
-        (this->*mCurrentFunc)(b);
+        (this->*mCurrentFunc)(funcArgument);
     }
 }
 
-BOOL PathTileChain::AdvanceCurrentFunc(s32 a) {
+BOOL PathTileChain::AdvanceCurrentFunc(s32 funcArgument) {
     if (mCurrentFunc == 0) {
         return TRUE;
     }
-    return (this->*mCurrentFunc)(a);
+    return (this->*mCurrentFunc)(funcArgument);
 }
 
 BOOL PathTileChain::AdvanceEndsOrRunPathEndHandler(s32 a) {
@@ -987,44 +987,44 @@ void PathTileChain::InitDirectionCodes() {
     s32 stepIndex;
     s32 writeOffset;
     for (pointIndex = startIndex; pointIndex < path->mPointCount - 1; pointIndex++) {
-        s32 a2 = points[pointIndex].mX >> 4;
-        s32 a1 = points[pointIndex + 1].mX >> 4;
-        s32 b2 = points[pointIndex].mY >> 4;
-        s32 b1 = points[pointIndex + 1].mY >> 4;
-        s32 a = a1 - a2;
-        if (a < 0) {
-            a = -a;
+        s32 fromX = points[pointIndex].mX >> 4;
+        s32 toX = points[pointIndex + 1].mX >> 4;
+        s32 fromY = points[pointIndex].mY >> 4;
+        s32 toY = points[pointIndex + 1].mY >> 4;
+        s32 xDistance = toX - fromX;
+        if (xDistance < 0) {
+            xDistance = -xDistance;
         }
-        s32 b = b1 - b2;
-        if (b < 0) {
-            b = -b;
+        s32 yDistance = toY - fromY;
+        if (yDistance < 0) {
+            yDistance = -yDistance;
         }
-        stepCount += a + b;
+        stepCount += xDistance + yDistance;
     }
     mDirectionCodeCount = stepCount;
     mDirectionCodes = (s8 *) func_0204c0c4(stepCount + 2);
     writeIndex = 1;
     for (pointIndex = startIndex; pointIndex < path->mPointCount - 1; pointIndex++) {
-        s32 a = (points[pointIndex + 1].mX >> 4) - (points[pointIndex].mX >> 4);
-        s32 b = (points[pointIndex + 1].mY >> 4) - (points[pointIndex].mY >> 4);
-        horizontalSteps = a;
+        s32 xDifference = (points[pointIndex + 1].mX >> 4) - (points[pointIndex].mX >> 4);
+        s32 yDifference = (points[pointIndex + 1].mY >> 4) - (points[pointIndex].mY >> 4);
+        horizontalSteps = xDifference;
         if (horizontalSteps < 0) {
             horizontalSteps = -horizontalSteps;
         }
-        verticalSteps = b;
+        verticalSteps = yDifference;
         if (verticalSteps < 0) {
             verticalSteps = -verticalSteps;
         }
         horizontalCode = 0;
         verticalCode = 0;
-        if (a > 0) {
+        if (xDifference > 0) {
             horizontalCode = 4;
-        } else if (a < 0) {
+        } else if (xDifference < 0) {
             horizontalCode = 3;
         }
-        if (b < 0) {
+        if (yDifference < 0) {
             verticalCode = 1;
-        } else if (b > 0) {
+        } else if (yDifference > 0) {
             verticalCode = 2;
         }
         writeOffset = 0;
@@ -1091,13 +1091,13 @@ void PathTileChain::DrawElements() {
 }
 
 void DrawAtTileCenter(PlaneVector &pos) {
-    PlaneVector v1(0x1000, 0x1000);
-    AddMainOamEntriesScrolled(data_ov011_0212f180[14], pos.mX + 0x8000, pos.mY - 0x8000, 16, 0, 0, &v1, 0, 0, 0);
+    PlaneVector unitScale(0x1000, 0x1000);
+    AddMainOamEntriesScrolled(data_ov011_0212f180[14], pos.mX + 0x8000, pos.mY - 0x8000, 16, 0, 0, &unitScale, 0, 0, 0);
 }
 
 void PathTileChainEnd::DrawAtTileCenter() {
-    PlaneVector v1(0x1000, 0x1000);
-    AddMainOamEntriesScrolled(data_ov011_0212f180[14], mPos.x + 0x8000, mPos.y - 0x8000, 16, 0, 0, &v1, 0, 0, 0);
+    PlaneVector unitScale(0x1000, 0x1000);
+    AddMainOamEntriesScrolled(data_ov011_0212f180[14], mPos.x + 0x8000, mPos.y - 0x8000, 16, 0, 0, &unitScale, 0, 0, 0);
 }
 
 void PathTileChain::NotifyEndRequested() {}

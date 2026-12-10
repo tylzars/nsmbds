@@ -29,7 +29,7 @@ BOOL LoadSledgeBrosFiles(void) {
 
 BOOL SledgeBros::SetCurrentFunc(Unk02173e1cFn *newFuncEntry) {
     if (mCurrentFuncEntry != newFuncEntry) {
-        if (mCurrentFuncEntry != 0) {
+        if (mCurrentFuncEntry != NULL) {
             mCurrentFuncStep = -1;
             (this->*(*mCurrentFuncEntry))();
         }
@@ -41,32 +41,32 @@ BOOL SledgeBros::SetCurrentFunc(Unk02173e1cFn *newFuncEntry) {
 }
 
 void SledgeBros::AdvanceCurrentFuncOrDefault() {
-    if (mCurrentFuncEntry == 0) {
+    if (mCurrentFuncEntry == NULL) {
         SetCurrentFunc(&gBackAndForthFuncEntry);
     }
     (this->*(*mCurrentFuncEntry))();
 }
 
-void SledgeBros::ResolveContactWithPlayer(Collider *a, ReactiveObject *b) {
+void SledgeBros::ResolveContactWithPlayer(Collider *collider, ReactiveObject *reactiveObject) {
     if (mBehaviorState == REACTIVE_OBJECT_BEHAVIOR_STATE_DEFEATED_FLIGHT) {
         return;
     }
-    s32 v1 = ResolveStompContact(a, 0x480, 1, 0);
-    if (v1 != 0) {
-        if (v1 == 2) {
+    s32 stompContactResult = ResolveStompContact(collider, 0x480, 1, 0);
+    if (stompContactResult != 0) {
+        if (stompContactResult == 2) {
             return;
         }
         StartDefeatedFlight(0, 0, -0x300, 1);
-        RequestStomp(b);
+        RequestStomp(reactiveObject);
         return;
     }
-    if (GetBlueShellSlideKind(b) == 1) {
+    if (GetBlueShellSlideKind(reactiveObject) == 1) {
         return;
     }
-    if (b->func_v25(this, 0, 0x4000, 0) == 0) {
+    if (reactiveObject->func_v25(this, 0, 0x4000, 0) == 0) {
         return;
     }
-    mFacing = IsRightOfOther(b);
+    mFacing = IsRightOfOther(reactiveObject);
     mRotation.mAngleY = gFacingAngleY[mFacing];
 }
 
@@ -124,16 +124,16 @@ void SledgeBros::AdvanceRotationToFacing() {
     }
 }
 
-void SledgeBros::CaptureSlot(s32 a) {
-    SlotPlayer *slotObject = GetObjectBySlot(a);
+void SledgeBros::CaptureSlot(s32 slotIndex) {
+    SlotPlayer *slotObject = GetObjectBySlot(slotIndex);
     if ((slotObject->mMainTileContact.mContactFlags & TILE_CONTACT_TOP_MASK) != 0 &&
         slotObject->mContainingRectId == mContainingRectId) {
-        mCapturedSlots[a] = a;
+        mCapturedSlots[slotIndex] = slotIndex;
         slotObject->mMoveSpeed = 0;
         slotObject->TryEnterCapturedState();
         return;
     }
-    mCapturedSlots[a] = -1;
+    mCapturedSlots[slotIndex] = -1;
 }
 
 void SledgeBros::ClearCapturedSlots() {
@@ -454,13 +454,13 @@ BOOL SledgeBros::AdvanceLandingAnimation() {
 }
 
 s32 SledgeBros::TryCreateModelsOrLocateTexture() {
-    NNSG3dResFileHeader *v1 = FindSlotFileData(FILE_ENEMY_HIMAN_NSBMD);
-    NNSG3dResFileHeader *v2 = FindSlotFileData(FILE_ENEMY_HIMAN_NSBCA);
-    if (mModel.TryInitModelAndAnm(v1, v2, 0, 0, 0) == 0) {
+    NNSG3dResFileHeader *modelFileData = FindSlotFileData(FILE_ENEMY_HIMAN_NSBMD);
+    NNSG3dResFileHeader *animationFileData = FindSlotFileData(FILE_ENEMY_HIMAN_NSBCA);
+    if (mModel.TryInitModelAndAnm(modelFileData, animationFileData, 0, 0, 0) == 0) {
         return FALSE;
     }
-    NNSG3dResFileHeader *v3 = FindSlotFileData(FILE_ENEMY_M_HAMMER_NSBMD);
-    return mProjectileModel.InitModelRenderObject(v3, 0, 0) != 0;
+    NNSG3dResFileHeader *hammerModelFileData = FindSlotFileData(FILE_ENEMY_M_HAMMER_NSBMD);
+    return mProjectileModel.InitModelRenderObject(hammerModelFileData, 0, 0) != 0;
 }
 
 s32 SledgeBros::TryInitOnCreate() {
@@ -560,9 +560,9 @@ BOOL SledgeBros::AdvanceNormalState() {
     mCollider.mParams.mHalfWidth = mColliderHalfWidth;
     mCollider.mParams.mHalfHeight = mColliderHalfHeight;
     if (mIsThrowing == 0) {
-        u8 v1 = mFacing;
+        u8 previousFacing = mFacing;
         mFacing = GetNearestHorizontalSignBit(this, &mPos);
-        if (v1 != mFacing) {
+        if (previousFacing != mFacing) {
             mIsRotatingToFacing = 1;
         }
     }
@@ -586,11 +586,11 @@ void SledgeBros::RefreshNodePositionsAfterDraw() {
     mProjectilePos.x = mThrowNodePos.x;
     mProjectilePos.y = mThrowNodePos.y;
     mProjectilePos.z = mThrowNodePos.z;
-    Rotation v1 = mProjectileRotation;
+    Rotation rotation = mProjectileRotation;
     WriteTranslationMatrix(&gScratchMatrix, mProjectilePos.x, mProjectilePos.y, mProjectilePos.z);
-    ConcatRotationMatrixY(&gScratchMatrix, v1.mAngleY);
-    ConcatRotationMatrixX(&gScratchMatrix, v1.mAngleX);
-    ConcatRotationMatrixZ(&gScratchMatrix, v1.mAngleZ);
+    ConcatRotationMatrixY(&gScratchMatrix, rotation.mAngleY);
+    ConcatRotationMatrixX(&gScratchMatrix, rotation.mAngleX);
+    ConcatRotationMatrixZ(&gScratchMatrix, rotation.mAngleZ);
     mProjectileModel.mDrawMatrix = gScratchMatrix;
     mProjectileModel.DrawWithScale(&mProjectileScale);
 }

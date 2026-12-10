@@ -32,14 +32,14 @@ BOOL LoadBakudanFiles(void) {
 }
 
 s32 Bakudan::TryCreateModelsOrLocateTexture() {
-    NNSG3dResFileHeader *v1 = FindSlotFileData(FILE_ENEMY_BAKUDAN_NSBMD);
-    NNSG3dResFileHeader *v2 = FindSlotFileData(FILE_ENEMY_BAKUDAN_NSBCA);
-    if (mBakudanNsbmdAndNsbca.TryInitModelAndAnm(v1, v2, 0, 0, 0) == 0) {
+    NNSG3dResFileHeader *modelFileData = FindSlotFileData(FILE_ENEMY_BAKUDAN_NSBMD);
+    NNSG3dResFileHeader *animationFileData = FindSlotFileData(FILE_ENEMY_BAKUDAN_NSBCA);
+    if (mBakudanNsbmdAndNsbca.TryInitModelAndAnm(modelFileData, animationFileData, 0, 0, 0) == 0) {
         return FALSE;
     }
-    void *v3 = FindSlotFileData(FILE_ENEMY_BAKUDAN_NSBTP);
+    void *patternFileData = FindSlotFileData(FILE_ENEMY_BAKUDAN_NSBTP);
     if (((AnimationHolder *) &mBakudanNsbtp)
-            ->InitAnimationObject(&mBakudanNsbmdAndNsbca.mRenderObject, v3, 0,
+            ->InitAnimationObject(&mBakudanNsbmdAndNsbca.mRenderObject, patternFileData, 0,
                                   mBakudanNsbmdAndNsbca.mTextureResource) == 0) {
         return FALSE;
     }
@@ -49,11 +49,11 @@ s32 Bakudan::TryCreateModelsOrLocateTexture() {
 
 void Bakudan::ResolveEnemyContact(Collider *a, ReactiveObject *b) {}
 
-void Bakudan::ResolveContactWithPlayer(Collider *a, ReactiveObject *b) {
-    if (func_ov000_02098a10_inline((SlotPlayer *) b)) {
+void Bakudan::ResolveContactWithPlayer(Collider *a, ReactiveObject *reactiveObject) {
+    if (func_ov000_02098a10_inline((SlotPlayer *) reactiveObject)) {
         return;
     }
-    b->func_v25(this, 0, 0x4000, 0);
+    reactiveObject->func_v25(this, 0, 0x4000, 0);
     mPendingReactions = mPendingReactions | REACTIVE_OBJECT_REACTION_STOMP;
 }
 
@@ -88,21 +88,21 @@ BOOL Bakudan::AdvanceDefeatedFlightState() {
     return TRUE;
 }
 
-BOOL Bakudan::SetCurrentFunc(Unk02143c2cFn newFunc, s32 b) {
+BOOL Bakudan::SetCurrentFunc(Unk02143c2cFn newFunc, s32 funcArgument) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
             mCurrentFuncStep = -1;
-            (this->*mCurrentFunc)(b);
+            (this->*mCurrentFunc)(funcArgument);
         }
         mCurrentFunc = newFunc;
         mCurrentFuncStep = 0;
-        (this->*mCurrentFunc)(b);
+        (this->*mCurrentFunc)(funcArgument);
     }
     return TRUE;
 }
 
-void Bakudan::AdvanceCurrentFunc(s32 a) {
-    (this->*mCurrentFunc)(a);
+void Bakudan::AdvanceCurrentFunc(s32 funcArgument) {
+    (this->*mCurrentFunc)(funcArgument);
 }
 
 BOOL Bakudan::AdvanceFallWithRipple(s32 a) {
@@ -118,39 +118,39 @@ BOOL Bakudan::AdvanceFallWithRipple(s32 a) {
     } else if (mCurrentFuncStep != -1) {
         func_ov035_02143484();
         AdvancePositionByAngle();
-        s32 v = gSurfaceHeights[gCurrentSlot];
-        if (mPos.y <= v) {
-            Vector b;
+        s32 surfaceHeight = gSurfaceHeights[gCurrentSlot];
+        if (mPos.y <= surfaceHeight) {
+            Vector effectPos;
             if (mUnk_4cd == 0) {
                 s32 v2 = mPos.z;
                 s32 v1 = mPos.x;
-                b.x = v1;
-                b.y = v;
-                b.z = v2;
-                func_020221fc(b);
+                effectPos.x = v1;
+                effectPos.y = surfaceHeight;
+                effectPos.z = v2;
+                func_020221fc(effectPos);
                 StartSoundId(SE_OBJ_SPRAY, &mPos);
                 AddSurfaceRipple(mPos.x, 1);
                 mUnk_4cd = 1;
             } else if (mUnk_4cd == 1) {
-                s32 t = mPos.y;
-                if (t <= v - 0x16a00) {
+                s32 posY = mPos.y;
+                if (posY <= surfaceHeight - 0x16a00) {
                     if (mUnk_4ce != 0) {
                         s32 v4 = mPos.z;
                         s32 v3 = mPos.x;
-                        b.x = v3;
-                        b.y = t + 0x8000;
-                        b.z = v4;
-                        CreateEmitterAt(0xdb, &b);
-                        CreateEmitterAt(0xdc, &b);
+                        effectPos.x = v3;
+                        effectPos.y = posY + 0x8000;
+                        effectPos.z = v4;
+                        CreateEmitterAt(0xdb, &effectPos);
+                        CreateEmitterAt(0xdc, &effectPos);
                     }
                     mUnk_4cd = 2;
                 }
             }
         } else {
-            mPos.y = v;
+            mPos.y = surfaceHeight;
         }
-        u32 r = mMainTileContact.RefreshTopContactWithLine();
-        if (r != 0 && (r & 0x10000000) == 0) {
+        u32 topContactResult = mMainTileContact.RefreshTopContactWithLine();
+        if (topContactResult != 0 && (topContactResult & 0x10000000) == 0) {
             ReactToStomp();
             return TRUE;
         }
@@ -214,11 +214,11 @@ s32 Bakudan::TryPassDrawGate() {
 }
 
 s32 Bakudan::DrawObject() {
-    Vector a = mPos;
-    Rotation b = mRotation;
-    CallWrapPositionFunc(&a, &b, 1);
-    WriteTranslationMatrix(&gScratchMatrix, a.x, a.y, a.z);
-    ConcatRotationsYXZ(&gScratchMatrix, b.mAngleX, b.mAngleY, b.mAngleZ);
+    Vector drawPos = mPos;
+    Rotation drawRotation = mRotation;
+    CallWrapPositionFunc(&drawPos, &drawRotation, 1);
+    WriteTranslationMatrix(&gScratchMatrix, drawPos.x, drawPos.y, drawPos.z);
+    ConcatRotationsYXZ(&gScratchMatrix, drawRotation.mAngleX, drawRotation.mAngleY, drawRotation.mAngleZ);
     mBakudanNsbmdAndNsbca.mDrawMatrix = gScratchMatrix;
     mBakudanNsbmdAndNsbca.DrawWithScale(&mScale);
     return TRUE;
