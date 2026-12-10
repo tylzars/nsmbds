@@ -129,7 +129,7 @@ extern const u8 data_ov068_02178fdc[4];
 extern const u8 data_ov068_02178fd4[4];
 extern const u8 data_ov068_02178fd0[4];
 extern const ColliderParams data_ov068_0217906c;
-extern const TileBoundsRecord data_ov068_02178ff0;
+extern const TileBoundsRecord gTogeMetBodyZeroBoundsRecord;
 
 class Bilikyu;
 typedef BOOL (Bilikyu::*BilikyuFn)(s32);

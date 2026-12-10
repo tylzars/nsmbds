@@ -424,7 +424,7 @@ data_ov052_0215c140 kind:data(any) addr:0x0215c140
 data_ov052_0215c148 kind:data(any) addr:0x0215c148
 data_ov052_0215c150 kind:data(any) addr:0x0215c150
 data_ov052_0215c158 kind:data(any) addr:0x0215c158
-data_ov052_0215c178 kind:data(any) addr:0x0215c178
+gLinkSessionCounterEntries kind:data(any) addr:0x0215c178
 data_ov052_0215c198 kind:data(any) addr:0x0215c198
 data_ov052_0215c1b8 kind:data(any) addr:0x0215c1b8
 data_ov052_0215c1f8 kind:data(any) addr:0x0215c1f8
@@ -508,7 +508,7 @@ gLifeIconLayoutByCharacter kind:data(any) addr:0x0215c734
 _ZTV15RoundScoreboard kind:data(any) addr:0x0215c764
 gWinMarksLayoutByCharacter kind:data(word[28]) addr:0x0215c7b4
 data_ov052_0215c824 kind:data(any) addr:0x0215c824
-data_ov052_0215c828 kind:data(word[8]) addr:0x0215c828
+gLinkRoundBannerEntries kind:data(word[8]) addr:0x0215c828
 data_ov052_0215c848 kind:data(any) addr:0x0215c848
 data_ov052_0215c84c kind:data(word[8]) addr:0x0215c84c
 gBackgroundPalette kind:bss(size=0x4) addr:0x0215c880

@@ -23,7 +23,7 @@ OamSourceEntry data_ov052_0215c0e8[1] = {{0x80f8, 0xffff0000}};
 OamSourceEntry data_ov052_0215c0e0[1] = {{0x80f8, 0xffff0001}};
 OamSourceEntry data_ov052_0215c158[4] = {
     {0x81e040f8, 0x12}, {0x800040f8, 0x14}, {0x81e140f9, 0x12}, {0x800140f9, 0xffff0014}};
-OamSourceEntry data_ov052_0215c178[4] = {{0x1fa80f8, 8}, {0xc80f8, 8}, {0x380f9, 0xa}, {0x41ea00f8, 0xffff500b}};
+OamSourceEntry gLinkSessionCounterEntries[4] = {{0x1fa80f8, 8}, {0xc80f8, 8}, {0x380f9, 0xa}, {0x41ea00f8, 0xffff500b}};
 OamSourceEntry data_ov052_0215c198[4] = {
     {0x81e040f8, 0xe}, {0x800040f8, 0x10}, {0x81e140f9, 0xe}, {0x800140f9, 0xffff0010}};
 OamSourceEntry data_ov052_0215c1b8[8] = {{0xc00f80df, 0x3019}, {0xc1ef80df, 0x3021},    {0xc1cf80df, 0x3029},
@@ -33,8 +33,8 @@ OamSourceEntry data_ov052_0215c1f8[8] = {{0xc00f80df, 0x2019}, {0xc1ef80df, 0x20
                                          {0x40298001, 0x2031}, {0x402980e1, 0x2032},    {0x40114019, 0x2033},
                                          {0x41f14019, 0x2034}, {0x41d14019, 0xffff2035}};
 OamSourceEntry *data_ov052_0215c238[25] = {
-    data_ov052_0215c0e8, data_ov052_0215c0e0, data_ov052_0215c0c8, data_ov052_0215c0b8, data_ov052_0215c0c0,
-    data_ov052_0215c150, data_ov052_0215c148, data_ov052_0215c140, data_ov052_0215c138, data_ov052_0215c130,
-    data_ov052_0215c178, data_ov052_0215c120, data_ov052_0215c118, data_ov052_0215c198, data_ov052_0215c158,
-    data_ov052_0215c110, data_ov052_0215c108, data_ov052_0215c100, data_ov052_0215c0f8, data_ov052_0215c0f0,
-    data_ov052_0215c128, data_ov052_0215c1f8, data_ov052_0215c1b8, data_ov052_0215c0d8, data_ov052_0215c0d0};
+    data_ov052_0215c0e8,        data_ov052_0215c0e0, data_ov052_0215c0c8, data_ov052_0215c0b8, data_ov052_0215c0c0,
+    data_ov052_0215c150,        data_ov052_0215c148, data_ov052_0215c140, data_ov052_0215c138, data_ov052_0215c130,
+    gLinkSessionCounterEntries, data_ov052_0215c120, data_ov052_0215c118, data_ov052_0215c198, data_ov052_0215c158,
+    data_ov052_0215c110,        data_ov052_0215c108, data_ov052_0215c100, data_ov052_0215c0f8, data_ov052_0215c0f0,
+    data_ov052_0215c128,        data_ov052_0215c1f8, data_ov052_0215c1b8, data_ov052_0215c0d8, data_ov052_0215c0d0};

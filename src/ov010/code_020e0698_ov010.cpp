@@ -918,7 +918,7 @@ s32 Goomba::DrawObject() {
     if (mHidden != 0) {
         return 1;
     }
-    AddMainOamEntriesScrolled(data_ov011_0212f2bc[mDrawIndex + imageSetOffset], position.x, position.y, drawFlags, 0, 3,
+    AddMainOamEntriesScrolled(gGoombaDrawEntries[mDrawIndex + imageSetOffset], position.x, position.y, drawFlags, 0, 3,
                               &drawScale, (u16) rotation.mAngleX, &rotationCenter, 0);
     if (gWrapLevel == 1) {
         BOOL shifted = FALSE;
@@ -930,7 +930,7 @@ s32 Goomba::DrawObject() {
             shifted = TRUE;
         }
         if (shifted != 0) {
-            AddMainOamEntriesScrolled(data_ov011_0212f2bc[mDrawIndex + imageSetOffset], position.x, position.y,
+            AddMainOamEntriesScrolled(gGoombaDrawEntries[mDrawIndex + imageSetOffset], position.x, position.y,
                                       drawFlags, 0, 3, &drawScale, (u16) rotation.mAngleX, &rotationCenter, 2);
         }
     }

@@ -21,7 +21,7 @@
 
 inline Vector::Vector() {}
 
-BigPukupukuFn data_ov067_021768a4 = &BigPukupuku::AdvanceVelocityYFromTablesAndMove;
+BigPukupukuFn gVelocityYFromTablesFuncEntry = &BigPukupuku::AdvanceVelocityYFromTablesAndMove;
 
 BigPukupukuFn data_ov067_021768ac = &BigPukupuku::func_ov067_02175cfc;
 
@@ -80,7 +80,7 @@ BOOL BigPukupuku::SetCurrentFunc(BigPukupukuFn *newFuncEntry) {
 
 void BigPukupuku::AdvanceCurrentFuncOrDefault() {
     if (mCurrentFuncEntry == NULL) {
-        SetCurrentFunc(&data_ov067_021768a4);
+        SetCurrentFunc(&gVelocityYFromTablesFuncEntry);
     }
     (this->*(*mCurrentFuncEntry))();
 }
@@ -333,7 +333,7 @@ s32 BigPukupuku::TryInitOnCreate() {
     mUnk_4ce = 0;
     mPaletteIndex = 0;
     if (mVariant == 0) {
-        SetCurrentFunc(&data_ov067_021768a4);
+        SetCurrentFunc(&gVelocityYFromTablesFuncEntry);
     } else if (mVariant == 1) {
         mPaletteIndex = 1;
         mBobKind = 0;
@@ -342,7 +342,7 @@ s32 BigPukupuku::TryInitOnCreate() {
         mVelocity.z = 0;
         SetCurrentFunc(&data_ov067_021768ac);
     } else {
-        SetCurrentFunc(&data_ov067_021768a4);
+        SetCurrentFunc(&gVelocityYFromTablesFuncEntry);
     }
     return TRUE;
 }

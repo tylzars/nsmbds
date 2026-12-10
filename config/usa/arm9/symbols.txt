@@ -1648,7 +1648,7 @@ gArchiveSlots kind:data(any) addr:0x0203a6c0
 _ZTV8FileSlot kind:data(word[4]) addr:0x0203ab58
 gMatrixFlipBits kind:data(word) addr:0x0203ab68
 data_0203ab6c kind:data(byte[1]) addr:0x0203ab6c
-data_0203ab70 kind:data(byte[1]) addr:0x0203ab70
+gEndFadeLatch kind:data(byte[1]) addr:0x0203ab70
 _ZTV7EndHook kind:data(word[5]) addr:0x0203ab74
 gParentId kind:data(byte[6]) addr:0x0203ab88
 gLinkLevelTiles kind:data(word[8]) addr:0x0203ab90

@@ -441,10 +441,10 @@ void MultiDraggedActor::Draw() {
                                -1);
             break;
         case MULTI_DRAGGED_ACTOR_STATE_HURT_TIMER_THEN_SOUND:
-            DrawEntriesOnLower(data_ov127_020b4b24[mTouchIndex * 2 + 1], mPos.mX / 4096, mPos.mY / 4096, -1, -1);
+            DrawEntriesOnLower(gDraggedActorEntries[mTouchIndex * 2 + 1], mPos.mX / 4096, mPos.mY / 4096, -1, -1);
             break;
         case MULTI_DRAGGED_ACTOR_STATE_HURT_IMAGES:
-            DrawEntriesOnLower(data_ov127_020b4b24[mImageIndex + 8], mPos.mX / 4096, mPos.mY / 4096, -1, -1);
+            DrawEntriesOnLower(gDraggedActorEntries[mImageIndex + 8], mPos.mX / 4096, mPos.mY / 4096, -1, -1);
             break;
     }
 }

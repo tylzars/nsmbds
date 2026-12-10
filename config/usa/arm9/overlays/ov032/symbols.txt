@@ -35,11 +35,11 @@ _Z19func_ov032_021436acv kind:function(arm,size=0x68) addr:0x021436ac
 _Z13CreateVPakkunv kind:function(arm,size=0x68) addr:0x02143714
 _Z19func_ov032_0214377cv kind:function(arm,size=0x68) addr:0x0214377c
 _Z19func_ov032_021437e4v kind:function(arm,size=0x68) addr:0x021437e4
-data_ov032_0214384c kind:data(any) addr:0x0214384c
+gVPakkunTimerFrameCounts kind:data(any) addr:0x0214384c
 data_ov032_02143850 kind:data(any) addr:0x02143850
 data_ov032_02143854 kind:data(any) addr:0x02143854
 data_ov032_02143858 kind:data(any) addr:0x02143858
-data_ov032_02143860 kind:data(any) addr:0x02143860
+gVPakkunAnimationIndices kind:data(any) addr:0x02143860
 gVPakkunMoveVelocities kind:data(any) addr:0x02143868
 data_ov032_02143870 kind:data(any) addr:0x02143870
 data_ov032_0214387c kind:data(any) addr:0x0214387c

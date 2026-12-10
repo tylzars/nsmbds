@@ -151,7 +151,7 @@ extern u8 gMirrorTransitionState;
 
 extern u8 gPaletteCycleMode;
 
-extern u8 data_ov000_020cac98;
+extern u8 gIsTilePageRestoreRequested;
 
 extern u8 gScrollProgress;
 

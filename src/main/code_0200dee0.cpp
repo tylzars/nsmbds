@@ -42,7 +42,7 @@ const s32 gOverlayIdTable[16][10] = {
 };
 
 extern "C" u8 data_0203ab6c = 1;
-extern "C" u8 data_0203ab70 = 1;
+extern "C" u8 gEndFadeLatch = 1;
 
 static inline BOOL func_0200e0f8_inline(void) {
     return (gCurrentStage != 0 && func_02046bb4() != 0) || (gStatusBits & 0x2000) != 0;
@@ -91,9 +91,9 @@ void UpdateEndFadeRequest(void) {
     if (gIsEndFadeRequested != 0) {
         return;
     }
-    if (data_0203ab70 != 0) {
+    if (gEndFadeLatch != 0) {
         if (gIsEndFadeBitsHeld == 0) {
-            data_0203ab70 = 0;
+            gEndFadeLatch = 0;
         }
         return;
     }
@@ -107,7 +107,7 @@ void UpdateEndFadeRequest(void) {
         gStatusBits |= 0x8000;
     } else {
         gIsEndFadeRequested = 1;
-        data_0203ab70 = 1;
+        gEndFadeLatch = 1;
     }
 }
 

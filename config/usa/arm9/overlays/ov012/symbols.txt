@@ -109,6 +109,6 @@ data_ov012_02132520 kind:bss(size=0x8) addr:0x02132520
 _ZGVquadOffset$3202 kind:bss addr:0x02132528 local
 @3205 kind:bss addr:0x0213252c local
 quadOffset$3202 kind:bss(size=0x10) addr:0x02132538 local
-data_ov012_02132548 kind:bss(size=0x4) addr:0x02132548
+gIsGoalPoleRunDone kind:bss(size=0x4) addr:0x02132548
 _ZTV8Yajirusi kind:data(word[71]) addr:0x021321f8
 _ZTV5SFlag kind:data(word[22]) addr:0x021324a0

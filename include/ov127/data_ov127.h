@@ -621,7 +621,7 @@ extern s32 data_ov127_020b4aec[];
 extern s32 data_ov127_020b4af4[];
 extern s32 data_ov127_020b4afc[];
 extern s32 data_ov127_020b4b04[];
-extern void *data_ov127_020b4b24[];
+extern void *gDraggedActorEntries[];
 extern s32 data_ov127_020b4b58[];
 extern s32 data_ov127_020b4bc0[];
 

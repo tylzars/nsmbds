@@ -782,7 +782,7 @@ void WriteMatrixAndInverse(const MtxFx43 *matrix) {
 void ResetToonTable(void) {
     s32 i;
 
-    data_02085b1c = 0;
+    gToonTableRotationCounter = 0;
     for (i = 0; i < 32; i++) {
         gToonTable[i] = gDefaultToonTable[i];
     }
@@ -796,9 +796,9 @@ void AdvanceToonTable(void) {
     s32 i;
     s32 startIndex;
 
-    stepCounter = data_02085b1c;
+    stepCounter = gToonTableRotationCounter;
     startIndex = stepCounter >> 1;
-    data_02085b1c = stepCounter + 1;
+    gToonTableRotationCounter = stepCounter + 1;
     startIndex &= 31;
     tablePtr = gToonTable;
     for (i = 0; i < 32; i++) {

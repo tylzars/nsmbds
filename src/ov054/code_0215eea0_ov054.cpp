@@ -58,7 +58,7 @@ void SetupCourseEntries(u32 packedValue) {
         SplitFlatItemIndex(v1, NULL, NULL, &v2);
         gCurrentFlatItemIndex = v1;
         data_02085a3c = v2;
-        func_ov000_020a3114();
+        LoadCourseTablesAndPathsIfLinked();
     }
     SetStuckWatchMode(v1);
     func_0204dad8(GetSlotCharacter(gCurrentSlot));

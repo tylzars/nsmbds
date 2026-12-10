@@ -10,5 +10,5 @@ extern const u16 gCoinFrameIndices[];
 extern const u16 gTileTrailFrameIndices[];
 extern const u16 gFrameIndexByKind[];
 extern const u8 gDrawToggleValues[];
-extern OamSourceEntry *data_ov054_0216fa68[];
+extern OamSourceEntry *gContentObjectFrameEntries[];
 extern OamSourceEntry *data_ov054_0216fee4[];

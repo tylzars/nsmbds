@@ -2045,7 +2045,7 @@ s32 ContentObject::DrawObject() {
     drawPos.z = mPos.z;
     CallWrapPositionFunc(&drawPos, &drawRotation, 1);
     if ((u16) (mKind + 0xfff2) <= 3) {
-        AddMainOamEntriesScrolled(data_ov054_0216fa68[frameIndex], drawPos.x,
+        AddMainOamEntriesScrolled(gContentObjectFrameEntries[frameIndex], drawPos.x,
                                   drawPos.y + (s32) (((s64) drawScale.mY * 0x8000 + 0x800) >> 12),
                                   (u8) (drawFlags | extraDrawFlags), toggleValue, 3, &drawScale, 0, 0, 0);
         return 1;

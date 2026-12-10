@@ -42,7 +42,7 @@ extern const BoundsRecord gBurner1x6BoundsRecord;
 extern const Unk0218738c gBurner1x6OffsetByDirection[];
 extern const ColliderParams gBurner1x6ColliderParams[];
 extern const s16 data_ov101_0218742c[];
-extern const s32 data_ov101_02187430[];
+extern const s32 gITekkyuPointDistances[];
 extern const s16 data_ov101_02187438[];
 extern const ColliderParams data_ov101_02187440;
 

@@ -94,7 +94,7 @@ gSavedGameState kind:bss(size=0x20) addr:0x02085af0
 gActiveWindowSwitch kind:bss addr:0x02085b10
 gScreenTransition kind:bss addr:0x02085b14
 data_02085b18 kind:bss addr:0x02085b18
-data_02085b1c kind:bss addr:0x02085b1c
+gToonTableRotationCounter kind:bss addr:0x02085b1c
 gViewMatrix kind:bss addr:0x02085b20
 data_02085b50 kind:bss addr:0x02085b50
 gToonTable kind:bss(size=0x40) addr:0x02085b80
@@ -379,7 +379,7 @@ gLatestDownBits kind:bss addr:0x0208b530
 gMainLoopStage kind:bss addr:0x0208b534
 gKeyHistory kind:bss(size=0x40) addr:0x0208b538
 gIsSoundEngineReady kind:bss(size=0x1) addr:0x0208b578
-data_0208b57c kind:bss(size=0x4) addr:0x0208b57c
+gGuardedCaptureOutputEffect kind:bss(size=0x4) addr:0x0208b57c
 gBrightnessFadeBgPlttEntry kind:bss(size=0x2) addr:0x0208b580
 data_0208b584 kind:bss(size=0x1) addr:0x0208b584
 data_0208b588 kind:bss(size=0x1) addr:0x0208b588
@@ -430,7 +430,7 @@ data_0208b670 kind:bss addr:0x0208b670
 data_0208b674 kind:bss addr:0x0208b674
 @1097 kind:bss addr:0x0208b678 local
 @1098 kind:bss(size=0xc) addr:0x0208b684 local
-data_0208b690 kind:bss addr:0x0208b690
+gFileLoadCallback kind:bss addr:0x0208b690
 data_0208b694 kind:bss addr:0x0208b694
 gTouch kind:bss addr:0x0208b698
 gTouchHistory kind:bss(size=0x48) addr:0x0208b6a0

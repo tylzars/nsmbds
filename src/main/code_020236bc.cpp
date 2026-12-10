@@ -16,7 +16,7 @@ void SetCaptureOutputEffect(u32 a) {
         return;
     }
     NNS_SndCaptureChangeOutputEffect(a);
-    data_0208b57c = a;
+    gGuardedCaptureOutputEffect = a;
 }
 
 void InitG3xAndG3d(u32 a) {
@@ -41,7 +41,7 @@ void InitG3xTextureBanksAndMatrix(void) {
     InitG3xAndG3d(0);
     GX_SetBankForTex(3);
     GX_SetBankForTexPltt(0x30);
-    gViewMatrix = data_0208022c;
+    gViewMatrix = gNoRotationMatrix;
     MTX_Inverse43(&gViewMatrix, &data_02085b50);
 }
 

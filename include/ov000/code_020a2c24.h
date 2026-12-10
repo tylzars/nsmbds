@@ -38,6 +38,6 @@ void RefreshPathOffsetsAndTotal(void);
 void UnloadEntryArchiveSlot(void);
 
 void NopCourseScene(void);
-void func_ov000_020a3114(void);
+void LoadCourseTablesAndPathsIfLinked(void);
 void InitMainScreenVram(void);
 CourseScene *CreateCourseScene(void);

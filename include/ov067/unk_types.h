@@ -54,5 +54,5 @@ extern const s32 gBigPukupukuHorizontalVelocities[2];
 extern const s32 data_ov067_021766d0[2];
 extern const ColliderParams data_ov067_021766d8;
 extern u16 gBigPukupukuTexPlttBase;
-extern BigPukupukuFn data_ov067_021768a4;
+extern BigPukupukuFn gVelocityYFromTablesFuncEntry;
 extern BigPukupukuFn data_ov067_021768ac;

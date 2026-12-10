@@ -23,7 +23,7 @@ extern OamSourceEntry data_ov052_0215c140[1];
 extern OamSourceEntry data_ov052_0215c148[1];
 extern OamSourceEntry data_ov052_0215c150[1];
 extern OamSourceEntry data_ov052_0215c158[4];
-extern OamSourceEntry data_ov052_0215c178[4];
+extern OamSourceEntry gLinkSessionCounterEntries[4];
 extern OamSourceEntry data_ov052_0215c198[4];
 extern OamSourceEntry data_ov052_0215c1b8[8];
 extern OamSourceEntry data_ov052_0215c1f8[8];

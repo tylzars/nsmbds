@@ -38,9 +38,9 @@ inline Vector::Vector() {}
 
 u8 data_ov130_0213951c[2] = {0x78, 0xa4};
 u16 data_ov130_02139528[2] = {0xcb, 0xcd};
-u8 data_ov130_0213952c[4] = {0x60, 0x60, 0x60, 0xac};
+u8 gLevelButtonInitPosY[4] = {0x60, 0x60, 0x60, 0xac};
 u16 data_ov130_02139524[2] = {0xcf, 0xd1};
-u8 data_ov130_02139520[4] = {0x80, 0x20, 0xe0, 0x80};
+u8 gLevelButtonInitPosX[4] = {0x80, 0x20, 0xe0, 0x80};
 u16 data_ov130_02139538[4] = {0x6c, 0x6e, 0x70, 0xd7};
 u16 data_ov130_02139530[4] = {0xb9, 0xbb, 0xbd, 0xd7};
 u8 data_ov130_02139540[6][2] = {{0x50, 0x10}, {0x50, 0x10}, {0x50, 0x10}, {0x08, 0x0c}, {0x08, 0x0c}, {0x20, 0x10}};
@@ -54,11 +54,11 @@ PopupMenu::PopupMenu() {
     for (s32 i = 0; i < 4; i++) {
         mActiveWidgets[i] = NULL;
     }
-    mLevelButtons[0].InitLevelButton(gSaveCache.mSlotIndexBlock.mCaptureOutputLevel & 0xff, data_ov130_02139520[0],
-                                     data_ov130_0213952c[0]);
-    mLevelButtons[1].InitLevelButton(3, data_ov130_02139520[1], data_ov130_0213952c[1]);
-    mLevelButtons[2].InitLevelButton(4, data_ov130_02139520[2], data_ov130_0213952c[2]);
-    mLevelButtons[3].InitLevelButton(5, data_ov130_02139520[3], data_ov130_0213952c[3]);
+    mLevelButtons[0].InitLevelButton(gSaveCache.mSlotIndexBlock.mCaptureOutputLevel & 0xff, gLevelButtonInitPosX[0],
+                                     gLevelButtonInitPosY[0]);
+    mLevelButtons[1].InitLevelButton(3, gLevelButtonInitPosX[1], gLevelButtonInitPosY[1]);
+    mLevelButtons[2].InitLevelButton(4, gLevelButtonInitPosX[2], gLevelButtonInitPosY[2]);
+    mLevelButtons[3].InitLevelButton(5, gLevelButtonInitPosX[3], gLevelButtonInitPosY[3]);
 }
 
 PopupMenu::~PopupMenu() {}

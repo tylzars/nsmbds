@@ -1294,8 +1294,8 @@ s32 GetMenuLevel(void);
 
 extern const Quaternion gIdentityQuaternion;
 
-extern u8 data_ov130_02139520[];
-extern u8 data_ov130_0213952c[];
+extern u8 gLevelButtonInitPosX[];
+extern u8 gLevelButtonInitPosY[];
 extern u16 data_ov130_02139530[];
 extern u16 data_ov130_02139538[];
 

@@ -399,7 +399,7 @@ void *func_02009864(void *file, u32 fileId) {
 }
 
 void SetFileLoadCallback(void) {
-    data_0208b690 = LoadFileIdToHeapCallback;
+    gFileLoadCallback = LoadFileIdToHeapCallback;
 }
 
 void InitReferenceCountedFileById(void *file, u32 fileId) {

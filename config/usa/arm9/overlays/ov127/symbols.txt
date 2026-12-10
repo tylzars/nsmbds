@@ -980,7 +980,7 @@ data_ov127_020b4aec kind:data(any) addr:0x020b4aec
 data_ov127_020b4af4 kind:data(any) addr:0x020b4af4
 data_ov127_020b4afc kind:data(any) addr:0x020b4afc
 data_ov127_020b4b04 kind:data(any) addr:0x020b4b04
-data_ov127_020b4b24 kind:data(any) addr:0x020b4b24
+gDraggedActorEntries kind:data(any) addr:0x020b4b24
 data_ov127_020b4b58 kind:data(any) addr:0x020b4b58
 data_ov127_020b4bc0 kind:data(word[26]) addr:0x020b4bc0
 data_ov127_020b4c28 kind:data(any) addr:0x020b4c28

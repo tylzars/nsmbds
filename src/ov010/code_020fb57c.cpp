@@ -175,7 +175,7 @@ s32 RoundBanner::AdvanceOnExecute() {
     return 1;
 }
 
-OamSourceEntry *data_ov010_02127754[2] = {data_ov052_0215c828, data_ov052_0215c828};
+OamSourceEntry *data_ov010_02127754[2] = {gLinkRoundBannerEntries, gLinkRoundBannerEntries};
 
 s32 gOvershootScales[11] = {2048, 2432, 2816, 3200, 3584, 3968, 4352, 4736, 4352, 4096, 0};
 

@@ -4470,7 +4470,7 @@ BOOL SlotPlayer::AdvanceGoalPole(s32 b) {
                     }
                     if (AdvanceRunToRight(func_ov010_0211b5c8_inline(mPower, SLOT_PLAYER_STATE_POWER_BLUE_SHELL)) !=
                         0) {
-                        data_ov012_02132548 = 1;
+                        gIsGoalPoleRunDone = 1;
                         mModelVerticalOffset = 0x2000;
                         if ((gCourseEndFlags & 0x20000) == 0) {
                             mActionFuncStep++;

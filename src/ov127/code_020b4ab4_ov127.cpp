@@ -11,10 +11,10 @@ s32 data_ov127_020b4adc[2] = {-0x7e0fff10, -0xdff8};
 s32 data_ov127_020b4ad4[2] = {0x41f800f8, -0xefee};
 s32 data_ov127_020b4acc[2] = {-0x7e0fff10, -0xefae};
 s32 data_ov127_020b4b04[8] = {0x41f000f0, 0x1014, 0x500000f0, 0x1014, 0x61f00000, 0x1014, 0x70000000, -0xefec};
-void *data_ov127_020b4b24[13] = {data_ov127_020b4abc, data_ov127_020b4ac4, data_ov127_020b4ab4, data_ov127_020b4afc,
-                                 data_ov127_020b4af4, data_ov127_020b4aec, data_ov127_020b4ae4, data_ov127_020b4adc,
-                                 data_ov127_020b4ad4, data_ov127_020b4b04, data_ov127_020b4acc, data_ov127_020b4b58,
-                                 data_ov127_020b4bc0};
+void *gDraggedActorEntries[13] = {data_ov127_020b4abc, data_ov127_020b4ac4, data_ov127_020b4ab4, data_ov127_020b4afc,
+                                  data_ov127_020b4af4, data_ov127_020b4aec, data_ov127_020b4ae4, data_ov127_020b4adc,
+                                  data_ov127_020b4ad4, data_ov127_020b4b04, data_ov127_020b4acc, data_ov127_020b4b58,
+                                  data_ov127_020b4bc0};
 s32 data_ov127_020b4b58[26] = {0x1ec80ef,  0x1016,     0x1fc00ed, 0x1017,     0x340ee,   0x1018,     0xe00fb,
                                0x1037,     0x31ee40ed, 0x1077,    0xd00f5,    0x1058,    0x11e900fa, 0x1058,
                                0x100c8005, 0x1056,     0x2400d,   0x1077,     0x1f90013, 0x1017,     0x21f70010,

@@ -56,7 +56,7 @@ gBurner1x6BoundsRecord kind:data(any) addr:0x02187370
 gBurner1x6OffsetByDirection kind:data(any) addr:0x0218738c
 gBurner1x6ColliderParams kind:data(word[28]) addr:0x021873bc
 data_ov101_0218742c kind:data(any) addr:0x0218742c
-data_ov101_02187430 kind:data(any) addr:0x02187430
+gITekkyuPointDistances kind:data(any) addr:0x02187430
 data_ov101_02187438 kind:data(any) addr:0x02187438
 data_ov101_02187440 kind:data(any) addr:0x02187440
 @2250 kind:data(any) addr:0x02187460 local

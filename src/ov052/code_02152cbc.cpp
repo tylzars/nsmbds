@@ -53,7 +53,7 @@ void CourseScene::InitUpperFileIdSetup() {
         SplitFlatItemIndex(flatIndex, NULL, NULL, &splitResult);
         gCurrentFlatItemIndex = flatIndex;
         data_02085a3c = splitResult;
-        func_ov000_020a3114();
+        LoadCourseTablesAndPathsIfLinked();
     }
     LoadOrReleaseOverlaysByRowValues((u8 *) gCourseTables[13], 1);
     u8 slotEntryIds[2];

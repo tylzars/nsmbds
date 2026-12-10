@@ -50,7 +50,7 @@ void CourseScene::InitCourseSetup() {
             SplitFlatItemIndex(flatIndex, NULL, NULL, &itemIndex);
             gCurrentFlatItemIndex = flatIndex;
             data_02085a3c = itemIndex;
-            func_ov000_020a3114();
+            LoadCourseTablesAndPathsIfLinked();
             SetStuckWatchMode(flatIndex);
         }
         LoadOrReleaseOverlaysByRowValues((u8 *) gCourseTables[13], 1);

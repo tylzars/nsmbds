@@ -15,7 +15,7 @@
 inline Vector::Vector() {}
 
 const s16 data_ov101_0218742c[2] = {0x80, -0x80};
-const s32 data_ov101_02187430[2] = {0x48000, 0x20000};
+const s32 gITekkyuPointDistances[2] = {0x48000, 0x20000};
 const s16 data_ov101_02187438[4] = {0, 0x4000, -0x8000, -0x4000};
 const ColliderParams data_ov101_02187440 = {0, 0, 0x10000, 0x10000, 4, 0, 0x83, 0, 0, ResolveEnemyOrPlayerContact};
 ProcessKindRecord gITekkyuRecord = {{CreateITekkyu, 0x82, 0x94}, LoadITekkyuFiles};
@@ -136,12 +136,12 @@ void ITekkyu::UpdateColliderAndPointsFromAngle() {
     u16 angle = mRotation.mAngleZ;
     s16 tableSecond = data_02080304[(angle >> 4) * 2 + 1];
     s16 tableFirst = data_02080304[(angle >> 4) * 2];
-    s32 offsetX = MUL_FIXED12_ROUNDED(data_ov101_02187430[0], tableSecond);
-    s32 offsetY = MUL_FIXED12_ROUNDED(data_ov101_02187430[0], tableFirst);
+    s32 offsetX = MUL_FIXED12_ROUNDED(gITekkyuPointDistances[0], tableSecond);
+    s32 offsetY = MUL_FIXED12_ROUNDED(gITekkyuPointDistances[0], tableFirst);
     mCollider.mParams.mOffsetX = offsetX;
     mCollider.mParams.mOffsetY = offsetY - 0x3000;
     mUnk_4ac[0].x = mPos.x + offsetX;
     mUnk_4ac[0].y = mPos.y + offsetY;
-    mUnk_4ac[1].x = mPos.x + MUL_FIXED12_ROUNDED(data_ov101_02187430[1], tableSecond);
-    mUnk_4ac[1].y = mPos.y + MUL_FIXED12_ROUNDED(data_ov101_02187430[1], tableFirst);
+    mUnk_4ac[1].x = mPos.x + MUL_FIXED12_ROUNDED(gITekkyuPointDistances[1], tableSecond);
+    mUnk_4ac[1].y = mPos.y + MUL_FIXED12_ROUNDED(gITekkyuPointDistances[1], tableFirst);
 }

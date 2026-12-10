@@ -360,7 +360,7 @@ void TileMapView::LoadBg1AndBg3ScreenData() {
                     MIi_CpuCopy16(decompressBuffer, bg3ScreenBase, 0x2000);
                 }
             }
-            data_ov000_020cae98[i] = (u8) screenIndex;
+            gBg3EntryScreenIndices[i] = (u8) screenIndex;
             verticalMode = mBg3Layers[currentSlot].mVerticalMode;
             if (verticalMode != 0xffff && ((s32) (verticalMode & 0xf0)) >= 0x40) {
                 if (screenFileId != 0x7a5) {
@@ -748,7 +748,7 @@ s32 TileMapViewProcess::TryInitOnCreate() {
                 *(s32 *) ((u8 *) this + i * 0x304 + partIndex * 0xc0 + entryIndex * 20 + 0x784c) = 0;
             }
         }
-        data_ov000_020cae98[i] = 0xffff;
+        gBg3EntryScreenIndices[i] = 0xffff;
     }
     gMirrorTransitionState = 0;
     mMirrorBuffer = NULL;
@@ -1127,7 +1127,7 @@ s32 TileMapViewProcess::AdvanceOnExecute() {
     s32 y;
 
     currentSlot = gCurrentSlot;
-    if (data_ov000_020cac98 != 0) {
+    if (gIsTilePageRestoreRequested != 0) {
         RestoreTilePagesFromBackup();
     }
     if (gMenuOpen != 0) {

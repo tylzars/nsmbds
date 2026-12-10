@@ -15,12 +15,12 @@
 inline Vector::Vector() {}
 
 const s32 gVPakkunMoveVelocities[2] = {0x1000, -0x1000};
-const s16 data_ov032_0214384c[2] = {0x30, 0x60};
+const s16 gVPakkunTimerFrameCounts[2] = {0x30, 0x60};
 ProcessKindRecord data_ov032_021439e0 = {{CreateVPakkun, 0x19, 0x21}, LoadVPakkunFiles};
 const s16 data_ov032_02143850[2] = {0x600, -0x600};
 const s16 data_ov032_02143858[4] = {0, -0x8000, -0x4000, 0x4000};
 const Vec3 data_ov032_02143870 = {0, 0xc000, 0};
-const s32 data_ov032_02143860[2] = {1, 3};
+const s32 gVPakkunAnimationIndices[2] = {1, 3};
 const s32 data_ov032_0214387c[4] = {0, 0, 0x28000, -0x28000};
 const s32 data_ov032_0214388c[4] = {0x20000, -0x30000, -0x8000, -0x8000};
 const s32 data_ov032_0214389c[4] = {0, 0, 0x8000, -0x8000};
@@ -151,7 +151,7 @@ void VPakkun::RefreshNodeOffsetPositions() {
 
 BOOL VPakkun::AdvanceHoldThenForwardMove(s32 funcArgument) {
     if (mCurrentFuncStep == 0) {
-        mVPakkunNsbmdAndNsbca.StartAnimation(data_ov032_02143860[mUnk_596], 0x40000000, 0x1000, 0);
+        mVPakkunNsbmdAndNsbca.StartAnimation(gVPakkunAnimationIndices[mUnk_596], 0x40000000, 0x1000, 0);
         if ((mUnk_598 & 2) != 0) {
             mUnk_58c = mPos.x;
         } else {
@@ -197,7 +197,7 @@ BOOL VPakkun::AdvanceHoldThenForwardMove(s32 funcArgument) {
 BOOL VPakkun::AdvanceForwardMoveAndAnimation(s32 funcArgument) {
     PlaneVector v1;
     if (mCurrentFuncStep == 0) {
-        mVPakkunNsbmdAndNsbca.StartAnimation(data_ov032_02143860[mUnk_596], 0x40000000, 0x1000, 0);
+        mVPakkunNsbmdAndNsbca.StartAnimation(gVPakkunAnimationIndices[mUnk_596], 0x40000000, 0x1000, 0);
         u8 v2 = mUnk_598;
         if ((v2 & 2) != 0) {
             mVelocity.x = gVPakkunMoveVelocities[v2 & 1];
@@ -237,7 +237,7 @@ BOOL VPakkun::AdvanceForwardMoveAndAnimation(s32 funcArgument) {
             if ((mUnk_598 & 2) != 0 && mUnk_596 == 0) {
                 mUnk_590 = 0x38;
             } else {
-                mUnk_590 = data_ov032_0214384c[mUnk_596];
+                mUnk_590 = gVPakkunTimerFrameCounts[mUnk_596];
             }
             SetCurrentFunc(&VPakkun::AdvanceRotateAndAddProjectiles, 0);
             return TRUE;
@@ -329,7 +329,7 @@ BOOL VPakkun::AdvanceRotateAndAddProjectiles(s32 funcArgument) {
 BOOL VPakkun::AdvanceReverseMoveAndAnimation(s32 funcArgument) {
     PlaneVector v1;
     if (mCurrentFuncStep == 0) {
-        mVPakkunNsbmdAndNsbca.StartAnimation(data_ov032_02143860[mUnk_596], 0x40000000, -0x1000, 0);
+        mVPakkunNsbmdAndNsbca.StartAnimation(gVPakkunAnimationIndices[mUnk_596], 0x40000000, -0x1000, 0);
         mVPakkunNsbmdAndNsbca.mFrameIndexCounter.mFramePosition =
             (u16) (mVPakkunNsbmdAndNsbca.mFrameIndexCounter.GetFrameCount() - 1) << 12;
         u8 v2 = mUnk_598;
@@ -369,12 +369,12 @@ BOOL VPakkun::AdvanceReverseMoveAndAnimation(s32 funcArgument) {
         if (mVPakkunNsbmdAndNsbca.mFrameIndexCounter.IsAtEnd() != 0) {
             if ((mUnk_598 & 2) != 0) {
                 mPos.x = mUnk_58c;
-                mUnk_590 = data_ov032_0214384c[mUnk_596];
+                mUnk_590 = gVPakkunTimerFrameCounts[mUnk_596];
                 SetCurrentFunc(&VPakkun::AdvanceHoldThenForwardMove, 0);
                 return TRUE;
             } else {
                 mPos.y = mUnk_58c;
-                mUnk_590 = data_ov032_0214384c[mUnk_596];
+                mUnk_590 = gVPakkunTimerFrameCounts[mUnk_596];
                 SetCurrentFunc(&VPakkun::AdvanceHoldThenForwardMove, 0);
                 return TRUE;
             }

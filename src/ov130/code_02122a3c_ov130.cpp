@@ -119,7 +119,7 @@ void InitSoundEngine(s32 a) {
     gSoundEntryPool.InitEntrySndHandles();
     NNS_SndCaptureCreateThread(2);
     NNS_SndCaptureStartOutputEffect(gCaptureBuffer, (void *) 0x1000, 0);
-    data_0208b57c = 0;
+    gGuardedCaptureOutputEffect = 0;
     gIsSoundEngineReady = 1;
 }
 
@@ -423,7 +423,7 @@ void ResetMusicAndJingleState(void) {
 
 void StopAndStartOutputEffect(void) {
     NNS_SndCaptureStopOutputEffect();
-    NNS_SndCaptureStartOutputEffect(gCaptureBuffer, ((void *) 0x1000), data_0208b57c);
+    NNS_SndCaptureStartOutputEffect(gCaptureBuffer, ((void *) 0x1000), gGuardedCaptureOutputEffect);
 }
 
 s32 CountPlayingSeqsOfPlayerOne(void) {

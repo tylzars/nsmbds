@@ -219,7 +219,7 @@ _ZN11CourseScene18NotifyEndRequestedEv kind:function(arm,size=0x4) addr:0x020a2e
 _Z14NopCourseScenev kind:function(arm,size=0x4) addr:0x020a2eec
 _ZN11CourseScene7ReleaseEv kind:function(arm,size=0x204) addr:0x020a2ef0
 _ZN11CourseScene30TryCreateModelsOrLocateTextureEv kind:function(arm,size=0x20) addr:0x020a30f4
-_Z19func_ov000_020a3114v kind:function(arm,size=0x54) addr:0x020a3114
+_Z32LoadCourseTablesAndPathsIfLinkedv kind:function(arm,size=0x54) addr:0x020a3114
 _Z18InitMainScreenVramv kind:function(arm,size=0x1a8) addr:0x020a3168
 _ZN11CourseScene15TryInitOnCreateEv kind:function(arm,size=0x194) addr:0x020a3310
 _ZN11CourseSceneC1Ev kind:function(arm,size=0xc4) addr:0x020a34a4
@@ -1349,7 +1349,7 @@ gIsAlternateTileMode kind:bss(size=0x1) addr:0x020cac88
 gGlobalTimerId kind:bss(size=0x1) addr:0x020cac8c
 gTileMapViewEnabled kind:bss(size=0x1) addr:0x020cac90
 gLineScrollBufferIndex kind:bss(size=0x1) addr:0x020cac94
-data_ov000_020cac98 kind:bss(size=0x1) addr:0x020cac98
+gIsTilePageRestoreRequested kind:bss(size=0x1) addr:0x020cac98
 data_ov000_020cac9c kind:bss(size=0x1) addr:0x020cac9c
 gDeathStartedForScroll kind:bss(size=0x2) addr:0x020caca0
 data_ov000_020caca4 kind:bss(size=0x2) addr:0x020caca4
@@ -1431,7 +1431,7 @@ gTileChangeFlagTables kind:bss addr:0x020cae50
 gSlotRectLeftRightFixed kind:bss addr:0x020cae60
 gSlotRectTopBottomNegatedFixed kind:bss addr:0x020cae70
 data_ov000_020cae80 kind:bss addr:0x020cae80
-data_ov000_020cae98 kind:bss addr:0x020cae98
+gBg3EntryScreenIndices kind:bss addr:0x020cae98
 gSlotViewCenterPos kind:bss addr:0x020caeb8
 gSlotViewVelocity kind:bss addr:0x020caed8
 data_ov000_020caef8 kind:bss addr:0x020caef8

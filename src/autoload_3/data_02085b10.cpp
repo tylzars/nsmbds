@@ -3,7 +3,7 @@
 
 WindowSwitch *gActiveWindowSwitch;
 ScreenTransition *gScreenTransition;
-s32 data_02085b1c;
+s32 gToonTableRotationCounter;
 void (*data_02085b18)(void);
 MtxFx43 gViewMatrix;
 MtxFx43 data_02085b50;

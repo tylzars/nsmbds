@@ -68,7 +68,7 @@ void PickupCoin::AddCoinAndRequestEnd(SlotPlayer *player, s32 slotIndex) {
         RequestEnd();
     } else {
         if (mKind != 2 && mKind != 3) {
-            data_ov000_020cac98 = 1;
+            gIsTilePageRestoreRequested = 1;
         }
         RequestEnd();
     }

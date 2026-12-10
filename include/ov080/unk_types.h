@@ -209,5 +209,5 @@ extern GamaguchiFn data_ov080_0217db20;
 extern GamaguchiFn gGamaguchiUntilWithinFuncEntry;
 extern GamaguchiFn data_ov080_0217db30;
 extern GamaguchiFn data_ov080_0217db38;
-extern GamaguchiFn data_ov080_0217db40;
+extern GamaguchiFn gPulseScaleYThenHopFuncEntry;
 extern GamaguchiFn gGamaguchiHopWithSoundFuncEntry;

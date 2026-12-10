@@ -5764,7 +5764,7 @@ void TileMapView::RestoreTilePagesFromBackup() {
     u16 i;
     BOOL isLinkSession = gLinkSessionKind != 0;
 
-    data_ov000_020cac98 = 0;
+    gIsTilePageRestoreRequested = 0;
     if (!isLinkSession) {
         return;
     }
@@ -6841,7 +6841,7 @@ LineScrollRow gBg3LineScrollRowsKind5[2] = {
     {0x7fff, {}, 0x500, 0x3, {}},
 };
 u16 gGlobalTimerCycle;
-u16 data_ov000_020cae98[16];
+u16 gBg3EntryScreenIndices[16];
 u8 gPaletteCycleMode;
 LineScrollRow gBg1LineScrollRowsKind10[5] = {
     {0xe7, {}, 0x400, 0x2, {}},  {0x107, {}, 0x300, 0x3, {}},   {0x14f, {}, 0x200, 0x4, {}},
@@ -6973,7 +6973,7 @@ u16 gImageSetOffsets[8] = {
 s32 gViewShakeDirections[8][2] = {
     {0x0, 0x1}, {0x1, 0x1}, {0x1, 0x0}, {0x1, -0x1}, {0x0, -0x1}, {-0x1, -0x1}, {-0x1, 0x0}, {-0x1, 0x1},
 };
-u8 data_ov000_020cac98;
+u8 gIsTilePageRestoreRequested;
 u8 gLineScrollBufferIndex;
 u16 gPaletteCycleStepOffsets[6] = {
     0x0, 0x1, 0x2, 0x3, 0x2, 0x1,

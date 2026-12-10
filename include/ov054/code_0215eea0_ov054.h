@@ -1,4 +1,4 @@
 #pragma once
 
-void func_ov000_020a3114(void);
+void LoadCourseTablesAndPathsIfLinked(void);
 void InitMainScreenVram(void);

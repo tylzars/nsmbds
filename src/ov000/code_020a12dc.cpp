@@ -84,7 +84,7 @@ void CourseScene::DrawCounters() {
     }
     BOOL isLinkSession = gLinkSessionKind != 0;
     if (isLinkSession) {
-        AddMainOamEntriesAtEntryPos(10, data_ov052_0215c178, 0, 0, 0, 0, 0, NULL, 0, 0, 0);
+        AddMainOamEntriesAtEntryPos(10, gLinkSessionCounterEntries, 0, 0, 0, 0, 0, NULL, 0, 0, 0);
         return;
     }
     if (!(data_02085acc & 0x20)) {
@@ -139,7 +139,7 @@ void CourseScene::RefreshCounterDigits() {
     u32 coinCount = GetCoinCount(gCurrentSlot);
     BOOL isLinkSession = gLinkSessionKind != 0;
     if (isLinkSession) {
-        WriteDecimalDigitTiles(data_ov052_0215c178, data_ov052_0215c238, coinCount, 1, 0);
+        WriteDecimalDigitTiles(gLinkSessionCounterEntries, data_ov052_0215c238, coinCount, 1, 0);
         return;
     }
     if (!(data_02085acc & 0x20)) {
@@ -255,7 +255,7 @@ void InitMainScreenVram(void) {
     data_02085e0c = 0;
 }
 
-void func_ov000_020a3114(void) {
+void LoadCourseTablesAndPathsIfLinked(void) {
     LoadAndSetupCourseTables(gCurrentFlatItemIndex, 1);
     BOOL isLinkSession = gLinkSessionKind != 0;
     if (isLinkSession) {

@@ -223,7 +223,7 @@ data_ov011_0212e6e0 kind:data(any) addr:0x0212e6e0
 data_ov011_0212e6e8 kind:data(any) addr:0x0212e6e8
 data_ov011_0212e6f0 kind:data(any) addr:0x0212e6f0
 data_ov011_0212e6f8 kind:data(any) addr:0x0212e6f8
-data_ov011_0212e700 kind:data(any) addr:0x0212e700
+gSelectedRightEdgeEntry kind:data(any) addr:0x0212e700
 data_ov011_0212e708 kind:data(any) addr:0x0212e708
 data_ov011_0212e710 kind:data(any) addr:0x0212e710
 data_ov011_0212e718 kind:data(any) addr:0x0212e718
@@ -319,7 +319,7 @@ data_ov011_0212e9e0 kind:data(any) addr:0x0212e9e0
 data_ov011_0212e9e8 kind:data(any) addr:0x0212e9e8
 data_ov011_0212e9f0 kind:data(any) addr:0x0212e9f0
 data_ov011_0212e9f8 kind:data(any) addr:0x0212e9f8
-data_ov011_0212ea00 kind:data(any) addr:0x0212ea00
+gSelectedLeftEdgeEntry kind:data(any) addr:0x0212ea00
 data_ov011_0212ea08 kind:data(any) addr:0x0212ea08
 data_ov011_0212ea10 kind:data(any) addr:0x0212ea10
 data_ov011_0212ea18 kind:data(any) addr:0x0212ea18
@@ -441,7 +441,7 @@ data_ov011_0212f12c kind:data(any) addr:0x0212f12c
 data_ov011_0212f180 kind:data(any) addr:0x0212f180
 data_ov011_0212f1dc kind:data(any) addr:0x0212f1dc
 data_ov011_0212f23c kind:data(any) addr:0x0212f23c
-data_ov011_0212f2bc kind:data(any) addr:0x0212f2bc
+gGoombaDrawEntries kind:data(any) addr:0x0212f2bc
 data_ov011_0212f344 kind:data(any) addr:0x0212f344
 data_ov011_0212f3e4 kind:data(any) addr:0x0212f3e4
 data_ov011_0212f48c kind:data(any) addr:0x0212f48c

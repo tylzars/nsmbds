@@ -51,7 +51,7 @@ BOOL func_0200e660(s32 a);
 s32 AdvanceRandomAndSetCallerShifted(void);
 u32 AdvanceRandomAndSetCaller(void);
 
-extern u8 data_0203ab70;
+extern u8 gEndFadeLatch;
 extern u8 data_0203ab6c;
 
 extern OamSourceEntry gMainEntryLists[8];

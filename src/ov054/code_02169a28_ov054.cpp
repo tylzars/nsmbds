@@ -1034,8 +1034,9 @@ s32 Block::DrawObject() {
         PlaneVector imageScale(0x1000, 0x1000);
         rotationCenter.mCenterX = 0;
         rotationCenter.mCenterY = -8;
-        AddMainOamEntriesScrolled(data_ov054_0216fda4[gBlockSequenceImageIndices[(mSequenceRow << 2) + mSequenceIndex]],
-                                  mPos.x, mPos.y, 0x10, 0, 0, (&imageScale), rotation.mAngleZ, &rotationCenter, 0);
+        AddMainOamEntriesScrolled(
+            gImageIndexOamEntries[gBlockSequenceImageIndices[(mSequenceRow << 2) + mSequenceIndex]], mPos.x, mPos.y,
+            0x10, 0, 0, (&imageScale), rotation.mAngleZ, &rotationCenter, 0);
     }
     return 1;
 }

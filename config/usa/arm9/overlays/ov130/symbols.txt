@@ -687,10 +687,10 @@ data_ov130_02139194 kind:data(byte[2]) addr:0x02139194
 data_ov130_02139198 kind:data(byte[2]) addr:0x02139198
 data_ov130_021391cc kind:data(word[212]) addr:0x021391cc
 data_ov130_0213951c kind:data(byte[2]) addr:0x0213951c
-data_ov130_02139520 kind:data(any) addr:0x02139520
+gLevelButtonInitPosX kind:data(any) addr:0x02139520
 data_ov130_02139524 kind:data(any) addr:0x02139524
 data_ov130_02139528 kind:data(any) addr:0x02139528
-data_ov130_0213952c kind:data(any) addr:0x0213952c
+gLevelButtonInitPosY kind:data(any) addr:0x0213952c
 data_ov130_02139530 kind:data(any) addr:0x02139530
 data_ov130_02139538 kind:data(any) addr:0x02139538
 data_ov130_02139540 kind:data(word[3]) addr:0x02139540

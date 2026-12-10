@@ -317,10 +317,10 @@ void DraggedActor::Draw() {
                                -1);
             break;
         case DRAGGED_ACTOR_STATE_HURT_THEN_SOUND:
-            DrawEntriesOnLower(data_ov127_020b4b24[mTouchIndex * 2 + 1], mPos.mX / 4096, mPos.mY / 4096, -1, -1);
+            DrawEntriesOnLower(gDraggedActorEntries[mTouchIndex * 2 + 1], mPos.mX / 4096, mPos.mY / 4096, -1, -1);
             break;
         case DRAGGED_ACTOR_STATE_IMAGES_THEN_BLINK:
-            DrawEntriesOnLower(data_ov127_020b4b24[mImageIndex + 8], mPos.mX / 4096, mPos.mY / 4096, -1, -1);
+            DrawEntriesOnLower(gDraggedActorEntries[mImageIndex + 8], mPos.mX / 4096, mPos.mY / 4096, -1, -1);
             break;
     }
 }

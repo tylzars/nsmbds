@@ -435,7 +435,7 @@ s32 TileClearSwitch::DrawObject() {
         scalePair.mY = 0x1000;
         drawOffset.mCenterX = 0;
         drawOffset.mCenterY = -8;
-        AddMainOamEntriesScrolled(data_ov054_0216fda4[gDrawEntryIndices[mTimerEndCount]], mPos.x, mPos.y, 0, 0, 0,
+        AddMainOamEntriesScrolled(gImageIndexOamEntries[gDrawEntryIndices[mTimerEndCount]], mPos.x, mPos.y, 0, 0, 0,
                                   &scalePair, angles.mAngleZ, &drawOffset, 0);
     }
     return 1;

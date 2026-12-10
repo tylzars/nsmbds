@@ -83,7 +83,7 @@ BOOL IsBoundsOutsideViewPaddedWrapped(Vector *position, const BoundsRect *bounds
 }
 
 u16 func_0200b0f0(s32 tableIndex) {
-    return data_ov000_020cae98[tableIndex];
+    return gBg3EntryScreenIndices[tableIndex];
 }
 
 // The x test runs only while bit 0x1000 of gCourseSceneFlags is clear and the table value for d is not 0x27.

@@ -247,7 +247,7 @@ void func_02044774(MtxFx43 *a, s16 b, s16 c, s16 d) {
     if (c != 0) {
         WriteRotationMatrixY(a, c);
     } else {
-        *a = data_0208022c;
+        *a = gNoRotationMatrix;
     }
     if (b != 0) {
         WriteRotationMatrixX(&e, b);
@@ -366,10 +366,10 @@ void func_02044418(ReferenceCountedFile *a, u16 b) {
 
 void *func_020443d4(ReferenceCountedFile *a) {
     data_0208b694 = a->mId;
-    if (data_0208b690 == 0) {
+    if (gFileLoadCallback == 0) {
         return 0;
     }
-    a->mData = (NNSG3dResFileHeader *) data_0208b690(a->mId);
+    a->mData = (NNSG3dResFileHeader *) gFileLoadCallback(a->mId);
     return a->mData;
 }
 
@@ -405,8 +405,8 @@ void ReleaseFileReference(ReferenceCountedFile *a) {
     func_020443a8(a);
 }
 
-void *(*data_0208b690)(u32);
+void *(*gFileLoadCallback)(u32);
 u32 data_0208b694;
 Unk02044444 gTouch;
 Unk02044444 gTouchHistory[9];
-extern const MtxFx43 data_0208022c = {{{{0x1000, 0, 0}, {0, 0x1000, 0}, {0, 0, 0x1000}, {0, 0, 0}}}};
+extern const MtxFx43 gNoRotationMatrix = {{{{0x1000, 0, 0}, {0, 0x1000, 0}, {0, 0, 0x1000}, {0, 0, 0}}}};

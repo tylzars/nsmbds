@@ -2,7 +2,7 @@
 
 #include "types.h"
 
-void func_ov000_020a3114(void);
+void LoadCourseTablesAndPathsIfLinked(void);
 void InitKindModelsInPool(void);
 
 void ApplyRectLighting(u32 rectId);

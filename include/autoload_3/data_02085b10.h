@@ -9,7 +9,7 @@ class WindowSwitch;
 
 extern WindowSwitch *gActiveWindowSwitch;
 extern ScreenTransition *gScreenTransition;
-extern s32 data_02085b1c;
+extern s32 gToonTableRotationCounter;
 extern void (*data_02085b18)(void);
 extern MtxFx43 gViewMatrix;
 extern MtxFx43 data_02085b50;

@@ -72,7 +72,7 @@ static inline void func_ov080_0217c32c_inline(Gamaguchi *gamaguchi, u32 emitterI
 
 void Gamaguchi::ResolveContactWithPlayer(Collider *collider, ReactiveObject *reactiveObject) {
     BOOL isPulseScaleYEntry = FALSE;
-    if (func_ov080_0217c5f8_inline(mCurrentFuncEntry, &data_ov080_0217db40)) {
+    if (func_ov080_0217c5f8_inline(mCurrentFuncEntry, &gPulseScaleYThenHopFuncEntry)) {
         isPulseScaleYEntry = TRUE;
     }
     s32 stompResult = ResolveStompContact(collider, 0x480, 1, isPulseScaleYEntry != 0);
@@ -95,7 +95,7 @@ void Gamaguchi::ResolveContactWithPlayer(Collider *collider, ReactiveObject *rea
 }
 
 void Gamaguchi::ReactToStomp() {
-    if (func_ov080_0217c5f8_inline(mCurrentFuncEntry, &data_ov080_0217db40)) {
+    if (func_ov080_0217c5f8_inline(mCurrentFuncEntry, &gPulseScaleYThenHopFuncEntry)) {
         return;
     }
     StartSoundId(SE_EMY_GAMA_FUMARE, &mPos);
@@ -108,7 +108,7 @@ void Gamaguchi::ReactToStomp() {
         StartSoundId(SE_EMY_GAMA_LAST, &mPos);
         return;
     }
-    SetCurrentFunc(&data_ov080_0217db40);
+    SetCurrentFunc(&gPulseScaleYThenHopFuncEntry);
     mIsFogEnabled = 1;
     mFogTimer = 0x11;
     CreateCoinAtOffsetY();
@@ -158,7 +158,7 @@ void Gamaguchi::ReactToProjectile() {
         mFogTimer = 0x28;
         CreateCoinAtOffsetY();
         if (!func_ov080_0217c5f8_inline(mCurrentFuncEntry, &gGamaguchiHopWithSoundFuncEntry) &&
-            !func_ov080_0217c5f8_inline(mCurrentFuncEntry, &data_ov080_0217db40) &&
+            !func_ov080_0217c5f8_inline(mCurrentFuncEntry, &gPulseScaleYThenHopFuncEntry) &&
             !func_ov080_0217c5f8_inline(mCurrentFuncEntry, &data_ov080_0217db38)) {
             mFaceNearestTimer = 0x5a;
             SetCurrentFunc(&gGamaguchiHopWithSoundFuncEntry);
@@ -482,7 +482,7 @@ GamaguchiFn gGamaguchiUntilWithinFuncEntry = &Gamaguchi::AdvanceUntilPlayerWithi
 GamaguchiFn data_ov080_0217db18 = &Gamaguchi::AdvanceAnimationUntilPlayerWithin;
 GamaguchiFn data_ov080_0217db20 = &Gamaguchi::AdvanceFallUntilFirstTimerEnds;
 GamaguchiFn gGamaguchiHopWithSoundFuncEntry = &Gamaguchi::AdvanceHopWithSoundAndEmitters;
-GamaguchiFn data_ov080_0217db40 = &Gamaguchi::AdvancePulseScaleYThenHop;
+GamaguchiFn gPulseScaleYThenHopFuncEntry = &Gamaguchi::AdvancePulseScaleYThenHop;
 GamaguchiFn data_ov080_0217db38 = &Gamaguchi::AdvanceHideThenEndWithContent;
 GamaguchiFn data_ov080_0217db30 = &Gamaguchi::AdvanceCreateCoinsThenRequestEnd;
 

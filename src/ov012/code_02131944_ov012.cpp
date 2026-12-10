@@ -52,7 +52,7 @@ s32 SFlag::TryInitOnCreate() {
     if (TryCreateFittedHeap(0x80, gProcessHeap) == 0) {
         return 0;
     }
-    data_ov012_02132548 = 0;
+    gIsGoalPoleRunDone = 0;
     mUnk_1d8 = -0x30000;
     SetCurrentFunc(&SFlag::func_ov012_02131944, 0);
     return 1;
@@ -111,7 +111,7 @@ BOOL SFlag::func_ov012_02131944(s32 a) {
             default:
                 step = mCurrentFuncStep;
                 if (step == 1) {
-                    if (data_ov012_02132548 != 0) {
+                    if (gIsGoalPoleRunDone != 0) {
                         mCurrentFuncStep = step + 1;
                         StartSoundId(SE_OBJ_FLAG_HATAMEKI, &mPos);
                         mUnk_1d8 = mUnk_1d8 + 0x2000;
@@ -128,6 +128,6 @@ BOOL SFlag::func_ov012_02131944(s32 a) {
     return TRUE;
 }
 
-s32 data_ov012_02132548;
+s32 gIsGoalPoleRunDone;
 
 ProcessKindRecord gSFlagRecord = {{CreateSFlag, 0xec, 0xc7}, LoadSFlagFiles};

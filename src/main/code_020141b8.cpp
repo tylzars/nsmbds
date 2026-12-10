@@ -1430,15 +1430,15 @@ void ChoicePanel::DrawSelectedEdges(s32 itemIndex, s32 columnShift, s32 rowShift
     }
     if (mOptionsVisible == TRUE) {
         s32 optionEdgeY = rowShift + GetOptionEdgeY();
-        AddMainOamEntriesWithScale(&data_ov011_0212ea00, columnShift + GetOptionLeftX(itemIndex), optionEdgeY, 0, 0, 0,
-                                   NULL, 0, NULL, 0);
-        AddMainOamEntriesWithScale(&data_ov011_0212e700, columnShift + GetOptionRightX(itemIndex), optionEdgeY, 0, 0, 0,
-                                   NULL, 0, NULL, 0);
+        AddMainOamEntriesWithScale(&gSelectedLeftEdgeEntry, columnShift + GetOptionLeftX(itemIndex), optionEdgeY, 0, 0,
+                                   0, NULL, 0, NULL, 0);
+        AddMainOamEntriesWithScale(&gSelectedRightEdgeEntry, columnShift + GetOptionRightX(itemIndex), optionEdgeY, 0,
+                                   0, 0, NULL, 0, NULL, 0);
     } else {
         s32 lineEdgeY = rowShift + GetLineEdgeY(itemIndex);
-        AddMainOamEntriesWithScale(&data_ov011_0212ea00, columnShift + GetLineLeftX(itemIndex), lineEdgeY, 0, 0, 0,
+        AddMainOamEntriesWithScale(&gSelectedLeftEdgeEntry, columnShift + GetLineLeftX(itemIndex), lineEdgeY, 0, 0, 0,
                                    NULL, 0, NULL, 0);
-        AddMainOamEntriesWithScale(&data_ov011_0212e700, columnShift + GetLineRightX(itemIndex), lineEdgeY, 0, 0, 0,
+        AddMainOamEntriesWithScale(&gSelectedRightEdgeEntry, columnShift + GetLineRightX(itemIndex), lineEdgeY, 0, 0, 0,
                                    NULL, 0, NULL, 0);
     }
 }

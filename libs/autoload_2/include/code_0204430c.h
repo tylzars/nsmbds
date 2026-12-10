@@ -61,7 +61,7 @@ void func_02044774(MtxFx43 *a, s16 b, s16 c, s16 d);
 void WriteRotationMatrixX(MtxFx43 *matrix, s16 angle);
 void WriteRotationMatrixY(MtxFx43 *a, s16 b);
 void WriteRotationMatrixZ(MtxFx43 *a, s16 b);
-extern const MtxFx43 data_0208022c;
+extern const MtxFx43 gNoRotationMatrix;
 
 void NopInitDisplay(void);
 u16 GetInputDown(void);

@@ -68,11 +68,11 @@ public:
 
 void WriteVPakkunNodeRotationX(NNSG3dRS *renderState);
 
-extern const s16 data_ov032_0214384c[];
+extern const s16 gVPakkunTimerFrameCounts[];
 extern const s16 data_ov032_02143850[];
 extern const s16 data_ov032_02143854[];
 extern const s16 data_ov032_02143858[];
-extern const s32 data_ov032_02143860[];
+extern const s32 gVPakkunAnimationIndices[];
 extern const s32 gVPakkunMoveVelocities[];
 extern const Vec3 data_ov032_02143870;
 extern const s32 data_ov032_0214387c[];

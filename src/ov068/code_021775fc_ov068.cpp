@@ -46,7 +46,8 @@ s32 TogeMetBody::TryInitOnCreate() {
     mBoundsOffset.mY = data_ov068_0217900c[boundsTableIndex];
     mViewBoundsSize.mX = 0x10;
     mViewBoundsSize.mY = 0x10;
-    mMainTileContact.SetBoundsFromObject(this, &data_ov068_02178ff0, &data_ov068_02178ff0, &data_ov068_02178ff0, 0);
+    mMainTileContact.SetBoundsFromObject(this, &gTogeMetBodyZeroBoundsRecord, &gTogeMetBodyZeroBoundsRecord,
+                                         &gTogeMetBodyZeroBoundsRecord, 0);
     u8 positionTableIndex = mCrawlSideIndex;
     func_ov010_02105640_inline(mCrawlPos, mPos.x + data_ov068_0217904c[positionTableIndex],
                                mPos.y + data_ov068_0217905c[positionTableIndex], mPos.z);
@@ -260,7 +261,7 @@ const s32 data_ov068_0217901c[4] = {0x0, 0x1000, 0x0, -0x1000};
 const s32 data_ov068_0217905c[4] = {0x0, -0x7000, 0x0, 0x7000};
 const u8 data_ov068_02178fd4[4] = {0x3c, 0x4, 0x0, 0x0};
 const s32 data_ov068_0217902c[4] = {0x0, 0x8000, 0x0, -0x9000};
-const TileBoundsRecord data_ov068_02178ff0 = {0, 0, 0};
+const TileBoundsRecord gTogeMetBodyZeroBoundsRecord = {0, 0, 0};
 
 BOOL LoadTogeMetBodyNsbmdAndMetNsbca(void) {
     AcquireHeapFileInActiveSlots(FILE_ENEMY_TOGE_MET_BODY_NSBMD, 0);
