@@ -27,7 +27,7 @@ ProcessKind gTwoPlayerCourseIntroScreenKind = {CreateTwoPlayerCourseIntroScreen,
 u16 gBackgroundPalette[2];
 
 void ReleaseAlternateFilesAndResetTempo(void) {
-    func_ov000_020a2eec();
+    NopCourseScene();
     func_0200dee0((u8 *) data_0208b168[13], 0);
     ReleaseAllSlotFiles(gAlternateFileSlots, 0x80);
     TrySetTempoRatio(0x100);

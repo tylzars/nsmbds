@@ -23,7 +23,7 @@ void CourseIntroScreen::LoadCourseFiles() {
     s32 v2;
     for (v1 = 0; v1 < 2; v1++) {
         for (v2 = 0; v2 < 4; v2++) {
-            func_02009c64(data_ov000_020c6d54[v1][v2], 1);
+            func_02009c64(gExtendedPaletteFileIds[v1][v2], 1);
         }
     }
     if (GetSlotCharacter(gCurrentSlot) == 0) {
@@ -45,7 +45,7 @@ void CourseIntroScreen::LoadCourseFiles() {
     gTileMapView->LoadFilesAndUploadBgPalettes();
     gTileMapView->SetGraphicsModeAndBgControl();
     data_ov000_020ca8d4 = func_02009c64(FILE_UISTUDIO_UI_O_1P_GAME_IN_U_BNCL, 0);
-    data_ov000_020ca8cc = func_02009c64(GetMessageFileId(3), 0);
+    gMessageFile = func_02009c64(GetMessageFileId(3), 0);
     Load1PGameInAndMenuOptionFiles();
     Load1PGameInTenPalette();
 }

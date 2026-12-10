@@ -163,8 +163,8 @@ u16 Collider::func_ov000_020a44b0(s32 b) {
 }
 
 u16 Collider::func_ov000_020a445c(Vector *b, const ColliderParams *c, u8 d, s32 e) {
-    SetupCollider(data_ov000_020ca8b8, c, d);
-    WorldObject *f = data_ov000_020ca8b8;
+    SetupCollider(gSceneDriver, c, d);
+    WorldObject *f = gSceneDriver;
     f->mPos.x = b->x;
     f->mPos.y = b->y;
     f->mPos.z = b->z;

@@ -219,7 +219,7 @@ u32 func_0201e744(void) {
     s32 v;
     Unk0201e744A s;
     u32 w;
-    if (data_ov000_020ca8b4 + 0xfff >> 12 != 0) {
+    if (gTimeRemaining + 0xfff >> 12 != 0) {
         if (SplitFlatItemIndex(gFlatItemIndex, 0, 0, &v)) {
             s32 t = data_0208b0f4[v];
             if (t == 0xff || t < 0x70 && t != gRememberedSeqId) {

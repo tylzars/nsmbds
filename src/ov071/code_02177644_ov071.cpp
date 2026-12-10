@@ -57,7 +57,7 @@ s32 Finger::TryCreateModelsOrLocateTexture() {
 s32 Finger::TryInitOnCreate() {
     u32 v1 = mUnk_08 & 0xf;
     if (v1 != 0) {
-        if (((1 << v1) & data_ov000_020ca8b0) != 0) {
+        if (((1 << v1) & gFingerBlockedBits) != 0) {
             return 0;
         }
     }
@@ -119,7 +119,7 @@ void Finger::AdvanceCurrentFuncOrDefault(s32 a) {
 }
 
 BOOL Finger::AdvanceApproachAngleAndAnimation(s32 a) {
-    Vector v1 = data_ov000_020ca918;
+    Vector v1 = gFingerTargetPos;
     PlaneVector v2;
     s8 v3 = mCurrentFuncStep;
     if (v3 != -1) {
@@ -132,7 +132,7 @@ BOOL Finger::AdvanceApproachAngleAndAnimation(s32 a) {
                 v2.mY = v1.y - mPos.y;
                 s16 r = ComputeAngleFromComponents(-v2.mY, -v2.mX) - 0x4000;
                 ApproachTargetAngleByDivisor(&mRotation.mAngleY, r, 16, 0x2000, 0x100);
-                if (data_ov000_020ca874 != 0 && (v2.mX < 0 ? -v2.mX : v2.mX) < 0x20000) {
+                if (gFingerTargetActive != 0 && (v2.mX < 0 ? -v2.mX : v2.mX) < 0x20000) {
                     if (mFingerNsbmdAndNsbca.mAnimationIndex != 0) {
                         mFingerNsbmdAndNsbca.StartAnimationBlend(0, 10, 0, 0x1000, 0);
                     }

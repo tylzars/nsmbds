@@ -165,7 +165,7 @@
 - A global table read again after a store to a member of `this` -> the table is declared as plain integers, not as a
   struct with integer fields; the struct read is kept in a register (UpdateHorizontalPos).
 - A local read from memory and used only in the next statement comes out inside that statement, even past a call in it;
-  a read that stays before the call -> the call in its own statement, its result in its own local (func_ov000_020a1470).
+  a read that stays before the call -> the call in its own statement, its result in its own local (OpenMenuPageAndWriteNumber).
 - Members read more than once into registers that do not fit a local for each -> read the member directly in every
   expression (`a->mUnk_00 * a->mUnk_04`); the loads are still done once, but their registers change
   (WriteRotationMatrix). Likewise `0x1000 - ((b + c) << 1)` in place; `lsl` then `rsb` is this form.

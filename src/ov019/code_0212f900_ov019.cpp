@@ -841,7 +841,7 @@ s32 Chorotank::TryInitOnCreate() {
     mTireBounds.mTop = mTirePos.y + mTireHalfSize.mY;
     mTireBounds.mRight = mTirePos.x + mTireHalfSize.mX;
     mTireBounds.mBottom = mTirePos.y - mTireHalfSize.mY;
-    mTireBounds.mUnk_10 = 0;
+    mTireBounds.mTopContactFunc = 0;
     mTireBounds.mUndersideContactFunc = 0;
     mTireBounds.mSideContactFunc = (Unk020abcfcFn) ResolveTireContact;
     mTireCollider.InitFromRecord(this, &mTireBounds, 0, 0, &mScale);
@@ -852,7 +852,7 @@ s32 Chorotank::TryInitOnCreate() {
     mBodyColliderBounds[0].mTop = mBodyPos[0].y + mBodyColliderHalfSizes[0].mY;
     mBodyColliderBounds[0].mRight = mBodyPos[0].x + mBodyColliderHalfSizes[0].mX;
     mBodyColliderBounds[0].mBottom = mBodyPos[0].y - mBodyColliderHalfSizes[0].mY;
-    mBodyColliderBounds[0].mUnk_10 = ResolveBodyTopContact;
+    mBodyColliderBounds[0].mTopContactFunc = ResolveBodyTopContact;
     mBodyColliderBounds[0].mUndersideContactFunc = (Unk020abcfcFn) ExplodeBombheiOnContact;
     mBodyColliderBounds[0].mSideContactFunc = (Unk020abcfcFn) ResolveFirstBodyContact;
     mBodyColliders[0].InitFromRecord(this, &mBodyColliderBounds[0], 0, 0, &mScale);
@@ -863,7 +863,7 @@ s32 Chorotank::TryInitOnCreate() {
     mShotColliderBounds[0].mTop = mShotNodeOffsets[0].y + mShotColliderHalfSizes[0].mY;
     mShotColliderBounds[0].mRight = mShotNodeOffsets[0].x + mShotColliderHalfSizes[0].mX;
     mShotColliderBounds[0].mBottom = mShotNodeOffsets[0].y - mShotColliderHalfSizes[0].mY;
-    mShotColliderBounds[0].mUnk_10 = ResolveBodyTopContact;
+    mShotColliderBounds[0].mTopContactFunc = ResolveBodyTopContact;
     mShotColliderBounds[0].mUndersideContactFunc = (Unk020abcfcFn) ExplodeBombheiOnContact;
     mShotColliderBounds[0].mSideContactFunc = (Unk020abcfcFn) ResolveFirstShotColliderContact;
     mShotColliders[0].InitFromRecord(this, &mShotColliderBounds[0], 0, 0, &mScale);
@@ -1226,7 +1226,7 @@ void Chorotank::AdvanceBodyActivate(s32 a) {
         mBodyColliderBounds[a].mTop = mBodyPos[a].y + mBodyColliderHalfSizes[a].mY;
         mBodyColliderBounds[a].mRight = mBodyPos[a].x + mBodyColliderHalfSizes[a].mX;
         mBodyColliderBounds[a].mBottom = mBodyPos[a].y - mBodyColliderHalfSizes[a].mY;
-        mBodyColliderBounds[a].mUnk_10 = ResolveBodyTopContact;
+        mBodyColliderBounds[a].mTopContactFunc = ResolveBodyTopContact;
         mBodyColliderBounds[a].mUndersideContactFunc = (Unk020abcfcFn) ExplodeBombheiOnContact;
         mBodyColliderBounds[a].mSideContactFunc = (Unk020abcfcFn) data_ov019_02137440[a];
         mBodyColliders[a].InitFromRecord(this, &mBodyColliderBounds[a], 0, 0, &mScale);
@@ -1237,7 +1237,7 @@ void Chorotank::AdvanceBodyActivate(s32 a) {
         mShotColliderBounds[a].mTop = mShotNodeOffsets[a].y + mShotColliderHalfSizes[a].mY;
         mShotColliderBounds[a].mRight = mShotNodeOffsets[a].x + mShotColliderHalfSizes[a].mX;
         mShotColliderBounds[a].mBottom = mShotNodeOffsets[a].y - mShotColliderHalfSizes[a].mY;
-        mShotColliderBounds[a].mUnk_10 = ResolveBodyTopContact;
+        mShotColliderBounds[a].mTopContactFunc = ResolveBodyTopContact;
         mShotColliderBounds[a].mUndersideContactFunc = (Unk020abcfcFn) ExplodeBombheiOnContact;
         mShotColliderBounds[a].mSideContactFunc = (Unk020abcfcFn) data_ov019_0213744c[a];
         mShotColliders[a].InitFromRecord(this, &mShotColliderBounds[a], 0, 0, &mScale);

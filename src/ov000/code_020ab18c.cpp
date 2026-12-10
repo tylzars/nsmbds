@@ -24,112 +24,112 @@ static inline BOOL func_ov000_020ab18c_inline(ReactiveObject *a) {
     return a->mGroup == 1;
 }
 
-u32 TileContact::FindUndersideContactsWithWrap(u32 a, s32 b) {
-    u32 r;
+u32 TileContact::FindUndersideContactsWithWrap(u32 requestFlags, s32 unusedOffset) {
+    u32 result;
 
-    r = FindUndersideContacts(a, 0);
-    if (r == 0) {
-        r = FindUndersideContacts(a, data_02085aa4 + 1);
+    result = FindUndersideContacts(requestFlags, 0);
+    if (result == 0) {
+        result = FindUndersideContacts(requestFlags, data_02085aa4 + 1);
     }
-    if (r != 0) {
-        return r;
+    if (result != 0) {
+        return result;
     }
-    return FindUndersideContacts(a, -(data_02085aa4 + 1));
+    return FindUndersideContacts(requestFlags, -(data_02085aa4 + 1));
 }
 
-u32 TileContact::FindUndersideContacts(u32 a, s32 b) {
-    Vector o1;
-    Vector o2;
-    Vector o3;
-    u32 r;
-    u32 h;
-    s32 k;
-    Bounds *n;
+u32 TileContact::FindUndersideContacts(u32 requestFlags, s32 wrapOffset) {
+    Vector undersideSegment;
+    Vector undersideOffset;
+    Vector position;
+    u32 result;
+    u32 contactBits;
+    s32 left;
+    Bounds *bounds;
     u32 f;
-    s32 l;
+    s32 rightEdge;
     u32 g;
     s32 j;
-    s32 m;
+    s32 bottom;
 
-    r = 0;
-    h = 0;
-    if (!TryGetUndersideBounds(&o2)) {
+    result = 0;
+    contactBits = 0;
+    if (!TryGetUndersideBounds(&undersideOffset)) {
         return 0;
     }
-    SlotPlayer *p = (SlotPlayer *) mOwner;
-    if (p != 0 && func_ov000_020ac288_inline(p)) {
-        if (func_ov000_020ac288_inline3(p)) {
-            Vector o4;
-            if (TryGetSideBounds(&o4, 0)) {
-                j = o4.x - 0x1000;
-                o2.x = -j;
-                o2.y = j;
+    SlotPlayer *ownerPlayer = (SlotPlayer *) mOwner;
+    if (ownerPlayer != NULL && func_ov000_020ac288_inline(ownerPlayer)) {
+        if (func_ov000_020ac288_inline3(ownerPlayer)) {
+            Vector sideOffset;
+            if (TryGetSideBounds(&sideOffset, 0)) {
+                j = sideOffset.x - 0x1000;
+                undersideOffset.x = -j;
+                undersideOffset.y = j;
             }
         }
     }
-    o3 = *mPosition;
-    o3.x &= data_02085aa4;
-    mAttachedTo[1] = 0;
-    mNextAttached[1] = 0;
-    n = data_ov000_020cabe8;
-    mAttachCandidates[1] = 0;
-    while (n != 0) {
-        f = n->mUnk_60;
-        if ((u8) (n->mOptionFlags & 1) && (a & 0x2000)) {
+    position = *mPosition;
+    position.x &= data_02085aa4;
+    mAttachedTo[1] = NULL;
+    mNextAttached[1] = NULL;
+    bounds = gBoundsListHead;
+    mAttachCandidates[1] = NULL;
+    while (bounds != NULL) {
+        f = bounds->mUnk_60;
+        if ((u8) (bounds->mOptionFlags & 1) && (requestFlags & 0x2000)) {
             goto next;
         }
-        if ((u8) (n->mScanFlags & BOUNDS_SCAN_FLAG_NO_UNDERSIDE_CONTACT)) {
+        if ((u8) (bounds->mScanFlags & BOUNDS_SCAN_FLAG_NO_UNDERSIDE_CONTACT)) {
             goto next;
         }
-        if (mDepthFilter != n->mDepthFilter && mDepthFilter != TILE_CONTACT_DEPTH_FILTER_ANY &&
-            n->mDepthFilter != BOUNDS_DEPTH_FILTER_ANY) {
+        if (mDepthFilter != bounds->mDepthFilter && mDepthFilter != TILE_CONTACT_DEPTH_FILTER_ANY &&
+            bounds->mDepthFilter != BOUNDS_DEPTH_FILTER_ANY) {
             goto next;
         }
         if (data_ov000_020cab18 != 0 && (f & 0x1c0000)) {
             goto next;
         }
-        if ((u8) (n->mScanFlags & BOUNDS_SCAN_FLAGS_EXCLUDED)) {
+        if ((u8) (bounds->mScanFlags & BOUNDS_SCAN_FLAGS_EXCLUDED)) {
             goto next;
         }
-        if (mOwner == n->mOwner) {
+        if (mOwner == bounds->mOwner) {
             goto next;
         }
-        o1.x = o2.x;
-        o1.y = o2.y;
-        o1.z = o2.z;
-        o1.x += o3.x;
-        o1.y += o3.x;
-        o1.z += o3.y;
-        k = b + n->mTopLeft.mX;
-        l = b + n->mBottomRight.mX;
-        if (o1.x > l || o1.y < k) {
+        undersideSegment.x = undersideOffset.x;
+        undersideSegment.y = undersideOffset.y;
+        undersideSegment.z = undersideOffset.z;
+        undersideSegment.x += position.x;
+        undersideSegment.y += position.x;
+        undersideSegment.z += position.y;
+        left = wrapOffset + bounds->mTopLeft.mX;
+        rightEdge = wrapOffset + bounds->mBottomRight.mX;
+        if (undersideSegment.x > rightEdge || undersideSegment.y < left) {
             goto next;
         }
-        j = n->mTopLeft.mY;
-        if (o1.z > j) {
+        j = bounds->mTopLeft.mY;
+        if (undersideSegment.z > j) {
             goto next;
         }
-        m = n->mBottomRight.mY;
-        if (o1.z < m) {
+        bottom = bounds->mBottomRight.mY;
+        if (undersideSegment.z < bottom) {
             goto next;
         }
         if (f & 0x20000) {
-            if (a & 0x100000) {
+            if (requestFlags & 0x100000) {
                 if (f != 0x20002) {
-                    Vector o5;
-                    o5.x = k;
-                    o5.y = n->mTopLeft.mY;
-                    o5.z = 0;
-                    CollectCoinTile(0, 0, 0, &o5);
+                    Vector coinTilePos;
+                    coinTilePos.x = left;
+                    coinTilePos.y = bounds->mTopLeft.mY;
+                    coinTilePos.z = 0;
+                    CollectCoinTile(0, 0, 0, &coinTilePos);
                 }
-                h = BOUNDS_CONTACT_FLAG_COIN_COLLECTED;
-                n->mScanFlags |= BOUNDS_SCAN_FLAG_COIN_COLLECTED;
+                contactBits = BOUNDS_CONTACT_FLAG_COIN_COLLECTED;
+                bounds->mScanFlags |= BOUNDS_SCAN_FLAG_COIN_COLLECTED;
             }
         } else {
-            h = 0x2000;
-            if ((a & 0x2000) && (f & 0x1c0000)) {
-                h = 0x20000000;
-                if (!(u8) (n->mOptionFlags & BOUNDS_OPTION_FLAG_NO_BUMP)) {
+            contactBits = 0x2000;
+            if ((requestFlags & 0x2000) && (f & 0x1c0000)) {
+                contactBits = 0x20000000;
+                if (!(u8) (bounds->mOptionFlags & BOUNDS_OPTION_FLAG_NO_BUMP)) {
                     g = 1;
                     if (f & 0x40000) {
                         g = 0;
@@ -137,172 +137,173 @@ u32 TileContact::FindUndersideContacts(u32 a, s32 b) {
                     if (f & 0x80000) {
                         g = 2;
                     }
-                    CreateTimedBumpAndAddScore((k + l) >> 1, (j + m) >> 1, 2, g, GetOwnerGroup(), *mOwnerSlotPtr, 0);
+                    CreateTimedBumpAndAddScore((left + rightEdge) >> 1, (j + bottom) >> 1, 2, g, GetOwnerGroup(),
+                                               *mOwnerSlotPtr, 0);
                 }
             } else {
                 if (f & 0x100000) {
-                    if (a & 0x2000000) {
-                        h |= 0x10000000;
-                    } else if (a & 0x1000000) {
-                        h |= 0x1000000;
+                    if (requestFlags & 0x2000000) {
+                        contactBits |= 0x10000000;
+                    } else if (requestFlags & 0x1000000) {
+                        contactBits |= 0x1000000;
                     }
                 }
-                if ((a & 0xc0000000) == 0) {
-                    o3.y -= o1.z - m;
+                if ((requestFlags & 0xc0000000) == 0) {
+                    position.y -= undersideSegment.z - bottom;
                 }
             }
-            if (mOwner != 0) {
-                mAttachCandidates[1] = n;
+            if (mOwner != NULL) {
+                mAttachCandidates[1] = bounds;
             }
         }
         if (f == 0x5002f) {
-            h |= 0x80000000;
+            contactBits |= 0x80000000;
         }
-        n->mContactFlags |= h;
-        r |= h & 0x7fbfffff;
-        if ((u8) (n->mOptionFlags & 1)) {
-            r |= 0x100000;
+        bounds->mContactFlags |= contactBits;
+        result |= contactBits & 0x7fbfffff;
+        if ((u8) (bounds->mOptionFlags & 1)) {
+            result |= 0x100000;
         }
-        if (n->mUndersideContactFunc != 0 && mOwner != 0) {
-            n->mUndersideContactFunc(n->mOwner, mOwner);
+        if (bounds->mUndersideContactFunc != NULL && mOwner != NULL) {
+            bounds->mUndersideContactFunc(bounds->mOwner, mOwner);
         }
     next:
-        n = n->mNext;
+        bounds = bounds->mNext;
     }
-    if (r != 0) {
+    if (result != 0) {
         s32 t = mPosition->y - 0x8000;
-        if (o3.y <= t) {
-            o3.y = t;
+        if (position.y <= t) {
+            position.y = t;
         }
-        *mPosition = o3;
+        *mPosition = position;
     }
-    return r;
+    return result;
 }
 
-u32 TileContact::FindSideContactsWithWrap(u32 a, u32 b, s32 c) {
-    u32 r;
+u32 TileContact::FindSideContactsWithWrap(u32 requestFlags, u32 side, s32 unusedOffset) {
+    u32 result;
 
-    r = FindSideContacts(a, b, 0);
-    if (r == 0) {
-        r = FindSideContacts(a, b, data_02085aa4 + 1);
+    result = FindSideContacts(requestFlags, side, 0);
+    if (result == 0) {
+        result = FindSideContacts(requestFlags, side, data_02085aa4 + 1);
     }
-    if (r != 0) {
-        return r;
+    if (result != 0) {
+        return result;
     }
-    return FindSideContacts(a, b, -(data_02085aa4 + 1));
+    return FindSideContacts(requestFlags, side, -(data_02085aa4 + 1));
 }
 
-u32 TileContact::FindSideContacts(u32 a, u32 b, s32 c) {
-    Vector o1;
-    Vector o2;
-    Vector o3;
-    u32 i;
-    s32 p;
-    u32 h;
-    u32 r;
-    s32 k;
-    s32 l;
+u32 TileContact::FindSideContacts(u32 requestFlags, u32 side, s32 wrapOffset) {
+    Vector sideSegment;
+    Vector sideOffset;
+    Vector position;
+    u32 verticalHits;
+    s32 pushAmount;
+    u32 contactBits;
+    u32 result;
+    s32 left;
+    s32 rightEdge;
     u32 g;
-    Bounds *n;
-    s32 m;
-    s32 j;
+    Bounds *bounds;
+    s32 bottom;
+    s32 top;
     u32 f;
 
-    r = 0;
-    h = 0;
-    if (!TryGetSideBounds(&o2, b)) {
+    result = 0;
+    contactBits = 0;
+    if (!TryGetSideBounds(&sideOffset, side)) {
         return 0;
     }
-    o3 = *mPosition;
-    o3.x &= data_02085aa4;
-    mAttachedTo[2] = 0;
-    mNextAttached[2] = 0;
-    n = data_ov000_020cabe8;
-    mAttachCandidates[2] = 0;
-    while (n != 0) {
-        f = n->mUnk_60;
-        if ((u8) (n->mOptionFlags & 1) && (a & 0x2000)) {
+    position = *mPosition;
+    position.x &= data_02085aa4;
+    mAttachedTo[2] = NULL;
+    mNextAttached[2] = NULL;
+    bounds = gBoundsListHead;
+    mAttachCandidates[2] = NULL;
+    while (bounds != NULL) {
+        f = bounds->mUnk_60;
+        if ((u8) (bounds->mOptionFlags & 1) && (requestFlags & 0x2000)) {
             goto next;
         }
-        if ((u8) (n->mScanFlags & BOUNDS_SCAN_FLAG_NO_SIDE_CONTACT)) {
+        if ((u8) (bounds->mScanFlags & BOUNDS_SCAN_FLAG_NO_SIDE_CONTACT)) {
             goto next;
         }
-        if (mDepthFilter != n->mDepthFilter && mDepthFilter != TILE_CONTACT_DEPTH_FILTER_ANY &&
-            n->mDepthFilter != BOUNDS_DEPTH_FILTER_ANY) {
+        if (mDepthFilter != bounds->mDepthFilter && mDepthFilter != TILE_CONTACT_DEPTH_FILTER_ANY &&
+            bounds->mDepthFilter != BOUNDS_DEPTH_FILTER_ANY) {
             goto next;
         }
         if (data_ov000_020cab18 != 0 && (f & 0x1c0000)) {
             goto next;
         }
-        if ((u8) (n->mScanFlags & BOUNDS_SCAN_FLAGS_EXCLUDED)) {
+        if ((u8) (bounds->mScanFlags & BOUNDS_SCAN_FLAGS_EXCLUDED)) {
             goto next;
         }
-        if (mOwner == n->mOwner) {
+        if (mOwner == bounds->mOwner) {
             goto next;
         }
-        o1.x = o2.x;
-        o1.y = o2.y;
-        o1.z = o2.z;
-        o1.x += o3.x;
-        o1.y += o3.y;
-        o1.z += o3.y;
-        k = c + n->mTopLeft.mX;
-        l = c + n->mBottomRight.mX;
-        j = n->mTopLeft.mY;
-        i = 0;
-        if (o1.y <= j) {
-            if (o1.y >= n->mBottomRight.mY) {
-                i |= 1;
+        sideSegment.x = sideOffset.x;
+        sideSegment.y = sideOffset.y;
+        sideSegment.z = sideOffset.z;
+        sideSegment.x += position.x;
+        sideSegment.y += position.y;
+        sideSegment.z += position.y;
+        left = wrapOffset + bounds->mTopLeft.mX;
+        rightEdge = wrapOffset + bounds->mBottomRight.mX;
+        top = bounds->mTopLeft.mY;
+        verticalHits = 0;
+        if (sideSegment.y <= top) {
+            if (sideSegment.y >= bounds->mBottomRight.mY) {
+                verticalHits |= 1;
             }
         }
-        if (o1.z <= j) {
-            if (o1.z >= n->mBottomRight.mY) {
-                i |= 2;
+        if (sideSegment.z <= top) {
+            if (sideSegment.z >= bounds->mBottomRight.mY) {
+                verticalHits |= 2;
             }
         }
-        if (i == 0) {
-            if (o1.y <= n->mBottomRight.mY) {
-                if (o1.z >= j) {
-                    i = 4;
+        if (verticalHits == 0) {
+            if (sideSegment.y <= bounds->mBottomRight.mY) {
+                if (sideSegment.z >= top) {
+                    verticalHits = 4;
                 }
             }
         }
-        if (i != 0) {
-            if (b != 0) {
-                if (o1.x > l || o1.x < l - 0x10000) {
-                    i = 0;
+        if (verticalHits != 0) {
+            if (side != 0) {
+                if (sideSegment.x > rightEdge || sideSegment.x < rightEdge - 0x10000) {
+                    verticalHits = 0;
                 }
             } else {
-                if (o1.x < k || o1.x > k + 0x10000) {
-                    i = 0;
+                if (sideSegment.x < left || sideSegment.x > left + 0x10000) {
+                    verticalHits = 0;
                 }
             }
         }
-        if (i == 0) {
+        if (verticalHits == 0) {
             goto next;
         }
         if (f & 0x20000) {
-            if (a & 0x100000) {
+            if (requestFlags & 0x100000) {
                 if (f != 0x20002) {
-                    Vector o4;
-                    o4.x = k;
-                    o4.y = n->mTopLeft.mY;
-                    o4.z = 0;
-                    CollectCoinTile(0, 0, 0, &o4);
+                    Vector coinTilePos;
+                    coinTilePos.x = left;
+                    coinTilePos.y = bounds->mTopLeft.mY;
+                    coinTilePos.z = 0;
+                    CollectCoinTile(0, 0, 0, &coinTilePos);
                 }
-                h = BOUNDS_CONTACT_FLAG_COIN_COLLECTED;
-                n->mScanFlags |= BOUNDS_SCAN_FLAG_COIN_COLLECTED;
+                contactBits = BOUNDS_CONTACT_FLAG_COIN_COLLECTED;
+                bounds->mScanFlags |= BOUNDS_SCAN_FLAG_COIN_COLLECTED;
             }
         } else {
-            h = 4 << b;
-            p = b != 0 ? o1.x - l : o1.x - k;
-            if (i == 3) {
-                h |= 16 << b;
+            contactBits = 4 << side;
+            pushAmount = side != 0 ? sideSegment.x - rightEdge : sideSegment.x - left;
+            if (verticalHits == 3) {
+                contactBits |= 16 << side;
             }
-            if (p != 0) {
-                if ((a & 0x2000) && (f & 0x1c0000)) {
-                    h = 0x20000000;
-                    if (!(u8) (n->mOptionFlags & BOUNDS_OPTION_FLAG_NO_BUMP)) {
+            if (pushAmount != 0) {
+                if ((requestFlags & 0x2000) && (f & 0x1c0000)) {
+                    contactBits = 0x20000000;
+                    if (!(u8) (bounds->mOptionFlags & BOUNDS_OPTION_FLAG_NO_BUMP)) {
                         g = 1;
                         if (f & 0x40000) {
                             g = 0;
@@ -310,53 +311,53 @@ u32 TileContact::FindSideContacts(u32 a, u32 b, s32 c) {
                         if (f & 0x80000) {
                             g = 2;
                         }
-                        m = n->mBottomRight.mY;
-                        CreateTimedBumpAndAddScore((k + l) >> 1, (j + m) >> 1, b, g, GetOwnerGroup(), *mOwnerSlotPtr,
-                                                   0);
+                        bottom = bounds->mBottomRight.mY;
+                        CreateTimedBumpAndAddScore((left + rightEdge) >> 1, (top + bottom) >> 1, side, g,
+                                                   GetOwnerGroup(), *mOwnerSlotPtr, 0);
                     }
                 } else {
                     if (f & 0x100000) {
-                        if (a & 0x2000000) {
-                            h |= 0x10000000;
-                        } else if (a & 0x1000000) {
-                            h |= 0x1000000;
+                        if (requestFlags & 0x2000000) {
+                            contactBits |= 0x10000000;
+                        } else if (requestFlags & 0x1000000) {
+                            contactBits |= 0x1000000;
                         }
                     }
-                    if ((a & 0xc0000000) == 0) {
-                        if (!(u8) (n->mOptionFlags & ((0x20 << b) & 0xff))) {
-                            o3.x -= p;
+                    if ((requestFlags & 0xc0000000) == 0) {
+                        if (!(u8) (bounds->mOptionFlags & ((0x20 << side) & 0xff))) {
+                            position.x -= pushAmount;
                         }
                     }
-                    h |= 1 << b;
+                    contactBits |= 1 << side;
                 }
             }
-            if (mOwner != 0) {
-                mAttachCandidates[2] = n;
+            if (mOwner != NULL) {
+                mAttachCandidates[2] = bounds;
             }
         }
-        n->mContactFlags |= h;
-        r |= h & ~BOUNDS_CONTACT_FLAG_COIN_COLLECTED;
-        n->mScanFlags &= ~8;
-        if (b != 0) {
-            n->mScanFlags |= 8;
+        bounds->mContactFlags |= contactBits;
+        result |= contactBits & ~BOUNDS_CONTACT_FLAG_COIN_COLLECTED;
+        bounds->mScanFlags &= ~8;
+        if (side != 0) {
+            bounds->mScanFlags |= 8;
         }
-        if (n->mSideContactFunc != 0 && mOwner != 0) {
-            n->mSideContactFunc(n->mOwner, mOwner);
+        if (bounds->mSideContactFunc != NULL && mOwner != NULL) {
+            bounds->mSideContactFunc(bounds->mOwner, mOwner);
         }
     next:
-        n = n->mNext;
+        bounds = bounds->mNext;
     }
-    if (r != 0) {
+    if (result != 0) {
         s32 t = mPosition->x & data_02085aa4;
-        if (o3.x >= t + 0x8000) {
-            o3.x = t + 0x8000;
+        if (position.x >= t + 0x8000) {
+            position.x = t + 0x8000;
         }
-        if (o3.x <= t - 0x8000) {
-            o3.x = t - 0x8000;
+        if (position.x <= t - 0x8000) {
+            position.x = t - 0x8000;
         }
-        *mPosition = o3;
+        *mPosition = position;
     }
-    return r;
+    return result;
 }
 
 u32 TileContact::FindSideContactsInBoundsWithWrap(Bounds *bounds, u32 side, s32 unusedOffset) {
@@ -467,61 +468,61 @@ end:
     return result;
 }
 
-void ClearAttachCandidates(TileContact *a) {
+void ClearAttachCandidates(TileContact *contact) {
     s32 i;
 
     for (i = 0; i < 3; i++) {
-        a->mAttachCandidates[i] = 0;
+        contact->mAttachCandidates[i] = NULL;
     }
 }
 
-BOOL TryAddToParentLists(TileContact *a) {
-    BOOL r;
-    BOOL f;
-    Bounds *p;
-    TileContact *q;
+BOOL TryAddToParentLists(TileContact *contact) {
+    BOOL added;
+    BOOL notYetLinked;
+    Bounds *bounds;
+    TileContact *linkedContact;
     s32 i;
 
-    r = FALSE;
+    added = FALSE;
     for (i = 0; i < 3; i++) {
-        p = a->mAttachCandidates[i];
-        if (p != 0) {
-            f = TRUE;
-            q = p->mAttachedContacts[i];
-            while (q != 0) {
-                if (q == a) {
-                    f = FALSE;
+        bounds = contact->mAttachCandidates[i];
+        if (bounds != NULL) {
+            notYetLinked = TRUE;
+            linkedContact = bounds->mAttachedContacts[i];
+            while (linkedContact != NULL) {
+                if (linkedContact == contact) {
+                    notYetLinked = FALSE;
                     break;
                 }
-                q = q->mNextAttached[i];
+                linkedContact = linkedContact->mNextAttached[i];
             }
-            if (f) {
+            if (notYetLinked) {
                 if (i == 0) {
-                    a->mAttachOffset = a->mCandidateOffset;
+                    contact->mAttachOffset = contact->mCandidateOffset;
                 }
-                a->mAttachedTo[i] = p;
-                a->mNextAttached[i] = p->mAttachedContacts[i];
-                r = TRUE;
-                p->mAttachedContacts[i] = a;
+                contact->mAttachedTo[i] = bounds;
+                contact->mNextAttached[i] = bounds->mAttachedContacts[i];
+                added = TRUE;
+                bounds->mAttachedContacts[i] = contact;
             }
         }
     }
-    return r;
+    return added;
 }
 
-BOOL IsPointInsideAnyBoundsWithFilter(s32 a, s32 b, u32 c) {
+BOOL IsPointInsideAnyBoundsWithFilter(s32 pointX, s32 pointY, u32 depthFilter) {
     Bounds *bounds;
 
-    a &= data_02085aa4;
-    bounds = data_ov000_020cabe8;
-    while (bounds != 0) {
-        if (c == bounds->mDepthFilter) {
+    pointX &= data_02085aa4;
+    bounds = gBoundsListHead;
+    while (bounds != NULL) {
+        if (depthFilter == bounds->mDepthFilter) {
             if (!(u8) (bounds->mScanFlags & BOUNDS_SCAN_FLAGS_EXCLUDED)) {
                 if (!(bounds->mUnk_60 & 0x20000)) {
-                    if (a >= bounds->mTopLeft.mX) {
-                        if (b <= bounds->mTopLeft.mY) {
-                            if (a < bounds->mBottomRight.mX) {
-                                if (b > bounds->mBottomRight.mY) {
+                    if (pointX >= bounds->mTopLeft.mX) {
+                        if (pointY <= bounds->mTopLeft.mY) {
+                            if (pointX < bounds->mBottomRight.mX) {
+                                if (pointY > bounds->mBottomRight.mY) {
                                     return TRUE;
                                 }
                             }
@@ -536,19 +537,19 @@ BOOL IsPointInsideAnyBoundsWithFilter(s32 a, s32 b, u32 c) {
 }
 
 Bounds::Bounds() {
-    func_ov000_020ab898();
+    ClearLinks();
 }
 
 Bounds::~Bounds() {
     RemoveFromList();
 }
 
-void Bounds::func_ov000_020ab898() {
-    mNext = 0;
-    mPrev = 0;
-    mAttachedContacts[0] = 0;
-    mAttachedContacts[1] = 0;
-    mAttachedContacts[2] = 0;
+void Bounds::ClearLinks() {
+    mNext = NULL;
+    mPrev = NULL;
+    mAttachedContacts[0] = NULL;
+    mAttachedContacts[1] = NULL;
+    mAttachedContacts[2] = NULL;
     mInList = 0;
 }
 
@@ -556,10 +557,10 @@ void Bounds::InitWithBounds(ReactiveObject *a, s32 b, s32 c, s32 d, s32 e, void 
                             u32 i, u8 j, Vector *k) {
     mOwner = a;
     mOptionFlags = 0;
-    func_ov000_020ab6bc(b, c, d, e, k);
+    SetLocalBoundsFromInts(b, c, d, e, k);
     mPendingShift.mX = 0;
     mPendingShift.mY = 0;
-    mUnk_18 = f;
+    mTopContactFunc = f;
     mUndersideContactFunc = g;
     mSideContactFunc = h;
     mUnk_60 = i;
@@ -573,7 +574,7 @@ void Bounds::InitFromRecord(ReactiveObject *a, BoundsRecord *b, u32 c, u8 d, Vec
     SetBoundsFromRecord(b, e);
     mPendingShift.mX = 0;
     mPendingShift.mY = 0;
-    mUnk_18 = b->mUnk_10;
+    mTopContactFunc = b->mTopContactFunc;
     mUndersideContactFunc = b->mUndersideContactFunc;
     mSideContactFunc = b->mSideContactFunc;
     mUnk_60 = c;
@@ -581,8 +582,8 @@ void Bounds::InitFromRecord(ReactiveObject *a, BoundsRecord *b, u32 c, u8 d, Vec
     RefreshBounds();
 }
 
-void Bounds::func_ov000_020ab6bc(s32 a, s32 b, s32 c, s32 d, Vector *e) {
-    if (e == 0) {
+void Bounds::SetLocalBoundsFromInts(s32 a, s32 b, s32 c, s32 d, Vector *e) {
+    if (e == NULL) {
         if (mOptionFlags & BOUNDS_OPTION_FLAG_STORE_PENDING_SHIFT) {
             mPendingShift.mX = a - mLocalTopLeft.mX;
             mPendingShift.mY = b - mLocalTopLeft.mY;
@@ -605,8 +606,8 @@ void Bounds::func_ov000_020ab6bc(s32 a, s32 b, s32 c, s32 d, Vector *e) {
     }
 }
 
-void Bounds::func_ov000_020ab560(PlaneVector *a, PlaneVector *b, PlaneVector *c) {
-    if (c == 0) {
+void Bounds::SetLocalBoundsFromVectors(PlaneVector *a, PlaneVector *b, PlaneVector *c) {
+    if (c == NULL) {
         if (mOptionFlags & BOUNDS_OPTION_FLAG_STORE_PENDING_SHIFT) {
             mPendingShift = ComputePairDifference(a, &mLocalTopLeft.mX);
         }
@@ -629,7 +630,7 @@ void Bounds::func_ov000_020ab560(PlaneVector *a, PlaneVector *b, PlaneVector *c)
 }
 
 void Bounds::SetBoundsFromRecord(const BoundsRecord *a, Vector *b) {
-    if (b == 0) {
+    if (b == NULL) {
         if (mOptionFlags & BOUNDS_OPTION_FLAG_STORE_PENDING_SHIFT) {
             mPendingShift.mX = a->mLeft - mLocalTopLeft.mX;
             mPendingShift.mY = a->mTop - mLocalTopLeft.mY;
@@ -660,11 +661,11 @@ void Bounds::SetBoundsFromRecord(const BoundsRecord *a, Vector *b) {
 
 void Bounds::AddToList() {
     if (mInList == 0) {
-        mNext = data_ov000_020cabe8;
-        data_ov000_020cabe8 = this;
-        if (mNext == 0) {
-            mPrev = data_ov000_020cabe4;
-            data_ov000_020cabe4 = this;
+        mNext = gBoundsListHead;
+        gBoundsListHead = this;
+        if (mNext == NULL) {
+            mPrev = gBoundsListTail;
+            gBoundsListTail = this;
         } else {
             mPrev = mNext->mPrev;
             mNext->mPrev = this;
@@ -677,17 +678,17 @@ void Bounds::RemoveFromList() {
     if (mInList == 0) {
         return;
     }
-    if (mNext != 0) {
+    if (mNext != NULL) {
         mNext->mPrev = mPrev;
     } else {
-        data_ov000_020cabe4 = mPrev;
+        gBoundsListTail = mPrev;
     }
-    if (mPrev != 0) {
+    if (mPrev != NULL) {
         mPrev->mNext = mNext;
     } else {
-        data_ov000_020cabe8 = mNext;
+        gBoundsListHead = mNext;
     }
-    func_ov000_020ab898();
+    ClearLinks();
 }
 
 void Bounds::RefreshBounds() {
@@ -699,9 +700,9 @@ void Bounds::RefreshBounds() {
     mBottomRight.mX = mLocalBottomRight.mX + t;
     mBottomRight.mY = mLocalBottomRight.mY + p->y;
     OffsetMembersByOwnerDelta();
-    mAttachedContacts[0] = 0;
-    mAttachedContacts[1] = 0;
-    mAttachedContacts[2] = 0;
+    mAttachedContacts[0] = NULL;
+    mAttachedContacts[1] = NULL;
+    mAttachedContacts[2] = NULL;
     mScanFlags &= ~BOUNDS_SCAN_FLAG_COIN_COLLECTED;
     mContactFlags = 0;
 }
@@ -715,14 +716,14 @@ void Bounds::OffsetMembersByOwnerDelta() {
     ReactiveObject *o;
 
     d = t.x + mPendingShift.mX;
-    for (p = mAttachedContacts[0]; p != 0; p = p->mNextAttached[0]) {
+    for (p = mAttachedContacts[0]; p != NULL; p = p->mNextAttached[0]) {
         q = p->mPosition;
         f = TRUE;
         if (mOptionFlags & BOUNDS_OPTION_FLAG_NO_ATTACHED_X_SHIFT) {
             f = FALSE;
         } else {
             o = p->mOwner;
-            if (o != 0 && func_ov000_020ab18c_inline(o) && d != 0 && (d < 0 ? -d : d) <= 0x800) {
+            if (o != NULL && func_ov000_020ab18c_inline(o) && d != 0 && (d < 0 ? -d : d) <= 0x800) {
                 if (o->IsRightKeyDown() != 0 && (o->mMainTileContact.mContactFlags & TILE_CONTACT_SIDE_RIGHT_MASK) &&
                     d < 0) {
                     f = FALSE;
@@ -741,31 +742,31 @@ void Bounds::OffsetMembersByOwnerDelta() {
     mPendingShift.mY = 0;
 }
 
-Bounds *data_ov000_020cabe4;
+Bounds *gBoundsListTail;
 static inline BOOL func_ov000_020ac288_inline3(SlotPlayer *a) {
     return func_ov000_020ac288_inline2(a, &SlotPlayer::AdvanceShootFlight);
 }
-Bounds *data_ov000_020cabe8;
-Unk020cac04Fn data_ov000_020cabec;
-Unk020cac04Fn data_ov000_020cac04;
-Unk020a94c8Fn data_ov000_020cabfc;
-Unk020a94c8FnB data_ov000_020cabf4;
-Unk020cac04Fn data_ov000_020cac0c[3] = {
+Bounds *gBoundsListHead;
+Unk020cac04Fn gFindTopContactsFunc;
+Unk020cac04Fn gFindUndersideContactsFunc;
+Unk020a94c8Fn gFindSideContactsFunc;
+Unk020a94c8FnB gFindSideContactsInBoundsFunc;
+Unk020cac04Fn gFindTopContactsFuncs[3] = {
     &TileContact::FindTopContacts,
     &TileContact::FindTopContactsWithWrap,
     &TileContact::FindTopContactsWithWrap,
 };
-Unk020cac04Fn data_ov000_020cac3c[3] = {
+Unk020cac04Fn gFindUndersideContactsFuncs[3] = {
     &TileContact::FindUndersideContacts,
     &TileContact::FindUndersideContactsWithWrap,
     &TileContact::FindUndersideContactsWithWrap,
 };
-Unk020a94c8Fn data_ov000_020cac24[3] = {
+Unk020a94c8Fn gFindSideContactsFuncs[3] = {
     &TileContact::FindSideContacts,
     &TileContact::FindSideContactsWithWrap,
     &TileContact::FindSideContactsWithWrap,
 };
-Unk020a94c8FnB data_ov000_020cac54[3] = {
+Unk020a94c8FnB gFindSideContactsInBoundsFuncs[3] = {
     &TileContact::FindSideContactsInBounds,
     &TileContact::FindSideContactsInBoundsWithWrap,
     &TileContact::FindSideContactsInBoundsWithWrap,

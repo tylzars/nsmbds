@@ -287,7 +287,7 @@ BOOL HorizontalMover::AdvanceNormalState() {
         b.mX = mOffsetX + mBoundsLength;
         PlaneVector c = a;
         PlaneVector d = b;
-        mBounds.func_ov000_020ab560(&c, &d, 0);
+        mBounds.SetLocalBoundsFromVectors(&c, &d, 0);
     }
     mCenterOffset.x = mHalfLength + mOffsetX;
     mCenterOffset.y = 0;

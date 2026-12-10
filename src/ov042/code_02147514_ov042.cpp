@@ -489,7 +489,7 @@ s32 KillerCannon::TryInitOnCreate() {
         mBoundsRecord.mRight = 0x8000;
         mBoundsRecord.mBottom = 0;
     }
-    mBoundsRecord.mUnk_10 = FlagStrikeOrResetTimerUnlessBlocked;
+    mBoundsRecord.mTopContactFunc = FlagStrikeOrResetTimerUnlessBlocked;
     mBoundsRecord.mUndersideContactFunc = 0;
     mBoundsRecord.mSideContactFunc = (Unk020abcfcFn) FlagStrikeUnlessBlockedOrResetTimer;
     mBoundsScale.x = mScale.x;

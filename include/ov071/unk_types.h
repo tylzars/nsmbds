@@ -38,7 +38,7 @@ typedef BOOL (FingerTarget::*Unk02178264Fn)(s32);
 
 class Collider;
 
-// FingerTarget: stores its position in data_ov000_020ca918 and sets data_ov000_020ca874, which Finger reads.
+// FingerTarget: stores its position in gFingerTargetPos and sets gFingerTargetActive, which Finger reads.
 class FingerTarget : public ReactiveObject {
 public:
     FingerTarget();

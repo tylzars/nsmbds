@@ -30,6 +30,6 @@ typedef u32 (TileContact::*Unk020a8d20Fn)();
 typedef void (TileContact::*Unk020a6c28VFn)();
 
 extern s32 data_ov000_020cab18;
-extern Unk020cac04Fn data_ov000_020cabec;
-extern Unk020a94c8Fn data_ov000_020cabfc;
-extern Unk020cac04Fn data_ov000_020cac04;
+extern Unk020cac04Fn gFindTopContactsFunc;
+extern Unk020a94c8Fn gFindSideContactsFunc;
+extern Unk020cac04Fn gFindUndersideContactsFunc;

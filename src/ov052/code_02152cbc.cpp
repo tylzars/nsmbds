@@ -95,20 +95,20 @@ void CourseScene::InitUpperFileIdSetup() {
     if (data_02085a5c != 0) {
         u16 v9 = data_0208b168[0]->mStartTime;
         if (v9 != 0) {
-            data_ov000_020ca8b4 = v9 << 12;
+            gTimeRemaining = v9 << 12;
         }
     }
     data_ov000_020ca898 = 1;
     if (func_ov052_02152cbc_inline(gLinkSessionKind)) {
         data_ov000_020ca898 |= 4;
     }
-    data_ov000_020ca870 = 0;
+    gMenuOpen = 0;
     data_ov000_020ca880 = 8;
     data_ov000_020ca888 = 0;
     data_ov000_020ca8c0 = 0;
     data_ov000_020ca87c = 0;
     data_ov000_020ca878 = 0;
-    data_ov000_020ca8a0 = 0;
+    gMenuCursorRow = 0;
     mInputClearPending[0] = 0;
     mInputClearPending[1] = 0;
     mMenuScale = 0;
@@ -125,7 +125,7 @@ void CourseScene::InitUpperFileIdSetup() {
     ((SubScreen *) &mSubScreen)->InitSubScreen();
     s16 v10 = 0;
     GXS_LoadBGPltt(&v10, 0, 2);
-    data_ov000_020ca8b8 = (WorldObject *) CreateWithStartValues(PROCESS_KIND_SCENE_DRIVER, 0, 0, 0, 0, 0);
+    gSceneDriver = (WorldObject *) CreateWithStartValues(PROCESS_KIND_SCENE_DRIVER, 0, 0, 0, 0, 0);
     InitColliderList();
     gListTail = 0;
     gListHead = 0;
@@ -145,19 +145,19 @@ void CourseScene::InitUpperFileIdSetup() {
         SetSlotPower(0, 4);
         SetSlotPower(1, 4);
     }
-    *&data_ov000_020ca928[0] = ComputeEntryPositionAndSetSlotBit(slotEntryIds[0], 0);
+    *&gSlotEntryPositions[0] = ComputeEntryPositionAndSetSlotBit(slotEntryIds[0], 0);
     if (slotEntryIds[0] == slotEntryIds[1]) {
-        *&data_ov000_020ca928[1] = *&data_ov000_020ca928[0];
-        data_ov000_020ca928[1].x -= 0x10000;
+        *&gSlotEntryPositions[1] = *&gSlotEntryPositions[0];
+        gSlotEntryPositions[1].x -= 0x10000;
     } else {
-        *&data_ov000_020ca928[1] = ComputeEntryPositionAndSetSlotBit(slotEntryIds[1], 1);
+        *&gSlotEntryPositions[1] = ComputeEntryPositionAndSetSlotBit(slotEntryIds[1], 1);
     }
     s32 v13;
     for (v13 = 0; v13 < 2; v13++) {
         s32 v14 = 0;
-        s32 v32 = data_ov000_020ca928[v13].x;
-        s32 v33 = data_ov000_020ca928[v13].y;
-        s32 v34 = data_ov000_020ca928[v13].z;
+        s32 v32 = gSlotEntryPositions[v13].x;
+        s32 v33 = gSlotEntryPositions[v13].y;
+        s32 v34 = gSlotEntryPositions[v13].z;
         v5.x = v32;
         data_ov000_020caeb8[v13].x = v32;
         data_ov000_020caed8[v13].x = v14;
@@ -200,7 +200,7 @@ void CourseScene::InitUpperFileIdSetup() {
         if ((v17 & (1 << v22)) != 0) {
             s32 v25 = LookupEntryEntranceTypeValue(slotEntryIds[v22]);
             CreateSlotObject(v22, GetSlotCharacter(v22), ((v18 & 0xf) << 16) | ((u8) v25 << 24),
-                             &data_ov000_020ca928[v22], v20);
+                             &gSlotEntryPositions[v22], v20);
         }
     }
     data_ov000_020caa38 = (WorldObject *) CreateChildOrNullIfEndRequested(PROCESS_KIND_COURSE_CAMERA, this, 0, 0);
@@ -229,14 +229,14 @@ void CourseScene::InitUpperFileIdSetup() {
     }
     u32 v29 = ComputeCreateArgument(0, GetSlotCharacter(currentSlot), data_02085a5c);
     CreateWithStartValues(PROCESS_KIND_ROUND_BANNER, v29, 0, 0, 0, 0);
-    if (((data_ov000_020ca8b4 + 0xfff) >> 12) <= 100) {
+    if (((gTimeRemaining + 0xfff) >> 12) <= 100) {
         TrySetTempoRatio(0x166);
     }
-    data_ov000_020ca8ac = 0;
+    gMenuSecondRowEnabled = 0;
     data_ov000_020ca884 = 0;
-    data_ov000_020ca9b0.func_020144a8();
-    data_ov000_020ca9b0.CreateAlternateOptionTexts();
-    data_ov000_020ca9b0.SetupLinesLayout();
+    gChoicePanel.func_020144a8();
+    gChoicePanel.CreateAlternateOptionTexts();
+    gChoicePanel.SetupLinesLayout();
     gCurrentLayoutId = -1;
     mExitRequested = 0;
     CreateChildOrNullIfEndRequested(PROCESS_KIND_ROUND_SCOREBOARD, this, 0, 0);

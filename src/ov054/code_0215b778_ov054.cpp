@@ -396,7 +396,7 @@ void FlyingRandomBlock::SetupBounds() {
     boundsRecord.mTop = 0xf000;
     boundsRecord.mRight = 0x6000;
     boundsRecord.mBottom = 0;
-    boundsRecord.mUnk_10 = ResolveFlyingRandomTopContact;
+    boundsRecord.mTopContactFunc = ResolveFlyingRandomTopContact;
     boundsRecord.mUndersideContactFunc = (Unk020abcfcFn) ResolveFlyingRandomBottomContact;
     boundsRecord.mSideContactFunc = (Unk020abcfcFn) ResolveFlyingRandomSideContact;
     mBounds.InitFromRecord(this, &boundsRecord, 0, 0, &mScale);

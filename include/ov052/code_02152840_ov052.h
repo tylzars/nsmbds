@@ -22,7 +22,7 @@ Process *CreateTwoPlayerCourseIntroScreen(void);
 void ReleaseMainScreenOverlaysAndFiles(void);
 void ReleaseAlternateFilesAndResetTempo(void);
 
-void func_ov000_020a2eec(void);
+void NopCourseScene(void);
 void DeleteArchiveHeap(void);
 void LoadEntryArchiveSlot(void);
 

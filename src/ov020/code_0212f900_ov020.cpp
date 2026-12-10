@@ -737,7 +737,7 @@ BOOL DamagingEdgeMover::AdvanceNormalState() {
         }
         PlaneVector newTopLeft(topLeft);
         PlaneVector newBottomRight(bottomRight);
-        mBounds.func_ov000_020ab560(&newTopLeft, &newBottomRight, NULL);
+        mBounds.SetLocalBoundsFromVectors(&newTopLeft, &newBottomRight, NULL);
     }
     mBounds.RefreshBounds();
     return TRUE;

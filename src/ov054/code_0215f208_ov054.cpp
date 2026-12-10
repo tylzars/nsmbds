@@ -397,7 +397,7 @@ void ValueGauge::AdvanceLaunchIcons() {
 }
 
 s32 ValueGauge::AdvanceOnExecute() {
-    if (data_ov000_020ca870 != 0) {
+    if (gMenuOpen != 0) {
         return TRUE;
     }
     if (mTimer > 0) {

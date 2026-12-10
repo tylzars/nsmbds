@@ -576,7 +576,7 @@ u32 TileContact::RefreshContactFlags(u32 a) {
                     break;
             }
             if (!(f & 0x200)) {
-                u32 g = (t->*data_ov000_020cac04)(f, 0);
+                u32 g = (t->*gFindUndersideContactsFunc)(f, 0);
                 if (g != 0) {
                     r = (r & ~TILE_CONTACT_UNDERSIDE_MASK) | g;
                 }
@@ -1233,7 +1233,7 @@ u32 TileContact::RefreshPlayerSideContacts(Unk020a94c8D *a) {
     if (e & 0x10000000) {
         e = (e & ~0x10000000) | 0x20000000;
     }
-    c = (this->*data_ov000_020cabfc)(q, g, 0);
+    c = (this->*gFindSideContactsFunc)(q, g, 0);
     if (c != 0) {
         e = c;
     }
@@ -1266,7 +1266,7 @@ u32 TileContact::RefreshPlayerSideContacts(Unk020a94c8D *a) {
     if (w + 1 == s) {
         f |= 16 << p;
     }
-    c = (this->*data_ov000_020cabfc)(q, p, 0);
+    c = (this->*gFindSideContactsFunc)(q, p, 0);
     if (c != 0) {
         f = c;
     }

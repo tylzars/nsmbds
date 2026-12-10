@@ -26,7 +26,7 @@ typedef struct Unk0208b77c {
 extern Unk0208b77c gZeroRotation;
 
 class WorldObject;
-extern WorldObject *data_ov000_020ca8b8;
+extern WorldObject *gSceneDriver;
 
 typedef struct PathEntry {
     /* 00 */ s32 mLength;

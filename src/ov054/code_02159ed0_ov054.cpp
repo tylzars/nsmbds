@@ -193,16 +193,16 @@ BOOL FlyingBlock::TryStartStrike(s32 a) {
     if (mKind < 4) {
         mDefeated = 1;
         if (((mUnk_08 >> 28) & 0xf) != 0) {
-            data_ov000_020ca874 = 0;
+            gFingerTargetActive = 0;
             u16 v1 = 0;
             u32 v2 = (mUnk_08 >> 16) & 0xf;
             if (v2 != 0) {
                 v1 = 1 << v2;
             }
-            data_ov000_020ca8b0 = v1;
+            gFingerBlockedBits = v1;
         }
     } else if (((mUnk_08 >> 28) & 0xf) != 0) {
-        data_ov000_020ca874 = 0;
+        gFingerTargetActive = 0;
     }
     if (mIsVisible == 0) {
         SetCurrentFunc(&FlyingBlock::AdvanceRevealUsedBlock, a);
@@ -341,7 +341,7 @@ void FlyingBlock::SetupBounds() {
     boundsRecord.mTop = 0xf000;
     boundsRecord.mRight = 0x6000;
     boundsRecord.mBottom = 0;
-    boundsRecord.mUnk_10 = ResolveFlyingBlockTopContact;
+    boundsRecord.mTopContactFunc = ResolveFlyingBlockTopContact;
     boundsRecord.mUndersideContactFunc = (Unk020abcfcFn) ResolveFlyingBlockBottomContact;
     boundsRecord.mSideContactFunc = (Unk020abcfcFn) ResolveFlyingBlockSideContact;
     mBounds.InitFromRecord(this, &boundsRecord, 0, 0, &mScale);
@@ -526,7 +526,7 @@ BOOL FlyingBlock::AdvanceNormalState() {
             mIsDestroyed = 1;
             mBounds.RemoveFromList();
             if (((mUnk_08 >> 28) & 0xf) != 0) {
-                data_ov000_020ca874 = 0;
+                gFingerTargetActive = 0;
                 if (mKind >= 4) {
                     RequestEndAndAdjustEntry(0);
                 } else {
@@ -535,7 +535,7 @@ BOOL FlyingBlock::AdvanceNormalState() {
                     if (v6 != 0) {
                         v5 = 1 << v6;
                     }
-                    data_ov000_020ca8b0 = v5;
+                    gFingerBlockedBits = v5;
                     RequestEndAndAdjustEntry(1);
                 }
             } else {
@@ -566,10 +566,10 @@ BOOL FlyingBlock::AdvanceNormalState() {
 void FlyingBlock::StoreFingerTargetPos() {
     Vector v1(mPos);
     v1.y = v1.y + 0xc000;
-    data_ov000_020ca918.x = v1.x;
-    data_ov000_020ca918.y = v1.y;
-    data_ov000_020ca918.z = v1.z;
-    data_ov000_020ca874 = 1;
+    gFingerTargetPos.x = v1.x;
+    gFingerTargetPos.y = v1.y;
+    gFingerTargetPos.z = v1.z;
+    gFingerTargetActive = 1;
 }
 
 s32 FlyingBlock::DrawObject() {
@@ -618,7 +618,7 @@ void FlyingBlock::NotifyEndRequested() {}
 s32 FlyingBlock::Release() {
     mBounds.RemoveFromList();
     if (((mUnk_08 >> 28) & 0xf) != 0) {
-        data_ov000_020ca874 = 0;
+        gFingerTargetActive = 0;
     }
     if (mIsDestroyed == 0 && mChildId != 0) {
         Process *v2 = FindObjectById(mChildId);

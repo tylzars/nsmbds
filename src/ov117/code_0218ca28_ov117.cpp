@@ -217,18 +217,18 @@ BOOL WBen::AdvanceUntilContactThenRotate(s32 a) {
                 case 4:
                 case 6:
                     v4 = 1;
-                    mBounds.func_ov000_020ab6bc(-0x8000, 0x2a000, 0x8000, (s32) v3, v3);
+                    mBounds.SetLocalBoundsFromInts(-0x8000, 0x2a000, 0x8000, (s32) v3, v3);
                     break;
                 case 5:
                     if (v2.mX > 10 && v2.mX <= 45 && v2.mY > 0) {
                         v4 = 1;
-                        mBounds.func_ov000_020ab6bc(-0x8000, (s32) v3, 0x8000, -0x28000, v3);
+                        mBounds.SetLocalBoundsFromInts(-0x8000, (s32) v3, 0x8000, -0x28000, v3);
                     }
                     break;
                 case 7:
                     if (v2.mX < -8 && v2.mX > -56 && v2.mY > 0) {
                         v4 = 1;
-                        mBounds.func_ov000_020ab6bc(-0x8000, (s32) v3, 0x8000, -0x28000, v3);
+                        mBounds.SetLocalBoundsFromInts(-0x8000, (s32) v3, 0x8000, -0x28000, v3);
                     }
                     break;
             }
@@ -251,11 +251,11 @@ BOOL WBen::AdvanceRotateAway(s32 a) {
         switch (mFacing) {
             case 0:
             case 2:
-                mBounds.func_ov000_020ab6bc(0, 0x8000, 0x2a000, -0x8000, 0);
+                mBounds.SetLocalBoundsFromInts(0, 0x8000, 0x2a000, -0x8000, 0);
                 break;
             case 1:
             case 3:
-                mBounds.func_ov000_020ab6bc(-0x2a000, 0x8000, 0, -0x8000, 0);
+                mBounds.SetLocalBoundsFromInts(-0x2a000, 0x8000, 0, -0x8000, 0);
                 break;
         }
     } else {
@@ -474,23 +474,23 @@ BOOL WBen::AdvanceRotateBack(s32 a) {
         switch (mFacing) {
             case 0:
             case 1:
-                mBounds.func_ov000_020ab6bc(-0x8000, 0x2a000, 0x8000, 0, 0);
+                mBounds.SetLocalBoundsFromInts(-0x8000, 0x2a000, 0x8000, 0, 0);
                 break;
             case 2:
             case 3:
-                mBounds.func_ov000_020ab6bc(-0x8000, 0, 0x8000, -0x28000, 0);
+                mBounds.SetLocalBoundsFromInts(-0x8000, 0, 0x8000, -0x28000, 0);
                 break;
             case 4:
-                mBounds.func_ov000_020ab6bc(0, 0x8000, 0x2a000, 0x2000, 0);
+                mBounds.SetLocalBoundsFromInts(0, 0x8000, 0x2a000, 0x2000, 0);
                 break;
             case 5:
-                mBounds.func_ov000_020ab6bc(0, 0x8000, 0x2a000, -0x8000, 0);
+                mBounds.SetLocalBoundsFromInts(0, 0x8000, 0x2a000, -0x8000, 0);
                 break;
             case 6:
-                mBounds.func_ov000_020ab6bc(-0x2a000, 0x8000, 0, 0x2000, 0);
+                mBounds.SetLocalBoundsFromInts(-0x2a000, 0x8000, 0, 0x2000, 0);
                 break;
             case 7:
-                mBounds.func_ov000_020ab6bc(-0x2a000, 0x8000, 0, -0x8000, 0);
+                mBounds.SetLocalBoundsFromInts(-0x2a000, 0x8000, 0, -0x8000, 0);
                 break;
         }
         mCurrentFuncStep = mCurrentFuncStep + 1;

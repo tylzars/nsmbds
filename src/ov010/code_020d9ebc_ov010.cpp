@@ -328,7 +328,7 @@ s32 RotatingPlatform::TryInitOnCreate() {
     mBoundsRecord.mRight = 0xc000;
     mBoundsRecord.mTop = 0x1d000;
     mBoundsRecord.mBottom = 0xc000;
-    mBoundsRecord.mUnk_10 = RecordSlotAndStartTimer;
+    mBoundsRecord.mTopContactFunc = RecordSlotAndStartTimer;
     mBoundsRecord.mUndersideContactFunc = NopRotatingPlatformBoundsCallback;
     mBoundsRecord.mSideContactFunc = 0;
     mBounds.InitFromRecord(this, &mBoundsRecord, 0, 0, &mBoundsScale);

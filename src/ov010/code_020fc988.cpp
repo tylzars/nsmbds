@@ -4201,7 +4201,7 @@ BOOL SlotPlayer::AdvancePeaPlantEntrance(s32 b) {
 }
 
 s32 SlotPlayer::StartSequenceByTimerDigits() {
-    s32 roundedValue = (data_ov000_020ca8b4 + 0xfff) >> 12;
+    s32 roundedValue = (gTimeRemaining + 0xfff) >> 12;
     s32 lastTwoDigits = roundedValue % 100;
     s32 lastDigit = roundedValue % 10;
     switch (lastTwoDigits) {
@@ -4335,14 +4335,14 @@ BOOL SlotPlayer::AdvanceGoalPole(s32 b) {
                     ApproachFacingAngle(0);
                     ApproachSpeedAndVelocityY();
                     AdvancePosByVelocity();
-                    if (mPos.x >= data_ov000_020ca8bc) {
-                        mPos.x = data_ov000_020ca8bc;
+                    if (mPos.x >= gPosXClampLimit) {
+                        mPos.x = gPosXClampLimit;
                         mMoveSpeed = 0;
                         mTargetSpeed = 0;
                     }
                     if ((mMainTileContact.ClearDeltaRefreshTopContactWithLine() & TILE_CONTACT_TOP_MASK) != 0) {
                         data_ov000_020ca8c0 |= 4 << mOwnerSlot;
-                        if (mPos.x < data_ov000_020ca8bc) {
+                        if (mPos.x < gPosXClampLimit) {
                             mActionFuncStep++;
                             StartRunToRight(0);
                             mMoveSpeed = 0x1800;
@@ -4354,9 +4354,9 @@ BOOL SlotPlayer::AdvanceGoalPole(s32 b) {
                     break;
                 case SLOT_PLAYER_GOAL_POLE_STEP_RUN_RIGHT:
                     AdvanceRunToRight(0);
-                    if (mPos.x >= data_ov000_020ca8bc) {
+                    if (mPos.x >= gPosXClampLimit) {
                         StartTimerDigitCelebration();
-                        mPos.x = data_ov000_020ca8bc;
+                        mPos.x = gPosXClampLimit;
                         mMoveSpeed = 0;
                         mTargetSpeed = 0;
                     }
@@ -4565,7 +4565,7 @@ BOOL SlotPlayer::AdvanceTimeUp(s32 b) {
             break;
         default:
             if (DecrementSignedHalfwordUnlessZero(&mUnk_b68) == 0) {
-                func_ov000_020a189c(0);
+                RequestFadeOutByFlags(0);
             }
             break;
     }
@@ -5200,7 +5200,7 @@ BOOL SlotPlayer::AdvanceShootFlightAction(s32 b) {
                 case 4:
                     if (object->DecrementTimer() != 0) {
                         object->mActionFuncStep++;
-                        func_ov000_020a189c(9);
+                        RequestFadeOutByFlags(9);
                     }
                     break;
             }
@@ -5495,7 +5495,7 @@ void SlotPlayer::StartEntranceOrEndLevel(s32 b) {
         if (destinationNumber != 0xff) {
             data_02088bdc.mCourseIndex = destinationNumber - 1;
         }
-        func_ov000_020a189c(0);
+        RequestFadeOutByFlags(0);
         return;
     }
     s32 savedItemIndex = data_02085a94;
@@ -5792,12 +5792,11 @@ BOOL SlotPlayer::AdvancePlaceAtEntrance(s32 flag) {
             data_0208b098[slot] &= ~6;
             gScreenTransitionHolder.mScreenTransition.mLevelFlags[slot] |=
                 SCREEN_TRANSITION_LEVEL_FLAG_FADE_OUT_BUSY | SCREEN_TRANSITION_LEVEL_FLAG_FADE_OUT_REQUESTED;
-            data_ov000_020ca88c |= (u8) (1 << slot);
+            gFadeOutRequestedSlotBits |= (u8) (1 << slot);
             {
                 slotValue = GetSlotSeqId(slot);
                 if (isCurrentSlot != 0) {
-                    if (((data_ov000_020ca8b4 + 0xfff) >> 12) != 0 && slotValue < 0x70 &&
-                        slotValue != gRememberedSeqId) {
+                    if (((gTimeRemaining + 0xfff) >> 12) != 0 && slotValue < 0x70 && slotValue != gRememberedSeqId) {
                         StopSeqIfNoRequestAndSetLoadPending(30);
                     }
                 }
@@ -5901,7 +5900,7 @@ BOOL SlotPlayer::AdvancePlaceAtEntrance(s32 flag) {
                         SCREEN_TRANSITION_LEVEL_FLAG_FADE_IN_BUSY | SCREEN_TRANSITION_LEVEL_FLAG_FADE_IN_REQUESTED;
                     slotBit = 1 << slot;
                     *flagsPtr &= ~8;
-                    data_ov000_020ca88c &= ~slotBit;
+                    gFadeOutRequestedSlotBits &= ~slotBit;
                     if (isCurrentSlot != 0) {
                         isUnblocked = 1;
                         if (func_ov010_0211870c_inline2(gLinkSessionKind)) {
@@ -5910,7 +5909,7 @@ BOOL SlotPlayer::AdvancePlaceAtEntrance(s32 flag) {
                             }
                         }
                         if (isUnblocked != 0) {
-                            if (((data_ov000_020ca8b4 + 0xfff) >> 12) != 0) {
+                            if (((gTimeRemaining + 0xfff) >> 12) != 0) {
                                 SetAndMovePlayerVolume(0x7f, 1);
                                 if (mUnk_b68 == 0) {
                                     StartSeqRememberingId(GetSlotSeqId(slot));
@@ -17227,7 +17226,7 @@ static inline BOOL func_ov010_020ff75c_inline2(void) {
 }
 
 BOOL SlotPlayer::TryStartTimeUp() {
-    if (((data_ov000_020ca8b4 + 0xfff) >> 12) == 0) {
+    if (((gTimeRemaining + 0xfff) >> 12) == 0) {
         if (!func_ov010_020ff75c_inline1(this)) {
             if (func_ov010_020ff75c_inline2()) {
                 SetActionFunc(func_ov010_0211b408_inline(), 0);

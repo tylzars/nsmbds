@@ -386,7 +386,7 @@ void ChildBlock::ProcessPendingChoiceAndCode() {
     if (mKind != 3) {
         return;
     }
-    if (mPendingChoice != 0 && data_ov000_020ca8a8 != 0) {
+    if (mPendingChoice != 0 && gMenuChoiceAccepted != 0) {
         if (mPendingChoice == 1) {
             data_02088bdc.mProgressFlags |= SLOT_SAVE_PROGRESS_FLAG_CHILD_BLOCK_FIRST;
             data_02088bdc.mFirstLowBitTotal -= 20;
@@ -412,22 +412,22 @@ void ChildBlock::ProcessPendingChoiceAndCode() {
         return;
     }
     if (mPendingCode == 1) {
-        func_ov000_020a1470(0, 0);
+        OpenMenuPageAndWriteNumber(0, 0);
         mPendingCode = 0;
     } else if (mPendingCode == 2) {
-        func_ov000_020a1470(0, 1);
+        OpenMenuPageAndWriteNumber(0, 1);
         mPendingChoice = 1;
         mPendingCode = 0;
     } else if (mPendingCode == 3) {
-        func_ov000_020a1470(1, 1);
+        OpenMenuPageAndWriteNumber(1, 1);
         mPendingChoice = 2;
         mPendingCode = 0;
     } else if (mPendingCode == 4) {
-        func_ov000_020a1470(2, 1);
+        OpenMenuPageAndWriteNumber(2, 1);
         mPendingChoice = 3;
         mPendingCode = 0;
     } else if (mPendingCode == 5) {
-        func_ov000_020a1470(3, 1);
+        OpenMenuPageAndWriteNumber(3, 1);
         mPendingChoice = 4;
         mPendingCode = 0;
     }
@@ -529,7 +529,7 @@ BOOL ChildBlock::AdvanceNoContacts() {
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
         mIsAlternateImage = TRUE;
-        mBoundsRecord.mUnk_10 = NULL;
+        mBoundsRecord.mTopContactFunc = NULL;
         mBoundsRecord.mUndersideContactFunc = NULL;
         mBounds.InitFromRecord(this, &mBoundsRecord, 0, 0, &mBoundsScale);
     }
@@ -607,7 +607,7 @@ s32 ChildBlock::TryInitOnCreate() {
     mBoundsScale.x = mScale.x;
     mBoundsScale.y = mScale.y;
     mBoundsScale.z = mScale.z;
-    mBoundsRecord.mUnk_10 = RecordContactSlotAndStrikeObject;
+    mBoundsRecord.mTopContactFunc = RecordContactSlotAndStrikeObject;
     mBoundsRecord.mUndersideContactFunc = (Unk020abcfcFn) RecordStrikerSlotAndStartBump;
     mBoundsRecord.mSideContactFunc = NULL;
     if (mKind == 0) {

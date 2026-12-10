@@ -47,7 +47,7 @@ void func_ov054_0215e444(void) {
 }
 
 void func_ov054_0215e3a4(void) {
-    func_ov000_020a2eec();
+    NopCourseScene();
     func_0200dee0((u8 *) data_0208b168[13], 0);
     ReleaseAllSlotFiles(gAlternateFileSlots, 0x80);
     if ((u8) (data_02085a20 & 2) != 0) {

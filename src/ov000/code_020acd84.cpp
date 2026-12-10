@@ -1806,7 +1806,7 @@ void TileMapView::CycleThemeTileImages() {
     u8 y;
 
     r6 = gCurrentSlot;
-    if (data_ov000_020ca870 != 0) {
+    if (gMenuOpen != 0) {
         return;
     }
     func_ov000_020b8184();
@@ -5623,7 +5623,7 @@ void TileMapView::ApplyPendingScreenChanges() {
         p->MovePlayerToRegionPart(c);
     }
     if (data_ov000_020cac7c != 0 && (u8) (data_ov000_020ca850 & 4) == 0 && (data_ov000_020ca8c0 & 3) == 0 &&
-        data_ov000_020ca870 == 0) {
+        gMenuOpen == 0) {
         (p->*data_ov000_020cae80[data_ov000_020cac7c - 1])();
     }
     if (data_ov000_020cac6c != 0) {
@@ -6311,7 +6311,7 @@ BOOL TileMapView::UpdateStuckWatch() {
             unchangedCount++;
         } else {
             p->mLastLeftBoundOverrides[slotIndex] = boundOverride;
-            p->mTimeRemainingAtLastChange[slotIndex] = (data_ov000_020ca8b4 + 0xfff) >> 12;
+            p->mTimeRemainingAtLastChange[slotIndex] = (gTimeRemaining + 0xfff) >> 12;
         }
     }
     if (gStuckWatchMode == 2) {
@@ -6320,14 +6320,14 @@ BOOL TileMapView::UpdateStuckWatch() {
             unchangedCount++;
         } else {
             p->mLastBottomBoundOverrides[slotIndex] = boundOverride;
-            p->mTimeRemainingAtLastChange[slotIndex] = (data_ov000_020ca8b4 + 0xfff) >> 12;
+            p->mTimeRemainingAtLastChange[slotIndex] = (gTimeRemaining + 0xfff) >> 12;
         }
     }
     if (unchangedCount != 0) {
-        if (p->mTimeRemainingAtLastChange[slotIndex] - ((data_ov000_020ca8b4 + 0xfff) >> 12) >= 0x28) {
+        if (p->mTimeRemainingAtLastChange[slotIndex] - ((gTimeRemaining + 0xfff) >> 12) >= 0x28) {
             p->mLastLeftBoundOverrides[slotIndex] = 0;
             p->mLastBottomBoundOverrides[slotIndex] = 0;
-            p->mTimeRemainingAtLastChange[slotIndex] = (data_ov000_020ca8b4 + 0xfff) >> 12;
+            p->mTimeRemainingAtLastChange[slotIndex] = (gTimeRemaining + 0xfff) >> 12;
             return TRUE;
         }
     }

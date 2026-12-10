@@ -50,7 +50,7 @@ FingerTarget::FingerTarget() {
 }
 
 FingerTarget::~FingerTarget() {
-    data_ov000_020ca874 = 0;
+    gFingerTargetActive = 0;
 }
 
 s32 FingerTarget::TryCreateModelsOrLocateTexture() {
@@ -66,9 +66,9 @@ s32 FingerTarget::TryInitOnCreate() {
     mTargetVelocity.x = gFingerTargetVelocityX[mFacing];
     mVerticalAcceleration = 0;
     mVerticalTarget = 0;
-    data_ov000_020ca918.x = mPos.x;
-    data_ov000_020ca918.y = mPos.y;
-    data_ov000_020ca918.z = mPos.z;
+    gFingerTargetPos.x = mPos.x;
+    gFingerTargetPos.y = mPos.y;
+    gFingerTargetPos.z = mPos.z;
     mCollider.SetupCollider(this, &gFingerTargetColliderParams, 0);
     mCollider.AddToColliderList();
     mBoundsOffset.mX = 0;
@@ -98,10 +98,10 @@ BOOL FingerTarget::AdvanceNormalState() {
     AdvancePositionByAngle();
     AdvanceCurrentFuncOrDefault(0);
     RequestEndIfOutOfBounds(0);
-    data_ov000_020ca918.x = mPos.x;
-    data_ov000_020ca918.y = mPos.y;
-    data_ov000_020ca918.z = mPos.z;
-    data_ov000_020ca874 = 1;
+    gFingerTargetPos.x = mPos.x;
+    gFingerTargetPos.y = mPos.y;
+    gFingerTargetPos.z = mPos.z;
+    gFingerTargetActive = 1;
     return TRUE;
 }
 

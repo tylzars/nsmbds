@@ -177,7 +177,7 @@ u32 TileContact::RefreshTopContactFlags(u32 b) {
                     break;
             }
             if (!(e & 0x200)) {
-                g = (this->*data_ov000_020cabec)(e, 0);
+                g = (this->*gFindTopContactsFunc)(e, 0);
                 if (g != 0) {
                     c = (c & ~TILE_CONTACT_TOP_MASK) | g;
                 }

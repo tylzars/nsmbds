@@ -110,7 +110,7 @@ s32 TimedBump::TryInitOnCreate() {
             mBoundsScale.x = mScale.x;
             mBoundsScale.y = mScale.y;
             mBoundsScale.z = mScale.z;
-            mBoundsRecord.mUnk_10 = RecordContactSlotAndStrikeObject;
+            mBoundsRecord.mTopContactFunc = RecordContactSlotAndStrikeObject;
             mBoundsRecord.mUndersideContactFunc = (Unk020abcfcFn) RecordStrikerSlotAndStartBump;
             mBoundsRecord.mSideContactFunc = 0;
             mBoundsRecord.mLeft = -0x8000;

@@ -14,7 +14,7 @@ struct BoundsRecord {
     /* 04 */ s32 mTop;
     /* 08 */ s32 mRight;
     /* 0c */ s32 mBottom;
-    /* 10 */ void *mUnk_10;
+    /* 10 */ void *mTopContactFunc;
     /* 14 */ Unk020abcfcFn mUndersideContactFunc;
     /* 18 */ Unk020abcfcFn mSideContactFunc;
 };
@@ -38,18 +38,18 @@ struct Bounds {
     void RemoveFromList();
     void AddToList();
     void SetBoundsFromRecord(const BoundsRecord *a, Vector *b);
-    void func_ov000_020ab560(PlaneVector *a, PlaneVector *b, PlaneVector *c);
-    void func_ov000_020ab6bc(s32 a, s32 b, s32 c, s32 d, Vector *e);
+    void SetLocalBoundsFromVectors(PlaneVector *a, PlaneVector *b, PlaneVector *c);
+    void SetLocalBoundsFromInts(s32 a, s32 b, s32 c, s32 d, Vector *e);
     void InitFromRecord(ReactiveObject *a, BoundsRecord *b, u32 c, u8 d, Vector *e);
     void InitWithBounds(ReactiveObject *a, s32 b, s32 c, s32 d, s32 e, void *f, Unk020abcfcFn g, Unk020abcfcFn h, u32 i,
                         u8 j, Vector *k);
-    void func_ov000_020ab898();
+    void ClearLinks();
 
     /* 00 */ ReactiveObject *mOwner;
     /* 04 */ Bounds *mNext;
     /* 08 */ Bounds *mPrev;
     /* 0c */ TileContact *mAttachedContacts[3];
-    /* 18 */ void *mUnk_18;
+    /* 18 */ void *mTopContactFunc;
     /* 1c */ Unk020abcfcFn mUndersideContactFunc;
     /* 20 */ Unk020abcfcFn mSideContactFunc;
     /* 24 */ PlaneVector mTopLeft;
@@ -71,4 +71,4 @@ struct Unk020abcfcF {
     /* 08 */ u32 mUnk_08;
 };
 
-extern Bounds *data_ov000_020cabe8;
+extern Bounds *gBoundsListHead;

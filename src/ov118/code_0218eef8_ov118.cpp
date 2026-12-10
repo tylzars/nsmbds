@@ -169,7 +169,7 @@ void DippingSurface::UpdateSegmentRise() {
         }
         PlaneVector v6 = top;
         PlaneVector v7 = bottom;
-        segment->mBounds.func_ov000_020ab560(&v6, &v7, 0);
+        segment->mBounds.SetLocalBoundsFromVectors(&v6, &v7, 0);
         segment++;
     } while (segment < segmentsEnd);
 }
@@ -275,7 +275,7 @@ void DippingSurface::LowerSegmentsToDips() {
                         {
                             PlaneVector v9 = v3;
                             PlaneVector v10 = v4;
-                            segment->mBounds.func_ov000_020ab560(&v9, &v10, 0);
+                            segment->mBounds.SetLocalBoundsFromVectors(&v9, &v10, 0);
                         }
                         segment->mRiseSpeed = 0x200;
                         segment->mTimer = 0x60;

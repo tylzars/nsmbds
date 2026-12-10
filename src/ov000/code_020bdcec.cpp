@@ -661,10 +661,10 @@ u32 SubScreenPanel::ComputePackedDigits(u32 b) {
 
     v1 = 0;
     for (i = 0, k = 7; i < 7; i++, k--) {
-        if (b >= data_ov000_020ca134[i]) {
+        if (b >= gDecimalPlaceValues[i]) {
             reg_CP_DIVCNT = 0;
             reg_CP_DIV_NUMER_L = b;
-            reg_CP_DIV_DENOM = data_ov000_020ca134[i];
+            reg_CP_DIV_DENOM = gDecimalPlaceValues[i];
             while ((reg_CP_DIVCNT & 0x8000) != 0) {
             }
             v1 |= reg_CP_DIV_RESULT_L << (k * 4);
@@ -680,7 +680,7 @@ u8 SubScreenPanel::ComputeDigitCount(u32 b) {
 
     v1 = 1;
     for (i = 6; i >= 0; i--) {
-        if (b < data_ov000_020ca134[i]) {
+        if (b < gDecimalPlaceValues[i]) {
             return v1;
         }
         v1++;
@@ -1159,13 +1159,13 @@ void SubScreenPanel::DrawProgressBar(s32 b, s32 c) {
 
     if (gCurrentSlot == 0) {
         for (i = 0; i < 2; i++) {
-            if (data_ov000_020ca870 == 1 || IsDeathStarted(i) != 1 || (data_02088bd4 & 4) == 0) {
+            if (gMenuOpen == 1 || IsDeathStarted(i) != 1 || (data_02088bd4 & 4) == 0) {
                 DrawPlayerProgressMarker(i, b, c);
             }
         }
     } else {
         for (i = 1; i >= 0; i--) {
-            if (data_ov000_020ca870 == 1 || IsDeathStarted(i) != 1 || (data_02088bd4 & 4) == 0) {
+            if (gMenuOpen == 1 || IsDeathStarted(i) != 1 || (data_02088bd4 & 4) == 0) {
                 DrawPlayerProgressMarker(i, b, c);
             }
         }

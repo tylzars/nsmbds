@@ -8,20 +8,20 @@ class CourseScene;
 struct OamSourceEntry;
 
 struct Unk020c6d44 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
+    /* 00 */ s32 mPanelKind;
+    /* 04 */ s32 mUsesChoiceIndex;
 };
 
 typedef void (CourseScene::*Unk020a1d3cFn)();
 
-extern Unk020c6d44 data_ov000_020c6d44[];
-extern Unk020c6d44 data_ov000_020c6e0c[];
+extern Unk020c6d44 gLinkPausePanelByPage[];
+extern Unk020c6d44 gPausePanelByPage[];
 extern OamSourceEntry *data_ov000_020c6db4[];
-extern Unk020a1d3cFn data_ov000_020ca948[];
-extern Unk020a1d3cFn data_ov000_020ca968[];
-extern Vector data_ov000_020ca918;
-extern u16 data_ov000_020ca8b0;
-extern u8 data_ov000_020ca874;
+extern Unk020a1d3cFn gCourseSceneAdvanceHandlers[];
+extern Unk020a1d3cFn gCourseSceneDrawHandlers[];
+extern Vector gFingerTargetPos;
+extern u16 gFingerBlockedBits;
+extern u8 gFingerTargetActive;
 
 void DrawProjectilePool(void);
 void DrawModelProjectilePool(void);
@@ -37,7 +37,7 @@ void RefreshPathOffsetsAndTotal(void);
 }
 void UnloadEntryArchiveSlot(void);
 
-void func_ov000_020a2eec(void);
+void NopCourseScene(void);
 void func_ov000_020a3114(void);
 void InitMainScreenVram(void);
 CourseScene *CreateCourseScene(void);

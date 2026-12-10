@@ -65,17 +65,17 @@ public:
 };
 
 void CreateLinesCanvasForMenuPage(void);
-void RequestFadeOutAndEnableSubScreen(s32 a, u32 b);
-void func_ov000_020a189c(u32 a);
+void RequestFadeOutAndEnableSubScreen(s32 objectId, u32 objectArgument);
+void RequestFadeOutByFlags(u32 flags);
 void StartScrollGrow(void);
 void ShutDownConnection(void);
 void RunMessageScreen(void);
 
 extern s32 gCurrentLayoutId;
 extern u8 gMenuPage;
-extern u8 data_ov000_020ca8a0;
-extern u8 data_ov000_020ca89c;
-extern u8 data_ov000_020ca8a8;
+extern u8 gMenuCursorRow;
+extern u8 gMenuChoiceIndex;
+extern u8 gMenuChoiceAccepted;
 extern u8 data_ov000_020ca884;
 extern u8 data_ov000_020ca890;
-extern u8 data_ov000_020ca8ac;
+extern u8 gMenuSecondRowEnabled;

@@ -16,12 +16,12 @@ void UpdateShakes(void);
 u8 GetGoalCount(void);
 class TileMapView;
 struct Unk02015258;
-Unk02015258 *CreateLinesCanvasIfLayoutChanged(s32 a, s32 b, void *c);
+Unk02015258 *CreateLinesCanvasIfLayoutChanged(s32 layoutId, s32 useOptionsLayout, void *messages);
 
 extern ScreenTransitionHolder gScreenTransitionHolder;
 extern u8 data_ov000_020ca898;
 extern u8 data_ov000_020ca880;
 struct Unk02022cb4;
-extern Unk02022cb4 *data_ov000_020ca8cc;
+extern Unk02022cb4 *gMessageFile;
 extern u32 data_ov000_020ca8e0[];
 extern u32 data_ov000_020ca8c4;

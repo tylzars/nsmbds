@@ -563,7 +563,7 @@ s32 ScrollingQuadGrid::DrawObject() {
             func_ov000_020a04c0(&v1, 0, 1);
         }
     }
-    if ((!(u8) (data_ov000_020ca850 & 4) && data_ov000_020ca870 == 0) || (u8) (data_ov000_020ca880 & 8)) {
+    if ((!(u8) (data_ov000_020ca850 & 4) && gMenuOpen == 0) || (u8) (data_ov000_020ca880 & 8)) {
         AdvanceScroll();
     }
     G3_LoadMtx43(&data_02085b20);

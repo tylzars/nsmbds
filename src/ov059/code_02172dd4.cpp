@@ -230,7 +230,7 @@ BOOL BellowsCorkParent::AdvanceNormalState() {
         v2.mY = v1 + 0x10000;
         PlaneVector v4 = v2;
         PlaneVector v5 = v3;
-        mBounds.func_ov000_020ab560(&v4, &v5, 0);
+        mBounds.SetLocalBoundsFromVectors(&v4, &v5, 0);
     }
     mBounds.RefreshBounds();
     return TRUE;

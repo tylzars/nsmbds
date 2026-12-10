@@ -197,8 +197,8 @@ _ZN14ColliderObjectC2Ev kind:function(arm,size=0x60) addr:0x020a127c
 _ZN11CourseSceneD1Ev kind:function(arm,size=0x94) addr:0x020a12dc weak
 _ZN11CourseSceneD0Ev kind:function(arm,size=0x9c) addr:0x020a1370 weak
 _Z19func_ov000_020a140cv kind:function(arm,size=0x64) addr:0x020a140c
-_Z19func_ov000_020a1470jj kind:function(arm,size=0xac) addr:0x020a1470
-_Z19func_ov000_020a151cPvii kind:function(arm,size=0x64) addr:0x020a151c
+_Z26OpenMenuPageAndWriteNumberjj kind:function(arm,size=0xac) addr:0x020a1470
+_Z21DrawChoicePanelByKindPvii kind:function(arm,size=0x64) addr:0x020a151c
 _Z28CreateLinesCanvasForMenuPagev kind:function(arm,size=0xbc) addr:0x020a1580
 _Z32CreateLinesCanvasIfLayoutChangediiPv kind:function(arm,size=0x6c) addr:0x020a163c
 _Z22UploadExtendedPalettesh kind:function(arm,size=0x48) addr:0x020a16a8
@@ -206,7 +206,7 @@ _Z19func_ov000_020a16f0v kind:function(arm,size=0x40) addr:0x020a16f0
 _Z28RestoreFramePaletteVramStatev kind:function(arm,size=0x28) addr:0x020a1730
 _Z31RunCallbacksAndSavePaletteStatev kind:function(arm,size=0xe4) addr:0x020a1758
 _Z32RequestFadeOutAndEnableSubScreenij kind:function(arm,size=0x60) addr:0x020a183c
-_Z19func_ov000_020a189cj kind:function(arm,size=0x180) addr:0x020a189c
+_Z21RequestFadeOutByFlagsj kind:function(arm,size=0x180) addr:0x020a189c
 _ZN11CourseScene21AdvanceCourseEndStateEv kind:function(arm,size=0x320) addr:0x020a1a1c
 _ZN11CourseScene21AdvancePauseMenuStateEv kind:function(arm,size=0x870) addr:0x020a1d3c
 _ZN11CourseScene18AdvanceActiveStateEv kind:function(arm,size=0x678) addr:0x020a25ac
@@ -216,7 +216,7 @@ _ZN11CourseScene13DrawPauseMenuEv kind:function(arm,size=0x160) addr:0x020a2ce8
 _ZN11CourseScene15NopStateHandlerEv kind:function(arm,size=0x4) addr:0x020a2e48
 _ZN11CourseScene10DrawObjectEv kind:function(arm,size=0x9c) addr:0x020a2e4c
 _ZN11CourseScene18NotifyEndRequestedEv kind:function(arm,size=0x4) addr:0x020a2ee8
-_Z19func_ov000_020a2eecv kind:function(arm,size=0x4) addr:0x020a2eec
+_Z14NopCourseScenev kind:function(arm,size=0x4) addr:0x020a2eec
 _ZN11CourseScene7ReleaseEv kind:function(arm,size=0x204) addr:0x020a2ef0
 _ZN11CourseScene30TryCreateModelsOrLocateTextureEv kind:function(arm,size=0x20) addr:0x020a30f4
 _Z19func_ov000_020a3114v kind:function(arm,size=0x54) addr:0x020a3114
@@ -378,11 +378,11 @@ _ZN6Bounds13RefreshBoundsEv kind:function(arm,size=0x84) addr:0x020ab2cc
 _ZN6Bounds14RemoveFromListEv kind:function(arm,size=0x64) addr:0x020ab350
 _ZN6Bounds9AddToListEv kind:function(arm,size=0x58) addr:0x020ab3b4
 _ZN6Bounds19SetBoundsFromRecordEPK12BoundsRecordP6Vector kind:function(arm,size=0x154) addr:0x020ab40c
-_ZN6Bounds19func_ov000_020ab560EP11PlaneVectorS1_S1_ kind:function(arm,size=0x15c) addr:0x020ab560
-_ZN6Bounds19func_ov000_020ab6bcEiiiiP6Vector kind:function(arm,size=0xfc) addr:0x020ab6bc
+_ZN6Bounds25SetLocalBoundsFromVectorsEP11PlaneVectorS1_S1_ kind:function(arm,size=0x15c) addr:0x020ab560
+_ZN6Bounds22SetLocalBoundsFromIntsEiiiiP6Vector kind:function(arm,size=0xfc) addr:0x020ab6bc
 _ZN6Bounds14InitFromRecordEP14ReactiveObjectP12BoundsRecordjhP6Vector kind:function(arm,size=0x64) addr:0x020ab7b8
 _ZN6Bounds14InitWithBoundsEP14ReactiveObjectiiiiPvPFvS2_S2_ES4_jhP6Vector kind:function(arm,size=0x7c) addr:0x020ab81c
-_ZN6Bounds19func_ov000_020ab898Ev kind:function(arm,size=0x20) addr:0x020ab898
+_ZN6Bounds10ClearLinksEv kind:function(arm,size=0x20) addr:0x020ab898
 _ZN6BoundsD1Ev kind:function(arm,size=0x30) addr:0x020ab8b8
 _ZN6BoundsC1Ev kind:function(arm,size=0x30) addr:0x020ab8e8
 _Z32IsPointInsideAnyBoundsWithFilteriij kind:function(arm,size=0x94) addr:0x020ab918
@@ -799,8 +799,8 @@ data_ov000_020c529c kind:data(word[1630]) addr:0x020c529c
 data_ov000_020c6c14 kind:data(any) addr:0x020c6c14
 data_ov000_020c6c20 kind:data(any) addr:0x020c6c20
 _ZTV14ColliderObject kind:data(word[22]) addr:0x020c6c84
-data_ov000_020c6cdc kind:data(any) addr:0x020c6cdc
-data_ov000_020c6ce0 kind:data(any) addr:0x020c6ce0
+gLinkLoadEntryIds kind:data(any) addr:0x020c6cdc
+gLinkMenuLayoutIds kind:data(any) addr:0x020c6ce0
 @4751 kind:data(any) addr:0x020c6ce8 local
 @4753 kind:data(any) addr:0x020c6cf0 local
 @4755 kind:data(any) addr:0x020c6cf8 local
@@ -810,15 +810,15 @@ data_ov000_020c6ce0 kind:data(any) addr:0x020c6ce0
 @4747 kind:data(any) addr:0x020c6d18 local
 @4749 kind:data(any) addr:0x020c6d20 local
 data_ov000_020c6d28 kind:data(any) addr:0x020c6d28
-data_ov000_020c6d30 kind:data(any) addr:0x020c6d30
-data_ov000_020c6d38 kind:data(any) addr:0x020c6d38
-data_ov000_020c6d44 kind:data(any) addr:0x020c6d44
-data_ov000_020c6d54 kind:data(any) addr:0x020c6d54
-data_ov000_020c6d74 kind:data(any) addr:0x020c6d74
+gCommonLoadEntryIds kind:data(any) addr:0x020c6d30
+gNonLinkLoadEntryIds kind:data(any) addr:0x020c6d38
+gLinkPausePanelByPage kind:data(any) addr:0x020c6d44
+gExtendedPaletteFileIds kind:data(any) addr:0x020c6d54
+gMenuLayoutIds kind:data(any) addr:0x020c6d74
 data_ov000_020c6d94 kind:data(any) addr:0x020c6d94
 data_ov000_020c6db4 kind:data(any) addr:0x020c6db4
-data_ov000_020c6ddc kind:data(any) addr:0x020c6ddc
-data_ov000_020c6e0c kind:data(any) addr:0x020c6e0c
+gScaleLevelParams kind:data(any) addr:0x020c6ddc
+gPausePanelByPage kind:data(any) addr:0x020c6e0c
 _ZTV11CourseScene kind:data(word[20]) addr:0x020c6e5c
 _ZTV13CameraProcess kind:data(word[20]) addr:0x020c6eac
 data_ov000_020c6efc kind:data(any) addr:0x020c6efc
@@ -1219,7 +1219,7 @@ data_ov000_020ca104 kind:data(any) addr:0x020ca104
 @3910 kind:data(any) addr:0x020ca11c local
 _ZTV18UnkStruct_020c0e18 kind:data(word[4]) addr:0x020ca124
 data_ov000_020ca12c kind:data(any) addr:0x020ca12c
-data_ov000_020ca134 kind:data(any) addr:0x020ca134
+gDecimalPlaceValues kind:data(any) addr:0x020ca134
 data_ov000_020ca150 kind:data(any) addr:0x020ca150
 data_ov000_020ca180 kind:data(any) addr:0x020ca180
 data_ov000_020ca1b0 kind:data(word[24]) addr:0x020ca1b0
@@ -1270,44 +1270,44 @@ data_ov000_020ca860 kind:bss addr:0x020ca860
 data_ov000_020ca864 kind:bss addr:0x020ca864
 data_ov000_020ca868 kind:bss(size=0x4) addr:0x020ca868
 data_ov000_020ca86c kind:bss(size=0x1) addr:0x020ca86c
-data_ov000_020ca870 kind:bss(size=0x1) addr:0x020ca870
-data_ov000_020ca874 kind:bss(size=0x1) addr:0x020ca874
+gMenuOpen kind:bss(size=0x1) addr:0x020ca870
+gFingerTargetActive kind:bss(size=0x1) addr:0x020ca874
 data_ov000_020ca878 kind:bss(size=0x1) addr:0x020ca878
 data_ov000_020ca87c kind:bss(size=0x1) addr:0x020ca87c
 data_ov000_020ca880 kind:bss(size=0x1) addr:0x020ca880
 data_ov000_020ca884 kind:bss(size=0x1) addr:0x020ca884
 data_ov000_020ca888 kind:bss(size=0x1) addr:0x020ca888
-data_ov000_020ca88c kind:bss(size=0x1) addr:0x020ca88c
+gFadeOutRequestedSlotBits kind:bss(size=0x1) addr:0x020ca88c
 data_ov000_020ca890 kind:bss(size=0x1) addr:0x020ca890
 data_ov000_020ca894 kind:bss(size=0x1) addr:0x020ca894
 data_ov000_020ca898 kind:bss(size=0x1) addr:0x020ca898
-data_ov000_020ca89c kind:bss(size=0x1) addr:0x020ca89c
-data_ov000_020ca8a0 kind:bss(size=0x1) addr:0x020ca8a0
+gMenuChoiceIndex kind:bss(size=0x1) addr:0x020ca89c
+gMenuCursorRow kind:bss(size=0x1) addr:0x020ca8a0
 gMenuPage kind:bss(size=0x1) addr:0x020ca8a4
-data_ov000_020ca8a8 kind:bss(size=0x1) addr:0x020ca8a8
-data_ov000_020ca8ac kind:bss(size=0x1) addr:0x020ca8ac
-data_ov000_020ca8b0 kind:bss(size=0x2) addr:0x020ca8b0
-data_ov000_020ca8b4 kind:bss addr:0x020ca8b4
-data_ov000_020ca8b8 kind:bss addr:0x020ca8b8
-data_ov000_020ca8bc kind:bss addr:0x020ca8bc
+gMenuChoiceAccepted kind:bss(size=0x1) addr:0x020ca8a8
+gMenuSecondRowEnabled kind:bss(size=0x1) addr:0x020ca8ac
+gFingerBlockedBits kind:bss(size=0x2) addr:0x020ca8b0
+gTimeRemaining kind:bss addr:0x020ca8b4
+gSceneDriver kind:bss addr:0x020ca8b8
+gPosXClampLimit kind:bss addr:0x020ca8bc
 data_ov000_020ca8c0 kind:bss addr:0x020ca8c0
 data_ov000_020ca8c4 kind:bss addr:0x020ca8c4
 gCurrentLayoutId kind:bss addr:0x020ca8c8
-data_ov000_020ca8cc kind:bss addr:0x020ca8cc
+gMessageFile kind:bss addr:0x020ca8cc
 data_ov000_020ca8d0 kind:bss addr:0x020ca8d0
 data_ov000_020ca8d4 kind:bss addr:0x020ca8d4
-data_ov000_020ca8d8 kind:bss addr:0x020ca8d8
+gSavedFramePlttVramState kind:bss addr:0x020ca8d8
 data_ov000_020ca8e0 kind:bss addr:0x020ca8e0
 @4738 kind:bss addr:0x020ca8e8 local
 gStartEntrySetup kind:bss addr:0x020ca8f4
 @4740 kind:bss addr:0x020ca900 local
 @4741 kind:bss addr:0x020ca90c local
-data_ov000_020ca918 kind:bss addr:0x020ca918
-data_ov000_020ca928 kind:bss addr:0x020ca928
-data_ov000_020ca948 kind:bss addr:0x020ca948
-data_ov000_020ca968 kind:bss addr:0x020ca968
+gFingerTargetPos kind:bss addr:0x020ca918
+gSlotEntryPositions kind:bss addr:0x020ca928
+gCourseSceneAdvanceHandlers kind:bss addr:0x020ca948
+gCourseSceneDrawHandlers kind:bss addr:0x020ca968
 data_ov000_020ca988 kind:bss addr:0x020ca988
-data_ov000_020ca9b0 kind:bss(size=0x78) addr:0x020ca9b0
+gChoicePanel kind:bss(size=0x78) addr:0x020ca9b0
 gArchiveHeap kind:bss(size=0x2) addr:0x020caa28
 gMaterialAmbient kind:bss(size=0x2) addr:0x020caa2c
 gMaterialDiffuse kind:bss(size=0x2) addr:0x020caa30
@@ -1328,16 +1328,16 @@ data_ov000_020cab18 kind:bss addr:0x020cab18
 data_ov000_020cab1c kind:bss addr:0x020cab1c
 data_ov000_020cab3c kind:bss addr:0x020cab3c
 data_ov000_020cab5c kind:bss(size=0x88) addr:0x020cab5c
-data_ov000_020cabe4 kind:bss addr:0x020cabe4
-data_ov000_020cabe8 kind:bss addr:0x020cabe8
-data_ov000_020cabec kind:bss addr:0x020cabec
-data_ov000_020cabf4 kind:bss addr:0x020cabf4
-data_ov000_020cabfc kind:bss addr:0x020cabfc
-data_ov000_020cac04 kind:bss addr:0x020cac04
-data_ov000_020cac0c kind:bss addr:0x020cac0c
-data_ov000_020cac24 kind:bss addr:0x020cac24
-data_ov000_020cac3c kind:bss addr:0x020cac3c
-data_ov000_020cac54 kind:bss(size=0x18) addr:0x020cac54
+gBoundsListTail kind:bss addr:0x020cabe4
+gBoundsListHead kind:bss addr:0x020cabe8
+gFindTopContactsFunc kind:bss addr:0x020cabec
+gFindSideContactsInBoundsFunc kind:bss addr:0x020cabf4
+gFindSideContactsFunc kind:bss addr:0x020cabfc
+gFindUndersideContactsFunc kind:bss addr:0x020cac04
+gFindTopContactsFuncs kind:bss addr:0x020cac0c
+gFindSideContactsFuncs kind:bss addr:0x020cac24
+gFindUndersideContactsFuncs kind:bss addr:0x020cac3c
+gFindSideContactsInBoundsFuncs kind:bss(size=0x18) addr:0x020cac54
 data_ov000_020cac6c kind:bss(size=0x1) addr:0x020cac6c
 data_ov000_020cac70 kind:bss(size=0x1) addr:0x020cac70
 data_ov000_020cac74 kind:bss(size=0x1) addr:0x020cac74

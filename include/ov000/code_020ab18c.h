@@ -5,8 +5,8 @@
 struct Bounds;
 class TileContact;
 
-BOOL IsPointInsideAnyBoundsWithFilter(s32 a, s32 b, u32 c);
-BOOL TryAddToParentLists(TileContact *a);
-void ClearAttachCandidates(TileContact *a);
+BOOL IsPointInsideAnyBoundsWithFilter(s32 pointX, s32 pointY, u32 depthFilter);
+BOOL TryAddToParentLists(TileContact *contact);
+void ClearAttachCandidates(TileContact *contact);
 
-extern Bounds *data_ov000_020cabe4;
+extern Bounds *gBoundsListTail;

@@ -942,7 +942,7 @@ s32 Gorem::TryInitOnCreate() {
     mHeadBoundsRecord.mTop = (s32) (((s64) v3 * 0x10000 + 0x800) >> 12) + 0x10000;
     mHeadBoundsRecord.mRight = 0x8000;
     mHeadBoundsRecord.mBottom = 0x10000;
-    mHeadBoundsRecord.mUnk_10 = RequestRemoveHeadOnContact;
+    mHeadBoundsRecord.mTopContactFunc = RequestRemoveHeadOnContact;
     mHeadBoundsRecord.mUndersideContactFunc = 0;
     mHeadBoundsRecord.mSideContactFunc = (Unk020abcfcFn) RequestRemoveAllHeadsOnContact;
     mHeadBounds.InitFromRecord(this, &mHeadBoundsRecord, 0, 0, &mScale);

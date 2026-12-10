@@ -115,7 +115,7 @@ void SubScreen::AdvanceSubScreen() {
     s32 slot;
 
     for (slot = 0; slot < func_020bd6b4_inline2(); slot++) {
-        if (data_ov000_020ca870 == 0) {
+        if (gMenuOpen == 0) {
             (this->*v1[gSubScreenStateBySlot[slot]])(slot);
         } else if (gSubScreenStateBySlot[slot] != 0) {
             (this->*v2[gSubScreenStateBySlot[slot] - 1])(slot);
@@ -124,9 +124,9 @@ void SubScreen::AdvanceSubScreen() {
     }
 }
 
-// The early return does not run: the only table entry that calls this is used when data_ov000_020ca870 is 0.
+// The early return does not run: the only table entry that calls this is used when gMenuOpen is 0.
 void SubScreen::AdvanceButtonStateUnlessZero(s32 slot) {
-    if (data_ov000_020ca870 != 0 && mPanel.mButtonState[slot] == 0) {
+    if (gMenuOpen != 0 && mPanel.mButtonState[slot] == 0) {
         return;
     }
     mPanel.AdvanceButtonState(slot);

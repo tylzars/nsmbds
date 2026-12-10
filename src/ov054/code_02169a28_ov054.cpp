@@ -783,7 +783,7 @@ void Block::SetupObjectForm() {
     mBoundsScale.x = 0x1000;
     mBoundsScale.y = 0x1000;
     mBoundsScale.z = 0x1000;
-    mBoundsRecord.mUnk_10 = gBlockTopCallbackByOrientation[mIsUpsideDown];
+    mBoundsRecord.mTopContactFunc = gBlockTopCallbackByOrientation[mIsUpsideDown];
     mBoundsRecord.mUndersideContactFunc = gBlockBottomCallbackByOrientation[mIsUpsideDown];
     mBoundsRecord.mSideContactFunc = 0;
     SetupBounds();
@@ -800,7 +800,7 @@ void Block::SetupTileForm() {
     mBoundsRecord.mTop = 0x10000;
     mBoundsRecord.mRight = 0x8000;
     mBoundsRecord.mBottom = 0;
-    mBoundsRecord.mUnk_10 = ResolveBlockTopContact;
+    mBoundsRecord.mTopContactFunc = ResolveBlockTopContact;
     mBoundsRecord.mUndersideContactFunc = (Unk020abcfcFn) ResolveBlockBottomContact;
     mBoundsRecord.mSideContactFunc = (Unk020abcfcFn) ResolveBlockSideContact;
     mBounds.InitFromRecord(this, &mBoundsRecord, 0, 0, &mBoundsScale);

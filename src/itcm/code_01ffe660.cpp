@@ -41,7 +41,7 @@ u32 TileContact::RefreshSideContactFlags(u32 *velocityPtr, u32 extraFlags) {
         }
 
         if ((requestFlags & 0x200) == 0) {
-            resultPart = (this->*data_ov000_020cabfc)(requestFlags, side, 0);
+            resultPart = (this->*gFindSideContactsFunc)(requestFlags, side, 0);
             if (resultPart != 0) {
                 clearedBits = result & ~(0x15 << side);
                 result = clearedBits | resultPart;

@@ -6,7 +6,7 @@ class Process;
 
 class HammerBros;
 
-void func_ov000_020a2eec(void);
+void NopCourseScene(void);
 
 BOOL LoadHammerBrosFilesAndTexPlttBase(void);
 Process *CreateHammerBros(void);

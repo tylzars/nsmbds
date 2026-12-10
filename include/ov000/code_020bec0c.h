@@ -9,7 +9,7 @@ typedef void (SubScreenPanel::*Unk020bf958Fn)(s32);
 
 extern void *data_ov000_020ca00c[];
 extern void *data_ov000_020ca104[];
-extern u32 data_ov000_020ca134[];
+extern u32 gDecimalPlaceValues[];
 extern void *data_ov000_020ca1b0[24];
 extern const u16 data_ov000_020c2d7c[6];
 extern const u32 data_ov000_020c2dbc[6];

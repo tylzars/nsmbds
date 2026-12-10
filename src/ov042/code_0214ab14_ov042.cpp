@@ -227,7 +227,7 @@ s32 ObjRotCannon::TryInitOnCreate() {
     mBoundsRecord.mTop = mSegmentCount << 16;
     mBoundsRecord.mRight = 0x8000;
     mBoundsRecord.mBottom = 0;
-    mBoundsRecord.mUnk_10 = FlagContactAndFallOnGiant;
+    mBoundsRecord.mTopContactFunc = FlagContactAndFallOnGiant;
     mBoundsRecord.mUndersideContactFunc = 0;
     mBoundsRecord.mSideContactFunc = (Unk020abcfcFn) func_ov042_0214b024;
     mBounds.InitFromRecord(this, &mBoundsRecord, 0, 0, &mScale);

@@ -82,8 +82,8 @@ void CourseScene::DrawCounters() {
     if (data_02088f34 != 0) {
         return;
     }
-    BOOL usesUpperFileIds = gLinkSessionKind != 0;
-    if (usesUpperFileIds) {
+    BOOL isLinkSession = gLinkSessionKind != 0;
+    if (isLinkSession) {
         func_0200421c(10, data_ov052_0215c178, 0, 0, 0, 0, 0, 0, 0, 0, 0);
         return;
     }
@@ -137,13 +137,13 @@ void CourseScene::DrawCounters() {
 
 void CourseScene::RefreshCounterDigits() {
     u32 coinCount = GetCoinCount(gCurrentSlot);
-    BOOL usesUpperFileIds = gLinkSessionKind != 0;
-    if (usesUpperFileIds) {
+    BOOL isLinkSession = gLinkSessionKind != 0;
+    if (isLinkSession) {
         WriteDecimalDigitTiles(data_ov052_0215c178, data_ov052_0215c238, coinCount, 1, 0);
         return;
     }
     if (!(data_02085acc & 0x20)) {
-        s32 seconds = (data_ov000_020ca8b4 + 0xfff) >> 12;
+        s32 seconds = (gTimeRemaining + 0xfff) >> 12;
         WriteDecimalDigitTiles(data_ov054_0216ecd8, data_ov054_0216ed80, coinCount, 2, 0);
         WriteDecimalDigitTiles(data_ov054_0216ecf8, data_ov054_0216ed80, seconds, 3, 0);
         return;
@@ -173,19 +173,19 @@ void CourseScene::RefreshCounterDigits() {
 
 CourseScene::CourseScene() {
     mWorkAreaReady = 0;
-    data_ov000_020ca918.x = 0;
-    data_ov000_020ca918.y = 0;
-    data_ov000_020ca918.z = 0;
-    data_ov000_020ca8b0 = 0;
-    data_ov000_020ca874 = 0;
+    gFingerTargetPos.x = 0;
+    gFingerTargetPos.y = 0;
+    gFingerTargetPos.z = 0;
+    gFingerBlockedBits = 0;
+    gFingerTargetActive = 0;
 }
 
 s32 CourseScene::TryInitOnCreate() {
     data_ov000_020ca86c = 0;
     if (mWorkAreaReady == 0) {
         data_ov000_020ca8d0 = 0;
-        BOOL e = gLinkSessionKind != 0;
-        if (e) {
+        BOOL isLinkSession = gLinkSessionKind != 0;
+        if (isLinkSession) {
             InitUpperFileIdSetup();
         } else {
             InitCourseSetup();
@@ -221,8 +221,8 @@ void InitMainScreenVram(void) {
     ClearFlagsAndTimers();
     func_02012768();
     SetRandomSeed(&gCountedRandomState, gRandomSeed);
-    BOOL e = gLinkSessionKind != 0;
-    if (!e) {
+    BOOL isLinkSession = gLinkSessionKind != 0;
+    if (!isLinkSession) {
         GX_ResetBankForBG();
         GX_ResetBankForOBJ();
         GX_ResetBankForBGExtPltt();
@@ -249,7 +249,7 @@ void InitMainScreenVram(void) {
     reg_GX_DISPCNT = (reg_GX_DISPCNT & 0xffbfff9f) | 0x20;
     NNS_GfdInitFrmTexVramManager(2, 1);
     NNS_GfdInitFrmPlttVramManager(0x10000, 1);
-    data_ov000_020ca88c = 0;
+    gFadeOutRequestedSlotBits = 0;
     ResetPointValues();
     data_ov000_020ca894 = 0;
     data_02085e0c = 0;
@@ -323,7 +323,7 @@ s32 CourseScene::Release() {
     return TRUE;
 }
 
-void func_ov000_020a2eec(void) {}
+void NopCourseScene(void) {}
 
 void CourseScene::NotifyEndRequested() {}
 
@@ -332,7 +332,7 @@ s32 CourseScene::DrawObject() {
     func_02022be4();
     ((SubScreen *) &mSubScreen)->DrawSubScreen();
     data_02085a38 = 0;
-    (this->*data_ov000_020ca968[mState])();
+    (this->*gCourseSceneDrawHandlers[mState])();
     GetCurrentSlotObject();
     DrawProjectilePool();
     DrawModelProjectilePool();
@@ -349,29 +349,29 @@ void CourseScene::DrawPauseMenu() {
     if (data_02088f34 != 0) {
         return;
     }
-    BOOL usesUpperFileIds = gLinkSessionKind != 0;
+    BOOL isLinkSession = gLinkSessionKind != 0;
     s32 panelShown = 0;
-    if (usesUpperFileIds) {
+    if (isLinkSession) {
         if (mMenuScale == 0x1000) {
             u8 menuPage = gMenuPage;
-            s32 panelKind = data_ov000_020c6d44[menuPage].mUnk_00;
-            u8 cursorRow = data_ov000_020ca8a0;
-            if (data_ov000_020c6d44[menuPage].mUnk_04 != 0) {
-                cursorRow = data_ov000_020ca89c;
+            s32 panelKind = gLinkPausePanelByPage[menuPage].mPanelKind;
+            u8 cursorRow = gMenuCursorRow;
+            if (gLinkPausePanelByPage[menuPage].mUsesChoiceIndex != 0) {
+                cursorRow = gMenuChoiceIndex;
             }
-            func_ov000_020a151c(this, panelKind, cursorRow);
+            DrawChoicePanelByKind(this, panelKind, cursorRow);
         }
         panelShown = 1;
     } else {
         u8 menuPage = gMenuPage;
-        s32 panelKind = data_ov000_020c6e0c[menuPage].mUnk_00;
+        s32 panelKind = gPausePanelByPage[menuPage].mPanelKind;
         if (panelKind != 4) {
-            u8 cursorRow = data_ov000_020ca8a0;
-            if (data_ov000_020c6e0c[menuPage].mUnk_04 != 0) {
-                cursorRow = data_ov000_020ca89c;
+            u8 cursorRow = gMenuCursorRow;
+            if (gPausePanelByPage[menuPage].mUsesChoiceIndex != 0) {
+                cursorRow = gMenuChoiceIndex;
             }
             if (mMenuScale == 0x1000) {
-                func_ov000_020a151c(this, panelKind, cursorRow);
+                DrawChoicePanelByKind(this, panelKind, cursorRow);
             }
             panelShown = 1;
         }
@@ -390,7 +390,7 @@ void CourseScene::DrawPauseMenu() {
 
 s32 CourseScene::AdvanceOnExecute() {
     data_02088bd4 += 1;
-    (this->*data_ov000_020ca948[mState])();
+    (this->*gCourseSceneAdvanceHandlers[mState])();
     RefreshCounterDigits();
     ((SubScreen *) &mSubScreen)->AdvanceSubScreen();
     return TRUE;
@@ -433,7 +433,7 @@ void CourseScene::AdvanceActiveState() {
         goto end;
     }
     if (data_ov000_020ca8c0 & 3) {
-        data_02085aa0 = (data_ov000_020ca8b4 + 0xfff) >> 12;
+        data_02085aa0 = (gTimeRemaining + 0xfff) >> 12;
         data_ov000_020ca2c0 |= 0x100;
         mStep = COURSE_SCENE_STEP_GROW_MENU;
         mState = 3;
@@ -458,14 +458,14 @@ void CourseScene::AdvanceActiveState() {
                 TrySetTempoRatio(0x100);
             }
         } else {
-            s32 timeLeft = data_ov000_020ca8b4;
+            s32 timeLeft = gTimeRemaining;
             if (timeLeft != 0) {
                 if (data_ov000_020ca898 == 0) {
-                    data_ov000_020ca8b4 -= 0x5c;
-                    if (data_ov000_020ca8b4 <= 0) {
-                        data_ov000_020ca8b4 = 0;
+                    gTimeRemaining -= 0x5c;
+                    if (gTimeRemaining <= 0) {
+                        gTimeRemaining = 0;
                         data_ov000_020ca880 |= 4;
-                    } else if (((data_ov000_020ca8b4 + 0xfff) >> 12) <= 100) {
+                    } else if (((gTimeRemaining + 0xfff) >> 12) <= 100) {
                         if (gTempoRatio != 0x166) {
                             TrySetTempoRatio(0x166);
                             StartSoundId(SE_SYS_HURRY_UP, 0);
@@ -480,9 +480,9 @@ void CourseScene::AdvanceActiveState() {
         BOOL g = data_ov000_020ca880 == 0;
         if (g) {
             if (gTileMapView->UpdateStuckWatch()) {
-                data_ov000_020ca89c = 1;
+                gMenuChoiceIndex = 1;
                 gMenuPage = 9;
-                CreateLinesCanvasIfLayoutChanged(15, 0, data_ov000_020ca8cc);
+                CreateLinesCanvasIfLayoutChanged(15, 0, gMessageFile);
                 data_ov000_020ca884 = 1;
             }
             if (data_ov000_020ca884 != 0) {
@@ -499,8 +499,8 @@ void CourseScene::AdvanceActiveState() {
                 }
             }
             if (mMenuRequested != 0) {
-                BOOL h = data_ov000_020ca88c == 0;
-                if (h) {
+                BOOL noFadeOutPending = gFadeOutRequestedSlotBits == 0;
+                if (noFadeOutPending) {
                     mMenuRequested = 0;
                     openRequested = 1;
                 }
@@ -513,7 +513,7 @@ void CourseScene::AdvanceActiveState() {
             StartSoundId(SE_SYS_PAUSE, 0);
         }
         openRequested = 1;
-        data_ov000_020ca870 = 1;
+        gMenuOpen = 1;
         data_02088b54 |= 2;
         data_ov000_020ca850 |= 0x80;
         mMenuScale = 0x1000;
@@ -523,7 +523,7 @@ void CourseScene::AdvanceActiveState() {
             gMenuPage = 0;
             CreateLinesCanvasForMenuPage();
         }
-        data_ov000_020ca8a0 = 0;
+        gMenuCursorRow = 0;
         mCloseRequested = 0;
         mState = 2;
     }
@@ -595,7 +595,7 @@ void CourseScene::AdvancePauseMenuState() {
             mMenuScale -= 0x200;
             if (mMenuScale <= 0) {
                 mMenuScale = 0;
-                data_ov000_020ca870 = 0;
+                gMenuOpen = 0;
                 data_02088b54 &= ~2;
                 data_ov000_020ca850 &= ~0x80;
                 mState = 1;
@@ -607,31 +607,31 @@ void CourseScene::AdvancePauseMenuState() {
         return;
     }
     if (mMenuInputEnabled != 0) {
-        BOOL usesUpperFileIds = gLinkSessionKind != 0;
+        BOOL isLinkSession = gLinkSessionKind != 0;
         u8 menuPage = gMenuPage;
-        if (usesUpperFileIds) {
+        if (isLinkSession) {
             switch (menuPage) {
                 case 0: {
                     u16 repeatBits = gRepeatBits[mMenuSlot];
                     if (repeatBits & 0x80) {
-                        if (data_ov000_020ca8a0 < 1) {
+                        if (gMenuCursorRow < 1) {
                             StartSoundId(SE_SYS_CURSOR, 0);
-                            data_ov000_020ca8a0++;
+                            gMenuCursorRow++;
                         }
                     } else if (repeatBits & 0x40) {
-                        if (data_ov000_020ca8a0 != 0) {
+                        if (gMenuCursorRow != 0) {
                             StartSoundId(SE_SYS_CURSOR, 0);
-                            data_ov000_020ca8a0--;
+                            gMenuCursorRow--;
                         }
                     }
                     u16 pressedBits = data_02087650[mMenuSlot].mPressedBits;
                     if (pressedBits & 1) {
                         StartSoundId(SE_SYS_DECIDE, 0);
-                        if (data_ov000_020ca8a0 == 0) {
+                        if (gMenuCursorRow == 0) {
                             mCloseRequested = 1;
                         } else {
                             gMenuPage = 1;
-                            data_ov000_020ca89c = 1;
+                            gMenuChoiceIndex = 1;
                         }
                     } else if ((pressedBits & 8) || (pressedBits & 2)) {
                         mCloseRequested = 1;
@@ -640,15 +640,15 @@ void CourseScene::AdvancePauseMenuState() {
                 }
                 case 1: {
                     u16 repeatBits = gRepeatBits[mMenuSlot];
-                    if (((repeatBits & 0x10) && data_ov000_020ca89c == 0) ||
-                        ((repeatBits & 0x20) && data_ov000_020ca89c == 1)) {
+                    if (((repeatBits & 0x10) && gMenuChoiceIndex == 0) ||
+                        ((repeatBits & 0x20) && gMenuChoiceIndex == 1)) {
                         StartSoundId(SE_SYS_CURSOR, 0);
-                        data_ov000_020ca89c ^= 1;
+                        gMenuChoiceIndex ^= 1;
                     }
                     u16 pressedBits = data_02087650[mMenuSlot].mPressedBits;
                     if (pressedBits & 1) {
                         StartSoundId(SE_SYS_DECIDE, 0);
-                        if (data_ov000_020ca89c == 0) {
+                        if (gMenuChoiceIndex == 0) {
                             if (func_ov000_020a1d3c_inline2()) {
                                 if (func_02046c5c()) {
                                     if (ConnectionMB_IsMultiBootChild() == 0) {
@@ -657,8 +657,9 @@ void CourseScene::AdvancePauseMenuState() {
                                 }
                                 ShutDownConnection();
                             }
-                            BOOL w = SYSTEM_WORK_PTR->mWmBootBuf.mBootType == BOOT_INFO_BOOT_TYPE_MULTIBOOT_CHILD;
-                            if (w) {
+                            BOOL isMultibootChild =
+                                SYSTEM_WORK_PTR->mWmBootBuf.mBootType == BOOT_INFO_BOOT_TYPE_MULTIBOOT_CHILD;
+                            if (isMultibootChild) {
                                 RunMessageScreen();
                             } else {
                                 RequestFadeOutAndEnableSubScreen(4, 0);
@@ -681,43 +682,43 @@ void CourseScene::AdvancePauseMenuState() {
                 case 0: {
                     u16 repeatBits = gRepeatBits[0];
                     if (repeatBits & 0x80) {
-                        if (data_ov000_020ca8a0 < 3) {
+                        if (gMenuCursorRow < 3) {
                             StartSoundId(SE_SYS_CURSOR, 0);
-                            data_ov000_020ca8a0++;
-                            if (data_ov000_020ca8a0 == 1) {
-                                if (data_ov000_020ca8ac == 0) {
-                                    data_ov000_020ca8a0++;
+                            gMenuCursorRow++;
+                            if (gMenuCursorRow == 1) {
+                                if (gMenuSecondRowEnabled == 0) {
+                                    gMenuCursorRow++;
                                 }
                             }
                         }
                     } else if (repeatBits & 0x40) {
-                        if (data_ov000_020ca8a0 != 0) {
+                        if (gMenuCursorRow != 0) {
                             StartSoundId(SE_SYS_CURSOR, 0);
-                            data_ov000_020ca8a0--;
-                            if (data_ov000_020ca8a0 == 1) {
-                                if (data_ov000_020ca8ac == 0) {
-                                    data_ov000_020ca8a0--;
+                            gMenuCursorRow--;
+                            if (gMenuCursorRow == 1) {
+                                if (gMenuSecondRowEnabled == 0) {
+                                    gMenuCursorRow--;
                                 }
                             }
                         }
                     }
                     u16 pressedBits = data_02087650[data_02087634].mPressedBits;
                     if (pressedBits & 1) {
-                        if (data_ov000_020ca8a0 == 0) {
+                        if (gMenuCursorRow == 0) {
                             mCloseRequested = 1;
                         } else {
                             StartSoundId(SE_SYS_DECIDE, 0);
-                            if (data_ov000_020ca8a0 == 1) {
+                            if (gMenuCursorRow == 1) {
                                 gMenuPage = 1;
-                                data_ov000_020ca89c = 1;
-                            } else if (data_ov000_020ca8a0 == 2) {
+                                gMenuChoiceIndex = 1;
+                            } else if (gMenuCursorRow == 2) {
                                 gMenuPage = 2;
-                                data_ov000_020ca89c = 1;
+                                gMenuChoiceIndex = 1;
                                 gSubScreenStateBySlot[0] = 1;
                                 StartScrollGrow();
-                            } else if (data_ov000_020ca8a0 == 3) {
+                            } else if (gMenuCursorRow == 3) {
                                 gMenuPage = 3;
-                                data_ov000_020ca89c = 1;
+                                gMenuChoiceIndex = 1;
                             }
                         }
                     } else if ((pressedBits & 8) || (pressedBits & 2)) {
@@ -728,17 +729,17 @@ void CourseScene::AdvancePauseMenuState() {
                 case 1:
                 case 3: {
                     u16 repeatBits = gRepeatBits[0];
-                    if (((repeatBits & 0x10) && data_ov000_020ca89c == 0) ||
-                        ((repeatBits & 0x20) && data_ov000_020ca89c == 1)) {
+                    if (((repeatBits & 0x10) && gMenuChoiceIndex == 0) ||
+                        ((repeatBits & 0x20) && gMenuChoiceIndex == 1)) {
                         StartSoundId(SE_SYS_CURSOR, 0);
-                        data_ov000_020ca89c ^= 1;
+                        gMenuChoiceIndex ^= 1;
                     }
                     u16 pressedBits = data_02087650[data_02087634].mPressedBits;
                     if (pressedBits & 1) {
                         StartSoundId(SE_SYS_DECIDE, 0);
-                        if (data_ov000_020ca89c == 0) {
+                        if (gMenuChoiceIndex == 0) {
                             if (gMenuPage == 1) {
-                                func_ov000_020a189c(4);
+                                RequestFadeOutByFlags(4);
                                 mMenuInputEnabled = 0;
                                 return;
                             } else if (gMenuPage == 3) {
@@ -767,23 +768,23 @@ void CourseScene::AdvancePauseMenuState() {
                 case 6:
                 case 7: {
                     u16 repeatBits = gRepeatBits[0];
-                    if (((repeatBits & 0x10) && data_ov000_020ca89c == 0) ||
-                        ((repeatBits & 0x20) && data_ov000_020ca89c == 1)) {
+                    if (((repeatBits & 0x10) && gMenuChoiceIndex == 0) ||
+                        ((repeatBits & 0x20) && gMenuChoiceIndex == 1)) {
                         StartSoundId(SE_SYS_CURSOR, 0);
-                        data_ov000_020ca89c ^= 1;
+                        gMenuChoiceIndex ^= 1;
                     }
                     u16 pressedBits = data_02087650[data_02087634].mPressedBits;
                     if (pressedBits & 1) {
                         StartSoundId(SE_SYS_DECIDE, 0);
-                        if (data_ov000_020ca89c == 0) {
-                            data_ov000_020ca8a8 = 1;
+                        if (gMenuChoiceIndex == 0) {
+                            gMenuChoiceAccepted = 1;
                         } else {
-                            data_ov000_020ca8a8 = 0;
+                            gMenuChoiceAccepted = 0;
                         }
                         mCloseRequested = 1;
                     } else if (pressedBits & 2) {
                         StartSoundId(SE_SYS_BACK, 0);
-                        data_ov000_020ca8a8 = 0;
+                        gMenuChoiceAccepted = 0;
                         mCloseRequested = 1;
                     }
                     break;
@@ -792,7 +793,7 @@ void CourseScene::AdvancePauseMenuState() {
                 case 9:
                     if (data_02087650[data_02087634].mPressedBits & 1) {
                         StartSoundId(SE_SYS_DECIDE, 0);
-                        data_ov000_020ca8a8 = 0;
+                        gMenuChoiceAccepted = 0;
                         mCloseRequested = 1;
                     }
                     break;
@@ -803,9 +804,9 @@ void CourseScene::AdvancePauseMenuState() {
         }
     }
     if (mCloseRequested != 0) {
-        u8 u = data_ov000_020ca884;
+        u8 skipPauseSound = data_ov000_020ca884;
         data_ov000_020ca890 = 0;
-        if (u == 0) {
+        if (skipPauseSound == 0) {
             func_0204e47c(0);
             StartSoundId(SE_SYS_PAUSE, 0);
         }
@@ -829,8 +830,8 @@ void CourseScene::AdvanceCourseEndState() {
     UpdateShakes();
     AdvanceEntryObjects();
     s32 scaleLevel = (GetCurrentSlotObject())->ComputeScaleLevel();
-    s32 zoomTarget = data_ov000_020c6ddc[scaleLevel].mUnk_00;
-    s32 scrollStep = data_ov000_020c6ddc[scaleLevel].mUnk_04;
+    s32 zoomTarget = gScaleLevelParams[scaleLevel].mZoomTarget;
+    s32 scrollStep = gScaleLevelParams[scaleLevel].mUnk_04;
     if (data_ov000_020ca8c0 & 0x20) {
         data_ov000_020ca8c0 &= ~0x20;
         data_ov000_020ca8c0 |= 0x8000;
@@ -848,15 +849,15 @@ void CourseScene::AdvanceCourseEndState() {
         }
     }
     if (data_ov000_020ca8c0 & 0x20000) {
-        if (data_ov000_020ca8b4 != 0) {
+        if (gTimeRemaining != 0) {
             StartSoundIdUnlessRunning(SE_SYS_SLOT, 0);
             s32 bonusScore = 0;
             s32 drainCount = 0;
             do {
                 bonusScore += 50;
-                data_ov000_020ca8b4 -= 0x1000;
-                if (data_ov000_020ca8b4 < 0) {
-                    data_ov000_020ca8b4 = 0;
+                gTimeRemaining -= 0x1000;
+                if (gTimeRemaining < 0) {
+                    gTimeRemaining = 0;
                     break;
                 }
                 drainCount++;
@@ -868,7 +869,7 @@ void CourseScene::AdvanceCourseEndState() {
     }
     if (data_ov000_020ca8c0 & 0x400) {
         data_ov000_020ca8c0 &= ~0x400;
-        Vector v2(0x80, data_ov000_020c6ddc[GetCurrentSlotObject()->ComputeScaleLevel()].mUnk_08, 0);
+        Vector v2(0x80, gScaleLevelParams[GetCurrentSlotObject()->ComputeScaleLevel()].mFirstBannerY, 0);
         if (data_ov000_020ca8c0 & (1 << gCurrentSlot)) {
             CreateWithStartValues(PROCESS_KIND_ROUND_BANNER,
                                   ComputeCreateArgument(1, GetSlotCharacter(gCurrentSlot), 0), &v2, 0, 0, 0);
@@ -876,62 +877,62 @@ void CourseScene::AdvanceCourseEndState() {
     }
     if (data_ov000_020ca8c0 & 0x10000) {
         data_ov000_020ca8c0 &= ~0x10000;
-        Vector v3(0x80, data_ov000_020c6ddc[GetCurrentSlotObject()->ComputeScaleLevel()].mUnk_09, 0);
+        Vector v3(0x80, gScaleLevelParams[GetCurrentSlotObject()->ComputeScaleLevel()].mSecondBannerY, 0);
         if (!(data_ov000_020ca8c0 & (1 << gCurrentSlot))) {
             CreateWithStartValues(PROCESS_KIND_ROUND_BANNER,
                                   ComputeCreateArgument(2, GetSlotCharacter(gCurrentSlot), 0), &v3, 0, 0, 0);
         }
     }
     if (data_ov000_020ca8c0 & 0x10) {
-        func_ov000_020a189c(1);
+        RequestFadeOutByFlags(1);
     }
 }
 
-void func_ov000_020a189c(u32 a) {
-    u32 r5;
-    u32 r4;
+void RequestFadeOutByFlags(u32 flags) {
+    u32 fadeArgument;
+    u32 flagWordIndex;
 
     if (gLinkSessionKind == 1) {
         RequestFadeOutAndEnableSubScreen(5, 1);
     } else if (gLinkSessionKind == 2) {
         RequestFadeOutAndEnableSubScreen(5, 0);
     } else {
-        r5 = data_02085ac4 | 0x100;
-        r4 = r5 & 0xf;
-        if (a & 2) {
+        fadeArgument = data_02085ac4 | 0x100;
+        flagWordIndex = fadeArgument & 0xf;
+        if (flags & 2) {
             data_02085acc |= 2;
-        } else if (a & 1) {
+        } else if (flags & 1) {
             func_02006690();
             if (!(data_02085acc & 0x20)) {
                 ResetRememberedGameState();
                 data_02085a1c = 0;
             }
-            if (a & 8) {
-                r5 |= 0x2000;
+            if (flags & 8) {
+                fadeArgument |= 0x2000;
                 data_02085acc &= ~4;
-                if (!(u16) (data_02088bdc.mWorldFlags.mWords[r4] & 0x40)) {
-                    r5 |= 0x1000;
+                if (!(u16) (data_02088bdc.mWorldFlags.mWords[flagWordIndex] & 0x40)) {
+                    fadeArgument |= 0x1000;
                 }
             }
-        } else if (a & 4) {
+        } else if (flags & 4) {
             data_02085acc |= 8;
         }
-        if (data_02088bdc.mWorldIndex == 7 && (u16) (data_02085a6c & 0x10) && (a & 1)) {
+        if (data_02088bdc.mWorldIndex == 7 && (u16) (data_02085a6c & 0x10) && (flags & 1)) {
             data_02088bdc.mWorldFlags.mWords[7] = data_02088bdc.mWorldFlags.mWords[7] | 0x80;
             gTransitionFrameCountOverride = 0x78;
             RequestFadeOutAndEnableSubScreen(12, 0);
         } else {
-            RequestFadeOutAndEnableSubScreen(9, r5);
+            RequestFadeOutAndEnableSubScreen(9, fadeArgument);
         }
     }
     StopSeqAndClearRequest(30);
     gScreenTransitionHolder.mScreenTransition.EnableMainScreenBothSlots();
 }
 
-void RequestFadeOutAndEnableSubScreen(s32 a, u32 b) {
+void RequestFadeOutAndEnableSubScreen(s32 objectId, u32 objectArgument) {
     gSleepFlags |= 0x80;
-    RequestObjectAndFadeOut(a, b);
-    if (a == 3 || a == 5) {
+    RequestObjectAndFadeOut(objectId, objectArgument);
+    if (objectId == 3 || objectId == 5) {
         data_02085a20 = 0;
         return;
     }
@@ -940,39 +941,39 @@ void RequestFadeOutAndEnableSubScreen(s32 a, u32 b) {
 }
 
 void RunCallbacksAndSavePaletteState(void) {
-    u16 *p;
+    u16 *entryIdPtr;
     s32 i;
 
     GetHeapAllocatableSizeWordAligned(gMainHeap);
     data_02085e0c = 0;
-    p = data_ov000_020c6d30;
+    entryIdPtr = gCommonLoadEntryIds;
     for (i = 0; i < 2; i++) {
-        for (;; p++) {
-            Unk0201f3a4B *q;
-            if (*p == 0x181) {
+        for (;; entryIdPtr++) {
+            Unk0201f3a4B *loadEntry;
+            if (*entryIdPtr == 0x181) {
                 break;
             }
-            q = data_0208fb98[*p];
-            if (q->mLoadFunc != 0) {
-                q->mLoadFunc();
+            loadEntry = data_0208fb98[*entryIdPtr];
+            if (loadEntry->mLoadFunc != NULL) {
+                loadEntry->mLoadFunc();
             }
         }
         if (func_ov000_020a1758_inline(gLinkSessionKind)) {
-            p = data_ov000_020c6cdc;
+            entryIdPtr = gLinkLoadEntryIds;
         } else {
-            p = data_ov000_020c6d38;
+            entryIdPtr = gNonLinkLoadEntryIds;
         }
     }
     func_ov010_020e3e84();
     LoadShapeModelFile();
     GetHeapAllocatableSizeWordAligned(gMainHeap);
     func_02056ce8(data_ov000_020ca988);
-    NNS_GfdGetFrmPlttVramState(data_ov000_020ca8d8);
+    NNS_GfdGetFrmPlttVramState(gSavedFramePlttVramState);
 }
 
 void RestoreFramePaletteVramState(void) {
     func_02056c9c(data_ov000_020ca988);
-    NNS_GfdSetFrmPlttVramState(data_ov000_020ca8d8);
+    NNS_GfdSetFrmPlttVramState(gSavedFramePlttVramState);
 }
 
 void func_ov000_020a16f0(void) {
@@ -984,85 +985,85 @@ void func_ov000_020a16f0(void) {
 
 void UploadExtendedPalettes(u8 a) {
     s32 i = GetRectPaletteIndex(a);
-    UploadMainBgExtendedPalette(data_ov000_020c6d54[0][i], 0x4000);
-    UploadMainObjExtendedPalette(data_ov000_020c6d54[0][i], 0);
-    UploadMainObjExtendedPalette(data_ov000_020c6d54[1][i], 0x400);
+    UploadMainBgExtendedPalette(gExtendedPaletteFileIds[0][i], 0x4000);
+    UploadMainObjExtendedPalette(gExtendedPaletteFileIds[0][i], 0);
+    UploadMainObjExtendedPalette(gExtendedPaletteFileIds[1][i], 0x400);
 }
 
 // Returns NULL when the layout id a is already stored; otherwise sets the layout from b and creates the canvas.
-Unk02015258 *CreateLinesCanvasIfLayoutChanged(s32 a, s32 b, void *c) {
-    s32 v;
-    u32 d;
-    d = gCurrentLayoutId;
-    d = (s64) d;
-    if (d == a) {
+Unk02015258 *CreateLinesCanvasIfLayoutChanged(s32 layoutId, s32 useOptionsLayout, void *messages) {
+    s32 layoutIdValue;
+    u32 currentLayoutId;
+    currentLayoutId = gCurrentLayoutId;
+    currentLayoutId = (s64) currentLayoutId;
+    if (currentLayoutId == layoutId) {
         return NULL;
     }
-    gCurrentLayoutId = a;
-    if (b != 0) {
-        data_ov000_020ca9b0.SetupOptionsLayout();
+    gCurrentLayoutId = layoutId;
+    if (useOptionsLayout != 0) {
+        gChoicePanel.SetupOptionsLayout();
     } else {
-        data_ov000_020ca9b0.SetupLinesLayout();
+        gChoicePanel.SetupLinesLayout();
     }
-    v = a;
-    return data_ov000_020ca9b0.CreateLinesCanvas(c, &v);
+    layoutIdValue = layoutId;
+    return gChoicePanel.CreateLinesCanvas(messages, &layoutIdValue);
 }
 
 void CreateLinesCanvasForMenuPage(void) {
-    s32 f = 0;
-    s32 i;
-    s32 r;
+    s32 useOptionsLayout = 0;
+    s32 menuPage;
+    s32 layoutId;
 
     if (!func_ov000_020a1758_inline(gLinkSessionKind)) {
-        i = gMenuPage;
-        r = data_ov000_020c6d74[i][data_ov000_020ca8ac];
-        if (i == 1 || i == 3) {
-            f = 1;
+        menuPage = gMenuPage;
+        layoutId = gMenuLayoutIds[menuPage][gMenuSecondRowEnabled];
+        if (menuPage == 1 || menuPage == 3) {
+            useOptionsLayout = 1;
         }
         {
-            Unk02015258 *p = CreateLinesCanvasIfLayoutChanged(r, f, data_ov000_020ca8cc);
-            if (p != 0) {
-                p->mColorPaletteIndices[2] = 11;
+            Unk02015258 *canvas = CreateLinesCanvasIfLayoutChanged(layoutId, useOptionsLayout, gMessageFile);
+            if (canvas != NULL) {
+                canvas->mColorPaletteIndices[2] = 11;
             }
         }
     } else {
-        i = gMenuPage;
-        r = data_ov000_020c6ce0[i];
-        if (i == 1) {
-            f = 1;
+        menuPage = gMenuPage;
+        layoutId = gLinkMenuLayoutIds[menuPage];
+        if (menuPage == 1) {
+            useOptionsLayout = 1;
         }
-        CreateLinesCanvasIfLayoutChanged(r, f, data_ov000_020ca8cc);
+        CreateLinesCanvasIfLayoutChanged(layoutId, useOptionsLayout, gMessageFile);
     }
 }
 
-void func_ov000_020a151c(void *a, s32 b, s32 c) {
-    switch (b) {
+void DrawChoicePanelByKind(void *a, s32 panelKind, s32 cursorRow) {
+    switch (panelKind) {
         case 1:
         case 2:
-            data_ov000_020ca9b0.DrawSelectedEdges(c, 0, 0);
+            gChoicePanel.DrawSelectedEdges(cursorRow, 0, 0);
             break;
         case 3:
             func_02014824(0, 0);
             break;
     }
-    data_ov000_020ca9b0.DrawLinesAndOptions(0, 0);
+    gChoicePanel.DrawLinesAndOptions(0, 0);
 }
 
-void func_ov000_020a1470(u32 a, u32 b) {
-    u8 n = data_ov000_020c6d94[a][0];
-    data_ov000_020ca89c = 1;
-    gMenuPage = n;
-    u32 v = data_ov000_020c6d94[a][1];
-    TextRenderer *q = GetTextRenderer();
-    q->mNumberText.WriteDecimal(v);
-    s32 k = 13;
-    if (b != 0) {
+void OpenMenuPageAndWriteNumber(u32 tableIndex, u32 useOptionsLayout) {
+    u8 menuPage = data_ov000_020c6d94[tableIndex][0];
+    gMenuChoiceIndex = 1;
+    gMenuPage = menuPage;
+    u32 number = data_ov000_020c6d94[tableIndex][1];
+    TextRenderer *textRenderer = GetTextRenderer();
+    textRenderer->mNumberText.WriteDecimal(number);
+    s32 layoutId = 13;
+    if (useOptionsLayout != 0) {
         data_ov000_020ca890 = 1;
     } else {
         gMenuPage = 8;
-        k = 14;
+        layoutId = 14;
     }
-    CreateLinesCanvasIfLayoutChanged(k, b, data_ov000_020ca8cc);
+    CreateLinesCanvasIfLayoutChanged(layoutId, useOptionsLayout, gMessageFile);
     data_ov000_020ca884 = 1;
 }
 
@@ -1097,46 +1098,46 @@ struct Unk020a3a0c {
     u16 mUnk_06;
 };
 
-u16 data_ov000_020c6cdc[2] = {0x21, 0x181};
-Unk020c6ddc data_ov000_020c6ddc[4] = {
+u16 gLinkLoadEntryIds[2] = {0x21, 0x181};
+Unk020c6ddc gScaleLevelParams[4] = {
     {0x600, 0x6a0, 0x38, 0x60}, {0x600, 0x6a0, 0x38, 0x60}, {0x600, 0x500, 0x2e, 0x60}, {0x600, 0x6a0, 0x2e, 0x60}};
-Unk020c6d44 data_ov000_020c6e0c[10] = {{1, 0}, {2, 1}, {4, 0}, {2, 1}, {2, 1}, {2, 1}, {2, 1}, {2, 1}, {3, 0}, {3, 0}};
+Unk020c6d44 gPausePanelByPage[10] = {{1, 0}, {2, 1}, {4, 0}, {2, 1}, {2, 1}, {2, 1}, {2, 1}, {2, 1}, {3, 0}, {3, 0}};
 u8 data_ov000_020ca87c;
 u8 data_ov000_020ca898;
 u8 data_ov000_020ca890;
-WorldObject *data_ov000_020ca8b8;
-u32 data_ov000_020ca8d8[2];
-ChoicePanel data_ov000_020ca9b0;
-u8 data_ov000_020ca89c;
-u8 data_ov000_020ca870;
-u8 data_ov000_020ca8a0;
+WorldObject *gSceneDriver;
+u32 gSavedFramePlttVramState[2];
+ChoicePanel gChoicePanel;
+u8 gMenuChoiceIndex;
+u8 gMenuOpen;
+u8 gMenuCursorRow;
 u8 data_ov000_020ca86c;
 u32 data_ov000_020ca8c4;
 StartEntrySetup gStartEntrySetup;
-Vector data_ov000_020ca928[2];
-u16 data_ov000_020c6d38[6] = {0xed, 0x9e, 0x9f, 0x12e, 0x181, 0};
-Unk020c6d44 data_ov000_020c6d44[2] = {{1, 0}, {2, 1}};
-u32 data_ov000_020c6d54[2][4] = {{0xc0140115, 0xc0100113, 0xc0120116, 0xc0130117},
-                                 {0xc006069f, 0xc003069e, 0xc00406a0, 0xc00506a1}};
-s32 data_ov000_020c6d74[4][2] = {{0xa, 0xb}, {7, 7}, {7, 7}, {6, 6}};
-u16 data_ov000_020c6d30[4] = {0x15, 0x1f, 0x53, 0x181};
-u16 data_ov000_020ca8b0;
+Vector gSlotEntryPositions[2];
+u16 gNonLinkLoadEntryIds[6] = {0xed, 0x9e, 0x9f, 0x12e, 0x181, 0};
+Unk020c6d44 gLinkPausePanelByPage[2] = {{1, 0}, {2, 1}};
+u32 gExtendedPaletteFileIds[2][4] = {{0xc0140115, 0xc0100113, 0xc0120116, 0xc0130117},
+                                     {0xc006069f, 0xc003069e, 0xc00406a0, 0xc00506a1}};
+s32 gMenuLayoutIds[4][2] = {{0xa, 0xb}, {7, 7}, {7, 7}, {6, 6}};
+u16 gCommonLoadEntryIds[4] = {0x15, 0x1f, 0x53, 0x181};
+u16 gFingerBlockedBits;
 u32 data_ov000_020ca8e0[2];
 u32 data_ov000_020ca988[10];
-Vector data_ov000_020ca918;
+Vector gFingerTargetPos;
 s32 data_ov000_020c6d94[4][2] = {{4, 0x14}, {5, 0x14}, {6, 0x14}, {7, 0x14}};
 OamSourceEntry *data_ov000_020c6db4[10] = {
     &data_ov054_0216eb80, &data_ov054_0216eb78, &data_ov054_0216eb70, &data_ov054_0216ec80, &data_ov054_0216ebb0,
     &data_ov054_0216eba0, &data_ov054_0216eb90, &data_ov054_0216eb88, &data_ov054_0216eb50, &data_ov054_0216eb60,
 };
-s32 data_ov000_020c6ce0[2] = {0xf, 0x10};
-u8 data_ov000_020ca8ac;
+s32 gLinkMenuLayoutIds[2] = {0xf, 0x10};
+u8 gMenuSecondRowEnabled;
 u8 data_ov000_020ca888;
-u8 data_ov000_020ca8a8;
+u8 gMenuChoiceAccepted;
 s32 gCurrentLayoutId;
-s32 data_ov000_020ca8bc;
+s32 gPosXClampLimit;
 u32 data_ov000_020ca8c0;
-Unk020a1d3cFn data_ov000_020ca968[4] = {
+Unk020a1d3cFn gCourseSceneDrawHandlers[4] = {
     &CourseScene::NopStateHandler,
     &CourseScene::NopStateHandler,
     &CourseScene::DrawPauseMenu,
@@ -1145,18 +1146,18 @@ Unk020a1d3cFn data_ov000_020ca968[4] = {
 u8 data_ov000_020ca880;
 u8 data_ov000_020ca884;
 u32 data_ov000_020ca8d0;
-s32 data_ov000_020ca8b4;
-Unk020a1d3cFn data_ov000_020ca948[4] = {
+s32 gTimeRemaining;
+Unk020a1d3cFn gCourseSceneAdvanceHandlers[4] = {
     &CourseScene::AdvanceStartState,
     &CourseScene::AdvanceActiveState,
     &CourseScene::AdvancePauseMenuState,
     &CourseScene::AdvanceCourseEndState,
 };
 Unk020a3a0c data_ov000_020c6d28 = {CreateCourseScene, 3, 0xa};
-u8 data_ov000_020ca88c;
+u8 gFadeOutRequestedSlotBits;
 u8 data_ov000_020ca894;
 u8 data_ov000_020ca878;
 u8 gMenuPage;
-u8 data_ov000_020ca874;
-Unk02022cb4 *data_ov000_020ca8cc;
+u8 gFingerTargetActive;
+Unk02022cb4 *gMessageFile;
 Unk02022cb4 *data_ov000_020ca8d4;

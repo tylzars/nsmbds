@@ -84,7 +84,7 @@ void GoalFlag::AdvanceCurrentFuncOrDefault() {
 }
 
 BOOL GoalFlag::TryStartGrabAndAward() {
-    if ((u16) (mCollider.mContactCategoryBits & 1) != 0 && ((data_ov000_020ca8b4 + 0xfff) >> 12) != 0) {
+    if ((u16) (mCollider.mContactCategoryBits & 1) != 0 && ((gTimeRemaining + 0xfff) >> 12) != 0) {
         mGrabSlot = mCollider.mContactSlot;
         SlotPlayer *player = GetObjectBySlot(mGrabSlot);
         if (player->mActionsBlocked == 0) {
@@ -192,7 +192,7 @@ BOOL GoalFlag::AdvanceKnockedAway() {
         mVelocity.y = -0x2000;
         mAlwaysInView = 1;
         mDefeated = 1;
-        data_ov000_020ca8bc = mPos.x + 0x48000;
+        gPosXClampLimit = mPos.x + 0x48000;
     } else if (step != -1) {
         this->AdvancePositionByAngle();
         if (mFacing != 0) {

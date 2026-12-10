@@ -472,7 +472,7 @@ void TileMapView::ResetSlot(Vector *b, s32 c, BOOL d) {
     data_ov000_020cae14[c] = 0;
     mLastLeftBoundOverrides[c] = 0;
     mLastBottomBoundOverrides[c] = 0;
-    mTimeRemainingAtLastChange[c] = (data_ov000_020ca8b4 + 0xfff) >> 12;
+    mTimeRemainingAtLastChange[c] = (gTimeRemaining + 0xfff) >> 12;
     if (data_ov000_020cacbc != 0x2f) {
         if (gStuckWatchMode == 1) {
             data_ov000_020cacac[c] = 2;
@@ -784,7 +784,7 @@ s32 TileMapViewProcess::TryInitOnCreate() {
     LoadBg1AndBg3ScreenData();
     ClearAttributeRectsAndLimits();
     for (i = 0; i < GetParticipantCount(); i++) {
-        Vector *e = &data_ov000_020ca928[i];
+        Vector *e = &gSlotEntryPositions[i];
         Vector v;
         v.x = e->x;
         v.y = e->y;
@@ -1123,7 +1123,7 @@ s32 TileMapViewProcess::AdvanceOnExecute() {
     if (data_ov000_020cac98 != 0) {
         RestoreTilePagesFromBackup();
     }
-    if (data_ov000_020ca870 != 0) {
+    if (gMenuOpen != 0) {
         mPrevScale[currentSlot] = gZoom[currentSlot];
         return 1;
     }

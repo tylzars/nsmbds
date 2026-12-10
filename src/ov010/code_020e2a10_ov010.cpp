@@ -439,8 +439,8 @@ void SlotColliderCallback(Collider *self, Collider *other) {
 BOOL Projectile::TryContactForSlot() {
     SlotPlayer *slotObject = GetObjectBySlot(mKind);
     Collider *collider = &gProjectileCollider;
-    data_ov000_020ca8b8->mVelocity.x = mVelocity.x;
-    data_ov000_020ca8b8->SetOwnerSlot(mKind);
+    gSceneDriver->mVelocity.x = mVelocity.x;
+    gSceneDriver->SetOwnerSlot(mKind);
     collider->ResetContactsKeepPrevBits();
     collider->func_ov000_020a445c(&mPos, &gSlotColliderParams, slotObject->mCollider.mDepthFilter, 0);
     if ((u16) (collider->mContactCategoryBits & 0x331) != 0) {

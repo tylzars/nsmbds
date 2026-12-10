@@ -251,7 +251,7 @@ BOOL UnkStruct_ov123_0218c7c0::AdvanceUntilRegisteredIdOrTimeout() {
                 SetCurrentFunc(&data_ov123_0218f7e0);
             } else if (mFirstTimer == 0) {
                 StopSeqAndClearRequest(30);
-                func_ov000_020a189c(1);
+                RequestFadeOutByFlags(1);
                 mTimeoutLatch = 1;
             }
         }
@@ -353,7 +353,7 @@ BOOL UnkStruct_ov123_0218c7c0::AdvanceRequestEndAfterFirstTimer() {
         if (mFirstTimer == 0) {
             RequestEnd();
             StopSeqAndClearRequest(30);
-            func_ov000_020a189c(2);
+            RequestFadeOutByFlags(2);
         }
     }
     return TRUE;

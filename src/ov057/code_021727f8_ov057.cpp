@@ -135,7 +135,7 @@ void WanwanAnchor::RefreshBoundsFromHeight() {
     topLeft.mY = height;
     PlaneVector topLeftArg = topLeft;
     PlaneVector bottomRightArg = bottomRight;
-    mBounds.func_ov000_020ab560(&topLeftArg, &bottomRightArg, 0);
+    mBounds.SetLocalBoundsFromVectors(&topLeftArg, &bottomRightArg, 0);
 }
 
 BOOL WanwanAnchor::AdvanceUntilGroundPounded(s32 argument) {

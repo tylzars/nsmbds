@@ -12,10 +12,10 @@ static inline BOOL func_ov000_020ac7bc_inline1(ReactiveObject *a) {
 }
 
 void func_ov000_020acce4(s32 a) {
-    data_ov000_020cabec = data_ov000_020cac0c[a];
-    data_ov000_020cac04 = data_ov000_020cac3c[a];
-    data_ov000_020cabfc = data_ov000_020cac24[a];
-    data_ov000_020cabf4 = data_ov000_020cac54[a];
+    gFindTopContactsFunc = gFindTopContactsFuncs[a];
+    gFindUndersideContactsFunc = gFindUndersideContactsFuncs[a];
+    gFindSideContactsFunc = gFindSideContactsFuncs[a];
+    gFindSideContactsInBoundsFunc = gFindSideContactsInBoundsFuncs[a];
 }
 
 u32 TileContact::FindTopContactsWithWrap(u32 a, s32 b) {
@@ -57,7 +57,7 @@ u32 TileContact::FindTopContacts(u32 a, s32 b) {
     o3.x &= data_02085aa4;
     mAttachedTo[0] = 0;
     mNextAttached[0] = 0;
-    n = data_ov000_020cabe8;
+    n = gBoundsListHead;
     mAttachCandidates[0] = 0;
     while (n != 0) {
         if ((u8) (n->mOptionFlags & 1) && (a & 0x2000)) {
@@ -167,8 +167,8 @@ u32 TileContact::FindTopContacts(u32 a, s32 b) {
         }
         n->mContactFlags |= h;
         r |= h & ~BOUNDS_CONTACT_FLAG_COIN_COLLECTED;
-        if (n->mUnk_18 != 0 && mOwner != 0) {
-            ((void (*)(void *, void *)) n->mUnk_18)(n->mOwner, mOwner);
+        if (n->mTopContactFunc != 0 && mOwner != 0) {
+            ((void (*)(void *, void *)) n->mTopContactFunc)(n->mOwner, mOwner);
         }
     next:
         n = n->mNext;

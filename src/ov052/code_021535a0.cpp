@@ -1238,7 +1238,7 @@ void InitMainScreenLoadOverlaysAndFiles(void) {
     s32 j;
     for (i = 0; i < 2; i++) {
         for (j = 0; j < 4; j++) {
-            func_02009c64(data_ov000_020c6d54[i][j], 1);
+            func_02009c64(gExtendedPaletteFileIds[i][j], 1);
         }
     }
     if (data_0208ae54[data_020887f0] == 0) {
@@ -1260,7 +1260,7 @@ void InitMainScreenLoadOverlaysAndFiles(void) {
     gTileMapView->LoadFilesAndUploadBgPalettes();
     SetEmitterResourceFile((Unk02022cb4 *) LoadFileToHeapAndStoreCache(FILE_PARTICLE_SPL_MAIN_VS_SPA));
     data_ov000_020ca8d4 = func_02009c64(0xc00e0797, 0);
-    data_ov000_020ca8cc = func_02009c64(GetMessageFileId(4), 0);
+    gMessageFile = func_02009c64(GetMessageFileId(4), 0);
 }
 
 s32 data_ov052_0215b7ec[8] = {0x12, 0x13, 0x14, 0x15, 0x16, 0x17, 0x18, 0x19};

@@ -37,11 +37,11 @@ void func_ov000_020acce4(s32 a);
 void func_ov000_020b02ac(u16 a);
 
 extern u16 data_ov000_020c779c[];
-extern Unk020cac04Fn data_ov000_020cac0c[];
-extern Unk020cac04Fn data_ov000_020cac3c[];
-extern Unk020a94c8Fn data_ov000_020cac24[];
-extern Unk020a94c8FnB data_ov000_020cac54[];
-extern Unk020a94c8FnB data_ov000_020cabf4;
+extern Unk020cac04Fn gFindTopContactsFuncs[];
+extern Unk020cac04Fn gFindUndersideContactsFuncs[];
+extern Unk020a94c8Fn gFindSideContactsFuncs[];
+extern Unk020a94c8FnB gFindSideContactsInBoundsFuncs[];
+extern Unk020a94c8FnB gFindSideContactsInBoundsFunc;
 extern s32 data_ov000_020cadcc[];
 extern s32 data_ov000_020cadd4[];
 extern s32 data_ov000_020cad7c[];

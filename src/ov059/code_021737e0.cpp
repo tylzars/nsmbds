@@ -84,7 +84,7 @@ void ObjBellows::UpdateBoundsTopAndJointScales(s32 a) {
         v2.mY = a;
         PlaneVector v5 = v2;
         PlaneVector v6 = v4;
-        mUnk_484.func_ov000_020ab560(&v5, &v6, 0);
+        mUnk_484.SetLocalBoundsFromVectors(&v5, &v6, 0);
     }
     UpdateJointScales(a);
 }

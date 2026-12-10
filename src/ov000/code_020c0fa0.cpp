@@ -298,9 +298,9 @@ void UploadShowBgsStartShrink(void) {
 
 void DrawSelectionRows(void) {
     s32 touchedRect;
-    s32 b;
-    s32 c;
-    s32 d;
+    s32 secondRowOffsetX;
+    s32 firstRowOffsetX;
+    s32 thirdRowOffset;
     s32 i;
     u8 e;
     u8 f;
@@ -314,10 +314,11 @@ void DrawSelectionRows(void) {
         touchedRect = RectTableFindContaining(data_02085884[1], gTouchX[0], gTouchY[0]);
     }
     f = gSelectedRow != 0;
-    c = gFirstRowOffsetX;
-    func_0200419c(2, data_ov054_0216e3cc, 0, f, 0, 0, 0, 0, 0, c, 0);
-    func_0200419c(data_ov000_020ca240[gFirstRowValue], data_ov000_020ca24c[gFirstRowValue], 0, f, 0, 0, 0, 0, 0, c, 0);
-    func_0200419c(0, data_ov054_0216e5c4, 0, f, 0, 0, 0, 0, 0, c, 0);
+    firstRowOffsetX = gFirstRowOffsetX;
+    func_0200419c(2, data_ov054_0216e3cc, 0, f, 0, 0, 0, 0, 0, firstRowOffsetX, 0);
+    func_0200419c(data_ov000_020ca240[gFirstRowValue], data_ov000_020ca24c[gFirstRowValue], 0, f, 0, 0, 0, 0, 0,
+                  firstRowOffsetX, 0);
+    func_0200419c(0, data_ov054_0216e5c4, 0, f, 0, 0, 0, 0, 0, firstRowOffsetX, 0);
     for (i = 0; i < 2; i++) {
         if ((i == 0 && touchedRect == 2) || (i == 1 && touchedRect == 3) ||
             (gSelectedRow == 0 && ((i == 0 && (data_02087650[data_02087634].mDownBits & 0x20) != 0) ||
@@ -328,9 +329,9 @@ void DrawSelectionRows(void) {
         } else {
             e = 2;
         }
-        func_0200419c(data_ov000_020ca230[i], data_ov000_020ca210[i], 0, e, 0, 0, 0, 0, 0, c, 0);
+        func_0200419c(data_ov000_020ca230[i], data_ov000_020ca210[i], 0, e, 0, 0, 0, 0, 0, firstRowOffsetX, 0);
     }
-    b = gFirstRowOffsetX + gSecondRowExtraOffsetX;
+    secondRowOffsetX = gFirstRowOffsetX + gSecondRowExtraOffsetX;
     if (gSecondRowValue == 1) {
         if (gSelectedRow == 1) {
             e = 0xfd;
@@ -344,15 +345,16 @@ void DrawSelectionRows(void) {
             e = 0;
         }
     }
-    func_0200419c(9, data_ov054_0216e40c, 0, e, 0, 0, 0, 0, 0, b, 0);
+    func_0200419c(9, data_ov054_0216e40c, 0, e, 0, 0, 0, 0, 0, secondRowOffsetX, 0);
     f = gSelectedRow != 1;
-    func_0200419c(6, data_ov054_0216e49c, 0, f, 0, 0, 0, 0, 0, b, 0);
+    func_0200419c(6, data_ov054_0216e49c, 0, f, 0, 0, 0, 0, 0, secondRowOffsetX, 0);
     for (i = 0; i < 2; i++) {
-        func_0200419c(data_ov000_020ca258[gSecondRowValue][i], data_ov000_020ca220[i], 0, f, 0, 0, 0, 0, 0, b, 0);
+        func_0200419c(data_ov000_020ca258[gSecondRowValue][i], data_ov000_020ca220[i], 0, f, 0, 0, 0, 0, 0,
+                      secondRowOffsetX, 0);
     }
-    func_0200419c(data_ov000_020ca228[gSecondRowValue], data_ov000_020ca218[gSecondRowValue], 0, f, 0, 0, 0, 0, 0, b,
-                  0);
-    func_0200419c(1, data_ov054_0216e674, 0, f, 0, 0, 0, 0, 0, b, 0);
+    func_0200419c(data_ov000_020ca228[gSecondRowValue], data_ov000_020ca218[gSecondRowValue], 0, f, 0, 0, 0, 0, 0,
+                  secondRowOffsetX, 0);
+    func_0200419c(1, data_ov054_0216e674, 0, f, 0, 0, 0, 0, 0, secondRowOffsetX, 0);
     for (i = 0; i < 2; i++) {
         if ((i == 0 && touchedRect == 4) || (i == 1 && touchedRect == 5) ||
             (gSelectedRow == 1 && ((i == 0 && (data_02087650[data_02087634].mDownBits & 0x20) != 0) ||
@@ -363,7 +365,7 @@ void DrawSelectionRows(void) {
         } else {
             e = 2;
         }
-        func_0200419c(data_ov000_020ca238[i], data_ov000_020ca210[i], 0, e, 0, 0, 0, 0, 0, b, 0);
+        func_0200419c(data_ov000_020ca238[i], data_ov000_020ca210[i], 0, e, 0, 0, 0, 0, 0, secondRowOffsetX, 0);
     }
     if (gSelectedRow == 2) {
         if ((u8) (gSelectionScreenState + 251) <= 1) {
@@ -374,6 +376,7 @@ void DrawSelectionRows(void) {
     } else {
         e = 1;
     }
-    d = gThirdRowOffset;
-    func_0200419c(0x12, data_ov054_0216e4cc, 0, e, 0, 0, 0, 0, 0, d, gThirdRowExtraOffsetY + d);
+    thirdRowOffset = gThirdRowOffset;
+    func_0200419c(0x12, data_ov054_0216e4cc, 0, e, 0, 0, 0, 0, 0, thirdRowOffset,
+                  gThirdRowExtraOffsetY + thirdRowOffset);
 }

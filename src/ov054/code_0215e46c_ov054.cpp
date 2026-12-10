@@ -94,20 +94,20 @@ void CourseScene::InitCourseSetup() {
     if (data_02085a5c != 0) {
         u16 timeLimitSeconds = data_0208b168[0]->mStartTime;
         if (timeLimitSeconds != 0) {
-            data_ov000_020ca8b4 = timeLimitSeconds << 12;
+            gTimeRemaining = timeLimitSeconds << 12;
         }
     }
     data_ov000_020ca898 = 1;
     if ((u32) (flatIndex - 0xb0) <= 3) {
         data_ov000_020ca898 |= 0x20;
     }
-    data_ov000_020ca870 = 0;
+    gMenuOpen = 0;
     data_ov000_020ca880 = 8;
     data_ov000_020ca888 = 0;
     data_ov000_020ca8c0 = 0;
     data_ov000_020ca87c = 0;
     data_ov000_020ca878 = 0;
-    data_ov000_020ca8a0 = 0;
+    gMenuCursorRow = 0;
     mInputClearPending[0] = 0;
     mInputClearPending[1] = 0;
     mMenuScale = 0;
@@ -129,7 +129,7 @@ void CourseScene::InitCourseSetup() {
     ((SubScreen *) &mSubScreen)->InitSubScreen();
     u16 v7 = 0;
     GXS_LoadBGPltt(&v7, 0, 2);
-    data_ov000_020ca8b8 = (WorldObject *) CreateWithStartValues(PROCESS_KIND_SCENE_DRIVER, 0, 0, 0, 0, 0);
+    gSceneDriver = (WorldObject *) CreateWithStartValues(PROCESS_KIND_SCENE_DRIVER, 0, 0, 0, 0, 0);
     InitColliderList();
     gListTail = 0;
     gListHead = 0;
@@ -150,20 +150,20 @@ void CourseScene::InitCourseSetup() {
         SetSlotPower(0, 4);
         SetSlotPower(1, 4);
     }
-    *&data_ov000_020ca928[0] = ComputeEntryPositionAndSetSlotBit(gStartEntrySetup.mEntryIds[0], 0);
+    *&gSlotEntryPositions[0] = ComputeEntryPositionAndSetSlotBit(gStartEntrySetup.mEntryIds[0], 0);
     if (gStartEntrySetup.mEntryIds[0] == gStartEntrySetup.mEntryIds[1]) {
-        *&data_ov000_020ca928[1] = *&data_ov000_020ca928[0];
-        data_ov000_020ca928[1].x -= 0x10000;
+        *&gSlotEntryPositions[1] = *&gSlotEntryPositions[0];
+        gSlotEntryPositions[1].x -= 0x10000;
     } else {
-        *&data_ov000_020ca928[1] = ComputeEntryPositionAndSetSlotBit(gStartEntrySetup.mEntryIds[1], 1);
+        *&gSlotEntryPositions[1] = ComputeEntryPositionAndSetSlotBit(gStartEntrySetup.mEntryIds[1], 1);
     }
     Vector v5;
     s32 v8;
     for (v8 = 0; v8 < 2; v8++) {
         s32 v9 = 0;
-        s32 v10 = data_ov000_020ca928[v8].x;
-        s32 v11 = data_ov000_020ca928[v8].y;
-        s32 v12 = data_ov000_020ca928[v8].z;
+        s32 v10 = gSlotEntryPositions[v8].x;
+        s32 v11 = gSlotEntryPositions[v8].y;
+        s32 v12 = gSlotEntryPositions[v8].z;
         v5.x = v10;
         data_ov000_020caeb8[v8].x = v10;
         data_ov000_020caed8[v8].x = v9;
@@ -207,7 +207,7 @@ void CourseScene::InitCourseSetup() {
         if ((slotMask & (1 << slotIndex)) != 0) {
             s32 v23 = LookupEntryEntranceTypeValue(gStartEntrySetup.mEntryIds[slotIndex]);
             CreateSlotObject(slotIndex, GetSlotCharacter(slotIndex), ((v16 & 0xf) << 16) | ((u8) v23 << 24),
-                             &data_ov000_020ca928[slotIndex], v18);
+                             &gSlotEntryPositions[slotIndex], v18);
         }
     }
     data_ov000_020caa38 = (WorldObject *) CreateChildOrNullIfEndRequested(PROCESS_KIND_COURSE_CAMERA, this, 0, 0);
@@ -247,20 +247,20 @@ void CourseScene::InitCourseSetup() {
     }
     u32 v28 = ComputeCreateArgument(0, GetSlotCharacter(gCurrentSlot), data_02085a5c);
     CreateWithStartValues(PROCESS_KIND_ROUND_BANNER, v28, 0, 0, 0, 0);
-    if (((data_ov000_020ca8b4 + 0xfff) >> 12) <= 100) {
+    if (((gTimeRemaining + 0xfff) >> 12) <= 100) {
         TrySetTempoRatio(0x166);
     }
     u8 v29 = data_02088bdc.mFirstEntryFlags.mFlagsByEntry[data_02088bdc.mWorldIndex][(u8) data_02088bdc.mCourseIndex];
-    data_ov000_020ca8ac = 0;
+    gMenuSecondRowEnabled = 0;
     if ((u8) (v29 & 0x80) != 0) {
         if ((data_02085acc & 0x20) == 0) {
-            data_ov000_020ca8ac = 1;
+            gMenuSecondRowEnabled = 1;
         }
     }
     data_ov000_020ca884 = 0;
-    data_ov000_020ca9b0.func_020144a8();
-    data_ov000_020ca9b0.CreateOptionTexts();
-    data_ov000_020ca9b0.SetupLinesLayout();
+    gChoicePanel.func_020144a8();
+    gChoicePanel.CreateOptionTexts();
+    gChoicePanel.SetupLinesLayout();
     gCurrentLayoutId = -1;
     CreateChildOrNullIfEndRequested(PROCESS_KIND_VALUE_GAUGE, this, 0, 0);
     mUnk_6410 = data_02088bdc.mUnk_38;

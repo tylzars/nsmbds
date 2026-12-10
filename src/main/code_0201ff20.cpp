@@ -17,7 +17,7 @@ u32 GetLifeRemovalCount(s32 slotIndex) {
 
 // Raises the slot's removal count only while the time left, rounded up to whole seconds, is not 0.
 void AddLifeRemovalIfTimeRemaining(s32 slotIndex) {
-    if (((data_ov000_020ca8b4 + 0xfff) >> 12) != 0) {
+    if (((gTimeRemaining + 0xfff) >> 12) != 0) {
         gLifeRemovalCounts[slotIndex]++;
     }
 }

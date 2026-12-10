@@ -274,8 +274,8 @@ extern "C" {
 void SetSlotPower(s32 slotIndex, s8 value);
 }
 void RefreshSlotViewCenterAndVelocity(SlotPlayer *a, s32 b);
-void func_ov000_020a189c(u32 a);
-void RequestFadeOutAndEnableSubScreen(s32 a, u32 b);
+void RequestFadeOutByFlags(u32 flags);
+void RequestFadeOutAndEnableSubScreen(s32 objectId, u32 objectArgument);
 
 void func_ov011_0212dbac(void *a);
 void func_ov011_0212dbd8(void *a);

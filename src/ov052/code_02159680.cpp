@@ -137,7 +137,7 @@ void RoundScoreboard::UpdateRoundWinner() {
 
 s32 RoundScoreboard::AdvanceOnExecute() {
     s32 i;
-    if (data_ov000_020ca870 != 0) {
+    if (gMenuOpen != 0) {
         return 1;
     }
     for (i = 0; i < 2; i++) {
