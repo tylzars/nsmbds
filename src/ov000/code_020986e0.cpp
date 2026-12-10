@@ -775,7 +775,7 @@ s32 gHorizontalLimit;
 s32 data_ov000_020ca2b0;
 u32 gGlobalReactionFlags;
 u8 *gLastEntryFlagsPointer;
-Unk0209bf10C gCreationFlagMask;
+CreationFlagMask gCreationFlagMask;
 u8 gRedCoinCounts[8];
 s32 gPrevEntryEdgeY[2];
 s32 gPrevEntryViewTop[2];

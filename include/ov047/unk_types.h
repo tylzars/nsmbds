@@ -8,14 +8,14 @@
 #include "main/code_0200a234.h"
 
 class Dossy;
-typedef void (Dossy::*Unk021482f4Fn)();
+typedef void (Dossy::*DossyFn)();
 
-struct Unk021482f4A {
-    u32 mUnk_00 : 8;
+struct DossyCreationWord {
+    u32 mStartIndex : 8;
     u32 pad_08 : 12;
-    u32 mUnk_14 : 4;
-    u32 mUnk_18 : 4;
-    u32 mUnk_1c : 4;
+    u32 mSizeIndexBits : 4;
+    u32 mFacingBits : 4;
+    u32 mPathId : 4;
 };
 
 // SpeedScaledPathFollower: the PathFollower whose speed update scales the target speed by the factor it is given.
@@ -67,7 +67,7 @@ public:
     /* 72b */ u8 mUnk_72b;
 };
 
-extern Unk021482f4Fn gDossyStateAdvanceFuncs[];
+extern DossyFn gDossyStateAdvanceFuncs[];
 extern s16 gDossyAngleYByFacing[2];
 extern s32 gDossyEmitterKindBySize[4];
 extern s32 gDossyScaleBySize[4];

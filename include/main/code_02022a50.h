@@ -47,7 +47,7 @@ struct Unk02021eb8 {
     /* 04 */ EmitOnStartKeeper mUnk_04;
 };
 
-typedef void (*Unk02022aacFn)(ParticleEmitter *, void *);
+typedef void (*ParticleEmitterStoreFn)(ParticleEmitter *, void *);
 
 class UnkStruct_02023180 {
 public:
@@ -91,7 +91,8 @@ void StoreEmitterWord(ParticleEmitter *particleEmitter, void *b);
 void func_02022a70(ParticleEmitter *particleEmitter, void *b);
 ParticleEmitter *CreateEmitterAtWithThreeHalfwords(u32 resourceId, Vector *position, void *c);
 void StoreEmitterThreeHalfwords(ParticleEmitter *particleEmitter, void *b);
-ParticleEmitter *CreateEmitterAtWithOptionalCallback(u32 resourceId, Vector *position, void *c, Unk02022aacFn d);
+ParticleEmitter *CreateEmitterAtWithOptionalCallback(u32 resourceId, Vector *position, void *c,
+                                                     ParticleEmitterStoreFn d);
 ParticleEmitter *CreateEmitterAt(u32 resourceId, Vector *position);
 void DrawEmitterManagers(void);
 u32 LookupSecondResourceFileId(void);

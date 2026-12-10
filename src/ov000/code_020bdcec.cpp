@@ -1232,8 +1232,8 @@ s32 ComputeSavedProgressX(void) {
 }
 
 void SubScreenPanel::AdvanceMosaicTransition() {
-    static Unk020be378Fn v1[3] = {&SubScreenPanel::GrowMosaic, &SubScreenPanel::ReloadBg3ScreenAtFullMosaic,
-                                  &SubScreenPanel::ShrinkMosaic};
+    static SubScreenPanelVoidNoArgFn v1[3] = {&SubScreenPanel::GrowMosaic, &SubScreenPanel::ReloadBg3ScreenAtFullMosaic,
+                                              &SubScreenPanel::ShrinkMosaic};
 
     if (gSubBg3ScreenIndex & 0x80) {
         gSubBg3ScreenIndex &= 0x7f;

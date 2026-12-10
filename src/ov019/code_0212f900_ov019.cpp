@@ -2676,12 +2676,8 @@ inline ChorotankVoidNoArgFn Chorotank::GetChoropuHurtSameLevelFromAddDamageAndSt
 }
 
 ChorotankIndexFn gChorotankBodyStateFuncs[8] = {
-    Chorotank::GetBodyReadyForBodyStateTable(),
-    Chorotank::GetBodyUntilActivatedForBodyStateTable(),
-    Chorotank::GetBodyFlipSideForBodyStateTable(),
-    Chorotank::GetBodyFireForBodyStateTable(),
-    Chorotank::GetBodySweepFireForBodyStateTable(),
-    Chorotank::GetBodyRequestNextForBodyStateTable(),
-    Chorotank::GetBodyActivateForBodyStateTable(),
-    Chorotank::GetBodyFallAwayForBodyStateTable(),
+    Chorotank::GetBodyReadyForBodyStateTable(),     Chorotank::GetBodyUntilActivatedForBodyStateTable(),
+    Chorotank::GetBodyFlipSideForBodyStateTable(),  Chorotank::GetBodyFireForBodyStateTable(),
+    Chorotank::GetBodySweepFireForBodyStateTable(), Chorotank::GetBodyRequestNextForBodyStateTable(),
+    Chorotank::GetBodyActivateForBodyStateTable(),  Chorotank::GetBodyFallAwayForBodyStateTable(),
 };

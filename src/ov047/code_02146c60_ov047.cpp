@@ -34,7 +34,7 @@ struct Init {
 };
 static Init sInit;
 s32 gDossyEmitterKindBySize[4] = {0x1b, 0x1a, 0x1a, 0x1a};
-Unk021482f4Fn gDossyStateAdvanceFuncs[4];
+DossyFn gDossyStateAdvanceFuncs[4];
 s32 gDossyScaleBySize[4] = {0xa00, 0x1000, 0x1200, 0x1800};
 AngleLineRecord gDossyAngleLineByFacing[2] = {{0, 0, 0x24800, 0x2c000, -0x10000, 0, 0},
                                               {0, 0, 0x24800, 0x10000, -0x2c000, 0, 0}};
@@ -44,18 +44,18 @@ Process *CreateDossy(void) {
 }
 
 s32 Dossy::TryInitOnCreate() {
-    Unk021482f4A spawnParams = *(Unk021482f4A *) &mCreationParam;
+    DossyCreationWord spawnParams = *(DossyCreationWord *) &mCreationParam;
     s32 i;
     for (i = 0; i < 4; i++) {
         mAllLines[i] = NULL;
     }
-    if (spawnParams.mUnk_00 != 0xff) {
+    if (spawnParams.mStartIndex != 0xff) {
         if (data_02085a1c != 0) {
-            if (spawnParams.mUnk_00 == 0) {
+            if (spawnParams.mStartIndex == 0) {
                 return FALSE;
             }
         } else {
-            if (spawnParams.mUnk_00 != 0) {
+            if (spawnParams.mStartIndex != 0) {
                 return FALSE;
             }
         }
@@ -64,8 +64,8 @@ s32 Dossy::TryInitOnCreate() {
         return FALSE;
     }
     mDossyNsbmdAndNsbca.StartAnimationBlend(0, 10, 0, 0x800, 0);
-    mFacing = spawnParams.mUnk_18;
-    mSizeIndex = spawnParams.mUnk_14 & 3;
+    mFacing = spawnParams.mFacingBits;
+    mSizeIndex = spawnParams.mSizeIndexBits & 3;
     s32 scale = gDossyScaleBySize[mSizeIndex];
     mScale.x = scale;
     mScale.y = scale;
@@ -89,7 +89,7 @@ s32 Dossy::TryInitOnCreate() {
     mSpeedScale = 0x1000;
     mSpeedScaleTimer = 0;
     mEmitterHandle = 0;
-    mPathFollower.TryStartOnPath(spawnParams.mUnk_1c, &mPathPos, &mVelocity, &mMoveSpeed, spawnParams.mUnk_00, 0);
+    mPathFollower.TryStartOnPath(spawnParams.mPathId, &mPathPos, &mVelocity, &mMoveSpeed, spawnParams.mStartIndex, 0);
     mPos.x = mPathPos.x;
     mPos.y = mPathPos.y;
     mPos.z = mPathPos.z;

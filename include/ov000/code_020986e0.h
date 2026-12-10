@@ -26,7 +26,7 @@ struct Unk0209a23cA {
     /* 08 */ s32 mOffsetY;
 };
 
-struct Unk0209a23cB {
+struct SecondContactRecord {
     /* 00 */ ReactiveObject *mObject;
     /* 04 */ s32 mOffsetX;
     /* 08 */ s32 mOffsetY;
@@ -262,7 +262,7 @@ public:
     /* 2ce */ u8 pad_2ce[2];
     /* 2d0 */ s32 mUnk_2d0;
     /* 2d4 */ Unk0209a23cA mPlayerContactRecords[2];
-    /* 2ec */ Unk0209a23cB mSecondContactRecords[2];
+    /* 2ec */ SecondContactRecord mSecondContactRecords[2];
     /* 30c */ Vector mUnk_30c;
     /* 31c */ Vector mSurfaceVelocity;
     /* 32c */ s32 mUnk_32c;
@@ -428,7 +428,7 @@ struct Unk0209bf10B {
     /* 3e0 */ u8 mUnk_3e0;
 };
 
-union Unk0209bf10C {
+union CreationFlagMask {
     u64 mUnk_00;
 };
 
@@ -574,7 +574,7 @@ extern u32 gGlobalReactionFlags;
 extern s32 gPrevEntryViewLeft[2];
 extern s32 gPrevEntryEdgeX[2];
 extern u32 gKnockUpRectMasks[2];
-extern Unk0209bf10C gCreationFlagMask;
+extern CreationFlagMask gCreationFlagMask;
 extern s32 gPrevEntryEdgeY[2];
 extern s32 gPrevEntryViewTop[2];
 extern u8 gRedCoinCounts[8];

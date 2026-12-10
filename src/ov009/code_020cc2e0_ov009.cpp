@@ -51,7 +51,6 @@
 #include "main/code_0200a3d0.h"
 #include "ov000/code_020a3a5c.h"
 
-
 const TouchRectTable gTouchRects = {{{0, 0xe0, 0xa0, 0xff, 0xbf}, {-1, 0, 0, 0, 0}}};
 const u32 gTitleSceneSeqList[3] = {0x6d, 0x6e, 0x70};
 inline TitleSequenceFn TitleSequence::GetNopStateHandlerFourth() {
@@ -80,7 +79,6 @@ const Unk020d9684 gLogoPartDrawEntries[3][2] = {
 inline TitleMenuFn TitleMenu::GetAdvanceMenuSlideInAfterKeysUp() {
     return &TitleMenu::AdvanceMenuSlideInAfterKeysUp;
 }
-
 
 Process *CreateTitleMenu(void) {
     return new TitleMenu();
@@ -182,11 +180,7 @@ void TitleMenu::LoadMenuTitleSubScreenFiles() {
 
 s32 TitleMenu::AdvanceOnExecute() {
     static TitleMenuFn v1[5] = {
-        GetAdvanceMenu(),
-        GetAdvanceSlotList(),
-        GetAdvanceSlotPair(),
-        GetAdvanceSingleSlot(),
-        GetAdvanceButtonRows(),
+        GetAdvanceMenu(), GetAdvanceSlotList(), GetAdvanceSlotPair(), GetAdvanceSingleSlot(), GetAdvanceButtonRows(),
     };
     if (mCreationParam == 0) {
         RefreshTouchState();
@@ -2376,11 +2370,7 @@ inline TitleSequenceFn TitleSequence::GetPutBackgroundTwoInFrontAfterFrames() {
 
 s32 TitleMenu::DrawObject() {
     static TitleMenuFn v1[5] = {
-        GetDrawMenu(),
-        GetDrawSlotList(),
-        GetDrawSlotPair(),
-        GetDrawSingleSlot(),
-        GetDrawButtonRows(),
+        GetDrawMenu(), GetDrawSlotList(), GetDrawSlotPair(), GetDrawSingleSlot(), GetDrawButtonRows(),
     };
     (this->*v1[mState])();
     mTitleSequence.func_ov009_020cd994();
@@ -2532,8 +2522,9 @@ void TitleMenu::DrawButtonRows() {
     AddSubOamEntriesAtEntryPos(0, data_ov054_0216e5c4, 0, rowImage, 0, 0, 0, NULL, 0, firstButtonOffset, 0);
     for (i = 0; i < 2; i++) {
         if ((i == 0 && touchedRectIndex == 2) || (i == 1 && touchedRectIndex == 3) ||
-            (mButtonRowsSelected == 0 && ((i == 0 && (data_02087650[data_02087634].mDownBits & DOWN_AND_PRESSED_BITS_LEFT) != 0) ||
-                                          (i == 1 && (data_02087650[data_02087634].mDownBits & DOWN_AND_PRESSED_BITS_RIGHT) != 0)))) {
+            (mButtonRowsSelected == 0 &&
+             ((i == 0 && (data_02087650[data_02087634].mDownBits & DOWN_AND_PRESSED_BITS_LEFT) != 0) ||
+              (i == 1 && (data_02087650[data_02087634].mDownBits & DOWN_AND_PRESSED_BITS_RIGHT) != 0)))) {
             entryImage = 1;
         } else if (mButtonRowsSelected == 0) {
             entryImage = 0;
@@ -2570,8 +2561,9 @@ void TitleMenu::DrawButtonRows() {
     AddSubOamEntriesAtEntryPos(1, data_ov054_0216e674, 0, rowImage, 0, 0, 0, NULL, 0, buttonOffsetSum, 0);
     for (i = 0; i < 2; i++) {
         if ((i == 0 && touchedRectIndex == 4) || (i == 1 && touchedRectIndex == 5) ||
-            (mButtonRowsSelected == 1 && ((i == 0 && (data_02087650[data_02087634].mDownBits & DOWN_AND_PRESSED_BITS_LEFT) != 0) ||
-                                          (i == 1 && (data_02087650[data_02087634].mDownBits & DOWN_AND_PRESSED_BITS_RIGHT) != 0)))) {
+            (mButtonRowsSelected == 1 &&
+             ((i == 0 && (data_02087650[data_02087634].mDownBits & DOWN_AND_PRESSED_BITS_LEFT) != 0) ||
+              (i == 1 && (data_02087650[data_02087634].mDownBits & DOWN_AND_PRESSED_BITS_RIGHT) != 0)))) {
             entryImage = 1;
         } else if (mButtonRowsSelected == 1) {
             entryImage = 0;
@@ -3916,4 +3908,3 @@ void *gMenuEntryOamSourceEntries[4] = {data_ov009_020db4ac, data_ov009_020db56c,
 inline TitleMenuFn TitleMenu::GetResetSlotList() {
     return &TitleMenu::ResetSlotList;
 }
-

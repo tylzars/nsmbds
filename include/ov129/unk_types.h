@@ -1023,12 +1023,12 @@ struct ScreenPoint {
     /* 02 */ s16 mPosY;
 };
 
-class UnkStruct_0211b7ec {
+class MissileTarget {
 public:
     virtual BOOL TryContactMissile(Missile *a) = 0;
 };
 
-class Supply : public UnkStruct_0211b7ec {
+class Supply : public MissileTarget {
 public:
     Supply();
     ~Supply();
@@ -1111,7 +1111,7 @@ public:
 class Thrower;
 typedef void (Thrower::*ThrowerFn)();
 
-class Thrower : public UnkStruct_0211b7ec {
+class Thrower : public MissileTarget {
 public:
     Thrower();
     virtual BOOL TryContactMissile(Missile *missilePtr);

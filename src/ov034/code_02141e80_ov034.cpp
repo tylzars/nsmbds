@@ -13,14 +13,30 @@
 
 inline Vector::Vector() {}
 
-inline NetNokonokoFn NetNokonoko::RotateToOtherDepthFromMoveAlongX() { return &NetNokonoko::AdvanceRotateToOtherDepth; }
-inline NetNokonokoFn NetNokonoko::MoveAlongYFromJumpLand() { return &NetNokonoko::AdvanceMoveAlongYUntilNoFlaggedTile; }
-inline NetNokonokoFn NetNokonoko::MoveAlongXFromRotate() { return &NetNokonoko::AdvanceMoveAlongXUntilNoFlaggedTile; }
-inline NetNokonokoFn NetNokonoko::MoveAlongYFromRotate() { return &NetNokonoko::AdvanceMoveAlongYUntilNoFlaggedTile; }
-inline NetNokonokoFn NetNokonoko::MoveAlongYFromInit() { return &NetNokonoko::AdvanceMoveAlongYUntilNoFlaggedTile; }
-inline NetNokonokoFn NetNokonoko::FlipFacingFromMoveAlongY() { return &NetNokonoko::AdvanceFlipFacingAndAnimate; }
-inline NetNokonokoFn NetNokonoko::MoveAlongXFromInit() { return &NetNokonoko::AdvanceMoveAlongXUntilNoFlaggedTile; }
-inline NetNokonokoFn NetNokonoko::JumpFromFlipFacing() { return &NetNokonoko::AdvanceJumpRotateYawAndLand; }
+inline NetNokonokoFn NetNokonoko::RotateToOtherDepthFromMoveAlongX() {
+    return &NetNokonoko::AdvanceRotateToOtherDepth;
+}
+inline NetNokonokoFn NetNokonoko::MoveAlongYFromJumpLand() {
+    return &NetNokonoko::AdvanceMoveAlongYUntilNoFlaggedTile;
+}
+inline NetNokonokoFn NetNokonoko::MoveAlongXFromRotate() {
+    return &NetNokonoko::AdvanceMoveAlongXUntilNoFlaggedTile;
+}
+inline NetNokonokoFn NetNokonoko::MoveAlongYFromRotate() {
+    return &NetNokonoko::AdvanceMoveAlongYUntilNoFlaggedTile;
+}
+inline NetNokonokoFn NetNokonoko::MoveAlongYFromInit() {
+    return &NetNokonoko::AdvanceMoveAlongYUntilNoFlaggedTile;
+}
+inline NetNokonokoFn NetNokonoko::FlipFacingFromMoveAlongY() {
+    return &NetNokonoko::AdvanceFlipFacingAndAnimate;
+}
+inline NetNokonokoFn NetNokonoko::MoveAlongXFromInit() {
+    return &NetNokonoko::AdvanceMoveAlongXUntilNoFlaggedTile;
+}
+inline NetNokonokoFn NetNokonoko::JumpFromFlipFacing() {
+    return &NetNokonoko::AdvanceJumpRotateYawAndLand;
+}
 
 Process *CreateNetNokonoko(void) {
     return new NetNokonoko;

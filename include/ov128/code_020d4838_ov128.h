@@ -52,7 +52,7 @@ public:
 };
 
 class JumpScene;
-typedef void (JumpScene::*Unk020d4a54Fn)();
+typedef void (JumpScene::*JumpSceneFn)();
 
 class JumpScene : public TwoCameraScene {
 public:
@@ -75,7 +75,7 @@ public:
     void EnterStartTimer();
     void LoadBg2();
 
-    /* 2eac */ Unk020d4a54Fn mHandlerFunc;
+    /* 2eac */ JumpSceneFn mHandlerFunc;
     /* 2eb4 */ Character mCharacters[3];
     /* 31e4 */ Floater mFloaters[6];
     /* 39dc */ NumberPopup mNumberPopups[16];

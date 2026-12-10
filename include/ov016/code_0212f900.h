@@ -16,11 +16,11 @@ class SandWorm;
 
 typedef BOOL (SandWorm::*SandWormFn)();
 
-struct Unk02133a9cA {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
+struct SandWormColliderBounds {
+    /* 00 */ s32 mOffsetX;
+    /* 04 */ s32 mOffsetY;
+    /* 08 */ s32 mHalfWidth;
+    /* 0c */ s32 mHalfHeight;
 };
 
 class SandWorm : public AnimatedModelObject {
@@ -106,7 +106,7 @@ public:
     /* 61c */ Collider mSecondPartCollider;
     /* 6cc */ Collider mThirdPartCollider;
     /* 77c */ Collider mFourthPartCollider;
-    /* 82c */ Unk02133a9cA mColliderBounds[6];
+    /* 82c */ SandWormColliderBounds mColliderBounds[6];
     /* 88c */ Vector mHomePos;
     /* 89c */ Vector mGroundModelPos;
     /* 8ac */ Vector mFirstPartPos;

@@ -4638,7 +4638,7 @@ alias data_ov129_0211b6ac _ZTV9TeamScore 8
 alias data_ov129_0211b704 _ZTV10ScoreToken 8
 alias data_ov129_0211b71c _ZTV18UnkStruct_0210921c 8
 alias data_ov129_0211b764 _ZTV17MultiMissileScene 8
-alias data_ov129_0211b7ec _ZTV18UnkStruct_0211b7ec 8
+alias data_ov129_0211b7ec _ZTV13MissileTarget 8
 alias data_ov129_02119bbc _ZTV17MultiDropBinScene 8
 
 alias _ZN13AnimationFileC1Ej _Z19func_ov130_021249ecPvj 0

@@ -8,7 +8,7 @@
 class PuyoLift;
 class FlagRamp;
 
-struct Unk02186384A {
+struct PuyoLiftCreationWord {
     u32 mUnk_00;
 };
 

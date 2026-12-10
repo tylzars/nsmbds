@@ -2925,7 +2925,7 @@ data_ov129_0211b71c kind:data(any) addr:0x0211b71c
 gTeamStartPositions kind:data(any) addr:0x0211b72c
 _ZTV17MultiMissileScene kind:data(word[34]) addr:0x0211b75c
 data_ov129_0211b764 kind:data(any) addr:0x0211b764
-_ZTV18UnkStruct_0211b7ec kind:data(word[3]) addr:0x0211b7e4 weak
+_ZTV13MissileTarget kind:data(word[3]) addr:0x0211b7e4 weak
 data_ov129_0211b7ec kind:data(word) addr:0x0211b7ec
 data_ov129_0211b7f0 kind:data(any) addr:0x0211b7f0
 @3468 kind:data(any) addr:0x0211b7f8 local

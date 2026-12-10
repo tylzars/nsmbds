@@ -243,7 +243,8 @@ ParticleEmitter *CreateEmitterAt(u32 resourceId, Vector *position) {
     return SPLManager_CreateEmitter(gEmitterManagers->mFirstEmitterManager, resourceId, &v);
 }
 
-ParticleEmitter *CreateEmitterAtWithOptionalCallback(u32 resourceId, Vector *position, void *c, Unk02022aacFn d) {
+ParticleEmitter *CreateEmitterAtWithOptionalCallback(u32 resourceId, Vector *position, void *c,
+                                                     ParticleEmitterStoreFn d) {
     Vector v;
 
     v.x = position->x;
