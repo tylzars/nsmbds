@@ -16,6 +16,7 @@
 #include "code_02044cc8.h"
 #include "code_02059220.h"
 #include "code_0205a094.h"
+#include "ov000/code_020a03ac.h"
 
 ProcessKindRecord gFlyingBlockRecord = {{CreateFlyingBlock, 0x104, 0x104}, LoadFlyingBlockFiles};
 

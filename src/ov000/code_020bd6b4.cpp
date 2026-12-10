@@ -36,6 +36,7 @@
 #include "code_0205582c.h"
 #include "code_02060f04.h"
 #include "code_02066e98.h"
+#include "ov000/code_020a12dc.h"
 
 // Per slot: the state that selects the draw and advance handler.
 s32 gSubScreenStateBySlot[2];

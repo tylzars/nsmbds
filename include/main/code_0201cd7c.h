@@ -101,8 +101,6 @@ extern Unk0208aebc data_0208aebc;
 
 void SetHandler(s32 a);
 
-extern u8 data_ov000_020ca850;
-extern u32 data_02085aa4;
 extern const s16 data_02080304[];
 extern Unk0201cd7c *data_0208ae8c;
 extern s32 data_0208ae98;

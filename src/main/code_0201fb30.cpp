@@ -4,6 +4,7 @@
 #include "main/code_02009560.h"
 #include "main/code_0201f2e0.h"
 #include "ov011/code_0212b160.h"
+#include "main/code_02006b64.h"
 
 void FrameCounter::AdvanceFrame() {
     s32 n;

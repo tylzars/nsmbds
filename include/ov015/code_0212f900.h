@@ -135,6 +135,5 @@ void ApplyJointRotations(NNSG3dRS *renderState);
 
 extern const ColliderParams gBossPackunColliderParams;
 extern const Vec3 gBoundsAnchorOffset;
-extern u32 data_ov000_020ca8c0;
 
 extern ProcessKindRecord gBossPackunRecord;

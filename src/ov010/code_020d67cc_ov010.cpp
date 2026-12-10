@@ -29,6 +29,9 @@
 #include "code_0205a340.h"
 #include "code_02044cc8.h"
 #include "ov010/code_020d67cc_ov010.h"
+#include "ov000/code_020a03ac.h"
+#include "ov000/code_020acd84.h"
+#include "ov000/code_020a12dc.h"
 
 inline Vector::Vector() {}
 

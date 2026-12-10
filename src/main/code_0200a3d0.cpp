@@ -1,3 +1,4 @@
+#include "main/code_0200a3d0.h"
 #include "main/code_0200a234.h"
 #include "autoload_3/data_02087630.h"
 #include "autoload_3/data_020887e0.h"

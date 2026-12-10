@@ -15,6 +15,7 @@
 #include "ov000/code_020a25ac.h"
 #include "ov000/code_020bd0cc.h"
 #include "ov054/code_02152840_ov054.h"
+#include "ov000/code_020a12dc.h"
 
 void CourseIntroScreen::LoadCourseFiles() {
     InitMainScreenVram();

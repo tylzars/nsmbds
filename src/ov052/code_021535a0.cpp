@@ -39,6 +39,8 @@
 #include "code_02060f04.h"
 #include "code_02061ac4.h"
 #include "code_02066e98.h"
+#include "main/code_0200a3d0.h"
+#include "ov000/code_020a12dc.h"
 
 static inline Unk0215ae64Fn GetUntilParticipantsReadyFunc() {
     return &SettingsScreen::AdvanceUntilParticipantsReady;

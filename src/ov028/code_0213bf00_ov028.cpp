@@ -22,6 +22,8 @@
 #include "ov048/unk_types.h"
 #include "code_0205a340.h"
 #include "code_02044cc8.h"
+#include "ov000/code_020a12dc.h"
+#include "ov000/code_020acd84.h"
 
 static inline BOOL func_ov028_0213c0f0_inline(Unk021413e4Fn *a, Unk021413e4Fn *b) {
     if (a == b) {

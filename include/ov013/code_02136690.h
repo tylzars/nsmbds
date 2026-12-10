@@ -25,4 +25,3 @@ s32 GetAttackRaised();
 
 extern const s16 *gAttackTimersByKind[];
 extern const s16 *gJumpTimersByKind[];
-extern u32 data_ov000_020ca8c0;

@@ -10,6 +10,7 @@
 #include "main/code_0201e64c.h"
 #include "main/code_0201fb30.h"
 #include "main/file_ids.h"
+#include "main/code_02006b64.h"
 
 u16 data_0203c83c[2] = {0x45, 0x105};
 char gWorldFiveTag[8] = "E W5-";

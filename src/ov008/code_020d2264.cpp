@@ -38,6 +38,8 @@
 #include "code_0205a094.h"
 #include "code_02064cb4.h"
 #include "code_0207d1b8.h"
+#include "main/code_0200a3d0.h"
+#include "ov000/code_020a3a5c.h"
 
 inline Vector::Vector() {}
 

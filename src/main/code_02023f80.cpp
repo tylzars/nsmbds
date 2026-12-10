@@ -22,6 +22,7 @@
 #include "code_02060d78.h"
 #include "code_02060f04.h"
 #include "code_02061ac4.h"
+#include "main/code_0200a3d0.h"
 
 char gIplNcgPath[] = "/ipl/d_2d_new_mario_ncg.bin";
 char gIplNclPath[] = "/ipl/d_2d_new_mario_ncl.bin";

@@ -268,7 +268,6 @@ public:
 
 extern u8 gKeySetting;
 
-extern s32 data_02085a84;
 
 extern "C" {
 void SetSlotPower(s32 slotIndex, s8 value);
@@ -280,4 +279,3 @@ void RequestFadeOutAndEnableSubScreen(s32 a, u32 b);
 void func_ov011_0212dbac(void *a);
 void func_ov011_0212dbd8(void *a);
 
-extern u8 data_ov000_020ca850;

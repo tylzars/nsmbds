@@ -64,8 +64,8 @@ gHopVelocityYByRandomBit kind:data(any) addr:0x0213eb84
 gFSnakeZeroBoundsRecord kind:data(any) addr:0x0213eb8c
 gFSnakeTrailColliderParams kind:data(any) addr:0x0213eb98
 gFSnakeColliderParams kind:data(any) addr:0x0213ebb4
-@3634 kind:data(any) addr:0x0213ebe0 local
-@3537 kind:data(any) addr:0x0213ebe8 local
+@3635 kind:data(any) addr:0x0213ebe0 local
+@3538 kind:data(any) addr:0x0213ebe8 local
 gSanboRecord kind:data(any) addr:0x0213ebf0
 @3457 kind:data(any) addr:0x0213ed10 local
 @3393 kind:data(any) addr:0x0213ed18 local

@@ -23,6 +23,8 @@
 #include "code_0205a340.h"
 #include "code_02044cc8.h"
 #include "code_02059220.h"
+#include "ov000/code_020a12dc.h"
+#include "ov000/code_020acd84.h"
 
 static inline BOOL func_ov018_021318d8_inline(s32 a, s32 b) {
     return a == b;

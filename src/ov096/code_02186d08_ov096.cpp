@@ -18,6 +18,7 @@
 #include "autoload_2/code_0204c568.h"
 #include "main/code_020204d0.h"
 #include "code_02044cc8.h"
+#include "ov000/code_020acd84.h"
 
 inline AngleLine::~AngleLine() {}
 

@@ -44,12 +44,10 @@ extern ScreenTransitionHolder gScreenTransitionHolder;
 extern s32 gLoopProcNumber;
 extern u32 OSi_MainExArenaEnabled;
 extern u8 data_027e0000[];
-extern u32 data_02085aa4;
 extern void (*gWrapPositionFunc)(void *a, s32 b);
 extern void (*gWrapPositionFuncs[3])(void *a, s32 b);
 extern u8 gCurrentGroup;
 extern u8 gCurrentSubgroup;
-extern s32 data_02085a84;
 extern s32 gCurrentSlot;
 extern const char data_02026258[];
 

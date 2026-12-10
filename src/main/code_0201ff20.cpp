@@ -8,6 +8,8 @@
 #include "main/code_0201f2e0.h"
 #include "main/code_020204d0.h"
 #include "ov011/code_0212b160.h"
+#include "main/code_02006b64.h"
+#include "ov000/code_020a12dc.h"
 
 u32 GetLifeRemovalCount(s32 slotIndex) {
     return gLifeRemovalCounts[slotIndex];

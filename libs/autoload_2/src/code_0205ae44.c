@@ -1,3 +1,4 @@
+#include "autoload_3/data_0208feac.h"
 #include "code_0205ae44.h"
 #include "code_020671ac.h"
 #include "code_02055adc.h"
@@ -5,7 +6,6 @@
 #include "code_01ffaa50.h"
 #include "code_0205a050.h"
 
-extern NNSG3dRS *data_0208feac;
 
 const u32 data_0208029c[8] = {0, 0x7fff, 0x7fff0000, 0x7fff7fff, 0x8000, 0xffff, 0x7fff8000, 0x7fffffff};
 const u8 data_020802bc[9][4] = {

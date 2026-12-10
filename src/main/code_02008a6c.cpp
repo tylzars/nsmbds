@@ -14,6 +14,7 @@
 #include "code_0206a230.h"
 #include "code_0206a7a8.h"
 #include "code_0207d1b8.h"
+#include "main/code_02006b64.h"
 
 s8 gLookupLoadedArchiveSlot = -1;
 char gVsTamaireArchiveName[] = "m20";

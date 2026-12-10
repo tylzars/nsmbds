@@ -3,6 +3,8 @@
 #include "main/code_02025a44.h"
 #include "ov000/code_020ac7bc.h"
 #include "main/code_0201fb30.h"
+#include "main/code_02006b64.h"
+#include "ov000/code_020a12dc.h"
 
 PlaneVector func_0200b2ac(s32 b, s32 c, s16 d) {
     PlaneVector a;

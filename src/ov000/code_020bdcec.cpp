@@ -36,6 +36,7 @@
 #include "code_0205582c.h"
 #include "code_02060f04.h"
 #include "code_02066e98.h"
+#include "ov000/code_020a12dc.h"
 
 static inline Unk020bf958Fn func_ov000_020ca004_inline() {
     return &SubScreenPanel::GrowBoxScaleFromZero;

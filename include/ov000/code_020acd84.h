@@ -41,3 +41,4 @@ extern u16 data_ov000_020c7250[2];
 extern u16 data_ov000_020c7254[2];
 extern u16 data_ov000_020c8884[1088];
 extern u16 data_ov000_020c77f8[16];
+extern s32 data_ov000_020cae0c[2];

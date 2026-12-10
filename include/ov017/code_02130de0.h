@@ -21,4 +21,3 @@ extern Unk0212f900Fn data_ov017_02133ea0;
 extern Unk0212f900Fn data_ov017_02133ea8;
 extern const s16 data_02080304[];
 extern s32 gCurrentSlot;
-extern u32 data_02085aa4;

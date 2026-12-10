@@ -70,15 +70,12 @@ struct PaletteCycle {
 
 typedef void (TileMapView::*Unk020b54f4Fn)(TileRectWriter *);
 
-extern s32 data_02085a84;
 extern u16 data_ov000_020c77b8[];
 extern u16 data_ov000_020c7638[];
 extern u16 data_ov000_020c7324[];
 extern u16 data_ov000_020c7658[];
 extern u16 data_ov000_020c7648[];
 extern u8 data_ov000_020c726c[];
-extern u32 data_ov000_020ca8c0;
-extern u8 data_ov000_020ca850;
 
 #define TILE_RECT_WRITER_NO_PAGE 0xffff
 #define TILE_RECT_WRITER_COLUMN_LIMIT 0x200
@@ -481,7 +478,5 @@ public:
     /* a93c */ Unk020ac7bcB mShake;
 };
 
-extern u8 data_ov000_020ca850;
 extern s32 gZoomState;
-extern s32 data_02085a84;
 extern u8 data_020391e8[];

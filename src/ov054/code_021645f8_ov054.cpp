@@ -17,6 +17,9 @@
 #include "code_02061d7c.h"
 #include "code_0205a340.h"
 #include "code_02044cc8.h"
+#include "main/code_02006b64.h"
+#include "ov000/code_020a12dc.h"
+#include "ov000/code_020acd84.h"
 
 ProcessKindRecord gLavaSurfaceRecord = {{func_ov054_02165f14, 0x117, 0x136}, LoadLavaSurfaceFiles};
 ProcessKindRecord gPoisonSurfaceRecord = {{func_ov054_02165ebc, 0x119, 0x137}, LoadPoisonSurfaceFiles};

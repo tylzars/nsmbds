@@ -107,6 +107,5 @@ public:
 
 extern Line *gLineHead;
 extern Line *gLineTail;
-extern u32 data_02085aa4;
 extern const s16 data_02080304[];
 extern u8 data_0208ae54[2];

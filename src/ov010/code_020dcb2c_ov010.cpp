@@ -1,6 +1,7 @@
 #include "ov010/code_020dc99c.h"
 #include "ov010/code_02108bec.h"
 #include "ov000/code_020adc74.h"
+#include "ov000/code_020a12dc.h"
 
 static inline BOOL func_ov010_020dcb2c_inline(s32 value, s32 expected) {
     return value == expected;

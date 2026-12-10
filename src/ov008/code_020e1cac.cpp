@@ -26,6 +26,7 @@
 #include "code_02063b4c.h"
 #include "code_0207d1b8.h"
 #include "code_01ff9010.h"
+#include "main/code_0200a3d0.h"
 
 inline ScreenTransitionHolder::~ScreenTransitionHolder() {}
 

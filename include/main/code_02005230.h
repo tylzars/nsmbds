@@ -5,7 +5,6 @@
 
 struct SubBgScrollRequests;
 
-extern u8 data_02085974;
 extern u8 data_02039810;
 extern void (*data_02039814)(void);
 extern s32 (*data_0203981c)(void);

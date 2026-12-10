@@ -15,6 +15,7 @@
 #include "main/code_020204d0.h"
 #include "main/code_02021d78.h"
 #include "code_02044cc8.h"
+#include "main/code_02006b64.h"
 
 static inline BOOL func_ov023_0213c1bc_inline(s32 a, s32 b) {
     if (a == b) {

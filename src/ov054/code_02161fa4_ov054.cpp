@@ -19,6 +19,7 @@
 #include "ov000/code_020c090c.h"
 #include "code_0205a340.h"
 #include "code_02044cc8.h"
+#include "main/code_02006b64.h"
 
 ProcessKindRecord gCheckpointFlagOffsetXRecord = {{CreateCheckpointFlag, 0x9e, 0xba}, LoadSFlagNsbmdAndNsbca};
 ProcessKindRecord gCheckpointFlagOffsetYRecord = {{func_ov054_02162684, 0x9f, 0xbb}, LoadSFlagNsbmdAndNsbca};

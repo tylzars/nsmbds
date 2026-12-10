@@ -14,6 +14,7 @@
 #include "ov000/code_020a25ac.h"
 #include "code_0205a340.h"
 #include "code_02044cc8.h"
+#include "ov000/code_020a12dc.h"
 
 inline Vector::Vector() {}
 

@@ -11,6 +11,8 @@
 #include "ov000/code_020ac7bc.h"
 #include "code_02044cc8.h"
 #include "ov042/code_0214ab14_ov042.h"
+#include "ov000/code_020a03ac.h"
+#include "ov000/code_020a12dc.h"
 
 const s32 gFallPitchPerCall[8] = {-0x680, 0x600, -0x580, 0x780, 0x700, -0x800, 0x500, -0x880};
 const s32 gFallStartVelocityY[8] = {0x2000, 0x2400, 0x2800, 0x2c00, 0x3000, 0x3400, 0x3800, 0x3c00};

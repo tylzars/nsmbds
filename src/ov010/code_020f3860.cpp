@@ -12,6 +12,7 @@
 #include "code_0205a340.h"
 #include "code_01ff9010.h"
 #include "code_01ffc968.h"
+#include "main/code_02006b64.h"
 
 const TextureSource gTextureSourceTable[142] = {
     {0xc70406f9, 4, 0},

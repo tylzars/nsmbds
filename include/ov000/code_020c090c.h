@@ -128,7 +128,6 @@ struct SubScreenPanel {
 };
 
 extern s32 gCurrentSlot;
-extern s32 data_02085a84;
 extern u8 data_ov000_020cc0b4;
 extern u8 data_ov000_020cc0b8;
 extern u32 data_ov000_020cc0d4;

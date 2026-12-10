@@ -22,7 +22,6 @@ extern Unk020a1d3cFn data_ov000_020ca968[];
 extern Vector data_ov000_020ca918;
 extern u16 data_ov000_020ca8b0;
 extern u8 data_ov000_020ca874;
-extern u8 data_ov000_020ca88c;
 
 void DrawProjectilePool(void);
 void DrawModelProjectilePool(void);

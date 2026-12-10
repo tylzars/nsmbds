@@ -15,6 +15,7 @@
 #include "code_02066e98.h"
 #include "autoload_2/code_0204c568.h"
 #include "ov052/code_02159680.h"
+#include "ov000/code_020a12dc.h"
 
 WinMarksLayout gWinMarksLayoutByCharacter[2] = {{0x21,
                                                  data_ov052_0215c1f8,

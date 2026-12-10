@@ -13,6 +13,7 @@
 #include "main/code_02025f18.h"
 #include "code_0204baf0.h"
 #include "code_0204e924.h"
+#include "main/code_02006b64.h"
 
 extern "C" u16 data_0203ae6c = 1;
 

@@ -8,7 +8,6 @@ struct RotationCenter;
 
 extern s32 gCurrentSlot;
 extern s32 gViewTop[];
-extern u32 data_02085aa4;
 extern s32 data_0208770c;
 extern s32 data_020876fc;
 extern s32 data_02087704;

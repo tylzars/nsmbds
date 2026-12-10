@@ -25,6 +25,7 @@ typedef struct Unk01ffa0fcLocal {
 extern void (*data_02085498[])(UnkStruct_01ff9cd8 *a, u32 b, u8 *c, u32 d);
 #include "autoload_3/data_02090cb0.h"
 #include "code_02055adc.h"
+#include "autoload_3/data_0208feac.h"
 extern void (*data_01ff8e24[])(void *a, NNSG3dMatAnmResult *b);
 
 void NNSi_G3dSendTexSRTMaya(NNSG3dMatAnmResult *matAnmResult) {

@@ -27,6 +27,7 @@
 #include "code_02060f04.h"
 #include "code_02061ac4.h"
 #include "ov130/code_02128084_ov130.h"
+#include "main/data_0203d378.h"
 
 static inline BOOL func_ov130_021282ec_inline(void) {
     BOOL v1 = 0;

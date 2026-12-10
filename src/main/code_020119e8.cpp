@@ -7,6 +7,8 @@
 #include "code_0204430c.h"
 #include "code_0204de10.h"
 #include "code_0204e924.h"
+#include "main/code_02006b64.h"
+#include "main/code_020132a0.h"
 
 u32 gSoundSeqArcTable[451][2] = {
     {0, 0},       {0, 1},       {0, 2},       {0, 3},       {0, 4},       {0, 5},       {0, 6},       {0, 7},

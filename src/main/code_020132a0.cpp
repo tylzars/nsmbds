@@ -14,6 +14,7 @@
 #include "main/code_02009560.h"
 #include "main/code_0200e73c.h"
 #include "main/code_020119e8.h"
+#include "ov000/code_020a03ac.h"
 
 static inline BOOL func_020137b8_inline5();
 

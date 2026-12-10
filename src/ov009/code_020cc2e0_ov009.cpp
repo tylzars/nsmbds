@@ -48,6 +48,8 @@
 #include "code_0206320c.h"
 #include "code_02066e98.h"
 #include "code_01ff83fc.h"
+#include "main/code_0200a3d0.h"
+#include "ov000/code_020a3a5c.h"
 
 static inline Unk020dbbb0Fn h_020da624();
 static inline Unk020cc85cFn h_020da62c();

@@ -11,6 +11,11 @@
 #include "ov010/code_02108bec.h"
 #include "ov054/code_0216f6c4_ov054.h"
 #include "ov010/code_020fb57c.h"
+#include "main/code_02006b64.h"
+#include "autoload_3/data_02088b4c.h"
+#include "ov000/code_020a03ac.h"
+#include "ov000/code_020a12dc.h"
+#include "ov052/code_0215c438.h"
 
 static inline BOOL func_ov010_020fc2b4_inline(void) {
     return data_02085a84 != 0;

@@ -19,6 +19,7 @@
 #include "code_02063894.h"
 #include "code_02060d78.h"
 #include "code_02060f04.h"
+#include "main/code_020132a0.h"
 
 s32 data_02039678 = 1;
 ProcessKind gValueExchangeScreenRecord = {CreateValueExchangeScreen, 1, 8};

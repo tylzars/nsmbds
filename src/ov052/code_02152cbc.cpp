@@ -29,6 +29,9 @@
 #include "ov010/code_020e39dc.h"
 #include "registers.h"
 #include "code_02063894.h"
+#include "ov000/code_020a03ac.h"
+#include "ov000/code_020a12dc.h"
+#include "ov000/code_020a3a5c.h"
 
 inline Vector::Vector() {}
 

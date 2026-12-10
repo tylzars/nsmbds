@@ -18,10 +18,8 @@ public:
     /* 120 */ u8 mUnk_120;
 };
 
-extern s32 data_02085a84;
 extern u32 data_0203cc44[];
 extern u32 data_0203c8c8[];
-extern s32 data_ov000_020ca8b4;
 
 extern "C" {
 void ResetPathProgress(void);

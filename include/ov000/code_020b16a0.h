@@ -42,9 +42,6 @@ struct Unk020b16a0C {
     /* 0a */ u8 pad_0a[2];
 };
 
-extern u8 data_02085a3c;
-extern u8 data_ov000_020ca850;
-extern s32 data_ov000_020cae0c[];
 extern Unk020b16a0C *data_ov000_020c7bd8[];
 extern Unk020b16a0C *data_ov000_020c7c2c[];
 extern const s16 data_02080304[];

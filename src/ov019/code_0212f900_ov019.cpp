@@ -31,6 +31,8 @@
 #include "code_01ffbcac.h"
 #include "code_020625d8.h"
 #include "code_02044cc8.h"
+#include "ov000/code_020a03ac.h"
+#include "ov000/code_020a12dc.h"
 
 static inline Unk0213746cFn func_ov019_021363dc_inline();
 static inline Unk0213746cFn func_ov019_02132660_inline();

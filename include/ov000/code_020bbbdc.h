@@ -82,6 +82,4 @@ extern s32 data_ov000_020cacf4;
 extern s32 data_ov000_020cacfc;
 extern u8 data_ov000_020cace8[];
 extern s32 gDisplayLayerMask;
-extern s32 data_ov000_020cae0c[];
 extern s32 data_ov000_020c7b48[];
-extern s32 data_ov000_020ca8b4;

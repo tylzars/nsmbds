@@ -10,7 +10,6 @@ extern u16 data_0203bd2c;
 extern u32 data_02088f38;
 extern u8 data_02088f2c;
 extern u8 data_02088f34;
-extern u8 data_ov000_020ca850;
 extern u8 gCharacterShapeIndices[];
 
 void InitTextRendering(void);
@@ -24,3 +23,4 @@ s32 DrawShapeModelWrapper(ScreenTransition *transition, u8 shapeIndex, s32 *scal
                           s32 placementKind);
 BOOL TryInitModelSlotsWrapper(ScreenTransition *transition);
 s32 LoadShapeModelFile(void);
+extern u8 data_02088f30;

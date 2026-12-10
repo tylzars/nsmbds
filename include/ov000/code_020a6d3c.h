@@ -67,4 +67,3 @@ extern const s32 data_ov000_020c25fc[6];
 extern const s32 gSlopeAccelerationScales[19][2];
 extern const s32 gSlopeBrakeScales[19][2];
 extern const s32 gSlopeRunScales[19][6];
-extern s32 data_02085a84;

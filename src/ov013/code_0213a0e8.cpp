@@ -15,6 +15,7 @@
 #include "ov013/code_02137bec.h"
 #include "ov013/code_02139138.h"
 #include "ov040/code_02143b94_ov040.h"
+#include "ov000/code_020a12dc.h"
 
 ProcessKindRecord gTileClearSwitchRecord = {{CreateTileClearSwitch, 0x109, 0x9b}, 0};
 

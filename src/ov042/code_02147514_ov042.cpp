@@ -19,6 +19,8 @@
 #include "code_02044cc8.h"
 #include "code_0205a094.h"
 #include "ov042/code_02147514_ov042.h"
+#include "ov000/code_020a03ac.h"
+#include "ov000/code_020a12dc.h"
 
 inline Vector::Vector() {}
 inline TwoPointLine::~TwoPointLine() {}

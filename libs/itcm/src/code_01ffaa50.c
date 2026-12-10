@@ -1,3 +1,4 @@
+#include "autoload_3/data_0208feac.h"
 #include "code_01ffaa50.h"
 #include "code_01ffb79c.h"
 #include "code_01ffc9dc.h"
@@ -9,7 +10,6 @@
 #include "code_01ffc968.h"
 #include "code_0205ae44.h"
 
-extern NNSG3dRS *data_0208feac;
 
 static inline void func_01ffb2f4_inline(MtxFx33 *a) {
     s32 b;

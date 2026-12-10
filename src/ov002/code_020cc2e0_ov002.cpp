@@ -17,6 +17,7 @@
 #include "main/code_020076ac.h"
 #include "main/code_020119e8.h"
 #include "main/code_020204d0.h"
+#include "main/code_0200a3d0.h"
 
 char data_ov002_020cd278[] = "ERROR";
 char data_ov002_020cd250[] = "CRSIN";

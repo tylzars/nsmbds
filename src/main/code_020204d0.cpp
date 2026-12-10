@@ -9,6 +9,7 @@
 #include "main/code_020119e8.h"
 #include "code_0205a050.h"
 #include "code_0205a340.h"
+#include "main/code_02006b64.h"
 
 const u16 gSlotPlayerObjectIds[2] = {0x15, 0x15};
 

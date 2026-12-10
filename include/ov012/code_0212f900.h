@@ -95,9 +95,6 @@ extern const s32 data_ov012_02131f58[7];
 extern const s32 data_ov012_02131f74[9];
 extern OamSourceEntry *data_ov054_0216fd50[];
 
-extern s32 data_ov000_020ca8bc;
-extern s32 data_ov000_020ca8b4;
-extern u32 data_ov000_020ca8c0;
 class TileMapView;
 extern TileMapView *gTileMapView;
 

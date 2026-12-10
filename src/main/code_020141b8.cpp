@@ -24,6 +24,7 @@
 #include "code_02060f04.h"
 #include "code_02066e98.h"
 #include "main/file_ids.h"
+#include "main/code_0200a3d0.h"
 
 u8 ComputeFirstLineRow(s32 a, s32 b, s32 c) {
     u8 row;

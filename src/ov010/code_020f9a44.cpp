@@ -7,6 +7,7 @@
 #include "ov010/code_020f9900.h"
 #include "ov010/unk_types.h"
 #include "code_01ffc968.h"
+#include "main/code_02006b64.h"
 
 inline Vector::Vector() {}
 

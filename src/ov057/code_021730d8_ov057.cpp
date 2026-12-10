@@ -4,6 +4,7 @@
 #include "main/code_02009560.h"
 #include "main/code_0200da60.h"
 #include "code_01ffcedc.h"
+#include "autoload_3/data_0208b6e8.h"
 
 static inline Unk02173200Fn GetFollowTrailFunc() {
     return &WanwanChain::AdvanceFollowTrail;

@@ -6,6 +6,7 @@
 #include "main/code_020a0edc.h"
 #include "main/code_02019c88.h"
 #include "main/code_02025a44.h"
+#include "main/code_02006b64.h"
 
 void TileContact::KeepBestSideTile(u32 tileValue, u32 side) {
     u32 tileKey;

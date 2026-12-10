@@ -17,6 +17,7 @@
 #include "ov000/code_020adc74.h"
 #include "code_0205a340.h"
 #include "code_02044cc8.h"
+#include "ov000/code_020a12dc.h"
 
 static inline Unk02146884Fn func_ov040_02143b94_inline3() {
     return &PeachAndSign::AdvanceFlipSignAfterRequest;

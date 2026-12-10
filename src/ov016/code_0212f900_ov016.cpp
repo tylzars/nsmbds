@@ -24,6 +24,7 @@
 #include "code_0205a340.h"
 #include "code_02044cc8.h"
 #include "code_0205a094.h"
+#include "ov000/code_020a12dc.h"
 
 const s16 data_ov016_021336f4[2] = {0, -20480};
 const s16 data_ov016_021336f0[2] = {-1024, 0x400};

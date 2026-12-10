@@ -1,3 +1,4 @@
+#include "ov000/code_020a03ac.h"
 #include "ov000/code_020a0500.h"
 #include "main/code_020119e8.h"
 #include "code_020625d8.h"

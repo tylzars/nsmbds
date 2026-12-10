@@ -41,6 +41,11 @@
 #include "code_02056c7c.h"
 #include "code_02060f04.h"
 #include "code_02061ac4.h"
+#include "main/code_0200a3d0.h"
+#include "main/code_0200a6e4.h"
+#include "autoload_3/data_0208596c.h"
+#include "ov000/code_020a03ac.h"
+#include "ov000/code_020a12dc.h"
 
 static inline BOOL func_ov000_020a3310_inline(u8 a) {
     return a != 0 && a != 9 && a != 8;

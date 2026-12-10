@@ -5,7 +5,6 @@
 class TileMapView;
 typedef void (TileMapView::*Unk020c356cFn)();
 
-extern u8 data_ov000_020ca870;
 
 extern u16 data_ov000_020c7570[];
 extern u16 data_ov000_020c7374[];

@@ -44,6 +44,10 @@
 #include "code_01ff83fc.h"
 #include "code_01ffc968.h"
 #include "code_01ffcedc.h"
+#include "autoload_3/data_02085a04.h"
+#include "autoload_3/data_02085bc0.h"
+#include "ov000/code_020a03ac.h"
+#include "ov000/code_020a12dc.h"
 
 inline Vector::Vector() {}
 

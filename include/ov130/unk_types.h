@@ -53,7 +53,6 @@ typedef struct PlayableSeqCountRow {
 } PlayableSeqCountRow;
 extern PlayableSeqCountRow gPlayableSeqCounts[];
 
-extern void *data_02042590[];
 
 class WindowFade;
 extern WindowFade data_ov130_0213ad08;

@@ -16,6 +16,7 @@
 #include "code_0205a340.h"
 #include "code_02044cc8.h"
 #include "code_0205a094.h"
+#include "ov000/code_020a03ac.h"
 
 static inline Unk0216e058Fn func_ov054_0215b778_inline7() {
     return &FlyingRandomBlock::AdvanceUsedBlock;

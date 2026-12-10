@@ -11,7 +11,6 @@ extern void (*NNS_G3dSendJointSRT_FuncArray[])(NNSG3dJntAnmResult *);
 extern NNSG3dGetJointScale NNS_G3dGetJointScale_FuncArray[];
 extern void (*NNS_G3dSendTexSRT_FuncArray[])(NNSG3dMatAnmResult *);
 extern void (*data_02085578[])(NNSG3dRS *, u32);
-extern NNSG3dRS *data_0208feac;
 
 void updateHintVec_(u32 *pVec, NNSG3dAnmObj *pAnmObj);
 void G3dDrawInternal_(NNSG3dRS *renderState, NNSG3dRenderObj *renderObj);

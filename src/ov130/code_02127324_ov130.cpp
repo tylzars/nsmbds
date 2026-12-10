@@ -30,6 +30,8 @@
 #include "code_02060f04.h"
 #include "code_02061ac4.h"
 #include "code_0206320c.h"
+#include "main/data_0203d378.h"
+#include "main/code_0200a3d0.h"
 
 static inline BOOL func_ov130_02127794_inline(s32 a) {
     return a != 0;

@@ -23,12 +23,9 @@ struct ZoneRect {
     /* 09 */ u8 pad_09[3];
 };
 
-extern u32 data_02085aa4;
 extern s32 gCurrentSlot;
-extern s32 data_02085a94;
 extern u8 gCurrentSubgroup;
 extern u8 gCurrentGroup;
-extern u8 data_02085a60;
 extern u32 gIndexedFileIds[];
 extern u8 gEntryId;
 extern u8 data_0208b088[];
@@ -36,8 +33,6 @@ extern u8 gSlotPathIds[];
 extern s32 gFlatItemIndex;
 extern u8 data_0208b098[4];
 extern u8 data_ov000_020ca894;
-extern s32 data_ov000_020ca8b4;
-extern u32 data_ov000_020ca8d0;
 extern u8 data_ov000_020cbfc0[];
 extern u8 data_ov000_020cbfc4[];
 

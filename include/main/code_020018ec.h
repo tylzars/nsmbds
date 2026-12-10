@@ -17,8 +17,6 @@ extern u8 gSecondStartupThreadDone;
 extern s32 data_02039678;
 extern ProcessKind gValueExchangeScreenRecord;
 extern ScreenTransitionHolder gScreenTransitionHolder;
-extern u8 data_02088f30;
-extern s32 data_02085a84;
 extern s32 data_0208ae58;
 extern u8 data_020391e8[];
 

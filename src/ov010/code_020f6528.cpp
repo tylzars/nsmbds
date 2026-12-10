@@ -17,6 +17,7 @@
 #include "code_0205a340.h"
 #include "code_02044cc8.h"
 #include "code_01ff9010.h"
+#include "main/code_02006b64.h"
 
 const u8 data_ov010_021225c0[2] __attribute__((aligned(4))) = {0x15, 0x17};
 const u8 data_ov010_021225bc[2] __attribute__((aligned(4))) = {0x10, 0x14};

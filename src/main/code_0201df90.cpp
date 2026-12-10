@@ -9,6 +9,8 @@
 #include "main/code_02007f70.h"
 #include "main/code_0201f2e0.h"
 #include "main/code_0201fb30.h"
+#include "main/code_02006b64.h"
+#include "ov000/code_020a12dc.h"
 
 extern "C" s32 gSeqIdOverride = 0x1e;
 extern "C" u8 gSlotSkipFlagMasks[4] = {4, 2, 0, 0};

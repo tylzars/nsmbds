@@ -32,6 +32,8 @@
 #include "code_02059220.h"
 #include "code_01ffb720.h"
 #include "code_01ffbc3c.h"
+#include "ov000/code_020a12dc.h"
+#include "ov000/code_020acd84.h"
 
 s8 gIsAttackRaised;
 s8 gDefeatProgress;

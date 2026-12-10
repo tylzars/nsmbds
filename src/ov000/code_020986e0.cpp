@@ -27,6 +27,9 @@
 #include "ov010/code_020e6320.h"
 #include "code_0204430c.h"
 #include "code_02066e98.h"
+#include "ov000/code_020a03ac.h"
+#include "ov000/code_020a12dc.h"
+#include "ov000/code_020acd84.h"
 
 extern "C" const u16 data_ov000_020c1f48[2] = {1, 2};
 extern "C" const s16 data_ov000_020c1f44[2] = {0x3000, -12288};

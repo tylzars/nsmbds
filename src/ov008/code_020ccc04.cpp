@@ -15,6 +15,8 @@
 #include "code_020580c4.h"
 #include "code_02062f5c.h"
 #include "code_01ff9010.h"
+#include "main/code_0200a3d0.h"
+#include "ov000/code_020a3a5c.h"
 
 inline Vector::Vector() {}
 inline CameraProcess::~CameraProcess() {}

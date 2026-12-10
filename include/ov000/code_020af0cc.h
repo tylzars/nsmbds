@@ -19,8 +19,6 @@ struct Unk020af0ccB {
 };
 
 extern s32 gCurrentSlot;
-extern s32 data_02085a84;
-extern u32 data_02085aa4;
 extern u8 gTileMapViewVisible;
 extern u8 gTileMapViewEnabled;
 extern u8 data_ov000_020c7c80[];

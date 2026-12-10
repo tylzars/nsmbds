@@ -5,10 +5,7 @@
 
 class Vector;
 
-extern s32 data_02085a90;
-extern s32 data_02085a84;
 extern s32 gCurrentSlot;
-extern u8 data_02088f34;
 class TileMapView;
 extern TileMapView *gTileMapView;
 extern s32 gZoom[];

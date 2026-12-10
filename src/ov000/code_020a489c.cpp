@@ -26,6 +26,8 @@
 #include "ov000/code_020ac7bc.h"
 #include "ov000/code_020b2408.h"
 #include "code_01ffef50.h"
+#include "main/code_02006b64.h"
+#include "ov000/code_020acd84.h"
 
 static inline Unk020a8d20Fn data_ov000_020c6f50_inline();
 static inline Unk020a8d20Fn data_ov000_020c6f48_inline();

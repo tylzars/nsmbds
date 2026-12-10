@@ -11,6 +11,7 @@
 #include "code_02060f04.h"
 #include "code_02061ac4.h"
 #include "code_02067258.h"
+#include "autoload_3/data_0208b584.h"
 
 inline UnkStruct_0203d2d0::~UnkStruct_0203d2d0() {}
 

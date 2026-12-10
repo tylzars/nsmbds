@@ -41,6 +41,7 @@
 #include "code_02066e98.h"
 #include "code_0207d1b8.h"
 #include "main/code_020a0edc.h"
+#include "main/code_0200a3d0.h"
 
 ProcessKind data_ov052_0215bdec = {CreateOpponentSearchScreen, 6, 0xe};
 

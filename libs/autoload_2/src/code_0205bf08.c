@@ -1,10 +1,10 @@
+#include "autoload_3/data_0208feac.h"
 #include "code_0205bf08.h"
 #include "code_01ff8f20.h"
 #include "code_01ffc3d8.h"
 #include "code_01ffc808.h"
 #include "code_02066e98.h"
 
-extern NNSG3dRS *data_0208feac;
 #include "autoload_3/data_02090cb0.h"
 extern void (*data_020855f8[8])(s32 *a, NNSG3dMatAnmResult *b);
 extern void (*data_02085618[8])(s32 *a, NNSG3dMatAnmResult *b);

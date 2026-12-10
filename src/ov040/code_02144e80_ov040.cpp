@@ -16,6 +16,7 @@
 #include "ov000/code_020b2408.h"
 #include "ov040/code_02143b94_ov040.h"
 #include "code_02044cc8.h"
+#include "ov000/code_020a12dc.h"
 
 static inline Unk021469c4Fn func_ov040_02144e80_inline3() {
     return &KoopaKey::func_ov040_0214560c;

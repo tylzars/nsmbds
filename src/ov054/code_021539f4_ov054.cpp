@@ -15,6 +15,7 @@
 #include "main/code_020204d0.h"
 #include "main/code_02022a50.h"
 #include "ov010/code_020e4ef8.h"
+#include "main/code_02006b64.h"
 
 Unk0216cef8Fn gRedCoinUntilFlagSetFuncEntry = &RedCoin::AdvanceUntilFlagSet;
 Unk0216cef8Fn gRedCoinDefaultFuncEntry = &RedCoin::AdvanceCollectUntilFlagClear;

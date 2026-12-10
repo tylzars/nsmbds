@@ -39,8 +39,6 @@ extern void *data_ov000_020c9fe4[];
 extern u32 data_ov000_020ca01c[];
 extern s32 gProgressMarkerValues[];
 extern u8 data_ov000_020ca86c;
-extern u32 data_ov000_020ca8c0;
-extern u8 data_02085a60;
 extern UnkStruct_020030d8 data_ov000_020cc14c[2];
 extern u8 gWinsBySlot[2];
 

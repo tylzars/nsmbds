@@ -16,6 +16,7 @@
 #include "ov018/code_0212f900_ov018.h"
 #include "code_0205a340.h"
 #include "code_02044cc8.h"
+#include "ov000/code_020acd84.h"
 
 Process *CreateSurfaceJumper() {
     return new SurfaceJumper();

@@ -10,6 +10,7 @@
 #include "main/code_02022a50.h"
 #include "code_02044cc8.h"
 #include "code_01ffcedc.h"
+#include "autoload_3/data_0208b6e8.h"
 
 inline Vector::Vector() {}
 

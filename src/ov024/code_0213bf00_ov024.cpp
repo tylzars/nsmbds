@@ -14,6 +14,7 @@
 #include "ov000/code_020ab18c.h"
 #include "code_0205a340.h"
 #include "code_02044cc8.h"
+#include "ov000/code_020a03ac.h"
 
 static inline BOOL func_ov024_0213c1c4_inline(Unk0213f470Fn *a, Unk0213f470Fn *b) {
     if (a == b) {

@@ -38,6 +38,8 @@
 #include "autoload_2/code_02043fe0.h"
 #include "autoload_3/data_02087650.h"
 #include "main/code_02025f18.h"
+#include "main/data_0203d378.h"
+#include "main/code_0200a3d0.h"
 
 Process *CreatePlainEntryPickScreen(void) {
     return new PlainEntryPickScreen();

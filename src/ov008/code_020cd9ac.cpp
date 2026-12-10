@@ -56,6 +56,8 @@
 #include "code_02061ac4.h"
 #include "code_02066e98.h"
 #include "main/file_ids.h"
+#include "main/code_0200a3d0.h"
+#include "ov000/code_020a3a5c.h"
 
 
 

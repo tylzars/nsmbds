@@ -33,10 +33,7 @@ struct Unk0208b168 {
     /* 1e */ u16 mUnk_1e;
 };
 
-extern u8 data_02087634;
-extern u16 data_02087664[];
 extern const s16 data_020262ec[16];
-extern u32 data_02085aa4;
 extern s32 gViewTop[];
 extern s32 gViewWidth[];
 extern s32 gViewLeft[];

@@ -32,7 +32,6 @@ extern u8 data_02026ce0[];
 extern u8 data_0203267c[];
 extern s8 gLookupLoadedArchiveSlot;
 
-extern s32 data_02085a84;
 
 extern "C" {
 void DC_StoreAll(void);

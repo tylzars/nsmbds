@@ -19,7 +19,6 @@ void CreateArchiveHeap(void);
 Heap *GetArchiveHeap(void);
 void InitMainScreenVram(void);
 
-extern Unk02022cb4 *data_ov000_020ca8d4;
 extern void *data_ov052_0215b7c4[5];
 extern void *data_ov052_0215b7d8[5];
 extern void *data_ov052_0215b7a0[3];

@@ -14,6 +14,7 @@
 #include "ov089/unk_types.h"
 #include "code_0205a340.h"
 #include "code_02044cc8.h"
+#include "autoload_3/data_0208b6e8.h"
 
 static inline BOOL func_ov089_0217f738_inline(u8 a) {
     if (a == 1) {

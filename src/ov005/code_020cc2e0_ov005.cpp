@@ -18,6 +18,8 @@
 #include "code_02060d78.h"
 #include "code_02060f04.h"
 #include "code_02061ac4.h"
+#include "main/code_0200a3d0.h"
+#include "main/code_020132a0.h"
 
 const s32 gEntryValues[4] = {1, 2, 3, 4};
 const u32 gEntryMaskBits[4] = {SAVE_RESET_SCENE_ENTRY_SLOT_SAVE_FIRST, 0x200, 0x400,

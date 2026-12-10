@@ -16,6 +16,7 @@
 #include "ov000/code_020bd0cc.h"
 #include "registers.h"
 #include "code_0205582c.h"
+#include "main/code_0200a3d0.h"
 
 s8 gSelectionStateTimer;
 u8 gSelectionScreenState;

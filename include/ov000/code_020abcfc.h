@@ -65,4 +65,3 @@ struct Unk020abcfcF {
 };
 
 extern Bounds *data_ov000_020cabe8;
-extern u32 data_02085aa4;

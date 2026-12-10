@@ -5,6 +5,7 @@
 #include "ov010/code_02108bec.h"
 #include "main/code_020076ac.h"
 #include "ov000/code_020ab18c.h"
+#include "ov000/code_020a03ac.h"
 
 class UnkStruct_020c2fd8 {
 public:

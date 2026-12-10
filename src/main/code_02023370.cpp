@@ -31,6 +31,7 @@
 #include "code_02063fd4.h"
 #include "code_02044cc8.h"
 #include "code_01ffa438.h"
+#include "main/code_0200a3d0.h"
 
 #pragma thumb on
 extern "C" u8 gBackupString[8] = "Mario2d";

@@ -15,6 +15,7 @@
 #include "code_02060d78.h"
 #include "code_02060f04.h"
 #include "code_02061ac4.h"
+#include "ov000/code_020a3a5c.h"
 
 static inline Vec3 *func_ov008_020de424_inline(Vector *p) {
     return p;

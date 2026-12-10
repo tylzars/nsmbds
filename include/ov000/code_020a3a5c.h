@@ -15,7 +15,7 @@ struct Unk020c2544 {
 
 extern const Unk020c2544 data_ov000_020c2544[6];
 extern UnkStruct_02003080 data_ov000_020caa84[4];
-extern u16 data_ov000_020caa40[];
+extern u16 data_ov000_020caa40[4];
 extern u16 gMaterialAmbient;
 extern u16 gMaterialDiffuse;
 extern u16 gMaterialEmission;
@@ -23,3 +23,5 @@ extern u16 gMaterialEmission;
 void SetMaterialColors(void);
 void SetLightAndMaterialFromTable(u32 tableIndex);
 void NormalizeAndStoreLightVector(s32 index, Vector *vector);
+extern WorldObject *data_ov000_020caa38;
+extern s32 data_ov000_020caa3c;

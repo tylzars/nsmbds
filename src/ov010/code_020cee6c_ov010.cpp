@@ -2,6 +2,8 @@
 #include "ov010/code_02108bec.h"
 #include "ov010/code_020ced44.h"
 #include "main/code_020204d0.h"
+#include "main/code_02006b64.h"
+#include "ov000/code_020a03ac.h"
 
 static inline BOOL func_ov010_020cf040_inline() {
     return data_02085a84 != 0;

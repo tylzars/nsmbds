@@ -35,7 +35,6 @@ struct Unk0209a23cB {
 
 class SlotPlayer;
 extern SlotPlayer *(*gNearestFinder)(s32 a, s32 b, void *c, void *d);
-extern u32 data_ov000_020ca8d0;
 
 extern "C" {}
 struct ParticleEmitter;
@@ -337,12 +336,9 @@ BOOL TryUnlinkObject(SlotPlayer *a, ReactiveObject *b);
 void func_02022220(Vector &a);
 void func_020221d8(Vector &a);
 
-extern s32 data_ov000_020cae0c[];
 extern s32 gCurrentSlot;
-extern u32 data_02085aa4;
 
 extern const s16 data_02080304[];
-extern u8 data_ov000_020ca850;
 
 void AddSurfaceRipple(s32 a, s32 b);
 
@@ -383,7 +379,6 @@ void ClearTileCreateCoin(u32 a, u32 b, s32 c);
 void CreateFallingBlockOrPlatform(u32 a, s32 b, s32 c);
 void CreateRandomViewTopObjectCreator(void);
 
-extern s32 data_02085a84;
 extern TileMapView *gTileMapView;
 extern Unk0209dab8B data_ov000_020ca32c[];
 
@@ -459,8 +454,6 @@ extern s32 gPrevZoom[2];
 extern u8 gEntryFlagTable[];
 extern u16 gEntryTimerTable[];
 extern ScreenTransitionHolder gScreenTransitionHolder;
-extern s32 data_02085a84;
-extern u32 data_02085aa4;
 
 class UnkStruct_020a0048 {
 public:

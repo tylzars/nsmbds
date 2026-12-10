@@ -1,3 +1,4 @@
+#include "main/data_0203d378.h"
 #include "main/code_0200bed4.h"
 
 OamSourceEntry data_0203d438[1] = {{0x81f040f6, 0xffff33c2}};

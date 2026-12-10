@@ -21,7 +21,6 @@ typedef struct Unk020cac04 {
     /* 04 */ s32 mUnk_04;
 } Unk020cac04;
 class WorldObject;
-extern WorldObject *data_ov000_020caa38;
 
 extern PlaneVector data_ov000_020cc164[4];
 

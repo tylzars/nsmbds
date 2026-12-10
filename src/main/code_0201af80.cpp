@@ -11,6 +11,8 @@
 #include "main/code_02019c88.h"
 #include "code_01ffc968.h"
 #include "code_01ffcedc.h"
+#include "main/code_02006b64.h"
+#include "ov000/code_020a03ac.h"
 
 LineAttachment::LineAttachment() {
     mLine = NULL;

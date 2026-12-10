@@ -37,6 +37,9 @@
 #include "code_02061ac4.h"
 #include "code_02066e98.h"
 #include "main/file_ids.h"
+#include "main/code_0200a3d0.h"
+#include "autoload_3/data_0208b6e8.h"
+#include "ov000/code_020a3a5c.h"
 
 u32 gWorldNsbmdFileIds[8] = {FILE_MAP_WORLD1_NSBMD, FILE_MAP_WORLD2_NSBMD, FILE_MAP_WORLD3_NSBMD,
                              FILE_MAP_WORLD4_NSBMD, FILE_MAP_WORLD5_NSBMD, FILE_MAP_WORLD6_NSBMD,

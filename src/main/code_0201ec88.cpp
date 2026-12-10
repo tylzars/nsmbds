@@ -9,6 +9,7 @@
 #include "main/code_02007f70.h"
 #include "main/code_0201f2e0.h"
 #include "main/code_0201fb30.h"
+#include "main/code_02006b64.h"
 
 extern "C" const u8 data_02026bb4[188] = {
     1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,

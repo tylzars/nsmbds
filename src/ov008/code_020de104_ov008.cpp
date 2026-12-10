@@ -13,6 +13,7 @@
 #include "code_020580c4.h"
 #include "code_01ff9010.h"
 #include "code_01ffcedc.h"
+#include "ov000/code_020a3a5c.h"
 
 static inline Vec3 *func_ov008_020de424_inline(Vector *p) {
     return p;

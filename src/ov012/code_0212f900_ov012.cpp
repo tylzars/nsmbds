@@ -12,6 +12,7 @@
 #include "ov012/code_02130e10.h"
 #include "code_0205a340.h"
 #include "code_02044cc8.h"
+#include "ov000/code_020a12dc.h"
 
 static inline BOOL func_ov012_0212fcac_inline(s32 a, s32 b) {
     return a == b;

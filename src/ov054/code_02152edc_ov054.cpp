@@ -15,6 +15,7 @@
 #include "main/code_020204d0.h"
 #include "ov000/code_020ac7bc.h"
 #include "code_02044cc8.h"
+#include "main/code_02006b64.h"
 
 inline Vector::Vector() {}
 

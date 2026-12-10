@@ -67,8 +67,6 @@ void StartScrollGrow(void);
 void ShutDownConnection(void);
 void RunMessageScreen(void);
 
-extern u8 data_ov000_020ca850;
-extern u8 data_ov000_020ca870;
 extern s32 gCurrentLayoutId;
 extern u8 gMenuPage;
 extern u8 data_ov000_020ca8a0;

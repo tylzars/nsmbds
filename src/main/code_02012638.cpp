@@ -11,6 +11,7 @@
 #include "code_0204baf0.h"
 #include "code_02060f04.h"
 #include "code_02066e98.h"
+#include "main/code_02006b64.h"
 
 void ClearSaveCache(void) {
     MI_CpuFill8(&data_02088bdc, 0, sizeof(data_02088bdc));

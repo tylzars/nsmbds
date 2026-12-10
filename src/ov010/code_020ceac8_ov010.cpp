@@ -7,6 +7,7 @@
 #include "ov010/code_020cd7e0.h"
 #include "code_0204430c.h"
 #include "code_02059220.h"
+#include "main/code_02006b64.h"
 
 static inline BOOL func_ov010_020cf040_inline() {
     return data_02085a84 != 0;

@@ -13,6 +13,10 @@
 #include "main/code_02022a50.h"
 #include "ov000/code_020a25ac.h"
 #include "ov000/code_020ac7bc.h"
+#include "main/code_0200a6e4.h"
+#include "main/code_020132a0.h"
+#include "ov000/code_020a03ac.h"
+#include "ov000/code_020a12dc.h"
 
 const Unk0212f714 *data_ov011_0212f714[2] = {data_ov011_0212e494, data_ov011_0212e404};
 
