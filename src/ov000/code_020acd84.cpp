@@ -4327,7 +4327,7 @@ void TileMapView::ResetBgWaves(s32 slot) {
 
 void TileMapView::MovePlayerToRegionPart(s32 slot) {
     SlotPlayer *player;
-    Unk020b063cA *q;
+    WorldObject *q;
     RegionPart *part;
     s32 d;
     s32 e;
@@ -4349,10 +4349,10 @@ void TileMapView::MovePlayerToRegionPart(s32 slot) {
     mFilledLeft = h;
     mFilledRight = h + 0x1d0;
     d = d - e;
-    q = (Unk020b063cA *) FindNextObjectOfKind(PROCESS_KIND_FIREBAR1, 0);
+    q = (WorldObject *) FindNextObjectOfKind(PROCESS_KIND_FIREBAR1, 0);
     if (q != NULL) {
-        if (q->mUnk_60 == 0x878000) {
-            q->mUnk_60 = q->mUnk_60 - (d & -0x10000);
+        if (q->mPos.x == 0x878000) {
+            q->mPos.x = q->mPos.x - (d & -0x10000);
         }
     }
     gViewLeft[slot] = gViewLeft[slot] - (d & -0x10000);
@@ -4525,30 +4525,30 @@ void TileMapView::AddRegionPart(Unk020b063cB *bounds, s32 destinationPosX, u8 re
 }
 
 void TileMapView::MoveReactiveObjectsToMirroredScroll(s32 slot) {
-    Unk020b063cA *object;
+    WorldObject *object;
     s32 x;
     u32 y;
     u32 b;
     s32 c;
-    object = (Unk020b063cA *) FindNextObjectOfCategory(2, 0);
+    object = (WorldObject *) FindNextObjectOfCategory(2, 0);
     if (object == 0) {
         return;
     }
     c = gHorizontalScrolls[slot].mMainScroll;
     x = c;
-    x = object->mUnk_60 - x;
-    object->mUnk_60 = x + mMirroredScrollX;
+    x = object->mPos.x - x;
+    object->mPos.x = x + mMirroredScrollX;
     b = gVerticalScrolls[slot].mMainScroll;
     y = b;
-    y = -object->mUnk_64 - y;
-    object->mUnk_64 = -(y + mMirroredScrollY);
-    object = (Unk020b063cA *) FindNextObjectOfCategory(2, object);
+    y = -object->mPos.y - y;
+    object->mPos.y = -(y + mMirroredScrollY);
+    object = (WorldObject *) FindNextObjectOfCategory(2, object);
     while (object != 0) {
-        x = object->mUnk_60 - gHorizontalScrolls[slot].mMainScroll;
-        object->mUnk_60 = x + mMirroredScrollX;
-        y = (u32) (-object->mUnk_64) - gVerticalScrolls[slot].mMainScroll;
-        object->mUnk_64 = -(y + mMirroredScrollY);
-        object = (Unk020b063cA *) FindNextObjectOfCategory(2, object);
+        x = object->mPos.x - gHorizontalScrolls[slot].mMainScroll;
+        object->mPos.x = x + mMirroredScrollX;
+        y = (u32) (-object->mPos.y) - gVerticalScrolls[slot].mMainScroll;
+        object->mPos.y = -(y + mMirroredScrollY);
+        object = (WorldObject *) FindNextObjectOfCategory(2, object);
     }
 }
 

@@ -42,12 +42,6 @@ struct Unk020b063cH {
     /* 7824 */ RegionPart mUnk_7824;
 };
 
-struct Unk020b063cA : public Process {
-    /* 5c */ u8 pad_5c[4];
-    /* 60 */ s32 mUnk_60;
-    /* 64 */ s32 mUnk_64;
-};
-
 extern u8 gRegionEntryPassCount[];
 extern s32 gCurrentSlot;
 extern u16 gBg1LineScrollRowListIndices[];
