@@ -822,7 +822,7 @@ extern s32 data_ov129_0211abf4[];
 extern u16 data_ov129_0211ac84[];
 extern s32 data_ov129_0211ad48[];
 extern s32 data_ov129_0211ad58[];
-extern Unk0201f3a4B data_ov129_0211ad68;
+extern Unk0201f3a4B gMultiGridSceneRecord;
 extern s32 data_ov129_0211adac[];
 extern s32 data_ov129_0211af3c[];
 extern s32 data_ov129_0211af64[];

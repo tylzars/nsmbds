@@ -130,7 +130,7 @@
   twice (`mla` again, an index not stepped with the loop) -> one of the reads indexes with `(u32) i`
   (UnkStruct_020ccd94::SetupRandomObstacles, TileMapView::LoadBg1AndBg3ScreenData).
 - The same pointer-table entry loaded again after a byte store, the index loaded once -> the index in a local,
-  `table[w]` and `table[(u32) w]` (UnkStruct_020f9824::RefreshCellsAndScramble).
+  `table[w]` and `table[(u32) w]` (MultiGridScene::RefreshCellsAndScramble).
 - A table byte loaded again after a store, its address kept -> that read through `*(u8 *) &table[i]`
   (UnkStruct_020d5a10::PlaceNextPiece).
 - An element of a pointer array loaded again after stores through it, all other code the same -> those reads through the

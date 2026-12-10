@@ -9,8 +9,38 @@
 #include "main/code_020030d8.h"
 
 extern void *gMultiParticleEntries[];
+// MultiGridScene.mState: the index of the handler in gMultiGridStateAdvanceFuncs that runs each frame.
+#define MULTI_GRID_STATE_ENTER_SHOW_CELLS 0
+#define MULTI_GRID_STATE_SHOW_CELLS 1
+#define MULTI_GRID_STATE_TOUCH 2
+#define MULTI_GRID_STATE_MISMATCH 3
+#define MULTI_GRID_STATE_UNDO 4
+#define MULTI_GRID_STATE_ROUND_END 5
+#define MULTI_GRID_STATE_HINT 6
+#define MULTI_GRID_STATE_SOLVED_BLINK 7
+#define MULTI_GRID_STATE_SYNC 8
+#define MULTI_GRID_STATE_SCROLL 9
+// MultiGridScene.mCellStates: the index of the handler in gMultiGridCellStateAdvanceFuncs that runs for a cell.
+#define MULTI_GRID_CELL_STATE_NONE 0
+#define MULTI_GRID_CELL_STATE_FLIP 1
+#define MULTI_GRID_CELL_STATE_BLINK 2
+#define MULTI_GRID_CELL_STATE_SLIDE 3
+// MultiGridScene.mTouchCounterStep: the index of the handler in gMultiTouchCounterStepAdvanceFuncs; step 4 is only a
+// table slot and is never assigned.
+#define MULTI_TOUCH_COUNTER_STEP_START 0
+#define MULTI_TOUCH_COUNTER_STEP_SLIDE_IN 1
+#define MULTI_TOUCH_COUNTER_STEP_HOLD 2
+#define MULTI_TOUCH_COUNTER_STEP_SLIDE_OUT 3
+// MultiGridOffsetStep.mStep: the index of the handler in gMultiGridOffsetStepAdvanceFuncs.
+#define MULTI_GRID_OFFSET_STEP_STOPPED 0
+#define MULTI_GRID_OFFSET_STEP_LARGE 1
+#define MULTI_GRID_OFFSET_STEP_SMALL 2
+// The number of records in MultiGridScene.mParticles.
+#define MULTI_GRID_PARTICLE_COUNT 64
 
-struct Unk020f9824A {
+// MultiGridParticle: one of the 64 mParticles; AddParticle fills the first inactive record and AdvanceParticles ages it
+// until it is inactive.
+struct MultiGridParticle {
     /* 00 */ s32 mPosX;
     /* 04 */ s32 mPosY;
     /* 08 */ s32 mVelocityX;
@@ -21,6 +51,7 @@ struct Unk020f9824A {
     /* 13 */ u8 mEndFrames;
     /* 14 */ u8 mAgeFrames;
     /* 15 */ u8 mIsVisible;
+    // MultiGridParticle.mUnk_16: 0 for a fixed particle, otherwise a random 0 or 1 set by AddParticle; never read.
     /* 16 */ u8 mUnk_16;
     /* 17 */ u8 pad_17[0x1];
 };
@@ -38,7 +69,10 @@ public:
     /* 24 */ PlaneVector mTargetPos;
 };
 
-struct Unk020f9824B {
+// MultiGridOffsetStep: the record of mOffsetSteps; mStep indexes the handler table (step 0 does nothing) and the
+// handlers of steps 1 and 2 pass mOffsetY to the sub screen scroll.
+struct MultiGridOffsetStep {
+    // MultiGridOffsetStep.mUnk_00: set to 0 by EnableOffsetSteps; never read.
     /* 00 */ s32 mUnk_00;
     /* 04 */ s32 mOffsetY;
     /* 08 */ u16 mStepFrames;
@@ -59,10 +93,13 @@ public:
     /* 24 */ PlaneVector mTargetPos;
 };
 
-class UnkStruct_020f9824 : public UnkStruct_020b9698 {
+// MultiGridScene: a grid of cells whose values a touch toggles together with the neighbouring cells until they equal
+// the target values; the cells are scrambled from a pattern, a 60 second countdown runs and mState selects one of ten
+// handlers.
+class MultiGridScene : public UnkStruct_020b9698 {
 public:
-    UnkStruct_020f9824() {}
-    virtual ~UnkStruct_020f9824();
+    MultiGridScene() {}
+    virtual ~MultiGridScene();
     virtual s32 TryInitOnCreate();
     virtual s32 AdvanceOnExecute();
     virtual s32 DrawObject();
@@ -109,7 +146,7 @@ public:
     void ResetTouchesRemaining();
     void DecrementTouchesRemaining();
     void SetTouchCounterShown();
-    void func_ov129_020fa844();
+    void NopTouchCounterStepHandler();
     void AdvanceTouchCounterSlideOut();
     void AdvanceTouchCounterHold();
     void AdvanceTouchCounterSlideIn();
@@ -141,6 +178,7 @@ public:
     /* 5ac */ s32 mTouchCounterPosX;
     /* 5b0 */ s32 mTouchCounterPosY;
     /* 5b4 */ s32 mTouchCounterVelocityX;
+    // MultiGridScene.mUnk_5b8: set to 0 by ResetRoundState; never read.
     /* 5b8 */ s32 mUnk_5b8;
     /* 5bc */ u16 mTouchCounterTimer;
     /* 5be */ u8 pad_5be[0x2];
@@ -148,19 +186,20 @@ public:
     /* 5c1 */ u8 mTouchCounterStep;
     /* 5c2 */ u8 mIsTouchCounterShown;
     /* 5c3 */ u8 mTouchesRemaining;
-    /* 5c4 */ Unk020f9824B mOffsetSteps[1];
+    /* 5c4 */ MultiGridOffsetStep mOffsetSteps[1];
     /* 5d0 */ s32 mScrollX;
     /* 5d4 */ s32 mScrollY;
+    // MultiGridScene.mUnk_5d8: set to 0 by StartScroll; never read.
     /* 5d8 */ s32 mUnk_5d8;
     /* 5dc */ s32 mScrollVelocityY;
     /* 5e0 */ u8 mIsScrollStarted;
     /* 5e1 */ u8 mScrollStep;
     /* 5e2 */ u8 mScrollFrames;
     /* 5e3 */ u8 mParticleTimer;
-    /* 5e4 */ Unk020f9824A mParticles[64];
+    /* 5e4 */ MultiGridParticle mParticles[MULTI_GRID_PARTICLE_COUNT];
     /* be4 */ s32 mState;
     /* be8 */ s32 mShowCellsStep;
-    /* bec */ s32 mHasPattern;
+    /* bec */ BOOL mHasPattern;
     /* bf0 */ s32 mPatternIndex;
     /* bf4 */ s32 mCellCount;
     /* bf8 */ s32 mGridSide;
@@ -172,6 +211,7 @@ public:
     /* d6c */ u16 mCellFrames[36];
     /* db4 */ u16 mCellTimer[36];
     /* dfc */ u16 mStateCounter;
+    // MultiGridScene.mUnk_dfe: set to 0 by ResetRoundState; never read.
     /* dfe */ u16 mUnk_dfe;
     /* e00 */ u16 mSequenceTimer;
     /* e02 */ u16 mBlinkFrames;
@@ -182,12 +222,17 @@ public:
     /* e5e */ u8 mCellValues[36];
     /* e82 */ u8 mTargetValues[36];
     /* ea6 */ u8 mIsCellVisible[36];
+    // MultiGridScene.mUnk_eca: cleared by AdvanceCellNoneState and ResetRoundState; set to 1 by AdvanceCellSlide and by
+    // UndoNextTouchOrEnterTouchState; AdvanceCellFlip steps the image every 4 frames while it is non-zero and every 8
+    // otherwise, and AdvanceCellSlide skips its check of the row below while it is non-zero.
     /* eca */ u8 mUnk_eca[36];
     /* eee */ u8 mCellOwnerNumbers[36];
     /* f12 */ u8 mScrambleCells[32];
     /* f32 */ u8 mTouchedCells[16];
     /* f42 */ u8 mScrambleCellCount;
+    // MultiGridScene.mUnk_f43: set to 1 by AdvanceMismatchThenEnterUndoState; never read.
     /* f43 */ u8 mUnk_f43;
+    // MultiGridScene.mUnk_f44: set to 0 by ResetRoundState; never read.
     /* f44 */ u8 mUnk_f44;
     /* f45 */ u8 mTouchesMade;
     /* f46 */ u8 pad_f46[0x1];
@@ -197,6 +242,7 @@ public:
     /* f4a */ u8 mTargetImageShownFrames;
     /* f4b */ u8 mTargetImageIndex;
     /* f4c */ u8 mBusyCellCount;
+    // MultiGridScene.mUnk_f4d: set to 0 by TryInitOnCreate; never read.
     /* f4d */ u8 mUnk_f4d;
     /* f4e */ u8 mSolvedSoundTimer;
     /* f4f */ u8 mIsCountdownStarted;
@@ -204,8 +250,8 @@ public:
     /* f51 */ u8 mIsSolved;
 };
 
-typedef void (UnkStruct_020f9824::*Unk020f9824Fn)(s32);
-typedef void (UnkStruct_020f9824::*Unk020f9824FnB)();
+typedef void (MultiGridScene::*Unk020f9824Fn)(s32);
+typedef void (MultiGridScene::*Unk020f9824FnB)();
 
 extern Unk020f9824Fn gMultiGridCellStateAdvanceFuncs[];
 extern Unk020f9824FnB gMultiGridStateAdvanceFuncs[];

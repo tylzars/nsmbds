@@ -5,8 +5,8 @@
 
 class Process;
 
-class UnkStruct_020f9824;
+class MultiGridScene;
 
 extern FrameSequenceTable gNonHighestPieceImage;
 
-Process *func_ov129_020fc6d8(void);
+Process *CreateMultiGridScene(void);
