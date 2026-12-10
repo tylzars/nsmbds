@@ -7,7 +7,7 @@
 extern "C" {
 #endif
 
-void NNSi_FndFinalizeHeap(NNSFndHeapHandle a);
+void NNSi_FndFinalizeHeap(NNSFndHeapHandle heap);
 void NNSi_FndInitHeapHead(NNSFndHeapHandle heap, u32 signature, void *heapStart, void *heapEnd, u16 optFlag);
 NNSFndList *FindListContainHeap(NNSFndHeapHandle heap);
 NNSFndHeapHandle FindContainHeap(NNSFndList *list, NNSFndHeapHandle memBlock);

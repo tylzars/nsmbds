@@ -42,23 +42,23 @@ void OSi_InsertLinkToQueue(OSThreadQueue *queue, OSThread *thread) {
     }
 }
 
-OSThread *OSi_RemoveSpecifiedLinkFromQueue(OSThreadQueue *a, OSThread *b) {
-    OSThread *c = a->mHead;
+OSThread *OSi_RemoveSpecifiedLinkFromQueue(OSThreadQueue *queue, OSThread *thread) {
+    OSThread *c = queue->mHead;
     OSThread *d = c;
     OSThread *e;
 
     while (d != 0) {
         e = d->mLinkNext;
-        if (d == b) {
+        if (d == thread) {
             OSThread *f = d->mLinkPrev;
 
             if (c == d) {
-                a->mHead = e;
+                queue->mHead = e;
             } else {
                 f->mLinkNext = e;
             }
-            if (a->mTail == d) {
-                a->mTail = f;
+            if (queue->mTail == d) {
+                queue->mTail = f;
             } else {
                 e->mLinkPrev = f;
             }

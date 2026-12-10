@@ -9,7 +9,7 @@ typedef struct OSThreadQueue OSThreadQueue;
 extern "C" {
 #endif
 
-OSThread *OSi_RemoveSpecifiedLinkFromQueue(OSThreadQueue *a, OSThread *b);
+OSThread *OSi_RemoveSpecifiedLinkFromQueue(OSThreadQueue *queue, OSThread *thread);
 void OSi_InsertLinkToQueue(OSThreadQueue *queue, OSThread *thread);
 u32 OSi_GetUnusedThreadId(void);
 void ThreadInitContext(OSThread *a, void (*b)(u32), u8 *c);

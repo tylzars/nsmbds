@@ -56,20 +56,20 @@ void DGT_Hash2SetSource(DGTHash2Context *ctx, const u8 *input, u32 length) {
     }
 }
 
-void DGT_Hash2GetDigest(DGTHash2Context *a, u8 *b, ...) {
+void DGT_Hash2GetDigest(DGTHash2Context *ctx, u8 *digest, ...) {
     u32 *c;
     u8 *d;
     s32 e;
     s32 f;
     u32 g;
 
-    c = (u32 *) a->mMessageBlock;
-    e = a->mBufferLen;
+    c = (u32 *) ctx->mMessageBlock;
+    e = ctx->mBufferLen;
     f = e >> 2;
     if ((e & 3) == 0) {
         c[f] = 0;
     }
-    d = a->mMessageBlock;
+    d = ctx->mMessageBlock;
     d[e] = 0x80;
     e++;
     while ((e & 3) != 0) {
@@ -77,52 +77,52 @@ void DGT_Hash2GetDigest(DGTHash2Context *a, u8 *b, ...) {
         e++;
     }
     f++;
-    if (a->mBufferLen >= 0x38) {
+    if (ctx->mBufferLen >= 0x38) {
         for (; f < 16; f++) {
             c[f] = 0;
         }
-        data_0208572c(a, (u8 *) c, 0x40);
+        data_0208572c(ctx, (u8 *) c, 0x40);
         f = 0;
     }
     for (; f < 14; f++) {
         c[f] = 0;
     }
-    g = a->mBitCountLow;
+    g = ctx->mBitCountLow;
     d[63] = g;
     d[62] = g >> 8;
     d[61] = g >> 16;
     d[60] = g >> 24;
-    g = a->mBitCountHigh;
+    g = ctx->mBitCountHigh;
     d[59] = g;
     d[58] = g >> 8;
     d[57] = g >> 16;
     d[56] = g >> 24;
-    data_0208572c(a, (u8 *) c, 0x40);
-    g = a->mWords[0];
-    b[0] = g >> 24;
-    b[1] = g >> 16;
-    b[2] = g >> 8;
-    b[3] = g;
-    g = a->mWords[1];
-    b[4] = g >> 24;
-    b[5] = g >> 16;
-    b[6] = g >> 8;
-    b[7] = g;
-    g = a->mWords[2];
-    b[8] = g >> 24;
-    b[9] = g >> 16;
-    b[10] = g >> 8;
-    b[11] = g;
-    g = a->mWords[3];
-    b[12] = g >> 24;
-    b[13] = g >> 16;
-    b[14] = g >> 8;
-    b[15] = g;
-    g = a->mWords[4];
-    b[16] = g >> 24;
-    b[17] = g >> 16;
-    b[18] = g >> 8;
-    b[19] = g;
-    a->mBufferLen = 0;
-    MIi_CpuClear32(0, &a, 4);
+    data_0208572c(ctx, (u8 *) c, 0x40);
+    g = ctx->mWords[0];
+    digest[0] = g >> 24;
+    digest[1] = g >> 16;
+    digest[2] = g >> 8;
+    digest[3] = g;
+    g = ctx->mWords[1];
+    digest[4] = g >> 24;
+    digest[5] = g >> 16;
+    digest[6] = g >> 8;
+    digest[7] = g;
+    g = ctx->mWords[2];
+    digest[8] = g >> 24;
+    digest[9] = g >> 16;
+    digest[10] = g >> 8;
+    digest[11] = g;
+    g = ctx->mWords[3];
+    digest[12] = g >> 24;
+    digest[13] = g >> 16;
+    digest[14] = g >> 8;
+    digest[15] = g;
+    g = ctx->mWords[4];
+    digest[16] = g >> 24;
+    digest[17] = g >> 16;
+    digest[18] = g >> 8;
+    digest[19] = g;
+    ctx->mBufferLen = 0;
+    MIi_CpuClear32(0, &ctx, 4);
 }

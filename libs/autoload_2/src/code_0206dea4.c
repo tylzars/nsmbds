@@ -11,8 +11,8 @@ void CARD_LockBackup(u16 lockId) {
     CARDi_LockResource(lockId, 2);
 }
 
-void CARD_UnlockBackup(u16 a) {
-    CARDi_UnlockResource(a, 2);
+void CARD_UnlockBackup(u16 lockId) {
+    CARDi_UnlockResource(lockId, 2);
 }
 
 s32 RTC_GetDayOfWeek(RTCDate *date) {

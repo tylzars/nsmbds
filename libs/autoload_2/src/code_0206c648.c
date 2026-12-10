@@ -21,12 +21,12 @@ void PM_AppendPostSleepCallback(PMSleepCallbackInfo *info) {
     PMi_AppendList(&PMi_PostSleepCallbackList, info);
 }
 
-void PM_DeletePreSleepCallback(PMSleepCallbackInfo *a) {
-    PMi_DeleteList(&PMi_PreSleepCallbackList, a);
+void PM_DeletePreSleepCallback(PMSleepCallbackInfo *info) {
+    PMi_DeleteList(&PMi_PreSleepCallbackList, info);
 }
 
-void PM_DeletePostSleepCallback(PMSleepCallbackInfo *a) {
-    PMi_DeleteList(&PMi_PostSleepCallbackList, a);
+void PM_DeletePostSleepCallback(PMSleepCallbackInfo *info) {
+    PMi_DeleteList(&PMi_PostSleepCallbackList, info);
 }
 
 void MIC_Init(void) {

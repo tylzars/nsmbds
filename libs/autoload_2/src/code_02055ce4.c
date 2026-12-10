@@ -72,6 +72,6 @@ void NNSi_FndInitHeapHead(NNSFndHeapHandle heap, u32 signature, void *heapStart,
     NNS_FndAppendListObject(FindListContainHeap(heap), heap);
 }
 
-void NNSi_FndFinalizeHeap(NNSFndHeapHandle a) {
-    NNS_FndRemoveListObject(FindListContainHeap(a), a);
+void NNSi_FndFinalizeHeap(NNSFndHeapHandle heap) {
+    NNS_FndRemoveListObject(FindListContainHeap(heap), heap);
 }
