@@ -1576,64 +1576,59 @@ void ThunderJugem::RefreshNodePositionsAfterDraw() {
     mModel.TryGetNodePosition(6, &mCarryNodePos);
 }
 
-static inline ThunderJugemFn func_ov017_021319b0_inline();
-static inline ThunderJugemFn func_ov017_021317dc_inline();
-static inline ThunderJugemFn func_ov017_021314dc_inline();
-static inline ThunderJugemFn func_ov017_0213027c_inline();
-
-static inline ThunderJugemFn func_ov017_021311e4_inline() {
+inline ThunderJugemFn ThunderJugem::AdvanceCircleAndSwoopFunc() {
     return &ThunderJugem::AdvanceCircleAndSwoop;
 }
 
-static inline ThunderJugemFn func_ov017_021315c0_inline() {
+inline ThunderJugemFn ThunderJugem::AdvanceIntroLightningFunc() {
     return &ThunderJugem::AdvanceIntroLightning;
 }
 
-ThunderJugemFn gThunderJugemDefaultFuncEntry = func_ov017_021319b0_inline();
-static inline ThunderJugemFn func_ov017_02130de0_inline() {
+ThunderJugemFn gThunderJugemDefaultFuncEntry = ThunderJugem::AdvanceUntilFlagFunc();
+inline ThunderJugemFn ThunderJugem::AdvanceCreateAndThrowFunc() {
     return &ThunderJugem::AdvanceCreateAndThrow;
 }
 
-ThunderJugemFn gIntroGrowFuncEntry = func_ov017_021317dc_inline();
-ThunderJugemFn gIntroLightningFuncEntry = func_ov017_021315c0_inline();
+ThunderJugemFn gIntroGrowFuncEntry = ThunderJugem::AdvanceIntroGrowFunc();
+ThunderJugemFn gIntroLightningFuncEntry = ThunderJugem::AdvanceIntroLightningFunc();
 const s32 gOutsideViewBoxHalfWidthByIndex[3] = {8, 0x20, 0x10};
 const s32 gTargetVelocityXByFacing[2] = {0x400, -0x400};
-static inline ThunderJugemFn func_ov017_021317dc_inline() {
+inline ThunderJugemFn ThunderJugem::AdvanceIntroGrowFunc() {
     return &ThunderJugem::AdvanceIntroGrow;
 }
 
-static inline ThunderJugemFn func_ov017_02131124_inline() {
+inline ThunderJugemFn ThunderJugem::AdvanceFlipFacingFunc() {
     return &ThunderJugem::AdvanceFlipFacing;
 }
 
 const s32 gKnockBackVelocityXBySignBit[2] = {0x2000, -0x2000};
-ThunderJugemFn gIntroEndFuncEntry = func_ov017_021314dc_inline();
-static inline ThunderJugemFn func_ov017_02131008_inline() {
+ThunderJugemFn gIntroEndFuncEntry = ThunderJugem::AdvanceIntroEndFunc();
+inline ThunderJugemFn ThunderJugem::AdvanceFlyThenThrowFunc() {
     return &ThunderJugem::AdvanceFlyThenThrow;
 }
 
 ProcessKindRecord gThunderJugemRecord = {{CreateThunderJugem, 0x81, 0x93}, LoadThunderJugemFiles};
 const s32 gOwnVelocityXByFlippedSignBit[2] = {0x5000, -0x5000};
-static inline ThunderJugemFn func_ov017_0213093c_inline() {
+inline ThunderJugemFn ThunderJugem::AdvanceFlyAndCreateLightningFunc() {
     return &ThunderJugem::AdvanceFlyAndCreateLightning;
 }
 
-static inline ThunderJugemFn func_ov017_0213087c_inline() {
+inline ThunderJugemFn ThunderJugem::AdvanceHurtAfterStompFunc() {
     return &ThunderJugem::AdvanceHurtAfterStomp;
 }
 
-static inline ThunderJugemFn func_ov017_021306b4_inline() {
+inline ThunderJugemFn ThunderJugem::AdvanceKnockBackSpinFunc() {
     return &ThunderJugem::AdvanceKnockBackSpin;
 }
 
-ThunderJugemFn gCircleAndSwoopFuncEntry = func_ov017_021311e4_inline();
+ThunderJugemFn gCircleAndSwoopFuncEntry = ThunderJugem::AdvanceCircleAndSwoopFunc();
 const s32 gSwoopKind0TargetVelocityX[2] = {0x3000, -0x3000};
-ThunderJugemFn gFlipFacingFuncEntry = func_ov017_02131124_inline();
-ThunderJugemFn gFlyThenThrowFuncEntry = func_ov017_02131008_inline();
-ThunderJugemFn gCreateAndThrowFuncEntry = func_ov017_02130de0_inline();
-ThunderJugemFn gFlyAndCreateLightningFuncEntry = func_ov017_0213093c_inline();
-ThunderJugemFn gHurtAfterStompFuncEntry = func_ov017_0213087c_inline();
-static inline ThunderJugemFn func_ov017_0212fd14_inline() {
+ThunderJugemFn gFlipFacingFuncEntry = ThunderJugem::AdvanceFlipFacingFunc();
+ThunderJugemFn gFlyThenThrowFuncEntry = ThunderJugem::AdvanceFlyThenThrowFunc();
+ThunderJugemFn gCreateAndThrowFuncEntry = ThunderJugem::AdvanceCreateAndThrowFunc();
+ThunderJugemFn gFlyAndCreateLightningFuncEntry = ThunderJugem::AdvanceFlyAndCreateLightningFunc();
+ThunderJugemFn gHurtAfterStompFuncEntry = ThunderJugem::AdvanceHurtAfterStompFunc();
+inline ThunderJugemFn ThunderJugem::AdvanceDefeatFunc() {
     return &ThunderJugem::AdvanceDefeat;
 }
 
@@ -1647,28 +1642,28 @@ const u8 gDefeatBounceVolumeByCount[4] = {0x7f, 0x46, 0x28, 0};
 const TileBoundsRecord gThunderJugemSideBounds = {1, 0x8000, 0, {0x10000}};
 const u8 gAttackKindByTableIndex[12] = {0, 0, 2, 0, 0, 1, 0, 1, 0, 2, 0, 1};
 const s32 gSwoopKind2TargetVelocityX[2] = {0x3c00, -0x3c00};
-static inline ThunderJugemFn func_ov017_0213040c_inline() {
+inline ThunderJugemFn ThunderJugem::AdvanceSquashFunc() {
     return &ThunderJugem::AdvanceSquash;
 }
 
-ThunderJugemFn gKnockBackSpinFuncEntry = func_ov017_021306b4_inline();
+ThunderJugemFn gKnockBackSpinFuncEntry = ThunderJugem::AdvanceKnockBackSpinFunc();
 const s32 gSpinTargetVelocityXByFacing[2] = {0x1800, -0x1800};
-static inline ThunderJugemFn func_ov017_021314dc_inline() {
+inline ThunderJugemFn ThunderJugem::AdvanceIntroEndFunc() {
     return &ThunderJugem::AdvanceIntroEnd;
 }
 
-ThunderJugemFn gSquashFuncEntry = func_ov017_0213040c_inline();
+ThunderJugemFn gSquashFuncEntry = ThunderJugem::AdvanceSquashFunc();
 const s32 gThrowEndTargetVelocityX[2] = {0x3000, -0x3000};
 const s32 gEmitterOffsetXBySignBit[2] = {0xe000, -0xe000};
 const s16 gAngleYBySide[2] = {0x4000, -0x4000};
 const s32 gTargetVelocityXByRightOfCenter[2] = {0x2800, -0x2800};
-static inline ThunderJugemFn func_ov017_021319b0_inline() {
+inline ThunderJugemFn ThunderJugem::AdvanceUntilFlagFunc() {
     return &ThunderJugem::AdvanceUntilFlag;
 }
 
-ThunderJugemFn gSpinToHomeHeightFuncEntry = func_ov017_0213027c_inline();
-ThunderJugemFn gDefeatFuncEntry = func_ov017_0212fd14_inline();
-static inline ThunderJugemFn func_ov017_0213027c_inline() {
+ThunderJugemFn gSpinToHomeHeightFuncEntry = ThunderJugem::AdvanceSpinToHomeHeightFunc();
+ThunderJugemFn gDefeatFuncEntry = ThunderJugem::AdvanceDefeatFunc();
+inline ThunderJugemFn ThunderJugem::AdvanceSpinToHomeHeightFunc() {
     return &ThunderJugem::AdvanceSpinToHomeHeight;
 }
 

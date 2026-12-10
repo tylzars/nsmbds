@@ -23,14 +23,11 @@ static inline BOOL func_02098a10_inline(ReactiveObject *reactiveObject) {
     return p->mInvulnerableTimer != 0 || p->mSecondInvulnerableTimer != 0;
 }
 
-static inline PukupukuFn func_ov025_0213e398_inline();
-static inline PukupukuFn func_ov025_0213df5c_inline();
-
 const u8 gPukupukuCrawlSides[] = {0, 1, 2, 3};
 const u16 data_ov025_021413f8[] = {0, 2};
 const s16 gPukupukuRotateYawPerCallByFacing[] = {0x400, -0x400};
 const s16 gPukupukuAngleYByFacing[] = {0x4000, -0x4000};
-PukupukuFn gPukupukuBobFuncEntry = func_ov025_0213e398_inline();
+PukupukuFn gPukupukuBobFuncEntry = Pukupuku::AdvanceBobAndRotateToVelocityFunc();
 const s32 gPukupukuBobKindZeroStepY[] = {-0x100, 0x100};
 const s32 gPukupukuChaseRangeXByFacing[] = {0x68000, -0x68000};
 const s32 gPukupukuBobStepY[] = {-0x1c0, 0x1c0};
@@ -861,33 +858,33 @@ s32 Pukupuku::Release() {
     return TRUE;
 }
 
-PukupukuFn gPukupukuChaseFuncEntry = func_ov025_0213df5c_inline();
+PukupukuFn gPukupukuChaseFuncEntry = Pukupuku::AdvanceChaseSlotObjectFunc();
 const s32 gPukupukuBobNonzeroVelocityXByFacing[] = {0x400, -0x400};
-static inline PukupukuFn func_ov025_0213ddf0_inline() {
+inline PukupukuFn Pukupuku::AdvanceCrawlFunc() {
     return &Pukupuku::AdvanceCrawl;
 }
 
-static inline PukupukuFn func_ov025_0213dc38_inline() {
+inline PukupukuFn Pukupuku::AdvanceHopFunc() {
     return &Pukupuku::AdvanceHop;
 }
 
-PukupukuFn gPukupukuCrawlFuncEntry = func_ov025_0213ddf0_inline();
-static inline PukupukuFn func_ov025_0213df5c_inline() {
+PukupukuFn gPukupukuCrawlFuncEntry = Pukupuku::AdvanceCrawlFunc();
+inline PukupukuFn Pukupuku::AdvanceChaseSlotObjectFunc() {
     return &Pukupuku::AdvanceChaseSlotObject;
 }
 
-static inline PukupukuFn func_ov025_0213db80_inline() {
+inline PukupukuFn Pukupuku::AdvanceUntilSlotObjectNearFunc() {
     return &Pukupuku::AdvanceUntilSlotObjectNear;
 }
 
-static inline PukupukuFn func_ov025_0213d98c_inline() {
+inline PukupukuFn Pukupuku::AdvanceAccelerateAndBobFunc() {
     return &Pukupuku::AdvanceAccelerateAndBob;
 }
 
-PukupukuFn gPukupukuHopFuncEntry = func_ov025_0213dc38_inline();
-PukupukuFn gPukupukuUntilNearFuncEntry = func_ov025_0213db80_inline();
-PukupukuFn gPukupukuAccelerateFuncEntry = func_ov025_0213d98c_inline();
-static inline PukupukuFn func_ov025_0213e398_inline() {
+PukupukuFn gPukupukuHopFuncEntry = Pukupuku::AdvanceHopFunc();
+PukupukuFn gPukupukuUntilNearFuncEntry = Pukupuku::AdvanceUntilSlotObjectNearFunc();
+PukupukuFn gPukupukuAccelerateFuncEntry = Pukupuku::AdvanceAccelerateAndBobFunc();
+inline PukupukuFn Pukupuku::AdvanceBobAndRotateToVelocityFunc() {
     return &Pukupuku::AdvanceBobAndRotateToVelocity;
 }
 

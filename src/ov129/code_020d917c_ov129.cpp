@@ -41,47 +41,47 @@ s32 gCounterPosXByPlayer[4] = {0x18000, 0x58000, 0x98000, 0xd8000};
 const Unk02115608 data_ov129_02115608 = {1, 1, 1, 1};
 const Unk02115608 data_ov129_02115618 = {1, 1, 1, 1};
 
-static inline Unk020d917cFn func_ov129_020db06c_inline() {
+inline Unk020d917cFn UnkStruct_020d917c::GetAdvanceArrivalAndStartTokensFromStartArrival() {
     return &UnkStruct_020d917c::AdvanceArrivalAndStartTokens;
 }
 
-static inline Unk020d917cFn func_ov129_020daccc_inline() {
+inline Unk020d917cFn UnkStruct_020d917c::GetAdvanceConfirmByPlayerOrderFromAdvancePlayerOrderAndIsDone() {
     return &UnkStruct_020d917c::AdvanceConfirmByPlayerOrder;
 }
 
-static inline Unk020d917cFn func_ov129_020dac78_inline() {
+inline Unk020d917cFn UnkStruct_020d917c::GetAdvanceOwnOffsetMoveFromStartOwnOffsetMove() {
     return &UnkStruct_020d917c::AdvanceOwnOffsetMove;
 }
 
-static inline Unk020d917cFn func_ov129_020dac40_inline() {
+inline Unk020d917cFn UnkStruct_020d917c::GetAdvanceStartOwnRevealFromCountRoundAndStartReveal() {
     return &UnkStruct_020d917c::AdvanceStartOwnReveal;
 }
 
-static inline Unk020d917cFn func_ov129_020dab74_inline() {
+inline Unk020d917cFn UnkStruct_020d917c::GetAdvanceTimerThenStartWinnerTimerFromStartOwnReveal() {
     return &UnkStruct_020d917c::AdvanceTimerThenStartWinnerTimer;
 }
 
-static inline Unk020d917cFn func_ov129_020da8c8_inline2() {
+inline Unk020d917cFn UnkStruct_020d917c::GetAdvanceTimerThenFlagWinnersFromStartWinnerTimer() {
     return &UnkStruct_020d917c::AdvanceTimerThenFlagWinners;
 }
 
-static inline Unk020d917cFn func_ov129_020db294_inline() {
+inline Unk020d917cFn UnkStruct_020d917c::GetAdvanceFirstPlayerCycleFromStartFirstPlayerCycle() {
     return &UnkStruct_020d917c::AdvanceFirstPlayerCycle;
 }
 
-static inline Unk020d917cFn func_ov129_020da2f8_inline() {
+inline Unk020d917cFn UnkStruct_020d917c::GetAdvanceTimerThenStartRankMessageFromFlagTopAmountAndStartRankTimer() {
     return &UnkStruct_020d917c::AdvanceTimerThenStartRankMessage;
 }
 
-static inline Unk020d917cFn func_ov129_020da80c_inline() {
+inline Unk020d917cFn UnkStruct_020d917c::GetNopHandlerFromStartNopHandler() {
     return &UnkStruct_020d917c::NopHandler;
 }
 
-static inline Unk020d917cFn func_ov129_020da82c_inline() {
+inline Unk020d917cFn UnkStruct_020d917c::GetAdvanceTimerAndTallyPayoutFromStartPayoutTimers() {
     return &UnkStruct_020d917c::AdvanceTimerAndTallyPayout;
 }
 
-static inline Unk020d917cFn func_ov129_020da6fc_inline() {
+inline Unk020d917cFn UnkStruct_020d917c::GetAdvanceCountersToFinalPositionsFromStartCountersToFinalPositions() {
     return &UnkStruct_020d917c::AdvanceCountersToFinalPositions;
 }
 
@@ -266,7 +266,7 @@ void UnkStruct_020d917c::StartFirstPlayerCycle() {
         gMainDispcntFlags |= 1;
     }
     mTimer = 1;
-    mHandlerFunc = func_ov129_020db294_inline();
+    mHandlerFunc = GetAdvanceFirstPlayerCycleFromStartFirstPlayerCycle();
 }
 
 void UnkStruct_020d917c::AdvanceFirstPlayerCycle() {
@@ -291,7 +291,7 @@ void UnkStruct_020d917c::StartArrival() {
         gMainDispcntFlags &= ~12;
         gMainDispcntFlags |= 1;
     }
-    mHandlerFunc = func_ov129_020db06c_inline();
+    mHandlerFunc = GetAdvanceArrivalAndStartTokensFromStartArrival();
 }
 
 void UnkStruct_020d917c::AdvanceArrivalAndStartTokens() {
@@ -345,7 +345,7 @@ BOOL UnkStruct_020d917c::AdvancePlayerOrderAndIsDone() {
                 mPlayerCounters[playerInOrder].mRaiseLimit = 5;
             }
         }
-        mHandlerFunc = func_ov129_020daccc_inline();
+        mHandlerFunc = GetAdvanceConfirmByPlayerOrderFromAdvancePlayerOrderAndIsDone();
         return FALSE;
     }
     gPlayerOrderOffset = 0;
@@ -412,7 +412,7 @@ void UnkStruct_020d917c::AdvanceConfirmByPlayerOrder() {
 }
 
 void UnkStruct_020d917c::StartOwnOffsetMove() {
-    mHandlerFunc = func_ov129_020dac78_inline();
+    mHandlerFunc = GetAdvanceOwnOffsetMoveFromStartOwnOffsetMove();
 }
 
 void UnkStruct_020d917c::AdvanceOwnOffsetMove() {
@@ -424,7 +424,7 @@ void UnkStruct_020d917c::AdvanceOwnOffsetMove() {
 
 void UnkStruct_020d917c::CountRoundAndStartReveal() {
     mRoundIndex++;
-    mHandlerFunc = func_ov129_020dac40_inline();
+    mHandlerFunc = GetAdvanceStartOwnRevealFromCountRoundAndStartReveal();
 }
 
 void UnkStruct_020d917c::AdvanceStartOwnReveal() {
@@ -439,7 +439,7 @@ void UnkStruct_020d917c::StartOwnReveal() {
     ownCard->mIsRevealed = 1;
     StartSound2(NCS_SE_MGM_C_TURN_POKER);
     mPlayerCards[gOwnParticipantIndex].mState = 6;
-    mHandlerFunc = func_ov129_020dab74_inline();
+    mHandlerFunc = GetAdvanceTimerThenStartWinnerTimerFromStartOwnReveal();
 }
 
 void UnkStruct_020d917c::AdvanceTimerThenStartWinnerTimer() {
@@ -451,7 +451,7 @@ void UnkStruct_020d917c::AdvanceTimerThenStartWinnerTimer() {
 
 void UnkStruct_020d917c::StartWinnerTimer() {
     mTimer = 120;
-    mHandlerFunc = func_ov129_020da8c8_inline2();
+    mHandlerFunc = GetAdvanceTimerThenFlagWinnersFromStartWinnerTimer();
 }
 
 void UnkStruct_020d917c::AdvanceTimerThenFlagWinners() {
@@ -511,7 +511,7 @@ void UnkStruct_020d917c::StartPayoutTimers() {
     mTimer = 120;
     mPayoutTimer = 60;
     mUnk_1a1e = 0;
-    mHandlerFunc = func_ov129_020da82c_inline();
+    mHandlerFunc = GetAdvanceTimerAndTallyPayoutFromStartPayoutTimers();
 }
 
 void UnkStruct_020d917c::AdvanceTimerAndTallyPayout() {
@@ -525,7 +525,7 @@ void UnkStruct_020d917c::AdvanceTimerAndTallyPayout() {
 }
 
 void UnkStruct_020d917c::StartNopHandler() {
-    mHandlerFunc = func_ov129_020da80c_inline();
+    mHandlerFunc = GetNopHandlerFromStartNopHandler();
 }
 
 void UnkStruct_020d917c::NopHandler() {}
@@ -545,7 +545,7 @@ void UnkStruct_020d917c::StartCountersToFinalPositions() {
         }
     }
     SetLowMusicTargetBigStepFlagOn();
-    mHandlerFunc = func_ov129_020da6fc_inline();
+    mHandlerFunc = GetAdvanceCountersToFinalPositionsFromStartCountersToFinalPositions();
 }
 
 s32 gActedPlayerCount;
@@ -594,7 +594,7 @@ void UnkStruct_020d917c::FlagTopAmountAndStartRankTimer() {
     }
     mTimer = 60;
     mIsPayoutShown = 0;
-    mHandlerFunc = func_ov129_020da2f8_inline();
+    mHandlerFunc = GetAdvanceTimerThenStartRankMessageFromFlagTopAmountAndStartRankTimer();
 }
 
 void UnkStruct_020d917c::AdvanceTimerThenStartRankMessage() {

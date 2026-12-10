@@ -36,6 +36,12 @@ public:
     void AdvanceHandlerLightsAndPathModel();
     BOOL LoadModelsAndStart();
     void HideNodesNotInMask(NNSG3dRS *renderState);
+    DealerFn GetAdvanceFailFromStartFail();
+    DealerFn GetAdvanceShuffleThenDealFromStartShuffleThenDeal();
+    DealerFn GetAdvanceDealCyclesFromStartDealCycles();
+    DealerFn GetNopHandlerFromEnterReadyState();
+    DealerFn GetAdvanceWinFromStartWin();
+    DealerFn GetAdvanceDealSequenceFromStartDeal();
 
     /* 00 */ DealerFn mHandlerFunc;
     /* 08 */ Vector mUnk_08;

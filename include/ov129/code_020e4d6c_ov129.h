@@ -111,6 +111,11 @@ public:
     void StartRun();
     void AdvanceCountdownThenStartRun();
     void StartCountdown();
+    MultiJumpSceneFn GetAdvanceRunFromStartRun();
+    MultiJumpSceneFn GetNopHandlerFromAdvanceUntilAllHiddenThenShowResult();
+    MultiJumpSceneFn GetAdvanceCountdownThenStartRunFromStartCountdown();
+    MultiJumpSceneFn GetAdvanceUntilAllHiddenThenShowResultFromAdvanceFinishTimerThenStartResult();
+    MultiJumpSceneFn GetAdvanceFinishTimerThenStartResultFromStartFinishTimer();
 
     /* f04 */ MultiJumpSceneFn mHandlerFunc;
     /* f0c */ MultiCharacter mCharacters[4];

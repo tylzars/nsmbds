@@ -108,6 +108,17 @@ public:
     void StartArrival();
     void AdvanceFirstPlayerCycle();
     void StartFirstPlayerCycle();
+    Unk020d917cFn GetAdvanceArrivalAndStartTokensFromStartArrival();
+    Unk020d917cFn GetAdvanceConfirmByPlayerOrderFromAdvancePlayerOrderAndIsDone();
+    Unk020d917cFn GetAdvanceOwnOffsetMoveFromStartOwnOffsetMove();
+    Unk020d917cFn GetAdvanceStartOwnRevealFromCountRoundAndStartReveal();
+    Unk020d917cFn GetAdvanceTimerThenStartWinnerTimerFromStartOwnReveal();
+    Unk020d917cFn GetAdvanceTimerThenFlagWinnersFromStartWinnerTimer();
+    Unk020d917cFn GetAdvanceFirstPlayerCycleFromStartFirstPlayerCycle();
+    Unk020d917cFn GetAdvanceTimerThenStartRankMessageFromFlagTopAmountAndStartRankTimer();
+    Unk020d917cFn GetNopHandlerFromStartNopHandler();
+    Unk020d917cFn GetAdvanceTimerAndTallyPayoutFromStartPayoutTimers();
+    Unk020d917cFn GetAdvanceCountersToFinalPositionsFromStartCountersToFinalPositions();
 
     /* 97c */ Unk020d917cFn mHandlerFunc;
     /* 984 */ u8 pad_984[0x8];

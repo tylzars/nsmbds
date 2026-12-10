@@ -18,15 +18,15 @@
 #include "code_02044cc8.h"
 #include "ov000/code_020a12dc.h"
 
-static inline KoopaKeyFn func_ov040_02144e80_inline3() {
+inline KoopaKeyFn KoopaKey::AdvanceCarriedStateFunc() {
     return &KoopaKey::AdvanceCarriedState;
 }
 
-static inline KoopaKeyFn func_ov040_02144e80_inline2() {
+inline KoopaKeyFn KoopaKey::AdvanceFirstStepOnlyFunc() {
     return &KoopaKey::AdvanceFirstStepOnly;
 }
 
-static inline KoopaKeyFn func_ov040_02144e80_inline1() {
+inline KoopaKeyFn KoopaKey::AdvancePathToMarkerThenDropFunc() {
     return &KoopaKey::AdvancePathToMarkerThenDrop;
 }
 
@@ -540,9 +540,9 @@ s32 KoopaKey::DrawObject() {
     return 1;
 }
 
-KoopaKeyFn gKoopaKeyDefaultFuncEntry = func_ov040_02144e80_inline1();
-KoopaKeyFn gKoopaKeyFirstStepFuncEntry = func_ov040_02144e80_inline2();
-KoopaKeyFn gKoopaKeyCarriedFuncEntry = func_ov040_02144e80_inline3();
+KoopaKeyFn gKoopaKeyDefaultFuncEntry = KoopaKey::AdvancePathToMarkerThenDropFunc();
+KoopaKeyFn gKoopaKeyFirstStepFuncEntry = KoopaKey::AdvanceFirstStepOnlyFunc();
+KoopaKeyFn gKoopaKeyCarriedFuncEntry = KoopaKey::AdvanceCarriedStateFunc();
 const TileBoundsRecord gKoopaKeySideBounds = {0, 0xc000, 0x8000};
 const TileBoundsRecord gKoopaKeyTopBounds = {0, 0, 0};
 const ColliderParams gKoopaKeyColliderParams = {0, 0x12000, 0xc000, 0x12000, 6, 0, 3, 0xfffe, 0, NULL};

@@ -665,73 +665,73 @@ BattanFn gBattanUntilPlayerNearFuncEntry;
 BattanFn gJumpThenTiltAndShakeFuncEntry;
 BattanFn gTiltToLimitAndShakeSlotsFuncEntry;
 
-static inline BattanFn func_ov034_02144278_inline() {
+inline BattanFn Battan::GetAdvanceMoveFastUntilPlayerNearFunc() {
     return &Battan::AdvanceMoveFastUntilPlayerNear;
 }
 
-static inline BattanFn func_ov034_021437f4_inline() {
+inline BattanFn Battan::GetAdvanceCreateCoinsThenRequestEndFunc() {
     return &Battan::AdvanceCreateCoinsThenRequestEnd;
 }
 
-static inline BattanFn func_ov034_021441b0_inline() {
+inline BattanFn Battan::GetAdvanceJumpThenTiltToLimitFunc() {
     return &Battan::AdvanceJumpThenTiltToLimit;
 }
 
-static inline BattanFn func_ov034_021443b8_inline() {
+inline BattanFn Battan::GetAdvanceFlipFacingAndRotateYawFunc() {
     return &Battan::AdvanceFlipFacingAndRotateYaw;
 }
 
-static inline BattanFn func_ov034_02144030_inline() {
+inline BattanFn Battan::GetAdvanceTiltToLimitAndCreateEmittersFunc() {
     return &Battan::AdvanceTiltToLimitAndCreateEmitters;
 }
 
-static inline BattanFn func_ov034_02143db0_inline() {
+inline BattanFn Battan::GetAdvanceTiltBackToZeroFunc() {
     return &Battan::AdvanceTiltBackToZero;
 }
 
-static inline BattanFn func_ov034_02143d08_inline() {
+inline BattanFn Battan::GetAdvanceUntilPlayerNearFunc() {
     return &Battan::AdvanceUntilPlayerNear;
 }
 
-static inline BattanFn func_ov034_02143ad0_inline() {
+inline BattanFn Battan::GetAdvanceTiltToLimitAndShakeSlotsFunc() {
     return &Battan::AdvanceTiltToLimitAndShakeSlots;
 }
 
-static inline BattanFn func_ov034_021444b0_inline() {
+inline BattanFn Battan::GetAdvancePatrolFlipOrMoveFastFunc() {
     return &Battan::AdvancePatrolFlipOrMoveFast;
 }
 
-static inline BattanFn func_ov034_021439a8_inline() {
+inline BattanFn Battan::GetAdvanceTiltedTimerAlternateYawFunc() {
     return &Battan::AdvanceTiltedTimerAlternateYaw;
 }
 
-static inline BattanFn func_ov034_021438b4_inline() {
+inline BattanFn Battan::GetAdvanceResetYawAndTiltBackToZeroFunc() {
     return &Battan::AdvanceResetYawAndTiltBackToZero;
 }
 
-static inline BattanFn func_ov034_02143f0c_inline() {
+inline BattanFn Battan::GetAdvanceTiltedTimerAlternateDrawYawFunc() {
     return &Battan::AdvanceTiltedTimerAlternateDrawYaw;
 }
 
-static inline BattanFn func_ov034_02143c40_inline() {
+inline BattanFn Battan::GetAdvanceJumpThenTiltAndShakeFunc() {
     return &Battan::AdvanceJumpThenTiltAndShake;
 }
 
 struct Init {
     Init() {
-        gPatrolFlipOrMoveFastFuncEntry = func_ov034_021444b0_inline();
-        gFlipFacingAndRotateYawFuncEntry = func_ov034_021443b8_inline();
-        gMoveFastUntilPlayerNearFuncEntry = func_ov034_02144278_inline();
-        gJumpThenTiltToLimitFuncEntry = func_ov034_021441b0_inline();
-        data_ov034_02145514 = func_ov034_02144030_inline();
-        gTiltedTimerAlternateDrawYawFuncEntry = func_ov034_02143f0c_inline();
-        gTiltBackToZeroFuncEntry = func_ov034_02143db0_inline();
-        gBattanUntilPlayerNearFuncEntry = func_ov034_02143d08_inline();
-        gJumpThenTiltAndShakeFuncEntry = func_ov034_02143c40_inline();
-        gTiltToLimitAndShakeSlotsFuncEntry = func_ov034_02143ad0_inline();
-        gTiltedTimerAlternateYawFuncEntry = func_ov034_021439a8_inline();
-        gResetYawAndTiltBackToZeroFuncEntry = func_ov034_021438b4_inline();
-        gCreateCoinsThenRequestEndFuncEntry = func_ov034_021437f4_inline();
+        gPatrolFlipOrMoveFastFuncEntry = Battan::GetAdvancePatrolFlipOrMoveFastFunc();
+        gFlipFacingAndRotateYawFuncEntry = Battan::GetAdvanceFlipFacingAndRotateYawFunc();
+        gMoveFastUntilPlayerNearFuncEntry = Battan::GetAdvanceMoveFastUntilPlayerNearFunc();
+        gJumpThenTiltToLimitFuncEntry = Battan::GetAdvanceJumpThenTiltToLimitFunc();
+        data_ov034_02145514 = Battan::GetAdvanceTiltToLimitAndCreateEmittersFunc();
+        gTiltedTimerAlternateDrawYawFuncEntry = Battan::GetAdvanceTiltedTimerAlternateDrawYawFunc();
+        gTiltBackToZeroFuncEntry = Battan::GetAdvanceTiltBackToZeroFunc();
+        gBattanUntilPlayerNearFuncEntry = Battan::GetAdvanceUntilPlayerNearFunc();
+        gJumpThenTiltAndShakeFuncEntry = Battan::GetAdvanceJumpThenTiltAndShakeFunc();
+        gTiltToLimitAndShakeSlotsFuncEntry = Battan::GetAdvanceTiltToLimitAndShakeSlotsFunc();
+        gTiltedTimerAlternateYawFuncEntry = Battan::GetAdvanceTiltedTimerAlternateYawFunc();
+        gResetYawAndTiltBackToZeroFuncEntry = Battan::GetAdvanceResetYawAndTiltBackToZeroFunc();
+        gCreateCoinsThenRequestEndFuncEntry = Battan::GetAdvanceCreateCoinsThenRequestEndFunc();
     }
 };
 static Init sInit;

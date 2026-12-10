@@ -231,15 +231,15 @@ s32 MultiDiceScene::AdvanceOnExecute() {
     return 1;
 }
 
-static inline MultiDiceSceneFn func_ov129_020d8134_inline() {
+inline MultiDiceSceneFn MultiDiceScene::GetAdvanceGroupsAtTargetsAfterConfirmsFromStartGroupsAtTargetsAfterConfirms() {
     return &MultiDiceScene::AdvanceGroupsAtTargetsAfterConfirms;
 }
 
-static inline MultiDiceSceneFn func_ov129_020d82c0_inline() {
+inline MultiDiceSceneFn MultiDiceScene::GetAdvanceConfirmTouchByPlayerOrderFromStartPlayerBanner() {
     return &MultiDiceScene::AdvanceConfirmTouchByPlayerOrder;
 }
 
-static inline MultiDiceSceneFn func_ov129_020d7f28_inline() {
+inline MultiDiceSceneFn MultiDiceScene::GetAdvanceRevealTimerFromStartRevealOtherPlayersDice() {
     return &MultiDiceScene::AdvanceRevealTimer;
 }
 
@@ -258,43 +258,43 @@ BOOL MultiDiceScene::IsConfirmHandlerAndGroupsAtTargets() {
     return TRUE;
 }
 
-static inline MultiDiceSceneFn func_ov129_020d7fe4_inline() {
+inline MultiDiceSceneFn MultiDiceScene::GetAdvanceUntilDiceAtColumnsFromStartSortDiceByRepeats() {
     return &MultiDiceScene::AdvanceUntilDiceAtColumns;
 }
 
-static inline MultiDiceSceneFn func_ov129_020d81e4_inline() {
+inline MultiDiceSceneFn MultiDiceScene::GetAdvanceDiceRerollsFromStartDiceRerolls() {
     return &MultiDiceScene::AdvanceDiceRerolls;
 }
 
-static inline MultiDiceSceneFn func_ov129_020d7a80_inline() {
+inline MultiDiceSceneFn MultiDiceScene::GetAdvanceTimerThenStartPayoutFromStartRepeatKindEntries() {
     return &MultiDiceScene::AdvanceTimerThenStartPayout;
 }
 
-static inline MultiDiceSceneFn func_ov129_020d8504_inline() {
+inline MultiDiceSceneFn MultiDiceScene::GetAdvanceDiceArrivalFromStartDiceArrival() {
     return &MultiDiceScene::AdvanceDiceArrival;
 }
 
-static inline MultiDiceSceneFn func_ov129_020d86d4_inline() {
+inline MultiDiceSceneFn MultiDiceScene::GetAdvanceFirstPlayerCycleFromStartFirstPlayerCycle() {
     return &MultiDiceScene::AdvanceFirstPlayerCycle;
 }
 
-static inline MultiDiceSceneFn func_ov129_020d799c_inline() {
+inline MultiDiceSceneFn MultiDiceScene::GetAdvancePayoutAndSendDiceOffLeftFromStartPayoutTimers() {
     return &MultiDiceScene::AdvancePayoutAndSendDiceOffLeft;
 }
 
-static inline MultiDiceSceneFn func_ov129_020d74a4_inline() {
+inline MultiDiceSceneFn MultiDiceScene::GetAdvanceTimerThenStartRankMessageFromFlagTopAmountAndStartRankTimer() {
     return &MultiDiceScene::AdvanceTimerThenStartRankMessage;
 }
 
-static inline MultiDiceSceneFn func_ov129_020d80c8_inline() {
+inline MultiDiceSceneFn MultiDiceScene::GetAdvanceGroupsAtTargetsBeforeSortFromCountRoundAndStartGroupsAtTargets() {
     return &MultiDiceScene::AdvanceGroupsAtTargetsBeforeSort;
 }
 
-static inline MultiDiceSceneFn func_ov129_020d797c_inline() {
+inline MultiDiceSceneFn MultiDiceScene::GetNopHandlerFromStartNopHandler() {
     return &MultiDiceScene::NopHandler;
 }
 
-static inline MultiDiceSceneFn func_ov129_020d78a4_inline() {
+inline MultiDiceSceneFn MultiDiceScene::GetAdvanceCountersToFinalPositionsFromStartCountersToFinalPositions() {
     return &MultiDiceScene::AdvanceCountersToFinalPositions;
 }
 
@@ -327,7 +327,7 @@ void MultiDiceScene::StartFirstPlayerCycle() {
     mUnk_1f10 = 0;
     mBlinkingValueMask = 0;
     mTimer = 1;
-    mHandlerFunc = func_ov129_020d86d4_inline();
+    mHandlerFunc = GetAdvanceFirstPlayerCycleFromStartFirstPlayerCycle();
 }
 
 void MultiDiceScene::AdvanceFirstPlayerCycle() {
@@ -355,7 +355,7 @@ void MultiDiceScene::StartDiceArrival() {
     mTimer = 120;
     mUnk_1f10 = 0;
     mBlinkingValueMask = 0;
-    mHandlerFunc = func_ov129_020d8504_inline();
+    mHandlerFunc = GetAdvanceDiceArrivalFromStartDiceArrival();
 }
 
 void MultiDiceScene::AdvanceDiceArrival() {
@@ -397,7 +397,7 @@ void MultiDiceScene::StartPlayerBanner() {
         }
         OpenButton(currentPlayer + TOUCH_BUTTON_KIND_PARTICIPANT_FIRST, 128, 96, 0, -1, 4);
     }
-    mHandlerFunc = func_ov129_020d82c0_inline();
+    mHandlerFunc = GetAdvanceConfirmTouchByPlayerOrderFromStartPlayerBanner();
 }
 
 void MultiDiceScene::AdvanceConfirmTouchByPlayerOrder() {
@@ -444,7 +444,7 @@ void MultiDiceScene::AdvanceConfirmTouchByPlayerOrder() {
 }
 
 void MultiDiceScene::StartDiceRerolls() {
-    mHandlerFunc = func_ov129_020d81e4_inline();
+    mHandlerFunc = GetAdvanceDiceRerollsFromStartDiceRerolls();
 }
 
 const Unk02115534 gPayoutSpacingYByPlayerCount = {0, 0x40, 0x40};
@@ -479,7 +479,7 @@ void MultiDiceScene::AdvanceDiceRerolls() {
 void MultiDiceScene::StartGroupsAtTargetsAfterConfirms() {
     mUnk_1f10 = 0;
     gMainDispcntFlags &= ~4;
-    mHandlerFunc = func_ov129_020d8134_inline();
+    mHandlerFunc = GetAdvanceGroupsAtTargetsAfterConfirmsFromStartGroupsAtTargetsAfterConfirms();
 }
 
 void MultiDiceScene::AdvanceGroupsAtTargetsAfterConfirms() {
@@ -499,7 +499,7 @@ void MultiDiceScene::AdvanceGroupsAtTargetsAfterConfirms() {
 
 void MultiDiceScene::CountRoundAndStartGroupsAtTargets() {
     mRoundIndex++;
-    mHandlerFunc = func_ov129_020d80c8_inline();
+    mHandlerFunc = GetAdvanceGroupsAtTargetsBeforeSortFromCountRoundAndStartGroupsAtTargets();
 }
 
 void MultiDiceScene::AdvanceGroupsAtTargetsBeforeSort() {
@@ -526,7 +526,7 @@ void MultiDiceScene::StartSortDiceByRepeats() {
     if (isOrderChanged != 0) {
         StartSound2(NCS_SE_MGM_C_SORT);
     }
-    mHandlerFunc = func_ov129_020d7fe4_inline();
+    mHandlerFunc = GetAdvanceUntilDiceAtColumnsFromStartSortDiceByRepeats();
 }
 
 void MultiDiceScene::AdvanceUntilDiceAtColumns() {
@@ -548,7 +548,7 @@ void MultiDiceScene::StartRevealOtherPlayersDice() {
     }
     StartSound2(NCS_SE_MGM_C_TURN_POKER);
     mTimer = 60;
-    mHandlerFunc = func_ov129_020d7f28_inline();
+    mHandlerFunc = GetAdvanceRevealTimerFromStartRevealOtherPlayersDice();
 }
 
 void MultiDiceScene::AdvanceRevealTimer() {
@@ -582,7 +582,7 @@ void MultiDiceScene::StartRepeatKindEntries() {
         currentGroup++;
     }
     mTimer = 120;
-    mHandlerFunc = func_ov129_020d7a80_inline();
+    mHandlerFunc = GetAdvanceTimerThenStartPayoutFromStartRepeatKindEntries();
 }
 
 void MultiDiceScene::AdvanceTimerThenStartPayout() {
@@ -687,7 +687,7 @@ void MultiDiceScene::StartPayoutTimers() {
     mTimer = 120;
     mPayoutStartTimer = 30;
     mPayoutTimer = 60;
-    mHandlerFunc = func_ov129_020d799c_inline();
+    mHandlerFunc = GetAdvancePayoutAndSendDiceOffLeftFromStartPayoutTimers();
 }
 
 void MultiDiceScene::AdvancePayoutAndSendDiceOffLeft() {
@@ -708,7 +708,7 @@ void MultiDiceScene::AdvancePayoutAndSendDiceOffLeft() {
 }
 
 void MultiDiceScene::StartNopHandler() {
-    mHandlerFunc = func_ov129_020d797c_inline();
+    mHandlerFunc = GetNopHandlerFromStartNopHandler();
 }
 
 void MultiDiceScene::NopHandler() {}
@@ -724,7 +724,7 @@ void MultiDiceScene::StartCountersToFinalPositions() {
         }
     }
     SetLowMusicTargetBigStepFlagOn();
-    mHandlerFunc = func_ov129_020d78a4_inline();
+    mHandlerFunc = GetAdvanceCountersToFinalPositionsFromStartCountersToFinalPositions();
 }
 
 void MultiDiceScene::AdvanceCountersToFinalPositions() {
@@ -773,7 +773,7 @@ void MultiDiceScene::FlagTopAmountAndStartRankTimer() {
         mPayoutAmountByPlayer[i] = 0;
     }
     mTimer = 64;
-    mHandlerFunc = func_ov129_020d74a4_inline();
+    mHandlerFunc = GetAdvanceTimerThenStartRankMessageFromFlagTopAmountAndStartRankTimer();
 }
 
 void MultiDiceScene::AdvanceTimerThenStartRankMessage() {

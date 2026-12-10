@@ -433,20 +433,20 @@ gIsPressEnabled kind:data(any) addr:0x020b1764
 @1840 kind:data(any) addr:0x020b1900 local
 @1823 kind:data(any) addr:0x020b1908 local
 gKindChars kind:data(word[47]) addr:0x020b1910
-@1629 kind:data(any) addr:0x020b19cc local
-@1599 kind:data(any) addr:0x020b19d4 local
-@1623 kind:data(any) addr:0x020b19dc local
-@1577 kind:data(any) addr:0x020b19e4 local
-@1665 kind:data(any) addr:0x020b19ec local
-@1594 kind:data(any) addr:0x020b19f4 local
-@1648 kind:data(any) addr:0x020b19fc local
-@1565 kind:data(any) addr:0x020b1a04 local
-@1559 kind:data(any) addr:0x020b1a0c local
-@1617 kind:data(any) addr:0x020b1a14 local
-@1571 kind:data(any) addr:0x020b1a1c local
-@1582 kind:data(any) addr:0x020b1a24 local
-@1634 kind:data(any) addr:0x020b1a2c local
-@1611 kind:data(any) addr:0x020b1a34 local
+@1638 kind:data(any) addr:0x020b19cc local
+@1604 kind:data(any) addr:0x020b19d4 local
+@1631 kind:data(any) addr:0x020b19dc local
+@1581 kind:data(any) addr:0x020b19e4 local
+@1674 kind:data(any) addr:0x020b19ec local
+@1599 kind:data(any) addr:0x020b19f4 local
+@1657 kind:data(any) addr:0x020b19fc local
+@1567 kind:data(any) addr:0x020b1a04 local
+@1560 kind:data(any) addr:0x020b1a0c local
+@1624 kind:data(any) addr:0x020b1a14 local
+@1574 kind:data(any) addr:0x020b1a1c local
+@1586 kind:data(any) addr:0x020b1a24 local
+@1643 kind:data(any) addr:0x020b1a2c local
+@1617 kind:data(any) addr:0x020b1a34 local
 gPaths kind:data(any) addr:0x020b1a3c
 gPath3Points kind:data(any) addr:0x020b1a5c
 gPath2Points kind:data(any) addr:0x020b1a80

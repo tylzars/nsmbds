@@ -47,19 +47,19 @@ inline Vector::Vector() {}
 
 static inline BOOL func_ov127_0209dfc4_inline2(Dealer *dealer);
 
-static inline PathModelFn func_ov127_020b1a0c_inline() {
+inline PathModelFn PathModel::GetAdvanceAlongPathFromStartNextPath() {
     return &PathModel::AdvanceAlongPath;
 }
 
-static inline DealerFn func_ov127_020b1a04_inline() {
+inline DealerFn Dealer::GetAdvanceFailFromStartFail() {
     return &Dealer::AdvanceFail;
 }
 
-static inline PathModelFn func_ov127_020b1a1c_inline() {
+inline PathModelFn PathModel::GetAdvanceAlongPathFromAdvanceTimerThenStartPath() {
     return &PathModel::AdvanceAlongPath;
 }
 
-static inline DealerFn func_ov127_020b19e4_inline() {
+inline DealerFn Dealer::GetAdvanceShuffleThenDealFromStartShuffleThenDeal() {
     return &Dealer::AdvanceShuffleThenDeal;
 }
 
@@ -67,7 +67,7 @@ static inline BOOL func_ov127_0209e7d0_inline(Dealer *dealer) {
     return dealer->mHandlerFunc == &Dealer::NopHandler;
 }
 
-static inline PathModelFn func_ov127_020b19f4_inline() {
+inline PathModelFn PathModel::GetAdvanceTimerThenStartPathFromStartPause() {
     return &PathModel::AdvanceTimerThenStartPath;
 }
 
@@ -75,19 +75,19 @@ static inline BOOL func_ov127_0209dfc4_inline2(Dealer *dealer) {
     return dealer->mHandlerFunc != &Dealer::AdvanceDealCycles;
 }
 
-static inline DealerFn func_ov127_020b1a34_inline() {
+inline DealerFn Dealer::GetAdvanceDealCyclesFromStartDealCycles() {
     return &Dealer::AdvanceDealCycles;
 }
 
-static inline DealerFn func_ov127_020b1a14_inline() {
+inline DealerFn Dealer::GetNopHandlerFromEnterReadyState() {
     return &Dealer::NopHandler;
 }
 
-static inline DealerFn func_ov127_020b19dc_inline() {
+inline DealerFn Dealer::GetAdvanceWinFromStartWin() {
     return &Dealer::AdvanceWin;
 }
 
-static inline DealerFn func_ov127_020b19cc_inline() {
+inline DealerFn Dealer::GetAdvanceDealSequenceFromStartDeal() {
     return &Dealer::AdvanceDealSequence;
 }
 
@@ -301,7 +301,7 @@ void Dealer::EnterReadyState() {
     } else {
         mCharacterModel.StartAnimationBlend(mLuigiDWaitFile.mData, 0, 0, 0, 0x800, 0);
     }
-    mHandlerFunc = func_ov127_020b1a14_inline();
+    mHandlerFunc = GetNopHandlerFromEnterReadyState();
 }
 
 void Dealer::NopHandler() {}
@@ -329,7 +329,7 @@ void Dealer::StartShuffleThenDeal(s32 a, s16 dealCycles, s16 *dealtCountPtr) {
     mDealCyclesRemaining = dealCycles;
     mDealtCountPtr = dealtCountPtr;
     mCharacterModel.StartAnimationBlend(mLuigiDShuffleStartFile.mData, 0, 0, 0x40000000, 0x800, 0);
-    mHandlerFunc = func_ov127_020b19e4_inline();
+    mHandlerFunc = GetAdvanceShuffleThenDealFromStartShuffleThenDeal();
 }
 
 void Dealer::AdvanceShuffleThenDeal() {
@@ -369,7 +369,7 @@ void Dealer::StartDeal(s16 dealCycles, s16 *dealtCountPtr) {
     } else {
         mCharacterModel.StartAnimationBlend(mLuigiDDealStartFile.mData, 0, 0, 0x40000000, 0x800, 0);
     }
-    mHandlerFunc = func_ov127_020b19cc_inline();
+    mHandlerFunc = GetAdvanceDealSequenceFromStartDeal();
 }
 
 void Dealer::AdvanceDealSequence() {
@@ -432,7 +432,7 @@ void Dealer::StartDealCycles(s16 dealCycles, s16 *dealtCountPtr) {
     mDealCyclesRemaining = dealCycles;
     mDealtCountPtr = dealtCountPtr;
     mCharacterModel.StartAnimationBlend(mLuigiDDealFile.mData, 0, 8, 0, 0x800, 0);
-    mHandlerFunc = func_ov127_020b1a34_inline();
+    mHandlerFunc = GetAdvanceDealCyclesFromStartDealCycles();
 }
 
 void Dealer::AdvanceDealCycles() {
@@ -490,7 +490,7 @@ void Dealer::StartFail() {
         StartSound2(NCS_SE_MGM_L_LOSE);
         mCharacterModel.StartAnimationBlend(mLuigiDLoseFile.mData, 0, 0, 0x40000000, 0x800, 0);
     }
-    mHandlerFunc = func_ov127_020b1a04_inline();
+    mHandlerFunc = GetAdvanceFailFromStartFail();
 }
 
 void Dealer::AdvanceFail() {
@@ -510,7 +510,7 @@ void Dealer::StartWin() {
     StartSound2(NCS_SE_MGM_L_CLAP);
     mCharacterModel.StartAnimationBlend(mLuigiDWinStartFile.mData, 0, 0, 0x40000000, 0x800, 0);
     mCyclesRemaining = 5;
-    mHandlerFunc = func_ov127_020b19dc_inline();
+    mHandlerFunc = GetAdvanceWinFromStartWin();
 }
 
 void Dealer::AdvanceWin() {
@@ -683,7 +683,7 @@ void PathModel::StartNextPath() {
         target.z = nextPoint->z;
         mTargetAngle = ComputeAngleToPointXZ(&mPos, &target);
     }
-    mHandlerFunc = func_ov127_020b1a0c_inline();
+    mHandlerFunc = GetAdvanceAlongPathFromStartNextPath();
 }
 
 void PathModel::AdvanceAlongPath() {
@@ -738,7 +738,7 @@ void PathModel::StartPause() {
     mModel.StartAnimationBlend(mKinoWaitFile.mData, 0, 8, 0, 0x800, 0);
     mTimer = 120;
     mIsFacingPoint = 1;
-    mHandlerFunc = func_ov127_020b19f4_inline();
+    mHandlerFunc = GetAdvanceTimerThenStartPathFromStartPause();
 }
 
 void PathModel::AdvanceTimerThenStartPath() {
@@ -748,7 +748,7 @@ void PathModel::AdvanceTimerThenStartPath() {
     mModel.StartAnimationBlend(mKinoWalkFile.mData, 0, 0, 0, 0x800, 0);
     mTimer = (AdvanceRandomAndSetCallerShifted() * 600 >> 12) + 600;
     mIsFacingPoint = 0;
-    mHandlerFunc = func_ov127_020b1a1c_inline();
+    mHandlerFunc = GetAdvanceAlongPathFromAdvanceTimerThenStartPath();
 }
 
 Camera::Camera() {

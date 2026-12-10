@@ -2433,21 +2433,21 @@ gBallMissedImageFrameCounts kind:data(any) addr:0x02119608
 _ZTV15PaddleBallScene kind:data(any) addr:0x02119628
 data_ov129_02119630 kind:data(any) addr:0x02119630
 gBallImageTable kind:data(word[48]) addr:0x021196b0
-@2576 kind:data(any) addr:0x02119770 local
-@2587 kind:data(any) addr:0x02119778 local
-@2660 kind:data(any) addr:0x02119780 local
-@2570 kind:data(any) addr:0x02119788 local
-@2624 kind:data(any) addr:0x02119790 local
-@2642 kind:data(any) addr:0x02119798 local
-@2654 kind:data(any) addr:0x021197a0 local
-@2666 kind:data(any) addr:0x021197a8 local
-@2618 kind:data(any) addr:0x021197b0 local
-@2636 kind:data(any) addr:0x021197b8 local
-@2630 kind:data(any) addr:0x021197c0 local
+@2578 kind:data(any) addr:0x02119770 local
+@2590 kind:data(any) addr:0x02119778 local
+@2672 kind:data(any) addr:0x02119780 local
+@2571 kind:data(any) addr:0x02119788 local
+@2630 kind:data(any) addr:0x02119790 local
+@2651 kind:data(any) addr:0x02119798 local
+@2665 kind:data(any) addr:0x021197a0 local
+@2679 kind:data(any) addr:0x021197a8 local
+@2623 kind:data(any) addr:0x021197b0 local
+@2644 kind:data(any) addr:0x021197b8 local
+@2637 kind:data(any) addr:0x021197c0 local
 @2532 kind:data(any) addr:0x021197c8 local
-@2582 kind:data(any) addr:0x021197d0 local
-@2648 kind:data(any) addr:0x021197d8 local
-@2612 kind:data(any) addr:0x021197e0 local
+@2585 kind:data(any) addr:0x021197d0 local
+@2658 kind:data(any) addr:0x021197d8 local
+@2616 kind:data(any) addr:0x021197e0 local
 gFinalCounterPosXByPlayer kind:data(word[4]) addr:0x021197e8
 data_ov129_021197f8 kind:data(any) addr:0x021197f8
 _ZTV8MultiDie kind:data(word[5]) addr:0x02119808
@@ -2460,19 +2460,19 @@ _ZTV14MultiDiceScene kind:data(any) addr:0x021198c8
 _ZTV8LiveItem kind:data(word[5]) addr:0x02119950 weak
 data_ov129_02119964 kind:data(any) addr:0x02119964
 gCurrentBannerId kind:data(any) addr:0x02119968
-@2438 kind:data(any) addr:0x0211996c local
-@2576 kind:data(word[2]) addr:0x02119974 local
-@2456 kind:data(any) addr:0x0211997c local
-@2462 kind:data(any) addr:0x02119984 local
-@2450 kind:data(any) addr:0x0211998c local
-@2444 kind:data(any) addr:0x02119994 local
-@2685 kind:data(any) addr:0x0211999c local
-@2432 kind:data(any) addr:0x021199a4 local
-@2420 kind:data(any) addr:0x021199ac local
-@2426 kind:data(any) addr:0x021199b4 local
-@2474 kind:data(any) addr:0x021199bc local
-@2414 kind:data(any) addr:0x021199c4 local
-@2468 kind:data(any) addr:0x021199cc local
+@2443 kind:data(any) addr:0x0211996c local
+@2587 kind:data(word[2]) addr:0x02119974 local
+@2464 kind:data(any) addr:0x0211997c local
+@2471 kind:data(any) addr:0x02119984 local
+@2457 kind:data(any) addr:0x0211998c local
+@2450 kind:data(any) addr:0x02119994 local
+@2696 kind:data(any) addr:0x0211999c local
+@2436 kind:data(any) addr:0x021199a4 local
+@2422 kind:data(any) addr:0x021199ac local
+@2429 kind:data(any) addr:0x021199b4 local
+@2485 kind:data(any) addr:0x021199bc local
+@2415 kind:data(any) addr:0x021199c4 local
+@2478 kind:data(any) addr:0x021199cc local
 gCounterPosXByPlayer kind:data(any) addr:0x021199d4
 data_ov129_021199e4 kind:data(any) addr:0x021199e4
 data_ov129_021199f8 kind:data(any) addr:0x021199f8
@@ -2566,11 +2566,11 @@ data_ov129_02119f20 kind:data(any) addr:0x02119f20
 data_ov129_02119f30 kind:data(any) addr:0x02119f30
 _ZTV14RiseSwayMarker kind:data(any) addr:0x02119f44
 _ZTV15MultiLivesScene kind:data(word[34]) addr:0x02119f5c
-@2727 kind:data(any) addr:0x02119fe4 local
-@2703 kind:data(any) addr:0x02119fec local
-@2715 kind:data(any) addr:0x02119ff4 local
-@2709 kind:data(any) addr:0x02119ffc local
-@2721 kind:data(any) addr:0x0211a004 local
+@2732 kind:data(any) addr:0x02119fe4 local
+@2704 kind:data(any) addr:0x02119fec local
+@2718 kind:data(any) addr:0x02119ff4 local
+@2711 kind:data(any) addr:0x02119ffc local
+@2725 kind:data(any) addr:0x0211a004 local
 data_ov129_0211a00c kind:data(any) addr:0x0211a00c
 data_ov129_0211a01c kind:data(any) addr:0x0211a01c
 _ZTV24MultiJumpContactAddToken kind:data(word[6]) addr:0x0211a030

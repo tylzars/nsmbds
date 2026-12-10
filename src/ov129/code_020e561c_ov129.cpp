@@ -27,23 +27,23 @@
 #include "ov129/code_020bd4d8_ov129.h"
 #include "code_01ffc968.h"
 
-static inline MultiJumpSceneFn data_ov129_02119fec_inline() {
+inline MultiJumpSceneFn MultiJumpScene::GetAdvanceRunFromStartRun() {
     return &MultiJumpScene::AdvanceRun;
 }
 
-static inline MultiJumpSceneFn data_ov129_02119ffc_inline() {
+inline MultiJumpSceneFn MultiJumpScene::GetNopHandlerFromAdvanceUntilAllHiddenThenShowResult() {
     return &MultiJumpScene::NopHandler;
 }
 
-static inline MultiJumpSceneFn data_ov129_02119ff4_inline() {
+inline MultiJumpSceneFn MultiJumpScene::GetAdvanceCountdownThenStartRunFromStartCountdown() {
     return &MultiJumpScene::AdvanceCountdownThenStartRun;
 }
 
-static inline MultiJumpSceneFn data_ov129_0211a004_inline() {
+inline MultiJumpSceneFn MultiJumpScene::GetAdvanceUntilAllHiddenThenShowResultFromAdvanceFinishTimerThenStartResult() {
     return &MultiJumpScene::AdvanceUntilAllHiddenThenShowResult;
 }
 
-static inline MultiJumpSceneFn data_ov129_02119fe4_inline() {
+inline MultiJumpSceneFn MultiJumpScene::GetAdvanceFinishTimerThenStartResultFromStartFinishTimer() {
     return &MultiJumpScene::AdvanceFinishTimerThenStartResult;
 }
 
@@ -194,7 +194,7 @@ void MultiJumpScene::StartCountdown() {
     mSecondFrames = 0;
     mScrollY = 0;
     mScrollYPerCall = -2048;
-    mHandlerFunc = data_ov129_02119ff4_inline();
+    mHandlerFunc = GetAdvanceCountdownThenStartRunFromStartCountdown();
 }
 
 void MultiJumpScene::AdvanceCountdownThenStartRun() {
@@ -209,7 +209,7 @@ void MultiJumpScene::AdvanceCountdownThenStartRun() {
 void MultiJumpScene::StartRun() {
     mTimer = 240;
     mPenMarkers.ShowMarkers(-1);
-    mHandlerFunc = data_ov129_02119fec_inline();
+    mHandlerFunc = GetAdvanceRunFromStartRun();
 }
 
 void MultiJumpScene::AdvanceRun() {
@@ -283,7 +283,7 @@ void MultiJumpScene::StartFinishTimer() {
     mTimer = 32;
     SetLowMusicTargetBigStepFlagOn();
     mPenMarkers.HideMarkers(-1);
-    mHandlerFunc = data_ov129_02119fe4_inline();
+    mHandlerFunc = GetAdvanceFinishTimerThenStartResultFromStartFinishTimer();
 }
 
 void MultiJumpScene::AdvanceFinishTimerThenStartResult() {
@@ -306,7 +306,7 @@ void MultiJumpScene::AdvanceFinishTimerThenStartResult() {
     StartRiseOrLowerCharactersOffscreen(highestFlags);
     StartAllFloatersFlyAway();
     mEntriesAndCounters.StartOffsetMove(786432);
-    mHandlerFunc = data_ov129_0211a004_inline();
+    mHandlerFunc = GetAdvanceUntilAllHiddenThenShowResultFromAdvanceFinishTimerThenStartResult();
 }
 
 void MultiJumpScene::AdvanceUntilAllHiddenThenShowResult() {
@@ -318,7 +318,7 @@ void MultiJumpScene::AdvanceUntilAllHiddenThenShowResult() {
         } else {
             StartLiveSceneState(10);
         }
-        mHandlerFunc = data_ov129_02119ffc_inline();
+        mHandlerFunc = GetNopHandlerFromAdvanceUntilAllHiddenThenShowResult();
     }
     AdvanceFloatersAndPushApart();
     AdvanceCharactersAndContacts();

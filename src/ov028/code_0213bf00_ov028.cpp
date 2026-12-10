@@ -2143,144 +2143,144 @@ KoopaJrFn gKoopaJrJumpAirborneEntry;
 KoopaJrFn gKoopaJrProjectileHoldEntry;
 KoopaJrFn gKoopaJrSlowToStopEntry;
 
-static inline KoopaJrFn func_ov028_0213e828_inline() {
+inline KoopaJrFn KoopaJr::GetAdvanceJumpStartFunc() {
     return &KoopaJr::AdvanceJumpStart;
 }
 
-static inline KoopaJrFn func_ov028_0213e5fc_inline() {
+inline KoopaJrFn KoopaJr::GetAdvanceJumpLandingFunc() {
     return &KoopaJr::AdvanceJumpLanding;
 }
 
-static inline KoopaJrFn func_ov028_0213de28_inline() {
+inline KoopaJrFn KoopaJr::GetAdvanceGuardFunc() {
     return &KoopaJr::AdvanceGuard;
 }
 
-static inline KoopaJrFn func_ov028_0213e304_inline() {
+inline KoopaJrFn KoopaJr::GetAdvanceProjectileHoldFunc() {
     return &KoopaJr::AdvanceProjectileHold;
 }
 
-static inline KoopaJrFn func_ov028_0213e8fc_inline() {
+inline KoopaJrFn KoopaJr::GetAdvanceSlowToStopFunc() {
     return &KoopaJr::AdvanceSlowToStop;
 }
 
-static inline KoopaJrFn func_ov028_0213cdd4_inline() {
+inline KoopaJrFn KoopaJr::GetAdvanceRotateToFaceRightFunc() {
     return &KoopaJr::AdvanceRotateToFaceRight;
 }
 
-static inline KoopaJrFn func_ov028_0213cce4_inline() {
+inline KoopaJrFn KoopaJr::GetAdvanceExitJumpStartFunc() {
     return &KoopaJr::AdvanceExitJumpStart;
 }
 
-static inline KoopaJrFn func_ov028_0213ea90_inline() {
+inline KoopaJrFn KoopaJr::GetAdvanceRunTowardPlayerFunc() {
     return &KoopaJr::AdvanceRunTowardPlayer;
 }
 
-static inline KoopaJrFn func_ov028_0213f0b8_inline() {
+inline KoopaJrFn KoopaJr::GetAdvanceJumpThenRunFunc() {
     return &KoopaJr::AdvanceJumpThenRun;
 }
 
-static inline KoopaJrFn func_ov028_0213da48_inline() {
+inline KoopaJrFn KoopaJr::GetAdvanceKnockedUpFunc() {
     return &KoopaJr::AdvanceKnockedUp;
 }
 
-static inline KoopaJrFn func_ov028_0213d3dc_inline() {
+inline KoopaJrFn KoopaJr::GetAdvanceAnimationThenReadyFunc() {
     return &KoopaJr::AdvanceAnimationThenReady;
 }
 
-static inline KoopaJrFn func_ov028_0213d4a8_inline() {
+inline KoopaJrFn KoopaJr::GetAdvanceHurtAfterStompFunc() {
     return &KoopaJr::AdvanceHurtAfterStomp;
 }
 
-static inline KoopaJrFn func_ov028_0213d070_inline() {
+inline KoopaJrFn KoopaJr::GetAdvanceUntilPlayerSignalFunc() {
     return &KoopaJr::AdvanceUntilPlayerSignal;
 }
 
-static inline KoopaJrFn func_ov028_0213e50c_inline() {
+inline KoopaJrFn KoopaJr::GetAdvanceProjectileBeginFunc() {
     return &KoopaJr::AdvanceProjectileBegin;
 }
 
-static inline KoopaJrFn func_ov028_0213cec8_inline() {
+inline KoopaJrFn KoopaJr::GetAdvanceAnimationAfterSignalFunc() {
     return &KoopaJr::AdvanceAnimationAfterSignal;
 }
 
-static inline KoopaJrFn func_ov028_0213caac_inline() {
+inline KoopaJrFn KoopaJr::GetAdvanceEndAfterTimerFunc() {
     return &KoopaJr::AdvanceEndAfterTimer;
 }
 
-static inline KoopaJrFn func_ov028_0213f328_inline() {
+inline KoopaJrFn KoopaJr::GetAdvanceIntroFunc() {
     return &KoopaJr::AdvanceIntro;
 }
 
-static inline KoopaJrFn func_ov028_0213c948_inline() {
+inline KoopaJrFn KoopaJr::GetAdvanceRunOffAndEndFunc() {
     return &KoopaJr::AdvanceRunOffAndEnd;
 }
 
-static inline KoopaJrFn func_ov028_0213eef4_inline() {
+inline KoopaJrFn KoopaJr::GetAdvanceRunAtFixedSpeedFunc() {
     return &KoopaJr::AdvanceRunAtFixedSpeed;
 }
 
-static inline KoopaJrFn func_ov028_0213d76c_inline() {
+inline KoopaJrFn KoopaJr::GetAdvanceStunnedFunc() {
     return &KoopaJr::AdvanceStunned;
 }
 
-static inline KoopaJrFn func_ov028_0213db18_inline() {
+inline KoopaJrFn KoopaJr::GetAdvanceGuardEndFunc() {
     return &KoopaJr::AdvanceGuardEnd;
 }
 
-static inline KoopaJrFn func_ov028_0213e6a8_inline() {
+inline KoopaJrFn KoopaJr::GetAdvanceJumpAirborneFunc() {
     return &KoopaJr::AdvanceJumpAirborne;
 }
 
-static inline KoopaJrFn func_ov028_0213d120_inline() {
+inline KoopaJrFn KoopaJr::GetAdvanceDefeatGroundContactsFunc() {
     return &KoopaJr::AdvanceDefeatGroundContacts;
 }
 
-static inline KoopaJrFn func_ov028_0213cb38_inline() {
+inline KoopaJrFn KoopaJr::GetAdvanceJumpOutOfViewFunc() {
     return &KoopaJr::AdvanceJumpOutOfView;
 }
 
-static inline KoopaJrFn func_ov028_0213f1ac_inline() {
+inline KoopaJrFn KoopaJr::GetAdvanceReadyFunc() {
     return &KoopaJr::AdvanceReady;
 }
 
-static inline KoopaJrFn func_ov028_0213e174_inline() {
+inline KoopaJrFn KoopaJr::GetAdvanceProjectileThrowFunc() {
     return &KoopaJr::AdvanceProjectileThrow;
 }
 
 struct Init {
     Init() {
-        gKoopaJrIntroEntry = func_ov028_0213f328_inline();
-        gKoopaJrReadyEntry = func_ov028_0213f1ac_inline();
-        gKoopaJrJumpThenRunEntry = func_ov028_0213f0b8_inline();
-        gKoopaJrRunAtFixedSpeedEntry = func_ov028_0213eef4_inline();
-        gKoopaJrRunTowardPlayerEntry = func_ov028_0213ea90_inline();
-        gKoopaJrSlowToStopEntry = func_ov028_0213e8fc_inline();
-        gKoopaJrJumpStartEntry = func_ov028_0213e828_inline();
-        gKoopaJrJumpAirborneEntry = func_ov028_0213e6a8_inline();
-        gKoopaJrJumpLandingEntry = func_ov028_0213e5fc_inline();
-        gKoopaJrProjectileBeginEntry = func_ov028_0213e50c_inline();
-        gKoopaJrProjectileHoldEntry = func_ov028_0213e304_inline();
-        gKoopaJrProjectileThrowEntry = func_ov028_0213e174_inline();
-        gKoopaJrGuardEntry = func_ov028_0213de28_inline();
+        gKoopaJrIntroEntry = KoopaJr::GetAdvanceIntroFunc();
+        gKoopaJrReadyEntry = KoopaJr::GetAdvanceReadyFunc();
+        gKoopaJrJumpThenRunEntry = KoopaJr::GetAdvanceJumpThenRunFunc();
+        gKoopaJrRunAtFixedSpeedEntry = KoopaJr::GetAdvanceRunAtFixedSpeedFunc();
+        gKoopaJrRunTowardPlayerEntry = KoopaJr::GetAdvanceRunTowardPlayerFunc();
+        gKoopaJrSlowToStopEntry = KoopaJr::GetAdvanceSlowToStopFunc();
+        gKoopaJrJumpStartEntry = KoopaJr::GetAdvanceJumpStartFunc();
+        gKoopaJrJumpAirborneEntry = KoopaJr::GetAdvanceJumpAirborneFunc();
+        gKoopaJrJumpLandingEntry = KoopaJr::GetAdvanceJumpLandingFunc();
+        gKoopaJrProjectileBeginEntry = KoopaJr::GetAdvanceProjectileBeginFunc();
+        gKoopaJrProjectileHoldEntry = KoopaJr::GetAdvanceProjectileHoldFunc();
+        gKoopaJrProjectileThrowEntry = KoopaJr::GetAdvanceProjectileThrowFunc();
+        gKoopaJrGuardEntry = KoopaJr::GetAdvanceGuardFunc();
     }
 };
 static Init sInit;
 
 struct Init2 {
     Init2() {
-        gKoopaJrGuardEndEntry = func_ov028_0213db18_inline();
-        gKoopaJrKnockedUpEntry = func_ov028_0213da48_inline();
-        gKoopaJrStunnedEntry = func_ov028_0213d76c_inline();
-        gKoopaJrHurtAfterStompEntry = func_ov028_0213d4a8_inline();
-        gKoopaJrAnimationThenReadyEntry = func_ov028_0213d3dc_inline();
-        gKoopaJrDefeatGroundContactsEntry = func_ov028_0213d120_inline();
-        gKoopaJrAnimationAfterSignalEntry = func_ov028_0213cec8_inline();
-        gKoopaJrUntilPlayerSignalEntry = func_ov028_0213d070_inline();
-        gKoopaJrRotateToFaceRightEntry = func_ov028_0213cdd4_inline();
-        gKoopaJrExitJumpStartEntry = func_ov028_0213cce4_inline();
-        gKoopaJrJumpOutOfViewEntry = func_ov028_0213cb38_inline();
-        gKoopaJrEndAfterTimerEntry = func_ov028_0213caac_inline();
-        gKoopaJrRunOffAndEndEntry = func_ov028_0213c948_inline();
+        gKoopaJrGuardEndEntry = KoopaJr::GetAdvanceGuardEndFunc();
+        gKoopaJrKnockedUpEntry = KoopaJr::GetAdvanceKnockedUpFunc();
+        gKoopaJrStunnedEntry = KoopaJr::GetAdvanceStunnedFunc();
+        gKoopaJrHurtAfterStompEntry = KoopaJr::GetAdvanceHurtAfterStompFunc();
+        gKoopaJrAnimationThenReadyEntry = KoopaJr::GetAdvanceAnimationThenReadyFunc();
+        gKoopaJrDefeatGroundContactsEntry = KoopaJr::GetAdvanceDefeatGroundContactsFunc();
+        gKoopaJrAnimationAfterSignalEntry = KoopaJr::GetAdvanceAnimationAfterSignalFunc();
+        gKoopaJrUntilPlayerSignalEntry = KoopaJr::GetAdvanceUntilPlayerSignalFunc();
+        gKoopaJrRotateToFaceRightEntry = KoopaJr::GetAdvanceRotateToFaceRightFunc();
+        gKoopaJrExitJumpStartEntry = KoopaJr::GetAdvanceExitJumpStartFunc();
+        gKoopaJrJumpOutOfViewEntry = KoopaJr::GetAdvanceJumpOutOfViewFunc();
+        gKoopaJrEndAfterTimerEntry = KoopaJr::GetAdvanceEndAfterTimerFunc();
+        gKoopaJrRunOffAndEndEntry = KoopaJr::GetAdvanceRunOffAndEndFunc();
     }
 };
 static Init2 sInit2;

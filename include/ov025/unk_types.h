@@ -92,6 +92,12 @@ public:
     BOOL TryClampPosY();
     void AdvanceCurrentFuncOrDefault();
     BOOL SetCurrentFunc(PukupukuFn *newFuncEntry);
+    static PukupukuFn AdvanceCrawlFunc();
+    static PukupukuFn AdvanceHopFunc();
+    static PukupukuFn AdvanceChaseSlotObjectFunc();
+    static PukupukuFn AdvanceUntilSlotObjectNearFunc();
+    static PukupukuFn AdvanceAccelerateAndBobFunc();
+    static PukupukuFn AdvanceBobAndRotateToVelocityFunc();
 
     /* 4bc */ s32 mTrailCoinIds[5];
     /* 4d0 */ PukupukuFn *mCurrentFuncEntry;
