@@ -236,15 +236,9 @@ void MovingWidget::StartEasedMove(PlaneVector *targetPos, s32 speed) {
     mMoveState = 2;
 }
 
-BackButton::BackButton() {
-    mUnk_40 = data_020391e8;
-    mUnk_4c = data_020391e8;
-}
+BackButton::BackButton() {}
 
-BackButton::~BackButton() {
-    mUnk_4c = data_020391e8;
-    mUnk_40 = data_020391e8;
-}
+BackButton::~BackButton() {}
 
 void BackButton::InitBackButton(s16 shownColumn, s16 shownRow, s32 isParentOrChooser, u8 isShownAtOnce) {
     if (isParentOrChooser != 0) {
@@ -252,8 +246,8 @@ void BackButton::InitBackButton(s16 shownColumn, s16 shownRow, s32 isParentOrCho
     } else {
         mImageIndex = 0x9d;
     }
-    mShownFixedX = shownColumn << 12;
-    mShownFixedY = shownRow << 12;
+    mShownFixedPos.mX = shownColumn << 12;
+    mShownFixedPos.mY = shownRow << 12;
     mIsShown = isShownAtOnce;
     if (isShownAtOnce == 0) {
         shownRow = (s16) (shownRow + 0x30);
@@ -261,8 +255,8 @@ void BackButton::InitBackButton(s16 shownColumn, s16 shownRow, s32 isParentOrCho
     InitMovingWidget(1, shownColumn, shownRow, 0x10, 0x10);
     s16 v1 = mPosX;
     s16 v2 = mPosY;
-    mStartFixedX = v1 << 12;
-    mStartFixedY = v2 << 12;
+    mStartFixedPos.mX = v1 << 12;
+    mStartFixedPos.mY = v2 << 12;
 }
 
 void BackButton::UpdateItem() {
@@ -297,29 +291,25 @@ BOOL BackButton::TryTakeBackPress(s32 slotIndex) {
 void BackButton::StartSlideToShownOrStart(s32 useShownPos) {
     if (useShownPos != 0) {
         PlaneVector shownPos;
-        shownPos.mX = mShownFixedX;
-        shownPos.mY = mShownFixedY;
+        shownPos.mX = mShownFixedPos.mX;
+        shownPos.mY = mShownFixedPos.mY;
         StartLinearMove(&shownPos, 0x4000);
     } else {
         PlaneVector startPos;
-        startPos.mX = mStartFixedX;
-        startPos.mY = mStartFixedY;
+        startPos.mX = mStartFixedPos.mX;
+        startPos.mY = mStartFixedPos.mY;
         StartLinearMove(&startPos, 0x4000);
     }
 }
 
-CornerBadge::CornerBadge() {
-    mUnk_40 = data_020391e8;
-}
+CornerBadge::CornerBadge() {}
 
-CornerBadge::~CornerBadge() {
-    mUnk_40 = data_020391e8;
-}
+CornerBadge::~CornerBadge() {}
 
 void CornerBadge::InitCornerBadge(s16 shownColumn, s16 shownRow, u8 isDrawn, u8 isShownAtOnce) {
     mImageIndex = 150;
-    mShownFixedX = shownColumn << 12;
-    mShownFixedY = shownRow << 12;
+    mShownFixedPos.mX = shownColumn << 12;
+    mShownFixedPos.mY = shownRow << 12;
     mIsShown = isShownAtOnce;
     if (isShownAtOnce == 0) {
         shownRow = (s16) (shownRow - 0x30);
@@ -344,8 +334,8 @@ void CornerBadge::DrawItem() {
 
 void CornerBadge::StartSlideToShownPos() {
     PlaneVector shownPos;
-    shownPos.mX = mShownFixedX;
-    shownPos.mY = mShownFixedY;
+    shownPos.mX = mShownFixedPos.mX;
+    shownPos.mY = mShownFixedPos.mY;
     StartLinearMove(&shownPos, 0x4000);
 }
 

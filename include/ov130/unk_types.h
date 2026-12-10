@@ -238,12 +238,8 @@ public:
     BOOL TryTakeBackPress(s32 a);
     void InitBackButton(s16 a, s16 b, s32 c, u8 d);
 
-    /* 40 */ void *mUnk_40;
-    /* 44 */ s32 mStartFixedX;
-    /* 48 */ s32 mStartFixedY;
-    /* 4c */ void *mUnk_4c;
-    /* 50 */ s32 mShownFixedX;
-    /* 54 */ s32 mShownFixedY;
+    /* 40 */ PlaneVector mStartFixedPos;
+    /* 4c */ PlaneVector mShownFixedPos;
     /* 58 */ s32 mIsShown;
     /* 5c */ u16 mImageIndex;
 };
@@ -257,9 +253,7 @@ public:
     void StartSlideToShownPos();
     void InitCornerBadge(s16 a, s16 b, u8 c, u8 d);
 
-    /* 40 */ void *mUnk_40;
-    /* 44 */ s32 mShownFixedX;
-    /* 48 */ s32 mShownFixedY;
+    /* 40 */ PlaneVector mShownFixedPos;
     /* 4c */ s32 mIsShown;
     /* 50 */ u16 mImageIndex;
     /* 52 */ u8 mIsDrawn;
@@ -491,9 +485,7 @@ public:
     void StartSlideIn();
     void InitLevelAdjustButton(s32 a);
 
-    /* 40 */ void *mUnk_40;
-    /* 44 */ s32 mSlideTargetFixedX;
-    /* 48 */ s32 mSlideTargetFixedY;
+    /* 40 */ PlaneVector mSlideTargetFixedPos;
     /* 4c */ s32 mButtonIndex;
 };
 
@@ -505,9 +497,7 @@ public:
     void StartSlideIn();
     void InitLevelCycleButton(s32 a);
 
-    /* 40 */ void *mUnk_40;
-    /* 44 */ s32 mSlideTargetFixedX;
-    /* 48 */ s32 mSlideTargetFixedY;
+    /* 40 */ PlaneVector mSlideTargetFixedPos;
     /* 4c */ s32 mImageGroup;
 };
 
@@ -520,9 +510,7 @@ public:
     void StartSlideIn();
     void InitProceedButton();
 
-    /* 40 */ void *mUnk_40;
-    /* 44 */ s32 mSlideTargetFixedX;
-    /* 48 */ s32 mSlideTargetFixedY;
+    /* 40 */ PlaneVector mSlideTargetFixedPos;
     /* 4c */ u8 pad_4c[0x4];
 };
 

@@ -706,26 +706,22 @@ void TensNumber::DrawItem() {
     AddOamEntriesToSecondList(data_02042590[34], mPosX + v1 + 16, mPosY);
 }
 
-LevelAdjustButton::LevelAdjustButton() {
-    mUnk_40 = data_020391e8;
-}
+LevelAdjustButton::LevelAdjustButton() {}
 
-LevelAdjustButton::~LevelAdjustButton() {
-    mUnk_40 = data_020391e8;
-}
+LevelAdjustButton::~LevelAdjustButton() {}
 
 void LevelAdjustButton::InitLevelAdjustButton(s32 buttonIndex) {
     s16 column = data_ov130_02138e40[buttonIndex];
-    mSlideTargetFixedX = column << 12;
-    mSlideTargetFixedY = 0x6c000;
+    mSlideTargetFixedPos.mX = column << 12;
+    mSlideTargetFixedPos.mY = 0x6c000;
     InitMovingWidget(1, (s16) (column - 256), 108, 12, 16);
     mButtonIndex = buttonIndex;
 }
 
 void LevelAdjustButton::StartSlideIn() {
     PlaneVector targetPos;
-    targetPos.mX = mSlideTargetFixedX;
-    targetPos.mY = mSlideTargetFixedY;
+    targetPos.mX = mSlideTargetFixedPos.mX;
+    targetPos.mY = mSlideTargetFixedPos.mY;
     StartLinearMove(&targetPos, 0x20000);
 }
 
@@ -736,25 +732,21 @@ void LevelAdjustButton::DrawItem() {
     }
 }
 
-LevelCycleButton::LevelCycleButton() {
-    mUnk_40 = data_020391e8;
-}
+LevelCycleButton::LevelCycleButton() {}
 
-LevelCycleButton::~LevelCycleButton() {
-    mUnk_40 = data_020391e8;
-}
+LevelCycleButton::~LevelCycleButton() {}
 
 void LevelCycleButton::InitLevelCycleButton(s32 imageGroup) {
-    mSlideTargetFixedX = 0x80000;
-    mSlideTargetFixedY = 0x68000;
+    mSlideTargetFixedPos.mX = 0x80000;
+    mSlideTargetFixedPos.mY = 0x68000;
     InitMovingWidget(1, -128, 104, 80, 12);
     mImageGroup = imageGroup;
 }
 
 void LevelCycleButton::StartSlideIn() {
     PlaneVector v1;
-    v1.mX = mSlideTargetFixedX;
-    v1.mY = mSlideTargetFixedY;
+    v1.mX = mSlideTargetFixedPos.mX;
+    v1.mY = mSlideTargetFixedPos.mY;
     StartLinearMove(&v1, 0x20000);
 }
 
@@ -776,13 +768,9 @@ void LevelCycleButton::DrawLevelImage(s32 level) {
     AddOamEntriesToSecondList(data_02042590[imageIndex + mIsAlternateImage], mPosX, mPosY);
 }
 
-ProceedButton::ProceedButton() {
-    mUnk_40 = data_020391e8;
-}
+ProceedButton::ProceedButton() {}
 
-ProceedButton::~ProceedButton() {
-    mUnk_40 = data_020391e8;
-}
+ProceedButton::~ProceedButton() {}
 
 void ProceedButton::InitProceedButton() {
     s32 column;
@@ -791,15 +779,15 @@ void ProceedButton::InitProceedButton() {
     } else {
         column = 104;
     }
-    mSlideTargetFixedX = column << 12;
-    mSlideTargetFixedY = 0xa8000;
+    mSlideTargetFixedPos.mX = column << 12;
+    mSlideTargetFixedPos.mY = 0xa8000;
     InitMovingWidget(1, column, 216, 96, 24);
 }
 
 void ProceedButton::StartSlideIn() {
     PlaneVector v1;
-    v1.mX = mSlideTargetFixedX;
-    v1.mY = mSlideTargetFixedY;
+    v1.mX = mSlideTargetFixedPos.mX;
+    v1.mY = mSlideTargetFixedPos.mY;
     StartLinearMove(&v1, 0x8000);
 }
 
