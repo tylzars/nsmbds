@@ -78,7 +78,7 @@ PickedEntryScreen::PickedEntryScreen() {
 s32 PickedEntryScreen::TryInitOnCreate() {
     u8 playerIndex;
     s32 orderIndex;
-    u8 v4;
+    u8 ownPlayerIndex;
     void *paletteData;
     if (mInitLatch == 0) {
         data_ov130_0213ace0 = 0;
@@ -94,7 +94,7 @@ s32 PickedEntryScreen::TryInitOnCreate() {
         reg_G2_BG1CNT = (reg_G2_BG1CNT & 0x43) | 0x318;
         reg_G2_BG2CNT = (reg_G2_BG2CNT & 0x43) | 0x210;
         reg_G2_BG3CNT = (reg_G2_BG3CNT & 0x43) | 0x4010;
-        v4 = gOwnParticipantIndex;
+        ownPlayerIndex = gOwnParticipantIndex;
         LoadCompressedFileInto(FILE_MENU_COMMON_USA_D_2D_MGVS_BG_MENU_COMMON_NCG_BIN, G2_GetBG2CharPtr());
         paletteData = LoadFileToHeapAndStoreCache(FILE_MENU_COMMON_D_2D_MGVS_BG_MENU_COMMON_J_NCL_BIN);
         GX_LoadBGPltt(paletteData, 0, 0x200);
@@ -154,7 +154,7 @@ s32 PickedEntryScreen::TryInitOnCreate() {
                 mCountColumns[playerIndex].InitCountColumn(playerIndex, orderIndex, gPlayerCounts[playerIndex]);
             }
             if (GetPressedEntry() == 1) {
-                mRankBanner.InitRankBanner(v4, gPlayerRanks[v4]);
+                mRankBanner.InitRankBanner(ownPlayerIndex, gPlayerRanks[ownPlayerIndex]);
             } else {
                 mNumber = 4;
                 data_ov130_0213acb4 = mNumber;
@@ -186,15 +186,15 @@ s32 PickedEntryScreen::TryInitOnCreate() {
         mIsControlsShown = 0;
         mTimeoutTimer = (60 / gIrqsPerFrame) * 40;
         mInitLatch = 1;
-        BOOL f = FALSE;
-        BOOL t = FALSE;
+        BOOL isConnectionStateNotZeroEightOrNine = FALSE;
+        BOOL isConnectionStateNotZeroOrNine = FALSE;
         if (gConnectionState != 0 && gConnectionState != 9) {
-            t = TRUE;
+            isConnectionStateNotZeroOrNine = TRUE;
         }
-        if (t && gConnectionState != 8) {
-            f = TRUE;
+        if (isConnectionStateNotZeroOrNine && gConnectionState != 8) {
+            isConnectionStateNotZeroEightOrNine = TRUE;
         }
-        if (f) {
+        if (isConnectionStateNotZeroEightOrNine) {
             mIsQueuedCallbackDone = FALSE;
             mStartDelayTimer = 2;
         } else {
@@ -220,15 +220,15 @@ s32 PickedEntryScreen::AdvanceOnExecute() {
         mStartDelayTimer--;
         if (mStartDelayTimer <= 0) {
             StartMusicOrStopIfNegative(21);
-            BOOL f = FALSE;
-            BOOL t = FALSE;
+            BOOL isConnectionStateNotZeroEightOrNine = FALSE;
+            BOOL isConnectionStateNotZeroOrNine = FALSE;
             if (gConnectionState != 0 && gConnectionState != 9) {
-                t = TRUE;
+                isConnectionStateNotZeroOrNine = TRUE;
             }
-            if (t && gConnectionState != 8) {
-                f = TRUE;
+            if (isConnectionStateNotZeroOrNine && gConnectionState != 8) {
+                isConnectionStateNotZeroEightOrNine = TRUE;
             }
-            if (f) {
+            if (isConnectionStateNotZeroEightOrNine) {
                 RequestSecondStageFromFirst();
             }
         } else {
@@ -239,15 +239,15 @@ s32 PickedEntryScreen::AdvanceOnExecute() {
         mTimer--;
     }
     if (!mIsStartReady) {
-        BOOL f = FALSE;
-        BOOL t = FALSE;
+        BOOL isConnectionStateNotZeroEightOrNine = FALSE;
+        BOOL isConnectionStateNotZeroOrNine = FALSE;
         if (gConnectionState != 0 && gConnectionState != 9) {
-            t = TRUE;
+            isConnectionStateNotZeroOrNine = TRUE;
         }
-        if (t && gConnectionState != 8) {
-            f = TRUE;
+        if (isConnectionStateNotZeroOrNine && gConnectionState != 8) {
+            isConnectionStateNotZeroEightOrNine = TRUE;
         }
-        if (f) {
+        if (isConnectionStateNotZeroEightOrNine) {
             if (!mIsQueuedCallbackDone) {
                 mIsQueuedCallbackDone = IsQueuedCallbackDone(-1);
             }
@@ -367,8 +367,8 @@ s32 PickedEntryScreen::AdvanceOnExecute() {
             mBackButtonLatch = 1;
             return 1;
         }
-        BOOL v2 = !func_ov130_02133578_inline(mBackButton.mMoveState);
-        if (v2 != 0) {
+        BOOL isBackButtonNotMoving = !func_ov130_02133578_inline(mBackButton.mMoveState);
+        if (isBackButtonNotMoving != 0) {
             mIsControlsShown = 1;
             mCycle++;
             if (mCycle >= 40) {
@@ -380,8 +380,8 @@ s32 PickedEntryScreen::AdvanceOnExecute() {
                 RequestObjectIfChangedWithValue(0x153, 0, 0);
                 StartSound(NCS_SE_SYS_TITLE_RETBUTTON);
             } else {
-                BOOL v3 = func_ov130_02133578_inlineB(data_0208b4c4);
-                if (v3 != 0) {
+                BOOL isTouchStarted = func_ov130_02133578_inlineB(data_0208b4c4);
+                if (isTouchStarted != 0) {
                     func_02024ad0(&data_ov130_0213ad08);
                     data_ov130_0213ad08.func_ov130_02135230(0);
                     RequestObjectIfChangedWithValue(
@@ -425,8 +425,8 @@ s32 PickedEntryScreen::DrawObject() {
     } else {
         DrawValueDigitsAndImages();
         if (mIsControlsShown != 0) {
-            BOOL v2 = !func_ov130_021333e0_inline(mBackButton.mMoveState);
-            if (v2 != 0) {
+            BOOL isBackButtonNotMoving = !func_ov130_021333e0_inline(mBackButton.mMoveState);
+            if (isBackButtonNotMoving != 0) {
                 DrawCornerIcon();
             }
         }
@@ -448,14 +448,14 @@ void PickedEntryScreen::DrawCornerIcon() {
 void PickedEntryScreen::RefreshValueDigits() {
     switch (data_ov130_021395f4) {
         case 1: {
-            for (s32 v1 = 0; v1 < 5; v1++) {
-                u32 v2 = UnpackTableValue(gPickedTableIndex, v1);
-                s32 v4 = 0;
-                u32 v3 = 100000;
-                for (; v4 < 6; v4++) {
-                    mValues[v1][v4] = v2 / v3;
-                    v2 = v2 % v3;
-                    v3 = v3 / 10;
+            for (s32 rowIndex = 0; rowIndex < 5; rowIndex++) {
+                u32 tableValue = UnpackTableValue(gPickedTableIndex, rowIndex);
+                s32 digitIndex = 0;
+                u32 divisor = 100000;
+                for (; digitIndex < 6; digitIndex++) {
+                    mValues[rowIndex][digitIndex] = tableValue / divisor;
+                    tableValue = tableValue % divisor;
+                    divisor = divisor / 10;
                 }
             }
 
@@ -463,25 +463,25 @@ void PickedEntryScreen::RefreshValueDigits() {
         }
 
         case 2: {
-            u32 v1 = UnpackTableValue(gPickedTableIndex, 0);
-            u32 v2 = 100000;
-            for (s32 v3 = 0; v3 < 6; v3++) {
-                mValues[0][v3] = v1 / v2;
-                v1 = v1 % v2;
-                v2 = v2 / 10;
+            u32 tableValue = UnpackTableValue(gPickedTableIndex, 0);
+            u32 divisor = 100000;
+            for (s32 digitIndex = 0; digitIndex < 6; digitIndex++) {
+                mValues[0][digitIndex] = tableValue / divisor;
+                tableValue = tableValue % divisor;
+                divisor = divisor / 10;
             }
 
             break;
         }
 
         case 3: {
-            for (s32 v1 = 0; v1 < 5; v1++) {
-                u32 v2 = UnpackTableValue(gPickedTableIndex, v1);
-                u32 v3 = 100000;
-                for (s32 v4 = 0; v4 < 6; v4++) {
-                    mValues[v1][v4] = v2 / v3;
-                    v2 = v2 % v3;
-                    v3 = v3 / 10;
+            for (s32 rowIndex = 0; rowIndex < 5; rowIndex++) {
+                u32 tableValue = UnpackTableValue(gPickedTableIndex, rowIndex);
+                u32 divisor = 100000;
+                for (s32 digitIndex = 0; digitIndex < 6; digitIndex++) {
+                    mValues[rowIndex][digitIndex] = tableValue / divisor;
+                    tableValue = tableValue % divisor;
+                    divisor = divisor / 10;
                 }
             }
 
@@ -489,20 +489,20 @@ void PickedEntryScreen::RefreshValueDigits() {
         }
 
         case 5: {
-            for (s32 v1 = 0; v1 < 5; v1++) {
-                u32 v2 = UnpackTableValue(gPickedTableIndex, v1);
-                u32 v3 = v2 / 60;
-                u32 v4 = 1000;
-                s32 v5;
-                for (v5 = 0; v5 < 4; v5++) {
-                    mValues[v1][v5] = v3 / v4;
-                    v3 = v3 % v4;
-                    v4 = v4 / 10;
+            for (s32 rowIndex = 0; rowIndex < 5; rowIndex++) {
+                u32 tableValue = UnpackTableValue(gPickedTableIndex, rowIndex);
+                u32 quotient = tableValue / 60;
+                u32 divisor = 1000;
+                s32 digitIndex;
+                for (digitIndex = 0; digitIndex < 4; digitIndex++) {
+                    mValues[rowIndex][digitIndex] = quotient / divisor;
+                    quotient = quotient % divisor;
+                    divisor = divisor / 10;
                 }
 
-                u32 v6 = v2 % 60 * 100 / 60;
-                mValues[v1][v5] = v6 / 10;
-                mValues[v1][v5 + 1] = v6 % 10;
+                u32 scaledRemainder = tableValue % 60 * 100 / 60;
+                mValues[rowIndex][digitIndex] = scaledRemainder / 10;
+                mValues[rowIndex][digitIndex + 1] = scaledRemainder % 10;
             }
 
             break;
@@ -513,97 +513,100 @@ void PickedEntryScreen::RefreshValueDigits() {
 void PickedEntryScreen::DrawValueDigitsAndImages() {
     switch (data_ov130_021395f4) {
         case 1: {
-            s32 v1;
-            s32 v5;
-            s32 v3;
-            s32 v2;
-            s32 v4;
-            v2 = 56;
-            for (v1 = 0; v1 < 5; v1++) {
-                v4 = 103;
-                AddOamEntriesToSecondList(gOamSourceEntryTable[51], v4, v2);
-                AddOamEntriesToSecondList(gOamSourceEntryTable[46], v4 + 16, v2);
-                v4 += 33;
-                v3 = 0;
-                for (v5 = 0; v5 < 6; v5++, v4 += 8) {
-                    if (v3 != 0 || mValues[v1][v5] != 0 || v5 == 5) {
-                        v3 = 1;
-                        AddOamEntriesToSecondList(gOamSourceEntryTable[mValues[v1][v5] + 4], v4, v2);
+            s32 rowIndex;
+            s32 digitIndex;
+            s32 hasShownDigit;
+            s32 rowY;
+            s32 columnX;
+            rowY = 56;
+            for (rowIndex = 0; rowIndex < 5; rowIndex++) {
+                columnX = 103;
+                AddOamEntriesToSecondList(gOamSourceEntryTable[51], columnX, rowY);
+                AddOamEntriesToSecondList(gOamSourceEntryTable[46], columnX + 16, rowY);
+                columnX += 33;
+                hasShownDigit = 0;
+                for (digitIndex = 0; digitIndex < 6; digitIndex++, columnX += 8) {
+                    if (hasShownDigit != 0 || mValues[rowIndex][digitIndex] != 0 || digitIndex == 5) {
+                        hasShownDigit = 1;
+                        AddOamEntriesToSecondList(gOamSourceEntryTable[mValues[rowIndex][digitIndex] + 4], columnX,
+                                                  rowY);
                     }
                 }
-                v2 += 24;
+                rowY += 24;
             }
             break;
         }
         case 2: {
-            s32 v2;
-            s32 v1 = 96;
-            AddOamEntriesToSecondList(gOamSourceEntryTable[60], v1, 64);
-            v1 += 24;
-            AddOamEntriesToSecondListEx(gOamSourceEntryTable[46], v1, 64, 0, -1);
-            v2 = 0;
-            for (s32 v3 = 0; v3 < 6; v3++, v1 += 8) {
-                if (v2 != 0 || mValues[0][v3] != 0 || v3 == 5) {
-                    v2 = 1;
-                    AddOamEntriesToSecondList(gOamSourceEntryTable[mValues[0][v3] + 4], v1, 64);
+            s32 hasShownDigit;
+            s32 columnX = 96;
+            AddOamEntriesToSecondList(gOamSourceEntryTable[60], columnX, 64);
+            columnX += 24;
+            AddOamEntriesToSecondListEx(gOamSourceEntryTable[46], columnX, 64, 0, -1);
+            hasShownDigit = 0;
+            for (s32 digitIndex = 0; digitIndex < 6; digitIndex++, columnX += 8) {
+                if (hasShownDigit != 0 || mValues[0][digitIndex] != 0 || digitIndex == 5) {
+                    hasShownDigit = 1;
+                    AddOamEntriesToSecondList(gOamSourceEntryTable[mValues[0][digitIndex] + 4], columnX, 64);
                 }
             }
             break;
         }
         case 3: {
-            s32 v3;
-            s32 v1;
-            s32 v2;
-            s32 v4;
-            v2 = 56;
-            for (v1 = 0; v1 < 5; v1++) {
-                v4 = 136;
-                v3 = 0;
-                for (s32 v5 = 0; v5 < 6; v5++, v4 += 8) {
-                    if (v3 != 0 || mValues[v1][v5] != 0 || v5 == 5) {
-                        v3 = 1;
-                        AddOamEntriesToSecondList(gOamSourceEntryTable[mValues[v1][v5] + 4], v4, v2);
+            s32 hasShownDigit;
+            s32 rowIndex;
+            s32 rowY;
+            s32 columnX;
+            rowY = 56;
+            for (rowIndex = 0; rowIndex < 5; rowIndex++) {
+                columnX = 136;
+                hasShownDigit = 0;
+                for (s32 digitIndex = 0; digitIndex < 6; digitIndex++, columnX += 8) {
+                    if (hasShownDigit != 0 || mValues[rowIndex][digitIndex] != 0 || digitIndex == 5) {
+                        hasShownDigit = 1;
+                        AddOamEntriesToSecondList(gOamSourceEntryTable[mValues[rowIndex][digitIndex] + 4], columnX,
+                                                  rowY);
                     }
                 }
-                v2 += 24;
+                rowY += 24;
             }
             break;
         }
         case 5: {
-            s32 v3;
-            s32 v1;
-            s32 v2;
-            s32 v4;
-            v2 = 56;
-            for (v1 = 0; v1 < 5; v1++) {
-                v4 = 128;
-                v3 = 0;
-                for (s32 v5 = 0; v5 < 6; v5++) {
-                    if (v3 != 0 || mValues[v1][v5] != 0 || v5 == 5) {
-                        v3 = 1;
-                        AddOamEntriesToSecondList(gOamSourceEntryTable[mValues[v1][v5] + 4], v4, v2);
+            s32 hasShownDigit;
+            s32 rowIndex;
+            s32 rowY;
+            s32 columnX;
+            rowY = 56;
+            for (rowIndex = 0; rowIndex < 5; rowIndex++) {
+                columnX = 128;
+                hasShownDigit = 0;
+                for (s32 digitIndex = 0; digitIndex < 6; digitIndex++) {
+                    if (hasShownDigit != 0 || mValues[rowIndex][digitIndex] != 0 || digitIndex == 5) {
+                        hasShownDigit = 1;
+                        AddOamEntriesToSecondList(gOamSourceEntryTable[mValues[rowIndex][digitIndex] + 4], columnX,
+                                                  rowY);
                     }
-                    v4 += 8;
-                    if (v5 == 1 && v3 != 0) {
-                        AddOamEntriesToSecondList(gOamSourceEntryTable[44], v4, v2);
-                        v4 += 8;
-                    } else if (v5 == 3 && v3 != 0) {
-                        AddOamEntriesToSecondList(gOamSourceEntryTable[45], v4, v2);
-                        v4 += 8;
+                    columnX += 8;
+                    if (digitIndex == 1 && hasShownDigit != 0) {
+                        AddOamEntriesToSecondList(gOamSourceEntryTable[44], columnX, rowY);
+                        columnX += 8;
+                    } else if (digitIndex == 3 && hasShownDigit != 0) {
+                        AddOamEntriesToSecondList(gOamSourceEntryTable[45], columnX, rowY);
+                        columnX += 8;
                     }
                 }
-                v2 += 24;
+                rowY += 24;
             }
             break;
         }
     }
 }
 
-u8 func_ov130_02132dac(s32 a) {
-    if (a >= gPresentParticipantCount - 1) {
-        return data_ov130_02138f0c[func_ov130_0212f084() * 4 + 3];
+u8 LookupRemainingCountForRank(s32 rank) {
+    if (rank >= gPresentParticipantCount - 1) {
+        return gRemainingCountTable[func_ov130_0212f084() * 4 + 3];
     }
-    return data_ov130_02138f0c[a + func_ov130_0212f084() * 4];
+    return gRemainingCountTable[rank + func_ov130_0212f084() * 4];
 }
 
 CountColumn::CountColumn() {}
@@ -611,7 +614,7 @@ CountColumn::CountColumn() {}
 CountColumn::~CountColumn() {}
 
 void CountColumn::InitCountColumn(s32 playerIndex, s32 orderIndex, s32 count) {
-    InitMovingWidget(0, data_ov130_02138e3c[orderIndex], 184, 0, 0);
+    InitMovingWidget(0, gCountColumnPosXByOrderIndex[orderIndex], 184, 0, 0);
     mIndex = playerIndex;
     mOrderIndex = orderIndex;
     mCount = count;
@@ -624,35 +627,37 @@ void CountColumn::InitCountColumn(s32 playerIndex, s32 orderIndex, s32 count) {
 }
 
 void CountColumn::DrawItem() {
-    s32 v2;
-    s32 v1 = mCount;
-    s32 v3 = 0;
+    s32 upperField;
+    s32 countValue = mCount;
+    BOOL hasHundreds = FALSE;
     if (mIsOwnPlayer != 0) {
         mCycle++;
         if (mCycle >= 60) {
             mCycle = 0;
         }
         if (mCycle >= 36) {
-            v2 = 5;
+            upperField = 5;
         } else {
-            v2 = 6;
+            upperField = 6;
         }
     } else {
-        v2 = -1;
+        upperField = -1;
     }
-    if (v1 >= 100) {
-        AddOamEntriesWithScaleAndAngle(0, gOamSourceEntryTable[v1 / 100 + 4], mPosX - 16, mPosY, -1, -1, 0x1000, 0x1000,
-                                       0, -1);
-        v1 = v1 % 100;
-        v3 = 1;
+    if (countValue >= 100) {
+        AddOamEntriesWithScaleAndAngle(0, gOamSourceEntryTable[countValue / 100 + 4], mPosX - 16, mPosY, -1, -1, 0x1000,
+                                       0x1000, 0, -1);
+        countValue = countValue % 100;
+        hasHundreds = TRUE;
     }
-    if (v3 != 0 || v1 >= 10) {
-        AddOamEntriesWithScaleAndAngle(0, gOamSourceEntryTable[v1 / 10 + 4], mPosX - 8, mPosY, -1, -1, 0x1000, 0x1000,
-                                       0, -1);
-        v1 = v1 % 10;
+    if (hasHundreds != 0 || countValue >= 10) {
+        AddOamEntriesWithScaleAndAngle(0, gOamSourceEntryTable[countValue / 10 + 4], mPosX - 8, mPosY, -1, -1, 0x1000,
+                                       0x1000, 0, -1);
+        countValue = countValue % 10;
     }
-    AddOamEntriesWithScaleAndAngle(0, gOamSourceEntryTable[v1 % 10 + 4], mPosX, mPosY, -1, -1, 0x1000, 0x1000, 0, -1);
-    AddOamEntriesWithScaleAndAngle(0, gOamSourceEntryTable[mIndex + 63], mPosX, mPosY, v2, -1, 0x1000, 0x1000, 0, -1);
+    AddOamEntriesWithScaleAndAngle(0, gOamSourceEntryTable[countValue % 10 + 4], mPosX, mPosY, -1, -1, 0x1000, 0x1000,
+                                   0, -1);
+    AddOamEntriesWithScaleAndAngle(0, gOamSourceEntryTable[mIndex + 63], mPosX, mPosY, upperField, -1, 0x1000, 0x1000,
+                                   0, -1);
 }
 
 RankBanner::RankBanner() {}
@@ -690,21 +695,21 @@ TensNumber::TensNumber() {}
 
 TensNumber::~TensNumber() {}
 
-void TensNumber::ResetForNumber(s32 a) {
-    InitMovingWidget(0, (s16) (a == 9 ? 124 : 128), 68, 0, 0);
-    mNumberIndex = a;
+void TensNumber::ResetForNumber(s32 numberIndex) {
+    InitMovingWidget(0, (s16) (numberIndex == 9 ? 124 : 128), 68, 0, 0);
+    mNumberIndex = numberIndex;
 }
 
 void TensNumber::DrawItem() {
-    s32 v1;
+    s32 columnOffset;
     if (mNumberIndex == 9) {
         AddOamEntriesToSecondList(gOamSourceEntryTable[35], mPosX, mPosY);
-        v1 = 16;
+        columnOffset = 16;
     } else {
-        v1 = 0;
+        columnOffset = 0;
     }
-    AddOamEntriesToSecondList(gOamSourceEntryTable[(mNumberIndex + 1) % 10 + 34], mPosX + v1, mPosY);
-    AddOamEntriesToSecondList(gOamSourceEntryTable[34], mPosX + v1 + 16, mPosY);
+    AddOamEntriesToSecondList(gOamSourceEntryTable[(mNumberIndex + 1) % 10 + 34], mPosX + columnOffset, mPosY);
+    AddOamEntriesToSecondList(gOamSourceEntryTable[34], mPosX + columnOffset + 16, mPosY);
 }
 
 LevelAdjustButton::LevelAdjustButton() {}
@@ -712,7 +717,7 @@ LevelAdjustButton::LevelAdjustButton() {}
 LevelAdjustButton::~LevelAdjustButton() {}
 
 void LevelAdjustButton::InitLevelAdjustButton(s32 buttonIndex) {
-    s16 column = data_ov130_02138e40[buttonIndex];
+    s16 column = gLevelAdjustButtonColumns[buttonIndex];
     mSlideTargetFixedPos.mX = column << 12;
     mSlideTargetFixedPos.mY = 0x6c000;
     InitMovingWidget(1, (s16) (column - 256), 108, 12, 16);
@@ -729,8 +734,8 @@ void LevelAdjustButton::StartSlideIn() {
 void LevelAdjustButton::DrawItem() {
     if ((GetPressedEntry() == 2 && IsChoiceOwnIndex() != 0) ||
         (GetPressedEntry() == 1 && IsMultiBootParentActive() != 0)) {
-        AddOamEntriesToSecondList(gOamSourceEntryTable[data_ov130_02138e2c[mButtonIndex] + mIsAlternateImage], mPosX,
-                                  mPosY);
+        AddOamEntriesToSecondList(
+            gOamSourceEntryTable[gLevelAdjustButtonImageIndices[mButtonIndex] + mIsAlternateImage], mPosX, mPosY);
     }
 }
 
@@ -746,10 +751,10 @@ void LevelCycleButton::InitLevelCycleButton(s32 imageGroup) {
 }
 
 void LevelCycleButton::StartSlideIn() {
-    PlaneVector v1;
-    v1.mX = mSlideTargetFixedPos.mX;
-    v1.mY = mSlideTargetFixedPos.mY;
-    StartLinearMove(&v1, 0x20000);
+    PlaneVector targetPos;
+    targetPos.mX = mSlideTargetFixedPos.mX;
+    targetPos.mY = mSlideTargetFixedPos.mY;
+    StartLinearMove(&targetPos, 0x20000);
 }
 
 void LevelCycleButton::DrawLevelImage(s32 level) {
@@ -787,10 +792,10 @@ void ProceedButton::InitProceedButton() {
 }
 
 void ProceedButton::StartSlideIn() {
-    PlaneVector v1;
-    v1.mX = mSlideTargetFixedPos.mX;
-    v1.mY = mSlideTargetFixedPos.mY;
-    StartLinearMove(&v1, 0x8000);
+    PlaneVector targetPos;
+    targetPos.mX = mSlideTargetFixedPos.mX;
+    targetPos.mY = mSlideTargetFixedPos.mY;
+    StartLinearMove(&targetPos, 0x8000);
 }
 
 BOOL ProceedButton::TryTakeProceedPress(s32 slotIndex) {
@@ -803,13 +808,14 @@ BOOL ProceedButton::TryTakeProceedPress(s32 slotIndex) {
 }
 
 void ProceedButton::DrawItem() {
-    s32 v1;
+    s32 imageTableIndex;
     if (GetPressedEntry() == 1) {
-        v1 = IsMultiBootParentActive() == 0;
+        imageTableIndex = IsMultiBootParentActive() == 0;
     } else {
-        v1 = IsChoiceOwnIndex() == 0;
+        imageTableIndex = IsChoiceOwnIndex() == 0;
     }
-    AddOamEntriesToSecondList(gOamSourceEntryTable[data_ov130_02138e38[v1] + mIsAlternateImage], mPosX, mPosY);
+    AddOamEntriesToSecondList(gOamSourceEntryTable[gProceedButtonImageIndices[imageTableIndex] + mIsAlternateImage],
+                              mPosX, mPosY);
 }
 
 NumberAdjustButton::NumberAdjustButton() {}
@@ -817,9 +823,9 @@ NumberAdjustButton::NumberAdjustButton() {}
 NumberAdjustButton::~NumberAdjustButton() {}
 
 void NumberAdjustButton::InitNumberAdjustButton(s32 buttonIndex) {
-    InitMovingWidget(1, data_ov130_02138e30[buttonIndex], 65, 12, 16);
-    mImageIndex = data_ov130_02138e34[buttonIndex];
-    mUnk_40 = buttonIndex;
+    InitMovingWidget(1, gNumberAdjustButtonColumns[buttonIndex], 65, 12, 16);
+    mImageIndex = gNumberAdjustButtonImageIndices[buttonIndex];
+    mButtonIndex = buttonIndex;
 }
 
 void NumberAdjustButton::DrawItem() {
@@ -831,21 +837,21 @@ void NumberAdjustButton::DrawItem() {
 
 inline PickedEntryScreen::~PickedEntryScreen() {}
 
-u8 data_ov130_02138e38[2] = {0x88, 0xc5};
+u8 gProceedButtonImageIndices[2] = {0x88, 0xc5};
 
-u8 data_ov130_02138e30[2] = {0x48, 0xb6};
+u8 gNumberAdjustButtonColumns[2] = {0x48, 0xb6};
 
-u8 data_ov130_02138e34[2] = {0x48, 0x4a};
+u8 gNumberAdjustButtonImageIndices[2] = {0x48, 0x4a};
 
-u8 data_ov130_02138e2c[2] = {0x48, 0x4a};
+u8 gLevelAdjustButtonImageIndices[2] = {0x48, 0x4a};
 
-u8 data_ov130_02138e3c[4] = {0x28, 0x60, 0x98, 0xd0};
+u8 gCountColumnPosXByOrderIndex[4] = {0x28, 0x60, 0x98, 0xd0};
 
-s16 data_ov130_02138e40[2] = {0x22, 0xde};
+s16 gLevelAdjustButtonColumns[2] = {0x22, 0xde};
 
 ProcessKind gPickedEntryScreenRecord = {CreatePickedEntryScreen, 0x151, 0x151};
 
-u8 data_ov130_02138f0c[40] = {
+u8 gRemainingCountTable[40] = {
     0xa,  5,    2,   0, 0x14, 0xa,  5,    0, 0x1e, 0xf,  7,    0, 0x28, 0x14, 0xa,  0, 0x32, 0x19, 0xc,  0,
     0x3c, 0x1e, 0xf, 0, 0x46, 0x23, 0x11, 0, 0x50, 0x28, 0x14, 0, 0x5a, 0x2d, 0x16, 0, 0x64, 0x32, 0x19, 0,
 };

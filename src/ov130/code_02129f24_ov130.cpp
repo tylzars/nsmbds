@@ -65,7 +65,7 @@ Process *CreateTallyScreen(void) {
 
 s32 TallyScreen::TryInitOnCreate() {
     u8 highestGroup;
-    s32 isGroupFound;
+    BOOL isGroupFound;
     u8 playerIndex;
     u8 topGroupCount;
     u8 missingGroup;
@@ -95,12 +95,12 @@ s32 TallyScreen::TryInitOnCreate() {
     reg_G2_BG2CNT = (reg_G2_BG2CNT & ~3) | 2;
     reg_G2_BG3CNT = reg_G2_BG3CNT & ~3;
     mCount = gPresentParticipantCount;
-    isGroupFound = 0;
+    isGroupFound = FALSE;
     highestGroup = 3;
     do {
         for (playerIndex = 0; playerIndex < mCount; playerIndex++) {
             if (highestGroup == gPlayerRanks[playerIndex]) {
-                isGroupFound = 1;
+                isGroupFound = TRUE;
             }
         }
         if (isGroupFound != 0) {
@@ -120,7 +120,7 @@ s32 TallyScreen::TryInitOnCreate() {
     }
     SortIndices();
     for (playerIndex = 0; playerIndex < mCount; playerIndex++) {
-        gPlayerRemainingCounts[playerIndex] = func_ov130_02132dac(gPlayerRanks[playerIndex]);
+        gPlayerRemainingCounts[playerIndex] = LookupRemainingCountForRank(gPlayerRanks[playerIndex]);
     }
     LoadCompressedFileInto(FILE_MENU_COMMON_USA_D_2D_MGVS_BG_MENU_COMMON_NCG_BIN, G2_GetBG2CharPtr());
     fileData = LoadFileToHeapAndStoreCache(FILE_MENU_COMMON_D_2D_MGVS_BG_MENU_COMMON_J_NCL_BIN);
@@ -216,7 +216,7 @@ s32 TallyScreen::TryInitOnCreate() {
         mContinueButton.ResetContinueButton();
         mExitButton.ResetExitButton();
     }
-    gSceneHooks = &data_ov130_0213ac78;
+    gSceneHooks = &gBackgroundAffineWriter;
     mBannerKind = 0;
     mIsLeaveStarted = 0;
     mIsNextRequested = 0;
@@ -239,7 +239,7 @@ s32 TallyScreen::TryInitOnCreate() {
 }
 
 s32 TallyScreen::AdvanceOnExecute() {
-    s32 isUnfinished = 0;
+    BOOL isUnfinished = FALSE;
     s32 rowIndex;
     u8 v3;
     s32 soundId;
@@ -248,7 +248,7 @@ s32 TallyScreen::AdvanceOnExecute() {
         mEmitterManagers.AdvanceEmitterManagers();
     }
     switch (mState) {
-        case 0:
+        case TALLY_SCREEN_STATE_WAIT_FADE_CLEAR:
             if (data_0208b614->IsFadeClear() != 0) {
                 GetPressedEntry();
                 mTimer = 30;
@@ -267,7 +267,7 @@ s32 TallyScreen::AdvanceOnExecute() {
             }
             for (rowIndex = mIndex; rowIndex < mCount; rowIndex++) {
                 if (mTallyRows[mIndices[rowIndex]].IsAtSlideTarget() == 0) {
-                    isUnfinished = 1;
+                    isUnfinished = TRUE;
                 }
             }
             if (isUnfinished != 0) {
@@ -302,7 +302,7 @@ s32 TallyScreen::AdvanceOnExecute() {
             for (v3 = 0; v3 < mCount; v3++) {
                 mTallyRows[v3].AddOneRemainingToCount();
                 if (mTallyRows[v3].mCountRemaining != 0) {
-                    isUnfinished = 1;
+                    isUnfinished = TRUE;
                 }
             }
             if (isUnfinished != 0) {
@@ -369,14 +369,14 @@ s32 TallyScreen::AdvanceOnExecute() {
                     mTallyRows[rowIndex].StartSlideToOrderColumn();
                 }
                 StartSound(NCS_SE_SYS_VSTOTAL);
-                mState = 8;
+                mState = TALLY_SCREEN_STATE_SLIDE_TO_ORDER_COLUMN;
             }
             break;
-        case 8:
+        case TALLY_SCREEN_STATE_SLIDE_TO_ORDER_COLUMN:
             for (rowIndex = 0; rowIndex < mCount; rowIndex++) {
                 mTallyRows[rowIndex].UpdateItem();
                 if (mTallyRows[rowIndex].IsAtSlideTarget() == 0) {
-                    isUnfinished = 1;
+                    isUnfinished = TRUE;
                 }
             }
             if (isUnfinished != 0) {
@@ -386,7 +386,7 @@ s32 TallyScreen::AdvanceOnExecute() {
                 mState = TALLY_SCREEN_STATE_PRESS_THEN_MOVE_BUTTONS;
             } else {
                 mPromptPosY = 0;
-                mState = 15;
+                mState = TALLY_SCREEN_STATE_TAKE_PRESS;
             }
             break;
         case TALLY_SCREEN_STATE_PRESS_THEN_MOVE_BUTTONS:
@@ -413,7 +413,7 @@ s32 TallyScreen::AdvanceOnExecute() {
                     PlaneVector exitTarget(buttonPos);
                     mExitButton.StartEasedMove(&exitTarget, 0x20000);
                 }
-                mState = 15;
+                mState = TALLY_SCREEN_STATE_TAKE_PRESS;
             }
             break;
         case TALLY_SCREEN_STATE_FADE_OUT:
@@ -507,11 +507,11 @@ s32 TallyScreen::AdvanceOnExecute() {
                 }
                 TryStartJingleAndSetVolumeTargets(soundId, 0, 127, 0x7f000, 1);
                 mSoundStage = 0;
-                mState = 15;
+                mState = TALLY_SCREEN_STATE_TAKE_PRESS;
                 mPromptPosY = mTopTieCount == 0 ? 181 : 176;
             }
             break;
-        case 15:
+        case TALLY_SCREEN_STATE_TAKE_PRESS:
             if (gPlayerRanks[gOwnParticipantIndex] == 0) {
                 mFirstEmitterHandle = func_02022890_inline(mFirstEmitterHandle, 11, 0, 0, 0);
                 mSecondEmitterHandle = func_02022890_inline(mSecondEmitterHandle, 12, 0, 0, 0);
@@ -643,7 +643,7 @@ s32 TallyScreen::DrawObject() {
                 DrawRemainingToGoal();
             }
         }
-        if (mState == 15) {
+        if (mState == TALLY_SCREEN_STATE_TAKE_PRESS) {
             if (mPromptPosY != 0) {
                 if (mIsLeaveStarted == 0) {
                     DrawPrompt();
@@ -655,10 +655,10 @@ s32 TallyScreen::DrawObject() {
             DrawCornerIcon();
         }
     } else {
-        if ((mState >= 2 && mState < 7) || mState == 8) {
+        if ((mState >= 2 && mState < 7) || mState == TALLY_SCREEN_STATE_SLIDE_TO_ORDER_COLUMN) {
             DrawOwnRank();
         }
-        if (mState == 15) {
+        if (mState == TALLY_SCREEN_STATE_TAKE_PRESS) {
             if (mBannerKind != 2) {
                 DrawOwnRank();
             }
@@ -677,7 +677,7 @@ s32 TallyScreen::DrawObject() {
 }
 
 s32 TallyScreen::Release() {
-    gSceneHooks = 0;
+    gSceneHooks = NULL;
     func_0200e798();
     return 1;
 }
@@ -685,7 +685,7 @@ s32 TallyScreen::Release() {
 void TallyScreen::DrawRemainingToGoal() {
     s32 remaining = gPlayerCounts[gOwnParticipantIndex];
     u8 digitColumn = data_0203bcd4 == 74 ? 112 : 152;
-    s32 hasHundreds = 0;
+    BOOL hasHundreds = FALSE;
     if (remaining >= 200) {
         return;
     }
@@ -694,7 +694,7 @@ void TallyScreen::DrawRemainingToGoal() {
     if (remaining >= 100) {
         AddOamEntriesToSecondList(gOamSourceEntryTable[remaining / 100 + 14], digitColumn, 144);
         remaining = remaining % 100;
-        hasHundreds = 1;
+        hasHundreds = TRUE;
     }
     if (hasHundreds != 0 || remaining >= 10) {
         AddOamEntriesToSecondList(gOamSourceEntryTable[remaining / 10 + 14], (u8) (digitColumn + 16), 144);
@@ -736,11 +736,11 @@ void TallyScreen::DrawBanner() {
 }
 
 void TallyScreen::DrawOwnRank() {
-    s32 v1 = mTallyRows[gOwnParticipantIndex].mRank;
+    s32 rank = mTallyRows[gOwnParticipantIndex].mRank;
     if (GetPressedEntry() == 2 && mState >= 8 && mState <= 9) {
-        AddOamEntriesToSecondList(gOamSourceEntryTable[v1 + 152], 128, 64);
+        AddOamEntriesToSecondList(gOamSourceEntryTable[rank + 152], 128, 64);
     } else {
-        AddOamEntriesToSecondList(gOamSourceEntryTable[v1 + 152], 128, 96);
+        AddOamEntriesToSecondList(gOamSourceEntryTable[rank + 152], 128, 96);
     }
 }
 
@@ -760,9 +760,9 @@ void TallyScreen::DrawChoiceNotice() {
 }
 
 void ClearFourWordTable(void) {
-    s32 v1;
-    for (v1 = 0; v1 < 4; v1++) {
-        data_ov130_0213ac68[v1] = 0;
+    s32 tableIndex;
+    for (tableIndex = 0; tableIndex < 4; tableIndex++) {
+        data_ov130_0213ac68[tableIndex] = 0;
     }
 }
 
@@ -862,7 +862,7 @@ void TallyScreen::RankByScore() {
 }
 
 BOOL TallyScreen::AdvanceReorder() {
-    s32 isUnfinished = 0;
+    BOOL isUnfinished = FALSE;
     s32 rowIndex;
     for (rowIndex = 0; rowIndex < mCount; rowIndex++) {
         mTallyRows[rowIndex].UpdateItem();
@@ -871,7 +871,7 @@ BOOL TallyScreen::AdvanceReorder() {
         case TALLY_SCREEN_STEP_SLIDE_OUT_LEFT:
             for (rowIndex = 0; rowIndex < mCount; rowIndex++) {
                 if (mTallyRows[rowIndex].IsAtSlideTarget() == 0) {
-                    isUnfinished = 1;
+                    isUnfinished = TRUE;
                 }
             }
             if (isUnfinished != 0) {
@@ -883,9 +883,9 @@ BOOL TallyScreen::AdvanceReorder() {
                 mTallyRows[rowIndex].RefreshRank(mIndices);
             }
             mStepTimer = 30;
-            mStep = 1;
+            mStep = TALLY_SCREEN_STEP_COUNT_DOWN_THEN_MOVE_BANNER;
             break;
-        case 1:
+        case TALLY_SCREEN_STEP_COUNT_DOWN_THEN_MOVE_BANNER:
             mStepTimer = mStepTimer - 1;
             if (mStepTimer == 0) {
                 mStep = TALLY_SCREEN_STEP_MOVE_BANNER;
@@ -902,11 +902,11 @@ BOOL TallyScreen::AdvanceReorder() {
                 if (mBannerPosY >= 16) {
                     mBannerPosY = 16;
                     mStepTimer = 30;
-                    mStep = 3;
+                    mStep = TALLY_SCREEN_STEP_COUNT_DOWN_THEN_SLIDE_IN_FROM_RIGHT;
                 }
             }
             break;
-        case 3:
+        case TALLY_SCREEN_STEP_COUNT_DOWN_THEN_SLIDE_IN_FROM_RIGHT:
             mStepTimer = mStepTimer - 1;
             if (mStepTimer == 0) {
                 mIndex = mCount - 1;
@@ -917,7 +917,7 @@ BOOL TallyScreen::AdvanceReorder() {
         case TALLY_SCREEN_STEP_SLIDE_IN_FROM_RIGHT:
             for (rowIndex = 0; rowIndex < mCount; rowIndex++) {
                 if (mTallyRows[rowIndex].IsAtSlideTarget() == 0) {
-                    isUnfinished = 1;
+                    isUnfinished = TRUE;
                 }
             }
             if (isUnfinished != 0) {
@@ -928,15 +928,15 @@ BOOL TallyScreen::AdvanceReorder() {
                 for (rowIndex = 0; rowIndex < mCount; rowIndex++) {
                     mTallyRows[rowIndex].mIsRankShown = 1;
                 }
-                mStep = 5;
+                mStep = TALLY_SCREEN_STEP_DONE;
             } else {
                 mTallyRows[gPlayerByOrder[mIndex]].StartSlideInFromRight(mIndices);
             }
             break;
-        case 5:
-            return 1;
+        case TALLY_SCREEN_STEP_DONE:
+            return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
 void TallyScreen::RefreshChoiceIndex() {
@@ -1019,12 +1019,12 @@ void TallyScreen::LoadBackground() {
     mBackgroundMatrix.mElements[1] = (s32) (((s64) data_02080304[0] * matrixScale + 0x800) >> 12);
     mBackgroundMatrix.mElements[2] = -mBackgroundMatrix.mElements[1];
     mBackgroundMatrix.mElements[3] = mBackgroundMatrix.mElements[0];
-    data_ov130_0213ac78.ResetBackgroundAffine(&mBackgroundMatrix, 128, 152, 0, mBackgroundPosY, isSubScreen);
+    gBackgroundAffineWriter.ResetBackgroundAffine(&mBackgroundMatrix, 128, 152, 0, mBackgroundPosY, isSubScreen);
 }
 
 void TallyScreen::UpdateBackground() {
     if (gPlayerRanks[gOwnParticipantIndex] == 0) {
-        data_ov130_0213ac78.UpdateScalePulse();
+        gBackgroundAffineWriter.UpdateScalePulse();
         return;
     }
     if (mMaxSpeed == 0) {
@@ -1044,7 +1044,7 @@ void TallyScreen::UpdateBackground() {
             mFixedYPerCall = -(mFixedYPerCall >> 1);
         }
     }
-    data_ov130_0213ac78.ResetBackgroundAffine(&mBackgroundMatrix, 128, 152, 0, mFixedY >> 12, mIsSubScreen);
+    gBackgroundAffineWriter.ResetBackgroundAffine(&mBackgroundMatrix, 128, 152, 0, mFixedY >> 12, mIsSubScreen);
 }
 
 TallyRow::TallyRow() {}
@@ -1083,15 +1083,15 @@ void TallyRow::InitTallyRow(s32 playerIndex, s32 rank, s32 count, s32 remaining,
     InitMovingWidget(0, 384, (u8) (orderIndex * gSpacingY[lastIndex] + gOffsetY[lastIndex]), 0, 0);
     ParticipantInfo *slotRecord = &gParticipantInfos[playerIndex];
     if (slotRecord->mIsFilled == 0) {
-        slotRecord = 0;
+        slotRecord = NULL;
     }
     slotRecord->RenderTextToObjVram(2, playerIndex, 0, 0);
 }
 
 void TallyRow::DrawItem() {
-    s32 v3;
-    s32 v1 = mCount;
-    BOOL v2 = 0;
+    s32 upperField;
+    s32 countValue = mCount;
+    BOOL hasHundreds = FALSE;
     if (mOamListKind == 0) {
         return;
     }
@@ -1101,86 +1101,88 @@ void TallyRow::DrawItem() {
             mCycle = 0;
         }
         if (mCycle >= 36) {
-            v3 = 5;
+            upperField = 5;
         } else {
-            v3 = 6;
+            upperField = 6;
         }
     } else {
-        v3 = -1;
+        upperField = -1;
     }
     if (mOamListKind == 1) {
         if (mIsRankShown != 0) {
-            s32 v4;
-            s32 v5;
+            s32 rankColumn;
+            s32 rankRow;
             if (mIsRankAbove == 0) {
-                v4 = mPosX - 88;
-                v5 = mPosY + 8;
+                rankColumn = mPosX - 88;
+                rankRow = mPosY + 8;
             } else {
-                v4 = 128;
-                v5 = mPosY - 32;
+                rankColumn = 128;
+                rankRow = mPosY - 32;
             }
-            AddOamEntriesWithScaleAndAngle(0, gOamSourceEntryTable[mRank + 0x35], v4, v5, -1, 1, 0x1000, 0x1000, 0, -1);
-        }
-        if (v1 >= 100) {
-            AddOamEntriesWithScaleAndAngle(0, gOamSourceEntryTable[v1 / 100 + 4], mPosX + 60, mPosY + 4, -1, 1, 0x1000,
-                                           0x1000, 0, -1);
-            v1 = v1 % 100;
-            v2 = 1;
-        }
-        if (v2 != 0 || v1 >= 10) {
-            AddOamEntriesWithScaleAndAngle(0, gOamSourceEntryTable[v1 / 10 + 4], mPosX + 68, mPosY + 4, -1, 1, 0x1000,
+            AddOamEntriesWithScaleAndAngle(0, gOamSourceEntryTable[mRank + 0x35], rankColumn, rankRow, -1, 1, 0x1000,
                                            0x1000, 0, -1);
         }
-        AddOamEntriesWithScaleAndAngle(0, gOamSourceEntryTable[v1 % 10 + 4], mPosX + 76, mPosY + 4, -1, 1, 0x1000,
-                                       0x1000, 0, -1);
+        if (countValue >= 100) {
+            AddOamEntriesWithScaleAndAngle(0, gOamSourceEntryTable[countValue / 100 + 4], mPosX + 60, mPosY + 4, -1, 1,
+                                           0x1000, 0x1000, 0, -1);
+            countValue = countValue % 100;
+            hasHundreds = TRUE;
+        }
+        if (hasHundreds != 0 || countValue >= 10) {
+            AddOamEntriesWithScaleAndAngle(0, gOamSourceEntryTable[countValue / 10 + 4], mPosX + 68, mPosY + 4, -1, 1,
+                                           0x1000, 0x1000, 0, -1);
+        }
+        AddOamEntriesWithScaleAndAngle(0, gOamSourceEntryTable[countValue % 10 + 4], mPosX + 76, mPosY + 4, -1, 1,
+                                       0x1000, 0x1000, 0, -1);
         if (mIsRemainingShown == 1) {
-            s32 v6 = mCountRemaining;
+            s32 remainingValue = mCountRemaining;
             AddOamEntriesWithScaleAndAngle(0, gOamSourceEntryTable[47], mPosX + 96, mPosY + 4, -1, 1, 0x1000, 0x1000, 0,
                                            -1);
-            BOOL v7 = 0;
-            if (v6 >= 100) {
-                AddOamEntriesWithScaleAndAngle(0, gOamSourceEntryTable[v6 / 100 + 24], mPosX + 104, mPosY + 4, -1, 1,
-                                               0x1000, 0x1000, 0, -1);
-                v6 = v6 % 100;
-                v7 = 1;
+            BOOL hasRemainingHundreds = FALSE;
+            if (remainingValue >= 100) {
+                AddOamEntriesWithScaleAndAngle(0, gOamSourceEntryTable[remainingValue / 100 + 24], mPosX + 104,
+                                               mPosY + 4, -1, 1, 0x1000, 0x1000, 0, -1);
+                remainingValue = remainingValue % 100;
+                hasRemainingHundreds = TRUE;
             }
-            if (v7 != 0 || v6 >= 10) {
-                AddOamEntriesWithScaleAndAngle(0, gOamSourceEntryTable[v6 / 10 + 24], mPosX + 112, mPosY + 4, -1, 1,
-                                               0x1000, 0x1000, 0, -1);
-                v6 = v6 % 10;
+            if (hasRemainingHundreds != 0 || remainingValue >= 10) {
+                AddOamEntriesWithScaleAndAngle(0, gOamSourceEntryTable[remainingValue / 10 + 24], mPosX + 112,
+                                               mPosY + 4, -1, 1, 0x1000, 0x1000, 0, -1);
+                remainingValue = remainingValue % 10;
             }
-            AddOamEntriesWithScaleAndAngle(0, gOamSourceEntryTable[v6 % 10 + 24], mPosX + 120, mPosY + 4, -1, 1, 0x1000,
-                                           0x1000, 0, -1);
+            AddOamEntriesWithScaleAndAngle(0, gOamSourceEntryTable[remainingValue % 10 + 24], mPosX + 120, mPosY + 4,
+                                           -1, 1, 0x1000, 0x1000, 0, -1);
         }
         AddOamEntriesWithScaleAndAngle(0, gOamSourceEntryTable[mIndex + 0xd3], mPosX, mPosY, -1, 1, 0x1000, 0x1000, 0,
                                        -1);
-        AddOamEntriesWithScaleAndAngle(0, gOamSourceEntryTable[mIndex], mPosX, mPosY, v3, 1, 0x1000, 0x1000, 0, -1);
+        AddOamEntriesWithScaleAndAngle(0, gOamSourceEntryTable[mIndex], mPosX, mPosY, upperField, 1, 0x1000, 0x1000, 0,
+                                       -1);
         return;
     }
     if (mIsRankShown != 0) {
-        s32 v4;
-        s32 v5;
+        s32 rankColumn;
+        s32 rankRow;
         if (mIsRankAbove == 0) {
-            v4 = mPosX - 88;
-            v5 = mPosY + 8;
+            rankColumn = mPosX - 88;
+            rankRow = mPosY + 8;
         } else {
-            v4 = 128;
-            v5 = mPosY - 24;
+            rankColumn = 128;
+            rankRow = mPosY - 24;
         }
-        AddOamEntriesToSecondList(gOamSourceEntryTable[mRank + 0x35], v4, v5);
+        AddOamEntriesToSecondList(gOamSourceEntryTable[mRank + 0x35], rankColumn, rankRow);
     }
-    if (v1 >= 100) {
-        AddOamEntriesToSecondList(gOamSourceEntryTable[v1 / 100 + 4], mPosX + 60, mPosY + 4);
-        v1 = v1 % 100;
-        v2 = 1;
+    if (countValue >= 100) {
+        AddOamEntriesToSecondList(gOamSourceEntryTable[countValue / 100 + 4], mPosX + 60, mPosY + 4);
+        countValue = countValue % 100;
+        hasHundreds = TRUE;
     }
-    if (v2 != 0 || v1 >= 10) {
-        AddOamEntriesToSecondList(gOamSourceEntryTable[v1 / 10 + 4], mPosX + 68, mPosY + 4);
-        v1 = v1 % 10;
+    if (hasHundreds != 0 || countValue >= 10) {
+        AddOamEntriesToSecondList(gOamSourceEntryTable[countValue / 10 + 4], mPosX + 68, mPosY + 4);
+        countValue = countValue % 10;
     }
-    AddOamEntriesToSecondList(gOamSourceEntryTable[v1 % 10 + 4], mPosX + 76, mPosY + 4);
+    AddOamEntriesToSecondList(gOamSourceEntryTable[countValue % 10 + 4], mPosX + 76, mPosY + 4);
     AddOamEntriesToSecondList(gOamSourceEntryTable[mIndex + 0xd3], mPosX, mPosY);
-    AddOamEntriesToSecondListEx(gOamSourceEntryTable[mIndex], mPosX, mPosY, v3, -1);
+    AddOamEntriesToSecondListEx(gOamSourceEntryTable[mIndex], mPosX, mPosY, upperField, -1);
 }
 
 void TallyRow::AddOneRemainingToCount() {
@@ -1245,9 +1247,9 @@ void TallyRow::StartSlideInFromRight(u8 *orderTable) {
 
 BOOL TallyRow::IsAtSlideTarget() {
     if (mSlideTarget.mX == (mPosX << 12) && mSlideTarget.mY == (mPosY << 12)) {
-        return 1;
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
 void TallyRow::RefreshRank(u8 *orderTable) {
@@ -1290,8 +1292,8 @@ BOOL ContinueButton::TryTakeContinuePress(s32 slotIndex) {
 }
 
 void ContinueButton::DrawItem() {
-    AddOamEntriesToSecondList(gOamSourceEntryTable[data_ov130_02138b40[mIsChoiceOwnIndex == 0] + mIsAlternateImage],
-                              mPosX, mPosY);
+    AddOamEntriesToSecondList(
+        gOamSourceEntryTable[gContinueButtonImageIndices[mIsChoiceOwnIndex == 0] + mIsAlternateImage], mPosX, mPosY);
 }
 
 ExitButton::ExitButton() {}
@@ -1313,7 +1315,7 @@ BOOL ExitButton::TryTakeExitPress(s32 slotIndex) {
 }
 
 void ExitButton::DrawItem() {
-    AddOamEntriesToSecondList(gOamSourceEntryTable[data_ov130_02138b44[mIsChoiceOwnIndex == 0] + mIsAlternateImage],
+    AddOamEntriesToSecondList(gOamSourceEntryTable[gExitButtonImageIndices[mIsChoiceOwnIndex == 0] + mIsAlternateImage],
                               mPosX, mPosY);
 }
 
@@ -1326,13 +1328,14 @@ s32 BackgroundAffineWriter::TryContinueVBlankWrite() {
     return 1;
 }
 
-void BackgroundAffineWriter::ResetBackgroundAffine(MtxFx22 *a, s32 b, s32 c, s32 d, s32 e, s32 f) {
-    mMatrix = *a;
-    mCenterX = b;
-    mCenterY = c;
-    mScrollX = d;
-    mScrollY = e;
-    mIsSubScreen = f;
+void BackgroundAffineWriter::ResetBackgroundAffine(MtxFx22 *matrix, s32 centerX, s32 centerY, s32 scrollX, s32 scrollY,
+                                                   s32 isSubScreen) {
+    mMatrix = *matrix;
+    mCenterX = centerX;
+    mCenterY = centerY;
+    mScrollX = scrollX;
+    mScrollY = scrollY;
+    mIsSubScreen = isSubScreen;
     mDirection = 0;
     mAmplitude = 0x8000;
     mAmplitudePerCall = 0x800;
@@ -1372,14 +1375,14 @@ s32 gAmplitudeByDirection[2] = {0x1400, 0x1000};
 
 const s16 gLowerRowPositions[16] = {0, 0, 0, 0, 0, 0x60, 0, 0, 0, 0x88, 0x38, 0, 0, 0x90, 0x58, 0x20};
 
-u8 data_ov130_02138b44[2] = {0x8c, 0xc9};
+u8 gExitButtonImageIndices[2] = {0x8c, 0xc9};
 
 u8 gOffsetY[4] = {0x00, 0x48, 0x3c, 0x30};
 
 ProcessKind gTallyScreenKind = {CreateTallyScreen, 0x14f, 0x14f};
 
-u8 data_ov130_02138b40[2] = {0x8a, 0xc7};
+u8 gContinueButtonImageIndices[2] = {0x8a, 0xc7};
 
-BackgroundAffineWriter data_ov130_0213ac78;
+BackgroundAffineWriter gBackgroundAffineWriter;
 
 s32 data_ov130_0213ac68[4];

@@ -4,4 +4,4 @@
 
 struct ProcessKind;
 
-extern ProcessKind data_ov130_02138c20;
+extern ProcessKind gEntryScreenRecord;

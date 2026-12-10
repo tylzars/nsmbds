@@ -48,7 +48,7 @@ Process *CreateEntryScreen(void) {
 }
 
 s32 EntryScreen::TryInitOnCreate() {
-    s32 v1;
+    s32 loopIndex;
     void *fileData;
     GX_SetBankForBG(1);
     GX_SetBankForOBJ(2);
@@ -103,14 +103,14 @@ s32 EntryScreen::TryInitOnCreate() {
     ResetPlayerTables();
     SetRoundIndex(0);
     mMessageTimer = 0;
-    for (v1 = 0; v1 < 8; v1++) {
-        data_ov130_0213acac[v1] = 0;
+    for (loopIndex = 0; loopIndex < 8; loopIndex++) {
+        gCellUsedFlags[loopIndex] = 0;
     }
-    for (v1 = 0; v1 < 5; v1++) {
-        mEntryButtons[v1].InitEntryButton(v1);
+    for (loopIndex = 0; loopIndex < 5; loopIndex++) {
+        mEntryButtons[loopIndex].InitEntryButton(loopIndex);
     }
-    for (v1 = 0; v1 < gPresentParticipantCount; v1++) {
-        mPlayerRows[v1].InitPlayerRow(v1, 0, 0);
+    for (loopIndex = 0; loopIndex < gPresentParticipantCount; loopIndex++) {
+        mPlayerRows[loopIndex].InitPlayerRow(loopIndex, 0, 0);
     }
     mIncreaseButton.InitRoundCountButton(1);
     mDecreaseButton.InitRoundCountButton(0);
@@ -142,8 +142,8 @@ s32 EntryScreen::AdvanceOnExecute() {
     if (mPopupMenu.UpdateMenu() != 0) {
         return 1;
     }
-    for (s32 v1 = 0; v1 < 5; v1++) {
-        mEntryButtons[v1].UpdateItem();
+    for (s32 buttonIndex = 0; buttonIndex < 5; buttonIndex++) {
+        mEntryButtons[buttonIndex].UpdateItem();
     }
     mIncreaseButton.UpdateItem();
     mDecreaseButton.UpdateItem();
@@ -264,9 +264,9 @@ s32 EntryScreen::DrawObject() {
     if (mPopupMenu.DrawMenu() != 0) {
         return 1;
     }
-    s32 v1;
-    for (v1 = gPresentParticipantCount - 1; v1 >= 0; v1--) {
-        mPlayerRows[v1].DrawItem();
+    s32 loopIndex;
+    for (loopIndex = gPresentParticipantCount - 1; loopIndex >= 0; loopIndex--) {
+        mPlayerRows[loopIndex].DrawItem();
     }
     AddOamEntriesToSecondList(gOamSourceEntryTable[mRoundCount + 34], 448 - gSubBg2ScrollX, 100);
     if (IsMultiBootParentActive() != 0) {
@@ -277,8 +277,8 @@ s32 EntryScreen::DrawObject() {
             mDecreaseButton.DrawItem();
         }
     }
-    for (v1 = 0; v1 < 5; v1++) {
-        mEntryButtons[v1].DrawItem();
+    for (loopIndex = 0; loopIndex < 5; loopIndex++) {
+        mEntryButtons[loopIndex].DrawItem();
     }
     if (IsMultiBootParentActive() != 0) {
         mCornerBadge.DrawItem();
@@ -296,7 +296,7 @@ EntryButton::EntryButton() {}
 EntryButton::~EntryButton() {}
 
 void EntryButton::InitEntryButton(s32 entryIndex) {
-    InitMovingWidget(1, -72, data_ov130_02138c18[entryIndex], 56, 16);
+    InitMovingWidget(1, -72, gEntryButtonRows[entryIndex], 56, 16);
     mEntryIndex = entryIndex;
     if (entryIndex == 3 && gPresentParticipantCount != 2) {
         mFlipTimerMax = 2;
@@ -304,7 +304,7 @@ void EntryButton::InitEntryButton(s32 entryIndex) {
 }
 
 void EntryButton::StartSlideIn() {
-    s32 rowValue = data_ov130_02138c18[mEntryIndex];
+    s32 rowValue = gEntryButtonRows[mEntryIndex];
     mSlideTarget.mX = 0x48000;
     mSlideTarget.mY = rowValue << 12;
     PlaneVector slideTarget;
@@ -315,9 +315,9 @@ void EntryButton::StartSlideIn() {
 
 BOOL EntryButton::IsAtSlideTarget() {
     if (mSlideTarget.mX == (mPosX << 12) && mSlideTarget.mY == (mPosY << 12)) {
-        return 1;
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
 void EntryButton::DrawItem() {
@@ -332,7 +332,7 @@ void EntryButton::DrawItem() {
         tableOffset = 5;
     }
     s32 altImage = mIsAlternateImage;
-    s32 imageIndex = data_ov130_02138c28[mEntryIndex + tableOffset];
+    s32 imageIndex = gEntryButtonImageIndices[mEntryIndex + tableOffset];
     AddOamEntriesToSecondList(gOamSourceEntryTable[imageIndex + altImage], mPosX, mPosY);
 }
 
@@ -354,13 +354,13 @@ RoundCountButton::RoundCountButton() {}
 RoundCountButton::~RoundCountButton() {}
 
 void RoundCountButton::InitRoundCountButton(s32 buttonIndex) {
-    InitMovingWidget(1, (s16) (data_ov130_02138c14[buttonIndex] + 256), 98, 12, 16);
+    InitMovingWidget(1, (s16) (gRoundCountButtonColumns[buttonIndex] + 256), 98, 12, 16);
     mButtonIndex = buttonIndex;
     mFlipTimerMax = 2;
 }
 
 void RoundCountButton::StartSlideIn() {
-    mSlideTarget.mX = data_ov130_02138c14[mButtonIndex] << 12;
+    mSlideTarget.mX = gRoundCountButtonColumns[mButtonIndex] << 12;
     mSlideTarget.mY = 0x62000;
     PlaneVector slideTarget;
     slideTarget.mX = mSlideTarget.mX;
@@ -369,15 +369,15 @@ void RoundCountButton::StartSlideIn() {
 }
 
 void RoundCountButton::DrawItem() {
-    AddOamEntriesToSecondList(gOamSourceEntryTable[data_ov130_02138c10[mButtonIndex] + mIsAlternateImage], mPosX,
-                              mPosY);
+    AddOamEntriesToSecondList(gOamSourceEntryTable[gRoundCountButtonImageIndices[mButtonIndex] + mIsAlternateImage],
+                              mPosX, mPosY);
 }
 
-UnkStruct_0212da50::UnkStruct_0212da50() {}
+EntryScreenPopupMenu::EntryScreenPopupMenu() {}
 
-UnkStruct_0212da50::~UnkStruct_0212da50() {}
+EntryScreenPopupMenu::~EntryScreenPopupMenu() {}
 
-void UnkStruct_0212da50::SaveScreenState() {
+void EntryScreenPopupMenu::SaveScreenState() {
     data_0208b594 = 24;
     data_0208b590 = 24;
     SetMainBg3Scroll(256, 0);
@@ -385,7 +385,7 @@ void UnkStruct_0212da50::SaveScreenState() {
     mSavedMessageIndex = gRenderedTextIndex;
 }
 
-s32 UnkStruct_0212da50::TryRestoreScreenState(s32 a) {
+s32 EntryScreenPopupMenu::TryRestoreScreenState(s32 a) {
     SetMainBg3Scroll(0, 0);
     SetSubBg3Scroll(0, 0);
     PrintMainScreenMessage(mSavedMessageIndex);
@@ -394,36 +394,36 @@ s32 UnkStruct_0212da50::TryRestoreScreenState(s32 a) {
     return 1;
 }
 
-void UnkStruct_0212da50::PrintMainScreenMessage(s32 a) {
+void EntryScreenPopupMenu::PrintMainScreenMessage(s32 messageIndex) {
     SetTextTargets(BG1_CHAR_U8(), 0, 15, BG1_SCR_U16(), 612, 24, 4);
-    RenderTextToScreenMap(a, 0, 0, 1, 0);
+    RenderTextToScreenMap(messageIndex, 0, 0, 1, 0);
     data_0208b594 |= 6;
 }
 
-void UnkStruct_0212da50::PrintSubScreenMessage(s32 a) {
+void EntryScreenPopupMenu::PrintSubScreenMessage(s32 messageIndex) {
     SetTextTargets(SUB_BG0_CHAR_U8(), 0, 15, SUB_BG0_SCR_U16(), 132, 24, 6);
-    RenderTextToScreenMap(a, 0, 0, 1, 0);
+    RenderTextToScreenMap(messageIndex, 0, 0, 1, 0);
     data_0208b590 |= 3;
 }
 
-void UnkStruct_0212da50::HideMainScreenMessage() {
+void EntryScreenPopupMenu::HideMainScreenMessage() {
     data_0208b594 &= ~6;
 }
 
-void UnkStruct_0212da50::HideSubScreenMessage() {
+void EntryScreenPopupMenu::HideSubScreenMessage() {
     data_0208b590 &= ~3;
 }
 
 inline EntryScreen::~EntryScreen() {}
 
-u8 data_ov130_02138c10[2] = {0x48, 0x4a};
+u8 gRoundCountButtonImageIndices[2] = {0x48, 0x4a};
 
-u8 data_ov130_02138c14[2] = {0xa2, 0xdc};
+u8 gRoundCountButtonColumns[2] = {0xa2, 0xdc};
 
-u8 data_ov130_02138c18[5] = {0x12, 0x38, 0x5e, 0x84, 0xaa};
+u8 gEntryButtonRows[5] = {0x12, 0x38, 0x5e, 0x84, 0xaa};
 
-ProcessKind data_ov130_02138c20 = {CreateEntryScreen, 0x14b, 0x14b};
+ProcessKind gEntryScreenRecord = {CreateEntryScreen, 0x14b, 0x14b};
 
-u8 data_ov130_02138c28[10] = {0x4c, 0x4e, 0x50, 0x52, 0x54, 0x9f, 0xa1, 0xa3, 0xa5, 0xa7};
+u8 gEntryButtonImageIndices[10] = {0x4c, 0x4e, 0x50, 0x52, 0x54, 0x9f, 0xa1, 0xa3, 0xa5, 0xa7};
 
-u8 data_ov130_0213acac[8];
+u8 gCellUsedFlags[8];

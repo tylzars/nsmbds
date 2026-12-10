@@ -34,7 +34,7 @@
 #include "ov127/code_02099c38_ov127.h"
 #include "ov128/code_02100cf4_ov128.h"
 
-Process *func_ov128_020fb27c() {
+Process *CreateClimbScene() {
     return new UnkStruct_020f7968;
 }
 
@@ -51,7 +51,7 @@ const s32 gFollowerTargetYTriple[3] = {-28, -30, -28};
 const s32 gObstacleOrbitStartOffsetX[4] = {112, 0, -112, 0};
 const s32 gObstacleOrbitStartOffsetY[4] = {0, 84, 0, -84};
 
-s32 data_ov128_02100b50[2] = {0x23, 0x2f};
+s32 gClimbSceneArchiveSlots[2] = {0x23, 0x2f};
 u8 gHurtImages[12] = {6, 7, 8, 7, 8, 7, 8, 7, 6, 0, 0, 0};
 u8 gHurtImageFrameCounts[12] = {4, 3, 3, 3, 3, 3, 3, 3, 4, 0, 0, 0};
 const s32 *gFollowerTargetXByCount[4] = {gFollowerTargetXSingle, gFollowerTargetXSingle, gFollowerTargetXPair,
@@ -59,7 +59,7 @@ const s32 *gFollowerTargetXByCount[4] = {gFollowerTargetXSingle, gFollowerTarget
 const s32 *gFollowerTargetYByCount[4] = {gFollowerTargetYSingle, gFollowerTargetYSingle, gFollowerTargetYPair,
                                          gFollowerTargetYTriple};
 
-Unk0201f3a4B data_ov128_02100c00 = {{func_ov128_020fb27c, 355, 355}, 1, 12, data_ov128_02100b50};
+Unk0201f3a4B gClimbSceneRecord = {{CreateClimbScene, 355, 355}, 1, 12, gClimbSceneArchiveSlots};
 u8 *gPlayerSequenceImages[8] = {gStartImages,        gFlyImages, gHurtImages,     gFallImages,
                                 data_ov128_02100af4, gTopImages, gCrashEndImages, gCrashImages};
 u8 *gPlayerSequenceFrameCounts[8] = {gStartImageFrameCounts,    gFlyImageFrameCounts,  gHurtImageFrameCounts,
@@ -211,7 +211,7 @@ s32 UnkStruct_020f7968::DrawObject() {
     return TRUE;
 }
 
-void UnkStruct_020f7968::ResetForStartCode(s32 a) {
+void UnkStruct_020f7968::ResetForStartCode(s32 startCode) {
     ResetAll();
     LoadScreenMaps();
     SetupPlayerOnGround();
@@ -227,13 +227,13 @@ UnkStruct_020f7968::~UnkStruct_020f7968() {
     if (IsMicSampleAnalysisActive() != 0) {
         StopMicSampleAnalysis();
     }
-    if (mMicRingBuffer != 0) {
+    if (mMicRingBuffer != NULL) {
         func_02044a50(mMicRingBuffer);
-        mMicRingBuffer = 0;
+        mMicRingBuffer = NULL;
     }
-    if (mMicCopyBuffer != 0) {
+    if (mMicCopyBuffer != NULL) {
         func_02044a50(mMicCopyBuffer);
-        mMicCopyBuffer = 0;
+        mMicCopyBuffer = NULL;
     }
 }
 

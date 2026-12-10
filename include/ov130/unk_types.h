@@ -163,7 +163,7 @@ public:
     /* 30 */ u8 mDirection;
     /* 31 */ u8 pad_31[0x3];
 };
-extern BackgroundAffineWriter data_ov130_0213ac78;
+extern BackgroundAffineWriter gBackgroundAffineWriter;
 
 // SubBgControlWriter: scene hook whose UpdateOnVBlank writes the sub BG0 and BG2 control registers.
 class SubBgControlWriter : public UnkStruct_02023e00 {
@@ -472,7 +472,7 @@ public:
     virtual void DrawItem();
     void InitNumberAdjustButton(s32 a);
 
-    /* 40 */ s32 mUnk_40;
+    /* 40 */ s32 mButtonIndex;
     /* 44 */ u8 mImageIndex;
     /* 45 */ u8 pad_45[0x3];
 };
@@ -591,10 +591,10 @@ public:
     /* 20e */ u8 mSlotIndex;
 };
 
-class UnkStruct_0212da50 : public PopupMenu {
+class EntryScreenPopupMenu : public PopupMenu {
 public:
-    UnkStruct_0212da50();
-    virtual ~UnkStruct_0212da50();
+    EntryScreenPopupMenu();
+    virtual ~EntryScreenPopupMenu();
     virtual void SaveScreenState();
     virtual s32 TryRestoreScreenState(s32 a);
     virtual void PrintMainScreenMessage(s32 a);
@@ -712,6 +712,7 @@ public:
 
 void ResetVramAllocators(void);
 
+#define TALLY_SCREEN_STATE_WAIT_FADE_CLEAR 0
 #define TALLY_SCREEN_STATE_SLIDE_TO_CENTER 1
 #define TALLY_SCREEN_STATE_COUNT_DOWN_THEN_SHOW_REMAINING 2
 #define TALLY_SCREEN_STATE_COUNT_DOWN_THEN_ADD_REMAINING 3
@@ -719,15 +720,20 @@ void ResetVramAllocators(void);
 #define TALLY_SCREEN_STATE_SLIDE_OUT_LEFT 5
 #define TALLY_SCREEN_STATE_RANK_BY_SCORE 6
 #define TALLY_SCREEN_STATE_ADVANCE_REORDER 7
+#define TALLY_SCREEN_STATE_SLIDE_TO_ORDER_COLUMN 8
 #define TALLY_SCREEN_STATE_PRESS_THEN_MOVE_BUTTONS 9
 #define TALLY_SCREEN_STATE_FADE_OUT 10
 #define TALLY_SCREEN_STATE_FADE_IN 11
 #define TALLY_SCREEN_STATE_UNTIL_FADE_CLEAR 12
 #define TALLY_SCREEN_STATE_RESET_FOR_RANK_DISPLAY 13
 #define TALLY_SCREEN_STATE_COUNT_DOWN_THEN_START_JINGLE 14
+#define TALLY_SCREEN_STATE_TAKE_PRESS 15
 #define TALLY_SCREEN_STEP_SLIDE_OUT_LEFT 0
+#define TALLY_SCREEN_STEP_COUNT_DOWN_THEN_MOVE_BANNER 1
 #define TALLY_SCREEN_STEP_MOVE_BANNER 2
+#define TALLY_SCREEN_STEP_COUNT_DOWN_THEN_SLIDE_IN_FROM_RIGHT 3
 #define TALLY_SCREEN_STEP_SLIDE_IN_FROM_RIGHT 4
+#define TALLY_SCREEN_STEP_DONE 5
 
 class TallyScreen : public UnkStruct_0203d2d0 {
 public:
@@ -757,10 +763,13 @@ public:
     /* 3dc */ ExitButton mExitButton;
     /* 424 */ UnkStruct_02023180 mEmitterManagers;
     /* c18 */ MtxFx22 mBackgroundMatrix;
+// Set to 0 for each player index in TryInitOnCreate; never read.
     /* c28 */ u8 mUnk_c28[4];
     /* c2c */ u8 pad_c2c[0x8];
+// Set from mUnk_c3c in LoadBackground; never read.
     /* c34 */ s32 mUnk_c34;
     /* c38 */ s32 mFixedY;
+// Set to 0 in LoadBackground and copied to mUnk_c34; no other read.
     /* c3c */ s32 mUnk_c3c;
     /* c40 */ s32 mTargetFixedY;
     /* c44 */ s32 mFixedYPerCall;
@@ -783,6 +792,7 @@ public:
     /* c73 */ u8 mIndex;
     /* c74 */ u8 mTopTieCount;
     /* c75 */ u8 mLowerTableRow;
+// Set in TryInitOnCreate to the highest group code when it is 1 or 2, otherwise to 3; never read.
     /* c76 */ u8 mUnk_c76;
     /* c77 */ u8 mStep;
     /* c78 */ u8 mBannerKind;
@@ -792,8 +802,11 @@ public:
     /* c7c */ u8 mChoiceIndex;
     /* c7d */ u8 pad_c7d[0xc];
     /* c89 */ u8 mIndices[4];
+// Set to 0 for each player index in TryInitOnCreate; never read.
     /* c8d */ u8 mUnk_c8d[4];
+// Set to 0x80 at the player of each mIndices entry in TryInitOnCreate; never read.
     /* c91 */ u8 mUnk_c91[4];
+    // Set at the player of each mIndices entry in TryInitOnCreate from the player count and the loop index; never read.
     /* c95 */ u8 mUnk_c95[4];
     /* c99 */ u8 pad_c99[0xb];
 };
@@ -814,7 +827,7 @@ public:
     virtual s32 AdvanceOnExecute();
     virtual s32 DrawObject();
 
-    /* 64 */ UnkStruct_0212da50 mPopupMenu;
+    /* 64 */ EntryScreenPopupMenu mPopupMenu;
     /* 278 */ PlayerRow mPlayerRows[4];
     /* 3b8 */ EntryButton mEntryButtons[5];
     /* 548 */ RoundCountButton mIncreaseButton;
@@ -1028,11 +1041,11 @@ public:
     virtual void RequestEntryScene(s32 a);
 };
 
-extern u8 data_ov130_02138e2c[];
-extern u8 data_ov130_02138e30[];
-extern u8 data_ov130_02138e34[];
-extern u8 data_ov130_02138e38[];
-extern s16 data_ov130_02138e40[];
+extern u8 gLevelAdjustButtonImageIndices[];
+extern u8 gNumberAdjustButtonColumns[];
+extern u8 gNumberAdjustButtonImageIndices[];
+extern u8 gProceedButtonImageIndices[];
+extern s16 gLevelAdjustButtonColumns[];
 
 extern const s32 gEntryCellRecordsByteSize;
 
@@ -1164,9 +1177,9 @@ extern s16 gStartButtonPosX[];
 
 extern u8 gSlotButtonRowByCount[][4];
 
-extern u8 data_ov130_02138b40[];
+extern u8 gContinueButtonImageIndices[];
 
-extern u8 data_ov130_02138b44[];
+extern u8 gExitButtonImageIndices[];
 
 extern u8 gOffsetY[];
 
@@ -1188,13 +1201,13 @@ extern s32 data_ov130_0213ac68[4];
 
 void SetMenuLevel(u32 a);
 
-extern u8 data_ov130_02138c10[];
+extern u8 gRoundCountButtonImageIndices[];
 
-extern u8 data_ov130_02138c14[];
+extern u8 gRoundCountButtonColumns[];
 
-extern u8 data_ov130_02138c18[];
+extern u8 gEntryButtonRows[];
 
-extern u8 data_ov130_02138c28[];
+extern u8 gEntryButtonImageIndices[];
 
 extern u8 gCursorImageSequence[];
 
@@ -1204,7 +1217,7 @@ extern u8 gCursorCellPosX[];
 
 extern u16 gObjectIdByEntryAndCell[];
 
-extern u8 data_ov130_0213acac[8];
+extern u8 gCellUsedFlags[8];
 
 extern const u32 gPaletteFileIdByEntry[4];
 
@@ -1261,9 +1274,9 @@ s32 GetStoredEntryIndex(void);
 
 void SetStoredEntryIndex(s32 a);
 
-extern u8 data_ov130_02138e3c[];
+extern u8 gCountColumnPosXByOrderIndex[];
 
-extern u8 data_ov130_02138f0c[];
+extern u8 gRemainingCountTable[];
 
 extern u8 gHubButtonRows[];
 

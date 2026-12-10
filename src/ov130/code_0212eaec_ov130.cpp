@@ -278,7 +278,7 @@ s32 RouletteScreen::AdvanceOnExecute() {
                 if (mCursorIndex == 255) {
                     mCursorIndex = lastCellIndex;
                 }
-                usedFlagPtr = &data_ov130_0213acac[mCursorIndex];
+                usedFlagPtr = &gCellUsedFlags[mCursorIndex];
                 switch (*usedFlagPtr) {
                     case 0:
                         *usedFlagPtr = 1;

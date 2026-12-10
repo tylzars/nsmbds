@@ -1240,7 +1240,7 @@ _ZN18UnkStruct_020f796817ResetForStartCodeEi kind:function(arm,size=0x3c) addr:0
 _ZN18UnkStruct_020f796810DrawObjectEv kind:function(arm,size=0x34) addr:0x020fab68
 _ZN18UnkStruct_020f796816AdvanceOnExecuteEv kind:function(arm,size=0x54) addr:0x020fab9c
 _ZN18UnkStruct_020f796815TryInitOnCreateEv kind:function(arm,size=0x68c) addr:0x020fabf0
-_Z19func_ov128_020fb27cv kind:function(arm,size=0x2c) addr:0x020fb27c
+_Z16CreateClimbScenev kind:function(arm,size=0x2c) addr:0x020fb27c
 gMaxByDigitCount kind:data(word[7]) addr:0x020fb2a8
 data_ov128_020fb2c4 kind:data(byte[5]) addr:0x020fb2c4
 gRemovalTimerLength kind:data(any) addr:0x020fb2cc
@@ -1997,7 +1997,7 @@ gCrashImageFrameCounts kind:data(any) addr:0x02100b18
 @3378 kind:data(any) addr:0x02100b38 local
 @3336 kind:data(any) addr:0x02100b40 local
 @3330 kind:data(any) addr:0x02100b48 local
-data_ov128_02100b50 kind:data(any) addr:0x02100b50
+gClimbSceneArchiveSlots kind:data(any) addr:0x02100b50
 @3366 kind:data(any) addr:0x02100b58 local
 @3312 kind:data(any) addr:0x02100b60 local
 @3342 kind:data(any) addr:0x02100b68 local
@@ -2016,7 +2016,7 @@ gHurtImages kind:data(any) addr:0x02100bc8
 gHurtImageFrameCounts kind:data(any) addr:0x02100bd4
 gFollowerTargetXByCount kind:data(any) addr:0x02100be0
 gFollowerTargetYByCount kind:data(any) addr:0x02100bf0
-data_ov128_02100c00 kind:data(any) addr:0x02100c00
+gClimbSceneRecord kind:data(any) addr:0x02100c00
 gPlayerSequenceImages kind:data(any) addr:0x02100c14
 gPlayerSequenceFrameCounts kind:data(any) addr:0x02100c34
 _ZTV18UnkStruct_020f7968 kind:data(word[40]) addr:0x02100c54

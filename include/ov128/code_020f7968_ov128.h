@@ -4,9 +4,9 @@
 
 struct Unk0201f3a4B;
 
-extern Unk0201f3a4B data_ov128_02100c00;
+extern Unk0201f3a4B gClimbSceneRecord;
 
-extern s32 data_ov128_02100b50[2];
+extern s32 gClimbSceneArchiveSlots[2];
 extern u8 gFlyImageFrameCounts[4];
 extern u8 gFlyImages[4];
 extern u8 gFallImageFrameCounts[4];
