@@ -236,7 +236,7 @@ static inline void func_ov129_020c1ed0_inline(Vector *minuend, const Vec3 &subtr
     VEC_Subtract(minuend, &subtrahend, minuend);
 }
 
-static inline s32 func_ov129_020c1ed0_dot(Vector *firstVec, const Vec3 &secondVec) {
+static inline s32 ComputeDotProduct(Vector *firstVec, const Vec3 &secondVec) {
     return VEC_DotProduct(firstVec, &secondVec);
 }
 
@@ -442,7 +442,7 @@ void MultiRibbonCharacter::StartImpulseMove() {
     }
     Vector *crossDirectionPtr = &mCrossDirection;
     Vector contactVector(*crossDirectionPtr);
-    s32 velocityAlongContact = func_ov129_020c1ed0_dot(&mVelocity, contactVector);
+    s32 velocityAlongContact = ComputeDotProduct(&mVelocity, contactVector);
     {
         Vector removedPart = contactVector.ComputeMultiplied((s32) (((s64) velocityAlongContact * 4608 + 0x800) >> 12));
         func_ov129_020c1ed0_inline(&mVelocity, removedPart);
@@ -554,7 +554,7 @@ void MultiRibbonCharacter::StartImpulseMoveWithEmitters() {
     }
     Vector *crossDirectionPtr = &mCrossDirection;
     Vector contactVector(*crossDirectionPtr);
-    s32 velocityAlongContact = func_ov129_020c1ed0_dot(&mVelocity, contactVector);
+    s32 velocityAlongContact = ComputeDotProduct(&mVelocity, contactVector);
     {
         Vector removedPart = contactVector.ComputeMultiplied((s32) (((s64) velocityAlongContact * 5120 + 0x800) >> 12));
         func_ov129_020c1ed0_inline(&mVelocity, removedPart);

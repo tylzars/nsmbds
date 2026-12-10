@@ -308,7 +308,7 @@ BOOL TryStartParentEntry(void) {
         t = bootInfo->mBootType == BOOT_INFO_BOOT_TYPE_MULTIBOOT_CHILD;
         MI_CpuCopy8((t ? bootInfo->mParentBssDesc : NULL) + 4, gParentId, sizeof(gParentId));
     }
-    if (func_020471a0(gSessionGgid, gParentId) != 0) {
+    if (TryStartParentScan(gSessionGgid, gParentId) != 0) {
         ResetConnectionAndParticipants(FALSE);
         StartConnectionState(4);
         if (gIsMultiBootOrFakeScan != 0) {

@@ -14,8 +14,8 @@ public:
     virtual BOOL IsFadeClear();
     virtual BOOL IsFaded();
     virtual s32 func_ov001_020cd038();
-    virtual void func_ov001_020cd034();
-    virtual void func_ov001_020cd030();
+    virtual void NopSetFaded();
+    virtual void NopSetFadeClear();
 
     /* 04 */ s32 mState;
 };

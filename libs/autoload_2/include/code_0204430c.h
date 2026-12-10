@@ -67,7 +67,7 @@ void NopInitDisplay(void);
 u16 GetInputDown(void);
 void InitTouch(void);
 void ComputeTouch(Unk02044444 *a);
-ReferenceCountedFile *func_02044430(ReferenceCountedFile *a);
+ReferenceCountedFile *SetFileIdGlobal(ReferenceCountedFile *a);
 void func_02044418(ReferenceCountedFile *a, u16 b);
 void *func_020443d4(ReferenceCountedFile *a);
 void func_020443a8(ReferenceCountedFile *a);

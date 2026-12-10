@@ -70,4 +70,4 @@ Process *CreateObjectOrNullIfEndRequested(u32 objectId, u32 objectArgument, u32 
     return rootProcess;
 }
 
-void func_02013164(void) {}
+void NopAfterLoadFonts(void) {}

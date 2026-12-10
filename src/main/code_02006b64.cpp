@@ -927,7 +927,7 @@ void InitGlobalDefaults(void) {
     gCountedRandomAdvanceCount = 0;
     gSwapBuffersBit0 = 0;
     gSwapBuffersBit1 = 0;
-    func_0200e50c();
+    NopBeforeSetWrapPositionFunc();
     gFadeInBlendPlane1 = 1;
     gFadeInBlendPlane2 = 62;
     gFadeInBlendEv1 = 16;

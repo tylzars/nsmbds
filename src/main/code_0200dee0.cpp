@@ -117,9 +117,9 @@ EndHook::~EndHook() {}
 
 void EndHook::NotifyEndFadeRequestCleared() {}
 
-void func_0200e50c(void) {}
+void NopBeforeSetWrapPositionFunc(void) {}
 
-void func_0200e508(void) {}
+void NopAfterInitGlobalDefaults(void) {}
 
 s32 GetOverlayIdForHighKind(s32 kindNumber) {
     if (func_0202334c(kindNumber) != 0) {

@@ -66,7 +66,7 @@ void *func_ov130_02124a5c(void *a, u32 b) {
 }
 
 ReferenceCountedFile *func_ov130_02124a48(ReferenceCountedFile *referenceCountedFile) {
-    func_02044430(referenceCountedFile);
+    SetFileIdGlobal(referenceCountedFile);
     return referenceCountedFile;
 }
 
@@ -89,7 +89,7 @@ void *func_ov130_021249ec(void *a, u32 b) {
 }
 
 ReferenceCountedFile *func_ov130_021249d8(ReferenceCountedFile *referenceCountedFile) {
-    func_02044430(referenceCountedFile);
+    SetFileIdGlobal(referenceCountedFile);
     return referenceCountedFile;
 }
 

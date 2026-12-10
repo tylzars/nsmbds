@@ -40,9 +40,9 @@ s32 NoLevelFade::func_ov001_020cd038() {
     return 0;
 }
 
-void NoLevelFade::func_ov001_020cd034() {}
+void NoLevelFade::NopSetFaded() {}
 
-void NoLevelFade::func_ov001_020cd030() {}
+void NoLevelFade::NopSetFadeClear() {}
 
 u8 gSecondStartupThreadDone;
 

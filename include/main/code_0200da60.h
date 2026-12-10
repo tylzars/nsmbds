@@ -31,7 +31,7 @@ extern void (*gReleaseKindOverlaysHook)(s32 a);
 extern "C" {
 void BuildAndUploadOam(void);
 void ResetOamBuffers(void);
-void func_0200e50c(void);
+void NopBeforeSetWrapPositionFunc(void);
 }
 void RefreshZoomAndFourMatrices(void);
 void LoadOrReleaseOverlaysByRowValues(u8 *rowSelections, s32 shouldLoad);
@@ -44,7 +44,7 @@ void DecrementOverlayCountUnlessNone(s32 overlayId);
 BOOL TryLoadOverlayUnlessNone(s32 overlayId);
 s32 GetOverlayIdForLowKind(s32 kindNumber);
 s32 GetOverlayIdForHighKind(s32 kindNumber);
-void func_0200e508(void);
+void NopAfterInitGlobalDefaults(void);
 void UpdateEndFadeRequest(void);
 void ClearEndFadeRequestAndNotifyHook(void);
 BOOL func_0200e660(s32 a);

@@ -33,7 +33,7 @@ extern s32 gWorldMapCreationValue;
 extern u32 data_02085acc;
 
 extern "C" {
-void func_0200e50c(void);
+void NopBeforeSetWrapPositionFunc(void);
 void BuildAndUploadOam(void);
 void ResetOamBuffers(void);
 void DC_StoreAll(void);

@@ -2980,7 +2980,7 @@ void AddScannedParentDescription(Unk0208c0c0 *a) {
     }
 }
 
-u32 func_020471a0(u32 a, u8 *b) {
+u32 TryStartParentScan(u32 a, u8 *b) {
     u64 t;
 
     if (data_0208b7dc != 0) {

@@ -352,7 +352,7 @@ void ComputeTouch(Unk02044444 *a) {
     *(Unk02044444A *) a = *(Unk02044444A *) &gTouch;
 }
 
-ReferenceCountedFile *func_02044430(ReferenceCountedFile *a) {
+ReferenceCountedFile *SetFileIdGlobal(ReferenceCountedFile *a) {
     data_0208b694 = a->mId;
     return a;
 }

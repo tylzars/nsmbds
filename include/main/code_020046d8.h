@@ -22,7 +22,7 @@ s32 PM_SetLCDPower(u32 a);
 class Vector;
 void UpdateSoundRequest(void);
 void SetupKindOverlayHooks(void);
-void func_0200e508(void);
+void NopAfterInitGlobalDefaults(void);
 void UpdateTouchRecords(void);
 void ResetOamBuffersWrapper(void);
 u32 CreateMainLoopRequestedObject(void);

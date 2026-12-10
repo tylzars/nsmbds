@@ -150,7 +150,7 @@ void func_02004f3c(void) {
     CreateProcessHeap(0x38000, NULL);
     InitSlotInput();
     InitGlobalDefaults();
-    func_0200e508();
+    NopAfterInitGlobalDefaults();
     InitDisplay();
     if (isMultiBootChild != 0) {
         InitSoundArchiveOnMemory();
@@ -170,7 +170,7 @@ void func_02004f3c(void) {
     SetupKindOverlayHooks();
     reg_GX_POWCNT |= 0x8000;
     LoadFontsAndResetTextSources();
-    func_02013164();
+    NopAfterLoadFonts();
     NopAfterSystemInit();
 }
 
