@@ -52,6 +52,11 @@ public:
     BOOL AdvanceOhCryFallThankYouAndKiss(s32 argument);
     BOOL AdvanceOhCryThenFlipSign(s32 argument);
     BOOL SetCurrentFunc(PeachAndSignFn newFunc, s32 funcArgument);
+    PeachAndSignFn KissFromOtherWorldEven();
+    PeachAndSignFn OhCryFromOtherWorldOdd();
+    PeachAndSignFn KissFromSignWorldEven();
+    PeachAndSignFn OhCryFromSignWorldOdd();
+    PeachAndSignFn FlipSignFromSignWorldRequested();
 
     /* 3f4 */ ModelRenderAnimation mPeachNsbmdAndNsbca;
     /* 49c */ ModelRender mW3SignOrW6SignNsbmd;

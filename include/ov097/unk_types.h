@@ -88,6 +88,8 @@ public:
     void Reset();
     void AdvanceRiseAndFall();
     void NopHandler();
+    Unk0218629cFn RiseAndFallFromStartRise();
+    Unk0218629cFn NopFromReset();
 
     /* 00 */ Unk0218629cFn mUnk_00;
     /* 08 */ s32 mCenterX;

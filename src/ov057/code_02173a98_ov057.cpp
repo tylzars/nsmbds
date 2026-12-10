@@ -25,17 +25,7 @@ static inline BOOL func_ov000_02098a10_inline(SlotPlayer *slotPlayer) {
 
 inline Vector::Vector() {}
 
-static inline WanwanFn GetPatrolFunc();
-static inline WanwanFn func_ov057_021756b8_inline();
-static inline WanwanFn func_ov057_02175700_inline();
-static inline WanwanFn func_ov057_021756f8_inline();
-static inline WanwanFn GetPatrolAfterLungeFunc();
-static inline WanwanFn func_ov057_021756b0_inline();
 static inline void func_ov057_0217501c_inline1(Wanwan *wanwanObject);
-static inline WanwanFn func_ov057_021756e8_inline();
-static inline WanwanFn func_ov057_02175728_inline();
-static inline WanwanFn GetLungeFunc();
-static inline WanwanChainFn func_ov057_02175738_inline();
 
 static inline void func_ov057_0217501c_inline2(Wanwan *wanwanObject) {
     if (wanwanObject->mCurrentFunc == &Wanwan::AdvanceFlyApart) {
@@ -44,29 +34,12 @@ static inline void func_ov057_0217501c_inline2(Wanwan *wanwanObject) {
     wanwanObject->RequestEnd();
 }
 
-static inline WanwanFn func_ov057_02175748_inline() {
-    return &Wanwan::AdvancePatrol;
-}
-
-static inline WanwanFn GetFaceTargetFunc() {
-    return &Wanwan::AdvanceFaceTarget;
-}
-
-static inline WanwanFn func_ov057_02175740_inline() {
-    return &Wanwan::AdvanceFaceTarget;
-}
-
-static inline WanwanFn func_ov057_021756d8_inline() {
-    return &Wanwan::AdvanceFaceTarget;
-}
-
-static inline WanwanFn func_ov057_02175730_inline() {
-    return &Wanwan::AdvanceFlyApart;
-}
-
-static inline WanwanChainFn GetHangFunc() {
-    return &WanwanChain::AdvanceHang;
-}
+inline WanwanFn Wanwan::PatrolFromPostLungeRight() { return &Wanwan::AdvancePatrol; }
+inline WanwanFn Wanwan::FaceTargetFromPostLungeLeft() { return &Wanwan::AdvanceFaceTarget; }
+inline WanwanFn Wanwan::FaceTargetFromPostLungeRight() { return &Wanwan::AdvanceFaceTarget; }
+inline WanwanFn Wanwan::FaceTargetFromPatrolLeft() { return &Wanwan::AdvanceFaceTarget; }
+inline WanwanFn Wanwan::FlyApartFromPowerThree() { return &Wanwan::AdvanceFlyApart; }
+inline WanwanChainFn Wanwan::GetHangFunc() { return &WanwanChain::AdvanceHang; }
 
 ChainLink::ChainLink() {}
 
@@ -153,7 +126,7 @@ void Process::StartMovingAwayFromAnchor() {
     v1->mTargetVelocity.x = awayVelocityX;
     v1->mTargetVelocity.y = -0x8000;
     v1->mTargetVelocity.z = 0;
-    v1->SetCurrentFunc(func_ov057_021756b8_inline(), 0);
+    v1->SetCurrentFunc(v1->MoveAwayFromAnchorStart(), 0);
 }
 
 void Process::RequestEndUnlessFlying() {
@@ -299,7 +272,7 @@ BOOL Wanwan::AdvancePatrol(s32 argument) {
                             angleWhenMovingLeft = 0x5800;
                         }
                         mAngleToSlotObject = angleWhenMovingLeft;
-                        SetCurrentFunc(func_ov057_021756d8_inline(), 0);
+                        SetCurrentFunc(FaceTargetFromPatrolLeft(), 0);
                     } else {
                         mFacing = 0;
                         if (mVelocity.x < 0) {
@@ -321,7 +294,7 @@ BOOL Wanwan::AdvancePatrol(s32 argument) {
                             angleWhenMovingRight = 0x2800;
                         }
                         mAngleToSlotObject = angleWhenMovingRight;
-                        SetCurrentFunc(func_ov057_021756f8_inline(), 0);
+                        SetCurrentFunc(FaceTargetFromPatrolRight(), 0);
                     } else {
                         mFacing = 1;
                         if (mVelocity.x > 0) {
@@ -376,7 +349,7 @@ BOOL Wanwan::AdvanceFaceTarget(s32 argument) {
                 if (mLandingsRemaining != 0) {
                     mVelocity.y = 0xa00;
                 } else {
-                    SetCurrentFunc(GetLungeFunc(), 0);
+                    SetCurrentFunc(LungeFromFaceTarget(), 0);
                 }
             } else {
                 mVelocity.y = 0xa00;
@@ -391,7 +364,7 @@ BOOL Wanwan::AdvanceLunge(s32 argument) {
     s32 distanceSquared;
     if (currentStep == 0) {
         mCurrentFuncStep = currentStep + 1;
-        mChain.mHandlerFunc = func_ov057_02175738_inline();
+        mChain.mHandlerFunc = GetStretchToAnchorFunc();
         mWanwanNsbmdAndNsbca.StartAnimation(1, 0, 0x800, 0);
         s32 angleIndex = mAngleToSlotObject >> 4;
         s32 lungeStepHorizontal = data_02080304[angleIndex * 2 + 1] << 3;
@@ -438,7 +411,7 @@ BOOL Wanwan::AdvanceLunge(s32 argument) {
         mLungeFrames = mLungeFrames + 1;
         if (mLungeFrames >= 0x80) {
             mLandingsRemaining = 4;
-            SetCurrentFunc(GetPatrolAfterLungeFunc(), 0);
+            SetCurrentFunc(PostLungeFromLunge(), 0);
         }
     }
     return TRUE;
@@ -509,13 +482,13 @@ BOOL Wanwan::AdvancePatrolAfterLunge(s32 argument) {
                         if (angleWhenMovingLeft <= 0x4000) {
                             mFacing = 0;
                             mHasChosenDirection = 1;
-                            SetCurrentFunc(func_ov057_02175700_inline(), 0);
+                            SetCurrentFunc(PatrolFromPostLungeLeft(), 0);
                         } else {
                             if (angleWhenMovingLeft < 0x5800) {
                                 angleWhenMovingLeft = 0x5800;
                             }
                             mAngleToSlotObject = angleWhenMovingLeft;
-                            SetCurrentFunc(GetFaceTargetFunc(), 0);
+                            SetCurrentFunc(FaceTargetFromPostLungeLeft(), 0);
                         }
                     } else {
                         mVelocity.y = 0x2000;
@@ -526,13 +499,13 @@ BOOL Wanwan::AdvancePatrolAfterLunge(s32 argument) {
                         if (angleWhenMovingRight >= 0x4000) {
                             mFacing = 1;
                             mHasChosenDirection = 1;
-                            SetCurrentFunc(func_ov057_02175748_inline(), 0);
+                            SetCurrentFunc(PatrolFromPostLungeRight(), 0);
                         } else {
                             if (angleWhenMovingRight > 0x2800) {
                                 angleWhenMovingRight = 0x2800;
                             }
                             mAngleToSlotObject = angleWhenMovingRight;
-                            SetCurrentFunc(func_ov057_02175740_inline(), 0);
+                            SetCurrentFunc(FaceTargetFromPostLungeRight(), 0);
                         }
                     } else {
                         mVelocity.y = 0x2000;
@@ -654,7 +627,7 @@ s32 Wanwan::TryInitOnCreate() {
     mLandingsRemaining = 0;
     mHasLandedOnce = 0;
     mHasChosenDirection = 0;
-    SetCurrentFunc(GetPatrolFunc(), 0);
+    SetCurrentFunc(PatrolFromInit(), 0);
     return TRUE;
 }
 
@@ -678,25 +651,11 @@ BOOL Wanwan::AdvanceNormalState() {
     return TRUE;
 }
 
-static inline WanwanFn GetPatrolFunc() {
-    return &Wanwan::AdvancePatrol;
-}
-
-static inline WanwanFn func_ov057_021756b8_inline() {
-    return &Wanwan::AdvanceMoveAwayFromAnchor;
-}
-
-static inline WanwanFn func_ov057_02175700_inline() {
-    return &Wanwan::AdvancePatrol;
-}
-
-static inline WanwanFn func_ov057_021756f8_inline() {
-    return &Wanwan::AdvanceFaceTarget;
-}
-
-static inline WanwanFn GetPatrolAfterLungeFunc() {
-    return &Wanwan::AdvancePatrolAfterLunge;
-}
+inline WanwanFn Wanwan::PatrolFromInit() { return &Wanwan::AdvancePatrol; }
+inline WanwanFn Wanwan::MoveAwayFromAnchorStart() { return &Wanwan::AdvanceMoveAwayFromAnchor; }
+inline WanwanFn Wanwan::PatrolFromPostLungeLeft() { return &Wanwan::AdvancePatrol; }
+inline WanwanFn Wanwan::FaceTargetFromPatrolRight() { return &Wanwan::AdvanceFaceTarget; }
+inline WanwanFn Wanwan::PostLungeFromLunge() { return &Wanwan::AdvancePatrolAfterLunge; }
 
 s32 Wanwan::DrawObject() {
     RefreshDrawScale();
@@ -729,25 +688,25 @@ void Wanwan::ResolveContactWithPlayer(Collider *a, ReactiveObject *reactiveObjec
 void Wanwan::ReactToEnemyContact() {
     ReactiveObject::ReactToEnemyContact();
     mBehaviorState = 0;
-    SetCurrentFunc(func_ov057_021756e8_inline(), 0);
+    SetCurrentFunc(FlyApartFromEnemyContact(), 0);
 }
 
 void Wanwan::ReactToPlayerAttack() {
     ReactiveObject::ReactToPlayerAttack();
     mBehaviorState = 0;
-    SetCurrentFunc(func_ov057_02175728_inline(), 0);
+    SetCurrentFunc(FlyApartFromPlayerAttack(), 0);
 }
 
 void Wanwan::ReactToBlueShellSlide() {
     ReactiveObject::ReactToBlueShellSlide();
     mBehaviorState = 0;
-    SetCurrentFunc(func_ov057_021756b0_inline(), 0);
+    SetCurrentFunc(FlyApartFromBlueShellSlide(), 0);
 }
 
 void Wanwan::ReactToPowerThreeContact() {
     ReactiveObject::ReactToPowerThreeContact();
     mBehaviorState = 0;
-    SetCurrentFunc(func_ov057_02175730_inline(), 0);
+    SetCurrentFunc(FlyApartFromPowerThree(), 0);
 }
 
 ChainLink::~ChainLink() {}
@@ -766,9 +725,7 @@ const s32 gWanwanAccelerationXByFacing[2] = {0x20, -0x20};
 const s32 gWanwanMaxVelocityXByFacing[2] = {0x999, -0x999};
 const ColliderParams gWanwanColliderParams = {0, 0, 0xc000, 0xc000, 5, 0, 0x91, 0x400, 0, ResolveEnemyOrPlayerContact};
 
-static inline WanwanFn func_ov057_021756b0_inline() {
-    return &Wanwan::AdvanceFlyApart;
-}
+inline WanwanFn Wanwan::FlyApartFromBlueShellSlide() { return &Wanwan::AdvanceFlyApart; }
 
 static inline void func_ov057_0217501c_inline1(Wanwan *wanwanObject) {
     if (wanwanObject->mCurrentFunc == &Wanwan::AdvanceMoveAwayFromAnchor) {
@@ -777,18 +734,8 @@ static inline void func_ov057_0217501c_inline1(Wanwan *wanwanObject) {
     func_ov057_0217501c_inline2(wanwanObject);
 }
 
-static inline WanwanFn func_ov057_021756e8_inline() {
-    return &Wanwan::AdvanceFlyApart;
-}
+inline WanwanFn Wanwan::FlyApartFromEnemyContact() { return &Wanwan::AdvanceFlyApart; }
+inline WanwanFn Wanwan::FlyApartFromPlayerAttack() { return &Wanwan::AdvanceFlyApart; }
+inline WanwanFn Wanwan::LungeFromFaceTarget() { return &Wanwan::AdvanceLunge; }
+inline WanwanChainFn Wanwan::GetStretchToAnchorFunc() { return &WanwanChain::AdvanceStretchToAnchor; }
 
-static inline WanwanFn func_ov057_02175728_inline() {
-    return &Wanwan::AdvanceFlyApart;
-}
-
-static inline WanwanFn GetLungeFunc() {
-    return &Wanwan::AdvanceLunge;
-}
-
-static inline WanwanChainFn func_ov057_02175738_inline() {
-    return &WanwanChain::AdvanceStretchToAnchor;
-}

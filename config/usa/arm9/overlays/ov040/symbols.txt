@@ -85,11 +85,11 @@ __sinit_code_02144e80_ov040.cpp kind:function(arm,size=0x68) addr:0x02146654 loc
 @4178 kind:data(any) addr:0x02146718 local
 gKindRecord114 kind:data(any) addr:0x02146720
 _ZTV18UnkStruct_02146734 kind:data(word[71]) addr:0x0214672c
-@3573 kind:data(any) addr:0x02146848 local
-@3579 kind:data(any) addr:0x02146850 local
-@3597 kind:data(any) addr:0x02146858 local
-@3591 kind:data(any) addr:0x02146860 local
-@3585 kind:data(any) addr:0x02146868 local
+@3574 kind:data(any) addr:0x02146848 local
+@3581 kind:data(any) addr:0x02146850 local
+@3602 kind:data(any) addr:0x02146858 local
+@3595 kind:data(any) addr:0x02146860 local
+@3588 kind:data(any) addr:0x02146868 local
 gPeachAndSignRecord kind:data(any) addr:0x02146870
 @4105 kind:data(any) addr:0x02146990 local
 @3827 kind:data(any) addr:0x02146998 local

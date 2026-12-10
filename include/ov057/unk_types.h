@@ -40,6 +40,10 @@ public:
     void CreateWanwans(s32 count);
     void AdvanceCurrentFunc(s32 argument);
     BOOL SetCurrentFunc(WanwanAnchorFn newFunc, s32 argument);
+    WanwanAnchorFn SinkFromNormalPound();
+    WanwanAnchorFn GroundPoundedFromInit();
+    WanwanAnchorFn GroundPoundedFromSink();
+    WanwanAnchorFn SinkFromGiantPound();
 
     /* 3f4 */ Bounds mBounds;
     /* 460 */ WPileQuad mQuad;
@@ -66,6 +70,8 @@ public:
     void ResetToIdle();
     void AdvanceFall();
     void NopHandler();
+    Unk021730d8Fn GetLinkNopHandlerFunc();
+    Unk021730d8Fn GetFallFunc();
 
     /* 00 */ Unk021730d8Fn mHandlerFunc;
     /* 08 */ Vector mPos;
@@ -94,6 +100,10 @@ public:
     void ClampLinksHorizontal(Vector *headPos, s32 spacing);
     void UpdateLinksFall(Vector *headPos);
     BOOL TryInitModelRenderObject();
+    WanwanChainFn GetChainNopHandlerFunc();
+    WanwanChainFn GetWaveFunc();
+    WanwanChainFn GetStretchToAnchorFunc();
+    WanwanChainFn GetFollowTrailFunc();
 
     /* 000 */ WanwanChainFn mHandlerFunc;
     /* 008 */ Vector mAnchorPos;
@@ -143,6 +153,22 @@ public:
     BOOL AdvanceRotationToFacing();
     void AdvanceCurrentFunc(s32 funcArgument);
     BOOL SetCurrentFunc(WanwanFn newFunc, s32 funcArgument);
+    WanwanChainFn GetStretchToAnchorFunc();
+    WanwanFn LungeFromFaceTarget();
+    WanwanFn FlyApartFromPlayerAttack();
+    WanwanFn FlyApartFromEnemyContact();
+    WanwanFn FlyApartFromBlueShellSlide();
+    WanwanFn PostLungeFromLunge();
+    WanwanFn FaceTargetFromPatrolRight();
+    WanwanFn PatrolFromPostLungeLeft();
+    WanwanFn MoveAwayFromAnchorStart();
+    WanwanFn PatrolFromInit();
+    WanwanChainFn GetHangFunc();
+    WanwanFn FlyApartFromPowerThree();
+    WanwanFn FaceTargetFromPatrolLeft();
+    WanwanFn FaceTargetFromPostLungeRight();
+    WanwanFn FaceTargetFromPostLungeLeft();
+    WanwanFn PatrolFromPostLungeRight();
 
     /* 3f4 */ WanwanChain mChain;
     /* 7c4 */ WanwanFn mCurrentFunc;

@@ -11,13 +11,8 @@ static inline BOOL func_ov097_0218629c_inline(HeightBump *heightBump, s32 bumpCo
     return hasNopHandler;
 }
 
-static inline Unk0218629cFn func_ov097_02188950_inline() {
-    return &HeightBump::NopHandler;
-}
-
-static inline Unk0218629cFn func_ov097_02188960_inline() {
-    return &HeightBump::AdvanceRiseAndFall;
-}
+inline Unk0218629cFn HeightBump::NopFromReset() { return &HeightBump::NopHandler; }
+inline Unk0218629cFn HeightBump::RiseAndFallFromStartRise() { return &HeightBump::AdvanceRiseAndFall; }
 
 void HeightBump::NopHandler() {}
 
@@ -34,12 +29,12 @@ void HeightBump::AdvanceRiseAndFall() {
 
 void HeightBump::Reset() {
     mHeight = 0;
-    mUnk_00 = func_ov097_02188950_inline();
+    mUnk_00 = NopFromReset();
 }
 
 void HeightBump::StartRise() {
     mRiseSpeed = 0x1000;
-    mUnk_00 = func_ov097_02188960_inline();
+    mUnk_00 = RiseAndFallFromStartRise();
 }
 
 void HeightBump::Init(s32 bumpColumn) {

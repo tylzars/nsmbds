@@ -19,25 +19,13 @@
 #include "code_02044cc8.h"
 #include "ov000/code_020a12dc.h"
 
-static inline PeachAndSignFn func_ov040_02143b94_inline3() {
+inline PeachAndSignFn PeachAndSign::FlipSignFromSignWorldRequested() {
     return &PeachAndSign::AdvanceFlipSignAfterRequest;
 }
-
-static inline PeachAndSignFn func_ov040_02143b94_inline5() {
-    return &PeachAndSign::AdvanceOhCryFallThankYouAndKiss;
-}
-
-static inline PeachAndSignFn func_ov040_02143b94_inline4() {
-    return &PeachAndSign::AdvanceOhCryThenFlipSign;
-}
-
-static inline PeachAndSignFn func_ov040_02143b94_inline1() {
-    return &PeachAndSign::AdvanceOhCryThenFlipSign;
-}
-
-static inline PeachAndSignFn func_ov040_02143b94_inline2() {
-    return &PeachAndSign::AdvanceOhCryFallThankYouAndKiss;
-}
+inline PeachAndSignFn PeachAndSign::KissFromOtherWorldEven() { return &PeachAndSign::AdvanceOhCryFallThankYouAndKiss; }
+inline PeachAndSignFn PeachAndSign::OhCryFromOtherWorldOdd() { return &PeachAndSign::AdvanceOhCryThenFlipSign; }
+inline PeachAndSignFn PeachAndSign::OhCryFromSignWorldOdd() { return &PeachAndSign::AdvanceOhCryThenFlipSign; }
+inline PeachAndSignFn PeachAndSign::KissFromSignWorldEven() { return &PeachAndSign::AdvanceOhCryFallThankYouAndKiss; }
 
 inline Vector::Vector() {}
 
@@ -429,24 +417,24 @@ s32 PeachAndSign::TryInitOnCreate() {
     mAdvanceRequested = 0;
     mIsExecuteHoldSkipped = 1;
     mPendingReactions = 1;
-    mMainTileContact.SetBoundsFromObject(this, &gPeachAndSignBoundsRecord, NULL, NULL, NULL);
+    mMainTileContact.SetBoundsFromObject(this, &gPeachAndSignBoundsRecord, 0, 0, 0);
     if (gSaveCache.mWorldIndex == 1 || gSaveCache.mWorldIndex == 4) {
         if (IsNodeKindWorldFlagSet() == 0) {
             if ((mCreationParam & 1) != 0) {
-                SetCurrentFunc(func_ov040_02143b94_inline1(), 0);
+                SetCurrentFunc(OhCryFromSignWorldOdd(), 0);
             } else {
-                SetCurrentFunc(func_ov040_02143b94_inline2(), 0);
+                SetCurrentFunc(KissFromSignWorldEven(), 0);
             }
             mIsPeachShown = 1;
         } else {
-            SetCurrentFunc(func_ov040_02143b94_inline3(), 0);
+            SetCurrentFunc(FlipSignFromSignWorldRequested(), 0);
             mIsPeachShown = 0;
         }
     } else {
         if ((mCreationParam & 1) != 0) {
-            SetCurrentFunc(func_ov040_02143b94_inline4(), 0);
+            SetCurrentFunc(OhCryFromOtherWorldOdd(), 0);
         } else {
-            SetCurrentFunc(func_ov040_02143b94_inline5(), 0);
+            SetCurrentFunc(KissFromOtherWorldEven(), 0);
         }
         mIsPeachShown = 1;
     }

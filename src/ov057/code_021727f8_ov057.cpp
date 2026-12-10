@@ -12,21 +12,10 @@
 #include "code_01ff9010.h"
 #include "ov057/code_021727f8_ov057.h"
 
-static inline WanwanAnchorFn func_ov057_021727f8_inline1() {
-    return &WanwanAnchor::AdvanceSinkToTarget;
-}
-
-static inline WanwanAnchorFn func_ov057_021727f8_inline3() {
-    return &WanwanAnchor::AdvanceUntilGroundPounded;
-}
-
-static inline WanwanAnchorFn func_ov057_021727f8_inline4() {
-    return &WanwanAnchor::AdvanceUntilGroundPounded;
-}
-
-static inline WanwanAnchorFn func_ov057_021727f8_inline2() {
-    return &WanwanAnchor::AdvanceSinkToTarget;
-}
+inline WanwanAnchorFn WanwanAnchor::SinkFromGiantPound() { return &WanwanAnchor::AdvanceSinkToTarget; }
+inline WanwanAnchorFn WanwanAnchor::GroundPoundedFromSink() { return &WanwanAnchor::AdvanceUntilGroundPounded; }
+inline WanwanAnchorFn WanwanAnchor::GroundPoundedFromInit() { return &WanwanAnchor::AdvanceUntilGroundPounded; }
+inline WanwanAnchorFn WanwanAnchor::SinkFromNormalPound() { return &WanwanAnchor::AdvanceSinkToTarget; }
 
 inline Vector::Vector() {}
 
@@ -147,11 +136,11 @@ BOOL WanwanAnchor::AdvanceUntilGroundPounded(s32 argument) {
         if (poundLevel != 1) {
             if (poundLevel == 2) {
                 mIsGiantGroundPound = 1;
-                SetCurrentFunc(func_ov057_021727f8_inline1(), 0);
+                SetCurrentFunc(SinkFromGiantPound(), 0);
             }
         } else {
             mIsGiantGroundPound = 0;
-            SetCurrentFunc(func_ov057_021727f8_inline2(), 0);
+            SetCurrentFunc(SinkFromNormalPound(), 0);
         }
     }
     return TRUE;
@@ -187,7 +176,7 @@ BOOL WanwanAnchor::AdvanceSinkToTarget(s32 argument) {
             pointValue = pointValue | groundPoundCount;
             SetPointValue(mPos.x, mPos.y, pointValue);
             if (groundPoundCount < 3) {
-                SetCurrentFunc(func_ov057_021727f8_inline3(), 0);
+                SetCurrentFunc(GroundPoundedFromSink(), 0);
             } else {
                 mReleaseKind = 2;
                 for (s32 i = 0; i < 3; i++) {
@@ -233,7 +222,7 @@ s32 WanwanAnchor::TryInitOnCreate() {
     mBounds.InitWithBounds(this, -0x7000, startHeight, 0x6000, -0xf000, NULL, NULL, NULL, 0, 0, NULL);
     mBounds.AddToList();
     mCurrentFunc = 0;
-    SetCurrentFunc(func_ov057_021727f8_inline4(), 0);
+    SetCurrentFunc(GroundPoundedFromInit(), 0);
     return TRUE;
 }
 
