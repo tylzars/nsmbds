@@ -46,6 +46,7 @@
 #include "autoload_3/data_0208596c.h"
 #include "ov000/code_020a03ac.h"
 #include "ov000/code_020a12dc.h"
+#include "ov000/unk_types.h"
 
 static inline BOOL func_ov000_020a3310_inline(u8 a) {
     return a != 0 && a != 9 && a != 8;
@@ -1096,11 +1097,6 @@ struct Unk020a3a0c {
     u16 mUnk_06;
 };
 
-struct Unk020ca8f4 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ u8 mUnk_08[2];
-};
 u16 data_ov000_020c6cdc[2] = {0x21, 0x181};
 Unk020c6ddc data_ov000_020c6ddc[4] = {
     {0x600, 0x6a0, 0x38, 0x60}, {0x600, 0x6a0, 0x38, 0x60}, {0x600, 0x500, 0x2e, 0x60}, {0x600, 0x6a0, 0x2e, 0x60}};

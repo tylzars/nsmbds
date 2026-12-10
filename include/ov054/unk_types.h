@@ -21,13 +21,6 @@
 
 class SlotPlayer;
 
-typedef struct Unk020ca8f4 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ u8 mUnk_08[2];
-} Unk020ca8f4;
-extern Unk020ca8f4 data_ov000_020ca8f4;
-
 struct Ripple;
 typedef void (Ripple::*Unk0217199cFn)();
 
