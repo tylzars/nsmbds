@@ -52,7 +52,7 @@ gJugemDefeatedColliderParams kind:data(any) addr:0x021788cc
 gJugemPartBounds kind:data(any) addr:0x021788e8
 __sinit_code_021759a0_ov066.cpp kind:function(arm,size=0x24) addr:0x02178908 local
 .p__sinit_code_021759a0_ov066.cpp kind:data(word) addr:0x0217892c local
-@3293 kind:data(any) addr:0x02178940 local
+@3329 kind:data(any) addr:0x02178940 local
 gJugemCreatorRecord kind:data(any) addr:0x02178948 ambiguous
 @3519 kind:data(any) addr:0x02178a68 local
 @3549 kind:data(any) addr:0x02178a70 local

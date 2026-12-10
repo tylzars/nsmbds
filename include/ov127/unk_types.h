@@ -9,6 +9,7 @@
 #include "code_0206c648.h"
 #include "main/code_020247a8.h"
 #include "ov130/mgvs_sound_ids.h"
+#include "ov127/data_ov127.h"
 
 struct MtxFx43;
 struct MtxFx44;
@@ -177,14 +178,9 @@ extern Unk020b7260Fn gStyleAdvanceFuncs[16];
 extern Unk020b7260Fn gStyleStartFuncs[16];
 extern Unk020b7260Fn gStyleDrawFuncs[16];
 extern OamSourceEntry *gKindEntryLists[];
-extern OamSourceEntry *data_ov127_020b2208[];
-extern OamSourceEntry *data_ov127_020b2218[];
-extern OamSourceEntry *data_ov127_020b22c8[];
 extern const u8 *gKindChars[];
-extern void *data_ov127_020b6ef0[];
 void DrawNumberUncapped(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g);
 s32 GetMenuLevel(void);
-extern OamSourceEntry *data_ov127_020b1d10[];
 
 extern void *data_ov129_0211bc44[];
 extern void *data_ov128_02100dec[];
@@ -193,8 +189,6 @@ extern TouchButton gButtons[6];
 extern s32 gStartVelocityXFactor;
 
 extern s32 gLaunchVelocityXPerPixel;
-
-extern u8 data_ov127_020b6f04[];
 
 extern u32 gPaletteFreeStart;
 
@@ -283,7 +277,6 @@ extern const MtxFx43 gFigureIdentityMatrix;
 
 extern s32 gFallOutCount;
 extern void **gFallMarkerImages;
-extern void *data_ov127_020b381c[];
 extern s32 gIsMicAnalysisActive;
 extern MicState *gAnalysisMicState;
 extern s8 *data_ov127_020b88d8;
@@ -318,41 +311,6 @@ public:
 extern Particle gParticles[64];
 extern Unk020b7a10Fn gParticleAdvanceFuncs[2];
 extern Unk020b7a10Fn gParticleDrawFuncs[2];
-extern OamSourceEntry *data_ov127_020b214c[];
-extern OamSourceEntry *data_ov127_020b1f80;
-extern OamSourceEntry *data_ov127_020b1f84;
-extern OamSourceEntry *data_ov127_020b1f88;
-extern OamSourceEntry *data_ov127_020b1f8c;
-extern OamSourceEntry *data_ov127_020b1f90;
-extern OamSourceEntry *data_ov127_020b1f94;
-extern OamSourceEntry *data_ov127_020b1f98;
-extern OamSourceEntry *data_ov127_020b1f9c;
-extern OamSourceEntry *data_ov127_020b1fa0;
-extern OamSourceEntry *data_ov127_020b1fa4;
-extern OamSourceEntry *data_ov127_020b1fa8;
-extern OamSourceEntry *data_ov127_020b1fac;
-extern OamSourceEntry *data_ov127_020b1fb0;
-extern OamSourceEntry *data_ov127_020b1fb4;
-extern OamSourceEntry *data_ov127_020b1fb8;
-extern OamSourceEntry *data_ov127_020b1fbc;
-extern OamSourceEntry *data_ov127_020b1fc0;
-extern OamSourceEntry *data_ov127_020b1fc4;
-extern OamSourceEntry *data_ov127_020b1fc8;
-extern OamSourceEntry *data_ov127_020b1fcc;
-extern OamSourceEntry *data_ov127_020b1fd0;
-extern OamSourceEntry *data_ov127_020b1fd4;
-extern OamSourceEntry *data_ov127_020b1fd8;
-extern OamSourceEntry *data_ov127_020b1fdc;
-extern OamSourceEntry *data_ov127_020b1fe0;
-extern OamSourceEntry *data_ov127_020b1fe4;
-extern OamSourceEntry *data_ov127_020b1fe8;
-extern OamSourceEntry *data_ov127_020b1fec;
-extern OamSourceEntry *data_ov127_020b1ff0;
-extern OamSourceEntry *data_ov127_020b1ff4;
-extern OamSourceEntry *data_ov127_020b1ff8;
-extern OamSourceEntry *data_ov127_020b1ffc;
-extern OamSourceEntry *data_ov127_020b2000;
-extern void *data_ov127_020b1cfc[5];
 
 extern const u8 gDrawingBgPalette[];
 

@@ -16,6 +16,7 @@
 #include "code_02063894.h"
 #include "code_02066e64.h"
 #include "code_02067258.h"
+#include "ov127/data_ov127.h"
 
 const u16 gBallStartAngles[4] = {0xf000, 0x3000, 0x7000, 0xb000};
 const s32 gEdgePointPosX[4] = {-0x10, 0x80, 0x110, 0x80};

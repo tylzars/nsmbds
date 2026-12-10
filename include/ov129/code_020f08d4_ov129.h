@@ -3,6 +3,7 @@
 #include "types.h"
 #include "ov129/unk_types.h"
 #include "ov129/code_020bfab8_ov129.h"
+#include "ov127/data_ov127.h"
 
 class UnkStruct_020f07e4;
 
@@ -15,7 +16,6 @@ extern const u16 gContactSparkImageFrameCounts[];
 extern const u8 gContactSparkImageIndices[];
 extern const u8 gBonusPuffImageIndices[];
 extern void *gBonusPuffImages[];
-extern void *data_ov127_020b3f60[];
 
 struct Bonus {
     /* 00 */ s32 mPosX;
@@ -169,7 +169,6 @@ extern void *gShotImages[];
 extern void *gBonusImage;
 extern const s32 gSweepRowPosYs[];
 extern const s32 gMultiScoreBySentAwayCount[];
-extern void *data_ov127_020b3160[];
 
 class MultiFlyerShotScene : public UnkStruct_020b9698 {
 public:

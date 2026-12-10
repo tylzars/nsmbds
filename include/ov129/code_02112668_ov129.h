@@ -8,6 +8,7 @@
 #include "autoload_2/code_02043fe0.h"
 #include "main/code_020030d8.h"
 #include "main/code_02026014.h"
+#include "ov127/data_ov127.h"
 
 class MultiRoamerTrapScene;
 
@@ -79,6 +80,5 @@ public:
 };
 
 extern s32 gMultiStampMask[];
-extern void *data_ov127_020b387c[];
 
 MultiRoamerTrapScene *CreateMultiRoamerTrapScene();

@@ -119,16 +119,16 @@ gFingerRecord kind:data(any) addr:0x021795d0 ambiguous
 @3456 kind:data(any) addr:0x02179700 local
 @3353 kind:data(any) addr:0x02179708 local
 gFingerTargetRecord kind:data(any) addr:0x02179710 ambiguous
-@3671 kind:data(any) addr:0x02179830 local
-@3657 kind:data(any) addr:0x02179838 local
-@3735 kind:data(any) addr:0x02179840 local
-@3704 kind:data(any) addr:0x02179848 local
-@3720 kind:data(any) addr:0x02179850 local
-@3595 kind:data(any) addr:0x02179858 local
-@3565 kind:data(any) addr:0x02179860 local
-@3603 kind:data(any) addr:0x02179868 local
-@3649 kind:data(any) addr:0x02179870 local
-@3641 kind:data(any) addr:0x02179878 local
+@3707 kind:data(any) addr:0x02179830 local
+@3693 kind:data(any) addr:0x02179838 local
+@3771 kind:data(any) addr:0x02179840 local
+@3740 kind:data(any) addr:0x02179848 local
+@3756 kind:data(any) addr:0x02179850 local
+@3631 kind:data(any) addr:0x02179858 local
+@3601 kind:data(any) addr:0x02179860 local
+@3639 kind:data(any) addr:0x02179868 local
+@3685 kind:data(any) addr:0x02179870 local
+@3677 kind:data(any) addr:0x02179878 local
 gKabochanRecord kind:data(any) addr:0x02179880 ambiguous
 gBalloonTeresaGrowFuncEntry kind:bss addr:0x021799a0
 gBalloonTeresaDefaultFuncEntry kind:bss addr:0x021799a8

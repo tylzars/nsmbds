@@ -4,11 +4,9 @@
 #include "ov129/unk_types.h"
 #include "ov129/code_020bfab8_ov129.h"
 #include "main/code_020030d8.h"
+#include "ov127/data_ov127.h"
 
 class UnkStruct_020ead90;
-
-extern void *data_ov127_020b4a60[];
-extern void *data_ov127_020b4aa4[];
 
 #define MULTI_RISING_TARGET_STATE_GAIN_PRESSED_LOWER 3
 #define MULTI_RISING_TARGET_STATE_PENALTY_RISE 4

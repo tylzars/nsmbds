@@ -5,6 +5,7 @@
 #include "ov129/code_020bfab8_ov129.h"
 #include "ov129/code_020bc9b0_ov129.h"
 #include "ov130/mgvs_sound_ids.h"
+#include "ov127/data_ov127.h"
 
 #define MULTI_DROP_STATE_FALL_THROUGH_ROWS 1
 #define MULTI_DROP_STATE_SEEK_BIN 2
@@ -294,8 +295,4 @@ extern Unk020dbc74Fn gMultiBinStateAdvanceFuncs[];
 extern Unk020dbc74Fn gMultiActorStateAdvanceFuncs[];
 extern Unk020dbc74FnB gMultiGameStateAdvanceFuncs[];
 extern Unk020dbc74Fn gMultiDropStateAdvanceFuncs[];
-extern void *data_ov127_020b3fa4[];
-extern void *data_ov127_020b425c[];
-extern void *data_ov127_020b4244[];
-extern void *data_ov127_020b44c8[];
 void StartSoundSeqArcAndSetTrackPan(s32 a, s32 b, s32 c, s32 d);

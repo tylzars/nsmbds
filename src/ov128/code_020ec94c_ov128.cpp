@@ -126,7 +126,7 @@ void UnkStruct_020ee494::ResetForStartCode(s32 a) {
     ResetArrayAndSpeeds(mRoundIndex, mScrollY);
     ClearRibbonStatusesExceptLast(mRoundIndex);
     ClearStackedPopups();
-    ResetFallMarkers(0, &data_ov127_020b387c);
+    ResetFallMarkers(0, data_ov127_020b387c);
     mSideBlink.ClearActiveAndShown();
     mTouchEnabled = 0;
     mIsFinished = 0;
@@ -141,7 +141,7 @@ void UnkStruct_020ee494::ResetForStartCode(s32 a) {
 }
 
 BOOL UnkStruct_020ee494::TryAllowSceneFinish(s32 a) {
-    ResetFallMarkers(0, &data_ov127_020b387c);
+    ResetFallMarkers(0, data_ov127_020b387c);
     return 1;
 }
 

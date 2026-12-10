@@ -1,6 +1,6 @@
 #include "ov127/data_ov127.h"
 
-void *data_ov127_020b425c = data_ov127_020b4260;
+void *data_ov127_020b425c[1] = {data_ov127_020b4260};
 s32 data_ov127_020b4260[2] = {-0x7e0fff10, -0xbe80};
 s32 data_ov127_020b4268[2] = {-0x3e1fbf04, -0xeef7};
 s32 data_ov127_020b4270[2] = {-0x3e20bf04, -0xeef7};

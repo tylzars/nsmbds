@@ -72,22 +72,22 @@ gPendulumPlatformNodeAnglePerCall kind:data(any) addr:0x021886e4
 gPendulumPlatformFollowerSpeed kind:data(any) addr:0x021886e8
 __sinit_code_02185600_ov097.cpp kind:function(arm,size=0xe0) addr:0x021886f0 local
 .p__sinit_code_02185600_ov097.cpp kind:data(word) addr:0x021887d0 local
-@2646 kind:data(any) addr:0x021887e0 local
-@2652 kind:data(any) addr:0x021887e8 local
+@2764 kind:data(any) addr:0x021887e0 local
+@2770 kind:data(any) addr:0x021887e8 local
 gFillBottomYs kind:data(any) addr:0x021887f0
-@2648 kind:data(any) addr:0x021887f8 local
-@2644 kind:data(any) addr:0x02188800 local
+@2766 kind:data(any) addr:0x021887f8 local
+@2762 kind:data(any) addr:0x02188800 local
 gPointTables kind:data(any) addr:0x02188808
-@2642 kind:data(any) addr:0x02188810 local
-@2650 kind:data(any) addr:0x02188818 local
-@2640 kind:data(any) addr:0x02188820 local
-@2638 kind:data(any) addr:0x02188828 local
+@2760 kind:data(any) addr:0x02188810 local
+@2768 kind:data(any) addr:0x02188818 local
+@2758 kind:data(any) addr:0x02188820 local
+@2756 kind:data(any) addr:0x02188828 local
 gSunaSurfaceRecord kind:data(any) addr:0x02188830 ambiguous
 _ZTV11SunaSurface kind:data(word[69]) addr:0x0218883c
 data_ov097_02188844 kind:data(word[67]) addr:0x02188844
-@2323 kind:data(any) addr:0x02188950 local
-@2309 kind:data(any) addr:0x02188958 local
-@2329 kind:data(any) addr:0x02188960 local
+@2441 kind:data(any) addr:0x02188950 local
+@2427 kind:data(any) addr:0x02188958 local
+@2447 kind:data(any) addr:0x02188960 local
 @3231 kind:data(any) addr:0x02188968 local
 gHeightBumpSurfaceRecord kind:data(any) addr:0x02188970 ambiguous
 @3446 kind:data(any) addr:0x02188a90 local

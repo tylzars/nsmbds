@@ -30,6 +30,7 @@
 #include "code_02066e64.h"
 #include "code_02067258.h"
 #include "fixed12.h"
+#include "ov127/data_ov127.h"
 
 static inline s32 func_ov128_020ca088_inline(s32 a, s32 b) {
     return ((s64) a * b + 0x800) >> 12;
@@ -42,31 +43,6 @@ const u16 gPieceAddDelays[16] = {0x60, 0x60, 0x60, 0x48, 0x30, 0x60, 0x48, 0x48,
 const s32 gZoneActorX[2] = {0, 0x100};
 const s32 gEntranceActorY[2] = {8, 0xb8};
 const s32 gCycleActorY[2] = {0x10, 0xb4};
-
-extern u8 data_ov127_020b3118[];
-extern u8 data_ov127_020b3110[];
-extern u8 data_ov127_020b3108[];
-extern u8 data_ov127_020b3100[];
-extern u8 data_ov127_020b3148[];
-extern u8 data_ov127_020b3140[];
-extern u8 data_ov127_020b3138[];
-extern u8 data_ov127_020b3130[];
-extern u8 data_ov127_020b3128[];
-extern u8 data_ov127_020b3120[];
-extern u8 data_ov127_020b2fe0[];
-extern u8 data_ov127_020b2fd8[];
-extern u8 data_ov127_020b2fd0[];
-extern u8 data_ov127_020b2fc8[];
-extern u8 data_ov127_020b2fc0[];
-extern u8 data_ov127_020b2fb8[];
-extern u8 data_ov127_020b2ff0[];
-extern u8 data_ov127_020b2ff8[];
-extern u8 data_ov127_020b2fe8[];
-extern u8 data_ov127_020b3008[];
-extern u8 data_ov127_020b3010[];
-extern u8 data_ov127_020b3000[];
-extern u8 data_ov127_020b3030[];
-extern u8 data_ov127_020b3098[];
 
 u8 gPieceZoneFrameIndicesSideOne[2] = {2, 3};
 u8 gPieceZoneFrameLengths[2] = {8, 8};

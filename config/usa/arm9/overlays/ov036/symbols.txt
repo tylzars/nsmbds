@@ -33,16 +33,16 @@ data_ov036_02143584 kind:data(any) addr:0x02143584
 data_ov036_02143590 kind:data(any) addr:0x02143590
 __sinit_code_02141e80_ov036.cpp kind:function(arm,size=0x150) addr:0x021435ac local
 .p__sinit_code_02141e80_ov036.cpp kind:data(word) addr:0x021436fc local
-@3717 kind:data(any) addr:0x02143720 local
-@3711 kind:data(any) addr:0x02143728 local
-@3705 kind:data(any) addr:0x02143730 local
-@3699 kind:data(any) addr:0x02143738 local
-@3693 kind:data(any) addr:0x02143740 local
-@3687 kind:data(any) addr:0x02143748 local
-@3681 kind:data(any) addr:0x02143750 local
-@3675 kind:data(any) addr:0x02143758 local
-@3669 kind:data(any) addr:0x02143760 local
-@3663 kind:data(any) addr:0x02143768 local
+@3753 kind:data(any) addr:0x02143720 local
+@3747 kind:data(any) addr:0x02143728 local
+@3741 kind:data(any) addr:0x02143730 local
+@3735 kind:data(any) addr:0x02143738 local
+@3729 kind:data(any) addr:0x02143740 local
+@3723 kind:data(any) addr:0x02143748 local
+@3717 kind:data(any) addr:0x02143750 local
+@3711 kind:data(any) addr:0x02143758 local
+@3705 kind:data(any) addr:0x02143760 local
+@3699 kind:data(any) addr:0x02143768 local
 gDonketuRecord kind:data(any) addr:0x02143770
 _ZTV7Donketu kind:data(word[71]) addr:0x0214377c
 data_ov036_021438a0 kind:bss addr:0x021438a0

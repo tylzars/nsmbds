@@ -22,13 +22,7 @@
 #include "code_02063894.h"
 #include "code_02066e64.h"
 #include "code_02067258.h"
-
-extern void *data_ov127_020b3a8c[];
-extern void *data_ov127_020b3a50[];
-extern void *data_ov127_020b3a14[];
-extern void *data_ov127_020b39b4[];
-extern void *data_ov127_020b3930[];
-extern void *data_ov127_020b38f4[];
+#include "ov127/data_ov127.h"
 
 s32 gRerollsRemaining = 1;
 s32 data_ov128_020fee9c[3] = {13, 18, 47};

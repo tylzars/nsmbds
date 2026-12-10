@@ -13,8 +13,7 @@
 #include "ov130/code_02124a70_ov130.h"
 #include "main/code_020030d8.h"
 #include "ov130/mgvs_sound_ids.h"
-
-extern void *data_ov127_020b6ef0[];
+#include "ov127/data_ov127.h"
 
 extern s32 gFallOutsRemainingBySide[2];
 
@@ -646,34 +645,6 @@ extern const s32 gEntranceActorPosX[];
 extern const s32 gEntranceActorPosY[];
 extern u8 *gPieceImageFrameCountsByGroup[];
 extern u8 gPieceImageCountByGroup[];
-extern void *data_ov127_020b2eb8[];
-extern void *data_ov127_020b2e48[];
-extern void *data_ov127_020b3748[];
-extern void *data_ov127_020b3654[];
-extern s32 data_ov127_020b3118[];
-extern s32 data_ov127_020b3110[];
-extern s32 data_ov127_020b3108[];
-extern s32 data_ov127_020b3100[];
-extern s32 data_ov127_020b3148[];
-extern s32 data_ov127_020b3140[];
-extern s32 data_ov127_020b3138[];
-extern s32 data_ov127_020b3130[];
-extern s32 data_ov127_020b3128[];
-extern s32 data_ov127_020b3120[];
-extern s32 data_ov127_020b2fe0[];
-extern s32 data_ov127_020b2fd8[];
-extern s32 data_ov127_020b2fd0[];
-extern s32 data_ov127_020b2fc8[];
-extern s32 data_ov127_020b2fc0[];
-extern s32 data_ov127_020b2fb8[];
-extern s32 data_ov127_020b2ff0[];
-extern s32 data_ov127_020b2ff8[];
-extern s32 data_ov127_020b2fe8[];
-extern s32 data_ov127_020b3008[];
-extern s32 data_ov127_020b3010[];
-extern s32 data_ov127_020b3000[];
-extern s32 data_ov127_020b3030[];
-extern s32 data_ov127_020b3098[];
 
 typedef struct Unk020d3018 {
     /* 00 */ s32 mPosX;
@@ -852,11 +823,6 @@ extern const u16 gMultiLayerMapOffsets[];
 extern const u8 gZoneTileBlockSecondRowCounts[];
 extern const u16 *gZoneTileBlockTiles[];
 extern const u16 gZoneTileBlockFrameCounts[];
-extern void *data_ov127_020b55ec[];
-extern void *data_ov127_020b5cac[];
-extern void *data_ov127_020b6280[];
-extern void *data_ov127_020b6854[];
-extern void *data_ov127_020b6e28[];
 u16 CopyMicSamples(void);
 void StopMicSampling(void);
 s32 IsMicSampleAnalysisActive(void);
@@ -879,8 +845,6 @@ extern const s32 gMultiObstacleOrbitStartOffsetX[];
 extern const s32 gMultiObstacleOrbitStartOffsetY[];
 extern const u16 gMultiObstacleOrbitStartAngles[];
 extern const u8 gMultiObstacleOrbitStartDirections[];
-extern void *data_ov127_020b555c[];
-extern void *data_ov127_020b56ec[];
 void SetButtonShownByKind(s32 a, u8 b);
 
 class PlayerDice;
@@ -1383,7 +1347,6 @@ extern MultiCharacter *gCharacters;
 
 extern NNSG3dResFileHeader *gCharacterStruggleAnm;
 
-typedef struct Unk020b3870 Unk020b3870;
 extern Unk020b3870 *gIndicator;
 
 extern void (*gFallOutCallback)(MultiCharacter *a);
@@ -1477,7 +1440,6 @@ class UnkStruct_020e0b50;
 typedef void (UnkStruct_020e0b50::*Unk020e0b50Fn)();
 class UnkStruct_020e0a30;
 typedef void (UnkStruct_020e0a30::*Unk020e0a30Fn)();
-extern u32 *data_ov127_020b3eb4[];
 extern void *data_ov129_0211bd24[];
 extern void *data_ov129_0211bccc[];
 extern const s16 gMultiMoveKindByLatestValue[];
@@ -1487,7 +1449,6 @@ extern u16 gMultiSharedAppearanceBits;
 extern u16 gMultiSharedAppearanceIndices[];
 extern u16 gMultiAppearanceByIndex[];
 extern void *gMultiSegmentImages[];
-extern void *data_ov127_020b3ee4[];
 struct Unk020247c8;
 
 extern void *gObjPlttFile;
@@ -1583,8 +1544,6 @@ void StartJingle(s32 a);
 u32 AllocPaletteVramOffset(u32 a, u32 b);
 void OpenButton(s32 a, s32 b, s32 c, s32 d, s32 e, s16 f);
 void SetScreenGap(s32 a);
-extern void *data_ov127_020b4574[];
-extern void *data_ov127_020b3f74;
 extern void *data_ov129_021207fc[];
 extern void *data_ov129_02120794[];
 
@@ -1615,8 +1574,6 @@ extern Unk021214d8 gSubOamCopy[128];
 
 extern s32 data_ov129_02118550;
 extern s32 gIsPressEnabled;
-extern void *data_ov127_020b3488[];
 extern void *data_ov129_02121260[];
 s32 GetScreenGap(void);
-extern void *data_ov127_020b41fc[];
 void DrawMatrixEntryOnBothPaletteOnly(void *a, s32 b, s32 c, s32 d, void *e);

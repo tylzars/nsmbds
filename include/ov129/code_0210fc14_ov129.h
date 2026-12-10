@@ -6,6 +6,7 @@
 #include "ov129/code_020bfab8_ov129.h"
 #include "main/unk_types.h"
 #include "main/code_02010c18.h"
+#include "ov127/data_ov127.h"
 
 class MultiDraggedActorScene;
 
@@ -268,7 +269,6 @@ public:
     /* adf */ u8 pad_adf[0x1];
 };
 
-extern void *data_ov127_020b45e0[];
 extern void *data_ov129_02120bcc;
 extern void *data_ov129_02120bf0[];
 extern const u8 gMultiIntroActorStandImages[];

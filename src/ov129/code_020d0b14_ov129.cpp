@@ -14,6 +14,7 @@
 #include "code_02063894.h"
 #include "code_02066e64.h"
 #include "code_02067258.h"
+#include "ov127/data_ov127.h"
 
 s32 data_ov129_021192fc[2] = {0xc, 0x2f};
 

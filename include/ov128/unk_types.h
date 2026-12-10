@@ -13,6 +13,7 @@
 #include "main/code_020a0edc.h"
 #include "autoload_2/code_02043fe0.h"
 #include "code_0204430c.h"
+#include "ov127/data_ov127.h"
 
 #include "ov130/code_02124a70_ov130.h"
 #include "ov130/mgvs_sound_ids.h"
@@ -162,22 +163,14 @@ u8 ComputeMicLevel(void);
 void StopMicSampling(void);
 s32 IsMicSampleAnalysisActive(void);
 void StopMicSampleAnalysis(void);
-extern void *data_ov127_020b55ec[];
-extern void *data_ov127_020b6280[];
 void SetButtonShownByKind(s32 a, u8 b);
-extern void *data_ov127_020b56ec[];
 void StartSoundAndSetupTracks(s32 soundId, s32 flags, s32 volume, s32 pitch, s32 pan);
-extern void *data_ov127_020b4574[];
 
 typedef struct Unk020fb410 {
     /* 00 */ s32 mShownFrameLimits[14];
 } Unk020fb410;
 extern const Unk020fb410 gFigureShownFrameLimits;
 extern OamSourceEntry *data_ov128_02104348[];
-extern void *data_ov127_020b2eb8[];
-extern void *data_ov127_020b2e48[];
-extern void *data_ov127_020b3748[];
-extern void *data_ov127_020b3654[];
 extern OamSourceEntry *data_ov128_02101360[];
 extern OamSourceEntry *data_ov128_02101564;
 extern const s32 gZoneActorX[];
@@ -185,7 +178,6 @@ extern const s32 gZoneActorY[];
 extern const s32 gEntranceActorX[];
 extern const s32 gEntranceActorY[];
 extern const s32 gCycleActorY[];
-extern void *data_ov127_020b3f74;
 extern OamSourceEntry *data_ov128_021042d0[];
 
 typedef struct Unk020fb3dc {
@@ -251,9 +243,6 @@ extern const s32 gSideVelocityChanges[];
 extern u16 data_ov128_020ff48c[];
 extern u8 gPatternPieceStates[];
 extern u8 gTargetKindTable[];
-extern void *data_ov127_020b4974[];
-extern void *data_ov127_020b4a60[];
-extern void *data_ov127_020b4aa4[];
 void StopSeqsOfFivePlayers(s32 frameCount);
 void RestoreSavedVolumeTargets(void);
 
@@ -429,8 +418,6 @@ typedef struct Unk020fb2f8 {
     /* 08 */ s32 mZ;
 } Unk020fb2f8;
 extern const Unk020fb2f8 gStartPositions[];
-
-extern void *data_ov127_020b2e08[];
 
 void StartSoundWithPanFromFixedX(s32 soundId, s32 b);
 
@@ -768,10 +755,6 @@ extern OamSourceEntry *data_ov128_02101544;
 
 extern OamSourceEntry *data_ov128_0210152c[];
 
-extern void *data_ov127_020b38d0;
-
-extern void *data_ov127_020b387c;
-
 extern const s32 gRemovalTimerLength;
 
 extern s32 gLatestValueCenteredX;
@@ -1068,13 +1051,10 @@ class Chain;
 typedef void (Chain::*Unk020d0f3cFn)();
 extern s32 gInitialTargetAmount;
 extern u16 data_ov128_02105d20;
-extern u32 *data_ov127_020b3eb4[];
 extern u16 gSharedAppearanceBits;
 extern u16 gSharedAppearanceIndices[];
 extern u16 gAppearanceByIndex[];
 extern void *gSegmentImages[];
-extern void *data_ov127_020b3f14[];
-extern void *data_ov127_020b3ee4[];
 
 class Chain {
 public:
@@ -1196,12 +1176,7 @@ typedef struct Unk02105d94 {
 } Unk02105d94;
 extern Unk02105d94 gDropMarkers[];
 
-extern void *data_ov127_020b425c[];
-extern void *data_ov127_020b4244[];
 void StartSoundSeqArcAndSetTrackPan(s32 a, s32 b, s32 c, s32 d);
-extern void *data_ov127_020b41fc[];
-extern void *data_ov127_020b44c8[];
-extern void *data_ov127_020b3fa4[];
 void DrawMatrixEntryOnBothPaletteOnly(void *a, s32 b, s32 c, s32 d, void *e);
 
 BOOL IsEveryCharacterHidden();

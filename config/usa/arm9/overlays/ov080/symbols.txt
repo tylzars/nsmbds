@@ -120,15 +120,15 @@ __sinit_code_0217bff0_ov080.cpp kind:function(arm,size=0xf0) addr:0x0217d55c loc
 @3619 kind:data(any) addr:0x0217d6d8 local
 gGasagosoRecord kind:data(any) addr:0x0217d6e0 ambiguous
 _ZTV8Gasagoso kind:data(word[71]) addr:0x0217d6ec
-@3591 kind:data(any) addr:0x0217d808 local
+@3627 kind:data(any) addr:0x0217d808 local
 gGasagosoCreatorRecord kind:data(any) addr:0x0217d810 ambiguous
-@3881 kind:data(any) addr:0x0217d930 local
-@3879 kind:data(any) addr:0x0217d938 local
-@3883 kind:data(any) addr:0x0217d940 local
-@3891 kind:data(any) addr:0x0217d948 local
-@3889 kind:data(any) addr:0x0217d950 local
-@3887 kind:data(any) addr:0x0217d958 local
-@3885 kind:data(any) addr:0x0217d960 local
+@3917 kind:data(any) addr:0x0217d930 local
+@3915 kind:data(any) addr:0x0217d938 local
+@3919 kind:data(any) addr:0x0217d940 local
+@3927 kind:data(any) addr:0x0217d948 local
+@3925 kind:data(any) addr:0x0217d950 local
+@3923 kind:data(any) addr:0x0217d958 local
+@3921 kind:data(any) addr:0x0217d960 local
 gGamaguchiRecord kind:data(any) addr:0x0217d968 ambiguous
 gUntilSlotObjectCloseFuncEntry kind:bss addr:0x0217daa0
 gSquashThenEndFuncEntry kind:bss addr:0x0217daa8

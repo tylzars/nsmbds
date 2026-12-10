@@ -2,8 +2,7 @@
 
 #include "types.h"
 #include "ov129/code_020f4dec_ov129.h"
-
-extern void *data_ov127_020b3c44[];
+#include "ov127/data_ov127.h"
 
 extern const s32 gEllipseFallSlotStart[];
 extern const s32 gTwoAngleFallSlotStart[];

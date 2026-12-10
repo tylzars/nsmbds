@@ -1,3 +1,3 @@
 #pragma once
 
-extern void *data_ov127_020b4a34[];
+#include "ov127/data_ov127.h"

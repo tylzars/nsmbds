@@ -1,13 +1,14 @@
 #include "ov127/data_ov127.h"
+#include "ov130/code_02124a70_ov130.h"
 
-Unk020b4c88 data_ov127_020b4c94 = {data_ov127_020b4d28, 4, 0};
-Unk020b4c88 data_ov127_020b4c88 = {data_ov127_020b4f98, 4, 0};
-Unk020b4ca0 data_ov127_020b4ca0[5] = {{&data_ov127_020b4c94, 1},
-                                      {data_ov127_020b5218, 0xd},
-                                      {&data_ov127_020b4c88, 1},
-                                      {data_ov127_020b4cc8, 8},
-                                      {data_ov127_020b52b4, 0x16}};
-Unk020b4c88 data_ov127_020b4cc8[8] = {
+FrameSequenceRow data_ov127_020b4c94 = {data_ov127_020b4d28, 4, 0};
+FrameSequenceRow data_ov127_020b4c88 = {data_ov127_020b4f98, 4, 0};
+FrameSequenceTable data_ov127_020b4ca0[5] = {{&data_ov127_020b4c94, 1},
+                                             {data_ov127_020b5218, 0xd},
+                                             {&data_ov127_020b4c88, 1},
+                                             {data_ov127_020b4cc8, 8},
+                                             {data_ov127_020b52b4, 0x16}};
+FrameSequenceRow data_ov127_020b4cc8[8] = {
     {data_ov127_020b4f18, 3, 0}, {data_ov127_020b4e98, 3, 0}, {data_ov127_020b4e18, 3, 0}, {data_ov127_020b4d98, 2, 0},
     {data_ov127_020b5018, 2, 0}, {data_ov127_020b5198, 2, 0}, {data_ov127_020b5118, 2, 0}, {data_ov127_020b5098, 2, 0}};
 s32 data_ov127_020b4d28[28] = {0x51e000f0, 0x700e,      0x51f000f0, 0x600c,     0x401000f0,  0x700e,     0x400000f0,
@@ -50,12 +51,12 @@ s32 data_ov127_020b4e98[32] = {0x500e4,    0x50ad, 0x11f300e4, 0x50ad, 0x51e000f
                                0x401000f0, 0x700e, 0x400000f0, 0x600c, -0x6e1f7f0b, 0x7050, 0x51f00005,  0x608e,
                                0x11f000fd, 0x606f, 0x11f000f5, 0x704f, 0x11f880f5,  0x704e, -0x7fef7f0b, 0x7050,
                                0x40000005, 0x608e, 0x800fd,    0x606f, 0x800f5,     0x704f, 0x80f5,      -0x8fb2};
-Unk020b4c88 data_ov127_020b5218[13] = {
+FrameSequenceRow data_ov127_020b5218[13] = {
     {data_ov127_020b5098, 2, 0}, {data_ov127_020b5118, 2, 0}, {data_ov127_020b5198, 2, 0}, {data_ov127_020b5018, 2, 0},
     {data_ov127_020b4d98, 6, 0}, {data_ov127_020b4e18, 5, 0}, {data_ov127_020b4e98, 3, 0}, {data_ov127_020b4f18, 2, 0},
     {data_ov127_020b4f98, 2, 0}, {data_ov127_020b4e98, 8, 0}, {data_ov127_020b4f98, 4, 0}, {data_ov127_020b4f18, 5, 0},
     {data_ov127_020b4f98, 4, 0}};
-Unk020b4c88 data_ov127_020b52b4[22] = {
+FrameSequenceRow data_ov127_020b52b4[22] = {
     {data_ov127_020b4d28, 0x78, 0}, {data_ov127_020b5098, 2, 0},    {data_ov127_020b5118, 2, 0},
     {data_ov127_020b5198, 2, 0},    {data_ov127_020b5018, 2, 0},    {data_ov127_020b4d98, 6, 0},
     {data_ov127_020b4e18, 5, 0},    {data_ov127_020b4e98, 3, 0},    {data_ov127_020b4f18, 2, 0},

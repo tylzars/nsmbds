@@ -14,6 +14,6 @@ s32 data_ov127_020b3e5c[2] = {-0x7e0fff10, -0xbf70};
 s32 data_ov127_020b3e74[2] = {-0x7e0fff10, -0xbff0};
 s32 data_ov127_020b3e4c[2] = {-0x3e0f7f20, -0xeffa};
 s32 data_ov127_020b3eac[2] = {-0x7e0fff10, -0xfff4};
-void *data_ov127_020b3eb4[12] = {data_ov127_020b3eac, data_ov127_020b3ea4, data_ov127_020b3e9c, data_ov127_020b3e94,
+s32 *data_ov127_020b3eb4[12] = {data_ov127_020b3eac, data_ov127_020b3ea4, data_ov127_020b3e9c, data_ov127_020b3e94,
                                  data_ov127_020b3e8c, data_ov127_020b3e84, data_ov127_020b3e7c, data_ov127_020b3e74,
                                  data_ov127_020b3e6c, data_ov127_020b3e64, data_ov127_020b3e5c, data_ov127_020b3e54};

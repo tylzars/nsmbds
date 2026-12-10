@@ -23,6 +23,7 @@
 #include "code_02063894.h"
 #include "code_0206320c.h"
 #include "code_02067258.h"
+#include "ov127/data_ov127.h"
 
 static inline u8 *func_ov129_020d87a0_inline() {
     return SUB_OBJ_VRAM_U8;

@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "ov128/unk_types.h"
+#include "ov127/data_ov127.h"
 
 class UnkStruct_020db3bc;
 
@@ -336,10 +337,6 @@ extern Unk020e1544Fn gShotStateAdvanceFuncs[];
 extern const s32 gFallerColumnX[];
 extern u8 gSideEntryFlagsByLevel[];
 extern OamSourceEntry *data_ov128_02103178;
-extern void *data_ov127_020b3bf0[];
-extern void *data_ov127_020b3160[];
-extern void *data_ov127_020b3f60[];
-extern void *data_ov127_020b3c44[];
 extern Unk020e1544Fn gRunnerStateAdvanceFuncs[];
 extern const u8 gRunnerReverseImagesFromRight[];
 extern const u8 gRunnerRunRightImages[];

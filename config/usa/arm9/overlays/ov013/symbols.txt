@@ -418,10 +418,10 @@ gAttackTimersByKind kind:data(any) addr:0x0213ba9c
 gJumpTimersByKind kind:data(any) addr:0x0213baa8
 _ZTV8KoopaNew kind:data(any) addr:0x0213bab4
 gLastPolygonIdOffset kind:data(byte) addr:0x0213bbc8
-@3722 kind:data(any) addr:0x0213bbcc local
-@3718 kind:data(any) addr:0x0213bbd4 local
-@3720 kind:data(any) addr:0x0213bbdc local
-@3716 kind:data(any) addr:0x0213bbe4 local
+@3758 kind:data(any) addr:0x0213bbcc local
+@3754 kind:data(any) addr:0x0213bbd4 local
+@3756 kind:data(any) addr:0x0213bbdc local
+@3752 kind:data(any) addr:0x0213bbe4 local
 gKoopafireRecord kind:data(any) addr:0x0213bbec
 _ZTV9Koopafire kind:data(word[69]) addr:0x0213bbf8
 @3736 kind:data(any) addr:0x0213bd0c local
@@ -438,5 +438,5 @@ _ZGVkindFuncs$5103 kind:bss addr:0x0213be70 local
 kindFuncs$5103 kind:bss addr:0x0213be74 local
 kindFuncs$5117 kind:bss addr:0x0213be8c local
 attackFuncs$5084 kind:bss addr:0x0213bea4 local
-_ZGVkindHandlers$3714 kind:bss addr:0x0213bec4 local
-kindHandlers$3714 kind:bss(size=0x20) addr:0x0213bec8 local
+_ZGVkindHandlers$3750 kind:bss addr:0x0213bec4 local
+kindHandlers$3750 kind:bss(size=0x20) addr:0x0213bec8 local

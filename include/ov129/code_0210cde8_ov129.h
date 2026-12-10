@@ -5,6 +5,7 @@
 #include "ov129/code_020bfab8_ov129.h"
 #include "ov130/code_02124a70_ov130.h"
 #include "main/code_020030d8.h"
+#include "ov127/data_ov127.h"
 
 class UnkStruct_021087ac;
 
@@ -140,11 +141,7 @@ public:
     /* 152c */ Unk0210d5ccFn mHandlerFunc;
 };
 
-extern FrameSequenceTable data_ov127_020b5494[];
-extern FrameSequenceTable data_ov127_020b4ca0[];
 extern const s32 gTeamRowTwoPlayers[];
-extern void *data_ov127_020b4c68[];
-extern void *data_ov127_020b4b24[];
 extern void *data_ov129_0212149c[];
 extern void *data_ov129_0211d69c[];
 

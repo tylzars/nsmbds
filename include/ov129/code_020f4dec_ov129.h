@@ -3,6 +3,7 @@
 #include "types.h"
 #include "ov129/unk_types.h"
 #include "ov129/code_020bfab8_ov129.h"
+#include "ov127/data_ov127.h"
 
 class MultiFlyerShotScene;
 
@@ -17,7 +18,6 @@ extern const s32 gMultiRunnerLeftLimitsX[];
 extern const u8 gMultiRunnerEndPoseImageShownFrames[];
 extern const u8 gMultiRunnerEndPoseImages[];
 extern const u16 gMultiRunnerStandImageShownFrames[];
-extern void *data_ov127_020b3bf0[];
 
 struct Unk020f53e4A {
     /* 00 */ s32 mPosX;

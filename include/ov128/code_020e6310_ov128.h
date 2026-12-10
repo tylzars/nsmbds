@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "ov127/data_ov127.h"
 
 struct OamSourceEntry;
 class GridScene;
@@ -14,8 +15,6 @@ extern OamSourceEntry *data_ov128_02102e9c;
 extern OamSourceEntry *data_ov128_02102e2c[];
 extern u8 *gPatternCells[];
 extern u8 gCellFlipEntryIndices[];
-extern void *data_ov127_020b396c[];
-extern void *data_ov127_020b3dec[];
 extern void *gCellEntries[];
 extern Unk020e6094FnA gGridOffsetStepAdvanceFuncs[];
 extern Unk020e6094FnB gGridMarkerStepAdvanceFuncs[];

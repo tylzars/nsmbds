@@ -67,14 +67,14 @@ __sinit_code_0218d7ec_ov123.cpp kind:function(arm,size=0x110) addr:0x0218f274 lo
 @3950 kind:data(any) addr:0x0218f3d8 local
 @3948 kind:data(any) addr:0x0218f3e0 local
 data_ov123_0218f3e8 kind:data(any) addr:0x0218f3e8
-@3883 kind:data(any) addr:0x0218f510 local
-@3877 kind:data(any) addr:0x0218f518 local
-@3847 kind:data(any) addr:0x0218f520 local
-@3871 kind:data(any) addr:0x0218f528 local
-@3865 kind:data(any) addr:0x0218f530 local
-@3859 kind:data(any) addr:0x0218f538 local
-@3853 kind:data(any) addr:0x0218f540 local
-@3841 kind:data(any) addr:0x0218f548 local
+@3919 kind:data(any) addr:0x0218f510 local
+@3913 kind:data(any) addr:0x0218f518 local
+@3883 kind:data(any) addr:0x0218f520 local
+@3907 kind:data(any) addr:0x0218f528 local
+@3901 kind:data(any) addr:0x0218f530 local
+@3895 kind:data(any) addr:0x0218f538 local
+@3889 kind:data(any) addr:0x0218f540 local
+@3877 kind:data(any) addr:0x0218f548 local
 gChildBlockRecord kind:data(any) addr:0x0218f550
 _ZTV10ChildBlock kind:data(word[69]) addr:0x0218f55c
 _ZTV12BumpingBlock kind:data(word[69]) addr:0x0218f670 local

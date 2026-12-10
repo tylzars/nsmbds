@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "ov128/unk_types.h"
+#include "ov127/data_ov127.h"
 
 class GridScene;
 
@@ -17,7 +18,6 @@ extern OamSourceEntry *gDasherImages[];
 extern OamSourceEntry *gDasherEndPoseImages[];
 extern Unk020e90c0Fn gIntroActorStateAdvanceFuncs[];
 extern Unk020e90c0Fn gDasherStateAdvanceFuncs[];
-extern void *data_ov127_020b45e0[];
 
 #define ROAMER_TRAP_SCENE_STATE_START_THEN_ENTER_INTRO 0
 #define ROAMER_TRAP_SCENE_STATE_INTRO 1

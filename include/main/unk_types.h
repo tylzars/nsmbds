@@ -3,6 +3,7 @@
 #include "types.h"
 #include "main/code_02016268.h"
 #include "ov011/data_ov011.h"
+#include "ov127/data_ov127.h"
 
 class UnkStruct_02023a8c;
 
@@ -23,98 +24,6 @@ typedef struct Unk0208b77c {
     /* 08 */ s16 mAngleZ;
 } Unk0208b77c;
 extern Unk0208b77c gZeroRotation;
-
-typedef struct Unk020b2d40 {
-    /* 00 */ void *mUnk_00;
-    /* 04 */ void *mUnk_04;
-    /* 08 */ void *mUnk_08;
-    /* 0c */ void *mUnk_0c;
-    /* 10 */ void *mUnk_10;
-    /* 14 */ void *mUnk_14;
-    /* 18 */ void *mUnk_18;
-    /* 1c */ void *mUnk_1c;
-    /* 20 */ void *mUnk_20;
-    /* 24 */ void *mUnk_24;
-    /* 28 */ void *mUnk_28;
-    /* 2c */ void *mUnk_2c;
-    /* 30 */ void *mUnk_30;
-    /* 34 */ void *mUnk_34;
-    /* 38 */ void *mUnk_38;
-    /* 3c */ void *mUnk_3c;
-    /* 40 */ void *mUnk_40;
-    /* 44 */ void *mUnk_44;
-    /* 48 */ void *mUnk_48;
-    /* 4c */ void *mUnk_4c;
-    /* 50 */ void *mUnk_50;
-    /* 54 */ void *mUnk_54;
-    /* 58 */ void *mUnk_58;
-    /* 5c */ void *mUnk_5c;
-    /* 60 */ void *mUnk_60;
-    /* 64 */ void *mUnk_64;
-    /* 68 */ void *mUnk_68;
-    /* 6c */ void *mUnk_6c;
-    /* 70 */ void *mUnk_70;
-    /* 74 */ void *mUnk_74;
-    /* 78 */ void *mUnk_78;
-    /* 7c */ void *mUnk_7c;
-    /* 80 */ void *mUnk_80;
-    /* 84 */ void *mUnk_84;
-    /* 88 */ void *mUnk_88;
-    /* 8c */ void *mUnk_8c;
-    /* 90 */ void *mUnk_90;
-    /* 94 */ void *mUnk_94;
-    /* 98 */ void *mUnk_98;
-    /* 9c */ void *mUnk_9c;
-    /* a0 */ void *mUnk_a0;
-    /* a4 */ void *mUnk_a4;
-} Unk020b2d40;
-extern Unk020b2d40 data_ov127_020b2d40;
-
-typedef struct Unk020b3320 {
-    /* 00 */ void *mUnk_00;
-    /* 04 */ void *mUnk_04;
-} Unk020b3320;
-extern Unk020b3320 data_ov127_020b3320;
-
-typedef struct Unk020b3d54 {
-    /* 00 */ void *mUnk_00;
-    /* 04 */ void *mUnk_04;
-    /* 08 */ void *mUnk_08;
-} Unk020b3d54;
-extern Unk020b3d54 data_ov127_020b3d54;
-
-typedef struct Unk020b3d80 {
-    /* 00 */ void *mUnk_00;
-    /* 04 */ void *mUnk_04;
-    /* 08 */ void *mUnk_08;
-} Unk020b3d80;
-extern Unk020b3d80 data_ov127_020b3d80;
-
-typedef struct Unk020b3f20 {
-    /* 00 */ void *mUnk_00;
-    /* 04 */ void *mUnk_04;
-} Unk020b3f20;
-extern Unk020b3f20 data_ov127_020b3f20;
-
-typedef struct Unk020b49c4 {
-    /* 00 */ void *mUnk_00;
-    /* 04 */ void *mUnk_04;
-    /* 08 */ void *mUnk_08;
-    /* 0c */ void *mUnk_0c;
-} Unk020b49c4;
-extern Unk020b49c4 data_ov127_020b49c4;
-
-typedef struct Unk020b4a14 {
-    /* 00 */ void *mUnk_00;
-    /* 04 */ void *mUnk_04;
-    /* 08 */ void *mUnk_08;
-    /* 0c */ void *mUnk_0c;
-    /* 10 */ void *mUnk_10;
-    /* 14 */ void *mUnk_14;
-    /* 18 */ void *mUnk_18;
-    /* 1c */ void *mUnk_1c;
-} Unk020b4a14;
-extern Unk020b4a14 data_ov127_020b4a14;
 
 class WorldObject;
 extern WorldObject *data_ov000_020ca8b8;
@@ -277,36 +186,6 @@ extern s16 gSlideSpeedPerCall;
 
 extern s32 gIsPressEnabled;
 
-extern void *data_ov127_020b2e34;
-
-extern void *data_ov127_020b32dc;
-
-extern s32 data_ov127_020b39f0;
-
-extern void *data_ov127_020b3e00;
-
-extern void *data_ov127_020b3e0c;
-
-extern void *data_ov127_020b3e18;
-
-extern void *data_ov127_020b3e3c[];
-
-extern void *data_ov127_020b3e48;
-
-extern void *data_ov127_020b3f14[];
-
-extern void *data_ov127_020b3f80;
-
-extern void *data_ov127_020b45ac;
-
-extern void *data_ov127_020b4a70;
-
-extern void *data_ov127_020b53bc;
-
-extern void *data_ov127_020b53c8;
-
-extern void *data_ov127_020b6e9c;
-
 extern s32 gShownPlayerMask;
 
 extern s32 gWasKindOneOrTwoPressed;
@@ -344,9 +223,6 @@ typedef struct TitleSequence TitleSequence;
 extern TitleSequence *data_ov009_020dbbac;
 
 extern s32 gProgressMarkerCount;
-
-typedef struct Unk020b3870 Unk020b3870;
-extern Unk020b3870 *data_ov127_020b3870;
 
 extern s32 gScreenGap;
 

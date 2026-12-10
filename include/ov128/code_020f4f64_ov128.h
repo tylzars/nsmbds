@@ -4,15 +4,11 @@
 #include "ov128/unk_types.h"
 #include "main/code_020030d8.h"
 #include "ov130/code_02124a70_ov130.h"
+#include "ov127/data_ov127.h"
 
 class UnkStruct_020f31d8;
 
 UnkStruct_020f31d8 *func_ov128_020f5434();
-
-extern FrameSequenceTable data_ov127_020b5494[];
-extern FrameSequenceTable data_ov127_020b4ca0[];
-extern void *data_ov127_020b4c68[];
-extern void *data_ov127_020b4b24[];
 
 class EdgeShot {
 public:
