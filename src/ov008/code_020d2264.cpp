@@ -2906,7 +2906,7 @@ BOOL WorldMap::TryEnterScriptedCursorOrTravelTimer() {
         if ((u16) (gCurrentNodes[gSaveCache.mCourseIndex].mBits & 0x10) != 0 && (gWorldMapFlags & 0x100) != 0) {
             s32 nextWorldIndex = ComputeNextWorldIndex(worldIndex);
             if ((gWorldMapFlags & 0x200) != 0 || (u16) (gSaveCache.mWorldFlags.mWords[nextWorldIndex] & 0x40) == 0) {
-                data_02085ac4 = nextWorldIndex | 0x3000;
+                gWorldMapCreationValue = nextWorldIndex | 0x3000;
                 gWorldMapFlags = gWorldMapFlags | 0x400;
                 SetState(WORLD_MAP_STATE_SCRIPTED_TRAVEL_TIMER);
                 return TRUE;

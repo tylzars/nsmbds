@@ -899,7 +899,7 @@ void RequestFadeOutByFlags(u32 flags) {
     } else if (gLinkSessionKind == 2) {
         RequestFadeOutAndEnableSubScreen(5, 0);
     } else {
-        fadeArgument = data_02085ac4 | 0x100;
+        fadeArgument = gWorldMapCreationValue | 0x100;
         flagWordIndex = fadeArgument & 0xf;
         if (flags & 2) {
             data_02085acc |= 2;

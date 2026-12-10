@@ -80,7 +80,7 @@ Process *CreateEntryPickScreen(void) {
 }
 
 s32 EntryPickScreen::TryInitOnCreate() {
-    data_ov130_0213ace0 = 0;
+    gIsSubBgCaptureSetUp = 0;
     FlushAndDisableG3x();
     gMainDispcntFlags = 0;
     gSubDispcntFlags = 0;

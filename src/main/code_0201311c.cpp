@@ -43,7 +43,7 @@ void RequestObjectAndFadeOut(u32 objectId, u32 objectArgument) {
 
 void func_020131d8(u32 a) {
     data_02088f30 = 0;
-    RequestObjectAndFadeOut(11, a);
+    RequestObjectAndFadeOut(PROCESS_KIND_SAVE_RESET_SCENE, a);
 }
 
 void EndOnFailedCreateProcess::ProcessCreateResult(s32 b) {

@@ -4,4 +4,4 @@
 
 struct ProcessKind;
 
-extern ProcessKind data_ov008_020e5878;
+extern ProcessKind gWorldSelectSceneRecord;

@@ -13,7 +13,7 @@ _ZN16WorldSelectScene10DrawObjectEv kind:function(arm,size=0x8) addr:0x020cc6d8
 _ZN16WorldSelectScene18NotifyEndRequestedEv kind:function(arm,size=0x4) addr:0x020cc6e0
 _ZN16WorldSelectScene7ReleaseEv kind:function(arm,size=0x1c) addr:0x020cc6e4
 _ZN16WorldSelectScene15TryInitOnCreateEv kind:function(arm,size=0x4d8) addr:0x020cc700
-_Z19func_ov008_020ccbd8v kind:function(arm,size=0x2c) addr:0x020ccbd8
+_Z22CreateWorldSelectScenev kind:function(arm,size=0x2c) addr:0x020ccbd8
 _ZN17WorldSelectCameraD1Ev kind:function(arm,size=0x64) addr:0x020ccc04 weak
 _ZN17WorldSelectCameraD0Ev kind:function(arm,size=0x6c) addr:0x020ccc68 weak
 _ZN17WorldSelectCamera12AdvanceStateEv kind:function(arm,size=0x74) addr:0x020cccd4
@@ -675,7 +675,7 @@ __sinit_code_020e2b48.cpp kind:function(arm,size=0x4) addr:0x020e57e0 local
 .p__sinit_code_020e1cac.cpp kind:data(word) addr:0x020e580c local
 .p__sinit_code_020e2b48.cpp kind:data(word) addr:0x020e5810 local
 data_ov008_020e5820 kind:data(any) addr:0x020e5820
-data_ov008_020e5878 kind:data(any) addr:0x020e5878
+gWorldSelectSceneRecord kind:data(any) addr:0x020e5878
 gWorldSelectCameraRecord kind:data(any) addr:0x020e58d0
 @1380 kind:data(any) addr:0x020e58d8 local
 @1374 kind:data(any) addr:0x020e58e0 local

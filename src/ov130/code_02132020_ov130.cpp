@@ -81,7 +81,7 @@ s32 PickedEntryScreen::TryInitOnCreate() {
     u8 ownPlayerIndex;
     void *paletteData;
     if (mInitLatch == 0) {
-        data_ov130_0213ace0 = 0;
+        gIsSubBgCaptureSetUp = 0;
         DisableEachVramBankWrapper();
         GX_SetBankForBG(1);
         GX_SetBankForOBJ(2);

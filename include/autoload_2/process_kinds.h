@@ -2,6 +2,8 @@
 
 // Process kinds: indexes of the process kind table; each name is the class its record creates.
 #define PROCESS_KIND_STARTUP_SCREEN 0x0
+#define PROCESS_KIND_ENTRY_MENU_PROCESS 2
+#define PROCESS_KIND_SAVE_RESET_SCENE 11
 #define PROCESS_KIND_ROUND_BANNER                    0x12
 #define PROCESS_KIND_COUNTDOWN_TIMER                 0x13
 #define PROCESS_KIND_SLOT_PLAYER                     0x15

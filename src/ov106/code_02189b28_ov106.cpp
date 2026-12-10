@@ -118,7 +118,7 @@ void SPulley::DrawModelThenFlushAndDrawQuads() {
     reg_G3_MTX_POP = 1;
 }
 
-BOOL SPulley::SetCurrentFunc(Unk0218ad74Fn newFunc, s32 funcArgument) {
+BOOL SPulley::SetCurrentFunc(SPulleyFn newFunc, s32 funcArgument) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
             mCurrentFuncStep = -1;

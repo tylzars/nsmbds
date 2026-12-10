@@ -27,16 +27,16 @@
 inline Vector::Vector() {}
 inline CameraProcess::~CameraProcess() {}
 
-Process *func_ov008_020ccbd8(void) {
+Process *CreateWorldSelectScene(void) {
     return new WorldSelectScene();
 }
 
-ProcessKind data_ov008_020e5878 = {func_ov008_020ccbd8, 8, 0x10};
+ProcessKind gWorldSelectSceneRecord = {CreateWorldSelectScene, 8, 0x10};
 
 s32 WorldSelectScene::TryInitOnCreate() {
     u8 b;
     u32 p = mCreationParam;
-    data_02085ac4 = p;
+    gWorldMapCreationValue = p;
     gSaveCache.mCourseIndex = 0;
     ShutDownConnection();
     gCurrentSlot = 0;
@@ -147,7 +147,7 @@ s32 WorldSelectScene::AdvanceOnExecute() {
         return 1;
     }
     StopSeqAndClearRequest(0x1e);
-    RequestObjectAndFadeOut(2, 0);
+    RequestObjectAndFadeOut(PROCESS_KIND_ENTRY_MENU_PROCESS, 0);
     return 1;
 }
 

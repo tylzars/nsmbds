@@ -1368,7 +1368,7 @@ s32 WorldMapScene::TryInitOnCreate() {
     u32 worldIndex = creationValue & 0xf;
     u32 pairBits = 0;
     s32 i;
-    data_02085ac4 = worldIndex | 0x4000;
+    gWorldMapCreationValue = worldIndex | 0x4000;
     gSaveCache.mWorldIndex = worldIndex;
     gSaveCache.mWorldFlags.mWords[worldIndex] |= 0x40;
     gTargetWorldIndex = worldIndex;

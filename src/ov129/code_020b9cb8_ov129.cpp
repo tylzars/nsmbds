@@ -127,7 +127,7 @@ void MultiCameraScene::ProcessDeleteResult(s32 a) {
         FreeBlockIfNotNull(gObjCharsFile);
         FreeBlockIfNotNull(gObjPlttFile);
     }
-    data_ov130_0213ace0 = 0;
+    gIsSubBgCaptureSetUp = 0;
     LiveScene::ProcessDeleteResult(a);
 }
 
@@ -155,9 +155,9 @@ s32 MultiCameraScene::TryContinueVBlankWrite() {
                 mIsSubDispBitCleared = 1;
                 gSubDispcntFlags = gSubDispcntFlags & ~4;
             }
-            if (data_ov130_0213ace0 == 0) {
+            if (gIsSubBgCaptureSetUp == 0) {
                 reg_GXS_DB_DISPCNT = reg_GXS_DB_DISPCNT & ~0xe000;
-                data_ov130_0213ace0 = 1;
+                gIsSubBgCaptureSetUp = 1;
             }
         }
     }

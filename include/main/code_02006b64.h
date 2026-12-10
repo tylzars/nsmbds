@@ -29,7 +29,7 @@ extern TileMapView *gTileMapView;
 extern const u16 gDefaultToonTable[32];
 extern u32 gDispcntLayerBits;
 extern u32 gCourseSetupFlags;
-extern s32 data_02085ac4;
+extern s32 gWorldMapCreationValue;
 extern u32 data_02085acc;
 
 extern "C" {

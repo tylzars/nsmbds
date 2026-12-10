@@ -368,7 +368,7 @@ BOOL WCannon::AdvanceNormalState() {
         } else {
             worldIndex = gSaveCache.mWorldIndex;
         }
-        data_02085ac4 = worldIndex | 0x2000;
+        gWorldMapCreationValue = worldIndex | 0x2000;
     }
     mHasNearbyPlayer = 0;
     RequestEndIfOutOfBounds(0);

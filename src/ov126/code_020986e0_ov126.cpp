@@ -72,7 +72,7 @@ s32 PlainEntryPickScreen::TryInitOnCreate() {
     s32 i;
     TryLoadUnloadableArchiveSlotList();
     TryLoadArchiveSlotNegativeAlignment(20, 0);
-    data_ov130_0213ace0 = 0;
+    gIsSubBgCaptureSetUp = 0;
     SetupSoundGroup(2, 0);
     FlushAndDisableG3x();
     if ((gSaveCache.mValueTableBlock.mDefaultsPackedFlags & VALUE_TABLE_BLOCK_FLAG_DEFAULTS_PACKED) == 0) {

@@ -17,7 +17,7 @@ Process *CreateWavePlatform(void) {
     return new WavePlatform();
 }
 
-s32 RiderPlatform::SetSecondCurrentFunc(Unk02126d18FnA newFunc, s32 argument) {
+s32 RiderPlatform::SetSecondCurrentFunc(RiderPlatformFn newFunc, s32 argument) {
     if (mSecondCurrentFunc != newFunc) {
         if (mSecondCurrentFunc != 0) {
             mSecondCurrentFuncStep = -1;
@@ -49,7 +49,7 @@ void RiderPlatform::UpdateAngleFromWave() {
     mWaveAmplitude = amplitude;
 }
 
-s32 RiderPlatform::func_ov010_020e9d0c(s32 a) {
+s32 RiderPlatform::AdvanceFirstStepOnly(s32 a) {
     if (mSecondCurrentFuncStep == 0) {
         mSecondCurrentFuncStep++;
     }
@@ -82,7 +82,7 @@ s32 WavePlatform::TryInitOnCreate() {
     mWaveAmplitude = 0;
     UpdateAngleFromWave();
     mSecondCurrentFunc = 0;
-    SetSecondCurrentFunc(&RiderPlatform::func_ov010_020e9d0c, 0);
+    SetSecondCurrentFunc(&RiderPlatform::AdvanceFirstStepOnly, 0);
     return 1;
 }
 

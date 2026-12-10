@@ -20,8 +20,8 @@ public:
 
 class SPulley;
 
-typedef BOOL (SPulley::*Unk0218ad74Fn)(s32);
-typedef void (SPulley::*Unk0218ad74FnA)();
+typedef BOOL (SPulley::*SPulleyFn)(s32);
+typedef void (SPulley::*SPulleyVoidNoArgFn)();
 
 class SPulley : public UnkStruct_021256bc {
 public:
@@ -39,7 +39,7 @@ public:
     void CreatePlatforms();
     void ClearPlatforms();
     void AdvanceCurrentFunc(s32 a);
-    BOOL SetCurrentFunc(Unk0218ad74Fn a, s32 b);
+    BOOL SetCurrentFunc(SPulleyFn a, s32 b);
     void DrawModelThenFlushAndDrawQuads();
     void NopDraw();
     void DrawModelAtTwoPositions();
@@ -52,8 +52,8 @@ public:
 
     /* 3f4 */ ModelRender mSPulleyNsbmd;
     /* 484 */ UnkStruct_ov106_021899e0 mUnk_484;
-    /* 494 */ Unk0218ad74FnA mDrawFunc;
-    /* 49c */ Unk0218ad74Fn mCurrentFunc;
+    /* 494 */ SPulleyVoidNoArgFn mDrawFunc;
+    /* 49c */ SPulleyFn mCurrentFunc;
     /* 4a4 */ PlatformRef mPlatforms[2];
     /* 4ac */ Vector mScorePos;
     /* 4bc */ s32 mStartOffsetY;

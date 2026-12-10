@@ -25,7 +25,7 @@ void RiderPlatform::FlushAndDraw() {
     mThreePartQuad.DrawQuadsOfLength(&roundedPos, &mDrawOffset, mLength, mRotation.mAngleZ);
 }
 
-s32 RiderPlatform::SetCurrentFunc(Unk02126d18FnA newFunc, s32 argument) {
+s32 RiderPlatform::SetCurrentFunc(RiderPlatformFn newFunc, s32 argument) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
             mCurrentFuncStep = -1;

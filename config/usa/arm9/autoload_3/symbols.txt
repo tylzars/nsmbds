@@ -83,7 +83,7 @@ gCurrentViewLeft kind:bss addr:0x02085ab4
 gRememberedProgress kind:bss addr:0x02085ab8
 gCourseSetupFlags kind:bss addr:0x02085abc
 gRandomSeed kind:bss addr:0x02085ac0
-data_02085ac4 kind:bss addr:0x02085ac4
+gWorldMapCreationValue kind:bss addr:0x02085ac4
 data_02085ac8 kind:bss addr:0x02085ac8
 data_02085acc kind:bss addr:0x02085acc
 data_02085ad0 kind:bss addr:0x02085ad0

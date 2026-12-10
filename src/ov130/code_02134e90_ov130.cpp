@@ -103,7 +103,7 @@ inline EntryMenuScreen::~EntryMenuScreen() {}
 s32 UnkStruct_02139140::TryInitOnCreate() {
     gMainDispcntFlags |= 16;
     u8 savedValue = data_ov130_0213ace4;
-    data_ov130_0213ace0 = 0;
+    gIsSubBgCaptureSetUp = 0;
     if (savedValue != 0) {
         SetActiveObjectFade(&gWindowFade);
     }

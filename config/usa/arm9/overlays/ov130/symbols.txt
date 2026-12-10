@@ -741,7 +741,7 @@ gPlayerByOrder kind:bss addr:0x0213accc
 gPlayerRanks kind:bss addr:0x0213acd0
 gPlayerRemainingCounts kind:bss addr:0x0213acd4
 gPlayerCounts kind:bss(size=0x8) addr:0x0213acd8
-data_ov130_0213ace0 kind:bss(size=0x1) addr:0x0213ace0
+gIsSubBgCaptureSetUp kind:bss(size=0x1) addr:0x0213ace0
 data_ov130_0213ace4 kind:bss(size=0x1) addr:0x0213ace4
 gWindowFirstRowWritten kind:bss(size=0x1) addr:0x0213ace8
 data_ov130_0213acec kind:bss(size=0x2) addr:0x0213acec

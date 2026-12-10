@@ -214,7 +214,7 @@ void TwoCameraScene::ProcessDeleteResult(s32 result) {
         FreeBlockIfNotNull(gSceneObjCharsFile);
         FreeBlockIfNotNull(gSceneObjPlttFile);
     }
-    data_ov130_0213ace0 = 0;
+    gIsSubBgCaptureSetUp = 0;
     ValueTableScene::ProcessDeleteResult(result);
 }
 
@@ -237,9 +237,9 @@ s32 TwoCameraScene::TryContinueVBlankWrite() {
             SetupSubObjBanksAndCapture();
         } else {
             SetupSubBgBanksAndCapture();
-            if (data_ov130_0213ace0 == 0) {
+            if (gIsSubBgCaptureSetUp == 0) {
                 reg_GXS_DB_DISPCNT = reg_GXS_DB_DISPCNT & ~0xe000;
-                data_ov130_0213ace0 = 1;
+                gIsSubBgCaptureSetUp = 1;
             }
         }
     }
@@ -289,7 +289,7 @@ void TwoCameraScene::RestoreDisplayAndObjCopies() {
         return;
     }
     SetupSubBgBanksAndCapture();
-    if (data_ov130_0213ace0 == 0) {
-        data_ov130_0213ace0 = 1;
+    if (gIsSubBgCaptureSetUp == 0) {
+        gIsSubBgCaptureSetUp = 1;
     }
 }

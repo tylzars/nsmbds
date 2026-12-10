@@ -314,7 +314,7 @@ void *gKindRecordTable[385] = {&gStartupScreenRecord,
                                &data_ov052_0215b6c0,
                                &data_ov052_0215bdec,
                                &data_ov008_020e5820,
-                               &data_ov008_020e5878,
+                               &gWorldSelectSceneRecord,
                                &gWorldMapSceneRecord,
                                &data_ov052_0215bb9c,
                                &gSaveResetSceneRecord,
@@ -982,7 +982,7 @@ u32 gSwapBuffersBit0;
 u32 data_02085ad0;
 u32 data_02085acc;
 u8 data_02085ac8[4];
-s32 data_02085ac4;
+s32 gWorldMapCreationValue;
 u32 gRandomSeed;
 u32 gCourseSetupFlags;
 u32 gRememberedProgress;

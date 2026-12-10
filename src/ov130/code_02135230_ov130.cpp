@@ -249,7 +249,7 @@ void WindowFade::ResetWindows() {
     reg_G2_WINOUT &= ~0x3f;
     reg_G2S_DB_WINOUT &= ~0x3f;
     reg_GX_DISPCNT = reg_GX_DISPCNT & ~0xe000 | 0x6000;
-    if (data_ov130_0213ace0 != 0) {
+    if (gIsSubBgCaptureSetUp != 0) {
         reg_GXS_DB_DISPCNT &= ~0xe000;
     } else {
         reg_GXS_DB_DISPCNT = reg_GXS_DB_DISPCNT & ~0xe000 | 0x6000;
@@ -574,7 +574,7 @@ void WindowFade::RequestFadeKind(s32 a) {
     }
 }
 
-u8 data_ov130_0213ace0;
+u8 gIsSubBgCaptureSetUp;
 
 u8 data_ov130_0213ace4;
 

@@ -748,8 +748,8 @@ public:
 };
 
 class RiderPlatform;
-typedef void (RiderPlatform::*Unk02126d18Fn)();
-typedef s32 (RiderPlatform::*Unk02126d18FnA)(s32);
+typedef void (RiderPlatform::*RiderPlatformVoidNoArgFn)();
+typedef s32 (RiderPlatform::*RiderPlatformFn)(s32);
 
 class RiderPlatform : public ReactiveObject {
 public:
@@ -763,27 +763,27 @@ public:
     s32 AdvanceLineAndRiders(s32 a);
     void UpdateRiders();
     void AdvanceCurrentFunc(s32 a);
-    s32 SetCurrentFunc(Unk02126d18FnA a, s32 b);
+    s32 SetCurrentFunc(RiderPlatformFn a, s32 b);
     void FlushAndDraw();
     void StartWave();
     s32 AdvanceFallAndEndIfOutOfBounds(s32 a);
-    s32 func_ov010_020e9d0c(s32 a);
+    s32 AdvanceFirstStepOnly(s32 a);
     void UpdateAngleFromWave();
     void AdvanceSecondCurrentFunc(s32 a);
-    s32 SetSecondCurrentFunc(Unk02126d18FnA a, s32 b);
+    s32 SetSecondCurrentFunc(RiderPlatformFn a, s32 b);
 
     /* 3f4 */ ThreePartQuad mThreePartQuad;
     /* 428 */ AngleLine mLine;
     /* 498 */ Vector mDrawOffset;
-    /* 4a8 */ Unk02126d18FnA mCurrentFunc;
-    /* 4b0 */ Unk02126d18Fn mDrawFunc;
+    /* 4a8 */ RiderPlatformFn mCurrentFunc;
+    /* 4b0 */ RiderPlatformVoidNoArgFn mDrawFunc;
     /* 4b8 */ s32 mLength;
     /* 4bc */ s32 mLineHalfLength;
     /* 4c0 */ s32 mRiderOffsetSum;
     /* 4c4 */ u8 mRiderFlags[2];
     /* 4c6 */ s8 mCurrentFuncStep;
     /* 4c7 */ u8 mRemoveFromListPending;
-    /* 4c8 */ Unk02126d18FnA mSecondCurrentFunc;
+    /* 4c8 */ RiderPlatformFn mSecondCurrentFunc;
     /* 4d0 */ s16 mWaveAngle;
     /* 4d2 */ s16 mWaveAmplitude;
     /* 4d4 */ s8 mSecondCurrentFuncStep;
