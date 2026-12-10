@@ -85,8 +85,8 @@ s32 EntryMenuProcess::AdvanceOnExecute() {
 }
 
 void EntryMenuProcess::AdvanceRowMenu() {
-    u32 a = data_02087634;
-    if ((data_02087650[a].mPressedBits & 4) != 0) {
+    u32 inputIndex = data_02087634;
+    if ((data_02087650[inputIndex].mPressedBits & 4) != 0) {
         mUnk_1d8 = 1;
         return;
     }
@@ -111,8 +111,8 @@ void EntryMenuProcess::AdvanceRowMenu() {
     }
     switch (mSelectedRow) {
         case ENTRY_MENU_PROCESS_ROW_GROUP: {
-            u32 e = func_ov002_020cc514_inline();
-            if ((e & 0x10) != 0) {
+            u32 rowRepeatBits = func_ov002_020cc514_inline();
+            if ((rowRepeatBits & 0x10) != 0) {
                 mGroupIndex++;
                 if (mGroupIndex >= 10) {
                     mGroupIndex = 0;
@@ -120,7 +120,7 @@ void EntryMenuProcess::AdvanceRowMenu() {
                 while (GetSubgroupCount(mGroupIndex) == 0) {
                     mGroupIndex++;
                 }
-            } else if ((e & 0x20) != 0) {
+            } else if ((rowRepeatBits & 0x20) != 0) {
                 mGroupIndex--;
                 if (mGroupIndex < 0) {
                     mGroupIndex = 9;
@@ -144,23 +144,23 @@ void EntryMenuProcess::AdvanceRowMenu() {
             break;
         }
         case ENTRY_MENU_PROCESS_ROW_SUBGROUP: {
-            u32 e = func_ov002_020cc514_inline();
-            if ((e & 0x10) != 0) {
+            u32 rowRepeatBits = func_ov002_020cc514_inline();
+            if ((rowRepeatBits & 0x10) != 0) {
                 mSubgroupIndex++;
                 if (mSubgroupIndex >= GetSubgroupCount(mGroupIndex)) {
                     mSubgroupIndex = 0;
                 }
-            } else if ((e & 0x20) != 0) {
+            } else if ((rowRepeatBits & 0x20) != 0) {
                 mSubgroupIndex--;
                 if (mSubgroupIndex < 0) {
                     mSubgroupIndex = GetSubgroupCount(mGroupIndex) - 1;
                 }
-            } else if ((e & 0x100) != 0) {
+            } else if ((rowRepeatBits & 0x100) != 0) {
                 mSubgroupIndex += 10;
                 if (mSubgroupIndex >= GetSubgroupCount(mGroupIndex)) {
                     mSubgroupIndex = 0;
                 }
-            } else if ((e & 0x200) != 0) {
+            } else if ((rowRepeatBits & 0x200) != 0) {
                 mSubgroupIndex -= 10;
                 if (mSubgroupIndex < 0) {
                     mSubgroupIndex = GetSubgroupCount(mGroupIndex) - 1;
@@ -175,10 +175,10 @@ void EntryMenuProcess::AdvanceRowMenu() {
             break;
         }
         case ENTRY_MENU_PROCESS_ROW_ITEM: {
-            u32 e = func_ov002_020cc514_inline();
-            if ((e & 0x10) != 0) {
-                u32 g = data_02087650[a].mDownBits;
-                if ((g & 0x200) != 0 || (g & 0x100) != 0) {
+            u32 rowRepeatBits = func_ov002_020cc514_inline();
+            if ((rowRepeatBits & 0x10) != 0) {
+                u32 downBits = data_02087650[inputIndex].mDownBits;
+                if ((downBits & 0x200) != 0 || (downBits & 0x100) != 0) {
                     mItemIndex += 10;
                 } else {
                     mItemIndex++;
@@ -186,9 +186,9 @@ void EntryMenuProcess::AdvanceRowMenu() {
                 if (mItemIndex >= GetItemCount(mGroupIndex, mSubgroupIndex)) {
                     mItemIndex = 0;
                 }
-            } else if ((e & 0x20) != 0) {
-                u32 g = data_02087650[a].mDownBits;
-                if ((g & 0x200) != 0 || (g & 0x100) != 0) {
+            } else if ((rowRepeatBits & 0x20) != 0) {
+                u32 downBits = data_02087650[inputIndex].mDownBits;
+                if ((downBits & 0x200) != 0 || (downBits & 0x100) != 0) {
                     mItemIndex -= 10;
                 } else {
                     mItemIndex--;
@@ -203,29 +203,29 @@ void EntryMenuProcess::AdvanceRowMenu() {
             break;
         }
         case ENTRY_MENU_PROCESS_ROW_SUBITEM: {
-            u32 g = ComputeFlatItemIndex(mGroupIndex, mSubgroupIndex, mItemIndex);
-            u32 e = func_ov002_020cc514_inline();
-            if ((e & 0x10) != 0) {
+            u32 flatItemIndex = ComputeFlatItemIndex(mGroupIndex, mSubgroupIndex, mItemIndex);
+            u32 rowRepeatBits = func_ov002_020cc514_inline();
+            if ((rowRepeatBits & 0x10) != 0) {
                 mSubitemIndex++;
-                if (mSubitemIndex >= mSubitemLimits[g]) {
+                if (mSubitemIndex >= mSubitemLimits[flatItemIndex]) {
                     mSubitemIndex = -2;
                 }
-            } else if ((e & 0x20) != 0) {
+            } else if ((rowRepeatBits & 0x20) != 0) {
                 mSubitemIndex--;
                 if (mSubitemIndex < -2) {
-                    mSubitemIndex = mSubitemLimits[g] - 1;
+                    mSubitemIndex = mSubitemLimits[flatItemIndex] - 1;
                 }
             }
             break;
         }
         case ENTRY_MENU_PROCESS_ROW_CHOICE: {
-            u32 e = func_ov002_020cc514_inline();
-            if ((e & 0x10) != 0) {
+            u32 rowRepeatBits = func_ov002_020cc514_inline();
+            if ((rowRepeatBits & 0x10) != 0) {
                 mChoiceIndex++;
                 if (mChoiceIndex > 2) {
                     mChoiceIndex = 0;
                 }
-            } else if ((e & 0x20) != 0) {
+            } else if ((rowRepeatBits & 0x20) != 0) {
                 mChoiceIndex--;
                 if (mChoiceIndex < 0) {
                     mChoiceIndex = 2;
@@ -234,12 +234,12 @@ void EntryMenuProcess::AdvanceRowMenu() {
             break;
         }
         case 5: {
-            u32 e = func_ov002_020cc514_inline();
-            if ((e & 0x10) != 0) {
+            u32 rowRepeatBits = func_ov002_020cc514_inline();
+            if ((rowRepeatBits & 0x10) != 0) {
                 if (++data_ov002_020cd304 > 3) {
                     data_ov002_020cd304 = 0;
                 }
-            } else if ((e & 0x20) != 0) {
+            } else if ((rowRepeatBits & 0x20) != 0) {
                 if (--data_ov002_020cd304 < 0) {
                     data_ov002_020cd304 = 3;
                 }
@@ -247,12 +247,12 @@ void EntryMenuProcess::AdvanceRowMenu() {
             break;
         }
         case 6: {
-            u32 e = func_ov002_020cc514_inline();
-            if ((e & 0x10) != 0) {
+            u32 rowRepeatBits = func_ov002_020cc514_inline();
+            if ((rowRepeatBits & 0x10) != 0) {
                 if (++data_ov002_020cd300 > 5) {
                     data_ov002_020cd300 = 0;
                 }
-            } else if ((e & 0x20) != 0) {
+            } else if ((rowRepeatBits & 0x20) != 0) {
                 if (--data_ov002_020cd300 < 0) {
                     data_ov002_020cd300 = 5;
                 }
@@ -260,13 +260,13 @@ void EntryMenuProcess::AdvanceRowMenu() {
             break;
         }
         case ENTRY_MENU_PROCESS_ROW_KEY_SETTING: {
-            u32 e = func_ov002_020cc514_inline();
-            if ((e & 0x10) != 0) {
+            u32 rowRepeatBits = func_ov002_020cc514_inline();
+            if ((rowRepeatBits & 0x10) != 0) {
                 mKeySetting++;
                 if (mKeySetting >= 5) {
                     mKeySetting = 0;
                 }
-            } else if ((e & 0x20) != 0) {
+            } else if ((rowRepeatBits & 0x20) != 0) {
                 mKeySetting--;
                 if (mKeySetting < 0) {
                     mKeySetting = 4;
@@ -276,25 +276,25 @@ void EntryMenuProcess::AdvanceRowMenu() {
             break;
         }
         case 9: {
-            u32 e = func_ov002_020cc514_inline();
-            if ((e & 0x10) != 0) {
+            u32 rowRepeatBits = func_ov002_020cc514_inline();
+            if ((rowRepeatBits & 0x10) != 0) {
                 mUnk_214++;
                 if (mUnk_214 >= 0x70) {
                     mUnk_214 = -2;
                 }
                 data_02085a90 = mUnk_214;
-            } else if ((e & 0x20) != 0) {
+            } else if ((rowRepeatBits & 0x20) != 0) {
                 mUnk_214--;
                 if (mUnk_214 < -2) {
                     mUnk_214 = 0x6f;
                 }
                 data_02085a90 = mUnk_214;
             }
-            e = func_ov002_020cc514_inline();
-            if ((e & 0x100) != 0) {
+            rowRepeatBits = func_ov002_020cc514_inline();
+            if ((rowRepeatBits & 0x100) != 0) {
                 mUnk_214 += 0x80;
                 data_02085a90 = mUnk_214;
-            } else if ((e & 0x200) != 0) {
+            } else if ((rowRepeatBits & 0x200) != 0) {
                 mUnk_214 -= 0x80;
                 data_02085a90 = mUnk_214;
             }
@@ -302,25 +302,25 @@ void EntryMenuProcess::AdvanceRowMenu() {
             break;
         }
         case 8: {
-            u32 e = func_ov002_020cc514_inline();
-            if ((e & 0x10) != 0 || (e & 0x20) != 0) {
+            u32 rowRepeatBits = func_ov002_020cc514_inline();
+            if ((rowRepeatBits & 0x10) != 0 || (rowRepeatBits & 0x20) != 0) {
                 mUnk_210 ^= 1;
             }
             break;
         }
         case 10: {
-            u32 e = func_ov002_020cc514_inline();
-            if ((e & 0x10) != 0 || (e & 0x20) != 0) {
+            u32 rowRepeatBits = func_ov002_020cc514_inline();
+            if ((rowRepeatBits & 0x10) != 0 || (rowRepeatBits & 0x20) != 0) {
                 mUnk_20c ^= 1;
             }
             gButtonLayouts[0] = mUnk_20c;
             break;
         }
         case ENTRY_MENU_PROCESS_ROW_LIVES: {
-            u32 e = func_ov002_020cc514_inline();
-            if ((e & 0x10) != 0) {
-                u32 g = data_02087650[a].mDownBits;
-                if ((g & 0x200) != 0 || (g & 0x100) != 0) {
+            u32 rowRepeatBits = func_ov002_020cc514_inline();
+            if ((rowRepeatBits & 0x10) != 0) {
+                u32 downBits = data_02087650[inputIndex].mDownBits;
+                if ((downBits & 0x200) != 0 || (downBits & 0x100) != 0) {
                     mLives += 10;
                 } else {
                     mLives++;
@@ -328,9 +328,9 @@ void EntryMenuProcess::AdvanceRowMenu() {
                 if (mLives > 999) {
                     mLives = 0;
                 }
-            } else if ((e & 0x20) != 0) {
-                u32 g = data_02087650[a].mDownBits;
-                if ((g & 0x200) != 0 || (g & 0x100) != 0) {
+            } else if ((rowRepeatBits & 0x20) != 0) {
+                u32 downBits = data_02087650[inputIndex].mDownBits;
+                if ((downBits & 0x200) != 0 || (downBits & 0x100) != 0) {
                     mLives -= 10;
                 } else {
                     mLives--;
@@ -349,13 +349,13 @@ void EntryMenuProcess::AdvanceRowMenu() {
             break;
         }
         case 12: {
-            u32 e = func_ov002_020cc514_inline();
-            if ((e & 0x10) != 0) {
+            u32 rowRepeatBits = func_ov002_020cc514_inline();
+            if ((rowRepeatBits & 0x10) != 0) {
                 mUnk_220++;
                 if (mUnk_220 >= 3) {
                     mUnk_220 = 0;
                 }
-            } else if ((e & 0x20) != 0) {
+            } else if ((rowRepeatBits & 0x20) != 0) {
                 mUnk_220--;
                 if (mUnk_220 < 0) {
                     mUnk_220 = 2;
@@ -364,20 +364,20 @@ void EntryMenuProcess::AdvanceRowMenu() {
             break;
         }
         case 13: {
-            u32 e = func_ov002_020cc514_inline();
-            if ((e & 0x10) != 0 || (e & 0x20) != 0) {
+            u32 rowRepeatBits = func_ov002_020cc514_inline();
+            if ((rowRepeatBits & 0x10) != 0 || (rowRepeatBits & 0x20) != 0) {
                 mUnk_224 ^= 1;
             }
             break;
         }
         case 14: {
-            u32 e = func_ov002_020cc514_inline();
-            if ((e & 0x10) != 0) {
+            u32 rowRepeatBits = func_ov002_020cc514_inline();
+            if ((rowRepeatBits & 0x10) != 0) {
                 mUnk_228++;
                 if (mUnk_228 >= 3) {
                     mUnk_228 = 0;
                 }
-            } else if ((e & 0x20) != 0) {
+            } else if ((rowRepeatBits & 0x20) != 0) {
                 mUnk_228--;
                 if (mUnk_228 < 0) {
                     mUnk_228 = 2;
@@ -386,13 +386,13 @@ void EntryMenuProcess::AdvanceRowMenu() {
             break;
         }
         case 15: {
-            u32 e = func_ov002_020cc514_inline();
-            if ((e & 0x10) != 0) {
+            u32 rowRepeatBits = func_ov002_020cc514_inline();
+            if ((rowRepeatBits & 0x10) != 0) {
                 mUnk_22c++;
                 if (mUnk_22c >= 3) {
                     mUnk_22c = 0;
                 }
-            } else if ((e & 0x20) != 0) {
+            } else if ((rowRepeatBits & 0x20) != 0) {
                 mUnk_22c--;
                 if (mUnk_22c < 0) {
                     mUnk_22c = 2;
@@ -410,17 +410,17 @@ void EntryMenuProcess::AdvanceRowMenu() {
             return;
         }
     }
-    u8 h;
-    u8 i;
-    u8 j;
+    u8 slotMask;
+    u8 firstSlotCharacter;
+    u8 secondSlotCharacter;
     if (data_ov002_020cd304 != 0) {
-        h = data_ov002_020cd220[data_ov002_020cd304 - 1];
-        i = data_ov002_020cd240[data_ov002_020cd304 - 1][0];
-        j = data_ov002_020cd240[data_ov002_020cd304 - 1][1];
+        slotMask = data_ov002_020cd220[data_ov002_020cd304 - 1];
+        firstSlotCharacter = data_ov002_020cd240[data_ov002_020cd304 - 1][0];
+        secondSlotCharacter = data_ov002_020cd240[data_ov002_020cd304 - 1][1];
     } else {
-        h = 1;
-        j = h;
-        i = 0;
+        slotMask = 1;
+        secondSlotCharacter = slotMask;
+        firstSlotCharacter = 0;
     }
     if (mSubitemIndex == -2) {
         mSubitemIndex = -1;
@@ -431,9 +431,9 @@ void EntryMenuProcess::AdvanceRowMenu() {
         data_02085a1c = 0;
     }
     data_02085a10 = mUnk_220;
-    SetupCourseAndRequestObject(13, 0, mGroupIndex, mSubgroupIndex, mItemIndex, 0, h, i, j, (u8) data_ov002_020cd300,
-                                mSubitemIndex, gChoiceBits[mChoiceIndex], (u8) mUnk_1f0, (u8) mUnk_20c, (u8) mUnk_210,
-                                (u8) mUnk_220, -1);
+    SetupCourseAndRequestObject(13, 0, mGroupIndex, mSubgroupIndex, mItemIndex, 0, slotMask, firstSlotCharacter,
+                                secondSlotCharacter, (u8) data_ov002_020cd300, mSubitemIndex, gChoiceBits[mChoiceIndex],
+                                (u8) mUnk_1f0, (u8) mUnk_20c, (u8) mUnk_210, (u8) mUnk_220, -1);
     switch (mUnk_22c) {
         case 0:
             gSaveCache.mRoamingEntries.mEntries[0][0][0] = 0xff;
@@ -458,8 +458,8 @@ void EntryMenuProcess::AdvanceRowMenu() {
 }
 
 void EntryMenuProcess::AdvanceEntryGrid() {
-    u32 a = data_02087634;
-    if ((data_02087650[a].mPressedBits & 4) != 0) {
+    u32 inputIndex = data_02087634;
+    if ((data_02087650[inputIndex].mPressedBits & 4) != 0) {
         mUnk_1d8 = 0;
         return;
     }
@@ -513,12 +513,12 @@ void EntryMenuProcess::AdvanceEntryGrid() {
     gCurrentGroup = mGroupIndex;
     gCurrentSubgroup = mSubgroupIndex;
     data_02085a4c = mItemIndex;
-    u32 i;
+    u32 objectId;
     if ((pressedBits & 1) != 0) {
-        i = gEntryTable[mSelectedIndex].mUnk_06;
+        objectId = gEntryTable[mSelectedIndex].mUnk_06;
     } else {
-        i = gEntryTable[mSelectedIndex].mUnk_04;
+        objectId = gEntryTable[mSelectedIndex].mUnk_04;
     }
-    RequestObjectAndFadeOut(i, gEntryTable[mSelectedIndex].mUnk_08);
+    RequestObjectAndFadeOut(objectId, gEntryTable[mSelectedIndex].mUnk_08);
     gScreenTransitionHolder.mScreenTransition.EnableSubScreenBothSlots();
 }

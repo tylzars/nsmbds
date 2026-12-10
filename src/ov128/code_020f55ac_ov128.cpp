@@ -216,9 +216,9 @@ void DraggedActor::RefreshTouchPos() {
     mPrevTouchPos.mY = mTouchPos.mY;
     if (mIsDragging == 0) {
         s32 touchIndex = mTouchIndex;
-        BOOL isNewPress = 0;
+        BOOL isNewPress = FALSE;
         if (gTouchRecords[touchIndex].mDown != 0 && gTouchRecords[touchIndex].mDownChanged != 0) {
-            isNewPress = 1;
+            isNewPress = TRUE;
         }
         if (isNewPress != 0) {
             mTouchPos.mX = gTouchRecords[touchIndex].mX - mTouchOffset.mX;

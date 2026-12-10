@@ -60,8 +60,8 @@ public:
 
 Process *CreateCourseCamera(void);
 Process *CreateSceneDriver(void);
-void ApplyRectLighting(u32 a);
-void ApplyRectLightingIfCurrentSlot(u32 a);
+void ApplyRectLighting(u32 rectId);
+void ApplyRectLightingIfCurrentSlot(u32 slotIndex);
 void SetPointValue(u32 positionX, u32 positionY, u16 value);
 u16 GetPointValue(u32 positionX, u32 positionY);
 void ResetPointValues(void);

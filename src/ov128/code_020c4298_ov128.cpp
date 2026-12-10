@@ -75,12 +75,12 @@ u32 gRibbonTexPlttOffset;
 
 inline Vector::Vector() {}
 
-static inline s32 func_ov128_020c44c8_inline(TouchPoint *p) {
-    s16 a = p->mPosX;
-    if (a < 0) {
-        a = -a;
+static inline s32 func_ov128_020c44c8_inline(TouchPoint *touchPoint) {
+    s16 absPosX = touchPoint->mPosX;
+    if (absPosX < 0) {
+        absPosX = -absPosX;
     }
-    return a;
+    return absPosX;
 }
 
 inline Ribbon::Ribbon() {
@@ -90,33 +90,34 @@ inline Ribbon::Ribbon() {
 inline Ribbon::~Ribbon() {}
 
 Ribbon *TryAllocRibbonFromPoints(TouchPoint *firstPoint, TouchPoint *secondPoint) {
-    TouchPoint c = firstPoint->ComputeDifference(secondPoint);
-    if (func_ov128_020c44c8_inline(&c) < 8) {
-        return 0;
+    TouchPoint pointDelta = firstPoint->ComputeDifference(secondPoint);
+    if (func_ov128_020c44c8_inline(&pointDelta) < 8) {
+        return NULL;
     }
-    PlaneVector e(c.mPosX << 12, c.mPosY << 12);
-    PlaneVector f((s32) c.mPosX >> 1 << 12, c.mPosY >> 1 << 12);
-    PlaneVector g(firstPoint->mPosX + secondPoint->mPosX >> 1 << 12, firstPoint->mPosY + secondPoint->mPosY >> 1 << 12);
-    if (f.TryNormalize() == 0) {
-        return 0;
+    PlaneVector fixedDelta(pointDelta.mPosX << 12, pointDelta.mPosY << 12);
+    PlaneVector endOffset((s32) pointDelta.mPosX >> 1 << 12, pointDelta.mPosY >> 1 << 12);
+    PlaneVector midpoint(firstPoint->mPosX + secondPoint->mPosX >> 1 << 12,
+                         firstPoint->mPosY + secondPoint->mPosY >> 1 << 12);
+    if (endOffset.TryNormalize() == 0) {
+        return NULL;
     }
-    s32 h = f.mX;
-    if (h < 0) {
-        h = -h;
+    s32 absEndOffsetX = endOffset.mX;
+    if (absEndOffsetX < 0) {
+        absEndOffsetX = -absEndOffsetX;
     }
-    if (h < 1401) {
-        return 0;
+    if (absEndOffsetX < 1401) {
+        return NULL;
     }
-    if (ComputeLength(e) < 196608) {
-        PlaneVector i(f.mX, f.mY);
-        i.mY = (s64) i.mY * 3072 + 0x800 >> 12;
-        f.MultiplyInPlace(FX_Div(98304, ComputeLength(i)));
-        PlaneVector j = ComputeSum(g, &f.mX);
-        PlaneVector k = ComputePairDifference(&g, &f.mX);
-        firstPoint->mPosX = j.mX >> 12;
-        firstPoint->mPosY = j.mY >> 12;
-        secondPoint->mPosX = k.mX >> 12;
-        secondPoint->mPosY = k.mY >> 12;
+    if (ComputeLength(fixedDelta) < 196608) {
+        PlaneVector yScaledEndOffset(endOffset.mX, endOffset.mY);
+        yScaledEndOffset.mY = (s64) yScaledEndOffset.mY * 3072 + 0x800 >> 12;
+        endOffset.MultiplyInPlace(FX_Div(98304, ComputeLength(yScaledEndOffset)));
+        PlaneVector midpointPlusOffset = ComputeSum(midpoint, &endOffset.mX);
+        PlaneVector midpointMinusOffset = ComputePairDifference(&midpoint, &endOffset.mX);
+        firstPoint->mPosX = midpointPlusOffset.mX >> 12;
+        firstPoint->mPosY = midpointPlusOffset.mY >> 12;
+        secondPoint->mPosX = midpointMinusOffset.mX >> 12;
+        secondPoint->mPosY = midpointMinusOffset.mY >> 12;
     }
     for (s32 slot = 0; slot < 3; slot++) {
         if (gRibbons[slot].mStatus == 0) {
@@ -126,15 +127,15 @@ Ribbon *TryAllocRibbonFromPoints(TouchPoint *firstPoint, TouchPoint *secondPoint
                     TouchPoint o = gRibbons[otherSlot].mFirstPoint.ComputeDifference(firstPoint);
                     TouchPoint p = gRibbons[otherSlot].mSecondPoint.ComputeDifference(firstPoint);
                     if ((n.mPosX * o.mPosY - n.mPosY * o.mPosX) * (n.mPosX * p.mPosY - n.mPosY * p.mPosX) <= 0) {
-                        TouchPoint q =
+                        TouchPoint otherRibbonDelta =
                             gRibbons[otherSlot].mSecondPoint.ComputeDifference(&gRibbons[otherSlot].mFirstPoint);
-                        n = q;
-                        TouchPoint r = firstPoint->ComputeDifference(&gRibbons[otherSlot].mFirstPoint);
-                        o = r;
-                        TouchPoint s = secondPoint->ComputeDifference(&gRibbons[otherSlot].mFirstPoint);
-                        p = s;
+                        n = otherRibbonDelta;
+                        TouchPoint firstPointOffset = firstPoint->ComputeDifference(&gRibbons[otherSlot].mFirstPoint);
+                        o = firstPointOffset;
+                        TouchPoint secondPointOffset = secondPoint->ComputeDifference(&gRibbons[otherSlot].mFirstPoint);
+                        p = secondPointOffset;
                         if ((n.mPosX * o.mPosY - n.mPosY * o.mPosX) * (n.mPosX * p.mPosY - n.mPosY * p.mPosX) <= 0) {
-                            return 0;
+                            return NULL;
                         }
                     }
                 }
@@ -154,17 +155,17 @@ Ribbon *TryAllocRibbonFromPoints(TouchPoint *firstPoint, TouchPoint *secondPoint
         }
     }
 
-    return 0;
+    return NULL;
 }
 
 void SetupFixedRibbon(void) {
-    TouchPoint a;
-    TouchPoint b;
-    a.mPosX = 24;
-    a.mPosY = 176;
-    b.mPosX = 232;
-    b.mPosY = 176;
-    gRibbons[3].SetupFromPoints(&a, &b);
+    TouchPoint leftTouchPoint;
+    TouchPoint rightTouchPoint;
+    leftTouchPoint.mPosX = 24;
+    leftTouchPoint.mPosY = 176;
+    rightTouchPoint.mPosX = 232;
+    rightTouchPoint.mPosY = 176;
+    gRibbons[3].SetupFromPoints(&leftTouchPoint, &rightTouchPoint);
     gRibbons[3].mCrossesRemaining = 3;
     gRibbons[3].mColorIndex = 0;
     gRibbons[3].mPolygonId = 3;
@@ -188,9 +189,9 @@ void ClearRibbonStatusesExceptLast(s32 param_1) {
 }
 
 void AdvanceRibbons(void) {
-    for (s32 a = 0; a < 4; a++) {
-        if (gRibbons[a].mStatus != 0) {
-            gRibbons[a].AdvanceHandlerFunc();
+    for (s32 ribbonIndex = 0; ribbonIndex < 4; ribbonIndex++) {
+        if (gRibbons[ribbonIndex].mStatus != 0) {
+            gRibbons[ribbonIndex].AdvanceHandlerFunc();
         }
     }
 }
@@ -199,14 +200,14 @@ void DrawRibbons(void) {
     NNS_G3dGeFlushBuffer();
     reg_G3_MTX_MODE = 2;
     G3_LoadMtx43(&gViewMatrix);
-    Vector a(0, 0, -4088);
-    RotateYZ(a, -8192);
-    reg_G3_LIGHT_VECTOR = (((s16) a.x >> 3) & 0x3ff) | ((((s16) a.y >> 3) & 0x3ff) << 10) |
-                          ((((s16) a.z >> 3) & 0x3ff) << 20) | 0x40000000;
+    Vector lightVector(0, 0, -4088);
+    RotateYZ(lightVector, -8192);
+    reg_G3_LIGHT_VECTOR = (((s16) lightVector.x >> 3) & 0x3ff) | ((((s16) lightVector.y >> 3) & 0x3ff) << 10) |
+                          ((((s16) lightVector.z >> 3) & 0x3ff) << 20) | 0x40000000;
     reg_G3_LIGHT_COLOR = 0x40007fff;
-    for (s32 b = 0; b < 4; b++) {
-        if (gRibbons[b].mStatus != 0) {
-            gRibbons[b].DrawVertexGrid();
+    for (s32 ribbonIndex = 0; ribbonIndex < 4; ribbonIndex++) {
+        if (gRibbons[ribbonIndex].mStatus != 0) {
+            gRibbons[ribbonIndex].DrawVertexGrid();
         }
     }
 }

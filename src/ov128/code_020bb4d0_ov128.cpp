@@ -254,13 +254,13 @@ s32 TwoCameraScene::GetScreenMode() {
     return 2;
 }
 
-void func_ov128_020bb608(s32 a, s32 b, s32 c) {
-    b += data_ov128_020fb2c4[a];
-    StartSoundSeqArcAndSetupTracks(0, b, 4, 0, 0, func_ov128_020bb5f8(c));
+void func_ov128_020bb608(s32 offsetTableIndex, s32 b, s32 fixedX) {
+    b += data_ov128_020fb2c4[offsetTableIndex];
+    StartSoundSeqArcAndSetupTracks(0, b, 4, 0, 0, func_ov128_020bb5f8(fixedX));
 }
 
-s32 func_ov128_020bb5f8(s32 a) {
-    return ComputeSoundPanFromFixedX(a + 0x80000);
+s32 func_ov128_020bb5f8(s32 fixedX) {
+    return ComputeSoundPanFromFixedX(fixedX + 0x80000);
 }
 
 void TwoCameraScene::OpenButtonPanel() {

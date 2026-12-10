@@ -17,8 +17,8 @@
 #include "ov000/code_020a12dc.h"
 #include "ov000/code_020a3a5c.h"
 
-static inline Vec3 *func_ov010_020ce46c_inline(Vector *p) {
-    return p;
+static inline Vec3 *func_ov010_020ce46c_inline(Vector *vector) {
+    return vector;
 }
 
 inline Vector::Vector() {}
@@ -41,15 +41,15 @@ Process *CreateCourseCamera(void) {
     return new CourseCamera();
 }
 
-void ApplyRectLightingIfCurrentSlot(u32 a) {
-    if (a != gCurrentSlot) {
+void ApplyRectLightingIfCurrentSlot(u32 slotIndex) {
+    if (slotIndex != gCurrentSlot) {
         return;
     }
-    ApplyRectLighting(GetObjectBySlot(a)->mContainingRectId);
+    ApplyRectLighting(GetObjectBySlot(slotIndex)->mContainingRectId);
 }
 
-void ApplyRectLighting(u32 a) {
-    SetLightAndMaterialFromTable(GetRectLightTableIndex(a));
+void ApplyRectLighting(u32 rectId) {
+    SetLightAndMaterialFromTable(GetRectLightTableIndex(rectId));
 }
 
 s32 CourseCamera::TryInitOnCreate() {
@@ -75,13 +75,13 @@ s32 CourseCamera::DrawObject() {
     NNS_G3dGeFlushBuffer();
     G3i_LookAt_(func_ov010_020ce46c_inline(&mCamPos), func_ov010_020ce46c_inline(&mCamUp),
                 func_ov010_020ce46c_inline(&mCamTarget), 1, &mViewMatrix);
-    Vec3 *c = func_ov010_020ce46c_inline(&mCamTarget);
-    Vec3 *b = func_ov010_020ce46c_inline(&mCamUp);
-    Vec3 *a = func_ov010_020ce46c_inline(&mCamPos);
-    NNS_G3dGlb.mCamPos = *a;
-    NNS_G3dGlb.mCamUp = *b;
-    NNS_G3dGlb.mCamTarget = *c;
-    G3i_LookAt_(a, b, c, 0, &data_027e0114);
+    Vec3 *cameraTarget = func_ov010_020ce46c_inline(&mCamTarget);
+    Vec3 *cameraUp = func_ov010_020ce46c_inline(&mCamUp);
+    Vec3 *cameraPos = func_ov010_020ce46c_inline(&mCamPos);
+    NNS_G3dGlb.mCamPos = *cameraPos;
+    NNS_G3dGlb.mCamUp = *cameraUp;
+    NNS_G3dGlb.mCamTarget = *cameraTarget;
+    G3i_LookAt_(cameraPos, cameraUp, cameraTarget, 0, &data_027e0114);
     NNS_G3dGlb.mFlag = NNS_G3dGlb.mFlag & ~0xe8;
     return CameraProcess::DrawObject();
 }
@@ -169,9 +169,9 @@ void CourseCamera::AdvanceFollowState() {
     SetOrthoProjection(halfHeight, -halfHeight, -halfWidth, halfWidth, FX_Div(halfWidth, 0x80000));
 }
 
-void CourseCamera::SetState(s32 a) {
-    mState = a;
-    mStateFunc = gCamStateUpdateFuncs[a];
+void CourseCamera::SetState(s32 state) {
+    mState = state;
+    mStateFunc = gCamStateUpdateFuncs[state];
     mEnterPending = 1;
 }
 

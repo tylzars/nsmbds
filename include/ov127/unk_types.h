@@ -330,7 +330,7 @@ void AddOamEntryWithMatrix(s32 a, void *b, s32 c, s32 d, s32 e, s32 f, void *g);
 void WriteQuaternionBetweenVectors(Quaternion *quat, Vector *firstVector, Vector *secondVector);
 void WriteRotationMatrixAtOrigin(Quaternion *quat, MtxFx43 *matrix);
 
-void func_ov128_020bb608(s32 a, s32 b, s32 c);
+void func_ov128_020bb608(s32 offsetTableIndex, s32 b, s32 fixedX);
 void StartSound2(s32 soundId);
 void *func_ov130_02124a5c(void *a, u32 b);
 void *func_ov130_021249ec(void *a, u32 b);
