@@ -56,11 +56,11 @@ Character::~Character() {
     func_0204430c(&gWjmpAnimationFile);
     func_0204430c(&gSdownAnimationFile);
     func_0204430c(&gStruggleAnimationFile);
-    gJumpAnimation = 0;
-    gAlternateJumpAnimation = 0;
-    gWjmpAnimation = 0;
-    gSdownAnimation = 0;
-    gStruggleAnimation = 0;
+    gJumpAnimation = NULL;
+    gAlternateJumpAnimation = NULL;
+    gWjmpAnimation = NULL;
+    gSdownAnimation = NULL;
+    gStruggleAnimation = NULL;
 }
 
 BOOL Character::TryInitModelAndAnimation() {
@@ -72,10 +72,10 @@ BOOL Character::TryInitModelAndAnimation() {
     gSdownAnimation = func_ov130_021249cc(&gSdownAnimationFile);
     gStruggleAnimation = func_ov130_021249cc(&gStruggleAnimationFile);
     if (!mModelAndAnimation.TryInitModelAndAnm(modelHeader, gJumpAnimation, 0, 0, 0)) {
-        return 0;
+        return FALSE;
     }
     mAnimationIndex = 0;
-    if (gSceneFirstCamera != 0) {
+    if (gSceneFirstCamera != NULL) {
         gSceneFirstCamera->ProjectToScreen(&mPos, &mScreenPosX);
     }
     if (IsEqual(data_0208b61c->mKindNumber, 0x15a)) {
@@ -84,7 +84,7 @@ BOOL Character::TryInitModelAndAnimation() {
     }
     mModelAndAnimation.StartAnm(gJumpAnimation, 0, 0x40000000, 0x800, 0);
     StartHidden();
-    return 1;
+    return TRUE;
 }
 
 NNSG3dResFileHeader **gAnimationTable[3] = {&gJumpAnimation, &gAlternateJumpAnimation, &gWjmpAnimation};
@@ -163,8 +163,8 @@ void Character::AdvanceHidden() {
     mPos.y = 0;
 }
 
-void Character::StartLaunchAfterTimer(s16 a) {
-    mTimer = a;
+void Character::StartLaunchAfterTimer(s16 launchFrameCount) {
+    mTimer = launchFrameCount;
     mHandlerFunc = &Character::AdvanceLaunchAfterTimer;
 }
 
@@ -520,7 +520,7 @@ BOOL Character::TryInitCharacters(s32 count) {
     gCharacterFallsRemaining = count;
     for (i = 0; i < gCharacterTotal; i++) {
         if (!gCharacterArray[i].TryInitModelAndAnimation()) {
-            return 0;
+            return FALSE;
         }
         gCharacterArray[i].StartHidden();
         gCharacterArray[i].RefreshModelMatrix();
@@ -531,7 +531,7 @@ BOOL Character::TryInitCharacters(s32 count) {
         gContactTargetCount++;
     }
     gMaxFallVelocityY = -0x1e00;
-    return 1;
+    return TRUE;
 }
 
 void PlaceCharactersFromStartTable() {
@@ -559,10 +559,10 @@ BOOL IsEveryCharacterHidden() {
     s32 i;
     for (i = 0; i < gCharacterTotal; i++) {
         if (gCharacterArray[i].mHandlerFunc != &Character::AdvanceHidden) {
-            return 0;
+            return FALSE;
         }
     }
-    return 1;
+    return TRUE;
 }
 
 s32 gStartVelocityXFactor = 0x180;

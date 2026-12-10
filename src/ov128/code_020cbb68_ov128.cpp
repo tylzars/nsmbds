@@ -128,7 +128,7 @@ void UnkStruct_020cbb68::ResetForStartCode(s32 a) {
     mNoTouchDiceTopValues[1] = 6;
     mDealer.StartShuffleThenDeal(4, 5, &mDiceStartCount);
     mDealer.mUnk_2ea = 1;
-    mDealer.mUnk_24 = 2;
+    mDealer.mMode = 2;
     SetAllValueWeights(5);
     s32 b;
     for (b = 0; b < 5; b++) {

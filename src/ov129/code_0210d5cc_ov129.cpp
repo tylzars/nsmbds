@@ -699,7 +699,7 @@ void MultiDraggedActorScene::ResetForStartCode(s32 startCode) {
     mDropperVelocityX = 0;
     gThirdKindX = 128;
     gThirdKindY = 160;
-    mDropperEntry.SetupFromTable(data_ov127_020b4ca0, 0, 1, 1, 1);
+    mDropperEntry.SetupFromTable(gDropperSequenceTable, 0, 1, 1, 1);
     mDropperEntry.mIsRunning = 1;
     mDropperEntry.mScreenGap = GetScreenGap();
     mTrailEntry.SetupFromTable(data_ov127_020b5494, 0, 1, 1, 1);
@@ -1005,25 +1005,25 @@ void MultiDraggedActorScene::AdvanceDropper() {
 void MultiDraggedActorScene::AdvanceDropperSequence() {
     if (mAtTargetFrames == 60) {
         mDropperSequenceIndex = 1;
-        mDropperEntry.SetupFromTable(&data_ov127_020b4ca0[mDropperSequenceIndex], 0, 1, 1, 1);
+        mDropperEntry.SetupFromTable(&gDropperSequenceTable[mDropperSequenceIndex], 0, 1, 1, 1);
         mDropperEntry.mIsRunning = 1;
         return;
     }
     if (mAtTargetFrames == 480) {
         mDropperSequenceIndex = 3;
-        mDropperEntry.SetupFromTable(&data_ov127_020b4ca0[mDropperSequenceIndex], 0, 1, 1, 1);
+        mDropperEntry.SetupFromTable(&gDropperSequenceTable[mDropperSequenceIndex], 0, 1, 1, 1);
         mDropperEntry.mIsRunning = 1;
         return;
     }
     if (mDropperSequenceIndex == 1 && mDropperEntry.mIsRunning == 0) {
         mDropperSequenceIndex = 2;
-        mDropperEntry.SetupFromTable(&data_ov127_020b4ca0[mDropperSequenceIndex], 0, 1, 1, 1);
+        mDropperEntry.SetupFromTable(&gDropperSequenceTable[mDropperSequenceIndex], 0, 1, 1, 1);
         mDropperEntry.mIsRunning = 1;
         return;
     }
     if (mDropperSequenceIndex == 3 && mDropperEntry.mIsRunning == 0) {
         mDropperSequenceIndex = 0;
-        mDropperEntry.SetupFromTable(&data_ov127_020b4ca0[mDropperSequenceIndex], 0, 1, 1, 1);
+        mDropperEntry.SetupFromTable(&gDropperSequenceTable[mDropperSequenceIndex], 0, 1, 1, 1);
         mDropperEntry.mIsRunning = 1;
     }
 }

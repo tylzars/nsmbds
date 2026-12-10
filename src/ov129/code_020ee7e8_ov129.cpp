@@ -102,7 +102,7 @@ void UnkStruct_020f07e4::ResetForStartCode(s32 a) {
     mDealProgress = 0;
     mDealer.mUnk_2ea = 1;
     mDealer.StartShuffleThenDeal(4, 5, &mDealProgress);
-    mDealer.mUnk_24 = 1;
+    mDealer.mMode = 1;
     mTimer = 0;
     ResetTimersAndEnterDealState();
 }

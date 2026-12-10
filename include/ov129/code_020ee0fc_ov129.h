@@ -76,7 +76,7 @@ public:
     void ResetTimersAndEnterDealState();
 
     /* 97c */ Unk020f07e4Fn mHandlerFunc;
-    /* 984 */ UnkStruct_0209dcac mDealer;
+    /* 984 */ Dealer mDealer;
     /* cf4 */ MultiPiece mPiecesOfFirstPlayer[80];
     /* 20f4 */ MultiPiece mPiecesOfSecondPlayer[80];
     /* 34f4 */ PlayerPieces mPlayerPieces[2];

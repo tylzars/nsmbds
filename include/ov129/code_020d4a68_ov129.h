@@ -36,7 +36,7 @@ public:
     u8 RefreshRepeatKindAndTopValues();
     void StartRevealAndMoveAllToRowY();
     s32 SortDiceByRepeatsAndSetTargets();
-    BOOL AdvanceDiceRerollsAndIsDone(UnkStruct_0209dcac *a);
+    BOOL AdvanceDiceRerollsAndIsDone(Dealer *a);
     BOOL TryConfirmByTouch();
     void StartDieByCount(s32 a);
     BOOL DoesEveryDieShowFinalImageAtZeroX();
@@ -113,7 +113,7 @@ public:
     /* 984 */ u8 pad_984[0x8];
     /* 98c */ UnkStruct_020bbea0 mTokenSlots[32];
     /* 118c */ UnkStruct_020bba38 mTokenPool;
-    /* 129c */ UnkStruct_0209dcac mDealer;
+    /* 129c */ Dealer mDealer;
     /* 160c */ PlayerCycle mPlayerCycle;
     /* 1620 */ MultiDie mDice[20];
     /* 1bc0 */ PlayerDice mPlayerDice[4];

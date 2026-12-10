@@ -592,7 +592,7 @@ void UnkStruct_020c970c::AdvanceUntilPlayerCycleEnds() {
 void UnkStruct_020c970c::StartInitialHandOut() {
     mDealer.StartShuffleThenDeal(4, data_02088804 * 2, &mHandedOutCardCount);
     mDealer.mUnk_2ea = 1;
-    mDealer.mUnk_24 = 2;
+    mDealer.mMode = 2;
     mHandlerFunc = &UnkStruct_020c970c::AdvanceInitialHandOut;
     mHandOutIntroTimer = 120;
     mPlacedCardCount = 0;

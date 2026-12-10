@@ -9,13 +9,13 @@
 
 struct NNSG3dResFileHeader;
 
-class UnkStruct_0209dcac;
-typedef void (UnkStruct_0209dcac::*Unk0209dcacFn)();
+class Dealer;
+typedef void (Dealer::*Unk0209dcacFn)();
 
-class UnkStruct_0209dcac {
+class Dealer {
 public:
-    UnkStruct_0209dcac();
-    ~UnkStruct_0209dcac();
+    Dealer();
+    ~Dealer();
     void SetIdentityMatrices();
     void AdvanceWin();
     void StartWin();
@@ -23,11 +23,11 @@ public:
     void StartFail();
     BOOL IsDealing();
     void AdvanceDealCycles();
-    void StartDealCycles(s16 a, s16 *b);
+    void StartDealCycles(s16 dealCycles, s16 *dealtCountPtr);
     void AdvanceDealSequence();
-    void StartDeal(s16 a, s16 *b);
+    void StartDeal(s16 dealCycles, s16 *dealtCountPtr);
     void AdvanceShuffleThenDeal();
-    void StartShuffleThenDeal(s32 a, s16 b, s16 *c);
+    void StartShuffleThenDeal(s32 a, s16 dealCycles, s16 *dealtCountPtr);
     BOOL IsReadyInWaitFilePose();
     BOOL IsReady();
     void NopHandler();
@@ -35,16 +35,16 @@ public:
     void DrawModelsWithLights();
     void AdvanceHandlerLightsAndPathModel();
     BOOL LoadModelsAndStart();
-    void HideNodesNotInMask(NNSG3dRS *a);
+    void HideNodesNotInMask(NNSG3dRS *renderState);
 
     /* 00 */ Unk0209dcacFn mHandlerFunc;
     /* 08 */ Vector mUnk_08;
     /* 18 */ Rotation mUnk_18;
-    /* 24 */ s16 mUnk_24;
+    /* 24 */ s16 mMode;
     /* 26 */ u8 pad_26[0x2];
     /* 28 */ ModelRenderDefaultScaleBlend mCharacterModel;
     /* f4 */ ModelRenderDefaultScale mBoardModel;
-    /* 184 */ UnkStruct_0209dba8 mPathModel;
+    /* 184 */ PathModel mPathModel;
     /* 2d8 */ s16 *mDealtCountPtr;
     /* 2dc */ s16 mCyclesRemaining;
     /* 2de */ s16 mNotifyAtCyclesRemaining;

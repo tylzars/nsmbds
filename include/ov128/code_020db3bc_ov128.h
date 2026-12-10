@@ -21,7 +21,7 @@ public:
     virtual BOOL TryAllowSceneFinish(s32 a);
     void DrawPiecesToStartRemaining();
 
-    /* 2ddc */ UnkStruct_0209dcac mDealer;
+    /* 2ddc */ Dealer mDealer;
     /* 314c */ Piece mPieces[80];
     /* 440c */ s16 mState;
     /* 440e */ s16 mTimer;

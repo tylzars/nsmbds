@@ -13,8 +13,8 @@ extern "C" void MTX_RotX33_(MtxFx33 *a, s32 b, s32 c);
 class Camera {
 public:
     Camera();
-    void ProjectToScreen(Vec3 *a, s16 *b);
-    void ProjectToScreenInts(Vec3 *a, s32 *b, s32 *c);
+    void ProjectToScreen(Vec3 *worldPos, s16 *screenPos);
+    void ProjectToScreenInts(Vec3 *worldPos, s32 *screenColumn, s32 *screenRow);
     void RefreshMatrices();
     void ResetView();
     void ResetFallingPartsView();
@@ -28,24 +28,24 @@ public:
     /* c4 */ s16 mFovAngle;
 };
 
-class UnkStruct_0209dc3c : public MaterialShapeModel {
+class ShadowModel : public MaterialShapeModel {
 public:
-    UnkStruct_0209dc3c() {}
-    virtual ~UnkStruct_0209dc3c() {}
+    ShadowModel() {}
+    virtual ~ShadowModel() {}
 };
 
-typedef struct Unk020b1a3cA {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ Vec3 *mUnk_04;
-} Unk020b1a3cA;
+typedef struct WalkPath {
+    /* 00 */ s32 mPointCount;
+    /* 04 */ Vec3 *mPoints;
+} WalkPath;
 
-class UnkStruct_0209dba8;
-typedef void (UnkStruct_0209dba8::*Unk0209dba8Fn)();
+class PathModel;
+typedef void (PathModel::*Unk0209dba8Fn)();
 
-class UnkStruct_0209dba8 {
+class PathModel {
 public:
-    UnkStruct_0209dba8();
-    ~UnkStruct_0209dba8();
+    PathModel();
+    ~PathModel();
     void AdvanceTimerThenStartPath();
     void StartPause();
     void AdvanceAlongPath();
@@ -55,15 +55,15 @@ public:
     void RefreshMatrixAndDrawModel();
     void AdvanceHandlerAndFacing();
     void LoadModelsAndStart();
-    void ApplyJointTilt(NNSG3dRS *a);
+    void ApplyJointTilt(NNSG3dRS *renderState);
 
     /* 00 */ ModelFile mKinoDModelFile;
     /* 08 */ ModelFile mShadowCylinderModelFile;
     /* 10 */ UnkStruct_021249ec mKinoWaitFile;
     /* 18 */ UnkStruct_021249ec mKinoWalkFile;
     /* 20 */ ModelRenderDefaultScaleBlend mModel;
-    /* ec */ UnkStruct_0209dc3c mShadow;
-    /* f8 */ Unk020b1a3cA *mPath;
+    /* ec */ ShadowModel mShadow;
+    /* f8 */ WalkPath *mPath;
     /* fc */ Unk0209dba8Fn mHandlerFunc;
     /* 104 */ Vector mUnk_104;
     /* 114 */ Vector mPos;
@@ -78,11 +78,11 @@ public:
     /* 150 */ s32 mIsFacingPoint;
 };
 
-extern Unk020b1a3cA gPaths[4];
-extern Vec3 data_ov127_020b1a5c[];
-extern Vec3 data_ov127_020b1a80[];
-extern Vec3 data_ov127_020b1aa4[];
-extern Vec3 data_ov127_020b1ad4[];
+extern WalkPath gPaths[4];
+extern Vec3 gPath3Points[];
+extern Vec3 gPath2Points[];
+extern Vec3 gPath0Points[];
+extern Vec3 gPath1Points[];
 extern const Vec3 gFacingPoint;
 
 void ApplyJointTiltCallback(NNSG3dRS *renderState);

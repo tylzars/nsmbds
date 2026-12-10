@@ -441,13 +441,13 @@ void UnkStruct_020ccd94::DrawPlayersAndFollowers() {
                 u8 imageId = gMultiPlayerSequenceImages[mPlayers[i].mImageSequence][mPlayers[i].mImageIndex];
                 void *imageEntry;
                 if (i == 0) {
-                    imageEntry = data_ov127_020b5cac[imageId];
+                    imageEntry = gImageEntryTable0[imageId];
                 } else if (i == 1) {
-                    imageEntry = data_ov127_020b6280[imageId];
+                    imageEntry = gImageEntryTable1[imageId];
                 } else if (i == 2) {
-                    imageEntry = data_ov127_020b6854[imageId];
+                    imageEntry = gImageEntryTable2[imageId];
                 } else {
-                    imageEntry = data_ov127_020b6e28[imageId];
+                    imageEntry = gImageEntryTable3[imageId];
                 }
                 DrawEntriesOnBoth(imageEntry, playerColumn, playerLine - 224, -1, -1);
             }

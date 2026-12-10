@@ -29,96 +29,93 @@ const s16 gLightPatternFrameCounts[8] = {0x78, 0x1e, 0x1e, 0x78, 0x1e, 0x1e, 0xb
 const char gBoardMaterialName[20] = "mat_board";
 const char gLightMaterialName[20] = "mat_light";
 const char gSlotMaterialName[20] = "mat_slot";
-const char data_ov127_020a6d64[20] = "mat_board";
-const char data_ov127_020a6d78[20] = "mat_light";
-const char data_ov127_020a6d8c[20] = "mat_slot";
+const char gDrawBoardMaterialName[20] = "mat_board";
+const char gDrawLightMaterialName[20] = "mat_light";
+const char gDrawSlotMaterialName[20] = "mat_slot";
 const MtxFx43 gIdentityMatrix = {{{{0x1000, 0, 0}, {0, 0x1000, 0}, {0, 0, 0x1000}, {0, 0, 0}}}};
-Vec3 data_ov127_020b1a5c[3] = {{-0x27000, 0, -0x11000}, {0xc000, 0, -0x11000}, {0x27000, 0, -0x11000}};
-Vec3 data_ov127_020b1a80[3] = {{0x27000, 0, -0x11000}, {0xc000, 0, -0x11000}, {-0x27000, 0, -0x11000}};
-Vec3 data_ov127_020b1aa4[4] = {
-    {0x27000, 0, -0x34000}, {0xc000, 0, -0x34000}, {-0x4000, 0, -0x11000}, {-0x27000, 0, -0x11000}};
-Vec3 data_ov127_020b1ad4[4] = {
-    {-0x27000, 0, -0x11000}, {-0x4000, 0, -0x11000}, {0xc000, 0, -0x34000}, {0x27000, 0, -0x34000}};
-Unk020b1a3cA gPaths[4] = {
-    {4, data_ov127_020b1aa4}, {4, data_ov127_020b1ad4}, {3, data_ov127_020b1a80}, {3, data_ov127_020b1a5c}};
+Vec3 gPath3Points[3] = {{-0x27000, 0, -0x11000}, {0xc000, 0, -0x11000}, {0x27000, 0, -0x11000}};
+Vec3 gPath2Points[3] = {{0x27000, 0, -0x11000}, {0xc000, 0, -0x11000}, {-0x27000, 0, -0x11000}};
+Vec3 gPath0Points[4] = {{0x27000, 0, -0x34000}, {0xc000, 0, -0x34000}, {-0x4000, 0, -0x11000}, {-0x27000, 0, -0x11000}};
+Vec3 gPath1Points[4] = {{-0x27000, 0, -0x11000}, {-0x4000, 0, -0x11000}, {0xc000, 0, -0x34000}, {0x27000, 0, -0x34000}};
+WalkPath gPaths[4] = {{4, gPath0Points}, {4, gPath1Points}, {3, gPath2Points}, {3, gPath3Points}};
 
-static inline void func_ov127_0209d81c_inline(s32 d, s32 c, s32 b, s16 *a) {
-    ApproachTargetAngleByDivisorNoMin(a, b, c, d);
+static inline void func_ov127_0209d81c_inline(s32 maxStep, s32 divisor, s32 target, s16 *angle) {
+    ApproachTargetAngleByDivisorNoMin(angle, target, divisor, maxStep);
 }
 
 inline Vector::Vector() {}
 
-static inline BOOL func_ov127_0209dfc4_inline2(UnkStruct_0209dcac *p);
+static inline BOOL func_ov127_0209dfc4_inline2(Dealer *dealer);
 
 static inline Unk0209dba8Fn func_ov127_020b1a0c_inline() {
-    return &UnkStruct_0209dba8::AdvanceAlongPath;
+    return &PathModel::AdvanceAlongPath;
 }
 
 static inline Unk0209dcacFn func_ov127_020b1a04_inline() {
-    return &UnkStruct_0209dcac::AdvanceFail;
+    return &Dealer::AdvanceFail;
 }
 
 static inline Unk0209dba8Fn func_ov127_020b1a1c_inline() {
-    return &UnkStruct_0209dba8::AdvanceAlongPath;
+    return &PathModel::AdvanceAlongPath;
 }
 
 static inline Unk0209dcacFn func_ov127_020b19e4_inline() {
-    return &UnkStruct_0209dcac::AdvanceShuffleThenDeal;
+    return &Dealer::AdvanceShuffleThenDeal;
 }
 
-static inline BOOL func_ov127_0209e7d0_inline(UnkStruct_0209dcac *p) {
-    return p->mHandlerFunc == &UnkStruct_0209dcac::NopHandler;
+static inline BOOL func_ov127_0209e7d0_inline(Dealer *dealer) {
+    return dealer->mHandlerFunc == &Dealer::NopHandler;
 }
 
 static inline Unk0209dba8Fn func_ov127_020b19f4_inline() {
-    return &UnkStruct_0209dba8::AdvanceTimerThenStartPath;
+    return &PathModel::AdvanceTimerThenStartPath;
 }
 
-static inline BOOL func_ov127_0209dfc4_inline2(UnkStruct_0209dcac *p) {
-    return p->mHandlerFunc != &UnkStruct_0209dcac::AdvanceDealCycles;
+static inline BOOL func_ov127_0209dfc4_inline2(Dealer *dealer) {
+    return dealer->mHandlerFunc != &Dealer::AdvanceDealCycles;
 }
 
 static inline Unk0209dcacFn func_ov127_020b1a34_inline() {
-    return &UnkStruct_0209dcac::AdvanceDealCycles;
+    return &Dealer::AdvanceDealCycles;
 }
 
 static inline Unk0209dcacFn func_ov127_020b1a14_inline() {
-    return &UnkStruct_0209dcac::NopHandler;
+    return &Dealer::NopHandler;
 }
 
 static inline Unk0209dcacFn func_ov127_020b19dc_inline() {
-    return &UnkStruct_0209dcac::AdvanceWin;
+    return &Dealer::AdvanceWin;
 }
 
 static inline Unk0209dcacFn func_ov127_020b19cc_inline() {
-    return &UnkStruct_0209dcac::AdvanceDealSequence;
+    return &Dealer::AdvanceDealSequence;
 }
 
-static inline BOOL func_ov127_0209dfc4_inline1(UnkStruct_0209dcac *p) {
-    return p->mHandlerFunc == &UnkStruct_0209dcac::AdvanceDealSequence || !func_ov127_0209dfc4_inline2(p);
+static inline BOOL func_ov127_0209dfc4_inline1(Dealer *dealer) {
+    return dealer->mHandlerFunc == &Dealer::AdvanceDealSequence || !func_ov127_0209dfc4_inline2(dealer);
 }
 
-static inline void func_ov127_0209d81c_inline2(UnkStruct_0209dba8 *p, s16 facingAngle, s16 angleDifference) {
+static inline void func_ov127_0209d81c_inline2(PathModel *pathModel, s16 facingAngle, s16 angleDifference) {
     s32 bodyTargetAngle;
-    if (p->mHandlerFunc != &UnkStruct_0209dba8::AdvanceAlongPath) {
+    if (pathModel->mHandlerFunc != &PathModel::AdvanceAlongPath) {
         bodyTargetAngle = (s16) ((vu32) (facingAngle - angleDifference));
-        func_ov127_0209d81c_inline(0x200, 8, bodyTargetAngle, &p->mRotation.mAngleY);
+        func_ov127_0209d81c_inline(0x200, 8, bodyTargetAngle, &pathModel->mRotation.mAngleY);
     }
 }
 
-static inline BOOL func_ov127_0209e75c_inline(UnkStruct_0209dcac *p) {
-    BOOL isReadyInPose = 0;
-    BOOL hasHandler = p->mHandlerFunc != &UnkStruct_0209dcac::NopHandler;
+static inline BOOL func_ov127_0209e75c_inline(Dealer *dealer) {
+    BOOL isReadyInPose = FALSE;
+    BOOL hasHandler = dealer->mHandlerFunc != &Dealer::NopHandler;
     if (hasHandler == 0) {
-        if (p->mCharacterModel.mAnimationResource == func_0205a70c(p->mLuigiDWaitFile.mData, 0)) {
-            isReadyInPose = 1;
+        if (dealer->mCharacterModel.mAnimationResource == func_0205a70c(dealer->mLuigiDWaitFile.mData, 0)) {
+            isReadyInPose = TRUE;
         }
     }
     return isReadyInPose;
 }
 
-UnkStruct_0209dcac::UnkStruct_0209dcac()
-    : mUnk_24(0), mShuffleStartCount(0), mUnk_2ea(0), mLuigiDModelFile(FILE_LUIGI_MODEL_MG_LUIGI_D_NSBMD),
+Dealer::Dealer()
+    : mMode(0), mShuffleStartCount(0), mUnk_2ea(0), mLuigiDModelFile(FILE_LUIGI_MODEL_MG_LUIGI_D_NSBMD),
       mCasinoBackModelFile(FILE_CASINO_CASINO_BACK_NSBMD), mLuigiDWaitFile(FILE_LUIGI_MODEL_MG_LUIGI_D_WAIT_NSBCA),
       mLuigiDShuffleStartFile(FILE_LUIGI_MODEL_MG_LUIGI_D_SHUFFLE_START_NSBCA),
       mLuigiDShuffleFile(FILE_LUIGI_MODEL_MG_LUIGI_D_SHUFFLE_NSBCA),
@@ -131,14 +128,14 @@ UnkStruct_0209dcac::UnkStruct_0209dcac()
       mLuigiDWinFile(FILE_LUIGI_MODEL_MG_LUIGI_D_WIN_NSBCA),
       mLuigiDWinEndFile(FILE_LUIGI_MODEL_MG_LUIGI_D_WIN_END_NSBCA),
       mLuigiDLoseFile(FILE_LUIGI_MODEL_MG_LUIGI_D_LOSE_NSBCA) {
-    mCharacterModelHeader = 0;
-    mBoardModelHeader = 0;
+    mCharacterModelHeader = NULL;
+    mBoardModelHeader = NULL;
     mIsShuffleSoundStarted = 0;
     mIsDealEndSoundStarted = 0;
     mVisibleNodeMask = -1;
 }
 
-UnkStruct_0209dcac::~UnkStruct_0209dcac() {
+Dealer::~Dealer() {
     func_0204430c(&mLuigiDModelFile);
     func_0204430c(&mCasinoBackModelFile);
     func_0204430c(&mLuigiDWaitFile);
@@ -156,10 +153,10 @@ UnkStruct_0209dcac::~UnkStruct_0209dcac() {
 }
 
 void HideNodesNotInMaskCallback(NNSG3dRS *renderState) {
-    ((UnkStruct_0209dcac *) renderState->mRenderObj->mPtrUser)->HideNodesNotInMask(renderState);
+    ((Dealer *) renderState->mRenderObj->mPtrUser)->HideNodesNotInMask(renderState);
 }
 
-void UnkStruct_0209dcac::HideNodesNotInMask(NNSG3dRS *renderState) {
+void Dealer::HideNodesNotInMask(NNSG3dRS *renderState) {
     s32 node;
     if ((renderState->mFlag & 4) != 0) {
         node = renderState->mCurrentNode;
@@ -171,7 +168,7 @@ void UnkStruct_0209dcac::HideNodesNotInMask(NNSG3dRS *renderState) {
     }
 }
 
-BOOL UnkStruct_0209dcac::LoadModelsAndStart() {
+BOOL Dealer::LoadModelsAndStart() {
     NNSG3dResFileHeader *waitFileData;
     mCharacterModelHeader = func_ov130_02124a00(&mLuigiDModelFile);
     waitFileData = func_ov130_021249cc(&mLuigiDWaitFile);
@@ -197,7 +194,7 @@ BOOL UnkStruct_0209dcac::LoadModelsAndStart() {
     mUnk_18.mAngleX = gZeroRotation.mAngleX;
     mUnk_18.mAngleY = gZeroRotation.mAngleY;
     mUnk_18.mAngleZ = gZeroRotation.mAngleZ;
-    mDealtCountPtr = 0;
+    mDealtCountPtr = NULL;
     mVisibleNodeMask = mVisibleNodeMask & ~2;
     EnterReadyState();
     mBoardModelHeader = func_ov130_02124a00(&mCasinoBackModelFile);
@@ -227,7 +224,7 @@ BOOL UnkStruct_0209dcac::LoadModelsAndStart() {
     return TRUE;
 }
 
-void UnkStruct_0209dcac::AdvanceHandlerLightsAndPathModel() {
+void Dealer::AdvanceHandlerLightsAndPathModel() {
     if (mHandlerFunc) {
         (this->*mHandlerFunc)();
     }
@@ -243,7 +240,7 @@ void UnkStruct_0209dcac::AdvanceHandlerLightsAndPathModel() {
     mPathModel.AdvanceHandlerAndFacing();
 }
 
-void UnkStruct_0209dcac::DrawModelsWithLights() {
+void Dealer::DrawModelsWithLights() {
     if (!(data_0208b594 & 1)) {
         return;
     }
@@ -277,13 +274,13 @@ void UnkStruct_0209dcac::DrawModelsWithLights() {
     func_0205a2d8(mBoardModel.mModelResource, 1, 0x400);
     boardMaterial = NNS_G3dGetResDictIdxByName(
         &PTR_AT(NNSG3dResMat, mBoardModel.mModelResource, mBoardModel.mModelResource->mOfsMat)->mDict,
-        (const Unk0205a390K *) data_ov127_020a6d64);
+        (const Unk0205a390K *) gDrawBoardMaterialName);
     NNS_G3dGetResDictIdxByName(
         &PTR_AT(NNSG3dResMat, mBoardModel.mModelResource, mBoardModel.mModelResource->mOfsMat)->mDict,
-        (const Unk0205a390K *) data_ov127_020a6d78);
+        (const Unk0205a390K *) gDrawLightMaterialName);
     slotMaterial = NNS_G3dGetResDictIdxByName(
         &PTR_AT(NNSG3dResMat, mBoardModel.mModelResource, mBoardModel.mModelResource->mOfsMat)->mDict,
-        (const Unk0205a390K *) data_ov127_020a6d8c);
+        (const Unk0205a390K *) gDrawSlotMaterialName);
     NNS_G3dMdlSetMdlEmi(mBoardModel.mModelResource, boardMaterial,
                         (u16) (emissionLevels[0] | (emissionLevels[1] << 5) | (emissionLevels[2] << 10)));
     NNS_G3dMdlSetMdlEmi(mBoardModel.mModelResource, slotMaterial,
@@ -294,8 +291,8 @@ void UnkStruct_0209dcac::DrawModelsWithLights() {
     mPathModel.DrawShadow();
 }
 
-void UnkStruct_0209dcac::EnterReadyState() {
-    if (mUnk_24 == 1) {
+void Dealer::EnterReadyState() {
+    if (mMode == 1) {
         mCharacterModel.StartAnimationBlend(mLuigiDDealWaitFile.mData, 0, 0, 0, 0x800, 0);
         if (mIsDealEndSoundStarted == 0) {
             func_ov130_021232a8(NCS_SE_MGM_L_PROMPT);
@@ -307,17 +304,17 @@ void UnkStruct_0209dcac::EnterReadyState() {
     mHandlerFunc = func_ov127_020b1a14_inline();
 }
 
-void UnkStruct_0209dcac::NopHandler() {}
+void Dealer::NopHandler() {}
 
-BOOL UnkStruct_0209dcac::IsReady() {
+BOOL Dealer::IsReady() {
     return func_ov127_0209e7d0_inline(this);
 }
 
-BOOL UnkStruct_0209dcac::IsReadyInWaitFilePose() {
+BOOL Dealer::IsReadyInWaitFilePose() {
     return func_ov127_0209e75c_inline(this);
 }
 
-void UnkStruct_0209dcac::StartShuffleThenDeal(s32 a, s16 dealCycles, s16 *dealtCountPtr) {
+void Dealer::StartShuffleThenDeal(s32 a, s16 dealCycles, s16 *dealtCountPtr) {
     if (mShuffleStartCount == 0) {
         mCyclesRemaining = 4;
         mNotifyAtCyclesRemaining = 3;
@@ -335,7 +332,7 @@ void UnkStruct_0209dcac::StartShuffleThenDeal(s32 a, s16 dealCycles, s16 *dealtC
     mHandlerFunc = func_ov127_020b19e4_inline();
 }
 
-void UnkStruct_0209dcac::AdvanceShuffleThenDeal() {
+void Dealer::AdvanceShuffleThenDeal() {
     if (mIsShuffleSoundStarted == 0) {
         func_ov130_021232a8(NCS_SE_MGM_L_START);
         mIsShuffleSoundStarted = 1;
@@ -358,13 +355,13 @@ void UnkStruct_0209dcac::AdvanceShuffleThenDeal() {
     if (mCyclesRemaining != mNotifyAtCyclesRemaining) {
         return;
     }
-    if (gActiveScene == 0) {
+    if (gActiveScene == NULL) {
         return;
     }
     gActiveScene->NotifyDealCycleReached();
 }
 
-void UnkStruct_0209dcac::StartDeal(s16 dealCycles, s16 *dealtCountPtr) {
+void Dealer::StartDeal(s16 dealCycles, s16 *dealtCountPtr) {
     mDealCyclesRemaining = dealCycles;
     mDealtCountPtr = dealtCountPtr;
     if (IsReady() && mCharacterModel.mAnimationResource != func_0205a70c(mLuigiDDealWaitFile.mData, 0)) {
@@ -375,7 +372,7 @@ void UnkStruct_0209dcac::StartDeal(s16 dealCycles, s16 *dealtCountPtr) {
     mHandlerFunc = func_ov127_020b19cc_inline();
 }
 
-void UnkStruct_0209dcac::AdvanceDealSequence() {
+void Dealer::AdvanceDealSequence() {
     if (mCharacterModel.mAnimationResource == func_0205a70c(mLuigiDDealStartFile.mData, 0) &&
         mCharacterModel.mFrameIndexCounter.IsAtEnd()) {
         mCharacterModel.StartAnimationBlend(mLuigiDDealFile.mData, 0, 0, 0, 0x800, 0);
@@ -385,13 +382,13 @@ void UnkStruct_0209dcac::AdvanceDealSequence() {
         if (!mCharacterModel.mFrameIndexCounter.IsAtEnd()) {
             return;
         }
-        mDealtCountPtr = 0;
+        mDealtCountPtr = NULL;
         EnterReadyState();
         return;
     }
     if (mCharacterModel.mAnimationResource == func_0205a70c(mLuigiDDealFile.mData, 0)) {
         if (mCharacterModel.mFrameIndexCounter.DoesStepPassFrame(0) && !(mDealCyclesRemaining-- > 0)) {
-            if (mUnk_24 == 0) {
+            if (mMode == 0) {
                 mCharacterModel.StartAnimationBlend(mLuigiDDealEndFile.mData, 0, 0, 0x40000000, 0x800, 0);
                 if (mIsDealEndSoundStarted != 0) {
                     return;
@@ -400,7 +397,7 @@ void UnkStruct_0209dcac::AdvanceDealSequence() {
                 mIsDealEndSoundStarted = 1;
                 return;
             }
-            if (mUnk_24 == 2) {
+            if (mMode == 2) {
                 mCharacterModel.StartAnimationBlend(mLuigiDDealEnd2File.mData, 0, 0, 0x40000000, 0x800, 0);
                 if (mIsDealEndSoundStarted != 0) {
                     return;
@@ -412,7 +409,7 @@ void UnkStruct_0209dcac::AdvanceDealSequence() {
             EnterReadyState();
             return;
         }
-        if (mDealtCountPtr == 0) {
+        if (mDealtCountPtr == NULL) {
             return;
         }
         if (!mCharacterModel.mFrameIndexCounter.DoesStepPassFrame(5)) {
@@ -431,18 +428,18 @@ void UnkStruct_0209dcac::AdvanceDealSequence() {
     mCharacterModel.StartAnimationBlend(mLuigiDDealStartFile.mData, 0, 0, 0x40000000, 0x800, 0);
 }
 
-void UnkStruct_0209dcac::StartDealCycles(s16 dealCycles, s16 *dealtCountPtr) {
+void Dealer::StartDealCycles(s16 dealCycles, s16 *dealtCountPtr) {
     mDealCyclesRemaining = dealCycles;
     mDealtCountPtr = dealtCountPtr;
     mCharacterModel.StartAnimationBlend(mLuigiDDealFile.mData, 0, 8, 0, 0x800, 0);
     mHandlerFunc = func_ov127_020b1a34_inline();
 }
 
-void UnkStruct_0209dcac::AdvanceDealCycles() {
+void Dealer::AdvanceDealCycles() {
     if (mCharacterModel.mAnimationResource == func_0205a70c(mLuigiDDealFile.mData, 0)) {
         if (mCharacterModel.mFrameIndexCounter.DoesStepPassFrame(0) && !(mDealCyclesRemaining-- > 0)) {
-            mDealtCountPtr = 0;
-            if (mUnk_24 == 0) {
+            mDealtCountPtr = NULL;
+            if (mMode == 0) {
                 mCharacterModel.StartAnimationBlend(mLuigiDDealEndFile.mData, 0, 0, 0x40000000, 0x800, 0);
                 if (mIsDealEndSoundStarted != 0) {
                     return;
@@ -451,7 +448,7 @@ void UnkStruct_0209dcac::AdvanceDealCycles() {
                 mIsDealEndSoundStarted = 1;
                 return;
             }
-            if (mUnk_24 == 2) {
+            if (mMode == 2) {
                 mCharacterModel.StartAnimationBlend(mLuigiDDealEnd2File.mData, 0, 0, 0x40000000, 0x800, 0);
                 if (mIsDealEndSoundStarted != 0) {
                     return;
@@ -463,7 +460,7 @@ void UnkStruct_0209dcac::AdvanceDealCycles() {
             EnterReadyState();
             return;
         }
-        if (mDealtCountPtr == 0) {
+        if (mDealtCountPtr == NULL) {
             return;
         }
         if (!mCharacterModel.mFrameIndexCounter.DoesStepPassFrame(5)) {
@@ -482,12 +479,12 @@ void UnkStruct_0209dcac::AdvanceDealCycles() {
     }
 }
 
-BOOL UnkStruct_0209dcac::IsDealing() {
+BOOL Dealer::IsDealing() {
     return func_ov127_0209dfc4_inline1(this);
 }
 
-void UnkStruct_0209dcac::StartFail() {
-    if (mUnk_24 == 1) {
+void Dealer::StartFail() {
+    if (mMode == 1) {
         mCharacterModel.StartAnimationBlend(mLuigiDDealEndFile.mData, 0, 0, 0x40000000, 0x800, 0);
     } else {
         func_ov130_021232a8(NCS_SE_MGM_L_LOSE);
@@ -496,7 +493,7 @@ void UnkStruct_0209dcac::StartFail() {
     mHandlerFunc = func_ov127_020b1a04_inline();
 }
 
-void UnkStruct_0209dcac::AdvanceFail() {
+void Dealer::AdvanceFail() {
     if (!mCharacterModel.mFrameIndexCounter.IsAtEnd()) {
         return;
     }
@@ -505,18 +502,18 @@ void UnkStruct_0209dcac::AdvanceFail() {
         return;
     }
     func_ov130_021232a8(NCS_SE_MGM_L_LOSE);
-    mUnk_24 = 0;
+    mMode = 0;
     mCharacterModel.StartAnimationBlend(mLuigiDLoseFile.mData, 0, 0, 0x40000000, 0x800, 0);
 }
 
-void UnkStruct_0209dcac::StartWin() {
+void Dealer::StartWin() {
     func_ov130_021232a8(NCS_SE_MGM_L_CLAP);
     mCharacterModel.StartAnimationBlend(mLuigiDWinStartFile.mData, 0, 0, 0x40000000, 0x800, 0);
     mCyclesRemaining = 5;
     mHandlerFunc = func_ov127_020b19dc_inline();
 }
 
-void UnkStruct_0209dcac::AdvanceWin() {
+void Dealer::AdvanceWin() {
     if (mCharacterModel.mAnimationResource == func_0205a70c(mLuigiDWinStartFile.mData, 0) &&
         mCharacterModel.mFrameIndexCounter.IsAtEnd()) {
         mCharacterModel.StartAnimationBlend(mLuigiDWinFile.mData, 0, 0, 0, 0x800, 0);
@@ -538,10 +535,10 @@ void UnkStruct_0209dcac::AdvanceWin() {
     }
 }
 
-void UnkStruct_0209dcac::SetIdentityMatrices() {
-    MtxFx43 a = gIdentityMatrix;
-    mCharacterModel.mDrawMatrix = a;
-    mBoardModel.mDrawMatrix = a;
+void Dealer::SetIdentityMatrices() {
+    MtxFx43 identityCopy = gIdentityMatrix;
+    mCharacterModel.mDrawMatrix = identityCopy;
+    mBoardModel.mDrawMatrix = identityCopy;
 }
 
 void Camera::ResetView() {
@@ -555,7 +552,7 @@ void Camera::ResetView() {
     RefreshMatrices();
 }
 
-UnkStruct_0209dba8::UnkStruct_0209dba8()
+PathModel::PathModel()
     : mKinoDModelFile(FILE_LUIGI_MODEL_MG_KINO_D_NSBMD), mShadowCylinderModelFile(FILE_ARC0_SHADOW_CYLINDER_NSBMD),
       mKinoWaitFile(FILE_LUIGI_MODEL_MG_KINO_WAIT_NSBCA), mKinoWalkFile(FILE_LUIGI_MODEL_MG_KINO_WALK_NSBCA),
       mPathIndex(0) {
@@ -563,7 +560,7 @@ UnkStruct_0209dba8::UnkStruct_0209dba8()
     mIsFacingPoint = 0;
 }
 
-UnkStruct_0209dba8::~UnkStruct_0209dba8() {
+PathModel::~PathModel() {
     func_0204430c(&mKinoDModelFile);
     func_0204430c(&mShadowCylinderModelFile);
     func_0204430c(&mKinoWalkFile);
@@ -571,10 +568,10 @@ UnkStruct_0209dba8::~UnkStruct_0209dba8() {
 }
 
 void ApplyJointTiltCallback(NNSG3dRS *renderState) {
-    ((UnkStruct_0209dba8 *) renderState->mRenderObj->mPtrUser)->ApplyJointTilt(renderState);
+    ((PathModel *) renderState->mRenderObj->mPtrUser)->ApplyJointTilt(renderState);
 }
 
-void UnkStruct_0209dba8::ApplyJointTilt(NNSG3dRS *renderState) {
+void PathModel::ApplyJointTilt(NNSG3dRS *renderState) {
     s32 jointIndex;
     MtxFx33 tiltMatrix;
     NNSG3dJntAnmResult *jointResult;
@@ -591,7 +588,7 @@ void UnkStruct_0209dba8::ApplyJointTilt(NNSG3dRS *renderState) {
     MTX_Concat33(&tiltMatrix, &jointResult->mRot, &jointResult->mRot);
 }
 
-void UnkStruct_0209dba8::LoadModelsAndStart() {
+void PathModel::LoadModelsAndStart() {
     NNSG3dResFileHeader *modelHeader = func_ov130_02124a00(&mKinoDModelFile);
     NNSG3dResFileHeader *shadowHeader = func_ov130_02124a00(&mShadowCylinderModelFile);
     NNSG3dResFileHeader *waitFileData = func_ov130_021249cc(&mKinoWaitFile);
@@ -614,7 +611,7 @@ void UnkStruct_0209dba8::LoadModelsAndStart() {
     StartNextPath();
 }
 
-void UnkStruct_0209dba8::AdvanceHandlerAndFacing() {
+void PathModel::AdvanceHandlerAndFacing() {
     s16 facingAngle;
     s16 angleDifference;
     (this->*mHandlerFunc)();
@@ -637,23 +634,23 @@ void UnkStruct_0209dba8::AdvanceHandlerAndFacing() {
     }
 }
 
-void UnkStruct_0209dba8::RefreshMatrixAndDrawModel() {
+void PathModel::RefreshMatrixAndDrawModel() {
     RefreshModelMatrix();
     mModel.DrawWithScale(0);
 }
 
-void UnkStruct_0209dba8::DrawShadow() {
+void PathModel::DrawShadow() {
     mShadow.DrawTwiceWithPolyAttr(&mModel.mDrawMatrix, 0x3c000, 0x14000, 0x3c000, 12);
 }
 
-void UnkStruct_0209dba8::RefreshModelMatrix() {
+void PathModel::RefreshModelMatrix() {
     mModel.NopBeforeMatrixRefresh();
     func_02044814(&data_0208b6e8, mPos.x, mPos.y, mPos.z);
     func_02044888(&data_0208b6e8, mRotation.mAngleY);
     mModel.mDrawMatrix = data_0208b6e8;
 }
 
-void UnkStruct_0209dba8::StartNextPath() {
+void PathModel::StartNextPath() {
     mModel.StartAnimationBlend(mKinoWalkFile.mData, 0, 0, 0, 0x800, 0);
     if (mPathIndex < 3) {
         mPathIndex = mPathIndex + 1;
@@ -662,16 +659,16 @@ void UnkStruct_0209dba8::StartNextPath() {
     }
     mPath = &gPaths[mPathIndex];
     mPointIndex = 0;
-    Vec3 *firstPoint = &mPath->mUnk_04[mPointIndex];
+    Vec3 *firstPoint = &mPath->mPoints[mPointIndex];
     mPos.x = firstPoint->x;
     mPos.y = firstPoint->y;
     mPos.z = firstPoint->z;
     mPointIndex = mPointIndex + 1;
     {
-        Vector t = ComputeVectorDifference(mPos, mPath->mUnk_04[mPointIndex]);
-        mDirection.x = t.x;
-        mDirection.y = t.y;
-        mDirection.z = t.z;
+        Vector offsetFromPoint = ComputeVectorDifference(mPos, mPath->mPoints[mPointIndex]);
+        mDirection.x = offsetFromPoint.x;
+        mDirection.y = offsetFromPoint.y;
+        mDirection.z = offsetFromPoint.z;
     }
     if (mDirection.TryNormalize() == 0) {
         mDirection.x = 0xb50;
@@ -679,7 +676,7 @@ void UnkStruct_0209dba8::StartNextPath() {
         mDirection.z = 0;
     }
     {
-        Vec3 *nextPoint = &mPath->mUnk_04[mPointIndex];
+        Vec3 *nextPoint = &mPath->mPoints[mPointIndex];
         Vector target;
         target.x = nextPoint->x;
         target.y = nextPoint->y;
@@ -689,7 +686,7 @@ void UnkStruct_0209dba8::StartNextPath() {
     mHandlerFunc = func_ov127_020b1a0c_inline();
 }
 
-void UnkStruct_0209dba8::AdvanceAlongPath() {
+void PathModel::AdvanceAlongPath() {
     s32 stepHorizontal;
     s32 absDirectionDepth;
     BOOL arrivedHorizontal;
@@ -704,24 +701,24 @@ void UnkStruct_0209dba8::AdvanceAlongPath() {
     if (absDirectionDepth < 0) {
         absDirectionDepth = -absDirectionDepth;
     }
-    arrivedHorizontal = ApproachTargetValue(&mPos.x, mPath->mUnk_04[mPointIndex].x, stepHorizontal);
+    arrivedHorizontal = ApproachTargetValue(&mPos.x, mPath->mPoints[mPointIndex].x, stepHorizontal);
     arrivedDepth =
-        ApproachTargetValue(&mPos.z, mPath->mUnk_04[mPointIndex].z, MUL_FIXED12_ROUNDED(absDirectionDepth, 0x1a9));
+        ApproachTargetValue(&mPos.z, mPath->mPoints[mPointIndex].z, MUL_FIXED12_ROUNDED(absDirectionDepth, 0x1a9));
     if (arrivedHorizontal != 0 && arrivedDepth != 0) {
-        if (mPointIndex < mPath->mUnk_00 - 1) {
+        if (mPointIndex < mPath->mPointCount - 1) {
             mPointIndex = mPointIndex + 1;
             {
-                Vector t = ComputeVectorDifference(mPos, mPath->mUnk_04[mPointIndex]);
-                mDirection.x = t.x;
-                mDirection.y = t.y;
-                mDirection.z = t.z;
+                Vector offsetFromPoint = ComputeVectorDifference(mPos, mPath->mPoints[mPointIndex]);
+                mDirection.x = offsetFromPoint.x;
+                mDirection.y = offsetFromPoint.y;
+                mDirection.z = offsetFromPoint.z;
             }
             if (mDirection.TryNormalize() == 0) {
                 mDirection.x = 0xb50;
                 mDirection.y = 0xb50;
                 mDirection.z = 0;
             }
-            Vec3 *nextPoint = &mPath->mUnk_04[mPointIndex];
+            Vec3 *nextPoint = &mPath->mPoints[mPointIndex];
             Vector target;
             target.x = nextPoint->x;
             target.y = nextPoint->y;
@@ -737,14 +734,14 @@ void UnkStruct_0209dba8::AdvanceAlongPath() {
     }
 }
 
-void UnkStruct_0209dba8::StartPause() {
+void PathModel::StartPause() {
     mModel.StartAnimationBlend(mKinoWaitFile.mData, 0, 8, 0, 0x800, 0);
     mTimer = 120;
     mIsFacingPoint = 1;
     mHandlerFunc = func_ov127_020b19f4_inline();
 }
 
-void UnkStruct_0209dba8::AdvanceTimerThenStartPath() {
+void PathModel::AdvanceTimerThenStartPath() {
     if (!ApproachTargetValueHalfword(&mTimer, 0, 1)) {
         return;
     }

@@ -285,7 +285,7 @@ void UnkStruct_020d917c::StartArrival() {
     mCardStartsRemaining = 0;
     mDealer.StartShuffleThenDeal(4, 1, &mCardStartsRemaining);
     mDealer.mUnk_2ea = 1;
-    mDealer.mUnk_24 = 2;
+    mDealer.mMode = 2;
     mTimer = 120;
     if ((data_0208b594 & 8) != 0) {
         data_0208b594 &= ~12;

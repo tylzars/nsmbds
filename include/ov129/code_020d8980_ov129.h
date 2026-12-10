@@ -114,7 +114,7 @@ public:
     /* 98c */ UnkStruct_020bbea0 mTokenSlots[32];
     /* 118c */ UnkStruct_020bba38 mTokenPool;
     /* 129c */ PlayerCycle mPlayerCycle;
-    /* 12b0 */ UnkStruct_0209dcac mDealer;
+    /* 12b0 */ Dealer mDealer;
     /* 1620 */ UnkStruct_020d9314 mPlayerCards[5];
     /* 17c4 */ UnkStruct_020d977c mPlayerCounters[4];
     /* 1a04 */ s32 mRoundCount;

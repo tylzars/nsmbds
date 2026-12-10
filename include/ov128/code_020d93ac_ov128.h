@@ -138,7 +138,7 @@ public:
     void EnterMatchStateWhenCardsAtSlot();
     void AdvanceCardsBackToSlot();
 
-    /* 2ddc */ UnkStruct_0209dcac mDealer;
+    /* 2ddc */ Dealer mDealer;
     /* 314c */ PairCard mCards[20];
     /* 332c */ MistakeIcon mMistakeIcons[3];
     /* 3368 */ s32 mUnk_3368;

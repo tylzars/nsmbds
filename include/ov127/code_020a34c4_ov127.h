@@ -29,7 +29,7 @@ public:
     void AdvanceRisingMove();
     void StartRisingMove();
     void AdvanceLaunchAfterTimer();
-    void StartLaunchAfterTimer(s16 a);
+    void StartLaunchAfterTimer(s16 launchFrameCount);
     void AdvanceHidden();
     void StartHidden();
     void AdvanceHiddenTimerThenAppear();
@@ -37,7 +37,7 @@ public:
     BOOL TryInitModelAndAnimation();
     void DrawModelAndIndicator();
     void AdvanceHandlerAndMove();
-    BOOL TryInitCharacters(s32 b);
+    BOOL TryInitCharacters(s32 count);
 
     /* 18 */ Vector mPos;
     /* 28 */ Vector mVelocity;

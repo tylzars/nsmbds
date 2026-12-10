@@ -635,10 +635,10 @@ extern s32 data_ov127_020b4c58[];
 extern s32 data_ov127_020b4c60[];
 extern void *data_ov127_020b4c68[];
 
-extern FrameSequenceRow data_ov127_020b4c88;
-extern FrameSequenceRow data_ov127_020b4c94;
-extern FrameSequenceTable data_ov127_020b4ca0[];
-extern FrameSequenceRow data_ov127_020b4cc8[];
+extern FrameSequenceRow gDropperSequence2Rows;
+extern FrameSequenceRow gDropperSequence0Rows;
+extern FrameSequenceTable gDropperSequenceTable[];
+extern FrameSequenceRow gDropperSequence3Rows[];
 extern s32 data_ov127_020b4d28[];
 extern s32 data_ov127_020b4d98[];
 extern s32 data_ov127_020b4e18[];
@@ -649,8 +649,8 @@ extern s32 data_ov127_020b5018[];
 extern s32 data_ov127_020b5098[];
 extern s32 data_ov127_020b5118[];
 extern s32 data_ov127_020b5198[];
-extern FrameSequenceRow data_ov127_020b5218[];
-extern FrameSequenceRow data_ov127_020b52b4[];
+extern FrameSequenceRow gDropperSequence1Rows[];
+extern FrameSequenceRow gDropperSequence4Rows[];
 
 extern void *data_ov127_020b53bc;
 extern s32 data_ov127_020b53c0[];
@@ -756,7 +756,7 @@ extern s32 data_ov127_020b5bb4[];
 extern s32 data_ov127_020b5bec[];
 extern s32 data_ov127_020b5c2c[];
 extern s32 data_ov127_020b5c6c[];
-extern void *data_ov127_020b5cac[];
+extern void *gImageEntryTable0[];
 
 extern s32 data_ov127_020b5d20[];
 extern s32 data_ov127_020b5d40[];
@@ -787,7 +787,7 @@ extern s32 data_ov127_020b6188[];
 extern s32 data_ov127_020b61c0[];
 extern s32 data_ov127_020b6200[];
 extern s32 data_ov127_020b6240[];
-extern void *data_ov127_020b6280[];
+extern void *gImageEntryTable1[];
 
 extern s32 data_ov127_020b62f4[];
 extern s32 data_ov127_020b6314[];
@@ -818,7 +818,7 @@ extern s32 data_ov127_020b675c[];
 extern s32 data_ov127_020b6794[];
 extern s32 data_ov127_020b67d4[];
 extern s32 data_ov127_020b6814[];
-extern void *data_ov127_020b6854[];
+extern void *gImageEntryTable2[];
 
 extern s32 data_ov127_020b68c8[];
 extern s32 data_ov127_020b68e8[];
@@ -849,7 +849,7 @@ extern s32 data_ov127_020b6d30[];
 extern s32 data_ov127_020b6d68[];
 extern s32 data_ov127_020b6da8[];
 extern s32 data_ov127_020b6de8[];
-extern void *data_ov127_020b6e28[];
+extern void *gImageEntryTable3[];
 
 extern void *data_ov127_020b6e9c;
 extern s32 data_ov127_020b6ea0[];

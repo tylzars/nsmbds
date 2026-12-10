@@ -521,7 +521,7 @@ void UnkStruct_020f55ac::ResetForStartCode(s32 a) {
         mDropperTargetPosX = ((AdvanceRandomAndSetCaller() >> 16 & 0x7fff) * 224 >> 15) + 16 << 12;
     } while (mDropperTargetPosX > mDropperPosX - 0x20000 && mDropperTargetPosX < mDropperPosX + 0x20000);
     mDropperVelocityX = 0;
-    mDropperEntry.SetupFromTable(data_ov127_020b4ca0, 0, 1, 1, 1);
+    mDropperEntry.SetupFromTable(gDropperSequenceTable, 0, 1, 1, 1);
     mDropperEntry.mIsRunning = 1;
     mDropperEntry.mScreenGap = GetScreenGap();
     mTrailEntry.SetupFromTable(data_ov127_020b5494, 0, 1, 1, 1);
@@ -760,19 +760,19 @@ void UnkStruct_020f55ac::AdvanceDropperSequence() {
     s32 atTargetFrames = mAtTargetFrames;
     if (atTargetFrames == 60) {
         mDropperSequenceIndex = 1;
-        mDropperEntry.SetupFromTable(&data_ov127_020b4ca0[mDropperSequenceIndex], 0, 1, 1, 1);
+        mDropperEntry.SetupFromTable(&gDropperSequenceTable[mDropperSequenceIndex], 0, 1, 1, 1);
         mDropperEntry.mIsRunning = 1;
     } else if (atTargetFrames == 480) {
         mDropperSequenceIndex = 3;
-        mDropperEntry.SetupFromTable(&data_ov127_020b4ca0[mDropperSequenceIndex], 0, 1, 1, 1);
+        mDropperEntry.SetupFromTable(&gDropperSequenceTable[mDropperSequenceIndex], 0, 1, 1, 1);
         mDropperEntry.mIsRunning = 1;
     } else if (mDropperSequenceIndex == 1 && mDropperEntry.mIsRunning == 0) {
         mDropperSequenceIndex = 2;
-        mDropperEntry.SetupFromTable(&data_ov127_020b4ca0[mDropperSequenceIndex], 0, 1, 1, 1);
+        mDropperEntry.SetupFromTable(&gDropperSequenceTable[mDropperSequenceIndex], 0, 1, 1, 1);
         mDropperEntry.mIsRunning = 1;
     } else if (mDropperSequenceIndex == 3 && mDropperEntry.mIsRunning == 0) {
         mDropperSequenceIndex = 0;
-        mDropperEntry.SetupFromTable(&data_ov127_020b4ca0[mDropperSequenceIndex], 0, 1, 1, 1);
+        mDropperEntry.SetupFromTable(&gDropperSequenceTable[mDropperSequenceIndex], 0, 1, 1, 1);
         mDropperEntry.mIsRunning = 1;
     }
 }

@@ -206,7 +206,7 @@ void UnkStruct_02100d04::ResetForStartCode(s32 a) {
     mDealSequenceCount = 0;
     mDealer.StartShuffleThenDeal(4, data_02088804, &mDealSequenceCount);
     mDealer.mUnk_2ea = 1;
-    mDealer.mUnk_24 = 2;
+    mDealer.mMode = 2;
     mHandlerFunc = &UnkStruct_02100d04::StartIntroDecks;
     for (s32 i = 0; i < 4; i++) {
         for (s32 j = 0; j < 4; j++) {

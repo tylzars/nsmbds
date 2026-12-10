@@ -153,7 +153,7 @@ void UnkStruct_020db3bc::ResetForStartCode(s32 a) {
     mDealSequenceCount = 0;
     mDealer.mUnk_2ea = 1;
     mDealer.StartShuffleThenDeal(4, 4, &mDealSequenceCount);
-    mDealer.mUnk_24 = 1;
+    mDealer.mMode = 1;
     mTimer = 0;
     mState = 1;
     ResetSlots();
@@ -261,7 +261,7 @@ s32 UnkStruct_020db3bc::AdvanceOnExecute() {
                     mDealer.mUnk_2ea = 0;
                     mDealer.StartDealCycles(2, &mDealSequenceCount);
                     if (gPiecesToStartRemaining == 2) {
-                        mDealer.mUnk_24 = 0;
+                        mDealer.mMode = 0;
                     }
                 } else {
                     v2 = mDealSequenceCount + 18;
@@ -282,8 +282,8 @@ s32 UnkStruct_020db3bc::AdvanceOnExecute() {
                     data_ov128_020ff970 = 1;
                 } else {
                     if (gPiecesRemaining != 0) {
-                        if (mDealer.mUnk_24 == 1) {
-                            mDealer.mUnk_24 = 0;
+                        if (mDealer.mMode == 1) {
+                            mDealer.mMode = 0;
                         } else if (mDealer.IsReadyInWaitFilePose() != 0) {
                             v3 = gLiveObject;
                             if (v3 != 0) {

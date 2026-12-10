@@ -351,7 +351,7 @@ void UnkStruct_020d9000::StartDiceArrival() {
     mDiceStartCount = 0;
     mDealer.StartShuffleThenDeal(4, 5, &mDiceStartCount);
     mDealer.mUnk_2ea = 1;
-    mDealer.mUnk_24 = 2;
+    mDealer.mMode = 2;
     mTimer = 120;
     mUnk_1f10 = 0;
     mBlinkingValueMask = 0;
@@ -1630,7 +1630,7 @@ BOOL PlayerDice::TryConfirmByTouch() {
     return FALSE;
 }
 
-BOOL PlayerDice::AdvanceDiceRerollsAndIsDone(UnkStruct_0209dcac *rerollSource) {
+BOOL PlayerDice::AdvanceDiceRerollsAndIsDone(Dealer *rerollSource) {
     if (mUnk_20 != 0) {
         if (DoesEveryDieHaveState(MULTI_DIE_STATE_SETTLE_AT_HOME_UNTIL_TAPPED) != 0) {
             if (DoesEveryDieShowFinalImageAtZeroX() != 0) {

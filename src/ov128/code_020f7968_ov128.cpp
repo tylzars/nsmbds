@@ -502,7 +502,7 @@ void UnkStruct_020f7968::DrawFollowersAndPlayer() {
     u8 *sequenceImages = gPlayerSequenceImages[mPlayers[0].mImageSequence];
     s32 playerFixedX = mPlayers[0].mPosX;
     imageId = *((volatile u8 *) (&sequenceImages[mPlayers[0].mImageIndex]));
-    DrawEntriesOnBoth(data_ov127_020b6280[imageId], playerFixedX >> 12,
+    DrawEntriesOnBoth(gImageEntryTable1[imageId], playerFixedX >> 12,
                       (mPlayers[0].mPosY - mLayerScrolls[2].mScrollY >> 12) - 224, -1, -1);
 }
 

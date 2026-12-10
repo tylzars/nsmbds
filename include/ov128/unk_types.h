@@ -575,7 +575,7 @@ public:
     void DrawValueColumnAndConfirmButton();
     void AdvanceStateAndDice();
 
-    /* 2ddc */ UnkStruct_0209dcac mDealer;
+    /* 2ddc */ Dealer mDealer;
     /* 314c */ Die mTouchDice[5];
     /* 328c */ NoTouchDie mNoTouchDice[5];
     /* 33cc */ s16 mState;

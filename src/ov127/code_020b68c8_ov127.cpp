@@ -55,7 +55,7 @@ s32 data_ov127_020b6d68[16] = {0x100400f8, 0x3110, 0x51fc00ff,  0x3130, 0x51fe00
                                0x51f70004, 0x31d7, -0x6e037f0f, 0x30f2, -0x6e0fff20, 0x3000, 0x11fa80f8,  -0xceeb};
 s32 data_ov127_020b6de8[16] = {0x100400f8, 0x3110, 0x51fc00ff,  0x3130, 0x51fe0004,  0x31d7, -0x6e0fff07, 0x3092,
                                0x51f70004, 0x31d7, -0x6e037f0f, 0x30f2, -0x6e0fff21, 0x3000, 0x11fa80f8,  -0xceeb};
-void *data_ov127_020b6e28[29] = {
+void *gImageEntryTable3[29] = {
     data_ov127_020b6da8, data_ov127_020b6de8, data_ov127_020b6d68, data_ov127_020b6a60, data_ov127_020b6d00,
     data_ov127_020b6cd0, data_ov127_020b6ca0, data_ov127_020b6c70, data_ov127_020b6a00, data_ov127_020b6978,
     data_ov127_020b6928, data_ov127_020b6950, data_ov127_020b6b20, data_ov127_020b6b50, data_ov127_020b6be0,
