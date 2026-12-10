@@ -7,15 +7,15 @@
 #include "code_02057b94.h"
 #include "code_0205339c.h"
 
-typedef struct Unk0212f714 {
-    /* 00 */ u32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ u16 mUnk_0c;
+typedef struct TexturePatternRow {
+    /* 00 */ u32 mAnimationIndex;
+    /* 04 */ s32 mCounterFlags;
+    /* 08 */ s32 mSpeedPerCall;
+    /* 0c */ u16 mStartFrame;
     /* 0e */ u8 pad_0e[2];
-} Unk0212f714;
+} TexturePatternRow;
 
-extern const Unk0212f714 *data_ov011_0212f714[];
+extern const TexturePatternRow *gTexturePatternRowsByCharacter[];
 
 class ApproachPoint {
 public:
@@ -40,8 +40,8 @@ public:
 
     /* 04 */ ModelRender mModel;
     /* 94 */ UnkStruct_02018f28 mAnimation;
-    /* ac */ s32 mUnk_ac;
-    /* b0 */ u16 mUnk_b0;
+    /* ac */ s32 mAnimationIndex;
+    /* b0 */ u16 mFrameCount;
     /* b4 */ FrameCounter mFrameCounter;
     /* c0 */ u8 mTableIndex;
     /* c1 */ s8 mKind;
@@ -129,12 +129,12 @@ typedef struct AccelerationTable {
     /* 10 */ s32 mBrakeAcceleration;
     /* 14 */ s32 mUnk_14;
     /* 18 */ s32 mAgainstFacingAcceleration;
-    /* 1c */ s32 mUnk_1c;
+    /* 1c */ s32 mTurnAcceleration;
     /* 20 */ s32 mUnk_20;
     /* 24 */ s32 mUnk_24;
     /* 28 */ s32 mUnk_28;
     /* 2c */ s32 mUnk_2c;
-    /* 30 */ s32 mUnk_30;
+    /* 30 */ s32 mInAirBrakeAcceleration;
     /* 34 */ s32 mUnk_34;
     /* 38 */ s32 mUnk_38;
     /* 3c */ s32 mUnk_3c;

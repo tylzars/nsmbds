@@ -200,7 +200,7 @@ data_ov011_0212e2b8 kind:data(any) addr:0x0212e2b8
 data_ov011_0212e2f8 kind:data(any) addr:0x0212e2f8
 data_ov011_0212e338 kind:data(any) addr:0x0212e338
 data_ov011_0212e378 kind:data(any) addr:0x0212e378
-data_ov011_0212e3b8 kind:data(any) addr:0x0212e3b8
+gAccelerationTable kind:data(any) addr:0x0212e3b8
 data_ov011_0212e404 kind:data(any) addr:0x0212e404
 data_ov011_0212e494 kind:data(word[36]) addr:0x0212e494
 data_ov011_0212e524 kind:data(any) addr:0x0212e524
@@ -447,7 +447,7 @@ data_ov011_0212f3e4 kind:data(any) addr:0x0212f3e4
 data_ov011_0212f48c kind:data(any) addr:0x0212f48c
 data_ov011_0212f54c kind:data(any) addr:0x0212f54c
 data_ov011_0212f62c kind:data(word[58]) addr:0x0212f62c
-data_ov011_0212f714 kind:data(any) addr:0x0212f714
+gTexturePatternRowsByCharacter kind:data(any) addr:0x0212f714
 data_ov011_0212f850 kind:data(any) addr:0x0212f850
 data_ov011_0212f870 kind:data(word[16]) addr:0x0212f870
 _ZTV8CapModel kind:data(any) addr:0x0212f8b0

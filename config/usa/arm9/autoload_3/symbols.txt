@@ -256,9 +256,9 @@ data_02088f34 kind:bss(size=0x1) addr:0x02088f34
 data_02088f38 kind:bss(size=0x4) addr:0x02088f38
 @1379 kind:bss(size=0xc) addr:0x02088f3c local
 gScreenTransitionHolder kind:bss(size=0x5c8) addr:0x02088f48
-@2810 kind:bss addr:0x02089518 local
-_ZGVv2$2274 kind:bss addr:0x02089510 local
-_ZGVv2$2058 kind:bss addr:0x02089514 local
+@2926 kind:bss addr:0x02089518 local
+_ZGVv2$2390 kind:bss addr:0x02089510 local
+_ZGVv2$2174 kind:bss addr:0x02089514 local
 gTextSystem kind:bss(size=0x1898) addr:0x02089524
 gMessageScreenPanel kind:bss addr:0x0208adbc
 @976 kind:bss addr:0x0208adc0 local

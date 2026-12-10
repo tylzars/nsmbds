@@ -102,14 +102,15 @@ void WorldMapCharacterModel::StartTexturePatternAnimation(s32 animationIndex) {
     }
     mTexturePatternAnimationIndex = animationIndex;
     u8 characterIndex = mCharacterIndex;
-    const Unk0212f714 *row = data_ov011_0212f714[characterIndex] + mTexturePatternAnimationIndex;
+    const TexturePatternRow *row = gTexturePatternRowsByCharacter[characterIndex] + mTexturePatternAnimationIndex;
     NNSG3dResFileHeader *texturePatternFile = FindSlotFileData(gTexturePatternFileIdByCharacter[characterIndex]);
     if (texturePatternFile == NULL) {
         return;
     }
-    void *texturePatternResource = func_0205a70c(texturePatternFile, row->mUnk_00);
+    void *texturePatternResource = func_0205a70c(texturePatternFile, row->mAnimationIndex);
     if (texturePatternResource == NULL) {
         return;
     }
-    mModel.StartPartAnimation((Unk02018e74A *) texturePatternResource, row->mUnk_04, row->mUnk_08, row->mUnk_0c);
+    mModel.StartPartAnimation((Unk02018e74A *) texturePatternResource, row->mCounterFlags, row->mSpeedPerCall,
+                              row->mStartFrame);
 }

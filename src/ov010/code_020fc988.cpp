@@ -2003,16 +2003,17 @@ void SlotPlayer::StartTexturePatternAnimation(s32 animationIndex) {
         return;
     }
     mTexturePatternAnimationIndex = animationIndex;
-    const Unk0212f714 *row = data_ov011_0212f714[tableSetIndex] + mTexturePatternAnimationIndex;
+    const TexturePatternRow *row = gTexturePatternRowsByCharacter[tableSetIndex] + mTexturePatternAnimationIndex;
     NNSG3dResFileHeader *file = FindSlotFileData(gTexturePatternFileIdByCharacter[tableSetIndex]);
     if (file == NULL) {
         return;
     }
-    void *entry = func_0205a70c(file, row->mUnk_00);
+    void *entry = func_0205a70c(file, row->mAnimationIndex);
     if (entry == NULL) {
         return;
     }
-    mCharacterModel.StartPartAnimation((Unk02018e74A *) entry, row->mUnk_04, row->mUnk_08, row->mUnk_0c);
+    mCharacterModel.StartPartAnimation((Unk02018e74A *) entry, row->mCounterFlags, row->mSpeedPerCall,
+                                       row->mStartFrame);
 }
 
 void SlotPlayer::StartPowerChangeSound() {
@@ -6037,7 +6038,7 @@ void SlotPlayer::StartApproachPointX() {
     mVelocity.y = 0;
     mVelocity.z = 0;
     mTargetSpeed = mPowerRecord->mUnk_08 * data_ov011_0212e230[isRight];
-    mSpeedPerCall = data_ov011_0212e3b8.mDefaultAcceleration;
+    mSpeedPerCall = gAccelerationTable.mDefaultAcceleration;
     mVerticalAcceleration = 0;
     mVerticalTarget = -0x4000;
 }
@@ -13194,7 +13195,7 @@ void SlotPlayer::RefreshFromPowerTable() {
     mModelIndex = gPowerTable[mPower].mModelIndex;
     mCharacterModel.mBodyIndex = mModelIndex;
     mPaletteRow = gPowerTable[mPower].mUnk_0d;
-    mSpeedPerCall = data_ov011_0212e3b8.mDefaultAcceleration;
+    mSpeedPerCall = gAccelerationTable.mDefaultAcceleration;
     s32 sizeScale;
     if (func_ov010_02108dc8_inline(mPower, SLOT_PLAYER_STATE_POWER_GIANT)) {
         sizeScale = data_ov011_0212e378.mScale;
@@ -13652,14 +13653,14 @@ void SlotPlayer::UpdateAccelerationBySpeed() {
     s32 speedTimesTarget = MUL_FIXED12_ROUNDED(speed, targetSpeed);
     if (targetSpeed == 0) {
         if (speed * data_ov011_0212e230[mFacing] < 0) {
-            mSpeedPerCall = data_ov011_0212e3b8.mAgainstFacingAcceleration;
+            mSpeedPerCall = gAccelerationTable.mAgainstFacingAcceleration;
         } else {
-            mSpeedPerCall = data_ov011_0212e3b8.mDefaultAcceleration;
+            mSpeedPerCall = gAccelerationTable.mDefaultAcceleration;
         }
         return;
     }
     if (speedTimesTarget < 0) {
-        mSpeedPerCall = data_ov011_0212e3b8.mBrakeAcceleration;
+        mSpeedPerCall = gAccelerationTable.mBrakeAcceleration;
         return;
     }
     if (speed < 0) {
@@ -13676,16 +13677,16 @@ void SlotPlayer::UpdateAccelerationBySpeed() {
     const PowerRecord *statsRow = mPowerRecord;
     if (speed < statsRow->mNoRunSpeed) {
         if (IsRunKeyDown() != 0) {
-            mSpeedPerCall = data_ov011_0212e3b8.mRunKeyAcceleration;
+            mSpeedPerCall = gAccelerationTable.mRunKeyAcceleration;
         } else {
-            mSpeedPerCall = data_ov011_0212e3b8.mDefaultAcceleration;
+            mSpeedPerCall = gAccelerationTable.mDefaultAcceleration;
         }
         return;
     }
     if (speed < statsRow->mUnk_08) {
-        mSpeedPerCall = data_ov011_0212e3b8.mUnk_08;
+        mSpeedPerCall = gAccelerationTable.mUnk_08;
     } else {
-        mSpeedPerCall = data_ov011_0212e3b8.mUnk_0c;
+        mSpeedPerCall = gAccelerationTable.mUnk_0c;
     }
 }
 
@@ -13745,7 +13746,7 @@ void SlotPlayer::UpdateAccelerationByAnimation() {
     if (mAnimationIndex == PLAYER_ANIMATION_TURN) {
         if (mMainTileContact.func_ov000_020a6c34() != 0) {
             if (mMainTileContact.IsUphillToward(speedFacingIndex) == 0) {
-                mSpeedPerCall = data_ov011_0212e3b8.mUnk_1c;
+                mSpeedPerCall = gAccelerationTable.mTurnAcceleration;
                 ScaleAccelerationBySpeedSigns();
                 return;
             }
@@ -13756,7 +13757,7 @@ void SlotPlayer::UpdateAccelerationByAnimation() {
             }
             return;
         }
-        mSpeedPerCall = data_ov011_0212e3b8.mUnk_1c;
+        mSpeedPerCall = gAccelerationTable.mTurnAcceleration;
         ScaleAccelerationBySpeedSigns();
         return;
     }
@@ -13770,11 +13771,11 @@ void SlotPlayer::UpdateAccelerationByAnimation() {
 
 void SlotPlayer::UpdateAccelerationOnGround() {
     if ((mContactFlags & 0x800000) != 0) {
-        mSpeedPerCall = data_ov011_0212e3b8.mUnk_14;
+        mSpeedPerCall = gAccelerationTable.mUnk_14;
     } else {
         if (mMainTileContact.IsOnSlope() == 0 && func_ov010_021071f4_inline4(mMoveSpeed) > mPowerRecord->mRunSpeed) {
             if ((mUnk_77c & 0x10) == 0) {
-                mSpeedPerCall = data_ov011_0212e3b8.mBrakeAcceleration << 2;
+                mSpeedPerCall = gAccelerationTable.mBrakeAcceleration << 2;
             } else {
                 UpdateAccelerationByInput(0);
             }
@@ -13868,7 +13869,7 @@ void SlotPlayer::UpdateAccelerationInAir() {
     }
     if (inputDirection != 0) {
         if (speedTimesInput < 0) {
-            mSpeedPerCall = data_ov011_0212e3b8.mUnk_30;
+            mSpeedPerCall = gAccelerationTable.mInAirBrakeAcceleration;
             return;
         }
         if (speed < 0) {
@@ -13881,16 +13882,16 @@ void SlotPlayer::UpdateAccelerationInAir() {
         const PowerRecord *statsRow = mPowerRecord;
         if (speed < statsRow->mNoRunSpeed) {
             if (IsRunKeyDown() != 0) {
-                mSpeedPerCall = data_ov011_0212e3b8.mRunKeyAcceleration;
+                mSpeedPerCall = gAccelerationTable.mRunKeyAcceleration;
             } else {
-                mSpeedPerCall = data_ov011_0212e3b8.mDefaultAcceleration;
+                mSpeedPerCall = gAccelerationTable.mDefaultAcceleration;
             }
             return;
         }
         if (speed < statsRow->mUnk_08) {
-            mSpeedPerCall = data_ov011_0212e3b8.mUnk_08;
+            mSpeedPerCall = gAccelerationTable.mUnk_08;
         } else {
-            mSpeedPerCall = data_ov011_0212e3b8.mUnk_0c;
+            mSpeedPerCall = gAccelerationTable.mUnk_0c;
         }
         return;
     }
@@ -13938,37 +13939,37 @@ void SlotPlayer::UpdateAcceleration() {
         s32 v6 = mTargetSpeed;
         if (v6 != 0) {
             if (((speed ^ v6) & 0x80000000) != 0) {
-                mSpeedPerCall = data_ov011_0212e3b8.mUnk_3c;
+                mSpeedPerCall = gAccelerationTable.mUnk_3c;
                 return;
             }
             if (v6 < 0) {
                 v6 = -v6;
             }
             if (absoluteSpeed > v6) {
-                mSpeedPerCall = data_ov011_0212e3b8.mUnk_3c;
+                mSpeedPerCall = gAccelerationTable.mUnk_3c;
             } else {
-                mSpeedPerCall = data_ov011_0212e3b8.mUnk_38;
+                mSpeedPerCall = gAccelerationTable.mUnk_38;
             }
             return;
         }
         Unk02020608Fn1 v7 = func_ov010_02111888_inline6();
         if (func_ov010_021071f4_inline2(&mCurrentFunc, &v7)) {
             if ((mContactFlags & SLOT_PLAYER_STATE_CONTACT_FLAG_NEGATIVE_Y_BLOCKED) != 0) {
-                mSpeedPerCall = data_ov011_0212e3b8.mUnk_38;
+                mSpeedPerCall = gAccelerationTable.mUnk_38;
                 return;
             }
         }
-        mSpeedPerCall = data_ov011_0212e3b8.mUnk_34;
+        mSpeedPerCall = gAccelerationTable.mUnk_34;
         return;
     }
     if ((contactFlags & SLOT_PLAYER_STATE_CONTACT_FLAG_NEGATIVE_Y_BLOCKED) != 0) {
         Unk02020608Fn1 v8 = func_ov010_021106d8_inline3();
         if (func_ov010_021071f4_inline2(&mCurrentFunc, &v8)) {
-            mSpeedPerCall = data_ov011_0212e3b8.mUnk_40;
+            mSpeedPerCall = gAccelerationTable.mUnk_40;
             return;
         }
         if (func_ov010_021071f4_inline3(mUnk_7a9, 4)) {
-            mSpeedPerCall = data_ov011_0212e3b8.mUnk_40;
+            mSpeedPerCall = gAccelerationTable.mUnk_40;
             return;
         }
         UpdateAccelerationOnGround();
@@ -13978,7 +13979,7 @@ void SlotPlayer::UpdateAcceleration() {
 }
 
 void SlotPlayer::SetAccelerationFromTable() {
-    mSpeedPerCall = data_ov011_0212e3b8.mUnk_48;
+    mSpeedPerCall = gAccelerationTable.mUnk_48;
 }
 
 static inline BOOL IsGiantForTargetSpeed(SlotPlayer *a) {

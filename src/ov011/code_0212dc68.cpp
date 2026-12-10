@@ -159,5 +159,5 @@ void CapModel::StartKindAnimation(s32 kind, BOOL modelIndex, s32 c) {
     ((AnimationHolder *) &mAnimation)
         ->SetupAnimationAndFrame(gCapKindRows[mKind].mAnimationIndices[mTableIndex][modelIndex == 1], 0);
     row = &gCapKindRows[mKind];
-    mFrameCounter.ResetFrameCounter(mUnk_b0, row->mCounterFlags, row->mSpeedPerCall, row->mStartFrame);
+    mFrameCounter.ResetFrameCounter(mFrameCount, row->mCounterFlags, row->mSpeedPerCall, row->mStartFrame);
 }
