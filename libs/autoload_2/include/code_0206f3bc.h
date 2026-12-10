@@ -6,33 +6,35 @@
 extern "C" {
 #endif
 
-typedef struct Unk0206f480B {
-    /* 00 */ u16 mUnk_00;
+typedef struct WMStatus {
+    /* 00 */ u16 mState;
     /* 02 */ u8 mUnk_02[10];
-    /* 0c */ u32 mUnk_0c;
+    /* 0c */ u32 mMpFlag;
     /* 10 */ u8 mUnk_10[0x2c];
     /* 3c */ u16 mUnk_3c;
-    /* 3e */ u16 mUnk_3e;
+    /* 3e */ u16 mMpRecvBufSize;
     /* 40 */ u8 mUnk_40[0x32];
     /* 72 */ u16 mUnk_72;
     /* 74 */ u8 mUnk_74[8];
     /* 7c */ void *mUnk_7c;
     /* 80 */ u8 mUnk_80[6];
-    /* 86 */ u16 mUnk_86;
+    /* 86 */ u16 mMpReadyBitmap;
     /* 88 */ u8 mUnk_88[0x14];
     /* 9c */ u16 mUnk_9c;
     /* 9e */ u8 mUnk_9e[0x1e];
-    /* bc */ u16 mUnk_bc;
+    /* bc */ u16 mLinkLevel;
     /* be */ u8 mUnk_be[8];
     /* c6 */ u16 mUnk_c6;
     /* c8 */ u8 mUnk_c8[0x30];
-    /* f8 */ u16 mUnk_f8;
+    /* f8 */ u16 mMaxEntry;
     /* fa */ u8 mUnk_fa[0x88];
-    /* 182 */ u16 mUnk_182;
+    // Bit n is set while child n is connected.
+    /* 182 */ u16 mConnectedChildren;
     /* 184 */ u8 mUnk_184[4];
-    /* 188 */ u16 mUnk_188;
+    // This station's number: 0 for the parent.
+    /* 188 */ u16 mOwnMemberIndex;
     /* 18a */ u8 mUnk_18a[0x636];
-} Unk0206f480B;
+} WMStatus;
 
 typedef struct Unk0206f558M {
     /* 00 */ u16 mUnk_00;
@@ -74,23 +76,28 @@ typedef struct Unk0206f558P {
     /* 42 */ u16 mUnk_42;
 } Unk0206f558P;
 
-typedef struct Unk0206f480 {
-    /* 000 */ void *mUnk_000;
-    /* 004 */ Unk0206f480B *mUnk_004;
-    /* 008 */ u32 mUnk_008;
-    /* 00c */ void *mUnk_00c;
-    /* 010 */ Unk0206f558M *mUnk_010;
-    /* 014 */ u16 mUnk_014;
-    /* 016 */ u16 mUnk_016;
-    /* 018 */ void (*mUnk_018[0x2c])(void *a);
-    /* 0c8 */ void (*mUnk_0c8)(void *a);
-    /* 0cc */ void (*mUnk_0cc[16])(void *a);
-    /* 10c */ void *mUnk_10c[16];
+// Called with the message of the port; each user reads it through its own view of it (for example data sharing, ROM
+// archive, MP link, multiboot).
+typedef void (*WirelessPortCallback)(void *portMessage);
+
+typedef struct WMArm9Buf {
+    /* 000 */ void *mWM7;
+    /* 004 */ WMStatus *mStatusArea;
+    /* 008 */ u32 mIndBuf;
+    // Command request area; the command functions fill it in and WMi_SendCommand copies it for a command with no words.
+    /* 00c */ void *mRequestArea;
+    /* 010 */ Unk0206f558M *mMessageArea;
+    /* 014 */ u16 mDmaNo;
+    /* 016 */ u16 mScanOnlyFlag;
+    /* 018 */ void (*mCommandCallbacks[0x2c])(void *a);
+    /* 0c8 */ void (*mIndicationCallback)(void *a);
+    /* 0cc */ WirelessPortCallback mPortCallbacks[16];
+    /* 10c */ void *mPortCallbackArgs[16];
     /* 14c */ u32 mUnk_14c;
     /* 150 */ u16 mUnk_150;
-} Unk0206f480;
+} WMArm9Buf;
 
-extern Unk0206f480 *wm9buf;
+extern WMArm9Buf *wm9buf;
 
 s32 CARD_IsPulledOut(void);
 void CARD_SetPulledOutCallback(s32 (*a)(s32 a));

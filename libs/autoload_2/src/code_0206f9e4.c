@@ -39,7 +39,7 @@ s32 WM_Init(void *wmSysBuf, u16 dmaNo) {
 
     r = WmInitCore(wmSysBuf, dmaNo, 0xf00);
     if (r == 0) {
-        wm9buf->mUnk_016 = 0;
+        wm9buf->mScanOnlyFlag = 0;
     }
     return r;
 }
@@ -72,12 +72,12 @@ s32 WmInitCore(void *wmSysBuf, u16 dmaNo, u32 bufSize) {
     DC_InvalidateRange(wmSysBuf, bufSize);
     MI_DmaFill32(dmaNo, wmSysBuf, 0, bufSize);
     wm9buf = wmSysBuf;
-    wm9buf->mUnk_000 = wmSysBuf + 0x200;
-    wm9buf->mUnk_004 = (wm9buf->mUnk_000 + 0x300);
-    wm9buf->mUnk_00c = (u8 *) wm9buf->mUnk_004 + 0x800;
-    wm9buf->mUnk_010 = wm9buf->mUnk_00c + 0x100;
+    wm9buf->mWM7 = wmSysBuf + 0x200;
+    wm9buf->mStatusArea = (wm9buf->mWM7 + 0x300);
+    wm9buf->mRequestArea = (u8 *) wm9buf->mStatusArea + 0x800;
+    wm9buf->mMessageArea = wm9buf->mRequestArea + 0x100;
     WmClearFifoRecvFlag();
-    wm9buf->mUnk_014 = dmaNo;
+    wm9buf->mDmaNo = dmaNo;
     wm9buf->mUnk_14c = 0;
     wm9buf->mUnk_150 = 0;
     for (d = 0; d < 16; d++) {
@@ -113,7 +113,7 @@ s32 WM_Finish(void) {
 }
 
 void WMi_SetCallbackTable(u32 id, void (*callback)(void *)) {
-    wm9buf->mUnk_018[id] = callback;
+    wm9buf->mCommandCallbacks[id] = callback;
 }
 
 Unk0206fae4 *WmGetCommandBuffer4Arm7(void) {
@@ -173,7 +173,7 @@ s32 WMi_SendCommandDirect(void *data, u32 length) {
     return 2;
 }
 
-Unk0206f480 *WMi_GetSystemWork(void) {
+WMArm9Buf *WMi_GetSystemWork(void) {
     return wm9buf;
 }
 
@@ -191,8 +191,8 @@ s32 WMi_CheckIdle(void) {
     if (r != 0) {
         return r;
     }
-    DC_InvalidateRange(wm9buf->mUnk_004, 2);
-    if (wm9buf->mUnk_004->mUnk_00 <= 1) {
+    DC_InvalidateRange(wm9buf->mStatusArea, 2);
+    if (wm9buf->mStatusArea->mState <= 1) {
         return 3;
     }
     return 0;

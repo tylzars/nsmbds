@@ -7,26 +7,26 @@
 
 s32 StartMpFromParameterBlock(void (*messageHandler)(void *), void *recvBuf, s32 recvBufSize, u32 sendBuf,
                               u16 sendBufSize, Unk02070e48 *parameterBlock) {
-    Unk0206f480 *w;
-    Unk0206f480B *s;
+    WMArm9Buf *w;
+    WMStatus *s;
     Unk0207101c command;
     s32 result;
 
     w = WMi_GetSystemWork();
-    s = w->mUnk_004;
+    s = w->mStatusArea;
     result = WMi_CheckStateEx(2, 7, 8);
     if (result != 0) {
         return result;
     }
-    DC_InvalidateRange(&s->mUnk_188, 2);
+    DC_InvalidateRange(&s->mOwnMemberIndex, 2);
     DC_InvalidateRange(&s->mUnk_c6, 2);
-    if (s->mUnk_188 != 0) {
+    if (s->mOwnMemberIndex != 0) {
         if (s->mUnk_c6 != 1) {
             return 3;
         }
     }
-    DC_InvalidateRange(&s->mUnk_0c, 4);
-    if (s->mUnk_0c == 1) {
+    DC_InvalidateRange(&s->mMpFlag, 4);
+    if (s->mMpFlag == 1) {
         return 3;
     }
     if ((recvBufSize & 0x3f) != 0) {
@@ -123,29 +123,29 @@ s32 WM_SetMPDataToPortEx(void (*a)(void *), void *b, void *c, s32 d, u16 e, u16 
     s32 y;
     s32 n;
     s32 x;
-    Unk0206f480B *s;
-    Unk0206f480 *w;
+    WMStatus *s;
+    WMArm9Buf *w;
     s32 r;
 
     x = 1;
     w = WMi_GetSystemWork();
-    s = w->mUnk_004;
+    s = w->mStatusArea;
     r = WMi_CheckStateEx(2, 9, 10);
     if (r != 0) {
         return r;
     }
     DC_InvalidateRange(&s->mUnk_3c, 2);
     n = s->mUnk_3c;
-    DC_InvalidateRange(&s->mUnk_188, 2);
-    if (s->mUnk_188 == 0) {
+    DC_InvalidateRange(&s->mOwnMemberIndex, 2);
+    if (s->mOwnMemberIndex == 0) {
         y = x;
     } else {
         y = 0;
     }
     if (y == 1) {
-        DC_InvalidateRange(&s->mUnk_182, 2);
-        x = s->mUnk_182;
-        DC_InvalidateRange(&s->mUnk_86, 2);
+        DC_InvalidateRange(&s->mConnectedChildren, 2);
+        x = s->mConnectedChildren;
+        DC_InvalidateRange(&s->mMpReadyBitmap, 2);
     }
     if (c == NULL) {
         return 6;

@@ -21,8 +21,8 @@ s32 WMi_CheckStateEx(s32 a, ...) {
     if (c != 0) {
         return c;
     }
-    DC_InvalidateRange(wm9buf->mUnk_004, 2);
-    d = *((u16 *) wm9buf->mUnk_004);
+    DC_InvalidateRange(wm9buf->mStatusArea, 2);
+    d = *((u16 *) wm9buf->mStatusArea);
     b = (char *) (((u32) (&a) & ~3) + 4);
     c = 3;
     if (a == 0) {
@@ -40,7 +40,7 @@ done:
 
 void WmReceiveFifo(u32 tag, Unk0206f558M *callback, s32 err) {
     u32 l;
-    Unk0206f480 *p = wm9buf;
+    WMArm9Buf *p = wm9buf;
     u32 i;
     u32 j;
     u32 m;
@@ -54,11 +54,11 @@ void WmReceiveFifo(u32 tag, Unk0206f558M *callback, s32 err) {
     if (err != 0) {
         return;
     }
-    DC_InvalidateRange(p->mUnk_010, 0x100);
-    if (p->mUnk_016 == 0) {
-        DC_InvalidateRange(p->mUnk_004, 0x800);
+    DC_InvalidateRange(p->mMessageArea, 0x100);
+    if (p->mScanOnlyFlag == 0) {
+        DC_InvalidateRange(p->mStatusArea, 0x800);
     }
-    if (callback != p->mUnk_010) {
+    if (callback != p->mMessageArea) {
         DC_InvalidateRange(callback, 0x100);
     }
     d = callback->mUnk_00;
@@ -67,17 +67,17 @@ void WmReceiveFifo(u32 tag, Unk0206f558M *callback, s32 err) {
             if (callback->mUnk_02 == 0x13) {
                 HaltWithRegisters();
             }
-            e = p->mUnk_0c8;
+            e = p->mIndicationCallback;
             if (e != 0) {
                 e(callback);
             }
         } else if (d == 0x82) {
             Unk0206f558P *r = (Unk0206f558P *) callback;
-            if (p->mUnk_0cc[callback->mUnk_06] != 0) {
-                r->mUnk_1c = p->mUnk_10c[callback->mUnk_06];
+            if (p->mPortCallbacks[callback->mUnk_06] != 0) {
+                r->mUnk_1c = p->mPortCallbackArgs[callback->mUnk_06];
                 r->mUnk_22 = p->mUnk_14c;
-                DC_InvalidateRange(r->mUnk_08, p->mUnk_004->mUnk_72);
-                p->mUnk_0cc[callback->mUnk_06](callback);
+                DC_InvalidateRange(r->mUnk_08, p->mStatusArea->mUnk_72);
+                p->mPortCallbacks[callback->mUnk_06](callback);
             }
         } else if (d == 0x81) {
             Unk0206f558P *r = (Unk0206f558P *) callback;
@@ -90,13 +90,13 @@ void WmReceiveFifo(u32 tag, Unk0206f558M *callback, s32 err) {
         if (d == 14) {
             if ((u16) (callback->mUnk_04 + 0xfff5) <= 1) {
                 if (callback->mUnk_02 == 0) {
-                    DC_InvalidateRange(((Unk0206f558P *) callback)->mUnk_08, p->mUnk_004->mUnk_72);
+                    DC_InvalidateRange(((Unk0206f558P *) callback)->mUnk_08, p->mStatusArea->mUnk_72);
                 }
             }
         }
         d = callback->mUnk_00;
         if (d == 2 && callback->mUnk_02 == 0) {
-            e = p->mUnk_018[d];
+            e = p->mCommandCallbacks[d];
             WM_Finish();
             if (e == 0) {
                 return;
@@ -104,7 +104,7 @@ void WmReceiveFifo(u32 tag, Unk0206f558M *callback, s32 err) {
             e(callback);
             return;
         }
-        e = p->mUnk_018[d];
+        e = p->mCommandCallbacks[d];
         if (e != 0) {
             e(callback);
             if (wmInitialized == 0) {
@@ -162,17 +162,17 @@ void WmReceiveFifo(u32 tag, Unk0206f558M *callback, s32 err) {
                 n = &data_02096b98;
                 for (d = 0; d < 16; d++) {
                     n->mUnk_06 = d;
-                    if (p->mUnk_0cc[d] != 0) {
-                        n->mUnk_1c = p->mUnk_10c[d];
-                        p->mUnk_0cc[d](&data_02096b98);
+                    if (p->mPortCallbacks[d] != 0) {
+                        n->mUnk_1c = p->mPortCallbackArgs[d];
+                        p->mPortCallbacks[d](&data_02096b98);
                     }
                 }
             }
         }
     }
-    DC_InvalidateRange(p->mUnk_010, 0x100);
+    DC_InvalidateRange(p->mMessageArea, 0x100);
     WmClearFifoRecvFlag();
-    if (callback == p->mUnk_010) {
+    if (callback == p->mMessageArea) {
         return;
     }
     callback->mUnk_00 |= 0x8000;
@@ -180,7 +180,7 @@ void WmReceiveFifo(u32 tag, Unk0206f558M *callback, s32 err) {
 }
 
 u16 wmInitialized;
-Unk0206f480 *wm9buf;
+WMArm9Buf *wm9buf;
 OSMessageQueue bufMsgQ;
 OSMessage data_02096b70[10];
 Unk0206f558P data_02096b98;

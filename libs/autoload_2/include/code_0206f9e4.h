@@ -15,7 +15,7 @@ typedef struct Unk0206fae4 {
 
 s32 WMi_CheckIdle(void);
 s32 WMi_CheckInitialized(void);
-Unk0206f480 *WMi_GetSystemWork(void);
+WMArm9Buf *WMi_GetSystemWork(void);
 s32 WMi_SendCommandDirect(void *data, u32 length);
 s32 WMi_SendCommand(u32 id, u16 paramNum, ...);
 Unk0206fae4 *WmGetCommandBuffer4Arm7(void);

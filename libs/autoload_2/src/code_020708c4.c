@@ -3,7 +3,7 @@
 #include "code_0206f558.h"
 
 s32 WMi_StartParentEx(void (*a)(void *), u32 b) {
-    Unk0206f480 *w;
+    WMArm9Buf *w;
     s32 r;
 
     r = WMi_CheckStateEx(1, 2);

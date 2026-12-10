@@ -8,7 +8,7 @@
 #include "code_0206f3bc.h"
 
 s32 WM_StartConnectEx(void (*a)(void *), u16 *b, void *c, u32 d, u16 e) {
-    Unk0206f480 *w;
+    WMArm9Buf *w;
     Unk02070658 m;
     s32 r;
 
@@ -41,7 +41,7 @@ s32 WM_StartConnectEx(void (*a)(void *), u16 *b, void *c, u32 d, u16 e) {
 }
 
 s32 WM_Disconnect(void (*callback)(void *), u32 aid) {
-    Unk0206f480 *w;
+    WMArm9Buf *w;
     s32 r;
 
     w = WMi_GetSystemWork();
@@ -49,12 +49,12 @@ s32 WM_Disconnect(void (*callback)(void *), u32 aid) {
     if (r != 0) {
         return r;
     }
-    if (w->mUnk_004->mUnk_00 == 7 || w->mUnk_004->mUnk_00 == 9) {
+    if (w->mStatusArea->mState == 7 || w->mStatusArea->mState == 9) {
         if (aid < 1 || aid > 15) {
             return 6;
         }
-        DC_InvalidateRange(&w->mUnk_004->mUnk_182, 2);
-        if ((w->mUnk_004->mUnk_182 & (1 << aid)) == 0) {
+        DC_InvalidateRange(&w->mStatusArea->mConnectedChildren, 2);
+        if ((w->mStatusArea->mConnectedChildren & (1 << aid)) == 0) {
             return 7;
         }
     } else if (aid != 0) {
@@ -78,7 +78,7 @@ s32 WM_SetIndCallback(void (*callback)(void *)) {
         OS_RestoreInterrupts(i);
         return r;
     }
-    WMi_GetSystemWork()->mUnk_0c8 = callback;
+    WMi_GetSystemWork()->mIndicationCallback = callback;
     OS_RestoreInterrupts(i);
     return 0;
 }
@@ -87,7 +87,7 @@ s32 WM_SetPortCallback(u16 a, void (*b)(void *), void *c) {
     Unk02070424 m;
     u32 i;
     s32 r;
-    Unk0206f480 *w;
+    WMArm9Buf *w;
 
     if (b != NULL) {
         MI_CpuFill8(&m, 0, sizeof(m));
@@ -110,8 +110,8 @@ s32 WM_SetPortCallback(u16 a, void (*b)(void *), void *c) {
         return r;
     }
     w = WMi_GetSystemWork();
-    w->mUnk_0cc[a] = b;
-    w->mUnk_10c[a] = c;
+    w->mPortCallbacks[a] = b;
+    w->mPortCallbackArgs[a] = c;
     if (b != NULL) {
         m.mUnk_22 = WM_GetConnectedAIDs();
         m.mUnk_20 = WM_GetAID();
@@ -122,7 +122,7 @@ s32 WM_SetPortCallback(u16 a, void (*b)(void *), void *c) {
 }
 
 s32 WM_ReadStatus(void *statusBuf) {
-    Unk0206f480 *w;
+    WMArm9Buf *w;
     s32 r;
 
     w = WMi_GetSystemWork();
@@ -133,28 +133,28 @@ s32 WM_ReadStatus(void *statusBuf) {
     if (statusBuf == NULL) {
         return 6;
     }
-    DC_InvalidateRange(w->mUnk_004, 0x7c0);
-    MIi_CpuCopyFast(w->mUnk_004, statusBuf, 0x7c0);
+    DC_InvalidateRange(w->mStatusArea, 0x7c0);
+    MIi_CpuCopyFast(w->mStatusArea, statusBuf, 0x7c0);
     return 0;
 }
 
 s32 WM_GetMPSendBufferSize(void) {
-    Unk0206f480 *w;
+    WMArm9Buf *w;
 
     w = WMi_GetSystemWork();
     if (WMi_CheckStateEx(2, 7, 8) != 0) {
         return 0;
     }
-    DC_InvalidateRange(&w->mUnk_004->mUnk_0c, 4);
-    if (w->mUnk_004->mUnk_0c == 1) {
+    DC_InvalidateRange(&w->mStatusArea->mMpFlag, 4);
+    if (w->mStatusArea->mMpFlag == 1) {
         return 0;
     }
-    DC_InvalidateRange(&w->mUnk_004->mUnk_3c, 4);
-    return (w->mUnk_004->mUnk_3c + 31) & ~31;
+    DC_InvalidateRange(&w->mStatusArea->mUnk_3c, 4);
+    return (w->mStatusArea->mUnk_3c + 31) & ~31;
 }
 
 s32 WM_GetMPReceiveBufferSize(void) {
-    Unk0206f480 *w;
+    WMArm9Buf *w;
     s32 f;
     u32 n;
 
@@ -162,27 +162,27 @@ s32 WM_GetMPReceiveBufferSize(void) {
     if (WMi_CheckStateEx(2, 7, 8) != 0) {
         return 0;
     }
-    DC_InvalidateRange(&w->mUnk_004->mUnk_0c, 4);
-    if (w->mUnk_004->mUnk_0c == 1) {
+    DC_InvalidateRange(&w->mStatusArea->mMpFlag, 4);
+    if (w->mStatusArea->mMpFlag == 1) {
         return 0;
     }
-    DC_InvalidateRange(&w->mUnk_004->mUnk_188, 2);
-    if (w->mUnk_004->mUnk_188 == 0) {
+    DC_InvalidateRange(&w->mStatusArea->mOwnMemberIndex, 2);
+    if (w->mStatusArea->mOwnMemberIndex == 0) {
         f = 1;
     } else {
         f = 0;
     }
-    DC_InvalidateRange(&w->mUnk_004->mUnk_3e, 2);
-    n = w->mUnk_004->mUnk_3e;
+    DC_InvalidateRange(&w->mStatusArea->mMpRecvBufSize, 2);
+    n = w->mStatusArea->mMpRecvBufSize;
     if (f != 1) {
         return (n + 0x51 & ~0x1f) << 1;
     }
-    DC_InvalidateRange(&w->mUnk_004->mUnk_f8, 2);
-    return ((n + 12) * w->mUnk_004->mUnk_f8 + 0x29 & ~0x1f) << 1;
+    DC_InvalidateRange(&w->mStatusArea->mMaxEntry, 2);
+    return ((n + 12) * w->mStatusArea->mMaxEntry + 0x29 & ~0x1f) << 1;
 }
 
 WMMpRecvData *WM_ReadMPData(WMMpRecvHeader *header, u32 aid) {
-    Unk0206f480 *w;
+    WMArm9Buf *w;
     WMMpRecvData *arr[16];
     s32 i;
     u16 c;
@@ -194,8 +194,8 @@ WMMpRecvData *WM_ReadMPData(WMMpRecvHeader *header, u32 aid) {
     if (aid < 1 || aid > 15) {
         return 0;
     }
-    DC_InvalidateRange(&w->mUnk_004->mUnk_182, 2);
-    if ((w->mUnk_004->mUnk_182 & 1 << aid) == 0) {
+    DC_InvalidateRange(&w->mStatusArea->mConnectedChildren, 2);
+    if ((w->mStatusArea->mConnectedChildren & 1 << aid) == 0) {
         return 0;
     }
     if (header->mCount == 0) {

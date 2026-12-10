@@ -36,16 +36,16 @@ u16 WM_GetConnectedAIDs(void) {
 }
 
 u16 GetMpAidBitmap(void) {
-    Unk0206f480B *a;
+    WMStatus *a;
     u16 b;
     u32 c = OS_DisableInterrupts();
 
     if (wm9buf == 0) {
         b = 0;
     } else {
-        a = wm9buf->mUnk_004;
-        DC_InvalidateRange(&a->mUnk_86, 2);
-        b = a->mUnk_86;
+        a = wm9buf->mStatusArea;
+        DC_InvalidateRange(&a->mMpReadyBitmap, 2);
+        b = a->mMpReadyBitmap;
     }
     OS_RestoreInterrupts(c);
     return b;

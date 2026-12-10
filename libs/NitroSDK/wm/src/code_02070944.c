@@ -8,7 +8,7 @@ s32 WM_EndMP(WirelessMessageCallback callback) {
     WMArm9Buf *work;
     s32 result;
 
-    work = (WMArm9Buf *)WMi_GetSystemWork();
+    work = WMi_GetSystemWork();
     result = WMi_CheckStateEx(2, WIRELESS_UNIT_PHASE_PARENT_WITH_MP, WIRELESS_UNIT_PHASE_CHILD_WITH_MP);
     if (result != 0) {
         return result;
@@ -35,7 +35,7 @@ s32 WM_Enable(WirelessMessageCallback callback) {
         return result;
     }
     WMi_SetCallbackTable(WIRELESS_REQUEST_ID_ACTIVATE, (void (*)(void *))callback);
-    work = (WMArm9Buf *)WMi_GetSystemWork();
+    work = WMi_GetSystemWork();
     result = WMi_SendCommand(WIRELESS_REQUEST_ID_ACTIVATE, 3, work->mWM7, work->mStatusArea, work->mMessageArea);
     if (result == 0) {
         return 2;
@@ -69,7 +69,7 @@ s32 WM_Initialize(void *wmSysBuf, WirelessMessageCallback callback, u16 dmaNo) {
         return result;
     }
     WMi_SetCallbackTable(WIRELESS_REQUEST_ID_POWER_UP_STACK, (void (*)(void *))callback);
-    work = (WMArm9Buf *)WMi_GetSystemWork();
+    work = WMi_GetSystemWork();
     result = WMi_SendCommand(WIRELESS_REQUEST_ID_POWER_UP_STACK, 3, work->mWM7, work->mStatusArea, work->mMessageArea);
     if (result == 0) {
         return 2;
