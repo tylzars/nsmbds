@@ -2,7 +2,7 @@
 
 #include "types.h"
 #include "main/file_slot.h"
-#include "main/code_020018ec.h"
+#include "main/second_startup_screen.h"
 
 inline Rotation::Rotation() {}
 

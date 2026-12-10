@@ -5,7 +5,6 @@
 #include "main/code_02003bf8.h"
 #include "main/nameplate_screen.h"
 #include "main/minigames_text_screen.h"
-#include "main/code_020018ec.h"
 #include "main/second_startup_screen.h"
 #include "main/code_02022a50.h"
 #include "main/code_02005230.h"

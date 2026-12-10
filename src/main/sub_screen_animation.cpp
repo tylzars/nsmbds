@@ -1,6 +1,6 @@
 #include "main/sub_screen_animation.h"
 #include "main/code_02003bf8.h"
-#include "main/code_020018ec.h"
+#include "main/second_startup_screen.h"
 #include "main/code_02026014.h"
 #include "registers.h"
 #include "code_02060d30.h"

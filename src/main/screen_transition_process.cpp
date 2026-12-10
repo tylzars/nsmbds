@@ -1,5 +1,5 @@
 #include "main/screen_transition_process.h"
-#include "main/code_020018ec.h"
+#include "main/second_startup_screen.h"
 #include "autoload_3/data_02085b10.h"
 #include "autoload_3/data_02087630.h"
 #include "autoload_3/data_0208596c.h"

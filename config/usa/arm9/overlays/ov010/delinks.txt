@@ -331,56 +331,20 @@ src/ov010/rider_platform.cpp:
     .data       start:0x02126e24 end:0x02126f4c
 
 // provisional: file name and boundaries
-src/ov010/tile_follower.cpp:
+src/ov010/platform_ref.cpp:
     complete
-    .text       start:0x020e9f24 end:0x020eab14
+    .text       start:0x020e9f24 end:0x020ea010
     .data       start:0x02126f4c end:0x02126f54
 
-// provisional: file name and boundaries
-src/ov010/tile_follower_advance.cpp:
+src/ov010/tile_follower.cpp:
     complete
-    .text       start:0x020eab14 end:0x020ebc94
-
-// provisional: file name and boundaries
-src/ov010/code_020ebc94.cpp:
-    complete
-    .text       start:0x020ebc94 end:0x020ecb34
-
-// provisional: file name and boundaries
-src/ov010/code_020ecb34.cpp:
-    complete
-    .text       start:0x020ecb34 end:0x020ed9dc
-
-// provisional: file name and boundaries
-src/ov010/code_020ed9dc.cpp:
-    complete
-    .text       start:0x020ed9dc end:0x020ee84c
-
-// provisional: file name and boundaries
-src/ov010/code_020ee84c.cpp:
-    complete
-    .text       start:0x020ee84c end:0x020ef6d8
-
-// provisional: file name and boundaries
-src/ov010/code_020ef6d8.cpp:
-    complete
-    .text       start:0x020ef6d8 end:0x020efa74
+    .text       start:0x020ea010 end:0x020efa74
 
 // provisional: file name and boundaries
 src/ov010/tile_follower_start.cpp:
     complete
-    .text       start:0x020efa74 end:0x020f1284
+    .text       start:0x020efa74 end:0x020f3860
     .data       start:0x02126f54 end:0x0212701c
-
-// provisional: file name and boundaries
-src/ov010/code_020f1284.cpp:
-    complete
-    .text       start:0x020f1284 end:0x020f25c4
-
-// provisional: file name and boundaries
-src/ov010/tile_follower_try_start.cpp:
-    complete
-    .text       start:0x020f25c4 end:0x020f3860
 
 // provisional: file name and boundaries
 src/ov010/tile_follower_quad_grid.cpp:

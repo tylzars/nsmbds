@@ -13,7 +13,6 @@
 #include "main/frame_counter.h"
 #include "main/code_02024f1c.h"
 #include "ov130/code_0212f9c8_ov130.h"
-#include "main/code_020018ec.h"
 #include "main/second_startup_screen.h"
 #include "main/textured_strip.h"
 #include "code_02060f04.h"

@@ -4,7 +4,7 @@
 #include "ov000/code_020abcfc.h"
 #include "main/file_slot.h"
 #include "main/code_02018b1c.h"
-#include "main/code_020018ec.h"
+#include "main/second_startup_screen.h"
 #include "ov000/reactive_object.h"
 #include "types.h"
 #include "autoload_2/process_create_delete.h"

@@ -8,7 +8,7 @@
 #include "ov000/code_020b16a0.h"
 #include "ov000/code_020bbbdc.h"
 #include "ov000/code_020b063c.h"
-#include "main/code_020018ec.h"
+#include "main/second_startup_screen.h"
 #include "main/code_020030d8.h"
 #include "main/file_slot.h"
 #include "ov000/code_020af0cc.h"

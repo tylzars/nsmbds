@@ -10,7 +10,7 @@
 #include "main/code_0200da60.h"
 #include "main/minigames_text_screen.h"
 #include "main/code_02012638.h"
-#include "main/code_020018ec.h"
+#include "main/second_startup_screen.h"
 #include "code_02063894.h"
 #include "code_02060d30.h"
 #include "code_02060d78.h"

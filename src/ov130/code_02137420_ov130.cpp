@@ -8,7 +8,6 @@
 #include "main/code_02012638.h"
 #include "main/code_02003bf8.h"
 #include "main/second_startup_screen.h"
-#include "main/code_020018ec.h"
 #include "main/screen_transition_process.h"
 #include "main/code_0200da60.h"
 #include "main/code_02007f70.h"

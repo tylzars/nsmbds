@@ -1,6 +1,6 @@
 #include "ov129/code_020ddc4c_ov129.h"
 #include "main/code_0200da60.h"
-#include "main/code_020018ec.h"
+#include "main/second_startup_screen.h"
 #include "main/code_02003bf8.h"
 #include "main/code_02006b64.h"
 #include "main/minigames_text_screen.h"

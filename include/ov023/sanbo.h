@@ -3,7 +3,7 @@
 #include "types.h"
 #include "ov000/reactive_object.h"
 #include "ov000/unk_types.h"
-#include "main/code_020018ec.h"
+#include "main/second_startup_screen.h"
 #include "main/code_020030d8.h"
 #include "main/code_02018fb8.h"
 

@@ -1,6 +1,6 @@
 #include "main/code_02011938.h"
 #include "main/code_02010c18.h"
-#include "main/code_020018ec.h"
+#include "main/second_startup_screen.h"
 #include "main/unk_types.h"
 #include "autoload_3/data_02088adc.h"
 #include "autoload_3/data_02088b4c.h"

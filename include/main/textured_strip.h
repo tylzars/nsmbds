@@ -2,7 +2,7 @@
 
 #include "types.h"
 #include "code_0204e924.h"
-#include "main/code_020018ec.h"
+#include "main/second_startup_screen.h"
 #include "main/code_0200e73c.h"
 #include "code_0205339c.h"
 #include "code_02057b94.h"

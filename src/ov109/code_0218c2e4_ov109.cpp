@@ -2,7 +2,7 @@
 #include "main/code_020119e8.h"
 #include "ov109/path_tile_chain.h"
 #include "code_01ffef50.h"
-#include "main/code_020018ec.h"
+#include "main/second_startup_screen.h"
 #include "ov109/unk_types.h"
 
 inline Vector::Vector() {}

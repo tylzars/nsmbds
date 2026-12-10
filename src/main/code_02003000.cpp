@@ -1,6 +1,6 @@
 #pragma dont_inline on
 
-#include "main/code_020018ec.h"
+#include "main/second_startup_screen.h"
 #include "main/code_020046d8.h"
 #include "ov001/unk_types.h"
 #include "main/code_02025f50.h"

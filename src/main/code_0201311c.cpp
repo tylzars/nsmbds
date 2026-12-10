@@ -1,5 +1,5 @@
 #include "main/code_02012638.h"
-#include "main/code_020018ec.h"
+#include "main/second_startup_screen.h"
 #include "autoload_3/data_02088b4c.h"
 #include "autoload_3/data_0208596c.h"
 #include "main/code_02025a44.h"

@@ -1088,7 +1088,7 @@ inline CourseScene::~CourseScene() {}
 #include "main/code_02013c00.h"
 #include "main/file_slot.h"
 #include "ov000/code_020bec0c.h"
-#include "main/code_020018ec.h"
+#include "main/second_startup_screen.h"
 #include "autoload_3/data_02087660.h"
 #include "autoload_3/data_02085b10.h"
 #include "autoload_3/data_0208596c.h"

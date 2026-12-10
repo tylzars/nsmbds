@@ -4,7 +4,7 @@
 #include "ov000/reactive_object.h"
 #include "ov010/unk_types.h"
 #include "ov054/unk_types.h"
-#include "main/code_020018ec.h"
+#include "main/second_startup_screen.h"
 #include "main/code_02018fb8.h"
 #include "main/code_02019c88.h"
 #include "main/code_020030d8.h"

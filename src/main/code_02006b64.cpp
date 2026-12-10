@@ -87,7 +87,7 @@
 #include "ov054/falling_platform.h"
 #include "ov034/unk_types.h"
 #include "ov078/hojiro.h"
-#include "ov079/moray_current_func.h"
+#include "ov079/moray.h"
 #include "ov012/yajirusi.h"
 #include "ov047/dossy.h"
 #include "ov035/bomb_menbo.h"

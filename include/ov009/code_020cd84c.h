@@ -4,7 +4,7 @@
 #include "main/sub_oam.h"
 #include "main/code_02012638.h"
 #include "main/code_02016e98.h"
-#include "main/code_020018ec.h"
+#include "main/second_startup_screen.h"
 #include "main/textured_strip.h"
 #include "ov009/unk_types.h"
 

@@ -1,7 +1,885 @@
-#include "ov010/code_020f0fd4.h"
 #include "ov010/tile_follower_start.h"
-#include "main/code_0200c7d4.h"
 #include "ov010/unk_types.h"
+#include "code_01ffcedc.h"
+#include "ov010/tile_follower_quad_grid.h"
+#include "ov010/code_020f0fd4.h"
+#include "main/code_0200c7d4.h"
+
+BOOL TileFollower::TryStartShallowRiseBottom(PlaneVector *tilePos, PlaneVector *prevPos, PlaneVector *pos) {
+    tilePos->mY -= 0x10000;
+    prevPos->mX -= tilePos->mX;
+    prevPos->mY -= tilePos->mY;
+    pos->mX -= tilePos->mX;
+    pos->mY -= tilePos->mY;
+    PlaneVector hitPos;
+    BOOL hit;
+    {
+        PlaneVector relPrevPos;
+        relPrevPos.mX = prevPos->mX;
+        relPrevPos.mY = prevPos->mY;
+        PlaneVector relPos;
+        relPos.mX = pos->mX;
+        relPos.mY = pos->mY;
+        hit = TryGetCrossingOnSlopeLine(0x800, 0x10000, &relPrevPos, &relPos, &hitPos);
+    }
+    if (hit) {
+        hitPos.mX += tilePos->mX;
+        hitPos.mY += tilePos->mY;
+        hitPos.mY = tilePos->mY;
+        mPos.mX = hitPos.mX;
+        mPos.mY = hitPos.mY;
+        StartShallowRiseBottom();
+    }
+    return hit;
+}
+
+BOOL TileFollower::TryStartShallowRiseTop(PlaneVector *tilePos, PlaneVector *prevPos, PlaneVector *pos) {
+    tilePos->mY -= 0x8000;
+    prevPos->mX -= tilePos->mX;
+    prevPos->mY -= tilePos->mY;
+    pos->mX -= tilePos->mX;
+    pos->mY -= tilePos->mY;
+    PlaneVector hitPos;
+    BOOL hit;
+    {
+        PlaneVector relPrevPos;
+        relPrevPos.mX = prevPos->mX;
+        relPrevPos.mY = prevPos->mY;
+        PlaneVector relPos;
+        relPos.mX = pos->mX;
+        relPos.mY = pos->mY;
+        hit = TryGetCrossingOnSlopeLine(0x800, 0x10000, &relPrevPos, &relPos, &hitPos);
+    }
+    if (hit) {
+        hitPos.mX += tilePos->mX;
+        hitPos.mY += tilePos->mY;
+        hitPos.mY = tilePos->mY;
+        mPos.mX = hitPos.mX;
+        mPos.mY = hitPos.mY;
+        StartShallowRiseTop();
+    }
+    return hit;
+}
+
+BOOL TileFollower::TryStartShallowLowerTop(PlaneVector *tilePos, PlaneVector *prevPos, PlaneVector *pos) {
+    prevPos->mX -= tilePos->mX;
+    prevPos->mY -= tilePos->mY;
+    pos->mX -= tilePos->mX;
+    pos->mY -= tilePos->mY;
+    PlaneVector hitPos;
+    BOOL hit;
+    {
+        PlaneVector relPrevPos;
+        relPrevPos.mX = prevPos->mX;
+        relPrevPos.mY = prevPos->mY;
+        PlaneVector relPos;
+        relPos.mX = pos->mX;
+        relPos.mY = pos->mY;
+        hit = TryGetCrossingOnSlopeLine(-0x800, 0x10000, &relPrevPos, &relPos, &hitPos);
+    }
+    if (hit) {
+        hitPos.mX += tilePos->mX;
+        hitPos.mY += tilePos->mY;
+        hitPos.mY = tilePos->mY;
+        hitPos.mY -= 0x10000;
+        mPos.mX = hitPos.mX;
+        mPos.mY = hitPos.mY;
+        StartShallowLowerTop();
+    }
+    return hit;
+}
+
+BOOL TileFollower::TryStartShallowLowerBottom(PlaneVector *tilePos, PlaneVector *prevPos, PlaneVector *pos) {
+    tilePos->mY -= 0x8000;
+    prevPos->mX -= tilePos->mX;
+    prevPos->mY -= tilePos->mY;
+    pos->mX -= tilePos->mX;
+    pos->mY -= tilePos->mY;
+    PlaneVector hitPos;
+    BOOL hit;
+    {
+        PlaneVector relPrevPos;
+        relPrevPos.mX = prevPos->mX;
+        relPrevPos.mY = prevPos->mY;
+        PlaneVector relPos;
+        relPos.mX = pos->mX;
+        relPos.mY = pos->mY;
+        hit = TryGetCrossingOnSlopeLine(-0x800, 0x10000, &relPrevPos, &relPos, &hitPos);
+    }
+    if (hit) {
+        hitPos.mX += tilePos->mX;
+        hitPos.mY += tilePos->mY;
+        tilePos->mY += 0x8000;
+        hitPos.mY = tilePos->mY;
+        hitPos.mY -= 0x10000;
+        mPos.mX = hitPos.mX;
+        mPos.mY = hitPos.mY;
+        StartShallowLowerBottom();
+    }
+    return hit;
+}
+
+BOOL TileFollower::TryStartSteepRiseRight(PlaneVector *tilePos, PlaneVector *prevPos, PlaneVector *pos) {
+    tilePos->mX += 0x8000;
+    tilePos->mY -= 0x10000;
+    prevPos->mX -= tilePos->mX;
+    prevPos->mY -= tilePos->mY;
+    pos->mX -= tilePos->mX;
+    pos->mY -= tilePos->mY;
+    PlaneVector hitPos;
+    BOOL hit;
+    {
+        PlaneVector relPrevPos;
+        relPrevPos.mX = prevPos->mX;
+        relPrevPos.mY = prevPos->mY;
+        PlaneVector relPos;
+        relPos.mX = pos->mX;
+        relPos.mY = pos->mY;
+        hit = TryGetCrossingOnSlopeLine(0x2000, 0x8000, &relPrevPos, &relPos, &hitPos);
+    }
+    if (hit) {
+        hitPos.mX += tilePos->mX;
+        hitPos.mY += tilePos->mY;
+        hitPos.mY = tilePos->mY;
+        mPos.mX = hitPos.mX;
+        mPos.mY = hitPos.mY;
+        StartSteepRiseRight();
+    }
+    return hit;
+}
+
+BOOL TileFollower::TryStartSteepRiseLeft(PlaneVector *tilePos, PlaneVector *prevPos, PlaneVector *pos) {
+    tilePos->mY -= 0x10000;
+    prevPos->mX -= tilePos->mX;
+    prevPos->mY -= tilePos->mY;
+    pos->mX -= tilePos->mX;
+    pos->mY -= tilePos->mY;
+    PlaneVector hitPos;
+    BOOL hit;
+    {
+        PlaneVector relPrevPos;
+        relPrevPos.mX = prevPos->mX;
+        relPrevPos.mY = prevPos->mY;
+        PlaneVector relPos;
+        relPos.mX = pos->mX;
+        relPos.mY = pos->mY;
+        hit = TryGetCrossingOnSlopeLine(0x2000, 0x8000, &relPrevPos, &relPos, &hitPos);
+    }
+    if (hit) {
+        hitPos.mX += tilePos->mX;
+        hitPos.mY += tilePos->mY;
+        hitPos.mY = tilePos->mY;
+        mPos.mX = hitPos.mX;
+        mPos.mY = hitPos.mY;
+        StartSteepRiseLeft();
+    }
+    return hit;
+}
+
+BOOL TileFollower::TryStartSteepLowerRight(PlaneVector *tilePos, PlaneVector *prevPos, PlaneVector *pos) {
+    tilePos->mX += 0x8000;
+    prevPos->mX -= tilePos->mX;
+    prevPos->mY -= tilePos->mY;
+    pos->mX -= tilePos->mX;
+    pos->mY -= tilePos->mY;
+    PlaneVector hitPos;
+    BOOL hit;
+    {
+        PlaneVector relPrevPos;
+        relPrevPos.mX = prevPos->mX;
+        relPrevPos.mY = prevPos->mY;
+        PlaneVector relPos;
+        relPos.mX = pos->mX;
+        relPos.mY = pos->mY;
+        hit = TryGetCrossingOnSlopeLine(-0x2000, 0x8000, &relPrevPos, &relPos, &hitPos);
+    }
+    if (hit) {
+        hitPos.mX += tilePos->mX;
+        hitPos.mY += tilePos->mY;
+        hitPos.mY = tilePos->mY;
+        hitPos.mY -= 0x10000;
+        mPos.mX = hitPos.mX;
+        mPos.mY = hitPos.mY;
+        StartSteepLowerRight();
+    }
+    return hit;
+}
+
+BOOL TileFollower::TryStartSteepLowerLeft(PlaneVector *tilePos, PlaneVector *prevPos, PlaneVector *pos) {
+    prevPos->mX -= tilePos->mX;
+    prevPos->mY -= tilePos->mY;
+    pos->mX -= tilePos->mX;
+    pos->mY -= tilePos->mY;
+    PlaneVector hitPos;
+    BOOL hit;
+    {
+        PlaneVector relPrevPos;
+        relPrevPos.mX = prevPos->mX;
+        relPrevPos.mY = prevPos->mY;
+        PlaneVector relPos;
+        relPos.mX = pos->mX;
+        relPos.mY = pos->mY;
+        hit = TryGetCrossingOnSlopeLine(-0x2000, 0x8000, &relPrevPos, &relPos, &hitPos);
+    }
+    if (hit) {
+        hitPos.mX += tilePos->mX;
+        hitPos.mY += tilePos->mY;
+        hitPos.mY = tilePos->mY;
+        hitPos.mY -= 0x10000;
+        mPos.mX = hitPos.mX;
+        mPos.mY = hitPos.mY;
+        StartSteepLowerLeft();
+    }
+    return hit;
+}
+
+BOOL TileFollower::TryStartTileCenterOrbit(PlaneVector *tilePos, PlaneVector *prevPos, PlaneVector *pos) {
+    tilePos->mX += 0x8000;
+    tilePos->mY -= 0x8000;
+    pos->mX -= tilePos->mX;
+    pos->mY -= tilePos->mY;
+    prevPos->mX -= tilePos->mX;
+    prevPos->mY -= tilePos->mY;
+    BOOL crossed;
+    {
+        PlaneVector relPrevPos;
+        relPrevPos.mX = prevPos->mX;
+        relPrevPos.mY = prevPos->mY;
+        PlaneVector relPos;
+        relPos.mX = pos->mX;
+        relPos.mY = pos->mY;
+        crossed = DoesMotionCrossCircle(0x40000, &relPrevPos, &relPos);
+    }
+    if (crossed) {
+        mAngle = FX_Atan2Idx(pos->mY, pos->mX);
+        tilePos->mX -= 0x8000;
+        mPos.mX = tilePos->mX;
+        mPos.mY = tilePos->mY;
+        StartTileCenterOrbit();
+    }
+    return crossed;
+}
+
+BOOL TileFollower::TryStartSmallOrbitBottomRight(PlaneVector *tilePos, PlaneVector *prevPos, PlaneVector *pos) {
+    tilePos->mX += 0x10000;
+    tilePos->mY -= 0x10000;
+    pos->mX -= tilePos->mX;
+    pos->mY -= tilePos->mY;
+    prevPos->mX -= tilePos->mX;
+    prevPos->mY -= tilePos->mY;
+    BOOL crossed;
+    {
+        PlaneVector relPrevPos;
+        relPrevPos.mX = prevPos->mX;
+        relPrevPos.mY = prevPos->mY;
+        PlaneVector relPos;
+        relPos.mX = pos->mX;
+        relPos.mY = pos->mY;
+        crossed = DoesMotionCrossCircle(0x100000, &relPrevPos, &relPos);
+    }
+    if (!crossed) {
+        return crossed;
+    }
+    u16 angle = (s32) FX_Atan2Idx(pos->mY, pos->mX);
+    if ((u16) (angle - 0x4000) >= 0x4000) {
+        return FALSE;
+    }
+    mAngle = angle;
+    tilePos->mX -= 0x10000;
+    mPos.mX = tilePos->mX;
+    mPos.mY = tilePos->mY;
+    StartSmallOrbitBottomRight();
+    return crossed;
+}
+
+BOOL TileFollower::TryStartSmallOrbitBottomLeft(PlaneVector *tilePos, PlaneVector *prevPos, PlaneVector *pos) {
+    tilePos->mY -= 0x10000;
+    pos->mX -= tilePos->mX;
+    pos->mY -= tilePos->mY;
+    prevPos->mX -= tilePos->mX;
+    prevPos->mY -= tilePos->mY;
+    BOOL crossed;
+    {
+        PlaneVector relPrevPos;
+        relPrevPos.mX = prevPos->mX;
+        relPrevPos.mY = prevPos->mY;
+        PlaneVector relPos;
+        relPos.mX = pos->mX;
+        relPos.mY = pos->mY;
+        crossed = DoesMotionCrossCircle(0x100000, &relPrevPos, &relPos);
+    }
+    if (!crossed) {
+        return crossed;
+    }
+    u16 angle = (s32) FX_Atan2Idx(pos->mY, pos->mX);
+    if (angle >= 0x4000) {
+        return FALSE;
+    }
+    mAngle = angle;
+    mPos.mX = tilePos->mX;
+    mPos.mY = tilePos->mY;
+    StartSmallOrbitBottomLeft();
+    return crossed;
+}
+
+BOOL TileFollower::TryStartSmallOrbitTopRight(PlaneVector *tilePos, PlaneVector *prevPos, PlaneVector *pos) {
+    tilePos->mX += 0x10000;
+    pos->mX -= tilePos->mX;
+    pos->mY -= tilePos->mY;
+    prevPos->mX -= tilePos->mX;
+    prevPos->mY -= tilePos->mY;
+    BOOL crossed;
+    {
+        PlaneVector relPrevPos;
+        relPrevPos.mX = prevPos->mX;
+        relPrevPos.mY = prevPos->mY;
+        PlaneVector relPos;
+        relPos.mX = pos->mX;
+        relPos.mY = pos->mY;
+        crossed = DoesMotionCrossCircle(0x100000, &relPrevPos, &relPos);
+    }
+    if (!crossed) {
+        return crossed;
+    }
+    u16 angle = (s32) FX_Atan2Idx(pos->mY, pos->mX);
+    if ((u16) (angle - 0x8000) >= 0x4000) {
+        return FALSE;
+    }
+    mAngle = angle;
+    tilePos->mX -= 0x10000;
+    tilePos->mY -= 0x10000;
+    mPos.mX = tilePos->mX;
+    mPos.mY = tilePos->mY;
+    StartSmallOrbitTopRight();
+    return crossed;
+}
+
+BOOL TileFollower::TryStartSmallOrbitTopLeft(PlaneVector *tilePos, PlaneVector *prevPos, PlaneVector *pos) {
+    pos->mX -= tilePos->mX;
+    pos->mY -= tilePos->mY;
+    prevPos->mX -= tilePos->mX;
+    prevPos->mY -= tilePos->mY;
+    BOOL crossed;
+    {
+        PlaneVector relPrevPos;
+        relPrevPos.mX = prevPos->mX;
+        relPrevPos.mY = prevPos->mY;
+        PlaneVector relPos;
+        relPos.mX = pos->mX;
+        relPos.mY = pos->mY;
+        crossed = DoesMotionCrossCircle(0x100000, &relPrevPos, &relPos);
+    }
+    if (!crossed) {
+        return crossed;
+    }
+    u16 angle = (s32) FX_Atan2Idx(pos->mY, pos->mX);
+    if ((u16) (angle - 0xc000) >= 0x4000) {
+        return FALSE;
+    }
+    mAngle = angle;
+    tilePos->mY -= 0x10000;
+    mPos.mX = tilePos->mX;
+    mPos.mY = tilePos->mY;
+    StartSmallOrbitTopLeft();
+    return crossed;
+}
+
+BOOL TileFollower::TryStartLargeOrbitBottomLeft(PlaneVector *tilePos, PlaneVector *prevPos, PlaneVector *pos) {
+    tilePos->mY -= 0x20000;
+    pos->mX -= tilePos->mX;
+    pos->mY -= tilePos->mY;
+    prevPos->mX -= tilePos->mX;
+    prevPos->mY -= tilePos->mY;
+    BOOL crossed;
+    {
+        PlaneVector relPrevPos;
+        relPrevPos.mX = prevPos->mX;
+        relPrevPos.mY = prevPos->mY;
+        PlaneVector relPos;
+        relPos.mX = pos->mX;
+        relPos.mY = pos->mY;
+        crossed = DoesMotionCrossCircle(0x400000, &relPrevPos, &relPos);
+    }
+    if (!crossed) {
+        return crossed;
+    }
+    u16 angle = (s32) FX_Atan2Idx(pos->mY, pos->mX);
+    if (angle >= 0x4000) {
+        return FALSE;
+    }
+    mAngle = angle;
+    mPos.mX = tilePos->mX;
+    mPos.mY = tilePos->mY;
+    StartLargeOrbitBottomLeft();
+    return crossed;
+}
+
+BOOL TileFollower::TryStartLargeOrbitBottomRight(PlaneVector *tilePos, PlaneVector *prevPos, PlaneVector *pos) {
+    tilePos->mX += 0x20000;
+    tilePos->mY -= 0x20000;
+    pos->mX -= tilePos->mX;
+    pos->mY -= tilePos->mY;
+    prevPos->mX -= tilePos->mX;
+    prevPos->mY -= tilePos->mY;
+    BOOL crossed;
+    {
+        PlaneVector relPrevPos;
+        relPrevPos.mX = prevPos->mX;
+        relPrevPos.mY = prevPos->mY;
+        PlaneVector relPos;
+        relPos.mX = pos->mX;
+        relPos.mY = pos->mY;
+        crossed = DoesMotionCrossCircle(0x400000, &relPrevPos, &relPos);
+    }
+    if (!crossed) {
+        return crossed;
+    }
+    u16 angle = (s32) FX_Atan2Idx(pos->mY, pos->mX);
+    if ((u16) (angle - 0x4000) >= 0x4000) {
+        return FALSE;
+    }
+    mAngle = angle;
+    tilePos->mX -= 0x20000;
+    mPos.mX = tilePos->mX;
+    mPos.mY = tilePos->mY;
+    StartLargeOrbitBottomRight();
+    return crossed;
+}
+
+BOOL TileFollower::TryStartLargeOrbitTopRight(PlaneVector *tilePos, PlaneVector *prevPos, PlaneVector *pos) {
+    tilePos->mX += 0x20000;
+    pos->mX -= tilePos->mX;
+    pos->mY -= tilePos->mY;
+    prevPos->mX -= tilePos->mX;
+    prevPos->mY -= tilePos->mY;
+    BOOL crossed;
+    {
+        PlaneVector relPrevPos;
+        relPrevPos.mX = prevPos->mX;
+        relPrevPos.mY = prevPos->mY;
+        PlaneVector relPos;
+        relPos.mX = pos->mX;
+        relPos.mY = pos->mY;
+        crossed = DoesMotionCrossCircle(0x400000, &relPrevPos, &relPos);
+    }
+    if (!crossed) {
+        return crossed;
+    }
+    u16 angle = (s32) FX_Atan2Idx(pos->mY, pos->mX);
+    if ((u16) (angle - 0x8000) >= 0x4000) {
+        return FALSE;
+    }
+    mAngle = angle;
+    tilePos->mX -= 0x20000;
+    tilePos->mY -= 0x20000;
+    mPos.mX = tilePos->mX;
+    mPos.mY = tilePos->mY;
+    StartLargeOrbitTopRight();
+    return crossed;
+}
+
+BOOL TileFollower::TryStartLargeOrbitTopLeft(PlaneVector *tilePos, PlaneVector *prevPos, PlaneVector *pos) {
+    pos->mX -= tilePos->mX;
+    pos->mY -= tilePos->mY;
+    prevPos->mX -= tilePos->mX;
+    prevPos->mY -= tilePos->mY;
+    BOOL crossed;
+    {
+        PlaneVector relPrevPos;
+        relPrevPos.mX = prevPos->mX;
+        relPrevPos.mY = prevPos->mY;
+        PlaneVector relPos;
+        relPos.mX = pos->mX;
+        relPos.mY = pos->mY;
+        crossed = DoesMotionCrossCircle(0x400000, &relPrevPos, &relPos);
+    }
+    if (!crossed) {
+        return crossed;
+    }
+    u16 angle = (s32) FX_Atan2Idx(pos->mY, pos->mX);
+    if ((u16) (angle - 0xc000) >= 0x4000) {
+        return FALSE;
+    }
+    mAngle = angle;
+    tilePos->mY -= 0x20000;
+    mPos.mX = tilePos->mX;
+    mPos.mY = tilePos->mY;
+    StartLargeOrbitTopLeft();
+    return crossed;
+}
+
+void TileFollower::StartOnCrossedTile() {
+    PlaneVector prevPosRounded;
+    prevPosRounded.mX = mPrevPos.mX;
+    prevPosRounded.mY = mPrevPos.mY;
+    prevPosRounded.mX &= -0x1000;
+    prevPosRounded.mY &= -0x1000;
+    PlaneVector posRounded;
+    posRounded.mX = mPos.mX;
+    posRounded.mY = mPos.mY;
+    posRounded.mX &= -0x1000;
+    posRounded.mY &= -0x1000;
+    PlaneVector scanStart;
+    scanStart.mX = posRounded.mX;
+    scanStart.mY = posRounded.mY;
+    scanStart.mX &= -0x10000;
+    scanStart.mY -= 1;
+    scanStart.mX -= 0x10000;
+    scanStart.mY &= -0x10000;
+    PlaneVector scanEnd;
+    scanEnd.mX = scanStart.mX;
+    scanEnd.mY = scanStart.mY;
+    scanEnd.mX += 0x30000;
+    scanEnd.mY += 0x30000;
+    PlaneVector shiftedCell;
+    PlaneVector cell(scanStart.mX, scanStart.mY);
+    BOOL started;
+    for (; cell.mY < scanEnd.mY; cell.mY += 0x10000) {
+        for (cell.mX = scanStart.mX; cell.mX < scanEnd.mX; cell.mX += 0x10000) {
+            switch (GetTileValueAtFixedPos(cell.mX, cell.mY)) {
+                case 1: {
+                    PlaneVector tilePosCopy(cell.mX, cell.mY);
+                    PlaneVector prevPosCopy(prevPosRounded.mX, prevPosRounded.mY);
+                    PlaneVector posCopy(posRounded.mX, posRounded.mY);
+                    started = TryStartDiagonalRise(&tilePosCopy, &prevPosCopy, &posCopy);
+                }
+                    if (started) {
+                        return;
+                    }
+                    break;
+                case 2: {
+                    PlaneVector tilePosCopy(cell.mX, cell.mY);
+                    PlaneVector prevPosCopy(prevPosRounded.mX, prevPosRounded.mY);
+                    PlaneVector posCopy(posRounded.mX, posRounded.mY);
+                    started = TryStartDiagonalLower(&tilePosCopy, &prevPosCopy, &posCopy);
+                }
+                    if (started) {
+                        return;
+                    }
+                    break;
+                case 4: {
+                    PlaneVector tilePosCopy(cell.mX, cell.mY);
+                    PlaneVector prevPosCopy(prevPosRounded.mX, prevPosRounded.mY);
+                    PlaneVector posCopy(posRounded.mX, posRounded.mY);
+                    started = TryStartCornerBottomEdge(&tilePosCopy, &prevPosCopy, &posCopy);
+                }
+                    if (started) {
+                        return;
+                    }
+                    {
+                        PlaneVector tilePosCopy(cell.mX, cell.mY);
+                        PlaneVector prevPosCopy(prevPosRounded.mX, prevPosRounded.mY);
+                        PlaneVector posCopy(posRounded.mX, posRounded.mY);
+                        started = TryStartCornerRightEdge(&tilePosCopy, &prevPosCopy, &posCopy);
+                    }
+                    if (started) {
+                        return;
+                    }
+                    break;
+                case 5: {
+                    PlaneVector tilePosCopy(cell.mX, cell.mY);
+                    PlaneVector prevPosCopy(prevPosRounded.mX, prevPosRounded.mY);
+                    PlaneVector posCopy(posRounded.mX, posRounded.mY);
+                    started = TryStartBottomEdge(&tilePosCopy, &prevPosCopy, &posCopy);
+                }
+                    if (started) {
+                        return;
+                    }
+                    break;
+                case 6: {
+                    PlaneVector tilePosCopy(cell.mX, cell.mY);
+                    PlaneVector prevPosCopy(prevPosRounded.mX, prevPosRounded.mY);
+                    PlaneVector posCopy(posRounded.mX, posRounded.mY);
+                    started = TryStartRightEdge(&tilePosCopy, &prevPosCopy, &posCopy);
+                }
+                    if (started) {
+                        return;
+                    }
+                    break;
+                case 8: {
+                    PlaneVector tilePosCopy(cell.mX, cell.mY);
+                    PlaneVector prevPosCopy(prevPosRounded.mX, prevPosRounded.mY);
+                    PlaneVector posCopy(posRounded.mX, posRounded.mY);
+                    started = TryStartShallowRiseBottom(&tilePosCopy, &prevPosCopy, &posCopy);
+                }
+                    if (started) {
+                        return;
+                    }
+                    break;
+                case 9: {
+                    PlaneVector tilePosCopy(cell.mX, cell.mY);
+                    PlaneVector prevPosCopy(prevPosRounded.mX, prevPosRounded.mY);
+                    PlaneVector posCopy(posRounded.mX, posRounded.mY);
+                    started = TryStartShallowRiseTop(&tilePosCopy, &prevPosCopy, &posCopy);
+                }
+                    if (started) {
+                        return;
+                    }
+                    break;
+                case 10: {
+                    PlaneVector tilePosCopy(cell.mX, cell.mY);
+                    PlaneVector prevPosCopy(prevPosRounded.mX, prevPosRounded.mY);
+                    PlaneVector posCopy(posRounded.mX, posRounded.mY);
+                    started = TryStartShallowLowerTop(&tilePosCopy, &prevPosCopy, &posCopy);
+                }
+                    if (started) {
+                        return;
+                    }
+                    break;
+                case 11: {
+                    PlaneVector tilePosCopy(cell.mX, cell.mY);
+                    PlaneVector prevPosCopy(prevPosRounded.mX, prevPosRounded.mY);
+                    PlaneVector posCopy(posRounded.mX, posRounded.mY);
+                    started = TryStartShallowLowerBottom(&tilePosCopy, &prevPosCopy, &posCopy);
+                }
+                    if (started) {
+                        return;
+                    }
+                    break;
+                case 12: {
+                    PlaneVector tilePosCopy(cell.mX, cell.mY);
+                    PlaneVector prevPosCopy(prevPosRounded.mX, prevPosRounded.mY);
+                    PlaneVector posCopy(posRounded.mX, posRounded.mY);
+                    started = TryStartSteepRiseRight(&tilePosCopy, &prevPosCopy, &posCopy);
+                }
+                    if (started) {
+                        return;
+                    }
+                    break;
+                case 13: {
+                    PlaneVector tilePosCopy(cell.mX, cell.mY);
+                    PlaneVector prevPosCopy(prevPosRounded.mX, prevPosRounded.mY);
+                    PlaneVector posCopy(posRounded.mX, posRounded.mY);
+                    started = TryStartSteepRiseLeft(&tilePosCopy, &prevPosCopy, &posCopy);
+                }
+                    if (started) {
+                        return;
+                    }
+                    break;
+                case 14: {
+                    PlaneVector tilePosCopy(cell.mX, cell.mY);
+                    PlaneVector prevPosCopy(prevPosRounded.mX, prevPosRounded.mY);
+                    PlaneVector posCopy(posRounded.mX, posRounded.mY);
+                    started = TryStartSteepLowerRight(&tilePosCopy, &prevPosCopy, &posCopy);
+                }
+                    if (started) {
+                        return;
+                    }
+                    break;
+                case 15: {
+                    PlaneVector tilePosCopy(cell.mX, cell.mY);
+                    PlaneVector prevPosCopy(prevPosRounded.mX, prevPosRounded.mY);
+                    PlaneVector posCopy(posRounded.mX, posRounded.mY);
+                    started = TryStartSteepLowerLeft(&tilePosCopy, &prevPosCopy, &posCopy);
+                }
+                    if (started) {
+                        return;
+                    }
+                    break;
+                case 16: {
+                    PlaneVector tilePosCopy(cell.mX, cell.mY);
+                    PlaneVector prevPosCopy(prevPosRounded.mX, prevPosRounded.mY);
+                    PlaneVector posCopy(posRounded.mX, posRounded.mY);
+                    started = TryStartTileCenterOrbit(&tilePosCopy, &prevPosCopy, &posCopy);
+                }
+                    if (started) {
+                        return;
+                    }
+                    break;
+                case 17: {
+                    PlaneVector tilePosCopy(cell.mX, cell.mY);
+                    PlaneVector prevPosCopy(prevPosRounded.mX, prevPosRounded.mY);
+                    PlaneVector posCopy(posRounded.mX, posRounded.mY);
+                    started = TryStartSmallOrbitBottomRight(&tilePosCopy, &prevPosCopy, &posCopy);
+                }
+                    if (started) {
+                        return;
+                    }
+                    break;
+                case 18: {
+                    PlaneVector tilePosCopy(cell.mX, cell.mY);
+                    PlaneVector prevPosCopy(prevPosRounded.mX, prevPosRounded.mY);
+                    PlaneVector posCopy(posRounded.mX, posRounded.mY);
+                    started = TryStartSmallOrbitBottomLeft(&tilePosCopy, &prevPosCopy, &posCopy);
+                }
+                    if (started) {
+                        return;
+                    }
+                    break;
+                case 19: {
+                    PlaneVector tilePosCopy(cell.mX, cell.mY);
+                    PlaneVector prevPosCopy(prevPosRounded.mX, prevPosRounded.mY);
+                    PlaneVector posCopy(posRounded.mX, posRounded.mY);
+                    started = TryStartSmallOrbitTopRight(&tilePosCopy, &prevPosCopy, &posCopy);
+                }
+                    if (started) {
+                        return;
+                    }
+                    break;
+                case 20: {
+                    PlaneVector tilePosCopy(cell.mX, cell.mY);
+                    PlaneVector prevPosCopy(prevPosRounded.mX, prevPosRounded.mY);
+                    PlaneVector posCopy(posRounded.mX, posRounded.mY);
+                    started = TryStartSmallOrbitTopLeft(&tilePosCopy, &prevPosCopy, &posCopy);
+                }
+                    if (started) {
+                        return;
+                    }
+                    break;
+                case 26: {
+                    shiftedCell.mX = cell.mX;
+                    shiftedCell.mX -= 0x10000;
+                    shiftedCell.mY = cell.mY;
+                    shiftedCell.mY += 0x10000;
+                    PlaneVector tilePosCopy(shiftedCell.mX, shiftedCell.mY);
+                    PlaneVector prevPosCopy(prevPosRounded.mX, prevPosRounded.mY);
+                    PlaneVector posCopy(posRounded.mX, posRounded.mY);
+                    started = TryStartLargeOrbitBottomLeft(&tilePosCopy, &prevPosCopy, &posCopy);
+                }
+                    if (started) {
+                        return;
+                    }
+                    break;
+                case 24: {
+                    shiftedCell.mX = cell.mX;
+                    shiftedCell.mY = cell.mY;
+                    shiftedCell.mX -= 0x10000;
+                    PlaneVector tilePosCopy(shiftedCell.mX, shiftedCell.mY);
+                    PlaneVector prevPosCopy(prevPosRounded.mX, prevPosRounded.mY);
+                    PlaneVector posCopy(posRounded.mX, posRounded.mY);
+                    started = TryStartLargeOrbitBottomLeft(&tilePosCopy, &prevPosCopy, &posCopy);
+                }
+                    if (started) {
+                        return;
+                    }
+                    break;
+                case 23: {
+                    PlaneVector tilePosCopy(cell.mX, cell.mY);
+                    PlaneVector prevPosCopy(prevPosRounded.mX, prevPosRounded.mY);
+                    PlaneVector posCopy(posRounded.mX, posRounded.mY);
+                    started = TryStartLargeOrbitBottomLeft(&tilePosCopy, &prevPosCopy, &posCopy);
+                }
+                    if (started) {
+                        return;
+                    }
+                    break;
+                case 22: {
+                    shiftedCell.mX = cell.mX;
+                    shiftedCell.mY = cell.mY;
+                    shiftedCell.mX -= 0x10000;
+                    PlaneVector tilePosCopy(shiftedCell.mX, shiftedCell.mY);
+                    PlaneVector prevPosCopy(prevPosRounded.mX, prevPosRounded.mY);
+                    PlaneVector posCopy(posRounded.mX, posRounded.mY);
+                    started = TryStartLargeOrbitBottomRight(&tilePosCopy, &prevPosCopy, &posCopy);
+                }
+                    if (started) {
+                        return;
+                    }
+                    break;
+                case 21: {
+                    PlaneVector tilePosCopy(cell.mX, cell.mY);
+                    PlaneVector prevPosCopy(prevPosRounded.mX, prevPosRounded.mY);
+                    PlaneVector posCopy(posRounded.mX, posRounded.mY);
+                    started = TryStartLargeOrbitBottomRight(&tilePosCopy, &prevPosCopy, &posCopy);
+                }
+                    if (started) {
+                        return;
+                    }
+                    break;
+                case 25: {
+                    shiftedCell.mY = cell.mY;
+                    shiftedCell.mX = cell.mX;
+                    shiftedCell.mY += 0x10000;
+                    PlaneVector tilePosCopy(shiftedCell.mX, shiftedCell.mY);
+                    PlaneVector prevPosCopy(prevPosRounded.mX, prevPosRounded.mY);
+                    PlaneVector posCopy(posRounded.mX, posRounded.mY);
+                    started = TryStartLargeOrbitBottomRight(&tilePosCopy, &prevPosCopy, &posCopy);
+                }
+                    if (started) {
+                        return;
+                    }
+                    break;
+                case 27: {
+                    PlaneVector tilePosCopy(cell.mX, cell.mY);
+                    PlaneVector prevPosCopy(prevPosRounded.mX, prevPosRounded.mY);
+                    PlaneVector posCopy(posRounded.mX, posRounded.mY);
+                    started = TryStartLargeOrbitTopRight(&tilePosCopy, &prevPosCopy, &posCopy);
+                }
+                    if (started) {
+                        return;
+                    }
+                    break;
+                case 29: {
+                    shiftedCell.mY = cell.mY;
+                    shiftedCell.mX = cell.mX;
+                    shiftedCell.mY += 0x10000;
+                    PlaneVector tilePosCopy(shiftedCell.mX, shiftedCell.mY);
+                    PlaneVector prevPosCopy(prevPosRounded.mX, prevPosRounded.mY);
+                    PlaneVector posCopy(posRounded.mX, posRounded.mY);
+                    started = TryStartLargeOrbitTopRight(&tilePosCopy, &prevPosCopy, &posCopy);
+                }
+                    if (started) {
+                        return;
+                    }
+                    break;
+                case 30: {
+                    shiftedCell.mX = cell.mX;
+                    shiftedCell.mX -= 0x10000;
+                    shiftedCell.mY = cell.mY;
+                    shiftedCell.mY += 0x10000;
+                    PlaneVector tilePosCopy(shiftedCell.mX, shiftedCell.mY);
+                    PlaneVector prevPosCopy(prevPosRounded.mX, prevPosRounded.mY);
+                    PlaneVector posCopy(posRounded.mX, posRounded.mY);
+                    started = TryStartLargeOrbitTopRight(&tilePosCopy, &prevPosCopy, &posCopy);
+                }
+                    if (started) {
+                        return;
+                    }
+                    break;
+                case 31: {
+                    shiftedCell.mX = cell.mX;
+                    shiftedCell.mY = cell.mY;
+                    shiftedCell.mY += 0x10000;
+                    PlaneVector tilePosCopy(shiftedCell.mX, shiftedCell.mY);
+                    PlaneVector prevPosCopy(prevPosRounded.mX, prevPosRounded.mY);
+                    PlaneVector posCopy(posRounded.mX, posRounded.mY);
+                    started = TryStartLargeOrbitTopLeft(&tilePosCopy, &prevPosCopy, &posCopy);
+                }
+                    if (started) {
+                        return;
+                    }
+                    break;
+                case 32: {
+                    shiftedCell.mX = cell.mX;
+                    shiftedCell.mX -= 0x10000;
+                    shiftedCell.mY = cell.mY;
+                    shiftedCell.mY += 0x10000;
+                    PlaneVector tilePosCopy(shiftedCell.mX, shiftedCell.mY);
+                    PlaneVector prevPosCopy(prevPosRounded.mX, prevPosRounded.mY);
+                    PlaneVector posCopy(posRounded.mX, posRounded.mY);
+                    started = TryStartLargeOrbitTopLeft(&tilePosCopy, &prevPosCopy, &posCopy);
+                }
+                    if (started) {
+                        return;
+                    }
+                    break;
+                case 28: {
+                    shiftedCell.mX = cell.mX;
+                    shiftedCell.mY = cell.mY;
+                    shiftedCell.mX -= 0x10000;
+                    PlaneVector tilePosCopy(shiftedCell.mX, shiftedCell.mY);
+                    PlaneVector prevPosCopy(prevPosRounded.mX, prevPosRounded.mY);
+                    PlaneVector posCopy(posRounded.mX, posRounded.mY);
+                    started = TryStartLargeOrbitTopLeft(&tilePosCopy, &prevPosCopy, &posCopy);
+                }
+                    if (started) {
+                        return;
+                    }
+                    break;
+            }
+        }
+    }
+}
 
 void TileFollower::SetNopHandlerFunc() {
     mHandlerKind = 0;

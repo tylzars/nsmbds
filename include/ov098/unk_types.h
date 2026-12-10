@@ -5,7 +5,7 @@
 #include "ov054/unk_types.h"
 #include "ov000/code_020abcfc.h"
 #include "ov010/hanging_strip.h"
-#include "main/code_020018ec.h"
+#include "main/second_startup_screen.h"
 #include "main/code_02018fb8.h"
 #include "main/code_020030d8.h"
 #include "main/file_slot.h"

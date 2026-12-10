@@ -1,7 +1,7 @@
 #pragma once
 
 #include "types.h"
-#include "main/code_020018ec.h"
+#include "main/second_startup_screen.h"
 #include "main/code_020030d8.h"
 #include "main/file_slot.h"
 #include "ov000/reactive_object.h"

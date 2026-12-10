@@ -1,6 +1,6 @@
 #pragma once
 
-#include "main/code_020018ec.h"
+#include "main/second_startup_screen.h"
 #include "types.h"
 #include "ov000/reactive_object.h"
 #include "ov000/unk_types.h"

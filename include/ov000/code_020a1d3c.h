@@ -3,7 +3,7 @@
 #include "ov000/sub_screen.h"
 #include "ov010/unk_types.h"
 #include "types.h"
-#include "main/code_020018ec.h"
+#include "main/second_startup_screen.h"
 #include "main/code_02022a50.h"
 #include "main/code_020030d8.h"
 #include "main/file_slot.h"

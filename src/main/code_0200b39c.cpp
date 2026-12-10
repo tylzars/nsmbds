@@ -1,6 +1,6 @@
 #include "ov011/data_ov011.h"
 #include "main/bounds_outside_view.h"
-#include "main/code_020018ec.h"
+#include "main/second_startup_screen.h"
 #include "main/code_02007f70.h"
 #include "main/code_02009560.h"
 #include "main/sub_oam.h"

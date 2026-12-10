@@ -1,5 +1,5 @@
 #include "ov000/camera_process.h"
-#include "main/code_020018ec.h"
+#include "main/second_startup_screen.h"
 #include "main/code_02013c00.h"
 #include "main/code_02006b64.h"
 #include "main/code_020a0edc.h"

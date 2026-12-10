@@ -2,7 +2,6 @@
 #include "main/code_02008a6c.h"
 #include "main/code_0200da60.h"
 #include "main/second_startup_screen.h"
-#include "main/code_020018ec.h"
 #include "main/code_02010094.h"
 #include "main/code_02012638.h"
 #include "main/screen_transition_process.h"

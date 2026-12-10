@@ -3,7 +3,7 @@
 #include "code_0204baf0.h"
 
 #include "types.h"
-#include "main/code_020018ec.h"
+#include "main/second_startup_screen.h"
 #include "main/file_slot.h"
 #include "code_01ffc378.h"
 #include "code_01ffbbe0.h"

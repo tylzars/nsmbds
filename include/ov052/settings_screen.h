@@ -1,7 +1,7 @@
 #pragma once
 
 #include "types.h"
-#include "main/code_020018ec.h"
+#include "main/second_startup_screen.h"
 
 struct ProcessKind;
 

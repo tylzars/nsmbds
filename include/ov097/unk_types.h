@@ -7,7 +7,7 @@
 #include "main/code_02018b1c.h"
 #include "main/code_02018fb8.h"
 #include "main/smoothed_value.h"
-#include "main/code_020018ec.h"
+#include "main/second_startup_screen.h"
 #include "main/code_020030d8.h"
 #include "main/code_02019c88.h"
 #include "main/code_020a0edc.h"

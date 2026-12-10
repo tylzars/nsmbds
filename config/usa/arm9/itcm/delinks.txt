@@ -297,19 +297,9 @@ src/itcm/pair_overlap.cpp:
     .text       start:0x01ffdbb8 end:0x01ffe0e4
 
 // provisional: file name and boundaries
-src/itcm/code_01ffe0e4.cpp:
-    complete
-    .text       start:0x01ffe0e4 end:0x01ffe660
-
-// provisional: file name and boundaries
 src/itcm/tile_contact_side.cpp:
     complete
-    .text       start:0x01ffe660 end:0x01ffe8e0
-
-// provisional: file name and boundaries
-src/itcm/code_01ffe8e0.cpp:
-    complete
-    .text       start:0x01ffe8e0 end:0x01ffef50
+    .text       start:0x01ffe0e4 end:0x01ffef50
 
 // provisional: file name and boundaries
 src/itcm/tile_contact_top.cpp:

@@ -3,7 +3,6 @@
 #include "main/code_02006b64.h"
 #include "main/code_02007f70.h"
 #include "main/second_startup_screen.h"
-#include "main/code_020018ec.h"
 #include "main/code_02024f1c.h"
 #include "main/code_02005230.h"
 #include "main/code_0200da60.h"

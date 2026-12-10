@@ -14,7 +14,6 @@
 #include "main/frame_counter.h"
 #include "main/code_02010094.h"
 #include "main/code_02006b64.h"
-#include "main/code_020018ec.h"
 #include "main/second_startup_screen.h"
 #include "main/textured_strip.h"
 #include "main/code_02021d78.h"
