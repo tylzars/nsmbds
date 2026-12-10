@@ -338,9 +338,9 @@ _ZN11TileContact17SetupFromPointersEP6VectorS1_PaPK16TileBoundsRecordS5_S5_P14Li
 _ZN11TileContact35RefreshSideContactFlagsAndStorePrevEPij kind:function(arm,size=0x20) addr:0x020a915c
 _ZN11TileContact25RefreshTopContactWithLineEv kind:function(arm,size=0x60) addr:0x020a917c
 _ZN11TileContact20ProbeBodyCornerTilesEiiii kind:function(arm,size=0xe4) addr:0x020a91dc
-_ZN11TileContact21RefreshPlayerContactsEP12Unk020a94c8D kind:function(arm,size=0x208) addr:0x020a92c0
-_ZN11TileContact25RefreshPlayerSideContactsEP12Unk020a94c8D kind:function(arm,size=0x590) addr:0x020a94c8
-_ZN11TileContact24RefreshPlayerTopContactsEP12Unk020a94c8D kind:function(arm,size=0x234) addr:0x020a9a58
+_ZN11TileContact21RefreshPlayerContactsEP10SlotPlayer kind:function(arm,size=0x208) addr:0x020a92c0
+_ZN11TileContact25RefreshPlayerSideContactsEP10SlotPlayer kind:function(arm,size=0x590) addr:0x020a94c8
+_ZN11TileContact24RefreshPlayerTopContactsEP10SlotPlayer kind:function(arm,size=0x234) addr:0x020a9a58
 _ZN11TileContact35ClearDeltaRefreshTopContactWithLineEv kind:function(arm,size=0x68) addr:0x020a9c8c
 _Z14GetTileValueAtjt kind:function(arm,size=0x48) addr:0x020a9cf4
 _ZN11TileContact15TrySetTileBlockEii kind:function(arm,size=0x68) addr:0x020a9d3c

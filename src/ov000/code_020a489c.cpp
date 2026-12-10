@@ -1013,11 +1013,11 @@ u32 TileContact::ClearDeltaRefreshTopContactWithLine() {
     return contactBits;
 }
 
-u32 TileContact::RefreshPlayerTopContacts(Unk020a94c8D *player) {
+u32 TileContact::RefreshPlayerTopContacts(SlotPlayer *player) {
     u32 topResult;
     u32 lineFlags;
     const TileBoundsRecord *bounds;
-    Unk0201cd7c *lineRecord;
+    PointLine *lineRecord;
     u8 lineTileType;
     s32 v1;
     u32 useNeighbor;
@@ -1060,13 +1060,13 @@ u32 TileContact::RefreshPlayerTopContacts(Unk020a94c8D *player) {
                 lineRecord = mLineAttachment->GetLineOrFoundLine();
                 if (lineRecord != NULL) {
                     if (player->mUnk_778 & PLAYER_FLAG_GROUND_POUND_DIVE) {
-                        lineRecord->mUnk_54 |= 1;
+                        lineRecord->mGroundPoundDiveFlags |= 1;
                     }
-                    lineTileType = lineRecord->mUnk_55;
+                    lineTileType = lineRecord->mTileType;
                     if (lineTileType != 0) {
                         TryStoreBestTile(lineTileType << 12);
                     }
-                    if ((u16) (lineRecord->mUnk_4e & 0x200)) {
+                    if ((u16) (lineRecord->mLineFlags & 0x200)) {
                         result &= ~(TILE_CONTACT_FLAG_SLOPE | TILE_CONTACT_FLAG_LINE_FOUND);
                         mContactFlags &= ~(TILE_CONTACT_FLAG_SLOPE | TILE_CONTACT_FLAG_LINE_FOUND);
                     }
@@ -1102,7 +1102,7 @@ u32 TileContact::RefreshPlayerTopContacts(Unk020a94c8D *player) {
     return result | RefreshContactFlags(topResult);
 }
 
-u32 TileContact::RefreshPlayerSideContacts(Unk020a94c8D *player) {
+u32 TileContact::RefreshPlayerSideContacts(SlotPlayer *player) {
     s32 y;
     u32 z;
     u32 side;
@@ -1197,7 +1197,7 @@ u32 TileContact::RefreshPlayerSideContacts(Unk020a94c8D *player) {
         if (!func_ov000_020a94c8_inline1(player->mPower)) {
             if (!(player->mUnk_784 & 0x40)) {
                 probeFlags |= 0x80000000;
-                player->mUnk_60 += 0x1000;
+                player->mPos.x += 0x1000;
             }
         }
     }
@@ -1293,7 +1293,7 @@ u32 TileContact::RefreshPlayerSideContacts(Unk020a94c8D *player) {
     return z;
 }
 
-u32 TileContact::RefreshPlayerContacts(Unk020a94c8D *player) {
+u32 TileContact::RefreshPlayerContacts(SlotPlayer *player) {
     s32 c;
     u32 result;
     u32 lineFlags;
@@ -1307,8 +1307,8 @@ u32 TileContact::RefreshPlayerContacts(Unk020a94c8D *player) {
     mDamageFlags = 0;
     mUnk_a8 &= ~2;
     if ((u32) (gCourseFrames - gContactStamp) > 1) {
-        mPrevPos.mX = player->mUnk_70;
-        mPrevPos.mY = player->mUnk_74;
+        mPrevPos.mX = player->mPrevPos.x;
+        mPrevPos.mY = player->mPrevPos.y;
     }
     mPosDelta.mX = mPosition->x - mPrevPos.mX;
     mPosDelta.mY = mPosition->y - mPrevPos.mY;
@@ -2051,7 +2051,7 @@ s16 TileContact::GetSlopeAngle(u32 b) {
     s16 angle = (&gSlopeAnglesByShape[mSlopeIndex].mAngle)[b];
     if ((mContactFlags & TILE_CONTACT_FLAG_LINE_FOUND) && mLineAttachment != NULL) {
         if (mLineAttachment->GetLineOrFoundLine() != NULL &&
-            (u16) (mLineAttachment->GetLineOrFoundLine()->mUnk_4e & 0x4000)) {
+            (u16) (mLineAttachment->GetLineOrFoundLine()->mLineFlags & 0x4000)) {
             angle = 0;
         } else {
             angle = mLineAttachment->mAngle;

@@ -2211,7 +2211,7 @@ BOOL SlotPlayer::AdvancePowerGrow() {
     if (IsAnimationAtEnd() != 0) {
         RefreshCollidersByAnimation(2);
         gIsTileProbeBitsMasked = 1;
-        mMainTileContact.RefreshPlayerContacts((Unk020a94c8D *) this);
+        mMainTileContact.RefreshPlayerContacts(this);
         gIsTileProbeBitsMasked = 0;
         if ((mMainTileContact.mContactFlags & TILE_CONTACT_UNDERSIDE_MASK) != 0 ||
             HasContactOnBothSides(mMainTileContact.mContactFlags) != 0) {
@@ -15414,7 +15414,7 @@ void SlotPlayer::RefreshContactFlags(BOOL checkCrushAndDepth) {
     slotPlayer->mSurfaceSpeed = 0;
     slotPlayer->ClampPosXToBounds();
     if (func_ov010_021031b4_inline1(slotPlayer)) {
-        tileContactBits = slotPlayer->mMainTileContact.RefreshPlayerContacts((Unk020a94c8D *) slotPlayer);
+        tileContactBits = slotPlayer->mMainTileContact.RefreshPlayerContacts(slotPlayer);
         bestTileType = slotPlayer->mMainTileContact.GetBestTileType();
         firstSideTileType = slotPlayer->mMainTileContact.GetSideTileType(0);
         secondSideTileType = slotPlayer->mMainTileContact.GetSideTileType(1);
@@ -15564,10 +15564,10 @@ void SlotPlayer::RefreshContactFlags(BOOL checkCrushAndDepth) {
                 slotPlayer->mSurfaceSpeed = tileSurfaceVelocity->x;
             }
             if (slotPlayer->mMainLineAttachment.GetLineOrFoundLine() != NULL) {
-                WorldObject *lineObject = slotPlayer->mMainLineAttachment.GetLineOrFoundLine()->mUnk_04;
+                WorldObject *lineObject = slotPlayer->mMainLineAttachment.GetLineOrFoundLine()->mOwner;
                 if (lineObject != NULL && lineObject->mKindNumber == PROCESS_KIND_RIDER_STARTED_QUAD) {
                     slotPlayer->mSurfaceSpeed =
-                        slotPlayer->mMainLineAttachment.GetLineOrFoundLine()->mUnk_04->mMoveDelta.x;
+                        slotPlayer->mMainLineAttachment.GetLineOrFoundLine()->mOwner->mMoveDelta.x;
                 }
             }
             if ((slotPlayer->mPrevContactFlags & 0x8001) == 0 &&
@@ -18176,7 +18176,7 @@ BOOL SlotPlayer::AdvanceOnExecute() {
         if (AdvancePowerChange() != 0) {
             RefreshCollidersByAnimation(1);
             gIsTileProbeBitsMasked = 1;
-            mMainTileContact.RefreshPlayerContacts((Unk020a94c8D *) this);
+            mMainTileContact.RefreshPlayerContacts(this);
             gIsTileProbeBitsMasked = 0;
             mIsVisible = 1;
             mMoverPushedSideBits = 0;

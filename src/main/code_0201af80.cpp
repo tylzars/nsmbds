@@ -37,13 +37,13 @@ void LineAttachment::SetupPosition(Vector *position, u8 layer) {
     mPositionOnly = 1;
 }
 
-void LineAttachment::SetLine(Unk0201cd7c *line) {
+void LineAttachment::SetLine(PointLine *line) {
     mLine = line;
     mFoundLine = line;
 }
 
-Unk0201cd7c *LineAttachment::GetLineOrFoundLine() {
-    Unk0201cd7c *line;
+PointLine *LineAttachment::GetLineOrFoundLine() {
+    PointLine *line;
 
     line = mLine;
     if (line == NULL) {
@@ -55,19 +55,19 @@ Unk0201cd7c *LineAttachment::GetLineOrFoundLine() {
 BOOL LineAttachment::TryFindLine(s32 topResult, s32 lineFlags, s32 extendEnds) {
     s32 isAccepted;
     u8 groupBits;
-    Unk0201cd7c *line;
+    PointLine *line;
     groupBits = gExecuteBlockedMask & 0x24;
     data_0208ae98 = 0x80000000;
     data_0208ae8c = mLine;
     mLine = NULL;
-    line = (Unk0201cd7c *) gListTail;
+    line = gListTail;
     mFoundLine = NULL;
-    for (; line != NULL; line = line->mUnk_08) {
+    for (; line != NULL; line = line->mPrev) {
         if ((this->*gHandler)(line, topResult, lineFlags, extendEnds) != 0) {
             isAccepted = 0;
             if (groupBits == 0) {
                 isAccepted = 1;
-            } else if (line->mUnk_04 != NULL && (groupBits & line->mUnk_04->mGroupMask) == 0) {
+            } else if (line->mOwner != NULL && (groupBits & line->mOwner->mGroupMask) == 0) {
                 isAccepted = 1;
             }
             if (isAccepted != 0) {
@@ -81,7 +81,7 @@ BOOL LineAttachment::TryFindLine(s32 topResult, s32 lineFlags, s32 extendEnds) {
 BOOL LineAttachment::TryKeepFoundLine(s32 topResult, s32 lineFlags, s32 extendEnds) {
     if (mFoundLine != NULL) {
         data_0208ae8c = mFoundLine;
-        if (mFoundLine->mUnk_52 != 0) {
+        if (mFoundLine->mLinked != 0) {
             if ((this->*gHandler)(mFoundLine, topResult, lineFlags, extendEnds) != 0) {
                 return TRUE;
             }
@@ -98,12 +98,12 @@ void LineAttachment::ClearFoundLine() {
 BOOL LineAttachment::TryAttachToFoundLine() {
     s32 canAttach;
     LineAttachment *attachment;
-    Unk0201cd7c *foundLine;
+    PointLine *foundLine;
 
     foundLine = mFoundLine;
     if (foundLine != NULL) {
         canAttach = 1;
-        attachment = foundLine->mUnk_10;
+        attachment = foundLine->mFirstRider;
         while (attachment != NULL) {
             if (attachment == this) {
                 canAttach = 0;
@@ -113,9 +113,9 @@ BOOL LineAttachment::TryAttachToFoundLine() {
         }
         if (canAttach != 0) {
             mLine = foundLine;
-            mNextObject = mLine->mUnk_10;
-            mLine->mUnk_10 = this;
-            return TRUE;
+            mNextObject = mLine->mFirstRider;
+            mLine->mFirstRider = this;
+            return 1;
         }
     }
     return FALSE;
@@ -133,20 +133,20 @@ void LineAttachment::RefreshAngle(s16 angle, u32 lineBits) {
     }
 }
 
-BOOL LineAttachment::TrySnapToLineByKind(Unk0201cd7c *line, s32 topResult, s32 lineFlags, s32 extendEnds) {
+BOOL LineAttachment::TrySnapToLineByKind(PointLine *line, BOOL topResult, BOOL lineFlags, BOOL extendEnds) {
     u8 groupBits = gExecuteBlockedMask & 0x24;
     s32 tableColumn = 0;
     if (groupBits != 0) {
         tableColumn = 1;
     }
-    u8 lineKind = line->mUnk_50;
+    u8 lineKind = line->mLineKind;
     s32 snapped =
         (this->*gLineSnapHandlers.mSnapHandlers[lineKind][tableColumn])(line, topResult, lineFlags, 0, extendEnds);
     if (snapped != 0) {
         mLineKind = lineKind;
         if (mTileContact != NULL) {
-            if (line->mUnk_55 != 0) {
-                TrySetBestTileType(mTileContact, line->mUnk_55);
+            if (line->mTileType != 0) {
+                TrySetBestTileType(mTileContact, line->mTileType);
             } else {
                 s16 absAngle = mAngle;
                 if (absAngle < 0) {
@@ -161,7 +161,7 @@ BOOL LineAttachment::TrySnapToLineByKind(Unk0201cd7c *line, s32 topResult, s32 l
     return snapped;
 }
 
-BOOL LineAttachment::TrySnapToLineByKindWithWrap(Unk0201cd7c *line, s32 topResult, s32 lineFlags, s32 extendEnds) {
+BOOL LineAttachment::TrySnapToLineByKindWithWrap(PointLine *line, BOOL topResult, BOOL lineFlags, BOOL extendEnds) {
     s16 absAngle;
     s32 wrapMask;
     s32 snapped;
@@ -175,7 +175,7 @@ BOOL LineAttachment::TrySnapToLineByKindWithWrap(Unk0201cd7c *line, s32 topResul
     if (groupBits != 0) {
         tableColumn = 1;
     }
-    lineKind = line->mUnk_50;
+    lineKind = line->mLineKind;
     handlerEntry = &gLineSnapHandlers.mSnapHandlers[lineKind][tableColumn];
     snapped = (this->*handlerEntry[0])(line, topResult, lineFlags, 0, extendEnds);
     if (snapped == 0) {
@@ -189,8 +189,8 @@ BOOL LineAttachment::TrySnapToLineByKindWithWrap(Unk0201cd7c *line, s32 topResul
     if (snapped != 0) {
         mLineKind = lineKind;
         if (mTileContact != NULL) {
-            if (line->mUnk_55 != 0) {
-                TrySetBestTileType(mTileContact, line->mUnk_55);
+            if (line->mTileType != 0) {
+                TrySetBestTileType(mTileContact, line->mTileType);
             } else {
                 absAngle = mAngle;
                 if (absAngle < 0) {
@@ -205,8 +205,8 @@ BOOL LineAttachment::TrySnapToLineByKindWithWrap(Unk0201cd7c *line, s32 topResul
     return snapped;
 }
 
-BOOL LineAttachment::TrySnapToSlopedLine(Unk0201cd7c *line, s32 topResult, u32 lineFlags, s32 wrapOffset,
-                                         s32 extendEnds) {
+BOOL LineAttachment::TrySnapToSlopedLine(PointLine *line, BOOL topResult, u32 lineFlags, BOOL wrapOffset,
+                                         BOOL extendEnds) {
     Vector *position;
     u16 lineBits;
     s32 depthLimit;
@@ -223,7 +223,7 @@ BOOL LineAttachment::TrySnapToSlopedLine(Unk0201cd7c *line, s32 topResult, u32 l
     u32 snappedHeight;
     position = mPosition;
     PlaneVector offsetFromLeft;
-    lineBits = line->mUnk_4e;
+    lineBits = line->mLineFlags;
     if (lineBits & 0x200) {
         isPlayerGroup = mOwner->mGroup == 1;
         if (isPlayerGroup == 0) {
@@ -232,15 +232,15 @@ BOOL LineAttachment::TrySnapToSlopedLine(Unk0201cd7c *line, s32 topResult, u32 l
     }
     Vector wrappedPosition = *position;
     wrappedPosition.x &= gWrapMask;
-    leftEnd = wrapOffset + line->mUnk_24;
-    rightEnd = wrapOffset + line->mUnk_18;
+    leftEnd = wrapOffset + line->mUnk_20.mX;
+    rightEnd = wrapOffset + line->mUnk_14.mX;
     depthLimit = 0x8000;
     if (lineBits & 0x2000) {
         depthLimit = 0x10000;
     }
-    lineHeight = line->mUnk_28;
+    lineHeight = line->mUnk_20.mY;
     if (extendEnds != 0) {
-        sineIndex = (u16) line->mUnk_4c >> 4;
+        sineIndex = (u16) line->mAngle >> 4;
         endShiftHorizontal = data_02080304[sineIndex * 2 + 1];
         endShiftVertical = data_02080304[sineIndex * 2];
         endShiftHorizontal = (s32) ((s64) endShiftHorizontal * 0x8000 + 0x800 >> 12);
@@ -255,11 +255,11 @@ BOOL LineAttachment::TrySnapToSlopedLine(Unk0201cd7c *line, s32 topResult, u32 l
             rightEnd += endShiftHorizontal;
         }
     }
-    if ((mLayer == line->mUnk_53 || mLayer == LINE_ATTACHMENT_LAYER_ANY || line->mUnk_53 == 0xff) &&
-        mOwner != line->mUnk_04 && wrappedPosition.x >= leftEnd && wrappedPosition.x < rightEnd) {
+    if ((mLayer == line->mLayer || mLayer == LINE_ATTACHMENT_LAYER_ANY || line->mLayer == 0xff) &&
+        mOwner != line->mOwner && wrappedPosition.x >= leftEnd && wrappedPosition.x < rightEnd) {
         distanceFromLeft = wrappedPosition.x - leftEnd;
         offsetFromLeft.mX = distanceFromLeft;
-        rise = FX_Div((s32) ((s64) distanceFromLeft * line->mUnk_34 + 0x800 >> 12), line->mUnk_30);
+        rise = FX_Div((s32) ((s64) distanceFromLeft * line->mPointDifference.mY + 0x800 >> 12), line->mPointDifference.mX);
         offsetFromLeft.mY = rise;
         snappedHeight = rise + lineHeight;
         lineHeight = snappedHeight;
@@ -275,7 +275,7 @@ BOOL LineAttachment::TrySnapToSlopedLine(Unk0201cd7c *line, s32 topResult, u32 l
             }
         } else if (lineBits & 2 && mPositionOnly == 0) {
             if (wrappedPosition.y <= lineHeight) {
-                if (mOwner->mPrevPos.y >= line->mUnk_40) {
+                if (mOwner->mPrevPos.y >= line->mUnk_38.mY) {
                     accepted = 1;
                 }
             }
@@ -283,7 +283,7 @@ BOOL LineAttachment::TrySnapToSlopedLine(Unk0201cd7c *line, s32 topResult, u32 l
             if (lineBits & 8) {
                 lineFlags &= ~1;
             } else if (lineBits & 4) {
-                if (line->mUnk_48 > mOwner->mVelocity.y) {
+                if (line->mPointYMovement > mOwner->mVelocity.y) {
                     lineFlags &= ~1;
                 }
             }
@@ -296,7 +296,7 @@ BOOL LineAttachment::TrySnapToSlopedLine(Unk0201cd7c *line, s32 topResult, u32 l
             }
         }
         if (accepted != 0) {
-            mAngle = line->mUnk_4c;
+            mAngle = line->mAngle;
             mLineDistance = ComputeLength(offsetFromLeft);
             if (extendEnds != 0) {
                 mLineDistance -= 0x8000;
@@ -308,8 +308,8 @@ BOOL LineAttachment::TrySnapToSlopedLine(Unk0201cd7c *line, s32 topResult, u32 l
     return 0;
 }
 
-BOOL LineAttachment::TrySnapToRotatedLine(Unk0201cd7c *line, s32 topResult, u32 lineFlags, s32 wrapOffset,
-                                          s32 extendEnds) {
+BOOL LineAttachment::TrySnapToRotatedLine(PointLine *line, BOOL topResult, u32 lineFlags, BOOL wrapOffset,
+                                         BOOL extendEnds) {
     Vector *position;
     u16 lineBits;
     s16 lineAngle;
@@ -324,7 +324,7 @@ BOOL LineAttachment::TrySnapToRotatedLine(Unk0201cd7c *line, s32 topResult, u32 
     s32 negatedAngle;
     s32 isPlayerGroup;
     position = mPosition;
-    lineBits = line->mUnk_4e;
+    lineBits = line->mLineFlags;
     if (lineBits & 0x200) {
         isPlayerGroup = mOwner->mGroup == 1;
         if (isPlayerGroup == 0) {
@@ -333,14 +333,14 @@ BOOL LineAttachment::TrySnapToRotatedLine(Unk0201cd7c *line, s32 topResult, u32 
     }
     Vector wrappedPosition = *position;
     wrappedPosition.x &= gWrapMask;
-    leftEnd = wrapOffset + line->mUnk_24;
-    rightEnd = wrapOffset + line->mUnk_18;
+    leftEnd = wrapOffset + line->mUnk_20.mX;
+    rightEnd = wrapOffset + line->mUnk_14.mX;
     depthLimit = 0x8000;
-    leftHeight = line->mUnk_28;
+    leftHeight = line->mUnk_20.mY;
     if (lineBits & 0x2000) {
         depthLimit = 0x10000;
     }
-    lineAngle = line->mUnk_4c;
+    lineAngle = line->mAngle;
     if (extendEnds != 0) {
         sineIndex = (u16) lineAngle >> 4;
         endShiftHorizontal = data_02080304[sineIndex * 2 + 1];
@@ -358,11 +358,11 @@ BOOL LineAttachment::TrySnapToRotatedLine(Unk0201cd7c *line, s32 topResult, u32 
         }
     }
     negatedAngle = -lineAngle;
-    PlaneVector rotatedSpan = ComputeRotatedPair(rightEnd - leftEnd, line->mUnk_1c - leftHeight, negatedAngle);
+    PlaneVector rotatedSpan = ComputeRotatedPair(rightEnd - leftEnd, line->mUnk_14.mY - leftHeight, negatedAngle);
     PlaneVector rotatedPosition =
         ComputeRotatedPair(wrappedPosition.x - leftEnd, wrappedPosition.y - leftHeight, negatedAngle);
-    if ((mLayer == line->mUnk_53 || mLayer == LINE_ATTACHMENT_LAYER_ANY || line->mUnk_53 == 0xff) &&
-        mOwner != line->mUnk_04 && rotatedPosition.mX >= 0 && rotatedPosition.mX < rotatedSpan.mX) {
+    if ((mLayer == line->mLayer || mLayer == LINE_ATTACHMENT_LAYER_ANY || line->mLayer == 0xff) &&
+        mOwner != line->mOwner && rotatedPosition.mX >= 0 && rotatedPosition.mX < rotatedSpan.mX) {
         accepted = 0;
         if (data_0208ae8c == line) {
             lineBits &= ~2;
@@ -375,7 +375,7 @@ BOOL LineAttachment::TrySnapToRotatedLine(Unk0201cd7c *line, s32 topResult, u32 
             }
         } else if (lineBits & 2 && mPositionOnly == 0) {
             if (rotatedPosition.mY <= 0) {
-                if (mOwner->mPrevPos.y >= line->mUnk_40) {
+                if (mOwner->mPrevPos.y >= line->mUnk_38.mY) {
                     accepted = 1;
                 }
             }
@@ -383,7 +383,7 @@ BOOL LineAttachment::TrySnapToRotatedLine(Unk0201cd7c *line, s32 topResult, u32 
             if (lineBits & 8) {
                 lineFlags &= ~1;
             } else if (lineBits & 4) {
-                if (line->mUnk_48 > mOwner->mVelocity.y) {
+                if (line->mPointYMovement > mOwner->mVelocity.y) {
                     lineFlags &= ~1;
                 }
             }
@@ -403,7 +403,7 @@ BOOL LineAttachment::TrySnapToRotatedLine(Unk0201cd7c *line, s32 topResult, u32 
             }
         }
         if (accepted != 0) {
-            mAngle = line->mUnk_4c;
+            mAngle = line->mAngle;
             mLineDistance = rotatedPosition.mX;
             if (extendEnds != 0) {
                 mLineDistance -= 0x8000;
@@ -418,7 +418,7 @@ BOOL LineAttachment::TrySnapToRotatedLine(Unk0201cd7c *line, s32 topResult, u32 
 }
 
 s32 data_0208ae98;
-Unk0201cd7c *data_0208ae8c;
+PointLine *data_0208ae8c;
 PointLine *gListTail;
 PointLine *gListHead;
 
@@ -453,15 +453,15 @@ BOOL LineAttachment::TrySnapToThreePartLine(Unk0201c1e4B *line, s32 topResult, s
     s32 lineHeight;
 
     wrappedPosition.x &= gWrapMask;
-    if (mLayer == line->mUnk_53 || mLayer == LINE_ATTACHMENT_LAYER_ANY || line->mUnk_53 == 0xff) {
-        if ((lineFlags & 1) == 0 && mOwner != line->mUnk_04 && wrappedPosition.x > line->mUnk_24 &&
-            wrappedPosition.x < line->mUnk_18) {
+    if (mLayer == line->mLayer || mLayer == LINE_ATTACHMENT_LAYER_ANY || line->mLayer == 0xff) {
+        if ((lineFlags & 1) == 0 && mOwner != line->mOwner && wrappedPosition.x > line->mUnk_20.mX &&
+            wrappedPosition.x < line->mUnk_14.mX) {
             if (wrappedPosition.x < line->mUnk_74) {
-                offsetFromPart.mX = wrappedPosition.x - line->mUnk_24;
-                partSpan.mX = line->mUnk_74 - line->mUnk_24;
-                partSpan.mY = line->mUnk_78 - line->mUnk_28;
+                offsetFromPart.mX = wrappedPosition.x - line->mUnk_20.mX;
+                partSpan.mX = line->mUnk_74 - line->mUnk_20.mX;
+                partSpan.mY = line->mUnk_78 - line->mUnk_20.mY;
                 offsetFromPart.mY = FX_Div((s32) (((s64) offsetFromPart.mX * partSpan.mY + 0x800) >> 12), partSpan.mX);
-                lineHeight = offsetFromPart.mY + line->mUnk_28;
+                lineHeight = offsetFromPart.mY + line->mUnk_20.mY;
             } else if (wrappedPosition.x < line->mUnk_80) {
                 offsetFromPart.mX = wrappedPosition.x - line->mUnk_74;
                 partSpan.mX = line->mUnk_80 - line->mUnk_74;
@@ -470,22 +470,22 @@ BOOL LineAttachment::TrySnapToThreePartLine(Unk0201c1e4B *line, s32 topResult, s
                 lineHeight = offsetFromPart.mY + line->mUnk_78;
             } else {
                 offsetFromPart.mX = wrappedPosition.x - line->mUnk_80;
-                partSpan.mX = line->mUnk_18 - line->mUnk_80;
-                partSpan.mY = line->mUnk_1c - line->mUnk_84;
+                partSpan.mX = line->mUnk_14.mX - line->mUnk_80;
+                partSpan.mY = line->mUnk_14.mY - line->mUnk_84;
                 offsetFromPart.mY = FX_Div((s32) (((s64) offsetFromPart.mX * partSpan.mY + 0x800) >> 12), partSpan.mX);
                 lineHeight = offsetFromPart.mY + line->mUnk_84;
             }
             if (wrappedPosition.y <= lineHeight + 0x1000 && wrappedPosition.y >= lineHeight - 0x8000 &&
                 (topResult == 0 || wrappedPosition.y < lineHeight)) {
                 position->y = lineHeight;
-                mAngle = line->mUnk_4c;
-                mLineDistance = wrappedPosition.x - line->mUnk_24;
+                mAngle = line->mAngle;
+                mLineDistance = wrappedPosition.x - line->mUnk_20.mX;
                 if (mLineDistance < 0x8000) {
                     mLineDistance = 0x8000;
-                    position->x = line->mUnk_24 + 0x8000;
-                } else if (mLineDistance > line->mUnk_18 - line->mUnk_24 - 0x8000) {
-                    mLineDistance = line->mUnk_18 - line->mUnk_24 - 0x8000;
-                    position->x = line->mUnk_18 - 0x8000;
+                    position->x = line->mUnk_20.mX + 0x8000;
+                } else if (mLineDistance > line->mUnk_14.mX - line->mUnk_20.mX - 0x8000) {
+                    mLineDistance = line->mUnk_14.mX - line->mUnk_20.mX - 0x8000;
+                    position->x = line->mUnk_14.mX - 0x8000;
                 }
                 return TRUE;
             }
@@ -500,7 +500,7 @@ static inline BOOL func_0201c39c_inline(u8 group) {
 
 BOOL LineAttachment::TrySnapToCircleUpperHalf(Unk0201c1e4B *line, s32 b, s32 c, s32 d) {
     Vector *position = mPosition;
-    u16 lineBits = line->mUnk_4e;
+    u16 lineBits = line->mLineFlags;
     s32 distanceFromCenter;
     s32 radius;
     s32 heightOffset;
@@ -516,8 +516,8 @@ BOOL LineAttachment::TrySnapToCircleUpperHalf(Unk0201c1e4B *line, s32 b, s32 c, 
     }
     Vector wrappedPosition = *position;
     wrappedPosition.x &= gWrapMask;
-    if (mLayer == line->mUnk_53 || mLayer == LINE_ATTACHMENT_LAYER_ANY || line->mUnk_53 == 0xff) {
-        if (mOwner != line->mUnk_04) {
+    if (mLayer == line->mLayer || mLayer == LINE_ATTACHMENT_LAYER_ANY || line->mLayer == 0xff) {
+        if (mOwner != line->mOwner) {
             PlaneVector offsetFromCenter;
             offsetFromCenter.mX = position->x;
             offsetFromCenter.mY = position->y;
@@ -544,7 +544,7 @@ BOOL LineAttachment::TrySnapToCircleUpperHalf(Unk0201c1e4B *line, s32 b, s32 c, 
                 }
             } else if (distanceFromCenter <= radius + 0x1000 && distanceFromCenter > radius - 0x8000) {
                 angleFromCenter = ComputeAngleFromComponents(offsetFromCenter.mY, offsetFromCenter.mX);
-                if (angleFromCenter >= 0 && (u16) (angleFromCenter - (line->mUnk_4c - line->mUnk_80)) < line->mUnk_84) {
+                if (angleFromCenter >= 0 && (u16) (angleFromCenter - (line->mAngle - line->mUnk_80)) < line->mUnk_84) {
                     if (data_0208ae8c == line) {
                         s64 squaredHeight = (s64) radius * radius;
                         squaredHeight -= (s64) offsetFromCenter.mX * offsetFromCenter.mX;
@@ -582,7 +582,7 @@ BOOL LineAttachment::TrySnapToCircleUpperHalf(Unk0201c1e4B *line, s32 b, s32 c, 
 
 BOOL LineAttachment::TrySnapToCircleLowerHalf(Unk0201c1e4B *line, s32 b, s32 c, s32 d) {
     Vector *position = mPosition;
-    u16 lineBits = line->mUnk_4e;
+    u16 lineBits = line->mLineFlags;
     s32 distanceFromCenter;
     s32 radius;
     s32 heightOffset;
@@ -598,8 +598,8 @@ BOOL LineAttachment::TrySnapToCircleLowerHalf(Unk0201c1e4B *line, s32 b, s32 c, 
     }
     Vector wrappedPosition = *position;
     wrappedPosition.x &= gWrapMask;
-    if (mLayer == line->mUnk_53 || mLayer == LINE_ATTACHMENT_LAYER_ANY || line->mUnk_53 == 0xff) {
-        if (mOwner != line->mUnk_04) {
+    if (mLayer == line->mLayer || mLayer == LINE_ATTACHMENT_LAYER_ANY || line->mLayer == 0xff) {
+        if (mOwner != line->mOwner) {
             PlaneVector offsetFromCenter;
             offsetFromCenter.mX = position->x;
             offsetFromCenter.mY = position->y;
@@ -625,7 +625,7 @@ BOOL LineAttachment::TrySnapToCircleLowerHalf(Unk0201c1e4B *line, s32 b, s32 c, 
                 }
             } else if (distanceFromCenter >= radius - 0x1000 && distanceFromCenter < radius + 0x8000) {
                 angleFromCenter = ComputeAngleFromComponents(offsetFromCenter.mY, offsetFromCenter.mX);
-                if (angleFromCenter < 0 && (u16) (angleFromCenter - (line->mUnk_4c - line->mUnk_80)) < line->mUnk_84) {
+                if (angleFromCenter < 0 && (u16) (angleFromCenter - (line->mAngle - line->mUnk_80)) < line->mUnk_84) {
                     if (data_0208ae8c != line || angleFromCenter > -0x1000 || angleFromCenter < -0x7000) {
                         sineIndex = ((u16) angleFromCenter >> 4) << 1;
                         circleOffsetHorizontal = (s32) (((s64) radius * data_02080304[sineIndex + 1] + 0x800) >> 12);
@@ -677,12 +677,12 @@ BOOL LineAttachment::TrySnapToFlatLineWithBounds(Unk0201c1e4B *line, s32 topResu
     position = mPosition;
     Vector wrappedPosition(*position);
     wrappedPosition.x &= gWrapMask;
-    leftEnd = wrapOffset + line->mUnk_24;
-    rightEnd = wrapOffset + line->mUnk_18;
-    if (mLayer == line->mUnk_53 || mLayer == LINE_ATTACHMENT_LAYER_ANY || line->mUnk_53 == 0xff) {
-        if (mOwner != line->mUnk_04 && wrappedPosition.x + bounds.y > leftEnd &&
+    leftEnd = wrapOffset + line->mUnk_20.mX;
+    rightEnd = wrapOffset + line->mUnk_14.mX;
+    if (mLayer == line->mLayer || mLayer == LINE_ATTACHMENT_LAYER_ANY || line->mLayer == 0xff) {
+        if (mOwner != line->mOwner && wrappedPosition.x + bounds.y > leftEnd &&
             wrappedPosition.x + bounds.x < rightEnd) {
-            lineHeight = line->mUnk_28 - bounds.z;
+            lineHeight = line->mUnk_20.mY - bounds.z;
             if (wrappedPosition.y <= lineHeight + 0x1000 && wrappedPosition.y >= lineHeight - 0x8000 &&
                 (topResult == 0 || wrappedPosition.y < lineHeight)) {
                 position->y = lineHeight;
@@ -704,10 +704,10 @@ BOOL LineAttachment::IsWithinDistanceOfLineEnd(s32 maxDistance, s32 fromStart) {
             distance = mLineDistance;
             blockingBit = 0x100;
         } else {
-            distance = mLine->mUnk_44 - mLineDistance;
+            distance = mLine->mLength - mLineDistance;
             blockingBit = 0x80;
         }
-        if ((u16) (mLine->mUnk_4e & blockingBit) == 0 && distance <= maxDistance) {
+        if ((u16) (mLine->mLineFlags & blockingBit) == 0 && distance <= maxDistance) {
             return TRUE;
         }
     }
@@ -716,7 +716,7 @@ BOOL LineAttachment::IsWithinDistanceOfLineEnd(s32 maxDistance, s32 fromStart) {
 
 u16 LineAttachment::GetLineBits(u16 mask) {
     if (mLine != NULL) {
-        return mLine->mUnk_4e & mask;
+        return mLine->mLineFlags & mask;
     }
     return 0;
 }

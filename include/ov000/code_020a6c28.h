@@ -10,7 +10,7 @@
 struct Bounds;
 class ReactiveObject;
 struct Unk020abcfcF;
-struct Unk020a94c8D;
+class SlotPlayer;
 
 struct Unk01ffeff4D;
 
@@ -83,9 +83,9 @@ public:
                           const TileBoundsRecord *undersideBounds, const TileBoundsRecord *sideBounds,
                           LineAttachment *lineAttachment, u8 h);
     u32 ProbeBodyCornerTiles(s32 rowTop, s32 rowBottom, s32 columnRight, s32 columnLeft);
-    u32 RefreshPlayerContacts(Unk020a94c8D *player);
-    u32 RefreshPlayerTopContacts(Unk020a94c8D *player);
-    u32 RefreshPlayerSideContacts(Unk020a94c8D *player);
+    u32 RefreshPlayerContacts(SlotPlayer *player);
+    u32 RefreshPlayerTopContacts(SlotPlayer *player);
+    u32 RefreshPlayerSideContacts(SlotPlayer *player);
     u32 ForceSnapToUndersideSlope(u32 a);
     u32 ProbeUndersideTile(s32 offsetX, s32 offsetY, u32 flags);
     void SnapBelowUndersideTile(u32 contactBits, s32 offsetY, u32 flags);

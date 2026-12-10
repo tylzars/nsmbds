@@ -314,7 +314,7 @@ BOOL Projectile::AdvanceSlotKind(s32 a) {
             }
         }
         if (TryContactForSlot() != 0 || (placement->GetLineOrFoundLine() != NULL &&
-                                         (u16) (placement->GetLineOrFoundLine()->mUnk_4e & 0x1000) != 0)) {
+                                         (u16) (placement->GetLineOrFoundLine()->mLineFlags & 0x1000) != 0)) {
             if ((u16) (gProjectileCollider.mContactCategoryBits & 1) != 0) {
                 Collider *collider = (Collider *) &gProjectileCollider;
                 SlotPlayer *hitObject = GetContactSlotPlayer(collider);
