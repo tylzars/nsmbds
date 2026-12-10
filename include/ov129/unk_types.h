@@ -503,7 +503,7 @@ public:
     /* 997 */ u8 mIsPrevRowOrbit;
 };
 
-typedef struct Unk020d0b14 {
+typedef struct MultiCycleActor {
     /* 00 */ s32 mPosX;
     /* 04 */ s32 mPosY;
     /* 08 */ u16 mImageShownFrames;
@@ -512,9 +512,9 @@ typedef struct Unk020d0b14 {
     /* 0d */ u8 mIsShown;
     /* 0e */ u8 mImageIndex;
     /* 0f */ u8 mPlayerSide;
-} Unk020d0b14;
+} MultiCycleActor;
 
-typedef struct Unk020d0b14B {
+typedef struct ZoneTileBlock {
     /* 00 */ s32 mPosX;
     /* 04 */ s32 mPosY;
     /* 08 */ u16 mImageShownFrames;
@@ -522,9 +522,9 @@ typedef struct Unk020d0b14B {
     /* 0c */ u8 mState;
     /* 0d */ u8 mFrameIndex;
     /* 0e */ u8 pad_0e[0x2];
-} Unk020d0b14B;
+} ZoneTileBlock;
 
-typedef struct Unk020d0d8c {
+typedef struct MultiZonePiece {
     /* 00 */ s32 mPosX;
     /* 04 */ s32 mPosY;
     /* 08 */ s32 mGrabOffsetX;
@@ -552,9 +552,9 @@ typedef struct Unk020d0d8c {
     /* 3f */ u8 mTouchIndex;
     /* 40 */ u8 mPlayerSide;
     /* 41 */ u8 pad_41[0x3];
-} Unk020d0d8c;
+} MultiZonePiece;
 
-typedef struct Unk020d0d8cB {
+typedef struct MultiEntranceActor {
     /* 00 */ s32 mPosX;
     /* 04 */ s32 mPosY;
     /* 08 */ u16 mImageShownFrames;
@@ -563,7 +563,7 @@ typedef struct Unk020d0d8cB {
     /* 0d */ u8 mPresent;
     /* 0e */ u8 mIsVisible;
     /* 0f */ u8 mImageIndex;
-} Unk020d0d8cB;
+} MultiEntranceActor;
 
 class MultiPieceZoneScene;
 typedef void (MultiPieceZoneScene::*MultiPieceZoneSceneIndexFn)(s32);
@@ -627,10 +627,10 @@ public:
     void SetPlayerSides();
     void ResetAll();
 
-    /* c0 */ Unk020d0d8c mPieces[84];
-    /* 1710 */ Unk020d0d8cB mEntranceActors[4];
-    /* 1750 */ Unk020d0b14 mCycleActors[4];
-    /* 1790 */ Unk020d0b14B mZoneTileBlocks[8];
+    /* c0 */ MultiZonePiece mPieces[84];
+    /* 1710 */ MultiEntranceActor mEntranceActors[4];
+    /* 1750 */ MultiCycleActor mCycleActors[4];
+    /* 1790 */ ZoneTileBlock mZoneTileBlocks[8];
     /* 1810 */ s32 mState;
     /* 1814 */ s32 mAddedPieceCount;
     /* 1818 */ s32 mAddBlockTimers[2];
@@ -658,7 +658,7 @@ extern const s32 gEntranceActorPosY[];
 extern u8 *gPieceImageFrameCountsByGroup[];
 extern u8 gPieceImageCountByGroup[];
 
-typedef struct Unk020d3018 {
+typedef struct PaddleBall {
     /* 00 */ s32 mPosX;
     /* 04 */ s32 mPosY;
     /* 08 */ s32 mHeightOffsetY;
@@ -692,9 +692,9 @@ typedef struct Unk020d3018 {
     /* 3c */ u8 mUnk_3c;
     /* 3d */ u8 mUnk_3d;
     /* 3e */ u8 pad_3e[0x2];
-} Unk020d3018;
+} PaddleBall;
 
-typedef struct Unk020d3018B {
+typedef struct Paddle {
     /* 00 */ s32 mPosX;
     /* 04 */ s32 mPosY;
     /* 08 */ s32 mLastPosX;
@@ -710,23 +710,23 @@ typedef struct Unk020d3018B {
     /* 29 */ u8 mIsVisible;
     /* 2a */ u8 mState;
     /* 2b */ u8 mScaleState;
-} Unk020d3018B;
+} Paddle;
 
-typedef struct Unk020d3018C {
+typedef struct BallShadow {
     /* 00 */ s32 mPosX;
     /* 04 */ s32 mPosY;
     /* 08 */ s32 mScale;
     /* 0c */ u8 mPresent;
     /* 0d */ u8 mIsVisible;
     /* 0e */ u8 pad_0e[0x2];
-} Unk020d3018C;
+} BallShadow;
 
-typedef struct Unk020d3018D {
+typedef struct TileCycle {
     /* 00 */ u16 mTimer;
     /* 02 */ u16 mImageShownFrames;
     /* 04 */ u16 mImageIndex;
     /* 06 */ u8 pad_06[0x2];
-} Unk020d3018D;
+} TileCycle;
 
 #define PADDLE_BALL_SCENE_STATE_ENDED 2
 
@@ -785,11 +785,11 @@ public:
     void SetPlayerSides();
     void ResetAll();
 
-    /* c0 */ Unk020d3018 mBalls[16];
-    /* 4c0 */ Unk020d3018B mPaddles[2];
-    /* 518 */ Unk020d3018C mShadows[16];
+    /* c0 */ PaddleBall mBalls[16];
+    /* 4c0 */ Paddle mPaddles[2];
+    /* 518 */ BallShadow mShadows[16];
     /* 618 */ s32 mLivesRemaining[2];
-    /* 620 */ Unk020d3018D mTileCycles[4];
+    /* 620 */ TileCycle mTileCycles[4];
     /* 640 */ s32 mDrawOrder[8];
     /* 660 */ s32 mDrawCount;
     /* 664 */ s32 mState;
