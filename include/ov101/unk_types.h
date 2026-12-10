@@ -43,8 +43,8 @@ extern const Unk0218738c gBurner1x6OffsetByDirection[];
 extern const ColliderParams gBurner1x6ColliderParams[];
 extern const s16 data_ov101_0218742c[];
 extern const s32 gITekkyuPointDistances[];
-extern const s16 data_ov101_02187438[];
-extern const ColliderParams data_ov101_02187440;
+extern const s16 gITekkyuAngleZTable[];
+extern const ColliderParams gITekkyuColliderParams;
 
 // Burner1x3: the stem of the file /enemy/burner1x3_right.nsbmd this object loads.
 class Burner1x3 : public ReactiveObject {

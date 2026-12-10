@@ -1081,7 +1081,7 @@ s32 gPrevLineFrameSum;
 s32 gFadeFrames;
 s32 gLineEntryCount;
 s32 gGlyphCount;
-s32 data_ov008_020ee8b8;
+s32 gSubScreenStateCounter;
 s32 gGroupCount;
 s32 gScaledFramesPerLine;
 s32 gGroupIndex;
@@ -1582,7 +1582,7 @@ void AdvanceSubScreenState(void) {
                 ResetGlyphState();
                 StartGroupLines(0);
                 AdvanceLinesToHome();
-                data_ov008_020ee8b8 = 0;
+                gSubScreenStateCounter = 0;
             }
             break;
         case SUB_SCREEN_STATE_UNTIL_LINES_AT_HOME:
@@ -1643,7 +1643,7 @@ void AdvanceSubScreenState(void) {
         case 8:
             break;
     }
-    data_ov008_020ee8b8++;
+    gSubScreenStateCounter++;
     if (gSubScreenState < 6) {
         AdvanceTouchRipples();
     }

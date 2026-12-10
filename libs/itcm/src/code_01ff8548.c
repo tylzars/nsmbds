@@ -11,7 +11,7 @@ void func_01ff8714(OSThreadQueue *a) {
 OSThread *OS_SelectThread(void) {
     OSThread *a;
 
-    a = data_020942b4.mUnk_08;
+    a = gOSThreadInfo.mUnk_08;
     while (a != 0 && a->mState != 1) {
         a = a->mNext;
     }
@@ -23,7 +23,7 @@ void OSi_RescheduleThread(void) {
     OSThread *b;
     OSThreadInfo *c;
 
-    c = &data_020942b4;
+    c = &gOSThreadInfo;
     if (OSi_RescheduleCount != 0) {
         return;
     }
@@ -50,7 +50,7 @@ void OSi_RescheduleThread(void) {
     if (c->mUnk_0c != 0) {
         c->mUnk_0c(a, b);
     }
-    data_020942b4.mUnk_04 = b;
+    gOSThreadInfo.mUnk_04 = b;
     OS_LoadContext((u8 *) b);
 }
 

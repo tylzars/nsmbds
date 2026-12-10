@@ -47,7 +47,7 @@ const ColliderParams gBosspukuColliderParams = {-0x4000, 0,    0x10000, 0xa000, 
 const s32 gBosspukuActionTimerMinimums[3] = {0x78, 0x3c, 0x1e};
 const u16 gBosspukuJumpVelocities[4] = {0x6000, 0x6200, 0x6400, 0x6800};
 ProcessKindRecord gBosspukuRecord = {{CreateBosspuku, 0x87, 0x99}, Bosspuku::LoadBosspukuFiles};
-const TileBoundsRecord data_ov018_021323bc = {0, 0, -0x10000};
+const TileBoundsRecord gBosspukuBoundsRecord = {0, 0, -0x10000};
 const Vec3 gNodeOffset = {0, -0x4000, 0};
 
 Process *CreateBosspuku(void) {
@@ -912,7 +912,7 @@ s32 Bosspuku::TryInitOnCreate() {
     mColliderHalfHeight = 0xa000;
     mCollider.SetupCollider(this, &gBosspukuColliderParams, 0);
     mCollider.AddToColliderList();
-    mMainTileContact.SetBoundsFromObject(this, &data_ov018_021323bc, NULL, NULL, NULL);
+    mMainTileContact.SetBoundsFromObject(this, &gBosspukuBoundsRecord, NULL, NULL, NULL);
     mUnk_578 = 0;
     mUnk_579 = 0;
     mVelocity.x = gBosspukuMoveVelocityByLevel[mDamage / 30][mFacing];

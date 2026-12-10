@@ -51,10 +51,10 @@ gScanOffsetsVertical kind:data(any) addr:0x0217f520
 gParticleStartSpeedsHorizontal kind:data(any) addr:0x0217f530
 gParticleStartOffsets kind:data(any) addr:0x0217f540
 gWaterCurrentColliderParams kind:data(word[28]) addr:0x0217f560
-data_ov087_0217f5d0 kind:data(any) addr:0x0217f5d0
-data_ov087_0217f5e0 kind:data(any) addr:0x0217f5e0
+gWaterlandUzuBoundsRect kind:data(any) addr:0x0217f5d0
+gWaterlandUzuColliderParams kind:data(any) addr:0x0217f5e0
 gWMarutaRecord kind:data(any) addr:0x0217f600 ambiguous
-data_ov087_0217f60c kind:data(any) addr:0x0217f60c
+gWMarutaLineRecord kind:data(any) addr:0x0217f60c
 gSecondWaterCurrentRecord kind:data(any) addr:0x0217f738 ambiguous
 gFourthWaterCurrentRecord kind:data(any) addr:0x0217f744 ambiguous
 gThirdWaterCurrentRecord kind:data(any) addr:0x0217f750 ambiguous

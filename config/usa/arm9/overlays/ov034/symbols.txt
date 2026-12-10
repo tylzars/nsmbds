@@ -63,7 +63,7 @@ gAngleYByDepthIndex kind:data(any) addr:0x02144f58
 data_ov034_02144f5c kind:data(any) addr:0x02144f5c
 data_ov034_02144f68 kind:data(any) addr:0x02144f68
 data_ov034_02144f74 kind:data(any) addr:0x02144f74
-data_ov034_02144f80 kind:data(word[7]) addr:0x02144f80
+gNetNokonokoColliderParams kind:data(word[7]) addr:0x02144f80
 gBattanAlternateYawStep kind:data(any) addr:0x02144f9c
 gBattanFastVelocityByFacing kind:data(any) addr:0x02144fa0
 gBattanVelocityByFacing kind:data(any) addr:0x02144fa8
@@ -72,7 +72,7 @@ gBattanCoinOffsetXByFacing kind:data(any) addr:0x02144fb8
 gBattanPlayerDistanceByIndex kind:data(any) addr:0x02144fc0
 gBattanTopBounds kind:data(any) addr:0x02144fc8
 gBattanSideBounds kind:data(any) addr:0x02144fd4
-data_ov034_02144fe0 kind:data(any) addr:0x02144fe0
+gBattanColliderParams kind:data(any) addr:0x02144fe0
 __sinit_code_02143070_ov034.cpp kind:function(arm,size=0x1b8) addr:0x02144ffc local
 .p__sinit_code_02143070_ov034.cpp kind:data(word) addr:0x021451b4 local
 @3406 kind:data(any) addr:0x021451c0 local

@@ -37,7 +37,7 @@ s32 SquareLift::TryInitOnCreate() {
     if (Lift::TryInitOnCreate() == 0) {
         return FALSE;
     }
-    SetupFromTable(&data_ov100_02188ee8, mUnk_534);
+    SetupFromTable(&gSquareLiftStopTable, mUnk_534);
     return TRUE;
 }
 
@@ -51,7 +51,7 @@ s32 SquareLift::DrawObject() {
     return TRUE;
 }
 
-const StopTable data_ov100_02188ee8 = {data_ov100_02188ef0, 4};
+const StopTable gSquareLiftStopTable = {data_ov100_02188ef0, 4};
 const StopRecord data_ov100_02188ef0[4] = {{0x18000, 0x18000, -0x18000, 0},
                                            {0x18000, 0x18000, -0x18000, 0x4000},
                                            {0x18000, 0x18000, -0x18000, 0x8000},

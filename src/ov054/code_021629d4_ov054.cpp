@@ -350,7 +350,7 @@ BOOL ResolveWYouganContact(Collider *slotCollider, Collider *otherCollider) {
     WYougan *wYougan = (WYougan *) slotCollider->mOwner;
     SlotPlayer *otherObject = (SlotPlayer *) otherCollider->mOwner;
     s32 y;
-    PlaneVector *c;
+    PlaneVector *slotPosition;
     if (otherObject->mGroup == 1) {
         if (IsColliderOffViewTop(wYougan->mPos.y, slotCollider, otherObject->mOwnerSlot) != 0) {
             return TRUE;
@@ -361,8 +361,8 @@ BOOL ResolveWYouganContact(Collider *slotCollider, Collider *otherCollider) {
                 PlaneVector *slotPositionPtr = &wYougan->mSlotPositions[contactSlot];
                 Vector v4;
                 wYougan->mContactMask |= (u16) (1 << contactSlot);
-                c = &wYougan->mSlotPositions[contactSlot];
-                y = c->mY;
+                slotPosition = &wYougan->mSlotPositions[contactSlot];
+                y = slotPosition->mY;
                 v4.x = slotPositionPtr->mX;
                 v4.y = y;
                 v4.z = 0x80000;

@@ -36,7 +36,7 @@ s32 RectLift::TryInitOnCreate() {
     if (Lift::TryInitOnCreate() == 0) {
         return FALSE;
     }
-    SetupFromTable(&data_ov100_02188e68, mUnk_534);
+    SetupFromTable(&gRectLiftStopTable, mUnk_534);
     return TRUE;
 }
 
@@ -50,7 +50,7 @@ s32 RectLift::DrawObject() {
     return TRUE;
 }
 
-const StopTable data_ov100_02188e68 = {data_ov100_02188e70, 4};
+const StopTable gRectLiftStopTable = {data_ov100_02188e70, 4};
 const StopRecord data_ov100_02188e70[4] = {{0x10000, 0x20000, -0x20000, 0},
                                            {0x20000, 0x10000, -0x10000, 0x4000},
                                            {0x10000, 0x20000, -0x20000, 0x8000},

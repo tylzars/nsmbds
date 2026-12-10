@@ -136,7 +136,7 @@ void Gamaguchi::ReactToGroundPoundDive() {
     }
     StartSoundId(SE_EMY_KAME_KERU, &centerPos);
     CreateCoinAtOffsetY();
-    SetCurrentFunc(&data_ov080_0217db30);
+    SetCurrentFunc(&gGamaguchiHandler);
 }
 
 void Gamaguchi::ReactToProjectile() {
@@ -421,7 +421,7 @@ s32 Gamaguchi::TryInitOnCreate() {
     mScale.y = 0x1800;
     mScale.z = 0x1800;
     mMainTileContact.SetBoundsFromObject(this, &data_ov080_0217d328, &data_ov080_0217d310, &data_ov080_0217d31c, NULL);
-    mCollider.SetupCollider(this, &data_ov080_0217d344, 0);
+    mCollider.SetupCollider(this, &gGamaguchiColliderParams, 0);
     mCollider.AddToColliderList();
     mRotationOffset.mX = 0;
     mRotationOffset.mY = 0x10000;
@@ -469,9 +469,9 @@ BOOL Gamaguchi::AdvanceNormalState() {
 s32 Gamaguchi::DrawObject() {
     if (mCurrentFuncEntry == &gGamaguchiUntilWithinFuncEntry) {
         u8 cycleFrameIndex = gCycleFrameIndex;
-        u8 v2 = ComputeStateDrawFlags(0);
-        AddMainOamEntriesScrolled(data_ov011_0212f180[cycleFrameIndex + 15], mPos.x, mPos.y + 0x8000, v2, 0, 3, NULL, 0,
-                                  NULL, 0);
+        u8 stateDrawFlags = ComputeStateDrawFlags(0);
+        AddMainOamEntriesScrolled(data_ov011_0212f180[cycleFrameIndex + 15], mPos.x, mPos.y + 0x8000, stateDrawFlags, 0,
+                                  3, NULL, 0, NULL, 0);
     } else {
         AnimatedModelObject::DrawObject();
     }
@@ -484,7 +484,7 @@ GamaguchiFn gGamaguchiFallFuncEntry = &Gamaguchi::AdvanceFallUntilFirstTimerEnds
 GamaguchiFn gGamaguchiHopWithSoundFuncEntry = &Gamaguchi::AdvanceHopWithSoundAndEmitters;
 GamaguchiFn gPulseScaleYThenHopFuncEntry = &Gamaguchi::AdvancePulseScaleYThenHop;
 GamaguchiFn data_ov080_0217db38 = &Gamaguchi::AdvanceHideThenEndWithContent;
-GamaguchiFn data_ov080_0217db30 = &Gamaguchi::AdvanceCreateCoinsThenRequestEnd;
+GamaguchiFn gGamaguchiHandler = &Gamaguchi::AdvanceCreateCoinsThenRequestEnd;
 
 const s32 data_ov080_0217d308[2] = {0x1e00, -0x1e00};
 const s32 data_ov080_0217d300[2] = {-0x34cc, 0x34cc};
@@ -492,6 +492,6 @@ const TileBoundsRecord data_ov080_0217d310 = {0, 0, 0x10000};
 const TileBoundsRecord data_ov080_0217d31c = {0, 0xc000, 0x8000};
 const TileBoundsRecord data_ov080_0217d328 = {0, 0, 0};
 const s32 data_ov080_0217d334[4] = {0x280, 0x280, 0x200, 0x180};
-const ColliderParams data_ov080_0217d344 = {0, 0xc000, 0xc000, 0xc000, 4,
-                                            0, 0x93,   0xfffe, 0,      ResolveEnemyOrPlayerContact};
+const ColliderParams gGamaguchiColliderParams = {0, 0xc000, 0xc000, 0xc000, 4,
+                                                 0, 0x93,   0xfffe, 0,      ResolveEnemyOrPlayerContact};
 ProcessKindRecord gGamaguchiRecord = {{CreateGamaguchi, 0x76, 0x88}, LoadGamaguchiFiles};

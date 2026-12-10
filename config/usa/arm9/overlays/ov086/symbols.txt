@@ -33,7 +33,7 @@ gModelFileIds kind:data(any) addr:0x0217eb20
 gLineHalfLengths kind:data(any) addr:0x0217eb28
 gQuadOffsetsHorizontal kind:data(any) addr:0x0217eb30
 gQuadLengths kind:data(word[2]) addr:0x0217eb38
-data_ov086_0217eb40 kind:data(any) addr:0x0217eb40
+gSandTornadoColliderParams kind:data(any) addr:0x0217eb40
 gWheelLiftRecord kind:data(any) addr:0x0217eb60 ambiguous
 @3350 kind:data(any) addr:0x0217ec80 local
 gSandTornadoRecord kind:data(any) addr:0x0217ec88 ambiguous

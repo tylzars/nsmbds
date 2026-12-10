@@ -270,7 +270,7 @@ s32 JumpScene::DrawObject() {
             if (i >= characterFallsRemaining) {
                 DrawMatrixEntryOnUpperAsIs(gOamSourceEntries[1], y, 12, NULL);
             } else {
-                DrawEntriesOnUpper(data_ov128_02101508, y, 12, -1, -1);
+                DrawEntriesOnUpper(gJumpSceneOamEntry, y, 12, -1, -1);
             }
         }
     }

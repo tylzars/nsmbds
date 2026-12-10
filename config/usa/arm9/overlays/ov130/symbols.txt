@@ -694,7 +694,7 @@ gLevelButtonInitPosY kind:data(any) addr:0x0213952c
 data_ov130_02139530 kind:data(any) addr:0x02139530
 data_ov130_02139538 kind:data(any) addr:0x02139538
 data_ov130_02139540 kind:data(word[3]) addr:0x02139540
-data_ov130_0213954c kind:data(any) addr:0x0213954c
+gLevelButtonImageIndexTable kind:data(any) addr:0x0213954c
 gRoundCount kind:data(any) addr:0x021395cc
 gInitialQuaternion kind:data(any) addr:0x021395d0
 gIsValueTableWriteRequested kind:bss(size=0x1) addr:0x021395e0

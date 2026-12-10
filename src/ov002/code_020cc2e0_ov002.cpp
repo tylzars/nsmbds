@@ -44,7 +44,7 @@ u8 gSlotCharacterPairs[3][2] = {{0, 0}, {1, 0}, {0, 1}};
 void (EntryMenuProcess::*data_ov002_020cd308[2])() = {&EntryMenuProcess::AdvanceRowMenu,
                                                       &EntryMenuProcess::AdvanceEntryGrid};
 char data_ov002_020cd228[] = "SAVE";
-u8 data_ov002_020cd220[3] = {1, 1, 3};
+u8 gEntryMenuProcessSlotMaskTable[3] = {1, 1, 3};
 char data_ov002_020cd248[] = "TITLE";
 s32 data_ov002_020cd300;
 char data_ov002_020cd288[] = "KINO2";
@@ -414,7 +414,7 @@ void EntryMenuProcess::AdvanceRowMenu() {
     u8 firstSlotCharacter;
     u8 secondSlotCharacter;
     if (gSlotSetupIndex != 0) {
-        slotMask = data_ov002_020cd220[gSlotSetupIndex - 1];
+        slotMask = gEntryMenuProcessSlotMaskTable[gSlotSetupIndex - 1];
         firstSlotCharacter = gSlotCharacterPairs[gSlotSetupIndex - 1][0];
         secondSlotCharacter = gSlotCharacterPairs[gSlotSetupIndex - 1][1];
     } else {

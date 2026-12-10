@@ -330,11 +330,11 @@ s32 LaneBridgeScene::DrawObject() {
         gMainDispcntFlags &= ~1;
         gSubDispcntFlags &= ~1;
         if (mAllSolved == 1) {
-            Unk020fb410 a = gFigureShownFrameLimits;
+            Unk020fb410 figureShownFrameLimits = gFigureShownFrameLimits;
             for (s32 laneIndex = 0; laneIndex < 4; laneIndex++) {
                 if (mCorrectLanes[laneIndex] != 0) {
                     mCorrectFigureShownFrames[laneIndex]++;
-                    c = a;
+                    c = figureShownFrameLimits;
                     if (mCorrectFigureShownFrames[laneIndex] >= c.mShownFrameLimits[laneIndex]) {
                         mCorrectFigureShownFrames[laneIndex] = 0;
                         mCorrectFigureFrameIndex[laneIndex]++;
@@ -365,7 +365,7 @@ s32 LaneBridgeScene::DrawObject() {
 
 void LaneBridgeScene::DrawLanesAndTokens() {
     Unk020fb3dc c;
-    Unk020fb3dc a = gWrongFigureFrameOrder;
+    Unk020fb3dc wrongFigureFrameOrder = gWrongFigureFrameOrder;
     for (s32 laneIndex = 0; laneIndex < 4; laneIndex++) {
         if (mCorrectLanes[laneIndex] != 0) {
             mCorrectFigureShownFrames[laneIndex]++;
@@ -402,7 +402,7 @@ void LaneBridgeScene::DrawLanesAndTokens() {
                     mWrongFigureFrameIndex[laneIndex]++;
                 }
             }
-            c = a;
+            c = wrongFigureFrameOrder;
             DrawEntriesOnBoth(data_ov128_021042d0[c.mImageIndices[mWrongFigureFrameIndex[laneIndex]]],
                               laneIndex * 64 + 32, 184, -1, 0);
         }
@@ -616,9 +616,9 @@ void LaneBridgeScene::ShuffleLanesAndResetTokens() {
             }
             for (s32 j = 0; j < 4; j++) {
                 s32 k = (AdvanceRandomState(&gTickSeededRandomState.mStateWord) >> 16 & 0x7fff) * 4 >> 15;
-                s32 l = mTokenLanes[j];
+                s32 tokenLane = mTokenLanes[j];
                 mTokenLanes[j] = mTokenLanes[k];
-                mTokenLanes[k] = l;
+                mTokenLanes[k] = tokenLane;
             }
             for (s32 m = 0; m < mTokenCount; m++) {
                 d[mTokenLanes[m]] = 1;

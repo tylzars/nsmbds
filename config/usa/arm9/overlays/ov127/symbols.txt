@@ -736,7 +736,7 @@ data_ov127_020b375c kind:data(any) addr:0x020b375c
 data_ov127_020b377c kind:data(any) addr:0x020b377c
 data_ov127_020b379c kind:data(any) addr:0x020b379c
 data_ov127_020b37dc kind:data(word[16]) addr:0x020b37dc
-data_ov127_020b381c kind:data(any) addr:0x020b381c
+gFallMarkerImageByImageIndex kind:data(any) addr:0x020b381c
 data_ov127_020b3828 kind:data(any) addr:0x020b3828
 data_ov127_020b3840 kind:data(any) addr:0x020b3840
 data_ov127_020b3858 kind:data(word[6]) addr:0x020b3858

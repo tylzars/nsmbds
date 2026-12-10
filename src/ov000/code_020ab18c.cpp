@@ -640,18 +640,18 @@ void Bounds::SetBoundsFromRecord(const BoundsRecord *record, Vector *scale) {
         s32 x = record->mLeft;
         mLocalTopLeft.mX = x;
         mLocalTopLeft.mY = y;
-        s32 w = record->mBottom;
+        s32 bottom = record->mBottom;
         s32 z = record->mRight;
         mLocalBottomRight.mX = z;
-        mLocalBottomRight.mY = w;
+        mLocalBottomRight.mY = bottom;
     } else {
         PlaneVector scaledTopLeft;
         scaledTopLeft.mX = MUL_FIXED12_ROUNDED(record->mLeft, scale->x);
         scaledTopLeft.mY = MUL_FIXED12_ROUNDED(record->mTop, scale->y);
         if (mOptionFlags & BOUNDS_OPTION_FLAG_STORE_PENDING_SHIFT) {
-            PlaneVector u = ComputePairDifference(&scaledTopLeft, &mLocalTopLeft.mX);
-            mPendingShift.mX = u.mX;
-            mPendingShift.mY = u.mY;
+            PlaneVector pairDifference = ComputePairDifference(&scaledTopLeft, &mLocalTopLeft.mX);
+            mPendingShift.mX = pairDifference.mX;
+            mPendingShift.mY = pairDifference.mY;
         }
         mLocalTopLeft.mX = scaledTopLeft.mX;
         mLocalTopLeft.mY = scaledTopLeft.mY;
@@ -693,13 +693,13 @@ void Bounds::RemoveFromList() {
 }
 
 void Bounds::RefreshBounds() {
-    Vector *p = &mOwner->mPos;
-    s32 t = p->x & gWrapMask;
+    Vector *pos = &mOwner->mPos;
+    s32 t = pos->x & gWrapMask;
 
     mTopLeft.mX = mLocalTopLeft.mX + t;
-    mTopLeft.mY = mLocalTopLeft.mY + p->y;
+    mTopLeft.mY = mLocalTopLeft.mY + pos->y;
     mBottomRight.mX = mLocalBottomRight.mX + t;
-    mBottomRight.mY = mLocalBottomRight.mY + p->y;
+    mBottomRight.mY = mLocalBottomRight.mY + pos->y;
     OffsetMembersByOwnerDelta();
     mAttachedContacts[0] = NULL;
     mAttachedContacts[1] = NULL;
@@ -709,35 +709,35 @@ void Bounds::RefreshBounds() {
 }
 
 void Bounds::OffsetMembersByOwnerDelta() {
-    Vector t = ComputeVectorDifference(mOwner->mPos, mOwner->mPrevPos);
+    Vector vectorDifference = ComputeVectorDifference(mOwner->mPos, mOwner->mPrevPos);
     BOOL f;
     s32 d;
     TileContact *p;
-    Vector *q;
-    ReactiveObject *o;
+    Vector *position;
+    ReactiveObject *owner;
 
-    d = t.x + mPendingShift.mX;
+    d = vectorDifference.x + mPendingShift.mX;
     for (p = mAttachedContacts[0]; p != NULL; p = p->mNextAttached[0]) {
-        q = p->mPosition;
+        position = p->mPosition;
         f = TRUE;
         if (mOptionFlags & BOUNDS_OPTION_FLAG_NO_ATTACHED_X_SHIFT) {
             f = FALSE;
         } else {
-            o = p->mOwner;
-            if (o != NULL && func_ov000_020ab18c_inline(o) && d != 0 && (d < 0 ? -d : d) <= 0x800) {
-                if (o->IsRightKeyDown() != 0 && (o->mMainTileContact.mContactFlags & TILE_CONTACT_SIDE_RIGHT_MASK) &&
-                    d < 0) {
+            owner = p->mOwner;
+            if (owner != NULL && func_ov000_020ab18c_inline(owner) && d != 0 && (d < 0 ? -d : d) <= 0x800) {
+                if (owner->IsRightKeyDown() != 0 &&
+                    (owner->mMainTileContact.mContactFlags & TILE_CONTACT_SIDE_RIGHT_MASK) && d < 0) {
                     f = FALSE;
-                } else if (o->IsLeftKeyDown() != 0 &&
-                           (o->mMainTileContact.mContactFlags & TILE_CONTACT_SIDE_LEFT_MASK) && d > 0) {
+                } else if (owner->IsLeftKeyDown() != 0 &&
+                           (owner->mMainTileContact.mContactFlags & TILE_CONTACT_SIDE_LEFT_MASK) && d > 0) {
                     f = FALSE;
                 }
             }
         }
         if (f) {
-            q->x += d;
+            position->x += d;
         }
-        q->y += t.y + mPendingShift.mY;
+        position->y += vectorDifference.y + mPendingShift.mY;
     }
     mPendingShift.mX = 0;
     mPendingShift.mY = 0;

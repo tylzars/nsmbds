@@ -12,7 +12,7 @@
 #include "main/file_ids.h"
 #include "main/code_02006b64.h"
 
-u16 data_0203c83c[2] = {0x45, 0x105};
+u16 gCourseTablesRoamingValues[2] = {0x45, 0x105};
 char gWorldFiveTag[8] = "E W5-";
 char gWorldEightTag[8] = "H W8-";
 char gWorldTwoTag[8] = "B W2-";
@@ -286,7 +286,8 @@ void LoadAndSetupCourseTables(s32 flatIndex, s32 doEntryAndPathWork) {
     if (func_0201f624_inline() == 0) {
         for (i = 0; i < 2; i++) {
             if ((gSaveCache.mCourseIndex & 0xff) == gSaveCache.mRoamingEntries.mEntries[gSaveCache.mWorldIndex][i][0]) {
-                roamingValues[i] = data_0203c83c[gSaveCache.mRoamingEntries.mEntries[gSaveCache.mWorldIndex][i][1]];
+                roamingValues[i] =
+                    gCourseTablesRoamingValues[gSaveCache.mRoamingEntries.mEntries[gSaveCache.mWorldIndex][i][1]];
             }
         }
     }

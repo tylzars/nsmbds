@@ -3,7 +3,7 @@
     .extern CPi_RestoreContext
     .extern data_027e0000
     .extern OSi_IrqThreadQueue
-    .extern data_020942b4
+    .extern gOSThreadInfo
     .arm
 
 // IRQ dispatch: when IME is on and IE & IF has a bit set, takes the lowest set bit, acknowledges it in IF, and jumps to
@@ -51,7 +51,7 @@ func_01ffd5e4_after_handler:
     .size OS_IrqHandler, . - OS_IrqHandler
 
 // Runs when an IRQ handler returns: sets the state of the entries queued at OSi_IrqThreadQueue to 1; when the flag (the
-// u16 at data_020942b4) is set, switches to the first entry with state 1 of the list if it is not the current one,
+// u16 at gOSThreadInfo) is set, switches to the first entry with state 1 of the list if it is not the current one,
 // saving the old entry's context and loading the new one's so the IRQ return resumes the new one. Returns by popping
 // OS_IrqHandler's saved lr.
     .global OS_IrqHandler_ThreadSwitch
@@ -179,7 +179,7 @@ func_01ffd63c_wait_queue:
     .word OSi_IrqThreadQueue
 func_01ffd63c_thread_info:
     // the flag, the current entry, the entry list, the callback
-    .word data_020942b4
+    .word gOSThreadInfo
 func_01ffd63c_save_cp_context:
     // the function called on the end of a context
     .word CP_SaveContext

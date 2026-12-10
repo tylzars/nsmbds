@@ -298,10 +298,10 @@ void StartSoundAndSetupTracks(s32 soundId, s32 flags, s32 volume, s32 pitch, s32
 
 // Sets the renewed flag of the entry found by id, or starts a new entry from the other arguments when none exists.
 s32 StartOrRenewEntryId(s32 entryId, s32 archiveIndex, s32 index, s16 frameCount) {
-    SoundEntry *v1 = gSoundEntryPool.FindEntryById(entryId);
-    if (v1 != NULL) {
-        v1->mIsRenewed = 1;
-        return v1->mId;
+    SoundEntry *entryById = gSoundEntryPool.FindEntryById(entryId);
+    if (entryById != NULL) {
+        entryById->mIsRenewed = 1;
+        return entryById->mId;
     }
     return gSoundEntryPool.StartEntryInFreeSlot(archiveIndex, index, frameCount);
 }

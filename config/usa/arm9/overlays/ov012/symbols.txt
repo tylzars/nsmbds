@@ -68,7 +68,7 @@ gGoalFlagTopColliderParams kind:data(any) addr:0x02131ed4
 gGoalFlagBlockerColliderParams kind:data(any) addr:0x02131ef0
 gGoalFlagScores kind:data(word[8]) addr:0x02131f0c
 data_ov012_02131f2c kind:data(any) addr:0x02131f2c
-data_ov012_02131f38 kind:data(any) addr:0x02131f38
+gYajirusiAngleZTable kind:data(any) addr:0x02131f38
 data_ov012_02131f48 kind:data(any) addr:0x02131f48
 data_ov012_02131f58 kind:data(any) addr:0x02131f58
 data_ov012_02131f74 kind:data(word[9]) addr:0x02131f74
@@ -105,7 +105,7 @@ gGoalFlagLowerFlagFuncEntry kind:bss addr:0x02132500
 gGoalFlagUntilGrabbedFuncEntry kind:bss addr:0x02132508
 gGoalFlagKnockedAwayFuncEntry kind:bss addr:0x02132510
 gGoalFlagAtBottomFuncEntry kind:bss(size=0x8) addr:0x02132518
-data_ov012_02132520 kind:bss(size=0x8) addr:0x02132520
+gYajirusiHandler kind:bss(size=0x8) addr:0x02132520
 _ZGVquadOffset$3202 kind:bss addr:0x02132528 local
 @3205 kind:bss addr:0x0213252c local
 quadOffset$3202 kind:bss(size=0x10) addr:0x02132538 local

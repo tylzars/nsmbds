@@ -33,7 +33,7 @@ s32 WMaruta::TryInitOnCreate() {
     mScale.x = 0x1000;
     mScale.y = 0x1000;
     mScale.z = 0x1000;
-    mUnk_484.SetupFromRecord(this, &data_ov087_0217f60c, &mScale);
+    mUnk_484.SetupFromRecord(this, &gWMarutaLineRecord, &mScale);
     mUnk_484.AddToList();
     mPendingReactions = 1;
     mUnk_4f8 = 0;
@@ -105,4 +105,4 @@ BOOL LoadWMarutaNsbmd(void) {
 }
 
 ProcessKindRecord gWMarutaRecord = {{CreateWMaruta, 0xe3, 0xbe}, LoadWMarutaNsbmd};
-AngleLineRecord data_ov087_0217f60c = {0, 0, 0x20000, 0x80000, -0x80000, 0, 0};
+AngleLineRecord gWMarutaLineRecord = {0, 0, 0x20000, 0x80000, -0x80000, 0, 0};

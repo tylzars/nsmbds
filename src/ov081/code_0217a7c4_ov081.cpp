@@ -219,16 +219,16 @@ s32 Pakkun::TryInitOnCreate() {
     if (TryCreateFittedHeap(0x80, gProcessHeap) == 0) {
         return FALSE;
     }
-    mColliderParams.mOffsetX = data_ov081_0217b698.mOffsetX;
-    mColliderParams.mOffsetY = data_ov081_0217b698.mOffsetY;
-    mColliderParams.mHalfWidth = data_ov081_0217b698.mHalfWidth;
-    mColliderParams.mHalfHeight = data_ov081_0217b698.mHalfHeight;
-    mColliderParams.mCategory = data_ov081_0217b698.mCategory;
-    mColliderParams.mSecondCategory = data_ov081_0217b698.mSecondCategory;
-    mColliderParams.mCategoryMask = data_ov081_0217b698.mCategoryMask;
-    mColliderParams.mSecondCategoryMask = data_ov081_0217b698.mSecondCategoryMask;
-    mColliderParams.mFlags = data_ov081_0217b698.mFlags;
-    mColliderParams.mContactCallback = data_ov081_0217b698.mContactCallback;
+    mColliderParams.mOffsetX = gPakkunColliderParams.mOffsetX;
+    mColliderParams.mOffsetY = gPakkunColliderParams.mOffsetY;
+    mColliderParams.mHalfWidth = gPakkunColliderParams.mHalfWidth;
+    mColliderParams.mHalfHeight = gPakkunColliderParams.mHalfHeight;
+    mColliderParams.mCategory = gPakkunColliderParams.mCategory;
+    mColliderParams.mSecondCategory = gPakkunColliderParams.mSecondCategory;
+    mColliderParams.mCategoryMask = gPakkunColliderParams.mCategoryMask;
+    mColliderParams.mSecondCategoryMask = gPakkunColliderParams.mSecondCategoryMask;
+    mColliderParams.mFlags = gPakkunColliderParams.mFlags;
+    mColliderParams.mContactCallback = gPakkunColliderParams.mContactCallback;
     mCollider.SetupCollider(this, &mColliderParams, 0);
     mCollider.AddToColliderList();
     mSecondCollider.SetupCollider(this, &mColliderParams, 0);
@@ -250,7 +250,7 @@ s32 Pakkun::TryInitOnCreate() {
         mCollider.mParams.mHalfWidth = 0x8000;
         mCollider.mParams.mHalfHeight = 0x8000;
     }
-    mMainTileContact.SetBoundsFromObject(this, &data_ov081_0217b68c, NULL, NULL, NULL);
+    mMainTileContact.SetBoundsFromObject(this, &gPakkunBoundsRecord, NULL, NULL, NULL);
     SetCurrentFunc(func_ov081_0217b24c_inline(), 0);
     mPendingReactions = mPendingReactions & ~6;
     mHasProjectileContact = 0;
@@ -394,7 +394,7 @@ ProcessKindRecord gLargePakkunRecord = {{CreateLargePakkun, 0x66, 0xe6}, LoadPak
 const s16 gPakkunAngleYPerCallByFacing[2] = {0x200, -0x200};
 const s16 data_ov081_0217b670[2] = {0x2000, -0x2000};
 const Vec3 data_ov081_0217b680 = {0, 0x7000, 0};
-const TileBoundsRecord data_ov081_0217b68c = {0, 0, 0};
+const TileBoundsRecord gPakkunBoundsRecord = {0, 0, 0};
 const Vec3 data_ov081_0217b674 = {0, 0xc000, -0x4000};
-const ColliderParams data_ov081_0217b698 = {0, 0x8000, 0x4000, 0x8000, 5,
-                                            0, 0x83,   0xfffe, 0,      ResolveEnemyOrPlayerContact};
+const ColliderParams gPakkunColliderParams = {0, 0x8000, 0x4000, 0x8000, 5,
+                                              0, 0x83,   0xfffe, 0,      ResolveEnemyOrPlayerContact};

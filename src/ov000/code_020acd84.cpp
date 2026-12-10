@@ -2395,7 +2395,7 @@ void TileMapView::func_ov000_020b585c(TileRectWriter *writer) {
     randomValue = (AdvanceRandomAndSetCaller() << 8) >> 16;
     if (writer->mTileValue >= TILE_RECT_WRITER_RANDOM_TILE_FIRST &&
         writer->mTileValue <= TILE_RECT_WRITER_RANDOM_TILE_LAST) {
-        writer->mTileValue = data_ov000_020c7658[randomValue & 7];
+        writer->mTileValue = gTileMapViewTileValueTable[randomValue & 7];
     }
 }
 
@@ -5688,7 +5688,7 @@ void TileMapView::ApplyPendingScreenChanges() {
     }
     if (gPaletteCycleMode != 0 && (u8) (gExecuteBlockedMask & 4) == 0 &&
         (gCourseEndFlags & COURSE_END_SLOT_BITS) == 0 && gMenuOpen == 0) {
-        (p->*data_ov000_020cae80[gPaletteCycleMode - 1])();
+        (p->*gTileMapViewHandlers[gPaletteCycleMode - 1])();
     }
     if (gPendingScreenWriteCount != 0) {
         screenEntries = gBg2ScreenEntryTable;
@@ -5752,13 +5752,13 @@ void TileMapView::QueueTileWriteWithTimer(u32 tile, u16 pixelX, u16 pixelY) {
 }
 
 BOOL TileMapView::TryCompleteHandshake() {
-    if (GetParticipantByte(0, data_ov000_020cad84.mUnk_04) == 0xaa) {
-        if (GetParticipantByte(1, data_ov000_020cad84.mUnk_04) == 0xaa) {
-            SetByte(data_ov000_020cad84.mUnk_04, 0);
+    if (GetParticipantByte(0, gTileMapViewReservedByte.mUnk_04) == 0xaa) {
+        if (GetParticipantByte(1, gTileMapViewReservedByte.mUnk_04) == 0xaa) {
+            SetByte(gTileMapViewReservedByte.mUnk_04, 0);
             return TRUE;
         }
     }
-    SetByte(data_ov000_020cad84.mUnk_04, 0xaa);
+    SetByte(gTileMapViewReservedByte.mUnk_04, 0xaa);
     return FALSE;
 }
 
@@ -5911,7 +5911,7 @@ void TileMapView::LoadFilesAndUploadBgPalettes() {
 void TileMapView::RefreshViewCenter(Vector *centerPos, u16 slotIndex) {
     ViewTransform *view = mSlotViews[slotIndex].mViews;
     s32 d;
-    s32 e;
+    s32 horizontalLead;
     s32 f;
     s16 leadPixels;
     s16 leftLimit;
@@ -5963,14 +5963,15 @@ void TileMapView::RefreshViewCenter(Vector *centerPos, u16 slotIndex) {
             }
             if ((u8) (data_ov000_020ca880 & COURSE_START_BANNER_ACTIVE) != 0) {
                 d = gSlotLeftBounds[slotIndex];
-                e = mHorizontalLead[slotIndex];
+                horizontalLead = mHorizontalLead[slotIndex];
                 s16 minCenterX = (d + 0x80000) >> 12;
-                minCenterX -= (s16) (e >> 12);
+                minCenterX -= (s16) (horizontalLead >> 12);
                 if (view->mCenterX < minCenterX) {
                     view->mCenterX = minCenterX;
                     centerPos->x = minCenterX << 12;
                 } else {
-                    s16 maxCenterX = (s16) ((gSlotRightBounds[slotIndex] - 0x80000) >> 12) - (s16) (e >> 12);
+                    s16 maxCenterX =
+                        (s16) ((gSlotRightBounds[slotIndex] - 0x80000) >> 12) - (s16) (horizontalLead >> 12);
                     if (view->mCenterX > maxCenterX) {
                         view->mCenterX = maxCenterX;
                         centerPos->x = maxCenterX << 12;
@@ -6497,7 +6498,7 @@ u8 gQuadGridValuesTilePairs[4] = {0x5e, 0x5a, 0x0, 0x0};
 s32 gFocusCenterY;
 u16 data_ov000_020c7244[2] = {0xa, 0xa};
 u16 gBg1ScreenIndexBySlot[2];
-s32 data_ov000_020cacf0;
+s32 gSurfaceAlpha;
 u8 gQuadGridTileListValues[4] = {0x78, 0x79, 0x79, 0x0};
 u16 *gBg2ScreenEntryTable;
 s32 data_ov000_020cadd4[2];
@@ -6810,7 +6811,7 @@ s32 gParallaxFactors[16] = {
 u16 gBg2TenImageIndices[10] = {
     0x0, 0x2, 0x4, 0x6, 0x8, 0xa, 0x8, 0x6, 0x4, 0x2,
 };
-ReservedByte data_ov000_020cad84;
+ReservedByte gTileMapViewReservedByte;
 LineScrollRow gBg1LineScrollRowsKind4[2] = {
     {0x180, {}, 0x200, 0x2, {}},
     {0x7fff, {}, 0x1000, 0x0, {}},
@@ -7253,7 +7254,7 @@ u16 gFlaggedTileValues[16] = {
     0x24, 0x26, 0x22, 0x20, 0x43, 0x53, 0xb2, 0x40, 0x51, 0x68, 0x69, 0x6a, 0x45, 0x4d, 0x30, 0xffff,
 };
 u8 gRegionPartNumber[2];
-u16 data_ov000_020c7658[8] = {
+u16 gTileMapViewTileValueTable[8] = {
     0x100, 0x101, 0x102, 0x103, 0x104, 0x105, 0x100, 0x101,
 };
 u8 gTileMapViewEnabled;
@@ -7428,7 +7429,7 @@ LineScrollRow *gBg3LineScrollRowLists[21] = {
     0,
     0,
 };
-TileMapViewVoidNoArgFn data_ov000_020cae80[3] = {
+TileMapViewVoidNoArgFn gTileMapViewHandlers[3] = {
     data_ov000_020c731c_inline(),
     data_ov000_020c72f4_inline(),
     data_ov000_020c72fc_inline(),

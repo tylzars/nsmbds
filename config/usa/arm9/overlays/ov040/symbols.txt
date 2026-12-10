@@ -66,10 +66,10 @@ _Z20CreatePositionMarkerv kind:function(arm,size=0x2c) addr:0x02146440
 data_ov040_0214646c kind:data(any) addr:0x0214646c
 data_ov040_02146474 kind:data(any) addr:0x02146474
 gTriggerDistances kind:data(word[9]) addr:0x02146480
-data_ov040_021464a4 kind:data(word[3]) addr:0x021464a4
+gPeachAndSignBoundsRecord kind:data(word[3]) addr:0x021464a4
 data_ov040_021464b0 kind:data(any) addr:0x021464b0
 data_ov040_021464bc kind:data(any) addr:0x021464bc
-data_ov040_021464c8 kind:data(any) addr:0x021464c8
+gKoopaKeyColliderParams kind:data(any) addr:0x021464c8
 gNoMarkerPositionsByIndex kind:data(any) addr:0x021464e4
 __sinit_code_02141e80_ov040.cpp kind:function(arm,size=0x110) addr:0x02146544 local
 __sinit_code_02144e80_ov040.cpp kind:function(arm,size=0x68) addr:0x02146654 local

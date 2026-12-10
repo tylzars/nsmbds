@@ -613,18 +613,18 @@ u32 TileContact::ProbeTileSpan(const TileBoundsRecord *bounds, u32 flags) {
     s32 v1;
     s32 spanEndX;
     s32 n2;
-    s32 p;
+    s32 first;
     s32 offsetY;
     s32 i;
     Unk020abcfcF strikeRecord;
     contactBits = 0;
     spanEndX = bounds->mSecond;
-    p = bounds->mFirst;
-    if (p < spanEndX) {
-        v1 = p;
+    first = bounds->mFirst;
+    if (first < spanEndX) {
+        v1 = first;
     } else {
         v1 = spanEndX;
-        spanEndX = p;
+        spanEndX = first;
     }
     offsetY = bounds->mThirdValues[0];
     undersideHitCount = 0;
@@ -3265,12 +3265,12 @@ BOOL TileRunWriter::WriteColumnPairHead() {
                 tileNumber = 39;
             }
         } else {
-            tileNumber =
-                (tileValue & 0x20) ? data_ov000_020c7020[tableIndex].mUnk_00 : data_ov000_020c7020[tableIndex].mUnk_02;
+            tileNumber = (tileValue & 0x20) ? gTileRunWriterPairHeadTilePairs[tableIndex].mUnk_00
+                                            : gTileRunWriterPairHeadTilePairs[tableIndex].mUnk_02;
         }
     } else {
-        tileNumber =
-            (tileValue & 0x20) ? data_ov000_020c7020[tableIndex].mUnk_00 : data_ov000_020c7020[tableIndex].mUnk_02;
+        tileNumber = (tileValue & 0x20) ? gTileRunWriterPairHeadTilePairs[tableIndex].mUnk_00
+                                        : gTileRunWriterPairHeadTilePairs[tableIndex].mUnk_02;
     }
     setTile = ComputeTileInSet(tileNumber);
     gTileMapView->WriteTileValueFromTable(column, currentRow, setTile, 0);
@@ -3477,14 +3477,14 @@ BOOL TileRunWriter::WriteColumnHead() {
                 tile = 124;
             }
         } else if (tileValue & 0x20) {
-            tile = data_ov000_020c7040[tableIndex].mUnk_00;
+            tile = gTileRunWriterHeadTilePairs[tableIndex].mUnk_00;
         } else {
-            tile = data_ov000_020c7040[tableIndex].mUnk_02;
+            tile = gTileRunWriterHeadTilePairs[tableIndex].mUnk_02;
         }
     } else if (tileValue & 0x20) {
-        tile = data_ov000_020c7040[tableIndex].mUnk_00;
+        tile = gTileRunWriterHeadTilePairs[tableIndex].mUnk_00;
     } else {
-        tile = data_ov000_020c7040[tableIndex].mUnk_02;
+        tile = gTileRunWriterHeadTilePairs[tableIndex].mUnk_02;
     }
     gTileMapView->WriteTileValueFromTable(column, row, tile, 0);
     mCoordRow += 16;

@@ -90,7 +90,7 @@ typedef struct SurfaceWaves {
 } SurfaceWaves;
 extern SurfaceWaves gSurfaceWaves;
 extern const WaveParameters gWaveParameters[3];
-extern s32 data_ov000_020cacf0;
+extern s32 gSurfaceAlpha;
 
 class HammerBros;
 typedef BOOL (HammerBros::*HammerBrosFn)();

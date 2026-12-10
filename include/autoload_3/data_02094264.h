@@ -25,5 +25,5 @@ extern u32 data_02094274;
 extern u32 data_02094270;
 extern u32 sOBJExtPltt;
 extern u32 data_02094268;
-extern OSThreadInfo data_020942b4;
+extern OSThreadInfo gOSThreadInfo;
 extern OSThread OSi_IdleThread;

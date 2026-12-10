@@ -619,8 +619,8 @@ void RibbonCharacter::StartImpulseMove() {
     if (offsetMagnitude < 0) {
         offsetMagnitude = -offsetMagnitude;
     }
-    Vector *p1 = &mCrossDirection;
-    Vector contactVector(*p1);
+    Vector *crossDirection = &mCrossDirection;
+    Vector contactVector(*crossDirection);
     {
         Vector removedPart = contactVector.ComputeMultiplied(
             (s32) (((s64) func_ov128_020c0abc_inline2(mVelocity, contactVector) * 4608 + 0x800) >> 12));
@@ -729,8 +729,8 @@ void RibbonCharacter::StartImpulseMoveWithEmitters() {
     if (offsetMagnitude < 0) {
         offsetMagnitude = -offsetMagnitude;
     }
-    Vector *p1 = &mCrossDirection;
-    Vector contactVector(*p1);
+    Vector *crossDirection = &mCrossDirection;
+    Vector contactVector(*crossDirection);
     {
         Vector removedPart = contactVector.ComputeMultiplied(
             (s32) (((s64) func_ov128_020c0abc_inline2(mVelocity, contactVector) * 5120 + 0x800) >> 12));

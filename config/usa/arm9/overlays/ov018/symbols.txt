@@ -31,7 +31,7 @@ _Z14CreateBosspukuv kind:function(arm,size=0x5c) addr:0x02132344
 gBosspukuKnockBackSpeed kind:data(any) addr:0x021323a0
 gBosspukuJumpVelocities kind:data(any) addr:0x021323a8
 gBosspukuActionTimerMinimums kind:data(any) addr:0x021323b0
-data_ov018_021323bc kind:data(any) addr:0x021323bc
+gBosspukuBoundsRecord kind:data(any) addr:0x021323bc
 gNodeOffset kind:data(any) addr:0x021323c8
 gBosspukuScoreKindByDamageLevel kind:data(any) addr:0x021323d4
 gBosspukuMoveVelocityByLevel kind:data(any) addr:0x021323e4

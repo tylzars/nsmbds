@@ -122,7 +122,7 @@ extern const s16 gAngleYByDepthIndex[];
 extern const TileBoundsRecord data_ov034_02144f5c;
 extern const TileBoundsRecord data_ov034_02144f68;
 extern const TileBoundsRecord data_ov034_02144f74;
-extern const ColliderParams data_ov034_02144f80;
+extern const ColliderParams gNetNokonokoColliderParams;
 extern const s16 gBattanAlternateYawStep[];
 extern const s32 gBattanFastVelocityByFacing[];
 extern const s32 gBattanVelocityByFacing[];

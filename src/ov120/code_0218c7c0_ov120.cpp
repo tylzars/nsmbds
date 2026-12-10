@@ -489,12 +489,12 @@ void ITestKui::InitColliders() {
 }
 
 void ITestKui::InitCycleFrames() {
-    u32 v1 = mCreationParam;
-    if (((v1 >> 24) & 3) == 2) {
+    u32 creationParam = mCreationParam;
+    if (((creationParam >> 24) & 3) == 2) {
         mCycleFrameIndex = mDelayFrameCount + mUnk_618;
         return;
     }
-    if ((v1 & 0x8000000) != 0) {
+    if ((creationParam & 0x8000000) != 0) {
         mCycleOffset = 0;
         mCycleFrameIndex = 0;
     } else {

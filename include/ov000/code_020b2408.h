@@ -71,7 +71,7 @@ struct PaletteCycle {
 extern u16 gFlaggedTileValueIndices[];
 extern u16 gSixAndFourRandomTileValues[];
 extern u16 gThreeRandomTileValues[];
-extern u16 data_ov000_020c7658[];
+extern u16 gTileMapViewTileValueTable[];
 extern u16 gSixAndHighRandomTileValues[];
 extern u8 gAttributePageIndicesByTileValue[];
 

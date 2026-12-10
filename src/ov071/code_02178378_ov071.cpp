@@ -24,11 +24,11 @@ ProcessKindRecord gKabochanRecord = {{CreateKabochan, 0x7f, 0xb8}, LoadKabochanF
 const TileBoundsRecord data_ov071_021792b0 = {0, 0, 0};
 const TileBoundsRecord data_ov071_021792bc = {0, 0, 0x10000};
 const TileBoundsRecord data_ov071_021792c8 = {0, 0x8000, 0x8000};
-const ColliderParams data_ov071_021792d4 = {0, 0x8000, 0x8000, 0x8000, 4,
-                                            0, 0xd3,   0xfffe, 0,      ResolveEnemyOrPlayerContact};
+const ColliderParams gKabochanColliderParams = {0, 0x8000, 0x8000, 0x8000, 4,
+                                                0, 0xd3,   0xfffe, 0,      ResolveEnemyOrPlayerContact};
 const u16 gKabochanPaletteOffsetByIndex[] = {0, 0x20};
 const s16 data_ov071_021792a8[] = {0x200, -0x200};
-const s16 data_ov071_021792ac[] = {0x2000, -0x2000};
+const s16 gKabochanAngleYTable[] = {0x2000, -0x2000};
 
 Process *CreateKabochan(void) {
     return new Kabochan;
@@ -171,7 +171,7 @@ void Kabochan::ResolveContactWithPlayer(Collider *collider, ReactiveObject *reac
         } else if (nearestHorizontalSignBit != previousFacing) {
             mFacing = nearestHorizontalSignBit;
             mVelocity.x = -mVelocity.x;
-            mRotation.mAngleY = data_ov071_021792ac[nearestHorizontalSignBit];
+            mRotation.mAngleY = gKabochanAngleYTable[nearestHorizontalSignBit];
         }
         SetCurrentFunc(&Kabochan::AdvanceMoveUntilSideContact, 0);
     }
@@ -217,7 +217,7 @@ BOOL Kabochan::AdvanceFlipFacingAndRotateYaw(s32 a) {
     } else if (mCurrentFuncStep != -1) {
         u8 facing = mFacing;
         mRotation.mAngleY = mRotation.mAngleY + data_ov071_021792a8[facing];
-        if (mRotation.mAngleY == data_ov071_021792ac[facing]) {
+        if (mRotation.mAngleY == gKabochanAngleYTable[facing]) {
             SetCurrentFunc(&Kabochan::AdvanceMoveUntilSideContact, 0);
         }
         AdvanceVelocityY();
@@ -261,7 +261,7 @@ s32 Kabochan::TryInitOnCreate() {
     mPulseScale = 0x1000;
     mPulseStep = 0x120;
     mMainTileContact.SetBoundsFromObject(this, &data_ov071_021792b0, &data_ov071_021792bc, &data_ov071_021792c8, NULL);
-    mCollider.SetupCollider(this, &data_ov071_021792d4, 0);
+    mCollider.SetupCollider(this, &gKabochanColliderParams, 0);
     mCollider.AddToColliderList();
     mCenterOffset.x = 0;
     mCenterOffset.y = 0x8000;

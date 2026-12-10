@@ -682,8 +682,8 @@ s32 BalloonTeresa::TryInitOnCreate() {
             return 0;
         }
     }
-    u32 unk08 = mCreationParam;
-    mSpeedTableIndex = unk08 & 0xf;
+    u32 creationParam = mCreationParam;
+    mSpeedTableIndex = creationParam & 0xf;
     if (mSpeedTableIndex > 1) {
         mSpeedTableIndex = 1;
     }
@@ -692,7 +692,7 @@ s32 BalloonTeresa::TryInitOnCreate() {
     mConfineRectId = 0;
     mIsConfinedToRect = 0;
     if (mKind == 1 || mKind == 2) {
-        mCreationParamNibble = (unk08 >> 4) & 0xf;
+        mCreationParamNibble = (creationParam >> 4) & 0xf;
         if (mCreationParamNibble != 0) {
             mKind = 3;
             mSpeedTableIndex = 4;
@@ -702,8 +702,8 @@ s32 BalloonTeresa::TryInitOnCreate() {
             mScale.z = 0x2000;
         } else {
             if (mKind == 1) {
-                mConfineRectId = unk08 >> 8;
-                mIsConfinedToRect = (unk08 >> 16) & 0xf;
+                mConfineRectId = creationParam >> 8;
+                mIsConfinedToRect = (creationParam >> 16) & 0xf;
             }
             mSpeedTableIndex = 2;
             mUniformScale = 0x3000;

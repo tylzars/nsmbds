@@ -75,7 +75,7 @@ public:
 };
 
 extern const s32 gTriggerDistances[];
-extern const TileBoundsRecord data_ov040_021464a4;
+extern const TileBoundsRecord gPeachAndSignBoundsRecord;
 
 Process *CreatePeachAndSign(void);
 BOOL LoadPeachFilesAndW3SignAndW6Sign(void);

@@ -52,12 +52,12 @@ void BigIronBall::AdvanceCurrentFunc() {
 
 ProcessKindRecord gBigIronBallRecord = {{CreateBigIronBall, 0xb9, 0xe2}, LoadBigIronBallNsbmd};
 const TileBoundsRecord data_ov121_0218df4c = {0x16002001, 0x4000, 0x2c000, {0x18000}};
-const s32 data_ov121_0218df6c[5] = {0x10, 0x20, 0x40, 0x60, 0x80};
+const s32 gBigIronBallSpeedPerCallTable[5] = {0x10, 0x20, 0x40, 0x60, 0x80};
 
 void BigIronBall::RefreshSpeedFromSlope() {
     s32 slopeClass = mMainTileContact.GetSlopeClass();
     u8 slopeSide = mMainTileContact.GetSlopeSide();
-    mSpeedPerCall = data_ov121_0218df6c[slopeClass];
+    mSpeedPerCall = gBigIronBallSpeedPerCallTable[slopeClass];
     s32 tableRow = mCreationParam & 3;
     if (tableRow != 0) {
         mTargetVelocity.x = data_ov121_0218df5c[tableRow][mFacing];
@@ -69,10 +69,10 @@ void BigIronBall::RefreshSpeedFromSlope() {
 }
 
 BOOL BigIronBall::func_ov121_0218d850() {
-    s8 v1 = mCurrentFuncStep;
-    if (v1 == 0) {
-        mCurrentFuncStep = v1 + 1;
-    } else if (v1 != -1) {
+    s8 currentFuncStep = mCurrentFuncStep;
+    if (currentFuncStep == 0) {
+        mCurrentFuncStep = currentFuncStep + 1;
+    } else if (currentFuncStep != -1) {
         ApproachTargetVelocityX();
         AdvanceVelocityY();
         AdvancePositionByAngle();
@@ -227,7 +227,7 @@ s32 BigIronBall::TryInitOnCreate() {
     mColliderY = 0x1a000;
     mColliderExtentX = 0x1a000;
     mColliderExtentY = 0x1a000;
-    mCollider.SetupCollider(this, &data_ov121_0218df80, 0);
+    mCollider.SetupCollider(this, &gBigIronBallColliderParams, 0);
     mCollider.mParams.mOffsetX = mColliderX;
     mCollider.mParams.mOffsetY = mColliderY;
     mCollider.mParams.mHalfWidth = mColliderExtentX;
@@ -261,8 +261,8 @@ s32 BigIronBall::DrawObject() {
     WriteTranslationMatrix(&gScratchMatrix, drawPos.x, drawPos.y, drawPos.z);
     ConcatRotationsYXZ(&gScratchMatrix, drawRotation.mAngleX, drawRotation.mAngleY, drawRotation.mAngleZ);
     mBigIronBallNsbmd.mDrawMatrix = gScratchMatrix;
-    ModelRender *p = &mBigIronBallNsbmd;
-    p->DrawWithScale(&mScale);
+    ModelRender *bigIronBallNsbmd = &mBigIronBallNsbmd;
+    bigIronBallNsbmd->DrawWithScale(&mScale);
     return TRUE;
 }
 
@@ -277,5 +277,5 @@ s32 BigIronBall::ReactToHazard() {}
 const TileBoundsRecord data_ov121_0218df3c = {0x6002001, -0x14000, 0x13000, {0}};
 const s16 data_ov121_0218df5c[4][2] = {{0, 0}, {0x1000, -0x1000}, {0x1800, -0x1800}, {0x2000, -0x2000}};
 const TileBoundsRecord data_ov121_0218df2c = {0x16002001, -0x14000, 0x13000, {0x30000}};
-const ColliderParams data_ov121_0218df80 = {
+const ColliderParams gBigIronBallColliderParams = {
     0, 0x1f000, 0x18000, 0x18000, 4, 0xa, 0x93, 0, 0, (ColliderContactFn) ResolveBigIronBallContact};

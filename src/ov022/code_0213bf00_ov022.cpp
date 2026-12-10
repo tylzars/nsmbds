@@ -9,7 +9,7 @@
 
 inline Vector::Vector() {}
 
-GoombaOrBombheiCreatorFn data_ov022_0213c680 = &GoombaOrBombheiCreator::AdvanceCreateOnTimerOrEnd;
+GoombaOrBombheiCreatorFn gGoombaOrBombheiCreatorHandler = &GoombaOrBombheiCreator::AdvanceCreateOnTimerOrEnd;
 
 ProcessKindRecord gGoombaOrBombheiCreatorRecord = {{CreateGoombaOrBombheiCreator, 0x40, 0x4e},
                                                    LoadGoombaOrBombheiCreatorFiles};
@@ -39,7 +39,7 @@ BOOL GoombaOrBombheiCreator::SetCurrentFunc(const GoombaOrBombheiCreatorFn *newF
 
 void GoombaOrBombheiCreator::AdvanceCurrentFuncOrDefault() {
     if (mCurrentFuncEntry == NULL) {
-        SetCurrentFunc(&data_ov022_0213c680);
+        SetCurrentFunc(&gGoombaOrBombheiCreatorHandler);
     }
     (this->*(*mCurrentFuncEntry))();
 }
@@ -132,7 +132,7 @@ s32 GoombaOrBombheiCreator::TryInitOnCreate() {
     mCenterOffset.x = 0x10000;
     mCenterOffset.y = -0x10000;
     mCenterOffset.z = 0;
-    SetCurrentFunc(&data_ov022_0213c680);
+    SetCurrentFunc(&gGoombaOrBombheiCreatorHandler);
     return TRUE;
 }
 

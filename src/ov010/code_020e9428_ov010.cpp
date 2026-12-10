@@ -45,9 +45,9 @@ void RiderPlatform::AdvanceCurrentFunc(s32 argument) {
 void RiderPlatform::UpdateRiders() {
     s32 offset;
     mRiderOffsetSum = 0;
-    u8 *p = mRiderFlags;
-    p[0] = 0;
-    p[1] = 0;
+    u8 *riderFlags = mRiderFlags;
+    riderFlags[0] = 0;
+    riderFlags[1] = 0;
     LineAttachment *entry = mLine.mFirstRider;
     if (entry != NULL) {
         do {

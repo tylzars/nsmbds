@@ -119,7 +119,7 @@ BOOL PendulumChain::AdvanceNormalState() {
             return TRUE;
         }
     }
-    mRiderCount = (this->*data_ov107_0218a9a0[mRiderDriven])();
+    mRiderCount = (this->*gPendulumChainHandlersByRiderDriven[mRiderDriven])();
     mAngleHistory[mHistoryIndex] = mRotation.mAngleZ;
     mHistoryIndex++;
     mHistoryIndex &= 0x1f;
@@ -322,4 +322,5 @@ BOOL LoadPendulumChainRopeNsbtx() {
 
 ProcessKindRecord gPendulumChainRecord = {{CreatePendulumChain, 0xc4, 0xf2}, LoadPendulumChainRopeNsbtx};
 
-PendulumChainFn data_ov107_0218a9a0[2] = {&PendulumChain::AdvanceFixedAmplitude, &PendulumChain::AdvanceRiderDriven};
+PendulumChainFn gPendulumChainHandlersByRiderDriven[2] = {&PendulumChain::AdvanceFixedAmplitude,
+                                                          &PendulumChain::AdvanceRiderDriven};

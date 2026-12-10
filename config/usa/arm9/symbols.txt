@@ -1767,7 +1767,7 @@ gSlotSkipFlagMasks kind:data(any) addr:0x0203c6bc
 gSeqIdOverride kind:data(any) addr:0x0203c6c0
 gEntranceTypeValues kind:data(any) addr:0x0203c6c4
 gEntranceTypeOffsets kind:data(word[88]) addr:0x0203c6dc
-data_0203c83c kind:data(any) addr:0x0203c83c
+gCourseTablesRoamingValues kind:data(any) addr:0x0203c83c
 gVersusTag kind:data(any) addr:0x0203c840
 gWorldSevenTag kind:data(any) addr:0x0203c848
 gWorldEightTag kind:data(any) addr:0x0203c850

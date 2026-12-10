@@ -79,7 +79,7 @@ s32 KeronpaBody::TryInitOnCreate() {
     mTargetVelocity.y = 0;
     mTargetVelocity.z = 0;
     mVerticalAcceleration = 0;
-    mCollider.SetupCollider(this, &data_ov070_02177460, 0);
+    mCollider.SetupCollider(this, &gKeronpaBodyColliderParams, 0);
     mCollider.AddToColliderList();
     mUnk_4ac = 0;
     return TRUE;
@@ -143,4 +143,4 @@ void KeronpaBody::ReactToPowerThreeContact() {
 }
 
 ProcessKindRecord gKeronpaBodyRecord = {{CreateKeronpaBody, 0x6d, 0x7d}, LoadKeronpaBodyFiles};
-const ColliderParams data_ov070_02177460 = {0, 0, 0x4000, 0x4000, 4, 0, 1, 0, 0, ResolveEnemyOrPlayerContact};
+const ColliderParams gKeronpaBodyColliderParams = {0, 0, 0x4000, 0x4000, 4, 0, 1, 0, 0, ResolveEnemyOrPlayerContact};

@@ -19,9 +19,9 @@ struct TilePair {
 };
 
 extern TilePair gRowPairHeadTilePairs[4];
-extern TilePair data_ov000_020c7020[4];
+extern TilePair gTileRunWriterPairHeadTilePairs[4];
 extern TilePair gRowHeadTilePairs[4];
-extern TilePair data_ov000_020c7040[4];
+extern TilePair gTileRunWriterHeadTilePairs[4];
 extern s32 data_ov000_020c7050[6];
 extern u16 gTilePairValues[12];
 extern TilePair gRowPairTailTilePairs[8];

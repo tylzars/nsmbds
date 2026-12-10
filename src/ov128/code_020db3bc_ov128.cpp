@@ -376,7 +376,7 @@ void PieceScene::DrawPiecesToStartRemaining() {
         return;
     }
     DrawNumber(232, 40, gPiecesToStartRemaining, -1, -1, 0, 0);
-    DrawEntriesOnLower(data_ov128_021012c4, 232, 24, -1, -1);
+    DrawEntriesOnLower(gPieceSceneOamEntry, 232, 24, -1, -1);
 }
 
 void Piece::InitWithSlotIndex(s32 slotIndex) {

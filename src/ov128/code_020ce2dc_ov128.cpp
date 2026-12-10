@@ -437,7 +437,7 @@ void DropBinScene::AdvanceDropTimerThenFall(s32 dropIndex) {
 
 void DropBinScene::AdvanceDropFallThroughRows(s32 dropIndex) {
     s32 rowExtent;
-    u32 g;
+    u32 fallRowExtent;
     s32 rowY;
     mDrops[dropIndex].mPosX += mDrops[dropIndex].mVelocityX;
     mDrops[dropIndex].mPosY += mDrops[dropIndex].mVelocityY;
@@ -447,8 +447,8 @@ void DropBinScene::AdvanceDropFallThroughRows(s32 dropIndex) {
     s32 posYPixels = mDrops[dropIndex].mPosY >> 12;
     u8 currentRow = mDrops[dropIndex].mCurrentRow;
     if (landingsRemaining != 0) {
-        g = gFallRowExtent[currentRow];
-        rowExtent = g;
+        fallRowExtent = gFallRowExtent[currentRow];
+        rowExtent = fallRowExtent;
         rowY = *((volatile s32 *) (&gFallRowY[currentRow]));
         if (posYPixels < rowY - rowExtent) {
             return;

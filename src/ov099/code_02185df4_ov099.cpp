@@ -7,11 +7,11 @@
 
 ProcessKindRecord gFlagRampRecord = {{CreateFlagRamp, 0xe5, 0xc0}, NopLoadFlagRampFiles};
 
-FlagRampFn data_ov099_02186614[4] = {&FlagRamp::NopEnterUntilFlagSetState, &FlagRamp::EnterRampUpState,
-                                     &FlagRamp::NopEnterUntilFlagClearState, &FlagRamp::EnterRampDownState};
+FlagRampFn gFlagRampHandlersByState[4] = {&FlagRamp::NopEnterUntilFlagSetState, &FlagRamp::EnterRampUpState,
+                                          &FlagRamp::NopEnterUntilFlagClearState, &FlagRamp::EnterRampDownState};
 
-FlagRampFn data_ov099_02186634[4] = {&FlagRamp::AdvanceUntilFlagSet, &FlagRamp::AdvanceRampUpState,
-                                     &FlagRamp::AdvanceUntilFlagClear, &FlagRamp::AdvanceRampDownState};
+FlagRampFn gFlagRampStateFuncTable[4] = {&FlagRamp::AdvanceUntilFlagSet, &FlagRamp::AdvanceRampUpState,
+                                         &FlagRamp::AdvanceUntilFlagClear, &FlagRamp::AdvanceRampDownState};
 
 Process *CreateFlagRamp() {
     return new FlagRamp();
@@ -123,13 +123,13 @@ void FlagRamp::AdvanceRampDownState() {
 
 void FlagRamp::SetState(s32 state) {
     mState = state;
-    mStateFunc = data_ov099_02186634[state];
+    mStateFunc = gFlagRampStateFuncTable[state];
     mEnterPending = 1;
 }
 
 void FlagRamp::AdvanceState() {
     if (mEnterPending != 0) {
-        (this->*data_ov099_02186614[mState])();
+        (this->*gFlagRampHandlersByState[mState])();
         mEnterPending = 0;
     }
     (this->*mStateFunc)();

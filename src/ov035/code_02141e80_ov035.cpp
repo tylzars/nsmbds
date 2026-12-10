@@ -17,10 +17,11 @@
 inline Vector::Vector() {}
 
 ProcessKindRecord gBombMenboRecord = {{CreateBombMenbo, 0x51, 0x66}, LoadBombMenboFiles};
-const ColliderParams data_ov035_02143a1c = {0, 0x6000, 0xa000, 0x6000, 5, 0, 0x93, -2, 0, ResolveEnemyOrPlayerContact};
+const ColliderParams gBombMenboColliderParams = {0, 0x6000, 0xa000, 0x6000, 5,
+                                                 0, 0x93,   -2,     0,      ResolveEnemyOrPlayerContact};
 const s32 data_ov035_02143a00[2] = {0x4000, -0x4000};
 const s32 data_ov035_02143a08[2] = {0x6000, -0x6000};
-const TileBoundsRecord data_ov035_02143a10 = {0, 0x14000, 0x8000};
+const TileBoundsRecord gBombMenboBoundsRecord = {0, 0x14000, 0x8000};
 
 Process *CreateBombMenbo(void) {
     return new BombMenbo;
@@ -62,12 +63,12 @@ s32 BombMenbo::TryInitOnCreate() {
     mFacing = GetNearestHorizontalSignBit(this, &mPos);
     mRotation.mAngleY = gFacingAngleY[mFacing];
     mPos.y = gSurfaceHeights[gCurrentSlot];
-    mCollider.SetupCollider(this, &data_ov035_02143a1c, 0);
+    mCollider.SetupCollider(this, &gBombMenboColliderParams, 0);
     mCollider.AddToColliderList();
     mCenterOffset.x = 0;
     mCenterOffset.y = 0x8000;
     mCenterOffset.z = 0;
-    mMainTileContact.SetBoundsFromObject(this, NULL, NULL, &data_ov035_02143a10, NULL);
+    mMainTileContact.SetBoundsFromObject(this, NULL, NULL, &gBombMenboBoundsRecord, NULL);
     mStompSoundId = 0x6f;
     mUnk_4b4 = 0;
     if ((mCreationParam & 1) != 0) {

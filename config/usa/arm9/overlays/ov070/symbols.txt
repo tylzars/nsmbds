@@ -49,7 +49,7 @@ _ZN11KeronpaBody30TryCreateModelsOrLocateTextureEv kind:function(arm,size=0x8c) 
 _Z20LoadKeronpaBodyFilesv kind:function(arm,size=0x34) addr:0x021773cc
 _Z17CreateKeronpaBodyv kind:function(arm,size=0x44) addr:0x02177400
 gKeronpaColliderParams kind:data(word[7]) addr:0x02177444
-data_ov070_02177460 kind:data(any) addr:0x02177460
+gKeronpaBodyColliderParams kind:data(any) addr:0x02177460
 @3508 kind:data(any) addr:0x02177480 local
 gKeronpaCreatorRecord kind:data(any) addr:0x02177488 ambiguous
 @3371 kind:data(any) addr:0x021775a8 local

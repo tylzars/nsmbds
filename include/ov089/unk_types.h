@@ -132,7 +132,7 @@ public:
 };
 
 extern BoundsRecord gWCannonBoundsRecord;
-extern const s16 data_ov089_0217f938[2];
+extern const s16 gWCannonFinalNodeAngleXTable[2];
 extern const ColliderParams gWCannonColliderParams;
 extern WCannonFn gWCannonNodeAngleToLimitFuncEntry;
 extern WCannonFn gWCannonDefaultFuncEntry;

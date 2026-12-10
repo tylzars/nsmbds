@@ -14,7 +14,7 @@ inline BOOL GrowingBlock::func_ov111_0218a1b4_inline(GrowingBlockFn *funcEntry) 
 }
 
 GrowingBlockFn gGrowingBlockUntilBumpFuncEntry = &GrowingBlock::AdvanceUntilBump;
-GrowingBlockFn data_ov111_0218a770 = &GrowingBlock::AdvanceBumpUp;
+GrowingBlockFn gGrowingBlockHandler = &GrowingBlock::AdvanceBumpUp;
 GrowingBlockFn gGrowingBlockHoldFuncEntry = &GrowingBlock::AdvanceHoldThenShrink;
 
 Process *CreateGrowingBlock(void) {
@@ -36,7 +36,7 @@ BOOL GrowingBlock::SetCurrentFunc(GrowingBlockFn *newFuncEntry) {
 
 void GrowingBlock::AdvanceCurrentFuncOrDefault() {
     if (mCurrentFuncEntry == NULL) {
-        SetCurrentFunc(&data_ov111_0218a770);
+        SetCurrentFunc(&gGrowingBlockHandler);
     }
     (this->*(*mCurrentFuncEntry))();
 }
@@ -57,7 +57,7 @@ BOOL GrowingBlock::StartBumpUpIfBumped() {
             if (mTimer == 0) {
                 mUnk_4c0 = mScale.y & -0x1000;
             }
-            SetCurrentFunc(&data_ov111_0218a770);
+            SetCurrentFunc(&gGrowingBlockHandler);
         }
         StartSoundId(SE_PLY_HIT_BLOCK, &mPos);
     }

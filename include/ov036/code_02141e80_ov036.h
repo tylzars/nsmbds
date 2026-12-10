@@ -80,6 +80,6 @@ extern DonketuFn data_ov036_021438c8;
 extern DonketuFn data_ov036_021438d0;
 extern DonketuFn gDonketuAccelerateInFacingFuncEntry;
 extern DonketuFn gDonketuJumpUntilGroundFuncEntry;
-extern DonketuFn data_ov036_021438e8;
+extern DonketuFn gDonketuHandler;
 
 extern ProcessKindRecord gDonketuRecord;

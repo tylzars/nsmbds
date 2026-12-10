@@ -128,7 +128,7 @@ void RefreshTouchState(void);
 void ClearTouchState(void);
 void UnlinkAndFreeEmitterEntry(EmitterEntryTable *table, EmitterEntry *entry);
 void LinkEmitterEntry(EmitterEntryTable *table, EmitterEntry *entry);
-s32 AddEmitterEntry(EmitterEntryTable *emitterEntryTable, u32 emitterIndex, s32 *c, const s16 *d, const s32 *e,
+s32 AddEmitterEntry(EmitterEntryTable *emitterEntryTable, u32 emitterIndex, s32 *position, const s16 *d, const s32 *e,
                     const s16 *f, EmitterKeeper *emitterKeeper);
 EmitterEntry *FindEmitterEntry(EmitterEntryTable *table, u32 handle);
 void RemoveAllEmitterEntries(EmitterEntryTable *table);

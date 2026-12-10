@@ -128,7 +128,7 @@ extern const s32 data_ov068_0217901c[4];
 extern const u8 data_ov068_02178fdc[4];
 extern const u8 data_ov068_02178fd4[4];
 extern const u8 data_ov068_02178fd0[4];
-extern const ColliderParams data_ov068_0217906c;
+extern const ColliderParams gTogeMetBodyColliderParams;
 extern const TileBoundsRecord gTogeMetBodyZeroBoundsRecord;
 
 class Bilikyu;

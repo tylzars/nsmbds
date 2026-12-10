@@ -790,7 +790,7 @@ s32 Battan::TryInitOnCreate() {
         mDrawOffset.mX = 0;
         mDrawOffset.mY = 0;
     }
-    mCollider.SetupCollider(this, &data_ov034_02144fe0, 0);
+    mCollider.SetupCollider(this, &gBattanColliderParams, 0);
     mCollider.mParams.mOffsetX = mUprightCollider[0];
     mCollider.mParams.mOffsetY = mUprightCollider[1];
     mCollider.mParams.mHalfWidth = mUprightCollider[2];
@@ -867,6 +867,6 @@ const s32 gBattanVelocityByFacing[2] = {0x400, -0x400};
 const s32 gBattanFastVelocityByFacing[2] = {0x1000, -0x1000};
 const TileBoundsRecord gBattanTopBounds = {0, 0, 0};
 const TileBoundsRecord gBattanSideBounds = {0, 0x10000, 0x18000};
-const ColliderParams data_ov034_02144fe0 = {0, 0, 0, 0, 4, 0, 0x93, 0, 0, RecordPlayerContact};
+const ColliderParams gBattanColliderParams = {0, 0, 0, 0, 4, 0, 0x93, 0, 0, RecordPlayerContact};
 
 ProcessKindRecord gBattanRecord = {{CreateBattan, 0x49, 0x55}, LoadBattanFiles};

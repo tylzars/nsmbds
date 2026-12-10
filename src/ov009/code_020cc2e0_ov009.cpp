@@ -3770,8 +3770,8 @@ void ViewOscillation::Advance() {
         mAmplitudePerFrame = 0;
         mAnglePerFrame = 0;
     }
-    s16 a = mAngle;
-    u16 b = a;
+    s16 angle = mAngle;
+    u16 b = angle;
     mHeightOffset = (mAmplitude * data_02080304[(b >> 4) * 2 + 1]) >> 12;
     cameraObject->mVelocity =
         Vector(gViewLeft[0] & -0x1000, -((gViewTop[0] & -0x1000) + gViewHeight[0] + mHeightOffset), 0);

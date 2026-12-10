@@ -161,8 +161,8 @@ typedef struct Unk020fb410 {
 } Unk020fb410;
 extern const Unk020fb410 gFigureShownFrameLimits;
 extern OamSourceEntry *data_ov128_02104348[];
-extern OamSourceEntry *data_ov128_02101360[];
-extern OamSourceEntry *data_ov128_02101564;
+extern OamSourceEntry *gPieceZoneSceneOamEntryTable[];
+extern OamSourceEntry *gPieceZoneSceneOamEntry;
 extern const s32 gZoneActorX[];
 extern const s32 gZoneActorY[];
 extern const s32 gEntranceActorX[];
@@ -200,9 +200,9 @@ void StartSound2(s32 soundId);
 s32 StartOrRenewEntryIdAndSetupTracks(s32 entryId, s32 archiveIndex, s32 c, s32 flags, s32 volume, s32 pitch, s32 pan,
                                       s16 frameCount);
 
-extern OamSourceEntry *data_ov128_02100e44[];
+extern OamSourceEntry *gValueTableSceneOamEntryTable[];
 
-extern OamSourceEntry data_ov128_02101214[];
+extern OamSourceEntry gValueTableSceneScaledOamEntries[];
 
 extern s32 gScaleCycleRemaining;
 
@@ -771,9 +771,9 @@ extern s32 gSideSwapBlocked;
 
 extern const u16 gDrawingBgColors[];
 
-extern OamSourceEntry *data_ov128_02101544;
+extern OamSourceEntry *gRibbonSceneOamEntry;
 
-extern OamSourceEntry *data_ov128_0210152c[];
+extern OamSourceEntry *gRibbonSceneOamEntryTable[];
 
 extern const s32 gRemovalTimerLength;
 
@@ -799,7 +799,7 @@ extern u16 gPieceImageIndices[];
 extern s32 gPiecesPerKind;
 extern s32 gKindCount;
 extern void *gPieceImages[];
-extern OamSourceEntry *data_ov128_021012c4;
+extern OamSourceEntry *gPieceSceneOamEntry;
 extern OamSourceEntry *data_ov128_02104358;
 extern const s32 gRockerX[];
 
@@ -1219,7 +1219,7 @@ void ShowIndicator();
 void HideIndicator();
 void ResetCharactersAndSpeeds(s32 startCount, s32 startTableIndex);
 void ClearScoreAndStartFloaters(void *a, s32 layoutIndex);
-extern OamSourceEntry *data_ov128_02101508;
+extern OamSourceEntry *gJumpSceneOamEntry;
 
 extern DropBinSceneVoidNoArgFn gGameStateAdvanceFuncs[];
 extern DropBinSceneIndexFn gBinStateAdvanceFuncs[];

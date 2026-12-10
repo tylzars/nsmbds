@@ -308,8 +308,8 @@ void UnkStruct_0217b728::ReactToBlueShellSlide() {
 }
 
 void ReactiveObject::CreateCoinAtOffsetX(u8 b) {
-    Vector *v3 = &mPos;
-    Vector v1 = *v3;
+    Vector *pos = &mPos;
+    Vector v1 = *pos;
     v1.x = v1.x - 0x8000;
     u32 v2;
     if (mKindNumber == 99 || mKindNumber == PROCESS_KIND_SMALL_PAKKUN) {

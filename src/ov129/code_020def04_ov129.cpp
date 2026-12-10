@@ -271,7 +271,7 @@ void MultiRingPieceScene::ResetForStartCode(s32 restartArg) {
     mFirstPieceSequence.SetupFromTable(&data_ov129_02120d10, 1, 1, 1, 1);
     mFirstPieceSequence.mIsRunning = 0;
     mFirstPieceSequence.mScreenGap = GetScreenGap();
-    mSecondPieceSequence.SetupFromTable(&data_ov129_02120d08, 1, 1, 1, 1);
+    mSecondPieceSequence.SetupFromTable(&gMultiRingPieceSceneSequenceTable, 1, 1, 1, 1);
     mSecondPieceSequence.mIsRunning = 0;
     mSecondPieceSequence.mScreenGap = GetScreenGap();
     mFirstPieceSequence.TryStartImage(3);

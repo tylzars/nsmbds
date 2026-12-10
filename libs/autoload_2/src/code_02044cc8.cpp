@@ -102,7 +102,7 @@ void SwapCurrentHeapOnThreadSwitch(void *stoppingThread, void *startingThread) {
 }
 
 void SetThreadHeap(void *thread, void *heap) {
-    if (thread == data_020942b4.mUnk_04) {
+    if (thread == gOSThreadInfo.mUnk_04) {
         SetCurrentHeap((Heap *) heap);
     } else {
         OS_SetThreadParameter((OSThread *) thread, (u32) heap);

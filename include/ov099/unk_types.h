@@ -85,5 +85,5 @@ public:
     /* 40e */ u8 pad_40e[2];
 };
 
-extern FlagRampFn data_ov099_02186614[4];
-extern FlagRampFn data_ov099_02186634[4];
+extern FlagRampFn gFlagRampHandlersByState[4];
+extern FlagRampFn gFlagRampStateFuncTable[4];

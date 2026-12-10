@@ -18,8 +18,8 @@ const s32 gVPakkunMoveVelocities[2] = {0x1000, -0x1000};
 const s16 gVPakkunTimerFrameCounts[2] = {0x30, 0x60};
 ProcessKindRecord data_ov032_021439e0 = {{CreateVPakkun, 0x19, 0x21}, LoadVPakkunFiles};
 const s16 data_ov032_02143850[2] = {0x600, -0x600};
-const s16 data_ov032_02143858[4] = {0, -0x8000, -0x4000, 0x4000};
-const Vec3 data_ov032_02143870 = {0, 0xc000, 0};
+const s16 gVPakkunAngleZByKindIndex[4] = {0, -0x8000, -0x4000, 0x4000};
+const Vec3 gVPakkunLocalPoint = {0, 0xc000, 0};
 const s32 gVPakkunAnimationIndices[2] = {1, 3};
 const s32 data_ov032_0214387c[4] = {0, 0, 0x28000, -0x28000};
 const s32 data_ov032_0214388c[4] = {0x20000, -0x30000, -0x8000, -0x8000};
@@ -100,9 +100,9 @@ void VPakkun::RefreshFacingAndYaw() {
 }
 
 BOOL VPakkun::AdvanceRotateToFacing() {
-    u8 v1 = mKindIndex;
+    u8 kindIndex = mKindIndex;
     u8 angleIndex = mTargetFacing;
-    if ((u8) (v1 + 0xff) <= 1) {
+    if ((u8) (kindIndex + 0xff) <= 1) {
         angleIndex = (angleIndex ^ 1) & 0xff;
     }
     s16 targetAngle = data_ov032_02143854[angleIndex];
@@ -141,7 +141,7 @@ void VPakkun::AddProjectile() {
 void VPakkun::RefreshNodeOffsetPositions() {
     MtxFx43 nodeMatrix;
     mVPakkunNsbmdAndNsbca.TryGetNodeMatrix(6, &nodeMatrix);
-    Vec3 localPoint = data_ov032_02143870;
+    Vec3 localPoint = gVPakkunLocalPoint;
     MTX_MultVec43(&localPoint, &nodeMatrix, &mProjectilePos);
     localPoint.y = 0x6000;
     localPoint.x = 0;
@@ -198,9 +198,9 @@ BOOL VPakkun::AdvanceForwardMoveAndAnimation(s32 funcArgument) {
     PlaneVector v1;
     if (mCurrentFuncStep == 0) {
         mVPakkunNsbmdAndNsbca.StartAnimation(gVPakkunAnimationIndices[mVariant], 0x40000000, 0x1000, 0);
-        u8 v2 = mKindIndex;
-        if ((v2 & 2) != 0) {
-            mVelocity.x = gVPakkunMoveVelocities[v2 & 1];
+        u8 kindIndex = mKindIndex;
+        if ((kindIndex & 2) != 0) {
+            mVelocity.x = gVPakkunMoveVelocities[kindIndex & 1];
             mVelocity.y = 0;
             mVelocity.z = 0;
             mTargetVelocity.x = gVPakkunMoveVelocities[mKindIndex & 1];
@@ -208,7 +208,7 @@ BOOL VPakkun::AdvanceForwardMoveAndAnimation(s32 funcArgument) {
             mTargetVelocity.z = 0;
         } else {
             mVelocity.x = 0;
-            mVelocity.y = gVPakkunMoveVelocities[v2 & 1];
+            mVelocity.y = gVPakkunMoveVelocities[kindIndex & 1];
             mVelocity.z = 0;
             s32 targetVelocityY = gVPakkunMoveVelocities[mKindIndex & 1];
             mTargetVelocity.x = 0;
@@ -331,9 +331,9 @@ BOOL VPakkun::AdvanceReverseMoveAndAnimation(s32 funcArgument) {
         mVPakkunNsbmdAndNsbca.StartAnimation(gVPakkunAnimationIndices[mVariant], 0x40000000, -0x1000, 0);
         mVPakkunNsbmdAndNsbca.mFrameIndexCounter.mFramePosition =
             (u16) (mVPakkunNsbmdAndNsbca.mFrameIndexCounter.GetFrameCount() - 1) << 12;
-        u8 v2 = mKindIndex;
-        if ((v2 & 2) != 0) {
-            mVelocity.x = -gVPakkunMoveVelocities[v2 & 1];
+        u8 kindIndex = mKindIndex;
+        if ((kindIndex & 2) != 0) {
+            mVelocity.x = -gVPakkunMoveVelocities[kindIndex & 1];
             mVelocity.y = 0;
             mVelocity.z = 0;
             mTargetVelocity.x = -gVPakkunMoveVelocities[mKindIndex & 1];
@@ -341,7 +341,7 @@ BOOL VPakkun::AdvanceReverseMoveAndAnimation(s32 funcArgument) {
             mTargetVelocity.z = 0;
         } else {
             mVelocity.x = 0;
-            mVelocity.y = -gVPakkunMoveVelocities[v2 & 1];
+            mVelocity.y = -gVPakkunMoveVelocities[kindIndex & 1];
             mVelocity.z = 0;
             s32 targetVelocityY = -gVPakkunMoveVelocities[mKindIndex & 1];
             mTargetVelocity.x = 0;
@@ -434,7 +434,7 @@ s32 VPakkun::TryInitOnCreate() {
     mSecondCollider.mParams.mOffsetY = gVPakkunColliderParams.mOffsetY + data_ov032_021438bc[colliderTableIndex];
     mSecondCollider.AddToColliderList();
     RefreshFacingAndYaw();
-    mRotation.mAngleZ = data_ov032_02143858[mKindIndex];
+    mRotation.mAngleZ = gVPakkunAngleZByKindIndex[mKindIndex];
     mVerticalAcceleration = 0;
     SetCurrentFunc(&VPakkun::AdvanceHoldThenForwardMove, 0);
     mPendingReactions = mPendingReactions & ~6;

@@ -186,7 +186,7 @@ s32 Togepuku::TryInitOnCreate() {
     mCenterOffset.x = 0;
     mCenterOffset.y = 0;
     mCenterOffset.z = 0;
-    mCollider.SetupCollider(this, &data_ov058_02173638, 0);
+    mCollider.SetupCollider(this, &gTogepukuColliderParams, 0);
     mCollider.AddToColliderList();
     mUnk_4b6 = 0;
     mUnk_4b5 = 0;
@@ -211,7 +211,8 @@ void Togepuku::AddRippleEmittersSoundOnCrossing() {
 }
 
 const s32 data_ov058_02173630[2] = {0x2800, -0x2800};
-const ColliderParams data_ov058_02173638 = {0, 0, 0x10000, 0x10000, 5, 0, 0x93, 0xfffe, 0, ResolveEnemyOrPlayerContact};
+const ColliderParams gTogepukuColliderParams = {0, 0,    0x10000, 0x10000, 5,
+                                                0, 0x93, 0xfffe,  0,       ResolveEnemyOrPlayerContact};
 
 BOOL Togepuku::AdvanceNormalState() {
     AdvanceCurrentFunc();

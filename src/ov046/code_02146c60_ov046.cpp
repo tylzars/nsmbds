@@ -32,7 +32,7 @@ BakubakuFn gBakubakuTowardNearestFuncEntry = &Bakubaku::AdvanceTowardNearestUnti
 const s32 data_ov046_02148414[2] = {0x800, -0x800};
 const s32 data_ov046_0214840c[2] = {0x800, -0x800};
 BakubakuFn gBakubakuSuckThenBiteFuncEntry = &Bakubaku::AdvanceSuckThenBite;
-const s16 data_ov046_021483f8[2] = {0x4000, -0x4000};
+const s16 gBakubakuAngleYTable[2] = {0x4000, -0x4000};
 BakubakuFn gBakubakuTowardOffsetFuncEntry = &Bakubaku::AdvanceTowardOffsetUntilTimerEnds;
 
 const s16 data_ov046_021483f4[2] = {0x200, -0x200};
@@ -213,7 +213,7 @@ BOOL Bakubaku::AdvancePatrolDirection() {
 
 BOOL Bakubaku::AdvanceRotateYawIfFlipped() {
     if (mIsRotatingYaw != 0) {
-        if (AdvanceRotationToLimit(data_ov046_021483f8, data_ov046_021483f4)) {
+        if (AdvanceRotationToLimit(gBakubakuAngleYTable, data_ov046_021483f4)) {
             mIsRotatingYaw = 0;
         }
         if (mIsRotatingYaw == 0) {
@@ -607,7 +607,7 @@ BOOL Bakubaku::TryInitOnCreate() {
     mVelocity.x = data_ov046_0214840c[mFacing];
     mVelocity.y = 0;
     mVelocity.z = 0;
-    mRotation.mAngleY = data_ov046_021483f8[mFacing];
+    mRotation.mAngleY = gBakubakuAngleYTable[mFacing];
     mCenterOffset.x = 0;
     mCenterOffset.y = 0x6000;
     mCenterOffset.z = 0;

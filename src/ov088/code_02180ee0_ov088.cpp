@@ -319,9 +319,9 @@ BOOL WNegi::AdvanceNormalState() {
     mFullWidthBounds.RefreshBounds();
     mLeftBounds.RefreshBounds();
     mRightBounds.RefreshBounds();
-    u8 *p = mIsSlotCarried;
-    p[0] = 0;
-    p[1] = 0;
+    u8 *isSlotCarried = mIsSlotCarried;
+    isSlotCarried[0] = 0;
+    isSlotCarried[1] = 0;
     mPrevPos.x = mPos.x;
     mPrevPos.y = mPos.y;
     mPrevPos.z = mPos.z;

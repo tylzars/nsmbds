@@ -264,9 +264,9 @@ void Kuribo::StartSquashAndRepelPlayerUp(SlotPlayer *player, s32 isSmallJump) {
         }
     }
     player->mMoveSpeed = 0;
-    s32 *q = (s32 *) &player->mVelocity;
-    s32 v = q[3];
-    s32 w = q[2];
+    s32 *velocity = (s32 *) &player->mVelocity;
+    s32 v = velocity[3];
+    s32 w = velocity[2];
     player->mVelocity.x = 0;
     player->mVelocity.y = w;
     player->mVelocity.z = v;
@@ -364,20 +364,20 @@ void Kuribo::ResolveBoundsContacts() {
                 AddScoreAtOffsetUnlessTwoSlots(6, 0, 0x48000, mOwnerSlot);
                 DisableContacts();
             } else {
-                Vector *s = &groupOneRider->mPos;
-                riderPosition.x = s->x;
-                riderPosition.y = s->y;
-                riderPosition.z = s->z;
+                Vector *pos = &groupOneRider->mPos;
+                riderPosition.x = pos->x;
+                riderPosition.y = pos->y;
+                riderPosition.z = pos->z;
                 s32 t = 0x4000;
                 if (riderPosition.x < mPos.x) {
                     t = -t;
                 }
-                s32 *q = (s32 *) &groupOneRider->mVelocity;
-                q[1] = t;
+                s32 *velocity = (s32 *) &groupOneRider->mVelocity;
+                velocity[1] = t;
                 groupOneRider->mMoveSpeed = t;
-                s32 x2 = q[3];
-                s32 x1 = q[2];
-                s32 x0 = q[1];
+                s32 x2 = velocity[3];
+                s32 x1 = velocity[2];
+                s32 x0 = velocity[1];
                 groupOneRider->mVelocity.x = x0;
                 groupOneRider->mVelocity.y = x1;
                 groupOneRider->mVelocity.z = x2;
@@ -390,10 +390,10 @@ void Kuribo::ResolveBoundsContacts() {
                 KuriboFn t2 = func_ov014_0212f900_inline8();
                 if (!func_ov014_02132264_inline(&mCurrentFunc, &t2)) {
                     if ((groupOneRider->mUnk_778 & PLAYER_FLAG_GROUND_POUND_DIVE) != 0) {
-                        Vector *s = &groupOneRider->mPos;
-                        riderPosition.x = s->x;
-                        riderPosition.y = s->y;
-                        riderPosition.z = s->z;
+                        Vector *pos = &groupOneRider->mPos;
+                        riderPosition.x = pos->x;
+                        riderPosition.y = pos->y;
+                        riderPosition.z = pos->z;
                         {
                             Vector w(riderPosition.x, riderPosition.y, riderPosition.z + 0x40000);
                             CreateEmitterAt(0xe2, &w);
@@ -412,10 +412,10 @@ void Kuribo::ResolveBoundsContacts() {
             if (!func_ov014_02132264_inline(&mCurrentFunc, &t3)) {
                 KuriboFn t4 = func_ov014_0212f900_inline10();
                 if (!func_ov014_02132264_inline(&mCurrentFunc, &t4)) {
-                    Vector *s = &groupOneRider->mPos;
-                    riderPosition.x = s->x;
-                    riderPosition.y = s->y;
-                    riderPosition.z = s->z;
+                    Vector *pos = &groupOneRider->mPos;
+                    riderPosition.x = pos->x;
+                    riderPosition.y = pos->y;
+                    riderPosition.z = pos->z;
                     StartFlash();
                     mStomperPosY = riderPosition.y;
                     mStomperSlot = groupOneRider->mOwnerSlot;
@@ -540,8 +540,8 @@ void Kuribo::ResolveContactWithPlayer(Collider *a, ReactiveObject *reactiveObjec
         if (mKnockBackTimer == 0) {
             ((SlotPlayer *) reactiveObject)->KnockBackOrNudgeLight(&knockBackVector);
             mKnockBackTimer = 0x10;
-            Vector *s = &reactiveObject->mPos;
-            Vector emitterPos = *s;
+            Vector *pos = &reactiveObject->mPos;
+            Vector emitterPos = *pos;
             emitterPos.x += gKuriboContactEmitterOffsetX[nearestHorizontalSignBit];
             emitterPos.y += 0x8000;
             emitterPos.z = 0x200000;
@@ -1112,11 +1112,11 @@ BOOL Kuribo::AdvanceHurtCarryPlayer(s32 a) {
         RefreshTileContactsClearVelocityY();
         SlotPlayer *slotPlayer = GetObjectBySlot(mStomperSlot);
         Vector w;
-        Vector *q = &slotPlayer->mPos;
-        s32 x = q->x;
+        Vector *pos = &slotPlayer->mPos;
+        s32 x = pos->x;
         w.x = x;
-        w.y = q->y;
-        s32 z = q->z;
+        w.y = pos->y;
+        s32 z = pos->z;
         w.z = z;
         s32 anchorY = mBoundsAnchorPos.y;
         w.y = anchorY;
@@ -1139,17 +1139,17 @@ BOOL Kuribo::AdvanceHurtThrowPlayerAway(s32 a) {
         mThrownPlayerSlot = mStomperSlot;
         slotPlayer->EnterDefaultAction();
         Vector v;
-        Vector *w = &slotPlayer->mPos;
-        v.x = w->x;
-        v.y = w->y;
-        v.z = w->z;
-        Vector *q = &slotPlayer->mVelocity;
+        Vector *pos = &slotPlayer->mPos;
+        v.x = pos->x;
+        v.y = pos->y;
+        v.z = pos->z;
+        Vector *velocity = &slotPlayer->mVelocity;
         s32 horizontalSpeed = v.x < mPos.x ? -0x6000 : 0x6000;
-        q->x = horizontalSpeed;
+        velocity->x = horizontalSpeed;
         slotPlayer->mMoveSpeed = horizontalSpeed;
-        s32 z = q->z;
-        s32 y = q->y;
-        s32 x = q->x;
+        s32 z = velocity->z;
+        s32 y = velocity->y;
+        s32 x = velocity->x;
         slotPlayer->mVelocity.x = x;
         slotPlayer->mVelocity.y = y;
         slotPlayer->mVelocity.z = z;
@@ -1269,9 +1269,9 @@ BOOL Kuribo::AdvanceDefeatCarryPlayer(s32 a) {
     } else if (step != -1) {
         if (mDefeatWithoutPlayer == 0) {
             SlotPlayer *slotPlayer = GetObjectBySlot(mStomperSlot);
-            Vector *w = &slotPlayer->mPos;
-            s32 z = w->z;
-            s32 x = w->x;
+            Vector *pos = &slotPlayer->mPos;
+            s32 z = pos->z;
+            s32 x = pos->x;
             s32 y = mBoundsAnchorPos.y;
             slotPlayer->mPos.x = x;
             slotPlayer->mPos.y = y;
@@ -1342,12 +1342,12 @@ BOOL Kuribo::AdvanceDefeatFog(s32 a) {
             GetObjectBySlot(data_ov000_020ca298)->mStompChainCount = 0;
         }
     } else if (step != -1) {
-        Vector v = mPos;
-        v.y += 0x10000;
+        Vector pos = mPos;
+        pos.y += 0x10000;
         mFirstDefeatEmitterEntry =
-            KeepOrCreateSecondEmitterEntry(mFirstDefeatEmitterEntry, 6, v, NULL, NULL, NULL, GetEmitterKeeper());
+            KeepOrCreateSecondEmitterEntry(mFirstDefeatEmitterEntry, 6, pos, NULL, NULL, NULL, GetEmitterKeeper());
         mSecondDefeatEmitterEntry =
-            KeepOrCreateSecondEmitterEntry(mSecondDefeatEmitterEntry, 7, v, NULL, NULL, NULL, GetEmitterKeeper());
+            KeepOrCreateSecondEmitterEntry(mSecondDefeatEmitterEntry, 7, pos, NULL, NULL, NULL, GetEmitterKeeper());
         AdvanceFogTable();
         if (mSecondTimer == 1) {
             StartSoundId(SE_EMY_BIG_KURIBO_DESITION, &mPos);
@@ -1373,19 +1373,19 @@ BOOL Kuribo::AdvanceDefeatFinish(s32 a) {
     s32 step = mCurrentFuncStep;
     if (step == 0) {
         mCurrentFuncStep = step + 1;
-        Vector v = mPos;
-        v.y += 0x40000;
-        CreateWithStartValues(PROCESS_KIND_KOOPA_KEY, 0, &v, NULL, NULL, NULL);
+        Vector pos = mPos;
+        pos.y += 0x40000;
+        CreateWithStartValues(PROCESS_KIND_KOOPA_KEY, 0, &pos, NULL, NULL, NULL);
         gViewScrollMode = 0;
         mUnk_760 |= 8;
-        v.y = mPos.y;
-        v.y += 0x10000;
-        CreateSecondEmitterAt(0, v);
-        CreateSecondEmitterAt(1, v);
-        CreateSecondEmitterAt(2, v);
-        CreateSecondEmitterAt(3, v);
-        CreateSecondEmitterAt(4, v);
-        CreateSecondEmitterAt(5, v);
+        pos.y = mPos.y;
+        pos.y += 0x10000;
+        CreateSecondEmitterAt(0, pos);
+        CreateSecondEmitterAt(1, pos);
+        CreateSecondEmitterAt(2, pos);
+        CreateSecondEmitterAt(3, pos);
+        CreateSecondEmitterAt(4, pos);
+        CreateSecondEmitterAt(5, pos);
         RequestEndAndAdjustEntry(1);
     }
     return TRUE;
@@ -1490,8 +1490,8 @@ BOOL Kuribo::AdvanceNormalState() {
     RefreshColliderBounds();
     if (mAimPosShared != 0) {
         {
-            Vector v = mAimNodePos;
-            SetAimPosFromVector(&v);
+            Vector aimNodePos = mAimNodePos;
+            SetAimPosFromVector(&aimNodePos);
         }
         SetAimRequested(1);
     }

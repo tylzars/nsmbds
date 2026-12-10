@@ -31,7 +31,7 @@ data_ov026_0213d780 kind:data(any) addr:0x0213d780
 data_ov026_0213d784 kind:data(any) addr:0x0213d784
 data_ov026_0213d788 kind:data(any) addr:0x0213d788
 data_ov026_0213d794 kind:data(any) addr:0x0213d794
-data_ov026_0213d7a0 kind:data(any) addr:0x0213d7a0
+gHanabiColliderParams kind:data(any) addr:0x0213d7a0
 @3489 kind:data(any) addr:0x0213d7c0 local
 @3635 kind:data(any) addr:0x0213d7c8 local
 @3673 kind:data(any) addr:0x0213d7d0 local

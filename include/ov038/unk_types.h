@@ -68,11 +68,11 @@ public:
     /* 403 */ s8 mCurrentFuncStep;
 };
 
-extern const s16 data_ov038_021432cc[];
+extern const s16 gCrowAngleYByFacing[];
 extern const s32 data_ov038_021432d0[];
 extern const s32 data_ov038_021432d8[];
 extern const s32 data_ov038_021432e0[];
 extern const s16 data_ov038_021432e8[];
 extern const s16 data_ov038_021432f8[];
 extern const s16 data_ov038_02143308[];
-extern const ColliderParams data_ov038_02143318;
+extern const ColliderParams gCrowColliderParams;

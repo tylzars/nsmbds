@@ -85,7 +85,7 @@ gCurveLengthDownPerCall kind:data(any) addr:0x0217d28c
 gLengthAccelPerCall kind:data(any) addr:0x0217d294
 data_ov080_0217d29c kind:data(any) addr:0x0217d29c
 data_ov080_0217d2a8 kind:data(any) addr:0x0217d2a8
-data_ov080_0217d2b4 kind:data(word[7]) addr:0x0217d2b4
+gGasagosoColliderParams kind:data(word[7]) addr:0x0217d2b4
 gGasagosoCreatorSecondChildY kind:data(any) addr:0x0217d2d0
 gGasagosoCreatorFirstChildY kind:data(any) addr:0x0217d2e0
 gGasagosoCreatorCreateTimers kind:data(word[4]) addr:0x0217d2f0
@@ -95,7 +95,7 @@ data_ov080_0217d310 kind:data(any) addr:0x0217d310
 data_ov080_0217d31c kind:data(any) addr:0x0217d31c
 data_ov080_0217d328 kind:data(any) addr:0x0217d328
 data_ov080_0217d334 kind:data(any) addr:0x0217d334
-data_ov080_0217d344 kind:data(any) addr:0x0217d344
+gGamaguchiColliderParams kind:data(any) addr:0x0217d344
 __sinit_code_021799c0_ov080.cpp kind:function(arm,size=0x1d8) addr:0x0217d360 local
 __sinit_code_0217b918_ov080.cpp kind:function(arm,size=0x24) addr:0x0217d538 local
 __sinit_code_0217bff0_ov080.cpp kind:function(arm,size=0xf0) addr:0x0217d55c local
@@ -148,7 +148,7 @@ gGasagosoCreatorInRectFuncEntry kind:bss(size=0x8) addr:0x0217db10
 data_ov080_0217db18 kind:bss addr:0x0217db18
 gGamaguchiFallFuncEntry kind:bss addr:0x0217db20
 gGamaguchiUntilWithinFuncEntry kind:bss addr:0x0217db28
-data_ov080_0217db30 kind:bss addr:0x0217db30
+gGamaguchiHandler kind:bss addr:0x0217db30
 data_ov080_0217db38 kind:bss addr:0x0217db38
 gPulseScaleYThenHopFuncEntry kind:bss addr:0x0217db40
 gGamaguchiHopWithSoundFuncEntry kind:bss(size=0x8) addr:0x0217db48

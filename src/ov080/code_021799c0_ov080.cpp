@@ -915,7 +915,7 @@ s32 Gasagoso::TryInitOnCreate() {
     mScale.x = 0x2000;
     mScale.y = 0x2000;
     mScale.z = 0x2000;
-    mCollider.SetupCollider(this, &data_ov080_0217d2b4, 0);
+    mCollider.SetupCollider(this, &gGasagosoColliderParams, 0);
     mColliderOffsetHorizontal = 0;
     mColliderOffsetVertical = MUL_FIXED12_ROUNDED(mScale.y, 0x1000);
     mColliderSizeHorizontal = MUL_FIXED12_ROUNDED(mScale.x, 0x6000);
@@ -1015,6 +1015,6 @@ void Gasagoso::NotifyBeforeDraw() {
 
 const TileBoundsRecord data_ov080_0217d29c = {0, 0, 0};
 const TileBoundsRecord data_ov080_0217d2a8 = {0, 0x10000, 0x7000};
-const ColliderParams data_ov080_0217d2b4 = {0, 0x1000, 0x6000, 0x7000, 4,
-                                            0, 0x93,   0xfffe, 0,      ResolveEnemyOrPlayerContact};
+const ColliderParams gGasagosoColliderParams = {0, 0x1000, 0x6000, 0x7000, 4,
+                                                0, 0x93,   0xfffe, 0,      ResolveEnemyOrPlayerContact};
 ProcessKindRecord gGasagosoRecord = {{CreateGasagoso, 0x75, 0x87}, LoadGasagosoFiles};

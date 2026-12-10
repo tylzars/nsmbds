@@ -15,7 +15,7 @@ inline Vector::Vector() {}
 
 ProcessKindRecord gSLogoRecord = {{CreateSLogo, 0x137, 0x12e}, LoadSLogoNsbmd};
 
-Unk020d8918Fn data_ov009_020dc188[3] = {
+Unk020d8918Fn gSLogoStateHandlerTable[3] = {
     &SLogo::StartBlendAlphaOnCreatorState,
     &SLogo::AdvanceFadeInThenSetCreatorState,
     &SLogo::NopStateHandler,
@@ -100,7 +100,7 @@ void SLogo::NopStateHandler() {}
 
 void SLogo::SetState(s32 stateNumber) {
     mStateNumber = stateNumber;
-    mStateHandler = data_ov009_020dc188[stateNumber];
+    mStateHandler = gSLogoStateHandlerTable[stateNumber];
 }
 
 BOOL LoadSLogoNsbmd(void) {

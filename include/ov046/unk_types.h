@@ -89,7 +89,7 @@ extern BakubakuFn gBakubakuSuckThenBiteFuncEntry;
 extern BakubakuFn gBakubakuTowardOffsetFuncEntry;
 
 extern const s16 data_ov046_021483f4[2];
-extern const s16 data_ov046_021483f8[2];
+extern const s16 gBakubakuAngleYTable[2];
 extern const s32 data_ov046_021483fc[2];
 extern const s32 data_ov046_02148404[2];
 extern const s32 data_ov046_0214840c[2];

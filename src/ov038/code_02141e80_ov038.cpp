@@ -83,7 +83,7 @@ BOOL Crow::func_ov038_021429cc() {
             }
             return TRUE;
         }
-        mRotation.mAngleY = data_ov038_021432cc[mFacing] + (mUnk_4d8 >> 12);
+        mRotation.mAngleY = gCrowAngleYByFacing[mFacing] + (mUnk_4d8 >> 12);
         if (mRotation.mAngleZ != -0x4000) {
             if (ApproachTargetAngleByDivisor(&mRotation.mAngleZ, -0x4000, 0x40, 0x200, 0x40) == 0) {
                 mRotation.mAngleZ = -0x4000;
@@ -141,7 +141,7 @@ BOOL Crow::AdvanceDiveState() {
     return TRUE;
 }
 
-const s16 data_ov038_021432cc[2] = {0x3000, -0x3000};
+const s16 gCrowAngleYByFacing[2] = {0x3000, -0x3000};
 const s16 data_ov038_021432f8[8] = {0x100, 0xc0, 0xa0, 0x80, 0x60, 0x50, 0x48, 0x40};
 
 BOOL Crow::func_ov038_021425b4() {
@@ -159,8 +159,8 @@ BOOL Crow::func_ov038_021425b4() {
         ApproachTargetVelocityY();
         s16 targetAngleX = ComputeAngleFromComponents(-(mVelocity.y - 0x1000), mVelocity.x * gSignByDirection[mFacing]);
         ApproachTargetAngleByDivisorNoMin(&mRotation.mAngleX, targetAngleX, 8, 0x400);
-        if (mRotation.mAngleY != data_ov038_021432cc[mFacing]) {
-            ApproachTargetAngleByDivisorNoMin(&mRotation.mAngleY, data_ov038_021432cc[mFacing], 0x10, 0x400);
+        if (mRotation.mAngleY != gCrowAngleYByFacing[mFacing]) {
+            ApproachTargetAngleByDivisorNoMin(&mRotation.mAngleY, gCrowAngleYByFacing[mFacing], 0x10, 0x400);
         }
         if (mRotation.mAngleZ != 0) {
             ApproachTargetAngleByDivisorNoMin(&mRotation.mAngleZ, 0, 0x10, 0x400);
@@ -186,7 +186,7 @@ BOOL Crow::func_ov038_02142414() {
         AdvancePosByVelocity();
         Vector *slotViewVelocity = &gSlotViewVelocity[mUnk_4e6];
         mPos.x = mPos.x + slotViewVelocity->x;
-        mRotation.mAngleY = data_ov038_021432cc[mFacing] + (mUnk_4d8 >> 12);
+        mRotation.mAngleY = gCrowAngleYByFacing[mFacing] + (mUnk_4d8 >> 12);
         if (mRotation.mAngleZ != 0) {
             ApproachTargetAngleByDivisorNoMin(&mRotation.mAngleZ, 0, 0x10, 0x400);
         }
@@ -218,12 +218,12 @@ s32 Crow::TryInitOnCreate() {
     mScale.y = 0xc00;
     mScale.z = 0xc00;
     mFacing = GetNearestHorizontalSignBit(this, &mPos);
-    mRotation.mAngleY = data_ov038_021432cc[mFacing];
+    mRotation.mAngleY = gCrowAngleYByFacing[mFacing];
     mCenterOffset.x = 0;
     mCenterOffset.y = 0;
     mCenterOffset.z = 0;
     mStompSoundId = 0x6f;
-    mUnk_4ac = data_ov038_02143318;
+    mUnk_4ac = gCrowColliderParams;
     mCollider.SetupCollider(this, &mUnk_4ac, 0);
     mCollider.AddToColliderList();
     SetCurrentFunc(&Crow::func_ov038_02142c00);
@@ -267,7 +267,7 @@ void Crow::StartDefeatedFlight(s32 horizontalVelocity, s32 verticalVelocity, s32
 }
 
 const s16 data_ov038_02143308[8] = {0x280, 0x220, 0x1f0, 0x1c8, 0x1b0, 0x1a0, 0x190, 0x182};
-const ColliderParams data_ov038_02143318 = {0, 0, 0x8000, 0x4000, 4, 0, 0x93, -2, 0, ResolveEnemyOrPlayerContact};
+const ColliderParams gCrowColliderParams = {0, 0, 0x8000, 0x4000, 4, 0, 0x93, -2, 0, ResolveEnemyOrPlayerContact};
 ProcessKindRecord gCrowRecord = {{CreateCrow, 0x94, 0xac}, LoadCrowFiles};
 
 void Crow::ReactToStomp() {

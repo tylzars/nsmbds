@@ -74,7 +74,7 @@ BOOL TryGetDownTouchIndex(u32 *outIndex) {
 BOOL TryGetChangedDownTouchIndex(u32 *outIndex) {
     u32 i;
     for (i = 0; i < 4; i++) {
-        TouchRecord *p = &gTouchRecords[(s64) i];
+        TouchRecord *touchRecord = &gTouchRecords[(s64) i];
         s32 t = gTouchRecords[i].mDown != 0 && gTouchRecords[(s64) i].mDownChanged != 0;
         if (t != 0) {
             if (outIndex != NULL) {

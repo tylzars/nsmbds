@@ -874,7 +874,7 @@ void BoardScene::StartFrontPieceFlight() {
 
 void BoardScene::StartPassTimerAndImage() {
     mPassTimer = 32;
-    mQueuePieces[mQueueFrontIndex].SetupFromTable(&data_ov129_0211eab0, 0, 1, 1, 1);
+    mQueuePieces[mQueueFrontIndex].SetupFromTable(&gBoardSceneSequenceTable, 0, 1, 1, 1);
 }
 
 void BoardScene::AdvanceQueue() {
@@ -1212,7 +1212,7 @@ void BoardScene::AdvanceElimination() {
     } else if (timerAfter == 192) {
         for (s32 i = 0; i < 5; i++) {
             if (mIsEliminatedBySlot[i] == 1) {
-                mQueuePieces[i].SetupFromTable(&data_ov129_0211eab0, 0, 1, 1, 1);
+                mQueuePieces[i].SetupFromTable(&gBoardSceneSequenceTable, 0, 1, 1, 1);
                 mQueueKinds[i] = 4;
                 StartSound2(NCS_SE_VS_REV_EXPLOSION);
                 mIsShadowShownBySlot[i] = 0;

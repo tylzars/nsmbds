@@ -139,7 +139,7 @@ BOOL WCannon::AdvanceNodeTranslateState() {
 BOOL WCannon::AdvanceRotateNodesState() {
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
-        mFinalNodeAngleX = data_ov089_0217f938[1];
+        mFinalNodeAngleX = gWCannonFinalNodeAngleXTable[1];
         mTimer = 0x10;
         mRotatedAngle = 0;
         mIsTiltEndSoundStarted = 0;
@@ -411,7 +411,7 @@ struct Init {
 
 WCannonFn gWCannonNodeTranslateFuncEntry;
 BoundsRecord gWCannonBoundsRecord = {-0xc000, 0x18000, 0xc000, -0x10000, RecordWCannonNearbyPlayer, 0, 0};
-const s16 data_ov089_0217f938[2] = {-0x1c00, 0x1c00};
+const s16 gWCannonFinalNodeAngleXTable[2] = {-0x1c00, 0x1c00};
 WCannonFn gWCannonLaunchPlayerFuncEntry;
 WCannonFn gWCannonDefaultFuncEntry;
 const ColliderParams gWCannonColliderParams = {0, -0x18000, 0x18000, 0x16000, 4, 0, 3, 0xfffe, 0, 0};

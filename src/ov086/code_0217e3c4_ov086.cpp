@@ -115,7 +115,7 @@ s32 SandTornado::TryInitOnCreate() {
     NNS_G3dMdlSetMdlPolygonID(mSandTornadoNsbmdAndNsbca.mModelResource, 1, 6);
     mSandTornadoNsbmdAndNsbca.StartAnimation(0, 0, 0x800, 0);
     mSandTornadoNsbta.StartAnimation(0, 0, 0x800, 0);
-    mCollider.SetupCollider(this, &data_ov086_0217eb40, 0);
+    mCollider.SetupCollider(this, &gSandTornadoColliderParams, 0);
     mCollider.AddToColliderList();
     return TRUE;
 }
@@ -175,4 +175,5 @@ BOOL SandTornado::AdvanceStepOnly(s32 a) {
 }
 
 ProcessKindRecord gSandTornadoRecord = {{CreateSandTornado, 0xe1, 0xbc}, LoadSandTornadoFiles};
-const ColliderParams data_ov086_0217eb40 = {0, 0x38000, 0x40000, 0x38000, 4, 0, 1, 0, 0, ResolveSandTornadoContact};
+const ColliderParams gSandTornadoColliderParams = {0, 0x38000, 0x40000, 0x38000, 4,
+                                                   0, 1,       0,       0,       ResolveSandTornadoContact};

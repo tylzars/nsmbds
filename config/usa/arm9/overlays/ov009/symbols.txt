@@ -755,11 +755,11 @@ v1$3686 kind:bss addr:0x020dbda4 local
 gStateHandlers kind:bss(size=0xf0) addr:0x020dbe4c
 gTitleFlasherStateHandlers kind:bss(size=0x20) addr:0x020dbf3c
 gTitleKoopajrStateHandlers kind:bss(size=0x40) addr:0x020dbf5c
-data_ov009_020dbf9c kind:bss(size=0x20) addr:0x020dbf9c
-data_ov009_020dbfbc kind:bss(size=0x160) addr:0x020dbfbc
-data_ov009_020dc11c kind:bss(size=0x48) addr:0x020dc11c
+gShellGreenBStateHandlerTable kind:bss(size=0x20) addr:0x020dbf9c
+gTitleCharacterStateHandlerTable kind:bss(size=0x160) addr:0x020dbfbc
+gPeachStateHandlerTable kind:bss(size=0x48) addr:0x020dc11c
 gKinoji kind:bss addr:0x020dc164
 gKinojiEntryStateHandlers kind:bss(size=0x20) addr:0x020dc168
-data_ov009_020dc188 kind:bss(size=0x18) addr:0x020dc188
+gSLogoStateHandlerTable kind:bss(size=0x18) addr:0x020dc188
 gTtlBird kind:bss addr:0x020dc1a0
 gTtlBirdEntryStateHandlers kind:bss(size=0x20) addr:0x020dc1a4

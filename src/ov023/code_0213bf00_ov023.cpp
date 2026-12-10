@@ -50,7 +50,7 @@ BOOL LoadSanboFiles() {
     return TRUE;
 }
 
-const ColliderParams data_ov023_0213eaf8 = {0, 0, 0x8000, 0x6000, 4, 0, 0x93, -0x22, 0, ResolveSegmentContact};
+const ColliderParams gSanboColliderParams = {0, 0, 0x8000, 0x6000, 4, 0, 0x93, -0x22, 0, ResolveSegmentContact};
 const s16 data_ov023_0213eb14[9][2] = {{0, 0},          {0x700, -0x700}, {0x600, -0x600},
                                        {0x500, -0x500}, {0x400, -0x400}, {0x300, -0x300},
                                        {0x200, -0x200}, {0x100, -0x100}, {0x80, -0x80}};
@@ -211,7 +211,7 @@ s32 Sanbo::TryInitOnCreate() {
         mSegmentOffsets[i].x = 0;
         mSegmentOffsets[i].y = segmentOffsetY;
         mSegmentOffsets[i].z = 0;
-        mColliderParams = data_ov023_0213eaf8;
+        mColliderParams = gSanboColliderParams;
         mColliderParams.mOffsetY = segmentOffsetY;
         mSegmentColliders[i].SetupCollider(this, &mColliderParams, 0);
         if (i == 0) {

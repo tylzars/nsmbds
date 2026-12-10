@@ -95,7 +95,7 @@ extern const s32 gMultiSeekRowExtent[];
 extern const s32 gMultiIntoBinRowY[];
 extern const s32 gMultiRiseExitRowY[];
 extern const s32 gPlayerColumnStartSpacingXByCount[];
-extern FrameSequenceTable data_ov129_02120d08;
+extern FrameSequenceTable gMultiRingPieceSceneSequenceTable;
 extern FrameSequenceTable data_ov129_02120d10;
 extern void *gNextPlayerBoxEntries[];
 extern void *gTakenCountEntries[];

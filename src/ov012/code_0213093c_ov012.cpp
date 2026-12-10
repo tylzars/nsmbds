@@ -37,7 +37,7 @@ BOOL Yajirusi::SetCurrentFunc(YajirusiFn *newFuncEntry) {
 
 void Yajirusi::AdvanceCurrentFuncOrDefault() {
     if (mCurrentFuncEntry == NULL) {
-        SetCurrentFunc(&data_ov012_02132520);
+        SetCurrentFunc(&gYajirusiHandler);
     }
     (this->*(*mCurrentFuncEntry))();
 }
@@ -75,7 +75,7 @@ s32 Yajirusi::TryInitOnCreate() {
     }
     u32 creationParam = mCreationParam;
     mUnk_4a4 = (creationParam >> 16) & 0xf;
-    mRotation.mAngleZ = data_ov012_02131f38[(creationParam >> 4) & 0xf];
+    mRotation.mAngleZ = gYajirusiAngleZTable[(creationParam >> 4) & 0xf];
     if (mUnk_4a4 == 0) {
         mPos.x += data_ov012_02131f2c[(creationParam >> 12) & 0xf];
         mPos.y += data_ov012_02131f48[(creationParam >> 8) & 0xf];
@@ -103,7 +103,7 @@ s32 Yajirusi::TryInitOnCreate() {
     }
     mAlpha = 0xff;
     mUnk_49c = 0;
-    SetCurrentFunc(&data_ov012_02132520);
+    SetCurrentFunc(&gYajirusiHandler);
     return 1;
 }
 
@@ -135,10 +135,10 @@ s32 Yajirusi::Release() {
     return 1;
 }
 
-YajirusiFn data_ov012_02132520 = &Yajirusi::func_ov012_02130d84;
+YajirusiFn gYajirusiHandler = &Yajirusi::func_ov012_02130d84;
 
 const s32 data_ov012_02131f2c[3] = {0, -0x20000, 0x20000};
-const s16 data_ov012_02131f38[8] = {0, 0x2000, 0x4000, 0x6000, -0x8000, -0x6000, -0x4000, -0x2000};
+const s16 gYajirusiAngleZTable[8] = {0, 0x2000, 0x4000, 0x6000, -0x8000, -0x6000, -0x4000, -0x2000};
 const s32 data_ov012_02131f48[4] = {0, -0x20000, -0x40000, -0x60000};
 const s32 data_ov012_02131f58[7] = {0, -0x4000, -0x8000, -0xc000, -0x10000, -0x18000, -0x1c000};
 const s32 data_ov012_02131f74[9] = {0, -0x4000, 0x4000, -0x8000, 0x8000, -0x10000, 0x10000, -0x14000, 0x14000};

@@ -165,7 +165,7 @@ public:
     /* 37c8 */ u8 mIsEliminatedByPlayer[4];
 };
 
-extern FrameSequenceTable data_ov129_0211eab0;
+extern FrameSequenceTable gBoardSceneSequenceTable;
 extern FrameSequenceTable gEliminationDropImage;
 void AddToPieceCounter(s32 kind, s32 amount);
 void StartSwitchSoundOncePerFrame(void);

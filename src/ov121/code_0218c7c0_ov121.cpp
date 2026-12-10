@@ -51,12 +51,12 @@ void IronBall::AdvanceCurrentFunc() {
 
 ProcessKindRecord gIronBallRecord = {{CreateIronBall, 0x67, 0xe0}, LoadIronBallNsbmd};
 const TileBoundsRecord data_ov121_0218dedc = {0x6002001, 0x8000, 0x17000, {0xe000}};
-const s32 data_ov121_0218defc[5] = {0x10, 0x20, 0x40, 0x60, 0x80};
+const s32 gIronBallSpeedPerCallTable[5] = {0x10, 0x20, 0x40, 0x60, 0x80};
 
 void IronBall::RefreshSpeedFromSlope() {
     s32 slopeClass = mMainTileContact.GetSlopeClass();
     u8 slopeSide = mMainTileContact.GetSlopeSide();
-    mSpeedPerCall = data_ov121_0218defc[slopeClass];
+    mSpeedPerCall = gIronBallSpeedPerCallTable[slopeClass];
     s32 tableRow = mCreationParam & 3;
     if (tableRow != 0) {
         mTargetVelocity.x = gVelocityXByIndexAndSide[tableRow][mFacing];
@@ -68,10 +68,10 @@ void IronBall::RefreshSpeedFromSlope() {
 }
 
 BOOL IronBall::func_ov121_0218cd6c() {
-    s8 v1 = mCurrentFuncStep;
-    if (v1 == 0) {
-        mCurrentFuncStep = v1 + 1;
-    } else if (v1 != -1) {
+    s8 currentFuncStep = mCurrentFuncStep;
+    if (currentFuncStep == 0) {
+        mCurrentFuncStep = currentFuncStep + 1;
+    } else if (currentFuncStep != -1) {
         if (mGroupId != 0 && mStartRequested == 0) {
             AdvanceVelocityY();
             mPos.y = mPos.y + mVelocity.y;
@@ -237,7 +237,7 @@ s32 IronBall::TryInitOnCreate() {
     mColliderY = 0xc000;
     mColliderExtentX = 0xc000;
     mColliderExtentY = 0xc000;
-    mCollider.SetupCollider(this, &data_ov121_0218df10, 0);
+    mCollider.SetupCollider(this, &gIronBallColliderParams, 0);
     mCollider.mParams.mOffsetX = mColliderX;
     mCollider.mParams.mOffsetY = mColliderY;
     mCollider.mParams.mHalfWidth = mColliderExtentX;
@@ -271,8 +271,8 @@ s32 IronBall::DrawObject() {
     WriteTranslationMatrix(&gScratchMatrix, drawPos.x, drawPos.y, drawPos.z);
     ConcatRotationsYXZ(&gScratchMatrix, drawRotation.mAngleX, drawRotation.mAngleY, drawRotation.mAngleZ);
     mIronBallNsbmd.mDrawMatrix = gScratchMatrix;
-    ModelRender *p = &mIronBallNsbmd;
-    p->DrawWithScale(&mScale);
+    ModelRender *ironBallNsbmd = &mIronBallNsbmd;
+    ironBallNsbmd->DrawWithScale(&mScale);
     return TRUE;
 }
 
@@ -287,5 +287,5 @@ s32 IronBall::ReactToHazard() {}
 const TileBoundsRecord data_ov121_0218decc = {1, -0x8000, 0x7000, {0}};
 const s16 gVelocityXByIndexAndSide[4][2] = {{0, 0}, {0x1000, -0x1000}, {0x1800, -0x1800}, {0x2000, -0x2000}};
 const TileBoundsRecord data_ov121_0218debc = {0x6002001, -0x8000, 0x7000, {0x1e000}};
-const ColliderParams data_ov121_0218df10 = {0,   0x10000, 0x10000, 0x10000, 4,
-                                            0xa, 0x93,    0,       0,       (ColliderContactFn) ResolveIronBallContact};
+const ColliderParams gIronBallColliderParams = {
+    0, 0x10000, 0x10000, 0x10000, 4, 0xa, 0x93, 0, 0, (ColliderContactFn) ResolveIronBallContact};

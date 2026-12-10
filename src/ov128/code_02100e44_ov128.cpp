@@ -37,6 +37,6 @@ OamSourceEntry data_ov128_02100f84[12] = {{0x81e040f4, 0x80}, {0x800040f4, 0x84}
                                           {0x184000, 0xb8},   {0x81f840f0, 0x75}, {0x41f84000, 0xb5},
                                           {0x81d840f0, 0x74}, {0x41d84000, 0xb4}, {0x401b00f3, 0x72},
                                           {0x1b4003, 0xb2},   {0x41fb4003, 0xb0}, {0x41db4003, 0xffff00b0}};
-OamSourceEntry *data_ov128_02100e44[8] = {data_ov128_021010f4, data_ov128_02101184, data_ov128_02100fe4,
-                                          data_ov128_0210106c, data_ov128_02100f84, data_ov128_02100ec4,
-                                          data_ov128_02100e64, data_ov128_02100f24};
+OamSourceEntry *gValueTableSceneOamEntryTable[8] = {data_ov128_021010f4, data_ov128_02101184, data_ov128_02100fe4,
+                                                    data_ov128_0210106c, data_ov128_02100f84, data_ov128_02100ec4,
+                                                    data_ov128_02100e64, data_ov128_02100f24};

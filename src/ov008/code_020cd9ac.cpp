@@ -1870,9 +1870,9 @@ void WorldMapScene::AdvanceMapState() {
         }
         CopyGameStateToSaved();
         gCourseNodeBits = gCurrentNodes[gSaveCache.mCourseIndex].mBits;
-        u8 f = gCharacterIndex;
-        SetupCourseAndRequestObject(0xd, 0, groupIndex, subgroupIndex, itemIndex, 0, 1, f, 1, GetSlotPower(0), 0xff, 1,
-                                    1, 0xff, 1, 0, -1);
+        u8 characterIndex = gCharacterIndex;
+        SetupCourseAndRequestObject(0xd, 0, groupIndex, subgroupIndex, itemIndex, 0, 1, characterIndex, 1,
+                                    GetSlotPower(0), 0xff, 1, 1, 0xff, 1, 0, -1);
     }
     AdvanceSelectionState();
 }

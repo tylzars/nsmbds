@@ -37,7 +37,7 @@ s32 TogeMetBody::TryInitOnCreate() {
     if (IsSolidAtWrappedPosition(mPos.x, mPos.y) == 0) {
         return FALSE;
     }
-    mCollider.SetupCollider(this, &data_ov068_0217906c, 0);
+    mCollider.SetupCollider(this, &gTogeMetBodyColliderParams, 0);
     mCollider.AddToColliderList();
     u8 boundsTableIndex = mCrawlSideIndex;
     mEndBoundsSize.mX = 0x30;
@@ -82,8 +82,8 @@ s32 TogeMetBody::TryInitOnCreate() {
 
 const s16 data_ov068_02178fd8[2] = {0x300, -0x300};
 const s32 data_ov068_0217904c[4] = {0x7000, 0x0, -0x7000, 0x0};
-const ColliderParams data_ov068_0217906c = {0x0, 0x8000, 0x6000, 0x6000, 0x4,
-                                            0x0, 0x93,   0xfffc, 0x0,    ResolveEnemyOrPlayerContact};
+const ColliderParams gTogeMetBodyColliderParams = {0x0, 0x8000, 0x6000, 0x6000, 0x4,
+                                                   0x0, 0x93,   0xfffc, 0x0,    ResolveEnemyOrPlayerContact};
 const s32 data_ov068_02178fe8[2] = {0x400, -0x400};
 
 BOOL TogeMetBody::TryCreateModelsOrLocateTexture() {

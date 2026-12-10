@@ -70,7 +70,7 @@ extern u16 gSubBgPaletteValues[2];
 extern OamSourceEntry gGlyphOamSource;
 extern u8 gScreenSubObjGraphics[0x3800];
 extern u16 gMainBgPaletteValue;
-extern s32 data_ov008_020ee8b8;
+extern s32 gSubScreenStateCounter;
 extern u8 gGlyphLevels[];
 extern u16 gGlyphAngles[];
 extern s32 gGlyphTileIndices[];

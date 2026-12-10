@@ -94,9 +94,9 @@ public:
 };
 
 extern const ColliderParams data_ov081_0217b650;
-extern const ColliderParams data_ov081_0217b698;
+extern const ColliderParams gPakkunColliderParams;
 extern const TileBoundsRecord data_ov081_0217b638;
-extern const TileBoundsRecord data_ov081_0217b68c;
+extern const TileBoundsRecord gPakkunBoundsRecord;
 extern const Vec3 gPakkunNodeOffset;
 extern const Vec3 data_ov081_0217b674;
 extern const Vec3 data_ov081_0217b680;

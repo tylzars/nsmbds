@@ -19,7 +19,7 @@ _ZN11BigPukupuku14SetCurrentFuncEPMS_FivE kind:function(arm,size=0x8c) addr:0x02
 _Z34LoadBigPukupukuFilesAndTexPlttBasev kind:function(arm,size=0x78) addr:0x021765f0
 _Z17CreateBigPukupukuv kind:function(arm,size=0x30) addr:0x02176668
 data_ov067_02176698 kind:data(any) addr:0x02176698
-data_ov067_0217669c kind:data(any) addr:0x0217669c
+gBigPukupukuAngleYByFacing kind:data(any) addr:0x0217669c
 data_ov067_021766a0 kind:data(any) addr:0x021766a0
 data_ov067_021766a8 kind:data(any) addr:0x021766a8
 data_ov067_021766b0 kind:data(any) addr:0x021766b0
@@ -27,7 +27,7 @@ data_ov067_021766b8 kind:data(any) addr:0x021766b8
 data_ov067_021766c0 kind:data(any) addr:0x021766c0
 gBigPukupukuHorizontalVelocities kind:data(any) addr:0x021766c8
 data_ov067_021766d0 kind:data(any) addr:0x021766d0
-data_ov067_021766d8 kind:data(any) addr:0x021766d8
+gBigPukupukuColliderParams kind:data(any) addr:0x021766d8
 __sinit_code_021759a0_ov067.cpp kind:function(arm,size=0x50) addr:0x021766f4 local
 .p__sinit_code_021759a0_ov067.cpp kind:data(word) addr:0x02176744 local
 @3390 kind:data(any) addr:0x02176760 local
@@ -36,4 +36,4 @@ gBigPukupukuRecord kind:data(any) addr:0x02176770 ambiguous
 _ZTV11BigPukupuku kind:data(word[71]) addr:0x0217677c
 gBigPukupukuTexPlttBase kind:bss(size=0x2) addr:0x021768a0
 gVelocityYFromTablesFuncEntry kind:bss addr:0x021768a4
-data_ov067_021768ac kind:bss(size=0x8) addr:0x021768ac
+gBigPukupukuHandler kind:bss(size=0x8) addr:0x021768ac

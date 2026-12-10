@@ -97,8 +97,8 @@ BOOL Tobira::TryInitModelAndAnimationByKind(s32 kind) {
 BOOL Tobira::DrawModel() {
     WriteTranslationMatrix(&gScratchMatrix, mPos.x, mPos.y, mPos.z);
     mModelAndAnimation.mDrawMatrix = gScratchMatrix;
-    ModelRenderAnimation *v1 = &mModelAndAnimation;
-    v1->DrawWithScale(&mScale);
+    ModelRenderAnimation *modelAndAnimation = &mModelAndAnimation;
+    modelAndAnimation->DrawWithScale(&mScale);
     return TRUE;
 }
 

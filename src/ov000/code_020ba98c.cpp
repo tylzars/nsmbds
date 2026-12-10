@@ -501,7 +501,7 @@ void TileMapView::ResetSlot(Vector *position, s32 slot, BOOL d) {
     }
     gBg1LineScrollKinds[slot] = 0;
     gLineScrollBufferIndex = 0;
-    SetByte(data_ov000_020cad84.mUnk_04, 0);
+    SetByte(gTileMapViewReservedByte.mUnk_04, 0);
     mPathScroll[slot].mHorizontalSpeed = 0;
     mPathScroll[slot].mVerticalSpeed = 0;
     mPathScroll[slot].mHorizontalTargetSpeed = 0;

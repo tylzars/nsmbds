@@ -263,9 +263,9 @@ BOOL JumpStep::AdvanceCompressAndLaunch() {
                 mColliderOffsetY = mUnk_4d4;
                 mColliderHalfHeight = mUnk_4d8;
             } else {
-                s32 v4 = FX_Div(mUnk_4d4, 0x2000 - mSquashScale);
-                mColliderOffsetY = v4;
-                mColliderHalfHeight = v4;
+                s32 quotient = FX_Div(mUnk_4d4, 0x2000 - mSquashScale);
+                mColliderOffsetY = quotient;
+                mColliderHalfHeight = quotient;
             }
             mCollider.mParams.mOffsetX = mColliderOffsetX;
             mCollider.mParams.mOffsetY = mColliderOffsetY;
@@ -356,19 +356,19 @@ void JumpStep::SetRenderObjectUser(void *userData) {
 
 void WriteJumpStepNodeScale(NNSG3dRS *renderState) {
     if (renderState->mC[1] == 1) {
-        JumpStep *v1 = (JumpStep *) renderState->mRenderObj->mPtrUser;
-        if (v1 != NULL) {
+        JumpStep *jumpStep = (JumpStep *) renderState->mRenderObj->mPtrUser;
+        if (jumpStep != NULL) {
             renderState->mJntAnmResult->mFlag = renderState->mJntAnmResult->mFlag & ~1;
-            renderState->mJntAnmResult->mScale.x = v1->mSquashScale;
+            renderState->mJntAnmResult->mScale.x = jumpStep->mSquashScale;
             renderState->mJntAnmResult->mScale.y = 0x1000;
             renderState->mJntAnmResult->mScale.z = 0x1000;
         }
     }
     if (renderState->mC[1] == 2) {
-        JumpStep *v1 = (JumpStep *) renderState->mRenderObj->mPtrUser;
-        if (v1 != NULL) {
+        JumpStep *jumpStep = (JumpStep *) renderState->mRenderObj->mPtrUser;
+        if (jumpStep != NULL) {
             renderState->mJntAnmResult->mFlag = renderState->mJntAnmResult->mFlag & ~1;
-            renderState->mJntAnmResult->mScale.x = v1->mInverseSquashScale;
+            renderState->mJntAnmResult->mScale.x = jumpStep->mInverseSquashScale;
             renderState->mJntAnmResult->mScale.y = 0x1000;
             renderState->mJntAnmResult->mScale.z = 0x1000;
         }

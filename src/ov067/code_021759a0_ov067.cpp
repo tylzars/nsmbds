@@ -23,11 +23,11 @@ inline Vector::Vector() {}
 
 BigPukupukuFn gVelocityYFromTablesFuncEntry = &BigPukupuku::AdvanceVelocityYFromTablesAndMove;
 
-BigPukupukuFn data_ov067_021768ac = &BigPukupuku::func_ov067_02175cfc;
+BigPukupukuFn gBigPukupukuHandler = &BigPukupuku::func_ov067_02175cfc;
 
 u16 gBigPukupukuTexPlttBase;
 const u16 data_ov067_02176698[2] = {0, 0x20};
-const s16 data_ov067_0217669c[2] = {0x4000, -0x4000};
+const s16 gBigPukupukuAngleYByFacing[2] = {0x4000, -0x4000};
 const s32 data_ov067_021766c0[2] = {0x400, -0x400};
 const s32 data_ov067_021766b8[2] = {-0x20, 0x20};
 const s32 gBigPukupukuHorizontalVelocities[2] = {0x800, -0x800};
@@ -35,7 +35,8 @@ const s32 data_ov067_021766a8[2] = {-0x400, 0x400};
 const s32 data_ov067_021766a0[2] = {0x68000, -0x68000};
 const s32 data_ov067_021766b0[2] = {-0x100, 0x100};
 const s32 data_ov067_021766d0[2] = {-0x100, 0x100};
-const ColliderParams data_ov067_021766d8 = {0, 0, 0x16000, 0x16000, 5, 0, 0x93, 0x406, 0, ResolveEnemyOrPlayerContact};
+const ColliderParams gBigPukupukuColliderParams = {0, 0,    0x16000, 0x16000, 5,
+                                                   0, 0x93, 0x406,   0,       ResolveEnemyOrPlayerContact};
 
 ProcessKindRecord gBigPukupukuRecord = {{CreateBigPukupuku, 0x1d, 0x29}, LoadBigPukupukuFilesAndTexPlttBase};
 
@@ -306,7 +307,7 @@ s32 BigPukupuku::TryInitOnCreate() {
     mScale.y = 0x4330;
     mScale.z = 0x4330;
     mCollider.mShapeKind = 1;
-    mCollider.SetupCollider(this, &data_ov067_021766d8, 0);
+    mCollider.SetupCollider(this, &gBigPukupukuColliderParams, 0);
     mCollider.AddToColliderList();
     mRotationOffset.mX = 0;
     mRotationOffset.mY = 0;
@@ -319,7 +320,7 @@ s32 BigPukupuku::TryInitOnCreate() {
     SetIndexBit(mUnk_4c8);
     mModel.StartAnimation(0, 0, 0x800, 0);
     mFacing = GetNearestHorizontalSignBit(this, &mPos);
-    mRotation.mAngleY = data_ov067_0217669c[mFacing];
+    mRotation.mAngleY = gBigPukupukuAngleYByFacing[mFacing];
     if (mBobKind != 0) {
         mVelocity.x = data_ov067_021766c0[mFacing];
         mVelocity.y = 0;
@@ -340,7 +341,7 @@ s32 BigPukupuku::TryInitOnCreate() {
         mVelocity.x = gBigPukupukuHorizontalVelocities[mFacing];
         mVelocity.y = 0;
         mVelocity.z = 0;
-        SetCurrentFunc(&data_ov067_021768ac);
+        SetCurrentFunc(&gBigPukupukuHandler);
     } else {
         SetCurrentFunc(&gVelocityYFromTablesFuncEntry);
     }

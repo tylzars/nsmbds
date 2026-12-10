@@ -430,7 +430,7 @@ s32 KoopaKey::TryInitOnCreate() {
     mScale.x = 0x4800;
     mScale.y = 0x4800;
     mScale.z = 0x4800;
-    mCollider.SetupCollider(this, &data_ov040_021464c8, 0);
+    mCollider.SetupCollider(this, &gKoopaKeyColliderParams, 0);
     mCollider.RemoveFromColliderList();
     mMainTileContact.SetBoundsFromObject(this, &data_ov040_021464bc, NULL, &data_ov040_021464b0, NULL);
     mFacing = GetNearestHorizontalSignBit(this, &mPos);
@@ -545,7 +545,7 @@ KoopaKeyFn gKoopaKeyFirstStepFuncEntry = func_ov040_02144e80_inline2();
 KoopaKeyFn gKoopaKeyCarriedFuncEntry = func_ov040_02144e80_inline3();
 const TileBoundsRecord data_ov040_021464b0 = {0, 0xc000, 0x8000};
 const TileBoundsRecord data_ov040_021464bc = {0, 0, 0};
-const ColliderParams data_ov040_021464c8 = {0, 0x12000, 0xc000, 0x12000, 6, 0, 3, 0xfffe, 0, NULL};
+const ColliderParams gKoopaKeyColliderParams = {0, 0x12000, 0xc000, 0x12000, 6, 0, 3, 0xfffe, 0, NULL};
 const s32 gNoMarkerPositionsByIndex[8][3] = {{0x2e8000, 0xffe30000, 0},
                                              {0x388000, 0xfff20000, 0},
                                              {0x208000, 0xffe20000, 0},

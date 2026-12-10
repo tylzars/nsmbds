@@ -97,11 +97,11 @@ gLiftLineSetEmptyStopTable kind:data(word[2]) addr:0x02188e4c
 gLiftPauseFrameCounts kind:data(any) addr:0x02188e54
 gLiftStepAnglePerCall kind:data(any) addr:0x02188e58
 gLiftSpinAnglePerCall kind:data(word[2]) addr:0x02188e60
-data_ov100_02188e68 kind:data(any) addr:0x02188e68
+gRectLiftStopTable kind:data(any) addr:0x02188e68
 data_ov100_02188e70 kind:data(word[16]) addr:0x02188e70
-data_ov100_02188eb0 kind:data(any) addr:0x02188eb0
+gTriLiftStopTable kind:data(any) addr:0x02188eb0
 data_ov100_02188eb8 kind:data(word[12]) addr:0x02188eb8
-data_ov100_02188ee8 kind:data(any) addr:0x02188ee8
+gSquareLiftStopTable kind:data(any) addr:0x02188ee8
 data_ov100_02188ef0 kind:data(word[16]) addr:0x02188ef0
 gRLiftFileIds kind:data(word[2]) addr:0x02188f30
 gKaitenAmiRotationSteps kind:data(any) addr:0x02188f38
@@ -152,7 +152,7 @@ gKaitenAmiRecord kind:data(any) addr:0x02189780 ambiguous
 gKaitenWakuRecord kind:data(any) addr:0x0218978c ambiguous
 _ZTV9KaitenAmi kind:data(any) addr:0x021898ac weak
 gFlipFuncEntry kind:bss addr:0x021899c0
-data_ov100_021899c8 kind:bss(size=0x8) addr:0x021899c8
+gKaitenWakuHandler kind:bss(size=0x8) addr:0x021899c8
 _ZTV8RectLift kind:data(word[69]) addr:0x021892e4
 _ZTV7TriLift kind:data(word[69]) addr:0x02189404
 _ZTV10SquareLift kind:data(word[69]) addr:0x02189524

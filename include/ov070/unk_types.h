@@ -101,4 +101,4 @@ public:
 };
 
 extern const ColliderParams gKeronpaColliderParams;
-extern const ColliderParams data_ov070_02177460;
+extern const ColliderParams gKeronpaBodyColliderParams;

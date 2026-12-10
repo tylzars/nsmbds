@@ -38,10 +38,10 @@ _Z19func_ov032_021437e4v kind:function(arm,size=0x68) addr:0x021437e4
 gVPakkunTimerFrameCounts kind:data(any) addr:0x0214384c
 data_ov032_02143850 kind:data(any) addr:0x02143850
 data_ov032_02143854 kind:data(any) addr:0x02143854
-data_ov032_02143858 kind:data(any) addr:0x02143858
+gVPakkunAngleZByKindIndex kind:data(any) addr:0x02143858
 gVPakkunAnimationIndices kind:data(any) addr:0x02143860
 gVPakkunMoveVelocities kind:data(any) addr:0x02143868
-data_ov032_02143870 kind:data(any) addr:0x02143870
+gVPakkunLocalPoint kind:data(any) addr:0x02143870
 data_ov032_0214387c kind:data(any) addr:0x0214387c
 data_ov032_0214388c kind:data(any) addr:0x0214388c
 data_ov032_0214389c kind:data(any) addr:0x0214389c

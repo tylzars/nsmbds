@@ -281,7 +281,7 @@ BOOL Donketu::AdvanceMoveUntilEdgeOrWall() {
         if (mFlipDelayTimer == 0 && mStopDelayTimer == 0 && IsNearestInRangeWithTopContact() != 0 &&
             func_ov036_02142724_inline(mCurrentFuncEntry, &gDonketuDefaultFuncEntry)) {
             if (mFacing != GetNearestHorizontalSignBit(this, &mPos)) {
-                SetCurrentFunc(&data_ov036_021438e8);
+                SetCurrentFunc(&gDonketuHandler);
             } else {
                 SetCurrentFunc(&gDonketuJumpUntilGroundFuncEntry);
             }
@@ -698,7 +698,7 @@ static inline DonketuFn data_ov036_02143728_inline() {
 static inline DonketuFn data_ov036_02143720_inline() {
     return &Donketu::AdvanceMoveUntilEdgeOrWall;
 }
-DonketuFn data_ov036_021438e8 = data_ov036_02143728_inline();
+DonketuFn gDonketuHandler = data_ov036_02143728_inline();
 DonketuFn gDonketuJumpUntilGroundFuncEntry = data_ov036_02143768_inline();
 DonketuFn gDonketuAccelerateInFacingFuncEntry = data_ov036_02143760_inline();
 DonketuFn data_ov036_021438d0 = data_ov036_02143758_inline();

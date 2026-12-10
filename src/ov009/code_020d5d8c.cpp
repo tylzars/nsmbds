@@ -147,7 +147,7 @@ static inline TitleCharacterFn data_ov009_020dad58_inline() {
 static inline TitleCharacterFn data_ov009_020dad50_inline() {
     return &TitleCharacter::StartCircleLuigiRunOnCreatorState;
 }
-TitleCharacterFn data_ov009_020dbfbc[44] = {
+TitleCharacterFn gTitleCharacterStateHandlerTable[44] = {
     data_ov009_020dad40_inline(), data_ov009_020dae98_inline(), data_ov009_020dae90_inline(),
     data_ov009_020dae88_inline(), data_ov009_020dae80_inline(), data_ov009_020dae78_inline(),
     data_ov009_020dae70_inline(), data_ov009_020dae68_inline(), data_ov009_020dae60_inline(),
@@ -914,6 +914,6 @@ void TitleCharacter::AdvanceAroundCircle() {
 void TitleCharacter::SetState(s32 stateNumber) {
     mStateNumber = stateNumber;
     mObjectId = 0;
-    mStateHandler = data_ov009_020dbfbc[stateNumber];
+    mStateHandler = gTitleCharacterStateHandlerTable[stateNumber];
     mStateFrames = 0;
 }

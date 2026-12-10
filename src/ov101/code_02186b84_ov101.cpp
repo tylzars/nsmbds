@@ -16,8 +16,8 @@ inline Vector::Vector() {}
 
 const s16 data_ov101_0218742c[2] = {0x80, -0x80};
 const s32 gITekkyuPointDistances[2] = {0x48000, 0x20000};
-const s16 data_ov101_02187438[4] = {0, 0x4000, -0x8000, -0x4000};
-const ColliderParams data_ov101_02187440 = {0, 0, 0x10000, 0x10000, 4, 0, 0x83, 0, 0, ResolveEnemyOrPlayerContact};
+const s16 gITekkyuAngleZTable[4] = {0, 0x4000, -0x8000, -0x4000};
+const ColliderParams gITekkyuColliderParams = {0, 0, 0x10000, 0x10000, 4, 0, 0x83, 0, 0, ResolveEnemyOrPlayerContact};
 ProcessKindRecord gITekkyuRecord = {{CreateITekkyu, 0x82, 0x94}, LoadITekkyuFiles};
 
 Process *CreateITekkyu(void) {
@@ -58,11 +58,11 @@ s32 ITekkyu::TryInitOnCreate() {
     mViewBoundsSize.mY = 0xb0;
     u32 optionBits = mCreationParam;
     mUnk_4d4 = data_ov101_0218742c[(optionBits >> 4) & 1];
-    mRotation.mAngleZ = data_ov101_02187438[optionBits & 3];
+    mRotation.mAngleZ = gITekkyuAngleZTable[optionBits & 3];
     for (s32 i = 0; i < 2; i++) {
         mUnk_4ac[i].z = mPos.z;
     }
-    mCollider.SetupCollider(this, &data_ov101_02187440, 0);
+    mCollider.SetupCollider(this, &gITekkyuColliderParams, 0);
     mCollider.mShapeKind = 1;
     mCollider.AddToColliderList();
     UpdateColliderAndPointsFromAngle();

@@ -290,7 +290,7 @@ s32 NetNokonoko::TryInitOnCreate() {
     mCenterOffset.y = 0x8000;
     mCenterOffset.z = 0;
     mMainTileContact.SetBoundsFromObject(this, &data_ov034_02144f74, &data_ov034_02144f68, &data_ov034_02144f5c, NULL);
-    mCollider.SetupCollider(this, &data_ov034_02144f80, 0);
+    mCollider.SetupCollider(this, &gNetNokonokoColliderParams, 0);
     mCollider.AddToColliderList();
     mStompReachIndex = 4;
     mTravelledDistanceX = 0x10000;
@@ -468,8 +468,8 @@ const u16 gNetNokonokoPaletteOffsetByIndex[2] = {0, 2};
 const TileBoundsRecord data_ov034_02144f5c = {0, 0x3000, 0x6000};
 const TileBoundsRecord data_ov034_02144f68 = {0, 0, 0xc000};
 const TileBoundsRecord data_ov034_02144f74 = {0, 0, 0};
-const ColliderParams data_ov034_02144f80 = {0, 0xb000, 0x8000, 0xb000, 4,
-                                            0, 0x93,   0xfffe, 0,      ResolveNetNokonokoContact};
+const ColliderParams gNetNokonokoColliderParams = {0, 0xb000, 0x8000, 0xb000, 4,
+                                                   0, 0x93,   0xfffe, 0,      ResolveNetNokonokoContact};
 
 ProcessKindRecord gNetNokonokoRecord = {{CreateNetNokonoko, 0x60, 0xf4}, LoadNetNokonokoFiles};
 

@@ -13,7 +13,7 @@ typedef BOOL (FSnake::*FSnakeFn)(s32);
 extern const s16 data_ov023_0213eadc[2];
 extern const TileBoundsRecord data_ov023_0213eae0;
 extern const TileBoundsRecord data_ov023_0213eaec;
-extern const ColliderParams data_ov023_0213eaf8;
+extern const ColliderParams gSanboColliderParams;
 extern const s16 gHopVelocityXByFacing[2];
 extern const s32 gHopVelocityYByRandomBit[2];
 extern const TileBoundsRecord gFSnakeZeroBoundsRecord;

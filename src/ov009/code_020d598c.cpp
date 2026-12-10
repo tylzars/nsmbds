@@ -13,7 +13,7 @@ inline Vector::Vector() {}
 
 ProcessKindRecord gShellGreenBRecord = {{CreateShellGreenB, 0x133, 0x12a}, LoadShellGreenBNsbmd};
 
-ShellGreenBFn data_ov009_020dbf9c[4] = {
+ShellGreenBFn gShellGreenBStateHandlerTable[4] = {
     &ShellGreenB::MoveLeftOnCreatorState,
     &ShellGreenB::StopAtLeftLimit,
     &ShellGreenB::RequestViewOscillationAfterFrames,
@@ -122,7 +122,7 @@ void ShellGreenB::SetState(s32 stateNumber) {
     mStateNumber = stateNumber;
     mObjectId = 0;
     mStateFrames = 0;
-    mStateHandler = data_ov009_020dbf9c[stateNumber];
+    mStateHandler = gShellGreenBStateHandlerTable[stateNumber];
 }
 
 BOOL LoadShellGreenBNsbmd(void) {

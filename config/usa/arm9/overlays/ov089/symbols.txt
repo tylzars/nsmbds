@@ -50,7 +50,7 @@ _ZN7WCannon27AdvanceCurrentFuncOrDefaultEv kind:function(arm,size=0x48) addr:0x0
 _ZN7WCannon14SetCurrentFuncEPMS_FivE kind:function(arm,size=0x8c) addr:0x0217f7d4
 _Z16LoadWCannonFilesv kind:function(arm,size=0x44) addr:0x0217f860
 _Z13CreateWCannonv kind:function(arm,size=0x94) addr:0x0217f8a4
-data_ov089_0217f938 kind:data(any) addr:0x0217f938
+gWCannonFinalNodeAngleXTable kind:data(any) addr:0x0217f938
 gWCannonColliderParams kind:data(any) addr:0x0217f93c
 __sinit_code_0217e894_ov089.cpp kind:function(arm,size=0xd0) addr:0x0217f958 local
 .p__sinit_code_0217e894_ov089.cpp kind:data(word) addr:0x0217fa28 local

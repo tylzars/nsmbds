@@ -97,7 +97,7 @@ public:
 extern const FixedTileBoundsRecord data_ov082_0217b858;
 extern const FixedTileBoundsRecord data_ov082_0217b868;
 extern const FixedTileBoundsRecord data_ov082_0217b878;
-extern const ColliderParams data_ov082_0217b888;
+extern const ColliderParams gIYukidamaColliderParams;
 extern const s16 gGabonYawByFacing[2];
 extern const s32 gGabonCarriedNodeByFacing[2];
 extern const s32 gGabonFlightVelocityXByFacing[2];

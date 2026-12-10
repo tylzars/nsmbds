@@ -1456,7 +1456,7 @@ void PieceZoneScene::DrawZoneActors() {
         if (actorIndex != 0) {
             entryTableIndex += 5;
         }
-        DrawEntriesOnLower(data_ov128_02101360[entryTableIndex], drawX, drawY, -1, -1);
+        DrawEntriesOnLower(gPieceZoneSceneOamEntryTable[entryTableIndex], drawX, drawY, -1, -1);
     }
 }
 
@@ -1627,7 +1627,7 @@ void PieceZoneScene::SetFixedEntryShown() {
 
 void PieceZoneScene::DrawFixedEntry() {
     if (mIsFixedEntryShown != 0) {
-        DrawEntriesOnUpper(data_ov128_02101564, 128, 192, -1, 1);
+        DrawEntriesOnUpper(gPieceZoneSceneOamEntry, 128, 192, -1, 1);
     }
 }
 

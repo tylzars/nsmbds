@@ -421,11 +421,11 @@ s32 RibbonScene::DrawObject() {
         }
     }
     s32 imageRow = gSideImageY[0] - (mScrollY + mJitterY);
-    DrawEntriesOnBoth(data_ov128_02101544, mFirstImageOffsetX + 248, imageRow, -1, 2);
-    DrawEntriesOnBoth(data_ov128_0210152c[firstImageIndex], 240, imageRow - 32, -1, 2);
+    DrawEntriesOnBoth(gRibbonSceneOamEntry, mFirstImageOffsetX + 248, imageRow, -1, 2);
+    DrawEntriesOnBoth(gRibbonSceneOamEntryTable[firstImageIndex], 240, imageRow - 32, -1, 2);
     imageRow = gSideImageY[1] - (mScrollY + mJitterY);
-    DrawEntriesOnBoth(data_ov128_02101544, mSecondImageOffsetX + 248, imageRow, -1, 2);
-    DrawEntriesOnBoth(data_ov128_0210152c[secondImageIndex], 240, imageRow - 32, -1, 2);
+    DrawEntriesOnBoth(gRibbonSceneOamEntry, mSecondImageOffsetX + 248, imageRow, -1, 2);
+    DrawEntriesOnBoth(gRibbonSceneOamEntryTable[secondImageIndex], 240, imageRow - 32, -1, 2);
     if (mIsFinished == 0) {
         WriteLightsAndDrawArrayAndMarkers();
         DrawRibbons();
@@ -715,7 +715,7 @@ void SideBlink::DrawBlink(s32 scrollY) {
     if (mIsShown == 0) {
         return;
     }
-    DrawEntriesOnBoth(data_ov128_02101558, 208, gSideImageY[mSide] - scrollY - 8, -1, -1);
+    DrawEntriesOnBoth(gSideBlinkOamEntry, 208, gSideImageY[mSide] - scrollY - 8, -1, -1);
 }
 
 StackedNumberPopup *gActiveStackedPopupHead;

@@ -7,7 +7,7 @@
 
 void OS_LockMutex(OSMutex *mutex) {
     u32 b = OS_DisableInterrupts();
-    OSThread *c = data_020942b4.mUnk_04;
+    OSThread *c = gOSThreadInfo.mUnk_04;
 
     while (1) {
         if (mutex->mHolder == 0) {
@@ -29,7 +29,7 @@ void OS_LockMutex(OSMutex *mutex) {
 
 void OS_UnlockMutex(OSMutex *mutex) {
     u32 b = OS_DisableInterrupts();
-    OSThread *c = data_020942b4.mUnk_04;
+    OSThread *c = gOSThreadInfo.mUnk_04;
 
     if (mutex->mHolder == c) {
         mutex->mLockCount = mutex->mLockCount - 1;
@@ -55,7 +55,7 @@ void OSi_UnlockAllMutex(OSThread *thread) {
 
 s32 OS_TryLockMutex(OSMutex *mutex) {
     u32 b = OS_DisableInterrupts();
-    OSThread *c = data_020942b4.mUnk_04;
+    OSThread *c = gOSThreadInfo.mUnk_04;
     s32 d;
 
     if (mutex->mHolder == 0) {

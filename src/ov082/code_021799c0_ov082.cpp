@@ -185,7 +185,7 @@ s32 IYukidama::TryInitOnCreate() {
     mUnk_4c0 = 0x8000;
     mUnk_4c4 = 0x7000;
     mUnk_4c8 = 0x7000;
-    mCollider.SetupCollider(this, &data_ov082_0217b888, 0);
+    mCollider.SetupCollider(this, &gIYukidamaColliderParams, 0);
     mCollider.mParams.mOffsetX = mUnk_4bc;
     mCollider.mParams.mOffsetY = mUnk_4c0;
     mCollider.mParams.mHalfWidth = mUnk_4c4;
@@ -277,5 +277,5 @@ void IYukidama::StartDefeatedFlight(s32 velocityX, s32 velocityY, s32 verticalAc
 
 const FixedTileBoundsRecord data_ov082_0217b878 = {1, 0x6000, 0x7000, 0x7000};
 const FixedTileBoundsRecord data_ov082_0217b858 = {1, -0x4000, 0x3000, 0x8000};
-const ColliderParams data_ov082_0217b888 = {0,  0x8000, 0x7000, 0x7000, 4,
-                                            10, 0x93,   0,      0,      (ColliderContactFn) ResolveIYukidamaContact};
+const ColliderParams gIYukidamaColliderParams = {
+    0, 0x8000, 0x7000, 0x7000, 4, 10, 0x93, 0, 0, (ColliderContactFn) ResolveIYukidamaContact};

@@ -247,7 +247,7 @@ void TextPanel::StopCycle() {
     mCycleFrameIndex = -1;
 }
 
-void TextPanel::SetupMainCanvas(s32 *entryIndexPtr, u32 baseTile, u32 c) {
+void TextPanel::SetupMainCanvas(s32 *entryIndexPtr, u32 baseTile, u32 lhValue) {
     Unk02015258 *canvas;
     u32 lineCount;
 
@@ -264,7 +264,7 @@ void TextPanel::SetupMainCanvas(s32 *entryIndexPtr, u32 baseTile, u32 c) {
     canvas->mAlignment = 1;
     canvas->mColorPaletteIndices[1] = 0xb;
     canvas->mColorPaletteIndices[2] = 0xb;
-    WriteMainOamSourceEntries(gMainCanvasTileRecords, 0xc, mOamEntries, (u16) baseTile, (u16) c, 0);
+    WriteMainOamSourceEntries(gMainCanvasTileRecords, 0xc, mOamEntries, (u16) baseTile, (u16) lhValue, 0);
 }
 
 void TextPanel::AddCycleAndCanvasMainOamEntries() {

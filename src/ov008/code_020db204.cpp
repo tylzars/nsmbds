@@ -63,8 +63,8 @@ void RoamingModel::DrawModelsWithTexPlttBase(MtxFx43 *drawMatrix, Vector *scale,
     u16 tableValue = gTexturePaletteOffsetByKind[mKind];
     if (tableValue != 0xffff) {
         NNSG3dResMatData *material = mBodyNsbmdAndNsbca.GetMatData(0);
-        u16 v6 = gTexturePaletteOffsetByKind[mKind];
-        material->mTexPlttBase = v6 + gTexPlttBase;
+        u16 texturePaletteOffsetByKind = gTexturePaletteOffsetByKind[mKind];
+        material->mTexPlttBase = texturePaletteOffsetByKind + gTexPlttBase;
     }
     mBodyNsbmdAndNsbca.mDrawMatrix = *drawMatrix;
     mBodyNsbmdAndNsbca.DrawWithScale(scale);

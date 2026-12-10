@@ -101,9 +101,9 @@ Process *CreateBombMenbo(void);
 
 extern const s32 data_ov035_02143a00[];
 extern const s32 data_ov035_02143a08[];
-extern const TileBoundsRecord data_ov035_02143a10;
-extern const ColliderParams data_ov035_02143a1c;
-extern const TileBoundsRecord data_ov035_02143a38;
-extern const ColliderParams data_ov035_02143a48;
+extern const TileBoundsRecord gBombMenboBoundsRecord;
+extern const ColliderParams gBombMenboColliderParams;
+extern const TileBoundsRecord gBakudanBoundsRecord;
+extern const ColliderParams gBakudanColliderParams;
 
 extern ProcessKindRecord gBombMenboRecord;

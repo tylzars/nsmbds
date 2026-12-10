@@ -939,9 +939,9 @@ void Die::StartMoveAllToRowY() {
 void Die::InitWithHomePos(PlaneVector *homePos) {
     mPos.mX = homePos->mX;
     mPos.mY = homePos->mY;
-    PlaneVector *d = &mPos;
-    mHomePos.mX = d->mX;
-    mHomePos.mY = d->mY;
+    PlaneVector *pos = &mPos;
+    mHomePos.mX = pos->mX;
+    mHomePos.mY = pos->mY;
     mPos.mY = GetOffscreenPosY();
     mPos.mX = 0x80000;
     {

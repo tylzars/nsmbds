@@ -41,14 +41,14 @@ data_ov121_0218debc kind:data(any) addr:0x0218debc
 data_ov121_0218decc kind:data(any) addr:0x0218decc
 data_ov121_0218dedc kind:data(any) addr:0x0218dedc
 gVelocityXByIndexAndSide kind:data(any) addr:0x0218deec
-data_ov121_0218defc kind:data(any) addr:0x0218defc
-data_ov121_0218df10 kind:data(word[7]) addr:0x0218df10
+gIronBallSpeedPerCallTable kind:data(any) addr:0x0218defc
+gIronBallColliderParams kind:data(word[7]) addr:0x0218df10
 data_ov121_0218df2c kind:data(any) addr:0x0218df2c
 data_ov121_0218df3c kind:data(any) addr:0x0218df3c
 data_ov121_0218df4c kind:data(any) addr:0x0218df4c
 data_ov121_0218df5c kind:data(any) addr:0x0218df5c
-data_ov121_0218df6c kind:data(any) addr:0x0218df6c
-data_ov121_0218df80 kind:data(any) addr:0x0218df80
+gBigIronBallSpeedPerCallTable kind:data(any) addr:0x0218df6c
+gBigIronBallColliderParams kind:data(any) addr:0x0218df80
 @2236 kind:data(any) addr:0x0218dfa0 local
 gIronBallRecord kind:data(any) addr:0x0218dfa8 ambiguous
 @2229 kind:data(any) addr:0x0218e0c8 local

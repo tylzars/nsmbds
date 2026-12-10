@@ -48,10 +48,10 @@ _Z16LoadBakudanFilesv kind:function(arm,size=0x40) addr:0x0214397c
 _Z13CreateBakudanv kind:function(arm,size=0x44) addr:0x021439bc
 data_ov035_02143a00 kind:data(any) addr:0x02143a00
 data_ov035_02143a08 kind:data(any) addr:0x02143a08
-data_ov035_02143a10 kind:data(any) addr:0x02143a10
-data_ov035_02143a1c kind:data(word[7]) addr:0x02143a1c
-data_ov035_02143a38 kind:data(any) addr:0x02143a38
-data_ov035_02143a48 kind:data(any) addr:0x02143a48
+gBombMenboBoundsRecord kind:data(any) addr:0x02143a10
+gBombMenboColliderParams kind:data(word[7]) addr:0x02143a1c
+gBakudanBoundsRecord kind:data(any) addr:0x02143a38
+gBakudanColliderParams kind:data(any) addr:0x02143a48
 @3636 kind:data(any) addr:0x02143a80 local
 @3551 kind:data(any) addr:0x02143a88 local
 @3555 kind:data(any) addr:0x02143a90 local

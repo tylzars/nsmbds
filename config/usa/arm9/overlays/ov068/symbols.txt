@@ -90,7 +90,7 @@ data_ov068_0217902c kind:data(any) addr:0x0217902c
 data_ov068_0217903c kind:data(any) addr:0x0217903c
 data_ov068_0217904c kind:data(any) addr:0x0217904c
 data_ov068_0217905c kind:data(any) addr:0x0217905c
-data_ov068_0217906c kind:data(word[7]) addr:0x0217906c
+gTogeMetBodyColliderParams kind:data(word[7]) addr:0x0217906c
 gBilikyuColliderParams kind:data(any) addr:0x02179088
 @3498 kind:data(any) addr:0x021790c0 local
 @3522 kind:data(any) addr:0x021790c8 local

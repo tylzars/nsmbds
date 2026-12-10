@@ -236,9 +236,9 @@ BOOL ScrollLimitTracker::Update() {
     mTargetX = mTargetOffsetX + mOwner->mPos.x;
     if (mReachedTarget == 0) {
         s32 e = mSpeedX;
-        s32 v = mTargetX;
-        s32 a = mLimitX;
-        s32 d = v - a;
+        s32 targetX = mTargetX;
+        s32 limitX = mLimitX;
+        s32 d = targetX - limitX;
         if (d < 0) {
             d = -d;
         }
@@ -246,7 +246,7 @@ BOOL ScrollLimitTracker::Update() {
             e = -e;
         }
         if (d < e) {
-            mLimitX = v;
+            mLimitX = targetX;
             mSpeedX = 0;
             mReachedTarget = 1;
         } else {
@@ -657,8 +657,8 @@ void Chorotank::AdvanceDefeatFog() {
                 mFogPulseTimer = 4;
                 mFogState = 2;
             }
-            u32 a = mFogTableByte;
-            u32 b = a << 24 | a << 16 | a << 8 | a;
+            u32 fogTableByte = mFogTableByte;
+            u32 b = fogTableByte << 24 | fogTableByte << 16 | fogTableByte << 8 | fogTableByte;
             for (s32 i = 0; i < 8; i++) {
                 mFogTable[i] = b;
             }
@@ -674,8 +674,8 @@ void Chorotank::AdvanceDefeatFog() {
                     mFogState = 3;
                 }
             }
-            u32 a = mFogTableByte;
-            u32 b = a << 24 | a << 16 | a << 8 | a;
+            u32 fogTableByte = mFogTableByte;
+            u32 b = fogTableByte << 24 | fogTableByte << 16 | fogTableByte << 8 | fogTableByte;
             for (s32 i = 0; i < 8; i++) {
                 mFogTable[i] = b;
             }
@@ -688,8 +688,8 @@ void Chorotank::AdvanceDefeatFog() {
                 } else {
                     mFogTableByte += 8;
                 }
-                u32 a = mFogTableByte;
-                u32 b = a << 24 | a << 16 | a << 8 | a;
+                u32 fogTableByte = mFogTableByte;
+                u32 b = fogTableByte << 24 | fogTableByte << 16 | fogTableByte << 8 | fogTableByte;
                 for (s32 i = 0; i < 8; i++) {
                     mFogTable[i] = b;
                 }
@@ -1003,10 +1003,10 @@ void Chorotank::AdvanceBodyFlipSide(s32 a) {
         mBodyStateSteps[a]++;
     } else if (mBodyStateSteps[a] != -1) {
         mBodyRotations[a].mAngleY += gChorotankBodyYawStepsBySide[mLastBodyIndex + a][mBodySides[a]];
-        u8 c = mBodySides[a];
-        if ((c != 0 && mBodyRotations[a].mAngleY < gChorotankFacingAngleY[c]) ||
-            (c == 0 && mBodyRotations[a].mAngleY > gChorotankFacingAngleY[c])) {
-            mBodyRotations[a].mAngleY = gChorotankFacingAngleY[c];
+        u8 bodySide = mBodySides[a];
+        if ((bodySide != 0 && mBodyRotations[a].mAngleY < gChorotankFacingAngleY[bodySide]) ||
+            (bodySide == 0 && mBodyRotations[a].mAngleY > gChorotankFacingAngleY[bodySide])) {
+            mBodyRotations[a].mAngleY = gChorotankFacingAngleY[bodySide];
             SetBodyState(a, CHOROTANK_BODY_STATE_READY);
         }
     }
@@ -1015,8 +1015,8 @@ void Chorotank::AdvanceBodyFlipSide(s32 a) {
 void Chorotank::CreateBodyShotEmitters(s32 a) {
     Vector e;
     {
-        Vector v = ComputeVectorSum(mPos, mBodyPos[a]);
-        e = v;
+        Vector vectorSum = ComputeVectorSum(mPos, mBodyPos[a]);
+        e = vectorSum;
     }
     e.z += 0x5000;
     if ((mBodyRotations[a].mAngleY & 0x8000) != 0) {
@@ -1035,8 +1035,8 @@ void Chorotank::KeepBodyShotEmitters(s32 a) {
     if (mShotEmitterTimers[a] != 0) {
         mShotEmitterTimers[a]--;
         {
-            Vector v = ComputeVectorSum(mPos, mBodyPos[a]);
-            e = v;
+            Vector vectorSum = ComputeVectorSum(mPos, mBodyPos[a]);
+            e = vectorSum;
         }
         e.z += 0x5000;
         if ((mBodyRotations[a].mAngleY & 0x8000) != 0) {
@@ -1060,8 +1060,8 @@ void Chorotank::KeepBodyTrailEmitters(s32 a) {
     if (mTrailEmitterTimers[a] != 0) {
         mTrailEmitterTimers[a]--;
         {
-            Vector v = ComputeVectorSum(mPos, mBodyPos[a]);
-            e = v;
+            Vector vectorSum = ComputeVectorSum(mPos, mBodyPos[a]);
+            e = vectorSum;
         }
         e.z += 0x5000;
         if ((mBodyRotations[a].mAngleY & 0x8000) != 0) {
@@ -1085,9 +1085,9 @@ void Chorotank::AdvanceBodyFire(s32 a) {
         mTrailEmitterTimers[a] = 0;
         mBodyStateSteps[a]++;
     } else if (mBodyStateSteps[a] != -1) {
-        u8 *q = &mFireTimers[a];
-        if (*q != 0) {
-            (*q)--;
+        u8 *fireTimer = &mFireTimers[a];
+        if (*fireTimer != 0) {
+            (*fireTimer)--;
             if (mPendingActivations != 0 || mPlayerOnTopTooLong != 0) {
                 SetBodyState(a, CHOROTANK_BODY_STATE_READY);
             }
@@ -1111,9 +1111,9 @@ void Chorotank::AdvanceBodyFire(s32 a) {
                         e.x = mPos.x + mShotNodeOffsets[a].x + gSignByDirection[(s64) mBodySides[a]] * 0xd000;
                         e.y = mPos.y + mShotNodeOffsets[a].y;
                         e.z = 0;
-                        WorldObject *o =
+                        WorldObject *smallShot =
                             (WorldObject *) TryCreateSmallShotBelowCount(&e, mBodySides[a] << 4 | 0x10000001, 0);
-                        o->mVelocity.x = gChorotankSmallShotVelocityX[mBodySides[a]];
+                        smallShot->mVelocity.x = gChorotankSmallShotVelocityX[mBodySides[a]];
                         StartShakeOnMatchingSlots(4, mContainingRectId);
                         CreateBodyShotEmitters(a);
                         mShotEmitterTimers[a] = 6;
@@ -1148,24 +1148,24 @@ void Chorotank::AdvanceBodySweepFire(s32 a) {
             } else if (mSweepShotTimers[a] != 0) {
                 mSweepShotTimers[a]--;
             } else {
-                s16 v = mBodyRotations[a].mAngleY;
-                if (gChorotankFacingAngleY[1] - 0x280 < v && v < gChorotankFacingAngleY[1] + 0x280) {
+                s16 angleY = mBodyRotations[a].mAngleY;
+                if (gChorotankFacingAngleY[1] - 0x280 < angleY && angleY < gChorotankFacingAngleY[1] + 0x280) {
                     e.x = mPos.x + mShotNodeOffsets[a].x - 0xd000;
                     e.z = 0;
                     e.y = mPos.y + mShotNodeOffsets[a].y;
-                    WorldObject *o = (WorldObject *) TryCreateSmallShotBelowCount(&e, 0x20000011, 0);
-                    o->mVelocity.x = -0x2800;
+                    WorldObject *smallShot = (WorldObject *) TryCreateSmallShotBelowCount(&e, 0x20000011, 0);
+                    smallShot->mVelocity.x = -0x2800;
                     mSweepShotTimers[a] = 6;
                     CreateBodyShotEmitters(a);
                     mShotEmitterTimers[a] = 6;
                     StartShakeOnMatchingSlots(4, mContainingRectId);
                     mSweepShotTimer = 0x10;
-                } else if (gChorotankFacingAngleY[0] - 0x280 < v && v < gChorotankFacingAngleY[0] + 0x280) {
+                } else if (gChorotankFacingAngleY[0] - 0x280 < angleY && angleY < gChorotankFacingAngleY[0] + 0x280) {
                     e.x = mPos.x + mShotNodeOffsets[a].x + 0xd000;
                     e.z = 0;
                     e.y = mPos.y + mShotNodeOffsets[a].y;
-                    WorldObject *o = (WorldObject *) TryCreateSmallShotBelowCount(&e, 0x20000001, 0);
-                    o->mVelocity.x = 0x2000;
+                    WorldObject *smallShot = (WorldObject *) TryCreateSmallShotBelowCount(&e, 0x20000001, 0);
+                    smallShot->mVelocity.x = 0x2000;
                     mSweepShotTimers[a] = 6;
                     CreateBodyShotEmitters(a);
                     mShotEmitterTimers[a] = 6;
@@ -1177,8 +1177,9 @@ void Chorotank::AdvanceBodySweepFire(s32 a) {
         } else {
             u8 c = (mBodyAngleSpeeds[a] & 0x8000) >> 15;
             mBodyAngleSpeeds[a] += gChorotankAngleSpeedSteps[a][c];
-            s16 w = mBodyAngleSpeeds[a];
-            if ((w > 0 && w < gChorotankAngleSpeedLimits[c]) || (w < 0 && w > gChorotankAngleSpeedLimits[c])) {
+            s16 bodyAngleSpeed = mBodyAngleSpeeds[a];
+            if ((bodyAngleSpeed > 0 && bodyAngleSpeed < gChorotankAngleSpeedLimits[c]) ||
+                (bodyAngleSpeed < 0 && bodyAngleSpeed > gChorotankAngleSpeedLimits[c])) {
                 mBodyAngleSpeeds[a] = gChorotankAngleSpeedLimits[c];
             }
             s32 d = mBodyRotations[a].mAngleY - gChorotankFacingAngleY[mBodySides[a]];
@@ -1199,15 +1200,15 @@ void Chorotank::AdvanceBodySweepFire(s32 a) {
 }
 
 void Chorotank::AdvanceBodyRequestNext(s32 a) {
-    s8 *p = &mBodyStateSteps[a];
-    if (*p == 0) {
+    s8 *bodyStateStep = &mBodyStateSteps[a];
+    if (*bodyStateStep == 0) {
         mBodyModels[a].StartAnimation(data_ov019_02137084[a], 0x40000000, 0x800, 0);
         mBodyModels[a].mFrameIndexCounter.mFramePosition = 0;
         if (mLastBodyIndex < 2) {
             mActivateNextBody = 1;
         }
-        (*p)++;
-    } else if (*p != -1) {
+        (*bodyStateStep)++;
+    } else if (*bodyStateStep != -1) {
         if (mBodyActivating == 0) {
             SetBodyState(a, CHOROTANK_BODY_STATE_READY);
         }
@@ -1215,9 +1216,9 @@ void Chorotank::AdvanceBodyRequestNext(s32 a) {
 }
 
 void Chorotank::AdvanceBodyActivate(s32 a) {
-    s8 *p = &mBodyStateSteps[a];
+    s8 *bodyStateStep = &mBodyStateSteps[a];
     s16 b;
-    if (*p == 0) {
+    if (*bodyStateStep == 0) {
         mBodyModels[a].StartAnimation(data_ov019_02137090[a], 0x40000000, 0x800, 0);
         mBodyModels[a].mFrameIndexCounter.mFramePosition = 0;
         mBodySides[a] = mBodySides[a - 1] ^ 1;
@@ -1248,13 +1249,13 @@ void Chorotank::AdvanceBodyActivate(s32 a) {
         mShotColliderBounds[a].mSideContactFunc = (BoundsContactFn) gChorotankShotSideContactFuncs[a];
         mShotColliders[a].InitFromRecord(this, &mShotColliderBounds[a], 0, 0, &mScale);
         mShotColliders[a].AddToList();
-        (*p)++;
-    } else if (*p == -1) {
+        (*bodyStateStep)++;
+    } else if (*bodyStateStep == -1) {
         mBodyActivating = 0;
         mPendingActivations--;
     } else {
-        FrameCounter *q = &mBodyModels[a].mFrameIndexCounter;
-        q->AdvanceFrame();
+        FrameCounter *frameIndexCounter = &mBodyModels[a].mFrameIndexCounter;
+        frameIndexCounter->AdvanceFrame();
         if (mBodyModels[a].mFrameIndexCounter.IsAtEnd() != 0) {
             SetBodyState(a, CHOROTANK_BODY_STATE_READY);
             return;
@@ -1776,8 +1777,8 @@ void Chorotank::RefreshNodeOffset(s32 a) {
 void Chorotank::RefreshNodeOffsetPosition() {
     MtxFx43 a;
     mChoropuModel.TryGetNodeMatrix(5, &a);
-    Vec3 b = gChorotankNodeOffset;
-    MTX_MultVec43(&b, &a, &mNodeOffsetPos);
+    Vec3 chorotankNodeOffset = gChorotankNodeOffset;
+    MTX_MultVec43(&chorotankNodeOffset, &a, &mNodeOffsetPos);
 }
 
 s32 Chorotank::DrawObject() {
@@ -1940,24 +1941,24 @@ void ConcatJointRotation(NNSG3dJntAnmResult *a, Rotation *rotation) {
 }
 
 void WriteTireNodeOffsetsAndRotations(NNSG3dRS *a) {
-    NNSG3dJntAnmResult *p;
+    NNSG3dJntAnmResult *jointAnimResult;
     s32 v = (a->mFlag & 0x10) ? (a->mCurrentNodeDesc) : (-1);
-    Chorotank *q = (Chorotank *) a->mRenderObj->mPtrUser;
-    p = a->mJntAnmResult;
+    Chorotank *chorotank = (Chorotank *) a->mRenderObj->mPtrUser;
+    jointAnimResult = a->mJntAnmResult;
     switch (v) {
         case 1:
-            SetJointTranslation(p, &q->mTireOffsets[0]);
-            ConcatJointRotation(p, &q->mTireRotations[0]);
+            SetJointTranslation(jointAnimResult, &chorotank->mTireOffsets[0]);
+            ConcatJointRotation(jointAnimResult, &chorotank->mTireRotations[0]);
             break;
 
         case 2:
-            SetJointTranslation(p, (Unk0213746cC *) ((u8 *) q + 0xccc) + 1);
-            ConcatJointRotation(p, (Rotation *) ((u8 *) q + 0xcf0) + 1);
+            SetJointTranslation(jointAnimResult, (Unk0213746cC *) ((u8 *) chorotank + 0xccc) + 1);
+            ConcatJointRotation(jointAnimResult, (Rotation *) ((u8 *) chorotank + 0xcf0) + 1);
             break;
 
         case 3:
-            SetJointTranslation(p, (Unk0213746cC *) ((u8 *) q + 0xccc) + 2);
-            ConcatJointRotation(p, (Rotation *) ((u8 *) q + 0xcf0) + 2);
+            SetJointTranslation(jointAnimResult, (Unk0213746cC *) ((u8 *) chorotank + 0xccc) + 2);
+            ConcatJointRotation(jointAnimResult, (Rotation *) ((u8 *) chorotank + 0xcf0) + 2);
             break;
     }
 }
@@ -1985,10 +1986,10 @@ s32 Chorotank::Release() {
 }
 
 void Chorotank::AddDamageAndStartHurtOrDefeat(s32 a) {
-    s32 v = mDamage;
-    mDamage = v + a;
+    s32 damage = mDamage;
+    mDamage = damage + a;
     s32 w = mDamage >> 12;
-    if (w == (v >> 12)) {
+    if (w == (damage >> 12)) {
         SetChoropuCurrentFunc(func_ov019_021322c0_inline());
         return;
     }
@@ -2015,14 +2016,14 @@ void Chorotank::ResolveContactWithPlayer(Collider *collider, ReactiveObject *rea
     u8 c;
     PlaneVector e;
     c = (collider->mHalfOverlapColumns[0] & 0x80000000) >> 31 ^ 1;
-    s32 r = ResolveStompContact(collider, 0x480, 1, 1);
-    if (r != 0) {
+    s32 stompContactResult = ResolveStompContact(collider, 0x480, 1, 1);
+    if (stompContactResult != 0) {
         reactiveObject->mMoveSpeed = data_ov019_0213704c[c];
-        if (r == 1) {
-            s32 v = (s64) mDamage;
+        if (stompContactResult == 1) {
+            s32 damage = (s64) mDamage;
             AddDamageAndStartHurtOrDefeat(0x1000);
             s32 w = mDamage >> 12;
-            if (w > v >> 12) {
+            if (w > damage >> 12) {
                 s32 d = mChoropuPos.y - mPos.y + 0x18000;
                 s32 f = mChoropuPos.x - mPos.x;
                 e.mX = f;
@@ -2038,10 +2039,10 @@ void Chorotank::ResolveContactWithPlayer(Collider *collider, ReactiveObject *rea
 
 void Chorotank::ReactToProjectile() {
     PlaneVector e;
-    s32 v = mDamage;
+    s32 damage = mDamage;
     AddDamageAndStartHurtOrDefeat(0x600);
     s32 w = mDamage >> 12;
-    if (w > (v >> 12)) {
+    if (w > (damage >> 12)) {
         s32 c = mChoropuPos.y - mPos.y + 0x18000;
         s32 d = mChoropuPos.x - mPos.x;
         e.mX = d;
@@ -2137,10 +2138,10 @@ void Chorotank::ReactToPowerThreeContact() {
 
 void Chorotank::ReactToEnemyContact() {
     PlaneVector e;
-    s32 v = mDamage;
+    s32 damage = mDamage;
     AddDamageAndStartHurtOrDefeat(0x800);
     s32 w = mDamage >> 12;
-    if (w > (v >> 12)) {
+    if (w > (damage >> 12)) {
         s32 c = mChoropuPos.y - mPos.y + 0x18000;
         s32 d = mChoropuPos.x - mPos.x;
         e.mX = d;
@@ -2525,8 +2526,8 @@ void Chorotank::ResetFogTable() {
     G3X_SetFog(1, 0, 2, 0x1800);
     mFogTableByte = 0x80;
     mFogPulseStarted = 0;
-    u32 a = mFogTableByte;
-    u32 b = a << 24 | a << 16 | a << 8 | a;
+    u32 fogTableByte = mFogTableByte;
+    u32 b = fogTableByte << 24 | fogTableByte << 16 | fogTableByte << 8 | fogTableByte;
     for (s32 i = 0; i < 8; i++) {
         mFogTable[i] = b;
     }

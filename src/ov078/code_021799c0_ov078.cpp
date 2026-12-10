@@ -213,7 +213,7 @@ BOOL Hojiro::AdvanceStopThenAccelerate() {
         }
         mIsAngleZDecreasing = 0;
         mTargetVelocity.x = 0;
-        mSpeedPerCall = data_ov078_0217b210[mMoveKind];
+        mSpeedPerCall = gHojiroSpeedPerCallByMoveKind[mMoveKind];
         mStep = 0;
         mUnk_5b2 = 0;
     } else if (step != -1) {
@@ -509,7 +509,7 @@ const s32 gInitialVelocityXByFacing[2] = {0x800, -0x800};
 const s32 data_ov078_0217b230[2] = {0x1c00, -0x1c00};
 const s32 data_ov078_0217b228[2] = {0x1800, -0x2000};
 const s32 data_ov078_0217b260[2] = {0x80, 0x80};
-const s32 data_ov078_0217b210[2] = {0x80, 0x80};
+const s32 gHojiroSpeedPerCallByMoveKind[2] = {0x80, 0x80};
 const s32 gDefeatedVelocityXByOppositeFacing[2] = {0x800, -0x800};
 const s16 gAngleZLimitByMoveKind[4] = {0x600, 0x400, 0x400, 0};
 const s16 gAngleZPerCallByMoveKind[4] = {0x80, 0x100, 0x100, 0};

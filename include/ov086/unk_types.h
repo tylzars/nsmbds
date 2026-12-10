@@ -70,6 +70,6 @@ extern const u32 gModelFileIds[2];
 extern const s32 gLineHalfLengths[2];
 extern const s32 gQuadOffsetsHorizontal[2];
 extern const s32 gQuadLengths[2];
-extern const ColliderParams data_ov086_0217eb40;
+extern const ColliderParams gSandTornadoColliderParams;
 
 void ResolveSandTornadoContact(Collider *ownerCollider, Collider *otherCollider);

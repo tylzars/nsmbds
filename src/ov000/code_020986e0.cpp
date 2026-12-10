@@ -1574,16 +1574,16 @@ Unk0209dab8A *ReactiveObject::CreateContentObjectBySlotSide(Vector *position, u3
     s32 deltaX;
     deltaX = slotPositionCopy.x - position->x;
     k = e != 0 && deltaX > 0;
-    u32 t = gContentObjectCodes[b];
-    startValues = startValues | t | k << 31 | slot << 16;
+    u32 contentObjectCode = gContentObjectCodes[b];
+    startValues = startValues | contentObjectCode | k << 31 | slot << 16;
     if (f != 0) {
         startValues |= 0x1000;
     }
     createdObject =
         (Unk0209dab8A *) CreateWithStartValues(PROCESS_KIND_CONTENT_OBJECT, startValues, position, NULL, NULL, NULL);
-    if (t == 2) {
+    if (contentObjectCode == 2) {
         StartSoundId(SE_OBJ_GET_COIN, &mPos);
-    } else if (t == 5) {
+    } else if (contentObjectCode == 5) {
         StartSoundId(SE_OBJ_HUGE_KINO_APP, position);
     } else {
         StartSoundId(SE_OBJ_GOOD_ITEM_APPEAR, position);
@@ -1593,13 +1593,13 @@ Unk0209dab8A *ReactiveObject::CreateContentObjectBySlotSide(Vector *position, u3
 
 Unk0209dab8A *ReactiveObject::CreateContentObjectWithSound(Vector *position, u32 b, u32 slot, u32 startValues, u8 e) {
     Unk0209dab8A *createdObject;
-    u32 t = gContentObjectCodes[b];
-    startValues = startValues | t | (e << 31) | (slot << 16) | 0x1000;
+    u32 contentObjectCode = gContentObjectCodes[b];
+    startValues = startValues | contentObjectCode | (e << 31) | (slot << 16) | 0x1000;
     createdObject =
         (Unk0209dab8A *) CreateWithStartValues(PROCESS_KIND_CONTENT_OBJECT, startValues, position, NULL, NULL, NULL);
-    if (t == 2) {
+    if (contentObjectCode == 2) {
         StartSoundId(SE_OBJ_GET_COIN, &mPos);
-    } else if (t == 5) {
+    } else if (contentObjectCode == 5) {
         StartSoundId(SE_OBJ_HUGE_KINO_APP, position);
     } else {
         StartSoundId(SE_OBJ_GOOD_ITEM_APPEAR, position);
@@ -2657,15 +2657,15 @@ void CreateEntriesAtEdge(EntryScanRange *scanRange, s32 slot, s32 c) {
     s32 y1;
     s32 k;
     s32 l;
-    s32 m;
-    s32 q0;
-    s32 q1;
-    s32 q2;
-    s32 q3;
-    s32 q4;
-    s32 q5;
-    s32 q6;
-    s32 q7;
+    s32 wrapMask;
+    s32 edgeX;
+    s32 edgeY;
+    s32 left;
+    s32 right;
+    s32 top;
+    s32 bottom;
+    s32 directionX;
+    s32 directionY;
     ObjectKindRow *kindRow;
     ObjectEntry *entryCursor;
     if (entryCount == 0) {
@@ -2675,14 +2675,14 @@ void CreateEntriesAtEdge(EntryScanRange *scanRange, s32 slot, s32 c) {
     entryCursor = gRectFirstEntry[rectId];
     flagCursor = gEntryFlagTable + tableOffset;
     timerCursor = gEntryTimerTable + tableOffset;
-    q0 = scanRange->mEdgeX;
-    q1 = scanRange->mEdgeY;
-    q2 = scanRange->mLeft;
-    q3 = scanRange->mRight;
-    q4 = scanRange->mTop;
-    q5 = scanRange->mBottom;
-    q6 = scanRange->mDirectionX;
-    q7 = scanRange->mDirectionY;
+    edgeX = scanRange->mEdgeX;
+    edgeY = scanRange->mEdgeY;
+    left = scanRange->mLeft;
+    right = scanRange->mRight;
+    top = scanRange->mTop;
+    bottom = scanRange->mBottom;
+    directionX = scanRange->mDirectionX;
+    directionY = scanRange->mDirectionY;
     for (i = 0; i != entryCount; i++) {
         u16 h;
         if (!(*flagCursor & 1)) {
@@ -2693,37 +2693,37 @@ void CreateEntriesAtEdge(EntryScanRange *scanRange, s32 slot, s32 c) {
             x1 = x0 + kindRow->mEndBoundsSizeX;
             y1 = y0 + kindRow->mEndBoundsSizeY;
             if ((u8) (gCourseTables[0]->mBits & 0x20)) {
-                m = gWrapMask;
-                if (m != 0xfffff) {
-                    x0 &= m >> 16;
-                    x1 &= m >> 16;
+                wrapMask = gWrapMask;
+                if (wrapMask != 0xfffff) {
+                    x0 &= wrapMask >> 16;
+                    x1 &= wrapMask >> 16;
                 }
             }
-            k = (q6 != 0) ? (x0) : (x1);
-            l = (q7 != 0) ? (y0) : (y1);
+            k = (directionX != 0) ? (x0) : (x1);
+            l = (directionY != 0) ? (y0) : (y1);
             if (c == 1) {
-                if (k == q0) {
-                    if (q6 != 1) {
-                        if (q6 < 0) {
-                            if (q3 == x0 && q5 >= y0 && q4 <= y1) {
+                if (k == edgeX) {
+                    if (directionX != 1) {
+                        if (directionX < 0) {
+                            if (right == x0 && bottom >= y0 && top <= y1) {
                                 h++;
                             }
                         } else {
-                            if (q2 == x1 && q5 >= y0 && q4 <= y1) {
+                            if (left == x1 && bottom >= y0 && top <= y1) {
                                 h++;
                             }
                         }
                     }
                 } else {
                     y0 = entryCursor->mTileY + kindRow->mRectOffsetY;
-                    if (l == q1) {
-                        if (q7 != 1) {
-                            if (q7 < 0) {
-                                if (q5 == y0 && q3 >= x0 && q2 <= x1) {
+                    if (l == edgeY) {
+                        if (directionY != 1) {
+                            if (directionY < 0) {
+                                if (bottom == y0 && right >= x0 && left <= x1) {
                                     h++;
                                 }
                             } else {
-                                if (q4 == y1 && q3 >= x0 && q2 <= x1) {
+                                if (top == y1 && right >= x0 && left <= x1) {
                                     h++;
                                 }
                             }
@@ -2731,10 +2731,10 @@ void CreateEntriesAtEdge(EntryScanRange *scanRange, s32 slot, s32 c) {
                     }
                 }
             } else {
-                if (k == q0 && q5 >= y0 && q4 <= y1) {
+                if (k == edgeX && bottom >= y0 && top <= y1) {
                     h++;
                 }
-                if (l == q1 && q3 >= x0 && q2 <= x1) {
+                if (l == edgeY && right >= x0 && left <= x1) {
                     h++;
                 }
             }

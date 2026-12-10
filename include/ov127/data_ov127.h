@@ -342,7 +342,7 @@ extern s32 data_ov127_020b377c[];
 extern s32 data_ov127_020b379c[];
 extern s32 data_ov127_020b37dc[];
 
-extern void *data_ov127_020b381c[];
+extern void *gFallMarkerImageByImageIndex[];
 extern s32 data_ov127_020b3828[];
 extern s32 data_ov127_020b3840[];
 extern s32 data_ov127_020b3858[];

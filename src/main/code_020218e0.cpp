@@ -284,8 +284,8 @@ void StoreEmitterHalfword(ParticleEmitter *particleEmitter, void *b) {
     particleEmitter->mUnk_74 = *(u16 *) b;
 }
 
-void *CreateEmitterAtWithHalfword(u32 a, Vector &b, void *c) {
-    return CreateEmitterAtWithOptionalCallback(a, &b, c, StoreEmitterHalfword);
+void *CreateEmitterAtWithHalfword(u32 resourceId, Vector &b, void *c) {
+    return CreateEmitterAtWithOptionalCallback(resourceId, &b, c, StoreEmitterHalfword);
 }
 
 ParticleEmitter *func_02022a04(u32 a) {
@@ -333,13 +333,13 @@ u32 KeepOrAddEmitterEntry(u32 handle, u32 emitterIndex, const Vector &position, 
 
 u32 KeepOrCreateSecondEmitterEntry(u32 handle, u32 emitterIndex, Vector &position, const s16 *d, const s32 *e,
                                    const s16 *f, s32 *keeper) {
-    SPLManager *m = gEmitterManagers->mSecondEmitterManager;
+    SPLManager *secondEmitterManager = gEmitterManagers->mSecondEmitterManager;
     u32 r;
 
-    if (m == NULL) {
+    if (secondEmitterManager == NULL) {
         return 0;
     }
-    gActiveEmitterManager = m;
+    gActiveEmitterManager = secondEmitterManager;
     r = KeepOrAddEmitterEntry(handle, emitterIndex, position, d, e, f, keeper);
     gActiveEmitterManager = gEmitterManagers->mFirstEmitterManager;
     return r;
@@ -618,12 +618,12 @@ BOOL TryStopEmitByHandle(u32 handle) {
 
 BOOL TryStopEmitInSecondManager(u32 handle) {
     BOOL result;
-    SPLManager *m = gEmitterManagers->mSecondEmitterManager;
+    SPLManager *secondEmitterManager = gEmitterManagers->mSecondEmitterManager;
 
-    if (m == NULL) {
+    if (secondEmitterManager == NULL) {
         return FALSE;
     }
-    gActiveEmitterManager = m;
+    gActiveEmitterManager = secondEmitterManager;
     result = TryStopEmitByHandle(handle);
     gActiveEmitterManager = gEmitterManagers->mFirstEmitterManager;
     return result;
@@ -775,10 +775,10 @@ s32 CreateEmitterEntry(EmitterEntry *emitterEntry, u32 handle, u32 emitterIndex,
     }
     p->mUnk_40 = 0;
     if (e != NULL) {
-        ParticleEmitter *q = emitterEntry->mEmitter;
-        q->mUnk_50 = e[0];
-        q->mUnk_52 = e[1];
-        q->mUnk_54 = e[2];
+        ParticleEmitter *emitter = emitterEntry->mEmitter;
+        emitter->mUnk_50 = e[0];
+        emitter->mUnk_52 = e[1];
+        emitter->mUnk_54 = e[2];
     }
     if (f != NULL) {
         emitterEntry->mEmitter->mUnk_78 = *f;
@@ -867,7 +867,7 @@ EmitterEntry *FindEmitterEntry(EmitterEntryTable *table, u32 handle) {
     return NULL;
 }
 
-s32 AddEmitterEntry(EmitterEntryTable *emitterEntryTable, u32 emitterIndex, s32 *c, const s16 *d, const s32 *e,
+s32 AddEmitterEntry(EmitterEntryTable *emitterEntryTable, u32 emitterIndex, s32 *position, const s16 *d, const s32 *e,
                     const s16 *f, EmitterKeeper *emitterKeeper) {
     s32 i;
     for (i = 0; i < gEmitterEntryCount; i++) {
@@ -877,7 +877,8 @@ s32 AddEmitterEntry(EmitterEntryTable *emitterEntryTable, u32 emitterIndex, s32 
                 emitterEntryTable->mLastHandle++;
             }
             if (CreateEmitterEntry(&emitterEntryTable->mEntries[emitterEntryTable->mSearchStartIndex],
-                                   emitterEntryTable->mLastHandle, emitterIndex, c, d, e, f, emitterKeeper) == 0) {
+                                   emitterEntryTable->mLastHandle, emitterIndex, position, d, e, f,
+                                   emitterKeeper) == 0) {
                 return 0;
             }
             LinkEmitterEntry(emitterEntryTable, &emitterEntryTable->mEntries[emitterEntryTable->mSearchStartIndex]);
@@ -890,26 +891,26 @@ s32 AddEmitterEntry(EmitterEntryTable *emitterEntryTable, u32 emitterIndex, s32 
 
 void LinkEmitterEntry(EmitterEntryTable *table, EmitterEntry *entry) {
     u32 i = entry->mHandle & EMITTER_ENTRY_HANDLE_CHAIN_MASK;
-    EmitterEntry *h = table->mChainHeads[i];
-    if (h == NULL) {
+    EmitterEntry *chainHead = table->mChainHeads[i];
+    if (chainHead == NULL) {
         table->mChainHeads[i] = entry;
     } else {
-        h->mPrev = entry;
+        chainHead->mPrev = entry;
         entry->mNext = table->mChainHeads[i];
         table->mChainHeads[i] = entry;
     }
 }
 
 void UnlinkAndFreeEmitterEntry(EmitterEntryTable *table, EmitterEntry *entry) {
-    EmitterEntry *p = entry->mPrev;
-    EmitterEntry *n = entry->mNext;
-    if (p == NULL) {
-        table->mChainHeads[entry->mHandle & EMITTER_ENTRY_HANDLE_CHAIN_MASK] = n;
+    EmitterEntry *prev = entry->mPrev;
+    EmitterEntry *next = entry->mNext;
+    if (prev == NULL) {
+        table->mChainHeads[entry->mHandle & EMITTER_ENTRY_HANDLE_CHAIN_MASK] = next;
     } else {
-        p->mNext = n;
+        prev->mNext = next;
     }
-    if (n != NULL) {
-        n->mPrev = p;
+    if (next != NULL) {
+        next->mPrev = prev;
     }
     FreeEmitterEntry(entry);
 }

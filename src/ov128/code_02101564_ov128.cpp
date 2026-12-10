@@ -114,4 +114,4 @@ OamSourceEntry *gDasherImages[11] = {data_ov128_021016fc, data_ov128_0210198c, d
                                      data_ov128_02101d7c, data_ov128_0210203c, data_ov128_0210219c};
 OamSourceEntry data_ov128_02101568[5] = {
     {0x403040f8, 0x31ea}, {0x401040f8, 0x31ea}, {0x41f040f8, 0x31ea}, {0x41d040f8, 0x31ea}, {0x41b040f8, 0xffff31ea}};
-OamSourceEntry *data_ov128_02101564 = data_ov128_02101568;
+OamSourceEntry *gPieceZoneSceneOamEntry = data_ov128_02101568;

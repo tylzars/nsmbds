@@ -6,8 +6,8 @@
 
 extern Unk020d5238Fn gTitleFlasherStateHandlers[];
 extern TitleKoopajrFn gTitleKoopajrStateHandlers[];
-extern ShellGreenBFn data_ov009_020dbf9c[];
-extern TitleCharacterFn data_ov009_020dbfbc[];
+extern ShellGreenBFn gShellGreenBStateHandlerTable[];
+extern TitleCharacterFn gTitleCharacterStateHandlerTable[];
 extern const u16 gTitleKoopajrSecondSoundFrames[];
 extern const u16 gTitleKoopajrFirstSoundFrames[];
 

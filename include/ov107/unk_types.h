@@ -23,7 +23,7 @@ struct Unk0218a3b0A {
 BOOL LoadTextureById(u32 fileId);
 s32 ComputeAngleFromSineRatio(s32 numerator, s32 denominator);
 
-extern PendulumChainFn data_ov107_0218a9a0[2];
+extern PendulumChainFn gPendulumChainHandlersByRiderDriven[2];
 
 class Vector;
 class SlotPlayer;

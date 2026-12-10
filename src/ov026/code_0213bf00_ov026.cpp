@@ -18,7 +18,8 @@ inline Vector::Vector() {}
 const TileBoundsRecord data_ov026_0213d788 = {0, 0, 0};
 const TileBoundsRecord data_ov026_0213d794 = {0, 0x6000, 0x6000};
 ProcessKindRecord gHanabiRecord = {{CreateHanabi, 0x95, 0xad}, LoadHanabiFiles};
-const ColliderParams data_ov026_0213d7a0 = {0, 0x8000, 0x8000, 0x8000, 4, 0, 0x293, -2, 0, ResolveEnemyOrPlayerContact};
+const ColliderParams gHanabiColliderParams = {0, 0x8000, 0x8000, 0x8000, 4,
+                                              0, 0x293,  -2,     0,      ResolveEnemyOrPlayerContact};
 const s16 data_ov026_0213d784[2] = {0x800, -0x800};
 const s16 data_ov026_0213d780[2] = {0x1800, -0x1800};
 
@@ -326,7 +327,7 @@ s32 Hanabi::TryInitOnCreate() {
     mCenterOffset.z = 0;
     mUnk_4f0 = 0;
     mStompSoundId = 0x6f;
-    mCollider.SetupCollider(this, &data_ov026_0213d7a0, 0);
+    mCollider.SetupCollider(this, &gHanabiColliderParams, 0);
     mCollider.AddToColliderList();
     mMainTileContact.SetBoundsFromObject(this, &data_ov026_0213d788, NULL, &data_ov026_0213d794, NULL);
     mUnk_4dc = 0;

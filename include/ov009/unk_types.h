@@ -647,7 +647,7 @@ public:
     /* 1c0 */ s32 mFadeAlpha;
 };
 
-extern Unk020d8918Fn data_ov009_020dc188[];
+extern Unk020d8918Fn gSLogoStateHandlerTable[];
 
 // SHana: hana is Japanese for flower; the stems s_hana1, s_hana2 and s_hana are the two flower models and their
 // animation file.

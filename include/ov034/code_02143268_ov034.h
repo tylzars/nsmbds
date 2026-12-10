@@ -4,4 +4,4 @@
 
 struct ColliderParams;
 
-extern const ColliderParams data_ov034_02144fe0;
+extern const ColliderParams gBattanColliderParams;

@@ -121,7 +121,7 @@ s32 WaterlandUzu::TryInitOnCreate() {
     mWaterlandUzuNsbmdAndNsbca.StartAnimation(0, 0, 0x800, 0);
     mWaterlandUzuNsbta.StartAnimation(0, 0, 0x800, 0);
     mHidesWhenShrunk = mCreationParam & 1;
-    mCollider.SetupCollider(this, &data_ov087_0217f5e0, 0);
+    mCollider.SetupCollider(this, &gWaterlandUzuColliderParams, 0);
     mCollider.AddToColliderList();
     return TRUE;
 }
@@ -185,8 +185,8 @@ BOOL WaterlandUzu::AdvanceTimerThenShrinkState(s32 a) {
             mCollider.AddToColliderList();
         } else {
             if (step == 1) {
-                s32 isOutsideFirstSlotView = IsBoundsOutsideView(&mPos, &data_ov087_0217f5d0, 0);
-                s32 isOutsideSecondSlotView = IsBoundsOutsideView(&mPos, &data_ov087_0217f5d0, 1);
+                s32 isOutsideFirstSlotView = IsBoundsOutsideView(&mPos, &gWaterlandUzuBoundsRect, 0);
+                s32 isOutsideSecondSlotView = IsBoundsOutsideView(&mPos, &gWaterlandUzuBoundsRect, 1);
                 if (isOutsideFirstSlotView == 0 || isOutsideSecondSlotView == 0) {
                     mCurrentFuncStep = mCurrentFuncStep + 1;
                 }
@@ -226,7 +226,7 @@ BOOL WaterlandUzu::AdvanceShrinkState(s32 a) {
     return TRUE;
 }
 
-const BoundsRect data_ov087_0217f5d0 = {0, 0x30000, 0x10000, 0x30000};
+const BoundsRect gWaterlandUzuBoundsRect = {0, 0x30000, 0x10000, 0x30000};
 
 BOOL WaterlandUzu::AdvanceGrowState(s32 a) {
     s8 step = mCurrentFuncStep;
@@ -252,4 +252,5 @@ BOOL WaterlandUzu::AdvanceGrowState(s32 a) {
 }
 
 ProcessKindRecord gWaterlandUzuRecord = {{CreateWaterlandUzu, 0xe2, 0xbd}, LoadWaterlandUzuFiles};
-const ColliderParams data_ov087_0217f5e0 = {0, 0x50000, 0x50000, 0x90000, 4, 0, 0x21, 0, 0, ResolveWaterlandUzuContact};
+const ColliderParams gWaterlandUzuColliderParams = {0, 0x50000, 0x50000, 0x90000, 4,
+                                                    0, 0x21,    0,       0,       ResolveWaterlandUzuContact};

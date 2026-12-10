@@ -47,7 +47,7 @@ gPuyoLiftRecord kind:data(any) addr:0x02186370 ambiguous
 gFlagRampRecord kind:data(any) addr:0x021864d0 ambiguous
 _ZGVstateFuncs$3298 kind:bss addr:0x02186600 local
 stateFuncs$3298 kind:bss(size=0x10) addr:0x02186604 local
-data_ov099_02186614 kind:bss addr:0x02186614
-data_ov099_02186634 kind:bss(size=0x20) addr:0x02186634
+gFlagRampHandlersByState kind:bss addr:0x02186614
+gFlagRampStateFuncTable kind:bss(size=0x20) addr:0x02186634
 _ZTV8PuyoLift kind:data(word[69]) addr:0x0218637c
 _ZTV8FlagRamp kind:data(word[69]) addr:0x021864dc

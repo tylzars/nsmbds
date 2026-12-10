@@ -1345,7 +1345,7 @@ gFadeFrames kind:bss addr:0x020ee8a8
 gStateTimer kind:bss addr:0x020ee8ac
 gSubScreenState kind:bss addr:0x020ee8b0
 gPrevLineFrameSum kind:bss addr:0x020ee8b4
-data_ov008_020ee8b8 kind:bss addr:0x020ee8b8
+gSubScreenStateCounter kind:bss addr:0x020ee8b8
 gAddedLineCount kind:bss addr:0x020ee8bc
 gLineEntryCount kind:bss addr:0x020ee8c0
 gGlyphCount kind:bss addr:0x020ee8c4

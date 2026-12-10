@@ -106,12 +106,12 @@ BOOL KaitenWaku::SetCurrentFunc(KaitenWakuFn *newFuncEntry) {
     return TRUE;
 }
 
-KaitenWakuFn data_ov100_021899c8 = &KaitenWaku::AdvanceUntilTriggered;
+KaitenWakuFn gKaitenWakuHandler = &KaitenWaku::AdvanceUntilTriggered;
 KaitenWakuFn gFlipFuncEntry = &KaitenWaku::AdvanceFlip;
 
 void KaitenWaku::AdvanceCurrentFuncOrDefault() {
     if (mCurrentFuncEntry == NULL) {
-        SetCurrentFunc(&data_ov100_021899c8);
+        SetCurrentFunc(&gKaitenWakuHandler);
     }
     (this->*(*mCurrentFuncEntry))();
 }
@@ -358,7 +358,7 @@ BOOL KaitenWaku::AdvanceFlip() {
             } else {
                 mRotation.mAngleY = 0;
             }
-            SetCurrentFunc(&data_ov100_021899c8);
+            SetCurrentFunc(&gKaitenWakuHandler);
         }
     }
     return TRUE;
@@ -413,7 +413,7 @@ s32 KaitenWaku::TryInitOnCreate() {
     mIsTriggered = 0;
     mContactObjectCount = 0;
     mCollider.AddToColliderList();
-    SetCurrentFunc(&data_ov100_021899c8);
+    SetCurrentFunc(&gKaitenWakuHandler);
     return TRUE;
 }
 

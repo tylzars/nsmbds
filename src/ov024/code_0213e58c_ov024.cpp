@@ -38,7 +38,7 @@ BOOL Firebar1::SetCurrentFunc(Firebar1Fn *newFuncEntry) {
 
 void Firebar1::AdvanceCurrentFuncOrDefault() {
     if (mCurrentFuncEntry == NULL) {
-        SetCurrentFunc(&data_ov024_0213fac0);
+        SetCurrentFunc(&gFirebar1Handler);
     }
     (this->*(*mCurrentFuncEntry))();
 }
@@ -119,12 +119,12 @@ s32 Firebar1::TryInitOnCreate() {
         return 0;
     }
     mPos.z = 0x80000;
-    u32 v1 = mCreationParam;
+    u32 creationParam = mCreationParam;
     mBarAngle = 0;
-    mHasOppositeBar = v1 >> 4 & 0xf;
-    mBarAngleStepMode = v1 >> 8 & 0xf;
-    mIsAngleDecreasing = v1 >> 12 & 1;
-    mBarSegmentCount = v1 & 0xf;
+    mHasOppositeBar = creationParam >> 4 & 0xf;
+    mBarAngleStepMode = creationParam >> 8 & 0xf;
+    mIsAngleDecreasing = creationParam >> 12 & 1;
+    mBarSegmentCount = creationParam & 0xf;
     mScale.x = 0x1000;
     mScale.y = 0x1000;
     mScale.z = 0x1000;
@@ -133,14 +133,14 @@ s32 Firebar1::TryInitOnCreate() {
         colliderCount = colliderCount << 1;
         colliderCount = (u16) colliderCount;
     }
-    mCollider.SetupCollider(this, &data_ov024_0213f230, 0);
+    mCollider.SetupCollider(this, &gFirebar1ColliderParams, 0);
     mCollider.mParams.mOffsetX = 0;
     mCollider.mParams.mOffsetY = 0x8000;
     mCollider.mParams.mHalfWidth = 0x8000;
     mCollider.mParams.mHalfHeight = 0x8000;
     mCollider.AddToColliderList();
     for (u8 i = 0; i < colliderCount; i++) {
-        ((&mUnk_4b4[i]))->SetupCollider(this, &data_ov024_0213f230, 0);
+        ((&mUnk_4b4[i]))->SetupCollider(this, &gFirebar1ColliderParams, 0);
         ((&mUnk_4b4[i]))->AddToColliderList();
     }
 
@@ -158,7 +158,7 @@ s32 Firebar1::TryInitOnCreate() {
         multiplier += 12;
     }
 
-    SetCurrentFunc(&data_ov024_0213fac0);
+    SetCurrentFunc(&gFirebar1Handler);
     return 1;
 }
 
@@ -226,7 +226,8 @@ s32 Firebar1::Release() {
     return TRUE;
 }
 
-Firebar1Fn data_ov024_0213fac0 = &Firebar1::AdvanceBarRotation;
+Firebar1Fn gFirebar1Handler = &Firebar1::AdvanceBarRotation;
 
-const ColliderParams data_ov024_0213f230 = {0, 0x8000, 0x4000, 0x4000, 4, 0, 0x83, 4, 0, ResolveEnemyOrPlayerContact};
+const ColliderParams gFirebar1ColliderParams = {0, 0x8000, 0x4000, 0x4000, 4,
+                                                0, 0x83,   4,      0,      ResolveEnemyOrPlayerContact};
 ProcessKindRecord gFirebar1Record = {{CreateFirebar1, 0x41, 0x4f}, LoadFirebar1Files};

@@ -50,7 +50,7 @@ struct ObjectKindRow {
     /* 12 */ u16 mExtraFlags;
 };
 
-extern u16 data_0203c83c[];
+extern u16 gCourseTablesRoamingValues[];
 extern Unk0209da0c gCoinPositions[];
 extern ObjectKindRow gKindIndexRows[326];
 

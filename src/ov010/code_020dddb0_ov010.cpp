@@ -959,10 +959,10 @@ s32 KoopaTroopa::DrawObject() {
     if (mStateNumber == 1) {
         rotationCenter.mCenterY = -8;
     }
-    u8 v2 = ComputeStateDrawFlags(0);
+    u8 stateDrawFlags = ComputeStateDrawFlags(0);
     u8 drawParam = gDrawParamByKind[mCreationParam & 3];
-    mEntryTable.AddCurrentRowMainOamEntries(position.x, position.y, v2 | direction, drawParam, 3, &drawScale,
-                                            rotation.mAngleX, &rotationCenter, 0);
+    mEntryTable.AddCurrentRowMainOamEntries(position.x, position.y, stateDrawFlags | direction, drawParam, 3,
+                                            &drawScale, rotation.mAngleX, &rotationCenter, 0);
     if (gWrapLevel == 1) {
         s32 shifted = 0;
         if (position.x < 0x10000) {
@@ -973,8 +973,8 @@ s32 KoopaTroopa::DrawObject() {
             shifted = 1;
         }
         if (shifted != 0) {
-            mEntryTable.AddCurrentRowMainOamEntries(position.x, position.y, v2 | direction, drawParam, 3, &drawScale,
-                                                    rotation.mAngleX, &rotationCenter, 2);
+            mEntryTable.AddCurrentRowMainOamEntries(position.x, position.y, stateDrawFlags | direction, drawParam, 3,
+                                                    &drawScale, rotation.mAngleX, &rotationCenter, 2);
         }
     }
     return 1;

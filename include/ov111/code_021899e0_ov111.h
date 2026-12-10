@@ -8,7 +8,7 @@ struct ProcessKindRecord;
 extern const s32 gHeightLimits[4];
 extern GrowingBlockFn gGrowingBlockUntilBumpFuncEntry;
 extern GrowingBlockFn gGrowingBlockHoldFuncEntry;
-extern GrowingBlockFn data_ov111_0218a770;
+extern GrowingBlockFn gGrowingBlockHandler;
 
 Process *CreateGrowingBlock(void);
 

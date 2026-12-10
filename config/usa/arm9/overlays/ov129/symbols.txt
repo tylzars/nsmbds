@@ -3202,7 +3202,7 @@ data_ov129_0211e788 kind:data(any) addr:0x0211e788
 data_ov129_0211e7b8 kind:data(any) addr:0x0211e7b8
 data_ov129_0211e7e8 kind:data(any) addr:0x0211e7e8
 data_ov129_0211e830 kind:data(word[18]) addr:0x0211e830
-data_ov129_0211e878 kind:data(any) addr:0x0211e878
+gSupplySequenceTable kind:data(any) addr:0x0211e878
 data_ov129_0211e880 kind:data(any) addr:0x0211e880
 data_ov129_0211e888 kind:data(any) addr:0x0211e888
 data_ov129_0211e890 kind:data(any) addr:0x0211e890
@@ -3234,7 +3234,7 @@ data_ov129_0211ea88 kind:data(any) addr:0x0211ea88
 data_ov129_0211ea90 kind:data(any) addr:0x0211ea90
 data_ov129_0211ea98 kind:data(word[4]) addr:0x0211ea98
 data_ov129_0211eaa8 kind:data(any) addr:0x0211eaa8
-data_ov129_0211eab0 kind:data(any) addr:0x0211eab0
+gBoardSceneSequenceTable kind:data(any) addr:0x0211eab0
 data_ov129_0211eab8 kind:data(any) addr:0x0211eab8
 data_ov129_0211ead8 kind:data(any) addr:0x0211ead8
 data_ov129_0211eb20 kind:data(any) addr:0x0211eb20
@@ -3575,7 +3575,7 @@ data_ov129_02120ce8 kind:data(any) addr:0x02120ce8
 data_ov129_02120cf0 kind:data(any) addr:0x02120cf0
 data_ov129_02120cf8 kind:data(any) addr:0x02120cf8
 data_ov129_02120d00 kind:data(any) addr:0x02120d00
-data_ov129_02120d08 kind:data(any) addr:0x02120d08
+gMultiRingPieceSceneSequenceTable kind:data(any) addr:0x02120d08
 data_ov129_02120d10 kind:data(any) addr:0x02120d10
 data_ov129_02120d18 kind:data(any) addr:0x02120d18
 data_ov129_02120d3c kind:data(word[9]) addr:0x02120d3c

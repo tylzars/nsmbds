@@ -208,7 +208,7 @@ extern s32 gViewLeft[2];
 extern s32 gZoomFactorMax[2];
 extern s32 gSubScreenStateBySlot[];
 extern u16 *gTileChangeFlagTables[4];
-extern ReservedByte data_ov000_020cad84;
+extern ReservedByte gTileMapViewReservedByte;
 
 struct Unk020b16a0B {
     /* 00 */ s32 mUnk_00;

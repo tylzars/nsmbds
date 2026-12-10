@@ -331,7 +331,7 @@ BOOL Surface::TryInitWater() {
         gTileMapView->ResetBgWaves(currentSlot);
     }
     mAlpha = (u16) ((parameter >> 16) & 0xff);
-    data_ov000_020cacf0 = mAlpha;
+    gSurfaceAlpha = mAlpha;
     SetDrawFunc(func_ov054_02170250_inline());
     AdvanceNormalState();
     UpdateHorizontalPos();

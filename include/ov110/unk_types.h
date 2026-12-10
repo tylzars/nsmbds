@@ -52,7 +52,7 @@ public:
     /* 4d6 */ u8 pad_4d6[2];
 };
 
-extern const ColliderParams data_ov110_0218a724;
+extern const ColliderParams gWAwaColliderParams;
 extern WAwaFn gWAwaDefaultFuncEntry;
 extern WAwaFn data_ov110_0218a948;
 extern WAwaFn data_ov110_0218a950;

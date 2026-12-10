@@ -312,7 +312,7 @@ s32 WAwa::TryInitOnCreate() {
     mScale.x = 0x1000;
     mScale.y = 0x1000;
     mScale.z = 0x1000;
-    mCollider.SetupCollider(this, &data_ov110_0218a724, 0);
+    mCollider.SetupCollider(this, &gWAwaColliderParams, 0);
     mCollider.mShapeKind = 1;
     mCollider.AddToColliderList();
     mRotationOffset.mX = 0;
@@ -352,11 +352,11 @@ s32 WAwa::DrawObject() {
     ConcatRotationMatrixX(&gScratchMatrix, drawRotation.mAngleX);
     ConcatRotationMatrixZ(&gScratchMatrix, drawRotation.mAngleZ);
     mModel.mDrawMatrix = gScratchMatrix;
-    ModelRender *p = &mModel;
-    p->DrawWithScale(&mDrawScale);
+    ModelRender *model = &mModel;
+    model->DrawWithScale(&mDrawScale);
     return 1;
 }
 
 ProcessKindRecord gWAwaRecord = {{CreateWAwa, 0x7c, 0x8f}, LoadWAwaNsbmd};
-const ColliderParams data_ov110_0218a724 = {0, -0x2000, 0x1c000, 0x1c000, 4,
+const ColliderParams gWAwaColliderParams = {0, -0x2000, 0x1c000, 0x1c000, 4,
                                             0, 0x83,    0x406,   0,       ResolveEnemyOrPlayerContact};

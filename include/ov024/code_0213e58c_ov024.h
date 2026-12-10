@@ -46,8 +46,8 @@ public:
     /* 1cc3 */ u8 pad_1cc3;
 };
 
-extern const ColliderParams data_ov024_0213f230;
-extern Firebar1Fn data_ov024_0213fac0;
+extern const ColliderParams gFirebar1ColliderParams;
+extern Firebar1Fn gFirebar1Handler;
 
 BOOL LoadFirebar1Files(void);
 Process *CreateFirebar1(void);

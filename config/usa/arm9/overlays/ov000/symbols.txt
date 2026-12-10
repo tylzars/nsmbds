@@ -853,9 +853,9 @@ gCornerLeftOwnTileMasks kind:data(any) addr:0x020c6fa8
 @3649 kind:data(any) addr:0x020c6ff8 local
 _ZTV11TileContact kind:data(word[4]) addr:0x020c7000
 gRowPairHeadTilePairs kind:data(any) addr:0x020c7010
-data_ov000_020c7020 kind:data(any) addr:0x020c7020
+gTileRunWriterPairHeadTilePairs kind:data(any) addr:0x020c7020
 gRowHeadTilePairs kind:data(any) addr:0x020c7030
-data_ov000_020c7040 kind:data(any) addr:0x020c7040
+gTileRunWriterHeadTilePairs kind:data(any) addr:0x020c7040
 data_ov000_020c7050 kind:data(any) addr:0x020c7050
 gTilePairValues kind:data(any) addr:0x020c7068
 gRowPairTailTilePairs kind:data(any) addr:0x020c7080
@@ -1001,7 +1001,7 @@ gBg3SequenceImageTables kind:data(any) addr:0x020c7618
 gBg3CycleImageOffsets kind:data(any) addr:0x020c7628
 gSixAndFourRandomTileValues kind:data(any) addr:0x020c7638
 gSixAndHighRandomTileValues kind:data(any) addr:0x020c7648
-data_ov000_020c7658 kind:data(any) addr:0x020c7658
+gTileMapViewTileValueTable kind:data(any) addr:0x020c7658
 gBg2TenImageIndices kind:data(any) addr:0x020c7668
 gBg3LineScrollRowsKind5 kind:data(any) addr:0x020c767c
 gBg3LineScrollRowsKind18 kind:data(any) addr:0x020c7694
@@ -1371,7 +1371,7 @@ data_ov000_020cace0 kind:bss(size=0x2) addr:0x020cace0
 gGlobalTimerCycle kind:bss(size=0x2) addr:0x020cace4
 gIsAutoScrollActive kind:bss(size=0x2) addr:0x020cace8
 gGlobalTimerRemaining kind:bss(size=0x2) addr:0x020cacec
-data_ov000_020cacf0 kind:bss addr:0x020cacf0
+gSurfaceAlpha kind:bss addr:0x020cacf0
 data_ov000_020cacf4 kind:bss addr:0x020cacf4
 gFocusCenterY kind:bss addr:0x020cacf8
 gHorizontalScrollOffset kind:bss addr:0x020cacfc
@@ -1403,7 +1403,7 @@ gBottomBoundOverrides kind:bss addr:0x020cad64
 gLeftScrollBounds kind:bss addr:0x020cad6c
 gSlotTopBounds kind:bss addr:0x020cad74
 data_ov000_020cad7c kind:bss addr:0x020cad7c
-data_ov000_020cad84 kind:bss addr:0x020cad84
+gTileMapViewReservedByte kind:bss addr:0x020cad84
 gViewHeight kind:bss addr:0x020cad8c
 gViewTop kind:bss addr:0x020cad94
 gScrollEdgeX kind:bss addr:0x020cad9c
@@ -1430,7 +1430,7 @@ gZoomFactorMax kind:bss addr:0x020cae24
 gTileChangeFlagTables kind:bss addr:0x020cae50
 gSlotRectLeftRightFixed kind:bss addr:0x020cae60
 gSlotRectTopBottomNegatedFixed kind:bss addr:0x020cae70
-data_ov000_020cae80 kind:bss addr:0x020cae80
+gTileMapViewHandlers kind:bss addr:0x020cae80
 gBg3EntryScreenIndices kind:bss addr:0x020cae98
 gSlotViewCenterPos kind:bss addr:0x020caeb8
 gSlotViewVelocity kind:bss addr:0x020caed8

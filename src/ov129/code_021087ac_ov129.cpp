@@ -1532,7 +1532,7 @@ void Supply::Init(ScreenPoint *screenPointPtr) {
     mSequence.SetupFromTable(data_ov129_0211e678, 2, 1, 1, 1);
     mSequence.mIsRunning = 0;
     mSequence.mScreenGap = GetScreenGap();
-    mHintSequence.SetupFromTable(&data_ov129_0211e878, 2, 0, 1, 1);
+    mHintSequence.SetupFromTable(&gSupplySequenceTable, 2, 0, 1, 1);
     mHintSequence.mScreenGap = GetScreenGap();
     mSequence.TryStartImage(0);
     mScreenPoint.mPosX = screenPointPtr->mPosX;

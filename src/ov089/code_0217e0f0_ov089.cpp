@@ -147,7 +147,7 @@ s32 Seesaw::TryInitOnCreate() {
         return FALSE;
     }
     mPendingReactions = 1;
-    u32 v1 = mCreationParam;
+    u32 creationParam = mCreationParam;
     mScale.x = 0x1000;
     mScale.y = 0x1000;
     mScale.z = 0x1000;
@@ -155,7 +155,7 @@ s32 Seesaw::TryInitOnCreate() {
     mLine.SetupFromArgs(this, 0, 0, 0x8000, 0x84000, -0x84000, 0, 0, NULL);
     mLine.mLineKind = 1;
     mCurrentFunc = 0;
-    u32 v2 = v1 & 0x10000000;
+    u32 v2 = creationParam & 0x10000000;
     mFlagGated = v2;
     if (v2 != 0) {
         SetCurrentFunc(&Seesaw::AdvanceHiddenState, 0);

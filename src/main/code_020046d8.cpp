@@ -57,9 +57,9 @@ void ClearSleepStateDelayedUpdateLoop(void) {
         gSleepState = 0;
     }
     while (1) {
-        s32 b = gSleepIrqsPerFrame;
+        s32 sleepIrqsPerFrame = gSleepIrqsPerFrame;
         if (delayRemaining > 0) {
-            delayRemaining -= b;
+            delayRemaining -= sleepIrqsPerFrame;
         } else {
             UpdateSleep();
         }

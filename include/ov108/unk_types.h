@@ -81,7 +81,7 @@ public:
 
 extern const s32 data_ov108_0218ada4[2];
 extern const s32 data_ov108_0218adac[2];
-extern const ColliderParams data_ov108_0218adb4;
+extern const ColliderParams gCrasherColliderParams;
 extern PendulumChainFn gCrasherDefaultFuncEntry;
 extern PendulumChainFn data_ov108_0218b028;
 extern PendulumChainFn gCrasherApproachVelocityFuncEntry;

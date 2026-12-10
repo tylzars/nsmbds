@@ -228,17 +228,17 @@ void HangingStrip::Update() {
 }
 
 void HangingStrip::GetPointPastEndAndAngle(s32 *outX, s32 *outY, u16 *outAngle, s32 distance) {
-    PlaneVector *p = mStripPoints;
-    u16 angle = FX_Atan2Idx(p[61].mX - p[51].mX, p[51].mY - p[61].mY);
+    PlaneVector *stripPoints = mStripPoints;
+    u16 angle = FX_Atan2Idx(stripPoints[61].mX - stripPoints[51].mX, stripPoints[51].mY - stripPoints[61].mY);
     s32 pastEndX;
     s32 pastEndY;
     *outAngle = angle;
     s32 tableIndex = angle >> 4;
     s32 xFactor = data_02080304[tableIndex * 2];
     s32 yFactor = data_02080304[tableIndex * (u32) 2 + 1];
-    pastEndX = (p[61].mX + p[60].mX >> 1) + ((s32) ((s64) distance * xFactor + 0x800 >> 12) << 3);
+    pastEndX = (stripPoints[61].mX + stripPoints[60].mX >> 1) + ((s32) ((s64) distance * xFactor + 0x800 >> 12) << 3);
     *outX = pastEndX + mTranslation.x;
-    s32 neg14 = -p[61].mY;
+    s32 neg14 = -stripPoints[61].mY;
     pastEndY = -(neg14 + ((u32) (distance * (s64) yFactor + 0x800 >> 12) << 3));
     *outY = pastEndY + mTranslation.y;
 }

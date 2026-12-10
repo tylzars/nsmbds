@@ -10,7 +10,7 @@ extern const s32 data_ov022_0213c4c8[4];
 extern const s32 data_ov022_0213c4d8[4];
 extern const s32 data_ov022_0213c4e8[4];
 extern const s32 data_ov022_0213c4f8[4];
-extern GoombaOrBombheiCreatorFn data_ov022_0213c680;
+extern GoombaOrBombheiCreatorFn gGoombaOrBombheiCreatorHandler;
 
 BOOL LoadGoombaOrBombheiCreatorFiles(void);
 Process *CreateGoombaOrBombheiCreator(void);

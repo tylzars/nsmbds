@@ -41,7 +41,7 @@ static inline PeachAndSignFn func_ov040_02143b94_inline2() {
 
 inline Vector::Vector() {}
 
-const TileBoundsRecord data_ov040_021464a4 = {0, 0, 0};
+const TileBoundsRecord gPeachAndSignBoundsRecord = {0, 0, 0};
 
 ProcessKindRecord gPeachAndSignRecord = {{CreatePeachAndSign, 0x73, 0x85}, LoadPeachFilesAndW3SignAndW6Sign};
 
@@ -429,7 +429,7 @@ s32 PeachAndSign::TryInitOnCreate() {
     mAdvanceRequested = 0;
     mIsExecuteHoldSkipped = 1;
     mPendingReactions = 1;
-    mMainTileContact.SetBoundsFromObject(this, &data_ov040_021464a4, NULL, NULL, NULL);
+    mMainTileContact.SetBoundsFromObject(this, &gPeachAndSignBoundsRecord, NULL, NULL, NULL);
     if (gSaveCache.mWorldIndex == 1 || gSaveCache.mWorldIndex == 4) {
         if (IsNodeKindWorldFlagSet() == 0) {
             if ((mCreationParam & 1) != 0) {

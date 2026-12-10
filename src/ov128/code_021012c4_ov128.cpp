@@ -22,7 +22,7 @@ OamSourceEntry data_ov128_02101338[5] = {
     {0x1fb8000, 0x301a}, {0x1fb0010, 0x305a}, {0x1fb0018, 0x305a}, {0x1fb0020, 0x301b}, {0x1fb80f0, 0xffff301a}};
 OamSourceEntry data_ov128_02101310[5] = {
     {0x1fd8000, 0x301a}, {0x1fd80f0, 0x301a}, {0x1fd0010, 0x305a}, {0x1fd0018, 0x305a}, {0x1fd0020, 0xffff301b}};
-OamSourceEntry *data_ov128_02101360[10] = {
+OamSourceEntry *gPieceZoneSceneOamEntryTable[10] = {
     data_ov128_02101310, data_ov128_021014b8, data_ov128_021013f8, data_ov128_021012d0, data_ov128_02101438,
     data_ov128_02101338, data_ov128_02101388, data_ov128_021013b8, data_ov128_021012f0, data_ov128_02101478};
 OamSourceEntry data_ov128_021012f0[4] = {
@@ -30,4 +30,4 @@ OamSourceEntry data_ov128_021012f0[4] = {
 OamSourceEntry data_ov128_021012d0[4] = {
     {0x8000800f, 0x3017}, {0x4010800f, 0x3019}, {0x800080e7, 0x3097}, {0x401080e7, 0xffff3099}};
 OamSourceEntry data_ov128_021012c8[1] = {{0x81f880f0, 0xffff0100}};
-OamSourceEntry *data_ov128_021012c4 = data_ov128_021012c8;
+OamSourceEntry *gPieceSceneOamEntry = data_ov128_021012c8;

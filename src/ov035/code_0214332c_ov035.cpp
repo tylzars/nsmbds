@@ -57,7 +57,7 @@ void Bakudan::ResolveContactWithPlayer(Collider *a, ReactiveObject *reactiveObje
     mPendingReactions = mPendingReactions | REACTIVE_OBJECT_REACTION_STOMP;
 }
 
-const TileBoundsRecord data_ov035_02143a38 = {0x86002001, -0x8000, 0x7000, {0}};
+const TileBoundsRecord gBakudanBoundsRecord = {0x86002001, -0x8000, 0x7000, {0}};
 ProcessKindRecord gBakudanRecord = {{CreateBakudan, 0x7a, 0x8d}, LoadBakudanFiles};
 
 void Bakudan::ReactToStomp() {
@@ -160,21 +160,21 @@ BOOL Bakudan::AdvanceFallWithRipple(s32 a) {
 }
 
 void Bakudan::func_ov035_02143484() {
-    Vector *p = &mVelocity;
-    p->y = p->y + 0x400;
-    if (p->y > -0xa00) {
-        p->y = -0xa00;
+    Vector *velocity = &mVelocity;
+    velocity->y = velocity->y + 0x400;
+    if (velocity->y > -0xa00) {
+        velocity->y = -0xa00;
     }
 }
 
 void Bakudan::func_ov035_02143428() {
     Vector a;
-    Vector *p = &mPos;
-    a.x = p->x;
-    a.y = p->y;
-    a.z = p->z;
+    Vector *pos = &mPos;
+    a.x = pos->x;
+    a.y = pos->y;
+    a.z = pos->z;
     a.z = 0x200000;
-    CreateEmitters121And122At(*p);
+    CreateEmitters121And122At(*pos);
     RequestEndAndAdjustEntry(1);
 }
 
@@ -187,9 +187,9 @@ s32 Bakudan::TryInitOnCreate() {
     mScale.y = 0x1000;
     mScale.z = 0x1000;
     StartSoundId(SE_EMY_MENBO_SHOOT, &mPos);
-    mMainTileContact.SetBoundsFromObject(this, &data_ov035_02143a38, NULL, NULL, NULL);
+    mMainTileContact.SetBoundsFromObject(this, &gBakudanBoundsRecord, NULL, NULL, NULL);
     mUnk_4c4 = gSurfaceHeights[gCurrentSlot];
-    mCollider.SetupCollider(this, &data_ov035_02143a48, 0);
+    mCollider.SetupCollider(this, &gBakudanColliderParams, 0);
     mCollider.AddToColliderList();
     mEndBoundsSize.mX = 0x10;
     mEndBoundsSize.mY = 0x10;
@@ -232,4 +232,4 @@ s32 Bakudan::Release() {
     return TRUE;
 }
 
-const ColliderParams data_ov035_02143a48 = {0, 0, 0x8000, 0x8000, 4, 0xa, 0x83, -2, 0, ResolveEnemyOrPlayerContact};
+const ColliderParams gBakudanColliderParams = {0, 0, 0x8000, 0x8000, 4, 0xa, 0x83, -2, 0, ResolveEnemyOrPlayerContact};

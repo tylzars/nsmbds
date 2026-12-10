@@ -13,7 +13,7 @@ gChoiceBits kind:data(any) addr:0x020cd114
 gEntryTable kind:data(any) addr:0x020cd118
 __sinit_code_020cc2e0_ov002.cpp kind:function(arm,size=0x3c) addr:0x020cd1c0 local
 .p__sinit_code_020cc2e0_ov002.cpp kind:data(word) addr:0x020cd1fc local
-data_ov002_020cd220 kind:data(any) addr:0x020cd220
+gEntryMenuProcessSlotMaskTable kind:data(any) addr:0x020cd220
 data_ov002_020cd224 kind:data(any) addr:0x020cd224
 data_ov002_020cd228 kind:data(any) addr:0x020cd228
 data_ov002_020cd230 kind:data(any) addr:0x020cd230

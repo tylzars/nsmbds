@@ -37,7 +37,7 @@ s32 TriLift::TryInitOnCreate() {
     if (Lift::TryInitOnCreate() == 0) {
         return FALSE;
     }
-    SetupFromTable(&data_ov100_02188eb0, mUnk_534);
+    SetupFromTable(&gTriLiftStopTable, mUnk_534);
     return TRUE;
 }
 
@@ -51,7 +51,7 @@ s32 TriLift::DrawObject() {
     return TRUE;
 }
 
-const StopTable data_ov100_02188eb0 = {data_ov100_02188eb8, 3};
+const StopTable gTriLiftStopTable = {data_ov100_02188eb8, 3};
 const StopRecord data_ov100_02188eb8[3] = {
     {0xd000, 0x18000, -0x18000, 0}, {0xd000, 0x18000, -0x18000, 0x5555}, {0xd000, 0x18000, -0x18000, 0xaaaa}};
 ProcessKindRecord gTriLiftRecord = {{CreateTriLift, 0xb4, 0xdb}, LoadTriLiftNsbmd};

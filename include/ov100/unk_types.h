@@ -224,9 +224,9 @@ public:
 BOOL ResetNextZIndex(void);
 void LoadIKaitenAmiNsbtx(void);
 
-extern const StopTable data_ov100_02188e68;
-extern const StopTable data_ov100_02188eb0;
-extern const StopTable data_ov100_02188ee8;
+extern const StopTable gRectLiftStopTable;
+extern const StopTable gTriLiftStopTable;
+extern const StopTable gSquareLiftStopTable;
 extern const u32 gRLiftFileIds[2];
 extern const ColliderParams gKaitenWakuColliderParams;
 extern const ColliderParams gKaitenAmiColliderParams;
@@ -238,4 +238,4 @@ extern const s16 gKaitenAmiRotationSteps[2];
 extern const s16 gKaitenWakuRotationSteps[2];
 extern const s32 gCarriedDepths[2];
 extern KaitenWakuFn gFlipFuncEntry;
-extern KaitenWakuFn data_ov100_021899c8;
+extern KaitenWakuFn gKaitenWakuHandler;

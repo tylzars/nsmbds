@@ -43,7 +43,7 @@ _Z11CreateGabonv kind:function(arm,size=0x6c) addr:0x0217b7ec
 data_ov082_0217b858 kind:data(any) addr:0x0217b858
 data_ov082_0217b868 kind:data(any) addr:0x0217b868
 data_ov082_0217b878 kind:data(any) addr:0x0217b878
-data_ov082_0217b888 kind:data(word[7]) addr:0x0217b888
+gIYukidamaColliderParams kind:data(word[7]) addr:0x0217b888
 gGabonYawByFacing kind:data(any) addr:0x0217b8a4
 gGabonCarriedNodeByFacing kind:data(any) addr:0x0217b8a8
 gGabonFlightVelocityXByFacing kind:data(any) addr:0x0217b8b0

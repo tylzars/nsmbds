@@ -2,7 +2,7 @@
 #include "ov129/code_020fe950_ov129.h"
 
 s32 data_ov129_0211eaa8[2] = {0x41f800f8, -0xbfaa};
-FrameSequenceTable data_ov129_0211eab0 = {data_ov129_0211ead8, 6};
+FrameSequenceTable gBoardSceneSequenceTable = {data_ov129_0211ead8, 6};
 s32 data_ov129_0211eab8[8] = {0x70000000, 0x4019, 0x61f00000, 0x4019, 0x500000f0, 0x4019, 0x41f000f0, -0xbfe7};
 s32 data_ov129_0211eb20[18] = {0x31ec4005, 0x409c, 0x20054007,  0x409c, 0x1ee80f0, 0x409a,
                                0x440ef,    0x409c, -0x7e0fff10, 0x401c, 0x1f840eb, 0x401d,

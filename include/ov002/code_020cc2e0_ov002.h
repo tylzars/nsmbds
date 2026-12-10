@@ -66,7 +66,7 @@ extern u8 gSlotCharacterPairs[][2];
 extern s32 data_ov002_020cd300;
 extern s32 gSlotSetupIndex;
 extern const u8 gChoiceBits[];
-extern u8 data_ov002_020cd220[];
+extern u8 gEntryMenuProcessSlotMaskTable[];
 extern void (EntryMenuProcess::*data_ov002_020cd308[2])();
 extern char data_ov002_020cd224[];
 extern char data_ov002_020cd228[];

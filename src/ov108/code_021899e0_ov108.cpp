@@ -514,7 +514,7 @@ s32 Crasher::TryInitOnCreate() {
     mSideBounds.mSecond = 0x1c000;
     mSideBoundsThird = 0xc000;
     mMainTileContact.SetBoundsFromObject(this, &mTopBounds, &mUndersideBounds, &mSideBounds, NULL);
-    mCollider.SetupCollider(this, &data_ov108_0218adb4, 0);
+    mCollider.SetupCollider(this, &gCrasherColliderParams, 0);
     mColliderOffsetX = 0;
     mColliderOffsetY = MUL_FIXED12_ROUNDED(mScale.y, 0x16000);
     mColliderHalfWidth = MUL_FIXED12_ROUNDED(mScale.x, 0xe000);
@@ -578,6 +578,6 @@ PendulumChainFn data_ov108_0218b028 = &Crasher::AdvanceStompedState;
 
 const s32 data_ov108_0218adac[2] = {0x800, -0x800};
 const s32 data_ov108_0218ada4[2] = {0x1800, -0x1800};
-const ColliderParams data_ov108_0218adb4 = {0, 0x16000, 0xe000, 0x16000, 4,
-                                            0, 0x93,    0xfffe, 0,       ResolveEnemyOrPlayerContact};
+const ColliderParams gCrasherColliderParams = {0, 0x16000, 0xe000, 0x16000, 4,
+                                               0, 0x93,    0xfffe, 0,       ResolveEnemyOrPlayerContact};
 ProcessKindRecord gCrasherRecord = {{CreateCrasher, 0x78, 0x8b}, LoadCrasherFiles};

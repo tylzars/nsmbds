@@ -12,7 +12,7 @@ inline Vector::Vector() {}
 
 ProcessKindRecord gPeachRecord = {{CreatePeach, 0x135, 0x12c}, LoadPeachFiles};
 
-Unk020d76e0Fn data_ov009_020dc11c[9] = {
+Unk020d76e0Fn gPeachStateHandlerTable[9] = {
     &Peach::StartOnCreatorHalt,
     &Peach::StopAndStartNoticeAfterFrames,
     &Peach::StartNoticeWaitAfterNoticeEnd,
@@ -187,7 +187,7 @@ void Peach::FollowKoopajr() {
 
 void Peach::SetState(s32 stateNumber) {
     mStateNumber = stateNumber;
-    mStateHandler = data_ov009_020dc11c[stateNumber];
+    mStateHandler = gPeachStateHandlerTable[stateNumber];
     mStateFrames = 0;
 }
 

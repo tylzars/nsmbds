@@ -69,8 +69,8 @@ Process *GasagosoCreator::CreateChildPairNearPlayer(SlotPlayer *player) {
     }
     Vector createPos;
     s8 slotIndex = player->mOwnerSlot;
-    Vector *v8 = &player->mPos;
-    Vector playerPos(*v8);
+    Vector *pos = &player->mPos;
+    Vector playerPos(*pos);
     createPos.x = player->mPos.x + 0x80000;
     createPos.y = gGasagosoCreatorFirstChildY[mCreateCount & 3] - gViewTop[slotIndex];
     createPos.z = 0x80000;

@@ -1249,7 +1249,7 @@ extern u16 gFadeInColorDefault;
 extern u8 data_ov130_0213951c[];
 extern u16 data_ov130_02139524[];
 extern u16 data_ov130_02139528[];
-extern u16 data_ov130_0213954c[];
+extern u16 gLevelButtonImageIndexTable[];
 extern u8 data_ov130_02139540[][2];
 
 void AdvanceMessageCycle(void);

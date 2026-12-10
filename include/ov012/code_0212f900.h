@@ -79,7 +79,7 @@ extern GoalFlagFn gGoalFlagLowerFlagFuncEntry;
 extern GoalFlagFn gGoalFlagUntilGrabbedFuncEntry;
 extern GoalFlagFn gGoalFlagKnockedAwayFuncEntry;
 extern GoalFlagFn gGoalFlagAtBottomFuncEntry;
-extern YajirusiFn data_ov012_02132520;
+extern YajirusiFn gYajirusiHandler;
 
 extern const ColliderParams gGoalFlagColliderParams;
 extern const ColliderParams gGoalFlagTopColliderParams;
@@ -89,7 +89,7 @@ extern const s32 gGoalFlagKnockedVelocityXByFacing[2];
 extern const u16 gGoalFlagAwardHandles[8];
 extern const s32 gGoalFlagScores[8];
 extern const s32 data_ov012_02131f2c[3];
-extern const s16 data_ov012_02131f38[8];
+extern const s16 gYajirusiAngleZTable[8];
 extern const s32 data_ov012_02131f48[4];
 extern const s32 data_ov012_02131f58[7];
 extern const s32 data_ov012_02131f74[9];

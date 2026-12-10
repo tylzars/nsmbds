@@ -54,4 +54,4 @@ data_ov036_021438c8 kind:bss addr:0x021438c8
 data_ov036_021438d0 kind:bss addr:0x021438d0
 gDonketuAccelerateInFacingFuncEntry kind:bss addr:0x021438d8
 gDonketuJumpUntilGroundFuncEntry kind:bss addr:0x021438e0
-data_ov036_021438e8 kind:bss(size=0x8) addr:0x021438e8
+gDonketuHandler kind:bss(size=0x8) addr:0x021438e8

@@ -702,13 +702,14 @@ void ValueTableScene::DrawButtonsAndScaledEntries() {
     buttonPos[2] = &mThirdButtonPos;
     for (i = 0; i < 2; i++) {
         if (i == mButtonChoice) {
-            DrawEachEntryOnLowerWithMatrix(data_ov128_02100e44[i * 2 + 1], buttonPos[i]->mPosX, buttonPos[i]->mPosY,
-                                           NULL);
+            DrawEachEntryOnLowerWithMatrix(gValueTableSceneOamEntryTable[i * 2 + 1], buttonPos[i]->mPosX,
+                                           buttonPos[i]->mPosY, NULL);
         } else {
-            DrawEachEntryOnLowerWithMatrix(data_ov128_02100e44[i * 2], buttonPos[i]->mPosX, buttonPos[i]->mPosY, NULL);
+            DrawEachEntryOnLowerWithMatrix(gValueTableSceneOamEntryTable[i * 2], buttonPos[i]->mPosX,
+                                           buttonPos[i]->mPosY, NULL);
         }
     }
-    entry = data_ov128_02101214;
+    entry = gValueTableSceneScaledOamEntries;
     wavePosition = gScaleCycleRemaining >> 1;
     for (;;) {
         if (wavePosition >= 0 && wavePosition < 4) {
