@@ -440,7 +440,7 @@ void ParticlePool::Clear() {
     }
 }
 
-void ParticlePool::AddBurst(UnkStruct_020030d8 *burstPos) {
+void ParticlePool::AddBurst(PlaneVector *burstPos) {
     for (s32 i = 0; i < 8; i++) {
         for (s32 j = 0; j < 40; j++) {
             if (mActiveFlags[j] == 1) {

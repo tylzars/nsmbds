@@ -188,8 +188,8 @@ static inline TouchButtonFn func_ov127_0209bbd8_inline() {
     return &TouchButton::func_ov127_0209bbd8;
 }
 
-void AddToParticlePool(s32 kind, s16 frames, UnkStruct_020030d8 *position, UnkStruct_020030d8 *velocityOrStartPos,
-                       UnkStruct_020030d8 *gravityOrEndPos, void (*arrivalFunc)()) {
+void AddToParticlePool(s32 kind, s16 frames, PlaneVector *position, PlaneVector *velocityOrStartPos,
+                       PlaneVector *gravityOrEndPos, void (*arrivalFunc)()) {
     s32 i;
     if (position == 0) {
         return;
@@ -202,8 +202,8 @@ void AddToParticlePool(s32 kind, s16 frames, UnkStruct_020030d8 *position, UnkSt
     }
 }
 
-void Particle::Start(s32 kind, s16 frames, UnkStruct_020030d8 *position, UnkStruct_020030d8 *velocityOrStartPos,
-                     UnkStruct_020030d8 *gravityOrEndPos, void (*arrivalFunc)()) {
+void Particle::Start(s32 kind, s16 frames, PlaneVector *position, PlaneVector *velocityOrStartPos,
+                     PlaneVector *gravityOrEndPos, void (*arrivalFunc)()) {
     mKind = kind;
     mTimer = frames;
     mTotalFrameCounts = mTimer;
@@ -540,22 +540,22 @@ void TouchButton::StartGrowThenPulseWithBurst() {
     if (func_0202334c(data_0208b61c->mKindNumber) == 0) {
         return;
     }
-    UnkStruct_020030d8 a;
+    PlaneVector a;
     a.mX = 0;
     a.mY = -0x2000;
-    UnkStruct_020030d8 b;
+    PlaneVector b;
     b.mX = 0;
     b.mY = -0x1800;
-    UnkStruct_020030d8 c;
+    PlaneVector c;
     c.mX = 0;
     c.mY = -0x4000;
-    UnkStruct_020030d8 center(mPos.mUnk_00 << 12, mPos.mUnk_02 << 12);
-    static UnkStruct_020030d8 gravity(0, 0xc0);
+    PlaneVector center(mPos.mUnk_00 << 12, mPos.mUnk_02 << 12);
+    static PlaneVector gravity(0, 0xc0);
     for (i = 0; i < 32; i++) {
-        UnkStruct_020030d8 position = ComputeSum(center, &c.mX);
+        PlaneVector position = ComputeSum(center, &c.mX);
         Rotate(a, 0x800);
         Rotate(c, 0x800);
-        UnkStruct_020030d8 velocity = ComputeSum(b, &a.mX);
+        PlaneVector velocity = ComputeSum(b, &a.mX);
         u32 randomBits = AdvanceRandomState(&gTickSeededRandomState.mStateWord) & 0x7fffffff;
         AddToParticlePool(0, ((s32) ((randomBits >> 19) * 60) >> 12) + 90, &position, &velocity, &gravity, 0);
     }
@@ -907,22 +907,22 @@ void TouchButton::StartPulseWithBurst() {
     mProgressEnd = (mEntryCount + 1) << 14;
     mHandlerFunc = func_ov127_0209b6a8_inline();
     mDrawFunc = DrawEntriesPulse_inline();
-    UnkStruct_020030d8 a;
+    PlaneVector a;
     a.mX = 0;
     a.mY = -0x2000;
-    UnkStruct_020030d8 b;
+    PlaneVector b;
     b.mX = 0;
     b.mY = -0x1800;
-    UnkStruct_020030d8 c;
+    PlaneVector c;
     c.mX = 0;
     c.mY = -0x4000;
-    UnkStruct_020030d8 center(mPos.mUnk_00 << 12, mPos.mUnk_02 << 12);
-    static UnkStruct_020030d8 gravity(0, 0xc0);
+    PlaneVector center(mPos.mUnk_00 << 12, mPos.mUnk_02 << 12);
+    static PlaneVector gravity(0, 0xc0);
     for (i = 0; i < 32; i++) {
-        UnkStruct_020030d8 position = ComputeSum(center, &c.mX);
+        PlaneVector position = ComputeSum(center, &c.mX);
         Rotate(a, 0x800);
         Rotate(c, 0x800);
-        UnkStruct_020030d8 velocity = ComputeSum(b, &a.mX);
+        PlaneVector velocity = ComputeSum(b, &a.mX);
         u32 randomBits = AdvanceRandomState(&gTickSeededRandomState.mStateWord) & 0x7fffffff;
         AddToParticlePool(0, ((s32) ((randomBits >> 19) * 60) >> 12) + 90, &position, &velocity, &gravity, 0);
     }

@@ -43,8 +43,8 @@ s32 SinkingSurface::TryCreateModelsOrLocateTexture() {
 void SinkingSurface::InitPoints() {
     MIi_CpuClear32(0, mSurfacePoints, 0x198);
     s32 columnPosition = -0x84000;
-    UnkStruct_020030d8 *pointPtr = mSurfacePoints;
-    UnkStruct_020030d8 *pointsEndPtr = mSurfacePointsEnd;
+    PlaneVector *pointPtr = mSurfacePoints;
+    PlaneVector *pointsEndPtr = mSurfacePointsEnd;
     do {
         pointPtr->mX = columnPosition;
         pointPtr->mY = 0x10000;
@@ -57,7 +57,7 @@ void SinkingSurface::InitPoints() {
 void SinkingSurface::InitSegments() {
     TwoPointLine *segmentPtr = mSegments;
     TwoPointLine *segmentsEndPtr = mSegmentsEnd;
-    UnkStruct_020030d8 *pointPtr = mSurfacePoints;
+    PlaneVector *pointPtr = mSurfacePoints;
     do {
         segmentPtr->SetupFromArgs(this, pointPtr->mX, pointPtr->mY, pointPtr[1].mX, pointPtr[1].mY);
         segmentPtr->mLineFlags |= 1;
@@ -185,8 +185,8 @@ void SinkingSurface::ClampTargetsToSlope() {
 
 void SinkingSurface::UpdateSurfaceHeights() {
     s32 *targetPtr = mSurfaceTargets;
-    UnkStruct_020030d8 *pointPtr = mSurfacePoints;
-    UnkStruct_020030d8 *pointsEndPtr = mSurfacePointsEnd;
+    PlaneVector *pointPtr = mSurfacePoints;
+    PlaneVector *pointsEndPtr = mSurfacePointsEnd;
     do {
         s32 target = *targetPtr++;
         s32 height = pointPtr->mY;
@@ -219,8 +219,8 @@ void SinkingSurface::UpdateSurfaceHeights() {
 
 void SinkingSurface::UpdateDrawHeights() {
     s32 *targetPtr = mDrawTargets;
-    UnkStruct_020030d8 *pointPtr = mDrawPoints;
-    UnkStruct_020030d8 *pointsEndPtr = mDrawPointsEnd;
+    PlaneVector *pointPtr = mDrawPoints;
+    PlaneVector *pointsEndPtr = mDrawPointsEnd;
     do {
         s32 target = *targetPtr++;
         s32 height = pointPtr->mY;
@@ -252,7 +252,7 @@ void SinkingSurface::UpdateDrawHeights() {
 void SinkingSurface::UpdateSegments() {
     TwoPointLine *segmentPtr = mSegments;
     TwoPointLine *lastSegmentPtr = mSegmentsEnd - 1;
-    UnkStruct_020030d8 *pointPtr = mSurfacePoints;
+    PlaneVector *pointPtr = mSurfacePoints;
     do {
         segmentPtr->SortCoordinatesLeftToRight(pointPtr->mX, pointPtr->mY, pointPtr[1].mX, pointPtr[1].mY);
         if (pointPtr->mY != pointPtr[1].mY) {

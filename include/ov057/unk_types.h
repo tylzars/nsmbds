@@ -98,7 +98,7 @@ public:
     /* 000 */ Unk02173200Fn mHandlerFunc;
     /* 008 */ Vector mAnchorPos;
     /* 018 */ ChainLink mLinks[7];
-    /* 1a0 */ UnkStruct_020030d8 mTrailPositions[32];
+    /* 1a0 */ PlaneVector mTrailPositions[32];
     /* 320 */ ModelRender mWanwanChainNsbmd;
     /* 3b0 */ s32 mIsModelReady;
     /* 3b4 */ Vector mLinkScale;

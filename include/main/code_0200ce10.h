@@ -11,7 +11,7 @@ extern s32 gViewTop[];
 extern s32 gInverseZoomX;
 extern s32 gInverseZoomY;
 extern s32 gMainMatrixRecordCount;
-extern UnkStruct_020030d8 gMatrixInverseScales[4];
+extern PlaneVector gMatrixInverseScales[4];
 extern u16 gMainRemainingEntryCount;
 extern u16 gMainSecondNextIndex;
 extern u16 gMainFirstNextIndex;

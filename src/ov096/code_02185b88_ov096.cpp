@@ -336,7 +336,7 @@ BOOL Kuruma4::AdvanceShownState(s32 a) {
             } else {
                 mTileFollower.SetSpeedWithDirection(v6);
                 mTileFollower.AdvanceUnlessStopped();
-                UnkStruct_020030d8 v7 = mTileFollower.GetPos();
+                PlaneVector v7 = mTileFollower.GetPos();
                 mPos.x = v7.mX;
                 mPos.y = v7.mY;
             }

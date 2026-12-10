@@ -75,8 +75,8 @@ public:
     /* 748 */ AngleLine mSideLines[2];
     /* 828 */ PlaneVector mDrawOffset;
     /* 834 */ TravelLeg mTravelLegs[2];
-    /* 84c */ UnkStruct_020030d8 mEdgeColliderOffsets[3];
-    /* 870 */ UnkStruct_020030d8 mBodyCorners[2];
+    /* 84c */ PlaneVector mEdgeColliderOffsets[3];
+    /* 870 */ PlaneVector mBodyCorners[2];
     /* 888 */ Unk021330a4Fn mCurrentFunc;
     /* 890 */ TravelLeg *mCurrentLeg;
     /* 894 */ s32 mRightLineX;

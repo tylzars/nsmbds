@@ -38,7 +38,7 @@ public:
     virtual s32 TryCreateModelsOrLocateTexture();
     virtual BOOL AdvanceNormalState();
     virtual void ResetPointsAndLengths();
-    virtual void SetPointOffset(UnkStruct_020030d8 *a, s32 b);
+    virtual void SetPointOffset(PlaneVector *a, s32 b);
     virtual void SetSegmentLength(s32 a, s32 b);
     virtual void DrawThroughPoints(Vector *a, s32 b);
     void UpdateSegmentLengths(s32 a);

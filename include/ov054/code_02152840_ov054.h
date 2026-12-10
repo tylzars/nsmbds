@@ -53,8 +53,8 @@ public:
     /* 484 */ Unk02018f28E mTexturePatternAnimation;
     /* 4a4 */ Unk0216cda4Fn mCurrentFunc;
     /* 4ac */ Unk0216cda4Fn mPrevFunc;
-    /* 4b4 */ UnkStruct_020030d8 mPlayerOffsets[2];
-    /* 4cc */ UnkStruct_020030d8 mPrevPlayerOffsets[2];
+    /* 4b4 */ PlaneVector mPlayerOffsets[2];
+    /* 4cc */ PlaneVector mPrevPlayerOffsets[2];
     /* 4e4 */ u8 pad_4e4[4];
     /* 4e8 */ s16 mSpinAnglePerCall;
     /* 4ea */ s8 mSpeedHoldTimer;

@@ -1094,7 +1094,7 @@ public:
     void AdvanceHeadAngleAndBlinkThenResume();
     void AdvanceWaveAngle();
     void UpdateSpeedAndHandlerFunc();
-    BOOL IsAnySegmentNearPoint(UnkStruct_020030d8 *a);
+    BOOL IsAnySegmentNearPoint(PlaneVector *a);
     void StartShrinkOrHeadBlinkAfterMiss();
     void StartShrinkOrHeadBlink();
     void ResetAfterReaction();
@@ -1115,7 +1115,7 @@ public:
     /* 00 */ Unk020d0f3cFn mHandlerFunc;
     /* 08 */ Unk020d0f3cFn mMoveHandlerFunc;
     /* 10 */ Unk020d0f3cFn mResumeHandlerFunc;
-    /* 18 */ UnkStruct_020030d8 mSegmentPos[5];
+    /* 18 */ PlaneVector mSegmentPos[5];
     /* 54 */ s32 mSpeed;
     /* 58 */ s32 mTargetSpeed;
     /* 5c */ s32 mHeadExtraImageRemaining;

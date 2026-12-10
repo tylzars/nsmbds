@@ -466,9 +466,9 @@ void PathTileChain::ReversePath() {
     highIndex = innerCount;
     lowIndex = 1;
     for (i = 0; i < innerCount >> 1; i++) {
-        UnkStruct_020030d8 *lowPosition = &mPositions[lowIndex];
-        UnkStruct_020030d8 *highPosition = &mPositions[highIndex];
-        UnkStruct_020030d8 savedPosition = *lowPosition;
+        PlaneVector *lowPosition = &mPositions[lowIndex];
+        PlaneVector *highPosition = &mPositions[highIndex];
+        PlaneVector savedPosition = *lowPosition;
         lowPosition->mX = highPosition->mX;
         lowPosition->mY = highPosition->mY;
         highPosition = &mPositions[highIndex];
@@ -580,7 +580,7 @@ BOOL PathTileChain::AdvanceReverseXThenPick(s32 a) {
         if (mTimer & 1) {
             mVelocity.x = -mVelocity.x;
         }
-        UnkStruct_020030d8 offset;
+        PlaneVector offset;
         for (i = 0; i < mInnerCount + 2; i++) {
             PathTileChainElement *element;
             offset.mX = mVelocity.x;
@@ -616,7 +616,7 @@ BOOL PathTileChain::AdvanceElementsByVelocity(s32 a) {
             return TRUE;
         }
         AdvanceVelocityY();
-        UnkStruct_020030d8 offset;
+        PlaneVector offset;
         for (i = 0; i < mInnerCount + 2; i++) {
             PathTileChainElement *element;
             offset.mX = mVelocity.x;
@@ -686,7 +686,7 @@ void PathTileChain::InitElements() {
     mElements[mInnerCount + 1].InitFromRecordAndAddToList();
     mElements[mInnerCount + 1].mPresent = 1;
     for (i = 0; i < mInnerCount; i++) {
-        UnkStruct_020030d8 *position = &mPositions[i + 1];
+        PlaneVector *position = &mPositions[i + 1];
         s32 positionVertical = position->mY;
         s32 positionHorizontal = position->mX;
         element = &mElements[i + 1];
@@ -761,7 +761,7 @@ BOOL PathTileChain::AdvanceFallOneByOneOnPath(s32 a) {
                         element->RefreshLinePointsAtPos();
                     } else {
                         s32 directionCode = mDirectionCodes[codeIndex];
-                        UnkStruct_020030d8 offset(gDirectionOffsetX[directionCode] << 13,
+                        PlaneVector offset(gDirectionOffsetX[directionCode] << 13,
                                                   gDirectionOffsetY[directionCode] << 13);
                         codeIndex--;
                         element->mPos.mX += offset.mX;
@@ -902,7 +902,7 @@ void PathTileChain::InitPositions() {
     if (innerCount == 0) {
         return;
     }
-    mPositions = new UnkStruct_020030d8[innerCount + 2];
+    mPositions = new PlaneVector[innerCount + 2];
     if (mUnk_3f3 == 0) {
         Vector *firstEndPosPtr = &mEnds[0].mPos;
         Vector firstEndPos = *firstEndPosPtr;
@@ -932,8 +932,8 @@ void PathTileChain::PushEndPosition() {
         return;
     }
     for (i = 0; i < innerCount + 1; i++) {
-        UnkStruct_020030d8 *sourcePosition = &mPositions[innerCount - i];
-        UnkStruct_020030d8 *targetPosition = &mPositions[innerCount + 1 - i];
+        PlaneVector *sourcePosition = &mPositions[innerCount - i];
+        PlaneVector *targetPosition = &mPositions[innerCount + 1 - i];
         targetPosition->mX = sourcePosition->mX;
         targetPosition->mY = sourcePosition->mY;
     }
@@ -1091,12 +1091,12 @@ void PathTileChain::DrawElements() {
 }
 
 void DrawAtTileCenter(PlaneVector &pos) {
-    UnkStruct_020030d8 v1(0x1000, 0x1000);
+    PlaneVector v1(0x1000, 0x1000);
     AddMainOamEntriesScrolled(data_ov011_0212f180[14], pos.mX + 0x8000, pos.mY - 0x8000, 16, 0, 0, &v1, 0, 0, 0);
 }
 
 void PathTileChainEnd::DrawAtTileCenter() {
-    UnkStruct_020030d8 v1(0x1000, 0x1000);
+    PlaneVector v1(0x1000, 0x1000);
     AddMainOamEntriesScrolled(data_ov011_0212f180[14], mPos.x + 0x8000, mPos.y - 0x8000, 16, 0, 0, &v1, 0, 0, 0);
 }
 

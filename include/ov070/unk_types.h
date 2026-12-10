@@ -63,7 +63,7 @@ public:
     /* 49c */ ModelRender mKeronpaBodyNsbmd;
     /* 52c */ UnkStruct_02018f28 mKeronpaBodyNsbtp;
     /* 544 */ u8 pad_544[8];
-    /* 54c */ UnkStruct_020030d8 mTrail[64];
+    /* 54c */ PlaneVector mTrail[64];
     /* 84c */ Unk02177634Fn mCurrentFunc;
     /* 854 */ u16 mAimAngle;
     /* 856 */ s8 mCurrentFuncStep;

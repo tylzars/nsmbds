@@ -58,10 +58,10 @@ public:
     /* 0x08 */ PointLine *mPrev;
     /* 0x0c */ PointLine *mNext;
     /* 0x10 */ LineAttachment *mFirstRider;
-    /* 0x14 */ UnkStruct_020030d8 mUnk_14;
-    /* 0x20 */ UnkStruct_020030d8 mUnk_20;
-    /* 0x2c */ UnkStruct_020030d8 mUnk_2c;
-    /* 0x38 */ UnkStruct_020030d8 mUnk_38;
+    /* 0x14 */ PlaneVector mUnk_14;
+    /* 0x20 */ PlaneVector mUnk_20;
+    /* 0x2c */ PlaneVector mUnk_2c;
+    /* 0x38 */ PlaneVector mUnk_38;
     /* 0x44 */ s32 mLength;
     /* 0x48 */ s32 mUnk_48;
     /* 0x4c */ s16 mAngle;
@@ -98,7 +98,7 @@ public:
     void SetupFromRecord(WorldObject *a, Unk0201bc50A *b, const Vector *c);
     void SetupFromArgs(WorldObject *a, s32 b, s32 c, s32 d, s32 e, s32 f, s16 g, u8 h, const Vector *i);
 
-    /* 0x58 */ UnkStruct_020030d8 mOffset;
+    /* 0x58 */ PlaneVector mOffset;
     /* 0x64 */ s32 mSideOffset;
     /* 0x68 */ s32 mEndDistance;
     /* 0x6c */ s32 mStartDistance;
@@ -113,10 +113,10 @@ public:
     void SortCoordinatesLeftToRight(s32 a, s32 b, s32 c, s32 d);
     void SortPointsLeftToRight(PlaneVector a, PlaneVector b);
     void SetupFromArgs(WorldObject *a, s32 b, s32 c, s32 d, s32 e);
-    void SetupFromPoints(WorldObject *a, UnkStruct_020030d8 *b, UnkStruct_020030d8 *c);
+    void SetupFromPoints(WorldObject *a, PlaneVector *b, PlaneVector *c);
 
-    /* 0x58 */ UnkStruct_020030d8 mLeftOffset;
-    /* 0x64 */ UnkStruct_020030d8 mRightOffset;
+    /* 0x58 */ PlaneVector mLeftOffset;
+    /* 0x64 */ PlaneVector mRightOffset;
 };
 
 // ThreePartLine: left and right end offsets plus two inner points placed from the left end by the inner offsets.
@@ -127,15 +127,15 @@ public:
     virtual void RefreshPointsFromOwner();
     virtual void func_v4();
     void SortPointsLeftToRight(PlaneVector a, PlaneVector b);
-    void SetupFromPoints(WorldObject *a, UnkStruct_020030d8 *b, UnkStruct_020030d8 *c, UnkStruct_020030d8 *d,
-                         UnkStruct_020030d8 *e);
+    void SetupFromPoints(WorldObject *a, PlaneVector *b, PlaneVector *c, PlaneVector *d,
+                         PlaneVector *e);
 
-    /* 0x58 */ UnkStruct_020030d8 mLeftOffset;
-    /* 0x64 */ UnkStruct_020030d8 mRightOffset;
-    /* 0x70 */ UnkStruct_020030d8 mFirstInnerPoint;
-    /* 0x7c */ UnkStruct_020030d8 mSecondInnerPoint;
-    /* 0x88 */ UnkStruct_020030d8 mFirstInnerOffset;
-    /* 0x94 */ UnkStruct_020030d8 mSecondInnerOffset;
+    /* 0x58 */ PlaneVector mLeftOffset;
+    /* 0x64 */ PlaneVector mRightOffset;
+    /* 0x70 */ PlaneVector mFirstInnerPoint;
+    /* 0x7c */ PlaneVector mSecondInnerPoint;
+    /* 0x88 */ PlaneVector mFirstInnerOffset;
+    /* 0x94 */ PlaneVector mSecondInnerOffset;
 };
 
 // CircleLine: end points on a circle of mRadius around mCenter, from mAngle - mStartAngleOffset for mAngleSpan.
@@ -149,9 +149,9 @@ public:
 
     void SetupFromArgs(WorldObject *a, s32 b, s32 c, s32 d, s32 e, s32 f, s16 g, s32 h, s32 i, u8 j);
 
-    /* 0x58 */ UnkStruct_020030d8 mOffset;
-    /* 0x64 */ UnkStruct_020030d8 mCenter;
-    /* 0x70 */ UnkStruct_020030d8 mRotatingOffset;
+    /* 0x58 */ PlaneVector mOffset;
+    /* 0x64 */ PlaneVector mCenter;
+    /* 0x70 */ PlaneVector mRotatingOffset;
     /* 0x7c */ s32 mRadius;
     /* 0x80 */ s32 mStartAngleOffset;
     /* 0x84 */ s32 mAngleSpan;
@@ -165,7 +165,7 @@ public:
     UnkStruct_0200314c();
     ~UnkStruct_0200314c();
 
-    /* 0x0 */ UnkStruct_020030d8 mUnk_00;
+    /* 0x0 */ PlaneVector mUnk_00;
     /* 0xc */ s32 mUnk_0c;
 };
 

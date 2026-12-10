@@ -20,7 +20,7 @@ public:
     void AdvanceReactionStartTimerThenReact();
     void AdvanceWaveAngle();
     void UpdateSpeedAndHandlerFunc();
-    BOOL IsAnySegmentNearPoint(UnkStruct_020030d8 *a);
+    BOOL IsAnySegmentNearPoint(PlaneVector *a);
     BOOL IsTouchable();
     void StartShrinkOrHeadBlinkAfterMiss();
     void StartShrinkOrHeadBlink();
@@ -44,7 +44,7 @@ public:
     /* 00 */ Unk020e0b50Fn mHandlerFunc;
     /* 08 */ Unk020e0b50Fn mMoveHandlerFunc;
     /* 10 */ Unk020e0b50Fn mResumeHandlerFunc;
-    /* 18 */ UnkStruct_020030d8 mSegmentPos[5];
+    /* 18 */ PlaneVector mSegmentPos[5];
     /* 54 */ s32 mSpeed;
     /* 58 */ s32 mTargetSpeed;
     /* 5c */ s32 mStiffLevel;

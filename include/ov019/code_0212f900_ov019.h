@@ -212,8 +212,8 @@ public:
     /* 94d */ u8 mFireTimers[3];
     /* 950 */ u8 mBodySides[3];
     /* 953 */ u8 pad_953[0x954 - 0x953];
-    /* 954 */ UnkStruct_020030d8 mBodyColliderHalfSizes[3];
-    /* 978 */ UnkStruct_020030d8 mShotColliderHalfSizes[3];
+    /* 954 */ PlaneVector mBodyColliderHalfSizes[3];
+    /* 978 */ PlaneVector mShotColliderHalfSizes[3];
     /* 99c */ Bounds mBodyColliders[3];
     /* ae0 */ Bounds mShotColliders[3];
     /* c24 */ BoundsRecord mBodyColliderBounds[3];

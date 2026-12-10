@@ -56,7 +56,7 @@ public:
     void SaveBg0CharsOfCurrentPlayer();
     void ShuffleLanesAndResetTokens();
 
-    /* c0 */ UnkStruct_020030d8 mTokens[4];
+    /* c0 */ PlaneVector mTokens[4];
     /* f0 */ u8 mTokenInkIds[4];
     /* f4 */ s32 mTokenDirections[4];
     /* 104 */ s32 mTokenLanes[4];
@@ -67,10 +67,10 @@ public:
     /* 130 */ u8 mIsFailureAtViewTop;
     /* 131 */ u8 mFailed;
     /* 132 */ u8 pad_132[0x2];
-    /* 134 */ UnkStruct_020030d8 mBridgeFirstPoints[4];
-    /* 164 */ UnkStruct_020030d8 mBridgeSecondPoints[4];
-    /* 194 */ UnkStruct_020030d8 mStrokeStarts[4];
-    /* 1c4 */ UnkStruct_020030d8 mLastTouchPoints[4];
+    /* 134 */ PlaneVector mBridgeFirstPoints[4];
+    /* 164 */ PlaneVector mBridgeSecondPoints[4];
+    /* 194 */ PlaneVector mStrokeStarts[4];
+    /* 1c4 */ PlaneVector mLastTouchPoints[4];
     /* 1f4 */ PlaneVector mLastProbePoint;
     /* 200 */ s32 mBottomY;
     /* 204 */ s32 mTopY;
@@ -85,7 +85,7 @@ public:
     /* 218 */ u8 *mStrokeMap;
     /* 21c */ u8 *mInkMap;
     /* 220 */ s32 mCorrectLanesByEnd[4][2];
-    /* 240 */ UnkStruct_020030d8 mFigurePositions[4][2];
+    /* 240 */ PlaneVector mFigurePositions[4][2];
     /* 2a0 */ s32 mCurrentPlayer;
     /* 2a4 */ s32 mTokenSpeedPerCall[4];
     /* 2b4 */ s32 mTokenSpeedRemainders[4];

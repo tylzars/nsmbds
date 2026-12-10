@@ -5,5 +5,5 @@
 
 void DrawParticlePool(void);
 void AdvanceParticlePool(void);
-void AddToParticlePool(s32 kind, s16 frames, UnkStruct_020030d8 *position, UnkStruct_020030d8 *velocityOrStartPos,
-                       UnkStruct_020030d8 *gravityOrEndPos, void (*arrivalFunc)());
+void AddToParticlePool(s32 kind, s16 frames, PlaneVector *position, PlaneVector *velocityOrStartPos,
+                       PlaneVector *gravityOrEndPos, void (*arrivalFunc)());

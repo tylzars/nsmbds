@@ -123,7 +123,7 @@ void Lift::ResetToHomeAndStartScaleWave() {
     mRotation.mAngleZ = 0;
     mStopIndex = 0;
     {
-        UnkStruct_020030d8 followerPos(mPos.x, mPos.y);
+        PlaneVector followerPos(mPos.x, mPos.y);
         follower->InitAtPosWithSpeed(&followerPos, 0, 1);
     }
     if (mStartOnLeftTile != 0) {
@@ -487,7 +487,7 @@ BOOL Lift::AdvanceNormalState() {
     TileFollower *follower = &mTileFollower;
     follower->AdvanceUnlessStopped();
     {
-        UnkStruct_020030d8 followerPos = follower->GetPos();
+        PlaneVector followerPos = follower->GetPos();
         mPos.x = followerPos.mX;
         mPos.y = followerPos.mY;
     }

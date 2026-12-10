@@ -104,7 +104,7 @@ BOOL LineRider::TryAttachToStraightLine(UnkStruct_02019c88 *line) {
                 }
             }
             {
-                UnkStruct_020030d8 l;
+                PlaneVector l;
 
                 l.mX = centerOffsetHorizontal + mObject->mPos.x - line->mPoints[1].mX;
                 l.mY = centerOffsetVertical + mObject->mPos.y - line->mPoints[1].mY;
@@ -200,7 +200,7 @@ BOOL LineRider::TryAttachToSegmentedLine(UnkStruct_02019c88 *line) {
                 }
             }
             {
-                UnkStruct_020030d8 l;
+                PlaneVector l;
 
                 l.mX = centerOffsetHorizontal + (line->mPoints[segmentIndex].mX - mObject->mPos.x);
                 l.mY = centerOffsetVertical + (line->mPoints[segmentIndex].mY - mObject->mPos.y);
@@ -522,7 +522,7 @@ void StraightLine::func_0201a020(s16 a) {
 }
 
 void UnkStruct_02019c88::SetupLine(WorldObject *owner, s32 b, s32 c, s32 d, s16 e, s16 f, s16 g, u8 layer,
-                                   UnkStruct_020030d8 *i, u8 j, u8 k) {
+                                   PlaneVector *i, u8 j, u8 k) {
     mIsSegmented = 1;
     WriteLengths(b, c, d, i);
     SetAngles(e, f, g);
@@ -533,7 +533,7 @@ void UnkStruct_02019c88::SetupLine(WorldObject *owner, s32 b, s32 c, s32 d, s16 
     UpdateLine();
 }
 
-void UnkStruct_02019c88::WriteLengths(s32 a, s32 b, s32 c, UnkStruct_020030d8 *d) {
+void UnkStruct_02019c88::WriteLengths(s32 a, s32 b, s32 c, PlaneVector *d) {
     s32 i;
 
     if (d == NULL) {

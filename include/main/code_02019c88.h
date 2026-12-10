@@ -64,10 +64,10 @@ public:
     void UpdateLine();
     s16 GetAngleAtIndex(u32 a);
     void SetAngles(s16 a, s16 b, s16 c);
-    void WriteLengths(s32 a, s32 b, s32 c, UnkStruct_020030d8 *d);
-    void SetupLine(WorldObject *a, s32 b, s32 c, s32 d, s16 e, s16 f, s16 g, u8 h, UnkStruct_020030d8 *i, u8 j, u8 k);
+    void WriteLengths(s32 a, s32 b, s32 c, PlaneVector *d);
+    void SetupLine(WorldObject *a, s32 b, s32 c, s32 d, s16 e, s16 f, s16 g, u8 h, PlaneVector *i, u8 j, u8 k);
 
-    /* 28 */ UnkStruct_020030d8 mPoints[4];
+    /* 28 */ PlaneVector mPoints[4];
     /* 58 */ s32 mLengths[3];
     /* 64 */ s16 mAngles[3];
     /* 6a */ u8 pad_6a[2];

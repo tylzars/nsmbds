@@ -221,7 +221,7 @@ s32 LineAttachment::TrySnapToSlopedLine(Unk0201cd7c *line, s32 topResult, u32 li
     s32 isPlayerGroup;
     u32 snappedHeight;
     position = mPosition;
-    UnkStruct_020030d8 offsetFromLeft;
+    PlaneVector offsetFromLeft;
     lineBits = line->mUnk_4e;
     if (lineBits & 0x200) {
         isPlayerGroup = mOwner->mGroup == 1;
@@ -446,8 +446,8 @@ BOOL LineAttachment::TrySnapToThreePartLine(Unk0201c1e4B *line, s32 topResult, s
         return 0;
     }
     Vector *position = mPosition;
-    UnkStruct_020030d8 offsetFromPart;
-    UnkStruct_020030d8 partSpan;
+    PlaneVector offsetFromPart;
+    PlaneVector partSpan;
     Vector wrappedPosition = *position;
     s32 lineHeight;
 
@@ -517,7 +517,7 @@ BOOL LineAttachment::TrySnapToCircleUpperHalf(Unk0201c1e4B *line, s32 b, s32 c, 
     wrappedPosition.x &= gWrapMask;
     if (mLayer == line->mUnk_53 || mLayer == LINE_ATTACHMENT_LAYER_ANY || line->mUnk_53 == 0xff) {
         if (mOwner != line->mUnk_04) {
-            UnkStruct_020030d8 offsetFromCenter;
+            PlaneVector offsetFromCenter;
             offsetFromCenter.mX = position->x;
             offsetFromCenter.mY = position->y;
             Unk0201c1e4A *center = &line->mUnk_68;
@@ -599,7 +599,7 @@ BOOL LineAttachment::TrySnapToCircleLowerHalf(Unk0201c1e4B *line, s32 b, s32 c, 
     wrappedPosition.x &= gWrapMask;
     if (mLayer == line->mUnk_53 || mLayer == LINE_ATTACHMENT_LAYER_ANY || line->mUnk_53 == 0xff) {
         if (mOwner != line->mUnk_04) {
-            UnkStruct_020030d8 offsetFromCenter;
+            PlaneVector offsetFromCenter;
             offsetFromCenter.mX = position->x;
             offsetFromCenter.mY = position->y;
             Unk0201c1e4A *center = &line->mUnk_68;
@@ -920,8 +920,8 @@ TwoPointLine::TwoPointLine() {
     mLineKind = 2;
 }
 
-void TwoPointLine::SetupFromPoints(WorldObject *owner, UnkStruct_020030d8 *firstPoint,
-                                   UnkStruct_020030d8 *secondPoint) {
+void TwoPointLine::SetupFromPoints(WorldObject *owner, PlaneVector *firstPoint,
+                                   PlaneVector *secondPoint) {
     mOwner = owner;
     SortPointsLeftToRight(*firstPoint, *secondPoint);
     RefreshPointsFromOwner();
@@ -986,8 +986,8 @@ ThreePartLine::ThreePartLine() {
     mLineKind = 4;
 }
 
-void ThreePartLine::SetupFromPoints(WorldObject *owner, UnkStruct_020030d8 *firstPoint, UnkStruct_020030d8 *secondPoint,
-                                    UnkStruct_020030d8 *d, UnkStruct_020030d8 *e) {
+void ThreePartLine::SetupFromPoints(WorldObject *owner, PlaneVector *firstPoint, PlaneVector *secondPoint,
+                                    PlaneVector *d, PlaneVector *e) {
     mOwner = owner;
     SortPointsLeftToRight(*firstPoint, *secondPoint);
     mFirstInnerOffset.mX = d->mX;
@@ -1103,7 +1103,7 @@ void CircleLine::RefreshPointsFromOwner() {
 }
 
 void CircleLine::CarryRidersAlongLine() {
-    UnkStruct_020030d8 l;
+    PlaneVector l;
     LineAttachment *attachment;
     Vector *position;
     s16 angleDelta;

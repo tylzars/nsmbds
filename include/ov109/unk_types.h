@@ -35,9 +35,9 @@ public:
 
     /* 000 */ u8 mPresent;
     /* 001 */ u8 pad_001[3];
-    /* 004 */ UnkStruct_020030d8 mPos;
-    /* 010 */ UnkStruct_020030d8 mPrevPos;
-    /* 01c */ UnkStruct_020030d8 mVelocity;
+    /* 004 */ PlaneVector mPos;
+    /* 010 */ PlaneVector mPrevPos;
+    /* 01c */ PlaneVector mVelocity;
     /* 028 */ s16 mTimer;
     /* 02a */ u8 pad_02a[2];
     /* 02c */ Bounds mBounds;
@@ -119,7 +119,7 @@ public:
     /* 3f5 */ u8 mUnk_3f5;
     /* 3f6 */ u8 mUnk_3f6;
     /* 3f7 */ u8 pad_3f7;
-    /* 3f8 */ UnkStruct_020030d8 *mPositions;
+    /* 3f8 */ PlaneVector *mPositions;
     /* 3fc */ s16 mTimer;
     /* 3fe */ s8 mUnk_3fe;
     /* 3ff */ u8 pad_3ff;

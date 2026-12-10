@@ -191,7 +191,7 @@ void WanwanChain::AdvanceHang(Vector *headPos) {
 }
 
 Vector WanwanChain::GetTrailPosition(s32 index) {
-    UnkStruct_020030d8 *trail = mTrailPositions;
+    PlaneVector *trail = mTrailPositions;
     return Vector(trail[index].mX, trail[index].mY, -0x40000);
 }
 

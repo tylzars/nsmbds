@@ -129,7 +129,7 @@ public:
     /* 120 */ s32 mFrontFlightTimer;
     /* 124 */ s32 mPassTimer;
     /* 128 */ PlaneVector mFrontFlightVelocity;
-    /* 134 */ UnkStruct_020030d8 mQueuePositions[5];
+    /* 134 */ PlaneVector mQueuePositions[5];
     /* 170 */ s32 mQueueOffsetX;
     /* 174 */ PlaneVector mDropPos;
     /* 180 */ s32 mDropTimer;

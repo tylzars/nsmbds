@@ -185,8 +185,8 @@ CoinIcons::CoinIcons() {}
 CoinIcons::~CoinIcons() {}
 
 void CoinIcons::ResetPulse() {
-    UnkStruct_020030d8 *scalePtr;
-    UnkStruct_020030d8 *scaleEndPtr;
+    PlaneVector *scalePtr;
+    PlaneVector *scaleEndPtr;
     for (scalePtr = &mIconScales[0], scaleEndPtr = scalePtr + 6; scalePtr != scaleEndPtr; scalePtr++) {
         scalePtr->mX = 0x1000;
         scalePtr->mY = 0x1000;
@@ -264,8 +264,8 @@ void CoinIcons::AdvanceFollowCoinCount(PlayerPanel *panel, s32 winnerSlot) {
     s32 coinCount = panel->mCoinCount;
     s32 i;
     s32 isTenGoal;
-    UnkStruct_020030d8 *scalePtr;
-    UnkStruct_020030d8 *scaleEndPtr;
+    PlaneVector *scalePtr;
+    PlaneVector *scaleEndPtr;
     u16 *anglePtr;
     if (winnerSlot == -1) {
         scalePtr = &mIconScales[0];

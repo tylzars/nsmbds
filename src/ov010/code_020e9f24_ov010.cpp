@@ -257,7 +257,7 @@ void TileFollower::AdvanceLargeOrbitTopLeft() {
     AdvanceOrbitTopLeft(0x20000, 0x145);
 }
 
-void TileFollower::InitAtPosWithSpeed(UnkStruct_020030d8 *pos, s32 speed, u8 noReverse) {
+void TileFollower::InitAtPosWithSpeed(PlaneVector *pos, s32 speed, u8 noReverse) {
     mNoReverseOnBlock = noReverse;
     ClearBlockOffsets();
     mVelocity.mX = 0;
@@ -282,14 +282,14 @@ void TileFollower::AdvanceUnlessStopped() {
     mPrevPos.mY = mPos.mY;
 }
 
-UnkStruct_020030d8 TileFollower::GetPos() {
-    UnkStruct_020030d8 result;
+PlaneVector TileFollower::GetPos() {
+    PlaneVector result;
     result.mX = mPos.mX;
     result.mY = mPos.mY;
     return result;
 }
 
-void TileFollower::SetPos(UnkStruct_020030d8 *pos) {
+void TileFollower::SetPos(PlaneVector *pos) {
     mPos.mX = pos->mX;
     mPos.mY = pos->mY;
 }
@@ -302,7 +302,7 @@ s32 TileFollower::SetSpeedWithDirection(s32 speed) {
     return mSpeed;
 }
 
-void TileFollower::SetBlockOffset(UnkStruct_020030d8 *offset, u32 index) {
+void TileFollower::SetBlockOffset(PlaneVector *offset, u32 index) {
     if (index >= 3) {
         HaltWithRegisters();
     }

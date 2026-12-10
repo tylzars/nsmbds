@@ -129,7 +129,7 @@ public:
     /* 82c0 */ s32 mNextRoundTimer;
     /* 82c4 */ s32 mBlinkTimer;
     /* 82c8 */ s32 mResultFrames;
-    /* 82cc */ UnkStruct_020030d8 mPlayerEntryPositions[4];
+    /* 82cc */ PlaneVector mPlayerEntryPositions[4];
     /* 82fc */ s32 mFinalTimer;
     /* 8300 */ s16 mScoredRoundCount;
     /* 8302 */ u8 pad_8302[0x2];

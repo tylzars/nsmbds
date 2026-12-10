@@ -191,7 +191,7 @@ public:
     /* 78 */ s16 mPaletteFrameTimer;
     /* 7a */ u8 pad_7a[0x2];
     /* 7c */ u8 *mPaletteSeries;
-    /* 80 */ UnkStruct_020030d8 mButtonOffsets[2];
+    /* 80 */ PlaneVector mButtonOffsets[2];
     /* 98 */ s16 mTimer;
     /* 9a */ u8 mSelectedPaletteOffset;
     /* 9b */ u8 mOwnSlot;
@@ -445,7 +445,7 @@ public:
     /* 00 */ Unk02159fd4Fn mStateFunc;
     /* 08 */ s32 mRowIndex;
     /* 0c */ UnkStruct_02026014 mIconPositions[2][5];
-    /* 34 */ UnkStruct_020030d8 mIconScales[6];
+    /* 34 */ PlaneVector mIconScales[6];
     /* 7c */ s16 mIconOffsetX[5];
     /* 86 */ s16 mIconOffsetPerCallX[5];
     /* 90 */ s16 mTimer;

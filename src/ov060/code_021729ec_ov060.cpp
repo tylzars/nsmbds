@@ -33,8 +33,8 @@ s32 CloudPlatform::TryCreateModelsOrLocateTexture() {
 void CloudPlatform::InitPoints() {
     MIi_CpuClear32(0, mCollisionPoints, 0x1b0);
     s32 horizontalPosition = -0x118000;
-    UnkStruct_020030d8 *point = mCollisionPoints;
-    UnkStruct_020030d8 *pointsEnd = mCollisionPointsEnd;
+    PlaneVector *point = mCollisionPoints;
+    PlaneVector *pointsEnd = mCollisionPointsEnd;
     do {
         point->mX = horizontalPosition;
         point->mY = 0x10000;
@@ -49,7 +49,7 @@ void CloudPlatform::InitPoints() {
 void CloudPlatform::InitSegments() {
     TwoPointLine *segment = mSegments;
     TwoPointLine *segmentsEnd = mSegmentsEnd;
-    UnkStruct_020030d8 *point = mCollisionPoints;
+    PlaneVector *point = mCollisionPoints;
     do {
         segment->SetupFromArgs(this, point[0].mX, point[0].mY, point[1].mX, point[1].mY);
         segment->mTileType = 11;
@@ -139,8 +139,8 @@ void CloudPlatform::UpdateSinkTargets() {
 
 void CloudPlatform::UpdateCollisionPointHeights() {
     s32 *targetPtr = mCollisionTargets;
-    UnkStruct_020030d8 *point = mCollisionPoints;
-    UnkStruct_020030d8 *pointsEnd = mCollisionPointsEnd;
+    PlaneVector *point = mCollisionPoints;
+    PlaneVector *pointsEnd = mCollisionPointsEnd;
     do {
         s32 target = *targetPtr++;
         s32 height = point->mY;
@@ -171,8 +171,8 @@ void CloudPlatform::UpdateCollisionPointHeights() {
 
 void CloudPlatform::UpdateControlPointHeights() {
     s32 *targetPtr = mControlTargets;
-    UnkStruct_020030d8 *point = mControlPoints;
-    UnkStruct_020030d8 *pointsEnd = mControlPointsEnd;
+    PlaneVector *point = mControlPoints;
+    PlaneVector *pointsEnd = mControlPointsEnd;
     do {
         s32 target = *targetPtr++;
         s32 height = point->mY;
@@ -204,7 +204,7 @@ void CloudPlatform::UpdateControlPointHeights() {
 void CloudPlatform::UpdateSegmentEndPoints() {
     TwoPointLine *segment = mSegments;
     TwoPointLine *segmentsEnd = mSegmentsEnd;
-    UnkStruct_020030d8 *point = mCollisionPoints;
+    PlaneVector *point = mCollisionPoints;
     do {
         segment->SortCoordinatesLeftToRight(point[0].mX, point[0].mY, point[1].mX, point[1].mY);
         segment++;

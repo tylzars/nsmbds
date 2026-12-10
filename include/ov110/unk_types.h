@@ -37,7 +37,7 @@ public:
     BOOL SetCurrentFunc(Unk0218a814Fn *a);
 
     /* 4a0 */ Unk0218a814Fn *mCurrentFuncEntry;
-    /* 4a4 */ UnkStruct_020030d8 mUnk_4a4[2];
+    /* 4a4 */ PlaneVector mUnk_4a4[2];
     /* 4bc */ s32 mUnk_4bc;
     /* 4c0 */ s32 mUnk_4c0;
     /* 4c4 */ s32 mUnk_4c4;

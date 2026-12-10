@@ -885,7 +885,7 @@ void BoardScene::AdvanceQueue() {
         if (mFrontFlightVelocity.mY >= 0) {
             mQueuePieces[mQueueFrontIndex].mPriorityOverride = 1;
         }
-        UnkStruct_020030d8 *frontPosPtr = &mQueuePositions[mQueueFrontIndex];
+        PlaneVector *frontPosPtr = &mQueuePositions[mQueueFrontIndex];
         frontPosPtr->mX += mFrontFlightVelocity.mX;
         frontPosPtr->mY += mFrontFlightVelocity.mY;
         if (mFrontFlightTimer != 0) {
@@ -897,7 +897,7 @@ void BoardScene::AdvanceQueue() {
         mQueuePieces[mQueueFrontIndex].SetupFromTable(&gQueuePieceImagesByKind[mQueueKinds[mQueueFrontIndex]], 0, 0, 1,
                                                       1);
         mQueuePieces[mQueueFrontIndex].mPriorityOverride = 0;
-        UnkStruct_020030d8 *newPosPtr = &mQueuePositions[mQueueFrontIndex];
+        PlaneVector *newPosPtr = &mQueuePositions[mQueueFrontIndex];
         newPosPtr->mX = 0x150000;
         newPosPtr->mY = 0xa0000;
         mQueueFrontIndex++;
@@ -916,7 +916,7 @@ void BoardScene::AdvanceQueue() {
         mQueuePieces[mQueueFrontIndex].SetupFromTable(&gQueuePieceImagesByKind[mQueueKinds[mQueueFrontIndex]], 0, 0, 1,
                                                       1);
         mQueuePieces[mQueueFrontIndex].mPriorityOverride = 0;
-        UnkStruct_020030d8 *passNewPosPtr = &mQueuePositions[mQueueFrontIndex];
+        PlaneVector *passNewPosPtr = &mQueuePositions[mQueueFrontIndex];
         passNewPosPtr->mX = 0x150000;
         passNewPosPtr->mY = 0xa0000;
         mQueueFrontIndex++;

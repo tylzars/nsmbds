@@ -31,7 +31,7 @@ static inline s32 func_ov129_020c6b74_inline(s32 a) {
     return a < 0 ? -a : a;
 }
 
-static inline s32 func_ov129_020c6b74_inline2(MultiTokenScene *p, UnkStruct_020030d8 *a, UnkStruct_020030d8 *b) {
+static inline s32 func_ov129_020c6b74_inline2(MultiTokenScene *p, PlaneVector *a, PlaneVector *b) {
     PlaneVector v1;
     v1.mX = a->mX;
     v1.mY = a->mY;

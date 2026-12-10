@@ -101,7 +101,7 @@ public:
     /* 3f4 */ ModelRenderAnimation mTogeMetBodyNsbmdAndMetNsbca;
     /* 49c */ Unk021792e4Fn mCurrentFunc;
     /* 4a4 */ Vector mUnk_4a4;
-    /* 4b4 */ UnkStruct_020030d8 mUnk_4b4[64];
+    /* 4b4 */ PlaneVector mUnk_4b4[64];
     /* 7b4 */ s32 mUnk_7b4;
     /* 7b8 */ s8 mCurrentFuncStep;
     /* 7b9 */ u8 mUnk_7b9;

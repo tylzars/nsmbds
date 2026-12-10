@@ -56,9 +56,9 @@ public:
     /* 54c */ u8 pad_54c[0x554 - 0x54c];
     /* 554 */ Unk0213ed58Fn mCurrentFunc;
     /* 55c */ Collider mTrailColliders[4];
-    /* 81c */ UnkStruct_020030d8 mTrailPoints[4];
+    /* 81c */ PlaneVector mTrailPoints[4];
 // ring of 64 points, one written per call at mHistoryIndex & 63
-    /* 84c */ UnkStruct_020030d8 mPointHistory[64];
+    /* 84c */ PlaneVector mPointHistory[64];
     /* b4c */ s8 mCurrentFuncStep;
 // counts down from 16 in AdvanceHoldThenHop
     /* b4d */ u8 mHoldTimer;

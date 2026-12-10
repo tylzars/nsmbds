@@ -255,7 +255,7 @@ s32 PendulumPlatform::TryInitOnCreate() {
     mUseTileFollower = useTileFollower;
     if (useTileFollower != 0) {
         s32 followerSpeed = gPendulumPlatformFollowerSpeed[(creationValue & 0x100) >> 8];
-        UnkStruct_020030d8 followerPos(mPos.x, mPos.y);
+        PlaneVector followerPos(mPos.x, mPos.y);
         mTileFollower.InitAtPosWithSpeed(&followerPos, followerSpeed, 0);
         mTileFollower.StartOnLeftTileOrFall();
     }
@@ -284,7 +284,7 @@ BOOL PendulumPlatform::AdvanceNormalState() {
     }
     if (mUseTileFollower != 0) {
         mTileFollower.AdvanceUnlessStopped();
-        UnkStruct_020030d8 followerPos = mTileFollower.GetPos();
+        PlaneVector followerPos = mTileFollower.GetPos();
         mPos.x = followerPos.mX;
         mPos.y = followerPos.mY;
     }

@@ -66,19 +66,19 @@ void TileFollowerPlatform::StartTileFollower() {
     s32 y = mPos.y;
     s32 x = mPos.x;
     {
-        UnkStruct_020030d8 startPos;
+        PlaneVector startPos;
         startPos.mX = x;
         startPos.mY = y;
         mTileFollower.InitAtPosWithSpeed(&startPos, speed, 0);
     }
     {
-        UnkStruct_020030d8 rightOffset;
+        PlaneVector rightOffset;
         rightOffset.mX = 0x18000;
         rightOffset.mY = 0;
         mTileFollower.SetBlockOffset(&rightOffset, 1);
     }
     {
-        UnkStruct_020030d8 leftOffset;
+        PlaneVector leftOffset;
         leftOffset.mX = -0x18000;
         leftOffset.mY = 0;
         mTileFollower.SetBlockOffset(&leftOffset, 2);
@@ -136,7 +136,7 @@ BOOL TileFollowerPlatform::AdvanceFollowTiles(s32 a) {
         } else {
             mTileFollower.AdvanceUnlessStopped();
             {
-                UnkStruct_020030d8 followerPos = mTileFollower.GetPos();
+                PlaneVector followerPos = mTileFollower.GetPos();
                 mPos.x = followerPos.mX;
                 mPos.y = followerPos.mY;
             }

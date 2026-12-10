@@ -191,7 +191,7 @@ static inline SubScreenPanelIndexFn func_ov000_020ca09c_inline() {
     return &SubScreenPanel::MoveButtonIn;
 }
 
-UnkStruct_020030d8 data_ov000_020cc14c[2];
+PlaneVector data_ov000_020cc14c[2];
 PlaneVector data_ov000_020cc164[4] = {
     PlaneVector(0x1000, 0x1000),
     PlaneVector(0x10cc, 0xefe),

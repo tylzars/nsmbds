@@ -30,7 +30,7 @@ s32 LiftLineSet::TryInitOnCreate() {
     mTable = &gLiftLineSetEmptyStopTable;
     mLines = NULL;
     mIsActive = 0;
-    UnkStruct_020030d8 followerPos(mPos.x, mPos.y);
+    PlaneVector followerPos(mPos.x, mPos.y);
     mTileFollower.InitAtPosWithSpeed(&followerPos, 0, 0);
     return TRUE;
 }

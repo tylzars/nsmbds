@@ -151,7 +151,7 @@ s32 gSubMatrixRecordCount;
 s32 gInverseZoomY;
 u32 data_02087700;
 s32 gMainMatrixRecordCount;
-UnkStruct_020030d8 gMatrixInverseScales[4];
+PlaneVector gMatrixInverseScales[4];
 OamSourceEntry gSubEntryLists[8];
 OamSourceEntry gMainEntryLists[8] __attribute__((aligned(32)));
 Unk02087fe0 gMainOamRecords[128];
@@ -363,7 +363,7 @@ BOOL AddMainOamEntriesWithMatrix(OamSourceEntry *entries, s32 anchorColumn, s32 
     u16 matrixSlot;
     k = (flags & 0x30) >> 4;
     n = (flags & 0xc0) >> 6;
-    UnkStruct_020030d8 inverseScale;
+    PlaneVector inverseScale;
     s32 matrixCopy[4];
     if (matrixIndex < 0) {
         if (gMainMatrixRecordCount >= 128) {

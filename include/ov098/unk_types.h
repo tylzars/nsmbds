@@ -168,7 +168,7 @@ public:
     /* 5ec */ SmoothedValue mSecondSlotSag;
     /* 60c */ ModelRender mRopeEndNsbmd;
     /* 69c */ AngleLine mEndBounds[2];
-    /* 77c */ UnkStruct_020030d8 mCurvePoints[4];
+    /* 77c */ PlaneVector mCurvePoints[4];
     /* 7ac */ s32 mHalfLength;
     /* 7b0 */ u8 mPrevContactSlots;
     /* 7b1 */ u8 pad_7b1[3];

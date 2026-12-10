@@ -157,12 +157,12 @@ public:
     /* 5d30 */ u8 mPointContactAny[32];
     /* 5d50 */ u8 mPointBlocked[32];
     /* 5d70 */ u8 mPieceActive[128];
-    /* 5df0 */ UnkStruct_020030d8 mPiecePos[128];
+    /* 5df0 */ PlaneVector mPiecePos[128];
     /* 63f0 */ s32 mPieceIsUpper[128];
     /* 65f0 */ u8 mPieceTouched[128];
     /* 6670 */ u8 mDecorActive[128];
     /* 66f0 */ s32 mDecorKind[128];
-    /* 68f0 */ UnkStruct_020030d8 mDecorPos[128];
+    /* 68f0 */ PlaneVector mDecorPos[128];
     /* 6ef0 */ s32 mPieceCycleFrames;
     /* 6ef4 */ s32 mFramesRemaining;
     /* 6ef8 */ s32 mElapsedFrames;

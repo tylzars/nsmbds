@@ -19,7 +19,7 @@ BOOL func_0200c7d4(OamSourceEntry *a, s32 b, s32 c, s32 d, u8 e, u8 f, s32 *g, s
     s32 v4;
     k = (d & 0x30) >> 4;
     n = (d & 0xc0) >> 6;
-    UnkStruct_020030d8 s;
+    PlaneVector s;
     v1 = data_02080304[(h >> 4) * 2];
     v2 = data_02080304[(h >> 4) * 2 + 1];
     if (q < 0) {

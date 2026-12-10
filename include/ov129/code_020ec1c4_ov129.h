@@ -32,8 +32,8 @@ public:
     /* 0c */ PlaneVector mOffset;
     /* 18 */ s32 mStateFrames;
     /* 1c */ s32 mState;
-    /* 20 */ UnkStruct_020030d8 mParticlePositions[3];
-    /* 44 */ UnkStruct_020030d8 mParticleVelocities[3];
+    /* 20 */ PlaneVector mParticlePositions[3];
+    /* 44 */ PlaneVector mParticleVelocities[3];
     /* 68 */ s32 mParticleFramesRemaining;
     /* 6c */ PlaneVector mScorePopupPos;
     /* 78 */ s32 mScorePopupFramesRemaining;
@@ -48,11 +48,11 @@ class MultiParticlePool {
 public:
     void Draw();
     void Advance();
-    void AddBurst(UnkStruct_020030d8 *a);
+    void AddBurst(PlaneVector *a);
     void Clear();
 
-    /* 000 */ UnkStruct_020030d8 mPositions[40];
-    /* 1e0 */ UnkStruct_020030d8 mVelocities[40];
+    /* 000 */ PlaneVector mPositions[40];
+    /* 1e0 */ PlaneVector mVelocities[40];
     /* 3c0 */ s32 mLifeFrames[40];
     /* 460 */ s32 mImageIndices[40];
     /* 500 */ u8 mActiveFlags[40];
@@ -69,9 +69,9 @@ public:
     void Advance();
     void Clear();
 
-    /* 000 */ UnkStruct_020030d8 mPositions[40];
-    /* 1e0 */ UnkStruct_020030d8 mTargetPositions[40];
-    /* 3c0 */ UnkStruct_020030d8 mVelocities[40];
+    /* 000 */ PlaneVector mPositions[40];
+    /* 1e0 */ PlaneVector mTargetPositions[40];
+    /* 3c0 */ PlaneVector mVelocities[40];
     /* 5a0 */ s32 mUnk_5a0[40];
     /* 640 */ u8 mActiveFlags[40];
     /* 668 */ u8 mLandedFlags[40];

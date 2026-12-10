@@ -145,7 +145,7 @@ static inline BOOL func_ov129_020e37f8_inline(s32 a) {
     return 0;
 }
 
-static inline void func_ov129_020e2288_inline(UnkStruct_020030d8 *p, const PlaneVector &t) {
+static inline void func_ov129_020e2288_inline(PlaneVector *p, const PlaneVector &t) {
     p->mX = t.mX;
     p->mY = t.mY;
 }
@@ -1008,7 +1008,7 @@ BOOL MultiChain::IsTouchable() {
     return FALSE;
 }
 
-BOOL MultiChain::IsAnySegmentNearPoint(UnkStruct_020030d8 *point) {
+BOOL MultiChain::IsAnySegmentNearPoint(PlaneVector *point) {
     for (s32 i = 0; i < 5; i++) {
         if (mSegmentPos[i].ComputeDistanceTo(&point->mX) < 81920) {
             return TRUE;

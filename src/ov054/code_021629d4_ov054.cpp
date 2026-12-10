@@ -349,7 +349,7 @@ BOOL func_ov054_021634f4(Collider *a, Collider *b) {
     WYougan *v2 = (WYougan *) a->mOwner;
     SlotPlayer *v1 = (SlotPlayer *) b->mOwner;
     s32 y;
-    UnkStruct_020030d8 *c;
+    PlaneVector *c;
     if (v1->mGroup == 1) {
         if (IsColliderOffViewTop(v2->mPos.y, a, v1->mOwnerSlot) != 0) {
             return 1;
@@ -357,7 +357,7 @@ BOOL func_ov054_021634f4(Collider *a, Collider *b) {
         if (func_ov054_021634f4_inline(v1) || func_ov054_021634f4_inline2(v1)) {
             s32 v3 = v2->GetColliderSlotIndex(a);
             if (v3 != -1) {
-                UnkStruct_020030d8 *v5 = &v2->mSlotPositions[v3];
+                PlaneVector *v5 = &v2->mSlotPositions[v3];
                 Vector v4;
                 v2->mContactMask |= (u16) (1 << v3);
                 c = &v2->mSlotPositions[v3];

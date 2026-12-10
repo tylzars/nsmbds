@@ -18,7 +18,7 @@ void PendulumChain::ResetPointsAndLengths() {
     mRopeDrawer.ResetPointsAndParams(4, 0x8000);
 }
 
-void PendulumChain::SetPointOffset(UnkStruct_020030d8 *a, s32 b) {
+void PendulumChain::SetPointOffset(PlaneVector *a, s32 b) {
     mRopeDrawer.mControlPoints[b].mX = a->mX;
     mRopeDrawer.mControlPoints[b].mY = a->mY;
 }
@@ -82,7 +82,7 @@ s32 PendulumChain::TryInitOnCreate() {
     mSegmentChain.SetupLine(this, mFirstLength, mSecondLength, mThirdLength, 0, 0, 0, 0, NULL, 1, v6);
     mSegmentChain.AddToList();
     mUnk_730 = 0;
-    UnkStruct_020030d8 pointOffset;
+    PlaneVector pointOffset;
     ResetPointsAndLengths();
     s32 segmentIndex;
     for (segmentIndex = 0; segmentIndex < 3; segmentIndex++) {
@@ -142,7 +142,7 @@ BOOL PendulumChain::AdvanceNormalState() {
             peakReached = TRUE;
         }
     }
-    UnkStruct_020030d8 pointOffset;
+    PlaneVector pointOffset;
     s32 segmentIndex;
     for (segmentIndex = 0; segmentIndex < 3; segmentIndex++) {
         pointOffset = ComputePairDifference(&mSegmentChain.mPoints[segmentIndex + 1], &mSegmentChain.mPoints[0].mX);

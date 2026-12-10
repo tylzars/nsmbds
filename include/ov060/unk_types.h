@@ -51,16 +51,16 @@ public:
 
     /* 3f4 */ CloudSurfaceDrawer mDrawer;
     /* 41c */ TwoPointLine mSegments[0x23];
-    /* 136c */ UnkStruct_020030d8 mCollisionPoints[0x24];
-    /* 151c */ UnkStruct_020030d8 mControlPoints[0x24];
-    /* 16cc */ UnkStruct_020030d8 mCurvePoints[0x89];
+    /* 136c */ PlaneVector mCollisionPoints[0x24];
+    /* 151c */ PlaneVector mControlPoints[0x24];
+    /* 16cc */ PlaneVector mCurvePoints[0x89];
     /* 1d38 */ s32 mCollisionTargets[0x24];
     /* 1dc8 */ s32 mControlTargets[0x24];
     /* 1e58 */ Unk021734f4B mSlotOnSurface;
     /* 1e5a */ u8 pad_1e5a[2];
     /* 1e5c */ s32 mTargetByteCount;
-    /* 1e60 */ UnkStruct_020030d8 *mCollisionPointsEnd;
-    /* 1e64 */ UnkStruct_020030d8 *mControlPointsEnd;
+    /* 1e60 */ PlaneVector *mCollisionPointsEnd;
+    /* 1e64 */ PlaneVector *mControlPointsEnd;
     /* 1e68 */ TwoPointLine *mSegmentsEnd;
     /* 1e6c */ u8 mLastSegmentIndex;
     /* 1e6d */ u8 pad_1e6d[3];

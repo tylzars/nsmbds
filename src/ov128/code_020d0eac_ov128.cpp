@@ -169,7 +169,7 @@ static inline const Unk020d0f3cFn &func_ov128_020d330c_inline1() {
     return &Chain::AdvanceTargetAngleToRandomPoint;
 }
 
-static inline void func_ov128_020d2ea4_inline(UnkStruct_020030d8 *p, const PlaneVector &t) {
+static inline void func_ov128_020d2ea4_inline(PlaneVector *p, const PlaneVector &t) {
     p->mX = t.mX;
     p->mY = t.mY;
 }
@@ -1011,7 +1011,7 @@ BOOL Chain::IsTouchable() {
     return FALSE;
 }
 
-BOOL Chain::IsAnySegmentNearPoint(UnkStruct_020030d8 *a) {
+BOOL Chain::IsAnySegmentNearPoint(PlaneVector *a) {
     for (s32 i = 0; i < 5; i++) {
         if (mSegmentPos[i].ComputeDistanceTo(&a->mX) < 81920) {
             return TRUE;

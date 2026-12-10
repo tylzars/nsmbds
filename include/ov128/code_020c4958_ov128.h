@@ -59,7 +59,7 @@ public:
     void ShuffleLanesAndResetTokens();
     void DrawLanesAndTokens();
 
-    /* 2520 */ UnkStruct_020030d8 mTokens[4];
+    /* 2520 */ PlaneVector mTokens[4];
     /* 2550 */ u8 mTokenInkIds[4];
     /* 2554 */ s32 mTokenDirections[4];
     /* 2564 */ s32 mTokenLanes[4];
@@ -89,8 +89,8 @@ public:
     /* 25f0 */ u8 (*mStrokeMap)[344];
     /* 25f4 */ u8 (*mInkMap)[344];
     /* 25f8 */ s32 mCorrectLanes[4];
-    /* 2608 */ UnkStruct_020030d8 mFigurePositions[4];
-    /* 2638 */ UnkStruct_020030d8 mFigureVelocities[4];
+    /* 2608 */ PlaneVector mFigurePositions[4];
+    /* 2638 */ PlaneVector mFigureVelocities[4];
     /* 2668 */ s32 mUnk_2668;
     /* 266c */ UnkStruct_020c4ad8 mParticles[128];
     /* 366c */ s32 mSpeedPerFrame;

@@ -59,7 +59,7 @@ public:
     /* ff9 */ u8 mSegmentCount;
     /* ffa */ s8 mCurrentFuncStep;
     /* ffb */ s8 mContactSegmentIndex;
-    /* ffc */ UnkStruct_020030d8 mSegmentVelocities[9];
+    /* ffc */ PlaneVector mSegmentVelocities[9];
     /* 1068 */ s32 mSegmentLandingY[9];
     /* 108c */ u8 mUnk_108c[9];
     /* 1095 */ u8 mSegmentSwayFrames[9];

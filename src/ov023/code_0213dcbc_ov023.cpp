@@ -74,8 +74,8 @@ void FSnake::ResetPointHistory() {
     Vector pos;
     pos.x = mPos.x;
     pos.y = mPos.y;
-    UnkStruct_020030d8 *entry = mPointHistory;
-    UnkStruct_020030d8 *entriesEnd = entry + 64;
+    PlaneVector *entry = mPointHistory;
+    PlaneVector *entriesEnd = entry + 64;
     do {
         entry->mX = pos.x;
         entry->mY = pos.y;
@@ -86,8 +86,8 @@ void FSnake::ResetPointHistory() {
 void FSnake::InitTrail() {
     ResetPointHistory();
     mHistoryIndex = 0;
-    UnkStruct_020030d8 *point = mTrailPoints;
-    UnkStruct_020030d8 *pointsEnd = point + 4;
+    PlaneVector *point = mTrailPoints;
+    PlaneVector *pointsEnd = point + 4;
     do {
         s32 objectY = mPos.y;
         s32 objectX = mPos.x;
@@ -115,16 +115,16 @@ void FSnake::RemoveTrailColliders() {
 
 void FSnake::UpdateTrail() {
     Vector currentPos;
-    UnkStruct_020030d8 *history = mPointHistory;
+    PlaneVector *history = mPointHistory;
     s32 index = mHistoryIndex;
-    UnkStruct_020030d8 *entry;
+    PlaneVector *entry;
     mHistoryIndex = index + 1;
     entry = &history[index & 63];
     currentPos = mPos;
     entry->mX = currentPos.x;
     entry->mY = currentPos.y;
-    UnkStruct_020030d8 *point = mTrailPoints;
-    UnkStruct_020030d8 *pointsEnd = point + 4;
+    PlaneVector *point = mTrailPoints;
+    PlaneVector *pointsEnd = point + 4;
     do {
         index -= 8;
         entry = &mPointHistory[index & 63];
@@ -132,7 +132,7 @@ void FSnake::UpdateTrail() {
         point->mY = entry->mY;
         point++;
     } while (point < pointsEnd);
-    UnkStruct_020030d8 *trailPoint = mTrailPoints;
+    PlaneVector *trailPoint = mTrailPoints;
     Collider *collider = mTrailColliders;
     Collider *collidersEnd = collider + 4;
     do {
@@ -167,8 +167,8 @@ const TileBoundsRecord gFSnakeZeroBoundsRecord = {0, 0, 0};
 const s32 gHopVelocityYByRandomBit[2] = {0x2000, 0x2800};
 
 void FSnake::DrawTrail() {
-    UnkStruct_020030d8 *point = mTrailPoints;
-    UnkStruct_020030d8 *pointsEnd = point + 4;
+    PlaneVector *point = mTrailPoints;
+    PlaneVector *pointsEnd = point + 4;
     s32 drawZ = mPos.z - 0x20000;
     do {
         Vector drawPos(point->mX, point->mY, drawZ);

@@ -94,7 +94,7 @@ BOOL TravelingRockingMushroom::AdvanceTravel() {
     } else if (funcStep != -1) {
         if (mFollowsTiles != 0) {
             mTileFollower.AdvanceUnlessStopped();
-            UnkStruct_020030d8 followerPos = mTileFollower.GetPos();
+            PlaneVector followerPos = mTileFollower.GetPos();
             mPos.x = followerPos.mX;
             mPos.y = followerPos.mY;
             mDrawPos.x = followerPos.mX;

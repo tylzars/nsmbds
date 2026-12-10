@@ -220,4 +220,4 @@ void RotateXZ(Vector &a, s32 b) {
     a.z = MUL_FIXED12_ROUNDED(cs, z) - MUL_FIXED12_ROUNDED(sn, x);
 }
 
-UnkStruct_020030d8 data_0208b764(0, 0);
+PlaneVector data_0208b764(0, 0);

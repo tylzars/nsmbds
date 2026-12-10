@@ -91,7 +91,7 @@ void Rope::ClampThicknesses() {
 }
 
 void Rope::UpdateCurve() {
-    static UnkStruct_020030d8 v1[5];
+    static PlaneVector v1[5];
     s32 v2;
     s32 v3;
     s32 v4;

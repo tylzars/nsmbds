@@ -56,7 +56,7 @@ public:
     /* 578 */ s32 mColliderHalfHeight;
     /* 57c */ Vector mOffsetToNearest;
     /* 58c */ Vector mNodePos;
-    /* 59c */ UnkStruct_020030d8 mUnk_59c[2];
+    /* 59c */ PlaneVector mUnk_59c[2];
     /* 5b4 */ Unk02146c60Fn *mCurrentFuncEntry;
     /* 5b8 */ u32 mIsOutsideEndBounds;
     /* 5bc */ s32 mPrevAnimationFrame;

@@ -296,12 +296,12 @@ public:
     void AdvanceBetweenPoints();
     void AdvanceWithDragAndGravity();
     void AdvanceByKind();
-    void Start(s32 a, s16 b, UnkStruct_020030d8 *c, UnkStruct_020030d8 *d, UnkStruct_020030d8 *e, void (*f)());
+    void Start(s32 a, s16 b, PlaneVector *c, PlaneVector *d, PlaneVector *e, void (*f)());
 
     /* 00 */ void (*mArrivalFunc)();
-    /* 04 */ UnkStruct_020030d8 mPos;
-    /* 10 */ UnkStruct_020030d8 mVelocityOrStartPos;
-    /* 1c */ UnkStruct_020030d8 mGravityOrEndPos;
+    /* 04 */ PlaneVector mPos;
+    /* 10 */ PlaneVector mVelocityOrStartPos;
+    /* 1c */ PlaneVector mGravityOrEndPos;
     /* 28 */ u8 pad_28[0x2];
     /* 2a */ s16 mTimer;
     /* 2c */ s16 mTotalFrameCounts;

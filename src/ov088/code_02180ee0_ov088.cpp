@@ -222,7 +222,7 @@ BOOL WNegi::AdvanceMovingState(s32 a) {
     } else if (step != -1) {
         mTileFollower.AdvanceUnlessStopped();
         {
-            UnkStruct_020030d8 followerPos = mTileFollower.GetPos();
+            PlaneVector followerPos = mTileFollower.GetPos();
             mPos.x = followerPos.mX;
             mPos.y = followerPos.mY;
         }
@@ -293,7 +293,7 @@ s32 WNegi::TryInitOnCreate() {
     mRightBounds.mScanFlags = BOUNDS_SCAN_FLAG_NO_TOP_CONTACT;
     mRightBounds.AddToList();
     {
-        UnkStruct_020030d8 v9(mPos.x, mPos.y);
+        PlaneVector v9(mPos.x, mPos.y);
         mTileFollower.InitAtPosWithSpeed(&v9, gWNegiFollowerSpeeds[v6][v5], 0);
     }
     mTileFollower.StartOnLeftTileOrFall();

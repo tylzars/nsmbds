@@ -360,7 +360,7 @@ void RoundResultScreen::AdvanceButtonInput() {
 
 void RoundResultScreen::AdvanceButtonOffsetGrow() {
     s32 offsetValue = 3 - mTimer << 12;
-    UnkStruct_020030d8 *buttonOffset = &mButtonOffsets[mSelectedButton];
+    PlaneVector *buttonOffset = &mButtonOffsets[mSelectedButton];
     buttonOffset->mX = offsetValue;
     buttonOffset->mY = offsetValue;
     mTimer--;
@@ -372,7 +372,7 @@ void RoundResultScreen::AdvanceButtonOffsetGrow() {
 
 void RoundResultScreen::AdvanceButtonOffsetShrink() {
     s32 offsetValue = mTimer << 12;
-    UnkStruct_020030d8 *buttonOffset = &mButtonOffsets[mSelectedButton];
+    PlaneVector *buttonOffset = &mButtonOffsets[mSelectedButton];
     buttonOffset->mX = offsetValue;
     buttonOffset->mY = offsetValue;
     mTimer--;

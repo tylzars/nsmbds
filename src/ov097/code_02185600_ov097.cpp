@@ -92,7 +92,7 @@ s32 SunaSurface::DrawObject() {
     u32 *textureCoords = gSunaStripTextureCoords;
     s16 *stripPoints = gSunaStripPoints;
     s32 height;
-    UnkStruct_020030d8 *points = mPoints;
+    PlaneVector *points = mPoints;
     Vector drawPos = mPos;
     if (gZoom[gCurrentSlot] != 0x1000) {
         drawPos.y -= 0x1000;
@@ -135,7 +135,7 @@ s32 SunaSurface::DrawObject() {
     DrawTexturedStrip((Unk02021338 *) &drawPos);
     u32 *lowerTextureCoords = gSunaStripTextureCoords;
     s16 *lowerStripPoints = gSunaStripPoints;
-    UnkStruct_020030d8 *lowerPoints = mPoints;
+    PlaneVector *lowerPoints = mPoints;
     s32 fillBottom;
     s16 lowerEdge;
     s16 bottomEdge;

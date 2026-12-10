@@ -73,8 +73,8 @@ void Keronpa::AdvanceCurrentFunc(s32 a) {
 }
 
 void Keronpa::InitTrail() {
-    UnkStruct_020030d8 *entry = mTrail;
-    UnkStruct_020030d8 *trailEnd = entry + 64;
+    PlaneVector *entry = mTrail;
+    PlaneVector *trailEnd = entry + 64;
     do {
         s32 verticalPosition = mPos.y;
         entry->mX = mPos.x;
@@ -308,7 +308,7 @@ BOOL Keronpa::AdvanceNormalState() {
     *mKeronpaBodyNsbtp.mAnimationObject = (mBodyPatternFrames & 7) << 12;
     u8 trailIndex = mTrailIndex;
     mTrailIndex = mTrailIndex + 1;
-    UnkStruct_020030d8 *trailEntry = &mTrail[trailIndex & 0x3f];
+    PlaneVector *trailEntry = &mTrail[trailIndex & 0x3f];
     s32 verticalPosition = mPos.y;
     trailEntry->mX = mPos.x;
     trailEntry->mY = verticalPosition;
@@ -334,7 +334,7 @@ s32 Keronpa::DrawObject() {
     s32 depth = mPos.z - 0x20000;
     for (s32 i = 0; i < segmentCount; i++) {
         trailIndex = trailIndex - mSegmentSpacing;
-        UnkStruct_020030d8 *trailEntry = &mTrail[trailIndex & 0x3f];
+        PlaneVector *trailEntry = &mTrail[trailIndex & 0x3f];
         Vector segmentPos(trailEntry->mX, trailEntry->mY, depth);
         WriteTranslationMatrix(&gScratchMatrix, segmentPos.x, segmentPos.y, segmentPos.z);
         mKeronpaBodyNsbmd.mDrawMatrix = gScratchMatrix;

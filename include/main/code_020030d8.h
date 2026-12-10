@@ -45,5 +45,3 @@ inline void func_ov000_020a8de8_inline(PlaneVector &a, s32 b, s32 c) {
     a.mX = b;
     a.mY = c;
 }
-
-typedef PlaneVector UnkStruct_020030d8;

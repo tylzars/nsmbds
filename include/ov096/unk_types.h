@@ -39,8 +39,8 @@ public:
     Kuruma4Line();
 
     /* 00 */ AngleLine mLine;
-    /* 70 */ UnkStruct_020030d8 mPos;
-    /* 7c */ UnkStruct_020030d8 mPrevPos;
+    /* 70 */ PlaneVector mPos;
+    /* 7c */ PlaneVector mPrevPos;
     /* 88 */ u16 mAngle;
     /* 8a */ u8 pad_8a[2];
 };

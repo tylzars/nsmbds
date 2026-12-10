@@ -53,13 +53,13 @@ public:
     /* 530 */ ModelRender mSegmentModel;
     /* 5c0 */ TileContact mCrawlContact;
     /* 678 */ Vector mCrawlPos;
-    /* 688 */ UnkStruct_020030d8 mCrawlPath[128];
+    /* 688 */ PlaneVector mCrawlPath[128];
     /* c88 */ s32 mPathDirection;
     /* c8c */ u8 mPathWriteIndex;
     /* c8d */ u8 mPathPosIndex;
     /* c8e */ u8 mPathAngleIndex;
     /* c8f */ u8 pad_c8f;
-    /* c90 */ UnkStruct_020030d8 mTailPath[128];
+    /* c90 */ PlaneVector mTailPath[128];
     /* 1290 */ u8 mUnk_1290;
     /* 1291 */ u8 mTailPathIndex;
     /* 1292 */ u8 mUnk_1292;

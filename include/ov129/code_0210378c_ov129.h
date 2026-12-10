@@ -184,7 +184,7 @@ public:
     /* f34 */ s32 mEndFrames;
     // MultiBallScene.mUnk_f38: only written (0 at reset); DrawObject tests it above 0 in state 3, which never holds.
     /* f38 */ s32 mUnk_f38;
-    /* f3c */ UnkStruct_020030d8 mScrollPosByPlayer[4];
+    /* f3c */ PlaneVector mScrollPosByPlayer[4];
     /* f6c */ s32 mMarkerCycleFrames;
     /* f70 */ RankRows mRankRows;
     /* 1004 */ s32 mRankByPlayer[4];
@@ -197,13 +197,13 @@ public:
     /* 1044 */ u16 mTileKinds[16][768];
     /* 7044 */ u8 mPieceActive[128];
     /* 70c4 */ u8 mPieceIsRemoved[128];
-    /* 7144 */ UnkStruct_020030d8 mPiecePos[128];
+    /* 7144 */ PlaneVector mPiecePos[128];
     /* 7744 */ FrameSequence mPieceSequences[128];
     /* 9344 */ s32 mPieceKind[128];
     /* 9544 */ u8 mPieceTouched[128];
     /* 95c4 */ u8 mDecorActive[128];
     /* 9644 */ s32 mDecorKind[128];
-    /* 9844 */ UnkStruct_020030d8 mDecorPos[128];
+    /* 9844 */ PlaneVector mDecorPos[128];
     /* 9e44 */ u16 mScreenEntryBuffer[0x800];
     /* ae44 */ u8 pad_ae44[0x1000];
     /* be44 */ MultiDrifter mDrifters[50];

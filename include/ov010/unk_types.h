@@ -588,7 +588,7 @@ class TileFollower {
 public:
     void StartOnLeftTileOrFall();
     s32 SetSpeedWithDirection(s32 a);
-    void SetPos(UnkStruct_020030d8 *a);
+    void SetPos(PlaneVector *a);
     void AdvanceTileCenterOrbit();
     void AdvanceSteepLowerLeft();
     void AdvanceSteepLowerRight();
@@ -604,10 +604,10 @@ public:
     void AdvanceCornerRightEdge();
     void AdvanceDiagonalLower();
     void AdvanceDiagonalRise();
-    void SetBlockOffset(UnkStruct_020030d8 *a, u32 b);
-    UnkStruct_020030d8 GetPos();
+    void SetBlockOffset(PlaneVector *a, u32 b);
+    PlaneVector GetPos();
     void AdvanceUnlessStopped();
-    void InitAtPosWithSpeed(UnkStruct_020030d8 *a, s32 b, u8 c);
+    void InitAtPosWithSpeed(PlaneVector *a, s32 b, u8 c);
     void AdvanceLargeOrbitTopLeft();
     void AdvanceLargeOrbitTopRight();
     void AdvanceLargeOrbitBottomRight();
@@ -685,13 +685,13 @@ public:
     void ReverseSpeed();
     BOOL TryGetCrossingOnSlopeLine(s32 b, s32 c, PlaneVector *d, PlaneVector *e, PlaneVector *f);
 
-    /* 00 */ UnkStruct_020030d8 mBlockOffsets[3];
+    /* 00 */ PlaneVector mBlockOffsets[3];
     /* 24 */ Unk020ea010Fn mHandlerFunc;
-    /* 2c */ UnkStruct_020030d8 mVelocity;
-    /* 38 */ UnkStruct_020030d8 mPos;
-    /* 44 */ UnkStruct_020030d8 mPrevPos;
-    /* 50 */ UnkStruct_020030d8 mOrbitTilePos;
-    /* 5c */ UnkStruct_020030d8 mOrbitCenter;
+    /* 2c */ PlaneVector mVelocity;
+    /* 38 */ PlaneVector mPos;
+    /* 44 */ PlaneVector mPrevPos;
+    /* 50 */ PlaneVector mOrbitTilePos;
+    /* 5c */ PlaneVector mOrbitCenter;
     /* 68 */ s32 mSpeed;
     /* 6c */ u16 mAngle;
     /* 6e */ u8 mHandlerKind;

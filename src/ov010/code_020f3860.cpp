@@ -275,8 +275,8 @@ void TileFollower::ReverseSpeed() {
 }
 
 void TileFollower::ClearBlockOffsets() {
-    UnkStruct_020030d8 *offset = mBlockOffsets;
-    UnkStruct_020030d8 *offsetsEnd = &mBlockOffsets[3];
+    PlaneVector *offset = mBlockOffsets;
+    PlaneVector *offsetsEnd = &mBlockOffsets[3];
     do {
         offset->mX = 0;
         offset->mY = 0;
@@ -285,8 +285,8 @@ void TileFollower::ClearBlockOffsets() {
 }
 
 BOOL TileFollower::TryReverseOnBlock() {
-    UnkStruct_020030d8 *offset = mBlockOffsets;
-    UnkStruct_020030d8 *offsetsEnd = &mBlockOffsets[3];
+    PlaneVector *offset = mBlockOffsets;
+    PlaneVector *offsetsEnd = &mBlockOffsets[3];
     do {
         PlaneVector probePos;
         probePos.mX = mPos.mX;

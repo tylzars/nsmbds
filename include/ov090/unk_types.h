@@ -61,10 +61,10 @@ public:
 
     /* 000 */ TextureHolder mUnk_000;
     /* 008 */ u8 pad_008[0x14];
-    /* 01c */ UnkStruct_020030d8 mUnk_01c[9];
+    /* 01c */ PlaneVector mUnk_01c[9];
     /* 088 */ s32 mUnk_088[8];
     /* 0a8 */ UnkStruct_0200314c mUnk_0a8[9];
-    /* 138 */ UnkStruct_020030d8 mControlPoints[3];
+    /* 138 */ PlaneVector mControlPoints[3];
     /* 15c */ s32 mUnk_15c;
     /* 160 */ s32 mUnk_160;
     /* 164 */ s32 mLength;

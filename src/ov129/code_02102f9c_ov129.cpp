@@ -966,7 +966,7 @@ BOOL MultiBall::TryMarkPieceTouchedOrRemoved(PlaneVector *pointPtr) {
                         mScene->mPieceTouched[i] = TRUE;
                         if (mScene->mPieceKind[i] == 1) {
                             mUpperPieceTouched = TRUE;
-                            UnkStruct_020030d8 *piecePtr = &mScene->mPiecePos[i];
+                            PlaneVector *piecePtr = &mScene->mPiecePos[i];
                             mUpperPiecePos.mX = piecePtr->mX;
                             mUpperPiecePos.mY = piecePtr->mY;
                         } else if (mScene->mPieceKind[i] == 2) {
