@@ -56,13 +56,13 @@ public:
     void SetState(s32 a);
     void AdvanceState();
     void AdvanceRampDownState();
-    void func_ov097_021859b8();
+    void NopEnterRampDownState();
     void AdvanceUntilFlagClear();
-    void func_ov097_02185a08();
+    void NopEnterUntilFlagClearState();
     void AdvanceRampUpState();
-    void func_ov097_02185b24();
+    void NopEnterRampUpState();
     void AdvanceUntilFlagSet();
-    void func_ov097_02185b74();
+    void NopEnterUntilFlagSetState();
 
     /* 3f4 */ TwoPointLine mSegments[11];
     /* 8c4 */ PlaneVector mPoints[12];

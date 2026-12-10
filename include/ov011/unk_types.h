@@ -72,10 +72,10 @@ public:
     void SetRenderCallback(NNSG3dSbcCallBackFunc a);
     void SetRenderUserData(void *a);
     void Draw(MtxFx43 *a, Vector *b, u32 c, BOOL d, u32 e, u32 f, BOOL g);
-    void func_ov011_0212d140(ModelRender *a);
-    void func_ov011_0212d12c(ModelRender *a);
-    void func_ov011_0212d118(ModelRender *a);
-    void func_ov011_0212d104(ModelRender *a);
+    void SetBodyPolygonModeTwo(ModelRender *a);
+    void SetPartPolygonModeTwo(ModelRender *a);
+    void SetBodyPolygonModeZero(ModelRender *a);
+    void SetPartPolygonModeZero(ModelRender *a);
     void ApplyMaterialTextureIds();
     void StartBodyAnimation(AnimationResource *a, s32 b, u32 c, s32 d, u16 e);
     void MoveAnimationObjects(s32 a, s32 b);

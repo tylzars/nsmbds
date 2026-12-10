@@ -252,6 +252,6 @@ void UpdateNumberPopups(void);
 void ClearNumberPopups(void);
 void AddNumberPopup(s32 popupX, s32 popupY, s32 number);
 void SetupGlobalLights(void);
-Process *func_ov128_020d58fc(void);
+Process *CreateJumpScene(void);
 void WriteCircleWindowNextLine(void);
 void WriteCircleWindowFirstLine(void);

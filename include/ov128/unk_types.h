@@ -59,7 +59,7 @@ public:
     void AdvanceShowButtonsThenChoice();
     void EnterButtons();
     void EnterButtonsWrapper();
-    void func_ov128_020bcc40();
+    void AdvanceCenteredThenFinishIfAllowed();
     void EnterLatestValueCentered();
     void func_ov128_020bcd9c();
     void AdvanceShowButtonsKindZeroOne();

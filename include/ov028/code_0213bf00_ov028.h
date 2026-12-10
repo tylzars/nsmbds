@@ -74,7 +74,7 @@ public:
     BOOL TryStartAttack();
     u32 AdvanceAttackIndex();
     void StartRunSoundAtFrame();
-    BOOL func_ov028_0213fc3c(const TileBoundsRecord *a);
+    BOOL IsFirstProbeZeroOrSecondNonzero(const TileBoundsRecord *a);
     BOOL LowerAnimationSpeed(s32 a);
     BOOL RaiseAnimationSpeed(s32 a, s32 b);
     u32 GetDamageLevel();

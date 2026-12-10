@@ -14,10 +14,10 @@
 
 inline Vector::Vector() {}
 
-ProcessKindRecord gAttributeEdgeMarkerLeftRecord = {{func_ov010_020d5db8, 0x110, 0x118}, 0};
+ProcessKindRecord gAttributeEdgeMarkerLeftRecord = {{CreateAttributeEdgeMarkerLeft, 0x110, 0x118}, 0};
 ProcessKindRecord gAttributeEdgeMarkerRightRecord = {{CreateAttributeEdgeMarker, 0x111, 0x119}, 0};
 
-Process *func_ov010_020d5db8(void) {
+Process *CreateAttributeEdgeMarkerLeft(void) {
     return new AttributeEdgeMarker();
 }
 

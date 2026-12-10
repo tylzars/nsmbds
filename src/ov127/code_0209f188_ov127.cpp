@@ -133,10 +133,10 @@ const MtxFx43 gFigureIdentityMatrix = {{{{0x1000, 0, 0}, {0, 0x1000, 0}, {0, 0, 
 
 void PartDropper::StartLikeFileAnm() {
     mModel.StartAnm(mLikeAnimationFile.mData, 0, 0x40000000, 0x800, 0);
-    mHandlerFunc = &PartDropper::func_ov127_0209f598;
+    mHandlerFunc = &PartDropper::NopLikeFileAnmHandler;
 }
 
-void PartDropper::func_ov127_0209f598() {}
+void PartDropper::NopLikeFileAnmHandler() {}
 
 void PartDropper::StartHateFileAnm() {
     mModel.StartAnm(mHateAnimationFile.mData, 0, 0x40000000, 0x800, 0);

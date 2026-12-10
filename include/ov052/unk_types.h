@@ -233,16 +233,16 @@ public:
     virtual s32 DrawObject();
 
     void EnterConnectPage();
-    void func_ov052_02157ba8();
+    void DrawOpponentLeftPageCenterImage();
     void AdvanceOpponentLeftPage();
     void EnterOpponentLeftPage();
-    void func_ov052_02157c98();
+    void DrawEntryRequestPageCenterImage();
     void AdvanceEntryRequestPage();
     void EnterEntryRequestPage();
-    void func_ov052_02157ee4();
+    void DrawFourthPageCenterImage();
     void AdvanceFourthPage();
     void EnterFourthPage();
-    void func_ov052_02158398();
+    void DrawThirdPageCenterImage();
     void AdvanceThirdPage();
     void EnterThirdPage();
     void DrawCenterImage();
@@ -254,7 +254,7 @@ public:
     void SetPage(Page *a);
     void RequestPageAndStartTimer(Page *a, s32 b, s32 c);
 
-    void func_ov052_02157698();
+    void DrawStartFailedPageCenterImage();
     void ReceiveSlotValue(s32 a);
     u8 *FindEntry();
     BOOL TryStartSearch();

@@ -39,7 +39,7 @@ public:
     BOOL AdvanceMoveByFacingState();
     BOOL AdvancePendingRotation();
     BOOL AdvanceAnimationSpeed(s32 a);
-    BOOL func_ov108_0218a858();
+    BOOL IsEndBoundsOutsideView();
     void UpdateSoundByAnimationFrame();
     void StartAnimationAndClearAngleY();
     void AdvanceCurrentFuncOrDefault();

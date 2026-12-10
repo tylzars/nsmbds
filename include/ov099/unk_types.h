@@ -67,11 +67,11 @@ public:
     void AdvanceRampDownState();
     void EnterRampDownState();
     void AdvanceUntilFlagClear();
-    void func_ov099_02186028();
+    void NopEnterUntilFlagClearState();
     void AdvanceRampUpState();
     void EnterRampUpState();
     void AdvanceUntilFlagSet();
-    void func_ov099_021860f0();
+    void NopEnterUntilFlagSetState();
 
     /* 3f4 */ FlagRampFn mStateFunc;
     /* 3fc */ s32 mState;

@@ -44,7 +44,7 @@ void func_ov101_02185d9c(Collider *a, Collider *b) {
     }
 }
 
-s8 func_ov101_02185d8c(u32 a) {
+s8 GetDirectionFromCreationParam(u32 a) {
     return a & 3;
 }
 
@@ -52,7 +52,7 @@ Burner1x3::Burner1x3() {
     Unk02185cd8Fn v1 = 0;
     mCurrentFunc = v1;
     mPrevFunc = v1;
-    mDirection = func_ov101_02185d8c(mCreationParam);
+    mDirection = GetDirectionFromCreationParam(mCreationParam);
 }
 
 Burner1x3::~Burner1x3() {}

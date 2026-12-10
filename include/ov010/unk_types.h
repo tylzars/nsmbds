@@ -259,7 +259,7 @@ public:
     BOOL SetupFirstKind();
     BOOL ApplySecondKindContact();
     BOOL AdvanceSecondKind();
-    BOOL func_ov010_020e7ccc();
+    BOOL DrawSecondKindModel();
     BOOL SetupSecondKind();
     BOOL ApplyThirdKindContact();
     BOOL AdvanceThirdKind();

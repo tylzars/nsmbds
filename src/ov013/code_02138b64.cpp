@@ -144,7 +144,7 @@ BOOL Koopafire::AdvanceConstantLeftVelocity(s32 handlerArg) {
         mVelocity.z = 0;
         mTimer = 0xf3;
         SetEmitterIdsFromTable();
-        func_ov013_02139010();
+        ClearRotationAngleZ();
         mNsbtaAnimationObject.StartAnimation(0, 0, 0x800, 0);
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (step != -1) {
@@ -209,7 +209,7 @@ BOOL Koopafire::AdvanceMoveLeftThenAimAtPlayer(s32 handlerArg) {
         }
         mNsbtaAnimationObject.StartAnimation(0, 0, 0x800, 0);
         mSpeed = 0x3000;
-        func_ov013_02139044();
+        SetAimedEmitterIdsAtStart();
         ClearModelAngle();
         mAngle = -0x8000;
         mCurrentFuncStep = mCurrentFuncStep + 1;
@@ -384,7 +384,7 @@ void Koopafire::SetEmitterIdsFromTable() {
     mSecondEmitterId = gEmitterIdPairs[emitterPairIndex][1];
 }
 
-void Koopafire::func_ov013_02139044() {
+void Koopafire::SetAimedEmitterIdsAtStart() {
     mFirstEmitterId = 25;
     mSecondEmitterId = 26;
 }
@@ -399,7 +399,7 @@ void Koopafire::SetAngledEmitterIds() {
     mSecondEmitterId = 24;
 }
 
-void Koopafire::func_ov013_02139010() {
+void Koopafire::ClearRotationAngleZ() {
     mRotation.mAngleZ = 0;
 }
 

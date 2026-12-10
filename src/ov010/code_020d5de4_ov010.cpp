@@ -14,16 +14,16 @@
 
 inline Vector::Vector() {}
 
-ProcessKindRecord gAttributeEdgeRowMarkerLeftRecord = {{func_ov010_020d6198, 0x112, 0x11a}, 0};
-ProcessKindRecord gAttributeEdgeRowMarkerRightRecord = {{func_ov010_020d616c, 0x113, 0x11b}, 0};
+ProcessKindRecord gAttributeEdgeRowMarkerLeftRecord = {{CreateAttributeEdgeRowMarkerLeft, 0x112, 0x11a}, 0};
+ProcessKindRecord gAttributeEdgeRowMarkerRightRecord = {{CreateAttributeEdgeRowMarkerRight, 0x113, 0x11b}, 0};
 ProcessKindRecord data_ov010_0212492c = {{func_ov010_020d6140, 0x11b, 0x11f}, 0};
 ProcessKindRecord gAttributeEdgeRowMarkerRecord = {{CreateAttributeEdgeRowMarker, 0x11c, 0x120}, 0};
 
-Process *func_ov010_020d6198(void) {
+Process *CreateAttributeEdgeRowMarkerLeft(void) {
     return new AttributeEdgeRowMarker();
 }
 
-Process *func_ov010_020d616c(void) {
+Process *CreateAttributeEdgeRowMarkerRight(void) {
     return new AttributeEdgeRowMarker();
 }
 

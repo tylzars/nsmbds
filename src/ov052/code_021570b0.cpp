@@ -496,7 +496,7 @@ void OpponentSearchScreen::AdvanceThirdPage() {
     mTextPanel.StopCycle();
 }
 
-void OpponentSearchScreen::func_ov052_02158398() {
+void OpponentSearchScreen::DrawThirdPageCenterImage() {
     AddMainOamEntriesWithScale(data_ov011_0212f54c, 0x80, 0x60, 0, 0, 0, 0, 0, 0, 0);
 }
 
@@ -626,7 +626,7 @@ void OpponentSearchScreen::AdvanceFourthPage() {
     }
 }
 
-void OpponentSearchScreen::func_ov052_02157ee4() {
+void OpponentSearchScreen::DrawFourthPageCenterImage() {
     AddMainOamEntriesWithScale(data_ov011_0212f54c, 0x80, 0x60, 0, 0, 0, 0, 0, 0, 0);
 }
 
@@ -678,7 +678,7 @@ void OpponentSearchScreen::AdvanceEntryRequestPage() {
     mTextPanel.StopCycle();
 }
 
-void OpponentSearchScreen::func_ov052_02157c98() {
+void OpponentSearchScreen::DrawEntryRequestPageCenterImage() {
     AddMainOamEntriesWithScale(data_ov011_0212f54c, 0x80, 0x60, 0, 0, 0, 0, 0, 0, 0);
 }
 
@@ -705,7 +705,7 @@ void OpponentSearchScreen::AdvanceOpponentLeftPage() {
     RequestPageAndStartTimer(&gThirdPage, 30, 1);
 }
 
-void OpponentSearchScreen::func_ov052_02157ba8() {
+void OpponentSearchScreen::DrawOpponentLeftPageCenterImage() {
     AddMainOamEntriesWithScale(data_ov011_0212f54c, 0x80, 0x60, 0, 0, 0, 0, 0, 0, 0);
 }
 
@@ -735,17 +735,17 @@ Page gInitialPage(&OpponentSearchScreen::EnterInitialPage, &OpponentSearchScreen
 Page gSecondPage(&OpponentSearchScreen::EnterSecondPage, &OpponentSearchScreen::AdvanceSecondPage,
                  &OpponentSearchScreen::DrawCenterImage);
 Page gThirdPage(&OpponentSearchScreen::EnterThirdPage, &OpponentSearchScreen::AdvanceThirdPage,
-                &OpponentSearchScreen::func_ov052_02158398);
+                &OpponentSearchScreen::DrawThirdPageCenterImage);
 Page gFourthPage(&OpponentSearchScreen::EnterFourthPage, &OpponentSearchScreen::AdvanceFourthPage,
-                 &OpponentSearchScreen::func_ov052_02157ee4);
+                 &OpponentSearchScreen::DrawFourthPageCenterImage);
 Page gEntryRequestPage(&OpponentSearchScreen::EnterEntryRequestPage, &OpponentSearchScreen::AdvanceEntryRequestPage,
-                       &OpponentSearchScreen::func_ov052_02157c98);
+                       &OpponentSearchScreen::DrawEntryRequestPageCenterImage);
 Page gOpponentLeftPage(&OpponentSearchScreen::EnterOpponentLeftPage, &OpponentSearchScreen::AdvanceOpponentLeftPage,
-                       &OpponentSearchScreen::func_ov052_02157ba8);
+                       &OpponentSearchScreen::DrawOpponentLeftPageCenterImage);
 Page gConnectPage(&OpponentSearchScreen::EnterConnectPage, &OpponentSearchScreen::AdvanceConnectPage,
                   &OpponentSearchScreen::DrawConnectPage);
 Page gStartFailedPage(&OpponentSearchScreen::EnterStartFailedPage, &OpponentSearchScreen::AdvanceStartFailedPage,
-                      &OpponentSearchScreen::func_ov052_02157698);
+                      &OpponentSearchScreen::DrawStartFailedPageCenterImage);
 
 extern "C" const s32 gSearchMessageByKind[3] = {0xe, 0x3, 0x4};
 
@@ -878,7 +878,7 @@ void OpponentSearchScreen::AdvanceStartFailedPage() {
     }
 }
 
-void OpponentSearchScreen::func_ov052_02157698() {
+void OpponentSearchScreen::DrawStartFailedPageCenterImage() {
     AddMainOamEntriesWithScale(data_ov011_0212f54c, 0x80, 0x60, 0, 0, 0, 0, 0, 0, 0);
 }
 

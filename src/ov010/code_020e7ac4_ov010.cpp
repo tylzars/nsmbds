@@ -51,7 +51,7 @@ void IHanmmerKindModel::DrawProjectileModel(s32 projectileAddress) {
 
 BOOL ModelProjectile::SetupSecondKind() {
     mKindModelIndex = 1;
-    SetDrawFunc(&ModelProjectile::func_ov010_020e7ccc);
+    SetDrawFunc(&ModelProjectile::DrawSecondKindModel);
     SetCurrentFunc(&ModelProjectile::AdvanceSecondKind);
     return 1;
 }
@@ -61,7 +61,7 @@ extern "C" const s32 gSecondKindVelocityXs[2] = {0xf00, -0xf00};
 extern "C" const BoundsRect gSecondKindBoundsRect = {0, 0x8000, 0x8000, 0x8000};
 extern "C" const ColliderParams gSecondKindColliderParams = {0, 0, 0x4000, 0x4000, 4, 0, 1, 0, 0, NULL};
 
-BOOL ModelProjectile::func_ov010_020e7ccc() {
+BOOL ModelProjectile::DrawSecondKindModel() {
     ((Transient *) this)->DrawWithKindModelInPool();
     return 1;
 }

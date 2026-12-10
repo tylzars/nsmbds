@@ -156,10 +156,10 @@ _ZN14CharacterModel18StartPartAnimationEP17AnimationResourcejit kind:function(ar
 _ZN14CharacterModel20MoveAnimationObjectsEii kind:function(arm,size=0x50) addr:0x0212ce00
 _ZN14CharacterModel18StartBodyAnimationEP17AnimationResourceijit kind:function(arm,size=0x194) addr:0x0212ce50
 _ZN14CharacterModel23ApplyMaterialTextureIdsEv kind:function(arm,size=0x120) addr:0x0212cfe4
-_ZN14CharacterModel19func_ov011_0212d104EP11ModelRender kind:function(arm,size=0x14) addr:0x0212d104
-_ZN14CharacterModel19func_ov011_0212d118EP11ModelRender kind:function(arm,size=0x14) addr:0x0212d118
-_ZN14CharacterModel19func_ov011_0212d12cEP11ModelRender kind:function(arm,size=0x14) addr:0x0212d12c
-_ZN14CharacterModel19func_ov011_0212d140EP11ModelRender kind:function(arm,size=0x14) addr:0x0212d140
+_ZN14CharacterModel22SetPartPolygonModeZeroEP11ModelRender kind:function(arm,size=0x14) addr:0x0212d104
+_ZN14CharacterModel22SetBodyPolygonModeZeroEP11ModelRender kind:function(arm,size=0x14) addr:0x0212d118
+_ZN14CharacterModel21SetPartPolygonModeTwoEP11ModelRender kind:function(arm,size=0x14) addr:0x0212d12c
+_ZN14CharacterModel21SetBodyPolygonModeTwoEP11ModelRender kind:function(arm,size=0x14) addr:0x0212d140
 _ZN14CharacterModel4DrawEP7MtxFx43P6Vectorjijji kind:function(arm,size=0x54c) addr:0x0212d154
 _ZN14CharacterModel17SetRenderUserDataEPv kind:function(arm,size=0x20) addr:0x0212d6a0
 _ZN14CharacterModel17SetRenderCallbackEPFvP8NNSG3dRSE kind:function(arm,size=0x50) addr:0x0212d6c0

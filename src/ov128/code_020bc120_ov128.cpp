@@ -584,11 +584,11 @@ void ValueTableSceneStateMachine::func_ov128_020bcd9c() {
 void ValueTableSceneStateMachine::EnterLatestValueCentered() {
     mTimer = 180;
     StartJingle(1);
-    mHandlerFunc = &ValueTableSceneStateMachine::func_ov128_020bcc40;
+    mHandlerFunc = &ValueTableSceneStateMachine::AdvanceCenteredThenFinishIfAllowed;
     mDrawFunc = &ValueTableSceneStateMachine::DrawLatestValueCentered;
 }
 
-void ValueTableSceneStateMachine::func_ov128_020bcc40() {
+void ValueTableSceneStateMachine::AdvanceCenteredThenFinishIfAllowed() {
     ValueTableScene *liveObject;
     if (gLastSetObjectFade->IsFaded() != 0) {
         liveObject = gLiveObject;

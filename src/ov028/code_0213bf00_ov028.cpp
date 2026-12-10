@@ -560,7 +560,7 @@ BOOL KoopaJr::LowerAnimationSpeed(s32 speedDecrease) {
     return TRUE;
 }
 
-BOOL KoopaJr::func_ov028_0213fc3c(const TileBoundsRecord *tileBoundsRecord) {
+BOOL KoopaJr::IsFirstProbeZeroOrSecondNonzero(const TileBoundsRecord *tileBoundsRecord) {
     s32 probeX = mPos.x + tileBoundsRecord->mFirst + gKoopaJrTileProbeOffsetX[mFacing];
     if (GetTileValueAtFixedPos(probeX, mPos.y + tileBoundsRecord->mSecond - 0x4000) == 0) {
         return TRUE;
@@ -718,7 +718,7 @@ BOOL KoopaJr::TryStartAttack() {
                 return TRUE;
             }
             if (attackValue == 3) {
-                if (func_ov028_0213fc3c(&data_ov028_02140ef0) == 0) {
+                if (IsFirstProbeZeroOrSecondNonzero(&data_ov028_02140ef0) == 0) {
                     mUnk_5a4 = attackValue;
                     SetCurrentFunc(&gKoopaJrJumpStartEntry);
                     return TRUE;

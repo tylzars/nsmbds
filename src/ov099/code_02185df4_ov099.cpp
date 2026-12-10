@@ -7,8 +7,8 @@
 
 ProcessKindRecord gFlagRampRecord = {{CreateFlagRamp, 0xe5, 0xc0}, NopLoadFlagRampFiles};
 
-FlagRampFn data_ov099_02186614[4] = {&FlagRamp::func_ov099_021860f0, &FlagRamp::EnterRampUpState,
-                                     &FlagRamp::func_ov099_02186028, &FlagRamp::EnterRampDownState};
+FlagRampFn data_ov099_02186614[4] = {&FlagRamp::NopEnterUntilFlagSetState, &FlagRamp::EnterRampUpState,
+                                     &FlagRamp::NopEnterUntilFlagClearState, &FlagRamp::EnterRampDownState};
 
 FlagRampFn data_ov099_02186634[4] = {&FlagRamp::AdvanceUntilFlagSet, &FlagRamp::AdvanceRampUpState,
                                      &FlagRamp::AdvanceUntilFlagClear, &FlagRamp::AdvanceRampDownState};
@@ -67,7 +67,7 @@ BOOL FlagRamp::AdvanceNormalState() {
     return TRUE;
 }
 
-void FlagRamp::func_ov099_021860f0() {}
+void FlagRamp::NopEnterUntilFlagSetState() {}
 
 void FlagRamp::AdvanceUntilFlagSet() {
     if ((gFlags & mFlagMask) == 0) {
@@ -94,7 +94,7 @@ void FlagRamp::AdvanceRampUpState() {
     SetState(FLAG_RAMP_STATE_UNTIL_FLAG_CLEAR);
 }
 
-void FlagRamp::func_ov099_02186028() {}
+void FlagRamp::NopEnterUntilFlagClearState() {}
 
 void FlagRamp::AdvanceUntilFlagClear() {
     if ((gFlags & mFlagMask) != 0) {

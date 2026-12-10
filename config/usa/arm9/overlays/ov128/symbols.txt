@@ -118,7 +118,7 @@ _ZN27ValueTableSceneStateMachine30EnterKindThenLatestValueDigitsEv kind:function
 _ZN27ValueTableSceneStateMachine28AdvanceShowButtonsThenChoiceEv kind:function(arm,size=0x148) addr:0x020bcac8
 _ZN27ValueTableSceneStateMachine12EnterButtonsEv kind:function(arm,size=0x24) addr:0x020bcc10
 _ZN27ValueTableSceneStateMachine19EnterButtonsWrapperEv kind:function(arm,size=0xc) addr:0x020bcc34
-_ZN27ValueTableSceneStateMachine19func_ov128_020bcc40Ev kind:function(arm,size=0x110) addr:0x020bcc40
+_ZN27ValueTableSceneStateMachine34AdvanceCenteredThenFinishIfAllowedEv kind:function(arm,size=0x110) addr:0x020bcc40
 _ZN27ValueTableSceneStateMachine24EnterLatestValueCenteredEv kind:function(arm,size=0x4c) addr:0x020bcd50
 _ZN27ValueTableSceneStateMachine19func_ov128_020bcd9cEv kind:function(arm,size=0xb8) addr:0x020bcd9c
 _ZN27ValueTableSceneStateMachine29AdvanceShowButtonsKindZeroOneEv kind:function(arm,size=0x9c) addr:0x020bce54
@@ -564,7 +564,7 @@ _ZN9JumpScene15TryInitOnCreateEv kind:function(arm,size=0x200) addr:0x020d55b4
 _ZN9JumpScene7LoadBg2Ev kind:function(arm,size=0xe4) addr:0x020d57b4
 _ZN9JumpScene19TryAllowSceneFinishEi kind:function(arm,size=0x20) addr:0x020d5898
 _ZN9JumpScene17ResetForStartCodeEi kind:function(arm,size=0x44) addr:0x020d58b8
-_Z19func_ov128_020d58fcv kind:function(arm,size=0xfc) addr:0x020d58fc
+_Z15CreateJumpScenev kind:function(arm,size=0xfc) addr:0x020d58fc
 _ZN11NumberPopupC1Ev kind:function(arm,size=0x18) addr:0x020d59f8
 _ZN9FindSceneD1Ev kind:function(arm,size=0x20) addr:0x020d5a10 weak
 _ZN9FindSceneD0Ev kind:function(arm,size=0x28) addr:0x020d5a30 weak

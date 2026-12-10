@@ -24,8 +24,9 @@ const PointRecord gPointsPositiveY[12] = {{0x0, 0x0, 0x0},         {0x20000, 0x0
                                           {0x50000, 0x0, 0x50000}, {0x58000, 0x0, 0x58000}, {0x68000, 0x0, 0x60000},
                                           {0xa8000, 0x0, 0x60000}, {0xb8000, 0x0, 0x58000}, {0xc0000, 0x0, 0x50000},
                                           {0xd0000, 0x0, 0x30000}, {0xf0000, 0x0, 0x10000}, {0x110000, 0x0, 0x0}};
-SunaSurfaceFn gStateEnterFuncsOv097[4] = {&SunaSurface::func_ov097_02185b74, &SunaSurface::func_ov097_02185b24,
-                                          &SunaSurface::func_ov097_02185a08, &SunaSurface::func_ov097_021859b8};
+SunaSurfaceFn gStateEnterFuncsOv097[4] = {&SunaSurface::NopEnterUntilFlagSetState, &SunaSurface::NopEnterRampUpState,
+                                          &SunaSurface::NopEnterUntilFlagClearState,
+                                          &SunaSurface::NopEnterRampDownState};
 SunaSurfaceFn gStateAdvanceFuncsOv097[4] = {&SunaSurface::AdvanceUntilFlagSet, &SunaSurface::AdvanceRampUpState,
                                             &SunaSurface::AdvanceUntilFlagClear, &SunaSurface::AdvanceRampDownState};
 
@@ -195,7 +196,7 @@ BOOL SunaSurface::AdvanceNormalState() {
     return TRUE;
 }
 
-void SunaSurface::func_ov097_02185b74() {}
+void SunaSurface::NopEnterUntilFlagSetState() {}
 
 void SunaSurface::AdvanceUntilFlagSet() {
     if ((gFlags & mFlagMask) != 0) {
@@ -203,7 +204,7 @@ void SunaSurface::AdvanceUntilFlagSet() {
     }
 }
 
-void SunaSurface::func_ov097_02185b24() {}
+void SunaSurface::NopEnterRampUpState() {}
 
 void SunaSurface::AdvanceRampUpState() {
     s32 heightFraction;
@@ -225,7 +226,7 @@ void SunaSurface::AdvanceRampUpState() {
     }
 }
 
-void SunaSurface::func_ov097_02185a08() {}
+void SunaSurface::NopEnterUntilFlagClearState() {}
 
 void SunaSurface::AdvanceUntilFlagClear() {
     if ((gFlags & mFlagMask) == 0) {
@@ -233,7 +234,7 @@ void SunaSurface::AdvanceUntilFlagClear() {
     }
 }
 
-void SunaSurface::func_ov097_021859b8() {}
+void SunaSurface::NopEnterRampDownState() {}
 
 void SunaSurface::AdvanceRampDownState() {
     if ((gFlags & mFlagMask) != 0) {

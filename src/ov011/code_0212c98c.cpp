@@ -279,9 +279,9 @@ void CharacterModel::Draw(MtxFx43 *matrix, Vector *scale, u32 paletteRow, BOOL d
     currentAnimationObject->mRatio = mBlendRatio;
     otherAnimationObject->mRatio = 0x1000 - mBlendRatio;
     if (g != 0) {
-        func_ov011_0212d140(bodyModel);
+        SetBodyPolygonModeTwo(bodyModel);
         bodyModel->DrawWithScale(scale);
-        func_ov011_0212d118(bodyModel);
+        SetBodyPolygonModeZero(bodyModel);
         v0 = 8;
         NNS_G3dGeBufferOP_N(20, &v0, 1);
         v1 = 30;
@@ -292,9 +292,9 @@ void CharacterModel::Draw(MtxFx43 *matrix, Vector *scale, u32 paletteRow, BOOL d
         NNS_G3dGeBufferOP_N(19, &v3, 1);
         RefreshNodeMatrices();
         bodyModel->TryRestoreNodeMatrix(15);
-        func_ov011_0212d12c(partModel);
+        SetPartPolygonModeTwo(partModel);
         partModel->DrawWithoutTransformSetup();
-        func_ov011_0212d104(partModel);
+        SetPartPolygonModeZero(partModel);
     } else {
         bodyModel->DrawWithScale(scale);
         v4 = 8;
@@ -328,19 +328,19 @@ void CharacterModel::Draw(MtxFx43 *matrix, Vector *scale, u32 paletteRow, BOOL d
     }
 }
 
-void CharacterModel::func_ov011_0212d140(ModelRender *modelRender) {
+void CharacterModel::SetBodyPolygonModeTwo(ModelRender *modelRender) {
     NNS_G3dMdlSetMdlPolygonModeAll(modelRender->mModelResource, 2);
 }
 
-void CharacterModel::func_ov011_0212d12c(ModelRender *modelRender) {
+void CharacterModel::SetPartPolygonModeTwo(ModelRender *modelRender) {
     NNS_G3dMdlSetMdlPolygonModeAll(modelRender->mModelResource, 2);
 }
 
-void CharacterModel::func_ov011_0212d118(ModelRender *modelRender) {
+void CharacterModel::SetBodyPolygonModeZero(ModelRender *modelRender) {
     NNS_G3dMdlSetMdlPolygonModeAll(modelRender->mModelResource, 0);
 }
 
-void CharacterModel::func_ov011_0212d104(ModelRender *modelRender) {
+void CharacterModel::SetPartPolygonModeZero(ModelRender *modelRender) {
     NNS_G3dMdlSetMdlPolygonModeAll(modelRender->mModelResource, 0);
 }
 

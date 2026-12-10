@@ -30,10 +30,10 @@ public:
     virtual s32 TryInitOnCreate();
     void EnterKindHandler();
     void SetEmitterIdsFromTable();
-    void func_ov013_02139044();
+    void SetAimedEmitterIdsAtStart();
     void SetAimedEmitterIds();
     void SetAngledEmitterIds();
-    void func_ov013_02139010();
+    void ClearRotationAngleZ();
     void ClearModelAngle();
     void InitAimPosFromPlayerOffset();
     void SetAngleFromParam();

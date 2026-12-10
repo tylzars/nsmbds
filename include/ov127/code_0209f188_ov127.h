@@ -39,7 +39,7 @@ public:
     ~PartDropper();
     void func_ov127_0209f53c();
     void StartHateFileAnm();
-    void func_ov127_0209f598();
+    void NopLikeFileAnmHandler();
     void StartLikeFileAnm();
     void AdvanceDropThenEnterReady();
     void StartDropPart();

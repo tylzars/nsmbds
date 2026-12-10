@@ -33,12 +33,12 @@ static inline BOOL func_ov128_020d5e14_inline() {
 
 NumberPopup::NumberPopup() {}
 
-Process *func_ov128_020d58fc(void) {
+Process *CreateJumpScene(void) {
     return new JumpScene();
 }
 
 s32 data_ov128_020ff398[4] = {17, 19, 28, 47};
-KindTableRecord data_ov128_020ff3a8 = {{func_ov128_020d58fc, 346, 346}, 1, 12, data_ov128_020ff398};
+KindTableRecord data_ov128_020ff3a8 = {{CreateJumpScene, 346, 346}, 1, 12, data_ov128_020ff398};
 
 void JumpScene::ResetForStartCode(s32 a) {
     HideIndicator();

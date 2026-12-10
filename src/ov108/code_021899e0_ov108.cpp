@@ -161,7 +161,7 @@ void Crasher::UpdateSoundByAnimationFrame() {
     }
 }
 
-BOOL Crasher::func_ov108_0218a858() {
+BOOL Crasher::IsEndBoundsOutsideView() {
     BoundsRect boundsRect;
     boundsRect.mOffsetX = mBoundsOffset.mX << 12;
     boundsRect.mOffsetY = mBoundsOffset.mY << 12;
@@ -393,7 +393,7 @@ BOOL Crasher::AdvanceApproachVelocityState() {
     } else {
         mSideBounds.mFlags = 0x16002201;
         if (mFacing != GetNearestHorizontalSignBit(this, &mPos) && mFacingDelayTimer == 0) {
-            if (func_ov108_0218a858() != 0) {
+            if (IsEndBoundsOutsideView() != 0) {
                 mFacingDelayTimer = 1;
             } else {
                 mFacingDelayTimer = 0x20;
