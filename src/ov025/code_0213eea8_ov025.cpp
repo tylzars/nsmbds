@@ -23,9 +23,9 @@ BOOL LoadObjWakameFiles(void) {
 }
 
 s32 ObjWakame::TryCreateModelsOrLocateTexture() {
-    NNSG3dResFileHeader *v1 = FindSlotFileData(FILE_ENEMY_OBJ_WAKAME_NSBMD);
-    NNSG3dResFileHeader *v2 = FindSlotFileData(FILE_ENEMY_OBJ_WAKAME_NSBCA);
-    return mModel.TryInitModelAndAnm(v1, v2, 0, 0, 3) != 0;
+    NNSG3dResFileHeader *modelFileData = FindSlotFileData(FILE_ENEMY_OBJ_WAKAME_NSBMD);
+    NNSG3dResFileHeader *animationFileData = FindSlotFileData(FILE_ENEMY_OBJ_WAKAME_NSBCA);
+    return mModel.TryInitModelAndAnm(modelFileData, animationFileData, 0, 0, 3) != 0;
 }
 
 s32 ObjWakame::TryInitOnCreate() {

@@ -312,7 +312,7 @@ extern u8 gKeySetting;
 extern "C" {
 void SetSlotPower(s32 slotIndex, s8 value);
 }
-void RefreshSlotViewCenterAndVelocity(SlotPlayer *a, s32 b);
+void RefreshSlotViewCenterAndVelocity(SlotPlayer *slotPlayer, s32 slotIndex);
 void RequestFadeOutByFlags(u32 flags);
 void RequestFadeOutAndEnableSubScreen(s32 objectId, u32 objectArgument);
 

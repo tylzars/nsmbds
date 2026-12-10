@@ -39,10 +39,10 @@ extern SlotPlayer *(*gNearestFinder)(s32 a, s32 b, void *c, void *d);
 extern "C" {}
 struct ParticleEmitter;
 BOOL AddTransientForSlotToPool(s8 a, Vector *b, s8 c);
-BOOL TryAddPosXAndFlagDirection(SlotPlayer *a, s32 b);
-void TryAddClampedPosX(SlotPlayer *a, s32 b);
-BOOL func_ov011_0212bb90(SlotPlayer *a);
-Vector func_ov011_0212bbdc(SlotPlayer *a);
+BOOL TryAddPosXAndFlagDirection(SlotPlayer *slotPlayer, s32 delta);
+void TryAddClampedPosX(SlotPlayer *slotPlayer, s32 delta);
+BOOL func_ov011_0212bb90(SlotPlayer *slotPlayer);
+Vector func_ov011_0212bbdc(SlotPlayer *slotPlayer);
 BOOL func_ov000_020a6c9c(void *tileContact);
 class Rotation;
 class Process;
@@ -333,8 +333,8 @@ extern "C" {}
 u16 func_ov000_02099590(u32 index);
 u16 *func_ov000_02098788(u32 index);
 s32 GetTileValueAtFixedPos(s32 posX, s32 posY);
-s32 GetBlueShellSlideKind(ColliderObject *a);
-BOOL TryUnlinkObject(SlotPlayer *a, ReactiveObject *b);
+s32 GetBlueShellSlideKind(ColliderObject *collider);
+BOOL TryUnlinkObject(SlotPlayer *slotPlayer, ReactiveObject *reactiveObject);
 void CreateEmitters121And122At(Vector &a);
 void func_020221d8(Vector &a);
 

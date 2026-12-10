@@ -34,7 +34,7 @@ BOOL AllKindsLoadFilesAndTexPlttBase(void) {
     NNSG3dResMatData *materialData;
 
     LoadedFile *modelFile = AcquireHeapFileInActiveSlots(FILE_ENEMY_HAMMER_BROS_NSBMD, 0);
-    if (modelFile != 0) {
+    if (modelFile != NULL) {
         modelSet = NNS_G3dGetMdlSet((NNSG3dResFileHeader *) modelFile);
         NNSG3dResDictEntryHeader *modelEntry =
             PTR_AT(NNSG3dResDictEntryHeader, &modelSet->mDict, modelSet->mDict.mOfsEntry);
@@ -53,7 +53,7 @@ BOOL AllKindsLoadFilesAndTexPlttBase(void) {
 
 BOOL ThrowingBros::SetCurrentFunc(Unk021726c0Fn *newFuncEntry) {
     if (mCurrentFuncEntry != newFuncEntry) {
-        if (mCurrentFuncEntry != 0) {
+        if (mCurrentFuncEntry != NULL) {
             mCurrentFuncStep = -1;
             (this->*(*mCurrentFuncEntry))();
         }
@@ -65,7 +65,7 @@ BOOL ThrowingBros::SetCurrentFunc(Unk021726c0Fn *newFuncEntry) {
 }
 
 void ThrowingBros::AdvanceCurrentFuncOrDefault() {
-    if (mCurrentFuncEntry == 0) {
+    if (mCurrentFuncEntry == NULL) {
         SetCurrentFunc(&gJumpAndThrowHammersFuncEntry);
     }
     (this->*(*mCurrentFuncEntry))();
@@ -216,7 +216,7 @@ BOOL ThrowingBros::AdvanceJumpAndThrowHammers() {
                     mRiseTimer = gRiseTimerByIndex[jumpIndex];
                 }
             }
-            mMainTileContact.RefreshSideContactFlags(0, 0);
+            mMainTileContact.RefreshSideContactFlags(NULL, 0);
         }
         if (mThrowStep == 0) {
             if (mThrowHoldTimer == 0) {
@@ -289,7 +289,7 @@ BOOL ThrowingBros::AdvanceJumpAndThrowKindThree() {
             mVelocity.y = 0;
             onGround++;
         }
-        mMainTileContact.RefreshSideContactFlags(0, 0);
+        mMainTileContact.RefreshSideContactFlags(NULL, 0);
         mHandlerFrames = mHandlerFrames + 1;
         if (mHandlerFrames >= 0xa0) {
             mHandlerFrames = 0;
@@ -389,7 +389,7 @@ BOOL ThrowingBros::AdvanceMoveAndThrowBoomerangs() {
         if (mMainTileContact.RefreshTopContactWithLine() != 0) {
             mVelocity.y = 0;
         }
-        mMainTileContact.RefreshSideContactFlags(0, 0);
+        mMainTileContact.RefreshSideContactFlags(NULL, 0);
         if (mCycleIndex == 1) {
             UpdateMoveAndAddPendingThrow(0x800);
         } else if (mCycleIndex == 3) {
@@ -479,7 +479,7 @@ s32 ThrowingBros::TryInitOnCreate() {
     mScale.x = 0x1000;
     mScale.y = 0x1000;
     mScale.z = 0x1000;
-    mMainTileContact.SetBoundsFromObject(this, &gAllKindsTopBounds, 0, &gAllKindsSideBounds, 0);
+    mMainTileContact.SetBoundsFromObject(this, &gAllKindsTopBounds, NULL, &gAllKindsSideBounds, NULL);
     mCollider.SetupCollider(this, &gAllKindsColliderParams, 0);
     mCollider.AddToColliderList();
     mRotationOffset.mX = 0;
@@ -532,9 +532,9 @@ BOOL ThrowingBros::AdvanceNormalState() {
 }
 
 void ThrowingBros::NotifyBeforeDraw() {
-    NNSG3dResMatData *v1 = mModel.GetMatData(0);
-    u16 v2 = gPaletteOffsetByIndex[mPaletteIndex];
-    v1->mTexPlttBase = v2 + gAllKindsPaletteBase;
+    NNSG3dResMatData *materialData = mModel.GetMatData(0);
+    u16 paletteOffset = gPaletteOffsetByIndex[mPaletteIndex];
+    materialData->mTexPlttBase = paletteOffset + gAllKindsPaletteBase;
 }
 
 void ThrowingBros::RefreshNodePositionsAfterDraw() {

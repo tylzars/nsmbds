@@ -22,20 +22,20 @@ const TexturePatternRow *gTexturePatternRowsByCharacter[2] = {data_ov011_0212e49
 
 inline Vector::Vector() {}
 
-static inline BOOL func_ov011_0212b26c_inline(ReactiveObject *p) {
-    return p->mGroup == 1;
+static inline BOOL func_ov011_0212b26c_inline(ReactiveObject *reactiveObject) {
+    return reactiveObject->mGroup == 1;
 }
 
 static inline BOOL func_ov011_0212b740_inline() {
     return gLinkSessionKind != 0;
 }
 
-static inline BOOL func_ov011_0212b9ac_inline(u8 v, s32 k) {
-    return v == k;
+static inline BOOL func_ov011_0212b9ac_inline(u8 kind, s32 expectedKind) {
+    return kind == expectedKind;
 }
 
-static inline BOOL func_ov011_0212bde0_inline(ReactiveObject *p, ReactiveObject *q) {
-    return p == q;
+static inline BOOL func_ov011_0212bde0_inline(ReactiveObject *firstObject, ReactiveObject *secondObject) {
+    return firstObject == secondObject;
 }
 
 void SlotPlayerState::RefreshInputBits() {
@@ -107,14 +107,14 @@ BOOL SlotPlayerState::IsRunMaskDown() {
 
 BOOL SlotPlayerState::IsOnlyUpKeyDown() {
     if (mDownBits & 0xb0) {
-        return 0;
+        return FALSE;
     }
     return mDownBits & SLOT_PLAYER_STATE_KEY_UP;
 }
 
 BOOL SlotPlayerState::IsOnlyDownKeyDown() {
     if (mDownBits & 0x70) {
-        return 0;
+        return FALSE;
     }
     return mDownBits & SLOT_PLAYER_STATE_KEY_DOWN;
 }
@@ -180,14 +180,14 @@ BOOL SlotPlayerState::IsDownKeyDownWrapper() {
 
 BOOL SlotPlayerState::IsOnlyDownKeyPressed() {
     if (GetDirectionDownBits() & 0x70) {
-        return 0;
+        return FALSE;
     }
     return IsDownKeyPressed();
 }
 
 BOOL SlotPlayerState::IsOnlyDownKeyDownViaDirectionBits() {
     if (GetDirectionDownBits() & 0x70) {
-        return 0;
+        return FALSE;
     }
     return IsDownKeyDown();
 }
@@ -210,7 +210,7 @@ BOOL ReactiveObject::IsLeftKeyDownWrapper() {
 
 BOOL SlotPlayerState::IsUpKeyDownWithoutHorizontal() {
     if (mDownBits & 0x30) {
-        return 0;
+        return FALSE;
     }
     return IsUpKeyDown();
 }
@@ -225,10 +225,10 @@ BOOL SlotPlayerState::IsJumpKeyPressedRecently() {
     s32 i;
     for (i = 0; i < 4; i++, entryPtr++) {
         if (*entryPtr != 0) {
-            return 1;
+            return TRUE;
         }
     }
-    return 0;
+    return FALSE;
 }
 
 SlotPlayerState::SlotPlayerState() {
@@ -236,10 +236,10 @@ SlotPlayerState::SlotPlayerState() {
     mGroupMask = (1 << mGroup) | 0x80;
     mTableSetIndex = (mUnk_08 & 0xf0) >> 4;
     mActionsBlocked = 0;
-    s8 v = mUnk_08 & 0xf;
-    SetOwnerSlot(v);
-    mInitialOwnerSlot = v;
-    mMainTileContact.mOwnerSlot = v;
+    s8 ownerSlot = mUnk_08 & 0xf;
+    SetOwnerSlot(ownerSlot);
+    mInitialOwnerSlot = ownerSlot;
+    mMainTileContact.mOwnerSlot = ownerSlot;
     mPaused = 0;
 }
 
@@ -283,9 +283,9 @@ void SlotPlayerState::RecordPowerForSlot() {
 void SlotPlayerState::PauseOtherSlotObjects() {
     s32 i;
     for (i = 0; i < 2; i++) {
-        SlotPlayer *p = gObjectBySlot[i];
-        if (p != 0 && mOwnerSlot != p->mOwnerSlot) {
-            p->mPaused = 1;
+        SlotPlayer *slotPlayer = gObjectBySlot[i];
+        if (slotPlayer != NULL && mOwnerSlot != slotPlayer->mOwnerSlot) {
+            slotPlayer->mPaused = 1;
         }
     }
 }
@@ -293,9 +293,9 @@ void SlotPlayerState::PauseOtherSlotObjects() {
 void SlotPlayerState::ResumeOtherSlotObjects() {
     s32 i;
     for (i = 0; i < 2; i++) {
-        SlotPlayer *p = gObjectBySlot[i];
-        if (p != 0 && mOwnerSlot != p->mOwnerSlot) {
-            p->mPaused = 0;
+        SlotPlayer *slotPlayer = gObjectBySlot[i];
+        if (slotPlayer != NULL && mOwnerSlot != slotPlayer->mOwnerSlot) {
+            slotPlayer->mPaused = 0;
         }
     }
 }
@@ -313,91 +313,91 @@ void SlotPlayerState::RequestResumeOtherSlotObjects() {
 }
 
 BOOL SlotPlayerState::TryJumpWithSpeed(s32 a, s16 b, u8 c, u8 d, s8 e) {
-    return 0;
+    return FALSE;
 }
 
 BOOL SlotPlayerState::TryJumpWithSpeedAndTimer(s32 a, s16 b, u8 c, u8 d, u8 e, s8 f) {
-    return 0;
+    return FALSE;
 }
 
 BOOL SlotPlayerState::TryForceJumpWithSpeed(s32 a) {
-    return 0;
+    return FALSE;
 }
 
 BOOL SlotPlayerState::TryEnterGuidedThenPrevFuncState() {
-    return 0;
+    return FALSE;
 }
 
 BOOL SlotPlayerState::TryEnterGuidedByObjectState() {
-    return 0;
+    return FALSE;
 }
 
 BOOL SlotPlayerState::TryTakeDamage(ColliderObject *a, s32 b, u32 c, s32 d) {
-    return 0;
+    return FALSE;
 }
 
 BOOL SlotPlayerState::StartSquatOrClearUpwardSpeed() {
-    return 0;
+    return FALSE;
 }
 
 BOOL SlotPlayerState::KnockBackOrNudgeLight(PlaneVector *a) {
-    return 0;
+    return FALSE;
 }
 
 BOOL SlotPlayerState::KnockBackOrNudgeHeavy(PlaneVector *a) {
-    return 0;
+    return FALSE;
 }
 
 BOOL SlotPlayerState::TryKnockBackHeavy(PlaneVector *a, s32 b) {
-    return 0;
+    return FALSE;
 }
 
 BOOL SlotPlayerState::TryKnockBackLight(PlaneVector *a) {
-    return 0;
+    return FALSE;
 }
 
 BOOL SlotPlayerState::TryCarryObject(ReactiveObject *a) {
-    return 0;
+    return FALSE;
 }
 
 BOOL SlotPlayerState::TryLinkObjectToZeroAnimation(ReactiveObject *a) {
-    return 0;
+    return FALSE;
 }
 
 BOOL SlotPlayerState::TryUnlinkFromZeroAnimation() {
-    return 0;
+    return FALSE;
 }
 
 BOOL SlotPlayerState::TryLinkObjectToMonkeyWait(ReactiveObject *a) {
-    return 0;
+    return FALSE;
 }
 
 BOOL SlotPlayerState::TryUnlinkFromMonkeyWait() {
-    return 0;
+    return FALSE;
 }
 
 BOOL SlotPlayerState::TryEnterCarriedStateAtPoint(ReactiveObject *a, Vector *b, s32 c, s16 d) {
-    return 0;
+    return FALSE;
 }
 
 BOOL SlotPlayerState::TryLaunchFromCarriedState(ReactiveObject *a, s32 b, s32 c, s16 d, s32 e, s32 f, s16 g) {
-    return 0;
+    return FALSE;
 }
 
 BOOL SlotPlayerState::TryEnterAttachedState() {
-    return 0;
+    return FALSE;
 }
 
 BOOL SlotPlayerState::func_v39() {
-    return 0;
+    return FALSE;
 }
 
 BOOL SlotPlayerState::IsFreeOfPinnedStates() {
-    return 0;
+    return FALSE;
 }
 
 BOOL SlotPlayerState::TryEnterGroundedState() {
-    return 0;
+    return FALSE;
 }
 
 void SlotPlayerState::RefreshContactFlags(BOOL a) {}
@@ -405,15 +405,15 @@ void SlotPlayerState::RefreshContactFlags(BOOL a) {}
 void SlotPlayerState::EaseTowardPointAndFace(Vector *a, s16 b, u8 c) {}
 
 BOOL SlotPlayerState::TryShrinkScaleY() {
-    return 0;
+    return FALSE;
 }
 
 BOOL SlotPlayerState::TryEnterInertAction(s32 a) {
-    return 0;
+    return FALSE;
 }
 
 BOOL SlotPlayerState::EnterDefaultAction() {
-    return 1;
+    return TRUE;
 }
 
 void SlotPlayerState::SetFactorAnglesAndPosition(s32 a, Rotation *b, Vector *c) {}
@@ -431,12 +431,12 @@ void SlotPlayerState::StartApproachPoint(s32 a) {}
 void SlotPlayerState::SetApproachPoint(s32 a, s32 b, s32 c) {}
 
 Vector SlotPlayerState::GetAttachPosition() {
-    Vector r;
-    Vec3 *p = &mCharacterModel.mNodeMatrices[0].mRows[3];
-    r.x = p->x;
-    r.y = p->y;
-    r.z = p->z;
-    return r;
+    Vector position;
+    Vec3 *nodeTranslation = &mCharacterModel.mNodeMatrices[0].mRows[3];
+    position.x = nodeTranslation->x;
+    position.y = nodeTranslation->y;
+    position.z = nodeTranslation->z;
+    return position;
 }
 
 void SlotPlayerState::StartStopInPlaceAction() {}
@@ -446,19 +446,19 @@ void SlotPlayerState::StartApproachTargetPosAndColor(Vector *a) {}
 void SlotPlayerState::SetDrivenPosXAndAnglePerCall(s32 a, s16 b) {}
 
 BOOL SlotPlayerState::IsUpKeyDownInGroundMove() {
-    return 0;
+    return FALSE;
 }
 
 BOOL SlotPlayerState::func_v57() {
-    return 0;
+    return FALSE;
 }
 
 BOOL SlotPlayerState::func_v58() {
-    return 0;
+    return FALSE;
 }
 
 BOOL SlotPlayerState::TryClaimForApproach() {
-    return 0;
+    return FALSE;
 }
 
 void SlotPlayerState::StartApproachTargetPosAndFlag(Vector *a) {}
@@ -468,7 +468,7 @@ void SlotPlayerState::StartApproachTargetPosVerticalOnly(Vector *a) {}
 void SlotPlayerState::StartApproachTargetPosBelow(Vector *a) {}
 
 BOOL SlotPlayerState::func_v63() {
-    return 0;
+    return FALSE;
 }
 
 BOOL SlotPlayerState::func_v64() {
@@ -478,7 +478,7 @@ BOOL SlotPlayerState::func_v64() {
         case SLOT_PLAYER_KIND_TREE_CLIMB:
         case 6:
             if (mActionsBlocked == 0) {
-                return 1;
+                return TRUE;
             }
             break;
         case 3:
@@ -486,26 +486,26 @@ BOOL SlotPlayerState::func_v64() {
         case SLOT_PLAYER_KIND_DEATH:
             break;
     }
-    return 0;
+    return FALSE;
 }
 
 BOOL SlotPlayerState::TryEnterCapturedState() {
-    return 0;
+    return FALSE;
 }
 
 void SlotPlayerState::RefreshSpeedTables(u8 a) {}
 
 BOOL SlotPlayerState::TryEnterStruggleState() {
-    return 0;
+    return FALSE;
 }
 
 BOOL SlotPlayerState::TrySwitchPowerAtOnce(s32 a) {
-    return 0;
+    return FALSE;
 }
 
 Vector SlotPlayerState::GetPositionWithHeightOffset() {
-    Vector r(mPos);
-    return r;
+    Vector position(mPos);
+    return position;
 }
 
 void SlotPlayerState::StartEmitterTimer() {}
@@ -518,58 +518,58 @@ void SlotPlayerState::CreateEmitterPair() {
 BOOL SlotPlayerState::func_ov011_0212beb8(s32 b, s16 c, u8 d, u8 e, s8 f) {
     if (TryJumpWithSpeed(b, c, d, e, f)) {
         mUnk_780 |= 0x2000;
-        return 1;
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
 BOOL SlotPlayer::func_ov011_0212be70(s32 b, s16 c, u8 d, u8 e, s8 f) {
     if (TryJumpWithSpeed(b, c, d, e, f)) {
         mUnk_780 |= 0x40000;
-        return 1;
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
 BOOL SlotPlayerState::func_ov011_0212be28(s32 b, s16 c, u8 d, u8 e, s8 f) {
     if (TryJumpWithSpeed(b, c, d, e, f)) {
         mUnk_778 |= PLAYER_FLAG_FAST_RISE;
-        return 1;
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
-BOOL TryUnlinkObject(SlotPlayer *a, ReactiveObject *b) {
-    a->mUnk_77c &= ~PLAYER_FLAG_CARRYING;
-    if (func_ov011_0212bde0_inline(a->mLinkedObject, b)) {
-        a->LinkObject(NULL);
-        return 1;
+BOOL TryUnlinkObject(SlotPlayer *slotPlayer, ReactiveObject *reactiveObject) {
+    slotPlayer->mUnk_77c &= ~PLAYER_FLAG_CARRYING;
+    if (func_ov011_0212bde0_inline(slotPlayer->mLinkedObject, reactiveObject)) {
+        slotPlayer->LinkObject(NULL);
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
-void TryAddClampedPosX(SlotPlayer *a, s32 b) {
-    if (b < -0x4000) {
-        b = -0x4000;
-    } else if (b > 0x4000) {
-        b = 0x4000;
+void TryAddClampedPosX(SlotPlayer *slotPlayer, s32 delta) {
+    if (delta < -0x4000) {
+        delta = -0x4000;
+    } else if (delta > 0x4000) {
+        delta = 0x4000;
     }
-    a->TryAddPosX(b);
+    slotPlayer->TryAddPosX(delta);
 }
 
-BOOL TryAddPosXAndFlagDirection(SlotPlayer *a, s32 b) {
-    if (b < 0) {
-        a->mUnk_778 |= PLAYER_FLAG_ADDED_X_NEGATIVE;
-        if (b < -0xf000) {
-            b = -0xf000;
+BOOL TryAddPosXAndFlagDirection(SlotPlayer *slotPlayer, s32 delta) {
+    if (delta < 0) {
+        slotPlayer->mUnk_778 |= PLAYER_FLAG_ADDED_X_NEGATIVE;
+        if (delta < -0xf000) {
+            delta = -0xf000;
         }
-    } else if (b > 0) {
-        a->mUnk_778 |= PLAYER_FLAG_ADDED_X_POSITIVE;
-        if (b > 0xf000) {
-            b = 0xf000;
+    } else if (delta > 0) {
+        slotPlayer->mUnk_778 |= PLAYER_FLAG_ADDED_X_POSITIVE;
+        if (delta > 0xf000) {
+            delta = 0xf000;
         }
     }
-    return a->TryAddPosX(b);
+    return slotPlayer->TryAddPosX(delta);
 }
 
 BOOL SlotPlayerState::TryAddPosX(s32 delta, ...) {
@@ -578,17 +578,17 @@ BOOL SlotPlayerState::TryAddPosX(s32 delta, ...) {
             if (!(mContactFlags & SLOT_PLAYER_STATE_CONTACT_FLAG_NEGATIVE_X_BLOCKED)) {
                 mPos.x += delta;
                 mMainTileContact.RefreshSideContactFlags((u32 *) &delta, 0);
-                return 1;
+                return TRUE;
             }
         } else if (delta > 0) {
             if (!(mContactFlags & SLOT_PLAYER_STATE_CONTACT_FLAG_POSITIVE_X_BLOCKED)) {
                 mPos.x += delta;
                 mMainTileContact.RefreshSideContactFlags((u32 *) &delta, 0);
-                return 1;
+                return TRUE;
             }
         }
     }
-    return 0;
+    return FALSE;
 }
 
 s32 SlotPlayerState::TryAddPosY(s32 delta) {
@@ -606,23 +606,23 @@ s32 SlotPlayerState::TryAddPosY(s32 delta) {
     return 0;
 }
 
-Vector func_ov011_0212bbdc(SlotPlayer *a) {
-    Vector r;
-    Vec3 *p = &a->mCharacterModel.mNodeMatrices[4].mRows[3];
-    r.x = p->x;
-    r.y = p->y;
-    r.z = p->z;
-    r.y += MUL_FIXED12_ROUNDED(a->mPowerScale, 0x8000);
-    return r;
+Vector func_ov011_0212bbdc(SlotPlayer *slotPlayer) {
+    Vector position;
+    Vec3 *nodeTranslation = &slotPlayer->mCharacterModel.mNodeMatrices[4].mRows[3];
+    position.x = nodeTranslation->x;
+    position.y = nodeTranslation->y;
+    position.z = nodeTranslation->z;
+    position.y += MUL_FIXED12_ROUNDED(slotPlayer->mPowerScale, 0x8000);
+    return position;
 }
 
 void SlotPlayerState::func_ov011_0212bbcc() {
     mUnk_780 &= ~0x200;
 }
 
-s32 GetBlueShellSlideKind(ColliderObject *a) {
-    if (((SlotPlayer *) a)->mUnk_778 & PLAYER_FLAG_IN_BLUE_SHELL) {
-        if (a->mTargetSpeed != 0) {
+s32 GetBlueShellSlideKind(ColliderObject *collider) {
+    if (((SlotPlayer *) collider)->mUnk_778 & PLAYER_FLAG_IN_BLUE_SHELL) {
+        if (collider->mTargetSpeed != 0) {
             return 2;
         }
         return 1;
@@ -630,8 +630,8 @@ s32 GetBlueShellSlideKind(ColliderObject *a) {
     return 0;
 }
 
-BOOL func_ov011_0212bb90(SlotPlayer *a) {
-    return a->mSpeedTableIndex == 1;
+BOOL func_ov011_0212bb90(SlotPlayer *slotPlayer) {
+    return slotPlayer->mSpeedTableIndex == 1;
 }
 
 void SlotPlayerState::StartPowerTimerByPower() {
@@ -654,30 +654,30 @@ void SlotPlayerState::StartPowerTimerByPower() {
 }
 
 s32 SlotPlayerState::TryRequestAllowedPower(s32 requestedPower) {
-    s32 v = mPower;
-    if (v == SLOT_PLAYER_STATE_POWER_GIANT) {
+    s32 currentPower = mPower;
+    if (currentPower == SLOT_PLAYER_STATE_POWER_GIANT) {
         return 0;
     }
     switch (requestedPower) {
         case SLOT_PLAYER_STATE_POWER_GIANT:
             return TryRequestPower(requestedPower);
         case 2:
-            if (v == 0 || v == 1 || v == SLOT_PLAYER_STATE_POWER_TINY) {
+            if (currentPower == 0 || currentPower == 1 || currentPower == SLOT_PLAYER_STATE_POWER_TINY) {
                 return TryRequestPower(requestedPower);
             }
             break;
         case SLOT_PLAYER_STATE_POWER_BLUE_SHELL:
-            if (v != SLOT_PLAYER_STATE_POWER_BLUE_SHELL) {
+            if (currentPower != SLOT_PLAYER_STATE_POWER_BLUE_SHELL) {
                 return TryRequestPower(requestedPower);
             }
             break;
         case SLOT_PLAYER_STATE_POWER_TINY:
-            if (v != SLOT_PLAYER_STATE_POWER_TINY) {
+            if (currentPower != SLOT_PLAYER_STATE_POWER_TINY) {
                 return TryRequestPower(requestedPower);
             }
             break;
         case 1:
-            if (v == 0 || v == SLOT_PLAYER_STATE_POWER_TINY) {
+            if (currentPower == 0 || currentPower == SLOT_PLAYER_STATE_POWER_TINY) {
                 return TryRequestPower(requestedPower);
             }
             break;
@@ -731,11 +731,11 @@ void SlotPlayerState::UnblockActions() {
     mCollider.mDisabledBits &= ~COLLIDER_DISABLED_ACTIONS_BLOCKED;
 }
 
-void SlotPlayerState::StartInvincibleTimer(s32 b) {
+void SlotPlayerState::StartInvincibleTimer(s32 timerValue) {
     if (mPower == SLOT_PLAYER_STATE_POWER_GIANT) {
         return;
     }
-    gInvincibleTimers[mOwnerSlot] = b;
+    gInvincibleTimers[mOwnerSlot] = timerValue;
     RequestSoundForCurrentSlot(2);
     func_ov011_0212b998();
 }
@@ -791,124 +791,124 @@ void SlotPlayerState::ClearOwnSoundRequest() {
     }
 }
 
-void RefreshSlotViewCenterAndVelocity(SlotPlayer *a, s32 b) {
-    Vector w;
-    PlaneVector x;
-    Vector u;
-    Vector *t;
+void RefreshSlotViewCenterAndVelocity(SlotPlayer *slotPlayer, s32 slotIndex) {
+    Vector viewCenterPos;
+    PlaneVector approachTarget;
+    Vector currentPos;
+    Vector *viewCenterEntry;
 
-    u.x = a->mPos.x;
-    u.y = a->mPos.y;
-    u.z = a->mPos.z;
-    Rotation h(a->mRotation);
-    switch (a->mViewCenterKind) {
+    currentPos.x = slotPlayer->mPos.x;
+    currentPos.y = slotPlayer->mPos.y;
+    currentPos.z = slotPlayer->mPos.z;
+    Rotation h(slotPlayer->mRotation);
+    switch (slotPlayer->mViewCenterKind) {
         case 0:
-            w.x = u.x;
-            w.y = u.y;
-            w.z = u.z;
+            viewCenterPos.x = currentPos.x;
+            viewCenterPos.y = currentPos.y;
+            viewCenterPos.z = currentPos.z;
             break;
         case 1:
-            t = &gSlotViewCenterPos[b];
-            w.x = t->x;
-            w.y = t->y;
-            w.z = t->z;
-            w.y = u.y;
-            w.z = u.z;
-            x.mX = a->mGuidedByObjectState.mAnchorPos.x;
-            ApproachTargetValueByFraction(&w.x, x.mX, 0x200, 0x6000, 0x1000);
+            viewCenterEntry = &gSlotViewCenterPos[slotIndex];
+            viewCenterPos.x = viewCenterEntry->x;
+            viewCenterPos.y = viewCenterEntry->y;
+            viewCenterPos.z = viewCenterEntry->z;
+            viewCenterPos.y = currentPos.y;
+            viewCenterPos.z = currentPos.z;
+            approachTarget.mX = slotPlayer->mGuidedByObjectState.mAnchorPos.x;
+            ApproachTargetValueByFraction(&viewCenterPos.x, approachTarget.mX, 0x200, 0x6000, 0x1000);
             break;
         case 2:
-            t = &gSlotViewCenterPos[b];
-            w.x = t->x;
-            w.y = t->y;
-            w.z = t->z;
-            w.z = u.z;
-            x.mX = a->mGuidedByObjectState.mAnchorPos.x;
-            x.mY = a->mGuidedByObjectState.mAnchorPos.y;
-            ApproachTargetValueByFraction(&w.x, x.mX, 0x200, 0x6000, 0x1000);
-            ApproachTargetValueByFraction(&w.y, x.mY, 0x200, 0x6000, 0x1000);
+            viewCenterEntry = &gSlotViewCenterPos[slotIndex];
+            viewCenterPos.x = viewCenterEntry->x;
+            viewCenterPos.y = viewCenterEntry->y;
+            viewCenterPos.z = viewCenterEntry->z;
+            viewCenterPos.z = currentPos.z;
+            approachTarget.mX = slotPlayer->mGuidedByObjectState.mAnchorPos.x;
+            approachTarget.mY = slotPlayer->mGuidedByObjectState.mAnchorPos.y;
+            ApproachTargetValueByFraction(&viewCenterPos.x, approachTarget.mX, 0x200, 0x6000, 0x1000);
+            ApproachTargetValueByFraction(&viewCenterPos.y, approachTarget.mY, 0x200, 0x6000, 0x1000);
             break;
         case 3:
-            t = &gSlotViewCenterPos[b];
-            w.x = t->x;
-            w.y = t->y;
-            w.z = t->z;
+            viewCenterEntry = &gSlotViewCenterPos[slotIndex];
+            viewCenterPos.x = viewCenterEntry->x;
+            viewCenterPos.y = viewCenterEntry->y;
+            viewCenterPos.z = viewCenterEntry->z;
             break;
         case 4:
-            t = &gSlotViewCenterPos[b];
-            w.x = t->x;
-            w.y = t->y;
-            w.z = t->z;
-            x.mY = u.y;
-            w.x = u.x;
-            w.z = u.z;
-            if (ApproachTargetValueByFraction(&w.y, x.mY, 0x200, 0x8000, 0x1000) == 0) {
-                a->mViewCenterKind = 0;
+            viewCenterEntry = &gSlotViewCenterPos[slotIndex];
+            viewCenterPos.x = viewCenterEntry->x;
+            viewCenterPos.y = viewCenterEntry->y;
+            viewCenterPos.z = viewCenterEntry->z;
+            approachTarget.mY = currentPos.y;
+            viewCenterPos.x = currentPos.x;
+            viewCenterPos.z = currentPos.z;
+            if (ApproachTargetValueByFraction(&viewCenterPos.y, approachTarget.mY, 0x200, 0x8000, 0x1000) == 0) {
+                slotPlayer->mViewCenterKind = 0;
             }
             break;
         case 5: {
             s32 r;
-            t = &gSlotViewCenterPos[b];
-            w.x = t->x;
-            w.y = t->y;
-            w.z = t->z;
-            w.z = u.z;
-            x.mX = u.x;
-            x.mY = u.y;
-            r = ApproachTargetValueByFraction(&w.x, x.mX, 0x800, 0x8000, 0x2000);
-            s32 r2 = ApproachTargetValueByFraction(&w.y, x.mY, 0x800, 0x8000, 0x2000);
+            viewCenterEntry = &gSlotViewCenterPos[slotIndex];
+            viewCenterPos.x = viewCenterEntry->x;
+            viewCenterPos.y = viewCenterEntry->y;
+            viewCenterPos.z = viewCenterEntry->z;
+            viewCenterPos.z = currentPos.z;
+            approachTarget.mX = currentPos.x;
+            approachTarget.mY = currentPos.y;
+            r = ApproachTargetValueByFraction(&viewCenterPos.x, approachTarget.mX, 0x800, 0x8000, 0x2000);
+            s32 r2 = ApproachTargetValueByFraction(&viewCenterPos.y, approachTarget.mY, 0x800, 0x8000, 0x2000);
             if (r == 0 && r2 == 0) {
-                a->mViewCenterKind = 0;
+                slotPlayer->mViewCenterKind = 0;
             }
             break;
         }
         default: {
             s32 r;
-            t = &gSlotViewCenterPos[b];
-            w.x = t->x;
-            w.y = t->y;
-            w.z = t->z;
-            w.z = u.z;
-            x.mX = u.x;
-            x.mY = u.y;
-            r = ApproachTargetValueByFraction(&w.x, x.mX, 0x200, 0x8000, 0x1000);
-            s32 r2 = ApproachTargetValueByFraction(&w.y, x.mY, 0x200, 0x8000, 0x1000);
+            viewCenterEntry = &gSlotViewCenterPos[slotIndex];
+            viewCenterPos.x = viewCenterEntry->x;
+            viewCenterPos.y = viewCenterEntry->y;
+            viewCenterPos.z = viewCenterEntry->z;
+            viewCenterPos.z = currentPos.z;
+            approachTarget.mX = currentPos.x;
+            approachTarget.mY = currentPos.y;
+            r = ApproachTargetValueByFraction(&viewCenterPos.x, approachTarget.mX, 0x200, 0x8000, 0x1000);
+            s32 r2 = ApproachTargetValueByFraction(&viewCenterPos.y, approachTarget.mY, 0x200, 0x8000, 0x1000);
             if (r == 0 && r2 == 0) {
-                a->mViewCenterKind = 0;
+                slotPlayer->mViewCenterKind = 0;
             }
             break;
         }
     }
-    gSlotViewCenterPos[b].x = w.x;
-    gSlotViewCenterPos[b].y = w.y;
-    gSlotViewCenterPos[b].z = w.z;
-    gSlotViewVelocity[b].x = a->mVelocity.x;
-    gSlotViewVelocity[b].y = a->mVelocity.y;
-    gSlotViewVelocity[b].z = a->mVelocity.z;
-    data_ov000_020cacd0[b] = gExecuteBlockedMask & 4;
+    gSlotViewCenterPos[slotIndex].x = viewCenterPos.x;
+    gSlotViewCenterPos[slotIndex].y = viewCenterPos.y;
+    gSlotViewCenterPos[slotIndex].z = viewCenterPos.z;
+    gSlotViewVelocity[slotIndex].x = slotPlayer->mVelocity.x;
+    gSlotViewVelocity[slotIndex].y = slotPlayer->mVelocity.y;
+    gSlotViewVelocity[slotIndex].z = slotPlayer->mVelocity.z;
+    data_ov000_020cacd0[slotIndex] = gExecuteBlockedMask & 4;
 }
 
 BOOL SlotPlayerState::RemoveLifeOnce() {
     if (mLifeRemoved == 0) {
-        s32 i = mOwnerSlot;
-        u32 r = RemoveLifeFromSlot(i);
+        s32 slot = mOwnerSlot;
+        u32 livesRemaining = RemoveLifeFromSlot(slot);
         mLifeRemoved = 1;
-        AddLifeRemovalIfTimeRemaining(i);
+        AddLifeRemovalIfTimeRemaining(slot);
         if (data_02088f34 == 0) {
             gScreenTransitionHolder.mScreenTransition.mShapeIndex[mOwnerSlot] = 2;
         }
         if (func_ov011_0212b740_inline()) {
-            if (r != 0) {
-                return 1;
+            if (livesRemaining != 0) {
+                return TRUE;
             }
-        } else if (r != 0) {
+        } else if (livesRemaining != 0) {
             RequestFadeOutByFlags(0);
         } else {
             func_02012d6c(gSaveCache.mSlotIndexBlock.mSlotIndex, &gSaveCache);
             RequestFadeOutAndEnableSubScreen(14, 0);
         }
     }
-    return 0;
+    return FALSE;
 }
 
 void SlotPlayer::LinkObject(ReactiveObject *object) {
@@ -936,14 +936,14 @@ s32 SlotPlayerState::ScaleForTinyPower(s32 value) {
 }
 
 s32 SlotPlayer::ComputeScaleLevel() {
-    s32 v = mScale.y;
-    if (v < 0xacc) {
+    s32 scaleY = mScale.y;
+    if (scaleY < 0xacc) {
         return 0;
     }
-    if (v < 0x1599) {
+    if (scaleY < 0x1599) {
         return 1;
     }
-    if (v < 0x2000) {
+    if (scaleY < 0x2000) {
         return 2;
     }
     return 3;
