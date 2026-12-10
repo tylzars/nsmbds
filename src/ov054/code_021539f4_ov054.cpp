@@ -29,6 +29,8 @@ extern "C" const u32 gRedCoinContentKinds[3] = {0x1088, 0x1089, 0x1087};
 
 inline Vector::Vector() {}
 
+inline ModelObject::~ModelObject() {}
+
 inline RedCoin::~RedCoin() {}
 
 Process *CreateRedCoin(void) {

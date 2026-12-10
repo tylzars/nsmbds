@@ -6,7 +6,6 @@
 struct OSThread;
 
 extern u16 gHeapOptionFlags;
-extern u8 data_02094384[];
 extern const s32 data_02026248[4];
 extern u8 data_02039808[8];
 extern void *data_0203997c[385];

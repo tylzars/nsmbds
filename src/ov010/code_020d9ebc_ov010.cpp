@@ -44,6 +44,8 @@ static inline void func_ov010_020daf10_inline3(s16 horizontal, s16 vertical) {
 
 inline Vector::Vector() {}
 
+inline ModelObject::~ModelObject() {}
+
 inline RotatingPlatform::~RotatingPlatform() {}
 
 Unk02125368Fn gRotatingPlatformDefaultFuncEntry = &RotatingPlatform::AdvanceMotion;

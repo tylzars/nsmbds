@@ -1,4 +1,3 @@
-#define UNK_021257D0_OUT_OF_LINE
 #include "ov010/code_020d8b40.h"
 #include "ov010/code_02108bec.h"
 #include "main/code_020119e8.h"
@@ -22,6 +21,8 @@ BOOL LoadFileAndResetNextZIndex(void) {
 }
 
 inline RotatingPlatform::~RotatingPlatform() {}
+
+inline UnkStruct_021256bc::~UnkStruct_021256bc() {}
 
 s32 UnkStruct_021257d0::TryCreateModelsOrLocateTexture() {
     return mThreePartQuad.TryLocateTextureById(0xc70b0596);

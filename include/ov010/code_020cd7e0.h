@@ -24,11 +24,7 @@ struct Unk02123c88 {
 class ModelObject : public ReactiveObject {
 public:
     ModelObject() {}
-#ifdef UNK_020CE83C_OUT_OF_LINE
     virtual ~ModelObject();
-#else
-    virtual ~ModelObject() {}
-#endif
     virtual s32 DrawObject();
     virtual void NotifyBeforeDraw();
     virtual void RefreshNodePositionsAfterDraw();

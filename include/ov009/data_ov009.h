@@ -6,8 +6,8 @@
 
 // code_020db198
 extern OamSourceEntry *data_ov009_020db198[];
-extern FileTableEntry data_ov009_020db1a4[];
-extern FileTableEntry data_ov009_020db1c4[];
+extern FileTableEntry data_ov009_020db1a4[2];
+extern FileTableEntry data_ov009_020db1c4[2];
 extern OamSourceEntry data_ov009_020db1e4[];
 extern OamSourceEntry data_ov009_020db214[];
 extern OamSourceEntry data_ov009_020db274[];

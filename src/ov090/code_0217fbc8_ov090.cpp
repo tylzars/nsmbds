@@ -31,6 +31,8 @@ inline Vector::Vector() {}
 
 inline AngleLine::~AngleLine() {}
 
+inline UnkStruct_021256bc::~UnkStruct_021256bc() {}
+
 Process *CreateTravelingRockingMushroom(void) {
     return new TravelingRockingMushroom;
 }

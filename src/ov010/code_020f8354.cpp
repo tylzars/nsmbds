@@ -476,4 +476,6 @@ BOOL CarryingSegmentChain::AdvanceNormalState() {
     return SegmentChain::AdvanceNormalState();
 }
 
+inline SegmentChain::~SegmentChain() {}
+
 inline CarryingSegmentChain::~CarryingSegmentChain() {}

@@ -33,6 +33,8 @@ inline Vector::Vector() {}
 
 inline AngleLine::~AngleLine() {}
 
+inline UnkStruct_021256bc::~UnkStruct_021256bc() {}
+
 const u32 gMinHeights[] = {0x34000, 0x54000};
 
 Process *CreateRockingMushroom(void) {

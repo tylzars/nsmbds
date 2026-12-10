@@ -24,6 +24,8 @@
 #include "code_02044cc8.h"
 #include "ov106/code_02189b28_ov106.h"
 
+inline UnkStruct_021256bc::~UnkStruct_021256bc() {}
+
 inline Vector::Vector() {}
 
 static const s32 data_ov106_unused[2] = {0, 0};

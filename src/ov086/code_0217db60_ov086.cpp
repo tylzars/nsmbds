@@ -17,6 +17,8 @@
 #include "main/file_ids.h"
 #include "ov000/code_020acd84.h"
 
+inline UnkStruct_021256bc::~UnkStruct_021256bc() {}
+
 inline Vector::Vector() {}
 
 Process *CreateWheelLift(void) {

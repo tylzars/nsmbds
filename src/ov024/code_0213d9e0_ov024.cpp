@@ -9,6 +9,8 @@
 #include "code_0205a340.h"
 #include "code_02044cc8.h"
 
+inline ModelObject::~ModelObject() {}
+
 Process *CreateDossun(void) {
     return new Dossun;
 }

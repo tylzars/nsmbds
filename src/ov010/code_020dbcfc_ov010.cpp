@@ -19,6 +19,9 @@ ProcessKindRecord data_ov010_02125a58 = {{CreateHorizontalQuadMover, 0xa3, 0xca}
 
 inline AngleLine::~AngleLine() {}
 
+inline UnkStruct_021257d0::~UnkStruct_021257d0() {}
+inline UnkStruct_021256bc::~UnkStruct_021256bc() {}
+
 Process *func_ov010_020dc5e0(void) {
     return new HorizontalQuadMover();
 }

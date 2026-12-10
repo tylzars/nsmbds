@@ -1,3 +1,4 @@
+#include "autoload_3/data_02098040.h"
 #include "code_020798c4.h"
 #include "code_02072008.h"
 #include "code_02070158.h"
@@ -10,7 +11,6 @@
 #include "code_01ffa438.h"
 
 extern Unk02078f50 *p_mbi_param;
-extern Unk0209804c *data_0209804c;
 
 extern void HaltWithRegisters(void);
 

@@ -32,6 +32,8 @@ static inline Unk021469c4Fn func_ov040_02144e80_inline1() {
 
 inline Vector::Vector() {}
 
+inline ModelObject::~ModelObject() {}
+
 static inline BOOL func_ov040_021450e0_inline(s32 a, s32 b) {
     return a == b;
 }

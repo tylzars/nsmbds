@@ -24,6 +24,8 @@ Unk0216d030Fn gRiseHoldAndFallFuncEntry = &StarCoin::AdvanceRiseHoldAndFall;
 
 inline Vector::Vector() {}
 
+inline ModelObject::~ModelObject() {}
+
 inline StarCoin::~StarCoin() {}
 
 Process *CreateStarCoin(void) {

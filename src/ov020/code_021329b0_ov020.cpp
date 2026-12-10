@@ -12,6 +12,9 @@
 
 inline AngleLine::~AngleLine() {}
 
+inline UnkStruct_021257d0::~UnkStruct_021257d0() {}
+inline UnkStruct_021256bc::~UnkStruct_021256bc() {}
+
 inline Vector::Vector() {}
 
 ProcessKindRecord gStraightQuadPlatformRecord = {{CreateStraightQuadPlatform, 0xb2, 0xd9}, LoadFileAndResetNextZIndex};

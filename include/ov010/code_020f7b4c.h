@@ -29,11 +29,7 @@ typedef BOOL (SegmentChain::*Unk02127324Fn)(s32);
 class SegmentChain : public ReactiveObject {
 public:
     SegmentChain() {}
-#ifdef UNK_SEGMENT_CHAIN_OUT_OF_LINE
     virtual ~SegmentChain();
-#else
-    virtual ~SegmentChain() {}
-#endif
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
     virtual s32 DrawObject();

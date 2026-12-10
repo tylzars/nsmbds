@@ -28,6 +28,9 @@
 
 inline AngleLine::~AngleLine() {}
 
+inline UnkStruct_021257d0::~UnkStruct_021257d0() {}
+inline UnkStruct_021256bc::~UnkStruct_021256bc() {}
+
 inline Vector::Vector() {}
 
 const Unk02181cd0A gRiderStartedQuadVelocities[3][4] = {

@@ -17,6 +17,9 @@ ProcessKindRecord data_ov010_02125904 = {{CreateVerticalQuadMover, 0xa1, 0xc8}, 
 
 inline AngleLine::~AngleLine() {}
 
+inline UnkStruct_021257d0::~UnkStruct_021257d0() {}
+inline UnkStruct_021256bc::~UnkStruct_021256bc() {}
+
 Process *CreateVerticalQuadMover(void) {
     return new VerticalQuadMover();
 }

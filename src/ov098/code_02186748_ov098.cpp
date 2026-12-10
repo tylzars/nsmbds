@@ -25,6 +25,8 @@ static inline s8 *func_ov098_0218748c_inline(s16 i) {
 
 inline Vector::Vector() {}
 
+inline ModelObject::~ModelObject() {}
+
 Process *func_ov098_021879e0(void) {
     return new UnkStruct_02189604();
 }

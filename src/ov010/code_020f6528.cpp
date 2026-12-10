@@ -1,4 +1,3 @@
-#define UNK_SEGMENT_CHAIN_OUT_OF_LINE
 #include "ov010/code_020f51f0.h"
 #include "main/code_020119e8.h"
 #include "ov010/code_02108bec.h"

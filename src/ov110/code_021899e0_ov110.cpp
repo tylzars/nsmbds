@@ -25,6 +25,8 @@ typedef Vector (*Unk02045bdcFn)(const Vector &, const Vec3 &);
 
 inline Vector::Vector() {}
 
+inline ModelObject::~ModelObject() {}
+
 Unk0218a814Fn gWAwaDefaultFuncEntry = &WAwa::AdvanceScaleCycleThenShrink;
 Unk0218a814Fn data_ov110_0218a958 = &WAwa::AdvanceShrinkState;
 Unk0218a814Fn data_ov110_0218a950 = &WAwa::AdvanceHiddenState;

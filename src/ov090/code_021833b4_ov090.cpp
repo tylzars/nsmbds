@@ -32,6 +32,8 @@
 
 inline Vector::Vector() {}
 inline AngleLine::~AngleLine() {}
+
+inline UnkStruct_021256bc::~UnkStruct_021256bc() {}
 ProcessKindRecord gSpringMushroomRecord = {{CreateSpringMushroom, 0xc2, 0xf0}, LoadSpringMushroomFiles};
 
 Process *CreateSpringMushroom(void) {

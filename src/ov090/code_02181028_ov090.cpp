@@ -106,6 +106,8 @@ inline Vector::Vector() {}
 
 inline AngleLine::~AngleLine() {}
 
+inline UnkStruct_021256bc::~UnkStruct_021256bc() {}
+
 const ColliderParams gRideHeightMushroomColliderParams = {0, 0, 0, 0x8000, 4,
                                                           0, 1, 0, 0,      ResolveRideHeightPlayerContact};
 

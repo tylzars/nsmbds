@@ -2,6 +2,7 @@
 #include "code_020689fc.h"
 #include "autoload_3/data_0208589c.h"
 #include "autoload_3/data_020859dc.h"
+#include "autoload_3/data_02094384.h"
 
 void func_020046c0(u32 a, void *b) {
     gRegisterSnapshot = (u32 *) a;
@@ -27,7 +28,7 @@ void HaltWithSnapshot(void *a) {
     SendPxiWordWithRetry(1, 1);
     if (data_020858a0 == 0) {
         data_020858a0 = 1;
-        func_020046c0((u32) a, data_02094384);
+        func_020046c0((u32) a, &data_02094384);
     }
     while (data_020858a0 != 0) {
         OS_DisableInterrupts();

@@ -1,4 +1,3 @@
-#define UNK_021256BC_OUT_OF_LINE
 #include "ov010/code_020d8b40.h"
 #include "ov010/code_02108bec.h"
 #include "main/code_020119e8.h"

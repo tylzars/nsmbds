@@ -1,3 +1,4 @@
+#include "autoload_3/data_02098040.h"
 #include "code_02075688.h"
 #include "code_0206a300.h"
 #include "code_0206a778.h"
@@ -14,7 +15,6 @@
 #include "code_0207a13c.h"
 #include "code_02097ed8.h"
 
-extern Unk0209804c *data_0209804c;
 extern Unk02097edc *mbrsp;
 extern void AutoloadCallback(void);
 #include "autoload_3/data_02097ec8.h"

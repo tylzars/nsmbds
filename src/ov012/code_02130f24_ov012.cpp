@@ -25,6 +25,9 @@ static inline BOOL func_ov012_02131100_inline(s32 a, s32 b) {
 
 inline AngleLine::~AngleLine() {}
 
+inline UnkStruct_021257d0::~UnkStruct_021257d0() {}
+inline UnkStruct_021256bc::~UnkStruct_021256bc() {}
+
 Process *CreateTileFollowerPlatform(void) {
     return new TileFollowerPlatform();
 }

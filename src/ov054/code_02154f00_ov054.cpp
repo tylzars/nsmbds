@@ -28,6 +28,8 @@ inline Vector::Vector() {}
 Unk0216d168Fn gJumpStepDefaultFuncEntry = &JumpStep::AdvanceCompressAndLaunch;
 Unk0216d168Fn gJumpStepNopFuncEntry = &JumpStep::NopHandler;
 
+inline ModelObject::~ModelObject() {}
+
 inline JumpStep::~JumpStep() {}
 
 Process *CreateJumpStep(void) {

@@ -3,8 +3,6 @@
 #include "types.h"
 #include "code_01ff8378.h"
 
-extern u8 data_02094384[];
-
 extern "C" {
 void WaitByLoop(s32 a);
 extern "C" OSIntrMode OS_DisableInterrupts(void);

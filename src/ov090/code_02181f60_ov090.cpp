@@ -32,6 +32,8 @@
 inline Vector::Vector() {}
 inline AngleLine::~AngleLine() {}
 
+inline UnkStruct_021256bc::~UnkStruct_021256bc() {}
+
 ProcessKindRecord gPulsingMushroomRecord = {{CreatePulsingMushroom, 0xc1, 0xef}, LoadPulsingMushroomFiles};
 
 static inline void func_ov090_02182cac_inline(PulsingMushroom *p) {

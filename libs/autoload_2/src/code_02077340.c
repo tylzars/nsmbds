@@ -27,7 +27,6 @@ extern void (*sSendVolatCallback)(u32);
 extern u32 sLockFunc;
 extern u32 sUnlockFunc;
 extern Unk02098048 *p_mbi_param;
-extern Unk0209804c *data_0209804c;
 #include "autoload_3/data_02098040.h"
 #include "code_02075688.h"
 #include "code_02070158.h"

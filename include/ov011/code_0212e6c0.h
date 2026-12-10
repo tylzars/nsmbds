@@ -13,8 +13,6 @@ struct Unk0212ef34 {
     /* 08 */ s32 mUnk_08;
 };
 
-extern FileTableEntry data_ov009_020db1a4;
-extern FileTableEntry data_ov009_020db1c4;
 extern FileTableEntry data_ov054_0216fb50;
 extern FileTableEntry data_ov054_0216fb70;
 extern FileTableEntry data_ov054_0216fb90;

@@ -11,6 +11,8 @@
 
 inline Vector::Vector() {}
 
+inline ModelObject::~ModelObject() {}
+
 Process *CreateWakaba(void) {
     return new Wakaba();
 }

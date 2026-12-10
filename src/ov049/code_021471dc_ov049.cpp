@@ -14,6 +14,8 @@
 #include "code_01ff9010.h"
 #include "ov049/code_021471dc_ov049.h"
 
+inline UnkStruct_021256bc::~UnkStruct_021256bc() {}
+
 static inline Unk02148004Fn func_ov049_021471dc_inline14() {
     return &PlainRideHeightMushroom::AdvanceUntilRidden;
 }

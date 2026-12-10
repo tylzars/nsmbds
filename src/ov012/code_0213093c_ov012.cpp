@@ -8,6 +8,8 @@
 
 inline Vector::Vector() {}
 
+inline ModelObject::~ModelObject() {}
+
 inline AngleLine::~AngleLine() {}
 
 Process *CreateYajirusi(void) {

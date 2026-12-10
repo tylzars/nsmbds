@@ -11,7 +11,6 @@
 #include "code_02077340.h"
 
 extern Unk02078f50 *p_mbi_param;
-extern Unk0209804c *data_0209804c;
 extern Unk02098060 data_02098060;
 #include "autoload_3/data_02098040.h"
 #include "code_02070ccc.h"

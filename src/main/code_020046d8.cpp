@@ -33,6 +33,7 @@
 #include "code_0206f3bc.h"
 #include "code_01ff9010.h"
 #include "code_01ffa438.h"
+#include "autoload_3/data_02094384.h"
 
 const s32 data_02026248[4] = {0x1000, 0x0, 0x0, 0x1000};
 
@@ -202,7 +203,7 @@ void func_02004e78(void) {
     OS_InitTick();
     OS_InitAlarm();
     OS_InitThread();
-    func_020663e4((u32) func_020046c0, (u32) data_02094384);
+    func_020663e4((u32) func_020046c0, (u32) &data_02094384);
 }
 
 void func_02004e5c(void) {

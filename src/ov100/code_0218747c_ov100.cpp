@@ -15,6 +15,8 @@
 #include "code_02044cc8.h"
 #include "main/file_ids.h"
 
+inline UnkStruct_021256bc::~UnkStruct_021256bc() {}
+
 inline Vector::Vector() {}
 
 Process *CreateRLift(void) {

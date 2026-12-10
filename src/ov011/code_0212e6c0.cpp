@@ -1,5 +1,6 @@
 #include "ov011/code_0212e6c0.h"
 #include "ov052/code_0215c438.h"
+#include "ov009/data_ov009.h"
 
 OamSourceEntry data_ov011_0212e7b0 = {0x71f820f8, 0xffff1008};
 OamSourceEntry data_ov011_0212e830 = {0x81f020e0, 0xffff2048};
@@ -323,8 +324,8 @@ FileTableSlot data_ov011_0212f62c[29] = {{data_ov011_0212ef14, 0},
                                          {&data_ov054_0216fb90, 0},
                                          {&data_ov054_0216fbb0, 0},
                                          {data_ov052_0215c4cc, 0},
-                                         {&data_ov009_020db1a4, 0},
-                                         {&data_ov009_020db1c4, 0},
+                                         {data_ov009_020db1a4, 0},
+                                         {data_ov009_020db1c4, 0},
                                          {&data_ov054_0216fd10, 0},
                                          {&data_ov054_0216fbd0, 0},
                                          {data_ov052_0215c52c, 0},

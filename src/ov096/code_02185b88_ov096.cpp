@@ -41,6 +41,8 @@ s32 Kuruma4::TryCreateModelsOrLocateTexture() {
 
 inline AngleLine::~AngleLine() {}
 
+inline UnkStruct_021256bc::~UnkStruct_021256bc() {}
+
 BOOL Kuruma4::IsTileBitSetAtPos(PlaneVector *a) {
     return (GetTileValueAtFixedPos(a->mX, a->mY) & 0x10000) != 0;
 }

@@ -32,6 +32,8 @@
 inline Vector::Vector() {}
 inline AngleLine::~AngleLine() {}
 
+inline UnkStruct_021256bc::~UnkStruct_021256bc() {}
+
 ProcessKindRecord gSeesawMushroomRecord = {{CreateSeesawMushroom, 0xbe, 0xec}, LoadSeesawMushroomFiles};
 
 Process *CreateSeesawMushroom(void) {
