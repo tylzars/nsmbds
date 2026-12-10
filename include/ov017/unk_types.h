@@ -192,7 +192,7 @@ public:
     /* 5ae */ u8 mFogState;
 };
 
-ThunderJugemLightning *CreateThunderJugemLightningObject(Vector *a);
+ThunderJugemLightning *CreateThunderJugemLightningObject(Vector *position);
 
 extern ThunderJugemFn gThunderJugemDefaultFuncEntry;
 extern ThunderJugemFn gCircleAndSwoopFuncEntry;

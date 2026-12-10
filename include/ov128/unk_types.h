@@ -143,7 +143,7 @@ void ResetVramAllocators(void);
 void EndJingleAndStartSceneMusic(void);
 void StopMusicOrStartSceneMusic(void);
 void StartJingle(s32 a);
-void OpenButton(s32 a, s32 b, s32 c, s32 d, s32 e, s16 f);
+void OpenButton(s32 a, s32 b, s32 c, s32 d, s32 e, s16 entranceStyle);
 void DrawMatrixEntryOnLowerAsIs(void *a, s32 b, s32 c, void *d);
 s32 GetScreenGap(void);
 BOOL TryActivateButtonOfKind(s32 a);

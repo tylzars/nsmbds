@@ -19,7 +19,7 @@ s32 func_ov127_02099664(void);
 void SetButtonShownByKind(s32 kind, u8 shownValue);
 void RemoveButtonsOfKind(s32 kind);
 BOOL TryActivateButtonOfKind(s32 kind);
-void OpenButton(s32 kind, s32 column, s32 row, s32 screen, s32 priority, s16 f);
+void OpenButton(s32 kind, s32 column, s32 row, s32 screen, s32 priority, s16 entranceStyle);
 void ResetButtonsParticlesAndTileSlots(void);
 void DrawMatrixEntryOnScreen(void *entry, s32 column, s32 row, s32 screen, s32 priority, void *matrix);
 void DrawEntriesOnScreen(void *entries, s32 column, s32 row, s32 screen, s32 priority);

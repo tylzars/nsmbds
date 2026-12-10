@@ -43,21 +43,21 @@ Process *CreateRiderStartedQuad(void) {
     return new RiderStartedQuad();
 }
 
-BOOL RiderStartedQuad::SetCurrentFunc(Unk02182454FnA newFunc, s32 b) {
+BOOL RiderStartedQuad::SetCurrentFunc(Unk02182454FnA newFunc, s32 funcArgument) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
             mCurrentFuncStep = -1;
-            (this->*mCurrentFunc)(b);
+            (this->*mCurrentFunc)(funcArgument);
         }
         mCurrentFunc = newFunc;
         mCurrentFuncStep = 0;
-        (this->*mCurrentFunc)(b);
+        (this->*mCurrentFunc)(funcArgument);
     }
     return TRUE;
 }
 
-void RiderStartedQuad::AdvanceCurrentFunc(s32 a) {
-    (this->*mCurrentFunc)(a);
+void RiderStartedQuad::AdvanceCurrentFunc(s32 funcArgument) {
+    (this->*mCurrentFunc)(funcArgument);
 }
 
 BOOL RiderStartedQuad::TryCombineRiderPushedSideBit() {
@@ -115,11 +115,11 @@ BOOL RiderStartedQuad::AdvanceShownState(s32 a) {
 
 BOOL RiderStartedQuad::AdvanceMovingState(s32 a) {
     s8 step = mCurrentFuncStep;
-    s32 b;
+    s32 velocityY;
     const Unk02181cd0A *c;
     const Unk02181cd0A *d;
     const Unk02181cd0A *e;
-    s32 f;
+    s32 targetVelocityY;
     if (step == 0) {
         mCurrentFuncStep = step + 1;
         u32 speedIndex = (mCreationParam & 0x3000000) >> 24;
@@ -129,15 +129,15 @@ BOOL RiderStartedQuad::AdvanceMovingState(s32 a) {
         u32 directionIndex = (mCreationParam & 0x30000) >> 16;
         const Unk02181cd0A *speedRow = gRiderStartedQuadVelocities[speedIndex];
         e = speedRow + directionIndex;
-        b = e->mVelocityY;
+        velocityY = e->mVelocityY;
         d = &speedRow[directionIndex];
         mVelocity.x = d->mVelocityX;
         c = d;
-        mVelocity.y = b;
+        mVelocity.y = velocityY;
         mVelocity.z = 0;
-        f = e->mVelocityY;
+        targetVelocityY = e->mVelocityY;
         mTargetVelocity.x = c->mVelocityX;
-        mTargetVelocity.y = f;
+        mTargetVelocity.y = targetVelocityY;
         mTargetVelocity.z = 0;
     } else if (step != -1) {
         AdvancePosByVelocity();
@@ -185,7 +185,7 @@ s32 RiderStartedQuad::TryInitOnCreate() {
     mDrawOffset.z = 0;
     mThreePartQuad.SetupWithFlipBits(0);
     s32 edgeOffset = (lengthUnits << 15) + 0x4000;
-    mLine.SetupFromArgs(this, 0, 0, 0x8000, edgeOffset, -edgeOffset, 0, 0, 0);
+    mLine.SetupFromArgs(this, 0, 0, 0x8000, edgeOffset, -edgeOffset, 0, 0, NULL);
     mIsYClamped = (creationValue & 0x100000) >> 20;
     mCurrentFunc = 0;
     u32 flagGated = creationValue & 0x100;

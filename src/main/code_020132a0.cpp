@@ -18,7 +18,7 @@
 
 static inline BOOL func_020137b8_inline5();
 
-static inline BOOL func_020137b8_inline3(s32 a);
+static inline BOOL func_020137b8_inline3(s32 linkSessionKind);
 
 s32 LoadShapeModelFile(void) {
     AcquireHeapFileInActiveSlots(0xc5300614, 1);
@@ -84,12 +84,12 @@ s32 ScreenTransitionProcess::TryPassCreateGate() {
     return 1;
 }
 
-void ScreenTransitionProcess::ProcessCreateResult(s32 b) {
+void ScreenTransitionProcess::ProcessCreateResult(s32 createResult) {
     UploadObjPltt(mUnk_5c, mUnk_60, 1);
-    if (b == 2) {
+    if (createResult == 2) {
         gScreenTransition = &gScreenTransitionHolder.mScreenTransition;
     }
-    EndOnFailedCreateProcess::ProcessCreateResult(b);
+    EndOnFailedCreateProcess::ProcessCreateResult(createResult);
 }
 
 s32 ScreenTransitionProcess::TryPassDeleteGate() {
@@ -100,15 +100,15 @@ s32 ScreenTransitionProcess::TryPassDeleteGate() {
     return 1;
 }
 
-void ScreenTransitionProcess::ProcessDeleteResult(s32 b) {
-    if (b == 2) {
+void ScreenTransitionProcess::ProcessDeleteResult(s32 deleteResult) {
+    if (deleteResult == 2) {
         gIsRequestedObjectCreated = 0;
     }
-    Process::ProcessDeleteResult(b);
+    Process::ProcessDeleteResult(deleteResult);
 }
 
-static inline BOOL func_020137b8_inline3(s32 a) {
-    return a != 0;
+static inline BOOL func_020137b8_inline3(s32 linkSessionKind) {
+    return linkSessionKind != 0;
 }
 
 static inline BOOL func_020137b8_inline4() {
@@ -169,8 +169,8 @@ s32 ScreenTransitionProcess::TryPassExecuteGate() {
     return 1;
 }
 
-void ScreenTransitionProcess::ProcessExecuteResult(s32 a) {
-    Process::ProcessExecuteResult(a);
+void ScreenTransitionProcess::ProcessExecuteResult(s32 executeResult) {
+    Process::ProcessExecuteResult(executeResult);
 }
 
 s32 ScreenTransitionProcess::TryPassDrawGate() {
@@ -181,12 +181,12 @@ s32 ScreenTransitionProcess::TryPassDrawGate() {
     return 1;
 }
 
-void ScreenTransitionProcess::ProcessDrawResult(s32 a) {
-    Process::ProcessDrawResult(a);
+void ScreenTransitionProcess::ProcessDrawResult(s32 drawResult) {
+    Process::ProcessDrawResult(drawResult);
 }
 
 void SetupScreenTransitionAndFirstKind(void) {
-    s32 r;
+    s32 readResult;
 
     new (&gScreenTransitionHolder) ScreenTransitionHolder;
     if (ConnectionMB_IsMultiBootChild() != 0) {
@@ -198,13 +198,13 @@ void SetupScreenTransitionAndFirstKind(void) {
         InitTextRendering();
         gScreenTransitionHolder.mScreenTransition.mLevel[0] = SCREEN_TRANSITION_LEVEL_FADE_OUT_END;
         gScreenTransitionHolder.mScreenTransition.mLevel[1] = SCREEN_TRANSITION_LEVEL_FADE_OUT_END;
-        r = ReadSlotIndexBlock(&gSaveCache.mSlotIndexBlock);
-        if (r == 0) {
+        readResult = ReadSlotIndexBlock(&gSaveCache.mSlotIndexBlock);
+        if (readResult == 0) {
             data_0203bd30 = 4;
             gButtonLayouts[0] = gSaveCache.mSlotIndexBlock.mButtonLayout;
             func_02006444(gSaveCache.mSlotIndexBlock.mCaptureOutputLevel);
         } else {
-            if ((u32) (r - 2) <= 1) {
+            if ((u32) (readResult - 2) <= 1) {
                 gRequestedKindParam = 7;
             } else {
                 gRequestedKindParam = 6;
@@ -218,30 +218,30 @@ void SetupScreenTransitionAndFirstKind(void) {
 }
 
 u32 CreateMainLoopRequestedObject(void) {
-    u16 a;
-    u32 r;
+    u16 requestedKind;
+    u32 requestedObject;
 
     if (gIsRequestedObjectCreated != 0 || data_0203bd30 == 0x181) {
         return 0;
     }
-    a = data_0203bd30;
+    requestedKind = data_0203bd30;
     gPreviousKind = gCurrentKind;
-    gCurrentKind = a;
+    gCurrentKind = requestedKind;
     gSleepFlags &= ~0x40;
-    if (a == 4) {
+    if (requestedKind == 4) {
         gLinkSessionKind = 0;
         data_02088f30 = 1;
     }
-    if (a == 0x146) {
+    if (requestedKind == 0x146) {
         UpdateSleepWhileStateThenForward(0x10101);
     }
-    r = (s32) CreateObjectOrNullIfEndRequested(data_0203bd30, gRequestedKindParam, 1);
-    if (r == 0) {
+    requestedObject = (s32) CreateObjectOrNullIfEndRequested(data_0203bd30, gRequestedKindParam, 1);
+    if (requestedObject == 0) {
         return 0;
     }
     data_0203bd30 = 0x181;
     gIsRequestedObjectCreated = 1;
-    return r;
+    return requestedObject;
 }
 
 u8 gIsRequestedObjectCreated = 1;

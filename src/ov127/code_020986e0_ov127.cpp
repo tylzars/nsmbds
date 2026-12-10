@@ -35,20 +35,20 @@ u32 gSecondRegionFreeEnd;
 u32 gSecondRegionFreeStart;
 SceneForwarder gSceneForwarder;
 
-static inline void func_ov127_020992bc_inline(void *d, u16 v, u32 n) {
-    MIi_CpuClear16(v, d, n);
+static inline void func_ov127_020992bc_inline(void *destination, u16 fillValue, u32 size) {
+    MIi_CpuClear16(fillValue, destination, size);
 }
 
 Scene::Scene() {
     gActiveScene = this;
     mUnk_7c = 0;
-    KindTableRecord *p = gKindRecordsByNumber[mKindNumber];
-    mMusicId = p->mMusicId;
-    mMusicKind = p->mMusicKind;
+    KindTableRecord *kindRecord = gKindRecordsByNumber[mKindNumber];
+    mMusicId = kindRecord->mMusicId;
+    mMusicKind = kindRecord->mMusicKind;
 }
 
 Scene::~Scene() {
-    gActiveScene = 0;
+    gActiveScene = NULL;
 }
 
 void SetScreenGap(s32 gap) {
@@ -61,11 +61,11 @@ s32 GetScreenGap(void) {
 
 void DrawEntryOnScreenWithNullMatrix(void *entry, s32 column, s32 row, s32 screen, s32 priority) {
     if (screen == -1) {
-        DrawMatrixEntryOnBoth(entry, column, row, -1, priority, 0);
+        DrawMatrixEntryOnBoth(entry, column, row, -1, priority, NULL);
     } else if (screen == 0) {
-        DrawMatrixEntryOnLower(entry, column, row, -1, priority, 0);
+        DrawMatrixEntryOnLower(entry, column, row, -1, priority, NULL);
     } else {
-        DrawMatrixEntryOnUpper(entry, column, row, -1, priority, 0);
+        DrawMatrixEntryOnUpper(entry, column, row, -1, priority, NULL);
     }
 }
 
@@ -109,11 +109,11 @@ void ResetButtonsParticlesAndTileSlots(void) {
     gWasKindOneOrTwoPressed = 0;
 }
 
-void OpenButton(s32 kind, s32 column, s32 row, s32 screen, s32 priority, s16 f) {
+void OpenButton(s32 kind, s32 column, s32 row, s32 screen, s32 priority, s16 entranceStyle) {
     s32 buttonIndex;
     for (buttonIndex = 0; buttonIndex < 6; buttonIndex++) {
         if (gButtons[buttonIndex].mKind == TOUCH_BUTTON_KIND_REMOVED) {
-            gButtons[buttonIndex].Open(kind, column, row, screen, priority, f);
+            gButtons[buttonIndex].Open(kind, column, row, screen, priority, entranceStyle);
             return;
         }
     }
@@ -154,11 +154,11 @@ BOOL TryActivateButtonOfKind(s32 kind) {
                 if (kind != 1 && kind != 2) {
                     gIsPressEnabled = 1;
                 }
-                return 1;
+                return TRUE;
             }
         }
     }
-    return 0;
+    return FALSE;
 }
 
 void RemoveButtonsOfKind(s32 kind) {
@@ -192,46 +192,46 @@ void SetButtonShownByKind(s32 kind, u8 shownValue) {
 }
 
 s32 func_ov127_02099664(void) {
-    if (gActiveScene != 0) {
+    if (gActiveScene != NULL) {
         return gActiveScene->mRoundIndex;
     }
     return 0;
 }
 
 SceneForwarder::SceneForwarder() {
-    mScene = 0;
+    mScene = NULL;
 }
 
 s32 SceneForwarder::TryContinueFrameStart() {
-    if (mScene != 0) {
+    if (mScene != NULL) {
         mScene->TryContinueFrameStart();
     }
     return 1;
 }
 
 s32 SceneForwarder::UpdateBeforeGeometryFlush() {
-    if (mScene != 0) {
+    if (mScene != NULL) {
         mScene->UpdateBeforeGeometryFlush();
     }
     return 1;
 }
 
 s32 SceneForwarder::TryContinueVBlankWrite() {
-    if (mScene == 0) {
+    if (mScene == NULL) {
         return 1;
     }
     return mScene->TryContinueVBlankWrite();
 }
 
 s32 SceneForwarder::UpdateOnVBlank() {
-    if (mScene != 0) {
+    if (mScene != NULL) {
         mScene->UpdateOnVBlank();
     }
     return 1;
 }
 
 void RequestNextScene(void) {
-    if (gActiveScene == 0) {
+    if (gActiveScene == NULL) {
         return;
     }
     gActiveScene->StartNextSceneRequest();
@@ -491,7 +491,7 @@ void Scene::StampLinePoint(s32 centerColumn, s32 centerRow, s32 color, s32 size)
 }
 
 void StopMusicIfKindZeroElseStart(void) {
-    if (gActiveScene == 0) {
+    if (gActiveScene == NULL) {
         return;
     }
     if (GetMusicKind() == 0) {
@@ -502,7 +502,7 @@ void StopMusicIfKindZeroElseStart(void) {
 }
 
 void StopMusicOrStartSceneMusic(void) {
-    if (gActiveScene == 0) {
+    if (gActiveScene == NULL) {
         return;
     }
     s32 musicKind = GetMusicKind();
@@ -517,7 +517,7 @@ void StopMusicOrStartSceneMusic(void) {
 }
 
 void StartJingle(s32 jingleId) {
-    if (gActiveScene == 0) {
+    if (gActiveScene == NULL) {
         return;
     }
     GetMusicKind();
@@ -532,7 +532,7 @@ void StartJingle(s32 jingleId) {
 
 void EndJingleAndStartSceneMusic(void) {
     TryStartJingleAndSetVolumeTargets(0, 0x7f, 0, 0x7f000, 1);
-    if (gActiveScene == 0) {
+    if (gActiveScene == NULL) {
         return;
     }
     if (GetMusicKind() != 1) {
@@ -542,14 +542,14 @@ void EndJingleAndStartSceneMusic(void) {
 }
 
 s32 GetMusicId(void) {
-    if (gActiveScene != 0) {
+    if (gActiveScene != NULL) {
         return gActiveScene->mMusicId;
     }
     return 18;
 }
 
 s32 GetMusicKind(void) {
-    if (gActiveScene != 0) {
+    if (gActiveScene != NULL) {
         return gActiveScene->mMusicKind;
     }
     return 0;
@@ -567,20 +567,20 @@ s32 Scene::TryAllowSceneFinish(s32 a) {
 
 void Scene::NotifyDealCycleReached() {}
 
-void Scene::ProcessCreateResult(s32 a) {
-    if (a == 2) {
+void Scene::ProcessCreateResult(s32 createResult) {
+    if (createResult == 2) {
         gSceneForwarder.mScene = this;
         gSceneHooks = &gSceneForwarder;
     }
-    EndFadeProcess::ProcessCreateResult(a);
+    EndFadeProcess::ProcessCreateResult(createResult);
 }
 
-void Scene::ProcessDeleteResult(s32 a) {
-    if (a == 2) {
-        gSceneHooks = 0;
-        gSceneForwarder.mScene = 0;
+void Scene::ProcessDeleteResult(s32 deleteResult) {
+    if (deleteResult == 2) {
+        gSceneHooks = NULL;
+        gSceneForwarder.mScene = NULL;
     }
-    EndFadeProcess::ProcessDeleteResult(a);
+    EndFadeProcess::ProcessDeleteResult(deleteResult);
 }
 
 void AllocCompressedTextureOffsets(u32 *texelOffsetOut, u32 *indexOffsetOut, u32 size) {

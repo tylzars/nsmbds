@@ -24,26 +24,26 @@ ProcessKindRecord gKoopafireRecord = {{CreateKoopafire, 0x4e, 0x5a}, 0};
 
 inline Vector::Vector() {}
 
-static inline void func_ov013_02139e40_inline(Vector *v, s32 a, s32 b, s32 c) {
-    v->x = a;
-    v->y = b;
-    v->z = c;
+static inline void func_ov013_02139e40_inline(Vector *vector, s32 xValue, s32 yValue, s32 zValue) {
+    vector->x = xValue;
+    vector->y = yValue;
+    vector->z = zValue;
 }
 
-static inline BOOL func_ov013_02139290_inline(s16 a) {
-    return a == 0;
+static inline BOOL func_ov013_02139290_inline(s16 timer) {
+    return timer == 0;
 }
 
-static inline BOOL func_ov013_02139c88_inline(s16 a) {
-    return a != 0;
+static inline BOOL func_ov013_02139c88_inline(s16 invincibleTimer) {
+    return invincibleTimer != 0;
 }
 
-static inline BOOL func_ov013_02139c88_inline_s8(s8 a) {
-    return a == 3;
+static inline BOOL func_ov013_02139c88_inline_s8(s8 power) {
+    return power == 3;
 }
 
-static inline BOOL func_ov013_02139c88_inline_79c(SlotPlayer *a) {
-    return a->mInvulnerableTimer != 0 || a->mSecondInvulnerableTimer != 0;
+static inline BOOL func_ov013_02139c88_inline_79c(SlotPlayer *slotPlayer) {
+    return slotPlayer->mInvulnerableTimer != 0 || slotPlayer->mSecondInvulnerableTimer != 0;
 }
 
 static inline void func_ov013_02138dec_inline(Vector *vector, s32 xValue, s32 yValue, s32 zValue) {
@@ -59,7 +59,7 @@ Process *CreateKoopafire() {
 BOOL LoadKoopafire1NsbmdAndNsbta() {
     AcquireHeapFileInActiveSlots(FILE_ENEMY_KOOPAFIRE1_NSBMD, 0);
     AcquireHeapFileInActiveSlots(FILE_ENEMY_KOOPAFIRE1_NSBTA, 0);
-    return 1;
+    return TRUE;
 }
 
 BOOL LoadKoopafire1AndKoopafire2() {
@@ -67,7 +67,7 @@ BOOL LoadKoopafire1AndKoopafire2() {
     AcquireHeapFileInActiveSlots(FILE_ENEMY_KOOPAFIRE1_NSBTA, 0);
     AcquireHeapFileInActiveSlots(FILE_ENEMY_KOOPAFIRE2_NSBMD, 0);
     AcquireHeapFileInActiveSlots(FILE_ENEMY_KOOPAFIRE2_NSBTA, 0);
-    return 1;
+    return TRUE;
 }
 
 s32 Koopafire::TryCreateModelsOrLocateTexture() {
@@ -103,7 +103,7 @@ void Koopafire::RequestEndOnEvent(ReactiveObject *a) {
 
 BOOL Koopafire::AdvanceCurrentFunc(s32 handlerArg) {
     if (mCurrentFunc == 0) {
-        return 1;
+        return TRUE;
     }
     return (this->*mCurrentFunc)(handlerArg);
 }
@@ -156,10 +156,10 @@ BOOL Koopafire::AdvanceConstantLeftVelocity(s32 handlerArg) {
             func_ov013_02139e40_inline(&burstPos, mPos.x, mPos.y, 0x101000);
             CreateEmitters121And122At(burstPos);
             RequestEndAndAdjustEntry(1);
-            return 1;
+            return TRUE;
         }
     }
-    return 1;
+    return TRUE;
 }
 
 BOOL Koopafire::AdvanceReduceSpeedThenCoast(s32 handlerArg) {
@@ -193,10 +193,10 @@ BOOL Koopafire::AdvanceReduceSpeedThenCoast(s32 handlerArg) {
             func_ov013_02139e40_inline(&burstPos, mPos.x, mPos.y, 0x101000);
             CreateEmitters121And122At(burstPos);
             RequestEndAndAdjustEntry(1);
-            return 1;
+            return TRUE;
         }
     }
-    return 1;
+    return TRUE;
 }
 
 BOOL Koopafire::AdvanceMoveLeftThenAimAtPlayer(s32 handlerArg) {
@@ -259,11 +259,11 @@ BOOL Koopafire::AdvanceMoveLeftThenAimAtPlayer(s32 handlerArg) {
                 func_ov013_02139e40_inline(&burstPos, mPos.x, mPos.y, 0x101000);
                 CreateEmitters121And122At(burstPos);
                 RequestEndAndAdjustEntry(1);
-                return 1;
+                return TRUE;
             }
         }
     }
-    return 1;
+    return TRUE;
 }
 
 BOOL Koopafire::AdvanceAimAtPointsThenAtPlayer(s32 handlerArg) {
@@ -333,11 +333,11 @@ BOOL Koopafire::AdvanceAimAtPointsThenAtPlayer(s32 handlerArg) {
                 func_ov013_02139e40_inline(&burstPos, mPos.x, mPos.y, 0x101000);
                 CreateEmitters121And122At(burstPos);
                 RequestEndAndAdjustEntry(1);
-                return 1;
+                return TRUE;
             }
         }
     }
-    return 1;
+    return TRUE;
 }
 
 s16 Koopafire::ComputeAngleToPoint(PlaneVector *point) {
@@ -424,9 +424,9 @@ void Koopafire::InitAimPosFromPlayerOffset() {
     }
     mAimPos.mX = aimPoint.mX;
     mAimPos.mY = aimPoint.mY;
-    s16 r = ComputeAngleToPoint(&aimPoint);
-    mAngle = r;
-    mRotation.mAngleZ = r + 0x8000;
+    s16 angle = ComputeAngleToPoint(&aimPoint);
+    mAngle = angle;
+    mRotation.mAngleZ = angle + 0x8000;
 }
 
 void Koopafire::SetAngleFromParam() {
@@ -438,9 +438,10 @@ BOOL Koopafire::AdvanceNormalState() {
     AdvanceCurrentFunc(1);
     Vector emitterPos;
     func_ov013_02138dec_inline(&emitterPos, mPos.x, mPos.y, mPos.z + 0x1000);
-    mFirstEmitterHandle = KeepOrCreateSecondEmitterEntry(mFirstEmitterHandle, mFirstEmitterId, emitterPos, 0, 0, 0, 0);
+    mFirstEmitterHandle =
+        KeepOrCreateSecondEmitterEntry(mFirstEmitterHandle, mFirstEmitterId, emitterPos, NULL, NULL, NULL, NULL);
     mSecondEmitterHandle =
-        KeepOrCreateSecondEmitterEntry(mSecondEmitterHandle, mSecondEmitterId, emitterPos, 0, 0, 0, 0);
+        KeepOrCreateSecondEmitterEntry(mSecondEmitterHandle, mSecondEmitterId, emitterPos, NULL, NULL, NULL, NULL);
     StartSoundIdUnlessRunning(SE_EMY_OLKP_FIRE, &mPos);
     s32 contactResult = ResolvePlayerContact();
     if (contactResult != 0) {
@@ -450,24 +451,24 @@ BOOL Koopafire::AdvanceNormalState() {
             CreateEmitters121And122At(burstPos);
         }
         RequestEndAndAdjustEntry(1);
-        return 1;
+        return TRUE;
     }
     if (IsOffscreenLeftTopBottom() == 0) {
-        return 1;
+        return TRUE;
     }
     RequestEndAndAdjustEntry(1);
-    return 1;
+    return TRUE;
 }
 
 BOOL Koopafire::IsOffscreenLeftTopBottom() {
     s32 slotIndex = gCurrentSlot;
     if (mPos.x + 0x14000 < gViewLeft[slotIndex] - 0x20000) {
-        return 1;
+        return TRUE;
     }
     s32 scrollVertical = gViewTop[slotIndex];
     s32 shotVertical = mPos.y;
     if (shotVertical - 0x14000 > 0x20000 - scrollVertical) {
-        return 1;
+        return TRUE;
     }
     return shotVertical + 0x14000 < -0xe0000 - scrollVertical;
 }
@@ -491,7 +492,7 @@ s32 Koopafire::Release() {
 }
 
 BOOL Koopafire::IsOutsideView() {
-    return 0;
+    return FALSE;
 }
 
 inline Koopafire::~Koopafire() {}

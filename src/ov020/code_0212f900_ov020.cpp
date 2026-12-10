@@ -30,8 +30,8 @@ static inline BOOL func_ov020_02130a54_inline(s32 a, s32 b) {
     return FALSE;
 }
 
-static inline BOOL func_ov020_02130a54_inline_b(SlotPlayer *a) {
-    if (a->mInvulnerableTimer != 0 || a->mSecondInvulnerableTimer != 0) {
+static inline BOOL func_ov020_02130a54_inline_b(SlotPlayer *slotPlayer) {
+    if (slotPlayer->mInvulnerableTimer != 0 || slotPlayer->mSecondInvulnerableTimer != 0) {
         return TRUE;
     }
     return FALSE;
@@ -148,21 +148,21 @@ void DamagingEdgeMover::UpdateSideLineOffsets() {
 }
 
 void DamagingEdgeMover::UpdateSideLinePoints() {
-    AngleLine *p = mSideLines;
-    AngleLine *q = mSideLines + 2;
+    AngleLine *line = mSideLines;
+    AngleLine *linesEnd = mSideLines + 2;
     do {
-        p->RefreshPointsFromOwner();
-        p++;
-    } while (p < q);
+        line->RefreshPointsFromOwner();
+        line++;
+    } while (line < linesEnd);
 }
 
 void DamagingEdgeMover::RemoveSideLines() {
-    AngleLine *p = mSideLines;
-    AngleLine *q = mSideLines + 2;
+    AngleLine *line = mSideLines;
+    AngleLine *linesEnd = mSideLines + 2;
     do {
-        p->RemoveFromList();
-        p++;
-    } while (p < q);
+        line->RemoveFromList();
+        line++;
+    } while (line < linesEnd);
 }
 
 void DamagingEdgeMover::UpdateEdgeColliderOffsets() {
@@ -184,12 +184,12 @@ void DamagingEdgeMover::UpdateEdgeColliderOffsets() {
 }
 
 void DamagingEdgeMover::RemoveEdgeColliders() {
-    Collider *p = mEdgeColliders;
-    Collider *q = mEdgeColliders + 3;
+    Collider *collider = mEdgeColliders;
+    Collider *collidersEnd = mEdgeColliders + 3;
     do {
-        (p)->RemoveFromColliderList();
-        p++;
-    } while (p < q);
+        (collider)->RemoveFromColliderList();
+        collider++;
+    } while (collider < collidersEnd);
 }
 
 void DamagingEdgeMover::SetupBodyCorners(s32 edgeKind, s32 widthCount, s32 heightCount) {

@@ -21,18 +21,18 @@ Process *CreateSFlag(void) {
 BOOL LoadSFlagFiles(void) {
     AcquireHeapFileInActiveSlots(FILE_ENEMY_S_FLAG_NSBMD, 0);
     AcquireHeapFileInActiveSlots(FILE_ENEMY_S_FLAG_NSBCA, 0);
-    return 1;
+    return TRUE;
 }
 
 BOOL TryCreateSFlag(void) {
-    Vector c;
-    c.x = data_ov000_020cad54;
-    c.y = data_ov000_020cad2c;
-    c.z = -0x80000;
-    if (CreateWithStartValues(PROCESS_KIND_S_FLAG, 0, &c, 0, 0, 0) == 0) {
-        return 0;
+    Vector position;
+    position.x = data_ov000_020cad54;
+    position.y = data_ov000_020cad2c;
+    position.z = -0x80000;
+    if (CreateWithStartValues(PROCESS_KIND_S_FLAG, 0, &position, NULL, NULL, NULL) == NULL) {
+        return FALSE;
     }
-    return 1;
+    return TRUE;
 }
 
 SFlag::SFlag() {
@@ -43,9 +43,9 @@ SFlag::SFlag() {
 SFlag::~SFlag() {}
 
 s32 SFlag::TryCreateModelsOrLocateTexture() {
-    NNSG3dResFileHeader *a = FindSlotFileData(FILE_ENEMY_S_FLAG_NSBMD);
-    NNSG3dResFileHeader *b = FindSlotFileData(FILE_ENEMY_S_FLAG_NSBCA);
-    return mSFlagNsbmdAndNsbca.TryInitModelAndAnm(a, b, 0, 0, 0) != 0;
+    NNSG3dResFileHeader *modelFileData = FindSlotFileData(FILE_ENEMY_S_FLAG_NSBMD);
+    NNSG3dResFileHeader *animationFileData = FindSlotFileData(FILE_ENEMY_S_FLAG_NSBCA);
+    return mSFlagNsbmdAndNsbca.TryInitModelAndAnm(modelFileData, animationFileData, 0, 0, 0) != 0;
 }
 
 s32 SFlag::TryInitOnCreate() {
@@ -59,60 +59,60 @@ s32 SFlag::TryInitOnCreate() {
 }
 
 s32 SFlag::DrawObject() {
-    Vector a(mPos.x, mPos.y + mUnk_1d8, mPos.z);
-    Rotation b = mRotation;
-    CallWrapPositionFunc(&a, &b, 1);
-    WriteTranslationMatrix(&gScratchMatrix, a.x, a.y, a.z);
+    Vector drawPos(mPos.x, mPos.y + mUnk_1d8, mPos.z);
+    Rotation drawAngles = mRotation;
+    CallWrapPositionFunc(&drawPos, &drawAngles, 1);
+    WriteTranslationMatrix(&gScratchMatrix, drawPos.x, drawPos.y, drawPos.z);
     mSFlagNsbmdAndNsbca.mDrawMatrix = gScratchMatrix;
     mSFlagNsbmdAndNsbca.DrawWithScale(&mScale);
     return 1;
 }
 
 s32 SFlag::AdvanceOnExecute() {
-    s32 b = data_ov000_020cad2c;
-    s32 a = data_ov000_020cad54;
-    mPos.x = a;
-    mPos.y = b;
+    s32 positionY = data_ov000_020cad2c;
+    s32 positionX = data_ov000_020cad54;
+    mPos.x = positionX;
+    mPos.y = positionY;
     mPos.z = -0x80000;
     AdvanceCurrentFuncOrDefault(0);
     mSFlagNsbmdAndNsbca.mFrameIndexCounter.AdvanceFrame();
     return 1;
 }
 
-BOOL SFlag::SetCurrentFunc(Unk02131d04Fn a, s32 b) {
-    if (mCurrentFunc != a) {
+BOOL SFlag::SetCurrentFunc(Unk02131d04Fn newFunc, s32 funcArgument) {
+    if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
             mCurrentFuncStep = -1;
-            (this->*mCurrentFunc)(b);
+            (this->*mCurrentFunc)(funcArgument);
         }
         mPrevFunc = mCurrentFunc;
-        mCurrentFunc = a;
+        mCurrentFunc = newFunc;
         mCurrentFuncStep = 0;
-        (this->*mCurrentFunc)(b);
+        (this->*mCurrentFunc)(funcArgument);
     }
-    return 1;
+    return TRUE;
 }
 
-void SFlag::AdvanceCurrentFuncOrDefault(s32 a) {
+void SFlag::AdvanceCurrentFuncOrDefault(s32 funcArgument) {
     if (mCurrentFunc == 0) {
         SetCurrentFunc(&SFlag::func_ov012_02131944, 0);
     }
-    (this->*mCurrentFunc)(a);
+    (this->*mCurrentFunc)(funcArgument);
 }
 
 BOOL SFlag::func_ov012_02131944(s32 a) {
-    s32 s;
-    s = mCurrentFuncStep;
-    if (s != -1) {
-        switch (s) {
+    s32 step;
+    step = mCurrentFuncStep;
+    if (step != -1) {
+        switch (step) {
             case 0:
-                mCurrentFuncStep = s + 1;
+                mCurrentFuncStep = step + 1;
                 break;
             default:
-                s = mCurrentFuncStep;
-                if (s == 1) {
+                step = mCurrentFuncStep;
+                if (step == 1) {
                     if (data_ov012_02132548 != 0) {
-                        mCurrentFuncStep = s + 1;
+                        mCurrentFuncStep = step + 1;
                         StartSoundId(SE_OBJ_FLAG_HATAMEKI, &mPos);
                         mUnk_1d8 = mUnk_1d8 + 0x2000;
                     }
@@ -125,7 +125,7 @@ BOOL SFlag::func_ov012_02131944(s32 a) {
                 break;
         }
     }
-    return 1;
+    return TRUE;
 }
 
 s32 data_ov012_02132548;

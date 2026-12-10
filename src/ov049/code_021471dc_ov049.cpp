@@ -101,21 +101,21 @@ void PlainRideHeightMushroom::FlushBufferAndDrawAtPosition() {
     mDrawer.DrawAtPosition(&mPos);
 }
 
-BOOL PlainRideHeightMushroom::SetCurrentFunc(PlainRideHeightMushroomFn newFunc, s32 b) {
+BOOL PlainRideHeightMushroom::SetCurrentFunc(PlainRideHeightMushroomFn newFunc, s32 funcArgument) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
             mCurrentFuncStep = -1;
-            (this->*mCurrentFunc)(b);
+            (this->*mCurrentFunc)(funcArgument);
         }
         mCurrentFunc = newFunc;
         mCurrentFuncStep = 0;
-        (this->*mCurrentFunc)(b);
+        (this->*mCurrentFunc)(funcArgument);
     }
     return TRUE;
 }
 
-void PlainRideHeightMushroom::AdvanceCurrentFunc(s32 a) {
-    (this->*mCurrentFunc)(a);
+void PlainRideHeightMushroom::AdvanceCurrentFunc(s32 funcArgument) {
+    (this->*mCurrentFunc)(funcArgument);
 }
 
 void ResolvePlainRideHeightPlayerContact(Collider *ownCollider, Collider *otherCollider) {
@@ -366,17 +366,17 @@ s32 PlainRideHeightMushroom::TryInitOnCreate() {
     halfWidth = widthBits << 15;
     mRiddenHeight = riddenHeight;
     mHalfWidth = halfWidth;
-    lines[0].SetupFromArgs(this, 0, halfStartHeight, halfStartHeight + 0x21000, halfWidth, -halfWidth, 0, 0, 0);
+    lines[0].SetupFromArgs(this, 0, halfStartHeight, halfStartHeight + 0x21000, halfWidth, -halfWidth, 0, 0, NULL);
     lines[0].mTileType = 0xb;
     lines[0].mLineFlags = 0x180;
     lines[0].mCarryByMovement = 1;
     lines[0].mLineFlags = lines[0].mLineFlags | 0x4c00;
-    lines[1].SetupFromArgs(this, 0, 0, 0, 0x17f47, 0, -0x12e4, 0, 0);
+    lines[1].SetupFromArgs(this, 0, 0, 0, 0x17f47, 0, -0x12e4, 0, NULL);
     lines[1].mTileType = 0xb;
     lines[1].mLineFlags = 0x100;
     lines[1].mCarryByMovement = 1;
     lines[1].mLineFlags = lines[1].mLineFlags | 0x4800;
-    lines[2].SetupFromArgs(this, 0, 0, 0, 0, -0x17f47, 0x12e4, 0, 0);
+    lines[2].SetupFromArgs(this, 0, 0, 0, 0, -0x17f47, 0x12e4, 0, NULL);
     lines[2].mTileType = 0xb;
     lines[2].mLineFlags = 0x80;
     lines[2].mCarryByMovement = 1;

@@ -13,21 +13,21 @@ Process *CreateThunderJugemLightning(void) {
     return new ThunderJugemLightning();
 }
 
-BOOL ThunderJugemLightning::SetCurrentFunc(Unk02133d1cFn newFunc, s32 b) {
+BOOL ThunderJugemLightning::SetCurrentFunc(Unk02133d1cFn newFunc, s32 funcArgument) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
             mCurrentFuncStep = -1;
-            (this->*mCurrentFunc)(b);
+            (this->*mCurrentFunc)(funcArgument);
         }
         mCurrentFunc = newFunc;
         mCurrentFuncStep = 0;
-        (this->*mCurrentFunc)(b);
+        (this->*mCurrentFunc)(funcArgument);
     }
     return TRUE;
 }
 
-void ThunderJugemLightning::AdvanceCurrentFunc(s32 a) {
-    (this->*mCurrentFunc)(a);
+void ThunderJugemLightning::AdvanceCurrentFunc(s32 funcArgument) {
+    (this->*mCurrentFunc)(funcArgument);
 }
 
 BOOL ThunderJugemLightning::AdvanceStrike(s32 a) {
@@ -56,7 +56,7 @@ BOOL ThunderJugemLightning::AdvanceStrike(s32 a) {
     } else if (mCurrentFuncStep == -1) {
         mAlwaysInView = 0;
     } else {
-        u8 b = mStrikeTimeout;
+        u8 previousStrikeTimeout = mStrikeTimeout;
         mStrikeTimeout = 0;
         mPos.x = mOwner->mPos.x;
         if (mEnding == 0) {
@@ -92,20 +92,23 @@ BOOL ThunderJugemLightning::AdvanceStrike(s32 a) {
         }
         if (mImpactEmitterTimer == 0 && mEnding == 0) {
             s32 q;
-            Vector v(mPos);
+            Vector impactPosition(mPos);
             q = -0xe0000;
-            v.y = -0xe0000;
-            mFirstImpactEmitterEntry = KeepOrCreateSecondEmitterEntry(mFirstImpactEmitterEntry, 0x14, v, 0, &q, 0, 0);
-            mSecondImpactEmitterEntry = KeepOrCreateSecondEmitterEntry(mSecondImpactEmitterEntry, 0x15, v, 0, &q, 0, 0);
-            mThirdImpactEmitterEntry = KeepOrCreateSecondEmitterEntry(mThirdImpactEmitterEntry, 0x16, v, 0, &q, 0, 0);
+            impactPosition.y = -0xe0000;
+            mFirstImpactEmitterEntry =
+                KeepOrCreateSecondEmitterEntry(mFirstImpactEmitterEntry, 0x14, impactPosition, NULL, &q, NULL, NULL);
+            mSecondImpactEmitterEntry =
+                KeepOrCreateSecondEmitterEntry(mSecondImpactEmitterEntry, 0x15, impactPosition, NULL, &q, NULL, NULL);
+            mThirdImpactEmitterEntry =
+                KeepOrCreateSecondEmitterEntry(mThirdImpactEmitterEntry, 0x16, impactPosition, NULL, &q, NULL, NULL);
         }
         mFirstLightningEmitterEntry =
-            KeepOrCreateSecondEmitterEntry(mFirstLightningEmitterEntry, 0x11, mPos, 0, 0, 0, 0);
+            KeepOrCreateSecondEmitterEntry(mFirstLightningEmitterEntry, 0x11, mPos, NULL, NULL, NULL, NULL);
         mSecondLightningEmitterEntry =
-            KeepOrCreateSecondEmitterEntry(mSecondLightningEmitterEntry, 0x12, mPos, 0, 0, 0, 0);
+            KeepOrCreateSecondEmitterEntry(mSecondLightningEmitterEntry, 0x12, mPos, NULL, NULL, NULL, NULL);
         mThirdLightningEmitterEntry =
-            KeepOrCreateSecondEmitterEntry(mThirdLightningEmitterEntry, 0x13, mPos, 0, 0, 0, 0);
-        if (b != mStrikeTimeout && mStrikeTimeout != 0) {
+            KeepOrCreateSecondEmitterEntry(mThirdLightningEmitterEntry, 0x13, mPos, NULL, NULL, NULL, NULL);
+        if (previousStrikeTimeout != mStrikeTimeout && mStrikeTimeout != 0) {
             StartShakeOnMatchingSlots(6, mContainingRectId);
         }
         if (mGrowTimer != 0) {
@@ -184,34 +187,35 @@ s32 ThunderJugemLightning::Release() {
     return 1;
 }
 
-ThunderJugemLightning *CreateThunderJugemLightningObject(Vector *a) {
-    return (ThunderJugemLightning *) CreateWithStartValues(PROCESS_KIND_THUNDER_JUGEM_LIGHTNING, 0, a, 0, 0, 0);
+ThunderJugemLightning *CreateThunderJugemLightningObject(Vector *position) {
+    return (ThunderJugemLightning *) CreateWithStartValues(PROCESS_KIND_THUNDER_JUGEM_LIGHTNING, 0, position, NULL,
+                                                           NULL, NULL);
 }
 
 void ThunderJugemLightning::SetOwner(ThunderJugem *owner) {
     mOwner = owner;
 }
 
-void Collider::RecordContactByIndex(Collider *a, Collider *b) {
-    ThunderJugemLightning *q = (ThunderJugemLightning *) a->mOwner;
-    ReactiveObject *p = (ReactiveObject *) b->mOwner;
-    if (p->mGroup != 1) {
+void Collider::RecordContactByIndex(Collider *ownCollider, Collider *otherCollider) {
+    ThunderJugemLightning *lightning = (ThunderJugemLightning *) ownCollider->mOwner;
+    ReactiveObject *reactiveObject = (ReactiveObject *) otherCollider->mOwner;
+    if (reactiveObject->mGroup != 1) {
         return;
     }
-    s8 i = p->mOwnerSlot;
-    if (p->func_v25(q, 0, 0x4000, 0) == 0) {
+    s8 ownerSlot = reactiveObject->mOwnerSlot;
+    if (reactiveObject->func_v25(lightning, 0, 0x4000, 0) == 0) {
         return;
     }
-    if (q->mContactedSlots[i] != 0) {
+    if (lightning->mContactedSlots[ownerSlot] != 0) {
         return;
     }
-    q->mContactedSlots[i] = 1;
-    Vector *s = &p->mPos;
-    q->mContactPositions[i].x = s->x;
-    q->mContactPositions[i].y = s->y;
-    q->mContactPositions[i].z = 0x200000;
-    q->mOwner->mLightningContact = 1;
-    StartSoundId(data_ov017_02133cf8[i], &q->mContactPositions[i]);
+    lightning->mContactedSlots[ownerSlot] = 1;
+    Vector *reactivePosition = &reactiveObject->mPos;
+    lightning->mContactPositions[ownerSlot].x = reactivePosition->x;
+    lightning->mContactPositions[ownerSlot].y = reactivePosition->y;
+    lightning->mContactPositions[ownerSlot].z = 0x200000;
+    lightning->mOwner->mLightningContact = 1;
+    StartSoundId(data_ov017_02133cf8[ownerSlot], &lightning->mContactPositions[ownerSlot]);
 }
 
 ProcessKindRecord gThunderJugemLightningRecord = {{CreateThunderJugemLightning, 0x61, 0xfd}, 0};

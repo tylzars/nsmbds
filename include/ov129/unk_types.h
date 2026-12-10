@@ -1559,7 +1559,7 @@ void SetupCaptureForSubObjBanks(void);
 void SetupCaptureForSubBgBanks(void);
 void StartJingle(s32 a);
 u32 AllocPaletteVramOffset(u32 a, u32 b);
-void OpenButton(s32 a, s32 b, s32 c, s32 d, s32 e, s16 f);
+void OpenButton(s32 a, s32 b, s32 c, s32 d, s32 e, s16 entranceStyle);
 void SetScreenGap(s32 a);
 extern void *gUpperWrongFigureImages[];
 extern void *gLowerWrongFigureImages[];

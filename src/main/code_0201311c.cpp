@@ -41,32 +41,33 @@ void RequestObjectAndFadeOut(u32 objectId, u32 objectArgument) {
     gScreenTransitionHolder.mScreenTransition.RequestFadeOutBothSlots();
 }
 
-void func_020131d8(u32 a) {
+void func_020131d8(u32 objectArgument) {
     data_02088f30 = 0;
-    RequestObjectAndFadeOut(PROCESS_KIND_SAVE_RESET_SCENE, a);
+    RequestObjectAndFadeOut(PROCESS_KIND_SAVE_RESET_SCENE, objectArgument);
 }
 
-void EndOnFailedCreateProcess::ProcessCreateResult(s32 b) {
-    if (b == 1) {
+void EndOnFailedCreateProcess::ProcessCreateResult(s32 createResult) {
+    if (createResult == 1) {
         this->RequestEnd();
     }
-    this->Process::ProcessCreateResult(b);
+    this->Process::ProcessCreateResult(createResult);
 }
 
-Process *CreateChildOrNullIfEndRequested(u16 objectId, Process *parentProcess, u32 c, u32 d) {
-    Process *p = CreateChildProcessOfKind(objectId, parentProcess, c, d);
-    if (p->mEndRequested != 0) {
+Process *CreateChildOrNullIfEndRequested(u16 objectId, Process *parentProcess, u32 creationParam, u32 category) {
+    Process *childProcess = CreateChildProcessOfKind(objectId, parentProcess, creationParam, category);
+    if (childProcess->mEndRequested != 0) {
         return NULL;
     }
-    return p;
+    return childProcess;
 }
 
-Process *CreateObjectOrNullIfEndRequested(u32 objectId, u32 objectArgument, u32 c) {
-    Process *p = ((Process * (*) (u32, u32, u32)) CreateRootProcessOfKind)(objectId, objectArgument, c);
-    if (p->mEndRequested != 0) {
+Process *CreateObjectOrNullIfEndRequested(u32 objectId, u32 objectArgument, u32 category) {
+    Process *rootProcess =
+        ((Process * (*) (u32, u32, u32)) CreateRootProcessOfKind)(objectId, objectArgument, category);
+    if (rootProcess->mEndRequested != 0) {
         return NULL;
     }
-    return p;
+    return rootProcess;
 }
 
 void func_02013164(void) {}

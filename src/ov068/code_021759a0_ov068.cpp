@@ -265,12 +265,12 @@ void Met::StartSlide() {
     if (isCeilingFunc != 0) {
         mUndersideBounds.mFlags = mUndersideBounds.mFlags | 0x2400000;
         mSideBounds.mFlags = mSideBounds.mFlags | 0x2400000;
-        mMainTileContact.SetBoundsFromObject(this, &gMetCeilingSlideTopBounds, &mUndersideBounds, &mSideBounds, 0);
+        mMainTileContact.SetBoundsFromObject(this, &gMetCeilingSlideTopBounds, &mUndersideBounds, &mSideBounds, NULL);
         mMainTileContact.mOwnerSlot = -1;
     } else {
         mUndersideBounds.mFlags = mUndersideBounds.mFlags | 0x2700000;
         mSideBounds.mFlags = mSideBounds.mFlags | 0x2700000;
-        mMainTileContact.SetBoundsFromObject(this, &data_ov000_020c1fa8, &mUndersideBounds, &mSideBounds, 0);
+        mMainTileContact.SetBoundsFromObject(this, &data_ov000_020c1fa8, &mUndersideBounds, &mSideBounds, NULL);
         mMainTileContact.mOwnerSlot = mOwnerSlot;
     }
     mFlags = mFlags | 1;
@@ -286,7 +286,7 @@ void Met::StopSlide() {
     mUndersideBounds.mFlags = mUndersideBounds.mFlags & ~0x2700000;
     mTopBounds.mFlags = mTopBounds.mFlags & ~0x300000;
     mSideBounds.mFlags = mSideBounds.mFlags & ~0x2700000;
-    mMainTileContact.SetBoundsFromObject(this, &mTopBounds, &mUndersideBounds, &mSideBounds, 0);
+    mMainTileContact.SetBoundsFromObject(this, &mTopBounds, &mUndersideBounds, &mSideBounds, NULL);
     mMainTileContact.mOwnerSlot = -1;
     mUnk_3df = 0;
     SetCurrentFunc(func_ov068_021759a0_inline6(), 1);
@@ -484,7 +484,7 @@ s32 Met::TryInitOnCreate() {
     mUndersideBounds = gMetUndersideBounds;
     mTopBounds = gMetTopBounds;
     mSideBounds = gMetSideBounds;
-    mMainTileContact.SetBoundsFromObject(this, &mTopBounds, &mUndersideBounds, &mSideBounds, 0);
+    mMainTileContact.SetBoundsFromObject(this, &mTopBounds, &mUndersideBounds, &mSideBounds, NULL);
     mMainTileContact.mPrevPos.mX = mPos.x;
     mColliderParams = gMetColliderParams;
     mCollider.SetupCollider(this, &mColliderParams, 0);
@@ -505,9 +505,9 @@ s32 Met::TryInitOnCreate() {
 BOOL Met::AdvanceNormalState() {
     AdvanceUpsideDownPitchAndFunc(0);
     RefreshFallSlowdownAndAddRipple(-0x300);
-    MetFn f = func_ov068_021759a0_inline12();
-    BOOL e = mCurrentFunc == f;
-    if (e != 0) {
+    MetFn ceilingFunc = func_ov068_021759a0_inline12();
+    BOOL isCeilingFunc = mCurrentFunc == ceilingFunc;
+    if (isCeilingFunc != 0) {
         mVerticalTarget = 0x4000;
     }
     RequestEndIfOutOfBounds(0);
@@ -638,7 +638,7 @@ void Met::NotifyEndRequested() {}
 s32 Met::Release() {
     for (s32 i = 0; i < GetSlotCount(); i++) {
         SlotPlayer *linkedPlayer = GetObjectBySlot(i);
-        if (linkedPlayer != 0 && linkedPlayer->mLinkedObject == this) {
+        if (linkedPlayer != NULL && linkedPlayer->mLinkedObject == this) {
             TryUnlinkObject(linkedPlayer, this);
         }
     }
