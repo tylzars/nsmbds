@@ -35,8 +35,8 @@
 
 inline Vector::Vector() {}
 
-static inline BOOL func_ov052_02152cbc_inline(s32 a) {
-    return a != 0;
+static inline BOOL func_ov052_02152cbc_inline(s32 value) {
+    return value != 0;
 }
 
 void CourseScene::InitUpperFileIdSetup() {
@@ -49,21 +49,21 @@ void CourseScene::InitUpperFileIdSetup() {
         flatIndex = func_0201fbfc(flatIndex);
     }
     if (flatIndex != data_02085a94) {
-        s32 v3;
-        SplitFlatItemIndex(flatIndex, 0, 0, &v3);
+        s32 splitResult;
+        SplitFlatItemIndex(flatIndex, NULL, NULL, &splitResult);
         data_02085a94 = flatIndex;
-        data_02085a3c = v3;
+        data_02085a3c = splitResult;
         func_ov000_020a3114();
     }
     func_0200dee0((u8 *) gCourseTables[13], 1);
     u8 slotEntryIds[2];
     slotEntryIds[1] = ((u8 *) &params)[1];
     slotEntryIds[0] = slotEntryIds[1];
-    Vector v5;
+    Vector viewCenterPos;
     data_02085a80 = 0;
-    s32 v8;
-    s32 v22;
-    s32 v7;
+    s32 targetZoom;
+    s32 objectSlot;
+    s32 initialZoom;
     s32 currentSlot = gCurrentSlot;
     if (slotEntryIds[0] == 0xff) {
         if (GetSlotCharacter(0) == 0) {
@@ -73,10 +73,10 @@ void CourseScene::InitUpperFileIdSetup() {
             slotEntryIds[0] = gCourseTables[0]->mUnk_01;
             slotEntryIds[1] = gCourseTables[0]->mUnk_00;
         }
-        v7 = 0x800;
-        v8 = ComputeEntryZoom(slotEntryIds[currentSlot]);
+        initialZoom = 0x800;
+        targetZoom = ComputeEntryZoom(slotEntryIds[currentSlot]);
     } else {
-        v8 = v7 = ComputeEntryZoom(slotEntryIds[currentSlot]);
+        targetZoom = initialZoom = ComputeEntryZoom(slotEntryIds[currentSlot]);
     }
     SetSlotEntryById(slotEntryIds[0], 0);
     SetSlotEntryById(slotEntryIds[1], 1);
@@ -93,9 +93,9 @@ void CourseScene::InitUpperFileIdSetup() {
     gTileMapViewVisible = 1;
     data_ov000_020ca2c0 = 0;
     if (data_02085a5c != 0) {
-        u16 v9 = gCourseTables[0]->mStartTime;
-        if (v9 != 0) {
-            gTimeRemaining = v9 << 12;
+        u16 startTime = gCourseTables[0]->mStartTime;
+        if (startTime != 0) {
+            gTimeRemaining = startTime << 12;
         }
     }
     gTimeRemainingGateFlags = 1;
@@ -125,12 +125,12 @@ void CourseScene::InitUpperFileIdSetup() {
     ((SubScreen *) &mSubScreen)->InitSubScreen();
     s16 v10 = 0;
     GXS_LoadBGPltt(&v10, 0, 2);
-    gSceneDriver = (WorldObject *) CreateWithStartValues(PROCESS_KIND_SCENE_DRIVER, 0, 0, 0, 0, 0);
+    gSceneDriver = (WorldObject *) CreateWithStartValues(PROCESS_KIND_SCENE_DRIVER, 0, NULL, NULL, NULL, NULL);
     InitColliderList();
-    gListTail = 0;
-    gListHead = 0;
-    gLineTail = 0;
-    gLineHead = 0;
+    gListTail = NULL;
+    gListHead = NULL;
+    gLineTail = NULL;
+    gLineHead = NULL;
     ClearFileTableLoadedFlags();
     data_02087700 = (u32) data_02087710;
     RestoreFramePaletteVramState();
@@ -152,55 +152,56 @@ void CourseScene::InitUpperFileIdSetup() {
     } else {
         *&gSlotEntryPositions[1] = ComputeEntryPositionAndSetSlotBit(slotEntryIds[1], 1);
     }
-    s32 v13;
-    for (v13 = 0; v13 < 2; v13++) {
+    s32 viewSlot;
+    for (viewSlot = 0; viewSlot < 2; viewSlot++) {
         s32 v14 = 0;
-        s32 v32 = gSlotEntryPositions[v13].x;
-        s32 v33 = gSlotEntryPositions[v13].y;
-        s32 v34 = gSlotEntryPositions[v13].z;
-        v5.x = v32;
-        gSlotViewCenterPos[v13].x = v32;
-        gSlotViewVelocity[v13].x = v14;
-        v5.y = v33;
-        gSlotViewCenterPos[v13].y = v33;
-        gSlotViewVelocity[v13].y = v14;
-        v5.z = v34;
-        gSlotViewCenterPos[v13].z = v34;
-        gSlotViewVelocity[v13].z = v14;
+        s32 entryPosX = gSlotEntryPositions[viewSlot].x;
+        s32 entryPosY = gSlotEntryPositions[viewSlot].y;
+        s32 entryPosZ = gSlotEntryPositions[viewSlot].z;
+        viewCenterPos.x = entryPosX;
+        gSlotViewCenterPos[viewSlot].x = entryPosX;
+        gSlotViewVelocity[viewSlot].x = v14;
+        viewCenterPos.y = entryPosY;
+        gSlotViewCenterPos[viewSlot].y = entryPosY;
+        gSlotViewVelocity[viewSlot].y = v14;
+        viewCenterPos.z = entryPosZ;
+        gSlotViewCenterPos[viewSlot].z = entryPosZ;
+        gSlotViewVelocity[viewSlot].z = v14;
     }
     gTileMapView = (TileMapView *) CreateChildOrNullIfEndRequested(PROCESS_KIND_TILE_MAP_VIEW_PROCESS, this, 0, 0);
     data_ov000_020ca8d0 &= ~COURSE_SCENE_FLAG_WRAP_LEVEL_1;
-    s32 v15 = 0;
+    s32 wrapLevel = 0;
     if ((u8) (gCourseTables[0]->mBits & 0x20) != 0) {
         s32 v16 = gSlotRectLeftRightFixed[currentSlot][1] - 1;
         gWrapMask = v16;
-        v15 = 2;
+        wrapLevel = 2;
         if (v16 == 0xfffff) {
             data_ov000_020ca8d0 |= COURSE_SCENE_FLAG_WRAP_LEVEL_1;
             v16 = 0;
-            v15 = 1;
+            wrapLevel = 1;
         }
         data_02085aa8 = v16;
     }
-    gWrapLevel = v15;
-    SetWrapLevel(v15);
-    InitOverlapFuncs(v15);
-    SetHandler(v15);
-    SetFindContactFuncsByWrapLevel(v15);
+    gWrapLevel = wrapLevel;
+    SetWrapLevel(wrapLevel);
+    InitOverlapFuncs(wrapLevel);
+    SetHandler(wrapLevel);
+    SetFindContactFuncsByWrapLevel(wrapLevel);
     ApplyRectLighting(gSlotEntries[gCurrentSlot]->mContainingRectId);
-    u32 v17 = GetSlotMask();
-    BOOL v18 = 0;
+    u32 slotMask = GetSlotMask();
+    BOOL courseBitSet = FALSE;
     if ((u8) (gCourseTables[0]->mBits & 2) != 0) {
-        v18 = 1;
+        courseBitSet = TRUE;
     }
     Rotation *v20 = NULL;
     SlotPlayer *v21 = NULL;
-    for (v22 = 0; v22 < 2; v22++) {
-        v21->SetSlotObject(v22);
-        if ((v17 & (1 << v22)) != 0) {
-            s32 v25 = LookupEntryEntranceTypeValue(slotEntryIds[v22]);
-            CreateSlotObject(v22, GetSlotCharacter(v22), ((v18 & 0xf) << 16) | ((u8) v25 << 24),
-                             &gSlotEntryPositions[v22], v20);
+    for (objectSlot = 0; objectSlot < 2; objectSlot++) {
+        v21->SetSlotObject(objectSlot);
+        if ((slotMask & (1 << objectSlot)) != 0) {
+            s32 entranceTypeValue = LookupEntryEntranceTypeValue(slotEntryIds[objectSlot]);
+            CreateSlotObject(objectSlot, GetSlotCharacter(objectSlot),
+                             ((courseBitSet & 0xf) << 16) | ((u8) entranceTypeValue << 24),
+                             &gSlotEntryPositions[objectSlot], v20);
         }
     }
     gCameraObject = (WorldObject *) CreateChildOrNullIfEndRequested(PROCESS_KIND_COURSE_CAMERA, this, 0, 0);
@@ -209,26 +210,26 @@ void CourseScene::InitUpperFileIdSetup() {
     gScreenTransitionHolder.mScreenTransition.SetupTransition(2, 0, 0);
     gScreenTransitionHolder.mScreenTransition.mShapeIndex[0] = GetShapeIndexForCharacter(GetSlotCharacter(0));
     gScreenTransitionHolder.mScreenTransition.mShapeIndex[1] = GetShapeIndexForCharacter(GetSlotCharacter(1));
-    ResetZoom(v7);
-    if (v7 != v8) {
-        u8 v26 = 0;
+    ResetZoom(initialZoom);
+    if (initialZoom != targetZoom) {
+        u8 zoomSlot = 0;
         do {
-            StartZoomChange(v8, 0x40, v26, 1);
-            v26++;
-        } while (v26 < 2);
+            StartZoomChange(targetZoom, 0x40, zoomSlot, 1);
+            zoomSlot++;
+        } while (zoomSlot < 2);
     }
     gTileMapView->ApplyRectsAndRefreshSlots();
     func_ov010_020f9a38();
     ResetToonTable();
-    s32 v27;
-    for (v27 = 0; v27 < 2; v27++) {
-        SlotPlayer *v28 = GetObjectBySlot(v27);
-        if (v28 != 0) {
-            v28->RefreshSurfaceFlagsAndClearBit();
+    s32 refreshSlot;
+    for (refreshSlot = 0; refreshSlot < 2; refreshSlot++) {
+        SlotPlayer *slotPlayer = GetObjectBySlot(refreshSlot);
+        if (slotPlayer != NULL) {
+            slotPlayer->RefreshSurfaceFlagsAndClearBit();
         }
     }
-    u32 v29 = ComputeCreateArgument(0, GetSlotCharacter(currentSlot), data_02085a5c);
-    CreateWithStartValues(PROCESS_KIND_ROUND_BANNER, v29, 0, 0, 0, 0);
+    u32 createArgument = ComputeCreateArgument(0, GetSlotCharacter(currentSlot), data_02085a5c);
+    CreateWithStartValues(PROCESS_KIND_ROUND_BANNER, createArgument, NULL, NULL, NULL, NULL);
     if (((gTimeRemaining + 0xfff) >> 12) <= 100) {
         TrySetTempoRatio(0x166);
     }

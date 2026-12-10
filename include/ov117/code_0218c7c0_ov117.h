@@ -10,6 +10,6 @@ class WBen;
 
 BOOL LoadIDokanYajirushiFiles(void);
 Process *CreateIDokanYajirushi(void);
-void ResolveWBenSideContact(WBen *a, ReactiveObject *b);
+void ResolveWBenSideContact(WBen *wben, ReactiveObject *reactiveObject);
 
 extern ProcessKindRecord gIDokanYajirushiRecord;

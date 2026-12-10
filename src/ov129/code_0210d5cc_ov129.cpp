@@ -46,8 +46,8 @@ static inline PlaneVector *func_ov129_0210dfb8_inline(MultiDraggedActor *a) {
     return &a->mPos;
 }
 
-static inline void func_ov129_0210a924_inline(Vector *a, const Vec3 &b) {
-    VEC_Subtract(a, &b, a);
+static inline void func_ov129_0210a924_inline(Vector *vector, const Vec3 &subtrahend) {
+    VEC_Subtract(vector, &subtrahend, vector);
 }
 
 static inline void func_ov129_0210a1ac_inline1(s32 a, s32 b, s32 c) {

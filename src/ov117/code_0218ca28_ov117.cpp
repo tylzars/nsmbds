@@ -16,8 +16,8 @@
 #include "main/code_020204d0.h"
 #include "code_02044cc8.h"
 
-static inline BOOL func_ov117_0218dc30_inline(WBenFn *a, WBenFn *b) {
-    return *a != *b;
+static inline BOOL func_ov117_0218dc30_inline(WBenFn *first, WBenFn *second) {
+    return *first != *second;
 }
 
 inline Vector::Vector() {}
@@ -38,13 +38,13 @@ static inline WBenFn func_ov117_0218e0a8_inline() {
     return &WBen::AdvanceRotateBack;
 }
 
-static inline BOOL func_ov117_0218dc30_inline2(Collider *a) {
-    WBen *v1 = (WBen *) a->mOwner;
-    WBenFn v2 = &WBen::AdvanceUntilContactThenRotate;
-    BOOL v3 = !func_ov117_0218dc30_inline(&v1->mCurrentFunc, &v2);
-    if (v3) {
-        if (v1->mFacing == 4 || v1->mFacing == 6) {
-            v1->mHasContact = 1;
+static inline BOOL func_ov117_0218dc30_inline2(Collider *collider) {
+    WBen *owner = (WBen *) collider->mOwner;
+    WBenFn contactFunc = &WBen::AdvanceUntilContactThenRotate;
+    BOOL isContactFuncCurrent = !func_ov117_0218dc30_inline(&owner->mCurrentFunc, &contactFunc);
+    if (isContactFuncCurrent) {
+        if (owner->mFacing == 4 || owner->mFacing == 6) {
+            owner->mHasContact = 1;
         }
     }
     return TRUE;
@@ -110,10 +110,10 @@ static inline WBenFn func_ov117_0218e028_inline() {
     return &WBen::AdvanceUntilContactThenRotate;
 }
 
-static inline void func_ov117_0218dccc_inline(WBen *a) {
-    if (a->mCurrentFunc == &WBen::AdvanceUntilContactThenRotate) {
-        if (a->mFacing < 4) {
-            a->mHasContact = 1;
+static inline void func_ov117_0218dccc_inline(WBen *wben) {
+    if (wben->mCurrentFunc == &WBen::AdvanceUntilContactThenRotate) {
+        if (wben->mFacing < 4) {
+            wben->mHasContact = 1;
         }
     }
 }
@@ -139,33 +139,33 @@ s32 WBen::TryCreateModelsOrLocateTexture() {
     return mModels[1].InitModelRenderObject(FindSlotFileData(FILE_ENEMY_W_BEN_01_NSBMD), 0, 0) ? 1 : 0;
 }
 
-void ResolveWBenTopContact(WBen *a, ReactiveObject *b) {
-    BOOL v1 = b->mGroup == WORLD_OBJECT_GROUP_REACTIVE_OBJECT;
-    if (v1) {
+void ResolveWBenTopContact(WBen *wben, ReactiveObject *reactiveObject) {
+    BOOL isReactiveObjectGroup = reactiveObject->mGroup == WORLD_OBJECT_GROUP_REACTIVE_OBJECT;
+    if (isReactiveObjectGroup) {
         return;
     }
-    if (a->mFacing == 5 || a->mFacing == 7) {
-        a->mHasContact = 1;
+    if (wben->mFacing == 5 || wben->mFacing == 7) {
+        wben->mHasContact = 1;
     }
 }
 
-void func_ov117_0218dd34(WBen *a, ReactiveObject *b) {
-    BOOL v1 = b->mGroup == WORLD_OBJECT_GROUP_REACTIVE_OBJECT;
-    if (v1) {
+void func_ov117_0218dd34(WBen *a, ReactiveObject *reactiveObject) {
+    BOOL isReactiveObjectGroup = reactiveObject->mGroup == WORLD_OBJECT_GROUP_REACTIVE_OBJECT;
+    if (isReactiveObjectGroup) {
         return;
     }
 }
 
-void ResolveWBenSideContact(WBen *a, ReactiveObject *b) {
-    BOOL v1 = b->mGroup == WORLD_OBJECT_GROUP_REACTIVE_OBJECT;
-    if (v1) {
+void ResolveWBenSideContact(WBen *wben, ReactiveObject *reactiveObject) {
+    BOOL isReactiveObjectGroup = reactiveObject->mGroup == WORLD_OBJECT_GROUP_REACTIVE_OBJECT;
+    if (isReactiveObjectGroup) {
         return;
     }
-    func_ov117_0218dccc_inline(a);
+    func_ov117_0218dccc_inline(wben);
 }
 
-BOOL ResolveWBenContact(Collider *a, Collider *b) {
-    return func_ov117_0218dc30_inline2(a);
+BOOL ResolveWBenContact(Collider *collider, Collider *b) {
+    return func_ov117_0218dc30_inline2(collider);
 }
 
 BOOL WBen::SetCurrentFunc(WBenFn newFunc, s32 b) {
@@ -189,50 +189,50 @@ BOOL WBen::AdvanceUntilContactThenRotate(s32 a) {
         mCurrentFuncStep = funcStep + 1;
     } else if (funcStep != -1) {
         if (mHasContact != 0) {
-            PlaneVector v2;
-            FindNearestSlotObject(&v2.mX, &v2.mY);
-            Vector *v3 = 0;
-            s32 v4 = (s32) v3;
+            PlaneVector nearestOffset;
+            FindNearestSlotObject(&nearestOffset.mX, &nearestOffset.mY);
+            Vector *v3 = NULL;
+            s32 shouldRotateAway = (s32) v3;
             switch (mFacing) {
                 case 0:
-                    if (v2.mX < 0) {
-                        v4 = 1;
+                    if (nearestOffset.mX < 0) {
+                        shouldRotateAway = 1;
                     }
                     break;
                 case 1:
-                    if (v2.mX > 0) {
-                        v4 = 1;
+                    if (nearestOffset.mX > 0) {
+                        shouldRotateAway = 1;
                     }
                     break;
                 case 2:
-                    if (v2.mX < 0) {
-                        v4 = 1;
+                    if (nearestOffset.mX < 0) {
+                        shouldRotateAway = 1;
                     }
                     break;
                 case 3:
-                    if (v2.mX > 0) {
-                        v4 = 1;
+                    if (nearestOffset.mX > 0) {
+                        shouldRotateAway = 1;
                     }
                     break;
                 case 4:
                 case 6:
-                    v4 = 1;
+                    shouldRotateAway = 1;
                     mBounds.SetLocalBoundsFromInts(-0x8000, 0x2a000, 0x8000, (s32) v3, v3);
                     break;
                 case 5:
-                    if (v2.mX > 10 && v2.mX <= 45 && v2.mY > 0) {
-                        v4 = 1;
+                    if (nearestOffset.mX > 10 && nearestOffset.mX <= 45 && nearestOffset.mY > 0) {
+                        shouldRotateAway = 1;
                         mBounds.SetLocalBoundsFromInts(-0x8000, (s32) v3, 0x8000, -0x28000, v3);
                     }
                     break;
                 case 7:
-                    if (v2.mX < -8 && v2.mX > -56 && v2.mY > 0) {
-                        v4 = 1;
+                    if (nearestOffset.mX < -8 && nearestOffset.mX > -56 && nearestOffset.mY > 0) {
+                        shouldRotateAway = 1;
                         mBounds.SetLocalBoundsFromInts(-0x8000, (s32) v3, 0x8000, -0x28000, v3);
                     }
                     break;
             }
-            if (v4 != 1) {
+            if (shouldRotateAway != 1) {
                 mHasContact = 0;
             } else {
                 SetCurrentFunc(func_ov117_0218e098_inline(), 0);
@@ -251,11 +251,11 @@ BOOL WBen::AdvanceRotateAway(s32 a) {
         switch (mFacing) {
             case 0:
             case 2:
-                mBounds.SetLocalBoundsFromInts(0, 0x8000, 0x2a000, -0x8000, 0);
+                mBounds.SetLocalBoundsFromInts(0, 0x8000, 0x2a000, -0x8000, NULL);
                 break;
             case 1:
             case 3:
-                mBounds.SetLocalBoundsFromInts(-0x2a000, 0x8000, 0, -0x8000, 0);
+                mBounds.SetLocalBoundsFromInts(-0x2a000, 0x8000, 0, -0x8000, NULL);
                 break;
         }
     } else {
@@ -328,43 +328,43 @@ BOOL WBen::AdvanceUntilNearestOutOfRange(s32 a) {
         mSavedRotation.mAngleZ = mRotation.mAngleZ;
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (funcStep != -1) {
-        PlaneVector v2;
-        FindNearestSlotObject(&v2.mX, &v2.mY);
-        s8 v6 = GetObjectBySlot(0)->mPower;
-        s32 v3 = 0x40;
-        if (v6 == 3) {
-            v3 = 0x50;
+        PlaneVector nearestOffset;
+        FindNearestSlotObject(&nearestOffset.mX, &nearestOffset.mY);
+        s8 power = GetObjectBySlot(0)->mPower;
+        s32 verticalLimit = 0x40;
+        if (power == 3) {
+            verticalLimit = 0x50;
         }
-        s32 v4 = 0;
+        s32 isOutOfRange = 0;
         s32 distanceVertical;
         switch (mFacing) {
             case 0:
-                if (v2.mX >= -0x10 && v2.mX <= 0x35) {
-                    distanceVertical = v2.mY;
+                if (nearestOffset.mX >= -0x10 && nearestOffset.mX <= 0x35) {
+                    distanceVertical = nearestOffset.mY;
                     if (distanceVertical < 0) {
                         distanceVertical = -distanceVertical;
                     }
-                    if (distanceVertical <= v3) {
+                    if (distanceVertical <= verticalLimit) {
                         break;
                     }
                 }
-                v4 = 1;
+                isOutOfRange = 1;
                 break;
             case 1:
-                if (v2.mX >= -0x32 && v2.mX <= 0x12) {
-                    distanceVertical = v2.mY;
+                if (nearestOffset.mX >= -0x32 && nearestOffset.mX <= 0x12) {
+                    distanceVertical = nearestOffset.mY;
                     if (distanceVertical < 0) {
                         distanceVertical = -distanceVertical;
                     }
-                    if (distanceVertical <= v3) {
+                    if (distanceVertical <= verticalLimit) {
                         break;
                     }
                 }
-                v4 = 1;
+                isOutOfRange = 1;
                 break;
             case 2:
-                if (v2.mX >= -0x10 && v2.mX <= 0x35) {
-                    distanceVertical = v2.mY;
+                if (nearestOffset.mX >= -0x10 && nearestOffset.mX <= 0x35) {
+                    distanceVertical = nearestOffset.mY;
                     if (distanceVertical < 0) {
                         distanceVertical = -distanceVertical;
                     }
@@ -372,11 +372,11 @@ BOOL WBen::AdvanceUntilNearestOutOfRange(s32 a) {
                         break;
                     }
                 }
-                v4 = 1;
+                isOutOfRange = 1;
                 break;
             case 3:
-                if (v2.mX >= -0x32 && v2.mX <= 0x12) {
-                    distanceVertical = v2.mY;
+                if (nearestOffset.mX >= -0x32 && nearestOffset.mX <= 0x12) {
+                    distanceVertical = nearestOffset.mY;
                     if (distanceVertical < 0) {
                         distanceVertical = -distanceVertical;
                     }
@@ -384,11 +384,11 @@ BOOL WBen::AdvanceUntilNearestOutOfRange(s32 a) {
                         break;
                     }
                 }
-                v4 = 1;
+                isOutOfRange = 1;
                 break;
             case 4:
-                if (v2.mX >= -0x10 && v2.mX <= 0x35) {
-                    distanceVertical = v2.mY;
+                if (nearestOffset.mX >= -0x10 && nearestOffset.mX <= 0x35) {
+                    distanceVertical = nearestOffset.mY;
                     if (distanceVertical < 0) {
                         distanceVertical = -distanceVertical;
                     }
@@ -396,11 +396,11 @@ BOOL WBen::AdvanceUntilNearestOutOfRange(s32 a) {
                         break;
                     }
                 }
-                v4 = 1;
+                isOutOfRange = 1;
                 break;
             case 5:
-                if (v2.mX >= -0x10 && v2.mX <= 0x35) {
-                    distanceVertical = v2.mY;
+                if (nearestOffset.mX >= -0x10 && nearestOffset.mX <= 0x35) {
+                    distanceVertical = nearestOffset.mY;
                     if (distanceVertical < 0) {
                         distanceVertical = -distanceVertical;
                     }
@@ -408,11 +408,11 @@ BOOL WBen::AdvanceUntilNearestOutOfRange(s32 a) {
                         break;
                     }
                 }
-                v4 = 1;
+                isOutOfRange = 1;
                 break;
             case 6:
-                if (v2.mX >= -0x32 && v2.mX <= 0x12) {
-                    distanceVertical = v2.mY;
+                if (nearestOffset.mX >= -0x32 && nearestOffset.mX <= 0x12) {
+                    distanceVertical = nearestOffset.mY;
                     if (distanceVertical < 0) {
                         distanceVertical = -distanceVertical;
                     }
@@ -420,11 +420,11 @@ BOOL WBen::AdvanceUntilNearestOutOfRange(s32 a) {
                         break;
                     }
                 }
-                v4 = 1;
+                isOutOfRange = 1;
                 break;
             case 7:
-                if (v2.mX >= -0x32 && v2.mX <= 0x12) {
-                    distanceVertical = v2.mY;
+                if (nearestOffset.mX >= -0x32 && nearestOffset.mX <= 0x12) {
+                    distanceVertical = nearestOffset.mY;
                     if (distanceVertical < 0) {
                         distanceVertical = -distanceVertical;
                     }
@@ -432,10 +432,10 @@ BOOL WBen::AdvanceUntilNearestOutOfRange(s32 a) {
                         break;
                     }
                 }
-                v4 = 1;
+                isOutOfRange = 1;
                 break;
         }
-        if (v4 == 1) {
+        if (isOutOfRange == 1) {
             SetCurrentFunc(func_ov117_0218e008_inline(), 0);
         }
     }
@@ -474,23 +474,23 @@ BOOL WBen::AdvanceRotateBack(s32 a) {
         switch (mFacing) {
             case 0:
             case 1:
-                mBounds.SetLocalBoundsFromInts(-0x8000, 0x2a000, 0x8000, 0, 0);
+                mBounds.SetLocalBoundsFromInts(-0x8000, 0x2a000, 0x8000, 0, NULL);
                 break;
             case 2:
             case 3:
-                mBounds.SetLocalBoundsFromInts(-0x8000, 0, 0x8000, -0x28000, 0);
+                mBounds.SetLocalBoundsFromInts(-0x8000, 0, 0x8000, -0x28000, NULL);
                 break;
             case 4:
-                mBounds.SetLocalBoundsFromInts(0, 0x8000, 0x2a000, 0x2000, 0);
+                mBounds.SetLocalBoundsFromInts(0, 0x8000, 0x2a000, 0x2000, NULL);
                 break;
             case 5:
-                mBounds.SetLocalBoundsFromInts(0, 0x8000, 0x2a000, -0x8000, 0);
+                mBounds.SetLocalBoundsFromInts(0, 0x8000, 0x2a000, -0x8000, NULL);
                 break;
             case 6:
-                mBounds.SetLocalBoundsFromInts(-0x2a000, 0x8000, 0, 0x2000, 0);
+                mBounds.SetLocalBoundsFromInts(-0x2a000, 0x8000, 0, 0x2000, NULL);
                 break;
             case 7:
-                mBounds.SetLocalBoundsFromInts(-0x2a000, 0x8000, 0, -0x8000, 0);
+                mBounds.SetLocalBoundsFromInts(-0x2a000, 0x8000, 0, -0x8000, NULL);
                 break;
         }
         mCurrentFuncStep = mCurrentFuncStep + 1;
@@ -571,8 +571,8 @@ BOOL WBen::AdvanceNormalState() {
 }
 
 s32 WBen::DrawObject() {
-    Vector v1 = mPos;
-    WriteTranslationMatrix(&gScratchMatrix, v1.x, v1.y, v1.z);
+    Vector pos = mPos;
+    WriteTranslationMatrix(&gScratchMatrix, pos.x, pos.y, pos.z);
     ConcatRotationsYXZ(&gScratchMatrix, mRotation.mAngleX, mRotation.mAngleY, mRotation.mAngleZ);
     mModels[mModelIndex].mDrawMatrix = gScratchMatrix;
     mModels[mModelIndex].DrawWithScale(&mScale);
@@ -596,7 +596,7 @@ s32 WBen::TryInitOnCreate() {
         case 0:
             mBounds.InitWithBounds(this, -0x8000, 0x2a000, 0x8000, 0, ResolveWBenTopContact,
                                    (BoundsContactFn) func_ov117_0218dd34, (BoundsContactFn) ResolveWBenSideContact, 0,
-                                   0, 0);
+                                   0, NULL);
             mRotation.mAngleZ = 0;
             mModelIndex = mFacing & 1;
             break;
@@ -605,14 +605,14 @@ s32 WBen::TryInitOnCreate() {
             mPos.y = mPos.y + 0x1000;
             mBounds.InitWithBounds(this, -0x8000, 0, 0x8000, -0x28000, ResolveWBenTopContact,
                                    (BoundsContactFn) func_ov117_0218dd34, (BoundsContactFn) ResolveWBenSideContact, 0,
-                                   0, 0);
+                                   0, NULL);
             mRotation.mAngleZ = -0x8000;
             mModelIndex = (mFacing & 1) ^ 1;
             break;
         case 4:
             mBounds.InitWithBounds(this, 0, 0x8000, 0x2a000, 0x2000, ResolveWBenTopContact,
                                    (BoundsContactFn) func_ov117_0218dd34, (BoundsContactFn) ResolveWBenSideContact, 0,
-                                   0, 0);
+                                   0, NULL);
             mRotation.mAngleZ = -0x4000;
             mModelIndex = (mFacing & 1) ^ 1;
             break;
@@ -620,7 +620,7 @@ s32 WBen::TryInitOnCreate() {
             mPos.y = mPos.y + 0x1000;
             mBounds.InitWithBounds(this, 0, 0x8000, 0x2a000, -0x8000, ResolveWBenTopContact,
                                    (BoundsContactFn) func_ov117_0218dd34, (BoundsContactFn) ResolveWBenSideContact, 0,
-                                   0, 0);
+                                   0, NULL);
             mBounds.mOptionFlags = BOUNDS_OPTION_FLAG_NO_TOP_CONTACT_FLAGS;
             mRotation.mAngleZ = -0x4000;
             mModelIndex = (mFacing & 1) ^ 1;
@@ -629,7 +629,7 @@ s32 WBen::TryInitOnCreate() {
             mPos.x = mPos.x - 0x1000;
             mBounds.InitWithBounds(this, -0x2a000, 0x8000, 0, 0x2000, ResolveWBenTopContact,
                                    (BoundsContactFn) func_ov117_0218dd34, (BoundsContactFn) ResolveWBenSideContact, 0,
-                                   0, 0);
+                                   0, NULL);
             mRotation.mAngleZ = 0x4000;
             mModelIndex = mFacing & 1;
             break;
@@ -637,7 +637,7 @@ s32 WBen::TryInitOnCreate() {
             mPos.y = mPos.y + 0x2000;
             mBounds.InitWithBounds(this, -0x2a000, 0x8000, 0, -0x8000, ResolveWBenTopContact,
                                    (BoundsContactFn) func_ov117_0218dd34, (BoundsContactFn) ResolveWBenSideContact, 0,
-                                   0, 0);
+                                   0, NULL);
             mBounds.mOptionFlags = BOUNDS_OPTION_FLAG_NO_TOP_CONTACT_FLAGS;
             mRotation.mAngleZ = 0x4000;
             mModelIndex = mFacing & 1;

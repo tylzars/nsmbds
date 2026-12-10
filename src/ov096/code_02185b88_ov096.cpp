@@ -43,19 +43,19 @@ inline AngleLine::~AngleLine() {}
 
 inline UnkStruct_021256bc::~UnkStruct_021256bc() {}
 
-BOOL Kuruma4::IsTileBitSetAtPos(PlaneVector *a) {
-    return (GetTileValueAtFixedPos(a->mX, a->mY) & 0x10000) != 0;
+BOOL Kuruma4::IsTileBitSetAtPos(PlaneVector *pos) {
+    return (GetTileValueAtFixedPos(pos->mX, pos->mY) & 0x10000) != 0;
 }
 
 void Kuruma4::InitLines() {
     Kuruma4Line *entry = mLines;
     Kuruma4Line *entriesEnd = mLines + 4;
     do {
-        entry->mLine.SetupFromArgs(this, 0, 0, 0x8000, 0x14000, -0x14000, 0, 0, 0);
-        s32 v3 = mPos.y;
-        s32 v4 = mPos.x;
-        entry->mPos.mX = v4;
-        entry->mPos.mY = v3;
+        entry->mLine.SetupFromArgs(this, 0, 0, 0x8000, 0x14000, -0x14000, 0, 0, NULL);
+        s32 posY = mPos.y;
+        s32 posX = mPos.x;
+        entry->mPos.mX = posX;
+        entry->mPos.mY = posY;
         entry->mPrevPos.mX = entry->mPos.mX;
         entry->mPrevPos.mY = entry->mPos.mY;
         entry->mAngle = 0;
@@ -82,20 +82,20 @@ void Kuruma4::UpdateLinePointsFromOwner() {
 }
 
 void Kuruma4::DrawAtEachRoundedPosition() {
-    Kuruma4Line *v1 = mLines;
-    Kuruma4Line *v4 = mLines + 4;
+    Kuruma4Line *entry = mLines;
+    Kuruma4Line *entriesEnd = mLines + 4;
     do {
-        Vector v2;
-        v2.x = v1->mPos.mX;
-        v2.y = v1->mPos.mY;
-        v2.z = mPos.z;
-        v2.x = v2.x & -0x1000;
-        v2.y = v2.y & -0x1000;
+        Vector roundedPos;
+        roundedPos.x = entry->mPos.mX;
+        roundedPos.y = entry->mPos.mY;
+        roundedPos.z = mPos.z;
+        roundedPos.x = roundedPos.x & -0x1000;
+        roundedPos.y = roundedPos.y & -0x1000;
         G3_LoadMtx43(&gViewMatrix);
         static Vector v3(-0x10000, 0x8000, 0);
-        mKurumaLiftNsbtx.DrawQuadsOfLength(&v2, &v3, 0x20000, 0);
-        v1++;
-    } while (v1 < v4);
+        mKurumaLiftNsbtx.DrawQuadsOfLength(&roundedPos, &v3, 0x20000, 0);
+        entry++;
+    } while (entry < entriesEnd);
 }
 
 void Kuruma4::UpdateLineOffsetsAndPositions() {
@@ -127,14 +127,14 @@ void Kuruma4::SetPrevPositions() {
     } while (entry < entriesEnd);
 }
 
-BOOL Kuruma4::TryGetRiderLineAngle(s16 *a) {
+BOOL Kuruma4::TryGetRiderLineAngle(s16 *angleOut) {
     Kuruma4Line *entry = mLines;
     Kuruma4Line *entriesEnd = mLines + 4;
     do {
         LineAttachment *attachment = entry->mLine.mFirstRider;
-        while (attachment != 0) {
+        while (attachment != NULL) {
             if (attachment->mOwner->mGroup == 1) {
-                *a = entry->mAngle;
+                *angleOut = entry->mAngle;
                 return TRUE;
             }
             attachment = attachment->mNextObject;
@@ -145,44 +145,44 @@ BOOL Kuruma4::TryGetRiderLineAngle(s16 *a) {
 }
 
 BOOL Kuruma4::IsAnyLineSideOnTileBit() {
-    Kuruma4Line *v1 = mLines;
-    Kuruma4Line *v2 = mLines + 4;
+    Kuruma4Line *entry = mLines;
+    Kuruma4Line *entriesEnd = mLines + 4;
     do {
-        PlaneVector v3;
-        v3.mX = v1->mPos.mX;
-        v3.mY = v1->mPos.mY;
-        v3.mX = v3.mX - 0x10000;
-        if (IsTileBitSetAtPos(&v3) != 0) {
+        PlaneVector probePos;
+        probePos.mX = entry->mPos.mX;
+        probePos.mY = entry->mPos.mY;
+        probePos.mX = probePos.mX - 0x10000;
+        if (IsTileBitSetAtPos(&probePos) != 0) {
             return TRUE;
         }
-        v3.mX = v3.mX + 0x20000;
-        if (IsTileBitSetAtPos(&v3) != 0) {
+        probePos.mX = probePos.mX + 0x20000;
+        if (IsTileBitSetAtPos(&probePos) != 0) {
             return TRUE;
         }
-        v1++;
-    } while (v1 < v2);
+        entry++;
+    } while (entry < entriesEnd);
     return FALSE;
 }
 
 void Kuruma4::func_ov096_02186690() {
-    Kuruma4Line *v1 = mLines;
-    Kuruma4Line *v2 = mLines + 4;
+    Kuruma4Line *entry = mLines;
+    Kuruma4Line *entriesEnd = mLines + 4;
     do {
-        s32 v5 = mPos.z;
-        Vector v3(v1->mPos.mX, v1->mPos.mY - 0x8000, v5);
-        Vector v4(v1->mPrevPos.mX, v1->mPrevPos.mY - 0x8000, v5);
-        AddCrossingRippleAndEmitters(v3, &v4, 1, 1);
-        v1++;
-    } while (v1 < v2);
+        s32 posZ = mPos.z;
+        Vector currentPos(entry->mPos.mX, entry->mPos.mY - 0x8000, posZ);
+        Vector prevPos(entry->mPrevPos.mX, entry->mPrevPos.mY - 0x8000, posZ);
+        AddCrossingRippleAndEmitters(currentPos, &prevPos, 1, 1);
+        entry++;
+    } while (entry < entriesEnd);
 }
 
 void Kuruma4::func_ov096_02186654() {
-    Kuruma4Line *v1 = mLines;
-    Kuruma4Line *v2 = mLines + 4;
+    Kuruma4Line *entry = mLines;
+    Kuruma4Line *entriesEnd = mLines + 4;
     do {
-        v1->mLine.RemoveFromList();
-        v1++;
-    } while (v1 < v2);
+        entry->mLine.RemoveFromList();
+        entry++;
+    } while (entry < entriesEnd);
 }
 
 void Kuruma4::AddLinesToList() {
@@ -200,9 +200,9 @@ void Kuruma4::FlushBufferAndDrawWithModel() {
     NNS_G3dGeFlushBuffer();
     DrawAtEachRoundedPosition();
     {
-        Vector v1 = mPos;
-        v1.z = v1.z - 0x400;
-        WriteTranslationMatrix(&gScratchMatrix, v1.x, v1.y, v1.z);
+        Vector drawPos = mPos;
+        drawPos.z = drawPos.z - 0x400;
+        WriteTranslationMatrix(&gScratchMatrix, drawPos.x, drawPos.y, drawPos.z);
     }
     ConcatRotationMatrixZ(&gScratchMatrix, mAngle);
     mKuruma4Nsbmd.mDrawMatrix = gScratchMatrix;
@@ -309,8 +309,8 @@ BOOL Kuruma4::AdvanceShownState(s32 a) {
         mAnglePerCall = 0;
         if (mIsFollowingTiles != 0) {
             {
-                PlaneVector v2(mPos.x, mPos.y);
-                mTileFollower.InitAtPosWithSpeed(&v2, 0, 1);
+                PlaneVector startPos(mPos.x, mPos.y);
+                mTileFollower.InitAtPosWithSpeed(&startPos, 0, 1);
             }
             mTileFollower.StartOnLeftTileOrFall();
         }
@@ -320,9 +320,9 @@ BOOL Kuruma4::AdvanceShownState(s32 a) {
         if (mFlagGated != 0 && (gFlags & mFlagMask) == 0) {
             SetCurrentFunc(&Kuruma4::AdvanceHiddenState, 0);
         } else {
-            Vector v3 = mPos;
-            s16 v4 = mAngle;
-            u8 v5 = mIsFollowingTiles;
+            Vector prevPos = mPos;
+            s16 prevAngle = mAngle;
+            u8 isFollowingTiles = mIsFollowingTiles;
             UpdateAnglePerCallFromRider();
             if (mAnglePerCall < -0x100) {
                 mAnglePerCall = -0x100;
@@ -330,27 +330,27 @@ BOOL Kuruma4::AdvanceShownState(s32 a) {
                 mAnglePerCall = 0x100;
             }
             mAngle = mAngle + mAnglePerCall;
-            s32 v6 = -mAnglePerCall << 3;
-            if (v5 == 0) {
-                mPos.x = mPos.x + v6;
+            s32 speed = -mAnglePerCall << 3;
+            if (isFollowingTiles == 0) {
+                mPos.x = mPos.x + speed;
             } else {
-                mTileFollower.SetSpeedWithDirection(v6);
+                mTileFollower.SetSpeedWithDirection(speed);
                 mTileFollower.AdvanceUnlessStopped();
-                PlaneVector v7 = mTileFollower.GetPos();
-                mPos.x = v7.mX;
-                mPos.y = v7.mY;
+                PlaneVector followerPos = mTileFollower.GetPos();
+                mPos.x = followerPos.mX;
+                mPos.y = followerPos.mY;
             }
             UpdateLineOffsetsAndPositions();
             if (IsAnyLineSideOnTileBit() != 0) {
-                mAngle = v4;
+                mAngle = prevAngle;
                 mAnglePerCall = 0;
-                mPos.x = v3.x;
-                mPos.y = v3.y;
-                mPos.z = v3.z;
+                mPos.x = prevPos.x;
+                mPos.y = prevPos.y;
+                mPos.z = prevPos.z;
                 UpdateLineOffsetsAndPositions();
-                if (v5 != 0) {
-                    PlaneVector v8(v3.x, v3.y);
-                    mTileFollower.SetPos(&v8);
+                if (isFollowingTiles != 0) {
+                    PlaneVector restorePos(prevPos.x, prevPos.y);
+                    mTileFollower.SetPos(&restorePos);
                 }
             }
             func_ov096_02186690();
@@ -376,12 +376,12 @@ s32 Kuruma4::TryInitOnCreate() {
     InitLines();
     UpdateLineOffsetsAndPositions();
     SetPrevPositions();
-    u32 v1 = mUnk_08;
-    mIsFollowingTiles = (v1 & 0x100000) >> 20;
+    u32 params = mUnk_08;
+    mIsFollowingTiles = (params & 0x100000) >> 20;
     mCurrentFunc = 0;
-    u32 v2 = v1 & 0x10000000;
-    mFlagGated = v2;
-    if (v2 != 0) {
+    u32 gateBit = params & 0x10000000;
+    mFlagGated = gateBit;
+    if (gateBit != 0) {
         SetCurrentFunc(&Kuruma4::AdvanceHiddenState, 0);
     } else {
         SetCurrentFunc(&Kuruma4::AdvanceShownState, 0);
