@@ -94,7 +94,7 @@ BOOL UnkStruct_02148b1c::SetCurrentFunc(Unk02148b1cFn newFunc, s32 funcArgument)
     return TRUE;
 }
 
-BOOL UnkStruct_02148b1c::AdvanceTiltBonesUntilPlayerNear(s32 a) {
+BOOL UnkStruct_02148b1c::AdvanceTiltBonesUntilPlayerNear(s32 funcArgument) {
     s16 step = mCurrentFuncStep;
     if (step == 0) {
         mPotModel.StartAnimation(1, 0x40000000, 0x800, 0);
@@ -177,7 +177,7 @@ BOOL UnkStruct_02148b1c::AdvanceTiltBonesUntilPlayerNear(s32 a) {
     return TRUE;
 }
 
-BOOL UnkStruct_02148b1c::AdvanceAnimationBeforeFlyBones(s32 a) {
+BOOL UnkStruct_02148b1c::AdvanceAnimationBeforeFlyBones(s32 funcArgument) {
     s16 step = mCurrentFuncStep;
     if (step == 0) {
         mKoopaJrModel.StartAnimation(0, 0x40000000, 0x800, 0);
@@ -200,7 +200,7 @@ BOOL UnkStruct_02148b1c::AdvanceAnimationBeforeFlyBones(s32 a) {
 
 const u8 gBoneModelIndex[8] = {2, 0, 4, 0, 1, 3, 1, 0};
 
-BOOL UnkStruct_02148b1c::AdvanceFlyBones(s32 a) {
+BOOL UnkStruct_02148b1c::AdvanceFlyBones(s32 funcArgument) {
     s16 step = mCurrentFuncStep;
     if (step == 0) {
         mKoopaJrModel.StartAnimation(1, 0x40000000, 0x800, 0);
@@ -253,7 +253,7 @@ BOOL UnkStruct_02148b1c::AdvanceFlyBones(s32 a) {
     return TRUE;
 }
 
-BOOL UnkStruct_02148b1c::AdvanceRotateToFirstAngle(s32 a) {
+BOOL UnkStruct_02148b1c::AdvanceRotateToFirstAngle(s32 funcArgument) {
     s16 step = mCurrentFuncStep;
     if (step == 0) {
         mStateCounter = 0;
@@ -272,7 +272,7 @@ BOOL UnkStruct_02148b1c::AdvanceRotateToFirstAngle(s32 a) {
     return TRUE;
 }
 
-BOOL UnkStruct_02148b1c::AdvancePotSequence(s32 a) {
+BOOL UnkStruct_02148b1c::AdvancePotSequence(s32 funcArgument) {
     s16 step = mCurrentFuncStep;
     if (step == 0) {
         mPotModel.StartAnimation(0, 0x40000000, 0x800, 0);
@@ -355,7 +355,7 @@ BOOL UnkStruct_02148b1c::AdvancePotSequence(s32 a) {
     return TRUE;
 }
 
-BOOL UnkStruct_02148b1c::AdvanceAnimationBeforeSecondAngle(s32 a) {
+BOOL UnkStruct_02148b1c::AdvanceAnimationBeforeSecondAngle(s32 funcArgument) {
     s16 step = mCurrentFuncStep;
     if (step == 0) {
         mKoopaJrModel.StartAnimation(2, 0x40000000, 0x800, 0);
@@ -369,7 +369,7 @@ BOOL UnkStruct_02148b1c::AdvanceAnimationBeforeSecondAngle(s32 a) {
     return TRUE;
 }
 
-BOOL UnkStruct_02148b1c::AdvanceRotateToSecondAngle(s32 a) {
+BOOL UnkStruct_02148b1c::AdvanceRotateToSecondAngle(s32 funcArgument) {
     s16 step = mCurrentFuncStep;
     if (step == 0) {
         mKoopaJrModel.StartAnimation(3, 0, 0x800, 0);
@@ -386,7 +386,7 @@ BOOL UnkStruct_02148b1c::AdvanceRotateToSecondAngle(s32 a) {
 
 const u8 gTiltCounts[4] = {0xb, 7, 0xb, 0};
 
-BOOL UnkStruct_02148b1c::AdvanceUntilSignaled(s32 a) {
+BOOL UnkStruct_02148b1c::AdvanceUntilSignaled(s32 funcArgument) {
     s16 step = mCurrentFuncStep;
     if (step == 0) {
         mKoopaJrModel.StartAnimation(4, 0x40000000, 0x800, 0);
@@ -413,7 +413,7 @@ BOOL UnkStruct_02148b1c::AdvanceUntilSignaled(s32 a) {
 
 const s32 gBoneFrameCounts[8] = {0x3c, 0x32, 0x28, 0x34, 0x26, 0x2d, 0x2a, 0x30};
 
-BOOL UnkStruct_02148b1c::AdvanceCreateKoopaJr(s32 a) {
+BOOL UnkStruct_02148b1c::AdvanceCreateKoopaJr(s32 funcArgument) {
     s16 step = mCurrentFuncStep;
     if (step == 0) {
         mCurrentFuncStep = step + 1;

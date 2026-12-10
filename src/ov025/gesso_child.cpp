@@ -142,7 +142,7 @@ s32 GessoChild::Release() {
     return TRUE;
 }
 
-void GessoChild::StartDefeatedFlight(s32 a, s32 b, s32 c, u8 d) {
+void GessoChild::StartDefeatedFlight(s32 horizontalVelocity, s32 verticalVelocity, s32 verticalAcceleration, u8 d) {
     mDefeated = 1;
     RequestEndAndAdjustEntry(mDefeated);
 }

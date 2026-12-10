@@ -102,7 +102,7 @@ BOOL ThunderJugem::StartHurtOrDefeat() {
     return isDefeated;
 }
 
-void ThunderJugem::ResolveEnemyContact(Collider *a, ReactiveObject *reactiveObject) {}
+void ThunderJugem::ResolveEnemyContact(Collider *collider, ReactiveObject *reactiveObject) {}
 
 void ThunderJugem::ResolveContactWithPlayer(Collider *collider, ReactiveObject *reactiveObject) {
     s8 power = ((SlotPlayer *) reactiveObject)->mPower;

@@ -114,7 +114,7 @@ BOOL LineAttachment::TryAttachToFoundLine() {
             mLine = foundLine;
             mNextObject = mLine->mFirstRider;
             mLine->mFirstRider = this;
-            return 1;
+            return TRUE;
         }
     }
     return FALSE;
@@ -305,7 +305,7 @@ BOOL LineAttachment::TrySnapToSlopedLine(PointLine *line, BOOL topResult, u32 li
             return TRUE;
         }
     }
-    return 0;
+    return FALSE;
 }
 
 BOOL LineAttachment::TrySnapToRotatedLine(PointLine *line, BOOL topResult, u32 lineFlags, BOOL wrapOffset,
@@ -328,7 +328,7 @@ BOOL LineAttachment::TrySnapToRotatedLine(PointLine *line, BOOL topResult, u32 l
     if (lineBits & 0x200) {
         isPlayerGroup = mOwner->mGroup == 1;
         if (isPlayerGroup == 0) {
-            return 0;
+            return FALSE;
         }
     }
     Vector wrappedPosition = *position;
@@ -442,7 +442,7 @@ LineAttachmentSnapFn gHandler;
 
 inline Vector::Vector() {}
 
-BOOL LineAttachment::TrySnapToThreePartLine(ThreePartLine *line, s32 topResult, s32 lineFlags, s32 d) {
+BOOL LineAttachment::TrySnapToThreePartLine(ThreePartLine *line, s32 topResult, s32 lineFlags, s32 wrapOffset) {
     if (lineFlags & 2) {
         return FALSE;
     }
@@ -498,7 +498,7 @@ static inline BOOL func_0201c39c_inline(u8 group) {
     return group == 1;
 }
 
-BOOL LineAttachment::TrySnapToCircleUpperHalf(CircleLine *line, s32 b, s32 c, s32 d) {
+BOOL LineAttachment::TrySnapToCircleUpperHalf(CircleLine *line, s32 topResult, s32 lineFlags, s32 wrapOffset) {
     Vector *position = mPosition;
     u16 lineBits = line->mLineFlags;
     s32 distanceFromCenter;
@@ -581,7 +581,7 @@ BOOL LineAttachment::TrySnapToCircleUpperHalf(CircleLine *line, s32 b, s32 c, s3
     return FALSE;
 }
 
-BOOL LineAttachment::TrySnapToCircleLowerHalf(CircleLine *line, s32 b, s32 c, s32 d) {
+BOOL LineAttachment::TrySnapToCircleLowerHalf(CircleLine *line, s32 topResult, s32 lineFlags, s32 wrapOffset) {
     Vector *position = mPosition;
     u16 lineBits = line->mLineFlags;
     s32 distanceFromCenter;
@@ -663,7 +663,7 @@ BOOL LineAttachment::TrySnapToCircleLowerHalf(CircleLine *line, s32 b, s32 c, s3
     return FALSE;
 }
 
-BOOL LineAttachment::TrySnapToFlatLineWithBounds(PointLine *line, s32 topResult, s32 c, s32 wrapOffset) {
+BOOL LineAttachment::TrySnapToFlatLineWithBounds(PointLine *line, s32 topResult, s32 lineFlags, s32 wrapOffset) {
     Vector bounds;
     Vector *position;
     s32 lineHeight;

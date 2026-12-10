@@ -264,7 +264,7 @@ BOOL Projectile::SetCurrentFunc(Unk020e3c0cFn func, s32 argument) {
     return TRUE;
 }
 
-BOOL Projectile::AdvanceSlotKind(s32 a) {
+BOOL Projectile::AdvanceSlotKind(s32 funcArgument) {
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (mCurrentFuncStep != -1) {
@@ -479,7 +479,7 @@ void Projectile::SetupDiagonal() {
     SetCurrentFunc(&Projectile::AdvanceDiagonal, 0);
 }
 
-BOOL Projectile::AdvanceDiagonal(s32 a) {
+BOOL Projectile::AdvanceDiagonal(s32 funcArgument) {
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (mCurrentFuncStep != -1) {
@@ -542,7 +542,7 @@ extern "C" const s32 gKindThreeSlopeVelocityYs[5][2] = {
 extern "C" const s32 gSlopeVelocityYs[5][2] = {
     {0x4000, 0x4000}, {0x5c00, 0x3000}, {0x5c00, 0x3000}, {0x7800, 0x2000}, {0xa400, 0x1000}};
 
-BOOL Projectile::AdvanceKindThree(s32 a) {
+BOOL Projectile::AdvanceKindThree(s32 funcArgument) {
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (mCurrentFuncStep != -1) {

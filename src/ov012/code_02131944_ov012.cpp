@@ -100,7 +100,7 @@ void SFlag::AdvanceCurrentFuncOrDefault(s32 funcArgument) {
     (this->*mCurrentFunc)(funcArgument);
 }
 
-BOOL SFlag::func_ov012_02131944(s32 a) {
+BOOL SFlag::func_ov012_02131944(s32 funcArgument) {
     s32 step;
     step = mCurrentFuncStep;
     if (step != -1) {

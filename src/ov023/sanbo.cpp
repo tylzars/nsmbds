@@ -93,7 +93,7 @@ void Sanbo::AdvanceCurrentFuncOrDefault(s32 funcArgument) {
     (this->*mCurrentFunc)(funcArgument);
 }
 
-BOOL Sanbo::AdvanceMoveSwayAndFall(s32 a) {
+BOOL Sanbo::AdvanceMoveSwayAndFall(s32 funcArgument) {
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (mCurrentFuncStep != -1) {

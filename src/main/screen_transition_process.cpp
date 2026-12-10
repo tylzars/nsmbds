@@ -97,7 +97,7 @@ BOOL ScreenTransitionProcess::TryPassDeleteGate() {
         return FALSE;
     }
     gScreenTransitionHolder.mScreenTransition.mMode = SCREEN_TRANSITION_MODE_BRIGHTNESS_BLEND;
-    return 1;
+    return TRUE;
 }
 
 void ScreenTransitionProcess::ProcessDeleteResult(s32 deleteResult) {

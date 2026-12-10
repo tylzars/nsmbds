@@ -87,7 +87,7 @@ void Bakubaku::UpdateScalePulse() {
     }
 }
 
-void Bakubaku::ResolveContactWithPlayer(Collider *a, ReactiveObject *otherObject) {
+void Bakubaku::ResolveContactWithPlayer(Collider *collider, ReactiveObject *otherObject) {
     if (mIsPlayerContactIgnored != 0) {
         return;
     }

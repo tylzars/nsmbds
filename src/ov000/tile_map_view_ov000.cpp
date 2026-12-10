@@ -2118,7 +2118,7 @@ void TileMapView::StartScrollCatchUpAndClearOffsets(s32 slotIndex) {
     mKeyScrollOffset[slotIndex] = 0;
 }
 
-void TileMapView::AdvanceToNextPathPoint(Vector *a, s32 slot) {
+void TileMapView::AdvanceToNextPathPoint(Vector *position, s32 slot) {
     u8 *pointIndexPtr;
     PathPoint *nextPoint;
     PathPoint *currentPoint;
@@ -2253,7 +2253,7 @@ void TileMapView::StartPathScroll(u32 pathCode, u16 rectId) {
     }
 }
 
-void TileMapView::AdvanceToNextPathPointIfReached(Vector *a, s32 slot) {
+void TileMapView::AdvanceToNextPathPointIfReached(Vector *position, s32 slot) {
     switch (mPathScroll[slot].mAxisMode) {
         default:
         case PATH_SCROLL_AXIS_MODE_BOTH:
@@ -2263,19 +2263,19 @@ void TileMapView::AdvanceToNextPathPointIfReached(Vector *a, s32 slot) {
             if (IsPathPointReachedVertically(slot) != 1) {
                 return;
             }
-            AdvanceToNextPathPoint(a, slot);
+            AdvanceToNextPathPoint(position, slot);
             break;
         case PATH_SCROLL_AXIS_MODE_HORIZONTAL:
             if (IsPathPointReachedHorizontally(slot) != 1) {
                 return;
             }
-            AdvanceToNextPathPoint(a, slot);
+            AdvanceToNextPathPoint(position, slot);
             break;
         case PATH_SCROLL_AXIS_MODE_VERTICAL:
             if (IsPathPointReachedVertically(slot) != 1) {
                 return;
             }
-            AdvanceToNextPathPoint(a, slot);
+            AdvanceToNextPathPoint(position, slot);
             break;
     }
 }

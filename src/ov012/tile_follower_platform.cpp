@@ -86,7 +86,7 @@ void TileFollowerPlatform::StartTileFollower() {
     mTileFollower.StartOnLeftTileOrFall();
 }
 
-BOOL TileFollowerPlatform::AdvanceHiddenState(s32 a) {
+BOOL TileFollowerPlatform::AdvanceHiddenState(s32 funcArgument) {
     s32 funcStep = mCurrentFuncStep;
     if (funcStep == 0) {
         mCurrentFuncStep = funcStep + 1;
@@ -108,7 +108,7 @@ BOOL TileFollowerPlatform::AdvanceHiddenState(s32 a) {
     return TRUE;
 }
 
-BOOL TileFollowerPlatform::AdvanceUntilRiddenThenFollow(s32 a) {
+BOOL TileFollowerPlatform::AdvanceUntilRiddenThenFollow(s32 funcArgument) {
     s32 funcStep = mCurrentFuncStep;
     if (funcStep == 0) {
         mCurrentFuncStep = funcStep + 1;
@@ -125,7 +125,7 @@ BOOL TileFollowerPlatform::AdvanceUntilRiddenThenFollow(s32 a) {
     return TRUE;
 }
 
-BOOL TileFollowerPlatform::AdvanceFollowTiles(s32 a) {
+BOOL TileFollowerPlatform::AdvanceFollowTiles(s32 funcArgument) {
     s32 funcStep = mCurrentFuncStep;
     if (funcStep == 0) {
         mCurrentFuncStep = funcStep + 1;

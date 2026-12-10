@@ -49,7 +49,7 @@ void Donketu::AdvanceCurrentFuncOrDefault() {
     (this->*(*mCurrentFuncEntry))();
 }
 
-void Donketu::ResolveEnemyContact(Collider *d, ReactiveObject *e) {
+void Donketu::ResolveEnemyContact(Collider *collider, ReactiveObject *reactiveObject) {
     s32 halfOverlapColumn = mCollider.mHalfOverlapColumns[4];
     u8 facing = mFacing;
     if (!(facing == 1 && halfOverlapColumn > 0)) {

@@ -30,7 +30,7 @@ void ThunderJugemLightning::AdvanceCurrentFunc(s32 funcArgument) {
     (this->*mCurrentFunc)(funcArgument);
 }
 
-BOOL ThunderJugemLightning::AdvanceStrike(s32 a) {
+BOOL ThunderJugemLightning::AdvanceStrike(s32 funcArgument) {
     if (mCurrentFuncStep == 0) {
         mAlwaysInView = 1;
         mCollider.SetupCollider(this, &data_ov017_02133964, 0);

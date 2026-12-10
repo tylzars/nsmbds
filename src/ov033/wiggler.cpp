@@ -746,7 +746,7 @@ void Wiggler::ResolveContactWithPlayer(Collider *collider, ReactiveObject *other
     }
 }
 
-void Wiggler::ResolveEnemyContact(Collider *collider, ReactiveObject *b) {
+void Wiggler::ResolveEnemyContact(Collider *collider, ReactiveObject *other) {
     s32 otherSpeed = collider->mHalfOverlapColumns[4];
     if (!func_ov033_02142714_inline(&mCurrentFunc, MoveAlongGroundFromResolveEnemyContact()) &&
         !func_ov033_02142714_inline(&mCurrentFunc, ReverseFromResolveEnemyContactCheck())) {

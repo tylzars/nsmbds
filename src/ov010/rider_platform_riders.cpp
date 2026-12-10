@@ -66,7 +66,7 @@ void RiderPlatform::UpdateRiders() {
     }
 }
 
-s32 RiderPlatform::AdvanceLineAndRiders(s32 a) {
+s32 RiderPlatform::AdvanceLineAndRiders(s32 funcArgument) {
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep++;
         mDrawFunc = &RiderPlatform::FlushAndDraw;

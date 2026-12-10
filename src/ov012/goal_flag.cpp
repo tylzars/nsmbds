@@ -48,7 +48,7 @@ void Collider::FlagTopContactOnGoalFlag(Collider *ownerCollider, Collider *other
     }
 }
 
-void Collider::StopPlayerAtGoalFlag(Collider *a, Collider *otherCollider) {
+void Collider::StopPlayerAtGoalFlag(Collider *ownerCollider, Collider *otherCollider) {
     SlotPlayer *player = (SlotPlayer *) otherCollider->mOwner;
     if (func_ov012_0212fcac_inline(player->mPower, SLOT_PLAYER_STATE_POWER_GIANT)) {
         return;

@@ -739,7 +739,7 @@ BOOL BossPackun::SetCurrentFunc(BossPackunFn newFunc, s32 funcArgument) {
     return TRUE;
 }
 
-BOOL BossPackun::AdvanceUntilBitSet(s32 a) {
+BOOL BossPackun::AdvanceUntilBitSet(s32 funcArgument) {
     if (mCurrentFuncStep == 0) {
         mAnimationIndex = 7;
         mModelAndAnimation.StartAnimationBlend(7, 0, 0, 0x800, 0);
@@ -781,7 +781,7 @@ BOOL BossPackun::AdvanceUntilBitSet(s32 a) {
     return TRUE;
 }
 
-BOOL BossPackun::AdvanceIntro(s32 a) {
+BOOL BossPackun::AdvanceIntro(s32 funcArgument) {
     if (mCurrentFuncStep == 0) {
         s32 zoneRect[4];
         mAnimationIndex = 8;
@@ -812,7 +812,7 @@ BOOL BossPackun::AdvanceIntro(s32 a) {
     return TRUE;
 }
 
-BOOL BossPackun::AdvanceIntroWithPrelude(s32 a) {
+BOOL BossPackun::AdvanceIntroWithPrelude(s32 funcArgument) {
     if (mCurrentFuncStep == 0) {
         s32 zoneRect[4];
         mAnimationIndex = 9;
@@ -1180,7 +1180,7 @@ BOOL BossPackun::AdvanceChaseThenLeap(s32 startKind) {
     return TRUE;
 }
 
-BOOL BossPackun::AdvanceSlamAndCreateEmitters(s32 a) {
+BOOL BossPackun::AdvanceSlamAndCreateEmitters(s32 funcArgument) {
     if (mCurrentFuncStep == 0) {
         mAnimationIndex = 10;
         mModelAndAnimation.StartAnimationBlend(10, 10, 0x40000000, 0x800, 0);
@@ -1224,7 +1224,7 @@ BOOL BossPackun::AdvanceSlamAndCreateEmitters(s32 a) {
     return TRUE;
 }
 
-BOOL BossPackun::AdvanceDamageableWithEmitter(s32 a) {
+BOOL BossPackun::AdvanceDamageableWithEmitter(s32 funcArgument) {
     if (mCurrentFuncStep == 0) {
         mSpeedPerCall = 0;
         mVelocity.x = 0;
@@ -1295,7 +1295,7 @@ BOOL BossPackun::AdvanceDamageableWithEmitter(s32 a) {
     return TRUE;
 }
 
-BOOL BossPackun::AdvanceAnimationThenResume(s32 a) {
+BOOL BossPackun::AdvanceAnimationThenResume(s32 funcArgument) {
     if (mCurrentFuncStep == 0) {
         mAnimationIndex = 2;
         mModelAndAnimation.StartAnimationBlend(2, 0, 0x40000000, 0x800, 0);
@@ -1316,7 +1316,7 @@ BOOL BossPackun::AdvanceAnimationThenResume(s32 a) {
     return TRUE;
 }
 
-BOOL BossPackun::AdvanceAnimationThenJumpOrChase(s32 a) {
+BOOL BossPackun::AdvanceAnimationThenJumpOrChase(s32 funcArgument) {
     if (mCurrentFuncStep == 0) {
         mAnimationIndex = 11;
         mModelAndAnimation.StartAnimationBlend(11, 10, 0x40000000, 0x800, 0);
@@ -1525,7 +1525,7 @@ BOOL BossPackun::AdvanceJumpAndLand(s32 startKind) {
     return TRUE;
 }
 
-BOOL BossPackun::AdvanceFallThenSlam(s32 a) {
+BOOL BossPackun::AdvanceFallThenSlam(s32 funcArgument) {
     if (mCurrentFuncStep == 0) {
         mDamageableKind = 2;
         mSpeedPerCall = 0;
@@ -1571,7 +1571,7 @@ BOOL BossPackun::AdvanceFallThenSlam(s32 a) {
     return TRUE;
 }
 
-BOOL BossPackun::AdvanceDefeatScaleUpThenDown(s32 a) {
+BOOL BossPackun::AdvanceDefeatScaleUpThenDown(s32 funcArgument) {
     if (mCurrentFuncStep == 0) {
         GetObjectBySlot(0)->mStompChainCount = 0;
         data_ov000_020ca298 = 0;
@@ -1611,7 +1611,7 @@ BOOL BossPackun::AdvanceDefeatScaleUpThenDown(s32 a) {
     return TRUE;
 }
 
-BOOL BossPackun::AdvanceDefeatFog(s32 a) {
+BOOL BossPackun::AdvanceDefeatFog(s32 funcArgument) {
     if (mCurrentFuncStep == 0) {
         GetObjectBySlot(0)->mStompChainCount = 0;
         data_ov000_020ca298 = 0;

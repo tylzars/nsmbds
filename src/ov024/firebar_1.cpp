@@ -43,7 +43,7 @@ void Firebar1::AdvanceCurrentFuncOrDefault() {
     (this->*(*mCurrentFuncEntry))();
 }
 
-void Firebar1::ResolveContactWithPlayer(Collider *a, ReactiveObject *reactiveObject) {
+void Firebar1::ResolveContactWithPlayer(Collider *collider, ReactiveObject *reactiveObject) {
     if (GetBlueShellSlideKind(reactiveObject) == 1) {
         return;
     }

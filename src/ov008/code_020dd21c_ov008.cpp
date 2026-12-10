@@ -9,50 +9,54 @@
 #include "code_0205a340.h"
 
 s32 LoadFilesAndSetMatTexParams(void) {
-    NNSG3dResMat *t = NULL;
+    NNSG3dResMat *materialTable = NULL;
     NNSG3dResMdlSet *modelSet;
     NNSG3dResMdl *model;
-    NNSG3dResMatData *x;
+    NNSG3dResMatData *material;
     NNSG3dResMat *a;
     u32 i;
     NNSG3dResDictEntryHeader *entryHeader;
     modelSet = NNS_G3dGetMdlSet((NNSG3dResFileHeader *) AcquireHeapFileInActiveSlots(0xc52c06dc, 1));
     model = PTR_AT(NNSG3dResMdl, modelSet,
                    PTR_AT(NNSG3dResDictEntryHeader, &modelSet->mDict, modelSet->mDict.mOfsEntry)->mUnk_04);
-    t = PTR_AT(NNSG3dResMat, model, model->mOfsMat);
-    x = PTR_AT(NNSG3dResMatData, t, PTR_AT(NNSG3dResDictEntryHeader, &t->mDict, t->mDict.mOfsEntry)->mUnk_04);
-    SetMatTexPlttBase(0, x->mTexPlttBase);
-    SetMatTexImageParam(0, x->mTexImageParam);
+    materialTable = PTR_AT(NNSG3dResMat, model, model->mOfsMat);
+    material = PTR_AT(NNSG3dResMatData, materialTable,
+                      PTR_AT(NNSG3dResDictEntryHeader, &materialTable->mDict, materialTable->mDict.mOfsEntry)->mUnk_04);
+    SetMatTexPlttBase(0, material->mTexPlttBase);
+    SetMatTexImageParam(0, material->mTexImageParam);
     entryHeader = PTR_AT(NNSG3dResDictEntryHeader, &modelSet->mDict, modelSet->mDict.mOfsEntry);
     model = PTR_AT(NNSG3dResMdl, modelSet, *PTR_AT(u32, entryHeader->mData, entryHeader->mSizeUnit * 1));
-    t = PTR_AT(NNSG3dResMat, model, model->mOfsMat);
-    x = PTR_AT(NNSG3dResMatData, t, PTR_AT(NNSG3dResDictEntryHeader, &t->mDict, t->mDict.mOfsEntry)->mUnk_04);
-    SetMatTexPlttBase(1, x->mTexPlttBase);
-    SetMatTexImageParam(1, x->mTexImageParam);
+    materialTable = PTR_AT(NNSG3dResMat, model, model->mOfsMat);
+    material = PTR_AT(NNSG3dResMatData, materialTable,
+                      PTR_AT(NNSG3dResDictEntryHeader, &materialTable->mDict, materialTable->mDict.mOfsEntry)->mUnk_04);
+    SetMatTexPlttBase(1, material->mTexPlttBase);
+    SetMatTexImageParam(1, material->mTexImageParam);
     modelSet = NNS_G3dGetMdlSet((NNSG3dResFileHeader *) AcquireHeapFileInActiveSlots(0xc52a06d9, 1));
     model = PTR_AT(NNSG3dResMdl, modelSet,
                    PTR_AT(NNSG3dResDictEntryHeader, &modelSet->mDict, modelSet->mDict.mOfsEntry)->mUnk_04);
     a = PTR_AT(NNSG3dResMat, model, model->mOfsMat);
-    t = a;
-    entryHeader = PTR_AT(NNSG3dResDictEntryHeader, &t->mDict, t->mDict.mOfsEntry);
-    x = PTR_AT(NNSG3dResMatData, t, *PTR_AT(u32, entryHeader->mData, entryHeader->mSizeUnit * 1));
-    SetMatTexPlttBase(2, x->mTexPlttBase);
-    for (i = 0; i < t->mDict.mNumEntry; i++) {
-        entryHeader = PTR_AT(NNSG3dResDictEntryHeader, &t->mDict, t->mDict.mOfsEntry);
-        x = PTR_AT(NNSG3dResMatData, t, *PTR_AT(u32, entryHeader->mData, entryHeader->mSizeUnit * i));
-        SetMatTexImageParam(i + 2, x->mTexImageParam);
+    materialTable = a;
+    entryHeader = PTR_AT(NNSG3dResDictEntryHeader, &materialTable->mDict, materialTable->mDict.mOfsEntry);
+    material = PTR_AT(NNSG3dResMatData, materialTable, *PTR_AT(u32, entryHeader->mData, entryHeader->mSizeUnit * 1));
+    SetMatTexPlttBase(2, material->mTexPlttBase);
+    for (i = 0; i < materialTable->mDict.mNumEntry; i++) {
+        entryHeader = PTR_AT(NNSG3dResDictEntryHeader, &materialTable->mDict, materialTable->mDict.mOfsEntry);
+        material =
+            PTR_AT(NNSG3dResMatData, materialTable, *PTR_AT(u32, entryHeader->mData, entryHeader->mSizeUnit * i));
+        SetMatTexImageParam(i + 2, material->mTexImageParam);
     }
 
     entryHeader = PTR_AT(NNSG3dResDictEntryHeader, &modelSet->mDict, modelSet->mDict.mOfsEntry);
     model = PTR_AT(NNSG3dResMdl, modelSet, *PTR_AT(u32, entryHeader->mData, entryHeader->mSizeUnit * 1));
-    t = PTR_AT(NNSG3dResMat, model, model->mOfsMat);
-    entryHeader = PTR_AT(NNSG3dResDictEntryHeader, &t->mDict, t->mDict.mOfsEntry);
-    x = PTR_AT(NNSG3dResMatData, t, *PTR_AT(u32, entryHeader->mData, entryHeader->mSizeUnit * 1));
-    SetMatTexPlttBase(3, x->mTexPlttBase);
-    for (i = 0; i < t->mDict.mNumEntry; i++) {
-        entryHeader = PTR_AT(NNSG3dResDictEntryHeader, &t->mDict, t->mDict.mOfsEntry);
-        x = PTR_AT(NNSG3dResMatData, t, *PTR_AT(u32, entryHeader->mData, entryHeader->mSizeUnit * i));
-        SetMatTexImageParam(i + 4, x->mTexImageParam);
+    materialTable = PTR_AT(NNSG3dResMat, model, model->mOfsMat);
+    entryHeader = PTR_AT(NNSG3dResDictEntryHeader, &materialTable->mDict, materialTable->mDict.mOfsEntry);
+    material = PTR_AT(NNSG3dResMatData, materialTable, *PTR_AT(u32, entryHeader->mData, entryHeader->mSizeUnit * 1));
+    SetMatTexPlttBase(3, material->mTexPlttBase);
+    for (i = 0; i < materialTable->mDict.mNumEntry; i++) {
+        entryHeader = PTR_AT(NNSG3dResDictEntryHeader, &materialTable->mDict, materialTable->mDict.mOfsEntry);
+        material =
+            PTR_AT(NNSG3dResMatData, materialTable, *PTR_AT(u32, entryHeader->mData, entryHeader->mSizeUnit * i));
+        SetMatTexImageParam(i + 4, material->mTexImageParam);
     }
 
     modelSet = NNS_G3dGetMdlSet((NNSG3dResFileHeader *) AcquireHeapFileInActiveSlots(0xc52b06da, 1));
@@ -61,121 +65,132 @@ s32 LoadFilesAndSetMatTexParams(void) {
     a = PTR_AT(NNSG3dResMat, model, model->mOfsMat);
     for (i = 0; i < a->mDict.mNumEntry; i++) {
         entryHeader = PTR_AT(NNSG3dResDictEntryHeader, &a->mDict, a->mDict.mOfsEntry);
-        x = PTR_AT(NNSG3dResMatData, a, *PTR_AT(u32, entryHeader->mData, entryHeader->mSizeUnit * i));
-        SetMatTexImageParam(i + 6, x->mTexImageParam);
+        material = PTR_AT(NNSG3dResMatData, a, *PTR_AT(u32, entryHeader->mData, entryHeader->mSizeUnit * i));
+        SetMatTexImageParam(i + 6, material->mTexImageParam);
     }
-    t = a;
+    materialTable = a;
 
     entryHeader = PTR_AT(NNSG3dResDictEntryHeader, &modelSet->mDict, modelSet->mDict.mOfsEntry);
     model = PTR_AT(NNSG3dResMdl, modelSet, *PTR_AT(u32, entryHeader->mData, entryHeader->mSizeUnit * 1));
-    t = PTR_AT(NNSG3dResMat, model, model->mOfsMat);
-    for (i = 0; i < t->mDict.mNumEntry; i++) {
-        entryHeader = PTR_AT(NNSG3dResDictEntryHeader, &t->mDict, t->mDict.mOfsEntry);
-        x = PTR_AT(NNSG3dResMatData, t, *PTR_AT(u32, entryHeader->mData, entryHeader->mSizeUnit * i));
-        SetMatTexImageParam(i + 8, x->mTexImageParam);
+    materialTable = PTR_AT(NNSG3dResMat, model, model->mOfsMat);
+    for (i = 0; i < materialTable->mDict.mNumEntry; i++) {
+        entryHeader = PTR_AT(NNSG3dResDictEntryHeader, &materialTable->mDict, materialTable->mDict.mOfsEntry);
+        material =
+            PTR_AT(NNSG3dResMatData, materialTable, *PTR_AT(u32, entryHeader->mData, entryHeader->mSizeUnit * i));
+        SetMatTexImageParam(i + 8, material->mTexImageParam);
     }
 
     modelSet = NNS_G3dGetMdlSet((NNSG3dResFileHeader *) AcquireHeapFileInActiveSlots(0xc52806d7, 1));
     model = PTR_AT(NNSG3dResMdl, modelSet,
                    PTR_AT(NNSG3dResDictEntryHeader, &modelSet->mDict, modelSet->mDict.mOfsEntry)->mUnk_04);
-    t = PTR_AT(NNSG3dResMat, model, model->mOfsMat);
-    entryHeader = PTR_AT(NNSG3dResDictEntryHeader, &t->mDict, t->mDict.mOfsEntry);
-    x = PTR_AT(NNSG3dResMatData, t, *PTR_AT(u32, entryHeader->mData, entryHeader->mSizeUnit * 1));
-    SetMatTexPlttBase(4, x->mTexPlttBase);
-    for (i = 0; i < t->mDict.mNumEntry; i++) {
-        entryHeader = PTR_AT(NNSG3dResDictEntryHeader, &t->mDict, t->mDict.mOfsEntry);
-        x = PTR_AT(NNSG3dResMatData, t, *PTR_AT(u32, entryHeader->mData, entryHeader->mSizeUnit * i));
-        SetMatTexImageParam(i + 10, x->mTexImageParam);
+    materialTable = PTR_AT(NNSG3dResMat, model, model->mOfsMat);
+    entryHeader = PTR_AT(NNSG3dResDictEntryHeader, &materialTable->mDict, materialTable->mDict.mOfsEntry);
+    material = PTR_AT(NNSG3dResMatData, materialTable, *PTR_AT(u32, entryHeader->mData, entryHeader->mSizeUnit * 1));
+    SetMatTexPlttBase(4, material->mTexPlttBase);
+    for (i = 0; i < materialTable->mDict.mNumEntry; i++) {
+        entryHeader = PTR_AT(NNSG3dResDictEntryHeader, &materialTable->mDict, materialTable->mDict.mOfsEntry);
+        material =
+            PTR_AT(NNSG3dResMatData, materialTable, *PTR_AT(u32, entryHeader->mData, entryHeader->mSizeUnit * i));
+        SetMatTexImageParam(i + 10, material->mTexImageParam);
     }
 
     modelSet = NNS_G3dGetMdlSet((NNSG3dResFileHeader *) AcquireHeapFileInActiveSlots(0xc52906d8, 1));
     model = PTR_AT(NNSG3dResMdl, modelSet,
                    PTR_AT(NNSG3dResDictEntryHeader, &modelSet->mDict, modelSet->mDict.mOfsEntry)->mUnk_04);
-    t = PTR_AT(NNSG3dResMat, model, model->mOfsMat);
-    for (i = 0; i < t->mDict.mNumEntry; i++) {
-        entryHeader = PTR_AT(NNSG3dResDictEntryHeader, &t->mDict, t->mDict.mOfsEntry);
-        x = PTR_AT(NNSG3dResMatData, t, *PTR_AT(u32, entryHeader->mData, entryHeader->mSizeUnit * i));
-        SetMatTexImageParam(i + 14, x->mTexImageParam);
+    materialTable = PTR_AT(NNSG3dResMat, model, model->mOfsMat);
+    for (i = 0; i < materialTable->mDict.mNumEntry; i++) {
+        entryHeader = PTR_AT(NNSG3dResDictEntryHeader, &materialTable->mDict, materialTable->mDict.mOfsEntry);
+        material =
+            PTR_AT(NNSG3dResMatData, materialTable, *PTR_AT(u32, entryHeader->mData, entryHeader->mSizeUnit * i));
+        SetMatTexImageParam(i + 14, material->mTexImageParam);
     }
 
     modelSet = NNS_G3dGetMdlSet((NNSG3dResFileHeader *) AcquireHeapFileInActiveSlots(0xc52606d6, 1));
     model = PTR_AT(NNSG3dResMdl, modelSet,
                    PTR_AT(NNSG3dResDictEntryHeader, &modelSet->mDict, modelSet->mDict.mOfsEntry)->mUnk_04);
-    t = PTR_AT(NNSG3dResMat, model, model->mOfsMat);
-    x = PTR_AT(NNSG3dResMatData, t, PTR_AT(NNSG3dResDictEntryHeader, &t->mDict, t->mDict.mOfsEntry)->mUnk_04);
-    SetMatTexPlttBase(6, x->mTexPlttBase);
-    SetMatTexImageParam(16, x->mTexImageParam);
+    materialTable = PTR_AT(NNSG3dResMat, model, model->mOfsMat);
+    material = PTR_AT(NNSG3dResMatData, materialTable,
+                      PTR_AT(NNSG3dResDictEntryHeader, &materialTable->mDict, materialTable->mDict.mOfsEntry)->mUnk_04);
+    SetMatTexPlttBase(6, material->mTexPlttBase);
+    SetMatTexImageParam(16, material->mTexImageParam);
     entryHeader = PTR_AT(NNSG3dResDictEntryHeader, &modelSet->mDict, modelSet->mDict.mOfsEntry);
     model = PTR_AT(NNSG3dResMdl, modelSet, *PTR_AT(u32, entryHeader->mData, entryHeader->mSizeUnit * 1));
-    t = PTR_AT(NNSG3dResMat, model, model->mOfsMat);
-    x = PTR_AT(NNSG3dResMatData, t, PTR_AT(NNSG3dResDictEntryHeader, &t->mDict, t->mDict.mOfsEntry)->mUnk_04);
-    SetMatTexPlttBase(7, x->mTexPlttBase);
-    SetMatTexImageParam(17, x->mTexImageParam);
+    materialTable = PTR_AT(NNSG3dResMat, model, model->mOfsMat);
+    material = PTR_AT(NNSG3dResMatData, materialTable,
+                      PTR_AT(NNSG3dResDictEntryHeader, &materialTable->mDict, materialTable->mDict.mOfsEntry)->mUnk_04);
+    SetMatTexPlttBase(7, material->mTexPlttBase);
+    SetMatTexImageParam(17, material->mTexImageParam);
     modelSet = NNS_G3dGetMdlSet((NNSG3dResFileHeader *) AcquireHeapFileInActiveSlots(0xc52406d3, 1));
     model = PTR_AT(NNSG3dResMdl, modelSet,
                    PTR_AT(NNSG3dResDictEntryHeader, &modelSet->mDict, modelSet->mDict.mOfsEntry)->mUnk_04);
-    t = PTR_AT(NNSG3dResMat, model, model->mOfsMat);
-    entryHeader = PTR_AT(NNSG3dResDictEntryHeader, &t->mDict, t->mDict.mOfsEntry);
-    x = PTR_AT(NNSG3dResMatData, t, *PTR_AT(u32, entryHeader->mData, entryHeader->mSizeUnit * 1));
-    SetMatTexPlttBase(8, x->mTexPlttBase);
-    for (i = 0; i < t->mDict.mNumEntry; i++) {
-        entryHeader = PTR_AT(NNSG3dResDictEntryHeader, &t->mDict, t->mDict.mOfsEntry);
-        x = PTR_AT(NNSG3dResMatData, t, *PTR_AT(u32, entryHeader->mData, entryHeader->mSizeUnit * i));
-        SetMatTexImageParam(i + 18, x->mTexImageParam);
+    materialTable = PTR_AT(NNSG3dResMat, model, model->mOfsMat);
+    entryHeader = PTR_AT(NNSG3dResDictEntryHeader, &materialTable->mDict, materialTable->mDict.mOfsEntry);
+    material = PTR_AT(NNSG3dResMatData, materialTable, *PTR_AT(u32, entryHeader->mData, entryHeader->mSizeUnit * 1));
+    SetMatTexPlttBase(8, material->mTexPlttBase);
+    for (i = 0; i < materialTable->mDict.mNumEntry; i++) {
+        entryHeader = PTR_AT(NNSG3dResDictEntryHeader, &materialTable->mDict, materialTable->mDict.mOfsEntry);
+        material =
+            PTR_AT(NNSG3dResMatData, materialTable, *PTR_AT(u32, entryHeader->mData, entryHeader->mSizeUnit * i));
+        SetMatTexImageParam(i + 18, material->mTexImageParam);
     }
 
     entryHeader = PTR_AT(NNSG3dResDictEntryHeader, &modelSet->mDict, modelSet->mDict.mOfsEntry);
     model = PTR_AT(NNSG3dResMdl, modelSet, *PTR_AT(u32, entryHeader->mData, entryHeader->mSizeUnit * 1));
-    t = PTR_AT(NNSG3dResMat, model, model->mOfsMat);
-    entryHeader = PTR_AT(NNSG3dResDictEntryHeader, &t->mDict, t->mDict.mOfsEntry);
-    x = PTR_AT(NNSG3dResMatData, t, *PTR_AT(u32, entryHeader->mData, entryHeader->mSizeUnit * 1));
-    SetMatTexPlttBase(9, x->mTexPlttBase);
-    for (i = 0; i < t->mDict.mNumEntry; i++) {
-        entryHeader = PTR_AT(NNSG3dResDictEntryHeader, &t->mDict, t->mDict.mOfsEntry);
-        x = PTR_AT(NNSG3dResMatData, t, *PTR_AT(u32, entryHeader->mData, entryHeader->mSizeUnit * i));
-        SetMatTexImageParam(i + 20, x->mTexImageParam);
+    materialTable = PTR_AT(NNSG3dResMat, model, model->mOfsMat);
+    entryHeader = PTR_AT(NNSG3dResDictEntryHeader, &materialTable->mDict, materialTable->mDict.mOfsEntry);
+    material = PTR_AT(NNSG3dResMatData, materialTable, *PTR_AT(u32, entryHeader->mData, entryHeader->mSizeUnit * 1));
+    SetMatTexPlttBase(9, material->mTexPlttBase);
+    for (i = 0; i < materialTable->mDict.mNumEntry; i++) {
+        entryHeader = PTR_AT(NNSG3dResDictEntryHeader, &materialTable->mDict, materialTable->mDict.mOfsEntry);
+        material =
+            PTR_AT(NNSG3dResMatData, materialTable, *PTR_AT(u32, entryHeader->mData, entryHeader->mSizeUnit * i));
+        SetMatTexImageParam(i + 20, material->mTexImageParam);
     }
 
     AcquireHeapFileInActiveSlots(0xc52506d4, 1);
     model = PTR_AT(NNSG3dResMdl, modelSet,
                    PTR_AT(NNSG3dResDictEntryHeader, &modelSet->mDict, modelSet->mDict.mOfsEntry)->mUnk_04);
-    t = PTR_AT(NNSG3dResMat, model, model->mOfsMat);
-    for (i = 0; i < t->mDict.mNumEntry; i++) {
-        entryHeader = PTR_AT(NNSG3dResDictEntryHeader, &t->mDict, t->mDict.mOfsEntry);
-        x = PTR_AT(NNSG3dResMatData, t, *PTR_AT(u32, entryHeader->mData, entryHeader->mSizeUnit * i));
-        SetMatTexImageParam(i + 22, x->mTexImageParam);
+    materialTable = PTR_AT(NNSG3dResMat, model, model->mOfsMat);
+    for (i = 0; i < materialTable->mDict.mNumEntry; i++) {
+        entryHeader = PTR_AT(NNSG3dResDictEntryHeader, &materialTable->mDict, materialTable->mDict.mOfsEntry);
+        material =
+            PTR_AT(NNSG3dResMatData, materialTable, *PTR_AT(u32, entryHeader->mData, entryHeader->mSizeUnit * i));
+        SetMatTexImageParam(i + 22, material->mTexImageParam);
     }
 
     entryHeader = PTR_AT(NNSG3dResDictEntryHeader, &modelSet->mDict, modelSet->mDict.mOfsEntry);
     model = PTR_AT(NNSG3dResMdl, modelSet, *PTR_AT(u32, entryHeader->mData, entryHeader->mSizeUnit * 1));
-    t = PTR_AT(NNSG3dResMat, model, model->mOfsMat);
-    for (i = 0; i < t->mDict.mNumEntry; i++) {
-        entryHeader = PTR_AT(NNSG3dResDictEntryHeader, &t->mDict, t->mDict.mOfsEntry);
-        x = PTR_AT(NNSG3dResMatData, t, *PTR_AT(u32, entryHeader->mData, entryHeader->mSizeUnit * i));
-        SetMatTexImageParam(i + 24, x->mTexImageParam);
+    materialTable = PTR_AT(NNSG3dResMat, model, model->mOfsMat);
+    for (i = 0; i < materialTable->mDict.mNumEntry; i++) {
+        entryHeader = PTR_AT(NNSG3dResDictEntryHeader, &materialTable->mDict, materialTable->mDict.mOfsEntry);
+        material =
+            PTR_AT(NNSG3dResMatData, materialTable, *PTR_AT(u32, entryHeader->mData, entryHeader->mSizeUnit * i));
+        SetMatTexImageParam(i + 24, material->mTexImageParam);
     }
 
     modelSet = NNS_G3dGetMdlSet((NNSG3dResFileHeader *) AcquireHeapFileInActiveSlots(0xc52206d1, 1));
     model = PTR_AT(NNSG3dResMdl, modelSet,
                    PTR_AT(NNSG3dResDictEntryHeader, &modelSet->mDict, modelSet->mDict.mOfsEntry)->mUnk_04);
-    t = PTR_AT(NNSG3dResMat, model, model->mOfsMat);
-    entryHeader = PTR_AT(NNSG3dResDictEntryHeader, &t->mDict, t->mDict.mOfsEntry);
-    x = PTR_AT(NNSG3dResMatData, t, *PTR_AT(u32, entryHeader->mData, entryHeader->mSizeUnit * 1));
-    SetMatTexPlttBase(10, x->mTexPlttBase);
-    for (i = 0; i < t->mDict.mNumEntry; i++) {
-        entryHeader = PTR_AT(NNSG3dResDictEntryHeader, &t->mDict, t->mDict.mOfsEntry);
-        x = PTR_AT(NNSG3dResMatData, t, *PTR_AT(u32, entryHeader->mData, entryHeader->mSizeUnit * i));
-        SetMatTexImageParam(i + 26, x->mTexImageParam);
+    materialTable = PTR_AT(NNSG3dResMat, model, model->mOfsMat);
+    entryHeader = PTR_AT(NNSG3dResDictEntryHeader, &materialTable->mDict, materialTable->mDict.mOfsEntry);
+    material = PTR_AT(NNSG3dResMatData, materialTable, *PTR_AT(u32, entryHeader->mData, entryHeader->mSizeUnit * 1));
+    SetMatTexPlttBase(10, material->mTexPlttBase);
+    for (i = 0; i < materialTable->mDict.mNumEntry; i++) {
+        entryHeader = PTR_AT(NNSG3dResDictEntryHeader, &materialTable->mDict, materialTable->mDict.mOfsEntry);
+        material =
+            PTR_AT(NNSG3dResMatData, materialTable, *PTR_AT(u32, entryHeader->mData, entryHeader->mSizeUnit * i));
+        SetMatTexImageParam(i + 26, material->mTexImageParam);
     }
 
     modelSet = NNS_G3dGetMdlSet((NNSG3dResFileHeader *) AcquireHeapFileInActiveSlots(0xc52306d2, 1));
     model = PTR_AT(NNSG3dResMdl, modelSet,
                    PTR_AT(NNSG3dResDictEntryHeader, &modelSet->mDict, modelSet->mDict.mOfsEntry)->mUnk_04);
-    t = PTR_AT(NNSG3dResMat, model, model->mOfsMat);
-    for (i = 0; i < t->mDict.mNumEntry; i++) {
-        entryHeader = PTR_AT(NNSG3dResDictEntryHeader, &t->mDict, t->mDict.mOfsEntry);
-        x = PTR_AT(NNSG3dResMatData, t, *PTR_AT(u32, entryHeader->mData, entryHeader->mSizeUnit * i));
-        SetMatTexImageParam(i + 30, x->mTexImageParam);
+    materialTable = PTR_AT(NNSG3dResMat, model, model->mOfsMat);
+    for (i = 0; i < materialTable->mDict.mNumEntry; i++) {
+        entryHeader = PTR_AT(NNSG3dResDictEntryHeader, &materialTable->mDict, materialTable->mDict.mOfsEntry);
+        material =
+            PTR_AT(NNSG3dResMatData, materialTable, *PTR_AT(u32, entryHeader->mData, entryHeader->mSizeUnit * i));
+        SetMatTexImageParam(i + 30, material->mTexImageParam);
     }
 
     AcquireHeapFileInActiveSlots(FILE_PLAYER_PL_MAP_LZ_BIN, 1);

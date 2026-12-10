@@ -61,7 +61,7 @@ void Karon::AdvanceCurrentFuncOrDefault() {
     (this->*(*mCurrentFuncEntry))();
 }
 
-void Karon::ResolveEnemyContact(Collider *a, ReactiveObject *b) {
+void Karon::ResolveEnemyContact(Collider *collider, ReactiveObject *reactiveObject) {
     s32 halfOverlapColumn = mCollider.mHalfOverlapColumns[4];
     u8 facing = mFacing;
     if ((facing == 1 && halfOverlapColumn > 0) || (facing == 0 && halfOverlapColumn < 0)) {

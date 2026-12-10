@@ -90,7 +90,7 @@ void Gesso::AdvanceCurrentFunc(s32 funcArgument) {
     (this->*mCurrentFunc)(funcArgument);
 }
 
-BOOL Gesso::AdvanceGrowIn(s32 a) {
+BOOL Gesso::AdvanceGrowIn(s32 funcArgument) {
     if (mCurrentFuncStep == 0) {
         mGessoNsbmdAndNsbca[0].StartAnimation(1, 0x40000000, 0x800, 0);
         mScale.x = 0;
@@ -126,7 +126,7 @@ BOOL Gesso::AdvanceGrowIn(s32 a) {
     return TRUE;
 }
 
-BOOL Gesso::AdvanceSink(s32 a) {
+BOOL Gesso::AdvanceSink(s32 funcArgument) {
     Vector playerPos;
     if (mCurrentFuncStep == 0) {
         mGessoNsbmdAndNsbca[0].StartAnimation(1, 0x40000000, 0x800, 0);
@@ -191,7 +191,7 @@ static inline BOOL func_0213f5fc_inline(s32 first, s32 second) {
     return first == second;
 }
 
-BOOL Gesso::AdvanceRise(s32 a) {
+BOOL Gesso::AdvanceRise(s32 funcArgument) {
     if (mCurrentFuncStep == 0) {
         mRiseCount = mRiseCount + 1;
         mGessoNsbmdAndNsbca[0].StartAnimation(0, 0x40000000, 0x800, 0);
@@ -540,7 +540,7 @@ void ResolveGessoContact(Collider *gessoCollider, Collider *otherCollider) {
     }
 }
 
-void Gesso::StartDefeatedFlight(s32 a, s32 verticalVelocity, s32 verticalAcceleration, u8 d) {
+void Gesso::StartDefeatedFlight(s32 horizontalVelocity, s32 verticalVelocity, s32 verticalAcceleration, u8 d) {
     for (s32 i = 0; i < mSegmentCount; i++) {
         mSegmentColliders[i].RemoveFromColliderList();
     }
