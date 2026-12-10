@@ -238,7 +238,7 @@ void RefreshFileIdOffset(s32 fileIndex, s32 tableId) {
 u32 ComputeFileTableId(u32 fileId) {
     BOOL t;
     if (fileId & 0xffff0000) {
-        t = data_02085a84 != 0;
+        t = gLinkSessionKind != 0;
         if (t) {
             fileId >>= 16;
         } else {

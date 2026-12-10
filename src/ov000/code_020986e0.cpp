@@ -781,7 +781,7 @@ s32 gPrevEntryViewLeft[2];
 s32 gPrevEntryEdgeX[2];
 u32 data_ov000_020ca2c4[2];
 u16 data_ov000_020ca2fc[24];
-Unk0209dab8B data_ov000_020ca32c[10] = {};
+Unk0209dab8B gTileStrikeEntries[10] = {};
 u8 gEntryFlagTable[0x100];
 Unk0209da0c data_ov000_020ca4cc[32] = {};
 u16 gEntryTimerTable[0x100];
@@ -1037,7 +1037,7 @@ BOOL ReactiveObject::AdvanceThrownInPlaceState() {
 }
 
 BOOL ReactiveObject::AdvanceThrownReverseKeepSpeedState() {
-    BOOL f = data_02085a84 != 0;
+    BOOL f = gLinkSessionKind != 0;
     if (f) {
         Vector v = ComputeVectorSum(mPos, mCenterOffset);
         if (IsSolidAtWrappedPosition(v.x, v.y)) {
@@ -1227,7 +1227,7 @@ void ReactiveObject::StopSlide() {
 BOOL ReactiveObject::AdvanceSlideState() {
     SlotPlayer *p = GetObjectBySlot(mOwnerSlot);
     mMainLineAttachment.mAttachFlags &= ~8;
-    BOOL f = data_02085a84 != 0;
+    BOOL f = gLinkSessionKind != 0;
     if (f) {
         Vector v = ComputeVectorSum(mPos, mCenterOffset);
         if (IsSolidAtWrappedPosition(v.x, v.y)) {
@@ -1341,41 +1341,41 @@ void AddBreakTransientAndScore(s32 a, s32 b, u32 c, s32 d, u8 e, s8 f, u16 g) {
     StartSoundId(SE_OBJ_BLOCK_BREAK, &v);
 }
 
-u32 func_ov000_0209ece4(s32 a, s32 b) {
+u32 AddStrikeAtTile(s32 strikeX, s32 strikeY) {
     u8 i;
-    u32 r;
+    u32 result;
 
     for (i = 0; i < 10; i++) {
-        if (data_ov000_020ca32c[i].mObjectId != 0 && a == data_ov000_020ca32c[i].mPosX &&
-            b == data_ov000_020ca32c[i].mPosY) {
-            Process *p = FindObjectById(data_ov000_020ca32c[i].mObjectId);
-            r = 0;
-            if (p != 0) {
-                if (((Unk0209dab8C *) p)->mUnk_128 == 0) {
-                    r = (data_ov000_020ca32c[i].mCallCount & 0xff) | 0x8000;
-                    p->RequestEnd();
+        if (gTileStrikeEntries[i].mObjectId != 0 && strikeX == gTileStrikeEntries[i].mPosX &&
+            strikeY == gTileStrikeEntries[i].mPosY) {
+            Process *timerObject = FindObjectById(gTileStrikeEntries[i].mObjectId);
+            result = 0;
+            if (timerObject != 0) {
+                if (((Unk0209dab8C *) timerObject)->mUnk_128 == 0) {
+                    result = (gTileStrikeEntries[i].mCallCount & 0xff) | 0x8000;
+                    timerObject->RequestEnd();
                 }
             } else {
-                r = 0x8000;
+                result = 0x8000;
             }
-            if (r == 0x8000) {
-                data_ov000_020ca32c[i].mObjectId = 0;
+            if (result == 0x8000) {
+                gTileStrikeEntries[i].mObjectId = 0;
             }
-            data_ov000_020ca32c[i].mCallCount++;
-            return r;
+            gTileStrikeEntries[i].mCallCount++;
+            return result;
         }
     }
-    Vector v;
-    v.x = 0;
-    v.y = 0;
-    v.z = 0;
+    Vector startPos;
+    startPos.x = 0;
+    startPos.y = 0;
+    startPos.z = 0;
     for (i = 0; i < 10; i++) {
-        if (data_ov000_020ca32c[i].mObjectId == 0) {
-            data_ov000_020ca32c[i].mObjectId =
-                ((Unk0209dab8A *) CreateWithStartValues(PROCESS_KIND_COUNTDOWN_TIMER, 0, &v, 0, 0, 0))->mId;
-            data_ov000_020ca32c[i].mPosX = a;
-            data_ov000_020ca32c[i].mPosY = b;
-            data_ov000_020ca32c[i].mCallCount = 1;
+        if (gTileStrikeEntries[i].mObjectId == 0) {
+            gTileStrikeEntries[i].mObjectId =
+                ((Unk0209dab8A *) CreateWithStartValues(PROCESS_KIND_COUNTDOWN_TIMER, 0, &startPos, 0, 0, 0))->mId;
+            gTileStrikeEntries[i].mPosX = strikeX;
+            gTileStrikeEntries[i].mPosY = strikeY;
+            gTileStrikeEntries[i].mCallCount = 1;
             return 0;
         }
     }
@@ -1459,7 +1459,7 @@ BOOL ResolveTileStrike(u32 a, s32 b, u32 c, s32 d, u8 e, u8 f, s8 g, u8 h) {
             return FALSE;
         }
         if (c == 4) {
-            k1 = func_ov000_0209ece4(a, b);
+            k1 = AddStrikeAtTile(a, b);
             k3 = 1;
             if (k1 != 0) {
                 if ((u8) k1 >= 10) {
@@ -1632,7 +1632,7 @@ void ReactiveObject::AddTransientAtOffsetToPool(s32 a, s32 b, u32 c) {
 }
 
 static inline BOOL func_0209e13c_inline(void) {
-    return data_02085a84 != 0;
+    return gLinkSessionKind != 0;
 }
 
 void ReactiveObject::RemoveCoinsCreateSecondPickupCoin(BOOL a, BOOL b) {
@@ -1821,12 +1821,12 @@ s32 ReactiveObject::TryPassExecuteGate() {
     } else if (d & REACTIVE_OBJECT_REACTION_BLUE_SHELL_SLIDE) {
         mPendingReactions &= ~REACTIVE_OBJECT_REACTION_BLUE_SHELL_SLIDE;
         ReactToBlueShellSlide();
-    } else if (d & 0x800) {
-        mPendingReactions &= ~0x800;
-        func_v48();
-    } else if (d & 0x10000) {
-        mPendingReactions &= ~0x10000;
-        func_v52();
+    } else if (d & REACTIVE_OBJECT_REACTION_SPIN_JUMP_CONTACT) {
+        mPendingReactions &= ~REACTIVE_OBJECT_REACTION_SPIN_JUMP_CONTACT;
+        ReactToSpinJumpContact();
+    } else if (d & REACTIVE_OBJECT_REACTION_NET_ATTACK_CONTACT) {
+        mPendingReactions &= ~REACTIVE_OBJECT_REACTION_NET_ATTACK_CONTACT;
+        ReactToNetAttackContact();
     } else {
         if (c != 0 && (data_ov000_020ca2bc & (1 << mContainingRectId))) {
             e = data_ov000_020ca284;
@@ -1936,14 +1936,14 @@ BOOL ReactiveObject::TryRequestMovingPlayer(ReactiveObject *other) {
     return TRUE;
 }
 
-BOOL ReactiveObject::func_ov000_0209d708(ReactiveObject *a) {
+BOOL ReactiveObject::TryRequestNetAttackContact(ReactiveObject *other) {
     if (!(mFlags & 0x800)) {
         return FALSE;
     }
-    s32 d = (mPos.x + mCenterOffset.x) - (a->mPos.x + a->mCenterOffset.x);
-    mOwnerSlot = a->mOwnerSlot;
-    mContactSide = (u32) (d & 0x80000000) >> 31;
-    mPendingReactions |= 0x10000;
+    s32 difference = (mPos.x + mCenterOffset.x) - (other->mPos.x + other->mCenterOffset.x);
+    mOwnerSlot = other->mOwnerSlot;
+    mContactSide = (u32) (difference & 0x80000000) >> 31;
+    mPendingReactions |= REACTIVE_OBJECT_REACTION_NET_ATTACK_CONTACT;
     return TRUE;
 }
 
@@ -2045,13 +2045,13 @@ void ReactiveObject::ReactToPowerThreeContact() {
     StartDefeatedFlightWithSound(d, 0x3000, -0x300);
 }
 
-BOOL ReactiveObject::func_ov000_0209d240(ReactiveObject *a) {
+BOOL ReactiveObject::TryRecordContactFromPlayer(ReactiveObject *other) {
     if (mFlags & 0x40) {
         return FALSE;
     }
-    s32 d = (mPos.x + mCenterOffset.x) - (a->mPos.x + a->mCenterOffset.x);
-    mOwnerSlot = a->mOwnerSlot;
-    mContactSide = (u32) (d & 0x80000000) >> 31;
+    s32 difference = (mPos.x + mCenterOffset.x) - (other->mPos.x + other->mCenterOffset.x);
+    mOwnerSlot = other->mOwnerSlot;
+    mContactSide = (u32) (difference & 0x80000000) >> 31;
     return TRUE;
 }
 
@@ -2076,18 +2076,18 @@ void ReactiveObject::func_v47() {
     StartDefeatedFlightWithSound(data_ov000_020c1f68[mFacing], 0x4000, 0);
 }
 
-BOOL ReactiveObject::func_ov000_0209d0ec(ReactiveObject *a) {
+BOOL ReactiveObject::TryRequestSpinJumpContact(ReactiveObject *other) {
     if (!(mFlags & 0x1000)) {
         return FALSE;
     }
-    s32 d = (mPos.x + mCenterOffset.x) - (a->mPos.x + a->mCenterOffset.x);
-    mOwnerSlot = a->mOwnerSlot;
-    mContactSide = (u32) (d & 0x80000000) >> 31;
-    mPendingReactions |= 0x800;
+    s32 difference = (mPos.x + mCenterOffset.x) - (other->mPos.x + other->mCenterOffset.x);
+    mOwnerSlot = other->mOwnerSlot;
+    mContactSide = (u32) (difference & 0x80000000) >> 31;
+    mPendingReactions |= REACTIVE_OBJECT_REACTION_SPIN_JUMP_CONTACT;
     return TRUE;
 }
 
-void ReactiveObject::func_v48() {
+void ReactiveObject::ReactToSpinJumpContact() {
     GetObjectBySlot(mOwnerSlot);
     if (mScoreKind == 0) {
         AddScoreAtOffsetUnlessTwoSlots(1, 0, 0x18000, mOwnerSlot);
@@ -2198,17 +2198,17 @@ void ReactiveObject::ReactToBlueShellSlide() {
     StartDefeatedFlight(data_ov000_020c4ed4[mFacing], 0x3000, -0x300, 0);
 }
 
-void ReactiveObject::func_v52() {
+void ReactiveObject::ReactToNetAttackContact() {
     SlotPlayer *p = GetObjectBySlot(mOwnerSlot);
     mCollider.RemoveFromColliderList();
     mFacing = mContactSide;
-    if (p->mUnk_7bc < 10) {
-        p->mUnk_7bc++;
+    if (p->mNetAttackChainCount < 10) {
+        p->mNetAttackChainCount++;
     }
-    if (p->mUnk_7bc > 8) {
-        p->mUnk_7bc = 8;
+    if (p->mNetAttackChainCount > 8) {
+        p->mNetAttackChainCount = 8;
     }
-    u32 r = p->mUnk_7bc;
+    u32 r = p->mNetAttackChainCount;
     if (mScoreKind == 0) {
         AddScoreAtOffsetUnlessTwoSlots(r, 0, 0x18000, mOwnerSlot);
     } else if (mScoreKind == 1) {
@@ -2393,7 +2393,7 @@ void InitFogAndClearTables(void) {
     MIi_CpuClearFast(0, gEntryFlagTable, 0x100);
     MIi_CpuClearFast(0, gEntryTimerTable, 0x100);
     for (i = 0; i < 10; i++) {
-        data_ov000_020ca32c[i].mObjectId = 0;
+        gTileStrikeEntries[i].mObjectId = 0;
     }
     for (i = 0; i < 24; i++) {
         data_ov000_020ca2fc[i] = 0;
@@ -2421,10 +2421,10 @@ void InitFogAndClearTables(void) {
     data_ov000_020ca288 = k;
     data_ov000_020ca29c = k;
     data_ov000_020ca298 = -1;
-    if (data_02085abc & 1) {
+    if (gCourseSetupFlags & 1) {
         return;
     }
-    if (data_02085a84 != 0) {
+    if (gLinkSessionKind != 0) {
         k = 1;
     }
     if (k != 0) {
@@ -2441,7 +2441,7 @@ void InitFogAndClearTables(void) {
 }
 
 void ResetPrevViewAndCreateEntryObjects(s32 slot) {
-    if (data_02085abc & 1) {
+    if (gCourseSetupFlags & 1) {
         return;
     }
     gPrevEntryViewLeft[slot] = 0;
@@ -2851,7 +2851,7 @@ void AdvanceEntryObjects(void) {
     if (data_ov000_020ca288 != 0) {
         return;
     }
-    f = data_02085abc;
+    f = gCourseSetupFlags;
     if (f & 1) {
         return;
     }
@@ -3119,7 +3119,7 @@ void CreateEntryObjectsFromRectTable(s32 slot) {
 }
 
 void CreateEntryObjectsForSlot(s32 slot, BOOL b) {
-    if (data_02085abc & 2) {
+    if (gCourseSetupFlags & 2) {
         CreateObjectForEachEntry(slot);
         return;
     }
@@ -3160,7 +3160,7 @@ BOOL func_ov000_0209ae88(Vector *a, const BoundsRect *b, u32 c) {
 BOOL ReactiveObject::RequestEndIfOutOfBounds(u32 a) {
     BoundsRect r;
 
-    if (data_02085abc & 2) {
+    if (gCourseSetupFlags & 2) {
         return FALSE;
     }
     if (func_ov000_020a6c9c(&mMainTileContact)) {
@@ -4270,13 +4270,13 @@ BOOL ReactiveObject::TryClaimContactFromPlayer(Collider *a, Collider *b) {
         }
     }
     if (func_02098a94_inline2(pView)) {
-        if (func_ov000_0209d0ec(p)) {
+        if (TryRequestSpinJumpContact(p)) {
             return TRUE;
         }
     }
     if (b->mParams.mCategory == 1) {
         if (b->mParams.mSecondCategory == 9) {
-            if (func_ov000_0209d708(p)) {
+            if (TryRequestNetAttackContact(p)) {
                 return TRUE;
             }
         } else if (b->mParams.mSecondCategory != 5) {

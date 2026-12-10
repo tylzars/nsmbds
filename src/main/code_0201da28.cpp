@@ -57,10 +57,10 @@ void ApplyPendingFlagTimers(void) {
         }
     }
     if (f != 0) {
-        if (data_02088b50 > 1) {
-            data_02088b50 = 1;
+        if (gForcedSeqStartCount > 1) {
+            gForcedSeqStartCount = 1;
         }
-        func_02011d94(18);
+        RequestSoundEndIfLastRequest(18);
     }
 }
 
@@ -75,10 +75,10 @@ void UpdateFlagTimers(void) {
             gFlagTimers[i]--;
             if (gFlagTimers[i] == 0) {
                 if (gFlagTimerBits[i] & 1) {
-                    func_02011d94(18);
+                    RequestSoundEndIfLastRequest(18);
                     gFlags |= 1ULL << i;
                 } else {
-                    func_02011d94(18);
+                    RequestSoundEndIfLastRequest(18);
                     gFlags &= ~(1ULL << i);
                 }
             } else if (gFlagTimerBits[i] & 2) {

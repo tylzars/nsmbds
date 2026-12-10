@@ -97,6 +97,7 @@ void NopWrapPositionFunc(void);
 s32 func_02006868(u32 a);
 void func_020068f0(u32 a);
 void func_02006918(void);
-void func_0200696c(u32 objectId, s32 param_2, u8 groupIndex, u8 subgroupIndex, u8 itemIndex, u8 slotIndex, u8 slotMask,
-                   u8 firstSlotCharacter, u8 secondSlotCharacter, u8 slotPower, u8 subitemIndex, u8 param_12,
-                   u32 param_13, u32 param_14, u32 param_15, u32 param_16, u32 randomSeed);
+void SetupCourseAndRequestObject(u32 objectId, s32 linkSessionKind, u8 groupIndex, u8 subgroupIndex, u8 itemIndex,
+                                 u8 slotIndex, u8 slotMask, u8 firstSlotCharacter, u8 secondSlotCharacter, u8 slotPower,
+                                 u8 subitemIndex, u8 setupBits, u32 param_13, u32 param_14, u32 param_15, u32 param_16,
+                                 u32 randomSeed);

@@ -433,7 +433,7 @@ void SettingsScreen::AdvanceSlideInUntilReady() {
     if (gScreenTransitionHolder.mScreenTransition.IsAnySlotNotFadingIn() == 0) {
         return;
     }
-    if (data_02085a84 == 0) {
+    if (gLinkSessionKind == 0) {
         mState = SETTINGS_SCREEN_STATE_SLIDE_IN_TO_ROWS;
         return;
     }
@@ -863,10 +863,10 @@ void SettingsScreen::AdvanceUntilTransitionDone() {
 void SettingsScreen::StartGameWithLives() {
     SetLivesRemaining(0, gLivesByLevel[gLivesLevel]);
     SetLivesRemaining(1, gLivesByLevel[gLivesLevel]);
-    s32 a = data_02085a84;
+    s32 a = gLinkSessionKind;
     u8 selectedEntryValue = GetEntryArchiveIndex();
-    func_0200696c(0xf, (u8) a, 9, selectedEntryValue, 0, data_020887f0, 3, data_0208ae54[0], data_0208ae54[1], 0, 0xff,
-                  1, 1, 0xff, 0, 0, -1);
+    SetupCourseAndRequestObject(0xf, (u8) a, 9, selectedEntryValue, 0, data_020887f0, 3, data_0208ae54[0],
+                                data_0208ae54[1], 0, 0xff, 1, 1, 0xff, 0, 0, -1);
     gScreenTransitionHolder.mScreenTransition.EnableMainScreenBothSlots();
     gScreenTransitionHolder.mScreenTransition.EnableSubScreenBothSlots();
     data_02085a58 = 0;

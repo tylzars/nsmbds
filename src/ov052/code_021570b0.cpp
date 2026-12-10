@@ -776,9 +776,9 @@ void OpponentSearchScreen::AdvanceConnectPage() {
                     TryClearEntryFlag();
                 }
                 if (IsAnyParticipantMultiBootChild() == 0) {
-                    data_02085a84 = 1;
+                    gLinkSessionKind = 1;
                 } else {
-                    data_02085a84 = 2;
+                    gLinkSessionKind = 2;
                 }
                 mStep = 2;
                 mCounter = 0;

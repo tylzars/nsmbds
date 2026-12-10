@@ -498,7 +498,7 @@ BOOL Jugem::AdvanceCarryRider(s32 a) {
     s8 step = mCurrentFuncStep;
     if (step == 0) {
         CreateEmitterAt(0xcb, &mPos);
-        data_ov000_020caccc[rider->mOwnerSlot] = 1;
+        gIsAlternateFollowActive[rider->mOwnerSlot] = 1;
         Vector *riderPosStart = &rider->mPos;
         mPos.x = riderPosStart->x;
         mPos.y = riderPosStart->y;
@@ -516,7 +516,7 @@ BOOL Jugem::AdvanceCarryRider(s32 a) {
         mRiderSlot = -1;
         rider->mUnk_780 = rider->mUnk_780 & ~0x100000;
         rider->mRideId = 0;
-        data_ov000_020caccc[rider->mOwnerSlot] = 0;
+        gIsAlternateFollowActive[rider->mOwnerSlot] = 0;
         mPos.z = 0x80000;
         mFlags = mFlags & ~0x80;
     } else {
@@ -898,7 +898,7 @@ s32 Jugem::Release() {
         mRiderSlot = -1;
         rider->mUnk_780 = rider->mUnk_780 & ~0x100000;
         rider->mRideId = 0;
-        data_ov000_020caccc[rider->mOwnerSlot] = 0;
+        gIsAlternateFollowActive[rider->mOwnerSlot] = 0;
     }
     return TRUE;
 }
@@ -1020,7 +1020,7 @@ BOOL Jugem::IsOutsideView() {
 }
 
 BOOL Jugem::HideBodyAndIsEveryPartOutside() {
-    if (data_02085abc & 2) {
+    if (gCourseSetupFlags & 2) {
         return FALSE;
     }
     BoundsRect partBounds;

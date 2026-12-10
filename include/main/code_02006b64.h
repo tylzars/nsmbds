@@ -13,7 +13,7 @@ extern s32 data_02085ab0;
 extern s32 data_02085ab4;
 extern s32 gCurrentSlot;
 extern s32 data_02085a80;
-extern s32 data_02085a84;
+extern s32 gLinkSessionKind;
 extern u8 gCurrentGroup;
 extern u8 gCurrentSubgroup;
 extern u8 gKeySetting;
@@ -28,7 +28,7 @@ class TileMapView;
 extern TileMapView *gTileMapView;
 extern const u16 gDefaultToonTable[32];
 extern u32 data_02085a88;
-extern u32 data_02085abc;
+extern u32 gCourseSetupFlags;
 extern s32 data_02085ac4;
 extern u32 data_02085acc;
 

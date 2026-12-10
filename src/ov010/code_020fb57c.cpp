@@ -18,7 +18,7 @@
 #include "ov052/code_0215c438.h"
 
 static inline BOOL func_ov010_020fc2b4_inline(void) {
-    return data_02085a84 != 0;
+    return gLinkSessionKind != 0;
 }
 
 Process *CreateRoundBanner(void) {
@@ -129,7 +129,7 @@ s32 RoundBanner::TryInitOnCreate() {
     mScale.z = 0x1000;
     if (argument == 0) {
         if (func_ov010_020fc2b4_inline() == 0) {
-            data_02088b78 = 0;
+            gIsSeqResumeAllowed = 0;
         }
     }
     static Unk02127840Fn handlers[7] = {func_ov010_021276ec_inline(), func_ov010_0212775c_inline(),
@@ -225,7 +225,7 @@ void RoundBanner::AdvanceStart() {
     }
     if (mStep == 3) {
         if (func_ov010_020fc2b4_inline() == 0) {
-            data_02088b78 = 1;
+            gIsSeqResumeAllowed = 1;
             StartSeqRememberingId(GetSlotSeqId(gCurrentSlot));
             SlotPlayer *player = GetObjectBySlot(gCurrentSlot);
             if (GetInvincibleTimer(gCurrentSlot) > 60) {
@@ -267,7 +267,7 @@ static inline BOOL IsEndBitClear(void) {
 }
 
 static inline BOOL func_ov010_020fc214_inline(void) {
-    return data_02085a84 != 0;
+    return gLinkSessionKind != 0;
 }
 
 void RoundBanner::InitSlideIn() {

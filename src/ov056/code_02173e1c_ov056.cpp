@@ -90,9 +90,9 @@ void SledgeBros::ReactToPowerThreeContact() {
     ReactiveObject::ReactToPowerThreeContact();
 }
 
-void SledgeBros::func_v48() {
+void SledgeBros::ReactToSpinJumpContact() {
     mSecondCollider.RemoveFromColliderList();
-    ReactiveObject::func_v48();
+    ReactiveObject::ReactToSpinJumpContact();
 }
 
 void SledgeBros::ReactToGroundPoundDive() {

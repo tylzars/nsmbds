@@ -47,14 +47,14 @@ void EnableLcdPowerAndRestoreBacklight(void) {
         SuspendUntilNextIrq();
     }
     RestoreBacklightOrHalt();
-    data_0208596c = 7;
+    gSleepState = 7;
 }
 
 void func_02005198(void) {
     s32 a;
     a = 180;
-    if (data_0208596c == 7) {
-        data_0208596c = 0;
+    if (gSleepState == 7) {
+        gSleepState = 0;
     }
     while (1) {
         s32 b = data_02039810;
@@ -69,18 +69,18 @@ void func_02005198(void) {
 }
 
 void func_0200514c(u32 a) {
-    if (data_0208596c != 0) {
+    if (gSleepState != 0) {
         do {
             UpdateSleep();
             SuspendUntilIrqCountThenCallback();
             data_02039824();
-        } while (data_0208596c != 0);
+        } while (gSleepState != 0);
     }
     func_020666a8(a);
 }
 
-u8 func_0200513c(void) {
-    return data_02085978;
+u8 IsRecentlySlept(void) {
+    return gIsRecentlySlept;
 }
 
 static inline BOOL func_02005100_inline(u8 v) {
@@ -95,11 +95,11 @@ s32 func_02005100(u32 a, u32 b) {
     return b;
 }
 
-s32 func_020050ec(void) {
+s32 StartSleepInSoundGetFrameCount(void) {
     return func_02005100(239, 60);
 }
 
-s32 func_020050d8(void) {
+s32 StartSleepOutSoundGetFrameCount(void) {
     return func_02005100(240, 120);
 }
 
@@ -237,8 +237,8 @@ void func_02004d90(s32 p) {
     LoadOverlayOrHalt((u32) SDK_OVERLAY_OV000_ID);
     InitFileIdRangeInsideOverlay(a);
     AssignFileSlotIndices();
-    data_0203981c = func_020050ec;
-    data_02039820 = func_020050d8;
+    gSleepInHook = StartSleepInSoundGetFrameCount;
+    gSleepOutHook = StartSleepOutSoundGetFrameCount;
     data_02039824 = UpdateSoundRequestWrapper;
 }
 

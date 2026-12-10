@@ -40,7 +40,7 @@ s32 WorldSelectScene::TryInitOnCreate() {
     data_02088bdc.mCourseIndex = 0;
     ShutDownConnection();
     gCurrentSlot = 0;
-    data_02085abc = data_02085abc & 0x7fffffff;
+    gCourseSetupFlags = gCourseSetupFlags & 0x7fffffff;
     func_02006c7c();
     reg_GX_POWCNT = (reg_GX_POWCNT & 0xfffffdf1) | 0x20e;
     GX_ResetBankForBG();

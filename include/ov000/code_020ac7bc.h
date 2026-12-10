@@ -82,7 +82,7 @@ extern s32 data_ov000_020cad54;
 extern u8 *data_ov000_020cad5c[2];
 extern s32 gViewHeight[2];
 extern s32 data_ov000_020cadac[2];
-extern s32 data_ov000_020cadbc[2];
+extern s32 gLeftBoundOverrides[2];
 extern s32 data_ov000_020cade4[2];
 extern s32 data_ov000_020cae60[2][2];
 extern s32 data_ov000_020cae70[2][2];

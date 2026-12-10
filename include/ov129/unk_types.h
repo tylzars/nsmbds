@@ -1556,8 +1556,8 @@ void StartJingle(s32 a);
 u32 AllocPaletteVramOffset(u32 a, u32 b);
 void OpenButton(s32 a, s32 b, s32 c, s32 d, s32 e, s16 f);
 void SetScreenGap(s32 a);
-extern void *data_ov129_021207fc[];
-extern void *data_ov129_02120794[];
+extern void *gUpperWrongFigureImages[];
+extern void *gLowerWrongFigureImages[];
 
 typedef struct Unk02115078 {
     /* 00 */ s32 mImageIndices[13];

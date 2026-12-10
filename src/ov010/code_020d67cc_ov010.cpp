@@ -295,7 +295,7 @@ s32 ScrollingQuadGrid::TryInitOnCreate() {
             SetTextureOffsetCoarse(initWord);
             break;
         case PROCESS_KIND_QUAD_GRID_SEA_A:
-            if (data_02085a84 == 0) {
+            if (gLinkSessionKind == 0) {
                 v10 = 0;
             }
             if (v10 == 0) {

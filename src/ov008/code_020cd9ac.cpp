@@ -1374,7 +1374,7 @@ s32 WorldMapScene::TryInitOnCreate() {
     data_02088bdc.mProgressFlags |= pairBits;
     ShutDownConnection();
     gCurrentSlot = 0;
-    data_02085abc = data_02085abc & 0x7fffffff;
+    gCourseSetupFlags = gCourseSetupFlags & 0x7fffffff;
     data_ov008_020ee424 = data_ov008_020e79c4[worldIndex].mNodes;
     data_ov008_020ee3b4 = data_ov008_020e79c4[worldIndex].mPaths;
     data_ov008_020ee40c = data_ov008_020e79c4[worldIndex].mRoamingEntries;
@@ -1859,8 +1859,8 @@ void WorldMapScene::AdvanceMapState() {
         CopyGameStateToSaved();
         data_02085a6c = data_ov008_020ee424[data_02088bdc.mCourseIndex].mBits;
         u8 f = data_02085a50;
-        func_0200696c(0xd, 0, groupIndex, subgroupIndex, itemIndex, 0, 1, f, 1, GetSlotPower(0), 0xff, 1, 1, 0xff, 1, 0,
-                      -1);
+        SetupCourseAndRequestObject(0xd, 0, groupIndex, subgroupIndex, itemIndex, 0, 1, f, 1, GetSlotPower(0), 0xff, 1,
+                                    1, 0xff, 1, 0, -1);
     }
     AdvanceSelectionState();
 }
@@ -1988,7 +1988,7 @@ void WorldMapScene::AdvanceMenuState() {
                             data_02088f30 = 0;
                             mUnk_87f = 1;
                             mSaveWriteTimer = 0x78;
-                            data_02085974 |= 0x10;
+                            gSleepFlags |= 0x10;
                         }
                     } else if ((c & 2) != 0) {
                         StartSoundId(SE_SYS_BACK, 0);
@@ -2008,7 +2008,7 @@ void WorldMapScene::AdvanceMenuState() {
                         } else {
                             func_020131d8(0xf);
                         }
-                        data_02085974 &= ~0x10;
+                        gSleepFlags &= ~0x10;
                     }
                     break;
                 case 2:
@@ -2104,7 +2104,7 @@ void WorldMapScene::AdvanceSaveChoiceState() {
                     data_02088f30 = 0;
                     mUnk_87f = 2;
                     mSaveWriteTimer = 0x78;
-                    data_02085974 |= 0x10;
+                    gSleepFlags |= 0x10;
                 } else {
                     StartSoundId(SE_SYS_WINDOW_CLOSE, 0);
                     mUnk_87f = 4;
@@ -2125,7 +2125,7 @@ void WorldMapScene::AdvanceSaveChoiceState() {
             } else {
                 func_020131d8(0xf);
             }
-            data_02085974 &= ~0x10;
+            gSleepFlags &= ~0x10;
             break;
 
         case 3:

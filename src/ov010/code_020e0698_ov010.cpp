@@ -267,7 +267,7 @@ BOOL Goomba::TryClaimContactFromPlayer(Collider *collider, Collider *otherCollid
     }
     if (mIsSmall != 0 && ((SlotPlayer *) other)->mPower != SLOT_PLAYER_STATE_POWER_TINY) {
         if (otherCollider->mParams.mCategory == 1) {
-            if (func_ov000_0209d240(other) != 0) {
+            if (TryRecordContactFromPlayer(other) != 0) {
                 return 1;
             }
         } else if (TryRequestPowerThreeContact(other) != 0) {
@@ -872,7 +872,7 @@ BOOL Goomba::AdvanceNormalState() {
         mUnk_43c = mUnk_43c - 1;
     }
     AdvanceCurrentFuncOrDefault(0);
-    BOOL v1 = data_02085a84 != 0;
+    BOOL v1 = gLinkSessionKind != 0;
     if (v1) {
         Vector centerPos = ComputeVectorSum(mPos, mCenterOffset);
         if (IsSolidAtWrappedPosition(centerPos.x, centerPos.y)) {

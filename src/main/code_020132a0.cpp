@@ -61,7 +61,7 @@ UnkStruct_020137b8::~UnkStruct_020137b8() {
             ShutDownConnection();
         }
         ReleaseAllSlotFilesInBothSets();
-        if (func_020137b8_inline3(data_02085a84) && data_0208ae58 != 0) {
+        if (func_020137b8_inline3(gLinkSessionKind) && data_0208ae58 != 0) {
             ReleaseMainScreenOverlaysAndFiles();
             data_0208ae58 = 0;
         }
@@ -227,9 +227,9 @@ u32 CreateMainLoopRequestedObject(void) {
     a = data_0203bd30;
     data_0203bd2c = data_0203bd34;
     data_0203bd34 = a;
-    data_02085974 &= ~0x40;
+    gSleepFlags &= ~0x40;
     if (a == 4) {
-        data_02085a84 = 0;
+        gLinkSessionKind = 0;
         data_02088f30 = 1;
     }
     if (a == 0x146) {

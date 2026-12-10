@@ -537,7 +537,7 @@ BOOL PickupCoin::AdvanceNormalState() {
 }
 
 s32 PickupCoin::DrawObject() {
-    if (func_ov020_021316a8_inline(data_02085a84, 0)) {
+    if (func_ov020_021316a8_inline(gLinkSessionKind, 0)) {
         if (mBlinkHidden != 0) {
             return TRUE;
         }

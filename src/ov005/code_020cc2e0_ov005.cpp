@@ -207,7 +207,7 @@ void SaveResetScene::AdvanceUntilPressed() {
             SetupMessage(9);
             mState = 4;
             mTimer = 120;
-            data_02085974 = data_02085974 | 0x10;
+            gSleepFlags = gSleepFlags | 0x10;
             break;
         case 9:
             mState = 0;
@@ -247,7 +247,7 @@ void SaveResetScene::AdvanceResetState() {
         SetupMessage(8);
         mState = 0;
     }
-    data_02085974 = data_02085974 & ~0x10;
+    gSleepFlags = gSleepFlags & ~0x10;
 }
 
 void SaveResetScene::AdvanceChoiceState() {
@@ -277,7 +277,7 @@ void SaveResetScene::AdvanceChoiceState() {
                     SetupMessage(9);
                     mState = 4;
                     mTimer = 120;
-                    data_02085974 = data_02085974 | 0x10;
+                    gSleepFlags = gSleepFlags | 0x10;
                     break;
             }
         }

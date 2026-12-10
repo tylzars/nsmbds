@@ -116,7 +116,7 @@ void CourseScene::InitCourseSetup() {
     mPulseScale.mY = 0x1000;
     mPulseAngle = 0xe434;
     data_ov000_020ca890 = 0;
-    if ((data_02085abc & 2) != 0) {
+    if ((gCourseSetupFlags & 2) != 0) {
         data_ov000_020ca878 = 1;
     }
     if ((gSlotEntries[gCurrentSlot]->mFlags & 1) != 0) {

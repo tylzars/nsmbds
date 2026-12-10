@@ -599,7 +599,7 @@ void PairScene::AdvanceResultTimerThenChangeTally() {
         mResultTimer = 0;
         if (mMatchedPairCount >= mPairCount) {
             if (mMistakeCount == 0) {
-                func_ov128_020bc130();
+                SetOverrideKindSix();
             }
             StartStateAndClearRevealIfLive(4);
             ValueTableScene *v1 = gLiveObject;

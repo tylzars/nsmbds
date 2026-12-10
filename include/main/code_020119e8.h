@@ -32,7 +32,7 @@ void ResetHeapAndLoadSeqAndGroup(s32 a, s32 b);
 void ResetHeapAndLoadGroup(s32 a);
 void StopSeqAndAllSeqArcSlots(void);
 s32 TrySetTempoRatio(u16 a);
-void func_02011d94(s32 a);
+void RequestSoundEndIfLastRequest(s32 requestId);
 void SetSoundRequest(s32 a);
 BOOL IsCurrentSeqSlotEmpty(void);
 void StopSeqIfNoRequestAndSetLoadPending(s32 fadeFrames);

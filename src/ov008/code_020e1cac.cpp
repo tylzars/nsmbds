@@ -182,7 +182,7 @@ void AdvanceFadeAndSelectionState(void) {
             } else {
                 func_020131d8(15);
             }
-            data_02085974 = data_02085974 & ~0x10;
+            gSleepFlags = gSleepFlags & ~0x10;
             break;
         case 8:
             if (data_ov008_020f15b8 > 0) {
@@ -243,7 +243,7 @@ void StartLinesWithTimerAndFlag(void) {
     CreateLinesCanvasWithLayout(11, 0);
     data_ov008_020f15b4 = 7;
     data_ov008_020f15b8 = 0x78;
-    data_02085974 |= 0x10;
+    gSleepFlags |= 0x10;
 }
 
 void StartLinesWithTimer(void) {

@@ -222,7 +222,7 @@ u32 func_0201e744(void) {
     if (data_ov000_020ca8b4 + 0xfff >> 12 != 0) {
         if (SplitFlatItemIndex(gFlatItemIndex, 0, 0, &v)) {
             s32 t = data_0208b0f4[v];
-            if (t == 0xff || t < 0x70 && t != data_02088b70) {
+            if (t == 0xff || t < 0x70 && t != gRememberedSeqId) {
                 StopSeqIfNoRequestAndSetLoadPending(30);
             }
         }
@@ -262,7 +262,7 @@ Vector ComputeEntryPositionAndSetSlotBit(u32 entryId, s32 slot) {
 Vector SetSlotEntryAndComputePosition(s32 slot) {
     Vector v;
     u8 r;
-    s32 t = data_02085a84 != 0;
+    s32 t = gLinkSessionKind != 0;
     if (t) {
         if (GetSlotCharacter(slot) == 0) {
             r = data_0208b168[0]->mUnk_00;
@@ -426,7 +426,7 @@ u16 GetSlotRectRight(s32 slot) {
 }
 
 s32 GetSlotSeqId(s32 slot) {
-    s32 t = data_02085a84 != 0;
+    s32 t = gLinkSessionKind != 0;
     if (t) {
         return gSeqIdOverride;
     }

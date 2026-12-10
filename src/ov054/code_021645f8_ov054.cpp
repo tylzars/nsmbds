@@ -326,7 +326,7 @@ BOOL Surface::TryInitWater() {
         mWaveSpeed = -mWaveSpeed;
     }
     data_ov000_020cace0[v2] = 1;
-    BOOL v3 = data_02085a84 != 0;
+    BOOL v3 = gLinkSessionKind != 0;
     if (v3 == 0) {
         gTileMapView->ResetBgWaves(v2);
     }
@@ -416,7 +416,7 @@ void Surface::AdvanceMoveClampedToView() {
     }
     s32 slot = gCurrentSlot;
     if (data_ov000_020cace0[slot] == 2 && mSpeedPerCall != 0) {
-        BOOL isTwoScreen = data_02085a84 != 0;
+        BOOL isTwoScreen = gLinkSessionKind != 0;
         s32 viewTop;
         if (isTwoScreen) {
             s32 v4 = gViewTop[1];

@@ -82,7 +82,7 @@ void CourseScene::DrawCounters() {
     if (data_02088f34 != 0) {
         return;
     }
-    BOOL usesUpperFileIds = data_02085a84 != 0;
+    BOOL usesUpperFileIds = gLinkSessionKind != 0;
     if (usesUpperFileIds) {
         func_0200421c(10, data_ov052_0215c178, 0, 0, 0, 0, 0, 0, 0, 0, 0);
         return;
@@ -137,7 +137,7 @@ void CourseScene::DrawCounters() {
 
 void CourseScene::RefreshCounterDigits() {
     u32 coinCount = GetCoinCount(gCurrentSlot);
-    BOOL usesUpperFileIds = data_02085a84 != 0;
+    BOOL usesUpperFileIds = gLinkSessionKind != 0;
     if (usesUpperFileIds) {
         WriteDecimalDigitTiles(data_ov052_0215c178, data_ov052_0215c238, coinCount, 1, 0);
         return;
@@ -184,7 +184,7 @@ s32 CourseScene::TryInitOnCreate() {
     data_ov000_020ca86c = 0;
     if (mWorkAreaReady == 0) {
         data_ov000_020ca8d0 = 0;
-        BOOL e = data_02085a84 != 0;
+        BOOL e = gLinkSessionKind != 0;
         if (e) {
             InitUpperFileIdSetup();
         } else {
@@ -206,7 +206,7 @@ s32 CourseScene::TryInitOnCreate() {
         }
     }
     func_0200e7b8(0);
-    BOOL h = data_02085a84 != 0;
+    BOOL h = gLinkSessionKind != 0;
     if (h) {
         func_02012768();
         mUnk_60 = 8;
@@ -221,7 +221,7 @@ void InitMainScreenVram(void) {
     ClearFlagsAndTimers();
     func_02012768();
     SetRandomSeed(&gCountedRandomState, gRandomSeed);
-    BOOL e = data_02085a84 != 0;
+    BOOL e = gLinkSessionKind != 0;
     if (!e) {
         GX_ResetBankForBG();
         GX_ResetBankForOBJ();
@@ -257,7 +257,7 @@ void InitMainScreenVram(void) {
 
 void func_ov000_020a3114(void) {
     func_0201f624(data_02085a94, 1);
-    BOOL e = data_02085a84 != 0;
+    BOOL e = gLinkSessionKind != 0;
     if (e) {
         ResetPathProgress();
         RefreshPathLengths();
@@ -300,7 +300,7 @@ s32 CourseScene::Release() {
     if (a == 9) {
         CopyGameCountersToCache();
     }
-    BOOL e = data_02085a84 != 0;
+    BOOL e = gLinkSessionKind != 0;
     if (e) {
         ReleaseAlternateFilesAndResetTempo();
         if (mExitRequested != 0) {
@@ -315,11 +315,11 @@ s32 CourseScene::Release() {
         }
     }
     StopSubBgScrollWrites();
-    BOOL g = data_02085a84 != 0;
+    BOOL g = gLinkSessionKind != 0;
     if (g) {
         UnloadEntryArchiveSlot();
     }
-    data_02085974 &= ~0x80;
+    gSleepFlags &= ~0x80;
     return TRUE;
 }
 
@@ -349,7 +349,7 @@ void CourseScene::DrawPauseMenu() {
     if (data_02088f34 != 0) {
         return;
     }
-    BOOL usesUpperFileIds = data_02085a84 != 0;
+    BOOL usesUpperFileIds = gLinkSessionKind != 0;
     s32 panelShown = 0;
     if (usesUpperFileIds) {
         if (mMenuScale == 0x1000) {
@@ -440,7 +440,7 @@ void CourseScene::AdvanceActiveState() {
         goto end;
     }
     {
-        BOOL usesUpperFileIds = data_02085a84 != 0;
+        BOOL usesUpperFileIds = gLinkSessionKind != 0;
         if (usesUpperFileIds) {
             BOOL speedUpMusic = FALSE;
             s32 slotIndex = 0;
@@ -479,7 +479,7 @@ void CourseScene::AdvanceActiveState() {
     {
         BOOL g = data_ov000_020ca880 == 0;
         if (g) {
-            if (gTileMapView->func_ov000_020ace0c()) {
+            if (gTileMapView->UpdateStuckWatch()) {
                 data_ov000_020ca89c = 1;
                 gMenuPage = 9;
                 CreateLinesCanvasIfLayoutChanged(15, 0, data_ov000_020ca8cc);
@@ -607,7 +607,7 @@ void CourseScene::AdvancePauseMenuState() {
         return;
     }
     if (mMenuInputEnabled != 0) {
-        BOOL usesUpperFileIds = data_02085a84 != 0;
+        BOOL usesUpperFileIds = gLinkSessionKind != 0;
         u8 menuPage = gMenuPage;
         if (usesUpperFileIds) {
             switch (menuPage) {
@@ -891,9 +891,9 @@ void func_ov000_020a189c(u32 a) {
     u32 r5;
     u32 r4;
 
-    if (data_02085a84 == 1) {
+    if (gLinkSessionKind == 1) {
         RequestFadeOutAndEnableSubScreen(5, 1);
-    } else if (data_02085a84 == 2) {
+    } else if (gLinkSessionKind == 2) {
         RequestFadeOutAndEnableSubScreen(5, 0);
     } else {
         r5 = data_02085ac4 | 0x100;
@@ -929,7 +929,7 @@ void func_ov000_020a189c(u32 a) {
 }
 
 void RequestFadeOutAndEnableSubScreen(s32 a, u32 b) {
-    data_02085974 |= 0x80;
+    gSleepFlags |= 0x80;
     RequestObjectAndFadeOut(a, b);
     if (a == 3 || a == 5) {
         data_02085a20 = 0;
@@ -957,7 +957,7 @@ void RunCallbacksAndSavePaletteState(void) {
                 q->mLoadFunc();
             }
         }
-        if (func_ov000_020a1758_inline(data_02085a84)) {
+        if (func_ov000_020a1758_inline(gLinkSessionKind)) {
             p = data_ov000_020c6cdc;
         } else {
             p = data_ov000_020c6d38;
@@ -1013,7 +1013,7 @@ void CreateLinesCanvasForMenuPage(void) {
     s32 i;
     s32 r;
 
-    if (!func_ov000_020a1758_inline(data_02085a84)) {
+    if (!func_ov000_020a1758_inline(gLinkSessionKind)) {
         i = gMenuPage;
         r = data_ov000_020c6d74[i][data_ov000_020ca8ac];
         if (i == 1 || i == 3) {
@@ -1067,7 +1067,7 @@ void func_ov000_020a1470(u32 a, u32 b) {
 }
 
 void func_ov000_020a140c(void) {
-    if (func_ov000_020a1758_inline(data_02085a84)) {
+    if (func_ov000_020a1758_inline(gLinkSessionKind)) {
         return;
     }
     u32 t = data_ov000_020ca8d0;

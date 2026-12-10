@@ -3499,12 +3499,12 @@ data_ov129_0212073c kind:data(any) addr:0x0212073c
 data_ov129_02120754 kind:data(any) addr:0x02120754
 data_ov129_0212076c kind:data(word[6]) addr:0x0212076c
 data_ov129_02120784 kind:data(any) addr:0x02120784
-data_ov129_02120794 kind:data(any) addr:0x02120794
+gLowerWrongFigureImages kind:data(any) addr:0x02120794
 data_ov129_021207a4 kind:data(any) addr:0x021207a4
 data_ov129_021207bc kind:data(any) addr:0x021207bc
 data_ov129_021207d4 kind:data(any) addr:0x021207d4
 data_ov129_021207ec kind:data(any) addr:0x021207ec
-data_ov129_021207fc kind:data(any) addr:0x021207fc
+gUpperWrongFigureImages kind:data(any) addr:0x021207fc
 data_ov129_0212080c kind:data(any) addr:0x0212080c
 data_ov129_02120824 kind:data(any) addr:0x02120824
 data_ov129_0212083c kind:data(word[6]) addr:0x0212083c

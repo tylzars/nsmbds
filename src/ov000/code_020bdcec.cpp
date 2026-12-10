@@ -235,7 +235,7 @@ static inline Unk020bf958Fn func_ov000_020ca0bc_inline() {
 }
 
 static inline BOOL func_020bd6b4_inline1(void) {
-    return data_02085a84 ? 1 : 0;
+    return gLinkSessionKind ? 1 : 0;
 }
 
 static inline BOOL func_020bd6b4_inline3(void) {
@@ -247,7 +247,7 @@ static inline s32 func_020bd6b4_inline2(void) {
 }
 
 static inline BOOL func_020bec0c_inline1(void) {
-    return data_02085a84 ? 1 : 0;
+    return gLinkSessionKind ? 1 : 0;
 }
 
 static inline u32 func_ov000_020bf530_inline(void) {
@@ -259,7 +259,7 @@ static inline BOOL func_020c01f4_inline1(s32 a) {
 }
 
 static inline BOOL func_020c03c8_inline1(void) {
-    return data_02085a84 ? 1 : 0;
+    return gLinkSessionKind ? 1 : 0;
 }
 
 UnkStruct_020c0e18::UnkStruct_020c0e18() {}
@@ -277,7 +277,7 @@ void SubScreenPanel::LoadSubScreenGraphics(s32 b) {
     if (b == gCurrentSlot) {
         reg_G2S_DB_BG0CNT = (reg_G2S_DB_BG0CNT & 0x43) | 0xa00;
         reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & 0x43) | 0xb00;
-        n = data_02085a84 != 0;
+        n = gLinkSessionKind != 0;
         if (n == 0) {
             reg_G2S_DB_BG1CNT = (reg_G2S_DB_BG1CNT & 0x43) | 0x4e00;
             reg_G2S_DB_BG2CNT = (reg_G2S_DB_BG2CNT & 0x43) | 0x4c00;
@@ -355,7 +355,7 @@ void SubScreenPanel::LoadSubScreenGraphics(s32 b) {
     data_ov000_020cc0d4 = 0;
     mButtonState[b] = 0;
     n = 0;
-    if (data_02085a84 != 0) {
+    if (gLinkSessionKind != 0) {
         n = 1;
     }
     if (n != 0) {
@@ -1137,10 +1137,10 @@ void SubScreenPanel::DrawBoxAndContent(s32 b) {
     }
     e = func_020bd6b4_inline1();
     func_0200419c(data_ov000_020ca01c[e != 0], data_ov000_020c9fe4[e != 0], 0, 0, 0, 0, 0, 0, 0, v1, v2);
-    if (data_02085a60 == 0) {
+    if (gStuckWatchMode == 0) {
         return;
     }
-    if ((data_02085a60 & 0x80) != 0) {
+    if ((gStuckWatchMode & 0x80) != 0) {
         w = 2;
     } else {
         w = 0;

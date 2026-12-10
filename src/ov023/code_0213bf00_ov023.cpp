@@ -447,7 +447,7 @@ void Sanbo::ReactToProjectile() {
     RemoveContactSegmentOrDefeat();
 }
 
-void Sanbo::func_v48() {
+void Sanbo::ReactToSpinJumpContact() {
     AddScoreAtOffsetUnlessTwoSlots(1, 0, 0x18000, mOwnerSlot);
     StartSoundId(SE_EMY_KAME_KERU, &mPos);
     RemoveContactSegmentOrDefeat();
@@ -570,7 +570,7 @@ void ResolveSegmentContact(Collider *ownCollider, Collider *otherCollider) {
             return;
         }
         if (func_ov023_0213c1bc_inlineC(otherObject)) {
-            if (sanbo->func_ov000_0209d0ec((ReactiveObject *) otherObject) != 0) {
+            if (sanbo->TryRequestSpinJumpContact((ReactiveObject *) otherObject) != 0) {
                 sanbo->TrySetContactSegment(ownCollider);
                 return;
             }

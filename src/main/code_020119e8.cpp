@@ -93,43 +93,43 @@ void UpdateSoundRequest(void) {
         return;
     }
     if (data_02088b8c[gCurrentSlot] == 0 && (data_02088b54 & 2) == 0) {
-        if (gSoundRequest == -2 && data_02088b7c != 0 && data_02088b78 != 0) {
-            if (--data_02088b7c == 0) {
+        if (gSoundRequest == -2 && gSeqResumeTimer != 0 && gIsSeqResumeAllowed != 0) {
+            if (--gSeqResumeTimer == 0) {
                 gSoundRequest = -3;
             }
         }
         if (gSoundRequest != -2) {
-            if (gSoundRequest != data_02088b80 || gSoundRequest == 18) {
-                data_02088b7c = 0;
+            if (gSoundRequest != gLastSoundRequest || gSoundRequest == 18) {
+                gSeqResumeTimer = 0;
                 if (gSoundRequest == -1) {
-                    if (data_02088b80 == data_02088b88) {
-                        if (data_02088b88 == 18) {
-                            if (data_02088b50 != 0) {
-                                data_02088b50--;
+                    if (gLastSoundRequest == gEndRequestedSoundId) {
+                        if (gEndRequestedSoundId == 18) {
+                            if (gForcedSeqStartCount != 0) {
+                                gForcedSeqStartCount--;
                             }
                         } else {
-                            data_02088b50 = 0;
+                            gForcedSeqStartCount = 0;
                         }
-                        if (data_02088b50 != 0) {
-                            gSoundRequest = data_02088b88;
+                        if (gForcedSeqStartCount != 0) {
+                            gSoundRequest = gEndRequestedSoundId;
                         } else {
                             StopSeqAndClearRequest(30);
-                            data_02088b7c = 60;
+                            gSeqResumeTimer = 60;
                         }
                     } else {
-                        gSoundRequest = data_02088b80;
+                        gSoundRequest = gLastSoundRequest;
                     }
                 } else if (gSoundRequest == -3) {
-                    StartSeqUnlessCurrent(data_02088b70, 0);
+                    StartSeqUnlessCurrent(gRememberedSeqId, 0);
                     gSoundRequest = -1;
                 } else if (gSoundRequest == 18) {
-                    data_02088b50++;
+                    gForcedSeqStartCount++;
                     StartSeqUnlessCurrent(gSoundRequest, 1);
                 } else {
-                    data_02088b50 = 0;
+                    gForcedSeqStartCount = 0;
                     StartSeqUnlessCurrent(gSoundRequest, 0);
                 }
-                data_02088b80 = gSoundRequest;
+                gLastSoundRequest = gSoundRequest;
                 gSoundRequest = -2;
             }
         }
@@ -232,11 +232,11 @@ void RefreshSoundBounds(void) {
 }
 
 s32 StartSeqRememberingId(s32 a) {
-    data_02088b70 = a & 127;
+    gRememberedSeqId = a & 127;
     if (a & 128) {
         return 0;
     }
-    if (data_02088b80 != -1) {
+    if (gLastSoundRequest != -1) {
         return 0;
     }
     return StartSeqUnlessCurrent(a, 0);
@@ -245,7 +245,7 @@ s32 StartSeqRememberingId(s32 a) {
 s32 StartSeqUnlessCurrent(s32 sequenceId, s32 force) {
     s32 c;
 
-    data_02088b80 = -1;
+    gLastSoundRequest = -1;
     if (data_02088f34 != 0) {
         return 0;
     }
@@ -265,12 +265,12 @@ s32 StartSeqUnlessCurrent(s32 sequenceId, s32 force) {
 void StopSeqAndClearRequest(s32 a) {
     gCurrentSeqId = -1;
     gSoundRequest = -2;
-    data_02088b80 = -1;
+    gLastSoundRequest = -1;
     func_0204e420(a);
 }
 
 static inline BOOL func_02011df4_inline(void) {
-    return data_02088b80 == -1;
+    return gLastSoundRequest == -1;
 }
 
 void StopSeqIfNoRequestAndSetLoadPending(s32 fadeFrames) {
@@ -288,10 +288,10 @@ void SetSoundRequest(s32 request) {
     gSoundRequest = request;
 }
 
-void func_02011d94(s32 a) {
-    if (data_02088b80 == a) {
+void RequestSoundEndIfLastRequest(s32 requestId) {
+    if (gLastSoundRequest == requestId) {
         gSoundRequest = -1;
-        data_02088b88 = a;
+        gEndRequestedSoundId = requestId;
     }
 }
 
@@ -422,7 +422,7 @@ void LoadSlotSeqIfPending(void) {
 }
 
 static inline BOOL func_020119e8_inline(void) {
-    return data_02085a84 != 0;
+    return gLinkSessionKind != 0;
 }
 
 void CreatePlayerHeapOrLoadSequences(void) {

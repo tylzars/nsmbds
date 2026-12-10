@@ -8,12 +8,12 @@ class TileMapView;
 struct Unk020bbbdcB {
     /* 00 */ s32 mMinVerticalTarget;
     /* 04 */ s32 mSuspendedMinVerticalTarget;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
+    /* 08 */ s32 mTopFollowTarget;
+    /* 0c */ s32 mBottomFollowTarget;
+    /* 10 */ s32 mTopAlternateFollowTarget;
+    /* 14 */ s32 mBottomAlternateFollowTarget;
+    /* 18 */ s32 mTopFollowOffset;
+    /* 1c */ s32 mBottomFollowOffset;
     /* 20 */ s32 mUnk_20;
     /* 24 */ s32 mUnk_24;
 };
@@ -73,11 +73,11 @@ struct Unk020bbbdcK {
 
 typedef void (TileMapView::*Unk020bbbdcFn)(u32);
 
-extern s32 data_ov000_020cad64[];
+extern s32 gBottomBoundOverrides[];
 extern s32 data_ov000_020cad9c[];
 extern s32 data_ov000_020cae14[];
 extern u16 data_ov000_020cacb0;
-extern u8 data_ov000_020caccc[];
+extern u8 gIsAlternateFollowActive[];
 extern s32 data_ov000_020cacf4;
 extern s32 data_ov000_020cacfc;
 extern u8 data_ov000_020cace8[];

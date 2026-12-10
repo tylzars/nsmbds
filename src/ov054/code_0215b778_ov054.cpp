@@ -587,7 +587,7 @@ BOOL FlyingRandomBlock::AdvanceNormalState() {
 }
 
 BOOL FlyingRandomBlock::IsReadyToEnd() {
-    if ((data_02085abc & 2) != 0) {
+    if ((gCourseSetupFlags & 2) != 0) {
         return 0;
     }
     if (func_ov000_020a6c9c(&mTileContact) != 0) {

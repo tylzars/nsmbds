@@ -308,7 +308,7 @@ s32 PlainEntryPickScreen::AdvanceOnExecute() {
         if (mWriteMessageTimer == 0) {
             RenderTextToScreenMap(136, 0, 0, 1, 0);
             data_0203ab6c = 0;
-            data_02085974 &= ~0x10;
+            gSleepFlags &= ~0x10;
         }
     }
     if (mIsMenuOpen == 1) {
@@ -686,7 +686,7 @@ void func_ov126_02098e60(s32 a) {}
 
 BOOL PlainEntryPickScreen::TryWriteRequestedValueTable() {
     if (data_ov130_021395e0 == 1 && data_0208b614->IsFadeClear() != 0) {
-        data_02085974 |= 0x10;
+        gSleepFlags |= 0x10;
         RenderTextToScreenMap(137, 0, 0, 1, 0);
         BOOL isWritten = TryWriteValueTableBlock(&data_02088bdc.mValueTableBlock);
         data_ov130_021395e0 = 0;

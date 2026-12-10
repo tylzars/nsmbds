@@ -494,7 +494,7 @@ BOOL Block::AdvanceActivate() {
                     timerStarted = 1;
                 }
             }
-            if ((data_02085abc & 0x40) != 0) {
+            if ((gCourseSetupFlags & 0x40) != 0) {
                 timerStarted = 0;
             }
             if (timerStarted != 0) {

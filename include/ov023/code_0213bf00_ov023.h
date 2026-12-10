@@ -33,7 +33,7 @@ public:
     virtual void ReactToProjectile();
     virtual void ReactToPlayerAttack();
     virtual void ReactToPowerThreeContact();
-    virtual void func_v48();
+    virtual void ReactToSpinJumpContact();
     virtual void ReactToBlueShellSlide();
     BOOL IsSegmentOutOfBounds(s32 a);
     BOOL TrySetContactSegment(Collider *a);

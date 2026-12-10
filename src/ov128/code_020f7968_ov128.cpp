@@ -515,7 +515,7 @@ void UnkStruct_020f7968::EnterFlyStateAfterCountdown(s32 playerIndex) {
 }
 
 void UnkStruct_020f7968::AdvanceMicFlyUntilTop(s32 playerIndex) {
-    if (func_0200513c() == 0) {
+    if (IsRecentlySlept() == 0) {
         CopyMicSamples();
         mMicLevel = ComputeMicLevel();
     }

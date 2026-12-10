@@ -8,5 +8,5 @@ void InitSubOamEntries(void);
 void SetupSubObjBanksAndCapture(void);
 void SetupSubBgBanksAndCapture(void);
 void SetOverrideKind(s32 a);
-void func_ov128_020bc130(void);
+void SetOverrideKindSix(void);
 void SetKindPositions(void);

@@ -6,7 +6,7 @@
 #include "ov000/code_020a03ac.h"
 
 static inline BOOL func_ov010_020cf040_inline() {
-    return data_02085a84 != 0;
+    return gLinkSessionKind != 0;
 }
 
 static inline BOOL func_ov010_020cf0f0_inline(ReactiveObject *a) {

@@ -34,7 +34,7 @@ const u8 gPartQuadBarTextureSourceIndices[56] = {
     0x2e, 0x2f, 0x30, 0x31, 0x32, 0x33, 0x34, 0x35, 0x36, 0x37, 0x38, 0x39, 0x3a, 0x3b, 0x40, 0x41, 0x42, 0x43};
 
 static inline BOOL func_ov010_020f6640_inline() {
-    return data_02085a84 != 0;
+    return gLinkSessionKind != 0;
 }
 
 static inline s32 func_ov010_020f73d8_inline1(s64 a, s64 b) {
@@ -743,7 +743,7 @@ void PartQuadBar::DrawDoubleHorizontal(Vector *pos, u16 angle) {
 }
 
 void LoadPartQuadBarFiles(void) {
-    BOOL hasSmallLimit = data_02085a84 != 0;
+    BOOL hasSmallLimit = gLinkSessionKind != 0;
     const u8 *indexCursor = gPartQuadBarTextureSourceIndices;
     const u8 *indexEnd = data_ov010_02122630;
     u32 rowLimit = hasSmallLimit != 0 ? 0x44 : 0x8e;

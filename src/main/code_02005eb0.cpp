@@ -19,7 +19,7 @@
 #include "code_0206f3bc.h"
 
 static inline BOOL func_02006968_inline(void) {
-    return data_02085a84 != 0;
+    return gLinkSessionKind != 0;
 }
 
 const char data_02026258[] = "CPS"
@@ -41,18 +41,19 @@ const char data_02026258[] = "CPS"
                              "PC4"
                              "SPs";
 
-void func_0200696c(u32 objectId, s32 param_2, u8 groupIndex, u8 subgroupIndex, u8 itemIndex, u8 slotIndex, u8 slotMask,
-                   u8 firstSlotCharacter, u8 secondSlotCharacter, u8 slotPower, u8 subitemIndex, u8 param_12,
-                   u32 param_13, u32 param_14, u32 param_15, u32 param_16, u32 randomSeed) {
-    ObjectArgument a;
-    u16 b;
+void SetupCourseAndRequestObject(u32 objectId, s32 linkSessionKind, u8 groupIndex, u8 subgroupIndex, u8 itemIndex,
+                                 u8 slotIndex, u8 slotMask, u8 firstSlotCharacter, u8 secondSlotCharacter, u8 slotPower,
+                                 u8 subitemIndex, u8 setupBits, u32 param_13, u32 param_14, u32 param_15, u32 param_16,
+                                 u32 randomSeed) {
+    ObjectArgument argumentFields;
+    u16 flatItemIndex;
     u8 slotCount;
     u32 objectArgument;
     data_02087670 = 0;
     gCurrentGroup = groupIndex;
     gCurrentSubgroup = subgroupIndex;
     data_02085a4c = itemIndex;
-    b = ComputeFlatItemIndex(groupIndex, subgroupIndex, itemIndex);
+    flatItemIndex = ComputeFlatItemIndex(groupIndex, subgroupIndex, itemIndex);
     slotCount = 0;
     if (slotMask & 1) {
         slotCount++;
@@ -66,30 +67,30 @@ void func_0200696c(u32 objectId, s32 param_2, u8 groupIndex, u8 subgroupIndex, u
     SetSlotCharacter(1, secondSlotCharacter);
     SetSlotPower(0, slotPower);
     SetSlotPower(1, slotPower);
-    *((u32 *) (&a)) = 0;
-    a.mUnk_02 = b;
-    a.mUnk_01 = subitemIndex;
-    objectArgument = *((u32 *) (&a));
-    if (param_12 & 1) {
-        data_02085abc &= ~1;
+    *((u32 *) (&argumentFields)) = 0;
+    argumentFields.mUnk_02 = flatItemIndex;
+    argumentFields.mUnk_01 = subitemIndex;
+    objectArgument = *((u32 *) (&argumentFields));
+    if (setupBits & 1) {
+        gCourseSetupFlags &= ~1;
     } else {
-        data_02085abc |= 1;
+        gCourseSetupFlags |= 1;
     }
-    if (param_12 & 2) {
-        data_02085abc |= 2;
+    if (setupBits & 2) {
+        gCourseSetupFlags |= 2;
     } else {
-        data_02085abc &= ~2;
+        gCourseSetupFlags &= ~2;
     }
     func_0200a784(data_02085ad4[0], 0);
     func_0200a784(data_02085ad4[1], 1);
     if (func_02006968_inline()) {
-        data_02085abc &= ~0x10;
+        gCourseSetupFlags &= ~0x10;
     } else {
-        data_02085abc |= 0x10;
+        gCourseSetupFlags |= 0x10;
     }
     gCurrentSlot = slotIndex;
     data_02085a20 = 1;
-    data_02085a84 = param_2;
+    gLinkSessionKind = linkSessionKind;
     RequestObjectAndFadeOut(objectId, objectArgument);
     gScreenTransitionHolder.mScreenTransition.EnableSubScreenBothSlots();
     gRandomSeed = randomSeed;

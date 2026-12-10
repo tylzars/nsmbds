@@ -1,15 +1,15 @@
 #include "autoload_3/data_02088b4c.h"
 
 u16 gTempoRatio;
-u16 data_02088b50;
+u16 gForcedSeqStartCount;
 u32 data_02088b84;
-s32 data_02088b88;
+s32 gEndRequestedSoundId;
 s32 gSoundRequest;
-s32 data_02088b80;
-s32 data_02088b7c;
-s32 data_02088b78;
+s32 gLastSoundRequest;
+s32 gSeqResumeTimer;
+s32 gIsSeqResumeAllowed;
 s32 data_02088b5c;
-s32 data_02088b70;
+s32 gRememberedSeqId;
 s32 data_02088b6c;
 s32 gCurrentSeqId;
 s32 data_02088b74;

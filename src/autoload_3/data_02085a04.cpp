@@ -1,7 +1,7 @@
 #include "autoload_3/data_02085a04.h"
 
 u8 data_02085a64;
-u8 data_02085a60;
+u8 gStuckWatchMode;
 u8 data_02085a5c;
 u8 data_02085a58;
 u8 gCountedRandomAdvanceCount;

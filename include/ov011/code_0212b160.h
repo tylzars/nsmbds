@@ -236,7 +236,7 @@ public:
     /* 7b9 */ s8 mAttackChainCount;
     /* 7ba */ s8 mSlipChainCount;
     /* 7bb */ s8 mBlueShellChainCount;
-    /* 7bc */ s8 mUnk_7bc;
+    /* 7bc */ s8 mNetAttackChainCount;
     /* 7bd */ u8 mUnk_7bd;
     /* 7be */ u8 mUnk_7be;
     /* 7bf */ u8 mSpeedTableIndex;
@@ -268,7 +268,6 @@ public:
 
 extern u8 gKeySetting;
 
-
 extern "C" {
 void SetSlotPower(s32 slotIndex, s8 value);
 }
@@ -278,4 +277,3 @@ void RequestFadeOutAndEnableSubScreen(s32 a, u32 b);
 
 void func_ov011_0212dbac(void *a);
 void func_ov011_0212dbd8(void *a);
-

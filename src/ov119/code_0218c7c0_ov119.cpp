@@ -72,7 +72,7 @@ s32 PathWiggler::Release() {
 }
 
 BOOL PathWiggler::IsSegmentOutOfBounds(s32 segmentIndex) {
-    if (data_02085abc & 2) {
+    if (gCourseSetupFlags & 2) {
         return FALSE;
     }
     BoundsRect v2;

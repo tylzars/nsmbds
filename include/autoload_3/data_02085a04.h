@@ -3,7 +3,7 @@
 #include "types.h"
 
 extern u8 data_02085a64;
-extern u8 data_02085a60;
+extern u8 gStuckWatchMode;
 extern u8 data_02085a5c;
 extern u8 data_02085a58;
 extern u8 gCountedRandomAdvanceCount;

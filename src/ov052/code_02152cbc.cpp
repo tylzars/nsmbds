@@ -99,7 +99,7 @@ void CourseScene::InitUpperFileIdSetup() {
         }
     }
     data_ov000_020ca898 = 1;
-    if (func_ov052_02152cbc_inline(data_02085a84)) {
+    if (func_ov052_02152cbc_inline(gLinkSessionKind)) {
         data_ov000_020ca898 |= 4;
     }
     data_ov000_020ca870 = 0;
@@ -112,7 +112,7 @@ void CourseScene::InitUpperFileIdSetup() {
     mInputClearPending[0] = 0;
     mInputClearPending[1] = 0;
     mMenuScale = 0;
-    if ((data_02085abc & 2) != 0) {
+    if ((gCourseSetupFlags & 2) != 0) {
         data_ov000_020ca878 = 1;
     }
     if ((gSlotEntries[currentSlot]->mFlags & 1) != 0) {

@@ -28,11 +28,11 @@
 #include "code_01ffa438.h"
 
 u8 data_02039810 = 1;
-void (*data_02039818)(void) = (void (*)(void)) NopHook;
+void (*gSleepEndHook)(void) = (void (*)(void)) NopHook;
 s32 (*data_02039824)(void) = NopHook;
-void (*data_02039814)(void) = (void (*)(void)) NopHook;
-s32 (*data_0203981c)(void) = NopHook;
-s32 (*data_02039820)(void) = NopHook;
+void (*gSleepStartHook)(void) = (void (*)(void)) NopHook;
+s32 (*gSleepInHook)(void) = NopHook;
+s32 (*gSleepOutHook)(void) = NopHook;
 void (*data_02039828[2])(void) = {func_02004e20, func_02004e20};
 void (*gMainFunctions[2])(void) = {func_02004e5c, InitAndRunMainLoop};
 u16 data_02039838[48] = {0x0, 0x0, 0x7fff, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0,
@@ -387,106 +387,106 @@ void StopDmaByStartTiming(void) {
 }
 
 void UpdateSleep(void) {
-    u8 a;
-    u8 b;
-    s32 c;
+    u8 connectionState;
+    u8 sleepState;
+    s32 delayTimer;
     BOOL d;
-    u8 e;
-    BOOL f;
-    BOOL g;
-    u16 h;
-    u8 i;
-    BOOL j;
-    a = data_020887fc;
-    b = data_0208596c;
-    c = data_0208597c;
+    u8 flags;
+    BOOL hasHighFlags;
+    BOOL isLcdCutMode;
+    u16 buttonXyBits;
+    u8 amountPerCall;
+    BOOL isConnectionStateNotZeroOrNine;
+    connectionState = data_020887fc;
+    sleepState = gSleepState;
+    delayTimer = gSleepDelayTimer;
     d = 1;
-    j = 0;
-    if (a != 0) {
-        j = a != 9;
+    isConnectionStateNotZeroOrNine = 0;
+    if (connectionState != 0) {
+        isConnectionStateNotZeroOrNine = connectionState != 9;
     }
-    if (!j) {
+    if (!isConnectionStateNotZeroOrNine) {
         if (IsWirelessEnabled() == 0) {
             d = 0;
         }
     }
     if (d) {
-        data_02085974 |= 2;
+        gSleepFlags |= 2;
     } else {
-        data_02085974 &= ~2;
+        gSleepFlags &= ~2;
     }
-    e = data_02085974;
-    f = (e & ~0x1f) != 0;
-    g = (e & 0x1f) != 0;
-    h = ((OSSystemWork *) 0x027ffc00)->mButtonXY;
-    i = data_02039810;
-    d = (h & 0x8000) >> 15;
-    if (b == 0 && d != 0 && !f) {
-        data_02039814();
+    flags = gSleepFlags;
+    hasHighFlags = (flags & ~0x1f) != 0;
+    isLcdCutMode = (flags & 0x1f) != 0;
+    buttonXyBits = ((OSSystemWork *) 0x027ffc00)->mButtonXY;
+    amountPerCall = data_02039810;
+    d = (buttonXyBits & 0x8000) >> 15;
+    if (sleepState == 0 && d != 0 && !hasHighFlags) {
+        gSleepStartHook();
         SaveBacklight();
-        b = 1;
+        sleepState = 1;
     }
-    if (b == 1) {
-        c = data_0203981c();
-        b = 2;
+    if (sleepState == 1) {
+        delayTimer = gSleepInHook();
+        sleepState = 2;
     }
-    if (b == 2) {
+    if (sleepState == 2) {
         if (!d) {
             RestoreBacklightOrHalt();
-            b = 5;
-            c = 1;
-        } else if (c <= 0) {
-            if (g) {
+            sleepState = 5;
+            delayTimer = 1;
+        } else if (delayTimer <= 0) {
+            if (isLcdCutMode) {
                 PM_SetLCDPower(0);
             }
-            b = 3;
+            sleepState = 3;
         } else {
-            c -= i;
+            delayTimer -= amountPerCall;
         }
     }
-    if (b == 3) {
-        data_02085978 = 1;
-        data_02085980 = 0;
-        if (!g) {
+    if (sleepState == 3) {
+        gIsRecentlySlept = 1;
+        gFramesSinceSleep = 0;
+        if (!isLcdCutMode) {
             StopDmaByStartTiming();
             PM_GoSleepMode(12, 0, 0);
-            b = 4;
+            sleepState = 4;
         } else if (!d) {
-            b = 4;
+            sleepState = 4;
         }
     }
-    if (b == 4) {
+    if (sleepState == 4) {
         if (PM_GetLCDPower() == 1 || PM_SetLCDPower(1) == 1) {
             RestoreBacklightOrHalt();
-            b = 5;
-            c = 1;
+            sleepState = 5;
+            delayTimer = 1;
         }
     }
-    if (b == 5) {
-        if (c <= 0) {
-            if (!f) {
-                c = data_02039820();
-                b = 6;
+    if (sleepState == 5) {
+        if (delayTimer <= 0) {
+            if (!hasHighFlags) {
+                delayTimer = gSleepOutHook();
+                sleepState = 6;
             }
         } else {
-            c -= i;
+            delayTimer -= amountPerCall;
         }
     }
-    if (b == 6) {
-        if (c > 0) {
-            c -= i;
+    if (sleepState == 6) {
+        if (delayTimer > 0) {
+            delayTimer -= amountPerCall;
         } else {
-            data_02039818();
-            b = 0;
+            gSleepEndHook();
+            sleepState = 0;
         }
     }
-    if (data_02085978 != 0 && !d) {
-        data_02085980 += i;
-        if (data_02085980 >= 30) {
-            data_02085978 = 0;
-            data_02085980 = 0;
+    if (gIsRecentlySlept != 0 && !d) {
+        gFramesSinceSleep += amountPerCall;
+        if (gFramesSinceSleep >= 30) {
+            gIsRecentlySlept = 0;
+            gFramesSinceSleep = 0;
         }
     }
-    data_0208596c = b;
-    data_0208597c = c;
+    gSleepState = sleepState;
+    gSleepDelayTimer = delayTimer;
 }

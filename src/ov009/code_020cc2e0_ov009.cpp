@@ -255,8 +255,8 @@ s32 TitleMenu::TryInitOnCreate() {
         } else {
             gMenuSelected = 0;
         }
-        if (data_02085a84 >= 2) {
-            data_02085a84 = 1;
+        if (gLinkSessionKind >= 2) {
+            gLinkSessionKind = 1;
         }
         mTextPanel.LoadMessages(1);
         data_02085a50 = 0;
@@ -1098,7 +1098,7 @@ void TitleMenu::ConfirmSlotPairSecond() {
     }
     if ((mSlotInfos[mSlotPairSecond].mStatusBits & SLOT_SUMMARY_FLAG_WRITTEN) == 0) {
         data_02088f30 = 0;
-        data_02085974 |= 0x10;
+        gSleepFlags |= 0x10;
     }
     mEntryIndex = mSlotPairSecond + 3;
     mStepTimer = 3;
@@ -1179,7 +1179,7 @@ void TitleMenu::AdvanceSlotPairChoiceInput() {
 
 void TitleMenu::AcceptSlotPairChoice() {
     data_02088f30 = 0;
-    data_02085974 |= 0x10;
+    gSleepFlags |= 0x10;
     mChoiceIndex = 0;
     mStep = 13;
     mEntryIndex = TITLE_MENU_ENTRY_INDEX_FIRST_BUTTON;
@@ -1230,7 +1230,7 @@ void TitleMenu::AdvanceSlotPairCopyAfterTimer() {
             }
         }
         mSubCanvasSlideTimer = 24;
-        data_02085974 &= ~0x10;
+        gSleepFlags &= ~0x10;
         data_02088f30 = 1;
         StartSoundId(SE_SYS_FILE_COPY_END, 0);
     } else {
@@ -1674,7 +1674,7 @@ void TitleMenu::AdvanceSingleSlotChoiceInput() {
 void TitleMenu::AcceptSingleSlotChoice() {
     mChoiceIndex = 0;
     data_02088f30 = 0;
-    data_02085974 |= 0x10;
+    gSleepFlags |= 0x10;
     mStep = 3;
     mStepTimer = 3;
     mSingleSlotEntryIndex = TITLE_MENU_SINGLE_SLOT_ENTRY_INDEX_FIRST_BUTTON;
@@ -1747,7 +1747,7 @@ void TitleMenu::AdvanceSingleSlotEraseAfterTimer() {
             }
         }
         mSubCanvasSlideTimer = 24;
-        data_02085974 &= ~0x10;
+        gSleepFlags &= ~0x10;
         data_02088f30 = 1;
         StartSoundId(SE_SYS_FILE_DELETE_END, 0);
     } else {

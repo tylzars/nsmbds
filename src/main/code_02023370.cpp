@@ -179,15 +179,15 @@ void LoadOverlayAndSetHandlers(u32 b) {
         SetupSoundGroupWithOne(0);
     }
     func_02023318((Unk02022cb4 *) LoadFileToHeapAndStoreCache(FILE_PARTICLE_MGVS_SPL_SPA));
-    data_02039814 = (void (*)(void)) MuteAndClearSeqCounts;
+    gSleepStartHook = (void (*)(void)) MuteAndClearSeqCounts;
     if (ConnectionMB_IsMultiBootChild() != 0) {
-        data_0203981c = func_02023670;
-        data_02039820 = func_02023664;
+        gSleepInHook = func_02023670;
+        gSleepOutHook = func_02023664;
     } else {
-        data_0203981c = func_020017b0;
-        data_02039820 = func_020017a4;
+        gSleepInHook = func_020017b0;
+        gSleepOutHook = func_020017a4;
     }
-    data_02039818 = (void (*)(void)) UnmuteAndSetSeqCounts;
+    gSleepEndHook = (void (*)(void)) UnmuteAndSetSeqCounts;
     data_02039824 = AdvanceSoundIfReady;
 }
 

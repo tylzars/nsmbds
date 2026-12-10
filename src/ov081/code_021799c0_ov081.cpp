@@ -261,7 +261,7 @@ void UnkStruct_0217b728::ReactToProjectile() {
     SetCurrentFunc(&UnkStruct_0217b728::AdvanceShrinkCreateThenEnd, 0);
 }
 
-void UnkStruct_0217b728::func_v48() {
+void UnkStruct_0217b728::ReactToSpinJumpContact() {
     GetObjectBySlot(mOwnerSlot);
     AddScoreAtOffsetUnlessTwoSlots(1, 0, 0x18000, mOwnerSlot);
     StartSoundId(SE_EMY_PAKKUN_DOWN, &mPos);

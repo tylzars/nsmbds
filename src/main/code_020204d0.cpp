@@ -166,7 +166,7 @@ s32 LoadSlotPlayerFiles(void) {
     s32 t;
     func_02009c64(FILE_PLAYER_PL_LZ_BIN, 1);
     func_02009c64(FILE_PLAYER_PL2_LZ_BIN, 1);
-    t = data_02085a84 != 0;
+    t = gLinkSessionKind != 0;
     if (!t) {
         func_02009c64(FILE_PLAYER_PLNOVS_LZ_BIN, 1);
     }
@@ -200,7 +200,7 @@ void ResetAllSlots(void) {
         gLivesRemaining[i] = 5;
         gCoinCounts[i] = 0;
         gScores[i] = 0;
-        t = data_02085a84 != 0;
+        t = gLinkSessionKind != 0;
         if (!t) {
             data_0208b32c[i] = 1;
         } else {
@@ -266,7 +266,7 @@ void AddLifeToSlot(u32 slotIndex) {
 }
 
 s32 RemoveLifeFromSlot(u32 slotIndex) {
-    s32 t = data_02085a84 != 0;
+    s32 t = gLinkSessionKind != 0;
     if (t) {
         if (gLivesLevel == 2) {
             return gLivesRemaining[slotIndex];

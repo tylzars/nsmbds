@@ -455,7 +455,7 @@ void TileMapView::ResetSlot(Vector *b, s32 c, BOOL d) {
     Unk020bbbdcH *s0;
 
     data_ov000_020cac8c = 0;
-    func_02011d94(18);
+    RequestSoundEndIfLastRequest(18);
     data_ov000_020cac80 = 0;
     data_ov000_020cad08 = 0;
     mUnk_5a4[c] = 0xfff;
@@ -464,19 +464,19 @@ void TileMapView::ResetSlot(Vector *b, s32 c, BOOL d) {
     mFillOffset[c] = 0;
     mUnk_76d4[c] = 0;
     mUnk_76d6[c] = 0;
-    data_ov000_020cadbc[c] = 0;
+    gLeftBoundOverrides[c] = 0;
     data_ov000_020cade4[c] = 0;
-    data_ov000_020cad64[c] = 0;
+    gBottomBoundOverrides[c] = 0;
     data_ov000_020cacac[c] = 0;
     data_ov000_020cad9c[c] = 0;
     data_ov000_020cae14[c] = 0;
-    mUnk_71e8[c] = 0;
-    mUnk_7230[c] = 0;
-    mUnk_7238[c] = (data_ov000_020ca8b4 + 0xfff) >> 12;
+    mLastLeftBoundOverrides[c] = 0;
+    mLastBottomBoundOverrides[c] = 0;
+    mTimeRemainingAtLastChange[c] = (data_ov000_020ca8b4 + 0xfff) >> 12;
     if (data_ov000_020cacbc != 0x2f) {
-        if (data_02085a60 == 1) {
+        if (gStuckWatchMode == 1) {
             data_ov000_020cacac[c] = 2;
-        } else if (data_02085a60 == 2) {
+        } else if (gStuckWatchMode == 2) {
             data_ov000_020cacac[c] = 4;
             data_ov000_020cae14[c] = 0x10000000;
         }
@@ -491,7 +491,7 @@ void TileMapView::ResetSlot(Vector *b, s32 c, BOOL d) {
     data_ov000_020cad6c[c] = 0;
     data_ov000_020cadec[c] = 0;
     mUnk_574[c] = 0;
-    data_ov000_020caccc[c] = 0;
+    gIsAlternateFollowActive[c] = 0;
     mZoneOffset[c] = 0;
     data_ov000_020cacb4[c] = 0;
     mKeyScrollSoundOn[c] = 0;
@@ -619,13 +619,13 @@ void TileMapView::ResetSlot(Vector *b, s32 c, BOOL d) {
     }
     j = func_0201f160(e);
     k = func_0201f340(j)->mUnk_00;
-    mUnk_7244[c].mUnk_08 = k << 12;
+    mUnk_7244[c].mTopFollowTarget = k << 12;
     k = func_0201f340(j)->mUnk_04 << 12;
-    mUnk_7244[c].mUnk_0c = k;
-    mUnk_7244[c].mUnk_10 = func_0201f340(j)->mUnk_08 << 12;
-    mUnk_7244[c].mUnk_14 = func_0201f340(j)->mUnk_0c << 12;
-    mUnk_7244[c].mUnk_18 = mUnk_7244[c].mUnk_08;
-    mUnk_7244[c].mUnk_1c = mUnk_7244[c].mUnk_0c;
+    mUnk_7244[c].mBottomFollowTarget = k;
+    mUnk_7244[c].mTopAlternateFollowTarget = func_0201f340(j)->mUnk_08 << 12;
+    mUnk_7244[c].mBottomAlternateFollowTarget = func_0201f340(j)->mUnk_0c << 12;
+    mUnk_7244[c].mTopFollowOffset = mUnk_7244[c].mTopFollowTarget;
+    mUnk_7244[c].mBottomFollowOffset = mUnk_7244[c].mBottomFollowTarget;
     k = data_ov000_020cae60[c][1] - data_ov000_020cae60[c][0];
     k = MUL_FIXED12_ROUNDED(k, data_ov000_020c7b48[mBg1Layers[c].mHorizontalMode & BG_LAYER_MODE_PARALLAX_INDEX_MASK]);
     mBg1ParallaxLimit[c] = k;
@@ -705,7 +705,7 @@ s32 TileMapViewProcess::TryInitOnCreate() {
         mBg3HalvesSwapped[i] = 0;
     }
     data_ov000_020cac8c = 0;
-    func_02011d94(18);
+    RequestSoundEndIfLastRequest(18);
     data_ov000_020cacec = 0;
     data_ov000_020cace4 = 0;
     data_ov000_020cac9c = 0;
@@ -890,7 +890,7 @@ void TileMapView::func_ov000_020bb390() {
         t = t - 1;
         if (t == 0) {
             data_ov000_020cac8c = 0;
-            func_02011d94(18);
+            RequestSoundEndIfLastRequest(18);
         } else if (data_ov000_020cace4 != 0xffff) {
             data_ov000_020cace4 = data_ov000_020cace4 + 1;
             if (data_ov000_020cace4 >= 60) {

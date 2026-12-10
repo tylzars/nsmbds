@@ -551,10 +551,10 @@ void ValueTableSceneStateMachine::EnterKindThenShowButtons() {
     mTimer = 180;
     StartJingle(2);
     OpenButton(8, gButtonsKindX, gButtonsKindY, -1, -1, 12);
-    mHandlerFunc = &ValueTableSceneStateMachine::func_ov128_020bce54;
+    mHandlerFunc = &ValueTableSceneStateMachine::AdvanceShowButtonsKindZeroOne;
 }
 
-void ValueTableSceneStateMachine::func_ov128_020bce54() {
+void ValueTableSceneStateMachine::AdvanceShowButtonsKindZeroOne() {
     if (mTimer != 0) {
         return;
     }
@@ -873,7 +873,7 @@ void SetKindPositions(void) {
     data_ov128_020fe41c = 96;
 }
 
-void func_ov128_020bc130(void) {
+void SetOverrideKindSix(void) {
     SetOverrideKind(6);
 }
 

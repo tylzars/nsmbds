@@ -54,7 +54,7 @@ u32 gMenuOptionPaletteSize;
 u32 gTenPaletteSize;
 
 static inline BOOL func_020bd6b4_inline1(void) {
-    return data_02085a84 ? 1 : 0;
+    return gLinkSessionKind ? 1 : 0;
 }
 
 static inline BOOL func_020bd6b4_inline3(void) {

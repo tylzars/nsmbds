@@ -58,7 +58,7 @@ CourseIntroScreen::CourseIntroScreen() {}
 CourseIntroScreen::~CourseIntroScreen() {}
 
 s32 CourseIntroScreen::TryInitOnCreate() {
-    data_02085974 |= 0x20;
+    gSleepFlags |= 0x20;
     data_02088b54 |= 1;
     reg_GX_POWCNT = (reg_GX_POWCNT & ~0x20e) | 0x20e;
     GX_ResetBankForBG();
@@ -122,7 +122,7 @@ s32 CourseIntroScreen::Release() {
         return 0;
     }
     data_02088b54 &= ~1;
-    data_02085974 &= ~0x20;
+    gSleepFlags &= ~0x20;
     FreeToHeapWrapper(gMainHeap, mLayoutFileCopy);
     if (data_0203bd30 != 3) {
         func_ov054_0215e444();

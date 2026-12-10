@@ -51,7 +51,7 @@ u32 GetCoinCount(s32 slotIndex) {
 }
 
 static inline BOOL func_02020354_inline(void) {
-    return data_02085a84 != 0;
+    return gLinkSessionKind != 0;
 }
 
 BOOL TryAddCoin(s32 slotIndex) {

@@ -11,7 +11,7 @@ const s32 gShakeOffsetY[15] = {0,      0x8000, -32768, 0x4000, -16384, 0,      0
                                0x4000, -16384, 0,      0x8000, -32768, 0x4000, -16384};
 
 static inline BOOL func_ov010_020cf040_inline() {
-    return data_02085a84 != 0;
+    return gLinkSessionKind != 0;
 }
 
 static inline BOOL func_ov010_020cf0f0_inline(ReactiveObject *a) {

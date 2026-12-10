@@ -238,7 +238,7 @@ u32 data_0203cc44[185] = {
 };
 
 static inline s32 func_0201f624_inline(void) {
-    return data_02085a84 != 0 ? 1 : 0;
+    return gLinkSessionKind != 0 ? 1 : 0;
 }
 
 inline Vector::Vector() {}

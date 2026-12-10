@@ -443,7 +443,7 @@ s32 UnkStruct_ov123_0218c7c0::TryInitOnCreate() {
 s32 UnkStruct_ov123_0218c7c0::AdvanceOnExecute() {
     if (mSoundPending != 0) {
         if (IsCurrentSeqSlotEmpty() != 0) {
-            func_02011d94(29);
+            RequestSoundEndIfLastRequest(29);
             mSoundPending = 0;
         }
     }

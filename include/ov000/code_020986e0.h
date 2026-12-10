@@ -105,6 +105,8 @@ enum Unk020986e0A { UNK_020986e0_A_0, UNK_020986e0_A_1 };
 #define REACTIVE_OBJECT_REACTION_GROUND_POUND_DIVE 0x4000
 #define REACTIVE_OBJECT_REACTION_BLUE_SHELL_SLIDE 0x8000
 #define REACTIVE_OBJECT_SCORE_KIND_NO_SCORE 2
+#define REACTIVE_OBJECT_REACTION_SPIN_JUMP_CONTACT 0x800
+#define REACTIVE_OBJECT_REACTION_NET_ATTACK_CONTACT 0x10000
 #define REACTIVE_OBJECT_REACTION_POWER_THREE_CONTACT 0x400
 #define REACTIVE_OBJECT_FLAG_ADD_RIPPLE 0x4
 #define REACTIVE_OBJECT_FLAG_NO_END_OUT_OF_BOUNDS 0x2
@@ -165,11 +167,11 @@ public:
     virtual void ReactToMovingPlayer();
     virtual void ReactToPowerThreeContact();
     virtual void func_v47();
-    virtual void func_v48();
+    virtual void ReactToSpinJumpContact();
     virtual void ReactToStomp();
     virtual void ReactToGroundPoundDive();
     virtual void ReactToBlueShellSlide();
-    virtual void func_v52();
+    virtual void ReactToNetAttackContact();
     virtual void StartKnockedUpward();
     virtual void RequestEndOnEvent(ReactiveObject *a);
     virtual void BurstAndRequestEnd();
@@ -214,14 +216,14 @@ public:
     BOOL TryRequestPlayerAttack(ReactiveObject *a);
     BOOL TryRequestBlueShellSlide(ReactiveObject *a);
     BOOL TryRequestMovingPlayer(ReactiveObject *a);
-    BOOL func_ov000_0209d0ec(ReactiveObject *a);
-    BOOL func_ov000_0209d708(ReactiveObject *a);
+    BOOL TryRequestSpinJumpContact(ReactiveObject *a);
+    BOOL TryRequestNetAttackContact(ReactiveObject *a);
     BOOL RefreshFallSlowdown(Vector *a, s32 b);
     void RefreshFallSlowdownOrEnd(Vector *a, s32 b);
     void RefreshFallSlowdownAndAddRipple(s32 a);
     void AdvancePositionByAngle();
     void RequestStomp(ReactiveObject *a);
-    BOOL func_ov000_0209d240(ReactiveObject *a);
+    BOOL TryRecordContactFromPlayer(ReactiveObject *a);
     void CreateCoinAtCenter();
     u32 TryFollowCarrier(s32 a, s32 b, s32 c);
     BOOL RequestEndIfOutOfBounds(u32 a);
@@ -372,7 +374,7 @@ BOOL AddTransientForSlotToPool(s8 a, Vector *b, s8 c);
 
 void CreateTimedBumpAndAddScore(s32 a, s32 b, u8 c, u32 d, u8 e, s8 f, u16 g);
 void AddBreakTransientAndScore(s32 a, s32 b, u32 c, s32 d, u8 e, s8 f, u16 g);
-u32 func_ov000_0209ece4(s32 a, s32 b);
+u32 AddStrikeAtTile(s32 strikeX, s32 strikeY);
 BOOL ResolveTileStrike(u32 a, s32 b, u32 c, s32 d, u8 e, u8 f, s8 g, u8 h);
 BOOL WriteTileAndBreakBlock(u32 a, s32 b, u32 c, s32 d, u8 e, s8 f, u8 g);
 void ClearTileCreateCoin(u32 a, u32 b, s32 c);
@@ -380,7 +382,7 @@ void CreateFallingBlockOrPlatform(u32 a, s32 b, s32 c);
 void CreateRandomViewTopObjectCreator(void);
 
 extern TileMapView *gTileMapView;
-extern Unk0209dab8B data_ov000_020ca32c[];
+extern Unk0209dab8B gTileStrikeEntries[];
 
 struct EntryScanRange {
     /* 00 */ s32 mEdgeX;

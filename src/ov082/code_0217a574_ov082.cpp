@@ -391,7 +391,7 @@ BOOL Gabon::RequestEndIfEveryPartOutside() {
         func_ov082_0217a6ac_inline(&mCurrentFunc, &Gabon::AdvanceTurnState)) {
         return RequestEndIfOutOfBounds(0);
     }
-    if ((data_02085abc & 2) != 0) {
+    if ((gCourseSetupFlags & 2) != 0) {
         return FALSE;
     }
     if (func_ov000_020a6c9c(&mMainTileContact) != 0) {

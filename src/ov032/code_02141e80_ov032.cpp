@@ -513,7 +513,7 @@ void VPakkun::ReactToProjectile() {
 const s16 data_ov032_02143938[16] = {0x2000, 0x6000, 0x3000, 0x5000, 0x6000, 0x2000, 0x5000, 0x3000,
                                      0x2000, 0x2000, 0x1000, 0x1000, 0x2000, 0x2000, 0x1000, 0x1000};
 
-void VPakkun::func_v48() {
+void VPakkun::ReactToSpinJumpContact() {
     Vector v1(mPos);
     Vector *v3 = &mCenterOffset;
     v1.x = v1.x + v3->x;

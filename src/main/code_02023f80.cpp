@@ -41,7 +41,7 @@ Unk02010aa8 data_0203d0f4 = {0, data_0203d1a8, data_0203d230, gIplNcgPath, gIplN
 Unk02010aa8 data_0203d16c = {0, data_0203d1a8, data_0203d230, gIplNcgPath, gIplNclPath, 0x00400151, 4};
 Unk02010aa8 data_0203d130 = {0, data_0203d0d0, data_0203d1e8, gIplNcgPath, gIplNclPath, 0x103, 4};
 
-u32 func_02024760(void) {
+u32 GetMinigamesGgidForRegionCode(void) {
     switch (data_0203bcd4) {
         case 'J':
             return 0x00000103;
@@ -53,7 +53,7 @@ u32 func_02024760(void) {
     }
 }
 
-Unk02010aa8 *func_02024718(void) {
+Unk02010aa8 *GetMinigamesParentInfoForRegionCode(void) {
     switch (data_0203bcd4) {
         case 'J':
             return &data_0203d130;
@@ -70,17 +70,17 @@ void RegisterTextScreenCallbacks(void) {
 }
 
 void func_020246d0(void) {
-    data_02088858 = func_02024760();
+    data_02088858 = GetMinigamesGgidForRegionCode();
     func_0200f6b0();
 }
 
-BOOL func_020246a8(void) {
-    data_02088858 = func_02024760();
-    return TryStartParentSessionWithInfo(func_02024718());
+BOOL SetMinigamesGgidAndTryStartParent(void) {
+    data_02088858 = GetMinigamesGgidForRegionCode();
+    return TryStartParentSessionWithInfo(GetMinigamesParentInfoForRegionCode());
 }
 
-BOOL func_02024684(void) {
-    data_02088858 = func_02024760();
+BOOL SetMinigamesGgidAndTryStartFakeScan(void) {
+    data_02088858 = GetMinigamesGgidForRegionCode();
     return TryStartFakeScanConnection();
 }
 

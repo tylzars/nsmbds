@@ -28,7 +28,7 @@ public:
     virtual void ReactToPlayerAttack();
     virtual void ReactToPowerThreeContact();
     virtual void func_v47();
-    virtual void func_v48();
+    virtual void ReactToSpinJumpContact();
     virtual void ReactToBlueShellSlide();
     BOOL AdvanceShrinkCreateThenEnd(s32 a);
     BOOL AdvanceRotateToSlotObjectAndSound(s32 a);
@@ -68,7 +68,7 @@ public:
     virtual void ReactToPlayerAttack();
     virtual void ReactToPowerThreeContact();
     virtual void func_v47();
-    virtual void func_v48();
+    virtual void ReactToSpinJumpContact();
     virtual void ReactToBlueShellSlide();
     BOOL AdvanceShrinkCreateThenEnd(s32 a);
     BOOL AdvanceFaceUntilAnimationEnds(s32 a);

@@ -328,7 +328,7 @@ void Pakkun::ReactToProjectile() {
     SetCurrentFunc(func_ov081_0217afcc_inline4(), 0);
 }
 
-void Pakkun::func_v48() {
+void Pakkun::ReactToSpinJumpContact() {
     AddScoreAtOffsetUnlessTwoSlots(1, 0, 0x18000, mOwnerSlot);
     StartSoundId(SE_EMY_PAKKUN_DOWN, &mPos);
     SetCurrentFunc(func_ov081_0217afcc_inline3(), 0);

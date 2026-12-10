@@ -495,7 +495,7 @@ BOOL Karon::AdvanceHeadReattach() {
 }
 
 BOOL Karon::func_ov024_0213c664() {
-    if (data_02085abc & 2) {
+    if (gCourseSetupFlags & 2) {
         return FALSE;
     }
     if (func_ov000_020a6c9c(&mHeadTileContact) != 0) {

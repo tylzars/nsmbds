@@ -101,7 +101,7 @@ public:
     virtual void ReactToEnemyContact();
     virtual void ReactToProjectile();
     virtual void ReactToPowerThreeContact();
-    virtual void func_v48();
+    virtual void ReactToSpinJumpContact();
     virtual void ReactToStomp();
     virtual void ReactToGroundPoundDive();
     virtual void ReactToBlueShellSlide();

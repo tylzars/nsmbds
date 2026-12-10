@@ -9,8 +9,8 @@ extern u16 gHeapOptionFlags;
 extern const s32 data_02026248[4];
 extern u8 data_02039808[8];
 extern void *data_0203997c[385];
-extern s32 (*data_0203981c)(void);
-extern s32 (*data_02039820)(void);
+extern s32 (*gSleepInHook)(void);
+extern s32 (*gSleepOutHook)(void);
 extern s32 (*data_02039824)(void);
 
 extern "C" {
@@ -47,10 +47,10 @@ void func_02004f3c(void);
 BOOL StopAllDma(void);
 void NopAfterOsInit(void);
 s32 UpdateSoundRequestWrapper(void);
-s32 func_020050d8(void);
-s32 func_020050ec(void);
+s32 StartSleepOutSoundGetFrameCount(void);
+s32 StartSleepInSoundGetFrameCount(void);
 s32 func_02005100(u32 a, u32 b);
-u8 func_0200513c(void);
+u8 IsRecentlySlept(void);
 void func_0200514c(u32 a);
 void func_02005198(void);
 void EnableLcdPowerAndRestoreBacklight(void);

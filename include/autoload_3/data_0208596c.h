@@ -2,12 +2,12 @@
 
 #include "types.h"
 
-extern u8 data_02085974;
-extern u8 data_02085978;
-extern u8 data_0208596c;
+extern u8 gSleepFlags;
+extern u8 gIsRecentlySlept;
+extern u8 gSleepState;
 extern u8 gBacklightSaved;
-extern u16 data_02085980;
-extern s16 data_0208597c;
+extern u16 gFramesSinceSleep;
+extern s16 gSleepDelayTimer;
 extern u32 gSavedBottomBacklight;
 extern u32 data_0208598c;
 extern u32 gSavedTopBacklight;

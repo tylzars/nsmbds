@@ -107,7 +107,7 @@ s32 ValueExchangeScreen::TryInitOnCreate() {
     mElapsedFrames = 0;
     gScreenTransitionHolder.mScreenTransition.mLevel[0] = 0x1000;
     gScreenTransitionHolder.mScreenTransition.mLevel[1] = 0x1000;
-    data_02085a84 = 2;
+    gLinkSessionKind = 2;
     mValueExchange.SetupBuffersAndHandler(2, ReceiveSlotValueWrapper, this);
     mReceivedMask = 0;
     SetFileLoadLevelToTemporaryBuffer();

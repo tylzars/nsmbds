@@ -234,6 +234,6 @@ u8 func_0201ec88(u32 a) {
     } else {
         v = 0;
     }
-    data_02085a60 = v;
+    gStuckWatchMode = v;
     return v;
 }

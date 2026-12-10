@@ -233,7 +233,7 @@ void PopupMenu::func_ov130_02136c18() {
         PrintSubScreenMessage(160);
         StartStateTimer(10, 120);
         StartSound(NCS_SE_SYS_TITLE_RETBUTTON);
-        data_02085974 |= 16;
+        gSleepFlags |= 16;
         data_0203ab6c = 1;
     } else if (mConfirmButtons[1].TryTakeConfirmPress(-1) != 0) {
         StartStateTimer(1, 20);
@@ -324,7 +324,7 @@ void PopupMenu::EnterMenuState(s32 menuState) {
                 }
                 PackRecordDefaultValues();
                 StartStateTimer(0, 60);
-                data_02085974 &= ~16;
+                gSleepFlags &= ~16;
                 data_0203ab6c = 0;
             } else if (v1 == 8) {
                 PrintSubScreenMessage(157);

@@ -94,7 +94,7 @@ BOOL FrameCounter::DoesStepPassFrame(s32 a) {
 }
 
 static inline BOOL func_0201fbfc_inline(void) {
-    return data_02085a84 != 0;
+    return gLinkSessionKind != 0;
 }
 
 s32 func_0201fbfc(s32 a) {

@@ -62,7 +62,7 @@ public:
     void func_ov128_020bcc40();
     void EnterLatestValueCentered();
     void func_ov128_020bcd9c();
-    void func_ov128_020bce54();
+    void AdvanceShowButtonsKindZeroOne();
     void EnterKindThenShowButtons();
     void AdvanceFinishWithMusicAfterTimer();
     void EnterOverridableKindAtOffsetY();

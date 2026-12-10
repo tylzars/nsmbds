@@ -49,7 +49,7 @@ static inline BOOL func_0200e0f8_inline(void) {
 }
 
 static inline BOOL func_0200e198_inline(void) {
-    return data_02085a84 != 0;
+    return gLinkSessionKind != 0;
 }
 
 u32 AdvanceRandomAndSetCaller(void) {
@@ -302,7 +302,7 @@ void func_0200dee0(u8 *a, s32 b) {
     s32 i;
     const u8 *p;
 
-    data_02085abc &= ~0x40;
+    gCourseSetupFlags &= ~0x40;
     f = 0;
     gSlotBufferNext = 0;
     gSlotBufferRemaining = 0;
@@ -324,7 +324,7 @@ void func_0200dee0(u8 *a, s32 b) {
             if (j == 15) {
                 if (data_0202633c[k].mUnk_00 != 0) {
                     f = 1;
-                    data_02085abc |= 0x40;
+                    gCourseSetupFlags |= 0x40;
                     g = k;
                 }
             }

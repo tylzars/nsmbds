@@ -166,7 +166,7 @@ QuadGrid::~QuadGrid() {}
 void LoadTextureParamTable(void *a) {
     TextureParams *tableRecord = gTextureParamTable;
     const TextureSource *sourceRow = gTextureSourceTable;
-    BOOL limited = data_02085a84 != 0;
+    BOOL limited = gLinkSessionKind != 0;
     const TextureSource *rowsEnd = sourceRow + (limited ? 0x44 : 0x8e);
     do {
         Unk02022cb4 *file = func_02009c64(sourceRow->mFileId, 0);

@@ -27,7 +27,7 @@ static inline BOOL func_ov011_0212b26c_inline(ReactiveObject *p) {
 }
 
 static inline BOOL func_ov011_0212b740_inline() {
-    return data_02085a84 != 0;
+    return gLinkSessionKind != 0;
 }
 
 static inline BOOL func_ov011_0212b9ac_inline(u8 v, s32 k) {
@@ -301,7 +301,7 @@ void SlotPlayerState::ResumeOtherSlotObjects() {
 }
 
 void SlotPlayerState::RequestPauseOtherSlotObjects() {
-    if (data_02085abc & 0x10) {
+    if (gCourseSetupFlags & 0x10) {
         data_ov000_020ca8d0 |= 1;
         PauseOtherSlotObjects();
     }
@@ -787,7 +787,7 @@ void SlotPlayerState::RequestSoundForCurrentSlot(s32 request) {
 void SlotPlayerState::ClearOwnSoundRequest() {
     if (mUnk_77c & 0x800000) {
         mUnk_77c &= ~0x800000;
-        func_02011d94(mSoundRequest);
+        RequestSoundEndIfLastRequest(mSoundRequest);
     }
 }
 

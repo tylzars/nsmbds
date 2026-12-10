@@ -903,7 +903,7 @@ void InitGlobalDefaults(void) {
     data_02085ab4 = 0;
     gCurrentSlot = 0;
     data_02085a80 = 0;
-    data_02085a84 = 0;
+    gLinkSessionKind = 0;
     data_02085a94 = 0;
     gCurrentGroup = 0;
     gCurrentSubgroup = 0;
@@ -916,7 +916,7 @@ void InitGlobalDefaults(void) {
     data_02085a58 = 0;
     data_02085aa4 = -1;
     data_02085aa8 = -1;
-    data_02085abc = 16;
+    gCourseSetupFlags = 16;
     data_02085a24 = 0;
     data_02085a28 = 0;
     gKeySetting = 0;
@@ -940,7 +940,7 @@ void ResetSlotsAndRememberedState(void) {
     data_02085a2c = 0;
     data_02085a34 = 0;
     data_02085a10 = 0;
-    data_02085a60 = 0;
+    gStuckWatchMode = 0;
 }
 
 void func_02006c7c(void) {
@@ -984,14 +984,14 @@ u32 data_02085acc;
 u8 data_02085ac8[4];
 s32 data_02085ac4;
 u32 gRandomSeed;
-u32 data_02085abc;
+u32 gCourseSetupFlags;
 u32 data_02085ab8;
 s32 data_02085ab4;
 s32 data_02085ab0;
 u32 data_02085aac;
 s32 data_02085aa8;
 u32 data_02085aa4;
-s32 data_02085a84;
+s32 gLinkSessionKind;
 u32 data_02085a78;
 s32 data_02085a9c;
 s32 data_02085a98;

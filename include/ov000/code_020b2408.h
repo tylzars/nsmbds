@@ -209,7 +209,7 @@ public:
     void AdvanceFlagFadeImagesAndBg3Cycle();
     void UpdateSlotScroll(Vector *b, Vector *c, u8 d);
     s32 func_ov000_020b9428(Unk020bbbdcG *b, s32 c, s32 d);
-    void func_ov000_020b9654(s32 b);
+    void ApproachFollowOffsets(s32 b);
     s32 AdvanceVerticalCatchUp(s32 b, s32 c);
     s32 AdvanceHorizontalCatchUp(s32 b, s32 c, s32 d);
     void AdvanceHorizontalLead(s32 b, Vector *c, s32 d);
@@ -322,7 +322,7 @@ public:
     void ReplaceSixAndHighTileValuesAtRandom(TileRectWriter *a);
     void ReplaceSixTileValuesAtRandom(TileRectWriter *a);
 
-    BOOL func_ov000_020ace0c();
+    BOOL UpdateStuckWatch();
     void LoadFilesAndUploadBgPalettes();
     void SetGraphicsModeAndBgControl();
     void QueueTileWriteWithTimer(u32 b, u16 c, u16 d);
@@ -437,14 +437,14 @@ public:
     /* 19d8 */ AttributeRect mAttributeRects[16][4][16];
     /* 71d8 */ s32 mBg1ParallaxLimit[2];
     /* 71e0 */ s32 mBg3ParallaxLimit[2];
-    /* 71e8 */ s32 mUnk_71e8[2];
+    /* 71e8 */ s32 mLastLeftBoundOverrides[2];
     /* 71f0 */ Unk020bbbdcI mScrollCatchUps[2];
     /* 7218 */ s32 mBg1ScreenBlock[2];
     /* 7220 */ s32 mBg3ScreenBlock[2];
     /* 7228 */ u16 mFillOffset[2];
     /* 722c */ u16 mBoundFlags[2];
-    /* 7230 */ s32 mUnk_7230[2];
-    /* 7238 */ s32 mUnk_7238[2];
+    /* 7230 */ s32 mLastBottomBoundOverrides[2];
+    /* 7238 */ s32 mTimeRemainingAtLastChange[2];
     /* 7240 */ u8 mKeyScrollSoundOn[2];
     /* 7242 */ u8 mHorizontalLimited[2];
     /* 7244 */ Unk020bbbdcB mUnk_7244[2];

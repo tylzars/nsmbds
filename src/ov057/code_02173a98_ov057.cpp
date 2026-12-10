@@ -201,7 +201,7 @@ BOOL Wanwan::IsOutOfBounds(Vector *point, BoundsRect *bounds) {
 }
 
 BOOL Wanwan::TryRequestEndIfAllOutOfBounds() {
-    if ((data_02085abc & 2) != 0) {
+    if ((gCourseSetupFlags & 2) != 0) {
         return FALSE;
     }
     if (func_ov000_020a6c9c(&mMainTileContact) != 0) {

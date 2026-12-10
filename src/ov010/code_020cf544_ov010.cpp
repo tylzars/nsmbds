@@ -162,7 +162,7 @@ BOOL ContentBlock::TryCreateContentObject() {
 }
 
 BOOL ContentBlock::CreateContentForSlotOrDefer(u16 slot) {
-    u32 tileInfo = func_ov000_0209ece4(mCreationPos.x, mCreationPos.y);
+    u32 tileInfo = AddStrikeAtTile(mCreationPos.x, mCreationPos.y);
     if (tileInfo != 0) {
         s32 tileValue = tileInfo & 0xff;
         if (tileValue >= 10) {

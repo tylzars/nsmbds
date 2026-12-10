@@ -347,7 +347,7 @@ BOOL SegmentChain::AdvanceUntilZoomMatchesMinCalls(s32 a) {
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep++;
         mTimer = 0x80;
-        data_ov000_020caccc[mCarriedSlot] = 1;
+        gIsAlternateFollowActive[mCarriedSlot] = 1;
         gZoomFactorCounts[mCarriedSlot][3]++;
     } else if (mCurrentFuncStep != -1) {
         UpdateSegmentsAndOffsets();

@@ -79,23 +79,23 @@ _ZN14ReactiveObject28StartDefeatedFlightWithSoundEiii kind:function(arm,size=0x3
 _ZN14ReactiveObject19StartDefeatedFlightEiiih kind:function(arm,size=0xf0) addr:0x0209c9d0
 _ZN14ReactiveObject12NudgeUpHeavyEv kind:function(arm,size=0x4) addr:0x0209cac0
 _ZN14ReactiveObject12NudgeUpLightEv kind:function(arm,size=0xc) addr:0x0209cac4
-_ZN14ReactiveObject8func_v52Ev kind:function(arm,size=0x128) addr:0x0209cad0
+_ZN14ReactiveObject23ReactToNetAttackContactEv kind:function(arm,size=0x128) addr:0x0209cad0
 _ZN14ReactiveObject21ReactToBlueShellSlideEv kind:function(arm,size=0xd8) addr:0x0209cbf8
 _ZN14ReactiveObject24TryRequestBlueShellSlideEPS_ kind:function(arm,size=0x6c) addr:0x0209ccd0
 _ZN14ReactiveObject18BurstAndRequestEndEv kind:function(arm,size=0xcc) addr:0x0209cd3c
 _ZN14ReactiveObject22ReactToGroundPoundDiveEv kind:function(arm,size=0x1b8) addr:0x0209ce08
 _ZN14ReactiveObject12ReactToStompEv kind:function(arm,size=0x4) addr:0x0209cfc0
 _ZN14ReactiveObject12RequestStompEPS_ kind:function(arm,size=0x50) addr:0x0209cfc4
-_ZN14ReactiveObject8func_v48Ev kind:function(arm,size=0xd8) addr:0x0209d014
-_ZN14ReactiveObject19func_ov000_0209d0ecEPS_ kind:function(arm,size=0x6c) addr:0x0209d0ec
+_ZN14ReactiveObject22ReactToSpinJumpContactEv kind:function(arm,size=0xd8) addr:0x0209d014
+_ZN14ReactiveObject25TryRequestSpinJumpContactEPS_ kind:function(arm,size=0x6c) addr:0x0209d0ec
 _ZN14ReactiveObject8func_v47Ev kind:function(arm,size=0xe8) addr:0x0209d158
-_ZN14ReactiveObject19func_ov000_0209d240EPS_ kind:function(arm,size=0x60) addr:0x0209d240
+_ZN14ReactiveObject26TryRecordContactFromPlayerEPS_ kind:function(arm,size=0x60) addr:0x0209d240
 _ZN14ReactiveObject24ReactToPowerThreeContactEv kind:function(arm,size=0x130) addr:0x0209d2a0
 _ZN14ReactiveObject27TryRequestPowerThreeContactEPS_ kind:function(arm,size=0x6c) addr:0x0209d3d0
 _ZN14ReactiveObject19ReactToMovingPlayerEv kind:function(arm,size=0x12c) addr:0x0209d43c
 _ZN14ReactiveObject19ReactToPlayerAttackEv kind:function(arm,size=0x12c) addr:0x0209d568
 _ZN14ReactiveObject18CreateCoinAtCenterEv kind:function(arm,size=0x74) addr:0x0209d694
-_ZN14ReactiveObject19func_ov000_0209d708EPS_ kind:function(arm,size=0x6c) addr:0x0209d708
+_ZN14ReactiveObject26TryRequestNetAttackContactEPS_ kind:function(arm,size=0x6c) addr:0x0209d708
 _ZN14ReactiveObject22TryRequestMovingPlayerEPS_ kind:function(arm,size=0x6c) addr:0x0209d774
 _ZN14ReactiveObject22TryRequestPlayerAttackEPS_ kind:function(arm,size=0x6c) addr:0x0209d7e0
 _ZN14ReactiveObject17ReactToProjectileEv kind:function(arm,size=0xd4) addr:0x0209d84c
@@ -118,7 +118,7 @@ _Z19ClearTileCreateCoinjji kind:function(arm,size=0xb8) addr:0x0209e5a8
 _Z22WriteTileAndBreakBlockjijihah kind:function(arm,size=0x170) addr:0x0209e660
 _Z17ResolveTileStrikejijihhah kind:function(arm,size=0x458) addr:0x0209e7d0
 _ZN14ReactiveObject19func_ov000_0209ec28Eiiihh kind:function(arm,size=0xbc) addr:0x0209ec28
-_Z19func_ov000_0209ece4ii kind:function(arm,size=0x180) addr:0x0209ece4
+_Z15AddStrikeAtTileii kind:function(arm,size=0x180) addr:0x0209ece4
 _Z25AddBreakTransientAndScoreiijihat kind:function(arm,size=0x98) addr:0x0209ee64
 _Z26CreateTimedBumpAndAddScoreiihjhat kind:function(arm,size=0x9c) addr:0x0209eefc
 _ZN14ReactiveObject16AdvanceOnExecuteEv kind:function(arm,size=0x14c) addr:0x0209ef98
@@ -399,7 +399,7 @@ _ZN11TileContact23FindTopContactsWithWrapEji kind:function(arm,size=0x6c) addr:0
 _Z19func_ov000_020acce4i kind:function(arm,size=0xa0) addr:0x020acce4
 _ZN11TileMapViewD1Ev kind:function(arm,size=0x40) addr:0x020acd84 weak
 _ZN11TileMapViewD0Ev kind:function(arm,size=0x48) addr:0x020acdc4 weak
-_ZN11TileMapView19func_ov000_020ace0cEv kind:function(arm,size=0x144) addr:0x020ace0c
+_ZN11TileMapView16UpdateStuckWatchEv kind:function(arm,size=0x144) addr:0x020ace0c
 _ZN11TileMapView16StoreScrollLimitEij kind:function(arm,size=0xcc) addr:0x020acf50
 _Z19func_ov000_020ad01cP11TileMapViewi kind:function(arm,size=0x50) addr:0x020ad01c
 _ZN11TileMapView25ApplyRectsAndRefreshSlotsEv kind:function(arm,size=0x204) addr:0x020ad06c
@@ -552,7 +552,7 @@ _ZN11TileMapView19func_ov000_020b90dcEi kind:function(arm,size=0x7c) addr:0x020b
 _ZN11TileMapView31RefreshBg3ParallaxAndSwapHalvesEi kind:function(arm,size=0x1ac) addr:0x020b9158
 _ZN11TileMapView20UpdateVerticalScrollEP12Unk020bbbdcGP6Vectori kind:function(arm,size=0x124) addr:0x020b9304
 _ZN11TileMapView19func_ov000_020b9428EP12Unk020bbbdcGii kind:function(arm,size=0x22c) addr:0x020b9428
-_ZN11TileMapView19func_ov000_020b9654Ei kind:function(arm,size=0x1cc) addr:0x020b9654
+_ZN11TileMapView21ApproachFollowOffsetsEi kind:function(arm,size=0x1cc) addr:0x020b9654
 _ZN11TileMapView22AdvanceVerticalCatchUpEii kind:function(arm,size=0xe0) addr:0x020b9820
 _ZN11TileMapView19func_ov000_020b9900EP12Unk020bbbdcGii kind:function(arm,size=0xf8) addr:0x020b9900
 _ZN11TileMapView25AdvanceHorizontalToTargetEP6Vectori kind:function(arm,size=0xb0) addr:0x020b99f8
@@ -1257,7 +1257,7 @@ gPrevEntryViewTop kind:bss addr:0x020ca2e4
 gPrevEntryViewLeft kind:bss addr:0x020ca2ec
 gPrevEntryEdgeX kind:bss addr:0x020ca2f4
 data_ov000_020ca2fc kind:bss addr:0x020ca2fc
-data_ov000_020ca32c kind:bss addr:0x020ca32c
+gTileStrikeEntries kind:bss addr:0x020ca32c
 gEntryFlagTable kind:bss addr:0x020ca3cc
 data_ov000_020ca4cc kind:bss(size=0x180) addr:0x020ca4cc
 gEntryTimerTable kind:bss(size=0x200) addr:0x020ca64c
@@ -1362,7 +1362,7 @@ data_ov000_020cacbc kind:bss(size=0x2) addr:0x020cacbc
 data_ov000_020cacc0 kind:bss(size=0x2) addr:0x020cacc0
 gRegionEntryPassCount kind:bss(size=0x2) addr:0x020cacc4
 data_ov000_020cacc8 kind:bss(size=0x2) addr:0x020cacc8
-data_ov000_020caccc kind:bss(size=0x2) addr:0x020caccc
+gIsAlternateFollowActive kind:bss(size=0x2) addr:0x020caccc
 data_ov000_020cacd0 kind:bss(size=0x2) addr:0x020cacd0
 data_ov000_020cacd4 kind:bss(size=0x2) addr:0x020cacd4
 gRegionPartNumber kind:bss(size=0x2) addr:0x020cacd8
@@ -1399,7 +1399,7 @@ data_ov000_020cad50 kind:bss addr:0x020cad50
 data_ov000_020cad54 kind:bss addr:0x020cad54
 data_ov000_020cad58 kind:bss addr:0x020cad58
 data_ov000_020cad5c kind:bss addr:0x020cad5c
-data_ov000_020cad64 kind:bss addr:0x020cad64
+gBottomBoundOverrides kind:bss addr:0x020cad64
 data_ov000_020cad6c kind:bss addr:0x020cad6c
 data_ov000_020cad74 kind:bss addr:0x020cad74
 data_ov000_020cad7c kind:bss addr:0x020cad7c
@@ -1410,7 +1410,7 @@ data_ov000_020cad9c kind:bss addr:0x020cad9c
 gViewWidth kind:bss addr:0x020cada4
 data_ov000_020cadac kind:bss addr:0x020cadac
 gZoom kind:bss addr:0x020cadb4
-data_ov000_020cadbc kind:bss addr:0x020cadbc
+gLeftBoundOverrides kind:bss addr:0x020cadbc
 data_ov000_020cadc4 kind:bss addr:0x020cadc4
 data_ov000_020cadcc kind:bss addr:0x020cadcc
 data_ov000_020cadd4 kind:bss addr:0x020cadd4

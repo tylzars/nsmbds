@@ -422,7 +422,7 @@ BOOL TileContact::TryGetSideBounds(Vector *a, u32 b) {
 }
 
 void TileContact::CollectCoinTile(u16 column, u16 row, s32 tileValue, Vector *position) {
-    BOOL showsCount = data_02085a84 != 0;
+    BOOL showsCount = gLinkSessionKind != 0;
     if (showsCount) {
         s8 slot = mOwnerSlot;
         AddCoinTransient(position, GetCoinCount(slot), slot);
@@ -2472,7 +2472,7 @@ void Unk020a70a0::ProbeTilesInRect(u32 requestFlags, u8 direction, s8 ownerSlot,
             } else if (tileValue & 0x20000) {
                 if (m5 != 0) {
                     e = q->mOwnerSlot;
-                    if (data_02085a84 != 0 ? 1 : 0) {
+                    if (gLinkSessionKind != 0 ? 1 : 0) {
                         AddCoinTransient(&o, GetCoinCount(e), e);
                     }
                     TryAddCoin(e);

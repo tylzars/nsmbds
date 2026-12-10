@@ -304,7 +304,7 @@ void ResetSoundStateSeqCountAndGroupId(void) {
 
 void ResetSoundState(void) {
     data_02088b84 = 0;
-    data_02088b70 = -1;
+    gRememberedSeqId = -1;
     data_02088b6c = 0;
     data_02088b74 = 1;
     gCurrentSeqId = -1;
@@ -313,14 +313,14 @@ void ResetSoundState(void) {
     data_02088b94[1] = 0;
     data_02088b94[2] = 0;
     data_02088b94[3] = 0;
-    data_02088b88 = -2;
+    gEndRequestedSoundId = -2;
     gSoundRequest = -2;
-    data_02088b80 = -1;
-    data_02088b7c = 0;
+    gLastSoundRequest = -1;
+    gSeqResumeTimer = 0;
     data_02088b8c[0] = 0;
     data_02088b8c[1] = 0;
-    data_02088b50 = 0;
-    data_02088b78 = 1;
+    gForcedSeqStartCount = 0;
+    gIsSeqResumeAllowed = 1;
 }
 
 s32 data_02088bd8;

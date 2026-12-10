@@ -30,7 +30,7 @@ public:
     virtual void ReactToPlayerAttack();
     virtual void ReactToPowerThreeContact();
     virtual void func_v47();
-    virtual void func_v48();
+    virtual void ReactToSpinJumpContact();
     virtual void ReactToBlueShellSlide();
     void CreateCoinWithTableVelocity();
     void UpdateNodeAngleToNearest();

@@ -24,7 +24,7 @@ const SecondResourceRow gSecondResourceRows[9] = {{0x6c2, 0x13}, {0x6c3, 0x2a}, 
 u8 gEmitterAdvanceAllowed = 1;
 
 static inline BOOL func_02022c3c_inline(void) {
-    return data_02085a84 != 0;
+    return gLinkSessionKind != 0;
 }
 
 BOOL func_0202334c(u32 a) {
@@ -111,7 +111,7 @@ void UnkStruct_02023180::InitEmitterManagers(s32 a) {
         gFirstMaxParticles = 100;
         gEmitterEntryCount = 30;
         s = 0x8c00;
-        if ((data_02085abc & 0x40) != 0 && FindSecondResourceRow(data_02085a94) != NULL) {
+        if ((gCourseSetupFlags & 0x40) != 0 && FindSecondResourceRow(data_02085a94) != NULL) {
             gSecondMaxEmitters = 30;
             gSecondMaxParticles = 200;
             gEmitterEntryCount += 30;
@@ -134,7 +134,7 @@ void UnkStruct_02023180::InitEmitterManagers(s32 a) {
     if (GetMainFunctionIndex() == 0) {
         mFirstEmitterManager->mUnk_3c = 0;
         t = 0;
-        if (data_02085a84 != 0) {
+        if (gLinkSessionKind != 0) {
             t = 1;
         }
         if (t != 0) {
@@ -160,7 +160,8 @@ void UnkStruct_02023180::InitEmitterManagers(s32 a) {
         func_02044b14((Heap *) h);
         ResizeHeapBlock((struct Heap *) h, (s32) mFirstResourceFile, v);
     }
-    if (GetMainFunctionIndex() == 0 && (data_02085abc & 0x40) != 0 && FindSecondResourceRow(data_02085a94) != NULL) {
+    if (GetMainFunctionIndex() == 0 && (gCourseSetupFlags & 0x40) != 0 &&
+        FindSecondResourceRow(data_02085a94) != NULL) {
         InitSecondEmitterManager();
     }
     gActiveEmitterManager = mFirstEmitterManager;

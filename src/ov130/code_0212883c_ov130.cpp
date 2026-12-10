@@ -61,11 +61,11 @@ s32 LobbyScreen::TryInitOnCreate() {
     mKind = mUnk_08;
     switch (mKind) {
         case 0:
-            v1 = func_020246a8();
+            v1 = SetMinigamesGgidAndTryStartParent();
             mState = LOBBY_SCREEN_STATE_TAKE_START_PRESS;
             break;
         case 3:
-            v1 = func_02024684();
+            v1 = SetMinigamesGgidAndTryStartFakeScan();
             mState = LOBBY_SCREEN_STATE_SLOT_PRESS;
             break;
     }

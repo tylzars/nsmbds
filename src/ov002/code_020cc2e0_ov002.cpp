@@ -431,8 +431,9 @@ void EntryMenuProcess::AdvanceRowMenu() {
         data_02085a1c = 0;
     }
     data_02085a10 = mUnk_220;
-    func_0200696c(13, 0, mGroupIndex, mSubgroupIndex, mItemIndex, 0, h, i, j, (u8) data_ov002_020cd300, mSubitemIndex,
-                  gChoiceBits[mChoiceIndex], (u8) mUnk_1f0, (u8) mUnk_20c, (u8) mUnk_210, (u8) mUnk_220, -1);
+    SetupCourseAndRequestObject(13, 0, mGroupIndex, mSubgroupIndex, mItemIndex, 0, h, i, j, (u8) data_ov002_020cd300,
+                                mSubitemIndex, gChoiceBits[mChoiceIndex], (u8) mUnk_1f0, (u8) mUnk_20c, (u8) mUnk_210,
+                                (u8) mUnk_220, -1);
     switch (mUnk_22c) {
         case 0:
             data_02088bdc.mRoamingEntries.mEntries[0][0][0] = 0xff;
