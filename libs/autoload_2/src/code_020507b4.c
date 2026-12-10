@@ -9,10 +9,7 @@
 #include "code_0204f4e0.h"
 #include "code_01ffbbe0.h"
 #include "code_01ffbc3c.h"
-
-extern void (*data_0208532c[])(s32 a, s32 b, MtxFx43 *c);
-extern void (*data_02085324[])(s32 a, s32 b, s32 c, s32 d);
-extern const s16 data_02080304[];
+#include "autoload_2/data_02080304.h"
 
 void (*data_02085324[2])(s32 a, s32 b, s32 c, s32 d) = {SPLUtil_DrawXYPlane, SPLUtil_DrawXZPlane};
 void (*data_0208532c[3])(s32 a, s32 b, MtxFx43 *c) = {SPLUtil_RotateY, SPLUtil_RotateXYZ,

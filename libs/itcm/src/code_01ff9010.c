@@ -19,8 +19,7 @@ extern void (*data_02085488[])(NNSG3dRS *a, void *b, NNSG3dResMatData *c, u32 d)
 #include "autoload_3/data_02092bb0.h"
 #include "code_02062530.h"
 #include "code_020671ac.h"
-extern const u32 data_0208029c[];
-extern const u8 data_020802bc[][4];
+#include "code_0205ae44.h"
 extern const u8 data_020802bd[][4];
 extern const u8 data_020802be[][4];
 extern const u8 data_020802bf[][4];

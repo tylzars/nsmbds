@@ -12,13 +12,13 @@
 #include "code_0205339c.h"
 #include "code_0206c170.h"
 #include "code_01ffbc3c.h"
+#include "autoload_2/data_02080304.h"
 
 extern "C" {
 
 #include "main/code_02005230.h"
 
 extern const Unk02044444 data_02080224 = {0xff, 0xff, 0, 0};
-extern const s16 data_02080304[];
 
 }
 

@@ -2,6 +2,7 @@
 
 #include "types.h"
 
+typedef struct MtxFx43 MtxFx43;
 typedef struct ParticleTexture ParticleTexture;
 typedef struct Unk0204f4e0F Unk0204f4e0F;
 typedef struct Unk0204f4e0M Unk0204f4e0M;
@@ -16,6 +17,9 @@ typedef enum {
 #ifdef __cplusplus
 extern "C" {
 #endif
+
+extern void (*data_0208532c[])(s32 a, s32 b, MtxFx43 *c);
+extern void (*data_02085324[])(s32 a, s32 b, s32 c, s32 d);
 
 void SPLEmitter_Init(ParticleEmitter *a, Unk0204f4e0F *b, Vec3 *c);
 void SPLUtil_SetTextureNop(void);

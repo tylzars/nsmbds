@@ -5,8 +5,8 @@
 #include "code_02065cb0.h"
 #include "code_01ffa438.h"
 #include "code_0205f7fc.h"
+#include "autoload_2/data_02084408.h"
 
-extern s16 sStrmPlayer[];
 #include "autoload_3/data_02093c74.h"
 #include "code_0205d4b0.h"
 #include "code_02067510.h"

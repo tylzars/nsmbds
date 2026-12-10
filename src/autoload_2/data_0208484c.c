@@ -1,4 +1,5 @@
 #include "code_02068ad8.h"
+#include "autoload_2/data_0208484c.h"
 #include "code_02069660.h"
 #include "code_020695c8.h"
 #include "code_02068e30.h"

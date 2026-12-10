@@ -20,8 +20,6 @@
 #include "code_01ffa438.h"
 #include "code_0207e138.h"
 
-extern u8 data_027e0434[1024];
-
 s32 NNS_SndCaptureStartEffect(void *buffer, s32 bufSize, s32 format, s32 rate, s32 interval,
                               void (*callback)(void *buffer, void *bufSize, s32 format, s32 rate, void *interval),
                               void *arg) {

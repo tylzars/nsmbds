@@ -1,4 +1,4 @@
-#include "code_02075688.h"
+#include "autoload_2/data_020848b0.h"
 
 u32 MBi_defaultLoadSegList[3] = {2, 0, 1};
 

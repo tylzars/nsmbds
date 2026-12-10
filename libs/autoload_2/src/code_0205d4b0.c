@@ -23,7 +23,7 @@
 #include "code_02068474.h"
 #include "code_02067a54.h"
 #include "code_020679ac.h"
-extern s16 sStrmPlayer[];
+#include "autoload_2/data_02084408.h"
 
 void NNS_SndPlayerSetPlayableSeqCount(s32 index, s32 seqCount) {
     sPlayer[index].mPlayableSeqCount = (u16) seqCount;

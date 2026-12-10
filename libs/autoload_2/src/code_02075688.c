@@ -24,12 +24,11 @@ extern Unk02097edc *mbrsp;
 #include "code_01ffd798.h"
 extern void (*sLockFunc)(void *a);
 extern void (*sUnlockFunc)(void);
-extern u32 MBi_defaultLoadSegList[];
 
 #include "main/halt_with_registers.h"
 #include "code_0207e138.h"
+#include "autoload_2/data_020848b0.h"
 
-extern Unk02076718L data_020848bc[];
 Unk02076718L *data_0208574c = data_020848bc;
 u8 data_02085750[4] = {'r', 'o', 'm', 0};
 

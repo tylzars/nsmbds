@@ -7,6 +7,9 @@
 extern "C" {
 #endif
 
+extern void (*data_020855f8[8])(s32 *a, NNSG3dMatAnmResult *b);
+extern void (*data_02085618[8])(s32 *a, NNSG3dMatAnmResult *b);
+
 void NNSi_G3dSendJointSRTBasic(NNSG3dJntAnmResult *result);
 void NNSi_G3dSendTexSRTSi3d(NNSG3dMatAnmResult *a);
 void NNSi_G3dGetJointScaleSi3d(NNSG3dJntAnmResult *a, void *b, u8 *c, u32 d);

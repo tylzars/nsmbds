@@ -14,6 +14,9 @@ typedef union Unk0205afb4 {
     /* 00 */ s16 mUnk_00_s16[2];
 } Unk0205afb4;
 
+extern const u32 data_0208029c[];
+extern const u8 data_020802bc[][4];
+
 void getTransDataEx_(s32 *out, s32 frame, const u32 *desc, const NNSG3dResJntAnm *jntAnm);
 void getTransData_(s32 *out, s32 frame, const u32 *desc, const NNSG3dResJntAnm *jntAnm);
 void getMdlRot_(NNSG3dJntAnmResult *out);

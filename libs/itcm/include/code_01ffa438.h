@@ -18,6 +18,7 @@ typedef struct Unk027e0414 {
 } Unk027e0414;
 
 extern Unk027e0414 data_027e0414;
+extern u8 data_027e0434[1024];
 extern s32 data_027e0390;
 extern s32 sIsThreadCreated;
 extern void (*FifoRecvCallbackTable[])(u32 a, u32 b, u32 c);

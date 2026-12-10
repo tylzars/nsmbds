@@ -3,7 +3,6 @@
 #include "autoload_2/code_0204d428.h"
 #include "autoload_3/data_0208fb98.h"
 
-extern char data_02085310[];
 s32 data_0208530c = 0x100;
 s32 data_02085308 = 0x100;
 char *data_02085304 = data_02085310;

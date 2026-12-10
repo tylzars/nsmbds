@@ -10,7 +10,7 @@
 #include "code_02068dcc.h"
 #include "code_0206f53c.h"
 #include "code_02060510.h"
-extern s32 (*data_0208484c[])(FSFile *a);
+#include "autoload_2/data_0208484c.h"
 
 static inline s32 IsFileSync_inline(FSFile *a) {
     if (a->mStat & FILE_STATUS_BIT_SYNC) {

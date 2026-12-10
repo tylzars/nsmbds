@@ -19,7 +19,6 @@
 
 extern "C" {
 
-extern const s16 data_02080304[];
 #include "autoload_3/data_0208b718.h"
 #include "autoload_3/data_02094264.h"
 #include "main/code_02005230.h"

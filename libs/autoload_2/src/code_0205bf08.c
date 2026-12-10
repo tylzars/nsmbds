@@ -6,8 +6,6 @@
 #include "code_02066e98.h"
 
 #include "autoload_3/data_02090cb0.h"
-extern void (*data_020855f8[8])(s32 *a, NNSG3dMatAnmResult *b);
-extern void (*data_02085618[8])(s32 *a, NNSG3dMatAnmResult *b);
 
 void (*data_020855f8[8])(s32 *a, NNSG3dMatAnmResult *b) = {func_0205c9fc, func_0205c908, func_0205c884, func_0205c83c,
                                                            func_0205c73c, func_0205c65c, func_0205c60c, func_0205c5e8};

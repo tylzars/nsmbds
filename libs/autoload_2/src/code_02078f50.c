@@ -14,10 +14,10 @@ extern Unk02078f50 *p_mbi_param;
 #include "autoload_3/data_02098040.h"
 #include "code_02070ccc.h"
 #include "code_02066a60.h"
+#include "code_020798c4.h"
 
 #include "main/halt_with_registers.h"
 
-extern u16 data_0208576c[];
 u16 mbi_life_table_no __attribute__((aligned(4))) = 0xffff;
 u16 mbi_life_mp __attribute__((aligned(4))) = 0x28;
 u16 mbi_life_cam __attribute__((aligned(4))) = 0x28;
