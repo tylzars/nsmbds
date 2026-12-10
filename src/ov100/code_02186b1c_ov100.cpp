@@ -50,9 +50,9 @@ s32 RectLift::DrawObject() {
     return TRUE;
 }
 
-const StopTable gRectLiftStopTable = {data_ov100_02188e70, 4};
-const StopRecord data_ov100_02188e70[4] = {{0x10000, 0x20000, -0x20000, 0},
-                                           {0x20000, 0x10000, -0x10000, 0x4000},
-                                           {0x10000, 0x20000, -0x20000, 0x8000},
-                                           {0x20000, 0x10000, -0x10000, 0xc000}};
+const StopTable gRectLiftStopTable = {gRectLiftStopRecords, 4};
+const StopRecord gRectLiftStopRecords[4] = {{0x10000, 0x20000, -0x20000, 0},
+                                            {0x20000, 0x10000, -0x10000, 0x4000},
+                                            {0x10000, 0x20000, -0x20000, 0x8000},
+                                            {0x20000, 0x10000, -0x10000, 0xc000}};
 ProcessKindRecord gRectLiftRecord = {{CreateRectLift, 0xb3, 0xda}, LoadRectLiftNsbmd};

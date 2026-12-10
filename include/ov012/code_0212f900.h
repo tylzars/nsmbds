@@ -93,7 +93,7 @@ extern const s16 gYajirusiAngleZTable[8];
 extern const s32 data_ov012_02131f48[4];
 extern const s32 data_ov012_02131f58[7];
 extern const s32 data_ov012_02131f74[9];
-extern OamSourceEntry *data_ov054_0216fd50[];
+extern OamSourceEntry *gHandleOrKindEntries[];
 
 class TileMapView;
 extern TileMapView *gTileMapView;

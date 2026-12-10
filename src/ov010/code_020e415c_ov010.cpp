@@ -584,7 +584,7 @@ void Transient::CopySlotValue() {
 }
 
 void Transient::DrawByKind() {
-    AddMainOamEntriesScrolled(data_ov054_0216fd50[mKind], mPos.x, mPos.y, 12, 0, 1, NULL, 0, NULL, 0);
+    AddMainOamEntriesScrolled(gHandleOrKindEntries[mKind], mPos.x, mPos.y, 12, 0, 1, NULL, 0, NULL, 0);
 }
 
 void Transient::AdvanceUntilTimerOrChange() {

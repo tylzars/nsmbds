@@ -84,7 +84,7 @@ const s16 data_ov068_02178fd8[2] = {0x300, -0x300};
 const s32 data_ov068_0217904c[4] = {0x7000, 0x0, -0x7000, 0x0};
 const ColliderParams gTogeMetBodyColliderParams = {0x0, 0x8000, 0x6000, 0x6000, 0x4,
                                                    0x0, 0x93,   0xfffc, 0x0,    ResolveEnemyOrPlayerContact};
-const s32 data_ov068_02178fe8[2] = {0x400, -0x400};
+const s32 gMoveSpeedByCrawlDirection[2] = {0x400, -0x400};
 
 BOOL TogeMetBody::TryCreateModelsOrLocateTexture() {
     if (mTogeMetBodyNsbmdAndMetNsbca.TryInitModelAndAnm(FindSlotFileData(FILE_ENEMY_TOGE_MET_BODY_NSBMD),
@@ -115,7 +115,7 @@ void TogeMetBody::AdvanceCurrentFunc(s32 funcArgument) {
 BOOL TogeMetBody::AdvanceCrawl(s32 a) {
     s8 step = mCurrentFuncStep;
     if (step == 0) {
-        mMoveSpeed = data_ov068_02178fe8[mCrawlDirection];
+        mMoveSpeed = gMoveSpeedByCrawlDirection[mCrawlDirection];
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (step != -1 && mMoveSpeed != 0) {
         Vector v2;

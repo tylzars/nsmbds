@@ -447,7 +447,7 @@ s32 WYougan::DrawObject() {
                 scrolledPos.mX = mSlotPositions[i].mX - bg3Scroll.mX + mainScroll.mX;
                 s32 k = mSlotPositions[i].mY;
                 scrolledPos.mY = -(mainScroll.mY - (k + bg3Scroll.mY));
-                AddMainOamEntriesScrolled(&data_ov054_0216f838, scrolledPos.mX, scrolledPos.mY, mSlotDrawFlags[i], 0, 0,
+                AddMainOamEntriesScrolled(&gWYouganSlotEntry, scrolledPos.mX, scrolledPos.mY, mSlotDrawFlags[i], 0, 0,
                                           &mSlotScales[i], mSlotAngles[i].mAngleX, NULL, 0);
             } else {
                 func_ov010_02105640_inline(drawPos, mSlotPositions[i].mX, mSlotPositions[i].mY, 0x80000);

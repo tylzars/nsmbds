@@ -71,7 +71,7 @@ Process *CreateGridScene(void) {
     return new GridScene();
 }
 
-u8 data_ov128_021062f4[16];
+u8 gPattern3Cells[16];
 u8 data_ov128_0210634c[28];
 u16 gCellPosYGridFive[26] = {32, 32, 32,  32,  32,  64,  64,  64,  64,  64,  96,  96,  96,
                              96, 96, 128, 128, 128, 128, 128, 160, 160, 160, 160, 160, 0};
@@ -79,21 +79,21 @@ u8 data_ov128_02100064[28] = {0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0,
 u16 gCellPosYGridSix[36] = {16,  16,  16,  16,  16,  16,  48,  48,  48,  48,  48,  48,  80,  80,  80,  80,  80,  80,
                             112, 112, 112, 112, 112, 112, 144, 144, 144, 144, 144, 144, 176, 176, 176, 176, 176, 176};
 u8 data_ov128_02100080[28] = {1, 1, 1, 1, 1, 1, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 1, 1, 1, 1, 1, 1, 0, 0, 0};
-u16 data_ov128_020fffb0[8] = {238, 496, 8377, 0, 252, 508, 8313, 65535};
+u16 gGridParticleEntry3[8] = {238, 496, 8377, 0, 252, 508, 8313, 65535};
 u8 data_ov128_02100210[36] = {1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 0, 1,
                               1, 0, 1, 1, 0, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1};
-u16 data_ov128_02100014[12] = {245, 5, 8313, 0, 248, 16888, 8314, 0, 245, 501, 8345, 65535};
+u16 gGridParticleEntry5[12] = {245, 5, 8313, 0, 248, 16888, 8314, 0, 245, 501, 8345, 65535};
 u8 data_ov128_02100234[36] = {0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1,
                               1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 0, 0, 0, 1, 1, 0, 0};
 u16 gCellPosYGridFour[16] = {48, 48, 48, 48, 80, 80, 80, 80, 112, 112, 112, 112, 144, 144, 144, 144};
-u8 data_ov128_02100258[36] = {0, 0, 1, 1, 0, 0, 0, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1,
-                              0, 0, 1, 1, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 1, 1, 0, 0};
-u16 data_ov128_021002cc[20] = {242,  16881, 8378,  0,   243,  16885, 8217, 0, 33011, 5,
+u8 gPattern16Cells[36] = {0, 0, 1, 1, 0, 0, 0, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1,
+                          0, 0, 1, 1, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 1, 1, 0, 0};
+u16 gGridParticleEntry4[20] = {242,  16881, 8378,  0,   243,  16885, 8217, 0, 33011, 5,
                                8219, 0,     16387, 501, 8281, 0,     3,    5, 8283,  65535};
 u8 data_ov128_0210015c[36] = {0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 1, 1, 1, 1, 0,
                               0, 1, 1, 1, 1, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0};
 KindTableRecord gGridSceneRecord = {{CreateGridScene, 350, 350}, 2, 5, data_ov128_020fff6c};
-u16 data_ov128_0210027c[20] = {238,  16877, 8378, 0,     3,    496, 8313, 0,     1,    9,
+u16 gGridParticleEntry1[20] = {238,  16877, 8378, 0,     3,    496, 8313, 0,     1,    9,
                                8345, 0,     248,  16888, 8314, 0,   238,  28677, 8378, 65535};
 u8 gLevelNewPatternValues[32] = {1, 0, 1, 0, 1, 2, 0, 2, 0, 2, 1, 0, 1, 0, 0, 2,
                                  0, 0, 2, 0, 1, 0, 0, 2, 0, 2, 0, 0, 2, 0, 0, 0};
@@ -114,25 +114,25 @@ u8 data_ov128_0210002c[28] = {0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 1, 1, 1, 0, 0, 1,
 u16 gCellPosXGridFive[26] = {64,  96,  128, 160, 192, 64,  96,  128, 160, 192, 64,  96,  128,
                              160, 192, 64,  96,  128, 160, 192, 64,  96,  128, 160, 192, 0};
 u8 data_ov128_020fffc0[16] = {0, 0, 0, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 0, 0, 0};
-u16 data_ov128_021002a4[20] = {239,  9, 8377, 0, 252,  493, 8377, 0,     241,  500,
+u16 gGridParticleEntry2[20] = {239,  9, 8377, 0, 252,  493, 8377, 0,     241,  500,
                                8313, 0, 255,  8, 8377, 0,   248,  16888, 8378, 65535};
 u8 data_ov128_021001ec[36] = {0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 1, 0, 0, 1, 0,
                               0, 1, 1, 1, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0};
 u16 *gCellPosYTables[3] = {gCellPosYGridFour, gCellPosYGridFive, gCellPosYGridSix};
 u16 gCellPosXGridSix[36] = {48, 80, 112, 144, 176, 208, 48, 80, 112, 144, 176, 208, 48, 80, 112, 144, 176, 208,
                             48, 80, 112, 144, 176, 208, 48, 80, 112, 144, 176, 208, 48, 80, 112, 144, 176, 208};
-u8 data_ov128_020fffd0[16] = {1, 0, 0, 1, 1, 1, 0, 1, 1, 0, 1, 1, 1, 0, 0, 1};
-u8 data_ov128_020fffe0[16] = {1, 0, 0, 1, 0, 1, 1, 0, 0, 1, 1, 0, 1, 0, 0, 1};
-u16 data_ov128_020ffff0[8] = {248, 16888, 8378, 0, 243, 6, 8345, 65535};
-u8 *gPatternCells[17] = {data_ov128_020fffc0, data_ov128_020fffd0, data_ov128_020fffe0, data_ov128_021062f4,
+u8 gPattern1Cells[16] = {1, 0, 0, 1, 1, 1, 0, 1, 1, 0, 1, 1, 1, 0, 0, 1};
+u8 gPattern2Cells[16] = {1, 0, 0, 1, 0, 1, 1, 0, 0, 1, 1, 0, 1, 0, 0, 1};
+u16 gGridParticleEntry6[8] = {248, 16888, 8378, 0, 243, 6, 8345, 65535};
+u8 *gPatternCells[17] = {data_ov128_020fffc0, gPattern1Cells,      gPattern2Cells,      gPattern3Cells,
                          data_ov128_0210002c, data_ov128_02100048, data_ov128_02100064, data_ov128_0210634c,
                          data_ov128_02100080, data_ov128_0210015c, data_ov128_02100180, data_ov128_021001a4,
                          data_ov128_021001c8, data_ov128_021001ec, data_ov128_02100210, data_ov128_02100234,
-                         data_ov128_02100258};
+                         gPattern16Cells};
 u16 *gCellPosXTables[3] = {gCellPosXGridFour, gCellPosXGridFive, gCellPosXGridSix};
 u8 data_ov128_02100048[28] = {1, 0, 0, 0, 1, 1, 1, 0, 0, 1, 1, 0, 1, 0, 1, 1, 0, 0, 1, 1, 1, 0, 0, 0, 1, 0, 0, 0};
-void *gParticleEntries[8] = {data_ov128_0210035c, data_ov128_0210027c, data_ov128_021002a4, data_ov128_020fffb0,
-                             data_ov128_021002cc, data_ov128_02100014, data_ov128_020ffff0, data_ov128_020ffebc};
+void *gParticleEntries[8] = {data_ov128_0210035c, gGridParticleEntry1, gGridParticleEntry2, gGridParticleEntry3,
+                             gGridParticleEntry4, gGridParticleEntry5, gGridParticleEntry6, gGridParticleEntry7};
 u16 gCellPosXGridFour[16] = {80, 112, 144, 176, 80, 112, 144, 176, 80, 112, 144, 176, 80, 112, 144, 176};
 
 s32 GridScene::TryInitOnCreate() {
@@ -1754,7 +1754,7 @@ static inline GridSceneIndexFn func_ov128_020e664c_inline() {
     return &GridScene::AdvanceSmallOffsetStepThenFinish;
 }
 
-u16 data_ov128_020ffebc[4] = {252, 508, 8345, 65535};
+u16 gGridParticleEntry7[4] = {252, 508, 8345, 65535};
 static inline GridSceneVoidNoArgFn func_ov128_020e8980_inline() {
     return &GridScene::AdvanceTouchState;
 }

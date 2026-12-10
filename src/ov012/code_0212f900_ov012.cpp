@@ -349,7 +349,7 @@ s32 GoalFlag::DrawObject() {
         Vector grabbedScoreIconPos;
         grabbedScoreIconPos.x = mPoleLeftPosX + 0xc000;
         grabbedScoreIconPos.y = mScoreIconPosY;
-        AddMainOamEntriesScrolled(data_ov054_0216fd50[mAwardHandle - 1], grabbedScoreIconPos.x, grabbedScoreIconPos.y,
+        AddMainOamEntriesScrolled(gHandleOrKindEntries[mAwardHandle - 1], grabbedScoreIconPos.x, grabbedScoreIconPos.y,
                                   12, 0, 1, NULL, 0, NULL, 0);
     } else {
         drawPos.x = mFlagPos.x;
@@ -367,7 +367,7 @@ s32 GoalFlag::DrawObject() {
             Vector scoreIconPos(mPos);
             scoreIconPos.x = scoreIconPos.x - 0x10000;
             scoreIconPos.y = mScoreIconPosY;
-            AddMainOamEntriesScrolled(data_ov054_0216fd50[mAwardHandle - 1], scoreIconPos.x, scoreIconPos.y, 12, 0, 1,
+            AddMainOamEntriesScrolled(gHandleOrKindEntries[mAwardHandle - 1], scoreIconPos.x, scoreIconPos.y, 12, 0, 1,
                                       NULL, 0, NULL, 0);
         }
     }

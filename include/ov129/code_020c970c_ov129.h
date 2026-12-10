@@ -38,7 +38,7 @@ public:
 };
 
 class CardHandScene;
-typedef void (CardHandScene::*Unk020c970cFn)();
+typedef void (CardHandScene::*CardHandSceneFn)();
 
 class CardHandScene : public MultiSingleCameraScene {
 public:
@@ -145,7 +145,7 @@ public:
     /* 8343 */ u8 pad_8343[0x1];
     /* 8344 */ s16 mUnk_8344;
     /* 8346 */ s16 mLocalNetAmount;
-    /* 8348 */ Unk020c970cFn mHandlerFunc;
+    /* 8348 */ CardHandSceneFn mHandlerFunc;
 };
 
 BOOL SetLowMusicTargetBigStepFlagOn();

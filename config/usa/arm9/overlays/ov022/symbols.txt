@@ -10,10 +10,10 @@ _ZN22GoombaOrBombheiCreator14SetCurrentFuncEPKMS_FivE kind:function(arm,size=0x8
 _Z31LoadGoombaOrBombheiCreatorFilesv kind:function(arm,size=0x34) addr:0x0213c45c
 _Z28CreateGoombaOrBombheiCreatorv kind:function(arm,size=0x30) addr:0x0213c490
 gGoombaOrBombheiCreatorTimers kind:data(any) addr:0x0213c4c0
-data_ov022_0213c4c8 kind:data(any) addr:0x0213c4c8
-data_ov022_0213c4d8 kind:data(any) addr:0x0213c4d8
-data_ov022_0213c4e8 kind:data(any) addr:0x0213c4e8
-data_ov022_0213c4f8 kind:data(any) addr:0x0213c4f8
+gGoombaCreateOffsetXByFacing kind:data(any) addr:0x0213c4c8
+gBombheiCreateOffsetYByFacing kind:data(any) addr:0x0213c4d8
+gGoombaCreateOffsetYByFacing kind:data(any) addr:0x0213c4e8
+gBombheiCreateOffsetXByFacing kind:data(any) addr:0x0213c4f8
 __sinit_code_0213bf00_ov022.cpp kind:function(arm,size=0x24) addr:0x0213c508 local
 .p__sinit_code_0213bf00_ov022.cpp kind:data(word) addr:0x0213c52c local
 @1632 kind:data(any) addr:0x0213c540 local

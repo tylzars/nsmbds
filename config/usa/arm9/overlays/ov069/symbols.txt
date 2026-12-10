@@ -66,7 +66,7 @@ __sinit_code_021759a0_ov069.cpp kind:function(arm,size=0x170) addr:0x0217824c lo
 @4353 kind:data(any) addr:0x02178428 local
 @4347 kind:data(any) addr:0x02178430 local
 gGoremRecord kind:data(any) addr:0x02178438 ambiguous
-data_ov069_02178444 kind:data(any) addr:0x02178444
+gGoremAngleLineRecord kind:data(any) addr:0x02178444
 _ZTV5Gorem kind:data(word[71]) addr:0x0217845c
 gLeapFuncEntry kind:bss addr:0x02178580
 gCrouchThenLeapFuncEntry kind:bss addr:0x02178588

@@ -39,7 +39,7 @@ extern const u8 gChildBlockQuarterImageIndices[4];
 extern const u8 gChildBlockCycleImageIndices[4];
 extern const u8 gChildBlockPlainImageIndices[8];
 extern const u8 gChildBlockAlternateImageIndices[8];
-extern OamSourceEntry *data_ov054_0216fad8[];
+extern OamSourceEntry *gChildBlockKindZeroEntries[];
 
 class UnkStruct_ov123_0218c7c0 : public AnimatedModelObject {
 public:

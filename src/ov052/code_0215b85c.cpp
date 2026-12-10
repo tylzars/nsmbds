@@ -1,16 +1,16 @@
 #include "main/code_0200bed4.h"
 
-OamSourceEntry data_ov052_0215b874[1] = {{0xc1e040f0, 0xffff0164}};
-OamSourceEntry data_ov052_0215b86c[1] = {{0x81f880f0, 0xffff0018}};
+OamSourceEntry gOwnTableOamEntry1[1] = {{0xc1e040f0, 0xffff0164}};
+OamSourceEntry gButtonOamEntry1[1] = {{0x81f880f0, 0xffff0018}};
 OamSourceEntry data_ov052_0215b864[1] = {{0xc1e040f0, 0xffff0104}};
-OamSourceEntry data_ov052_0215b85c[1] = {{0xc1e040f0, 0xffff0144}};
+OamSourceEntry gOwnTableOamEntry0[1] = {{0xc1e040f0, 0xffff0144}};
 OamSourceEntry data_ov052_0215b87c[1] = {{0x81f000f0, 0xffff0000}};
 OamSourceEntry gLivesLevelOamEntry0[2] = {{0x41f700f7, 0x100}, {0x41f800f8, 0xffff0100}};
 OamSourceEntry data_ov052_0215b914[2] = {{0x81e040f8, 0x19c}, {0x800040f8, 0xffff01a4}};
 OamSourceEntry gFirstRowLevelOamEntry1[2] = {{0x41f700f7, 0xfc}, {0x41f800f8, 0xffff00fc}};
 OamSourceEntry data_ov052_0215b884[2] = {{0x41f700f7, 0xf8}, {0x41f800f8, 0xffff00f8}};
 OamSourceEntry gDecidedRoundCountOamEntry3[2] = {{0x41f700f7, 0x1d8}, {0x41f800f8, 0xffff01d8}};
-OamSourceEntry data_ov052_0215b964[2] = {{0x41f80000, 0x10}, {0x41f800f0, 0xffff0014}};
+OamSourceEntry gButtonOamEntry0[2] = {{0x41f80000, 0x10}, {0x41f800f0, 0xffff0014}};
 OamSourceEntry gLivesLevelOamEntry1[2] = {{0x41f700f7, 0x13c}, {0x41f800f8, 0xffff013c}};
 OamSourceEntry gFirstRowLevelOamEntry0[2] = {{0x41f700f7, 0xf8}, {0x41f800f8, 0xffff00f8}};
 OamSourceEntry gSecondRowLevelOamEntry0[2] = {{0x41f700f7, 0x100}, {0x41f800f8, 0xffff0100}};
@@ -18,9 +18,9 @@ OamSourceEntry data_ov052_0215b944[2] = {{0x41f700f7, 0x100}, {0x41f800f8, 0xfff
 OamSourceEntry gSecondRowLevelOamEntry1[2] = {{0x41f700f7, 0x13c}, {0x41f800f8, 0xffff013c}};
 OamSourceEntry data_ov052_0215b904[2] = {{0x81e800f0, 0x124}, {0x800880f0, 0xffff0134}};
 OamSourceEntry gFirstRowLevelOamEntry2[2] = {{0x41f700f7, 0x100}, {0x41f800f8, 0xffff0100}};
-OamSourceEntry data_ov052_0215b8e4[2] = {{0x41f700f7, 0x13c}, {0x41f800f8, 0xffff013c}};
+OamSourceEntry gDecidedRoundCountOamEntry4[2] = {{0x41f700f7, 0x13c}, {0x41f800f8, 0xffff013c}};
 OamSourceEntry data_ov052_0215b894[2] = {{0x41f700f7, 0xfc}, {0x41f800f8, 0xffff00fc}};
-OamSourceEntry data_ov052_0215b9b4[4] = {
+OamSourceEntry gEntryOamEntry4[4] = {
     {0x81e800e8, 0xb0b4}, {0x800880e8, 0xb0c4}, {0x81e84008, 0xb0cc}, {0x40080008, 0xffffb0d4}};
 OamSourceEntry data_ov052_0215b9d4[4] = {
     {0x81e740f7, 0xd8}, {0x400700f7, 0xe0}, {0x81e840f8, 0xd8}, {0x400800f8, 0xffff00e0}};

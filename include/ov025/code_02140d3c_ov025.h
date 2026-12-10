@@ -41,7 +41,7 @@ extern const u8 data_ov025_02141528[];
 extern const u8 data_ov025_0214152c[];
 extern const s8 gGessoChildStartVelocityYNegated[];
 extern const s8 gGessoChildStartVelocityXByFacing[];
-extern const s32 data_ov025_02141538[];
+extern const s32 gGessoChildVelocityTargets[];
 extern const ColliderParams gGessoChildColliderParams;
 
 Process *CreateGessoChild(void);

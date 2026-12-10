@@ -847,8 +847,8 @@ s32 BalloonTeresa::DrawObject() {
         rotationCenter.mCenterX = 0;
         rotationCenter.mCenterY = 0;
         oamFlags |= extraOamFlags;
-        AddMainOamEntriesScrolled(data_ov054_0216fb34[mImageIndex], drawPos.x, drawPos.y, oamFlags, 0, 3, &drawScale,
-                                  mRotation.mAngleX, &rotationCenter, 0);
+        AddMainOamEntriesScrolled(gBalloonTeresaImageEntries[mImageIndex], drawPos.x, drawPos.y, oamFlags, 0, 3,
+                                  &drawScale, mRotation.mAngleX, &rotationCenter, 0);
     }
     return 1;
 }

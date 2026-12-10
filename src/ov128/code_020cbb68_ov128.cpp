@@ -49,8 +49,8 @@ void *gDieImages[15] = {gImageEntryLists.mFirstFrameEntries,
                         gImageEntryLists.mUnk_28,
                         gImageEntryLists.mUnk_0c,
                         gImageEntryLists.mUnk_10};
-void **gValueImageLists[6] = {data_ov127_020b3a8c, data_ov127_020b3a50, data_ov127_020b3a14,
-                              data_ov127_020b39b4, data_ov127_020b3930, data_ov127_020b38f4};
+void **gValueImageLists[6] = {gValueImageList0, gValueImageList1, gValueImageList2,
+                              gValueImageList3, gValueImageList4, gValueImageList5};
 
 static inline void func_020cbb68_v0_inline(u16 fillValue, void *baseAddress, u32 byteOffset, u32 clearSize) {
     MIi_CpuClear16(fillValue, (void *) ((u32) baseAddress + byteOffset), clearSize);

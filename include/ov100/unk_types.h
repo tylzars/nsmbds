@@ -231,7 +231,7 @@ extern const u32 gRLiftFileIds[2];
 extern const ColliderParams gKaitenWakuColliderParams;
 extern const ColliderParams gKaitenAmiColliderParams;
 void FlagKaitenWakuContact(Collider *wakuCollider, Collider *otherCollider);
-extern const StopRecord data_ov100_02188e70[4];
+extern const StopRecord gRectLiftStopRecords[4];
 extern const StopRecord gTriLiftStopRecords[3];
 extern const StopRecord gSquareLiftStopRecords[4];
 extern const s16 gKaitenAmiRotationSteps[2];

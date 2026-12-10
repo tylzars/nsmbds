@@ -7,7 +7,7 @@
 class RibbonCharacter;
 
 class Ribbon;
-typedef void (Ribbon::*Unk020c2740Fn)();
+typedef void (Ribbon::*RibbonFn)();
 
 class Ribbon {
 public:
@@ -26,7 +26,7 @@ public:
     BOOL ApplyCrossedTargets();
     void SetupFromPoints(TouchPoint *firstPoint, TouchPoint *secondPoint);
 
-    /* 00 */ Unk020c2740Fn mHandlerFunc;
+    /* 00 */ RibbonFn mHandlerFunc;
     /* 08 */ Vector mCenter;
     /* 18 */ Vector mCrossDirection;
     /* 28 */ Vector mDirection;

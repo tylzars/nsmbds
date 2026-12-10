@@ -246,13 +246,13 @@ BOOL Hojiro::AdvanceStopThenAccelerate() {
             if (mStopTimer == 0) {
                 mRotation.mAngleZ = 0;
                 mStep = 2;
-                mSpeedPerCall = data_ov078_0217b260[mMoveKind];
+                mSpeedPerCall = gAccelerateSpeedPerCallByKind[mMoveKind];
                 if (mMoveKind == 0) {
-                    mVelocity.x = data_ov078_0217b228[mFacing];
+                    mVelocity.x = gAccelerateStartVelocityXKind0[mFacing];
                 } else if (mMoveKind == 1) {
-                    mVelocity.x = data_ov078_0217b220[mFacing];
+                    mVelocity.x = gAccelerateStartVelocityXKind1[mFacing];
                 } else {
-                    mVelocity.x = data_ov078_0217b230[mFacing];
+                    mVelocity.x = gAccelerateStartVelocityXOtherKind[mFacing];
                 }
                 mTargetVelocity.x = mVelocity.x;
             }
@@ -506,14 +506,14 @@ const s32 data_ov078_0217b250[2] = {0x2800, -0x1000};
 const s32 data_ov078_0217b248[2] = {0xc00, -0xc00};
 const s32 data_ov078_0217b240[2] = {0x2000, -0x2000};
 const s32 gInitialVelocityXByFacing[2] = {0x800, -0x800};
-const s32 data_ov078_0217b230[2] = {0x1c00, -0x1c00};
-const s32 data_ov078_0217b228[2] = {0x1800, -0x2000};
-const s32 data_ov078_0217b260[2] = {0x80, 0x80};
+const s32 gAccelerateStartVelocityXOtherKind[2] = {0x1c00, -0x1c00};
+const s32 gAccelerateStartVelocityXKind0[2] = {0x1800, -0x2000};
+const s32 gAccelerateSpeedPerCallByKind[2] = {0x80, 0x80};
 const s32 gHojiroSpeedPerCallByMoveKind[2] = {0x80, 0x80};
 const s32 gDefeatedVelocityXByOppositeFacing[2] = {0x800, -0x800};
 const s16 gAngleZLimitByMoveKind[4] = {0x600, 0x400, 0x400, 0};
 const s16 gAngleZPerCallByMoveKind[4] = {0x80, 0x100, 0x100, 0};
-const s32 data_ov078_0217b220[2] = {0x3000, -0x3000};
+const s32 gAccelerateStartVelocityXKind1[2] = {0x3000, -0x3000};
 const s32 gReverseMoveParams[4] = {0x1000, -0x1000, 0x20, 0x20000};
 const ColliderParams gHojiroLargeColliderParams = {0, 0x8000, 0x1c000, 0xa000, 4,
                                                    0, 0x83,   6,       0,      ResolveEnemyOrPlayerContact};

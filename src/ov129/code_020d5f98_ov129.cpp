@@ -448,8 +448,8 @@ void MultiDiceScene::StartDiceRerolls() {
 }
 
 const Unk02115534 gPayoutSpacingYByPlayerCount = {0, 0x40, 0x40};
-void **gMultiValueImageLists[6] = {data_ov127_020b3a8c, data_ov127_020b3a50, data_ov127_020b3a14,
-                                   data_ov127_020b39b4, data_ov127_020b3930, data_ov127_020b38f4};
+void **gMultiValueImageLists[6] = {gValueImageList0, gValueImageList1, gValueImageList2,
+                                   gValueImageList3, gValueImageList4, gValueImageList5};
 const Unk021155a4 gInitialWinnerFlags = {1, 1, 1, 1};
 s32 gFinalCounterPosXByPlayer[4] = {0x16000, 0x56000, 0x96000, 0xd6000};
 const u32 gChangeIconFileIds[4] = {0xcd0a, 0xcd0b, 0xcd0c, 0xcd0d};

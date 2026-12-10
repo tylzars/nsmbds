@@ -422,7 +422,7 @@ void RiseSwayMarker::UpdateLiveItem() {
 void RiseSwayMarker::DrawLiveItem() {
     s32 noValue = -1;
     s32 swayOffset = (s32) (((s64) mSwayAmplitude * data_02080304[(u16) mSwayAngle >> 4 << 1] + 0x800) >> 12);
-    DrawEntriesOnLower(data_ov129_0211bd24[3], (mPos.mX + swayOffset) >> 12, mPos.mY >> 12, noValue, noValue);
+    DrawEntriesOnLower(gRiseSwayMarkerEntries[3], (mPos.mX + swayOffset) >> 12, mPos.mY >> 12, noValue, noValue);
 }
 
 BOOL MultiLivesScene::TryContinueVBlankWrite() {

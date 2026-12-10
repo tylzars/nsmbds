@@ -54,6 +54,6 @@ public:
 
 extern const ColliderParams gWAwaColliderParams;
 extern WAwaFn gWAwaDefaultFuncEntry;
-extern WAwaFn data_ov110_0218a948;
+extern WAwaFn gWAwaGrowFuncEntry;
 extern WAwaFn data_ov110_0218a950;
 extern WAwaFn data_ov110_0218a958;

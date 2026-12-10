@@ -174,7 +174,7 @@ void Gorem::RemoveAllHeads() {
     }
     mHeadsRemaining = 0;
     mHeadBounds.RemoveFromList();
-    mUnk_5a4.SetupFromRecord(this, &data_ov069_02178444, &mScale);
+    mUnk_5a4.SetupFromRecord(this, &gGoremAngleLineRecord, &mScale);
     mUnk_5a4.mCarryByMovement = 1;
     mUnk_5a4.AddToList();
     mHeadBounds.RemoveFromList();
@@ -275,7 +275,7 @@ void Gorem::RemoveHeadOnRequest() {
     }
     if (mHeadsRemaining == 0) {
         mHeadBounds.RemoveFromList();
-        mUnk_5a4.SetupFromRecord(this, &data_ov069_02178444, &mScale);
+        mUnk_5a4.SetupFromRecord(this, &gGoremAngleLineRecord, &mScale);
         mUnk_5a4.mCarryByMovement = 1;
         mUnk_5a4.AddToList();
     }
@@ -1119,7 +1119,7 @@ static inline GoremFn func_ov069_02176ad4_inline() {
 }
 
 const s32 data_ov069_021781ec[2] = {0, 0};
-AngleLineRecord data_ov069_02178444 = {0, 0, 0x18000, 0xc000, -0xc000, 0, 0};
+AngleLineRecord gGoremAngleLineRecord = {0, 0, 0x18000, 0xc000, -0xc000, 0, 0};
 const s32 gMoveAwayRangeX[2] = {0x9000, 0xb000};
 const ColliderParams gGoremColliderParams = {0, 0, 0, 0, 4, 0, 0x93, 0xfffe, 0, ResolveEnemyOrPlayerContact};
 const s32 gDropKindByIndex[5] = {0, 0, 1, 3, 0};

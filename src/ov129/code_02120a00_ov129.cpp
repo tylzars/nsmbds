@@ -20,7 +20,7 @@ s32 data_ov129_02120b34[8] = {0x1f90001, 0x190, 0x41f800f8, 0x551, 0x200600fc, 0
 s32 data_ov129_02120b54[8] = {0x11ff0001, 0x190, 0x51f800f8, 0x551, 0x31f200fc, 0x173, 0x300500fe, -0xf66f};
 s32 data_ov129_02120b14[8] = {0x1f90001, 0x190, 0x41f800f8, 0x551, 0x600fc, 0x173, 0x1f300fb, -0xf66f};
 s32 data_ov129_02120b74[8] = {0x11ff0001, 0x190, 0x51f800f8, 0x551, 0x11f200fc, 0x173, 0x100500fb, -0xf66f};
-void *data_ov129_02120b94[14] = {data_ov129_02120abc, data_ov129_02120a74, data_ov129_02120a8c, data_ov129_02120b14,
-                                 data_ov129_02120ad4, data_ov129_02120b34, data_ov129_02120a24, data_ov129_02120aa4,
-                                 data_ov129_02120a44, data_ov129_02120a5c, data_ov129_02120b74, data_ov129_02120af4,
-                                 data_ov129_02120b54, data_ov129_02120a34};
+void *gRoamerBurstImages[14] = {data_ov129_02120abc, data_ov129_02120a74, data_ov129_02120a8c, data_ov129_02120b14,
+                                data_ov129_02120ad4, data_ov129_02120b34, data_ov129_02120a24, data_ov129_02120aa4,
+                                data_ov129_02120a44, data_ov129_02120a5c, data_ov129_02120b74, data_ov129_02120af4,
+                                data_ov129_02120b54, data_ov129_02120a34};

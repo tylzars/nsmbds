@@ -3,7 +3,7 @@
 #include "types.h"
 #include "main/code_0200bed4.h"
 
-extern OamSourceEntry data_ov128_02104328[1];
-extern OamSourceEntry data_ov128_02104330[1];
-extern OamSourceEntry data_ov128_02104338[1];
-extern OamSourceEntry data_ov128_02104340[1];
+extern OamSourceEntry gLaneBridgeParticleEntry3[1];
+extern OamSourceEntry gLaneBridgeParticleEntry2[1];
+extern OamSourceEntry gLaneBridgeParticleEntry1[1];
+extern OamSourceEntry gLaneBridgeParticleEntry0[1];

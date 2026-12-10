@@ -6,5 +6,5 @@
 
 extern const u8 gMultiIntroActorMoveImages[];
 extern const s32 gMultiTrapPointOffsets[];
-extern void *data_ov129_02120b94[];
+extern void *gRoamerBurstImages[];
 extern MultiRoamerTrapSceneIndexFn gMultiIntroActorStateAdvanceFuncs[];

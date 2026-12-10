@@ -10,25 +10,25 @@ extern s32 gIconEvenEntries[];
 extern s32 gIconOddEntries[];
 
 // code_0211bd14_ov129
-extern s32 data_ov129_0211bd14[];
-extern s32 data_ov129_0211bd34[];
-extern s32 data_ov129_0211bd4c[];
-extern s32 data_ov129_0211bd64[];
+extern s32 gRiseSwayMarkerEntry3[];
+extern s32 gRiseSwayMarkerEntry1[];
+extern s32 gRiseSwayMarkerEntry2[];
+extern s32 gRiseSwayMarkerEntry0[];
 
 // code_0211bd7c_ov129
-extern s32 data_ov129_0211bd7c[];
+extern s32 gCardImageEntryList1[];
 extern s32 data_ov129_0211bd8c[];
 extern s32 data_ov129_0211bd9c[];
 extern s32 data_ov129_0211bdac[];
 extern s32 data_ov129_0211bddc[];
-extern s32 data_ov129_0211be0c[];
+extern s32 gCardImageEntryList105[];
 extern s32 data_ov129_0211be3c[];
 extern s32 data_ov129_0211be6c[];
 extern s32 data_ov129_0211be9c[];
 extern s32 data_ov129_0211becc[];
 extern s32 data_ov129_0211befc[];
 extern s32 data_ov129_0211bf2c[];
-extern s32 data_ov129_0211bf5c[];
+extern s32 gCardImageEntryList106[];
 extern s32 data_ov129_0211bf8c[];
 extern s32 data_ov129_0211bfbc[];
 extern s32 data_ov129_0211bfec[];
@@ -125,9 +125,9 @@ extern s32 data_ov129_0211d0cc[];
 extern s32 data_ov129_0211d0fc[];
 
 // code_0211d2d8_ov129
-extern s32 data_ov129_0211d2e4[];
-extern s32 data_ov129_0211d304[];
-extern s32 data_ov129_0211d324[];
+extern s32 gSelectedLevelEntry1[];
+extern s32 gSelectedLevelEntry0[];
+extern s32 gSelectedLevelEntry2[];
 
 // code_0211d344_ov129
 extern s32 data_ov129_0211d348[];
@@ -139,15 +139,15 @@ extern s32 gRank3Entries[];
 extern s32 gRank0Entries[];
 
 // code_0211d478_ov129
-extern s32 data_ov129_0211d478[];
-extern s32 data_ov129_0211d480[];
-extern s32 data_ov129_0211d488[];
-extern s32 data_ov129_0211d490[];
-extern s32 data_ov129_0211d4a8[];
-extern s32 data_ov129_0211d4b8[];
-extern s32 data_ov129_0211d4c8[];
-extern s32 data_ov129_0211d4d8[];
-extern s32 data_ov129_0211d4e8[];
+extern s32 gLocalMarkerEntry3[];
+extern s32 gLocalMarkerEntry2[];
+extern s32 gLocalMarkerEntry1[];
+extern s32 gLocalMarkerEntry0[];
+extern s32 gHandResultEntry3[];
+extern s32 gHandResultEntry4[];
+extern s32 gHandResultEntry2[];
+extern s32 gHandResultEntry0[];
+extern s32 gHandResultEntry1[];
 
 // code_0211d50c_ov129
 extern s32 data_ov129_0211d510[];
@@ -182,12 +182,12 @@ extern s32 data_ov129_0211e38c[];
 extern s32 data_ov129_0211e47c[];
 
 // code_0211e56c_ov129
-extern s32 data_ov129_0211e570[];
-extern s32 data_ov129_0211e578[];
-extern s32 data_ov129_0211e580[];
-extern s32 data_ov129_0211e588[];
-extern s32 data_ov129_0211e590[];
-extern s32 data_ov129_0211e598[];
+extern s32 gStartPosEntry[];
+extern s32 gDrifterImage4[];
+extern s32 gDrifterImage3[];
+extern s32 gDrifterImage2[];
+extern s32 gDrifterImage1[];
+extern s32 gDrifterImage0[];
 
 // code_0211e5b4_ov129
 extern s32 data_ov129_0211e5bc[];
@@ -220,9 +220,9 @@ extern s32 gSupplySequenceSecondImage[];
 extern FrameSequenceRow gSupplySequenceRows[];
 
 // code_0211e8a8_ov129
-extern s32 data_ov129_0211e8b0[];
-extern s32 data_ov129_0211e8b8[];
-extern FrameSequenceRow data_ov129_0211e8c0[];
+extern s32 gAimMarkerEntry1[];
+extern s32 gAimMarkerEntry0[];
+extern FrameSequenceRow gAimMarkerRows[];
 
 // code_0211e8d8_ov129
 extern s32 data_ov129_0211e8e0[];
@@ -247,10 +247,10 @@ extern s32 gMultiBall1Entries[];
 extern s32 gMultiBall0Entries[];
 
 // code_0211ea78_ov129
-extern s32 data_ov129_0211ea78[];
-extern s32 data_ov129_0211ea80[];
-extern s32 data_ov129_0211ea88[];
-extern s32 data_ov129_0211ea90[];
+extern s32 gCatcherMarkerEntry3[];
+extern s32 gCatcherMarkerEntry2[];
+extern s32 gCatcherMarkerEntry1[];
+extern s32 gCatcherMarkerEntry0[];
 
 // code_0211eaa8_ov129
 extern s32 data_ov129_0211eaa8[];
@@ -277,7 +277,7 @@ extern s32 data_ov129_0211ee58[];
 extern FrameSequenceRow gCellSwitchImageRows[6];
 
 // code_0211eec8_ov129
-extern s32 data_ov129_0211eecc[];
+extern s32 gDropShadowEntry[];
 
 // code_0211eed4_ov129
 extern s32 data_ov129_0211eed8[];
@@ -320,7 +320,7 @@ extern s32 data_ov129_0211f408[];
 extern s32 data_ov129_0211f430[];
 extern FrameSequenceRow data_ov129_0211f458[];
 extern FrameSequenceRow data_ov129_0211f4b8[];
-extern FrameSequenceRow data_ov129_0211f518[];
+extern FrameSequenceRow gEliminationDropRows[];
 extern FrameSequenceRow data_ov129_0211f578[];
 extern FrameSequenceRow data_ov129_0211f5d8[];
 
@@ -345,7 +345,7 @@ extern FrameSequenceRow data_ov129_0211f6f8[];
 extern FrameSequenceRow data_ov129_0211f710[];
 
 // code_0211f758_ov129
-extern s32 data_ov129_0211f75c[];
+extern s32 gBannerEntries[];
 
 // code_0211f774_ov129
 extern s32 data_ov129_0211f778[];
@@ -521,11 +521,11 @@ extern s32 data_ov129_02120650[];
 extern s32 data_ov129_02120668[];
 
 // code_02120700_ov129
-extern s32 data_ov129_02120704[];
-extern s32 data_ov129_02120724[];
-extern s32 data_ov129_0212073c[];
-extern s32 data_ov129_02120754[];
-extern s32 data_ov129_0212076c[];
+extern s32 gMultiPieceEntries[];
+extern s32 gOwnRankEntry2[];
+extern s32 gOwnRankEntry1[];
+extern s32 gOwnRankEntry3[];
+extern s32 gOwnRankEntry0[];
 
 // code_02120784_ov129
 extern s32 gLowerWrongFigureImage0Entries[];
@@ -540,10 +540,10 @@ extern s32 gUpperWrongFigureImage2[];
 extern s32 gUpperWrongFigureImage3[];
 
 // code_02120854_ov129
-extern s32 data_ov129_02120864[];
-extern s32 data_ov129_0212088c[];
-extern s32 data_ov129_021208b4[];
-extern s32 data_ov129_021208dc[];
+extern s32 gCatcherEntry2[];
+extern s32 gCatcherEntry1[];
+extern s32 gCatcherEntry3[];
+extern s32 gCatcherEntry0[];
 
 // code_02120904_ov129
 extern s32 data_ov129_02120908[];
@@ -557,18 +557,18 @@ extern s32 data_ov129_02120940[];
 extern s32 data_ov129_02120948[];
 
 // code_02120970_ov129
-extern s32 data_ov129_02120970[];
-extern s32 data_ov129_02120978[];
-extern s32 data_ov129_02120980[];
-extern s32 data_ov129_02120988[];
+extern s32 gBonusSparkImage11[];
+extern s32 gBonusSparkImage10[];
+extern s32 gBonusSparkImage9[];
+extern s32 gBonusSparkImage8[];
 extern s32 data_ov129_02120990[];
 extern s32 data_ov129_02120998[];
 extern s32 data_ov129_021209a0[];
 extern s32 data_ov129_021209a8[];
-extern s32 data_ov129_021209b0[];
-extern s32 data_ov129_021209b8[];
-extern s32 data_ov129_021209c0[];
-extern s32 data_ov129_021209c8[];
+extern s32 gBonusSparkImage3[];
+extern s32 gBonusSparkImage2[];
+extern s32 gBonusSparkImage1[];
+extern s32 gBonusSparkImage0[];
 
 // code_02120a00_ov129
 extern s32 data_ov129_02120a00[];
@@ -600,11 +600,11 @@ extern s32 data_ov129_02120c64[];
 extern s32 data_ov129_02120c84[];
 
 // code_02120ca4_ov129
-extern s32 data_ov129_02120ca4[];
-extern s32 data_ov129_02120cac[];
-extern s32 data_ov129_02120cb4[];
-extern s32 data_ov129_02120cbc[];
-extern s32 data_ov129_02120cc4[];
+extern s32 gCenterImageEntry4[];
+extern s32 gCenterImageEntry3[];
+extern s32 gCenterImageEntry2[];
+extern s32 gCenterImageEntry1[];
+extern s32 gCenterImageEntry0[];
 
 // code_02120ce0_ov129
 extern s32 data_ov129_02120ce0[];
@@ -647,8 +647,8 @@ extern s32 data_ov129_02120ee4[];
 extern s32 data_ov129_02120ef4[];
 extern s32 data_ov129_02120f04[];
 extern s32 data_ov129_02120f14[];
-extern s32 data_ov129_02120f24[];
-extern s32 data_ov129_02120f44[];
+extern s32 gBallImage46[];
+extern s32 gBallImage47[];
 extern s32 data_ov129_02120f64[];
 extern s32 data_ov129_02120f94[];
 extern s32 data_ov129_02120fc4[];
@@ -657,7 +657,7 @@ extern s32 data_ov129_0212100c[];
 // code_02121054_ov129
 extern s32 data_ov129_02121054[];
 extern s32 data_ov129_021210b4[];
-extern s32 data_ov129_02121124[];
+extern s32 gBallImage45[];
 extern s32 data_ov129_021211a4[];
 
 // code_0212123c_ov129
@@ -670,9 +670,9 @@ extern s32 gRegionJEntries[];
 
 // code_02121404_ov129
 extern s32 data_ov129_02121408[];
-extern s32 data_ov129_0212141c[];
-extern s32 data_ov129_0212143c[];
-extern s32 data_ov129_0212145c[];
+extern s32 gAlternatingSecondEntries[];
+extern s32 gAlternatingFirstEntries[];
+extern s32 gTouchThirdEntries[];
 
 // code_0212147c_ov129
 extern s32 data_ov129_0212147c[];

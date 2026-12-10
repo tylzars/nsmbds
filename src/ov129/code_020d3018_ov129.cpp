@@ -911,7 +911,7 @@ void *gBallImageTable[48] = {
     data_ov129_02120ed4, data_ov129_02120eac, data_ov129_02120ec4, data_ov129_02120e9c, data_ov129_02120ea4,
     data_ov129_02120e94, data_ov129_02120eb4, data_ov129_02120ee4, data_ov129_02120ef4, data_ov129_02120edc,
     data_ov129_02120ebc, data_ov129_02120f04, data_ov129_02120f14, data_ov129_021211a4, data_ov129_0212100c,
-    data_ov129_02121124, data_ov129_02120f24, data_ov129_02120f44};
+    gBallImage45,        gBallImage46,        gBallImage47};
 
 static inline PaddleBallSceneIndexFn func_ov129_020d47a8_inline() {
     return &PaddleBallScene::AdvanceMoveAndLand;

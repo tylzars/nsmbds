@@ -50,8 +50,8 @@ void GoombaOrBombheiCreator::CreateGoombaUnlessAtLimit() {
     }
     u32 creationValue = mFacing << 4;
     Vector createPos(mPos);
-    createPos.x = createPos.x + data_ov022_0213c4c8[mFacing];
-    createPos.y = createPos.y + data_ov022_0213c4e8[mFacing];
+    createPos.x = createPos.x + gGoombaCreateOffsetXByFacing[mFacing];
+    createPos.y = createPos.y + gGoombaCreateOffsetYByFacing[mFacing];
     CreateObjectByKind(0x94, creationValue | 2, &createPos);
 }
 
@@ -61,8 +61,8 @@ void GoombaOrBombheiCreator::CreateBombheiUnlessAtLimit() {
     }
     u32 creationValue = mFacing | 0x40000000;
     Vector createPos(mPos);
-    createPos.x = createPos.x + data_ov022_0213c4f8[mFacing];
-    createPos.y = createPos.y + data_ov022_0213c4d8[mFacing];
+    createPos.x = createPos.x + gBombheiCreateOffsetXByFacing[mFacing];
+    createPos.y = createPos.y + gBombheiCreateOffsetYByFacing[mFacing];
     createPos.z = -0x100000;
     CreateObjectByKind(0x1c, creationValue, &createPos);
 }
@@ -142,7 +142,7 @@ s32 GoombaOrBombheiCreator::AdvanceOnExecute() {
 }
 
 const u16 gGoombaOrBombheiCreatorTimers[4] = {0x71, 0x71, 0xe2, 0};
-const s32 data_ov022_0213c4d8[4] = {-0x10000, -0x20000, -0x18000, -0x18000};
-const s32 data_ov022_0213c4e8[4] = {-0x10000, -0x20000, -0x18000, -0x18000};
-const s32 data_ov022_0213c4c8[4] = {0x10000, 0x10000, 0x8000, 0x18000};
-const s32 data_ov022_0213c4f8[4] = {0x10000, 0x10000, 0x8000, 0x18000};
+const s32 gBombheiCreateOffsetYByFacing[4] = {-0x10000, -0x20000, -0x18000, -0x18000};
+const s32 gGoombaCreateOffsetYByFacing[4] = {-0x10000, -0x20000, -0x18000, -0x18000};
+const s32 gGoombaCreateOffsetXByFacing[4] = {0x10000, 0x10000, 0x8000, 0x18000};
+const s32 gBombheiCreateOffsetXByFacing[4] = {0x10000, 0x10000, 0x8000, 0x18000};

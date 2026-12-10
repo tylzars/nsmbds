@@ -222,9 +222,9 @@ Process *CreateMultiBallScene();
 void StartSoundWithVolumeAndFixedXPan(s32 soundId, s32 positionX, s32 volume);
 
 extern ModelFile gBallModelFile;
-extern void *data_ov129_0211e5a0[];
+extern void *gDrifterImages[];
 extern const u16 gMultiTileEntries[][4];
-extern void *data_ov129_02120714[];
+extern void *gOwnRankEntries[];
 extern void *data_ov129_0211ea38[];
 extern void *data_ov129_0211d6ac[];
 extern void *data_ov129_0211e5b4[];

@@ -859,7 +859,7 @@ void MultiRoamerTrapScene::DrawRoamers() {
             drawArgument = mRoamers[roamerIndex].mPriority;
             if (trapperIndex != ownIndex && mState == MULTI_ROAMER_TRAP_SCENE_STATE_DRAWING_AND_COUNTDOWN) {
                 if (mRoamers[roamerIndex].mState == MULTI_ROAMER_STATE_TIMER_THEN_ADD_BURST_AND_REMOVE) {
-                    imagePtr = *(void **) ((u32) data_ov129_02120b94 + tableOffset);
+                    imagePtr = *(void **) ((u32) gRoamerBurstImages + tableOffset);
                 }
             }
             AddOamEntriesWithScaleAndAngle(1, imagePtr, pixelColumn, pixelRow, -1, drawArgument, 0x1000, 0x1000, 0,

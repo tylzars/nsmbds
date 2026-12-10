@@ -183,7 +183,7 @@ extern const s32 gGasagosoCreatorSecondChildY[4];
 extern const s32 gGasagosoCreatorFirstChildY[4];
 extern const u16 gGasagosoCreatorCreateTimers[8];
 extern const s32 data_ov080_0217d300[2];
-extern const s32 data_ov080_0217d308[2];
+extern const s32 gGamaguchiHopVelocityXByFacing[2];
 extern const TileBoundsRecord gGamaguchiUndersideBounds;
 extern const TileBoundsRecord gGamaguchiSideBounds;
 extern const TileBoundsRecord gGamaguchiTopBounds;

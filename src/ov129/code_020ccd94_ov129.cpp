@@ -430,7 +430,7 @@ void UnkStruct_020ccd94::DrawPlayersAndFollowers() {
         if (isDrawn != 0) {
             for (s32 j = startIndex; j < 2; j++) {
                 if (mPlayers[i].mFollowerIsShown[j] != 0) {
-                    DrawEntriesOnBoth(data_ov127_020b55ec[mPlayers[i].mFollowerBurstImageIndex[j] + i * 4],
+                    DrawEntriesOnBoth(gFollowerBurstImages[mPlayers[i].mFollowerBurstImageIndex[j] + i * 4],
                                       mPlayers[i].mFollowerPosX[j] >> 12,
                                       ((mPlayers[i].mFollowerPosY[j] - mScrollY) >> 12) - 224, -1, -1);
                 }

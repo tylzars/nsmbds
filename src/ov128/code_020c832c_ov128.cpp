@@ -1572,7 +1572,7 @@ void PieceZoneScene::DrawCycleActors() {
             s32 drawX = mCycleActors[actorIndex].mPosX >> 12;
             s32 drawY = mCycleActors[actorIndex].mPosY >> 12;
             u8 frameIndex = mCycleActors[actorIndex].mUnk_0e;
-            DrawEntriesOnLower(actorIndex != 0 ? data_ov127_020b2e48[frameIndex] : data_ov127_020b2eb8[frameIndex],
+            DrawEntriesOnLower(actorIndex != 0 ? data_ov127_020b2e48[frameIndex] : gEvenCycleActorFrames[frameIndex],
                                drawX, drawY, -1, 1);
         }
     }

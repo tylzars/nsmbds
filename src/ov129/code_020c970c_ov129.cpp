@@ -467,7 +467,7 @@ void CardHandScene::DrawResultLinesAndNet() {
                 mIsWinnerByPlayer[gOwnParticipantIndex] == 0 && ComputeHandTotal(gOwnParticipantIndex) <= 21) {
                 DrawNumberByDivision(48, lineRow, ComputeHandTotal(gOwnParticipantIndex), 0, 0, 1, 60);
                 DrawMatrixEntryOnLowerAsIs(gMultiEntryLists[19], 64, lineRow, NULL);
-                DrawEntriesOnLower(data_ov129_0211d4f8[i], 80, lineRow, -1, -1);
+                DrawEntriesOnLower(gHandResultEntries[i], 80, lineRow, -1, -1);
                 DrawNumberByDivision(112, lineRow, ComputeHandTotal(i), 0, 0, 1, 60);
                 DrawMatrixEntryOnLowerAsIs(gMultiEntryLists[29], 128, lineRow, NULL);
                 totalColumn += 96;
@@ -478,11 +478,11 @@ void CardHandScene::DrawResultLinesAndNet() {
                 }
             } else {
                 if (ComputeHandTotal(i) > 21) {
-                    DrawEntriesOnLower(data_ov129_0211d4f8[i], 64, lineRow, -1, -1);
+                    DrawEntriesOnLower(gHandResultEntries[i], 64, lineRow, -1, -1);
                 } else {
-                    DrawEntriesOnLower(data_ov129_0211d4f8[gOwnParticipantIndex], 64, lineRow, -1, -1);
+                    DrawEntriesOnLower(gHandResultEntries[gOwnParticipantIndex], 64, lineRow, -1, -1);
                 }
-                DrawEntriesOnLower(data_ov129_0211d4f8[4], 104, lineRow, -1, -1);
+                DrawEntriesOnLower(gHandResultEntries[4], 104, lineRow, -1, -1);
                 difference = 5;
                 totalColumn += 96;
             }

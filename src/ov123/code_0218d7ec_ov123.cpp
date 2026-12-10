@@ -651,14 +651,14 @@ s32 ChildBlock::DrawObject() {
         if (mIsAlternateImage == 0) {
             kindZeroImage = gChildBlockQuarterImageIndices[quarterFrame];
         }
-        AddMainOamEntriesScrolled(data_ov054_0216fad8[kindZeroImage], mPos.x, mPos.y + heightOffset, 32, 0, 0,
+        AddMainOamEntriesScrolled(gChildBlockKindZeroEntries[kindZeroImage], mPos.x, mPos.y + heightOffset, 32, 0, 0,
                                   &mBumpScale, 0, NULL, 0);
     } else if (mKind == 1) {
         if (mIsAlternateImage == 0) {
-            AddMainOamEntriesScrolled(data_ov054_0216fee4[gChildBlockCycleImageIndices[mCycleImageIndex]], mPos.x,
+            AddMainOamEntriesScrolled(gImageEntries[gChildBlockCycleImageIndices[mCycleImageIndex]], mPos.x,
                                       mPos.y + heightOffset, 32, 0, 0, &mBumpScale, 0, NULL, 0);
         }
-        AddMainOamEntriesScrolled(data_ov054_0216fee4[mIsAlternateImage + 10], mPos.x, mPos.y + heightOffset, 32, 0, 0,
+        AddMainOamEntriesScrolled(gImageEntries[mIsAlternateImage + 10], mPos.x, mPos.y + heightOffset, 32, 0, 0,
                                   &mBumpScale, 0, NULL, 0);
     } else if (mKind == 3) {
         s32 kindThreeImage;
@@ -671,10 +671,10 @@ s32 ChildBlock::DrawObject() {
         } else {
             kindThreeImage = 26;
         }
-        AddMainOamEntriesScrolled(data_ov054_0216fee4[kindThreeImage], mPos.x, mPos.y + heightOffset, 32, 0, 0,
-                                  &mBumpScale, 0, NULL, 0);
+        AddMainOamEntriesScrolled(gImageEntries[kindThreeImage], mPos.x, mPos.y + heightOffset, 32, 0, 0, &mBumpScale,
+                                  0, NULL, 0);
         if (mAboveImageHandle != 0) {
-            AddMainOamEntriesScrolled(data_ov054_0216fee4[gChildBlockAboveImageIndices[mAboveImageHandle - 1]], mPos.x,
+            AddMainOamEntriesScrolled(gImageEntries[gChildBlockAboveImageIndices[mAboveImageHandle - 1]], mPos.x,
                                       mHomePos.y + 0x28000, 32, 0, 0, NULL, 0, NULL, 0);
         }
     } else {
@@ -682,8 +682,8 @@ s32 ChildBlock::DrawObject() {
         if (mIsAlternateImage != 0) {
             otherKindImage = 11;
         }
-        AddMainOamEntriesScrolled(data_ov054_0216fee4[otherKindImage], mPos.x, mPos.y + heightOffset, 32, 0, 0,
-                                  &mBumpScale, 0, NULL, 0);
+        AddMainOamEntriesScrolled(gImageEntries[otherKindImage], mPos.x, mPos.y + heightOffset, 32, 0, 0, &mBumpScale,
+                                  0, NULL, 0);
     }
     return TRUE;
 }

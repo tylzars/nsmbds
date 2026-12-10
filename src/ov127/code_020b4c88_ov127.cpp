@@ -1,7 +1,7 @@
 #include "ov127/data_ov127.h"
 #include "ov130/code_02124a70_ov130.h"
 
-FrameSequenceRow gDropperSequence0Rows = {data_ov127_020b4d28, 4, 0};
+FrameSequenceRow gDropperSequence0Rows = {gDropperFirstRowEntries, 4, 0};
 FrameSequenceRow gDropperSequence2Rows = {data_ov127_020b4f98, 4, 0};
 FrameSequenceTable gDropperSequenceTable[5] = {{&gDropperSequence0Rows, 1},
                                                {gDropperSequence1Rows, 0xd},
@@ -11,10 +11,10 @@ FrameSequenceTable gDropperSequenceTable[5] = {{&gDropperSequence0Rows, 1},
 FrameSequenceRow gDropperSequence3Rows[8] = {
     {data_ov127_020b4f18, 3, 0}, {data_ov127_020b4e98, 3, 0}, {data_ov127_020b4e18, 3, 0}, {data_ov127_020b4d98, 2, 0},
     {data_ov127_020b5018, 2, 0}, {data_ov127_020b5198, 2, 0}, {data_ov127_020b5118, 2, 0}, {data_ov127_020b5098, 2, 0}};
-s32 data_ov127_020b4d28[28] = {0x51e000f0, 0x700e,      0x51f000f0, 0x600c,     0x401000f0,  0x700e,     0x400000f0,
-                               0x600c,     -0x6e1f7f0f, 0x7050,     0x51f00001, 0x608e,      0x11f000f9, 0x606f,
-                               0x11f000f1, 0x704f,      0x11f880f1, 0x704e,     -0x7fef7f0f, 0x7050,     0x40000001,
-                               0x608e,     0x800f9,     0x606f,     0x800f1,    0x704f,      0x80f1,     -0x8fb2};
+s32 gDropperFirstRowEntries[28] = {0x51e000f0, 0x700e,      0x51f000f0, 0x600c,     0x401000f0,  0x700e,     0x400000f0,
+                                   0x600c,     -0x6e1f7f0f, 0x7050,     0x51f00001, 0x608e,      0x11f000f9, 0x606f,
+                                   0x11f000f1, 0x704f,      0x11f880f1, 0x704e,     -0x7fef7f0f, 0x7050,     0x40000001,
+                                   0x608e,     0x800f9,     0x606f,     0x800f1,    0x704f,      0x80f1,     -0x8fb2};
 s32 data_ov127_020b4f18[32] = {0x500e4,    0x50ad, 0x11f300e4, 0x50ad, 0x51e000f0,  0x700e, 0x51f000f0,  0x600c,
                                0x401000f0, 0x700e, 0x400000f0, 0x600c, -0x6e1f7f08, 0x7050, 0x51f00008,  0x608e,
                                0x11f00000, 0x606f, 0x11f000f8, 0x704f, 0x11f880f8,  0x704e, -0x7fef7f08, 0x7050,
@@ -57,11 +57,11 @@ FrameSequenceRow gDropperSequence1Rows[13] = {
     {data_ov127_020b4f98, 2, 0}, {data_ov127_020b4e98, 8, 0}, {data_ov127_020b4f98, 4, 0}, {data_ov127_020b4f18, 5, 0},
     {data_ov127_020b4f98, 4, 0}};
 FrameSequenceRow gDropperSequence4Rows[22] = {
-    {data_ov127_020b4d28, 0x78, 0}, {data_ov127_020b5098, 2, 0},    {data_ov127_020b5118, 2, 0},
-    {data_ov127_020b5198, 2, 0},    {data_ov127_020b5018, 2, 0},    {data_ov127_020b4d98, 6, 0},
-    {data_ov127_020b4e18, 5, 0},    {data_ov127_020b4e98, 3, 0},    {data_ov127_020b4f18, 2, 0},
-    {data_ov127_020b4f98, 2, 0},    {data_ov127_020b4e98, 8, 0},    {data_ov127_020b4f98, 4, 0},
-    {data_ov127_020b4f18, 5, 0},    {data_ov127_020b4f98, 0x78, 0}, {data_ov127_020b4f18, 3, 0},
-    {data_ov127_020b4e98, 3, 0},    {data_ov127_020b4e18, 3, 0},    {data_ov127_020b4d98, 2, 0},
-    {data_ov127_020b5018, 2, 0},    {data_ov127_020b5198, 2, 0},    {data_ov127_020b5118, 2, 0},
+    {gDropperFirstRowEntries, 0x78, 0}, {data_ov127_020b5098, 2, 0},    {data_ov127_020b5118, 2, 0},
+    {data_ov127_020b5198, 2, 0},        {data_ov127_020b5018, 2, 0},    {data_ov127_020b4d98, 6, 0},
+    {data_ov127_020b4e18, 5, 0},        {data_ov127_020b4e98, 3, 0},    {data_ov127_020b4f18, 2, 0},
+    {data_ov127_020b4f98, 2, 0},        {data_ov127_020b4e98, 8, 0},    {data_ov127_020b4f98, 4, 0},
+    {data_ov127_020b4f18, 5, 0},        {data_ov127_020b4f98, 0x78, 0}, {data_ov127_020b4f18, 3, 0},
+    {data_ov127_020b4e98, 3, 0},        {data_ov127_020b4e18, 3, 0},    {data_ov127_020b4d98, 2, 0},
+    {data_ov127_020b5018, 2, 0},        {data_ov127_020b5198, 2, 0},    {data_ov127_020b5118, 2, 0},
     {data_ov127_020b5098, 2, 0}};

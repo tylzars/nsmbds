@@ -98,7 +98,7 @@ gLiftPauseFrameCounts kind:data(any) addr:0x02188e54
 gLiftStepAnglePerCall kind:data(any) addr:0x02188e58
 gLiftSpinAnglePerCall kind:data(word[2]) addr:0x02188e60
 gRectLiftStopTable kind:data(any) addr:0x02188e68
-data_ov100_02188e70 kind:data(word[16]) addr:0x02188e70
+gRectLiftStopRecords kind:data(word[16]) addr:0x02188e70
 gTriLiftStopTable kind:data(any) addr:0x02188eb0
 gTriLiftStopRecords kind:data(word[12]) addr:0x02188eb8
 gSquareLiftStopTable kind:data(any) addr:0x02188ee8

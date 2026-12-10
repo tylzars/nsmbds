@@ -90,7 +90,7 @@ gGasagosoCreatorSecondChildY kind:data(any) addr:0x0217d2d0
 gGasagosoCreatorFirstChildY kind:data(any) addr:0x0217d2e0
 gGasagosoCreatorCreateTimers kind:data(word[4]) addr:0x0217d2f0
 data_ov080_0217d300 kind:data(any) addr:0x0217d300
-data_ov080_0217d308 kind:data(any) addr:0x0217d308
+gGamaguchiHopVelocityXByFacing kind:data(any) addr:0x0217d308
 gGamaguchiUndersideBounds kind:data(any) addr:0x0217d310
 gGamaguchiSideBounds kind:data(any) addr:0x0217d31c
 gGamaguchiTopBounds kind:data(any) addr:0x0217d328

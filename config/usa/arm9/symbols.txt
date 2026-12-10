@@ -1878,7 +1878,7 @@ data_0203d578 kind:data(any) addr:0x0203d578
 data_0203d588 kind:data(any) addr:0x0203d588
 data_0203d598 kind:data(any) addr:0x0203d598
 data_0203d5a8 kind:data(any) addr:0x0203d5a8
-data_0203d5b8 kind:data(any) addr:0x0203d5b8
+gOamSourceEntry229 kind:data(any) addr:0x0203d5b8
 data_0203d5c8 kind:data(any) addr:0x0203d5c8
 data_0203d5d8 kind:data(any) addr:0x0203d5d8
 data_0203d5e8 kind:data(any) addr:0x0203d5e8
@@ -1911,7 +1911,7 @@ data_0203d930 kind:data(any) addr:0x0203d930
 data_0203d960 kind:data(any) addr:0x0203d960
 data_0203d990 kind:data(any) addr:0x0203d990
 data_0203d9c0 kind:data(any) addr:0x0203d9c0
-data_0203d9f0 kind:data(any) addr:0x0203d9f0
+gOamSourceEntry228 kind:data(any) addr:0x0203d9f0
 data_0203da28 kind:data(any) addr:0x0203da28
 data_0203da68 kind:data(any) addr:0x0203da68
 data_0203daa8 kind:data(any) addr:0x0203daa8

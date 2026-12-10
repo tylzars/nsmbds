@@ -241,7 +241,7 @@ BOOL Gamaguchi::AdvanceHopWithSoundAndEmitters() {
         mModel.StartAnimation(0, 0x40000000, 0x1000, 0);
         mFacing = GetNearestHorizontalSignBit(this, &mPos) ^ 1;
         mRotation.mAngleY = gFacingAngleY[mFacing];
-        mVelocity.x = data_ov080_0217d308[mFacing];
+        mVelocity.x = gGamaguchiHopVelocityXByFacing[mFacing];
         mVelocity.y = 0x4000;
         mVelocity.z = 0;
         StartSoundId(SE_EMY_GAMA_JUMP, &mPos);
@@ -289,7 +289,7 @@ BOOL Gamaguchi::AdvanceHopWithSoundAndEmitters() {
                     v3 = 1;
                 } else {
                     mFacing = GetNearestHorizontalSignBit(this, &mPos) ^ 1;
-                    mVelocity.x = data_ov080_0217d308[mFacing];
+                    mVelocity.x = gGamaguchiHopVelocityXByFacing[mFacing];
                     mVelocity.y = 0x4000;
                     mVelocity.z = 0;
                     v3 = 1;
@@ -487,7 +487,7 @@ GamaguchiFn gPulseScaleYThenHopFuncEntry = &Gamaguchi::AdvancePulseScaleYThenHop
 GamaguchiFn data_ov080_0217db38 = &Gamaguchi::AdvanceHideThenEndWithContent;
 GamaguchiFn gGamaguchiHandler = &Gamaguchi::AdvanceCreateCoinsThenRequestEnd;
 
-const s32 data_ov080_0217d308[2] = {0x1e00, -0x1e00};
+const s32 gGamaguchiHopVelocityXByFacing[2] = {0x1e00, -0x1e00};
 const s32 data_ov080_0217d300[2] = {-0x34cc, 0x34cc};
 const TileBoundsRecord gGamaguchiUndersideBounds = {0, 0, 0x10000};
 const TileBoundsRecord gGamaguchiSideBounds = {0, 0xc000, 0x8000};

@@ -85,7 +85,7 @@ static inline SettingsScreenFn GetEnterRowsStateFunc() {
 
 s32 data_ov052_0215b618[2] = {10, 11};
 
-void *data_ov052_0215b628[2] = {data_ov052_0215b85c, data_ov052_0215b874};
+void *gOwnTableOamEntries[2] = {gOwnTableOamEntry0, gOwnTableOamEntry1};
 
 u8 gFirstRowLevel;
 u8 gSelectedEntry;
@@ -110,7 +110,7 @@ static inline SettingsScreenFn GetEaseOffsetThenResetFunc() {
     return &SettingsScreen::AdvanceEaseOffsetThenReset;
 }
 
-void *data_ov052_0215b728[2] = {data_ov052_0215b964, data_ov052_0215b86c};
+void *gButtonOamEntries[2] = {gButtonOamEntry0, gButtonOamEntry1};
 
 static inline SettingsScreenFn func_ov052_0215b668_inline() {
     return &SettingsScreen::DrawEntriesForSlideOutToRows;
@@ -217,9 +217,9 @@ static inline SettingsScreenFn GetSlideInToEntriesFunc() {
 }
 
 void *gDecidedRoundCountOamEntries[5] = {data_ov052_0215b884, data_ov052_0215b894, data_ov052_0215b944,
-                                         gDecidedRoundCountOamEntry3, data_ov052_0215b8e4};
+                                         gDecidedRoundCountOamEntry3, gDecidedRoundCountOamEntry4};
 void *gEntryOamEntries[5] = {data_ov052_0215ba34, data_ov052_0215ba14, data_ov052_0215b9f4, data_ov052_0215b994,
-                             data_ov052_0215b9b4};
+                             gEntryOamEntry4};
 void *gLivesLevelOamEntries[3] = {gLivesLevelOamEntry0, gLivesLevelOamEntry1, gLivesLevelOamEntry2};
 void *gFirstRowLevelOamEntries[3] = {gFirstRowLevelOamEntry0, gFirstRowLevelOamEntry1, gFirstRowLevelOamEntry2};
 s32 gSecondRowLevelOamIndex[3] = {0x7, 0x8, 0x9};
@@ -978,7 +978,7 @@ void SettingsScreen::DrawRowsAndButtons() {
         selectionValue = 2;
     }
     s32 tableIndex = data_0208ae54[gOwnParticipantIndex];
-    AddSubOamEntriesAtEntryPos(data_ov052_0215b618[tableIndex], data_ov052_0215b628[tableIndex], 0, selectionValue, 0,
+    AddSubOamEntriesAtEntryPos(data_ov052_0215b618[tableIndex], gOwnTableOamEntries[tableIndex], 0, selectionValue, 0,
                                0, 0, NULL, 0, 0, z);
     AddSubOamEntriesAtEntryPos(gLivesLevelOamIndex[gLivesLevel], gLivesLevelOamEntries[gLivesLevel], 0, selectionValue,
                                0, 0, 0, NULL, 0, 0, z);
@@ -1033,8 +1033,8 @@ void SettingsScreen::DrawRowsAndButtons() {
                         break;
                 }
             }
-            AddSubOamEntriesAtEntryPos(data_ov052_0215b7ec[i], data_ov052_0215b728[i & 1], 0, buttonValue, 0, 0, 0,
-                                       NULL, 0, 0, z);
+            AddSubOamEntriesAtEntryPos(data_ov052_0215b7ec[i], gButtonOamEntries[i & 1], 0, buttonValue, 0, 0, 0, NULL,
+                                       0, 0, z);
         }
         u8 lastRowValue;
         if (mSelectedRow == 4) {

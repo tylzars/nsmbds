@@ -2051,8 +2051,8 @@ s32 ContentObject::DrawObject() {
         return 1;
     }
     if ((u16) (mKind + 0xffee) <= 4) {
-        AddMainOamEntriesScrolled(data_ov054_0216fee4[frameIndex], drawPos.x, drawPos.y, drawFlags, 0, mUnk_5bc,
-                                  &drawScale, mSpinAngle, NULL, 0);
+        AddMainOamEntriesScrolled(gImageEntries[frameIndex], drawPos.x, drawPos.y, drawFlags, 0, mUnk_5bc, &drawScale,
+                                  mSpinAngle, NULL, 0);
         return 1;
     }
     if (mKind == 3) {

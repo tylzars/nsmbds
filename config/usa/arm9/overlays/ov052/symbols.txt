@@ -248,7 +248,7 @@ __sinit_code_02159680.cpp kind:function(arm,size=0x33c) addr:0x0215b274 local
 gTwoPlayerCourseIntroScreenKind kind:data(any) addr:0x0215b5c0
 data_ov052_0215b618 kind:data(any) addr:0x0215b618
 @3939 kind:data(any) addr:0x0215b620 local
-data_ov052_0215b628 kind:data(any) addr:0x0215b628
+gOwnTableOamEntries kind:data(any) addr:0x0215b628
 @3951 kind:data(any) addr:0x0215b630 local
 @3831 kind:data(any) addr:0x0215b638 local
 @3963 kind:data(any) addr:0x0215b640 local
@@ -280,7 +280,7 @@ data_ov052_0215b6c0 kind:data(any) addr:0x0215b6c0
 @3837 kind:data(any) addr:0x0215b710 local
 @3783 kind:data(any) addr:0x0215b718 local
 @3897 kind:data(any) addr:0x0215b720 local
-data_ov052_0215b728 kind:data(any) addr:0x0215b728
+gButtonOamEntries kind:data(any) addr:0x0215b728
 @3819 kind:data(any) addr:0x0215b730 local
 @3903 kind:data(any) addr:0x0215b738 local
 @3807 kind:data(any) addr:0x0215b740 local
@@ -301,10 +301,10 @@ gDecidedRoundCountOamEntries kind:data(any) addr:0x0215b7c4
 gEntryOamEntries kind:data(any) addr:0x0215b7d8
 data_ov052_0215b7ec kind:data(any) addr:0x0215b7ec
 _ZTV14SettingsScreen kind:data(word[20]) addr:0x0215b80c
-data_ov052_0215b85c kind:data(any) addr:0x0215b85c
+gOwnTableOamEntry0 kind:data(any) addr:0x0215b85c
 data_ov052_0215b864 kind:data(any) addr:0x0215b864
-data_ov052_0215b86c kind:data(any) addr:0x0215b86c
-data_ov052_0215b874 kind:data(any) addr:0x0215b874
+gButtonOamEntry1 kind:data(any) addr:0x0215b86c
+gOwnTableOamEntry1 kind:data(any) addr:0x0215b874
 data_ov052_0215b87c kind:data(any) addr:0x0215b87c
 data_ov052_0215b884 kind:data(any) addr:0x0215b884
 data_ov052_0215b894 kind:data(any) addr:0x0215b894
@@ -312,7 +312,7 @@ gDecidedRoundCountOamEntry3 kind:data(any) addr:0x0215b8a4
 gLivesLevelOamEntry0 kind:data(any) addr:0x0215b8b4
 gLivesLevelOamEntry1 kind:data(any) addr:0x0215b8c4
 gFirstRowLevelOamEntry1 kind:data(any) addr:0x0215b8d4
-data_ov052_0215b8e4 kind:data(any) addr:0x0215b8e4
+gDecidedRoundCountOamEntry4 kind:data(any) addr:0x0215b8e4
 gFirstRowLevelOamEntry2 kind:data(any) addr:0x0215b8f4
 data_ov052_0215b904 kind:data(any) addr:0x0215b904
 data_ov052_0215b914 kind:data(any) addr:0x0215b914
@@ -320,10 +320,10 @@ gFirstRowLevelOamEntry0 kind:data(any) addr:0x0215b924
 gSecondRowLevelOamEntry0 kind:data(any) addr:0x0215b934
 data_ov052_0215b944 kind:data(any) addr:0x0215b944
 gSecondRowLevelOamEntry1 kind:data(any) addr:0x0215b954
-data_ov052_0215b964 kind:data(any) addr:0x0215b964
+gButtonOamEntry0 kind:data(any) addr:0x0215b964
 gSecondRowLevelOamEntry2 kind:data(any) addr:0x0215b974
 data_ov052_0215b994 kind:data(any) addr:0x0215b994
-data_ov052_0215b9b4 kind:data(any) addr:0x0215b9b4
+gEntryOamEntry4 kind:data(any) addr:0x0215b9b4
 data_ov052_0215b9d4 kind:data(any) addr:0x0215b9d4
 data_ov052_0215b9f4 kind:data(any) addr:0x0215b9f4
 data_ov052_0215ba14 kind:data(any) addr:0x0215ba14

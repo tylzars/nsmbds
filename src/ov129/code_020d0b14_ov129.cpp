@@ -1039,7 +1039,7 @@ void MultiPieceZoneScene::DrawCycleActors() {
             s32 column = mCycleActors[i].mPosX >> 12;
             s32 line = mCycleActors[i].mPosY >> 12;
             u8 imageIndex = mCycleActors[i].mImageIndex;
-            void *image = ((i & 1) != 0) ? (data_ov127_020b2e48[imageIndex]) : (data_ov127_020b2eb8[imageIndex]);
+            void *image = ((i & 1) != 0) ? (data_ov127_020b2e48[imageIndex]) : (gEvenCycleActorFrames[imageIndex]);
             s32 screenIndex;
             if (mPlayerSides[gOwnParticipantIndex] == 0) {
                 if (mCycleActors[i].mPlayerSide == 0) {

@@ -30,7 +30,7 @@ inline ModelObject::~ModelObject() {}
 WAwaFn gWAwaDefaultFuncEntry = &WAwa::AdvanceScaleCycleThenShrink;
 WAwaFn data_ov110_0218a958 = &WAwa::AdvanceShrinkState;
 WAwaFn data_ov110_0218a950 = &WAwa::AdvanceHiddenState;
-WAwaFn data_ov110_0218a948 = &WAwa::AdvanceGrowState;
+WAwaFn gWAwaGrowFuncEntry = &WAwa::AdvanceGrowState;
 
 Process *CreateWAwa(void) {
     return new WAwa();
@@ -262,7 +262,7 @@ BOOL WAwa::AdvanceHiddenState() {
     if (step == 0) {
         mCurrentFuncStep = step + 1;
     } else if (step != -1 && ((Unk0209bf10B *) this)->mFlagHandles != 0 && (mFlagMask & gFlags) == 0) {
-        SetCurrentFunc(&data_ov110_0218a948);
+        SetCurrentFunc(&gWAwaGrowFuncEntry);
     }
     return TRUE;
 }

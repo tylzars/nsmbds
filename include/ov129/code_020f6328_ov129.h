@@ -25,8 +25,8 @@ extern const s32 *gRectangleStartByPlayerCount[];
 extern const s32 *gRectangleStartRowsYByPlayerCount[];
 extern const s32 *gTwoAngleStartByPlayerCount[];
 
-extern void *data_ov129_0211ea98[];
-extern void *data_ov129_02120854[];
+extern void *gCatcherMarkerEntries[];
+extern void *gCatcherEntries[];
 
 extern MultiCatcherSceneFn gRectangleStepAdvanceFuncs[];
 extern MultiCatcherSceneFn gTwoAngleStepAdvanceFuncs[];

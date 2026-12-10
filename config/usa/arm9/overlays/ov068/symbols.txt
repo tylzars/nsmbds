@@ -81,7 +81,7 @@ data_ov068_02178fd8 kind:data(any) addr:0x02178fd8
 data_ov068_02178fdc kind:data(any) addr:0x02178fdc
 data_ov068_02178fe0 kind:data(any) addr:0x02178fe0
 data_ov068_02178fe4 kind:data(any) addr:0x02178fe4
-data_ov068_02178fe8 kind:data(any) addr:0x02178fe8
+gMoveSpeedByCrawlDirection kind:data(any) addr:0x02178fe8
 gTogeMetBodyZeroBoundsRecord kind:data(any) addr:0x02178ff0
 data_ov068_02178ffc kind:data(any) addr:0x02178ffc
 data_ov068_0217900c kind:data(any) addr:0x0217900c

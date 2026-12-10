@@ -16,7 +16,7 @@ const u8 data_ov025_0214152c[] = {0, 1, 1, 0};
 const s8 gGessoChildStartVelocityXByFacing[] = {8, 8, -8, -8};
 const s8 data_ov025_02141524[] = {1, -1, 0, 0};
 const u8 data_ov025_02141528[] = {0, 0, 1, 1};
-const s32 data_ov025_02141538[] = {0x1000, -0x1000};
+const s32 gGessoChildVelocityTargets[] = {0x1000, -0x1000};
 const u8 gGessoChildBobOffsetByFrame[] = {0, 1, 2, 3, 4, 5, 6, 7, 8, 7, 6, 5, 4, 3, 2, 1};
 const ColliderParams gGessoChildColliderParams = {0, 0,    0x4000, 0x4000, 4,
                                                   0, 0x81, 0xfffe, 0,      ResolveEnemyOrPlayerContact};
@@ -63,12 +63,12 @@ BOOL GessoChild::AdvanceLifetimeMoveAndAnimation() {
         if ((gCourseFrames & 7) == 0) {
             s32 verticalIndex = mUnk_4a6 & 1;
             mVelocity.y = mVelocity.y + (-data_ov025_02141524[verticalIndex] << 8);
-            if (mVelocity.y == -data_ov025_02141538[verticalIndex]) {
+            if (mVelocity.y == -gGessoChildVelocityTargets[verticalIndex]) {
                 mUnk_4a6 = mUnk_4a6 + 1;
             }
             s32 horizontalIndex = mUnk_4a4 & 1;
             mVelocity.x = mVelocity.x + (data_ov025_02141524[horizontalIndex] << 8);
-            if (mVelocity.x == data_ov025_02141538[horizontalIndex]) {
+            if (mVelocity.x == gGessoChildVelocityTargets[horizontalIndex]) {
                 mUnk_4a4 = mUnk_4a4 + 1;
             }
         }

@@ -30,7 +30,7 @@ __sinit_code_021899e0_ov110.cpp kind:function(arm,size=0x90) addr:0x0218a740 loc
 @3536 kind:data(any) addr:0x0218a7f8 local
 gWAwaRecord kind:data(any) addr:0x0218a800 ambiguous
 gWAwaDefaultFuncEntry kind:bss addr:0x0218a940
-data_ov110_0218a948 kind:bss addr:0x0218a948
+gWAwaGrowFuncEntry kind:bss addr:0x0218a948
 data_ov110_0218a950 kind:bss addr:0x0218a950
 data_ov110_0218a958 kind:bss addr:0x0218a958
 _ZTV4WAwa kind:data(word[71]) addr:0x0218a80c

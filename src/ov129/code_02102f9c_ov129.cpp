@@ -441,8 +441,8 @@ void MultiBallScene::DrawDrifters() {
         if (mDrifters[i].mIsVisible != FALSE) {
             s32 screenColumn = mDrifters[i].mPosX >> 12;
             s32 screenRow = (mDrifters[i].mPosY - mScrollPosByPlayer[gOwnParticipantIndex].mY) >> 12;
-            DrawMatrixEntryOnLowerAsIs(data_ov129_0211e5a0[mDrifters[i].mFirstImage], screenColumn, screenRow, NULL);
-            DrawMatrixEntryOnUpperAsIs(data_ov129_0211e5a0[mDrifters[i].mSecondImage], screenColumn, screenRow, NULL);
+            DrawMatrixEntryOnLowerAsIs(gDrifterImages[mDrifters[i].mFirstImage], screenColumn, screenRow, NULL);
+            DrawMatrixEntryOnUpperAsIs(gDrifterImages[mDrifters[i].mSecondImage], screenColumn, screenRow, NULL);
         }
     }
 }
@@ -1469,7 +1469,7 @@ s32 MultiBallScene::DrawObject() {
     }
     if (mState == MULTI_BALL_SCENE_STATE_FRAMES_REMAINING) {
         if (mPlayers[gOwnParticipantIndex] != NULL && mPlayers[gOwnParticipantIndex]->mIsFinished == FALSE) {
-            DrawEntriesOnLower(data_ov129_02120714[mRankByPlayer[gOwnParticipantIndex]], 32, 32, -1, 0);
+            DrawEntriesOnLower(gOwnRankEntries[mRankByPlayer[gOwnParticipantIndex]], 32, 32, -1, 0);
         }
     }
     f = gOwnParticipantIndex;

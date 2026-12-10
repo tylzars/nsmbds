@@ -3,7 +3,7 @@
 
 s32 data_ov129_0211bd9c[4] = {0x41fc80e8, 6, 0x1fc8008, -0xff7a};
 s32 data_ov129_0211bd8c[4] = {-0x7e0fff18, 0, -0x7e0fbff8, -0xff80};
-s32 data_ov129_0211bd7c[4] = {-0x7e077f18, 4, 0x41f80008, -0xff7c};
+s32 gCardImageEntryList1[4] = {-0x7e077f18, 4, 0x41f80008, -0xff7c};
 s32 data_ov129_0211d06c[12] = {0x2004800a, 0x53, 0x1f480e6,   0x53, 0x61ff00fc,  0xd,
                                0x41f000f4, 0xd,  -0x7e0fff18, 7,    -0x7e0fbff8, -0xff79};
 s32 data_ov129_0211d03c[12] = {0x21ff80fc, 0x11, 0x2000800a,  0x13, 0x1f880f4,  0x11,
@@ -186,8 +186,8 @@ s32 data_ov129_0211c8ec[12] = {0x700000fc, 0xf,  0x41f000f4,  0xf, 0x3004800a,  
                                0x1f480e6,  0x5a, -0x7e0fff18, 7,   -0x7e0fbff8, -0xff79};
 s32 data_ov129_0211bf8c[12] = {0x300080fc, 0x52,   0x1f880f4,   0x52, 0x3000800a, 0x2018,
                                0x1f880e6,  0x2018, -0x7e077f18, 0xb,  0x41f80008, -0xff75};
-s32 data_ov129_0211bf5c[12] = {0x300080fc, 0x52,   0x1f880f4,   0x52, 0x3000800a, 0x201f,
-                               0x1f880e6,  0x201f, -0x7e077f18, 0xb,  0x41f80008, -0xff75};
+s32 gCardImageEntryList106[12] = {0x300080fc, 0x52,   0x1f880f4,   0x52, 0x3000800a, 0x201f,
+                                  0x1f880e6,  0x201f, -0x7e077f18, 0xb,  0x41f80008, -0xff75};
 s32 data_ov129_0211bf2c[12] = {0x700000fb, 0x4f,   0x41f000f5,  0x4f, 0x3004800a,  0x205e,
                                0x1f480e6,  0x205e, -0x7e0fff18, 7,    -0x7e0fbff8, -0xff79};
 s32 data_ov129_0211befc[12] = {0x300080fc, 0x52,   0x1f880f4,   0x52, 0x3000800a, 0x201a,
@@ -200,8 +200,8 @@ s32 data_ov129_0211be6c[12] = {0x700000fb, 0x4f,   0x41f000f5,  0x4f, 0x3004800a
                                0x1f480e6,  0x2056, -0x7e0fff18, 7,    -0x7e0fbff8, -0xff79};
 s32 data_ov129_0211d09c[12] = {0x700000fc, 0x4d,   0x41f000f4,  0x4d, 0x3004800a,  0x209f,
                                0x1f480e6,  0x209f, -0x7e0fff18, 7,    -0x7e0fbff8, -0xff79};
-s32 data_ov129_0211be0c[12] = {0x700000fb, 0x4f,   0x41f000f5,  0x4f, 0x3004800a,  0x209f,
-                               0x1f480e6,  0x209f, -0x7e0fff18, 7,    -0x7e0fbff8, -0xff79};
+s32 gCardImageEntryList105[12] = {0x700000fb, 0x4f,   0x41f000f5,  0x4f, 0x3004800a,  0x209f,
+                                  0x1f480e6,  0x209f, -0x7e0fff18, 7,    -0x7e0fbff8, -0xff79};
 s32 data_ov129_0211bddc[12] = {0x700000fb, 0x4f,   0x41f000f5,  0x4f, 0x71fd000a,  0x205c,
                                0x41f300e6, 0x205c, -0x7e0fff18, 7,    -0x7e0fbff8, -0xff79};
 s32 data_ov129_0211be3c[12] = {0x300080fc, 0x52,   0x1f880f4,   0x52, 0x31fe800a, 0x201c,
@@ -213,25 +213,25 @@ s32 data_ov129_0211bdac[12] = {0x300080fc, 0x52,   0x1f880f4,   0x52, 0x3000800a
 s32 data_ov129_0211d0fc[12] = {0x700000fb, 0x4f,   0x41f000f5,  0x4f, 0x3004800a,  0x205f,
                                0x1f480e6,  0x205f, -0x7e0fff18, 7,    -0x7e0fbff8, -0xff79};
 void *gCardImageEntryLists[107] = {
-    data_ov129_0211bd8c, data_ov129_0211bd7c, data_ov129_0211bd9c, data_ov129_0211d06c, data_ov129_0211d03c,
-    data_ov129_0211d00c, data_ov129_0211cfdc, data_ov129_0211cfac, data_ov129_0211cf7c, data_ov129_0211cf4c,
-    data_ov129_0211cf1c, data_ov129_0211ceec, data_ov129_0211cebc, data_ov129_0211ce8c, data_ov129_0211ce5c,
-    data_ov129_0211c52c, data_ov129_0211cdfc, data_ov129_0211cdcc, data_ov129_0211cd9c, data_ov129_0211cd6c,
-    data_ov129_0211cd3c, data_ov129_0211cd0c, data_ov129_0211ccdc, data_ov129_0211ccac, data_ov129_0211cc7c,
-    data_ov129_0211cc4c, data_ov129_0211cc1c, data_ov129_0211cbec, data_ov129_0211cbbc, data_ov129_0211cb8c,
-    data_ov129_0211cb5c, data_ov129_0211cb2c, data_ov129_0211cafc, data_ov129_0211cacc, data_ov129_0211ca9c,
-    data_ov129_0211ca6c, data_ov129_0211ca3c, data_ov129_0211ca0c, data_ov129_0211c9dc, data_ov129_0211c9ac,
-    data_ov129_0211c97c, data_ov129_0211c94c, data_ov129_0211c91c, data_ov129_0211c8ec, data_ov129_0211c82c,
-    data_ov129_0211c85c, data_ov129_0211c8bc, data_ov129_0211ce2c, data_ov129_0211c7fc, data_ov129_0211c7cc,
-    data_ov129_0211c79c, data_ov129_0211c76c, data_ov129_0211c73c, data_ov129_0211c70c, data_ov129_0211c6dc,
-    data_ov129_0211c6ac, data_ov129_0211c67c, data_ov129_0211c64c, data_ov129_0211c61c, data_ov129_0211c5ec,
-    data_ov129_0211c5bc, data_ov129_0211c58c, data_ov129_0211c55c, data_ov129_0211c0ac, data_ov129_0211c4fc,
-    data_ov129_0211c4cc, data_ov129_0211c49c, data_ov129_0211c46c, data_ov129_0211c43c, data_ov129_0211c40c,
-    data_ov129_0211c3dc, data_ov129_0211c3ac, data_ov129_0211c37c, data_ov129_0211c34c, data_ov129_0211c31c,
-    data_ov129_0211c2ec, data_ov129_0211c25c, data_ov129_0211c28c, data_ov129_0211c88c, data_ov129_0211d09c,
-    data_ov129_0211c1fc, data_ov129_0211c1cc, data_ov129_0211c19c, data_ov129_0211c16c, data_ov129_0211c13c,
-    data_ov129_0211c10c, data_ov129_0211c0dc, data_ov129_0211be6c, data_ov129_0211c07c, data_ov129_0211c04c,
-    data_ov129_0211c01c, data_ov129_0211bfec, data_ov129_0211bf8c, data_ov129_0211bfbc, data_ov129_0211c2bc,
-    data_ov129_0211d0cc, data_ov129_0211befc, data_ov129_0211becc, data_ov129_0211be9c, data_ov129_0211bddc,
-    data_ov129_0211be3c, data_ov129_0211bf2c, data_ov129_0211c22c, data_ov129_0211d0fc, data_ov129_0211bdac,
-    data_ov129_0211be0c, data_ov129_0211bf5c};
+    data_ov129_0211bd8c,    gCardImageEntryList1,  data_ov129_0211bd9c, data_ov129_0211d06c, data_ov129_0211d03c,
+    data_ov129_0211d00c,    data_ov129_0211cfdc,   data_ov129_0211cfac, data_ov129_0211cf7c, data_ov129_0211cf4c,
+    data_ov129_0211cf1c,    data_ov129_0211ceec,   data_ov129_0211cebc, data_ov129_0211ce8c, data_ov129_0211ce5c,
+    data_ov129_0211c52c,    data_ov129_0211cdfc,   data_ov129_0211cdcc, data_ov129_0211cd9c, data_ov129_0211cd6c,
+    data_ov129_0211cd3c,    data_ov129_0211cd0c,   data_ov129_0211ccdc, data_ov129_0211ccac, data_ov129_0211cc7c,
+    data_ov129_0211cc4c,    data_ov129_0211cc1c,   data_ov129_0211cbec, data_ov129_0211cbbc, data_ov129_0211cb8c,
+    data_ov129_0211cb5c,    data_ov129_0211cb2c,   data_ov129_0211cafc, data_ov129_0211cacc, data_ov129_0211ca9c,
+    data_ov129_0211ca6c,    data_ov129_0211ca3c,   data_ov129_0211ca0c, data_ov129_0211c9dc, data_ov129_0211c9ac,
+    data_ov129_0211c97c,    data_ov129_0211c94c,   data_ov129_0211c91c, data_ov129_0211c8ec, data_ov129_0211c82c,
+    data_ov129_0211c85c,    data_ov129_0211c8bc,   data_ov129_0211ce2c, data_ov129_0211c7fc, data_ov129_0211c7cc,
+    data_ov129_0211c79c,    data_ov129_0211c76c,   data_ov129_0211c73c, data_ov129_0211c70c, data_ov129_0211c6dc,
+    data_ov129_0211c6ac,    data_ov129_0211c67c,   data_ov129_0211c64c, data_ov129_0211c61c, data_ov129_0211c5ec,
+    data_ov129_0211c5bc,    data_ov129_0211c58c,   data_ov129_0211c55c, data_ov129_0211c0ac, data_ov129_0211c4fc,
+    data_ov129_0211c4cc,    data_ov129_0211c49c,   data_ov129_0211c46c, data_ov129_0211c43c, data_ov129_0211c40c,
+    data_ov129_0211c3dc,    data_ov129_0211c3ac,   data_ov129_0211c37c, data_ov129_0211c34c, data_ov129_0211c31c,
+    data_ov129_0211c2ec,    data_ov129_0211c25c,   data_ov129_0211c28c, data_ov129_0211c88c, data_ov129_0211d09c,
+    data_ov129_0211c1fc,    data_ov129_0211c1cc,   data_ov129_0211c19c, data_ov129_0211c16c, data_ov129_0211c13c,
+    data_ov129_0211c10c,    data_ov129_0211c0dc,   data_ov129_0211be6c, data_ov129_0211c07c, data_ov129_0211c04c,
+    data_ov129_0211c01c,    data_ov129_0211bfec,   data_ov129_0211bf8c, data_ov129_0211bfbc, data_ov129_0211c2bc,
+    data_ov129_0211d0cc,    data_ov129_0211befc,   data_ov129_0211becc, data_ov129_0211be9c, data_ov129_0211bddc,
+    data_ov129_0211be3c,    data_ov129_0211bf2c,   data_ov129_0211c22c, data_ov129_0211d0fc, data_ov129_0211bdac,
+    gCardImageEntryList105, gCardImageEntryList106};

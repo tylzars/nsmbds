@@ -1464,7 +1464,7 @@ class MultiChain;
 typedef void (MultiChain::*MultiChainFn)();
 class MultiChainScene;
 typedef void (MultiChainScene::*MultiChainSceneFn)();
-extern void *data_ov129_0211bd24[];
+extern void *gRiseSwayMarkerEntries[];
 extern void *data_ov129_0211bccc[];
 extern const s16 gMultiMoveKindByLatestValue[];
 extern const s32 gMultiChainCountByLatestValue[];

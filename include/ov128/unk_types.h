@@ -206,7 +206,7 @@ extern OamSourceEntry gValueTableSceneScaledOamEntries[];
 
 extern s32 gScaleCycleRemaining;
 
-extern u16 data_ov128_020fdfc0[];
+extern u16 gSubObjPalette[];
 
 extern u8 data_ov128_020fe000[];
 

@@ -141,7 +141,7 @@ data_ov025_02141528 kind:data(any) addr:0x02141528
 data_ov025_0214152c kind:data(any) addr:0x0214152c
 gGessoChildStartVelocityYNegated kind:data(any) addr:0x02141530
 gGessoChildStartVelocityXByFacing kind:data(any) addr:0x02141534
-data_ov025_02141538 kind:data(any) addr:0x02141538
+gGessoChildVelocityTargets kind:data(any) addr:0x02141538
 gGessoChildBobOffsetByFrame kind:data(any) addr:0x02141540
 gGessoChildColliderParams kind:data(any) addr:0x02141550
 __sinit_code_0213bf00_ov025.cpp kind:function(arm,size=0x50) addr:0x0214156c local

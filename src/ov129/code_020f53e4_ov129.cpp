@@ -1604,10 +1604,10 @@ void MultiCatcherScene::DrawCatchers() {
             s32 column = mCatchers[i].mPosX >> 12;
             s32 row = mCatchers[i].mPosY >> 12;
             if (i == gOwnParticipantIndex && mCatchers[i].mIsMarkerHidden == 0) {
-                DrawEntriesOnBoth(data_ov129_0211ea98[i], column, row - 16, -1, -1);
+                DrawEntriesOnBoth(gCatcherMarkerEntries[i], column, row - 16, -1, -1);
                 DrawEntryByIndex(i, column, row - 32, -1, -1);
             }
-            DrawEntriesOnBoth(data_ov129_02120854[i], column, row, -1, -1);
+            DrawEntriesOnBoth(gCatcherEntries[i], column, row, -1, -1);
         }
     }
 }

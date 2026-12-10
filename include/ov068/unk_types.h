@@ -139,7 +139,7 @@ public:
 extern const s16 data_ov068_02178fd8[2];
 extern const s16 data_ov068_02178fe0[2];
 extern const s16 data_ov068_02178fe4[2];
-extern const s32 data_ov068_02178fe8[2];
+extern const s32 gMoveSpeedByCrawlDirection[2];
 
 extern const s32 data_ov068_0217902c[4];
 extern const s32 data_ov068_0217903c[4];

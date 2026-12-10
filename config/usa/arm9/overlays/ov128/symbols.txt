@@ -1425,7 +1425,7 @@ __sinit_code_020f7968_ov128.cpp kind:function(arm,size=0x1cc) addr:0x020fdbcc lo
 .p__sinit_code_020f7968_ov128.cpp kind:data(word) addr:0x020fddd8 local
 _ZTV15ValueTableScene kind:data(word[40]) addr:0x020fdde0
 _ZTV14TwoCameraScene kind:data(word[40]) addr:0x020fde80
-data_ov128_020fdfc0 kind:data(any) addr:0x020fdfc0
+gSubObjPalette kind:data(any) addr:0x020fdfc0
 data_ov128_020fe000 kind:data(word[238]) addr:0x020fe000
 gLatestValueCenteredX kind:data(any) addr:0x020fe3b8
 data_ov128_020fe3bc kind:data(any) addr:0x020fe3bc
@@ -1838,7 +1838,7 @@ gCatcherDescentRowsY kind:data(any) addr:0x020ffdec
 @3681 kind:data(any) addr:0x020ffea4 local
 @3609 kind:data(any) addr:0x020ffeac local
 @3651 kind:data(any) addr:0x020ffeb4 local
-data_ov128_020ffebc kind:data(any) addr:0x020ffebc
+gGridParticleEntry7 kind:data(any) addr:0x020ffebc
 @3669 kind:data(any) addr:0x020ffec4 local
 @3705 kind:data(any) addr:0x020ffecc local
 @3723 kind:data(any) addr:0x020ffed4 local
@@ -1867,13 +1867,13 @@ data_ov128_020fff6c kind:data(any) addr:0x020fff6c
 gCellFlipEntryIndices kind:data(any) addr:0x020fff8c
 gCellPosYTables kind:data(any) addr:0x020fff98
 gCellPosXTables kind:data(any) addr:0x020fffa4
-data_ov128_020fffb0 kind:data(any) addr:0x020fffb0
+gGridParticleEntry3 kind:data(any) addr:0x020fffb0
 data_ov128_020fffc0 kind:data(any) addr:0x020fffc0
-data_ov128_020fffd0 kind:data(any) addr:0x020fffd0
-data_ov128_020fffe0 kind:data(any) addr:0x020fffe0
-data_ov128_020ffff0 kind:data(any) addr:0x020ffff0
+gPattern1Cells kind:data(any) addr:0x020fffd0
+gPattern2Cells kind:data(any) addr:0x020fffe0
+gGridParticleEntry6 kind:data(any) addr:0x020ffff0
 gGridSceneRecord kind:data(any) addr:0x02100000
-data_ov128_02100014 kind:data(any) addr:0x02100014
+gGridParticleEntry5 kind:data(any) addr:0x02100014
 data_ov128_0210002c kind:data(any) addr:0x0210002c
 data_ov128_02100048 kind:data(any) addr:0x02100048
 data_ov128_02100064 kind:data(any) addr:0x02100064
@@ -1891,10 +1891,10 @@ data_ov128_021001c8 kind:data(any) addr:0x021001c8
 data_ov128_021001ec kind:data(any) addr:0x021001ec
 data_ov128_02100210 kind:data(any) addr:0x02100210
 data_ov128_02100234 kind:data(any) addr:0x02100234
-data_ov128_02100258 kind:data(any) addr:0x02100258
-data_ov128_0210027c kind:data(any) addr:0x0210027c
-data_ov128_021002a4 kind:data(any) addr:0x021002a4
-data_ov128_021002cc kind:data(any) addr:0x021002cc
+gPattern16Cells kind:data(any) addr:0x02100258
+gGridParticleEntry1 kind:data(any) addr:0x0210027c
+gGridParticleEntry2 kind:data(any) addr:0x021002a4
+gGridParticleEntry4 kind:data(any) addr:0x021002cc
 gCellPosXGridFive kind:data(any) addr:0x021002f4
 gCellPosYGridFive kind:data(any) addr:0x02100328
 data_ov128_0210035c kind:data(any) addr:0x0210035c
@@ -2073,7 +2073,7 @@ data_ov128_02101438 kind:data(any) addr:0x02101438
 gPieceZoneSceneTable9Entries kind:data(any) addr:0x02101478
 data_ov128_021014b8 kind:data(word[20]) addr:0x021014b8
 gJumpSceneOamEntry kind:data(any) addr:0x02101508
-data_ov128_0210150c kind:data(word[8]) addr:0x0210150c
+gJumpSceneOamEntries kind:data(word[8]) addr:0x0210150c
 gRibbonSceneOamEntryTable kind:data(any) addr:0x0210152c
 gRibbonImage1Entries kind:data(any) addr:0x02101534
 gRibbonImage0Entries kind:data(word[2]) addr:0x0210153c
@@ -2098,11 +2098,11 @@ data_ov128_021022fc kind:data(word[88]) addr:0x021022fc
 gDasherEndPoseImages kind:data(any) addr:0x0210245c
 data_ov128_02102478 kind:data(any) addr:0x02102478
 data_ov128_02102530 kind:data(any) addr:0x02102530
-data_ov128_021025e8 kind:data(any) addr:0x021025e8
+gDasherEndPoseImage6 kind:data(any) addr:0x021025e8
 data_ov128_021026a0 kind:data(any) addr:0x021026a0
-data_ov128_021027f0 kind:data(any) addr:0x021027f0
-data_ov128_021029b8 kind:data(any) addr:0x021029b8
-data_ov128_02102bc0 kind:data(word[146]) addr:0x02102bc0
+gDasherEndPoseImage0 kind:data(any) addr:0x021027f0
+gDasherEndPoseImage1 kind:data(any) addr:0x021029b8
+gDasherEndPoseImage2 kind:data(word[146]) addr:0x02102bc0
 data_ov128_02102e08 kind:data(any) addr:0x02102e08
 data_ov128_02102e0c kind:data(any) addr:0x02102e0c
 data_ov128_02102e14 kind:data(any) addr:0x02102e14
@@ -2217,22 +2217,22 @@ data_ov128_02104168 kind:data(any) addr:0x02104168
 data_ov128_02104170 kind:data(any) addr:0x02104170
 gDrifterParticleImages kind:data(word[5]) addr:0x02104178
 data_ov128_0210418c kind:data(any) addr:0x0210418c
-data_ov128_02104194 kind:data(any) addr:0x02104194
-data_ov128_021041d4 kind:data(word[20]) addr:0x021041d4
+gDecorBySide0Entries kind:data(any) addr:0x02104194
+gDecorBySide1Entries kind:data(word[20]) addr:0x021041d4
 data_ov128_02104224 kind:data(any) addr:0x02104224
-data_ov128_02104228 kind:data(any) addr:0x02104228
+gDecorEntry kind:data(any) addr:0x02104228
 data_ov128_02104230 kind:data(any) addr:0x02104230
-data_ov128_02104238 kind:data(any) addr:0x02104238
-data_ov128_02104240 kind:data(any) addr:0x02104240
+gBallProgressEntry kind:data(any) addr:0x02104238
+gBallFixedEntries kind:data(any) addr:0x02104240
 data_ov128_021042c0 kind:data(any) addr:0x021042c0
 data_ov128_021042d0 kind:data(any) addr:0x021042d0
 data_ov128_021042e0 kind:data(any) addr:0x021042e0
 data_ov128_021042f8 kind:data(any) addr:0x021042f8
 data_ov128_02104310 kind:data(word[6]) addr:0x02104310
-data_ov128_02104328 kind:data(any) addr:0x02104328
-data_ov128_02104330 kind:data(any) addr:0x02104330
-data_ov128_02104338 kind:data(any) addr:0x02104338
-data_ov128_02104340 kind:data(any) addr:0x02104340
+gLaneBridgeParticleEntry3 kind:data(any) addr:0x02104328
+gLaneBridgeParticleEntry2 kind:data(any) addr:0x02104330
+gLaneBridgeParticleEntry1 kind:data(any) addr:0x02104338
+gLaneBridgeParticleEntry0 kind:data(any) addr:0x02104340
 data_ov128_02104348 kind:data(word[4]) addr:0x02104348
 data_ov128_02104358 kind:data(any) addr:0x02104358
 gRockerEntries kind:data(word[2]) addr:0x0210435c
@@ -2381,7 +2381,7 @@ gFallerStateAdvanceFuncs kind:bss(size=0x38) addr:0x021061dc
 gRunnerStateAdvanceFuncs kind:bss addr:0x02106214
 gThrownShotStateAdvanceFuncs kind:bss addr:0x0210623c
 gCatcherStateAdvanceFuncs kind:bss(size=0x78) addr:0x0210627c
-data_ov128_021062f4 kind:bss addr:0x021062f4
+gPattern3Cells kind:bss addr:0x021062f4
 gGridOffsetStepAdvanceFuncs kind:bss addr:0x02106304
 gCellEntries kind:bss addr:0x0210631c
 gGridMarkerStepAdvanceFuncs kind:bss addr:0x02106334

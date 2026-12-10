@@ -1,7 +1,7 @@
 #include "ov129/data_ov129.h"
 #include "ov129/code_020fe950_ov129.h"
 
-FrameSequenceTable gEliminationDropImage = {data_ov129_0211f518, 8};
+FrameSequenceTable gEliminationDropImage = {gEliminationDropRows, 8};
 s32 data_ov129_0211f408[10] = {0x41fc00ea, 0x404e, 0x400700f1, 6, -0x7e11ff13, 0, 0x41f00006, 0xc, 0x41ff00fe, -0xfff2};
 s32 data_ov129_0211f3e0[10] = {0x41fc00e9, 0x404e,     0x400700f1, 0x44,       -0x7e11ff14,
                                0,          0x41f20004, 0x48,       0x41fe00ff, -0xffb6};
@@ -11,7 +11,7 @@ s32 data_ov129_0211f430[10] = {0x41fc00ea, 0x404e, 0x400700f1, 6, -0x7e11ff13, 0
 FrameSequenceRow data_ov129_0211f4b8[8] = {
     data_ov129_0211f188, 4, 0, data_ov129_0211f160, 4, 0, data_ov129_0211f138, 4, 0, data_ov129_0211ef40, 4, 0,
     data_ov129_0211f1b0, 4, 0, data_ov129_0211f200, 4, 0, data_ov129_0211f228, 4, 0, data_ov129_0211ef40, 4, 0};
-FrameSequenceRow data_ov129_0211f518[8] = {
+FrameSequenceRow gEliminationDropRows[8] = {
     data_ov129_0211f340, 4, 0, data_ov129_0211f048, 4, 0, data_ov129_0211f020, 4, 0, data_ov129_0211ef60, 4, 0,
     data_ov129_0211f070, 4, 0, data_ov129_0211f098, 4, 0, data_ov129_0211f0e8, 4, 0, data_ov129_0211ef60, 4, 0};
 FrameSequenceRow data_ov129_0211f458[8] = {
