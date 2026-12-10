@@ -95,7 +95,9 @@ typedef struct Unk020539c4 {
     /* 86 */ u8 mUnk_86[2];
     /* 88 */ Vec3s16 mUnk_88;
     /* 8e */ Vec3s16 mUnk_8e;
-    /* 94 */ u8 mUnk_94[0xc];
+    /* 94 */ s32 mUnk_94;
+    /* 98 */ s32 mUnk_98;
+    /* 9c */ s32 mUnk_9c;
     /* a0 */ u16 mUnk_a0;
 } Unk020539c4;
 

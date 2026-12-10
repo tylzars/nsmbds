@@ -218,11 +218,11 @@ typedef struct OSSystemWork {
     /* 3b0 */ u32 mLockIdFlagMain[2];
     /* 3b8 */ u8 mUnk_3b8[8];
     /* 3c0 */ OSLockWord mLockVramC;
-    /* 3c8 */ u8 mUnk_3c8[0x18];
+    /* 3c8 */ u32 mUnk_3c8[6];
     /* 3e0 */ OSLockWord mLockCard;
     /* 3e8 */ OSLockWord mLockCartridge;
     /* 3f0 */ OSLockWord mLockInit;
-    /* 3f8 */ u8 mUnk_3f8[2];
+    /* 3f8 */ u16 mUnk_3f8;
     /* 3fa */ u16 mMmemCheckerSub;
     /* 3fc */ u8 mUnk_3fc[4];
 } OSSystemWork;

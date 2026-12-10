@@ -21,7 +21,8 @@ typedef struct Unk02054c94 {
     /* 20 */ Unk02054c94Flags **mUnk_20;
     /* 24 */ u8 mUnk_24[0x2c];
     /* 50 */ Vec3s16 mUnk_50;
-    /* 56 */ u8 mUnk_56[0x32];
+    /* 56 */ u16 mUnk_56;
+    /* 58 */ u8 mUnk_58[0x30];
     /* 88 */ Vec3s16 mUnk_88;
     /* 8e */ Vec3s16 mUnk_8e;
 } Unk02054c94;
