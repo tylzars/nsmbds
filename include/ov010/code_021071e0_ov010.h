@@ -4,7 +4,7 @@
 #include "types.h"
 #include "ov011/data_ov011.h"
 
-extern const s32 data_ov010_02122818[];
-extern const s32 data_ov010_02122804[];
-extern const s32 data_ov010_021227f0[];
-extern const s32 data_ov010_021227dc[];
+extern const s32 gNotUphillInputSpeedPerCallTable[];
+extern const s32 gNotUphillNoInputSpeedPerCallTable[];
+extern const s32 gUphillInputSpeedPerCallTable[];
+extern const s32 gUphillNoInputSpeedPerCallTable[];

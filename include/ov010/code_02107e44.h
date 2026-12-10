@@ -5,7 +5,7 @@
 
 struct PowerBoundsSet;
 
-extern const s32 data_ov010_0212282c[];
+extern const s32 gStarRollUndersideHalfHeightTable[];
 extern const s32 gStarRollSideBoundsTable[12];
 extern const PowerBoundsSet gPowerBoundsSetRow4;
 extern const PowerBoundsSet gPowerBoundsSetRow0;

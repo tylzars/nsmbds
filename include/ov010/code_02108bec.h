@@ -273,7 +273,7 @@ public:
     virtual BOOL TryKnockBackHeavy(PlaneVector *a, s32 b);
     virtual BOOL KnockBackOrNudgeHeavy(PlaneVector *a);
     virtual BOOL KnockBackOrNudgeLight(PlaneVector *a);
-    virtual BOOL func_v26();
+    virtual BOOL StartSquatOrClearUpwardSpeed();
     virtual BOOL TryTakeDamage(ColliderObject *a, s32 b, u32 c, s32 d);
     BOOL TryStartDamageReaction(s32 b, s32 c, s32 d, s32 e);
     void UnlinkObjectIfLinked();
@@ -282,7 +282,7 @@ public:
     void RequestPowerOneForListedPowers();
     void ClearRideIdAndFlag();
     virtual BOOL TryEnterGuidedByObjectState();
-    virtual BOOL func_v23();
+    virtual BOOL TryEnterGuidedThenPrevFuncState();
     BOOL TryStartSpinJumpWithSound();
     virtual BOOL TryForceJumpWithSpeed(s32 b);
     BOOL TryStartJumpWithSpeed(s32 b, s16 c, u8 d, u8 e, s8 f);
@@ -292,12 +292,12 @@ public:
     virtual BOOL TryEnterAttachedState();
     virtual BOOL TryLaunchFromCarriedState(ReactiveObject *b, s32 c, s32 d, s16 e, s32 f, s32 g, s16 h);
     void PlaceAtOffsetFromPointWithAngles(Vector *b, s32 c, s16 d);
-    virtual BOOL func_v35();
+    virtual BOOL TryUnlinkFromMonkeyWait();
     virtual BOOL TryEnterCarriedStateAtPoint(ReactiveObject *b, Vector *c, s32 d, s16 e);
-    virtual BOOL func_v33();
-    virtual BOOL func_v34(ReactiveObject *b);
+    virtual BOOL TryUnlinkFromZeroAnimation();
+    virtual BOOL TryLinkObjectToMonkeyWait(ReactiveObject *b);
     virtual BOOL TryCarryObject(ReactiveObject *b);
-    virtual BOOL func_v32(ReactiveObject *b);
+    virtual BOOL TryLinkObjectToZeroAnimation(ReactiveObject *b);
     s32 AdvanceFacingAngleToward(s32 b, s32 c);
     void UpdateGravity();
     void UpdateGravityByFallLimit();

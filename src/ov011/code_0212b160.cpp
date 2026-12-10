@@ -324,7 +324,7 @@ BOOL SlotPlayerState::TryForceJumpWithSpeed(s32 a) {
     return 0;
 }
 
-BOOL SlotPlayerState::func_v23() {
+BOOL SlotPlayerState::TryEnterGuidedThenPrevFuncState() {
     return 0;
 }
 
@@ -336,7 +336,7 @@ BOOL SlotPlayerState::TryTakeDamage(ColliderObject *a, s32 b, u32 c, s32 d) {
     return 0;
 }
 
-BOOL SlotPlayerState::func_v26() {
+BOOL SlotPlayerState::StartSquatOrClearUpwardSpeed() {
     return 0;
 }
 
@@ -360,19 +360,19 @@ BOOL SlotPlayerState::TryCarryObject(ReactiveObject *a) {
     return 0;
 }
 
-BOOL SlotPlayerState::func_v32(ReactiveObject *a) {
+BOOL SlotPlayerState::TryLinkObjectToZeroAnimation(ReactiveObject *a) {
     return 0;
 }
 
-BOOL SlotPlayerState::func_v33() {
+BOOL SlotPlayerState::TryUnlinkFromZeroAnimation() {
     return 0;
 }
 
-BOOL SlotPlayerState::func_v34(ReactiveObject *a) {
+BOOL SlotPlayerState::TryLinkObjectToMonkeyWait(ReactiveObject *a) {
     return 0;
 }
 
-BOOL SlotPlayerState::func_v35() {
+BOOL SlotPlayerState::TryUnlinkFromMonkeyWait() {
     return 0;
 }
 

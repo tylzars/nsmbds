@@ -11,6 +11,6 @@ struct ShootLaunch {
     /* 0c */ s16 mUnk_0c;
 };
 
-extern const s32 data_ov010_021226b0[];
+extern const s32 gTargetSpeedByFacingTable[];
 
 void StartShootFlightAction(SlotPlayer *object, ShootLaunch *actionArgument);

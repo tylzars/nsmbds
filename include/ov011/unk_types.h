@@ -135,9 +135,9 @@ typedef struct AccelerationTable {
     /* 28 */ s32 mUnk_28;
     /* 2c */ s32 mUnk_2c;
     /* 30 */ s32 mInAirBrakeAcceleration;
-    /* 34 */ s32 mUnk_34;
-    /* 38 */ s32 mUnk_38;
-    /* 3c */ s32 mUnk_3c;
+    /* 34 */ s32 mUnderSurfaceNoTargetAcceleration;
+    /* 38 */ s32 mUnderSurfaceAcceleration;
+    /* 3c */ s32 mUnderSurfaceBrakeAcceleration;
     /* 40 */ s32 mUnk_40;
     /* 44 */ s32 mUnk_44;
     /* 48 */ s32 mUnk_48;
