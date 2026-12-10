@@ -185,7 +185,7 @@ s32 FlagToggleBlock::TryInitOnCreate() {
     ((BumpingBlock *) this)->ResetBumpState();
     SetCurrentFunc(&gFlagToggleBlockTrackFlagFuncEntry);
     mFlagMask = 0;
-    u8 v1 = data_ov000_020ca2a4.mUnk_00b[0];
+    u8 v1 = gCreationFlagHandles.mUnk_00b[0];
     if (v1 != 0) {
         mFlagIndex = v1 - 1;
         mFlagMask = (u64) 1 << mFlagIndex;

@@ -8,7 +8,7 @@
 #include "ov011/data_ov011.h"
 
 class Goomba;
-typedef BOOL (Goomba::*Unk02126428Fn)(s32);
+typedef BOOL (Goomba::*GoombaFn)(s32);
 
 class Collider;
 class SlotPlayer;
@@ -33,7 +33,7 @@ public:
     void AdvanceStepsToLanding();
     BOOL TrySetVelocityY(s32 a);
     void AdvanceCurrentFuncOrDefault(s32 a);
-    BOOL SetCurrentFunc(Unk02126428Fn a, s32 b);
+    BOOL SetCurrentFunc(GoombaFn a, s32 b);
     virtual BOOL AdvanceDefeatedFlightState();
     virtual void ReactToStomp();
     virtual void NudgeUpLight();
@@ -42,7 +42,7 @@ public:
     virtual void ResolveContactWithPlayer(Collider *a, ReactiveObject *b);
     virtual void StartPlayerStompJump(SlotPlayer *a, s32 b);
 
-    /* 3f4 */ Unk02126428Fn mCurrentFunc;
+    /* 3f4 */ GoombaFn mCurrentFunc;
     /* 3fc */ s32 mColliderX;
     /* 400 */ s32 mColliderY;
     /* 404 */ s32 mColliderWidth;
@@ -77,7 +77,7 @@ public:
     /* 45b */ u8 pad_45b;
 };
 
-static inline BOOL func_ov010_020e0764_inline(Unk02126428Fn *a, Unk02126428Fn b) {
+static inline BOOL func_ov010_020e0764_inline(GoombaFn *a, GoombaFn b) {
     return *a == b;
 }
 

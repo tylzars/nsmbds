@@ -26,163 +26,163 @@
 #include "code_02044cc8.h"
 #include "ov000/code_020acd84.h"
 
-static inline Unk021526e0Fn GetUpsideDownUntilRecoveredFunc() {
+static inline TogezoFn GetUpsideDownUntilRecoveredFunc() {
     return &Togezo::AdvanceUpsideDownUntilRecovered;
 }
 
-static inline Unk021526e0Fn func_ov042_0214e308_inline26() {
+static inline TogezoFn func_ov042_0214e308_inline26() {
     return &Togezo::AdvanceRotatePitchDown;
 }
 
-static inline Unk021526e0Fn func_ov042_0214e308_inline9() {
+static inline TogezoFn func_ov042_0214e308_inline9() {
     return &Togezo::AdvanceUpsideDownUntilRecovered;
 }
 
-static inline Unk021526e0Fn func_ov042_0214e308_inline28() {
+static inline TogezoFn func_ov042_0214e308_inline28() {
     return &Togezo::AdvanceFlipFacingAndRotateYaw;
 }
 
-static inline Unk021526e0Fn GetUntilNotCarriedFunc() {
+static inline TogezoFn GetUntilNotCarriedFunc() {
     return &Togezo::AdvanceUntilNotCarried;
 }
 
-static inline Unk021526e0Fn func_ov042_0214e308_inline6() {
+static inline TogezoFn func_ov042_0214e308_inline6() {
     return &Togezo::AdvanceUntilNotCarried;
 }
 
-static inline Unk021526e0Fn func_ov042_0214e308_inline30() {
+static inline TogezoFn func_ov042_0214e308_inline30() {
     return &Togezo::AdvanceMoveUntilWallOrTile;
 }
 
-static inline Unk021526e0Fn GetMoveAlongCeilingFunc() {
+static inline TogezoFn GetMoveAlongCeilingFunc() {
     return &Togezo::AdvanceMoveAlongCeiling;
 }
 
-static inline Unk021526e0Fn GetRotatePitchDownFunc() {
+static inline TogezoFn GetRotatePitchDownFunc() {
     return &Togezo::AdvanceRotatePitchDown;
 }
 
-static inline Unk021526e0Fn GetMoveUntilWallOrTileFunc() {
+static inline TogezoFn GetMoveUntilWallOrTileFunc() {
     return &Togezo::AdvanceMoveUntilWallOrTile;
 }
 
-static inline Unk021526e0Fn func_ov042_0214e308_inline40() {
+static inline TogezoFn func_ov042_0214e308_inline40() {
     return &Togezo::AdvanceUpsideDownUntilRecovered;
 }
 
-static inline Unk021526e0Fn func_ov042_0214e308_inline39() {
+static inline TogezoFn func_ov042_0214e308_inline39() {
     return &Togezo::AdvanceUpsideDownUntilRecovered;
 }
 
-static inline Unk021526e0Fn func_ov042_0214e308_inline38() {
+static inline TogezoFn func_ov042_0214e308_inline38() {
     return &Togezo::AdvanceRollAndReflect;
 }
 
-static inline Unk021526e0Fn func_ov042_0214e308_inline37() {
+static inline TogezoFn func_ov042_0214e308_inline37() {
     return &Togezo::AdvanceFlipFacingAndRotateYaw;
 }
 
-static inline Unk021526e0Fn func_ov042_0214e308_inline36() {
+static inline TogezoFn func_ov042_0214e308_inline36() {
     return &Togezo::AdvanceRotatePitchUp;
 }
 
-static inline Unk021526e0Fn func_ov042_0214e308_inline35() {
+static inline TogezoFn func_ov042_0214e308_inline35() {
     return &Togezo::AdvanceFlipFacingAndRotateYaw;
 }
 
-static inline Unk021526e0Fn func_ov042_0214e308_inline34() {
+static inline TogezoFn func_ov042_0214e308_inline34() {
     return &Togezo::AdvanceRotatePitchUp;
 }
 
-static inline Unk021526e0Fn func_ov042_0214e308_inline33() {
+static inline TogezoFn func_ov042_0214e308_inline33() {
     return &Togezo::AdvanceFlipFacingAndRotateYaw;
 }
 
-static inline Unk021526e0Fn func_ov042_0214e308_inline32() {
+static inline TogezoFn func_ov042_0214e308_inline32() {
     return &Togezo::AdvanceRotatePitchDown;
 }
 
-static inline Unk021526e0Fn func_ov042_0214e308_inline31() {
+static inline TogezoFn func_ov042_0214e308_inline31() {
     return &Togezo::AdvanceFlipFacingAndRotateYaw;
 }
 
-static inline Unk021526e0Fn func_ov042_0214e308_inline10() {
+static inline TogezoFn func_ov042_0214e308_inline10() {
     return &Togezo::AdvanceMoveUntilWallOrTile;
 }
 
-static inline Unk021526e0Fn func_ov042_0214e308_inline29() {
+static inline TogezoFn func_ov042_0214e308_inline29() {
     return &Togezo::AdvanceRotatePitchDown;
 }
 
-static inline Unk021526e0Fn func_ov042_0214e308_inline7() {
+static inline TogezoFn func_ov042_0214e308_inline7() {
     return &Togezo::AdvanceRotatePitchDown;
 }
 
-static inline Unk021526e0Fn func_ov042_0214e308_inline27() {
+static inline TogezoFn func_ov042_0214e308_inline27() {
     return &Togezo::AdvanceRotatePitchDown;
 }
 
-static inline Unk021526e0Fn func_ov042_0214e308_inline8() {
+static inline TogezoFn func_ov042_0214e308_inline8() {
     return &Togezo::AdvanceUpsideDownUntilRecovered;
 }
 
-static inline Unk021526e0Fn func_ov042_0214e308_inline22() {
+static inline TogezoFn func_ov042_0214e308_inline22() {
     return &Togezo::AdvanceUpsideDownUntilRecovered;
 }
 
-static inline Unk021526e0Fn func_ov042_0214e308_inline23() {
+static inline TogezoFn func_ov042_0214e308_inline23() {
     return &Togezo::AdvanceMoveUntilWallOrTile;
 }
 
-static inline Unk021526e0Fn func_ov042_0214e308_inline24() {
+static inline TogezoFn func_ov042_0214e308_inline24() {
     return &Togezo::AdvanceFlipFacingAndRotateYaw;
 }
 
-static inline Unk021526e0Fn func_ov042_0214e308_inline25() {
+static inline TogezoFn func_ov042_0214e308_inline25() {
     return &Togezo::AdvanceMoveUntilWallOrTile;
 }
 
-static inline Unk021526e0Fn func_ov042_0214e308_inline21() {
+static inline TogezoFn func_ov042_0214e308_inline21() {
     return &Togezo::AdvanceMoveAlongCeiling;
 }
 
-static inline Unk021526e0Fn func_ov042_0214e308_inline20() {
+static inline TogezoFn func_ov042_0214e308_inline20() {
     return &Togezo::AdvanceUpsideDownUntilRecovered;
 }
 
-static inline Unk021526e0Fn GetFlipFacingAndRotateYawFunc() {
+static inline TogezoFn GetFlipFacingAndRotateYawFunc() {
     return &Togezo::AdvanceFlipFacingAndRotateYaw;
 }
 
-static inline Unk021526e0Fn func_ov042_0214e308_inline18() {
+static inline TogezoFn func_ov042_0214e308_inline18() {
     return &Togezo::AdvanceUpsideDownUntilRecovered;
 }
 
-static inline Unk021526e0Fn func_ov042_0214e308_inline17() {
+static inline TogezoFn func_ov042_0214e308_inline17() {
     return &Togezo::AdvanceMoveUntilWallOrTile;
 }
 
-static inline Unk021526e0Fn func_ov042_0214e308_inline16() {
+static inline TogezoFn func_ov042_0214e308_inline16() {
     return &Togezo::AdvanceRotatePitchDown;
 }
 
-static inline Unk021526e0Fn GetRotatePitchUpFunc() {
+static inline TogezoFn GetRotatePitchUpFunc() {
     return &Togezo::AdvanceRotatePitchUp;
 }
 
-static inline Unk021526e0Fn func_ov042_0214e308_inline14() {
+static inline TogezoFn func_ov042_0214e308_inline14() {
     return &Togezo::AdvanceMoveAlongCeiling;
 }
 
-static inline Unk021526e0Fn func_ov042_0214e308_inline13() {
+static inline TogezoFn func_ov042_0214e308_inline13() {
     return &Togezo::AdvanceRotatePitchDown;
 }
 
-static inline Unk021526e0Fn func_ov042_0214e308_inline12() {
+static inline TogezoFn func_ov042_0214e308_inline12() {
     return &Togezo::AdvanceMoveUntilWallOrTile;
 }
 
-static inline Unk021526e0Fn GetRollAndReflectFunc() {
+static inline TogezoFn GetRollAndReflectFunc() {
     return &Togezo::AdvanceRollAndReflect;
 }
 
@@ -235,7 +235,7 @@ s32 Togezo::TryCreateModelsOrLocateTexture() {
     return mTogezoShellNsbmd.InitModelRenderObject(FindSlotFileData(0xc71005ec), 0, 0) != 0;
 }
 
-BOOL Togezo::SetCurrentFunc(Unk021526e0Fn newFunc) {
+BOOL Togezo::SetCurrentFunc(TogezoFn newFunc) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
             mCurrentFuncStep = -1;
@@ -444,7 +444,7 @@ BOOL Togezo::AdvanceMoveUntilWallOrTile() {
                 SetCurrentFunc(func_ov042_0214e308_inline35());
                 return 1;
             }
-            Unk021526e0Fn rotateUpFunc = func_ov042_0214e308_inline34();
+            TogezoFn rotateUpFunc = func_ov042_0214e308_inline34();
             BOOL cameFromRotateUp = mPrevFunc == rotateUpFunc;
             if (cameFromRotateUp != 0) {
                 if (mFacing == mSavedFacing) {
@@ -616,7 +616,7 @@ BOOL Togezo::AdvanceMoveAlongCeiling() {
 }
 
 void Togezo::StartSlideFromStriker(ReactiveObject *striker) {
-    Unk021526e0Fn upsideDownFunc = func_ov042_0214e308_inline20();
+    TogezoFn upsideDownFunc = func_ov042_0214e308_inline20();
     BOOL isUpsideDownFunc = mCurrentFunc == upsideDownFunc;
     if (isUpsideDownFunc != 0) {
         ReactiveObject::StartSlideFromStriker(striker);
@@ -645,7 +645,7 @@ void Togezo::StartSlideFromStriker(ReactiveObject *striker) {
     mCollider.mParams.mContactCallback = ResolveSlideOrThrownContact;
     mUndersideBounds.mFlags = mUndersideBounds.mFlags | 0x2400000;
     mSideBounds.mFlags = mSideBounds.mFlags | 0x2400000;
-    Unk021526e0Fn kindFourFunc = GetMoveAlongCeilingFunc();
+    TogezoFn kindFourFunc = GetMoveAlongCeilingFunc();
     BOOL isKindFourFunc = mCurrentFunc == kindFourFunc;
     if (isKindFourFunc != 0) {
         mMainTileContact.SetBoundsFromObject(this, &gCeilingSlideTopBounds, &mUndersideBounds, &mSideBounds, 0);
@@ -1088,7 +1088,7 @@ BOOL Togezo::AdvanceNormalState() {
     } else {
         RefreshFallSlowdownAndAddRipple(-0x300);
     }
-    Unk021526e0Fn carriedFunc = GetUntilNotCarriedFunc();
+    TogezoFn carriedFunc = GetUntilNotCarriedFunc();
     BOOL isCarriedFunc = mCurrentFunc == carriedFunc;
     if (isCarriedFunc == 0) {
         RequestEndIfOutOfBounds(0);
@@ -1117,7 +1117,7 @@ void Togezo::ResetToKindZero() {
 
 void Togezo::ResolveEnemyContact(Collider *ownCollider, ReactiveObject *otherObject) {
     s32 contactValue = mCollider.mHalfOverlapColumns[4];
-    Unk021526e0Fn moveFunc = func_ov042_0214e308_inline12();
+    TogezoFn moveFunc = func_ov042_0214e308_inline12();
     BOOL isMoveFunc = mCurrentFunc == moveFunc;
     if (isMoveFunc == 0) {
         return;
@@ -1147,14 +1147,14 @@ void Togezo::ResolveContactWithPlayer(Collider *ownCollider, ReactiveObject *oth
         if (mFacing == side) {
             return;
         }
-        Unk021526e0Fn moveFunc = func_ov042_0214e308_inline23();
+        TogezoFn moveFunc = func_ov042_0214e308_inline23();
         BOOL isMoveFunc = mCurrentFunc == moveFunc;
         if (isMoveFunc == 0) {
             return;
         }
         SetCurrentFunc(GetFlipFacingAndRotateYawFunc());
     } else {
-        Unk021526e0Fn upsideDownFunc = func_ov042_0214e308_inline9();
+        TogezoFn upsideDownFunc = func_ov042_0214e308_inline9();
         BOOL isUpsideDownFunc = mCurrentFunc == upsideDownFunc;
         if (isUpsideDownFunc != 0) {
             if (TryStartBeingCarriedBy((SlotPlayer *) otherObject) != 0) {
@@ -1336,7 +1336,7 @@ void Togezo::ReactToGroundPoundDive() {
     SlotPlayer *slotObject = GetObjectBySlot(mOwnerSlot);
     Vector emitterPos;
     u8 side = IsLeftOfOther((ReactiveObject *) slotObject);
-    Unk021526e0Fn upsideDownFunc = func_ov042_0214e308_inline22();
+    TogezoFn upsideDownFunc = func_ov042_0214e308_inline22();
     BOOL isUpsideDownFunc = mCurrentFunc == upsideDownFunc;
     if (isUpsideDownFunc != 0 || GetBlueShellSlideKind(slotObject) == 1 || mKindNumber == PROCESS_KIND_CEILING_TOGEZO) {
         if (GetBlueShellSlideKind(slotObject) == 1 && mModelKind == 1) {

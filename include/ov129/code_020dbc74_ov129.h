@@ -253,7 +253,7 @@ public:
     void NopHandler();
 
     /* 00c0 */ u8 pad_00c0[0x40];
-    /* 0100 */ UnkStruct_020bfab8 mCounterGroup;
+    /* 0100 */ EntriesAndCounters mCounterGroup;
     /* 01fc */ PlayerCycle mPlayerCycle;
     /* 0210 */ MultiDrop mDrops[40];
     /* 0710 */ MultiBin mBins[24];

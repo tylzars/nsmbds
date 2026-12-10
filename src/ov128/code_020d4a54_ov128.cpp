@@ -268,7 +268,7 @@ s32 UnkStruct_020d4a54::DrawObject() {
         s32 i;
         for (y = 110, i = 0; i < 3; i++, y += 18) {
             if (i >= a) {
-                DrawMatrixEntryOnUpperAsIs(data_ov128_02100dec[1], y, 12, 0);
+                DrawMatrixEntryOnUpperAsIs(gOamSourceEntries[1], y, 12, 0);
             } else {
                 DrawEntriesOnUpper(data_ov128_02101508, y, 12, -1, -1);
             }

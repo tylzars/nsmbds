@@ -268,7 +268,7 @@ void MultiCharacter::AdvanceRisingMove() {
         AdvanceFallingMove();
         return;
     }
-    if (mModelAndAnimation.mAnimationResource == func_0205a70c(gCharacterRollJumpAnmFile.mData, 0)) {
+    if (mModelAndAnimation.mAnimationResource == GetFileEntryByIndex(gCharacterRollJumpAnmFile.mData, 0)) {
         if (mModelAndAnimation.mFrameIndexCounter.DoesStepPassFrame(12) != 0 ||
             mModelAndAnimation.mFrameIndexCounter.DoesStepPassFrame(24) != 0) {
             StartSoundWithPanFromX(NCS_SE_MGS_MJUMP1, mPos.x);
@@ -354,7 +354,7 @@ void MultiCharacter::StartRiseOffscreen() {
 }
 
 void MultiCharacter::AdvanceRiseOffscreen() {
-    if (mModelAndAnimation.mAnimationResource == func_0205a70c(gCharacterRollJumpAnmFile.mData, 0)) {
+    if (mModelAndAnimation.mAnimationResource == GetFileEntryByIndex(gCharacterRollJumpAnmFile.mData, 0)) {
         if (mModelAndAnimation.mFrameIndexCounter.DoesStepPassFrame(12) != 0 ||
             mModelAndAnimation.mFrameIndexCounter.DoesStepPassFrame(24) != 0) {
             StartSoundWithPanFromX(NCS_SE_MGS_MJUMP1, mPos.x);

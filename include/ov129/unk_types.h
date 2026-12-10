@@ -133,7 +133,7 @@ public:
     /* 30 */ s32 mSceneAllowsFinishLatch;
 };
 
-class UnkStruct_020b9698 : public UnkStruct_02099be0 {
+class UnkStruct_020b9698 : public Scene {
 public:
     UnkStruct_020b9698();
     virtual ~UnkStruct_020b9698();
@@ -1453,8 +1453,8 @@ extern s32 gAppearPosY;
 
 extern s32 gMultiChainCount;
 
-class UnkStruct_020e0b50;
-typedef void (UnkStruct_020e0b50::*Unk020e0b50Fn)();
+class MultiChain;
+typedef void (MultiChain::*Unk020e0b50Fn)();
 class UnkStruct_020e0a30;
 typedef void (UnkStruct_020e0a30::*Unk020e0a30Fn)();
 extern void *data_ov129_0211bd24[];

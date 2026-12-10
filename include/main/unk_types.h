@@ -121,7 +121,7 @@ extern u8 data_ov000_020ca87c;
 
 extern u8 data_ov000_020ca888;
 
-struct Unk02022cb4;
+struct LoadedFile;
 
 extern s32 data_ov000_020cacf8;
 

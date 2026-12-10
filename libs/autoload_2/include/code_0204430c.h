@@ -9,13 +9,12 @@ class Heap;
 extern "C" {
 #endif
 
-
-typedef struct Unk0204430c {
+typedef struct ReferenceCountedFile {
     /* 00 */ u16 mId;
     /* 02 */ u8 mReferenceCount;
     /* 03 */ u8 mUnk_03;
     /* 04 */ struct NNSG3dResFileHeader *mData;
-} Unk0204430c;
+} ReferenceCountedFile;
 
 typedef struct Unk02044444 {
     /* 00 */ u16 mUnk_00;
@@ -68,12 +67,12 @@ void NopInitDisplay(void);
 u16 GetInputDown(void);
 void InitTouch(void);
 void ComputeTouch(Unk02044444 *a);
-Unk0204430c *func_02044430(Unk0204430c *a);
-void func_02044418(Unk0204430c *a, u16 b);
-void *func_020443d4(Unk0204430c *a);
-void func_020443a8(Unk0204430c *a);
-void *func_02044358(Unk0204430c *a);
-void func_0204430c(Unk0204430c *a);
+ReferenceCountedFile *func_02044430(ReferenceCountedFile *a);
+void func_02044418(ReferenceCountedFile *a, u16 b);
+void *func_020443d4(ReferenceCountedFile *a);
+void func_020443a8(ReferenceCountedFile *a);
+void *func_02044358(ReferenceCountedFile *a);
+void func_0204430c(ReferenceCountedFile *a);
 
 #ifdef __cplusplus
 }

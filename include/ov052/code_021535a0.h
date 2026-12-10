@@ -5,7 +5,7 @@
 
 struct ProcessKind;
 
-struct Unk02022cb4;
+struct LoadedFile;
 class Heap;
 
 extern "C" {

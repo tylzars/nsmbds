@@ -41,19 +41,19 @@ BOOL func_02023328(u32 a) {
     return FALSE;
 }
 
-void func_02023318(Unk02022cb4 *a) {
+void func_02023318(LoadedFile *a) {
     data_0208b518 = a;
 }
 
-Unk02022cb4 *func_02023308(void) {
+LoadedFile *func_02023308(void) {
     return data_0208b518;
 }
 
-void SetEmitterResourceFile(Unk02022cb4 *a) {
+void SetEmitterResourceFile(LoadedFile *a) {
     gEmitterResourceFile = a;
 }
 
-Unk02022cb4 *GetEmitterResourceFile(void) {
+LoadedFile *GetEmitterResourceFile(void) {
     return gEmitterResourceFile;
 }
 
@@ -917,8 +917,8 @@ u16 gEmitterEntryCount;
 u16 gSecondMaxParticles;
 u32 gEmitterPoolCursor;
 u32 gEmitterPoolEnd;
-Unk02022cb4 *data_0208b518;
+LoadedFile *data_0208b518;
 Unk0204f4e0M *gActiveEmitterManager;
 Unk02021d78C *gEmitterManagers;
-Unk02022cb4 *gEmitterResourceFile;
+LoadedFile *gEmitterResourceFile;
 u32 *gEmitterPool;

@@ -994,7 +994,7 @@ void RoamerTrapScene::DrawCountdown() {
         return;
     }
     DrawNumberWithMatrix(128, 96, mSecondsRemaining, 1, 0, 2048, 0);
-    DrawMatrixEntryOnUpperAsIs(data_ov128_02100dec[3], 128, 72, 0);
+    DrawMatrixEntryOnUpperAsIs(gOamSourceEntries[3], 128, 72, 0);
 }
 
 void RoamerTrapScene::AddBurst(s32 roamerIndex) {

@@ -644,8 +644,8 @@ void EntryPickScreen::UpdateCellPick() {
     gPickedLevelImageGroupPlusOne = gEntryCellRecords[gPickedRecordIndex].mLevelImageGroupPlusOne;
     LoadPickedCellPalette(recordIndex);
     StartSound(NCS_SE_SYS_DECIDE);
-    func_02024ad0(&data_ov130_0213ad08);
-    data_ov130_0213ad08.func_ov130_02135230(0);
+    func_02024ad0(&gWindowFade);
+    gWindowFade.func_ov130_02135230(0);
     RequestObjectIfChangedWithValue(0x151, 0, 0);
     StopMusic(30);
     mChoiceLatch = TRUE;

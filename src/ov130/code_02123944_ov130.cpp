@@ -65,16 +65,16 @@ void *func_ov130_02124a5c(void *a, u32 b) {
     return a;
 }
 
-Unk0204430c *func_ov130_02124a48(Unk0204430c *a) {
+ReferenceCountedFile *func_ov130_02124a48(ReferenceCountedFile *a) {
     func_02044430(a);
     return a;
 }
 
-BOOL func_ov130_02124a40(Unk0204430c *a) {
+BOOL func_ov130_02124a40(ReferenceCountedFile *a) {
     return 1;
 }
 
-NNSG3dResFileHeader *func_ov130_02124a00(Unk0204430c *a) {
+NNSG3dResFileHeader *func_ov130_02124a00(ReferenceCountedFile *a) {
     NNSG3dResFileHeader *v1 = (NNSG3dResFileHeader *) func_02044358(a);
     if (a->mReferenceCount == 1 && v1 != 0) {
         NNS_G3dResDefaultSetup((u32 *) v1);
@@ -88,12 +88,12 @@ void *func_ov130_021249ec(void *a, u32 b) {
     return a;
 }
 
-Unk0204430c *func_ov130_021249d8(Unk0204430c *a) {
+ReferenceCountedFile *func_ov130_021249d8(ReferenceCountedFile *a) {
     func_02044430(a);
     return a;
 }
 
-NNSG3dResFileHeader *func_ov130_021249cc(Unk0204430c *a) {
+NNSG3dResFileHeader *func_ov130_021249cc(ReferenceCountedFile *a) {
     return (NNSG3dResFileHeader *) func_02044358(a);
 }
 

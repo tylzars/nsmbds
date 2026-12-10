@@ -3318,12 +3318,12 @@ void TitleLogo::ShowFinalState() {
 
 void TitleLogo::Draw() {
     if (mExtraLayersShown != 0) {
-        func_0200421c(3, data_ov009_020db9f4, 0, 0, 0, 0, 0, 0, 0, 1,
-                      -data_ov009_020dbbb0->mViewOscillation.mHeightOffset >> 12);
-        func_0200421c(4, data_ov009_020dba70, 0, 0, 0, 0, 0, 0, 0, 0,
-                      -data_ov009_020dbbb0->mViewOscillation.mHeightOffset >> 12);
-        func_0200421c(5, data_ov009_020dba98, 0, 0, 0, 0, 0, 0, 0, 3,
-                      -data_ov009_020dbbb0->mViewOscillation.mHeightOffset >> 12);
+        AddMainOamEntriesAtEntryPos(3, data_ov009_020db9f4, 0, 0, 0, 0, 0, 0, 0, 1,
+                                    -data_ov009_020dbbb0->mViewOscillation.mHeightOffset >> 12);
+        AddMainOamEntriesAtEntryPos(4, data_ov009_020dba70, 0, 0, 0, 0, 0, 0, 0, 0,
+                                    -data_ov009_020dbbb0->mViewOscillation.mHeightOffset >> 12);
+        AddMainOamEntriesAtEntryPos(5, data_ov009_020dba98, 0, 0, 0, 0, 0, 0, 0, 3,
+                                    -data_ov009_020dbbb0->mViewOscillation.mHeightOffset >> 12);
     }
     for (s32 i = 0; i < 3; i++) {
         mParts[i].Draw(i);
@@ -3349,8 +3349,8 @@ void TitleLogoPart::Draw(s32 a) {
     } else {
         h = 0;
     }
-    func_0200421c(t->mEntryIndex, t->mOamEntries, 16, t->mUnk_08, 0, 0, h, 0, 0, t->mOffsetX,
-                  t->mOffsetY + ((mOffset - data_ov009_020dbbb0->mViewOscillation.mHeightOffset) >> 12));
+    AddMainOamEntriesAtEntryPos(t->mEntryIndex, t->mOamEntries, 16, t->mUnk_08, 0, 0, h, 0, 0, t->mOffsetX,
+                                t->mOffsetY + ((mOffset - data_ov009_020dbbb0->mViewOscillation.mHeightOffset) >> 12));
 }
 
 void TitleLogoPart::UpdateMotionAndState(s32 a) {

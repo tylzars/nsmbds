@@ -325,7 +325,7 @@ s32 WAwa::TryInitOnCreate() {
     mCenterOffset.z = 0;
     mUnk_4ce[0] = -1;
     mUnk_4ce[1] = -1;
-    if (data_ov000_020ca2a4.mUnk_00 != 0 && (data_ov000_020ca2cc.mUnk_00 & gFlags) != 0) {
+    if (gCreationFlagHandles.mUnk_00 != 0 && (data_ov000_020ca2cc.mUnk_00 & gFlags) != 0) {
         SetCurrentFunc(&data_ov110_0218a950);
         return 1;
     }

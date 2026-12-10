@@ -254,7 +254,7 @@ BOOL ModelRenderDefaultScaleAnimation::TryInitModelAndAnm(NNSG3dResFileHeader *m
     if (mAnimationFile == NULL) {
         return FALSE;
     }
-    Unk02018e74A *animationResource = (Unk02018e74A *) func_0205a70c(mAnimationFile, animationIndex);
+    AnimationResource *animationResource = (AnimationResource *) GetFileEntryByIndex(mAnimationFile, animationIndex);
     if (animationResource == NULL) {
         return FALSE;
     }
@@ -288,7 +288,7 @@ void ModelRenderDefaultScaleAnimation::DrawWithScaleAddress(const Vec3 *a) {
 
 void ModelRenderDefaultScaleAnimation::StartAnm(NNSG3dResFileHeader *animationFile, s32 animationIndex, u32 c, s32 d,
                                                 u16 e) {
-    Unk02018e74A *animationResource = (Unk02018e74A *) func_0205a70c(animationFile, animationIndex);
+    AnimationResource *animationResource = (AnimationResource *) GetFileEntryByIndex(animationFile, animationIndex);
     if (mAnimationResource == animationResource) {
         mFrameIndexCounter.ReplaceClampBits(c);
         mFrameIndexCounter.mSpeedPerCall = d;
@@ -333,13 +333,13 @@ BOOL ModelRenderDefaultScaleBlend::TryInitModelAndAnmEntries(NNSG3dResFileHeader
                                                              NNSG3dResFileHeader *animationFile, u32 modelIndex,
                                                              s32 animationIndex, s32 e) {
     s32 i;
-    Unk02018e74A *animationResource;
+    AnimationResource *animationResource;
     u32 n;
     if (InitRenderObject(modelFile, modelIndex, e) == 0) {
         return FALSE;
     }
     mAnimationFile = animationFile;
-    animationResource = (Unk02018e74A *) func_0205a70c(mAnimationFile, animationIndex);
+    animationResource = (AnimationResource *) GetFileEntryByIndex(mAnimationFile, animationIndex);
     if (animationResource == NULL) {
         return FALSE;
     }
@@ -407,7 +407,7 @@ void ModelRenderDefaultScaleBlend::AdvanceAnimationBlend() {
 
 void ModelRenderDefaultScaleBlend::StartAnimationBlend(NNSG3dResFileHeader *animationFile, s32 animationIndex, s32 c,
                                                        s32 d, s32 e, u16 f) {
-    Unk02018e74A *animationResource = (Unk02018e74A *) func_0205a70c(animationFile, animationIndex);
+    AnimationResource *animationResource = (AnimationResource *) GetFileEntryByIndex(animationFile, animationIndex);
     if (mAnimationResource == animationResource) {
         mFrameIndexCounter.ReplaceClampBits(d);
         mFrameIndexCounter.mSpeedPerCall = e;

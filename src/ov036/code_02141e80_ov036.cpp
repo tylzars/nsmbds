@@ -9,11 +9,11 @@
 #include "code_0205a340.h"
 #include "code_02044cc8.h"
 
-static inline BOOL func_ov036_02143380_inline(Unk02143784Fn *a, Unk02143784Fn *b) {
+static inline BOOL func_ov036_02143380_inline(DonketuFn *a, DonketuFn *b) {
     return a == b;
 }
 
-static inline BOOL func_ov036_02142724_inline(Unk02143784Fn *a, Unk02143784Fn *b) {
+static inline BOOL func_ov036_02142724_inline(DonketuFn *a, DonketuFn *b) {
     return a == b;
 }
 
@@ -29,7 +29,7 @@ BOOL LoadDonketuFiles() {
     return 1;
 }
 
-BOOL Donketu::SetCurrentFunc(Unk02143784Fn *newFuncEntry) {
+BOOL Donketu::SetCurrentFunc(DonketuFn *newFuncEntry) {
     if (mCurrentFuncEntry != newFuncEntry) {
         if (mCurrentFuncEntry != 0) {
             mCurrentFuncStep = -1;
@@ -60,7 +60,7 @@ void Donketu::ResolveEnemyContact(Collider *d, ReactiveObject *e) {
             return;
         }
     }
-    Unk02143784Fn *c = mCurrentFuncEntry;
+    DonketuFn *c = mCurrentFuncEntry;
     if (func_ov036_02143380_inline(c, &data_ov036_021438c8)) {
         return;
     }
@@ -661,51 +661,51 @@ BOOL Donketu::AdvanceNormalState() {
     return TRUE;
 }
 
-static inline Unk02143784Fn data_ov036_02143730_inline();
-static inline Unk02143784Fn data_ov036_02143720_inline();
-Unk02143784Fn data_ov036_021438a0 = data_ov036_02143730_inline();
-Unk02143784Fn data_ov036_021438a8 = data_ov036_02143720_inline();
+static inline DonketuFn data_ov036_02143730_inline();
+static inline DonketuFn data_ov036_02143720_inline();
+DonketuFn data_ov036_021438a0 = data_ov036_02143730_inline();
+DonketuFn data_ov036_021438a8 = data_ov036_02143720_inline();
 const s32 data_ov036_02143568[2] = {0xa00, -0xa00};
 const s32 data_ov036_02143560[2] = {0x2000, -0x2000};
 const s32 data_ov036_02143570[2] = {0x200, 0x100};
-static inline Unk02143784Fn data_ov036_02143768_inline() {
+static inline DonketuFn data_ov036_02143768_inline() {
     return &Donketu::AdvanceJumpUntilGround;
 }
-static inline Unk02143784Fn data_ov036_02143760_inline() {
+static inline DonketuFn data_ov036_02143760_inline() {
     return &Donketu::AdvanceAccelerateInFacing;
 }
-static inline Unk02143784Fn data_ov036_02143758_inline() {
+static inline DonketuFn data_ov036_02143758_inline() {
     return &Donketu::AdvanceApproachZeroVelocityX;
 }
-static inline Unk02143784Fn data_ov036_02143750_inline() {
+static inline DonketuFn data_ov036_02143750_inline() {
     return &Donketu::AdvanceFlipFacingAndSetColliderBox;
 }
-static inline Unk02143784Fn data_ov036_02143748_inline() {
+static inline DonketuFn data_ov036_02143748_inline() {
     return &Donketu::AdvanceSlideUntilVelocityZero;
 }
-static inline Unk02143784Fn data_ov036_02143740_inline() {
+static inline DonketuFn data_ov036_02143740_inline() {
     return &Donketu::AdvanceTimerThenEnterByPlayer;
 }
-static inline Unk02143784Fn data_ov036_02143738_inline() {
+static inline DonketuFn data_ov036_02143738_inline() {
     return &Donketu::AdvanceRemoveColliderRotateXThenEnd;
 }
-static inline Unk02143784Fn data_ov036_02143730_inline() {
+static inline DonketuFn data_ov036_02143730_inline() {
     return &Donketu::AdvanceUntilFirstTimerEnds;
 }
-static inline Unk02143784Fn data_ov036_02143728_inline() {
+static inline DonketuFn data_ov036_02143728_inline() {
     return &Donketu::AdvanceFlipFacingAndRotateYaw;
 }
-static inline Unk02143784Fn data_ov036_02143720_inline() {
+static inline DonketuFn data_ov036_02143720_inline() {
     return &Donketu::AdvanceMoveUntilEdgeOrWall;
 }
-Unk02143784Fn data_ov036_021438e8 = data_ov036_02143728_inline();
-Unk02143784Fn data_ov036_021438e0 = data_ov036_02143768_inline();
-Unk02143784Fn data_ov036_021438d8 = data_ov036_02143760_inline();
-Unk02143784Fn data_ov036_021438d0 = data_ov036_02143758_inline();
-Unk02143784Fn data_ov036_021438c8 = data_ov036_02143750_inline();
-Unk02143784Fn data_ov036_021438c0 = data_ov036_02143748_inline();
-Unk02143784Fn data_ov036_021438b8 = data_ov036_02143740_inline();
-Unk02143784Fn data_ov036_021438b0 = data_ov036_02143738_inline();
+DonketuFn data_ov036_021438e8 = data_ov036_02143728_inline();
+DonketuFn data_ov036_021438e0 = data_ov036_02143768_inline();
+DonketuFn data_ov036_021438d8 = data_ov036_02143760_inline();
+DonketuFn data_ov036_021438d0 = data_ov036_02143758_inline();
+DonketuFn data_ov036_021438c8 = data_ov036_02143750_inline();
+DonketuFn data_ov036_021438c0 = data_ov036_02143748_inline();
+DonketuFn data_ov036_021438b8 = data_ov036_02143740_inline();
+DonketuFn data_ov036_021438b0 = data_ov036_02143738_inline();
 const TileBoundsRecord data_ov036_02143578 = {0, 0, 0};
 const TileBoundsRecord data_ov036_02143584 = {0, 0x8000, 0x8000};
 const ColliderParams data_ov036_02143590 = {0, 0xc000, 0xd000, 0xc000, 4,

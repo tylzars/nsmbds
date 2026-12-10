@@ -1241,7 +1241,7 @@ data_ov000_020ca294 kind:bss(size=0x1) addr:0x020ca294
 data_ov000_020ca298 kind:bss(size=0x1) addr:0x020ca298
 data_ov000_020ca29c kind:bss(size=0x1) addr:0x020ca29c
 data_ov000_020ca2a0 kind:bss(size=0x1) addr:0x020ca2a0
-data_ov000_020ca2a4 kind:bss(size=0x2) addr:0x020ca2a4
+gCreationFlagHandles kind:bss(size=0x2) addr:0x020ca2a4
 data_ov000_020ca2a8 kind:bss(size=0x2) addr:0x020ca2a8
 data_ov000_020ca2ac kind:bss addr:0x020ca2ac
 data_ov000_020ca2b0 kind:bss addr:0x020ca2b0
@@ -1379,7 +1379,7 @@ data_ov000_020cad00 kind:bss addr:0x020cad00
 gSecondPaletteTable kind:bss addr:0x020cad04
 data_ov000_020cad08 kind:bss addr:0x020cad08
 gDisplayLayerMask kind:bss addr:0x020cad0c
-data_ov000_020cad10 kind:bss addr:0x020cad10
+gBg2CharSourceBlock kind:bss addr:0x020cad10
 data_ov000_020cad14 kind:bss addr:0x020cad14
 data_ov000_020cad18 kind:bss addr:0x020cad18
 data_ov000_020cad1c kind:bss addr:0x020cad1c
@@ -1428,12 +1428,12 @@ gZoomFactorMax kind:bss addr:0x020cae24
 @8262 kind:bss addr:0x020cae38 local
 @8640 kind:bss addr:0x020cae44 local
 data_ov000_020cae50 kind:bss addr:0x020cae50
-data_ov000_020cae60 kind:bss addr:0x020cae60
+gSlotRectLeftRightFixed kind:bss addr:0x020cae60
 data_ov000_020cae70 kind:bss addr:0x020cae70
 data_ov000_020cae80 kind:bss addr:0x020cae80
 data_ov000_020cae98 kind:bss addr:0x020cae98
 data_ov000_020caeb8 kind:bss addr:0x020caeb8
-data_ov000_020caed8 kind:bss addr:0x020caed8
+gSlotViewVelocity kind:bss addr:0x020caed8
 data_ov000_020caef8 kind:bss addr:0x020caef8
 gHorizontalScrolls kind:bss addr:0x020caf18
 gVerticalScrolls kind:bss addr:0x020caf38

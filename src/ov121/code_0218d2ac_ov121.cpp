@@ -185,7 +185,7 @@ s32 BigIronBall::TryInitOnCreate() {
     if (TryCreateFittedHeap(0x40, data_0208b720) == 0) {
         return 0;
     }
-    if (data_ov000_020ca2a4.mUnk_00b[0] != 0) {
+    if (gCreationFlagHandles.mUnk_00b[0] != 0) {
         if ((data_ov000_020ca2cc.mUnk_00 & gFlags) != 0) {
             return 0;
         }

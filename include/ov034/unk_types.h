@@ -13,7 +13,7 @@ class NetNokonoko;
 class Battan;
 
 typedef BOOL (NetNokonoko::*Unk02145214Fn)(s32);
-typedef BOOL (Battan::*Unk0214539cFn)();
+typedef BOOL (Battan::*BattanFn)();
 
 class Collider;
 
@@ -86,12 +86,12 @@ public:
     void BurstAddScoreAndHideForSlot(s32 a);
     void CreateEmittersAtOffsetPosition();
     void AdvanceCurrentFuncOrDefault();
-    BOOL SetCurrentFunc(Unk0214539cFn *a);
+    BOOL SetCurrentFunc(BattanFn *a);
 
     /* 4bc */ s32 mUprightCollider[4];
     /* 4cc */ s32 mTiltedCollider[4];
     /* 4dc */ s32 mTiltedColliderMirror[4];
-    /* 4ec */ Unk0214539cFn *mCurrentFuncEntry;
+    /* 4ec */ BattanFn *mCurrentFuncEntry;
     /* 4f0 */ s32 mUnk_4f0;
     /* 4f4 */ s32 mInitialY;
     /* 4f8 */ u32 mCreateParams;
@@ -131,19 +131,19 @@ extern const s32 data_ov034_02144fb8[];
 extern const s32 data_ov034_02144fc0[];
 extern const TileBoundsRecord data_ov034_02144fc8;
 
-extern Unk0214539cFn data_ov034_021454c4;
-extern Unk0214539cFn data_ov034_021454cc;
-extern Unk0214539cFn data_ov034_021454d4;
-extern Unk0214539cFn data_ov034_021454dc;
-extern Unk0214539cFn data_ov034_021454e4;
-extern Unk0214539cFn data_ov034_021454ec;
-extern Unk0214539cFn data_ov034_021454f4;
-extern Unk0214539cFn data_ov034_021454fc;
-extern Unk0214539cFn data_ov034_02145504;
-extern Unk0214539cFn data_ov034_0214550c;
-extern Unk0214539cFn data_ov034_02145514;
-extern Unk0214539cFn data_ov034_0214551c;
-extern Unk0214539cFn data_ov034_02145524;
+extern BattanFn data_ov034_021454c4;
+extern BattanFn data_ov034_021454cc;
+extern BattanFn data_ov034_021454d4;
+extern BattanFn data_ov034_021454dc;
+extern BattanFn data_ov034_021454e4;
+extern BattanFn data_ov034_021454ec;
+extern BattanFn data_ov034_021454f4;
+extern BattanFn data_ov034_021454fc;
+extern BattanFn data_ov034_02145504;
+extern BattanFn data_ov034_0214550c;
+extern BattanFn data_ov034_02145514;
+extern BattanFn data_ov034_0214551c;
+extern BattanFn data_ov034_02145524;
 extern const TileBoundsRecord data_ov034_02144fd4;
 extern ProcessKindRecord gNetNokonokoRecord;
 extern ProcessKindRecord gBattanRecord;

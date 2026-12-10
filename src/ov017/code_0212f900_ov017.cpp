@@ -45,7 +45,7 @@ BOOL LoadThunderJugemFiles(void) {
     return 1;
 }
 
-BOOL ThunderJugem::SetCurrentFunc(Unk0212f900Fn *newFuncEntry) {
+BOOL ThunderJugem::SetCurrentFunc(ThunderJugemFn *newFuncEntry) {
     if (mCurrentFuncEntry != newFuncEntry) {
         if (mCurrentFuncEntry != 0) {
             mCurrentFuncStep = -1;
@@ -58,7 +58,7 @@ BOOL ThunderJugem::SetCurrentFunc(Unk0212f900Fn *newFuncEntry) {
     return TRUE;
 }
 
-void ThunderJugem::SetCurrentFuncOnly(Unk0212f900Fn *a) {
+void ThunderJugem::SetCurrentFuncOnly(ThunderJugemFn *a) {
     mCurrentFuncEntry = a;
 }
 
@@ -535,7 +535,7 @@ s32 ThunderJugem::IsRightOfBoundsCenter(s32 a, s32 b) {
 }
 
 s32 ThunderJugem::AddSlotOffsetAndWrap(s32 a, s32 b) {
-    a += ((Vector *) &data_ov000_020caed8[b])->x;
+    a += ((Vector *) &gSlotViewVelocity[b])->x;
     return a & gWrapMask;
 }
 
@@ -1567,64 +1567,64 @@ void ThunderJugem::RefreshNodePositionsAfterDraw() {
     mModel.TryGetNodePosition(6, &mCarryNodePos);
 }
 
-static inline Unk0212f900Fn func_ov017_021319b0_inline();
-static inline Unk0212f900Fn func_ov017_021317dc_inline();
-static inline Unk0212f900Fn func_ov017_021314dc_inline();
-static inline Unk0212f900Fn func_ov017_0213027c_inline();
+static inline ThunderJugemFn func_ov017_021319b0_inline();
+static inline ThunderJugemFn func_ov017_021317dc_inline();
+static inline ThunderJugemFn func_ov017_021314dc_inline();
+static inline ThunderJugemFn func_ov017_0213027c_inline();
 
-static inline Unk0212f900Fn func_ov017_021311e4_inline() {
+static inline ThunderJugemFn func_ov017_021311e4_inline() {
     return &ThunderJugem::AdvanceCircleAndSwoop;
 }
 
-static inline Unk0212f900Fn func_ov017_021315c0_inline() {
+static inline ThunderJugemFn func_ov017_021315c0_inline() {
     return &ThunderJugem::AdvanceIntroLightning;
 }
 
-Unk0212f900Fn data_ov017_02133e40 = func_ov017_021319b0_inline();
-static inline Unk0212f900Fn func_ov017_02130de0_inline() {
+ThunderJugemFn data_ov017_02133e40 = func_ov017_021319b0_inline();
+static inline ThunderJugemFn func_ov017_02130de0_inline() {
     return &ThunderJugem::AdvanceCreateAndThrow;
 }
 
-Unk0212f900Fn data_ov017_02133e50 = func_ov017_021317dc_inline();
-Unk0212f900Fn data_ov017_02133e48 = func_ov017_021315c0_inline();
+ThunderJugemFn data_ov017_02133e50 = func_ov017_021317dc_inline();
+ThunderJugemFn data_ov017_02133e48 = func_ov017_021315c0_inline();
 const s32 data_ov017_02133910[3] = {8, 0x20, 0x10};
 const s32 data_ov017_021338fc[2] = {0x400, -0x400};
-static inline Unk0212f900Fn func_ov017_021317dc_inline() {
+static inline ThunderJugemFn func_ov017_021317dc_inline() {
     return &ThunderJugem::AdvanceIntroGrow;
 }
 
-static inline Unk0212f900Fn func_ov017_02131124_inline() {
+static inline ThunderJugemFn func_ov017_02131124_inline() {
     return &ThunderJugem::AdvanceFlipFacing;
 }
 
 const s32 data_ov017_021338f4[2] = {0x2000, -0x2000};
-Unk0212f900Fn data_ov017_02133e68 = func_ov017_021314dc_inline();
-static inline Unk0212f900Fn func_ov017_02131008_inline() {
+ThunderJugemFn data_ov017_02133e68 = func_ov017_021314dc_inline();
+static inline ThunderJugemFn func_ov017_02131008_inline() {
     return &ThunderJugem::AdvanceFlyThenThrow;
 }
 
 ProcessKindRecord gThunderJugemRecord = {{CreateThunderJugem, 0x81, 0x93}, LoadThunderJugemFiles};
 const s32 data_ov017_021338e4[2] = {0x5000, -0x5000};
-static inline Unk0212f900Fn func_ov017_0213093c_inline() {
+static inline ThunderJugemFn func_ov017_0213093c_inline() {
     return &ThunderJugem::AdvanceFlyAndCreateLightning;
 }
 
-static inline Unk0212f900Fn func_ov017_0213087c_inline() {
+static inline ThunderJugemFn func_ov017_0213087c_inline() {
     return &ThunderJugem::AdvanceHurtAfterStomp;
 }
 
-static inline Unk0212f900Fn func_ov017_021306b4_inline() {
+static inline ThunderJugemFn func_ov017_021306b4_inline() {
     return &ThunderJugem::AdvanceKnockBackSpin;
 }
 
-Unk0212f900Fn data_ov017_02133e60 = func_ov017_021311e4_inline();
+ThunderJugemFn data_ov017_02133e60 = func_ov017_021311e4_inline();
 const s32 data_ov017_021338bc[2] = {0x3000, -0x3000};
-Unk0212f900Fn data_ov017_02133ea8 = func_ov017_02131124_inline();
-Unk0212f900Fn data_ov017_02133ea0 = func_ov017_02131008_inline();
-Unk0212f900Fn data_ov017_02133e98 = func_ov017_02130de0_inline();
-Unk0212f900Fn data_ov017_02133e90 = func_ov017_0213093c_inline();
-Unk0212f900Fn data_ov017_02133e88 = func_ov017_0213087c_inline();
-static inline Unk0212f900Fn func_ov017_0212fd14_inline() {
+ThunderJugemFn data_ov017_02133ea8 = func_ov017_02131124_inline();
+ThunderJugemFn data_ov017_02133ea0 = func_ov017_02131008_inline();
+ThunderJugemFn data_ov017_02133e98 = func_ov017_02130de0_inline();
+ThunderJugemFn data_ov017_02133e90 = func_ov017_0213093c_inline();
+ThunderJugemFn data_ov017_02133e88 = func_ov017_0213087c_inline();
+static inline ThunderJugemFn func_ov017_0212fd14_inline() {
     return &ThunderJugem::AdvanceDefeat;
 }
 
@@ -1638,28 +1638,28 @@ const u8 data_ov017_02133894[4] = {0x7f, 0x46, 0x28, 0};
 const TileBoundsRecord data_ov017_02133938 = {1, 0x8000, 0, {0x10000}};
 const u8 data_ov017_0213391c[12] = {0, 0, 2, 0, 0, 1, 0, 1, 0, 2, 0, 1};
 const s32 data_ov017_0213389c[2] = {0x3c00, -0x3c00};
-static inline Unk0212f900Fn func_ov017_0213040c_inline() {
+static inline ThunderJugemFn func_ov017_0213040c_inline() {
     return &ThunderJugem::AdvanceSquash;
 }
 
-Unk0212f900Fn data_ov017_02133e58 = func_ov017_021306b4_inline();
+ThunderJugemFn data_ov017_02133e58 = func_ov017_021306b4_inline();
 const s32 data_ov017_021338b4[2] = {0x1800, -0x1800};
-static inline Unk0212f900Fn func_ov017_021314dc_inline() {
+static inline ThunderJugemFn func_ov017_021314dc_inline() {
     return &ThunderJugem::AdvanceIntroEnd;
 }
 
-Unk0212f900Fn data_ov017_02133e80 = func_ov017_0213040c_inline();
+ThunderJugemFn data_ov017_02133e80 = func_ov017_0213040c_inline();
 const s32 data_ov017_021338d4[2] = {0x3000, -0x3000};
 const s32 data_ov017_021338a4[2] = {0xe000, -0xe000};
 const s16 data_ov017_02133898[2] = {0x4000, -0x4000};
 const s32 data_ov017_021338dc[2] = {0x2800, -0x2800};
-static inline Unk0212f900Fn func_ov017_021319b0_inline() {
+static inline ThunderJugemFn func_ov017_021319b0_inline() {
     return &ThunderJugem::AdvanceUntilFlag;
 }
 
-Unk0212f900Fn data_ov017_02133e78 = func_ov017_0213027c_inline();
-Unk0212f900Fn data_ov017_02133e70 = func_ov017_0212fd14_inline();
-static inline Unk0212f900Fn func_ov017_0213027c_inline() {
+ThunderJugemFn data_ov017_02133e78 = func_ov017_0213027c_inline();
+ThunderJugemFn data_ov017_02133e70 = func_ov017_0212fd14_inline();
+static inline ThunderJugemFn func_ov017_0213027c_inline() {
     return &ThunderJugem::AdvanceSpinToHomeHeight;
 }
 

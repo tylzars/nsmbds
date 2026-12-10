@@ -285,8 +285,8 @@ void ValueTableSceneStateMachine::AdvanceButtonChoice() {
     if (data_0208b614->IsFading() != 0) {
         return;
     }
-    func_02024ad0(&data_ov130_0213ad08);
-    data_ov130_0213ad08.func_ov130_02135230(2);
+    func_02024ad0(&gWindowFade);
+    gWindowFade.func_ov130_02135230(2);
     RequestNextScene();
     StopSeqsOfFivePlayers(60);
 }
@@ -422,8 +422,8 @@ void ValueTableSceneStateMachine::AdvanceShowKindThenSwitchFade() {
     if (data_0208b614->IsFading() != 0) {
         return;
     }
-    func_02024ad0(&data_ov130_0213ad08);
-    data_ov130_0213ad08.func_ov130_02135230(2);
+    func_02024ad0(&gWindowFade);
+    gWindowFade.func_ov130_02135230(2);
     RequestNextScene();
     StopSeqsOfFivePlayers(60);
 }
@@ -575,8 +575,8 @@ void ValueTableSceneStateMachine::func_ov128_020bcd9c() {
     if (data_0208b614->IsFading() != 0) {
         return;
     }
-    func_02024ad0(&data_ov130_0213ad08);
-    data_ov130_0213ad08.func_ov130_02135230(2);
+    func_02024ad0(&gWindowFade);
+    gWindowFade.func_ov130_02135230(2);
     RequestNextScene();
     StopSeqsOfFivePlayers(60);
 }
@@ -640,8 +640,8 @@ void ValueTableSceneStateMachine::AdvanceShowButtonsThenChoice() {
         if (data_0208b614->IsFading() != 0) {
             return;
         }
-        func_02024ad0(&data_ov130_0213ad08);
-        data_ov130_0213ad08.func_ov130_02135230(2);
+        func_02024ad0(&gWindowFade);
+        gWindowFade.func_ov130_02135230(2);
         RequestNextScene();
         StopSeqsOfFivePlayers(60);
     } else {
@@ -841,8 +841,8 @@ void ValueTableSceneStateMachine::DrawLatestValueDigitsAndEntries() {
     DrawNumberUncapped(gLatestDigitsX + 28, gLatestDigitsY, (u32) a % 100 / 10, -1, -1, 1, 0);
     s32 b = GetLatestValueIfLive();
     DrawNumberUncapped(gLatestDigitsX + 44, gLatestDigitsY, (u32) b % 10, -1, -1, 1, 0);
-    DrawMatrixEntryOnLowerAsIs(data_ov128_02100dec[3], gLatestDigitsX - 36, gLatestDigitsY, 0);
-    DrawMatrixEntryOnLowerAsIs(data_ov128_02100dec[7], gLatestDigitsX + 16, gLatestDigitsY, 0);
+    DrawMatrixEntryOnLowerAsIs(gOamSourceEntries[3], gLatestDigitsX - 36, gLatestDigitsY, 0);
+    DrawMatrixEntryOnLowerAsIs(gOamSourceEntries[7], gLatestDigitsX + 16, gLatestDigitsY, 0);
 }
 
 void ValueTableSceneStateMachine::DrawValueTableAndEntry() {

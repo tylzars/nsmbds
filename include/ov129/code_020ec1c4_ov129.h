@@ -116,7 +116,7 @@ public:
     void DrawSecondsRemaining();
     void DrawCountdown();
 
-    /* 0c0 */ UnkStruct_020bfab8 mEntriesAndCounters;
+    /* 0c0 */ EntriesAndCounters mEntriesAndCounters;
     /* 1bc */ MultiRisingTarget mTargets[20];
     /* cac */ MultiPlayerPiles mPlayerPiles;
     /* 3d8c */ s32 mCountdownRemaining;

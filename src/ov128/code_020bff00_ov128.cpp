@@ -271,9 +271,9 @@ void AdvanceArray(void) {
         gArray[index].AdvanceHandlerAndMove();
     }
     if (gSideSwapBlockCount != 0) {
-        UnkStruct_020ee494::BlockSideSwap();
+        RibbonScene::BlockSideSwap();
     } else {
-        UnkStruct_020ee494::UnblockSideSwap();
+        RibbonScene::UnblockSideSwap();
     }
     AdvanceFallMarkers();
 }
@@ -397,13 +397,13 @@ void RibbonCharacter::StartMoveToLeftLimit() {
 
 void RibbonCharacter::AdvanceMoveToLeftLimitAndTurn() {
     mPos.y = gHeightByRow[0];
-    if (mModelAndAnimation.mAnimationResource == func_0205a70c(gRibbonJmpedAnimationFile.mData, 0)) {
+    if (mModelAndAnimation.mAnimationResource == GetFileEntryByIndex(gRibbonJmpedAnimationFile.mData, 0)) {
         if (mModelAndAnimation.mFrameIndexCounter.IsAtEnd() != 0) {
             mModelAndAnimation.StartAnm(gRibbonWalkAnimation, 0, 0, 2048, 0);
             return;
         }
     }
-    if (mModelAndAnimation.mAnimationResource == func_0205a70c(gRibbonWalkAnimationFile.mData, 0)) {
+    if (mModelAndAnimation.mAnimationResource == GetFileEntryByIndex(gRibbonWalkAnimationFile.mData, 0)) {
         if (mVelocity.x < 0) {
             if (mPos.x >= -458752) {
                 return;
@@ -418,13 +418,13 @@ void RibbonCharacter::AdvanceMoveToLeftLimitAndTurn() {
         }
         return;
     }
-    if (mModelAndAnimation.mAnimationResource == func_0205a70c(gRibbonTurnAnimationFile.mData, 0)) {
+    if (mModelAndAnimation.mAnimationResource == GetFileEntryByIndex(gRibbonTurnAnimationFile.mData, 0)) {
         if (mModelAndAnimation.mFrameIndexCounter.IsAtEnd() != 0) {
             mModelAndAnimation.StartAnm(gRibbonTrnedAnimation, 0, 0x40000000, 2048, 0);
             return;
         }
     }
-    if (mModelAndAnimation.mAnimationResource != func_0205a70c(gRibbonTrnedAnimationFile.mData, 0)) {
+    if (mModelAndAnimation.mAnimationResource != GetFileEntryByIndex(gRibbonTrnedAnimationFile.mData, 0)) {
         return;
     }
     if (mModelAndAnimation.mFrameIndexCounter.IsAtEnd() == 0) {
@@ -451,13 +451,13 @@ void RibbonCharacter::StartMoveToRightLimit() {
 
 void RibbonCharacter::AdvanceMoveToRightLimitAndTurn() {
     mPos.y = gHeightByRow[mRow];
-    if (mModelAndAnimation.mAnimationResource == func_0205a70c(gRibbonJmpedAnimationFile.mData, 0)) {
+    if (mModelAndAnimation.mAnimationResource == GetFileEntryByIndex(gRibbonJmpedAnimationFile.mData, 0)) {
         if (mModelAndAnimation.mFrameIndexCounter.IsAtEnd() != 0) {
             mModelAndAnimation.StartAnm(gRibbonWalkAnimation, 0, 0, 2048, 0);
             return;
         }
     }
-    if (mModelAndAnimation.mAnimationResource == func_0205a70c(gRibbonWalkAnimationFile.mData, 0)) {
+    if (mModelAndAnimation.mAnimationResource == GetFileEntryByIndex(gRibbonWalkAnimationFile.mData, 0)) {
         if (mVelocity.x > 0) {
             if (mPos.x <= 458752) {
                 return;
@@ -472,13 +472,13 @@ void RibbonCharacter::AdvanceMoveToRightLimitAndTurn() {
         }
         return;
     }
-    if (mModelAndAnimation.mAnimationResource == func_0205a70c(gRibbonTurnAnimationFile.mData, 0)) {
+    if (mModelAndAnimation.mAnimationResource == GetFileEntryByIndex(gRibbonTurnAnimationFile.mData, 0)) {
         if (mModelAndAnimation.mFrameIndexCounter.IsAtEnd() != 0) {
             mModelAndAnimation.StartAnm(gRibbonTrnedAnimation, 0, 0x40000000, 2048, 0);
             return;
         }
     }
-    if (mModelAndAnimation.mAnimationResource != func_0205a70c(gRibbonTrnedAnimationFile.mData, 0)) {
+    if (mModelAndAnimation.mAnimationResource != GetFileEntryByIndex(gRibbonTrnedAnimationFile.mData, 0)) {
         return;
     }
     if (mModelAndAnimation.mFrameIndexCounter.IsAtEnd() == 0) {
@@ -781,7 +781,7 @@ void RibbonCharacter::AdvanceRisingMoveWithFrameSounds() {
         StartFallingMove();
         return;
     }
-    if (mModelAndAnimation.mAnimationResource == func_0205a70c(gRibbonRollJumpAnimationFile.mData, 0)) {
+    if (mModelAndAnimation.mAnimationResource == GetFileEntryByIndex(gRibbonRollJumpAnimationFile.mData, 0)) {
         if (mModelAndAnimation.mFrameIndexCounter.DoesStepPassFrame(12) != 0 ||
             mModelAndAnimation.mFrameIndexCounter.DoesStepPassFrame(24) != 0) {
             StartSoundWithPanFromFixedX(NCS_SE_MGS_MJUMP1, mPos.x + 524288);
@@ -900,7 +900,7 @@ void RibbonCharacter::AdvanceApproachRowHeight() {
     }
     mVelocity.x = 0;
     mVelocity.y = 0;
-    if (mModelAndAnimation.mAnimationResource != func_0205a70c(gRibbonHangUpAnimationFile.mData, 0)) {
+    if (mModelAndAnimation.mAnimationResource != GetFileEntryByIndex(gRibbonHangUpAnimationFile.mData, 0)) {
         return;
     }
     if (mModelAndAnimation.mFrameIndexCounter.IsAtEnd() == 0) {
@@ -932,7 +932,7 @@ void RibbonCharacter::AdvanceMoveOffscreenThenReset() {
         mPos.y = rowHeight;
         mVelocity.y = 0;
     }
-    if (mModelAndAnimation.mAnimationResource == func_0205a70c(gRibbonRollJumpEndAnimationFile.mData, 0)) {
+    if (mModelAndAnimation.mAnimationResource == GetFileEntryByIndex(gRibbonRollJumpEndAnimationFile.mData, 0)) {
         ApproachTargetAngleByDivisorNoMin(&mRotation.mAngleY, 0, 2, 4096);
         if (mModelAndAnimation.mFrameIndexCounter.IsAtEnd() == 0) {
             return;
@@ -1002,7 +1002,7 @@ void RibbonCharacter::AdvanceHandlerAndMove() {
     }
     AdvanceVelocityAndPosition();
     if (mVelocity.y > (s32) ((s64) mLaunchVelocityY * 2891 + 0x800 >> 12)) {
-        if (mModelAndAnimation.mAnimationResource == func_0205a70c(gRibbonRollJumpAnimationFile.mData, 0)) {
+        if (mModelAndAnimation.mAnimationResource == GetFileEntryByIndex(gRibbonRollJumpAnimationFile.mData, 0)) {
             s32 currentZ = mPos.z;
             s32 currentY = mPos.y;
             s32 currentX = mPos.x;

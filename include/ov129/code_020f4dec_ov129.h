@@ -158,11 +158,11 @@ struct Unk020f53e4E {
 #define MULTI_RUNNER_STATE_ENTER_RANDOM_END_MOVE 4
 
 class MultiCatcherScene;
-typedef void (MultiCatcherScene::*Unk020f53e4Fn)(s32);
+typedef void (MultiCatcherScene::*MultiCatcherSceneFn)(s32);
 
-extern Unk020f53e4Fn gMultiRunnerStateAdvanceFuncs[];
-extern Unk020f53e4Fn gMultiCatcherStateAdvanceFuncs[];
-extern Unk020f53e4Fn gMultiThrownShotStateAdvanceFuncs[];
+extern MultiCatcherSceneFn gMultiRunnerStateAdvanceFuncs[];
+extern MultiCatcherSceneFn gMultiCatcherStateAdvanceFuncs[];
+extern MultiCatcherSceneFn gMultiThrownShotStateAdvanceFuncs[];
 extern const u8 gMultiShotGroundImages[];
 extern void *gMultiThrownShotImageEntryLists[];
 extern void *gMultiThrownShotRotatedEntryLists[];
@@ -244,7 +244,7 @@ public:
     void AddShotsWhenTimersEnd();
     void ResetShotsBurstsAndCaughtKinds();
 
-    /* c0 */ UnkStruct_020bfab8 mEntriesAndCounters;
+    /* c0 */ EntriesAndCounters mEntriesAndCounters;
     /* 1bc */ MultiThrownShot mShots[48];
     /* e7c */ MultiCatcher mCatchers[4];
     /* f7c */ Unk020f53e4E mCatchBursts[16];

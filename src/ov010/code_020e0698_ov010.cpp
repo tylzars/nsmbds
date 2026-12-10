@@ -47,143 +47,143 @@ extern "C" const u16 gSequenceImagesKindThree[8] = {0xc, 0xd, 0xe, 0xf, 0x10, 0x
 extern "C" const s32 gTargetOffsetYByDirection[4] = {0x10000, -0x10000, 0, 0};
 extern "C" const s32 gVelocityXByDirection[2] = {0x800, -0x800};
 
-static inline Unk02126428Fn func_ov010_021263cc_inline() {
+static inline GoombaFn func_ov010_021263cc_inline() {
     return &Goomba::AdvanceStopFlipSequence;
 }
 
-static inline Unk02126428Fn func_ov010_021263c4_inline() {
+static inline GoombaFn func_ov010_021263c4_inline() {
     return &Goomba::AdvanceSpinFall;
 }
 
-static inline Unk02126428Fn func_ov010_021263bc_inline() {
+static inline GoombaFn func_ov010_021263bc_inline() {
     return &Goomba::AdvanceRemoveAfterTimer;
 }
 
-static inline Unk02126428Fn func_ov010_02126334_inline() {
+static inline GoombaFn func_ov010_02126334_inline() {
     return &Goomba::AdvanceFacingMove;
 }
 
-static inline Unk02126428Fn func_ov010_0212633c_inline() {
+static inline GoombaFn func_ov010_0212633c_inline() {
     return &Goomba::AdvanceDefaultMove;
 }
 
-static inline Unk02126428Fn func_ov010_021263a4_inline() {
+static inline GoombaFn func_ov010_021263a4_inline() {
     return &Goomba::AdvanceToTarget;
 }
 
-static inline Unk02126428Fn func_ov010_0212639c_inline() {
+static inline GoombaFn func_ov010_0212639c_inline() {
     return &Goomba::AdvanceRemoveAfterTimer;
 }
 
-static inline Unk02126428Fn func_ov010_02126394_inline() {
+static inline GoombaFn func_ov010_02126394_inline() {
     return &Goomba::AdvanceRemoveAfterTimer;
 }
 
-static inline Unk02126428Fn func_ov010_021262fc_inline() {
+static inline GoombaFn func_ov010_021262fc_inline() {
     return &Goomba::AdvanceReverseFlipSequence;
 }
 
-static inline Unk02126428Fn func_ov010_0212635c_inline() {
+static inline GoombaFn func_ov010_0212635c_inline() {
     return &Goomba::AdvanceDefaultMove;
 }
 
-static inline Unk02126428Fn func_ov010_0212630c_inline() {
+static inline GoombaFn func_ov010_0212630c_inline() {
     return &Goomba::AdvanceSpinFall;
 }
 
-static inline Unk02126428Fn func_ov010_02126314_inline() {
+static inline GoombaFn func_ov010_02126314_inline() {
     return &Goomba::AdvanceFacingMove;
 }
 
-static inline Unk02126428Fn func_ov010_021263ec_inline() {
+static inline GoombaFn func_ov010_021263ec_inline() {
     return &Goomba::AdvanceDefaultMove;
 }
 
-static inline Unk02126428Fn func_ov010_02126384_inline() {
+static inline GoombaFn func_ov010_02126384_inline() {
     return &Goomba::AdvanceDefaultMove;
 }
 
-static inline Unk02126428Fn func_ov010_021262ec_inline() {
+static inline GoombaFn func_ov010_021262ec_inline() {
     return &Goomba::AdvanceDefaultMove;
 }
 
-static inline Unk02126428Fn func_ov010_021263f4_inline() {
+static inline GoombaFn func_ov010_021263f4_inline() {
     return &Goomba::AdvanceStopFlipSequence;
 }
 
-static inline Unk02126428Fn func_ov010_021263e4_inline() {
+static inline GoombaFn func_ov010_021263e4_inline() {
     return &Goomba::AdvanceDefaultMove;
 }
 
-static inline Unk02126428Fn func_ov010_021263d4_inline() {
+static inline GoombaFn func_ov010_021263d4_inline() {
     return &Goomba::AdvanceReverseFlipSequence;
 }
 
-static inline Unk02126428Fn func_ov010_02126344_inline() {
+static inline GoombaFn func_ov010_02126344_inline() {
     return &Goomba::AdvanceToTarget;
 }
 
-static inline Unk02126428Fn func_ov010_02126304_inline() {
+static inline GoombaFn func_ov010_02126304_inline() {
     return &Goomba::AdvanceDefaultMove;
 }
 
-static inline Unk02126428Fn func_ov010_021263ac_inline() {
+static inline GoombaFn func_ov010_021263ac_inline() {
     return &Goomba::AdvanceRemoveAfterTimer;
 }
 
-static inline Unk02126428Fn func_ov010_0212632c_inline() {
+static inline GoombaFn func_ov010_0212632c_inline() {
     return &Goomba::AdvanceFallUntilGround;
 }
 
-static inline Unk02126428Fn func_ov010_0212638c_inline() {
+static inline GoombaFn func_ov010_0212638c_inline() {
     return &Goomba::AdvanceStopFlipSequence;
 }
 
-static inline Unk02126428Fn func_ov010_0212637c_inline() {
+static inline GoombaFn func_ov010_0212637c_inline() {
     return &Goomba::AdvanceSpinFall;
 }
 
-static inline Unk02126428Fn func_ov010_0212636c_inline() {
+static inline GoombaFn func_ov010_0212636c_inline() {
     return &Goomba::AdvanceReverseFlipSequence;
 }
 
-static inline Unk02126428Fn func_ov010_0212631c_inline() {
+static inline GoombaFn func_ov010_0212631c_inline() {
     return &Goomba::AdvanceFacingMove;
 }
 
-static inline Unk02126428Fn func_ov010_02126354_inline() {
+static inline GoombaFn func_ov010_02126354_inline() {
     return &Goomba::AdvanceDefaultMove;
 }
 
-static inline Unk02126428Fn func_ov010_021263dc_inline() {
+static inline GoombaFn func_ov010_021263dc_inline() {
     return &Goomba::AdvanceReverseFlipSequence;
 }
 
-static inline Unk02126428Fn func_ov010_021263b4_inline() {
+static inline GoombaFn func_ov010_021263b4_inline() {
     return &Goomba::AdvanceStopFlipSequence;
 }
 
-static inline Unk02126428Fn func_ov010_02126324_inline() {
+static inline GoombaFn func_ov010_02126324_inline() {
     return &Goomba::AdvanceReverseFlipSequence;
 }
 
-static inline Unk02126428Fn func_ov010_02126374_inline() {
+static inline GoombaFn func_ov010_02126374_inline() {
     return &Goomba::AdvanceFacingMove;
 }
 
-static inline Unk02126428Fn func_ov010_021262e4_inline() {
+static inline GoombaFn func_ov010_021262e4_inline() {
     return &Goomba::AdvanceFacingMove;
 }
 
-static inline Unk02126428Fn func_ov010_0212634c_inline() {
+static inline GoombaFn func_ov010_0212634c_inline() {
     return &Goomba::AdvanceStopFlipSequence;
 }
 
-static inline Unk02126428Fn func_ov010_021262f4_inline() {
+static inline GoombaFn func_ov010_021262f4_inline() {
     return &Goomba::AdvanceStopFlipSequence;
 }
 
-static inline Unk02126428Fn func_ov010_02126364_inline() {
+static inline GoombaFn func_ov010_02126364_inline() {
     return &Goomba::AdvanceDefaultMove;
 }
 
@@ -199,7 +199,7 @@ Process *CreateSmallGoomba(void) {
     return new SmallGoomba();
 }
 
-BOOL Goomba::SetCurrentFunc(Unk02126428Fn newFunc, s32 funcArgument) {
+BOOL Goomba::SetCurrentFunc(GoombaFn newFunc, s32 funcArgument) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
             mCurrentFuncStep = -1;

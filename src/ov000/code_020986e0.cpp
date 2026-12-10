@@ -766,7 +766,7 @@ u8 data_ov000_020ca288;
 u8 data_ov000_020ca28c;
 u8 data_ov000_020ca284;
 u16 data_ov000_020ca2a8;
-Unk0209bf10D data_ov000_020ca2a4;
+Unk0209bf10D gCreationFlagHandles;
 u32 data_ov000_020ca2b8;
 u32 data_ov000_020ca2bc;
 s32 data_ov000_020ca2b4;
@@ -2516,13 +2516,13 @@ Unk0209bf10B *CreateObjectFromEntry(Unk0209b040A *a, Unk0209b040B *b, u8 *c, u16
     }
     Vector l(((a->mUnk_02 << 4) + b->mUnk_00) << 12, -(((a->mUnk_04 << 4) + b->mUnk_02) << 12), 0x80000);
     data_ov000_020ca2ac = c;
-    data_ov000_020ca2a4.mUnk_00 = a->mUnk_06;
+    gCreationFlagHandles.mUnk_00 = a->mUnk_06;
     data_ov000_020ca2cc.mUnk_00 = 0;
-    if (data_ov000_020ca2a4.mUnk_00b[0] != 0) {
-        data_ov000_020ca2cc.mUnk_00 |= (u64) 1 << (data_ov000_020ca2a4.mUnk_00b[0] - 1);
+    if (gCreationFlagHandles.mUnk_00b[0] != 0) {
+        data_ov000_020ca2cc.mUnk_00 |= (u64) 1 << (gCreationFlagHandles.mUnk_00b[0] - 1);
     }
-    if (data_ov000_020ca2a4.mUnk_00b[1] != 0) {
-        data_ov000_020ca2cc.mUnk_00 |= (u64) 1 << (data_ov000_020ca2a4.mUnk_00b[1] - 1);
+    if (gCreationFlagHandles.mUnk_00b[1] != 0) {
+        data_ov000_020ca2cc.mUnk_00 |= (u64) 1 << (gCreationFlagHandles.mUnk_00b[1] - 1);
     }
     r = (Unk0209bf10B *) CreateWithStartValues(data_ov000_020c22b8[a->mUnk_00], a->mUnk_08, &l, 0, 0, 0);
     if (r != 0) {
@@ -2530,7 +2530,7 @@ Unk0209bf10B *CreateObjectFromEntry(Unk0209b040A *a, Unk0209b040B *b, u8 *c, u16
             r->mContainingRectId = e;
             r->mEntryFlagsPointer = c;
             r->mEntryTimerPointer = d;
-            r->mFlagHandles = data_ov000_020ca2a4.mUnk_00;
+            r->mFlagHandles = gCreationFlagHandles.mUnk_00;
             r->mFlagMask = data_ov000_020ca2cc.mUnk_00;
             r->mFlags = b->mUnk_10;
             r->mUnk_2c8 = b->mUnk_12;

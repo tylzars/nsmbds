@@ -77,7 +77,7 @@ BOOL CharacterModel::TryInitModels(u8 characterIndex, u32 animationFileId) {
 
 BOOL CharacterModel::TryInitBodyModelsAndAnimation(u32 animationFileId) {
     s32 i;
-    Unk02018e74A *animation;
+    AnimationResource *animation;
     ModelRender *bodyModel;
     NNSG3dResMdl *modelRes;
     u32 animationSize;
@@ -105,7 +105,7 @@ BOOL CharacterModel::TryInitBodyModelsAndAnimation(u32 animationFileId) {
     if (fileData == 0) {
         return 0;
     }
-    animation = (Unk02018e74A *) func_0205a70c(fileData, 0);
+    animation = (AnimationResource *) GetFileEntryByIndex(fileData, 0);
     if (animation == 0) {
         return 0;
     }
@@ -145,7 +145,7 @@ BOOL CharacterModel::TryInitPartModels() {
     ModelRender *p;
     ModelRender *q;
     NNSG3dResMdl *modelRes;
-    Unk02018e74A *animation;
+    AnimationResource *animation;
     NNSG3dResFileHeader *fileData;
     u32 modelIndex;
 
@@ -173,7 +173,7 @@ BOOL CharacterModel::TryInitPartModels() {
     if (fileData == 0) {
         return 0;
     }
-    animation = (Unk02018e74A *) func_0205a70c(fileData, 0);
+    animation = (AnimationResource *) GetFileEntryByIndex(fileData, 0);
     if (animation == 0) {
         return 0;
     }
@@ -378,7 +378,7 @@ void CharacterModel::ApplyMaterialTextureIds() {
     }
 }
 
-void CharacterModel::StartBodyAnimation(Unk02018e74A *animation, s32 blendFrames, u32 counterFlags, s32 speed,
+void CharacterModel::StartBodyAnimation(AnimationResource *animation, s32 blendFrames, u32 counterFlags, s32 speed,
                                         u16 startFrame) {
     s32 previousIndex;
     ModelRender *bodyModel;
@@ -437,7 +437,7 @@ void CharacterModel::MoveAnimationObjects(s32 sourceIndex, s32 targetIndex) {
     sourceRenderObject->mAnmVis = 0;
 }
 
-void CharacterModel::StartPartAnimation(Unk02018e74A *animation, u32 counterFlags, s32 speed, u16 startFrame) {
+void CharacterModel::StartPartAnimation(AnimationResource *animation, u32 counterFlags, s32 speed, u16 startFrame) {
     ModelRender *partModel;
     NNSG3dResMdl *modelRes;
     NNSG3dResTex *textureRes;
@@ -504,7 +504,7 @@ BOOL CharacterModel::DoesAnimationStepPassFrame(s32 frameIndex) {
     return mBodyFrameCounter.DoesStepPassFrame(frameIndex);
 }
 
-void CharacterModel::StartOverlayAnimation(Unk02018e74A *animation, u32 counterFlags, s32 speed, u16 startFrame) {
+void CharacterModel::StartOverlayAnimation(AnimationResource *animation, u32 counterFlags, s32 speed, u16 startFrame) {
     NNSG3dResMdl *modelRes;
 
     if (mOverlayAnimation == animation) {

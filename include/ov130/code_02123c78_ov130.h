@@ -3,7 +3,7 @@
 #include "types.h"
 
 struct NNSG3dResFileHeader;
-struct Unk0204430c;
+struct ReferenceCountedFile;
 
 struct Unk02124000A {
     /* 00 */ s16 x;
@@ -24,10 +24,10 @@ typedef struct Unk02123e40 {
 
 extern u8 gSlideRowByPlayerCountAndPlayer[][4];
 
-NNSG3dResFileHeader *func_ov130_021249cc(Unk0204430c *a);
-Unk0204430c *func_ov130_021249d8(Unk0204430c *a);
+NNSG3dResFileHeader *func_ov130_021249cc(ReferenceCountedFile *a);
+ReferenceCountedFile *func_ov130_021249d8(ReferenceCountedFile *a);
 void *func_ov130_021249ec(void *a, u32 b);
-NNSG3dResFileHeader *func_ov130_02124a00(Unk0204430c *a);
-BOOL func_ov130_02124a40(Unk0204430c *a);
-Unk0204430c *func_ov130_02124a48(Unk0204430c *a);
+NNSG3dResFileHeader *func_ov130_02124a00(ReferenceCountedFile *a);
+BOOL func_ov130_02124a40(ReferenceCountedFile *a);
+ReferenceCountedFile *func_ov130_02124a48(ReferenceCountedFile *a);
 void *func_ov130_02124a5c(void *a, u32 b);

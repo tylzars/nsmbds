@@ -973,7 +973,7 @@ void FindScene::DrawPenaltyPopups() {
             if (drawY >= 184) {
                 drawY = 184;
             }
-            DrawMatrixEntryOnLowerAsIs(data_ov128_02100dec[11], drawX - 16, drawY, leftMatrix);
+            DrawMatrixEntryOnLowerAsIs(gOamSourceEntries[11], drawX - 16, drawY, leftMatrix);
             DrawMatrixEntryOnLowerAsIs(data_ov128_02103088[41], drawX, drawY, middleMatrix);
             DrawMatrixEntryOnLowerAsIs(data_ov128_02103088[40], drawX + 16, drawY, rightMatrix);
         }
@@ -1019,7 +1019,7 @@ void FindScene::DrawSecondsRemaining() {
     if (mRound.mState < 2) {
         return;
     }
-    DrawMatrixEntryOnUpperAsIs(data_ov128_02100dec[3], 128, 16, NULL);
+    DrawMatrixEntryOnUpperAsIs(gOamSourceEntries[3], 128, 16, NULL);
     DrawNumberWithMatrix(128, 40, mRound.mSecondsRemaining, 1, -1, 0x800, 0);
 }
 
@@ -1335,7 +1335,7 @@ void FindScene::DrawCorrectPopup() {
     if (drawY >= 184) {
         drawY = 184;
     }
-    DrawMatrixEntryOnLowerAsIs(data_ov128_02100dec[10], drawX - 8, drawY, NULL);
+    DrawMatrixEntryOnLowerAsIs(gOamSourceEntries[10], drawX - 8, drawY, NULL);
     DrawMatrixEntryOnLowerAsIs(data_ov128_02103088[25], drawX + 8, drawY, NULL);
 }
 

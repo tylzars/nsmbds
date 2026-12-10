@@ -87,9 +87,9 @@ void WorldMapCharacterModel::StartAnimation(s32 animationIndex, s32 keepCurrentF
     }
     NNSG3dResFileHeader *animationFile = FindSlotFileData(tableRow->mFileId);
     if (animationFile != NULL) {
-        void *animationResource = func_0205a70c(animationFile, entryIndex);
+        void *animationResource = GetFileEntryByIndex(animationFile, entryIndex);
         if (animationResource != NULL) {
-            mModel.StartBodyAnimation((Unk02018e74A *) animationResource, 0, tableRow->mClampBits,
+            mModel.StartBodyAnimation((AnimationResource *) animationResource, 0, tableRow->mClampBits,
                                       tableRow->mAnimationSpeed, startFrame);
         }
     }
@@ -107,10 +107,10 @@ void WorldMapCharacterModel::StartTexturePatternAnimation(s32 animationIndex) {
     if (texturePatternFile == NULL) {
         return;
     }
-    void *texturePatternResource = func_0205a70c(texturePatternFile, row->mAnimationIndex);
+    void *texturePatternResource = GetFileEntryByIndex(texturePatternFile, row->mAnimationIndex);
     if (texturePatternResource == NULL) {
         return;
     }
-    mModel.StartPartAnimation((Unk02018e74A *) texturePatternResource, row->mCounterFlags, row->mSpeedPerCall,
+    mModel.StartPartAnimation((AnimationResource *) texturePatternResource, row->mCounterFlags, row->mSpeedPerCall,
                               row->mStartFrame);
 }

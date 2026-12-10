@@ -7,7 +7,7 @@
 extern Unk020d5238Fn gTitleFlasherStateHandlers[];
 extern TitleKoopajrFn gTitleKoopajrStateHandlers[];
 extern Unk020d598cFn data_ov009_020dbf9c[];
-extern Unk020d5d8cFn data_ov009_020dbfbc[];
+extern TitleCharacterFn data_ov009_020dbfbc[];
 extern const u16 gTitleKoopajrSecondSoundFrames[];
 extern const u16 gTitleKoopajrFirstSoundFrames[];
 

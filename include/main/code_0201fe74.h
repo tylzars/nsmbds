@@ -3,7 +3,7 @@
 #include "types.h"
 #include "code_02057ec0.h"
 
-struct Unk02018e74A : NNSG3dResAnmHeader {
+struct AnimationResource : NNSG3dResAnmHeader {
     /* 04 */ u16 mUnk_04;
 };
 

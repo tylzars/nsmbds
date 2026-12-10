@@ -615,7 +615,7 @@ void UnkStruct_020c3294::AdvanceRisingMoveWithFrameSounds() {
         StartFallingMove();
         return;
     }
-    if (mModelAndAnimation.mAnimationResource == func_0205a70c(data_ov129_02121b4c.mData, 0)) {
+    if (mModelAndAnimation.mAnimationResource == GetFileEntryByIndex(data_ov129_02121b4c.mData, 0)) {
         if (mModelAndAnimation.mFrameIndexCounter.DoesStepPassFrame(12) != 0 ||
             mModelAndAnimation.mFrameIndexCounter.DoesStepPassFrame(24) != 0) {
             StartSoundForLocalPlayer(NCS_SE_MGS_MJUMP1, mPos.x);

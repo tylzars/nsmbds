@@ -121,7 +121,7 @@ void WorldMap::PickRoamingExits() {
     s32 n;
     s32 e;
     s32 r;
-    data_ov008_020ee3d8 = data_ov008_020ee3d8 | 0x40;
+    gWorldMapFlags = gWorldMapFlags | 0x40;
     worldIndex = data_02088bdc.mWorldIndex;
     q = v2;
     for (i = 0; i < 2; i++) {

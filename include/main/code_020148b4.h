@@ -44,7 +44,7 @@ struct GlyphBitmapInfo {
     /* 02 */ u16 mGlyphByteSize;
 };
 
-typedef void (TextRenderer::*Unk020148b4A)(Unk02016b34 *a);
+typedef void (TextRenderer::*Unk020148b4A)(TextCommand *a);
 
 struct RendererCommandEntry {
     /* 00 */ u32 mCommandType;
@@ -52,7 +52,7 @@ struct RendererCommandEntry {
     /* 08 */ Unk020148b4A mHandlerFunc;
 };
 
-typedef void (TextMeasurer::*Unk02015ec0Fn)(Unk02016b34 *a);
+typedef void (TextMeasurer::*Unk02015ec0Fn)(TextCommand *a);
 
 struct MeasurerCommandEntry {
     /* 00 */ u32 mCommandType;
@@ -65,7 +65,7 @@ public:
     TextMeasurer(TextRenderer *b);
     virtual ~TextMeasurer();
     virtual void ProcessCharacter(Unk02016c7c *a);
-    virtual void ProcessCommand(Unk02016b34 *a);
+    virtual void ProcessCommand(TextCommand *a);
 
     /* 18 */ TextRenderer *mRenderer;
     /* 1c */ u32 mResult;
@@ -75,12 +75,12 @@ public:
     /* 2c */ u32 mLinesSeen;
     /* 30 */ s32 mMeasureKind;
 
-    void InsertFourthArgumentText(Unk02016b34 *);
-    void InsertThirdArgumentText(Unk02016b34 *);
-    void InsertSecondArgumentText(Unk02016b34 *);
-    void InsertFirstArgumentText(Unk02016b34 *);
-    void InsertNumberText(Unk02016b34 *);
-    void InsertNicknameText(Unk02016b34 *);
+    void InsertFourthArgumentText(TextCommand *);
+    void InsertThirdArgumentText(TextCommand *);
+    void InsertSecondArgumentText(TextCommand *);
+    void InsertFirstArgumentText(TextCommand *);
+    void InsertNumberText(TextCommand *);
+    void InsertNicknameText(TextCommand *);
     u32 GetCharacterAdvance(u32 a);
     u32 CountLines(u8 *a);
     s32 MeasureLineWidth(u8 *a, Unk02057268 *b, u32 c, u32 d);
@@ -119,7 +119,7 @@ public:
     virtual void ResetForNewText();
     virtual void FinishText();
     virtual void ProcessCharacter(Unk02016c7c *a);
-    virtual void ProcessCommand(Unk02016b34 *a);
+    virtual void ProcessCommand(TextCommand *a);
     /* 0018 */ Unk02015258 mCanvases[16];
     /* 15d8 */ Unk02015258 *mCurrentCanvas;
     /* 15dc */ u32 mCursorColumn;
@@ -134,13 +134,13 @@ public:
     /* 1664 */ ArgumentText mArgumentTexts[4];
     /* 17f4 */ TextMeasurer mMeasurer;
 
-    void SetColorIndex(Unk02016b34 *a);
-    void InsertFourthArgumentText(Unk02016b34 *);
-    void InsertThirdArgumentText(Unk02016b34 *);
-    void InsertSecondArgumentText(Unk02016b34 *);
-    void InsertFirstArgumentText(Unk02016b34 *);
-    void InsertNumberText(Unk02016b34 *);
-    void InsertNicknameText(Unk02016b34 *);
+    void SetColorIndex(TextCommand *a);
+    void InsertFourthArgumentText(TextCommand *);
+    void InsertThirdArgumentText(TextCommand *);
+    void InsertSecondArgumentText(TextCommand *);
+    void InsertFirstArgumentText(TextCommand *);
+    void InsertNumberText(TextCommand *);
+    void InsertNicknameText(TextCommand *);
     void RenderCanvas(Unk02015258 *a);
     void RefreshCursorColumn();
     void ConvertRecordToTiles(const TileRecord *a);

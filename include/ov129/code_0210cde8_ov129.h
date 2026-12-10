@@ -117,7 +117,7 @@ public:
     virtual s32 DrawObject();
     virtual void ResetForStartCode(s32 a);
 
-    /* c0 */ UnkStruct_020bfab8 mEntriesAndCounters;
+    /* c0 */ EntriesAndCounters mEntriesAndCounters;
     /* 1bc */ MultiDraggedActor mActors[4];
     /* 37c */ MultiEdgeShot mEdgeShots[64];
     /* a7c */ MultiFaller mFallers[64];

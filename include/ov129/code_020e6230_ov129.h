@@ -144,7 +144,7 @@ public:
     void PlacePiecesAndAdvanceCurtains();
     void AdvanceStartTimerThenStartCurtains();
 
-    /* c0 */ UnkStruct_020bfab8 mEntriesAndCounters;
+    /* c0 */ EntriesAndCounters mEntriesAndCounters;
     /* 1bc */ MultiFindPenaltyPopup mPenaltyPopups[16];
     /* 2fc */ MultiFindCurtain mCurtains[2];
     /* 32c */ MultiFindCorrectPopup mCorrectPopup;

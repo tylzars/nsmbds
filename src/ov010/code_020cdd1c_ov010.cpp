@@ -188,14 +188,14 @@ Vector CourseCamera::ComputeWrappedPosition(s32 horizontal, s32 vertical, s32 de
     if ((u8) (data_0208b168[0]->mBits & 0x20) != 0) {
         wrapped.x = horizontal & gWrapMask;
         if (gWrapLevel == 2) {
-            s32 wrapSize = data_ov000_020cae60[gCurrentSlot][1];
+            s32 wrapSize = gSlotRectLeftRightFixed[gCurrentSlot][1];
             if (wrapped.x < wrapSize / 2) {
                 wrapped.x = wrapped.x + wrapSize;
             }
         }
         wrapped.y = vertical;
         wrapped.z = 0;
-        gWrapLimit = wrapped.x - data_ov000_020cae60[gCurrentSlot][1] / 2;
+        gWrapLimit = wrapped.x - gSlotRectLeftRightFixed[gCurrentSlot][1] / 2;
     } else {
         wrapped.x = horizontal;
         wrapped.y = vertical;

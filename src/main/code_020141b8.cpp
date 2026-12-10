@@ -384,7 +384,7 @@ u16 ReadHalfwordAt(u8 *a, s32 b) {
     return ReadHalfword(&v);
 }
 
-Unk02016b34 *InitCommand(Unk02016b34 *a, u8 *b) {
+TextCommand *InitCommand(TextCommand *a, u8 *b) {
     a->mCommandType = -1;
     a->mCommandId = -1;
     a->mPayloadSize = 0;
@@ -397,7 +397,7 @@ Unk02016b34 *InitCommand(Unk02016b34 *a, u8 *b) {
 }
 
 // A command record: size at byte 2, type at byte 3, id at halfword 4, payload from byte 6.
-void ReadCommand(Unk02016b34 *a, u8 *b) {
+void ReadCommand(TextCommand *a, u8 *b) {
     s32 c;
     s32 d;
     u16 e;
@@ -412,11 +412,11 @@ void ReadCommand(Unk02016b34 *a, u8 *b) {
     a->mUnk_10 = b;
 }
 
-void ReadPayloadHalfword(Unk02016b34 *a, u16 *b) {
+void ReadPayloadHalfword(TextCommand *a, u16 *b) {
     *b = ReadHalfwordAt(a->mPayload, 0);
 }
 
-u16 ReadPayloadHalfwordWrapper(Unk02016b34 *a) {
+u16 ReadPayloadHalfwordWrapper(TextCommand *a) {
     u16 v;
     ReadPayloadHalfword(a, &v);
     return v;
@@ -443,13 +443,13 @@ void TextReader::FinishText() {}
 
 void TextReader::ProcessCharacter(Unk02016c7c *a) {}
 
-void TextReader::ProcessCommand(Unk02016b34 *a) {}
+void TextReader::ProcessCommand(TextCommand *a) {}
 
 // One code at the read address: 0 ends or pops a saved address, 10 ends when a is nonzero, 26 reads a command.
 BOOL TextReader::ProcessNextCode(BOOL a) {
     BOOL r = 1;
     Unk02016c7c character;
-    Unk02016b34 d;
+    TextCommand d;
     InitCharacterAt(&character, (u16 *) mReadPtr);
     if (character.mInvalid == 0) {
         if (character.mCode == 0) {
@@ -855,7 +855,7 @@ static inline Unk020148b4A data_0203bfd4_inline() {
     return &TextRenderer::InsertFourthArgumentText;
 }
 
-void TextMeasurer::ProcessCommand(Unk02016b34 *a) {
+void TextMeasurer::ProcessCommand(TextCommand *a) {
     static MeasurerCommandEntry v2[6] = {
         {1, 0, data_0203bfec_inline()}, {1, 1, data_0203c014_inline()}, {1, 2, data_0203bfcc_inline()},
         {1, 3, data_0203c00c_inline()}, {1, 4, data_0203bff4_inline()}, {1, 5, data_0203bfe4_inline()},
@@ -873,27 +873,27 @@ void TextMeasurer::ProcessCommand(Unk02016b34 *a) {
     }
 }
 
-void TextMeasurer::InsertNicknameText(Unk02016b34 *) {
+void TextMeasurer::InsertNicknameText(TextCommand *) {
     PushAndReplaceReadPtr(mRenderer->mNicknameText.GetTextBuffer());
 }
 
-void TextMeasurer::InsertNumberText(Unk02016b34 *) {
+void TextMeasurer::InsertNumberText(TextCommand *) {
     PushAndReplaceReadPtr(mRenderer->mNumberText.GetTextBuffer());
 }
 
-void TextMeasurer::InsertFirstArgumentText(Unk02016b34 *) {
+void TextMeasurer::InsertFirstArgumentText(TextCommand *) {
     PushAndReplaceReadPtr(mRenderer->mArgumentTexts[0].GetTextBuffer());
 }
 
-void TextMeasurer::InsertSecondArgumentText(Unk02016b34 *) {
+void TextMeasurer::InsertSecondArgumentText(TextCommand *) {
     PushAndReplaceReadPtr(mRenderer->mArgumentTexts[1].GetTextBuffer());
 }
 
-void TextMeasurer::InsertThirdArgumentText(Unk02016b34 *) {
+void TextMeasurer::InsertThirdArgumentText(TextCommand *) {
     PushAndReplaceReadPtr(mRenderer->mArgumentTexts[2].GetTextBuffer());
 }
 
-void TextMeasurer::InsertFourthArgumentText(Unk02016b34 *) {
+void TextMeasurer::InsertFourthArgumentText(TextCommand *) {
     PushAndReplaceReadPtr(mRenderer->mArgumentTexts[3].GetTextBuffer());
 }
 
@@ -1023,7 +1023,7 @@ void TextRenderer::ProcessCharacter(Unk02016c7c *a) {
     DrawCharacter(a);
 }
 
-void TextRenderer::ProcessCommand(Unk02016b34 *a) {
+void TextRenderer::ProcessCommand(TextCommand *a) {
     static RendererCommandEntry v2[7] = {
         {1, 0, data_0203bfdc_inline()},    {1, 1, data_0203bffc_inline()}, {1, 2, data_0203bfc4_inline()},
         {1, 3, data_0203c01c_inline()},    {1, 4, data_0203bfbc_inline()}, {1, 5, data_0203bfd4_inline()},
@@ -1272,31 +1272,31 @@ void TextRenderer::RenderCanvas(Unk02015258 *a) {
     mCurrentCanvas = 0;
 }
 
-void TextRenderer::InsertNicknameText(Unk02016b34 *) {
+void TextRenderer::InsertNicknameText(TextCommand *) {
     PushAndReplaceReadPtr(mNicknameText.GetTextBuffer());
 }
 
-void TextRenderer::InsertNumberText(Unk02016b34 *) {
+void TextRenderer::InsertNumberText(TextCommand *) {
     PushAndReplaceReadPtr(mNumberText.GetTextBuffer());
 }
 
-void TextRenderer::InsertFirstArgumentText(Unk02016b34 *) {
+void TextRenderer::InsertFirstArgumentText(TextCommand *) {
     PushAndReplaceReadPtr(mArgumentTexts[0].GetTextBuffer());
 }
 
-void TextRenderer::InsertSecondArgumentText(Unk02016b34 *) {
+void TextRenderer::InsertSecondArgumentText(TextCommand *) {
     PushAndReplaceReadPtr(mArgumentTexts[1].GetTextBuffer());
 }
 
-void TextRenderer::InsertThirdArgumentText(Unk02016b34 *) {
+void TextRenderer::InsertThirdArgumentText(TextCommand *) {
     PushAndReplaceReadPtr(mArgumentTexts[2].GetTextBuffer());
 }
 
-void TextRenderer::InsertFourthArgumentText(Unk02016b34 *) {
+void TextRenderer::InsertFourthArgumentText(TextCommand *) {
     PushAndReplaceReadPtr(mArgumentTexts[3].GetTextBuffer());
 }
 
-void TextRenderer::SetColorIndex(Unk02016b34 *a) {
+void TextRenderer::SetColorIndex(TextCommand *a) {
     mColorIndex = ReadPayloadHalfwordWrapper(a);
 }
 

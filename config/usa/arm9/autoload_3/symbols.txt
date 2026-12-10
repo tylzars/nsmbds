@@ -559,7 +559,7 @@ data_0208fc18 kind:bss addr:0x0208fc18
 data_0208fc28 kind:bss addr:0x0208fc28
 data_0208fcb8 kind:bss addr:0x0208fcb8
 data_0208fd48 kind:bss(size=0x140) addr:0x0208fd48
-data_0208fe88 kind:bss addr:0x0208fe88
+gParticleRandomState kind:bss addr:0x0208fe88
 sRootListInitialized kind:bss addr:0x0208fe8c
 sRootList kind:bss(size=0xc) addr:0x0208fe90
 data_0208fe9c kind:bss(size=0x2) addr:0x0208fe9c

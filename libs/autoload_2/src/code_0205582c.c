@@ -75,20 +75,20 @@ s32 GetLayoutAxisStartY(Unk02055930 axis, s32 size) {
 }
 
 void SPLRandom_VecFx32(Vec3 *vec) {
-    data_0208fe88 = data_0208fe88 * 0x5eedf715 + 0x1b0cb173;
-    vec->x = data_0208fe88 >> 8;
-    data_0208fe88 = data_0208fe88 * 0x5eedf715 + 0x1b0cb173;
-    vec->y = data_0208fe88 >> 8;
-    data_0208fe88 = data_0208fe88 * 0x5eedf715 + 0x1b0cb173;
-    vec->z = data_0208fe88 >> 8;
+    gParticleRandomState = gParticleRandomState * 0x5eedf715 + 0x1b0cb173;
+    vec->x = gParticleRandomState >> 8;
+    gParticleRandomState = gParticleRandomState * 0x5eedf715 + 0x1b0cb173;
+    vec->y = gParticleRandomState >> 8;
+    gParticleRandomState = gParticleRandomState * 0x5eedf715 + 0x1b0cb173;
+    vec->z = gParticleRandomState >> 8;
     VEC_Normalize(vec, vec);
 }
 
 void SPLRandom_VecFx32_XY(Vec3 *vec) {
-    data_0208fe88 = data_0208fe88 * 0x5eedf715 + 0x1b0cb173;
-    vec->x = data_0208fe88 >> 8;
-    data_0208fe88 = data_0208fe88 * 0x5eedf715 + 0x1b0cb173;
-    vec->y = data_0208fe88 >> 8;
+    gParticleRandomState = gParticleRandomState * 0x5eedf715 + 0x1b0cb173;
+    vec->x = gParticleRandomState >> 8;
+    gParticleRandomState = gParticleRandomState * 0x5eedf715 + 0x1b0cb173;
+    vec->y = gParticleRandomState >> 8;
     vec->z = 0;
     VEC_Normalize(vec, vec);
 }

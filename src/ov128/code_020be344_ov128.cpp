@@ -81,9 +81,9 @@ void DrawSignedNumber(s32 value) {
     s32 d;
     if (value >= 0) {
         d = 20;
-        signEntry = data_ov128_02100dec[10];
+        signEntry = gOamSourceEntries[10];
     } else {
-        signEntry = data_ov128_02100dec[11];
+        signEntry = gOamSourceEntries[11];
         d = 40;
     }
     DrawFixedEntryOnScreen(110, 96, 0, -1);

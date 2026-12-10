@@ -92,7 +92,7 @@ public:
 
     /* 90 */ FrameCounter mFrameIndexCounter;
     /* 9c */ NNSG3dAnmObj *mAnimationObject;
-    /* a0 */ Unk02018e74A *mAnimationResource;
+    /* a0 */ AnimationResource *mAnimationResource;
     /* a4 */ NNSG3dResFileHeader *mAnimationFile;
     /* a8 */ s32 mAnimationIndex;
 };
@@ -124,8 +124,8 @@ public:
 
     /* 90 */ FrameCounter mFrameIndexCounter;
     /* 9c */ NNSG3dResFileHeader *mAnimationFile;
-    /* a0 */ Unk02018e74A *mAnimationResource;
-    /* a4 */ Unk02018e74A *mPreviousAnimationResource;
+    /* a0 */ AnimationResource *mAnimationResource;
+    /* a4 */ AnimationResource *mPreviousAnimationResource;
     /* a8 */ Unk0212509cB mAnimationEntries[2];
     /* b8 */ s32 mAnimationIndex;
     /* bc */ s32 mPreviousAnimationIndex;

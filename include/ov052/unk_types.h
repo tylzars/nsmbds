@@ -139,7 +139,7 @@ public:
     /* 146 */ u8 pad_146[0x2];
 };
 
-typedef void (SettingsScreen::*Unk0215ae64Fn)();
+typedef void (SettingsScreen::*SettingsScreenFn)();
 
 class RoundResultScreen;
 

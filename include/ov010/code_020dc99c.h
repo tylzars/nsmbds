@@ -73,7 +73,7 @@ public:
 
 class SlotPlayer;
 class KoopaTroopa;
-typedef BOOL (KoopaTroopa::*Unk021261d4Fn)();
+typedef BOOL (KoopaTroopa::*KoopaTroopaFn)();
 
 class Collider;
 
@@ -116,11 +116,11 @@ public:
     BOOL AdvanceHorizontalSpeedCycle();
     BOOL AdvanceVerticalSpeedCycle();
     void AdvanceAngleThenCurrentFunc();
-    BOOL SetCurrentFunc(Unk021261d4Fn a);
+    BOOL SetCurrentFunc(KoopaTroopaFn a);
 
     /* 3f4 */ EntryTableAnimation mEntryTable;
-    /* 40c */ Unk021261d4Fn mCurrentFunc;
-    /* 414 */ Unk021261d4Fn mPrevFunc;
+    /* 40c */ KoopaTroopaFn mCurrentFunc;
+    /* 414 */ KoopaTroopaFn mPrevFunc;
     /* 41c */ ColliderParams mColliderParams;
     /* 438 */ TileBoundsRecord mUndersideBounds;
     /* 444 */ TileBoundsRecord mTopBounds;

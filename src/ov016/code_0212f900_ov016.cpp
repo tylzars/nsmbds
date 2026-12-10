@@ -72,7 +72,7 @@ BOOL LoadSandWormFiles() {
     return 1;
 }
 
-BOOL SandWorm::SetCurrentFunc(Unk02133a9cFn *newFuncEntry) {
+BOOL SandWorm::SetCurrentFunc(SandWormFn *newFuncEntry) {
     if (mCurrentFuncEntry != newFuncEntry) {
         if (mCurrentFuncEntry != 0) {
             mCurrentFuncStep = -1;
@@ -1738,89 +1738,89 @@ s32 SandWorm::Release() {
 
 ProcessKindRecord gSandWormRecord = {{CreateSandWorm, 0x80, 0x92}, LoadSandWormFiles};
 
-Unk02133a9cFn data_ov016_02133bc0;
-Unk02133a9cFn data_ov016_02133c20;
-Unk02133a9cFn data_ov016_02133c28;
-Unk02133a9cFn data_ov016_02133c30;
-Unk02133a9cFn data_ov016_02133c38;
-Unk02133a9cFn data_ov016_02133c18;
-Unk02133a9cFn data_ov016_02133c10;
-Unk02133a9cFn data_ov016_02133c08;
-Unk02133a9cFn data_ov016_02133c00;
-Unk02133a9cFn data_ov016_02133bf8;
-Unk02133a9cFn data_ov016_02133bf0;
-Unk02133a9cFn data_ov016_02133be8;
-Unk02133a9cFn data_ov016_02133be0;
-Unk02133a9cFn data_ov016_02133bd8;
-Unk02133a9cFn data_ov016_02133c40;
-Unk02133a9cFn data_ov016_02133bd0;
-Unk02133a9cFn data_ov016_02133bc8;
+SandWormFn data_ov016_02133bc0;
+SandWormFn data_ov016_02133c20;
+SandWormFn data_ov016_02133c28;
+SandWormFn data_ov016_02133c30;
+SandWormFn data_ov016_02133c38;
+SandWormFn data_ov016_02133c18;
+SandWormFn data_ov016_02133c10;
+SandWormFn data_ov016_02133c08;
+SandWormFn data_ov016_02133c00;
+SandWormFn data_ov016_02133bf8;
+SandWormFn data_ov016_02133bf0;
+SandWormFn data_ov016_02133be8;
+SandWormFn data_ov016_02133be0;
+SandWormFn data_ov016_02133bd8;
+SandWormFn data_ov016_02133c40;
+SandWormFn data_ov016_02133bd0;
+SandWormFn data_ov016_02133bc8;
 
-static inline Unk02133a9cFn func_ov016_02130eb8_inline2() {
+static inline SandWormFn func_ov016_02130eb8_inline2() {
     return &SandWorm::AdvanceCarryPlayerDown;
 }
 
-static inline Unk02133a9cFn func_ov016_02131258_inline2() {
+static inline SandWormFn func_ov016_02131258_inline2() {
     return &SandWorm::AdvanceHoldBeforeSubmerge;
 }
 
-static inline Unk02133a9cFn func_ov016_02131128_inline2() {
+static inline SandWormFn func_ov016_02131128_inline2() {
     return &SandWorm::AdvanceSubmerge;
 }
 
-static inline Unk02133a9cFn func_ov016_02131560_inline2() {
+static inline SandWormFn func_ov016_02131560_inline2() {
     return &SandWorm::AdvanceRiseFull;
 }
 
-static inline Unk02133a9cFn func_ov016_02130a1c_inline2() {
+static inline SandWormFn func_ov016_02130a1c_inline2() {
     return &SandWorm::AdvanceSquash;
 }
 
-static inline Unk02133a9cFn func_ov016_021320d8_inline2() {
+static inline SandWormFn func_ov016_021320d8_inline2() {
     return &SandWorm::AdvanceUntilFlag;
 }
 
-static inline Unk02133a9cFn func_ov016_02130840_inline2() {
+static inline SandWormFn func_ov016_02130840_inline2() {
     return &SandWorm::AdvanceDefeat;
 }
 
-static inline Unk02133a9cFn func_ov016_02130434_inline2() {
+static inline SandWormFn func_ov016_02130434_inline2() {
     return &SandWorm::AdvanceDefeatFinish;
 }
 
-static inline Unk02133a9cFn func_ov016_02130d0c_inline2() {
+static inline SandWormFn func_ov016_02130d0c_inline2() {
     return &SandWorm::AdvanceThrowPlayerAway;
 }
 
-static inline Unk02133a9cFn func_ov016_0213173c_inline2() {
+static inline SandWormFn func_ov016_0213173c_inline2() {
     return &SandWorm::AdvancePartialRiseHold;
 }
 
-static inline Unk02133a9cFn func_ov016_0213131c_inline2() {
+static inline SandWormFn func_ov016_0213131c_inline2() {
     return &SandWorm::AdvanceAimAndShoot;
 }
 
-static inline Unk02133a9cFn func_ov016_0213198c_inline2() {
+static inline SandWormFn func_ov016_0213198c_inline2() {
     return &SandWorm::AdvanceRisePartial;
 }
 
-static inline Unk02133a9cFn func_ov016_02131b38_inline3() {
+static inline SandWormFn func_ov016_02131b38_inline3() {
     return &SandWorm::AdvanceRelocateWhileHidden;
 }
 
-static inline Unk02133a9cFn func_ov016_02131e70_inline2() {
+static inline SandWormFn func_ov016_02131e70_inline2() {
     return &SandWorm::AdvanceIntroEnd;
 }
 
-static inline Unk02133a9cFn func_ov016_02130c44_inline2() {
+static inline SandWormFn func_ov016_02130c44_inline2() {
     return &SandWorm::AdvanceStopThenSubmerge;
 }
 
-static inline Unk02133a9cFn func_ov016_02130ff4_inline2() {
+static inline SandWormFn func_ov016_02130ff4_inline2() {
     return &SandWorm::AdvanceFallToHidden;
 }
 
-static inline Unk02133a9cFn func_ov016_02131f74_inline2() {
+static inline SandWormFn func_ov016_02131f74_inline2() {
     return &SandWorm::AdvanceIntroRise;
 }
 

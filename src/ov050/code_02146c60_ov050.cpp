@@ -303,7 +303,7 @@ BOOL SurfaceJumper::AdvanceMoveBelowSurface(s32 a) {
             s32 v16 = 0x30000;
             if (mUnk_4c2 == 0) {
                 u8 v17 = mFacing;
-                s32 v18 = data_ov000_020caed8[0].x;
+                s32 v18 = gSlotViewVelocity[0].x;
                 if (v18 < 0) {
                     v18 = -v18;
                 }
@@ -349,7 +349,7 @@ BOOL SurfaceJumper::AdvanceDiveThenRise(s32 a) {
             mVerticalAcceleration = gSurfaceJumperDiveAccelerations[mLevel];
         } else {
             mVerticalAcceleration = -0x600;
-            s32 v2 = data_ov000_020caed8[0].x;
+            s32 v2 = gSlotViewVelocity[0].x;
             s32 v3 = 0x800;
             if (v2 < 0) {
                 v2 = -v2;

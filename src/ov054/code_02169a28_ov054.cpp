@@ -929,8 +929,8 @@ s32 Block::TryInitOnCreate() {
         if (mIsTileKind != 0) {
             if (GetPointValue(mPointValuePos.mX, mPointValuePos.mY) != 0) {
                 alreadyUsed++;
-            } else if (data_ov000_020ca2a4.mUnk_00b[0] != 0) {
-                if ((gFlags & ((u64) 1 << (data_ov000_020ca2a4.mUnk_00b[0] - 1))) != 0) {
+            } else if (gCreationFlagHandles.mUnk_00b[0] != 0) {
+                if ((gFlags & ((u64) 1 << (gCreationFlagHandles.mUnk_00b[0] - 1))) != 0) {
                     alreadyUsed++;
                 }
             }
@@ -963,13 +963,13 @@ s32 Block::TryInitOnCreate() {
             mPos.y += 0x1000;
         }
     }
-    if (data_ov000_020ca2a4.mUnk_00b[0] != 0) {
-        mFlagIndex = data_ov000_020ca2a4.mUnk_00b[0] - 1;
+    if (gCreationFlagHandles.mUnk_00b[0] != 0) {
+        mFlagIndex = gCreationFlagHandles.mUnk_00b[0] - 1;
     } else {
         mFlagIndex = 0;
     }
-    if (data_ov000_020ca2a4.mUnk_00b[1] != 0) {
-        data_ov000_020ca2cc.mUnk_00 &= ~((u64) 1 << (data_ov000_020ca2a4.mUnk_00b[1] - 1));
+    if (gCreationFlagHandles.mUnk_00b[1] != 0) {
+        data_ov000_020ca2cc.mUnk_00 &= ~((u64) 1 << (gCreationFlagHandles.mUnk_00b[1] - 1));
     }
     if (mIsTileKind == 0) {
         mUnk_5e6 = func_ov000_02098798(0);

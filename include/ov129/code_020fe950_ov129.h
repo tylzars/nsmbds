@@ -139,7 +139,7 @@ public:
     /* 188 */ PlaneVector mPlacedCellPos;
     /* 194 */ u16 mSavedTiles[4];
     /* 19c */ s32 mBoardKinds[11][11];
-    /* 380 */ UnkStruct_020bfab8 mEntriesAndCounters;
+    /* 380 */ EntriesAndCounters mEntriesAndCounters;
     /* 47c */ FrameSequence mFirstTileSequence;
     /* 4b4 */ FrameSequence mUnk_4b4;
     /* 4ec */ FrameSequence mSecondTileSequence;

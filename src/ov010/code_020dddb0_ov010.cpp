@@ -41,179 +41,179 @@ extern "C" const s32 gJumpVelocityXByDirection[2] = {0xb00, -0xb00};
 extern "C" const s16 gGroundVelocityXByDirection[2] = {0x800, -0x800};
 extern "C" const u16 gAngleOffsets[2] = {0xa00, 0xf600};
 
-static inline Unk021261d4Fn func_ov010_02126184_inline() {
+static inline KoopaTroopaFn func_ov010_02126184_inline() {
     return &KoopaTroopa::AdvanceFlipDirectionEntry;
 }
 
-static inline Unk021261d4Fn func_ov010_0212617c_inline() {
+static inline KoopaTroopaFn func_ov010_0212617c_inline() {
     return &KoopaTroopa::AdvanceHorizontalSpeedCycle;
 }
 
-static inline Unk021261d4Fn func_ov010_02126174_inline() {
+static inline KoopaTroopaFn func_ov010_02126174_inline() {
     return &KoopaTroopa::AdvanceFacingEntry;
 }
 
-static inline Unk021261d4Fn func_ov010_0212616c_inline() {
+static inline KoopaTroopaFn func_ov010_0212616c_inline() {
     return &KoopaTroopa::AdvanceGroundMove;
 }
 
-static inline Unk021261d4Fn func_ov010_02126164_inline() {
+static inline KoopaTroopaFn func_ov010_02126164_inline() {
     return &KoopaTroopa::AdvanceFlipDirectionEntry;
 }
 
-static inline Unk021261d4Fn func_ov010_0212615c_inline() {
+static inline KoopaTroopaFn func_ov010_0212615c_inline() {
     return &KoopaTroopa::AdvanceUntilCounterEnds;
 }
 
-static inline Unk021261d4Fn func_ov010_02126154_inline() {
+static inline KoopaTroopaFn func_ov010_02126154_inline() {
     return &KoopaTroopa::AdvanceGroundMove;
 }
 
-static inline Unk021261d4Fn func_ov010_0212614c_inline() {
+static inline KoopaTroopaFn func_ov010_0212614c_inline() {
     return &KoopaTroopa::AdvanceGroundMove;
 }
 
-static inline Unk021261d4Fn func_ov010_02126144_inline() {
+static inline KoopaTroopaFn func_ov010_02126144_inline() {
     return &KoopaTroopa::AdvanceFacingEntry;
 }
 
-static inline Unk021261d4Fn func_ov010_0212613c_inline() {
+static inline KoopaTroopaFn func_ov010_0212613c_inline() {
     return &KoopaTroopa::AdvanceUntilCounterEnds;
 }
 
-static inline Unk021261d4Fn func_ov010_02126134_inline() {
+static inline KoopaTroopaFn func_ov010_02126134_inline() {
     return &KoopaTroopa::AdvanceGroundMove;
 }
 
-static inline Unk021261d4Fn func_ov010_021260b4_inline() {
+static inline KoopaTroopaFn func_ov010_021260b4_inline() {
     return &KoopaTroopa::AdvanceReverseThenPrevFunc;
 }
 
-static inline Unk021261d4Fn func_ov010_02126124_inline() {
+static inline KoopaTroopaFn func_ov010_02126124_inline() {
     return &KoopaTroopa::AdvanceHorizontalSpeedCycle;
 }
 
-static inline Unk021261d4Fn func_ov010_0212612c_inline() {
+static inline KoopaTroopaFn func_ov010_0212612c_inline() {
     return &KoopaTroopa::AdvanceJumpOnLanding;
 }
 
-static inline Unk021261d4Fn func_ov010_02126114_inline() {
+static inline KoopaTroopaFn func_ov010_02126114_inline() {
     return &KoopaTroopa::AdvanceGroundMove;
 }
 
-static inline Unk021261d4Fn func_ov010_0212610c_inline() {
+static inline KoopaTroopaFn func_ov010_0212610c_inline() {
     return &KoopaTroopa::AdvanceFlipDirectionEntry;
 }
 
-static inline Unk021261d4Fn func_ov010_02126094_inline() {
+static inline KoopaTroopaFn func_ov010_02126094_inline() {
     return &KoopaTroopa::AdvanceVerticalSpeedCycle;
 }
 
-static inline Unk021261d4Fn func_ov010_0212608c_inline() {
+static inline KoopaTroopaFn func_ov010_0212608c_inline() {
     return &KoopaTroopa::AdvanceReverseThenPrevFunc;
 }
 
-static inline Unk021261d4Fn func_ov010_02126054_inline() {
+static inline KoopaTroopaFn func_ov010_02126054_inline() {
     return &KoopaTroopa::AdvanceHorizontalSpeedCycle;
 }
 
-static inline Unk021261d4Fn func_ov010_02126064_inline() {
+static inline KoopaTroopaFn func_ov010_02126064_inline() {
     return &KoopaTroopa::AdvanceJumpOnLanding;
 }
 
-static inline Unk021261d4Fn func_ov010_021260ec_inline() {
+static inline KoopaTroopaFn func_ov010_021260ec_inline() {
     return &KoopaTroopa::AdvanceGroundMove;
 }
 
-static inline Unk021261d4Fn func_ov010_0212619c_inline() {
+static inline KoopaTroopaFn func_ov010_0212619c_inline() {
     return &KoopaTroopa::AdvanceJumpOnLanding;
 }
 
-static inline Unk021261d4Fn func_ov010_021260dc_inline() {
+static inline KoopaTroopaFn func_ov010_021260dc_inline() {
     return &KoopaTroopa::AdvanceResetDirectionYEntry;
 }
 
-static inline Unk021261d4Fn func_ov010_021260d4_inline() {
+static inline KoopaTroopaFn func_ov010_021260d4_inline() {
     return &KoopaTroopa::AdvanceGroundMove;
 }
 
-static inline Unk021261d4Fn func_ov010_021260cc_inline() {
+static inline KoopaTroopaFn func_ov010_021260cc_inline() {
     return &KoopaTroopa::AdvanceUntilCounterEnds;
 }
 
-static inline Unk021261d4Fn func_ov010_021260c4_inline() {
+static inline KoopaTroopaFn func_ov010_021260c4_inline() {
     return &KoopaTroopa::AdvanceGroundMove;
 }
 
-static inline Unk021261d4Fn func_ov010_021260bc_inline() {
+static inline KoopaTroopaFn func_ov010_021260bc_inline() {
     return &KoopaTroopa::AdvanceFlipDirectionEntry;
 }
 
-static inline Unk021261d4Fn func_ov010_021260a4_inline() {
+static inline KoopaTroopaFn func_ov010_021260a4_inline() {
     return &KoopaTroopa::AdvanceJumpOnLanding;
 }
 
-static inline Unk021261d4Fn func_ov010_0212611c_inline() {
+static inline KoopaTroopaFn func_ov010_0212611c_inline() {
     return &KoopaTroopa::AdvanceUntilCounterEnds;
 }
 
-static inline Unk021261d4Fn func_ov010_0212618c_inline() {
+static inline KoopaTroopaFn func_ov010_0212618c_inline() {
     return &KoopaTroopa::AdvanceFlipDirectionEntry;
 }
 
-static inline Unk021261d4Fn func_ov010_0212609c_inline() {
+static inline KoopaTroopaFn func_ov010_0212609c_inline() {
     return &KoopaTroopa::AdvanceUntilCounterEnds;
 }
 
-static inline Unk021261d4Fn func_ov010_021260fc_inline() {
+static inline KoopaTroopaFn func_ov010_021260fc_inline() {
     return &KoopaTroopa::AdvanceVerticalSpeedCycle;
 }
 
-static inline Unk021261d4Fn func_ov010_0212605c_inline() {
+static inline KoopaTroopaFn func_ov010_0212605c_inline() {
     return &KoopaTroopa::AdvanceUntilCounterEnds;
 }
 
-static inline Unk021261d4Fn func_ov010_021260e4_inline() {
+static inline KoopaTroopaFn func_ov010_021260e4_inline() {
     return &KoopaTroopa::AdvanceVerticalSpeedCycle;
 }
 
-static inline Unk021261d4Fn func_ov010_0212607c_inline() {
+static inline KoopaTroopaFn func_ov010_0212607c_inline() {
     return &KoopaTroopa::AdvanceJumpOnLanding;
 }
 
-static inline Unk021261d4Fn func_ov010_0212606c_inline() {
+static inline KoopaTroopaFn func_ov010_0212606c_inline() {
     return &KoopaTroopa::AdvanceFlipDirectionEntry;
 }
 
-static inline Unk021261d4Fn func_ov010_021260ac_inline() {
+static inline KoopaTroopaFn func_ov010_021260ac_inline() {
     return &KoopaTroopa::AdvanceReverseThenPrevFunc;
 }
 
-static inline Unk021261d4Fn func_ov010_02126194_inline() {
+static inline KoopaTroopaFn func_ov010_02126194_inline() {
     return &KoopaTroopa::AdvanceFlipDirectionEntry;
 }
 
-static inline Unk021261d4Fn func_ov010_02126104_inline() {
+static inline KoopaTroopaFn func_ov010_02126104_inline() {
     return &KoopaTroopa::AdvanceHorizontalSpeedCycle;
 }
 
-static inline Unk021261d4Fn func_ov010_021260f4_inline() {
+static inline KoopaTroopaFn func_ov010_021260f4_inline() {
     return &KoopaTroopa::AdvanceUntilCounterEnds;
 }
 
-static inline Unk021261d4Fn func_ov010_02126074_inline() {
+static inline KoopaTroopaFn func_ov010_02126074_inline() {
     return &KoopaTroopa::AdvanceGroundMove;
 }
 
-static inline Unk021261d4Fn func_ov010_021261a4_inline() {
+static inline KoopaTroopaFn func_ov010_021261a4_inline() {
     return &KoopaTroopa::AdvanceReverseThenPrevFunc;
 }
 
-static inline Unk021261d4Fn func_ov010_02126084_inline() {
+static inline KoopaTroopaFn func_ov010_02126084_inline() {
     return &KoopaTroopa::AdvanceJumpOnLanding;
 }
 
-static inline Unk021261d4Fn func_ov010_021261ac_inline() {
+static inline KoopaTroopaFn func_ov010_021261ac_inline() {
     return &KoopaTroopa::AdvanceUntilCounterEnds;
 }
 
@@ -225,7 +225,7 @@ Process *func_ov010_020e0638(void) {
     return new KoopaTroopa();
 }
 
-BOOL KoopaTroopa::SetCurrentFunc(Unk021261d4Fn newFunc) {
+BOOL KoopaTroopa::SetCurrentFunc(KoopaTroopaFn newFunc) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
             mCurrentFuncStep = -1;

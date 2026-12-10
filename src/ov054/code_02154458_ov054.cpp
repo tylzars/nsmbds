@@ -267,7 +267,7 @@ s32 StarCoin::TryInitOnCreate() {
             mCollider.mDepthFilter = data_ov000_020c4ec0[mDepthKind];
         }
     }
-    mFlagHandle = data_ov000_020ca2a4.mUnk_00b[1];
+    mFlagHandle = gCreationFlagHandles.mUnk_00b[1];
     if (mFlagHandle != 0 && mUnk_504 == 0) {
         mDurationTens = 0x36;
     } else {

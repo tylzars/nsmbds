@@ -120,7 +120,7 @@ public:
     /* 2044 */ UnkStruct_020e589c mContactRemoveTokens[8];
     /* 21e4 */ UnkStruct_020e58d4 mFallOutRemoveTokens[8];
     /* 2424 */ u8 pad_2424[0x430];
-    /* 2854 */ UnkStruct_020bfab8 mEntriesAndCounters;
+    /* 2854 */ EntriesAndCounters mEntriesAndCounters;
     /* 2950 */ PenMarkers mPenMarkers;
     /* 2990 */ ModelRenderDefaultScale mUnk_2990;
     /* 2a20 */ s32 mScrollY;

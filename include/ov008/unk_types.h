@@ -278,7 +278,7 @@ public:
 };
 extern ButtonCombo gButtonCombo;
 
-extern s32 data_ov008_020ee3d8;
+extern s32 gWorldMapFlags;
 
 extern s32 gViewOffsetZScale;
 

@@ -79,7 +79,7 @@
 #include "code_01ffc968.h"
 #include "ov010/code_020fc988.h"
 
-static inline Unk02020608Fn0 func_ov010_02106c04_inline3();
+static inline SlotPlayerVoidNoArgFn func_ov010_02106c04_inline3();
 static inline Unk02020608Fn1 func_ov010_0210bef0_inline2();
 static inline Unk02020608Fn1 func_ov010_0210ceec_inline1();
 static inline Unk02020608Fn1 func_ov010_0210d3bc_inline6();
@@ -135,8 +135,8 @@ static inline Unk02020608Fn1 func_ov010_0211c3d0_inline();
 static inline Unk02020608Fn1 func_ov010_0211c61c_inline1();
 static inline Unk02020608Fn1 func_ov010_0211d53c_inline2();
 static inline Unk02020608Fn1 func_ov010_0211db34_inline1();
-static inline Unk02020608Fn0 func_ov010_0211ef3c_inline();
-static inline Unk02020608Fn0 func_ov010_0211efb0_inline6();
+static inline SlotPlayerVoidNoArgFn func_ov010_0211ef3c_inline();
+static inline SlotPlayerVoidNoArgFn func_ov010_0211efb0_inline6();
 
 static inline Unk02020608Fn1 func_ov010_0210f9f8_inline2() {
     return &SlotPlayer::AdvanceBuried;
@@ -213,7 +213,7 @@ static inline Unk02020608Fn1 func_ov010_02115aac_inline31() {
     return &SlotPlayer::AdvanceGroundMove;
 }
 
-static inline Unk02020608Fn0 func_ov010_02106c04_inline3() {
+static inline SlotPlayerVoidNoArgFn func_ov010_02106c04_inline3() {
     return &SlotPlayer::AdvanceTargetSpeedFromInput;
 }
 
@@ -303,7 +303,7 @@ static inline Unk02020608Fn1 func_ov010_02112a20_inline6() {
     return &SlotPlayer::AdvanceSpinJump;
 }
 
-static inline Unk02020608Fn0 func_ov010_0211d7a4_inline2() {
+static inline SlotPlayerVoidNoArgFn func_ov010_0211d7a4_inline2() {
     return &SlotPlayer::SetupExitPipeLeft;
 }
 
@@ -317,7 +317,7 @@ static inline Unk02020608Fn1 func_ov010_0211c61c_inline3() {
 
 s32 data_ov010_021284a8[7] = {6, 6, 6, 6, 6, 0x59, 0x77};
 
-static inline Unk02020608Fn0 func_ov010_0211c8dc_inline() {
+static inline SlotPlayerVoidNoArgFn func_ov010_0211c8dc_inline() {
     return &SlotPlayer::SetupExitWithoutDoor;
 }
 
@@ -545,35 +545,35 @@ static inline Unk02020608Fn1 func_ov010_02115aac_inline15() {
     return &SlotPlayer::AdvanceGroundMove;
 }
 
-static inline Unk02020608Fn0 func_ov010_0211efb0_inline1() {
+static inline SlotPlayerVoidNoArgFn func_ov010_0211efb0_inline1() {
     return &SlotPlayer::StartDefaultActionAtDepthZero;
 }
 
-static inline Unk02020608Fn0 func_ov010_0211efb0_inline2() {
+static inline SlotPlayerVoidNoArgFn func_ov010_0211efb0_inline2() {
     return &SlotPlayer::StartDefaultActionAtDepthZero;
 }
 
-static inline Unk02020608Fn0 func_ov010_0211f4d0_inline1() {
+static inline SlotPlayerVoidNoArgFn func_ov010_0211f4d0_inline1() {
     return &SlotPlayer::StartExitFirstDoor;
 }
 
-static inline Unk02020608Fn0 func_ov010_0211f710_inline() {
+static inline SlotPlayerVoidNoArgFn func_ov010_0211f710_inline() {
     return &SlotPlayer::StartExitPipeUp;
 }
 
-static inline Unk02020608Fn0 func_ov010_0211f6c8_inline() {
+static inline SlotPlayerVoidNoArgFn func_ov010_0211f6c8_inline() {
     return &SlotPlayer::StartExitPipeDown;
 }
 
-static inline Unk02020608Fn0 func_ov010_0211f680_inline() {
+static inline SlotPlayerVoidNoArgFn func_ov010_0211f680_inline() {
     return &SlotPlayer::StartExitPipeLeft;
 }
 
-static inline Unk02020608Fn0 func_ov010_0211f638_inline() {
+static inline SlotPlayerVoidNoArgFn func_ov010_0211f638_inline() {
     return &SlotPlayer::StartExitPipeRight;
 }
 
-static inline Unk02020608Fn0 func_ov010_0211ef3c_inline() {
+static inline SlotPlayerVoidNoArgFn func_ov010_0211ef3c_inline() {
     return &SlotPlayer::StartDefaultActionAndJump;
 }
 
@@ -596,11 +596,11 @@ const Unk02107e44B data_ov010_02123214 = {{
     {0x300009, 0x10000, 0x1000, 0x2000},
 }};
 
-static inline Unk02020608Fn0 func_ov010_0211efb0_inline4() {
+static inline SlotPlayerVoidNoArgFn func_ov010_0211efb0_inline4() {
     return &SlotPlayer::StartDefaultActionAtDepthZero;
 }
 
-static inline Unk02020608Fn0 func_ov010_0211efb0_inline5() {
+static inline SlotPlayerVoidNoArgFn func_ov010_0211efb0_inline5() {
     return &SlotPlayer::StartDefaultActionAtDepthZero;
 }
 
@@ -608,7 +608,7 @@ static inline Unk02020608Fn1 func_ov010_02115aac_inline3() {
     return &SlotPlayer::AdvanceGroundMove;
 }
 
-static inline Unk02020608Fn0 func_ov010_0211f4d0_inline2() {
+static inline SlotPlayerVoidNoArgFn func_ov010_0211f4d0_inline2() {
     return &SlotPlayer::StartExitFirstDoor;
 }
 
@@ -620,7 +620,7 @@ const s32 gPowerChangeOffsetRows[7][7] = {{0x7000, 0x9000, 0x5000, 0x7000, 0x200
                                           {-0xe000, -0x10000, -0x9000, -0xe000, -0x7000, -0x9000, 0},
                                           {0, 0, 0, 0, 0, 0, 0}};
 
-static inline Unk02020608Fn0 func_ov010_0211f488_inline() {
+static inline SlotPlayerVoidNoArgFn func_ov010_0211f488_inline() {
     return &SlotPlayer::StartExitWithoutDoor;
 }
 
@@ -633,23 +633,23 @@ const Unk02122710 data_ov010_02122b74[7] = {
     {0x63000, -0x33000, 0x10}, {0xd5000, -0x20000, 0xc}, {0x8a000, -0x1e000, 0x10},
 };
 
-static inline Unk02020608Fn0 func_ov010_0211f5a8_inline() {
+static inline SlotPlayerVoidNoArgFn func_ov010_0211f5a8_inline() {
     return &SlotPlayer::StartExitPipeDownShort;
 }
 
-static inline Unk02020608Fn0 func_ov010_0211f560_inline() {
+static inline SlotPlayerVoidNoArgFn func_ov010_0211f560_inline() {
     return &SlotPlayer::StartExitPipeLeftShort;
 }
 
-static inline Unk02020608Fn0 func_ov010_0211f518_inline() {
+static inline SlotPlayerVoidNoArgFn func_ov010_0211f518_inline() {
     return &SlotPlayer::StartExitPipeRightShort;
 }
 
-static inline Unk02020608Fn0 func_ov010_0211f3dc_inline() {
+static inline SlotPlayerVoidNoArgFn func_ov010_0211f3dc_inline() {
     return &SlotPlayer::StartEntranceRise;
 }
 
-static inline Unk02020608Fn0 func_ov010_0211f3c0_inline() {
+static inline SlotPlayerVoidNoArgFn func_ov010_0211f3c0_inline() {
     return &SlotPlayer::StartPeaPlantEntrance;
 }
 
@@ -661,27 +661,27 @@ static inline Unk02020608Fn1 func_ov010_0211552c_inline5() {
     return &SlotPlayer::AdvanceWallWalk;
 }
 
-static inline Unk02020608Fn0 func_ov010_0211c8f4_inline() {
+static inline SlotPlayerVoidNoArgFn func_ov010_0211c8f4_inline() {
     return &SlotPlayer::SetupExitFirstDoor;
 }
 
-static inline Unk02020608Fn0 func_ov010_0211e234_inline1() {
+static inline SlotPlayerVoidNoArgFn func_ov010_0211e234_inline1() {
     return &SlotPlayer::SetupExitPipeUp;
 }
 
-static inline Unk02020608Fn0 func_ov010_0211dcdc_inline1() {
+static inline SlotPlayerVoidNoArgFn func_ov010_0211dcdc_inline1() {
     return &SlotPlayer::SetupExitPipeDown;
 }
 
-static inline Unk02020608Fn0 func_ov010_0211d7a4_inline1() {
+static inline SlotPlayerVoidNoArgFn func_ov010_0211d7a4_inline1() {
     return &SlotPlayer::SetupExitPipeLeft;
 }
 
-static inline Unk02020608Fn0 func_ov010_0211d1ac_inline1() {
+static inline SlotPlayerVoidNoArgFn func_ov010_0211d1ac_inline1() {
     return &SlotPlayer::SetupExitPipeRight;
 }
 
-static inline Unk02020608Fn0 func_ov010_0211c5d4_inline() {
+static inline SlotPlayerVoidNoArgFn func_ov010_0211c5d4_inline() {
     return &SlotPlayer::StopAndPlaceBehindLayer;
 }
 
@@ -689,15 +689,15 @@ static inline Unk02020608Fn1 func_ov010_0210efdc_inline10() {
     return &SlotPlayer::AdvanceSlip;
 }
 
-static inline Unk02020608Fn0 func_ov010_0211c8b8_inline() {
+static inline SlotPlayerVoidNoArgFn func_ov010_0211c8b8_inline() {
     return &SlotPlayer::SetupExitSecondDoor;
 }
 
-static inline Unk02020608Fn0 func_ov010_0211e234_inline2() {
+static inline SlotPlayerVoidNoArgFn func_ov010_0211e234_inline2() {
     return &SlotPlayer::SetupExitPipeUp;
 }
 
-static inline Unk02020608Fn0 func_ov010_0211dcdc_inline2() {
+static inline SlotPlayerVoidNoArgFn func_ov010_0211dcdc_inline2() {
     return &SlotPlayer::SetupExitPipeDown;
 }
 
@@ -705,15 +705,15 @@ static inline Unk02020608Fn1 func_ov010_02115aac_inline66() {
     return &SlotPlayer::AdvanceGroundMove;
 }
 
-static inline Unk02020608Fn0 func_ov010_0211d1ac_inline2() {
+static inline SlotPlayerVoidNoArgFn func_ov010_0211d1ac_inline2() {
     return &SlotPlayer::SetupExitPipeRight;
 }
 
-static inline Unk02020608Fn0 func_ov010_0211c398_inline() {
+static inline SlotPlayerVoidNoArgFn func_ov010_0211c398_inline() {
     return &SlotPlayer::SetupEntranceRise;
 }
 
-static inline Unk02020608Fn0 func_ov010_0211c2e8_inline() {
+static inline SlotPlayerVoidNoArgFn func_ov010_0211c2e8_inline() {
     return &SlotPlayer::SetupPeaPlantEntrance;
 }
 
@@ -745,7 +745,7 @@ static inline Unk02020608Fn1 func_ov010_02111888_inline8() {
     return &SlotPlayer::AdvanceSquat;
 }
 
-static inline Unk02020608Fn0 func_ov010_02106b54_inline1() {
+static inline SlotPlayerVoidNoArgFn func_ov010_02106b54_inline1() {
     return &SlotPlayer::AdvanceTargetSpeedScaledByInput;
 }
 
@@ -765,7 +765,7 @@ static inline Unk02020608Fn1 func_ov010_0210dd94_inline10() {
     return &SlotPlayer::AdvanceSwim;
 }
 
-static inline Unk02020608Fn0 func_ov010_02106b54_inline2() {
+static inline SlotPlayerVoidNoArgFn func_ov010_02106b54_inline2() {
     return &SlotPlayer::AdvanceTargetSpeedScaledByInput;
 }
 
@@ -789,7 +789,7 @@ static inline Unk02020608Fn1 func_ov010_02115aac_inline30() {
     return &SlotPlayer::AdvanceGroundMove;
 }
 
-static inline Unk02020608Fn0 func_ov010_02106c04_inline1() {
+static inline SlotPlayerVoidNoArgFn func_ov010_02106c04_inline1() {
     return &SlotPlayer::AdvanceTargetSpeedFromInput;
 }
 
@@ -881,11 +881,11 @@ static inline Unk02020608Fn1 func_ov010_021135b8_inline5() {
     return &SlotPlayer::AdvanceFall;
 }
 
-static inline Unk02020608Fn0 func_ov010_020fddac_inline1() {
+static inline SlotPlayerVoidNoArgFn func_ov010_020fddac_inline1() {
     return &SlotPlayer::CreateTrackedEmittersByPower;
 }
 
-static inline Unk02020608Fn0 func_ov010_020fddac_inline2() {
+static inline SlotPlayerVoidNoArgFn func_ov010_020fddac_inline2() {
     return &SlotPlayer::CreateTrackedEmittersByPower;
 }
 
@@ -893,7 +893,7 @@ static inline Unk02020608Fn1 func_ov010_021135b8_inline6() {
     return &SlotPlayer::AdvanceFall;
 }
 
-static inline Unk02020608Fn0 func_ov010_02106a84_inline() {
+static inline SlotPlayerVoidNoArgFn func_ov010_02106a84_inline() {
     return &SlotPlayer::ClearTargetSpeed;
 }
 
@@ -1014,7 +1014,7 @@ static inline Unk02020608Fn1 func_ov010_0210ceec_inline3() {
     return &SlotPlayer::AdvancePush;
 }
 
-static inline Unk02020608Fn0 func_ov010_02106a90_inline1() {
+static inline SlotPlayerVoidNoArgFn func_ov010_02106a90_inline1() {
     return &SlotPlayer::UpdateTargetSpeedInAir;
 }
 
@@ -1297,7 +1297,7 @@ static inline Unk02020608Fn1 func_ov010_021135b8_inline21() {
     return &SlotPlayer::AdvanceFall;
 }
 
-static inline Unk02020608Fn0 func_ov010_0211efb0_inline3() {
+static inline SlotPlayerVoidNoArgFn func_ov010_0211efb0_inline3() {
     return &SlotPlayer::StartDefaultActionAtDepthZero;
 }
 
@@ -1311,7 +1311,7 @@ const s32 data_ov010_02122904[8] = {
 static inline Unk02020608Fn1 func_ov010_02115aac_inline40() {
     return &SlotPlayer::AdvanceGroundMove;
 }
-static inline Unk02020608Fn0 func_ov010_0211f5f0_inline() {
+static inline SlotPlayerVoidNoArgFn func_ov010_0211f5f0_inline() {
     return &SlotPlayer::StartExitPipeUpShort;
 }
 
@@ -1320,7 +1320,7 @@ const Unk02122710 data_ov010_02122bc8[8] = {
     {0x8a000, -0x4b000, 0x10}, {0x8a000, -0x1e000, 0x10}, {0x64000, -0x37000, 0x10}, {0xd8000, -0x21000, 0xc},
 };
 
-static inline Unk02020608Fn0 func_ov010_0211f440_inline() {
+static inline SlotPlayerVoidNoArgFn func_ov010_0211f440_inline() {
     return &SlotPlayer::StartExitSecondDoor;
 }
 
@@ -1617,7 +1617,7 @@ static inline Unk02020608Fn1 func_ov010_0210b5ec_inline2() {
 
 PlaneVector data_ov010_0212afa8(0x6000, 0x6000);
 
-static inline Unk02020608Fn0 func_ov010_0211f3f8_inline() {
+static inline SlotPlayerVoidNoArgFn func_ov010_0211f3f8_inline() {
     return &SlotPlayer::StartEntranceBehindLayer;
 }
 
@@ -1921,10 +1921,10 @@ void SlotPlayer::StartAnm(s32 animationIndex, s32 blendFlag, s32 startFrameKind,
     }
     NNSG3dResFileHeader *file = FindSlotFileData(fileId);
     if (file != NULL) {
-        void *entry = func_0205a70c(file, entryIndex);
+        void *entry = GetFileEntryByIndex(file, entryIndex);
         if (entry != NULL) {
-            mCharacterModel.StartBodyAnimation((Unk02018e74A *) entry, blendFrames, row->mClampBits, mAnimationSpeed,
-                                               startFrame);
+            mCharacterModel.StartBodyAnimation((AnimationResource *) entry, blendFrames, row->mClampBits,
+                                               mAnimationSpeed, startFrame);
         }
     }
     StartTexturePatternAnimation(row->mTexturePatternIndex);
@@ -1961,11 +1961,11 @@ void SlotPlayer::StartSecondAnimation(s32 tableIndex) {
     if (file == NULL) {
         return;
     }
-    void *entry = func_0205a70c(file, row->mEntryIndex);
+    void *entry = GetFileEntryByIndex(file, row->mEntryIndex);
     if (entry == NULL) {
         return;
     }
-    mCharacterModel.StartOverlayAnimation((Unk02018e74A *) entry, row->mClampBits, 0, 0);
+    mCharacterModel.StartOverlayAnimation((AnimationResource *) entry, row->mClampBits, 0, 0);
 }
 
 void SlotPlayer::AdvanceAnimation() {
@@ -2008,11 +2008,11 @@ void SlotPlayer::StartTexturePatternAnimation(s32 animationIndex) {
     if (file == NULL) {
         return;
     }
-    void *entry = func_0205a70c(file, row->mAnimationIndex);
+    void *entry = GetFileEntryByIndex(file, row->mAnimationIndex);
     if (entry == NULL) {
         return;
     }
-    mCharacterModel.StartPartAnimation((Unk02018e74A *) entry, row->mCounterFlags, row->mSpeedPerCall,
+    mCharacterModel.StartPartAnimation((AnimationResource *) entry, row->mCounterFlags, row->mSpeedPerCall,
                                        row->mStartFrame);
 }
 
@@ -5635,7 +5635,7 @@ static inline Unk02020608Fn1 func_ov010_021135b8_inline22() {
     return &SlotPlayer::AdvanceFall;
 }
 
-static inline Unk02020608Fn0 func_ov010_0211efb0_inline6() {
+static inline SlotPlayerVoidNoArgFn func_ov010_0211efb0_inline6() {
     return &SlotPlayer::StartDefaultActionAtDepthZero;
 }
 
@@ -5656,7 +5656,7 @@ static inline Unk02020608Fn1 func_ov010_02115aac_inline1() {
 }
 
 void SlotPlayer::StartActionByEntranceType(u8 entranceType) {
-    static Unk02020608Fn0 startFuncs[22] = {
+    static SlotPlayerVoidNoArgFn startFuncs[22] = {
         func_ov010_0211efb0_inline1(), func_ov010_0211efb0_inline2(), func_ov010_0211f4d0_inline1(),
         func_ov010_0211f710_inline(),  func_ov010_0211f6c8_inline(),  func_ov010_0211f680_inline(),
         func_ov010_0211f638_inline(),  func_ov010_0211ef3c_inline(),  func_ov010_0211efb0_inline3(),
@@ -5693,7 +5693,7 @@ void SlotPlayer::SetupByEntranceType(u8 entranceType) {
     mAmbientColor.mTargetChannels[0] = -1;
     mAmbientColor.mTargetChannels[1] = -1;
     mAmbientColor.mTargetChannels[2] = -1;
-    static Unk02020608Fn0 setupFuncs[22] = {
+    static SlotPlayerVoidNoArgFn setupFuncs[22] = {
         0,
         0,
         func_ov010_0211c8f4_inline(),
@@ -13104,7 +13104,7 @@ void SlotPlayer::AddPosX(s32 a) {
 BOOL SlotPlayer::ClampPosXToBounds() {
     s32 slotIndex = mOwnerSlot;
     if ((u8) (data_0208b168[0]->mBits & 0x20) == 0) {
-        s32 leftBound = data_ov000_020cae60[slotIndex][0];
+        s32 leftBound = gSlotRectLeftRightFixed[slotIndex][0];
         s32 horizontalPosition = mPos.x;
         if (horizontalPosition <= leftBound) {
             mPos.x = leftBound;
@@ -13118,7 +13118,7 @@ BOOL SlotPlayer::ClampPosXToBounds() {
                 return 1;
             }
         } else {
-            s32 rightBound = data_ov000_020cae60[slotIndex][1] - 0x1000;
+            s32 rightBound = gSlotRectLeftRightFixed[slotIndex][1] - 0x1000;
             if (horizontalPosition >= rightBound) {
                 mPos.x = rightBound;
                 mSurfaceFlags |= SLOT_PLAYER_STATE_SURFACE_FLAG_RIGHT_BOUND;
@@ -16793,7 +16793,7 @@ void SlotPlayer::UpdateFacingAndAdvanceCurrentFunc(s32 funcArgument) {
     (this->*mCurrentFunc)(funcArgument);
 }
 
-void SlotPlayer::SetTargetSpeedFunc(Unk02020608Fn0 targetSpeedFunc) {
+void SlotPlayer::SetTargetSpeedFunc(SlotPlayerVoidNoArgFn targetSpeedFunc) {
     if (mTargetSpeedFunc != targetSpeedFunc) {
         mTargetSpeedFunc = targetSpeedFunc;
     }
@@ -16810,7 +16810,7 @@ void SlotPlayer::AdvanceTargetSpeedFunc() {
     (this->*mTargetSpeedFunc)();
 }
 
-void SlotPlayer::SetAfterMoveFunc(Unk02020608Fn0 afterMoveFunc) {
+void SlotPlayer::SetAfterMoveFunc(SlotPlayerVoidNoArgFn afterMoveFunc) {
     if (mAfterMoveFunc != afterMoveFunc) {
         mAfterMoveFunc = afterMoveFunc;
     }
@@ -16878,7 +16878,7 @@ void SlotPlayer::RefreshPosZFromRotationAngle() {
 
 void SlotPlayer::ResetState() {
     SetDeathStarted(mOwnerSlot, 0);
-    Unk02020608Fn0 nullFunc = 0;
+    SlotPlayerVoidNoArgFn nullFunc = 0;
     mTargetSpeedFunc = nullFunc;
     mAfterMoveFunc = nullFunc;
     mJumpKeyHistoryIndex = 0;

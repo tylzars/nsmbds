@@ -44,7 +44,7 @@ BOOL LoadGoremFiles() {
     return TRUE;
 }
 
-BOOL Gorem::SetCurrentFunc(Unk02178464Fn *newFuncEntry) {
+BOOL Gorem::SetCurrentFunc(GoremFn *newFuncEntry) {
     if (mCurrentFuncEntry != newFuncEntry) {
         if (mCurrentFuncEntry != 0) {
             mCurrentFuncStep = -1;
@@ -112,7 +112,7 @@ void Gorem::ResolveEnemyContact(Collider *a, ReactiveObject *b) {
     s32 v2 = mCollider.mHalfOverlapColumns[4];
     u8 v1 = mFacing;
     if ((v1 == 1 && v2 > 0) || (v1 == 0 && v2 < 0)) {
-        Unk02178464Fn *v3 = mCurrentFuncEntry;
+        GoremFn *v3 = mCurrentFuncEntry;
         BOOL e = v3 == &gStrideFuncEntry;
         if (e) {
             SetCurrentFunc(&gRotateToZeroFuncEntry);
@@ -205,7 +205,7 @@ void RequestRemoveHeadOnContact(Gorem *a, SlotPlayer *b) {
             a->mRemoveHeadRequest = 1;
         }
         a->mOwnerSlot = b->mOwnerSlot;
-        Unk02178464Fn *v3 = a->mCurrentFuncEntry;
+        GoremFn *v3 = a->mCurrentFuncEntry;
         BOOL e = v3 == &gLeapFuncEntry;
         if (e) {
             a->mVelocity.y = -0x2000;
@@ -262,7 +262,7 @@ void Gorem::RemoveHeadOnRequest() {
     headHeight = mPos.y;
     headHeight += headOffset;
     AddBreakTransientAndScore(mPos.x - 0x8000, headHeight, 2, 1, 0, mOwnerSlot, 0);
-    Unk02178464Fn *entryBefore = mCurrentFuncEntry;
+    GoremFn *entryBefore = mCurrentFuncEntry;
     BOOL isNearEntry = entryBefore == &gWhilePlayerNearFuncEntry;
     if (!isNearEntry) {
         BOOL isCrouchEntry = entryBefore == &gCrouchThenLeapFuncEntry;
@@ -279,7 +279,7 @@ void Gorem::RemoveHeadOnRequest() {
         mUnk_5a4.mCarryByMovement = 1;
         mUnk_5a4.AddToList();
     }
-    Unk02178464Fn *entryAfter = mCurrentFuncEntry;
+    GoremFn *entryAfter = mCurrentFuncEntry;
     BOOL isFirstEntry = entryAfter == &gUntilPlayerNearFuncEntry;
     if (isFirstEntry) {
         RefreshHeadBoundsFixed();
@@ -392,7 +392,7 @@ BOOL Gorem::TryBoostOnContact(s32 applyBoost) {
     if ((mMainTileContact.mContactFlags & TILE_CONTACT_TOP_MASK) != 0) {
         if ((s32) data_02088b94[2] > 0) {
             if (applyBoost != 0) {
-                Unk02178464Fn *entry = mCurrentFuncEntry;
+                GoremFn *entry = mCurrentFuncEntry;
                 BOOL isFirstEntry = entry == &gUntilPlayerNearFuncEntry;
                 if (isFirstEntry && mPlayerContactTimer == 0) {
                     mVelocity.y = 0x4000;
@@ -528,14 +528,14 @@ BOOL Gorem::AdvanceWhilePlayerNear() {
             mVelocity.x = 0;
         }
         if (IsPlayerNear(0x50000, 0x60000) == 0) {
-            Unk02178464Fn *entryForReturn = mCurrentFuncEntry;
+            GoremFn *entryForReturn = mCurrentFuncEntry;
             BOOL isNearEntry = entryForReturn == &gWhilePlayerNearFuncEntry;
             if (isNearEntry) {
                 SetCurrentFunc(&gUntilPlayerNearFuncEntry);
             }
         }
         if (mPlayerContactTimer != 0) {
-            Unk02178464Fn *entryForContact = mCurrentFuncEntry;
+            GoremFn *entryForContact = mCurrentFuncEntry;
             BOOL isNearEntrySecond = entryForContact == &gWhilePlayerNearFuncEntry;
             if (isNearEntrySecond) {
                 SetCurrentFunc(&gCrouchThenLeapFuncEntry);
@@ -731,13 +731,13 @@ BOOL Gorem::AdvanceStride() {
                 SetCurrentFunc(&gRotateToZeroFuncEntry);
             }
             if (blocked != 0) {
-                Unk02178464Fn *entryForWall = mCurrentFuncEntry;
+                GoremFn *entryForWall = mCurrentFuncEntry;
                 BOOL isStrideEntry = entryForWall == &gStrideFuncEntry;
                 if (isStrideEntry) {
                     SetCurrentFunc(&gRotateToZeroFuncEntry);
                 }
             } else if (mStrideTimer == 0) {
-                Unk02178464Fn *entryForTimer = mCurrentFuncEntry;
+                GoremFn *entryForTimer = mCurrentFuncEntry;
                 BOOL isStrideEntrySecond = entryForTimer == &gStrideFuncEntry;
                 if (isStrideEntrySecond) {
                     SetCurrentFunc(&gHoldThenMatchFacingFuncEntry);
@@ -832,7 +832,7 @@ BOOL Gorem::AdvanceReverseAnimation() {
             CreateLandingEmitterIfAirborne();
         }
         if (mModel.mFrameIndexCounter.IsAtEnd() != 0 && (mMainTileContact.mContactFlags & TILE_CONTACT_TOP_MASK) != 0) {
-            Unk02178464Fn *entry = mCurrentFuncEntry;
+            GoremFn *entry = mCurrentFuncEntry;
             BOOL isReverseEntry = entry == &gReverseAnimationFuncEntry;
             if (isReverseEntry) {
                 SetCurrentFunc(&gUntilPlayerNearFuncEntry);
@@ -1007,7 +1007,7 @@ BOOL Gorem::AdvanceNormalState() {
     if (mPlayerContactTimer != 0) {
         mPlayerContactTimer--;
     }
-    Unk02178464Fn *v1 = mCurrentFuncEntry;
+    GoremFn *v1 = mCurrentFuncEntry;
     BOOL e1 = v1 == &gLeapFuncEntry;
     if (!e1) {
         BOOL e2 = v1 == &gWhilePlayerNearFuncEntry;
@@ -1073,48 +1073,48 @@ void Gorem::RefreshNodePositionsAfterDraw() {
     }
 }
 
-static inline Unk02178464Fn func_ov069_02177110_inline();
-static inline Unk02178464Fn func_ov069_02176f84_inline();
-static inline Unk02178464Fn func_ov069_02176d0c_inline();
-static inline Unk02178464Fn func_ov069_02176bd0_inline();
-static inline Unk02178464Fn func_ov069_02176ad4_inline();
-static inline Unk02178464Fn func_ov069_021769ac_inline();
-static inline Unk02178464Fn func_ov069_021767b0_inline();
-static inline Unk02178464Fn func_ov069_021766cc_inline();
-static inline Unk02178464Fn func_ov069_02176618_inline();
-static inline Unk02178464Fn func_ov069_02176424_inline();
-static inline Unk02178464Fn func_ov069_021762c8_inline();
+static inline GoremFn func_ov069_02177110_inline();
+static inline GoremFn func_ov069_02176f84_inline();
+static inline GoremFn func_ov069_02176d0c_inline();
+static inline GoremFn func_ov069_02176bd0_inline();
+static inline GoremFn func_ov069_02176ad4_inline();
+static inline GoremFn func_ov069_021769ac_inline();
+static inline GoremFn func_ov069_021767b0_inline();
+static inline GoremFn func_ov069_021766cc_inline();
+static inline GoremFn func_ov069_02176618_inline();
+static inline GoremFn func_ov069_02176424_inline();
+static inline GoremFn func_ov069_021762c8_inline();
 
-Unk02178464Fn gUntilPlayerNearFuncEntry = func_ov069_02177110_inline();
+GoremFn gUntilPlayerNearFuncEntry = func_ov069_02177110_inline();
 const s32 data_ov069_0217821c[5] = {0x3000, 0x14000, 0x24000, 0x34000, 0x44000};
 const s32 gStrideSpeedX[2] = {0x1000, -0x1000};
-Unk02178464Fn gWhilePlayerNearFuncEntry = func_ov069_02176f84_inline();
-Unk02178464Fn gCrouchThenLeapFuncEntry = func_ov069_02176d0c_inline();
-Unk02178464Fn gLeapFuncEntry = func_ov069_02176bd0_inline();
-Unk02178464Fn gLandAnimationFuncEntry = func_ov069_02176ad4_inline();
-Unk02178464Fn gHoldThenMatchFacingFuncEntry = func_ov069_021769ac_inline();
-Unk02178464Fn gStrideFuncEntry = func_ov069_021767b0_inline();
-Unk02178464Fn gFlipFacingAndRotateFuncEntry = func_ov069_021766cc_inline();
-Unk02178464Fn gRotateToZeroFuncEntry = func_ov069_02176618_inline();
-Unk02178464Fn gReverseAnimationFuncEntry = func_ov069_02176424_inline();
-Unk02178464Fn gHoldAfterHeadRemovedFuncEntry = func_ov069_021762c8_inline();
-static inline Unk02178464Fn func_ov069_021769ac_inline() {
+GoremFn gWhilePlayerNearFuncEntry = func_ov069_02176f84_inline();
+GoremFn gCrouchThenLeapFuncEntry = func_ov069_02176d0c_inline();
+GoremFn gLeapFuncEntry = func_ov069_02176bd0_inline();
+GoremFn gLandAnimationFuncEntry = func_ov069_02176ad4_inline();
+GoremFn gHoldThenMatchFacingFuncEntry = func_ov069_021769ac_inline();
+GoremFn gStrideFuncEntry = func_ov069_021767b0_inline();
+GoremFn gFlipFacingAndRotateFuncEntry = func_ov069_021766cc_inline();
+GoremFn gRotateToZeroFuncEntry = func_ov069_02176618_inline();
+GoremFn gReverseAnimationFuncEntry = func_ov069_02176424_inline();
+GoremFn gHoldAfterHeadRemovedFuncEntry = func_ov069_021762c8_inline();
+static inline GoremFn func_ov069_021769ac_inline() {
     return &Gorem::AdvanceHoldThenMatchFacing;
 }
 
-static inline Unk02178464Fn func_ov069_021767b0_inline() {
+static inline GoremFn func_ov069_021767b0_inline() {
     return &Gorem::AdvanceStride;
 }
 
-static inline Unk02178464Fn func_ov069_021766cc_inline() {
+static inline GoremFn func_ov069_021766cc_inline() {
     return &Gorem::AdvanceFlipFacingAndRotate;
 }
 
-static inline Unk02178464Fn func_ov069_02176618_inline() {
+static inline GoremFn func_ov069_02176618_inline() {
     return &Gorem::AdvanceRotateToZero;
 }
 
-static inline Unk02178464Fn func_ov069_02176ad4_inline() {
+static inline GoremFn func_ov069_02176ad4_inline() {
     return &Gorem::AdvanceLandAnimation;
 }
 
@@ -1125,27 +1125,27 @@ const ColliderParams data_ov069_02178230 = {0, 0, 0, 0, 4, 0, 0x93, 0xfffe, 0, R
 const s32 gDropKindByIndex[5] = {0, 0, 1, 3, 0};
 const s32 data_ov069_02178208[5] = {0x6000, 0x14000, 0x24000, 0x34000, 0x44000};
 const s32 gLeapSpeedX[2] = {0x1200, -0x1200};
-static inline Unk02178464Fn func_ov069_02176424_inline() {
+static inline GoremFn func_ov069_02176424_inline() {
     return &Gorem::AdvanceReverseAnimation;
 }
 
-static inline Unk02178464Fn func_ov069_021762c8_inline() {
+static inline GoremFn func_ov069_021762c8_inline() {
     return &Gorem::AdvanceHoldAfterHeadRemoved;
 }
 
-static inline Unk02178464Fn func_ov069_02177110_inline() {
+static inline GoremFn func_ov069_02177110_inline() {
     return &Gorem::AdvanceUntilPlayerNear;
 }
 
-static inline Unk02178464Fn func_ov069_02176f84_inline() {
+static inline GoremFn func_ov069_02176f84_inline() {
     return &Gorem::AdvanceWhilePlayerNear;
 }
 
-static inline Unk02178464Fn func_ov069_02176d0c_inline() {
+static inline GoremFn func_ov069_02176d0c_inline() {
     return &Gorem::AdvanceCrouchThenLeap;
 }
 
-static inline Unk02178464Fn func_ov069_02176bd0_inline() {
+static inline GoremFn func_ov069_02176bd0_inline() {
     return &Gorem::AdvanceLeap;
 }
 

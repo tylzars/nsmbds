@@ -1254,7 +1254,7 @@ void LaneBridgeScene::StampLinePoint(s32 column, s32 row, s32 color, s32 size) {
         return;
     }
     if (mIsWritingInk == 1) {
-        UnkStruct_02099be0::StampLinePoint(column, row, color, 4);
+        Scene::StampLinePoint(column, row, color, 4);
         if (column < 0 || column >= 256 || row < -192 || row >= 152) {
             return;
         }
@@ -1262,18 +1262,18 @@ void LaneBridgeScene::StampLinePoint(s32 column, s32 row, s32 color, s32 size) {
         return;
     }
     if (mHasBridgeSecond == 1) {
-        UnkStruct_02099be0::StampLinePoint(column, row, color, 2);
+        Scene::StampLinePoint(column, row, color, 2);
         return;
     }
     s32 g = row + 192;
     if (mIsDrawingLayout != 0) {
-        UnkStruct_02099be0::StampLinePoint(column, row, color, 4);
+        Scene::StampLinePoint(column, row, color, 4);
         if (column >= 0 && column < 256 && g >= 0 && g < 344) {
             mInkMap[column][g] = mInkId;
         }
     } else {
         if (column < 0 || column >= 256 || g < 0 || g >= 344) {
-            UnkStruct_02099be0::StampLinePoint(column, row, color, 4);
+            Scene::StampLinePoint(column, row, color, 4);
             return;
         }
         if (column == 32 || column == 96 || column == 160 || column == 224) {
@@ -1298,7 +1298,7 @@ void LaneBridgeScene::StampLinePoint(s32 column, s32 row, s32 color, s32 size) {
             return;
         }
         if (mHasBridgeFirst == 0) {
-            UnkStruct_02099be0::StampLinePoint(column, row, color, 2);
+            Scene::StampLinePoint(column, row, color, 2);
             return;
         }
         u8 h = mStrokeMap[column][g];
@@ -1309,7 +1309,7 @@ void LaneBridgeScene::StampLinePoint(s32 column, s32 row, s32 color, s32 size) {
             return;
         }
     }
-    UnkStruct_02099be0::StampLinePoint(column, row, color, 2);
+    Scene::StampLinePoint(column, row, color, 2);
     mStrokeMap[column][g] = mInkId;
 }
 

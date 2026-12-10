@@ -14,7 +14,7 @@ class TileMapView;
 
 class SandWorm;
 
-typedef BOOL (SandWorm::*Unk02133a9cFn)();
+typedef BOOL (SandWorm::*SandWormFn)();
 
 struct Unk02133a9cA {
     /* 00 */ s32 mUnk_00;
@@ -46,7 +46,7 @@ public:
     void RemovePartColliders();
     void UpdateFlash();
     void AdvanceCurrentFuncOrDefault();
-    BOOL SetCurrentFunc(Unk02133a9cFn *a);
+    BOOL SetCurrentFunc(SandWormFn *a);
     BOOL AdvanceThrowPlayerAway();
     BOOL AdvanceCarryPlayerDown();
     BOOL AdvanceFallToHidden();
@@ -98,7 +98,7 @@ public:
     /* 8dc */ Vector mFourthPartPos;
     /* 8ec */ Vector mAimNodePos;
     /* 8fc */ Vector mShotNodePos;
-    /* 90c */ Unk02133a9cFn *mCurrentFuncEntry;
+    /* 90c */ SandWormFn *mCurrentFuncEntry;
     /* 910 */ s32 mLastShotFrame;
     /* 914 */ s32 mRiseLimitPosY;
     /* 918 */ s32 mUnk_918;
@@ -160,16 +160,16 @@ void StartShakeOnMatchingSlots(s32 a, u8 b);
 void AddModelProjectileWithRotation(s32 a, Vector *b, s32 c, s32 d, Vector *e, s32 f);
 
 extern const ColliderParams data_ov016_0213378c;
-extern Unk02133a9cFn data_ov016_02133be0;
-extern Unk02133a9cFn data_ov016_02133be8;
-extern Unk02133a9cFn data_ov016_02133bf0;
-extern Unk02133a9cFn data_ov016_02133c00;
-extern Unk02133a9cFn data_ov016_02133c20;
-extern Unk02133a9cFn data_ov016_02133c28;
-extern Unk02133a9cFn data_ov016_02133c30;
-extern Unk02133a9cFn data_ov016_02133c38;
-extern Unk02133a9cFn data_ov016_02133c40;
-extern Unk02133a9cFn data_ov016_02133bc8;
-extern Unk02133a9cFn data_ov016_02133bd0;
-extern Unk02133a9cFn data_ov016_02133bf8;
-extern Unk02133a9cFn data_ov016_02133c18;
+extern SandWormFn data_ov016_02133be0;
+extern SandWormFn data_ov016_02133be8;
+extern SandWormFn data_ov016_02133bf0;
+extern SandWormFn data_ov016_02133c00;
+extern SandWormFn data_ov016_02133c20;
+extern SandWormFn data_ov016_02133c28;
+extern SandWormFn data_ov016_02133c30;
+extern SandWormFn data_ov016_02133c38;
+extern SandWormFn data_ov016_02133c40;
+extern SandWormFn data_ov016_02133bc8;
+extern SandWormFn data_ov016_02133bd0;
+extern SandWormFn data_ov016_02133bf8;
+extern SandWormFn data_ov016_02133c18;

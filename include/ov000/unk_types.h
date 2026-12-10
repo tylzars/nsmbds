@@ -157,7 +157,7 @@ extern u8 gScrollProgress;
 
 extern u8 *gSecondPaletteTable;
 
-extern u8 *data_ov000_020cad10;
+extern u8 *gBg2CharSourceBlock;
 
 extern u32 *data_ov000_020cad28;
 
@@ -220,7 +220,7 @@ struct Unk020b16a0B {
 extern Unk020b16a0B gHorizontalScrolls[2];
 extern Unk020b16a0B gVerticalScrolls[2];
 extern Vector data_ov000_020caeb8[2];
-extern Vector data_ov000_020caed8[2];
+extern Vector gSlotViewVelocity[2];
 
 class CameraProcess : public EndOnFailedCreateProcess {
 public:

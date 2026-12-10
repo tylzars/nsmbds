@@ -42,44 +42,44 @@
 #include "main/code_0200a3d0.h"
 #include "ov000/code_020a12dc.h"
 
-static inline Unk0215ae64Fn GetUntilParticipantsReadyFunc() {
+static inline SettingsScreenFn GetUntilParticipantsReadyFunc() {
     return &SettingsScreen::AdvanceUntilParticipantsReady;
 }
-static inline Unk0215ae64Fn GetResetBgScreensAndStateFunc() {
+static inline SettingsScreenFn GetResetBgScreensAndStateFunc() {
     return &SettingsScreen::ResetBgScreensAndState;
 }
 
 s32 data_ov052_0215b6a0[2] = {0x10, 0x11};
 
-static inline Unk0215ae64Fn func_ov052_0215b6a8_inline() {
+static inline SettingsScreenFn func_ov052_0215b6a8_inline() {
     return &SettingsScreen::func_ov052_02153d38;
 }
 
-static inline Unk0215ae64Fn GetUntilTransitionDoneFunc() {
+static inline SettingsScreenFn GetUntilTransitionDoneFunc() {
     return &SettingsScreen::AdvanceUntilTransitionDone;
 }
 
-static inline Unk0215ae64Fn GetHoldThenManualOrRandomEntryFunc() {
+static inline SettingsScreenFn GetHoldThenManualOrRandomEntryFunc() {
     return &SettingsScreen::AdvanceHoldThenManualOrRandomEntry;
 }
 
-static inline Unk0215ae64Fn func_ov052_0215b6f8_inline() {
+static inline SettingsScreenFn func_ov052_0215b6f8_inline() {
     return &SettingsScreen::func_ov052_02153b38;
 }
 
-static inline Unk0215ae64Fn func_ov052_0215b6b8_inline() {
+static inline SettingsScreenFn func_ov052_0215b6b8_inline() {
     return &SettingsScreen::func_ov052_02154244;
 }
 
-static inline Unk0215ae64Fn GetEaseOffsetAndRestoreSubBg1Func() {
+static inline SettingsScreenFn GetEaseOffsetAndRestoreSubBg1Func() {
     return &SettingsScreen::AdvanceEaseOffsetAndRestoreSubBg1;
 }
 
-static inline Unk0215ae64Fn GetRowLevelsAndSelectedRowFunc() {
+static inline SettingsScreenFn GetRowLevelsAndSelectedRowFunc() {
     return &SettingsScreen::AdvanceRowLevelsAndSelectedRow;
 }
 
-static inline Unk0215ae64Fn GetEnterRowsStateFunc() {
+static inline SettingsScreenFn GetEnterRowsStateFunc() {
     return &SettingsScreen::EnterRowsState;
 }
 
@@ -95,63 +95,63 @@ u8 data_ov052_0215c884;
 u8 gLivesLevel;
 u8 gManualSelection;
 u8 gWinsBySlot[2];
-static inline Unk0215ae64Fn GetStartGameWithLivesFunc() {
+static inline SettingsScreenFn GetStartGameWithLivesFunc() {
     return &SettingsScreen::StartGameWithLives;
 }
-static inline Unk0215ae64Fn func_ov052_0215b740_inline() {
+static inline SettingsScreenFn func_ov052_0215b740_inline() {
     return &SettingsScreen::AdvanceUntilTransitionDone;
 }
 
-static inline Unk0215ae64Fn func_ov052_0215b678_inline() {
+static inline SettingsScreenFn func_ov052_0215b678_inline() {
     return &SettingsScreen::func_ov052_02153d20;
 }
 
-static inline Unk0215ae64Fn GetEaseOffsetThenResetFunc() {
+static inline SettingsScreenFn GetEaseOffsetThenResetFunc() {
     return &SettingsScreen::AdvanceEaseOffsetThenReset;
 }
 
 void *data_ov052_0215b728[2] = {data_ov052_0215b964, data_ov052_0215b86c};
 
-static inline Unk0215ae64Fn func_ov052_0215b668_inline() {
+static inline SettingsScreenFn func_ov052_0215b668_inline() {
     return &SettingsScreen::func_ov052_02153ac4;
 }
 
-static inline Unk0215ae64Fn GetSlideOutToRowsFunc() {
+static inline SettingsScreenFn GetSlideOutToRowsFunc() {
     return &SettingsScreen::AdvanceSlideOutToRows;
 }
 
-static inline Unk0215ae64Fn GetConfirmShiftAwayFunc() {
+static inline SettingsScreenFn GetConfirmShiftAwayFunc() {
     return &SettingsScreen::AdvanceConfirmShiftAway;
 }
 
-static inline Unk0215ae64Fn GetConfirmShiftBackFunc() {
+static inline SettingsScreenFn GetConfirmShiftBackFunc() {
     return &SettingsScreen::AdvanceConfirmShiftBack;
 }
 
-static inline Unk0215ae64Fn GetEnterEntryInputStateFunc() {
+static inline SettingsScreenFn GetEnterEntryInputStateFunc() {
     return &SettingsScreen::EnterEntryInputState;
 }
 
-static inline Unk0215ae64Fn func_ov052_0215b658_inline() {
+static inline SettingsScreenFn func_ov052_0215b658_inline() {
     return &SettingsScreen::func_ov052_02153d44;
 }
 
-static inline Unk0215ae64Fn GetDrawEntriesAndBackButtonFunc() {
+static inline SettingsScreenFn GetDrawEntriesAndBackButtonFunc() {
     return &SettingsScreen::DrawEntriesAndBackButton;
 }
 
-static inline Unk0215ae64Fn func_ov052_0215b6e8_inline() {
+static inline SettingsScreenFn func_ov052_0215b6e8_inline() {
     return &SettingsScreen::func_ov052_02153d08;
 }
-static inline Unk0215ae64Fn GetDrawRowsAndButtonsWrapperFunc() {
+static inline SettingsScreenFn GetDrawRowsAndButtonsWrapperFunc() {
     return &SettingsScreen::DrawRowsAndButtonsWrapper;
 }
 
-static inline Unk0215ae64Fn GetDrawRowsAndButtonsFunc() {
+static inline SettingsScreenFn GetDrawRowsAndButtonsFunc() {
     return &SettingsScreen::DrawRowsAndButtons;
 }
 
-static inline Unk0215ae64Fn func_ov052_0215b6d0_inline() {
+static inline SettingsScreenFn func_ov052_0215b6d0_inline() {
     return &SettingsScreen::func_ov052_02154220;
 }
 
@@ -159,60 +159,60 @@ void *data_ov052_0215b6b0[2] = {data_ov052_0215bae4, data_ov052_0215ba54};
 
 ProcessKind data_ov052_0215b6c0 = {CreateSettingsScreen, 5, 0xd};
 
-static inline Unk0215ae64Fn func_ov052_0215b6c8_inline() {
+static inline SettingsScreenFn func_ov052_0215b6c8_inline() {
     return &SettingsScreen::func_ov052_02154238;
 }
 
-static inline Unk0215ae64Fn func_ov052_0215b720_inline() {
+static inline SettingsScreenFn func_ov052_0215b720_inline() {
     return &SettingsScreen::func_ov052_02153b04;
 }
 
-static inline Unk0215ae64Fn GetSlideOutToEntriesFunc() {
+static inline SettingsScreenFn GetSlideOutToEntriesFunc() {
     return &SettingsScreen::AdvanceSlideOutToEntries;
 }
 
-static inline Unk0215ae64Fn GetSlideInUntilReadyFunc() {
+static inline SettingsScreenFn GetSlideInUntilReadyFunc() {
     return &SettingsScreen::AdvanceSlideInUntilReady;
 }
 
-static inline Unk0215ae64Fn GetSelectedEntryByInputFunc() {
+static inline SettingsScreenFn GetSelectedEntryByInputFunc() {
     return &SettingsScreen::AdvanceSelectedEntryByInput;
 }
 
-static inline Unk0215ae64Fn GetDrawByManualSelectionFunc() {
+static inline SettingsScreenFn GetDrawByManualSelectionFunc() {
     return &SettingsScreen::DrawByManualSelection;
 }
 
-static inline Unk0215ae64Fn func_ov052_0215b690_inline() {
+static inline SettingsScreenFn func_ov052_0215b690_inline() {
     return &SettingsScreen::func_ov052_02153b04;
 }
 
-static inline Unk0215ae64Fn func_ov052_0215b688_inline() {
+static inline SettingsScreenFn func_ov052_0215b688_inline() {
     return &SettingsScreen::func_ov052_0215422c;
 }
-static inline Unk0215ae64Fn func_ov052_0215b620_inline() {
+static inline SettingsScreenFn func_ov052_0215b620_inline() {
     return &SettingsScreen::func_ov052_02153d2c;
 }
 
-static inline Unk0215ae64Fn GetHoldThenConfirmOrBackFunc() {
+static inline SettingsScreenFn GetHoldThenConfirmOrBackFunc() {
     return &SettingsScreen::AdvanceHoldThenConfirmOrBack;
 }
-static inline Unk0215ae64Fn func_ov052_0215b630_inline() {
+static inline SettingsScreenFn func_ov052_0215b630_inline() {
     return &SettingsScreen::func_ov052_02153cfc;
 }
 
-static inline Unk0215ae64Fn GetSlideInToRowsFunc() {
+static inline SettingsScreenFn GetSlideInToRowsFunc() {
     return &SettingsScreen::AdvanceSlideInToRows;
 }
-static inline Unk0215ae64Fn GetDrawEntriesAndBackButtonWrapperFunc() {
+static inline SettingsScreenFn GetDrawEntriesAndBackButtonWrapperFunc() {
     return &SettingsScreen::DrawEntriesAndBackButtonWrapper;
 }
 
-static inline Unk0215ae64Fn func_ov052_0215b650_inline() {
+static inline SettingsScreenFn func_ov052_0215b650_inline() {
     return &SettingsScreen::func_ov052_02153d50;
 }
 
-static inline Unk0215ae64Fn GetSlideInToEntriesFunc() {
+static inline SettingsScreenFn GetSlideInToEntriesFunc() {
     return &SettingsScreen::AdvanceSlideInToEntries;
 }
 
@@ -409,7 +409,7 @@ void SettingsScreen::AdvanceSlideTowardZero() {
 }
 
 s32 SettingsScreen::AdvanceOnExecute() {
-    static Unk0215ae64Fn data_ov052_0215c8c0[20] = {
+    static SettingsScreenFn data_ov052_0215c8c0[20] = {
         GetSlideInUntilReadyFunc(),       GetUntilParticipantsReadyFunc(),      GetEnterRowsStateFunc(),
         GetRowLevelsAndSelectedRowFunc(), GetHoldThenManualOrRandomEntryFunc(), GetResetBgScreensAndStateFunc(),
         GetSelectedEntryByInputFunc(),    GetHoldThenConfirmOrBackFunc(),       GetUntilTransitionDoneFunc(),
@@ -906,7 +906,7 @@ extern "C" const u16 gEntryOffsetX[6] = {0x14, 0x60, 0xac, 0x38, 0x88, 0x0};
 ReservedByte data_ov052_0215c8ac;
 
 s32 SettingsScreen::DrawObject() {
-    static Unk0215ae64Fn data_ov052_0215c960[20] = {
+    static SettingsScreenFn data_ov052_0215c960[20] = {
         func_ov052_0215b6b8_inline(),
         func_ov052_0215b6c8_inline(),
         func_ov052_0215b6d0_inline(),
@@ -1258,7 +1258,7 @@ void InitMainScreenLoadOverlaysAndFiles(void) {
     RunCallbacksAndSavePaletteState();
     data_02087710 = (Unk02087710 *) data_02087700;
     gTileMapView->LoadFilesAndUploadBgPalettes();
-    SetEmitterResourceFile((Unk02022cb4 *) LoadFileToHeapAndStoreCache(FILE_PARTICLE_SPL_MAIN_VS_SPA));
+    SetEmitterResourceFile((LoadedFile *) LoadFileToHeapAndStoreCache(FILE_PARTICLE_SPL_MAIN_VS_SPA));
     data_ov000_020ca8d4 = func_02009c64(0xc00e0797, 0);
     gMessageFile = func_02009c64(GetMessageFileId(4), 0);
 }

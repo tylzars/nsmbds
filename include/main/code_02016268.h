@@ -23,7 +23,7 @@ struct Unk02016c7c {
     /* 0c */ u8 mInvalid;
 };
 
-struct Unk02016b34 {
+struct TextCommand {
     /* 00 */ s32 mCommandType;
     /* 04 */ s32 mCommandId;
     /* 08 */ s32 mPayloadSize;
@@ -77,7 +77,7 @@ public:
     virtual void ResetForNewText();
     virtual void FinishText();
     virtual void ProcessCharacter(Unk02016c7c *a);
-    virtual void ProcessCommand(Unk02016b34 *a);
+    virtual void ProcessCommand(TextCommand *a);
     void PopReadPtr();
     void PushAndReplaceReadPtr(u8 *a);
     void ResetToReaderState(TextReader *a);
@@ -158,10 +158,10 @@ u32 ReadWordReversed(void *a);
 
 void WriteText(void *destination, void *source, u32 length);
 void WriteOwnerNickname(void *destination);
-u16 ReadPayloadHalfwordWrapper(Unk02016b34 *a);
-void ReadPayloadHalfword(Unk02016b34 *a, u16 *b);
-void ReadCommand(Unk02016b34 *a, u8 *b);
-Unk02016b34 *InitCommand(Unk02016b34 *a, u8 *b);
+u16 ReadPayloadHalfwordWrapper(TextCommand *a);
+void ReadPayloadHalfword(TextCommand *a, u16 *b);
+void ReadCommand(TextCommand *a, u8 *b);
+TextCommand *InitCommand(TextCommand *a, u8 *b);
 u16 ReadHalfwordAt(u8 *a, s32 b);
 u8 ReadByteAt(u8 *a, s32 b);
 void ReadCharacter(Unk02016c7c *a);

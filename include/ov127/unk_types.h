@@ -16,7 +16,7 @@ struct MtxFx44;
 struct NNSG3dResFileHeader;
 struct Quaternion;
 
-class UnkStruct_02099be0;
+class Scene;
 class TouchButton;
 
 typedef struct MicState {
@@ -45,14 +45,14 @@ public:
     virtual s32 TryContinueVBlankWrite();
     virtual s32 UpdateOnVBlank();
 
-    /* 04 */ UnkStruct_02099be0 *mScene;
+    /* 04 */ Scene *mScene;
 };
 extern SceneForwarder gSceneForwarder;
 
-class UnkStruct_02099be0 : public UnkStruct_0203d2d0 {
+class Scene : public UnkStruct_0203d2d0 {
 public:
-    UnkStruct_02099be0();
-    virtual ~UnkStruct_02099be0();
+    Scene();
+    virtual ~Scene();
     virtual void ProcessCreateResult(s32 a);
     virtual void ProcessDeleteResult(s32 a);
     virtual void StampLinePoint(s32 a, s32 b, s32 c, s32 d);
@@ -71,11 +71,11 @@ public:
     void DrawLine(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f);
     void ResetDrawingBg(u8 a, s32 b, s32 c);
 
-// UnkStruct_02099be0.mRoundIndex: zero-based number that the touch button shows plus one; several scenes raise it
-// by one in ResetForStartCode for one start code and set it to 0 for the others; UnkStruct_020ee494 sets it from
+// Scene.mRoundIndex: zero-based number that the touch button shows plus one; several scenes raise it
+// by one in ResetForStartCode for one start code and set it to 0 for the others; RibbonScene sets it from
 // gOffscreenCount / 10.
     /* 64 */ s32 mRoundIndex;
-// UnkStruct_02099be0.mIsFadeClearSkipped: 1 lets the execute gate run before the fade is clear.
+// Scene.mIsFadeClearSkipped: 1 lets the execute gate run before the fade is clear.
     /* 68 */ s32 mIsFadeClearSkipped;
     /* 6c */ u8 mIsMainDrawn;
     /* 6d */ u8 pad_6d[0x3];
@@ -84,7 +84,7 @@ public:
     /* 78 */ s32 mMusicKind;
     /* 7c */ s32 mUnk_7c;
 };
-extern UnkStruct_02099be0 *gActiveScene;
+extern Scene *gActiveScene;
 
 typedef void (TouchButton::*Unk020b7260Fn)();
 
@@ -334,12 +334,12 @@ void func_ov128_020bb608(s32 a, s32 b, s32 c);
 void func_ov130_021232a8(s32 a);
 void *func_ov130_02124a5c(void *a, u32 b);
 void *func_ov130_021249ec(void *a, u32 b);
-Unk0204430c *func_ov130_02124a48(Unk0204430c *a);
-Unk0204430c *func_ov130_021249d8(Unk0204430c *a);
-NNSG3dResFileHeader *func_ov130_02124a00(Unk0204430c *a);
-NNSG3dResFileHeader *func_ov130_021249cc(Unk0204430c *a);
+ReferenceCountedFile *func_ov130_02124a48(ReferenceCountedFile *a);
+ReferenceCountedFile *func_ov130_021249d8(ReferenceCountedFile *a);
+NNSG3dResFileHeader *func_ov130_02124a00(ReferenceCountedFile *a);
+NNSG3dResFileHeader *func_ov130_021249cc(ReferenceCountedFile *a);
 
-class UnkStruct_021249ec : public Unk0204430c {
+class UnkStruct_021249ec : public ReferenceCountedFile {
 public:
     UnkStruct_021249ec(u32 a) {
         func_ov130_021249ec(this, a);

@@ -203,7 +203,7 @@ s32 PickedEntryScreen::TryInitOnCreate() {
             mStartDelayTimer = 2;
         }
     }
-    func_02024ad0(&data_ov130_0213ad08);
+    func_02024ad0(&gWindowFade);
     return 1;
 }
 
@@ -261,7 +261,7 @@ s32 PickedEntryScreen::AdvanceOnExecute() {
         }
         mIsStartReady = TRUE;
     }
-    if (data_ov130_0213ad08.IsFading() != 0 || data_ov130_0213ad08.IsFadeClear() == 0) {
+    if (gWindowFade.IsFading() != 0 || gWindowFade.IsFadeClear() == 0) {
         return 1;
     }
     mBackButton.UpdateItem();
@@ -347,13 +347,13 @@ s32 PickedEntryScreen::AdvanceOnExecute() {
                     data_ov130_0213acb4 = mNumber;
                 }
                 data_ov130_02139600 = mSelectedIndex;
-                func_02024ad0(&data_ov130_0213ad08);
-                data_ov130_0213ad08.func_ov130_02135230(0);
+                func_02024ad0(&gWindowFade);
+                gWindowFade.func_ov130_02135230(0);
                 RequestObjectIfChangedWithValue(gNextObjectId, 0, 0);
                 StartSound(NCS_SE_SYS_DECIDE);
             } else if (mBackButton.TryTakeBackPress(slotIndex) != 0) {
-                func_02024ad0(&data_ov130_0213ad08);
-                data_ov130_0213ad08.func_ov130_02135230(1);
+                func_02024ad0(&gWindowFade);
+                gWindowFade.func_ov130_02135230(1);
                 RequestObjectIfChangedWithValue(0x150, 0, 0);
                 StartSound(NCS_SE_SYS_TITLE_RETBUTTON);
             }
@@ -375,15 +375,15 @@ s32 PickedEntryScreen::AdvanceOnExecute() {
                 mCycle = 0;
             }
             if (mBackButton.TryTakeBackPress(-1) != 0) {
-                func_02024ad0(&data_ov130_0213ad08);
-                data_ov130_0213ad08.func_ov130_02135230(1);
+                func_02024ad0(&gWindowFade);
+                gWindowFade.func_ov130_02135230(1);
                 RequestObjectIfChangedWithValue(0x153, 0, 0);
                 StartSound(NCS_SE_SYS_TITLE_RETBUTTON);
             } else {
                 BOOL isTouchStarted = func_ov130_02133578_inlineB(data_0208b4c4);
                 if (isTouchStarted != 0) {
-                    func_02024ad0(&data_ov130_0213ad08);
-                    data_ov130_0213ad08.func_ov130_02135230(0);
+                    func_02024ad0(&gWindowFade);
+                    gWindowFade.func_ov130_02135230(0);
                     RequestObjectIfChangedWithValue(
                         gPickedPlainEntryCell.mObjectId,
                         (gPickedPlainEntryCell.mTableIndex << 8) | gPickedPlainEntryCell.mObjectArgumentLowByte, 0);

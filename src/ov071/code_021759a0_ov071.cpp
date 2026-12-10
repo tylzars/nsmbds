@@ -669,7 +669,7 @@ s32 BalloonTeresa::TryInitOnCreate() {
         mUsesModel = 0;
     } else {
         mKind = 1;
-        if (data_ov000_020ca2a4.mUnk_00b[0] != 0 || data_ov000_020ca2a4.mUnk_00b[1] != 0) {
+        if (gCreationFlagHandles.mUnk_00b[0] != 0 || gCreationFlagHandles.mUnk_00b[1] != 0) {
             mKind = 2;
         }
         mUsesModel = 1;

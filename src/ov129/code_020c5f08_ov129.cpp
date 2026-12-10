@@ -1223,9 +1223,9 @@ void UnkStruct_020c5f08::StampLinePoint(s32 a, s32 b, s32 c, s32 d) {
     }
     if (mIsWritingInk == 1) {
         if (mIsMirroredByPlayer[gOwnParticipantIndex] == 1) {
-            UnkStruct_02099be0::StampLinePoint(255 - a, -32 - b, c, 4);
+            Scene::StampLinePoint(255 - a, -32 - b, c, 4);
         } else {
-            UnkStruct_02099be0::StampLinePoint(a, b, c, 4);
+            Scene::StampLinePoint(a, b, c, 4);
         }
         if (a < 0 || a >= 256 || b < -184 || b >= 152) {
             return;
@@ -1235,18 +1235,18 @@ void UnkStruct_020c5f08::StampLinePoint(s32 a, s32 b, s32 c, s32 d) {
     }
     if (mHasBridgeSecondByPlayer[mCurrentPlayer] == 1) {
         if (mIsMirroredByPlayer[gOwnParticipantIndex] == 1) {
-            UnkStruct_02099be0::StampLinePoint(255 - a, -32 - b, c, 2);
+            Scene::StampLinePoint(255 - a, -32 - b, c, 2);
         } else {
-            UnkStruct_02099be0::StampLinePoint(a, b, c, 2);
+            Scene::StampLinePoint(a, b, c, 2);
         }
         return;
     }
     s32 mapRow = b + 184;
     if (mIsDrawingLayout != 0) {
         if (mIsMirroredByPlayer[gOwnParticipantIndex] == 1) {
-            UnkStruct_02099be0::StampLinePoint(255 - a, -32 - b, c, 4);
+            Scene::StampLinePoint(255 - a, -32 - b, c, 4);
         } else {
-            UnkStruct_02099be0::StampLinePoint(a, b, c, 4);
+            Scene::StampLinePoint(a, b, c, 4);
         }
         if (a >= 0 && a < 256 && mapRow >= 0 && mapRow < 336) {
             (mInkMap + a * 336)[mapRow] = mInkId;
@@ -1254,9 +1254,9 @@ void UnkStruct_020c5f08::StampLinePoint(s32 a, s32 b, s32 c, s32 d) {
     } else {
         if (a < 0 || a >= 256 || mapRow < 0 || mapRow >= 336) {
             if (mIsMirroredByPlayer[gOwnParticipantIndex] == 1) {
-                UnkStruct_02099be0::StampLinePoint(255 - a, -32 - b, c, 4);
+                Scene::StampLinePoint(255 - a, -32 - b, c, 4);
             } else {
-                UnkStruct_02099be0::StampLinePoint(a, b, c, 4);
+                Scene::StampLinePoint(a, b, c, 4);
             }
             return;
         }
@@ -1283,9 +1283,9 @@ void UnkStruct_020c5f08::StampLinePoint(s32 a, s32 b, s32 c, s32 d) {
         }
         if (mHasBridgeFirstByPlayer[mCurrentPlayer] == 0) {
             if (mIsMirroredByPlayer[gOwnParticipantIndex] == 1) {
-                UnkStruct_02099be0::StampLinePoint(255 - a, -32 - b, c, 2);
+                Scene::StampLinePoint(255 - a, -32 - b, c, 2);
             } else {
-                UnkStruct_02099be0::StampLinePoint(a, b, c, 2);
+                Scene::StampLinePoint(a, b, c, 2);
             }
             return;
         }
@@ -1298,9 +1298,9 @@ void UnkStruct_020c5f08::StampLinePoint(s32 a, s32 b, s32 c, s32 d) {
         }
     }
     if (mIsMirroredByPlayer[gOwnParticipantIndex] == 1) {
-        UnkStruct_02099be0::StampLinePoint(255 - a, -32 - b, c, 2);
+        Scene::StampLinePoint(255 - a, -32 - b, c, 2);
     } else {
-        UnkStruct_02099be0::StampLinePoint(a, b, c, 2);
+        Scene::StampLinePoint(a, b, c, 2);
     }
     (mStrokeMap + a * 336)[mapRow] = mInkId;
 }

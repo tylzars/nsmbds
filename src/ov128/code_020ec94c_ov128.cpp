@@ -36,14 +36,14 @@ static inline s32 func_ov128_020eb6b4_inline(s32 a, s32 b) {
 }
 
 Process *func_ov128_020ee494(void) {
-    return new UnkStruct_020ee494();
+    return new RibbonScene();
 }
 
 s32 data_ov128_021006c4 = 1;
 const u16 gDrawingBgColors[16] = {0, 0, 32767};
 const s32 gSideImageY[2] = {-48, 120};
 
-void UnkStruct_020ee494::LoadBgAndObjGraphics() {
+void RibbonScene::LoadBgAndObjGraphics() {
     void *bg2CharData = LoadFileToHeapAndStoreCache(FILE_MG_TRAMPOLINE_D_2D_MGVS_BG_TRAMPOLINE_NCG_BIN);
     void *bg2ScreenData = LoadFileToHeapAndStoreCache(FILE_MG_TRAMPOLINE_D_2D_MG_BG_TRAMPOLINE_NSC_BIN);
     void *bgPaletteData = LoadFileToHeapAndStoreCache(FILE_MG_TRAMPOLINE_D_2D_MGVS_BG_TRAMPOLINE_NCL_BIN);
@@ -69,7 +69,7 @@ void UnkStruct_020ee494::LoadBgAndObjGraphics() {
     InitDrawingBg(3);
 }
 
-s32 UnkStruct_020ee494::TryInitOnCreate() {
+s32 RibbonScene::TryInitOnCreate() {
     mScrollY = 32;
     mTargetScrollY = mScrollY;
     LoadBgAndObjGraphics();
@@ -104,11 +104,11 @@ s32 UnkStruct_020ee494::TryInitOnCreate() {
     return 1;
 }
 
-inline UnkStruct_020ee494::UnkStruct_020ee494() {
+inline RibbonScene::RibbonScene() {
     mSideBlink.func_ov128_020ecba0();
 }
 
-void UnkStruct_020ee494::ResetForStartCode(s32 a) {
+void RibbonScene::ResetForStartCode(s32 a) {
     G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 1, 62, 16, 16);
     mSwipeStartPos.mPosX = data_0208b674.x;
     mSwipeStartPos.mPosY = data_0208b674.y;
@@ -141,22 +141,22 @@ void UnkStruct_020ee494::ResetForStartCode(s32 a) {
     EnterScriptedSwipe();
 }
 
-BOOL UnkStruct_020ee494::TryAllowSceneFinish(s32 a) {
+BOOL RibbonScene::TryAllowSceneFinish(s32 a) {
     ResetFallMarkers(0, data_ov127_020b387c);
     return 1;
 }
 
-void UnkStruct_020ee494::EnterScriptedSwipe() {
+void RibbonScene::EnterScriptedSwipe() {
     mTimer = 90;
     mSwipeStartPos.mPosX = data_ov128_020fb348[0];
     mSwipeStartPos.mPosY = data_ov128_020fb340[0];
     mTouchPos.mPosX = data_ov128_020fb348[0];
     mTouchPos.mPosY = data_ov128_020fb340[0];
     mPlayingSoundId = 0;
-    mHandlerFunc = &UnkStruct_020ee494::AdvanceScriptedSwipe;
+    mHandlerFunc = &RibbonScene::AdvanceScriptedSwipe;
 }
 
-void UnkStruct_020ee494::AdvanceScriptedSwipe() {
+void RibbonScene::AdvanceScriptedSwipe() {
     AdvanceRibbons();
     mTimer--;
     if (mTimer == 0) {
@@ -182,16 +182,16 @@ void UnkStruct_020ee494::AdvanceScriptedSwipe() {
                                                         ComputeSoundPanFromFixedX(blendedColumn), 0, 0);
 }
 
-void UnkStruct_020ee494::EnterSlotsSideSwapAndEnd() {
+void RibbonScene::EnterSlotsSideSwapAndEnd() {
     mTimer = 30;
     mTouchEnabled = 1;
     mSideBlink.StartBlink(mSide);
     mPlayingSoundId = 0;
     func_ov130_021232a8(NCS_SE_MGS_GOLDOR);
-    mHandlerFunc = &UnkStruct_020ee494::AdvanceSlotsSideSwapAndEnd;
+    mHandlerFunc = &RibbonScene::AdvanceSlotsSideSwapAndEnd;
 }
 
-void UnkStruct_020ee494::AdvanceScrollTargetAndJitter() {
+void RibbonScene::AdvanceScrollTargetAndJitter() {
     s32 valueTens = gOffscreenCount / 10;
     s32 prevTens = mRoundIndex;
     RefreshHeightByRow(mScrollY);
@@ -222,7 +222,7 @@ void UnkStruct_020ee494::AdvanceScrollTargetAndJitter() {
     mJitterY = (mJitterRemaining & 2) >> 1;
 }
 
-void UnkStruct_020ee494::AdvanceSlotsSideSwapAndEnd() {
+void RibbonScene::AdvanceSlotsSideSwapAndEnd() {
     s32 prevValue = gOffscreenCount;
     s32 i;
     AdvanceRibbons();
@@ -282,13 +282,13 @@ void UnkStruct_020ee494::AdvanceSlotsSideSwapAndEnd() {
     ApproachTargetValue(&mSecondImageOffsetX, 0, 1);
 }
 
-void UnkStruct_020ee494::EnterEndTimer() {
+void RibbonScene::EnterEndTimer() {
     StartArrayLaunchUp();
     mTimer = 90;
-    mHandlerFunc = &UnkStruct_020ee494::AdvanceEndTimerThenTimerOrTouch;
+    mHandlerFunc = &RibbonScene::AdvanceEndTimerThenTimerOrTouch;
 }
 
-void UnkStruct_020ee494::AdvanceEndTimerThenTimerOrTouch() {
+void RibbonScene::AdvanceEndTimerThenTimerOrTouch() {
     AdvanceArray();
     if (ApproachTargetValue(&mTimer, 0, 1) == 0) {
         return;
@@ -299,10 +299,10 @@ void UnkStruct_020ee494::AdvanceEndTimerThenTimerOrTouch() {
     StartStateAndClearRevealIfLive(18);
     mIsEntryEnabled = 0;
     mTimer = 180;
-    mHandlerFunc = &UnkStruct_020ee494::AdvanceUntilTimerOrTouch;
+    mHandlerFunc = &RibbonScene::AdvanceUntilTimerOrTouch;
 }
 
-void UnkStruct_020ee494::AdvanceUntilTimerOrTouch() {
+void RibbonScene::AdvanceUntilTimerOrTouch() {
     ApproachTargetValue(&mTimer, 0, 1);
     if (mTimer >= 120) {
         return;
@@ -320,29 +320,29 @@ void UnkStruct_020ee494::AdvanceUntilTimerOrTouch() {
     }
     MIi_CpuClear16(0, G2_GetBG3CharPtr(), 0x6000);
     mIsFinished = 1;
-    mHandlerFunc = &UnkStruct_020ee494::NopHandler;
+    mHandlerFunc = &RibbonScene::NopHandler;
 }
 
-void UnkStruct_020ee494::NopHandler() {}
+void RibbonScene::NopHandler() {}
 
-s16 UnkStruct_020ee494::GetSide() {
+s16 RibbonScene::GetSide() {
     return mSide;
 }
 
-void UnkStruct_020ee494::SetSide(s16 side) {
+void RibbonScene::SetSide(s16 side) {
     gOffscreenRow = side;
     mSide = side;
 }
 
-void UnkStruct_020ee494::BlockSideSwap() {
+void RibbonScene::BlockSideSwap() {
     gSideSwapBlocked = 1;
 }
 
-void UnkStruct_020ee494::UnblockSideSwap() {
+void RibbonScene::UnblockSideSwap() {
     gSideSwapBlocked = 0;
 }
 
-void UnkStruct_020ee494::AdvanceSwipe() {
+void RibbonScene::AdvanceSwipe() {
     if (mTouchEnabled == 0) {
         mIsSwiping = 0;
         return;
@@ -379,7 +379,7 @@ void UnkStruct_020ee494::AdvanceSwipe() {
     }
 }
 
-s32 UnkStruct_020ee494::AdvanceOnExecute() {
+s32 RibbonScene::AdvanceOnExecute() {
     s32 a = gOffscreenCount;
     AdvanceStackedPopups();
     (this->*mHandlerFunc)();
@@ -391,7 +391,7 @@ s32 UnkStruct_020ee494::AdvanceOnExecute() {
     return 1;
 }
 
-s32 UnkStruct_020ee494::DrawObject() {
+s32 RibbonScene::DrawObject() {
     mSideBlink.DrawBlink(mScrollY);
     DrawStackedPopups();
     if (gCurrentCameraIndex == 1) {
@@ -400,7 +400,7 @@ s32 UnkStruct_020ee494::DrawObject() {
         s32 i;
         for (y = 110, i = 0; i < 3; i++, y += 18) {
             if (i >= a) {
-                DrawMatrixEntryOnUpperAsIs(data_ov128_02100dec[1], y, 12, 0);
+                DrawMatrixEntryOnUpperAsIs(gOamSourceEntries[1], y, 12, 0);
             } else {
                 DrawEntriesOnUpper(data_ov127_020b38d0, y, 12, -1, -1);
             }
@@ -432,12 +432,12 @@ s32 UnkStruct_020ee494::DrawObject() {
     return 1;
 }
 
-s32 UnkStruct_020ee494::Release() {
+s32 RibbonScene::Release() {
     AddToTableIfLive();
     return 1;
 }
 
-s32 UnkStruct_020ee494::TryContinueVBlankWrite() {
+s32 RibbonScene::TryContinueVBlankWrite() {
     if (TwoCameraScene::TryContinueVBlankWrite() == 0) {
         return 0;
     }
@@ -455,11 +455,11 @@ s32 UnkStruct_020ee494::TryContinueVBlankWrite() {
     return 1;
 }
 
-s32 UnkStruct_020ee494::UpdateOnVBlank() {
+s32 RibbonScene::UpdateOnVBlank() {
     return TwoCameraScene::UpdateOnVBlank() != 0;
 }
 
-s32 UnkStruct_020ee494::TryContinueFrameStart() {
+s32 RibbonScene::TryContinueFrameStart() {
     if (ValueTableScene::TryContinueFrameStart() == 0) {
         return 0;
     }
@@ -494,7 +494,7 @@ s32 UnkStruct_020ee494::TryContinueFrameStart() {
     return 1;
 }
 
-void UnkStruct_020ee494::InitDrawingBg(s32 bgIndex) {
+void RibbonScene::InitDrawingBg(s32 bgIndex) {
     u16 screenEntry = 0x7000;
     u8 *screenPtr;
     u8 *charPtr;
@@ -530,7 +530,7 @@ void UnkStruct_020ee494::InitDrawingBg(s32 bgIndex) {
     GX_LoadBGPltt(gDrawingBgColors, 224, 32);
 }
 
-void UnkStruct_020ee494::StampLinePoint(s32 centerColumn, s32 centerRow, s32 color, s32 size) {
+void RibbonScene::StampLinePoint(s32 centerColumn, s32 centerRow, s32 color, s32 size) {
     s32 halfSize;
     s32 i;
     s32 x;

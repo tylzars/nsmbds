@@ -18,12 +18,12 @@ void SPLBehavior_ApplyRandom(Unk0205561c *a, ParticleInstance *b, Vec3 *c) {
     if (b->mAge % a->mUnk_06 != 0) {
         return;
     }
-    data_0208fe88 = data_0208fe88 * 0x5eedf715 + 0x1b0cb173;
-    c->x += (a->mUnk_00.x * ((s32) ((u32) data_0208fe88 >> 23)) - (a->mUnk_00.x << 8)) >> 8;
-    data_0208fe88 = data_0208fe88 * 0x5eedf715 + 0x1b0cb173;
-    c->y += (a->mUnk_00.y * ((s32) ((u32) data_0208fe88 >> 23)) - (a->mUnk_00.y << 8)) >> 8;
-    data_0208fe88 = data_0208fe88 * 0x5eedf715 + 0x1b0cb173;
-    c->z += (a->mUnk_00.z * ((s32) ((u32) data_0208fe88 >> 23)) - (a->mUnk_00.z << 8)) >> 8;
+    gParticleRandomState = gParticleRandomState * 0x5eedf715 + 0x1b0cb173;
+    c->x += (a->mUnk_00.x * ((s32) ((u32) gParticleRandomState >> 23)) - (a->mUnk_00.x << 8)) >> 8;
+    gParticleRandomState = gParticleRandomState * 0x5eedf715 + 0x1b0cb173;
+    c->y += (a->mUnk_00.y * ((s32) ((u32) gParticleRandomState >> 23)) - (a->mUnk_00.y << 8)) >> 8;
+    gParticleRandomState = gParticleRandomState * 0x5eedf715 + 0x1b0cb173;
+    c->z += (a->mUnk_00.z * ((s32) ((u32) gParticleRandomState >> 23)) - (a->mUnk_00.z << 8)) >> 8;
 }
 
 void SPLBehavior_ApplyMagnet(Unk0205531c *a, ParticleInstance *b, Vec3 *c) {
@@ -191,8 +191,8 @@ void SPLAnim_Alpha(ParticleInstance *ptcl, Unk02054f6c *res, s32 lifeRate) {
     } else {
         e = d->mUnk_00_10 + (lifeRate - 255) * (d->mUnk_00_10 - d->mUnk_00_5) / (255 - g);
     }
-    data_0208fe88 = data_0208fe88 * 0x5eedf715 + 0x1b0cb173;
-    ptcl->mAnimAlpha = (e * (255 - ((d->mUnk_02 * (s32) ((u32) data_0208fe88 >> 24)) >> 8))) >> 8;
+    gParticleRandomState = gParticleRandomState * 0x5eedf715 + 0x1b0cb173;
+    ptcl->mAnimAlpha = (e * (255 - ((d->mUnk_02 * (s32) ((u32) gParticleRandomState >> 24)) >> 8))) >> 8;
 }
 
 void SPLAnim_Texture(ParticleInstance *a, Unk02054f6c *b, s32 c) {

@@ -284,7 +284,7 @@ void PlayerNodeMarker::AdvanceSlowState(BlinkTimers *timers) {
     u8 savedNode = data_02088bdc.mRoamingEntries.mEntries[data_02088bdc.mWorldIndex][mPlayerIndex][0];
     if (savedNode != 0xff) {
         if (mNodeIndex != 0xff) {
-            if ((data_ov008_020ee3d8 & 0x40) == 0) {
+            if ((gWorldMapFlags & 0x40) == 0) {
                 return;
             }
             EnterPlayerStateByIndex(1, timers);
@@ -309,7 +309,7 @@ BOOL PlayerNodeMarker::EnterFastState(BlinkTimers *timers) {
 }
 
 void PlayerNodeMarker::AdvanceFastState(BlinkTimers *timers) {
-    if ((data_ov008_020ee3d8 & 0x40) != 0) {
+    if ((gWorldMapFlags & 0x40) != 0) {
         return;
     }
     EnterPlayerStateByIndex(0, timers);
@@ -367,7 +367,7 @@ BOOL NodeCursor::EnterNodeState() {
 }
 
 void NodeCursor::AdvanceNodeState(PlayerNodeMarker *markers, BlinkTimers *timers) {
-    if ((data_ov008_020ee3d8 & 0x20) != 0) {
+    if ((gWorldMapFlags & 0x20) != 0) {
         EnterCursorStateByIndex(1, markers, timers);
         return;
     }
@@ -390,7 +390,7 @@ BOOL NodeCursor::EnterTravelState(PlayerNodeMarker *markers, BlinkTimers *timers
 }
 
 void NodeCursor::AdvanceTravelState(PlayerNodeMarker *markers, BlinkTimers *timers) {
-    if ((data_ov008_020ee3d8 & 0x20) != 0) {
+    if ((gWorldMapFlags & 0x20) != 0) {
         return;
     }
     EnterCursorStateByIndex(0, markers, timers);
@@ -419,7 +419,7 @@ void NodeCursor::AdvanceOccupiedState(PlayerNodeMarker *markers, BlinkTimers *ti
         mMarkerOnNode = foundMarker;
         mMarkerOnNode->ShowSteady();
     }
-    if ((data_ov008_020ee3d8 & 0x20) != 0) {
+    if ((gWorldMapFlags & 0x20) != 0) {
         EnterCursorStateByIndex(1, markers, timers);
     }
 }

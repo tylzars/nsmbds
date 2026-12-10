@@ -220,7 +220,7 @@ public:
     void MoveAlongAngle(s32 a);
     void EnterFadeForMovingRoamers();
 
-    /* 0c0 */ UnkStruct_020bfab8 mEntriesAndCounters;
+    /* 0c0 */ EntriesAndCounters mEntriesAndCounters;
     /* 1bc */ PenMarkers mPenMarkers;
     /* 1fc */ RankRows mRankRows;
     /* 290 */ ReservedByte mUnk_290;

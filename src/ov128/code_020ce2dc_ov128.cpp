@@ -775,9 +775,9 @@ void DropBinScene::DrawShownAmountRow() {
     if (mState < 2) {
         return;
     }
-    DrawEntriesOnUpper(data_ov128_02100dec[4], 128, 76, -1, -1);
+    DrawEntriesOnUpper(gOamSourceEntries[4], 128, 76, -1, -1);
     DrawFixedEntryOnScreen(108, 92, 1, -1);
-    DrawMatrixEntryOnUpperAsIs(data_ov128_02100dec[1], 126, 92, 0);
+    DrawMatrixEntryOnUpperAsIs(gOamSourceEntries[1], 126, 92, 0);
     s32 a = gLiveObject != NULL ? gLiveObject->mShownAmount : 0;
     DrawNumberUncapped(144, 92, a, 1, -1, 2, 0);
 }
@@ -786,9 +786,9 @@ void DropBinScene::DrawTopValueRow() {
     if (mState < 2) {
         return;
     }
-    DrawEntriesOnUpper(data_ov128_02100dec[8], 128, 12, -1, -1);
+    DrawEntriesOnUpper(gOamSourceEntries[8], 128, 12, -1, -1);
     DrawFixedEntryOnScreen(104, 28, 1, -1);
-    DrawMatrixEntryOnUpperAsIs(data_ov128_02100dec[1], 122, 28, 0);
+    DrawMatrixEntryOnUpperAsIs(gOamSourceEntries[1], 122, 28, 0);
     DrawNumberUncapped(140, 28, mTopValueAtStart, 1, -1, 2, 0);
 }
 

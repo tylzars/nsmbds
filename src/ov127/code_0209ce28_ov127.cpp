@@ -107,7 +107,7 @@ static inline BOOL func_ov127_0209e75c_inline(Dealer *dealer) {
     BOOL isReadyInPose = FALSE;
     BOOL hasHandler = dealer->mHandlerFunc != &Dealer::NopHandler;
     if (hasHandler == 0) {
-        if (dealer->mCharacterModel.mAnimationResource == func_0205a70c(dealer->mLuigiDWaitFile.mData, 0)) {
+        if (dealer->mCharacterModel.mAnimationResource == GetFileEntryByIndex(dealer->mLuigiDWaitFile.mData, 0)) {
             isReadyInPose = TRUE;
         }
     }
@@ -337,7 +337,7 @@ void Dealer::AdvanceShuffleThenDeal() {
         func_ov130_021232a8(NCS_SE_MGM_L_START);
         mIsShuffleSoundStarted = 1;
     }
-    if (mCharacterModel.mAnimationResource == func_0205a70c(mLuigiDShuffleStartFile.mData, 0)) {
+    if (mCharacterModel.mAnimationResource == GetFileEntryByIndex(mLuigiDShuffleStartFile.mData, 0)) {
         if (!mCharacterModel.mFrameIndexCounter.IsAtEnd()) {
             return;
         }
@@ -364,7 +364,7 @@ void Dealer::AdvanceShuffleThenDeal() {
 void Dealer::StartDeal(s16 dealCycles, s16 *dealtCountPtr) {
     mDealCyclesRemaining = dealCycles;
     mDealtCountPtr = dealtCountPtr;
-    if (IsReady() && mCharacterModel.mAnimationResource != func_0205a70c(mLuigiDDealWaitFile.mData, 0)) {
+    if (IsReady() && mCharacterModel.mAnimationResource != GetFileEntryByIndex(mLuigiDDealWaitFile.mData, 0)) {
         mCharacterModel.StartAnimationBlend(mLuigiDShuffleStartFile.mData, 0, 0, 0x40000000, 0x800, 0);
     } else {
         mCharacterModel.StartAnimationBlend(mLuigiDDealStartFile.mData, 0, 0, 0x40000000, 0x800, 0);
@@ -373,12 +373,12 @@ void Dealer::StartDeal(s16 dealCycles, s16 *dealtCountPtr) {
 }
 
 void Dealer::AdvanceDealSequence() {
-    if (mCharacterModel.mAnimationResource == func_0205a70c(mLuigiDDealStartFile.mData, 0) &&
+    if (mCharacterModel.mAnimationResource == GetFileEntryByIndex(mLuigiDDealStartFile.mData, 0) &&
         mCharacterModel.mFrameIndexCounter.IsAtEnd()) {
         mCharacterModel.StartAnimationBlend(mLuigiDDealFile.mData, 0, 0, 0, 0x800, 0);
     }
-    if (mCharacterModel.mAnimationResource == func_0205a70c(mLuigiDDealEndFile.mData, 0) ||
-        mCharacterModel.mAnimationResource == func_0205a70c(mLuigiDDealEnd2File.mData, 0)) {
+    if (mCharacterModel.mAnimationResource == GetFileEntryByIndex(mLuigiDDealEndFile.mData, 0) ||
+        mCharacterModel.mAnimationResource == GetFileEntryByIndex(mLuigiDDealEnd2File.mData, 0)) {
         if (!mCharacterModel.mFrameIndexCounter.IsAtEnd()) {
             return;
         }
@@ -386,7 +386,7 @@ void Dealer::AdvanceDealSequence() {
         EnterReadyState();
         return;
     }
-    if (mCharacterModel.mAnimationResource == func_0205a70c(mLuigiDDealFile.mData, 0)) {
+    if (mCharacterModel.mAnimationResource == GetFileEntryByIndex(mLuigiDDealFile.mData, 0)) {
         if (mCharacterModel.mFrameIndexCounter.DoesStepPassFrame(0) && !(mDealCyclesRemaining-- > 0)) {
             if (mMode == 0) {
                 mCharacterModel.StartAnimationBlend(mLuigiDDealEndFile.mData, 0, 0, 0x40000000, 0x800, 0);
@@ -419,7 +419,7 @@ void Dealer::AdvanceDealSequence() {
         (*mDealtCountPtr)++;
         return;
     }
-    if (mCharacterModel.mAnimationResource != func_0205a70c(mLuigiDShuffleStartFile.mData, 0)) {
+    if (mCharacterModel.mAnimationResource != GetFileEntryByIndex(mLuigiDShuffleStartFile.mData, 0)) {
         return;
     }
     if (!mCharacterModel.mFrameIndexCounter.IsAtEnd()) {
@@ -436,7 +436,7 @@ void Dealer::StartDealCycles(s16 dealCycles, s16 *dealtCountPtr) {
 }
 
 void Dealer::AdvanceDealCycles() {
-    if (mCharacterModel.mAnimationResource == func_0205a70c(mLuigiDDealFile.mData, 0)) {
+    if (mCharacterModel.mAnimationResource == GetFileEntryByIndex(mLuigiDDealFile.mData, 0)) {
         if (mCharacterModel.mFrameIndexCounter.DoesStepPassFrame(0) && !(mDealCyclesRemaining-- > 0)) {
             mDealtCountPtr = NULL;
             if (mMode == 0) {
@@ -470,8 +470,8 @@ void Dealer::AdvanceDealCycles() {
         (*mDealtCountPtr)++;
         return;
     }
-    if (mCharacterModel.mAnimationResource != func_0205a70c(mLuigiDDealEndFile.mData, 0) &&
-        mCharacterModel.mAnimationResource != func_0205a70c(mLuigiDDealEnd2File.mData, 0)) {
+    if (mCharacterModel.mAnimationResource != GetFileEntryByIndex(mLuigiDDealEndFile.mData, 0) &&
+        mCharacterModel.mAnimationResource != GetFileEntryByIndex(mLuigiDDealEnd2File.mData, 0)) {
         return;
     }
     if (mCharacterModel.mFrameIndexCounter.IsAtEnd()) {
@@ -497,7 +497,7 @@ void Dealer::AdvanceFail() {
     if (!mCharacterModel.mFrameIndexCounter.IsAtEnd()) {
         return;
     }
-    if (mCharacterModel.mAnimationResource == func_0205a70c(mLuigiDLoseFile.mData, 0)) {
+    if (mCharacterModel.mAnimationResource == GetFileEntryByIndex(mLuigiDLoseFile.mData, 0)) {
         EnterReadyState();
         return;
     }
@@ -514,12 +514,12 @@ void Dealer::StartWin() {
 }
 
 void Dealer::AdvanceWin() {
-    if (mCharacterModel.mAnimationResource == func_0205a70c(mLuigiDWinStartFile.mData, 0) &&
+    if (mCharacterModel.mAnimationResource == GetFileEntryByIndex(mLuigiDWinStartFile.mData, 0) &&
         mCharacterModel.mFrameIndexCounter.IsAtEnd()) {
         mCharacterModel.StartAnimationBlend(mLuigiDWinFile.mData, 0, 0, 0, 0x800, 0);
         return;
     }
-    if (mCharacterModel.mAnimationResource == func_0205a70c(mLuigiDWinFile.mData, 0) &&
+    if (mCharacterModel.mAnimationResource == GetFileEntryByIndex(mLuigiDWinFile.mData, 0) &&
         mCharacterModel.mFrameIndexCounter.DoesStepPassFrame(0)) {
         mCyclesRemaining = mCyclesRemaining - 1;
         if (mCyclesRemaining == 0) {
@@ -527,7 +527,7 @@ void Dealer::AdvanceWin() {
             return;
         }
     }
-    if (mCharacterModel.mAnimationResource != func_0205a70c(mLuigiDWinEndFile.mData, 0)) {
+    if (mCharacterModel.mAnimationResource != GetFileEntryByIndex(mLuigiDWinEndFile.mData, 0)) {
         return;
     }
     if (mCharacterModel.mFrameIndexCounter.IsAtEnd()) {

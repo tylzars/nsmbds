@@ -195,11 +195,11 @@ void DrawNumberAndEntry(s32 value, s32 digitCount) {
         value = gMaxByDigitCount[digitCount];
     }
     DrawNumber(column, 12, value, 1, -1, 1, 10);
-    DrawEntriesOnUpper(data_ov128_02100dec[4], column -= (68 - ((6 - digitCount) << 3)), 12, -1, -1);
+    DrawEntriesOnUpper(gOamSourceEntries[4], column -= (68 - ((6 - digitCount) << 3)), 12, -1, -1);
 }
 
 void DrawEntryAndNumber(s32 value) {
-    DrawEntriesOnUpper(data_ov128_02100dec[8], 32, 12, -1, -1);
+    DrawEntriesOnUpper(gOamSourceEntries[8], 32, 12, -1, -1);
     DrawNumber(72, 12, value, 1, -1, 2, 10);
 }
 
@@ -210,7 +210,7 @@ void ValueTableScene::DrawValueByKind(s32 drawX, s32 drawY, s32 value) {
             return;
         }
         DrawNumber(drawX - 24, drawY, value / 60, cappedNumber, -1, 1, 10);
-        DrawEntriesOnLower(data_ov128_02100dec[7], drawX - 16, drawY, -1, -1);
+        DrawEntriesOnLower(gOamSourceEntries[7], drawX - 16, drawY, -1, -1);
         DrawNumber(drawX - 8, drawY, (value % 60) * 100 / 600, 0, -1, 1, 10);
         DrawNumber(drawX, drawY, (value % 60) * 100 / 60 % 10, 0, -1, 1, 10);
         return;
@@ -220,12 +220,12 @@ void ValueTableScene::DrawValueByKind(s32 drawX, s32 drawY, s32 value) {
     }
     switch (gPickedPlainEntryCell.mKind) {
         case 1:
-            DrawEntriesOnLower(data_ov128_02100dec[9], 88, drawY, -1, -1);
-            DrawEntriesOnLower(data_ov128_02100dec[1], 104, drawY, -1, -1);
+            DrawEntriesOnLower(gOamSourceEntries[9], 88, drawY, -1, -1);
+            DrawEntriesOnLower(gOamSourceEntries[1], 104, drawY, -1, -1);
             break;
         case 2:
-            DrawEntriesOnLower(data_ov128_02100dec[2], 88, drawY, -1, -1);
-            DrawEntriesOnLower(data_ov128_02100dec[1], 104, drawY, -1, -1);
+            DrawEntriesOnLower(gOamSourceEntries[2], 88, drawY, -1, -1);
+            DrawEntriesOnLower(gOamSourceEntries[1], 104, drawY, -1, -1);
             break;
         case 3:
             cappedNumber = 1;
@@ -316,7 +316,7 @@ void ValueTableScene::DrawTallyForCount(s32 count) {
             if (markIndex == count - 1 && mTallyRiseFrames > 0 && mTallyRiseFrames % 60 >= 30) {
                 break;
             }
-            DrawEntriesOnUpper(data_ov128_02100dec[9], 240, drawY, -1, -1);
+            DrawEntriesOnUpper(gOamSourceEntries[9], 240, drawY, -1, -1);
             drawY -= 16;
         }
 
@@ -328,21 +328,21 @@ void ValueTableScene::DrawTallyForCount(s32 count) {
     if (count == 5) {
         if (mTallyRiseFrames == 0) {
             DrawNumber(240, drawY, 5, 1, 0, 0, 20);
-            DrawEntriesOnUpper(data_ov128_02100dec[20], 240, drawY, -1, -1);
+            DrawEntriesOnUpper(gOamSourceEntries[20], 240, drawY, -1, -1);
         } else if (mTallyRiseFrames < mTallyRiseFrameCount) {
             drawY -= 8;
             for (s32 markIndex = 0; markIndex < 4; markIndex++) {
-                DrawEntriesOnUpper(data_ov128_02100dec[9], 240, drawY, -1, -1);
+                DrawEntriesOnUpper(gOamSourceEntries[9], 240, drawY, -1, -1);
                 drawY -= 16;
             }
 
             if (mTallyRiseFrames % 60 < 30) {
-                DrawEntriesOnUpper(data_ov128_02100dec[9], 240, drawY, -1, -1);
+                DrawEntriesOnUpper(gOamSourceEntries[9], 240, drawY, -1, -1);
             }
         } else {
             drawY -= (mTallyRiseFrameCount + 32 - mTallyRiseFrames) / 4;
             for (s32 markIndex = 0; markIndex < 5; markIndex++) {
-                DrawEntriesOnUpper(data_ov128_02100dec[9], 240, drawY, -1, -1);
+                DrawEntriesOnUpper(gOamSourceEntries[9], 240, drawY, -1, -1);
                 drawY -= (mTallyRiseFrameCount + 32 - mTallyRiseFrames) / 2;
             }
         }
@@ -361,26 +361,26 @@ void ValueTableScene::DrawTallyForCount(s32 count) {
     if (count % 5 == 0) {
         if (mTallyRiseFrames == 0) {
             DrawNumber(240, drawY, count, 1, 0, 0, 20);
-            DrawEntriesOnUpper(data_ov128_02100dec[20], 240, drawY, -1, -1);
+            DrawEntriesOnUpper(gOamSourceEntries[20], 240, drawY, -1, -1);
         } else if (mTallyRiseFrames < mTallyRiseFrameCount) {
             DrawNumber(240, drawY, count - 5, 1, 0, 0, 20);
-            DrawEntriesOnUpper(data_ov128_02100dec[20], 240, drawY, -1, -1);
+            DrawEntriesOnUpper(gOamSourceEntries[20], 240, drawY, -1, -1);
             drawY -= 24;
             for (s32 markIndex = 0; markIndex < 5; markIndex++) {
                 if (markIndex == 4 && mTallyRiseFrames > 0 && mTallyRiseFrames % 60 >= 30) {
                     break;
                 }
-                DrawEntriesOnUpper(data_ov128_02100dec[9], 240, drawY, -1, -1);
+                DrawEntriesOnUpper(gOamSourceEntries[9], 240, drawY, -1, -1);
                 drawY -= 16;
             }
 
         } else {
             DrawNumber(240, drawY, count - 5, 1, 0, 0, 20);
-            DrawEntriesOnUpper(data_ov128_02100dec[20], 240, drawY, -1, -1);
+            DrawEntriesOnUpper(gOamSourceEntries[20], 240, drawY, -1, -1);
             drawY -= (mTallyRiseFrameCount + 32 - mTallyRiseFrames) / 4;
             for (s32 markIndex = 0; markIndex < 5; markIndex++) {
                 drawY -= (mTallyRiseFrameCount + 32 - mTallyRiseFrames) / 2;
-                DrawEntriesOnUpper(data_ov128_02100dec[9], 240, drawY, -1, -1);
+                DrawEntriesOnUpper(gOamSourceEntries[9], 240, drawY, -1, -1);
             }
         }
         if (GetScreenMode() == 2) {
@@ -396,13 +396,13 @@ void ValueTableScene::DrawTallyForCount(s32 count) {
         return;
     }
     DrawNumber(240, drawY, count / 5 * 5, 1, 0, 0, 20);
-    DrawEntriesOnUpper(data_ov128_02100dec[20], 240, drawY, -1, -1);
+    DrawEntriesOnUpper(gOamSourceEntries[20], 240, drawY, -1, -1);
     drawY -= 24;
     for (s32 markIndex = 0; markIndex < count % 5; markIndex++) {
         if (markIndex == count % 5 - 1 && mTallyRiseFrames > 0 && mTallyRiseFrames % 60 >= 30) {
             break;
         }
-        DrawEntriesOnUpper(data_ov128_02100dec[9], 240, drawY, -1, -1);
+        DrawEntriesOnUpper(gOamSourceEntries[9], 240, drawY, -1, -1);
         drawY -= 16;
     }
 
@@ -425,7 +425,7 @@ void ValueTableScene::DrawBlinkingEntries() {
             return;
         }
     }
-    DrawEntriesOnUpper(data_ov128_02100dec[16], 192, 176, -1, -1);
+    DrawEntriesOnUpper(gOamSourceEntries[16], 192, 176, -1, -1);
 }
 
 void StartStateAndClearRevealIfLive(s32 state) {
@@ -453,8 +453,8 @@ s32 ValueTableScene::TryPassCreateGate() {
     mTopValueBeaten = 0;
     ResetCoordsAndOverrideKind();
     SetupBanksAndLoadObjFiles();
-    func_02024ad0(&data_ov130_0213ad08);
-    data_ov130_0213ad08.func_ov130_02135230(0);
+    func_02024ad0(&gWindowFade);
+    gWindowFade.func_ov130_02135230(0);
     data_0208b588 = 0;
     data_0208b58c = 0;
     SetupAfterCreateGate();
@@ -466,7 +466,7 @@ s32 ValueTableScene::TryPassCreateGate() {
 void ValueTableScene::ProcessCreateResult(s32 result) {
     SetupTextAndLoadSubObjChars(result);
     StopMusicIfKindZeroElseStart();
-    UnkStruct_02099be0::ProcessCreateResult(result);
+    Scene::ProcessCreateResult(result);
 }
 
 void ValueTableScene::ProcessDeleteResult(s32 result) {
@@ -479,7 +479,7 @@ void ValueTableScene::ProcessDeleteResult(s32 result) {
         }
         UnloadArchiveSlotList(data_0208fb98[mKindNumber]->mArchiveSlotList);
     }
-    UnkStruct_02099be0::ProcessDeleteResult(result);
+    Scene::ProcessDeleteResult(result);
 }
 
 s32 ValueTableScene::TryPassExecuteGate() {
@@ -677,8 +677,8 @@ void ValueTableScene::AdvanceButtons() {
             CloseButtonPanel();
             break;
         case 1:
-            func_02024ad0(&data_ov130_0213ad08);
-            data_ov130_0213ad08.func_ov130_02135230(1);
+            func_02024ad0(&gWindowFade);
+            gWindowFade.func_ov130_02135230(1);
             RequestNextScene();
             if (mSecondButtonLatch == 0) {
                 StopSeqsOfFivePlayers(60);
@@ -959,12 +959,12 @@ s32 ValueTableScene::GetInsertIndex(s32 unused) {
 }
 
 void DrawFixedEntryOnScreen(s32 column, s32 row, s32 screen, s32 priority) {
-    DrawEntryOnScreenWithNullMatrix(data_ov128_02100dec[2], column, row, screen, priority);
+    DrawEntryOnScreenWithNullMatrix(gOamSourceEntries[2], column, row, screen, priority);
 }
 
 void DrawCenteredNumberAndEntry(s32 value) {
     DrawNumberUncapped(128, 12, value, 1, -1, 0, 0);
-    DrawMatrixEntryOnUpperAsIs(data_ov128_02100dec[3], 96, 12, 0);
+    DrawMatrixEntryOnUpperAsIs(gOamSourceEntries[3], 96, 12, 0);
 }
 
 void ValueTableScene::DrawAlternatingEntry(s32 drawX, s32 drawY) {
@@ -974,7 +974,7 @@ void ValueTableScene::DrawAlternatingEntry(s32 drawX, s32 drawY) {
     } else {
         i = 15;
     }
-    DrawEntriesOnLower(data_ov128_02100dec[i], drawX, drawY, -1, -1);
+    DrawEntriesOnLower(gOamSourceEntries[i], drawX, drawY, -1, -1);
 }
 
 void DrawNumberUncapped(s32 drawX, s32 drawY, s32 value, s32 drawMode, s32 drawArg, s32 alignment, s32 glyphBase) {

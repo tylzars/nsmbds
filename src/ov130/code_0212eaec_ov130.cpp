@@ -123,8 +123,8 @@ s32 RouletteScreen::TryInitOnCreate() {
     } else {
         data_0208b590 = 30;
     }
-    func_02024ad0(&data_ov130_0213ad08);
-    data_ov130_0213ad08.func_ov130_02135230(0);
+    func_02024ad0(&gWindowFade);
+    gWindowFade.func_ov130_02135230(0);
     func_02006674(1);
     if (mEntryIndex == 4) {
         StartMusicOrStopIfNegative(31);
@@ -359,8 +359,8 @@ s32 RouletteScreen::AdvanceOnExecute() {
             if (mTimer == 0) {
                 SetRoundIndex(mRoundIndex);
                 SetCursorIndex(mCursorIndex);
-                func_02024ad0(&data_ov130_0213ad08);
-                data_ov130_0213ad08.func_ov130_02135230(0);
+                func_02024ad0(&gWindowFade);
+                gWindowFade.func_ov130_02135230(0);
                 RequestObjectIfChangedWithValue(0x151, 0, 0);
                 data_ov130_0213ace4 = 1;
             }

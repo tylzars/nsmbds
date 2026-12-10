@@ -8,10 +8,10 @@
 
 class Process;
 
-class UnkStruct_020e0b50 {
+class MultiChain {
 public:
-    UnkStruct_020e0b50();
-    ~UnkStruct_020e0b50();
+    MultiChain();
+    ~MultiChain();
     void DrawSegmentsInRow();
     void DrawSegments();
     void AdvanceMoveThenShrink();
@@ -134,14 +134,14 @@ public:
     /* d0 */ s32 mSecondsRemaining;
     /* d4 */ s32 mSecondTimer;
     /* d8 */ s32 mPlayerMissTimers[4];
-    /* e8 */ UnkStruct_020e0b50 mChains[15];
-    /* afc */ UnkStruct_020e0b50 *mTargetChain;
+    /* e8 */ MultiChain mChains[15];
+    /* afc */ MultiChain *mTargetChain;
     /* b00 */ u8 mIsTargetTouched;
     /* b01 */ u8 pad_0b01[0x3];
     /* b04 */ CounterAddToken mCounterAddTokens[4];
     /* bc4 */ CounterRemoveToken mCounterRemoveTokens[8];
     /* d44 */ u8 pad_0d44[0x218];
-    /* f5c */ UnkStruct_020bfab8 mEntriesAndCounters;
+    /* f5c */ EntriesAndCounters mEntriesAndCounters;
     /* 1058 */ u8 pad_1058[0x40];
 };
 

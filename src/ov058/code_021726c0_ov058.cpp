@@ -49,7 +49,7 @@ BOOL Togepuku::AdvanceFollowSurfaceThenDive() {
         s8 ownerSlot = FindNearestSlotObject(0, 0)->mOwnerSlot;
         AdvancePosByVelocity();
         ApproachTargetVelocityX();
-        Vector *v6 = &data_ov000_020caed8[ownerSlot];
+        Vector *v6 = &gSlotViewVelocity[ownerSlot];
         mPos.x += v6->x;
         if (mPos.y + 0x10000 < data_ov000_020cae0c[gCurrentSlot]) {
             mVelocity.y += 0x200;
@@ -116,7 +116,7 @@ BOOL Togepuku::AdvanceDiveThenRise() {
         s8 ownerSlot = nearestSlotObject->mOwnerSlot;
         AdvancePosByVelocity();
         ApproachTargetVelocityY();
-        Vector *v4 = &data_ov000_020caed8[ownerSlot];
+        Vector *v4 = &gSlotViewVelocity[ownerSlot];
         mPos.x += v4->x;
         if (mPos.y + 0x10000 > data_ov000_020cae0c[gCurrentSlot]) {
             SetCurrentFunc(&Togepuku::AdvanceJumpUntilBelowSurface);

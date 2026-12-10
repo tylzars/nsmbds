@@ -15,139 +15,139 @@
 
 inline Vector::Vector() {}
 
-static inline Unk020d5d8cFn data_ov009_020dae28_inline() {
+static inline TitleCharacterFn data_ov009_020dae28_inline() {
     return &TitleCharacter::NotifyCreatorAtRightLimit;
 }
-static inline Unk020d5d8cFn data_ov009_020dad40_inline() {
+static inline TitleCharacterFn data_ov009_020dad40_inline() {
     return &TitleCharacter::StopOnCreatorHalt;
 }
-static inline Unk020d5d8cFn data_ov009_020dae98_inline() {
+static inline TitleCharacterFn data_ov009_020dae98_inline() {
     return &TitleCharacter::StartSoundAfterAnimationEnd;
 }
-static inline Unk020d5d8cFn data_ov009_020dae90_inline() {
+static inline TitleCharacterFn data_ov009_020dae90_inline() {
     return &TitleCharacter::StartSoundOnCreatorSurprise;
 }
-static inline Unk020d5d8cFn data_ov009_020dae88_inline() {
+static inline TitleCharacterFn data_ov009_020dae88_inline() {
     return &TitleCharacter::StartMovingAfterAnimationEnd;
 }
-static inline Unk020d5d8cFn data_ov009_020dae80_inline() {
+static inline TitleCharacterFn data_ov009_020dae80_inline() {
     return &TitleCharacter::AdvanceShrinkAndIncreaseAngle;
 }
-static inline Unk020d5d8cFn data_ov009_020dae78_inline() {
+static inline TitleCharacterFn data_ov009_020dae78_inline() {
     return &TitleCharacter::AdvanceShrinkAndDecreaseAngle;
 }
-static inline Unk020d5d8cFn data_ov009_020dae70_inline() {
+static inline TitleCharacterFn data_ov009_020dae70_inline() {
     return &TitleCharacter::StartSoundAndAnimationAfterFrames;
 }
-static inline Unk020d5d8cFn data_ov009_020dae68_inline() {
+static inline TitleCharacterFn data_ov009_020dae68_inline() {
     return &TitleCharacter::StartSoundOnCreatorCatch;
 }
-static inline Unk020d5d8cFn data_ov009_020dae60_inline() {
+static inline TitleCharacterFn data_ov009_020dae60_inline() {
     return &TitleCharacter::StartMovingAfterAnimationFrame;
 }
-static inline Unk020d5d8cFn data_ov009_020dae58_inline() {
+static inline TitleCharacterFn data_ov009_020dae58_inline() {
     return &TitleCharacter::AdvanceGrowAndIncreaseAngle;
 }
-static inline Unk020d5d8cFn data_ov009_020dae50_inline() {
+static inline TitleCharacterFn data_ov009_020dae50_inline() {
     return &TitleCharacter::AdvanceGrowAndDecreaseAngle;
 }
-static inline Unk020d5d8cFn data_ov009_020dae48_inline() {
+static inline TitleCharacterFn data_ov009_020dae48_inline() {
     return &TitleCharacter::GrowAndStopAfterFrames;
 }
-static inline Unk020d5d8cFn data_ov009_020dae40_inline() {
+static inline TitleCharacterFn data_ov009_020dae40_inline() {
     return &TitleCharacter::StartMovingLeftAfterAnimationFrame;
 }
-static inline Unk020d5d8cFn data_ov009_020dae38_inline() {
+static inline TitleCharacterFn data_ov009_020dae38_inline() {
     return &TitleCharacter::StopAtLeftLimitAndNotifyCreator;
 }
-static inline Unk020d5d8cFn data_ov009_020dae30_inline() {
+static inline TitleCharacterFn data_ov009_020dae30_inline() {
     return &TitleCharacter::MoveRightFromEdgeOnCreator;
 }
-static inline Unk020d5d8cFn data_ov009_020dad48_inline() {
+static inline TitleCharacterFn data_ov009_020dad48_inline() {
     return &TitleCharacter::AdvanceAroundCircle;
 }
-static inline Unk020d5d8cFn data_ov009_020dae20_inline() {
+static inline TitleCharacterFn data_ov009_020dae20_inline() {
     return &TitleCharacter::MoveLeftOnCreatorState;
 }
-static inline Unk020d5d8cFn data_ov009_020dae18_inline() {
+static inline TitleCharacterFn data_ov009_020dae18_inline() {
     return &TitleCharacter::StartBrakingAtLeftPosition;
 }
-static inline Unk020d5d8cFn data_ov009_020dae10_inline() {
+static inline TitleCharacterFn data_ov009_020dae10_inline() {
     return &TitleCharacter::EmitAndStartAnimationWhenSlowLeft;
 }
-static inline Unk020d5d8cFn data_ov009_020dae08_inline() {
+static inline TitleCharacterFn data_ov009_020dae08_inline() {
     return &TitleCharacter::FaceRightAfterAnimationEnd;
 }
-static inline Unk020d5d8cFn data_ov009_020dae00_inline() {
+static inline TitleCharacterFn data_ov009_020dae00_inline() {
     return &TitleCharacter::StartMovingLeftWithRunAnimation;
 }
-static inline Unk020d5d8cFn data_ov009_020dadf8_inline() {
+static inline TitleCharacterFn data_ov009_020dadf8_inline() {
     return &TitleCharacter::ResetScaleAtLeftLimit;
 }
-static inline Unk020d5d8cFn data_ov009_020dadf0_inline() {
+static inline TitleCharacterFn data_ov009_020dadf0_inline() {
     return &TitleCharacter::MoveRightOnCreatorState;
 }
-static inline Unk020d5d8cFn data_ov009_020dade8_inline() {
+static inline TitleCharacterFn data_ov009_020dade8_inline() {
     return &TitleCharacter::NotifyCreatorAtPosition;
 }
-static inline Unk020d5d8cFn data_ov009_020dade0_inline() {
+static inline TitleCharacterFn data_ov009_020dade0_inline() {
     return &TitleCharacter::EmitAndStartAnimationWhenSlowRight;
 }
-static inline Unk020d5d8cFn data_ov009_020dadd8_inline() {
+static inline TitleCharacterFn data_ov009_020dadd8_inline() {
     return &TitleCharacter::FaceLeftAfterAnimationEnd;
 }
-static inline Unk020d5d8cFn data_ov009_020dadd0_inline() {
+static inline TitleCharacterFn data_ov009_020dadd0_inline() {
     return &TitleCharacter::StartJumpAfterFrames;
 }
-static inline Unk020d5d8cFn data_ov009_020dadc8_inline() {
+static inline TitleCharacterFn data_ov009_020dadc8_inline() {
     return &TitleCharacter::AdvanceJumpUntilLanding;
 }
-static inline Unk020d5d8cFn data_ov009_020dadc0_inline() {
+static inline TitleCharacterFn data_ov009_020dadc0_inline() {
     return &TitleCharacter::StartAnimationWhenSlow;
 }
-static inline Unk020d5d8cFn data_ov009_020dadb8_inline() {
+static inline TitleCharacterFn data_ov009_020dadb8_inline() {
     return &TitleCharacter::FaceRightWhenStopped;
 }
-static inline Unk020d5d8cFn data_ov009_020dadb0_inline() {
+static inline TitleCharacterFn data_ov009_020dadb0_inline() {
     return &TitleCharacter::StartMovingAfterFrames;
 }
-static inline Unk020d5d8cFn data_ov009_020dad68_inline() {
+static inline TitleCharacterFn data_ov009_020dad68_inline() {
     return &TitleCharacter::StopAtLeftLimitAndResetScale;
 }
-static inline Unk020d5d8cFn data_ov009_020dada0_inline() {
+static inline TitleCharacterFn data_ov009_020dada0_inline() {
     return &TitleCharacter::StartCircleOnCreatorState;
 }
-static inline Unk020d5d8cFn data_ov009_020dad98_inline() {
+static inline TitleCharacterFn data_ov009_020dad98_inline() {
     return &TitleCharacter::AdvanceAroundCircleAndNotifyCreator;
 }
-static inline Unk020d5d8cFn data_ov009_020dad90_inline() {
+static inline TitleCharacterFn data_ov009_020dad90_inline() {
     return &TitleCharacter::StartMovingOnCreatorState;
 }
-static inline Unk020d5d8cFn data_ov009_020dad88_inline() {
+static inline TitleCharacterFn data_ov009_020dad88_inline() {
     return &TitleCharacter::StopAtRightLimitAndNotifyCreator;
 }
-static inline Unk020d5d8cFn data_ov009_020dad80_inline() {
+static inline TitleCharacterFn data_ov009_020dad80_inline() {
     return &TitleCharacter::StopAtPositionAndStartSound;
 }
-static inline Unk020d5d8cFn data_ov009_020dad78_inline() {
+static inline TitleCharacterFn data_ov009_020dad78_inline() {
     return &TitleCharacter::StartSoundAndAnimationAfterStop;
 }
-static inline Unk020d5d8cFn data_ov009_020dad70_inline() {
+static inline TitleCharacterFn data_ov009_020dad70_inline() {
     return &TitleCharacter::StartMovingLeftLuigiRun;
 }
-static inline Unk020d5d8cFn data_ov009_020dada8_inline() {
+static inline TitleCharacterFn data_ov009_020dada8_inline() {
     return &TitleCharacter::EmitUntilRightLimit;
 }
-static inline Unk020d5d8cFn data_ov009_020dad60_inline() {
+static inline TitleCharacterFn data_ov009_020dad60_inline() {
     return &TitleCharacter::MoveRightLuigiRunOnCreatorState;
 }
-static inline Unk020d5d8cFn data_ov009_020dad58_inline() {
+static inline TitleCharacterFn data_ov009_020dad58_inline() {
     return &TitleCharacter::StartBrakingAtRightPosition;
 }
-static inline Unk020d5d8cFn data_ov009_020dad50_inline() {
+static inline TitleCharacterFn data_ov009_020dad50_inline() {
     return &TitleCharacter::StartCircleLuigiRunOnCreatorState;
 }
-Unk020d5d8cFn data_ov009_020dbfbc[44] = {
+TitleCharacterFn data_ov009_020dbfbc[44] = {
     data_ov009_020dad40_inline(), data_ov009_020dae98_inline(), data_ov009_020dae90_inline(),
     data_ov009_020dae88_inline(), data_ov009_020dae80_inline(), data_ov009_020dae78_inline(),
     data_ov009_020dae70_inline(), data_ov009_020dae68_inline(), data_ov009_020dae60_inline(),

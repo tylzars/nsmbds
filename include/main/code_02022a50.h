@@ -5,7 +5,7 @@
 #include "code_0204f4e0.h"
 #include "code_0204e924.h"
 
-struct Unk02022cb4;
+struct LoadedFile;
 
 struct ParticleFileHeader;
 
@@ -57,8 +57,8 @@ public:
     void InitSecondEmitterManager();
     void InitEmitterManagers(s32 a);
 
-    /* 04 */ Unk02022cb4 *mFirstResourceFile;
-    /* 08 */ Unk02022cb4 *mSecondResourceFile;
+    /* 04 */ LoadedFile *mFirstResourceFile;
+    /* 08 */ LoadedFile *mSecondResourceFile;
     /* 0c */ Unk0204f4e0M *mFirstEmitterManager;
     /* 10 */ Unk0204f4e0M *mSecondEmitterManager;
     /* 14 */ EmitterEntryTable mEntryTable;
@@ -99,9 +99,9 @@ const SecondResourceRow *FindSecondResourceRow(s32 flatIndex);
 u32 AllocEmitterPoolBytes(s32 a);
 void func_020232bc(ReactiveObject *a, Vector *b);
 s32 AllocTextureOffsetFromEndCallback(s32 a);
-Unk02022cb4 *GetEmitterResourceFile(void);
-void SetEmitterResourceFile(Unk02022cb4 *a);
-Unk02022cb4 *func_02023308(void);
-void func_02023318(Unk02022cb4 *a);
+LoadedFile *GetEmitterResourceFile(void);
+void SetEmitterResourceFile(LoadedFile *a);
+LoadedFile *func_02023308(void);
+void func_02023318(LoadedFile *a);
 BOOL func_02023328(u32 a);
 BOOL func_0202334c(u32 a);

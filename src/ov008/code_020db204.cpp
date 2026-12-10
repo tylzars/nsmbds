@@ -106,7 +106,7 @@ void RoamingModel::StartAnimations(s32 animationIndex) {
 }
 
 BOOL LoadFilesAndTexPlttBase(void) {
-    Unk02022cb4 *modelFile = func_02009c64(FILE_ENEMY_HAMMER_BROS_NSBMD, 0);
+    LoadedFile *modelFile = func_02009c64(FILE_ENEMY_HAMMER_BROS_NSBMD, 0);
     if (modelFile != 0) {
         NNSG3dResMdlSet *modelSet = NNS_G3dGetMdlSet((NNSG3dResFileHeader *) modelFile);
         NNSG3dResDictEntryHeader *e1 = PTR_AT(NNSG3dResDictEntryHeader, &modelSet->mDict, modelSet->mDict.mOfsEntry);
@@ -187,14 +187,14 @@ s32 ScriptedCursor::TryCreateModelsOrLocateTexture() {
 }
 
 s32 ScriptedCursor::Release() {
-    data_ov008_020ee3d8 = data_ov008_020ee3d8 | 4;
+    gWorldMapFlags = gWorldMapFlags | 4;
     return 1;
 }
 
 void ScriptedCursor::NotifyEndRequested() {}
 
 s32 ScriptedCursor::DrawObject() {
-    if ((data_ov008_020ee3d8 & 1) != 0) {
+    if ((gWorldMapFlags & 1) != 0) {
         if (mIsModelShown != 0) {
             Vector v1(0x1000, 0x1000, 0x1000);
             func_02044814(&data_0208b6e8, mPos.x, mPos.y, mPos.z);
@@ -203,7 +203,7 @@ s32 ScriptedCursor::DrawObject() {
             mNodePos.x = data_0208b6e8.mRows[3].x;
             mNodePos.y = data_0208b6e8.mRows[3].y;
             mNodePos.z = data_0208b6e8.mRows[3].z;
-            if ((data_ov008_020ee3d8 & 1) != 0) {
+            if ((gWorldMapFlags & 1) != 0) {
                 if (mIsAnimationReversed != 0) {
                     func_02044888(&data_0208b6e8, -0x8000);
                 }
@@ -236,7 +236,7 @@ s32 ScriptedCursor::AdvanceOnExecute() {
     if (gIsMapPaused != 0) {
         return 1;
     }
-    if ((data_ov008_020ee3d8 & 1) != 0) {
+    if ((gWorldMapFlags & 1) != 0) {
         AdvanceState();
     }
     return 1;
@@ -312,7 +312,7 @@ void ScriptedCursor::AdvanceFollowPath() {
     u8 v5 = mScriptPairPtr[1];
     if ((v5 & 4) != 0) {
         gBuildingIndex = v5 & 3;
-        data_ov008_020ee3d8 = data_ov008_020ee3d8 | 0x10;
+        gWorldMapFlags = gWorldMapFlags | 0x10;
     } else if ((v5 & 8) != 0) {
         mScale.x = 0x1000;
         mScale.y = 0x1000;
@@ -357,7 +357,7 @@ void ScriptedCursor::AdvanceHideTimer() {
         return;
     }
     mIsModelShown = 0;
-    if ((data_ov008_020ee3d8 & 8) != 0) {
+    if ((gWorldMapFlags & 8) != 0) {
         gCameraHorizontal = gCameraTargetPos.x;
         gIsTargetFromCameraHorizontal = 1;
         this->RequestEnd();

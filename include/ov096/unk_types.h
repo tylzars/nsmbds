@@ -134,4 +134,4 @@ public:
 };
 
 BOOL ResetNextZIndex(void);
-Unk02022cb4 *LoadFileById(u32 a);
+LoadedFile *LoadFileById(u32 a);

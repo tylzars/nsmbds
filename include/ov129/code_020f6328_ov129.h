@@ -28,6 +28,6 @@ extern const s32 *gTwoAngleStartByPlayerCount[];
 extern void *data_ov129_0211ea98[];
 extern void *data_ov129_02120854[];
 
-extern Unk020f53e4Fn gRectangleStepAdvanceFuncs[];
-extern Unk020f53e4Fn gTwoAngleStepAdvanceFuncs[];
-extern Unk020f53e4Fn gEllipseStepAdvanceFuncs[];
+extern MultiCatcherSceneFn gRectangleStepAdvanceFuncs[];
+extern MultiCatcherSceneFn gTwoAngleStepAdvanceFuncs[];
+extern MultiCatcherSceneFn gEllipseStepAdvanceFuncs[];

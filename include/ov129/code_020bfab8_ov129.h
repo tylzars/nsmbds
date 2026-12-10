@@ -34,10 +34,10 @@ struct Unk020bfab8B {
     /* 15 */ u8 pad_15[0x3];
 };
 
-class UnkStruct_020bfab8 {
+class EntriesAndCounters {
 public:
-    UnkStruct_020bfab8();
-    virtual ~UnkStruct_020bfab8();
+    EntriesAndCounters();
+    virtual ~EntriesAndCounters();
     BOOL DoCounterValuesMatch();
     BOOL IsCounterHighest(s32 a);
     u8 ComputeCounterRank(s32 a);
@@ -96,7 +96,7 @@ public:
     /* fb */ u8 pad_fb[0x1];
 };
 
-extern UnkStruct_020bfab8 *gLiveCounters;
+extern EntriesAndCounters *gLiveCounters;
 extern const s32 gSixDigitGlyphBases[];
 extern const s32 gCounterGlyphBases[];
 extern const s32 gEntryLayoutXByCount[];

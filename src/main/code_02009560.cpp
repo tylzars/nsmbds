@@ -240,11 +240,11 @@ NNSG3dResFileHeader *FindSlotFileData(u32 fileId) {
     return 0;
 }
 
-Unk02022cb4 *func_02009c64(u32 fileId, u8 compression) {
+LoadedFile *func_02009c64(u32 fileId, u8 compression) {
     if (data_02085e0c == 0) {
-        return (Unk02022cb4 *) AcquireHeapFileSlot(fileId, data_02086a30, 128, compression);
+        return (LoadedFile *) AcquireHeapFileSlot(fileId, data_02086a30, 128, compression);
     }
-    return (Unk02022cb4 *) AcquireHeapFileSlot(fileId, gAlternateFileSlots, 128, compression);
+    return (LoadedFile *) AcquireHeapFileSlot(fileId, gAlternateFileSlots, 128, compression);
 }
 
 void *AcquireBufferFileInActiveSlots(u32 fileId, u8 compression) {
@@ -403,7 +403,7 @@ void SetFileLoadCallback(void) {
 }
 
 void func_02009828(void *a, u32 b) {
-    func_02044418((struct Unk0204430c *) a, ComputeFileTableId(b));
+    func_02044418((struct ReferenceCountedFile *) a, ComputeFileTableId(b));
 }
 
 void *LoadFileIdToHeapCallback(u32 fileId) {

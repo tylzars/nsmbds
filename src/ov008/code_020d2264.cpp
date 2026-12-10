@@ -43,126 +43,126 @@
 
 inline Vector::Vector() {}
 
-static inline Unk020d2264Fn data_ov008_020e945c_inline() {
+static inline WorldMapFn data_ov008_020e945c_inline() {
     return &WorldMap::EnterRevealPaths;
 }
-static inline Unk020d2264Fn data_ov008_020e9414_inline() {
+static inline WorldMapFn data_ov008_020e9414_inline() {
     return &WorldMap::AdvanceTravel;
 }
-static inline Unk020d2264Fn data_ov008_020e9434_inline() {
+static inline WorldMapFn data_ov008_020e9434_inline() {
     return &WorldMap::EnterScriptedTravelTimer;
 }
-static inline Unk020d2264Fn data_ov008_020e9404_inline() {
+static inline WorldMapFn data_ov008_020e9404_inline() {
     return &WorldMap::func_ov008_020d4784;
 }
-static inline Unk020d2264Fn data_ov008_020e9424_inline() {
+static inline WorldMapFn data_ov008_020e9424_inline() {
     return &WorldMap::AdvanceLeaveTimer;
 }
-static inline Unk020d2264Fn data_ov008_020e940c_inline() {
+static inline WorldMapFn data_ov008_020e940c_inline() {
     return &WorldMap::AdvanceScriptedTravel;
 }
-static inline Unk020d2264Fn data_ov008_020e9444_inline() {
+static inline WorldMapFn data_ov008_020e9444_inline() {
     return &WorldMap::EnterBridge;
 }
-static inline Unk020d2264Fn data_ov008_020e93fc_inline() {
+static inline WorldMapFn data_ov008_020e93fc_inline() {
     return &WorldMap::EnterRequirementMessage;
 }
-static inline Unk020d2264Fn data_ov008_020e93c4_inline() {
+static inline WorldMapFn data_ov008_020e93c4_inline() {
     return &WorldMap::AdvanceApproachCursor;
 }
-static inline Unk020d2264Fn data_ov008_020e941c_inline() {
+static inline WorldMapFn data_ov008_020e941c_inline() {
     return &WorldMap::AdvanceTravel;
 }
-static inline Unk020d2264Fn data_ov008_020e93f4_inline() {
+static inline WorldMapFn data_ov008_020e93f4_inline() {
     return &WorldMap::EnterRemoveKinoko;
 }
-static inline Unk020d2264Fn data_ov008_020e93bc_inline() {
+static inline WorldMapFn data_ov008_020e93bc_inline() {
     return &WorldMap::EnterScriptedCursor;
 }
-static inline Unk020d2264Fn data_ov008_020e93cc_inline() {
+static inline WorldMapFn data_ov008_020e93cc_inline() {
     return &WorldMap::AdvanceScrollView;
 }
-static inline Unk020d2264Fn data_ov008_020e93a4_inline() {
+static inline WorldMapFn data_ov008_020e93a4_inline() {
     return &WorldMap::AdvanceRevealPaths;
 }
 u32 gInAirEmitterKinds[2] = {0xd, 0xe};
-static inline Unk020d2264Fn data_ov008_020e942c_inline() {
+static inline WorldMapFn data_ov008_020e942c_inline() {
     return &WorldMap::AdvanceNodeOpen;
 }
-static inline Unk020d2264Fn data_ov008_020e93d4_inline() {
+static inline WorldMapFn data_ov008_020e93d4_inline() {
     return &WorldMap::AdvanceRemoveDragon;
 }
-static inline Unk020d2264Fn data_ov008_020e944c_inline() {
+static inline WorldMapFn data_ov008_020e944c_inline() {
     return &WorldMap::EnterAppearKinoko;
 }
-static inline Unk020d2264Fn data_ov008_020e93dc_inline() {
+static inline WorldMapFn data_ov008_020e93dc_inline() {
     return &WorldMap::EnterBlinkFanfareAndPulseScale;
 }
-static inline Unk020d2264Fn data_ov008_020e93ac_inline() {
+static inline WorldMapFn data_ov008_020e93ac_inline() {
     return &WorldMap::AdvanceAppearKinoko;
 }
-static inline Unk020d2264Fn data_ov008_020e9454_inline() {
+static inline WorldMapFn data_ov008_020e9454_inline() {
     return &WorldMap::AdvanceRoamingMove;
 }
-static inline Unk020d2264Fn data_ov008_020e93e4_inline() {
+static inline WorldMapFn data_ov008_020e93e4_inline() {
     return &WorldMap::EnterRemoveDragon;
 }
 u32 gOnGroundObjectKinds[2] = {0x15, 0x16};
-static inline Unk020d2264Fn data_ov008_020e9394_inline() {
+static inline WorldMapFn data_ov008_020e9394_inline() {
     return &WorldMap::AdvanceInput;
 }
-static inline Unk020d2264Fn data_ov008_020e93b4_inline() {
+static inline WorldMapFn data_ov008_020e93b4_inline() {
     return &WorldMap::AdvanceRemoveKinoko;
 }
-static inline Unk020d2264Fn data_ov008_020e939c_inline() {
+static inline WorldMapFn data_ov008_020e939c_inline() {
     return &WorldMap::AdvanceRemoveRoaming;
 }
-static inline Unk020d2264Fn data_ov008_020e94dc_inline() {
+static inline WorldMapFn data_ov008_020e94dc_inline() {
     return &WorldMap::AdvanceRequirementMessage;
 }
-static inline Unk020d2264Fn data_ov008_020e94d4_inline() {
+static inline WorldMapFn data_ov008_020e94d4_inline() {
     return &WorldMap::EnterInput;
 }
-static inline Unk020d2264Fn data_ov008_020e94cc_inline() {
+static inline WorldMapFn data_ov008_020e94cc_inline() {
     return &WorldMap::EnterLeaveTimer;
 }
-static inline Unk020d2264Fn data_ov008_020e94c4_inline() {
+static inline WorldMapFn data_ov008_020e94c4_inline() {
     return &WorldMap::EnterTravel;
 }
-static inline Unk020d2264Fn data_ov008_020e94bc_inline() {
+static inline WorldMapFn data_ov008_020e94bc_inline() {
     return &WorldMap::EnterTravel;
 }
-static inline Unk020d2264Fn data_ov008_020e94b4_inline() {
+static inline WorldMapFn data_ov008_020e94b4_inline() {
     return &WorldMap::EnterScriptedTravel;
 }
-static inline Unk020d2264Fn data_ov008_020e94ac_inline() {
+static inline WorldMapFn data_ov008_020e94ac_inline() {
     return &WorldMap::EnterBuildingEntry;
 }
-static inline Unk020d2264Fn data_ov008_020e94a4_inline() {
+static inline WorldMapFn data_ov008_020e94a4_inline() {
     return &WorldMap::EnterNodeOpen;
 }
-static inline Unk020d2264Fn data_ov008_020e949c_inline() {
+static inline WorldMapFn data_ov008_020e949c_inline() {
     return &WorldMap::EnterRoamingMove;
 }
-static inline Unk020d2264Fn data_ov008_020e9494_inline() {
+static inline WorldMapFn data_ov008_020e9494_inline() {
     return &WorldMap::AdvanceBuildingEntry;
 }
-static inline Unk020d2264Fn data_ov008_020e948c_inline() {
+static inline WorldMapFn data_ov008_020e948c_inline() {
     return &WorldMap::AdvanceBridge;
 }
-static inline Unk020d2264Fn data_ov008_020e9484_inline() {
+static inline WorldMapFn data_ov008_020e9484_inline() {
     return &WorldMap::EnterRemoveRoaming;
 }
-static inline Unk020d2264Fn data_ov008_020e947c_inline() {
+static inline WorldMapFn data_ov008_020e947c_inline() {
     return &WorldMap::AdvanceScriptedCursor;
 }
-static inline Unk020d2264Fn data_ov008_020e9474_inline() {
+static inline WorldMapFn data_ov008_020e9474_inline() {
     return &WorldMap::AdvanceBlinkFanfareAndPulseScale;
 }
-static inline Unk020d2264Fn data_ov008_020e946c_inline() {
+static inline WorldMapFn data_ov008_020e946c_inline() {
     return &WorldMap::func_ov008_020d45c0;
 }
-static inline Unk020d2264Fn data_ov008_020e9464_inline() {
+static inline WorldMapFn data_ov008_020e9464_inline() {
     return &WorldMap::AdvanceScriptedTravelTimer;
 }
 
@@ -363,7 +363,7 @@ s32 WorldMap::TryInitOnCreate() {
     mScrollIndicatorOffset.mY = 0x1000;
     mScrollIndicatorAngle = 0;
     mIsScriptedTravelPending = 0;
-    if ((u16) (gCurrentNodes[data_02088bdc.mCourseIndex].mBits & 0x66) != 0 && (data_ov008_020ee3d8 & 0x80) != 0) {
+    if ((u16) (gCurrentNodes[data_02088bdc.mCourseIndex].mBits & 0x66) != 0 && (gWorldMapFlags & 0x80) != 0) {
         mIsScriptedTravelPending = 1;
         data_ov008_020ee388 = 0;
         u16 v8 = gCurrentNodes[data_02088bdc.mCourseIndex].mBits;
@@ -518,14 +518,14 @@ s32 WorldMap::TryInitOnCreate() {
         } else {
             mKinokoIndex = v6;
             if ((u16) (data_02088bdc.mWorldFlags.mWords[v1] & 0x1000) != 0) {
-                if ((data_ov008_020ee3d8 & 0x100) != 0 && v2 == 0) {
+                if ((gWorldMapFlags & 0x100) != 0 && v2 == 0) {
                     mKinokoFlags[v3] = 15;
                     mIsKinokoRemovePending = 1;
                     data_02088bdc.mWorldFlags.mWords[v1] &= ~0x1000;
                 } else {
                     mKinokoFlags[v3] = 27;
                 }
-            } else if ((data_ov008_020ee3d8 & 0x100) != 0) {
+            } else if ((gWorldMapFlags & 0x100) != 0) {
                 if ((u16) (gCurrentNodes[data_02088bdc.mCourseIndex].mBits & 1) != 0) {
                     s32 v15 = data_02085aa0 % 100;
                     for (v6 = 1; v6 < 10; v6++) {
@@ -599,18 +599,18 @@ s32 WorldMap::TryInitOnCreate() {
                     mBuildings[v18].StartAnimation(1, 0, 0x1000, 0);
                     mBuildingFlags[v18] |= 0x44;
                 } else if ((u16) (gCurrentNodes[data_02088bdc.mCourseIndex].mBits & 0x66) != 0 &&
-                           (data_ov008_020ee3d8 & 0x100) != 0 && data_02085ac8[0] == 0) {
+                           (gWorldMapFlags & 0x100) != 0 && data_02085ac8[0] == 0) {
                     mBuildings[v18].StartAnimation(0, 0x40000000, 0x1000, 0);
                     mBuildingFlags[v18] |= 0x62;
                     mUnk_22eb = 1;
                     mIsBuildingAnimationDone = 0;
-                    data_ov008_020ee3d8 |= 0x200;
+                    gWorldMapFlags |= 0x200;
                     mHasPendingMessage |= 0x10;
                 }
             }
         }
     }
-    if ((data_ov008_020ee3d8 & 0x100) != 0 && data_02085ac8[0] == 0) {
+    if ((gWorldMapFlags & 0x100) != 0 && data_02085ac8[0] == 0) {
         data_02088bdc.mFirstEntryFlags.mFlagsByEntry[v1][v2] |= 0x10;
     }
     if (mBridgeFlags != 0) {
@@ -639,7 +639,7 @@ s32 WorldMap::TryInitOnCreate() {
         }
     }
     func_ov008_020d21d0((s32) this, v2);
-    if ((data_ov008_020ee3d8 & 0x100) != 0 && (u8) (data_02088bdc.mFirstEntryFlags.mFlagsByEntry[v1][v2] & 0x80) != 0) {
+    if ((gWorldMapFlags & 0x100) != 0 && (u8) (data_02088bdc.mFirstEntryFlags.mFlagsByEntry[v1][v2] & 0x80) != 0) {
         for (v3 = 0; v3 < 4; v3++) {
             u8 v21 = gCurrentNodePositionsAndReveals[v2].mRevealPathIndices[data_02085ac8[0]][v3];
             if (v21 == 0) {
@@ -927,10 +927,10 @@ s32 WorldMap::DrawObject() {
         func_ov010_02105640_inline(gCameraTargetPos, mCursorPos.x, 0, 0);
     }
     if ((mScrollIndicatorFlags & 1) != 0) {
-        func_0200421c(8, &data_ov054_0216e73c, 0, 0, 0, 0, 0, 0, 0, mScrollIndicatorOffset.mX, 0);
+        AddMainOamEntriesAtEntryPos(8, &data_ov054_0216e73c, 0, 0, 0, 0, 0, 0, 0, mScrollIndicatorOffset.mX, 0);
     }
     if ((mScrollIndicatorFlags & 2) != 0) {
-        func_0200421c(9, &data_ov054_0216e75c, 0, 0, 0, 0, 0, 0, 0, -mScrollIndicatorOffset.mX, 0);
+        AddMainOamEntriesAtEntryPos(9, &data_ov054_0216e75c, 0, 0, 0, 0, 0, 0, 0, -mScrollIndicatorOffset.mX, 0);
     }
     func_02044814(&data_0208b6e8, mPos.x, mPos.y, mPos.z);
     mMapNsbmd.mDrawMatrix = data_0208b6e8;
@@ -1154,7 +1154,7 @@ s32 WorldMap::AdvanceOnExecute() {
                         StartSoundId(SE_OBJ_MAP_FLAG_HATAMEKI, 0);
                     } else if (g == 35) {
                         if (data_02088bdc.mWorldIndex != 7 || data_02088bdc.mCourseIndex != 6) {
-                            data_ov008_020ee3d8 = data_ov008_020ee3d8 | 1;
+                            gWorldMapFlags = gWorldMapFlags | 1;
                         }
                     }
                     if (mBuildings[e].mFrameIndexCounter.IsAtEnd() != 0) {
@@ -1363,7 +1363,7 @@ void WorldMap::AdvanceLeaveTimer() {
 }
 
 void WorldMap::EnterTravel() {
-    data_ov008_020ee3d8 = data_ov008_020ee3d8 | 0x20;
+    gWorldMapFlags = gWorldMapFlags | 0x20;
     u8 v1;
     if (mState == WORLD_MAP_STATE_TRAVEL) {
         WorldMapNodeExit *v2 = mTakenExit;
@@ -1460,7 +1460,7 @@ void WorldMap::AdvanceTravel() {
     data_02088bdc.mCourseIndex = mDestinationNode;
     func_ov008_020d21d0((s32) this, mDestinationNode);
     RefreshRoamingKindAndEnableHandlers();
-    data_ov008_020ee3d8 = data_ov008_020ee3d8 & ~0x20;
+    gWorldMapFlags = gWorldMapFlags & ~0x20;
     func_0201ec88(gCurrentNodes[data_02088bdc.mCourseIndex].mFlatItemIndex);
 }
 
@@ -1571,11 +1571,11 @@ void WorldMap::AdvanceScriptedTravel() {
                 return;
             }
             s32 a = 0;
-            if ((data_ov008_020ee3d8 & 0x200) == 0) {
+            if ((gWorldMapFlags & 0x200) == 0) {
                 a = 1;
             }
             if ((u16) (gCurrentNodes[data_02088bdc.mCourseIndex].mBits & 0x10) != 0) {
-                if ((data_ov008_020ee3d8 & 0x400) == 0) {
+                if ((gWorldMapFlags & 0x400) == 0) {
                     a = 1;
                 }
             } else {
@@ -1616,9 +1616,8 @@ void WorldMap::AdvanceScriptedTravel() {
             s32 v4 = ComputeNextWorldIndex(data_02088bdc.mWorldIndex);
             mScriptPairPtr = mScriptPairPtr + 2;
             if ((u16) (gCurrentNodes[data_02088bdc.mCourseIndex].mBits & 0x10) != 0) {
-                if ((data_ov008_020ee3d8 & 0x100) != 0) {
-                    if ((data_ov008_020ee3d8 & 0x200) != 0 ||
-                        (u16) (data_02088bdc.mWorldFlags.mWords[v4] & 0x40) == 0) {
+                if ((gWorldMapFlags & 0x100) != 0) {
+                    if ((gWorldMapFlags & 0x200) != 0 || (u16) (data_02088bdc.mWorldFlags.mWords[v4] & 0x40) == 0) {
                         if (mScriptPairPtr[0] != 0xff) {
                             StartScriptedCursorPath();
                             mStep = 1;
@@ -1633,9 +1632,8 @@ void WorldMap::AdvanceScriptedTravel() {
                 CreateEmitterAt(gInAirEmitterKinds[mIsTiny], &mCursorPos);
             }
             FinishCursorFrame();
-            if ((u16) (gCurrentNodes[data_02088bdc.mCourseIndex].mBits & 0x10) != 0 &&
-                (data_ov008_020ee3d8 & 0x100) != 0 &&
-                ((data_ov008_020ee3d8 & 0x200) != 0 || (u16) (data_02088bdc.mWorldFlags.mWords[v4] & 0x40) == 0)) {
+            if ((u16) (gCurrentNodes[data_02088bdc.mCourseIndex].mBits & 0x10) != 0 && (gWorldMapFlags & 0x100) != 0 &&
+                ((gWorldMapFlags & 0x200) != 0 || (u16) (data_02088bdc.mWorldFlags.mWords[v4] & 0x40) == 0)) {
                 CombineWorldFlagBitAndRequestScene();
             } else {
                 StartPendingMessage();
@@ -1899,7 +1897,7 @@ void WorldMap::AdvanceRoamingMove() {
             SetState(WORLD_MAP_STATE_INPUT);
         }
     }
-    data_ov008_020ee3d8 = data_ov008_020ee3d8 & ~0x40;
+    gWorldMapFlags = gWorldMapFlags & ~0x40;
 }
 
 void WorldMap::EnterRemoveRoaming() {
@@ -2301,20 +2299,20 @@ void WorldMap::AdvanceApproachCursor() {
 void WorldMap::EnterScriptedCursor() {
     data_ov008_020ee388 = 0;
     if (mIsPathRevealPending != 0) {
-        data_ov008_020ee3d8 = data_ov008_020ee3d8 | 8;
+        gWorldMapFlags = gWorldMapFlags | 8;
     }
 }
 
 void WorldMap::AdvanceScriptedCursor() {
-    if ((data_ov008_020ee3d8 & 0x10) != 0) {
+    if ((gWorldMapFlags & 0x10) != 0) {
         u8 a = gBuildingIndex;
-        data_ov008_020ee3d8 = data_ov008_020ee3d8 & ~0x10;
+        gWorldMapFlags = gWorldMapFlags & ~0x10;
         mBuildings[a].StartAnimation(2, 0x40000000, 0x1000, 0);
         mBuildingFlags[a] = mBuildingFlags[a] | 0x10;
         func_ov008_020d2024(this, a);
         StartSoundId(SE_OBJ_SHIRO_BOYON, 0);
     }
-    if ((data_ov008_020ee3d8 & 4) == 0) {
+    if ((gWorldMapFlags & 4) == 0) {
         return;
     }
     if (mScriptIndex == 0) {
@@ -2652,7 +2650,7 @@ void WorldMap::AdvanceBridge() {
             if (mUnk_2220 != 0) {
                 mUnk_2220 = mUnk_2220 - 1;
                 if (mUnk_2220 == 0) {
-                    data_ov008_020ee3d8 = data_ov008_020ee3d8 | 1;
+                    gWorldMapFlags = gWorldMapFlags | 1;
                     SetState(WORLD_MAP_STATE_SCRIPTED_CURSOR);
                 }
             }
@@ -2832,7 +2830,7 @@ BOOL WorldMap::TryEnterScriptedCursorOrTravelTimer() {
         data_02088bdc.mWorldFlags.mWords[worldIndex] |= 2;
         mScriptIndex = 0;
         v1 = 1;
-    } else if ((data_ov008_020ee3d8 & 0x100) != 0 && data_02085ac8[0] == 0) {
+    } else if ((gWorldMapFlags & 0x100) != 0 && data_02085ac8[0] == 0) {
         u16 c = gCurrentNodes[data_02088bdc.mCourseIndex].mBits;
         if ((u16) (c & 2) != 0 && (u16) (b & 4) == 0) {
             data_02088bdc.mWorldFlags.mWords[worldIndex] |= 0x104;
@@ -2855,7 +2853,7 @@ BOOL WorldMap::TryEnterScriptedCursorOrTravelTimer() {
     if (v1 != 0) {
         if (CreateWithStartValues(PROCESS_KIND_SCRIPTED_CURSOR, mScriptIndex, 0, 0, 0, 0) != 0) {
             if (mUnk_22eb == 0) {
-                data_ov008_020ee3d8 = data_ov008_020ee3d8 | 1;
+                gWorldMapFlags = gWorldMapFlags | 1;
             }
             mUnk_22eb = 0;
             CreateWithStartValues(PROCESS_KIND_SCRIPTED_CURSOR, mScriptIndex | 0x10000000, 0, 0, 0, 0);
@@ -2863,7 +2861,7 @@ BOOL WorldMap::TryEnterScriptedCursorOrTravelTimer() {
             return TRUE;
         }
     } else {
-        if ((data_ov008_020ee3d8 & 0x100) != 0 && data_02085ac8[0] == 0) {
+        if ((gWorldMapFlags & 0x100) != 0 && data_02085ac8[0] == 0) {
             u16 d = gCurrentNodes[data_02088bdc.mCourseIndex].mBits;
             if ((u16) (d & 2) != 0 && (u16) (data_02088bdc.mWorldFlags.mWords[worldIndex] & 0x100) == 0) {
                 data_02088bdc.mWorldFlags.mWords[worldIndex] |= 0x100;
@@ -2879,11 +2877,11 @@ BOOL WorldMap::TryEnterScriptedCursorOrTravelTimer() {
                 mHasPendingMessage = 2;
             }
         }
-        if ((u16) (gCurrentNodes[data_02088bdc.mCourseIndex].mBits & 0x10) != 0 && (data_ov008_020ee3d8 & 0x100) != 0) {
+        if ((u16) (gCurrentNodes[data_02088bdc.mCourseIndex].mBits & 0x10) != 0 && (gWorldMapFlags & 0x100) != 0) {
             s32 e = ComputeNextWorldIndex(worldIndex);
-            if ((data_ov008_020ee3d8 & 0x200) != 0 || (u16) (data_02088bdc.mWorldFlags.mWords[e] & 0x40) == 0) {
+            if ((gWorldMapFlags & 0x200) != 0 || (u16) (data_02088bdc.mWorldFlags.mWords[e] & 0x40) == 0) {
                 data_02085ac4 = e | 0x3000;
-                data_ov008_020ee3d8 = data_ov008_020ee3d8 | 0x400;
+                gWorldMapFlags = gWorldMapFlags | 0x400;
                 SetState(WORLD_MAP_STATE_SCRIPTED_TRAVEL_TIMER);
                 return TRUE;
             }
@@ -3198,7 +3196,7 @@ Vector gFixedObjectPositions[2] = {
     Vector(0x434000, 0x8000, 0xc000),
 };
 
-Unk020d2264Fn gWorldMapStateEnterFuncs[] = {
+WorldMapFn gWorldMapStateEnterFuncs[] = {
     data_ov008_020e94d4_inline(), data_ov008_020e94cc_inline(), data_ov008_020e94c4_inline(),
     data_ov008_020e94bc_inline(), data_ov008_020e94b4_inline(), data_ov008_020e94ac_inline(),
     data_ov008_020e94a4_inline(), data_ov008_020e949c_inline(), data_ov008_020e9484_inline(),
@@ -3207,7 +3205,7 @@ Unk020d2264Fn gWorldMapStateEnterFuncs[] = {
     data_ov008_020e9434_inline(), data_ov008_020e93e4_inline(), data_ov008_020e93fc_inline(),
     data_ov008_020e9444_inline(), data_ov008_020e93dc_inline()};
 
-Unk020d2264Fn gWorldMapStateAdvanceFuncs[] = {
+WorldMapFn gWorldMapStateAdvanceFuncs[] = {
     data_ov008_020e9394_inline(), data_ov008_020e9424_inline(), data_ov008_020e941c_inline(),
     data_ov008_020e9414_inline(), data_ov008_020e940c_inline(), data_ov008_020e9494_inline(),
     data_ov008_020e942c_inline(), data_ov008_020e9454_inline(), data_ov008_020e939c_inline(),

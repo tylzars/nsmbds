@@ -14,7 +14,7 @@
 class Gorem;
 class Collider;
 
-typedef BOOL (Gorem::*Unk02178464Fn)();
+typedef BOOL (Gorem::*GoremFn)();
 
 // Gorem: gorem is the Japanese spelling of golem (gooremu), the stem of the gorem_* enemy files.
 class Gorem : public AnimatedModelObject {
@@ -59,7 +59,7 @@ public:
     void CreateDropFromIndex();
     void RemoveAllHeads();
     void AdvanceCurrentFuncOrDefault();
-    BOOL SetCurrentFunc(Unk02178464Fn *a);
+    BOOL SetCurrentFunc(GoremFn *a);
 
     /* 4bc */ ModelRender mGoremHead1Nsbmd;
     /* 54c */ AnimationHolder mGoremNsbtp;
@@ -71,7 +71,7 @@ public:
     /* 6a4 */ FixedTileBoundsRecord mColliderBox;
     /* 6b4 */ FixedTileBoundsRecord mUnk_6b4;
     /* 6c4 */ Vector mNodePos;
-    /* 6d4 */ Unk02178464Fn *mCurrentFuncEntry;
+    /* 6d4 */ GoremFn *mCurrentFuncEntry;
     /* 6d8 */ s32 mHeadOffsetY;
     /* 6dc */ s32 mLastFootstepFrame;
     /* 6e0 */ s32 mDropIndex;
@@ -99,17 +99,17 @@ void RequestRemoveHeadOnContact(Gorem *a, SlotPlayer *b);
 BOOL LoadGoremFiles();
 Process *CreateGorem();
 
-extern Unk02178464Fn gLeapFuncEntry;
-extern Unk02178464Fn gCrouchThenLeapFuncEntry;
-extern Unk02178464Fn gWhilePlayerNearFuncEntry;
-extern Unk02178464Fn gUntilPlayerNearFuncEntry;
-extern Unk02178464Fn gHoldAfterHeadRemovedFuncEntry;
-extern Unk02178464Fn gReverseAnimationFuncEntry;
-extern Unk02178464Fn gRotateToZeroFuncEntry;
-extern Unk02178464Fn gFlipFacingAndRotateFuncEntry;
-extern Unk02178464Fn gStrideFuncEntry;
-extern Unk02178464Fn gHoldThenMatchFacingFuncEntry;
-extern Unk02178464Fn gLandAnimationFuncEntry;
+extern GoremFn gLeapFuncEntry;
+extern GoremFn gCrouchThenLeapFuncEntry;
+extern GoremFn gWhilePlayerNearFuncEntry;
+extern GoremFn gUntilPlayerNearFuncEntry;
+extern GoremFn gHoldAfterHeadRemovedFuncEntry;
+extern GoremFn gReverseAnimationFuncEntry;
+extern GoremFn gRotateToZeroFuncEntry;
+extern GoremFn gFlipFacingAndRotateFuncEntry;
+extern GoremFn gStrideFuncEntry;
+extern GoremFn gHoldThenMatchFacingFuncEntry;
+extern GoremFn gLandAnimationFuncEntry;
 extern const s32 gLeapSpeedX[2];
 extern const s32 gStrideSpeedX[2];
 extern const s32 gMoveAwayRangeX[2];

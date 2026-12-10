@@ -236,7 +236,7 @@ void RestoreSavedVolumeTargets(void);
 
 #define VALUE_TABLE_SCENE_TALLY_COUNT_MAX 9999
 
-class ValueTableScene : public UnkStruct_02099be0 {
+class ValueTableScene : public Scene {
 public:
     ValueTableScene();
     virtual ~ValueTableScene();
@@ -403,10 +403,10 @@ extern const Unk020fb2f8 gStartPositions[];
 void StartSoundWithPanFromFixedX(s32 soundId, s32 b);
 
 void AddFallMarker(s32 a, s32 b);
-NNSG3dResFileHeader *func_ov130_02124a00(Unk0204430c *a);
-NNSG3dResFileHeader *func_ov130_021249cc(Unk0204430c *a);
+NNSG3dResFileHeader *func_ov130_02124a00(ReferenceCountedFile *a);
+NNSG3dResFileHeader *func_ov130_021249cc(ReferenceCountedFile *a);
 void *func_ov130_02124a5c(void *a, u32 b);
-Unk0204430c *func_ov130_02124a48(Unk0204430c *a);
+ReferenceCountedFile *func_ov130_02124a48(ReferenceCountedFile *a);
 
 typedef struct Unk02105d34 {
     /* 00 */ s32 mPosX;

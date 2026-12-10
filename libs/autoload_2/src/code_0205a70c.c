@@ -287,7 +287,7 @@ L3:
     }
 }
 
-void *func_0205a70c(NNSG3dResFileHeader *a, u32 b) {
+void *GetFileEntryByIndex(NNSG3dResFileHeader *a, u32 b) {
     Unk0205a70cB *p = PTR_AT(Unk0205a70cB, a, *PTR_AT(s32, a, a->mHeaderSize));
     NNSG3dResDictEntryHeader *d = PTR_AT(NNSG3dResDictEntryHeader, &p->mUnk_08, p->mUnk_08.mOfsEntry);
     s32 *e = PTR_AT(s32, d->mData, d->mSizeUnit * b);

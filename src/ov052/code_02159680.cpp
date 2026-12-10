@@ -782,15 +782,17 @@ void WinMarks::DrawMarks(PlayerPanel *panel) {
                 markScale.mX = mMarkScale.mX;
                 markScale.mY = mMarkScale.mY;
             }
-            func_0200421c(*markImageIndexPtr, layout->mMarkRecord, 0, 0, 0, (s64) (&markScale), 0, 0, 0, 0, 0);
+            AddMainOamEntriesAtEntryPos(*markImageIndexPtr, layout->mMarkRecord, 0, 0, 0, (s64) (&markScale), 0, 0, 0,
+                                        0, 0);
         }
     }
 
     if (panel->mSlotIndex == gCurrentSlot) {
         paletteIndex = 6;
     }
-    func_0200421c(layout->mPaletteImageIndex, layout->mPaletteImageRecord, 0, paletteIndex, 0, 0, 0, 0, 0, 0, 0);
-    func_0200421c(layout->mPlainImageIndex, layout->mPlainImageRecord, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+    AddMainOamEntriesAtEntryPos(layout->mPaletteImageIndex, layout->mPaletteImageRecord, 0, paletteIndex, 0, 0, 0, 0, 0,
+                                0, 0);
+    AddMainOamEntriesAtEntryPos(layout->mPlainImageIndex, layout->mPlainImageRecord, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
 
 void WinMarks::StartShowingWins(PlayerPanel *a) {

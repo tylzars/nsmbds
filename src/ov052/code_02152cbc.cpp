@@ -160,19 +160,19 @@ void CourseScene::InitUpperFileIdSetup() {
         s32 v34 = gSlotEntryPositions[v13].z;
         v5.x = v32;
         data_ov000_020caeb8[v13].x = v32;
-        data_ov000_020caed8[v13].x = v14;
+        gSlotViewVelocity[v13].x = v14;
         v5.y = v33;
         data_ov000_020caeb8[v13].y = v33;
-        data_ov000_020caed8[v13].y = v14;
+        gSlotViewVelocity[v13].y = v14;
         v5.z = v34;
         data_ov000_020caeb8[v13].z = v34;
-        data_ov000_020caed8[v13].z = v14;
+        gSlotViewVelocity[v13].z = v14;
     }
     gTileMapView = (TileMapView *) CreateChildOrNullIfEndRequested(PROCESS_KIND_TILE_MAP_VIEW_PROCESS, this, 0, 0);
     data_ov000_020ca8d0 &= ~0x1000;
     s32 v15 = 0;
     if ((u8) (data_0208b168[0]->mBits & 0x20) != 0) {
-        s32 v16 = data_ov000_020cae60[currentSlot][1] - 1;
+        s32 v16 = gSlotRectLeftRightFixed[currentSlot][1] - 1;
         gWrapMask = v16;
         v15 = 2;
         if (v16 == 0xfffff) {

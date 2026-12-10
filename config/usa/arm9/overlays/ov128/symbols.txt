@@ -1005,8 +1005,8 @@ _ZN15RoamerTrapScene10DrawObjectEv kind:function(arm,size=0x60) addr:0x020ec4c4
 _ZN15RoamerTrapScene16AdvanceOnExecuteEv kind:function(arm,size=0x4c) addr:0x020ec524
 _ZN15RoamerTrapScene15TryInitOnCreateEv kind:function(arm,size=0x3ac) addr:0x020ec570
 _Z21CreateRoamerTrapScenev kind:function(arm,size=0x30) addr:0x020ec91c
-_ZN18UnkStruct_020ee494D1Ev kind:function(arm,size=0x98) addr:0x020ec94c weak
-_ZN18UnkStruct_020ee494D0Ev kind:function(arm,size=0xa0) addr:0x020ec9e4 weak
+_ZN11RibbonSceneD1Ev kind:function(arm,size=0x98) addr:0x020ec94c weak
+_ZN11RibbonSceneD0Ev kind:function(arm,size=0xa0) addr:0x020ec9e4 weak
 _ZN18StackedNumberPopupD1Ev kind:function(arm,size=0x18) addr:0x020eca84 weak
 _ZN9SideBlink9DrawBlinkEi kind:function(arm,size=0x64) addr:0x020eca9c
 _ZN9SideBlink12AdvanceBlinkEv kind:function(arm,size=0x64) addr:0x020ecb00
@@ -1023,32 +1023,32 @@ _Z20AdvanceStackedPopupsv kind:function(arm,size=0x58) addr:0x020ecd70
 _Z18ClearStackedPopupsv kind:function(arm,size=0x68) addr:0x020ecdc8
 _Z15AddStackedPopupii kind:function(arm,size=0x74) addr:0x020ece30
 _ZN18StackedNumberPopup9SetupPoolEi kind:function(arm,size=0x1c) addr:0x020ecea4
-_ZN18UnkStruct_020ee49414StampLinePointEiiii kind:function(arm,size=0x164) addr:0x020ecec0
-_ZN18UnkStruct_020ee49413InitDrawingBgEi kind:function(arm,size=0xe4) addr:0x020ed024
-_ZN18UnkStruct_020ee49421TryContinueFrameStartEv kind:function(arm,size=0x190) addr:0x020ed108
-_ZN18UnkStruct_020ee49414UpdateOnVBlankEv kind:function(arm,size=0x20) addr:0x020ed298
-_ZN18UnkStruct_020ee49422TryContinueVBlankWriteEv kind:function(arm,size=0x104) addr:0x020ed2b8
-_ZN18UnkStruct_020ee4947ReleaseEv kind:function(arm,size=0x18) addr:0x020ed3bc
-_ZN18UnkStruct_020ee49410DrawObjectEv kind:function(arm,size=0x1f4) addr:0x020ed3d4
-_ZN18UnkStruct_020ee49416AdvanceOnExecuteEv kind:function(arm,size=0x80) addr:0x020ed5c8
-_ZN18UnkStruct_020ee49412AdvanceSwipeEv kind:function(arm,size=0x1c8) addr:0x020ed648
-_ZN18UnkStruct_020ee49415UnblockSideSwapEv kind:function(arm,size=0x14) addr:0x020ed810
-_ZN18UnkStruct_020ee49413BlockSideSwapEv kind:function(arm,size=0x14) addr:0x020ed824
-_ZN18UnkStruct_020ee4947SetSideEs kind:function(arm,size=0x18) addr:0x020ed838
-_ZN18UnkStruct_020ee4947GetSideEv kind:function(arm,size=0xc) addr:0x020ed850
-_ZN18UnkStruct_020ee49410NopHandlerEv kind:function(arm,size=0x4) addr:0x020ed85c
-_ZN18UnkStruct_020ee49424AdvanceUntilTimerOrTouchEv kind:function(arm,size=0xbc) addr:0x020ed860
-_ZN18UnkStruct_020ee49431AdvanceEndTimerThenTimerOrTouchEv kind:function(arm,size=0x74) addr:0x020ed91c
-_ZN18UnkStruct_020ee49413EnterEndTimerEv kind:function(arm,size=0x38) addr:0x020ed990
-_ZN18UnkStruct_020ee49426AdvanceSlotsSideSwapAndEndEv kind:function(arm,size=0x2b0) addr:0x020ed9c8
-_ZN18UnkStruct_020ee49428AdvanceScrollTargetAndJitterEv kind:function(arm,size=0x11c) addr:0x020edc78
-_ZN18UnkStruct_020ee49424EnterSlotsSideSwapAndEndEv kind:function(arm,size=0x6c) addr:0x020edd94
-_ZN18UnkStruct_020ee49420AdvanceScriptedSwipeEv kind:function(arm,size=0x16c) addr:0x020ede00
-_ZN18UnkStruct_020ee49418EnterScriptedSwipeEv kind:function(arm,size=0x64) addr:0x020edf6c
-_ZN18UnkStruct_020ee49419TryAllowSceneFinishEi kind:function(arm,size=0x24) addr:0x020edfd0
-_ZN18UnkStruct_020ee49417ResetForStartCodeEi kind:function(arm,size=0x1c4) addr:0x020edff4
-_ZN18UnkStruct_020ee49415TryInitOnCreateEv kind:function(arm,size=0x170) addr:0x020ee1b8
-_ZN18UnkStruct_020ee49420LoadBgAndObjGraphicsEv kind:function(arm,size=0x16c) addr:0x020ee328
+_ZN11RibbonScene14StampLinePointEiiii kind:function(arm,size=0x164) addr:0x020ecec0
+_ZN11RibbonScene13InitDrawingBgEi kind:function(arm,size=0xe4) addr:0x020ed024
+_ZN11RibbonScene21TryContinueFrameStartEv kind:function(arm,size=0x190) addr:0x020ed108
+_ZN11RibbonScene14UpdateOnVBlankEv kind:function(arm,size=0x20) addr:0x020ed298
+_ZN11RibbonScene22TryContinueVBlankWriteEv kind:function(arm,size=0x104) addr:0x020ed2b8
+_ZN11RibbonScene7ReleaseEv kind:function(arm,size=0x18) addr:0x020ed3bc
+_ZN11RibbonScene10DrawObjectEv kind:function(arm,size=0x1f4) addr:0x020ed3d4
+_ZN11RibbonScene16AdvanceOnExecuteEv kind:function(arm,size=0x80) addr:0x020ed5c8
+_ZN11RibbonScene12AdvanceSwipeEv kind:function(arm,size=0x1c8) addr:0x020ed648
+_ZN11RibbonScene15UnblockSideSwapEv kind:function(arm,size=0x14) addr:0x020ed810
+_ZN11RibbonScene13BlockSideSwapEv kind:function(arm,size=0x14) addr:0x020ed824
+_ZN11RibbonScene7SetSideEs kind:function(arm,size=0x18) addr:0x020ed838
+_ZN11RibbonScene7GetSideEv kind:function(arm,size=0xc) addr:0x020ed850
+_ZN11RibbonScene10NopHandlerEv kind:function(arm,size=0x4) addr:0x020ed85c
+_ZN11RibbonScene24AdvanceUntilTimerOrTouchEv kind:function(arm,size=0xbc) addr:0x020ed860
+_ZN11RibbonScene31AdvanceEndTimerThenTimerOrTouchEv kind:function(arm,size=0x74) addr:0x020ed91c
+_ZN11RibbonScene13EnterEndTimerEv kind:function(arm,size=0x38) addr:0x020ed990
+_ZN11RibbonScene26AdvanceSlotsSideSwapAndEndEv kind:function(arm,size=0x2b0) addr:0x020ed9c8
+_ZN11RibbonScene28AdvanceScrollTargetAndJitterEv kind:function(arm,size=0x11c) addr:0x020edc78
+_ZN11RibbonScene24EnterSlotsSideSwapAndEndEv kind:function(arm,size=0x6c) addr:0x020edd94
+_ZN11RibbonScene20AdvanceScriptedSwipeEv kind:function(arm,size=0x16c) addr:0x020ede00
+_ZN11RibbonScene18EnterScriptedSwipeEv kind:function(arm,size=0x64) addr:0x020edf6c
+_ZN11RibbonScene19TryAllowSceneFinishEi kind:function(arm,size=0x24) addr:0x020edfd0
+_ZN11RibbonScene17ResetForStartCodeEi kind:function(arm,size=0x1c4) addr:0x020edff4
+_ZN11RibbonScene15TryInitOnCreateEv kind:function(arm,size=0x170) addr:0x020ee1b8
+_ZN11RibbonScene20LoadBgAndObjGraphicsEv kind:function(arm,size=0x16c) addr:0x020ee328
 _Z19func_ov128_020ee494v kind:function(arm,size=0x104) addr:0x020ee494
 _ZN18StackedNumberPopupC1Ev kind:function(arm,size=0x18) addr:0x020ee598 weak
 _ZN18UnkStruct_020ee5b0D1Ev kind:function(arm,size=0x10c) addr:0x020ee5b0 weak
@@ -2042,7 +2042,7 @@ data_ov128_02100d8c kind:data(any) addr:0x02100d8c
 data_ov128_02100d9c kind:data(any) addr:0x02100d9c
 data_ov128_02100db4 kind:data(any) addr:0x02100db4
 data_ov128_02100dcc kind:data(any) addr:0x02100dcc
-data_ov128_02100dec kind:data(word[22]) addr:0x02100dec
+gOamSourceEntries kind:data(word[22]) addr:0x02100dec
 data_ov128_02100e44 kind:data(any) addr:0x02100e44
 data_ov128_02100e64 kind:data(any) addr:0x02100e64
 data_ov128_02100ec4 kind:data(any) addr:0x02100ec4
@@ -2423,5 +2423,5 @@ _ZTV9ShotScene kind:data(word[40]) addr:0x020ffc14
 _ZTV12CatcherScene kind:data(word[40]) addr:0x020ffe04
 _ZTV9GridScene kind:data(word[40]) addr:0x02100470
 _ZTV15RoamerTrapScene kind:data(any) addr:0x02100624
-_ZTV18UnkStruct_020ee494 kind:data(word[40]) addr:0x02100710
+_ZTV11RibbonScene kind:data(word[40]) addr:0x02100710
 _ZTV18UnkStruct_020f31d8 kind:data(word[40]) addr:0x0210094c

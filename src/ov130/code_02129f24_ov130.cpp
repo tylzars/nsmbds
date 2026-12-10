@@ -229,8 +229,8 @@ s32 TallyScreen::TryInitOnCreate() {
     } else {
         mChoiceIndex = GetChoiceIndex();
     }
-    func_02024ad0(&data_ov130_0213ad08);
-    data_ov130_0213ad08.func_ov130_02135230(0);
+    func_02024ad0(&gWindowFade);
+    gWindowFade.func_ov130_02135230(0);
     func_02006674(1);
     StartMusicOrStopIfNegative(0x16);
     FlushAndEnableG3x();
@@ -419,14 +419,14 @@ s32 TallyScreen::AdvanceOnExecute() {
         case TALLY_SCREEN_STATE_FADE_OUT:
             mTimer = mTimer - gIrqsPerFrame;
             if (mTimer == 0) {
-                func_02024ad0(&data_ov130_0213ad08);
-                data_ov130_0213ad08.func_ov130_02135230(0);
-                data_ov130_0213ad08.StartFadeOut(1, 0);
+                func_02024ad0(&gWindowFade);
+                gWindowFade.func_ov130_02135230(0);
+                gWindowFade.StartFadeOut(1, 0);
                 mState = TALLY_SCREEN_STATE_FADE_IN;
             }
             break;
         case TALLY_SCREEN_STATE_FADE_IN:
-            if (data_ov130_0213ad08.IsFaded() != 0) {
+            if (gWindowFade.IsFaded() != 0) {
                 for (rowIndex = 0; rowIndex < mCount; rowIndex++) {
                     mTallyRows[rowIndex].mOamListKind = 0;
                 }
@@ -436,15 +436,15 @@ s32 TallyScreen::AdvanceOnExecute() {
                     mTallyRows[rowIndex].RefreshRank(mIndices);
                 }
                 mLowerTableRow = mCount - 1 - mTopTieCount;
-                func_02024ad0(&data_ov130_0213ad08);
-                data_ov130_0213ad08.func_ov130_02135230(0);
-                data_ov130_0213ad08.StartFadeIn(1, 0);
+                func_02024ad0(&gWindowFade);
+                gWindowFade.func_ov130_02135230(0);
+                gWindowFade.StartFadeIn(1, 0);
                 mBannerKind = 2;
                 mState = TALLY_SCREEN_STATE_UNTIL_FADE_CLEAR;
             }
             break;
         case TALLY_SCREEN_STATE_UNTIL_FADE_CLEAR:
-            if (data_ov130_0213ad08.IsFadeClear() != 0) {
+            if (gWindowFade.IsFadeClear() != 0) {
                 mIndex = mCount - 1;
                 mTimer = 50;
                 mState = TALLY_SCREEN_STATE_RESET_FOR_RANK_DISPLAY;
@@ -563,8 +563,8 @@ s32 TallyScreen::AdvanceOnExecute() {
                     if (rowIndex >= mCount) {
                         break;
                     }
-                    func_02024ad0(&data_ov130_0213ad08);
-                    data_ov130_0213ad08.func_ov130_02135230(0);
+                    func_02024ad0(&gWindowFade);
+                    gWindowFade.func_ov130_02135230(0);
                     RequestObjectIfChangedWithValue(0x14c, 0, 0);
                     func_0200e7b8(0);
                     mIsNextRequested = 1;
@@ -604,8 +604,8 @@ s32 TallyScreen::AdvanceOnExecute() {
                 mContinueButton.UpdateItem();
                 mExitButton.UpdateItem();
                 if (mContinueButton.TryTakeContinuePress(mChoiceIndex) != 0) {
-                    func_02024ad0(&data_ov130_0213ad08);
-                    data_ov130_0213ad08.func_ov130_02135230(0);
+                    func_02024ad0(&gWindowFade);
+                    gWindowFade.func_ov130_02135230(0);
                     RequestObjectIfChangedWithValue(gNextObjectId, 0, 0);
                     StartSound(NCS_SE_SYS_DECIDE);
                     mContinueButton.mIsEnabled = 0;

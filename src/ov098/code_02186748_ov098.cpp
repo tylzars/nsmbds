@@ -415,7 +415,7 @@ s32 UnkStruct_02189604::TryInitOnCreate() {
     u16 stretchedCount = 0;
     mIsStretched = 0;
     mUnk_a70 = 0;
-    if (data_ov000_020ca2a4.mUnk_00 == 0 || (data_ov000_020ca2cc.mUnk_00 & gFlags) != 0) {
+    if (gCreationFlagHandles.mUnk_00 == 0 || (data_ov000_020ca2cc.mUnk_00 & gFlags) != 0) {
         stretchedCount++;
     }
     if (mUnk_a70 != 0) {

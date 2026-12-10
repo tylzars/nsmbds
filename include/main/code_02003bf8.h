@@ -59,6 +59,6 @@ extern OamSourceEntry *gSubScreenEntryLists[7];
 
 void func_02004564(Unk02055978 *a, Unk02003bf8E *b, void *c);
 void func_0200429c(Unk02003bf8D *out, s32 idx);
-void func_0200421c(s32 idx, void *a, s32 b, u8 c, u8 d, s32 e, u16 f, void *g, u8 h, s32 dx, s32 dy);
+void AddMainOamEntriesAtEntryPos(s32 idx, void *a, s32 b, u8 c, u8 d, s32 e, u16 f, void *g, u8 h, s32 dx, s32 dy);
 void func_0200419c(s32 idx, void *a, s32 b, u8 c, u8 d, s32 e, u16 f, void *g, u8 h, s32 dx, s32 dy);
 void func_020042d8(Unk02003bf8B *a, Unk02003bf8B *b, s32 c, PlaneVector *d, u16 e, s32 dx, s32 dy, u8 f, s32 g);

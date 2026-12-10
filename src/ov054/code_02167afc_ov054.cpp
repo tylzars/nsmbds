@@ -588,11 +588,11 @@ s32 FlagGate::TryInitOnCreate() {
     mParameter = mUnk_08;
     mFlagMask = 0;
     mPrevMaskedFlags = 0;
-    mOutputFlagIndex = data_ov000_020ca2a4.mUnk_00b[0] - 1;
+    mOutputFlagIndex = gCreationFlagHandles.mUnk_00b[0] - 1;
     mPendingReactions = 1;
     if (v1 == 0x89) {
-        if (data_ov000_020ca2a4.mUnk_00b[1] != 0) {
-            mFlagMask |= (u64) 1 << (data_ov000_020ca2a4.mUnk_00b[1] - 1);
+        if (gCreationFlagHandles.mUnk_00b[1] != 0) {
+            mFlagMask |= (u64) 1 << (gCreationFlagHandles.mUnk_00b[1] - 1);
         }
         u8 v2 = mParameter >> 24;
         if (v2 != 0) {
@@ -608,8 +608,8 @@ s32 FlagGate::TryInitOnCreate() {
         }
         SetCurrentFunc(&gWriteOnAllFlagsFuncEntry);
     } else if (v1 == 0x8a) {
-        if (data_ov000_020ca2a4.mUnk_00b[1] != 0) {
-            mFlagMask |= (u64) 1 << (data_ov000_020ca2a4.mUnk_00b[1] - 1);
+        if (gCreationFlagHandles.mUnk_00b[1] != 0) {
+            mFlagMask |= (u64) 1 << (gCreationFlagHandles.mUnk_00b[1] - 1);
         }
         u8 v5 = mParameter >> 24;
         if (v5 != 0) {
@@ -626,8 +626,8 @@ s32 FlagGate::TryInitOnCreate() {
         SetCurrentFunc(&gWriteOnAnyFlagFuncEntry);
     } else if (v1 == 0x8b) {
         mFirstChoiceFlag = mSecondChoiceFlag = mThirdChoiceFlag = mFourthChoiceFlag = 0xff;
-        if (data_ov000_020ca2a4.mUnk_00b[1] != 0) {
-            mFirstChoiceFlag = data_ov000_020ca2a4.mUnk_00b[1] - 1;
+        if (gCreationFlagHandles.mUnk_00b[1] != 0) {
+            mFirstChoiceFlag = gCreationFlagHandles.mUnk_00b[1] - 1;
         }
         u8 v8 = mParameter >> 24;
         if (v8 != 0) {
@@ -647,11 +647,11 @@ s32 FlagGate::TryInitOnCreate() {
         mFlagTimerValue = (u8) (mParameter >> 24);
         mUnk_417b = (mParameter >> 16) & 0xf;
         mUnk_416b = (mParameter >> 20) & 0xf;
-        mWatchedFlagIndex = data_ov000_020ca2a4.mUnk_00b[1] - 1;
+        mWatchedFlagIndex = gCreationFlagHandles.mUnk_00b[1] - 1;
         mFlagMask |= (u64) 1 << mWatchedFlagIndex;
         SetCurrentFunc(&gWriteTimedFlagFuncEntry);
     } else if (v1 == 0x8d) {
-        mPlayerSlotPlusOne = data_ov000_020ca2a4.mUnk_00b[1];
+        mPlayerSlotPlusOne = gCreationFlagHandles.mUnk_00b[1];
         mPositionZoneId = mParameter >> 24;
         mEntryZoneId = mParameter >> 16;
         mPowerCondition = (mParameter >> 12) & 0xf;
@@ -659,7 +659,7 @@ s32 FlagGate::TryInitOnCreate() {
         mFlagMask |= (u64) 1 << mOutputFlagIndex;
         SetCurrentFunc(&gWriteOnPlayerConditionsFuncEntry);
     } else if (v1 == 0x8e) {
-        mStartFlagIndex = data_ov000_020ca2a4.mUnk_00b[1] - 1;
+        mStartFlagIndex = gCreationFlagHandles.mUnk_00b[1] - 1;
         mUnk_415d = mParameter >> 24;
         mNextFlagIndex = mStartFlagIndex;
         mIsRepeating = (mParameter >> 4) & 0xf;
@@ -674,11 +674,11 @@ s32 FlagGate::TryInitOnCreate() {
                 v13 = 1;
                 v12 = (u8) (mUnk_08 >> 24);
             }
-            if (data_ov000_020ca2a4.mUnk_00b[0] != 0) {
-                WriteFlagAndFlagTimer((data_ov000_020ca2a4.mUnk_00b[0] - 1), v12, v13, 0, 0);
+            if (gCreationFlagHandles.mUnk_00b[0] != 0) {
+                WriteFlagAndFlagTimer((gCreationFlagHandles.mUnk_00b[0] - 1), v12, v13, 0, 0);
             }
-            if (data_ov000_020ca2a4.mUnk_00b[1] != 0) {
-                WriteFlagAndFlagTimer((data_ov000_020ca2a4.mUnk_00b[1] - 1), v12, v13, 0, 0);
+            if (gCreationFlagHandles.mUnk_00b[1] != 0) {
+                WriteFlagAndFlagTimer((gCreationFlagHandles.mUnk_00b[1] - 1), v12, v13, 0, 0);
             }
         }
         this->RequestEnd();

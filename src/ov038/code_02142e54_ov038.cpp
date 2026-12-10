@@ -40,7 +40,7 @@ void CrowCreator::AdvanceCurrentFunc() {
 s32 CrowCreator::CreateChildAtViewEdgeAndSetBounds(ReactiveObject *slotObject) {
     Vector createPos;
     s8 slotIndex = slotObject->mOwnerSlot;
-    Vector *r = &data_ov000_020caed8[slotIndex];
+    Vector *r = &gSlotViewVelocity[slotIndex];
     s32 v2 = r->x;
     u8 signBit = (v2 & 0x80000000) >> 31;
     s32 viewWidth = gViewWidth[slotIndex];

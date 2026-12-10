@@ -100,7 +100,7 @@
   (y & 7) << 2;` in one expression gets the higher register, `v3 = y >> 3; v3 <<= 5;` the lower one
   (MultiCatcherScene::PlotBandPixel).
 - A loop index in a register after the locals used inside the loop -> declared after them at the top
-  (UnkStruct_020ee494::func_v18).
+  (RibbonScene::func_v18).
 - A counter's spill slot after a 16-bit step's -> `s32 v = (s16) (b / 7);` declared first
   (StalkStrip::RefreshStripPoints).
 
@@ -233,7 +233,7 @@
   a `u32` byte offset local declared before the later locals and added to the base as an integer, `v = i * 12; e = (T *)
   ((u32) h + v);`; a plain index shares it in an early register (ProcessBlockRequestMessage).
 - A byte address made from products and a small masked offset, the mask made before the products instead of after -> the
-  masked part indexes a typed pointer, `(u32 *) (p + big) + (y & 7)` (UnkStruct_020ee494::func_v18).
+  masked part indexes a typed pointer, `(u32 *) (p + big) + (y & 7)` (RibbonScene::func_v18).
 - `add r1, base, index, lsl #1` then `ldrh [r1, #2]` -> `(&m[h])[1]`, not `m[h + 1]` (getRotData_).
 - Two halfword values worked out before the word store that precedes them -> in that block the two arrays are addressed
   by name (not through the walking pointers, which start after it), the values in s16 locals set before both stores
@@ -431,7 +431,7 @@
 - `lsl r, v, #1` then `rsb r, r, #0` of a loaded value, in other registers than `-(v * 2)` gives -> `-2 * v`
   (texmtxCalc_flagR_).
 - A subtraction `x - (n * k + c)` made first and into the argument register, before the call's table address -> `x -= n
-  * k + c;` on the local itself, then the call (UnkStruct_020bfab8::DrawEntriesAndCounters).
+  * k + c;` on the local itself, then the call (EntriesAndCounters::DrawEntriesAndCounters).
 - `orr r1, r0, r1` where the call's result is the first operand -> `k = f(); k = v | k;` before the next call
   (MultiRoamerTrapScene::TrapIfSharedOrStrokeAtPoints).
 - Two loads, then the second value's `asr` after the sum it is compared with -> the local of the sum's input is
@@ -527,7 +527,7 @@
   (UnkStruct_020dbc74::WriteBinMarkerTiles, DropBinScene::WriteBinMarkerTiles and WriteBinTiles).
 - A constant start value kept in a register (`add r0, r5, r0, asr #1`) instead of folded into the sum -> `c += (s16) (x
   >> 1);` with the cast; the loop's other values from `i` (`i * 6144`), not counters
-  (Chain::DrawSegmentsInRow, UnkStruct_020e0b50::DrawSegmentsInRow).
+  (Chain::DrawSegmentsInRow, MultiChain::DrawSegmentsInRow).
 - A value summed in each turn of the outer loop in a stack slot after the counter, other stepped values in registers
   below the counter -> products of the counters (`i * k`, `j * 256 - 384`), no stepped variables; their order follows
   the lines (UnkStruct_020c2740::SetupFromPoints, MultiRibbon::SetupFromPoints).
@@ -920,9 +920,9 @@
   constructor and three member stores, the second from a local (ObjRotCannon::AdvanceCreateShotThenRotate).
 - The copy of an array element made through the element's own pointer in a register -> the copy constructor
   `b(mUnk_18[i])`, not a constructor with both members (Chain::DrawSegments,
-  UnkStruct_020e0b50::DrawSegments).
+  MultiChain::DrawSegments).
 - A value set in an inner block that has the first stack slot -> declare it above the loop
-  (Chain::DrawSegments, UnkStruct_020e0b50::DrawSegments).
+  (Chain::DrawSegments, MultiChain::DrawSegments).
 - Two values loaded together before the first store, each used once -> set each local twice so that the load stays where
   it is written (`x = a; y = b; x = m + (x << 12); p = x; y = n + (y << 12); q = y;`), the later reads of the same
   members through inlines so that they are loaded again (ShotScene::AdvanceDragThenLaunchOnRelease and

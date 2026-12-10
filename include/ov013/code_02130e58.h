@@ -5,7 +5,7 @@
 struct ColliderParams;
 class KoopaNew;
 
-typedef void (KoopaNew::*Unk021388a8Fn)();
+typedef void (KoopaNew::*KoopaNewVoidNoArgFn)();
 typedef BOOL (KoopaNew::*Unk021388a8FnB)(s32);
 
 BOOL SetKoopaNewCurrentFunc(KoopaNew *boss, Unk021388a8FnB newFunc, s32 argument);

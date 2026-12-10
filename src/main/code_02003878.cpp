@@ -156,7 +156,7 @@ void func_0200429c(Unk02003bf8D *v1, s32 v2) {
     v1->y = e[v2].mY;
 }
 
-void func_0200421c(s32 v1, void *a, s32 b, u8 c, u8 d, s32 e, u16 f, void *g, u8 h, s32 v2, s32 v3) {
+void AddMainOamEntriesAtEntryPos(s32 v1, void *a, s32 b, u8 c, u8 d, s32 e, u16 f, void *g, u8 h, s32 v2, s32 v3) {
     Unk02003bf8B *p = data_0208588c[0]->mEntries;
     s32 x = p[v1].mX;
     s32 y = p[v1].mY;

@@ -7,7 +7,7 @@
 #include "ov130/code_02124a70_ov130.h"
 #include "main/code_020030d8.h"
 
-struct Unk0204430c;
+struct ReferenceCountedFile;
 
 class MultiCharacter;
 typedef void (MultiCharacter::*Unk020bf710Fn)();
@@ -59,7 +59,7 @@ public:
     /* 48 */ s16 mScreenPosX;
     /* 4a */ s16 mScreenPosY;
     /* 4c */ Unk020bf710Fn mHandlerFunc;
-    /* 54 */ Unk0204430c *mModelFile;
+    /* 54 */ ReferenceCountedFile *mModelFile;
     /* 58 */ s32 mPlayerIndex;
     /* 5c */ s32 mAnimationIndex;
     /* 60 */ u8 pad_60[0x4];

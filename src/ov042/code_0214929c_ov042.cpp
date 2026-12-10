@@ -357,7 +357,7 @@ BOOL Killer::AdvanceFlyAndCreateEmitter() {
     } else if (step != -1) {
         AdvancePosByVelocity();
         if (mHighParamNibble != 0) {
-            mPos.x = mPos.x + data_ov000_020caed8[0].x;
+            mPos.x = mPos.x + gSlotViewVelocity[0].x;
         }
         if (mEmitterStartTimer != 0) {
             mEmitterStartTimer = mEmitterStartTimer - 1;

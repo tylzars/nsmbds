@@ -427,33 +427,41 @@ void RoundResultScreen::DrawWinsAndButtons() {
     if (gLastWinnerSlot == ownSlot) {
         if (data_0208ae54[ownSlot] == 0) {
             u8 b = gWinsBySlot[ownSlot];
-            func_0200421c(data_ov052_0215bbd4[b - 1], data_ov052_0215bbf8[b - 1], 0, 0, 0, 0, 0, 0, 0, 0, 0);
+            AddMainOamEntriesAtEntryPos(data_ov052_0215bbd4[b - 1], data_ov052_0215bbf8[b - 1], 0, 0, 0, 0, 0, 0, 0, 0,
+                                        0);
             b = gWinsBySlot[mOwnSlot ^ 1];
             if (b != 0) {
-                func_0200421c(data_ov052_0215bb94[b - 1], data_ov052_0215bbe0[b - 1], 0, 0, 0, 0, 0, 0, 0, 0, 0);
+                AddMainOamEntriesAtEntryPos(data_ov052_0215bb94[b - 1], data_ov052_0215bbe0[b - 1], 0, 0, 0, 0, 0, 0, 0,
+                                            0, 0);
             }
         } else {
             u8 b = gWinsBySlot[ownSlot];
-            func_0200421c(data_ov052_0215bbd4[b - 1], data_ov052_0215bbc8[b - 1], 0, 0, 0, 0, 0, 0, 0, 0, 0);
+            AddMainOamEntriesAtEntryPos(data_ov052_0215bbd4[b - 1], data_ov052_0215bbc8[b - 1], 0, 0, 0, 0, 0, 0, 0, 0,
+                                        0);
             b = gWinsBySlot[mOwnSlot ^ 1];
             if (b != 0) {
-                func_0200421c(data_ov052_0215bb94[b - 1], data_ov052_0215bbbc[b - 1], 0, 0, 0, 0, 0, 0, 0, 0, 0);
+                AddMainOamEntriesAtEntryPos(data_ov052_0215bb94[b - 1], data_ov052_0215bbbc[b - 1], 0, 0, 0, 0, 0, 0, 0,
+                                            0, 0);
             }
         }
     } else {
         if ((data_0208ae54[ownSlot] ^ 1) == 0) {
             u8 b = gWinsBySlot[ownSlot ^ 1];
-            func_0200421c(data_ov052_0215bbec[b - 1], data_ov052_0215bbbc[b - 1], 0, 0, 0, 0, 0, 0, 0, 0, 0);
+            AddMainOamEntriesAtEntryPos(data_ov052_0215bbec[b - 1], data_ov052_0215bbbc[b - 1], 0, 0, 0, 0, 0, 0, 0, 0,
+                                        0);
             b = gWinsBySlot[mOwnSlot];
             if (b != 0) {
-                func_0200421c(data_ov052_0215bb4c[b - 1], data_ov052_0215bbc8[b - 1], 0, 0, 0, 0, 0, 0, 0, 0, 0);
+                AddMainOamEntriesAtEntryPos(data_ov052_0215bb4c[b - 1], data_ov052_0215bbc8[b - 1], 0, 0, 0, 0, 0, 0, 0,
+                                            0, 0);
             }
         } else {
             u8 b = gWinsBySlot[ownSlot ^ 1];
-            func_0200421c(data_ov052_0215bbec[b - 1], data_ov052_0215bbe0[b - 1], 0, 0, 0, 0, 0, 0, 0, 0, 0);
+            AddMainOamEntriesAtEntryPos(data_ov052_0215bbec[b - 1], data_ov052_0215bbe0[b - 1], 0, 0, 0, 0, 0, 0, 0, 0,
+                                        0);
             b = gWinsBySlot[mOwnSlot];
             if (b != 0) {
-                func_0200421c(data_ov052_0215bb4c[b - 1], data_ov052_0215bbf8[b - 1], 0, 0, 0, 0, 0, 0, 0, 0, 0);
+                AddMainOamEntriesAtEntryPos(data_ov052_0215bb4c[b - 1], data_ov052_0215bbf8[b - 1], 0, 0, 0, 0, 0, 0, 0,
+                                            0, 0);
             }
         }
     }

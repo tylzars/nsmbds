@@ -169,7 +169,7 @@ public:
     /* c0 */ ReservedByte mSolvedByte;
     /* c8 */ ReservedByte mReleaseByte;
     /* d0 */ ReservedByte mPenaltyByte;
-    /* d8 */ UnkStruct_020bfab8 mEntriesAndCounters;
+    /* d8 */ EntriesAndCounters mEntriesAndCounters;
     /* 1d4 */ PenMarkers mPenMarkers;
     /* 214 */ RisingToken mRisingTokens[4];
     /* 2d4 */ SinkingToken mSinkingTokens[4];

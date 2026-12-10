@@ -37,7 +37,7 @@ void ReleaseMainScreenOverlaysAndFiles(void) {
     ReleaseAllSlotFiles(data_02086a30, 0x80);
     UnloadArchiveSlot(0);
     UnloadArchiveSlot(7);
-    Unk02022cb4 *block = GetEmitterResourceFile();
+    LoadedFile *block = GetEmitterResourceFile();
     if (block != 0) {
         FreeBlockIfNotNull(block);
     }
@@ -98,11 +98,11 @@ void TwoPlayerCourseIntroScreen::NotifyEndRequested() {}
 
 s32 TwoPlayerCourseIntroScreen::DrawObject() {
     if (data_0208ae54[gOwnParticipantIndex] == 0) {
-        func_0200421c(0, data_ov052_0215c3f8, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+        AddMainOamEntriesAtEntryPos(0, data_ov052_0215c3f8, 0, 0, 0, 0, 0, 0, 0, 0, 0);
     } else {
-        func_0200421c(1, data_ov052_0215c418, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+        AddMainOamEntriesAtEntryPos(1, data_ov052_0215c418, 0, 0, 0, 0, 0, 0, 0, 0, 0);
     }
-    func_0200421c(2, data_ov052_0215c3e0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+    AddMainOamEntriesAtEntryPos(2, data_ov052_0215c3e0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
     return 1;
 }
 

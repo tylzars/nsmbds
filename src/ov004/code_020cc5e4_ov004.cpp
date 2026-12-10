@@ -89,7 +89,7 @@ void DropSlot::DrawByState() {
     if (mState == 1) {
         AddMainOamEntriesWithScale(gDropSlotOamSources[mSlotIndex], mX, mY, 0, 0, 0, 0, 0, 0, 0);
     } else if (mState == 2) {
-        func_0200421c(mSlotIndex, gDropSlotOamSources[mSlotIndex], 0, 0, 0, 0, 0, 0, 0, 0, 0);
+        AddMainOamEntriesAtEntryPos(mSlotIndex, gDropSlotOamSources[mSlotIndex], 0, 0, 0, 0, 0, 0, 0, 0, 0);
     }
 }
 

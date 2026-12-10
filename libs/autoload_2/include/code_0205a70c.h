@@ -35,7 +35,7 @@ typedef struct Unk0205aa80H {
     /* 02 */ s16 mUnk_02;
 } Unk0205aa80H;
 
-void *func_0205a70c(NNSG3dResFileHeader *a, u32 b);
+void *GetFileEntryByIndex(NNSG3dResFileHeader *a, u32 b);
 void getRotDataEx_(MtxFx33 *out, s32 frame, const u32 *desc, const NNSG3dResJntAnm *jntAnm);
 void getScaleDataEx_(s32 *out, s32 frame, const u32 *desc, const NNSG3dResJntAnm *jntAnm);
 void getScaleData_(s32 *out, s32 frame, const u32 *desc, const NNSG3dResJntAnm *jntAnm);

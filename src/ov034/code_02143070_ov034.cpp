@@ -13,7 +13,7 @@
 #include "code_0205a340.h"
 #include "code_02044cc8.h"
 
-static inline BOOL func_ov034_02144a6c_inline(Unk0214539cFn *a, Unk0214539cFn *b) {
+static inline BOOL func_ov034_02144a6c_inline(BattanFn *a, BattanFn *b) {
     if (a == b) {
         return TRUE;
     }
@@ -32,7 +32,7 @@ BOOL LoadBattanFiles(void) {
     return TRUE;
 }
 
-BOOL Battan::SetCurrentFunc(Unk0214539cFn *newFuncEntry) {
+BOOL Battan::SetCurrentFunc(BattanFn *newFuncEntry) {
     if (mCurrentFuncEntry != newFuncEntry) {
         if (mCurrentFuncEntry != 0) {
             mCurrentFuncStep = -1;
@@ -108,7 +108,7 @@ BOOL Battan::ResolveContactWithSlot(s32 a) {
             AddGaugeValueClamped((s8) a, 10);
         } else if (mCurrentFuncEntry != &data_ov034_021454fc) {
             if (((ReactiveObject *) v1)->func_v25(this, 0, 0x4000, 0) != 0) {
-                Unk0214539cFn *v2 = mCurrentFuncEntry;
+                BattanFn *v2 = mCurrentFuncEntry;
                 if (func_ov034_02144a6c_inline(v2, &data_ov034_0214550c) != 0 ||
                     func_ov034_02144a6c_inline(v2, &data_ov034_021454c4) != 0 ||
                     func_ov034_02144a6c_inline(v2, &data_ov034_02145524) != 0 ||
@@ -650,69 +650,69 @@ s32 Battan::TryCreateModelsOrLocateTexture() {
     return FALSE;
 }
 
-Unk0214539cFn data_ov034_021454c4;
-Unk0214539cFn data_ov034_021454d4;
-Unk0214539cFn data_ov034_021454cc;
-Unk0214539cFn data_ov034_021454dc;
-Unk0214539cFn data_ov034_02145524;
-Unk0214539cFn data_ov034_0214551c;
-Unk0214539cFn data_ov034_02145514;
-Unk0214539cFn data_ov034_0214550c;
-Unk0214539cFn data_ov034_02145504;
-Unk0214539cFn data_ov034_021454fc;
-Unk0214539cFn data_ov034_021454f4;
-Unk0214539cFn data_ov034_021454ec;
-Unk0214539cFn data_ov034_021454e4;
+BattanFn data_ov034_021454c4;
+BattanFn data_ov034_021454d4;
+BattanFn data_ov034_021454cc;
+BattanFn data_ov034_021454dc;
+BattanFn data_ov034_02145524;
+BattanFn data_ov034_0214551c;
+BattanFn data_ov034_02145514;
+BattanFn data_ov034_0214550c;
+BattanFn data_ov034_02145504;
+BattanFn data_ov034_021454fc;
+BattanFn data_ov034_021454f4;
+BattanFn data_ov034_021454ec;
+BattanFn data_ov034_021454e4;
 
-static inline Unk0214539cFn func_ov034_02144278_inline() {
+static inline BattanFn func_ov034_02144278_inline() {
     return &Battan::AdvanceMoveFastUntilPlayerNear;
 }
 
-static inline Unk0214539cFn func_ov034_021437f4_inline() {
+static inline BattanFn func_ov034_021437f4_inline() {
     return &Battan::AdvanceCreateCoinsThenRequestEnd;
 }
 
-static inline Unk0214539cFn func_ov034_021441b0_inline() {
+static inline BattanFn func_ov034_021441b0_inline() {
     return &Battan::AdvanceJumpThenTiltToLimit;
 }
 
-static inline Unk0214539cFn func_ov034_021443b8_inline() {
+static inline BattanFn func_ov034_021443b8_inline() {
     return &Battan::AdvanceFlipFacingAndRotateYaw;
 }
 
-static inline Unk0214539cFn func_ov034_02144030_inline() {
+static inline BattanFn func_ov034_02144030_inline() {
     return &Battan::AdvanceTiltToLimitAndCreateEmitters;
 }
 
-static inline Unk0214539cFn func_ov034_02143db0_inline() {
+static inline BattanFn func_ov034_02143db0_inline() {
     return &Battan::AdvanceTiltBackToZero;
 }
 
-static inline Unk0214539cFn func_ov034_02143d08_inline() {
+static inline BattanFn func_ov034_02143d08_inline() {
     return &Battan::AdvanceUntilPlayerNear;
 }
 
-static inline Unk0214539cFn func_ov034_02143ad0_inline() {
+static inline BattanFn func_ov034_02143ad0_inline() {
     return &Battan::AdvanceTiltToLimitAndShakeSlots;
 }
 
-static inline Unk0214539cFn func_ov034_021444b0_inline() {
+static inline BattanFn func_ov034_021444b0_inline() {
     return &Battan::AdvancePatrolFlipOrMoveFast;
 }
 
-static inline Unk0214539cFn func_ov034_021439a8_inline() {
+static inline BattanFn func_ov034_021439a8_inline() {
     return &Battan::AdvanceTiltedTimerAlternateYaw;
 }
 
-static inline Unk0214539cFn func_ov034_021438b4_inline() {
+static inline BattanFn func_ov034_021438b4_inline() {
     return &Battan::AdvanceResetYawAndTiltBackToZero;
 }
 
-static inline Unk0214539cFn func_ov034_02143f0c_inline() {
+static inline BattanFn func_ov034_02143f0c_inline() {
     return &Battan::AdvanceTiltedTimerAlternateDrawYaw;
 }
 
-static inline Unk0214539cFn func_ov034_02143c40_inline() {
+static inline BattanFn func_ov034_02143c40_inline() {
     return &Battan::AdvanceJumpThenTiltAndShake;
 }
 

@@ -418,7 +418,7 @@ BOOL Bosspuku::AdvanceDiveThenRise(s32 a) {
         s8 v7 = p->mOwnerSlot;
         AdvancePosByVelocity();
         ApproachTargetVelocityY();
-        Vector *e = &data_ov000_020caed8[v7];
+        Vector *e = &gSlotViewVelocity[v7];
         mPos.x += e->x;
         s32 g = data_ov000_020cae0c[gCurrentSlot];
         if (mPos.y + 0xc000 > g) {

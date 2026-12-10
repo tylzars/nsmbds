@@ -1285,7 +1285,7 @@ gCurrentScriptPairs kind:bss addr:0x020ee3c8
 _ZGVv1$4128 kind:bss addr:0x020ee3cc local
 gIsMapHandlersEnabled kind:bss addr:0x020ee3d0
 gButtonCombo kind:bss addr:0x020ee3d4
-data_ov008_020ee3d8 kind:bss addr:0x020ee3d8
+gWorldMapFlags kind:bss addr:0x020ee3d8
 gViewOffsetZScale kind:bss addr:0x020ee3dc
 gWindowScale kind:bss addr:0x020ee3e0
 _ZGVv1$4069 kind:bss addr:0x020ee3e4 local

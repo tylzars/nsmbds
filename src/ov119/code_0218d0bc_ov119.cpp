@@ -14,7 +14,7 @@ inline Vector::Vector() {}
 BOOL PathWiggler::AdvanceNormalState() {
     s32 v1 = mSegmentPos[0].x + 0x50000;
     s32 i;
-    if (v1 < data_ov000_020cae60[0][1]) {
+    if (v1 < gSlotRectLeftRightFixed[0][1]) {
         if (v1 > gViewLeft[0] + gViewWidth[0]) {
             gTileMapView->StoreScrollLimit((v1 << 4) >> 16, 0);
         }

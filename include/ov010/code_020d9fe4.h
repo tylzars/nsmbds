@@ -4,7 +4,7 @@
 #include "types.h"
 #include "autoload_2/code_0204c568.h"
 
-struct Unk02022cb4;
+struct LoadedFile;
 
 class UnkStruct_021255a0 : public RotatingPlatform {
 public:
@@ -27,7 +27,7 @@ Process *func_ov010_020daa78(void);
 Process *CreateRotatingPlatform(void);
 
 BOOL ResetNextZIndex(void);
-Unk02022cb4 *LoadFileById(u32 fileId);
+LoadedFile *LoadFileById(u32 fileId);
 
 void SetTexImageParamAndPlttBase(TextureParams *textureParams);
 void WriteTextureParams(UnkStruct_02018b68 *holder, TextureParams *record, u32 flags, u32 textureIndex, u32 plttIndex);

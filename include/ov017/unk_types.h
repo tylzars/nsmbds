@@ -55,7 +55,7 @@ public:
 class ThunderJugem;
 struct Collider;
 
-typedef BOOL (ThunderJugem::*Unk0212f900Fn)();
+typedef BOOL (ThunderJugem::*ThunderJugemFn)();
 
 #define THUNDER_JUGEM_FOG_STATE_PULSE_START 1
 #define THUNDER_JUGEM_FOG_STATE_PULSE 2
@@ -103,8 +103,8 @@ public:
     BOOL GetDamageLevel();
     void UpdateFlash();
     void AdvanceCurrentFuncOrDefault();
-    void SetCurrentFuncOnly(Unk0212f900Fn *a);
-    BOOL SetCurrentFunc(Unk0212f900Fn *a);
+    void SetCurrentFuncOnly(ThunderJugemFn *a);
+    BOOL SetCurrentFunc(ThunderJugemFn *a);
     virtual void ReactToEnemyContact();
     virtual void ReactToProjectile();
     virtual void ReactToPlayerAttack();
@@ -118,8 +118,8 @@ public:
     virtual void ResolveContactWithPlayer(Collider *a, ReactiveObject *b);
     BOOL StartHurtOrDefeat();
 
-    /* 4bc */ Unk0212f900Fn *mCurrentFuncEntry;
-    /* 4c0 */ Unk0212f900Fn *mSavedFuncEntry;
+    /* 4bc */ ThunderJugemFn *mCurrentFuncEntry;
+    /* 4c0 */ ThunderJugemFn *mSavedFuncEntry;
     /* 4c4 */ s32 mCarriedObjectId;
     /* 4c8 */ Vector mThrowNodePos;
     /* 4d8 */ Vector mCarryNodePos;
@@ -194,10 +194,10 @@ public:
 
 ThunderJugemLightning *CreateThunderJugemLightningObject(Vector *a);
 
-extern Unk0212f900Fn data_ov017_02133e40;
-extern Unk0212f900Fn data_ov017_02133e60;
-extern Unk0212f900Fn data_ov017_02133e70;
-extern Unk0212f900Fn data_ov017_02133e78;
+extern ThunderJugemFn data_ov017_02133e40;
+extern ThunderJugemFn data_ov017_02133e60;
+extern ThunderJugemFn data_ov017_02133e70;
+extern ThunderJugemFn data_ov017_02133e78;
 extern const TileBoundsRecord data_ov017_02133928;
 extern const TileBoundsRecord data_ov017_02133938;
 extern const ColliderParams data_ov017_02133948;

@@ -1,7 +1,7 @@
 #include "main/code_0200bed4.h"
 #include "ov128/code_02100cf4_ov128.h"
 
-OamSourceEntry *data_ov128_02100dec[22] = {
+OamSourceEntry *gOamSourceEntries[22] = {
     data_ov128_02100d14, data_ov128_02100d0c, data_ov128_02100d04, data_ov128_02100cf4, data_ov128_02100cfc,
     data_ov128_02100d74, data_ov128_02100d6c, data_ov128_02100d64, data_ov128_02100d8c, data_ov128_02100d54,
     data_ov128_02100d4c, data_ov128_02100d44, data_ov128_02100d3c, data_ov128_02100d34, data_ov128_02100d7c,

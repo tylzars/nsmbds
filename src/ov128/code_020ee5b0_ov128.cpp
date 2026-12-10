@@ -872,8 +872,8 @@ s32 UnkStruct_020ee5b0::DrawObject() {
             } else {
                 DrawNumberUncapped(172, v18, v19 + 1, -1, -1, 1, 0);
             }
-            DrawMatrixEntryOnBothAsIs(data_ov128_02100dec[3], 92, v18, 0);
-            DrawMatrixEntryOnBothAsIs(data_ov128_02100dec[7], 144, v18, 0);
+            DrawMatrixEntryOnBothAsIs(gOamSourceEntries[3], 92, v18, 0);
+            DrawMatrixEntryOnBothAsIs(gOamSourceEntries[7], 144, v18, 0);
         }
     }
     DrawDrifters();

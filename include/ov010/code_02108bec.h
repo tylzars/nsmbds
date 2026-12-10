@@ -188,9 +188,9 @@ public:
     void UpdatePosZUnlessFlagged();
     virtual BOOL TryCreateModelsOrLocateTexture();
     void AdvanceAfterMoveFunc();
-    void SetAfterMoveFunc(Unk02020608Fn0 b);
+    void SetAfterMoveFunc(SlotPlayerVoidNoArgFn b);
     void AdvanceTargetSpeedFunc();
-    void SetTargetSpeedFunc(Unk02020608Fn0 b);
+    void SetTargetSpeedFunc(SlotPlayerVoidNoArgFn b);
     void UpdateFacingAndAdvanceCurrentFunc(s32 b);
     BOOL SetCurrentFunc(Unk02020608Fn1 b, s32 c);
     BOOL TryStartSlip();
@@ -688,8 +688,8 @@ public:
     /* 980 */ Unk02020608Fn1 mCurrentFunc;
     /* 988 */ Unk02020608Fn1 mPrevFunc;
     /* 990 */ Unk02020608Fn1 mActionFunc;
-    /* 998 */ Unk02020608Fn0 mTargetSpeedFunc;
-    /* 9a0 */ Unk02020608Fn0 mAfterMoveFunc;
+    /* 998 */ SlotPlayerVoidNoArgFn mTargetSpeedFunc;
+    /* 9a0 */ SlotPlayerVoidNoArgFn mAfterMoveFunc;
     /* 9a8 */ s32 mAnimationStartFrameKind;
     /* 9ac */ s32 mAnimationBlendFlag;
     /* 9b0 */ u32 mRotationAngle;

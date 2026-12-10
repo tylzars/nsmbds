@@ -100,6 +100,6 @@ void TileFollowerPlatform::SetScaleFull() {
 
 UnkStruct_021257d0::~UnkStruct_021257d0() {}
 
-Unk02022cb4 *LoadFileById(u32 fileId) {
+LoadedFile *LoadFileById(u32 fileId) {
     return func_02009c64(fileId, 0);
 }

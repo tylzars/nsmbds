@@ -394,131 +394,131 @@ const s32 *gTwoAngleStartByPlayerCount[5] = {gTwoAngleStartTwoPlayers, gTwoAngle
                                              gTwoAngleStartTwoPlayers, gTwoAngleStartThreePlayers,
                                              gTwoAngleStartFourPlayers};
 
-Unk020f53e4Fn gMultiThrownShotStateAdvanceFuncs[8];
+MultiCatcherSceneFn gMultiThrownShotStateAdvanceFuncs[8];
 
-Unk020f53e4Fn gMultiCatcherStateAdvanceFuncs[7];
+MultiCatcherSceneFn gMultiCatcherStateAdvanceFuncs[7];
 
-Unk020f53e4Fn gRectangleStepAdvanceFuncs[3];
+MultiCatcherSceneFn gRectangleStepAdvanceFuncs[3];
 
-Unk020f53e4Fn gTwoAngleStepAdvanceFuncs[3];
+MultiCatcherSceneFn gTwoAngleStepAdvanceFuncs[3];
 
-Unk020f53e4Fn gEllipseStepAdvanceFuncs[3];
+MultiCatcherSceneFn gEllipseStepAdvanceFuncs[3];
 
-Unk020f53e4Fn gMultiRunnerStateAdvanceFuncs[5];
+MultiCatcherSceneFn gMultiRunnerStateAdvanceFuncs[5];
 
-static inline Unk020f53e4Fn AdvanceRunLeft_inline() {
+static inline MultiCatcherSceneFn AdvanceRunLeft_inline() {
     return &MultiCatcherScene::AdvanceRunLeft;
 }
 
-static inline Unk020f53e4Fn AdvanceRectangleMoveAndSound_inline() {
+static inline MultiCatcherSceneFn AdvanceRectangleMoveAndSound_inline() {
     return &MultiCatcherScene::AdvanceRectangleMoveAndSound;
 }
 
-static inline Unk020f53e4Fn AdvanceTwoAngleMoveAndSound_inline() {
+static inline MultiCatcherSceneFn AdvanceTwoAngleMoveAndSound_inline() {
     return &MultiCatcherScene::AdvanceTwoAngleMoveAndSound;
 }
 
-static inline Unk020f53e4Fn StartFallIntoRectangle_inline() {
+static inline MultiCatcherSceneFn StartFallIntoRectangle_inline() {
     return &MultiCatcherScene::StartFallIntoRectangle;
 }
 
-static inline Unk020f53e4Fn RemoveShot_inline() {
+static inline MultiCatcherSceneFn RemoveShot_inline() {
     return &MultiCatcherScene::RemoveShot;
 }
 
-static inline Unk020f53e4Fn EnterRandomEndMove_inline() {
+static inline MultiCatcherSceneFn EnterRandomEndMove_inline() {
     return &MultiCatcherScene::EnterRandomEndMove;
 }
 
-static inline Unk020f53e4Fn AdvanceLandedThenEnterGroundMove_inline() {
+static inline MultiCatcherSceneFn AdvanceLandedThenEnterGroundMove_inline() {
     return &MultiCatcherScene::AdvanceLandedThenEnterGroundMove;
 }
 
-static inline Unk020f53e4Fn AdvanceUntilGrabbedThenEnterDrag_inline() {
+static inline MultiCatcherSceneFn AdvanceUntilGrabbedThenEnterDrag_inline() {
     return &MultiCatcherScene::AdvanceUntilGrabbedThenEnterDrag;
 }
 
-static inline Unk020f53e4Fn AdvanceFallIntoTwoAngleOrbit_inline() {
+static inline MultiCatcherSceneFn AdvanceFallIntoTwoAngleOrbit_inline() {
     return &MultiCatcherScene::AdvanceFallIntoTwoAngleOrbit;
 }
 
-static inline Unk020f53e4Fn ShowAndEnterStand_inline() {
+static inline MultiCatcherSceneFn ShowAndEnterStand_inline() {
     return &MultiCatcherScene::ShowAndEnterStand;
 }
 
-static inline Unk020f53e4Fn AdvanceFallIntoEllipse_inline() {
+static inline MultiCatcherSceneFn AdvanceFallIntoEllipse_inline() {
     return &MultiCatcherScene::AdvanceFallIntoEllipse;
 }
 
-static inline Unk020f53e4Fn AdvanceRunRight_inline() {
+static inline MultiCatcherSceneFn AdvanceRunRight_inline() {
     return &MultiCatcherScene::AdvanceRunRight;
 }
 
-static inline Unk020f53e4Fn AdvanceTimerThenFlyUpAndOut_inline() {
+static inline MultiCatcherSceneFn AdvanceTimerThenFlyUpAndOut_inline() {
     return &MultiCatcherScene::AdvanceTimerThenFlyUpAndOut;
 }
 
-static inline Unk020f53e4Fn StartFallIntoEllipse_inline() {
+static inline MultiCatcherSceneFn StartFallIntoEllipse_inline() {
     return &MultiCatcherScene::StartFallIntoEllipse;
 }
 
-static inline Unk020f53e4Fn AdvanceEllipseMoveAndSound_inline() {
+static inline MultiCatcherSceneFn AdvanceEllipseMoveAndSound_inline() {
     return &MultiCatcherScene::AdvanceEllipseMoveAndSound;
 }
 
-static inline Unk020f53e4Fn StartFallIntoTwoAngleOrbit_inline() {
+static inline MultiCatcherSceneFn StartFallIntoTwoAngleOrbit_inline() {
     return &MultiCatcherScene::StartFallIntoTwoAngleOrbit;
 }
 
-static inline Unk020f53e4Fn AdvanceRectangleCycle_inline() {
+static inline MultiCatcherSceneFn AdvanceRectangleCycle_inline() {
     return &MultiCatcherScene::AdvanceRectangleCycle;
 }
 
-static inline Unk020f53e4Fn AdvanceDragThenLaunchOnRelease_inline() {
+static inline MultiCatcherSceneFn AdvanceDragThenLaunchOnRelease_inline() {
     return &MultiCatcherScene::AdvanceDragThenLaunchOnRelease;
 }
 
-static inline Unk020f53e4Fn AdvanceEllipseOrbit_inline() {
+static inline MultiCatcherSceneFn AdvanceEllipseOrbit_inline() {
     return &MultiCatcherScene::AdvanceEllipseOrbit;
 }
 
-static inline Unk020f53e4Fn AdvanceDropCaughtShots_inline() {
+static inline MultiCatcherSceneFn AdvanceDropCaughtShots_inline() {
     return &MultiCatcherScene::AdvanceDropCaughtShots;
 }
 
-static inline Unk020f53e4Fn AdvanceFallIntoRectangle_inline() {
+static inline MultiCatcherSceneFn AdvanceFallIntoRectangle_inline() {
     return &MultiCatcherScene::AdvanceFallIntoRectangle;
 }
 
-static inline Unk020f53e4Fn AdvanceFallUntilGround_inline() {
+static inline MultiCatcherSceneFn AdvanceFallUntilGround_inline() {
     return &MultiCatcherScene::AdvanceFallUntilGround;
 }
 
-static inline Unk020f53e4Fn AdvanceFlightThenEnterFall_inline() {
+static inline MultiCatcherSceneFn AdvanceFlightThenEnterFall_inline() {
     return &MultiCatcherScene::AdvanceFlightThenEnterFall;
 }
 
-static inline Unk020f53e4Fn AdvanceFallAndAddValue_inline() {
+static inline MultiCatcherSceneFn AdvanceFallAndAddValue_inline() {
     return &MultiCatcherScene::AdvanceFallAndAddValue;
 }
 
-static inline Unk020f53e4Fn AdvanceTimerThenEnterLayoutMove_inline() {
+static inline MultiCatcherSceneFn AdvanceTimerThenEnterLayoutMove_inline() {
     return &MultiCatcherScene::AdvanceTimerThenEnterLayoutMove;
 }
 
-static inline Unk020f53e4Fn AdvanceGroundMoveThenEnterRemove_inline() {
+static inline MultiCatcherSceneFn AdvanceGroundMoveThenEnterRemove_inline() {
     return &MultiCatcherScene::AdvanceGroundMoveThenEnterRemove;
 }
 
-static inline Unk020f53e4Fn AdvanceTimerThenFlyToTarget_inline() {
+static inline MultiCatcherSceneFn AdvanceTimerThenFlyToTarget_inline() {
     return &MultiCatcherScene::AdvanceTimerThenFlyToTarget;
 }
 
-static inline Unk020f53e4Fn AdvanceStandOrEndPoseImages_inline() {
+static inline MultiCatcherSceneFn AdvanceStandOrEndPoseImages_inline() {
     return &MultiCatcherScene::AdvanceStandOrEndPoseImages;
 }
 
-static inline Unk020f53e4Fn AdvanceTwoAngleOrbit_inline() {
+static inline MultiCatcherSceneFn AdvanceTwoAngleOrbit_inline() {
     return &MultiCatcherScene::AdvanceTwoAngleOrbit;
 }
 

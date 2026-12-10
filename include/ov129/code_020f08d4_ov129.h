@@ -268,7 +268,7 @@ public:
     /* 1bb0 */ s32 mBackgroundScroll;
     /* 1bb4 */ s32 mBackgroundScrollPerCall;
     /* 1bb8 */ BonusSpark mBonusSparks[40];
-    /* 1f78 */ UnkStruct_020bfab8 mEntriesAndCounters;
+    /* 1f78 */ EntriesAndCounters mEntriesAndCounters;
     /* 2074 */ s32 mState;
     /* 2078 */ s32 mBandLineError;
     /* 207c */ u16 mEndTimer;

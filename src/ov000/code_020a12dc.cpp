@@ -84,7 +84,7 @@ void CourseScene::DrawCounters() {
     }
     BOOL isLinkSession = gLinkSessionKind != 0;
     if (isLinkSession) {
-        func_0200421c(10, data_ov052_0215c178, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+        AddMainOamEntriesAtEntryPos(10, data_ov052_0215c178, 0, 0, 0, 0, 0, 0, 0, 0, 0);
         return;
     }
     if (!(data_02085acc & 0x20)) {
@@ -97,8 +97,8 @@ void CourseScene::DrawCounters() {
                 mCounterOffset += 2;
             }
         }
-        func_0200421c(0, &gCoinDigitEntries, 0, 0, 0, 0, 0, 0, 0, 0, mCounterOffset);
-        func_0200421c(1, &gSecondsDigitEntries, 0, 0, 0, 0, 0, 0, 0, 0, mCounterOffset);
+        AddMainOamEntriesAtEntryPos(0, &gCoinDigitEntries, 0, 0, 0, 0, 0, 0, 0, 0, mCounterOffset);
+        AddMainOamEntriesAtEntryPos(1, &gSecondsDigitEntries, 0, 0, 0, 0, 0, 0, 0, 0, mCounterOffset);
         return;
     }
     if (data_02085a9c != 23) {
@@ -116,7 +116,7 @@ void CourseScene::DrawCounters() {
         entries = &gCourseValueThreeDigitEntries;
         entryIndex = 2;
     }
-    func_0200421c(entryIndex, entries, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+    AddMainOamEntriesAtEntryPos(entryIndex, entries, 0, 0, 0, 0, 0, 0, 0, 0, 0);
     if (entryIndex != 2) {
         return;
     }
@@ -132,7 +132,7 @@ void CourseScene::DrawCounters() {
     s32 pulseHeight = (s32) (((s64) data_02080304[(mPulseAngle >> 4) * 2] * 0x260 + 0x800) >> 12) + 0x1180;
     mPulseScale.mX = pulseHeight;
     mPulseScale.mY = pulseHeight;
-    func_0200421c(5, &data_ov054_0216ec70, 0, 0, 0, (s32) &mPulseScale, 0, 0, 0, 0, 0);
+    AddMainOamEntriesAtEntryPos(5, &data_ov054_0216ec70, 0, 0, 0, (s32) &mPulseScale, 0, 0, 0, 0, 0);
 }
 
 void CourseScene::RefreshCounterDigits() {
@@ -1159,5 +1159,5 @@ u8 data_ov000_020ca894;
 u8 data_ov000_020ca878;
 u8 gMenuPage;
 u8 gFingerTargetActive;
-Unk02022cb4 *gMessageFile;
-Unk02022cb4 *data_ov000_020ca8d4;
+LoadedFile *gMessageFile;
+LoadedFile *data_ov000_020ca8d4;

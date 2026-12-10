@@ -149,7 +149,7 @@ BOOL Jugem::AdvanceFlyOff(s32 a) {
         s8 playerSlot = player->mOwnerSlot;
         ApproachTargetVelocityX();
         AdvancePosByVelocity();
-        Vector *slotDelta = &data_ov000_020caed8[playerSlot];
+        Vector *slotDelta = &gSlotViewVelocity[playerSlot];
         mPos.x = mPos.x + slotDelta->x;
         mMainTileContact.RefreshTopContactFlags(0);
         ApproachTargetAngleByDivisorNoMin(
@@ -188,7 +188,7 @@ BOOL Jugem::AdvanceGrowIn(s32 a) {
     } else if (step != -1) {
         ApproachTargetVelocityX();
         AdvancePosByVelocity();
-        Vector *slotDelta = &data_ov000_020caed8[playerSlot];
+        Vector *slotDelta = &gSlotViewVelocity[playerSlot];
         mPos.x = mPos.x + slotDelta->x;
         if (mVelocity.x == mTargetVelocity.x) {
             if (mTargetReachedCount < 3) {
@@ -285,7 +285,7 @@ BOOL Jugem::AdvanceFollowPlayer(s32 a) {
     } else if (step != -1) {
         ApproachTargetVelocityX();
         AdvancePosByVelocity();
-        Vector *slotDelta = &data_ov000_020caed8[playerSlot];
+        Vector *slotDelta = &gSlotViewVelocity[playerSlot];
         mPos.x = mPos.x + slotDelta->x;
         mMainTileContact.RefreshTopContactFlags(0);
         if (mVelocity.x == mTargetVelocity.x) {
@@ -373,7 +373,7 @@ BOOL Jugem::AdvanceCreateAndThrow(s32 a) {
         s32 playerSlot = player->mOwnerSlot;
         ApproachTargetVelocityX();
         AdvancePosByVelocity();
-        Vector *slotDelta = &data_ov000_020caed8[playerSlot];
+        Vector *slotDelta = &gSlotViewVelocity[playerSlot];
         mPos.x = mPos.x + slotDelta->x;
         mMainTileContact.RefreshTopContactFlags(0);
         if (mVelocity.x == mTargetVelocity.x) {

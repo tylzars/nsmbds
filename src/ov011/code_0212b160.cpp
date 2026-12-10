@@ -882,9 +882,9 @@ void RefreshSlotViewCenterAndVelocity(SlotPlayer *a, s32 b) {
     data_ov000_020caeb8[b].x = w.x;
     data_ov000_020caeb8[b].y = w.y;
     data_ov000_020caeb8[b].z = w.z;
-    data_ov000_020caed8[b].x = a->mVelocity.x;
-    data_ov000_020caed8[b].y = a->mVelocity.y;
-    data_ov000_020caed8[b].z = a->mVelocity.z;
+    gSlotViewVelocity[b].x = a->mVelocity.x;
+    gSlotViewVelocity[b].y = a->mVelocity.y;
+    gSlotViewVelocity[b].z = a->mVelocity.z;
     data_ov000_020cacd0[b] = gExecuteBlockedMask & 4;
 }
 

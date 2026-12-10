@@ -159,7 +159,7 @@ Process *CreateContentChild(void) {
 }
 
 BOOL LoadContentFiles(void) {
-    Unk02022cb4 *fileHeader = func_02009c64(0xc50b0528, 0);
+    LoadedFile *fileHeader = func_02009c64(0xc50b0528, 0);
     if (fileHeader != 0) {
         NNSG3dResMdlSet *modelSet = NNS_G3dGetMdlSet((NNSG3dResFileHeader *) fileHeader);
         NNSG3dResDictEntryHeader *e1 = PTR_AT(NNSG3dResDictEntryHeader, &modelSet->mDict, modelSet->mDict.mOfsEntry);

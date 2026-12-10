@@ -9,7 +9,7 @@ struct ProcessKindRecord;
 
 class Donketu;
 
-typedef BOOL (Donketu::*Unk02143784Fn)();
+typedef BOOL (Donketu::*DonketuFn)();
 
 class Collider;
 
@@ -39,14 +39,14 @@ public:
     BOOL func_ov036_02142fb8();
     void func_ov036_0214302c();
     void AdvanceCurrentFuncOrDefault();
-    BOOL SetCurrentFunc(Unk02143784Fn *a);
+    BOOL SetCurrentFunc(DonketuFn *a);
 
     /* 4bc */ s32 mColliderOffsetHorizontal;
     /* 4c0 */ s32 mColliderOffsetVertical;
     /* 4c4 */ s32 mColliderSizeHorizontal;
     /* 4c8 */ s32 mColliderSizeVertical;
-    /* 4cc */ Unk02143784Fn *mCurrentFuncEntry;
-    /* 4d0 */ Unk02143784Fn *mSavedFuncEntry;
+    /* 4cc */ DonketuFn *mCurrentFuncEntry;
+    /* 4d0 */ DonketuFn *mSavedFuncEntry;
     /* 4d4 */ s32 mAnimationSpeed;
     /* 4d8 */ s32 mInitialY;
     /* 4dc */ s32 mNearDistanceX;
@@ -71,15 +71,15 @@ extern const s32 data_ov036_02143570[2];
 extern const TileBoundsRecord data_ov036_02143578;
 extern const TileBoundsRecord data_ov036_02143584;
 extern const ColliderParams data_ov036_02143590;
-extern Unk02143784Fn data_ov036_021438a0;
-extern Unk02143784Fn data_ov036_021438a8;
-extern Unk02143784Fn data_ov036_021438b0;
-extern Unk02143784Fn data_ov036_021438b8;
-extern Unk02143784Fn data_ov036_021438c0;
-extern Unk02143784Fn data_ov036_021438c8;
-extern Unk02143784Fn data_ov036_021438d0;
-extern Unk02143784Fn data_ov036_021438d8;
-extern Unk02143784Fn data_ov036_021438e0;
-extern Unk02143784Fn data_ov036_021438e8;
+extern DonketuFn data_ov036_021438a0;
+extern DonketuFn data_ov036_021438a8;
+extern DonketuFn data_ov036_021438b0;
+extern DonketuFn data_ov036_021438b8;
+extern DonketuFn data_ov036_021438c0;
+extern DonketuFn data_ov036_021438c8;
+extern DonketuFn data_ov036_021438d0;
+extern DonketuFn data_ov036_021438d8;
+extern DonketuFn data_ov036_021438e0;
+extern DonketuFn data_ov036_021438e8;
 
 extern ProcessKindRecord gDonketuRecord;

@@ -31,15 +31,15 @@ s32 data_ov129_02119d9c[2] = {0x10, 0x2f};
 s32 gMultiChainCount = 3;
 Unk0201f3a4B data_ov129_02119e1c = {{func_ov129_020e4064, 0x166, 0x166}, 1, 0xe, data_ov129_02119d9c};
 static inline const Unk020e0b50Fn &data_ov129_02119d7c_inline() {
-    return &UnkStruct_020e0b50::AdvanceReactionStartTimerThenReact;
+    return &MultiChain::AdvanceReactionStartTimerThenReact;
 }
 
 static inline const Unk020e0b50Fn &data_ov129_02119d8c_inline() {
-    return &UnkStruct_020e0b50::AdvanceReactionStartTimerThenReact;
+    return &MultiChain::AdvanceReactionStartTimerThenReact;
 }
 
 static inline const Unk020e0b50Fn &data_ov129_02119e14_inline() {
-    return &UnkStruct_020e0b50::AdvanceReactionStartTimerThenShrink;
+    return &MultiChain::AdvanceReactionStartTimerThenShrink;
 }
 
 static inline const Unk020e0a30Fn &data_ov129_02119e0c_inline() {
@@ -47,7 +47,7 @@ static inline const Unk020e0a30Fn &data_ov129_02119e0c_inline() {
 }
 
 static inline const Unk020e0b50Fn &data_ov129_02119ddc_inline() {
-    return &UnkStruct_020e0b50::AdvanceHeadAngleToTargetAngle;
+    return &MultiChain::AdvanceHeadAngleToTargetAngle;
 }
 
 static inline const Unk020e0a30Fn &data_ov129_02119dfc_inline() {
@@ -67,7 +67,7 @@ static inline const Unk020e0a30Fn &data_ov129_02119de4_inline() {
 }
 
 static inline const Unk020e0b50Fn &data_ov129_02119d6c_inline() {
-    return &UnkStruct_020e0b50::AdvanceHeadAngleAndBlink;
+    return &MultiChain::AdvanceHeadAngleAndBlink;
 }
 
 static inline const Unk020e0a30Fn &data_ov129_02119dd4_inline() {
@@ -83,7 +83,7 @@ static inline const Unk020e0a30Fn &data_ov129_02119dc4_inline() {
 }
 
 static inline const Unk020e0b50Fn &data_ov129_02119d5c_inline() {
-    return &UnkStruct_020e0b50::AdvanceHeadAngleAndBlink;
+    return &MultiChain::AdvanceHeadAngleAndBlink;
 }
 
 static inline const Unk020e0a30Fn &data_ov129_02119db4_inline() {
@@ -91,23 +91,23 @@ static inline const Unk020e0a30Fn &data_ov129_02119db4_inline() {
 }
 
 static inline const Unk020e0b50Fn &data_ov129_02119dac_inline() {
-    return &UnkStruct_020e0b50::AdvanceHeadAngleToTargetAngle;
+    return &MultiChain::AdvanceHeadAngleToTargetAngle;
 }
 
 static inline const Unk020e0b50Fn &data_ov129_02119da4_inline() {
-    return &UnkStruct_020e0b50::func_ov129_020e2cc8;
+    return &MultiChain::func_ov129_020e2cc8;
 }
 
 static inline const Unk020e0b50Fn &data_ov129_02119d54_inline() {
-    return &UnkStruct_020e0b50::AdvanceMoveThenShrink;
+    return &MultiChain::AdvanceMoveThenShrink;
 }
 
 static inline const Unk020e0b50Fn &data_ov129_02119d84_inline() {
-    return &UnkStruct_020e0b50::AdvanceReactionStartTimerThenShrink;
+    return &MultiChain::AdvanceReactionStartTimerThenShrink;
 }
 
 static inline const Unk020e0b50Fn &data_ov129_02119d94_inline() {
-    return &UnkStruct_020e0b50::AdvanceHeadAngleToTargetAngle;
+    return &MultiChain::AdvanceHeadAngleToTargetAngle;
 }
 
 static inline const Unk020e0a30Fn &data_ov129_02119dbc_inline() {
@@ -115,27 +115,27 @@ static inline const Unk020e0a30Fn &data_ov129_02119dbc_inline() {
 }
 
 static inline const Unk020e0b50Fn &data_ov129_02119e04_inline() {
-    return &UnkStruct_020e0b50::AdvanceReactionStartTimerThenReact;
+    return &MultiChain::AdvanceReactionStartTimerThenReact;
 }
 
 static inline const Unk020e0b50Fn &data_ov129_02119d74_inline() {
-    return &UnkStruct_020e0b50::AdvanceHeadAngleToTargetAngle;
+    return &MultiChain::AdvanceHeadAngleToTargetAngle;
 }
 
 static inline const Unk020e0b50Fn &data_ov129_02119d3c_inline() {
-    return &UnkStruct_020e0b50::AdvanceHeadAngleToTargetAngle;
+    return &MultiChain::AdvanceHeadAngleToTargetAngle;
 }
 
 static inline const Unk020e0b50Fn &data_ov129_02119d64_inline() {
-    return &UnkStruct_020e0b50::AdvanceHeadAngleToTargetAngle;
+    return &MultiChain::AdvanceHeadAngleToTargetAngle;
 }
 
 static inline const Unk020e0b50Fn &data_ov129_02119d44_inline() {
-    return &UnkStruct_020e0b50::WrapRowAtEdges;
+    return &MultiChain::WrapRowAtEdges;
 }
 
 static inline const Unk020e0b50Fn &data_ov129_02119d4c_inline() {
-    return &UnkStruct_020e0b50::AdvanceTargetAngleToRandomPoint;
+    return &MultiChain::AdvanceTargetAngleToRandomPoint;
 }
 
 static inline BOOL func_ov129_020e37f8_inline(s32 a) {
@@ -155,7 +155,7 @@ static inline void func_ov129_020e0f44_inline(PlaneVector *a, const PlaneVector 
     a->mY += b.mY;
 }
 
-UnkStruct_020e0b50::UnkStruct_020e0b50() {}
+MultiChain::MultiChain() {}
 
 CounterAddToken::CounterAddToken() {}
 
@@ -285,7 +285,7 @@ void UnkStruct_020e0a30::InitChainsAndTarget() {
         RefreshMultiSharedAppearanceIndices(3);
     }
     s32 i;
-    UnkStruct_020e0b50 *chain;
+    MultiChain *chain;
     s32 chainCount;
     i = 0;
     chain = mChains;
@@ -490,7 +490,7 @@ s32 UnkStruct_020e0a30::Release() {
     return 1;
 }
 
-void UnkStruct_020e0b50::InitForMoveKind(s32 chainIndex, s32 latestValue) {
+void MultiChain::InitForMoveKind(s32 chainIndex, s32 latestValue) {
     mPlayingSoundId = 0;
     mSoundId = 0;
     mIsSilent = 1;
@@ -524,7 +524,7 @@ void UnkStruct_020e0b50::InitForMoveKind(s32 chainIndex, s32 latestValue) {
     }
 }
 
-void UnkStruct_020e0b50::InitAtAlternatingSide(s32 chainIndex) {
+void MultiChain::InitAtAlternatingSide(s32 chainIndex) {
     mIsStiff = 1;
     mStiffLevel = 12288;
     mHeadImageIndex = 0;
@@ -563,11 +563,11 @@ void UnkStruct_020e0b50::InitAtAlternatingSide(s32 chainIndex) {
     mMoveHandlerFunc = mHandlerFunc;
 }
 
-void UnkStruct_020e0b50::AdvanceHeadAngleToTargetAngle() {
+void MultiChain::AdvanceHeadAngleToTargetAngle() {
     ApproachTargetAngle(&mSegmentAngle[0], mTargetAngle - 8192, 256);
 }
 
-void UnkStruct_020e0b50::InitRowWithRandomTargetAngle(s32 chainIndex) {
+void MultiChain::InitRowWithRandomTargetAngle(s32 chainIndex) {
     mSpeed = 2560;
     mTargetSpeed = 2560;
     s32 lastIndex = gMultiChainCount - 1;
@@ -603,7 +603,7 @@ void UnkStruct_020e0b50::InitRowWithRandomTargetAngle(s32 chainIndex) {
     mMoveHandlerFunc = mHandlerFunc;
 }
 
-void UnkStruct_020e0b50::func_ov129_020e2cc8() {
+void MultiChain::func_ov129_020e2cc8() {
     if (mTargetAngle < 0 && mSegmentPos[0].mX < -393216) {
         for (s32 i = 0; i < 5; i++) {
             mSegmentPos[i].mX += 1507328;
@@ -615,7 +615,7 @@ void UnkStruct_020e0b50::func_ov129_020e2cc8() {
     }
 }
 
-void UnkStruct_020e0b50::InitRandomPositions(s32 chainIndex) {
+void MultiChain::InitRandomPositions(s32 chainIndex) {
     mSpeed = 2560;
     mTargetSpeed = 2560;
     for (s32 i = 0; i < 5; i++) {
@@ -633,7 +633,7 @@ void UnkStruct_020e0b50::InitRandomPositions(s32 chainIndex) {
     mMoveHandlerFunc = mHandlerFunc;
 }
 
-void UnkStruct_020e0b50::AdvanceTargetAngleToRandomPoint() {
+void MultiChain::AdvanceTargetAngleToRandomPoint() {
     u8 edgeBits = ClampAnchorPosAndGetEdges();
     if (edgeBits != 0) {
         s32 targetHorizontal = mSegmentPos[1].mX;
@@ -672,7 +672,7 @@ void UnkStruct_020e0b50::AdvanceTargetAngleToRandomPoint() {
     }
 }
 
-void UnkStruct_020e0b50::InitInThreeColumnGrid(s32 chainIndex) {
+void MultiChain::InitInThreeColumnGrid(s32 chainIndex) {
     s32 column = chainIndex % 3;
     s32 row = chainIndex / 3;
     mSpeed = 2560;
@@ -717,7 +717,7 @@ void UnkStruct_020e0b50::InitInThreeColumnGrid(s32 chainIndex) {
     mMoveHandlerFunc = mHandlerFunc;
 }
 
-void UnkStruct_020e0b50::WrapRowAtEdges() {
+void MultiChain::WrapRowAtEdges() {
     if (mTargetAngle < 0 && mSegmentPos[0].mX < -393216) {
         for (s32 i = 0; i < 5; i++) {
             mSegmentPos[i].mX += 1507328;
@@ -729,7 +729,7 @@ void UnkStruct_020e0b50::WrapRowAtEdges() {
     }
 }
 
-void UnkStruct_020e0b50::RefreshSegmentsFromAnchor() {
+void MultiChain::RefreshSegmentsFromAnchor() {
     for (s32 i = 2; i < 5; i++) {
         s32 j = i - 1;
         PlaneVector linkVector = ComputePairDifference(&mSegmentPos[i], &mSegmentPos[j].mX);
@@ -757,7 +757,7 @@ void UnkStruct_020e0b50::RefreshSegmentsFromAnchor() {
     func_ov129_020e2288_inline(&mSegmentPos[0], ComputeSum(*((PlaneVector *) &mSegmentPos[0] + 1), &headOffset.mX));
 }
 
-void UnkStruct_020e0b50::RefreshSegmentsFromTail() {
+void MultiChain::RefreshSegmentsFromTail() {
     for (s32 i = 4; i >= 1; i--) {
         s32 j = i - 1;
         PlaneVector linkVector = ComputePairDifference(&mSegmentPos[i], &mSegmentPos[j].mX);
@@ -783,7 +783,7 @@ void UnkStruct_020e0b50::RefreshSegmentsFromTail() {
     func_ov129_020e2288_inline(&mSegmentPos[0], ComputeSum(*((PlaneVector *) &mSegmentPos[0] + 1), &headOffset.mX));
 }
 
-void UnkStruct_020e0b50::UpdateSegmentAngles() {
+void MultiChain::UpdateSegmentAngles() {
     s16 settledAngle;
     if (mIsStiff != 0) {
         return;
@@ -837,7 +837,7 @@ void *gMultiSegmentImages[11] = {data_ov127_020b3e0c,
                                  data_ov127_020b3eb4[6],
                                  data_ov127_020b3eb4[9]};
 
-u8 UnkStruct_020e0b50::ClampAnchorPosAndGetEdges() {
+u8 MultiChain::ClampAnchorPosAndGetEdges() {
     u8 edgeBits = 0;
     if (mSegmentPos[1].mX >= 950272) {
         edgeBits |= 1;
@@ -915,7 +915,7 @@ u32 RefreshMultiAppearance(s32 chainIndex, s32 randomMask) {
     return appearance;
 }
 
-s32 UnkStruct_020e0b50::GetSegmentImageIndex(s32 segmentIndex) {
+s32 MultiChain::GetSegmentImageIndex(s32 segmentIndex) {
     switch (segmentIndex) {
         case 0:
             return mHeadImageIndex;
@@ -930,7 +930,7 @@ s32 UnkStruct_020e0b50::GetSegmentImageIndex(s32 segmentIndex) {
     }
 }
 
-s32 UnkStruct_020e0b50::ComputeSegmentDrawArg(s32 segmentIndex) {
+s32 MultiChain::ComputeSegmentDrawArg(s32 segmentIndex) {
     s32 drawArg = 0;
     if (mIsReacting != 0) {
         s16 reactionTimeLeft = mReactionTimer;
@@ -957,7 +957,7 @@ s32 UnkStruct_020e0b50::ComputeSegmentDrawArg(s32 segmentIndex) {
     return drawArg;
 }
 
-void UnkStruct_020e0b50::ResetAfterReaction() {
+void MultiChain::ResetAfterReaction() {
     mTargetSpeed = 2560;
     mWaveAnglePerCall = 1536;
     mReactionTimer = 0;
@@ -966,7 +966,7 @@ void UnkStruct_020e0b50::ResetAfterReaction() {
     mHeadImageIndex = 2;
 }
 
-void UnkStruct_020e0b50::StartShrinkOrHeadBlink() {
+void MultiChain::StartShrinkOrHeadBlink() {
     if (mHandlerFunc == data_ov129_02119d64_inline()) {
         mIsReacting = 0;
         mTimer = 96;
@@ -982,7 +982,7 @@ void UnkStruct_020e0b50::StartShrinkOrHeadBlink() {
     mHandlerFunc = data_ov129_02119d54_inline();
 }
 
-void UnkStruct_020e0b50::StartShrinkOrHeadBlinkAfterMiss() {
+void MultiChain::StartShrinkOrHeadBlinkAfterMiss() {
     if (mHandlerFunc == data_ov129_02119d94_inline()) {
         mIsReacting = 0;
         mTimer = 96;
@@ -1001,14 +1001,14 @@ void UnkStruct_020e0b50::StartShrinkOrHeadBlinkAfterMiss() {
     mHandlerFunc = data_ov129_02119e14_inline();
 }
 
-BOOL UnkStruct_020e0b50::IsTouchable() {
+BOOL MultiChain::IsTouchable() {
     if (mIsReacting == 0 && mHandlerFunc == mMoveHandlerFunc) {
         return TRUE;
     }
     return FALSE;
 }
 
-BOOL UnkStruct_020e0b50::IsAnySegmentNearPoint(UnkStruct_020030d8 *point) {
+BOOL MultiChain::IsAnySegmentNearPoint(UnkStruct_020030d8 *point) {
     for (s32 i = 0; i < 5; i++) {
         if (mSegmentPos[i].ComputeDistanceTo(&point->mX) < 81920) {
             return TRUE;
@@ -1017,7 +1017,7 @@ BOOL UnkStruct_020e0b50::IsAnySegmentNearPoint(UnkStruct_020030d8 *point) {
     return FALSE;
 }
 
-void UnkStruct_020e0b50::UpdateSpeedAndHandlerFunc() {
+void MultiChain::UpdateSpeedAndHandlerFunc() {
     if (mEnabled != 0) {
         s32 speedPerCall = 4096;
         if (mSpeed < 2560) {
@@ -1052,7 +1052,7 @@ void UnkStruct_020e0b50::UpdateSpeedAndHandlerFunc() {
     }
 }
 
-void UnkStruct_020e0b50::AdvanceWaveAngle() {
+void MultiChain::AdvanceWaveAngle() {
     if (mHandlerFunc == data_ov129_02119d3c_inline() && mIsSilent == 0) {
         s16 waveAngleBefore = mWaveAngle;
         if (waveAngleBefore < 0 && (s16) (waveAngleBefore + mWaveAnglePerCall) > 0) {
@@ -1064,7 +1064,7 @@ void UnkStruct_020e0b50::AdvanceWaveAngle() {
     mWaveAngle += mWaveAnglePerCall;
 }
 
-void UnkStruct_020e0b50::AdvanceReactionStartTimerThenReact() {
+void MultiChain::AdvanceReactionStartTimerThenReact() {
     mReactionStartTimer--;
     if (mReactionStartTimer == 0) {
         mIsStiff = 0;
@@ -1086,7 +1086,7 @@ void UnkStruct_020e0b50::AdvanceReactionStartTimerThenReact() {
     mHeadImageIndex = 3;
 }
 
-void UnkStruct_020e0b50::AdvanceHeadAngleAndBlink() {
+void MultiChain::AdvanceHeadAngleAndBlink() {
     ApproachTargetValue(&mStiffLevel, 0, 512);
     if (ApproachTargetValueHalfword(&mTimer, 0, 1)) {
         if (mResumeHandlerFunc == data_ov129_02119d74_inline()) {
@@ -1112,7 +1112,7 @@ void UnkStruct_020e0b50::AdvanceHeadAngleAndBlink() {
     }
 }
 
-void UnkStruct_020e0b50::AdvanceReactionStartTimerThenShrink() {
+void MultiChain::AdvanceReactionStartTimerThenShrink() {
     if (ApproachTargetValueHalfword(&mReactionStartTimer, 0, 1)) {
         mIsStiff = 0;
         mIsReacting = 1;
@@ -1140,7 +1140,7 @@ void UnkStruct_020e0b50::AdvanceReactionStartTimerThenShrink() {
     RefreshSegmentsFromTail();
 }
 
-void UnkStruct_020e0b50::AdvanceMoveThenShrink() {
+void MultiChain::AdvanceMoveThenShrink() {
     (this->*mResumeHandlerFunc)();
     if (mHeadImageIndex != 5) {
         return;
@@ -1154,7 +1154,7 @@ void UnkStruct_020e0b50::AdvanceMoveThenShrink() {
     RefreshSegmentsFromTail();
 }
 
-void UnkStruct_020e0b50::DrawSegments() {
+void MultiChain::DrawSegments() {
     s32 puffImageIndex;
     for (s32 i = 0; i < 5; i++) {
         s16 segmentAngle = mSegmentAngle[i];
@@ -1210,7 +1210,7 @@ void UnkStruct_020e0b50::DrawSegments() {
     }
 }
 
-void UnkStruct_020e0b50::DrawSegmentsInRow() {
+void MultiChain::DrawSegmentsInRow() {
     PlaneVector rowPositions[5];
     rowPositions[4].mX = 737280;
     rowPositions[4].mY = 425984;
@@ -1367,6 +1367,6 @@ CounterRemoveToken::~CounterRemoveToken() {}
 
 CounterAddToken::~CounterAddToken() {}
 
-UnkStruct_020e0b50::~UnkStruct_020e0b50() {}
+MultiChain::~MultiChain() {}
 
 inline UnkStruct_020e0a30::~UnkStruct_020e0a30() {}

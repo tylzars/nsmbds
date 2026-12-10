@@ -33,7 +33,7 @@ BOOL AllKindsLoadFilesAndTexPlttBase(void) {
     Unk020207f4A *materialDict;
     Unk020207f4B *materialData;
 
-    Unk02022cb4 *modelFile = func_02009c64(FILE_ENEMY_HAMMER_BROS_NSBMD, 0);
+    LoadedFile *modelFile = func_02009c64(FILE_ENEMY_HAMMER_BROS_NSBMD, 0);
     if (modelFile != 0) {
         modelSet = NNS_G3dGetMdlSet((NNSG3dResFileHeader *) modelFile);
         NNSG3dResDictEntryHeader *modelEntry =

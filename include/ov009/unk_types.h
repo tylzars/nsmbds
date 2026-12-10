@@ -402,7 +402,7 @@ public:
 };
 
 class TitleCharacter;
-typedef void (TitleCharacter::*Unk020d5d8cFn)();
+typedef void (TitleCharacter::*TitleCharacterFn)();
 
 #define TITLE_CHARACTER_STATE_STOP_ON_CREATOR_HALT 0
 #define TITLE_CHARACTER_STATE_START_SOUND_AFTER_ANIMATION_END 1
@@ -507,7 +507,7 @@ public:
     void StopOnCreatorHalt();
 
     /* 120 */ TitleCharacterModel mModel;
-    /* 4f8 */ Unk020d5d8cFn mStateHandler;
+    /* 4f8 */ TitleCharacterFn mStateHandler;
     /* 500 */ s32 mStateNumber;
     /* 504 */ TitleSequence *mCreator;
     /* 508 */ s32 mStateFrames;

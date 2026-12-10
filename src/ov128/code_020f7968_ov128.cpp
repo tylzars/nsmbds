@@ -1431,7 +1431,7 @@ void UnkStruct_020f7968::DrawTimeLimit() {
     }
     s32 horizontal = mTimeDisplayPosX >> 12;
     s32 vertical = mTimeDisplayPosY >> 12;
-    DrawMatrixEntryOnBothAsIs(data_ov128_02100dec[3], horizontal - 40, vertical, 0);
+    DrawMatrixEntryOnBothAsIs(gOamSourceEntries[3], horizontal - 40, vertical, 0);
     horizontal -= 8;
     if (mTimeLimitSecondsRemaining >= 10) {
         horizontal += 4;
@@ -1441,7 +1441,7 @@ void UnkStruct_020f7968::DrawTimeLimit() {
     if (mTimeLimitSecondsRemaining >= 10) {
         horizontal += 4;
     }
-    DrawMatrixEntryOnBothAsIs(data_ov128_02100dec[6], horizontal, vertical, 0);
+    DrawMatrixEntryOnBothAsIs(gOamSourceEntries[6], horizontal, vertical, 0);
     s32 hundredthsOnes = mTimeLimitSecondRemainder * 100 / 60;
     s32 hundredthsTens = 0;
     while (hundredthsOnes >= 10) {
@@ -1454,7 +1454,7 @@ void UnkStruct_020f7968::DrawTimeLimit() {
     }
     DrawNumberUncapped(horizontal + 16, vertical, hundredthsTens, -1, 0, 0, 0);
     DrawNumberUncapped(horizontal + 32, vertical, hundredthsOnes, -1, 0, 0, 0);
-    DrawMatrixEntryOnBothAsIs(data_ov128_02100dec[7], horizontal + 44, vertical, 0);
+    DrawMatrixEntryOnBothAsIs(gOamSourceEntries[7], horizontal + 44, vertical, 0);
 }
 
 void UnkStruct_020f7968::ClearDecors() {

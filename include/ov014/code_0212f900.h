@@ -11,7 +11,7 @@
 struct ProcessKindRecord;
 
 class Kuribo;
-typedef BOOL (Kuribo::*Unk021330fcFn)(s32);
+typedef BOOL (Kuribo::*KuriboFn)(s32);
 
 // Kuribo: kuri is Japanese for a chestnut.
 class Kuribo : public AnimatedModelObject {
@@ -36,7 +36,7 @@ public:
     void RefreshColliderBounds();
     void ResolveBoundsContacts();
     void AdvanceCurrentFuncOrDefault(s32 a);
-    BOOL SetCurrentFunc(Unk021330fcFn a, s32 b);
+    BOOL SetCurrentFunc(KuriboFn a, s32 b);
     void AdvanceFogTable();
     BOOL TryFlagPlayerInRect();
     virtual void ReactToBlueShellSlide();
@@ -75,8 +75,8 @@ public:
     /* 59c */ s32 mColliderOffsetY;
     /* 5a0 */ s32 mColliderHalfWidth;
     /* 5a4 */ s32 mColliderHalfHeight;
-    /* 5a8 */ Unk021330fcFn mCurrentFunc;
-    /* 5b0 */ Unk021330fcFn mResumeFunc;
+    /* 5a8 */ KuriboFn mCurrentFunc;
+    /* 5b0 */ KuriboFn mResumeFunc;
     /* 5b8 */ TwoPointLine mMiddleBounds;
     /* 628 */ TwoPointLine mLeftBounds;
     /* 698 */ TwoPointLine mRightBounds;

@@ -73,7 +73,7 @@ const u32 gActionFramePosSecondKind[2] = {0x2b000, 0x28800};
 const u32 gAttackFramePosThirdKind[2] = {0x2f000, 0x29800};
 const Unk0213b3f4 gMoveParamByDirection = {{8, 0x10008}};
 
-static inline void func_ov013_0213b888_inline(Unk021388a8Fn *out) {
+static inline void func_ov013_0213b888_inline(KoopaNewVoidNoArgFn *out) {
     *out = &KoopaNew::StartImpactSecondKind;
 }
 
@@ -132,7 +132,7 @@ static inline Unk021388a8FnB func_ov013_0213b998_inline() {
     return &KoopaNew::AdvanceThrows;
 }
 
-static inline void func_ov013_0213b990_inline(Unk021388a8Fn *out) {
+static inline void func_ov013_0213b990_inline(KoopaNewVoidNoArgFn *out) {
     *out = &KoopaNew::SetThirdBodyBoxSmall;
 }
 
@@ -140,7 +140,7 @@ static inline Unk021388a8FnC func_ov013_0213b988_inline() {
     return &KoopaNew::DamageAndKnockBackSlotObject;
 }
 
-static inline Unk021388a8Fn func_ov013_0213b980_inline() {
+static inline KoopaNewVoidNoArgFn func_ov013_0213b980_inline() {
     return &KoopaNew::AdvanceAttackAndJumpTimers;
 }
 
@@ -148,7 +148,7 @@ static inline Unk021388a8FnA func_ov013_0213b7c8_inline() {
     return &KoopaNew::CreateBarrageObjectAtPos;
 }
 
-static inline Unk021388a8Fn func_ov013_0213b978_inline() {
+static inline KoopaNewVoidNoArgFn func_ov013_0213b978_inline() {
     return &KoopaNew::AdvanceAttackAndJumpTimers;
 }
 
@@ -164,7 +164,7 @@ static inline Unk021388a8FnB func_ov013_0213b960_inline() {
     return &KoopaNew::AdvanceThrows;
 }
 
-static inline Unk021388a8Fn func_ov013_0213b958_inline() {
+static inline KoopaNewVoidNoArgFn func_ov013_0213b958_inline() {
     return &KoopaNew::DrawFirstKind;
 }
 
@@ -176,7 +176,7 @@ static inline Unk021388a8FnB func_ov013_0213b948_inline() {
     return &KoopaNew::AdvanceRotateThenMoveToEdge;
 }
 
-static inline Unk021388a8Fn func_ov013_0213b940_inline() {
+static inline KoopaNewVoidNoArgFn func_ov013_0213b940_inline() {
     return &KoopaNew::DrawPieces;
 }
 
@@ -200,7 +200,7 @@ static inline Unk021388a8FnB func_ov013_0213b918_inline() {
     return &KoopaNew::AdvanceRotateAndAccelerate;
 }
 
-static inline Unk021388a8Fn func_ov013_0213b910_inline() {
+static inline KoopaNewVoidNoArgFn func_ov013_0213b910_inline() {
     return &KoopaNew::DrawPieces;
 }
 
@@ -240,7 +240,7 @@ static inline Unk021388a8FnB func_ov013_0213b8d0_inline() {
     return &KoopaNew::AdvanceBreakIntoPieces;
 }
 
-static inline void func_ov013_0213b8c8_inline(Unk021388a8Fn *out) {
+static inline void func_ov013_0213b8c8_inline(KoopaNewVoidNoArgFn *out) {
     *out = &KoopaNew::SetHeadBoxSmall;
 }
 
@@ -250,11 +250,11 @@ static inline Unk021388a8FnB func_ov013_0213b8b8_inline() {
     return &KoopaNew::AdvanceBreakIntoPieces;
 }
 
-static inline void func_ov013_0213b8b0_inline(Unk021388a8Fn *out) {
+static inline void func_ov013_0213b8b0_inline(KoopaNewVoidNoArgFn *out) {
     *out = &KoopaNew::SetFourthBodyBoxSmall;
 }
 
-static inline Unk021388a8Fn func_ov013_0213b8a8_inline() {
+static inline KoopaNewVoidNoArgFn func_ov013_0213b8a8_inline() {
     return &KoopaNew::AdvanceMoveSoundEvents;
 }
 
@@ -294,7 +294,7 @@ static inline Unk021388a8FnB func_ov013_0213ba70_inline() {
     return &KoopaNew::AdvanceDefeatFirstKind;
 }
 
-static inline void func_ov013_0213ba60_inline(Unk021388a8Fn *out) {
+static inline void func_ov013_0213ba60_inline(KoopaNewVoidNoArgFn *out) {
     *out = &KoopaNew::SetThirdBodyBoxSmall;
 }
 
@@ -302,11 +302,11 @@ static inline Unk021388a8FnB func_ov013_0213b9b8_inline() {
     return &KoopaNew::AdvanceFallToGround;
 }
 
-static inline Unk021388a8Fn func_ov013_0213ba48_inline() {
+static inline KoopaNewVoidNoArgFn func_ov013_0213ba48_inline() {
     return &KoopaNew::SetBodyBoxSmall;
 }
 
-static inline Unk021388a8Fn func_ov013_0213b9d0_inline() {
+static inline KoopaNewVoidNoArgFn func_ov013_0213b9d0_inline() {
     return &KoopaNew::SetBodyBoxLarge;
 }
 
@@ -338,11 +338,11 @@ static inline Unk021388a8FnB func_ov013_0213ba38_inline() {
     return &KoopaNew::AdvanceCarryAndJumpSlotObject;
 }
 
-static inline void func_ov013_0213b800_inline(Unk021388a8Fn *out) {
+static inline void func_ov013_0213b800_inline(KoopaNewVoidNoArgFn *out) {
     *out = &KoopaNew::AdvanceStartEventsWithSound;
 }
 
-static inline void func_ov013_0213b710_inline(Unk021388a8Fn *out) {
+static inline void func_ov013_0213b710_inline(KoopaNewVoidNoArgFn *out) {
     *out = &KoopaNew::SetFourthBodyBoxSmall;
 }
 
@@ -350,7 +350,7 @@ static inline void func_ov013_0213b9c8_inline(Unk021388a8FnA *out) {
     *out = &KoopaNew::CreateObjectAtPos;
 }
 
-static inline void func_ov013_0213b700_inline(Unk021388a8Fn *out) {
+static inline void func_ov013_0213b700_inline(KoopaNewVoidNoArgFn *out) {
     *out = &KoopaNew::SetThirdBodyBoxLarge;
 }
 
@@ -358,35 +358,35 @@ static inline Unk021388a8FnB func_ov013_0213b9b0_inline() {
     return &KoopaNew::AdvanceIntroLandingSecondKind;
 }
 
-static inline void func_ov013_0213b7d8_inline(Unk021388a8Fn *out) {
+static inline void func_ov013_0213b7d8_inline(KoopaNewVoidNoArgFn *out) {
     *out = &KoopaNew::SetSecondBodyBoxSmall;
 }
 
-static inline void func_ov013_0213b7d0_inline(Unk021388a8Fn *out) {
+static inline void func_ov013_0213b7d0_inline(KoopaNewVoidNoArgFn *out) {
     *out = &KoopaNew::SetFourthBodyBoxLarge;
 }
 
-static inline Unk021388a8Fn func_ov013_0213b718_inline() {
+static inline KoopaNewVoidNoArgFn func_ov013_0213b718_inline() {
     return &KoopaNew::AdvanceMoveEventsWithShake;
 }
 
-static inline Unk021388a8Fn func_ov013_0213b7c0_inline() {
+static inline KoopaNewVoidNoArgFn func_ov013_0213b7c0_inline() {
     return &KoopaNew::AdvanceMoveEventsWithShake;
 }
 
-static inline void func_ov013_0213b7b8_inline(Unk021388a8Fn *out) {
+static inline void func_ov013_0213b7b8_inline(KoopaNewVoidNoArgFn *out) {
     *out = &KoopaNew::AdvanceStartEventsWithShake;
 }
 
-static inline void func_ov013_0213b7b0_inline(Unk021388a8Fn *out) {
+static inline void func_ov013_0213b7b0_inline(KoopaNewVoidNoArgFn *out) {
     *out = &KoopaNew::StartImpactFirstKind;
 }
 
-static inline Unk021388a8Fn func_ov013_0213b7a8_inline() {
+static inline KoopaNewVoidNoArgFn func_ov013_0213b7a8_inline() {
     return &KoopaNew::DrawSecondKind;
 }
 
-static inline Unk021388a8Fn func_ov013_0213b7a0_inline() {
+static inline KoopaNewVoidNoArgFn func_ov013_0213b7a0_inline() {
     return &KoopaNew::AdvanceAllTimers;
 }
 
@@ -414,15 +414,15 @@ static inline Unk021388a8FnB func_ov013_0213b770_inline() {
     return &KoopaNew::AdvanceRotateAndAccelerate;
 }
 
-static inline Unk021388a8Fn func_ov013_0213b778_inline() {
+static inline KoopaNewVoidNoArgFn func_ov013_0213b778_inline() {
     return &KoopaNew::SetBodyBoxSmall;
 }
 
-static inline Unk021388a8Fn func_ov013_0213b818_inline() {
+static inline KoopaNewVoidNoArgFn func_ov013_0213b818_inline() {
     return &KoopaNew::DrawThirdKind;
 }
 
-static inline Unk021388a8Fn func_ov013_0213b820_inline() {
+static inline KoopaNewVoidNoArgFn func_ov013_0213b820_inline() {
     return &KoopaNew::ResetJumpTimerAndAdvanceAttackTimer;
 }
 
@@ -446,7 +446,7 @@ static inline Unk021388a8FnB func_ov013_0213ba68_inline() {
     return &KoopaNew::AdvanceRecoilAfterDamage;
 }
 
-static inline void func_ov013_0213ba50_inline(Unk021388a8Fn *out) {
+static inline void func_ov013_0213ba50_inline(KoopaNewVoidNoArgFn *out) {
     *out = &KoopaNew::SetSecondBodyBoxLarge;
 }
 
@@ -458,7 +458,7 @@ static inline Unk021388a8FnB func_ov013_0213ba28_inline() {
     return &KoopaNew::AdvanceMoveToEdge;
 }
 
-static inline void func_ov013_0213ba08_inline(Unk021388a8Fn *out) {
+static inline void func_ov013_0213ba08_inline(KoopaNewVoidNoArgFn *out) {
     *out = &KoopaNew::SetHeadBoxLarge;
 }
 
@@ -474,7 +474,7 @@ static inline Unk021388a8FnB func_ov013_0213b7f0_inline() {
     return &KoopaNew::AdvanceRotateThenMoveToEdge;
 }
 
-static inline void func_ov013_0213b7e0_inline(Unk021388a8Fn *out) {
+static inline void func_ov013_0213b7e0_inline(KoopaNewVoidNoArgFn *out) {
     *out = &KoopaNew::SetHeadBoxSmall;
 }
 
@@ -482,7 +482,7 @@ static inline Unk021388a8FnB func_ov013_0213b720_inline() {
     return &KoopaNew::AdvanceLanding;
 }
 
-static inline void func_ov013_0213b728_inline(Unk021388a8Fn *out) {
+static inline void func_ov013_0213b728_inline(KoopaNewVoidNoArgFn *out) {
     *out = &KoopaNew::AdvanceStartEventsWithShake;
 }
 
@@ -502,11 +502,11 @@ static inline Unk021388a8FnB func_ov013_0213b768_inline() {
     return &KoopaNew::AdvanceCreateObjectNearHead;
 }
 
-static inline Unk021388a8Fn func_ov013_0213b808_inline() {
+static inline KoopaNewVoidNoArgFn func_ov013_0213b808_inline() {
     return &KoopaNew::DrawSecondModel;
 }
 
-static inline void func_ov013_0213b828_inline(Unk021388a8Fn *out) {
+static inline void func_ov013_0213b828_inline(KoopaNewVoidNoArgFn *out) {
     *out = &KoopaNew::SetSecondBodyBoxSmall;
 }
 
@@ -538,7 +538,7 @@ static inline Unk021388a8FnA func_ov013_0213b708_inline() {
     return &KoopaNew::CreateThreeObjectsAtPos;
 }
 
-static inline void func_ov013_0213b738_inline(Unk021388a8Fn *out) {
+static inline void func_ov013_0213b738_inline(KoopaNewVoidNoArgFn *out) {
     *out = &KoopaNew::StartImpactThirdKind;
 }
 
@@ -3366,12 +3366,12 @@ BOOL KoopaNew::TryStartBarrage() {
 void KoopaNew::SetupKindFuncs() {
     if (mKindNumber == PROCESS_KIND_FIRST) {
         Unk021388a8FnA createObjectFunc;
-        Unk021388a8Fn headBoxFunc;
-        Unk021388a8Fn secondBodyBoxFunc;
-        Unk021388a8Fn thirdBodyBoxFunc;
-        Unk021388a8Fn fourthBodyBoxFunc;
-        Unk021388a8Fn startMoveEventsFunc;
-        Unk021388a8Fn impactFunc;
+        KoopaNewVoidNoArgFn headBoxFunc;
+        KoopaNewVoidNoArgFn secondBodyBoxFunc;
+        KoopaNewVoidNoArgFn thirdBodyBoxFunc;
+        KoopaNewVoidNoArgFn fourthBodyBoxFunc;
+        KoopaNewVoidNoArgFn startMoveEventsFunc;
+        KoopaNewVoidNoArgFn impactFunc;
         mKind = 0;
         mScaleIndex = 0;
         mDrawFunc = func_ov013_0213b958_inline();
@@ -3399,12 +3399,12 @@ void KoopaNew::SetupKindFuncs() {
         mImpactFunc = impactFunc;
     } else if (mKindNumber == PROCESS_KIND_SECOND) {
         Unk021388a8FnA createObjectFunc;
-        Unk021388a8Fn headBoxFunc;
-        Unk021388a8Fn secondBodyBoxFunc;
-        Unk021388a8Fn thirdBodyBoxFunc;
-        Unk021388a8Fn fourthBodyBoxFunc;
-        Unk021388a8Fn startMoveEventsFunc;
-        Unk021388a8Fn impactFunc;
+        KoopaNewVoidNoArgFn headBoxFunc;
+        KoopaNewVoidNoArgFn secondBodyBoxFunc;
+        KoopaNewVoidNoArgFn thirdBodyBoxFunc;
+        KoopaNewVoidNoArgFn fourthBodyBoxFunc;
+        KoopaNewVoidNoArgFn startMoveEventsFunc;
+        KoopaNewVoidNoArgFn impactFunc;
         mKind = 1;
         mScaleIndex = 0;
         mDrawFunc = func_ov013_0213b7a8_inline();
@@ -3432,12 +3432,12 @@ void KoopaNew::SetupKindFuncs() {
         mImpactFunc = impactFunc;
     } else if (mKindNumber == PROCESS_KIND_THIRD) {
         Unk021388a8FnA createObjectFunc;
-        Unk021388a8Fn headBoxFunc;
-        Unk021388a8Fn secondBodyBoxFunc;
-        Unk021388a8Fn thirdBodyBoxFunc;
-        Unk021388a8Fn fourthBodyBoxFunc;
-        Unk021388a8Fn startMoveEventsFunc;
-        Unk021388a8Fn impactFunc;
+        KoopaNewVoidNoArgFn headBoxFunc;
+        KoopaNewVoidNoArgFn secondBodyBoxFunc;
+        KoopaNewVoidNoArgFn thirdBodyBoxFunc;
+        KoopaNewVoidNoArgFn fourthBodyBoxFunc;
+        KoopaNewVoidNoArgFn startMoveEventsFunc;
+        KoopaNewVoidNoArgFn impactFunc;
         mKind = 2;
         mScaleIndex = 1;
         mDrawFunc = func_ov013_0213b818_inline();

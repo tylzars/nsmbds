@@ -378,7 +378,7 @@ s32 ComputeNextFlaggedTextureEntry(s16 previousIndex) {
 }
 
 BOOL LoadStaffrollFiles(void) {
-    Unk02022cb4 *v1 = func_02009c64(FILE_DEMO_STAFFROLL_NSBMD, 0);
+    LoadedFile *v1 = func_02009c64(FILE_DEMO_STAFFROLL_NSBMD, 0);
     BOOL v2 = func_02009c64(FILE_DEMO_STAFFROLL_BACK_NSBMD, 0) != 0;
     BOOL v3 = func_02009c64(FILE_DEMO_STAFFROLL_NSBCA, 0) != 0;
     BOOL v4 = func_02009c64(FILE_DEMO_STAFFROLL_NSBTP, 0) != 0;
@@ -389,7 +389,7 @@ BOOL LoadStaffrollFiles(void) {
 }
 
 BOOL LoadEndKpFiles(void) {
-    Unk02022cb4 *v1 = func_02009c64(FILE_DEMO_END_KP_NSBMD, 0);
+    LoadedFile *v1 = func_02009c64(FILE_DEMO_END_KP_NSBMD, 0);
     BOOL v2 = func_02009c64(FILE_DEMO_END_KP_NSBCA, 0) != 0;
     if (v1 != 0 && v2 != 0) {
         return 1;
@@ -398,7 +398,7 @@ BOOL LoadEndKpFiles(void) {
 }
 
 BOOL LoadEndKpjrFiles(void) {
-    Unk02022cb4 *v1 = func_02009c64(FILE_ENEMY_KOOPAJR_DEMO_NSBMD, 0);
+    LoadedFile *v1 = func_02009c64(FILE_ENEMY_KOOPAJR_DEMO_NSBMD, 0);
     BOOL v2 = func_02009c64(FILE_DEMO_END_KPJR_NSBCA, 0) != 0;
     if (v1 != 0 && v2 != 0) {
         return 1;

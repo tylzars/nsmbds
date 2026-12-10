@@ -214,7 +214,7 @@ ModelRenderAnimation::~ModelRenderAnimation() {}
 
 BOOL ModelRenderAnimation::TryInitModelAndAnm(NNSG3dResFileHeader *modelFile, NNSG3dResFileHeader *animationFile,
                                               u32 modelIndex, s32 animationIndex, s32 e) {
-    Unk02018e74A *animationResource;
+    AnimationResource *animationResource;
     if (InitModelRenderObject(modelFile, modelIndex, e) == 0) {
         return FALSE;
     }
@@ -222,7 +222,7 @@ BOOL ModelRenderAnimation::TryInitModelAndAnm(NNSG3dResFileHeader *modelFile, NN
     if (mAnimationFile == NULL) {
         return FALSE;
     }
-    animationResource = (Unk02018e74A *) func_0205a70c(mAnimationFile, animationIndex);
+    animationResource = (AnimationResource *) GetFileEntryByIndex(mAnimationFile, animationIndex);
     if (animationResource == NULL) {
         return FALSE;
     }
@@ -253,7 +253,7 @@ void ModelRenderAnimation::DrawWithoutTransformSetup() {
 }
 
 void ModelRenderAnimation::StartAnimation(s32 animationIndex, s32 b, s32 c, u16 d) {
-    Unk02018e74A *animationResource;
+    AnimationResource *animationResource;
     if (mAnimationIndex == animationIndex) {
         mFrameIndexCounter.ReplaceClampBits(b);
         mFrameIndexCounter.mSpeedPerCall = c;
@@ -261,7 +261,7 @@ void ModelRenderAnimation::StartAnimation(s32 animationIndex, s32 b, s32 c, u16 
     }
     NNS_G3dRenderObjRemoveAnmObj(&mRenderObject, mAnimationObject);
     mAnimationIndex = animationIndex;
-    animationResource = (Unk02018e74A *) func_0205a70c(mAnimationFile, animationIndex);
+    animationResource = (AnimationResource *) GetFileEntryByIndex(mAnimationFile, animationIndex);
     NNS_G3dAnmObjInit(mAnimationObject, animationResource, mModelResource, 0);
     mFrameIndexCounter.ResetFrameCounter(animationResource->mUnk_04, b, c, d);
     NNS_G3dRenderObjAddAnmObj(&mRenderObject, mAnimationObject);
@@ -288,7 +288,7 @@ BOOL ModelRenderAnimationBlend::TryInitModelAndAnmEntries(NNSG3dResFileHeader *m
                                                           NNSG3dResFileHeader *animationFile, u32 modelIndex,
                                                           s32 animationIndex, s32 e) {
     s32 i;
-    Unk02018e74A *animationResource;
+    AnimationResource *animationResource;
     u32 n;
     if (InitModelRenderObject(modelFile, modelIndex, e) == 0) {
         return FALSE;
@@ -297,7 +297,7 @@ BOOL ModelRenderAnimationBlend::TryInitModelAndAnmEntries(NNSG3dResFileHeader *m
     if (mAnimationFile == NULL) {
         return FALSE;
     }
-    animationResource = (Unk02018e74A *) func_0205a70c(mAnimationFile, animationIndex);
+    animationResource = (AnimationResource *) GetFileEntryByIndex(mAnimationFile, animationIndex);
     if (animationResource == NULL) {
         return FALSE;
     }
@@ -369,7 +369,7 @@ void ModelRenderAnimationBlend::AdvanceAnimationBlend() {
 }
 
 void ModelRenderAnimationBlend::StartAnimationBlend(s32 animationIndex, s32 b, s32 c, s32 d, u16 e) {
-    Unk02018e74A *animationResource;
+    AnimationResource *animationResource;
     if (mAnimationIndex == animationIndex) {
         mFrameIndexCounter.ReplaceClampBits(c);
         mFrameIndexCounter.mSpeedPerCall = d;
@@ -385,7 +385,7 @@ void ModelRenderAnimationBlend::StartAnimationBlend(s32 animationIndex, s32 b, s
     mPreviousEntryIndex = mCurrentEntryIndex;
     mCurrentEntryIndex = (mCurrentEntryIndex + 1) & 1;
     RemoveAnimationObjectEntry(&mAnimationEntries[mCurrentEntryIndex]);
-    animationResource = (Unk02018e74A *) func_0205a70c(mAnimationFile, animationIndex);
+    animationResource = (AnimationResource *) GetFileEntryByIndex(mAnimationFile, animationIndex);
     NNS_G3dAnmObjInit(mAnimationEntries[mCurrentEntryIndex].mAnimationObject, animationResource, mModelResource, 0);
     mFrameIndexCounter.ResetFrameCounter(animationResource->mUnk_04, c, d, e);
     AddAnimationObjectEntry(&mAnimationEntries[mCurrentEntryIndex]);
@@ -410,13 +410,13 @@ UnkStruct_02018f28::UnkStruct_02018f28() {
 UnkStruct_02018f28::~UnkStruct_02018f28() {}
 
 BOOL AnimationHolder::InitAnimationObject(NNSG3dRenderObj *a, void *b, s32 c, NNSG3dResTex *d) {
-    Unk02018e74A *p;
+    AnimationResource *p;
 
     mAnimationFile = (NNSG3dResFileHeader *) b;
     if (mAnimationFile == NULL) {
         return FALSE;
     }
-    p = (Unk02018e74A *) func_0205a70c(mAnimationFile, c);
+    p = (AnimationResource *) GetFileEntryByIndex(mAnimationFile, c);
     if (p == NULL) {
         return FALSE;
     }
@@ -445,10 +445,10 @@ void AnimationHolder::SetupAnimationAndFrame(s32 animationIndex, s32 frame) {
 }
 
 BOOL AnimationHolder::TryInitAnimationByIndex(s32 animationIndex) {
-    Unk02018e74A *p;
+    AnimationResource *p;
 
     mAnimationIndex = animationIndex;
-    p = (Unk02018e74A *) func_0205a70c(mAnimationFile, animationIndex);
+    p = (AnimationResource *) GetFileEntryByIndex(mAnimationFile, animationIndex);
     if (p == NULL) {
         return FALSE;
     }

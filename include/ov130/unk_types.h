@@ -54,7 +54,7 @@ typedef struct PlayableSeqCountRow {
 extern PlayableSeqCountRow gPlayableSeqCounts[];
 
 class WindowFade;
-extern WindowFade data_ov130_0213ad08;
+extern WindowFade gWindowFade;
 
 class Widget {
 public:
@@ -999,9 +999,9 @@ public:
     /* 4c4 */ u16 mTimer;
     /* 4c6 */ s16 mTimeoutTimer;
     /* 4c8 */ u8 mSelectedIndex;
-// Set to 8 by each of the three level button takes; never read.
+    // Set to 8 by each of the three level button takes; never read.
     /* 4c9 */ u8 mUnk_4c9;
-// Set to 1 by the increase and cycle level takes and to 2 by the decrease take; never read.
+    // Set to 1 by the increase and cycle level takes and to 2 by the decrease take; never read.
     /* 4ca */ u8 mUnk_4ca;
     /* 4cb */ u8 mInitLatch;
     /* 4cc */ s8 mStartDelayTimer;

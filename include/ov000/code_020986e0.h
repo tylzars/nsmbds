@@ -562,7 +562,7 @@ extern u8 data_ov000_020ca2a0;
 extern u8 data_ov000_020ca28c;
 extern u8 data_ov000_020ca294;
 extern u16 data_ov000_020ca2a8;
-extern Unk0209bf10D data_ov000_020ca2a4;
+extern Unk0209bf10D gCreationFlagHandles;
 extern s32 data_ov000_020ca2b4;
 extern u32 data_ov000_020ca2b8;
 extern u32 data_ov000_020ca2bc;

@@ -68,9 +68,9 @@ void TitleCharacterModel::StartAnimation(s32 animationIndex, s32 keepCurrentFram
     u32 fileAnimationIndex = gFileAnimationIndexByAnimation[animationIndex];
     NNSG3dResFileHeader *animationFile = FindSlotFileData(tableRow->mFileId);
     if (animationFile != NULL) {
-        void *animationResource = func_0205a70c(animationFile, fileAnimationIndex);
+        void *animationResource = GetFileEntryByIndex(animationFile, fileAnimationIndex);
         if (animationResource != NULL) {
-            mCharacterModel.StartBodyAnimation((Unk02018e74A *) animationResource, 0, tableRow->mClampBits,
+            mCharacterModel.StartBodyAnimation((AnimationResource *) animationResource, 0, tableRow->mClampBits,
                                                tableRow->mAnimationSpeed, startFrame);
         }
     }
@@ -88,12 +88,12 @@ void TitleCharacterModel::StartTexturePatternAnimation(s32 animationIndex) {
     if (texturePatternFile == NULL) {
         return;
     }
-    void *texturePatternResource = func_0205a70c(texturePatternFile, row->mAnimationIndex);
+    void *texturePatternResource = GetFileEntryByIndex(texturePatternFile, row->mAnimationIndex);
     if (texturePatternResource == NULL) {
         return;
     }
-    mCharacterModel.StartPartAnimation((Unk02018e74A *) texturePatternResource, row->mCounterFlags, row->mSpeedPerCall,
-                                       row->mStartFrame);
+    mCharacterModel.StartPartAnimation((AnimationResource *) texturePatternResource, row->mCounterFlags,
+                                       row->mSpeedPerCall, row->mStartFrame);
 }
 
 void TitleCharacterModel::func_ov009_020d46d0(s32 a) {

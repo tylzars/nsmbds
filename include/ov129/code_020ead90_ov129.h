@@ -90,7 +90,7 @@ public:
     virtual void ResetForStartCode(s32 a);
 
     /* 097c */ Dealer mDealer;
-    /* 0cec */ UnkStruct_020bfab8 mEntriesAndCounters;
+    /* 0cec */ EntriesAndCounters mEntriesAndCounters;
     /* 0de8 */ PenMarkers mPenMarkers;
     /* 0e28 */ PlayerCycle mPlayerCycle;
     /* 0e3c */ Unk020ead90A mCards[20];

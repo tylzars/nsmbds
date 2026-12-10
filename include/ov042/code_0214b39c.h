@@ -7,7 +7,7 @@
 Process *CreateObjRotCannon();
 
 class Bombhei;
-typedef BOOL (Bombhei::*Unk0214bcecFn)(s32);
+typedef BOOL (Bombhei::*BombheiFn)(s32);
 
 class Collider;
 
@@ -39,7 +39,7 @@ public:
     BOOL AdvanceFlipFacingAndRotate(s32 a);
     BOOL AdvanceMoveUntilWall(s32 a);
     BOOL ResetStateValueAndStartExplode();
-    BOOL SetCurrentFunc(Unk0214bcecFn a, s32 b);
+    BOOL SetCurrentFunc(BombheiFn a, s32 b);
     BOOL AdvanceMoveFromParamVelocity(s32 a);
     BOOL AdvanceWhileCarried(s32 a);
     BOOL AdvanceExplodeAndBreakTiles(s32 a);
@@ -49,8 +49,8 @@ public:
     void AdvanceCurrentFunc(s32 a);
 
     /* 3f4 */ ModelRenderAnimation mBombheiNsbmdAndNsbca;
-    /* 49c */ Unk0214bcecFn mCurrentFunc;
-    /* 4a4 */ Unk0214bcecFn mPrevFunc;
+    /* 49c */ BombheiFn mCurrentFunc;
+    /* 4a4 */ BombheiFn mPrevFunc;
     /* 4ac */ s32 mCarrierObjectId;
     /* 4b0 */ u16 mExplosionFrames;
     /* 4b2 */ u16 mFuseTimer;

@@ -4,7 +4,6 @@
 #include "types.h"
 #include "ov011/data_ov011.h"
 
-static inline BOOL func_ov010_020de3a8_inline(Unk021261d4Fn *a, Unk021261d4Fn b) {
+static inline BOOL func_ov010_020de3a8_inline(KoopaTroopaFn *a, KoopaTroopaFn b) {
     return *a == b;
 }
-

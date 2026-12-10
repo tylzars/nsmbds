@@ -28,7 +28,7 @@ extern const s16 gYawPerCallByParamBitAndFacing[2][2];
 extern const s16 gVelocityXByParamBitAndFacing[2][2];
 
 class Togezo;
-typedef BOOL (Togezo::*Unk021526e0Fn)();
+typedef BOOL (Togezo::*TogezoFn)();
 
 class Collider;
 
@@ -66,7 +66,7 @@ public:
     virtual void ResolveContactWithPlayer(Collider *a, ReactiveObject *b);
     virtual void StartDefeatedFlight(s32 a, s32 b, s32 c, u8 d);
     BOOL TryResolveContactAndSetFacing(ReactiveObject *a);
-    BOOL SetCurrentFunc(Unk021526e0Fn a);
+    BOOL SetCurrentFunc(TogezoFn a);
     void ResetToKindZero();
     BOOL AdvanceRotatePitchUp();
     BOOL AdvanceRotatePitchDown();
@@ -82,8 +82,8 @@ public:
     /* 3f4 */ ModelRenderAnimation mTogezoNsbmdAndNsbca;
     /* 49c */ ModelRender mPaipoNsbmd;
     /* 52c */ ModelRender mTogezoShellNsbmd;
-    /* 5bc */ Unk021526e0Fn mCurrentFunc;
-    /* 5c4 */ Unk021526e0Fn mPrevFunc;
+    /* 5bc */ TogezoFn mCurrentFunc;
+    /* 5c4 */ TogezoFn mPrevFunc;
     /* 5cc */ ColliderParams mColliderParams;
     /* 5e8 */ s32 mFirstCarrierObjectId;
     /* 5ec */ s32 mSecondCarrierObjectId;

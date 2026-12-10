@@ -22,7 +22,7 @@ const u8 gDrawingBgPalette[32] = {0, 0, 0, 0, 0xff, 0x7f, 0, 0, 0, 0, 0, 0, 0, 0
 u32 gPaletteFreeStart;
 u32 gFourthRegionFreeEnd;
 s32 gScreenGap;
-UnkStruct_02099be0 *gActiveScene;
+Scene *gActiveScene;
 u32 gDotRowScratch;
 u32 gCurrentCameraIndex;
 u32 gPaletteFreeEnd;
@@ -39,7 +39,7 @@ static inline void func_ov127_020992bc_inline(void *d, u16 v, u32 n) {
     MIi_CpuClear16(v, d, n);
 }
 
-UnkStruct_02099be0::UnkStruct_02099be0() {
+Scene::Scene() {
     gActiveScene = this;
     mUnk_7c = 0;
     Unk0201f3a4B *p = data_0208fb98[mKindNumber];
@@ -47,7 +47,7 @@ UnkStruct_02099be0::UnkStruct_02099be0() {
     mMusicKind = p->mMusicKind;
 }
 
-UnkStruct_02099be0::~UnkStruct_02099be0() {
+Scene::~Scene() {
     gActiveScene = 0;
 }
 
@@ -237,7 +237,7 @@ void RequestNextScene(void) {
     gActiveScene->StartNextSceneRequest();
 }
 
-void UnkStruct_02099be0::ResetDrawingBg(u8 isMainDrawn, s32 bgIndex, s32 paletteBank) {
+void Scene::ResetDrawingBg(u8 isMainDrawn, s32 bgIndex, s32 paletteBank) {
     s32 screenEntry;
     s32 i;
     mIsMainDrawn = isMainDrawn;
@@ -304,7 +304,7 @@ void UnkStruct_02099be0::ResetDrawingBg(u8 isMainDrawn, s32 bgIndex, s32 palette
     GXS_LoadBGPltt(gDrawingBgPalette, paletteBank << 5, 0x20);
 }
 
-void UnkStruct_02099be0::DrawLine(s32 startColumn, s32 startRow, s32 endColumn, s32 endRow, s32 color, s32 size) {
+void Scene::DrawLine(s32 startColumn, s32 startRow, s32 endColumn, s32 endRow, s32 color, s32 size) {
     s32 deltaColumn;
     s32 deltaRow;
     s32 absDeltaColumn;
@@ -409,7 +409,7 @@ void UnkStruct_02099be0::DrawLine(s32 startColumn, s32 startRow, s32 endColumn, 
     }
 }
 
-void UnkStruct_02099be0::StampLinePoint(s32 centerColumn, s32 centerRow, s32 color, s32 size) {
+void Scene::StampLinePoint(s32 centerColumn, s32 centerRow, s32 color, s32 size) {
     s32 i;
     s32 pixelColumn;
     s32 pixelRow;
@@ -555,19 +555,19 @@ s32 GetMusicKind(void) {
     return 0;
 }
 
-void UnkStruct_02099be0::ResetWithStartCode(s32 a) {
+void Scene::ResetWithStartCode(s32 a) {
     ResetForStartCode(a);
 }
 
-void UnkStruct_02099be0::ResetForStartCode(s32 a) {}
+void Scene::ResetForStartCode(s32 a) {}
 
-s32 UnkStruct_02099be0::TryAllowSceneFinish(s32 a) {
+s32 Scene::TryAllowSceneFinish(s32 a) {
     return 1;
 }
 
-void UnkStruct_02099be0::NotifyDealCycleReached() {}
+void Scene::NotifyDealCycleReached() {}
 
-void UnkStruct_02099be0::ProcessCreateResult(s32 a) {
+void Scene::ProcessCreateResult(s32 a) {
     if (a == 2) {
         gSceneForwarder.mScene = this;
         gSceneHooks = &gSceneForwarder;
@@ -575,7 +575,7 @@ void UnkStruct_02099be0::ProcessCreateResult(s32 a) {
     UnkStruct_0203d2d0::ProcessCreateResult(a);
 }
 
-void UnkStruct_02099be0::ProcessDeleteResult(s32 a) {
+void Scene::ProcessDeleteResult(s32 a) {
     if (a == 2) {
         gSceneHooks = 0;
         gSceneForwarder.mScene = 0;

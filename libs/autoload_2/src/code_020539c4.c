@@ -6,8 +6,8 @@
 #include "code_0205339c.h"
 
 static inline u32 func_020539c4_inline(void) {
-    data_0208fe88 = data_0208fe88 * 0x5eedf715 + 0x1b0cb173;
-    return data_0208fe88;
+    gParticleRandomState = gParticleRandomState * 0x5eedf715 + 0x1b0cb173;
+    return gParticleRandomState;
 }
 
 void SPLEmitter_EmitParticles(Unk020539c4 *a, ParticleList *b, MtxFx43 *c) {

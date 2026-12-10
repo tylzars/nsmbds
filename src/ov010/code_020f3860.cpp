@@ -169,7 +169,7 @@ void LoadTextureParamTable(void *a) {
     BOOL limited = gLinkSessionKind != 0;
     const TextureSource *rowsEnd = sourceRow + (limited ? 0x44 : 0x8e);
     do {
-        Unk02022cb4 *file = func_02009c64(sourceRow->mFileId, 0);
+        LoadedFile *file = func_02009c64(sourceRow->mFileId, 0);
         if (file != NULL) {
             NNSG3dResTex *texture = NNS_G3dGetTex((NNSG3dResFileHeader *) file);
             if (texture != NULL) {

@@ -678,8 +678,8 @@ void Surface::UpdateHorizontalPos() {
     } else if (delta.x <= -maxMove) {
         mPos.x -= maxMove;
     }
-    if (mPos.x < data_ov000_020cae60[slot][0]) {
-        mPos.x = data_ov000_020cae60[slot][0];
+    if (mPos.x < gSlotRectLeftRightFixed[slot][0]) {
+        mPos.x = gSlotRectLeftRightFixed[slot][0];
     }
     mOffsetPosition.x = mPos.x;
 }

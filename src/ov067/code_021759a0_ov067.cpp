@@ -49,7 +49,7 @@ BOOL LoadBigPukupukuFilesAndTexPlttBase(void) {
     Unk020207f4A *v3;
     Unk020207f4B *v4;
 
-    Unk02022cb4 *v5 = func_02009c64(FILE_ENEMY_BIG_PUKUPUKU_NSBMD, 0);
+    LoadedFile *v5 = func_02009c64(FILE_ENEMY_BIG_PUKUPUKU_NSBMD, 0);
     if (v5 != 0) {
         v1 = NNS_G3dGetMdlSet((NNSG3dResFileHeader *) v5);
         NNSG3dResDictEntryHeader *e1 = PTR_AT(NNSG3dResDictEntryHeader, &v1->mDict, v1->mDict.mOfsEntry);

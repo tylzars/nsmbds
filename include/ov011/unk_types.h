@@ -77,9 +77,9 @@ public:
     void func_ov011_0212d118(ModelRender *a);
     void func_ov011_0212d104(ModelRender *a);
     void ApplyMaterialTextureIds();
-    void StartBodyAnimation(Unk02018e74A *a, s32 b, u32 c, s32 d, u16 e);
+    void StartBodyAnimation(AnimationResource *a, s32 b, u32 c, s32 d, u16 e);
     void MoveAnimationObjects(s32 a, s32 b);
-    void StartPartAnimation(Unk02018e74A *a, u32 b, s32 c, u16 d);
+    void StartPartAnimation(AnimationResource *a, u32 b, s32 c, u16 d);
     void UpdateAnimations();
     BOOL IsAnimationAtEnd();
     void SetAnimationFrameIndex(s32 a);
@@ -89,19 +89,19 @@ public:
     void SetAnimationSpeed(s32 a);
     s32 GetAnimationSpeed();
     BOOL DoesAnimationStepPassFrame(s32 a);
-    void StartOverlayAnimation(Unk02018e74A *a, u32 b, s32 c, u16 d);
+    void StartOverlayAnimation(AnimationResource *a, u32 b, s32 c, u16 d);
     void EnableOverlayFromIndex(s32 a);
     void DisableOverlay();
     void UpdateOverlayFrame();
     void RefreshNodeMatrices();
 
-    /* 004 */ Unk02018e74A *mBodyAnimation;
-    /* 008 */ Unk02018e74A *mPrevBodyAnimation;
-    /* 00c */ Unk02018e74A *mOverlayAnimation;
+    /* 004 */ AnimationResource *mBodyAnimation;
+    /* 008 */ AnimationResource *mPrevBodyAnimation;
+    /* 00c */ AnimationResource *mOverlayAnimation;
     /* 010 */ NNSG3dAnmObj *mBodyAnimationObjects[2];
     /* 018 */ NNSG3dAnmObj *mOverlayAnimationObject;
     /* 01c */ u16 *mSavedMapData;
-    /* 020 */ Unk02018e74A *mPartAnimation;
+    /* 020 */ AnimationResource *mPartAnimation;
     /* 024 */ NNSG3dAnmObj *mPartAnimationObject;
     /* 028 */ FrameCounter mBodyFrameCounter;
     /* 034 */ FrameCounter mOverlayFrameCounter;

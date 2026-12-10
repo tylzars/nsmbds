@@ -270,10 +270,10 @@ public:
     /* 22fb */ u8 mScrollIndicatorFlags;
 };
 
-typedef void (WorldMap::*Unk020d2264Fn)();
+typedef void (WorldMap::*WorldMapFn)();
 
-extern Unk020d2264Fn gWorldMapStateEnterFuncs[];
-extern Unk020d2264Fn gWorldMapStateAdvanceFuncs[];
+extern WorldMapFn gWorldMapStateEnterFuncs[];
+extern WorldMapFn gWorldMapStateAdvanceFuncs[];
 
 void ApplyPathAlphaAndPolygonIdWrapper(NNSG3dRS *a);
 extern u32 gOnGroundObjectKinds[2];

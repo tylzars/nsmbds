@@ -8,9 +8,9 @@ struct FSOverlayInfo;
 struct NNSG3dResFileHeader;
 class FileSlot;
 
-struct Unk0204430c;
+struct ReferenceCountedFile;
 
-struct Unk02022cb4 {
+struct LoadedFile {
     /* 00 */ u8 pad_00[0x18];
     /* 18 */ s32 mUnk_18;
 };
@@ -47,7 +47,7 @@ void ReleaseAllSlotFilesInBothSets(void);
 BOOL ReleaseSlotFileInBothSets(u32 fileId);
 void *AcquireHeapBlockInActiveSlots(u32 size);
 void *AcquireBufferFileInActiveSlots(u32 a, u8 b);
-Unk02022cb4 *func_02009c64(u32 a, u8 b);
+LoadedFile *func_02009c64(u32 a, u8 b);
 NNSG3dResFileHeader *FindSlotFileData(u32 a);
 FileSlot *FindFileSlotInBothSets(u32 fileId);
 void ReleaseAllSlotFiles(FileSlot *a, s32 b);

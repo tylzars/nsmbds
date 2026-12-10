@@ -36,7 +36,7 @@ void TogepukuCreator::AdvanceCurrentFunc() {
 s32 TogepukuCreator::CreateChildAtViewEdge(ReactiveObject *slotObject) {
     Vector createPos;
     s8 slotIndex = slotObject->mOwnerSlot;
-    Vector *v7 = &data_ov000_020caed8[slotIndex];
+    Vector *v7 = &gSlotViewVelocity[slotIndex];
     u8 signBit = (v7->x & 0x80000000) >> 31;
     s32 viewWidth = gViewWidth[slotIndex];
     s32 viewCenter = gViewLeft[slotIndex] + (viewWidth >> 1);

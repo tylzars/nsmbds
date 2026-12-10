@@ -92,8 +92,8 @@ s32 UnkStruct_020b9698::TryPassCreateGate() {
     if (!UnkStruct_0203d2d0::TryPassCreateGate()) {
         return 0;
     }
-    func_02024ad0(&data_ov130_0213ad08);
-    data_ov130_0213ad08.func_ov130_02135230(0);
+    func_02024ad0(&gWindowFade);
+    gWindowFade.func_ov130_02135230(0);
     data_0208b588 = 0;
     data_0208b58c = 0;
     if (!func_0200e73c()) {
@@ -120,14 +120,14 @@ void UnkStruct_020b9698::ProcessCreateResult(s32 a) {
     if (a == 2) {
         StopMusicIfKindZeroElseStart();
     }
-    UnkStruct_02099be0::ProcessCreateResult(a);
+    Scene::ProcessCreateResult(a);
 }
 
 void UnkStruct_020b9698::ProcessDeleteResult(s32 a) {
     if (a == 2) {
         RemoveButtonsOfKind(47);
     }
-    UnkStruct_02099be0::ProcessDeleteResult(a);
+    Scene::ProcessDeleteResult(a);
 }
 
 s32 UnkStruct_020b9698::TryPassExecuteGate() {

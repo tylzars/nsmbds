@@ -44,7 +44,7 @@ BOOL Crow::func_ov038_02142c00() {
     } else if (mCurrentFuncStep != -1) {
         s8 v1 = FindNearestSlotObject(0, 0)->mOwnerSlot;
         AdvancePosByVelocity();
-        Vector *r = &data_ov000_020caed8[v1];
+        Vector *r = &gSlotViewVelocity[v1];
         mPos.x = mPos.x + r->x;
         s32 v2 = ComputeViewCenterX(v1);
         if ((mFacing == 0 && mPos.x > v2 + 0x20000) || (mFacing != 0 && mPos.x < v2 - 0x20000)) {
@@ -69,7 +69,7 @@ BOOL Crow::func_ov038_021429cc() {
         mVelocity.x = MUL_FIXED12_ROUNDED(mMoveSpeed, data_02080304[((s32) (mUnk_4d8 >> 12) >> 4) * 2 + 1]);
         mVelocity.y = MUL_FIXED12_ROUNDED(0x600, data_02080304[((s32) (mUnk_4d8 >> 12) >> 4) * 2]);
         AdvancePosByVelocity();
-        Vector *r = &data_ov000_020caed8[mUnk_4e6];
+        Vector *r = &gSlotViewVelocity[mUnk_4e6];
         mPos.x = mPos.x + r->x;
         if (mUnk_4d8 >= 0xc000000) {
             Vector *p = &GetObjectBySlot(mUnk_4e6)->mPos;
@@ -124,7 +124,7 @@ BOOL Crow::AdvanceDiveState() {
             MUL_FIXED12_ROUNDED(mMoveSpeed, data_02080304[((s32) ((mUnk_4d8 & 0xffff000) >> 12) >> 4) * 2 + 1]);
         mVelocity.y = MUL_FIXED12_ROUNDED(-data_ov038_021432e8[mUnk_4e4],
                                           data_02080304[((s32) ((mUnk_4dc & 0xffff000) >> 12) >> 4) * 2]);
-        Vector *r = &data_ov000_020caed8[mUnk_4e6];
+        Vector *r = &gSlotViewVelocity[mUnk_4e6];
         mPos.x = mPos.x + r->x;
         AdvancePosByVelocity();
         s16 v1 = ComputeAngleFromComponents(mVelocity.x, -mVelocity.y);
@@ -151,7 +151,7 @@ BOOL Crow::func_ov038_021425b4() {
         mVerticalAcceleration = -0x300;
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (mCurrentFuncStep != -1) {
-        Vector *r = &data_ov000_020caed8[mUnk_4e6];
+        Vector *r = &gSlotViewVelocity[mUnk_4e6];
         mPos.x = mPos.x + r->x;
         AdvancePosByVelocity();
         ApproachTargetVelocityX();
@@ -183,7 +183,7 @@ BOOL Crow::func_ov038_02142414() {
             MUL_FIXED12_ROUNDED(mMoveSpeed, data_02080304[((s32) ((mUnk_4d8 & 0xffff000) >> 12) >> 4) * 2 + 1]);
         mVelocity.y = MUL_FIXED12_ROUNDED(0x600, data_02080304[((s32) ((mUnk_4d8 & 0xffff000) >> 12) >> 4) * 2]);
         AdvancePosByVelocity();
-        Vector *r = &data_ov000_020caed8[mUnk_4e6];
+        Vector *r = &gSlotViewVelocity[mUnk_4e6];
         mPos.x = mPos.x + r->x;
         mRotation.mAngleY = data_ov038_021432cc[mFacing] + (mUnk_4d8 >> 12);
         if (mRotation.mAngleZ != 0) {

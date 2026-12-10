@@ -475,7 +475,7 @@ s32 ChainScene::DrawObject() {
     }
     mTargetChain->DrawSegmentsInRow();
     if (mHandlerFunc != func_ov128_020d43f8_inline2()) {
-        DrawMatrixEntryOnUpperAsIs(data_ov128_02100dec[3], 128, 16, 0);
+        DrawMatrixEntryOnUpperAsIs(gOamSourceEntries[3], 128, 16, 0);
         DrawNumberWithMatrix(128, 40, mSecondsRemaining, 1, -1, 2048, 0);
     }
     return 1;
@@ -1377,7 +1377,7 @@ void DrawDropMarkers(void) {
         if (gDropMarkers[i].mIsShown != 0) {
             s32 b = gDropMarkers[i].mPosX >> 12;
             s32 a = gDropMarkers[i].mPosY >> 12;
-            DrawMatrixEntryOnLowerAsIs(data_ov128_02100dec[11], b - 16, a, 0);
+            DrawMatrixEntryOnLowerAsIs(gOamSourceEntries[11], b - 16, a, 0);
             DrawMatrixEntryOnLowerAsIs(data_ov128_02103088[41], b, a, 0);
             DrawMatrixEntryOnLowerAsIs(data_ov128_02103088[40], b + 16, a, 0);
         }
@@ -1472,7 +1472,7 @@ void DrawRiseMarker(void) {
     }
     s32 a = p->mPosX >> 12;
     s32 b = p->mPosY >> 12;
-    DrawMatrixEntryOnLowerAsIs(data_ov128_02100dec[10], a - 8, b, 0);
+    DrawMatrixEntryOnLowerAsIs(gOamSourceEntries[10], a - 8, b, 0);
     DrawMatrixEntryOnLowerAsIs(data_ov128_02103088[25], a + 8, b, 0);
 }
 

@@ -191,7 +191,7 @@ void Character::AdvanceRisingMove() {
         AdvanceFallingMove();
         return;
     }
-    if (mModelAndAnimation.mAnimationResource == func_0205a70c(gRollJumpAnimationFile.mData, 0)) {
+    if (mModelAndAnimation.mAnimationResource == GetFileEntryByIndex(gRollJumpAnimationFile.mData, 0)) {
         if (mModelAndAnimation.mFrameIndexCounter.DoesStepPassFrame(12) ||
             mModelAndAnimation.mFrameIndexCounter.DoesStepPassFrame(24)) {
             StartSoundWithPanFromFixedX(NCS_SE_MGS_MJUMP1, mPos.x + 0x80000);

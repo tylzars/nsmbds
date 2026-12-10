@@ -32,12 +32,12 @@ public:
     /* 08 */ s32 mIsShown;
 };
 
-class UnkStruct_020ee494;
-typedef void (UnkStruct_020ee494::*Unk020ee494Fn)();
+class RibbonScene;
+typedef void (RibbonScene::*Unk020ee494Fn)();
 
-class UnkStruct_020ee494 : public TwoCameraScene {
+class RibbonScene : public TwoCameraScene {
 public:
-    UnkStruct_020ee494();
+    RibbonScene();
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
     virtual s32 AdvanceOnExecute();

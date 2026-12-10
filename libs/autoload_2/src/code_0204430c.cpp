@@ -352,19 +352,19 @@ void ComputeTouch(Unk02044444 *a) {
     *(Unk02044444A *) a = *(Unk02044444A *) &gTouch;
 }
 
-Unk0204430c *func_02044430(Unk0204430c *a) {
+ReferenceCountedFile *func_02044430(ReferenceCountedFile *a) {
     data_0208b694 = a->mId;
     return a;
 }
 
-void func_02044418(Unk0204430c *a, u16 b) {
+void func_02044418(ReferenceCountedFile *a, u16 b) {
     a->mData = 0;
     a->mReferenceCount = 0;
     a->mUnk_03 = 0;
     a->mId = b;
 }
 
-void *func_020443d4(Unk0204430c *a) {
+void *func_020443d4(ReferenceCountedFile *a) {
     data_0208b694 = a->mId;
     if (data_0208b690 == 0) {
         return 0;
@@ -373,13 +373,13 @@ void *func_020443d4(Unk0204430c *a) {
     return a->mData;
 }
 
-void func_020443a8(Unk0204430c *a) {
+void func_020443a8(ReferenceCountedFile *a) {
     data_0208b694 = a->mId;
     func_02044a50(a->mData);
     a->mData = 0;
 }
 
-void *func_02044358(Unk0204430c *a) {
+void *func_02044358(ReferenceCountedFile *a) {
     data_0208b694 = a->mId;
     if (a->mReferenceCount == 0) {
         if (func_020443d4(a) == 0) {
@@ -393,7 +393,7 @@ void *func_02044358(Unk0204430c *a) {
     return a->mData;
 }
 
-void func_0204430c(Unk0204430c *a) {
+void func_0204430c(ReferenceCountedFile *a) {
     data_0208b694 = a->mId;
     if (a->mReferenceCount == 0) {
         return;

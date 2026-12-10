@@ -51,7 +51,7 @@ public:
     void AdvanceFallingPieces();
 
     /* 097c */ RingPiece mPieces[21];
-    /* 0d6c */ UnkStruct_020bfab8 mEntriesAndCounters;
+    /* 0d6c */ EntriesAndCounters mEntriesAndCounters;
     /* 0e68 */ FrameSequence mFirstPieceSequence;
     /* 0ea0 */ FrameSequence mSecondPieceSequence;
     /* 0ed8 */ PartDropper mPartDropper;

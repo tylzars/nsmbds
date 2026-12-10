@@ -534,10 +534,10 @@ s32 WindowFade::IsFading() {
 }
 
 void StopAndResetWindowFade(void) {
-    if (data_ov130_0213ad08.mIsHBlankActive == 1) {
-        data_ov130_0213ad08.StopHBlankWindows();
+    if (gWindowFade.mIsHBlankActive == 1) {
+        gWindowFade.StopHBlankWindows();
     }
-    data_ov130_0213ad08.ResetFade();
+    gWindowFade.ResetFade();
 }
 
 void WindowFade::ResetFade() {
@@ -590,4 +590,4 @@ volatile s32 data_ov130_0213acf8;
 
 WindowEdgeRow gWindowEdgeTables[2][192];
 
-WindowFade data_ov130_0213ad08;
+WindowFade gWindowFade;

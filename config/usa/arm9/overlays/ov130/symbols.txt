@@ -107,12 +107,12 @@ _ZN6WidgetD2Ev kind:function(arm,size=0x10) addr:0x0212497c
 _ZN6WidgetD0Ev kind:function(arm,size=0x20) addr:0x0212498c
 _ZN6WidgetD1Ev kind:function(arm,size=0x10) addr:0x021249ac
 _ZN6WidgetC2Ev kind:function(arm,size=0x10) addr:0x021249bc
-_Z19func_ov130_021249ccP11Unk0204430c kind:function(arm,size=0xc) addr:0x021249cc
-_Z19func_ov130_021249d8P11Unk0204430c kind:function(arm,size=0x14) addr:0x021249d8
+_Z19func_ov130_021249ccP20ReferenceCountedFile kind:function(arm,size=0xc) addr:0x021249cc
+_Z19func_ov130_021249d8P20ReferenceCountedFile kind:function(arm,size=0x14) addr:0x021249d8
 _Z19func_ov130_021249ecPvj kind:function(arm,size=0x14) addr:0x021249ec
-_Z19func_ov130_02124a00P11Unk0204430c kind:function(arm,size=0x40) addr:0x02124a00
-_Z19func_ov130_02124a40P11Unk0204430c kind:function(arm,size=0x8) addr:0x02124a40
-_Z19func_ov130_02124a48P11Unk0204430c kind:function(arm,size=0x14) addr:0x02124a48
+_Z19func_ov130_02124a00P20ReferenceCountedFile kind:function(arm,size=0x40) addr:0x02124a00
+_Z19func_ov130_02124a40P20ReferenceCountedFile kind:function(arm,size=0x8) addr:0x02124a40
+_Z19func_ov130_02124a48P20ReferenceCountedFile kind:function(arm,size=0x14) addr:0x02124a48
 _Z19func_ov130_02124a5cPvj kind:function(arm,size=0x14) addr:0x02124a5c
 _ZN18MaterialShapeModel21DrawTwiceWithPolyAttrEP7MtxFx43iiih kind:function(arm,size=0x118) addr:0x02124a70
 _ZN18MaterialShapeModel17DrawMaterialShapeEPviS0_ii kind:function(arm,size=0x70) addr:0x02124b88
@@ -749,7 +749,7 @@ data_ov130_0213acf0 kind:bss(size=0x2) addr:0x0213acf0
 data_ov130_0213acf4 kind:bss addr:0x0213acf4
 data_ov130_0213acf8 kind:bss addr:0x0213acf8
 @2673 kind:bss addr:0x0213acfc local
-data_ov130_0213ad08 kind:bss addr:0x0213ad08
+gWindowFade kind:bss addr:0x0213ad08
 gWindowEdgeTables kind:bss(size=0x600) addr:0x0213ad34
 gRoundIndex kind:bss addr:0x0213b334
 gStoredEntryIndex kind:bss addr:0x0213b338
