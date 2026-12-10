@@ -1823,7 +1823,7 @@ void TeamScore::DrawIconsAndScore() {
         }
     }
     if (isLocalTeam != 0) {
-        DrawEntriesOnBoth(data_ov129_0211d498[mImageIndex], iconColumn - 15, iconRow, -1, -1);
+        DrawEntriesOnBoth(gLocalMarkerEntries[mImageIndex], iconColumn - 15, iconRow, -1, -1);
     }
     for (s32 i = 0; i < 4; i++) {
         if (mPlayerMask & 1 << i && data_02088854[i] & 2) {
@@ -1838,7 +1838,7 @@ void TeamScore::DrawIconsAndScore() {
     }
 
     if (isLocalTeam != 0) {
-        DrawEntriesOnBoth(data_ov129_0211d498[mImageIndex + 2], iconColumn - 10 + b, iconRow, -1, -1);
+        DrawEntriesOnBoth(gLocalMarkerEntries[mImageIndex + 2], iconColumn - 10 + b, iconRow, -1, -1);
     }
     s32 scoreColumn;
     if (shownCount == 2) {

@@ -4,7 +4,7 @@
 s32 data_ov129_0212124c[2] = {-0x3e1ffe20, -0xcee8};
 s32 data_ov129_02121244[2] = {-0x3e1ffe20, -0xceef};
 s32 data_ov129_0212123c[2] = {-0x3e1ffe20, -0x9ee8};
-void *data_ov129_02121254[3] = {data_ov129_0212124c, data_ov129_02121244, data_ov129_0212123c};
+void *gPaddleEntries[3] = {data_ov129_0212124c, data_ov129_02121244, data_ov129_0212123c};
 void *data_ov129_02121260[3] = {data_ov129_021212f4, data_ov129_0212126c, data_ov129_0212137c};
 s32 data_ov129_0212126c[34] = {-0x7e2fbf08, 0x10c,      -0x7e0fbf08, 0x110,      -0x7fefbf08, 0x114,      0x41c880f0,
                                0x106,       0x403080f0, 0x108,       0x41e880f0, 0x107,       0x41f080f0, 0x107,

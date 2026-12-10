@@ -775,8 +775,8 @@ void PaddleBallScene::DrawPaddles() {
             }
             s32 scaleMatrix[4];
             data_02080304_inline4(scaleMatrix, 0, mPaddles[i].mScale);
-            DrawMatrixEntryOnBoth(data_ov129_02121254[i], column, line, -1, 1, scaleMatrix);
-            DrawMatrixEntryOnBoth(data_ov129_02121254[2], column + 3, line + 3, -1, 1, scaleMatrix);
+            DrawMatrixEntryOnBoth(gPaddleEntries[i], column, line, -1, 1, scaleMatrix);
+            DrawMatrixEntryOnBoth(gPaddleEntries[2], column + 3, line + 3, -1, 1, scaleMatrix);
         }
     }
 }
@@ -1016,7 +1016,7 @@ void PaddleBallScene::DrawShadows() {
             }
             s32 scaleMatrix[4];
             data_02080304_inline4(scaleMatrix, 0, mShadows[i].mScale);
-            DrawMatrixEntryOnBoth(data_ov129_02120e88, column, line, -1, 1, scaleMatrix);
+            DrawMatrixEntryOnBoth(gShadowEntry, column, line, -1, 1, scaleMatrix);
         }
     }
 }

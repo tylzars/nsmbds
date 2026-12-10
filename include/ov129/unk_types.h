@@ -22,9 +22,9 @@ extern const u16 gMultiRibbonDiffuseColors[];
 extern const u16 gMultiRibbonAmbientColors[];
 extern const u32 gMultiRibbonTextureCoords[];
 
-extern void *data_ov129_0211d498[];
+extern void *gLocalMarkerEntries[];
 
-extern void *data_ov129_0211d408[];
+extern void *gRankEntries[];
 
 extern const s32 gRankRowLayoutYByCount[];
 
@@ -805,11 +805,11 @@ extern const u8 gPaletteCycleOrder[];
 extern const void *gPaletteTable[];
 extern const u16 gPaletteCycleFrameCounts[];
 extern void *gBallImageTable[];
-extern void *data_ov129_02120e88;
+extern void *gShadowEntry;
 extern Unk020d3018Fn gBallStepFuncs[];
 extern Unk020d3018Fn gPaddleStateFuncs[];
 extern Unk020d3018Fn gBallStateFuncs[];
-extern void *data_ov129_02121254[];
+extern void *gPaddleEntries[];
 extern u8 *gSecondSetImageIndices[];
 extern u8 *gFirstSetImageIndices[];
 extern u8 *gBallImageFrameCountsByGroup[];

@@ -122,7 +122,7 @@ void UnkStruct_020bfab8::DrawEntriesAndCounters() {
                 markerLine -= 16;
             }
             if (mUsesSixDigitDraw == 1) {
-                DrawEntryOnScreenWithNullMatrix(data_ov129_0211d498[markerIndex], markerLeftColumn - 16, markerLine,
+                DrawEntryOnScreenWithNullMatrix(gLocalMarkerEntries[markerIndex], markerLeftColumn - 16, markerLine,
                                                 drawMode, -1);
                 s32 v14 = (mMarkerRightPosX + mOffset.mX) >> 12;
                 if (mIsMarkerOnCounterLine == 0) {
@@ -134,14 +134,14 @@ void UnkStruct_020bfab8::DrawEntriesAndCounters() {
                 } else {
                     v14 += digitCount << 3;
                 }
-                DrawEntryOnScreenWithNullMatrix(data_ov129_0211d498[markerIndex + 2], v14, markerLine, drawMode, -1);
+                DrawEntryOnScreenWithNullMatrix(gLocalMarkerEntries[markerIndex + 2], v14, markerLine, drawMode, -1);
             } else {
                 if (mIsMarkerOnCounterLine == 0) {
                     markerLeftColumn -= 14;
                 } else {
                     markerLeftColumn -= 16;
                 }
-                DrawEntryOnScreenWithNullMatrix(data_ov129_0211d498[markerIndex], markerLeftColumn, markerLine,
+                DrawEntryOnScreenWithNullMatrix(gLocalMarkerEntries[markerIndex], markerLeftColumn, markerLine,
                                                 drawMode, -1);
                 s32 v14 = (mMarkerRightPosX + mOffset.mX) >> 12;
                 if (mIsMarkerOnCounterLine == 0) {
@@ -153,7 +153,7 @@ void UnkStruct_020bfab8::DrawEntriesAndCounters() {
                 } else {
                     v14 += digitCount << 4;
                 }
-                DrawEntryOnScreenWithNullMatrix(data_ov129_0211d498[markerIndex + 2], v14, markerLine, drawMode, -1);
+                DrawEntryOnScreenWithNullMatrix(gLocalMarkerEntries[markerIndex + 2], v14, markerLine, drawMode, -1);
             }
         }
     }

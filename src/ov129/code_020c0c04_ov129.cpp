@@ -71,7 +71,7 @@ void RankRows::DrawRows() {
         if (mIsAllTied == 1) {
             column -= 32;
         } else {
-            DrawEntriesOnScreen(data_ov129_0211d408[mRows[i].mRank], column - 48, line, drawMode, drawArg);
+            DrawEntriesOnScreen(gRankEntries[mRows[i].mRank], column - 48, line, drawMode, drawArg);
         }
         DrawEntryByIndex(i, column, line, drawMode, -1);
         if (mIsTimeMode == 1) {
