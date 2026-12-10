@@ -249,7 +249,7 @@ void KinojiEntry::AdvanceTowardPoint() {
 }
 
 s16 KinojiEntry::ComputeAngleToPoint(Vector *fromPoint, Vector *toPoint) {
-    return func_02043b6c(toPoint->x - fromPoint->x, toPoint->y - fromPoint->y);
+    return ComputeAngleFromComponents(toPoint->x - fromPoint->x, toPoint->y - fromPoint->y);
 }
 
 BOOL KinojiEntry::AdvanceVerticalMotion() {

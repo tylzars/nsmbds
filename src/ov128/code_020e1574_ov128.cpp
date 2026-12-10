@@ -570,7 +570,7 @@ void ShotScene::AdvanceDragThenLaunchOnRelease(s32 shotIndex) {
         z = dx * dx + dy * dy;
         rootZ = ComputeSquareRoot(z);
         if (rootZ >= 16) {
-            mUnk_2520B[shotIndex].mAimAngle = func_02043b6c(dy, dx);
+            mUnk_2520B[shotIndex].mAimAngle = ComputeAngleFromComponents(dy, dx);
             mUnk_2520B[shotIndex].mSpeed = ComputeSquareRoot(z) << 8;
             mUnk_2520B[shotIndex].mSpeed += mUnk_2520B[shotIndex].mSpeed >> 3;
             mUnk_2520B[shotIndex].mSpeed += 6144;
@@ -1541,7 +1541,8 @@ void ShotScene::AdvanceTimerThenFlyToCenter(s32 catcherIndex) {
     }
     endRow = gCatcherEndRowsY[mLayoutIndex][catcherIndex];
     columnDelta = 128 - (mCatchers[catcherIndex].mPosX >> 12);
-    mCatchers[catcherIndex].mAngle = func_02043b6c(endRow - (mCatchers[catcherIndex].mPosY >> 12), columnDelta);
+    mCatchers[catcherIndex].mAngle =
+        ComputeAngleFromComponents(endRow - (mCatchers[catcherIndex].mPosY >> 12), columnDelta);
     tableIndex = (mCatchers[catcherIndex].mAngle >> 4) * 2;
     mCatchers[catcherIndex].mPosX +=
         (s32) ((s64) data_02080304[tableIndex + 1] * mCatchers[catcherIndex].mApproachSpeed + 0x800 >> 12);

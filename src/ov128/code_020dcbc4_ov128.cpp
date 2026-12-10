@@ -504,7 +504,8 @@ void ShotScene::AdvanceShotFlight(s32 shotIndex) {
     if (mShots[shotIndex].mVelocityY >= 0x8000) {
         mShots[shotIndex].mVelocityY = 0x8000;
     }
-    mShots[shotIndex].mAngle = func_02043b6c(mShots[shotIndex].mVelocityY >> 12, mShots[shotIndex].mVelocityX >> 12);
+    mShots[shotIndex].mAngle =
+        ComputeAngleFromComponents(mShots[shotIndex].mVelocityY >> 12, mShots[shotIndex].mVelocityX >> 12);
     if (velocityYBefore < 0) {
         if (mShots[shotIndex].mVelocityY >= 0) {
             mShots[shotIndex].mTimer = 64;
@@ -588,7 +589,7 @@ void ShotScene::AdvanceShotDragThenLaunch(s32 shotIndex) {
         squaredDistance = launchColumnDelta * launchColumnDelta + launchRowDelta * launchRowDelta;
         launchDistance = ComputeSquareRoot(squaredDistance);
         if (launchDistance >= 16) {
-            mShots[shotIndex].mAngle = func_02043b6c(launchRowDelta, launchColumnDelta);
+            mShots[shotIndex].mAngle = ComputeAngleFromComponents(launchRowDelta, launchColumnDelta);
             mShots[shotIndex].mSpeed = ComputeSquareRoot(squaredDistance) << 8;
             mShots[shotIndex].mSpeed += mShots[shotIndex].mSpeed >> 2;
             mShots[shotIndex].mSpeed += mShots[shotIndex].mSpeed >> 2;
@@ -1005,7 +1006,7 @@ void ShotScene::AdvanceFallerAcceleratingFall(s32 fallerIndex) {
     RemoveFallerAndBurstIfNearTarget(fallerIndex);
     RemoveFallerIfOutOfBounds(fallerIndex);
     mFallers[fallerIndex].mMoveAngle =
-        func_02043b6c(mFallers[fallerIndex].mVelocityY, mFallers[fallerIndex].mVelocityX);
+        ComputeAngleFromComponents(mFallers[fallerIndex].mVelocityY, mFallers[fallerIndex].mVelocityX);
     mFallers[fallerIndex].mAngle = mFallers[fallerIndex].mMoveAngle - 0x4000;
     AimFallerAtRandomTarget(fallerIndex);
 }
@@ -1126,8 +1127,9 @@ void ShotScene::AimFallerAtRandomTarget(s32 fallerIndex) {
         }
         targetIndex = (AdvanceRandomState(&gTickSeededRandomState.mStateWord) >> 16 & 0x7fff) * 4 >> 15;
     }
-    mFallers[fallerIndex].mMoveAngle = func_02043b6c(mTargets[targetIndex].mPosY - mFallers[fallerIndex].mPosY >> 12,
-                                                     mTargets[targetIndex].mPosX - mFallers[fallerIndex].mPosX >> 12);
+    mFallers[fallerIndex].mMoveAngle =
+        ComputeAngleFromComponents(mTargets[targetIndex].mPosY - mFallers[fallerIndex].mPosY >> 12,
+                                   mTargets[targetIndex].mPosX - mFallers[fallerIndex].mPosX >> 12);
     tableValue = data_02080304[(mFallers[fallerIndex].mMoveAngle >> 4) * 2 + 1];
     mFallers[fallerIndex].mVelocityX = MUL_FIXED12_ROUNDED(tableValue, reducedSpeed);
     tableValue = data_02080304[(mFallers[fallerIndex].mMoveAngle >> 4) * 2];

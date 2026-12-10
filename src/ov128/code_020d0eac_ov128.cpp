@@ -644,7 +644,7 @@ void Chain::AdvanceTargetAngleToRandomPoint() {
         if ((r | 12) != 0) {
             d = 393216;
         }
-        s16 e = func_02043b6c(c - a, -(d - b)) - mSegmentAngle[0];
+        s16 e = ComputeAngleFromComponents(c - a, -(d - b)) - mSegmentAngle[0];
         if (e > 8192) {
             e = 8192;
         } else if (e < -8192) {
@@ -659,7 +659,7 @@ void Chain::AdvanceTargetAngleToRandomPoint() {
         mTimer = (AdvanceRandomAndSetCallerShifted() * 30 >> 12) + 60;
         s32 a = AdvanceRandomAndSetCallerShifted() << 8;
         s32 b = AdvanceRandomAndSetCallerShifted() * 192;
-        s16 e = func_02043b6c(a - mSegmentPos[1].mX, -(b - mSegmentPos[1].mY)) - mSegmentAngle[0];
+        s16 e = ComputeAngleFromComponents(a - mSegmentPos[1].mX, -(b - mSegmentPos[1].mY)) - mSegmentAngle[0];
         if (e > 8192) {
             e = 8192;
         } else if (e < -8192) {
@@ -730,7 +730,7 @@ void Chain::RefreshSegmentsFromAnchor() {
         PlaneVector a = ComputePairDifference(&mSegmentPos[i], &mSegmentPos[j].mX);
         if (a.TryNormalize()) {
             a.MultiplyInPlace((16 + i * 2) << 12);
-            s16 y = -func_02043b6c(a.mX, a.mY);
+            s16 y = -ComputeAngleFromComponents(a.mX, a.mY);
             s16 e = mSegmentAngle[j];
             s16 x = 0;
             s16 d = e - y;
@@ -758,7 +758,7 @@ void Chain::RefreshSegmentsFromTail() {
         PlaneVector a = ComputePairDifference(&mSegmentPos[i], &mSegmentPos[j].mX);
         if (a.TryNormalize()) {
             a.MultiplyInPlace(mSegmentLength[i] + i * 8192);
-            s16 y = -func_02043b6c(a.mX, a.mY);
+            s16 y = -ComputeAngleFromComponents(a.mX, a.mY);
             s16 e = mSegmentAngle[j];
             s16 x = 0;
             s16 d = e - y;
@@ -789,7 +789,7 @@ void Chain::UpdateSegmentAngles() {
         PlaneVector a = ComputePairDifference(&mSegmentPos[i], &mSegmentPos[j].mX);
         if (a.TryNormalize()) {
             a.MultiplyInPlace(mSegmentLength[i] + i * 8192);
-            s16 y = -func_02043b6c(a.mX, a.mY);
+            s16 y = -ComputeAngleFromComponents(a.mX, a.mY);
             s16 e = mSegmentAngle[j];
             s16 x = 0;
             s16 d = e - y;

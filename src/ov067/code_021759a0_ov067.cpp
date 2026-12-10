@@ -159,9 +159,9 @@ BOOL BigPukupuku::func_ov067_02176150() {
             a = NormalizeUnlessZero(a);
             s16 v3;
             if (mFacing != 0) {
-                v3 = func_02043b6c(a.x, -a.y) + 0x4000;
+                v3 = ComputeAngleFromComponents(a.x, -a.y) + 0x4000;
             } else {
-                v3 = func_02043b6c(a.x, a.y) - 0x4000;
+                v3 = ComputeAngleFromComponents(a.x, a.y) - 0x4000;
             }
             ApproachTargetAngle(&mRotation.mAngleX, v3, 0x40);
         }
@@ -189,9 +189,9 @@ BOOL BigPukupuku::func_ov067_02175cfc() {
                 a = NormalizeUnlessZero(a);
                 s16 v4;
                 if (mFacing != 0) {
-                    v4 = func_02043b6c(a.x, -a.y) + 0x4000;
+                    v4 = ComputeAngleFromComponents(a.x, -a.y) + 0x4000;
                 } else {
-                    v4 = func_02043b6c(a.x, a.y) - 0x4000;
+                    v4 = ComputeAngleFromComponents(a.x, a.y) - 0x4000;
                 }
                 if (ApproachTargetAngle(&mRotation.mAngleX, v4, 0x100) != 0) {
                     mUnk_4ce = 0;
@@ -220,9 +220,9 @@ BOOL BigPukupuku::func_ov067_02175cfc() {
             s32 v9 = e.y - mPos.y;
             s16 v4;
             if (mFacing != 0) {
-                v4 = func_02043b6c(v8, -v9) + 0x4000;
+                v4 = ComputeAngleFromComponents(v8, -v9) + 0x4000;
             } else {
-                v4 = func_02043b6c(v8, v9) - 0x4000;
+                v4 = ComputeAngleFromComponents(v8, v9) - 0x4000;
             }
             ApproachTargetAngle(&mRotation.mAngleX, v4, 0x100);
             Vector f = ComputeVectorDifference(e, mPos);

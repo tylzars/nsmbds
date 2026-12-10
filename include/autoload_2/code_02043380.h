@@ -26,11 +26,11 @@ s32 _fflt(s32 a);
 s32 _fls(s32 a, s32 b);
 }
 
-u32 func_02043380(u32 *a);
+u32 DecrementWordUnlessZero(u32 *counter);
 u16 DecrementHalfwordUnlessZero(u16 *counter);
-s16 func_020433b0(s16 *a);
+s16 DecrementSignedHalfwordUnlessZero(s16 *counter);
 u8 DecrementByteUnlessZero(u8 *counter);
-s8 func_020433e0(s8 *a);
+s8 DecrementSignedByteUnlessZero(s8 *counter);
 BOOL ApproachTargetAngle(s16 *value, s16 target, s16 amount);
 BOOL ApproachTargetValue(s32 *value, s32 target, s32 amount);
 BOOL func_020434d8(s32 *a, s32 b, s32 c);
@@ -52,7 +52,7 @@ BOOL TryRemoveLeafTreeLink(ObjectTree *tree, Unk02043750 *link);
 BOOL AddTreeLinkAsLastChildOrRoot(ObjectTree *tree, ObjectTreeLink *link, Unk02043750 *parent);
 void ClearTreeLinks(Unk02043750 *link);
 Unk02043750 *func_02043b58(Unk02043750 *a);
-s16 func_02043b6c(s32 a, s32 b);
+s16 ComputeAngleFromComponents(s32 firstComponent, s32 secondComponent);
 void func_02043d10(void);
 s16 ComputeAngleToPointXZ(Vector *startPoint, Vector *endPoint);
 BOOL ApproachTargetPairByDistance(PlaneVector *position, PlaneVector *target, s32 distance);

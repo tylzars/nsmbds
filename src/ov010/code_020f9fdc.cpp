@@ -181,7 +181,7 @@ void PathFollower::RefreshTarget() {
     }
     mTargetPos.mX = mPoints[mTargetIndex].mX << 12;
     mTargetPos.mY = -(mPoints[mTargetIndex].mY << 12);
-    mTargetAngle = func_02043b6c(mTargetPos.mY - mPos->y, mTargetPos.mX - mPos->x);
+    mTargetAngle = ComputeAngleFromComponents(mTargetPos.mY - mPos->y, mTargetPos.mX - mPos->x);
     mAngleTimer = 8;
 }
 
@@ -211,7 +211,7 @@ void PathFollower::UpdateSpeedAndVelocity(s32 *argument) {
         mAngleTimer--;
     } else {
         mAngleTimer = 8;
-        mTargetAngle = func_02043b6c(mTargetPos.mY - mPos->y, mTargetPos.mX - mPos->x);
+        mTargetAngle = ComputeAngleFromComponents(mTargetPos.mY - mPos->y, mTargetPos.mX - mPos->x);
     }
     mVelocity->x = (s32) (((s64) *mSpeed * data_02080304[(mTargetAngle >> 4) * 2 + 1] + 0x800) >> 12);
     mVelocity->y = (s32) (((s64) *mSpeed * data_02080304[(mTargetAngle >> 4) * 2] + 0x800) >> 12);

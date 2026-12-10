@@ -341,7 +341,7 @@ BOOL Koopafire::AdvanceAimAtPointsThenAtPlayer(s32 handlerArg) {
 }
 
 s16 Koopafire::ComputeAngleToPoint(PlaneVector *point) {
-    s16 angle = func_02043b6c(point->mX - mPos.x, -(point->mY - mPos.y));
+    s16 angle = ComputeAngleFromComponents(point->mX - mPos.x, -(point->mY - mPos.y));
     u32 shiftedAngle;
     shiftedAngle = angle + 0xc000 & 0xffff;
     return shiftedAngle;

@@ -644,8 +644,9 @@ void UnkStruct_020e0b50::AdvanceTargetAngleToRandomPoint() {
         if (edgeBits | 12) {
             targetVertical = 393216;
         }
-        s16 angleDelta = func_02043b6c(targetHorizontal - mSegmentPos[1].mX, -(targetVertical - mSegmentPos[1].mY)) -
-                         mSegmentAngle[0];
+        s16 angleDelta =
+            ComputeAngleFromComponents(targetHorizontal - mSegmentPos[1].mX, -(targetVertical - mSegmentPos[1].mY)) -
+            mSegmentAngle[0];
         if (angleDelta > 8192) {
             angleDelta = 8192;
         } else if (angleDelta < -8192) {
@@ -658,9 +659,9 @@ void UnkStruct_020e0b50::AdvanceTargetAngleToRandomPoint() {
             mTimer = ((AdvanceRandomAndSetCallerShifted() * 30) >> 12) + 60;
             s32 randomHorizontal = AdvanceRandomAndSetCallerShifted() << 8;
             s32 randomVertical = AdvanceRandomAndSetCallerShifted() * 192;
-            s16 randomAngleDelta =
-                func_02043b6c(randomHorizontal - mSegmentPos[1].mX, -(randomVertical - mSegmentPos[1].mY)) -
-                mSegmentAngle[0];
+            s16 randomAngleDelta = ComputeAngleFromComponents(randomHorizontal - mSegmentPos[1].mX,
+                                                              -(randomVertical - mSegmentPos[1].mY)) -
+                                   mSegmentAngle[0];
             if (randomAngleDelta > 8192) {
                 randomAngleDelta = 8192;
             } else if (randomAngleDelta < -8192) {
@@ -734,7 +735,7 @@ void UnkStruct_020e0b50::RefreshSegmentsFromAnchor() {
         PlaneVector linkVector = ComputePairDifference(&mSegmentPos[i], &mSegmentPos[j].mX);
         if (linkVector.TryNormalize()) {
             linkVector.MultiplyInPlace((16 + i * 2) << 12);
-            s16 linkAngle = -func_02043b6c(linkVector.mX, linkVector.mY);
+            s16 linkAngle = -ComputeAngleFromComponents(linkVector.mX, linkVector.mY);
             s16 previousAngle = mSegmentAngle[j];
             s16 bendOverflow = 0;
             s16 angleDifference = previousAngle - linkAngle;
@@ -762,7 +763,7 @@ void UnkStruct_020e0b50::RefreshSegmentsFromTail() {
         PlaneVector linkVector = ComputePairDifference(&mSegmentPos[i], &mSegmentPos[j].mX);
         if (linkVector.TryNormalize()) {
             linkVector.MultiplyInPlace(mSegmentLength[i] + i * 8192);
-            s16 linkAngle = -func_02043b6c(linkVector.mX, linkVector.mY);
+            s16 linkAngle = -ComputeAngleFromComponents(linkVector.mX, linkVector.mY);
             s16 previousAngle = mSegmentAngle[j];
             s16 bendOverflow = 0;
             s16 angleDifference = previousAngle - linkAngle;
@@ -793,7 +794,7 @@ void UnkStruct_020e0b50::UpdateSegmentAngles() {
         PlaneVector linkVector = ComputePairDifference((&mSegmentPos[i]), &mSegmentPos[j].mX);
         if (((&linkVector))->TryNormalize()) {
             ((&linkVector))->MultiplyInPlace(mSegmentLength[i] + i * 8192);
-            s16 linkAngle = -func_02043b6c(linkVector.mX, linkVector.mY);
+            s16 linkAngle = -ComputeAngleFromComponents(linkVector.mX, linkVector.mY);
             s16 previousAngle = mSegmentAngle[j];
             s16 bendOverflow = 0;
             s16 angleDifference = previousAngle - linkAngle;

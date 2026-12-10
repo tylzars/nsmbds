@@ -768,7 +768,7 @@ void PieceZoneScene::AdvanceMoveToSideEdge(s32 pieceIndex) {
     g = e;
     h = f;
     h -= mPieces[pieceIndex].mPosX >> 12;
-    mPieces[pieceIndex].mAngle = func_02043b6c(g -= mPieces[pieceIndex].mPosY >> 12, h);
+    mPieces[pieceIndex].mAngle = ComputeAngleFromComponents(g -= mPieces[pieceIndex].mPosY >> 12, h);
     mPieces[pieceIndex].mPosX += func_ov128_020ca088_inline(data_02080304[(mPieces[pieceIndex].mAngle >> 4) * 2 + 1],
                                                             mPieces[pieceIndex].mSpeed);
     mPieces[pieceIndex].mPosY +=
@@ -1007,7 +1007,7 @@ void PieceZoneScene::ReflectAtWalls(s32 pieceIndex) {
                 h = 64 - e;
             }
             ComputeSquareRoot(i * i + h * h);
-            s32 j = (u16) func_02043b6c(h, i) >> 4;
+            s32 j = (u16) ComputeAngleFromComponents(h, i) >> 4;
             mPieces[pieceIndex].mPosX = (192 - MUL_FIXED12_ROUNDED(data_02080304[j * 2 + 1], 15)) << 12;
             if (e >= 96) {
                 mPieces[pieceIndex].mPosY = (128 - MUL_FIXED12_ROUNDED(data_02080304[j * 2], 15)) << 12;
@@ -1060,7 +1060,7 @@ void PieceZoneScene::ReflectAtWalls(s32 pieceIndex) {
                 h = 64 - e;
             }
             ComputeSquareRoot(i * i + h * h);
-            s32 j = (u16) func_02043b6c(h, i) >> 4;
+            s32 j = (u16) ComputeAngleFromComponents(h, i) >> 4;
             mPieces[pieceIndex].mPosX = (64 - MUL_FIXED12_ROUNDED(data_02080304[j * 2 + 1], 15)) << 12;
             if (e >= 96) {
                 mPieces[pieceIndex].mPosY = (128 - MUL_FIXED12_ROUNDED(data_02080304[j * 2], 15)) << 12;

@@ -130,7 +130,7 @@ BOOL Finger::AdvanceApproachAngleAndAnimation(s32 a) {
             default:
                 v2.mX = v1.x - mPos.x;
                 v2.mY = v1.y - mPos.y;
-                s16 r = func_02043b6c(-v2.mY, -v2.mX) - 0x4000;
+                s16 r = ComputeAngleFromComponents(-v2.mY, -v2.mX) - 0x4000;
                 ApproachTargetAngleByDivisor(&mRotation.mAngleY, r, 16, 0x2000, 0x100);
                 if (data_ov000_020ca874 != 0 && (v2.mX < 0 ? -v2.mX : v2.mX) < 0x20000) {
                     if (mFingerNsbmdAndNsbca.mAnimationIndex != 0) {

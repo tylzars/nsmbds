@@ -536,12 +536,13 @@ BOOL LineAttachment::TrySnapToCircleUpperHalf(Unk0201c1e4B *line, s32 b, s32 c, 
                         mCenterOffset.mY = heightOffset;
                         position->y = heightOffset + line->mUnk_68.mUnk_04;
                         data_0208ae98 = position->y;
-                        RefreshAngle((s16) (func_02043b6c(heightOffset, offsetFromCenter.mX) - 0x4000), lineBits);
+                        RefreshAngle((s16) (ComputeAngleFromComponents(heightOffset, offsetFromCenter.mX) - 0x4000),
+                                     lineBits);
                         return 1;
                     }
                 }
             } else if (distanceFromCenter <= radius + 0x1000 && distanceFromCenter > radius - 0x8000) {
-                angleFromCenter = func_02043b6c(offsetFromCenter.mY, offsetFromCenter.mX);
+                angleFromCenter = ComputeAngleFromComponents(offsetFromCenter.mY, offsetFromCenter.mX);
                 if (angleFromCenter >= 0 && (u16) (angleFromCenter - (line->mUnk_4c - line->mUnk_80)) < line->mUnk_84) {
                     if (data_0208ae8c == line) {
                         s64 squaredHeight = (s64) radius * radius;
@@ -554,7 +555,8 @@ BOOL LineAttachment::TrySnapToCircleUpperHalf(Unk0201c1e4B *line, s32 b, s32 c, 
                         mCenterOffset.mY = heightOffset;
                         position->y = heightOffset + line->mUnk_68.mUnk_04;
                         data_0208ae98 = position->y;
-                        RefreshAngle((s16) (func_02043b6c(heightOffset, offsetFromCenter.mX) - 0x4000), lineBits);
+                        RefreshAngle((s16) (ComputeAngleFromComponents(heightOffset, offsetFromCenter.mX) - 0x4000),
+                                     lineBits);
                     } else {
                         sineIndex = ((u16) angleFromCenter >> 4) << 1;
                         circleOffsetHorizontal = (s32) (((s64) radius * data_02080304[sineIndex + 1] + 0x800) >> 12);
@@ -616,11 +618,12 @@ BOOL LineAttachment::TrySnapToCircleLowerHalf(Unk0201c1e4B *line, s32 b, s32 c, 
                         mCenterOffset.mY = heightOffset;
                         position->y = heightOffset + line->mUnk_68.mUnk_04;
                         data_0208ae98 = position->y;
-                        RefreshAngle((s16) (func_02043b6c(heightOffset, offsetFromCenter.mX) + 0x4000), lineBits);
+                        RefreshAngle((s16) (ComputeAngleFromComponents(heightOffset, offsetFromCenter.mX) + 0x4000),
+                                     lineBits);
                     }
                 }
             } else if (distanceFromCenter >= radius - 0x1000 && distanceFromCenter < radius + 0x8000) {
-                angleFromCenter = func_02043b6c(offsetFromCenter.mY, offsetFromCenter.mX);
+                angleFromCenter = ComputeAngleFromComponents(offsetFromCenter.mY, offsetFromCenter.mX);
                 if (angleFromCenter < 0 && (u16) (angleFromCenter - (line->mUnk_4c - line->mUnk_80)) < line->mUnk_84) {
                     if (data_0208ae8c != line || angleFromCenter > -0x1000 || angleFromCenter < -0x7000) {
                         sineIndex = ((u16) angleFromCenter >> 4) << 1;
@@ -646,7 +649,8 @@ BOOL LineAttachment::TrySnapToCircleLowerHalf(Unk0201c1e4B *line, s32 b, s32 c, 
                         mCenterOffset.mY = heightOffset;
                         position->y = heightOffset + line->mUnk_68.mUnk_04;
                         data_0208ae98 = position->y;
-                        RefreshAngle((s16) (func_02043b6c(heightOffset, offsetFromCenter.mX) + 0x4000), lineBits);
+                        RefreshAngle((s16) (ComputeAngleFromComponents(heightOffset, offsetFromCenter.mX) + 0x4000),
+                                     lineBits);
                     }
                     return 1;
                 }

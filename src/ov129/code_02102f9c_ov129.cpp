@@ -556,7 +556,7 @@ void Unk02105e3cB::UpdateTouchDragAndMove() {
             touchVelocity.mX = 0;
             touchVelocity.mY = 0;
         }
-        s16 velocityAngle = func_02043b6c(mVelocity.mY, mVelocity.mX);
+        s16 velocityAngle = ComputeAngleFromComponents(mVelocity.mY, mVelocity.mX);
         Rotate(touchVelocity, (s16) -velocityAngle);
         touchVelocity.mY = touchVelocity.mY * 4;
         Rotate(touchVelocity, velocityAngle);
@@ -641,7 +641,7 @@ void Unk02105e3cB::UpdateRotationFromVelocity() {
         return;
     }
     mRotation.mAngleX += (u16) (ComputeLength(mVelocity) * 10000 / mRadius);
-    u16 headingAngle = func_02043b6c(mVelocity.mX, mVelocity.mY);
+    u16 headingAngle = ComputeAngleFromComponents(mVelocity.mX, mVelocity.mY);
     ApproachTargetAngle(&mRotation.mAngleZ, headingAngle, ComputeLength(mVelocity) / 16);
 }
 
@@ -783,7 +783,7 @@ void Unk02105e3cB::ResolveContacts() {
             s32 pieceReflectSpeed = (s32) (((s64) speedIntoNormal * 0x1800 + 0x800) >> 12);
             mVelocity.mX -= (s32) (((s64) pieceReflectSpeed * normal.mX + 0x800) >> 12);
             mVelocity.mY -= (s32) (((s64) pieceReflectSpeed * normal.mY + 0x800) >> 12);
-            u16 velocityAngle = func_02043b6c(mVelocity.mY, mVelocity.mX);
+            u16 velocityAngle = ComputeAngleFromComponents(mVelocity.mY, mVelocity.mX);
             s32 angleTableValue = data_02080304[(velocityAngle >> 4) * 2];
             mVelocity.mX = mVelocity.mX / 8 + (s32) (((s64) mVelocity.mX * angleTableValue + 0x800) >> 12) / 4;
             mVelocity.mY = mVelocity.mY / 8 + (s32) (((s64) mVelocity.mY * angleTableValue + 0x800) >> 12) / 4;
@@ -2050,7 +2050,7 @@ void UnkStruct_02105e3c::ResolvePlayerContacts() {
                                     secondVelocity.MultiplyInPlace(FX_Div(secondReachSquared, firstReachSquared));
                                     secondVelocity.MultiplyInPlace(secondSpeed);
                                 }
-                                s16 angle = func_02043b6c(offset.mY, offset.mX);
+                                s16 angle = ComputeAngleFromComponents(offset.mY, offset.mX);
                                 s32 negatedAngle = -angle;
                                 Rotate(firstVelocity, negatedAngle);
                                 Rotate(secondVelocity, negatedAngle);

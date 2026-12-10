@@ -750,7 +750,7 @@ void Thrower::AdvanceRunTowardTouchThenEnterReady() {
         if (mPos.IsNotEqualTo(&mTargetPos) != 0) {
             Vector targetOffset = ComputeVectorDifference(mTargetPos, mPos);
             ApproachTargetVectorByDistance(&mPos, &mTargetPos, 0x2800);
-            mAimAngle = func_02043b6c(targetOffset.x, -targetOffset.y);
+            mAimAngle = ComputeAngleFromComponents(targetOffset.x, -targetOffset.y);
             ApproachTargetAngle(&mRotation.mAngleY, mAimAngle, 0x800);
         }
         ScreenPoint screenPoint;
@@ -782,7 +782,7 @@ void Thrower::EnterThrowState() {
     ConvertTeamPointToWorld(mPlayerIndex, &mAimTouchPoint, &mAimPos);
     MirrorPointForOpponent(mPlayerIndex, &mAimTouchPoint);
     Vector aimOffset = ComputeVectorDifference(mAimPos, mPos);
-    mAimAngle = func_02043b6c(aimOffset.x, -aimOffset.y);
+    mAimAngle = ComputeAngleFromComponents(aimOffset.x, -aimOffset.y);
     mAimMarkerSequence.mIsShown = 1;
     mBodyModel.StartAnimationBlend(gThrowAnmFile.mData, 0, 2, 0x40000000, 0x800, 0);
     mBodyModel.mFrameIndexCounter.mFramePosition = 0;

@@ -323,8 +323,8 @@ void MultiFlyerShotScene::ReflectOffOtherFlyingShots(s32 shotIndex) {
             s32 contactDistance = (0x8000 / mShots[i].mScale + 0x8000 / mShots[shotIndex].mScale) << 1;
             if ((distanceFixed >> 12) < contactDistance) {
                 AddContactSparks(shotIndex, i);
-                u16 lineAngle =
-                    func_02043b6c(mShots[i].mPosY - mShots[shotIndex].mPosY, mShots[i].mPosX - mShots[shotIndex].mPosX);
+                u16 lineAngle = ComputeAngleFromComponents(mShots[i].mPosY - mShots[shotIndex].mPosY,
+                                                           mShots[i].mPosX - mShots[shotIndex].mPosX);
                 u16 relativeAngle = mShots[shotIndex].mAimAngle - lineAngle;
                 s32 shotSpeed = mShots[shotIndex].mSpeed;
                 s32 shotAlongLine = data_02080304[(relativeAngle >> 4) * 2 + 1];
@@ -347,14 +347,14 @@ void MultiFlyerShotScene::ReflectOffOtherFlyingShots(s32 shotIndex) {
                                         (s32) (((s64) lineSine * otherAcrossLine + 0x800) >> 12);
                 s32 otherNewVelocityY = (s32) (((s64) lineSine * shotAlongLine + 0x800) >> 12) +
                                         (s32) (((s64) lineCosine * otherAcrossLine + 0x800) >> 12);
-                mShots[shotIndex].mAimAngle = func_02043b6c(shotNewVelocityY, shotNewVelocityX);
+                mShots[shotIndex].mAimAngle = ComputeAngleFromComponents(shotNewVelocityY, shotNewVelocityX);
                 mShots[shotIndex].mSpeed = ComputeSquareRoot((s64) shotNewVelocityX * shotNewVelocityX +
                                                              (s64) shotNewVelocityY * shotNewVelocityY);
                 mShots[shotIndex].mPosX =
                     mShots[i].mPosX - (s32) (((s64) lineCosine * (contactDistance << 12) + 0x800) >> 12);
                 mShots[shotIndex].mPosY =
                     mShots[i].mPosY - (s32) (((s64) lineSine * (contactDistance << 12) + 0x800) >> 12);
-                mShots[i].mAimAngle = func_02043b6c(otherNewVelocityY, otherNewVelocityX);
+                mShots[i].mAimAngle = ComputeAngleFromComponents(otherNewVelocityY, otherNewVelocityX);
                 mShots[i].mSpeed = ComputeSquareRoot((s64) otherNewVelocityX * otherNewVelocityX +
                                                      (s64) otherNewVelocityY * otherNewVelocityY);
                 if (mShots[i].mWasReflected == 0) {
@@ -490,7 +490,7 @@ void MultiFlyerShotScene::AdvanceDragThenLaunchOnRelease(s32 shotIndex) {
         s64 launchDistanceSquared = (s64) launchColumnDelta * launchColumnDelta + (s64) launchRowDelta * launchRowDelta;
         s32 launchDistance = ComputeSquareRoot(launchDistanceSquared);
         if (launchDistance >= 28) {
-            mShots[shotIndex].mAimAngle = func_02043b6c(launchRowDelta, launchColumnDelta);
+            mShots[shotIndex].mAimAngle = ComputeAngleFromComponents(launchRowDelta, launchColumnDelta);
             mShots[shotIndex].mSpeed = ComputeSquareRoot(launchDistanceSquared) << 8;
             mShots[shotIndex].mSpeed += mShots[shotIndex].mSpeed >> 2;
             mShots[shotIndex].mSpeed += mShots[shotIndex].mSpeed >> 2;

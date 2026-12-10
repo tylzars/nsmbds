@@ -764,7 +764,7 @@ void MultiCatcherScene::AdvanceDragThenLaunchOnRelease(s32 shotIndex) {
         squaredDistance = columnToFixed * columnToFixed + rowToFixed * rowToFixed;
         distance = ComputeSquareRoot(squaredDistance);
         if (distance >= 16) {
-            mShots[shotIndex].mAimAngle = func_02043b6c(rowToFixed, columnToFixed);
+            mShots[shotIndex].mAimAngle = ComputeAngleFromComponents(rowToFixed, columnToFixed);
             mShots[shotIndex].mSpeed = ComputeSquareRoot(squaredDistance) << 8;
             mShots[shotIndex].mSpeed += mShots[shotIndex].mSpeed >> 3;
             mShots[shotIndex].mSpeed += 0x1800;
@@ -1460,7 +1460,7 @@ void MultiCatcherScene::AdvanceTimerThenFlyToTarget(s32 catcherIndex) {
     deltaRow = mCatchers[catcherIndex].mPosY >> 12;
     deltaColumn = targetColumn - deltaColumn;
     deltaRow = -128 - deltaRow;
-    mCatchers[catcherIndex].mAngle = func_02043b6c(deltaRow, deltaColumn);
+    mCatchers[catcherIndex].mAngle = ComputeAngleFromComponents(deltaRow, deltaColumn);
     mCatchers[catcherIndex].mPosX += data_02080304_inline1(
         data_02080304[((mCatchers[catcherIndex].mAngle >> 4) << 1) + 1], mCatchers[catcherIndex].mApproachSpeed);
     mCatchers[catcherIndex].mPosY += data_02080304_inline1(data_02080304[(mCatchers[catcherIndex].mAngle >> 4) << 1],

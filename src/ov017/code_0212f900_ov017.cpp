@@ -586,7 +586,7 @@ void ThunderJugem::AdvanceSidewaysFlight(s32 a) {
     if (y > 0) {
         y = -y;
     }
-    ApproachTargetAngleByDivisorNoMin(&mRotation.mAngleY, func_02043b6c(x, -y), 0x10, 0x200);
+    ApproachTargetAngleByDivisorNoMin(&mRotation.mAngleY, ComputeAngleFromComponents(x, -y), 0x10, 0x200);
     KeepFlightEmitter();
 }
 
@@ -625,7 +625,7 @@ void ThunderJugem::AdvanceSwoop() {
     if (b > 0) {
         b = -b;
     }
-    ApproachTargetAngleByDivisorNoMin(&mRotation.mAngleY, func_02043b6c(a, -b), 0x10, 0x200);
+    ApproachTargetAngleByDivisorNoMin(&mRotation.mAngleY, ComputeAngleFromComponents(a, -b), 0x10, 0x200);
     KeepFlightEmitter();
 }
 
@@ -699,7 +699,7 @@ BOOL ThunderJugem::AdvanceIntroGrow() {
         if (b > 0) {
             b = -b;
         }
-        ApproachTargetAngleByDivisorNoMin(&mRotation.mAngleY, func_02043b6c(a, -b), 0x10, 0x200);
+        ApproachTargetAngleByDivisorNoMin(&mRotation.mAngleY, ComputeAngleFromComponents(a, -b), 0x10, 0x200);
         if (e == 0x1000 && mIntroSwayAmplitude == 0) {
             StartSeqRememberingId(BGM_BOSS);
             SetCurrentFunc(&data_ov017_02133e48);

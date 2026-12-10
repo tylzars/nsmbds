@@ -381,7 +381,7 @@ BOOL Bosspuku::AdvanceMoveBetweenLimits(s32 a) {
         }
         s32 v = mVelocity.x;
         if ((v < 0 ? -v : v) > 0x1000) {
-            s16 w = func_02043b6c(-mVelocity.y, v * data_ov000_020c4ec4[mFacing]);
+            s16 w = ComputeAngleFromComponents(-mVelocity.y, v * data_ov000_020c4ec4[mFacing]);
             mRotation.mAngleX = w;
             ApproachTargetAngleByDivisorNoMin(&mRotation.mAngleX, w, 0x40, 0x800);
         }
@@ -437,7 +437,7 @@ BOOL Bosspuku::AdvanceDiveThenRise(s32 a) {
         if (mVelocity.y == mVerticalTarget) {
             mVerticalTarget = 0x4e00;
         }
-        s16 t = func_02043b6c(-mVelocity.y, mVelocity.x * data_ov000_020c4ec4[mFacing]);
+        s16 t = ComputeAngleFromComponents(-mVelocity.y, mVelocity.x * data_ov000_020c4ec4[mFacing]);
         mRotation.mAngleX = t;
         ApproachTargetAngleByDivisorNoMin(&mRotation.mAngleX, t, 8, 0x1000);
         mBosspukuNsbmdAndNsbca.mFrameIndexCounter.AdvanceFrame();
@@ -471,7 +471,7 @@ BOOL Bosspuku::AdvanceJumpArc(s32 a) {
         AdvancePosByVelocity();
         ApproachTargetVelocityY();
         if (mRotation.mAngleX != 0) {
-            func_02043b6c(-mVelocity.y, mVelocity.x * data_ov000_020c4ec4[mFacing]);
+            ComputeAngleFromComponents(-mVelocity.y, mVelocity.x * data_ov000_020c4ec4[mFacing]);
             ApproachTargetAngleByDivisorNoMin(&mRotation.mAngleX, 0, 8, 0x2000);
         }
         u32 v = 0;

@@ -531,9 +531,9 @@ BOOL SandWorm::TryRefreshAimAngle() {
     u8 r = GetNearestHorizontalSignBit(this, &mPos);
     if (mFacing == r) {
         if (mFacing != 0) {
-            mAimAngle = func_02043b6c(c.x, -c.y) + 0xc000;
+            mAimAngle = ComputeAngleFromComponents(c.x, -c.y) + 0xc000;
         } else {
-            mAimAngle = func_02043b6c(c.x, -c.y) - 0x4000;
+            mAimAngle = ComputeAngleFromComponents(c.x, -c.y) - 0x4000;
         }
         return 1;
     }

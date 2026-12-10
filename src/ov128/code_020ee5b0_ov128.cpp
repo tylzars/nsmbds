@@ -561,7 +561,7 @@ s32 UnkStruct_020ee5b0::AdvanceOnExecute() {
                     v5.mX = 0;
                     v5.mY = 0;
                 }
-                s16 v8 = func_02043b6c(mVelocity.mY, mVelocity.mX);
+                s16 v8 = ComputeAngleFromComponents(mVelocity.mY, mVelocity.mX);
                 Rotate(v5, (s16) -v8);
                 v5.mY *= 4;
                 Rotate(v5, v8);
@@ -626,7 +626,7 @@ s32 UnkStruct_020ee5b0::AdvanceOnExecute() {
             }
             if (ComputeLength(mVelocity) >= 16) {
                 mRotation.mAngleX += (u16) (ComputeLength(mVelocity) * 10000 / mRadius);
-                u16 v11 = func_02043b6c(mVelocity.mX, mVelocity.mY);
+                u16 v11 = ComputeAngleFromComponents(mVelocity.mX, mVelocity.mY);
                 ApproachTargetAngle(&mRotation.mAngleZ, v11, ComputeLength(mVelocity) / 16);
             }
             if (mAllPointsBlocked == 1 || mFramesRemaining <= 0) {
@@ -696,7 +696,7 @@ s32 UnkStruct_020ee5b0::AdvanceOnExecute() {
             }
             if (ComputeLength(mVelocity) >= 16) {
                 mRotation.mAngleX += (s16) (ComputeLength(mVelocity) * 10000 / mRadius);
-                mRotation.mAngleZ = func_02043b6c(mVelocity.mX, mVelocity.mY);
+                mRotation.mAngleZ = ComputeAngleFromComponents(mVelocity.mX, mVelocity.mY);
             }
             mScrollPos.mY = mPos.mY - 0x190000;
             if (mScrollPos.mY > prevScrollY) {
@@ -756,7 +756,7 @@ s32 UnkStruct_020ee5b0::AdvanceOnExecute() {
             }
             if (ComputeLength(mVelocity) >= 16) {
                 mRotation.mAngleX += (s16) (ComputeLength(mVelocity) * 10000 / mRadius);
-                mRotation.mAngleZ = func_02043b6c(mVelocity.mX, mVelocity.mY);
+                mRotation.mAngleZ = ComputeAngleFromComponents(mVelocity.mX, mVelocity.mY);
             }
             break;
         case 5:
@@ -1434,7 +1434,7 @@ void UnkStruct_020ee5b0::ResolveContacts() {
             s32 v5 = (s32) (((s64) v4 * 0x1800 + 0x800) >> 12);
             mVelocity.mX -= (s32) (((s64) v5 * g.mX + 0x800) >> 12);
             mVelocity.mY -= (s32) (((s64) v5 * g.mY + 0x800) >> 12);
-            u16 v6 = func_02043b6c(mVelocity.mY, mVelocity.mX);
+            u16 v6 = ComputeAngleFromComponents(mVelocity.mY, mVelocity.mX);
             s32 v7 = data_02080304[(v6 >> 4) * 2];
             mVelocity.mX = mVelocity.mX / 8 + (s32) (((s64) mVelocity.mX * v7 + 0x800) >> 12) / 4;
             mVelocity.mY = mVelocity.mY / 8 + (s32) (((s64) mVelocity.mY * v7 + 0x800) >> 12) / 4;

@@ -294,8 +294,8 @@ void MultiDraggedActor::StartPushedAwayFrom(PlaneVector *otherPosBeforeSeparatio
     PlaneVector toOtherDelta(otherPosBeforeSeparation->mX - mPrevPos.mX, otherPosBeforeSeparation->mY - mPrevPos.mY);
     if (awayDirection.TryNormalize() != 0) {
         if (toOtherDelta.TryNormalize() != 0) {
-            s16 angleDifference =
-                func_02043b6c(toOtherDelta.mY, toOtherDelta.mX) - func_02043b6c(awayDirection.mY, awayDirection.mX);
+            s16 angleDifference = ComputeAngleFromComponents(toOtherDelta.mY, toOtherDelta.mX) -
+                                  ComputeAngleFromComponents(awayDirection.mY, awayDirection.mX);
             if (angleDifference < 0) {
                 angleDifference = -angleDifference;
             }

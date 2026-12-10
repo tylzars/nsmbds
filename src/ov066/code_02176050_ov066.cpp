@@ -152,8 +152,8 @@ BOOL Jugem::AdvanceFlyOff(s32 a) {
         Vector *slotDelta = &data_ov000_020caed8[playerSlot];
         mPos.x = mPos.x + slotDelta->x;
         mMainTileContact.RefreshTopContactFlags(0);
-        ApproachTargetAngleByDivisorNoMin(&mRotation.mAngleY, func_02043b6c(offsetToPlayer[0], -offsetToPlayer[1]),
-                                          0x10, 0x200);
+        ApproachTargetAngleByDivisorNoMin(
+            &mRotation.mAngleY, ComputeAngleFromComponents(offsetToPlayer[0], -offsetToPlayer[1]), 0x10, 0x200);
         mJugemCloudAndBodyNsbmdAndNsbca[0].mFrameIndexCounter.AdvanceFrame();
         mJugemCloudAndBodyNsbmdAndNsbca[1].mFrameIndexCounter.AdvanceFrame();
         mJugemWaitNsbtp.AdvanceAnimationFrame();
@@ -204,8 +204,8 @@ BOOL Jugem::AdvanceGrowIn(s32 a) {
                 mSpeedPerCall = 0x60;
             }
         }
-        ApproachTargetAngleByDivisorNoMin((&mRotation.mAngleY), func_02043b6c(offsetToPlayer[0], -offsetToPlayer[1]),
-                                          0x10, 0x200);
+        ApproachTargetAngleByDivisorNoMin(
+            (&mRotation.mAngleY), ComputeAngleFromComponents(offsetToPlayer[0], -offsetToPlayer[1]), 0x10, 0x200);
         s32 nextScale = mScale.x + 0x20;
         if (nextScale > 0x1000) {
             nextScale = 0x1000;
@@ -291,8 +291,8 @@ BOOL Jugem::AdvanceFollowPlayer(s32 a) {
         if (mVelocity.x == mTargetVelocity.x) {
             RefreshTargetVelocity(playerSlot);
         }
-        ApproachTargetAngleByDivisorNoMin(&mRotation.mAngleY, func_02043b6c(offsetToPlayer[0], -offsetToPlayer[1]),
-                                          0x10, 0x200);
+        ApproachTargetAngleByDivisorNoMin(
+            &mRotation.mAngleY, ComputeAngleFromComponents(offsetToPlayer[0], -offsetToPlayer[1]), 0x10, 0x200);
         if ((mUnk_08 & 0x10) && mUnk_2ca != 0) {
             SetCurrentFunc(data_ov066_02178ad8_inline(), 0);
             return TRUE;
@@ -379,8 +379,8 @@ BOOL Jugem::AdvanceCreateAndThrow(s32 a) {
         if (mVelocity.x == mTargetVelocity.x) {
             RefreshTargetVelocity(playerSlot);
         }
-        ApproachTargetAngleByDivisorNoMin(&mRotation.mAngleY, func_02043b6c(offsetToPlayer[0], -offsetToPlayer[1]),
-                                          0x10, 0x200);
+        ApproachTargetAngleByDivisorNoMin(
+            &mRotation.mAngleY, ComputeAngleFromComponents(offsetToPlayer[0], -offsetToPlayer[1]), 0x10, 0x200);
         if ((mUnk_08 & 0x10) && mUnk_2ca != 0) {
             SetCurrentFunc(data_ov066_02178a90_inline(), 0);
             return TRUE;

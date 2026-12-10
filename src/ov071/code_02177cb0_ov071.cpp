@@ -162,7 +162,7 @@ BOOL FingerTarget::AdvanceHoldShownThenPatrol(s32 a) {
             mHoldTimer = 0x3c;
             mVisible = 1;
         } else {
-            if (func_020433b0(&mHoldTimer) == 0) {
+            if (DecrementSignedHalfwordUnlessZero(&mHoldTimer) == 0) {
                 SetCurrentFunc(&FingerTarget::AdvancePatrolHidden, 0);
                 return TRUE;
             }

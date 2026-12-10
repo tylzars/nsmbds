@@ -642,7 +642,7 @@ BOOL PaddleBallScene::ReflectOrMissAtPaddles(s32 ballIndex) {
                 lineMove = -lineMove;
             }
         }
-        mBalls[ballIndex].mAngle = func_02043b6c(lineMove, columnMove);
+        mBalls[ballIndex].mAngle = ComputeAngleFromComponents(lineMove, columnMove);
         s32 newHeightVelocity;
         if (lineDistance >= -8 && lineDistance <= 8) {
             newHeightVelocity = mBalls[ballIndex].mHeightVelocity * 15 >> 3;

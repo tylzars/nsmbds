@@ -313,9 +313,9 @@ BOOL Pukupuku::AdvanceBobAndRotateToVelocity() {
             }
             s16 targetAngle;
             if (mFacing != 0) {
-                targetAngle = func_02043b6c(velocityDirection.x, -velocityDirection.y) + 0x4000;
+                targetAngle = ComputeAngleFromComponents(velocityDirection.x, -velocityDirection.y) + 0x4000;
             } else {
-                targetAngle = func_02043b6c(velocityDirection.x, velocityDirection.y) - 0x4000;
+                targetAngle = ComputeAngleFromComponents(velocityDirection.x, velocityDirection.y) - 0x4000;
             }
             if (mSurfaceOffsetIndex == 0) {
                 ApproachTargetAngle(&mRotation.mAngleX, targetAngle, 0x100);
@@ -347,9 +347,9 @@ BOOL Pukupuku::AdvanceChaseSlotObject() {
                 velocityDirection = NormalizeUnlessZero(velocityDirection);
                 s16 velocityAngle;
                 if (mFacing != 0) {
-                    velocityAngle = func_02043b6c(velocityDirection.x, -velocityDirection.y) + 0x4000;
+                    velocityAngle = ComputeAngleFromComponents(velocityDirection.x, -velocityDirection.y) + 0x4000;
                 } else {
-                    velocityAngle = func_02043b6c(velocityDirection.x, velocityDirection.y) - 0x4000;
+                    velocityAngle = ComputeAngleFromComponents(velocityDirection.x, velocityDirection.y) - 0x4000;
                 }
                 if (ApproachTargetAngle(&mRotation.mAngleX, velocityAngle, 0x100) != 0) {
                     mChaseStep = 0;
@@ -381,9 +381,9 @@ BOOL Pukupuku::AdvanceChaseSlotObject() {
             Vector vectorToSlotObject = ComputeVectorDifference(slotObjectPos, mPos);
             s16 angleToSlotObject;
             if (mFacing != 0) {
-                angleToSlotObject = func_02043b6c(vectorToSlotObject.x, -vectorToSlotObject.y) + 0x4000;
+                angleToSlotObject = ComputeAngleFromComponents(vectorToSlotObject.x, -vectorToSlotObject.y) + 0x4000;
             } else {
-                angleToSlotObject = func_02043b6c(vectorToSlotObject.x, vectorToSlotObject.y) - 0x4000;
+                angleToSlotObject = ComputeAngleFromComponents(vectorToSlotObject.x, vectorToSlotObject.y) - 0x4000;
             }
             ApproachTargetAngle(&mRotation.mAngleX, angleToSlotObject, 0x100);
             vectorToSlotObject.z = 0;
@@ -479,9 +479,9 @@ BOOL Pukupuku::AdvanceHop() {
         }
         s16 v5;
         if (mFacing != 0) {
-            v5 = func_02043b6c(v3.x, -v3.y) + 0x4000;
+            v5 = ComputeAngleFromComponents(v3.x, -v3.y) + 0x4000;
         } else {
-            v5 = func_02043b6c(v3.x, v3.y) - 0x4000;
+            v5 = ComputeAngleFromComponents(v3.x, v3.y) - 0x4000;
         }
         if (mSurfaceOffsetIndex == 0) {
             ApproachTargetAngle(&mRotation.mAngleX, v5, 0x100);
@@ -573,9 +573,9 @@ BOOL Pukupuku::AdvanceAccelerateAndBob() {
         }
         s16 targetAngle;
         if (mFacing != 0) {
-            targetAngle = func_02043b6c(velocityDirection.x, -velocityDirection.y) + 0x4000;
+            targetAngle = ComputeAngleFromComponents(velocityDirection.x, -velocityDirection.y) + 0x4000;
         } else {
-            targetAngle = func_02043b6c(velocityDirection.x, velocityDirection.y) - 0x4000;
+            targetAngle = ComputeAngleFromComponents(velocityDirection.x, velocityDirection.y) - 0x4000;
         }
         if (mSurfaceOffsetIndex == 0) {
             ApproachTargetAngle(&mRotation.mAngleX, targetAngle, 0x100);

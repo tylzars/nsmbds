@@ -253,7 +253,7 @@ BOOL SurfaceJumper::AdvanceMoveBelowSurface(s32 a) {
             s32 v5 = mVelocity.x;
             s32 v6 = v5 < 0 ? -v5 : v5;
             if (v6 > 0x600) {
-                s16 v7 = func_02043b6c(-mVelocity.y, v5 * data_ov000_020c4ec4[mFacing]);
+                s16 v7 = ComputeAngleFromComponents(-mVelocity.y, v5 * data_ov000_020c4ec4[mFacing]);
                 mRotation.mAngleX = v7;
                 ApproachTargetAngleByDivisorNoMin(&mRotation.mAngleX, v7, 0x40, 0x800);
             }
@@ -295,7 +295,7 @@ BOOL SurfaceJumper::AdvanceMoveBelowSurface(s32 a) {
             s32 v11 = mVelocity.x;
             s32 v12 = v11 < 0 ? -v11 : v11;
             if (v12 > 0x600) {
-                s16 v13 = func_02043b6c(-mVelocity.y, v11 * data_ov000_020c4ec4[mFacing]);
+                s16 v13 = ComputeAngleFromComponents(-mVelocity.y, v11 * data_ov000_020c4ec4[mFacing]);
                 mRotation.mAngleX = v13;
                 ApproachTargetAngleByDivisorNoMin(&mRotation.mAngleX, v13, 0x40, 0x800);
             }
@@ -386,7 +386,7 @@ BOOL SurfaceJumper::AdvanceDiveThenRise(s32 a) {
         if (mVelocity.y == mVerticalTarget) {
             mVerticalTarget = 0x4e00;
         }
-        s16 v6 = func_02043b6c(-mVelocity.y, mVelocity.x * data_ov000_020c4ec4[mFacing]);
+        s16 v6 = ComputeAngleFromComponents(-mVelocity.y, mVelocity.x * data_ov000_020c4ec4[mFacing]);
         mRotation.mAngleX = v6;
         ApproachTargetAngleByDivisorNoMin(&mRotation.mAngleX, v6, 0x10, 0x1000);
         mPukupukuNsbmdAndNsbca.mFrameIndexCounter.AdvanceFrame();
@@ -439,7 +439,7 @@ BOOL SurfaceJumper::AdvanceJumpArc(s32 a) {
     } else {
         AdvancePosByVelocity();
         ApproachTargetVelocityY();
-        s16 v5 = func_02043b6c(-mVelocity.y, mVelocity.x * data_ov000_020c4ec4[mFacing]);
+        s16 v5 = ComputeAngleFromComponents(-mVelocity.y, mVelocity.x * data_ov000_020c4ec4[mFacing]);
         if (mIsBosspukuChild == 1) {
             mRotation.mAngleX = v5;
             ApproachTargetAngleByDivisorNoMin(&mRotation.mAngleX, v5, 0x40, 0x1000);

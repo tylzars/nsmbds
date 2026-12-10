@@ -3655,7 +3655,7 @@ void KoopaNew::UpdateHeadAngleTowardSlotObject() {
     Vector slotPos = func_ov011_0212bbdc(slotObject);
     Vec3 *jointPtr = &slotObject->mCharacterModel.mNodeMatrices[4].mRows[3];
     Vector jointPos(*jointPtr);
-    s16 angleToSlot = func_02043b6c(slotPos.x - mHeadPos.x, -(slotPos.y - mHeadPos.y));
+    s16 angleToSlot = ComputeAngleFromComponents(slotPos.x - mHeadPos.x, -(slotPos.y - mHeadPos.y));
     s16 targetAngle;
     if (mRotation.mAngleY < 0) {
         targetAngle = angleToSlot + 0x4200;

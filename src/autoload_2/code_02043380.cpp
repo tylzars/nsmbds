@@ -60,7 +60,7 @@ BOOL ApproachTargetPairByDistance(PlaneVector *position, PlaneVector *target, s3
 }
 
 s16 ComputeAngleToPointXZ(Vector *startPoint, Vector *endPoint) {
-    return func_02043b6c(endPoint->x - startPoint->x, endPoint->z - startPoint->z);
+    return ComputeAngleFromComponents(endPoint->x - startPoint->x, endPoint->z - startPoint->z);
 }
 
 void func_02043d10(void) {
@@ -68,37 +68,37 @@ void func_02043d10(void) {
     data_0208b66c = 0;
 }
 
-s16 func_02043b6c(s32 a, s32 b) {
-    s32 r;
+s16 ComputeAngleFromComponents(s32 firstComponent, s32 secondComponent) {
+    s32 angle;
 
-    if (a == 0) {
-        r = b >= 0 ? 0 : 0x8000;
-    } else if (b == 0) {
-        r = a >= 0 ? 0x4000 : 0xc000;
-    } else if (a >= 0) {
-        if (b >= 0) {
-            if (b >= a) {
-                r = data_020848e4[FX_Div(a, b) >> 2];
+    if (firstComponent == 0) {
+        angle = secondComponent >= 0 ? 0 : 0x8000;
+    } else if (secondComponent == 0) {
+        angle = firstComponent >= 0 ? 0x4000 : 0xc000;
+    } else if (firstComponent >= 0) {
+        if (secondComponent >= 0) {
+            if (secondComponent >= firstComponent) {
+                angle = data_020848e4[FX_Div(firstComponent, secondComponent) >> 2];
             } else {
-                r = 0x4000 - data_020848e4[FX_Div(b, a) >> 2];
+                angle = 0x4000 - data_020848e4[FX_Div(secondComponent, firstComponent) >> 2];
             }
-        } else if (-b < a) {
-            r = 0x4000 + data_020848e4[FX_Div(-b, a) >> 2];
+        } else if (-secondComponent < firstComponent) {
+            angle = 0x4000 + data_020848e4[FX_Div(-secondComponent, firstComponent) >> 2];
         } else {
-            r = 0x8000 - data_020848e4[FX_Div(a, -b) >> 2];
+            angle = 0x8000 - data_020848e4[FX_Div(firstComponent, -secondComponent) >> 2];
         }
-    } else if (b < 0.0f) {
-        if (b <= a) {
-            r = 0x8000 + data_020848e4[FX_Div(-a, -b) >> 2];
+    } else if (secondComponent < 0.0f) {
+        if (secondComponent <= firstComponent) {
+            angle = 0x8000 + data_020848e4[FX_Div(-firstComponent, -secondComponent) >> 2];
         } else {
-            r = 0xc000 - data_020848e4[FX_Div(-b, -a) >> 2];
+            angle = 0xc000 - data_020848e4[FX_Div(-secondComponent, -firstComponent) >> 2];
         }
-    } else if (b < -a) {
-        r = 0xc000 + data_020848e4[FX_Div(b, -a) >> 2];
+    } else if (secondComponent < -firstComponent) {
+        angle = 0xc000 + data_020848e4[FX_Div(secondComponent, -firstComponent) >> 2];
     } else {
-        r = -data_020848e4[FX_Div(-a, b) >> 2];
+        angle = -data_020848e4[FX_Div(-firstComponent, secondComponent) >> 2];
     }
-    return (s16) r;
+    return (s16) angle;
 }
 
 Unk02043750 *func_02043b58(Unk02043750 *a) {
@@ -488,11 +488,11 @@ BOOL ApproachTargetAngle(s16 *value, s16 target, s16 amount) {
     return 0;
 }
 
-s8 func_020433e0(s8 *a) {
-    if (*a != 0) {
-        *a = *a - 1;
+s8 DecrementSignedByteUnlessZero(s8 *counter) {
+    if (*counter != 0) {
+        *counter = *counter - 1;
     }
-    return *a;
+    return *counter;
 }
 
 u8 DecrementByteUnlessZero(u8 *counter) {
@@ -502,11 +502,11 @@ u8 DecrementByteUnlessZero(u8 *counter) {
     return *counter;
 }
 
-s16 func_020433b0(s16 *a) {
-    if (*a != 0) {
-        *a = *a - 1;
+s16 DecrementSignedHalfwordUnlessZero(s16 *counter) {
+    if (*counter != 0) {
+        *counter = *counter - 1;
     }
-    return *a;
+    return *counter;
 }
 
 u16 DecrementHalfwordUnlessZero(u16 *counter) {
@@ -516,11 +516,11 @@ u16 DecrementHalfwordUnlessZero(u16 *counter) {
     return *counter;
 }
 
-u32 func_02043380(u32 *a) {
-    if (*a != 0) {
-        *a = *a - 1;
+u32 DecrementWordUnlessZero(u32 *counter) {
+    if (*counter != 0) {
+        *counter = *counter - 1;
     }
-    return *a;
+    return *counter;
 }
 
 inline UnkStruct_02026014::UnkStruct_02026014(s16 a, s16 b) {

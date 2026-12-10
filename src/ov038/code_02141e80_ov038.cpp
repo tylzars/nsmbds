@@ -127,9 +127,9 @@ BOOL Crow::AdvanceDiveState() {
         Vector *r = &data_ov000_020caed8[mUnk_4e6];
         mPos.x = mPos.x + r->x;
         AdvancePosByVelocity();
-        s16 v1 = func_02043b6c(mVelocity.x, -mVelocity.y);
+        s16 v1 = ComputeAngleFromComponents(mVelocity.x, -mVelocity.y);
         ApproachTargetAngle(&mRotation.mAngleY, v1, 0x200);
-        s16 v2 = func_02043b6c(-mVelocity.y, mVelocity.x * data_ov000_020c4ec4[mFacing]);
+        s16 v2 = ComputeAngleFromComponents(-mVelocity.y, mVelocity.x * data_ov000_020c4ec4[mFacing]);
         ApproachTargetAngle(&mRotation.mAngleX, v2, 0x200);
         if ((mFacing == 0 && mPos.x > q->x + 0x10000) || (mFacing != 0 && mPos.x < q->x - 0x10000)) {
             SetCurrentFunc(&Crow::func_ov038_021425b4);
@@ -156,7 +156,7 @@ BOOL Crow::func_ov038_021425b4() {
         AdvancePosByVelocity();
         ApproachTargetVelocityX();
         ApproachTargetVelocityY();
-        s16 v1 = func_02043b6c(-(mVelocity.y - 0x1000), mVelocity.x * data_ov000_020c4ec4[mFacing]);
+        s16 v1 = ComputeAngleFromComponents(-(mVelocity.y - 0x1000), mVelocity.x * data_ov000_020c4ec4[mFacing]);
         ApproachTargetAngleByDivisorNoMin(&mRotation.mAngleX, v1, 8, 0x400);
         if (mRotation.mAngleY != data_ov038_021432cc[mFacing]) {
             ApproachTargetAngleByDivisorNoMin(&mRotation.mAngleY, data_ov038_021432cc[mFacing], 0x10, 0x400);

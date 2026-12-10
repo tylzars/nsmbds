@@ -103,7 +103,7 @@ BOOL UnkStruct_0217b728::AdvanceRotateToSlotObjectAndSound(s32 a) {
         if (v2.mY < 0) {
             v2.mY = -v2.mY;
         }
-        ApproachTargetAngleByDivisorNoMin(&mRotation.mAngleY, func_02043b6c(v2.mX, v2.mY), 0x10, 0x200);
+        ApproachTargetAngleByDivisorNoMin(&mRotation.mAngleY, ComputeAngleFromComponents(v2.mX, v2.mY), 0x10, 0x200);
         if (mPakkunNsbmdAndNsbca.mFrameIndexCounter.IsAtEnd() != 0) {
             mPakkunNsbmdAndNsbca.mFrameIndexCounter.mFramePosition = 0;
         }

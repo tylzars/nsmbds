@@ -174,7 +174,8 @@ void PathProgressTracker::RefreshSegment() {
     mSegmentLength = mPath->ComputeSegmentLength(mSegmentIndex);
     PathPoint *points = (PathPoint *) data_0208b168[11] + mPath->mFirstPointIndex;
     PathPoint *point = points + mSegmentIndex;
-    mSegmentAngle = -func_02043b6c((-(point[1].mY - point->mY)) << 12, (point[1].mX - points[mSegmentIndex].mX) << 12);
+    mSegmentAngle =
+        -ComputeAngleFromComponents((-(point[1].mY - point->mY)) << 12, (point[1].mX - points[mSegmentIndex].mX) << 12);
 }
 
 u8 gProgressMarkerPresent;

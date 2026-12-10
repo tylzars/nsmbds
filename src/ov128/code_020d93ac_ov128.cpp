@@ -722,7 +722,7 @@ void PairScene::AdvanceCardToSlot(s32 cardIndex) {
     u16 v3 = gCardSlotTables[mTier][cardIndex * 2 + 1];
     s32 offsetHorizontal = v2 - (mCards[cardIndex].mPosX >> 12);
     s32 offsetVertical = v3 - (mCards[cardIndex].mPosY >> 12);
-    mCards[cardIndex].mAngle = func_02043b6c(offsetVertical, offsetHorizontal);
+    mCards[cardIndex].mAngle = ComputeAngleFromComponents(offsetVertical, offsetHorizontal);
     mCards[cardIndex].mPosX += func_ov128_020d9dec_inline(data_02080304[(mCards[cardIndex].mAngle >> 4) * 2 + 1],
                                                           mCards[cardIndex].mSpeedPerCall);
     mCards[cardIndex].mPosY +=
@@ -947,7 +947,7 @@ void PairScene::AdvanceMistakeIconFly(s32 iconIndex) {
     u32 d;
     d = iconIndex * 16 + 12 - (mMistakeIcons[iconIndex].mPosX >> 12);
     d = (s32) d;
-    mMistakeIcons[iconIndex].mAngle = func_02043b6c(-44 - (mMistakeIcons[iconIndex].mPosY >> 12), d);
+    mMistakeIcons[iconIndex].mAngle = ComputeAngleFromComponents(-44 - (mMistakeIcons[iconIndex].mPosY >> 12), d);
     mMistakeIcons[iconIndex].mSpeedPerCall += 512;
     c = data_02080304[(mMistakeIcons[iconIndex].mAngle >> 4) * 2 + 1];
     mMistakeIcons[iconIndex].mPosX += (s32) ((s64) c * mMistakeIcons[iconIndex].mSpeedPerCall + 0x800 >> 12);

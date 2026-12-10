@@ -190,7 +190,7 @@ BOOL WaterlandUzu::AdvanceTimerThenShrinkState(s32 a) {
                 if (v2 == 0 || v3 == 0) {
                     mCurrentFuncStep = mCurrentFuncStep + 1;
                 }
-            } else if (func_020433b0(&mUnk_4dc) == 0) {
+            } else if (DecrementSignedHalfwordUnlessZero(&mUnk_4dc) == 0) {
                 SetCurrentFunc(&WaterlandUzu::AdvanceShrinkState, 0);
                 return TRUE;
             }
@@ -217,7 +217,7 @@ BOOL WaterlandUzu::AdvanceShrinkState(s32 a) {
                     mVisible = 0;
                 }
             }
-        } else if (func_020433b0(&mUnk_4dc) == 0) {
+        } else if (DecrementSignedHalfwordUnlessZero(&mUnk_4dc) == 0) {
             SetCurrentFunc(&WaterlandUzu::AdvanceGrowState, 0);
             return TRUE;
         }

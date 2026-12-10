@@ -207,7 +207,7 @@ BOOL PeachAndSign::AdvanceOhCryFallThankYouAndKiss(s32 argument) {
                     argument.x = q->x;
                     argument.y = q->y;
                     argument.z = q->z;
-                    s32 angle = func_02043b6c(argument.x - mPos.x, -(argument.y - mPos.y));
+                    s32 angle = ComputeAngleFromComponents(argument.x - mPos.x, -(argument.y - mPos.y));
                     if (angle >= 0) {
                         angle = 0;
                     }

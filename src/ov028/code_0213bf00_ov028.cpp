@@ -593,7 +593,7 @@ void KoopaJr::RefreshAimRotation() {
         if (v6 < 0) {
             v6 = -v6;
         }
-        s32 v7 = func_02043b6c(v6, -v5.y);
+        s32 v7 = ComputeAngleFromComponents(v6, -v5.y);
         if (v7 <= 0x2000) {
             v7 = 0x2000;
         } else if (v7 >= 0x5000) {

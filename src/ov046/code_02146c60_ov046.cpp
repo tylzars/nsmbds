@@ -236,9 +236,9 @@ void Bakubaku::AdvancePatrolMovement() {
     direction = NormalizeUnlessZero(direction);
     s16 angle;
     if (mFacing != 0) {
-        angle = func_02043b6c(direction.x, -direction.y) + 0x4000;
+        angle = ComputeAngleFromComponents(direction.x, -direction.y) + 0x4000;
     } else {
-        angle = func_02043b6c(direction.x, direction.y) - 0x4000;
+        angle = ComputeAngleFromComponents(direction.x, direction.y) - 0x4000;
     }
     ApproachTargetAngle(&mRotation.mAngleX, angle, 0x40);
     AdvancePatrolDirection();
@@ -318,9 +318,9 @@ void Bakubaku::AdvanceTowardNearestSlotObject(s32 speed) {
     if (mFacing == v1) {
         s16 v2;
         if (mFacing != 0) {
-            v2 = func_02043b6c(e.x, -e.y) + 0x4000;
+            v2 = ComputeAngleFromComponents(e.x, -e.y) + 0x4000;
         } else {
-            v2 = func_02043b6c(e.x, e.y) - 0x4000;
+            v2 = ComputeAngleFromComponents(e.x, e.y) - 0x4000;
         }
         ApproachTargetAngle(&mRotation.mAngleX, v2, 0x200);
     } else {
@@ -341,9 +341,9 @@ void Bakubaku::AdvanceTowardOffsetToNearest(s32 speed) {
     b.z = 0;
     s16 v1;
     if (mFacing != 0) {
-        v1 = func_02043b6c(b.x, -b.y) + 0x4000;
+        v1 = ComputeAngleFromComponents(b.x, -b.y) + 0x4000;
     } else {
-        v1 = func_02043b6c(b.x, b.y) - 0x4000;
+        v1 = ComputeAngleFromComponents(b.x, b.y) - 0x4000;
     }
     ApproachTargetAngle(&mRotation.mAngleX, v1, 0x200);
     b = NormalizeUnlessZero(b);

@@ -90,7 +90,8 @@ BOOL Togepuku::AdvanceFollowSurfaceThenDive() {
                 mRotation.mAngleY = v5;
             }
         }
-        ApproachTargetAngle(&mRotation.mAngleX, func_02043b6c(-mVelocity.y, mVelocity.x * data_ov000_020c4ec4[mFacing]),
+        ApproachTargetAngle(&mRotation.mAngleX,
+                            ComputeAngleFromComponents(-mVelocity.y, mVelocity.x * data_ov000_020c4ec4[mFacing]),
                             0x180);
         mTogepukuNsbmdAndNsbca.mFrameIndexCounter.AdvanceFrame();
         if (mUnk_4b4 != 0) {
@@ -124,7 +125,8 @@ BOOL Togepuku::AdvanceDiveThenRise() {
         if (mVelocity.y == mVerticalTarget) {
             mVerticalTarget = 0x4e00;
         }
-        ApproachTargetAngle(&mRotation.mAngleX, func_02043b6c(-mVelocity.y, mVelocity.x * data_ov000_020c4ec4[mFacing]),
+        ApproachTargetAngle(&mRotation.mAngleX,
+                            ComputeAngleFromComponents(-mVelocity.y, mVelocity.x * data_ov000_020c4ec4[mFacing]),
                             0x400);
         mTogepukuNsbmdAndNsbca.mFrameIndexCounter.AdvanceFrame();
     }
@@ -148,7 +150,8 @@ BOOL Togepuku::AdvanceJumpUntilBelowSurface() {
     } else {
         AdvancePosByVelocity();
         ApproachTargetVelocityY();
-        ApproachTargetAngle(&mRotation.mAngleX, func_02043b6c(-mVelocity.y, mVelocity.x * data_ov000_020c4ec4[mFacing]),
+        ApproachTargetAngle(&mRotation.mAngleX,
+                            ComputeAngleFromComponents(-mVelocity.y, mVelocity.x * data_ov000_020c4ec4[mFacing]),
                             0x200);
         if (mVelocity.y < 0 && mPos.y + 0x10000 < data_ov000_020cae0c[gCurrentSlot]) {
             mVelocity.y = -0x1800;

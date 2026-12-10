@@ -408,7 +408,7 @@ void UnkStruct_020ead90::AdvanceCardToSlot(s32 cardIndex) {
     s32 horizontalDelta = targetHorizontal - (mCards[cardIndex].mPosX >> 12);
     u16 targetVertical = slotTable[slotOffset + 1];
     s32 verticalDelta = targetVertical - (mCards[cardIndex].mPosY >> 12);
-    mCards[cardIndex].mAngle = func_02043b6c(verticalDelta, horizontalDelta);
+    mCards[cardIndex].mAngle = ComputeAngleFromComponents(verticalDelta, horizontalDelta);
     s32 horizontalIndex = mCards[cardIndex].mAngle >> 4;
     s64 horizontalMove = (s64) data_02080304[(horizontalIndex << 1) + 1] * mCards[cardIndex].mSpeedPerCall;
     mCards[cardIndex].mPosX += (s32) (horizontalMove + 0x800 >> 12);
