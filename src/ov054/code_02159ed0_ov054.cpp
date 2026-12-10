@@ -386,7 +386,7 @@ void ResolveFlyingBlockBottomContact(FlyingBlock *a, SlotPlayer *slotPlayer) {
         a->TryStartStrike(0x80000);
         return;
     }
-    if ((slotPlayer->mPrevContactFlags & 2) != 0) {
+    if ((slotPlayer->mPrevContactFlags & SLOT_PLAYER_STATE_CONTACT_FLAG_POSITIVE_Y_BLOCKED) != 0) {
         a->mRemovesBoundsOnPause = 1;
         a->mCallbackTimer = 1;
     }
@@ -404,7 +404,7 @@ void ResolveFlyingBlockTopContact(FlyingBlock *a, SlotPlayer *slotPlayer) {
                 a->TryStartStrike(0xc0000);
                 return;
             }
-            if ((slotPlayer->mPrevContactFlags & 2) == 0) {
+            if ((slotPlayer->mPrevContactFlags & SLOT_PLAYER_STATE_CONTACT_FLAG_POSITIVE_Y_BLOCKED) == 0) {
                 return;
             }
             if (func_ov054_0215a6f4_inline(slotPlayer->mPower)) {

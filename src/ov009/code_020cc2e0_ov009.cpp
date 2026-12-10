@@ -3597,9 +3597,9 @@ void TransitionRequest::ApplyRequest() {
         return;
     }
     if (mRequestedFlag == 0) {
-        gScreenTransitionHolder.mScreenTransition.mScreenFlags[0] &= ~2;
+        gScreenTransitionHolder.mScreenTransition.mScreenFlags[0] &= ~SCREEN_TRANSITION_SCREEN_FLAG_SUB_SCREEN;
     } else {
-        gScreenTransitionHolder.mScreenTransition.mScreenFlags[0] |= 2;
+        gScreenTransitionHolder.mScreenTransition.mScreenFlags[0] |= SCREEN_TRANSITION_SCREEN_FLAG_SUB_SCREEN;
     }
     switch (mRequestedKind) {
         case TRANSITION_REQUEST_KIND_FADE_IN:

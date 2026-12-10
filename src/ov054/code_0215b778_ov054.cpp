@@ -418,7 +418,7 @@ void ResolveFlyingRandomBottomContact(FlyingRandomBlock *a, SlotPlayer *slotPlay
         a->TryStartStrike(0x80000);
         return;
     }
-    if ((slotPlayer->mPrevContactFlags & 2) != 0) {
+    if ((slotPlayer->mPrevContactFlags & SLOT_PLAYER_STATE_CONTACT_FLAG_POSITIVE_Y_BLOCKED) != 0) {
         a->mRemovesBoundsOnPause = 1;
         a->mCallbackTimer = 1;
     }
@@ -438,7 +438,7 @@ void ResolveFlyingRandomTopContact(FlyingRandomBlock *a, SlotPlayer *slotPlayer)
                     return;
                 }
             }
-            if ((slotPlayer->mPrevContactFlags & 2) == 0) {
+            if ((slotPlayer->mPrevContactFlags & SLOT_PLAYER_STATE_CONTACT_FLAG_POSITIVE_Y_BLOCKED) == 0) {
                 return;
             }
             BOOL v2 = slotPlayer->mPower == SLOT_PLAYER_STATE_POWER_GIANT;

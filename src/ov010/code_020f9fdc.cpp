@@ -222,11 +222,11 @@ BOOL PathFollower::AdvanceAlongPath(s32 *argument) {
     BOOL reached = 0;
     mPointBits = 0;
     if (mPoints != 0) {
-        if (!(mFlags & 8)) {
-            mFlags &= ~4;
+        if (!(mFlags & PATH_FOLLOWER_FLAG_STOPPED)) {
+            mFlags &= ~PATH_FOLLOWER_FLAG_DELAYING;
             if (mDelayTimer != 0) {
                 mDelayTimer--;
-                mFlags |= 4;
+                mFlags |= PATH_FOLLOWER_FLAG_DELAYING;
             } else {
                 func_ov000_020a0aac_inline(*mPos, *mVelocity);
                 s32 differenceX = mTargetPos.mX - mPos->x;
@@ -236,7 +236,7 @@ BOOL PathFollower::AdvanceAlongPath(s32 *argument) {
                 if (distanceSquared < (s64) *mSpeed * *mSpeed) {
                     mPointBits = mPoints[mTargetIndex].mBits;
                     if (mPointBits & 1) {
-                        mFlags |= 0xc;
+                        mFlags |= PATH_FOLLOWER_FLAG_DELAYING | PATH_FOLLOWER_FLAG_STOPPED;
                     } else {
                         mDelayTimer = mPoints[mTargetIndex].mDelay;
                         mReachedIndex = mTargetIndex;
