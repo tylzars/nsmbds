@@ -112,8 +112,8 @@ BOOL NetNokonoko::AdvanceMoveAlongXUntilNoFlaggedTile(s32 a) {
             mNetNokonokoNsbmdAndNsbca.StartAnimation(1, 0, 0xc00, 0);
             mVelocity.x = gNetNokonokoVelocityByFacing[mFacing];
         }
-        mCollider.mDepthFilter = data_ov000_020c4ec0[mDepthIndex];
-        mPos.z = data_ov000_020c4ed8[mDepthIndex];
+        mCollider.mDepthFilter = gDepthFilterByIndex[mDepthIndex];
+        mPos.z = gDepthPosZByIndex[mDepthIndex];
         mTravelledDistanceX = 0;
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (mCurrentFuncStep != -1) {
@@ -158,8 +158,8 @@ BOOL NetNokonoko::AdvanceMoveAlongYUntilNoFlaggedTile(s32 a) {
             mNetNokonokoNsbmdAndNsbca.StartAnimation(0, 0, 0x1200, 0);
             mVelocity.y = gNetNokonokoVelocityByFacing[mFacing];
         }
-        mCollider.mDepthFilter = data_ov000_020c4ec0[mDepthIndex];
-        mPos.z = data_ov000_020c4ed8[mDepthIndex];
+        mCollider.mDepthFilter = gDepthFilterByIndex[mDepthIndex];
+        mPos.z = gDepthPosZByIndex[mDepthIndex];
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (mCurrentFuncStep != -1) {
         AdvancePosByVelocity();
@@ -192,7 +192,7 @@ BOOL NetNokonoko::AdvanceRotateToOtherDepth(s32 a) {
         mVelocity.x = 0;
         mFacing = mFacing ^ 1;
         mDepthIndex = mDepthIndex ^ 1;
-        mCollider.mDepthFilter = data_ov000_020c4ec0[mDepthIndex];
+        mCollider.mDepthFilter = gDepthFilterByIndex[mDepthIndex];
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (mCurrentFuncStep != -1) {
         s32 rotationStep = gSignByDirection[mDepthIndex] * gRotateYawPerCallByFacing[mFacing];
@@ -210,7 +210,7 @@ BOOL NetNokonoko::AdvanceRotateToOtherDepth(s32 a) {
         }
         s32 yaw = mRotation.mAngleY;
         if (yaw == 0x4000 || yaw == -0x4000) {
-            mPos.z = data_ov000_020c4ed8[mDepthIndex];
+            mPos.z = gDepthPosZByIndex[mDepthIndex];
         }
         mNetNokonokoNsbmdAndNsbca.mFrameIndexCounter.AdvanceFrame();
     }
@@ -228,7 +228,7 @@ BOOL NetNokonoko::AdvanceFlipFacingAndAnimate(s32 a) {
         mVelocity.x = 0;
         mFacing = mFacing ^ 1;
         mDepthIndex = mDepthIndex ^ 1;
-        mCollider.mDepthFilter = data_ov000_020c4ec0[mDepthIndex];
+        mCollider.mDepthFilter = gDepthFilterByIndex[mDepthIndex];
         mJumpStartY = mPos.y;
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (mCurrentFuncStep != -1) {
@@ -260,7 +260,7 @@ BOOL NetNokonoko::AdvanceJumpRotateYawAndLand(s32 a) {
             mRotation.mAngleY += rotationStep;
             s32 yaw = mRotation.mAngleY;
             if (yaw == 0x4000 || yaw == -0x4000) {
-                mPos.z = data_ov000_020c4ed8[mDepthIndex];
+                mPos.z = gDepthPosZByIndex[mDepthIndex];
             }
         }
         AdvanceVelocityY();

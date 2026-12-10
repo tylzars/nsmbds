@@ -9,7 +9,7 @@
   the other way round; changing one local moves them all (RefreshMoveAnimation).
 - A long head that reads many members into spilled locals, right instructions but other homes or order -> plain
   declarations and statements in another order: drop volatile reads and casts first, then order the declarations and the
-  statements together (ReactiveObject::func_ov000_0209a23c).
+  statements together (ReactiveObject::ResolvePlayerContactRecordOverlap).
 - A function pointer, table or array with the wrong extent (one array that is really two, a bound missing from a
   declaration) moves loads in and out of loops (WorldMap::func_v0).
 - A frame whose push leaves the stack 4 bytes off 8 is padded with `sub sp, sp, #4`.

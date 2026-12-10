@@ -1193,8 +1193,8 @@ void Transient::DrawScatteredParts() {
         partPos.y = part->mPos.y;
         partPos.z = part->mPos.z;
         CallWrapPositionFunc(&partPos, &rotation, 1);
-        AddMainOamEntriesScrolled(data_ov054_0216fa18[variant ^ 1][0][part->mDrawFrameIndex][0], partPos.x, partPos.y,
-                                  part->mDrawBits, 0, 0, 0, 0, 0, 0);
+        AddMainOamEntriesScrolled(gScatteredPartEntryTables[variant ^ 1][0][part->mDrawFrameIndex][0], partPos.x,
+                                  partPos.y, part->mDrawBits, 0, 0, 0, 0, 0, 0);
         part++;
     }
 }

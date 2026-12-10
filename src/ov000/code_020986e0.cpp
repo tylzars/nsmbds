@@ -31,45 +31,47 @@
 #include "ov000/code_020a12dc.h"
 #include "ov000/code_020acd84.h"
 
-extern "C" const u16 data_ov000_020c1f48[2] = {1, 2};
-extern "C" const s16 data_ov000_020c1f44[2] = {0x3000, -12288};
-extern "C" const u16 data_ov000_020c1f4c[2] = {0x10, 0x20};
-extern "C" const u8 data_ov000_020c1f38[4] = {0, 1, 0, 0};
-extern "C" const s16 data_ov000_020c1f3c[2] = {0x4000, -16384};
-extern "C" const s16 data_ov000_020c1f40[2] = {0x2800, -10240};
-extern "C" const s32 data_ov000_020c1f68[2] = {0x5000, -20480};
-extern "C" const s32 data_ov000_020c1f70[2] = {0x2000, -8192};
-extern "C" const s32 data_ov000_020c1f58[2] = {0x80000, -1048576};
-extern "C" const s8 data_ov000_020c1f50[8] = {0xa, 0xb, 0xc, 0xd, 0xe, 0, 0, 0};
-extern "C" const s32 data_ov000_020c1f60[2] = {0x600, -1536};
+extern "C" const u16 gPlayerContactBitBySlot[2] = {1, 2};
+extern "C" const s16 gSlideVelocityXHighByFacing[2] = {0x3000, -12288};
+extern "C" const u16 gSecondContactBitBySlot[2] = {0x10, 0x20};
+extern "C" const u8 gFlipDepthFilterByIndex[4] = {0, 1, 0, 0};
+extern "C" const s16 gStrikerSlideVelocityXByFacing[2] = {0x4000, -16384};
+extern "C" const s16 gSlideVelocityXLowByFacing[2] = {0x2800, -10240};
+extern "C" const s32 gDefeatedFlightVelocityXByFacing[2] = {0x5000, -20480};
+extern "C" const s32 gStrikeCompareOffsetXByFacing[2] = {0x2000, -8192};
+extern "C" const s32 gFlipDepthPosZByIndex[2] = {0x80000, -1048576};
+extern "C" const s8 gOffsetTransientIds[8] = {0xa, 0xb, 0xc, 0xd, 0xe, 0, 0, 0};
+extern "C" const s32 gLimitedSlideEndVelocityXByFacing[2] = {0x600, -1536};
 extern "C" const s8 gStompChainTransientIds[12] = {3, 4, 5, 6, 7, 8, 8, 8, 8, 9, 0, 0};
-extern "C" const s32 data_ov000_020c1f9c[3] = {0, 0x100, 0x2000};
-extern "C" const s8 data_ov000_020c1f84[12] = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0, 0};
-extern "C" const s8 data_ov000_020c1f90[12] = {4, 4, 5, 6, 7, 8, 8, 8, 8, 8, 0, 0};
+extern "C" const s32 gThrowSpeedByKind[3] = {0, 0x100, 0x2000};
+extern "C" const s8 gScoreTransientIdsUnlessTwoSlots[12] = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0, 0};
+extern "C" const s8 gScoreTransientIds[12] = {4, 4, 5, 6, 7, 8, 8, 8, 8, 8, 0, 0};
 extern "C" const TileBoundsRecord data_ov000_020c1fa8 = {0x300001, -12288, 0x2000, {0}};
-extern "C" const u16 data_ov000_020c1fc8[8] = {6, 1, 2, 5, 5, 0, 0, 0};
-extern "C" const u8 data_ov000_020c1fb8[16] = {0,    0x10, 0x20, 0x20, 0x10, 0x20, 0x30, 0x30,
-                                               0x20, 0x30, 0x30, 0x30, 0x30, 0x30, 0x30, 0x30};
-extern "C" const s32 data_ov000_020c1fd8[6] = {0x18000, 0x28000, 0x28000, 0x78000, 0x12000, 0x28000};
-extern "C" const u8 data_ov000_020c1ff0[32] = {0x60, 0x60, 0x60, 0x60, 0x60, 0x60, 0x60, 0x60, 0x60, 0x60, 0x60,
-                                               0x60, 0x60, 0x60, 0x60, 0x60, 0x60, 0x60, 0x60, 0x60, 0x60, 0x60,
-                                               0x60, 0x60, 0x60, 0x60, 0x60, 0x60, 0x60, 0x60, 0x60, 0x60};
-extern "C" const u16 data_ov000_020c2010[16] = {0x39, 0x3a, 0x3b, 0x3c, 0x3d, 0x3e, 0x3f, 0x40,
-                                                0x41, 0x42, 0x43, 0x44, 0x45, 0x46, 0x47, 0x48};
-extern "C" const u16 data_ov000_020c2030[16] = {0x39, 0x3a, 0x3b, 0x3c, 0x3d, 0x3e, 0x3f, 0x40,
-                                                0x41, 0x42, 0x43, 0x44, 0x45, 0x46, 0x47, 0x48};
+extern "C" const u16 gBreakVariantsKind2[8] = {6, 1, 2, 5, 5, 0, 0, 0};
+extern "C" const u8 gStateDrawFlags[16] = {0,    0x10, 0x20, 0x20, 0x10, 0x20, 0x30, 0x30,
+                                           0x20, 0x30, 0x30, 0x30, 0x30, 0x30, 0x30, 0x30};
+extern "C" const s32 gScoreOffsetYByRequestedPower[6] = {0x18000, 0x28000, 0x28000, 0x78000, 0x12000, 0x28000};
+extern "C" const u8 gInitFogTable[32] = {0x60, 0x60, 0x60, 0x60, 0x60, 0x60, 0x60, 0x60, 0x60, 0x60, 0x60,
+                                         0x60, 0x60, 0x60, 0x60, 0x60, 0x60, 0x60, 0x60, 0x60, 0x60, 0x60,
+                                         0x60, 0x60, 0x60, 0x60, 0x60, 0x60, 0x60, 0x60, 0x60, 0x60};
+extern "C" const u16 gStrikeTileValuesKind1[16] = {0x39, 0x3a, 0x3b, 0x3c, 0x3d, 0x3e, 0x3f, 0x40,
+                                                   0x41, 0x42, 0x43, 0x44, 0x45, 0x46, 0x47, 0x48};
+extern "C" const u16 gBreakTileValuesKind2[16] = {0x39, 0x3a, 0x3b, 0x3c, 0x3d, 0x3e, 0x3f, 0x40,
+                                                  0x41, 0x42, 0x43, 0x44, 0x45, 0x46, 0x47, 0x48};
 extern "C" const s32 gStompChainScores[10] = {0x320, 0x3e8, 0x7d0, 0xfa0, 0x1f40, 0, 0, 0, 0, 0xa};
-extern "C" const s32 data_ov000_020c2078[10] = {0x64, 0xc8, 0x190, 0x320, 0x3e8, 0x7d0, 0xfa0, 0x1f40, 0, 0xa};
-extern "C" const s32 data_ov000_020c20a0[2][5] = {{0x2000, 0x7000, 0xa000, 0xe000, 0x4000},
-                                                  {0x8000, 0x7000, 0xa000, 0xe000, 0x4000}};
-extern "C" const s32 data_ov000_020c20c8[10] = {0x3e8, 0x3e8, 0x7d0, 0xfa0, 0x1f40, 0, 0, 0, 0, 0};
-extern "C" const s32 data_ov000_020c20f0[16] = {0xf, 0, 1, 7, 2, 4, 0xa, 0x1f, 0xf, 0xf, 0xf, 0xf, 0xf, 0xf, 0xf, 0xf};
-extern "C" const s32 data_ov000_020c2130[16] = {2, 0, 1, 7, 9, 0x19, 0xb, 5, 0xf, 0xf, 0xf, 0xf, 0xf, 0xf, 0xf, 0xf};
-extern "C" const u16 data_ov000_020c2170[56] = {
+extern "C" const s32 gScoresAtPositionUnlessTwoSlots[10] = {0x64,  0xc8,  0x190,  0x320, 0x3e8,
+                                                            0x7d0, 0xfa0, 0x1f40, 0,     0xa};
+extern "C" const s32 gStompReachLimits[2][5] = {{0x2000, 0x7000, 0xa000, 0xe000, 0x4000},
+                                                {0x8000, 0x7000, 0xa000, 0xe000, 0x4000}};
+extern "C" const s32 gScoresAtPosition[10] = {0x3e8, 0x3e8, 0x7d0, 0xfa0, 0x1f40, 0, 0, 0, 0, 0};
+extern "C" const s32 gStrikeObjectCodesKind1[16] = {0xf, 0,   1,   7,   2,   4,   0xa, 0x1f,
+                                                    0xf, 0xf, 0xf, 0xf, 0xf, 0xf, 0xf, 0xf};
+extern "C" const s32 gContentObjectCodes[16] = {2, 0, 1, 7, 9, 0x19, 0xb, 5, 0xf, 0xf, 0xf, 0xf, 0xf, 0xf, 0xf, 0xf};
+extern "C" const u16 gStrikeTileValuesKind0[56] = {
     1,    2,    3,    4,    5,    6,    7,    8,    9,    9,    0xb,  0xc,  0xd,  0xe,  0xf,  0x10, 0x11, 0x12, 0x13,
     0x14, 0x15, 0x16, 0x17, 0x18, 0x19, 0x19, 0x1b, 0x1c, 0x1d, 0x1e, 0x1f, 0x20, 0x21, 0x22, 0x23, 0x24, 0x25, 0x26,
     0x27, 0x28, 0x29, 0x29, 0x2b, 0x2c, 0x2d, 0x2e, 0x2f, 0x30, 0x31, 0x32, 0x33, 0x34, 0x35, 0x36, 0x37, 0x38};
-extern "C" const s32 data_ov000_020c21e0[54] = {
+extern "C" const s32 gStrikeObjectCodesKind0[54] = {
     0,   1,   0x1b, 7,   0xd, 0x19, 0x1a, 2,   0xa, 0x15, 0x18, 0x11, 0x1e, 5,   0xf, 0xf, 0,   0x1d,
     0xf, 0xf, 0xf,  0xf, 0xf, 0xf,  0xf,  0xf, 0xf, 0xf,  0xf,  0xf,  0xf,  0xf, 0xf, 0xf, 0xf, 0xf,
     0xf, 0xf, 0xf,  0xf, 0xf, 0xf,  0xf,  0xf, 0xf, 0xf,  0xf,  0xf,  0,    1,   7,   2,   0xa, 0x18};
@@ -401,13 +403,13 @@ extern "C" const u16 gProcessKindsByKindIndex[326] = {PROCESS_KIND_SLOT_PLAYER,
                                                       0x12c};
 extern "C" s8 gSignByDirection[4] = {1, -1, 0, 0};
 extern "C" s16 gFacingAngleY[2] = {0x2000, -8192};
-extern "C" s16 data_ov000_020c4ecc[2] = {0xc00, -3072};
-extern "C" u8 data_ov000_020c4ec0[4] = {0, 1, 0, 0};
+extern "C" s16 gRotateYawPerCallHighByFacing[2] = {0xc00, -3072};
+extern "C" u8 gDepthFilterByIndex[4] = {0, 1, 0, 0};
 extern "C" s16 gRotateYawPerCallByFacing[2] = {0x400, -1024};
 extern "C" s16 gSideVelocityX[2] = {0x1000, -4096};
-extern "C" s32 data_ov000_020c4ed8[2] = {0x80000, -1048576};
-extern "C" u16 data_ov000_020c4ee0[14] = {0x64,  0x62,  0xc6,  0xc7,  0xc3,  0xc4,  0xda,
-                                          0x114, 0x118, 0x125, 0x126, 0x131, 0x132, 0xffff};
+extern "C" s32 gDepthPosZByIndex[2] = {0x80000, -1048576};
+extern "C" u16 gEntryKindsSkippingRectTest[14] = {0x64,  0x62,  0xc6,  0xc7,  0xc3,  0xc4,  0xda,
+                                                  0x114, 0x118, 0x125, 0x126, 0x131, 0x132, 0xffff};
 extern "C" u16 data_ov000_020c5010[326] = {
     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,
     0,     0,     0,     0,     0,     0x30f, 0,     0x101, 0x101, 0x101, 0x101, 0x104, 0x104, 0x901, 0x80f, 0x400,
@@ -762,8 +764,8 @@ u8 gPostStompTimer;
 u8 gNextTargetOffsetIndex;
 u8 data_ov000_020ca294;
 u8 gSmallShotCount;
-u8 data_ov000_020ca288;
-u8 data_ov000_020ca28c;
+u8 gIsEntryObjectsSkipped;
+u8 gIsExecuteHoldActive;
 u8 gNudgeKindBits;
 u16 data_ov000_020ca2a8;
 Unk0209bf10D gCreationFlagHandles;
@@ -838,7 +840,7 @@ void ReactiveObject::FlipFacingAndRestoreContactHandler() {
     mCollider.mParams.mContactCallback = (ColliderContactFn) ResolveEnemyOrPlayerContact;
 }
 
-void ReactiveObject::func_ov000_020a020c() {
+void ReactiveObject::EnterState4AndClearContactHandler() {
     if (mBehaviorState != 0) {
         return;
     }
@@ -846,11 +848,11 @@ void ReactiveObject::func_ov000_020a020c() {
     ClearContactHandler();
 }
 
-void ReactiveObject::func_ov000_020a01b4() {
+void ReactiveObject::EnterNormalStateAndFlipDepthFacing() {
     mBehaviorState = 0;
     mDepthIndex ^= 1;
-    mCollider.mDepthFilter = data_ov000_020c1f38[mDepthIndex];
-    mPos.z = data_ov000_020c1f58[mDepthIndex];
+    mCollider.mDepthFilter = gFlipDepthFilterByIndex[mDepthIndex];
+    mPos.z = gFlipDepthPosZByIndex[mDepthIndex];
     FlipFacingAndRestoreContactHandler();
 }
 
@@ -866,8 +868,8 @@ void ReactiveObject::StartBeingCarried() {
     } else {
         mDepthIndex = 1;
     }
-    mCollider.mDepthFilter = data_ov000_020c4ec0[mDepthIndex];
-    mMainTileContact.mDepthFilter = data_ov000_020c4ec0[mDepthIndex];
+    mCollider.mDepthFilter = gDepthFilterByIndex[mDepthIndex];
+    mMainTileContact.mDepthFilter = gDepthFilterByIndex[mDepthIndex];
     mCollider.mParams.mCategoryMask |= 0x100;
     mCollider.mParams.mSecondCategory = 10;
     mCollider.mParams.mContactCallback = ResolveCarriedContact;
@@ -928,10 +930,10 @@ BOOL ReactiveObject::AdvanceBeingCarriedState() {
             s32 halfOwnerVelocityX = ownerVelocity->x >> 1;
             if (mKindNumber == PROCESS_KIND_BOMBHEI || mKindNumber == PROCESS_KIND_JUMP_STEP) {
                 facing = mFacing;
-                x = data_ov000_020c1f44[facing];
+                x = gSlideVelocityXHighByFacing[facing];
             } else {
                 facing = mFacing;
-                x = data_ov000_020c1f40[facing];
+                x = gSlideVelocityXLowByFacing[facing];
             }
             if (facing == (u8) ((u32) (owner->mVelocity.x & 0x80000000) >> 31)) {
                 x += halfOwnerVelocityX;
@@ -968,7 +970,7 @@ BOOL ReactiveObject::AdvanceBeingCarriedState() {
             if (mKindNumber == PROCESS_KIND_BOMBHEI) {
                 x = gSignByDirection[mFacing] * 0x600;
             } else {
-                x = gSignByDirection[mFacing] * data_ov000_020c1f9c[mThrowKind];
+                x = gSignByDirection[mFacing] * gThrowSpeedByKind[mThrowKind];
             }
             mVelocity.x = x;
             mVelocity.y = 0;
@@ -1155,7 +1157,7 @@ void ReactiveObject::StartSlideFromStriker(ReactiveObject *striker) {
     }
     mFacing = IsLeftOfOther(striker);
     s32 strikerVelocityX = striker->mVelocity.x;
-    s32 slideVelocityX = data_ov000_020c1f40[mFacing];
+    s32 slideVelocityX = gSlideVelocityXLowByFacing[mFacing];
     if (mFacing == (u8) ((u32) (strikerVelocityX & 0x80000000) >> 31)) {
         slideVelocityX += strikerVelocityX >> 1;
     }
@@ -1191,7 +1193,7 @@ void ReactiveObject::StartSlide() {
     }
     if (mIsLimitedSlide != 0) {
         mSlideTravel = 0;
-        mVelocity.x = data_ov000_020c1f44[mFacing];
+        mVelocity.x = gSlideVelocityXHighByFacing[mFacing];
         mSlotContactBlockRemaining[mOwnerSlot] = 5;
     } else {
         mSlotContactBlockRemaining[mOwnerSlot] = 16;
@@ -1208,7 +1210,7 @@ void ReactiveObject::StartSlide() {
 
 void ReactiveObject::StopSlide() {
     if (mIsLimitedSlide != 0) {
-        mVelocity.x = data_ov000_020c1f60[mFacing];
+        mVelocity.x = gLimitedSlideEndVelocityXByFacing[mFacing];
     } else {
         mChainCount = 0;
     }
@@ -1401,7 +1403,7 @@ BOOL ReactiveObject::func_ov000_0209ec28(s32 a, s32 b, s32 c, u8 d, u8 e) {
     } else if (e == 0) {
         return result;
     } else if (((SlotPlayer *) this)->mPower == 0 && c == 2) {
-        if (a < b + data_ov000_020c1f70[mFacing]) {
+        if (a < b + gStrikeCompareOffsetXByFacing[mFacing]) {
             result = TRUE;
         }
     } else if (a < b) {
@@ -1448,8 +1450,8 @@ BOOL ResolveTileStrike(u32 posX, s32 posY, u32 c, s32 d, u8 e, u8 f, s8 slot, u8
     slotObjectPos = &slotObject->mPos;
     r = slotObject->func_ov000_0209ec28(i + 0x8000, slotObjectPos->x, e, h, 0);
     if (d == 1) {
-        n = data_ov000_020c2010[c & 0x3f];
-        c = data_ov000_020c20f0[c & 0x3f];
+        n = gStrikeTileValuesKind1[c & 0x3f];
+        c = gStrikeObjectCodesKind1[c & 0x3f];
         if ((c == 15 || c == 31) && f == 0) {
             gTileMapView->WriteTileValueFromTable(posX >> 12, -(posY >> 12), 0, 0x39);
             if (c == 15) {
@@ -1480,13 +1482,13 @@ BOOL ResolveTileStrike(u32 posX, s32 posY, u32 c, s32 d, u8 e, u8 f, s8 slot, u8
             case 17:
                 k2 = 0x100;
                 c &= 0x3f;
-                n = data_ov000_020c2170[c];
-                c = data_ov000_020c21e0[c];
+                n = gStrikeTileValuesKind0[c];
+                c = gStrikeObjectCodesKind0[c];
                 r = slotObject->func_ov000_0209ec28((s32) i + 0x8000, slotObjectPos->x, e, h, 1);
                 break;
             default:
-                n = data_ov000_020c2170[c & 0x3f];
-                c = data_ov000_020c21e0[c & 0x3f];
+                n = gStrikeTileValuesKind0[c & 0x3f];
+                c = gStrikeObjectCodesKind0[c & 0x3f];
                 if (c == 27) {
                     c = func_ov000_0209e7d0_inline(slotObject) ? 1 : 2;
                 }
@@ -1524,14 +1526,14 @@ BOOL WriteTileAndBreakBlock(u32 posX, s32 posY, u32 c, s32 d, u8 e, s8 f, u8 g) 
     }
     if (d == 1) {
         c &= 0x3f;
-        n = data_ov000_020c2010[c];
+        n = gStrikeTileValuesKind1[c];
     } else if (d == 0) {
-        n = data_ov000_020c2170[c & 0x3f];
+        n = gStrikeTileValuesKind0[c & 0x3f];
         w = 3;
     } else if (d == 2) {
         u32 i = c & 0x3f;
-        n = data_ov000_020c2030[i];
-        w = data_ov000_020c1fc8[i];
+        n = gBreakTileValuesKind2[i];
+        w = gBreakVariantsKind2[i];
         if (i == 4) {
             k = 1;
         }
@@ -1572,7 +1574,7 @@ Unk0209dab8A *ReactiveObject::CreateContentObjectBySlotSide(Vector *position, u3
     s32 deltaX;
     deltaX = slotPositionCopy.x - position->x;
     k = e != 0 && deltaX > 0;
-    u32 t = data_ov000_020c2130[b];
+    u32 t = gContentObjectCodes[b];
     startValues = startValues | t | k << 31 | slot << 16;
     if (f != 0) {
         startValues |= 0x1000;
@@ -1591,7 +1593,7 @@ Unk0209dab8A *ReactiveObject::CreateContentObjectBySlotSide(Vector *position, u3
 
 Unk0209dab8A *ReactiveObject::CreateContentObjectWithSound(Vector *position, u32 b, u32 slot, u32 startValues, u8 e) {
     Unk0209dab8A *createdObject;
-    u32 t = data_ov000_020c2130[b];
+    u32 t = gContentObjectCodes[b];
     startValues = startValues | t | (e << 31) | (slot << 16) | 0x1000;
     createdObject =
         (Unk0209dab8A *) CreateWithStartValues(PROCESS_KIND_CONTENT_OBJECT, startValues, position, NULL, NULL, NULL);
@@ -1632,7 +1634,7 @@ void ReactiveObject::AddTransientAtOffsetToPool(s32 offsetX, s32 offsetY, u32 c)
     transientPos.z = 0;
     transientPos.x = offsetX + mPos.x;
     transientPos.y = offsetY + mPos.y;
-    AddTransientForSlotToPool(data_ov000_020c1f50[c], &transientPos, -1);
+    AddTransientForSlotToPool(gOffsetTransientIds[c], &transientPos, -1);
 }
 
 static inline BOOL func_0209e13c_inline(void) {
@@ -1760,7 +1762,7 @@ s32 ReactiveObject::TryPassExecuteGate() {
     u32 b;
     u32 e;
 
-    if (!ColliderObject::TryPassExecuteGate() || ((data_ov000_020ca28c | mUnk_3ef) && mIsExecuteHoldSkipped == 0)) {
+    if (!ColliderObject::TryPassExecuteGate() || ((gIsExecuteHoldActive | mUnk_3ef) && mIsExecuteHoldSkipped == 0)) {
         return FALSE;
     }
     topContact = mMainTileContact.mContactFlags & TILE_CONTACT_TOP_MASK;
@@ -2079,7 +2081,7 @@ void ReactiveObject::func_v47() {
         emitterPos.z = 0x200000;
         CreateEmitterAt(0x86, &emitterPos);
     }
-    StartDefeatedFlightWithSound(data_ov000_020c1f68[mFacing], 0x4000, 0);
+    StartDefeatedFlightWithSound(gDefeatedFlightVelocityXByFacing[mFacing], 0x4000, 0);
 }
 
 BOOL ReactiveObject::TryRequestSpinJumpContact(ReactiveObject *other) {
@@ -2394,7 +2396,7 @@ void InitFogAndClearTables(void) {
     u8 i;
 
     reg_G3X_FOG_COLOR = 0x1f001f;
-    G3X_SetFogTable(data_ov000_020c1ff0);
+    G3X_SetFogTable(gInitFogTable);
     G3X_SetFog(1, 0, 6, 0);
     MIi_CpuClearFast(0, gEntryFlagTable, 0x100);
     MIi_CpuClearFast(0, gEntryTimerTable, 0x100);
@@ -2424,7 +2426,7 @@ void InitFogAndClearTables(void) {
     gPostStompTimer = k;
     data_ov000_020ca2b8 = k;
     data_ov000_020ca2b0 = k;
-    data_ov000_020ca288 = k;
+    gIsEntryObjectsSkipped = k;
     data_ov000_020ca29c = k;
     data_ov000_020ca298 = -1;
     if (gCourseSetupFlags & 1) {
@@ -2858,7 +2860,7 @@ void CreateEntryObjectsForSlotView(s32 slot) {
 void AdvanceEntryObjects(void) {
     u32 setupFlags;
 
-    if (data_ov000_020ca288 != 0) {
+    if (gIsEntryObjectsSkipped != 0) {
         return;
     }
     setupFlags = gCourseSetupFlags;
@@ -2951,7 +2953,7 @@ void CreateEntryObjectsByRectId(s32 slot) {
         return;
     }
     do {
-        u16 *kindList = data_ov000_020c4ee0;
+        u16 *kindList = gEntryKindsSkippingRectTest;
         if (!(*flagCursor & 1)) {
             kindRow = &gKindIndexRows[entryCursor->mUnk_00];
             hitCount = 0;
@@ -3235,9 +3237,9 @@ void AddScoreAtPositionUnlessTwoSlots(Vector *position, u32 scoreIndex, s32 slot
     if (slot == -1) {
         return;
     }
-    AddTransientForSlotToPool(data_ov000_020c1f84[scoreIndex], position, slot);
+    AddTransientForSlotToPool(gScoreTransientIdsUnlessTwoSlots[scoreIndex], position, slot);
     if (scoreIndex != 8) {
-        AddScore(slot, data_ov000_020c2078[scoreIndex]);
+        AddScore(slot, gScoresAtPositionUnlessTwoSlots[scoreIndex]);
     } else {
         StartSoundId(SE_SYS_ONE_UP, position);
         AddLifeToSlot(slot);
@@ -3262,7 +3264,7 @@ void AddScoreAboveSlotPlayer(s32 scoreIndex, s32 slot) {
 
     slotPlayer = GetObjectBySlot(slot);
     Vector s = func_ov011_0212bbdc(slotPlayer);
-    s32 offsetY = data_ov000_020c1fd8[slotPlayer->mRequestedPower];
+    s32 offsetY = gScoreOffsetYByRequestedPower[slotPlayer->mRequestedPower];
     s32 scoreY = offsetY + slotPlayer->mPos.y;
     Vector scorePos;
     scorePos.x = s.x;
@@ -3280,9 +3282,9 @@ void AddScoreAtPosition(Vector *position, u32 scoreIndex, s32 slot) {
     if (slot == -1) {
         return;
     }
-    AddTransientForSlotToPool(data_ov000_020c1f90[scoreIndex], position, slot);
+    AddTransientForSlotToPool(gScoreTransientIds[scoreIndex], position, slot);
     if (scoreIndex < 5) {
-        AddScore(slot, data_ov000_020c20c8[scoreIndex]);
+        AddScore(slot, gScoresAtPosition[scoreIndex]);
     } else {
         StartSoundId(SE_SYS_ONE_UP, position);
         AddLifeToSlot(slot);
@@ -3428,14 +3430,14 @@ BOOL ReactiveObject::IsWithinStompReach(Collider *collider, SlotPlayer *player, 
         reachRow = 1;
     }
     if (contactOffset < 0) {
-        if ((-contactOffset << 1) < data_ov000_020c20a0[reachRow][mStompReachIndex]) {
+        if ((-contactOffset << 1) < gStompReachLimits[reachRow][mStompReachIndex]) {
             return TRUE;
         }
     }
     return FALSE;
 }
 
-u32 ReactiveObject::func_ov000_0209a23c(s32 a, u32 b, s32 slot) {
+u32 ReactiveObject::ResolvePlayerContactRecordOverlap(s32 a, u32 b, s32 slot) {
     ReactiveObject *other;
     u8 yHit = 0;
     u8 xHit = 0;
@@ -3601,14 +3603,14 @@ void RecordPlayerContact(Collider *ownCollider, Collider *otherCollider) {
         ownObject->mPlayerContactRecords[i].mObject = otherObject;
         ownObject->mPlayerContactRecords[i].mOffsetX = ownCollider->mHalfOverlapColumns[0];
         ownObject->mPlayerContactRecords[i].mOffsetY = ownCollider->mHalfOverlapRows[0];
-        ownObject->mSlotContactBlockRemaining[2] |= data_ov000_020c1f48[i];
+        ownObject->mSlotContactBlockRemaining[2] |= gPlayerContactBitBySlot[i];
     } else {
         ownObject->mSecondContactRecords[i].mObject = otherObject;
         ownObject->mSecondContactRecords[i].mOffsetX = ownCollider->mHalfOverlapColumns[1];
         ownObject->mSecondContactRecords[i].mOffsetY = ownCollider->mHalfOverlapRows[1];
         ownObject->mSecondContactRecords[i].mSecondCategoryBits =
             ownCollider->mContactSecondCategoryBits & COLLIDER_NONZERO_SECOND_CATEGORY_BITS;
-        ownObject->mSlotContactBlockRemaining[2] |= data_ov000_020c1f4c[i];
+        ownObject->mSlotContactBlockRemaining[2] |= gSecondContactBitBySlot[i];
     }
 }
 
@@ -3752,7 +3754,7 @@ void ResolveSlideOrThrownContact(Collider *ownCollider, Collider *otherCollider)
             ownObject->mUnk_3df = 1;
             p0 = (PlaneVector *) &ownObject->mTargetVelocity;
             d = (PlaneVector *) (&ownObject->mVelocity);
-            c = *((volatile s16 *) (&data_ov000_020c1f44[t]));
+            c = *((volatile s16 *) (&gSlideVelocityXHighByFacing[t]));
             p0->mX = c + (otherObject->mVelocity.x >> 1);
             d->mX = p0->mX;
             ownObject->AddScoreAtOffsetUnlessTwoSlots(0, 0, 0x18000, ownObject->mOwnerSlot);
@@ -4379,7 +4381,7 @@ u8 ReactiveObject::ComputeStateDrawFlags(u32 a) {
     } else if (mUnk_3ea != 0) {
         f = 2;
     }
-    u8 result = data_ov000_020c1fb8[i + f];
+    u8 result = gStateDrawFlags[i + f];
     if (mReflectTimer != 0) {
         result += 16;
     }

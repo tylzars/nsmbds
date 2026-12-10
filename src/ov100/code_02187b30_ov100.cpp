@@ -34,7 +34,7 @@ Process *CreateKaitenAmi(void) {
 
 s32 KaitenWaku::TryPassExecuteGate() {
     if (ColliderObject::TryPassExecuteGate() == 0 ||
-        ((data_ov000_020ca28c | mUnk_3ef) != 0 && mIsExecuteHoldSkipped == 0)) {
+        ((gIsExecuteHoldActive | mUnk_3ef) != 0 && mIsExecuteHoldSkipped == 0)) {
         mContactObjectCount = 0;
     }
     return ReactiveObject::TryPassExecuteGate();
@@ -157,7 +157,7 @@ void KaitenWaku::StartFlip() {
                 mCarriedOffsetY[carriedCount] = carriedObject->mPos.y - mPos.y;
                 mCarriedOffsetZ[carriedCount] = carriedObject->mPos.z - mPos.z;
                 mCarriedAngleY[carriedCount] = carriedObject->mRotation.mAngleY;
-                carriedObject->func_ov000_020a020c();
+                carriedObject->EnterState4AndClearContactHandler();
                 carriedCount++;
             }
         }
@@ -241,7 +241,7 @@ void KaitenWaku::EndCarry(s32 angle) {
             ReactiveObject *carriedObject = (ReactiveObject *) FindObjectById(mCarriedObjectIds[carriedIndex]);
             if (carriedObject != NULL) {
                 carriedObject->mRotation.mAngleY = angle + mCarriedAngleY[carriedIndex];
-                carriedObject->func_ov000_020a01b4();
+                carriedObject->EnterNormalStateAndFlipDepthFacing();
             }
         }
     }

@@ -1268,7 +1268,7 @@ s32 Togezo::Release() {
 void Togezo::AdvanceVisualsAfterMove() {
     s32 behaviorState = mBehaviorState;
     if (behaviorState == 7 || behaviorState == 9) {
-        mRotation.mAngleY = mRotation.mAngleY + data_ov000_020c4ecc[mFacing];
+        mRotation.mAngleY = mRotation.mAngleY + gRotateYawPerCallHighByFacing[mFacing];
     }
 }
 
@@ -1361,7 +1361,7 @@ void Togezo::ReactToGroundPoundDive() {
         SetCurrentFunc(func_ov042_0214e308_inline40());
         mUnk_3df = 1;
         StartSlideFromStriker((ReactiveObject *) slotObject);
-        mTargetVelocity.x = data_ov000_020c1f3c[side];
+        mTargetVelocity.x = gStrikerSlideVelocityXByFacing[side];
         mVelocity.x = mTargetVelocity.x;
     } else {
         TryResolveContactAndSetFacing((ReactiveObject *) slotObject);

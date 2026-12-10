@@ -312,7 +312,7 @@ BOOL Bombhei::AdvanceSlideAndHalveAtWalls(s32 handlerArg) {
         mBombheiNsbmdAndNsbca.StartAnimation(2, 0, 0x800, 0);
         mChainCount = 0;
         mSpeedPerCall = 0x100;
-        mVelocity.x = data_ov000_020c1f3c[mFacing];
+        mVelocity.x = gStrikerSlideVelocityXByFacing[mFacing];
         mTargetVelocity.x = 0;
         mRotation.mAngleY = gFacingAngleY[mFacing];
         mSlotContactBlockRemaining[mOwnerSlot] = 10;

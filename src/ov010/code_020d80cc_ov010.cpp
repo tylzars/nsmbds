@@ -706,7 +706,7 @@ s32 Coin::TryInitOnCreate() {
     mPendingReactions = mPendingReactions & ~6;
     mBounds.InitFromRecord(this, &gCoinBoundsRecord, 0x20000, 0, NULL);
     if (mDepthIndex != 0) {
-        mBounds.mDepthFilter = data_ov000_020c4ec0[mDepthIndex];
+        mBounds.mDepthFilter = gDepthFilterByIndex[mDepthIndex];
     } else {
         mBounds.mDepthFilter = 0;
     }

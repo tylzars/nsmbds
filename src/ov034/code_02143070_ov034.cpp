@@ -158,7 +158,7 @@ BOOL Battan::ResolveSlotContacts() {
 void Battan::NudgeUpLight() {}
 
 BOOL Battan::ResolveTiltedContactWithSlot(s32 slot) {
-    u32 resultBits = func_ov000_0209a23c(0, 4, slot);
+    u32 resultBits = ResolvePlayerContactRecordOverlap(0, 4, slot);
     SlotPlayer *slotPlayer = (SlotPlayer *) mPlayerContactRecords[slot].mObject;
     BOOL isInvincible = gInvincibleTimers[slotPlayer->mOwnerSlot] != 0;
     if (isInvincible != 0) {

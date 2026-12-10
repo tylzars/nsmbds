@@ -211,7 +211,7 @@ s32 CourseScene::TryInitOnCreate() {
         ResetCourseFrameCounters();
         mUnk_60 = 8;
     }
-    data_ov000_020ca28c = 0;
+    gIsExecuteHoldActive = 0;
     StartSubBgScrollWrites();
     return 1;
 }

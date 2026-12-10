@@ -768,7 +768,7 @@ BOOL KoopaJr::AdvanceIntro() {
                 data_ov000_020ca880 = data_ov000_020ca880 | 1;
                 gTimeRemainingGateFlags = gTimeRemainingGateFlags | 0x10;
                 mIntroStep = 1;
-                data_ov000_020ca28c = 1;
+                gIsExecuteHoldActive = 1;
             }
         } else if (mIntroStep == 1) {
             if (mModel.mFrameIndexCounter.IsAtEnd() != 0) {
@@ -781,7 +781,7 @@ BOOL KoopaJr::AdvanceIntro() {
                 data_ov000_020ca880 = data_ov000_020ca880 & ~1;
                 gTimeRemainingGateFlags = gTimeRemainingGateFlags & ~0x10;
                 mAttackTimer = 0;
-                data_ov000_020ca28c = 0;
+                gIsExecuteHoldActive = 0;
                 mJumpBeforeRun = 1;
                 Process *edgeMoverObject = FindNextObjectOfKind(PROCESS_KIND_DAMAGING_EDGE_MOVER, 0);
                 if (edgeMoverObject != NULL) {
@@ -1665,7 +1665,7 @@ BOOL KoopaJr::AdvanceUntilPlayerSignal() {
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
         mSkipBoundsClamp = 1;
-        data_ov000_020ca28c = 1;
+        gIsExecuteHoldActive = 1;
         if (mScripted == 0) {
             SlotPlayer *currentSlotObject = GetCurrentSlotObject();
             currentSlotObject->mUnk_778 = currentSlotObject->mUnk_778 | 0x1000000;
@@ -1802,7 +1802,7 @@ BOOL KoopaJr::AdvanceJumpOutOfView() {
         if (IsBoundsOutsideView(&mPos, &bounds, gCurrentSlot) != 0) {
             mVisible = 0;
             SetCurrentFunc(&gKoopaJrEndAfterTimerEntry);
-            data_ov000_020ca28c = 0;
+            gIsExecuteHoldActive = 0;
         }
         mModel.mFrameIndexCounter.AdvanceFrame();
     }

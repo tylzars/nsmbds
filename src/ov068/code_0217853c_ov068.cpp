@@ -133,11 +133,11 @@ s32 Bilikyu::TryInitOnCreate() {
     mViewBoundsSize.mX = 0x30;
     mViewBoundsSize.mY = 0x30;
     mDepthIndex = mCreationParam & 1;
-    mPos.z = data_ov000_020c4ed8[mDepthIndex];
+    mPos.z = gDepthPosZByIndex[mDepthIndex];
     mColliderParams = gBilikyuColliderParams;
     mCollider.SetupCollider(this, &mColliderParams, 0);
     mCollider.AddToColliderList();
-    mCollider.mDepthFilter = data_ov000_020c4ec0[mDepthIndex];
+    mCollider.mDepthFilter = gDepthFilterByIndex[mDepthIndex];
     mCenterOffset.x = 0;
     mCenterOffset.y = 0x8000;
     mCenterOffset.z = 0;

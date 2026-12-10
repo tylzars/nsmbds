@@ -669,7 +669,7 @@ s32 Met::ReactToHazard() {
 void Met::AdvanceVisualsAfterMove() {
     s32 behaviorState = mBehaviorState;
     if (behaviorState == 7 || behaviorState == 9) {
-        mRotation.mAngleY = mRotation.mAngleY + data_ov000_020c4ecc[mFacing];
+        mRotation.mAngleY = mRotation.mAngleY + gRotateYawPerCallHighByFacing[mFacing];
     }
 }
 
@@ -694,7 +694,7 @@ void Met::ReactToGroundPoundDive() {
     SetCurrentFunc(func_ov068_021759a0_inline24(), 0);
     mUnk_3df = 1;
     StartSlideFromStriker((ReactiveObject *) player);
-    mTargetVelocity.x = data_ov000_020c1f3c[isLeftOfPlayer];
+    mTargetVelocity.x = gStrikerSlideVelocityXByFacing[isLeftOfPlayer];
     mVelocity.x = mTargetVelocity.x;
 }
 

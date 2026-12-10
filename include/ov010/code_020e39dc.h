@@ -22,4 +22,4 @@ extern const s32 gScatterPartVelocityXs[4];
 extern const s32 gScatterPartOffsets[8];
 extern const s32 gFirstPartVelocityYRows[4][4];
 extern const s32 *gThrottledPartTables[4];
-extern OamSourceEntry *(*data_ov054_0216fa18[][2])[3];
+extern OamSourceEntry *(*gScatteredPartEntryTables[][2])[3];

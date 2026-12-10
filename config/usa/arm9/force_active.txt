@@ -15,7 +15,7 @@ data_ov054_0216e504
 data_ov054_0216e5c4
 data_ov054_0216e674
 gDecimalDigitEntryLists
-data_ov054_0216fa18
+gScatteredPartEntryTables
 data_ov054_0216fbb0
 data_ov054_0216fbd0
 data_ov054_0216fc10

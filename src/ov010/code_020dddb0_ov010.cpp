@@ -1121,7 +1121,7 @@ void KoopaTroopa::ReactToGroundPoundDive() {
         SetCurrentFunc(func_ov010_021261ac_inline());
         mUnk_3df = 1;
         StartSlideFromStriker((ReactiveObject *) object);
-        mTargetVelocity.x = data_ov000_020c1f3c[side];
+        mTargetVelocity.x = gStrikerSlideVelocityXByFacing[side];
         mVelocity.x = mTargetVelocity.x;
     }
 }

@@ -163,7 +163,7 @@ BOOL UnkStruct_02146734::AdvanceUntilPlayerNear() {
                     mScrollLimitX = zoneRectBuffer[4];
                 }
                 SetCurrentFunc(&gDemoFallFuncEntry);
-                data_ov000_020ca288 = 1;
+                gIsEntryObjectsSkipped = 1;
             }
         }
         mModel.mFrameIndexCounter.AdvanceFrame();

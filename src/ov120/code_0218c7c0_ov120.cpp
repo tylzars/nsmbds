@@ -482,8 +482,8 @@ void ITestKui::InitColliders() {
             mUnk_538.mSecondEdgeEndOffset = -0x1000;
             break;
     }
-    mUnk_488.mDepthFilter = data_ov000_020c4ec0[(mCreationParam >> 31) & 1];
-    mUnk_538.mDepthFilter = data_ov000_020c4ec0[(mCreationParam >> 31) & 1];
+    mUnk_488.mDepthFilter = gDepthFilterByIndex[(mCreationParam >> 31) & 1];
+    mUnk_538.mDepthFilter = gDepthFilterByIndex[(mCreationParam >> 31) & 1];
     mUnk_488.AddToColliderList();
     mUnk_538.AddToColliderList();
 }

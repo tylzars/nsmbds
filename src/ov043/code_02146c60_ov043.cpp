@@ -162,7 +162,7 @@ BOOL UnkStruct_02148b1c::AdvanceTiltBonesUntilPlayerNear(s32 a) {
                 } else {
                     ((Unk02146c60A *) FindNextObjectOfKind(PROCESS_KIND_PEACH_AND_SIGN, NULL))->mUnk_568 = 1;
                     SetCurrentFunc(&UnkStruct_02148b1c::AdvanceAnimationBeforeFlyBones, 0);
-                    data_ov000_020ca288 = 1;
+                    gIsEntryObjectsSkipped = 1;
                 }
             }
         } else if (mStep != 0) {
