@@ -52,7 +52,7 @@ static inline void func_ov129_0210a1ac_inline1(s32 a, s32 b, s32 c) {
 
 ScoreToken::ScoreToken() {}
 
-Process *func_ov129_0210d474() {
+Process *CreateMultiMissileScene() {
     return new MultiMissileScene();
 }
 
@@ -1198,7 +1198,7 @@ Supply *gSupplies;
 const s32 *gTeamRow;
 s32 gPlayerCount;
 const s32 gTeamRowsFourPlayers[3][4] = {0, 1, 2, 3, 0, 2, 1, 3, 0, 1, 3, 2};
-KindTableRecord data_ov129_0211b6e8 = {{func_ov129_0210d474, 0x17e, 0x17e}, 1, 9, data_ov129_0211b6b4};
+KindTableRecord data_ov129_0211b6e8 = {{CreateMultiMissileScene, 0x17e, 0x17e}, 1, 9, data_ov129_0211b6b4};
 static s32 data_ov129_unused_06[2] = {1, 1}; // no code reads it; the link drops it
 static s32 data_ov129_unused_01[2] = {1, 1}; // no code reads it; the link drops it
 static s32 data_ov129_unused_11[2] = {1, 1}; // no code reads it; the link drops it

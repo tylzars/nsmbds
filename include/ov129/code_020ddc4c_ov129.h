@@ -100,5 +100,5 @@ extern FrameSequenceTable data_ov129_02120d10;
 extern void *gNextPlayerBoxEntries[];
 extern void *gTakenCountEntries[];
 extern void *gCenterImageEntries[];
-Process *func_ov129_020deec4(void);
+Process *CreateMultiDropBinScene(void);
 Process *CreateMultiRingPieceScene(void);

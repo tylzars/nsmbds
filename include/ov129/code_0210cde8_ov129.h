@@ -147,4 +147,4 @@ extern const s32 gTeamRowTwoPlayers[];
 extern void *data_ov129_0212149c[];
 extern void *data_ov129_0211d69c[];
 
-Process *func_ov129_0210d474();
+Process *CreateMultiMissileScene();

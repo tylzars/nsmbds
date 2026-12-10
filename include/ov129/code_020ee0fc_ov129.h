@@ -91,4 +91,4 @@ public:
     /* 35ee */ s16 mDealProgress;
 };
 
-Process *func_ov129_020ee638(void);
+Process *CreateMultiRisingTargetScene(void);

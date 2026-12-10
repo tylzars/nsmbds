@@ -27,7 +27,7 @@
 
 RiseSwayMarker::RiseSwayMarker() {}
 
-Process *func_ov129_020e5550(void) {
+Process *CreateMultiLivesScene(void) {
     return new MultiLivesScene();
 }
 
@@ -163,7 +163,7 @@ void MultiLivesScene::AddGravityToCharactersAndScroll() {
 }
 
 s32 data_ov129_02119f20[4] = {0x13, 0x1c, 0x2a, 0x2f};
-KindTableRecord data_ov129_02119f30 = {{func_ov129_020e5550, 0x167, 0x167}, 1, 0xc, data_ov129_02119f20};
+KindTableRecord data_ov129_02119f30 = {{CreateMultiLivesScene, 0x167, 0x167}, 1, 0xc, data_ov129_02119f20};
 
 void MultiLivesScene::ResetScrollAndTimers() {
     mTimer = 120;

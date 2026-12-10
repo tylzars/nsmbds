@@ -132,5 +132,5 @@ public:
     /* 2a32 */ u8 pad_2a32[0x2];
 };
 
-Process *func_ov129_020e5550(void);
+Process *CreateMultiLivesScene(void);
 void RemoveLifeAndStartMarkerOfCharacter(MultiCharacter *character);

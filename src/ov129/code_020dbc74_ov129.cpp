@@ -42,9 +42,9 @@ const s32 gMultiFallRowExtent[6] = {0x10, 0x10, 0x10, 0x18, 0x18, 0x18};
 const s32 gMultiSeekRowY[6] = {-0xa8, -0x6c, -0x30, 0x30, 0x70, 0xb0};
 const s32 gMultiSeekRowExtent[6] = {0x10, 0x10, 0x10, 0x18, 0x18, 0x18};
 const s32 gPlayerColumnStartSpacingXByCount[10] = {0, 0, 0x80, 0x80, 0x50, 0x60, 0x30, 0x50, 0x20, 0x40};
-KindTableRecord data_ov129_02119ba0 = {{func_ov129_020deec4, 0x16d, 0x16d}, 1, 0xb, data_ov129_02119b38};
+KindTableRecord data_ov129_02119ba0 = {{CreateMultiDropBinScene, 0x16d, 0x16d}, 1, 0xb, data_ov129_02119b38};
 
-Process *func_ov129_020deec4(void) {
+Process *CreateMultiDropBinScene(void) {
     return new MultiDropBinScene();
 }
 
