@@ -27,21 +27,21 @@ s32 WRift::TryCreateModelsOrLocateTexture() {
     return mModels[1].InitModelRenderObject(FindSlotFileData(FILE_ENEMY_W_RIFT_NSBMD), 0, 0) != 0;
 }
 
-BOOL WRift::SetCurrentFunc(Unk021487fcFn newFunc, s32 b) {
+BOOL WRift::SetCurrentFunc(Unk021487fcFn newFunc, s32 funcArgument) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
             mCurrentFuncStep = -1;
-            (this->*mCurrentFunc)(b);
+            (this->*mCurrentFunc)(funcArgument);
         }
         mCurrentFunc = newFunc;
         mCurrentFuncStep = 0;
-        (this->*mCurrentFunc)(b);
+        (this->*mCurrentFunc)(funcArgument);
     }
     return TRUE;
 }
 
-void WRift::AdvanceCurrentFunc(s32 a) {
-    (this->*mCurrentFunc)(a);
+void WRift::AdvanceCurrentFunc(s32 funcArgument) {
+    (this->*mCurrentFunc)(funcArgument);
 }
 
 s32 WRift::ComputeRestoringAcceleration() {
@@ -56,32 +56,32 @@ s32 WRift::ComputeRestoringAcceleration() {
 
 void WRift::UpdateAccelerationsFromRiders() {
     LineAttachment *attachment = mLine.mFirstRider;
-    s32 v2 = 0;
-    s32 v3 = 0;
+    s32 offsetAccelerationDelta = 0;
+    s32 angleAccelerationDelta = 0;
     while (attachment != NULL) {
         ReactiveObject *owner = attachment->mOwner;
         if (owner->mGroup == 1) {
-            s32 v5 = mPos.x - owner->mPos.x >> 12;
-            v3 = v3 + (192 * v5 >> 8);
-            v2 = v2 - 0x155;
+            s32 horizontalDelta = mPos.x - owner->mPos.x >> 12;
+            angleAccelerationDelta = angleAccelerationDelta + (192 * horizontalDelta >> 8);
+            offsetAccelerationDelta = offsetAccelerationDelta - 0x155;
         }
         attachment = attachment->mNextObject;
     }
 
-    s32 acceleration = mAngleAcceleration + v3;
+    s32 acceleration = mAngleAcceleration + angleAccelerationDelta;
     if (acceleration < -64) {
         acceleration = -64;
     } else if (acceleration > 64) {
         acceleration = 64;
     }
     mAngleAcceleration = acceleration;
-    s32 v7 = mOffsetAccelerationY + v2;
-    if (v7 < -0x2000) {
-        v7 = -0x2000;
-    } else if (v7 > 0x2000) {
-        v7 = 0x2000;
+    s32 newOffsetAcceleration = mOffsetAccelerationY + offsetAccelerationDelta;
+    if (newOffsetAcceleration < -0x2000) {
+        newOffsetAcceleration = -0x2000;
+    } else if (newOffsetAcceleration > 0x2000) {
+        newOffsetAcceleration = 0x2000;
     }
-    mOffsetAccelerationY = v7;
+    mOffsetAccelerationY = newOffsetAcceleration;
 }
 
 void WRift::DecayAngleSpeedAndTiltTowardZero() {
@@ -201,7 +201,7 @@ s32 WRift::TryInitOnCreate() {
     mAngleAcceleration = ComputeRestoringAcceleration();
     mCurrentFunc = 0;
     SetCurrentFunc(&WRift::AdvanceTiltState, 0);
-    mLine.SetupFromArgs(this, 0, 0, 0, 0x64000, -0x64000, 0, 0, 0);
+    mLine.SetupFromArgs(this, 0, 0, 0, 0x64000, -0x64000, 0, 0, NULL);
     mLine.AddToList();
     return 1;
 }
@@ -216,16 +216,16 @@ BOOL WRift::AdvanceNormalState() {
 
 s32 WRift::DrawObject() {
     {
-        Vector v1(mPos);
-        v1.z = v1.z + 0x1000;
-        WriteTranslationMatrix(&gScratchMatrix, v1.x, v1.y, v1.z);
+        Vector modelOnePosition(mPos);
+        modelOnePosition.z = modelOnePosition.z + 0x1000;
+        WriteTranslationMatrix(&gScratchMatrix, modelOnePosition.x, modelOnePosition.y, modelOnePosition.z);
         ConcatRotationMatrixZ(&gScratchMatrix, mRotation.mAngleZ);
         mModels[1].mDrawMatrix = gScratchMatrix;
         mModels[1].DrawWithScale(&mScale);
     }
-    Vector v2(mPos);
-    v2.y = v2.y - 0x4000;
-    WriteTranslationMatrix(&gScratchMatrix, v2.x, v2.y, v2.z);
+    Vector modelZeroPosition(mPos);
+    modelZeroPosition.y = modelZeroPosition.y - 0x4000;
+    WriteTranslationMatrix(&gScratchMatrix, modelZeroPosition.x, modelZeroPosition.y, modelZeroPosition.z);
     mModels[0].mDrawMatrix = gScratchMatrix;
     mModels[0].DrawWithScale(&mScale);
     return 1;
@@ -236,10 +236,10 @@ s32 WRift::Release() {
     return 1;
 }
 
-void WRift::WriteLeftAndRightX(s32 *a, s32 *b) {
+void WRift::WriteLeftAndRightX(s32 *leftX, s32 *rightX) {
     s32 halfWidth = MUL_FIXED12_ROUNDED(data_02080304[(((u16) mTiltAngle >> 4) << 1) + 1], 0x60000);
-    *b = mPos.x + halfWidth;
-    *a = mPos.x - halfWidth;
+    *rightX = mPos.x + halfWidth;
+    *leftX = mPos.x - halfWidth;
 }
 
 ProcessKindRecord gWRiftRecord = {{CreateWRift, 0xa9, 0xd0}, LoadWRiftFiles};

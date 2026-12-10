@@ -18,12 +18,12 @@
 
 inline Vector::Vector() {}
 
-static inline void func_ov059_021732fc_inline(ObjCork *a) {
-    a->SetCurrentFunc(&ObjCork::AdvanceMoveSpinAndEmit, 0);
+static inline void func_ov059_021732fc_inline(ObjCork *cork) {
+    cork->SetCurrentFunc(&ObjCork::AdvanceMoveSpinAndEmit, 0);
 }
 
-static inline BOOL func_ov059_02173568_inline(ReactiveObject *a) {
-    return a->mGroup == 1;
+static inline BOOL func_ov059_02173568_inline(ReactiveObject *reactiveObject) {
+    return reactiveObject->mGroup == 1;
 }
 
 ProcessKindRecord gBellowsCorkParentRecord = {{CreateBellowsCorkParent, 0xcc, 0xfb}, LoadBellowsCorkParentFiles};
@@ -43,21 +43,21 @@ s32 BellowsCorkParent::TryCreateModelsOrLocateTexture() {
     return TryFillIDokanTextureParams(mDrawer.mTextureParams);
 }
 
-BOOL BellowsCorkParent::SetCurrentFunc(Unk0217472cFn newFunc, s32 b) {
+BOOL BellowsCorkParent::SetCurrentFunc(Unk0217472cFn newFunc, s32 funcArgument) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
             mCurrentFuncStep = -1;
-            (this->*mCurrentFunc)(b);
+            (this->*mCurrentFunc)(funcArgument);
         }
         mCurrentFunc = newFunc;
         mCurrentFuncStep = 0;
-        (this->*mCurrentFunc)(b);
+        (this->*mCurrentFunc)(funcArgument);
     }
     return TRUE;
 }
 
-void BellowsCorkParent::AdvanceCurrentFunc(s32 a) {
-    (this->*mCurrentFunc)(a);
+void BellowsCorkParent::AdvanceCurrentFunc(s32 funcArgument) {
+    (this->*mCurrentFunc)(funcArgument);
 }
 
 BOOL BellowsCorkParent::TryClaimAttachedPlayer() {
@@ -69,11 +69,11 @@ BOOL BellowsCorkParent::TryClaimAttachedPlayer() {
             s8 ownerSlot = contact->mOwnerSlot;
             if ((u32) ownerSlot < 2) {
                 ownerHorizontal = owner->mPos.x;
-                Vector v2;
-                TryGetTopBounds(&owner->mMainTileContact, &v2);
+                Vector topBounds;
+                TryGetTopBounds(&owner->mMainTileContact, &topBounds);
                 s32 centerHorizontal = mPos.x;
-                if (ownerHorizontal + v2.x > centerHorizontal - 0x10000 &&
-                    ownerHorizontal + v2.y < centerHorizontal + 0x10000) {
+                if (ownerHorizontal + topBounds.x > centerHorizontal - 0x10000 &&
+                    ownerHorizontal + topBounds.y < centerHorizontal + 0x10000) {
                     if (((SlotPlayer *) owner)->TryClaimForApproach() != 0) {
                         mLine = owner;
                         mUnk_4b6 = ownerSlot;
@@ -184,23 +184,23 @@ s32 BellowsCorkParent::TryInitOnCreate() {
         corkPos.x += 0x1000;
         corkPos.y += 0x30000;
         corkPos.z -= 0x10000;
-        mCork = (ObjCork *) CreateWithStartValues(PROCESS_KIND_OBJ_CORK, 0, &corkPos, 0, 0, 0);
+        mCork = (ObjCork *) CreateWithStartValues(PROCESS_KIND_OBJ_CORK, 0, &corkPos, NULL, NULL, NULL);
         if (mCork == NULL) {
             return FALSE;
         }
     }
     u32 creationValue = mUnk_08;
     {
-        s32 v4 = (s32) ((creationValue & 0x1f0) >> 4) << 27 >> 11;
-        if (v4 < 0) {
-            v4 -= 0x20000;
+        s32 horizontalOffset = (s32) ((creationValue & 0x1f0) >> 4) << 27 >> 11;
+        if (horizontalOffset < 0) {
+            horizontalOffset -= 0x20000;
         } else {
-            v4 += 0x30000;
+            horizontalOffset += 0x30000;
         }
         Vector bellowsPos = mPos;
-        bellowsPos.x += v4;
+        bellowsPos.x += horizontalOffset;
         bellowsPos.y += (s32) ((creationValue & 0x1f000) >> 12) << 27 >> 11;
-        mBellows = (ObjBellows *) CreateWithStartValues(PROCESS_KIND_OBJ_BELLOWS, 0, &bellowsPos, 0, 0, 0);
+        mBellows = (ObjBellows *) CreateWithStartValues(PROCESS_KIND_OBJ_BELLOWS, 0, &bellowsPos, NULL, NULL, NULL);
         if (mBellows == NULL) {
             return FALSE;
         }
@@ -208,8 +208,8 @@ s32 BellowsCorkParent::TryInitOnCreate() {
     mEntryId = creationValue & 0xf;
     mUnk_4b8 = (creationValue & 0xf00000) >> 20;
     mHeight = 0;
-    s32 v7 = mDrawer.func_ov059_0217277c(mHeight);
-    mBounds.InitWithBounds(this, -0x10000, v7 + 0x10000, 0x10000, 0, 0, 0, 0, 0, 0, 0);
+    s32 scaledHeight = mDrawer.func_ov059_0217277c(mHeight);
+    mBounds.InitWithBounds(this, -0x10000, scaledHeight + 0x10000, 0x10000, 0, NULL, NULL, NULL, 0, 0, NULL);
     mBounds.AddToList();
     mCurrentFunc = 0;
     SetCurrentFunc(&BellowsCorkParent::AdvanceUntilBellowsContact, 0);
@@ -221,16 +221,16 @@ BOOL BellowsCorkParent::AdvanceNormalState() {
         return TRUE;
     }
     AdvanceCurrentFunc(0);
-    s32 v1 = mDrawer.func_ov059_0217277c(mHeight);
+    s32 scaledHeight = mDrawer.func_ov059_0217277c(mHeight);
     {
-        PlaneVector *v6 = &mBounds.mLocalTopLeft;
-        PlaneVector v2 = *v6;
-        PlaneVector *v7 = &mBounds.mLocalBottomRight;
-        PlaneVector v3 = *v7;
-        v2.mY = v1 + 0x10000;
-        PlaneVector v4 = v2;
-        PlaneVector v5 = v3;
-        mBounds.SetLocalBoundsFromVectors(&v4, &v5, 0);
+        PlaneVector *topLeftPtr = &mBounds.mLocalTopLeft;
+        PlaneVector topLeft = *topLeftPtr;
+        PlaneVector *bottomRightPtr = &mBounds.mLocalBottomRight;
+        PlaneVector bottomRight = *bottomRightPtr;
+        topLeft.mY = scaledHeight + 0x10000;
+        PlaneVector v4 = topLeft;
+        PlaneVector v5 = bottomRight;
+        mBounds.SetLocalBoundsFromVectors(&v4, &v5, NULL);
     }
     mBounds.RefreshBounds();
     return TRUE;

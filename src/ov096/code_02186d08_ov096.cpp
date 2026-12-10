@@ -39,24 +39,24 @@ s32 Barrel::TryCreateModelsOrLocateTexture() {
     return mBarrelNsbmd.InitModelRenderObject(FindSlotFileData(FILE_ENEMY_BARREL_NSBMD), 0, 0) != 0;
 }
 
-void Barrel::SetCurrentFunc(Unk0218821cFn newFunc, s32 b) {
+void Barrel::SetCurrentFunc(Unk0218821cFn newFunc, s32 funcArgument) {
     if (mCurrentFunc == newFunc) {
         return;
     }
     if (mCurrentFunc != 0) {
         mCurrentFuncStep = -1;
-        (this->*mCurrentFunc)(b);
+        (this->*mCurrentFunc)(funcArgument);
     }
     mCurrentFunc = newFunc;
     if (mCurrentFunc != 0) {
         mCurrentFuncStep = 0;
-        (this->*mCurrentFunc)(b);
+        (this->*mCurrentFunc)(funcArgument);
     }
 }
 
 BOOL Barrel::TryUpdateRiderPower() {
     LineAttachment *attachment = mLine.mFirstRider;
-    while (attachment != 0) {
+    while (attachment != NULL) {
         if (attachment->mOwner->mGroup == 1) {
             mRiderPower = GetObjectBySlot(mCollider.mContactSlot)->mPower;
             return TRUE;
@@ -355,26 +355,26 @@ BOOL Barrel::AdvanceNormalState() {
             mIsFirstSpinReturning = 0;
         }
     } else {
-        s32 v1 = mFirstSpinAnglePerCall;
-        if (v1 != 0) {
-            mRotation.mAngleX = mRotation.mAngleX + v1;
-            v1 = mFirstSpinAnglePerCall;
-            if (v1 >= 0x200) {
-                mFirstSpinAnglePerCall = v1 - 0x30;
+        s32 firstSpinAnglePerCall = mFirstSpinAnglePerCall;
+        if (firstSpinAnglePerCall != 0) {
+            mRotation.mAngleX = mRotation.mAngleX + firstSpinAnglePerCall;
+            firstSpinAnglePerCall = mFirstSpinAnglePerCall;
+            if (firstSpinAnglePerCall >= 0x200) {
+                mFirstSpinAnglePerCall = firstSpinAnglePerCall - 0x30;
             } else if (mIsFirstSpinReturning == 0) {
-                if (v1 >= -0x200) {
-                    mFirstSpinAnglePerCall = v1 - 0x20;
-                } else if (v1 >= -0x400) {
-                    mFirstSpinAnglePerCall = v1 - 0x10;
+                if (firstSpinAnglePerCall >= -0x200) {
+                    mFirstSpinAnglePerCall = firstSpinAnglePerCall - 0x20;
+                } else if (firstSpinAnglePerCall >= -0x400) {
+                    mFirstSpinAnglePerCall = firstSpinAnglePerCall - 0x10;
                 } else {
                     mIsFirstSpinReturning = 1;
                     mFirstSpinAnglePerCall = mFirstSpinAnglePerCall + 0x10;
                 }
             } else {
-                if (v1 >= -0x100) {
-                    mFirstSpinAnglePerCall = v1 + 4;
+                if (firstSpinAnglePerCall >= -0x100) {
+                    mFirstSpinAnglePerCall = firstSpinAnglePerCall + 4;
                 } else {
-                    mFirstSpinAnglePerCall = v1 + 8;
+                    mFirstSpinAnglePerCall = firstSpinAnglePerCall + 8;
                 }
                 if (mFirstSpinAnglePerCall >= 0) {
                     mFirstSpinAnglePerCall = 0;
@@ -390,26 +390,26 @@ BOOL Barrel::AdvanceNormalState() {
             mIsSecondSpinReturning = 0;
         }
     } else {
-        s32 v2 = mSecondSpinAnglePerCall;
-        if (v2 != 0) {
-            mRotation.mAngleX = mRotation.mAngleX + v2;
-            v2 = mSecondSpinAnglePerCall;
-            if (v2 >= 0x200) {
-                mSecondSpinAnglePerCall = v2 - 0x30;
+        s32 secondSpinAnglePerCall = mSecondSpinAnglePerCall;
+        if (secondSpinAnglePerCall != 0) {
+            mRotation.mAngleX = mRotation.mAngleX + secondSpinAnglePerCall;
+            secondSpinAnglePerCall = mSecondSpinAnglePerCall;
+            if (secondSpinAnglePerCall >= 0x200) {
+                mSecondSpinAnglePerCall = secondSpinAnglePerCall - 0x30;
             } else if (mIsSecondSpinReturning == 0) {
-                if (v2 >= -0x100) {
-                    mSecondSpinAnglePerCall = v2 - 0x20;
-                } else if (v2 >= -0x200) {
-                    mSecondSpinAnglePerCall = v2 - 0x10;
+                if (secondSpinAnglePerCall >= -0x100) {
+                    mSecondSpinAnglePerCall = secondSpinAnglePerCall - 0x20;
+                } else if (secondSpinAnglePerCall >= -0x200) {
+                    mSecondSpinAnglePerCall = secondSpinAnglePerCall - 0x10;
                 } else {
                     mIsSecondSpinReturning = 1;
                     mSecondSpinAnglePerCall = mSecondSpinAnglePerCall + 0x10;
                 }
             } else {
-                if (v2 >= -0x100) {
-                    mSecondSpinAnglePerCall = v2 + 4;
+                if (secondSpinAnglePerCall >= -0x100) {
+                    mSecondSpinAnglePerCall = secondSpinAnglePerCall + 4;
                 } else {
-                    mSecondSpinAnglePerCall = v2 + 8;
+                    mSecondSpinAnglePerCall = secondSpinAnglePerCall + 8;
                 }
                 if (mSecondSpinAnglePerCall >= 0) {
                     mSecondSpinAnglePerCall = 0;
@@ -442,7 +442,7 @@ s32 Barrel::TryInitOnCreate() {
     mRotation.mAngleZ = 0x4000;
     mPos.z = 0x60000;
     mSurfaceY = gSurfaceHeights[gCurrentSlot];
-    mLine.SetupFromArgs(this, 0, 0x10000, 0x4000, 0x1c000, -0x1c000, 0, 0, 0);
+    mLine.SetupFromArgs(this, 0, 0x10000, 0x4000, 0x1c000, -0x1c000, 0, 0, NULL);
     mLine.mLineFlags = 6;
     mLine.AddToList();
     SetCurrentFunc(&Barrel::AdvanceFollowSurfaceState, 0);

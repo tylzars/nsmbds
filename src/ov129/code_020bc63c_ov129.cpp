@@ -3,10 +3,10 @@
 #include "ov127/code_020986e0_ov127.h"
 #include "ov129/unk_types.h"
 
-void PlayerCounter::InitForPlayerWithAmount(s32 a, s32 b) {
-    gPlayerCounters[b] = this;
-    mPlayerIndex = b;
-    mAmount = a;
+void PlayerCounter::InitForPlayerWithAmount(s32 amount, s32 playerIndex) {
+    gPlayerCounters[playerIndex] = this;
+    mPlayerIndex = playerIndex;
+    mAmount = amount;
     mTally = 0;
     mIsMarkerHidden = 0;
     mIsAmountHidden = 0;
@@ -78,21 +78,21 @@ void PlayerCounter::AdvanceTouchInput() {
             }
         }
     }
-    s32 v8;
-    s32 v7 = gTouchRecords[playerIndex].mX;
-    v7 -= 128;
-    v8 = gTouchRecords[playerIndex].mY - 56;
-    if (v7 < 0) {
-        v7 = -v7;
+    s32 confirmDeltaY;
+    s32 confirmDeltaX = gTouchRecords[playerIndex].mX;
+    confirmDeltaX -= 128;
+    confirmDeltaY = gTouchRecords[playerIndex].mY - 56;
+    if (confirmDeltaX < 0) {
+        confirmDeltaX = -confirmDeltaX;
     }
-    if (v7 < 72) {
-        if (v8 < 0) {
-            v8 = -v8;
+    if (confirmDeltaX < 72) {
+        if (confirmDeltaY < 0) {
+            confirmDeltaY = -confirmDeltaY;
         }
-        if (v8 < 16) {
+        if (confirmDeltaY < 16) {
             if (gHighestTally > mTally) {
-                s32 v12 = gLivePool->mTimer == 0;
-                if (v12 != 0) {
+                s32 isPoolTimerZero = gLivePool->mTimer == 0;
+                if (isPoolTimerZero != 0) {
                     StartTokensFromAmountToTallyOrSound(gHighestTally - mTally);
                 }
             }
@@ -104,24 +104,24 @@ void PlayerCounter::AdvanceTouchInput() {
     if (mCanGiveUp == 0) {
         return;
     }
-    s32 v9 = gTouchRecords[playerIndex].mX - 128;
-    s32 v10 = gTouchRecords[playerIndex].mY - 93;
-    if (v9 < 0) {
-        v9 = -v9;
+    s32 giveUpDeltaX = gTouchRecords[playerIndex].mX - 128;
+    s32 giveUpDeltaY = gTouchRecords[playerIndex].mY - 93;
+    if (giveUpDeltaX < 0) {
+        giveUpDeltaX = -giveUpDeltaX;
     }
-    if (v9 >= 72) {
+    if (giveUpDeltaX >= 72) {
         return;
     }
-    if (v10 < 0) {
-        v10 = -v10;
+    if (giveUpDeltaY < 0) {
+        giveUpDeltaY = -giveUpDeltaY;
     }
-    if (v10 >= 16) {
+    if (giveUpDeltaY >= 16) {
         return;
     }
     GiveUpWithTally(1);
     {
-        PlaneVector v11 = GetAmountPos();
-        OpenButton(22, 128, v11.mY >> 12, mLayer, -1, 14);
+        PlaneVector amountPos = GetAmountPos();
+        OpenButton(22, 128, amountPos.mY >> 12, mLayer, -1, 14);
     }
     mGiveUpTimer = 90;
 }

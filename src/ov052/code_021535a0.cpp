@@ -263,12 +263,12 @@ void SettingsScreen::LoadSettingFilesByState() {
     if (mState == SETTINGS_SCREEN_STATE_SLIDE_IN_UNTIL_READY ||
         mState == SETTINGS_SCREEN_STATE_EASE_OFFSET_AND_RESTORE_SUB_BG1) {
         void *firstFileData = AcquireHeapFileInActiveSlots(FILE_MENU_TITLE_USA_UI_O_2P_GAME_SETTING01_D_BNBL, 0);
-        func_02004564(0,
+        func_02004564(NULL,
                       (LayoutFile *) AcquireHeapFileInActiveSlots(FILE_MENU_TITLE_USA_UI_O_2P_GAME_SETTING01_D_BNCL, 0),
                       firstFileData);
     } else {
         void *secondFileData = AcquireHeapFileInActiveSlots(FILE_MENU_TITLE_USA_UI_O_2P_GAME_SETTING02_D_BNBL, 0);
-        func_02004564(0,
+        func_02004564(NULL,
                       (LayoutFile *) AcquireHeapFileInActiveSlots(FILE_MENU_TITLE_USA_UI_O_2P_GAME_SETTING02_D_BNCL, 0),
                       secondFileData);
     }
@@ -351,8 +351,8 @@ s32 SettingsScreen::TryInitOnCreate() {
     ClearFlagsAndTimers();
     LoadPalettes();
     mTextPanel.LoadMessages(4);
-    s32 v2 = IsMultiBootParentActive() != 0 ? 10 : 11;
-    mTextPanel.SetupMainCanvasWrapper(&v2);
+    s32 messageEntryIndex = IsMultiBootParentActive() != 0 ? 10 : 11;
+    mTextPanel.SetupMainCanvasWrapper(&messageEntryIndex);
     if (data_0203bd2c == 6 || data_0203bd2c == 1 || data_0203bd2c == 10) {
         mSelectedRow = 0;
         gSelectedEntry = 0;
@@ -369,20 +369,20 @@ s32 SettingsScreen::TryInitOnCreate() {
         mState = 0;
     } else if (data_0203bd2c == 3) {
         if (gManualSelection == 0) {
-            u8 v3 = (data_ov052_0215aee8[gFirstRowLevel] << 1) - 1 - data_ov052_0215c884;
-            u32 v4 = (AdvanceRandomAndSetCaller() & 0x7fff) * v3 >> 15;
-            s32 v6;
-            s32 v5 = 0;
-            u8 v7 = gUsedEntryMask;
-            for (v6 = 0; v6 < 5; v6++) {
-                if ((v7 & (1 << v6)) == 0) {
-                    if (v5 == (u8) v4) {
+            u8 randomRange = (data_ov052_0215aee8[gFirstRowLevel] << 1) - 1 - data_ov052_0215c884;
+            u32 randomPick = (AdvanceRandomAndSetCaller() & 0x7fff) * randomRange >> 15;
+            s32 entryIndex;
+            s32 unusedCount = 0;
+            u8 usedEntryMask = gUsedEntryMask;
+            for (entryIndex = 0; entryIndex < 5; entryIndex++) {
+                if ((usedEntryMask & (1 << entryIndex)) == 0) {
+                    if (unusedCount == (u8) randomPick) {
                         break;
                     }
-                    v5++;
+                    unusedCount++;
                 }
             }
-            gSelectedEntry = v6;
+            gSelectedEntry = entryIndex;
             ConfirmSelectedEntry();
             return 1;
         }
@@ -472,20 +472,20 @@ void SettingsScreen::EnterRowsState() {
 }
 
 void SettingsScreen::AdvanceRowLevelsAndSelectedRow() {
-    u8 d;
-    u8 f;
-    u8 e;
-    u8 a = gFirstRowLevel;
-    Unk02087650 *i;
-    u8 b = gSecondRowLevel;
-    u8 c = gLivesLevel;
-    u8 j;
-    u16 g;
-    d = gManualSelection;
-    j = gTouchDown[0];
-    e = mState;
-    f = mSelectedRow;
-    if ((j != 0 && gTouchChanged[0] != 0) ? (1) : (0)) {
+    u8 startManualSelection;
+    u8 startSelectedRow;
+    u8 startState;
+    u8 startFirstRowLevel = gFirstRowLevel;
+    Unk02087650 *inputRecord;
+    u8 startSecondRowLevel = gSecondRowLevel;
+    u8 startLivesLevel = gLivesLevel;
+    u8 touchDown;
+    u16 pressedBits;
+    startManualSelection = gManualSelection;
+    touchDown = gTouchDown[0];
+    startState = mState;
+    startSelectedRow = mSelectedRow;
+    if ((touchDown != 0 && gTouchChanged[0] != 0) ? (1) : (0)) {
         switch (RectTableFindContaining(gRectTables[1], gTouchX[0], gTouchY[0])) {
             case 2:
                 mSelectedRow = 0;
@@ -555,26 +555,26 @@ void SettingsScreen::AdvanceRowLevelsAndSelectedRow() {
         }
 
     } else {
-        i = (&data_02087650[0]);
-        g = i->mPressedBits;
-        if ((g & 1) != 0) {
-            if (f == 4) {
+        inputRecord = (&data_02087650[0]);
+        pressedBits = inputRecord->mPressedBits;
+        if ((pressedBits & 1) != 0) {
+            if (startSelectedRow == 4) {
                 mState = SETTINGS_SCREEN_STATE_CONFIRM_SHIFT_AWAY;
             } else {
                 mSelectedRow++;
             }
-        } else if ((g & 0x80) != 0) {
-            if (f != 4) {
+        } else if ((pressedBits & 0x80) != 0) {
+            if (startSelectedRow != 4) {
                 mSelectedRow++;
             }
-        } else if ((g & 0x40) != 0) {
-            if (f != 0) {
+        } else if ((pressedBits & 0x40) != 0) {
+            if (startSelectedRow != 0) {
                 mSelectedRow--;
             }
-        } else if ((g & 0x20) != 0) {
-            switch (f) {
+        } else if ((pressedBits & 0x20) != 0) {
+            switch (startSelectedRow) {
                 case 0:
-                    if (a == 0) {
+                    if (startFirstRowLevel == 0) {
                         gFirstRowLevel = 2;
                     } else {
                         gFirstRowLevel--;
@@ -582,7 +582,7 @@ void SettingsScreen::AdvanceRowLevelsAndSelectedRow() {
                     break;
 
                 case 1:
-                    if (b == 0) {
+                    if (startSecondRowLevel == 0) {
                         gSecondRowLevel = 2;
                     } else {
                         gSecondRowLevel--;
@@ -590,7 +590,7 @@ void SettingsScreen::AdvanceRowLevelsAndSelectedRow() {
                     break;
 
                 case 2:
-                    if (c == 0) {
+                    if (startLivesLevel == 0) {
                         gLivesLevel = 2;
                     } else {
                         gLivesLevel--;
@@ -602,10 +602,10 @@ void SettingsScreen::AdvanceRowLevelsAndSelectedRow() {
                     break;
             }
 
-        } else if ((g & 0x10) != 0) {
-            switch (f) {
+        } else if ((pressedBits & 0x10) != 0) {
+            switch (startSelectedRow) {
                 case 0:
-                    if (a == 2) {
+                    if (startFirstRowLevel == 2) {
                         gFirstRowLevel = 0;
                     } else {
                         gFirstRowLevel++;
@@ -613,7 +613,7 @@ void SettingsScreen::AdvanceRowLevelsAndSelectedRow() {
                     break;
 
                 case 1:
-                    if (b == 2) {
+                    if (startSecondRowLevel == 2) {
                         gSecondRowLevel = 0;
                     } else {
                         gSecondRowLevel++;
@@ -621,7 +621,7 @@ void SettingsScreen::AdvanceRowLevelsAndSelectedRow() {
                     break;
 
                 case 2:
-                    if (c == 2) {
+                    if (startLivesLevel == 2) {
                         gLivesLevel = 0;
                     } else {
                         gLivesLevel++;
@@ -634,23 +634,24 @@ void SettingsScreen::AdvanceRowLevelsAndSelectedRow() {
             }
         }
     }
-    if (e != mState) {
+    if (startState != mState) {
         mTimer = 3;
         MI_CpuCopy8(SUB_BG_PLTT_U8 + 0x74, SUB_BG_PLTT_U8 + 0xb4, 6);
-        StartSoundId(SE_SYS_DECIDE, 0);
-    } else if (a != gFirstRowLevel || b != gSecondRowLevel || c != gLivesLevel || d != gManualSelection ||
-               f != mSelectedRow) {
-        StartSoundId(SE_SYS_CURSOR, 0);
+        StartSoundId(SE_SYS_DECIDE, NULL);
+    } else if (startFirstRowLevel != gFirstRowLevel || startSecondRowLevel != gSecondRowLevel ||
+               startLivesLevel != gLivesLevel || startManualSelection != gManualSelection ||
+               startSelectedRow != mSelectedRow) {
+        StartSoundId(SE_SYS_CURSOR, NULL);
     }
     if (mSelectedRow >= 4) {
         RequestSubBgScroll(0, 0, 0x40);
     } else {
         RequestSubBgScroll(0, 0, mSelectedRow * -36);
     }
-    if (f != mSelectedRow) {
+    if (startSelectedRow != mSelectedRow) {
         if (mSelectedRow == 4) {
             MI_CpuCopy8(SUB_BG_PLTT_U8 + 0x54, SUB_BG_PLTT_U8 + 0xb4, 6);
-        } else if (f == 4) {
+        } else if (startSelectedRow == 4) {
             MI_CpuCopy8(SUB_BG_PLTT_U8 + 0xba, SUB_BG_PLTT_U8 + 0xb4, 6);
         }
     }
@@ -714,15 +715,15 @@ void SettingsScreen::AdvanceEaseOffsetThenReset() {
 void SettingsScreen::ResetBgScreensAndState() {
     LoadBgScreenFiles();
     reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | 0x1c00;
-    s32 a = mSubBg1ScreenSize;
-    void *c = G2S_GetBG1ScrPtr();
-    MI_CpuFill8(c, 0, a);
+    s32 subBg1ScreenSize = mSubBg1ScreenSize;
+    void *subBg1ScreenPtr = G2S_GetBG1ScrPtr();
+    MI_CpuFill8(subBg1ScreenPtr, 0, subBg1ScreenSize);
     mSlideOffset.mX = 0x100000;
     WriteSubBg2Tiles();
     mState = SETTINGS_SCREEN_STATE_SLIDE_IN_TO_ENTRIES;
     mBackSelected = 0;
-    s32 b = IsMultiBootParentActive() != 0 ? 12 : 13;
-    mTextPanel.SetupMainCanvasWrapper(&b);
+    s32 messageEntryIndex = IsMultiBootParentActive() != 0 ? 12 : 13;
+    mTextPanel.SetupMainCanvasWrapper(&messageEntryIndex);
     mDrawOffset.mX = mSlideOffset.mX;
     mDrawOffset.mY = mSlideOffset.mY;
 }
@@ -745,20 +746,20 @@ void SettingsScreen::EnterEntryInputState() {
 }
 
 void SettingsScreen::AdvanceSelectedEntryByInput() {
-    u8 b;
-    u8 a = gSelectedEntry;
-    u16 c;
-    b = mState;
-    s32 d;
+    u8 startState;
+    u8 startSelectedEntry = gSelectedEntry;
+    u16 pressedBits;
+    startState = mState;
+    s32 touchedRectIndex;
     if (gTouchDown[0] != 0 && gTouchChanged[0] != 0 ? 1 : 0) {
-        d = RectTableFindContaining(gRectTables[1], gTouchX[0], gTouchY[0]);
-        switch (d) {
+        touchedRectIndex = RectTableFindContaining(gRectTables[1], gTouchX[0], gTouchY[0]);
+        switch (touchedRectIndex) {
             case 0:
             case 1:
             case 2:
             case 3:
             case 4:
-                gSelectedEntry = d;
+                gSelectedEntry = touchedRectIndex;
                 mState = SETTINGS_SCREEN_STATE_HOLD_THEN_CONFIRM_OR_BACK;
                 CopySubBgPaletteColors();
                 break;
@@ -770,51 +771,51 @@ void SettingsScreen::AdvanceSelectedEntryByInput() {
                 break;
         }
     } else {
-        c = data_02087650[0].mPressedBits;
-        if ((c & 2) != 0) {
+        pressedBits = data_02087650[0].mPressedBits;
+        if ((pressedBits & 2) != 0) {
             if (data_ov052_0215c884 == 0) {
                 mBackSelected = 1;
                 mState = SETTINGS_SCREEN_STATE_HOLD_THEN_CONFIRM_OR_BACK;
             }
-        } else if ((c & 1) != 0) {
+        } else if ((pressedBits & 1) != 0) {
             mState = SETTINGS_SCREEN_STATE_HOLD_THEN_CONFIRM_OR_BACK;
             CopySubBgPaletteColors();
         } else {
-            switch (a) {
+            switch (startSelectedEntry) {
                 case 0:
-                    if ((c & 0x10) != 0) {
+                    if ((pressedBits & 0x10) != 0) {
                         gSelectedEntry = 1;
-                    } else if ((c & 0x80) != 0) {
+                    } else if ((pressedBits & 0x80) != 0) {
                         gSelectedEntry = 3;
                     }
                     break;
                 case 1:
-                    if ((c & 0x20) != 0) {
+                    if ((pressedBits & 0x20) != 0) {
                         gSelectedEntry = 0;
-                    } else if ((c & 0x10) != 0) {
+                    } else if ((pressedBits & 0x10) != 0) {
                         gSelectedEntry = 2;
-                    } else if ((c & 0x80) != 0) {
+                    } else if ((pressedBits & 0x80) != 0) {
                         gSelectedEntry = 4;
                     }
                     break;
                 case 2:
-                    if ((c & 0x20) != 0) {
+                    if ((pressedBits & 0x20) != 0) {
                         gSelectedEntry = 1;
-                    } else if ((c & 0x80) != 0) {
+                    } else if ((pressedBits & 0x80) != 0) {
                         gSelectedEntry = 4;
                     }
                     break;
                 case 3:
-                    if ((c & 0x10) != 0) {
+                    if ((pressedBits & 0x10) != 0) {
                         gSelectedEntry = 4;
-                    } else if ((c & 0x40) != 0) {
+                    } else if ((pressedBits & 0x40) != 0) {
                         gSelectedEntry = 0;
                     }
                     break;
                 case 4:
-                    if ((c & 0x20) != 0) {
+                    if ((pressedBits & 0x20) != 0) {
                         gSelectedEntry = 3;
-                    } else if ((c & 0x40) != 0) {
+                    } else if ((pressedBits & 0x40) != 0) {
                         gSelectedEntry = 1;
                     }
                     break;
@@ -822,15 +823,15 @@ void SettingsScreen::AdvanceSelectedEntryByInput() {
         }
     }
     RefreshDrawOffsetFromEntry();
-    if (b != mState) {
+    if (startState != mState) {
         mHoldTimer = 30;
         if (mBackSelected != 0) {
-            StartSoundId(SE_SYS_BACK, 0);
+            StartSoundId(SE_SYS_BACK, NULL);
         } else {
-            StartSoundId(SE_SYS_DECIDE, 0);
+            StartSoundId(SE_SYS_DECIDE, NULL);
         }
-    } else if (a != gSelectedEntry) {
-        StartSoundId(SE_SYS_CURSOR, 0);
+    } else if (startSelectedEntry != gSelectedEntry) {
+        StartSoundId(SE_SYS_CURSOR, NULL);
     }
 }
 
@@ -841,8 +842,8 @@ void SettingsScreen::AdvanceHoldThenConfirmOrBack() {
             mSelectedRow = 0;
             gSelectedEntry = 0;
             mState = SETTINGS_SCREEN_STATE_SLIDE_OUT_TO_ROWS;
-            s32 a = IsMultiBootParentActive() != 0 ? 10 : 11;
-            mTextPanel.SetupMainCanvasWrapper(&a);
+            s32 messageEntryIndex = IsMultiBootParentActive() != 0 ? 10 : 11;
+            mTextPanel.SetupMainCanvasWrapper(&messageEntryIndex);
         } else {
             ConfirmSelectedEntry();
         }
@@ -865,10 +866,10 @@ void SettingsScreen::AdvanceUntilTransitionDone() {
 void SettingsScreen::StartGameWithLives() {
     SetLivesRemaining(0, gLivesByLevel[gLivesLevel]);
     SetLivesRemaining(1, gLivesByLevel[gLivesLevel]);
-    s32 a = gLinkSessionKind;
+    s32 linkSessionKind = gLinkSessionKind;
     u8 selectedEntryValue = GetEntryArchiveIndex();
-    SetupCourseAndRequestObject(0xf, (u8) a, 9, selectedEntryValue, 0, gOwnParticipantIndex, 3, data_0208ae54[0],
-                                data_0208ae54[1], 0, 0xff, 1, 1, 0xff, 0, 0, -1);
+    SetupCourseAndRequestObject(0xf, (u8) linkSessionKind, 9, selectedEntryValue, 0, gOwnParticipantIndex, 3,
+                                data_0208ae54[0], data_0208ae54[1], 0, 0xff, 1, 1, 0xff, 0, 0, -1);
     gScreenTransitionHolder.mScreenTransition.EnableMainScreenBothSlots();
     gScreenTransitionHolder.mScreenTransition.EnableSubScreenBothSlots();
     data_02085a58 = 0;
@@ -955,96 +956,99 @@ void SettingsScreen::DrawRowsAndButtons() {
     s32 x = -(mDrawOffset.mX >> 12);
     s32 y = -(mDrawOffset.mY >> 12);
     mTextPanel.Draw();
-    u8 a;
+    u8 selectionValue;
     if (mSelectedRow == 0) {
-        a = 0;
+        selectionValue = 0;
     } else {
-        a = 2;
+        selectionValue = 2;
     }
-    AddSubOamEntriesAtEntryPos(2, &data_ov052_0215b864, 0, a, 0, 0, 0, 0, 0, 0, z);
-    AddSubOamEntriesAtEntryPos(3, data_ov052_0215b7a0[gFirstRowLevel], 0, a, 0, 0, 0, 0, 0, 0, z);
+    AddSubOamEntriesAtEntryPos(2, &data_ov052_0215b864, 0, selectionValue, 0, 0, 0, NULL, 0, 0, z);
+    AddSubOamEntriesAtEntryPos(3, data_ov052_0215b7a0[gFirstRowLevel], 0, selectionValue, 0, 0, 0, NULL, 0, 0, z);
     if (mSelectedRow == 1) {
-        a = 0;
+        selectionValue = 0;
     } else {
-        a = 2;
+        selectionValue = 2;
     }
-    AddSubOamEntriesAtEntryPos(6, &data_ov052_0215b904, 0, a, 0, 0, 0, 0, 0, 0, z);
-    AddSubOamEntriesAtEntryPos(data_ov052_0215b7ac[gSecondRowLevel], data_ov052_0215b7b8[gSecondRowLevel], 0, a, 0, 0,
-                               0, 0, 0, 0, z);
+    AddSubOamEntriesAtEntryPos(6, &data_ov052_0215b904, 0, selectionValue, 0, 0, 0, NULL, 0, 0, z);
+    AddSubOamEntriesAtEntryPos(data_ov052_0215b7ac[gSecondRowLevel], data_ov052_0215b7b8[gSecondRowLevel], 0,
+                               selectionValue, 0, 0, 0, NULL, 0, 0, z);
     if (mSelectedRow == 2) {
-        a = 0;
+        selectionValue = 0;
     } else {
-        a = 2;
+        selectionValue = 2;
     }
-    s32 b = data_0208ae54[gOwnParticipantIndex];
-    AddSubOamEntriesAtEntryPos(data_ov052_0215b618[b], data_ov052_0215b628[b], 0, a, 0, 0, 0, 0, 0, 0, z);
-    AddSubOamEntriesAtEntryPos(data_ov052_0215b788[gLivesLevel], data_ov052_0215b794[gLivesLevel], 0, a, 0, 0, 0, 0, 0,
-                               0, z);
+    s32 tableIndex = data_0208ae54[gOwnParticipantIndex];
+    AddSubOamEntriesAtEntryPos(data_ov052_0215b618[tableIndex], data_ov052_0215b628[tableIndex], 0, selectionValue, 0,
+                               0, 0, NULL, 0, 0, z);
+    AddSubOamEntriesAtEntryPos(data_ov052_0215b788[gLivesLevel], data_ov052_0215b794[gLivesLevel], 0, selectionValue, 0,
+                               0, 0, NULL, 0, 0, z);
     if (mSelectedRow == 3) {
-        a = 0;
+        selectionValue = 0;
     } else {
-        a = 2;
+        selectionValue = 2;
     }
-    AddSubOamEntriesAtEntryPos(0xf, &data_ov052_0215b914, 0, a, 0, 0, 0, 0, 0, 0, z);
-    AddSubOamEntriesAtEntryPos(data_ov052_0215b6a0[gManualSelection], data_ov052_0215b6b0[gManualSelection], 0, a, 0, 0,
-                               0, 0, 0, 0, z);
+    AddSubOamEntriesAtEntryPos(0xf, &data_ov052_0215b914, 0, selectionValue, 0, 0, 0, NULL, 0, 0, z);
+    AddSubOamEntriesAtEntryPos(data_ov052_0215b6a0[gManualSelection], data_ov052_0215b6b0[gManualSelection], 0,
+                               selectionValue, 0, 0, 0, NULL, 0, 0, z);
     if (IsMultiBootParentActive() == 1) {
-        s32 c = RectTableFindContaining(gRectTables[1], gTouchX[0], gTouchY[0]);
+        s32 touchedRectIndex = RectTableFindContaining(gRectTables[1], gTouchX[0], gTouchY[0]);
         u8 d0 = 0;
         u8 d1 = 0;
         u8 d2 = 0;
         u8 d3 = 0;
         s32 i;
         for (i = 0; i < 8; i++) {
-            u8 e;
-            if (i == c - 2 || ((i >> 1) == mSelectedRow &&
-                               (((i & 1) == 0 && (data_02087650[data_02087634].mDownBits & 0x20) != 0) ||
-                                ((i & 1) == 1 && (data_02087650[data_02087634].mDownBits & 0x10) != 0)))) {
-                e = 1;
+            u8 buttonValue;
+            if (i == touchedRectIndex - 2 ||
+                ((i >> 1) == mSelectedRow &&
+                 (((i & 1) == 0 && (data_02087650[data_02087634].mDownBits & 0x20) != 0) ||
+                  ((i & 1) == 1 && (data_02087650[data_02087634].mDownBits & 0x10) != 0)))) {
+                buttonValue = 1;
             } else {
-                e = 2;
+                buttonValue = 2;
                 switch (i) {
                     case 0:
                     case 1:
                         if (mSelectedRow == 0) {
-                            e = d0;
+                            buttonValue = d0;
                         }
                         break;
                     case 2:
                     case 3:
                         if (mSelectedRow == 1) {
-                            e = d1;
+                            buttonValue = d1;
                         }
                         break;
                     case 4:
                     case 5:
                         if (mSelectedRow == 2) {
-                            e = d2;
+                            buttonValue = d2;
                         }
                         break;
                     case 6:
                     case 7:
                         if (mSelectedRow == 3) {
-                            e = d3;
+                            buttonValue = d3;
                         }
                         break;
                 }
             }
-            AddSubOamEntriesAtEntryPos(data_ov052_0215b7ec[i], data_ov052_0215b728[i & 1], 0, e, 0, 0, 0, 0, 0, 0, z);
+            AddSubOamEntriesAtEntryPos(data_ov052_0215b7ec[i], data_ov052_0215b728[i & 1], 0, buttonValue, 0, 0, 0,
+                                       NULL, 0, 0, z);
         }
-        u8 f;
+        u8 lastRowValue;
         if (mSelectedRow == 4) {
             if (mState == SETTINGS_SCREEN_STATE_HOLD_THEN_MANUAL_OR_RANDOM_ENTRY ||
                 mState == SETTINGS_SCREEN_STATE_CONFIRM_SHIFT_BACK ||
                 mState == SETTINGS_SCREEN_STATE_CONFIRM_SHIFT_AWAY || (u8) (mState + 0xf4) <= 1) {
-                f = 1;
+                lastRowValue = 1;
             } else {
-                f = 0;
+                lastRowValue = 0;
             }
         } else {
-            f = 2;
+            lastRowValue = 2;
         }
-        AddSubOamEntriesAtEntryPos(1, &data_ov052_0215b9d4, 0, f, 0, 0, 0, 0, 0, x, y);
+        AddSubOamEntriesAtEntryPos(1, &data_ov052_0215b9d4, 0, lastRowValue, 0, 0, 0, NULL, 0, x, y);
     }
     RequestSubBgScroll(1, -x, -y);
     RequestSubBgScroll(2, mSlideOffset.mX >> 12, -z);
@@ -1085,8 +1089,8 @@ void SettingsScreen::func_ov052_02153cfc() {
 void SettingsScreen::DrawEntriesAndBackButton() {
     s32 verticalOffset = -(mSlideOffset.mY >> 12);
     mTextPanel.Draw();
-    AddSubOamEntriesAtEntryPos(1, data_ov052_0215b7c4[data_ov052_0215c884], 0, 0, 0, 0, 0, 0, 0, 0, verticalOffset);
-    AddSubOamEntriesAtEntryPos(0, &data_ov052_0215ba84, 0, 0, 0, 0, 0, 0, 0, 0, verticalOffset);
+    AddSubOamEntriesAtEntryPos(1, data_ov052_0215b7c4[data_ov052_0215c884], 0, 0, 0, 0, 0, NULL, 0, 0, verticalOffset);
+    AddSubOamEntriesAtEntryPos(0, &data_ov052_0215ba84, 0, 0, 0, 0, 0, NULL, 0, 0, verticalOffset);
     s32 i;
     for (i = 0; i < 5; i++) {
         u8 isHighlighted;
@@ -1095,7 +1099,8 @@ void SettingsScreen::DrawEntriesAndBackButton() {
         } else {
             isHighlighted = 0;
         }
-        AddSubOamEntriesAtEntryPos(i + 6, data_ov052_0215b7d8[i], 0, isHighlighted, 0, 0, 0, 0, 0, 0, verticalOffset);
+        AddSubOamEntriesAtEntryPos(i + 6, data_ov052_0215b7d8[i], 0, isHighlighted, 0, 0, 0, NULL, 0, 0,
+                                   verticalOffset);
     }
     if (IsMultiBootParentActive() == 1 && data_ov052_0215c884 == 0) {
         u8 isBackHighlighted;
@@ -1104,7 +1109,8 @@ void SettingsScreen::DrawEntriesAndBackButton() {
         } else {
             isBackHighlighted = 0;
         }
-        AddSubOamEntriesAtEntryPos(0xb, &data_ov052_0215b87c, 0, isBackHighlighted, 0, 0, 0, 0, 0, 0, -verticalOffset);
+        AddSubOamEntriesAtEntryPos(0xb, &data_ov052_0215b87c, 0, isBackHighlighted, 0, 0, 0, NULL, 0, 0,
+                                   -verticalOffset);
     }
     RequestSubBgScroll(1, mDrawOffset.mX >> 12, mDrawOffset.mY >> 12);
     RequestSubBgScroll(2, mSlideOffset.mX >> 12, -verticalOffset);
@@ -1162,62 +1168,62 @@ void SettingsScreen::RefreshDrawOffsetFromEntry() {
 }
 
 void SettingsScreen::WriteSubBg2Tiles() {
-    s32 a;
-    s32 b;
+    s32 leftWinCount;
+    s32 rightWinCount;
     if (data_0208ae54[0] == 0) {
-        a = gWinsBySlot[0];
-        b = gWinsBySlot[1];
+        leftWinCount = gWinsBySlot[0];
+        rightWinCount = gWinsBySlot[1];
     } else {
-        a = gWinsBySlot[1];
-        b = gWinsBySlot[0];
+        leftWinCount = gWinsBySlot[1];
+        rightWinCount = gWinsBySlot[0];
     }
-    u16 *p = SUB_BG2_SCR_U16() + 0x420;
+    u16 *tileCursor = SUB_BG2_SCR_U16() + 0x420;
     s32 i;
     s32 j;
     s32 k;
-    for (i = 0; i < a; i++) {
+    for (i = 0; i < leftWinCount; i++) {
         for (j = 0; j < 3; j++) {
-            s32 v = 0x60a6 + j * 32;
+            s32 rowTileBase = 0x60a6 + j * 32;
             for (k = 0; k < 3; k++) {
-                (&p[j * 32])[k] = k + v;
+                (&tileCursor[j * 32])[k] = k + rowTileBase;
             }
         }
-        p += 3;
+        tileCursor += 3;
     }
     s32 c = data_ov052_0215aee8[gFirstRowLevel];
-    p = SUB_BG2_SCR_U16() + 0x420 + c * 3;
+    tileCursor = SUB_BG2_SCR_U16() + 0x420 + c * 3;
     for (; c < 3; c++) {
         for (j = 0; j < 3; j++) {
-            u16 *q = p + j * 32;
-            s32 v = 0x60a0 + j * 32;
+            u16 *q = tileCursor + j * 32;
+            s32 rowTileBase = 0x60a0 + j * 32;
             for (k = 0; k < 3; k++) {
-                (&p[j * 32])[k] = k + v;
+                (&tileCursor[j * 32])[k] = k + rowTileBase;
             }
         }
-        p += 3;
+        tileCursor += 3;
     }
-    p = SUB_BG2_SCR_U16() + 0x43d;
-    for (i = 0; i < b; i++) {
+    tileCursor = SUB_BG2_SCR_U16() + 0x43d;
+    for (i = 0; i < rightWinCount; i++) {
         for (j = 0; j < 3; j++) {
-            u16 *q = p + j * 32;
-            s32 v = 0x60a9 + j * 32;
+            u16 *q = tileCursor + j * 32;
+            s32 rowTileBase = 0x60a9 + j * 32;
             for (k = 0; k < 3; k++) {
-                (&p[j * 32])[k] = k + v;
+                (&tileCursor[j * 32])[k] = k + rowTileBase;
             }
         }
-        p -= 3;
+        tileCursor -= 3;
     }
     c = data_ov052_0215aee8[gFirstRowLevel];
-    p = SUB_BG2_SCR_U16() + 0x43d - c * 3;
+    tileCursor = SUB_BG2_SCR_U16() + 0x43d - c * 3;
     for (; c < 3; c++) {
         for (j = 0; j < 3; j++) {
-            u16 *q = p + j * 32;
-            s32 v = 0x60a0 + j * 32;
+            u16 *q = tileCursor + j * 32;
+            s32 rowTileBase = 0x60a0 + j * 32;
             for (k = 0; k < 3; k++) {
-                (&p[j * 32])[k] = k + v;
+                (&tileCursor[j * 32])[k] = k + rowTileBase;
             }
         }
-        p -= 3;
+        tileCursor -= 3;
     }
 }
 
@@ -1233,7 +1239,7 @@ void InitMainScreenLoadOverlaysAndFiles(void) {
     LoadOverlayOrHalt((u32) SDK_OVERLAY_OV042_ID);
     LoadOverlayOrHalt((u32) SDK_OVERLAY_OV020_ID);
     LoadOverlayOrHalt((u32) SDK_OVERLAY_OV053_ID);
-    TryLoadArchiveSlotNegativeAlignment(9, 0);
+    TryLoadArchiveSlotNegativeAlignment(9, NULL);
     CreateArchiveHeap();
     TryLoadArchiveSlotNegativeAlignment(0, GetArchiveHeap());
     TryLoadArchiveSlotNegativeAlignment(7, GetArchiveHeap());

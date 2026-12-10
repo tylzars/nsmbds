@@ -154,7 +154,7 @@ s32 BoardScene::TryInitOnCreate() {
             loadedFile = LoadFileToHeapAndStoreCache(FILE_VS_RIVERSI_D_2D_MGVS_BG_RIVERSI_4P_BOARD_NSC_BIN);
             break;
         default:
-            loadedFile = 0;
+            loadedFile = NULL;
             break;
     }
     UncompressToHalfwords(loadedFile, G2S_GetBG2ScrPtr());
@@ -334,9 +334,9 @@ s32 BoardScene::TryContinueVBlankWrite() {
     s32 firstRowByImageIndex[5] = {0, 1, 2, 1, 0};
     for (s32 i = 0; i < 3; i++) {
         for (s32 j = 0; j < 4; j++) {
-            u16 v3 = firstTileTable[firstRowByImageIndex[mFirstTileSequence.mImageIndex]][j + i * 4];
-            u16 *v8 = BG2_SCR_U16() + 0xb5 + i * 32 + j;
-            MIi_CpuClear16(v3, v8, 2);
+            u16 tileEntry = firstTileTable[firstRowByImageIndex[mFirstTileSequence.mImageIndex]][j + i * 4];
+            u16 *entryDest = BG2_SCR_U16() + 0xb5 + i * 32 + j;
+            MIi_CpuClear16(tileEntry, entryDest, 2);
         }
     }
     s32 secondTileTable[3][28] = {
@@ -353,21 +353,21 @@ s32 BoardScene::TryContinueVBlankWrite() {
     s32 secondRowByImageIndex[5] = {0, 1, 2, 1, 0};
     for (s32 i = 0; i < 4; i++) {
         for (s32 j = 0; j < 7; j++) {
-            u16 v3 = secondTileTable[secondRowByImageIndex[mSecondTileSequence.mImageIndex]][j + i * 7];
-            u16 *v8 = BG2_SCR_U16() + 306 + i * 32 + j;
-            MIi_CpuClear16(v3, v8, 2);
+            u16 tileEntry = secondTileTable[secondRowByImageIndex[mSecondTileSequence.mImageIndex]][j + i * 7];
+            u16 *entryDest = BG2_SCR_U16() + 306 + i * 32 + j;
+            MIi_CpuClear16(tileEntry, entryDest, 2);
         }
     }
     if (secondRowByImageIndex[mSecondTileSequence.mImageIndex] == 0) {
-        u16 *v8 = BG2_SCR_U16() + 436;
-        MIi_CpuClear16(0xa2b4, v8, 2);
-        u16 *v9 = BG2_SCR_U16() + 437;
-        MIi_CpuClear16(0xa2b5, v9, 2);
+        u16 *firstEntryDest = BG2_SCR_U16() + 436;
+        MIi_CpuClear16(0xa2b4, firstEntryDest, 2);
+        u16 *secondEntryDest = BG2_SCR_U16() + 437;
+        MIi_CpuClear16(0xa2b5, secondEntryDest, 2);
     } else {
-        u16 *v8 = BG2_SCR_U16() + 436;
-        MIi_CpuClear16(0x43c0, v8, 2);
-        u16 *v9 = BG2_SCR_U16() + 437;
-        MIi_CpuClear16(0x43c0, v9, 2);
+        u16 *firstEntryDest = BG2_SCR_U16() + 436;
+        MIi_CpuClear16(0x43c0, firstEntryDest, 2);
+        u16 *secondEntryDest = BG2_SCR_U16() + 437;
+        MIi_CpuClear16(0x43c0, secondEntryDest, 2);
     }
     s32 thirdTileTable[2][6] = {
         {0xb1da, 0xb1db, 0x61dc, 0xb1fa, 0x61fb, 0x61fc},
@@ -375,9 +375,9 @@ s32 BoardScene::TryContinueVBlankWrite() {
     };
     for (s32 i = 0; i < 2; i++) {
         for (s32 j = 0; j < 3; j++) {
-            u16 v3 = thirdTileTable[mThirdTileSequence.mImageIndex][j + i * 3];
-            u16 *v8 = BG2_SCR_U16() + 218 + i * 32 + j;
-            MIi_CpuClear16(v3, v8, 2);
+            u16 tileEntry = thirdTileTable[mThirdTileSequence.mImageIndex][j + i * 3];
+            u16 *entryDest = BG2_SCR_U16() + 218 + i * 32 + j;
+            MIi_CpuClear16(tileEntry, entryDest, 2);
         }
     }
     s32 markerTileEntries[4] = {0xe2a6, 0xe2a7, 0xe2c6, 0xe2c7};
@@ -385,9 +385,10 @@ s32 BoardScene::TryContinueVBlankWrite() {
         if (mHasSavedTiles == 1) {
             for (s32 i = 0; i < 2; i++) {
                 for (s32 j = 0; j < 2; j++) {
-                    u16 v3 = mSavedTiles[j + i * 2];
-                    u16 *v8 = SUB_BG2_SCR_U16() + (mPlacedCellPos.mY << 5) / 8 + mPlacedCellPos.mX / 8 + i * 32 + j;
-                    MIi_CpuClear16(v3, v8, 2);
+                    u16 tileEntry = mSavedTiles[j + i * 2];
+                    u16 *entryDest =
+                        SUB_BG2_SCR_U16() + (mPlacedCellPos.mY << 5) / 8 + mPlacedCellPos.mX / 8 + i * 32 + j;
+                    MIi_CpuClear16(tileEntry, entryDest, 2);
                 }
             }
             mHasSavedTiles = 0;
@@ -395,8 +396,8 @@ s32 BoardScene::TryContinueVBlankWrite() {
     } else {
         for (s32 i = 0; i < 2; i++) {
             for (s32 j = 0; j < 2; j++) {
-                u16 *v8 = SUB_BG2_SCR_U16() + (mPlacedCellPos.mY << 5) / 8 + mPlacedCellPos.mX / 8 + i * 32 + j;
-                MIi_CpuClear16(markerTileEntries[j + i * 2], v8, 2);
+                u16 *entryDest = SUB_BG2_SCR_U16() + (mPlacedCellPos.mY << 5) / 8 + mPlacedCellPos.mX / 8 + i * 32 + j;
+                MIi_CpuClear16(markerTileEntries[j + i * 2], entryDest, 2);
             }
         }
     }
@@ -647,22 +648,22 @@ BOOL BoardScene::IsPlayerWithoutPlacement(s32 playerIndex) {
     for (s32 i = 1; i <= mSideCellCount; i++) {
         for (s32 j = 1; j <= mSideCellCount; j++) {
             if (IsPlacementAllowed(i, j, mPieceKindByPlayer[playerIndex])) {
-                return 0;
+                return FALSE;
             }
         }
     }
-    return 1;
+    return TRUE;
 }
 
 BOOL BoardScene::IsBoardFull() {
     for (s32 i = 1; i <= mSideCellCount; i++) {
         for (s32 j = 1; j <= mSideCellCount; j++) {
             if (mBoardKinds[i][j] == -1) {
-                return 0;
+                return FALSE;
             }
         }
     }
-    return 1;
+    return TRUE;
 }
 
 BOOL BoardScene::IsAtMostOnePlayerWithPieces() {
@@ -689,13 +690,13 @@ s32 BoardScene::CountCellsOfKind(s32 kind) {
 
 BOOL BoardScene::IsCellInBoard(s32 column, s32 row) {
     if (column <= 0) {
-        return 0;
+        return FALSE;
     }
     if (row <= 0) {
-        return 0;
+        return FALSE;
     }
     if (column > mSideCellCount) {
-        return 0;
+        return FALSE;
     }
     return row <= mSideCellCount;
 }
@@ -771,63 +772,63 @@ s32 BoardScene::ComputeNthPlayerAfterCurrent(s32 offset) {
 
 BOOL BoardScene::IsPlacementAllowed(s32 column, s32 row, s32 kind) {
     if (!IsCellInBoard(column, row)) {
-        return 0;
+        return FALSE;
     }
     if (mBoardKinds[column][row] != -1) {
-        return 0;
+        return FALSE;
     }
     if (kind == 4 && CountCellsOfKind(kind) == 0) {
         if (mBoardKinds[column - 1][row - 1] != -1) {
-            return 1;
+            return TRUE;
         }
         if (mBoardKinds[column - 1][row] != -1) {
-            return 1;
+            return TRUE;
         }
         if (mBoardKinds[column - 1][row + 1] != -1) {
-            return 1;
+            return TRUE;
         }
         if (mBoardKinds[column][row - 1] != -1) {
-            return 1;
+            return TRUE;
         }
         if (mBoardKinds[column][row + 1] != -1) {
-            return 1;
+            return TRUE;
         }
         if (mBoardKinds[column + 1][row - 1] != -1) {
-            return 1;
+            return TRUE;
         }
         if (mBoardKinds[column + 1][row] != -1) {
-            return 1;
+            return TRUE;
         }
         if (mBoardKinds[column + 1][row + 1] != -1) {
-            return 1;
+            return TRUE;
         }
-        return 0;
+        return FALSE;
     }
     if (ComputeConvertStepCountLeft(column, row, kind) > 0) {
-        return 1;
+        return TRUE;
     }
     if (ComputeConvertStepCountRight(column, row, kind) > 0) {
-        return 1;
+        return TRUE;
     }
     if (ComputeConvertStepCountUp(column, row, kind) > 0) {
-        return 1;
+        return TRUE;
     }
     if (ComputeConvertStepCountDown(column, row, kind) > 0) {
-        return 1;
+        return TRUE;
     }
     if (ComputeConvertStepCountUpLeft(column, row, kind) > 0) {
-        return 1;
+        return TRUE;
     }
     if (ComputeConvertStepCountUpRight(column, row, kind) > 0) {
-        return 1;
+        return TRUE;
     }
     if (ComputeConvertStepCountDownLeft(column, row, kind) > 0) {
-        return 1;
+        return TRUE;
     }
     if (ComputeConvertStepCountDownRight(column, row, kind) > 0) {
-        return 1;
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
 void BoardScene::ConvertInAllDirections(s32 column, s32 row, s32 kind) {

@@ -26,46 +26,46 @@ BOOL TextureHolder::TryLocateBLiftTexture() {
 }
 
 void LiftDrawer::InitSegments() {
-    u8 *v1 = mSegmentTextureIndices;
-    u8 *v2 = v1 + 7;
+    u8 *textureIndexCursor = mSegmentTextureIndices;
+    u8 *textureIndexEnd = textureIndexCursor + 7;
     do {
-        *v1 = 0;
-        v1++;
-    } while (v1 < v2);
+        *textureIndexCursor = 0;
+        textureIndexCursor++;
+    } while (textureIndexCursor < textureIndexEnd);
     mTextureHolder.WriteTextureParamsForRange(mTextureParams, 0, 0, 9);
 }
 
-void LiftDrawer::DrawSegments(Vector *a, u16 b) {
-    SetTranslateScaleRotZAndAttr(*a, &gDrawScale, b);
-    u8 *v2 = mSegmentTextureIndices;
-    u8 *v3 = v2 + 7;
-    s16 v1 = -0xe00;
-    SetTexImageParamAndPlttBase(&mTextureParams[*v2]);
+void LiftDrawer::DrawSegments(Vector *translation, u16 angleZ) {
+    SetTranslateScaleRotZAndAttr(*translation, &gDrawScale, angleZ);
+    u8 *textureIndexCursor = mSegmentTextureIndices;
+    u8 *textureIndexEnd = textureIndexCursor + 7;
+    s16 edgeX = -0xe00;
+    SetTexImageParamAndPlttBase(&mTextureParams[*textureIndexCursor]);
     reg_G3_BEGIN_VTXS = 1;
     func_ov088_0217f418_inline1(0, 0);
-    func_ov088_0217f418_inline2(v1, 0x200, 0);
+    func_ov088_0217f418_inline2(edgeX, 0x200, 0);
     func_ov088_0217f418_inline1(0, 0x100);
-    func_ov088_0217f418_inline3(v1, -0x200);
-    v1 += 0x400;
+    func_ov088_0217f418_inline3(edgeX, -0x200);
+    edgeX += 0x400;
     func_ov088_0217f418_inline1(0x100, 0x100);
-    func_ov088_0217f418_inline3(v1, -0x200);
+    func_ov088_0217f418_inline3(edgeX, -0x200);
     func_ov088_0217f418_inline1(0x100, 0);
-    func_ov088_0217f418_inline3(v1, 0x200);
+    func_ov088_0217f418_inline3(edgeX, 0x200);
     reg_G3_END_VTXS = 0;
-    v2++;
+    textureIndexCursor++;
     do {
-        SetTexImageParamAndPlttBase(&mTextureParams[*v2]);
+        SetTexImageParamAndPlttBase(&mTextureParams[*textureIndexCursor]);
         reg_G3_BEGIN_VTXS = 1;
         func_ov088_0217f418_inline1(0, 0);
-        func_ov088_0217f418_inline3(v1, 0x200);
+        func_ov088_0217f418_inline3(edgeX, 0x200);
         func_ov088_0217f418_inline1(0, 0x100);
-        func_ov088_0217f418_inline3(v1, -0x200);
-        v1 += 0x400;
+        func_ov088_0217f418_inline3(edgeX, -0x200);
+        edgeX += 0x400;
         func_ov088_0217f418_inline1(0x100, 0x100);
-        func_ov088_0217f418_inline3(v1, -0x200);
+        func_ov088_0217f418_inline3(edgeX, -0x200);
         func_ov088_0217f418_inline1(0x100, 0);
-        func_ov088_0217f418_inline3(v1, 0x200);
+        func_ov088_0217f418_inline3(edgeX, 0x200);
         reg_G3_END_VTXS = 0;
-        v2++;
-    } while (v2 < v3);
+        textureIndexCursor++;
+    } while (textureIndexCursor < textureIndexEnd);
 }

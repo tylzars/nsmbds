@@ -88,8 +88,8 @@ static inline ValueGaugeVoidNoArgFn func_ov054_0216e2f0_inline() {
     return &ValueGauge::AdvanceFollowFrameOffset;
 }
 
-static inline BOOL func_ov054_0215f7e4_inline(SlotPlayer *a) {
-    return a->mUnk_7a9 == SLOT_PLAYER_KIND_DEATH;
+static inline BOOL func_ov054_0215f7e4_inline(SlotPlayer *slotPlayer) {
+    return slotPlayer->mUnk_7a9 == SLOT_PLAYER_KIND_DEATH;
 }
 
 Process *CreateValueGauge(void) {
@@ -102,20 +102,20 @@ ValueGauge::~ValueGauge() {}
 
 s32 ValueGauge::TryInitOnCreate() {
     gValueGauge = this;
-    Unk02003bf8D v1;
-    func_0200429c(&v1, 3);
-    mAnchorPosX = v1.x;
-    mAnchorPosY = v1.y;
-    Unk02003bf8D v2;
-    func_0200429c(&v2, 4);
-    mFillPosX = v2.x;
-    mFillPosY = v2.y;
-    s32 v4;
-    s32 v3 = (s16) (mAnchorPosX - 46);
-    for (v4 = 0; v4 < 5; v4++) {
-        mIconPositions[v4].x = v3;
-        mIconPositions[v4].y = mAnchorPosY;
-        v3 += 23;
+    Unk02003bf8D anchorPos;
+    func_0200429c(&anchorPos, 3);
+    mAnchorPosX = anchorPos.x;
+    mAnchorPosY = anchorPos.y;
+    Unk02003bf8D fillPos;
+    func_0200429c(&fillPos, 4);
+    mFillPosX = fillPos.x;
+    mFillPosY = fillPos.y;
+    s32 iconIndex;
+    s32 iconHorizontalPos = (s16) (mAnchorPosX - 46);
+    for (iconIndex = 0; iconIndex < 5; iconIndex++) {
+        mIconPositions[iconIndex].x = iconHorizontalPos;
+        mIconPositions[iconIndex].y = mAnchorPosY;
+        iconHorizontalPos += 23;
     }
     mAnchorOffsetY = -20;
     mIconOffsetY = 0;
@@ -344,7 +344,7 @@ void ValueGauge::FillLaunchVelocity(Vector *outVelocity, Vector *iconPosition, s
 }
 
 void ValueGauge::CreateContentAtIcon(Vector *iconPosition, s32 iconIndex) {
-    CreateWithStartValues(PROCESS_KIND_CONTENT_OBJECT, 0x1887, iconPosition, 0, 0, 0);
+    CreateWithStartValues(PROCESS_KIND_CONTENT_OBJECT, 0x1887, iconPosition, NULL, NULL, NULL);
 }
 
 void ValueGauge::CreateContentWithVelocityAtIcon(Vector *iconPosition, s32 iconIndex) {
@@ -415,24 +415,26 @@ s32 ValueGauge::AdvanceOnExecute() {
 
 s32 ValueGauge::DrawObject() {
     if (mIconMask != 0) {
-        PlaneVector v1(gInverseZoomX, gInverseZoomY);
-        s32 v2;
-        for (v2 = 0; v2 < 5; v2++) {
-            if ((mIconMask & (1 << v2)) != 0) {
-                AddMainOamEntriesWithScale(gGaugeIconEntriesPtr, mIconPositions[v2].x,
-                                           mIconOffsetY + mIconPositions[v2].y, 0, 0, 0, &v1, 0, 0, 0);
+        PlaneVector inverseZoom(gInverseZoomX, gInverseZoomY);
+        s32 iconIndex;
+        for (iconIndex = 0; iconIndex < 5; iconIndex++) {
+            if ((mIconMask & (1 << iconIndex)) != 0) {
+                AddMainOamEntriesWithScale(gGaugeIconEntriesPtr, mIconPositions[iconIndex].x,
+                                           mIconOffsetY + mIconPositions[iconIndex].y, 0, 0, 0, &inverseZoom, 0, NULL,
+                                           0);
             }
         }
     }
     if (mAnchorVisible != 0) {
-        AddMainOamEntriesWithScale(gGaugeCellEntriesPtr, mFillPosX, mFillPosY + mAnchorOffsetY, 0, 0, 0, 0, 0, 0, 0);
-        AddMainOamEntriesWithScale(gGaugeAnchorEntriesPtr, mAnchorPosX, mAnchorPosY + mAnchorOffsetY, 0, 0, 0, 0, 0, 0,
+        AddMainOamEntriesWithScale(gGaugeCellEntriesPtr, mFillPosX, mFillPosY + mAnchorOffsetY, 0, 0, 0, NULL, 0, NULL,
                                    0);
+        AddMainOamEntriesWithScale(gGaugeAnchorEntriesPtr, mAnchorPosX, mAnchorPosY + mAnchorOffsetY, 0, 0, 0, NULL, 0,
+                                   NULL, 0);
     }
     return TRUE;
 }
 
 s32 ValueGauge::Release() {
-    gValueGauge = 0;
+    gValueGauge = NULL;
     return TRUE;
 }

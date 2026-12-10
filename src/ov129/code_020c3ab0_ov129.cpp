@@ -18,28 +18,28 @@
 #include "code_01ffc968.h"
 #include "ov130/mgvs_sound_ids.h"
 
-static inline s32 func_ov129_020c5a38_inline(s16 *p) {
-    s16 a = *p;
-    if (a < 0) {
-        a = -a;
+static inline s32 func_ov129_020c5a38_inline(s16 *valuePtr) {
+    s16 magnitude = *valuePtr;
+    if (magnitude < 0) {
+        magnitude = -magnitude;
     }
-    return a;
+    return magnitude;
 }
 
-static inline void func_ov129_020c4ea8_inline(Vector *a, const Vec3 &b) {
-    VEC_Subtract(a, &b, a);
+static inline void func_ov129_020c4ea8_inline(Vector *vector, const Vec3 &subtrahend) {
+    VEC_Subtract(vector, &subtrahend, vector);
 }
 
-static inline s32 func_ov129_020c4ea8_inlineB(Vector *a, const Vec3 &b) {
-    return VEC_DotProduct(a, &b);
+static inline s32 func_ov129_020c4ea8_inlineB(Vector *vector, const Vec3 &other) {
+    return VEC_DotProduct(vector, &other);
 }
 
-static inline s32 func_ov129_020c4ea8_inline2(s32 a) {
-    return a < 0 ? -a : a;
+static inline s32 func_ov129_020c4ea8_inline2(s32 value) {
+    return value < 0 ? -value : value;
 }
 
-static inline s32 func_ov129_020c4ea8_inline3(s32 a, s32 b) {
-    return ((s64) a * b + 0x800) >> 12;
+static inline s32 func_ov129_020c4ea8_inline3(s32 firstFactor, s32 secondFactor) {
+    return ((s64) firstFactor * secondFactor + 0x800) >> 12;
 }
 
 static inline void func_ov129_020c3d84_inline(s16 x, s16 y, s16 z) {
@@ -96,20 +96,24 @@ MultiRibbon *TryAllocMultiRibbonFromPoints(TouchPoint *firstPoint, TouchPoint *s
                 if (slotIndex != otherIndex && gMultiRibbonSlots[otherIndex]->mStatus != MULTI_RIBBON_STATUS_FREE &&
                     isMirrored == gMultiRibbonSlots[otherIndex]->mIsMirrored &&
                     gMultiRibbonSlots[otherIndex]->mStatus == MULTI_RIBBON_STATUS_NO_CROSSING) {
-                    TouchPoint n = secondPoint->ComputeDifference(firstPoint);
-                    TouchPoint o = gMultiRibbonSlots[otherIndex]->mFirstPoint.ComputeDifference(firstPoint);
-                    TouchPoint p = gMultiRibbonSlots[otherIndex]->mSecondPoint.ComputeDifference(firstPoint);
-                    if ((n.mPosX * o.mPosY - n.mPosY * o.mPosX) * (n.mPosX * p.mPosY - n.mPosY * p.mPosX) <= 0) {
+                    TouchPoint baseVector = secondPoint->ComputeDifference(firstPoint);
+                    TouchPoint firstOffset = gMultiRibbonSlots[otherIndex]->mFirstPoint.ComputeDifference(firstPoint);
+                    TouchPoint secondOffset = gMultiRibbonSlots[otherIndex]->mSecondPoint.ComputeDifference(firstPoint);
+                    if ((baseVector.mPosX * firstOffset.mPosY - baseVector.mPosY * firstOffset.mPosX) *
+                            (baseVector.mPosX * secondOffset.mPosY - baseVector.mPosY * secondOffset.mPosX) <=
+                        0) {
                         TouchPoint otherLine = gMultiRibbonSlots[otherIndex]->mSecondPoint.ComputeDifference(
                             &gMultiRibbonSlots[otherIndex]->mFirstPoint);
-                        n = otherLine;
+                        baseVector = otherLine;
                         TouchPoint toNewFirst =
                             firstPoint->ComputeDifference(&gMultiRibbonSlots[otherIndex]->mFirstPoint);
-                        o = toNewFirst;
+                        firstOffset = toNewFirst;
                         TouchPoint toNewSecond =
                             secondPoint->ComputeDifference(&gMultiRibbonSlots[otherIndex]->mFirstPoint);
-                        p = toNewSecond;
-                        if ((n.mPosX * o.mPosY - n.mPosY * o.mPosX) * (n.mPosX * p.mPosY - n.mPosY * p.mPosX) <= 0) {
+                        secondOffset = toNewSecond;
+                        if ((baseVector.mPosX * firstOffset.mPosY - baseVector.mPosY * firstOffset.mPosX) *
+                                (baseVector.mPosX * secondOffset.mPosY - baseVector.mPosY * secondOffset.mPosX) <=
+                            0) {
                             return NULL;
                         }
                     }
@@ -419,39 +423,39 @@ BOOL MultiRibbon::ApplyCrossedTargets() {
             PlaneVector planePoint(alongOffset, acrossOffset);
             PlaneVector lineStart(-mHalfLength, 0);
             PlaneVector lineEnd(mHalfLength, 0);
-            PlaneVector v12 = ComputePairDifference(&lineStart, &lineEnd.mX);
-            PlaneVector v13 = ComputePairDifference(&lineStart, &prevPlanePoint.mX);
-            PlaneVector v14 = ComputePairDifference(&lineStart, &planePoint.mX);
+            PlaneVector baseVector = ComputePairDifference(&lineStart, &lineEnd.mX);
+            PlaneVector firstOffset = ComputePairDifference(&lineStart, &prevPlanePoint.mX);
+            PlaneVector secondOffset = ComputePairDifference(&lineStart, &planePoint.mX);
             didCross = FALSE;
-            prevSign = v12.ComputeCrossProduct(&v13.mX);
-            s32 v17 = v12.ComputeCrossProduct(&v14.mX);
+            prevSign = baseVector.ComputeCrossProduct(&firstOffset.mX);
+            s32 secondSign = baseVector.ComputeCrossProduct(&secondOffset.mX);
             if (prevSign < -1) {
                 prevSign = -1;
             } else if (prevSign > 1) {
                 prevSign = 1;
             }
-            if (v17 < -1) {
-                v17 = -1;
-            } else if (v17 > 1) {
-                v17 = 1;
+            if (secondSign < -1) {
+                secondSign = -1;
+            } else if (secondSign > 1) {
+                secondSign = 1;
             }
-            if (prevSign * v17 <= 0 && prevSign > v17) {
-                v12 = ComputePairDifference(&prevPlanePoint, &planePoint.mX);
-                v13 = ComputePairDifference(&prevPlanePoint, &lineStart.mX);
-                v14 = ComputePairDifference(&prevPlanePoint, &lineEnd.mX);
-                segmentSign = v12.ComputeCrossProduct(&v13.mX);
-                v17 = v12.ComputeCrossProduct(&v14.mX);
+            if (prevSign * secondSign <= 0 && prevSign > secondSign) {
+                baseVector = ComputePairDifference(&prevPlanePoint, &planePoint.mX);
+                firstOffset = ComputePairDifference(&prevPlanePoint, &lineStart.mX);
+                secondOffset = ComputePairDifference(&prevPlanePoint, &lineEnd.mX);
+                segmentSign = baseVector.ComputeCrossProduct(&firstOffset.mX);
+                secondSign = baseVector.ComputeCrossProduct(&secondOffset.mX);
                 if (segmentSign < -1) {
                     segmentSign = -1;
                 } else if (segmentSign > 1) {
                     segmentSign = 1;
                 }
-                if (v17 < -1) {
-                    v17 = -1;
-                } else if (v17 > 1) {
-                    v17 = 1;
+                if (secondSign < -1) {
+                    secondSign = -1;
+                } else if (secondSign > 1) {
+                    secondSign = 1;
                 }
-                if (segmentSign * v17 <= 0) {
+                if (segmentSign * secondSign <= 0) {
                     didCross = TRUE;
                 }
             }
