@@ -66,7 +66,7 @@ const u16 gGlyphCodes[388] = {
 void InitTextRendering(void) {
     s32 a;
     void *b;
-    if (data_0203bcd4 == 0x4a) {
+    if (gRegionCode == 0x4a) {
         a = 0x1d;
     } else {
         a = 0x3c;
@@ -175,7 +175,7 @@ void ResetGlyphBuffers(u8 pixelOffset) {
     s32 wordCount;
     gPixelOffset = pixelOffset;
     gBufferIndex = 0;
-    if (data_0203bcd4 == 0x4a) {
+    if (gRegionCode == 0x4a) {
         wordCount = 0x1d;
     } else {
         wordCount = 0x3c;

@@ -461,7 +461,7 @@ s32 UnkStruct_02189604::TryInitOnCreate() {
     mBoundsOffset.mY = 0;
     mViewBoundsSize.mX = 0;
     mViewBoundsSize.mY = 0;
-    if ((*data_ov000_020ca2ac & 2) != 0) {
+    if ((*gLastEntryFlagsPointer & 2) != 0) {
         mIsUsed = 1;
     }
     SetCurrentFunc(&gStripDefaultFuncEntry);

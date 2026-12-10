@@ -21,7 +21,7 @@
 
 struct NNSG3dResFileHeader;
 
-extern OamSourceEntry *data_ov128_02103088[];
+extern OamSourceEntry *gDigitGlyphEntryLists[];
 
 class ValueTableScene;
 extern ValueTableScene *gLiveObject;
@@ -747,10 +747,10 @@ extern s16 gMoveKind;
 
 extern s16 gSharedAppearanceCount;
 
-class UnkStruct_020d4b9c;
+class NumberPopup;
 class StackedNumberPopup;
-extern UnkStruct_020d4b9c *gNumberPopups;
-extern UnkStruct_020d4b9c *gActivePopupHead;
+extern NumberPopup *gNumberPopups;
+extern NumberPopup *gActivePopupHead;
 
 extern s32 data_ov128_02105edc;
 

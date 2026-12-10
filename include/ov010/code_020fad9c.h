@@ -9,7 +9,7 @@ class RoundBanner;
 extern OamSourceEntry *data_ov052_0215c4c0[3];
 extern OamSourceEntry *data_ov052_0215c54c[10];
 extern OamSourceEntry gTimeUpTextEntries[4];
-typedef void (RoundBanner::*Unk02127840Fn)(void);
+typedef void (RoundBanner::*RoundBannerFn)(void);
 
 extern OamSourceEntry data_ov052_0215c828[];
 extern OamSourceEntry data_ov052_0215c84c[];

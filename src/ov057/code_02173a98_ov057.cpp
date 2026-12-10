@@ -25,16 +25,16 @@ static inline BOOL func_ov000_02098a10_inline(SlotPlayer *p) {
 
 inline Vector::Vector() {}
 
-static inline Unk02175764Fn GetPatrolFunc();
-static inline Unk02175764Fn func_ov057_021756b8_inline();
-static inline Unk02175764Fn func_ov057_02175700_inline();
-static inline Unk02175764Fn func_ov057_021756f8_inline();
-static inline Unk02175764Fn GetPatrolAfterLungeFunc();
-static inline Unk02175764Fn func_ov057_021756b0_inline();
+static inline WanwanFn GetPatrolFunc();
+static inline WanwanFn func_ov057_021756b8_inline();
+static inline WanwanFn func_ov057_02175700_inline();
+static inline WanwanFn func_ov057_021756f8_inline();
+static inline WanwanFn GetPatrolAfterLungeFunc();
+static inline WanwanFn func_ov057_021756b0_inline();
 static inline void func_ov057_0217501c_inline1(Wanwan *v1);
-static inline Unk02175764Fn func_ov057_021756e8_inline();
-static inline Unk02175764Fn func_ov057_02175728_inline();
-static inline Unk02175764Fn GetLungeFunc();
+static inline WanwanFn func_ov057_021756e8_inline();
+static inline WanwanFn func_ov057_02175728_inline();
+static inline WanwanFn GetLungeFunc();
 static inline Unk02173200Fn func_ov057_02175738_inline();
 
 static inline void func_ov057_0217501c_inline2(Wanwan *v1) {
@@ -44,23 +44,23 @@ static inline void func_ov057_0217501c_inline2(Wanwan *v1) {
     v1->RequestEnd();
 }
 
-static inline Unk02175764Fn func_ov057_02175748_inline() {
+static inline WanwanFn func_ov057_02175748_inline() {
     return &Wanwan::AdvancePatrol;
 }
 
-static inline Unk02175764Fn GetFaceTargetFunc() {
+static inline WanwanFn GetFaceTargetFunc() {
     return &Wanwan::AdvanceFaceTarget;
 }
 
-static inline Unk02175764Fn func_ov057_02175740_inline() {
+static inline WanwanFn func_ov057_02175740_inline() {
     return &Wanwan::AdvanceFaceTarget;
 }
 
-static inline Unk02175764Fn func_ov057_021756d8_inline() {
+static inline WanwanFn func_ov057_021756d8_inline() {
     return &Wanwan::AdvanceFaceTarget;
 }
 
-static inline Unk02175764Fn func_ov057_02175730_inline() {
+static inline WanwanFn func_ov057_02175730_inline() {
     return &Wanwan::AdvanceFlyApart;
 }
 
@@ -90,7 +90,7 @@ s32 Wanwan::TryCreateModelsOrLocateTexture() {
     return mChain.TryInitModelRenderObject();
 }
 
-BOOL Wanwan::SetCurrentFunc(Unk02175764Fn newFunc, s32 b) {
+BOOL Wanwan::SetCurrentFunc(WanwanFn newFunc, s32 b) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
             mCurrentFuncStep = -1;
@@ -194,7 +194,7 @@ void Wanwan::RefreshColliderOffset() {
 
 BOOL Wanwan::IsOutOfBounds(Vector *point, BoundsRect *bounds) {
     if (IsBoundsOutsideEverySlotView(point, bounds, mContainingRectId) ||
-        func_ov000_0209ae88(point, bounds, mContainingRectId)) {
+        IsBoundsOutsideRectById(point, bounds, mContainingRectId)) {
         return TRUE;
     }
     return FALSE;
@@ -678,23 +678,23 @@ BOOL Wanwan::AdvanceNormalState() {
     return TRUE;
 }
 
-static inline Unk02175764Fn GetPatrolFunc() {
+static inline WanwanFn GetPatrolFunc() {
     return &Wanwan::AdvancePatrol;
 }
 
-static inline Unk02175764Fn func_ov057_021756b8_inline() {
+static inline WanwanFn func_ov057_021756b8_inline() {
     return &Wanwan::AdvanceMoveAwayFromAnchor;
 }
 
-static inline Unk02175764Fn func_ov057_02175700_inline() {
+static inline WanwanFn func_ov057_02175700_inline() {
     return &Wanwan::AdvancePatrol;
 }
 
-static inline Unk02175764Fn func_ov057_021756f8_inline() {
+static inline WanwanFn func_ov057_021756f8_inline() {
     return &Wanwan::AdvanceFaceTarget;
 }
 
-static inline Unk02175764Fn GetPatrolAfterLungeFunc() {
+static inline WanwanFn GetPatrolAfterLungeFunc() {
     return &Wanwan::AdvancePatrolAfterLunge;
 }
 
@@ -766,7 +766,7 @@ const s32 gWanwanAccelerationXByFacing[2] = {0x20, -0x20};
 const s32 gWanwanMaxVelocityXByFacing[2] = {0x999, -0x999};
 const ColliderParams gWanwanColliderParams = {0, 0, 0xc000, 0xc000, 5, 0, 0x91, 0x400, 0, ResolveEnemyOrPlayerContact};
 
-static inline Unk02175764Fn func_ov057_021756b0_inline() {
+static inline WanwanFn func_ov057_021756b0_inline() {
     return &Wanwan::AdvanceFlyApart;
 }
 
@@ -777,15 +777,15 @@ static inline void func_ov057_0217501c_inline1(Wanwan *v1) {
     func_ov057_0217501c_inline2(v1);
 }
 
-static inline Unk02175764Fn func_ov057_021756e8_inline() {
+static inline WanwanFn func_ov057_021756e8_inline() {
     return &Wanwan::AdvanceFlyApart;
 }
 
-static inline Unk02175764Fn func_ov057_02175728_inline() {
+static inline WanwanFn func_ov057_02175728_inline() {
     return &Wanwan::AdvanceFlyApart;
 }
 
-static inline Unk02175764Fn GetLungeFunc() {
+static inline WanwanFn GetLungeFunc() {
     return &Wanwan::AdvanceLunge;
 }
 

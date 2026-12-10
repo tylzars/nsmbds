@@ -375,7 +375,7 @@ void SetScanLockFunctions(void (*lockFunction)(void *), void (*unlockFunction)(v
     sUnlockFunc = unlockFunction;
 }
 
-void MBi_MakeGameInfo(Unk02077340 *entry, MBGameRegistry *params, void *record) {
+void MBi_MakeGameInfo(GameInfoEntry *entry, MBGameRegistry *params, void *record) {
     u32 d;
     u32 e;
 
@@ -423,7 +423,7 @@ u32 MBi_ReadIconInfo(const u8 *path, void *buffer, s32 isLarge) {
     return 1;
 }
 
-void MB_UpdateGameInfoMember(Unk02077340 *entry, const void *records, u32 recordMask, u16 value) {
+void MB_UpdateGameInfoMember(GameInfoEntry *entry, const void *records, u32 recordMask, u16 value) {
     s32 i;
     u8 e;
 
@@ -450,8 +450,8 @@ s32 mystrlen(const u16 *string) {
     return b;
 }
 
-void MB_AddGameInfo(Unk02077340 *a) {
-    Unk02077340 *b;
+void MB_AddGameInfo(GameInfoEntry *a) {
+    GameInfoEntry *b;
 
     b = mbss.mUnk_00;
     if (b == 0) {
@@ -511,8 +511,8 @@ void MB_SendGameInfoBeacon(s32 ggid, u16 tgid, s32 attr) {
 }
 
 u32 MBi_ReadyBeaconSendStatus(void) {
-    Unk02077340 *a;
-    Unk02077340 *b;
+    GameInfoEntry *a;
+    GameInfoEntry *b;
     u32 c;
 
     a = mbss.mUnk_00;
@@ -535,7 +535,7 @@ u32 MBi_ReadyBeaconSendStatus(void) {
 }
 
 void MBi_InitSendFixedBeacon(void) {
-    Unk02077340 *a;
+    GameInfoEntry *a;
 
     if (mbss.mUnk_0c != 2) {
         return;
@@ -691,7 +691,7 @@ void MBi_SetSSIDToBssDesc(Unk02077768 *a, u32 b) {
 
 s32 MBi_GetStoreElement(Unk02077768 *a, void (*b)(s32, void *, s32)) {
     s32 i;
-    Unk02077340 *f;
+    GameInfoEntry *f;
     u16 e;
     Unk02097ed8 *d;
     Unk02077340G *c;
@@ -730,7 +730,7 @@ s32 MBi_GetStoreElement(Unk02077768 *a, void (*b)(s32, void *, s32)) {
 
 void MBi_CheckCompleteGameInfoFlagments(s32 a, void (*b)(s32, void *, s32)) {
     Unk02077340G *c;
-    Unk02077340 *d;
+    GameInfoEntry *d;
     u32 e;
 
     c = mbrsp;
@@ -761,7 +761,7 @@ void MBi_CheckCompleteGameInfoFlagments(s32 a, void (*b)(s32, void *, s32)) {
 void MB_CountGameInfoLifetime(void (*a)(s32, s32, s32), s32 b) {
     s32 c;
     s32 i;
-    Unk02077340 *e;
+    GameInfoEntry *e;
     u32 d;
     c = 0;
     for (i = 0; i < 16; i++) {
@@ -804,7 +804,7 @@ void MB_CountGameInfoLifetime(void (*a)(s32, s32, s32), s32 b) {
 }
 
 void MBi_AnalyzeBeacon(Unk02077768 *scanBlock, s32 entryIndex, u16 value) {
-    Unk02077340 *d;
+    GameInfoEntry *d;
 
     MBi_CheckTGID(scanBlock, entryIndex);
     MBi_CheckSeqNoFixed(entryIndex);

@@ -52,7 +52,7 @@ OamSourceEntry *gSubScreenEntryLists[7] = {gSecondPartEntries,       &gTargetEnt
 
 void func_02004564(Unk02055978 *a, Unk02003bf8E *b, void *c) {
     data_02085894[1] = a;
-    data_0208588c[1] = b;
+    gLayoutFiles[1] = b;
     data_02085884[1] = (Unk02055a0c *) c;
 }
 
@@ -151,13 +151,13 @@ void func_020042d8(Unk02003bf8B *a, Unk02003bf8B *b, s32 c, PlaneVector *d, u16 
 }
 
 void func_0200429c(Unk02003bf8D *v1, s32 v2) {
-    Unk02003bf8B *e = data_0208588c[0]->mEntries;
+    Unk02003bf8B *e = gLayoutFiles[0]->mEntries;
     v1->x = e[v2].mX;
     v1->y = e[v2].mY;
 }
 
 void AddMainOamEntriesAtEntryPos(s32 v1, void *a, s32 b, u8 c, u8 d, s32 e, u16 f, void *g, u8 h, s32 v2, s32 v3) {
-    Unk02003bf8B *p = data_0208588c[0]->mEntries;
+    Unk02003bf8B *p = gLayoutFiles[0]->mEntries;
     s32 x = p[v1].mX;
     s32 y = p[v1].mY;
     AddMainOamEntriesWithScale((OamSourceEntry *) a, x + v2, y + v3, b, c, d, (PlaneVector *) e, f,
@@ -165,7 +165,7 @@ void AddMainOamEntriesAtEntryPos(s32 v1, void *a, s32 b, u8 c, u8 d, s32 e, u16 
 }
 
 void AddSubOamEntriesAtEntryPos(s32 v1, void *a, s32 b, u8 c, u8 d, s32 e, u16 f, void *g, u8 h, s32 v2, s32 v3) {
-    Unk02003bf8B *p = data_0208588c[1]->mEntries;
+    Unk02003bf8B *p = gLayoutFiles[1]->mEntries;
     s32 x = p[v1].mX;
     s32 y = p[v1].mY;
     AddSubOamEntriesWithScale((OamSourceEntry *) a, x + v2, y + v3, b, c, d, (s32 *) e, f, (RotationCenter *) g, h);
@@ -184,7 +184,7 @@ void SubScreenAnimation::LoadSubScreen() {
     reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & 0xffcfffef) | 0x10;
     reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & 0x43) | 0x100;
     positionFile = (Unk02003bf8E *) LoadFileToHeapAndStoreCache(FILE_MENU_COMMON_USA_UI_O_2P_GAME_DL_BOOT_D_BNCL);
-    data_0208588c[0] = positionFile;
+    gLayoutFiles[0] = positionFile;
     func_0200429c(&secondPartEntry, 0);
     mSecondPartPosX = secondPartEntry.x;
     mSecondPartPosY = secondPartEntry.y;
@@ -194,7 +194,7 @@ void SubScreenAnimation::LoadSubScreen() {
     func_0200429c(&firstPartEntry, 3);
     mFirstPartPosX = firstPartEntry.x;
     mFirstPartPosY = firstPartEntry.y;
-    data_0208588c[0] = 0;
+    gLayoutFiles[0] = 0;
     FreeBlockIfNotNull(positionFile);
     mTargetPosY += 8;
     mFirstPartPosY += 12;
@@ -429,4 +429,4 @@ UnkStruct_02026014::~UnkStruct_02026014() {}
 u8 data_02085880[4];
 Unk02055978 *data_02085894[2];
 Unk02055a0c *data_02085884[2];
-Unk02003bf8E *data_0208588c[2];
+Unk02003bf8E *gLayoutFiles[2];

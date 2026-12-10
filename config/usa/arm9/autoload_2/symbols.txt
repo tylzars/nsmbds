@@ -18,12 +18,12 @@ _Z20AddObjectLinkToFrontP8LinkListP10ObjectLink kind:function(arm,size=0x38) add
 _Z19AddObjectLinkToBackP8LinkListP10ObjectLink kind:function(arm,size=0x38) addr:0x020438e8
 _Z16RemoveObjectLinkP8LinkListP10ObjectLink kind:function(arm,size=0x70) addr:0x02043920
 _Z27AddObjectLinkAfterOrToFrontP8LinkListP10ObjectLinkS2_ kind:function(arm,size=0x60) addr:0x02043990
-_Z27ComputeNextLinkAfterSubtreeP11Unk02043750 kind:function(arm,size=0x3c) addr:0x020439f0
-_Z25ComputeNextLinkDepthFirstP11Unk02043750 kind:function(arm,size=0x28) addr:0x02043a2c
-_Z21TryRemoveLeafTreeLinkP10ObjectTreeP11Unk02043750 kind:function(arm,size=0x78) addr:0x02043a54
-_Z28AddTreeLinkAsLastChildOrRootP10ObjectTreeP14ObjectTreeLinkP11Unk02043750 kind:function(arm,size=0x74) addr:0x02043acc
-_Z14ClearTreeLinksP11Unk02043750 kind:function(arm,size=0x18) addr:0x02043b40
-_Z13func_02043b58P11Unk02043750 kind:function(arm,size=0x14) addr:0x02043b58
+_Z27ComputeNextLinkAfterSubtreeP8TreeLink kind:function(arm,size=0x3c) addr:0x020439f0
+_Z25ComputeNextLinkDepthFirstP8TreeLink kind:function(arm,size=0x28) addr:0x02043a2c
+_Z21TryRemoveLeafTreeLinkP10ObjectTreeP8TreeLink kind:function(arm,size=0x78) addr:0x02043a54
+_Z28AddTreeLinkAsLastChildOrRootP10ObjectTreeP14ObjectTreeLinkP8TreeLink kind:function(arm,size=0x74) addr:0x02043acc
+_Z14ClearTreeLinksP8TreeLink kind:function(arm,size=0x18) addr:0x02043b40
+_Z13func_02043b58P8TreeLink kind:function(arm,size=0x14) addr:0x02043b58
 _Z26ComputeAngleFromComponentsii kind:function(arm,size=0x1a4) addr:0x02043b6c
 _Z13func_02043d10v kind:function(arm,size=0x20) addr:0x02043d10
 _Z21ComputeAngleToPointXZP6VectorS0_ kind:function(arm,size=0x2c) addr:0x02043d30
@@ -1811,7 +1811,7 @@ data_02085340 kind:data(any) addr:0x02085340
 data_02085344 kind:data(any) addr:0x02085344
 data_02085348 kind:data(any) addr:0x02085348
 data_02085350 kind:data(any) addr:0x02085350
-data_02085364 kind:data(word[30]) addr:0x02085364
+gFrmTexVramRanges kind:data(word[30]) addr:0x02085364
 data_020853dc kind:data(any) addr:0x020853dc
 data_020853e0 kind:data(any) addr:0x020853e0
 data_020853e4 kind:data(any) addr:0x020853e4

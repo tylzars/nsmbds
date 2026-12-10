@@ -53,10 +53,10 @@ static inline void func_ov129_0210a1ac_inline1(s32 a, s32 b, s32 c) {
 ScoreToken::ScoreToken() {}
 
 Process *func_ov129_0210d474() {
-    return new UnkStruct_021087ac();
+    return new MultiMissileScene();
 }
 
-void UnkStruct_021087ac::LoadBgAndObjGraphics() {
+void MultiMissileScene::LoadBgAndObjGraphics() {
     void *objectChars = LoadFileToHeapAndStoreCache(FILE_VS_SNOWBALL_D_2D_MGVS_YUKIDAMA_NCG_BIN);
     void *objectPalette = LoadFileToHeapAndStoreCache(FILE_VS_SNOWBALL_D_2D_MGVS_YUKIDAMA_NCL_BIN);
     void *backgroundChars = LoadFileToHeapAndStoreCache(FILE_VS_SNOWBALL_D_2D_MGVS_BG_YUKIDAMA_NCG_BIN);
@@ -95,7 +95,7 @@ s32 IsPlayerOnOpposingTeam(s32 playerIndex) {
     return (gTeamRow[playerIndex] & 1) != 0;
 }
 
-s32 UnkStruct_021087ac::TryInitOnCreate() {
+s32 MultiMissileScene::TryInitOnCreate() {
     u8 playerCount = gPresentParticipantCount;
     s32 firstTeamMask = 0;
     s32 secondTeamMask = 0;
@@ -219,7 +219,7 @@ s32 UnkStruct_021087ac::TryInitOnCreate() {
 
 inline Vector::Vector() {}
 
-void UnkStruct_021087ac::EnterRouletteOrCountdownState() {
+void MultiMissileScene::EnterRouletteOrCountdownState() {
     if (gPresentParticipantCount == 2) {
         mRoulette.mHandlerFunc = 0;
         EnterCountdownState();
@@ -232,13 +232,13 @@ void UnkStruct_021087ac::EnterRouletteOrCountdownState() {
     mHandlerFunc = gAdvanceRouletteFunc;
 }
 
-void UnkStruct_021087ac::AdvanceRouletteThenEnterCountdown() {
+void MultiMissileScene::AdvanceRouletteThenEnterCountdown() {
     if (mRoulette.AdvanceHandlerFuncUntilFinished() != 0) {
         EnterCountdownState();
     }
 }
 
-void UnkStruct_021087ac::EnterCountdownState() {
+void MultiMissileScene::EnterCountdownState() {
     mSecondsRemaining = 60;
     mSecondFramesRemaining = 0;
     mCountdownRemaining = 4;
@@ -246,7 +246,7 @@ void UnkStruct_021087ac::EnterCountdownState() {
     mHandlerFunc = gAdvanceCountdownThenEnterMainFunc;
 }
 
-void UnkStruct_021087ac::AdvanceCountdownThenEnterMain() {
+void MultiMissileScene::AdvanceCountdownThenEnterMain() {
     if (ApproachTargetValueHalfword(&mSecondFramesRemaining, 0, 1) == 0) {
         return;
     }
@@ -262,11 +262,11 @@ void UnkStruct_021087ac::AdvanceCountdownThenEnterMain() {
     }
 }
 
-void UnkStruct_021087ac::EnterMainState() {
+void MultiMissileScene::EnterMainState() {
     mHandlerFunc = gAdvanceSecondsThenEnterEndFunc;
 }
 
-void UnkStruct_021087ac::AdvanceSecondsThenEnterEnd() {
+void MultiMissileScene::AdvanceSecondsThenEnterEnd() {
     if (ApproachTargetValueHalfword(&mSecondFramesRemaining, 0, 1) == 0) {
         return;
     }
@@ -293,7 +293,7 @@ void UnkStruct_021087ac::AdvanceSecondsThenEnterEnd() {
     }
 }
 
-void UnkStruct_021087ac::EnterEndState() {
+void MultiMissileScene::EnterEndState() {
     EnterStandStateForPlayers();
     EnterNopStateForSupplies();
     mSecondFramesRemaining = 120;
@@ -301,7 +301,7 @@ void UnkStruct_021087ac::EnterEndState() {
     mHandlerFunc = gAdvanceEndTimerThenEnterResultFunc;
 }
 
-void UnkStruct_021087ac::AdvanceEndTimerThenEnterResult() {
+void MultiMissileScene::AdvanceEndTimerThenEnterResult() {
     if (ApproachTargetValueHalfword(&mSecondFramesRemaining, 0, 1) == 0) {
         return;
     }
@@ -354,13 +354,13 @@ void UnkStruct_021087ac::AdvanceEndTimerThenEnterResult() {
     EnterResultState();
 }
 
-void UnkStruct_021087ac::EnterResultState() {
+void MultiMissileScene::EnterResultState() {
     mHandlerFunc = gNopHandlerAfterResultFunc;
 }
 
-void UnkStruct_021087ac::NopHandler() {}
+void MultiMissileScene::NopHandler() {}
 
-s32 UnkStruct_021087ac::AdvanceOnExecute() {
+s32 MultiMissileScene::AdvanceOnExecute() {
     PTR_AT(LivePool, this, 0x29b8)->func_ov129_020bf920();
     (this->*mHandlerFunc)();
     UpdateSupplies();
@@ -369,7 +369,7 @@ s32 UnkStruct_021087ac::AdvanceOnExecute() {
     return 1;
 }
 
-s32 UnkStruct_021087ac::DrawObject() {
+s32 MultiMissileScene::DrawObject() {
     if (mRoulette.TryDrawTeamLineup() == 0) {
         mTeamScores[0].DrawIconsAndScore();
         mTeamScores[1].DrawIconsAndScore();
@@ -403,11 +403,11 @@ s32 UnkStruct_021087ac::DrawObject() {
     return 1;
 }
 
-s32 UnkStruct_021087ac::Release() {
+s32 MultiMissileScene::Release() {
     return 1;
 }
 
-s32 UnkStruct_021087ac::TryContinueVBlankWrite() {
+s32 MultiMissileScene::TryContinueVBlankWrite() {
     if (MultiCameraScene::TryContinueVBlankWrite() == 0) {
         return 0;
     }
@@ -425,7 +425,7 @@ s32 UnkStruct_021087ac::TryContinueVBlankWrite() {
     return 1;
 }
 
-void UnkStruct_021087ac::ResetForStartCode(s32 a) {
+void MultiMissileScene::ResetForStartCode(s32 a) {
     G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 1, 0x2e, 16, 16);
     ResetSupplies();
     ClearMissiles();
@@ -440,7 +440,7 @@ void UnkStruct_021087ac::ResetForStartCode(s32 a) {
     EnterRouletteOrCountdownState();
 }
 
-s32 UnkStruct_021087ac::TryAllowSceneFinish(s32 a) {
+s32 MultiMissileScene::TryAllowSceneFinish(s32 a) {
     return 1;
 }
 
@@ -1812,7 +1812,7 @@ void TeamScore::DrawIconsAndScore() {
     s32 isLocalTeam = 0;
     iconColumn = mPos.mX;
     iconRow = mPos.mY;
-    if (data_0203bcd4 != 74) {
+    if (gRegionCode != 74) {
         b = 2;
     }
     if (mPlayerMask & 1 << gOwnParticipantIndex) {
@@ -1976,4 +1976,4 @@ ScoreToken::~ScoreToken() {}
 
 Supply::~Supply() {}
 
-inline UnkStruct_021087ac::~UnkStruct_021087ac() {}
+inline MultiMissileScene::~MultiMissileScene() {}

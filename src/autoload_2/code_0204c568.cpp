@@ -353,8 +353,8 @@ s32 Process::RunDeletePass() {
 }
 
 s32 Process::IsAnyChildCreating() {
-    Unk02043750 *headLinks = &mLinks;
-    Unk02043750 *endLinks = ComputeNextLinkAfterSubtree(headLinks);
+    TreeLink *headLinks = &mLinks;
+    TreeLink *endLinks = ComputeNextLinkAfterSubtree(headLinks);
     ObjectTreeLink *childLinks = (ObjectTreeLink *) headLinks->mUnk_04;
     u32 isCreating;
     while (childLinks != 0 && childLinks != endLinks) {

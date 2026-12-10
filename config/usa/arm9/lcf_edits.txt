@@ -4584,7 +4584,7 @@ alias _Z19TryRequestBlockDataiiPviS_j TryRequestBlockData 0
 alias _Z19TryRequestBlockNodeiiPvj TryRequestBlockNode 0
 alias _Z20TryRequestBlockCountij TryRequestBlockCount 0
 alias _Z13func_020744c4j WBT_UnregisterBlock 0
-alias _Z13func_02074588P12Unk02072fc4NjPvS1_jt WBT_RegisterBlock 0
+alias _Z13func_02074588P16WBTBlockInfoListjPvS1_jt WBT_RegisterBlock 0
 alias _Z13func_02074680ii WBT_SetPacketSize 0
 alias _Z13func_0207472ci WBT_AidbitmapToAid 0
 alias _Z13func_02074764j WBT_SetOwnAid 0
@@ -4609,8 +4609,8 @@ inner gSubBg2ScrData 0x2b8
 alias data_ov002_020cd2b8 _ZTV16EntryMenuProcess 8
 alias data_ov097_02188844 _ZTV11SunaSurface 8
 inner ov018:@4479 8
-alias _ZN19UnkStruct_02018f28DC1Ev _ZN18UnkStruct_02018f28C1Ev 0
-alias _ZN19UnkStruct_02018f28DD1Ev _ZN18UnkStruct_02018f28D1Ev 0
+alias _ZN19UnkStruct_02018f28DC1Ev _ZN19AnimationHolderBaseC1Ev 0
+alias _ZN19UnkStruct_02018f28DD1Ev _ZN19AnimationHolderBaseD1Ev 0
 alias data_ov010_02126a0c _ZTV13TransientPool 8
 alias data_ov010_02126a2c _ZTV9Transient 8
 inner kindFuncs$3941 0x258
@@ -4637,7 +4637,7 @@ alias data_ov129_0211b6cc _ZTV7Missile 8
 alias data_ov129_0211b6ac _ZTV9TeamScore 8
 alias data_ov129_0211b704 _ZTV10ScoreToken 8
 alias data_ov129_0211b71c _ZTV18UnkStruct_0210921c 8
-alias data_ov129_0211b764 _ZTV18UnkStruct_021087ac 8
+alias data_ov129_0211b764 _ZTV17MultiMissileScene 8
 alias data_ov129_0211b7ec _ZTV18UnkStruct_0211b7ec 8
 alias data_ov129_02119bbc _ZTV17MultiDropBinScene 8
 

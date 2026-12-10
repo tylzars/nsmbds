@@ -62,8 +62,8 @@ s32 ScrollEdgeMarker::TryInitOnCreate() {
     } else {
         gTileMapView->InsertSortedScrollEdge(mPos.x + 0x10000, (u16) (initWord & 1), mContainingRectId, slot);
     }
-    if (data_ov000_020ca2ac != 0) {
-        *data_ov000_020ca2ac |= 1;
+    if (gLastEntryFlagsPointer != 0) {
+        *gLastEntryFlagsPointer |= 1;
     }
     return 0;
 }

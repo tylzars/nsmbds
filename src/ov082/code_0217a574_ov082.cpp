@@ -403,7 +403,7 @@ BOOL Gabon::RequestEndIfEveryPartOutside() {
     bounds.mHalfWidth = mEndBoundsSize.mX << 11;
     bounds.mHalfHeight = mEndBoundsSize.mY << 11;
     if (IsBoundsOutsideEverySlotView(&mPos, &bounds, mContainingRectId) != 0 ||
-        func_ov000_0209ae88(&mPos, &bounds, mContainingRectId) != 0) {
+        IsBoundsOutsideRectById(&mPos, &bounds, mContainingRectId) != 0) {
         v3 = v3 + 1;
     }
     bounds.mOffsetX = mBoundsOffset.mX << 12;
@@ -411,7 +411,7 @@ BOOL Gabon::RequestEndIfEveryPartOutside() {
     bounds.mHalfWidth = 0x18000;
     bounds.mHalfHeight = 0x18000;
     if (IsBoundsOutsideEverySlotView(&mProjectilePos, &bounds, mContainingRectId) != 0 ||
-        func_ov000_0209ae88(&mProjectilePos, &bounds, mContainingRectId) != 0) {
+        IsBoundsOutsideRectById(&mProjectilePos, &bounds, mContainingRectId) != 0) {
         v3 = v3 + 1;
     }
     if (v3 != 2) {

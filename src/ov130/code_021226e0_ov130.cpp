@@ -108,17 +108,17 @@ PlainEntryCell gPlainEntryCells[36] = {
 u8 data_ov130_021395e0;
 u8 data_ov130_021395e8;
 u8 gPickedLevelImageGroupPlusOne;
-s32 data_ov130_021395f0;
+s32 gSelectedEntryGroup;
 s32 data_ov130_021395f4;
 s32 data_ov130_021395f8;
-s32 data_ov130_02139600;
+s32 gSelectedLevel;
 u16 data_ov130_021395ec;
 PlainEntryCell gPickedPlainEntryCell;
 s32 data_ov130_021395fc;
 
 void ResetMenuArchivesAndSound(void) {
     data_ov130_021395fc = 0;
-    data_ov130_021395f0 = 0;
+    gSelectedEntryGroup = 0;
     gPickedRecordIndex = -1;
     UnloadArchiveSlotsLoadedFromFile();
     StopMusic(0);

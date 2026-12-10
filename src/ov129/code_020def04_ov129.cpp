@@ -173,11 +173,11 @@ s32 MultiRingPieceScene::DrawObject() {
     if (mUnk_2400 == 1) {
         if (mCurrentPlayer == gOwnParticipantIndex) {
             if (mUnk_23fe == 1) {
-                DrawEntriesOnBoth(data_ov129_02120df0[0], data_0203bcd4 == 74 ? 24 : 38, data_0203bcd4 == 74 ? 96 : 160,
-                                  -1, 1);
+                DrawEntriesOnBoth(data_ov129_02120df0[0], gRegionCode == 74 ? 24 : 38, gRegionCode == 74 ? 96 : 160, -1,
+                                  1);
             } else {
-                DrawEntriesOnBoth(data_ov129_02120df0[1], data_0203bcd4 == 74 ? 24 : 38, data_0203bcd4 == 74 ? 96 : 160,
-                                  -1, 1);
+                DrawEntriesOnBoth(data_ov129_02120df0[1], gRegionCode == 74 ? 24 : 38, gRegionCode == 74 ? 96 : 160, -1,
+                                  1);
             }
         }
         DrawEntriesOnBoth(data_ov129_02120d60[mPiecesTakenCount], 24, 64, -1, 1);
@@ -410,7 +410,7 @@ BOOL MultiRingPieceScene::IsTouchPressedInNextPlayerBox() {
     if (isTouchPressed == 0) {
         return 0;
     }
-    s32 regionCode = data_0203bcd4;
+    s32 regionCode = gRegionCode;
     PlaneVector touchPos(gTouchRecords[playerIndex].mX, gTouchRecords[playerIndex].mY);
     if (regionCode == 74) {
         if (touchPos.mX >= 0 && touchPos.mX <= 48 && touchPos.mY >= 80 && touchPos.mY <= 111) {
@@ -695,7 +695,7 @@ void MultiRingPieceScene::NopHandler() {}
 
 BOOL MultiRingPieceScene::DoesAnotherRoundRemain() {
     u32 roundLimit = 3;
-    switch (data_ov130_02139600) {
+    switch (gSelectedLevel) {
         case 1:
             roundLimit = 5;
             break;

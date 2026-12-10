@@ -125,7 +125,7 @@ s32 ValueExchangeScreen::AdvanceOnExecute() {
     }
     switch (mState) {
         case 0:
-            if (func_020032c8_inline(data_02088800)) {
+            if (func_020032c8_inline(gConnectionLevel)) {
                 RunOrQueueCallbackWithStage(func_020037b4, 0, 90, 2);
                 mState = 1;
                 mElapsedFrames = 0;

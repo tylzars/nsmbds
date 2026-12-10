@@ -39,7 +39,7 @@ public:
     BOOL TryInitModelAndAnmEntries();
 
     /* 00 */ ModelRenderAnimationBlend mModelAndAnimation;
-    /* c4 */ UnkStruct_02018f28 mUnk_c4;
+    /* c4 */ AnimationHolderBase mUnk_c4;
     /* dc */ u8 pad_dc[0x8];
     /* e4 */ Vector mPos;
     /* f4 */ u8 pad_f4[0x4];

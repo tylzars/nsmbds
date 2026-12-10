@@ -54,10 +54,10 @@ public:
     /* 60 */ MtxFx43 mDrawMatrix;
 };
 
-class UnkStruct_02018f28 {
+class AnimationHolderBase {
 public:
-    UnkStruct_02018f28();
-    virtual ~UnkStruct_02018f28();
+    AnimationHolderBase();
+    virtual ~AnimationHolderBase();
 
     /* 04 */ NNSG3dRenderObj *mRenderObject;
     /* 08 */ NNSG3dResMdl *mModelResource;
@@ -86,8 +86,8 @@ public:
 
 struct TextureParams;
 
-// Several owners declare the base UnkStruct_02018f28 and cast to this class to call its methods.
-class AnimationHolder : public UnkStruct_02018f28 {
+// Several owners declare the base AnimationHolderBase and cast to this class to call its methods.
+class AnimationHolder : public AnimationHolderBase {
 public:
     AnimationHolder();
     virtual ~AnimationHolder();

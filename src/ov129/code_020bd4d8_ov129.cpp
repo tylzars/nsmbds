@@ -33,99 +33,99 @@ static inline void SubtractVectorInPlace(Vector *a, const Vec3 &b) {
     VEC_Subtract(a, &b, a);
 }
 
-static inline const Unk020bf710Fn &func_ov129_020be3bc_inline() {
+static inline const MultiCharacterFn &func_ov129_020be3bc_inline() {
     return &MultiCharacter::AdvanceFallOutThenRestart;
 }
 
-static inline const Unk020bf710Fn &func_ov129_020bf31c_inline2() {
+static inline const MultiCharacterFn &func_ov129_020bf31c_inline2() {
     return &MultiCharacter::AdvanceLaunchAfterTimer;
 }
 
-static inline const Unk020bf710Fn &func_ov129_020bf3a0_inline2() {
+static inline const MultiCharacterFn &func_ov129_020bf3a0_inline2() {
     return &MultiCharacter::AdvanceHidden;
 }
 
-static inline const Unk020bf710Fn &func_ov129_020bf3a0_inline() {
+static inline const MultiCharacterFn &func_ov129_020bf3a0_inline() {
     return &MultiCharacter::AdvanceHidden;
 }
 
-static inline const Unk020bf710Fn &func_ov129_020bed78_inline2() {
+static inline const MultiCharacterFn &func_ov129_020bed78_inline2() {
     return &MultiCharacter::AdvanceLowerOffscreen;
 }
 
-static inline const Unk020bf710Fn &func_ov129_020bf31c_inline() {
+static inline const MultiCharacterFn &func_ov129_020bf31c_inline() {
     return &MultiCharacter::AdvanceLaunchAfterTimer;
 }
 
-static inline const Unk020bf710Fn &func_ov129_020bf08c_inline() {
+static inline const MultiCharacterFn &func_ov129_020bf08c_inline() {
     return &MultiCharacter::AdvanceRisingMove;
 }
 
-static inline const Unk020bf710Fn &func_ov129_020bf31c_inline3() {
+static inline const MultiCharacterFn &func_ov129_020bf31c_inline3() {
     return &MultiCharacter::AdvanceLaunchAfterTimer;
 }
 
-static inline const Unk020bf710Fn &func_ov129_020bee8c_inline2() {
+static inline const MultiCharacterFn &func_ov129_020bee8c_inline2() {
     return &MultiCharacter::AdvanceRiseOffscreen;
 }
 
-static inline const Unk020bf710Fn &func_ov129_020be4b0_inline() {
+static inline const MultiCharacterFn &func_ov129_020be4b0_inline() {
     return &MultiCharacter::AdvanceTimerThenRestart;
 }
 
-static inline const Unk020bf710Fn &func_ov129_020be684_inline2() {
+static inline const MultiCharacterFn &func_ov129_020be684_inline2() {
     return &MultiCharacter::AdvanceHurtTimer;
 }
 
-static inline const Unk020bf710Fn &func_ov129_020bf3d4_inline3() {
+static inline const MultiCharacterFn &func_ov129_020bf3d4_inline3() {
     return &MultiCharacter::AdvanceHiddenTimerThenAppear;
 }
 
-static inline const Unk020bf710Fn &func_ov129_020be3bc_inline2() {
+static inline const MultiCharacterFn &func_ov129_020be3bc_inline2() {
     return &MultiCharacter::AdvanceFallOutThenRestart;
 }
 
-static inline const Unk020bf710Fn &func_ov129_020bee8c_inline() {
+static inline const MultiCharacterFn &func_ov129_020bee8c_inline() {
     return &MultiCharacter::AdvanceRiseOffscreen;
 }
 
-static inline const Unk020bf710Fn &func_ov129_020be4b0_inline2() {
+static inline const MultiCharacterFn &func_ov129_020be4b0_inline2() {
     return &MultiCharacter::AdvanceTimerThenRestart;
 }
 
-static inline const Unk020bf710Fn &func_ov129_020bf3a0_inline3() {
+static inline const MultiCharacterFn &func_ov129_020bf3a0_inline3() {
     return &MultiCharacter::AdvanceHidden;
 }
 
-static inline const Unk020bf710Fn &func_ov129_020bf3d4_inline() {
+static inline const MultiCharacterFn &func_ov129_020bf3d4_inline() {
     return &MultiCharacter::AdvanceHiddenTimerThenAppear;
 }
 
-static inline const Unk020bf710Fn &func_ov129_020bf3d4_inline2() {
+static inline const MultiCharacterFn &func_ov129_020bf3d4_inline2() {
     return &MultiCharacter::AdvanceHiddenTimerThenAppear;
 }
 
-static inline const Unk020bf710Fn &func_ov129_020bed78_inline() {
+static inline const MultiCharacterFn &func_ov129_020bed78_inline() {
     return &MultiCharacter::AdvanceLowerOffscreen;
 }
 
-static inline const Unk020bf710Fn &func_ov129_020be3bc_inline3() {
+static inline const MultiCharacterFn &func_ov129_020be3bc_inline3() {
     return &MultiCharacter::AdvanceFallOutThenRestart;
 }
 
-static inline const Unk020bf710Fn &func_ov129_020bf08c_inline2() {
+static inline const MultiCharacterFn &func_ov129_020bf08c_inline2() {
     return &MultiCharacter::AdvanceRisingMove;
 }
 
-static inline const Unk020bf710Fn &func_ov129_020be8e0_inline() {
+static inline const MultiCharacterFn &func_ov129_020be8e0_inline() {
     return &MultiCharacter::AdvanceFallingMove;
 }
 
-static inline const Unk020bf710Fn &func_ov129_020be684_inline() {
+static inline const MultiCharacterFn &func_ov129_020be684_inline() {
     return &MultiCharacter::AdvanceHurtTimer;
 }
 
-static inline const Unk020bf710Fn &func_ov129_020bee8c_inline3() {
+static inline const MultiCharacterFn &func_ov129_020bee8c_inline3() {
     return &MultiCharacter::AdvanceRiseOffscreen;
 }
 

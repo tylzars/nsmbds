@@ -156,7 +156,7 @@ void HammerBros::ReactToProjectile() {
     }
     StartSoundId(SE_EMY_KAME_KERU, &mPos);
     mTargetVelocity.y = -0x4000;
-    StartDefeatedFlight(data_ov000_020c4ed4[mFacing], 0x3000, -0x300, 0);
+    StartDefeatedFlight(gSideVelocityX[mFacing], 0x3000, -0x300, 0);
     CreateRandomContent();
 }
 

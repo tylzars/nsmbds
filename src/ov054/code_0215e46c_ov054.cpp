@@ -85,7 +85,7 @@ void CourseScene::InitCourseSetup() {
     data_ov000_020cadfc[0] = 0;
     data_ov000_020cadfc[1] = 0;
     func_0201de54(data_02085a5c);
-    data_0208588c[0] = (Unk02003bf8E *) data_ov000_020ca8d4;
+    gLayoutFiles[0] = (Unk02003bf8E *) data_ov000_020ca8d4;
     gExecuteBlockedMask = 6;
     gDrawBlockedMask = 0;
     gTileMapViewEnabled = 1;
@@ -165,13 +165,13 @@ void CourseScene::InitCourseSetup() {
         s32 v11 = gSlotEntryPositions[v8].y;
         s32 v12 = gSlotEntryPositions[v8].z;
         v5.x = v10;
-        data_ov000_020caeb8[v8].x = v10;
+        gSlotViewCenterPos[v8].x = v10;
         gSlotViewVelocity[v8].x = v9;
         v5.y = v11;
-        data_ov000_020caeb8[v8].y = v11;
+        gSlotViewCenterPos[v8].y = v11;
         gSlotViewVelocity[v8].y = v9;
         v5.z = v12;
-        data_ov000_020caeb8[v8].z = v12;
+        gSlotViewCenterPos[v8].z = v12;
         gSlotViewVelocity[v8].z = v9;
     }
     gTileMapView = (TileMapView *) CreateChildOrNullIfEndRequested(PROCESS_KIND_TILE_MAP_VIEW_PROCESS, this, 0, 0);

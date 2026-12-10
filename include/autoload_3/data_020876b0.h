@@ -17,4 +17,4 @@ struct Unk020876b0 {
     /* 16 */ u16 mRunMask;
 };
 
-extern Unk020876b0 data_020876b0[2];
+extern Unk020876b0 gSlotActionMasks[2];

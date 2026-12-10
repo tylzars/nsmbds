@@ -127,7 +127,7 @@ void Wakaba::StartDefeatedFlight(s32 a, s32 b, s32 c, u8 d) {
 s32 Wakaba::ReactToHazard() {
     mTargetVelocity.y = -0x4000;
     StartSoundId(SE_EMY_KAME_KERU, &mPos);
-    ReactiveObject::StartDefeatedFlight(data_ov000_020c4ed4[mHazardSide], 0x3000, -0x300, 0);
+    ReactiveObject::StartDefeatedFlight(gSideVelocityX[mHazardSide], 0x3000, -0x300, 0);
     mBehaviorState = 0;
     return SetCurrentFunc(&gDefeatedFallFuncEntry);
 }

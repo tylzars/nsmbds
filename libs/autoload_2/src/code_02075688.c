@@ -425,10 +425,10 @@ s32 MB_RegisterFile(u8 *rangeTable, Unk02076170B *source) {
         OS_RestoreInterrupts(intr);
         return 0;
     }
-    MBi_MakeGameInfo((struct Unk02077340 *) (data_0209804c->mUnk_1788[idx].mUnk_0e4),
+    MBi_MakeGameInfo((struct GameInfoEntry *) (data_0209804c->mUnk_1788[idx].mUnk_0e4),
                      (struct MBGameRegistry *) rangeTable, &data_0209804c->mUnk_1300);
     data_0209804c->mUnk_1788[idx].mUnk_599 = idx;
-    MB_AddGameInfo((struct Unk02077340 *) (data_0209804c->mUnk_1788[idx].mUnk_0e4));
+    MB_AddGameInfo((struct GameInfoEntry *) (data_0209804c->mUnk_1788[idx].mUnk_0e4));
     data_0209804c->mUnk_1788[idx].mUnk_597 = data_02097ecc++;
     data_0209804c->mUnk_1788[idx].mUnk_5c6 = 1;
     data_0209804c->mUnk_1788[idx].mUnk_5a4.mUnk_18 = source;
@@ -813,7 +813,7 @@ void MBi_CommParentCallback(s32 eventCode, Unk02075688M *eventData) {
         case 28:
             for (k = 0; k < 16; k++) {
                 if (data_0209804c->mUnk_1788[k].mUnk_5ca != 0 && data_0209804c->mUnk_1788[k].mUnk_5c8 != 0) {
-                    MB_UpdateGameInfoMember((struct Unk02077340 *) data_0209804c->mUnk_1788[k].mUnk_0e4,
+                    MB_UpdateGameInfoMember((struct GameInfoEntry *) data_0209804c->mUnk_1788[k].mUnk_0e4,
                                             data_0209804c->mUnk_1340, data_0209804c->mUnk_1788[k].mUnk_5c6,
                                             data_0209804c->mUnk_1788[k].mUnk_5c8);
                     data_0209804c->mUnk_1788[k].mUnk_5c8 = 0;

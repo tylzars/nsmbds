@@ -1862,7 +1862,7 @@ void func_020492a0(void) {
     s32 m;
     Unk02048890E *e;
     Unk0208b7c4 *g = gBlockSession;
-    Unk02048890 *h = &g->mUnk_440;
+    BlockRequestState *h = &g->mUnk_440;
     s32 a;
 
     if (g == 0) {
@@ -1952,7 +1952,7 @@ void func_020492a0(void) {
     h->mUnk_354c = h->mUnk_354c & ~a;
 }
 
-void RegisterBlockForNode(Unk02048890 *h, Unk02048890N *n, u32 k) {
+void RegisterBlockForNode(BlockRequestState *h, Unk02048890N *n, u32 k) {
     u32 s;
     s32 m;
     s32 i;
@@ -1973,7 +1973,7 @@ void RegisterBlockForNode(Unk02048890 *h, Unk02048890N *n, u32 k) {
                 buf = n->mUnk_c0[0];
             }
             a = c;
-            WBT_RegisterBlock((Unk02072fc4N *) &n->mUnk_04, a, (void *) data_0208025c, buf, len, 0);
+            WBT_RegisterBlock((WBTBlockInfoList *) &n->mUnk_04, a, (void *) data_0208025c, buf, len, 0);
             func_02048fbc(h, n);
         }
         p = &n->mUnk_84;
@@ -1996,7 +1996,7 @@ void RegisterBlockForNode(Unk02048890 *h, Unk02048890N *n, u32 k) {
     OS_RestoreInterrupts(s);
 }
 
-Unk02048890N *func_0204916c(Unk02048890 *h, s32 a, s32 b) {
+Unk02048890N *func_0204916c(BlockRequestState *h, s32 a, s32 b) {
     Unk02048890N *n;
 
     for (n = h->mUnk_3544; n != 0; n = n->mUnk_00) {
@@ -2008,7 +2008,7 @@ Unk02048890N *func_0204916c(Unk02048890 *h, s32 a, s32 b) {
     return n;
 }
 
-Unk02048890N *func_020490f4(Unk02048890 *h, s32 a, s32 b) {
+Unk02048890N *func_020490f4(BlockRequestState *h, s32 a, s32 b) {
     Unk02048890N *n;
 
     for (n = h->mUnk_3548; n != 0; n = n->mUnk_00) {
@@ -2026,7 +2026,7 @@ Unk02048890N *func_020490f4(Unk02048890 *h, s32 a, s32 b) {
     return n;
 }
 
-Unk02048890N *func_020490bc(Unk02048890 *h, s32 a) {
+Unk02048890N *func_020490bc(BlockRequestState *h, s32 a) {
     Unk02048890N *n;
 
     for (n = h->mUnk_3544; n != 0; n = n->mUnk_00) {
@@ -2060,7 +2060,7 @@ void func_02049044(Unk02048890N **a, Unk02048890N **b, Unk02048890N *c) {
     OS_RestoreInterrupts(s);
 }
 
-Unk02048890N *func_02048ff4(Unk02048890 *h) {
+Unk02048890N *func_02048ff4(BlockRequestState *h) {
     Unk02048890N *n;
 
     n = h->mUnk_3540;
@@ -2070,24 +2070,24 @@ Unk02048890N *func_02048ff4(Unk02048890 *h) {
     return n;
 }
 
-void func_02048fbc(Unk02048890 *h, Unk02048890N *n) {
+void func_02048fbc(BlockRequestState *h, Unk02048890N *n) {
     func_02049044(&h->mUnk_3548, &h->mUnk_3544, n);
     n->mUnk_80 = 2;
 }
 
-void func_02048f84(Unk02048890 *h, Unk02048890N *n) {
+void func_02048f84(BlockRequestState *h, Unk02048890N *n) {
     func_02049044(&h->mUnk_3544, &h->mUnk_3548, n);
     n->mUnk_80 = 3;
 }
 
-void func_02048f3c(Unk02048890 *h, Unk02048890N *n) {
+void func_02048f3c(BlockRequestState *h, Unk02048890N *n) {
     func_02049044(&h->mUnk_3548, &h->mUnk_3540, n);
     n->mUnk_80 = 0;
     h->mUnk_3564 = h->mUnk_3564 - 1;
 }
 
 void func_02048ed4(Unk02048ed4 *a) {
-    Unk02048890 *h = &gBlockSession->mUnk_440;
+    BlockRequestState *h = &gBlockSession->mUnk_440;
 
     func_020487c0((Unk02048120 *)h, a->mUnk_38);
     gBlockSession->mUnk_1c = a;
@@ -2137,7 +2137,7 @@ void func_02048db4(void) {
 
 void ProcessPortMessage(Unk02048c50 *a) {
     Unk0208b7c4 *g = gBlockSession;
-    Unk02048890 *h = &g->mUnk_440;
+    BlockRequestState *h = &g->mUnk_440;
     s32 bit;
     u32 x;
     u16 y;
@@ -2186,8 +2186,8 @@ void ProcessPortMessage(Unk02048c50 *a) {
 void ProcessBlockRequestMessage(Unk02048890M *p) {
     s32 index;
     Unk02048890D *argsA;
-    Unk02048890 *state;
-    Unk02048890 *stateB;
+    BlockRequestState *state;
+    BlockRequestState *stateB;
     s32 entryOffset;
     s32 bitsC;
     s32 word;
@@ -2536,7 +2536,7 @@ void StartParentBlockSession(u16 a, void (*b)(s32 a), void *(*c)(void *, s32, vo
         j->mUnk_3544 = l;
         l->mUnk_084 = 1;
         MI_CpuFill8(l, 0, sizeof(*l));
-        WBT_RegisterBlock((Unk02072fc4N *) l->mUnk_004, 0x20000, (void *) data_0208025c, i->mUnk_20,
+        WBT_RegisterBlock((WBTBlockInfoList *) l->mUnk_004, 0x20000, (void *) data_0208025c, i->mUnk_20,
                           gBlockSession->mUnk_24, 0);
         i->mUnk_0c = 1;
         func_02047cf0();
@@ -2671,7 +2671,7 @@ void func_02047e94(void) {
 }
 
 void WorkerBlockReadLoop(void *a) {
-    Unk02048890 *q = &gBlockSession->mUnk_440;
+    BlockRequestState *q = &gBlockSession->mUnk_440;
     s32 i;
     u32 s;
     Unk02048890N *r;

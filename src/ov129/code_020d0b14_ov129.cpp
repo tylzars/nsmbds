@@ -18,83 +18,83 @@
 
 s32 data_ov129_021192fc[2] = {0xc, 0x2f};
 
-static inline Unk020d0b14Fn func_ov129_020d12d8_inline() {
+static inline MultiPieceZoneSceneIndexFn func_ov129_020d12d8_inline() {
     return &MultiPieceZoneScene::AdvanceEntranceFrameUp;
 }
 
-static inline Unk020d0b14Fn func_ov129_020d25b8_inline() {
+static inline MultiPieceZoneSceneIndexFn func_ov129_020d25b8_inline() {
     return &MultiPieceZoneScene::AdvanceTimerThenShow;
 }
 
-static inline Unk020d0b14Fn func_ov129_020d13d0_inline() {
+static inline MultiPieceZoneSceneIndexFn func_ov129_020d13d0_inline() {
     return &MultiPieceZoneScene::ClearEntranceActorCounter;
 }
 
-static inline Unk020d0b14Fn func_ov129_020d0d88_inline() {
+static inline MultiPieceZoneSceneIndexFn func_ov129_020d0d88_inline() {
     return &MultiPieceZoneScene::func_ov129_020d0d88;
 }
 
-static inline Unk020d0b14FnB func_ov129_020d2c70_inline() {
+static inline MultiPieceZoneSceneVoidNoArgFn func_ov129_020d2c70_inline() {
     return &MultiPieceZoneScene::AdvancePiecesAndEntranceActors;
 }
 
-static inline Unk020d0b14FnB func_ov129_020d2cb0_inline() {
+static inline MultiPieceZoneSceneVoidNoArgFn func_ov129_020d2cb0_inline() {
     return &MultiPieceZoneScene::SetupEntranceActorsThenEnterState;
 }
 
-static inline Unk020d0b14Fn func_ov129_020d1fdc_inline() {
+static inline MultiPieceZoneSceneIndexFn func_ov129_020d1fdc_inline() {
     return &MultiPieceZoneScene::SetRiseSpeedAndNextStep;
 }
 
-static inline Unk020d0b14Fn func_ov129_020d1264_inline() {
+static inline MultiPieceZoneSceneIndexFn func_ov129_020d1264_inline() {
     return &MultiPieceZoneScene::AdvanceEntranceFrameDown;
 }
 
-static inline Unk020d0b14Fn func_ov129_020d0cd0_inline() {
+static inline MultiPieceZoneSceneIndexFn func_ov129_020d0cd0_inline() {
     return &MultiPieceZoneScene::StopZoneTileBlockAndWrite;
 }
 
-static inline Unk020d0b14Fn func_ov129_020d2344_inline() {
+static inline MultiPieceZoneSceneIndexFn func_ov129_020d2344_inline() {
     return &MultiPieceZoneScene::AdvanceDragUntilRelease;
 }
 
-static inline Unk020d0b14Fn func_ov129_020d22e8_inline() {
+static inline MultiPieceZoneSceneIndexFn func_ov129_020d22e8_inline() {
     return &MultiPieceZoneScene::AdvanceTimerThenStartRemoval;
 }
 
-static inline Unk020d0b14Fn func_ov129_020d22e4_inline() {
+static inline MultiPieceZoneSceneIndexFn func_ov129_020d22e4_inline() {
     return &MultiPieceZoneScene::NopStateHandler;
 }
 
-static inline Unk020d0b14Fn func_ov129_020d204c_inline() {
+static inline MultiPieceZoneSceneIndexFn func_ov129_020d204c_inline() {
     return &MultiPieceZoneScene::AdvanceMoveInZone;
 }
 
-static inline Unk020d0b14Fn func_ov129_020d1e60_inline() {
+static inline MultiPieceZoneSceneIndexFn func_ov129_020d1e60_inline() {
     return &MultiPieceZoneScene::AdvanceFallToTargetY;
 }
 
-static inline Unk020d0b14Fn func_ov129_020d0cec_inline() {
+static inline MultiPieceZoneSceneIndexFn func_ov129_020d0cec_inline() {
     return &MultiPieceZoneScene::AdvanceZoneTileBlockImage;
 }
 
-static inline Unk020d0b14FnB func_ov129_020d2c88_inline() {
+static inline MultiPieceZoneSceneVoidNoArgFn func_ov129_020d2c88_inline() {
     return &MultiPieceZoneScene::AdvanceMainState;
 }
 
-static inline Unk020d0b14Fn func_ov129_020d1ebc_inline() {
+static inline MultiPieceZoneSceneIndexFn func_ov129_020d1ebc_inline() {
     return &MultiPieceZoneScene::AdvanceRiseOffscreenThenRelocate;
 }
 
-static inline Unk020d0b14Fn func_ov129_020d12d4_inline() {
+static inline MultiPieceZoneSceneIndexFn func_ov129_020d12d4_inline() {
     return &MultiPieceZoneScene::func_ov129_020d12d4;
 }
 
-static inline Unk020d0b14Fn func_ov129_020d1e00_inline() {
+static inline MultiPieceZoneSceneIndexFn func_ov129_020d1e00_inline() {
     return &MultiPieceZoneScene::AdvanceRestartPiece;
 }
 
-static inline Unk020d0b14Fn func_ov129_020d2004_inline() {
+static inline MultiPieceZoneSceneIndexFn func_ov129_020d2004_inline() {
     return &MultiPieceZoneScene::AdvanceByStep;
 }
 
@@ -1123,7 +1123,7 @@ const u16 gSideOneBottomTiles[72] = {
     0xb3a0, 0xb3a1, 0xb3a0, 0xb3a1, 0xb3a0, 0xb3a1, 0xe267, 0xe267, 0xe267, 0xe267, 0xe267, 0xe267,
     0xe32d, 0xe32e, 0xe32f, 0xe330, 0xe331, 0xe332, 0xe34d, 0xe34e, 0xe34f, 0xe350, 0xe351, 0xe352};
 
-static inline Unk020d0b14Fn func_ov129_020d2434_inline() {
+static inline MultiPieceZoneSceneIndexFn func_ov129_020d2434_inline() {
     return &MultiPieceZoneScene::AdvanceLifeTimerAndMove;
 }
 
@@ -1135,22 +1135,22 @@ const u16 gSideZeroTopTiles[72] = {
     0xd260, 0xd220, 0xd260, 0xd220, 0xd260, 0xd220, 0xe267, 0xe267, 0xe267, 0xe267, 0xe267, 0xe267,
     0xe32d, 0xe32e, 0xe32f, 0xe330, 0xe331, 0xe332, 0xe34d, 0xe34e, 0xe34f, 0xe350, 0xe351, 0xe352};
 
-Unk020d0b14FnB gPieceGameStateFuncs[3] = {func_ov129_020d2cb0_inline(), func_ov129_020d2c88_inline(),
-                                          func_ov129_020d2c70_inline()};
+MultiPieceZoneSceneVoidNoArgFn gPieceGameStateFuncs[3] = {func_ov129_020d2cb0_inline(), func_ov129_020d2c88_inline(),
+                                                          func_ov129_020d2c70_inline()};
 
-Unk020d0b14Fn gPieceStateFuncs[7] = {func_ov129_020d25b8_inline(), func_ov129_020d2434_inline(),
-                                     func_ov129_020d2344_inline(), func_ov129_020d22e8_inline(),
-                                     func_ov129_020d22e4_inline(), func_ov129_020d204c_inline(),
-                                     func_ov129_020d2004_inline()};
+MultiPieceZoneSceneIndexFn gPieceStateFuncs[7] = {func_ov129_020d25b8_inline(), func_ov129_020d2434_inline(),
+                                                  func_ov129_020d2344_inline(), func_ov129_020d22e8_inline(),
+                                                  func_ov129_020d22e4_inline(), func_ov129_020d204c_inline(),
+                                                  func_ov129_020d2004_inline()};
 
-Unk020d0b14Fn gPieceStepFuncs[4] = {func_ov129_020d1fdc_inline(), func_ov129_020d1ebc_inline(),
-                                    func_ov129_020d1e60_inline(), func_ov129_020d1e00_inline()};
+MultiPieceZoneSceneIndexFn gPieceStepFuncs[4] = {func_ov129_020d1fdc_inline(), func_ov129_020d1ebc_inline(),
+                                                 func_ov129_020d1e60_inline(), func_ov129_020d1e00_inline()};
 
-Unk020d0b14Fn gEntranceActorStateFuncs[4] = {func_ov129_020d13d0_inline(), func_ov129_020d12d8_inline(),
-                                             func_ov129_020d12d4_inline(), func_ov129_020d1264_inline()};
+MultiPieceZoneSceneIndexFn gEntranceActorStateFuncs[4] = {func_ov129_020d13d0_inline(), func_ov129_020d12d8_inline(),
+                                                          func_ov129_020d12d4_inline(), func_ov129_020d1264_inline()};
 
-Unk020d0b14Fn gZoneTileBlockStateFuncs[3] = {func_ov129_020d0d88_inline(), func_ov129_020d0cec_inline(),
-                                             func_ov129_020d0cd0_inline()};
+MultiPieceZoneSceneIndexFn gZoneTileBlockStateFuncs[3] = {func_ov129_020d0d88_inline(), func_ov129_020d0cec_inline(),
+                                                          func_ov129_020d0cd0_inline()};
 
 u8 *gPieceImageFrameCountsByGroup[4] = {gPieceZoneImageFrameCounts, gPieceMovingImageFrameCounts,
                                         gPieceExpiringImageFrameCounts, gPieceRemovalImageFrameCounts};

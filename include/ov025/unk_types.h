@@ -54,7 +54,7 @@ public:
 
 class Pukupuku;
 
-typedef BOOL (Pukupuku::*Unk0213cf84Fn)();
+typedef BOOL (Pukupuku::*PukupukuFn)();
 
 class Collider;
 
@@ -91,10 +91,10 @@ public:
     void StartDropTrailCoins();
     BOOL TryClampPosY();
     void AdvanceCurrentFuncOrDefault();
-    BOOL SetCurrentFunc(Unk0213cf84Fn *a);
+    BOOL SetCurrentFunc(PukupukuFn *a);
 
     /* 4bc */ s32 mTrailCoinIds[5];
-    /* 4d0 */ Unk0213cf84Fn *mCurrentFuncEntry;
+    /* 4d0 */ PukupukuFn *mCurrentFuncEntry;
     /* 4d4 */ Vector mUnk_4d4;
     /* 4e4 */ s32 mInitialY;
     /* 4e8 */ s32 mCrawlSpeed;
@@ -157,9 +157,9 @@ extern const ColliderParams data_ov025_021414a0[];
 extern Unk021416c4Fn gPukupukuCreatorInRectFuncEntry;
 extern Unk021416c4Fn gPukupukuCreatorRunsFuncEntry;
 extern u16 gPukupukuTexPlttBase;
-extern Unk0213cf84Fn gPukupukuHopFuncEntry;
-extern Unk0213cf84Fn data_ov025_02141e3c;
-extern Unk0213cf84Fn data_ov025_02141e44;
-extern Unk0213cf84Fn gPukupukuCrawlFuncEntry;
-extern Unk0213cf84Fn data_ov025_02141e54;
-extern Unk0213cf84Fn data_ov025_02141e5c;
+extern PukupukuFn gPukupukuHopFuncEntry;
+extern PukupukuFn data_ov025_02141e3c;
+extern PukupukuFn data_ov025_02141e44;
+extern PukupukuFn gPukupukuCrawlFuncEntry;
+extern PukupukuFn data_ov025_02141e54;
+extern PukupukuFn data_ov025_02141e5c;

@@ -727,7 +727,7 @@ s32 Coin::TryInitOnCreate() {
         s32 tileRow = mTilePos.y;
         s32 tileColumn = mTilePos.x;
         if (gTileMapView->IsTileChanged(tileColumn >> 12, -(tileRow >> 12)) != 0) {
-            *data_ov000_020ca2ac = *data_ov000_020ca2ac | 1;
+            *gLastEntryFlagsPointer = *gLastEntryFlagsPointer | 1;
             return 0;
         }
         SetCurrentFunc(&gStationaryFuncEntry);

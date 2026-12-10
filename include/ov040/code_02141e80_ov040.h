@@ -39,7 +39,7 @@ public:
     void AdvanceCurrentFuncOrDefault();
     BOOL SetCurrentFunc(Unk02146734Fn *a);
 
-    /* 4bc */ UnkStruct_02018f28 mVisibilityAnimation;
+    /* 4bc */ AnimationHolderBase mVisibilityAnimation;
     /* 4d4 */ u8 pad_4d4[8];
     /* 4dc */ Process *mCreatedObject;
     /* 4e0 */ s32 mCreatedObjectId;

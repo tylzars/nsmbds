@@ -1234,7 +1234,7 @@ void UnkStruct_020ccd94::SetupRandomObstacles() {
     s32 orbitKind;
     rowLine = 208;
     i = 0;
-    orbitKind = (s8) data_ov130_02139600;
+    orbitKind = (s8) gSelectedLevel;
     mIsPrevRowOrbit = 0;
     for (;;) {
         mObstacles[i].mIsActive = 1;

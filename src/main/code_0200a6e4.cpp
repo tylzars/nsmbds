@@ -146,7 +146,7 @@ void func_0200a9d0(void) {
     k[0] = 0x100;
     k[1] = 0x200;
     k[2] = 0x400;
-    p = data_020876b0;
+    p = gSlotActionMasks;
     for (i = 0; i < 2; i++, p++) {
         p->mUnk_04 = 4;
         p->mUnk_06 = 8;
@@ -211,15 +211,15 @@ BOOL func_0200a814(void) {
 
 void func_0200a784(u32 a, u32 b) {
     if (a != 0) {
-        data_020876b0[b].mUnk_00 = 0;
-        data_020876b0[b].mJumpMask = 3;
-        data_020876b0[b].mUnk_14 = 0;
-        data_020876b0[b].mRunMask = 0xc00;
+        gSlotActionMasks[b].mUnk_00 = 0;
+        gSlotActionMasks[b].mJumpMask = 3;
+        gSlotActionMasks[b].mUnk_14 = 0;
+        gSlotActionMasks[b].mRunMask = 0xc00;
     } else {
-        data_020876b0[b].mUnk_00 = 0;
-        data_020876b0[b].mJumpMask = 0x401;
-        data_020876b0[b].mUnk_14 = 0;
-        data_020876b0[b].mRunMask = 0x802;
+        gSlotActionMasks[b].mUnk_00 = 0;
+        gSlotActionMasks[b].mJumpMask = 0x401;
+        gSlotActionMasks[b].mUnk_14 = 0;
+        gSlotActionMasks[b].mRunMask = 0x802;
     }
 }
 
@@ -239,10 +239,10 @@ u32 func_0200a6e4(s32 a) {
     data_02087668++;
     r = (u16) (v & 0xf0);
     if (v & 1) {
-        r |= data_020876b0[0].mRunMask;
+        r |= gSlotActionMasks[0].mRunMask;
     }
     if (v & 2) {
-        r |= data_020876b0[0].mJumpMask;
+        r |= gSlotActionMasks[0].mJumpMask;
     }
     return r;
 }
@@ -261,4 +261,4 @@ u8 *data_0208766c;
 s32 data_02087678;
 u16 data_02087690[2][4];
 u16 data_020876a0[2][4];
-Unk020876b0 data_020876b0[2] = {0};
+Unk020876b0 gSlotActionMasks[2] = {0};

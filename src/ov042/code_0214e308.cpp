@@ -1284,11 +1284,11 @@ s32 Togezo::ReactToHazard() {
     }
     mFacing = mHazardSide;
     if (mModelKind == 1 && (mUnk_08 & 0x10) != 0) {
-        StartDefeatedFlight(data_ov000_020c4ed4[mFacing], 0x3000, -0x300, 0);
+        StartDefeatedFlight(gSideVelocityX[mFacing], 0x3000, -0x300, 0);
         return;
     }
     mIsUpsideDown = 1;
-    mVelocity.x = data_ov000_020c4ed4[mFacing] >> 1;
+    mVelocity.x = gSideVelocityX[mFacing] >> 1;
     mVelocity.y = 0x3800;
     mVelocity.z = 0;
     mCurrentFuncStep = 0;

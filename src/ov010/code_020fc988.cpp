@@ -1791,7 +1791,7 @@ static inline BOOL func_ov010_02120130_inline(u32 a) {
     return 0;
 }
 
-BOOL UnkStruct_021291d0::AdvanceTimerBlinkAndRequestEnd(s32 funcArgument) {
+BOOL GrowingPartQuadBar::AdvanceTimerBlinkAndRequestEnd(s32 funcArgument) {
     s8 step = mCurrentFuncStep;
     switch (step) {
         case -1:
@@ -4403,7 +4403,7 @@ BOOL SlotPlayer::AdvanceGoalPole(s32 b) {
                         mActionFuncStep = SLOT_PLAYER_GOAL_POLE_STEP_FACING_ZERO_TIMER_THEN_CAP;
                         mUnk_b60 = 22;
                         if (!func_ov010_0211b5c8_inline(mPower, SLOT_PLAYER_STATE_POWER_GIANT)) {
-                            data_ov000_020cac80 = 2;
+                            gViewScrollMode = 2;
                             data_ov000_020cad14 = mPos.x - 0x80000;
                             data_ov000_020cacf8 = -mPos.y;
                             StartZoomChange(0xc00, 0x1b, mOwnerSlot, 0);
@@ -5862,10 +5862,10 @@ BOOL SlotPlayer::AdvancePlaceAtEntrance(s32 flag) {
                     position.x = mPos.x;
                     position.y = mPos.y;
                     position.z = mPos.z;
-                    data_ov000_020caeb8[slot].x = position.x;
-                    data_ov000_020caeb8[slot].y = position.y;
-                    data_ov000_020caeb8[slot].z = position.z;
-                    gTileMapView->ResetSlot(&data_ov000_020caeb8[slot], (u16) slot, 0);
+                    gSlotViewCenterPos[slot].x = position.x;
+                    gSlotViewCenterPos[slot].y = position.y;
+                    gSlotViewCenterPos[slot].z = position.z;
+                    gTileMapView->ResetSlot(&gSlotViewCenterPos[slot], (u16) slot, 0);
                     mActionFuncStep++;
                     if (!func_ov010_0211870c_inline2(gLinkSessionKind)) {
                         LoadGroupWhenIdDiffers();
@@ -13132,7 +13132,7 @@ BOOL SlotPlayer::ClampPosXToBounds() {
             }
         }
     }
-    s32 extraLeftBound = data_ov000_020cad6c[slotIndex];
+    s32 extraLeftBound = gLeftScrollBounds[slotIndex];
     if (extraLeftBound != 0) {
         if (mPos.x <= extraLeftBound) {
             mPos.x = extraLeftBound;
@@ -15676,7 +15676,7 @@ void SlotPlayer::RefreshContactFlags(BOOL a) {
             }
         } else if (v17 > 0) {
             if ((v1->mContactFlags & SLOT_PLAYER_STATE_CONTACT_FLAG_POSITIVE_X_BLOCKED) != 0) {
-                if (v1->mPos.x < data_ov000_020cad6c[v2]) {
+                if (v1->mPos.x < gLeftScrollBounds[v2]) {
                     v1->mPendingDamage = 1;
                     v1->mPendingDamageKind = SLOT_PLAYER_PENDING_DAMAGE_KIND_DEATH_UNLESS_GIANT;
                 }

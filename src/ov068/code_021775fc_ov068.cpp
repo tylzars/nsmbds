@@ -129,7 +129,7 @@ BOOL TogeMetBody::func_ov068_02177cb0(s32 a) {
             StartSoundId(SE_EMY_KAME_KERU, &mPos);
             mFacing = ((mPos.x & 0x8000) >> 15) ^ 1;
             AddScoreAtOffsetUnlessTwoSlots(1, 0, 0x18000, 0);
-            StartDefeatedFlight(data_ov000_020c4ed4[mFacing], 0x3000, -0x300, 0);
+            StartDefeatedFlight(gSideVelocityX[mFacing], 0x3000, -0x300, 0);
             return TRUE;
         }
         mUnk_7b9 = mUnk_7b9 + mUnk_7b4;

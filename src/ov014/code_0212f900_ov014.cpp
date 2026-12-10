@@ -846,7 +846,7 @@ BOOL Kuribo::AdvanceUntilFlag(s32 a) {
         if ((gFlags & ((u64) 1 << (mFirstFlagHandle - 1))) != 0) {
             SetCurrentFunc(func_ov014_0212f900_inline16(), 0);
             mUnk_760 |= 0x80000001;
-            data_ov000_020cac80 = 3;
+            gViewScrollMode = 3;
         }
         mModel.mFrameIndexCounter.AdvanceFrame();
     }
@@ -1376,7 +1376,7 @@ BOOL Kuribo::AdvanceDefeatFinish(s32 a) {
         Vector v = mPos;
         v.y += 0x40000;
         CreateWithStartValues(PROCESS_KIND_KOOPA_KEY, 0, &v, 0, 0, 0);
-        data_ov000_020cac80 = 0;
+        gViewScrollMode = 0;
         mUnk_760 |= 8;
         v.y = mPos.y;
         v.y += 0x10000;

@@ -9,11 +9,11 @@ struct ObjectLink;
 struct LinkList;
 struct ObjectTree;
 
-struct Unk02043750 {
-    /* 00 */ Unk02043750 *mUnk_00;
-    /* 04 */ Unk02043750 *mUnk_04;
-    /* 08 */ Unk02043750 *mUnk_08;
-    /* 0c */ Unk02043750 *mUnk_0c;
+struct TreeLink {
+    /* 00 */ TreeLink *mUnk_00;
+    /* 04 */ TreeLink *mUnk_04;
+    /* 08 */ TreeLink *mUnk_08;
+    /* 0c */ TreeLink *mUnk_0c;
 };
 
 extern "C" {
@@ -46,12 +46,12 @@ BOOL AddObjectLinkToFront(LinkList *list, ObjectLink *link);
 BOOL AddObjectLinkToBack(LinkList *list, ObjectLink *link);
 BOOL RemoveObjectLink(LinkList *list, ObjectLink *link);
 BOOL AddObjectLinkAfterOrToFront(LinkList *list, ObjectLink *link, ObjectLink *anchorLink);
-Unk02043750 *ComputeNextLinkAfterSubtree(Unk02043750 *link);
-ObjectTreeLink *ComputeNextLinkDepthFirst(Unk02043750 *link);
-BOOL TryRemoveLeafTreeLink(ObjectTree *tree, Unk02043750 *link);
-BOOL AddTreeLinkAsLastChildOrRoot(ObjectTree *tree, ObjectTreeLink *link, Unk02043750 *parent);
-void ClearTreeLinks(Unk02043750 *link);
-Unk02043750 *func_02043b58(Unk02043750 *a);
+TreeLink *ComputeNextLinkAfterSubtree(TreeLink *link);
+ObjectTreeLink *ComputeNextLinkDepthFirst(TreeLink *link);
+BOOL TryRemoveLeafTreeLink(ObjectTree *tree, TreeLink *link);
+BOOL AddTreeLinkAsLastChildOrRoot(ObjectTree *tree, ObjectTreeLink *link, TreeLink *parent);
+void ClearTreeLinks(TreeLink *link);
+TreeLink *func_02043b58(TreeLink *a);
 s16 ComputeAngleFromComponents(s32 firstComponent, s32 secondComponent);
 void func_02043d10(void);
 s16 ComputeAngleToPointXZ(Vector *startPoint, Vector *endPoint);

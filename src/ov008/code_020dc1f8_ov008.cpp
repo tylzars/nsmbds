@@ -15,25 +15,25 @@
 const NodeTileEntry data_ov008_020e3190 = {0x4000, data_ov008_020e36e4, 9};
 const u16 data_ov008_020e3240[4][2] = {{0xb7, 0}, {0xd7, 0}, {0xf7, 0}, {0x117, 0}};
 const NodeTileEntry data_ov008_020e2ee4 = {0x1000, data_ov008_020e3d1c, 25};
-const Unk020dc408 data_ov008_020e2e98 = {data_ov008_020e9ab8, 11};
+const NodeEntrySet data_ov008_020e2e98 = {data_ov008_020e9ab8, 11};
 const NodeTileEntry data_ov008_020e30ac = {0x8000, data_ov008_020e359c, 8};
 const NodeTileEntry data_ov008_020e3010 = {0x100000, data_ov008_020e31f0, 4};
-const Unk020dce00 data_ov008_020e3c5c[24] = {
+const NodePosition data_ov008_020e3c5c[24] = {
     {0xb, 0x37},  {0x1b, 0x37}, {0x2b, 0x37}, {0x3b, 0x23}, {0x4b, 0x37}, {0x5b, 0x37}, {0x73, 0x37}, {0x73, 0x23},
     {0x9b, 0x23}, {0xab, 0x23}, {0xcb, 0x37}, {0xdf, 0x37}, {0x3b, 0x37}, {0x3b, 0x4b}, {0x63, 0x4b}, {0x63, 0x23},
     {0x83, 0x4b}, {0xab, 0x4b}, {0xab, 0x37}, {0x83, 0x37}, {0x93, 0x37}, {0xb7, 0x4b}, {0xbb, 0x37}, {0xdf, 0x4b}};
 const NodeTileEntry data_ov008_020e2ecc = {0xc000, data_ov008_020e3f4c, 40};
-const Unk020dce00 data_ov008_020e3b10[20] = {{0xb, 0x37},  {0x1f, 0x37}, {0x33, 0x37}, {0x4b, 0x37}, {0x6f, 0x37},
-                                             {0x83, 0x37}, {0x97, 0x37}, {0xa7, 0x37}, {0xb7, 0x37}, {0xc7, 0x37},
-                                             {0xdf, 0x37}, {0x33, 0x23}, {0x4b, 0x4b}, {0x37, 0x4b}, {0x5f, 0x4b},
-                                             {0x6f, 0x23}, {0x9f, 0x4b}, {0x97, 0x23}, {0xb7, 0x23}, {0xdf, 0x4b}};
+const NodePosition data_ov008_020e3b10[20] = {{0xb, 0x37},  {0x1f, 0x37}, {0x33, 0x37}, {0x4b, 0x37}, {0x6f, 0x37},
+                                              {0x83, 0x37}, {0x97, 0x37}, {0xa7, 0x37}, {0xb7, 0x37}, {0xc7, 0x37},
+                                              {0xdf, 0x37}, {0x33, 0x23}, {0x4b, 0x4b}, {0x37, 0x4b}, {0x5f, 0x4b},
+                                              {0x6f, 0x23}, {0x9f, 0x4b}, {0x97, 0x23}, {0xb7, 0x23}, {0xdf, 0x4b}};
 const NodeTileEntry data_ov008_020e3160 = {0x4000, data_ov008_020e335c, 8};
 const NodeTileEntry data_ov008_020e310c = {0x8000, data_ov008_020e37dc, 12};
 const u32 gCursorEntryIndices[2] = {0x19, 0x1a};
-const Unk020dce00 data_ov008_020e3a78[19] = {{0xb, 0x37},  {0x1f, 0x37}, {0x33, 0x37}, {0x47, 0x37}, {0x5b, 0x37},
-                                             {0x77, 0x37}, {0x87, 0x4b}, {0x87, 0x37}, {0x9b, 0x37}, {0xb3, 0x37},
-                                             {0xc7, 0x37}, {0xdf, 0x37}, {0x33, 0x23}, {0x3f, 0x4b}, {0x77, 0x23},
-                                             {0x63, 0x23}, {0xab, 0x4b}, {0xb3, 0x23}, {0xc7, 0x23}};
+const NodePosition data_ov008_020e3a78[19] = {{0xb, 0x37},  {0x1f, 0x37}, {0x33, 0x37}, {0x47, 0x37}, {0x5b, 0x37},
+                                              {0x77, 0x37}, {0x87, 0x4b}, {0x87, 0x37}, {0x9b, 0x37}, {0xb3, 0x37},
+                                              {0xc7, 0x37}, {0xdf, 0x37}, {0x33, 0x23}, {0x3f, 0x4b}, {0x77, 0x23},
+                                              {0x63, 0x23}, {0xab, 0x4b}, {0xb3, 0x23}, {0xc7, 0x23}};
 Process *CreateNodeMarkerProcess(void) {
     return new NodeMarkerProcess();
 }
@@ -127,10 +127,10 @@ void NodeMarker::InitMarker(s32 state, s32 nodeIndex, s32 entryIndex, s32 timerI
     EnterBlinkStateByIndex(state, nodeIndex, timerIndex);
 }
 
-void NodeMarker::RefreshNodePos(Unk020dce00 *outPos, u32 nodeIndex) {
+void NodeMarker::RefreshNodePos(NodePosition *outPos, u32 nodeIndex) {
     const Unk020e39e4 *positionTable = &gNodePositionTables[RemapWorldIndex(gSaveCache.mWorldIndex)];
-    const Unk020dce00 *positions;
-    Unk020dce00 nodePosition;
+    const NodePosition *positions;
+    NodePosition nodePosition;
     positions = positionTable->mPositions;
     if (positions != 0 && (u8) nodeIndex < positionTable->mPositionCount) {
         nodePosition = (positions = positionTable->mPositions)[nodeIndex];
@@ -207,7 +207,7 @@ void NodeMarker::DrawIfVisible() {
     if (mIsVisible == 0) {
         return;
     }
-    func_020042d8(&data_0208588c[1]->mEntries[mEntryIndex], NULL, 1, 0, 0, mPos.mX - gSubBgScrollHorizontal, mPos.mY, 0,
+    func_020042d8(&gLayoutFiles[1]->mEntries[mEntryIndex], NULL, 1, 0, 0, mPos.mX - gSubBgScrollHorizontal, mPos.mY, 0,
                   0);
 }
 
@@ -435,7 +435,7 @@ NodeTileWriter::NodeTileWriter() {}
 
 NodeTileWriter::~NodeTileWriter() {}
 
-const Unk020dc408 *GetNodeEntrySet(s32 worldIndex) {
+const NodeEntrySet *GetNodeEntrySet(s32 worldIndex) {
     return gNodeEntrySets[RemapWorldIndex(worldIndex)];
 }
 
@@ -468,7 +468,7 @@ void NodeTileWriter::WriteSubBg0ScrTileIndices(const u16 (*pair)[2], s32 pairCou
 }
 
 BOOL NodeTileWriter::WriteSubBg0ScrTileIndicesForNewBits(u32 wantedMask) {
-    const Unk020dc408 *entrySet = GetNodeEntrySet(gSaveCache.mWorldIndex);
+    const NodeEntrySet *entrySet = GetNodeEntrySet(gSaveCache.mWorldIndex);
     BOOL anyWritten = 0;
     if (entrySet != NULL) {
         u32 appliedMask = mAppliedPathMask;
@@ -516,10 +516,10 @@ Unk020ee848 gBlinkStateEntries[4] = {
     {(Unk020dcd88A) &NodeMarker::func_ov008_020dcca4, (Unk020dcd88B) &NodeMarker::AdvanceShownBlink}};
 
 const NodeTileEntry data_ov008_020e2f74 = {0x40000, data_ov008_020e3240, 4};
-const Unk020dce00 data_ov008_020e3ac4[19] = {{0x1b, 0x37}, {0x33, 0x37}, {0x4b, 0x37}, {0x6f, 0x37}, {0x8f, 0x37},
-                                             {0xb3, 0x37}, {0xcf, 0x37}, {-9, -0xd},   {-9, -0xd},   {-9, -0xd},
-                                             {-9, -0xd},   {-9, -0xd},   {-9, -0xd},   {0xa3, 0x4b}, {-9, -0xd},
-                                             {-9, -0xd},   {0x5b, 0x23}, {0x8f, 0x23}, {-9, -0xd}};
+const NodePosition data_ov008_020e3ac4[19] = {{0x1b, 0x37}, {0x33, 0x37}, {0x4b, 0x37}, {0x6f, 0x37}, {0x8f, 0x37},
+                                              {0xb3, 0x37}, {0xcf, 0x37}, {-9, -0xd},   {-9, -0xd},   {-9, -0xd},
+                                              {-9, -0xd},   {-9, -0xd},   {-9, -0xd},   {0xa3, 0x4b}, {-9, -0xd},
+                                              {-9, -0xd},   {0x5b, 0x23}, {0x8f, 0x23}, {-9, -0xd}};
 const NodeTileEntry data_ov008_020e30e8 = {0x80, data_ov008_020e3270, 4};
 const u16 data_ov008_020e3f4c[40][2] = {
     {0xae, 0},      {0xaf, 0},      {0xce, 0},  {0xcf, 0},  {0xee, 0},  {0xef, 0},  {0x10e, 0}, {0x10f, 0},
@@ -539,7 +539,7 @@ const u16 data_ov008_020e3b60[20][2] = {
     {0xb3, 0}, {0xb4, 0}, {0xb5, 0}, {0xb6, 0}, {0xb7, 0}, {0xb8, 0}, {0xb9, 0}, {0xba, 0}, {0xd3, 0},  {0xd4, 0},
     {0xd5, 0}, {0xd6, 0}, {0xd7, 0}, {0xd8, 0}, {0xd9, 0}, {0xda, 0}, {0xf3, 0}, {0xfa, 0}, {0x113, 0}, {0x11a, 0x101}};
 const NodeTileEntry data_ov008_020e2f80 = {0x800000, data_ov008_020e2f50, 3};
-const Unk020dc408 data_ov008_020e2e58 = {data_ov008_020e9a4c, 8};
+const NodeEntrySet data_ov008_020e2e58 = {data_ov008_020e9a4c, 8};
 const NodeTileEntry data_ov008_020e3124 = {0x2000, data_ov008_020e3d80, 25};
 const u16 data_ov008_020e3270[4][2] = {{0x115, 0}, {0x116, 0}, {0x117, 0}, {0x118, 0xe1}};
 const NodeTileEntry data_ov008_020e2ed8 = {0x400, data_ov008_020e377c, 12};
@@ -592,9 +592,9 @@ const NodeTileEntry data_ov008_020e31b4 = {0x400, data_ov008_020e3cbc, 24};
 const u16 data_ov008_020e32a0[4][2] = {{0xaa, 0}, {0xca, 0}, {0xea, 0}, {0x10a, 0}};
 const NodeTileEntry data_ov008_020e31c0 = {0x800, data_ov008_020e3290, 4};
 const u32 data_ov008_020e369c[9] = {0x73e, 0x740, 0x742, 0x744, 0x746, 0x748, 0x74a, 0x74e, 0x74c};
-const Unk020dc408 *gNodeEntrySets[9] = {&data_ov008_020e2ea0, &data_ov008_020e2e98, &data_ov008_020e2e58,
-                                        &data_ov008_020e2e78, &data_ov008_020e2e90, &data_ov008_020e2e70,
-                                        &data_ov008_020e2e60, &data_ov008_020e2e68, &data_ov008_020e2e88};
+const NodeEntrySet *gNodeEntrySets[9] = {&data_ov008_020e2ea0, &data_ov008_020e2e98, &data_ov008_020e2e58,
+                                         &data_ov008_020e2e78, &data_ov008_020e2e90, &data_ov008_020e2e70,
+                                         &data_ov008_020e2e60, &data_ov008_020e2e68, &data_ov008_020e2e88};
 s32 data_ov008_020ee7e0[2];
 const u16 data_ov008_020e3c04[22][2] = {{0xb3, 0},  {0xb4, 0},  {0xb5, 0},  {0xb6, 0},     {0xb7, 0}, {0xb8, 0},
                                         {0xb9, 0},  {0xba, 0},  {0xd3, 0},  {0xd4, 0},     {0xd5, 0}, {0xd6, 0},
@@ -609,8 +609,8 @@ const NodeTileEntry data_ov008_020e31e4 = {0x20000, data_ov008_020e3220, 4};
 const NodeTileEntry data_ov008_020e2fec = {0x4000, data_ov008_020e34bc, 8};
 const u16 data_ov008_020e335c[8][2] = {{0xae, 0}, {0xaf, 0}, {0xce, 0},      {0xcf, 0},
                                        {0xee, 0}, {0xef, 0}, {0x10e, 0x110}, {0x10f, 0x111}};
-const Unk020dc408 data_ov008_020e2e90 = {data_ov008_020e9a90, 10};
-const Unk020dce00 data_ov008_020e3bb0[21] = {
+const NodeEntrySet data_ov008_020e2e90 = {data_ov008_020e9a90, 10};
+const NodePosition data_ov008_020e3bb0[21] = {
     {0xb, 0x37},  {0x1b, 0x37}, {0x1b, 0x23}, {0x3b, 0x37}, {0x4b, 0x37}, {0x5f, 0x37}, {0x73, 0x37},
     {0x87, 0x37}, {0x9b, 0x37}, {0xab, 0x37}, {0xab, 0x23}, {0xcb, 0x37}, {0xdf, 0x37}, {0x2b, 0x4b},
     {0x2b, 0x37}, {0x4b, 0x23}, {-9, -0xd},   {0x73, 0x23}, {0x87, 0x23}, {0xbb, 0x4b}, {0xbb, 0x37}};
@@ -634,10 +634,10 @@ const u16 data_ov008_020e341c[8][2] = {{0x116, 0}, {0x136, 0}, {0x156, 0}, {0x15
                                        {0x158, 0}, {0x176, 0}, {0x177, 0}, {0x178, 0}};
 const NodeTileEntry data_ov008_020e2ef0 = {0x40000, data_ov008_020e3884, 16};
 const u16 data_ov008_020e2f50[3][2] = {{0x118, 0}, {0x119, 0}, {0x11a, 0}};
-const Unk020dce00 data_ov008_020e3a2c[19] = {{0xb, 0x37},  {0x1f, 0x37}, {0x33, 0x37}, {0x47, 0x37}, {0x67, 0x37},
-                                             {0x83, 0x37}, {0xaf, 0x23}, {0xdf, 0x37}, {0x47, 0x23}, {0x77, 0x4b},
-                                             {0x83, 0x23}, {0x8f, 0x4b}, {0x9f, 0x4b}, {0xbb, 0x37}, {0x57, 0x37},
-                                             {0x9f, 0x37}, {0xcb, 0x37}, {0x1f, 0x23}, {0x3f, 0x4b}};
+const NodePosition data_ov008_020e3a2c[19] = {{0xb, 0x37},  {0x1f, 0x37}, {0x33, 0x37}, {0x47, 0x37}, {0x67, 0x37},
+                                              {0x83, 0x37}, {0xaf, 0x23}, {0xdf, 0x37}, {0x47, 0x23}, {0x77, 0x4b},
+                                              {0x83, 0x23}, {0x8f, 0x4b}, {0x9f, 0x4b}, {0xbb, 0x37}, {0x57, 0x37},
+                                              {0x9f, 0x37}, {0xcb, 0x37}, {0x1f, 0x23}, {0x3f, 0x4b}};
 const u16 data_ov008_020e37ac[12][2] = {{0x14f, 0}, {0x150, 0}, {0x16f, 0}, {0x170, 0}, {0x151, 0},    {0x152, 0},
                                         {0x153, 0}, {0x171, 0}, {0x172, 0}, {0x173, 0}, {0x154, 0xa1}, {0x174, 0xc1}};
 const u16 data_ov008_020e3220[4][2] = {{0x114, 0}, {0x134, 0}, {0x154, 0}, {0x174, 0}};
@@ -645,10 +645,10 @@ const NodeTileEntry *data_ov008_020e9ab8[11] = {&data_ov008_020e304c, &data_ov00
                                                 &data_ov008_020e2f14, &data_ov008_020e31c0, &data_ov008_020e2efc,
                                                 &data_ov008_020e2ec0, &data_ov008_020e2ea8, &data_ov008_020e2ecc,
                                                 &data_ov008_020e3160, &data_ov008_020e3094};
-const Unk020dce00 data_ov008_020e399c[18] = {{0xb, 0x37},  {0x1b, 0x37}, {0x2b, 0x37}, {0x3b, 0x37}, {0x4b, 0x37},
-                                             {0x5b, 0x37}, {0x6f, 0x37}, {0x83, 0x37}, {0x93, 0x37}, {0xa3, 0x37},
-                                             {0xb3, 0x37}, {0xc7, 0x37}, {0xdf, 0x37}, {0x53, 0x4b}, {-9, -0xd},
-                                             {-9, -0xd},   {0x33, 0x23}, {0x4b, 0x23}};
+const NodePosition data_ov008_020e399c[18] = {{0xb, 0x37},  {0x1b, 0x37}, {0x2b, 0x37}, {0x3b, 0x37}, {0x4b, 0x37},
+                                              {0x5b, 0x37}, {0x6f, 0x37}, {0x83, 0x37}, {0x93, 0x37}, {0xa3, 0x37},
+                                              {0xb3, 0x37}, {0xc7, 0x37}, {0xdf, 0x37}, {0x53, 0x4b}, {-9, -0xd},
+                                              {-9, -0xd},   {0x33, 0x23}, {0x4b, 0x23}};
 const u16 data_ov008_020e34bc[8][2] = {{0xaf, 0xd4}, {0xb0, 0xd5}, {0xcf, 0xf4}, {0xd0, 0xf5},
                                        {0xef, 0},    {0xf0, 0},    {0x10f, 0},   {0x110, 0}};
 const NodeTileEntry data_ov008_020e2f44 = {0x100100, data_ov008_020e372c, 10};
@@ -698,14 +698,14 @@ const NodeTileEntry data_ov008_020e2eb4 = {0x10000, data_ov008_020e367c, 8};
 const u16 data_ov008_020e333c[8][2] = {{0x14a, 0xa5}, {0x16a, 0xc5}, {0x14b, 0}, {0x14c, 0},
                                        {0x14d, 0},    {0x16b, 0},    {0x16c, 0}, {0x16d, 0}};
 const NodeTileEntry data_ov008_020e2fe0 = {0x10000, data_ov008_020e32a0, 4};
-const Unk020dce00 data_ov008_020e3954[18] = {{0xb, 0x37},  {0x1f, 0x37}, {0x33, 0x37}, {0x47, 0x37}, {0x5f, 0x37},
-                                             {0x7b, 0x37}, {0x93, 0x37}, {0xa7, 0x37}, {0xbb, 0x37}, {0xcb, 0x37},
-                                             {0xdf, 0x37}, {0x1f, 0x23}, {0x47, 0x23}, {0x5f, 0x23}, {0x6b, 0x4b},
-                                             {0xa7, 0x23}, {0xa7, 0x4b}, {0xbb, 0x4b}};
+const NodePosition data_ov008_020e3954[18] = {{0xb, 0x37},  {0x1f, 0x37}, {0x33, 0x37}, {0x47, 0x37}, {0x5f, 0x37},
+                                              {0x7b, 0x37}, {0x93, 0x37}, {0xa7, 0x37}, {0xbb, 0x37}, {0xcb, 0x37},
+                                              {0xdf, 0x37}, {0x1f, 0x23}, {0x47, 0x23}, {0x5f, 0x23}, {0x6b, 0x4b},
+                                              {0xa7, 0x23}, {0xa7, 0x4b}, {0xbb, 0x4b}};
 const u16 data_ov008_020e337c[8][2] = {{0x11a, 0x103}, {0x13a, 0}, {0x158, 0}, {0x159, 0},
                                        {0x15a, 0},     {0x178, 0}, {0x179, 0}, {0x17a, 0}};
-const Unk020dc408 data_ov008_020e2e88 = {data_ov008_020e99f4, 3};
-const Unk020dc408 data_ov008_020e2e70 = {data_ov008_020e9a00, 5};
+const NodeEntrySet data_ov008_020e2e88 = {data_ov008_020e99f4, 3};
+const NodeEntrySet data_ov008_020e2e70 = {data_ov008_020e9a00, 5};
 const NodeTileEntry data_ov008_020e2f14 = {0x80000, data_ov008_020e330c, 6};
 const u16 data_ov008_020e343c[8][2] = {{0xa4, 0}, {0xa5, 0}, {0xc4, 0},  {0xc5, 0},
                                        {0xe4, 0}, {0xe5, 0}, {0x104, 0}, {0x105, 0}};
@@ -721,7 +721,7 @@ const u16 data_ov008_020e36e4[9][2] = {{0x12b, 0}, {0x12c, 0}, {0x12d, 0}, {0x14
                                        {0x14e, 0}, {0x16c, 0}, {0x16d, 0}, {0x16e, 0}};
 const u16 data_ov008_020e357c[8][2] = {{0xaa, 0}, {0xab, 0}, {0xac, 0}, {0xca, 0},
                                        {0xcb, 0}, {0xcc, 0}, {0xea, 0}, {0x10a, 0}};
-const Unk020dc408 data_ov008_020e2e60 = {data_ov008_020e9ae4, 13};
+const NodeEntrySet data_ov008_020e2e60 = {data_ov008_020e9ae4, 13};
 const u16 data_ov008_020e32dc[6][2] = {{0x10c, 0}, {0x12c, 0}, {0x14b, 0}, {0x14c, 0}, {0x16b, 0}, {0x16c, 0}};
 const u16 data_ov008_020e3708[9][2] = {{0xb6, 0}, {0xb7, 0},  {0xd6, 0},  {0xd7, 0}, {0xf6, 0},
                                        {0xf7, 0}, {0x116, 0}, {0x117, 0}, {0x118, 0}};
@@ -745,10 +745,10 @@ const u16 data_ov008_020e3cbc[24][2] = {{0x107, 0}, {0x10b, 0}, {0x10c, 0}, {0x1
                                         {0x187, 0}, {0x188, 0}, {0x189, 0}, {0x18a, 0}, {0x18b, 0}, {0x18c, 0}};
 const NodeTileEntry data_ov008_020e31d8 = {0x2000, data_ov008_020e3844, 16};
 const NodeTileEntry data_ov008_020e3184 = {0x800, data_ov008_020e3250, 4};
-const Unk020dce00 data_ov008_020e390c[18] = {{0xb, 0x37},  {0x1f, 0x37}, {0x2b, 0x23}, {0x43, 0x37}, {0x57, 0x37},
-                                             {0x6b, 0x37}, {-9, -0xd},   {0x8b, 0x23}, {0xab, 0x23}, {0xcb, 0x37},
-                                             {0xdf, 0x37}, {0x33, 0x4b}, {0x33, 0x37}, {0x77, 0x4b}, {0x77, 0x23},
-                                             {0x9b, 0x4b}, {0x9b, 0x37}, {0xbb, 0x37}};
+const NodePosition data_ov008_020e390c[18] = {{0xb, 0x37},  {0x1f, 0x37}, {0x2b, 0x23}, {0x43, 0x37}, {0x57, 0x37},
+                                              {0x6b, 0x37}, {-9, -0xd},   {0x8b, 0x23}, {0xab, 0x23}, {0xcb, 0x37},
+                                              {0xdf, 0x37}, {0x33, 0x4b}, {0x33, 0x37}, {0x77, 0x4b}, {0x77, 0x23},
+                                              {0x9b, 0x4b}, {0x9b, 0x37}, {0xbb, 0x37}};
 const NodeTileEntry data_ov008_020e3088 = {0x8000, data_ov008_020e3b60, 20};
 const u16 data_ov008_020e372c[10][2] = {{0x118, 0}, {0x119, 0}, {0x13a, 0}, {0x158, 0}, {0x159, 0},
                                         {0x15a, 0}, {0x178, 0}, {0x179, 0}, {0x17a, 0}, {0x11a, 0x105}};
@@ -757,11 +757,11 @@ const NodeTileEntry data_ov008_020e2f98 = {0x40000, data_ov008_020e33fc, 8};
 const u16 data_ov008_020e3230[4][2] = {{0xa7, 0}, {0xc7, 0}, {0xe7, 0}, {0x107, 0}};
 const u16 data_ov008_020e353c[8][2] = {{0xa9, 0}, {0xaa, 0}, {0xc9, 0},  {0xca, 0},
                                        {0xe9, 0}, {0xea, 0}, {0x109, 0}, {0x10a, 0}};
-const Unk020dc408 data_ov008_020e2e78 = {data_ov008_020e9a14, 7};
+const NodeEntrySet data_ov008_020e2e78 = {data_ov008_020e9a14, 7};
 const NodeTileEntry data_ov008_020e3118 = {0x1000, data_ov008_020e32dc, 6};
 u16 gTexPlttBase __attribute__((aligned(4)));
 const NodeTileEntry data_ov008_020e30c4 = {0x8000, data_ov008_020e349c, 8};
-const Unk020dc408 data_ov008_020e2ea0 = {data_ov008_020e9a30, 7};
+const NodeEntrySet data_ov008_020e2ea0 = {data_ov008_020e9a30, 7};
 const u16 data_ov008_020e3e50[29][2] = {{0xb3, 0},  {0xb4, 0},  {0xb5, 0},  {0xb6, 0},  {0xb7, 0},  {0xb8, 0},
                                         {0xb9, 0},  {0xba, 0},  {0xd3, 0},  {0xd4, 0},  {0xd5, 0},  {0xd6, 0},
                                         {0xd7, 0},  {0xd8, 0},  {0xd9, 0},  {0xda, 0},  {0xf3, 0},  {0xfa, 0},
@@ -792,7 +792,7 @@ const u16 data_ov008_020e3ec4[34][2] = {
     {0x154, 0},     {0x155, 0},     {0x156, 0},     {0x157, 0},     {0x158, 0}, {0x159, 0}, {0x15a, 0},
     {0x16e, 0},     {0x16f, 0},     {0x170, 0},     {0x171, 0},     {0x172, 0}, {0x173, 0}, {0x174, 0},
     {0x175, 0},     {0x176, 0},     {0x177, 0},     {0x178, 0},     {0x179, 0}, {0x17a, 0}};
-const Unk020dc408 data_ov008_020e2e68 = {data_ov008_020e99e8, 3};
+const NodeEntrySet data_ov008_020e2e68 = {data_ov008_020e99e8, 3};
 const NodeTileEntry data_ov008_020e2ec0 = {0x1000, data_ov008_020e361c, 8};
 const u16 data_ov008_020e35dc[8][2] = {{0xb3, 0}, {0xb4, 0}, {0xd3, 0},  {0xd4, 0},
                                        {0xf3, 0}, {0xf4, 0}, {0x113, 0}, {0x114, 0}};

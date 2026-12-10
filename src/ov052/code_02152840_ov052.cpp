@@ -71,7 +71,7 @@ s32 TwoPlayerCourseIntroScreen::TryInitOnCreate() {
     GX_LoadBGPltt(gBackgroundPalette, 0, 2);
     GXS_LoadBGPltt(gBackgroundPalette, 0, 2);
     data_02085e0c = 1;
-    data_0208588c[0] = (Unk02003bf8E *) AcquireHeapFileInActiveSlots(0xc00a078e, 0);
+    gLayoutFiles[0] = (Unk02003bf8E *) AcquireHeapFileInActiveSlots(0xc00a078e, 0);
     LoadCompressedFileInto(0xc009078d, OBJ_VRAM_PTR);
     LoadMainObjPalette(0xc015075e, 0, 1);
     GX_SetBankForSubOBJ(0x100);

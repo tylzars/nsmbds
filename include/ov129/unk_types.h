@@ -566,8 +566,8 @@ typedef struct Unk020d0d8cB {
 } Unk020d0d8cB;
 
 class MultiPieceZoneScene;
-typedef void (MultiPieceZoneScene::*Unk020d0b14Fn)(s32);
-typedef void (MultiPieceZoneScene::*Unk020d0b14FnB)();
+typedef void (MultiPieceZoneScene::*MultiPieceZoneSceneIndexFn)(s32);
+typedef void (MultiPieceZoneScene::*MultiPieceZoneSceneVoidNoArgFn)();
 
 class MultiPieceZoneScene : public LiveScene {
 public:
@@ -641,15 +641,15 @@ public:
     /* 182b */ u8 mEndingSide;
 };
 
-extern Unk020d0b14Fn gPieceStateFuncs[];
-extern Unk020d0b14FnB gPieceGameStateFuncs[];
+extern MultiPieceZoneSceneIndexFn gPieceStateFuncs[];
+extern MultiPieceZoneSceneVoidNoArgFn gPieceGameStateFuncs[];
 extern u8 *gSideZeroImageIndices[];
 extern u8 *gSideOneImageIndices[];
 extern void *gPieceImageTable[];
 BOOL SetLowMusicTargetBigStepFlagOn(void);
-extern Unk020d0b14Fn gZoneTileBlockStateFuncs[];
-extern Unk020d0b14Fn gEntranceActorStateFuncs[];
-extern Unk020d0b14Fn gPieceStepFuncs[];
+extern MultiPieceZoneSceneIndexFn gZoneTileBlockStateFuncs[];
+extern MultiPieceZoneSceneIndexFn gEntranceActorStateFuncs[];
+extern MultiPieceZoneSceneIndexFn gPieceStepFuncs[];
 extern const s32 gZoneTileBlockColumns[];
 extern const s32 gZoneTileBlockRows[];
 extern const s32 gCycleActorPosY[];
@@ -1389,8 +1389,8 @@ extern NNSG3dResFileHeader *data_ov129_02121aec;
 
 extern NNSG3dResFileHeader *data_ov129_02121af0;
 
-class UnkStruct_020c3294;
-extern UnkStruct_020c3294 *gObjectArray;
+class MultiRibbonCharacter;
+extern MultiRibbonCharacter *gObjectArray;
 
 extern NNSG3dResFileHeader *data_ov129_02121af8;
 
@@ -1500,7 +1500,7 @@ extern u32 gMultiRibbonTextureOffset;
 
 extern u32 gMultiRibbonTexPlttOffset;
 
-extern UnkStruct_020c3294 *gMultiRibbonTargets[5];
+extern MultiRibbonCharacter *gMultiRibbonTargets[5];
 
 extern s32 gPlayerOrderIndex;
 

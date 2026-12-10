@@ -1578,7 +1578,7 @@ s32 WorldMapScene::TryInitOnCreate() {
     gSelectionScreenState = 0;
     gSubBgScrollHorizontal = 0;
     reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & 0xffcfffef) | func_02055978(data_02085894[1]);
-    mEntries = data_0208588c[1]->mEntries;
+    mEntries = gLayoutFiles[1]->mEntries;
     if ((gCurrentFlags & 2) != 0) {
         reg_G3X_FOG_COLOR = 0x1f7fff;
         G3X_SetFogTable(data_ov008_020e2d8c);
@@ -1589,7 +1589,7 @@ s32 WorldMapScene::TryInitOnCreate() {
     LoadFilesAndTexPlttBase();
     func_ov008_020d20ac();
     func_ov008_020db28c();
-    data_0208588c[0] = (Unk02003bf8E *) AcquireHeapFileInActiveSlots(FILE_UISTUDIO_UI_O_1P_COURSE_SELECT_U_BNCL, 0);
+    gLayoutFiles[0] = (Unk02003bf8E *) AcquireHeapFileInActiveSlots(FILE_UISTUDIO_UI_O_1P_COURSE_SELECT_U_BNCL, 0);
     ClearFileTableLoadedFlags();
     data_02087700 = 0x80;
     LoadFileTableToObjVramOnce(0);

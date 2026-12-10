@@ -36,8 +36,8 @@ s32 PathScrollMarker::TryInitOnCreate() {
     } else if (!(initWord & 0xff000000)) {
         gTileMapView->StartPathScroll(initWord, mContainingRectId);
     }
-    if (data_ov000_020ca2ac != 0) {
-        *data_ov000_020ca2ac |= 1;
+    if (gLastEntryFlagsPointer != 0) {
+        *gLastEntryFlagsPointer |= 1;
     }
     return 0;
 }

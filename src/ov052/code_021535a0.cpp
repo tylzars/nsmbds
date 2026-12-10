@@ -272,7 +272,7 @@ void SettingsScreen::LoadSettingFilesByState() {
             0, (Unk02003bf8E *) AcquireHeapFileInActiveSlots(FILE_MENU_TITLE_USA_UI_O_2P_GAME_SETTING02_D_BNCL, 0),
             secondFileData);
     }
-    mUnk_70 = data_0208588c[1]->mEntries;
+    mUnk_70 = gLayoutFiles[1]->mEntries;
 }
 
 SettingsScreen::SettingsScreen() : mUnk_6c(0) {}

@@ -1457,7 +1457,7 @@ BOOL KoopaNew::AdvanceIntroLandingFirstKind(s32 a) {
                 StartSeqRememberingId(BGM_BOSS);
             } else if (mBodyModel.mFrameIndexCounter.mFramePosition == 0x5f000) {
                 func_ov013_0213694c();
-                data_ov000_020cac80 = 1;
+                gViewScrollMode = 1;
                 mIsEdgeZoomRequested = 1;
                 ClearShakesWrapper();
             }
@@ -1517,7 +1517,7 @@ BOOL KoopaNew::AdvanceIntroMoveInSecondKind(s32 a) {
         mVelocity.x = -0x840;
         mVelocity.y = 0;
         mVelocity.z = 0;
-        data_ov000_020cac80 = 1;
+        gViewScrollMode = 1;
         mIsEdgeZoomRequested = 1;
         func_ov013_0213694c();
         mCurrentFuncStep = mCurrentFuncStep + 1;
@@ -1570,7 +1570,7 @@ BOOL KoopaNew::AdvanceIntroThirdKind(s32 a) {
             } else if (framePos == 0x60000) {
                 ClearShakesWrapper();
                 func_ov013_0213694c();
-                data_ov000_020cac80 = 1;
+                gViewScrollMode = 1;
                 mIsEdgeZoomRequested = 1;
                 ((UnkStruct_02148b1c *) FindNextObjectOfKind(0x74, 0))->mSignaled = 1;
             }

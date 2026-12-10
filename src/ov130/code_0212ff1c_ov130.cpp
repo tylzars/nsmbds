@@ -183,8 +183,8 @@ s32 EntryPickScreen::TryInitOnCreate() {
     reg_G2S_DB_BG0CNT = (reg_G2S_DB_BG0CNT & 0x43) | 0x4018;
     reg_G2S_DB_BG2CNT = (reg_G2S_DB_BG2CNT & 0x43) | 0x4c08;
     u8 *subBg0CopyTarget = SUB_BG0_SCR_U8() + 0x800;
-    MIi_CpuCopy16(subBg0Screen + (data_ov130_021395f0 << 11), subBg0CopyTarget, 0x800);
-    if (gEntryCounts[data_ov130_021395f0] == 6) {
+    MIi_CpuCopy16(subBg0Screen + (gSelectedEntryGroup << 11), subBg0CopyTarget, 0x800);
+    if (gEntryCounts[gSelectedEntryGroup] == 6) {
         u8 *v10 = SUB_BG2_SCR_U8() + 0x800;
         MIi_CpuCopy16(subBg2Screen, v10, 0x800);
     } else {
@@ -207,7 +207,7 @@ s32 EntryPickScreen::TryInitOnCreate() {
     SetSubBg0Scroll(mScrollFixedPos.mX / 0x1000, 0);
     SetSubBg2Scroll(mScrollFixedPos.mX / 0x1000, 0);
     mSelectedTimer = 0;
-    mSelectedIndex = data_ov130_021395f0;
+    mSelectedIndex = gSelectedEntryGroup;
     mChoiceLatch = FALSE;
     func_02006674(1);
     data_ov130_0213ace4 = 0;
@@ -228,7 +228,7 @@ s32 EntryPickScreen::TryInitOnCreate() {
 SubBgControlWriter gSubBgControlWriter;
 
 void EntryPickScreen::RefreshScroll() {
-    switch (data_ov130_021395f0) {
+    switch (gSelectedEntryGroup) {
         case 0:
             mScrollX = 0;
             mScrollY = 0;
@@ -251,7 +251,7 @@ void EntryPickScreen::RefreshScroll() {
 void EntryPickScreen::RefreshEntryScrollAndPalettes() {
     RefreshScroll();
     SetSubBg0Scroll(mScrollX, mScrollY);
-    if (gEntryCounts[data_ov130_021395f0] == 6) {
+    if (gEntryCounts[gSelectedEntryGroup] == 6) {
         SetSubBg2Scroll(0, 0);
     } else {
         SetSubBg2Scroll(0x100, 0);
@@ -261,7 +261,7 @@ void EntryPickScreen::RefreshEntryScrollAndPalettes() {
 
 void EntryPickScreen::LoadPickedCellPalette(s32 recordIndex) {
     void *paletteData;
-    switch (data_ov130_021395f0) {
+    switch (gSelectedEntryGroup) {
         case 0:
             paletteData = LoadFileToHeapAndStoreCache(FILE_MG_MENU_COMMON_D_2D_MGVS_BG_MGICONS_ACTN_NCL_BIN);
             break;
@@ -313,7 +313,7 @@ s32 EntryPickScreen::AdvanceOnExecute() {
                 mScrollFixedPos.mX == mScrollTargetFixedPos.mX) {
                 mState = ENTRY_PICK_STATE_REMOVE_HOOK;
                 SetSubBg0Scroll(mScrollX, mScrollY);
-                if (gEntryCounts[data_ov130_021395f0] == 6) {
+                if (gEntryCounts[gSelectedEntryGroup] == 6) {
                     SetSubBg2Scroll(0, 0);
                 } else {
                     SetSubBg2Scroll(0x100, 0);
@@ -349,7 +349,7 @@ s32 EntryPickScreen::AdvanceOnExecute() {
         if (mTimer > 0) {
             mTimer--;
             if (mTimer == 0) {
-                ClearTimerAndPrintEntryMessage(data_ov130_021395f0);
+                ClearTimerAndPrintEntryMessage(gSelectedEntryGroup);
             }
         }
         if (func_0200a4c8(0, 0xffff) != 0) {
@@ -459,7 +459,7 @@ void EntryPickScreen::LoadSubBgPalettes() {
     FlushCacheRangeOrAll(firstPalette, 0x200);
     GXS_LoadBGPltt(firstPalette, 0, 224);
     FreeBlockIfNotNull(firstPalette);
-    switch (data_ov130_021395f0) {
+    switch (gSelectedEntryGroup) {
         case 0:
             paletteData = LoadFileToHeapAndStoreCache(FILE_MG_MENU_COMMON_D_2D_MGVS_BG_MGICONS_ACTN_NCL_BIN);
             break;
@@ -542,10 +542,10 @@ void EntryPickScreen::UpdateEntrySelection() {
     }
     if (mSelectedTimer > 0) {
         mSelectedTimer--;
-        if (mSelectedTimer == 0 && mSelectedIndex != data_ov130_021395f0) {
-            data_ov130_021395f0 = mSelectedIndex;
+        if (mSelectedTimer == 0 && mSelectedIndex != gSelectedEntryGroup) {
+            gSelectedEntryGroup = mSelectedIndex;
             RefreshEntryScrollAndPalettes();
-            ClearTimerAndPrintEntryMessage(data_ov130_021395f0);
+            ClearTimerAndPrintEntryMessage(gSelectedEntryGroup);
             mIsSelectionHandled = 1;
             mSelectedTimer = 30;
         }
@@ -562,15 +562,15 @@ void EntryPickScreen::UpdateEntrySelection() {
                         mTimer = 240;
                         StartSound(NCS_SE_SYS_BUZZER);
                     }
-                } else if (data_ov130_021395f0 == entryIndex) {
+                } else if (gSelectedEntryGroup == entryIndex) {
                     mIsSelectionHandled = 1;
-                    ClearTimerAndPrintEntryMessage(data_ov130_021395f0);
+                    ClearTimerAndPrintEntryMessage(gSelectedEntryGroup);
                 } else {
-                    data_ov130_021395f0 = entryIndex;
+                    gSelectedEntryGroup = entryIndex;
                     mSelectedIndex = entryIndex;
                     StartSound(NCS_SE_SYS_CURSOR);
                     RefreshEntryScrollAndPalettes();
-                    ClearTimerAndPrintEntryMessage(data_ov130_021395f0);
+                    ClearTimerAndPrintEntryMessage(gSelectedEntryGroup);
                     mIsSelectionHandled = 1;
                     mSelectedTimer = 30;
                 }
@@ -605,7 +605,7 @@ void EntryPickScreen::UpdateCellPick() {
     if (mChoiceLatch != 0) {
         return;
     }
-    if (data_ov130_021395f0 == 3 && gPresentParticipantCount >= 3) {
+    if (gSelectedEntryGroup == 3 && gPresentParticipantCount >= 3) {
         if (func_ov130_02130680_inline(GetChoiceIndex())) {
             mIsPressedWhileCellPickBlocked = 1;
         }
@@ -619,10 +619,10 @@ void EntryPickScreen::UpdateCellPick() {
                     gTouchRecords[GetChoiceIndex()].mX < 136 + columnIndex * 56 &&
                     gTouchRecords[GetChoiceIndex()].mY >= 24 + rowIndex * 56 &&
                     gTouchRecords[GetChoiceIndex()].mY < 72 + rowIndex * 56) {
-                    if (columnIndex + rowIndex * 3 >= gEntryCounts[data_ov130_021395f0]) {
+                    if (columnIndex + rowIndex * 3 >= gEntryCounts[gSelectedEntryGroup]) {
                         return;
                     }
-                    recordIndex = columnIndex + (data_ov130_021395f0 * 9 + rowIndex * 3);
+                    recordIndex = columnIndex + (gSelectedEntryGroup * 9 + rowIndex * 3);
                     break;
                 }
             }

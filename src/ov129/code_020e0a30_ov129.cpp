@@ -248,7 +248,7 @@ void MultiChainScene::InitChainsAndTarget() {
         gMultiMoveKind = tableMoveKind;
         s32 tableChainCount = gMultiChainCountByLatestValue[latestValue];
         if (tableMoveKind != MULTI_MOVE_KIND_THREE_COLUMN_GRID) {
-            switch (data_ov130_02139600) {
+            switch (gSelectedLevel) {
                 case 1:
                     tableChainCount += 1;
                     break;
@@ -266,7 +266,7 @@ void MultiChainScene::InitChainsAndTarget() {
             gMultiChainCount = 15;
         } else {
             s32 randomChainCount = (AdvanceRandomAndSetCallerShifted() * 2 >> 12) + 3;
-            switch (data_ov130_02139600) {
+            switch (gSelectedLevel) {
                 case 1:
                     randomChainCount += 1;
                     break;

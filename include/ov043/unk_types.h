@@ -51,7 +51,7 @@ public:
     /* 49c */ ModelRenderAnimation mKoopaJrModel;
     /* 544 */ ModelRenderAnimation mUnk_544;
     /* 5ec */ ModelRender mBoneModels[5];
-    /* 8bc */ UnkStruct_02018f28 mKoopaJrNsbva;
+    /* 8bc */ AnimationHolderBase mKoopaJrNsbva;
     /* 8d4 */ u8 pad_8d4[8];
     /* 8dc */ ParabolaSet mBoneParabolas;
     /* 994 */ Vector mNodePosition;

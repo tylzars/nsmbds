@@ -1,7 +1,7 @@
 #include "main/code_0200bed4.h"
 #include "ov128/code_02102e9c_ov128.h"
 
-OamSourceEntry *data_ov128_02103088[60] = {
+OamSourceEntry *gDigitGlyphEntryLists[60] = {
     data_ov128_02103080, data_ov128_02103078, data_ov128_02103070, data_ov128_02103068, data_ov128_02103060,
     data_ov128_02103058, data_ov128_02103050, data_ov128_02103048, data_ov128_02103040, data_ov128_02103038,
     data_ov128_02103030, data_ov128_02103028, data_ov128_02103020, data_ov128_02103018, data_ov128_02103010,

@@ -97,7 +97,7 @@ public:
     /* 4d8 */ s32 mColliderOffsetY;
     /* 4dc */ s32 mColliderHalfWidth;
     /* 4e0 */ s32 mColliderHalfHeight;
-    /* 4e4 */ UnkStruct_02018f28 mKoopaJrNsbva;
+    /* 4e4 */ AnimationHolderBase mKoopaJrNsbva;
     /* 4fc */ u8 pad_4fc[8];
     /* 504 */ KoopaJrFn *mCurrentFuncEntry;
     /* 508 */ u8 pad_508[8];

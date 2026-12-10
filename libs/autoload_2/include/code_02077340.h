@@ -23,7 +23,7 @@ typedef struct Unk02077768 {
     /* 4c */ u8 mUnk_4c[0x74];
 } Unk02077768;
 
-typedef struct Unk02077340 {
+typedef struct GameInfoEntry {
     /* 000 */ u8 mUnk_000[0x220];
     /* 220 */ u8 mUnk_220[0x16];
     /* 236 */ u8 mUnk_236;
@@ -43,7 +43,7 @@ typedef struct Unk02077340 {
     /* 4b5 */ u8 mUnk_4b5;
     /* 4b6 */ u8 mUnk_4b6[2];
     /* 4b8 */ u32 mUnk_4b8;
-    /* 4bc */ struct Unk02077340 *mUnk_4bc;
+    /* 4bc */ struct GameInfoEntry *mUnk_4bc;
     /* 4c0 */ Unk02077768 mUnk_4c0;
     /* 580 */ u32 mUnk_580;
     /* 584 */ u32 mUnk_584;
@@ -52,7 +52,7 @@ typedef struct Unk02077340 {
     /* 58c */ u16 mUnk_58c;
     /* 58e */ u8 mUnk_58e;
     /* 58f */ u8 mUnk_58f;
-} Unk02077340;
+} GameInfoEntry;
 
 typedef struct Unk02077340G {
     /* 00 */ u16 mUnk_00;
@@ -63,12 +63,12 @@ typedef struct Unk02077340G {
     /* 0a */ s16 mUnk_0a;
     /* 0c */ u16 mUnk_0c;
     /* 0e */ u8 mUnk_0e[2];
-    /* 10 */ Unk02077340 mUnk_10[16];
+    /* 10 */ GameInfoEntry mUnk_10[16];
 } Unk02077340G;
 
 typedef struct Unk02097ee8 {
-    /* 00 */ Unk02077340 *mUnk_00;
-    /* 04 */ Unk02077340 *mUnk_04;
+    /* 00 */ GameInfoEntry *mUnk_00;
+    /* 04 */ GameInfoEntry *mUnk_04;
     /* 08 */ u8 *mUnk_08;
     /* 0c */ u8 mUnk_0c;
     /* 0d */ u8 mUnk_0d;
@@ -160,11 +160,11 @@ s32 MBi_IsStarted(void);
 void MBi_CheckWmErrcode(u16 a, s32 b);
 void MBi_SetBeaconRecvStatusBuffer(void *entryTable);
 void SetScanLockFunctions(void (*lockFunction)(void *), void (*unlockFunction)(void));
-void MBi_MakeGameInfo(Unk02077340 *entry, MBGameRegistry *params, void *record);
+void MBi_MakeGameInfo(GameInfoEntry *entry, MBGameRegistry *params, void *record);
 u32 MBi_ReadIconInfo(const u8 *path, void *buffer, s32 isLarge);
-void MB_UpdateGameInfoMember(Unk02077340 *entry, const void *records, u32 recordMask, u16 value);
+void MB_UpdateGameInfoMember(GameInfoEntry *entry, const void *records, u32 recordMask, u16 value);
 s32 mystrlen(const u16 *string);
-void MB_AddGameInfo(Unk02077340 *a);
+void MB_AddGameInfo(GameInfoEntry *a);
 void MB_InitSendGameInfoStatus(void);
 void MBi_ClearSendStatus(void);
 void MB_SendGameInfoBeacon(s32 ggid, u16 tgid, s32 attr);

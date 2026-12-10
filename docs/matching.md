@@ -739,7 +739,7 @@
   each call with `add r3, sp, #n` -> the parameter is a pointer, not an s32 that gets a cast
   (WorldMap::func_v0, WorldMapScene::DrawEntries).
 - Two tables four bytes apart, both indexed with the stride of one class -> two members of one array of that class; use
-  its setter, `data_ov000_020cc14c[a].func_ov000_020a8de8_inline(x, y)`, the whole expression written as both arguments
+  its setter, `gBoxScales[a].func_ov000_020a8de8_inline(x, y)`, the whole expression written as both arguments
   (func_ov000_020bffdc, LoadSubScreenGraphics, SetSlotPositionAndCopyFlag).
 - Two byte tables one byte apart, indexed with `x * 2` -> an array of a two-byte struct indexed with `x`; the plain
   element type differs in registers from the `x * 2` form (AdvanceWave).
@@ -942,11 +942,11 @@
   (KoopaJr::RefreshAimRotation).
 - A copied vector's last store after the `adds`/`addne` of the next call's argument -> the absolute value of the other
   local before the copy, the copy through a pointer, the argument through a free inline that takes the pointer
-  (UnkStruct_020c3294::StartImpulseMove, UnkStruct_020c3294::StartImpulseMoveWithEmitters,
+  (MultiRibbonCharacter::StartImpulseMove, MultiRibbonCharacter::StartImpulseMoveWithEmitters,
   RibbonCharacter::StartImpulseMoveWithEmitters, RibbonCharacter::StartImpulseMove).
 - The vtable word copied to another register for one of several vectors made alike, a member argument loaded after the
   vector's values -> that vector and its call in an inline that takes the member and the three values
-  (UnkStruct_020c3294::StartImpulseMoveWithEmitters); all of them in such inlines when a later temporary sits below them in the
+  (MultiRibbonCharacter::StartImpulseMoveWithEmitters); all of them in such inlines when a later temporary sits below them in the
   frame (RibbonCharacter::StartImpulseMoveWithEmitters).
 - A returned vector copied into a member and its vtable stored again right after the copy, before other stores -> assign
   the call's result to the member (`m = f(...)`), no local (Sanbo::func_v23, Sanbo::func_v24,

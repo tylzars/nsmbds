@@ -51,7 +51,7 @@ u8 gRequestedStage;
 u8 data_020887e8;
 u8 gIsMultiBootOrFakeScan;
 u8 data_02088824;
-u8 data_02088800;
+u8 gConnectionLevel;
 u8 data_02088828;
 u8 gMaxParticipantCount;
 u8 gPresentParticipantCount;
@@ -144,7 +144,7 @@ BOOL ValueExchange::TrySendValue(s32 *valuePtr) {
 }
 
 u32 GetGgidForRegionCode(void) {
-    switch (data_0203bcd4) {
+    switch (gRegionCode) {
         case 0x4a:
             return 0x42;
         case 0x45:
@@ -156,7 +156,7 @@ u32 GetGgidForRegionCode(void) {
 }
 
 Unk02010aa8 *GetParentSessionInfoForRegionCode(void) {
-    switch (data_0203bcd4) {
+    switch (gRegionCode) {
         case 0x4a:
             return &gParentSessionInfoRegion4a;
         case 0x45:
@@ -320,7 +320,7 @@ void InitConnectionState(u32 a) {
     data_02088848 = 0;
     gConnectionState = 0;
     gConnectionStep = 0;
-    data_02088800 = 0;
+    gConnectionLevel = 0;
     data_0208881c = a - 1;
     gPresentParticipantCount = 1;
     data_0208880c = 0;
@@ -420,7 +420,7 @@ void AdvanceConnection(void) {
         case 5:
             ExchangeAndReadParticipantRecords(2);
             CheckParticipantsAndSeeds();
-            if (func_02010a14_inline(data_02088800)) {
+            if (func_02010a14_inline(gConnectionLevel)) {
                 func_0200f144();
             }
             break;
@@ -454,7 +454,7 @@ void AdvanceConnection(void) {
         case 9:
             return;
     }
-    if (data_02088800 >= 1) {
+    if (gConnectionLevel >= 1) {
         u8 *participantFlags = gParticipantFlags;
         if ((*participantFlags & 1) == 0) {
             gStatusBits |= 0x10;

@@ -257,7 +257,7 @@ void DrawEntryByIndex(s32 entryIndex, s32 drawX, s32 drawY, s32 drawMode, s32 dr
 
 void DrawNumberPlusOneAndEntry(s32 valueMinusOne, s32 drawX, s32 drawY, s32 drawMode, s32 drawArg) {
     void *entry;
-    switch (func_ov129_020b9018_inline(data_ov130_02139600)) {
+    switch (func_ov129_020b9018_inline(gSelectedLevel)) {
         case 3:
             entry = data_ov129_0211d2d8[0];
             break;

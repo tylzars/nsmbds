@@ -660,7 +660,7 @@ s32 Met::ReactToHazard() {
     }
     mIsUpsideDown = 1;
     mFacing = mHazardSide;
-    mVelocity.x = data_ov000_020c4ed4[mFacing] >> 1;
+    mVelocity.x = gSideVelocityX[mFacing] >> 1;
     mVelocity.y = 0x3800;
     mVelocity.z = 0;
     return SetCurrentFunc(func_ov068_021759a0_inline23(), 1);

@@ -342,7 +342,7 @@ s32 UnkStruct_021894a8::TryInitOnCreate() {
     mBreakSlots[0] = -1;
     mBreakSlots[1] = -1;
     mIsBreakPending = 0;
-    if ((*data_ov000_020ca2ac & 2) != 0) {
+    if ((*gLastEntryFlagsPointer & 2) != 0) {
         mCurve.StartDecayedCycle();
         mIsUsed = 1;
     }

@@ -31,55 +31,55 @@ static inline BOOL func_ov066_02177260_inline(s32 a, s32 b) {
 
 inline Vector::Vector() {}
 
-static inline Unk02178b04Fn data_ov066_02178a80_inline() {
+static inline JugemFn data_ov066_02178a80_inline() {
     return &Jugem::AdvanceCarryRider;
 }
-static inline Unk02178b04Fn data_ov066_02178a78_inline() {
+static inline JugemFn data_ov066_02178a78_inline() {
     return &Jugem::AdvanceEmptyCloud;
 }
-static inline Unk02178b04Fn data_ov066_02178a88_inline() {
+static inline JugemFn data_ov066_02178a88_inline() {
     return &Jugem::AdvanceCarryRider;
 }
-static inline Unk02178b04Fn data_ov066_02178ac8_inline() {
+static inline JugemFn data_ov066_02178ac8_inline() {
     return &Jugem::AdvanceEmptyCloud;
 }
-static inline Unk02178b04Fn data_ov066_02178a68_inline() {
+static inline JugemFn data_ov066_02178a68_inline() {
     return &Jugem::AdvanceEmptyCloud;
 }
-static inline Unk02178b04Fn data_ov066_02178ae8_inline() {
+static inline JugemFn data_ov066_02178ae8_inline() {
     return &Jugem::AdvanceEmptyCloud;
 }
-static inline Unk02178b04Fn data_ov066_02178ae0_inline() {
+static inline JugemFn data_ov066_02178ae0_inline() {
     return &Jugem::AdvanceFollowPlayer;
 }
-static inline Unk02178b04Fn data_ov066_02178ad8_inline() {
+static inline JugemFn data_ov066_02178ad8_inline() {
     return &Jugem::AdvanceFlyOff;
 }
-static inline Unk02178b04Fn data_ov066_02178ad0_inline() {
+static inline JugemFn data_ov066_02178ad0_inline() {
     return &Jugem::AdvanceCreateAndThrow;
 }
-static inline Unk02178b04Fn data_ov066_02178a70_inline() {
+static inline JugemFn data_ov066_02178a70_inline() {
     return &Jugem::AdvanceEmptyCloud;
 }
-static inline Unk02178b04Fn data_ov066_02178ac0_inline() {
+static inline JugemFn data_ov066_02178ac0_inline() {
     return &Jugem::AdvanceFollowPlayer;
 }
-static inline Unk02178b04Fn data_ov066_02178ab8_inline() {
+static inline JugemFn data_ov066_02178ab8_inline() {
     return &Jugem::AdvanceEmptyCloud;
 }
-static inline Unk02178b04Fn data_ov066_02178ab0_inline() {
+static inline JugemFn data_ov066_02178ab0_inline() {
     return &Jugem::AdvanceGrowIn;
 }
-static inline Unk02178b04Fn data_ov066_02178aa8_inline() {
+static inline JugemFn data_ov066_02178aa8_inline() {
     return &Jugem::AdvanceGrowIn;
 }
-static inline Unk02178b04Fn data_ov066_02178aa0_inline() {
+static inline JugemFn data_ov066_02178aa0_inline() {
     return &Jugem::AdvanceFollowPlayer;
 }
-static inline Unk02178b04Fn data_ov066_02178a98_inline() {
+static inline JugemFn data_ov066_02178a98_inline() {
     return &Jugem::AdvanceEmptyCloud;
 }
-static inline Unk02178b04Fn data_ov066_02178a90_inline() {
+static inline JugemFn data_ov066_02178a90_inline() {
     return &Jugem::AdvanceFlyOff;
 }
 
@@ -115,7 +115,7 @@ s32 Jugem::TryCreateModelsOrLocateTexture() {
                                                          mJugemCloudAndBodyNsbmdAndNsbca[1].mTextureResource) != 0;
 }
 
-BOOL Jugem::SetCurrentFunc(Unk02178b04Fn newFunc, s32 b) {
+BOOL Jugem::SetCurrentFunc(JugemFn newFunc, s32 b) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
             mCurrentFuncStep = -1;
@@ -425,7 +425,7 @@ static inline BOOL func_ov066_02176c28_inline(s32 a, s32 b) {
     return FALSE;
 }
 
-static inline BOOL func_ov066_02176c28_inlineB(Unk02178b04Fn *a, Unk02178b04Fn b) {
+static inline BOOL func_ov066_02176c28_inlineB(JugemFn *a, JugemFn b) {
     return *a == b;
 }
 
@@ -1031,7 +1031,7 @@ BOOL Jugem::HideBodyAndIsEveryPartOutside() {
     partBounds.mHalfHeight = gJugemPartBounds[0].mHalfHeight;
     u8 outsideCount = 0;
     if (IsBoundsOutsideEverySlotView(&mPos, &partBounds, mContainingRectId) != 0 ||
-        func_ov000_0209ae88(&mPos, &partBounds, mContainingRectId) != 0) {
+        IsBoundsOutsideRectById(&mPos, &partBounds, mContainingRectId) != 0) {
         outsideCount++;
     }
     partBounds.mOffsetX = gJugemPartBounds[1].mOffsetX;
@@ -1048,7 +1048,7 @@ BOOL Jugem::HideBodyAndIsEveryPartOutside() {
         bodyPos.z = mPos.z;
     }
     if (IsBoundsOutsideEverySlotView(&bodyPos, &partBounds, mContainingRectId) != 0 ||
-        func_ov000_0209ae88(&bodyPos, &partBounds, mContainingRectId) != 0) {
+        IsBoundsOutsideRectById(&bodyPos, &partBounds, mContainingRectId) != 0) {
         if (mDefeatFlags & 2) {
             mHiddenPartFlags = mHiddenPartFlags | 2;
         }

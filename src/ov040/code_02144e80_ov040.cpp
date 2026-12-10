@@ -331,7 +331,7 @@ BOOL KoopaKey::AdvanceCarriedState() {
                 if (mUnk_50c == gViewLeft[0]) {
                     gTileMapView->StoreScrollLimit((mUnk_50c << 4) >> 16, 1);
                     gTileMapView->StoreScrollLimit((s16) ((mUnk_50c >> 12) + 0x100), 0);
-                    data_ov000_020cac80 = 1;
+                    gViewScrollMode = 1;
                     StartZoomChange(0xc00, 20, 0, 0);
                     mUnk_530 = 7;
                     mUnk_504 = 300;
@@ -403,7 +403,7 @@ void KoopaKey::StartBeingThrown() {
 }
 
 void KoopaKey::StopBeingThrown() {
-    mCollider.mParams.mContactCallback = (Unk020a4820Fn) RecordPlayerContact;
+    mCollider.mParams.mContactCallback = (ColliderContactFn) RecordPlayerContact;
     SetCurrentFunc(&data_ov040_02146c40);
 }
 

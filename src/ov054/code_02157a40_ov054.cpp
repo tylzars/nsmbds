@@ -246,7 +246,7 @@ s32 RouletteBlock::TryInitOnCreate() {
     mPointValuePos.z = mPos.z;
     if (GetPointValue(mPos.x, mPos.y) != 0) {
         mIsUsed = 1;
-        *data_ov000_020ca2ac |= 1;
+        *gLastEntryFlagsPointer |= 1;
         gTileMapView->WriteTileValueFromTable((mPos.x - 0x8000) >> 12, -((mPos.y + 0x10000) >> 12), 1, 0);
         return 0;
     }

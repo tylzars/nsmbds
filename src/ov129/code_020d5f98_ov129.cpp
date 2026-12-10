@@ -121,7 +121,7 @@ s32 UnkStruct_020d9000::TryInitOnCreate() {
     mShownRoundIndex = 0;
     mIsRoundNumberShown = 1;
     s32 roundCount = 3;
-    switch (data_ov130_02139600) {
+    switch (gSelectedLevel) {
         case 1:
             roundCount = 5;
             break;
@@ -1697,7 +1697,7 @@ s32 PlayerDice::ComputeBlinkingValueMask() {
 UnkStruct_020d53f8::UnkStruct_020d53f8() : mOffsetPos(0, 0) {}
 
 void UnkStruct_020d53f8::InitForPlayerWithAmount(s32 a, s32 playerIndex) {
-    UnkStruct_020bc97c::InitForPlayerWithAmount(a, playerIndex);
+    PlayerCounter::InitForPlayerWithAmount(a, playerIndex);
     mAmountPos.mX = 32768;
     mAmountPos.mY = 655360;
     mTouchPos.mX = 524288;
@@ -1728,7 +1728,7 @@ PlaneVector UnkStruct_020d53f8::GetAmountPos() {
 }
 
 PlaneVector UnkStruct_020d53f8::GetTouchPos() {
-    return UnkStruct_020bc97c::GetTouchPos();
+    return PlayerCounter::GetTouchPos();
 }
 
 PlaneVector UnkStruct_020d53f8::GetTallyPos() {

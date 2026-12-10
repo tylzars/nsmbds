@@ -18,19 +18,19 @@ typedef struct NodeTileEntry {
     /* 09 */ u8 pad_09[3];
 } NodeTileEntry;
 
-typedef struct Unk020dc408 {
+typedef struct NodeEntrySet {
     /* 00 */ const NodeTileEntry **mEntries;
     /* 04 */ u8 mEntryCount;
     /* 05 */ u8 pad_05[3];
-} Unk020dc408;
+} NodeEntrySet;
 
-typedef struct Unk020dce00 {
+typedef struct NodePosition {
     /* 00 */ s16 mX;
     /* 02 */ s16 mY;
-} Unk020dce00;
+} NodePosition;
 
 typedef struct Unk020e39e4 {
-    /* 00 */ const Unk020dce00 *mPositions;
+    /* 00 */ const NodePosition *mPositions;
     /* 04 */ u8 mPositionCount;
     /* 05 */ u8 pad_05[3];
 } Unk020e39e4;
@@ -55,16 +55,16 @@ typedef struct Unk020ee7f8 {
     /* 08 */ Unk020dc9d0A mStateHandlerFunc;
 } Unk020ee7f8;
 
-extern const Unk020dc408 data_ov008_020e2e58;
-extern const Unk020dc408 data_ov008_020e2e60;
-extern const Unk020dc408 data_ov008_020e2e68;
-extern const Unk020dc408 data_ov008_020e2e70;
-extern const Unk020dc408 data_ov008_020e2e78;
+extern const NodeEntrySet data_ov008_020e2e58;
+extern const NodeEntrySet data_ov008_020e2e60;
+extern const NodeEntrySet data_ov008_020e2e68;
+extern const NodeEntrySet data_ov008_020e2e70;
+extern const NodeEntrySet data_ov008_020e2e78;
 extern const u32 gCursorEntryIndices[2];
-extern const Unk020dc408 data_ov008_020e2e88;
-extern const Unk020dc408 data_ov008_020e2e90;
-extern const Unk020dc408 data_ov008_020e2e98;
-extern const Unk020dc408 data_ov008_020e2ea0;
+extern const NodeEntrySet data_ov008_020e2e88;
+extern const NodeEntrySet data_ov008_020e2e90;
+extern const NodeEntrySet data_ov008_020e2e98;
+extern const NodeEntrySet data_ov008_020e2ea0;
 extern const NodeTileEntry data_ov008_020e2ea8;
 extern const NodeTileEntry data_ov008_020e2eb4;
 extern const NodeTileEntry data_ov008_020e2ec0;
@@ -193,18 +193,18 @@ extern const u16 data_ov008_020e380c[14][2];
 extern const u16 data_ov008_020e3844[16][2];
 extern const u16 data_ov008_020e3884[16][2];
 extern const u16 data_ov008_020e38c4[18][2];
-extern const Unk020dce00 data_ov008_020e390c[18];
-extern const Unk020dce00 data_ov008_020e3954[18];
-extern const Unk020dce00 data_ov008_020e399c[18];
+extern const NodePosition data_ov008_020e390c[18];
+extern const NodePosition data_ov008_020e3954[18];
+extern const NodePosition data_ov008_020e399c[18];
 extern const Unk020e39e4 gNodePositionTables[9];
-extern const Unk020dce00 data_ov008_020e3a2c[19];
-extern const Unk020dce00 data_ov008_020e3a78[19];
-extern const Unk020dce00 data_ov008_020e3ac4[19];
-extern const Unk020dce00 data_ov008_020e3b10[20];
+extern const NodePosition data_ov008_020e3a2c[19];
+extern const NodePosition data_ov008_020e3a78[19];
+extern const NodePosition data_ov008_020e3ac4[19];
+extern const NodePosition data_ov008_020e3b10[20];
 extern const u16 data_ov008_020e3b60[20][2];
-extern const Unk020dce00 data_ov008_020e3bb0[21];
+extern const NodePosition data_ov008_020e3bb0[21];
 extern const u16 data_ov008_020e3c04[22][2];
-extern const Unk020dce00 data_ov008_020e3c5c[24];
+extern const NodePosition data_ov008_020e3c5c[24];
 extern const u16 data_ov008_020e3cbc[24][2];
 extern const u16 data_ov008_020e3d1c[25][2];
 extern const u16 data_ov008_020e3d80[25][2];
@@ -219,7 +219,7 @@ extern const NodeTileEntry *data_ov008_020e9a00[5];
 extern const NodeTileEntry *data_ov008_020e9a14[7];
 extern const NodeTileEntry *data_ov008_020e9a30[7];
 extern const NodeTileEntry *data_ov008_020e9a4c[8];
-extern const Unk020dc408 *gNodeEntrySets[9];
+extern const NodeEntrySet *gNodeEntrySets[9];
 extern const NodeTileEntry *data_ov008_020e9a90[10];
 extern const NodeTileEntry *data_ov008_020e9ab8[11];
 extern const NodeTileEntry *data_ov008_020e9ae4[13];
@@ -252,11 +252,11 @@ public:
     BOOL EnterShownState(u32 a, s32 b);
     BOOL EnterHiddenState(u32 a, s32 b);
     void EnterBlinkStateByIndex(s32 a, s32 b, s32 c);
-    void RefreshNodePos(Unk020dce00 *a, u32 b);
+    void RefreshNodePos(NodePosition *a, u32 b);
     void InitMarker(s32 a, s32 b, s32 c, s32 d);
 
     /* 00 */ Unk020dcd88B mBlinkHandlerFunc;
-    /* 08 */ Unk020dce00 mPos;
+    /* 08 */ NodePosition mPos;
     /* 0c */ s32 mEntryIndex;
     /* 10 */ u8 mIsVisible;
     /* 11 */ u8 pad_11[3];
@@ -335,6 +335,6 @@ public:
 u32 func_ov008_020dc1f8(s32 a);
 u32 func_ov008_020dc218(s32 a);
 u32 ComputeFlaggedPathMask(void);
-const Unk020dc408 *GetNodeEntrySet(s32 worldIndex);
+const NodeEntrySet *GetNodeEntrySet(s32 worldIndex);
 s32 RemapWorldIndex(s32 worldIndex);
 Process *CreateNodeMarkerProcess(void);

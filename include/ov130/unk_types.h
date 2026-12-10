@@ -1095,7 +1095,7 @@ extern s32 gPressedEntry;
 
 extern s32 gMenuLevel;
 
-extern s32 data_ov130_021395f0;
+extern s32 gSelectedEntryGroup;
 
 extern s32 gMusicId;
 

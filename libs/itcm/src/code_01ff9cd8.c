@@ -117,9 +117,9 @@ void NNSi_G3dGetJointScaleMaya(NNSG3dJntAnmResult *jntAnmResult, Unk01ff9eec *sc
             f = command->mNodeDescIndex;
             h = data_0208feac->mIsScaleCacheOne;
             h[f >> 5] &= ~(1 << (f & 31));
-            ((Unk02090cbc *) &data_02090cb0[0][3])[f].mUnk_00.x = scaleValues->mUnk_0c;
-            ((u32(*)[6]) & data_02090cb0[0][4])[f][0] = scaleValues->mUnk_10;
-            ((u32(*)[6]) & data_02090cb0[0][5])[f][0] = scaleValues->mUnk_14;
+            ((Unk02090cbc *) &gScaleCache[0][3])[f].mUnk_00.x = scaleValues->mUnk_0c;
+            ((u32(*)[6]) & gScaleCache[0][4])[f][0] = scaleValues->mUnk_10;
+            ((u32(*)[6]) & gScaleCache[0][5])[f][0] = scaleValues->mUnk_14;
         }
     }
     if ((e & 1) != 0) {
@@ -129,7 +129,7 @@ void NNSi_G3dGetJointScaleMaya(NNSG3dJntAnmResult *jntAnmResult, Unk01ff9eec *sc
         if (((1 << (f & 31)) & g) != 0) {
             jntAnmResult->mFlag |= 8;
         } else {
-            jntAnmResult->mScaleEx0 = ((Unk02090cbc *) &data_02090cb0[0][3])[f].mUnk_00;
+            jntAnmResult->mScaleEx0 = ((Unk02090cbc *) &gScaleCache[0][3])[f].mUnk_00;
         }
     }
     jntAnmResult->mFlag |= 0x10;

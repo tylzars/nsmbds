@@ -42,12 +42,12 @@ public:
     /* 1eb */ u8 mReversed;
 };
 
-class UnkStruct_021270c8;
-typedef BOOL (UnkStruct_021270c8::*Unk021270c8Fn)(s32);
+class TiledPartQuadBar;
+typedef BOOL (TiledPartQuadBar::*Unk021270c8Fn)(s32);
 
-class UnkStruct_021270c8 : public ReactiveObject {
+class TiledPartQuadBar : public ReactiveObject {
 public:
-    virtual ~UnkStruct_021270c8();
+    virtual ~TiledPartQuadBar();
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
     virtual s32 DrawObject();

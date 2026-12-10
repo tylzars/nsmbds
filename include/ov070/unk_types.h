@@ -61,7 +61,7 @@ public:
 
     /* 3f4 */ ModelRenderAnimation mKeronpaNsbmdAndNsbca;
     /* 49c */ ModelRender mKeronpaBodyNsbmd;
-    /* 52c */ UnkStruct_02018f28 mKeronpaBodyNsbtp;
+    /* 52c */ AnimationHolderBase mKeronpaBodyNsbtp;
     /* 544 */ u8 pad_544[8];
     /* 54c */ PlaneVector mTrail[64];
     /* 84c */ Unk02177634Fn mCurrentFunc;
@@ -91,7 +91,7 @@ public:
     void func_ov070_02177108(s32 a);
 
     /* 3f4 */ ModelRender mKeronpaBodyNsbmd;
-    /* 484 */ UnkStruct_02018f28 mKeronpaBodyNsbtp;
+    /* 484 */ AnimationHolderBase mKeronpaBodyNsbtp;
     /* 49c */ u8 pad_49c[8];
     /* 4a4 */ s32 mUnk_4a4;
     /* 4a8 */ s16 mUnk_4a8;

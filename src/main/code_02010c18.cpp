@@ -272,7 +272,7 @@ BOOL DoesEveryParticipantHavePayloadBits(u32 byteIndex, u32 mask) {
 
     isConnected = func_02011058_inline();
     if (isConnected) {
-        isModeTwo = data_02088800 == 2 ? 1 : 0;
+        isModeTwo = gConnectionLevel == 2 ? 1 : 0;
         if (!isModeTwo) {
             return 0;
         }
@@ -313,7 +313,7 @@ BOOL AdvanceRandomSeedSync(void) {
         case 0:
             data_02088a50 = 1;
         case 1:
-            isModeTwo = data_02088800 == 2 ? 1 : 0;
+            isModeTwo = gConnectionLevel == 2 ? 1 : 0;
             if (!isModeTwo) {
                 return 0;
             }

@@ -688,7 +688,7 @@ public:
 };
 
 struct Unk02018f28E {
-    /* 00 */ UnkStruct_02018f28 mUnk_00;
+    /* 00 */ AnimationHolderBase mUnk_00;
     /* 18 */ u8 pad_18[8];
 };
 

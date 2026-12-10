@@ -317,7 +317,7 @@ BOOL Bombhei::AdvanceSlideAndHalveAtWalls(s32 handlerArg) {
         mRotation.mAngleY = gFacingAngleY[mFacing];
         mSlotContactBlockRemaining[mOwnerSlot] = 10;
         mCollider.mParams.mSecondCategory = 10;
-        mCollider.mParams.mContactCallback = (Unk020a4820Fn) ResolveSlidingContact;
+        mCollider.mParams.mContactCallback = (ColliderContactFn) ResolveSlidingContact;
         StartSoundId(SE_EMY_KAME_KERU, &mPos);
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (step == -1) {
@@ -325,7 +325,7 @@ BOOL Bombhei::AdvanceSlideAndHalveAtWalls(s32 handlerArg) {
         mSpeedPerCall = 0;
         mTargetVelocity.x = 0;
         mCollider.mParams.mSecondCategory = 0;
-        mCollider.mParams.mContactCallback = (Unk020a4820Fn) ResolveEnemyOrPlayerContact;
+        mCollider.mParams.mContactCallback = (ColliderContactFn) ResolveEnemyOrPlayerContact;
     } else {
         ApproachTargetVelocityX();
         AdvanceVelocityY();
@@ -374,7 +374,7 @@ void Bombhei::StopBeingCarried() {
 void Bombhei::StartBeingThrown() {
     ReactiveObject::StartBeingThrown();
     mCollider.mParams.mSecondCategory = 0;
-    mCollider.mParams.mContactCallback = (Unk020a4820Fn) ResolveMovingContact;
+    mCollider.mParams.mContactCallback = (ColliderContactFn) ResolveMovingContact;
 }
 
 void Bombhei::StopBeingThrown() {
@@ -424,13 +424,13 @@ BOOL Bombhei::AdvanceMoveAndReverseAtWalls(s32 a) {
     if (step == 0) {
         StartSoundId(SE_EMY_KAME_KERU, &mPos);
         mChainCount = 0;
-        mCollider.mParams.mContactCallback = (Unk020a4820Fn) ResolveMovingContact;
+        mCollider.mParams.mContactCallback = (ColliderContactFn) ResolveMovingContact;
         mVerticalAcceleration = -0x300;
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (step == -1) {
         mChainCount = 0;
         mCollider.mParams.mCategoryMask = mCollider.mParams.mCategoryMask & ~0x140;
-        mCollider.mParams.mContactCallback = (Unk020a4820Fn) ResolveEnemyOrPlayerContact;
+        mCollider.mParams.mContactCallback = (ColliderContactFn) ResolveEnemyOrPlayerContact;
     } else {
         AdvanceVelocityY();
         AdvancePositionByAngle();
@@ -490,7 +490,7 @@ BOOL Bombhei::AdvanceExplodeAndBreakTiles(s32 a) {
             mCollider.mParams.mOffsetY = 0;
             mCollider.mParams.mHalfWidth = 0x12000;
             mCollider.mParams.mHalfHeight = 0x12000;
-            mCollider.mParams.mContactCallback = (Unk020a4820Fn) ResolveExplosionContact;
+            mCollider.mParams.mContactCallback = (ColliderContactFn) ResolveExplosionContact;
         }
         u16 offsetIndex = mExplosionFrames;
         if (offsetIndex < 9) {
@@ -817,7 +817,7 @@ s32 Bombhei::ReactToHazard() {
     }
     StartSoundId(SE_EMY_KAME_KERU, &mPos);
     mFacing = mHazardSide;
-    mVelocity.x = data_ov000_020c4ed4[mFacing];
+    mVelocity.x = gSideVelocityX[mFacing];
     mVelocity.y = 0x3000;
     mVelocity.z = 0;
     mCurrentFuncStep = 0;

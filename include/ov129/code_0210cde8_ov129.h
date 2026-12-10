@@ -9,7 +9,7 @@
 
 class Process;
 
-class UnkStruct_021087ac;
+class MultiMissileScene;
 
 #define MULTI_DRAGGED_ACTOR_STATE_HURT_TIMER_THEN_SOUND 2
 #define MULTI_DRAGGED_ACTOR_STATE_HURT_IMAGES 3

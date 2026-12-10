@@ -23,14 +23,14 @@ static inline BOOL func_02098a10_inline(ReactiveObject *a) {
     return p->mInvulnerableTimer != 0 || p->mSecondInvulnerableTimer != 0;
 }
 
-static inline Unk0213cf84Fn func_ov025_0213e398_inline();
-static inline Unk0213cf84Fn func_ov025_0213df5c_inline();
+static inline PukupukuFn func_ov025_0213e398_inline();
+static inline PukupukuFn func_ov025_0213df5c_inline();
 
 const u8 data_ov025_021413f0[] = {0, 1, 2, 3};
 const u16 data_ov025_021413f8[] = {0, 2};
 const s16 data_ov025_021413fc[] = {0x400, -0x400};
 const s16 data_ov025_021413f4[] = {0x4000, -0x4000};
-Unk0213cf84Fn data_ov025_02141e54 = func_ov025_0213e398_inline();
+PukupukuFn data_ov025_02141e54 = func_ov025_0213e398_inline();
 const s32 data_ov025_02141410[] = {-0x100, 0x100};
 const s32 data_ov025_02141418[] = {0x68000, -0x68000};
 const s32 data_ov025_02141400[] = {-0x1c0, 0x1c0};
@@ -75,7 +75,7 @@ BOOL LoadPukupukuFilesAndTexPlttBase(void) {
     return TRUE;
 }
 
-BOOL Pukupuku::SetCurrentFunc(Unk0213cf84Fn *newFuncEntry) {
+BOOL Pukupuku::SetCurrentFunc(PukupukuFn *newFuncEntry) {
     if (mCurrentFuncEntry != newFuncEntry) {
         if (mCurrentFuncEntry != 0) {
             mCurrentFuncStep = -1;
@@ -859,33 +859,33 @@ s32 Pukupuku::Release() {
     return TRUE;
 }
 
-Unk0213cf84Fn data_ov025_02141e44 = func_ov025_0213df5c_inline();
+PukupukuFn data_ov025_02141e44 = func_ov025_0213df5c_inline();
 const s32 data_ov025_02141408[] = {0x400, -0x400};
-static inline Unk0213cf84Fn func_ov025_0213ddf0_inline() {
+static inline PukupukuFn func_ov025_0213ddf0_inline() {
     return &Pukupuku::AdvanceCrawl;
 }
 
-static inline Unk0213cf84Fn func_ov025_0213dc38_inline() {
+static inline PukupukuFn func_ov025_0213dc38_inline() {
     return &Pukupuku::AdvanceHop;
 }
 
-Unk0213cf84Fn gPukupukuCrawlFuncEntry = func_ov025_0213ddf0_inline();
-static inline Unk0213cf84Fn func_ov025_0213df5c_inline() {
+PukupukuFn gPukupukuCrawlFuncEntry = func_ov025_0213ddf0_inline();
+static inline PukupukuFn func_ov025_0213df5c_inline() {
     return &Pukupuku::AdvanceChaseSlotObject;
 }
 
-static inline Unk0213cf84Fn func_ov025_0213db80_inline() {
+static inline PukupukuFn func_ov025_0213db80_inline() {
     return &Pukupuku::AdvanceUntilSlotObjectNear;
 }
 
-static inline Unk0213cf84Fn func_ov025_0213d98c_inline() {
+static inline PukupukuFn func_ov025_0213d98c_inline() {
     return &Pukupuku::AdvanceAccelerateAndBob;
 }
 
-Unk0213cf84Fn gPukupukuHopFuncEntry = func_ov025_0213dc38_inline();
-Unk0213cf84Fn data_ov025_02141e3c = func_ov025_0213db80_inline();
-Unk0213cf84Fn data_ov025_02141e5c = func_ov025_0213d98c_inline();
-static inline Unk0213cf84Fn func_ov025_0213e398_inline() {
+PukupukuFn gPukupukuHopFuncEntry = func_ov025_0213dc38_inline();
+PukupukuFn data_ov025_02141e3c = func_ov025_0213db80_inline();
+PukupukuFn data_ov025_02141e5c = func_ov025_0213d98c_inline();
+static inline PukupukuFn func_ov025_0213e398_inline() {
     return &Pukupuku::AdvanceBobAndRotateToVelocity;
 }
 

@@ -44,7 +44,7 @@ struct ObjectIdLink : public ObjectLink {
     ~ObjectIdLink();
 };
 
-struct ObjectTreeLink : public Unk02043750 {
+struct ObjectTreeLink : public TreeLink {
     ObjectTreeLink(Process *o) {
         func_02043b58(this);
         mOwner = o;

@@ -496,7 +496,7 @@ void MultiFaller::Advance() {
     }
     mAngle += mAngleStep;
     s32 bottomLimit;
-    if (data_ov130_02139600 == 0) {
+    if (gSelectedLevel == 0) {
         bottomLimit = 0x20000;
     } else {
         bottomLimit = 0xe0000;
@@ -510,7 +510,7 @@ void MultiFaller::Draw() {
     if (mIsActive == 0) {
         return;
     }
-    if (data_ov130_02139600 == 0) {
+    if (gSelectedLevel == 0) {
         s32 verticalOffset = GetScreenGap();
         DrawScaledEntryOnUpper(data_ov127_020b53bc, mPos.mX / 4096, mPos.mY / 4096 + 192 + verticalOffset, -1, 1,
                                FX_Div(0x1000, mScaleDivisor), mAngle);
@@ -521,7 +521,7 @@ void MultiFaller::Draw() {
 }
 
 BOOL MultiFaller::IsWithinRadius(PlaneVector *targetPos) {
-    if (data_ov130_02139600 == 0) {
+    if (gSelectedLevel == 0) {
         return 0;
     }
     PlaneVector delta = ComputePairDifference(&mPos, &targetPos->mX);
@@ -759,7 +759,7 @@ void MultiDraggedActorScene::AdvanceRound() {
             }
         }
     }
-    s32 level = data_ov130_02139600;
+    s32 level = gSelectedLevel;
     if (level == 0) {
         mShotProgressPerCall = (mRoundFrames / 120 + 10) / 4;
     } else if (level == 1) {
@@ -917,7 +917,7 @@ void MultiDraggedActorScene::AdvanceActorState() {
 }
 
 void MultiDraggedActorScene::AdvanceDropper() {
-    if (data_ov130_02139600 == 0) {
+    if (gSelectedLevel == 0) {
         return;
     }
     s32 velocityCopy = mDropperVelocityX;

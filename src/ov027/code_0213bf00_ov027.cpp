@@ -83,7 +83,7 @@ BOOL Basabasa::AdvanceInitialState() {
             AddScoreAtOffsetUnlessTwoSlots(1, 0, 0x18000, v4);
             StartSoundId(SE_EMY_KAME_KERU, &mPos);
             mTargetVelocity.y = -0x4000;
-            StartDefeatedFlight(data_ov000_020c4ed4[mFacing], 0, -0x300, 0);
+            StartDefeatedFlight(gSideVelocityX[mFacing], 0, -0x300, 0);
             return TRUE;
         }
         u32 v5 = data_ov000_020ca2c0;

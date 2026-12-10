@@ -216,7 +216,7 @@ s32 StarCoin::TryInitOnCreate() {
     mPointValuePos.y = mPos.y;
     mPointValuePos.z = mPos.z;
     if (GetPointValue(mPos.x, mPos.y) != 0) {
-        *data_ov000_020ca2ac |= 1;
+        *gLastEntryFlagsPointer |= 1;
         return FALSE;
     }
     u32 v1 = mUnk_08;

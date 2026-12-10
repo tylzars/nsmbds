@@ -858,11 +858,11 @@ _ZN15AnimationHolder18AddAnimationObjectEv kind:function(arm,size=0x18) addr:0x0
 _ZN15AnimationHolder23TryInitAnimationByIndexEi kind:function(arm,size=0x50) addr:0x02018dd8
 _ZN15AnimationHolder22SetupAnimationAndFrameEii kind:function(arm,size=0x4c) addr:0x02018e28
 _ZN15AnimationHolder19InitAnimationObjectEP15NNSG3dRenderObjPviP12NNSG3dResTex kind:function(arm,size=0xb4) addr:0x02018e74
-_ZN18UnkStruct_02018f28D2Ev kind:function(arm,size=0x10) addr:0x02018f28
-_ZN18UnkStruct_02018f28D0Ev kind:function(arm,size=0x20) addr:0x02018f38
-_ZN18UnkStruct_02018f28D1Ev kind:function(arm,size=0x10) addr:0x02018f58
-_ZN18UnkStruct_02018f28C1Ev kind:function(arm,size=0x28) addr:0x02018f68
-_ZN18UnkStruct_02018f28C2Ev kind:function(arm,size=0x28) addr:0x02018f90
+_ZN19AnimationHolderBaseD2Ev kind:function(arm,size=0x10) addr:0x02018f28
+_ZN19AnimationHolderBaseD0Ev kind:function(arm,size=0x20) addr:0x02018f38
+_ZN19AnimationHolderBaseD1Ev kind:function(arm,size=0x10) addr:0x02018f58
+_ZN19AnimationHolderBaseC1Ev kind:function(arm,size=0x28) addr:0x02018f68
+_ZN19AnimationHolderBaseC2Ev kind:function(arm,size=0x28) addr:0x02018f90
 _ZN25ModelRenderAnimationBlend19StartAnimationBlendEiiiit kind:function(arm,size=0x180) addr:0x02018fb8
 _ZN25ModelRenderAnimationBlend21AdvanceAnimationBlendEv kind:function(arm,size=0x54) addr:0x02019138
 _ZN25ModelRenderAnimationBlend25DrawWithoutTransformSetupEv kind:function(arm,size=0x40) addr:0x0201918c
@@ -915,17 +915,17 @@ _ZN18UnkStruct_02019bc8D1Ev kind:function(arm,size=0x10) addr:0x02019bf8
 _ZN18UnkStruct_02019bc8C2Ev kind:function(arm,size=0x10) addr:0x02019c08
 _ZN12StraightLineD1Ev kind:function(arm,size=0x34) addr:0x02019c18 weak
 _ZN12StraightLineD0Ev kind:function(arm,size=0x3c) addr:0x02019c4c weak
-_ZN18UnkStruct_02019c88D1Ev kind:function(arm,size=0x3c) addr:0x02019c88 weak
-_ZN18UnkStruct_02019c88D0Ev kind:function(arm,size=0x44) addr:0x02019cc4 weak
-_ZN18UnkStruct_02019c888GetAngleEv kind:function(arm,size=0x8) addr:0x02019d08
+_ZN13SegmentedLineD1Ev kind:function(arm,size=0x3c) addr:0x02019c88 weak
+_ZN13SegmentedLineD0Ev kind:function(arm,size=0x44) addr:0x02019cc4 weak
+_ZN13SegmentedLine8GetAngleEv kind:function(arm,size=0x8) addr:0x02019d08
 _ZN12StraightLine8GetAngleEv kind:function(arm,size=0x8) addr:0x02019d10
 _ZN4Line8GetAngleEv kind:function(arm,size=0x8) addr:0x02019d18
-_ZN18UnkStruct_02019c8811CarryRidersEv kind:function(arm,size=0xf8) addr:0x02019d20
-_ZN18UnkStruct_02019c8810UpdateLineEv kind:function(arm,size=0xd0) addr:0x02019e18
-_ZN18UnkStruct_02019c8815GetAngleAtIndexEj kind:function(arm,size=0xc) addr:0x02019ee8
-_ZN18UnkStruct_02019c889SetAnglesEsss kind:function(arm,size=0x10) addr:0x02019ef4
-_ZN18UnkStruct_02019c8812WriteLengthsEiiiP11PlaneVector kind:function(arm,size=0xac) addr:0x02019f04
-_ZN18UnkStruct_02019c889SetupLineEP11WorldObjectiiissshP11PlaneVectorhh kind:function(arm,size=0x70) addr:0x02019fb0
+_ZN13SegmentedLine11CarryRidersEv kind:function(arm,size=0xf8) addr:0x02019d20
+_ZN13SegmentedLine10UpdateLineEv kind:function(arm,size=0xd0) addr:0x02019e18
+_ZN13SegmentedLine15GetAngleAtIndexEj kind:function(arm,size=0xc) addr:0x02019ee8
+_ZN13SegmentedLine9SetAnglesEsss kind:function(arm,size=0x10) addr:0x02019ef4
+_ZN13SegmentedLine12WriteLengthsEiiiP11PlaneVector kind:function(arm,size=0xac) addr:0x02019f04
+_ZN13SegmentedLine9SetupLineEP11WorldObjectiiissshP11PlaneVectorhh kind:function(arm,size=0x70) addr:0x02019fb0
 _ZN12StraightLine13func_0201a020Es kind:function(arm,size=0x14) addr:0x0201a020
 _ZN12StraightLine10CarryRiderEP9LineRider kind:function(arm,size=0xb0) addr:0x0201a034
 _ZN12StraightLine11CarryRidersEv kind:function(arm,size=0x118) addr:0x0201a0e4
@@ -943,9 +943,9 @@ _ZN9LineRider14RemoveFromLineEv kind:function(arm,size=0x5c) addr:0x0201a5d4
 _ZN9LineRider25AdvanceAlongSegmentedLineEi kind:function(arm,size=0xc0) addr:0x0201a630
 _ZN9LineRider24AdvanceAlongStraightLineEi kind:function(arm,size=0x94) addr:0x0201a6f0
 _ZN9LineRider16AdvanceAlongLineEi kind:function(arm,size=0xb0) addr:0x0201a784
-_ZN9LineRider24TryAttachToSegmentedLineEP18UnkStruct_02019c88 kind:function(arm,size=0x2ec) addr:0x0201a834
-_ZN9LineRider23TryAttachToStraightLineEP18UnkStruct_02019c88 kind:function(arm,size=0x304) addr:0x0201ab20
-_ZN9LineRider15TryAttachToLineEP18UnkStruct_02019c88 kind:function(arm,size=0x90) addr:0x0201ae24
+_ZN9LineRider24TryAttachToSegmentedLineEP13SegmentedLine kind:function(arm,size=0x2ec) addr:0x0201a834
+_ZN9LineRider23TryAttachToStraightLineEP13SegmentedLine kind:function(arm,size=0x304) addr:0x0201ab20
+_ZN9LineRider15TryAttachToLineEP13SegmentedLine kind:function(arm,size=0x90) addr:0x0201ae24
 _ZN9LineRider20AdvanceLastLineTimerEv kind:function(arm,size=0x24) addr:0x0201aeb4
 _ZN9LineRider21TryAttachToListedLineEv kind:function(arm,size=0x90) addr:0x0201aed8
 _ZN9LineRider17SetObjectAndLayerEP11WorldObjecth kind:function(arm,size=0xc) addr:0x0201af68
@@ -1671,7 +1671,7 @@ _ZTV17ReservedFourBytes kind:data(any) addr:0x0203ae90
 _ZTV12ReservedByte kind:data(word[4]) addr:0x0203aea0
 gSoundSeqArcTable kind:data(word[902]) addr:0x0203aeb0
 @1514 kind:data(byte[11]) addr:0x0203bcc8 local
-data_0203bcd4 kind:data(byte) addr:0x0203bcd4
+gRegionCode kind:data(byte) addr:0x0203bcd4
 _ZTV24EndOnFailedCreateProcess kind:data(word[20]) addr:0x0203bcd8
 data_0203bce0 kind:data(word[18]) addr:0x0203bce0
 data_0203bd28 kind:data(any) addr:0x0203bd28
@@ -1726,7 +1726,7 @@ _ZTV9TextPanel kind:data(any) addr:0x0203c2d4
 gRenderedTextIndex kind:data(byte[2]) addr:0x0203c30c
 gGlyphWidthTable kind:data(word[97]) addr:0x0203c310
 _ZTV13TextureHolder kind:data(any) addr:0x0203c494
-_ZTV18UnkStruct_02018f28 kind:data(any) addr:0x0203c4a4
+_ZTV19AnimationHolderBase kind:data(any) addr:0x0203c4a4
 _ZTV18UnkStruct_02019bc8 kind:data(any) addr:0x0203c4b4
 _ZTV15AnimationHolder kind:data(any) addr:0x0203c4c4
 _ZTV25ModelRenderAnimationBlend kind:data(any) addr:0x0203c4d4
@@ -1736,7 +1736,7 @@ _ZTV11ModelRender kind:data(word[8]) addr:0x0203c514
 @1031 kind:data(any) addr:0x0203c53c local
 @880 kind:data(any) addr:0x0203c544 local
 @882 kind:data(any) addr:0x0203c54c local
-_ZTV18UnkStruct_02019c88 kind:data(any) addr:0x0203c554
+_ZTV13SegmentedLine kind:data(any) addr:0x0203c554
 _ZTV12StraightLine kind:data(any) addr:0x0203c568
 _ZTV4Line kind:data(word[5]) addr:0x0203c57c
 @2271 kind:data(any) addr:0x0203c590 local

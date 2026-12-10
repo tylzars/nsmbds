@@ -46,7 +46,7 @@ struct Unk02010aa8 {
 };
 
 extern u8 gConnectionState;
-extern u8 data_02088800;
+extern u8 gConnectionLevel;
 extern u8 gPresentParticipantCount;
 extern u8 data_0208880c;
 extern u8 gIsMultiBootOrFakeScan;
@@ -65,7 +65,7 @@ extern u8 data_020887e8;
 extern u8 gOwnParticipantIndex;
 extern u8 data_020887f4;
 extern u8 gCurrentStage;
-extern s8 data_0203bcd4;
+extern s8 gRegionCode;
 
 void func_02001698(void);
 void func_0200163c(void);

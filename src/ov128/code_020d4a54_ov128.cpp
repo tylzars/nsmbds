@@ -31,16 +31,16 @@ static inline BOOL func_ov128_020d5e14_inline() {
     return gConnectionState != 8 || gConnectionStep == 0;
 }
 
-UnkStruct_020d4b9c::UnkStruct_020d4b9c() {}
+NumberPopup::NumberPopup() {}
 
 Process *func_ov128_020d58fc(void) {
-    return new UnkStruct_020d4a54();
+    return new JumpScene();
 }
 
 s32 data_ov128_020ff398[4] = {17, 19, 28, 47};
 KindTableRecord data_ov128_020ff3a8 = {{func_ov128_020d58fc, 346, 346}, 1, 12, data_ov128_020ff398};
 
-void UnkStruct_020d4a54::ResetForStartCode(s32 a) {
+void JumpScene::ResetForStartCode(s32 a) {
     HideIndicator();
     ResetCharactersAndSpeeds(0, 0);
     gFloaterCount = 3;
@@ -49,12 +49,12 @@ void UnkStruct_020d4a54::ResetForStartCode(s32 a) {
     EnterStartTimer();
 }
 
-BOOL UnkStruct_020d4a54::TryAllowSceneFinish(s32 a) {
+BOOL JumpScene::TryAllowSceneFinish(s32 a) {
     ResetFallMarkers(0, 0);
     return 1;
 }
 
-void UnkStruct_020d4a54::LoadBg2() {
+void JumpScene::LoadBg2() {
     void *v1 = LoadFileToHeapAndStoreCache(FILE_JUMP_D_2D_MG_BG_JUMP_NCG_BIN);
     void *v2 = LoadFileToHeapAndStoreCache(FILE_JUMP_D_2D_MG_BG_JUMP_NSC_BIN);
     void *v3 = LoadFileToHeapAndStoreCache(FILE_JUMP_D_2D_MG_BG_JUMP_NCL_BIN);
@@ -71,7 +71,7 @@ void UnkStruct_020d4a54::LoadBg2() {
     FreeBlockIfNotNull(v3);
 }
 
-s32 UnkStruct_020d4a54::TryInitOnCreate() {
+s32 JumpScene::TryInitOnCreate() {
     void *v1 = LoadFileToHeapAndStoreCache(FILE_JUMP_US_D_2D_MG_JUMP_NCG_BIN);
     void *v2 = LoadFileToHeapAndStoreCache(FILE_JUMP_D_2D_MG_JUMP_NCL_BIN);
     UncompressToHalfwords(v1, OBJ_VRAM_PTR);
@@ -114,15 +114,15 @@ s32 UnkStruct_020d4a54::TryInitOnCreate() {
     return 1;
 }
 
-void UnkStruct_020d4a54::EnterStartTimer() {
+void JumpScene::EnterStartTimer() {
     mTimer = 120;
     mScrollY = 0;
     mScrollYPerCall = -2048;
     ShowIndicator();
-    mHandlerFunc = &UnkStruct_020d4a54::AdvanceStartTimerThenEnterScroll;
+    mHandlerFunc = &JumpScene::AdvanceStartTimerThenEnterScroll;
 }
 
-void UnkStruct_020d4a54::AdvanceStartTimerThenEnterScroll() {
+void JumpScene::AdvanceStartTimerThenEnterScroll() {
     mTimer--;
     if (mTimer == 0) {
         if (mBlinkCycles == 0) {
@@ -136,12 +136,12 @@ void UnkStruct_020d4a54::AdvanceStartTimerThenEnterScroll() {
     AdvanceFloatersAndPushApart();
 }
 
-void UnkStruct_020d4a54::EnterScroll() {
+void JumpScene::EnterScroll() {
     mTimer = 240;
-    mHandlerFunc = &UnkStruct_020d4a54::AdvanceScrollAndLatestValue;
+    mHandlerFunc = &JumpScene::AdvanceScrollAndLatestValue;
 }
 
-void UnkStruct_020d4a54::AdvanceScrollAndLatestValue() {
+void JumpScene::AdvanceScrollAndLatestValue() {
     s32 a = gScore;
     s32 b = 0;
     mScrollY += mScrollYPerCall;
@@ -201,12 +201,12 @@ void UnkStruct_020d4a54::AdvanceScrollAndLatestValue() {
     EnterScrollThenFinish();
 }
 
-void UnkStruct_020d4a54::EnterScrollThenFinish() {
+void JumpScene::EnterScrollThenFinish() {
     mTimer = 32;
-    mHandlerFunc = &UnkStruct_020d4a54::AdvanceScrollThenEnterFinish;
+    mHandlerFunc = &JumpScene::AdvanceScrollThenEnterFinish;
 }
 
-void UnkStruct_020d4a54::AdvanceScrollThenEnterFinish() {
+void JumpScene::AdvanceScrollThenEnterFinish() {
     mScrollY += mScrollYPerCall;
     AdvanceFloatersAndPushApart();
     AdvanceCharactersAndFallMarkers();
@@ -215,23 +215,23 @@ void UnkStruct_020d4a54::AdvanceScrollThenEnterFinish() {
     }
     StartLowerCharactersOffscreen();
     StartAllFloatersFlyAway();
-    mHandlerFunc = &UnkStruct_020d4a54::AdvanceSetLatestValueWhenDone;
+    mHandlerFunc = &JumpScene::AdvanceSetLatestValueWhenDone;
 }
 
-void UnkStruct_020d4a54::AdvanceSetLatestValueWhenDone() {
+void JumpScene::AdvanceSetLatestValueWhenDone() {
     if (IsEveryCharacterHidden() != 0 && IsEveryFloaterParked() != 0) {
         SetLatestValueAndBeatBestIfLive(gScore);
         StartStateAndClearRevealIfLive(18);
         mIsEntryEnabled = 0;
-        mHandlerFunc = &UnkStruct_020d4a54::NopHandler;
+        mHandlerFunc = &JumpScene::NopHandler;
     }
     AdvanceFloatersAndPushApart();
     AdvanceCharactersAndFallMarkers();
 }
 
-void UnkStruct_020d4a54::NopHandler() {}
+void JumpScene::NopHandler() {}
 
-s32 UnkStruct_020d4a54::AdvanceOnExecute() {
+s32 JumpScene::AdvanceOnExecute() {
     mEmitterHandle = KeepEmitterWithExpireAllKeeper(mEmitterHandle, 3, 524288, 1048576, -589824, 0);
     ParticleEmitter *p = func_02022a04(mEmitterHandle);
     if (p != NULL) {
@@ -256,7 +256,7 @@ void SetupGlobalLights(void) {
     NNS_G3dGlbLightVector(1, b.x, b.y, b.z);
 }
 
-s32 UnkStruct_020d4a54::DrawObject() {
+s32 JumpScene::DrawObject() {
     DrawNumberAndEntry(gScore, 4);
     DrawNumberPopups();
     SetupGlobalLights();
@@ -277,7 +277,7 @@ s32 UnkStruct_020d4a54::DrawObject() {
     return 1;
 }
 
-s32 UnkStruct_020d4a54::TryContinueVBlankWrite() {
+s32 JumpScene::TryContinueVBlankWrite() {
     if (TwoCameraScene::TryContinueVBlankWrite() == 0) {
         return 0;
     }
@@ -293,12 +293,12 @@ s32 UnkStruct_020d4a54::TryContinueVBlankWrite() {
     return 1;
 }
 
-s32 UnkStruct_020d4a54::Release() {
+s32 JumpScene::Release() {
     AddToTableIfLive();
     return 1;
 }
 
-void UnkStruct_020d4b9c::SetupPool(s32 b) {
+void NumberPopup::SetupPool(s32 b) {
     gNumberPopups = this;
     gNumberPopupCount = b;
     data_ov128_02105edc = 0;
@@ -330,7 +330,7 @@ void UpdateNumberPopups(void) {
 }
 
 void DrawNumberPopups(void) {
-    UnkStruct_020d4b9c *popup = gActivePopupHead;
+    NumberPopup *popup = gActivePopupHead;
     if (popup == NULL) {
         return;
     }
@@ -340,18 +340,18 @@ void DrawNumberPopups(void) {
     } while (popup != NULL);
 }
 
-void UnkStruct_020d4b9c::AddToActiveList() {
+void NumberPopup::AddToActiveList() {
     mNext = gActivePopupHead;
     gActivePopupHead = this;
 }
 
-void UnkStruct_020d4b9c::RemoveFromActiveList() {
-    UnkStruct_020d4b9c *p = gActivePopupHead;
+void NumberPopup::RemoveFromActiveList() {
+    NumberPopup *p = gActivePopupHead;
     if (p == this) {
         gActivePopupHead = mNext;
         return;
     }
-    UnkStruct_020d4b9c *q = p->mNext;
+    NumberPopup *q = p->mNext;
     while (q != NULL) {
         if (q == this) {
             p->mNext = mNext;
@@ -362,7 +362,7 @@ void UnkStruct_020d4b9c::RemoveFromActiveList() {
     }
 }
 
-void UnkStruct_020d4b9c::InitAtPosition(s32 popupX, s32 popupY, s32 number) {
+void NumberPopup::InitAtPosition(s32 popupX, s32 popupY, s32 number) {
     mPos.mX = popupX;
     mPos.mY = popupY;
     mSpeedPerCall.mX = 0;
@@ -380,7 +380,7 @@ void UnkStruct_020d4b9c::InitAtPosition(s32 popupX, s32 popupY, s32 number) {
     AddToActiveList();
 }
 
-void UnkStruct_020d4b9c::UpdatePopup() {
+void NumberPopup::UpdatePopup() {
     if (mIsActive == 0) {
         return;
     }
@@ -393,16 +393,16 @@ void UnkStruct_020d4b9c::UpdatePopup() {
     mSpeedPerCall.MultiplyInPlace(3840);
 }
 
-void UnkStruct_020d4b9c::DrawPopup() {
+void NumberPopup::DrawPopup() {
     if (mIsActive == 0) {
         return;
     }
     DrawNumberUncapped(mPos.mX >> 12, mPos.mY >> 12, mNumber, -1, -1, 0, data_ov128_02105edc);
 }
 
-UnkStruct_020d4b9c::~UnkStruct_020d4b9c() {}
+NumberPopup::~NumberPopup() {}
 
-UnkStruct_020d4b9c *gNumberPopups;
-UnkStruct_020d4b9c *gActivePopupHead;
+NumberPopup *gNumberPopups;
+NumberPopup *gActivePopupHead;
 s32 gNumberPopupCount;
 s32 data_ov128_02105edc;

@@ -16,7 +16,7 @@ class IDokanYajirushi;
 class WBen;
 
 typedef BOOL (IDokanYajirushi::*Unk0218def4Fn)(s32);
-typedef BOOL (WBen::*Unk0218e0c4Fn)(s32);
+typedef BOOL (WBen::*WBenFn)(s32);
 
 class IDokanYajirushi : public ReactiveObject {
 public:
@@ -51,12 +51,12 @@ public:
     BOOL AdvanceUntilNearestOutOfRange(s32 a);
     BOOL AdvanceRotateAway(s32 a);
     BOOL AdvanceUntilContactThenRotate(s32 a);
-    BOOL SetCurrentFunc(Unk0218e0c4Fn a, s32 b);
+    BOOL SetCurrentFunc(WBenFn a, s32 b);
 
     /* 3f4 */ ModelRender mModels[2];
     /* 514 */ Rotation mSavedRotation;
     /* 520 */ Bounds mBounds;
-    /* 58c */ Unk0218e0c4Fn mCurrentFunc;
+    /* 58c */ WBenFn mCurrentFunc;
     /* 594 */ s16 mCurrentFuncStep;
     /* 596 */ u8 pad_596[2];
     /* 598 */ s32 mTimer;

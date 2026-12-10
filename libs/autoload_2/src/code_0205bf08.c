@@ -438,8 +438,8 @@ void NNSi_G3dGetJointScaleSi3d(NNSG3dJntAnmResult *a, void *b, u8 *c, u32 d) {
             a->mFlag |= 0x18;
             return;
         }
-        MIi_CpuCopy32(data_02090cb0[m], data_02090cb0[n], 24);
-        MIi_CpuCopy32(data_02090cb0[m], &a->mScaleEx0, 24);
+        MIi_CpuCopy32(gScaleCache[m], gScaleCache[n], 24);
+        MIi_CpuCopy32(gScaleCache[m], &a->mScaleEx0, 24);
         return;
     }
     a->mScale.x = p[0];
@@ -447,20 +447,20 @@ void NNSi_G3dGetJointScaleSi3d(NNSG3dJntAnmResult *a, void *b, u8 *c, u32 d) {
     a->mScale.z = p[2];
     rs = data_0208feac;
     if (rs->mIsScaleCacheOne[m >> 5] & 1 << (m & 31)) {
-        MIi_CpuCopy32(p, data_02090cb0[n], 24);
+        MIi_CpuCopy32(p, gScaleCache[n], 24);
         rs = data_0208feac;
         rs->mIsScaleCacheOne[n >> 5] &= ~(1 << (n & 31));
         a->mFlag |= 0x18;
         return;
     }
     rs->mIsScaleCacheOne[n >> 5] &= ~(1 << (n & 31));
-    data_02090cb0[n][0] = (s64) p[0] * data_02090cb0[m][0] >> 12;
-    data_02090cb0[n][1] = (s64) p[1] * data_02090cb0[m][1] >> 12;
-    data_02090cb0[n][2] = (s64) p[2] * data_02090cb0[m][2] >> 12;
-    data_02090cb0[n][3] = (s64) p[3] * data_02090cb0[m][3] >> 12;
-    data_02090cb0[n][4] = (s64) p[4] * data_02090cb0[m][4] >> 12;
-    data_02090cb0[n][5] = (s64) p[5] * data_02090cb0[m][5] >> 12;
-    MIi_CpuCopy32(data_02090cb0[m], &a->mScaleEx0, 24);
+    gScaleCache[n][0] = (s64) p[0] * gScaleCache[m][0] >> 12;
+    gScaleCache[n][1] = (s64) p[1] * gScaleCache[m][1] >> 12;
+    gScaleCache[n][2] = (s64) p[2] * gScaleCache[m][2] >> 12;
+    gScaleCache[n][3] = (s64) p[3] * gScaleCache[m][3] >> 12;
+    gScaleCache[n][4] = (s64) p[4] * gScaleCache[m][4] >> 12;
+    gScaleCache[n][5] = (s64) p[5] * gScaleCache[m][5] >> 12;
+    MIi_CpuCopy32(gScaleCache[m], &a->mScaleEx0, 24);
 }
 
 void NNSi_G3dSendTexSRTSi3d(NNSG3dMatAnmResult *a) {

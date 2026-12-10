@@ -1121,7 +1121,7 @@ void RoamerTrapScene::DrawOrderNumbers() {
             if (pixelRow >= 184) {
                 pixelRow = 184;
             }
-            DrawMatrixEntryOnLowerAsIs(data_ov128_02103088[mOrderNumbers[i].mOrder + 1], pixelColumn, pixelRow, 0);
+            DrawMatrixEntryOnLowerAsIs(gDigitGlyphEntryLists[mOrderNumbers[i].mOrder + 1], pixelColumn, pixelRow, 0);
         }
     }
 }

@@ -106,7 +106,7 @@ BOOL ModelProjectile::AdvanceFourthKind() {
             mUnk_7c = 0;
             RemoveFromPool();
         } else if (IsBoundsOutsideEverySlotView(&mPos, &gFourthKindBoundsRect, mPosRectId) != 0 ||
-                   func_ov000_0209ae88(&mPos, &gFourthKindBoundsRect, mPosRectId) != 0) {
+                   IsBoundsOutsideRectById(&mPos, &gFourthKindBoundsRect, mPosRectId) != 0) {
             mUnk_7c = 0;
             RemoveFromPool();
         }

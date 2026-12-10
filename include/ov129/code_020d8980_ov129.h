@@ -52,7 +52,7 @@ public:
     /* 52 */ u8 pad_52[0x2];
 };
 
-class UnkStruct_020d977c : public UnkStruct_020bc97c {
+class UnkStruct_020d977c : public PlayerCounter {
 public:
     UnkStruct_020d977c();
     ~UnkStruct_020d977c();

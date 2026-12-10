@@ -109,7 +109,7 @@ void MultiRisingTarget::StartRise(s32 kind) {
 
 void MultiRisingTarget::Advance() {
     if (mState == 1 || mState == MULTI_RISING_TARGET_STATE_PENALTY_RISE) {
-        s32 level = data_ov130_02139600;
+        s32 level = gSelectedLevel;
         mStateFrames++;
         if (mIsFast == 1) {
             if ((u32) level <= 1) {
@@ -747,11 +747,11 @@ void MultiRisingTargetScene::StartRound() {
 void MultiRisingTargetScene::AdvanceRound() {
     u32 randomValue = (AdvanceRandomAndSetCaller() >> 16 & 0x7fff) * (mRoundFramesRemaining / 96 * 3 + 10) >> 15;
     s32 riseKind = 0;
-    if (data_ov130_02139600 == 0) {
+    if (gSelectedLevel == 0) {
         if (randomValue - 1 <= 2) {
             riseKind = 1;
         }
-    } else if (data_ov130_02139600 == 1) {
+    } else if (gSelectedLevel == 1) {
         if (randomValue - 1 <= 1) {
             riseKind = 1;
         } else if (randomValue == 3) {

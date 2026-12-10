@@ -13,14 +13,14 @@ u32 (*data_02085338)(u32, u32) = (u32(*)(u32, u32)) func_02056c84;
 s32 (*data_0208533c)(void) = func_02056c7c;
 s32 (*data_02085344)(void) = func_02056c8c;
 u32 (*data_02085340)(u32, u32, u32) = (u32(*)(u32, u32, u32)) func_02056c94;
-Unk02056c7cA *data_02085348[2] = {&data_02085364[0], &data_02085364[3]};
-Unk02056c7cA *data_02085350[5] = {&data_02085364[4], &data_02085364[3], &data_02085364[0], &data_02085364[2],
-                                  &data_02085364[1]};
-Unk02056c7cA data_02085364[5] = {{-1, -1, 0, 0, 0, -1, 0},
-                                 {-1, -1, 0, 1, 1, -1, 0x20000},
-                                 {-1, -1, 0, 1, 2, -1, 0x30000},
-                                 {-1, -1, 0, 0, 3, -1, 0x40000},
-                                 {-1, -1, 0, 0, 4, -1, 0x60000}};
+Unk02056c7cA *data_02085348[2] = {&gFrmTexVramRanges[0], &gFrmTexVramRanges[3]};
+Unk02056c7cA *data_02085350[5] = {&gFrmTexVramRanges[4], &gFrmTexVramRanges[3], &gFrmTexVramRanges[0],
+                                  &gFrmTexVramRanges[2], &gFrmTexVramRanges[1]};
+Unk02056c7cA gFrmTexVramRanges[5] = {{-1, -1, 0, 0, 0, -1, 0},
+                                     {-1, -1, 0, 1, 1, -1, 0x20000},
+                                     {-1, -1, 0, 1, 2, -1, 0x30000},
+                                     {-1, -1, 0, 0, 3, -1, 0x40000},
+                                     {-1, -1, 0, 0, 4, -1, 0x60000}};
 static inline BOOL func_02057520_inline1(NNSiFndArchiveHeader *a, u32 s) {
     if (a != 0 && a->mSignature == s) {
         return 1;
@@ -303,11 +303,11 @@ void NNS_GfdResetFrmPlttVramState(void) {
 }
 
 void NNSi_GfdSetTexNrmSearchArray(u32 idx1st, u32 idx2nd, u32 idx3rd, u32 idx4th, u32 idx5th) {
-    data_02085350[0] = &data_02085364[idx1st];
-    data_02085350[1] = &data_02085364[idx2nd];
-    data_02085350[2] = &data_02085364[idx3rd];
-    data_02085350[3] = &data_02085364[idx4th];
-    data_02085350[4] = &data_02085364[idx5th];
+    data_02085350[0] = &gFrmTexVramRanges[idx1st];
+    data_02085350[1] = &gFrmTexVramRanges[idx2nd];
+    data_02085350[2] = &gFrmTexVramRanges[idx3rd];
+    data_02085350[3] = &gFrmTexVramRanges[idx4th];
+    data_02085350[4] = &gFrmTexVramRanges[idx5th];
 }
 
 void NNS_GfdInitFrmTexVramManager(u32 numBanks, u32 useAsDefault) {
@@ -334,16 +334,16 @@ void NNS_GfdResetFrmTexVramState(void) {
     }
     for (b = 0; b < 5; b++) {
         if (b < (s32) a) {
-            data_02085364[b].mUnk_08 = 1;
+            gFrmTexVramRanges[b].mUnk_08 = 1;
         } else {
-            data_02085364[b].mUnk_08 = 0;
+            gFrmTexVramRanges[b].mUnk_08 = 0;
         }
-        if (data_02085364[b].mUnk_0c != 0) {
-            data_02085364[b].mUnk_00 = 0;
-            data_02085364[b].mUnk_04 = 0x10000;
+        if (gFrmTexVramRanges[b].mUnk_0c != 0) {
+            gFrmTexVramRanges[b].mUnk_00 = 0;
+            gFrmTexVramRanges[b].mUnk_04 = 0x10000;
         } else {
-            data_02085364[b].mUnk_00 = 0;
-            data_02085364[b].mUnk_04 = 0x20000;
+            gFrmTexVramRanges[b].mUnk_00 = 0;
+            gFrmTexVramRanges[b].mUnk_04 = 0x20000;
         }
     }
 }
@@ -364,11 +364,11 @@ static inline BOOL func_02056d3c_inline(u32 *i, u32 c, u32 d) {
         }
         switch (f->mUnk_10) {
             case 0:
-                g = &data_02085364[1];
+                g = &gFrmTexVramRanges[1];
                 break;
 
             case 3:
-                g = &data_02085364[2];
+                g = &gFrmTexVramRanges[2];
                 break;
 
             default:
@@ -443,8 +443,8 @@ void func_02056ce8(u32 *a) {
     s32 b;
 
     for (b = 0; b < 5; b++) {
-        a[b * 2] = data_02085364[b].mUnk_00;
-        a[b * 2 + 1] = data_02085364[b].mUnk_04;
+        a[b * 2] = gFrmTexVramRanges[b].mUnk_00;
+        a[b * 2 + 1] = gFrmTexVramRanges[b].mUnk_04;
     }
 }
 
@@ -452,8 +452,8 @@ void func_02056c9c(u32 *a) {
     s32 b;
 
     for (b = 0; b < 5; b++) {
-        data_02085364[b].mUnk_00 = a[b * 2];
-        data_02085364[b].mUnk_04 = a[b * 2 + 1];
+        gFrmTexVramRanges[b].mUnk_00 = a[b * 2];
+        gFrmTexVramRanges[b].mUnk_04 = a[b * 2 + 1];
     }
 }
 

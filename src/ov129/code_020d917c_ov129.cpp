@@ -145,7 +145,7 @@ s32 UnkStruct_020d917c::TryInitOnCreate() {
         }
     }
     s32 roundLimit = 3;
-    switch (data_ov130_02139600) {
+    switch (gSelectedLevel) {
         case 1:
             roundLimit = 5;
             break;
@@ -931,7 +931,7 @@ void UnkStruct_020d9314::StartMoveOffLeft() {
 UnkStruct_020d977c::UnkStruct_020d977c() {}
 
 void UnkStruct_020d977c::InitForPlayerWithAmount(s32 a, s32 playerIndex) {
-    UnkStruct_020bc97c::InitForPlayerWithAmount(a, playerIndex);
+    PlayerCounter::InitForPlayerWithAmount(a, playerIndex);
     mAmountPos.mX = 32768;
     mAmountPos.mY = 655360;
     mTouchPos.mX = 524288;
@@ -976,7 +976,7 @@ PlaneVector UnkStruct_020d977c::GetMarkerPos() {
 }
 
 void UnkStruct_020d977c::GiveUpWithTally(s32 a) {
-    UnkStruct_020bc97c::GiveUpWithTally(a);
+    PlayerCounter::GiveUpWithTally(a);
 }
 
 BOOL AdvanceTallyPayoutAndIsDone(UnkStruct_020d977c *counters, s16 *payoutTimer, s16 *c) {

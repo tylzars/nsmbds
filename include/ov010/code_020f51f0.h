@@ -8,7 +8,7 @@
 class Process;
 
 struct TextureParams;
-class UnkStruct_021270c8;
+class TiledPartQuadBar;
 
 class HiddenBlock;
 typedef BOOL (HiddenBlock::*Unk021271f0Fn)();

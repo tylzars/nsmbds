@@ -1078,7 +1078,7 @@ void TouchButton::DrawEntriesAndPlayerMarker() {
     }
     shiftedColumn = mPos.mUnk_00 + entryOffset;
     entryOffset = shiftedColumn;
-    if (data_0203bcd4 == 74) {
+    if (gRegionCode == 74) {
         markerColumn = entryOffset - 16;
     } else {
         markerColumn = entryOffset - 12;
@@ -1111,7 +1111,7 @@ void TouchButton::DrawEntriesAndPlayerEntries() {
             entryColumn -= 32;
         }
     }
-    if (data_0203bcd4 != 74) {
+    if (gRegionCode != 74) {
         entryColumn -= 8;
     }
     for (i = 0; i < 4; i++) {
@@ -1120,7 +1120,7 @@ void TouchButton::DrawEntriesAndPlayerEntries() {
                                 mPriority);
             placedCount++;
             entryOffset = entryOffset + mPlayerEntryCounts[i];
-            if (data_0203bcd4 != 74) {
+            if (gRegionCode != 74) {
                 if (playerCount - 1 == placedCount) {
                     DrawEntriesOnScreen(&mEntries[entryOffset], a[1].mUnk_00 + entryColumn + 41, a[1].mUnk_02 - 16,
                                         mScreen, mPriority);
@@ -1400,13 +1400,13 @@ void TouchButton::Open(s32 kind, s32 column, s32 row, s32 screen, s32 priority, 
                     CopyEntriesWithTileOffset(playerLists[i + 2], &mEntries[entryOffset], firstTile);
                 placedCount++;
                 entryOffset = entryOffset + mPlayerEntryCounts[i];
-                if (data_0203bcd4 != 74 && playerCount - 1 == placedCount) {
+                if (gRegionCode != 74 && playerCount - 1 == placedCount) {
                     mUnk_3a = CopyEntriesWithTileOffset(playerLists[6], &mEntries[entryOffset], firstTile);
                     entryOffset = entryOffset + mUnk_3a;
                 }
             }
         }
-        if (data_0203bcd4 == 74) {
+        if (gRegionCode == 74) {
             return;
         }
         if (playerCount <= 2) {

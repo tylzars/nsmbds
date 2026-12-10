@@ -167,7 +167,7 @@ BOOL VPakkun::AdvanceHoldThenForwardMove(s32 a) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (mCurrentFuncStep == -1) {
         mCollider.mParams.mSecondCategoryMask = mCollider.mParams.mSecondCategoryMask | 2;
-        mCollider.mParams.mContactCallback = (Unk020a4820Fn) ResolveEnemyOrPlayerContact;
+        mCollider.mParams.mContactCallback = (ColliderContactFn) ResolveEnemyOrPlayerContact;
     } else {
         PlaneVector v1;
         SlotPlayer *v3 = FindNearestSlotObject(&v1.mX, 0);

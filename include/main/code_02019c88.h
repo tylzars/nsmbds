@@ -5,7 +5,7 @@
 
 class LineRider;
 class WorldObject;
-class UnkStruct_02019c88;
+class SegmentedLine;
 class Vector;
 
 #define LINE_END_BIT_NO_CENTER_OFFSET 2
@@ -56,9 +56,9 @@ public:
     /* 58 */ s16 mAngle;
 };
 
-class UnkStruct_02019c88 : public Line {
+class SegmentedLine : public Line {
 public:
-    virtual ~UnkStruct_02019c88() {}
+    virtual ~SegmentedLine() {}
     virtual s32 GetAngle();
     void CarryRiders();
     void UpdateLine();
@@ -74,7 +74,7 @@ public:
 };
 
 typedef u32 (LineRider::*Unk0201a544Fn)(s32);
-typedef BOOL (LineRider::*Unk0201a834Fn)(UnkStruct_02019c88 *);
+typedef BOOL (LineRider::*Unk0201a834Fn)(SegmentedLine *);
 
 class LineRider {
 public:
@@ -87,9 +87,9 @@ public:
     u32 AdvanceAlongSegmentedLine(s32 a);
     u32 AdvanceAlongStraightLine(s32 a);
     u32 AdvanceAlongLine(s32 a);
-    BOOL TryAttachToSegmentedLine(UnkStruct_02019c88 *a);
-    BOOL TryAttachToStraightLine(UnkStruct_02019c88 *a);
-    BOOL TryAttachToLine(UnkStruct_02019c88 *a);
+    BOOL TryAttachToSegmentedLine(SegmentedLine *a);
+    BOOL TryAttachToStraightLine(SegmentedLine *a);
+    BOOL TryAttachToLine(SegmentedLine *a);
     void AdvanceLastLineTimer();
     BOOL TryAttachToListedLine();
     void SetObjectAndLayer(WorldObject *a, u8 b);

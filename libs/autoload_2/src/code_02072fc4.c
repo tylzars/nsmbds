@@ -170,16 +170,16 @@ s32 TrySetNextRequest(Unk02072498E *a) {
     return 1;
 }
 
-Unk02072fc4N *GetBlockListHead(void) {
+WBTBlockInfoList *GetBlockListHead(void) {
     return data_02097670;
 }
 
-void SetBlockListHead(Unk02072fc4N *a) {
+void SetBlockListHead(WBTBlockInfoList *a) {
     data_02097670 = a;
 }
 
-Unk02072fc4N *FindBlockById(u32 a) {
-    Unk02072fc4N *n;
+WBTBlockInfoList *FindBlockById(u32 a) {
+    WBTBlockInfoList *n;
 
     n = GetBlockListHead();
     while (n != 0) {
@@ -236,7 +236,7 @@ s32 WBT_SetPacketSize(s32 a, s32 b) {
 }
 
 s32 WBT_NumOfRegisteredBlock(void) {
-    Unk02072fc4N *n;
+    WBTBlockInfoList *n;
     s32 i;
 
     i = 0;
@@ -248,9 +248,9 @@ s32 WBT_NumOfRegisteredBlock(void) {
     return i;
 }
 
-s32 WBT_RegisterBlock(Unk02072fc4N *node, u32 blockId, void *userId, void *data, u32 size, u16 permissionBmp) {
+s32 WBT_RegisterBlock(WBTBlockInfoList *node, u32 blockId, void *userId, void *data, u32 size, u16 permissionBmp) {
     u32 s;
-    Unk02072fc4N *t;
+    WBTBlockInfoList *t;
 
     s = OS_DisableInterrupts();
     if (GetBlockListHead() == 0) {
@@ -281,9 +281,9 @@ s32 WBT_RegisterBlock(Unk02072fc4N *node, u32 blockId, void *userId, void *data,
     return 1;
 }
 
-Unk02072fc4N *WBT_UnregisterBlock(u32 blockId) {
-    Unk02072fc4N *p;
-    Unk02072fc4N *n;
+WBTBlockInfoList *WBT_UnregisterBlock(u32 blockId) {
+    WBTBlockInfoList *p;
+    WBTBlockInfoList *n;
     u32 s;
 
     s = OS_DisableInterrupts();
@@ -847,7 +847,7 @@ s32 WriteBytesReplyPacket(u8 *a, s32 b, u8 c) {
 
 s32 PickSendChunkIndex(u32 a, s32 b) {
     s32 j;
-    Unk02072fc4N *n;
+    WBTBlockInfoList *n;
     s32 s;
 
     n = GetBlockListHead();
@@ -881,7 +881,7 @@ s32 PickSendChunkIndex(u32 a, s32 b) {
 }
 
 u8 *WBTi_GetPacketBuffer(u32 blockIdOrPosition, s32 chunkIndex) {
-    Unk02072fc4N *n;
+    WBTBlockInfoList *n;
     u32 i;
     u8 *q;
 

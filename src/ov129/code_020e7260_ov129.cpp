@@ -431,7 +431,7 @@ void MultiFindScene::ResetRoundState() {
 void MultiFindScene::RefreshPatternIndex() {
     mPrevPatternIndex = mPatternIndex;
     s32 patternIndex = mRoundIndex;
-    if (data_ov130_02139600 == 0) {
+    if (gSelectedLevel == 0) {
         if (patternIndex >= 7) {
             patternIndex = ((AdvanceRandomAndSetCaller() >> 16 & 0x7fff) * 7) >> 15;
             if (patternIndex == mPrevPatternIndex) {
@@ -455,7 +455,7 @@ void MultiFindScene::RefreshPatternIndex() {
 
 void MultiFindScene::RefreshTargetKindAndTiles() {
     s32 tableOffset = 0;
-    s32 level = data_ov130_02139600;
+    s32 level = gSelectedLevel;
     if (mSecondsRemaining >= 20) {
         tableOffset = 20;
     } else if (mSecondsRemaining >= 10) {
@@ -505,7 +505,7 @@ void MultiFindScene::PlaceNextPiece() {
     if (mIsLayoutReady != 0) {
         return;
     }
-    level = data_ov130_02139600;
+    level = gSelectedLevel;
     patternIndex = mPatternIndex;
     if (gMultiLayoutStylesByLevel[level][patternIndex] != 0) {
         PlacePiecesInFixedLayout();
@@ -607,7 +607,7 @@ void MultiFindScene::PlaceNextPiece() {
 }
 
 void MultiFindScene::PlacePiecesInFixedLayout() {
-    u32 level = data_ov130_02139600;
+    u32 level = gSelectedLevel;
     if (gMultiLayoutStylesByLevel[level][mPatternIndex] == 1) {
         s32 i = 0;
         u32 kindSeed = (AdvanceRandomAndSetCaller() >> 16 & 0x7fff) * 4 >> 15;
@@ -819,7 +819,7 @@ void MultiFindScene::EnterMovementByPattern(s32 pieceIndex) {
     u16 patternIndex = mPatternIndex;
     mIsVisible[pieceIndex] = 1;
     mIsStarted[pieceIndex] = 0;
-    mPieceState[pieceIndex] = gMultiPatternPieceStatesByLevel[data_ov130_02139600][patternIndex] + 1;
+    mPieceState[pieceIndex] = gMultiPatternPieceStatesByLevel[gSelectedLevel][patternIndex] + 1;
 }
 
 void MultiFindScene::ClearPieceVelocity(s32 pieceIndex) {

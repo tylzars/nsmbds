@@ -187,4 +187,4 @@ extern Camera *gSceneCurrentCamera;
 
 extern s32 data_ov130_021395f4;
 
-extern s32 data_ov130_02139600;
+extern s32 gSelectedLevel;

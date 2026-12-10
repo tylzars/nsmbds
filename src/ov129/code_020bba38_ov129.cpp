@@ -13,9 +13,9 @@ LivePool *gLivePool;
 s32 data_ov129_021219b4;
 s32 gTallyTotal;
 s32 data_ov129_021219b8[4];
-UnkStruct_020bc97c *gPlayerCounters[4];
+PlayerCounter *gPlayerCounters[4];
 
-void UnkStruct_020bc97c::DrawMarkerAmountAndTally() {
+void PlayerCounter::DrawMarkerAmountAndTally() {
     PlaneVector amountPos = GetAmountPos();
     s32 amountDrawX = amountPos.mX >> 12;
     s32 amountDrawY = amountPos.mY >> 12;
@@ -44,7 +44,7 @@ void UnkStruct_020bc97c::DrawMarkerAmountAndTally() {
             DrawEntriesOnLower(data_ov129_02121410.mThirdEntries, touchDrawX, touchDrawY, -1, -1);
         }
         void *entry;
-        if (data_0203bcd4 == 74) {
+        if (gRegionCode == 74) {
             entry = data_ov129_02121260[2];
         } else if (mCanGiveUp == 0) {
             entry = data_ov127_020b3488[1];
@@ -77,23 +77,23 @@ void UnkStruct_020bc97c::DrawMarkerAmountAndTally() {
     }
 }
 
-s32 UnkStruct_020bc97c::GetAmount() {
+s32 PlayerCounter::GetAmount() {
     return mAmount;
 }
 
-s32 UnkStruct_020bc97c::GetTally() {
+s32 PlayerCounter::GetTally() {
     return mTally;
 }
 
-void UnkStruct_020bc97c::AddToAmount(s32 step) {
+void PlayerCounter::AddToAmount(s32 step) {
     ApproachTargetValue(&mAmount, 9999, step);
 }
 
-void UnkStruct_020bc97c::RemoveFromAmount(s32 step) {
+void PlayerCounter::RemoveFromAmount(s32 step) {
     ApproachTargetValue(&mAmount, -9999, step);
 }
 
-void UnkStruct_020bc97c::AddToTally(s32 step) {
+void PlayerCounter::AddToTally(s32 step) {
     ApproachTargetValue(&mTally, 9999, step);
     ApproachTargetValue(&gTallyTotal, 9999, step);
     if (mTally > gHighestTally) {
@@ -101,12 +101,12 @@ void UnkStruct_020bc97c::AddToTally(s32 step) {
     }
 }
 
-void UnkStruct_020bc97c::RemoveFromTally(s32 step) {
+void PlayerCounter::RemoveFromTally(s32 step) {
     ApproachTargetValue(&mTally, 0, step);
     ApproachTargetValue(&gTallyTotal, 0, step);
 }
 
-void UnkStruct_020bc97c::StartTokensFromAmountToTallyOrSound(s32 amountToMove) {
+void PlayerCounter::StartTokensFromAmountToTallyOrSound(s32 amountToMove) {
     if (mAmount == 0) {
         StartSound(NCS_SE_SYS_BUZZER);
         return;
@@ -121,7 +121,7 @@ void UnkStruct_020bc97c::StartTokensFromAmountToTallyOrSound(s32 amountToMove) {
     mAmount = mAmount - amountToMove;
 }
 
-void UnkStruct_020bc97c::StartTokensFromAmountToTally(s32 amountToMove) {
+void PlayerCounter::StartTokensFromAmountToTally(s32 amountToMove) {
     if (amountToMove > mAmount) {
         amountToMove = mAmount;
     }
@@ -132,7 +132,7 @@ void UnkStruct_020bc97c::StartTokensFromAmountToTally(s32 amountToMove) {
     mAmount = mAmount - amountToMove;
 }
 
-void UnkStruct_020bc97c::GiveUpWithTally(s32 a) {
+void PlayerCounter::GiveUpWithTally(s32 a) {
     if (mTally < a) {
         s32 b = a - mTally;
         mTally = mTally + b;
@@ -146,14 +146,14 @@ void UnkStruct_020bc97c::GiveUpWithTally(s32 a) {
     StartSound2(NCS_SE_MGM_COIN_HYUN);
 }
 
-PlaneVector UnkStruct_020bc97c::GetAmountPos() {
+PlaneVector PlayerCounter::GetAmountPos() {
     PlaneVector v1;
     v1.mX = mAmountPos.mX;
     v1.mY = mAmountPos.mY;
     return v1;
 }
 
-PlaneVector UnkStruct_020bc97c::GetTouchPos() {
+PlaneVector PlayerCounter::GetTouchPos() {
     PlaneVector v1;
     v1.mX = mTouchPos.mX;
     v1.mY = mTouchPos.mY;
@@ -161,14 +161,14 @@ PlaneVector UnkStruct_020bc97c::GetTouchPos() {
     return v1;
 }
 
-PlaneVector UnkStruct_020bc97c::GetTallyPos() {
+PlaneVector PlayerCounter::GetTallyPos() {
     PlaneVector v1;
     v1.mX = mTallyPos.mX;
     v1.mY = mTallyPos.mY;
     return v1;
 }
 
-PlaneVector UnkStruct_020bc97c::GetMarkerPos() {
+PlaneVector PlayerCounter::GetMarkerPos() {
     PlaneVector v1;
     v1.mX = mMarkerPos.mX;
     v1.mY = mMarkerPos.mY;

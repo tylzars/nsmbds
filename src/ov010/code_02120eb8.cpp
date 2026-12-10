@@ -16,10 +16,10 @@ static inline BOOL func_ov010_021213a0_inline(ReactiveObject *a) {
 }
 
 Process *func_ov010_021213e0(void) {
-    return new UnkStruct_021291d0();
+    return new GrowingPartQuadBar();
 }
 
-void FlagSameSlotContact(UnkStruct_021291d0 *owner, ReactiveObject *other) {
+void FlagSameSlotContact(GrowingPartQuadBar *owner, ReactiveObject *other) {
     if (other == 0) {
         return;
     }
@@ -36,19 +36,19 @@ BOOL LoadPartQuadBarFilesWrapper(void) {
     return 1;
 }
 
-UnkStruct_021291d0::UnkStruct_021291d0() {
+GrowingPartQuadBar::GrowingPartQuadBar() {
     Unk021291d0Fn emptyFunc = 0;
     mCurrentFunc = emptyFunc;
     mPrevFunc = emptyFunc;
 }
 
-UnkStruct_021291d0::~UnkStruct_021291d0() {}
+GrowingPartQuadBar::~GrowingPartQuadBar() {}
 
-s32 UnkStruct_021291d0::TryCreateModelsOrLocateTexture() {
+s32 GrowingPartQuadBar::TryCreateModelsOrLocateTexture() {
     return TryFillPartQuadBarTextureParams(mPartQuadBar.mTextureParams);
 }
 
-s32 UnkStruct_021291d0::TryInitOnCreate() {
+s32 GrowingPartQuadBar::TryInitOnCreate() {
     if (TryCreateFittedHeap(0x40, gProcessHeap) == 0) {
         return 0;
     }
@@ -58,11 +58,11 @@ s32 UnkStruct_021291d0::TryInitOnCreate() {
                            0, 0, 0);
     mBounds.AddToList();
     mPartQuadBar.SetupLengthAndParts(mPartQuadBarLength, 0, 0, 0, 1, 0);
-    SetCurrentFunc(&UnkStruct_021291d0::AdvanceGrowPartQuadBarLength, 0);
+    SetCurrentFunc(&GrowingPartQuadBar::AdvanceGrowPartQuadBarLength, 0);
     return 1;
 }
 
-s32 UnkStruct_021291d0::DrawObject() {
+s32 GrowingPartQuadBar::DrawObject() {
     if (mPartQuadBarLength != 0) {
         Vector drawPos(mPos.x, mPos.y + (mPartQuadBarLength >> 1), mPos.z);
         Rotation v2(mRotation);
@@ -74,14 +74,14 @@ s32 UnkStruct_021291d0::DrawObject() {
     return 1;
 }
 
-s32 UnkStruct_021291d0::AdvanceOnExecute() {
+s32 GrowingPartQuadBar::AdvanceOnExecute() {
     AdvanceCurrentFuncOrDefault(0);
     mBounds.RefreshBounds();
     mHasSlotContact = 0;
     return 1;
 }
 
-BOOL UnkStruct_021291d0::SetCurrentFunc(Unk021291d0Fn newFunc, s32 argument) {
+BOOL GrowingPartQuadBar::SetCurrentFunc(Unk021291d0Fn newFunc, s32 argument) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
             mCurrentFuncStep = -1;
@@ -95,26 +95,26 @@ BOOL UnkStruct_021291d0::SetCurrentFunc(Unk021291d0Fn newFunc, s32 argument) {
     return 1;
 }
 
-BOOL UnkStruct_021291d0::AdvanceCurrentFuncOrDefault(s32 argument) {
+BOOL GrowingPartQuadBar::AdvanceCurrentFuncOrDefault(s32 argument) {
     if (mCurrentFunc == 0) {
-        SetCurrentFunc(&UnkStruct_021291d0::AdvanceToBlinkOnSlotSignal, 0);
+        SetCurrentFunc(&GrowingPartQuadBar::AdvanceToBlinkOnSlotSignal, 0);
     }
     return (this->*mCurrentFunc)(argument);
 }
 
-BOOL UnkStruct_021291d0::AdvanceToBlinkOnSlotSignal(s32 argument) {
+BOOL GrowingPartQuadBar::AdvanceToBlinkOnSlotSignal(s32 argument) {
     s8 step = mCurrentFuncStep;
     if (step == 0) {
         mCurrentFuncStep = step + 1;
     } else if (step != -1) {
         if (GetSlotSignal(mOwnerSlot) == 3) {
-            SetCurrentFunc(&UnkStruct_021291d0::AdvanceTimerBlinkAndRequestEnd, 0);
+            SetCurrentFunc(&GrowingPartQuadBar::AdvanceTimerBlinkAndRequestEnd, 0);
         }
     }
     return 1;
 }
 
-BOOL UnkStruct_021291d0::AdvanceGrowPartQuadBarLength(s32 argument) {
+BOOL GrowingPartQuadBar::AdvanceGrowPartQuadBarLength(s32 argument) {
     s8 step = mCurrentFuncStep;
     switch (step) {
         case -1:
@@ -130,7 +130,7 @@ BOOL UnkStruct_021291d0::AdvanceGrowPartQuadBarLength(s32 argument) {
             mPartQuadBarLength = mPartQuadBarLength + 0x1000;
             if (mPartQuadBarLength > 0x30000) {
                 mPartQuadBarLength = 0x30000;
-                SetCurrentFunc(&UnkStruct_021291d0::AdvanceToBlinkOnSlotSignal, 0);
+                SetCurrentFunc(&GrowingPartQuadBar::AdvanceToBlinkOnSlotSignal, 0);
                 SetSlotSignal(mOwnerSlot, 2);
             }
             mBounds.mLocalTopLeft.mY = mPartQuadBarLength;

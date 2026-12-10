@@ -22,7 +22,7 @@ extern s32 gCaptureOutputEffect;
 extern s32 data_0208fbc4;
 extern s32 data_0208fbc0;
 extern s32 data_0208fbbc;
-extern struct NNSSndHeap *data_0208fbb8;
+extern struct NNSSndHeap *gSndHeap;
 extern s32 data_0208fbb4;
 extern struct NNSSndArc *gCurrentSoundArchive;
 extern s32 data_0208fbac;

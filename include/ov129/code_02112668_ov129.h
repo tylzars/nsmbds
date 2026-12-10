@@ -61,7 +61,7 @@ public:
     virtual s32 UpdateOnVBlank();
 
     /* f04 */ Unk0211baacFn mHandlerFunc;
-    /* f0c */ UnkStruct_020c3294 mSlots[3];
+    /* f0c */ MultiRibbonCharacter mSlots[3];
     /* 12e4 */ MultiRibbon mRibbons[6];
     /* 2694 */ FallOutMarker mMarkers[8];
     /* 28d4 */ u8 mMarkerPool[0x10c];

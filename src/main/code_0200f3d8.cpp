@@ -101,7 +101,7 @@ void AdvanceConnectionStageExchange(void) {
         if (gCurrentStage == 1) {
             gCurrentStage = 2;
             data_020887f4 = 0;
-            data_02088800 = 1;
+            gConnectionLevel = 1;
         }
         OS_UnlockMutex((struct OSMutex *) &gMutexHolder);
     }
@@ -127,7 +127,7 @@ u32 ExchangeAndReadParticipantRecords(u8 payloadCode) {
                 gParticipantFlags[i] &= ~1;
             }
             if (gIsMultiBootOrFakeScan == 0) {
-                if (data_02088800 < 1) {
+                if (gConnectionLevel < 1) {
                     gStatusBits = 4;
                     return 0;
                 }
@@ -139,7 +139,7 @@ u32 ExchangeAndReadParticipantRecords(u8 payloadCode) {
             return 0;
         }
         if (gIsMultiBootOrFakeScan != 0) {
-            if (data_02088800 < 1) {
+            if (gConnectionLevel < 1) {
                 return 16;
             }
         }
@@ -230,7 +230,7 @@ void CheckParticipantsAndSeeds(void) {
         }
     }
 
-    t = data_02088800 == 2;
+    t = gConnectionLevel == 2;
     if (t) {
         if (data_020887f4 != 0) {
             firstSeed = GetParticipantRandomSeed(0);
@@ -243,7 +243,7 @@ void CheckParticipantsAndSeeds(void) {
             }
 
         } else {
-            data_02088800 = 1;
+            gConnectionLevel = 1;
         }
     } else {
         if (data_020887f4 == 0) {
@@ -267,7 +267,7 @@ void CheckParticipantsAndSeeds(void) {
         if (allRecordsMatch) {
             gSeedMatchCount++;
             if (gSeedMatchCount >= 3) {
-                data_02088800 = 2;
+                gConnectionLevel = 2;
                 gSeedMatchCount = 0;
             }
         } else {

@@ -197,7 +197,7 @@ BOOL Donketu::func_ov036_02142fb8() {
     v1.mOffsetY = mBoundsOffset.mY << 12;
     v1.mHalfWidth = mEndBoundsSize.mX << 11;
     v1.mHalfHeight = mEndBoundsSize.mY << 11;
-    if (func_ov000_0209ae88(&mPos, &v1, mContainingRectId) == 0) {
+    if (IsBoundsOutsideRectById(&mPos, &v1, mContainingRectId) == 0) {
         return FALSE;
     }
     RequestEndAndAdjustEntry(1);

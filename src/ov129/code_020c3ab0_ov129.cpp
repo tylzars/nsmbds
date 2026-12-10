@@ -52,7 +52,7 @@ u32 gMultiRibbonTextureOffset;
 s32 gMultiMirroredRibbonCount;
 u32 gMultiRibbonTexPlttOffset;
 s32 gMultiUnmirroredRibbonCount;
-UnkStruct_020c3294 *gMultiRibbonTargets[5];
+MultiRibbonCharacter *gMultiRibbonTargets[5];
 MultiRibbon *gMultiRibbonSlots[6];
 
 inline Vector::Vector() {}
@@ -329,7 +329,7 @@ void MultiRibbon::SetupFromPoints(TouchPoint *firstPoint, TouchPoint *secondPoin
     RefreshGridOffsets(&mCrossedPos, &mCrossedVelocity);
     UpdateGridNormals();
     mScale = Vector(scaleFactor, scaleFactor, scaleFactor);
-    UnkStruct_020c3294 *crossedTarget = NULL;
+    MultiRibbonCharacter *crossedTarget = NULL;
     s32 bestAcrossOffset = 0;
     s32 bestAlongOffset = 0;
     Vector bestTargetPos(0, 0, 0);

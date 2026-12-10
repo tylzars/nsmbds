@@ -657,7 +657,7 @@ BOOL ThunderJugem::AdvanceUntilFlag() {
             mPos.x = gViewLeft[mUnk_581] + gViewWidth[mUnk_581] - 0x40000;
             SetCurrentFunc(&data_ov017_02133e50);
             mUnk_534 |= 0x80000001;
-            data_ov000_020cac80 = 1;
+            gViewScrollMode = 1;
         }
     }
     return 1;
@@ -1424,7 +1424,7 @@ BOOL ThunderJugem::AdvanceDefeat() {
             }
             if (mDefeatTimer == 0) {
                 WriteDefeatTiles();
-                data_ov000_020cac80 = 0;
+                gViewScrollMode = 0;
                 CreateWithStartValues(PROCESS_KIND_KOOPA_KEY, 0, &v, 0, 0, 0);
                 CreateSecondEmitterAt(0, v);
                 CreateSecondEmitterAt(1, v);

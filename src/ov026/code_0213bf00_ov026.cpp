@@ -277,7 +277,7 @@ BOOL Hanabi::AdvanceBurstEnlargeColliderThenEnd() {
         mCollider.mParams.mSecondCategoryMask = 0;
         mCollider.mParams.mHalfWidth = 0x12000;
         mCollider.mParams.mHalfHeight = 0x12000;
-        mCollider.mParams.mContactCallback = (Unk020a4820Fn) ResolveHanabiContact;
+        mCollider.mParams.mContactCallback = (ColliderContactFn) ResolveHanabiContact;
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (mCurrentFuncStep != -1) {
         mUnk_4f1 = mUnk_4f1 + 1;

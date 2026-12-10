@@ -24,7 +24,7 @@
 #include "code_02067258.h"
 
 static inline BOOL func_0202509c_inline(void) {
-    return data_02088800 == 2;
+    return gConnectionLevel == 2;
 }
 
 UnkStruct_0203d330 *func_0202584c(void) {

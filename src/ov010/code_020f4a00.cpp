@@ -10,7 +10,7 @@ u16 gPartQuadBarFirstPartKinds[26] = {0, 2, 2, 0, 0, 1, 0, 2, 1, 2, 0, 2, 1, 0, 
 
 ProcessKindRecord data_ov010_0212704c = {{func_ov010_020f584c, 0xd3, 0x101}, 0};
 
-s32 UnkStruct_021270c8::TryInitOnCreate() {
+s32 TiledPartQuadBar::TryInitOnCreate() {
     if (TryCreateFittedHeap(0x40, gProcessHeap) == 0) {
         return 0;
     }
@@ -165,7 +165,7 @@ s32 UnkStruct_021270c8::TryInitOnCreate() {
         case 26:
         case 27:
         case 28:
-            SetCurrentFunc(&UnkStruct_021270c8::AdvanceRotateAndAccelerate, 0);
+            SetCurrentFunc(&TiledPartQuadBar::AdvanceRotateAndAccelerate, 0);
             break;
         case 4:
         case 5:
@@ -194,7 +194,7 @@ s32 UnkStruct_021270c8::TryInitOnCreate() {
         case 44:
         case 45:
             mBounds.AddToList();
-            SetCurrentFunc(&UnkStruct_021270c8::AdvanceEndTimerAlternateOffset, 0);
+            SetCurrentFunc(&TiledPartQuadBar::AdvanceEndTimerAlternateOffset, 0);
             break;
         case 21:
         case 22:
@@ -207,7 +207,7 @@ s32 UnkStruct_021270c8::TryInitOnCreate() {
             mBounds.mUnk_60 = 0x1000000;
             mBounds.AddToList();
             mBounds.mOptionFlags = BOUNDS_OPTION_FLAG_NO_ATTACHED_X_SHIFT;
-            SetCurrentFunc(&UnkStruct_021270c8::AdvanceMoveAndShorten, 0);
+            SetCurrentFunc(&TiledPartQuadBar::AdvanceMoveAndShorten, 0);
             break;
         case 13:
         case 14:
@@ -219,22 +219,22 @@ s32 UnkStruct_021270c8::TryInitOnCreate() {
         case 41:
             mBounds.mUnk_60 = 0x1000000;
             mBounds.AddToList();
-            SetCurrentFunc(&UnkStruct_021270c8::AdvanceMoveAndShorten, 0);
+            SetCurrentFunc(&TiledPartQuadBar::AdvanceMoveAndShorten, 0);
             break;
     }
     return 1;
 }
 
-s32 UnkStruct_021270c8::Release() {
+s32 TiledPartQuadBar::Release() {
     mBounds.RemoveFromList();
     mCollider.RemoveFromColliderList();
     return 1;
 }
 
-void UnkStruct_021270c8::RequestEndOnEvent(ReactiveObject *a) {
+void TiledPartQuadBar::RequestEndOnEvent(ReactiveObject *a) {
     mBounds.RemoveFromList();
     mCollider.RemoveFromColliderList();
     this->RequestEnd();
 }
 
-inline UnkStruct_021270c8::~UnkStruct_021270c8() {}
+inline TiledPartQuadBar::~TiledPartQuadBar() {}

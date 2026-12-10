@@ -233,7 +233,7 @@ void Sanbo::StartDefeatedFlight() {
     mDefeated = 1;
     mPos.z = 0x180000;
     mBehaviorState = REACTIVE_OBJECT_BEHAVIOR_STATE_DEFEATED_FLIGHT;
-    mVelocity.x = data_ov000_020c4ed4[mFacing] / 2;
+    mVelocity.x = gSideVelocityX[mFacing] / 2;
     mVelocity.y = 0x3000;
     mVelocity.z = 0;
     for (s32 i = 0; i < mSegmentCount; i++) {
@@ -250,7 +250,7 @@ void Sanbo::StartDefeatedFlight() {
 void Sanbo::StartSoundStartedFlight() {
     mDefeated = 1;
     mRotation.mAngleY = gSignByDirection[mFacing] << 14;
-    mVelocity.x = data_ov000_020c4ed4[mFacing];
+    mVelocity.x = gSideVelocityX[mFacing];
     mVelocity.y = 0x2000;
     mVelocity.z = 0;
     for (s32 i = 0; i < mSegmentCount; i++) {
@@ -393,7 +393,7 @@ void Sanbo::RemoveContactSegmentOrDefeat() {
             mSegmentColliders[i].RemoveFromColliderList();
             u16 c = 1 << i;
             mRemovedSegmentBits |= c;
-            mSegmentVelocities[i].mX = data_ov000_020c4ed4[mContactSide];
+            mSegmentVelocities[i].mX = gSideVelocityX[mContactSide];
             mSegmentVelocities[i].mY = 0x3000;
             mFallingMask |= c;
         } else if (!(mRemovedSegmentBits & (1 << i))) {
@@ -618,7 +618,7 @@ BOOL Sanbo::IsSegmentOutOfBounds(s32 segmentIndex) {
     boundsRect.mHalfWidth = 0x8000;
     boundsRect.mHalfHeight = 0x8000;
     if (IsBoundsOutsideEverySlotView(&segmentPos, &boundsRect, mContainingRectId) != 0 ||
-        func_ov000_0209ae88(&segmentPos, &boundsRect, mContainingRectId) != 0) {
+        IsBoundsOutsideRectById(&segmentPos, &boundsRect, mContainingRectId) != 0) {
         return TRUE;
     }
     return FALSE;

@@ -940,7 +940,7 @@ s32 Block::TryInitOnCreate() {
             }
         } else if (mKind == 1) {
             if (GetPointValue(mPointValuePos.mX, mPointValuePos.mY) != 0) {
-                *data_ov000_020ca2ac |= 1;
+                *gLastEntryFlagsPointer |= 1;
                 return alreadyUsed;
             }
         }

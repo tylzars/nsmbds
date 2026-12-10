@@ -110,7 +110,7 @@ BOOL ModelProjectile::AdvanceFirstKind() {
         UpdatePos();
         if (ApplyFirstKindContact() == 0) {
             if (IsBoundsOutsideEverySlotView(&mPos, &gFirstKindBoundsRect, mPosRectId) != 0 ||
-                func_ov000_0209ae88(&mPos, &gFirstKindBoundsRect, mPosRectId) != 0) {
+                IsBoundsOutsideRectById(&mPos, &gFirstKindBoundsRect, mPosRectId) != 0) {
                 RemoveFromPool();
             }
         }

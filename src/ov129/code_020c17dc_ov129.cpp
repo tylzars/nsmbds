@@ -18,22 +18,22 @@
 #include "ov127/code_020986e0_ov127.h"
 #include "code_01ffc968.h"
 #include "autoload_3/data_0208b6e8.h"
-static inline const Unk020c3294Fn &func_ov129_021188fc_inline();
-static inline const Unk020c3294Fn &func_ov129_0211895c_inline();
-static inline const Unk020c3294Fn &func_ov129_0211893c_inline();
-static inline const Unk020c3294Fn &func_ov129_02118934_inline();
-static inline const Unk020c3294Fn &func_ov129_0211892c_inline();
-static inline const Unk020c3294Fn &func_ov129_0211894c_inline();
-static inline const Unk020c3294Fn &func_ov129_02118954_inline();
-static inline const Unk020c3294Fn &func_ov129_021188ec_inline();
-static inline const Unk020c3294Fn &func_ov129_0211890c_inline();
-static inline const Unk020c3294Fn &func_ov129_02118924_inline();
-static inline const Unk020c3294Fn &func_ov129_0211896c_inline();
-static inline const Unk020c3294Fn &func_ov129_02118964_inline();
+static inline const MultiRibbonCharacterFn &func_ov129_021188fc_inline();
+static inline const MultiRibbonCharacterFn &func_ov129_0211895c_inline();
+static inline const MultiRibbonCharacterFn &func_ov129_0211893c_inline();
+static inline const MultiRibbonCharacterFn &func_ov129_02118934_inline();
+static inline const MultiRibbonCharacterFn &func_ov129_0211892c_inline();
+static inline const MultiRibbonCharacterFn &func_ov129_0211894c_inline();
+static inline const MultiRibbonCharacterFn &func_ov129_02118954_inline();
+static inline const MultiRibbonCharacterFn &func_ov129_021188ec_inline();
+static inline const MultiRibbonCharacterFn &func_ov129_0211890c_inline();
+static inline const MultiRibbonCharacterFn &func_ov129_02118924_inline();
+static inline const MultiRibbonCharacterFn &func_ov129_0211896c_inline();
+static inline const MultiRibbonCharacterFn &func_ov129_02118964_inline();
 
 inline Vector::Vector() {}
 
-BOOL UnkStruct_020c3294::TryInitArray(s32 objectCount) {
+BOOL MultiRibbonCharacter::TryInitArray(s32 objectCount) {
     gObjectCount = objectCount;
     gObjectCountLimit = objectCount;
     gObjectArray = this;
@@ -41,7 +41,7 @@ BOOL UnkStruct_020c3294::TryInitArray(s32 objectCount) {
         if (!gObjectArray[i].TryInitModelAndAnimation()) {
             return 0;
         }
-        UnkStruct_020c3294 *v1 = &gObjectArray[i];
+        MultiRibbonCharacter *v1 = &gObjectArray[i];
         if (i < 5) {
             gMultiRibbonTargets[i] = v1;
         }
@@ -49,7 +49,7 @@ BOOL UnkStruct_020c3294::TryInitArray(s32 objectCount) {
     return 1;
 }
 
-void UnkStruct_020c3294::RefreshSpeedsFromSquared(s32 speedSquared) {
+void MultiRibbonCharacter::RefreshSpeedsFromSquared(s32 speedSquared) {
     if (speedSquared > 12288) {
         speedSquared = 12288;
     }
@@ -62,7 +62,7 @@ void UnkStruct_020c3294::RefreshSpeedsFromSquared(s32 speedSquared) {
     mLaunchSpeedX = (s32) (((s64) speedRoot * 384 + 0x800) >> 12);
 }
 
-void UnkStruct_020c3294::RefreshSpeedsAddingToSquared(s32 squaredIncrease) {
+void MultiRibbonCharacter::RefreshSpeedsAddingToSquared(s32 squaredIncrease) {
     RefreshSpeedsFromSquared(mSpeedSquared + squaredIncrease);
 }
 
@@ -152,9 +152,9 @@ BOOL DoesEveryObjectHaveClearPosYHandler() {
     return 1;
 }
 
-UnkStruct_020c3294::UnkStruct_020c3294() {}
+MultiRibbonCharacter::MultiRibbonCharacter() {}
 
-UnkStruct_020c3294::~UnkStruct_020c3294() {
+MultiRibbonCharacter::~MultiRibbonCharacter() {
     ReleaseFileReference(&data_ov129_02121b54);
     ReleaseFileReference(&data_ov129_02121b3c);
     ReleaseFileReference(&data_ov129_02121b34);
@@ -174,7 +174,7 @@ UnkStruct_020c3294::~UnkStruct_020c3294() {
     data_ov129_02121adc = 0;
 }
 
-BOOL UnkStruct_020c3294::TryInitModelAndAnimation() {
+BOOL MultiRibbonCharacter::TryInitModelAndAnimation() {
     NNSG3dResFileHeader *modelFile = func_ov130_02124a00(&data_ov129_02121b54);
     data_ov129_02121af8 = AcquireFileHeader(&data_ov129_02121b3c);
     data_ov129_02121ae8 = AcquireFileHeader(&data_ov129_02121b34);
@@ -196,7 +196,7 @@ BOOL UnkStruct_020c3294::TryInitModelAndAnimation() {
     return result;
 }
 
-void UnkStruct_020c3294::ResetToStart() {
+void MultiRibbonCharacter::ResetToStart() {
     mVisible = 0;
     mPos.y = 0;
     mPos.x = 0;
@@ -210,11 +210,11 @@ void UnkStruct_020c3294::ResetToStart() {
     mHandlerFunc = func_ov129_02118954_inline();
 }
 
-void UnkStruct_020c3294::ClearPosY() {
+void MultiRibbonCharacter::ClearPosY() {
     mPos.y = 0;
 }
 
-void UnkStruct_020c3294::StartSoundBySideForLocalPlayer() {
+void MultiRibbonCharacter::StartSoundBySideForLocalPlayer() {
     s32 v1 = mPos.x;
     s32 soundId;
     if (v1 > 0 && gOwnParticipantIndex == 0 || v1 <= 0 && gOwnParticipantIndex == 1) {
@@ -225,7 +225,7 @@ void UnkStruct_020c3294::StartSoundBySideForLocalPlayer() {
     StartSound2(soundId);
 }
 
-void UnkStruct_020c3294::StartSoundForLocalPlayer(s32 soundId, s32 centerOffset) {
+void MultiRibbonCharacter::StartSoundForLocalPlayer(s32 soundId, s32 centerOffset) {
     if (gOwnParticipantIndex == 1) {
         centerOffset = -centerOffset;
     }
@@ -245,20 +245,20 @@ static inline u32 func_ov129_020c1ed0_inline1(u32 a, s32 x, s32 y, s32 z) {
     return KeepOrAddEmitterEntry(a, 8, v, 0, 0, 0, 0);
 }
 
-void UnkStruct_020c3294::StartIdOffsetSoundForLocalPlayer(s32 soundId, s32 centerOffset) {
+void MultiRibbonCharacter::StartIdOffsetSoundForLocalPlayer(s32 soundId, s32 centerOffset) {
     if (gOwnParticipantIndex == 1) {
         centerOffset = -centerOffset;
     }
     StartSoundWithIdOffsetAndPanFromX(0, soundId, centerOffset);
 }
 
-void UnkStruct_020c3294::StartTimerBeforeShowAndLaunch(s16 frameCount) {
+void MultiRibbonCharacter::StartTimerBeforeShowAndLaunch(s16 frameCount) {
     mTimer = frameCount;
     RefreshSpeedsFromSquared(4096);
     mHandlerFunc = func_ov129_0211896c_inline();
 }
 
-void UnkStruct_020c3294::AdvanceTimerThenShowAndLaunch() {
+void MultiRibbonCharacter::AdvanceTimerThenShowAndLaunch() {
     if (ApproachTargetValueHalfword(&mTimer, 0, 1) == 0) {
         mPos.y = 0;
         return;
@@ -271,12 +271,12 @@ void UnkStruct_020c3294::AdvanceTimerThenShowAndLaunch() {
     StartLaunchAlternatingSide();
 }
 
-void UnkStruct_020c3294::StartFallingMove() {
+void MultiRibbonCharacter::StartFallingMove() {
     mHandlerFunc = func_ov129_021188ec_inline();
     AdvanceFallingMove();
 }
 
-void UnkStruct_020c3294::AdvanceFallingMove() {
+void MultiRibbonCharacter::AdvanceFallingMove() {
     if (mRibbonContactKind == RIBBON_TARGET_CONTACT_KIND_CROSSED) {
         StartImpulseMove();
         return;
@@ -330,7 +330,7 @@ void UnkStruct_020c3294::AdvanceFallingMove() {
     }
 }
 
-void UnkStruct_020c3294::StartFallOut() {
+void MultiRibbonCharacter::StartFallOut() {
     if (gFallOutsRemainingBySide[1] > 1 && gFallOutsRemainingBySide[0] > 1) {
         StartSoundForLocalPlayer(NCS_SE_MGS_MVFALL2, mPos.x);
     } else {
@@ -341,7 +341,7 @@ void UnkStruct_020c3294::StartFallOut() {
     mHandlerFunc = func_ov129_0211890c_inline();
 }
 
-void UnkStruct_020c3294::AdvanceFallOut() {
+void MultiRibbonCharacter::AdvanceFallOut() {
     mTimer--;
     if (mTimer == 0) {
         data_ov129_02121b08--;
@@ -378,7 +378,7 @@ void UnkStruct_020c3294::AdvanceFallOut() {
     }
 }
 
-void UnkStruct_020c3294::StartTimerBeforeLaunchAtRandomX() {
+void MultiRibbonCharacter::StartTimerBeforeLaunchAtRandomX() {
     mTimer = 60;
     mPos.y = 0;
     mPrevPos.x = mPos.x;
@@ -389,7 +389,7 @@ void UnkStruct_020c3294::StartTimerBeforeLaunchAtRandomX() {
     mHandlerFunc = func_ov129_02118924_inline();
 }
 
-void UnkStruct_020c3294::AdvanceTimerThenLaunchAtRandomX() {
+void MultiRibbonCharacter::AdvanceTimerThenLaunchAtRandomX() {
     mTimer--;
     if (mTimer == 0) {
         mPos.y = 0;
@@ -416,7 +416,7 @@ void UnkStruct_020c3294::AdvanceTimerThenLaunchAtRandomX() {
     }
 }
 
-void UnkStruct_020c3294::StartLaunchAlternatingSide() {
+void MultiRibbonCharacter::StartLaunchAlternatingSide() {
     if (gNextLaunchSide == 0) {
         mVelocity.y = (s32) (((s64) -mLaunchSpeedY * 3072 + 0x800) >> 12);
         gNextLaunchSide = 1;
@@ -433,7 +433,7 @@ void UnkStruct_020c3294::StartLaunchAlternatingSide() {
     mHandlerFunc = func_ov129_0211892c_inline();
 }
 
-void UnkStruct_020c3294::StartImpulseMove() {
+void MultiRibbonCharacter::StartImpulseMove() {
     RefreshSpeedsAddingToSquared(96);
     s32 v1 = mCrossOffset;
     s32 v2 = mCrossHalfLength;
@@ -486,7 +486,7 @@ void UnkStruct_020c3294::StartImpulseMove() {
     AdvanceRisingMove();
 }
 
-void UnkStruct_020c3294::AdvanceRisingMove() {
+void MultiRibbonCharacter::AdvanceRisingMove() {
     s32 v1 = mVelocity.y;
     if ((v1 <= 0 && mPos.y < 0) || (v1 > 0 && mPos.y >= 0)) {
         StartFallingMove();
@@ -544,7 +544,7 @@ void UnkStruct_020c3294::AdvanceRisingMove() {
     }
 }
 
-void UnkStruct_020c3294::StartImpulseMoveWithEmitters() {
+void MultiRibbonCharacter::StartImpulseMoveWithEmitters() {
     RefreshSpeedsAddingToSquared(96);
     s32 v1 = mCrossOffset;
     s32 v2 = mCrossHalfLength;
@@ -609,7 +609,7 @@ void UnkStruct_020c3294::StartImpulseMoveWithEmitters() {
     AdvanceRisingMoveWithFrameSounds();
 }
 
-void UnkStruct_020c3294::AdvanceRisingMoveWithFrameSounds() {
+void MultiRibbonCharacter::AdvanceRisingMoveWithFrameSounds() {
     s32 v1 = mVelocity.y;
     if ((v1 <= 0 && mPos.y < 0) || (v1 > 0 && mPos.y >= 0)) {
         StartFallingMove();
@@ -681,8 +681,8 @@ static s32 data_ov129_unused_05[2] = {1, 1}; // no code reads it; the link drops
 static s32 data_ov129_unused_01[2] = {1, 1}; // no code reads it; the link drops it
 NNSG3dResFileHeader *data_ov129_02121ae8;
 s32 gObjectCount;
-static inline const Unk020c3294Fn &func_ov129_021188ec_inline() {
-    return &UnkStruct_020c3294::AdvanceFallingMove;
+static inline const MultiRibbonCharacterFn &func_ov129_021188ec_inline() {
+    return &MultiRibbonCharacter::AdvanceFallingMove;
 }
 NNSG3dResFileHeader *data_ov129_02121afc;
 s32 data_ov129_02121b08;
@@ -691,39 +691,39 @@ static s32 data_ov129_unused_06[2] = {1, 1}; // no code reads it; the link drops
 NNSG3dResFileHeader *data_ov129_02121ae0;
 NNSG3dResFileHeader *data_ov129_02121ae4;
 static s32 data_ov129_unused_13[2] = {1, 1}; // no code reads it; the link drops it
-UnkStruct_020c3294 *gObjectArray;
+MultiRibbonCharacter *gObjectArray;
 NNSG3dResFileHeader *data_ov129_02121af8;
-static inline const Unk020c3294Fn &func_ov129_02118964_inline() {
-    return &UnkStruct_020c3294::AdvanceRisingMoveWithFrameSounds;
+static inline const MultiRibbonCharacterFn &func_ov129_02118964_inline() {
+    return &MultiRibbonCharacter::AdvanceRisingMoveWithFrameSounds;
 }
 static s32 data_ov129_unused_09[2] = {1, 1}; // no code reads it; the link drops it
-static inline const Unk020c3294Fn &func_ov129_021188fc_inline() {
-    return &UnkStruct_020c3294::AdvanceRisingMove;
+static inline const MultiRibbonCharacterFn &func_ov129_021188fc_inline() {
+    return &MultiRibbonCharacter::AdvanceRisingMove;
 }
 s32 gNextLaunchSide;
 NNSG3dResFileHeader **gObjectAnimationRefs[3] = {&data_ov129_02121af8, &data_ov129_02121ae8, &data_ov129_02121ae0};
-static inline const Unk020c3294Fn &func_ov129_0211894c_inline() {
-    return &UnkStruct_020c3294::ClearPosY;
+static inline const MultiRibbonCharacterFn &func_ov129_0211894c_inline() {
+    return &MultiRibbonCharacter::ClearPosY;
 }
 const Vec3 gObjectDrawScale = {0x2000, 0x2000, 0x2000};
-static inline const Unk020c3294Fn &func_ov129_0211893c_inline() {
-    return &UnkStruct_020c3294::ClearPosY;
+static inline const MultiRibbonCharacterFn &func_ov129_0211893c_inline() {
+    return &MultiRibbonCharacter::ClearPosY;
 }
-static inline const Unk020c3294Fn &func_ov129_02118934_inline() {
-    return &UnkStruct_020c3294::AdvanceRisingMove;
+static inline const MultiRibbonCharacterFn &func_ov129_02118934_inline() {
+    return &MultiRibbonCharacter::AdvanceRisingMove;
 }
 static s32 data_ov129_unused_00[2] = {1, 1}; // no code reads it; the link drops it
-static inline const Unk020c3294Fn &func_ov129_02118924_inline() {
-    return &UnkStruct_020c3294::AdvanceTimerThenLaunchAtRandomX;
+static inline const MultiRibbonCharacterFn &func_ov129_02118924_inline() {
+    return &MultiRibbonCharacter::AdvanceTimerThenLaunchAtRandomX;
 }
-static inline const Unk020c3294Fn &func_ov129_0211892c_inline() {
-    return &UnkStruct_020c3294::AdvanceFallingMove;
+static inline const MultiRibbonCharacterFn &func_ov129_0211892c_inline() {
+    return &MultiRibbonCharacter::AdvanceFallingMove;
 }
-static inline const Unk020c3294Fn &func_ov129_0211895c_inline() {
-    return &UnkStruct_020c3294::AdvanceTimerThenShowAndLaunch;
+static inline const MultiRibbonCharacterFn &func_ov129_0211895c_inline() {
+    return &MultiRibbonCharacter::AdvanceTimerThenShowAndLaunch;
 }
-static inline const Unk020c3294Fn &func_ov129_0211896c_inline() {
-    return &UnkStruct_020c3294::AdvanceTimerThenShowAndLaunch;
+static inline const MultiRibbonCharacterFn &func_ov129_0211896c_inline() {
+    return &MultiRibbonCharacter::AdvanceTimerThenShowAndLaunch;
 }
 static s32 data_ov129_unused_07[2] = {1, 1}; // no code reads it; the link drops it
 AnimationFile data_ov129_02121b34(0xd300);
@@ -738,15 +738,15 @@ static s32 data_ov129_unused_12[2] = {1, 1}; // no code reads it; the link drops
 AnimationFile data_ov129_02121b2c(0xd30a);
 s32 gFallOutsRemainingBySide[2] = {3, 3};
 NNSG3dResFileHeader *data_ov129_02121adc;
-static inline const Unk020c3294Fn &func_ov129_0211890c_inline() {
-    return &UnkStruct_020c3294::AdvanceFallOut;
+static inline const MultiRibbonCharacterFn &func_ov129_0211890c_inline() {
+    return &MultiRibbonCharacter::AdvanceFallOut;
 }
 
-void UnkStruct_020c3294::StartLaunchUpThenReset() {
-    if (mHandlerFunc == &UnkStruct_020c3294::ClearPosY) {
+void MultiRibbonCharacter::StartLaunchUpThenReset() {
+    if (mHandlerFunc == &MultiRibbonCharacter::ClearPosY) {
         return;
     }
-    if (mHandlerFunc == &UnkStruct_020c3294::AdvanceTimerThenLaunchAtRandomX) {
+    if (mHandlerFunc == &MultiRibbonCharacter::AdvanceTimerThenLaunchAtRandomX) {
         ResetToStart();
         return;
     }
@@ -757,10 +757,10 @@ void UnkStruct_020c3294::StartLaunchUpThenReset() {
     StartSoundForLocalPlayer(NCS_SE_MGS_MVFALL1, mPos.x);
     mModelAndAnimation.StartAnm(data_ov129_02121ae4, 0, 0, 2048, 0);
     mModelAndAnimation.mFrameIndexCounter.mFramePosition = 0;
-    mHandlerFunc = &UnkStruct_020c3294::ResetIfPastYLimits;
+    mHandlerFunc = &MultiRibbonCharacter::ResetIfPastYLimits;
 }
 
-void UnkStruct_020c3294::ResetIfPastYLimits() {
+void MultiRibbonCharacter::ResetIfPastYLimits() {
     s32 v1 = mPos.y;
     if (v1 < -1376256 || v1 > 1376256) {
         mVelocity.y = 0;
@@ -768,7 +768,7 @@ void UnkStruct_020c3294::ResetIfPastYLimits() {
     }
 }
 
-void UnkStruct_020c3294::AdvanceVelocityAndPosition() {
+void MultiRibbonCharacter::AdvanceVelocityAndPosition() {
     s32 v1 = mPos.y;
     if ((v1 < 0 || (v1 < 196608 && mVelocity.y < 0)) && (v1 <= -196608 || mVelocity.y <= 0)) {
         ApproachTargetValue(&mVelocity.y, mVelocityYLimit, mGravity);
@@ -783,7 +783,7 @@ void UnkStruct_020c3294::AdvanceVelocityAndPosition() {
     func_ov000_020a0aac_inline(mPos, mVelocity);
 }
 
-void UnkStruct_020c3294::AdvanceHandlerAndMove() {
+void MultiRibbonCharacter::AdvanceHandlerAndMove() {
     mPrevPos.x = mPos.x;
     mPrevPos.y = mPos.y;
     mPrevPos.z = mPos.z;
@@ -795,18 +795,18 @@ void UnkStruct_020c3294::AdvanceHandlerAndMove() {
     mModelAndAnimation.mFrameIndexCounter.AdvanceFrame();
 }
 
-void UnkStruct_020c3294::RefreshModelMatrix() {
+void MultiRibbonCharacter::RefreshModelMatrix() {
     WriteTranslationMatrix(&gScratchMatrix, mPos.x, mPos.y, mPos.z);
     ConcatRotationMatrixY(&gScratchMatrix, mRotation.mAngleY);
     ConcatRotationMatrixZ(&gScratchMatrix, mRotation.mAngleZ);
     mModelAndAnimation.mDrawMatrix = gScratchMatrix;
 }
 
-PlaneVector UnkStruct_020c3294::ComputeScreenPos() {
+PlaneVector MultiRibbonCharacter::ComputeScreenPos() {
     return PlaneVector(mScreenPosX << 12, mScreenPosY << 12);
 }
 
-void UnkStruct_020c3294::DrawModelIfVisible() {
+void MultiRibbonCharacter::DrawModelIfVisible() {
     if (mVisible == 0) {
         return;
     }
@@ -815,26 +815,26 @@ void UnkStruct_020c3294::DrawModelIfVisible() {
     mModelAndAnimation.DrawWithScale(&gObjectDrawScale);
 }
 
-Vector *UnkStruct_020c3294::GetPosition() {
+Vector *MultiRibbonCharacter::GetPosition() {
     return &mPos;
 }
 
-Vector *UnkStruct_020c3294::GetPrevPosition() {
+Vector *MultiRibbonCharacter::GetPrevPosition() {
     return &mPrevPos;
 }
 
-static inline const Unk020c3294Fn &func_ov129_02118954_inline() {
-    return &UnkStruct_020c3294::ClearPosY;
+static inline const MultiRibbonCharacterFn &func_ov129_02118954_inline() {
+    return &MultiRibbonCharacter::ClearPosY;
 }
 static s32 data_ov129_unused_03[2] = {1, 1}; // no code reads it; the link drops it
 static s32 data_ov129_unused_08[2] = {1, 1}; // no code reads it; the link drops it
 static s32 data_ov129_unused_04[2] = {1, 1}; // no code reads it; the link drops it
 
-BOOL UnkStruct_020c3294::IsCrossable() {
+BOOL MultiRibbonCharacter::IsCrossable() {
     BOOL v1 = 0;
-    BOOL v2 = mHandlerFunc != &UnkStruct_020c3294::AdvanceFallOut;
+    BOOL v2 = mHandlerFunc != &MultiRibbonCharacter::AdvanceFallOut;
     if (v2) {
-        BOOL v3 = mHandlerFunc != &UnkStruct_020c3294::ClearPosY;
+        BOOL v3 = mHandlerFunc != &MultiRibbonCharacter::ClearPosY;
         if (v3) {
             v1 = 1;
         }
@@ -845,6 +845,6 @@ BOOL UnkStruct_020c3294::IsCrossable() {
 static s32 data_ov129_unused_10[2] = {1, 1}; // no code reads it; the link drops it
 static s32 data_ov129_unused_11[2] = {1, 1}; // no code reads it; the link drops it
 
-Vector *UnkStruct_020c3294::GetVelocity() {
+Vector *MultiRibbonCharacter::GetVelocity() {
     return &mVelocity;
 }

@@ -39,7 +39,7 @@ public:
     BOOL Draw(BOOL a, u32 b, u32 c, u32 d, u32 e, BOOL f);
 
     /* 04 */ ModelRender mModel;
-    /* 94 */ UnkStruct_02018f28 mAnimation;
+    /* 94 */ AnimationHolderBase mAnimation;
     /* ac */ s32 mAnimationIndex;
     /* b0 */ u16 mFrameCount;
     /* b4 */ FrameCounter mFrameCounter;

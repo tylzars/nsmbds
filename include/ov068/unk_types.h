@@ -156,7 +156,7 @@ public:
     /* 3f4 */ ModelRenderAnimation mBilikyuNsbmdAndNsbca;
     /* 49c */ ModelRender mElecNsbmd;
     /* 52c */ AnimationHolder mElecNsbtp;
-    /* 558 */ UnkStruct_02018f28 mElecNsbta;
+    /* 558 */ AnimationHolderBase mElecNsbta;
     /* 570 */ u8 pad_570[8];
     /* 578 */ Unk02179434Fn mCurrentFunc;
     /* 580 */ ColliderParams mColliderParams;

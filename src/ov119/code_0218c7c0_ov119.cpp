@@ -84,7 +84,7 @@ BOOL PathWiggler::IsSegmentOutOfBounds(s32 segmentIndex) {
         v2.mOffsetX = mSegmentOffset[segmentIndex].x;
         v2.mOffsetY = mSegmentOffset[segmentIndex].y;
         if (IsBoundsOutsideEverySlotView(&mPos, &v2, mContainingRectId) != 0 ||
-            func_ov000_0209ae88(&mPos, &v2, mContainingRectId) != 0) {
+            IsBoundsOutsideRectById(&mPos, &v2, mContainingRectId) != 0) {
             return TRUE;
         }
     } else {
@@ -94,7 +94,7 @@ BOOL PathWiggler::IsSegmentOutOfBounds(s32 segmentIndex) {
         v2.mOffsetX = mSegmentOffset[0].x + 0x10000;
         v2.mOffsetY = mSegmentOffset[0].y + 0x18000;
         if (IsBoundsOutsideEverySlotView(&mPos, &v2, mContainingRectId) != 0 ||
-            func_ov000_0209ae88(&mPos, &v2, mContainingRectId) != 0) {
+            IsBoundsOutsideRectById(&mPos, &v2, mContainingRectId) != 0) {
             return TRUE;
         }
     }

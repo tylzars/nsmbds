@@ -55,7 +55,7 @@ _Z25GetNearestVerticalSignBitPvP6Vector kind:function(arm,size=0x48) addr:0x0209
 _Z27GetNearestHorizontalSignBitPvP6Vector kind:function(arm,size=0x48) addr:0x0209acd4
 _ZN14ReactiveObject13IsOutsideViewEv kind:function(arm,size=0x94) addr:0x0209ad1c
 _ZN14ReactiveObject23RequestEndIfOutOfBoundsEj kind:function(arm,size=0xd8) addr:0x0209adb0
-_Z19func_ov000_0209ae88P6VectorPK10BoundsRectj kind:function(arm,size=0x170) addr:0x0209ae88
+_Z23IsBoundsOutsideRectByIdP6VectorPK10BoundsRectj kind:function(arm,size=0x170) addr:0x0209ae88
 _Z25CreateEntryObjectsForSlotii kind:function(arm,size=0x48) addr:0x0209aff8
 _Z31CreateEntryObjectsFromRectTablei kind:function(arm,size=0x2e0) addr:0x0209b040
 _Z26CreateEntryObjectsByRectIdi kind:function(arm,size=0x368) addr:0x0209b320
@@ -63,8 +63,8 @@ _Z24CreateObjectForEachEntryi kind:function(arm,size=0xdc) addr:0x0209b688
 _Z19AdvanceEntryObjectsv kind:function(arm,size=0x84) addr:0x0209b764
 _Z29CreateEntryObjectsForSlotViewi kind:function(arm,size=0x2ac) addr:0x0209b7e8
 _Z19CreateEntriesAtEdgeP14EntryScanRangeii kind:function(arm,size=0x348) addr:0x0209ba94
-_Z17IsEntryInSlotViewP12Unk0209b040AP12Unk0209b040Bi kind:function(arm,size=0x134) addr:0x0209bddc
-_Z21CreateObjectFromEntryP12Unk0209b040AP12Unk0209b040BPhPthi kind:function(arm,size=0x268) addr:0x0209bf10
+_Z17IsEntryInSlotViewP11ObjectEntryP12Unk0209b040Bi kind:function(arm,size=0x134) addr:0x0209bddc
+_Z21CreateObjectFromEntryP11ObjectEntryP12Unk0209b040BPhPthi kind:function(arm,size=0x268) addr:0x0209bf10
 _Z18CreateObjectByKindjjP6Vector kind:function(arm,size=0x110) addr:0x0209c178
 _Z33DecrementEntryTimersAndClearFlagsv kind:function(arm,size=0x70) addr:0x0209c288
 _Z34ResetPrevViewAndCreateEntryObjectsi kind:function(arm,size=0x58) addr:0x0209c2f8
@@ -790,7 +790,7 @@ gSignByDirection kind:data(any) addr:0x020c4ec4
 gFacingAngleY kind:data(any) addr:0x020c4ec8
 data_ov000_020c4ecc kind:data(any) addr:0x020c4ecc
 data_ov000_020c4ed0 kind:data(any) addr:0x020c4ed0
-data_ov000_020c4ed4 kind:data(any) addr:0x020c4ed4
+gSideVelocityX kind:data(any) addr:0x020c4ed4
 data_ov000_020c4ed8 kind:data(any) addr:0x020c4ed8
 data_ov000_020c4ee0 kind:data(any) addr:0x020c4ee0
 _ZTV14ReactiveObject kind:data(any) addr:0x020c4efc
@@ -1243,7 +1243,7 @@ data_ov000_020ca29c kind:bss(size=0x1) addr:0x020ca29c
 data_ov000_020ca2a0 kind:bss(size=0x1) addr:0x020ca2a0
 gCreationFlagHandles kind:bss(size=0x2) addr:0x020ca2a4
 data_ov000_020ca2a8 kind:bss(size=0x2) addr:0x020ca2a8
-data_ov000_020ca2ac kind:bss addr:0x020ca2ac
+gLastEntryFlagsPointer kind:bss addr:0x020ca2ac
 data_ov000_020ca2b0 kind:bss addr:0x020ca2b0
 data_ov000_020ca2b4 kind:bss addr:0x020ca2b4
 data_ov000_020ca2b8 kind:bss addr:0x020ca2b8
@@ -1343,7 +1343,7 @@ data_ov000_020cac70 kind:bss(size=0x1) addr:0x020cac70
 data_ov000_020cac74 kind:bss(size=0x1) addr:0x020cac74
 data_ov000_020cac78 kind:bss(size=0x1) addr:0x020cac78
 data_ov000_020cac7c kind:bss(size=0x1) addr:0x020cac7c
-data_ov000_020cac80 kind:bss(size=0x1) addr:0x020cac80
+gViewScrollMode kind:bss(size=0x1) addr:0x020cac80
 gTileMapViewVisible kind:bss(size=0x1) addr:0x020cac84
 data_ov000_020cac88 kind:bss(size=0x1) addr:0x020cac88
 data_ov000_020cac8c kind:bss(size=0x1) addr:0x020cac8c
@@ -1358,7 +1358,7 @@ data_ov000_020cacac kind:bss(size=0x2) addr:0x020cacac
 data_ov000_020cacb0 kind:bss(size=0x2) addr:0x020cacb0
 data_ov000_020cacb4 kind:bss(size=0x2) addr:0x020cacb4
 gRegionTransitionRecordNumber kind:bss(size=0x2) addr:0x020cacb8
-data_ov000_020cacbc kind:bss(size=0x2) addr:0x020cacbc
+gFileAndHandlerTableIndex kind:bss(size=0x2) addr:0x020cacbc
 data_ov000_020cacc0 kind:bss(size=0x2) addr:0x020cacc0
 gRegionEntryPassCount kind:bss(size=0x2) addr:0x020cacc4
 data_ov000_020cacc8 kind:bss(size=0x2) addr:0x020cacc8
@@ -1400,7 +1400,7 @@ data_ov000_020cad54 kind:bss addr:0x020cad54
 data_ov000_020cad58 kind:bss addr:0x020cad58
 data_ov000_020cad5c kind:bss addr:0x020cad5c
 gBottomBoundOverrides kind:bss addr:0x020cad64
-data_ov000_020cad6c kind:bss addr:0x020cad6c
+gLeftScrollBounds kind:bss addr:0x020cad6c
 data_ov000_020cad74 kind:bss addr:0x020cad74
 data_ov000_020cad7c kind:bss addr:0x020cad7c
 data_ov000_020cad84 kind:bss addr:0x020cad84
@@ -1432,7 +1432,7 @@ gSlotRectLeftRightFixed kind:bss addr:0x020cae60
 data_ov000_020cae70 kind:bss addr:0x020cae70
 data_ov000_020cae80 kind:bss addr:0x020cae80
 data_ov000_020cae98 kind:bss addr:0x020cae98
-data_ov000_020caeb8 kind:bss addr:0x020caeb8
+gSlotViewCenterPos kind:bss addr:0x020caeb8
 gSlotViewVelocity kind:bss addr:0x020caed8
 data_ov000_020caef8 kind:bss addr:0x020caef8
 gHorizontalScrolls kind:bss addr:0x020caf18
@@ -1485,7 +1485,7 @@ data_ov000_020cc0f0 kind:bss addr:0x020cc0f0
 @3978 kind:bss addr:0x020cc11c local
 @3980 kind:bss addr:0x020cc128 local
 v1$4837 kind:bss addr:0x020cc134 local
-data_ov000_020cc14c kind:bss addr:0x020cc14c
+gBoxScales kind:bss addr:0x020cc14c
 data_ov000_020cc164 kind:bss addr:0x020cc164
 v1$4278 kind:bss addr:0x020cc194 local
 v1$4103 kind:bss addr:0x020cc1d4 local

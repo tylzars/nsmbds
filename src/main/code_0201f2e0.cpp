@@ -249,7 +249,7 @@ void func_0201f624(s32 a, s32 b) {
     u8 *r;
     u32 u;
     u32 n;
-    Unk0209b040A *p;
+    ObjectEntry *p;
     u8 *q;
     s32 c;
     Unk0201f518 *d;
@@ -260,7 +260,7 @@ void func_0201f624(s32 a, s32 b) {
     s32 left;
     u32 m;
     s32 pos;
-    Unk0209b040A *sortP;
+    ObjectEntry *sortP;
     u8 *sortQ;
     u32 pass;
     u16 save00;
@@ -270,7 +270,7 @@ void func_0201f624(s32 a, s32 b) {
     u8 saveQ;
     u32 save08;
     s32 bucket;
-    Unk0209b040A *o;
+    ObjectEntry *o;
     u32 s;
     u32 size;
     u32 total;
@@ -302,7 +302,7 @@ void func_0201f624(s32 a, s32 b) {
         data_0208b2a0[i] = 0;
     }
     n = gTableRecordCounts[6];
-    p = (Unk0209b040A *) gCourseTables[6];
+    p = (ObjectEntry *) gCourseTables[6];
     Vector v;
     v.z = 0;
     if (n != 0) {
@@ -382,7 +382,7 @@ void func_0201f624(s32 a, s32 b) {
         for (pass = 0; pass < m; pass++) {
             left = m - pass;
             sortQ = r;
-            sortP = (Unk0209b040A *) gCourseTables[6];
+            sortP = (ObjectEntry *) gCourseTables[6];
             for (pos = 0; pos < left; pos++, sortP++, sortQ++) {
                 if (*(const u8 *) sortQ > *(sortQ + 1)) {
                     save00 = sortP[0].mUnk_00;
@@ -406,7 +406,7 @@ void func_0201f624(s32 a, s32 b) {
                 }
             }
         }
-        o = (Unk0209b040A *) gCourseTables[6];
+        o = (ObjectEntry *) gCourseTables[6];
         s = 0;
         for (bucket = 0; bucket < 32; bucket++) {
             data_0208b1a0[bucket] = o;
@@ -514,7 +514,7 @@ BOOL SplitFlatItemIndex(s32 flatIndex, s32 *group, s32 *subgroup, s32 *item) {
 
 void func_0201f3a4(void) {
     u8 f[0x146];
-    Unk0209b040A *p;
+    ObjectEntry *p;
     s32 n;
     s32 k;
     s32 i;
@@ -525,7 +525,7 @@ void func_0201f3a4(void) {
     }
 
     n = gTableRecordCounts[6];
-    p = (Unk0209b040A *) gCourseTables[6];
+    p = (ObjectEntry *) gCourseTables[6];
     b = n;
     for (i = 0; i < b; i++) {
         f[p->mUnk_00] = 1;

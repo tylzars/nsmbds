@@ -19,7 +19,7 @@ typedef struct Unk02056c7cA {
 } Unk02056c7cA;
 
 extern s32 (*data_0208533c)(void);
-extern Unk02056c7cA data_02085364[5];
+extern Unk02056c7cA gFrmTexVramRanges[5];
 extern s32 (*data_02085344)(void);
 
 typedef struct Unk02057030A {

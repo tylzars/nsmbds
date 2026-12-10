@@ -45,8 +45,8 @@ s32 RegionPartMarker::TryInitOnCreate() {
         partBounds.mUnk_08 = v5;
         gTileMapView->AddRegionPartEntry(&partBounds, mContainingRectId, parameter & 0xf);
     }
-    if (data_ov000_020ca2ac != 0) {
-        *data_ov000_020ca2ac |= 1;
+    if (gLastEntryFlagsPointer != 0) {
+        *gLastEntryFlagsPointer |= 1;
     }
     return 0;
 }

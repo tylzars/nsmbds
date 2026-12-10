@@ -11,7 +11,7 @@
 #include "main/code_02021108.h"
 #include "fixed12.h"
 
-struct Unk0209b040A;
+struct ObjectEntry;
 struct Unk0209b040B;
 class ScreenTransitionHolder;
 
@@ -61,7 +61,7 @@ void AddScoreAboveSlotPlayer(s32 scoreIndex, s32 slot);
 void AddScoreAtPositionUnlessTwoSlots(Vector *position, u32 b, s32 slot);
 u8 GetNearestVerticalSignBit(void *a, Vector *b);
 u8 GetNearestHorizontalSignBit(void *a, Vector *b);
-BOOL func_ov000_0209ae88(Vector *a, const BoundsRect *b, u32 c);
+BOOL IsBoundsOutsideRectById(Vector *a, const BoundsRect *b, u32 c);
 
 class Process;
 class SlotPlayer;
@@ -442,8 +442,8 @@ void InitFogAndClearTables(void);
 void ResetPrevViewAndCreateEntryObjects(s32 slot);
 void DecrementEntryTimersAndClearFlags(void);
 Unk0209bf10B *CreateObjectByKind(u32 a, u32 b, Vector *c);
-Unk0209bf10B *CreateObjectFromEntry(Unk0209b040A *a, Unk0209b040B *b, u8 *c, u16 *d, u8 e, s32 f);
-BOOL IsEntryInSlotView(Unk0209b040A *a, Unk0209b040B *b, s32 c);
+Unk0209bf10B *CreateObjectFromEntry(ObjectEntry *a, Unk0209b040B *b, u8 *c, u16 *d, u8 e, s32 f);
+BOOL IsEntryInSlotView(ObjectEntry *a, Unk0209b040B *b, s32 c);
 void CreateEntriesAtEdge(EntryScanRange *a, s32 b, s32 c);
 void CreateEntryObjectsForSlotView(s32 a);
 void AdvanceEntryObjects(void);
@@ -547,7 +547,7 @@ extern s16 data_ov000_020c4ecc[2];
 extern u8 data_ov000_020c4ec0[4];
 extern s16 data_ov000_020c4ed0[2];
 extern s8 gSignByDirection[4];
-extern s16 data_ov000_020c4ed4[2];
+extern s16 gSideVelocityX[2];
 extern s16 gFacingAngleY[2];
 extern s32 data_ov000_020c4ed8[2];
 extern u16 data_ov000_020c4ee0[14];
@@ -567,7 +567,7 @@ extern s32 data_ov000_020ca2b4;
 extern u32 data_ov000_020ca2b8;
 extern u32 data_ov000_020ca2bc;
 extern s32 data_ov000_020ca2b0;
-extern u8 *data_ov000_020ca2ac;
+extern u8 *gLastEntryFlagsPointer;
 extern u32 data_ov000_020ca2c0;
 extern s32 gPrevEntryViewLeft[2];
 extern s32 gPrevEntryEdgeX[2];

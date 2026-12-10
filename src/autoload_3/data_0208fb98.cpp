@@ -19,7 +19,7 @@ s32 gCaptureOutputEffect;
 s32 data_0208fbc4;
 s32 data_0208fbc0;
 s32 data_0208fbbc;
-NNSSndHeap *data_0208fbb8;
+NNSSndHeap *gSndHeap;
 s32 data_0208fbb4;
 NNSSndArc *gCurrentSoundArchive;
 s32 data_0208fbac;

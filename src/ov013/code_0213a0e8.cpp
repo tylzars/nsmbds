@@ -219,7 +219,7 @@ BOOL TileClearSwitch::AdvanceClearTilesAndCameraByStep(s32 handlerArg) {
                         firstFocusPos.y = firstFocusPos.y + 0x30000;
                         data_ov000_020cad14 = firstFocusPos.x;
                         data_ov000_020cacf8 = -firstFocusPos.y;
-                        data_ov000_020cac80 = 2;
+                        gViewScrollMode = 2;
                         StartZoomChange(0xc00, 240, 0, 0);
                     } else {
                         StartZoomChange(0xc00, 30, 0, 0);
@@ -265,7 +265,7 @@ BOOL TileClearSwitch::AdvanceClearTilesAndCameraByStep(s32 handlerArg) {
                         secondFocusPos.y = secondFocusPos.y + 0x20000;
                         data_ov000_020cad14 = secondFocusPos.x;
                         data_ov000_020cacf8 = -secondFocusPos.y;
-                        data_ov000_020cac80 = 2;
+                        gViewScrollMode = 2;
                         StartZoomChange(0x1000, 40, 0, 0);
                         data_ov000_020ca8d0 = data_ov000_020ca8d0 | 0x8000;
                         mStepTimer = 60;
@@ -344,7 +344,7 @@ BOOL TileClearSwitch::AdvanceClearTilesAndCameraByStep(s32 handlerArg) {
                 if (mCameraGoalX == gViewLeft[0]) {
                     gTileMapView->StoreScrollLimit((s16) (mCameraGoalX >> 12), 1);
                     gTileMapView->StoreScrollLimit((s16) ((mCameraGoalX >> 12) + 0x100), 0);
-                    data_ov000_020cac80 = 1;
+                    gViewScrollMode = 1;
                     StartZoomChange(0xc00, 20, 0, 0);
                     mStep = 10;
                     mStepTimer = 300;

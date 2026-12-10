@@ -45,7 +45,7 @@ static inline BOOL func_ov130_02128fb8_inline_b(void) {
 }
 
 static inline BOOL func_ov130_02128fb8_inline_c(void) {
-    return data_02088800 == 2;
+    return gConnectionLevel == 2;
 }
 
 static inline BOOL func_ov130_02128b88_inline(s32 a) {

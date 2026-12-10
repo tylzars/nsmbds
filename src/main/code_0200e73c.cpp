@@ -27,7 +27,7 @@ void ResetConnectionStateAndParentId(void) {
 
     gConnectionState = 0;
     gConnectionStep = 0;
-    data_02088800 = 0;
+    gConnectionLevel = 0;
     gIsMultiBootOrFakeScan = 0;
     gPresentParticipantCount = 1;
     data_0208880c = 0;
@@ -96,7 +96,7 @@ u32 TryEntryToParent(u32 a) {
 
 void func_0200f170(void) {
     gOwnParticipantIndex = func_02046c28();
-    data_02088800 = 1;
+    gConnectionLevel = 1;
     data_020887f4 = 1;
     StartConnectionState(5);
 }
@@ -245,7 +245,7 @@ void SetStageAndStartConnectionState(u32 stage) {
     gCurrentStage = stage;
     if (stage == 2) {
         data_020887f4 = 0;
-        data_02088800 = 1;
+        gConnectionLevel = 1;
     }
     StartConnectionState(7);
 }

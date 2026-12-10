@@ -10,7 +10,7 @@
 struct ReferenceCountedFile;
 
 class MultiCharacter;
-typedef void (MultiCharacter::*Unk020bf710Fn)();
+typedef void (MultiCharacter::*MultiCharacterFn)();
 
 class MultiCharacter : public ContactTarget {
 public:
@@ -58,7 +58,7 @@ public:
     /* 47 */ u8 mIsVisible;
     /* 48 */ s16 mScreenPosX;
     /* 4a */ s16 mScreenPosY;
-    /* 4c */ Unk020bf710Fn mHandlerFunc;
+    /* 4c */ MultiCharacterFn mHandlerFunc;
     /* 54 */ ReferenceCountedFile *mModelFile;
     /* 58 */ s32 mPlayerIndex;
     /* 5c */ s32 mAnimationIndex;

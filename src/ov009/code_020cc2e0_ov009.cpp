@@ -3301,7 +3301,7 @@ void TitleSequence::StartHanaAnimationOnPass(WorldObject *passingObject) {
 }
 
 void TitleLogo::LoadMenuTitleLogoUBncl() {
-    data_0208588c[0] = (Unk02003bf8E *) AcquireHeapFileInActiveSlots(FILE_UISTUDIO_UI_O_MENU_TITLE_LOGO_U_BNCL, 0);
+    gLayoutFiles[0] = (Unk02003bf8E *) AcquireHeapFileInActiveSlots(FILE_UISTUDIO_UI_O_MENU_TITLE_LOGO_U_BNCL, 0);
 }
 
 void TitleLogo::ResetParts() {

@@ -269,7 +269,7 @@ BOOL Projectile::AdvanceSlotKind(s32 a) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (mCurrentFuncStep != -1) {
         if (IsBoundsOutsideEverySlotView(&mPos, &gProjectileBoundsRect, mPosRectId) != 0 ||
-            func_ov000_0209ae88(&mPos, &gProjectileBoundsRect, mPosRectId) != 0) {
+            IsBoundsOutsideRectById(&mPos, &gProjectileBoundsRect, mPosRectId) != 0) {
             RemoveFromPool();
             return 1;
         }
@@ -484,7 +484,7 @@ BOOL Projectile::AdvanceDiagonal(s32 a) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (mCurrentFuncStep != -1) {
         if (IsBoundsOutsideEverySlotView(&mPos, &gProjectileBoundsRect, mPosRectId) != 0 ||
-            func_ov000_0209ae88(&mPos, &gProjectileBoundsRect, mPosRectId) != 0) {
+            IsBoundsOutsideRectById(&mPos, &gProjectileBoundsRect, mPosRectId) != 0) {
             RemoveFromPool();
             return 1;
         }
@@ -547,7 +547,7 @@ BOOL Projectile::AdvanceKindThree(s32 a) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (mCurrentFuncStep != -1) {
         if (IsBoundsOutsideEverySlotView(&mPos, &gProjectileBoundsRect, mPosRectId) != 0 ||
-            func_ov000_0209ae88(&mPos, &gProjectileBoundsRect, mPosRectId) != 0) {
+            IsBoundsOutsideRectById(&mPos, &gProjectileBoundsRect, mPosRectId) != 0) {
             RemoveFromPool();
             return 1;
         }

@@ -3,7 +3,7 @@
 #include "ov127/code_020986e0_ov127.h"
 #include "ov129/unk_types.h"
 
-void UnkStruct_020bc97c::InitForPlayerWithAmount(s32 a, s32 b) {
+void PlayerCounter::InitForPlayerWithAmount(s32 a, s32 b) {
     gPlayerCounters[b] = this;
     mPlayerIndex = b;
     mAmount = a;
@@ -14,7 +14,7 @@ void UnkStruct_020bc97c::InitForPlayerWithAmount(s32 a, s32 b) {
     mIsTallyShown = 1;
 }
 
-void UnkStruct_020bc97c::ResetCounterState() {
+void PlayerCounter::ResetCounterState() {
     mTally = 0;
     mRaiseLimit = 5;
     mHasGivenUp = 0;
@@ -25,7 +25,7 @@ void UnkStruct_020bc97c::ResetCounterState() {
     mCanGiveUp = 0;
 }
 
-void UnkStruct_020bc97c::AdvanceTouchInput() {
+void PlayerCounter::AdvanceTouchInput() {
     if (mIsTouchEnabled == 0) {
         return;
     }

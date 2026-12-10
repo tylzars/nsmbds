@@ -177,7 +177,7 @@ BOOL WYougan::AdvanceStartTimerThenStartDrop() {
 }
 
 const ColliderParams data_ov054_0216c278 = {0, 0,    0x6000, 0x6000, 9,
-                                            0, 0x93, 0,      0x8000, (Unk020a4820Fn) func_ov054_021634f4};
+                                            0, 0x93, 0,      0x8000, (ColliderContactFn) func_ov054_021634f4};
 
 void WYougan::SetupSlotAtOffset(s32 slotIndex) {
     SlotPlayer *v1 = GetObjectBySlot(mViewSlot);

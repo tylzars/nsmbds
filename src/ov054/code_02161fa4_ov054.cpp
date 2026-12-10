@@ -137,8 +137,8 @@ s32 CheckpointFlag::TryInitOnCreate() {
     }
     mPathProgressTracker.InitForOwner(this);
     if (data_02085a1c != 0 || IsRememberedCourseCurrent() != 0) {
-        if (data_ov000_020ca2ac != 0) {
-            *data_ov000_020ca2ac |= 1;
+        if (gLastEntryFlagsPointer != 0) {
+            *gLastEntryFlagsPointer |= 1;
         }
         mPathProgressTracker.RefreshProgressFromPosition();
         return 0;

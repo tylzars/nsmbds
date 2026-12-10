@@ -413,9 +413,9 @@ void UpdateSlotPositionsAndZoom(Vector &pos, u32 b, u8 rectId) {
                 gFollowX[i] = newX;
                 position.x = gFollowX[i];
             }
-            data_ov000_020caeb8[i].x = position.x;
-            data_ov000_020caeb8[i].y = position.y;
-            data_ov000_020caeb8[i].z = position.z;
+            gSlotViewCenterPos[i].x = position.x;
+            gSlotViewCenterPos[i].y = position.y;
+            gSlotViewCenterPos[i].z = position.z;
             gSlotViewVelocity[i].x = 0;
             gSlotViewVelocity[i].y = 0;
             gSlotViewVelocity[i].z = 0;

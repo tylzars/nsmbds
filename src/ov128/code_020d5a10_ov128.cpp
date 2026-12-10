@@ -974,8 +974,8 @@ void FindScene::DrawPenaltyPopups() {
                 drawY = 184;
             }
             DrawMatrixEntryOnLowerAsIs(gOamSourceEntries[11], drawX - 16, drawY, leftMatrix);
-            DrawMatrixEntryOnLowerAsIs(data_ov128_02103088[41], drawX, drawY, middleMatrix);
-            DrawMatrixEntryOnLowerAsIs(data_ov128_02103088[40], drawX + 16, drawY, rightMatrix);
+            DrawMatrixEntryOnLowerAsIs(gDigitGlyphEntryLists[41], drawX, drawY, middleMatrix);
+            DrawMatrixEntryOnLowerAsIs(gDigitGlyphEntryLists[40], drawX + 16, drawY, rightMatrix);
         }
     }
 }
@@ -1336,7 +1336,7 @@ void FindScene::DrawCorrectPopup() {
         drawY = 184;
     }
     DrawMatrixEntryOnLowerAsIs(gOamSourceEntries[10], drawX - 8, drawY, NULL);
-    DrawMatrixEntryOnLowerAsIs(data_ov128_02103088[25], drawX + 8, drawY, NULL);
+    DrawMatrixEntryOnLowerAsIs(gDigitGlyphEntryLists[25], drawX + 8, drawY, NULL);
 }
 
 void FindScene::StartCircleWindow() {

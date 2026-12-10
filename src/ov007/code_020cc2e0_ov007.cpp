@@ -51,7 +51,7 @@ s32 UnkStruct_020cc5d8::TryInitOnCreate() {
     mSelectedIndex = 0;
     for (s32 i = 0; i < 6; i++) {
         s32 j;
-        u16 a = ((u16 *) data_020876b0)[gChoiceTargetIndices[i]];
+        u16 a = ((u16 *) gSlotActionMasks)[gChoiceTargetIndices[i]];
         for (j = 0; j < 6; j++) {
             if (a == gChoiceValues[j]) {
                 break;
@@ -81,7 +81,7 @@ s32 UnkStruct_020cc5d8::AdvanceOnExecute() {
     }
     if ((u16) (data_02087650[data_02087634].mDownBits & 0xc) == 0xc) {
         for (s32 i = 0; i < 6; i++) {
-            ((u16 *) data_020876b0)[gChoiceTargetIndices[i]] = gChoiceValues[mChoiceIndices[i]];
+            ((u16 *) gSlotActionMasks)[gChoiceTargetIndices[i]] = gChoiceValues[mChoiceIndices[i]];
         }
         RequestObjectAndFadeOut(2, 0);
     }

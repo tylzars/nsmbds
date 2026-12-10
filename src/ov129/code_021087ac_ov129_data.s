@@ -10,11 +10,11 @@
     .extern _ZN12TeamRoulette19AdvanceSlideAndTickEv
     .extern _ZN12TeamRoulette27AdvanceHoldThenStartPlayersEv
     .extern _ZN12TeamRoulette29AdvanceTickThenEnterHoldStateEv
-    .extern _ZN18UnkStruct_021087ac10NopHandlerEv
-    .extern _ZN18UnkStruct_021087ac26AdvanceSecondsThenEnterEndEv
-    .extern _ZN18UnkStruct_021087ac29AdvanceCountdownThenEnterMainEv
-    .extern _ZN18UnkStruct_021087ac30AdvanceEndTimerThenEnterResultEv
-    .extern _ZN18UnkStruct_021087ac33AdvanceRouletteThenEnterCountdownEv
+    .extern _ZN17MultiMissileScene10NopHandlerEv
+    .extern _ZN17MultiMissileScene26AdvanceSecondsThenEnterEndEv
+    .extern _ZN17MultiMissileScene29AdvanceCountdownThenEnterMainEv
+    .extern _ZN17MultiMissileScene30AdvanceEndTimerThenEnterResultEv
+    .extern _ZN17MultiMissileScene33AdvanceRouletteThenEnterCountdownEv
     .extern _ZN6Supply10NopHandlerEv
     .extern _ZN6Supply19func_ov129_02109bf4Ev
     .extern _ZN6Supply30AdvanceScaleDownThenEnterReadyEv
@@ -35,8 +35,8 @@ data_ov129_0211b5ac:
     .word 0x28
     .global gAdvanceRouletteFunc
 gAdvanceRouletteFunc:
-    // pointer to member function AdvanceRouletteThenEnterCountdown of UnkStruct_021087ac
-    .word _ZN18UnkStruct_021087ac33AdvanceRouletteThenEnterCountdownEv
+    // pointer to member function AdvanceRouletteThenEnterCountdown of MultiMissileScene
+    .word _ZN17MultiMissileScene33AdvanceRouletteThenEnterCountdownEv
     .word 0x0
     .global gAdvanceTouchNearInMissileFunc
 gAdvanceTouchNearInMissileFunc:
@@ -70,8 +70,8 @@ gAdvanceTouchNearInPushFunc:
     .word 0x0
     .global gNopHandlerAfterResultFunc
 gNopHandlerAfterResultFunc:
-    // pointer to member function NopHandler of UnkStruct_021087ac
-    .word _ZN18UnkStruct_021087ac10NopHandlerEv
+    // pointer to member function NopHandler of MultiMissileScene
+    .word _ZN17MultiMissileScene10NopHandlerEv
     .word 0x0
     .global gAdvanceRotationToFrontFunc
 gAdvanceRotationToFrontFunc:
@@ -80,13 +80,13 @@ gAdvanceRotationToFrontFunc:
     .word 0x0
     .global gAdvanceSecondsThenEnterEndFunc
 gAdvanceSecondsThenEnterEndFunc:
-    // pointer to member function AdvanceSecondsThenEnterEnd of UnkStruct_021087ac
-    .word _ZN18UnkStruct_021087ac26AdvanceSecondsThenEnterEndEv
+    // pointer to member function AdvanceSecondsThenEnterEnd of MultiMissileScene
+    .word _ZN17MultiMissileScene26AdvanceSecondsThenEnterEndEv
     .word 0x0
     .global gAdvanceEndTimerThenEnterResultFunc
 gAdvanceEndTimerThenEnterResultFunc:
-    // pointer to member function AdvanceEndTimerThenEnterResult of UnkStruct_021087ac
-    .word _ZN18UnkStruct_021087ac30AdvanceEndTimerThenEnterResultEv
+    // pointer to member function AdvanceEndTimerThenEnterResult of MultiMissileScene
+    .word _ZN17MultiMissileScene30AdvanceEndTimerThenEnterResultEv
     .word 0x0
     .global gAdvanceHoldThenStartPlayersFunc
 gAdvanceHoldThenStartPlayersFunc:
@@ -165,8 +165,8 @@ gNopHandlerInStandFunc:
     .word 0x0
     .global gAdvanceCountdownThenEnterMainFunc
 gAdvanceCountdownThenEnterMainFunc:
-    // pointer to member function AdvanceCountdownThenEnterMain of UnkStruct_021087ac
-    .word _ZN18UnkStruct_021087ac29AdvanceCountdownThenEnterMainEv
+    // pointer to member function AdvanceCountdownThenEnterMain of MultiMissileScene
+    .word _ZN17MultiMissileScene29AdvanceCountdownThenEnterMainEv
     .word 0x0
     .global gAdvanceSlideAndTickInDrawFunc
 gAdvanceSlideAndTickInDrawFunc:

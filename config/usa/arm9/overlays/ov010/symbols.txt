@@ -846,21 +846,21 @@ _Z19GetCurveWeightFirsti kind:function(arm,size=0x1c) addr:0x020f47e4
 _Z27WriteCurveFromControlPointsP11PlaneVectorS0_S0_ii kind:function(arm,size=0x94) addr:0x020f4800
 _Z16WriteCurvePointsR11PlaneVectorPS_S1_S1_ii kind:function(arm,size=0xf0) addr:0x020f4894
 _Z25ComputeAngleFromSineRatioii kind:function(arm,size=0x7c) addr:0x020f4984
-_ZN18UnkStruct_021270c8D1Ev kind:function(arm,size=0x78) addr:0x020f4a00 weak
-_ZN18UnkStruct_021270c8D0Ev kind:function(arm,size=0x80) addr:0x020f4a78 weak
-_ZN18UnkStruct_021270c817RequestEndOnEventEP14ReactiveObject kind:function(arm,size=0x24) addr:0x020f4af8
-_ZN18UnkStruct_021270c87ReleaseEv kind:function(arm,size=0x20) addr:0x020f4b1c
-_ZN18UnkStruct_021270c815TryInitOnCreateEv kind:function(arm,size=0x5f8) addr:0x020f4b3c
-_ZN18UnkStruct_021270c810DrawObjectEv kind:function(arm,size=0x78) addr:0x020f5134
-_ZN18UnkStruct_021270c818AdvanceNormalStateEv kind:function(arm,size=0x44) addr:0x020f51ac
-_ZN18UnkStruct_021270c821AdvanceMoveAndShortenEi kind:function(arm,size=0x29c) addr:0x020f51f0
-_ZN18UnkStruct_021270c830AdvanceEndTimerAlternateOffsetEi kind:function(arm,size=0xe8) addr:0x020f548c
-_ZN18UnkStruct_021270c826AdvanceRotateAndAccelerateEi kind:function(arm,size=0x1c4) addr:0x020f5574
-_ZN18UnkStruct_021270c814SetCurrentFuncEMS_FiiEi kind:function(arm,size=0xf8) addr:0x020f5738
+_ZN16TiledPartQuadBarD1Ev kind:function(arm,size=0x78) addr:0x020f4a00 weak
+_ZN16TiledPartQuadBarD0Ev kind:function(arm,size=0x80) addr:0x020f4a78 weak
+_ZN16TiledPartQuadBar17RequestEndOnEventEP14ReactiveObject kind:function(arm,size=0x24) addr:0x020f4af8
+_ZN16TiledPartQuadBar7ReleaseEv kind:function(arm,size=0x20) addr:0x020f4b1c
+_ZN16TiledPartQuadBar15TryInitOnCreateEv kind:function(arm,size=0x5f8) addr:0x020f4b3c
+_ZN16TiledPartQuadBar10DrawObjectEv kind:function(arm,size=0x78) addr:0x020f5134
+_ZN16TiledPartQuadBar18AdvanceNormalStateEv kind:function(arm,size=0x44) addr:0x020f51ac
+_ZN16TiledPartQuadBar21AdvanceMoveAndShortenEi kind:function(arm,size=0x29c) addr:0x020f51f0
+_ZN16TiledPartQuadBar30AdvanceEndTimerAlternateOffsetEi kind:function(arm,size=0xe8) addr:0x020f548c
+_ZN16TiledPartQuadBar26AdvanceRotateAndAccelerateEi kind:function(arm,size=0x1c4) addr:0x020f5574
+_ZN16TiledPartQuadBar14SetCurrentFuncEMS_FiiEi kind:function(arm,size=0xf8) addr:0x020f5738
 _Z19func_ov010_020f5830v kind:function(arm,size=0x4) addr:0x020f5830
 _Z19func_ov010_020f5834v kind:function(arm,size=0x4) addr:0x020f5834
 _Z28NopPartQuadBarBoundsCallbackv kind:function(arm,size=0x4) addr:0x020f5838
-_ZN18UnkStruct_021270c830TryCreateModelsOrLocateTextureEv kind:function(arm,size=0x10) addr:0x020f583c
+_ZN16TiledPartQuadBar30TryCreateModelsOrLocateTextureEv kind:function(arm,size=0x10) addr:0x020f583c
 _Z19func_ov010_020f584cv kind:function(arm,size=0x4c) addr:0x020f584c
 _ZN11HiddenBlockD1Ev kind:function(arm,size=0x5c) addr:0x020f5898 weak
 _ZN11HiddenBlockD0Ev kind:function(arm,size=0x64) addr:0x020f58f4 weak
@@ -1594,20 +1594,20 @@ _ZN10SlotPlayer20StartSecondAnimationEi kind:function(arm,size=0x64) addr:0x0212
 _ZN10SlotPlayer32RefreshExtraModelKindByAnimationEv kind:function(arm,size=0x120) addr:0x02120a98
 _ZN10SlotPlayer8StartAnmEiiiit kind:function(arm,size=0x25c) addr:0x02120bb8
 _Z16CreateSlotPlayerv kind:function(arm,size=0x2c) addr:0x02120e14
-_ZN18UnkStruct_021291d030AdvanceTimerBlinkAndRequestEndEi kind:function(arm,size=0x78) addr:0x02120e40
-_ZN18UnkStruct_021291d028AdvanceGrowPartQuadBarLengthEi kind:function(arm,size=0xac) addr:0x02120eb8
-_ZN18UnkStruct_021291d026AdvanceToBlinkOnSlotSignalEi kind:function(arm,size=0x60) addr:0x02120f64
-_ZN18UnkStruct_021291d027AdvanceCurrentFuncOrDefaultEi kind:function(arm,size=0x60) addr:0x02120fc4
-_ZN18UnkStruct_021291d014SetCurrentFuncEMS_FiiEi kind:function(arm,size=0xe4) addr:0x02121024
-_ZN18UnkStruct_021291d016AdvanceOnExecuteEv kind:function(arm,size=0x28) addr:0x02121108
-_ZN18UnkStruct_021291d010DrawObjectEv kind:function(arm,size=0xb0) addr:0x02121130
-_ZN18UnkStruct_021291d015TryInitOnCreateEv kind:function(arm,size=0xd8) addr:0x021211e0
-_ZN18UnkStruct_021291d030TryCreateModelsOrLocateTextureEv kind:function(arm,size=0x10) addr:0x021212b8
-_ZN18UnkStruct_021291d0D0Ev kind:function(arm,size=0x34) addr:0x021212c8
-_ZN18UnkStruct_021291d0D1Ev kind:function(arm,size=0x2c) addr:0x021212fc
-_ZN18UnkStruct_021291d0C1Ev kind:function(arm,size=0x60) addr:0x02121328
+_ZN18GrowingPartQuadBar30AdvanceTimerBlinkAndRequestEndEi kind:function(arm,size=0x78) addr:0x02120e40
+_ZN18GrowingPartQuadBar28AdvanceGrowPartQuadBarLengthEi kind:function(arm,size=0xac) addr:0x02120eb8
+_ZN18GrowingPartQuadBar26AdvanceToBlinkOnSlotSignalEi kind:function(arm,size=0x60) addr:0x02120f64
+_ZN18GrowingPartQuadBar27AdvanceCurrentFuncOrDefaultEi kind:function(arm,size=0x60) addr:0x02120fc4
+_ZN18GrowingPartQuadBar14SetCurrentFuncEMS_FiiEi kind:function(arm,size=0xe4) addr:0x02121024
+_ZN18GrowingPartQuadBar16AdvanceOnExecuteEv kind:function(arm,size=0x28) addr:0x02121108
+_ZN18GrowingPartQuadBar10DrawObjectEv kind:function(arm,size=0xb0) addr:0x02121130
+_ZN18GrowingPartQuadBar15TryInitOnCreateEv kind:function(arm,size=0xd8) addr:0x021211e0
+_ZN18GrowingPartQuadBar30TryCreateModelsOrLocateTextureEv kind:function(arm,size=0x10) addr:0x021212b8
+_ZN18GrowingPartQuadBarD0Ev kind:function(arm,size=0x34) addr:0x021212c8
+_ZN18GrowingPartQuadBarD1Ev kind:function(arm,size=0x2c) addr:0x021212fc
+_ZN18GrowingPartQuadBarC1Ev kind:function(arm,size=0x60) addr:0x02121328
 _Z27LoadPartQuadBarFilesWrapperv kind:function(arm,size=0x18) addr:0x02121388
-_Z19FlagSameSlotContactP18UnkStruct_021291d0P14ReactiveObject kind:function(arm,size=0x40) addr:0x021213a0
+_Z19FlagSameSlotContactP18GrowingPartQuadBarP14ReactiveObject kind:function(arm,size=0x40) addr:0x021213a0
 _Z19func_ov010_021213e0v kind:function(arm,size=0x28) addr:0x021213e0
 data_ov010_02121408 kind:data(any) addr:0x02121408
 data_ov010_02121410 kind:data(any) addr:0x02121410
@@ -2284,7 +2284,7 @@ _ZTV8QuadGrid kind:data(word[4]) addr:0x0212701c
 data_ov010_0212704c kind:data(any) addr:0x0212704c
 gPartQuadBarFirstPartKinds kind:data(any) addr:0x02127058
 gPartQuadBarLastPartKinds kind:data(any) addr:0x0212708c
-_ZTV18UnkStruct_021270c8 kind:data(word[69]) addr:0x021270c0
+_ZTV16TiledPartQuadBar kind:data(word[69]) addr:0x021270c0
 @3405 kind:data(any) addr:0x021271d4 local
 gHiddenBlockRecord kind:data(word[3]) addr:0x021271dc
 @3887 kind:data(any) addr:0x021272fc local
@@ -2733,7 +2733,7 @@ gStartAnimationTable kind:data(word[740]) addr:0x02128604
 @2709 kind:data(any) addr:0x021291ac local
 @2652 kind:data(any) addr:0x021291b4 local
 data_ov010_021291bc kind:data(any) addr:0x021291bc
-_ZTV18UnkStruct_021291d0 kind:data(any) addr:0x021291c8
+_ZTV18GrowingPartQuadBar kind:data(any) addr:0x021291c8
 gPointValues kind:bss(size=0x100) addr:0x02129220
 data_ov010_02129320 kind:bss addr:0x02129320
 data_ov010_02129324 kind:bss addr:0x02129324

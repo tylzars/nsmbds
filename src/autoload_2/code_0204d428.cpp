@@ -164,12 +164,12 @@ void SetCurrentSoundArchive(s32 a) {
 s32 CreatePlayerHeapAndSaveState(void) {
     s32 r;
 
-    if (data_0208fbb8 == 0) {
+    if (gSndHeap == 0) {
         return 0;
     }
-    r = NNS_SndPlayerCreateHeap(0, data_0208fbb8, 0x1d8a8);
+    r = NNS_SndPlayerCreateHeap(0, gSndHeap, 0x1d8a8);
     if (r != 0) {
-        data_0208fbd0 = NNS_SndHeapSaveState(data_0208fbb8);
+        data_0208fbd0 = NNS_SndHeapSaveState(gSndHeap);
     }
     return r;
 }

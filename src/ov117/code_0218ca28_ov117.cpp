@@ -16,31 +16,31 @@
 #include "main/code_020204d0.h"
 #include "code_02044cc8.h"
 
-static inline BOOL func_ov117_0218dc30_inline(Unk0218e0c4Fn *a, Unk0218e0c4Fn *b) {
+static inline BOOL func_ov117_0218dc30_inline(WBenFn *a, WBenFn *b) {
     return *a != *b;
 }
 
 inline Vector::Vector() {}
 
-static inline Unk0218e0c4Fn func_ov117_0218e010_inline() {
+static inline WBenFn func_ov117_0218e010_inline() {
     return &WBen::AdvanceUntilContactThenRotate;
 }
 
-static inline Unk0218e0c4Fn func_ov117_0218e008_inline() {
+static inline WBenFn func_ov117_0218e008_inline() {
     return &WBen::AdvanceQuiver;
 }
 
-static inline Unk0218e0c4Fn func_ov117_0218e000_inline() {
+static inline WBenFn func_ov117_0218e000_inline() {
     return &WBen::AdvanceUntilContactThenRotate;
 }
 
-static inline Unk0218e0c4Fn func_ov117_0218e0a8_inline() {
+static inline WBenFn func_ov117_0218e0a8_inline() {
     return &WBen::AdvanceRotateBack;
 }
 
 static inline BOOL func_ov117_0218dc30_inline2(Collider *a) {
     WBen *v1 = (WBen *) a->mOwner;
-    Unk0218e0c4Fn v2 = &WBen::AdvanceUntilContactThenRotate;
+    WBenFn v2 = &WBen::AdvanceUntilContactThenRotate;
     BOOL v3 = !func_ov117_0218dc30_inline(&v1->mCurrentFunc, &v2);
     if (v3) {
         if (v1->mFacing == 4 || v1->mFacing == 6) {
@@ -50,63 +50,63 @@ static inline BOOL func_ov117_0218dc30_inline2(Collider *a) {
     return TRUE;
 }
 
-static inline Unk0218e0c4Fn func_ov117_0218e098_inline() {
+static inline WBenFn func_ov117_0218e098_inline() {
     return &WBen::AdvanceRotateAway;
 }
 
-static inline Unk0218e0c4Fn func_ov117_0218e090_inline() {
+static inline WBenFn func_ov117_0218e090_inline() {
     return &WBen::AdvanceUntilNearestOutOfRange;
 }
 
-static inline Unk0218e0c4Fn func_ov117_0218e088_inline() {
+static inline WBenFn func_ov117_0218e088_inline() {
     return &WBen::AdvanceUntilNearestOutOfRange;
 }
 
-static inline Unk0218e0c4Fn func_ov117_0218e080_inline() {
+static inline WBenFn func_ov117_0218e080_inline() {
     return &WBen::AdvanceUntilNearestOutOfRange;
 }
 
-static inline Unk0218e0c4Fn func_ov117_0218e078_inline() {
+static inline WBenFn func_ov117_0218e078_inline() {
     return &WBen::AdvanceUntilNearestOutOfRange;
 }
 
-static inline Unk0218e0c4Fn func_ov117_0218e070_inline() {
+static inline WBenFn func_ov117_0218e070_inline() {
     return &WBen::AdvanceUntilNearestOutOfRange;
 }
 
-static inline Unk0218e0c4Fn func_ov117_0218e068_inline() {
+static inline WBenFn func_ov117_0218e068_inline() {
     return &WBen::AdvanceUntilNearestOutOfRange;
 }
 
-static inline Unk0218e0c4Fn func_ov117_0218e060_inline() {
+static inline WBenFn func_ov117_0218e060_inline() {
     return &WBen::AdvanceUntilNearestOutOfRange;
 }
 
-static inline Unk0218e0c4Fn func_ov117_0218e058_inline() {
+static inline WBenFn func_ov117_0218e058_inline() {
     return &WBen::AdvanceUntilNearestOutOfRange;
 }
 
-static inline Unk0218e0c4Fn func_ov117_0218e050_inline() {
+static inline WBenFn func_ov117_0218e050_inline() {
     return &WBen::AdvanceUntilContactThenRotate;
 }
 
-static inline Unk0218e0c4Fn func_ov117_0218e048_inline() {
+static inline WBenFn func_ov117_0218e048_inline() {
     return &WBen::AdvanceUntilContactThenRotate;
 }
 
-static inline Unk0218e0c4Fn func_ov117_0218e040_inline() {
+static inline WBenFn func_ov117_0218e040_inline() {
     return &WBen::AdvanceUntilContactThenRotate;
 }
 
-static inline Unk0218e0c4Fn func_ov117_0218e038_inline() {
+static inline WBenFn func_ov117_0218e038_inline() {
     return &WBen::AdvanceUntilContactThenRotate;
 }
 
-static inline Unk0218e0c4Fn func_ov117_0218e030_inline() {
+static inline WBenFn func_ov117_0218e030_inline() {
     return &WBen::AdvanceUntilContactThenRotate;
 }
 
-static inline Unk0218e0c4Fn func_ov117_0218e028_inline() {
+static inline WBenFn func_ov117_0218e028_inline() {
     return &WBen::AdvanceUntilContactThenRotate;
 }
 
@@ -118,7 +118,7 @@ static inline void func_ov117_0218dccc_inline(WBen *a) {
     }
 }
 
-static inline Unk0218e0c4Fn func_ov117_0218e018_inline() {
+static inline WBenFn func_ov117_0218e018_inline() {
     return &WBen::AdvanceUntilContactThenRotate;
 }
 
@@ -168,7 +168,7 @@ BOOL ResolveWBenContact(Collider *a, Collider *b) {
     return func_ov117_0218dc30_inline2(a);
 }
 
-BOOL WBen::SetCurrentFunc(Unk0218e0c4Fn newFunc, s32 b) {
+BOOL WBen::SetCurrentFunc(WBenFn newFunc, s32 b) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
             mCurrentFuncStep = -1;
@@ -443,9 +443,9 @@ BOOL WBen::AdvanceUntilNearestOutOfRange(s32 a) {
 }
 
 const ColliderParams data_ov117_0218deb8 = {-0x18000, -0x4000, 0x10000, 0xc000, 4,
-                                            0,        3,       0,       0,      (Unk020a4820Fn) ResolveWBenContact};
+                                            0,        3,       0,       0,      (ColliderContactFn) ResolveWBenContact};
 const ColliderParams data_ov117_0218de9c = {0x18000, -0x4000, 0x10000, 0xc000, 4,
-                                            0,       3,       0,       0,      (Unk020a4820Fn) ResolveWBenContact};
+                                            0,       3,       0,       0,      (ColliderContactFn) ResolveWBenContact};
 
 BOOL WBen::AdvanceQuiver(s32 a) {
     s16 funcStep = mCurrentFuncStep;

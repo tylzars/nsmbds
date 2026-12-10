@@ -404,7 +404,7 @@ extern "C" s16 gFacingAngleY[2] = {0x2000, -8192};
 extern "C" s16 data_ov000_020c4ecc[2] = {0xc00, -3072};
 extern "C" u8 data_ov000_020c4ec0[4] = {0, 1, 0, 0};
 extern "C" s16 data_ov000_020c4ed0[2] = {0x400, -1024};
-extern "C" s16 data_ov000_020c4ed4[2] = {0x1000, -4096};
+extern "C" s16 gSideVelocityX[2] = {0x1000, -4096};
 extern "C" s32 data_ov000_020c4ed8[2] = {0x80000, -1048576};
 extern "C" u16 data_ov000_020c4ee0[14] = {0x64,  0x62,  0xc6,  0xc7,  0xc3,  0xc4,  0xda,
                                           0x114, 0x118, 0x125, 0x126, 0x131, 0x132, 0xffff};
@@ -772,7 +772,7 @@ u32 data_ov000_020ca2bc;
 s32 data_ov000_020ca2b4;
 s32 data_ov000_020ca2b0;
 u32 data_ov000_020ca2c0;
-u8 *data_ov000_020ca2ac;
+u8 *gLastEntryFlagsPointer;
 Unk0209bf10C gCreationFlagMask;
 u8 gRedCoinCounts[8];
 s32 gPrevEntryEdgeY[2];
@@ -835,7 +835,7 @@ BOOL ReactiveObject::ClearContactHandler() {
 void ReactiveObject::FlipFacingAndRestoreContactHandler() {
     mFacing ^= 1;
     mVelocity.x = -mVelocity.x;
-    mCollider.mParams.mContactCallback = (Unk020a4820Fn) ResolveEnemyOrPlayerContact;
+    mCollider.mParams.mContactCallback = (ColliderContactFn) ResolveEnemyOrPlayerContact;
 }
 
 void ReactiveObject::func_ov000_020a020c() {
@@ -880,7 +880,7 @@ void ReactiveObject::StopBeingCarried() {
     TryUnlinkObject(GetObjectBySlot(mOwnerSlot), this);
     mCollider.mParams.mCategoryMask &= ~0x100;
     mCollider.mParams.mSecondCategory = 0;
-    mCollider.mParams.mContactCallback = (Unk020a4820Fn) ResolveEnemyOrPlayerContact;
+    mCollider.mParams.mContactCallback = (ColliderContactFn) ResolveEnemyOrPlayerContact;
     mOwnerSlot = -1;
     mMainLineAttachment.SetLine(NULL);
     mMainTileContact.mContactFlags = 0;
@@ -1018,14 +1018,14 @@ void ReactiveObject::StartBeingThrown() {
     mCollider.mParams.mCategoryMask |= 0x140;
     if (mSlidesAfterThrow != 0) {
         mCollider.mParams.mSecondCategory = 10;
-        mCollider.mParams.mContactCallback = (Unk020a4820Fn) ResolveSlideOrThrownContact;
+        mCollider.mParams.mContactCallback = (ColliderContactFn) ResolveSlideOrThrownContact;
     }
 }
 
 void ReactiveObject::StopBeingThrown() {
     mCollider.mParams.mCategoryMask &= ~0x140;
     mCollider.mParams.mSecondCategory = 0;
-    mCollider.mParams.mContactCallback = (Unk020a4820Fn) ResolveEnemyOrPlayerContact;
+    mCollider.mParams.mContactCallback = (ColliderContactFn) ResolveEnemyOrPlayerContact;
     mSpeedPerCall = 0;
     mTargetVelocity.x = 0;
     mFlags &= 0xfffe;
@@ -1198,7 +1198,7 @@ void ReactiveObject::StartSlide() {
     }
     mCollider.mParams.mCategoryMask |= 0x140;
     mCollider.mParams.mSecondCategory = 10;
-    mCollider.mParams.mContactCallback = (Unk020a4820Fn) ResolveSlideOrThrownContact;
+    mCollider.mParams.mContactCallback = (ColliderContactFn) ResolveSlideOrThrownContact;
     mSpeedPerCall = 0x100;
     mVerticalAcceleration = -0x300;
     mTargetVelocity.x = mVelocity.x;
@@ -1214,7 +1214,7 @@ void ReactiveObject::StopSlide() {
     }
     mCollider.mParams.mCategoryMask &= ~0x140;
     mCollider.mParams.mSecondCategory = 0;
-    mCollider.mParams.mContactCallback = (Unk020a4820Fn) ResolveEnemyOrPlayerContact;
+    mCollider.mParams.mContactCallback = (ColliderContactFn) ResolveEnemyOrPlayerContact;
     mIsLimitedSlide = 0;
     mSpeedPerCall = 0;
     mTargetVelocity.x = 0;
@@ -1890,14 +1890,14 @@ s32 ReactiveObject::ReactToHazard() {
     mTargetVelocity.y = -0x4000;
     StartSoundId(SE_EMY_KAME_KERU, &mPos);
     mFacing = mHazardSide;
-    StartDefeatedFlight(data_ov000_020c4ed4[mFacing], 0x3000, -0x300, 0);
+    StartDefeatedFlight(gSideVelocityX[mFacing], 0x3000, -0x300, 0);
 }
 
 void ReactiveObject::ReactToEnemyContact() {
     mFacing = mContactSide;
     mCollider.RemoveFromColliderList();
     mTargetVelocity.y = -0x4000;
-    StartDefeatedFlight(data_ov000_020c4ed4[mFacing], 0x3000, -0x300, 0);
+    StartDefeatedFlight(gSideVelocityX[mFacing], 0x3000, -0x300, 0);
 }
 
 void ReactiveObject::ReactToProjectile() {
@@ -1911,7 +1911,7 @@ void ReactiveObject::ReactToProjectile() {
     }
     StartSoundId(SE_EMY_KAME_KERU, &mPos);
     mTargetVelocity.y = -0x4000;
-    StartDefeatedFlight(data_ov000_020c4ed4[mFacing], 0x3000, -0x300, 0);
+    StartDefeatedFlight(gSideVelocityX[mFacing], 0x3000, -0x300, 0);
 }
 
 BOOL ReactiveObject::TryRequestPlayerAttack(ReactiveObject *other) {
@@ -1978,7 +1978,7 @@ void ReactiveObject::ReactToPlayerAttack() {
         StartSoundId(SE_EMY_KAME_HIT_7, &mPos);
     }
     mTargetVelocity.y = -0x4000;
-    StartDefeatedFlight(data_ov000_020c4ed4[mFacing], 0x3000, -0x300, 0);
+    StartDefeatedFlight(gSideVelocityX[mFacing], 0x3000, -0x300, 0);
 }
 
 void ReactiveObject::ReactToMovingPlayer() {
@@ -2003,7 +2003,7 @@ void ReactiveObject::ReactToMovingPlayer() {
         StartSoundId(SE_EMY_KAME_HIT_7, &mPos);
     }
     mTargetVelocity.y = -0x4000;
-    StartDefeatedFlight(data_ov000_020c4ed4[mFacing], 0x3000, -0x300, 0);
+    StartDefeatedFlight(gSideVelocityX[mFacing], 0x3000, -0x300, 0);
 }
 
 BOOL ReactiveObject::TryRequestPowerThreeContact(ReactiveObject *other) {
@@ -2098,7 +2098,7 @@ void ReactiveObject::ReactToSpinJumpContact() {
     mFacing = mContactSide;
     StartSoundId(SE_EMY_KAME_KERU, &mPos);
     mTargetVelocity.y = -0x4000;
-    StartDefeatedFlight(data_ov000_020c4ed4[mFacing], 0x3000, -0x300, 0);
+    StartDefeatedFlight(gSideVelocityX[mFacing], 0x3000, -0x300, 0);
 }
 
 void ReactiveObject::RequestStomp(ReactiveObject *other) {
@@ -2195,7 +2195,7 @@ void ReactiveObject::ReactToBlueShellSlide() {
     }
     StartSoundId(SE_EMY_KAME_KERU, &mPos);
     mTargetVelocity.y = -0x4000;
-    StartDefeatedFlight(data_ov000_020c4ed4[mFacing], 0x3000, -0x300, 0);
+    StartDefeatedFlight(gSideVelocityX[mFacing], 0x3000, -0x300, 0);
 }
 
 void ReactiveObject::ReactToNetAttackContact() {
@@ -2220,7 +2220,7 @@ void ReactiveObject::ReactToNetAttackContact() {
         StartSoundId(SE_EMY_KAME_HIT_7, &mPos);
     }
     mTargetVelocity.y = -0x4000;
-    StartDefeatedFlight(data_ov000_020c4ed4[mFacing] >> 1, 0x6000, -0x600, 0);
+    StartDefeatedFlight(gSideVelocityX[mFacing] >> 1, 0x6000, -0x600, 0);
 }
 
 void ReactiveObject::NudgeUpLight() {
@@ -2454,7 +2454,7 @@ void ResetPrevViewAndCreateEntryObjects(s32 slot) {
 void DecrementEntryTimersAndClearFlags(void) {
     u8 *f = gEntryFlagTable;
     u16 *g = gEntryTimerTable;
-    Unk0209b040A *p = (Unk0209b040A *) gCourseTables[6];
+    ObjectEntry *p = (ObjectEntry *) gCourseTables[6];
 
     if (p->mUnk_00 == 0xffff) {
         return;
@@ -2508,14 +2508,14 @@ Unk0209bf10B *CreateObjectByKind(u32 a, u32 b, Vector *c) {
     return r;
 }
 
-Unk0209bf10B *CreateObjectFromEntry(Unk0209b040A *a, Unk0209b040B *b, u8 *c, u16 *d, u8 e, s32 f) {
+Unk0209bf10B *CreateObjectFromEntry(ObjectEntry *a, Unk0209b040B *b, u8 *c, u16 *d, u8 e, s32 f) {
     Unk0209bf10B *r;
 
     if (data_ov000_020c22b8[a->mUnk_00] == 0x145) {
         return 0;
     }
     Vector l(((a->mUnk_02 << 4) + b->mUnk_00) << 12, -(((a->mUnk_04 << 4) + b->mUnk_02) << 12), 0x80000);
-    data_ov000_020ca2ac = c;
+    gLastEntryFlagsPointer = c;
     gCreationFlagHandles.mUnk_00 = a->mUnk_06;
     gCreationFlagMask.mUnk_00 = 0;
     if (gCreationFlagHandles.mUnk_00b[0] != 0) {
@@ -2555,7 +2555,7 @@ Unk0209bf10B *CreateObjectFromEntry(Unk0209b040A *a, Unk0209b040B *b, u8 *c, u16
     return r;
 }
 
-BOOL IsEntryInSlotView(Unk0209b040A *a, Unk0209b040B *b, s32 c) {
+BOOL IsEntryInSlotView(ObjectEntry *a, Unk0209b040B *b, s32 c) {
     s32 e = 0;
     s32 f;
     s32 v1;
@@ -2655,7 +2655,7 @@ void CreateEntriesAtEdge(EntryScanRange *a, s32 b, s32 c) {
     s32 q6;
     s32 q7;
     Unk0209b040B *e;
-    Unk0209b040A *v3;
+    ObjectEntry *v3;
     if (n == 0) {
         return;
     }
@@ -2870,7 +2870,7 @@ void AdvanceEntryObjects(void) {
 void CreateObjectForEachEntry(s32 a) {
     Unk0209b040B *e;
     Rect r;
-    Unk0209b040A *p = (Unk0209b040A *) gCourseTables[6];
+    ObjectEntry *p = (ObjectEntry *) gCourseTables[6];
     u8 *v1 = gEntryFlagTable;
     u16 *v2 = gEntryTimerTable;
 
@@ -2894,7 +2894,7 @@ void CreateObjectForEachEntry(s32 a) {
 
 void CreateEntryObjectsByRectId(s32 slot) {
     Unk0209b040B *e;
-    Unk0209b040A *p = (Unk0209b040A *) gCourseTables[6];
+    ObjectEntry *p = (ObjectEntry *) gCourseTables[6];
     u16 *v1 = gEntryTimerTable;
     u8 *v2 = gEntryFlagTable;
     u8 rectId = GetObjectBySlot(slot)->mContainingRectId;
@@ -3031,7 +3031,7 @@ void CreateEntryObjectsFromRectTable(s32 slot) {
     u8 rectId = GetObjectBySlot(slot)->mContainingRectId;
     u32 entryCount = data_0208b220[rectId];
     Unk0209b040B *e;
-    Unk0209b040A *v1;
+    ObjectEntry *v1;
     u8 *v2;
     u16 *v3;
     u32 i;
@@ -3130,7 +3130,7 @@ void CreateEntryObjectsForSlot(s32 slot, BOOL b) {
     CreateEntryObjectsFromRectTable(slot);
 }
 
-BOOL func_ov000_0209ae88(Vector *a, const BoundsRect *b, u32 c) {
+BOOL IsBoundsOutsideRectById(Vector *a, const BoundsRect *b, u32 c) {
     s32 m[4];
     PlaneVector l0;
     PlaneVector l1;
@@ -3171,7 +3171,7 @@ BOOL ReactiveObject::RequestEndIfOutOfBounds(u32 a) {
     r.mHalfWidth = mEndBoundsSize.mX << 11;
     r.mHalfHeight = mEndBoundsSize.mY << 11;
     if (((a & 2) == 0 && IsBoundsOutsideEverySlotView(&mPos, &r, mContainingRectId)) ||
-        func_ov000_0209ae88(&mPos, &r, mContainingRectId)) {
+        IsBoundsOutsideRectById(&mPos, &r, mContainingRectId)) {
         if ((a & 1) == 0) {
             RequestEndAndAdjustEntry(mDefeated);
             return TRUE;

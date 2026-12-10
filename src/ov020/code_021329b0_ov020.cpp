@@ -87,7 +87,7 @@ BOOL StraightQuadPlatform::AdvanceNormalState() {
     v1.mOffsetY = mBoundsOffset.mY << 12;
     v1.mHalfWidth = 0x20000;
     v1.mHalfHeight = 0x8000;
-    if (func_ov000_0209ae88(&mPos, &v1, mContainingRectId)) {
+    if (IsBoundsOutsideRectById(&mPos, &v1, mContainingRectId)) {
         RequestEnd();
     }
     return TRUE;

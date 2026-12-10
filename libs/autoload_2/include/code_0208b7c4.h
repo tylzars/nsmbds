@@ -57,7 +57,7 @@ typedef struct Unk02048890E {
     /* 0b */ u8 mUnk_0b;
 } Unk02048890E;
 
-typedef struct Unk02048890 {
+typedef struct BlockRequestState {
     /* 0000 */ Unk02048890E mUnk_0000[32];
     /* 0180 */ u8 mUnk_0180[0xb04 - 0x180];
     /* 0b04 */ u32 mUnk_0b04;
@@ -74,7 +74,7 @@ typedef struct Unk02048890 {
     /* 3564 */ s32 mUnk_3564;
     /* 3568 */ s32 mUnk_3568;
     /* 356c */ u32 mUnk_356c;
-} Unk02048890;
+} BlockRequestState;
 
 typedef struct Unk02048404 {
     /* 00 */ u8 mUnk_00[4];
@@ -141,7 +141,7 @@ typedef struct Unk0208b7c4 {
     /* 32 */ u8 mUnk_32[0xe];
     /* 40 */ u8 mUnk_40[0x400];
     union {
-        /* 440 */ Unk02048890 mUnk_440;
+        /* 440 */ BlockRequestState mUnk_440;
         /* 440 */ Unk02048120 mUnk_440_a;
         /* 440 */ Unk02048204 mUnk_440_b;
     };

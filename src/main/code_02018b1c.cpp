@@ -399,7 +399,7 @@ void ModelRenderAnimationBlend::StartAnimationBlend(s32 animationIndex, s32 b, s
     mAnimationEntries[mPreviousEntryIndex].mAnimationObject->mRatio = 0x1000 - mBlendRatio;
 }
 
-UnkStruct_02018f28::UnkStruct_02018f28() {
+AnimationHolderBase::AnimationHolderBase() {
     mRenderObject = NULL;
     mModelResource = NULL;
     mTextureResource = NULL;
@@ -407,7 +407,7 @@ UnkStruct_02018f28::UnkStruct_02018f28() {
     mAnimationObject = NULL;
 }
 
-UnkStruct_02018f28::~UnkStruct_02018f28() {}
+AnimationHolderBase::~AnimationHolderBase() {}
 
 BOOL AnimationHolder::InitAnimationObject(NNSG3dRenderObj *a, void *b, s32 c, NNSG3dResTex *d) {
     AnimationResource *p;

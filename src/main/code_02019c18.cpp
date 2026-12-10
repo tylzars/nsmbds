@@ -30,7 +30,7 @@ BOOL LineRider::TryAttachToListedLine() {
 
     if (mLine == NULL) {
         for (line = gLineTail; line != NULL; line = line->mPrev) {
-            if (mLastLine != line && TryAttachToLine((UnkStruct_02019c88 *) line) != 0) {
+            if (mLastLine != line && TryAttachToLine((SegmentedLine *) line) != 0) {
                 mLastLine = line;
                 mLine = mLastLine;
                 mLastLineTimer = 30;
@@ -51,13 +51,13 @@ void LineRider::AdvanceLastLineTimer() {
     }
 }
 
-BOOL LineRider::TryAttachToLine(UnkStruct_02019c88 *line) {
+BOOL LineRider::TryAttachToLine(SegmentedLine *line) {
     static Unk0201a834Fn attachFuncs[2] = {&LineRider::TryAttachToStraightLine, &LineRider::TryAttachToSegmentedLine};
 
     return (this->*attachFuncs[line->mIsSegmented])(line);
 }
 
-BOOL LineRider::TryAttachToStraightLine(UnkStruct_02019c88 *line) {
+BOOL LineRider::TryAttachToStraightLine(SegmentedLine *line) {
     s32 sine;
     s32 centerOffsetVertical;
     u16 angle;
@@ -137,7 +137,7 @@ BOOL LineRider::TryAttachToStraightLine(UnkStruct_02019c88 *line) {
     return 0;
 }
 
-BOOL LineRider::TryAttachToSegmentedLine(UnkStruct_02019c88 *line) {
+BOOL LineRider::TryAttachToSegmentedLine(SegmentedLine *line) {
     s32 needsInsert;
     s32 sine;
     s32 verticalGap;
@@ -286,7 +286,7 @@ u32 LineRider::AdvanceAlongStraightLine(s32 distance) {
 }
 
 u32 LineRider::AdvanceAlongSegmentedLine(s32 distance) {
-    UnkStruct_02019c88 *line;
+    SegmentedLine *line;
     s32 centerOffsetVertical;
     s32 minDistance;
     s32 maxDistance;
@@ -295,7 +295,7 @@ u32 LineRider::AdvanceAlongSegmentedLine(s32 distance) {
     u32 result;
     u8 segmentIndex;
 
-    line = (UnkStruct_02019c88 *) mLine;
+    line = (SegmentedLine *) mLine;
     mLineDistance -= distance;
     centerOffsetVertical = mObject->mCenterOffset.y;
     maxDistance = line->mLength;
@@ -374,15 +374,15 @@ s32 LineRider::GetLineAngle() {
                 return line->GetAngle();
             case 1:
                 segmentIndex = mSegmentIndex;
-                if (((UnkStruct_02019c88 *) line)->mLengths[segmentIndex] == 0) {
+                if (((SegmentedLine *) line)->mLengths[segmentIndex] == 0) {
                     do {
                         if (segmentIndex == 0) {
                             break;
                         }
                         segmentIndex--;
-                    } while (((UnkStruct_02019c88 *) line)->mLengths[segmentIndex] == 0);
+                    } while (((SegmentedLine *) line)->mLengths[segmentIndex] == 0);
                 }
-                return ((UnkStruct_02019c88 *) line)->GetAngleAtIndex(segmentIndex);
+                return ((SegmentedLine *) line)->GetAngleAtIndex(segmentIndex);
         }
     }
     return 0;
@@ -521,8 +521,8 @@ void StraightLine::func_0201a020(s16 a) {
     mAngle = a;
 }
 
-void UnkStruct_02019c88::SetupLine(WorldObject *owner, s32 b, s32 c, s32 d, s16 e, s16 f, s16 g, u8 layer,
-                                   PlaneVector *i, u8 j, u8 k) {
+void SegmentedLine::SetupLine(WorldObject *owner, s32 b, s32 c, s32 d, s16 e, s16 f, s16 g, u8 layer, PlaneVector *i,
+                              u8 j, u8 k) {
     mIsSegmented = 1;
     WriteLengths(b, c, d, i);
     SetAngles(e, f, g);
@@ -533,7 +533,7 @@ void UnkStruct_02019c88::SetupLine(WorldObject *owner, s32 b, s32 c, s32 d, s16 
     UpdateLine();
 }
 
-void UnkStruct_02019c88::WriteLengths(s32 a, s32 b, s32 c, PlaneVector *d) {
+void SegmentedLine::WriteLengths(s32 a, s32 b, s32 c, PlaneVector *d) {
     s32 i;
 
     if (d == NULL) {
@@ -551,17 +551,17 @@ void UnkStruct_02019c88::WriteLengths(s32 a, s32 b, s32 c, PlaneVector *d) {
     }
 }
 
-void UnkStruct_02019c88::SetAngles(s16 a, s16 b, s16 c) {
+void SegmentedLine::SetAngles(s16 a, s16 b, s16 c) {
     mAngles[0] = a;
     mAngles[1] = b;
     mAngles[2] = c;
 }
 
-s16 UnkStruct_02019c88::GetAngleAtIndex(u32 a) {
+s16 SegmentedLine::GetAngleAtIndex(u32 a) {
     return mAngles[a];
 }
 
-void UnkStruct_02019c88::UpdateLine() {
+void SegmentedLine::UpdateLine() {
     Vector *position = &mOwner->mPos;
     s32 segmentIndex;
 
@@ -580,7 +580,7 @@ void UnkStruct_02019c88::UpdateLine() {
     mUnk_24 = 0;
 }
 
-void UnkStruct_02019c88::CarryRiders() {
+void SegmentedLine::CarryRiders() {
     s32 b;
     u32 a;
     Vector *position;
@@ -619,6 +619,6 @@ s32 StraightLine::GetAngle() {
     return mAngle;
 }
 
-s32 UnkStruct_02019c88::GetAngle() {
+s32 SegmentedLine::GetAngle() {
     return mAngles[0];
 }

@@ -6,12 +6,12 @@
 
 inline Vector::Vector() {}
 
-BOOL UnkStruct_021270c8::AdvanceNormalState() {
+BOOL TiledPartQuadBar::AdvanceNormalState() {
     (this->*mCurrentFunc)(0);
     return 1;
 }
 
-s32 UnkStruct_021270c8::DrawObject() {
+s32 TiledPartQuadBar::DrawObject() {
     NNS_G3dGeFlushBuffer();
     G3_LoadMtx43(&gViewMatrix);
     Vector drawPos(mPos);

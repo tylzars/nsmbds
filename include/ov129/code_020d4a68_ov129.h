@@ -9,7 +9,7 @@
 
 class Process;
 
-class UnkStruct_020d53f8 : public UnkStruct_020bc97c {
+class UnkStruct_020d53f8 : public PlayerCounter {
 public:
     UnkStruct_020d53f8();
     ~UnkStruct_020d53f8();

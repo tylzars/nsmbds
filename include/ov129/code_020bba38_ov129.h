@@ -71,9 +71,9 @@ public:
     /* 10c */ s32 mTimer;
 };
 
-class UnkStruct_020bc97c {
+class PlayerCounter {
 public:
-    UnkStruct_020bc97c() {}
+    PlayerCounter() {}
     virtual void InitForPlayerWithAmount(s32 a, s32 b);
     virtual void GiveUpWithTally(s32 a);
     virtual PlaneVector GetAmountPos();
@@ -114,7 +114,7 @@ public:
     /* 70 */ u8 mPlayerIndex;
 };
 
-extern UnkStruct_020bc97c *gPlayerCounters[];
+extern PlayerCounter *gPlayerCounters[];
 
 PlaneVector ComputeTallyPosOfPlayer(s32 playerIndex);
 PlaneVector ComputeAmountPosOfPlayer(s32 playerIndex);

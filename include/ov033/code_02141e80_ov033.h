@@ -20,7 +20,7 @@ struct SegmentColliderRow {
     /* 0c */ s32 mHalfHeight;
 };
 
-class UnkStruct_02018f28D : public UnkStruct_02018f28 {
+class UnkStruct_02018f28D : public AnimationHolderBase {
 public:
     UnkStruct_02018f28D();
     virtual ~UnkStruct_02018f28D();

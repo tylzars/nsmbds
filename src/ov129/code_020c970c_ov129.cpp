@@ -198,7 +198,7 @@ BOOL CardHandScene::IsAnotherRoundAllowed() {
         }
     }
     u32 roundLimit = 3;
-    switch (data_ov130_02139600) {
+    switch (gSelectedLevel) {
         case 1:
             roundLimit = 5;
             break;

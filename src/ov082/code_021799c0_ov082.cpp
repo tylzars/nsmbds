@@ -236,7 +236,7 @@ s32 IYukidama::Release() {
 
 s32 IYukidama::ReactToHazard() {
     mFacing = mHazardSide;
-    mVelocity.x = data_ov000_020c4ed4[mFacing];
+    mVelocity.x = gSideVelocityX[mFacing];
     mVelocity.y = 0x3000;
     mVelocity.z = 0;
 }
@@ -277,4 +277,4 @@ void IYukidama::StartDefeatedFlight(s32 a, s32 b, s32 c, u8 d) {
 const FixedTileBoundsRecord data_ov082_0217b878 = {1, 0x6000, 0x7000, 0x7000};
 const FixedTileBoundsRecord data_ov082_0217b858 = {1, -0x4000, 0x3000, 0x8000};
 const ColliderParams data_ov082_0217b888 = {0,  0x8000, 0x7000, 0x7000, 4,
-                                            10, 0x93,   0,      0,      (Unk020a4820Fn) func_ov082_02179f7c};
+                                            10, 0x93,   0,      0,      (ColliderContactFn) func_ov082_02179f7c};

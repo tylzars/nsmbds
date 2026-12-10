@@ -266,7 +266,7 @@ BOOL FlagGate::AdvanceWriteTimedFlag() {
 
 BOOL FlagGate::IsEveryEntryInZoneFlagged() {
     s32 zoneRect[4];
-    Unk0209b040A *entry = (Unk0209b040A *) gCourseTables[6];
+    ObjectEntry *entry = (ObjectEntry *) gCourseTables[6];
     u8 *entryFlag = gEntryFlagTable;
     FindZoneRectById(mEntryZoneId, zoneRect);
     s32 rectRight = zoneRect[0] + zoneRect[2];

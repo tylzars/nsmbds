@@ -56,7 +56,7 @@ static inline BOOL func_ov130_02133578_inlineB(s32 a) {
 }
 
 static inline BOOL func_ov130_02133578_inlineC(void) {
-    return data_02088800 == 2;
+    return gConnectionLevel == 2;
 }
 
 static inline BOOL func_ov130_021333e0_inline(s32 a) {
@@ -346,7 +346,7 @@ s32 PickedEntryScreen::AdvanceOnExecute() {
                 if (GetPressedEntry() == 2) {
                     data_ov130_0213acb4 = mNumber;
                 }
-                data_ov130_02139600 = mSelectedIndex;
+                gSelectedLevel = mSelectedIndex;
                 func_02024ad0(&gWindowFade);
                 gWindowFade.func_ov130_02135230(0);
                 RequestObjectIfChangedWithValue(gNextObjectId, 0, 0);

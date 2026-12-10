@@ -7,14 +7,14 @@
 #include "main/code_020030d8.h"
 #include "main/code_0200a234.h"
 
-class UnkStruct_020c3294;
+class MultiRibbonCharacter;
 
-typedef void (UnkStruct_020c3294::*Unk020c3294Fn)();
+typedef void (MultiRibbonCharacter::*MultiRibbonCharacterFn)();
 
-class UnkStruct_020c3294 : public RibbonTarget {
+class MultiRibbonCharacter : public RibbonTarget {
 public:
-    UnkStruct_020c3294();
-    ~UnkStruct_020c3294();
+    MultiRibbonCharacter();
+    ~MultiRibbonCharacter();
     virtual Vector *GetPosition();
     virtual Vector *GetPrevPosition();
     virtual Vector *GetVelocity();
@@ -69,7 +69,7 @@ public:
     /* 8c */ s32 mUnk_8c;
     /* 90 */ s16 mTimer;
     /* 92 */ s16 mVisible;
-    /* 94 */ Unk020c3294Fn mHandlerFunc;
+    /* 94 */ MultiRibbonCharacterFn mHandlerFunc;
     /* 9c */ ModelRenderDefaultScaleAnimation mModelAndAnimation;
 };
 

@@ -39,7 +39,7 @@ extern void *data_ov000_020c9fe4[];
 extern u32 data_ov000_020ca01c[];
 extern s32 gProgressMarkerValues[];
 extern u8 data_ov000_020ca86c;
-extern PlaneVector data_ov000_020cc14c[2];
+extern PlaneVector gBoxScales[2];
 extern u8 gWinsBySlot[2];
 
 void UploadSubObjPalettes(void *a);

@@ -507,7 +507,7 @@ BOOL Karon::func_ov024_0213c664() {
     a.mHalfWidth = 0x10000;
     a.mHalfHeight = 0x10000;
     if (IsBoundsOutsideEverySlotView(&mHeadPos, &a, mContainingRectId) != 0 ||
-        func_ov000_0209ae88(&mHeadPos, &a, mContainingRectId) != 0) {
+        IsBoundsOutsideRectById(&mHeadPos, &a, mContainingRectId) != 0) {
         return TRUE;
     }
     return FALSE;

@@ -1249,7 +1249,7 @@ void GridScene::AdvanceTouchCounterSlideIn() {
     mTouchCounterVelocityX -= 1024;
     stopPoint = 88;
     pixelHorizontal = mTouchCounterPosX >> 12;
-    if (data_0203bcd4 == 85) {
+    if (gRegionCode == 85) {
         stopPoint = 100;
     }
     if (pixelHorizontal > stopPoint) {

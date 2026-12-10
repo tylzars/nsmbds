@@ -238,7 +238,7 @@ BOOL PeachAndSign::AdvanceOhCryFallThankYouAndKiss(s32 argument) {
                     data_ov000_020cad14 = argument.x;
                     argument.y = argument.y + 0x28000;
                     data_ov000_020cacf8 = -argument.y;
-                    data_ov000_020cac80 = 2;
+                    gViewScrollMode = 2;
                     StartZoomChange(0x800, 0xa0, 0, 0);
                     mVelocity.y = -0xc00;
                     mAdvanceRequested = 0;

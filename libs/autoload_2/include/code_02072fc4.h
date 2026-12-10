@@ -10,15 +10,15 @@ typedef struct Unk02072498E Unk02072498E;
 extern "C" {
 #endif
 
-typedef struct Unk02072fc4N {
+typedef struct WBTBlockInfoList {
     /* 00 */ u32 mUnk_00;
     /* 04 */ s32 mUnk_04;
     /* 08 */ u8 mUnk_08[32];
-    /* 28 */ struct Unk02072fc4N *mUnk_28;
+    /* 28 */ struct WBTBlockInfoList *mUnk_28;
     /* 2c */ u8 *mUnk_2c;
     /* 30 */ u16 mUnk_30;
     /* 32 */ u16 mUnk_32;
-} Unk02072fc4N;
+} WBTBlockInfoList;
 
 typedef struct Unk0207495cE {
     /* 0000 */ u8 mUnk_00[0x1d48];
@@ -71,17 +71,17 @@ s32 TryRequestBlockData(s32 targetBitmap, s32 blockId, void *bufferTable, s32 bl
                         u32 messageHandler);
 s32 TryRequestBlockNode(s32 targetBitmap, s32 blockId, void *bufferTable, u32 messageHandler);
 s32 TryRequestBlockCount(s32 targetBitmap, u32 messageHandler);
-Unk02072fc4N *WBT_UnregisterBlock(u32 blockId);
-s32 WBT_RegisterBlock(Unk02072fc4N *node, u32 blockId, void *userId, void *data, u32 size, u16 permissionBmp);
+WBTBlockInfoList *WBT_UnregisterBlock(u32 blockId);
+s32 WBT_RegisterBlock(WBTBlockInfoList *node, u32 blockId, void *userId, void *data, u32 size, u16 permissionBmp);
 s32 WBT_NumOfRegisteredBlock(void);
 s32 WBT_SetPacketSize(s32 a, s32 b);
 s32 WBT_CalcPacketbitmapSize(s32 a);
 s32 WBT_AidbitmapToAid(s32 mask);
 u32 WBT_GetOwnAid(void);
 void WBT_SetOwnAid(u32 index);
-Unk02072fc4N *FindBlockById(u32 a);
-void SetBlockListHead(Unk02072fc4N *a);
-Unk02072fc4N *GetBlockListHead(void);
+WBTBlockInfoList *FindBlockById(u32 a);
+void SetBlockListHead(WBTBlockInfoList *a);
+WBTBlockInfoList *GetBlockListHead(void);
 s32 TrySetNextRequest(Unk02072498E *a);
 Unk02072498E *GetNextRequestAddress(void);
 Unk02072498 *GetBlockTransfer(void);

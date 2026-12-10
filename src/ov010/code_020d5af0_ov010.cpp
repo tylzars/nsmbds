@@ -67,8 +67,8 @@ s32 AttributeEdgeMarker::TryInitOnCreate() {
         record.mRight += (s16) ((initWord & 0xf00) >> 4);
         gTileMapView->AddAttributeRect(&record, mContainingRectId, 2, v3);
     }
-    if (data_ov000_020ca2ac != NULL) {
-        *data_ov000_020ca2ac |= 1;
+    if (gLastEntryFlagsPointer != NULL) {
+        *gLastEntryFlagsPointer |= 1;
     }
     return 0;
 }

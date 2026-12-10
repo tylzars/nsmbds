@@ -4,7 +4,7 @@
 
 class Vector;
 
-struct Unk0209b040A {
+struct ObjectEntry {
     /* 00 */ u16 mUnk_00;
     /* 02 */ u16 mUnk_02;
     /* 04 */ u16 mUnk_04;

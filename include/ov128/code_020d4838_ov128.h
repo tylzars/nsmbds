@@ -8,10 +8,10 @@
 
 class Process;
 
-class UnkStruct_020d4b9c {
+class NumberPopup {
 public:
-    UnkStruct_020d4b9c();
-    ~UnkStruct_020d4b9c();
+    NumberPopup();
+    ~NumberPopup();
     void DrawPopup();
     void UpdatePopup();
     void InitAtPosition(s32 a, s32 b, s32 c);
@@ -19,7 +19,7 @@ public:
     void AddToActiveList();
     void SetupPool(s32 b);
 
-    /* 00 */ UnkStruct_020d4b9c *mNext;
+    /* 00 */ NumberPopup *mNext;
     /* 04 */ PlaneVector mPos;
     /* 10 */ PlaneVector mTargetPos;
     /* 1c */ PlaneVector mSpeedPerCall;
@@ -29,7 +29,7 @@ public:
     /* 2e */ u8 pad_2e[0x2];
 };
 
-// a second copy of UnkStruct_020d4b9c's code, with its own constructor and destructor
+// a second copy of NumberPopup's code, with its own constructor and destructor
 class StackedNumberPopup {
 public:
     StackedNumberPopup() {}
@@ -51,13 +51,13 @@ public:
     /* 2e */ u8 pad_2e[0x2];
 };
 
-class UnkStruct_020d4a54;
-typedef void (UnkStruct_020d4a54::*Unk020d4a54Fn)();
+class JumpScene;
+typedef void (JumpScene::*Unk020d4a54Fn)();
 
-class UnkStruct_020d4a54 : public TwoCameraScene {
+class JumpScene : public TwoCameraScene {
 public:
-    UnkStruct_020d4a54() {}
-    virtual ~UnkStruct_020d4a54() {}
+    JumpScene() {}
+    virtual ~JumpScene() {}
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
     virtual s32 AdvanceOnExecute();
@@ -78,7 +78,7 @@ public:
     /* 2eac */ Unk020d4a54Fn mHandlerFunc;
     /* 2eb4 */ Character mCharacters[3];
     /* 31e4 */ Floater mFloaters[6];
-    /* 39dc */ UnkStruct_020d4b9c mNumberPopups[16];
+    /* 39dc */ NumberPopup mNumberPopups[16];
     /* 3cdc */ s32 mScrollY;
     /* 3ce0 */ s32 mScrollYPerCall;
     /* 3ce4 */ u32 mEmitterHandle;

@@ -9,17 +9,17 @@ struct ProcessKindRecord;
 
 class Process;
 
-class UnkStruct_021291d0;
-typedef BOOL (UnkStruct_021291d0::*Unk021291d0Fn)(s32);
+class GrowingPartQuadBar;
+typedef BOOL (GrowingPartQuadBar::*Unk021291d0Fn)(s32);
 
-class UnkStruct_021291d0 : public WorldObject {
+class GrowingPartQuadBar : public WorldObject {
 public:
-    UnkStruct_021291d0();
+    GrowingPartQuadBar();
     virtual s32 TryInitOnCreate();
     virtual s32 AdvanceOnExecute();
     virtual s32 DrawObject();
     virtual s32 TryCreateModelsOrLocateTexture();
-    virtual ~UnkStruct_021291d0();
+    virtual ~GrowingPartQuadBar();
     BOOL AdvanceTimerBlinkAndRequestEnd(s32 a);
     BOOL AdvanceGrowPartQuadBarLength(s32 a);
     BOOL AdvanceToBlinkOnSlotSignal(s32 a);
@@ -39,6 +39,6 @@ public:
 
 Process *func_ov010_021213e0(void);
 BOOL LoadPartQuadBarFilesWrapper(void);
-void FlagSameSlotContact(UnkStruct_021291d0 *owner, ReactiveObject *other);
+void FlagSameSlotContact(GrowingPartQuadBar *owner, ReactiveObject *other);
 
 extern ProcessKindRecord data_ov010_021291bc;

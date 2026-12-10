@@ -49,7 +49,7 @@ public:
     s32 AdvanceFixedAmplitude();
 
     /* 3f4 */ CurveBand mRopeDrawer;
-    /* 6b4 */ UnkStruct_02019c88 mSegmentChain;
+    /* 6b4 */ SegmentedLine mSegmentChain;
     /* 720 */ s32 mTotalLength;
     /* 724 */ s32 mFirstLength;
     /* 728 */ s32 mSecondLength;

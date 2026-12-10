@@ -60,7 +60,7 @@ s32 ReplyToBlockDataRequest(Unk02072498 *a, s32 b, u8 *c, s32 d) {
     s32 r;
     Unk02072498E *e;
     Unk02072498S *s;
-    Unk02072fc4N *n;
+    WBTBlockInfoList *n;
     u8 *p;
     s32 i;
     s32 m;

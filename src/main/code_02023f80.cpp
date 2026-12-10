@@ -42,7 +42,7 @@ Unk02010aa8 data_0203d16c = {0, data_0203d1a8, data_0203d230, gIplNcgPath, gIplN
 Unk02010aa8 data_0203d130 = {0, data_0203d0d0, data_0203d1e8, gIplNcgPath, gIplNclPath, 0x103, 4};
 
 u32 GetMinigamesGgidForRegionCode(void) {
-    switch (data_0203bcd4) {
+    switch (gRegionCode) {
         case 'J':
             return 0x00000103;
         case 'E':
@@ -54,7 +54,7 @@ u32 GetMinigamesGgidForRegionCode(void) {
 }
 
 Unk02010aa8 *GetMinigamesParentInfoForRegionCode(void) {
-    switch (data_0203bcd4) {
+    switch (gRegionCode) {
         case 'J':
             return &data_0203d130;
         case 'E':

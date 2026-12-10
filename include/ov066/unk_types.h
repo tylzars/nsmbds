@@ -54,7 +54,7 @@ extern const s32 gJugemTargetVelocityX[2];
 extern const TileBoundsRecord gJugemFollowTileBounds;
 
 class Jugem;
-typedef BOOL (Jugem::*Unk02178b04Fn)(s32);
+typedef BOOL (Jugem::*JugemFn)(s32);
 
 class Collider;
 
@@ -91,12 +91,12 @@ public:
     BOOL AdvanceGrowIn(s32 a);
     BOOL AdvanceFlyOff(s32 a);
     void AdvanceCurrentFunc(s32 a);
-    BOOL SetCurrentFunc(Unk02178b04Fn a, s32 b);
+    BOOL SetCurrentFunc(JugemFn a, s32 b);
 
     /* 3f4 */ ModelRenderAnimation mJugemCloudAndBodyNsbmdAndNsbca[2];
     /* 544 */ AnimationHolder mJugemWaitNsbtp;
-    /* 570 */ Unk02178b04Fn mCurrentFunc;
-    /* 578 */ Unk02178b04Fn mPrevFunc;
+    /* 570 */ JugemFn mCurrentFunc;
+    /* 578 */ JugemFn mPrevFunc;
     /* 580 */ ColliderParams mColliderParams;
     /* 59c */ Vector mThrowNodePos;
     /* 5ac */ s32 mCarriedObjectId;

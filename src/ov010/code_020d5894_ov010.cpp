@@ -53,8 +53,8 @@ s32 AttributeRectMarker::TryInitOnCreate() {
         record.mFlags |= ATTRIBUTE_RECT_FLAG_ADD_CELL_BIT;
     }
     gTileMapView->AddAttributeRect(&record, mContainingRectId, 0, 0);
-    if (data_ov000_020ca2ac != NULL) {
-        *data_ov000_020ca2ac |= 1;
+    if (gLastEntryFlagsPointer != NULL) {
+        *gLastEntryFlagsPointer |= 1;
     }
     return 0;
 }

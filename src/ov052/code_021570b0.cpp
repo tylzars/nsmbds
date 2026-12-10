@@ -662,7 +662,7 @@ void OpponentSearchScreen::AdvanceEntryRequestPage() {
             return;
         }
     } else {
-        isLinkConnected = data_02088800 == 2;
+        isLinkConnected = gConnectionLevel == 2;
         if (isLinkConnected) {
             RequestPageAndStartTimer(&gConnectPage, 30, 1);
             mTextPanel.StopCycle();
@@ -768,7 +768,7 @@ void OpponentSearchScreen::AdvanceConnectPage() {
             break;
         }
         case OPPONENT_SEARCH_CONNECT_STEP_WAIT_LINK_CONNECTED: {
-            BOOL isLinkConnected = data_02088800 == 2;
+            BOOL isLinkConnected = gConnectionLevel == 2;
             if (isLinkConnected) {
                 if (gPresentParticipantCount != 2) {
                     gStatusBits |= 0x8000;
@@ -799,7 +799,7 @@ void OpponentSearchScreen::AdvanceConnectPage() {
             }
             break;
         case OPPONENT_SEARCH_CONNECT_STEP_WAIT_THREAD_END: {
-            BOOL isStillLinkConnected = data_02088800 == 2;
+            BOOL isStillLinkConnected = gConnectionLevel == 2;
             if (!isStillLinkConnected || TryFreeThreadStackIfTerminated() == 0) {
                 break;
             }

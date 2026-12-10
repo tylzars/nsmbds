@@ -525,7 +525,7 @@ BOOL PickupCoin::AdvanceNormalState() {
         boundsRect.mOffsetY = mBoundsOffset.mY << 12;
         boundsRect.mHalfWidth = mEndBoundsSize.mX << 11;
         boundsRect.mHalfHeight = mEndBoundsSize.mY << 11;
-        if (func_ov000_0209ae88(&mPos, &boundsRect, mContainingRectId)) {
+        if (IsBoundsOutsideRectById(&mPos, &boundsRect, mContainingRectId)) {
             if (mVelocity.y < 0) {
                 RequestEnd();
             }

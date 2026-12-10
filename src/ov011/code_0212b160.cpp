@@ -82,27 +82,27 @@ BOOL SlotPlayerState::IsDownKeyPressed() {
 }
 
 BOOL SlotPlayerState::IsProjectileMaskPressed() {
-    return mPressedBits & data_020876b0[mOwnerSlot].mProjectileMask;
+    return mPressedBits & gSlotActionMasks[mOwnerSlot].mProjectileMask;
 }
 
 BOOL SlotPlayerState::IsProjectileMaskDown() {
-    return mDownBits & data_020876b0[mOwnerSlot].mProjectileMask;
+    return mDownBits & gSlotActionMasks[mOwnerSlot].mProjectileMask;
 }
 
 BOOL SlotPlayerState::IsJumpMaskPressed() {
-    return mPressedBits & data_020876b0[mOwnerSlot].mJumpMask;
+    return mPressedBits & gSlotActionMasks[mOwnerSlot].mJumpMask;
 }
 
 BOOL SlotPlayerState::IsJumpMaskDown() {
-    return mDownBits & data_020876b0[mOwnerSlot].mJumpMask;
+    return mDownBits & gSlotActionMasks[mOwnerSlot].mJumpMask;
 }
 
 BOOL SlotPlayerState::IsRunMaskPressed() {
-    return mPressedBits & data_020876b0[mOwnerSlot].mRunMask;
+    return mPressedBits & gSlotActionMasks[mOwnerSlot].mRunMask;
 }
 
 BOOL SlotPlayerState::IsRunMaskDown() {
-    return mDownBits & data_020876b0[mOwnerSlot].mRunMask;
+    return mDownBits & gSlotActionMasks[mOwnerSlot].mRunMask;
 }
 
 BOOL SlotPlayerState::IsOnlyUpKeyDown() {
@@ -217,7 +217,7 @@ BOOL SlotPlayerState::IsUpKeyDownWithoutHorizontal() {
 
 s32 SlotPlayerState::GetPressedDirectionJumpRunBits() {
     s32 slot = mOwnerSlot;
-    return mPressedBits & (data_020876b0[slot].mJumpMask | 0xf0 | data_020876b0[slot].mRunMask);
+    return mPressedBits & (gSlotActionMasks[slot].mJumpMask | 0xf0 | gSlotActionMasks[slot].mRunMask);
 }
 
 BOOL SlotPlayerState::IsJumpKeyPressedRecently() {
@@ -808,7 +808,7 @@ void RefreshSlotViewCenterAndVelocity(SlotPlayer *a, s32 b) {
             w.z = u.z;
             break;
         case 1:
-            t = &data_ov000_020caeb8[b];
+            t = &gSlotViewCenterPos[b];
             w.x = t->x;
             w.y = t->y;
             w.z = t->z;
@@ -818,7 +818,7 @@ void RefreshSlotViewCenterAndVelocity(SlotPlayer *a, s32 b) {
             ApproachTargetValueByFraction(&w.x, x.mX, 0x200, 0x6000, 0x1000);
             break;
         case 2:
-            t = &data_ov000_020caeb8[b];
+            t = &gSlotViewCenterPos[b];
             w.x = t->x;
             w.y = t->y;
             w.z = t->z;
@@ -829,13 +829,13 @@ void RefreshSlotViewCenterAndVelocity(SlotPlayer *a, s32 b) {
             ApproachTargetValueByFraction(&w.y, x.mY, 0x200, 0x6000, 0x1000);
             break;
         case 3:
-            t = &data_ov000_020caeb8[b];
+            t = &gSlotViewCenterPos[b];
             w.x = t->x;
             w.y = t->y;
             w.z = t->z;
             break;
         case 4:
-            t = &data_ov000_020caeb8[b];
+            t = &gSlotViewCenterPos[b];
             w.x = t->x;
             w.y = t->y;
             w.z = t->z;
@@ -848,7 +848,7 @@ void RefreshSlotViewCenterAndVelocity(SlotPlayer *a, s32 b) {
             break;
         case 5: {
             s32 r;
-            t = &data_ov000_020caeb8[b];
+            t = &gSlotViewCenterPos[b];
             w.x = t->x;
             w.y = t->y;
             w.z = t->z;
@@ -864,7 +864,7 @@ void RefreshSlotViewCenterAndVelocity(SlotPlayer *a, s32 b) {
         }
         default: {
             s32 r;
-            t = &data_ov000_020caeb8[b];
+            t = &gSlotViewCenterPos[b];
             w.x = t->x;
             w.y = t->y;
             w.z = t->z;
@@ -879,9 +879,9 @@ void RefreshSlotViewCenterAndVelocity(SlotPlayer *a, s32 b) {
             break;
         }
     }
-    data_ov000_020caeb8[b].x = w.x;
-    data_ov000_020caeb8[b].y = w.y;
-    data_ov000_020caeb8[b].z = w.z;
+    gSlotViewCenterPos[b].x = w.x;
+    gSlotViewCenterPos[b].y = w.y;
+    gSlotViewCenterPos[b].z = w.z;
     gSlotViewVelocity[b].x = a->mVelocity.x;
     gSlotViewVelocity[b].y = a->mVelocity.y;
     gSlotViewVelocity[b].z = a->mVelocity.z;

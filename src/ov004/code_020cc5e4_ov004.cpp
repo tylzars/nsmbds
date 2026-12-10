@@ -46,7 +46,7 @@ DropSlot::DropSlot() {
 DropSlot::~DropSlot() {}
 
 s32 GameOverScreen::TryInitOnCreate() {
-    data_0208588c[0] = (Unk02003bf8E *) AcquireHeapFileInActiveSlots(FILE_UISTUDIO_UI_O_1P_GAMEOVER_U_BNCL, 0);
+    gLayoutFiles[0] = (Unk02003bf8E *) AcquireHeapFileInActiveSlots(FILE_UISTUDIO_UI_O_1P_GAMEOVER_U_BNCL, 0);
     for (s32 i = 0; i < 8; i++) {
         mSlots[i].mSlotIndex = i;
     }
@@ -155,7 +155,7 @@ void DropSlot::AdvanceState() {
 
 void DropSlot::StartFall() {
     u8 slotIndex = mSlotIndex;
-    Unk02003bf8B *entries = data_0208588c[0]->mEntries;
+    Unk02003bf8B *entries = gLayoutFiles[0]->mEntries;
     mX = entries[slotIndex].mX;
     mTargetY = entries[slotIndex].mY;
     mY = gSlotStartY[mSlotIndex];

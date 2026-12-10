@@ -1140,7 +1140,7 @@ void MultiDropBinScene::AdvanceActorSequenceAndUnblock(s32 actorIndex) {
 void MultiDropBinScene::DrawRemainingCountAndActor() {
     if (mIsRemainingCountShown != 0) {
         s32 countDrawLeft = 144;
-        if (data_0203bcd4 == 85) {
+        if (gRegionCode == 85) {
             countDrawLeft += 38;
         }
         DrawNumberByDivision(countDrawLeft, 88, mFilledBinsRemaining, 1, -1, -1, 0);
@@ -1377,7 +1377,7 @@ void MultiDropBinScene::ShowButtons() {
             mButtons[i].mIsShown = 1;
             mButtons[i].mIsTouched = 0;
             mButtons[i].mPosX = 224;
-            if (data_0203bcd4 == 85) {
+            if (gRegionCode == 85) {
                 mButtons[i].mPosX -= 16;
             }
             mButtons[i].mPosY = 16;
@@ -1400,7 +1400,7 @@ void MultiDropBinScene::AdvanceButtons() {
                     }
                     if (isPressed) {
                         s32 boxHalfWidth = 24;
-                        if (data_0203bcd4 == 85) {
+                        if (gRegionCode == 85) {
                             boxHalfWidth += 16;
                         }
                         s32 touchOffsetLeft = gTouchRecords[mCurrentPlayer].mX - mButtons[i].mPosX;

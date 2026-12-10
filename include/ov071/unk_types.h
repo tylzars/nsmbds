@@ -97,7 +97,7 @@ public:
     BOOL SetCurrentFunc(Unk02179894Fn a, s32 b);
 
     /* 3f4 */ ModelRenderAnimation mKabochanNsbmdAndNsbca;
-    /* 49c */ UnkStruct_02018f28 mKabochanNsbtp;
+    /* 49c */ AnimationHolderBase mKabochanNsbtp;
     /* 4b4 */ u8 pad_4b4[0xc];
     /* 4c0 */ Unk02179894Fn mCurrentFunc;
     /* 4c8 */ s8 mCurrentFuncStep;

@@ -82,7 +82,7 @@ public:
     BOOL SetCurrentFunc(Unk02143c2cFn a, s32 b);
 
     /* 3f4 */ ModelRenderAnimation mBakudanNsbmdAndNsbca;
-    /* 49c */ UnkStruct_02018f28 mBakudanNsbtp;
+    /* 49c */ AnimationHolderBase mBakudanNsbtp;
     /* 4b4 */ u8 pad_4b4[8];
     /* 4bc */ Unk02143c2cFn mCurrentFunc;
     /* 4c4 */ s32 mUnk_4c4;

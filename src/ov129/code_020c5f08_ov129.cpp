@@ -327,7 +327,7 @@ void MultiTokenScene::SetupLayout() {
         mUnk_358 = 9999;
     }
     mUnk_330 = 0;
-    s32 level = data_ov130_02139600;
+    s32 level = gSelectedLevel;
     if (level == 0) {
         mTokenCount = 1;
     } else if (level == 1) {

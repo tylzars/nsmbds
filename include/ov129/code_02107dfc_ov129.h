@@ -52,13 +52,13 @@ public:
     /* 1c */ s32 mTeamTableIndex;
 };
 
-class UnkStruct_021087ac;
-typedef void (UnkStruct_021087ac::*Unk021087acFn)();
+class MultiMissileScene;
+typedef void (MultiMissileScene::*Unk021087acFn)();
 
-class UnkStruct_021087ac : public MultiCameraScene {
+class MultiMissileScene : public MultiCameraScene {
 public:
     void LoadBgAndObjGraphics();
-    virtual ~UnkStruct_021087ac();
+    virtual ~MultiMissileScene();
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
     virtual s32 AdvanceOnExecute();

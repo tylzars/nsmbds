@@ -276,4 +276,4 @@ const TileBoundsRecord data_ov121_0218df3c = {0x6002001, -0x14000, 0x13000, {0}}
 const s16 data_ov121_0218df5c[4][2] = {{0, 0}, {0x1000, -0x1000}, {0x1800, -0x1800}, {0x2000, -0x2000}};
 const TileBoundsRecord data_ov121_0218df2c = {0x16002001, -0x14000, 0x13000, {0x30000}};
 const ColliderParams data_ov121_0218df80 = {0,   0x1f000, 0x18000, 0x18000, 4,
-                                            0xa, 0x93,    0,       0,       (Unk020a4820Fn) func_ov121_0218d700};
+                                            0xa, 0x93,    0,       0,       (ColliderContactFn) func_ov121_0218d700};

@@ -11,10 +11,10 @@ const ColliderParams gHiddenBlockColliderParams = {0, 0, 0x8000, 0x8000, 4,
 inline Vector::Vector() {}
 
 Process *func_ov010_020f584c(void) {
-    return new UnkStruct_021270c8;
+    return new TiledPartQuadBar;
 }
 
-s32 UnkStruct_021270c8::TryCreateModelsOrLocateTexture() {
+s32 TiledPartQuadBar::TryCreateModelsOrLocateTexture() {
     return TryFillPartQuadBarTextureParams(mPartQuadBar.mTextureParams);
 }
 
@@ -24,7 +24,7 @@ void func_ov010_020f5834(void) {}
 
 void func_ov010_020f5830(void) {}
 
-BOOL UnkStruct_021270c8::SetCurrentFunc(Unk021270c8Fn newFunc, s32 handlerArg) {
+BOOL TiledPartQuadBar::SetCurrentFunc(Unk021270c8Fn newFunc, s32 handlerArg) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
             mCurrentFuncStep = -1;
@@ -39,7 +39,7 @@ BOOL UnkStruct_021270c8::SetCurrentFunc(Unk021270c8Fn newFunc, s32 handlerArg) {
     return TRUE;
 }
 
-BOOL UnkStruct_021270c8::AdvanceRotateAndAccelerate(s32 handlerArg) {
+BOOL TiledPartQuadBar::AdvanceRotateAndAccelerate(s32 handlerArg) {
     if (mCurrentFuncStep == 0) {
         mVelocity.y = 0x6000;
         mAcceleration.y = 0x400;
@@ -88,7 +88,7 @@ BOOL UnkStruct_021270c8::AdvanceRotateAndAccelerate(s32 handlerArg) {
     return TRUE;
 }
 
-BOOL UnkStruct_021270c8::AdvanceEndTimerAlternateOffset(s32 handlerArg) {
+BOOL TiledPartQuadBar::AdvanceEndTimerAlternateOffset(s32 handlerArg) {
     if (mCurrentFuncStep == 0) {
         mCollider.SetupCollider(this, &data_ov010_02122568, 0);
         mEndTimer = 0xb4;
@@ -111,7 +111,7 @@ BOOL UnkStruct_021270c8::AdvanceEndTimerAlternateOffset(s32 handlerArg) {
     return TRUE;
 }
 
-BOOL UnkStruct_021270c8::AdvanceMoveAndShorten(s32 handlerArg) {
+BOOL TiledPartQuadBar::AdvanceMoveAndShorten(s32 handlerArg) {
     s32 distance;
     if (mCurrentFuncStep == 0) {
         mOffsetTileCount = 1;

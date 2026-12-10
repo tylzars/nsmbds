@@ -50,9 +50,9 @@ public:
 
     /* 3f4 */ ModelRender mFSnakeNsbmd;
     /* 484 */ ModelRender mFBodyNsbmd;
-    /* 514 */ UnkStruct_02018f28 mFSnakeNsbtp;
+    /* 514 */ AnimationHolderBase mFSnakeNsbtp;
     /* 52c */ u8 pad_52c[0x534 - 0x52c];
-    /* 534 */ UnkStruct_02018f28 mFBodyNsbtp;
+    /* 534 */ AnimationHolderBase mFBodyNsbtp;
     /* 54c */ u8 pad_54c[0x554 - 0x54c];
     /* 554 */ Unk0213ed58Fn mCurrentFunc;
     /* 55c */ Collider mTrailColliders[4];

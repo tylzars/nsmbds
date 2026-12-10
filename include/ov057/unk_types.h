@@ -113,7 +113,7 @@ extern const s32 gChainLinkScale;
 extern const s32 gChainTrailOffsetY;
 
 class Wanwan;
-typedef BOOL (Wanwan::*Unk02175764Fn)(s32);
+typedef BOOL (Wanwan::*WanwanFn)(s32);
 
 class Collider;
 
@@ -142,10 +142,10 @@ public:
     void MarkHomePoint();
     BOOL AdvanceRotationToFacing();
     void AdvanceCurrentFunc(s32 a);
-    BOOL SetCurrentFunc(Unk02175764Fn a, s32 b);
+    BOOL SetCurrentFunc(WanwanFn a, s32 b);
 
     /* 3f4 */ WanwanChain mChain;
-    /* 7c4 */ Unk02175764Fn mCurrentFunc;
+    /* 7c4 */ WanwanFn mCurrentFunc;
     /* 7cc */ ModelRenderAnimation mWanwanNsbmdAndNsbca;
     /* 874 */ Vector mHomePos;
     /* 884 */ Vector mAnchorPos;

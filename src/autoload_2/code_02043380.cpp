@@ -101,20 +101,20 @@ s16 ComputeAngleFromComponents(s32 firstComponent, s32 secondComponent) {
     return (s16) angle;
 }
 
-Unk02043750 *func_02043b58(Unk02043750 *a) {
+TreeLink *func_02043b58(TreeLink *a) {
     ClearTreeLinks(a);
     return a;
 }
 
-void ClearTreeLinks(Unk02043750 *link) {
+void ClearTreeLinks(TreeLink *link) {
     link->mUnk_00 = NULL;
     link->mUnk_04 = NULL;
     link->mUnk_08 = NULL;
     link->mUnk_0c = NULL;
 }
 
-BOOL AddTreeLinkAsLastChildOrRoot(ObjectTree *tree, ObjectTreeLink *link, Unk02043750 *parent) {
-    Unk02043750 *sibling;
+BOOL AddTreeLinkAsLastChildOrRoot(ObjectTree *tree, ObjectTreeLink *link, TreeLink *parent) {
+    TreeLink *sibling;
 
     if (link != NULL) {
         if (parent != NULL) {
@@ -141,8 +141,8 @@ BOOL AddTreeLinkAsLastChildOrRoot(ObjectTree *tree, ObjectTreeLink *link, Unk020
     return TRUE;
 }
 
-BOOL TryRemoveLeafTreeLink(ObjectTree *tree, Unk02043750 *link) {
-    Unk02043750 *c;
+BOOL TryRemoveLeafTreeLink(ObjectTree *tree, TreeLink *link) {
+    TreeLink *c;
 
     if (link != NULL) {
         if (link->mUnk_04 != NULL) {
@@ -172,8 +172,8 @@ BOOL TryRemoveLeafTreeLink(ObjectTree *tree, Unk02043750 *link) {
     return TRUE;
 }
 
-ObjectTreeLink *ComputeNextLinkDepthFirst(Unk02043750 *link) {
-    Unk02043750 *nextLink;
+ObjectTreeLink *ComputeNextLinkDepthFirst(TreeLink *link) {
+    TreeLink *nextLink;
 
     nextLink = link->mUnk_04;
     if (nextLink == NULL) {
@@ -182,8 +182,8 @@ ObjectTreeLink *ComputeNextLinkDepthFirst(Unk02043750 *link) {
     return (ObjectTreeLink *) nextLink;
 }
 
-Unk02043750 *ComputeNextLinkAfterSubtree(Unk02043750 *link) {
-    Unk02043750 *b;
+TreeLink *ComputeNextLinkAfterSubtree(TreeLink *link) {
+    TreeLink *b;
 
     b = link->mUnk_0c;
     if (b != NULL) {

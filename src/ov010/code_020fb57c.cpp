@@ -30,62 +30,62 @@ u8 data_ov010_021277c8[12] = {14, 14, 14, 14, 15, 15, 15, 15, 1, 1, 0, 0};
 u8 *data_ov010_0212771c[2] = {data_ov010_021277c8, data_ov010_021277bc};
 OamSourceEntry *data_ov010_021276e4[2] = {data_ov052_0215c84c, data_ov052_0215c84c};
 OamSourceEntry *data_ov010_02127764[2] = {data_ov054_0216f6c8, data_ov054_0216f6c8};
-static inline Unk02127840Fn func_ov010_021276ec_inline() {
+static inline RoundBannerFn func_ov010_021276ec_inline() {
     return &RoundBanner::InitStart;
 }
-static inline Unk02127840Fn func_ov010_021276f4_inline() {
+static inline RoundBannerFn func_ov010_021276f4_inline() {
     return &RoundBanner::InitDropIn;
 }
-static inline Unk02127840Fn func_ov010_02127774_inline() {
+static inline RoundBannerFn func_ov010_02127774_inline() {
     return &RoundBanner::InitScaleIn;
 }
-static inline Unk02127840Fn func_ov010_021276dc_inline() {
+static inline RoundBannerFn func_ov010_021276dc_inline() {
     return &RoundBanner::InitSlideInWithHold;
 }
 
-static inline Unk02127840Fn func_ov010_021277b4_inline() {
+static inline RoundBannerFn func_ov010_021277b4_inline() {
     return &RoundBanner::InitDropInWithHold;
 }
 
-static inline Unk02127840Fn func_ov010_021277ac_inline() {
+static inline RoundBannerFn func_ov010_021277ac_inline() {
     return &RoundBanner::AdvanceHoldThenSlide;
 }
 
-static inline Unk02127840Fn func_ov010_021277a4_inline() {
+static inline RoundBannerFn func_ov010_021277a4_inline() {
     return &RoundBanner::InitRecordAndY;
 }
 
-static inline Unk02127840Fn func_ov010_0212779c_inline() {
+static inline RoundBannerFn func_ov010_0212779c_inline() {
     return &RoundBanner::NopDraw;
 }
 
-static inline Unk02127840Fn func_ov010_02127794_inline() {
+static inline RoundBannerFn func_ov010_02127794_inline() {
     return &RoundBanner::DrawAtPosition;
 }
 
-static inline Unk02127840Fn func_ov010_0212778c_inline() {
+static inline RoundBannerFn func_ov010_0212778c_inline() {
     return &RoundBanner::DrawWithStretch;
 }
 
-static inline Unk02127840Fn func_ov010_02127784_inline() {
+static inline RoundBannerFn func_ov010_02127784_inline() {
     return &RoundBanner::DrawAtScreenCenter;
 }
 
-static inline Unk02127840Fn func_ov010_0212777c_inline() {
+static inline RoundBannerFn func_ov010_0212777c_inline() {
     return &RoundBanner::DrawAtCenterX;
 }
 
-static inline Unk02127840Fn func_ov010_02127714_inline() {
+static inline RoundBannerFn func_ov010_02127714_inline() {
     return &RoundBanner::DrawAtPosition;
 }
 
-static inline Unk02127840Fn func_ov010_0212776c_inline() {
+static inline RoundBannerFn func_ov010_0212776c_inline() {
     return &RoundBanner::DrawWithStretch;
 }
 
 u32 data_ov010_0212770c[2] = {0x692, 0x68e};
 
-static inline Unk02127840Fn func_ov010_0212775c_inline() {
+static inline RoundBannerFn func_ov010_0212775c_inline() {
     return &RoundBanner::InitSlideIn;
 }
 
@@ -93,23 +93,23 @@ u32 data_ov010_02127704[2] = {0xc5060693, 0xc504068f};
 
 u32 data_ov010_0212774c[2] = {0xc5080696, 0xc5050691};
 
-static inline Unk02127840Fn func_ov010_02127744_inline() {
+static inline RoundBannerFn func_ov010_02127744_inline() {
     return &RoundBanner::AdvanceDropInAndOut;
 }
 
-static inline Unk02127840Fn func_ov010_02127734_inline() {
+static inline RoundBannerFn func_ov010_02127734_inline() {
     return &RoundBanner::AdvanceScaleOrRequestEnd;
 }
 
-static inline Unk02127840Fn func_ov010_0212773c_inline() {
+static inline RoundBannerFn func_ov010_0212773c_inline() {
     return &RoundBanner::AdvanceScaleInThenCompare;
 }
 
-static inline Unk02127840Fn func_ov010_0212772c_inline() {
+static inline RoundBannerFn func_ov010_0212772c_inline() {
     return &RoundBanner::AdvanceSlideInAndOut;
 }
 
-static inline Unk02127840Fn func_ov010_02127724_inline() {
+static inline RoundBannerFn func_ov010_02127724_inline() {
     return &RoundBanner::AdvanceHoldThenDrop;
 }
 
@@ -132,7 +132,7 @@ s32 RoundBanner::TryInitOnCreate() {
             gIsSeqResumeAllowed = 0;
         }
     }
-    static Unk02127840Fn handlers[7] = {func_ov010_021276ec_inline(), func_ov010_0212775c_inline(),
+    static RoundBannerFn handlers[7] = {func_ov010_021276ec_inline(), func_ov010_0212775c_inline(),
                                         func_ov010_021276f4_inline(), func_ov010_02127774_inline(),
                                         func_ov010_021277a4_inline(), func_ov010_021276dc_inline(),
                                         func_ov010_021277b4_inline()};
@@ -150,7 +150,7 @@ s32 RoundBanner::Release() {
 void RoundBanner::NotifyEndRequested() {}
 
 s32 RoundBanner::DrawObject() {
-    static Unk02127840Fn handlers[7] = {func_ov010_0212779c_inline(), func_ov010_02127794_inline(),
+    static RoundBannerFn handlers[7] = {func_ov010_0212779c_inline(), func_ov010_02127794_inline(),
                                         func_ov010_0212778c_inline(), func_ov010_02127784_inline(),
                                         func_ov010_0212777c_inline(), func_ov010_02127714_inline(),
                                         func_ov010_0212776c_inline()};
@@ -158,7 +158,7 @@ s32 RoundBanner::DrawObject() {
     return 1;
 }
 
-static inline Unk02127840Fn func_ov010_021276fc_inline() {
+static inline RoundBannerFn func_ov010_021276fc_inline() {
     return &RoundBanner::AdvanceStart;
 }
 
@@ -167,7 +167,7 @@ ProcessKindRecord gRoundBannerRecord = {{CreateRoundBanner, 0x12, 0x19}, 0};
 u8 data_ov010_021277bc[12] = {14, 14, 14, 14, 15, 15, 15, 15, 3, 3, 0, 0};
 
 s32 RoundBanner::AdvanceOnExecute() {
-    static Unk02127840Fn handlers[7] = {func_ov010_021276fc_inline(), func_ov010_0212772c_inline(),
+    static RoundBannerFn handlers[7] = {func_ov010_021276fc_inline(), func_ov010_0212772c_inline(),
                                         func_ov010_02127744_inline(), func_ov010_02127734_inline(),
                                         func_ov010_0212773c_inline(), func_ov010_021277ac_inline(),
                                         func_ov010_02127724_inline()};

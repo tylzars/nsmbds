@@ -33,7 +33,7 @@ extern PlaneVector data_ov000_020cc164[4];
 
 class WorldObject;
 class Collider;
-typedef void (*Unk020a4820Fn)(Collider *, Collider *);
+typedef void (*ColliderContactFn)(Collider *, Collider *);
 
 typedef struct ColliderParams {
     /* 00 */ s32 mOffsetX;
@@ -45,7 +45,7 @@ typedef struct ColliderParams {
     /* 12 */ u16 mCategoryMask;
     /* 14 */ u16 mSecondCategoryMask;
     /* 16 */ u16 mFlags;
-    /* 18 */ Unk020a4820Fn mContactCallback;
+    /* 18 */ ColliderContactFn mContactCallback;
 } ColliderParams;
 
 #define COLLIDER_DISABLED_ACTIONS_BLOCKED 1
@@ -194,7 +194,7 @@ extern u8 data_ov000_020caca0[2];
 extern u8 data_ov000_020cacac[2];
 extern u8 data_ov000_020cacd4[2];
 extern u16 data_ov000_020cad50[2];
-extern s32 data_ov000_020cad6c[2];
+extern s32 gLeftScrollBounds[2];
 extern s32 data_ov000_020cad74[2];
 extern s32 gViewTop[2];
 extern s32 gViewWidth[2];
@@ -219,7 +219,7 @@ struct Unk020b16a0B {
 
 extern Unk020b16a0B gHorizontalScrolls[2];
 extern Unk020b16a0B gVerticalScrolls[2];
-extern Vector data_ov000_020caeb8[2];
+extern Vector gSlotViewCenterPos[2];
 extern Vector gSlotViewVelocity[2];
 
 class CameraProcess : public EndOnFailedCreateProcess {

@@ -313,7 +313,7 @@ s32 RotatingBlock::TryInitOnCreate() {
     } else {
         mSequenceIndex = 1;
     }
-    if ((*data_ov000_020ca2ac & 2) == 0) {
+    if ((*gLastEntryFlagsPointer & 2) == 0) {
         mIsStopped = 0;
     } else {
         mIsStopped = 1;

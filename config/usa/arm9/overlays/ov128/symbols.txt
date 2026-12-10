@@ -534,38 +534,38 @@ _ZN10ChainScene15TryInitOnCreateEv kind:function(arm,size=0x1b0) addr:0x020d4688
 _ZN10ChainScene17LoadMainAndSubBg3Ev kind:function(arm,size=0x17c) addr:0x020d4838
 _Z16CreateChainScenev kind:function(arm,size=0x64) addr:0x020d49b4
 _ZN5ChainC1Ev kind:function(arm,size=0x3c) addr:0x020d4a18
-_ZN18UnkStruct_020d4a54D1Ev kind:function(arm,size=0xa0) addr:0x020d4a54 weak
-_ZN18UnkStruct_020d4a54D0Ev kind:function(arm,size=0xa8) addr:0x020d4af4 weak
-_ZN18UnkStruct_020d4b9cD1Ev kind:function(arm,size=0x18) addr:0x020d4b9c
-_ZN18UnkStruct_020d4b9c9DrawPopupEv kind:function(arm,size=0x58) addr:0x020d4bb4
-_ZN18UnkStruct_020d4b9c11UpdatePopupEv kind:function(arm,size=0x6c) addr:0x020d4c0c
-_ZN18UnkStruct_020d4b9c14InitAtPositionEiii kind:function(arm,size=0xb4) addr:0x020d4c78
-_ZN18UnkStruct_020d4b9c20RemoveFromActiveListEv kind:function(arm,size=0x4c) addr:0x020d4d2c
-_ZN18UnkStruct_020d4b9c15AddToActiveListEv kind:function(arm,size=0x18) addr:0x020d4d78
+_ZN9JumpSceneD1Ev kind:function(arm,size=0xa0) addr:0x020d4a54 weak
+_ZN9JumpSceneD0Ev kind:function(arm,size=0xa8) addr:0x020d4af4 weak
+_ZN11NumberPopupD1Ev kind:function(arm,size=0x18) addr:0x020d4b9c
+_ZN11NumberPopup9DrawPopupEv kind:function(arm,size=0x58) addr:0x020d4bb4
+_ZN11NumberPopup11UpdatePopupEv kind:function(arm,size=0x6c) addr:0x020d4c0c
+_ZN11NumberPopup14InitAtPositionEiii kind:function(arm,size=0xb4) addr:0x020d4c78
+_ZN11NumberPopup20RemoveFromActiveListEv kind:function(arm,size=0x4c) addr:0x020d4d2c
+_ZN11NumberPopup15AddToActiveListEv kind:function(arm,size=0x18) addr:0x020d4d78
 _Z16DrawNumberPopupsv kind:function(arm,size=0x30) addr:0x020d4d90
 _Z18UpdateNumberPopupsv kind:function(arm,size=0x58) addr:0x020d4dc0
 _Z17ClearNumberPopupsv kind:function(arm,size=0x68) addr:0x020d4e18
 _Z14AddNumberPopupiii kind:function(arm,size=0x6c) addr:0x020d4e80
-_ZN18UnkStruct_020d4b9c9SetupPoolEi kind:function(arm,size=0x38) addr:0x020d4eec
-_ZN18UnkStruct_020d4a547ReleaseEv kind:function(arm,size=0x18) addr:0x020d4f24
-_ZN18UnkStruct_020d4a5422TryContinueVBlankWriteEv kind:function(arm,size=0x9c) addr:0x020d4f3c
-_ZN18UnkStruct_020d4a5410DrawObjectEv kind:function(arm,size=0xc4) addr:0x020d4fd8
+_ZN11NumberPopup9SetupPoolEi kind:function(arm,size=0x38) addr:0x020d4eec
+_ZN9JumpScene7ReleaseEv kind:function(arm,size=0x18) addr:0x020d4f24
+_ZN9JumpScene22TryContinueVBlankWriteEv kind:function(arm,size=0x9c) addr:0x020d4f3c
+_ZN9JumpScene10DrawObjectEv kind:function(arm,size=0xc4) addr:0x020d4fd8
 _Z17SetupGlobalLightsv kind:function(arm,size=0x100) addr:0x020d509c
-_ZN18UnkStruct_020d4a5416AdvanceOnExecuteEv kind:function(arm,size=0x98) addr:0x020d519c
-_ZN18UnkStruct_020d4a5410NopHandlerEv kind:function(arm,size=0x4) addr:0x020d5234
-_ZN18UnkStruct_020d4a5429AdvanceSetLatestValueWhenDoneEv kind:function(arm,size=0x68) addr:0x020d5238
-_ZN18UnkStruct_020d4a5428AdvanceScrollThenEnterFinishEv kind:function(arm,size=0x6c) addr:0x020d52a0
-_ZN18UnkStruct_020d4a5421EnterScrollThenFinishEv kind:function(arm,size=0x2c) addr:0x020d530c
-_ZN18UnkStruct_020d4a5427AdvanceScrollAndLatestValueEv kind:function(arm,size=0x1ac) addr:0x020d5338
-_ZN18UnkStruct_020d4a5411EnterScrollEv kind:function(arm,size=0x2c) addr:0x020d54e4
-_ZN18UnkStruct_020d4a5432AdvanceStartTimerThenEnterScrollEv kind:function(arm,size=0x54) addr:0x020d5510
-_ZN18UnkStruct_020d4a5415EnterStartTimerEv kind:function(arm,size=0x50) addr:0x020d5564
-_ZN18UnkStruct_020d4a5415TryInitOnCreateEv kind:function(arm,size=0x200) addr:0x020d55b4
-_ZN18UnkStruct_020d4a547LoadBg2Ev kind:function(arm,size=0xe4) addr:0x020d57b4
-_ZN18UnkStruct_020d4a5419TryAllowSceneFinishEi kind:function(arm,size=0x20) addr:0x020d5898
-_ZN18UnkStruct_020d4a5417ResetForStartCodeEi kind:function(arm,size=0x44) addr:0x020d58b8
+_ZN9JumpScene16AdvanceOnExecuteEv kind:function(arm,size=0x98) addr:0x020d519c
+_ZN9JumpScene10NopHandlerEv kind:function(arm,size=0x4) addr:0x020d5234
+_ZN9JumpScene29AdvanceSetLatestValueWhenDoneEv kind:function(arm,size=0x68) addr:0x020d5238
+_ZN9JumpScene28AdvanceScrollThenEnterFinishEv kind:function(arm,size=0x6c) addr:0x020d52a0
+_ZN9JumpScene21EnterScrollThenFinishEv kind:function(arm,size=0x2c) addr:0x020d530c
+_ZN9JumpScene27AdvanceScrollAndLatestValueEv kind:function(arm,size=0x1ac) addr:0x020d5338
+_ZN9JumpScene11EnterScrollEv kind:function(arm,size=0x2c) addr:0x020d54e4
+_ZN9JumpScene32AdvanceStartTimerThenEnterScrollEv kind:function(arm,size=0x54) addr:0x020d5510
+_ZN9JumpScene15EnterStartTimerEv kind:function(arm,size=0x50) addr:0x020d5564
+_ZN9JumpScene15TryInitOnCreateEv kind:function(arm,size=0x200) addr:0x020d55b4
+_ZN9JumpScene7LoadBg2Ev kind:function(arm,size=0xe4) addr:0x020d57b4
+_ZN9JumpScene19TryAllowSceneFinishEi kind:function(arm,size=0x20) addr:0x020d5898
+_ZN9JumpScene17ResetForStartCodeEi kind:function(arm,size=0x44) addr:0x020d58b8
 _Z19func_ov128_020d58fcv kind:function(arm,size=0xfc) addr:0x020d58fc
-_ZN18UnkStruct_020d4b9cC1Ev kind:function(arm,size=0x18) addr:0x020d59f8
+_ZN11NumberPopupC1Ev kind:function(arm,size=0x18) addr:0x020d59f8
 _ZN9FindSceneD1Ev kind:function(arm,size=0x20) addr:0x020d5a10 weak
 _ZN9FindSceneD0Ev kind:function(arm,size=0x28) addr:0x020d5a30 weak
 _ZN9FindScene19ProcessDeleteResultEi kind:function(arm,size=0x9c) addr:0x020d5a58
@@ -2175,7 +2175,7 @@ data_ov128_02103068 kind:data(any) addr:0x02103068
 data_ov128_02103070 kind:data(any) addr:0x02103070
 data_ov128_02103078 kind:data(any) addr:0x02103078
 data_ov128_02103080 kind:data(any) addr:0x02103080
-data_ov128_02103088 kind:data(any) addr:0x02103088
+gDigitGlyphEntryLists kind:data(any) addr:0x02103088
 data_ov128_02103178 kind:data(any) addr:0x02103178
 data_ov128_0210317c kind:data(word[2]) addr:0x0210317c
 data_ov128_02103184 kind:data(any) addr:0x02103184
@@ -2416,7 +2416,7 @@ _ZTV11CameraScene kind:data(word[40]) addr:0x020fdf20
 _ZTV3Die kind:data(any) addr:0x020feebc
 _ZTV10NoTouchDie kind:data(any) addr:0x020feed0
 _ZTV18UnkStruct_020cbb68 kind:data(word[40]) addr:0x020fef78
-_ZTV18UnkStruct_020d4a54 kind:data(word[40]) addr:0x020ff3bc
+_ZTV9JumpScene kind:data(word[40]) addr:0x020ff3bc
 _ZTV9FindScene kind:data(word[40]) addr:0x020ff5bc
 _ZTV5Piece kind:data(any) addr:0x020ff990
 _ZTV9ShotScene kind:data(word[40]) addr:0x020ffc14

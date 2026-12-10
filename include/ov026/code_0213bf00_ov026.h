@@ -44,7 +44,7 @@ public:
     void SetCurrentFunc(Unk0213d88cFn a);
 
     /* 3f4 */ ModelRenderAnimation mHanabiNsbmdAndNsbca;
-    /* 49c */ UnkStruct_02018f28 mHanabiNsbtp;
+    /* 49c */ AnimationHolderBase mHanabiNsbtp;
     /* 4b4 */ u8 pad_4b4[8];
     /* 4bc */ Unk0213d88cFn mCurrentFunc;
     /* 4c4 */ Unk0213d88cFn mPrevFunc;
