@@ -89,8 +89,8 @@ BOOL Hanabi::func_ov026_0213d2b4() {
         }
         s32 v2 = data_ov000_020c4ed0[mFacing];
         if (mUnk_4f0 != 0) {
-            mUnk_4e0 = func_02022890(mUnk_4e0, 0xb0, mUnk_4cc, 0, 0, 0, 0);
-            mUnk_4e4 = func_02022890(mUnk_4e4, 0xb1, mUnk_4cc, 0, 0, 0, 0);
+            mUnk_4e0 = KeepOrAddEmitterEntry(mUnk_4e0, 0xb0, mUnk_4cc, 0, 0, 0, 0);
+            mUnk_4e4 = KeepOrAddEmitterEntry(mUnk_4e4, 0xb1, mUnk_4cc, 0, 0, 0, 0);
             if (mUnk_4ec < 0x30) {
                 SetCurrentFunc(&Hanabi::func_ov026_0213cc44);
                 return TRUE;
@@ -136,10 +136,10 @@ BOOL Hanabi::func_ov026_0213cfe0() {
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (mCurrentFuncStep != -1) {
         if (mUnk_4ec > 0x116) {
-            mUnk_4dc = func_02022890(mUnk_4dc, 0xaf, mUnk_4cc, 0, 0, 0, 0);
+            mUnk_4dc = KeepOrAddEmitterEntry(mUnk_4dc, 0xaf, mUnk_4cc, 0, 0, 0, 0);
         }
-        mUnk_4e0 = func_02022890(mUnk_4e0, 0xb0, mUnk_4cc, 0, 0, 0, 0);
-        mUnk_4e4 = func_02022890(mUnk_4e4, 0xb1, mUnk_4cc, 0, 0, 0, 0);
+        mUnk_4e0 = KeepOrAddEmitterEntry(mUnk_4e0, 0xb0, mUnk_4cc, 0, 0, 0, 0);
+        mUnk_4e4 = KeepOrAddEmitterEntry(mUnk_4e4, 0xb1, mUnk_4cc, 0, 0, 0, 0);
         AdvanceVelocityY();
         AdvancePositionByAngle();
         if (mMainTileContact.RefreshTopContactWithLine() != 0) {
@@ -165,8 +165,8 @@ BOOL Hanabi::func_ov026_0213cd88() {
         mVelocity.x = data_ov026_0213d780[mFacing];
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (mCurrentFuncStep != -1) {
-        mUnk_4e0 = func_02022890(mUnk_4e0, 0xb0, mUnk_4cc, 0, 0, 0, 0);
-        mUnk_4e4 = func_02022890(mUnk_4e4, 0xb1, mUnk_4cc, 0, 0, 0, 0);
+        mUnk_4e0 = KeepOrAddEmitterEntry(mUnk_4e0, 0xb0, mUnk_4cc, 0, 0, 0, 0);
+        mUnk_4e4 = KeepOrAddEmitterEntry(mUnk_4e4, 0xb1, mUnk_4cc, 0, 0, 0, 0);
         AdvanceVelocityY();
         AdvancePositionByAngle();
         if (mMainTileContact.RefreshTopContactWithLine() != 0) {
@@ -226,8 +226,8 @@ BOOL Hanabi::func_ov026_0213cc44() {
         mRotation.mAngleY = 0;
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (mCurrentFuncStep != -1) {
-        mUnk_4e0 = func_02022890(mUnk_4e0, 0xb0, mUnk_4cc, 0, 0, 0, 0);
-        mUnk_4e4 = func_02022890(mUnk_4e4, 0xb1, mUnk_4cc, 0, 0, 0, 0);
+        mUnk_4e0 = KeepOrAddEmitterEntry(mUnk_4e0, 0xb0, mUnk_4cc, 0, 0, 0, 0);
+        mUnk_4e4 = KeepOrAddEmitterEntry(mUnk_4e4, 0xb1, mUnk_4cc, 0, 0, 0, 0);
         AdvanceVelocityY();
         AdvancePositionByAngle();
         if (mMainTileContact.RefreshTopContactWithLine() != 0) {

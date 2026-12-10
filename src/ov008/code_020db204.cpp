@@ -109,8 +109,7 @@ BOOL LoadFilesAndTexPlttBase(void) {
     Unk02022cb4 *modelFile = func_02009c64(FILE_ENEMY_HAMMER_BROS_NSBMD, 0);
     if (modelFile != 0) {
         NNSG3dResMdlSet *modelSet = NNS_G3dGetMdlSet((NNSG3dResFileHeader *) modelFile);
-        NNSG3dResDictEntryHeader *e1 =
-            PTR_AT(NNSG3dResDictEntryHeader, &modelSet->mDict, modelSet->mDict.mOfsEntry);
+        NNSG3dResDictEntryHeader *e1 = PTR_AT(NNSG3dResDictEntryHeader, &modelSet->mDict, modelSet->mDict.mOfsEntry);
         NNSG3dResMdl *model = PTR_AT(NNSG3dResMdl, modelSet, e1->mUnk_04);
         Unk020207f4A *materialBlock = PTR_AT(Unk020207f4A, model, model->mOfsMat);
         NNSG3dResDictEntryHeader *e2 =
@@ -296,7 +295,7 @@ void ScriptedCursor::AdvanceFollowPath() {
                 CreateEmitterAt(13, &mNodePos);
                 mIsInAir = 1;
             } else {
-                mOnGroundObjectId = func_02022890(mOnGroundObjectId, 21, mNodePos, 0, 0, 0, 0);
+                mOnGroundObjectId = KeepOrAddEmitterEntry(mOnGroundObjectId, 21, mNodePos, 0, 0, 0, 0);
             }
             if (mFilePairIndex == 0) {
                 if (mCursorModel.mFrameIndexCounter.DoesStepPassFrame(3) != 0 ||

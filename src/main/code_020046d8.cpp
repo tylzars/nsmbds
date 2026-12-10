@@ -103,7 +103,7 @@ s32 func_020050d8(void) {
     return func_02005100(240, 120);
 }
 
-s32 func_020050c0(void) {
+s32 UpdateSoundRequestWrapper(void) {
     UpdateSoundRequest();
     return 0;
 }
@@ -124,7 +124,7 @@ void func_02004f3c(void) {
     u16 b;
 
     OS_InitIrqTable();
-    func_02005ab0();
+    ResetIrqQueuesAndSetWakeHandler();
     OS_EnableIrqMask(1);
     b = reg_OS_IME;
     reg_OS_IME = 1;
@@ -145,7 +145,7 @@ void func_02004f3c(void) {
         LoadBuildtimeText();
     }
     func_0202176c();
-    func_02010444(2);
+    InitConnectionState(2);
     InitTick();
     func_02044ad8(0x38000, 0);
     func_0200a9d0();
@@ -171,7 +171,7 @@ void func_02004f3c(void) {
     reg_GX_POWCNT |= 0x8000;
     LoadFontsAndResetTextSources();
     func_02013164();
-    func_02005620();
+    NopAfterSystemInit();
 }
 
 void MainLoop(void) {
@@ -190,9 +190,9 @@ void MainLoop(void) {
         data_0208b668++;
         NNS_G3dGeFlushBuffer();
         reg_G3_SWAP_BUFFERS = (data_02085a78 << 1) | data_02085a74;
-        func_0201031c();
+        WriteOwnRecordAndExchangeBytes();
         SuspendUntilIrqCountThenCallback();
-        func_02010094();
+        AdvanceConnection();
         FlushTextCanvases();
         func_02006f6c();
         UpdateSoundRequest();
@@ -221,7 +221,7 @@ void func_02004e20(void) {
     func_02012764();
 }
 
-void func_02004dfc(u32 a) {
+void InitFileIdRangeInsideOverlay(u32 a) {
     LoadOverlayOrHalt((u32) SDK_OVERLAY_OV001_ID);
     InitFileIdRangeFromBuildtime();
     DecrementOverlayCountOrHalt((u32) SDK_OVERLAY_OV001_ID);
@@ -235,11 +235,11 @@ void func_02004d90(s32 p) {
         InitSoundHeapAndCapture();
     }
     LoadOverlayOrHalt((u32) SDK_OVERLAY_OV000_ID);
-    func_02004dfc(a);
+    InitFileIdRangeInsideOverlay(a);
     AssignFileSlotIndices();
     data_0203981c = func_020050ec;
     data_02039820 = func_020050d8;
-    data_02039824 = func_020050c0;
+    data_02039824 = UpdateSoundRequestWrapper;
 }
 
 BOOL StartThreadOrRunDirectly(void (*threadFunction)(u32), u32 threadArgument, u32 priority, void *stackBlock,

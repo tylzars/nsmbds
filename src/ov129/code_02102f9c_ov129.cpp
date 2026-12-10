@@ -810,12 +810,12 @@ void Unk02105e3cB::ShrinkRadiusWithBurst(s32 shrinkAmount, PlaneVector *contactP
     u32 firstBurstId;
     {
         Vector firstBurstPos(burstColumn, burstRow, radius);
-        firstBurstId = func_02022890(0, 4, firstBurstPos, 0, 0, 0, 0);
+        firstBurstId = KeepOrAddEmitterEntry(0, 4, firstBurstPos, 0, 0, 0, 0);
     }
     u32 secondBurstId;
     {
         Vector secondBurstPos(burstPos);
-        secondBurstId = func_02022890(0, 5, secondBurstPos, 0, 0, 0, 0);
+        secondBurstId = KeepOrAddEmitterEntry(0, 5, secondBurstPos, 0, 0, 0, 0);
     }
     ParticleEmitter *firstBurstPtr = func_02022a04(firstBurstId);
     if (firstBurstPtr != 0) {
@@ -1281,12 +1281,12 @@ s32 UnkStruct_02105e3c::AdvanceOnExecute() {
                             u32 firstBurstId;
                             {
                                 Vector firstBurstPos(burstColumn, burstRow, 0x20000);
-                                firstBurstId = func_02022890(0, 4, firstBurstPos, 0, 0, 0, 0);
+                                firstBurstId = KeepOrAddEmitterEntry(0, 4, firstBurstPos, 0, 0, 0, 0);
                             }
                             u32 secondBurstId;
                             {
                                 Vector secondBurstPos(burstPos);
-                                secondBurstId = func_02022890(0, 5, secondBurstPos, 0, 0, 0, 0);
+                                secondBurstId = KeepOrAddEmitterEntry(0, 5, secondBurstPos, 0, 0, 0, 0);
                             }
                             ParticleEmitter *firstBurstPtr = func_02022a04(firstBurstId);
                             if (firstBurstPtr != 0) {

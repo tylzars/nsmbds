@@ -233,10 +233,10 @@ void func_0200f7f8(void) {
     t = data_02088800 == 2;
     if (t) {
         if (data_020887f4 != 0) {
-            a = func_0200eb10(0);
+            a = GetParticipantRandomSeed(0);
             for (i = 1; i < data_0208882c; i++) {
                 if (data_02088854[i] & 2) {
-                    if (a != func_0200eb10(i)) {
+                    if (a != GetParticipantRandomSeed(i)) {
                         gStatusBits |= 0x80;
                     }
                 }
@@ -252,11 +252,11 @@ void func_0200f7f8(void) {
         if (GetParticipantPayloadCode(0) != 2) {
             return;
         }
-        a = func_0200eb10(0);
+        a = GetParticipantRandomSeed(0);
         v1 = TRUE;
         for (b = 1; b < data_0208882c; b++) {
             if (data_02088854[b] & 2) {
-                if (a != func_0200eb10(b) || GetParticipantPayloadCode(b) != 2) {
+                if (a != GetParticipantRandomSeed(b) || GetParticipantPayloadCode(b) != 2) {
                     v1 = FALSE;
                     break;
                 }

@@ -714,12 +714,12 @@ void RibbonCharacter::AdvanceRisingMove() {
 
 static inline void func_ov128_020c0abc_inline1(u32 a, s32 x, s32 y, s32 z, s16 *c) {
     Vector v(x, y, z);
-    func_02022890(0, a, v, c, 0, 0, 0);
+    KeepOrAddEmitterEntry(0, a, v, c, 0, 0, 0);
 }
 
 static inline u32 func_ov128_020c0abc_inline3(u32 a, s32 x, s32 y, s32 z) {
     Vector v(x, y, z);
-    return func_02022890(a, 8, v, 0, 0, 0, 0);
+    return KeepOrAddEmitterEntry(a, 8, v, 0, 0, 0, 0);
 }
 
 void RibbonCharacter::StartImpulseMoveWithEmitters() {
@@ -1009,7 +1009,7 @@ void RibbonCharacter::AdvanceHandlerAndMove() {
             u32 objectId = mObjectId;
             {
                 Vector position(currentX, currentY, currentZ);
-                objectId = func_02022890(objectId, 8, position, 0, 0, 0, 0);
+                objectId = KeepOrAddEmitterEntry(objectId, 8, position, 0, 0, 0, 0);
             }
             mObjectId = objectId;
         }

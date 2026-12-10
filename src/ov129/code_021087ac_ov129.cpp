@@ -519,12 +519,12 @@ void StartBurstAtPos(Vector &pos) {
     u32 firstBurstId;
     {
         Vector v2(pos.x, pos.y, pos.z);
-        firstBurstId = func_02022890(0, 4, v2, 0, 0, 0, 0);
+        firstBurstId = KeepOrAddEmitterEntry(0, 4, v2, 0, 0, 0, 0);
     }
     u32 secondBurstId;
     {
         Vector v4(pos.x, pos.y, pos.z);
-        secondBurstId = func_02022890(0, 5, v4, 0, 0, 0, 0);
+        secondBurstId = KeepOrAddEmitterEntry(0, 5, v4, 0, 0, 0, 0);
     }
     ParticleEmitter *firstBurstPtr = func_02022a04(firstBurstId);
     ParticleEmitter *secondBurstPtr = func_02022a04(secondBurstId);

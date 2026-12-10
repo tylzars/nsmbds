@@ -95,7 +95,7 @@ BOOL IronBall::func_ov121_0218cd6c() {
             if (mVelocity.x != 0) {
                 Vector v2(mPos);
                 v2.z = 0x200000;
-                mUnk_4a0 = func_02022890(mUnk_4a0, 0xc9, v2, 0, 0, 0, 0);
+                mUnk_4a0 = KeepOrAddEmitterEntry(mUnk_4a0, 0xc9, v2, 0, 0, 0, 0);
             }
             if (mVelocity.y < -0x2000) {
                 mVelocity.y = -0x2000;

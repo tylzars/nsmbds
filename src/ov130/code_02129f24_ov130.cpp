@@ -54,7 +54,7 @@ static inline BOOL func_ov130_0212bf6c_inline(s32 a) {
 
 static inline u32 func_02022890_inline(u32 a, u32 b, s32 c, s32 d, s32 e) {
     Vector v1(c, d, e);
-    return func_02022890(a, b, v1, 0, 0, 0, 0);
+    return KeepOrAddEmitterEntry(a, b, v1, 0, 0, 0, 0);
 }
 
 inline UnkStruct_0203d2d0::~UnkStruct_0203d2d0() {}

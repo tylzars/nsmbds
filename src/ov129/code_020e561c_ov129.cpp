@@ -327,7 +327,7 @@ void UnkStruct_020e561c::AdvanceUntilAllHiddenThenShowResult() {
 void UnkStruct_020e561c::NopHandler() {}
 
 s32 UnkStruct_020e561c::AdvanceOnExecute() {
-    mEmitterHandle = func_02022754(mEmitterHandle, 3, 524288, 1048576, -589824, 0);
+    mEmitterHandle = KeepEmitterWithExpireAllKeeper(mEmitterHandle, 3, 524288, 1048576, -589824, 0);
     ParticleEmitter *v1 = func_02022a04(mEmitterHandle);
     if (v1 != NULL) {
         v1->mUnk_70 = 16384;

@@ -28,11 +28,11 @@
 #include "code_01ffa438.h"
 
 u8 data_02039810 = 1;
-void (*data_02039818)(void) = (void (*)(void)) func_02005624;
-s32 (*data_02039824)(void) = func_02005624;
-void (*data_02039814)(void) = (void (*)(void)) func_02005624;
-s32 (*data_0203981c)(void) = func_02005624;
-s32 (*data_02039820)(void) = func_02005624;
+void (*data_02039818)(void) = (void (*)(void)) NopHook;
+s32 (*data_02039824)(void) = NopHook;
+void (*data_02039814)(void) = (void (*)(void)) NopHook;
+s32 (*data_0203981c)(void) = NopHook;
+s32 (*data_02039820)(void) = NopHook;
 void (*data_02039828[2])(void) = {func_02004e20, func_02004e20};
 void (*gMainFunctions[2])(void) = {func_02004e5c, InitAndRunMainLoop};
 u16 data_02039838[48] = {0x0, 0x0, 0x7fff, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0,
@@ -79,7 +79,7 @@ void InitHaltScreen(void) {
     reg_GXS_DB_DISPCNT |= 0x10000;
 }
 
-void func_02005cdc(void) {
+void BusyLoopUntilVBlankStart(void) {
     while ((s32) reg_GX_VCOUNT >= 192) {
     }
     while ((s32) reg_GX_VCOUNT < 192) {
@@ -157,7 +157,7 @@ void UpdateHaltScreen(void) {
             }
             break;
     }
-    func_02005cdc();
+    BusyLoopUntilVBlankStart();
     data_020859dc = d;
 }
 
@@ -171,7 +171,7 @@ void RunHaltScreenLoop(u32 p) {
     }
 }
 
-void func_02005ab0(void) {
+void ResetIrqQueuesAndSetWakeHandler(void) {
     gIrqCountCallback = NULL;
     data_020859b0.mTail = NULL;
     data_020859b0.mHead = NULL;
@@ -199,7 +199,7 @@ void func_02005a38(void) {
     func_01ffa600();
 }
 
-void func_020059a8(void) {
+void CountIrqWakeThreadsUpdateSceneHooks(void) {
     u32 *p;
 
     gIrqCount++;
@@ -214,18 +214,18 @@ void func_020059a8(void) {
     UpdateSceneHooksOnVBlank();
 }
 
-void func_02005948(void) {
+void ResetIrqQueuesAndSetCountHandler(void) {
     gIrqCountCallback = NULL;
     data_020859b0.mTail = NULL;
     data_020859b0.mHead = NULL;
     data_020859a8.mTail = NULL;
     data_020859a8.mHead = NULL;
-    OS_SetIrqFunction(1, (void (*)(u32)) func_020059a8);
+    OS_SetIrqFunction(1, (void (*)(u32)) CountIrqWakeThreadsUpdateSceneHooks);
     data_02085998 = 1;
 }
 
-void func_02005938(s32 a) {
-    gIrqCount = a;
+void SetIrqCount(s32 irqCount) {
+    gIrqCount = irqCount;
 }
 
 void SuspendUntilNextIrq(void) {
@@ -329,11 +329,11 @@ void func_0200562c(u32 a) {
     data_0208598c = a;
 }
 
-s32 func_02005624(void) {
+s32 NopHook(void) {
     return 0;
 }
 
-void func_02005620(void) {}
+void NopAfterSystemInit(void) {}
 
 void SaveBacklight(void) {
     if (gBacklightSaved != 0) {

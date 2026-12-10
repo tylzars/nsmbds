@@ -91,12 +91,12 @@ BOOL KoopaKey::EnterCarriedStateOnContact() {
 }
 
 void KoopaKey::func_ov040_021460bc() {
-    mUnk_520 = func_02022890(mUnk_520, 0xcd, mPos, 0, 0, 0, 0);
-    mUnk_524 = func_02022890(mUnk_524, 0xce, mPos, 0, 0, 0, 0);
+    mUnk_520 = KeepOrAddEmitterEntry(mUnk_520, 0xcd, mPos, 0, 0, 0, 0);
+    mUnk_524 = KeepOrAddEmitterEntry(mUnk_524, 0xce, mPos, 0, 0, 0, 0);
 }
 
 void KoopaKey::func_ov040_02146084() {
-    mUnk_528 = func_02022890(mUnk_528, 0xcc, mPos, 0, 0, 0, 0);
+    mUnk_528 = KeepOrAddEmitterEntry(mUnk_528, 0xcc, mPos, 0, 0, 0, 0);
 }
 
 BOOL KoopaKey::AdvancePathToMarkerThenDrop() {

@@ -76,12 +76,12 @@ void func_020246d0(void) {
 
 BOOL func_020246a8(void) {
     data_02088858 = func_02024760();
-    return func_02001198(func_02024718());
+    return TryStartParentSessionWithInfo(func_02024718());
 }
 
 BOOL func_02024684(void) {
     data_02088858 = func_02024760();
-    return func_020010e8();
+    return TryStartFakeScanConnection();
 }
 
 void func_02024650(u32 a, u32 b) {
@@ -175,7 +175,7 @@ s32 AdvanceSoundAndHideScreensOnPressed(void) {
     }
     x = data_020887fc == 9;
     if (x && ConnectionMB_IsMultiBootChild() == 0) {
-        func_02010094();
+        AdvanceConnection();
         UpdateInputAndRepeatBits();
         if (data_02087650[data_02087634].mPressedBits & 1) {
             reg_GX_DISPCNT &= ~0x1f00;

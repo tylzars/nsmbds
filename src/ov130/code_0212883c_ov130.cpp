@@ -488,7 +488,7 @@ void LobbyScreen::PrintMainScreenMessage(s32 textIndex) {
 
 void LobbyScreen::ResetToSlotPressState() {
     ShutDownConnection();
-    func_020010e8();
+    TryStartFakeScanConnection();
     PrintMainScreenMessage(147);
     for (s32 v1 = 0; v1 < 4; v1++) {
         mSlotButtons[v1].ResetAndSlideOut();

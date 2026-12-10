@@ -232,7 +232,7 @@ void UnkStruct_020d4a54::AdvanceSetLatestValueWhenDone() {
 void UnkStruct_020d4a54::NopHandler() {}
 
 s32 UnkStruct_020d4a54::AdvanceOnExecute() {
-    mEmitterHandle = func_02022754(mEmitterHandle, 3, 524288, 1048576, -589824, 0);
+    mEmitterHandle = KeepEmitterWithExpireAllKeeper(mEmitterHandle, 3, 524288, 1048576, -589824, 0);
     ParticleEmitter *p = func_02022a04(mEmitterHandle);
     if (p != NULL) {
         p->mUnk_70 = 16384;

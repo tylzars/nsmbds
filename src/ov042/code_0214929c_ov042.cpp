@@ -394,7 +394,7 @@ BOOL Killer::AdvanceFlyAndCreateEmitter() {
             }
             if (mIsSmall == 0) {
                 emitterOrigin.x = emitterOrigin.x + gBigRearOffsetXByFacing[mFacing];
-                mEmitterHandle = func_02022890(mEmitterHandle, 0xdd, emitterOrigin, 0, 0, 0, 0);
+                mEmitterHandle = KeepOrAddEmitterEntry(mEmitterHandle, 0xdd, emitterOrigin, 0, 0, 0, 0);
             } else {
                 emitterOrigin.x = emitterOrigin.x + gSmallRearOffsetXByFacing[mFacing];
                 mEmitterHandle = func_02022364(emitterOrigin.x, emitterOrigin.y, emitterOrigin.z);

@@ -989,7 +989,7 @@ BOOL AdvanceTallyPayoutAndIsDone(UnkStruct_020d977c *counters, s16 *payoutTimer,
     if (hasWinner == 0) {
         return TRUE;
     }
-    if ((func_0200eb10(data_020887f0) & 3) == 0) {
+    if ((GetParticipantRandomSeed(data_020887f0) & 3) == 0) {
         s32 hasMoved = 0;
         for (s32 j = 0; j < 4; j++) {
             UnkStruct_020d977c *tallyCounter = 0;

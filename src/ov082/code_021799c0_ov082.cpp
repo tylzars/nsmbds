@@ -105,7 +105,7 @@ BOOL IYukidama::func_ov082_0217a0ac(s32 a) {
                 }
             }
             mVelocity.y = 0;
-            mUnk_4d4 = func_02022890(mUnk_4d4, 0xf2, mPos, 0, 0, 0, 0);
+            mUnk_4d4 = KeepOrAddEmitterEntry(mUnk_4d4, 0xf2, mPos, 0, 0, 0, 0);
             StartSoundIdUnlessRunning(SE_OBJ_YUKIDAMA_ROLL, &mPos);
         }
         if (mMainTileContact.RefreshContactFlags(v2) != 0) {

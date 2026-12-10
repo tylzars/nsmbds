@@ -75,7 +75,7 @@ s32 AdvanceSoundIfReady(void) {
 void InitSystemBeforeMainLoop(void) {
     u32 a;
     OS_InitIrqTable();
-    func_02005948();
+    ResetIrqQueuesAndSetCountHandler();
     OS_EnableIrqMask(1);
     reg_OS_IME;
     reg_OS_IME = 1;
@@ -88,7 +88,7 @@ void InitSystemBeforeMainLoop(void) {
     ResetDisplayRegisters();
     PXI_Init();
     func_0202176c();
-    func_02010444(4);
+    InitConnectionState(4);
     InitBackupAndStoreString((void *) 0xd01, gBackupString);
     InitFileSystem();
     func_020097d0();
@@ -111,7 +111,7 @@ void InitSystemBeforeMainLoop(void) {
     SetupKindOverlayHooks();
     data_02085aa4 = -1;
     func_0202499c();
-    func_02005620();
+    NopAfterSystemInit();
 }
 
 void KeyHistoryMainLoop(void) {
@@ -138,7 +138,7 @@ void KeyHistoryMainLoop(void) {
         CreateRequestedObjectIfPending();
         gMainLoopStage = 4;
         UpdateObjectLists();
-        func_0201031c();
+        WriteOwnRecordAndExchangeBytes();
         gMainLoopStage = 5;
         UpdateSceneHooksBeforeFlush();
         data_0208b668++;
@@ -148,8 +148,8 @@ void KeyHistoryMainLoop(void) {
         gMainLoopStage = 7;
         SuspendUntilIrqCountThenCallback();
         gMainLoopStage = 21;
-        func_02010094();
-        func_02005938(0);
+        AdvanceConnection();
+        SetIrqCount(0);
         gMainLoopStage = 9;
         if (gIsSoundEngineReady != 0) {
             AdvanceSound();
@@ -174,7 +174,7 @@ void LoadOverlayAndSetHandlers(u32 b) {
     if (a != 0) {
         SetCaptureOutputFromLevel((u8) ((u32 *) &data_02088bdc.mValueTableBlock.mPackedValues[13][7])[17]);
     }
-    func_02004dfc(a);
+    InitFileIdRangeInsideOverlay(a);
     if (a == 0) {
         func_ov130_02122f74(0);
     }

@@ -210,11 +210,11 @@ void BalloonTeresa::UpdateGrowEmitters() {
     s16 v2 = v1 * 18 + 0x4400;
     s16 v3 = v1 * 25 + 0x6000;
     if (mFacing == 0) {
-        mFirstGrowEmitterHandle = func_02022890(mFirstGrowEmitterHandle, 12, mGrowEmitterPos, 0, 0, &v2, 0);
-        mSecondGrowEmitterHandle = func_02022890(mSecondGrowEmitterHandle, 13, mGrowEmitterPos, 0, 0, &v3, 0);
+        mFirstGrowEmitterHandle = KeepOrAddEmitterEntry(mFirstGrowEmitterHandle, 12, mGrowEmitterPos, 0, 0, &v2, 0);
+        mSecondGrowEmitterHandle = KeepOrAddEmitterEntry(mSecondGrowEmitterHandle, 13, mGrowEmitterPos, 0, 0, &v3, 0);
     } else {
-        mThirdGrowEmitterHandle = func_02022890(mThirdGrowEmitterHandle, 14, mGrowEmitterPos, 0, 0, &v2, 0);
-        mFourthGrowEmitterHandle = func_02022890(mFourthGrowEmitterHandle, 15, mGrowEmitterPos, 0, 0, &v3, 0);
+        mThirdGrowEmitterHandle = KeepOrAddEmitterEntry(mThirdGrowEmitterHandle, 14, mGrowEmitterPos, 0, 0, &v2, 0);
+        mFourthGrowEmitterHandle = KeepOrAddEmitterEntry(mFourthGrowEmitterHandle, 15, mGrowEmitterPos, 0, 0, &v3, 0);
     }
 }
 

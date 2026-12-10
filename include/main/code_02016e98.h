@@ -78,7 +78,7 @@ void RunMessageScreenWithLcdAndSound(void);
 void EnableLcdPowerAndRestoreBacklight(void);
 void func_02005198(void);
 void func_0200514c(u32 a);
-void func_02010094(void);
+void AdvanceConnection(void);
 void UpdateSoundRequest(void);
 void func_02006f6c(void);
 void ResetOamBuffersWrapper(void);

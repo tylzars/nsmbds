@@ -138,7 +138,7 @@ BOOL ValueExchange::TrySendValue(s32 *valuePtr) {
     return FALSE;
 }
 
-u32 func_02010af0(void) {
+u32 GetGgidForRegionCode(void) {
     switch (data_0203bcd4) {
         case 0x4a:
             return 0x42;
@@ -150,7 +150,7 @@ u32 func_02010af0(void) {
     return 0x400150;
 }
 
-Unk02010aa8 *func_02010aa8(void) {
+Unk02010aa8 *GetParentSessionInfoForRegionCode(void) {
     switch (data_0203bcd4) {
         case 0x4a:
             return &data_0203aca4;
@@ -163,27 +163,27 @@ Unk02010aa8 *func_02010aa8(void) {
 }
 
 void func_02010a84(void) {
-    func_020103bc(func_02010964, RunMessageScreenWithLcdAndSound, func_0201097c);
+    func_020103bc(SuspendThenUpdateSoundRequest, RunMessageScreenWithLcdAndSound, func_0201097c);
 }
 
-BOOL func_02010a60(void) {
-    data_02088858 = func_02010af0();
+BOOL SetGgidAndTryCreateMessageThread(void) {
+    data_02088858 = GetGgidForRegionCode();
     return TryCreateMessageThread();
 }
 
 BOOL func_02010a3c(void) {
-    data_02088858 = func_02010af0();
+    data_02088858 = GetGgidForRegionCode();
     return func_0200f6b0();
 }
 
-BOOL func_02010a14(u8 a) {
-    data_02088858 = func_02010af0();
-    Unk02010aa8 *b = func_02010aa8();
-    b->mUnk_1d = a;
-    return func_02001198(b);
+BOOL SetGgidAndTryStartParentSession(u8 selectedCharacter) {
+    data_02088858 = GetGgidForRegionCode();
+    Unk02010aa8 *parentInfo = GetParentSessionInfoForRegionCode();
+    parentInfo->mUnk_1d = selectedCharacter;
+    return TryStartParentSessionWithInfo(parentInfo);
 }
 
-BOOL func_020109c8(void) {
+BOOL DoesParentGgidMatchAnyInfo(void) {
     u32 r = ComputeParentGgid();
 
     if (r == 0x42 || r == 0x400150 || r == 0x800055) {
@@ -197,7 +197,7 @@ void func_0201097c(u32 a, u32 b) {
     AddSubOamEntriesWithScale(&data_0203abb0, 2, 0xae, 0x10, 0, 0, NULL, 0, NULL, 0);
 }
 
-void func_02010964(void) {
+void SuspendThenUpdateSoundRequest(void) {
     SuspendUntilNextIrq();
     UpdateSoundRequest();
 }
@@ -302,7 +302,7 @@ BOOL IsTimeLimitExceeded(CallbackQueueEntry *a) {
     return FALSE;
 }
 
-void func_02010444(u32 a) {
+void InitConnectionState(u32 a) {
     Unk02044444 u;
     OwnerInfo o;
     func_0204776c(0x1ff621);
@@ -367,7 +367,7 @@ void func_020103bc(void (*a)(void), void (*b)(void), void (*c)(u32, u32)) {
     data_02088818 |= 4;
 }
 
-void func_0201031c(void) {
+void WriteOwnRecordAndExchangeBytes(void) {
     if ((data_02088818 & 2) == 0) {
         return;
     }
@@ -385,7 +385,7 @@ void func_0201031c(void) {
     gOwnParticipantRecord.mPayloadCode = 0;
 }
 
-void func_02010094(void) {
+void AdvanceConnection(void) {
     u8 r;
     u32 v;
     Unk02044444 u;
@@ -428,16 +428,16 @@ void func_02010094(void) {
             v = ExchangeAndReadParticipantRecords(r);
             func_0200f7f8();
             if (v & 2) {
-                func_0200ecb4(1);
+                SetStageAndStartConnectionState(1);
             } else if (v & 4) {
-                func_0200ecb4(2);
+                SetStageAndStartConnectionState(2);
             }
             break;
         case 7:
             func_0200fdf0();
             break;
         case 8:
-            func_020014ec();
+            NopConnectionStateHandler();
             break;
     }
     ReadExchangeBytes();

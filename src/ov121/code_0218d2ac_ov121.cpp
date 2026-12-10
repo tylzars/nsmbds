@@ -93,7 +93,7 @@ BOOL BigIronBall::func_ov121_0218d850() {
             if (mVelocity.x != 0) {
                 Vector v2(mPos);
                 v2.z = 0x200000;
-                mUnk_49c = func_02022890(mUnk_49c, 0x83, v2, 0, 0, 0, 0);
+                mUnk_49c = KeepOrAddEmitterEntry(mUnk_49c, 0x83, v2, 0, 0, 0, 0);
             }
             if (mVelocity.y < -0x2000) {
                 mVelocity.y = -0x2000;

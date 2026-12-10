@@ -182,7 +182,7 @@ BOOL Burner1x6::AdvanceBurnerHidden(s32 a) {
             if (mTimer < 0x2d) {
                 const Unk0218738c *offsetRow = &gBurner1x6OffsetByDirection[mDirection];
                 Vector emitterPos(mPos.x + offsetRow->mOffsetX, mPos.y + offsetRow->mOffsetY, mPos.z);
-                mEmitterHandle = func_02022890(mEmitterHandle, 0x6a, emitterPos, mEmitterDirection, 0, 0, 0);
+                mEmitterHandle = KeepOrAddEmitterEntry(mEmitterHandle, 0x6a, emitterPos, mEmitterDirection, 0, 0, 0);
             }
             if (func_020433b0(&mTimer) == 0) {
                 SetCurrentFunc(&Burner1x6::AdvanceBurnerShown, 0);

@@ -88,7 +88,7 @@ void ShellGreenB::MoveLeftOnCreatorState() {
 }
 
 void ShellGreenB::StopAtLeftLimit() {
-    mObjectId = func_02022890(mObjectId, 6, mPos, NULL, NULL, NULL, NULL);
+    mObjectId = KeepOrAddEmitterEntry(mObjectId, 6, mPos, NULL, NULL, NULL, NULL);
     if (mPos.x >= -0x20000) {
         return;
     }

@@ -238,7 +238,8 @@ void Dossy::AdvanceFollowPath() {
         Vector emitterPos(mPos);
         if (mEmitterMinY < mPathPos.y) {
             emitterPos.y = data_ov000_020cae0c[gCurrentSlot] + 0x8000;
-            mEmitterHandle = func_02022890(mEmitterHandle, gDossyEmitterKindBySize[mSizeIndex], emitterPos, 0, 0, 0, 0);
+            mEmitterHandle =
+                KeepOrAddEmitterEntry(mEmitterHandle, gDossyEmitterKindBySize[mSizeIndex], emitterPos, 0, 0, 0, 0);
         }
     }
     if (mSpeedScaleTimer != 0) {

@@ -1075,13 +1075,13 @@ s32 WorldMap::AdvanceOnExecute() {
     s32 e;
     for (e = 0; e < 2; e++) {
         if (mObjectKinds[e] != -1) {
-            mObjectIds[e] = func_02022890(mObjectIds[e], mObjectKinds[e], mPos, 0, 0, 0, 0);
+            mObjectIds[e] = KeepOrAddEmitterEntry(mObjectIds[e], mObjectKinds[e], mPos, 0, 0, 0, 0);
         }
     }
     for (s32 b = 0; b < 2; b++) {
         for (s32 c = 0; c < 3; c++) {
-            mFixedObjectIds[b][c] =
-                func_02022890(mFixedObjectIds[b][c], gFixedObjectKinds[c], gFixedObjectPositions[b], 0, 0, 0, 0);
+            mFixedObjectIds[b][c] = KeepOrAddEmitterEntry(mFixedObjectIds[b][c], gFixedObjectKinds[c],
+                                                          gFixedObjectPositions[b], 0, 0, 0, 0);
         }
     }
     if (mUnk_2270 != 0) {
@@ -1498,11 +1498,10 @@ BOOL WorldMap::AdvanceCursorFrameAndEmitters(s32 emitterMask) {
                 StartSoundId(SE_PLY_MAP_JUMP, 0);
             } else {
                 mOnGroundObjectIds[0] =
-                    func_02022890(mOnGroundObjectIds[0], gOnGroundObjectKinds[mIsTiny], mCursorPos, 0, 0, 0, 0);
+                    KeepOrAddEmitterEntry(mOnGroundObjectIds[0], gOnGroundObjectKinds[mIsTiny], mCursorPos, 0, 0, 0, 0);
             }
             if (PTR_AT(CharacterModel, &mCharacterModels[mCharacterIndex], 4)->DoesAnimationStepPassFrame(7) != 0 ||
-                PTR_AT(CharacterModel, &mCharacterModels[mCharacterIndex], 4)->DoesAnimationStepPassFrame(0x26) !=
-                    0) {
+                PTR_AT(CharacterModel, &mCharacterModels[mCharacterIndex], 4)->DoesAnimationStepPassFrame(0x26) != 0) {
                 StartSoundId(gAnimationFrameSoundByWorld[data_02088bdc.mWorldIndex], 0);
             }
         }
@@ -1813,8 +1812,8 @@ void WorldMap::AdvanceRoamingMove() {
                         CreateEmitterAt(gInAirEmitterKinds[0], &mRoamingPos[a]);
                         mIsRoamingInAir[a] = 1;
                     } else {
-                        mOnGroundObjectIds[a] =
-                            func_02022890(mOnGroundObjectIds[a], gOnGroundObjectKinds[0], mRoamingPos[a], 0, 0, 0, 0);
+                        mOnGroundObjectIds[a] = KeepOrAddEmitterEntry(mOnGroundObjectIds[a], gOnGroundObjectKinds[0],
+                                                                      mRoamingPos[a], 0, 0, 0, 0);
                     }
                     u32 d = mRoamingModels[a].mBodyNsbmdAndNsbca.mFrameIndexCounter.mFramePosition;
                     if (d == 0x1000 || d == 0xe000) {
@@ -3116,7 +3115,7 @@ void WorldMap::UpdateRevealObjects() {
         v2.x = data_ov008_020ee408[i].mPosX << 12;
         v2.y = data_ov008_020ee408[i].mPosY << 12;
         v2.z = data_ov008_020ee408[i].mPosZ << 12;
-        mRevealObjects[k].mObjectId = func_02022890(mRevealObjects[k].mObjectId, 26, v2, 0, 0, 0, 0);
+        mRevealObjects[k].mObjectId = KeepOrAddEmitterEntry(mRevealObjects[k].mObjectId, 26, v2, 0, 0, 0, 0);
         k++;
         if (k >= 2) {
             return;

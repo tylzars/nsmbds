@@ -57,7 +57,7 @@ int main(void) {
     u32 c;
 
     if (ConnectionMB_IsMultiBootChild() != 0) {
-        if (func_020109c8() != 0) {
+        if (DoesParentGgidMatchAnyInfo() != 0) {
             a = 0;
         } else {
             a = 1;

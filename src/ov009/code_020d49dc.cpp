@@ -212,24 +212,24 @@ void TitleFlasher::SetLightLevel(s32 a) {
 
 void TitleFlasher::KeepFollowingEmitters() {
     mFirstFollowingEmitterHandle =
-        func_02022890(mFirstFollowingEmitterHandle, 1, mPos, NULL, NULL, &mEmitterParameter, NULL);
+        KeepOrAddEmitterEntry(mFirstFollowingEmitterHandle, 1, mPos, NULL, NULL, &mEmitterParameter, NULL);
     mSecondFollowingEmitterHandle =
-        func_02022890(mSecondFollowingEmitterHandle, 2, mPos, NULL, NULL, &mEmitterParameter, NULL);
+        KeepOrAddEmitterEntry(mSecondFollowingEmitterHandle, 2, mPos, NULL, NULL, &mEmitterParameter, NULL);
 }
 
 void TitleFlasher::KeepFlashEmitters(s32 flashIndex) {
     Vector flashPos(gFlashPositionsX[flashIndex], -0x28000, mPos.z);
-    mFirstFlashEmitterHandle = func_02022890(mFirstFlashEmitterHandle, 8, flashPos, NULL, NULL, NULL, NULL);
-    mSecondFlashEmitterHandle = func_02022890(mSecondFlashEmitterHandle, 9, flashPos, NULL, NULL, NULL, NULL);
-    mThirdFlashEmitterHandle = func_02022890(mThirdFlashEmitterHandle, 10, flashPos, NULL, NULL, NULL, NULL);
-    mFourthFlashEmitterHandle = func_02022890(mFourthFlashEmitterHandle, 11, flashPos, NULL, NULL, NULL, NULL);
-    mFifthFlashEmitterHandle = func_02022890(mFifthFlashEmitterHandle, 12, flashPos, NULL, NULL, NULL, NULL);
+    mFirstFlashEmitterHandle = KeepOrAddEmitterEntry(mFirstFlashEmitterHandle, 8, flashPos, NULL, NULL, NULL, NULL);
+    mSecondFlashEmitterHandle = KeepOrAddEmitterEntry(mSecondFlashEmitterHandle, 9, flashPos, NULL, NULL, NULL, NULL);
+    mThirdFlashEmitterHandle = KeepOrAddEmitterEntry(mThirdFlashEmitterHandle, 10, flashPos, NULL, NULL, NULL, NULL);
+    mFourthFlashEmitterHandle = KeepOrAddEmitterEntry(mFourthFlashEmitterHandle, 11, flashPos, NULL, NULL, NULL, NULL);
+    mFifthFlashEmitterHandle = KeepOrAddEmitterEntry(mFifthFlashEmitterHandle, 12, flashPos, NULL, NULL, NULL, NULL);
 }
 
 void TitleFlasher::KeepFirstFlashPositionEmitter() {
     Vector emitterPos(gFlashPositionsX[0], -0x28000, mPos.z);
     mFirstFlashPositionEmitterHandle =
-        func_02022890(mFirstFlashPositionEmitterHandle, 0, emitterPos, NULL, NULL, NULL, NULL);
+        KeepOrAddEmitterEntry(mFirstFlashPositionEmitterHandle, 0, emitterPos, NULL, NULL, NULL, NULL);
 }
 
 BOOL NopLoadTitleFlasherFiles(void) {

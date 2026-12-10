@@ -908,13 +908,13 @@ BOOL OpponentSearchScreen::TryStartSearch() {
     BOOL started = 0;
     switch (mSearchKind) {
         case 1:
-            started = func_02010a60();
+            started = SetGgidAndTryCreateMessageThread();
             break;
         case 2:
             started = func_02010a3c();
             break;
         case 0:
-            started = func_02010a14(mSelectedCharacter);
+            started = SetGgidAndTryStartParentSession(mSelectedCharacter);
             break;
     }
     return started;

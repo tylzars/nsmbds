@@ -125,7 +125,7 @@ void RunFirstTwoMessageFrames(void) {
     gMessageScreenPanel->Draw();
     data_0208b668++;
     SuspendUntilIrqCountReached();
-    func_02010094();
+    AdvanceConnection();
     UpdateSoundRequest();
     FlushTextCanvases();
     func_02006f6c();
@@ -137,7 +137,7 @@ void RunFirstTwoMessageFrames(void) {
 }
 
 s32 UpdateMessageScreen(void) {
-    func_02010094();
+    AdvanceConnection();
     UpdateSoundRequest();
     FlushTextCanvases();
     func_02006f6c();

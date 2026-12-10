@@ -331,7 +331,7 @@ void TitleCharacter::StartMovingAfterAnimationEnd() {
 }
 
 void TitleCharacter::AdvanceShrinkAndIncreaseAngle() {
-    mObjectId = func_02022890(mObjectId, 7, mPos, NULL, NULL, NULL, NULL);
+    mObjectId = KeepOrAddEmitterEntry(mObjectId, 7, mPos, NULL, NULL, NULL, NULL);
     s32 v1 = mScale.x - 0x29;
     mScale.x = v1;
     mScale.y = v1;
@@ -426,7 +426,7 @@ void TitleCharacter::AdvanceGrowAndIncreaseAngle() {
 }
 
 void TitleCharacter::AdvanceGrowAndDecreaseAngle() {
-    mObjectId = func_02022890(mObjectId, 7, mPos, NULL, NULL, NULL, NULL);
+    mObjectId = KeepOrAddEmitterEntry(mObjectId, 7, mPos, NULL, NULL, NULL, NULL);
     s32 v1 = mScale.x + 0x42;
     if (v1 > 0x2000) {
         v1 = 0x2000;
@@ -448,7 +448,7 @@ void TitleCharacter::AdvanceGrowAndDecreaseAngle() {
 }
 
 void TitleCharacter::GrowAndStopAfterFrames() {
-    mObjectId = func_02022890(mObjectId, 6, mPos, NULL, NULL, NULL, NULL);
+    mObjectId = KeepOrAddEmitterEntry(mObjectId, 6, mPos, NULL, NULL, NULL, NULL);
     s32 grownScale = mScale.x + 0x29;
     if (grownScale > 0x2000) {
         grownScale = 0x2000;
@@ -485,7 +485,7 @@ void TitleCharacter::StartMovingLeftAfterAnimationFrame() {
 }
 
 void TitleCharacter::StopAtLeftLimitAndNotifyCreator() {
-    mObjectId = func_02022890(mObjectId, 7, mPos, NULL, NULL, NULL, NULL);
+    mObjectId = KeepOrAddEmitterEntry(mObjectId, 7, mPos, NULL, NULL, NULL, NULL);
     if (mPos.x >= -0x20000) {
         return;
     }
@@ -520,7 +520,7 @@ void TitleCharacter::MoveRightFromEdgeOnCreator() {
 }
 
 void TitleCharacter::NotifyCreatorAtRightLimit() {
-    mObjectId = func_02022890(mObjectId, 7, mPos, NULL, NULL, NULL, NULL);
+    mObjectId = KeepOrAddEmitterEntry(mObjectId, 7, mPos, NULL, NULL, NULL, NULL);
     if (mPos.x <= 0x120000) {
         return;
     }
@@ -548,7 +548,7 @@ void TitleCharacter::MoveLeftOnCreatorState() {
 }
 
 void TitleCharacter::StartBrakingAtLeftPosition() {
-    mObjectId = func_02022890(mObjectId, 7, mPos, NULL, NULL, NULL, NULL);
+    mObjectId = KeepOrAddEmitterEntry(mObjectId, 7, mPos, NULL, NULL, NULL, NULL);
     if (mPos.x >= 0x64000) {
         return;
     }
@@ -560,7 +560,7 @@ void TitleCharacter::StartBrakingAtLeftPosition() {
 }
 
 void TitleCharacter::EmitAndStartAnimationWhenSlowLeft() {
-    mObjectId = func_02022890(mObjectId, 6, mPos, NULL, NULL, NULL, NULL);
+    mObjectId = KeepOrAddEmitterEntry(mObjectId, 6, mPos, NULL, NULL, NULL, NULL);
     if (mVelocity.x <= -0x1000) {
         return;
     }
@@ -569,7 +569,7 @@ void TitleCharacter::EmitAndStartAnimationWhenSlowLeft() {
 }
 
 void TitleCharacter::FaceRightAfterAnimationEnd() {
-    mObjectId = func_02022890(mObjectId, 6, mPos, NULL, NULL, NULL, NULL);
+    mObjectId = KeepOrAddEmitterEntry(mObjectId, 6, mPos, NULL, NULL, NULL, NULL);
     if (mModel.mCharacterModel.IsAnimationAtEnd() == 0) {
         return;
     }
@@ -602,7 +602,7 @@ void TitleCharacter::StartMovingLeftWithRunAnimation() {
 }
 
 void TitleCharacter::ResetScaleAtLeftLimit() {
-    mObjectId = func_02022890(mObjectId, 7, mPos, NULL, NULL, NULL, NULL);
+    mObjectId = KeepOrAddEmitterEntry(mObjectId, 7, mPos, NULL, NULL, NULL, NULL);
     if (mPos.x >= -0x20000) {
         return;
     }
@@ -630,7 +630,7 @@ void TitleCharacter::MoveRightOnCreatorState() {
 }
 
 void TitleCharacter::StartBrakingAtRightPosition() {
-    mObjectId = func_02022890(mObjectId, 7, mPos, NULL, NULL, data_ov009_020d98f0, NULL);
+    mObjectId = KeepOrAddEmitterEntry(mObjectId, 7, mPos, NULL, NULL, data_ov009_020d98f0, NULL);
     if (mPos.x <= 0xa0000) {
         return;
     }
@@ -642,7 +642,7 @@ void TitleCharacter::StartBrakingAtRightPosition() {
 }
 
 void TitleCharacter::EmitAndStartAnimationWhenSlowRight() {
-    mObjectId = func_02022890(mObjectId, 6, mPos, NULL, NULL, data_ov009_020d98f0, NULL);
+    mObjectId = KeepOrAddEmitterEntry(mObjectId, 6, mPos, NULL, NULL, data_ov009_020d98f0, NULL);
     if (mVelocity.x <= -0x1000) {
         return;
     }
@@ -651,7 +651,7 @@ void TitleCharacter::EmitAndStartAnimationWhenSlowRight() {
 }
 
 void TitleCharacter::FaceLeftAfterAnimationEnd() {
-    mObjectId = func_02022890(mObjectId, 6, mPos, NULL, NULL, data_ov009_020d98f0, NULL);
+    mObjectId = KeepOrAddEmitterEntry(mObjectId, 6, mPos, NULL, NULL, data_ov009_020d98f0, NULL);
     if (mModel.mCharacterModel.IsAnimationAtEnd() == 0) {
         return;
     }
@@ -752,7 +752,7 @@ void TitleCharacter::StartMovingAfterFrames() {
 }
 
 void TitleCharacter::EmitUntilRightLimit() {
-    mObjectId = func_02022890(mObjectId, 7, mPos, NULL, NULL, data_ov009_020d98f0, NULL);
+    mObjectId = KeepOrAddEmitterEntry(mObjectId, 7, mPos, NULL, NULL, data_ov009_020d98f0, NULL);
     if (mPos.x <= 0x120000) {
         return;
     }
@@ -841,7 +841,7 @@ void TitleCharacter::StartMovingLeftLuigiRun() {
 }
 
 void TitleCharacter::StopAtLeftLimitAndResetScale() {
-    mObjectId = func_02022890(mObjectId, 7, mPos, NULL, NULL, NULL, NULL);
+    mObjectId = KeepOrAddEmitterEntry(mObjectId, 7, mPos, NULL, NULL, NULL, NULL);
     if (mPos.x >= -0x20000) {
         return;
     }
@@ -873,7 +873,7 @@ void TitleCharacter::MoveRightLuigiRunOnCreatorState() {
 }
 
 void TitleCharacter::StopAtRightLimitAndNotifyCreator() {
-    mObjectId = func_02022890(mObjectId, 7, mPos, NULL, NULL, data_ov009_020d98f0, NULL);
+    mObjectId = KeepOrAddEmitterEntry(mObjectId, 7, mPos, NULL, NULL, data_ov009_020d98f0, NULL);
     if (mPos.x <= 0x120000) {
         return;
     }

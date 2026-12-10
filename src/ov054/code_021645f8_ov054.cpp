@@ -627,8 +627,8 @@ BOOL Surface::AdvanceNormalState() {
         v2.y = mOffsetPosition.y;
         v2.y -= 0x20000;
         v2.z = mOffsetPosition.z;
-        mFirstEmitterHandle = func_02022890(mFirstEmitterHandle, 0x74, v2, 0, 0, 0, 0);
-        mSecondEmitterHandle = func_02022890(mSecondEmitterHandle, 0x75, v2, 0, 0, 0, 0);
+        mFirstEmitterHandle = KeepOrAddEmitterEntry(mFirstEmitterHandle, 0x74, v2, 0, 0, 0, 0);
+        mSecondEmitterHandle = KeepOrAddEmitterEntry(mSecondEmitterHandle, 0x75, v2, 0, 0, 0, 0);
     }
     s32 v3 = gVerticalScrolls[v1].mMainScroll;
     if (mOffsetPosition.y + v3 >= 0x70000) {

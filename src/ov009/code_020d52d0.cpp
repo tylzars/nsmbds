@@ -182,7 +182,7 @@ void TitleKoopajr::AdvanceUntilRightLimit() {
     if (animationFrame == 3 || animationFrame == 13) {
         StartSoundId(SE_EMY_OPDM_KPJR_FOOT, &mPos);
     }
-    mObjectId = func_02022890(mObjectId, 7, mPos, NULL, NULL, NULL, NULL);
+    mObjectId = KeepOrAddEmitterEntry(mObjectId, 7, mPos, NULL, NULL, NULL, NULL);
     if (mPos.x <= 0x120000) {
         return;
     }

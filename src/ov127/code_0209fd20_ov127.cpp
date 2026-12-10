@@ -1192,7 +1192,7 @@ void Floater::StartSquashOrPushOnContact() {
     s32 offsetAndVelocityLength;
     contactRadius = (((s64) mScale * 0x12000 + 0x800) >> 12);
     for (i = 0; i < gContactTargetCount; i++) {
-        if (func_0200eb10(data_020887f0) & 1) {
+        if (GetParticipantRandomSeed(data_020887f0) & 1) {
             targetIndex = i;
         } else {
             targetIndex = gContactTargetCount - i - 1;

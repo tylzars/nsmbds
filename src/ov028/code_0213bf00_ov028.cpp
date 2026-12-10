@@ -1319,8 +1319,8 @@ BOOL KoopaJr::AdvanceGuard() {
         }
         s32 v2 = (mModel.mFrameIndexCounter.mFramePosition + 0x1000) & -0x1000;
         if (v2 >= 0x3000 && v2 <= 0x16000) {
-            mFirstGuardEmitterEntry = func_02022890(mFirstGuardEmitterEntry, 0x52, mPos, 0, 0, 0, 0);
-            mSecondGuardEmitterEntry = func_02022890(mSecondGuardEmitterEntry, 0x53, mPos, 0, 0, 0, 0);
+            mFirstGuardEmitterEntry = KeepOrAddEmitterEntry(mFirstGuardEmitterEntry, 0x52, mPos, 0, 0, 0, 0);
+            mSecondGuardEmitterEntry = KeepOrAddEmitterEntry(mSecondGuardEmitterEntry, 0x53, mPos, 0, 0, 0, 0);
         }
         mAnimationFrame = v2;
         if (v2 >= 0x7000) {
@@ -1472,7 +1472,7 @@ BOOL KoopaJr::AdvanceStunned() {
             mCollider.mParams.mHalfHeight = mColliderHalfHeight;
             SetCurrentFunc(&data_ov028_02141598);
         }
-        mStunnedEmitterEntry = func_02022890(mStunnedEmitterEntry, 0x54, mPos, 0, 0, 0, 0);
+        mStunnedEmitterEntry = KeepOrAddEmitterEntry(mStunnedEmitterEntry, 0x54, mPos, 0, 0, 0, 0);
         mModel.mFrameIndexCounter.AdvanceFrame();
     }
     return TRUE;

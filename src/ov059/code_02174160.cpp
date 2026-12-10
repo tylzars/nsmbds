@@ -67,7 +67,7 @@ BOOL ObjCork::AdvanceMoveSpinAndEmit(s32 a) {
         mRotation.mAngleX = mRotation.mAngleX + 0x1000;
         Vector v2 = mPos;
         v2.y -= 0x18000;
-        mUnk_4f8 = func_02022890(mUnk_4f8, 0x9a, v2, 0, 0, 0, 0);
+        mUnk_4f8 = KeepOrAddEmitterEntry(mUnk_4f8, 0x9a, v2, 0, 0, 0, 0);
     }
     return TRUE;
 }

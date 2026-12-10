@@ -5166,7 +5166,7 @@ BOOL SlotPlayer::AdvanceShootFlightAction(s32 b) {
                     if (func_020433b0(&object->mUnk_b6a) != 0) {
                         s16 v1 = (object->mShootDepthSum >> 8) + 0x2000;
                         object->mShootFlightEmitterHandle =
-                            func_02022890(object->mShootFlightEmitterHandle, 0x7f, object->mPos, 0, 0, &v1, 0);
+                            KeepOrAddEmitterEntry(object->mShootFlightEmitterHandle, 0x7f, object->mPos, 0, 0, &v1, 0);
                     }
                     if (object->mDrawScaleFactor < 0) {
                         object->mDrawScaleFactor = 0;
@@ -6019,10 +6019,10 @@ void SlotPlayer::StartFootstepSoundBySurface() {
     }
     if ((mSurfaceFlags & 0x20) != 0) {
         StartSoundStackedWithVolume(0x157, &mPos, 0x7f);
-        mTrackedEmitterHandles[9] = func_02022890(mTrackedEmitterHandles[9], 0xf1, mPos, 0, 0, 0, 0);
+        mTrackedEmitterHandles[9] = KeepOrAddEmitterEntry(mTrackedEmitterHandles[9], 0xf1, mPos, 0, 0, 0, 0);
     } else if ((mSurfaceFlags & 0x40) != 0) {
         StartSoundStackedWithVolume(0x156, &mPos, 0x7f);
-        mTrackedEmitterHandles[11] = func_02022890(mTrackedEmitterHandles[11], 0xed, mPos, 0, 0, 0, 0);
+        mTrackedEmitterHandles[11] = KeepOrAddEmitterEntry(mTrackedEmitterHandles[11], 0xed, mPos, 0, 0, 0, 0);
     } else {
         StartSoundStacked(0x154, &mPos);
     }
@@ -7313,18 +7313,19 @@ void SlotPlayer::StartWallAnimationBySpeedSign() {
                 emitterPos.x = mCharacterModel.mNodeMatrices[3].mRows[3].x;
                 emitterPos.y = p[1];
                 emitterPos.z = p[2];
-                mWallFirstEmitterHandle = func_02022890(mWallFirstEmitterHandle, 0x94, emitterPos, 0, 0, 0, 0);
+                mWallFirstEmitterHandle = KeepOrAddEmitterEntry(mWallFirstEmitterHandle, 0x94, emitterPos, 0, 0, 0, 0);
                 emitterPos.x = mCharacterModel.mNodeMatrices[2].mRows[3].x;
                 Vec3 *q = &mCharacterModel.mNodeMatrices[2].mRows[3];
                 emitterPos.y = q->y;
                 emitterPos.z = q->z;
-                mWallSecondEmitterHandle = func_02022890(mWallSecondEmitterHandle, 0x94, emitterPos, 0, 0, 0, 0);
+                mWallSecondEmitterHandle =
+                    KeepOrAddEmitterEntry(mWallSecondEmitterHandle, 0x94, emitterPos, 0, 0, 0, 0);
                 break;
             }
             case SLOT_PLAYER_STATE_POWER_TINY:
                 break;
             default:
-                mHangWallEmitterHandle = func_02022890(mHangWallEmitterHandle, 0x10d, mPos, 0, 0, 0, 0);
+                mHangWallEmitterHandle = KeepOrAddEmitterEntry(mHangWallEmitterHandle, 0x10d, mPos, 0, 0, 0, 0);
                 break;
         }
     }
@@ -7428,18 +7429,19 @@ void SlotPlayer::StartHangAnimationBySpeedSign() {
                 emitterPos.x = p1->x;
                 emitterPos.y = p1->y;
                 emitterPos.z = p1->z;
-                mHangFirstEmitterHandle = func_02022890(mHangFirstEmitterHandle, 0x93, emitterPos, 0, 0, 0, 0);
+                mHangFirstEmitterHandle = KeepOrAddEmitterEntry(mHangFirstEmitterHandle, 0x93, emitterPos, 0, 0, 0, 0);
                 Vec3 *p0 = &mCharacterModel.mNodeMatrices[0].mRows[3];
                 emitterPos.x = p0->x;
                 emitterPos.y = p0->y;
                 emitterPos.z = p0->z;
-                mHangSecondEmitterHandle = func_02022890(mHangSecondEmitterHandle, 0x93, emitterPos, 0, 0, 0, 0);
+                mHangSecondEmitterHandle =
+                    KeepOrAddEmitterEntry(mHangSecondEmitterHandle, 0x93, emitterPos, 0, 0, 0, 0);
                 break;
             }
             case SLOT_PLAYER_STATE_POWER_TINY:
                 break;
             default:
-                mHangWallEmitterHandle = func_02022890(mHangWallEmitterHandle, 0x10d, mPos, 0, 0, 0, 0);
+                mHangWallEmitterHandle = KeepOrAddEmitterEntry(mHangWallEmitterHandle, 0x10d, mPos, 0, 0, 0, 0);
                 break;
         }
     }
@@ -10626,16 +10628,16 @@ void SlotPlayer::CreateSurfaceEmitters() {
     if (mPower == SLOT_PLAYER_STATE_POWER_GIANT) {
         if (mMoveSpeed < 0) {
             mSurfaceThreeNegativeEmitterHandle =
-                func_02022890(mSurfaceThreeNegativeEmitterHandle, 0x5e, v1, 0, 0, 0, 0);
+                KeepOrAddEmitterEntry(mSurfaceThreeNegativeEmitterHandle, 0x5e, v1, 0, 0, 0, 0);
         } else if (mMoveSpeed > 0) {
             mSurfaceThreePositiveEmitterHandle =
-                func_02022890(mSurfaceThreePositiveEmitterHandle, 0x5f, v1, 0, 0, 0, 0);
+                KeepOrAddEmitterEntry(mSurfaceThreePositiveEmitterHandle, 0x5f, v1, 0, 0, 0, 0);
         }
     } else {
         if (mMoveSpeed < 0) {
-            mSurfaceNegativeEmitterHandle = func_02022890(mSurfaceNegativeEmitterHandle, 0x60, v1, 0, 0, 0, 0);
+            mSurfaceNegativeEmitterHandle = KeepOrAddEmitterEntry(mSurfaceNegativeEmitterHandle, 0x60, v1, 0, 0, 0, 0);
         } else if (mMoveSpeed > 0) {
-            mSurfacePositiveEmitterHandle = func_02022890(mSurfacePositiveEmitterHandle, 0x61, v1, 0, 0, 0, 0);
+            mSurfacePositiveEmitterHandle = KeepOrAddEmitterEntry(mSurfacePositiveEmitterHandle, 0x61, v1, 0, 0, 0, 0);
         }
     }
 }
@@ -11423,7 +11425,8 @@ BOOL SlotPlayer::AdvanceShootFlight(s32 b) {
                 mUnk_77c &= ~0x2000000;
             } else {
                 Vector emitterPos = mPos;
-                mTrackedEmitterHandles[8] = func_02022890(mTrackedEmitterHandles[8], 0x9a, emitterPos, 0, 0, 0, 0);
+                mTrackedEmitterHandles[8] =
+                    KeepOrAddEmitterEntry(mTrackedEmitterHandles[8], 0x9a, emitterPos, 0, 0, 0, 0);
             }
             if ((u16) (mCollider.mContactCategoryBits & 1) != 0 &&
                 func_ov010_0210c640_inline(GetObjectBySlot((s8) (mOwnerSlot ^ 1)))) {
@@ -16557,8 +16560,7 @@ BOOL SlotPlayer::TryStartSwim() {
 
 BOOL SlotPlayer::TryStartAddProjectile() {
     if (func_ov010_02100814_inline(mPower, SLOT_PLAYER_STATE_POWER_PROJECTILE) != 0 &&
-        func_ov010_02100b60_inline(this) == 0 &&
-        func_ov010_02100fe0_inline(gProjectileCounts[mOwnerSlot], 2) == 0) {
+        func_ov010_02100b60_inline(this) == 0 && func_ov010_02100fe0_inline(gProjectileCounts[mOwnerSlot], 2) == 0) {
         if (func_ov010_021007b4_inline(this, func_ov010_02115aac_inline68()) != 0 ||
             func_ov010_021007b4_inline(this, func_ov010_0210dd94_inline17()) != 0 ||
             (func_ov010_021007b4_inline(this, func_ov010_021135b8_inline33()) != 0 && mJumpStage != 2)) {
@@ -17404,9 +17406,9 @@ void SlotPlayer::AdvanceEmitterTimers() {
     for (s32 i = 0; i < 3; i++) {
         if (mEmitterTimers[i] != 0) {
             if (mPower == 0 || mPower == SLOT_PLAYER_STATE_POWER_TINY) {
-                mSmallEmitterHandles[i] = func_02022890(mSmallEmitterHandles[i], 0x81, emitterPos, 0, 0, 0, 0);
+                mSmallEmitterHandles[i] = KeepOrAddEmitterEntry(mSmallEmitterHandles[i], 0x81, emitterPos, 0, 0, 0, 0);
             } else {
-                mBigEmitterHandles[i] = func_02022890(mBigEmitterHandles[i], 0x80, emitterPos, 0, 0, 0, 0);
+                mBigEmitterHandles[i] = KeepOrAddEmitterEntry(mBigEmitterHandles[i], 0x80, emitterPos, 0, 0, 0, 0);
             }
             mEmitterTimers[i] = mEmitterTimers[i] - 1;
         } else {
@@ -17422,14 +17424,14 @@ void SlotPlayer::CreatePairEmittersBySpeedSign() {
         if ((mContactFlags & 0x30000) == 0) {
             if (mMoveSpeed < 0) {
                 mPairNegativeFirstEmitterHandle =
-                    func_02022890(mPairNegativeFirstEmitterHandle, 0x37, emitterPos, 0, 0, 0, 0);
+                    KeepOrAddEmitterEntry(mPairNegativeFirstEmitterHandle, 0x37, emitterPos, 0, 0, 0, 0);
                 mPairNegativeSecondEmitterHandle =
-                    func_02022890(mPairNegativeSecondEmitterHandle, 0x38, emitterPos, 0, 0, 0, 0);
+                    KeepOrAddEmitterEntry(mPairNegativeSecondEmitterHandle, 0x38, emitterPos, 0, 0, 0, 0);
             } else if (mMoveSpeed > 0) {
                 mPairPositiveFirstEmitterHandle =
-                    func_02022890(mPairPositiveFirstEmitterHandle, 0x35, emitterPos, 0, 0, 0, 0);
+                    KeepOrAddEmitterEntry(mPairPositiveFirstEmitterHandle, 0x35, emitterPos, 0, 0, 0, 0);
                 mPairPositiveSecondEmitterHandle =
-                    func_02022890(mPairPositiveSecondEmitterHandle, 0x36, emitterPos, 0, 0, 0, 0);
+                    KeepOrAddEmitterEntry(mPairPositiveSecondEmitterHandle, 0x36, emitterPos, 0, 0, 0, 0);
             }
         }
     } else {
@@ -17440,33 +17442,37 @@ void SlotPlayer::CreatePairEmittersBySpeedSign() {
 void SlotPlayer::CreateTripleEmittersBySpeedSign() {
     Vector emitterPos(mPos.x, mPos.y, mPos.z + 0x40000);
     if (mMoveSpeed > 0) {
-        mTrackedEmitterHandles[21] = func_02022890(mTrackedEmitterHandles[21], 0xc4, emitterPos, 0, 0, 0, 0);
+        mTrackedEmitterHandles[21] = KeepOrAddEmitterEntry(mTrackedEmitterHandles[21], 0xc4, emitterPos, 0, 0, 0, 0);
         mTriplePositiveSecondEmitterHandle =
-            func_02022890(mTriplePositiveSecondEmitterHandle, 0xc6, emitterPos, 0, 0, 0, 0);
+            KeepOrAddEmitterEntry(mTriplePositiveSecondEmitterHandle, 0xc6, emitterPos, 0, 0, 0, 0);
         mTriplePositiveThirdEmitterHandle =
-            func_02022890(mTriplePositiveThirdEmitterHandle, 0xc8, emitterPos, 0, 0, 0, 0);
+            KeepOrAddEmitterEntry(mTriplePositiveThirdEmitterHandle, 0xc8, emitterPos, 0, 0, 0, 0);
     } else if (mMoveSpeed < 0) {
         mTripleNegativeFirstEmitterHandle =
-            func_02022890(mTripleNegativeFirstEmitterHandle, 0xc3, emitterPos, 0, 0, 0, 0);
+            KeepOrAddEmitterEntry(mTripleNegativeFirstEmitterHandle, 0xc3, emitterPos, 0, 0, 0, 0);
         mTripleNegativeSecondEmitterHandle =
-            func_02022890(mTripleNegativeSecondEmitterHandle, 0xc5, emitterPos, 0, 0, 0, 0);
+            KeepOrAddEmitterEntry(mTripleNegativeSecondEmitterHandle, 0xc5, emitterPos, 0, 0, 0, 0);
         mTripleNegativeThirdEmitterHandle =
-            func_02022890(mTripleNegativeThirdEmitterHandle, 0xc7, emitterPos, 0, 0, 0, 0);
+            KeepOrAddEmitterEntry(mTripleNegativeThirdEmitterHandle, 0xc7, emitterPos, 0, 0, 0, 0);
     }
 }
 
 void SlotPlayer::CreateTrackedEmitterPair() {
     Vector emitterPos(mPos);
-    mTrackedPairFirstEmitterHandle = func_02022890(mTrackedPairFirstEmitterHandle, 0xc1, emitterPos, 0, 0, 0, 0);
-    mTrackedPairSecondEmitterHandle = func_02022890(mTrackedPairSecondEmitterHandle, 0xc2, emitterPos, 0, 0, 0, 0);
+    mTrackedPairFirstEmitterHandle =
+        KeepOrAddEmitterEntry(mTrackedPairFirstEmitterHandle, 0xc1, emitterPos, 0, 0, 0, 0);
+    mTrackedPairSecondEmitterHandle =
+        KeepOrAddEmitterEntry(mTrackedPairSecondEmitterHandle, 0xc2, emitterPos, 0, 0, 0, 0);
 }
 
 void SlotPlayer::CreateSingleEmitterBySpeedSign() {
     Vector emitterPos(mPos);
     if (mMoveSpeed > 0) {
-        mSinglePositiveEmitterHandle = func_02022890(mSinglePositiveEmitterHandle, 0x33, emitterPos, 0, 0, 0, 0);
+        mSinglePositiveEmitterHandle =
+            KeepOrAddEmitterEntry(mSinglePositiveEmitterHandle, 0x33, emitterPos, 0, 0, 0, 0);
     } else if (mMoveSpeed < 0) {
-        mSingleNegativeEmitterHandle = func_02022890(mSingleNegativeEmitterHandle, 0x32, emitterPos, 0, 0, 0, 0);
+        mSingleNegativeEmitterHandle =
+            KeepOrAddEmitterEntry(mSingleNegativeEmitterHandle, 0x32, emitterPos, 0, 0, 0, 0);
     }
 }
 
@@ -17592,25 +17598,25 @@ void SlotPlayer::func_ov010_020fe96c() {}
 
 void SlotPlayer::CreateTrackedEmitterAtBody() {
     Vector emitterPos(mPos);
-    mBodyEmitterHandle = func_02022890(mBodyEmitterHandle, 0x82, emitterPos, 0, 0, 0, 0);
+    mBodyEmitterHandle = KeepOrAddEmitterEntry(mBodyEmitterHandle, 0x82, emitterPos, 0, 0, 0, 0);
 }
 
 void SlotPlayer::CreateCenterEmitters() {
     Vector emitterPos = ComputeCenterPos();
     if (mPower == 0 || mPower == SLOT_PLAYER_STATE_POWER_TINY) {
         mCenterEmitterHandles[0] =
-            func_02022890(mCenterEmitterHandles[0], 0x62, emitterPos, 0, 0, 0, GetEmitterKeeper());
+            KeepOrAddEmitterEntry(mCenterEmitterHandles[0], 0x62, emitterPos, 0, 0, 0, GetEmitterKeeper());
         mCenterEmitterHandles[1] =
-            func_02022890(mCenterEmitterHandles[1], 0x63, emitterPos, 0, 0, 0, GetEmitterKeeper());
+            KeepOrAddEmitterEntry(mCenterEmitterHandles[1], 0x63, emitterPos, 0, 0, 0, GetEmitterKeeper());
         mCenterEmitterHandles[2] =
-            func_02022890(mCenterEmitterHandles[2], 0x64, emitterPos, 0, 0, 0, GetEmitterKeeper());
+            KeepOrAddEmitterEntry(mCenterEmitterHandles[2], 0x64, emitterPos, 0, 0, 0, GetEmitterKeeper());
         mCenterEmitterHandles[3] =
-            func_02022890(mCenterEmitterHandles[3], 0x65, emitterPos, 0, 0, 0, GetEmitterKeeper());
+            KeepOrAddEmitterEntry(mCenterEmitterHandles[3], 0x65, emitterPos, 0, 0, 0, GetEmitterKeeper());
     } else {
-        mCenterEmitterHandles[4] = func_02022890(mCenterEmitterHandles[4], 0x66, emitterPos, 0, 0, 0, 0);
-        mCenterEmitterHandles[5] = func_02022890(mCenterEmitterHandles[5], 0x67, emitterPos, 0, 0, 0, 0);
-        mCenterEmitterHandles[6] = func_02022890(mCenterEmitterHandles[6], 0x68, emitterPos, 0, 0, 0, 0);
-        mCenterEmitterHandles[7] = func_02022890(mCenterEmitterHandles[7], 0x69, emitterPos, 0, 0, 0, 0);
+        mCenterEmitterHandles[4] = KeepOrAddEmitterEntry(mCenterEmitterHandles[4], 0x66, emitterPos, 0, 0, 0, 0);
+        mCenterEmitterHandles[5] = KeepOrAddEmitterEntry(mCenterEmitterHandles[5], 0x67, emitterPos, 0, 0, 0, 0);
+        mCenterEmitterHandles[6] = KeepOrAddEmitterEntry(mCenterEmitterHandles[6], 0x68, emitterPos, 0, 0, 0, 0);
+        mCenterEmitterHandles[7] = KeepOrAddEmitterEntry(mCenterEmitterHandles[7], 0x69, emitterPos, 0, 0, 0, 0);
     }
 }
 
@@ -17728,27 +17734,27 @@ void SlotPlayer::CreateEmittersByContactAndSurface() {
             return;
         }
         if (mMoveSpeed < 0) {
-            mTrackedEmitterHandles[19] = func_02022890(mTrackedEmitterHandles[19], 0xbd, mPos, 0, 0, 0, 0);
-            mTrackedEmitterHandles[20] = func_02022890(mTrackedEmitterHandles[20], 0xbf, mPos, 0, 0, 0, 0);
+            mTrackedEmitterHandles[19] = KeepOrAddEmitterEntry(mTrackedEmitterHandles[19], 0xbd, mPos, 0, 0, 0, 0);
+            mTrackedEmitterHandles[20] = KeepOrAddEmitterEntry(mTrackedEmitterHandles[20], 0xbf, mPos, 0, 0, 0, 0);
         } else if (mMoveSpeed > 0) {
-            mTrackedEmitterHandles[17] = func_02022890(mTrackedEmitterHandles[17], 0xbe, mPos, 0, 0, 0, 0);
-            mTrackedEmitterHandles[18] = func_02022890(mTrackedEmitterHandles[18], 0xc0, mPos, 0, 0, 0, 0);
+            mTrackedEmitterHandles[17] = KeepOrAddEmitterEntry(mTrackedEmitterHandles[17], 0xbe, mPos, 0, 0, 0, 0);
+            mTrackedEmitterHandles[18] = KeepOrAddEmitterEntry(mTrackedEmitterHandles[18], 0xc0, mPos, 0, 0, 0, 0);
         }
         return;
     }
     if ((mSurfaceFlags & 0x20) != 0) {
         if (mMoveSpeed < 0) {
-            mTrackedEmitterHandles[10] = func_02022890(mTrackedEmitterHandles[10], 0xf0, mPos, 0, 0, 0, 0);
+            mTrackedEmitterHandles[10] = KeepOrAddEmitterEntry(mTrackedEmitterHandles[10], 0xf0, mPos, 0, 0, 0, 0);
         } else if (mMoveSpeed > 0) {
-            mTrackedEmitterHandles[9] = func_02022890(mTrackedEmitterHandles[9], 0xf1, mPos, 0, 0, 0, 0);
+            mTrackedEmitterHandles[9] = KeepOrAddEmitterEntry(mTrackedEmitterHandles[9], 0xf1, mPos, 0, 0, 0, 0);
         }
         return;
     }
     if ((mSurfaceFlags & 0x40) != 0 || (mPrevContactFlags & 0x10000) != 0) {
         if (mMoveSpeed < 0) {
-            mTrackedEmitterHandles[12] = func_02022890(mTrackedEmitterHandles[12], 0xec, mPos, 0, 0, 0, 0);
+            mTrackedEmitterHandles[12] = KeepOrAddEmitterEntry(mTrackedEmitterHandles[12], 0xec, mPos, 0, 0, 0, 0);
         } else if (mMoveSpeed > 0) {
-            mTrackedEmitterHandles[11] = func_02022890(mTrackedEmitterHandles[11], 0xed, mPos, 0, 0, 0, 0);
+            mTrackedEmitterHandles[11] = KeepOrAddEmitterEntry(mTrackedEmitterHandles[11], 0xed, mPos, 0, 0, 0, 0);
         }
         return;
     }
@@ -17774,13 +17780,13 @@ void SlotPlayer::CreateTrackedEmittersBySpeedSign() {
 }
 
 void SlotPlayer::CreateTrackedEmittersRight() {
-    mTrackedEmitterHandles[13] = func_02022890(mTrackedEmitterHandles[13], 0x58, mPos, 0, 0, 0, 0);
-    mTrackedEmitterHandles[14] = func_02022890(mTrackedEmitterHandles[14], 0x59, mPos, 0, 0, 0, 0);
+    mTrackedEmitterHandles[13] = KeepOrAddEmitterEntry(mTrackedEmitterHandles[13], 0x58, mPos, 0, 0, 0, 0);
+    mTrackedEmitterHandles[14] = KeepOrAddEmitterEntry(mTrackedEmitterHandles[14], 0x59, mPos, 0, 0, 0, 0);
 }
 
 void SlotPlayer::CreateTrackedEmittersLeft() {
-    mTrackedEmitterHandles[15] = func_02022890(mTrackedEmitterHandles[15], 0x5a, mPos, 0, 0, 0, 0);
-    mTrackedEmitterHandles[16] = func_02022890(mTrackedEmitterHandles[16], 0x5b, mPos, 0, 0, 0, 0);
+    mTrackedEmitterHandles[15] = KeepOrAddEmitterEntry(mTrackedEmitterHandles[15], 0x5a, mPos, 0, 0, 0, 0);
+    mTrackedEmitterHandles[16] = KeepOrAddEmitterEntry(mTrackedEmitterHandles[16], 0x5b, mPos, 0, 0, 0, 0);
 }
 
 void SlotPlayer::CreateEmitterPairAtPoint(Vector *emitterPos) {
@@ -17802,9 +17808,9 @@ void SlotPlayer::CreateTripleEmittersByFacing(Vector *emitterPos, s32 facingInde
 
 void SlotPlayer::CreateTrackedEmitterByFacing(Vector *emitterPos, s32 facingIndex) {
     if (facingIndex == 1) {
-        mTrackedEmitterHandles[3] = func_02022890(mTrackedEmitterHandles[3], 0x10a, *emitterPos, 0, 0, 0, 0);
+        mTrackedEmitterHandles[3] = KeepOrAddEmitterEntry(mTrackedEmitterHandles[3], 0x10a, *emitterPos, 0, 0, 0, 0);
     } else {
-        mTrackedEmitterHandles[2] = func_02022890(mTrackedEmitterHandles[2], 0x10b, *emitterPos, 0, 0, 0, 0);
+        mTrackedEmitterHandles[2] = KeepOrAddEmitterEntry(mTrackedEmitterHandles[2], 0x10b, *emitterPos, 0, 0, 0, 0);
     }
 }
 
@@ -17819,15 +17825,15 @@ void SlotPlayer::CreateTrackedEmittersByPower() {
     switch (mPower) {
         case 0:
         case SLOT_PLAYER_STATE_POWER_TINY:
-            mTrackedEmitterHandles[4] = func_02022890(mTrackedEmitterHandles[4], 0x101, emitterPos, 0, 0, 0, 0);
-            mTrackedEmitterHandles[5] = func_02022890(mTrackedEmitterHandles[5], 0x102, emitterPos, 0, 0, 0, 0);
+            mTrackedEmitterHandles[4] = KeepOrAddEmitterEntry(mTrackedEmitterHandles[4], 0x101, emitterPos, 0, 0, 0, 0);
+            mTrackedEmitterHandles[5] = KeepOrAddEmitterEntry(mTrackedEmitterHandles[5], 0x102, emitterPos, 0, 0, 0, 0);
             break;
         case SLOT_PLAYER_STATE_POWER_GIANT:
-            mPowerThreeEmitterHandle = func_02022890(mPowerThreeEmitterHandle, 0x84, emitterPos, 0, 0, 0, 0);
+            mPowerThreeEmitterHandle = KeepOrAddEmitterEntry(mPowerThreeEmitterHandle, 0x84, emitterPos, 0, 0, 0, 0);
             break;
         default:
-            mTrackedEmitterHandles[6] = func_02022890(mTrackedEmitterHandles[6], 0xd6, emitterPos, 0, 0, 0, 0);
-            mTrackedEmitterHandles[7] = func_02022890(mTrackedEmitterHandles[7], 0xd7, emitterPos, 0, 0, 0, 0);
+            mTrackedEmitterHandles[6] = KeepOrAddEmitterEntry(mTrackedEmitterHandles[6], 0xd6, emitterPos, 0, 0, 0, 0);
+            mTrackedEmitterHandles[7] = KeepOrAddEmitterEntry(mTrackedEmitterHandles[7], 0xd7, emitterPos, 0, 0, 0, 0);
             break;
     }
 }
@@ -17888,8 +17894,8 @@ void SlotPlayer::CreateEmittersAtTwoJoints() {
 
 void SlotPlayer::CreateTrackedEmittersAtCenter() {
     Vector emitterPos = ComputeCenterPos();
-    mTrackedEmitterHandles[0] = func_02022890(mTrackedEmitterHandles[0], 0xfb, emitterPos, 0, 0, 0, 0);
-    mTrackedEmitterHandles[1] = func_02022890(mTrackedEmitterHandles[1], 0xfc, emitterPos, 0, 0, 0, 0);
+    mTrackedEmitterHandles[0] = KeepOrAddEmitterEntry(mTrackedEmitterHandles[0], 0xfb, emitterPos, 0, 0, 0, 0);
+    mTrackedEmitterHandles[1] = KeepOrAddEmitterEntry(mTrackedEmitterHandles[1], 0xfc, emitterPos, 0, 0, 0, 0);
 }
 
 void SlotPlayer::AddCenterTransient() {

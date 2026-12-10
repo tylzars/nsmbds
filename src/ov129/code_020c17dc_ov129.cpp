@@ -242,7 +242,7 @@ static inline s32 func_ov129_020c1ed0_dot(Vector *a, const Vec3 &b) {
 
 static inline u32 func_ov129_020c1ed0_inline1(u32 a, s32 x, s32 y, s32 z) {
     Vector v(x, y, z);
-    return func_02022890(a, 8, v, 0, 0, 0, 0);
+    return KeepOrAddEmitterEntry(a, 8, v, 0, 0, 0, 0);
 }
 
 void UnkStruct_020c3294::StartIdOffsetSoundForLocalPlayer(s32 soundId, s32 centerOffset) {
@@ -590,11 +590,11 @@ void UnkStruct_020c3294::StartImpulseMoveWithEmitters() {
     if (mHandlerFunc != func_ov129_0211895c_inline()) {
         {
             Vector v11(mPos.x, mPos.y, mPos.z);
-            func_02022890(0, 6, v11, v10, 0, 0, 0);
+            KeepOrAddEmitterEntry(0, 6, v11, v10, 0, 0, 0);
         }
         {
             Vector v12(mPos.x, mPos.y, mPos.z);
-            func_02022890(0, 7, v12, v10, 0, 0, 0);
+            KeepOrAddEmitterEntry(0, 7, v12, v10, 0, 0, 0);
         }
         mObjectId = func_ov129_020c1ed0_inline1(mObjectId, mPos.x, mPos.y, mPos.z);
     }

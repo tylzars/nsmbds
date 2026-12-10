@@ -819,7 +819,7 @@
   moved to r0 after it -> a static inline that takes the address first and the value second and swaps them in its call
   (UnkStruct_020ee5b0::WriteTileRow, MIi_CpuClear16).
 - A call that builds a vector and takes the handle and scalars -> an inline helper that builds the vector and calls
-  (func_02022890 from TallyScreen::func_v6).
+  (KeepOrAddEmitterEntry from TallyScreen::func_v6).
 - Constants loaded into registers and then used in arithmetic that could have been folded (`mov r2, #31`, `sub r2, r2,
   #31`) -> an inline that changes its own parameter step by step (`a -= 31; a *= b; a >>= 16;`), called with constants.
 - Two paths of one function that each set a result and share their last `mov r, #0`, the other early failures keeping

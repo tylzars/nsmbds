@@ -100,7 +100,7 @@ s32 UnkStruct_020b9698::TryPassCreateGate() {
         return 0;
     }
     u8 a = data_02088804;
-    mFirstPlayer = (s32) func_0200eb10(data_020887f0) % a;
+    mFirstPlayer = (s32) GetParticipantRandomSeed(data_020887f0) % a;
     if (GetScreenMode() == 0) {
         FlushAndDisableG3x();
     } else {

@@ -87,7 +87,7 @@ void UnkStruct_ov123_0218c7c0::AdvanceEmittersByAnimationFrame() {
         CreateEmitterAt(0, &mPos);
     }
     if (frame >= 0x32000 && frame <= 0x64000) {
-        mEmitterHandle = func_02022890(mEmitterHandle, 0xd9, mJointPos, 0, 0, 0, 0);
+        mEmitterHandle = KeepOrAddEmitterEntry(mEmitterHandle, 0xd9, mJointPos, 0, 0, 0, 0);
     }
 }
 

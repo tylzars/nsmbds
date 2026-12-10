@@ -21,14 +21,14 @@ void func_02001698(void) {
     switch (data_02088814) {
         case 0:
             a = AdvanceMultiBootParentSession(2);
-            func_020013c8();
+            CopyChildInfoAndCountParticipants();
             if (a == 0) {
                 gStatusBits = 0x1000;
             }
             break;
         case 1:
             a = AdvanceMultiBootParentSession(3);
-            func_020013c8();
+            CopyChildInfoAndCountParticipants();
             if (a == 5) {
                 data_0208880c = data_02088804;
                 TryCreateMessageThread();
@@ -98,32 +98,32 @@ void func_020014f0(void) {
     }
 }
 
-void func_020014ec(void) {}
+void NopConnectionStateHandler(void) {}
 
-void func_020013c8(void) {
-    u8 a;
-    u8 b;
-    ParticipantInfo *c;
-    ParticipantInfo *d;
+void CopyChildInfoAndCountParticipants(void) {
+    u8 participantCount;
+    u8 childIndex;
+    ParticipantInfo *childInfo;
+    ParticipantInfo *participant;
 
-    a = 1;
-    for (b = 1; b < data_0208882c; b++) {
-        c = (ParticipantInfo *) func_0204688c(b);
-        if (c != NULL) {
-            data_02088854[b] |= 2;
-            d = &data_02088850[b];
-            data_02088850[b].mUnk_00 = c->mUnk_00;
-            d->mNickNameLength = c->mNickNameLength;
-            d->mNickName = c->mNickName;
-            MI_CpuCopy8(func_02046828(b), &data_02088850[b].mMacAddress, 6);
-            data_02088850[b].mIsFilled = 1;
-            a++;
+    participantCount = 1;
+    for (childIndex = 1; childIndex < data_0208882c; childIndex++) {
+        childInfo = (ParticipantInfo *) func_0204688c(childIndex);
+        if (childInfo != NULL) {
+            data_02088854[childIndex] |= 2;
+            participant = &data_02088850[childIndex];
+            data_02088850[childIndex].mUnk_00 = childInfo->mUnk_00;
+            participant->mNickNameLength = childInfo->mNickNameLength;
+            participant->mNickName = childInfo->mNickName;
+            MI_CpuCopy8(func_02046828(childIndex), &data_02088850[childIndex].mMacAddress, 6);
+            data_02088850[childIndex].mIsFilled = 1;
+            participantCount++;
         } else {
-            data_02088854[b] &= ~2;
-            data_02088850[b].mIsFilled = 0;
+            data_02088854[childIndex] &= ~2;
+            data_02088850[childIndex].mIsFilled = 0;
         }
     }
-    data_02088804 = a;
+    data_02088804 = participantCount;
 }
 
 BOOL TryCreateMessageThread(void) {
@@ -152,7 +152,7 @@ BOOL TryCreateMessageThread(void) {
     return 0;
 }
 
-BOOL func_02001198(Unk02010aa8 *a) {
+BOOL TryStartParentSessionWithInfo(Unk02010aa8 *parentInfo) {
     if (!func_02001000_inline()) {
         return 0;
     }
@@ -160,8 +160,8 @@ BOOL func_02001198(Unk02010aa8 *a) {
         return 0;
     }
     TryDisableWirelessOutsideConnection();
-    a->mUnk_1c = data_020887e8;
-    if (TryStartMultiBootParentSession(data_02088858, (u32) a) == 0) {
+    parentInfo->mUnk_1c = data_020887e8;
+    if (TryStartMultiBootParentSession(data_02088858, (u32) parentInfo) == 0) {
         return 0;
     }
     ResetConnectionAndParticipants(1);
@@ -172,7 +172,7 @@ BOOL func_02001198(Unk02010aa8 *a) {
     return 1;
 }
 
-BOOL func_020010e8(void) {
+BOOL TryStartFakeScanConnection(void) {
     if (!func_02001000_inline()) {
         return 0;
     }

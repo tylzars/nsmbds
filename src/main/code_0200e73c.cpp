@@ -235,15 +235,15 @@ void RequestStage(u32 a) {
     }
 }
 
-void func_0200ecb4(u32 a) {
-    if (a == gCurrentStage) {
+void SetStageAndStartConnectionState(u32 stage) {
+    if (stage == gCurrentStage) {
         return;
     }
     if (IsMultiBootParentActive()) {
         func_020476a4();
     }
-    gCurrentStage = a;
-    if (a == 2) {
+    gCurrentStage = stage;
+    if (stage == 2) {
         data_020887f4 = 0;
         data_02088800 = 1;
     }
@@ -321,11 +321,11 @@ u32 GetParticipantPayloadCode(u32 a) {
     return 0;
 }
 
-u32 func_0200eb10(u32 a) {
-    SharedRecord *p = FindParticipantRecordOrOwn(a);
+u32 GetParticipantRandomSeed(u32 participantIndex) {
+    SharedRecord *record = FindParticipantRecordOrOwn(participantIndex);
 
-    if (p != NULL) {
-        return p->mUnk_00;
+    if (record != NULL) {
+        return record->mUnk_00;
     }
     return 0;
 }

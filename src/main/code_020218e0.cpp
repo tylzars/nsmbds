@@ -291,42 +291,43 @@ ParticleEmitter *func_02022a04(u32 a) {
     return FindEmitterEntry(&gEmitterManagers->mEntryTable, a)->mEmitter;
 }
 
-u32 func_02022890(u32 a, u32 b, const Vector &c, const s16 *d, const s32 *e, const s16 *f, s32 *g) {
-    Vector v = c;
-    EmitterEntryTable *l;
-    EmitterEntry *n;
-    ParticleEmitter *o;
-    EmitterKeeper *w;
+u32 KeepOrAddEmitterEntry(u32 handle, u32 emitterIndex, const Vector &position, const s16 *d, const s32 *e,
+                          const s16 *f, s32 *keeper) {
+    Vector wrappedPosition = position;
+    EmitterEntryTable *table;
+    EmitterEntry *entry;
+    ParticleEmitter *emitter;
+    EmitterKeeper *entryKeeper;
 
     if (GetMainFunctionIndex() == 0) {
-        gWrapPositionFunc(&v, 1);
+        gWrapPositionFunc(&wrappedPosition, 1);
     }
-    l = &gEmitterManagers->mEntryTable;
-    n = FindEmitterEntry(l, a);
-    if (n != NULL) {
-        n->mIsKept = 1;
-        o = n->mEmitter;
-        o->mUnk_28 = v.x + o->mUnk_20->mUnk_00->mUnk_04.x;
-        o->mUnk_2c = v.y + o->mUnk_20->mUnk_00->mUnk_04.y;
-        o->mUnk_30 = v.z + o->mUnk_20->mUnk_00->mUnk_04.z;
+    table = &gEmitterManagers->mEntryTable;
+    entry = FindEmitterEntry(table, handle);
+    if (entry != NULL) {
+        entry->mIsKept = 1;
+        emitter = entry->mEmitter;
+        emitter->mUnk_28 = wrappedPosition.x + emitter->mUnk_20->mUnk_00->mUnk_04.x;
+        emitter->mUnk_2c = wrappedPosition.y + emitter->mUnk_20->mUnk_00->mUnk_04.y;
+        emitter->mUnk_30 = wrappedPosition.z + emitter->mUnk_20->mUnk_00->mUnk_04.z;
         if (d != NULL) {
-            o->mUnk_50 = d[0];
-            o->mUnk_52 = d[1];
-            o->mUnk_54 = d[2];
+            emitter->mUnk_50 = d[0];
+            emitter->mUnk_52 = d[1];
+            emitter->mUnk_54 = d[2];
         }
         if (e != NULL) {
-            o->mUnk_78 = *e;
+            emitter->mUnk_78 = *e;
         }
         if (f != NULL) {
-            o->mUnk_70 = *f;
+            emitter->mUnk_70 = *f;
         }
-        w = n->mKeeper;
-        if (w != NULL) {
-            w->InitStartedRecord(o);
+        entryKeeper = entry->mKeeper;
+        if (entryKeeper != NULL) {
+            entryKeeper->InitStartedRecord(emitter);
         }
-        return n->mHandle;
+        return entry->mHandle;
     }
-    return AddEmitterEntry(l, b, &v.x, d, e, f, (EmitterKeeper *) g);
+    return AddEmitterEntry(table, emitterIndex, &wrappedPosition.x, d, e, f, (EmitterKeeper *) keeper);
 }
 
 u32 KeepOrCreateSecondEmitterEntry(u32 a, u32 b, Vector &c, const s16 *d, const s32 *e, const s16 *f, s32 *g) {
@@ -337,7 +338,7 @@ u32 KeepOrCreateSecondEmitterEntry(u32 a, u32 b, Vector &c, const s16 *d, const 
         return 0;
     }
     gActiveEmitterManager = m;
-    r = func_02022890(a, b, c, d, e, f, g);
+    r = KeepOrAddEmitterEntry(a, b, c, d, e, f, g);
     gActiveEmitterManager = gEmitterManagers->mFirstEmitterManager;
     return r;
 }
@@ -348,16 +349,16 @@ u32 KeepEmitterWithStopEmitExpireKeeper(u32 handle, u32 b, s32 c, s32 d, s32 e, 
     v.x = c;
     v.y = d;
     v.z = e;
-    return func_02022890(handle, b, v, f, 0, 0, &gEmitterManagers->mStopEmitExpireKeeper);
+    return KeepOrAddEmitterEntry(handle, b, v, f, 0, 0, &gEmitterManagers->mStopEmitExpireKeeper);
 }
 
-u32 func_02022754(u32 a, u32 b, s32 c, s32 d, s32 e, s16 *f) {
-    Vector v;
+u32 KeepEmitterWithExpireAllKeeper(u32 handle, u32 emitterIndex, s32 positionX, s32 positionY, s32 positionZ, s16 *f) {
+    Vector position;
 
-    v.x = c;
-    v.y = d;
-    v.z = e;
-    return func_02022890(a, b, v, f, 0, 0, &gEmitterManagers->mExpireAllKeeper);
+    position.x = positionX;
+    position.y = positionY;
+    position.z = positionZ;
+    return KeepOrAddEmitterEntry(handle, emitterIndex, position, f, 0, 0, &gEmitterManagers->mExpireAllKeeper);
 }
 
 void func_020226e4(s32 a, s32 b, s32 c) {
@@ -372,7 +373,7 @@ void func_020226e4(s32 a, s32 b, s32 c) {
         v.x = a;
         v.y = b;
         v.z = c;
-        r = func_02022890(h, 227, v, 0, 0, 0, q);
+        r = KeepOrAddEmitterEntry(h, 227, v, 0, 0, 0, q);
     }
     gEmitterManagers->mUnk_75c = r;
 }
@@ -389,7 +390,7 @@ void func_02022674(s32 a, s32 b, s32 c) {
         v.x = a;
         v.y = b;
         v.z = c;
-        r = func_02022890(h, 213, v, 0, 0, 0, q);
+        r = KeepOrAddEmitterEntry(h, 213, v, 0, 0, 0, q);
     }
     gEmitterManagers->mUnk_77c = r;
 }
@@ -406,7 +407,7 @@ void func_020225fc(s32 a, s32 b, s32 c) {
         v.x = a;
         v.y = b;
         v.z = c;
-        r = func_02022890(h, 212, v, 0, 0, 0, q);
+        r = KeepOrAddEmitterEntry(h, 212, v, 0, 0, 0, q);
     }
     gEmitterManagers->mUnk_788 = r;
 }
@@ -423,7 +424,7 @@ void func_02022528(s32 a, s32 b, s32 c) {
         v.x = a;
         v.y = b;
         v.z = c;
-        r = func_02022890(h, 113, v, 0, 0, 0, q);
+        r = KeepOrAddEmitterEntry(h, 113, v, 0, 0, 0, q);
     }
     gEmitterManagers->mUnk_794 = r;
     p = gEmitterManagers;
@@ -435,7 +436,7 @@ void func_02022528(s32 a, s32 b, s32 c) {
         w.x = a;
         w.y = b;
         w.z = c;
-        r = func_02022890(h, 114, w, 0, 0, 0, q);
+        r = KeepOrAddEmitterEntry(h, 114, w, 0, 0, 0, q);
     }
     gEmitterManagers->mUnk_7a0 = r;
 }
@@ -452,7 +453,7 @@ void func_0202245c(s32 a, s32 b, s32 c) {
         v.x = a;
         v.y = b;
         v.z = c;
-        r = func_02022890(h, 111, v, 0, 0, 0, q);
+        r = KeepOrAddEmitterEntry(h, 111, v, 0, 0, 0, q);
     }
     gEmitterManagers->mUnk_7ac = r;
     p = gEmitterManagers;
@@ -464,7 +465,7 @@ void func_0202245c(s32 a, s32 b, s32 c) {
         w.x = a;
         w.y = b;
         w.z = c;
-        r = func_02022890(h, 112, w, 0, 0, 0, q);
+        r = KeepOrAddEmitterEntry(h, 112, w, 0, 0, 0, q);
     }
     gEmitterManagers->mUnk_7b8 = r;
 }
@@ -481,7 +482,7 @@ void func_020223e4(s32 a, s32 b, s32 c) {
         v.x = a;
         v.y = b;
         v.z = c;
-        r = func_02022890(h, 235, v, 0, 0, 0, q);
+        r = KeepOrAddEmitterEntry(h, 235, v, 0, 0, 0, q);
     }
     gEmitterManagers->mUnk_7c4 = r;
 }
@@ -498,7 +499,7 @@ u32 func_02022364(s32 a, s32 b, s32 c) {
         v.x = a;
         v.y = b;
         v.z = c;
-        r = func_02022890(h, 207, v, 0, 0, 0, q);
+        r = KeepOrAddEmitterEntry(h, 207, v, 0, 0, 0, q);
     }
     gEmitterManagers->mUnk_7d0 = r;
     return gEmitterManagers->mUnk_7d0;
@@ -516,7 +517,7 @@ void func_020222ec(s32 a, s32 b, s32 c) {
         v.x = a;
         v.y = b;
         v.z = c;
-        r = func_02022890(h, 156, v, 0, 0, 0, q);
+        r = KeepOrAddEmitterEntry(h, 156, v, 0, 0, 0, q);
     }
     gEmitterManagers->mUnk_7e8 = r;
 }
@@ -533,7 +534,7 @@ void func_02022274(s32 a, s32 b, s32 c) {
         v.x = a;
         v.y = b;
         v.z = c;
-        r = func_02022890(h, 218, v, 0, 0, 0, q);
+        r = KeepOrAddEmitterEntry(h, 218, v, 0, 0, 0, q);
     }
     gEmitterManagers->mEmitOnStartHandle = r;
 }
@@ -642,7 +643,7 @@ void func_02021ff0(u32 a, u16 b) {
 }
 
 u32 func_02021f7c(u32 a, u32 b, Vector &c, s16 *d, s32 *e, s16 *f, s16 *g, s32 *h) {
-    u32 r = func_02022890(a, b, c, d, e, f, h);
+    u32 r = KeepOrAddEmitterEntry(a, b, c, d, e, f, h);
     EmitterEntry *n = FindEmitterEntry(&gEmitterManagers->mEntryTable, a);
 
     if (n != NULL && g != NULL) {
