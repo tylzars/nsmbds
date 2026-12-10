@@ -99,11 +99,11 @@ void SetupCourseAndRequestObject(u32 objectId, s32 linkSessionKind, u8 groupInde
 }
 
 u32 AdvanceRandomAndCount(void) {
-    u32 r;
+    u32 randomValue;
 
-    r = AdvanceRandomState(&gCountedRandomState.mStateWord);
+    randomValue = AdvanceRandomState(&gCountedRandomState.mStateWord);
     gCountedRandomAdvanceCount += 1;
-    return r;
+    return randomValue;
 }
 
 void func_02006918(void) {
@@ -114,34 +114,34 @@ void func_02006918(void) {
     }
 }
 
-void func_020068f0(u32 a) {
-    data_02085ac8[0] = (a >> 28) & 1;
+void func_020068f0(u32 flagWord) {
+    data_02085ac8[0] = (flagWord >> 28) & 1;
     data_02085ac8[1] = 0;
     data_02085ac8[2] = 0;
     data_02085ac8[3] = 0;
 }
 
-s32 func_02006868(u32 a) {
-    u8 m;
-    s32 c;
+s32 func_02006868(u32 coinIndex) {
+    u8 bitMask;
+    s32 setBitCount;
     s32 i;
-    u8 t;
+    u8 currentMask;
 
-    m = 1 << a;
-    if (data_02085a2c & m) {
-        data_02085a34 |= m;
+    bitMask = 1 << coinIndex;
+    if (data_02085a2c & bitMask) {
+        data_02085a34 |= bitMask;
     } else {
-        data_02085a2c |= m;
+        data_02085a2c |= bitMask;
     }
-    data_02085a38 |= m;
-    t = data_02085a2c;
-    c = 0;
+    data_02085a38 |= bitMask;
+    currentMask = data_02085a2c;
+    setBitCount = 0;
     for (i = 0; i < 3; i++) {
-        if (t & (1 << i)) {
-            c++;
+        if (currentMask & (1 << i)) {
+            setBitCount++;
         }
     }
-    return c;
+    return setBitCount;
 }
 
 void NopWrapPositionFunc(void) {}
@@ -150,17 +150,17 @@ void WrapPositionX(UnkStruct_02085aa4 *position) {
     position->mUnk_04 &= gWrapMask;
 }
 
-void WrapPositionXAddPeriodBelowLimit(UnkStruct_02085aa4 *position, BOOL b) {
+void WrapPositionXAddPeriodBelowLimit(UnkStruct_02085aa4 *position, BOOL applyLimit) {
     position->mUnk_04 &= gWrapMask;
-    if (b) {
+    if (applyLimit) {
         if (position->mUnk_04 < gWrapLimit) {
             position->mUnk_04 += gWrapMask + 1;
         }
     }
 }
 
-void SetWrapPositionFunc(u32 a) {
-    gWrapPositionFunc = gWrapPositionFuncs[a];
+void SetWrapPositionFunc(u32 wrapLevel) {
+    gWrapPositionFunc = gWrapPositionFuncs[wrapLevel];
 }
 
 BOOL IsRememberedCourseCurrent(void) {
@@ -171,12 +171,12 @@ BOOL IsRememberedCourseCurrent(void) {
 }
 
 void func_02006740(void) {
-    u8 t;
+    u8 bitsSnapshot;
 
-    t = data_02085a2c;
+    bitsSnapshot = data_02085a2c;
     gRememberedCourseIndex = gSaveCache.mCourseIndex;
     gRememberedWorldIndex = gSaveCache.mWorldIndex;
-    data_02085a34 = t;
+    data_02085a34 = bitsSnapshot;
 }
 
 void ResetRememberedGameState(void) {
@@ -187,23 +187,23 @@ void ResetRememberedGameState(void) {
 }
 
 void func_02006690(void) {
-    u8 f;
-    s32 v1;
+    u8 entryFlags;
+    s32 worldIndex;
 
-    f = 0x80;
-    v1 = gSaveCache.mWorldIndex;
-    if (v1 == 7) {
+    entryFlags = 0x80;
+    worldIndex = gSaveCache.mWorldIndex;
+    if (worldIndex == 7) {
         if (gSaveCache.mCourseIndex == 12) {
-            f |= 0x10;
+            entryFlags |= 0x10;
         }
     }
-    gSaveCache.mFirstEntryFlags.mFlagsByEntry[v1][(u8) gSaveCache.mCourseIndex] |= f;
+    gSaveCache.mFirstEntryFlags.mFlagsByEntry[worldIndex][(u8) gSaveCache.mCourseIndex] |= entryFlags;
     data_02085acc |= 4;
 }
 
-void SetIrqsPerFrame(s32 a) {
-    gIrqsPerFrame = a;
-    data_02039810 = a;
+void SetIrqsPerFrame(s32 irqsPerFrame) {
+    gIrqsPerFrame = irqsPerFrame;
+    data_02039810 = irqsPerFrame;
 }
 
 void CopyGameStateToSaved(void) {
@@ -247,9 +247,9 @@ void RestoreSavedGameState(void) {
     gRememberedProgress = gSavedGameState.mProgress;
 }
 
-void func_02006444(u32 a) {
-    gSaveCache.mSlotIndexBlock.mCaptureOutputLevel = a;
-    switch (a) {
+void func_02006444(u32 captureOutputLevel) {
+    gSaveCache.mSlotIndexBlock.mCaptureOutputLevel = captureOutputLevel;
+    switch (captureOutputLevel) {
         case 0:
             SetCaptureOutputEffectUnguarded(1);
             break;
@@ -263,166 +263,171 @@ void func_02006444(u32 a) {
     }
 }
 
-void WriteMapEntry(u16 *a, u16 b, s8 c) {
-    *a = b + c;
+void WriteMapEntry(u16 *mapEntry, u16 entryBits, s8 character) {
+    *mapEntry = entryBits + character;
 }
 
-void PrintStringToMap(u16 *a, u16 b, const char *c) {
-    s32 d;
-    d = *c;
-    while (d != 0) {
-        WriteMapEntry(a, b, *(c++));
-        a++;
-        d = *c;
+void PrintStringToMap(u16 *mapEntry, u16 entryBits, const char *text) {
+    s32 character;
+    character = *text;
+    while (character != 0) {
+        WriteMapEntry(mapEntry, entryBits, *(text++));
+        mapEntry++;
+        character = *text;
     }
 }
 
-void PrintFormattedToMap(u16 *a, u16 b, const char *c, char *d) {
-    char v1[129];
+void PrintFormattedToMap(u16 *mapEntry, u16 entryBits, const char *format, char *argList) {
+    char textBuffer[129];
 
-    OS_VSNPrintf(v1, 129, c, d);
-    PrintStringToMap(a, b, v1);
+    OS_VSNPrintf(textBuffer, 129, format, argList);
+    PrintStringToMap(mapEntry, entryBits, textBuffer);
 }
 
-void PrintStringToMapWithBits(MapTextBits *a, u16 *b, const char *c) {
-    PrintStringToMap(b, a->mEntryBits, c);
+void PrintStringToMapWithBits(MapTextBits *mapTextBits, u16 *mapEntry, const char *text) {
+    PrintStringToMap(mapEntry, mapTextBits->mEntryBits, text);
 }
 
-void PrintFormattedToMapWithBits(MapTextBits *a, u16 *b, const char *c, ...) {
-    char *d;
+void PrintFormattedToMapWithBits(MapTextBits *mapTextBits, u16 *mapEntry, const char *format, ...) {
+    char *argList;
 
-    d = (char *) (((u32) &c & ~3) + 4);
-    PrintFormattedToMap(b, a->mEntryBits, c, d);
+    argList = (char *) (((u32) &format & ~3) + 4);
+    PrintFormattedToMap(mapEntry, mapTextBits->mEntryBits, format, argList);
 }
 
-BOOL IsRangeInRamOrDtcm(u32 a, u32 b) {
-    u32 c;
-    u32 d;
-    u32 e;
-    u32 f;
-    c = a + b;
-    d = OS_GetDTCMAddress();
-    e = d + 0x4000;
-    f = (OSi_MainExArenaEnabled != 0) ? ((s32) data_027e0000) : (0x023ff000);
-    if (a >= 0x2000000 && c <= f || d <= a && c <= e) {
+BOOL IsRangeInRamOrDtcm(u32 rangeStart, u32 rangeSize) {
+    u32 rangeEnd;
+    u32 dtcmBase;
+    u32 dtcmEnd;
+    u32 ramEnd;
+    rangeEnd = rangeStart + rangeSize;
+    dtcmBase = OS_GetDTCMAddress();
+    dtcmEnd = dtcmBase + 0x4000;
+    ramEnd = (OSi_MainExArenaEnabled != 0) ? ((s32) data_027e0000) : (0x023ff000);
+    if (rangeStart >= 0x2000000 && rangeEnd <= ramEnd || dtcmBase <= rangeStart && rangeEnd <= dtcmEnd) {
         return TRUE;
     }
     return FALSE;
 }
 
 // Prints the words of the range in hex, eight map entries apart, and stops at the first word outside RAM and DTCM.
-void PrintMemoryWordsToMap(u16 *a, u32 b, u32 c) {
-    u16 d;
-    u32 *e;
-    u32 *f;
-    c &= ~3;
-    d = 0xd000;
-    e = (u32 *) (b & ~3);
-    f = (u32 *) (b + c);
-    MapTextBits g;
-    g.mUnk_00 = d;
-    g.mEntryBits = d;
-    if (e >= f) {
+void PrintMemoryWordsToMap(u16 *mapEntry, u32 rangeStart, u32 rangeSize) {
+    u16 entryBits;
+    u32 *wordPtr;
+    u32 *endPtr;
+    rangeSize &= ~3;
+    entryBits = 0xd000;
+    wordPtr = (u32 *) (rangeStart & ~3);
+    endPtr = (u32 *) (rangeStart + rangeSize);
+    MapTextBits mapTextBits;
+    mapTextBits.mUnk_00 = entryBits;
+    mapTextBits.mEntryBits = entryBits;
+    if (wordPtr >= endPtr) {
         return;
     }
     do {
-        if (IsRangeInRamOrDtcm((u32) e, 4) == 0) {
+        if (IsRangeInRamOrDtcm((u32) wordPtr, 4) == 0) {
             return;
         }
-        g.mEntryBits = d;
-        PrintFormattedToMapWithBits(&g, a, "%08x", *e);
-        a += 8;
-        d ^= 0x3000;
-        e += 1;
-    } while (e < f);
+        mapTextBits.mEntryBits = entryBits;
+        PrintFormattedToMapWithBits(&mapTextBits, mapEntry, "%08x", *wordPtr);
+        mapEntry += 8;
+        entryBits ^= 0x3000;
+        wordPtr += 1;
+    } while (wordPtr < endPtr);
 }
 
 void PrintStackDumpToSubMap(void) {
-    MapTextBits a;
-    u16 *b;
-    u32 c;
+    MapTextBits mapTextBits;
+    u16 *haltScreenSubMap;
+    u32 stackPointer;
 
-    a.mUnk_00 = 0xd000;
-    a.mEntryBits = 0xd000;
-    b = gHaltScreenSubMap;
+    mapTextBits.mUnk_00 = 0xd000;
+    mapTextBits.mEntryBits = 0xd000;
+    haltScreenSubMap = gHaltScreenSubMap;
     if (gRegisterSnapshot != NULL) {
-        c = gRegisterSnapshot[14];
+        stackPointer = gRegisterSnapshot[14];
     } else {
-        c = data_020859f0;
+        stackPointer = data_020859f0;
     }
-    PrintFormattedToMapWithBits(&a, b + 0x20, "SP = %08X", c);
-    if (IsRangeInRamOrDtcm(c, 4) == 0) {
+    PrintFormattedToMapWithBits(&mapTextBits, haltScreenSubMap + 0x20, "SP = %08X", stackPointer);
+    if (IsRangeInRamOrDtcm(stackPointer, 4) == 0) {
         return;
     }
-    PrintMemoryWordsToMap(b + 0x40, c, 0x160);
+    PrintMemoryWordsToMap(haltScreenSubMap + 0x40, stackPointer, 0x160);
 }
 
 void PrintHaltScreenInfo(void) {
-    u16 *const b = gHaltScreenMainMap;
-    OSThread *f;
+    u16 *const haltScreenMainMap = gHaltScreenMainMap;
+    OSThread *thread;
     s32 g;
-    MapTextBits a;
-    s32 c;
-    u16 d;
+    MapTextBits mapTextBits;
+    s32 loopProcNumber;
+    u16 profNameNumber;
 
-    a.mUnk_00 = 0xd000;
-    a.mEntryBits = 0xd000;
-    PrintStringToMapWithBits(&a, b, gBuildtimeText);
+    mapTextBits.mUnk_00 = 0xd000;
+    mapTextBits.mEntryBits = 0xd000;
+    PrintStringToMapWithBits(&mapTextBits, haltScreenMainMap, gBuildtimeText);
     if (CARD_IsPulledOut() != 0) {
-        PrintStringToMapWithBits(&a, b + 0x144, "GAME CARD is pulled out");
+        PrintStringToMapWithBits(&mapTextBits, haltScreenMainMap + 0x144, "GAME CARD is pulled out");
         return;
     }
-    c = gLoopProcNumber;
-    if (c != 0 && c < 6) {
-        PrintFormattedToMapWithBits(&a, b + 0xc0, "LoopProc %1u:%s", c, LookupLoopProcName(c));
+    loopProcNumber = gLoopProcNumber;
+    if (loopProcNumber != 0 && loopProcNumber < 6) {
+        PrintFormattedToMapWithBits(&mapTextBits, haltScreenMainMap + 0xc0, "LoopProc %1u:%s", loopProcNumber,
+                                    LookupLoopProcName(loopProcNumber));
     }
-    d = 0xffff;
+    profNameNumber = 0xffff;
     if (gCurrentObject != NULL) {
         if (gCurrentObject->mOwner != NULL) {
-            d = gCurrentObject->mOwner->mKindNumber;
+            profNameNumber = gCurrentObject->mOwner->mKindNumber;
         }
     } else {
-        d = gCreatingObjectId;
+        profNameNumber = gCreatingObjectId;
     }
-    if (d != 0xffff) {
-        PrintFormattedToMapWithBits(&a, b + 0xe0, "ProfName[%d]Step[%u]", d, gCreatingObjectStep);
+    if (profNameNumber != 0xffff) {
+        PrintFormattedToMapWithBits(&mapTextBits, haltScreenMainMap + 0xe0, "ProfName[%d]Step[%u]", profNameNumber,
+                                    gCreatingObjectStep);
     }
-    u32 *const e = gRegisterSnapshot;
-    if (e != NULL) {
+    u32 *const registerSnapshot = gRegisterSnapshot;
+    if (registerSnapshot != NULL) {
         for (u32 i = 0; i < 18; i++) {
-            PrintFormattedToMapWithBits(&a, b + (i + 2) * 32 + 20, "%.3s:%08X", data_02026258 + i * 3, e[i]);
+            PrintFormattedToMapWithBits(&mapTextBits, haltScreenMainMap + (i + 2) * 32 + 20, "%.3s:%08X",
+                                        data_02026258 + i * 3, registerSnapshot[i]);
         }
-        u32 *p = &gRegisterSnapshot[25];
-        PrintFormattedToMapWithBits(&a, b + 0x294, "SPSR%08X", p[0]);
-        PrintFormattedToMapWithBits(&a, b + 0x2b4, "CP15%08X", p[1]);
+        u32 *spsrCp15Words = &gRegisterSnapshot[25];
+        PrintFormattedToMapWithBits(&mapTextBits, haltScreenMainMap + 0x294, "SPSR%08X", spsrCp15Words[0]);
+        PrintFormattedToMapWithBits(&mapTextBits, haltScreenMainMap + 0x2b4, "CP15%08X", spsrCp15Words[1]);
     } else {
-        PrintFormattedToMapWithBits(&a, b + 0x214, "SP  %08X", data_020859f0);
-        PrintFormattedToMapWithBits(&a, b + 0x254, "PC4 %08X", gHaltScreenPcValue);
+        PrintFormattedToMapWithBits(&mapTextBits, haltScreenMainMap + 0x214, "SP  %08X", data_020859f0);
+        PrintFormattedToMapWithBits(&mapTextBits, haltScreenMainMap + 0x254, "PC4 %08X", gHaltScreenPcValue);
     }
     if (data_020859f4 != 0) {
-        PrintFormattedToMapWithBits(&a, b + 0x240, "%s:%u", data_020859f4, gHaltScreenNumber);
-        PrintStringToMapWithBits(&a, b + 0x260, gHaltScreenMessage);
+        PrintFormattedToMapWithBits(&mapTextBits, haltScreenMainMap + 0x240, "%s:%u", data_020859f4, gHaltScreenNumber);
+        PrintStringToMapWithBits(&mapTextBits, haltScreenMainMap + 0x260, gHaltScreenMessage);
     }
     g = OS_GetProcMode();
-    f = data_020942b4.mUnk_04;
-    PrintFormattedToMapWithBits(&a, b + 0x40, "ID:%u mode:%02x", f->mId, g);
-    PrintFormattedToMapWithBits(&a, b + 0x60, "S:%08x-%08x", f->mStackTop, f->mStackBottom);
+    thread = data_020942b4.mUnk_04;
+    PrintFormattedToMapWithBits(&mapTextBits, haltScreenMainMap + 0x40, "ID:%u mode:%02x", thread->mId, g);
+    PrintFormattedToMapWithBits(&mapTextBits, haltScreenMainMap + 0x60, "S:%08x-%08x", thread->mStackTop,
+                                thread->mStackBottom);
     g = func_02063ed8();
     if (g != 0) {
-        PrintFormattedToMapWithBits(&a, b + 0x80, "IrqStkErr%u", g);
+        PrintFormattedToMapWithBits(&mapTextBits, haltScreenMainMap + 0x80, "IrqStkErr%u", g);
         return;
     }
-    s32 h = 0;
-    f = data_020942b4.mUnk_08;
-    while (f != NULL) {
-        h = OS_GetStackStatus(f);
-        if (h != 0) {
+    s32 stackStatus = 0;
+    thread = data_020942b4.mUnk_08;
+    while (thread != NULL) {
+        stackStatus = OS_GetStackStatus(thread);
+        if (stackStatus != 0) {
             break;
         }
-        f = f->mNext;
+        thread = thread->mNext;
     }
-    if (f == NULL) {
+    if (thread == NULL) {
         return;
     }
-    PrintFormattedToMapWithBits(&a, b + 0x80, "StkErr%u:%u:%x", h, f->mId, f->mStackWarningOffset);
+    PrintFormattedToMapWithBits(&mapTextBits, haltScreenMainMap + 0x80, "StkErr%u:%u:%x", stackStatus, thread->mId,
+                                thread->mStackWarningOffset);
 }

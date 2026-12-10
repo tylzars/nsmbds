@@ -81,7 +81,7 @@ void SinkingSurface::UpdateTargetsFromRiders() {
     u8 slotPresence[2] = {0, 0};
     s32 segmentIndex = 0;
     do {
-        for (LineAttachment *riderLink = mSegments[segmentIndex].mFirstRider; riderLink != 0;
+        for (LineAttachment *riderLink = mSegments[segmentIndex].mFirstRider; riderLink != NULL;
              riderLink = riderLink->mNextObject) {
             SlotPlayer *rider = (SlotPlayer *) riderLink->mOwner;
             if (rider->mGroup != 1) {
@@ -93,12 +93,12 @@ void SinkingSurface::UpdateTargetsFromRiders() {
                 rider->mUnk_784 |= 0x10;
                 continue;
             }
-            s32 v15 = rider->mOwnerSlot;
-            if ((u32) v15 >= 2) {
+            s32 ownerSlot = rider->mOwnerSlot;
+            if ((u32) ownerSlot >= 2) {
                 continue;
             }
-            slotPresence[v15] = 1;
-            if (mSlotOnSurface[v15] == 0) {
+            slotPresence[ownerSlot] = 1;
+            if (mSlotOnSurface[ownerSlot] == 0) {
                 rider->CreateEmitterPair();
             }
             s32 power = rider->mPower;
@@ -135,19 +135,19 @@ void SinkingSurface::UpdateTargetsFromRiders() {
             }
             for (; surfaceColumn < surfaceEndColumn; surfaceProfilePtr++, surfaceColumn++) {
                 if (surfaceColumn > 2 && surfaceColumn < mLastSegmentIndex - 1) {
-                    s32 v15 = *surfaceProfilePtr;
-                    mSurfaceTargets[surfaceColumn] = v15;
+                    s32 surfaceTarget = *surfaceProfilePtr;
+                    mSurfaceTargets[surfaceColumn] = surfaceTarget;
                     if (groundPoundDive != 0) {
-                        mSurfacePoints[surfaceColumn].mY = v15;
+                        mSurfacePoints[surfaceColumn].mY = surfaceTarget;
                     }
                 }
             }
             for (; drawColumn < drawEndColumn; drawProfilePtr++, drawColumn++) {
                 if (drawColumn > 2 && drawColumn < mLastSegmentIndex - 1) {
-                    s32 v15 = *drawProfilePtr;
-                    mDrawTargets[drawColumn] = v15;
+                    s32 drawTarget = *drawProfilePtr;
+                    mDrawTargets[drawColumn] = drawTarget;
                     if (groundPoundDive != 0) {
-                        mDrawPoints[drawColumn].mY = v15;
+                        mDrawPoints[drawColumn].mY = drawTarget;
                     }
                 }
             }

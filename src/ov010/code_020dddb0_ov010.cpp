@@ -20,8 +20,8 @@ static inline BOOL func_ov010_020ddeec_inline(s32 value, s32 expected) {
     return value == expected;
 }
 
-static inline BOOL func_ov010_020dcb2c_inline(s32 a, s32 b) {
-    return a == b;
+static inline BOOL func_ov010_020dcb2c_inline(s32 value, s32 expected) {
+    return value == expected;
 }
 
 inline Vector::Vector() {}
@@ -236,7 +236,7 @@ BOOL KoopaTroopa::SetCurrentFunc(KoopaTroopaFn newFunc) {
         mCurrentFuncStep = 0;
         (this->*mCurrentFunc)();
     }
-    return 1;
+    return TRUE;
 }
 
 void KoopaTroopa::AdvanceAngleThenCurrentFunc() {
@@ -297,7 +297,7 @@ BOOL KoopaTroopa::AdvanceVerticalSpeedCycle() {
         mDirectionY = (mVelocity.y & 0x80000000) >> 31;
         mEntryTable.AdvanceEntryTable();
     }
-    return 1;
+    return TRUE;
 }
 
 BOOL KoopaTroopa::AdvanceHorizontalSpeedCycle() {
@@ -358,7 +358,7 @@ BOOL KoopaTroopa::AdvanceHorizontalSpeedCycle() {
             }
         }
     }
-    return 1;
+    return TRUE;
 }
 
 BOOL KoopaTroopa::AdvanceJumpOnLanding() {
@@ -388,11 +388,11 @@ BOOL KoopaTroopa::AdvanceJumpOnLanding() {
         }
         if ((mMainTileContact.mContactFlags & (TILE_CONTACT_SIDE_RIGHT_MASK << mFacing)) != 0) {
             SetCurrentFunc(func_ov010_021261a4_inline());
-            return 1;
+            return TRUE;
         }
         mEntryTable.AdvanceEntryTable();
     }
-    return 1;
+    return TRUE;
 }
 
 BOOL KoopaTroopa::AdvanceReverseThenPrevFunc() {
@@ -421,14 +421,14 @@ BOOL KoopaTroopa::AdvanceReverseThenPrevFunc() {
         }
         if ((mMainTileContact.mContactFlags & (TILE_CONTACT_SIDE_RIGHT_MASK << mFacing)) != 0) {
             mCurrentFuncStep = 0;
-            return 1;
+            return TRUE;
         }
         if (mEntryTable.AdvanceEntryTable() != 0) {
             SetCurrentFunc(mPrevFunc);
-            return 1;
+            return TRUE;
         }
     }
-    return 1;
+    return TRUE;
 }
 
 BOOL KoopaTroopa::AdvanceGroundMove() {
@@ -444,7 +444,7 @@ BOOL KoopaTroopa::AdvanceGroundMove() {
     } else if (mCurrentFuncStep != -1) {
         if ((s32) data_02088b94[2] > 0) {
             SetCurrentFunc(func_ov010_021260dc_inline());
-            return 1;
+            return TRUE;
         }
         AdvanceVelocityY();
         AdvancePositionByAngle();
@@ -461,33 +461,33 @@ BOOL KoopaTroopa::AdvanceGroundMove() {
                 mPos.z = mPrevPos.z;
                 mMainTileContact.RefreshTopContactWithLine();
                 SetCurrentFunc(func_ov010_02126194_inline());
-                return 1;
+                return TRUE;
             }
             mIsGrounded = 0;
         }
         if ((mMainTileContact.mContactFlags & (TILE_CONTACT_SIDE_RIGHT_MASK << mFacing)) != 0) {
             SetCurrentFunc(func_ov010_0212618c_inline());
-            return 1;
+            return TRUE;
         }
         if ((mUnk_08 & 1) != 0 && (mMainTileContact.mContactFlags & TILE_CONTACT_TOP_MASK) != 0 &&
             mMainLineAttachment.IsWithinDistanceOfLineEnd(0x1000, mFacing) != 0) {
             SetCurrentFunc(func_ov010_02126184_inline());
-            return 1;
+            return TRUE;
         }
         mEntryTable.AdvanceEntryTable();
     }
-    return 1;
+    return TRUE;
 }
 
 BOOL KoopaTroopa::DecrementStateCounter() {
     if (mKindNumber == PROCESS_KIND_KOOPA_TROOPA) {
         if ((mUnk_08 & 0x10) != 0) {
-            return 0;
+            return FALSE;
         }
     }
     if (mCounterPauseTimer != 0) {
         mCounterPauseTimer = mCounterPauseTimer - 1;
-        return 0;
+        return FALSE;
     }
     mStateCounter = mStateCounter - 1;
     if (mStateCounter < 0x60) {
@@ -498,10 +498,10 @@ BOOL KoopaTroopa::DecrementStateCounter() {
             mRotation.mAngleX = gAngleOffsets[(mStateCounter & 2) >> 1];
         }
         if (mStateCounter == 0) {
-            return 1;
+            return TRUE;
         }
     }
-    return 0;
+    return FALSE;
 }
 
 BOOL KoopaTroopa::AdvanceUntilCounterEnds() {
@@ -536,11 +536,11 @@ BOOL KoopaTroopa::AdvanceUntilCounterEnds() {
         }
         if (DecrementStateCounter() != 0) {
             SetCurrentFunc(func_ov010_02126174_inline());
-            return 1;
+            return TRUE;
         }
         AdvanceEndTimerAndToggle();
     }
-    return 1;
+    return TRUE;
 }
 
 BOOL KoopaTroopa::AdvanceFacingEntry() {
@@ -572,10 +572,10 @@ BOOL KoopaTroopa::AdvanceFacingEntry() {
             } else {
                 SetCurrentFunc(func_ov010_02126164_inline());
             }
-            return 1;
+            return TRUE;
         }
     }
-    return 1;
+    return TRUE;
 }
 
 void KoopaTroopa::StartSlide() {
@@ -584,7 +584,7 @@ void KoopaTroopa::StartSlide() {
     mTopBounds.mFlags = mTopBounds.mFlags | 0x300000;
     mSideBounds.mFlags = mSideBounds.mFlags | 0x2700000;
     mMainTileContact.SetBoundsFromObject(this, &data_ov000_020c1fa8, &mUndersideBounds,
-                                         (TileBoundsRecord *) &mSideBounds, 0);
+                                         (TileBoundsRecord *) &mSideBounds, NULL);
     mMainTileContact.mOwnerSlot = mOwnerSlot;
     mEntryTable.SetupEntryTable(data_ov011_0212f018, 1, 1, 0x2000, 3);
     mFlags = mFlags | 1;
@@ -600,7 +600,7 @@ void KoopaTroopa::StopSlide() {
     mUndersideBounds.mFlags = mUndersideBounds.mFlags & ~0x2700000;
     mTopBounds.mFlags = mTopBounds.mFlags & ~0x300000;
     mSideBounds.mFlags = mSideBounds.mFlags & ~0x2700000;
-    mMainTileContact.SetBoundsFromObject(this, &mTopBounds, &mUndersideBounds, (TileBoundsRecord *) &mSideBounds, 0);
+    mMainTileContact.SetBoundsFromObject(this, &mTopBounds, &mUndersideBounds, (TileBoundsRecord *) &mSideBounds, NULL);
     mMainTileContact.mOwnerSlot = -1;
     mCurrentFuncStep = 0;
     SetCurrentFunc(func_ov010_0212615c_inline());
@@ -629,10 +629,10 @@ BOOL KoopaTroopa::AdvanceFlipDirectionEntry() {
         }
         if (mEntryTable.AdvanceEntryTable() != 0) {
             SetCurrentFunc(func_ov010_02126154_inline());
-            return 1;
+            return TRUE;
         }
     }
-    return 1;
+    return TRUE;
 }
 
 BOOL KoopaTroopa::AdvanceResetDirectionYEntry() {
@@ -660,7 +660,7 @@ BOOL KoopaTroopa::AdvanceResetDirectionYEntry() {
             SetCurrentFunc(func_ov010_0212614c_inline());
         }
     }
-    return 1;
+    return TRUE;
 }
 
 void KoopaTroopa::StartBeingCarried() {
@@ -684,12 +684,12 @@ BOOL KoopaTroopa::AdvanceBeingCarriedState() {
             StartSoundId(SE_EMY_KAME_KERU, &mPos);
             AddScoreAtOffsetUnlessTwoSlots(1, 0, 0x18000, mOwnerSlot);
             StartDefeatedFlight(0, 0x3000, -0x300, 0);
-            return 1;
+            return TRUE;
         }
         StopBeingCarried();
         mBehaviorState = 0;
         SetCurrentFunc(func_ov010_02126144_inline());
-        return 1;
+        return TRUE;
     }
     return ReactiveObject::AdvanceBeingCarriedState();
 }
@@ -718,7 +718,7 @@ void KoopaTroopa::StopBeingThrown() {
 
 BOOL LoadKoopaTroopaObjVramFiles(void) {
     LoadFileTableToObjVramOnce(0x11);
-    return 1;
+    return TRUE;
 }
 
 s32 KoopaTroopa::TryInitOnCreate() {
@@ -731,7 +731,7 @@ s32 KoopaTroopa::TryInitOnCreate() {
     mUndersideBounds = gKoopaTroopaUndersideBounds;
     mTopBounds = gKoopaTroopaTopBounds;
     mSideBounds = gKoopaTroopaSideBounds;
-    mMainTileContact.SetBoundsFromObject(this, &mTopBounds, &mUndersideBounds, (TileBoundsRecord *) &mSideBounds, 0);
+    mMainTileContact.SetBoundsFromObject(this, &mTopBounds, &mUndersideBounds, (TileBoundsRecord *) &mSideBounds, NULL);
     mMainTileContact.mPrevPos.mX = mPos.x;
     mColliderParams = gKoopaTroopaColliderParams;
     mCollider.SetupCollider(this, &mColliderParams, 0);
@@ -794,14 +794,14 @@ BOOL KoopaTroopa::AdvanceNormalState() {
     if (IsPushedIntoSurface() != 0) {
         AddScoreAtOffsetUnlessTwoSlots(1, 0, 0x18000, 0);
         BurstAndRequestEnd();
-        return 1;
+        return TRUE;
     }
     if (mStateNumber == 2) {
         RefreshFallSlowdownAndAddRipple(-0x240);
     } else if (mStateNumber == 3 || mStateNumber == 4) {
         if (TryCreateEmittersAtEndPos(&mPos) != 0) {
             BurstAndRequestEnd();
-            return 1;
+            return TRUE;
         }
     } else {
         RefreshFallSlowdownAndAddRipple(-0x300);
@@ -810,13 +810,13 @@ BOOL KoopaTroopa::AdvanceNormalState() {
     if (mReflectTimer != 0) {
         mReflectTimer = mReflectTimer - 1;
     }
-    return 1;
+    return TRUE;
 }
 
 void KoopaTroopa::ResolveEnemyContact(Collider *collider, ReactiveObject *other) {
-    s32 v1 = mCollider.mHalfOverlapColumns[4];
+    s32 halfOverlapColumn = mCollider.mHalfOverlapColumns[4];
     if (func_ov010_020de3a8_inline(&mCurrentFunc, func_ov010_02126114_inline()) != 0) {
-        if ((mFacing == 1 && v1 > 0) || (mFacing == 0 && v1 < 0)) {
+        if ((mFacing == 1 && halfOverlapColumn > 0) || (mFacing == 0 && halfOverlapColumn < 0)) {
             SetCurrentFunc(func_ov010_0212610c_inline());
         }
         return;
@@ -824,7 +824,7 @@ void KoopaTroopa::ResolveEnemyContact(Collider *collider, ReactiveObject *other)
     if (func_ov010_020de3a8_inline(&mCurrentFunc, func_ov010_02126084_inline()) == 0) {
         return;
     }
-    if ((mFacing == 1 && v1 > 0) || (mFacing == 0 && v1 < 0)) {
+    if ((mFacing == 1 && halfOverlapColumn > 0) || (mFacing == 0 && halfOverlapColumn < 0)) {
         SetCurrentFunc(func_ov010_0212608c_inline());
     }
 }
@@ -902,36 +902,36 @@ void KoopaTroopa::ResolveContactWithPlayer(Collider *collider, ReactiveObject *o
 
 BOOL KoopaTroopa::func_ov010_020de770(ReactiveObject *other) {
     if (other->func_v25(this, 0, 0x4000, 0) == 0) {
-        return 0;
+        return FALSE;
     }
     TryReflectOffObject(other);
-    return 1;
+    return TRUE;
 }
 
 BOOL KoopaTroopa::TryReflectOffObject(ReactiveObject *other) {
     u8 side = IsRightOfOther(other);
     if (mFacing == side) {
-        return 0;
+        return FALSE;
     }
     if (mStateNumber == 1) {
-        return 0;
+        return FALSE;
     }
     mReflectTimer = 2;
     mOtherSide = side;
     if (mStateNumber == 3 || mStateNumber == 4) {
-        return 0;
+        return FALSE;
     }
     if (func_ov010_020de3a8_inline(&mCurrentFunc, func_ov010_0212606c_inline()) != 0) {
         SetCurrentFunc(func_ov010_02126074_inline());
-        return 1;
+        return TRUE;
     }
     if (func_ov010_020de3a8_inline(&mCurrentFunc, func_ov010_021260b4_inline()) != 0) {
         SetCurrentFunc(func_ov010_0212619c_inline());
-        return 1;
+        return TRUE;
     }
     mFacing = side;
     mVelocity.x = -mVelocity.x;
-    return 1;
+    return TRUE;
 }
 
 s32 KoopaTroopa::DrawObject() {
@@ -1007,7 +1007,7 @@ s32 KoopaTroopa::Release() {
     s32 slotIndex = 0;
     while (slotIndex < GetSlotCount()) {
         SlotPlayer *object = GetObjectBySlot(slotIndex);
-        if (object != 0 && object->mLinkedObject == this) {
+        if (object != NULL && object->mLinkedObject == this) {
             TryUnlinkObject(object, this);
         }
         slotIndex = slotIndex + 1;
@@ -1016,14 +1016,14 @@ s32 KoopaTroopa::Release() {
 }
 
 void KoopaTroopa::AdvanceVisualsAfterMove() {
-    s32 v1 = mBehaviorState;
-    if (v1 == 7 || v1 == 9) {
+    s32 behaviorState = mBehaviorState;
+    if (behaviorState == 7 || behaviorState == 9) {
         mEntryTable.AdvanceEntryTable();
     }
 }
 
-void KoopaTroopa::StartDefeatedFlight(s32 a, s32 b, s32 c, u8 d) {
-    ReactiveObject::StartDefeatedFlight(a, b, c, d);
+void KoopaTroopa::StartDefeatedFlight(s32 horizontalVelocity, s32 verticalVelocity, s32 verticalAcceleration, u8 d) {
+    ReactiveObject::StartDefeatedFlight(horizontalVelocity, verticalVelocity, verticalAcceleration, d);
     mEntryTable.SetupEntryTable(data_ov011_0212f018, 1, 1, 0x1000, 3);
     mStateNumber = 1;
 }

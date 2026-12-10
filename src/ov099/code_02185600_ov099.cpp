@@ -15,13 +15,13 @@
 #include "code_02044cc8.h"
 #include "code_01ffc968.h"
 
-static inline void func_ov099_vtx_inline(s32 a, s16 b, s16 c) {
-    reg_G3_VTX_16 = (u16) a | (u16) b << 16;
-    reg_G3_VTX_16 = c;
+static inline void func_ov099_vtx_inline(s32 xCoord, s16 yCoord, s16 zCoord) {
+    reg_G3_VTX_16 = (u16) xCoord | (u16) yCoord << 16;
+    reg_G3_VTX_16 = zCoord;
 }
 
-static inline void func_ov099_tex_inline(s32 a, s32 b) {
-    reg_G3_TEXCOORD = (u16) a | (u16) b << 16;
+static inline void func_ov099_tex_inline(s32 sCoord, s32 tCoord) {
+    reg_G3_TEXCOORD = (u16) sCoord | (u16) tCoord << 16;
 }
 
 Process *CreatePuyoLift() {
@@ -67,12 +67,12 @@ s32 PuyoLift::DrawObject() {
     reg_G3_MTX_PUSH = 0;
     G3_LoadMtx43(&gViewMatrix);
     s32 i;
-    s32 v1 = mPos.x;
-    s32 v3 = mPos.z;
-    s32 v2 = mPos.y;
-    reg_G3_MTX_TRANS = v1 - 0x30000;
-    reg_G3_MTX_TRANS = v2;
-    reg_G3_MTX_TRANS = v3;
+    s32 posX = mPos.x;
+    s32 posZ = mPos.z;
+    s32 posY = mPos.y;
+    reg_G3_MTX_TRANS = posX - 0x30000;
+    reg_G3_MTX_TRANS = posY;
+    reg_G3_MTX_TRANS = posZ;
     reg_G3_MTX_SCALE = 0x100000;
     reg_G3_MTX_SCALE = 0x100000;
     reg_G3_MTX_SCALE = 0x100000;
@@ -82,18 +82,18 @@ s32 PuyoLift::DrawObject() {
     reg_G3_TEXPLTT_BASE = mTexPlttBase;
     reg_G3_POLYGON_ATTR = 0x1f00c0;
     reg_G3_BEGIN_VTXS = 3;
-    s64 c = MUL_FIXED12_ROUNDED(0x1000 - mScale.y, 0x20000);
-    s32 a;
-    s32 b;
-    for (i = 0, a = 0, b = 0; i < 9; i++) {
-        func_ov099_tex_inline(0, b << 8 >> 16);
-        s32 e = data_02080304[(u16) a >> 4 << 1];
-        s32 g = MUL_FIXED12_ROUNDED(c, e);
-        func_ov099_vtx_inline(-g << 8 >> 16, mSegmentHeight * i, 0);
-        func_ov099_tex_inline(0x600, b << 8 >> 16);
-        func_ov099_vtx_inline(g + 0x60000 << 8 >> 16, mSegmentHeight * i, 0);
-        a += 0x1000;
-        b = (s32) (b - 0x8000);
+    s64 edgeOffsetScale = MUL_FIXED12_ROUNDED(0x1000 - mScale.y, 0x20000);
+    s32 tablePos;
+    s32 tCoordPos;
+    for (i = 0, tablePos = 0, tCoordPos = 0; i < 9; i++) {
+        func_ov099_tex_inline(0, tCoordPos << 8 >> 16);
+        s32 tableValue = data_02080304[(u16) tablePos >> 4 << 1];
+        s32 edgeOffset = MUL_FIXED12_ROUNDED(edgeOffsetScale, tableValue);
+        func_ov099_vtx_inline(-edgeOffset << 8 >> 16, mSegmentHeight * i, 0);
+        func_ov099_tex_inline(0x600, tCoordPos << 8 >> 16);
+        func_ov099_vtx_inline(edgeOffset + 0x60000 << 8 >> 16, mSegmentHeight * i, 0);
+        tablePos += 0x1000;
+        tCoordPos = (s32) (tCoordPos - 0x8000);
     }
     reg_G3_END_VTXS = 0;
     reg_G3_MTX_POP = 1;
@@ -112,40 +112,40 @@ BOOL PuyoLift::AdvanceNormalState() {
 
 void PuyoLift::AdvanceSquashWhileContactState() {
     s32 target;
-    s32 b;
+    s32 fraction;
     if (mBounds.mAttachedContacts[0] != NULL) {
         target = 0x800;
-        b = 0x100;
+        fraction = 0x100;
     } else {
         target = 0x1000;
-        b = 0x400;
+        fraction = 0x400;
     }
     if (mHoldTimer != 0) {
         mHoldTimer = mHoldTimer - 1;
         return;
     }
-    if (ApproachTargetValueByFraction(&mScale.y, target, b, 0x800, 0x10) == 0) {
+    if (ApproachTargetValueByFraction(&mScale.y, target, fraction, 0x800, 0x10) == 0) {
         mHoldTimer = 4;
     }
 }
 
 void PuyoLift::AdvanceLaunchPulseState() {
     s32 target;
-    s32 b;
+    s32 fraction;
     if (mFacing != 0) {
         target = 0x1400;
-        b = 0x400;
+        fraction = 0x400;
         if (mScale.y >= 0x1000) {
             TileContact *contact = mBounds.mAttachedContacts[0];
             while (contact != NULL) {
                 ReactiveObject *owner = contact->mOwner;
                 u8 group = owner->mGroup;
-                BOOL v1 = group == 1;
-                if (v1 != 0) {
+                BOOL isGroupOne = group == 1;
+                if (isGroupOne != 0) {
                     ((SlotPlayer *) owner)->func_ov011_0212be28(0x4000, 0x18, 1, 1, 0);
                 } else {
-                    BOOL v2 = group == 2;
-                    if (v2 != 0) {
+                    BOOL isGroupTwo = group == 2;
+                    if (isGroupTwo != 0) {
                         owner->mVelocity.y = 0x4000;
                     }
                 }
@@ -154,13 +154,13 @@ void PuyoLift::AdvanceLaunchPulseState() {
         }
     } else {
         target = 0x800;
-        b = 0x100;
+        fraction = 0x100;
     }
     if (mHoldTimer != 0) {
         mHoldTimer = mHoldTimer - 1;
         return;
     }
-    if (ApproachTargetValueByFraction(&mScale.y, target, b, 0x800, 0x10) != 0) {
+    if (ApproachTargetValueByFraction(&mScale.y, target, fraction, 0x800, 0x10) != 0) {
         return;
     }
     if (mFacing != 0) {
@@ -171,10 +171,11 @@ void PuyoLift::AdvanceLaunchPulseState() {
     mFacing = mFacing ^ 1;
 }
 
-void PuyoLift::SetState(s32 a) {
-    static Unk02186384Fn v[2] = {&PuyoLift::AdvanceLaunchPulseState, &PuyoLift::AdvanceSquashWhileContactState};
-    mStateNumber = a;
-    mStateFunc = v[a];
+void PuyoLift::SetState(s32 stateNumber) {
+    static Unk02186384Fn stateFuncs[2] = {&PuyoLift::AdvanceLaunchPulseState,
+                                          &PuyoLift::AdvanceSquashWhileContactState};
+    mStateNumber = stateNumber;
+    mStateFunc = stateFuncs[stateNumber];
 }
 
 void PuyoLift::AdvanceState() {

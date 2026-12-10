@@ -328,10 +328,10 @@ void MultiJumpScene::NopHandler() {}
 
 s32 MultiJumpScene::AdvanceOnExecute() {
     mEmitterHandle = KeepEmitterWithExpireAllKeeper(mEmitterHandle, 3, 524288, 1048576, -589824, 0);
-    ParticleEmitter *v1 = func_02022a04(mEmitterHandle);
-    if (v1 != NULL) {
-        v1->mUnk_70 = 16384;
-        v1->mUnk_84 = 44;
+    ParticleEmitter *emitter = func_02022a04(mEmitterHandle);
+    if (emitter != NULL) {
+        emitter->mUnk_70 = 16384;
+        emitter->mUnk_84 = 44;
     }
     PTR_AT(LivePool, this, 0x2424)->func_ov129_020bf920();
     PTR_AT(LivePool, this, 0x2530)->func_ov129_020bf920();
@@ -642,13 +642,13 @@ void UnkStruct_020e5954::StartFromRecord(Unk020bbb7cA *request) {
     StartAtPosWithAmount(&startPos, request->mPlayerIndex, request->mAmount);
 }
 
-void LivePool::func_ov129_020e5910(PlaneVector *b, s16 c, s16 d) {
-    Unk020bbb7cA v1;
-    v1.mStartPos.mX = b->mX;
-    v1.mStartPos.mY = b->mY;
-    v1.mPlayerIndex = c;
-    v1.mAmount = d;
-    StartFirstFreeSlot(&v1);
+void LivePool::func_ov129_020e5910(PlaneVector *startPos, s16 playerIndex, s16 amount) {
+    Unk020bbb7cA startRecord;
+    startRecord.mStartPos.mX = startPos->mX;
+    startRecord.mStartPos.mY = startPos->mY;
+    startRecord.mPlayerIndex = playerIndex;
+    startRecord.mAmount = amount;
+    StartFirstFreeSlot(&startRecord);
 }
 
 UnkStruct_020e58d4::~UnkStruct_020e58d4() {}

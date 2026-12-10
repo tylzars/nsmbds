@@ -46,10 +46,10 @@ static inline BOOL func_ov013_02139c88_inline_79c(SlotPlayer *a) {
     return a->mInvulnerableTimer != 0 || a->mSecondInvulnerableTimer != 0;
 }
 
-static inline void func_ov013_02138dec_inline(Vector *v, s32 a, s32 b, s32 c) {
-    v->x = a;
-    v->y = b;
-    v->z = c;
+static inline void func_ov013_02138dec_inline(Vector *vector, s32 xValue, s32 yValue, s32 zValue) {
+    vector->x = xValue;
+    vector->y = yValue;
+    vector->z = zValue;
 }
 
 Process *CreateKoopafire() {
