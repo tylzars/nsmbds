@@ -30,9 +30,9 @@ _ZN11CrowCreator14SetCurrentFuncEMS_FivE kind:function(arm,size=0xc0) addr:0x021
 _Z20LoadCrowFilesWrapperv kind:function(arm,size=0x18) addr:0x02143284
 _Z17CreateCrowCreatorv kind:function(arm,size=0x30) addr:0x0214329c
 gCrowAngleYByFacing kind:data(any) addr:0x021432cc
-data_ov038_021432d0 kind:data(any) addr:0x021432d0
-data_ov038_021432d8 kind:data(any) addr:0x021432d8
-data_ov038_021432e0 kind:data(any) addr:0x021432e0
+gCrowTargetVelocityXByFacing kind:data(any) addr:0x021432d0
+gVelocityXOrMoveSpeedByFacing kind:data(any) addr:0x021432d8
+gMoveSpeedOrTargetByFacing kind:data(any) addr:0x021432e0
 data_ov038_021432e8 kind:data(any) addr:0x021432e8
 data_ov038_021432f8 kind:data(any) addr:0x021432f8
 data_ov038_02143308 kind:data(any) addr:0x02143308

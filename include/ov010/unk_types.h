@@ -507,7 +507,7 @@ public:
 };
 
 class ScrollingQuadGrid;
-typedef void (ScrollingQuadGrid::*Unk02124f7cFn)();
+typedef void (ScrollingQuadGrid::*ScrollingQuadGridFn)();
 
 class ScrollingQuadGrid : public ReactiveObject {
 public:
@@ -552,7 +552,7 @@ public:
     /* 480 */ s32 mPolygonId;
 };
 
-extern Unk02124f7cFn gWaveAdvanceFuncs[];
+extern ScrollingQuadGridFn gWaveAdvanceFuncs[];
 
 class CrossWatcher : public ReactiveObject {
 public:

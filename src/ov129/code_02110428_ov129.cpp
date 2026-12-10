@@ -846,7 +846,7 @@ void MultiRoamerTrapScene::DrawRoamers() {
             u32 tableOffset;
             s32 pixelColumn;
             imageTableIndex = mRoamers[roamerIndex].mIsMovingRight * 7 + mRoamers[roamerIndex].mImageIndex;
-            imagePtr = data_ov127_020b491c[imageTableIndex];
+            imagePtr = gRoamerEntriesByDirectionAndImage[imageTableIndex];
             tableOffset = imageTableIndex * 4;
             pixelColumn = mRoamers[roamerIndex].mPosX >> 12;
             pixelRow = mRoamers[roamerIndex].mPosY >> 12;
@@ -1025,8 +1025,8 @@ void MultiRoamerTrapScene::AdvanceBursts() {
 void MultiRoamerTrapScene::DrawBursts() {
     for (s32 burstIndex = 0; burstIndex < 16; burstIndex++) {
         if (mBursts[burstIndex].mIsVisible != 0) {
-            DrawEntriesOnLower(data_ov127_020b35a8[mBursts[burstIndex].mImageIndex], mBursts[burstIndex].mPosX >> 12,
-                               mBursts[burstIndex].mPosY >> 12, -1, -1);
+            DrawEntriesOnLower(gBurstEntriesByImageIndex[mBursts[burstIndex].mImageIndex],
+                               mBursts[burstIndex].mPosX >> 12, mBursts[burstIndex].mPosY >> 12, -1, -1);
         }
     }
 }
@@ -1268,8 +1268,9 @@ void MultiRoamerTrapScene::DrawIntroActor() {
     if (mIntroActors[0].mIsVisible == 0) {
         return;
     }
-    AddOamEntriesWithScaleAndAngle(0, data_ov127_020b45e0[mIntroActors[0].mImageIndex], mIntroActors[0].mPosX >> 12,
-                                   mIntroActors[0].mPosY >> 12, -1, 0, 0x1000, 0x1000, mIntroActors[0].mAngle, -1);
+    AddOamEntriesWithScaleAndAngle(0, gIntroActorEntriesByImageIndex[mIntroActors[0].mImageIndex],
+                                   mIntroActors[0].mPosX >> 12, mIntroActors[0].mPosY >> 12, -1, 0, 0x1000, 0x1000,
+                                   mIntroActors[0].mAngle, -1);
 }
 
 void MultiRoamerTrapScene::HideIntroImage() {
@@ -1526,7 +1527,7 @@ void MultiRoamerTrapScene::DrawExtra() {
     if (mIsExtraVisible == 0) {
         return;
     }
-    DrawEntriesOnUpper(data_ov129_02120bf0[mExtraImageIndex], mExtraPosX >> 12, mExtraPosY >> 12, -1, -1);
+    DrawEntriesOnUpper(gExtraEntriesByImageIndex[mExtraImageIndex], mExtraPosX >> 12, mExtraPosY >> 12, -1, -1);
 }
 
 inline MultiRoamerTrapScene::~MultiRoamerTrapScene() {}

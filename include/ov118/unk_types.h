@@ -182,7 +182,7 @@ struct Segment {
 
 struct Dip;
 
-typedef void (Dip::*Unk0218f0acFn)();
+typedef void (Dip::*DipFn)();
 
 // Dip: one pulled-down point of a DippingSurface; AdvanceEaseToLowestY lowers mPos.mY to mLowestY.
 struct Dip {
@@ -193,7 +193,7 @@ struct Dip {
     void AdvanceEaseToLowestY();
     void NopAdvance();
 
-    /* 00 */ Unk0218f0acFn mAdvanceFunc;
+    /* 00 */ DipFn mAdvanceFunc;
     /* 08 */ PlaneVector mPos;
     /* 14 */ s32 mLowestY;
     /* 18 */ s32 mSurfaceY;

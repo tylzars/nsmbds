@@ -897,7 +897,7 @@ void Thrower::EnterLoserState(s32 poseIndex) {
     mHandlerFunc = data_ov129_0211b628;
 }
 
-void Thrower::func_ov129_0210b1fc() {
+void Thrower::AdvanceRotationToFrontInLoser() {
     s16 targetAngle = 0;
     if (GetTeamOfPlayer(gOwnParticipantIndex) != 0) {
         targetAngle = -0x8000;
@@ -1463,7 +1463,7 @@ void Supply::EnterBurstState() {
     mHandlerFunc = data_ov129_0211b5d0;
 }
 
-void Supply::func_ov129_02109bf4() {}
+void Supply::NopHandlerAfterBurst() {}
 
 void Supply::EnterScaleUpState() {
     mCounter = 480;

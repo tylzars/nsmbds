@@ -51,7 +51,7 @@ ProcessKindRecord gTreeSecondQuadGridRecord = {{CreateTreeSecondQuadGrid, 0x12a,
 ProcessKindRecord gTcloudFirstQuadGridRecord = {{CreateTcloudFirstQuadGrid, 0x12b, 0x144}, LoadEvfTcloud1ANsbtx};
 s16 gQuadHeightByKind[14] = {0x400,  0x400, 0x400, 0x800,  0x800,  0x800,  0x1000,
                              0x1000, 0x800, 0x800, 0x1000, 0x1000, 0x1000, 0x1000};
-Unk02124f7cFn gWaveAdvanceFuncs[14] = {
+ScrollingQuadGridFn gWaveAdvanceFuncs[14] = {
     &ScrollingQuadGrid::AdvanceWaveOffset,    &ScrollingQuadGrid::AdvanceWaveOffset,
     &ScrollingQuadGrid::AdvanceWaveOffset,    &ScrollingQuadGrid::AdvanceWaveOffset,
     &ScrollingQuadGrid::AdvanceWaveOffset,    &ScrollingQuadGrid::AdvanceWaveOffset,

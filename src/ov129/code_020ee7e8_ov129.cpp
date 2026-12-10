@@ -37,7 +37,7 @@ static inline MultiPieceSceneFn func_ov129_0211a764_inline() {
     return &MultiPieceScene::AdvanceDealThenCountdown;
 }
 
-KindTableRecord data_ov129_0211a78c = {{func_ov129_020f09f4, 0x17f, 0x17f}, 2, 6, data_ov129_0211a77c};
+KindTableRecord data_ov129_0211a78c = {{func_ov129_020f09f4, 0x17f, 0x17f}, 2, 6, gMultiPieceSceneArchiveSlotList};
 
 static inline MultiPieceSceneFn func_ov129_0211a74c_inline() {
     return &MultiPieceScene::AdvanceTimerThenShowResult;
@@ -209,7 +209,7 @@ void *gMultiPieceImages[38] = {gImageEntryLists.mFirstFrameEntries,
                                gImageEntryLists.mUnk_9c,
                                gImageEntryLists.mUnk_a0,
                                gImageEntryLists.mUnk_a4};
-s32 data_ov129_0211a77c[4] = {0x12, 0xe, 0xd, 0x2f};
+s32 gMultiPieceSceneArchiveSlotList[4] = {0x12, 0xe, 0xd, 0x2f};
 
 void MultiPieceScene::EnterRoundState() {
     mDealProgress = 0;

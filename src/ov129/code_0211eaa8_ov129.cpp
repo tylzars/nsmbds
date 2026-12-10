@@ -1,30 +1,30 @@
 #include "ov129/data_ov129.h"
 #include "ov129/code_020fe950_ov129.h"
 
-s32 data_ov129_0211eaa8[2] = {0x41f800f8, -0xbfaa};
-FrameSequenceTable gBoardSceneSequenceTable = {data_ov129_0211ead8, 6};
+s32 gBoardSceneSequenceFrame0Image[2] = {0x41f800f8, -0xbfaa};
+FrameSequenceTable gBoardSceneSequenceTable = {gBoardSceneSequenceRows, 6};
 s32 data_ov129_0211eab8[8] = {0x70000000, 0x4019, 0x61f00000, 0x4019, 0x500000f0, 0x4019, 0x41f000f0, -0xbfe7};
 s32 data_ov129_0211eb20[18] = {0x31ec4005, 0x409c, 0x20054007,  0x409c, 0x1ee80f0, 0x409a,
                                0x440ef,    0x409c, -0x7e0fff10, 0x401c, 0x1f840eb, 0x401d,
                                0x21f9400c, 0x401d, 0x100e80f7,  0x405a, 0x1ea80f8, -0xbfa6};
-FrameSequenceRow data_ov129_0211ead8[6] = {data_ov129_0211eaa8,
-                                           4,
-                                           0,
-                                           data_ov129_0211eab8,
-                                           4,
-                                           0,
-                                           data_ov129_0211eb20,
-                                           4,
-                                           0,
-                                           data_ov129_0211eb68,
-                                           4,
-                                           0,
-                                           data_ov129_0211ebe0,
-                                           4,
-                                           0,
-                                           0,
-                                           4,
-                                           0};
+FrameSequenceRow gBoardSceneSequenceRows[6] = {gBoardSceneSequenceFrame0Image,
+                                               4,
+                                               0,
+                                               data_ov129_0211eab8,
+                                               4,
+                                               0,
+                                               data_ov129_0211eb20,
+                                               4,
+                                               0,
+                                               data_ov129_0211eb68,
+                                               4,
+                                               0,
+                                               data_ov129_0211ebe0,
+                                               4,
+                                               0,
+                                               0,
+                                               4,
+                                               0};
 s32 data_ov129_0211eb68[30] = {0x21fc4016, 0x409c, 0x1f940e4,  0x409c, 0x1e780ed,  0x409a, 0x1f700e8, 0x409b,
                                0x840e9,    0x409c, 0x1300fb,   0x40bb, 0x31e940e8, 0x40fb, 0x1200f5,  0x40dc,
                                0x11e400fa, 0x40dc, 0x10118008, 0x40da, 0x74012,    0x40fb, 0x1f50018, 0x409b,

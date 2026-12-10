@@ -841,7 +841,7 @@ void DropBinScene::DrawFragments() {
     s32 fragmentIndex;
     for (fragmentIndex = 0; fragmentIndex < 32; fragmentIndex++) {
         if (mFragments[fragmentIndex].mIsShown != 0) {
-            DrawMatrixEntryOnBothAsIs(data_ov127_020b3fa4[mFragments[fragmentIndex].mImageIndex],
+            DrawMatrixEntryOnBothAsIs(gEntriesByImageIndex[mFragments[fragmentIndex].mImageIndex],
                                       mFragments[fragmentIndex].mPosX >> 12, mFragments[fragmentIndex].mPosY >> 12,
                                       NULL);
         }

@@ -1332,8 +1332,8 @@ void GridScene::DrawTouchCounter() {
         }
         DrawEntriesOnBoth(data_ov127_020b396c[entryIndex], drawHorizontal + 44, drawVertical, -1, -1);
     } else {
-        DrawEntriesOnLower(data_ov127_020b3dec[mTouchesRemaining], mTouchCounterPosX >> 12, mTouchCounterPosY >> 12, -1,
-                           -1);
+        DrawEntriesOnLower(gTouchesRemainingEntries[mTouchesRemaining], mTouchCounterPosX >> 12,
+                           mTouchCounterPosY >> 12, -1, -1);
     }
 }
 

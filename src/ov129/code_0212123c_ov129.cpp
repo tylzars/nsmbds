@@ -5,7 +5,7 @@ s32 gPaddle0Entries[2] = {-0x3e1ffe20, -0xcee8};
 s32 gPaddle1Entries[2] = {-0x3e1ffe20, -0xceef};
 s32 gPaddle2Entries[2] = {-0x3e1ffe20, -0x9ee8};
 void *gPaddleEntries[3] = {gPaddle0Entries, gPaddle1Entries, gPaddle2Entries};
-void *data_ov129_02121260[3] = {data_ov129_021212f4, gGiveUpEntries, gRegionJEntries};
+void *gRegionJAndGiveUpEntryTable[3] = {data_ov129_021212f4, gGiveUpEntries, gRegionJEntries};
 s32 gGiveUpEntries[34] = {-0x7e2fbf08, 0x10c,      -0x7e0fbf08, 0x110,      -0x7fefbf08, 0x114,      0x41c880f0,
                           0x106,       0x403080f0, 0x108,       0x41e880f0, 0x107,       0x41f080f0, 0x107,
                           0x41f880f0,  0x107,      0x400080f0,  0x107,      0x400880f0,  0x107,      0x401080f0,

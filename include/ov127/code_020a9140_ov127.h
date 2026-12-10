@@ -34,6 +34,6 @@ extern u8 data_ov127_020aeac0[];
 extern u8 data_ov127_020aeff8[];
 extern u8 data_ov127_020af540[];
 extern u8 data_ov127_020afac4[];
-extern u8 data_ov127_020b0084[];
+extern u8 gPlayerEntriesChars[];
 extern u8 data_ov127_020b07a8[];
 extern u8 data_ov127_020b0f08[];

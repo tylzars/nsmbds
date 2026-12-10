@@ -151,7 +151,7 @@ const u8 *gKindChars[47] = {data_ov130_021391cc,
                             data_ov127_020a9d60,
                             data_ov127_020aabe0,
                             data_ov127_020aa468,
-                            data_ov127_020b0084};
+                            gPlayerEntriesChars};
 
 inline Particle::Particle() {}
 
@@ -791,13 +791,13 @@ void TouchButton::AdvancePressedProgress() {
 }
 
 void TouchButton::DrawUnpressedEntry() {
-    DrawEntriesOnScreen(gButtonEntryLists[mKind == TOUCH_BUTTON_KIND_TITLE_BUTTON ? 0 : 2], mPos.mUnk_00,
-                        mPos.mUnk_02, mScreen, mPriority);
+    DrawEntriesOnScreen(gButtonEntryLists[mKind == TOUCH_BUTTON_KIND_TITLE_BUTTON ? 0 : 2], mPos.mUnk_00, mPos.mUnk_02,
+                        mScreen, mPriority);
 }
 
 void TouchButton::DrawPressedEntry() {
-    DrawEntriesOnScreen(gButtonEntryLists[mKind == TOUCH_BUTTON_KIND_TITLE_BUTTON ? 1 : 3], mPos.mUnk_00,
-                        mPos.mUnk_02, mScreen, mPriority);
+    DrawEntriesOnScreen(gButtonEntryLists[mKind == TOUCH_BUTTON_KIND_TITLE_BUTTON ? 1 : 3], mPos.mUnk_00, mPos.mUnk_02,
+                        mScreen, mPriority);
 }
 
 BOOL TouchButton::IsPressFinished() {

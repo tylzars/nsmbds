@@ -16,12 +16,12 @@
     .extern _ZN17MultiMissileScene30AdvanceEndTimerThenEnterResultEv
     .extern _ZN17MultiMissileScene33AdvanceRouletteThenEnterCountdownEv
     .extern _ZN6Supply10NopHandlerEv
-    .extern _ZN6Supply19func_ov129_02109bf4Ev
+    .extern _ZN6Supply20NopHandlerAfterBurstEv
     .extern _ZN6Supply30AdvanceScaleDownThenEnterReadyEv
     .extern _ZN6Supply30AdvanceTouchNearThenEnterBurstEv
     .extern _ZN6Supply32AdvanceScaleUpThenEnterScaleDownEv
     .extern _ZN7Thrower10NopHandlerEv
-    .extern _ZN7Thrower19func_ov129_0210b1fcEv
+    .extern _ZN7Thrower29AdvanceRotationToFrontInLoserEv
     .extern _ZN7Thrower22AdvanceRotationToFrontEv
     .extern _ZN7Thrower31AdvanceThrowThenEnterReadyOrRunEv
     .extern _ZN7Thrower31AdvanceTouchThenEnterRunOrThrowEv
@@ -55,13 +55,13 @@ gAdvanceSlideAndTickFunc:
     .word 0x0
     .global data_ov129_0211b5d0
 data_ov129_0211b5d0:
-    // pointer to member function func_ov129_02109bf4 of Supply
-    .word _ZN6Supply19func_ov129_02109bf4Ev
+    // pointer to member function NopHandlerAfterBurst of Supply
+    .word _ZN6Supply20NopHandlerAfterBurstEv
     .word 0x0
     .global data_ov129_0211b5d8
 data_ov129_0211b5d8:
-    // pointer to member function func_ov129_02109bf4 of Supply
-    .word _ZN6Supply19func_ov129_02109bf4Ev
+    // pointer to member function NopHandlerAfterBurst of Supply
+    .word _ZN6Supply20NopHandlerAfterBurstEv
     .word 0x0
     .global gAdvanceTouchNearInPushFunc
 gAdvanceTouchNearInPushFunc:
@@ -110,8 +110,8 @@ gAdvanceScaleUpInDrawFunc:
     .word 0x0
     .global data_ov129_0211b628
 data_ov129_0211b628:
-    // pointer to member function func_ov129_0210b1fc of Thrower
-    .word _ZN7Thrower19func_ov129_0210b1fcEv
+    // pointer to member function AdvanceRotationToFrontInLoser of Thrower
+    .word _ZN7Thrower29AdvanceRotationToFrontInLoserEv
     .word 0x0
     .global gAdvanceScaleUpFunc
 gAdvanceScaleUpFunc:

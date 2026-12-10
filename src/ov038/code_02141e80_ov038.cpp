@@ -37,7 +37,7 @@ void Crow::AdvanceCurrentFunc() {
 BOOL Crow::func_ov038_02142c00() {
     if (mCurrentFuncStep == 0) {
         mCrowNsbmdAndNsbca.StartAnimation(0, 0, 0x1800, 0);
-        mVelocity.x = data_ov038_021432d8[mFacing];
+        mVelocity.x = gVelocityXOrMoveSpeedByFacing[mFacing];
         mVelocity.y = 0;
         mVelocity.z = 0;
         mCurrentFuncStep = mCurrentFuncStep + 1;
@@ -60,12 +60,12 @@ BOOL Crow::func_ov038_02142c00() {
 BOOL Crow::func_ov038_021429cc() {
     if (mCurrentFuncStep == 0) {
         mCrowNsbmdAndNsbca.StartAnimation(2, 0, 0x800, 0);
-        mMoveSpeed = data_ov038_021432d8[mFacing];
+        mMoveSpeed = gVelocityXOrMoveSpeedByFacing[mFacing];
         mUnk_4d8 = 0;
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (mCurrentFuncStep != -1) {
         mUnk_4d8 = mUnk_4d8 + 0x100000;
-        ApproachTargetValue(&mMoveSpeed, data_ov038_021432e0[mFacing], 0x20);
+        ApproachTargetValue(&mMoveSpeed, gMoveSpeedOrTargetByFacing[mFacing], 0x20);
         mVelocity.x = MUL_FIXED12_ROUNDED(mMoveSpeed, data_02080304[((s32) (mUnk_4d8 >> 12) >> 4) * 2 + 1]);
         mVelocity.y = MUL_FIXED12_ROUNDED(0x600, data_02080304[((s32) (mUnk_4d8 >> 12) >> 4) * 2]);
         AdvancePosByVelocity();
@@ -147,7 +147,7 @@ const s16 data_ov038_021432f8[8] = {0x100, 0xc0, 0xa0, 0x80, 0x60, 0x50, 0x48, 0
 BOOL Crow::func_ov038_021425b4() {
     if (mCurrentFuncStep == 0) {
         mCrowNsbmdAndNsbca.StartAnimation(0, 0, 0x2000, 0);
-        mTargetVelocity.x = data_ov038_021432d0[mFacing];
+        mTargetVelocity.x = gCrowTargetVelocityXByFacing[mFacing];
         mVerticalTarget = 0x4000;
         mVerticalAcceleration = -0x300;
         mCurrentFuncStep = mCurrentFuncStep + 1;
@@ -173,7 +173,7 @@ BOOL Crow::func_ov038_021425b4() {
 BOOL Crow::func_ov038_02142414() {
     if (mCurrentFuncStep == 0) {
         mCrowNsbmdAndNsbca.StartAnimation(0, 0, 0x1800, 0);
-        mMoveSpeed = data_ov038_021432e0[mFacing];
+        mMoveSpeed = gMoveSpeedOrTargetByFacing[mFacing];
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (mCurrentFuncStep != -1) {
         mUnk_4d8 = mUnk_4d8 + 0x100000;
@@ -253,10 +253,10 @@ void Crow::ResolveContactWithPlayer(Collider *collider, ReactiveObject *otherObj
     otherObject->func_v25(this, 0, 0x4000, 0);
 }
 
-const s32 data_ov038_021432e0[2] = {0x3000, -0x3000};
+const s32 gMoveSpeedOrTargetByFacing[2] = {0x3000, -0x3000};
 const s16 data_ov038_021432e8[8] = {0x1800, 0x1b6d, 0x1eda, 0x2247, 0x25b4, 0x2921, 0x2c8e, 0x2ffb};
 
-const s32 data_ov038_021432d0[2] = {0x2000, -0x2000};
+const s32 gCrowTargetVelocityXByFacing[2] = {0x2000, -0x2000};
 
 void Crow::StartDefeatedFlight(s32 horizontalVelocity, s32 verticalVelocity, s32 verticalAcceleration, u8 d) {
     Vector emitterPos;
@@ -275,7 +275,7 @@ void Crow::ReactToStomp() {
     StartDefeatedFlight(gSignByDirection[mFacing] << 11, 0, -0x300, 0);
 }
 
-const s32 data_ov038_021432d8[2] = {0x2000, -0x2000};
+const s32 gVelocityXOrMoveSpeedByFacing[2] = {0x2000, -0x2000};
 
 void Crow::ReactToGroundPoundDive() {
     Vector emitterPos;

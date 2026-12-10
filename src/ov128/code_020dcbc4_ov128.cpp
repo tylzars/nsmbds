@@ -1872,7 +1872,7 @@ void ShotScene::DrawFlyer() {
     if (mFlyers[0].mIsShown == 0) {
         return;
     }
-    DrawEntriesOnBoth(data_ov127_020b3f60[mFlyers[0].mDirection], mFlyers[0].mPosX >> 12, mFlyers[0].mPosY >> 12, -1,
+    DrawEntriesOnBoth(gFlyerEntriesByIndex[mFlyers[0].mDirection], mFlyers[0].mPosX >> 12, mFlyers[0].mPosY >> 12, -1,
                       -1);
 }
 

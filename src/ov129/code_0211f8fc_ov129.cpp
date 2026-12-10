@@ -1,9 +1,9 @@
 #include "ov129/data_ov129.h"
 #include "ov129/code_020fe950_ov129.h"
 
-FrameSequenceTable data_ov129_0211f90c = {gSecondTileSequenceRows, 5};
-FrameSequenceTable data_ov129_0211f904 = {gFirstTileSequenceRows, 4};
-FrameSequenceTable data_ov129_0211f8fc = {data_ov129_0211f8e4, 2};
+FrameSequenceTable gSecondTileSequenceTable = {gSecondTileSequenceRows, 5};
+FrameSequenceTable gFirstTileSequenceTable = {gFirstTileSequenceRows, 4};
+FrameSequenceTable gThirdTileSequenceTable = {gThirdTileSequenceRows, 2};
 FrameSequenceRow gFirstTileSequenceRows[4] = {gFirstTileImage0Entries, 0xfa, 0, gFirstTileImage1And3Entries, 4, 0,
                                               gFirstTileImage2Entries, 4,    0, gFirstTileImage1And3Entries, 4, 0};
 FrameSequenceRow gSecondTileSequenceRows[5] = {

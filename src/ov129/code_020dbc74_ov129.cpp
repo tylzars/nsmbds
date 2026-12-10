@@ -974,7 +974,7 @@ void MultiDropBinScene::AdvanceBinPuffs() {
 void MultiDropBinScene::DrawBinPuffs() {
     for (s32 i = 0; i < 32; i++) {
         if (mBinPuffs[i].mIsShown != 0) {
-            DrawEntriesOnBoth(data_ov127_020b3fa4[mBinPuffs[i].mImageIndex], mBinPuffs[i].mPosX >> 12,
+            DrawEntriesOnBoth(gEntriesByImageIndex[mBinPuffs[i].mImageIndex], mBinPuffs[i].mPosX >> 12,
                               mBinPuffs[i].mPosY >> 12, -1, -1);
         }
     }

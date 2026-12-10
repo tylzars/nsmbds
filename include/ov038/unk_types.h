@@ -69,9 +69,9 @@ public:
 };
 
 extern const s16 gCrowAngleYByFacing[];
-extern const s32 data_ov038_021432d0[];
-extern const s32 data_ov038_021432d8[];
-extern const s32 data_ov038_021432e0[];
+extern const s32 gCrowTargetVelocityXByFacing[];
+extern const s32 gVelocityXOrMoveSpeedByFacing[];
+extern const s32 gMoveSpeedOrTargetByFacing[];
 extern const s16 data_ov038_021432e8[];
 extern const s16 data_ov038_021432f8[];
 extern const s16 data_ov038_02143308[];

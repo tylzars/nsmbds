@@ -11,7 +11,7 @@ class PathTileChain;
 class PathTileChainEnd;
 
 typedef void (PathTileChain::*PathTileChainVoidNoArgFn)();
-typedef BOOL (PathTileChain::*Unk0218ba40FnA)();
+typedef BOOL (PathTileChain::*PathTileChainBoolNoArgFn)();
 typedef BOOL (PathTileChain::*PathTileChainCurrentFn)(s32);
 
 extern s8 gInstanceCount;

@@ -98,7 +98,7 @@ public:
 };
 
 class AmountSlot;
-typedef void (AmountSlot::*Unk020bfee8Fn)();
+typedef void (AmountSlot::*AmountSlotFn)();
 
 // AmountSlot: one of gSlots; it moves toward a target point and adds one to or removes one from the amount.
 class AmountSlot {
@@ -123,7 +123,7 @@ public:
     void DrawIfPresent();
     void AdvanceHandlerFunc();
 
-    /* 00 */ Unk020bfee8Fn mHandlerFunc;
+    /* 00 */ AmountSlotFn mHandlerFunc;
     /* 08 */ PlaneVector mPos;
     /* 14 */ PlaneVector mTargetPos;
     /* 20 */ PlaneVector mSpeedPerCall;

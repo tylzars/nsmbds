@@ -13,24 +13,24 @@ s32 data_ov127_020b6a60[12] = {-0x6e0b7f0a, 0x30f2, 0x51fd0005, 0x3116, -0x6e1df
                                -0x6e0fff08, 0x308e, 0x51f60003, 0x3116, -0x6e107f0c, -0xcf0e};
 s32 data_ov127_020b6c70[12] = {0x51f30002,  0x311a, 0x41e740f9, 0x3109, -0x6e14ff22, 0x3008,
                                -0x6e13ff08, 0x3092, 0x41e140f8, 0x3109, 0x51ed00fe,  -0xcee6};
-s32 data_ov127_020b6c40[12] = {-0x7e10ff0f, 0x308b, 0x41e70002, 0x310d, -0x7e067f03, 0x3103,
-                               -0x7e06bf07, 0x3156, 0x51ee0004, 0x31d7, 0x40030004,  -0xce29};
+s32 gImageEntryTable3Entries25[12] = {-0x7e10ff0f, 0x308b, 0x41e70002, 0x310d, -0x7e067f03, 0x3103,
+                                      -0x7e06bf07, 0x3156, 0x51ee0004, 0x31d7, 0x40030004,  -0xce29};
 s32 data_ov127_020b6c10[12] = {-0x7e01bf0c, 0x3156, -0x7e0eff22, 0x3083, -0x7e0dff0c, 0x3105,
                                0x51ee0004,  0x31d7, 0x40030004,  0x31d7, -0x7e1dbf11, -0xceb6};
 s32 data_ov127_020b6b20[12] = {0x51f60003,  0x311a, 0x61f300f0, 0x310d, -0x6e0fff20, 0x3008,
                                -0x6e0eff06, 0x3092, 0x61f000f1, 0x310d, 0x51f10001,  -0xcee6};
 s32 data_ov127_020b6b80[12] = {-0x7e02bf15, 0x3156, -0x7e0dff2c, 0x3083, -0x7e0dff15, 0x3105,
                                -0x7e1fbf12, 0x318a, -0x6e107f0c, 0x3199, -0x7ffd7f0c, -0xce67};
-s32 data_ov127_020b6bb0[12] = {-0x6e037f0c, 0x30f2, 0x50060004, 0x3116, -0x6e16ff1f, 0x3008,
-                               -0x6e04ff07, 0x308e, 0x51ff0003, 0x3116, -0x6e067f0c, -0xcf0e};
+s32 gImageEntryTable3Entries28[12] = {-0x6e037f0c, 0x30f2, 0x50060004, 0x3116, -0x6e16ff1f, 0x3008,
+                                      -0x6e04ff07, 0x308e, 0x51ff0003, 0x3116, -0x6e067f0c, -0xcf0e};
 s32 data_ov127_020b6ca0[12] = {0x51f10000,  0x3114, -0x6e1aff1a, 0x3014, 0x51f80005, 0x3118,
                                -0x6e0dff08, 0x308e, 0x51f00003,  0x3118, 0x51ed00fc, -0xceec};
 s32 data_ov127_020b6cd0[12] = {-0x6e1dff1b, 0x3014, -0x6e0b7f0a, 0x30f2, 0x51fd0005,  0x3116,
                                -0x6e0fff08, 0x308e, 0x51f60003,  0x3116, -0x6e107f0c, -0xcf0e};
 s32 data_ov127_020b6af0[12] = {-0x7e06ff3d, 0x3087, -0x7e077f28, 0x3100, -0x7ffe7f21, 0x3199,
                                -0x6e107f20, 0x3199, 0x400500df,  0x315a, -0x7e0e7f39, -0xce91};
-s32 data_ov127_020b6ac0[12] = {-0x6e057f0d, 0x30f2, 0x50000004, 0x3118, -0x6e14ff23, 0x3004,
-                               -0x6e06ff08, 0x308e, 0x51fa0002, 0x3118, -0x6e087f0d, -0xcf0e};
+s32 gImageEntryTable3Entries27[12] = {-0x6e057f0d, 0x30f2, 0x50000004, 0x3118, -0x6e14ff23, 0x3004,
+                                      -0x6e06ff08, 0x308e, 0x51fa0002, 0x3118, -0x6e087f0d, -0xcf0e};
 s32 data_ov127_020b6a90[12] = {-0x7e06ff3b, 0x3087, -0x7e077f26, 0x3100, -0x7ffe7f1f, 0x3199,
                                -0x6e107f1e, 0x3199, 0x400500e1,  0x315a, -0x7e0e7f37, -0xce91};
 s32 data_ov127_020b69d0[12] = {-0x7e02bf17, 0x3156, -0x7e0eff2e, 0x3083, -0x7e0dff17, 0x3105,
@@ -43,8 +43,8 @@ s32 data_ov127_020b6be0[12] = {0x500000fc, 0x3116, 0x41e540f0,  0x3109, -0x6e1cf
                                0x41e340f2, 0x3109, -0x6e0aff0f, 0x308e, 0x51f900fb,  -0xceea};
 s32 data_ov127_020b6d00[12] = {-0x6e1dff1b, 0x3010, -0x6e0b7f0a, 0x30f2, 0x51fd0005,  0x3116,
                                -0x6e0fff08, 0x308e, 0x51f60003,  0x3116, -0x6e107f0c, -0xcf0e};
-s32 data_ov127_020b69a0[12] = {0x51fa00f8,  0x3114, 0x50000004, 0x3118, -0x6e0dff22, 0x3004,
-                               -0x6e02ff07, 0x308e, 0x51fa0002, 0x3118, 0x51f800f6,  -0xceec};
+s32 gImageEntryTable3Entries26[12] = {0x51fa00f8,  0x3114, 0x50000004, 0x3118, -0x6e0dff22, 0x3004,
+                                      -0x6e02ff07, 0x308e, 0x51fa0002, 0x3118, 0x51f800f6,  -0xceec};
 s32 data_ov127_020b6a00[12] = {0x51f10000,  0x311a, 0x41e740f7, 0x3109, -0x6e13ff21, 0x3008,
                                -0x6e14ff07, 0x3092, 0x41e240fa, 0x3109, 0x51eb0001,  -0xcee6};
 s32 data_ov127_020b6d30[14] = {0x41ff00f4, 0x3173,      0xf80f4, 0x3175,     0x40030004, 0x31d7,      -0x7e10ff18,
@@ -56,9 +56,11 @@ s32 data_ov127_020b6d68[16] = {0x100400f8, 0x3110, 0x51fc00ff,  0x3130, 0x51fe00
 s32 data_ov127_020b6de8[16] = {0x100400f8, 0x3110, 0x51fc00ff,  0x3130, 0x51fe0004,  0x31d7, -0x6e0fff07, 0x3092,
                                0x51f70004, 0x31d7, -0x6e037f0f, 0x30f2, -0x6e0fff21, 0x3000, 0x11fa80f8,  -0xceeb};
 void *gImageEntryTable3[29] = {
-    data_ov127_020b6da8, data_ov127_020b6de8, data_ov127_020b6d68, data_ov127_020b6a60, data_ov127_020b6d00,
-    data_ov127_020b6cd0, data_ov127_020b6ca0, data_ov127_020b6c70, data_ov127_020b6a00, data_ov127_020b6978,
-    data_ov127_020b6928, data_ov127_020b6950, data_ov127_020b6b20, data_ov127_020b6b50, data_ov127_020b6be0,
-    data_ov127_020b6908, data_ov127_020b68c8, data_ov127_020b68e8, data_ov127_020b6d30, data_ov127_020b6a30,
-    data_ov127_020b69d0, data_ov127_020b6a90, data_ov127_020b6af0, data_ov127_020b6b80, data_ov127_020b6c10,
-    data_ov127_020b6c40, data_ov127_020b69a0, data_ov127_020b6ac0, data_ov127_020b6bb0};
+    data_ov127_020b6da8,       data_ov127_020b6de8,        data_ov127_020b6d68,        data_ov127_020b6a60,
+    data_ov127_020b6d00,       data_ov127_020b6cd0,        data_ov127_020b6ca0,        data_ov127_020b6c70,
+    data_ov127_020b6a00,       data_ov127_020b6978,        data_ov127_020b6928,        data_ov127_020b6950,
+    data_ov127_020b6b20,       data_ov127_020b6b50,        data_ov127_020b6be0,        data_ov127_020b6908,
+    data_ov127_020b68c8,       data_ov127_020b68e8,        data_ov127_020b6d30,        data_ov127_020b6a30,
+    data_ov127_020b69d0,       data_ov127_020b6a90,        data_ov127_020b6af0,        data_ov127_020b6b80,
+    data_ov127_020b6c10,       gImageEntryTable3Entries25, gImageEntryTable3Entries26, gImageEntryTable3Entries27,
+    gImageEntryTable3Entries28};

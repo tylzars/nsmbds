@@ -1,11 +1,11 @@
 #include "ov052/code_0215c29c.h"
 
 OamSourceEntry data_ov052_0215c2ac[1] = {{0x81f000f0, 0xffff5016}};
-OamSourceEntry data_ov052_0215c2bc[1] = {{0xc1e000e0, 0xffffd0f6}};
+OamSourceEntry gBoxContentEntry11[1] = {{0xc1e000e0, 0xffffd0f6}};
 OamSourceEntry data_ov052_0215c2b4[1] = {{0xc1e000e0, 0xffff9036}};
 OamSourceEntry gBoxContentEntry8[1] = {{0xc1e000e0, 0xffffa076}};
-OamSourceEntry data_ov052_0215c2a4[1] = {{0x81f000f0, 0xffffc136}};
-OamSourceEntry data_ov052_0215c2c4[1] = {{0xc1e000e0, 0xffffb0b6}};
+OamSourceEntry gBoxContentEntry10[1] = {{0x81f000f0, 0xffffc136}};
+OamSourceEntry gBoxContentEntry9[1] = {{0xc1e000e0, 0xffffb0b6}};
 OamSourceEntry data_ov052_0215c2cc[2] = {{0x41e840fc, 0x6146}, {0x840fc, 0xffff614a}};
 OamSourceEntry gBoxFrameEntry1[4] = {
     {0xb0000000, 0x3026}, {0xa1e00000, 0x3026}, {0x900000e0, 0x3026}, {0x81e000e0, 0xffff3026}};

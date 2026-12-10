@@ -437,7 +437,7 @@ void MultiDraggedActor::Draw() {
         case MULTI_DRAGGED_ACTOR_STATE_NO_LIVES:
             break;
         case 1:
-            DrawEntriesOnLower(data_ov127_020b4c68[mImageIndex + mTouchIndex * 2], mPos.mX / 4096, mPos.mY / 4096, -1,
+            DrawEntriesOnLower(gImageEntriesByTouch[mImageIndex + mTouchIndex * 2], mPos.mX / 4096, mPos.mY / 4096, -1,
                                -1);
             break;
         case MULTI_DRAGGED_ACTOR_STATE_HURT_TIMER_THEN_SOUND:
@@ -630,7 +630,7 @@ s32 MultiDraggedActorScene::DrawObject() {
         mActors[i].Draw();
         if (i == gOwnParticipantIndex && mActors[i].mState == 1 && mIsOwnEntryShown == 1) {
             DrawEntryByIndex(gOwnParticipantIndex, mActors[i].mPos.mX / 4096, mActors[i].mPos.mY / 4096 - 32, -1, -1);
-            DrawEntriesOnBoth(data_ov129_0211d69c[i], mActors[i].mPos.mX / 4096, mActors[i].mPos.mY / 4096 - 24, -1, 0);
+            DrawEntriesOnBoth(gParticipantEntries[i], mActors[i].mPos.mX / 4096, mActors[i].mPos.mY / 4096 - 24, -1, 0);
         }
     }
     for (s32 i = 0; i < 64; i++) {

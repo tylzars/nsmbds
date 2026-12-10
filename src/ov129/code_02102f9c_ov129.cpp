@@ -1490,7 +1490,7 @@ s32 MultiBallScene::DrawObject() {
             ((mPlayers[gOwnParticipantIndex]->mPos.mY >> 12) - mFinishY) * 124 / (mStartY - mFinishY) + 34, -1, 0);
         s32 localPlayerIndexCopy = gOwnParticipantIndex;
         DrawEntriesOnBoth(
-            data_ov129_0211ea38[localPlayerIndexCopy], 228,
+            gProgressEntriesByParticipant[localPlayerIndexCopy], 228,
             ((mPlayers[localPlayerIndexCopy]->mPos.mY >> 12) - mFinishY) * 124 / (mStartY - mFinishY) + 34, -1, 0);
     }
     for (s32 i = 0; i < 4; i++) {
@@ -1506,7 +1506,7 @@ s32 MultiBallScene::DrawObject() {
             }
             DrawEntriesOnBoth(data_ov129_0211e988.mFirstEntries, 240,
                               ((mPlayers[i]->mPos.mY >> 12) - mFinishY) * 124 / (mStartY - mFinishY) + 34, -1, 0);
-            DrawEntriesOnBoth(data_ov129_0211ea38[i], 228,
+            DrawEntriesOnBoth(gProgressEntriesByParticipant[i], 228,
                               ((mPlayers[i]->mPos.mY >> 12) - mFinishY) * 124 / (mStartY - mFinishY) + 34, -1, 0);
         }
     }
@@ -1532,7 +1532,7 @@ s32 MultiBallScene::DrawObject() {
                         if (mPieceTouched[i] == TRUE) {
                             imageIndex += 8;
                         }
-                        DrawEntriesOnBoth(data_ov129_0211d6ac[imageIndex],
+                        DrawEntriesOnBoth(gKind1PieceCycleEntries[imageIndex],
                                           (mPiecePos[i].mX - mScrollPosByPlayer[gOwnParticipantIndex].mX) >> 12,
                                           ((f - mScrollPosByPlayer[gOwnParticipantIndex].mY) >> 12) - 272, -1, -1);
                     } else if (mPieceKind[i] == 2) {
@@ -1558,7 +1558,7 @@ s32 MultiBallScene::DrawObject() {
                         case 0:
                         case 1:
                         case 2:
-                            DrawEntriesOnBoth(data_ov129_0211e64c,
+                            DrawEntriesOnBoth(gDecorKind0To2Image,
                                               (mDecorPos[i].mX - mScrollPosByPlayer[gOwnParticipantIndex].mX) >> 12,
                                               ((f - mScrollPosByPlayer[gOwnParticipantIndex].mY) >> 12) - 272, -1, 1);
                             break;

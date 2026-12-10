@@ -1,6 +1,6 @@
 #include "ov127/data_ov127.h"
 
-void *data_ov127_020b3488[2] = {gCanGiveUpEntries, gNoGiveUpEntries};
+void *gCanGiveUpEntryTable[2] = {gCanGiveUpEntries, gNoGiveUpEntries};
 s32 gCanGiveUpEntries[32] = {-0x7e1fbf08, 0x1c4, -0x7fffbf08, 0x1c8, 0x41c880f0, 0x106, 0x403080f0, 0x108,
                              0x41d880f0,  0x107, 0x41e080f0,  0x107, 0x41e880f0, 0x107, 0x41f080f0, 0x107,
                              0x41f880f0,  0x107, 0x400080f0,  0x107, 0x400880f0, 0x107, 0x401080f0, 0x107,

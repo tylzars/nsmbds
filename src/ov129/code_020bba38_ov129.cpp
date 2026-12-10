@@ -45,15 +45,15 @@ void PlayerCounter::DrawMarkerAmountAndTally() {
         }
         void *entry;
         if (gRegionCode == REGION_CODE_J) {
-            entry = data_ov129_02121260[2];
+            entry = gRegionJAndGiveUpEntryTable[2];
         } else if (mCanGiveUp == 0) {
-            entry = data_ov127_020b3488[1];
+            entry = gCanGiveUpEntryTable[1];
         } else {
-            entry = data_ov127_020b3488[0];
+            entry = gCanGiveUpEntryTable[0];
         }
         DrawEntriesOnLower(entry, 128, (mOffsetY >> 12) + 56, -1, -1);
         if (mCanGiveUp != 0) {
-            DrawEntriesOnLower(data_ov129_02121260[1], 128, (mOffsetY >> 12) + 93, -1, -1);
+            DrawEntriesOnLower(gRegionJAndGiveUpEntryTable[1], 128, (mOffsetY >> 12) + 93, -1, -1);
         }
     }
     if (mIsTallyShown != 0) {

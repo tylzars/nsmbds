@@ -16,33 +16,43 @@
 extern "C" char gIplNewMarioNcgPath[28] = "/ipl/d_2d_new_mario_ncg.bin";
 extern "C" char gIplNewMarioNclPath[28] = "/ipl/d_2d_new_mario_ncl.bin";
 extern "C" u16 data_0203abf0[16] = L"New\x30b9\x30fc\x30d1\x30fc\x30de\x30ea\x30aa\x30d6\x30e9\x30b6\x30fc\x30ba";
-extern "C" u16 data_0203ac10[22] = L"New Super Mario Bros.";
-extern "C" u16 data_0203ac3c[22] = L"New SUPER MARIO BROS.";
+extern "C" u16 gNewSuperMarioBrosText[22] = L"New Super Mario Bros.";
+extern "C" u16 gNewSuperMarioBrosUpperText[22] = L"New SUPER MARIO BROS.";
 extern "C" ParentSessionInfo gParentSessionInfoRegion45 = {
-    0, data_0203ac3c, data_0203ad6c, gIplNewMarioNcgPath, gIplNewMarioNclPath, 0x800055, 2, 0, 0, {0, 0, 0, 0, 0, 0,
-                                                                                                   0, 0, 0, 0, 0, 0,
-                                                                                                   0, 0, 0, 0, 0, 0,
-                                                                                                   0, 0, 0, 0, 0, 0,
-                                                                                                   0, 0, 0, 0, 0, 0}};
+    0,
+    gNewSuperMarioBrosUpperText,
+    gRepeatedD7Text,
+    gIplNewMarioNcgPath,
+    gIplNewMarioNclPath,
+    0x800055,
+    2,
+    0,
+    0,
+    {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}};
 extern "C" ParentSessionInfo gParentSessionInfoRegion4a = {
     0, data_0203abf0, data_0203ad1c, gIplNewMarioNcgPath, gIplNewMarioNclPath, 0x42, 2, 0, 0, {0, 0, 0, 0, 0, 0, 0, 0,
                                                                                                0, 0, 0, 0, 0, 0, 0, 0,
                                                                                                0, 0, 0, 0, 0, 0, 0, 0,
                                                                                                0, 0, 0, 0, 0, 0}};
 extern "C" ParentSessionInfo gParentSessionInfoOtherRegion = {
-    0, data_0203ac10, data_0203ade8, gIplNewMarioNcgPath, gIplNewMarioNclPath, 0x400150, 2, 0, 0, {0, 0, 0, 0, 0, 0,
-                                                                                                   0, 0, 0, 0, 0, 0,
-                                                                                                   0, 0, 0, 0, 0, 0,
-                                                                                                   0, 0, 0, 0, 0, 0,
-                                                                                                   0, 0, 0, 0, 0, 0}};
+    0,
+    gNewSuperMarioBrosText,
+    gGrabAndStealBigStarsText,
+    gIplNewMarioNcgPath,
+    gIplNewMarioNclPath,
+    0x400150,
+    2,
+    0,
+    0,
+    {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}};
 extern "C" u16 data_0203ad1c[40] = L"\x3064\x304e\x3064\x304e\x3068\x3000\x3042\x3089\x308f\x308c\x308b\x3000\x30b9"
                                    L"\x30bf\x30fc\x30b3\x30a4\x30f3\n\x3042\x3064\x3081\x3066\x3000\x3046\x3070\x3063"
                                    L"\x3066\x3000\x3057\x3087\x3046\x308a\x3092\x3081\x3056\x305b\xff01\xff01";
-extern "C" u16 data_0203ad6c[62] = L"\xd7\xd7\xd7\xd7\xd7\xd7\xd7\xd7\xd7\xd7\xd7\xd7\xd7\xd7\xd7\xd7\xd7\xd7\xd7\xd7"
-                                   L"\xd7\xd7\xd7\xd7\xd7\xd7\xd7\xd7\xd7\xd7\n\xd7\xd7\xd7\xd7\xd7\xd7\xd7\xd7\xd7"
-                                   L"\xd7\xd7\xd7\xd7\xd7\xd7\xd7\xd7\xd7\xd7\xd7\xd7\xd7\xd7\xd7\xd7\xd7\xd7\xd7\xd7"
-                                   L"\xd7";
-extern "C" u16 data_0203ade8[66] = L"Grab and steal as many Big Stars as you\ncan from your bro to win!";
+extern "C" u16 gRepeatedD7Text[62] = L"\xd7\xd7\xd7\xd7\xd7\xd7\xd7\xd7\xd7\xd7\xd7\xd7\xd7\xd7\xd7\xd7\xd7\xd7\xd7\xd7"
+                                     L"\xd7\xd7\xd7\xd7\xd7\xd7\xd7\xd7\xd7\xd7\n\xd7\xd7\xd7\xd7\xd7\xd7\xd7\xd7\xd7"
+                                     L"\xd7\xd7\xd7\xd7\xd7\xd7\xd7\xd7\xd7\xd7\xd7\xd7\xd7\xd7\xd7\xd7\xd7\xd7\xd7\xd7"
+                                     L"\xd7";
+extern "C" u16 gGrabAndStealBigStarsText[66] = L"Grab and steal as many Big Stars as you\ncan from your bro to win!";
 extern "C" OamSourceEntry gLinkLevelOamEntry = {0x40000000, 0xffff0000};
 
 u8 data_02088838;

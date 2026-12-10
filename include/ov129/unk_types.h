@@ -1190,7 +1190,7 @@ public:
     void EnterScaleDownState();
     void AdvanceScaleUpThenEnterScaleDown();
     void EnterScaleUpState();
-    void func_ov129_02109bf4();
+    void NopHandlerAfterBurst();
     void EnterBurstState();
     void AdvanceTouchNearThenEnterBurst();
     void EnterReadyState();
@@ -1270,7 +1270,7 @@ public:
     void RefreshModelMatrix();
     void DrawModelsAndMarkers();
     BOOL IsAmmoCountShown();
-    void func_ov129_0210b1fc();
+    void AdvanceRotationToFrontInLoser();
     void EnterLoserState(s32 poseIndex);
     void AdvanceRotationToFront();
     void EnterWinnerState();
@@ -1591,6 +1591,6 @@ extern Unk02087fe0 gSubOamCopy[128];
 
 extern s32 data_ov129_02118550;
 extern s32 gIsPressEnabled;
-extern void *data_ov129_02121260[];
+extern void *gRegionJAndGiveUpEntryTable[];
 s32 GetScreenGap(void);
 void DrawMatrixEntryOnBothPaletteOnly(void *entry, s32 column, s32 row, s32 paletteBank, void *matrix);

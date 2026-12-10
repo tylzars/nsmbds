@@ -1,7 +1,7 @@
 #include "main/code_0200bed4.h"
 
 OamSourceEntry data_ov052_0215bef4[1] = {{0x81f000f0, 0xffff0000}};
-OamSourceEntry data_ov052_0215beec[1] = {{0x41f800f8, 0xffff0098}};
+OamSourceEntry gAnchorEntry6[1] = {{0x41f800f8, 0xffff0098}};
 OamSourceEntry data_ov052_0215bf18[8] = {{0x81e440f8, 0x74}, {0x400400f8, 0x7c},      {0x81e540f9, 0x74},
                                          {0x400500f9, 0x7c}, {0x801400f0, 0x24},      {0x81fc00f0, 0x34},
                                          {0x81e400f0, 0x34}, {0x81cc00f0, 0xffff0044}};
@@ -21,4 +21,4 @@ OamSourceEntry data_ov052_0215c038[16] = {
     {0x81a44004, 0x88}, {0x81a400ec, 0x34}, {0x81844004, 0x90}, {0x818400ec, 0xffff0044}};
 OamSourceEntry *data_ov052_0215befc[7] = {data_ov052_0215bef4, data_ov052_0215bf98, data_ov052_0215bfe8,
                                           data_ov052_0215bf58, data_ov052_0215bf18, data_ov052_0215c038,
-                                          data_ov052_0215beec};
+                                          gAnchorEntry6};

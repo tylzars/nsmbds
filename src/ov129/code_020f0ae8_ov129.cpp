@@ -1131,7 +1131,7 @@ void MultiFlyerShotScene::DrawFlyers() {
                 drawVertical = -(drawVertical + 32);
                 drawHorizontal = 256 - drawHorizontal;
             }
-            DrawEntriesOnBoth(data_ov127_020b3f60[imageIndex], drawHorizontal, drawVertical, -1, -1);
+            DrawEntriesOnBoth(gFlyerEntriesByIndex[imageIndex], drawHorizontal, drawVertical, -1, -1);
         }
     }
 }
@@ -1749,7 +1749,7 @@ void MultiFlyerShotScene::DrawFlyerMarkers() {
                 drawVertical = -(drawVertical + 32);
                 drawHorizontal = 256 - drawHorizontal;
             }
-            DrawMatrixEntryOnBoth(data_ov127_020b3f60[4], drawHorizontal, drawVertical, -1, 0, tiltMatrix);
+            DrawMatrixEntryOnBoth(gFlyerEntriesByIndex[4], drawHorizontal, drawVertical, -1, 0, tiltMatrix);
         }
     }
 }

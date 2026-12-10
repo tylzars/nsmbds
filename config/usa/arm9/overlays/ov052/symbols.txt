@@ -395,7 +395,7 @@ data_ov052_0215bdec kind:data(any) addr:0x0215bdec
 @2648 kind:data(any) addr:0x0215be64 local
 @2675 kind:data(any) addr:0x0215be6c local
 @2643 kind:data(any) addr:0x0215be74 local
-data_ov052_0215beec kind:data(any) addr:0x0215beec
+gAnchorEntry6 kind:data(any) addr:0x0215beec
 data_ov052_0215bef4 kind:data(any) addr:0x0215bef4
 data_ov052_0215befc kind:data(any) addr:0x0215befc
 data_ov052_0215bf18 kind:data(any) addr:0x0215bf18
@@ -430,11 +430,11 @@ data_ov052_0215c1b8 kind:data(any) addr:0x0215c1b8
 data_ov052_0215c1f8 kind:data(any) addr:0x0215c1f8
 data_ov052_0215c238 kind:data(word[25]) addr:0x0215c238
 gBoxContentEntry8 kind:data(any) addr:0x0215c29c
-data_ov052_0215c2a4 kind:data(any) addr:0x0215c2a4
+gBoxContentEntry10 kind:data(any) addr:0x0215c2a4
 data_ov052_0215c2ac kind:data(any) addr:0x0215c2ac
 data_ov052_0215c2b4 kind:data(any) addr:0x0215c2b4
-data_ov052_0215c2bc kind:data(any) addr:0x0215c2bc
-data_ov052_0215c2c4 kind:data(any) addr:0x0215c2c4
+gBoxContentEntry11 kind:data(any) addr:0x0215c2bc
+gBoxContentEntry9 kind:data(any) addr:0x0215c2c4
 data_ov052_0215c2cc kind:data(any) addr:0x0215c2cc
 gBoxFrameEntry1 kind:data(any) addr:0x0215c2dc
 data_ov052_0215c2fc kind:data(any) addr:0x0215c2fc

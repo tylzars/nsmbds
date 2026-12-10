@@ -313,7 +313,7 @@ void DraggedActor::Draw() {
         case DRAGGED_ACTOR_STATE_BLINK_THEN_HOME:
             break;
         case DRAGGED_ACTOR_STATE_CYCLE_IMAGES:
-            DrawEntriesOnLower(data_ov127_020b4c68[mImageIndex + mTouchIndex * 2], mPos.mX / 4096, mPos.mY / 4096, -1,
+            DrawEntriesOnLower(gImageEntriesByTouch[mImageIndex + mTouchIndex * 2], mPos.mX / 4096, mPos.mY / 4096, -1,
                                -1);
             break;
         case DRAGGED_ACTOR_STATE_HURT_THEN_SOUND:

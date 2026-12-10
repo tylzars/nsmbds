@@ -35,9 +35,9 @@ inline Vector::Vector() {}
 const Unk02184c00 gAngleAccelerations = {{3, 6, 0xc, 0x180}};
 
 ProcessKindRecord gTiltingMushroomRecord = {{CreateTiltingMushroom, 0x69, 0xa5}, LoadTiltingMushroomFiles};
-u32 data_ov090_02185484[] = {0x6400000, 0x6400180, 0x5780000, 0x5780180, 0x4b00000, 0x4b00180,
-                             0x3e80000, 0x3e80180, 0x3200000, 0x3200180, 0x2580000, 0x2580180,
-                             0x1900000, 0x1900180, 0xc80000,  0xc80180,  0,         0x180};
+u32 gStalkStripTextureCoords[] = {0x6400000, 0x6400180, 0x5780000, 0x5780180, 0x4b00000, 0x4b00180,
+                                  0x3e80000, 0x3e80180, 0x3200000, 0x3200180, 0x2580000, 0x2580180,
+                                  0x1900000, 0x1900180, 0xc80000,  0xc80180,  0,         0x180};
 
 Process *CreateTiltingMushroom(void) {
     return new TiltingMushroom;
@@ -98,7 +98,7 @@ void StalkStrip::SetStripAndDrawTexturedStrip(Vector *drawPos, u16 b) {
     Vector v1(0x100000, 0x100000, 0x100000);
     gStripPoints = (u16 *) mStripPoints;
     gStripPointCount = 0x12;
-    gStripTextureCoords = data_ov090_02185484;
+    gStripTextureCoords = gStalkStripTextureCoords;
     gStripScale.y = (gStripScale.x = 0x100000);
     gStripScale.z = 0x100000;
     gStripTextureImageParam = mTexImageParam;

@@ -851,8 +851,8 @@ void RoamerTrapScene::DrawRoamers() {
             if (fadeLevel != 0) {
                 sign = 1;
             }
-            AddOamEntriesWithScaleAndAngle(1, data_ov127_020b491c[imageTableIndex], pixelColumn, pixelRow, -1, v6, 4096,
-                                           4096, 0, sign);
+            AddOamEntriesWithScaleAndAngle(1, gRoamerEntriesByDirectionAndImage[imageTableIndex], pixelColumn, pixelRow,
+                                           -1, v6, 4096, 4096, 0, sign);
         }
     }
 }
@@ -1031,7 +1031,7 @@ void RoamerTrapScene::AdvanceBursts() {
 void RoamerTrapScene::DrawBursts() {
     for (s32 i = 0; i < 16; i++) {
         if (mBursts[i].mIsVisible != 0) {
-            DrawEntriesOnLower(data_ov127_020b35a8[mBursts[i].mImageIndex], mBursts[i].mPosX >> 12,
+            DrawEntriesOnLower(gBurstEntriesByImageIndex[mBursts[i].mImageIndex], mBursts[i].mPosX >> 12,
                                mBursts[i].mPosY >> 12, -1, -1);
         }
     }
@@ -1262,8 +1262,9 @@ void RoamerTrapScene::DrawIntroActor() {
     if (mIntroActors[0].mIsVisible == 0) {
         return;
     }
-    AddOamEntriesWithScaleAndAngle(0, data_ov127_020b45e0[mIntroActors[0].mImageIndex], mIntroActors[0].mPosX >> 12,
-                                   mIntroActors[0].mPosY >> 12, -1, 0, 0x1000, 0x1000, mIntroActors[0].mAngle, -1);
+    AddOamEntriesWithScaleAndAngle(0, gIntroActorEntriesByImageIndex[mIntroActors[0].mImageIndex],
+                                   mIntroActors[0].mPosX >> 12, mIntroActors[0].mPosY >> 12, -1, 0, 0x1000, 0x1000,
+                                   mIntroActors[0].mAngle, -1);
 }
 
 void RoamerTrapScene::HideIntroImage() {

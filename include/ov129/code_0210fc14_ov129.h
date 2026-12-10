@@ -272,7 +272,7 @@ public:
 };
 
 extern void *data_ov129_02120bcc;
-extern void *data_ov129_02120bf0[];
+extern void *gExtraEntriesByImageIndex[];
 extern const u8 gMultiIntroActorStandImages[];
 extern const u16 gMultiBlinkStepFrameCounts[];
 extern const s32 gExtraImageIndices[];

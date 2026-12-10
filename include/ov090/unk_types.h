@@ -424,7 +424,7 @@ class TiltingMushroom;
 class MushroomCap;
 typedef BOOL (TiltingMushroom::*TiltingMushroomFn)(s32);
 
-extern u32 data_ov090_02185484[];
+extern u32 gStalkStripTextureCoords[];
 
 class StalkStrip {
 public:
