@@ -2752,7 +2752,8 @@ void WorldMap::AdvanceBlinkFanfareAndPulseScale() {
         case 2:
             mUnk_2220 = mUnk_2220 - 1;
             if (mUnk_2220 == 0) {
-                data_02088bdc.mProgressFlags = data_02088bdc.mProgressFlags | 0x80;
+                data_02088bdc.mProgressFlags =
+                    data_02088bdc.mProgressFlags | SLOT_SAVE_PROGRESS_FLAG_SKIP_DISPLAYED_VALUE_COUNT;
                 data_ov008_020ee3a0 = 2;
                 data_ov008_020ee410 = 0;
                 mCharacterModels[mCharacterIndex].StartAnimation(5, 0);
@@ -2954,7 +2955,7 @@ BOOL WorldMap::TryEnterScriptedTravelState() {
 
 BOOL WorldMap::TryEnterBlinkFanfareAndPulseScale() {
     if ((data_02088bdc.mProgressFlags & SLOT_SAVE_PROGRESS_FLAG_SECOND_TOTAL_REACHED) != 0 &&
-        (data_02088bdc.mProgressFlags & 0x80) == 0) {
+        (data_02088bdc.mProgressFlags & SLOT_SAVE_PROGRESS_FLAG_SKIP_DISPLAYED_VALUE_COUNT) == 0) {
         data_ov008_020ee3e8 = data_ov008_020ee408[data_02088bdc.mCourseIndex].mPosX << 12;
         SetState(WORLD_MAP_STATE_BLINK_FANFARE_AND_PULSE_SCALE);
         return TRUE;

@@ -106,7 +106,7 @@ void CourseScene::DrawCounters() {
     }
     s32 entryIndex;
     void *entries;
-    if (data_02088bdc.mProgressFlags & 0x80) {
+    if (data_02088bdc.mProgressFlags & SLOT_SAVE_PROGRESS_FLAG_SKIP_DISPLAYED_VALUE_COUNT) {
         entryIndex = 6;
         entries = &data_ov054_0216ecb8;
     } else if (mDisplayedValue < 100) {
@@ -151,7 +151,7 @@ void CourseScene::RefreshCounterDigits() {
     if (data_02085a9c != 23) {
         return;
     }
-    if (data_02088bdc.mProgressFlags & 0x80) {
+    if (data_02088bdc.mProgressFlags & SLOT_SAVE_PROGRESS_FLAG_SKIP_DISPLAYED_VALUE_COUNT) {
         return;
     }
     s32 targetValue = ComputeTotalsDifference();

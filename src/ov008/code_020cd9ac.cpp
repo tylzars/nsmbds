@@ -1717,7 +1717,7 @@ s32 WorldMapScene::DrawObject() {
     if (data_ov008_020ee3a0 != 0) {
         s32 l;
         void *m;
-        if ((data_02088bdc.mProgressFlags & 0x80) != 0) {
+        if ((data_02088bdc.mProgressFlags & SLOT_SAVE_PROGRESS_FLAG_SKIP_DISPLAYED_VALUE_COUNT) != 0) {
             l = 12;
             m = data_ov054_0216e9fc;
         } else if (mDisplayedValue < 100) {
@@ -1783,7 +1783,7 @@ s32 WorldMapScene::AdvanceOnExecute() {
     func_0200a814();
     mEmitterManagers.AdvanceEmitterManagers();
     (this->*gStateHandlerTable[gState])();
-    if ((data_02088bdc.mProgressFlags & 0x80) == 0) {
+    if ((data_02088bdc.mProgressFlags & SLOT_SAVE_PROGRESS_FLAG_SKIP_DISPLAYED_VALUE_COUNT) == 0) {
         s32 targetValue = ComputeTotalsDifference();
         if (mDisplayedValue > targetValue) {
             if (mDecrementTimer == 0) {
