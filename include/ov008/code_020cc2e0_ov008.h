@@ -17,8 +17,8 @@ Process *func_ov008_020ccbd8(void);
 Process *CreateWorldSelectCamera(void);
 BOOL func_ov008_020cd478(void);
 
-extern void (WorldSelectCamera::*data_ov008_020ee344[])();
-extern void (WorldSelectCamera::*data_ov008_020ee34c[])();
+extern void (WorldSelectCamera::*gWorldSelectCameraStateFuncs[])();
+extern void (WorldSelectCamera::*gWorldSelectCameraEnterFuncs[])();
 extern void (WorldSelectRing::*data_ov008_020ee354[])();
 extern void (WorldSelectRing::*data_ov008_020ee364[])();
 extern u32 gWorldNsbmdFileIds[8];

@@ -14,45 +14,45 @@
 #include "code_0205a340.h"
 #include "code_02044cc8.h"
 
-typedef void (ScriptedCursor::*Unk020db204Fn)();
+typedef void (ScriptedCursor::*ScriptedCursorFn)();
 
-static inline Unk020db204Fn func_ov008_020db404_inline() {
+static inline ScriptedCursorFn func_ov008_020db404_inline() {
     return &ScriptedCursor::AdvanceHideTimer;
 }
 
-static inline Unk020db204Fn func_ov008_020db498_inline() {
+static inline ScriptedCursorFn func_ov008_020db498_inline() {
     return &ScriptedCursor::AdvanceFollowPath;
 }
 
-static inline Unk020db204Fn func_ov008_020db790_inline() {
+static inline ScriptedCursorFn func_ov008_020db790_inline() {
     return &ScriptedCursor::EnterFollowPath;
 }
 
-static inline Unk020db204Fn func_ov008_020db380_inline() {
+static inline ScriptedCursorFn func_ov008_020db380_inline() {
     return &ScriptedCursor::AdvanceEndTimer;
 }
 
-static inline Unk020db204Fn func_ov008_020db48c_inline() {
+static inline ScriptedCursorFn func_ov008_020db48c_inline() {
     return &ScriptedCursor::EnterHideTimer;
 }
 
-static inline Unk020db204Fn func_ov008_020db3d8_inline() {
+static inline ScriptedCursorFn func_ov008_020db3d8_inline() {
     return &ScriptedCursor::EnterEndTimer;
 }
 
-static inline Unk020db204Fn func_ov008_020db7f4_inline() {
+static inline ScriptedCursorFn func_ov008_020db7f4_inline() {
     return &ScriptedCursor::NopStateHandler;
 }
 
-static inline Unk020db204Fn func_ov008_020db7c4_inline() {
+static inline ScriptedCursorFn func_ov008_020db7c4_inline() {
     return &ScriptedCursor::AdvanceStartOnHandlersEnabled;
 }
 
-void (ScriptedCursor::*data_ov008_020ee79c[])() = {func_ov008_020db7f4_inline(), func_ov008_020db790_inline(),
-                                                   func_ov008_020db48c_inline(), func_ov008_020db3d8_inline()};
+void (ScriptedCursor::*gScriptedCursorEnterFuncs[])() = {func_ov008_020db7f4_inline(), func_ov008_020db790_inline(),
+                                                         func_ov008_020db48c_inline(), func_ov008_020db3d8_inline()};
 
-void (ScriptedCursor::*data_ov008_020ee7bc[])() = {func_ov008_020db7c4_inline(), func_ov008_020db498_inline(),
-                                                   func_ov008_020db404_inline(), func_ov008_020db380_inline()};
+void (ScriptedCursor::*gScriptedCursorStateFuncs[])() = {func_ov008_020db7c4_inline(), func_ov008_020db498_inline(),
+                                                         func_ov008_020db404_inline(), func_ov008_020db380_inline()};
 
 const u16 gTexturePaletteOffsetByKind[2] = {0, 0xffff};
 Unk020e98d8 gCursorFilePairs[2] = {{0x61c, 0x61b}, {0x61e, 0x61d}};
@@ -98,11 +98,11 @@ void RoamingModel::AdvanceAnimations() {
 }
 
 void RoamingModel::StartAnimations(s32 animationIndex) {
-    mBodyNsbmdAndNsbca.StartAnimation(data_ov008_020ee7e8[mKind][animationIndex], 0, 0x800, 0);
+    mBodyNsbmdAndNsbca.StartAnimation(gBodyAnimationIndices[mKind][animationIndex], 0, 0x800, 0);
     if (mKind != 1) {
         return;
     }
-    mSecondNsbca.StartAnimation(data_ov008_020ee7e0[animationIndex], 0, 0x800, 0);
+    mSecondNsbca.StartAnimation(gSecondAnimationIndices[animationIndex], 0, 0x800, 0);
 }
 
 BOOL LoadFilesAndTexPlttBase(void) {
@@ -389,13 +389,13 @@ void ScriptedCursor::AdvanceEndTimer() {
 
 void ScriptedCursor::SetState(s32 newState) {
     mState = newState;
-    mStateFunc = data_ov008_020ee7bc[newState];
+    mStateFunc = gScriptedCursorStateFuncs[newState];
     mEnterPending = 1;
 }
 
 void ScriptedCursor::AdvanceState() {
     if (mEnterPending != 0) {
-        (this->*data_ov008_020ee79c[mState])();
+        (this->*gScriptedCursorEnterFuncs[mState])();
         mEnterPending = 0;
     }
     (this->*mStateFunc)();

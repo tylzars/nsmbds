@@ -10,7 +10,7 @@ extern char data_0203a280[];
 extern char data_0203a290[];
 extern char data_0203a2a0[];
 extern char data_0203a2b4[];
-extern void *(*data_0203a390[])(FSFile *, s32);
+extern void *(*gOpenFileLoadFuncs[])(FSFile *, s32);
 
 void HaltWithRegisters(void);
 

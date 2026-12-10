@@ -157,7 +157,7 @@ BOOL Battan::ResolveSlotContacts() {
 
 void Battan::NudgeUpLight() {}
 
-BOOL Battan::func_ov034_02144800(s32 slot) {
+BOOL Battan::ResolveTiltedContactWithSlot(s32 slot) {
     u32 resultBits = func_ov000_0209a23c(0, 4, slot);
     SlotPlayer *slotPlayer = (SlotPlayer *) mPlayerContactRecords[slot].mObject;
     BOOL isInvincible = gInvincibleTimers[slotPlayer->mOwnerSlot] != 0;
@@ -188,15 +188,15 @@ BOOL Battan::func_ov034_02144800(s32 slot) {
     return FALSE;
 }
 
-BOOL Battan::func_ov034_02144794() {
+BOOL Battan::ResolveTiltedSlotContacts() {
     if (mIsTiltedFarEnough != 0) {
         if ((mSlotContactBlockRemaining[2] & 1) != 0) {
-            if (func_ov034_02144800(0) != 0) {
+            if (ResolveTiltedContactWithSlot(0) != 0) {
                 return TRUE;
             }
         }
         if ((mSlotContactBlockRemaining[2] & 2) != 0) {
-            if (func_ov034_02144800(1) != 0) {
+            if (ResolveTiltedContactWithSlot(1) != 0) {
                 return TRUE;
             }
         }
@@ -369,7 +369,7 @@ BOOL Battan::AdvanceTiltToLimitAndCreateEmitters() {
         mIsTiltedFarEnough = 0;
     } else if (mCurrentFuncStep != -1) {
         if (mUnk_506 != 0) {
-            func_ov034_02144794();
+            ResolveTiltedSlotContacts();
         } else {
             ResolveSlotContactsAndFlipFacing();
         }
@@ -417,7 +417,7 @@ BOOL Battan::AdvanceTiltedTimerAlternateDrawYaw() {
         mAlternateFrames = 0;
         mDrawYawOffset = 0;
     } else if (mCurrentFuncStep != -1) {
-        func_ov034_02144794();
+        ResolveTiltedSlotContacts();
         AdvanceVelocityY();
         AdvancePositionByAngle();
         if (mMainTileContact.RefreshTopContactWithLine() != 0) {
@@ -532,7 +532,7 @@ BOOL Battan::AdvanceTiltToLimitAndShakeSlots() {
         if (mIsTiltedFarEnough == 0) {
             ResolveSlotContacts();
         } else {
-            func_ov034_02144794();
+            ResolveTiltedSlotContacts();
         }
         AdvanceVelocityY();
         AdvancePositionByAngle();
@@ -572,7 +572,7 @@ BOOL Battan::AdvanceTiltedTimerAlternateYaw() {
         mCollider.mParams.mHalfWidth = mTiltedCollider[2];
         mCollider.mParams.mHalfHeight = mTiltedCollider[3];
     } else if (mCurrentFuncStep != -1) {
-        func_ov034_02144794();
+        ResolveTiltedSlotContacts();
         AdvanceVelocityY();
         AdvancePositionByAngle();
         if (mMainTileContact.RefreshTopContactWithLine() != 0) {

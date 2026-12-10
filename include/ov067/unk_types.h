@@ -26,7 +26,7 @@ public:
     virtual void ResolveContactWithPlayer(Collider *a, ReactiveObject *b);
     virtual void NotifyBeforeDraw();
     BOOL func_ov067_02175cfc();
-    BOOL func_ov067_02176150();
+    BOOL AdvanceVelocityYFromTablesAndMove();
     BOOL ClampHeightToLimit();
     void AdvanceCurrentFuncOrDefault();
     BOOL SetCurrentFunc(Unk021759a0Fn *a);

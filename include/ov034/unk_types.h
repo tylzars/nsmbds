@@ -78,8 +78,8 @@ public:
     BOOL AdvancePatrolFlipOrMoveFast();
     BOOL IsTileEmptyAtFacingSide(const TileBoundsRecord *a);
     void func_ov034_021446c4();
-    BOOL func_ov034_02144794();
-    BOOL func_ov034_02144800(s32 a);
+    BOOL ResolveTiltedSlotContacts();
+    BOOL ResolveTiltedContactWithSlot(s32 a);
     BOOL ResolveSlotContacts();
     BOOL ResolveSlotContactsAndFlipFacing();
     BOOL ResolveContactWithSlot(s32 a);

@@ -88,7 +88,7 @@ Process::Process() : mLinks(this) {
     mCategory = gPendingCategory;
     AddTreeLinkAsLastChildOrRoot(&gConnectTree, &mLinks, gPendingParentLinks);
     AddObjectLinkToFront(&gObjectIdLists[mLinks.ComputeIdListIndex()], &mLinks.mIdLink);
-    kindRecord = data_0208fb98[mKindNumber];
+    kindRecord = gKindRecordsByNumber[mKindNumber];
     func_0204d2ac_inline(&mLinks.mFirstPriorityLink, kindRecord->mKind.mFirstPriority);
     func_0204d2ac_inline(&mLinks.mSecondPriorityLink, kindRecord->mKind.mSecondPriority);
     parent = GetParent();
@@ -387,7 +387,7 @@ Process *CreateProcessOfKind(u16 kindNumber, ObjectLinks *parentLinks, u32 creat
     gCreatingObjectStep = 2;
     SetPendingCreation(kindNumber, parentLinks, creationParam, category);
     gCreatingObjectStep = 3;
-    process = data_0208fb98[kindNumber]->mKind.mCreateFunc();
+    process = gKindRecordsByNumber[kindNumber]->mKind.mCreateFunc();
     if (process == NULL) {
         gCreatingObjectStep = 0;
         gCreatingObjectId = 0xffff;

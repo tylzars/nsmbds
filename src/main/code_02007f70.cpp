@@ -73,7 +73,7 @@ void SetFileLoadLevelToStreamed(void) {
 }
 
 void *LoadOpenFileByLevel(FSFile *a, s32 b) {
-    return data_0203a390[gFileLoadLevel](a, b);
+    return gOpenFileLoadFuncs[gFileLoadLevel](a, b);
 }
 
 s32 ReadFileToBuffer(u32 fileId, void *buffer) {

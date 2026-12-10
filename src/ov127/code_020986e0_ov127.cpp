@@ -42,7 +42,7 @@ static inline void func_ov127_020992bc_inline(void *d, u16 v, u32 n) {
 Scene::Scene() {
     gActiveScene = this;
     mUnk_7c = 0;
-    KindTableRecord *p = data_0208fb98[mKindNumber];
+    KindTableRecord *p = gKindRecordsByNumber[mKindNumber];
     mMusicId = p->mMusicId;
     mMusicKind = p->mMusicKind;
 }

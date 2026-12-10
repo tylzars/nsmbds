@@ -21,7 +21,7 @@
 
 inline Vector::Vector() {}
 
-Unk021759a0Fn data_ov067_021768a4 = &BigPukupuku::func_ov067_02176150;
+Unk021759a0Fn data_ov067_021768a4 = &BigPukupuku::AdvanceVelocityYFromTablesAndMove;
 
 Unk021759a0Fn data_ov067_021768ac = &BigPukupuku::func_ov067_02175cfc;
 
@@ -136,7 +136,7 @@ void BigPukupuku::ReactToProjectile() {
     StartDefeatedFlight(data_ov067_021766c8[mFacing], 0x1800, -0x100, 0);
 }
 
-BOOL BigPukupuku::func_ov067_02176150() {
+BOOL BigPukupuku::AdvanceVelocityYFromTablesAndMove() {
     s8 step = mCurrentFuncStep;
     if (step == 0) {
         mCurrentFuncStep = step + 1;
@@ -214,7 +214,7 @@ BOOL BigPukupuku::func_ov067_02175cfc() {
                 mUnk_4ce = 1;
                 mModel.StartAnimation(0, 0, 0x2000, 0);
             }
-            func_ov067_02176150();
+            AdvanceVelocityYFromTablesAndMove();
             ClampHeightToLimit();
         } else {
             Vector *nearestPosPtr = &nearestSlotObject->mPos;

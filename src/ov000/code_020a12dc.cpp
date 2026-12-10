@@ -955,7 +955,7 @@ void RunCallbacksAndSavePaletteState(void) {
             if (*entryIdPtr == 0x181) {
                 break;
             }
-            loadEntry = data_0208fb98[*entryIdPtr];
+            loadEntry = gKindRecordsByNumber[*entryIdPtr];
             if (loadEntry->mLoadFunc != NULL) {
                 loadEntry->mLoadFunc();
             }

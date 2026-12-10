@@ -164,7 +164,7 @@ BOOL Kuruma4::IsAnyLineSideOnTileBit() {
     return FALSE;
 }
 
-void Kuruma4::func_ov096_02186690() {
+void Kuruma4::AddCrossingRipplesForLines() {
     Kuruma4Line *entry = mLines;
     Kuruma4Line *entriesEnd = mLines + 4;
     do {
@@ -353,7 +353,7 @@ BOOL Kuruma4::AdvanceShownState(s32 a) {
                     mTileFollower.SetPos(&restorePos);
                 }
             }
-            func_ov096_02186690();
+            AddCrossingRipplesForLines();
             SetPrevPositions();
         }
     }

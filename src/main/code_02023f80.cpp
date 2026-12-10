@@ -180,7 +180,7 @@ s32 AdvanceSoundAndHideScreensOnPressed(void) {
         if (data_02087650[data_02087634].mPressedBits & 1) {
             reg_GX_DISPCNT &= ~0x1f00;
             reg_GXS_DB_DISPCNT &= ~0x1f00;
-            func_0200514c(0x00020100);
+            UpdateSleepWhileStateThenForward(0x00020100);
         }
     }
     return 0;
@@ -203,9 +203,9 @@ void SetupTextScreenByMultiBootRole(void) {
         StartSound(NCS_SE_BTL_CONNECT_ERROR);
         StopSeqsAndClearCountsExceptOne();
         StopMusic(0);
-        data_02039824 = AdvanceSoundAndHideScreensOnPressed;
+        gAfterIrqWaitHook = AdvanceSoundAndHideScreensOnPressed;
     }
-    func_02005198();
+    ClearSleepStateDelayedUpdateLoop();
 }
 
 void ShowTextScreenAndRestoreLcd(u32 a, u32 subBg1ScrollY, BOOL useFullSetup) {

@@ -75,8 +75,8 @@ public:
     /* 2b2 */ u8 pad_2b2[0x2];
 };
 
-extern void (ScriptedCursor::*data_ov008_020ee79c[])();
-extern void (ScriptedCursor::*data_ov008_020ee7bc[])();
+extern void (ScriptedCursor::*gScriptedCursorEnterFuncs[])();
+extern void (ScriptedCursor::*gScriptedCursorStateFuncs[])();
 
 class RoamingModel {
 public:
@@ -101,7 +101,7 @@ public:
     virtual s32 AdvanceOnExecute();
     virtual s32 DrawObject();
     void NopStateHandler();
-    void func_ov008_020ccd78();
+    void NopEnterHandler();
     void SetState(s32 a);
     void AdvanceState();
 
@@ -359,8 +359,8 @@ typedef struct WorldMapPathPosition {
 extern WorldMapPathPosition *gCurrentDragonPositions;
 
 typedef struct WorldMapNodeExit {
-    BOOL func_ov008_020db0f8();
-    BOOL func_ov008_020db164();
+    BOOL IsExitAndPathBitsMatching();
+    BOOL IsDestinationNodeBitsMatching();
     /* 00 */ u8 mDestinationNodeIndex;
     /* 01 */ u8 mPathIndex;
     /* 02 */ u16 mExitBits;

@@ -596,7 +596,7 @@ const u32 gSubBg1MapFileIds[9] = {0x73e, 0x740, 0x742, 0x744, 0x746, 0x748, 0x74
 const NodeEntrySet *gNodeEntrySets[9] = {&gNodeEntrySetWorld0, &gNodeEntrySetWorld1, &gNodeEntrySetWorld2,
                                          &gNodeEntrySetWorld3, &gNodeEntrySetWorld4, &gNodeEntrySetWorld5,
                                          &gNodeEntrySetWorld6, &gNodeEntrySetWorld7, &gNodeEntrySetWorld8};
-s32 data_ov008_020ee7e0[2];
+s32 gSecondAnimationIndices[2];
 const u16 data_ov008_020e3c04[22][2] = {{0xb3, 0},  {0xb4, 0},  {0xb5, 0},  {0xb6, 0},     {0xb7, 0}, {0xb8, 0},
                                         {0xb9, 0},  {0xba, 0},  {0xd3, 0},  {0xd4, 0},     {0xd5, 0}, {0xd6, 0},
                                         {0xd7, 0},  {0xd8, 0},  {0xd9, 0},  {0xda, 0},     {0xf3, 0}, {0xfa, 0},
@@ -710,7 +710,7 @@ const NodeEntrySet gNodeEntrySetWorld5 = {gNodeEntriesWorld5, 5};
 const NodeTileEntry data_ov008_020e2f14 = {0x80000, data_ov008_020e330c, 6};
 const u16 data_ov008_020e343c[8][2] = {{0xa4, 0}, {0xa5, 0}, {0xc4, 0},  {0xc5, 0},
                                        {0xe4, 0}, {0xe5, 0}, {0x104, 0}, {0x105, 0}};
-s32 data_ov008_020ee7e8[2][2];
+s32 gBodyAnimationIndices[2][2];
 
 const u16 data_ov008_020e345c[8][2] = {{0x114, 0}, {0x134, 0}, {0x154, 0}, {0x155, 0},
                                        {0x156, 0}, {0x174, 0}, {0x175, 0}, {0x176, 0}};

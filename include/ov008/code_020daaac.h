@@ -25,8 +25,8 @@ typedef struct Unk020e98d8 {
 extern const u16 gTexturePaletteOffsetByKind[2];
 extern ProcessKindRecord gScriptedCursorRecord;
 extern Unk020e98d8 gCursorFilePairs[2];
-extern s32 data_ov008_020ee7e0[2];
-extern s32 data_ov008_020ee7e8[2][2];
+extern s32 gSecondAnimationIndices[2];
+extern s32 gBodyAnimationIndices[2][2];
 
 void PickRandomRoamingExit(u8 *exitIndices, s32 roamingIndex, u8 *exitTable, u8 *recordedExitNodes, s32 *roamingNodes,
                            s32 avoidOtherRoaming);

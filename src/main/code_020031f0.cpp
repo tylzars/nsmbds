@@ -41,7 +41,7 @@ void LoadOverlaysArchivesAndSoundGroup(s32 param_0) {
 }
 
 void func_020037b4(s32 p) {
-    func_02004d90(0);
+    InitSoundLoadOverlayFilesAndHooks(0);
     LoadOverlaysArchivesAndSoundGroup(0);
     data_0208ae58 = 1;
 }

@@ -138,19 +138,19 @@ s32 WorldSelectCamera::AdvanceOnExecute() {
     return 1;
 }
 
-void WorldSelectCamera::func_ov008_020ccd78() {}
+void WorldSelectCamera::NopEnterHandler() {}
 
 void WorldSelectCamera::NopStateHandler() {}
 
 void WorldSelectCamera::SetState(s32 a) {
     mState = a;
-    mStateFunc = data_ov008_020ee344[a];
+    mStateFunc = gWorldSelectCameraStateFuncs[a];
     mEnterPending = 1;
 }
 
 void WorldSelectCamera::AdvanceState() {
     if (mEnterPending != 0) {
-        (this->*data_ov008_020ee34c[mState])();
+        (this->*gWorldSelectCameraEnterFuncs[mState])();
         mEnterPending = 0;
     }
     (this->*mStateFunc)();
@@ -162,9 +162,9 @@ static inline void (WorldSelectCamera::*data_ov008_020e58e0_inline())() {
     return &WorldSelectCamera::NopStateHandler;
 }
 static inline void (WorldSelectCamera::*data_ov008_020e58d8_inline())() {
-    return &WorldSelectCamera::func_ov008_020ccd78;
+    return &WorldSelectCamera::NopEnterHandler;
 }
 ProcessKind gWorldSelectCameraRecord = {CreateWorldSelectCamera, 0x13e, 1};
 
-void (WorldSelectCamera::*data_ov008_020ee34c[])() = {data_ov008_020e58d8_inline()};
-void (WorldSelectCamera::*data_ov008_020ee344[])() = {data_ov008_020e58e0_inline()};
+void (WorldSelectCamera::*gWorldSelectCameraEnterFuncs[])() = {data_ov008_020e58d8_inline()};
+void (WorldSelectCamera::*gWorldSelectCameraStateFuncs[])() = {data_ov008_020e58e0_inline()};

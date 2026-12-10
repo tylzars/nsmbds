@@ -101,7 +101,7 @@ s32 StartupScreen::TryInitOnCreate() {
         ResetHeapAndLoadSeqAndGroupZero(-1);
         StartSoundId(SE_SYS_NINTENDO_LOGO, 0);
     }
-    gStartupThreadDone = StartThreadOrRunDirectly((void (*)(u32)) func_02004d90, 0, 0xf, 0, 0x1000);
+    gStartupThreadDone = StartThreadOrRunDirectly((void (*)(u32)) InitSoundLoadOverlayFilesAndHooks, 0, 0xf, 0, 0x1000);
     if (func_0200563c() == 0) {
         gScreenTransitionHolder.mScreenTransition.mLevel[0] = 0x1000;
         gScreenTransitionHolder.mScreenTransition.mLevel[1] = 0x1000;

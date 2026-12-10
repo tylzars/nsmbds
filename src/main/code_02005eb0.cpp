@@ -203,7 +203,7 @@ void func_02006690(void) {
 
 void SetIrqsPerFrame(s32 irqsPerFrame) {
     gIrqsPerFrame = irqsPerFrame;
-    data_02039810 = irqsPerFrame;
+    gSleepIrqsPerFrame = irqsPerFrame;
 }
 
 void CopyGameStateToSaved(void) {

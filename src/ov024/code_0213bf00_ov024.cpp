@@ -494,7 +494,7 @@ BOOL Karon::AdvanceHeadReattach() {
     return TRUE;
 }
 
-BOOL Karon::func_ov024_0213c664() {
+BOOL Karon::IsHeadOutsideViewsWithoutContact() {
     if (gCourseSetupFlags & 2) {
         return FALSE;
     }
@@ -632,7 +632,7 @@ BOOL Karon::AdvanceNormalState() {
     if (func_ov024_0213c1c4_inline(funcEntry, &gKaronDefaultFuncEntry) ||
         func_ov024_0213c1c4_inline(funcEntry, &gKaronFlipFacingFuncEntry)) {
         RequestEndIfOutOfBounds(0);
-    } else if (func_ov024_0213c664() != 0) {
+    } else if (IsHeadOutsideViewsWithoutContact() != 0) {
         RequestEndIfOutOfBounds(0);
     }
     return TRUE;

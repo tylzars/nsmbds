@@ -76,8 +76,8 @@ void RunMessageScreenWithLcdAndSound(void) {
     EnableLcdPowerAndRestoreBacklight();
     StartSoundId(SE_SYS_WARNING, NULL);
     RunFirstTwoMessageFrames();
-    data_02039824 = UpdateMessageScreen;
-    func_02005198();
+    gAfterIrqWaitHook = UpdateMessageScreen;
+    ClearSleepStateDelayedUpdateLoop();
 }
 
 void RunMessageScreen(void) {
@@ -86,8 +86,8 @@ void RunMessageScreen(void) {
     gMessageScreenPanel = &panel;
     SetupMessageScreen();
     RunFirstTwoMessageFrames();
-    data_02039824 = UpdateMessageScreen;
-    func_02005198();
+    gAfterIrqWaitHook = UpdateMessageScreen;
+    ClearSleepStateDelayedUpdateLoop();
 }
 
 static inline BOOL func_02017274_inline(void) {
@@ -147,7 +147,7 @@ s32 UpdateMessageScreen(void) {
     gMessageScreenPanel->Draw();
     if (!func_02017274_inline()) {
         if (data_02087650[data_02087634].mDownBits & 1) {
-            func_0200514c(0x10100);
+            UpdateSleepWhileStateThenForward(0x10100);
         }
     }
     data_0208b668++;

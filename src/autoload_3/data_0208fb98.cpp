@@ -28,4 +28,4 @@ s32 data_0208fba4;
 s32 data_0208fba0;
 s32 data_0208fb9c;
 s16 data_0208fc00[4];
-KindTableRecord **data_0208fb98;
+KindTableRecord **gKindRecordsByNumber;

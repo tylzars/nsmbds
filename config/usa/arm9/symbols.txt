@@ -123,11 +123,11 @@ _Z19DisableEachVramBankv kind:function(arm,size=0x44) addr:0x02004be0
 _Z13func_02004c24v kind:function(arm,size=0xc) addr:0x02004c24
 _Z30TryFreeThreadStackIfTerminatedv kind:function(arm,size=0x88) addr:0x02004c30
 _Z24StartThreadOrRunDirectlyPFvjEjjPvj kind:function(arm,size=0xd8) addr:0x02004cb8
-_Z13func_02004d90i kind:function(arm,size=0x6c) addr:0x02004d90
+_Z33InitSoundLoadOverlayFilesAndHooksi kind:function(arm,size=0x6c) addr:0x02004d90
 _Z28InitFileIdRangeInsideOverlayj kind:function(arm,size=0x24) addr:0x02004dfc
-_Z13func_02004e20v kind:function(arm,size=0x3c) addr:0x02004e20
+_Z29InitOsCardCallbackAndMainHeapv kind:function(arm,size=0x3c) addr:0x02004e20
 _Z13func_02004e5cv kind:function(arm,size=0x1c) addr:0x02004e5c
-_Z13func_02004e78v kind:function(arm,size=0x30) addr:0x02004e78
+_Z33InitTickAlarmThreadThenSetHandlerv kind:function(arm,size=0x30) addr:0x02004e78
 _Z8MainLoopv kind:function(arm,size=0x94) addr:0x02004ea8
 _Z13func_02004f3cv kind:function(arm,size=0x15c) addr:0x02004f3c
 _Z10StopAllDmav kind:function(arm,size=0x24) addr:0x02005098
@@ -135,10 +135,10 @@ _Z14NopAfterOsInitv kind:function(arm,size=0x4) addr:0x020050bc
 _Z25UpdateSoundRequestWrapperv kind:function(arm,size=0x18) addr:0x020050c0
 _Z31StartSleepOutSoundGetFrameCountv kind:function(arm,size=0x14) addr:0x020050d8
 _Z30StartSleepInSoundGetFrameCountv kind:function(arm,size=0x14) addr:0x020050ec
-_Z13func_02005100jj kind:function(arm,size=0x3c) addr:0x02005100
+_Z35StartSoundGetFrameCountUnlessState9jj kind:function(arm,size=0x3c) addr:0x02005100
 _Z15IsRecentlySleptv kind:function(arm,size=0x10) addr:0x0200513c
-_Z13func_0200514cj kind:function(arm,size=0x4c) addr:0x0200514c
-_Z13func_02005198v kind:function(arm,size=0x54) addr:0x02005198
+_Z32UpdateSleepWhileStateThenForwardj kind:function(arm,size=0x4c) addr:0x0200514c
+_Z32ClearSleepStateDelayedUpdateLoopv kind:function(arm,size=0x54) addr:0x02005198
 _Z33EnableLcdPowerAndRestoreBacklightv kind:function(arm,size=0x44) addr:0x020051ec
 _Z11UpdateSleepv kind:function(arm,size=0x28c) addr:0x02005230
 _Z20StopDmaByStartTimingv kind:function(arm,size=0x54) addr:0x020054bc
@@ -1420,7 +1420,7 @@ __sinit_code_02046080.cpp kind:function(arm,size=0x48) addr:0x02026100 local
 __sinit_code_02026148.cpp kind:function(arm,size=0x4) addr:0x02026148 local
 __sinit_code_0204d428.cpp kind:function(arm,size=0xf8) addr:0x0202614c local
 __sinit_code_02026244.cpp kind:function(arm,size=0x4) addr:0x02026244 local
-data_02026248 kind:data(word[4]) addr:0x02026248
+gIdentityAffineMatrix kind:data(word[4]) addr:0x02026248
 data_02026258 kind:data(byte[55]) addr:0x02026258
 gDefaultToonTable kind:data(word[16]) addr:0x02026290
 data_020262d0 kind:data(any) addr:0x020262d0
@@ -1452,8 +1452,8 @@ gFirstResourceFileIds kind:data(any) addr:0x02026c74
 gSecondResourceRows kind:data(word[18]) addr:0x02026c80
 data_02026cc8 kind:data(any) addr:0x02026cc8
 data_02026cd4 kind:data(word[3]) addr:0x02026cd4
-data_02026ce0 kind:data(any) addr:0x02026ce0
-data_0203267c kind:data(any) addr:0x0203267c
+gMenuCommonArchiveMemory kind:data(any) addr:0x02026ce0
+gMessageCommonArchiveMemory kind:data(any) addr:0x0203267c
 data_02037450 kind:data(any) addr:0x02037450
 __sinit__ kind:data(word) addr:0x02039170
 .p__sinit_code_02025a7c.cpp kind:data(word) addr:0x02039174 local
@@ -1510,12 +1510,12 @@ gSecondMarkerFrames kind:data(any) addr:0x02039774
 gSubScreenEntryLists kind:data(any) addr:0x0203978c
 gTargetFrames kind:data(word[24]) addr:0x020397a8
 data_02039808 kind:data(word[2]) addr:0x02039808
-data_02039810 kind:data(byte[1]) addr:0x02039810
+gSleepIrqsPerFrame kind:data(byte[1]) addr:0x02039810
 gSleepStartHook kind:data(any) addr:0x02039814
 gSleepEndHook kind:data(any) addr:0x02039818
 gSleepInHook kind:data(any) addr:0x0203981c
 gSleepOutHook kind:data(any) addr:0x02039820
-data_02039824 kind:data(any) addr:0x02039824
+gAfterIrqWaitHook kind:data(any) addr:0x02039824
 data_02039828 kind:data(any) addr:0x02039828
 gMainFunctions kind:data(any) addr:0x02039830
 data_02039838 kind:data(word[24]) addr:0x02039838
@@ -1552,7 +1552,7 @@ gDatFieldArchiveName kind:data(any) addr:0x0203a2e0
 gJumpArchiveName kind:data(any) addr:0x0203a2e4
 gVsPachinkoArchiveName kind:data(any) addr:0x0203a2e8
 gARC0ArchiveName kind:data(any) addr:0x0203a2ec
-data_0203a2f0 kind:data(any) addr:0x0203a2f0
+gDatEnemyArchiveName kind:data(any) addr:0x0203a2f0
 gVsSnowballArchiveName kind:data(any) addr:0x0203a2f4
 gArchiveEndName kind:data(any) addr:0x0203a2f8
 gVsBalloonFightArchiveName kind:data(any) addr:0x0203a2fc
@@ -1569,10 +1569,10 @@ gWreckingCrewArchiveName kind:data(any) addr:0x0203a324
 gDat2DArchiveName kind:data(any) addr:0x0203a328
 gVsFlowerArchiveName kind:data(any) addr:0x0203a32c
 gVsAmidaArchiveName kind:data(any) addr:0x0203a330
-data_0203a334 kind:data(any) addr:0x0203a334
+gLuigiModelMgArchiveName kind:data(any) addr:0x0203a334
 gTranpuArchiveName kind:data(any) addr:0x0203a338
 gSnowballArchiveName kind:data(any) addr:0x0203a33c
-data_0203a340 kind:data(any) addr:0x0203a340
+gFlowerYoshiArchiveName kind:data(any) addr:0x0203a340
 gDatBasementArchiveName kind:data(any) addr:0x0203a344
 gDatInitArchiveName kind:data(any) addr:0x0203a348
 gVsWreckingCrewArchiveName kind:data(any) addr:0x0203a34c
@@ -1583,16 +1583,16 @@ gMenuTitleArchiveName kind:data(any) addr:0x0203a35c
 gDatPipeArchiveName kind:data(any) addr:0x0203a360
 gDatIceArchiveName kind:data(any) addr:0x0203a364
 gPachinkoArchiveName kind:data(any) addr:0x0203a368
-data_0203a36c kind:data(any) addr:0x0203a36c
-data_0203a370 kind:data(any) addr:0x0203a370
+gMarioModelMgArchiveName kind:data(any) addr:0x0203a36c
+gVsTeresaArchiveName kind:data(any) addr:0x0203a370
 gMgEntryArchiveName kind:data(any) addr:0x0203a374
 gDatFortArchiveName kind:data(any) addr:0x0203a378
-data_0203a37c kind:data(any) addr:0x0203a37c
+gMgTeresaArchiveName kind:data(any) addr:0x0203a37c
 gMgMenuCommonArchiveName kind:data(any) addr:0x0203a380
 gVsTamaireArchiveName kind:data(any) addr:0x0203a384
-data_0203a388 kind:data(any) addr:0x0203a388
+gMgLuigiArchiveName kind:data(any) addr:0x0203a388
 gVsEscapeArchiveName kind:data(any) addr:0x0203a38c
-data_0203a390 kind:data(any) addr:0x0203a390
+gOpenFileLoadFuncs kind:data(any) addr:0x0203a390
 gARC0NarcPath kind:data(byte[10]) addr:0x0203a398
 gCardNarcPath kind:data(byte[10]) addr:0x0203a3a4
 gJumpNarcPath kind:data(byte[10]) addr:0x0203a3b0
@@ -1605,7 +1605,7 @@ gPHeyhoNarcPath kind:data(byte[13]) addr:0x0203a3fc
 gSnowwarNarcPath kind:data(byte[13]) addr:0x0203a40c
 gVsAmidaNarcPath kind:data(byte[14]) addr:0x0203a41c
 gMgEntryNarcPath kind:data(byte[14]) addr:0x0203a42c
-data_0203a43c kind:data(byte[14]) addr:0x0203a43c
+gMgLuigiNarcPath kind:data(byte[14]) addr:0x0203a43c
 gDatFortNarcPath kind:data(byte[14]) addr:0x0203a44c
 gDatInitNarcPath kind:data(byte[14]) addr:0x0203a45c
 gDatPipeNarcPath kind:data(byte[14]) addr:0x0203a46c
@@ -1615,12 +1615,12 @@ gSnowballNarcPath kind:data(byte[14]) addr:0x0203a49c
 gMgCommonNarcPath kind:data(byte[15]) addr:0x0203a4ac
 gMgFlowerNarcPath kind:data(byte[15]) addr:0x0203a4bc
 gVsEscapeNarcPath kind:data(byte[15]) addr:0x0203a4cc
-data_0203a4dc kind:data(byte[15]) addr:0x0203a4dc
+gMgTeresaNarcPath kind:data(byte[15]) addr:0x0203a4dc
 gVsFlowerNarcPath kind:data(byte[15]) addr:0x0203a4ec
 gDatFieldNarcPath kind:data(byte[15]) addr:0x0203a4fc
 gVsMoguraNarcPath kind:data(byte[15]) addr:0x0203a50c
-data_0203a51c kind:data(byte[15]) addr:0x0203a51c
-data_0203a52c kind:data(byte[15]) addr:0x0203a52c
+gDatEnemyNarcPath kind:data(byte[15]) addr:0x0203a51c
+gVsTeresaNarcPath kind:data(byte[15]) addr:0x0203a52c
 gVsStepOnNarcPath kind:data(any) addr:0x0203a53c
 gVsTamaireNarcPath kind:data(any) addr:0x0203a54c
 gMenuTitleNarcPath kind:data(any) addr:0x0203a55c
@@ -1632,11 +1632,11 @@ gVsPachinkoNarcPath kind:data(byte[17]) addr:0x0203a5b4
 gVsSnowballNarcPath kind:data(byte[17]) addr:0x0203a5c8
 gDatBasementNarcPath kind:data(byte[18]) addr:0x0203a5dc
 gPazzlePanelNarcPath kind:data(byte[18]) addr:0x0203a5f0
-data_0203a604 kind:data(byte[18]) addr:0x0203a604
+gFlowerYoshiNarcPath kind:data(byte[18]) addr:0x0203a604
 gWreckingCrewNarcPath kind:data(byte[19]) addr:0x0203a618
 gMgTrampolineNarcPath kind:data(byte[19]) addr:0x0203a62c
-data_0203a640 kind:data(any) addr:0x0203a640
-data_0203a654 kind:data(any) addr:0x0203a654
+gLuigiModelMgNarcPath kind:data(any) addr:0x0203a640
+gMarioModelMgNarcPath kind:data(any) addr:0x0203a654
 gMgMenuCommonNarcPath kind:data(any) addr:0x0203a668
 gMessageCommonNarcPath kind:data(any) addr:0x0203a67c
 gVsBalloonFightNarcPath kind:data(byte[22]) addr:0x0203a690

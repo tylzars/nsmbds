@@ -28,10 +28,9 @@ struct LoadedOverlay {
 };
 
 extern ArchiveSlot gArchiveSlots[];
-extern u8 data_02026ce0[];
-extern u8 data_0203267c[];
+extern u8 gMenuCommonArchiveMemory[];
+extern u8 gMessageCommonArchiveMemory[];
 extern s8 gLookupLoadedArchiveSlot;
-
 
 extern "C" {
 void DC_StoreAll(void);

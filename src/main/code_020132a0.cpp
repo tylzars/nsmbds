@@ -194,7 +194,7 @@ void SetupScreenTransitionAndFirstKind(void) {
     } else if (func_0200563c() == 0) {
         data_0203bd30 = 0;
     } else {
-        func_02004d90(0);
+        InitSoundLoadOverlayFilesAndHooks(0);
         InitTextRendering();
         gScreenTransitionHolder.mScreenTransition.mLevel[0] = SCREEN_TRANSITION_LEVEL_FADE_OUT_END;
         gScreenTransitionHolder.mScreenTransition.mLevel[1] = SCREEN_TRANSITION_LEVEL_FADE_OUT_END;
@@ -233,7 +233,7 @@ u32 CreateMainLoopRequestedObject(void) {
         data_02088f30 = 1;
     }
     if (a == 0x146) {
-        func_0200514c(0x10101);
+        UpdateSleepWhileStateThenForward(0x10101);
     }
     r = (s32) CreateObjectOrNullIfEndRequested(data_0203bd30, gRequestedKindParam, 1);
     if (r == 0) {

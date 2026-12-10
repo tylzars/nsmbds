@@ -23,17 +23,17 @@ char gVsWreckingCrewArchiveName[] = "m22";
 char gVsBalloonFightArchiveName[] = "m18";
 char gVsFlowerArchiveName[] = "m1A";
 char gMgEntryArchiveName[] = "m0A";
-char data_0203a36c[] = "m08";
+char gMarioModelMgArchiveName[] = "m08";
 char gDatInitArchiveName[] = "a05";
 char gVsEscapeArchiveName[] = "m19";
 char gSnowballArchiveName[] = "m14";
 char gMenuTitleArchiveName[] = "a09";
 char gVsMoguraArchiveName[] = "m1B";
 char gTranpuArchiveName[] = "m16";
-char data_0203a388[] = "m0C";
+char gMgLuigiArchiveName[] = "m0C";
 char gHanasagaseArchiveName[] = "m05";
 char gPachinkoArchiveName[] = "m12";
-char data_0203a37c[] = "m0E";
+char gMgTeresaArchiveName[] = "m0E";
 char gDatFortArchiveName[] = "a03";
 char gARC0ArchiveName[] = "m00";
 char gVsRiversiArchiveName[] = "m1D";
@@ -41,7 +41,7 @@ char gVsAmidaArchiveName[] = "m17";
 char gArchiveEndName[] = "mff";
 char gWreckingCrewArchiveName[] = "m23";
 char gDatFieldArchiveName[] = "a02";
-char data_0203a340[] = "m04";
+char gFlowerYoshiArchiveName[] = "m04";
 char gMgTrampolineArchiveName[] = "m0F";
 char gMgvsCommonArchiveName[] = "m10";
 char gDat2DArchiveName[] = "a00";
@@ -52,14 +52,14 @@ char gDatPipeArchiveName[] = "a06";
 char gCasinoArchiveName[] = "m03";
 char gVsPachinkoArchiveName[] = "m1C";
 char gVsStepOnArchiveName[] = "m1F";
-char data_0203a370[] = "m21";
+char gVsTeresaArchiveName[] = "m21";
 char gBomthrowArchiveName[] = "m01";
 char gMgFlowerArchiveName[] = "m0B";
 char gPazzlePanelArchiveName[] = "m13";
 char gMgMenuCommonArchiveName[] = "m0D";
 char gMessageCommonArchiveName[] = "a0A";
-char data_0203a2f0[] = "a07";
-char data_0203a334[] = "m07";
+char gDatEnemyArchiveName[] = "a07";
+char gLuigiModelMgArchiveName[] = "m07";
 char gDatBasementArchiveName[] = "a01";
 char gVsSnowballArchiveName[] = "m1E";
 char gSnowwarArchiveName[] = "m15";
@@ -77,7 +77,7 @@ char gPHeyhoNarcPath[] = "p_heyho.narc";
 char gSnowwarNarcPath[] = "snowwar.narc";
 char gVsAmidaNarcPath[] = "vs_amida.narc";
 char gMgEntryNarcPath[] = "mg_entry.narc";
-char data_0203a43c[] = "mg_luigi.narc";
+char gMgLuigiNarcPath[] = "mg_luigi.narc";
 char gDatFortNarcPath[] = "Dat_Fort.narc";
 char gDatInitNarcPath[] = "Dat_Init.narc";
 char gDatPipeNarcPath[] = "Dat_Pipe.narc";
@@ -87,12 +87,12 @@ char gSnowballNarcPath[] = "snowball.narc";
 char gMgCommonNarcPath[] = "mg_common.narc";
 char gMgFlowerNarcPath[] = "mg_flower.narc";
 char gVsEscapeNarcPath[] = "vs_escape.narc";
-char data_0203a4dc[] = "mg_teresa.narc";
+char gMgTeresaNarcPath[] = "mg_teresa.narc";
 char gVsFlowerNarcPath[] = "vs_flower.narc";
 char gDatFieldNarcPath[] = "Dat_Field.narc";
 char gVsMoguraNarcPath[] = "vs_mogura.narc";
-char data_0203a51c[] = "Dat_enemy.narc";
-char data_0203a52c[] = "vs_teresa.narc";
+char gDatEnemyNarcPath[] = "Dat_enemy.narc";
+char gVsTeresaNarcPath[] = "vs_teresa.narc";
 char gVsStepOnNarcPath[] = "vs_step_on.narc";
 char gVsTamaireNarcPath[] = "vs_tamaire.narc";
 char gMenuTitleNarcPath[] = "menu_title.narc";
@@ -104,16 +104,16 @@ char gMgvsCommonNarcPath[] = "mgvs_common.narc";
 char gMenuCommonNarcPath[] = "menu_common.narc";
 char gDatBasementNarcPath[] = "Dat_Basement.narc";
 char gPazzlePanelNarcPath[] = "pazzle_panel.narc";
-char data_0203a604[] = "flower_yoshi.narc";
+char gFlowerYoshiNarcPath[] = "flower_yoshi.narc";
 char gWreckingCrewNarcPath[] = "wrecking_crew.narc";
 char gMgTrampolineNarcPath[] = "mg_trampoline.narc";
 char gMessageCommonNarcPath[] = "message_common.narc";
-char data_0203a640[] = "luigi_model_mg.narc";
-char data_0203a654[] = "mario_model_mg.narc";
+char gLuigiModelMgNarcPath[] = "luigi_model_mg.narc";
+char gMarioModelMgNarcPath[] = "mario_model_mg.narc";
 char gMgMenuCommonNarcPath[] = "mg_menu_common.narc";
 char gVsWreckingCrewNarcPath[] = "vs_wrecking_crew.narc";
 char gVsBalloonFightNarcPath[] = "vs_balloon_fight.narc";
-void *(*data_0203a390[2])(FSFile *, s32) = {LoadOpenFileStreamed, LoadOpenFileViaTemporaryBuffer};
+void *(*gOpenFileLoadFuncs[2])(FSFile *, s32) = {LoadOpenFileStreamed, LoadOpenFileViaTemporaryBuffer};
 ArchiveSlot gArchiveSlots[48] = {
     {NULL, 0, 0xc000, 0xc01c, gDat2DArchiveName, gDat2DNarcPath, NULL},
     {NULL, 0, 0xc100, 0xc10b, gDatBasementArchiveName, gDatBasementNarcPath, NULL},
@@ -122,25 +122,25 @@ ArchiveSlot gArchiveSlots[48] = {
     {NULL, 0, 0xc400, 0xc40e, gDatIceArchiveName, gDatIceNarcPath, NULL},
     {NULL, 0, 0xc500, 0xc531, gDatInitArchiveName, gDatInitNarcPath, NULL},
     {NULL, 0, 0xc600, 0xc60e, gDatPipeArchiveName, gDatPipeNarcPath, NULL},
-    {NULL, 0, 0xc700, 0xc714, data_0203a2f0, data_0203a51c, NULL},
-    {NULL, 0, 0xc800, 0xc80f, gMenuCommonArchiveName, gMenuCommonNarcPath, data_02026ce0},
+    {NULL, 0, 0xc700, 0xc714, gDatEnemyArchiveName, gDatEnemyNarcPath, NULL},
+    {NULL, 0, 0xc800, 0xc80f, gMenuCommonArchiveName, gMenuCommonNarcPath, gMenuCommonArchiveMemory},
     {NULL, 0, 0xc900, 0xc92c, gMenuTitleArchiveName, gMenuTitleNarcPath, NULL},
-    {NULL, 0, 0xca00, 0xca06, gMessageCommonArchiveName, gMessageCommonNarcPath, data_0203267c},
+    {NULL, 0, 0xca00, 0xca06, gMessageCommonArchiveName, gMessageCommonNarcPath, gMessageCommonArchiveMemory},
     {NULL, 0, 0xcb00, 0xcb01, gARC0ArchiveName, gARC0NarcPath, NULL},
     {NULL, 0, 0xcc00, 0xcc0f, gBomthrowArchiveName, gBomthrowNarcPath, NULL},
     {NULL, 0, 0xcd00, 0xcd15, gCardArchiveName, gCardNarcPath, NULL},
     {NULL, 0, 0xce00, 0xce01, gCasinoArchiveName, gCasinoNarcPath, NULL},
-    {NULL, 0, 0xcf00, 0xcf06, data_0203a340, data_0203a604, NULL},
+    {NULL, 0, 0xcf00, 0xcf06, gFlowerYoshiArchiveName, gFlowerYoshiNarcPath, NULL},
     {NULL, 0, 0xd000, 0xd008, gHanasagaseArchiveName, gHanasagaseNarcPath, NULL},
     {NULL, 0, 0xd100, 0xd106, gJumpArchiveName, gJumpNarcPath, NULL},
-    {NULL, 0, 0xd200, 0xd210, data_0203a334, data_0203a640, NULL},
-    {NULL, 0, 0xd300, 0xd310, data_0203a36c, data_0203a654, NULL},
+    {NULL, 0, 0xd200, 0xd210, gLuigiModelMgArchiveName, gLuigiModelMgNarcPath, NULL},
+    {NULL, 0, 0xd300, 0xd310, gMarioModelMgArchiveName, gMarioModelMgNarcPath, NULL},
     {NULL, 0, 0xd400, 0xd406, gMgCommonArchiveName, gMgCommonNarcPath, NULL},
     {NULL, 0, 0xd500, 0xd504, gMgEntryArchiveName, gMgEntryNarcPath, NULL},
     {NULL, 0, 0xd600, 0xd608, gMgFlowerArchiveName, gMgFlowerNarcPath, NULL},
-    {NULL, 0, 0xd700, 0xd709, data_0203a388, data_0203a43c, NULL},
+    {NULL, 0, 0xd700, 0xd709, gMgLuigiArchiveName, gMgLuigiNarcPath, NULL},
     {NULL, 0, 0xd800, 0xd81c, gMgMenuCommonArchiveName, gMgMenuCommonNarcPath, NULL},
-    {NULL, 0, 0xd900, 0xd90a, data_0203a37c, data_0203a4dc, NULL},
+    {NULL, 0, 0xd900, 0xd90a, gMgTeresaArchiveName, gMgTeresaNarcPath, NULL},
     {NULL, 0, 0xda00, 0xda06, gMgTrampolineArchiveName, gMgTrampolineNarcPath, NULL},
     {NULL, 0, 0xdb00, 0xdb02, gMgvsCommonArchiveName, gMgvsCommonNarcPath, NULL},
     {NULL, 0, 0xdc00, 0xdc02, gPHeyhoArchiveName, gPHeyhoNarcPath, NULL},
@@ -159,7 +159,7 @@ ArchiveSlot gArchiveSlots[48] = {
     {NULL, 0, 0xe900, 0xe906, gVsSnowballArchiveName, gVsSnowballNarcPath, NULL},
     {NULL, 0, 0xea00, 0xea07, gVsStepOnArchiveName, gVsStepOnNarcPath, NULL},
     {NULL, 0, 0xeb00, 0xeb09, gVsTamaireArchiveName, gVsTamaireNarcPath, NULL},
-    {NULL, 0, 0xec00, 0xec02, data_0203a370, data_0203a52c, NULL},
+    {NULL, 0, 0xec00, 0xec02, gVsTeresaArchiveName, gVsTeresaNarcPath, NULL},
     {NULL, 0, 0xed00, 0xed07, gVsWreckingCrewArchiveName, gVsWreckingCrewNarcPath, NULL},
     {NULL, 0, 0xee00, 0xee06, gWreckingCrewArchiveName, gWreckingCrewNarcPath, NULL},
     {NULL, 0, 0xee07, 0xee07, gArchiveEndName, gArchiveEndPath, NULL},
@@ -225,13 +225,13 @@ void InitFileSystem(void) {
 }
 
 BOOL SetFileIdCount(u16 fileCount) {
-    data_02085d00 = fileCount;
+    gFileIdCount = fileCount;
     return TRUE;
 }
 
 void RefreshFileIdOffset(s32 fileIndex, s32 tableId) {
     if (fileIndex == 1) {
-        data_02085d04 = tableId - 1;
+        gFileIdOffset = tableId - 1;
     }
 }
 
@@ -245,7 +245,7 @@ u32 ComputeFileTableId(u32 fileId) {
             fileId &= 0xffff;
         }
     }
-    return (fileId >= 0x8000) ? ((u16) fileId) : ((u16) (data_02085d04 + fileId));
+    return (fileId >= 0x8000) ? ((u16) fileId) : ((u16) (gFileIdOffset + fileId));
 }
 
 u16 GetFileIdByPath(u32 path) {

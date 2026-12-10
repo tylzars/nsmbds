@@ -206,12 +206,12 @@ void LoadNextObjectArchivesAndSoundGroup(s32 a) {
     u16 nextObjectId = gNextObjectId;
     KindTableRecord *nextKindRecord = NULL;
     if (previousObjectId != nextObjectId) {
-        nextKindRecord = data_0208fb98[nextObjectId];
+        nextKindRecord = gKindRecordsByNumber[nextObjectId];
         if (previousObjectId == 0x181) {
             TryLoadArchiveSlotList(nextKindRecord->mArchiveSlotList, 0, 0);
         } else {
             TryReloadArchiveSlotList(nextKindRecord->mArchiveSlotList,
-                                     data_0208fb98[previousObjectId]->mArchiveSlotList, 1, 0);
+                                     gKindRecordsByNumber[previousObjectId]->mArchiveSlotList, 1, 0);
         }
         data_0203d31c = nextObjectId;
     }

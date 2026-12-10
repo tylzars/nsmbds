@@ -6,7 +6,7 @@ Process *CreateWorldMap(void) {
     return new WorldMap();
 }
 
-BOOL WorldMapNodeExit::func_ov008_020db164() {
+BOOL WorldMapNodeExit::IsDestinationNodeBitsMatching() {
     u16 nodeBits = gCurrentNodes[mDestinationNodeIndex].mBits;
     if ((u16) (nodeBits & 8) == 0) {
         return FALSE;
@@ -20,7 +20,7 @@ BOOL WorldMapNodeExit::func_ov008_020db164() {
     return TRUE;
 }
 
-BOOL WorldMapNodeExit::func_ov008_020db0f8() {
+BOOL WorldMapNodeExit::IsExitAndPathBitsMatching() {
     if ((mExitBits & 0x10) != 0) {
         return FALSE;
     }
@@ -155,8 +155,8 @@ void WorldMap::PickRoamingExits() {
                 if (exitRecord->mDestinationNodeIndex == 0xff) {
                     break;
                 }
-                if (exitRecord->func_ov008_020db0f8() != 0) {
-                    if (exitRecord->func_ov008_020db164() != 0) {
+                if (exitRecord->IsExitAndPathBitsMatching() != 0) {
+                    if (exitRecord->IsDestinationNodeBitsMatching() != 0) {
                         exitTable[ComputeExitTableIndex(i, n, 0)] = e;
                         recordedExitNodes[i][n] = exitRecord->mDestinationNodeIndex;
                         n++;
@@ -168,8 +168,8 @@ void WorldMap::PickRoamingExits() {
                             if (destinationExit->mDestinationNodeIndex == 0xff) {
                                 break;
                             }
-                            if (destinationExit->func_ov008_020db0f8() != 0 &&
-                                destinationExit->func_ov008_020db164() != 0 &&
+                            if (destinationExit->IsExitAndPathBitsMatching() != 0 &&
+                                destinationExit->IsDestinationNodeBitsMatching() != 0 &&
                                 destinationExit->mDestinationNodeIndex != roamingNode) {
                                 exitTable[ComputeExitTableIndex(i, n, 0)] = e;
                                 exitTable[ComputeExitTableIndex(i, n, secondPairIndex)] = destinationRecordIndex;

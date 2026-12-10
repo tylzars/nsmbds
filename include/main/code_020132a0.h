@@ -14,7 +14,7 @@ extern u8 gCharacterShapeIndices[];
 
 void InitTextRendering(void);
 void ShutDownConnection(void);
-void func_0200514c(u32 a);
+void UpdateSleepWhileStateThenForward(u32 a);
 
 u32 CreateMainLoopRequestedObject(void);
 void SetupScreenTransitionAndFirstKind(void);

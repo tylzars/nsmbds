@@ -63,7 +63,7 @@ public:
     void NopDraw();
     void AddLinesToList();
     void func_ov096_02186654();
-    void func_ov096_02186690();
+    void AddCrossingRipplesForLines();
     BOOL IsAnyLineSideOnTileBit();
     BOOL TryGetRiderLineAngle(s16 *a);
     void SetPrevPositions();

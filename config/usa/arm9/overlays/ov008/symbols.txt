@@ -19,7 +19,7 @@ _ZN17WorldSelectCameraD0Ev kind:function(arm,size=0x6c) addr:0x020ccc68 weak
 _ZN17WorldSelectCamera12AdvanceStateEv kind:function(arm,size=0x74) addr:0x020cccd4
 _ZN17WorldSelectCamera8SetStateEi kind:function(arm,size=0x2c) addr:0x020ccd48
 _ZN17WorldSelectCamera15NopStateHandlerEv kind:function(arm,size=0x4) addr:0x020ccd74
-_ZN17WorldSelectCamera19func_ov008_020ccd78Ev kind:function(arm,size=0x4) addr:0x020ccd78
+_ZN17WorldSelectCamera15NopEnterHandlerEv kind:function(arm,size=0x4) addr:0x020ccd78
 _ZN17WorldSelectCamera16AdvanceOnExecuteEv kind:function(arm,size=0x1f0) addr:0x020ccd7c
 _ZN17WorldSelectCamera10DrawObjectEv kind:function(arm,size=0xd4) addr:0x020ccf6c
 _ZN17WorldSelectCamera15TryInitOnCreateEv kind:function(arm,size=0x280) addr:0x020cd040
@@ -207,8 +207,8 @@ _Z21PickRandomRoamingExitPhiS_S_Pii kind:function(arm,size=0xfc) addr:0x020daf34
 _Z16WriteRoamingExitPhiiS_S_Pii kind:function(arm,size=0x88) addr:0x020db030
 _Z21ComputeExitTableIndexiii kind:function(arm,size=0x10) addr:0x020db0b8
 _Z20IsNodeOfOtherRoamingiiPi kind:function(arm,size=0x30) addr:0x020db0c8
-_ZN16WorldMapNodeExit19func_ov008_020db0f8Ev kind:function(arm,size=0x6c) addr:0x020db0f8
-_ZN16WorldMapNodeExit19func_ov008_020db164Ev kind:function(arm,size=0x74) addr:0x020db164
+_ZN16WorldMapNodeExit25IsExitAndPathBitsMatchingEv kind:function(arm,size=0x6c) addr:0x020db0f8
+_ZN16WorldMapNodeExit29IsDestinationNodeBitsMatchingEv kind:function(arm,size=0x74) addr:0x020db164
 _Z14CreateWorldMapv kind:function(arm,size=0x2c) addr:0x020db1d8
 _ZN14ScriptedCursorD1Ev kind:function(arm,size=0x40) addr:0x020db204 weak
 _ZN14ScriptedCursorD0Ev kind:function(arm,size=0x48) addr:0x020db244 weak
@@ -1256,8 +1256,8 @@ _ZTV15StaffrollAndEnd kind:data(word[22]) addr:0x020ee2d4
 data_ov008_020ee2dc kind:data(word[20]) addr:0x020ee2dc
 data_ov008_020ee32c kind:data(any) addr:0x020ee32c
 data_ov008_020ee340 kind:bss(size=0x4) addr:0x020ee340
-data_ov008_020ee344 kind:bss addr:0x020ee344
-data_ov008_020ee34c kind:bss(size=0x8) addr:0x020ee34c
+gWorldSelectCameraStateFuncs kind:bss addr:0x020ee344
+gWorldSelectCameraEnterFuncs kind:bss(size=0x8) addr:0x020ee34c
 data_ov008_020ee354 kind:bss addr:0x020ee354
 data_ov008_020ee364 kind:bss(size=0x10) addr:0x020ee364
 gMenuSubState kind:bss(size=0x1) addr:0x020ee374
@@ -1327,11 +1327,11 @@ gWorldMapCameraStateAdvanceFuncs kind:bss(size=0x10) addr:0x020ee614
 gFixedObjectPositions kind:bss addr:0x020ee63c
 gWorldMapStateEnterFuncs kind:bss addr:0x020ee65c
 gWorldMapStateAdvanceFuncs kind:bss(size=0xa0) addr:0x020ee6fc
-data_ov008_020ee79c kind:bss addr:0x020ee79c
-data_ov008_020ee7bc kind:bss(size=0x20) addr:0x020ee7bc
+gScriptedCursorEnterFuncs kind:bss addr:0x020ee79c
+gScriptedCursorStateFuncs kind:bss(size=0x20) addr:0x020ee7bc
 gTexPlttBase kind:bss(size=0x2) addr:0x020ee7dc
-data_ov008_020ee7e0 kind:bss addr:0x020ee7e0
-data_ov008_020ee7e8 kind:bss addr:0x020ee7e8
+gSecondAnimationIndices kind:bss addr:0x020ee7e0
+gBodyAnimationIndices kind:bss addr:0x020ee7e8
 gPlayerStateEntries kind:bss addr:0x020ee7f8
 gCursorStateEntries kind:bss addr:0x020ee818
 gBlinkStateEntries kind:bss(size=0x40) addr:0x020ee848

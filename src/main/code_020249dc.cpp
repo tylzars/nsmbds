@@ -207,7 +207,7 @@ BOOL CreateRequestedObjectIfPending(void) {
         return 0;
     }
     if (a == 0) {
-        func_0200514c(0x20100);
+        UpdateSleepWhileStateThenForward(0x20100);
     }
     Process *b = CreateObjectOrNullIfEndRequested(gRequestedObjectId, gRequestedObjectArgument, 1);
     if (b != 0) {

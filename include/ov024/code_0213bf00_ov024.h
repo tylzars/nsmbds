@@ -38,7 +38,7 @@ public:
     virtual void RefreshNodePositionsAfterDraw();
     void SetRenderObjectCallback(NNSG3dSbcCallBackFunc a);
     void SetRenderObjectUser(void *a);
-    BOOL func_ov024_0213c664();
+    BOOL IsHeadOutsideViewsWithoutContact();
     BOOL AdvanceHeadReattach();
     BOOL AdvanceHoldDetached();
     BOOL AdvanceDetachAnimation();

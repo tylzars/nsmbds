@@ -35,7 +35,7 @@
 #include "code_01ffa438.h"
 #include "autoload_3/data_02094384.h"
 
-const s32 data_02026248[4] = {0x1000, 0x0, 0x0, 0x1000};
+const s32 gIdentityAffineMatrix[4] = {0x1000, 0x0, 0x0, 0x1000};
 
 u8 data_02039808[8] = {'M', 'a', 'r', 'i', 'o', '2', 'd', '\0'};
 
@@ -50,30 +50,30 @@ void EnableLcdPowerAndRestoreBacklight(void) {
     gSleepState = 7;
 }
 
-void func_02005198(void) {
+void ClearSleepStateDelayedUpdateLoop(void) {
     s32 a;
     a = 180;
     if (gSleepState == 7) {
         gSleepState = 0;
     }
     while (1) {
-        s32 b = data_02039810;
+        s32 b = gSleepIrqsPerFrame;
         if (a > 0) {
             a -= b;
         } else {
             UpdateSleep();
         }
         SuspendUntilIrqCountThenCallback();
-        data_02039824();
+        gAfterIrqWaitHook();
     }
 }
 
-void func_0200514c(u32 a) {
+void UpdateSleepWhileStateThenForward(u32 a) {
     if (gSleepState != 0) {
         do {
             UpdateSleep();
             SuspendUntilIrqCountThenCallback();
-            data_02039824();
+            gAfterIrqWaitHook();
         } while (gSleepState != 0);
     }
     func_020666a8(a);
@@ -87,7 +87,7 @@ static inline BOOL func_02005100_inline(u8 v) {
     return v == 9;
 }
 
-s32 func_02005100(u32 a, u32 b) {
+s32 StartSoundGetFrameCountUnlessState9(u32 a, u32 b) {
     if (func_02005100_inline(gConnectionState)) {
         return 0;
     }
@@ -96,11 +96,11 @@ s32 func_02005100(u32 a, u32 b) {
 }
 
 s32 StartSleepInSoundGetFrameCount(void) {
-    return func_02005100(239, 60);
+    return StartSoundGetFrameCountUnlessState9(239, 60);
 }
 
 s32 StartSleepOutSoundGetFrameCount(void) {
-    return func_02005100(240, 120);
+    return StartSoundGetFrameCountUnlessState9(240, 120);
 }
 
 s32 UpdateSoundRequestWrapper(void) {
@@ -158,7 +158,7 @@ void func_02004f3c(void) {
         InitSoundHeapAndCapture();
     }
     func_02043d10();
-    data_0208fb98 = (KindTableRecord **) gKindRecordTable;
+    gKindRecordsByNumber = (KindTableRecord **) gKindRecordTable;
     ClearTouchState();
     SetupScreenTransitionAndFirstKind();
     NNS_G3dGeFlushBuffer();
@@ -199,7 +199,7 @@ void MainLoop(void) {
     }
 }
 
-void func_02004e78(void) {
+void InitTickAlarmThreadThenSetHandler(void) {
     OS_InitTick();
     OS_InitAlarm();
     OS_InitThread();
@@ -207,12 +207,12 @@ void func_02004e78(void) {
 }
 
 void func_02004e5c(void) {
-    func_02004e78();
+    InitTickAlarmThreadThenSetHandler();
     func_02004f3c();
     MainLoop();
 }
 
-void func_02004e20(void) {
+void InitOsCardCallbackAndMainHeap(void) {
     OS_Init();
     NopAfterOsInit();
     CARD_SetPulledOutCallback((s32(*)(s32)) StopAllDma);
@@ -227,7 +227,7 @@ void InitFileIdRangeInsideOverlay(u32 a) {
     DecrementOverlayCountOrHalt((u32) SDK_OVERLAY_OV001_ID);
 }
 
-void func_02004d90(s32 p) {
+void InitSoundLoadOverlayFilesAndHooks(s32 p) {
     u32 a;
 
     a = ConnectionMB_IsMultiBootChild();
@@ -239,7 +239,7 @@ void func_02004d90(s32 p) {
     AssignFileSlotIndices();
     gSleepInHook = StartSleepInSoundGetFrameCount;
     gSleepOutHook = StartSleepOutSoundGetFrameCount;
-    data_02039824 = UpdateSoundRequestWrapper;
+    gAfterIrqWaitHook = UpdateSoundRequestWrapper;
 }
 
 BOOL StartThreadOrRunDirectly(void (*threadFunction)(u32), u32 threadArgument, u32 priority, void *stackBlock,
@@ -336,8 +336,8 @@ void ResetDisplayRegisters(void) {
     reg_G2_BG1OFS = 0;
     reg_G2_BG2OFS = 0;
     reg_G2_BG3OFS = 0;
-    G2x_SetBGyAffine_(&reg_G2_BG2PA, data_02026248, 0, 0, 0, 0);
-    G2x_SetBGyAffine_(&reg_G2_BG3PA, data_02026248, 0, 0, 0, 0);
+    G2x_SetBGyAffine_(&reg_G2_BG2PA, gIdentityAffineMatrix, 0, 0, 0, 0);
+    G2x_SetBGyAffine_(&reg_G2_BG3PA, gIdentityAffineMatrix, 0, 0, 0, 0);
     reg_G2_WININ &= ~0x3f;
     reg_G2_WININ &= ~0x3f00;
     reg_G2_WINOUT &= ~0x3f;
@@ -371,8 +371,8 @@ void ResetDisplayRegisters(void) {
     reg_G2S_DB_BG1OFS = 0;
     reg_G2S_DB_BG2OFS = 0;
     reg_G2S_DB_BG3OFS = 0;
-    G2x_SetBGyAffine_(&reg_G2S_DB_BG2PA, data_02026248, 0, 0, 0, 0);
-    G2x_SetBGyAffine_(&reg_G2S_DB_BG3PA, data_02026248, 0, 0, 0, 0);
+    G2x_SetBGyAffine_(&reg_G2S_DB_BG2PA, gIdentityAffineMatrix, 0, 0, 0, 0);
+    G2x_SetBGyAffine_(&reg_G2S_DB_BG3PA, gIdentityAffineMatrix, 0, 0, 0, 0);
     reg_G2S_DB_WININ &= ~0x3f;
     reg_G2S_DB_WININ &= ~0x3f00;
     reg_G2S_DB_WINOUT &= ~0x3f;

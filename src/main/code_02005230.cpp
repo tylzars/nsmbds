@@ -27,13 +27,13 @@
 #include "code_01ff8548.h"
 #include "code_01ffa438.h"
 
-u8 data_02039810 = 1;
+u8 gSleepIrqsPerFrame = 1;
 void (*gSleepEndHook)(void) = (void (*)(void)) NopHook;
-s32 (*data_02039824)(void) = NopHook;
+s32 (*gAfterIrqWaitHook)(void) = NopHook;
 void (*gSleepStartHook)(void) = (void (*)(void)) NopHook;
 s32 (*gSleepInHook)(void) = NopHook;
 s32 (*gSleepOutHook)(void) = NopHook;
-void (*data_02039828[2])(void) = {func_02004e20, func_02004e20};
+void (*data_02039828[2])(void) = {InitOsCardCallbackAndMainHeap, InitOsCardCallbackAndMainHeap};
 void (*gMainFunctions[2])(void) = {func_02004e5c, InitAndRunMainLoop};
 u16 data_02039838[48] = {0x0, 0x0, 0x7fff, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0,
                          0x0, 0x0, 0x3c0,  0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0,
@@ -419,7 +419,7 @@ void UpdateSleep(void) {
     hasHighFlags = (flags & ~0x1f) != 0;
     isLcdCutMode = (flags & 0x1f) != 0;
     buttonXyBits = ((OSSystemWork *) 0x027ffc00)->mButtonXY;
-    amountPerCall = data_02039810;
+    amountPerCall = gSleepIrqsPerFrame;
     d = (buttonXyBits & 0x8000) >> 15;
     if (sleepState == 0 && d != 0 && !hasHighFlags) {
         gSleepStartHook();

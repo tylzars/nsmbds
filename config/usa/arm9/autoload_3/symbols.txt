@@ -114,8 +114,8 @@ gFadeInBlendPlane2 kind:bss addr:0x02085c34
 gWindowLineInsets kind:bss(size=0xc0) addr:0x02085c38
 data_02085cf8 kind:bss(size=0x4) addr:0x02085cf8
 gFileLoadLevel kind:bss(size=0x1) addr:0x02085cfc
-data_02085d00 kind:bss(size=0x2) addr:0x02085d00
-data_02085d04 kind:bss(size=0x2) addr:0x02085d04
+gFileIdCount kind:bss(size=0x2) addr:0x02085d00
+gFileIdOffset kind:bss(size=0x2) addr:0x02085d04
 gFileSystemArchive kind:bss addr:0x02085d08
 gLoadedOverlays kind:bss(size=0x100) addr:0x02085d0c
 data_02085e0c kind:bss addr:0x02085e0c
@@ -527,7 +527,7 @@ gDeleteList kind:bss addr:0x0208fb28
 gDrawList kind:bss addr:0x0208fb38
 gCreateList kind:bss addr:0x0208fb48
 gObjectIdLists kind:bss addr:0x0208fb58
-data_0208fb98 kind:bss addr:0x0208fb98
+gKindRecordsByNumber kind:bss addr:0x0208fb98
 data_0208fb9c kind:bss addr:0x0208fb9c
 data_0208fba0 kind:bss addr:0x0208fba0
 data_0208fba4 kind:bss addr:0x0208fba4

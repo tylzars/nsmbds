@@ -101,7 +101,7 @@ void InitSystemBeforeMainLoop(void) {
     func_02044ad8(0x3b000, 0);
     InitDisplayAndG3x();
     func_02043d10();
-    data_0208fb98 = (KindTableRecord **) gKindRecordTable;
+    gKindRecordsByNumber = (KindTableRecord **) gKindRecordTable;
     InitRandomFromTicks();
     StartDisplayAndRequestObject();
     reg_G3_LIGHT_VECTOR = 0x296a5800;
@@ -158,7 +158,7 @@ void KeyHistoryMainLoop(void) {
 }
 
 void InitAndRunMainLoop(void) {
-    func_02004e78();
+    InitTickAlarmThreadThenSetHandler();
     ExchangeHeapGroupId(gMainHeap, 2);
     InitSystemBeforeMainLoop();
     ExchangeHeapGroupId(gMainHeap, 3);
@@ -188,7 +188,7 @@ void LoadOverlayAndSetHandlers(u32 b) {
         gSleepOutHook = func_020017a4;
     }
     gSleepEndHook = (void (*)(void)) UnmuteAndSetSeqCounts;
-    data_02039824 = AdvanceSoundIfReady;
+    gAfterIrqWaitHook = AdvanceSoundIfReady;
 }
 
 BOOL func_02023370(void) {

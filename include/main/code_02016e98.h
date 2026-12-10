@@ -62,7 +62,7 @@ extern const u32 gMessageFileIds[5];
 extern const OamSourceEntry gEmptyOamSourceEntry;
 extern const TileRecord gMainCanvasTileRecords[12];
 
-extern s32 (*data_02039824)(void);
+extern s32 (*gAfterIrqWaitHook)(void);
 
 extern "C" {}
 
@@ -76,8 +76,8 @@ void SetupMessageScreen(void);
 void RunMessageScreen(void);
 void RunMessageScreenWithLcdAndSound(void);
 void EnableLcdPowerAndRestoreBacklight(void);
-void func_02005198(void);
-void func_0200514c(u32 a);
+void ClearSleepStateDelayedUpdateLoop(void);
+void UpdateSleepWhileStateThenForward(u32 a);
 void AdvanceConnection(void);
 void UpdateSoundRequest(void);
 void WriteBgScrollThenBuildAndUploadOam(void);

@@ -874,7 +874,7 @@ void OpponentSearchScreen::AdvanceStartFailedPage() {
         gScreenTransitionHolder.mScreenTransition.RequestFadeOutBothSlots();
         mStep = 1;
     } else if (gScreenTransitionHolder.mScreenTransition.IsAnySlotNotFadingOut() != 0) {
-        func_0200514c(0x10100);
+        UpdateSleepWhileStateThenForward(0x10100);
     }
 }
 

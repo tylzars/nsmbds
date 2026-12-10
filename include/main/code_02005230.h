@@ -5,7 +5,7 @@
 
 struct SubBgScrollRequests;
 
-extern u8 data_02039810;
+extern u8 gSleepIrqsPerFrame;
 extern void (*gSleepStartHook)(void);
 extern s32 (*gSleepInHook)(void);
 extern s32 (*gSleepOutHook)(void);
