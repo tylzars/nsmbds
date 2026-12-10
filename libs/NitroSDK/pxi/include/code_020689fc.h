@@ -7,7 +7,7 @@ extern "C" {
 #endif
 
 // Test, set or clear bit n of v.
-#define TEST_BIT(v, n) (((v) & (1 << (n))) != 0)
+#define TEST_BIT(v, n) (((1 << (n)) & (v)) != 0)
 
 // The word sent through the FIFO: tag, err flag and data.
 typedef union PxiWord {

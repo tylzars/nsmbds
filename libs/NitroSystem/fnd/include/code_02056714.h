@@ -22,7 +22,7 @@ typedef struct NNSiFndFrmHeapHead {
 } NNSiFndFrmHeapHead;
 
 // The frame heap head sits right after the common head.
-#define FRM_HEAP_BODY(heap) ((NNSiFndFrmHeapHead *) ((heap) + 1))
+#define FRM_HEAP_BODY(heap) ((NNSiFndFrmHeapHead *) (1 + (heap)))
 
 u32 NNS_FndAdjustFrmHeap(NNSFndHeapHandle heap);
 BOOL NNS_FndFreeByStateToFrmHeap(NNSFndHeapHandle heap, u32 tagName);

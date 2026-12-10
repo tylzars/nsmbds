@@ -8,7 +8,7 @@ typedef struct MtxFx33 MtxFx33;
 extern "C" {
 #endif
 
-#define MUL_Q12_TRUNC(a, b) ((s32) (((s64) (a) * (b)) >> 12))
+#define MUL_Q12_TRUNC(a, b) ((s32) ((s64) (a) * (b) >> 12))
 
 #define DOT3_Q12(leftFirst, rightFirst, leftSecond, rightSecond, leftThird, rightThird)                            \
     (((s64) (leftFirst) * (rightFirst) + (s64) (leftSecond) * (rightSecond) + (s64) (leftThird) * (rightThird)) >> 12)
