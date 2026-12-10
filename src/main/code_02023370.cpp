@@ -98,7 +98,7 @@ void InitSystemBeforeMainLoop(void) {
     if (isMultiBootChild == 0) {
         LoadBuildtimeText();
     }
-    func_02044ad8(0x3b000, 0);
+    CreateProcessHeap(0x3b000, 0);
     InitDisplayAndG3x();
     func_02043d10();
     gKindRecordsByNumber = (KindTableRecord **) gKindRecordTable;

@@ -3,7 +3,7 @@
 #include "code_01ffc808.h"
 #include "registers.h"
 
-s32 func_01ffc8a8(s32 a) {
+s32 ComputeInverseSqrt(s32 a) {
     s64 b;
 
     if (a > 0) {

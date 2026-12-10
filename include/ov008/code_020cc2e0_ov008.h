@@ -12,7 +12,7 @@ class WorldSelectCamera;
 class WorldSelectRing;
 struct ProcessKind;
 
-Process *func_ov008_020cc604(void);
+Process *CreateSaveSlotScene(void);
 Process *CreateWorldSelectScene(void);
 Process *CreateWorldSelectCamera(void);
 BOOL func_ov008_020cd478(void);

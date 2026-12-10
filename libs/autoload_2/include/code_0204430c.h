@@ -44,7 +44,7 @@ void *AllocFromHeap(Heap *a, u32 b);
 void FreeToHeapWrapper(Heap *a, void *b);
 void func_02044b14(Heap *a);
 void *ResizeHeapBlockOrNull(Heap *heap, void *block, u32 size);
-void func_02044ad8(u32 a, Heap *b);
+void CreateProcessHeap(u32 a, Heap *b);
 void FreeToHeapOrCurrent(void *a, Heap *b);
 void *func_02044a8c(s32 a, u32 b);
 void *func_02044a6c(u32 a);

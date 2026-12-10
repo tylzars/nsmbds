@@ -136,8 +136,8 @@ BOOL TryCreateMessageThread(void) {
     TryDisableWirelessOutsideConnection();
     WriteParticipantInfo(gParticipantInfos);
     gParticipantInfos->mIsFilled = 1;
-    if (func_020473bc(gSessionGgid, data_0208881c, (u32) (gParticipantInfos->mIsFilled ? gParticipantInfos : NULL),
-                      30) != 0) {
+    if (TryStartParentWithUserGameInfo(gSessionGgid, data_0208881c,
+                                       (u32) (gParticipantInfos->mIsFilled ? gParticipantInfos : NULL), 30) != 0) {
         ResetConnectionAndParticipants(1);
         gParticipantFlags[0] |= 2;
         gOwnParticipantIndex = 0;

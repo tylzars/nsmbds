@@ -6,7 +6,7 @@
 extern "C" {
 #endif
 
-s32 func_01ffc8a8(s32 a);
+s32 ComputeInverseSqrt(s32 a);
 
 #ifdef __cplusplus
 }

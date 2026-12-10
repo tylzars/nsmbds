@@ -81,7 +81,7 @@ void func_0204f324(SPLManager *a, ParticleEmitter *b) {
     func_0204fd18(a, b, &a->mUnk_1c);
 }
 
-void func_0204f2e0(void *a, s32 b) {
+void InitSoundAndCreateHeap(void *a, s32 b) {
     NNS_SndInit();
     gSndHeap = NNS_SndHeapCreate(a, b);
     data_0208fba4 = 1;
@@ -113,7 +113,7 @@ void func_0204f20c(u8 *a) {
     data_0208fba8 = 1;
 }
 
-void func_0204f1dc(void *a, s32 b) {
+void CreateCaptureThreadAndStartEffect(void *a, s32 b) {
     NNS_SndCaptureCreateThread(3);
     NNS_SndCaptureStartOutputEffect(a, (void *) b, 1);
 }
@@ -204,7 +204,7 @@ void func_0204ee84(s32 a) {
     data_0208fb9c = -1;
 }
 
-void func_0204ee14(void) {
+void RestoreSoundHeapState(void) {
     if (gSndHeap != 0) {
         if (data_0208fbd0 < 1) {
             NNS_SndHeapLoadState(gSndHeap, data_0208fbd4);

@@ -22,11 +22,11 @@ u32 data_ov008_020ee340;
 inline Vector::Vector() {}
 inline CameraProcess::~CameraProcess() {}
 
-Process *func_ov008_020cc604(void) {
+Process *CreateSaveSlotScene(void) {
     return new SaveSlotScene();
 }
 
-ProcessKind data_ov008_020e5820 = {func_ov008_020cc604, 7, 0xf};
+ProcessKind data_ov008_020e5820 = {CreateSaveSlotScene, 7, 0xf};
 
 s32 SaveSlotScene::TryInitOnCreate() {
     ShutDownConnection();

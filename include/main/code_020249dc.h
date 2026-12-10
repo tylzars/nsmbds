@@ -20,7 +20,7 @@ void RemoveAllSoundEntries(SoundEntryPool *soundEntryPool);
 void ResetMusicAndJingleState(void);
 void StopAndResetWindowFade(void);
 
-void func_02024ee8(void);
+void ResetDisplayRegistersWrapper(void);
 void DisableEachVramBankWrapper(void);
 void ResetDisplayAndSetupG3xLight(void);
 BOOL RequestObjectIfChanged(u32 a, u32 b);
@@ -30,7 +30,7 @@ BOOL CreateRequestedObjectIfPending(void);
 
 class EndFadeProcess : public EndOnFailedCreateProcess {
 public:
-    BOOL func_02024e50();
+    BOOL TryPassGateSetFadeResetMusic();
     EndFadeProcess();
     virtual ~EndFadeProcess();
     virtual s32 TryPassCreateGate();

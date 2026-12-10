@@ -439,7 +439,7 @@ s32 func_02056d34(void) {
     return 0;
 }
 
-void func_02056ce8(u32 *a) {
+void SaveFrmTexVramRanges(u32 *a) {
     s32 b;
 
     for (b = 0; b < 5; b++) {
@@ -448,7 +448,7 @@ void func_02056ce8(u32 *a) {
     }
 }
 
-void func_02056c9c(u32 *a) {
+void RestoreFrmTexVramRanges(u32 *a) {
     s32 b;
 
     for (b = 0; b < 5; b++) {

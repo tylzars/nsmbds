@@ -48,7 +48,7 @@ void *FindParentEntry(u8 parentIndex) {
     if (IsFakeScanActive()) {
         p = RefreshFakeParentTables();
     } else {
-        p = func_02047194();
+        p = GetParentEntries();
     }
     p += parentIndex;
     if (p->mUnk_00 == 0) {
@@ -64,7 +64,7 @@ u32 TryEntryToParent(u32 parentIndex) {
     if (IsFakeScanActive()) {
         parentEntries = RefreshFakeParentTables();
     } else {
-        parentEntries = func_02047194();
+        parentEntries = GetParentEntries();
     }
     if (parentIndex >= 4) {
         for (i = 0; i < 4; i++) {

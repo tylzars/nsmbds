@@ -969,12 +969,12 @@ void RunCallbacksAndSavePaletteState(void) {
     func_ov010_020e3e84();
     LoadShapeModelFile();
     GetHeapAllocatableSizeWordAligned(gMainHeap);
-    func_02056ce8(data_ov000_020ca988);
+    SaveFrmTexVramRanges(data_ov000_020ca988);
     NNS_GfdGetFrmPlttVramState(gSavedFramePlttVramState);
 }
 
 void RestoreFramePaletteVramState(void) {
-    func_02056c9c(data_ov000_020ca988);
+    RestoreFrmTexVramRanges(data_ov000_020ca988);
     NNS_GfdSetFrmPlttVramState(gSavedFramePlttVramState);
 }
 

@@ -121,7 +121,7 @@ u32 ExchangeAndReadParticipantRecords(u8 payloadCode) {
             return 0;
         }
     }
-    while (func_02046ecc(&gOwnParticipantRecord) == 0) {
+    while (TryShareParticipantRecords(&gOwnParticipantRecord) == 0) {
         if (func_02046bb4()) {
             for (i = 0; i < gMaxParticipantCount; i++) {
                 gParticipantFlags[i] &= ~1;

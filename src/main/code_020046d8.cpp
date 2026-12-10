@@ -147,7 +147,7 @@ void func_02004f3c(void) {
     InitTouchAndClearSourcePointers();
     InitConnectionState(2);
     InitTick();
-    func_02044ad8(0x38000, 0);
+    CreateProcessHeap(0x38000, 0);
     InitSlotInput();
     InitGlobalDefaults();
     func_0200e508();

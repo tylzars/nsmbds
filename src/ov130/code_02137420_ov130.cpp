@@ -50,7 +50,7 @@ void Quaternion::Normalize() {
     s32 wCopy = mW;
     runningSquareSum += (s64) zCopy * zCopy;
     runningSquareSum += (s64) wCopy * wCopy;
-    s32 normalizeScale = func_01ffc8a8((s32) (runningSquareSum >> 12));
+    s32 normalizeScale = ComputeInverseSqrt((s32) (runningSquareSum >> 12));
     mX = (s32) ((s64) normalizeScale * mX + 0x800 >> 12);
     mY = (s32) ((s64) normalizeScale * mY + 0x800 >> 12);
     mZ = (s32) ((s64) normalizeScale * mZ + 0x800 >> 12);

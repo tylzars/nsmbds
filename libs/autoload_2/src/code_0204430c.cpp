@@ -134,7 +134,7 @@ void *ResizeHeapBlockOrNull(Heap *heap, void *block, u32 size) {
     return block;
 }
 
-void func_02044ad8(u32 a, Heap *b) {
+void CreateProcessHeap(u32 a, Heap *b) {
     gProcessHeap = CreateExpHeap(a, b);
 }
 

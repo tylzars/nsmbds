@@ -20,7 +20,7 @@ BOOL Rope::TryLocateRopeTexture() {
 s32 Rope::ComputeThickness(s32 denom, s32 numer) {
     s32 slope = FX_Div(numer, denom);
     s32 slopeSquared = MUL_FIXED12_ROUNDED(slope, slope);
-    s32 root = func_01ffc8a8(slopeSquared + 0x1000);
+    s32 root = ComputeInverseSqrt(slopeSquared + 0x1000);
     return MUL_FIXED12_ROUNDED(root, slopeSquared + 0x1000) << 2;
 }
 

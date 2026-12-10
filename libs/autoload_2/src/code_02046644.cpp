@@ -2903,7 +2903,7 @@ u32 func_02047694(void) {
     return data_0208b7f4;
 }
 
-u32 func_020473bc(u32 a, u8 b, u32 c, u16 d) {
+u32 TryStartParentWithUserGameInfo(u32 a, u8 b, u32 c, u16 d) {
     u64 t;
 
     if (data_0208b7dc != 0) {
@@ -3009,7 +3009,7 @@ u32 func_020471a0(u32 a, u8 *b) {
     return 0;
 }
 
-Unk0208c0c0 *func_02047194(void) {
+Unk0208c0c0 *GetParentEntries(void) {
     return data_0208c0c0;
 }
 
@@ -3068,7 +3068,7 @@ u32 func_02046f9c(void) {
     return 0;
 }
 
-u32 func_02046ecc(void *a) {
+u32 TryShareParticipantRecords(void *a) {
     u16 i;
     void *r;
 

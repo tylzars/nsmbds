@@ -30,7 +30,7 @@ EndFadeProcess::EndFadeProcess() {
     mGateBlockFlags |= PROCESS_FLAG_BLOCK_CHILD_DRAW;
 }
 
-void func_02024ee8(void) {
+void ResetDisplayRegistersWrapper(void) {
     ResetDisplayRegisters();
 }
 
@@ -39,7 +39,7 @@ void DisableEachVramBankWrapper(void) {
 }
 
 void ResetDisplayAndSetupG3xLight(void) {
-    func_02024ee8();
+    ResetDisplayRegistersWrapper();
     G3X_Init();
     GX_SetGraphicsMode(1, 0, 1);
     reg_G3_LIGHT_VECTOR = 0x296a5800;
@@ -49,7 +49,7 @@ void ResetDisplayAndSetupG3xLight(void) {
     InitG3xAndG3d(0);
 }
 
-BOOL EndFadeProcess::func_02024e50() {
+BOOL EndFadeProcess::TryPassGateSetFadeResetMusic() {
     data_0208b61c = this;
     if (Process::TryPassCreateGate() == 0) {
         return FALSE;
@@ -63,7 +63,7 @@ BOOL EndFadeProcess::func_02024e50() {
 }
 
 s32 EndFadeProcess::TryPassCreateGate() {
-    if (func_02024e50() == 0) {
+    if (TryPassGateSetFadeResetMusic() == 0) {
         return 0;
     }
     ResetDisplayAndSetupG3xLight();

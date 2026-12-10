@@ -74,8 +74,8 @@ void func_02012624(void) {
 }
 
 void InitSoundHeapAndCapture(void) {
-    func_0204f2e0(func_02044a6c(0xc0000), 0xc0000);
-    func_0204f1dc(func_02044a8c(0x1000, 32), 0x1000);
+    InitSoundAndCreateHeap(func_02044a6c(0xc0000), 0xc0000);
+    CreateCaptureThreadAndStartEffect(func_02044a8c(0x1000, 32), 0x1000);
     func_0204f2d4();
     ResetSoundStateSeqCountAndGroupId();
 }
@@ -391,7 +391,7 @@ void LoadGroupWhenIdDiffers(void) {
         groupId = 0;
     }
     if (gCurrentGroupId != groupId) {
-        func_0204ee14();
+        RestoreSoundHeapState();
         func_0204eda8(groupId);
         SetThreePlayersPlayableSeqCount(GetSlotCount());
         gCurrentGroupId = groupId;
