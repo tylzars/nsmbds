@@ -30,7 +30,7 @@ const Unk02115608 data_ov129_021155f8 = {1, 1, 1, 1};
 const Unk0211554c gOtherStartPosYByPlayerCount = {-0x1000, -0x48000, -0x70000};
 
 s32 gCurrentBannerId = 0x2f;
-void **data_ov129_02119964 = data_ov129_0211d12c;
+void **data_ov129_02119964 = gCardImageEntryLists;
 s32 data_ov129_021199e4[5] = {0x12, 0xe, 0xd, 0x21, 0x2f};
 Unk0201f3a4B data_ov129_021199f8 = {{func_ov129_020dbb30, 0x17b, 0x17b}, 2, 6, data_ov129_021199e4};
 
@@ -686,10 +686,10 @@ s32 UnkStruct_020d917c::DrawObject() {
         func_ov129_020b9194(176, 184, 1, -1);
     }
     if (mIsPayoutShown != 0) {
-        void *payoutImage = data_ov129_0211bc44[10];
+        void *payoutImage = gMultiEntryLists[10];
         s32 shownAmount = mPayoutAmount;
         if (shownAmount < 0) {
-            payoutImage = data_ov129_0211bc44[16];
+            payoutImage = gMultiEntryLists[16];
             shownAmount = -shownAmount;
         }
         DrawNumberByDivision(144, 96, shownAmount, 0, -1, 2, 0);

@@ -212,7 +212,7 @@ s32 data_ov129_0211bdac[12] = {0x300080fc, 0x52,   0x1f880f4,   0x52, 0x3000800a
                                0x1f880e6,  0x201e, -0x7e077f18, 0xb,  0x41f80008, -0xff75};
 s32 data_ov129_0211d0fc[12] = {0x700000fb, 0x4f,   0x41f000f5,  0x4f, 0x3004800a,  0x205f,
                                0x1f480e6,  0x205f, -0x7e0fff18, 7,    -0x7e0fbff8, -0xff79};
-void *data_ov129_0211d12c[107] = {
+void *gCardImageEntryLists[107] = {
     data_ov129_0211bd8c, data_ov129_0211bd7c, data_ov129_0211bd9c, data_ov129_0211d06c, data_ov129_0211d03c,
     data_ov129_0211d00c, data_ov129_0211cfdc, data_ov129_0211cfac, data_ov129_0211cf7c, data_ov129_0211cf4c,
     data_ov129_0211cf1c, data_ov129_0211ceec, data_ov129_0211cebc, data_ov129_0211ce8c, data_ov129_0211ce5c,

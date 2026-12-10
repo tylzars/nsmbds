@@ -71,7 +71,7 @@ void UnkStruct_020bc97c::DrawMarkerAmountAndTally() {
         } else if (mAmount >= 0) {
             DrawNumberByDivision(amountDrawX + 18, amountDrawY, mAmount, mLayer, -1, 2, 0);
         } else {
-            DrawEntryOnScreenWithNullMatrix(data_ov129_0211bc44[16], amountDrawX + 14, amountDrawY, mLayer, -1);
+            DrawEntryOnScreenWithNullMatrix(gMultiEntryLists[16], amountDrawX + 14, amountDrawY, mLayer, -1);
             DrawNumberByDivision(amountDrawX + 26, amountDrawY, -mAmount, mLayer, -1, 2, 0);
         }
     }

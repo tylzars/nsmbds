@@ -376,13 +376,13 @@ s32 UnkStruct_021087ac::DrawObject() {
         Thrower *localThrowerPtr = &mPlayers[gOwnParticipantIndex];
         if (localThrowerPtr->mAmmoCount != 0 || localThrowerPtr->IsAmmoCountShown() != 0) {
             DrawNumberByDivision(0xe4, 8, mPlayers[gOwnParticipantIndex].mAmmoCount, 0, 0, 2, 0);
-            DrawMatrixEntryOnLowerAsIs(data_ov129_0211bc44[1], 0xd5, 8, 0);
+            DrawMatrixEntryOnLowerAsIs(gMultiEntryLists[1], 0xd5, 8, 0);
             Unk0211610c halfScaleMatrix = gHalfScaleMatrix;
             DrawMatrixEntryOnLowerAsIs(data_ov129_0211e988.mFirstEntries, 0xc5, 8, &halfScaleMatrix);
         }
     }
     DrawNumberByDivision(20, 18, mSecondsRemaining, 1, 0, 0, 0);
-    DrawMatrixEntryOnUpperAsIs(data_ov129_0211bc44[3], 20, 6, 0);
+    DrawMatrixEntryOnUpperAsIs(gMultiEntryLists[3], 20, 6, 0);
     if (mCountdownRemaining > 0 && mCountdownRemaining < 4) {
         DrawFourDigitNumberWithMatrix(0x80, 0x60, mCountdownRemaining, -1, -1, 0x800, 0, 0);
     }
@@ -1766,7 +1766,7 @@ void ScoreToken::DrawLiveItem() {
     if (mAmount > 9) {
         screenColumn -= 8;
     }
-    DrawMatrixEntryOnBothAsIs(data_ov129_0211bc44[mPlayerIndex + 8], screenColumn, screenRow, 0);
+    DrawMatrixEntryOnBothAsIs(gMultiEntryLists[mPlayerIndex + 8], screenColumn, screenRow, 0);
     s32 c;
     switch (mPlayerIndex) {
         case 0:

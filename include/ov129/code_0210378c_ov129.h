@@ -10,12 +10,14 @@
 
 class Process;
 
-class UnkStruct_02105e3c;
+class MultiBallScene;
 
-class Unk02105e3cB {
+// MultiBall: one per participant slot of MultiBallScene; keeps a position, velocity and radius, turns its model by the
+// speed over the radius and draws it scaled by the radius.
+class MultiBall {
 public:
-    Unk02105e3cB(UnkStruct_02105e3c *a, s32 b);
-    virtual ~Unk02105e3cB();
+    MultiBall(MultiBallScene *a, s32 b);
+    virtual ~MultiBall();
     BOOL IsPointBlocked(PlaneVector *a);
     BOOL TryMarkPieceTouchedOrRemoved(PlaneVector *a);
     BOOL IsPointSolid(PlaneVector *a);
@@ -37,7 +39,7 @@ public:
         ::operator delete(a);
     }
 
-    /* 04 */ UnkStruct_02105e3c *mScene;
+    /* 04 */ MultiBallScene *mScene;
     /* 08 */ s32 mPlayerIndex;
     /* 0c */ s32 mContactTimer;
     /* 10 */ PlaneVector mPos;
@@ -59,12 +61,16 @@ public:
     /* 178 */ u8 mPieceContact;
     /* 179 */ u8 mAllPointsBlocked;
     /* 17a */ u8 mUpperPieceTouched;
+// MultiBall.mUnk_17b: set to 1 in the constructor and never read.
     /* 17b */ u8 mUnk_17b;
     /* 17c */ u8 mIsFinished;
     /* 17d */ u8 pad_17d[0x3];
 };
 
+#define MULTI_DRIFTER_HORIZONTAL_STEP_PAUSE_THEN_RANDOM_STEP 0
 #define MULTI_DRIFTER_HORIZONTAL_STEP_BRAKE 3
+#define MULTI_DRIFTER_VERTICAL_STEP_TO_RANDOM_TARGET 0
+#define MULTI_DRIFTER_VERTICAL_STEP_TO_TARGET 1
 #define MULTI_DRIFTER_VERTICAL_STEP_REMAINING_THEN_LOWER 2
 
 struct MultiDrifter {
@@ -86,6 +92,8 @@ struct MultiDrifter {
     /* 21 */ u8 pad_21[0x3];
 };
 
+#define MULTI_DRIFTER_STATE_FAST_STEPS 1
+#define MULTI_DRIFTER_STATE_SLOW_AND_VERTICAL_STEPS 2
 #define MULTI_DRIFTER_STATE_TO_RANDOM_STATE 0
 
 #define MULTI_TILE_KIND_EMPTY 0
@@ -114,11 +122,18 @@ struct MultiDrifter {
 #define MULTI_TILE_KIND_BLOCKED_ALL_BUT_BOTTOM_LEFT_TRIANGLE 24
 #define MULTI_TILE_KIND_BLOCKED_BOTTOM_RIGHT_TRIANGLE 25
 #define MULTI_TILE_KIND_BLOCKED_ALL_BUT_TOP_LEFT_TRIANGLE 26
+#define MULTI_BALL_SCENE_STATE_COUNTDOWN 0
+#define MULTI_BALL_SCENE_STATE_FRAMES_REMAINING 1
+#define MULTI_BALL_SCENE_STATE_END_FRAMES 4
+#define MULTI_BALL_SCENE_STATE_RANKING 5
+#define MULTI_BALL_SCENE_STATE_AFTER_RANKING 6
 
-class UnkStruct_02105e3c : public UnkStruct_020b9ce0 {
+// MultiBallScene: creates a MultiBall for each participant slot, advances and draws them, moves 50 MultiDrifter records
+// and writes the tile rows of the map.
+class MultiBallScene : public UnkStruct_020b9ce0 {
 public:
-    UnkStruct_02105e3c();
-    virtual ~UnkStruct_02105e3c();
+    MultiBallScene();
+    virtual ~MultiBallScene();
     virtual s32 TryInitOnCreate();
     void StartSoundByVerticalDistance(s32 a, s32 *b);
     void RefreshCamerasAndModelMatrices();
@@ -167,12 +182,13 @@ public:
     /* f2d */ u8 pad_f2d[0x3];
     /* f30 */ s32 mCountdownRemaining;
     /* f34 */ s32 mEndFrames;
+    // MultiBallScene.mUnk_f38: only written (0 at reset); DrawObject tests it above 0 in state 3, which never holds.
     /* f38 */ s32 mUnk_f38;
     /* f3c */ UnkStruct_020030d8 mScrollPosByPlayer[4];
     /* f6c */ s32 mMarkerCycleFrames;
     /* f70 */ RankRows mRankRows;
     /* 1004 */ s32 mRankByPlayer[4];
-    /* 1014 */ Unk02105e3cB *mPlayers[4];
+    /* 1014 */ MultiBall *mPlayers[4];
     /* 1024 */ s32 mMarkerRemainingByPlayer[4];
     /* 1034 */ s32 mStartY;
     /* 1038 */ s32 mFinishY;
@@ -193,7 +209,7 @@ public:
     /* be44 */ MultiDrifter mDrifters[50];
 };
 
-typedef void (UnkStruct_02105e3c::*Unk02105e3cFn)(s32);
+typedef void (MultiBallScene::*Unk02105e3cFn)(s32);
 extern Unk02105e3cFn gMultiDrifterVerticalAdvanceFuncs[];
 extern Unk02105e3cFn gMultiDrifterStateAdvanceFuncs[];
 extern Unk02105e3cFn gMultiDrifterSlowStepAdvanceFuncs[];
@@ -202,7 +218,7 @@ extern const u8 gMultiDrifterFastNextStep[];
 extern const u8 gMultiDrifterSlowNextStep[];
 extern const s32 gMultiDrifterNextState[];
 
-Process *func_ov129_02108780();
+Process *CreateMultiBallScene();
 void StartSoundWithVolumeAndFixedXPan(s32 soundId, s32 b, s32 volume);
 
 extern ModelFile gBallModelFile;

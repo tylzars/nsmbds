@@ -406,7 +406,7 @@ s32 UnkStruct_020f07e4::DrawObject() {
     if (IsValueBetweenInclusive(mCountdownSecondsRemaining, 1, 3) != 0) {
         DrawFourDigitNumberWithMatrix(128, 96, mCountdownSecondsRemaining, 1, -1, 2048, 0, 60);
     }
-    DrawMatrixEntryOnLowerAsIs(data_ov129_0211bc44[3], 24, 16, NULL);
+    DrawMatrixEntryOnLowerAsIs(gMultiEntryLists[3], 24, 16, NULL);
     DrawNumberByDivision(24, 32, mSecondsRemaining, 0, -1, 0, 0);
     DrawEntriesAndPiecesToStart();
     for (s32 flyingPlayerIndex = 0; flyingPlayerIndex < 2; flyingPlayerIndex++) {

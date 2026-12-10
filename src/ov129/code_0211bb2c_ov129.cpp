@@ -32,11 +32,11 @@ s32 data_ov129_0211bb44[2] = {0x41f800f8, -0x3dea};
 s32 data_ov129_0211bc1c[4] = {-0x7ffdbf08, 0xe2dc, -0x7e1cbf08, -0x1d28};
 s32 data_ov129_0211bc0c[4] = {0x41fb0006, 0xd214, -0x7e0fff10, -0x2df0};
 s32 data_ov129_0211bc2c[6] = {0x41f90003, 0xd214, -0x7e0fbf10, 0xd210, -0x7e0fc000, -0x2df9};
-void *data_ov129_0211bc44[31] = {data_ov129_0211bb7c, data_ov129_0211bb44, data_ov129_0211bb2c, data_ov129_0211bc04,
-                                 data_ov129_0211bbfc, data_ov129_0211bbf4, data_ov129_0211bc1c, data_ov129_0211bbe4,
-                                 data_ov129_0211bbdc, data_ov129_0211bbd4, data_ov129_0211bbcc, data_ov129_0211bbc4,
-                                 data_ov129_0211bbbc, data_ov129_0211bbb4, data_ov129_0211bbac, data_ov129_0211bba4,
-                                 data_ov129_0211bb9c, data_ov129_0211bb94, data_ov129_0211bb8c, data_ov129_0211bb84,
-                                 data_ov129_0211bc0c, data_ov129_0211bc2c, data_ov129_0211bb74, data_ov129_0211bb6c,
-                                 data_ov129_0211bb64, data_ov129_0211bb5c, data_ov129_0211bb54, data_ov129_0211bb4c,
-                                 data_ov129_0211bbec, data_ov129_0211bb3c, data_ov129_0211bb34};
+void *gMultiEntryLists[31] = {data_ov129_0211bb7c, data_ov129_0211bb44, data_ov129_0211bb2c, data_ov129_0211bc04,
+                              data_ov129_0211bbfc, data_ov129_0211bbf4, data_ov129_0211bc1c, data_ov129_0211bbe4,
+                              data_ov129_0211bbdc, data_ov129_0211bbd4, data_ov129_0211bbcc, data_ov129_0211bbc4,
+                              data_ov129_0211bbbc, data_ov129_0211bbb4, data_ov129_0211bbac, data_ov129_0211bba4,
+                              data_ov129_0211bb9c, data_ov129_0211bb94, data_ov129_0211bb8c, data_ov129_0211bb84,
+                              data_ov129_0211bc0c, data_ov129_0211bc2c, data_ov129_0211bb74, data_ov129_0211bb6c,
+                              data_ov129_0211bb64, data_ov129_0211bb5c, data_ov129_0211bb54, data_ov129_0211bb4c,
+                              data_ov129_0211bbec, data_ov129_0211bb3c, data_ov129_0211bb34};

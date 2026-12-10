@@ -164,8 +164,8 @@ extern Unk020f53e4Fn gMultiRunnerStateAdvanceFuncs[];
 extern Unk020f53e4Fn gMultiCatcherStateAdvanceFuncs[];
 extern Unk020f53e4Fn gMultiThrownShotStateAdvanceFuncs[];
 extern const u8 gMultiShotGroundImages[];
-extern void *data_ov129_02120680[];
-extern void *data_ov129_02120370[];
+extern void *gMultiThrownShotImageEntryLists[];
+extern void *gMultiThrownShotRotatedEntryLists[];
 
 class MultiCatcherScene : public UnkStruct_020b9698 {
 public:

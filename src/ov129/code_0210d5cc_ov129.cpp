@@ -621,7 +621,7 @@ s32 MultiDraggedActorScene::DrawObject() {
             if (j < mActors[i].mLivesRemaining) {
                 DrawEntriesOnBoth(data_ov129_0212149c[i], lifeIconHorizontalPos, lifeIconVerticalPos, -1, 0);
             } else {
-                DrawEntriesOnBoth(data_ov129_0211bc44[1], lifeIconHorizontalPos, lifeIconVerticalPos, -1, 0);
+                DrawEntriesOnBoth(gMultiEntryLists[1], lifeIconHorizontalPos, lifeIconVerticalPos, -1, 0);
             }
         }
     }

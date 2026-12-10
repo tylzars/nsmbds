@@ -348,7 +348,7 @@ s32 MultiFallOutScene::DrawObject() {
         }
         for (s32 i = 0; i < 3; i++) {
             if (i >= upperRemaining) {
-                DrawMatrixEntryOnUpperAsIs(data_ov129_0211bc44[1], upperMarkerColumn, 12, 0);
+                DrawMatrixEntryOnUpperAsIs(gMultiEntryLists[1], upperMarkerColumn, 12, 0);
             } else {
                 DrawEntriesOnUpper(data_ov127_020b38d0, upperMarkerColumn, 12, -1, -1);
             }
@@ -364,7 +364,7 @@ s32 MultiFallOutScene::DrawObject() {
         }
         for (s32 i = 0; i < 3; i++) {
             if (i >= lowerRemaining) {
-                DrawMatrixEntryOnLowerAsIs(data_ov129_0211bc44[1], lowerMarkerColumn, 180, 0);
+                DrawMatrixEntryOnLowerAsIs(gMultiEntryLists[1], lowerMarkerColumn, 180, 0);
             } else {
                 DrawEntriesOnLower(data_ov127_020b38d0, lowerMarkerColumn, 180, -1, -1);
             }

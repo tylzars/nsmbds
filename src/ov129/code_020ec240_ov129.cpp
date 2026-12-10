@@ -203,7 +203,7 @@ void MultiRisingTarget::Draw() {
     if (mScorePopupFramesRemaining > 0) {
         DrawEntryByIndex(mPlayerIndex, mScorePopupPos.mX >> 12, (mScorePopupPos.mY >> 12) - 8, 0, 1);
         if (mScoreChange > 0) {
-            DrawMatrixEntryOnLower(data_ov129_0211bc44[mPlayerIndex + 8], (mScorePopupPos.mX >> 12) - 8,
+            DrawMatrixEntryOnLower(gMultiEntryLists[mPlayerIndex + 8], (mScorePopupPos.mX >> 12) - 8,
                                    (mScorePopupPos.mY >> 12) + 8, -1, 1, 0);
             s32 glyphBase;
             switch (mPlayerIndex) {
@@ -231,7 +231,7 @@ void MultiRisingTarget::Draw() {
             DrawNumberByDivision((mScorePopupPos.mX >> 12) + 8, (mScorePopupPos.mY >> 12) + 8, mScoreChange, 0, 1, 0,
                                  glyphBase);
         } else if (mScoreChange < 0) {
-            DrawMatrixEntryOnLower(data_ov129_0211bc44[mPlayerIndex + 14], (mScorePopupPos.mX >> 12) - 8,
+            DrawMatrixEntryOnLower(gMultiEntryLists[mPlayerIndex + 14], (mScorePopupPos.mX >> 12) - 8,
                                    (mScorePopupPos.mY >> 12) + 8, -1, 1, 0);
             s32 glyphBase;
             switch (mPlayerIndex) {
@@ -285,7 +285,7 @@ void MultiRisingTarget::Draw() {
 
         case MULTI_RISING_TARGET_STATE_GAIN_PRESSED_LOWER: {
             if (mPlayerIndex != gOwnParticipantIndex) {
-                DrawMatrixEntryOnLower(data_ov129_0211bc44[30], (mHomePos.mX >> 12) + (mOffset.mX >> 12),
+                DrawMatrixEntryOnLower(gMultiEntryLists[30], (mHomePos.mX >> 12) + (mOffset.mX >> 12),
                                        (mHomePos.mY >> 12) + (mOffset.mY >> 12) - 20, -1, 0, 0);
             }
             DrawEntriesOnLower(gRisingGainEntries.mPressedFirstEntries, (mHomePos.mX >> 12) + (mOffset.mX >> 12),
@@ -335,7 +335,7 @@ void MultiRisingTarget::Draw() {
 
         case MULTI_RISING_TARGET_STATE_PENALTY_PRESSED_LOWER: {
             if (mPlayerIndex != gOwnParticipantIndex) {
-                DrawMatrixEntryOnLower(data_ov129_0211bc44[30], (mHomePos.mX >> 12) + (mOffset.mX >> 12),
+                DrawMatrixEntryOnLower(gMultiEntryLists[30], (mHomePos.mX >> 12) + (mOffset.mX >> 12),
                                        (mHomePos.mY >> 12) + (mOffset.mY >> 12) - 28, -1, 0, 0);
             }
             DrawEntriesOnLower(gRisingPenaltyEntries.mPressedFirstEntries, (mHomePos.mX >> 12) + (mOffset.mX >> 12),
@@ -693,7 +693,7 @@ void UnkStruct_020ec240::DrawSecondsRemaining() {
     if (mRoundFramesRemaining < 0) {
         return;
     }
-    DrawMatrixEntryOnUpperAsIs(data_ov129_0211bc44[3], 128, 16, 0);
+    DrawMatrixEntryOnUpperAsIs(gMultiEntryLists[3], 128, 16, 0);
     if (mRoundFramesRemaining == 0) {
         DrawFourDigitNumberWithMatrix(128, 40, 0, 1, 0, 2048, 0, 0);
     } else {

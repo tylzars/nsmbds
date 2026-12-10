@@ -361,7 +361,7 @@ s32 UnkStruct_020e561c::DrawObject() {
     s32 secondsHorizontal = (entriesOffset->mX >> 12) + 128;
     s32 screenOffset = GetScreenGap();
     s32 secondsVertical = (entriesOffset->mY >> 12) - 186 - screenOffset;
-    DrawMatrixEntryOnBothAsIs(data_ov129_0211bc44[3], secondsHorizontal, secondsVertical, 0);
+    DrawMatrixEntryOnBothAsIs(gMultiEntryLists[3], secondsHorizontal, secondsVertical, 0);
     DrawNumberByDivision(secondsHorizontal, secondsVertical + 16, mSecondsRemaining, -1, -1, 0, 0);
     PTR_AT(UnkStruct_020bba38, this, 0x2424)->func_ov129_020bf8f0();
     PTR_AT(UnkStruct_020bba38, this, 0x2530)->func_ov129_020bf8f0();
@@ -412,7 +412,7 @@ void UnkStruct_020e582c::DrawLiveItem() {
     s32 positionHorizontal = mPos.mX >> 12;
     s32 imageHorizontal = positionHorizontal - 8;
     s32 positionVertical = mPos.mY >> 12;
-    DrawMatrixEntryOnBothAsIs(data_ov129_0211bc44[mPlayerIndex + 8], imageHorizontal, positionVertical, 0);
+    DrawMatrixEntryOnBothAsIs(gMultiEntryLists[mPlayerIndex + 8], imageHorizontal, positionVertical, 0);
     s32 glyphBase;
     switch (mPlayerIndex) {
         case 0:
@@ -461,7 +461,7 @@ void UnkStruct_020e5864::DrawLiveItem() {
     }
     s32 imageHorizontal = (mPos.mX - 8) >> 12;
     s32 positionVertical = mPos.mY >> 12;
-    DrawMatrixEntryOnBothAsIs(data_ov129_0211bc44[mPlayerIndex + 8], imageHorizontal, positionVertical, 0);
+    DrawMatrixEntryOnBothAsIs(gMultiEntryLists[mPlayerIndex + 8], imageHorizontal, positionVertical, 0);
     s32 glyphBase;
     switch (mPlayerIndex) {
         case 0:
@@ -510,7 +510,7 @@ void UnkStruct_020e589c::DrawLiveItem() {
     }
     s32 imageHorizontal = (mPos.mX - 8) >> 12;
     s32 positionVertical = mPos.mY >> 12;
-    DrawMatrixEntryOnBothAsIs(data_ov129_0211bc44[mPlayerIndex + 14], imageHorizontal, positionVertical, 0);
+    DrawMatrixEntryOnBothAsIs(gMultiEntryLists[mPlayerIndex + 14], imageHorizontal, positionVertical, 0);
     s32 glyphBase;
     switch (mPlayerIndex) {
         case 0:
@@ -574,7 +574,7 @@ void UnkStruct_020e58d4::DrawLiveItem() {
     u32 positionVertical = mPos.mY >> 12;
     s32 swayOffset = (s32) ((s64) mSwayAmplitude * data_02080304[(u16) mSwayAngle >> 4 << 1] + 0x800 >> 12);
     swayedHorizontal = mPos.mX + swayOffset >> 12;
-    DrawMatrixEntryOnBothAsIs(data_ov129_0211bc44[mPlayerIndex + 14], swayedHorizontal, positionVertical, 0);
+    DrawMatrixEntryOnBothAsIs(gMultiEntryLists[mPlayerIndex + 14], swayedHorizontal, positionVertical, 0);
     s32 glyphBase;
     switch (mPlayerIndex) {
         case 0:

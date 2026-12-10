@@ -853,7 +853,7 @@ extern Unk0201f3a4B data_ov129_0211b294;
 extern s32 data_ov129_0211b3b8[];
 extern Unk0201f3a4B data_ov129_0211b3cc;
 extern s32 data_ov129_0211b4f4[];
-extern Unk0201f3a4B data_ov129_0211b510;
+extern Unk0201f3a4B gMultiBallSceneRecord;
 extern s32 data_ov129_0211b6b4[];
 extern Unk0201f3a4B data_ov129_0211b6e8;
 extern s32 data_ov129_0211b7f0[];

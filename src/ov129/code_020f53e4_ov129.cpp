@@ -838,9 +838,9 @@ void MultiCatcherScene::DrawThrownShots() {
                 if (mShots[i].mKind != 0) {
                     entryIndex += (mShots[i].mKind & MULTI_THROWN_SHOT_KIND_MASK) << 3;
                 }
-                DrawEntriesOnBoth(data_ov129_02120680[entryIndex], column, row, -1, -1);
+                DrawEntriesOnBoth(gMultiThrownShotImageEntryLists[entryIndex], column, row, -1, -1);
             } else {
-                void *rotatedEntry = data_ov129_02120370[mShots[i].mKind & MULTI_THROWN_SHOT_KIND_MASK];
+                void *rotatedEntry = gMultiThrownShotRotatedEntryLists[mShots[i].mKind & MULTI_THROWN_SHOT_KIND_MASK];
                 AddOamEntriesWithScaleAndAngle(0, rotatedEntry, column, row + 0xe0, -1, -1, 0x1000, 0x1000,
                                                mShots[i].mAngle, -1);
                 AddOamEntriesWithScaleAndAngle(1, rotatedEntry, column, row, -1, -1, 0x1000, 0x1000, mShots[i].mAngle,

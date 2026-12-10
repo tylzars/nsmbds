@@ -92,12 +92,10 @@ void UnkStruct_020bfab8::DrawEntriesAndCounters() {
             if (mIsSigned != 0 && value < 0) {
                 if (mUsesSixDigitDraw == 1) {
                     counterColumn -= digitCount * 4 + 2;
-                    DrawEntryOnScreenWithNullMatrix(data_ov129_0211bc44[i + 14], counterColumn, counterLine, drawMode,
-                                                    -1);
+                    DrawEntryOnScreenWithNullMatrix(gMultiEntryLists[i + 14], counterColumn, counterLine, drawMode, -1);
                 } else {
                     counterColumn -= digitCount * 8 + 2;
-                    DrawEntryOnScreenWithNullMatrix(data_ov129_0211bc44[i + 14], counterColumn, counterLine, drawMode,
-                                                    -1);
+                    DrawEntryOnScreenWithNullMatrix(gMultiEntryLists[i + 14], counterColumn, counterLine, drawMode, -1);
                 }
                 counterColumn = ((mOffset.mX + mCounters[i].mPosX) >> 12) + 4;
             }

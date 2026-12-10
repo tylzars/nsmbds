@@ -395,7 +395,7 @@ void UnkStruct_020c970c::DrawPlayerEntriesAndScores() {
             entryColumn += 8;
             s32 score = mScores[i];
             if (score < 0) {
-                DrawMatrixEntryOnBothAsIs(data_ov129_0211bc44[16], entryColumn, entryRow + 24, v1);
+                DrawMatrixEntryOnBothAsIs(gMultiEntryLists[16], entryColumn, entryRow + 24, v1);
                 entryColumn += 16;
             }
             if (score < 0) {
@@ -466,10 +466,10 @@ void UnkStruct_020c970c::DrawResultLinesAndNet() {
             if (mIsWinnerByPlayer[gOwnParticipantIndex] == 1 && ComputeHandTotal(i) <= 21 ||
                 mIsWinnerByPlayer[gOwnParticipantIndex] == 0 && ComputeHandTotal(gOwnParticipantIndex) <= 21) {
                 DrawNumberByDivision(48, lineRow, ComputeHandTotal(gOwnParticipantIndex), 0, 0, 1, 60);
-                DrawMatrixEntryOnLowerAsIs(data_ov129_0211bc44[19], 64, lineRow, 0);
+                DrawMatrixEntryOnLowerAsIs(gMultiEntryLists[19], 64, lineRow, 0);
                 DrawEntriesOnLower(data_ov129_0211d4f8[i], 80, lineRow, -1, -1);
                 DrawNumberByDivision(112, lineRow, ComputeHandTotal(i), 0, 0, 1, 60);
-                DrawMatrixEntryOnLowerAsIs(data_ov129_0211bc44[29], 128, lineRow, 0);
+                DrawMatrixEntryOnLowerAsIs(gMultiEntryLists[29], 128, lineRow, 0);
                 totalColumn += 96;
                 localPlayer = gOwnParticipantIndex;
                 difference = ComputeHandTotal(localPlayer) - ComputeHandTotal(i);
@@ -491,20 +491,20 @@ void UnkStruct_020c970c::DrawResultLinesAndNet() {
             }
             func_ov129_020b9194(totalColumn, lineRow, -1, -1);
             if (mIsWinnerByPlayer[gOwnParticipantIndex] == 1) {
-                DrawMatrixEntryOnLowerAsIs(data_ov129_0211bc44[10], totalColumn + 16 + digitShift, lineRow, 0);
+                DrawMatrixEntryOnLowerAsIs(gMultiEntryLists[10], totalColumn + 16 + digitShift, lineRow, 0);
             } else {
-                DrawMatrixEntryOnLowerAsIs(data_ov129_0211bc44[16], totalColumn + 16 + digitShift, lineRow, 0);
+                DrawMatrixEntryOnLowerAsIs(gMultiEntryLists[16], totalColumn + 16 + digitShift, lineRow, 0);
             }
             DrawNumberByDivision(totalColumn + 48, lineRow, difference, 0, 0, 1, 0);
             if (mIsWinnerByPlayer[gOwnParticipantIndex] == 1 && ComputeHandTotal(gOwnParticipantIndex) == 21) {
-                DrawMatrixEntryOnLowerAsIs(data_ov129_0211bc44[23], totalColumn + 64, lineRow, 0);
+                DrawMatrixEntryOnLowerAsIs(gMultiEntryLists[23], totalColumn + 64, lineRow, 0);
                 if (IsTwoCardHandAtLimit(gOwnParticipantIndex)) {
                     DrawNumberByDivision(totalColumn + 80, lineRow, 3, 0, 0, 1, 0);
                 } else {
                     DrawNumberByDivision(totalColumn + 80, lineRow, 2, 0, 0, 1, 0);
                 }
             } else if (mIsWinnerByPlayer[i] == 1 && ComputeHandTotal(i) == 21) {
-                DrawMatrixEntryOnLowerAsIs(data_ov129_0211bc44[23], totalColumn + 64, lineRow, 0);
+                DrawMatrixEntryOnLowerAsIs(gMultiEntryLists[23], totalColumn + 64, lineRow, 0);
                 if (IsTwoCardHandAtLimit(i)) {
                     DrawNumberByDivision(totalColumn + 80, lineRow, 3, 0, 0, 1, 0);
                 } else {
@@ -525,10 +525,10 @@ void UnkStruct_020c970c::DrawResultLinesAndNet() {
     DrawEntriesOnLower(data_ov129_0211d50c, 128, lineRow - 10, -1, -1);
     func_ov129_020b9194(144, lineRow + 4, -1, -1);
     s32 netAmount = mLocalNetAmount;
-    void *signEntry = data_ov129_0211bc44[10];
+    void *signEntry = gMultiEntryLists[10];
     if (netAmount < 0) {
         netAmount = -netAmount;
-        signEntry = data_ov129_0211bc44[16];
+        signEntry = gMultiEntryLists[16];
     }
     if (netAmount < 10) {
         DrawMatrixEntryOnLowerAsIs(signEntry, 176, lineRow + 4, 0);
@@ -540,7 +540,7 @@ void UnkStruct_020c970c::DrawResultLinesAndNet() {
 
 void UnkStruct_020c970c::DrawTieResult() {
     func_ov129_020b9194(112, 60, -1, -1);
-    DrawMatrixEntryOnBothAsIs(data_ov129_0211bc44[10], 128, 60, 0);
+    DrawMatrixEntryOnBothAsIs(gMultiEntryLists[10], 128, 60, 0);
     DrawNumberByDivision(144, 60, 0, -1, -1, 1, 0);
 }
 
@@ -559,10 +559,10 @@ void UnkStruct_020c970c::DrawNetAmountsByPlayer() {
             }
             s32 entryRow = ComputePlayerEntryPosY(i) / 4096 + 16;
             func_ov129_020b9194(200, entryRow, -1, -1);
-            void *signEntry = data_ov129_0211bc44[10];
+            void *signEntry = gMultiEntryLists[10];
             if (netAmount < 0) {
                 netAmount = -netAmount;
-                signEntry = data_ov129_0211bc44[16];
+                signEntry = gMultiEntryLists[16];
             }
             if (netAmount < 10) {
                 DrawMatrixEntryOnBothAsIs(signEntry, 232, entryRow, v2);

@@ -1327,7 +1327,7 @@ void MultiGridScene::DrawSecondsRemaining() {
         return;
     }
     DrawNumberByDivision(128, 24, mSecondsRemaining, 1, 0, 0, 0);
-    DrawMatrixEntryOnUpperAsIs(data_ov129_0211bc44[3], 128, 8, 0);
+    DrawMatrixEntryOnUpperAsIs(gMultiEntryLists[3], 128, 8, 0);
 }
 
 BOOL MultiGridScene::TryEnterRoundEndAndStartToken() {
@@ -1452,7 +1452,7 @@ void RisingToken::DrawLiveItem() {
         screenHorizontal = 8;
     }
     DrawEntryByIndex(mPlayerIndex, screenHorizontal, screenVertical, -1, -1);
-    DrawMatrixEntryOnLowerAsIs(data_ov129_0211bc44[mPlayerIndex + 8], screenHorizontal - 8, screenVertical + 16, 0);
+    DrawMatrixEntryOnLowerAsIs(gMultiEntryLists[mPlayerIndex + 8], screenHorizontal - 8, screenVertical + 16, 0);
     s32 playerEntryOffset;
     switch (mPlayerIndex) {
         case 0:
@@ -1475,7 +1475,7 @@ void RisingToken::DrawLiveItem() {
             playerEntryOffset = 60;
             break;
     }
-    DrawMatrixEntryOnLowerAsIs(data_ov129_021201a8[playerEntryOffset + 1], screenHorizontal + 8, screenVertical + 16,
+    DrawMatrixEntryOnLowerAsIs(gDigitGlyphEntryLists[playerEntryOffset + 1], screenHorizontal + 8, screenVertical + 16,
                                0);
 }
 
@@ -1512,7 +1512,7 @@ void SinkingToken::DrawLiveItem() {
         screenHorizontal = 8;
     }
     DrawEntryByIndex(mPlayerIndex, screenHorizontal, screenVertical, -1, -1);
-    DrawMatrixEntryOnLowerAsIs(data_ov129_0211bc44[mPlayerIndex + 14], screenHorizontal - 8, screenVertical + 16, 0);
+    DrawMatrixEntryOnLowerAsIs(gMultiEntryLists[mPlayerIndex + 14], screenHorizontal - 8, screenVertical + 16, 0);
     s32 playerEntryOffset;
     switch (mPlayerIndex) {
         case 0:
@@ -1535,7 +1535,7 @@ void SinkingToken::DrawLiveItem() {
             playerEntryOffset = 60;
             break;
     }
-    DrawMatrixEntryOnLowerAsIs(data_ov129_021201a8[playerEntryOffset + 1], screenHorizontal + 8, screenVertical + 16,
+    DrawMatrixEntryOnLowerAsIs(gDigitGlyphEntryLists[playerEntryOffset + 1], screenHorizontal + 8, screenVertical + 16,
                                0);
 }
 

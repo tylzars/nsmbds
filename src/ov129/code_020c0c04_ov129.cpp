@@ -83,20 +83,20 @@ void RankRows::DrawRows() {
                 AddCenteredScreenOamEntry(1, column + 80, line, 536, 10, 1073741824, 0);
             } else {
                 if (value == -1) {
-                    DrawEntriesOnScreen(data_ov129_0211bc44[19], column + 46, line, drawMode, drawArg);
+                    DrawEntriesOnScreen(gMultiEntryLists[19], column + 46, line, drawMode, drawArg);
                 } else {
                     DrawSixDigitNumber(column + 48, line, seconds, drawMode, drawArg, alignment, glyphBase);
                 }
-                DrawEntriesOnScreen(data_ov129_0211bc44[27], column + 56, line - 6, drawMode, drawArg);
+                DrawEntriesOnScreen(gMultiEntryLists[27], column + 56, line - 6, drawMode, drawArg);
                 if (mRows[i].mValue == -1) {
-                    DrawEntriesOnScreen(data_ov129_0211bc44[19], column + 70, line, drawMode, drawArg);
+                    DrawEntriesOnScreen(gMultiEntryLists[19], column + 70, line, drawMode, drawArg);
                 } else {
                     if (hundredths < 10) {
                         DrawSixDigitNumber(column + 64, line, 0, drawMode, drawArg, alignment, glyphBase);
                     }
                     DrawSixDigitNumber(column + 72, line, hundredths, drawMode, drawArg, alignment, glyphBase);
                 }
-                DrawEntriesOnScreen(data_ov129_0211bc44[28], column + 80, line - 6, drawMode, drawArg);
+                DrawEntriesOnScreen(gMultiEntryLists[28], column + 80, line - 6, drawMode, drawArg);
             }
         } else {
             DrawNumberByDivision(column + 48, line, mRows[i].mValue, drawMode, drawArg, alignment, glyphBase);

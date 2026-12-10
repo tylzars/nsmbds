@@ -2,7 +2,7 @@
 
 #include "types.h"
 
-extern s32 data_ov129_021189a8;
-extern s32 data_ov129_021189ac;
-extern s32 data_ov129_021189b0;
-extern s32 data_ov129_021189bc;
+extern s32 gMultiRibbonApplySmallPitchEnd;
+extern s32 gMultiRibbonApplySmallPitchCenter;
+extern s32 gMultiRibbonApplyCrossedPitchEnd;
+extern s32 gMultiRibbonApplyCrossedPitchCenter;

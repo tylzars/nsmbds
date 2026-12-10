@@ -65,7 +65,7 @@
   a separate variable for the flag declared first, one counter variable for all the loops
   (PukupukuCreator::CreateNextRunChild).
 - A local in a register after the pointers stepped by the same loop where it should come before them -> a function-level
-  variable that already held another value earlier (UnkStruct_02105e3c::func_v9, UnkStruct_020ee5b0::func_v9).
+  variable that already held another value earlier (MultiBallScene::func_v9, UnkStruct_020ee5b0::func_v9).
 - Two values changed in place in a branch take the lowest saved registers of all, the locals around them shifted -> the
   scaled values inside the branch are locals of their own, the outer variables set once at its end
   (AddOamEntriesWithScaleAndAngle).
@@ -180,7 +180,7 @@
   store (TileMapView::ResetSlot).
 - A base address computed again after a call that took it as an argument -> a local set after the call.
 - An index saved to the stack and its row address made again after a call -> the index has a local, shared with the
-  earlier loops, and the first of the two reads uses the global it was set from (UnkStruct_02105e3c::func_v9).
+  earlier loops, and the first of the two reads uses the global it was set from (MultiBallScene::func_v9).
 - An index read from a global in several parts, in a register above a later address -> the global has the sign of its
   compare, and a part that calls between its stores reads the global itself, not a local (AddLineGlyphs).
 - An argument read from the data first, before the members of the call's other arguments change -> a local for it made
@@ -426,7 +426,7 @@
 - Two halves whose signs are fixed under conditions interleaved -> a local for each, both divided first, then the two
   `if`s.
 - A quotient by ten made twice, the second multiplied with `smull` -> `n % 10`, not `n - n / 10 * 10`
-  (UnkStruct_02105e3c::func_v9).
+  (MultiBallScene::func_v9).
 - A bit cleared with `mvn r, #0; sub r, r, b; and` -> `x &= -1 - b`, not `~b` (TileMapView::AdvanceFlagFadeImagesAndBg3Cycle).
 - `lsl r, v, #1` then `rsb r, r, #0` of a loaded value, in other registers than `-(v * 2)` gives -> `-2 * v`
   (texmtxCalc_flagR_).
@@ -933,7 +933,7 @@
   that take a `u32` index).
 - Two members set from the fields of one table entry, both loaded first, the second field's load in front -> a local for
   the second value before the first store, set to itself as `v = (u8) v` after it (UnkStruct_020ee5b0::func_v6,
-  Unk02105e3cB::UpdateTouchDragAndMove).
+  MultiBall::UpdateTouchDragAndMove).
 - A copied vector's members read through `add rN, base, #off`, not from the base -> a pointer to the member, then the
   copy from `*q` (UnkStruct_0212fae0::Draw, KoopaJr::RefreshAimRotation).
 - Four words more between a test and a store of one far member, its address made once -> the store written through the

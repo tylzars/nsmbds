@@ -79,7 +79,7 @@ void Card::DrawIfVisible() {
         } else {
             entryIndex = (mSuit * 13 + (mRank - 1)) * 2 + 3;
         }
-        DrawEntriesOnBoth(data_ov129_0211d12c[entryIndex], drawX, drawY, -1, mUnk_50);
+        DrawEntriesOnBoth(gCardImageEntryLists[entryIndex], drawX, drawY, -1, mUnk_50);
     }
     NopAfterDraw();
 }

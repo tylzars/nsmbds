@@ -480,7 +480,7 @@ s32 UnkStruct_020e0a30::DrawObject() {
     }
     mTargetChain->DrawSegmentsInRow();
     if (mHandlerFunc != data_ov129_02119db4_inline()) {
-        DrawMatrixEntryOnUpperAsIs(data_ov129_0211bc44[3], 128, 16, 0);
+        DrawMatrixEntryOnUpperAsIs(gMultiEntryLists[3], 128, 16, 0);
         DrawFourDigitNumberWithMatrix(128, 40, mSecondsRemaining, 1, 0, 2048, 0, 0);
     }
     return 1;
@@ -1281,7 +1281,7 @@ void CounterAddToken::DrawLiveItem() {
     s32 screenVertical = mPos.mY >> 12;
     DrawEntryByIndex(mPlayerIndex, screenHorizontal, screenVertical, -1, -1);
     s32 iconVertical = screenVertical + 16;
-    DrawMatrixEntryOnBothAsIs(data_ov129_0211bc44[mPlayerIndex + 8], screenHorizontal - 8, iconVertical, 0);
+    DrawMatrixEntryOnBothAsIs(gMultiEntryLists[mPlayerIndex + 8], screenHorizontal - 8, iconVertical, 0);
     s32 glyphBase;
     switch (mPlayerIndex) {
         case 0:
@@ -1304,7 +1304,7 @@ void CounterAddToken::DrawLiveItem() {
     if (mPlayerIndex == gOwnParticipantIndex) {
         return;
     }
-    DrawMatrixEntryOnBothAsIs(data_ov129_0211bc44[30], mTargetPos.mX >> 12, (mTargetPos.mY - 32768) >> 12, 0);
+    DrawMatrixEntryOnBothAsIs(gMultiEntryLists[30], mTargetPos.mX >> 12, (mTargetPos.mY - 32768) >> 12, 0);
 }
 
 void CounterRemoveToken::StartAtPosWithIndex(PlaneVector *startPos, s16 playerIndex) {
@@ -1332,7 +1332,7 @@ void CounterRemoveToken::DrawLiveItem() {
     s32 screenVertical = mPos.mY >> 12;
     DrawEntryByIndex(mPlayerIndex, screenHorizontal, screenVertical, -1, -1);
     screenVertical = (s32) (screenVertical + 16);
-    DrawMatrixEntryOnBothAsIs(data_ov129_0211bc44[mPlayerIndex + 14], screenHorizontal - 8, screenVertical, 0);
+    DrawMatrixEntryOnBothAsIs(gMultiEntryLists[mPlayerIndex + 14], screenHorizontal - 8, screenVertical, 0);
     s32 glyphBase;
     switch (mPlayerIndex) {
         case 0:
@@ -1360,7 +1360,7 @@ void CounterRemoveToken::DrawLiveItem() {
     if (mPlayerIndex == gOwnParticipantIndex) {
         return;
     }
-    DrawMatrixEntryOnBothAsIs(data_ov129_0211bc44[30], mTargetPos.mX >> 12, mTargetPos.mY - 163840 >> 12, 0);
+    DrawMatrixEntryOnBothAsIs(gMultiEntryLists[30], mTargetPos.mX >> 12, mTargetPos.mY - 163840 >> 12, 0);
 }
 
 CounterRemoveToken::~CounterRemoveToken() {}

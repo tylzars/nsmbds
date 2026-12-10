@@ -362,7 +362,7 @@ void UnkStruct_020e41d4::DrawLifeIcons() {
             iconVertical = entryVertical;
             for (j = 0; j < 3; j++) {
                 if (j >= livesRemaining) {
-                    DrawMatrixEntryOnBothAsIs(data_ov129_0211bc44[1], iconHorizontal, iconVertical, NULL);
+                    DrawMatrixEntryOnBothAsIs(gMultiEntryLists[1], iconHorizontal, iconVertical, NULL);
                 } else {
                     DrawEntriesOnBoth(data_ov129_0211bccc[sideIndex], iconHorizontal, iconVertical, -1, -1);
                 }

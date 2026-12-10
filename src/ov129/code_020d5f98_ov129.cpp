@@ -855,10 +855,10 @@ s32 UnkStruct_020d9000::DrawObject() {
             s32 drawY;
             s32 drawMode;
             s32 payoutAmount = mPayoutAmountByPlayer[i];
-            void *signImage = data_ov129_0211bc44[10];
+            void *signImage = gMultiEntryLists[10];
             if (payoutAmount < 0) {
                 payoutAmount = -payoutAmount;
-                signImage = data_ov129_0211bc44[16];
+                signImage = gMultiEntryLists[16];
             }
             if (i == gOwnParticipantIndex) {
                 drawX = localDrawX;

@@ -1045,7 +1045,7 @@ void PaddleBallScene::DrawLives() {
             if (j < mLivesRemaining[i]) {
                 DrawMatrixEntryOnBothAsIs(gBallImageTable[2], column, line, 0);
             } else {
-                DrawMatrixEntryOnBothAsIs(data_ov129_0211bc44[1], column, line, 0);
+                DrawMatrixEntryOnBothAsIs(gMultiEntryLists[1], column, line, 0);
             }
             column += 18;
         }

@@ -1337,7 +1337,7 @@ void UnkStruct_020dbc74::DrawPenalties() {
             s32 drawLeft = mPenalties[i].mPosX >> 12;
             s32 drawTop = mPenalties[i].mPosY >> 12;
             u8 playerIndex = mPenalties[i].mPlayerIndex;
-            DrawMatrixEntryOnLowerAsIs(data_ov129_0211bc44[playerIndex + 14], drawLeft - 8, drawTop, 0);
+            DrawMatrixEntryOnLowerAsIs(gMultiEntryLists[playerIndex + 14], drawLeft - 8, drawTop, 0);
             s32 imageBlockOffset;
             switch (playerIndex) {
                 case 0:
@@ -1356,7 +1356,7 @@ void UnkStruct_020dbc74::DrawPenalties() {
                     imageBlockOffset = 60;
                     break;
             }
-            DrawMatrixEntryOnLowerAsIs(data_ov129_021201a8[imageBlockOffset + 2], drawLeft + 8, drawTop, 0);
+            DrawMatrixEntryOnLowerAsIs(gDigitGlyphEntryLists[imageBlockOffset + 2], drawLeft + 8, drawTop, 0);
         }
     }
 }

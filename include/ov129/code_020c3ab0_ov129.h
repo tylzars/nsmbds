@@ -6,6 +6,9 @@
 
 class MultiRibbon;
 
+#define MULTI_RIBBON_STATUS_FREE 0
+#define MULTI_RIBBON_STATUS_NO_CROSSING 1
+#define MULTI_RIBBON_STATUS_CROSSING_APPLIED 3
 typedef void (MultiRibbon::*Unk020c3ab0Fn)();
 
 // MultiRibbon: a 4x4 grid of vertices between two touch points; a target that crosses its line is written a contact

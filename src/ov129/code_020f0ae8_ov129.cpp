@@ -979,7 +979,7 @@ void MultiFlyerShotScene::DrawScorePopups() {
                             break;
                     }
 
-                    DrawEntryOnScreenWithNullMatrix(data_ov129_021201a8[digit + digitSetOffset],
+                    DrawEntryOnScreenWithNullMatrix(gDigitGlyphEntryLists[digit + digitSetOffset],
                                                     drawHorizontal + digitHorizontalOffset, drawVertical, -1, 0);
                     score /= 10;
                     digitHorizontalOffset -= 14;
@@ -1527,7 +1527,7 @@ void MultiFlyerShotScene::DrawSecondsRemaining() {
     }
     s32 layerOffset = GetScreenGap();
     s32 drawVertical = (mEntriesAndCounters.mOffset.mY >> 12) - 184 - layerOffset;
-    DrawMatrixEntryOnBothAsIs(data_ov129_0211bc44[3], 128, drawVertical, 0);
+    DrawMatrixEntryOnBothAsIs(gMultiEntryLists[3], 128, drawVertical, 0);
     DrawNumberByDivision(128, drawVertical + 16, mSecondsRemaining, -1, 0, 0, 0);
 }
 

@@ -186,7 +186,7 @@ s32 UnkStruct_020def04::DrawObject() {
         DrawEntryByIndex(mCurrentPlayer, 128, 144, -1, -1);
         s32 glyphBase;
         if (mUnk_23fc == 1) {
-            DrawMatrixEntryOnLowerAsIs(data_ov129_0211bc44[mCurrentPlayer + 8], 120, 160, 0);
+            DrawMatrixEntryOnLowerAsIs(gMultiEntryLists[mCurrentPlayer + 8], 120, 160, 0);
             switch (mCurrentPlayer) {
                 case 0:
                     glyphBase = 20;
@@ -206,7 +206,7 @@ s32 UnkStruct_020def04::DrawObject() {
             }
             DrawNumberByDivision(136, 160, 1, 0, 0, 1, glyphBase);
         } else {
-            DrawMatrixEntryOnLowerAsIs(data_ov129_0211bc44[mCurrentPlayer + 14], 120, 160, 0);
+            DrawMatrixEntryOnLowerAsIs(gMultiEntryLists[mCurrentPlayer + 14], 120, 160, 0);
             switch (mCurrentPlayer) {
                 case 0:
                     glyphBase = 20;

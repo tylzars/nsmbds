@@ -233,12 +233,12 @@ void func_ov129_020b91cc(s32 a) {
 }
 
 void func_ov129_020b9194(s32 drawX, s32 drawY, s32 drawMode, s32 drawArg) {
-    DrawEntryOnScreenWithNullMatrix(data_ov129_0211bc44[2], drawX, drawY, drawMode, drawArg);
+    DrawEntryOnScreenWithNullMatrix(gMultiEntryLists[2], drawX, drawY, drawMode, drawArg);
 }
 
 void DrawCenteredTimerAndEntry(s32 value) {
     DrawNumberByDivision(128, 12, value, 1, 0, 0, 0);
-    DrawMatrixEntryOnUpperAsIs(data_ov129_0211bc44[3], 96, 12, 0);
+    DrawMatrixEntryOnUpperAsIs(gMultiEntryLists[3], 96, 12, 0);
 }
 
 void UnkStruct_020b9698::DrawAlternatingEntry(s32 drawX, s32 drawY) {
@@ -248,7 +248,7 @@ void UnkStruct_020b9698::DrawAlternatingEntry(s32 drawX, s32 drawY) {
     } else {
         entryIndex = 21;
     }
-    DrawEntriesOnLower(data_ov129_0211bc44[entryIndex], drawX, drawY, -1, -1);
+    DrawEntriesOnLower(gMultiEntryLists[entryIndex], drawX, drawY, -1, -1);
 }
 
 void DrawEntryByIndex(s32 entryIndex, s32 drawX, s32 drawY, s32 drawMode, s32 drawArg) {
@@ -296,11 +296,11 @@ void DrawNumberByDivision(s32 drawX, s32 drawY, s32 value, s32 drawMode, s32 dra
             break;
     }
     if (value == 0) {
-        DrawEntryOnScreenWithNullMatrix(data_ov129_021201a8[glyphBase], drawX, drawY, drawMode, drawArg);
+        DrawEntryOnScreenWithNullMatrix(gDigitGlyphEntryLists[glyphBase], drawX, drawY, drawMode, drawArg);
         return;
     }
     while (value > 0) {
-        DrawEntryOnScreenWithNullMatrix(data_ov129_021201a8[value % 10 + glyphBase], drawX + offset, drawY, drawMode,
+        DrawEntryOnScreenWithNullMatrix(gDigitGlyphEntryLists[value % 10 + glyphBase], drawX + offset, drawY, drawMode,
                                         drawArg);
         value /= 10;
         offset -= 16;
@@ -333,22 +333,22 @@ void DrawFourDigitNumberWithMatrix(s32 drawX, s32 drawY, s32 value, s32 drawMode
     }
     data_02080304_inline4(matrix, angle, scale);
     if (thousands != 0) {
-        DrawMatrixEntryOnScreen(data_ov129_021201a8[thousands + glyphBase], drawX - 48, drawY, drawMode, drawArg,
+        DrawMatrixEntryOnScreen(gDigitGlyphEntryLists[thousands + glyphBase], drawX - 48, drawY, drawMode, drawArg,
                                 matrix);
-        DrawMatrixEntryOnScreen(data_ov129_021201a8[hundreds + glyphBase], drawX - 16, drawY, drawMode, drawArg,
+        DrawMatrixEntryOnScreen(gDigitGlyphEntryLists[hundreds + glyphBase], drawX - 16, drawY, drawMode, drawArg,
                                 matrix);
-        DrawMatrixEntryOnScreen(data_ov129_021201a8[tens + glyphBase], drawX + 16, drawY, drawMode, drawArg, matrix);
+        DrawMatrixEntryOnScreen(gDigitGlyphEntryLists[tens + glyphBase], drawX + 16, drawY, drawMode, drawArg, matrix);
         drawX += 48;
     } else if (hundreds != 0) {
-        DrawMatrixEntryOnScreen(data_ov129_021201a8[hundreds + glyphBase], drawX - 32, drawY, drawMode, drawArg,
+        DrawMatrixEntryOnScreen(gDigitGlyphEntryLists[hundreds + glyphBase], drawX - 32, drawY, drawMode, drawArg,
                                 matrix);
-        DrawMatrixEntryOnScreen(data_ov129_021201a8[tens + glyphBase], drawX, drawY, drawMode, drawArg, matrix);
+        DrawMatrixEntryOnScreen(gDigitGlyphEntryLists[tens + glyphBase], drawX, drawY, drawMode, drawArg, matrix);
         drawX += 32;
     } else if (tens != 0) {
-        DrawMatrixEntryOnScreen(data_ov129_021201a8[tens + glyphBase], drawX - 16, drawY, drawMode, drawArg, matrix);
+        DrawMatrixEntryOnScreen(gDigitGlyphEntryLists[tens + glyphBase], drawX - 16, drawY, drawMode, drawArg, matrix);
         drawX += 16;
     }
-    DrawMatrixEntryOnScreen(data_ov129_021201a8[value + glyphBase], drawX, drawY, drawMode, drawArg, matrix);
+    DrawMatrixEntryOnScreen(gDigitGlyphEntryLists[value + glyphBase], drawX, drawY, drawMode, drawArg, matrix);
 }
 
 void DrawSixDigitNumber(s32 drawX, s32 drawY, s32 value, s32 drawMode, s32 drawArg, s32 alignment, s32 glyphBase) {
@@ -398,7 +398,7 @@ void DrawSixDigitNumber(s32 drawX, s32 drawY, s32 value, s32 drawMode, s32 drawA
             drawX -= 40;
         }
         for (j = 5, i = 0; i < 5; i++, j--) {
-            DrawEntryOnScreenWithNullMatrix(data_ov129_021201a8[glyphBase + digits[j]], drawX, drawY, drawMode,
+            DrawEntryOnScreenWithNullMatrix(gDigitGlyphEntryLists[glyphBase + digits[j]], drawX, drawY, drawMode,
                                             drawArg);
             drawX += 8;
         }
@@ -409,7 +409,7 @@ void DrawSixDigitNumber(s32 drawX, s32 drawY, s32 value, s32 drawMode, s32 drawA
             drawX -= 32;
         }
         for (i = 4, j = 0; j < 4; j++, i--) {
-            DrawEntryOnScreenWithNullMatrix(data_ov129_021201a8[glyphBase + digits[i]], drawX, drawY, drawMode,
+            DrawEntryOnScreenWithNullMatrix(gDigitGlyphEntryLists[glyphBase + digits[i]], drawX, drawY, drawMode,
                                             drawArg);
             drawX += 8;
         }
@@ -420,7 +420,7 @@ void DrawSixDigitNumber(s32 drawX, s32 drawY, s32 value, s32 drawMode, s32 drawA
             drawX -= 24;
         }
         for (i = 3, j = 0; j < 3; j++, i--) {
-            DrawEntryOnScreenWithNullMatrix(data_ov129_021201a8[glyphBase + digits[i]], drawX, drawY, drawMode,
+            DrawEntryOnScreenWithNullMatrix(gDigitGlyphEntryLists[glyphBase + digits[i]], drawX, drawY, drawMode,
                                             drawArg);
             drawX += 8;
         }
@@ -431,7 +431,7 @@ void DrawSixDigitNumber(s32 drawX, s32 drawY, s32 value, s32 drawMode, s32 drawA
             drawX -= 16;
         }
         for (i = 2, j = 0; j < 2; j++, i--) {
-            DrawEntryOnScreenWithNullMatrix(data_ov129_021201a8[glyphBase + digits[i]], drawX, drawY, drawMode,
+            DrawEntryOnScreenWithNullMatrix(gDigitGlyphEntryLists[glyphBase + digits[i]], drawX, drawY, drawMode,
                                             drawArg);
             drawX += 8;
         }
@@ -441,10 +441,10 @@ void DrawSixDigitNumber(s32 drawX, s32 drawY, s32 value, s32 drawMode, s32 drawA
         } else if (alignment == 1) {
             drawX -= 8;
         }
-        DrawEntryOnScreenWithNullMatrix(data_ov129_021201a8[glyphBase + digits[1]], drawX, drawY, drawMode, drawArg);
+        DrawEntryOnScreenWithNullMatrix(gDigitGlyphEntryLists[glyphBase + digits[1]], drawX, drawY, drawMode, drawArg);
         drawX += 8;
     }
-    DrawEntryOnScreenWithNullMatrix(data_ov129_021201a8[digits[0] + glyphBase], drawX, drawY, drawMode, drawArg);
+    DrawEntryOnScreenWithNullMatrix(gDigitGlyphEntryLists[digits[0] + glyphBase], drawX, drawY, drawMode, drawArg);
 }
 
 void UnkStruct_020b9698::func_v31() {}
