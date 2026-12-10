@@ -209,7 +209,7 @@ void LoadFont(Unk02057268 *a, u32 b) {
 
 u32 ReadWordReversed(void *a) {
     u8 b[8];
-    u8 *s = (u8 *) a + 4;
+    u8 *s = (u8 *) a + sizeof(u32);
     u8 *d = b;
 
     while (s != a) {
