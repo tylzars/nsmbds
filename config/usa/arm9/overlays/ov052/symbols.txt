@@ -239,11 +239,11 @@ gSelectionPaletteOffsets kind:data(any) addr:0x0215af18
 gBg1BitsByIndex kind:data(word[2]) addr:0x0215af1c
 gSearchMessageByKind kind:data(word[3]) addr:0x0215af24
 gCoinIconsLayoutByCharacter kind:data(any) addr:0x0215af30
-__sinit_code_021535a0.cpp kind:function(arm,size=0x34) addr:0x0215af88 local
-__sinit_code_021570b0.cpp kind:function(arm,size=0x2b8) addr:0x0215afbc local
+__sinit_settings_screen.cpp kind:function(arm,size=0x34) addr:0x0215af88 local
+__sinit_opponent_search_screen.cpp kind:function(arm,size=0x2b8) addr:0x0215afbc local
 __sinit_code_02159680.cpp kind:function(arm,size=0x33c) addr:0x0215b274 local
-.p__sinit_code_021535a0.cpp kind:data(word) addr:0x0215b5b0 local
-.p__sinit_code_021570b0.cpp kind:data(word) addr:0x0215b5b4 local
+.p__sinit_settings_screen.cpp kind:data(word) addr:0x0215b5b0 local
+.p__sinit_opponent_search_screen.cpp kind:data(word) addr:0x0215b5b4 local
 .p__sinit_code_02159680.cpp kind:data(word) addr:0x0215b5b8 local
 gTwoPlayerCourseIntroScreenKind kind:data(any) addr:0x0215b5c0
 data_ov052_0215b618 kind:data(any) addr:0x0215b618

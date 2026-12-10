@@ -11,7 +11,7 @@ src/ov127/code_020a9140_ov127.cpp:
     .data       start:0x020a9140 end:0x020b16cc
 
 // provisional: file name and boundaries
-src/ov127/code_020986e0_ov127.cpp:
+src/ov127/scene.cpp:
     complete
     .text       start:0x020986e0 end:0x02099c38
     .init       start:0x020a8774 end:0x020a8788
@@ -21,12 +21,12 @@ src/ov127/code_020986e0_ov127.cpp:
     .bss        start:0x020b6f20 end:0x020b6f60
 
 // provisional: file name and boundaries
-src/ov127/code_02099c38_ov127.cpp:
+src/ov127/matrix_entry.cpp:
     complete
     .text       start:0x02099c38 end:0x0209a798
 
 // provisional: file name and boundaries
-src/ov127/code_0209a798_ov127.cpp:
+src/ov127/touch_button.cpp:
     complete
     .text       start:0x0209a798 end:0x0209ce28
     .init       start:0x020a8788 end:0x020a8f40
@@ -36,14 +36,14 @@ src/ov127/code_0209a798_ov127.cpp:
     .bss        start:0x020b6f60 end:0x020b8610
 
 // provisional: file name and boundaries
-src/ov127/code_0209ce28_ov127.cpp:
+src/ov127/dealer.cpp:
     complete
     .text       start:0x0209ce28 end:0x0209f188
     .rodata     start:0x020a6d0c end:0x020a6dd0
     .data       start:0x020b19cc end:0x020b1b14
 
 // provisional: file name and boundaries
-src/ov127/code_0209f188_ov127.cpp:
+src/ov127/part_dropper.cpp:
     complete
     .text       start:0x0209f188 end:0x0209fd20
     .rodata     start:0x020a6dd0 end:0x020a6e0c
@@ -51,7 +51,7 @@ src/ov127/code_0209f188_ov127.cpp:
     .bss        start:0x020b8610 end:0x020b8630
 
 // provisional: file name and boundaries
-src/ov127/code_0209fd20_ov127.cpp:
+src/ov127/floater.cpp:
     complete
     .text       start:0x0209fd20 end:0x020a34c4
     .init       start:0x020a8f40 end:0x020a8fa4
@@ -61,7 +61,7 @@ src/ov127/code_0209fd20_ov127.cpp:
     .bss        start:0x020b8630 end:0x020b8754
 
 // provisional: file name and boundaries
-src/ov127/code_020a34c4_ov127.cpp:
+src/ov127/character.cpp:
     complete
     .rodata     start:0x020a854c end:0x020a8774
     .text       start:0x020a34c4 end:0x020a4bf4

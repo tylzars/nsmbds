@@ -1,8 +1,8 @@
 #pragma once
 
 #include "types.h"
-#include "main/code_020132a0.h"
-#include "main/code_0201fb30.h"
+#include "main/screen_transition_process.h"
+#include "main/frame_counter.h"
 
 class CourseScene;
 struct OamSourceEntry;

@@ -1,0 +1,147 @@
+#include "ov101/i_tekkyu.h"
+#include "ov000/reactive_object.h"
+#include "ov000/code_020a25ac.h"
+#include "ov000/code_020a3e04.h"
+#include "main/code_0201b518.h"
+#include "main/code_02005230.h"
+#include "main/code_02009560.h"
+#include "main/code_02013c00.h"
+#include "code_0204430c.h"
+#include "ov101/unk_types.h"
+#include "autoload_3/data_0208b6e8.h"
+#include "autoload_2/code_0204c568.h"
+#include "code_02044cc8.h"
+
+inline Vector::Vector() {}
+
+const s16 data_ov101_0218742c[2] = {0x80, -0x80};
+const s32 gITekkyuPointDistances[2] = {0x48000, 0x20000};
+const s16 gITekkyuAngleZTable[4] = {0, 0x4000, -0x8000, -0x4000};
+const ColliderParams gITekkyuColliderParams = {0, 0, 0x10000, 0x10000, 4, 0, 0x83, 0, 0, ResolveEnemyOrPlayerContact};
+ProcessKindRecord gITekkyuRecord = {{CreateITekkyu, 0x82, 0x94}, LoadITekkyuFiles};
+
+Process *CreateITekkyu(void) {
+    return new ITekkyu;
+}
+
+BOOL LoadITekkyuFiles(void) {
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_I_TEKKYU_NSBMD, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_I_TEKKYU_NSBCA, 0);
+    return TRUE;
+}
+
+ITekkyu::ITekkyu() {
+    ITekkyuFn v1 = 0;
+    mCurrentFunc = v1;
+    mPrevFunc = v1;
+    mScale.x = 0x1000;
+    mScale.y = 0x1000;
+    mScale.z = 0x1000;
+}
+
+ITekkyu::~ITekkyu() {}
+
+BOOL ITekkyu::TryCreateModelsOrLocateTexture() {
+    return mITekkyuNsbmdAndNsbca.TryInitModelAndAnm(FindSlotFileData(FILE_ENEMY_I_TEKKYU_NSBMD),
+                                                    FindSlotFileData(FILE_ENEMY_I_TEKKYU_NSBCA), 0, 0, 0) != 0;
+}
+
+s32 ITekkyu::TryInitOnCreate() {
+    if (TryCreateFittedHeap(0x60, gProcessHeap) == 0) {
+        return FALSE;
+    }
+    mEndBoundsSize.mX = 0xb0;
+    mEndBoundsSize.mY = 0xb0;
+    mBoundsOffset.mX = 0;
+    mBoundsOffset.mY = 0;
+    mViewBoundsSize.mX = 0xb0;
+    mViewBoundsSize.mY = 0xb0;
+    u32 optionBits = mCreationParam;
+    mUnk_4d4 = data_ov101_0218742c[(optionBits >> 4) & 1];
+    mRotation.mAngleZ = gITekkyuAngleZTable[optionBits & 3];
+    for (s32 i = 0; i < 2; i++) {
+        mUnk_4ac[i].z = mPos.z;
+    }
+    mCollider.SetupCollider(this, &gITekkyuColliderParams, 0);
+    mCollider.mShapeKind = 1;
+    mCollider.AddToColliderList();
+    UpdateColliderAndPointsFromAngle();
+    return TRUE;
+}
+
+s32 ITekkyu::DrawObject() {
+    Vector drawPos;
+    Rotation drawRotation;
+    Vector drawScale(0x1000, 0x1000, 0x1000);
+    drawPos.x = mPos.x;
+    drawPos.y = mPos.y;
+    drawPos.z = mPos.z;
+    drawRotation.mAngleX = mRotation.mAngleX;
+    drawRotation.mAngleY = mRotation.mAngleY;
+    drawRotation.mAngleZ = mRotation.mAngleZ;
+    CallWrapPositionFunc(&drawPos, &drawRotation, 0);
+    WriteTranslationMatrix(&gScratchMatrix, drawPos.x, drawPos.y, drawPos.z);
+    ConcatRotationMatrixZ(&gScratchMatrix, drawRotation.mAngleZ);
+    mITekkyuNsbmdAndNsbca.mDrawMatrix = gScratchMatrix;
+    mITekkyuNsbmdAndNsbca.DrawWithScale(&drawScale);
+    return TRUE;
+}
+
+BOOL ITekkyu::AdvanceNormalState() {
+    AdvanceCurrentFuncOrDefault(0);
+    mITekkyuNsbmdAndNsbca.mFrameIndexCounter.AdvanceFrame();
+    RequestEndIfOutOfBounds(0);
+    return TRUE;
+}
+
+BOOL ITekkyu::SetCurrentFunc(ITekkyuFn newFunc, s32 funcArgument) {
+    if (mCurrentFunc != newFunc) {
+        if (mCurrentFunc != 0) {
+            mCurrentFuncStep = -1;
+            (this->*mCurrentFunc)(funcArgument);
+        }
+        mPrevFunc = mCurrentFunc;
+        mCurrentFunc = newFunc;
+        mCurrentFuncStep = 0;
+        (this->*mCurrentFunc)(funcArgument);
+    }
+    return TRUE;
+}
+
+void ITekkyu::AdvanceCurrentFuncOrDefault(s32 funcArgument) {
+    if (mCurrentFunc == 0) {
+        SetCurrentFunc(&ITekkyu::AdvanceRotationState, 0);
+    }
+    (this->*mCurrentFunc)(funcArgument);
+}
+
+BOOL ITekkyu::AdvanceRotationState(s32 a) {
+    s8 currentStep = mCurrentFuncStep;
+    if (currentStep != -1) {
+        switch (currentStep) {
+            case 0:
+                mCurrentFuncStep = currentStep + 1;
+                break;
+
+            default:
+                mRotation.mAngleZ = mRotation.mAngleZ + mUnk_4d4;
+                UpdateColliderAndPointsFromAngle();
+                break;
+        }
+    }
+    return TRUE;
+}
+
+void ITekkyu::UpdateColliderAndPointsFromAngle() {
+    u16 angle = mRotation.mAngleZ;
+    s16 tableSecond = data_02080304[(angle >> 4) * 2 + 1];
+    s16 tableFirst = data_02080304[(angle >> 4) * 2];
+    s32 offsetX = MUL_FIXED12_ROUNDED(gITekkyuPointDistances[0], tableSecond);
+    s32 offsetY = MUL_FIXED12_ROUNDED(gITekkyuPointDistances[0], tableFirst);
+    mCollider.mParams.mOffsetX = offsetX;
+    mCollider.mParams.mOffsetY = offsetY - 0x3000;
+    mUnk_4ac[0].x = mPos.x + offsetX;
+    mUnk_4ac[0].y = mPos.y + offsetY;
+    mUnk_4ac[1].x = mPos.x + MUL_FIXED12_ROUNDED(gITekkyuPointDistances[1], tableSecond);
+    mUnk_4ac[1].y = mPos.y + MUL_FIXED12_ROUNDED(gITekkyuPointDistances[1], tableFirst);
+}

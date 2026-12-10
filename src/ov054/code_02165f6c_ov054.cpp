@@ -5,7 +5,7 @@
 #include "main/code_02006b64.h"
 #include "ov000/code_020b16a0.h"
 #include "ov010/code_020d9fe4.h"
-#include "ov010/code_020f3860.h"
+#include "ov010/tile_follower_quad_grid.h"
 #include "ov054/unk_types.h"
 #include "registers.h"
 #include "code_02066e98.h"

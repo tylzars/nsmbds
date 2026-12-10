@@ -40,8 +40,8 @@ gAfterLookShiftX kind:data(any) addr:0x0217c4cc
 gEntryTargetOffsetY kind:data(any) addr:0x0217c4dc
 gHeadColliderParams kind:data(any) addr:0x0217c4ec
 gBodyColliderParams kind:data(any) addr:0x0217c508
-__sinit_code_021799c0_ov077.cpp kind:function(arm,size=0x110) addr:0x0217c524 local
-.p__sinit_code_021799c0_ov077.cpp kind:data(word) addr:0x0217c634 local
+__sinit_wakaba.cpp kind:function(arm,size=0x110) addr:0x0217c524 local
+.p__sinit_wakaba.cpp kind:data(word) addr:0x0217c634 local
 gLookAngleZByFacing kind:data(any) addr:0x0217c640
 @3331 kind:data(any) addr:0x0217c644 local
 @3337 kind:data(any) addr:0x0217c64c local

@@ -1,8 +1,8 @@
 #include "ov040/code_02141e80_ov040.h"
 #include "autoload_2/code_0204c568.h"
-#include "ov040/code_02143b94_ov040.h"
+#include "ov040/peach_and_sign.h"
 #include "main/code_020119e8.h"
-#include "ov000/code_020986e0.h"
+#include "ov000/reactive_object.h"
 #include "ov010/code_02108bec.h"
 #include "ov010/code_020d775c.h"
 #include "ov000/code_020bbbdc.h"
@@ -14,7 +14,7 @@
 #include "ov000/code_020a25ac.h"
 #include "code_0205a340.h"
 #include "code_02044cc8.h"
-#include "ov000/code_020a12dc.h"
+#include "ov000/course_scene.h"
 
 inline Vector::Vector() {}
 

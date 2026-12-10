@@ -74,10 +74,10 @@ gAllKindsSideBounds kind:data(any) addr:0x021752cc
 gAllKindsColliderParams kind:data(word[7]) addr:0x021752d8
 gMainColliderParams kind:data(any) addr:0x021752f4
 gSecondColliderParams kind:data(any) addr:0x02175310
-__sinit_code_021726c0_ov056.cpp kind:function(arm,size=0x68) addr:0x0217532c local
-__sinit_code_02173e1c_ov056.cpp kind:function(arm,size=0xb0) addr:0x02175394 local
-.p__sinit_code_021726c0_ov056.cpp kind:data(word) addr:0x02175444 local
-.p__sinit_code_02173e1c_ov056.cpp kind:data(word) addr:0x02175448 local
+__sinit_throwing_bros.cpp kind:function(arm,size=0x68) addr:0x0217532c local
+__sinit_sledge_bros.cpp kind:function(arm,size=0xb0) addr:0x02175394 local
+.p__sinit_throwing_bros.cpp kind:data(word) addr:0x02175444 local
+.p__sinit_sledge_bros.cpp kind:data(word) addr:0x02175448 local
 @3350 kind:data(any) addr:0x02175460 local
 @3346 kind:data(any) addr:0x02175468 local
 @3348 kind:data(any) addr:0x02175470 local

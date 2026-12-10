@@ -1,0 +1,112 @@
+#include "main/code_02025f50.h"
+#include "main/code_020046d8.h"
+#include "main/code_02007f70.h"
+#include "main/g3x_init.h"
+#include "main/screen_oam.h"
+#include "code_02066e98.h"
+#include "code_01ffc968.h"
+#include "code_01ff9010.h"
+#include "code_02060d30.h"
+#include "code_02061d7c.h"
+#include "code_02063894.h"
+#include "autoload_2/code_02043380.h"
+#include "code_020624c8.h"
+#include "registers.h"
+#include "autoload_3/data_0208b580.h"
+#include "autoload_3/data_0208b584.h"
+#include "main/code_02008a6c.h"
+
+#pragma thumb on
+BrightnessFade::~BrightnessFade() {}
+
+void BrightnessFade::UpdateFade() {
+    s32 a = mFadeLevel;
+    AdvanceFadeLevel();
+    if (mFadeLevel != a) {
+        a = -(mFadeLevel << 4) >> 12;
+        GXx_SetMasterBrightness_(&reg_GX_MASTER_BRIGHT, a);
+        GXx_SetMasterBrightness_(&reg_GXS_DB_MASTER_BRIGHT, a);
+        if (a <= -16) {
+            FlushCacheRangeOrAll(&gBrightnessFadeBgPlttEntry, 2);
+            GX_LoadBGPltt(&gBrightnessFadeBgPlttEntry, 0, 2);
+            GXS_LoadBGPltt(&gBrightnessFadeBgPlttEntry, 0, 2);
+        }
+    }
+}
+
+s32 BrightnessFade::StartFadeIn(s32 stepDivisor, s32 b) {
+    if (stepDivisor == 0) {
+        mFadeLevelPerFrame = -0x1000;
+    } else {
+        mFadeLevelPerFrame = FX_Div(-0x1000, stepDivisor << 12);
+    }
+    return IsFadeClear();
+}
+
+s32 BrightnessFade::StartFadeOut(s32 stepDivisor, s32 b) {
+    if (stepDivisor == 0) {
+        mFadeLevelPerFrame = 0x1000;
+    } else {
+        mFadeLevelPerFrame = FX_Div(0x1000, stepDivisor << 12);
+    }
+    return IsFaded();
+}
+
+BOOL BrightnessFade::IsFadeClear() {
+    if (mFadeLevel == 0) {
+        return TRUE;
+    }
+    return FALSE;
+}
+
+BOOL BrightnessFade::IsFaded() {
+    if (mFadeLevel == 0x1000) {
+        return TRUE;
+    }
+    return FALSE;
+}
+
+BOOL BrightnessFade::IsFading() {
+    if (IsFadeClear() == 0 && IsFaded() == 0) {
+        return TRUE;
+    }
+    return FALSE;
+}
+
+void BrightnessFade::SetFaded() {
+    mFadeLevel = 0x1000;
+}
+
+void BrightnessFade::SetFadeClear() {
+    mFadeLevel = 0;
+}
+
+void BrightnessFade::AdvanceFadeLevel() {
+    s32 a = mFadeLevelPerFrame;
+    s32 targetValue = a >= 0 ? 0x1000 : 0;
+    if (a < 0) {
+        a = -a;
+    }
+    ApproachTargetValue(&mFadeLevel, targetValue, a);
+}
+
+BlendBrightnessFade::~BlendBrightnessFade() {}
+
+void BlendBrightnessFade::UpdateFade() {
+    s32 a = mFadeLevel;
+    AdvanceFadeLevel();
+    if (mFadeLevel != a) {
+        s32 scale = mIsPositiveBrightness != 0 ? 16 : -16;
+        a = (mFadeLevel * scale) >> 12;
+        if (a != 0) {
+            G2x_SetBlendBrightness_(&reg_G2_BLDCNT, 63, a);
+            G2x_SetBlendBrightness_(&reg_G2S_DB_BLDCNT, 63, a);
+        } else {
+            reg_G2_BLDCNT = 0;
+            reg_G2S_DB_BLDCNT = 0;
+        }
+    }
+}
+#pragma thumb off
+
+u16 gBrightnessFadeBgPlttEntry;

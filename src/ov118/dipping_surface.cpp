@@ -1,0 +1,349 @@
+#include "ov118/w_turntable.h"
+#include "main/code_020119e8.h"
+#include "registers.h"
+#include "ov000/reactive_object.h"
+#include "ov010/hanging_strip.h"
+#include "main/code_02005230.h"
+#include "main/code_02009560.h"
+#include "main/bounds_outside_view.h"
+#include "main/code_02013c00.h"
+#include "main/smoothed_value.h"
+#include "code_0204430c.h"
+#include "code_01ffef50.h"
+#include "autoload_2/code_0204c568.h"
+#include "ov118/unk_types.h"
+#include "ov010/code_02108bec.h"
+#include "main/code_02006b64.h"
+#include "code_01ff9010.h"
+#include "code_02061d7c.h"
+#include "ov011/slot_player_state.h"
+#include "autoload_3/data_02085b10.h"
+#include "main/code_020204d0.h"
+#include "ov118/dipping_surface.h"
+
+inline Vector::Vector() {}
+inline AngleLine::~AngleLine() {}
+void Dip::NopAdvance() {}
+
+void Dip::AdvanceEaseToLowestY() {
+    s32 currentY = mPos.mY;
+    s32 lowestY = mLowestY;
+    s32 lowestYGap = lowestY - currentY;
+    if (lowestYGap >= 0) {
+        mIsGiant = 0;
+        mAdvanceFunc = &Dip::NopAdvance;
+        return;
+    }
+    s32 easeStep = (lowestYGap >> 3) - 0x200;
+    if (easeStep < -0x2000) {
+        easeStep = -0x2000;
+    }
+    currentY += easeStep;
+    if (currentY < lowestY) {
+        currentY = lowestY;
+    }
+    mPos.mY = currentY;
+}
+
+void Dip::Reset(s32 surfaceY) {
+    mAdvanceFunc = &Dip::NopAdvance;
+    mPos.mX = 0;
+    mPos.mY = 0;
+    mLowestY = 0;
+    mSurfaceY = surfaceY;
+    mPlayerSlot = 0;
+    mIsGiant = 0;
+}
+
+void Dip::Start(PlaneVector *position, u32 slot, s32 minLowestY) {
+    if (mAdvanceFunc == &Dip::AdvanceEaseToLowestY) {
+        return;
+    }
+    if (slot >= 2) {
+        return;
+    }
+    SlotPlayer *player = GetObjectBySlot(slot);
+    if (player == NULL) {
+        return;
+    }
+    BOOL isGiant = player->mPower == SLOT_PLAYER_STATE_POWER_GIANT;
+    if (isGiant) {
+        mIsGiant = 1;
+    } else {
+        mIsGiant = 0;
+    }
+    mPos.mX = position->mX;
+    mPos.mY = position->mY;
+    mPlayerSlot = slot;
+    s32 lowestY = position->mY - 0x20000;
+    if (lowestY < minLowestY) {
+        lowestY = minLowestY;
+    }
+    mLowestY = lowestY;
+    mAdvanceFunc = &Dip::AdvanceEaseToLowestY;
+}
+
+static inline s32 func_ov118_0218f188_inline(s32 v3) {
+    return v3 + 0x8000;
+}
+
+BOOL Dip::TryGetPos(PlaneVector *outPos) {
+    if (mAdvanceFunc == &Dip::NopAdvance) {
+        return FALSE;
+    }
+    outPos->mX = mPos.mX;
+    outPos->mY = mPos.mY;
+    return TRUE;
+}
+
+Segment::Segment() {}
+
+Dip::Dip() {}
+
+Process *CreateDippingSurface(void) {
+    return new DippingSurface;
+}
+
+void DippingSurface::InitSegments(s32 bottom) {
+    s32 leftEdge = 0;
+    s32 rightEdge = 0;
+    Segment *segment = mSegments;
+    Segment *segmentsEnd = mSegmentsEnd;
+    do {
+        rightEdge += 0x10000;
+        segment->mBounds.InitWithBounds(this, leftEdge, 0, rightEdge, bottom, NULL, NULL, NULL, 0, 0, NULL);
+        segment->mBounds.AddToList();
+        segment->mRiseSpeed = 0x200;
+        segment->mTimer = 0;
+        segment++;
+        leftEdge += 0x10000;
+    } while (segment < segmentsEnd);
+}
+
+void DippingSurface::UpdateSegmentBounds() {
+    Segment *segment = mSegments;
+    Segment *segmentsEnd = mSegmentsEnd;
+    do {
+        segment->mBounds.RefreshBounds();
+        segment++;
+    } while (segment < segmentsEnd);
+}
+
+void DippingSurface::RemoveSegmentsFromList() {
+    Segment *segment = mSegments;
+    Segment *segmentsEnd = mSegmentsEnd;
+    do {
+        segment->mBounds.RemoveFromList();
+        segment++;
+    } while (segment < segmentsEnd);
+}
+
+void DippingSurface::UpdateSegmentRise() {
+    Segment *segment = mSegments;
+    Segment *segmentsEnd = mSegmentsEnd;
+    do {
+        PlaneVector *localTopLeft = &segment->mBounds.mLocalTopLeft;
+        PlaneVector top = *localTopLeft;
+        PlaneVector *localBottomRight = &segment->mBounds.mLocalBottomRight;
+        PlaneVector bottom = *localBottomRight;
+        if (segment->mTimer != 0) {
+            top.mY += 0x200;
+            segment->mTimer--;
+        } else {
+            s32 riseSpeed = segment->mRiseSpeed + 0x500;
+            if (riseSpeed > 0x2800) {
+                riseSpeed = 0x2800;
+            }
+            segment->mRiseSpeed = riseSpeed;
+            s32 riseStep = (-top.mY >> 4) + 0x200;
+            if (riseStep > 0x2800) {
+                riseStep = 0x2800;
+            }
+            if (riseSpeed <= riseStep) {
+                riseStep = riseSpeed;
+            }
+            top.mY += riseStep;
+        }
+        if (top.mY > 0) {
+            top.mY = 0;
+        }
+        PlaneVector newTopLeft = top;
+        PlaneVector newBottomRight = bottom;
+        segment->mBounds.SetLocalBoundsFromVectors(&newTopLeft, &newBottomRight, NULL);
+        segment++;
+    } while (segment < segmentsEnd);
+}
+
+void DippingSurface::UpdateContactsAndStartDips() {
+    Segment *segmentsEnd = mSegmentsEnd;
+    Segment *segment = mSegments;
+    do {
+        for (TileContact *contact = segment->mBounds.mAttachedContacts[0]; contact != NULL;
+             contact = contact->mNextAttached[0]) {
+            Unk0218f498A *owner = (Unk0218f498A *) contact->mOwner;
+            if (owner != NULL && owner->mGroup == 1) {
+                PlaneVector *position = &owner->mPos;
+                position->mY = segment->mBounds.mLocalTopLeft.mY + mPos.y;
+                if (owner->mUnk_778 & PLAYER_FLAG_GROUND_POUND_DIVE) {
+                    s8 slot = owner->mOwnerSlot;
+                    if ((u32) slot < 2) {
+                        PlaneVector dipPos;
+                        dipPos.mX = position->mX;
+                        dipPos.mX = dipPos.mX - mPos.x;
+                        dipPos.mY = position->mY;
+                        dipPos.mY = dipPos.mY - mPos.y;
+                        mDips[slot].Start(&dipPos, slot, mMinLowestY);
+                    }
+                }
+            }
+        }
+        segment++;
+    } while (segment < segmentsEnd);
+}
+
+void DippingSurface::InitControlPoints() {
+    PlaneVector *pointCursor = mControlPoints;
+    s32 horizontalPos = 0;
+    PlaneVector *pointsEnd = &mControlPoints[mSegmentCount * 2 + 2];
+    mControlPointsEnd = pointsEnd;
+    do {
+        pointCursor[0].mX = horizontalPos;
+        pointCursor[0].mY = 0;
+        pointCursor[1].mX = horizontalPos;
+        pointCursor[1].mY = 0;
+        pointCursor += 2;
+        horizontalPos += 0x10000;
+    } while (pointCursor < pointsEnd);
+}
+
+void DippingSurface::ResetDips() {
+    s32 surfaceY = mPos.y;
+    Dip *dip = mDips;
+    Dip *dipsEnd = dip + 2;
+    do {
+        dip->Reset(surfaceY);
+        dip++;
+    } while (dip < dipsEnd);
+}
+
+void DippingSurface::AdvanceDips() {
+    Dip *dip = mDips;
+    Dip *dipsEnd = dip + 2;
+    do {
+        (dip->*(dip->mAdvanceFunc))();
+        dip++;
+    } while (dip < dipsEnd);
+}
+
+void DippingSurface::LowerSegmentsToDips() {
+    u32 segmentCount = mSegmentCount;
+    s32 v7;
+    s32 lastSegmentIndex;
+    Segment *segment;
+    Dip *dip = mDips;
+    Dip *dipsEnd = dip + 2;
+    do {
+        PlaneVector dipPos;
+        if (dip->TryGetPos(&dipPos)) {
+            s32 dipHorizontalPos = dipPos.mX;
+            if (dip->mIsGiant) {
+                v7 = dipHorizontalPos - 0x18000;
+            } else {
+                v7 = dipHorizontalPos - 0x8000;
+            }
+            v7 = v7 - 0x800;
+            v7 >>= 16;
+            switch (dip->mIsGiant) {
+                default:
+                    lastSegmentIndex = v7 + 3;
+                    break;
+
+                case 0:
+                    lastSegmentIndex = v7 + 1;
+                    break;
+            }
+
+            segment = &mSegments[v7];
+            do {
+                if (v7 < segmentCount) {
+                    PlaneVector *localTopLeft = &segment->mBounds.mLocalTopLeft;
+                    PlaneVector top = *localTopLeft;
+                    if (top.mY > dipPos.mY) {
+                        top.mY = dipPos.mY;
+                        PlaneVector *localBottomRight = &segment->mBounds.mLocalBottomRight;
+                        PlaneVector bottom = *localBottomRight;
+                        {
+                            PlaneVector newTopLeft = top;
+                            PlaneVector newBottomRight = bottom;
+                            segment->mBounds.SetLocalBoundsFromVectors(&newTopLeft, &newBottomRight, NULL);
+                        }
+                        segment->mRiseSpeed = 0x200;
+                        segment->mTimer = 0x60;
+                    }
+                }
+                segment++;
+                v7++;
+            } while (v7 < lastSegmentIndex + 1);
+        }
+        dip++;
+    } while (dip < dipsEnd);
+}
+
+void DippingSurface::CopyHeightsToControlPoints() {
+    PlaneVector *pointCursor = &mControlPoints[1];
+    Segment *segmentsEnd = mSegmentsEnd;
+    Segment *segment = mSegments;
+    do {
+        s32 height = segment->mBounds.mLocalTopLeft.mY;
+        segment++;
+        pointCursor[0].mY = height;
+        pointCursor[1].mY = height;
+        pointCursor += 2;
+    } while (segment < segmentsEnd);
+}
+
+s32 DippingSurface::TryInitOnCreate() {
+    mSegmentsEnd = NULL;
+    mPendingReactions = 1;
+    mPos.z = 0xc0000;
+    u32 creationValue = mCreationParam;
+    s32 segmentCount = (creationValue & 0xf) + 1;
+    u32 bottom = -(((creationValue & 0xf0) >> 4) + 1) << 16;
+    mSegmentCount = segmentCount;
+    mSegmentsEnd = &mSegments[segmentCount];
+    mMinLowestY = func_ov118_0218f188_inline(bottom);
+    SetVertexCoord(&mBottomCoord, bottom);
+    InitSegments(bottom);
+    ResetDips();
+    InitControlPoints();
+    return 1;
+}
+
+BOOL DippingSurface::AdvanceNormalState() {
+    if (RequestEndIfOutOfBounds(0) != 0) {
+        return TRUE;
+    }
+    AdvanceDips();
+    UpdateSegmentRise();
+    LowerSegmentsToDips();
+    UpdateContactsAndStartDips();
+    UpdateSegmentBounds();
+    CopyHeightsToControlPoints();
+    return TRUE;
+}
+
+s32 DippingSurface::DrawObject() {
+    NNS_G3dGeFlushBuffer();
+    G3_LoadMtx43(&gViewMatrix);
+    DrawVertexStrip(&mBottomCoord, &mPos, mControlPoints, mControlPointsEnd, mCurvePoints);
+    return TRUE;
+}
+
+s32 DippingSurface::Release() {
+    if (mSegmentsEnd != NULL) {
+        RemoveSegmentsFromList();
+    }
+    return TRUE;
+}
+
+ProcessKindRecord gDippingSurfaceRecord = {{CreateDippingSurface, 0xc7, 0xf6}, 0};

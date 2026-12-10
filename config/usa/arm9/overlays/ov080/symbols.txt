@@ -96,12 +96,12 @@ gGamaguchiSideBounds kind:data(any) addr:0x0217d31c
 gGamaguchiTopBounds kind:data(any) addr:0x0217d328
 data_ov080_0217d334 kind:data(any) addr:0x0217d334
 gGamaguchiColliderParams kind:data(any) addr:0x0217d344
-__sinit_code_021799c0_ov080.cpp kind:function(arm,size=0x1d8) addr:0x0217d360 local
-__sinit_code_0217b918_ov080.cpp kind:function(arm,size=0x24) addr:0x0217d538 local
-__sinit_code_0217bff0_ov080.cpp kind:function(arm,size=0xf0) addr:0x0217d55c local
-.p__sinit_code_021799c0_ov080.cpp kind:data(word) addr:0x0217d64c local
-.p__sinit_code_0217b918_ov080.cpp kind:data(word) addr:0x0217d650 local
-.p__sinit_code_0217bff0_ov080.cpp kind:data(word) addr:0x0217d654 local
+__sinit_gasagoso.cpp kind:function(arm,size=0x1d8) addr:0x0217d360 local
+__sinit_gasagoso_creator.cpp kind:function(arm,size=0x24) addr:0x0217d538 local
+__sinit_gamaguchi.cpp kind:function(arm,size=0xf0) addr:0x0217d55c local
+.p__sinit_gasagoso.cpp kind:data(word) addr:0x0217d64c local
+.p__sinit_gasagoso_creator.cpp kind:data(word) addr:0x0217d650 local
+.p__sinit_gamaguchi.cpp kind:data(word) addr:0x0217d654 local
 @3598 kind:data(any) addr:0x0217d660 local
 @3608 kind:data(any) addr:0x0217d668 local
 @3603 kind:data(any) addr:0x0217d670 local

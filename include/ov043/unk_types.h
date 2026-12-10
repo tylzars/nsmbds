@@ -1,10 +1,10 @@
 #pragma once
 
 #include "types.h"
-#include "ov000/code_020986e0.h"
+#include "ov000/reactive_object.h"
 #include "main/code_02018fb8.h"
 #include "main/code_020018ec.h"
-#include "main/code_0200a234.h"
+#include "main/file_slot.h"
 #include "main/code_020a0edc.h"
 
 class UnkStruct_02148b1c;

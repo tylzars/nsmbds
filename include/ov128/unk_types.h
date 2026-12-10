@@ -1,18 +1,18 @@
 #pragma once
 
 #include "types.h"
-#include "ov127/code_02099c38_ov127.h"
+#include "ov127/matrix_entry.h"
 #include "ov127/unk_types.h"
-#include "ov127/code_0209ce28_ov127.h"
+#include "ov127/dealer.h"
 #include "ov127/code_0209dcac_ov127.h"
 #include "ov127/code_020a4f6c_ov127.h"
 #include "main/code_020030d8.h"
-#include "main/code_0200bed4.h"
+#include "main/sub_oam.h"
 #include "main/code_0201f2e0.h"
 #include "main/code_02022a50.h"
-#include "main/code_0200a234.h"
+#include "main/file_slot.h"
 #include "main/code_020a0edc.h"
-#include "autoload_2/code_02043fe0.h"
+#include "autoload_2/vector.h"
 #include "code_0204430c.h"
 #include "ov127/data_ov127.h"
 

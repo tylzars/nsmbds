@@ -1,6 +1,6 @@
 #pragma once
 
-#include "main/code_0200bed4.h"
+#include "main/sub_oam.h"
 
 extern OamSourceEntry data_ov054_0216e76c;
 extern OamSourceEntry data_ov054_0216e784;

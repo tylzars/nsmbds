@@ -2,9 +2,9 @@
 
 #include "types.h"
 #include "ov127/unk_types.h"
-#include "ov127/code_0209ce28_ov127.h"
+#include "ov127/dealer.h"
 #include "ov130/code_02124a70_ov130.h"
-#include "main/code_0200a234.h"
+#include "main/file_slot.h"
 #include "main/code_020a0edc.h"
 
 struct NNSG3dResFileHeader;

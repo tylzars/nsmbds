@@ -1,18 +1,18 @@
 #pragma once
 
 #include "types.h"
-#include "ov000/code_020986e0.h"
+#include "ov000/reactive_object.h"
 #include "ov054/unk_types.h"
 #include "ov000/code_020abcfc.h"
-#include "ov010/code_020cc2e0_ov010.h"
+#include "ov010/hanging_strip.h"
 #include "main/code_020018ec.h"
 #include "main/code_02018fb8.h"
 #include "main/code_020030d8.h"
-#include "main/code_0200a234.h"
-#include "main/code_0201da28.h"
+#include "main/file_slot.h"
+#include "main/smoothed_value.h"
 #include "ov010/code_020cd7e0.h"
 #include "ov010/code_020d0288.h"
-#include "ov011/code_0212b160.h"
+#include "ov011/slot_player_state.h"
 
 class UnkStruct_021894a8;
 typedef BOOL (UnkStruct_021894a8::*Unk021894a8Fn)();

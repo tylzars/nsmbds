@@ -3,9 +3,9 @@
 #include "types.h"
 #include "ov010/code_020cd7e0.h"
 #include "main/code_020030d8.h"
-#include "ov000/code_020986e0.h"
+#include "ov000/reactive_object.h"
 #include "ov000/unk_types.h"
-#include "main/code_0200a234.h"
+#include "main/file_slot.h"
 
 class Bakubaku;
 

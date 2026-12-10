@@ -5,7 +5,7 @@
     .bss        start:0x0217c420 end:0x0217c420 kind:bss align:32
 
 // provisional: file name and boundaries
-src/ov079/code_021799c0_ov079.cpp:
+src/ov079/moray.cpp:
     complete
     .text       start:0x021799c0 end:0x02179ddc
 

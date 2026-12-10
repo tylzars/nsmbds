@@ -98,11 +98,11 @@ gDossunUndersideBounds kind:data(any) addr:0x0213f1e8
 gDossunColliderParams kind:data(any) addr:0x0213f1f8
 gDossunBigColliderParams kind:data(word[7]) addr:0x0213f214
 gFirebar1ColliderParams kind:data(any) addr:0x0213f230
-__sinit_code_0213bf00_ov024.cpp kind:function(arm,size=0xd0) addr:0x0213f24c local
-__sinit_code_0213d9e0_ov024.cpp kind:function(arm,size=0xd0) addr:0x0213f31c local
+__sinit_karon.cpp kind:function(arm,size=0xd0) addr:0x0213f24c local
+__sinit_dossun.cpp kind:function(arm,size=0xd0) addr:0x0213f31c local
 __sinit_code_0213e58c_ov024.cpp kind:function(arm,size=0x24) addr:0x0213f3ec local
-.p__sinit_code_0213bf00_ov024.cpp kind:data(word) addr:0x0213f410 local
-.p__sinit_code_0213d9e0_ov024.cpp kind:data(word) addr:0x0213f414 local
+.p__sinit_karon.cpp kind:data(word) addr:0x0213f410 local
+.p__sinit_dossun.cpp kind:data(word) addr:0x0213f414 local
 .p__sinit_code_0213e58c_ov024.cpp kind:data(word) addr:0x0213f418 local
 @3857 kind:data(any) addr:0x0213f420 local
 @3851 kind:data(any) addr:0x0213f428 local

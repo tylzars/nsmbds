@@ -4,7 +4,7 @@
 #include "ov128/unk_types.h"
 #include "main/code_020030d8.h"
 #include "ov127/code_0209fd4c_ov127.h"
-#include "ov127/code_020a34c4_ov127.h"
+#include "ov127/character.h"
 
 class Process;
 

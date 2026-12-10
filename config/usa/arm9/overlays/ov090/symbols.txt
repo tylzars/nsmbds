@@ -192,8 +192,8 @@ gTravelingBounds kind:data(word[3]) addr:0x02184bd0
 gRideHeightMushroomColliderParams kind:data(word[7]) addr:0x02184bdc
 gExtraWidthAmplitudes kind:data(word[2]) addr:0x02184bf8
 gAngleAccelerations kind:data(any) addr:0x02184c00
-__sinit_code_0217fbc8_ov090.cpp kind:function(arm,size=0x50) addr:0x02184c08 local
-.p__sinit_code_0217fbc8_ov090.cpp kind:data(word) addr:0x02184c58 local
+__sinit_traveling_rocking_mushroom.cpp kind:function(arm,size=0x50) addr:0x02184c08 local
+.p__sinit_traveling_rocking_mushroom.cpp kind:data(word) addr:0x02184c58 local
 _ZTV21RockingMushroomDrawer kind:data(word[4]) addr:0x02184c60
 @3980 kind:data(any) addr:0x02184c70 local
 @3976 kind:data(any) addr:0x02184c78 local

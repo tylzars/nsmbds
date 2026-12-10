@@ -1,16 +1,16 @@
 #include "ov130/code_02127324_ov130.h"
 #include "ov130/code_021226e0_ov130.h"
 #include "ov130/code_021251b0_ov130.h"
-#include "main/code_02023f80.h"
+#include "main/minigames_text_screen.h"
 #include "main/code_02023f04.h"
 #include "main/unk_types.h"
 #include "main/code_02009560.h"
 #include "main/code_02012638.h"
 #include "main/code_02003bf8.h"
 #include "main/code_02005eb0.h"
-#include "main/code_020017bc.h"
+#include "main/second_startup_screen.h"
 #include "main/code_0200da60.h"
-#include "main/code_02021108.h"
+#include "main/textured_strip.h"
 #include "registers.h"
 #include "code_02044cc8.h"
 #include "autoload_3/data_02087630.h"
@@ -31,7 +31,7 @@
 #include "code_02061ac4.h"
 #include "code_0206320c.h"
 #include "main/data_0203d378.h"
-#include "main/code_0200a3d0.h"
+#include "main/input_repeat.h"
 
 static inline BOOL func_ov130_02127794_inline(s32 moveState) {
     return moveState != 0;

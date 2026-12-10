@@ -58,7 +58,7 @@ src/main/code_020017a4.cpp:
     .text       start:0x020017a4 end:0x020017bc
 
 // provisional: file name and boundaries
-src/main/code_020017bc.cpp:
+src/main/second_startup_screen.cpp:
     complete
     .text       start:0x020017bc end:0x020018ec
 
@@ -89,13 +89,13 @@ src/main/data_02039210.cpp:
     .data       start:0x02039210 end:0x02039678
 
 // provisional: file name and boundaries
-src/main/code_020031f0.cpp:
+src/main/value_exchange_screen.cpp:
     complete
     .text       start:0x020031f0 end:0x02003878
     .data       start:0x02039678 end:0x020396d4
 
 // provisional: file name and boundaries
-src/main/code_02003878.cpp:
+src/main/sub_screen_animation.cpp:
     complete
     .text       start:0x02003878 end:0x02004598
     .data       start:0x020396d4 end:0x02039808
@@ -107,7 +107,7 @@ src/main/asm_02004598.s:
     .text       start:0x02004598 end:0x020045cc
 
 // provisional: file name and boundaries
-src/main/code_020045cc.cpp:
+src/main/halt_snapshot.cpp:
     complete
     .text       start:0x020045cc end:0x020046d8
 
@@ -147,7 +147,7 @@ src/main/code_02006b64.cpp:
     .autobss_3  start:0x02085a70 end:0x02085b10
 
 // provisional: file name and boundaries
-src/main/code_020076ac.cpp:
+src/main/screen_transition.cpp:
     complete
     .text       start:0x020076ac end:0x02007f70
     .data       start:0x02039f80 end:0x0203a280
@@ -180,7 +180,7 @@ src/main/code_02025a7c.cpp:
     .autobss_3  start:0x02085cfc end:0x02085e0c
 
 // provisional: file name and boundaries
-src/main/code_0200a234.cpp:
+src/main/file_slot.cpp:
     complete
     .text       start:0x0200a234 end:0x0200a3d0
     .init       start:0x02025a80 end:0x02025b08
@@ -189,7 +189,7 @@ src/main/code_0200a234.cpp:
     .autobss_3  start:0x02085e0c end:0x02087630
 
 // provisional: file name and boundaries
-src/main/code_0200a3d0.cpp:
+src/main/input_repeat.cpp:
     complete
     .text       start:0x0200a3d0 end:0x0200a6e4
     .init       start:0x02025b08 end:0x02025b0c
@@ -204,7 +204,7 @@ src/main/code_0200a6e4.cpp:
     .autobss_3  start:0x02087660 end:0x020876e0
 
 // provisional: file name and boundaries
-src/main/code_0200aed8.cpp:
+src/main/bounds_outside_view.cpp:
     complete
     .text       start:0x0200aed8 end:0x0200b358
 
@@ -224,7 +224,7 @@ src/main/code_0200b8c8.cpp:
     .text       start:0x0200b8c8 end:0x0200bed4
 
 // provisional: file name and boundaries
-src/main/code_0200bed4.cpp:
+src/main/sub_oam.cpp:
     complete
     .text       start:0x0200bed4 end:0x0200c7d4
 
@@ -234,7 +234,7 @@ src/main/code_0200c7d4.cpp:
     .text       start:0x0200c7d4 end:0x0200ce10
 
 // provisional: file name and boundaries
-src/main/code_0200ce10.cpp:
+src/main/main_oam.cpp:
     complete
     .text       start:0x0200ce10 end:0x0200dee0
     .init       start:0x02025b0c end:0x02025b5c
@@ -244,7 +244,7 @@ src/main/code_0200ce10.cpp:
     .autobss_3  start:0x020876e0 end:0x020887e0
 
 // provisional: file name and boundaries
-src/main/code_0200dee0.cpp:
+src/main/kind_overlays.cpp:
     complete
     .text       start:0x0200dee0 end:0x0200e73c
     .rodata     start:0x0202632c end:0x02026634
@@ -299,7 +299,7 @@ src/main/code_0201311c.cpp:
     .data       start:0x0203bcd4 end:0x0203bd28
 
 // provisional: file name and boundaries
-src/main/code_020132a0.cpp:
+src/main/screen_transition_process.cpp:
     complete
     .text       start:0x020132a0 end:0x02013c00
     .init       start:0x02025bf8 end:0x02025c2c
@@ -335,7 +335,7 @@ src/main/code_020141b8.cpp:
     .autobss_3  start:0x02089510 end:0x0208adbc
 
 // provisional: file name and boundaries
-src/main/code_02017768.cpp:
+src/main/text_panel.cpp:
     complete
     .text       start:0x02017768 end:0x02018220
     .init       start:0x02025c70 end:0x02025ca4
@@ -367,7 +367,7 @@ src/main/code_02019c18.cpp:
     .autobss_3  start:0x0208ae54 end:0x0208ae8c
 
 // provisional: file name and boundaries
-src/main/code_0201af80.cpp:
+src/main/line_attachment.cpp:
     complete
     .text       start:0x0201af80 end:0x0201da28
     .init       start:0x02025ca4 end:0x02025e7c
@@ -376,7 +376,7 @@ src/main/code_0201af80.cpp:
     .autobss_3  start:0x0208ae8c end:0x0208af3c
 
 // provisional: file name and boundaries
-src/main/code_0201da28.cpp:
+src/main/smoothed_value.cpp:
     complete
     .text       start:0x0201da28 end:0x0201df90
     .autobss_3  start:0x0208af3c end:0x0208b084
@@ -404,7 +404,7 @@ src/main/code_0201f2e0.cpp:
     .data       start:0x0203c83c end:0x0203cf28
 
 // provisional: file name and boundaries
-src/main/code_0201fb30.cpp:
+src/main/frame_counter.cpp:
     complete
     .text       start:0x0201fb30 end:0x0201ff20
 
@@ -421,7 +421,7 @@ src/main/code_020204d0.cpp:
     .rodata     start:0x02026c70 end:0x02026c74
 
 // provisional: file name and boundaries
-src/main/code_02021108.cpp:
+src/main/textured_strip.cpp:
     complete
     .text       start:0x02021108 end:0x02021514
     .init       start:0x02025ecc end:0x02025f14
@@ -429,7 +429,7 @@ src/main/code_02021108.cpp:
     .autobss_3  start:0x0208b494 end:0x0208b4c4
 
 // provisional: file name and boundaries
-src/main/code_02021514.cpp:
+src/main/touch_record.cpp:
     complete
     .text       start:0x02021514 end:0x02021808
     .init       start:0x02025f14 end:0x02025f18
@@ -437,7 +437,7 @@ src/main/code_02021514.cpp:
     .autobss_3  start:0x0208b4c4 end:0x0208b4e8
 
 // provisional: file name and boundaries
-src/main/code_02021808.cpp:
+src/main/touch_state.cpp:
     complete
     .text       start:0x02021808 end:0x020218e0
     .autobss_3  start:0x0208b4e8 end:0x0208b4f8
@@ -458,12 +458,12 @@ src/main/code_02023370.cpp:
     .autobss_3  start:0x0208b528 end:0x0208b578
 
 // provisional: file name and boundaries
-src/main/code_020236bc.cpp:
+src/main/g3x_init.cpp:
     complete
     .text       start:0x020236bc end:0x02023898
 
 // provisional: file name and boundaries
-src/main/code_02023898.cpp:
+src/main/brightness_fade.cpp:
     complete
     .text       start:0x02023898 end:0x02023aa0
     .data       start:0x0203cfec end:0x0203d04c
@@ -490,20 +490,20 @@ src/main/code_02023f04.cpp:
     .autobss_3  start:0x0208b5e8 end:0x0208b5f8
 
 // provisional: file name and boundaries
-src/main/code_02023f80.cpp:
+src/main/minigames_text_screen.cpp:
     complete
     .text       start:0x02023f80 end:0x020247a8
     .data       start:0x0203d098 end:0x0203d2ac
 
 // provisional: file name and boundaries
-src/main/code_020247a8.cpp:
+src/main/screen_oam.cpp:
     complete
     .text       start:0x020247a8 end:0x020249dc
     .rodata     start:0x02026cc8 end:0x02026ce0
     .autobss_3  start:0x0208b5f8 end:0x0208b614
 
 // provisional: file name and boundaries
-src/main/code_020249dc.cpp:
+src/main/end_fade_process.cpp:
     complete
     .text       start:0x020249dc end:0x02024f1c
     .init       start:0x02025f50 end:0x02026014
@@ -528,7 +528,7 @@ src/main/code_02024f40.cpp:
     .data       start:0x0203d318 end:0x0203d378
 
 // provisional: file name and boundaries
-src/main/code_0202509c.cpp:
+src/main/nameplate_screen.cpp:
     complete
     .text       start:0x0202509c end:0x02025878
 

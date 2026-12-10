@@ -5,7 +5,7 @@
 #include "main/code_02025a44.h"
 #include "ov010/code_02108bec.h"
 #include "autoload_2/code_02045760.h"
-#include "ov000/code_020ac7bc.h"
+#include "ov000/tile_contact_find.h"
 #include "main/code_02006b64.h"
 
 inline Vector::Vector() {}

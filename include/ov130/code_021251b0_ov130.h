@@ -1,7 +1,7 @@
 #pragma once
 
 #include "types.h"
-#include "main/code_020247a8.h"
+#include "main/screen_oam.h"
 #include "main/data_02039210.h"
 
 struct NNSG3dResFileHeader;

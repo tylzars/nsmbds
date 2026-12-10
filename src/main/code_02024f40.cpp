@@ -1,6 +1,6 @@
 #include "main/code_02024f1c.h"
 #include "ov130/unk_types.h"
-#include "main/code_0202509c.h"
+#include "main/nameplate_screen.h"
 #include "main/code_02018220.h"
 #include "main/code_02023f04.h"
 

@@ -103,8 +103,8 @@ gKabochanTopBounds kind:data(any) addr:0x021792b0
 gKabochanUndersideBounds kind:data(any) addr:0x021792bc
 gKabochanSideBounds kind:data(any) addr:0x021792c8
 gKabochanColliderParams kind:data(any) addr:0x021792d4
-__sinit_code_021759a0_ov071.cpp kind:function(arm,size=0x68) addr:0x021792f0 local
-.p__sinit_code_021759a0_ov071.cpp kind:data(word) addr:0x02179358 local
+__sinit_balloon_teresa.cpp kind:function(arm,size=0x68) addr:0x021792f0 local
+.p__sinit_balloon_teresa.cpp kind:data(word) addr:0x02179358 local
 @3486 kind:data(any) addr:0x02179360 local
 @3484 kind:data(any) addr:0x02179368 local
 @3482 kind:data(any) addr:0x02179370 local

@@ -1,7 +1,7 @@
 #pragma once
 
 #include "types.h"
-#include "ov000/code_020986e0.h"
+#include "ov000/reactive_object.h"
 #include "main/code_020018ec.h"
 
 class WaveSurface : public ReactiveObject {

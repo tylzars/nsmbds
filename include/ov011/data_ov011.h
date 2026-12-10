@@ -3,7 +3,7 @@
 #include "types.h"
 #include "main/code_02013c00.h"
 #include "ov011/unk_types.h"
-#include "main/code_0200aed8.h"
+#include "main/bounds_outside_view.h"
 #include "main/code_020018ec.h"
 
 struct OamSourceEntry;

@@ -1,6 +1,6 @@
 #pragma once
 
-#include "main/code_0200bed4.h"
+#include "main/sub_oam.h"
 #include "types.h"
 
 struct MtxFx43;

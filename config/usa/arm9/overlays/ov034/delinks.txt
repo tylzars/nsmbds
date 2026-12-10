@@ -6,7 +6,7 @@
     .bss        start:0x021454c0 end:0x02145540 kind:bss align:32
 
 // provisional: file name and boundaries
-src/ov034/code_02141e80_ov034.cpp:
+src/ov034/net_nokonoko.cpp:
     complete
     .text       start:0x02141e80 end:0x02143070
     .rodata     start:0x02144f4c end:0x02144f9c
@@ -14,7 +14,7 @@ src/ov034/code_02141e80_ov034.cpp:
     .bss        start:0x021454c0 end:0x021454c4
 
 // provisional: file name and boundaries
-src/ov034/code_02143070_ov034.cpp:
+src/ov034/battan.cpp:
     complete
     .text       start:0x02143070 end:0x02144f4c
     .init       start:0x02144ffc end:0x021451b4

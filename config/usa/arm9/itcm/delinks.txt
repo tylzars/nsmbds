@@ -257,7 +257,7 @@ libs/itcm/src/code_01ffcedc.c:
     .text       start:0x01ffcedc end:0x01ffd0b0
 
 // provisional: file name and boundaries
-src/itcm/code_01ffd0b0.cpp:
+src/itcm/irq_wake.cpp:
     complete
     .text       start:0x01ffd0b0 end:0x01ffd198
 
@@ -267,7 +267,7 @@ src/itcm/data_01ffd198.cpp:
     .text       start:0x01ffd198 end:0x01ffd1c8
 
 // provisional: file name and boundaries
-src/itcm/code_01ffd1c8.cpp:
+src/itcm/process.cpp:
     complete
     .text       start:0x01ffd1c8 end:0x01ffd5e4
 
@@ -292,7 +292,7 @@ libs/itcm/src/code_01ffd85c.cpp:
     .text       start:0x01ffd85c end:0x01ffdbb8
 
 // provisional: file name and boundaries
-src/itcm/code_01ffdbb8.cpp:
+src/itcm/pair_overlap.cpp:
     complete
     .text       start:0x01ffdbb8 end:0x01ffe0e4
 
@@ -302,7 +302,7 @@ src/itcm/code_01ffe0e4.cpp:
     .text       start:0x01ffe0e4 end:0x01ffe660
 
 // provisional: file name and boundaries
-src/itcm/code_01ffe660.cpp:
+src/itcm/tile_contact_side.cpp:
     complete
     .text       start:0x01ffe660 end:0x01ffe8e0
 
@@ -312,11 +312,11 @@ src/itcm/code_01ffe8e0.cpp:
     .text       start:0x01ffe8e0 end:0x01ffef50
 
 // provisional: file name and boundaries
-src/itcm/code_01ffef50.cpp:
+src/itcm/tile_contact_top.cpp:
     complete
     .text       start:0x01ffef50 end:0x01fff93c
 
 // provisional: file name and boundaries
-src/itcm/code_01fff93c.cpp:
+src/itcm/tile_map_view.cpp:
     complete
     .text       start:0x01fff93c end:0x01ffff84

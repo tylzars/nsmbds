@@ -1,10 +1,10 @@
 #pragma once
 
 #include "types.h"
-#include "ov000/code_020986e0.h"
+#include "ov000/reactive_object.h"
 #include "ov000/unk_types.h"
 #include "main/code_02018fb8.h"
-#include "main/code_0200a234.h"
+#include "main/file_slot.h"
 
 class UnkStruct_0217b728;
 class Pakkun;

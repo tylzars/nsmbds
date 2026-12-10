@@ -1,4 +1,4 @@
-#include "main/code_0200bed4.h"
+#include "main/sub_oam.h"
 #include "ov128/code_02104328_ov128.h"
 
 OamSourceEntry *data_ov128_02104348[4] = {gLaneBridgeParticleEntry0, gLaneBridgeParticleEntry1,

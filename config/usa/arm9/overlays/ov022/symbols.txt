@@ -14,8 +14,8 @@ gGoombaCreateOffsetXByFacing kind:data(any) addr:0x0213c4c8
 gBombheiCreateOffsetYByFacing kind:data(any) addr:0x0213c4d8
 gGoombaCreateOffsetYByFacing kind:data(any) addr:0x0213c4e8
 gBombheiCreateOffsetXByFacing kind:data(any) addr:0x0213c4f8
-__sinit_code_0213bf00_ov022.cpp kind:function(arm,size=0x24) addr:0x0213c508 local
-.p__sinit_code_0213bf00_ov022.cpp kind:data(word) addr:0x0213c52c local
+__sinit_goomba_or_bombhei_creator.cpp kind:function(arm,size=0x24) addr:0x0213c508 local
+.p__sinit_goomba_or_bombhei_creator.cpp kind:data(word) addr:0x0213c52c local
 @1785 kind:data(any) addr:0x0213c540 local
 gGoombaOrBombheiCreatorRecord kind:data(any) addr:0x0213c548 ambiguous
 _ZTV22GoombaOrBombheiCreator kind:data(word[69]) addr:0x0213c554

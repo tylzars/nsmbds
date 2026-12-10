@@ -2,7 +2,7 @@
 #include "main/code_020119e8.h"
 #include "ov010/code_02108bec.h"
 #include "ov010/code_020ced44.h"
-#include "ov000/code_020986e0.h"
+#include "ov000/reactive_object.h"
 #include "ov010/code_020d3e00.h"
 #include "ov010/code_020d2898.h"
 #include "ov010/code_020d1fd8.h"

@@ -5,7 +5,7 @@
 #include "main/code_02018fb8.h"
 #include "ov010/unk_types.h"
 #include "ov010/code_020e9620.h"
-#include "main/code_0200a234.h"
+#include "main/file_slot.h"
 
 class WavePlatform;
 

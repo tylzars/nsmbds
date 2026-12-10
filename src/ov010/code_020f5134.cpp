@@ -1,6 +1,6 @@
 #include "ov010/code_020f5134.h"
 #include "autoload_3/data_02085b10.h"
-#include "ov010/code_020f3860.h"
+#include "ov010/tile_follower_quad_grid.h"
 #include "code_02061d7c.h"
 #include "code_01ff9010.h"
 

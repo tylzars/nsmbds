@@ -5,10 +5,10 @@
 #include "main/code_02018fb8.h"
 #include "main/code_020018ec.h"
 #include "main/code_020a0edc.h"
-#include "ov000/code_020986e0.h"
+#include "ov000/reactive_object.h"
 #include "autoload_2/code_0204d23c.h"
 #include "main/code_020030d8.h"
-#include "main/code_0200a234.h"
+#include "main/file_slot.h"
 #include "code_02057b94.h"
 
 struct ProcessKindRecord;

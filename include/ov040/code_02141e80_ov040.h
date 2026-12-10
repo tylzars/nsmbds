@@ -4,7 +4,7 @@
 #include "ov010/code_020cd7e0.h"
 #include "main/code_02018fb8.h"
 #include "autoload_2/code_0204d23c.h"
-#include "main/code_0200a234.h"
+#include "main/file_slot.h"
 
 struct ProcessKindRecord;
 

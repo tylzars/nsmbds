@@ -1,8 +1,8 @@
 #pragma once
 
 #include "types.h"
-#include "main/code_0200a234.h"
-#include "autoload_2/code_02043fe0.h"
+#include "main/file_slot.h"
+#include "autoload_2/vector.h"
 
 class RibbonCharacter;
 

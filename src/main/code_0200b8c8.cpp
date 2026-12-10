@@ -1,6 +1,6 @@
 #include "main/code_0200b8c8.h"
 #include "main/code_0200da60.h"
-#include "main/code_0200ce10.h"
+#include "main/main_oam.h"
 #include "code_01ffc968.h"
 
 BOOL AddSubOamEntriesWithScaleAndAngle(OamSourceEntry *entries, s32 anchorColumn, s32 anchorRow, u32 flags, u8 addend,

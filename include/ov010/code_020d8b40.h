@@ -2,7 +2,7 @@
 
 #include "ov010/code_020d775c.h"
 #include "ov000/code_020abcfc.h"
-#include "main/code_0200a234.h"
+#include "main/file_slot.h"
 #include "ov010/code_020cd7e0.h"
 #include "types.h"
 #include "autoload_2/code_0204c568.h"

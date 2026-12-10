@@ -5,7 +5,7 @@
     .bss        start:0x0218a9a0 end:0x0218a9c0 kind:bss align:32
 
 // provisional: file name and boundaries
-src/ov107/code_021899e0_ov107.cpp:
+src/ov107/pendulum_chain.cpp:
     complete
     .text       start:0x021899e0 end:0x0218a810
     .init       start:0x0218a810 end:0x0218a84c

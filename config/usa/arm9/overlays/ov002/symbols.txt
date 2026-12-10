@@ -11,8 +11,8 @@ _ZN16EntryMenuProcess15TryInitOnCreateEv kind:function(arm,size=0x8) addr:0x020c
 _Z22CreateEntryMenuProcessv kind:function(arm,size=0x2c) addr:0x020cd0e8
 gChoiceBits kind:data(any) addr:0x020cd114
 gEntryTable kind:data(any) addr:0x020cd118
-__sinit_code_020cc2e0_ov002.cpp kind:function(arm,size=0x3c) addr:0x020cd1c0 local
-.p__sinit_code_020cc2e0_ov002.cpp kind:data(word) addr:0x020cd1fc local
+__sinit_entry_menu_process.cpp kind:function(arm,size=0x3c) addr:0x020cd1c0 local
+.p__sinit_entry_menu_process.cpp kind:data(word) addr:0x020cd1fc local
 gEntryMenuProcessSlotMaskTable kind:data(any) addr:0x020cd220
 data_ov002_020cd224 kind:data(any) addr:0x020cd224
 data_ov002_020cd228 kind:data(any) addr:0x020cd228

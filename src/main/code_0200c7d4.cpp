@@ -1,6 +1,6 @@
 #include "main/code_0200c7d4.h"
 #include "main/code_0200da60.h"
-#include "main/code_0200ce10.h"
+#include "main/main_oam.h"
 #include "code_01ffc968.h"
 #include "main/code_020a0edc.h"
 

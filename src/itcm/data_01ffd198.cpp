@@ -1,4 +1,4 @@
-#include "itcm/code_01ffd0b0.h"
+#include "itcm/irq_wake.h"
 
 #pragma define_section ITCM ".text" ".bss" abs32 RWX
 #pragma section ITCM begin

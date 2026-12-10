@@ -2,11 +2,11 @@
 
 #include "types.h"
 #include "ov010/unk_types.h"
-#include "ov000/code_020986e0.h"
+#include "ov000/reactive_object.h"
 #include "ov000/code_020abcfc.h"
 #include "main/code_02018b1c.h"
 #include "main/code_02018fb8.h"
-#include "main/code_0201da28.h"
+#include "main/smoothed_value.h"
 #include "main/code_020018ec.h"
 #include "main/code_020030d8.h"
 #include "main/code_02019c88.h"

@@ -1,7 +1,7 @@
 #pragma once
 
 #include "types.h"
-#include "main/code_0200a234.h"
+#include "main/file_slot.h"
 #include "main/code_020030d8.h"
 #include "autoload_2/code_0204d23c.h"
 

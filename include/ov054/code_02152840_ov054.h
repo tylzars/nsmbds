@@ -2,7 +2,7 @@
 
 #include "types.h"
 #include "ov054/unk_types.h"
-#include "ov000/code_020986e0.h"
+#include "ov000/reactive_object.h"
 #include "ov000/code_020abcfc.h"
 #include "ov010/code_020cd7e0.h"
 #include "main/code_020018ec.h"

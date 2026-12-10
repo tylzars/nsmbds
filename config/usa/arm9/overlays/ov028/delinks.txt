@@ -6,7 +6,7 @@
     .bss        start:0x02141500 end:0x021415e0 kind:bss align:32
 
 // provisional: file name and boundaries
-src/ov028/code_0213bf00_ov028.cpp:
+src/ov028/koopa_jr.cpp:
     complete
     .text       start:0x0213bf00 end:0x02140dd4
     .init       start:0x02140f84 end:0x021412dc

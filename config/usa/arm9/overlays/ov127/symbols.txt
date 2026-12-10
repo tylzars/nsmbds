@@ -329,15 +329,15 @@ gStartLayouts kind:data(any) addr:0x020a746c
 gLateAppearRecords kind:data(any) addr:0x020a7cdc
 gModelDrawScale kind:data(any) addr:0x020a854c
 gStartTable kind:data(any) addr:0x020a8558
-__sinit_code_020986e0_ov127.cpp kind:function(arm,size=0x14) addr:0x020a8774 local
-__sinit_code_0209a798_ov127.cpp kind:function(arm,size=0x7b8) addr:0x020a8788 local
-__sinit_code_0209fd20_ov127.cpp kind:function(arm,size=0x64) addr:0x020a8f40 local
-__sinit_code_020a34c4_ov127.cpp kind:function(arm,size=0x12c) addr:0x020a8fa4 local
+__sinit_scene.cpp kind:function(arm,size=0x14) addr:0x020a8774 local
+__sinit_touch_button.cpp kind:function(arm,size=0x7b8) addr:0x020a8788 local
+__sinit_floater.cpp kind:function(arm,size=0x64) addr:0x020a8f40 local
+__sinit_character.cpp kind:function(arm,size=0x12c) addr:0x020a8fa4 local
 __sinit_code_020a4bf4_ov127.cpp kind:function(arm,size=0x50) addr:0x020a90d0 local
-.p__sinit_code_020986e0_ov127.cpp kind:data(word) addr:0x020a9120 local
-.p__sinit_code_0209a798_ov127.cpp kind:data(word) addr:0x020a9124 local
-.p__sinit_code_0209fd20_ov127.cpp kind:data(word) addr:0x020a9128 local
-.p__sinit_code_020a34c4_ov127.cpp kind:data(word) addr:0x020a912c local
+.p__sinit_scene.cpp kind:data(word) addr:0x020a9120 local
+.p__sinit_touch_button.cpp kind:data(word) addr:0x020a9124 local
+.p__sinit_floater.cpp kind:data(word) addr:0x020a9128 local
+.p__sinit_character.cpp kind:data(word) addr:0x020a912c local
 .p__sinit_code_020a4bf4_ov127.cpp kind:data(word) addr:0x020a9130 local
 data_ov127_020a9140 kind:data(any) addr:0x020a9140
 data_ov127_020a92b8 kind:data(any) addr:0x020a92b8

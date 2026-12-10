@@ -6,7 +6,7 @@
     .bss        start:0x02133bc0 end:0x02133c60 kind:bss align:32
 
 // provisional: file name and boundaries
-src/ov016/code_0212f900_ov016.cpp:
+src/ov016/sand_worm.cpp:
     complete
     .text       start:0x0212f900 end:0x021336e8
     .init       start:0x021337a8 end:0x021339e0

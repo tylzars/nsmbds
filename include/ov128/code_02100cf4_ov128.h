@@ -1,7 +1,7 @@
 #pragma once
 
 #include "types.h"
-#include "main/code_0200bed4.h"
+#include "main/sub_oam.h"
 
 extern OamSourceEntry data_ov128_02100cf4[1];
 extern OamSourceEntry data_ov128_02100cfc[1];

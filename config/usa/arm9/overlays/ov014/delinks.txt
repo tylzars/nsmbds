@@ -5,7 +5,7 @@
     .bss        start:0x02133220 end:0x02133220 kind:bss align:32
 
 // provisional: file name and boundaries
-src/ov014/code_0212f900_ov014.cpp:
+src/ov014/kuribo.cpp:
     complete
     .text       start:0x0212f900 end:0x02132f28
     .rodata     start:0x02132f28 end:0x02132fd4

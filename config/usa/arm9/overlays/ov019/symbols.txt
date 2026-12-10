@@ -121,8 +121,8 @@ gChorotankScoreIndices kind:data(any) addr:0x02137180
 gChorotankBodyYawStepsBySide kind:data(any) addr:0x02137190
 gChorotankColliderParams kind:data(any) addr:0x021371a4
 gChorotankTireOffsets kind:data(any) addr:0x021371c0
-__sinit_code_0212f900_ov019.cpp kind:function(arm,size=0xd8) addr:0x021371e4 local
-.p__sinit_code_0212f900_ov019.cpp kind:data(word) addr:0x021372bc local
+__sinit_chorotank.cpp kind:function(arm,size=0xd8) addr:0x021371e4 local
+.p__sinit_chorotank.cpp kind:data(word) addr:0x021372bc local
 @5908 kind:data(any) addr:0x021372e0 local
 @5935 kind:data(any) addr:0x021372e8 local
 @6038 kind:data(any) addr:0x021372f0 local

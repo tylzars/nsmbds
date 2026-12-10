@@ -6,7 +6,7 @@
     .bss        start:0x0209a920 end:0x0209ad40 kind:bss align:32
 
 // provisional: file name and boundaries
-src/ov126/code_020986e0_ov126.cpp:
+src/ov126/plain_entry_pick_screen.cpp:
     complete
     .text       start:0x020986e0 end:0x0209a758
     .init       start:0x0209a7f8 end:0x0209a82c

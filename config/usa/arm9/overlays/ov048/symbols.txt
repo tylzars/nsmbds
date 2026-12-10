@@ -53,8 +53,8 @@ data_ov048_02148700 kind:data(any) addr:0x02148700
 gSurfaceRebounderColliderParams kind:data(any) addr:0x02148704
 gSurfaceRebounderImageIndices kind:data(any) addr:0x02148720
 gSurfaceRebounderLaunchValues kind:data(any) addr:0x02148740
-__sinit_code_02147c68_ov048.cpp kind:function(arm,size=0x24) addr:0x021487a4 local
-.p__sinit_code_02147c68_ov048.cpp kind:data(word) addr:0x021487c8 local
+__sinit_surface_rebounder.cpp kind:function(arm,size=0x24) addr:0x021487a4 local
+.p__sinit_surface_rebounder.cpp kind:data(word) addr:0x021487c8 local
 @2211 kind:data(any) addr:0x021487e0 local
 gWRiftRecord kind:data(any) addr:0x021487e8
 @2194 kind:data(any) addr:0x02148908 local

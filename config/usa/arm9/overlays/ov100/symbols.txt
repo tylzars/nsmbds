@@ -109,8 +109,8 @@ gKaitenWakuRotationSteps kind:data(any) addr:0x02188f3c
 gCarriedDepths kind:data(any) addr:0x02188f40
 gKaitenWakuColliderParams kind:data(any) addr:0x02188f48
 gKaitenAmiColliderParams kind:data(any) addr:0x02188f64
-__sinit_code_02187b30_ov100.cpp kind:function(arm,size=0x50) addr:0x02188f80 local
-.p__sinit_code_02187b30_ov100.cpp kind:data(word) addr:0x02188fd0 local
+__sinit_kaiten_waku.cpp kind:function(arm,size=0x50) addr:0x02188f80 local
+.p__sinit_kaiten_waku.cpp kind:data(word) addr:0x02188fd0 local
 _ZTV11LiftLineSet kind:data(word[69]) addr:0x02188fe0
 @2900 kind:data(any) addr:0x021890f4 local
 @2888 kind:data(any) addr:0x021890fc local

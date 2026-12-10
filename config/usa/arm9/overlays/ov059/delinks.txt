@@ -19,19 +19,19 @@ src/ov059/code_02172d98.cpp:
     .text       start:0x02172d98 end:0x02172dd4
 
 // provisional: file name and boundaries
-src/ov059/code_02172dd4.cpp:
+src/ov059/bellows_cork_parent.cpp:
     complete
     .text       start:0x02172dd4 end:0x021737e0
     .data       start:0x021746e0 end:0x02174838
 
 // provisional: file name and boundaries
-src/ov059/code_021737e0.cpp:
+src/ov059/obj_bellows.cpp:
     complete
     .text       start:0x021737e0 end:0x02174160
     .data       start:0x02174838 end:0x02174988
 
 // provisional: file name and boundaries
-src/ov059/code_02174160.cpp:
+src/ov059/obj_cork.cpp:
     complete
     .text       start:0x02174160 end:0x021746d8
     .data       start:0x02174988 end:0x02174ab0

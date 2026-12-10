@@ -1,0 +1,128 @@
+#include "main/bounds_outside_view.h"
+#include "autoload_3/data_0208b0f4.h"
+#include "main/code_02025a44.h"
+#include "ov000/tile_contact_find.h"
+#include "main/frame_counter.h"
+#include "main/code_02006b64.h"
+#include "ov000/course_scene.h"
+
+PlaneVector ComputeRotatedPair(s32 vectorX, s32 vectorY, s16 angle) {
+    PlaneVector rotated;
+    s32 angleIndex = (u16) angle >> 4;
+    s32 firstFactor = data_02080304[angleIndex * 2];
+    s32 secondFactor = data_02080304[angleIndex * 2 + 1];
+
+    rotated.mX =
+        (s32) (((s64) vectorX * secondFactor + 0x800) >> 12) - (s32) (((s64) vectorY * firstFactor + 0x800) >> 12);
+    rotated.mY =
+        (s32) (((s64) vectorX * firstFactor + 0x800) >> 12) + (s32) (((s64) vectorY * secondFactor + 0x800) >> 12);
+    return rotated;
+}
+
+PlaneVector func_0200b288(PlaneVector *planeVector, s16 angle) {
+    return ComputeRotatedPair(planeVector->mX, planeVector->mY, angle);
+}
+
+void CopyMatrix(s32 *source, s32 *destination) {
+    s32 i;
+
+    for (i = 0; i < 9; i++) {
+        destination[i] = source[i];
+    }
+}
+
+// The wrapped x test runs only under the same two conditions as in IsBoundsOutsideViewPadded.
+BOOL IsBoundsOutsideViewPaddedWrapped(Vector *position, const BoundsRect *boundsRect, s8 slotIndex, s32 rectId) {
+    u8 k = 0;
+    if (!(gCourseSceneFlags & COURSE_SCENE_FLAG_WRAP_LEVEL_1) && func_0200b0f0(rectId) != 0x27) {
+        u32 viewLeft;
+        u32 bound;
+        u32 maskPlusOne;
+        s32 paddedHalfWidth;
+        u32 x;
+        u32 diff;
+        paddedHalfWidth = boundsRect->mHalfWidth + 0x50000;
+        Vector o(paddedHalfWidth, 0, 0);
+        x = position->x + boundsRect->mOffsetX - paddedHalfWidth;
+        viewLeft = gViewLeft[slotIndex];
+        x &= gWrapMask;
+        maskPlusOne = gWrapMask + 1;
+        x -= maskPlusOne;
+        diff = x;
+        diff -= viewLeft;
+        bound = gViewWidth[slotIndex] + paddedHalfWidth * 2;
+        if ((diff + paddedHalfWidth * 2) <= bound) {
+            k++;
+        }
+        x = x & gWrapMask;
+        if ((x - viewLeft + (u32) paddedHalfWidth * 2) <= bound) {
+            k++;
+        }
+        if ((x - (viewLeft + maskPlusOne) + paddedHalfWidth * 2u) <= bound) {
+            k++;
+        }
+        if ((x - (viewLeft - maskPlusOne) + (s32) ((u64) paddedHalfWidth << 1)) <= bound) {
+            k++;
+        }
+        if (k == 0) {
+            return TRUE;
+        }
+    }
+    s32 paddedHalfHeight;
+    if ((u8) (gCourseTables[0]->mBits & 8)) {
+        paddedHalfHeight = boundsRect->mHalfHeight + 0xc0000;
+    } else {
+        paddedHalfHeight = boundsRect->mHalfHeight + 0x100000;
+    }
+    s32 boundsY = position->y + boundsRect->mOffsetY;
+    Vector o2(0, paddedHalfHeight, 0);
+    s32 w = boundsY + o2.y + gViewTop[slotIndex];
+    w = -w;
+    Vector v(0, w, 0);
+    return (u32) (v.y + o2.y * 2) > (u32) (gViewHeight[slotIndex] + o2.y * 2);
+}
+
+u16 func_0200b0f0(s32 tableIndex) {
+    return gBg3EntryScreenIndices[tableIndex];
+}
+
+// The x test runs only while bit 0x1000 of gCourseSceneFlags is clear and the table value for d is not 0x27.
+BOOL IsBoundsOutsideViewPadded(Vector *position, const BoundsRect *boundsRect, s8 slotIndex, s32 rectId) {
+    s32 paddedHalfWidth = boundsRect->mHalfWidth + 0x50000;
+    s32 paddedHalfHeight =
+        (u8) (gCourseTables[0]->mBits & 8) ? boundsRect->mHalfHeight + 0xc0000 : boundsRect->mHalfHeight + 0x100000;
+    Vector o(paddedHalfWidth, paddedHalfHeight, 0);
+    s32 py = position->y + boundsRect->mOffsetY;
+    s32 relX = (position->x + boundsRect->mOffsetX) - o.x - gViewLeft[slotIndex];
+    s32 relY = -(py + o.y + gViewTop[slotIndex]);
+    Vector u(relX, relY, 0);
+    if (!(gCourseSceneFlags & COURSE_SCENE_FLAG_WRAP_LEVEL_1) && func_0200b0f0(rectId) != 0x27) {
+        if ((u32) (u.x + o.x * 2) > (u32) (gViewWidth[slotIndex] + o.x * 2)) {
+            return TRUE;
+        }
+    }
+    return (u32) (u.y + o.y * 2) > (u32) (gViewHeight[slotIndex] + o.y * 2);
+}
+
+BOOL IsBoundsOutsideEverySlotView(Vector *position, const BoundsRect *boundsRect, s32 rectId) {
+    BOOL isOutsideFirstSlotView;
+    BOOL isOutsideSecondSlotView;
+
+    if (GetSlotCount() < 2) {
+        if ((u8) (gCourseTables[0]->mBits & 0x20)) {
+            return IsBoundsOutsideViewPaddedWrapped(position, boundsRect, gCurrentSlot, rectId);
+        }
+        return IsBoundsOutsideViewPadded(position, boundsRect, gCurrentSlot, rectId);
+    }
+    if ((u8) (gCourseTables[0]->mBits & 0x20)) {
+        isOutsideFirstSlotView = IsBoundsOutsideViewPaddedWrapped(position, boundsRect, 0, rectId);
+        isOutsideSecondSlotView = IsBoundsOutsideViewPaddedWrapped(position, boundsRect, 1, rectId);
+    } else {
+        isOutsideFirstSlotView = IsBoundsOutsideViewPadded(position, boundsRect, 0, rectId);
+        isOutsideSecondSlotView = IsBoundsOutsideViewPadded(position, boundsRect, 1, rectId);
+    }
+    if (isOutsideFirstSlotView != 0 && isOutsideSecondSlotView != 0) {
+        return TRUE;
+    }
+    return FALSE;
+}

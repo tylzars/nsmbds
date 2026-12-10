@@ -1,5 +1,5 @@
 #include "main/code_020204d0.h"
-#include "main/code_0201fb30.h"
+#include "main/frame_counter.h"
 #include "ov010/code_02108bec.h"
 #include "ov011/code_0212d6a0.h"
 #include "ov011/code_0212e180.h"

@@ -53,8 +53,8 @@ gShortEaseTable kind:data(any) addr:0x0218dc30
 @3532 kind:data(any) addr:0x0218dc68 local
 gMediumEaseTable kind:data(any) addr:0x0218dca8
 gLongEaseTable kind:data(any) addr:0x0218dd08
-__sinit_code_0218c7c0_ov120.cpp kind:function(arm,size=0x50) addr:0x0218dde8 local
-.p__sinit_code_0218c7c0_ov120.cpp kind:data(word) addr:0x0218de38 local
+__sinit_i_test_kui.cpp kind:function(arm,size=0x50) addr:0x0218dde8 local
+.p__sinit_i_test_kui.cpp kind:data(word) addr:0x0218de38 local
 gLastUpdateStamp kind:data(any) addr:0x0218de40
 @3722 kind:data(any) addr:0x0218de44 local
 @3718 kind:data(any) addr:0x0218de4c local

@@ -9,7 +9,7 @@
 #include "autoload_2/code_02045760.h"
 #include "main/code_02007f70.h"
 #include "main/code_0200da60.h"
-#include "ov128/code_020b8920_ov128.h"
+#include "ov128/value_table_scene.h"
 #include "ov128/code_020b9e2c_ov128.h"
 #include "registers.h"
 #include "code_02063894.h"

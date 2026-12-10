@@ -6,7 +6,7 @@
     .bss        start:0x02178c20 end:0x02178c40 kind:bss align:32
 
 // provisional: file name and boundaries
-src/ov066/code_021759a0_ov066.cpp:
+src/ov066/jugem_creator.cpp:
     complete
     .text       start:0x021759a0 end:0x02176050
     .init       start:0x02178908 end:0x0217892c
@@ -15,7 +15,7 @@ src/ov066/code_021759a0_ov066.cpp:
     .bss        start:0x02178c20 end:0x02178c28
 
 // provisional: file name and boundaries
-src/ov066/code_02176050_ov066.cpp:
+src/ov066/jugem.cpp:
     complete
     .text       start:0x02176050 end:0x02178898
     .rodata     start:0x02178898 end:0x02178908

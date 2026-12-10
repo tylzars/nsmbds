@@ -6,7 +6,7 @@
     .bss        start:0x021768a0 end:0x021768c0 kind:bss align:32
 
 // provisional: file name and boundaries
-src/ov067/code_021759a0_ov067.cpp:
+src/ov067/big_pukupuku.cpp:
     complete
     .text       start:0x021759a0 end:0x02176698
     .init       start:0x021766f4 end:0x02176744

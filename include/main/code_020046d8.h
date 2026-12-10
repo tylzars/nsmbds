@@ -2,7 +2,7 @@
 
 #include "code_02064dd8.h"
 #include "types.h"
-#include "main/code_0200a234.h"
+#include "main/file_slot.h"
 struct OSThread;
 
 extern u16 gHeapOptionFlags;

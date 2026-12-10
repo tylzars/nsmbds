@@ -1,0 +1,284 @@
+#include "ov010/code_020cd7e0.h"
+#include "ov010/code_02108bec.h"
+#include "ov010/hanging_strip.h"
+#include "autoload_3/data_02085b10.h"
+#include "autoload_3/data_02085a04.h"
+#include "main/code_0200da60.h"
+#include "code_02061d7c.h"
+#include "code_01ff9010.h"
+
+inline Vector::Vector() {}
+
+class UnkStruct_02123414 {
+public:
+    UnkStruct_02123414();
+};
+
+inline UnkStruct_02123414::UnkStruct_02123414() {}
+
+static UnkStruct_02123414 sUnk02123414;
+
+inline CameraProcess::~CameraProcess() {}
+
+void ResetPointValues(void) {
+    for (s32 i = 0; i < 32; i++) {
+        gPointValues[i].mFlagTableIndex = POINT_VALUE_FLAG_TABLE_INDEX_UNUSED;
+        gPointValues[i].mX = 0;
+        gPointValues[i].mY = 0;
+        gPointValues[i].mValue = 0;
+    }
+}
+
+u16 GetPointValue(u32 positionX, u32 positionY) {
+    u16 x = positionX >> 12;
+    u16 y = positionY >> 12;
+    u16 flagTableIndex = data_02085a3c;
+    for (s32 i = 0; i < 32; i++) {
+        if (flagTableIndex == gPointValues[i].mFlagTableIndex && x == gPointValues[i].mX && y == gPointValues[i].mY) {
+            return gPointValues[i].mValue;
+        }
+    }
+    return 0;
+}
+
+void SetPointValue(u32 positionX, u32 positionY, u16 value) {
+    u16 x = positionX >> 12;
+    u16 y = positionY >> 12;
+    u16 flagTableIndex = data_02085a3c;
+    s32 freeIndex = 32;
+    for (s32 i = 0; i < 32; i++) {
+        if (flagTableIndex == gPointValues[i].mFlagTableIndex && x == gPointValues[i].mX && y == gPointValues[i].mY) {
+            gPointValues[i].mValue = value;
+            return;
+        }
+        if (gPointValues[i].mFlagTableIndex == POINT_VALUE_FLAG_TABLE_INDEX_UNUSED) {
+            freeIndex = i;
+        }
+    }
+    if (freeIndex < 32) {
+        gPointValues[freeIndex].mFlagTableIndex = flagTableIndex;
+        gPointValues[freeIndex].mX = x;
+        gPointValues[freeIndex].mY = y;
+        gPointValues[freeIndex].mValue = value;
+        return;
+    }
+}
+
+s32 BulgeCurveStrip::UpdateExtentAmplitude() {
+    s32 amplitude = mExtentAmplitude + mExtentAmplitudePerCall;
+    if (amplitude < 0) {
+        amplitude = 0;
+    }
+    mExtentAmplitude = amplitude;
+    return amplitude;
+}
+
+void BulgeCurveStrip::RefreshExtent() {
+    s32 amplitude = UpdateExtentAmplitude();
+    s32 term = MUL_FIXED12_ROUNDED(amplitude, data_02080304[((u16) (mExtentAngle - 0x4000) >> 4) * 2]);
+    if (term > 0) {
+        term = -term;
+    }
+    mExtent = term + mMaxExtent;
+}
+
+void BulgeCurveStrip::RefreshWaveEndAngle() {
+    s32 sine = data_02080304[(mWaveAngle >> 4) * 2];
+    mWaveEndAngle = (((u32) (sine * mWaveAmplitude) << 4) >> 16) - 0x4000;
+}
+
+void BulgeCurveStrip::UpdateRiseOffset() {
+    s32 riseVelocity = mRiseVelocity - 0x400;
+    if (riseVelocity < -0x2000) {
+        riseVelocity = -0x2000;
+    }
+    mRiseVelocity = riseVelocity;
+    s32 riseOffset = mRiseOffset + riseVelocity;
+    if (riseOffset < 0) {
+        riseOffset = 0;
+    }
+    mRiseOffset = riseOffset;
+}
+
+void BulgeCurveStrip::ReduceWaveAmplitude(s32 shift, s32 constantStep) {
+    s16 amplitude = mWaveAmplitude;
+    s16 step = 0;
+    step -= amplitude;
+    s16 negatedAmplitude = step;
+    if (step < 0) {
+        step = -step;
+    }
+    step >>= shift;
+    step += constantStep;
+    if (negatedAmplitude < 0) {
+        step = -step;
+    }
+    amplitude += step;
+    s16 negatedResult = 0;
+    negatedResult -= amplitude;
+    if ((s16) (negatedAmplitude ^ negatedResult) < 0) {
+        amplitude = 0;
+    }
+    mWaveAmplitude = amplitude;
+}
+
+void BulgeCurveStrip::AdvanceWaveEndAngleOnly() {
+    RefreshWaveEndAngle();
+}
+
+void BulgeCurveStrip::AdvanceFirstQuarter() {
+    mExtentAngle = mExtentAngle + 0x180;
+    RefreshExtent();
+    if (mExtentAngle >= 0x4000) {
+        mSideCount = mSideCount + 1;
+        mWaveAngle = 0;
+        if (mIsDecayedAfterFirstQuarter != 0) {
+            mUpdateFunc = &BulgeCurveStrip::AdvanceDecayedCycle;
+            mExtentAmplitudePerCall = -0x400;
+        } else {
+            mWaveAmplitude = 0x1000;
+            mUpdateFunc = &BulgeCurveStrip::AdvanceWaveCycle;
+        }
+    } else {
+        s16 amplitude = (s16) mWaveAmplitude;
+        if (amplitude < 0) {
+            amplitude = 0;
+        }
+        mWaveAmplitude = amplitude;
+        RefreshWaveEndAngle();
+    }
+    mPrevExtentAngle = mExtentAngle;
+}
+
+void BulgeCurveStrip::AdvanceWaveCycle() {
+    mExtentAngle = mExtentAngle + 0x180;
+    RefreshExtent();
+    if ((mPrevExtentAngle < 0x4000 && mExtentAngle >= 0x4000) ||
+        (mPrevExtentAngle < 0xc000 && mExtentAngle >= 0xc000)) {
+        mSideCount = mSideCount + 1;
+        if (mIsWaveAnglePerCallRandom != 0) {
+            mWaveAnglePerCall = (s32) AdvanceRandomAndSetCaller() >> 22;
+        }
+    }
+    RefreshWaveEndAngle();
+    mPrevExtentAngle = mExtentAngle;
+}
+
+void BulgeCurveStrip::AdvanceDecayedCycle() {
+    mExtentAngle = mExtentAngle + 0x180;
+    RefreshExtent();
+    ReduceWaveAmplitude(7, 2);
+    if ((mPrevExtentAngle < 0x4000 && mExtentAngle >= 0x4000) ||
+        (mPrevExtentAngle < 0xc000 && mExtentAngle >= 0xc000)) {
+        mSideCount = mSideCount + 1;
+    }
+    RefreshWaveEndAngle();
+    mPrevExtentAngle = mExtentAngle;
+}
+
+void BulgeCurveStrip::AdvanceRetract() {
+    s32 extent = mExtent;
+    extent = extent - ((extent >> 3) + 0x200);
+    if (extent < 0) {
+        extent = 0;
+    }
+    mExtent = extent;
+    s32 height = mPosition.y;
+    s32 targetHeight = mTargetPosY;
+    s32 nextHeight = height + (((targetHeight - height) >> 3) + 0x200);
+    if (nextHeight > targetHeight) {
+        nextHeight = targetHeight;
+    }
+    mPosition.y = nextHeight;
+    ReduceWaveAmplitude(3, 2);
+    RefreshWaveEndAngle();
+    if (mExtent > 0) {
+        return;
+    }
+    if (mWaveAmplitude != 0) {
+        return;
+    }
+    if (mPosition.y >= mTargetPosY) {
+        mFinished = 1;
+    }
+}
+
+void BulgeCurveStrip::InitAtPosition(Vector *position, s32 startExtent, s32 maxExtent) {
+    mPosition.x = position->x;
+    if (startExtent == 0) {
+        startExtent = 0x40000;
+    }
+    mPosition.y = position->y;
+    mPosition.z = position->z;
+    if (maxExtent == 0) {
+        maxExtent = 0x80000;
+    }
+    mExtent = startExtent;
+    mMaxExtent = maxExtent;
+    mExtentAmplitude = maxExtent - startExtent;
+    mExtentAmplitudePerCall = 0;
+    mIsWaveAnglePerCallRandom = 0;
+    mIsDecayedAfterFirstQuarter = 0;
+    mRiseVelocity = 0;
+    mRiseOffset = 0;
+    mUpdateFunc = &BulgeCurveStrip::AdvanceWaveEndAngleOnly;
+    mWaveAngle = 0;
+    mWaveAnglePerCall = 0x100;
+    mExtentAngle = 0;
+    mPrevExtentAngle = 0;
+    mWaveEndAngle = 0xc000;
+    mWaveAmplitude = 0;
+    mTargetPosY = mPosition.y + 0x10000;
+    mFinished = 0;
+    InitControlPoints(maxExtent - 0x1000, mExtent, mWaveEndAngle, 0);
+}
+
+void BulgeCurveStrip::Update() {
+    mWaveAngle = mWaveAngle + mWaveAnglePerCall;
+    (this->*mUpdateFunc)();
+    mEndDistance = mExtent;
+    mEndAngle = mWaveEndAngle;
+    RefreshControlPoints();
+    UpdateRiseOffset();
+}
+
+void BulgeCurveStrip::FlushAndDraw() {
+    if (mFinished != 0) {
+        return;
+    }
+    NNS_G3dGeFlushBuffer();
+    G3_LoadMtx43(&gViewMatrix);
+    DrawCurveStripAt(&mPosition);
+}
+
+void BulgeCurveStrip::GetEndOffset(PlaneVector *endOffset) {
+    PlaneVector *ownEndOffset = &mEndOffset;
+    endOffset->mX = ownEndOffset->mX;
+    endOffset->mY = ownEndOffset->mY;
+    endOffset->mY = endOffset->mY + mRiseOffset;
+}
+
+void BulgeCurveStrip::StartCycle(u8 isWaveAnglePerCallRandom, u8 isDecayedAfterFirstQuarter) {
+    mUpdateFunc = &BulgeCurveStrip::AdvanceFirstQuarter;
+    mIsWaveAnglePerCallRandom = isWaveAnglePerCallRandom;
+    mIsDecayedAfterFirstQuarter = isDecayedAfterFirstQuarter;
+}
+
+void BulgeCurveStrip::StartDecayedCycle() {
+    if (mRiseOffset != 0) {
+        return;
+    }
+    mUpdateFunc = &BulgeCurveStrip::AdvanceDecayedCycle;
+    mExtentAmplitudePerCall = -0x400;
+    mExtentAmplitude = mMaxExtent - mExtent;
+    mWaveAnglePerCall = 0x100;
+    mExtentAngle = 0;
+    mPrevExtentAngle = 0;
+    mRiseVelocity = 0x2000;
+}
+
+void BulgeCurveStrip::StartRetract() {
+    mUpdateFunc = &BulgeCurveStrip::AdvanceRetract;
+}
+
+PointValue gPointValues[32];

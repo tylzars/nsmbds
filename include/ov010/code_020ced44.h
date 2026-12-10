@@ -1,9 +1,9 @@
 #pragma once
 
-#include "ov000/code_020986e0.h"
+#include "ov000/reactive_object.h"
 #include "ov000/code_020abcfc.h"
 #include "main/code_020030d8.h"
-#include "main/code_0200a234.h"
+#include "main/file_slot.h"
 #include "types.h"
 
 #define BUMPING_BLOCK_CONTACT_KIND_GROUND_POUND_DIVE 2

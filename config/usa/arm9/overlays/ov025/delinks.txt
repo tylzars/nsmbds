@@ -6,7 +6,7 @@
     .bss        start:0x02141e20 end:0x02141e80 kind:bss align:32
 
 // provisional: file name and boundaries
-src/ov025/code_0213bf00_ov025.cpp:
+src/ov025/pukupuku_creator.cpp:
     complete
     .text       start:0x0213bf00 end:0x0213cf84
     .init       start:0x0214156c end:0x021415bc
@@ -16,7 +16,7 @@ src/ov025/code_0213bf00_ov025.cpp:
     .bss        start:0x02141e20 end:0x02141e30
 
 // provisional: file name and boundaries
-src/ov025/code_0213cf84_ov025.cpp:
+src/ov025/pukupuku.cpp:
     complete
     .text       start:0x0213cf84 end:0x0213eea8
     .init       start:0x021415bc end:0x0214168c
@@ -26,20 +26,20 @@ src/ov025/code_0213cf84_ov025.cpp:
     .bss        start:0x02141e30 end:0x02141e64
 
 // provisional: file name and boundaries
-src/ov025/code_0213eea8_ov025.cpp:
+src/ov025/obj_wakame.cpp:
     complete
     .text       start:0x0213eea8 end:0x0213f074
     .data       start:0x02141a50 end:0x02141b78
 
 // provisional: file name and boundaries
-src/ov025/code_0213f074_ov025.cpp:
+src/ov025/gesso.cpp:
     complete
     .text       start:0x0213f074 end:0x02140d3c
     .rodata     start:0x021414bc end:0x02141524
     .data       start:0x02141b78 end:0x02141cdc
 
 // provisional: file name and boundaries
-src/ov025/code_02140d3c_ov025.cpp:
+src/ov025/gesso_child.cpp:
     complete
     .text       start:0x02140d3c end:0x021413d4
     .rodata     start:0x02141524 end:0x0214156c

@@ -1,7 +1,7 @@
 #pragma once
 
-#include "main/code_0200bed4.h"
-#include "main/code_0200aed8.h"
+#include "main/sub_oam.h"
+#include "main/bounds_outside_view.h"
 #include "types.h"
 
 struct Unk0216fa18 {

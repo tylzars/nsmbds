@@ -4,7 +4,7 @@
 #include "autoload_3/data_0208596c.h"
 #include "main/code_02025a44.h"
 #include "autoload_2/code_0204c568.h"
-#include "main/code_020076ac.h"
+#include "main/screen_transition.h"
 #include "main/code_02008a6c.h"
 #include "main/code_020119e8.h"
 #include "main/code_020204d0.h"

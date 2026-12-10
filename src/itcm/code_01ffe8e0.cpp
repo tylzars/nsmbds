@@ -1,10 +1,10 @@
 #include "ov000/code_020a6c28.h"
-#include "ov000/code_020986e0.h"
+#include "ov000/reactive_object.h"
 #include "ov000/code_020a9c8c.h"
 #include "code_01ffe8e0.h"
-#include "itcm/code_01ffef50.h"
+#include "itcm/tile_contact_top.h"
 #include "ov000/code_020a6d3c.h"
-#include "main/code_0200aed8.h"
+#include "main/bounds_outside_view.h"
 
 u32 TileContact::SnapToTopSlope(u32 b, s32 canRetryNeighbors) {
     u32 neighborTile;

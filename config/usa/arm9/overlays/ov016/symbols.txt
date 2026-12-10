@@ -77,8 +77,8 @@ gSandWormAimNodeOffset kind:data(any) addr:0x02133768
 gSandWormScoreByDamageLevel kind:data(any) addr:0x02133774
 gSandWormThirdPartNodeOffset kind:data(any) addr:0x02133780
 gSandWormColliderParams kind:data(any) addr:0x0213378c
-__sinit_code_0212f900_ov016.cpp kind:function(arm,size=0x238) addr:0x021337a8 local
-.p__sinit_code_0212f900_ov016.cpp kind:data(word) addr:0x021339e0 local
+__sinit_sand_worm.cpp kind:function(arm,size=0x238) addr:0x021337a8 local
+.p__sinit_sand_worm.cpp kind:data(word) addr:0x021339e0 local
 @5056 kind:data(any) addr:0x02133a00 local
 @5062 kind:data(any) addr:0x02133a08 local
 @5080 kind:data(any) addr:0x02133a10 local

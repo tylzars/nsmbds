@@ -2,7 +2,7 @@
 
 #include "types.h"
 #include "ov129/unk_types.h"
-#include "ov129/code_020bcfc4_ov129.h"
+#include "ov129/pen_markers.h"
 #include "main/code_020030d8.h"
 
 struct TouchPoint;

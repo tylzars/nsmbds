@@ -70,8 +70,8 @@ gThreePartHeightBandFileIds kind:data(byte[6]) addr:0x021886d0
 gTileBoundsRecordValues kind:data(word[3]) addr:0x021886d8
 gPendulumPlatformNodeAnglePerCall kind:data(any) addr:0x021886e4
 gPendulumPlatformFollowerSpeed kind:data(any) addr:0x021886e8
-__sinit_code_02185600_ov097.cpp kind:function(arm,size=0xe0) addr:0x021886f0 local
-.p__sinit_code_02185600_ov097.cpp kind:data(word) addr:0x021887d0 local
+__sinit_suna_surface.cpp kind:function(arm,size=0xe0) addr:0x021886f0 local
+.p__sinit_suna_surface.cpp kind:data(word) addr:0x021887d0 local
 @2774 kind:data(any) addr:0x021887e0 local
 @2780 kind:data(any) addr:0x021887e8 local
 gFillBottomYs kind:data(any) addr:0x021887f0

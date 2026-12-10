@@ -2,7 +2,7 @@
 
 #include "types.h"
 #include "autoload_2/code_0204c568.h"
-#include "main/code_020249dc.h"
+#include "main/end_fade_process.h"
 
 class SlidingPlayerNameplate;
 

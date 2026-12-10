@@ -3,8 +3,8 @@
 #include "main/code_020148b4.h"
 #include "types.h"
 #include "code_02056c7c.h"
-#include "main/code_0200a234.h"
-#include "main/code_0200bed4.h"
+#include "main/file_slot.h"
+#include "main/sub_oam.h"
 struct NNSG2dFont;
 
 class TextRenderer;

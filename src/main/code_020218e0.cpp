@@ -1,4 +1,4 @@
-#include "main/code_02021108.h"
+#include "main/textured_strip.h"
 #include "autoload_3/data_02085b10.h"
 #include "autoload_3/data_0208b4f8.h"
 #include "ov000/code_020a6d3c.h"
@@ -9,7 +9,7 @@
 #include "main/code_0201e64c.h"
 #include "main/code_02021d78.h"
 #include "main/code_02022a50.h"
-#include "ov000/code_020986e0.h"
+#include "ov000/reactive_object.h"
 #include "code_02044cc8.h"
 #include "main/file_ids.h"
 

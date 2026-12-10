@@ -5,7 +5,7 @@
     .bss        start:0x0217edc0 end:0x0217ede0 kind:bss align:32
 
 // provisional: file name and boundaries
-src/ov086/code_0217db60_ov086.cpp:
+src/ov086/wheel_lift.cpp:
     complete
     .text       start:0x0217db60 end:0x0217e3c4
     .rodata     start:0x0217eb14 end:0x0217eb40

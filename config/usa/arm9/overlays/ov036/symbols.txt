@@ -31,8 +31,8 @@ gDonketuSpeedPerCallBySurfaceFlag kind:data(any) addr:0x02143570
 gDonketuTopBounds kind:data(any) addr:0x02143578
 gDonketuSideBounds kind:data(any) addr:0x02143584
 gDonketuColliderParams kind:data(any) addr:0x02143590
-__sinit_code_02141e80_ov036.cpp kind:function(arm,size=0x150) addr:0x021435ac local
-.p__sinit_code_02141e80_ov036.cpp kind:data(word) addr:0x021436fc local
+__sinit_donketu.cpp kind:function(arm,size=0x150) addr:0x021435ac local
+.p__sinit_donketu.cpp kind:data(word) addr:0x021436fc local
 @3752 kind:data(any) addr:0x02143720 local
 @3746 kind:data(any) addr:0x02143728 local
 @3740 kind:data(any) addr:0x02143730 local

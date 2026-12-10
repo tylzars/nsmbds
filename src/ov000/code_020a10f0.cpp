@@ -1,11 +1,11 @@
 #include "ov000/code_020a0500.h"
 #include "main/code_020a0edc.h"
-#include "ov000/code_020986e0.h"
-#include "ov011/code_0212b160.h"
+#include "ov000/reactive_object.h"
+#include "ov011/slot_player_state.h"
 #include "ov010/code_02108bec.h"
-#include "main/code_020076ac.h"
+#include "main/screen_transition.h"
 #include "ov000/code_020ab18c.h"
-#include "ov000/code_020a03ac.h"
+#include "ov000/world_object.h"
 
 class UnkStruct_020c2fd8 {
 public:

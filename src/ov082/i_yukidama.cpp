@@ -1,0 +1,281 @@
+#include "ov082/i_yukidama.h"
+#include "main/code_020119e8.h"
+#include "ov000/reactive_object.h"
+#include "ov000/code_020a3e04.h"
+#include "main/code_02005230.h"
+#include "main/code_02009560.h"
+#include "main/code_02013c00.h"
+#include "main/code_02021d78.h"
+#include "code_01ffe660.h"
+#include "code_01ffef50.h"
+#include "code_0204430c.h"
+#include "autoload_2/code_02043380.h"
+#include "autoload_2/code_02045760.h"
+#include "code_0205a094.h"
+#include "ov082/unk_types.h"
+#include "ov011/slot_player_state.h"
+#include "ov010/code_02108bec.h"
+#include "autoload_3/data_0208b6e8.h"
+#include "autoload_3/data_0208b320.h"
+#include "autoload_2/code_0204c568.h"
+#include "code_02044cc8.h"
+
+inline Vector::Vector() {}
+
+static inline BOOL func_ov082_02179f7c_inline(s32 first, s32 second) {
+    return first == second;
+}
+
+static inline BOOL func_ov082_02179f7c_inline2(s32 value) {
+    return value != 0;
+}
+
+Process *CreateIYukidama(void) {
+    return new IYukidama;
+}
+
+BOOL IYukidama::SetCurrentFunc(IYukidamaFn newFunc, s32 funcArgument) {
+    if (mCurrentFunc != newFunc) {
+        if (mCurrentFunc != 0) {
+            mCurrentFuncStep = -1;
+            (this->*mCurrentFunc)(funcArgument);
+        }
+        mCurrentFunc = newFunc;
+        mCurrentFuncStep = 0;
+        (this->*mCurrentFunc)(funcArgument);
+    }
+    return TRUE;
+}
+
+void IYukidama::AdvanceCurrentFunc(s32 funcArgument) {
+    (this->*mCurrentFunc)(funcArgument);
+}
+
+BOOL IYukidama::AdvanceRollAndGrow(s32 a) {
+    s8 step = mCurrentFuncStep;
+    if (step == 0) {
+        mRolledDistance = 0;
+        mCurrentFuncStep = mCurrentFuncStep + 1;
+    } else if (step != -1) {
+        if (mVelocity.x > 0) {
+            mFacing = FACING_RIGHT;
+        } else {
+            mFacing = FACING_LEFT;
+        }
+        ApproachTargetVelocityX();
+        AdvanceVelocityY();
+        AdvancePositionByAngle();
+        u32 topContactResult = mMainTileContact.RefreshTopContactWithLine();
+        if ((mMainTileContact.mContactFlags & TILE_CONTACT_TOP_MASK) != 0) {
+            s32 absVelocityX = mVelocity.x;
+            if (absVelocityX < 0) {
+                absVelocityX = -absVelocityX;
+            }
+            mRolledDistance = mRolledDistance + absVelocityX;
+            if (mRolledDistance >= 0x1000) {
+                mRolledDistance = 0;
+                if (mSizeFactor < 0x4000) {
+                    mSizeFactor = mSizeFactor + 0x24;
+                    if (mSizeFactor > 0x4000) {
+                        mSizeFactor = 0x4000;
+                    }
+                    s32 scaleValue = MUL_FIXED12_ROUNDED(mSizeFactor, 0x400);
+                    mScale.x = scaleValue;
+                    mScale.y = scaleValue;
+                    mScale.z = scaleValue;
+                    s32 scaledFirst = MUL_FIXED12_ROUNDED(mSizeFactor, -0x4000);
+                    mUnk_48c.mFirst = scaledFirst;
+                    mUnk_49c.mFirst = scaledFirst;
+                    s32 scaledSecond = MUL_FIXED12_ROUNDED(mSizeFactor, 0x3000);
+                    mUnk_48c.mSecond = scaledSecond;
+                    mUnk_49c.mSecond = scaledSecond;
+                    mUnk_48c.mThird = MUL_FIXED12_ROUNDED(mSizeFactor, 0x8000);
+                    mUnk_4ac.mFirst = MUL_FIXED12_ROUNDED(mSizeFactor, 0x6000);
+                    mUnk_4ac.mSecond = MUL_FIXED12_ROUNDED(mSizeFactor, 0x7000);
+                    mUnk_4ac.mThird = MUL_FIXED12_ROUNDED(mSizeFactor, 0x7000);
+                    mMainTileContact.SetBoundsFromObject(this, (TileBoundsRecord *) &mUnk_49c,
+                                                         (TileBoundsRecord *) &mUnk_48c, (TileBoundsRecord *) &mUnk_4ac,
+                                                         NULL);
+                    s32 scaledColliderValue = MUL_FIXED12_ROUNDED(mSizeFactor, 0x7000);
+                    mCollider.mParams.mHalfWidth = scaledColliderValue;
+                    mCollider.mParams.mHalfHeight = scaledColliderValue;
+                    mCenterOffset.y = scaledColliderValue;
+                    mCollider.mParams.mOffsetY = scaledColliderValue;
+                    mBoundsOffset.mY = scaledColliderValue >> 12;
+                }
+            }
+            mVelocity.y = 0;
+            mUnk_4d4 = KeepOrAddEmitterEntry(mUnk_4d4, 0xf2, mPos, NULL, NULL, NULL, NULL);
+            StartSoundIdUnlessRunning(SE_OBJ_YUKIDAMA_ROLL, &mPos);
+        }
+        if (mMainTileContact.RefreshContactFlags(topContactResult) != 0) {
+            mPendingReactions = mPendingReactions | REACTIVE_OBJECT_REACTION_ENEMY_CONTACT;
+            return TRUE;
+        }
+        mMainTileContact.RefreshSideContactFlags(NULL, 0);
+        if ((mMainTileContact.mContactFlags & (TILE_CONTACT_SIDE_RIGHT_MASK << mFacing)) != 0) {
+            mPendingReactions = mPendingReactions | REACTIVE_OBJECT_REACTION_ENEMY_CONTACT;
+            return TRUE;
+        }
+        if (mVelocity.x > 0) {
+            mRotation.mAngleZ -= 0x406;
+        } else {
+            mRotation.mAngleZ = mRotation.mAngleZ + 0x406;
+        }
+    }
+    return TRUE;
+}
+
+BOOL ResolveIYukidamaContact(Collider *ownerCollider, Collider *otherCollider) {
+    ReactiveObject *ownerObject;
+    u8 isRightOfOther;
+    ReactiveObject *otherObject = (ReactiveObject *) otherCollider->mOwner;
+    ownerObject = (ReactiveObject *) ownerCollider->mOwner;
+    isRightOfOther = ownerObject->IsRightOfOther(otherObject);
+    if (otherObject->mGroup == 1) {
+        if (IsColliderOffViewTop(ownerObject->mPos.y, ownerCollider, otherObject->mOwnerSlot) != 0) {
+            return TRUE;
+        }
+        SlotPlayer *slotPlayer = (SlotPlayer *) otherObject;
+        if (func_ov082_02179f7c_inline(slotPlayer->mPower, SLOT_PLAYER_STATE_POWER_GIANT) != 0 ||
+            func_ov082_02179f7c_inline2(gInvincibleTimers[otherObject->mOwnerSlot]) != 0 ||
+            (slotPlayer->mUnk_778 & PLAYER_FLAG_IN_BLUE_SHELL) != 0) {
+            ownerObject->mContactSide = isRightOfOther ^ 1;
+            ownerObject->mPendingReactions = ownerObject->mPendingReactions | REACTIVE_OBJECT_REACTION_ENEMY_CONTACT;
+        } else {
+            otherObject->func_v25(ownerObject, 0, 0x4000, 0);
+        }
+    } else if (otherObject->mGroup == WORLD_OBJECT_GROUP_REACTIVE_OBJECT) {
+        if ((otherCollider->mParams.mSecondCategoryMask & 0x400) != 0 ||
+            otherObject->mKindNumber == PROCESS_KIND_I_YUKIDAMA) {
+            otherObject->mContactSide = isRightOfOther;
+            otherObject->mPendingReactions = otherObject->mPendingReactions | REACTIVE_OBJECT_REACTION_ENEMY_CONTACT;
+            StartSoundId(SE_EMY_KAME_KERU, &ownerObject->mPos);
+        }
+    }
+    return TRUE;
+}
+
+BOOL LoadIYukidamaNsbmd(void) {
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_I_YUKIDAMA_NSBMD, 0);
+    return TRUE;
+}
+
+BOOL IYukidama::TryCreateModelsOrLocateTexture() {
+    return mIYukidamaNsbmd.InitModelRenderObject(FindSlotFileData(FILE_ENEMY_I_YUKIDAMA_NSBMD), 0, 0) != 0;
+}
+
+s32 IYukidama::TryInitOnCreate() {
+    if (TryCreateFittedHeap(0x40, gProcessHeap) == 0) {
+        return FALSE;
+    }
+    CombineOrClearAllMaterialFlags(mIYukidamaNsbmd.mModelResource, 1, 0x80);
+    CombineOrClearAllMaterialFlags(mIYukidamaNsbmd.mModelResource, 1, 0x400);
+    mEndBoundsSize.mX = 0x40;
+    mEndBoundsSize.mY = 0x40;
+    mBoundsOffset.mX = 0;
+    mBoundsOffset.mY = 8;
+    mViewBoundsSize.mX = 0x40;
+    mViewBoundsSize.mY = 0x40;
+    mScale.x = 0x400;
+    mScale.y = 0x400;
+    mScale.z = 0x400;
+    mSizeFactor = 0x1000;
+    mUnk_4bc = 0;
+    mUnk_4c0 = 0x8000;
+    mUnk_4c4 = 0x7000;
+    mUnk_4c8 = 0x7000;
+    mCollider.SetupCollider(this, &gIYukidamaColliderParams, 0);
+    mCollider.mParams.mOffsetX = mUnk_4bc;
+    mCollider.mParams.mOffsetY = mUnk_4c0;
+    mCollider.mParams.mHalfWidth = mUnk_4c4;
+    mCollider.mParams.mHalfHeight = mUnk_4c8;
+    mCollider.mShapeKind = 1;
+    mCollider.AddToColliderList();
+    mCenterOffset.x = 0;
+    mCenterOffset.y = 0x8000;
+    mCenterOffset.z = 0;
+    mUnk_48c = data_ov082_0217b858;
+    mUnk_49c = data_ov082_0217b868;
+    mUnk_4ac = data_ov082_0217b878;
+    mMainTileContact.SetBoundsFromObject(this, (TileBoundsRecord *) &mUnk_49c, (TileBoundsRecord *) &mUnk_48c,
+                                         (TileBoundsRecord *) &mUnk_4ac, NULL);
+    mVerticalAcceleration = -0x300;
+    mTargetVelocity.x = 0;
+    mTargetVelocity.y = -0x4000;
+    mTargetVelocity.z = 0;
+    SetCurrentFunc(&IYukidama::AdvanceRollAndGrow, 0);
+    return TRUE;
+}
+
+BOOL IYukidama::AdvanceNormalState() {
+    AdvanceCurrentFunc(0);
+    RequestEndIfOutOfBounds(0);
+    return TRUE;
+}
+
+ProcessKindRecord gIYukidamaRecord = {{CreateIYukidama, 0x9c, 0xb5}, LoadIYukidamaNsbmd};
+const FixedTileBoundsRecord data_ov082_0217b868 = {1, -0x4000, 0x3000, 0};
+
+s32 IYukidama::DrawObject() {
+    Vector drawPos = mPos;
+    Rotation drawRotation = mRotation;
+    drawPos.y = drawPos.y + mCenterOffset.y;
+    CallWrapPositionFunc(&drawPos, &drawRotation, 1);
+    WriteTranslationMatrix(&gScratchMatrix, drawPos.x, drawPos.y, drawPos.z);
+    ConcatRotationsYXZ(&gScratchMatrix, drawRotation.mAngleX, drawRotation.mAngleY, drawRotation.mAngleZ);
+    mIYukidamaNsbmd.mDrawMatrix = gScratchMatrix;
+    mIYukidamaNsbmd.DrawWithScale(&mScale);
+    return TRUE;
+}
+
+void IYukidama::NotifyEndRequested() {}
+
+s32 IYukidama::Release() {
+    return TRUE;
+}
+
+s32 IYukidama::ReactToHazard() {
+    mFacing = mHazardSide;
+    mVelocity.x = gSideVelocityX[mFacing];
+    mVelocity.y = 0x3000;
+    mVelocity.z = 0;
+}
+
+void IYukidama::ReactToEnemyContact() {
+    Vector centerPos;
+    centerPos = ComputeVectorSum(mPos, mCenterOffset);
+    if (mScale.x < 0xc00) {
+        CreateEmitters121And122At(centerPos);
+    } else {
+        CreateEmitters118To120At(centerPos);
+    }
+    RequestEndAndAdjustEntry(1);
+    StartSoundId(SE_OBJ_YUKIDAMA_BREAK, &centerPos);
+}
+
+BOOL IYukidama::AdvanceDefeatedFlightState() {
+    AdvanceVelocityY();
+    AdvancePositionByAngle();
+    RefreshFallSlowdownAndAddRipple(-0x300);
+    RequestEndIfOutOfBounds((u32) ((mFlags & REACTIVE_OBJECT_FLAG_NO_END_OUT_OF_BOUNDS) << 15) >> 16);
+    return TRUE;
+}
+
+BOOL IYukidama::AdvanceSoundStartedFlightState() {
+    AdvancePosByVelocity();
+    AdvanceVelocityY();
+    RequestEndIfOutOfBounds((u32) ((mFlags & REACTIVE_OBJECT_FLAG_NO_END_OUT_OF_BOUNDS) << 15) >> 16);
+    return TRUE;
+}
+
+void IYukidama::StartDefeatedFlight(s32 velocityX, s32 velocityY, s32 verticalAcceleration, u8 d) {
+    s16 savedAngleY = mRotation.mAngleY;
+    ReactiveObject::StartDefeatedFlight(velocityX, velocityY, verticalAcceleration, d);
+    mRotation.mAngleY = savedAngleY;
+}
+
+const FixedTileBoundsRecord data_ov082_0217b878 = {1, 0x6000, 0x7000, 0x7000};
+const FixedTileBoundsRecord data_ov082_0217b858 = {1, -0x4000, 0x3000, 0x8000};
+const ColliderParams gIYukidamaColliderParams = {
+    0, 0x8000, 0x7000, 0x7000, 4, 10, 0x93, 0, 0, (ColliderContactFn) ResolveIYukidamaContact};

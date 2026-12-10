@@ -72,9 +72,9 @@ gKoopaKeyTopBounds kind:data(any) addr:0x021464bc
 gKoopaKeyColliderParams kind:data(any) addr:0x021464c8
 gNoMarkerPositionsByIndex kind:data(any) addr:0x021464e4
 __sinit_code_02141e80_ov040.cpp kind:function(arm,size=0x110) addr:0x02146544 local
-__sinit_code_02144e80_ov040.cpp kind:function(arm,size=0x68) addr:0x02146654 local
+__sinit_koopa_key.cpp kind:function(arm,size=0x68) addr:0x02146654 local
 .p__sinit_code_02141e80_ov040.cpp kind:data(word) addr:0x021466bc local
-.p__sinit_code_02144e80_ov040.cpp kind:data(word) addr:0x021466c0 local
+.p__sinit_koopa_key.cpp kind:data(word) addr:0x021466c0 local
 @4241 kind:data(any) addr:0x021466e0 local
 @4235 kind:data(any) addr:0x021466e8 local
 @4229 kind:data(any) addr:0x021466f0 local

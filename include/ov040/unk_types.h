@@ -1,7 +1,7 @@
 #pragma once
 
 #include "types.h"
-#include "ov000/code_020986e0.h"
+#include "ov000/reactive_object.h"
 
 // PositionMarker: has no state of its own; other objects find it by kind 0x10a and use its position.
 class PositionMarker : public ReactiveObject {

@@ -1,7 +1,7 @@
 #pragma once
 
 #include "main/code_02013c00.h"
-#include "main/code_0200a234.h"
+#include "main/file_slot.h"
 #include "types.h"
 
 class RoundBanner;

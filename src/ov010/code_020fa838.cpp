@@ -6,7 +6,7 @@
 #include "ov010/code_020fad9c.h"
 #include "ov010/code_02108bec.h"
 #include "code_01ffc968.h"
-#include "ov000/code_020a03ac.h"
+#include "ov000/world_object.h"
 
 s16 gZoomFactorLimits[4] = {0x1400, 0x1400, 0x1400, 0x1400};
 u8 gUseZoomClamp[2];

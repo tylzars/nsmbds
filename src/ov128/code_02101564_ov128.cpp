@@ -1,4 +1,4 @@
-#include "main/code_0200bed4.h"
+#include "main/sub_oam.h"
 #include "ov128/code_02101564_ov128.h"
 
 OamSourceEntry gDasherImage8Entries[44] = {

@@ -6,14 +6,14 @@
     .bss        start:0x02190160 end:0x021901e0 kind:bss align:32
 
 // provisional: file name and boundaries
-src/ov118/code_0218c7c0_ov118.cpp:
+src/ov118/flag_entrance.cpp:
     complete
     .text       start:0x0218c7c0 end:0x0218cf2c
     .rodata     start:0x0218fa70 end:0x0218fa8c
     .data       start:0x0218fc00 end:0x0218fd50
 
 // provisional: file name and boundaries
-src/ov118/code_0218cf2c_ov118.cpp:
+src/ov118/savage_lift.cpp:
     complete
     .text       start:0x0218cf2c end:0x0218dd28
     .rodata     start:0x0218fa8c end:0x0218fafc
@@ -21,7 +21,7 @@ src/ov118/code_0218cf2c_ov118.cpp:
     .bss        start:0x02190160 end:0x0219019c
 
 // provisional: file name and boundaries
-src/ov118/code_0218dd28_ov118.cpp:
+src/ov118/w_turntable.cpp:
     complete
     .text       start:0x0218dd28 end:0x0218eef8
     .init       start:0x0218fb0c end:0x0218fbec
@@ -31,7 +31,7 @@ src/ov118/code_0218dd28_ov118.cpp:
     .bss        start:0x0219019c end:0x021901dc
 
 // provisional: file name and boundaries
-src/ov118/code_0218eef8_ov118.cpp:
+src/ov118/dipping_surface.cpp:
     complete
     .text       start:0x0218eef8 end:0x0218fa70
     .data       start:0x0219000c end:0x02190154

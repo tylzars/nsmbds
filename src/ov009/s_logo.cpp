@@ -1,0 +1,109 @@
+#include "ov009/s_logo.h"
+#include "ov009/unk_types.h"
+#include "autoload_3/data_0208b6e8.h"
+#include "autoload_2/code_0204c568.h"
+#include "main/code_02009560.h"
+#include "ov009/code_020cd84c.h"
+#include "ov009/code_020d88c8.h"
+#include "registers.h"
+#include "code_02061d7c.h"
+#include "code_0205a340.h"
+#include "code_02044cc8.h"
+#include "code_02059220.h"
+
+inline Vector::Vector() {}
+
+ProcessKindRecord gSLogoRecord = {{CreateSLogo, 0x137, 0x12e}, LoadSLogoNsbmd};
+
+Unk020d8918Fn gSLogoStateHandlerTable[3] = {
+    &SLogo::StartBlendAlphaOnCreatorState,
+    &SLogo::AdvanceFadeInThenSetCreatorState,
+    &SLogo::NopStateHandler,
+};
+
+Process *CreateSLogo(void) {
+    return new SLogo();
+}
+
+s32 SLogo::TryInitOnCreate() {
+    return TryCreateFittedHeap(0x40, gProcessHeap);
+}
+
+void ResetTitleSLogo(SLogo *logo) {
+    logo->mPos.x = 0x81000;
+    logo->mPos.y = -0x80000;
+    logo->mPos.z = 0;
+    logo->mScale.x = 0x800;
+    logo->mScale.y = 0x800;
+    logo->mScale.z = 0x800;
+    logo->SetState(S_LOGO_STATE_START_BLEND_ALPHA_ON_CREATOR_STATE);
+}
+
+BOOL SLogo::TryCreateModelsOrLocateTexture() {
+    void *modelFileData = FindSlotFileData(FILE_ENEMY_S_LOGO_NSBMD);
+    return mSLogoNsbmd.InitModelRenderObject((NNSG3dResFileHeader *) modelFileData, 0, 0) != 0;
+}
+
+s32 SLogo::Release() {
+    return TRUE;
+}
+
+void SLogo::NotifyEndRequested() {}
+
+s32 SLogo::DrawObject() {
+    if (mCreator->mChildrenHidden != 0) {
+        return TRUE;
+    }
+    if (mStateNumber != S_LOGO_STATE_FADE_IN_THEN_SET_CREATOR_STATE) {
+        return TRUE;
+    }
+    WriteTranslationMatrix(&gScratchMatrix, mPos.x, mPos.y, mPos.z);
+    mSLogoNsbmd.mDrawMatrix = gScratchMatrix;
+    mSLogoNsbmd.DrawWithScale(&mScale);
+    return TRUE;
+}
+
+s32 SLogo::AdvanceOnExecute() {
+    if (mCreator->mSkipUpdate != 0) {
+        return TRUE;
+    }
+    (this->*mStateHandler)();
+    return TRUE;
+}
+
+void SLogo::StartBlendAlphaOnCreatorState() {
+    if (mCreator->mState != 0x13) {
+        return;
+    }
+    G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 1, 0xe, 0, 0x1f);
+    mFadeAlpha = 0;
+    NNS_G3dMdlSetMdlAlphaAll(mSLogoNsbmd.mModelResource, 0);
+    SetState(S_LOGO_STATE_FADE_IN_THEN_SET_CREATOR_STATE);
+}
+
+void SLogo::AdvanceFadeInThenSetCreatorState() {
+    mFadeAlpha = mFadeAlpha + 0x100;
+    if (mFadeAlpha >= 0x2000) {
+        mFadeAlpha = 0x1fff;
+        if (mCreator->mAlternateSequence == 0) {
+            mCreator->SetState(TITLE_SEQUENCE_STATE_PUT_BACKGROUND_TWO_IN_FRONT_AFTER_FRAMES);
+        } else {
+            mCreator->SetState(TITLE_SEQUENCE_STATE_MOVE_LUIGI_RIGHT_AFTER_FRAMES);
+        }
+        mCreator->mLogo.mExtraLayersShown = 1;
+        SetState(2);
+    }
+    NNS_G3dMdlSetMdlAlphaAll(mSLogoNsbmd.mModelResource, mFadeAlpha >> 8);
+}
+
+void SLogo::NopStateHandler() {}
+
+void SLogo::SetState(s32 stateNumber) {
+    mStateNumber = stateNumber;
+    mStateHandler = gSLogoStateHandlerTable[stateNumber];
+}
+
+BOOL LoadSLogoNsbmd(void) {
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_S_LOGO_NSBMD, 0);
+    return TRUE;
+}

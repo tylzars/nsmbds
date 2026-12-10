@@ -6,14 +6,14 @@
 #include "main/code_02006b64.h"
 #include "main/code_02013c00.h"
 #include "main/code_0201b518.h"
-#include "main/code_02021108.h"
-#include "ov008/code_020cc2e0_ov008.h"
+#include "main/textured_strip.h"
+#include "ov008/save_slot_scene.h"
 #include "ov008/unk_types.h"
 #include "code_02062ac8.h"
 #include "code_020580c4.h"
 #include "code_01ff9010.h"
 #include "code_01ffcedc.h"
-#include "ov000/code_020a3a5c.h"
+#include "ov000/camera_process.h"
 
 static inline Vec3 *func_ov008_020de424_inline(Vector *vector) {
     return vector;

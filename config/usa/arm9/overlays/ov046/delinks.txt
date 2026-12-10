@@ -6,7 +6,7 @@
     .bss        start:0x02148680 end:0x021486c0 kind:bss align:32
 
 // provisional: file name and boundaries
-src/ov046/code_02146c60_ov046.cpp:
+src/ov046/bakubaku.cpp:
     complete
     .text       start:0x02146c60 end:0x021483f4
     .init       start:0x02148454 end:0x02148504

@@ -6,14 +6,14 @@
     .bss        start:0x021899c0 end:0x021899e0 kind:bss align:32
 
 // provisional: file name and boundaries
-src/ov100/code_02185600_ov100.cpp:
+src/ov100/lift_line_set.cpp:
     complete
     .text       start:0x02185600 end:0x02185a80
     .rodata     start:0x02188e4c end:0x02188e54
     .data       start:0x02188fe0 end:0x021890f4
 
 // provisional: file name and boundaries
-src/ov100/code_02185a80_ov100.cpp:
+src/ov100/lift.cpp:
     complete
     .text       start:0x02185a80 end:0x02186b1c
     .rodata     start:0x02188e54 end:0x02188e68
@@ -41,14 +41,14 @@ src/ov100/code_02187160_ov100.cpp:
     .data       start:0x02189518 end:0x02189638
 
 // provisional: file name and boundaries
-src/ov100/code_0218747c_ov100.cpp:
+src/ov100/r_lift.cpp:
     complete
     .text       start:0x0218747c end:0x02187b30
     .rodata     start:0x02188f30 end:0x02188f38
     .data       start:0x02189638 end:0x02189770
 
 // provisional: file name and boundaries
-src/ov100/code_02187b30_ov100.cpp:
+src/ov100/kaiten_waku.cpp:
     complete
     .text       start:0x02187b30 end:0x02188e4c
     .init       start:0x02188f80 end:0x02188fd0

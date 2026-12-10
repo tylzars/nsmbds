@@ -1,7 +1,7 @@
 #pragma once
 
 #include "types.h"
-#include "main/code_02021108.h"
+#include "main/textured_strip.h"
 #include "code_0204f4e0.h"
 #include "code_0204e924.h"
 

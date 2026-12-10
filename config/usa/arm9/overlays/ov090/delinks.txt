@@ -19,14 +19,14 @@ src/ov090/code_0217e190_ov090.cpp:
     .rodata     start:0x02184bc0 end:0x02184bc8
 
 // provisional: file name and boundaries
-src/ov090/code_0217ef8c_ov090.cpp:
+src/ov090/rocking_mushroom.cpp:
     complete
     .text       start:0x0217ef8c end:0x0217fbc8
     .rodata     start:0x02184bc8 end:0x02184bd0
     .data       start:0x02184c70 end:0x02184da8
 
 // provisional: file name and boundaries
-src/ov090/code_0217fbc8_ov090.cpp:
+src/ov090/traveling_rocking_mushroom.cpp:
     complete
     .text       start:0x0217fbc8 end:0x021804c0
     .init       start:0x02184c08 end:0x02184c58
@@ -36,27 +36,27 @@ src/ov090/code_0217fbc8_ov090.cpp:
     .bss        start:0x021855e0 end:0x021855f0
 
 // provisional: file name and boundaries
-src/ov090/code_021804c0_ov090.cpp:
+src/ov090/seesaw_mushroom.cpp:
     complete
     .text       start:0x021804c0 end:0x02181028
     .data       start:0x02184ed8 end:0x02184ff8
 
 // provisional: file name and boundaries
-src/ov090/code_02181028_ov090.cpp:
+src/ov090/ride_height_mushroom.cpp:
     complete
     .text       start:0x02181028 end:0x02181f60
     .rodata     start:0x02184bdc end:0x02184bf8
     .data       start:0x02184ff8 end:0x021851a8
 
 // provisional: file name and boundaries
-src/ov090/code_02181f60_ov090.cpp:
+src/ov090/pulsing_mushroom.cpp:
     complete
     .text       start:0x02181f60 end:0x021833b4
     .rodata     start:0x02184bf8 end:0x02184c00
     .data       start:0x021851a8 end:0x02185350
 
 // provisional: file name and boundaries
-src/ov090/code_021833b4_ov090.cpp:
+src/ov090/spring_mushroom.cpp:
     complete
     .text       start:0x021833b4 end:0x02183af0
     .data       start:0x02185350 end:0x02185470

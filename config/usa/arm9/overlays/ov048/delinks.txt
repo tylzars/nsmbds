@@ -6,20 +6,20 @@
     .bss        start:0x02148b80 end:0x02148ba0 kind:bss align:32
 
 // provisional: file name and boundaries
-src/ov048/code_02146c60_ov048.cpp:
+src/ov048/w_rift.cpp:
     complete
     .text       start:0x02146c60 end:0x021475f0
     .rodata     start:0x021486f8 end:0x02148700
     .data       start:0x021487e0 end:0x02148908
 
 // provisional: file name and boundaries
-src/ov048/code_021475f0_ov048.cpp:
+src/ov048/balance_a.cpp:
     complete
     .text       start:0x021475f0 end:0x02147c68
     .data       start:0x02148908 end:0x02148a40
 
 // provisional: file name and boundaries
-src/ov048/code_02147c68_ov048.cpp:
+src/ov048/surface_rebounder.cpp:
     complete
     .text       start:0x02147c68 end:0x021486f8
     .init       start:0x021487a4 end:0x021487c8

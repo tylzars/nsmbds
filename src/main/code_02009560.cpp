@@ -1,5 +1,5 @@
 #include "main/code_02009560.h"
-#include "main/code_0200a234.h"
+#include "main/file_slot.h"
 #include "autoload_3/data_0208b690.h"
 #include "autoload_3/data_02085cfc.h"
 #include "main/code_02010094.h"

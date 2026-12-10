@@ -2,8 +2,8 @@
 
 #include "types.h"
 #include "ov129/unk_types.h"
-#include "ov129/code_020bf864_ov129.h"
-#include "ov129/code_020bfab8_ov129.h"
+#include "ov129/live_pool.h"
+#include "ov129/entries_and_counters.h"
 #include "main/code_020030d8.h"
 
 class Process;

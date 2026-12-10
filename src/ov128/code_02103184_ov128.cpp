@@ -1,4 +1,4 @@
-#include "main/code_0200bed4.h"
+#include "main/sub_oam.h"
 #include "ov128/code_02103184_ov128.h"
 
 OamSourceEntry gPieceFrame13Entries[30] = {

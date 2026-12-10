@@ -770,21 +770,21 @@ gPickLimitsFewerCoinsGoalCount5 kind:data(any) addr:0x020c2ef8
 gPickLimitsFewerCoinsGoalCount10 kind:data(any) addr:0x020c2f40
 gCollectiblePulseScales kind:data(any) addr:0x020c2f88
 __sinit_code_020a10f0.cpp kind:function(arm,size=0x4) addr:0x020c2fd8 local
-__sinit_code_020a12dc.cpp kind:function(arm,size=0x168) addr:0x020c2fdc local
-__sinit_code_020a3a5c.cpp kind:function(arm,size=0x50) addr:0x020c3144 local
-__sinit_code_020a489c.cpp kind:function(arm,size=0x288) addr:0x020c3194 local
+__sinit_course_scene.cpp kind:function(arm,size=0x168) addr:0x020c2fdc local
+__sinit_camera_process.cpp kind:function(arm,size=0x50) addr:0x020c3144 local
+__sinit_tile_contact.cpp kind:function(arm,size=0x288) addr:0x020c3194 local
 __sinit_code_020ab18c.cpp kind:function(arm,size=0x150) addr:0x020c341c local
 __sinit_code_020acd84.cpp kind:function(arm,size=0x109c) addr:0x020c356c local
-__sinit_code_020ba98c.cpp kind:function(arm,size=0x75c) addr:0x020c4608 local
-__sinit_code_020bdcec.cpp kind:function(arm,size=0x120) addr:0x020c4d64 local
+__sinit_tile_map_view_display_layers.cpp kind:function(arm,size=0x75c) addr:0x020c4608 local
+__sinit_sub_screen_panel.cpp kind:function(arm,size=0x120) addr:0x020c4d64 local
 .p__sinit_code_020a10f0.cpp kind:data(word) addr:0x020c4e84 local
-.p__sinit_code_020a12dc.cpp kind:data(word) addr:0x020c4e88 local
-.p__sinit_code_020a3a5c.cpp kind:data(word) addr:0x020c4e8c local
-.p__sinit_code_020a489c.cpp kind:data(word) addr:0x020c4e90 local
+.p__sinit_course_scene.cpp kind:data(word) addr:0x020c4e88 local
+.p__sinit_camera_process.cpp kind:data(word) addr:0x020c4e8c local
+.p__sinit_tile_contact.cpp kind:data(word) addr:0x020c4e90 local
 .p__sinit_code_020ab18c.cpp kind:data(word) addr:0x020c4e94 local
 .p__sinit_code_020acd84.cpp kind:data(word) addr:0x020c4e98 local
-.p__sinit_code_020ba98c.cpp kind:data(word) addr:0x020c4e9c local
-.p__sinit_code_020bdcec.cpp kind:data(word) addr:0x020c4ea0 local
+.p__sinit_tile_map_view_display_layers.cpp kind:data(word) addr:0x020c4e9c local
+.p__sinit_sub_screen_panel.cpp kind:data(word) addr:0x020c4ea0 local
 gDepthFilterByIndex kind:data(any) addr:0x020c4ec0
 gSignByDirection kind:data(any) addr:0x020c4ec4
 gFacingAngleY kind:data(any) addr:0x020c4ec8

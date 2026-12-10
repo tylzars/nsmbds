@@ -28,8 +28,8 @@ data_ov067_021766c0 kind:data(any) addr:0x021766c0
 gBigPukupukuHorizontalVelocities kind:data(any) addr:0x021766c8
 gBobVelocityLimitsKindNonzero kind:data(any) addr:0x021766d0
 gBigPukupukuColliderParams kind:data(any) addr:0x021766d8
-__sinit_code_021759a0_ov067.cpp kind:function(arm,size=0x50) addr:0x021766f4 local
-.p__sinit_code_021759a0_ov067.cpp kind:data(word) addr:0x02176744 local
+__sinit_big_pukupuku.cpp kind:function(arm,size=0x50) addr:0x021766f4 local
+.p__sinit_big_pukupuku.cpp kind:data(word) addr:0x02176744 local
 @3401 kind:data(any) addr:0x02176760 local
 @3403 kind:data(any) addr:0x02176768 local
 gBigPukupukuRecord kind:data(any) addr:0x02176770 ambiguous

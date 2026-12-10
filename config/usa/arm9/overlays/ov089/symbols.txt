@@ -52,8 +52,8 @@ _Z16LoadWCannonFilesv kind:function(arm,size=0x44) addr:0x0217f860
 _Z13CreateWCannonv kind:function(arm,size=0x94) addr:0x0217f8a4
 gWCannonFinalNodeAngleXTable kind:data(any) addr:0x0217f938
 gWCannonColliderParams kind:data(any) addr:0x0217f93c
-__sinit_code_0217e894_ov089.cpp kind:function(arm,size=0xd0) addr:0x0217f958 local
-.p__sinit_code_0217e894_ov089.cpp kind:data(word) addr:0x0217fa28 local
+__sinit_w_cannon.cpp kind:function(arm,size=0xd0) addr:0x0217f958 local
+.p__sinit_w_cannon.cpp kind:data(word) addr:0x0217fa28 local
 @3133 kind:data(any) addr:0x0217fa40 local
 @3112 kind:data(any) addr:0x0217fa48 local
 gFallingQuadPlatformRecord kind:data(any) addr:0x0217fa50 ambiguous

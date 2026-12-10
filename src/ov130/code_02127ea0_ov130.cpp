@@ -1,5 +1,5 @@
 #include "ov130/code_02127ea0_ov130.h"
-#include "main/code_0202509c.h"
+#include "main/nameplate_screen.h"
 #include "autoload_2/code_0204c568.h"
 #include "ov130/unk_types.h"
 #include "ov130/code_021226e0_ov130.h"

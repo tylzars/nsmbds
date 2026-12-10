@@ -3,7 +3,7 @@
 #include "ov010/code_02108bec.h"
 #include "ov054/code_021621a8_ov054.h"
 #include "ov054/unk_types.h"
-#include "ov000/code_020986e0.h"
+#include "ov000/reactive_object.h"
 #include "ov054/code_021636f0_ov054.h"
 #include "ov054/code_02163c0c_ov054.h"
 #include "ov054/code_0216f70c_ov054.h"

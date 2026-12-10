@@ -1,6 +1,6 @@
 #pragma once
 
-#include "ov000/code_020986e0.h"
+#include "ov000/reactive_object.h"
 #include "main/code_020030d8.h"
 #include "main/code_02013c00.h"
 #include "types.h"

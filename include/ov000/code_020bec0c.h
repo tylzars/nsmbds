@@ -1,7 +1,7 @@
 #pragma once
 
 #include "types.h"
-#include "main/code_0201fb30.h"
+#include "main/frame_counter.h"
 
 struct OamSourceEntry;
 struct SubScreenPanel;

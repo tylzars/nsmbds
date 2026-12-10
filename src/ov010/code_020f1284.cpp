@@ -1,5 +1,5 @@
 #include "ov010/code_020f1284.h"
-#include "ov010/code_020f3860.h"
+#include "ov010/tile_follower_quad_grid.h"
 #include "ov010/unk_types.h"
 
 void TileFollower::StartOnCrossedTile() {

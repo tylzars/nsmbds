@@ -9,7 +9,7 @@
 #include "ov000/code_020af0cc.h"
 #include "ov010/code_020d9fe4.h"
 #include "ov010/code_020e6320.h"
-#include "ov010/code_020f3860.h"
+#include "ov010/tile_follower_quad_grid.h"
 #include "ov010/code_020f5134.h"
 #include "registers.h"
 #include "code_02061d7c.h"

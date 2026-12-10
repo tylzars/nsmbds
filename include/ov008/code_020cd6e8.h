@@ -5,7 +5,7 @@
 #include "main/code_02003bf8.h"
 #include "main/code_020018ec.h"
 #include "main/code_020030d8.h"
-#include "main/code_0200a234.h"
+#include "main/file_slot.h"
 #include "fixed12.h"
 
 class Process;

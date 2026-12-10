@@ -1,8 +1,8 @@
 #pragma once
 
 #include "types.h"
-#include "ov127/code_0209fd20_ov127.h"
-#include "main/code_0200a234.h"
+#include "ov127/floater.h"
+#include "main/file_slot.h"
 #include "main/code_020a0edc.h"
 #include "ov130/code_02124a70_ov130.h"
 #include "main/code_020030d8.h"

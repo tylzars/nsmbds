@@ -1,0 +1,205 @@
+#include "ov130/code_021226e0_ov130.h"
+#include "ov130/unk_types.h"
+#include "main/nameplate_screen.h"
+#include "main/code_02025f50.h"
+#include "main/code_02010094.h"
+#include "autoload_3/data_0208b584.h"
+#include "overlay_ids.h"
+#include "registers.h"
+#include "main/code_02023370.h"
+#include "main/code_02005eb0.h"
+#include "main/code_02007f70.h"
+#include "main/code_02008a6c.h"
+#include "main/code_02009560.h"
+#include "main/code_02018220.h"
+#include "main/minigames_text_screen.h"
+#include "main/code_02024f1c.h"
+#include "code_02060d30.h"
+#include "code_02061d7c.h"
+#include "code_02063894.h"
+#include "code_02060d78.h"
+#include "code_02060f04.h"
+#include "code_02061ac4.h"
+#include "code_02066e98.h"
+#include "code_02067258.h"
+
+static inline BOOL func_0202509c_inline(void) {
+    return gConnectionLevel == 2;
+}
+
+NameplateScreen *CreateNameplateScreen(void) {
+    return new NameplateScreen();
+}
+
+void LoadTwoOverlaysIfFlagSet(s32 a) {
+    if (TryLoadUnloadableArchiveSlotList() == 0) {
+        return;
+    }
+    LoadOverlayOrHalt((u32) SDK_OVERLAY_OV127_ID);
+    LoadOverlayOrHalt((u32) SDK_OVERLAY_OV129_ID);
+    SetupSoundGroup(4, 0);
+}
+
+void LoadOverlaysAndSetMenuLevel(s32 a) {
+    LoadOverlayAndSetHandlers(0);
+    SetMenuLevel(2);
+    LoadTwoOverlaysIfFlagSet(0);
+}
+
+s32 NameplateScreen::TryInitOnCreate() {
+    u32 copySize;
+    void *p;
+    u32 *subBg3Destination;
+
+    ((void (*)(void *)) DisableEachVramBankWrapper)(this);
+    GX_SetBankForBG(1);
+    GX_SetBankForOBJ(2);
+    GX_SetBankForSubBG(4);
+    GX_SetBankForSubOBJ(8);
+    GX_SetGraphicsMode(1, 0, 0);
+    GXS_SetGraphicsMode(0);
+    reg_GX_DISPCNT &= 0xffcfffef;
+    reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & 0xffcfffef) | 0x200010;
+    reg_GX_DISPCNT &= ~0x7000000;
+    reg_GX_DISPCNT &= ~0x38000000;
+    reg_GX_POWCNT |= 0x8000;
+    reg_G2_BG0CNT = (reg_G2_BG0CNT & 0x43) | 0x418;
+    reg_G2_BG1CNT = (reg_G2_BG1CNT & 0x43) | 0x208;
+    reg_G2_BG2CNT = (reg_G2_BG2CNT & 0x43) | 0x108;
+    reg_G2_BG3CNT = (reg_G2_BG3CNT & 0x43) | 8;
+    reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & 0x43) | 0x108;
+    p = LoadFileToHeapAndStoreCache(FILE_MENU_COMMON_USA_D_2D_MGVS_BG_MENU_COMMON_NCG_BIN);
+    copySize = *(u32 *) p >> 8;
+    UncompressToHalfwords(p, G2_GetBG3CharPtr());
+    subBg3Destination = SUB_BG3_CHAR_U32();
+    MIi_CpuCopyFast(G2_GetBG3CharPtr(), subBg3Destination, copySize);
+    FreeBlockIfNotNull(p);
+    p = LoadFileToHeapAndStoreCache(FILE_MENU_COMMON_D_2D_MGVS_BG_MENU_COMMON_J_NCL_BIN);
+    GX_LoadBGPltt(p, 0, 0x200);
+    GXS_LoadBGPltt(p, 0, 0x200);
+    FreeBlockIfNotNull(p);
+    LoadCompressedFileInto(FILE_MENU_COMMON_D_2D_MGVS_BG_LAYER_MESSAGE01_NSC_BIN, G2_GetBG1ScrPtr());
+    LoadCompressedFileInto(FILE_MENU_COMMON_D_2D_MGVS_BG_LAYER01_NSC_BIN, G2_GetBG2ScrPtr());
+    p = LoadFileToHeapAndStoreCache(FILE_MENU_COMMON_D_2D_MGVS_BG_MENU_COMMON01_NSC_BIN);
+    copySize = *(u32 *) p >> 8;
+    UncompressToHalfwords(p, G2_GetBG3ScrPtr());
+    subBg3Destination = SUB_BG3_SCR_U32();
+    MIi_CpuCopyFast(G2_GetBG3ScrPtr(), subBg3Destination, copySize);
+    FreeBlockIfNotNull(p);
+    LoadCompressedFileInto(FILE_MENU_COMMON_USA_D_2D_MGVS_MENU_COMMON_NCE_NCG_BIN, SUB_OBJ_VRAM_PTR);
+    p = LoadFileToHeapAndStoreCache(FILE_MENU_COMMON_D_2D_MGVS_MENU_COMMON_J_NCL_BIN);
+    GXS_LoadOBJPltt(p, 0, 0x200);
+    FreeBlockIfNotNull(p);
+    reg_G2_BG1CNT &= ~3;
+    reg_G2_BG1CNT = (reg_G2_BG1CNT & ~3) | 1;
+    reg_G2_BG2CNT = (reg_G2_BG2CNT & ~3) | 2;
+    reg_G2_BG3CNT = (reg_G2_BG3CNT & ~3) | 3;
+    SetMainBg0Scroll(0, 0);
+    SetMainBg1Scroll(0, 0);
+    SetMainBg2Scroll(0, 0);
+    SetMainBg3Scroll(0, 0);
+    gMainDispcntFlags = 31;
+    mUnk_5c = 0x3de;
+    reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & ~3) | 3;
+    SetSubBg3Scroll(0, 0);
+    gSubDispcntFlags = 24;
+    reg_GX_POWCNT = (reg_GX_POWCNT & 0xfffffdf1) | 0x20e;
+    GX_DispOn();
+    reg_GXS_DB_DISPCNT |= 0x10000;
+    RegisterTextScreenCallbacks();
+    SetMinigamesGgidAndTryParentEntry();
+    mState = NAMEPLATE_SCREEN_STATE_LOAD_OVERLAYS;
+    gObjectFade.mIsPositiveBrightness = 0x7fff;
+    InitTextRendering();
+    SetupTextTargetsAndClearMap(BG0_CHAR_U8(), 0, 15, BG0_SCR_U16(), 0x264, 24, 4);
+    RenderTextToScreenMap(0x97, 0, 0, 1, 0);
+    mTimer = 180;
+    mStateCounter = 0;
+    mElements = NULL;
+    mScrollPosX = 0;
+    mElementSetupFrames = 0;
+    mSetupElementCount = 0;
+    mHasElements = 0;
+    SetIrqsPerFrame(1);
+    return 1;
+}
+
+s32 NameplateScreen::AdvanceOnExecute() {
+
+    mScrollPosX += 0x800;
+    gMainBg1ScrollX = (mScrollPosX >> 12) & 0x1ff;
+    if (mElements != NULL) {
+        s32 i;
+        for (i = 0; i < 4; i++) {
+            mElements[i].UpdateItem();
+        }
+        if (mHasElements != 0) {
+            mElementSetupFrames++;
+            if (mSetupElementCount < gPresentParticipantCount) {
+                if (mElementSetupFrames == 1) {
+                    PlaneVector a(0x80000, 0x60000);
+                    PlaneVector targetPos(0x80000, 0x60000);
+                    mElements[gOwnParticipantIndex].StartEasedMove(&targetPos, 0x20000);
+                } else if (mElementSetupFrames == 180) {
+                    s32 j;
+                    mSetupElementCount = gPresentParticipantCount;
+                    for (j = 0; j < mSetupElementCount; j++) {
+                        mElements[j].StartSlideIn();
+                        mElements[j].StartBlinkIfOwnPlayer();
+                    }
+                }
+            }
+        }
+    } else if (IsOverlay130Loaded()) {
+        s32 k;
+        mElements = new SlidingPlayerNameplate[4];
+        for (k = 0; k < 4; k++) {
+            mElements[k].InitSlidingPlayerNameplate(k);
+        }
+        mHasElements = 1;
+    }
+    switch (mState) {
+        case NAMEPLATE_SCREEN_STATE_LOAD_OVERLAYS:
+            if (func_0202509c_inline()) {
+                RunOrQueueCallbackWithStage(LoadOverlaysAndSetMenuLevel, 0, 90, 2);
+                mState = NAMEPLATE_SCREEN_STATE_UNTIL_QUEUED_CALLBACK_DONE;
+            } else {
+                mStateCounter++;
+                if (mStateCounter >= 900) {
+                    gStatusBits |= 0x8000;
+                }
+            }
+            break;
+        case NAMEPLATE_SCREEN_STATE_UNTIL_QUEUED_CALLBACK_DONE:
+            if (IsQueuedCallbackDone(-1)) {
+                SetOwnSyncBitWrapper(0);
+                mState = NAMEPLATE_SCREEN_STATE_UNTIL_ALL_SYNC_BITS_SET;
+                mStateCounter = 60;
+            } else {
+                mStateCounter++;
+                if (mStateCounter >= 0x1518) {
+                    gStatusBits |= 0x8000;
+                }
+            }
+            break;
+        case NAMEPLATE_SCREEN_STATE_UNTIL_ALL_SYNC_BITS_SET:
+            if (DoesAllHaveSyncBitWrapper(0)) {
+                ClearOwnSyncBitWrapper(0);
+                InitByteExchangeRandomState();
+                RunOrQueueCallbackWithStage(func_ov130_02122770, 0, 90, 1);
+                data_ov130_02137de4 = 0x14a;
+                mState = NAMEPLATE_SCREEN_STATE_REQUEST_OBJECT;
+            } else {
+                mStateCounter--;
+                if (mStateCounter == 0) {
+                    gStatusBits |= 0x8000;
+                }
+            }
+            break;
+        case NAMEPLATE_SCREEN_STATE_REQUEST_OBJECT:
+            RequestObjectIfChangedWithValue(data_ov130_02137de4, 0, 0x7fff);
+            mState = 5;
+            break;
+    }
+    return 1;
+}

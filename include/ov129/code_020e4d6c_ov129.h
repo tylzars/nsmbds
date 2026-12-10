@@ -4,12 +4,12 @@
 #include "ov129/unk_types.h"
 #include "ov129/code_020bba38_ov129.h"
 #include "ov129/code_020bdbb0_ov129.h"
-#include "ov129/code_020bf864_ov129.h"
-#include "ov129/code_020bfab8_ov129.h"
+#include "ov129/live_pool.h"
+#include "ov129/entries_and_counters.h"
 #include "ov130/code_02124a70_ov130.h"
 #include "main/code_020030d8.h"
 #include "ov127/code_0209fd4c_ov127.h"
-#include "ov129/code_020bcfc4_ov129.h"
+#include "ov129/pen_markers.h"
 
 class Process;
 

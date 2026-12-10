@@ -3,10 +3,10 @@
 #include "types.h"
 #include "ov000/code_020a94c8.h"
 #include "main/code_0201cd7c.h"
-#include "main/code_0200a234.h"
+#include "main/file_slot.h"
 #include "main/code_020030d8.h"
 #include "code_0204baf0.h"
-#include "itcm/code_01ffef50.h"
+#include "itcm/tile_contact_top.h"
 
 struct Bounds;
 class ReactiveObject;

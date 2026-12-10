@@ -1,4 +1,4 @@
-#include "main/code_0200bed4.h"
+#include "main/sub_oam.h"
 
 OamSourceEntry data_ov052_0215c0c8[1] = {{0x80f8, 0xffff0002}};
 OamSourceEntry data_ov052_0215c0d8[1] = {{0x81f000f0, 0xffff6036}};

@@ -1,0 +1,152 @@
+#include "ov025/gesso_child.h"
+#include "ov025/unk_types.h"
+#include "autoload_2/code_0204c568.h"
+#include "ov010/code_02108bec.h"
+#include "main/code_020119e8.h"
+#include "ov000/reactive_object.h"
+#include "autoload_3/data_0208b6e8.h"
+#include "main/code_02009560.h"
+#include "code_0205a340.h"
+#include "code_02044cc8.h"
+
+inline Vector::Vector() {}
+
+const s8 gGessoChildStartVelocityYNegated[] = {-8, 8, 8, -8};
+const u8 data_ov025_0214152c[] = {0, 1, 1, 0};
+const s8 gGessoChildStartVelocityXByFacing[] = {8, 8, -8, -8};
+const s8 data_ov025_02141524[] = {1, -1, 0, 0};
+const u8 data_ov025_02141528[] = {0, 0, 1, 1};
+const s32 gGessoChildVelocityTargets[] = {0x1000, -0x1000};
+const u8 gGessoChildBobOffsetByFrame[] = {0, 1, 2, 3, 4, 5, 6, 7, 8, 7, 6, 5, 4, 3, 2, 1};
+const ColliderParams gGessoChildColliderParams = {0, 0,    0x4000, 0x4000, 4,
+                                                  0, 0x81, 0xfffe, 0,      ResolveEnemyOrPlayerContact};
+
+ProcessKindRecord gGessoChildRecord = {{CreateGessoChild, 0x92, 0xa9}, 0};
+
+Process *CreateGessoChild(void) {
+    return new GessoChild;
+}
+
+BOOL GessoChild::TryCreateModelsOrLocateTexture() {
+    NNSG3dResFileHeader *modelFileData = FindSlotFileData(FILE_ENEMY_GESSO_NSBMD);
+    NNSG3dResFileHeader *animationFileData = FindSlotFileData(FILE_ENEMY_GESSO_NSBCA);
+    return mGessoNsbmdAndNsbca.TryInitModelAndAnm(modelFileData, animationFileData, 0, 0, 0) != 0;
+}
+
+BOOL GessoChild::SetCurrentFunc(GessoChildFn newFunc) {
+    if (mCurrentFunc != newFunc) {
+        if (mCurrentFunc != 0) {
+            mCurrentFuncStep = -1;
+            (this->*mCurrentFunc)();
+        }
+        mCurrentFunc = newFunc;
+        mCurrentFuncStep = 0;
+        (this->*mCurrentFunc)();
+    }
+    return TRUE;
+}
+
+void GessoChild::AdvanceCurrentFunc() {
+    (this->*mCurrentFunc)();
+}
+
+BOOL GessoChild::AdvanceLifetimeMoveAndAnimation() {
+    if (mCurrentFuncStep == 0) {
+        mGessoNsbmdAndNsbca.StartAnimation(0, 0x40000000, 0x800, 0);
+        mCurrentFuncStep = mCurrentFuncStep + 1;
+    } else if (mCurrentFuncStep != -1) {
+        mLifetimeRemaining = mLifetimeRemaining - 1;
+        if (mLifetimeRemaining == 0) {
+            RequestEndAndAdjustEntry(1);
+            return TRUE;
+        }
+        if ((gCourseFrames & 7) == 0) {
+            s32 verticalIndex = mUnk_4a6 & 1;
+            mVelocity.y = mVelocity.y + (-data_ov025_02141524[verticalIndex] << 8);
+            if (mVelocity.y == -gGessoChildVelocityTargets[verticalIndex]) {
+                mUnk_4a6 = mUnk_4a6 + 1;
+            }
+            s32 horizontalIndex = mUnk_4a4 & 1;
+            mVelocity.x = mVelocity.x + (data_ov025_02141524[horizontalIndex] << 8);
+            if (mVelocity.x == gGessoChildVelocityTargets[horizontalIndex]) {
+                mUnk_4a4 = mUnk_4a4 + 1;
+            }
+        }
+        AdvancePosByVelocity();
+        mGessoNsbmdAndNsbca.mFrameIndexCounter.AdvanceFrame();
+        if (mGessoNsbmdAndNsbca.mFrameIndexCounter.IsAtEnd() != 0) {
+            if (mGessoNsbmdAndNsbca.mAnimationIndex == 0) {
+                mGessoNsbmdAndNsbca.StartAnimation(1, 0x40000000, 0x800, 0);
+            } else {
+                mGessoNsbmdAndNsbca.StartAnimation(0, 0x40000000, 0x800, 0);
+            }
+        }
+    }
+    return TRUE;
+}
+
+s32 GessoChild::TryInitOnCreate() {
+    if (TryCreateFittedHeap(0x60, gProcessHeap) == 0) {
+        return FALSE;
+    }
+    mFlags = 0x230;
+    mFacing = mCreationParam & 3;
+    mLifetimeRemaining = (mCreationParam & 0xff0) >> 4;
+    mUnk_4a4 = data_ov025_0214152c[mFacing];
+    mUnk_4a6 = data_ov025_02141528[mFacing];
+    mVelocity.x = gGessoChildStartVelocityXByFacing[mFacing] << 8;
+    mVelocity.y = -gGessoChildStartVelocityYNegated[mFacing] << 8;
+    mCollider.SetupCollider(this, &gGessoChildColliderParams, 0);
+    mCollider.AddToColliderList();
+    SetCurrentFunc(&GessoChild::AdvanceLifetimeMoveAndAnimation);
+    return TRUE;
+}
+
+BOOL GessoChild::AdvanceNormalState() {
+    AdvanceCurrentFunc();
+    if (mLifetimeRemaining < 0x30) {
+        if ((mLifetimeRemaining & 2) != 0) {
+            mVisible = 1;
+        } else {
+            mVisible = 0;
+        }
+    }
+    RequestEndIfOutOfBounds(0);
+    return TRUE;
+}
+
+s32 GessoChild::DrawObject() {
+    Vector drawPos;
+    Vector v2;
+    Rotation drawRotation;
+    drawPos.x = mPos.x;
+    drawPos.y = mPos.y;
+    drawPos.z = mPos.z;
+    drawPos.y = drawPos.y - (gGessoChildBobOffsetByFrame[((u32) gCourseFrames >> 1) & 15] << 12);
+    drawRotation.mAngleX = mRotation.mAngleX;
+    drawRotation.mAngleY = mRotation.mAngleY;
+    drawRotation.mAngleZ = mRotation.mAngleZ;
+    CallWrapPositionFunc(&drawPos, &drawRotation, 1);
+    WriteTranslationMatrix(&gScratchMatrix, drawPos.x, drawPos.y, drawPos.z);
+    ConcatRotationsYXZ(&gScratchMatrix, drawRotation.mAngleX, drawRotation.mAngleY, drawRotation.mAngleZ);
+    mGessoNsbmdAndNsbca.mDrawMatrix = gScratchMatrix;
+    RefreshDrawScale();
+    mGessoNsbmdAndNsbca.DrawWithScale(&mDrawScale);
+    return TRUE;
+}
+
+void GessoChild::NotifyEndRequested() {}
+
+s32 GessoChild::Release() {
+    mCollider.RemoveFromColliderList();
+    return TRUE;
+}
+
+void GessoChild::StartDefeatedFlight(s32 a, s32 b, s32 c, u8 d) {
+    mDefeated = 1;
+    RequestEndAndAdjustEntry(mDefeated);
+}
+
+s32 GessoChild::ReactToHazard() {}
+
+inline GessoChild::~GessoChild() {}

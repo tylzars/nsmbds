@@ -1,6 +1,6 @@
 #include "ov054/code_02152840_ov054.h"
 #include "main/code_020119e8.h"
-#include "ov000/code_020986e0.h"
+#include "ov000/reactive_object.h"
 #include "ov010/code_02108bec.h"
 #include "ov054/code_0216ee54_ov054.h"
 #include "autoload_3/data_02085880.h"
@@ -13,7 +13,7 @@
 #include "autoload_2/code_0204c568.h"
 #include "main/code_02009560.h"
 #include "main/code_020204d0.h"
-#include "ov000/code_020ac7bc.h"
+#include "ov000/tile_contact_find.h"
 #include "code_02044cc8.h"
 #include "main/code_02006b64.h"
 

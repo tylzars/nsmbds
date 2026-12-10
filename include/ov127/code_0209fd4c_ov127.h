@@ -3,7 +3,7 @@
 #include "types.h"
 #include "main/code_020a0edc.h"
 #include "ov130/code_02124a70_ov130.h"
-#include "main/code_0200a234.h"
+#include "main/file_slot.h"
 
 struct FloaterParams;
 

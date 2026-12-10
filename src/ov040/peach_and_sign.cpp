@@ -1,0 +1,462 @@
+#include "ov040/peach_and_sign.h"
+#include "autoload_2/code_0204c568.h"
+#include "main/code_020119e8.h"
+#include "ov000/reactive_object.h"
+#include "ov010/code_02108bec.h"
+#include "ov010/code_020d775c.h"
+#include "ov000/code_020bbbdc.h"
+#include "ov040/unk_types.h"
+#include "autoload_3/data_0208b6e8.h"
+#include "autoload_3/data_02085c24.h"
+#include "main/screen_transition.h"
+#include "main/code_02009560.h"
+#include "main/code_020204d0.h"
+#include "main/code_02021d78.h"
+#include "main/code_02022a50.h"
+#include "ov000/tile_contact_find.h"
+#include "ov000/code_020adc74.h"
+#include "code_0205a340.h"
+#include "code_02044cc8.h"
+#include "ov000/course_scene.h"
+
+inline PeachAndSignFn PeachAndSign::FlipSignFromSignWorldRequested() {
+    return &PeachAndSign::AdvanceFlipSignAfterRequest;
+}
+inline PeachAndSignFn PeachAndSign::KissFromOtherWorldEven() { return &PeachAndSign::AdvanceOhCryFallThankYouAndKiss; }
+inline PeachAndSignFn PeachAndSign::OhCryFromOtherWorldOdd() { return &PeachAndSign::AdvanceOhCryThenFlipSign; }
+inline PeachAndSignFn PeachAndSign::OhCryFromSignWorldOdd() { return &PeachAndSign::AdvanceOhCryThenFlipSign; }
+inline PeachAndSignFn PeachAndSign::KissFromSignWorldEven() { return &PeachAndSign::AdvanceOhCryFallThankYouAndKiss; }
+
+inline Vector::Vector() {}
+
+const TileBoundsRecord gPeachAndSignBoundsRecord = {0, 0, 0};
+
+ProcessKindRecord gPeachAndSignRecord = {{CreatePeachAndSign, 0x73, 0x85}, LoadPeachFilesAndW3SignAndW6Sign};
+
+Process *CreatePeachAndSign(void) {
+    return new PeachAndSign();
+}
+
+BOOL LoadPeachFilesAndW3SignAndW6Sign(void) {
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_PEACH_NSBMD, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_PEACH_NSBCA, 0);
+    if (gSaveCache.mWorldIndex == 1) {
+        AcquireHeapFileInActiveSlots(FILE_ENEMY_W3_SIGN_NSBMD, 0);
+    } else if (gSaveCache.mWorldIndex == 4) {
+        AcquireHeapFileInActiveSlots(FILE_ENEMY_W6_SIGN_NSBMD, 0);
+    }
+    return TRUE;
+}
+
+s32 PeachAndSign::TryCreateModelsOrLocateTexture() {
+    NNSG3dResFileHeader *modelFile = FindSlotFileData(FILE_ENEMY_PEACH_NSBMD);
+    NNSG3dResFileHeader *animationFile = FindSlotFileData(FILE_ENEMY_PEACH_NSBCA);
+    if (mPeachNsbmdAndNsbca.TryInitModelAndAnm(modelFile, animationFile, 0, 0, 0) == 0) {
+        return 0;
+    }
+    if (gSaveCache.mWorldIndex == 1) {
+        if (mW3SignOrW6SignNsbmd.InitModelRenderObject(FindSlotFileData(FILE_ENEMY_W3_SIGN_NSBMD), 0, 0) == 0) {
+            return 0;
+        }
+    } else if (gSaveCache.mWorldIndex == 4) {
+        if (mW3SignOrW6SignNsbmd.InitModelRenderObject(FindSlotFileData(FILE_ENEMY_W6_SIGN_NSBMD), 0, 0) == 0) {
+            return 0;
+        }
+    }
+    return 1;
+}
+
+BOOL PeachAndSign::SetCurrentFunc(PeachAndSignFn newFunc, s32 funcArgument) {
+    if (mCurrentFunc != newFunc) {
+        if (mCurrentFunc != 0) {
+            mCurrentFuncStep = -1;
+            (this->*mCurrentFunc)(funcArgument);
+        }
+        mCurrentFunc = newFunc;
+        if (mCurrentFunc != 0) {
+            mCurrentFuncStep = 0;
+            (this->*mCurrentFunc)(funcArgument);
+        }
+    }
+    return TRUE;
+}
+
+BOOL PeachAndSign::AdvanceOhCryThenFlipSign(s32 argument) {
+    s32 step = mCurrentFuncStep;
+    if (step == 0) {
+        mPeachNsbmdAndNsbca.StartAnimation(2, 0, 0x1000, 0);
+        mStep = PEACH_AND_SIGN_OH_CRY_STEP_WAIT_OH_FLAG;
+        mCurrentFuncStep = mCurrentFuncStep + 1;
+    } else if (step != -1) {
+        switch (mStep) {
+            case PEACH_AND_SIGN_OH_CRY_STEP_WAIT_OH_FLAG:
+                if ((gCourseEndFlags & 0x200000) != 0) {
+                    mPeachNsbmdAndNsbca.StartAnimation(3, 0x40000000, 0x1000, 0);
+                    StartSoundId(SE_VOC_JRDM_PEACH_OH, &mPos);
+                    mStep = PEACH_AND_SIGN_OH_CRY_STEP_WAIT_CRY_FLAG;
+                }
+                break;
+            case PEACH_AND_SIGN_OH_CRY_STEP_WAIT_CRY_FLAG:
+                if ((gCourseEndFlags & 0x800000) != 0) {
+                    mPeachNsbmdAndNsbca.StartAnimation(4, 0x40000000, 0x1000, 0);
+                    mRotation.mAngleY = 0x4000;
+                    mVelocity.x = 0x2000;
+                    mVelocity.y = 0;
+                    mStep = PEACH_AND_SIGN_OH_CRY_STEP_CRY_UNTIL_ANIMATION_END;
+                    StartSoundId(SE_VOC_JRDM_PEACH_CRY, &mPos);
+                    gCourseEndFlags |= 0x40000;
+                }
+                break;
+            case PEACH_AND_SIGN_OH_CRY_STEP_CRY_UNTIL_ANIMATION_END:
+                if (mPeachNsbmdAndNsbca.mFrameIndexCounter.IsAtEnd() != 0) {
+                    mUnk_564 = 30;
+                    mStep = PEACH_AND_SIGN_OH_CRY_STEP_FLIP_SIGN;
+                } else if (((u32) (mPeachNsbmdAndNsbca.mFrameIndexCounter.mFramePosition << 4) >> 16) >= 8) {
+                    mRotation.mAngleY = mRotation.mAngleY - 0x200;
+                    if (mRotation.mAngleY < 0x3000) {
+                        mRotation.mAngleY = 0x3000;
+                    }
+                }
+                ApproachTargetVelocityX();
+                AdvancePositionByAngle();
+                break;
+            case PEACH_AND_SIGN_OH_CRY_STEP_FLIP_SIGN:
+                if (gSaveCache.mWorldIndex == 1 || gSaveCache.mWorldIndex == 4) {
+                    if (GetObjectBySlot(0)->mPower == SLOT_PLAYER_STATE_POWER_TINY) {
+                        if (mUnk_564 == 0) {
+                            if (*(u16 *) &mW3SignOrW6SignRotation.mAngleY != 0x8000) {
+                                mW3SignOrW6SignRotation.mAngleY = mW3SignOrW6SignRotation.mAngleY + 0x800;
+                            }
+                        } else {
+                            mUnk_564 = mUnk_564 - 1;
+                            if (mUnk_564 == 0) {
+                                CreateEmitterAt(225, &mW3SignOrW6SignPos);
+                                StartSoundId(SE_OBJ_BOARD_REVERSE, &mW3SignOrW6SignPos);
+                            }
+                        }
+                    }
+                }
+                ApproachTargetVelocityX();
+                AdvancePositionByAngle();
+                break;
+        }
+        mPeachNsbmdAndNsbca.mFrameIndexCounter.AdvanceFrame();
+    }
+    return TRUE;
+}
+
+BOOL PeachAndSign::AdvanceOhCryFallThankYouAndKiss(s32 argument) {
+    s32 step = mCurrentFuncStep;
+    if (step == 0) {
+        mPeachNsbmdAndNsbca.StartAnimation(2, 0, 0x1000, 0);
+        mStep = PEACH_AND_SIGN_FALL_STEP_WAIT_ADVANCE_FOR_OH;
+        mCurrentFuncStep = mCurrentFuncStep + 1;
+    } else if (step != -1) {
+        switch (mStep) {
+            case PEACH_AND_SIGN_FALL_STEP_WAIT_ADVANCE_FOR_OH:
+                if (mAdvanceRequested != 0) {
+                    mPeachNsbmdAndNsbca.StartAnimation(3, 0x40000000, 0x1000, 0);
+                    StartSoundId(SE_VOC_JRDM_PEACH_OH, &mPos);
+                    mAdvanceRequested = 0;
+                    mStep = PEACH_AND_SIGN_FALL_STEP_WAIT_ADVANCE_FOR_CRY;
+                }
+                break;
+            case PEACH_AND_SIGN_FALL_STEP_WAIT_ADVANCE_FOR_CRY:
+                if (mAdvanceRequested != 0) {
+                    StartSoundId(SE_VOC_JRDM_PEACH_CRY, &mPos);
+                    mPeachNsbmdAndNsbca.StartAnimation(1, 0x40000000, 0x1000, 0);
+                    mRotation.mAngleY = -0x4000;
+                    mAdvanceRequested = 0;
+                    mStep = PEACH_AND_SIGN_FALL_STEP_WAIT_ADVANCE_THEN_START_FIRST_ANIMATION;
+                }
+                break;
+            case PEACH_AND_SIGN_FALL_STEP_WAIT_ADVANCE_THEN_START_FIRST_ANIMATION:
+                if (mAdvanceRequested != 0) {
+                    mPeachNsbmdAndNsbca.StartAnimation(0, 0, 0x1000, 0);
+                    mAdvanceRequested = 0;
+                    mStep = PEACH_AND_SIGN_FALL_STEP_TURN_UNTIL_ANGLE;
+                }
+                break;
+            case PEACH_AND_SIGN_FALL_STEP_TURN_UNTIL_ANGLE:
+                mRotation.mAngleY = mRotation.mAngleY - 0x80;
+                if (mRotation.mAngleY == -0x4980) {
+                    mStep = PEACH_AND_SIGN_FALL_STEP_FACE_FIRST_SLOT_OBJECT_UNTIL_ADVANCE;
+                }
+                break;
+            case PEACH_AND_SIGN_FALL_STEP_FACE_FIRST_SLOT_OBJECT_UNTIL_ADVANCE:
+                if (mAdvanceRequested != 0) {
+                    mPeachNsbmdAndNsbca.StartAnimation(6, 0, 0x1000, 0);
+                    mRotation.mAngleY = 0x2000;
+                    mAdvanceRequested = 0;
+                    mStep = PEACH_AND_SIGN_FALL_STEP_DECREASE_ANGLE_Y_UNTIL_ADVANCE;
+                } else {
+                    Vector *slotZeroObjectPos = &GetObjectBySlot(0)->mPos;
+                    Vector argument;
+                    argument.x = slotZeroObjectPos->x;
+                    argument.y = slotZeroObjectPos->y;
+                    argument.z = slotZeroObjectPos->z;
+                    s32 angle = ComputeAngleFromComponents(argument.x - mPos.x, -(argument.y - mPos.y));
+                    if (angle >= 0) {
+                        angle = 0;
+                    }
+                    if (angle <= -0x4000) {
+                        angle = -0x4000;
+                    }
+                    mRotation.mAngleY = angle - 0x2000;
+                }
+                break;
+            case PEACH_AND_SIGN_FALL_STEP_DECREASE_ANGLE_Y_UNTIL_ADVANCE:
+                if (mAdvanceRequested != 0) {
+                    mPeachNsbmdAndNsbca.StartAnimation(6, 0x40000000, 0x1000, 0);
+                    StartSeqUnlessCurrent(BGM_KUPPACLEAR_DEMO, 0);
+                    gCourseEndFlags |= 0x1000000;
+                    mStep = PEACH_AND_SIGN_FALL_STEP_WAIT_ANIMATION_END_THEN_START_FALL;
+                } else if (mRotation.mAngleY != 0) {
+                    mRotation.mAngleY = mRotation.mAngleY - 0x40;
+                }
+                break;
+            case PEACH_AND_SIGN_FALL_STEP_WAIT_ANIMATION_END_THEN_START_FALL:
+                if (mPeachNsbmdAndNsbca.mFrameIndexCounter.IsAtEnd() != 0) {
+                    mPeachNsbmdAndNsbca.StartAnimation(7, 0, 0x1000, 0);
+                    Vector *slotZeroObjectPos = &GetObjectBySlot(0)->mPos;
+                    Vector argument;
+                    argument.x = slotZeroObjectPos->x;
+                    argument.y = slotZeroObjectPos->y;
+                    argument.z = slotZeroObjectPos->z;
+                    gFocusCenterX = argument.x;
+                    argument.y = argument.y + 0x28000;
+                    gFocusCenterY = -argument.y;
+                    gViewScrollMode = 2;
+                    StartZoomChange(0x800, 0xa0, 0, 0);
+                    mVelocity.y = -0xc00;
+                    mAdvanceRequested = 0;
+                    mFirstFallEmitterEntry = 0;
+                    mSecondFallEmitterEntry = 0;
+                    mUnk_550 = 0;
+                    mStep = PEACH_AND_SIGN_FALL_STEP_FALL_UNTIL_TOP_CONTACT;
+                }
+                break;
+            case PEACH_AND_SIGN_FALL_STEP_FALL_UNTIL_TOP_CONTACT:
+                mFirstFallEmitterEntry =
+                    KeepOrCreateSecondEmitterEntry(mFirstFallEmitterEntry, 32, mPos, NULL, NULL, NULL, NULL);
+                mSecondFallEmitterEntry =
+                    KeepOrCreateSecondEmitterEntry(mSecondFallEmitterEntry, 33, mPos, NULL, NULL, NULL, NULL);
+                AdvancePositionByAngle();
+                if (mMainTileContact.RefreshTopContactWithLine() != 0) {
+                    mPeachNsbmdAndNsbca.StartAnimation(8, 0x40000000, 0x1000, 0);
+                    mVelocity.y = 0;
+                    mStep = PEACH_AND_SIGN_FALL_STEP_WAIT_ANIMATION_END_THEN_START_TIMER;
+                }
+                break;
+            case PEACH_AND_SIGN_FALL_STEP_WAIT_ANIMATION_END_THEN_START_TIMER:
+                if (mPeachNsbmdAndNsbca.mFrameIndexCounter.IsAtEnd() != 0) {
+                    mPeachNsbmdAndNsbca.StartAnimation(9, 0, 0x1000, 0);
+                    mUnk_564 = 10;
+                    mStep = PEACH_AND_SIGN_FALL_STEP_COUNT_DOWN_AFTER_LANDING;
+                }
+                break;
+            case PEACH_AND_SIGN_FALL_STEP_COUNT_DOWN_AFTER_LANDING:
+                mUnk_564 = mUnk_564 - 1;
+                if (mUnk_564 == 0) {
+                    gCourseEndFlags &= ~0x1000000;
+                    mUnk_564 = 50;
+                    mStep = PEACH_AND_SIGN_FALL_STEP_TURN_AND_SHIFT;
+                }
+                break;
+            case PEACH_AND_SIGN_FALL_STEP_TURN_AND_SHIFT:
+                if (mUnk_564 == 0) {
+                    mRotation.mAngleY = mRotation.mAngleY + 0x200;
+                    mPos.x = mPos.x + 0x200;
+                    if (mRotation.mAngleY == 0x4000) {
+                        mUnk_564 = 24;
+                        mStep = PEACH_AND_SIGN_FALL_STEP_COUNT_DOWN_THEN_THANK_YOU_VOICE;
+                    }
+                } else {
+                    mUnk_564 = mUnk_564 - 1;
+                }
+                break;
+            case PEACH_AND_SIGN_FALL_STEP_COUNT_DOWN_THEN_THANK_YOU_VOICE:
+                mUnk_564 = mUnk_564 - 1;
+                if (mUnk_564 == 0) {
+                    StartSoundId(SE_VOC_P_THANK_YOU, &mPos);
+                    mUnk_564 = 70;
+                    mStep = PEACH_AND_SIGN_FALL_STEP_COUNT_DOWN_THEN_FADE_OUT;
+                }
+                break;
+            case PEACH_AND_SIGN_FALL_STEP_COUNT_DOWN_THEN_FADE_OUT:
+                mUnk_564 = mUnk_564 - 1;
+                if (mUnk_564 == 0) {
+                    gScreenTransitionHolder.mScreenTransition.mShapeIndex[0] = 0;
+                    gScreenTransitionHolder.mScreenTransition.mPlacementKind =
+                        SCREEN_TRANSITION_PLACEMENT_KIND_SLOT_OBJECT_Y_OFFSET;
+                    gTransitionFrameCountOverride = 100;
+                    gScreenTransitionHolder.mScreenTransition.RequestFadeOutBothSlots();
+                    mUnk_564 = 75;
+                    mUnk_566 = 5;
+                    mStep = PEACH_AND_SIGN_FALL_STEP_COUNT_DOWN_THEN_KISS_ANIMATION;
+                    StartSoundId(SE_SYS_WIPE_1, &mPos);
+                } else if (mUnk_564 == 30) {
+                    gCourseEndFlags |= 0x8000000;
+                }
+                break;
+            case PEACH_AND_SIGN_FALL_STEP_COUNT_DOWN_THEN_KISS_ANIMATION:
+                mUnk_564 = mUnk_564 - 1;
+                if (mUnk_564 == 0) {
+                    gScreenTransitionHolder.mScreenTransition.mSkipLevelStep = 1;
+                    if (GetObjectBySlot(0)->mPower == 0) {
+                        mPeachNsbmdAndNsbca.StartAnimation(11, 0x40000000, 0x1000, 0);
+                    } else {
+                        mPeachNsbmdAndNsbca.StartAnimation(10, 0x40000000, 0x1000, 0);
+                    }
+                    mUnk_566 = 0;
+                    mStep = PEACH_AND_SIGN_FALL_STEP_KISS_FRAME_COUNT;
+                }
+                break;
+            case PEACH_AND_SIGN_FALL_STEP_KISS_FRAME_COUNT:
+                mUnk_566 = mUnk_566 + 1;
+                if (mUnk_566 == 91) {
+                    StartSoundId(SE_VOC_M_HOEE, &mPos);
+                    mUnk_564 = 0;
+                    mStep = PEACH_AND_SIGN_FALL_STEP_COUNT_UP_THEN_SECOND_WIPE;
+                } else if (mUnk_566 == 71) {
+                    gCourseEndFlags |= 0x2000000;
+                    StartSoundId(SE_PLY_KISS, &mPos);
+                }
+                break;
+            case PEACH_AND_SIGN_FALL_STEP_COUNT_UP_THEN_SECOND_WIPE:
+                mUnk_564 = mUnk_564 + 1;
+                if (mUnk_564 == 41) {
+                    gScreenTransitionHolder.mScreenTransition.mSkipLevelStep = 0;
+                    mUnk_564 = 88;
+                    StartSoundId(SE_SYS_WIPE_2, &mPos);
+                    mStep = PEACH_AND_SIGN_FALL_STEP_COUNT_DOWN_THEN_SET_FLAG;
+                }
+                break;
+            case PEACH_AND_SIGN_FALL_STEP_COUNT_DOWN_THEN_SET_FLAG:
+                mUnk_564 = mUnk_564 - 1;
+                if (mUnk_564 == 0) {
+                    gCourseEndFlags |= 0x10;
+                    mStep = PEACH_AND_SIGN_FALL_STEP_DONE;
+                }
+                break;
+            case PEACH_AND_SIGN_FALL_STEP_DONE:
+                break;
+        }
+        if (mStep != PEACH_AND_SIGN_FALL_STEP_DECREASE_ANGLE_Y_UNTIL_ADVANCE) {
+            mPeachNsbmdAndNsbca.mFrameIndexCounter.AdvanceFrame();
+        }
+    }
+    return TRUE;
+}
+
+BOOL PeachAndSign::AdvanceFlipSignAfterRequest(s32 argument) {
+    s32 step = mCurrentFuncStep;
+    if (step == 0) {
+        mStep = PEACH_AND_SIGN_FLIP_STEP_WAIT_ADVANCE;
+        mCurrentFuncStep = mCurrentFuncStep + 1;
+    } else if (step != -1) {
+        switch (mStep) {
+            case PEACH_AND_SIGN_FLIP_STEP_WAIT_ADVANCE:
+                if (mAdvanceRequested != 0) {
+                    mUnk_564 = 125;
+                    mStep = PEACH_AND_SIGN_FLIP_STEP_COUNT_DOWN_THEN_FLIP_SIGN;
+                }
+                break;
+            case PEACH_AND_SIGN_FLIP_STEP_COUNT_DOWN_THEN_FLIP_SIGN:
+                if (gSaveCache.mWorldIndex == 1 || gSaveCache.mWorldIndex == 4) {
+                    if (GetObjectBySlot(0)->mPower == SLOT_PLAYER_STATE_POWER_TINY) {
+                        if (mUnk_564 == 0) {
+                            if (*(u16 *) &mW3SignOrW6SignRotation.mAngleY != 0x8000) {
+                                mW3SignOrW6SignRotation.mAngleY = mW3SignOrW6SignRotation.mAngleY + 0x800;
+                            }
+                        } else {
+                            mUnk_564 = mUnk_564 - 1;
+                            if (mUnk_564 == 0) {
+                                CreateEmitterAt(225, &mW3SignOrW6SignPos);
+                                StartSoundId(SE_OBJ_BOARD_REVERSE, &mW3SignOrW6SignPos);
+                            }
+                        }
+                    }
+                }
+                break;
+        }
+    }
+    return TRUE;
+}
+
+void PeachAndSign::AdvanceCurrentFunc(s32 funcArgument) {
+    (this->*mCurrentFunc)(funcArgument);
+}
+
+BOOL PeachAndSign::AdvanceNormalState() {
+    AdvanceCurrentFunc(0);
+    return TRUE;
+}
+
+s32 PeachAndSign::TryInitOnCreate() {
+    if (TryCreateFittedHeap(160, gProcessHeap) == 0) {
+        return 0;
+    }
+    mEndBoundsSize.mX = 32;
+    mEndBoundsSize.mY = 32;
+    mBoundsOffset.mX = -128;
+    mBoundsOffset.mY = 0;
+    mViewBoundsSize.mX = 192;
+    mViewBoundsSize.mY = 64;
+    mFacing = GetNearestHorizontalSignBit(this, &mPos);
+    mRotation.mAngleY = 0;
+    mScale.x = 0x1000;
+    mScale.y = 0x1000;
+    mScale.z = 0x1000;
+    mPos.z = 0xc0000;
+    mW3SignOrW6SignPos.x = mPos.x;
+    mW3SignOrW6SignPos.y = mPos.y;
+    mW3SignOrW6SignPos.z = mPos.z;
+    mW3SignOrW6SignPos.x = mW3SignOrW6SignPos.x + 0x20000;
+    mW3SignOrW6SignPos.z = 0;
+    mAdvanceRequested = 0;
+    mIsExecuteHoldSkipped = 1;
+    mPendingReactions = 1;
+    mMainTileContact.SetBoundsFromObject(this, &gPeachAndSignBoundsRecord, 0, 0, 0);
+    if (gSaveCache.mWorldIndex == 1 || gSaveCache.mWorldIndex == 4) {
+        if (IsNodeKindWorldFlagSet() == 0) {
+            if ((mCreationParam & 1) != 0) {
+                SetCurrentFunc(OhCryFromSignWorldOdd(), 0);
+            } else {
+                SetCurrentFunc(KissFromSignWorldEven(), 0);
+            }
+            mIsPeachShown = 1;
+        } else {
+            SetCurrentFunc(FlipSignFromSignWorldRequested(), 0);
+            mIsPeachShown = 0;
+        }
+    } else {
+        if ((mCreationParam & 1) != 0) {
+            SetCurrentFunc(OhCryFromOtherWorldOdd(), 0);
+        } else {
+            SetCurrentFunc(KissFromOtherWorldEven(), 0);
+        }
+        mIsPeachShown = 1;
+    }
+    return 1;
+}
+
+s32 PeachAndSign::DrawObject() {
+    if (mIsPeachShown != 0) {
+        Vector drawPos(mPos);
+        Rotation drawRotation(mRotation);
+        CallWrapPositionFunc(&drawPos, &drawRotation, 1);
+        WriteTranslationMatrix(&gScratchMatrix, drawPos.x, drawPos.y, drawPos.z);
+        ConcatRotationsYXZ(&gScratchMatrix, drawRotation.mAngleX, drawRotation.mAngleY, drawRotation.mAngleZ);
+        mPeachNsbmdAndNsbca.mDrawMatrix = gScratchMatrix;
+        mPeachNsbmdAndNsbca.DrawWithScale(&mScale);
+    }
+    if (gSaveCache.mWorldIndex == 1 || gSaveCache.mWorldIndex == 4) {
+        WriteTranslationMatrix(&gScratchMatrix, mW3SignOrW6SignPos.x, mW3SignOrW6SignPos.y, mW3SignOrW6SignPos.z);
+        ConcatRotationsYXZ(&gScratchMatrix, mW3SignOrW6SignRotation.mAngleX, mW3SignOrW6SignRotation.mAngleY,
+                           mW3SignOrW6SignRotation.mAngleZ);
+        mW3SignOrW6SignNsbmd.mDrawMatrix = gScratchMatrix;
+        mW3SignOrW6SignNsbmd.DrawWithScale(&mScale);
+    }
+    return 1;
+}

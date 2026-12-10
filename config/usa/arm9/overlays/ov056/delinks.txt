@@ -6,7 +6,7 @@
     .bss        start:0x02175940 end:0x021759a0 kind:bss align:32
 
 // provisional: file name and boundaries
-src/ov056/code_021726c0_ov056.cpp:
+src/ov056/throwing_bros.cpp:
     complete
     .text       start:0x021726c0 end:0x02173e1c
     .init       start:0x0217532c end:0x02175394
@@ -16,7 +16,7 @@ src/ov056/code_021726c0_ov056.cpp:
     .bss        start:0x02175940 end:0x0217595c
 
 // provisional: file name and boundaries
-src/ov056/code_02173e1c_ov056.cpp:
+src/ov056/sledge_bros.cpp:
     complete
     .text       start:0x02173e1c end:0x02175294
     .init       start:0x02175394 end:0x02175444

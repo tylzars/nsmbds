@@ -1,0 +1,510 @@
+#include "ov090/pulsing_mushroom.h"
+#include "ov090/code_0217e190_ov090.h"
+#include "registers.h"
+#include "ov010/code_020d9fe4.h"
+#include "ov010/tile_follower_quad_grid.h"
+#include "ov010/code_020f51f0.h"
+#include "ov000/tile_contact_find.h"
+#include "main/code_02009560.h"
+#include "ov000/reactive_object.h"
+#include "main/code_02005230.h"
+#include "main/code_02006b64.h"
+#include "code_01ff9010.h"
+#include "code_01ffe660.h"
+#include "code_02061d7c.h"
+#include "ov010/code_02108bec.h"
+#include "main/code_02003bf8.h"
+#include "ov000/code_020a3e04.h"
+#include "main/code_02021d78.h"
+#include "main/code_020119e8.h"
+#include "code_01ffc3d8.h"
+#include "code_01ffc968.h"
+#include "code_01ffef50.h"
+#include "ov011/slot_player_state.h"
+#include "main/frame_counter.h"
+#include "code_02066e98.h"
+#include "main/textured_strip.h"
+#include "autoload_3/data_02085b10.h"
+#include "autoload_2/code_0204c568.h"
+#include "ov090/unk_types.h"
+#include "code_02044cc8.h"
+
+inline Vector::Vector() {}
+inline AngleLine::~AngleLine() {}
+
+inline UnkStruct_021256bc::~UnkStruct_021256bc() {}
+
+ProcessKindRecord gPulsingMushroomRecord = {{CreatePulsingMushroom, 0xc1, 0xef}, LoadPulsingMushroomFiles};
+
+static inline void func_ov090_02182cac_inline(PulsingMushroom *pulsingMushroom) {
+    s64 widthScale;
+    LineAttachment *rider;
+    if (pulsingMushroom->mCurrentFunc == &PulsingMushroom::AdvanceNarrow) {
+        s32 prevExtraWidth = pulsingMushroom->mPrevExtraWidth;
+        s32 extraWidth = pulsingMushroom->mExtraWidth;
+        if (prevExtraWidth > -0x1000 && prevExtraWidth < 0x1000) {
+            widthScale = extraWidth << 20;
+        } else {
+            widthScale = FX_InvFx64c(extraWidth, prevExtraWidth);
+        }
+        for (rider = pulsingMushroom->mLines[2].mFirstRider; rider != NULL; rider = rider->mNextObject) {
+            if (pulsingMushroom->func_ov090_0218306c(rider) != 0) {
+                rider->mAttachFlags = rider->mAttachFlags | LINE_ATTACHMENT_FLAG_X_NOT_CARRIED;
+            } else {
+                s32 shiftedDistance = rider->mLineDistance - pulsingMushroom->mPrevExtraWidth / 2 - 0x19509;
+                s32 newDistance = (((s64) widthScale * shiftedDistance + 0x80000000LL) >> 32);
+                newDistance += pulsingMushroom->mExtraWidth / 2;
+                newDistance += 0x19509;
+                if (newDistance < 0) {
+                    newDistance = 0;
+                }
+                rider->mLineDistance = newDistance;
+            }
+        }
+        for (rider = pulsingMushroom->mLines[0].mFirstRider; rider != NULL; rider = rider->mNextObject) {
+            if (pulsingMushroom->func_ov090_0218306c(rider) != 0) {
+                rider->mAttachFlags = rider->mAttachFlags | LINE_ATTACHMENT_FLAG_X_NOT_CARRIED;
+            } else {
+                s32 shiftedDistance = rider->mLineDistance - pulsingMushroom->mPrevExtraWidth / 2 - 0xe000;
+                s32 newDistance = (((s64) widthScale * shiftedDistance + 0x80000000LL) >> 32);
+                newDistance += pulsingMushroom->mExtraWidth / 2;
+                newDistance += 0xe000;
+                rider->mLineDistance = newDistance;
+            }
+        }
+        for (rider = pulsingMushroom->mLines[1].mFirstRider; rider != NULL; rider = rider->mNextObject) {
+            if (pulsingMushroom->func_ov090_0218306c(rider) != 0) {
+                rider->mAttachFlags = rider->mAttachFlags | LINE_ATTACHMENT_FLAG_X_NOT_CARRIED;
+            } else {
+                s32 shiftedDistance = rider->mLineDistance + pulsingMushroom->mPrevExtraWidth / 2 + 0xe000;
+                s32 newDistance = (s32) (((s64) widthScale * shiftedDistance + 0x80000000LL) >> 32) -
+                                  pulsingMushroom->mExtraWidth / 2 - 0xe000;
+                if (newDistance > 0xb509) {
+                    newDistance = 0xb509;
+                }
+                rider->mLineDistance = newDistance;
+            }
+        }
+    } else {
+        widthScale = FX_InvFx64c(pulsingMushroom->mExtraWidth + 0x32a12, pulsingMushroom->mPrevExtraWidth + 0x32a12);
+        for (rider = pulsingMushroom->mLines[2].mFirstRider; rider != NULL; rider = rider->mNextObject) {
+            if (pulsingMushroom->func_ov090_0218306c(rider) != 0) {
+                rider->mAttachFlags = rider->mAttachFlags | LINE_ATTACHMENT_FLAG_X_NOT_CARRIED;
+            } else {
+                s32 newDistance = (((s64) widthScale * rider->mLineDistance + 0x80000000LL) >> 32);
+                if (newDistance < 0) {
+                    newDistance = 0;
+                }
+                rider->mLineDistance = newDistance;
+            }
+        }
+        for (rider = pulsingMushroom->mLines[0].mFirstRider; rider != NULL; rider = rider->mNextObject) {
+            if (pulsingMushroom->func_ov090_0218306c(rider) != 0) {
+                rider->mAttachFlags = rider->mAttachFlags | LINE_ATTACHMENT_FLAG_X_NOT_CARRIED;
+            } else {
+                s32 shiftedDistance = rider->mLineDistance + 0xb509;
+                rider->mLineDistance = (s32) (((s64) widthScale * shiftedDistance + 0x80000000LL) >> 32) - 0xb509;
+            }
+        }
+        s32 distanceOffset = 0xb509;
+        for (rider = pulsingMushroom->mLines[1].mFirstRider; rider != NULL; rider = rider->mNextObject) {
+            if (pulsingMushroom->func_ov090_0218306c(rider) != 0) {
+                rider->mAttachFlags = rider->mAttachFlags | LINE_ATTACHMENT_FLAG_X_NOT_CARRIED;
+            } else {
+                s32 shiftedDistance = rider->mLineDistance + distanceOffset;
+                shiftedDistance += pulsingMushroom->mPrevExtraWidth;
+                shiftedDistance += 0x1c000;
+                s32 newDistance = (((s64) widthScale * shiftedDistance + 0x80000000LL) >> 32);
+                newDistance -= distanceOffset;
+                newDistance -= pulsingMushroom->mExtraWidth;
+                newDistance -= 0x1c000;
+                if (newDistance > distanceOffset) {
+                    newDistance = distanceOffset;
+                }
+                rider->mLineDistance = newDistance;
+            }
+        }
+    }
+}
+
+static inline s32 func_ov090_021830a4_inline(const s32 &extraWidth) {
+    return (extraWidth >> 1) + 0xe000;
+}
+
+Process *CreatePulsingMushroom(void) {
+    return new PulsingMushroom;
+}
+
+BOOL LoadPulsingMushroomFiles(void) {
+    LoadPulsingMushroomDrawerFiles();
+    return ResetNextZIndex();
+}
+
+BOOL PulsingMushroom::TryCreateModelsOrLocateTexture() {
+    return mDrawer.TryLocateTextures();
+}
+
+BOOL PulsingMushroom::SetCurrentFunc(PulsingMushroomFn newFunc, s32 funcArg) {
+    if (mCurrentFunc != newFunc) {
+        if (mCurrentFunc != 0) {
+            mCurrentFuncStep = -1;
+            (this->*(BOOL(PulsingMushroom::*)(s32)) mCurrentFunc)(funcArg);
+        }
+        mCurrentFunc = newFunc;
+        mCurrentFuncStep = 0;
+        (this->*(BOOL(PulsingMushroom::*)(s32)) mCurrentFunc)(funcArg);
+    }
+    return TRUE;
+}
+
+void PulsingMushroom::AdvanceCurrentFunc(s32 funcArg) {
+    (this->*(BOOL(PulsingMushroom::*)(s32)) mCurrentFunc)(funcArg);
+}
+
+s32 PulsingMushroom::ComputeExtraWidthAndSetCapThickness(u16 widthAngle) {
+    s16 cosine = data_02080304[(widthAngle >> 4) * 2 + 1];
+    s32 extraWidthAmplitude = mExtraWidthAmplitude;
+    s32 extraWidth = MUL_FIXED12_ROUNDED(extraWidthAmplitude, -cosine);
+    extraWidth += extraWidthAmplitude;
+    mDrawer.SetCapThickness(MUL_FIXED12_ROUNDED(mCapThicknessAmplitude, cosine) + 0x18000);
+    return extraWidth;
+}
+
+static inline BOOL func_ov090_0218306c_inline(s32 firstValue, s32 secondValue) {
+    if (firstValue == secondValue) {
+        return TRUE;
+    }
+    return FALSE;
+}
+
+void PulsingMushroom::RefreshLines() {
+    AngleLine *lines = mLines;
+    s32 extraWidth = mExtraWidth;
+    s32 halfWidth = (extraWidth >> 1) + 0xe000;
+    s32 negatedHalfWidth = -halfWidth;
+    lines->SetDistancesAndLength(negatedHalfWidth, halfWidth);
+    s32 height = mHeight;
+    lines[1].mOffset = PlaneVector(func_ov090_021830a4_inline(extraWidth), height);
+    func_ov000_020a8de8_inline(lines[2].mOffset, negatedHalfWidth, height);
+}
+
+BOOL PulsingMushroom::func_ov090_0218306c(LineAttachment *lineAttachment) {
+    ReactiveObject *owner = lineAttachment->mOwner;
+    if (func_ov090_0218306c_inline(owner->mGroup, 2)) {
+        return func_ov090_0218306c_inline(owner->mBehaviorState, 9);
+    }
+    return FALSE;
+}
+
+void PulsingMushroom::RescaleRiderDistances() {
+    func_ov090_02182cac_inline(this);
+}
+
+void PulsingMushroom::RefreshLinesAndRescaleRiders() {
+    RescaleRiderDistances();
+    RefreshLines();
+}
+
+BOOL PulsingMushroom::AdvanceWiden() {
+    s8 funcStep = mCurrentFuncStep;
+    if (funcStep == 0) {
+        mCurrentFuncStep = funcStep + 1;
+    } else if (funcStep == -1) {
+        mWidthAngle = -0x8000;
+        mTimer = 80;
+    } else {
+        mTimer = mTimer - 1;
+        if (mTimer == 0) {
+            SetCurrentFunc(&PulsingMushroom::AdvanceHoldWidened, 0);
+        } else {
+            mWidthAngle = mWidthAngle + 712;
+            if (mWidthAngle < 0) {
+                mWidthAngle = -0x8000;
+            }
+        }
+        mExtraWidth = ComputeExtraWidthAndSetCapThickness(mWidthAngle);
+        RefreshLinesAndRescaleRiders();
+        mDrawExtraWidth = mExtraWidth;
+    }
+    return TRUE;
+}
+
+BOOL PulsingMushroom::AdvanceHoldWidened() {
+    s8 funcStep = mCurrentFuncStep;
+    if (funcStep == 0) {
+        mCurrentFuncStep = funcStep + 1;
+    } else if (funcStep == -1) {
+        mQuiverAngle = 0;
+        mTimer = 32;
+    } else {
+        mTimer = mTimer - 1;
+        if (mTimer == 0) {
+            SetCurrentFunc(&PulsingMushroom::AdvanceQuiverWidened, 0);
+        }
+    }
+    return TRUE;
+}
+
+BOOL PulsingMushroom::AdvanceQuiverWidened() {
+    s8 funcStep = mCurrentFuncStep;
+    if (funcStep == 0) {
+        mCurrentFuncStep = funcStep + 1;
+        StartSoundId(SE_OBJ_YOKO_KINO_CONST, &mPos);
+    } else if (funcStep == -1) {
+        mWidthAngle = -0x8000;
+        mTimer = 16;
+    } else {
+        mTimer = mTimer - 1;
+        if (mTimer == 0) {
+            SetCurrentFunc(&PulsingMushroom::AdvanceHoldAfterQuiverWidened, 0);
+        } else {
+            s32 quiverSine = data_02080304[(mQuiverAngle >> 4) * 2];
+            mQuiverAngle += 0x800;
+            mDrawExtraWidth = ComputeExtraWidthAndSetCapThickness((u16) (quiverSine + (quiverSine >> 2)) + 0x8000);
+        }
+    }
+    return TRUE;
+}
+
+BOOL PulsingMushroom::AdvanceHoldAfterQuiverWidened() {
+    s8 funcStep = mCurrentFuncStep;
+    if (funcStep == 0) {
+        mCurrentFuncStep = funcStep + 1;
+    } else if (funcStep == -1) {
+        mTimer = 46;
+    } else {
+        mTimer = mTimer - 1;
+        if (mTimer == 0) {
+            SetCurrentFunc(&PulsingMushroom::AdvanceNarrow, 0);
+        }
+    }
+    return TRUE;
+}
+
+BOOL PulsingMushroom::AdvanceNarrow() {
+    s8 funcStep = mCurrentFuncStep;
+    if (funcStep == 0) {
+        mCurrentFuncStep = funcStep + 1;
+    } else if (funcStep == -1) {
+        mWidthAngle = 0;
+        mTimer = 80;
+    } else {
+        mTimer = mTimer - 1;
+        if (mTimer == 0) {
+            SetCurrentFunc(&PulsingMushroom::AdvanceHoldNarrowed, 0);
+        } else {
+            mWidthAngle = mWidthAngle + 712;
+            if (mWidthAngle >= 0) {
+                mWidthAngle = 0;
+            }
+        }
+        mExtraWidth = ComputeExtraWidthAndSetCapThickness(mWidthAngle);
+        RefreshLinesAndRescaleRiders();
+        mDrawExtraWidth = mExtraWidth;
+    }
+    return TRUE;
+}
+
+BOOL PulsingMushroom::AdvanceHoldNarrowed() {
+    s8 funcStep = mCurrentFuncStep;
+    if (funcStep == 0) {
+        mCurrentFuncStep = funcStep + 1;
+    } else if (funcStep == -1) {
+        mQuiverAngle = 0;
+        mTimer = 32;
+    } else {
+        mTimer = mTimer - 1;
+        if (mTimer == 0) {
+            SetCurrentFunc(&PulsingMushroom::AdvanceQuiverNarrowed, 0);
+        }
+    }
+    return TRUE;
+}
+
+BOOL PulsingMushroom::AdvanceQuiverNarrowed() {
+    s8 funcStep = mCurrentFuncStep;
+    if (funcStep == 0) {
+        mCurrentFuncStep = funcStep + 1;
+        StartSoundId(SE_OBJ_YOKO_KINO_EXPAND, &mPos);
+    } else if (funcStep == -1) {
+        mWidthAngle = 0;
+        mTimer = 16;
+    } else {
+        mTimer = mTimer - 1;
+        if (mTimer == 0) {
+            SetCurrentFunc(&PulsingMushroom::AdvanceHoldAfterQuiverNarrowed, 0);
+        } else {
+            s32 quiverSine = data_02080304[(mQuiverAngle >> 4) * 2];
+            mQuiverAngle += 0x800;
+            mDrawExtraWidth = ComputeExtraWidthAndSetCapThickness(quiverSine + (quiverSine >> 2));
+        }
+    }
+    return TRUE;
+}
+
+BOOL PulsingMushroom::AdvanceHoldAfterQuiverNarrowed() {
+    s8 funcStep = mCurrentFuncStep;
+    if (funcStep == 0) {
+        mCurrentFuncStep = funcStep + 1;
+    } else if (funcStep == -1) {
+        mTimer = 46;
+    } else {
+        mTimer = mTimer - 1;
+        if (mTimer == 0) {
+            SetCurrentFunc(&PulsingMushroom::AdvanceWiden, 0);
+        }
+    }
+    return TRUE;
+}
+
+void PulsingMushroom::EnterStateByCyclePosition() {
+    s32 quiverSine;
+    s32 counterValue = gCourseFrames;
+    if ((mCreationParam & 0x10) != 0) {
+        counterValue = counterValue + 174;
+    }
+    u32 cyclePosition = FX_ModS32(counterValue & 0x7fffffff, 348);
+    if (cyclePosition < 80) {
+        mWidthAngle = 0;
+        mTimer = 80 - cyclePosition;
+        SetCurrentFunc(&PulsingMushroom::AdvanceHoldNarrowed, 0);
+        mExtraWidth = ComputeExtraWidthAndSetCapThickness(mWidthAngle);
+        mDrawExtraWidth = mExtraWidth;
+        return;
+    }
+    if (cyclePosition < 112) {
+        mWidthAngle = 0;
+        mQuiverAngle = (cyclePosition - 80) << 11;
+        quiverSine = data_02080304[(mQuiverAngle >> 4) * 2];
+        quiverSine += quiverSine >> 2;
+        mTimer = 112 - cyclePosition;
+        SetCurrentFunc(&PulsingMushroom::AdvanceQuiverNarrowed, 0);
+        mExtraWidth = ComputeExtraWidthAndSetCapThickness(mWidthAngle);
+        mDrawExtraWidth = ComputeExtraWidthAndSetCapThickness(quiverSine);
+        return;
+    }
+    if (cyclePosition < 128) {
+        mWidthAngle = 0;
+        mTimer = 128 - cyclePosition;
+        SetCurrentFunc(&PulsingMushroom::AdvanceHoldAfterQuiverNarrowed, 0);
+        mExtraWidth = ComputeExtraWidthAndSetCapThickness(mWidthAngle);
+        mDrawExtraWidth = mExtraWidth;
+        return;
+    }
+    if (cyclePosition < 174) {
+        mWidthAngle = (cyclePosition - 128) * 712;
+        mTimer = 174 - cyclePosition;
+        SetCurrentFunc(&PulsingMushroom::AdvanceWiden, 0);
+        mExtraWidth = ComputeExtraWidthAndSetCapThickness(mWidthAngle);
+        mDrawExtraWidth = mExtraWidth;
+        return;
+    }
+    if (cyclePosition < 254) {
+        mWidthAngle = -0x8000;
+        mTimer = 254 - cyclePosition;
+        SetCurrentFunc(&PulsingMushroom::AdvanceHoldWidened, 0);
+        mExtraWidth = ComputeExtraWidthAndSetCapThickness(mWidthAngle);
+        mDrawExtraWidth = mExtraWidth;
+        return;
+    }
+    if (cyclePosition < 286) {
+        mWidthAngle = -0x8000;
+        mQuiverAngle = (cyclePosition - 254) << 11;
+        quiverSine = data_02080304[(mQuiverAngle >> 4) * 2];
+        mTimer = 286 - cyclePosition;
+        quiverSine += quiverSine >> 2;
+        SetCurrentFunc(&PulsingMushroom::AdvanceQuiverWidened, 0);
+        mExtraWidth = ComputeExtraWidthAndSetCapThickness(mWidthAngle);
+        mDrawExtraWidth = ComputeExtraWidthAndSetCapThickness((u16) quiverSine + 0x8000);
+        return;
+    }
+    if (cyclePosition < 302) {
+        mWidthAngle = -0x8000;
+        mTimer = 302 - cyclePosition;
+        SetCurrentFunc(&PulsingMushroom::AdvanceHoldAfterQuiverWidened, 0);
+        mExtraWidth = ComputeExtraWidthAndSetCapThickness(mWidthAngle);
+        mDrawExtraWidth = mExtraWidth;
+        return;
+    }
+    mWidthAngle = (cyclePosition - 302) * 712 - 0x8000;
+    mTimer = 348 - cyclePosition;
+    SetCurrentFunc(&PulsingMushroom::AdvanceNarrow, 0);
+    mExtraWidth = ComputeExtraWidthAndSetCapThickness(mWidthAngle);
+    mDrawExtraWidth = mExtraWidth;
+}
+
+const s32 gExtraWidthAmplitudes[] = {0x40000, 0x18000};
+
+s32 PulsingMushroom::TryInitOnCreate() {
+    if (TryCreateFittedHeap(0x40, gProcessHeap) == 0) {
+        return FALSE;
+    }
+    if (UnkStruct_021256bc::TryInitOnCreate() == 0) {
+        return FALSE;
+    }
+    u32 creationValue = mCreationParam;
+    s32 height = (creationValue & 7) + 2;
+    height = height << 16;
+    mUnk_6d8.x = mPos.x;
+    mUnk_6d8.y = mPos.y;
+    mUnk_6d8.z = mPos.z;
+    mPos.y = mPos.y - height;
+    mCapThicknessAmplitude = 0x8000;
+    mDrawer.InitSizes(&mPos, height, 0x20000);
+    mExtraWidthAmplitude = gExtraWidthAmplitudes[(creationValue & 0x100) >> 8];
+    AngleLine *lines = mLines;
+    mHeight = height;
+    lines[0].SetupFromArgs(this, 0, 0, height, 0, 0, 0, 0, NULL);
+    lines[0].mTileType = 11;
+    lines[0].mLineFlags = POINT_LINE_FLAG_START_BLOCKED | POINT_LINE_FLAG_END_BLOCKED;
+    lines[0].mLineFlags = lines[0].mLineFlags | 0xc00;
+    lines[1].SetupFromArgs(this, 0, 0, 0, 0xb509, 0, -0x2000, 0, NULL);
+    lines[1].mTileType = 11;
+    lines[1].mLineFlags = POINT_LINE_FLAG_START_BLOCKED;
+    lines[1].mLineFlags = lines[1].mLineFlags | 0x800;
+    lines[2].SetupFromArgs(this, 0, 0, 0, 0, -0xb509, 0x2000, 0, NULL);
+    lines[2].mTileType = 11;
+    lines[2].mLineFlags = POINT_LINE_FLAG_END_BLOCKED;
+    lines[2].mLineFlags = lines[2].mLineFlags | 0x400;
+    AngleLine *lineSet = mLines;
+    lineSet[0].AddToList();
+    lineSet[1].AddToList();
+    lineSet[2].AddToList();
+    mExtraWidth = 0;
+    mDrawExtraWidth = 0;
+    mWidthAngle = 0;
+    mQuiverAngle = 0;
+    mTimer = 0;
+    EnterStateByCyclePosition();
+    RefreshLinesAndRescaleRiders();
+    mPrevExtraWidth = mExtraWidth;
+    return TRUE;
+}
+
+BOOL PulsingMushroom::AdvanceNormalState() {
+    if (RequestEndIfOutOfBounds(0) != 0) {
+        return TRUE;
+    }
+    AdvanceCurrentFunc(0);
+    mPrevExtraWidth = mExtraWidth;
+    AngleLine *lines = mLines;
+    lines[0].RefreshPointsFromOwner();
+    lines[1].RefreshPointsFromOwner();
+    lines[2].RefreshPointsFromOwner();
+    return TRUE;
+}
+
+s32 PulsingMushroom::DrawObject() {
+    NNS_G3dGeFlushBuffer();
+    G3_LoadMtx43(&gViewMatrix);
+    mDrawer.DrawWithExtraWidth(mDrawExtraWidth);
+    return TRUE;
+}
+
+s32 PulsingMushroom::Release() {
+    AngleLine *lines = mLines;
+    lines[0].RemoveFromList();
+    lines[1].RemoveFromList();
+    lines[2].RemoveFromList();
+    return TRUE;
+}

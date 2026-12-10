@@ -1,0 +1,260 @@
+#include "ov010/code_020d0288.h"
+#include "ov010/code_02108bec.h"
+#include "ov010/code_020ced44.h"
+#include "main/code_020204d0.h"
+#include "main/code_02006b64.h"
+#include "ov000/world_object.h"
+
+static inline BOOL func_ov010_020cf040_inline() {
+    return gLinkSessionKind != 0;
+}
+
+static inline BOOL func_ov010_020cf0f0_inline(ReactiveObject *reactiveObject) {
+    return reactiveObject->mGroup == 1;
+}
+
+static inline BOOL func_ov010_020cf290_inline(ReactiveObject *reactiveObject) {
+    return reactiveObject->mGroup == WORLD_OBJECT_GROUP_REACTIVE_OBJECT;
+}
+
+void RecordContactSlotAndStrikeObject(BumpingBlock *block, ReactiveObject *touchingObject) {
+    if (func_ov010_020cf0f0_inline(touchingObject)) {
+        s8 power = ((SlotPlayer *) touchingObject)->mPower;
+        s8 slot = touchingObject->mOwnerSlot;
+        if (power == 3) {
+            if ((u8) (gExecuteBlockedMask & 0x24)) {
+                block->mHasGiantContact = 0;
+            } else {
+                block->mUnk_40d[slot] = slot;
+                block->mUnk_40f[slot] = 3;
+                block->mHasGiantContact = 1;
+            }
+        }
+        block->mContactSlots[slot] = slot;
+        block->mUnk_416[slot] = 1;
+        if (((SlotPlayer *) touchingObject)->mUnk_778 & PLAYER_FLAG_GROUND_POUND_DIVE) {
+            block->mContactKind = BUMPING_BLOCK_CONTACT_KIND_GROUND_POUND_DIVE;
+        }
+    }
+    if (!func_ov010_020cf290_inline(touchingObject)) {
+        return;
+    }
+    if (touchingObject->mBehaviorState == REACTIVE_OBJECT_BEHAVIOR_STATE_BEING_CARRIED) {
+        return;
+    }
+    if (block->mBumpDisabled != 0) {
+        return;
+    }
+    if (block->mBumpActive == 0) {
+        return;
+    }
+    if (touchingObject->mFlags & 1) {
+        touchingObject->mFlags = touchingObject->mFlags & ~1;
+        u8 scoreKind = touchingObject->mScoreKind;
+        u8 chainCount = block->mChainCount;
+        if (scoreKind != 2) {
+            if (scoreKind == 0) {
+                block->AddScoreAtOffsetUnlessTwoSlots(chainCount, 0, 0x18000, 0);
+            } else {
+                block->AddScoreAtOffset(chainCount, 0, 0x18000, 0);
+            }
+        }
+        if (chainCount < 8) {
+            chainCount = chainCount + 1;
+        }
+        block->mChainCount = chainCount;
+    }
+    touchingObject->SetOwnerSlot(block->mOwnerSlot);
+    touchingObject->mPendingReactions = touchingObject->mPendingReactions | REACTIVE_OBJECT_REACTION_HAZARD;
+    touchingObject->mHazardSide = block->IsRightOfOther(touchingObject);
+    if (touchingObject->mKindNumber != PROCESS_KIND_CONTENT_OBJECT) {
+        return;
+    }
+    u16 contentKind = ((ContentObject *) touchingObject)->mKind;
+    if (contentKind == 8 || contentKind == 1) {
+        block->mContentStruck = 1;
+    }
+}
+
+void RecordContactSlotAndMarkContent(BumpingBlock *block, ReactiveObject *touchingObject) {
+    if (func_ov010_020cf0f0_inline(touchingObject)) {
+        s8 power = ((SlotPlayer *) touchingObject)->mPower;
+        s8 slot = touchingObject->mOwnerSlot;
+        if (power == 3) {
+            if ((u8) (gExecuteBlockedMask & 0x24)) {
+                block->mHasGiantContact = 0;
+            } else {
+                block->mUnk_40d[slot] = slot;
+                block->mUnk_40f[slot] = 3;
+                block->mHasGiantContact = 1;
+            }
+        }
+        block->mContactSlots[slot] = slot;
+        block->mUnk_416[slot] = 1;
+        if (((SlotPlayer *) touchingObject)->mUnk_778 & PLAYER_FLAG_GROUND_POUND_DIVE) {
+            block->mContactKind = BUMPING_BLOCK_CONTACT_KIND_GROUND_POUND_DIVE;
+        }
+    }
+    if (!func_ov010_020cf290_inline(touchingObject)) {
+        return;
+    }
+    if (touchingObject->mBehaviorState == REACTIVE_OBJECT_BEHAVIOR_STATE_BEING_CARRIED) {
+        return;
+    }
+    if (block->mBumpDisabled != 0) {
+        return;
+    }
+    if (block->mBumpActive == 0) {
+        return;
+    }
+    if (touchingObject->mKindNumber != PROCESS_KIND_CONTENT_OBJECT) {
+        return;
+    }
+    u16 contentKind = ((ContentObject *) touchingObject)->mKind;
+    if (contentKind == 8 || contentKind == 1) {
+        block->mContentStruck = 1;
+    }
+}
+
+void RecordStrikerSlotAndStartBump(BumpingBlock *block, ReactiveObject *touchingObject) {
+    if (!func_ov010_020cf0f0_inline(touchingObject)) {
+        return;
+    }
+    s8 power = ((SlotPlayer *) touchingObject)->mPower;
+    s8 slot = touchingObject->mOwnerSlot;
+    if (power == 3) {
+        if ((u8) (gExecuteBlockedMask & 0x24)) {
+            block->mHasGiantContact = 0;
+        } else {
+            block->mUnk_40d[slot] = slot;
+            block->mUnk_40f[slot] = 2;
+            block->mHasGiantContact = 1;
+        }
+    }
+    block->mStrikerSlots[slot] = slot;
+    block->mBumpActive = 1;
+    block->mContactKind = 1;
+}
+
+void RecordStrikerSlot(BumpingBlock *block, ReactiveObject *touchingObject) {
+    if (!func_ov010_020cf0f0_inline(touchingObject)) {
+        return;
+    }
+    s8 power = ((SlotPlayer *) touchingObject)->mPower;
+    s8 slot = touchingObject->mOwnerSlot;
+    if (power == 3) {
+        if ((u8) (gExecuteBlockedMask & 0x24)) {
+            block->mHasGiantContact = 0;
+        } else {
+            block->mUnk_40d[slot] = slot;
+            block->mUnk_40f[slot] = 2;
+            block->mHasGiantContact = 1;
+        }
+    }
+    block->mStrikerSlots[slot] = slot;
+    block->mContactKind = 1;
+}
+
+void RecordSideContact(BumpingBlock *block, ReactiveObject *touchingObject) {
+    if (!func_ov010_020cf0f0_inline(touchingObject)) {
+        return;
+    }
+    s32 horizontalGap = touchingObject->mPos.x - block->mPos.x;
+    s8 slot = touchingObject->mOwnerSlot;
+    u32 leftSide = (horizontalGap & 0x80000000) >> 31;
+    block->mUnk_414[slot] = leftSide + 1;
+    block->mUnk_409[slot] = slot;
+    if (((SlotPlayer *) touchingObject)->mPower == SLOT_PLAYER_STATE_POWER_GIANT) {
+        if (!(u8) (gExecuteBlockedMask & 0x24)) {
+            block->mUnk_40d[slot] = slot;
+            block->mUnk_40f[slot] = leftSide ^ 1;
+            block->mHasGiantContact = 1;
+        } else {
+            block->mHasGiantContact = 0;
+            return;
+        }
+    }
+}
+
+void BumpingBlock::KnockBackSlotPlayer(u32 slot) {
+    if (!func_ov010_020cf040_inline()) {
+        return;
+    }
+    SlotPlayer *slotPlayer = GetObjectBySlot(slot);
+    u8 sideIndex = (((u32) (slotPlayer->mPos.x - mPos.x)) & 0x80000000) >> 31;
+    PlaneVector knockBackSpeed;
+    knockBackSpeed.mX = gSignByDirection[sideIndex] * 0xc00;
+    knockBackSpeed.mY = 0x3000;
+    slotPlayer->TryKnockBackHeavy(&knockBackSpeed, 0);
+    mSlotLaunched[slot] = 1;
+}
+
+void BumpingBlock::KnockBackContactSlots() {
+    if (mVelocity.y <= 0) {
+        return;
+    }
+    if (mBumpDisabled != 0) {
+        return;
+    }
+    if (mSlotLaunched[0] == 0 && mContactSlots[0] != -1) {
+        KnockBackSlotPlayer(mContactSlots[0]);
+    }
+    if (mSlotLaunched[1] != 0) {
+        return;
+    }
+    if (mContactSlots[1] == -1) {
+        return;
+    }
+    KnockBackSlotPlayer(mContactSlots[1]);
+}
+
+void BumpingBlock::JumpSlotPlayer(u32 slot) {
+    SlotPlayer *slotPlayer = GetObjectBySlot(slot);
+    s32 jumpSpeed = slotPlayer->mPowerRecord->mJumpSpeed + 0x480;
+    if (func_ov011_0212bb90(slotPlayer)) {
+        jumpSpeed = MUL_FIXED12_ROUNDED(jumpSpeed, 0xd80);
+    }
+    slotPlayer->TryJumpWithSpeed(jumpSpeed, 0, 1, 1, 0);
+    mSlotLaunched[slot] = 1;
+}
+
+void BumpingBlock::JumpContactSlots() {
+    if (mVelocity.y <= 0) {
+        return;
+    }
+    if (mBumpDisabled != 0) {
+        return;
+    }
+    if (mSlotLaunched[0] == 0 && mContactSlots[0] != -1) {
+        JumpSlotPlayer(mContactSlots[0]);
+    }
+    if (mSlotLaunched[1] != 0) {
+        return;
+    }
+    if (mContactSlots[1] == -1) {
+        return;
+    }
+    JumpSlotPlayer(mContactSlots[1]);
+}
+
+void BumpingBlock::ResetBumpState() {
+    mBumpScale.mX = BUMPING_BLOCK_BUMP_SCALE_MIN;
+    mBumpScale.mY = BUMPING_BLOCK_BUMP_SCALE_MIN;
+    mSlotLaunched[0] = 0;
+    mSlotLaunched[1] = 0;
+    mContactSlots[0] = -1;
+    mContactSlots[1] = -1;
+    mStrikerSlots[0] = -1;
+    mStrikerSlots[1] = -1;
+    mUnk_409[0] = -1;
+    mUnk_409[1] = -1;
+    mUnk_40d[0] = -1;
+    mUnk_40d[1] = -1;
+    mUnk_40f[0] = 0;
+    mUnk_40f[1] = 0;
+    mBumpActive = 0;
+    mContentStruck = 0;
+    mHasGiantContact = 0;
+    mContactKind = 0;
+    mBumpDisabled = 0;
+}

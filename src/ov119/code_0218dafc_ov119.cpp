@@ -1,6 +1,6 @@
 #include "ov119/code_0218dafc_ov119.h"
 #include "ov119/unk_types.h"
-#include "ov000/code_020986e0.h"
+#include "ov000/reactive_object.h"
 #include "autoload_2/code_02045760.h"
 #include "main/code_02009560.h"
 #include "main/code_0200da60.h"

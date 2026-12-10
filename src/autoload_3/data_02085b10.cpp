@@ -1,5 +1,5 @@
 #include "autoload_3/data_02085b10.h"
-#include "main/code_020076ac.h"
+#include "main/screen_transition.h"
 
 WindowSwitch *gActiveWindowSwitch;
 ScreenTransition *gScreenTransition;

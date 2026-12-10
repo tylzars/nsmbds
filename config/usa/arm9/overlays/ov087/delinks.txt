@@ -5,20 +5,20 @@
     .bss        start:0x0217f9c0 end:0x0217f9c0 kind:bss align:32
 
 // provisional: file name and boundaries
-src/ov087/code_0217db60_ov087.cpp:
+src/ov087/w_maruta.cpp:
     complete
     .text       start:0x0217db60 end:0x0217e030
     .data       start:0x0217f600 end:0x0217f738
 
 // provisional: file name and boundaries
-src/ov087/code_0217e030_ov087.cpp:
+src/ov087/water_current.cpp:
     complete
     .text       start:0x0217e030 end:0x0217eba4
     .rodata     start:0x0217f4ec end:0x0217f5d0
     .data       start:0x0217f738 end:0x0217f87c
 
 // provisional: file name and boundaries
-src/ov087/code_0217eba4_ov087.cpp:
+src/ov087/waterland_uzu.cpp:
     complete
     .text       start:0x0217eba4 end:0x0217f4ec
     .rodata     start:0x0217f5d0 end:0x0217f5fc

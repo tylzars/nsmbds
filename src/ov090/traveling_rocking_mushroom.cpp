@@ -1,0 +1,208 @@
+#include "ov090/traveling_rocking_mushroom.h"
+#include "ov090/rocking_mushroom.h"
+#include "registers.h"
+#include "ov010/code_020d9fe4.h"
+#include "ov010/tile_follower_quad_grid.h"
+#include "ov010/code_020f51f0.h"
+#include "ov000/tile_contact_find.h"
+#include "main/code_02009560.h"
+#include "ov000/reactive_object.h"
+#include "main/code_02005230.h"
+#include "main/code_02006b64.h"
+#include "code_01ff9010.h"
+#include "code_01ffe660.h"
+#include "code_02061d7c.h"
+#include "ov010/code_02108bec.h"
+#include "main/code_02003bf8.h"
+#include "ov000/code_020a3e04.h"
+#include "main/code_02021d78.h"
+#include "main/code_020119e8.h"
+#include "code_01ffc3d8.h"
+#include "code_01ffc968.h"
+#include "code_01ffef50.h"
+#include "ov011/slot_player_state.h"
+#include "main/frame_counter.h"
+#include "code_02066e98.h"
+#include "main/textured_strip.h"
+#include "autoload_2/code_0204c568.h"
+#include "ov090/unk_types.h"
+
+inline Vector::Vector() {}
+
+inline AngleLine::~AngleLine() {}
+
+inline UnkStruct_021256bc::~UnkStruct_021256bc() {}
+
+Process *CreateTravelingRockingMushroom(void) {
+    return new TravelingRockingMushroom;
+}
+
+BOOL TravelingRockingMushroom::SetCurrentFunc(TravelingRockingMushroomFn *newFuncEntry) {
+    if (mCurrentFuncEntry != newFuncEntry) {
+        if (mCurrentFuncEntry != NULL) {
+            mCurrentFuncStep = -1;
+            (this->**mCurrentFuncEntry)();
+        }
+        mCurrentFuncEntry = newFuncEntry;
+        mCurrentFuncStep = 0;
+        (this->**mCurrentFuncEntry)();
+    }
+    return TRUE;
+}
+
+void TravelingRockingMushroom::AdvanceCurrentFuncOrDefault() {
+    if (mCurrentFuncEntry == NULL) {
+        SetCurrentFunc(&gTravelingRockingMushroomHandler);
+    }
+    (this->**mCurrentFuncEntry)();
+}
+
+BOOL TravelingRockingMushroom::AdvanceUntilRiddenThenTravel() {
+    s8 funcStep = mCurrentFuncStep;
+    if (funcStep == 0) {
+        mCurrentFuncStep = funcStep + 1;
+        mIsPositiveHalf = 0;
+        mInitialHeightAmplitudeInteger = mHeightAmplitude >> 12;
+        mInitialAngleAmplitude = mAngleAmplitude;
+        mDoubledAngleAmplitude = mAngleAmplitude << 1;
+        mUnk_78c = mAngleAmplitude >> 1;
+        mHeightAmplitude = mInitialHeightAmplitudeInteger << 12;
+        mWaveAngle = 0x8000;
+        RefreshFromWaveAngle();
+    } else if (funcStep != -1) {
+        if (IsPlayerOnLines() != 0) {
+            SetCurrentFunc(&gTravelFuncEntry);
+        }
+    }
+    return TRUE;
+}
+
+BOOL TravelingRockingMushroom::AdvanceTravel() {
+    s8 funcStep = mCurrentFuncStep;
+    if (funcStep == 0) {
+        mCurrentFuncStep = funcStep + 1;
+        mVelocity.x = 0;
+        mVelocity.y = 0;
+        mVelocity.z = 0;
+        mSpeedPerCall = 0x200;
+        mFirstTimer = 16;
+        mGrowingAngleAmplitude = 0x300;
+        mGrowingHeightAmplitudeInteger = 8;
+        mAngleAmplitude = mGrowingAngleAmplitude;
+        mHeightAmplitude = mGrowingHeightAmplitudeInteger << 12;
+        mAmplitudeStep = 0;
+    } else if (funcStep != -1) {
+        if (mFollowsTiles != 0) {
+            mTileFollower.AdvanceUnlessStopped();
+            PlaneVector followerPos = mTileFollower.GetPos();
+            mPos.x = followerPos.mX;
+            mPos.y = followerPos.mY;
+            mDrawPos.x = followerPos.mX;
+            mDrawPos.y = followerPos.mY;
+        } else {
+            ApproachTargetVelocityX();
+            AdvancePositionByAngle();
+            mDrawPos.x = mPos.x;
+            if (mMainTileContact.RefreshSideContactFlags(NULL, 0) != 0) {
+                mFacing = mFacing ^ 1;
+                mTargetVelocity.x = mTargetSpeedByFacing[mFacing];
+                mVelocity.x = -mVelocity.x;
+            }
+        }
+        u32 nextWaveAngle = (u16) (mWaveAnglePerCall + mWaveAngle);
+        u8 wrapCount = 0;
+        if (mIsPositiveHalf != 0) {
+            if (nextWaveAngle >= 0x8000) {
+                nextWaveAngle = 0;
+                wrapCount++;
+            }
+        } else if ((s16) nextWaveAngle > 0) {
+            nextWaveAngle = 0;
+            wrapCount++;
+        }
+        if (wrapCount != 0) {
+            u32 randomValue = AdvanceRandomAndSetCallerWrapper() >> 16;
+            mIsPositiveHalf = (randomValue >> 4) & 1;
+            nextWaveAngle = mIsPositiveHalf != 0 ? 0 : 0x8000;
+            u16 nextAmplitude;
+            if (mAmplitudeStep == 0) {
+                if (mFirstTimer == 0) {
+                    mAmplitudeStep = 1;
+                    mFirstTimer = 16;
+                }
+                mGrowingAngleAmplitude = mGrowingAngleAmplitude + 0x40;
+                mGrowingHeightAmplitudeInteger = mGrowingHeightAmplitudeInteger + 4;
+                if (mGrowingHeightAmplitudeInteger >= 32) {
+                    mGrowingHeightAmplitudeInteger = 32;
+                }
+                nextAmplitude = mGrowingAngleAmplitude;
+                mHeightAmplitude = mGrowingHeightAmplitudeInteger << 12;
+            } else if (mAmplitudeStep == 1) {
+                if (mFirstTimer == 0) {
+                    mAmplitudeStep = 2;
+                }
+                nextAmplitude = mInitialAngleAmplitude;
+                mHeightAmplitude = (u8) (mInitialHeightAmplitudeInteger >> 1) << 12;
+            } else {
+                u8 isFullHeight = (randomValue >> 1) & 1;
+                if (isFullHeight != 0) {
+                    mHeightAmplitude = mInitialHeightAmplitudeInteger << 12;
+                } else {
+                    mHeightAmplitude = (u8) (mInitialHeightAmplitudeInteger >> 1) << 12;
+                }
+                u8 amplitudeBits = (randomValue >> 8) & 3;
+                if (amplitudeBits == 0 || amplitudeBits == 2) {
+                    nextAmplitude = mInitialAngleAmplitude;
+                } else {
+                    nextAmplitude = mDoubledAngleAmplitude;
+                }
+            }
+            mAngleAmplitude = nextAmplitude;
+        }
+        mWaveAngle = nextWaveAngle;
+        RefreshFromWaveAngle();
+    }
+    return TRUE;
+}
+
+s32 TravelingRockingMushroom::TryInitOnCreate() {
+    if (RockingMushroom::TryInitOnCreate() != 0) {
+        u32 creationValue = mCreationParam;
+        mSpeedMultiplier = ((creationValue >> 24) & 0xf) + 1;
+        mFollowsTiles = (creationValue >> 28) & 1;
+        mDefeated = (creationValue >> 31) & 1;
+        mFacing = FACING_RIGHT;
+        s32 speed = MUL_FIXED12_ROUNDED((u32) (mSpeedMultiplier << 12), 0x400);
+        mTargetSpeedByFacing[0] = speed;
+        mTargetSpeedByFacing[1] = -speed;
+        if (mFollowsTiles != 0) {
+            mTileFollower.InitAtPosWithSpeed(&PlaneVector(mPos.x, mPos.y), speed, 0);
+            mTileFollower.StartOnLeftTileOrFall();
+        } else {
+            mTargetVelocity.x = mTargetSpeedByFacing[mFacing];
+            mTargetVelocity.y = 0;
+            mTargetVelocity.z = 0;
+        }
+        mMainTileContact.SetBoundsFromObject(this, NULL, NULL, &gTravelingBounds, NULL);
+        SetCurrentFunc(&gTravelingRockingMushroomHandler);
+        mPendingReactions = 1;
+        return TRUE;
+    }
+    return FALSE;
+}
+
+BOOL TravelingRockingMushroom::AdvanceNormalState() {
+    AdvanceCurrentFuncOrDefault();
+    AngleLine *lines = mLines;
+    lines[0].RefreshPointsFromOwner();
+    lines[1].RefreshPointsFromOwner();
+    lines[2].RefreshPointsFromOwner();
+    RequestEndIfOutOfBounds(0);
+    return TRUE;
+}
+
+TravelingRockingMushroomFn gTravelingRockingMushroomHandler = &TravelingRockingMushroom::AdvanceUntilRiddenThenTravel;
+TravelingRockingMushroomFn gTravelFuncEntry = &TravelingRockingMushroom::AdvanceTravel;
+const TileBoundsRecord gTravelingBounds = {0, 0x10000, 0x10000};
+ProcessKindRecord gTravelingRockingMushroomRecord = {{CreateTravelingRockingMushroom, 0xc3, 0xf1},
+                                                     LoadRockingMushroomFiles};

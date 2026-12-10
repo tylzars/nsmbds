@@ -5,19 +5,19 @@
     .bss        start:0x0218f2a0 end:0x0218f2a0 kind:bss align:32
 
 // provisional: file name and boundaries
-src/ov116/code_0218c7c0_ov116.cpp:
+src/ov116/surface_drawer.cpp:
     complete
     .text       start:0x0218c7c0 end:0x0218cb8c
 
 // provisional: file name and boundaries
-src/ov116/code_0218cb8c_ov116.cpp:
+src/ov116/sinking_surface.cpp:
     complete
     .text       start:0x0218cb8c end:0x0218d758
     .rodata     start:0x0218ef14 end:0x0218ef8c
     .data       start:0x0218efc0 end:0x0218f0e0
 
 // provisional: file name and boundaries
-src/ov116/code_0218d758_ov116.cpp:
+src/ov116/mominoki.cpp:
     complete
     .text       start:0x0218d758 end:0x0218ef14
     .rodata     start:0x0218ef8c end:0x0218efb4

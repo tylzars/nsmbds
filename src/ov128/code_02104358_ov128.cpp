@@ -1,4 +1,4 @@
-#include "main/code_0200bed4.h"
+#include "main/sub_oam.h"
 #include "ov128/code_02104358_ov128.h"
 
 OamSourceEntry gRockerEntries[1] = {{0xc1e88000, 0xffff111c}};

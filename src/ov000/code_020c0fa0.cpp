@@ -12,11 +12,11 @@
 #include "main/code_02006b64.h"
 #include "main/code_020119e8.h"
 #include "main/unk_types.h"
-#include "ov000/code_020ba98c.h"
+#include "ov000/tile_map_view_display_layers.h"
 #include "ov000/code_020bd0cc.h"
 #include "registers.h"
 #include "code_0205582c.h"
-#include "main/code_0200a3d0.h"
+#include "main/input_repeat.h"
 
 s8 gSelectionStateTimer;
 u8 gSelectionScreenState;

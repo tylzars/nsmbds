@@ -1,4 +1,4 @@
-#include "main/code_0200bed4.h"
+#include "main/sub_oam.h"
 #include "ov128/code_0210418c_ov128.h"
 
 OamSourceEntry gDecorBySide1Entries[10] = {

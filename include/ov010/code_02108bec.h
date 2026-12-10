@@ -2,8 +2,8 @@
 
 #include "ov010/code_020f9900.h"
 #include "ov000/unk_types.h"
-#include "ov011/code_0212b160.h"
-#include "main/code_0200a234.h"
+#include "ov011/slot_player_state.h"
+#include "main/file_slot.h"
 #include "main/code_02013c00.h"
 #include "main/code_020030d8.h"
 #include "main/code_02019c88.h"

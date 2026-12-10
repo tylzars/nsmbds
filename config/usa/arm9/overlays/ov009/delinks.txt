@@ -6,7 +6,7 @@
     .bss        start:0x020dbb80 end:0x020dc1e0 kind:bss align:32
 
 // provisional: file name and boundaries
-src/ov009/code_020cc2e0_ov009.cpp:
+src/ov009/title_menu.cpp:
     complete
     .text       start:0x020cc2e0 end:0x020d38d4
     .rodata     start:0x020d9620 end:0x020d96cc
@@ -16,7 +16,7 @@ src/ov009/code_020cc2e0_ov009.cpp:
     .bss        start:0x020dbb80 end:0x020dbf3c
 
 // provisional: file name and boundaries
-src/ov009/code_020d38d4_ov009.cpp:
+src/ov009/orthographic_camera.cpp:
     complete
     .text       start:0x020d38d4 end:0x020d3eac
     .data       start:0x020daadc end:0x020dab84
@@ -27,14 +27,14 @@ src/ov009/code_020d3eac_ov009.cpp:
     .text       start:0x020d3eac end:0x020d4688
 
 // provisional: file name and boundaries
-src/ov009/code_020d4688_ov009.cpp:
+src/ov009/title_character_model.cpp:
     complete
     .text       start:0x020d4688 end:0x020d49dc
     .rodata     start:0x020d96cc end:0x020d98c8
     .data       start:0x020dab84 end:0x020dab94
 
 // provisional: file name and boundaries
-src/ov009/code_020d49dc.cpp:
+src/ov009/title_flasher.cpp:
     complete
     .text       start:0x020d49dc end:0x020d52d0
     .init       start:0x020d9db8 end:0x020d9e28
@@ -44,7 +44,7 @@ src/ov009/code_020d49dc.cpp:
     .bss        start:0x020dbf3c end:0x020dbf5c
 
 // provisional: file name and boundaries
-src/ov009/code_020d52d0.cpp:
+src/ov009/title_koopajr.cpp:
     complete
     .text       start:0x020d52d0 end:0x020d598c
     .init       start:0x020d9e28 end:0x020d9f00
@@ -54,7 +54,7 @@ src/ov009/code_020d52d0.cpp:
     .bss        start:0x020dbf5c end:0x020dbf9c
 
 // provisional: file name and boundaries
-src/ov009/code_020d598c.cpp:
+src/ov009/shell_green_b.cpp:
     complete
     .text       start:0x020d598c end:0x020d5d8c
     .init       start:0x020d9f00 end:0x020d9f70
@@ -63,7 +63,7 @@ src/ov009/code_020d598c.cpp:
     .bss        start:0x020dbf9c end:0x020dbfbc
 
 // provisional: file name and boundaries
-src/ov009/code_020d5d8c.cpp:
+src/ov009/title_character.cpp:
     complete
     .text       start:0x020d5d8c end:0x020d76e0
     .init       start:0x020d9f70 end:0x020da3b8
@@ -73,7 +73,7 @@ src/ov009/code_020d5d8c.cpp:
     .bss        start:0x020dbfbc end:0x020dc11c
 
 // provisional: file name and boundaries
-src/ov009/code_020d76e0.cpp:
+src/ov009/peach.cpp:
     complete
     .text       start:0x020d76e0 end:0x020d7d24
     .init       start:0x020da3b8 end:0x020da4a8
@@ -82,7 +82,7 @@ src/ov009/code_020d76e0.cpp:
     .bss        start:0x020dc11c end:0x020dc164
 
 // provisional: file name and boundaries
-src/ov009/code_020d7d24.cpp:
+src/ov009/kinoji_entry.cpp:
     complete
     .text       start:0x020d7d24 end:0x020d8918
     .init       start:0x020da4a8 end:0x020da518
@@ -92,7 +92,7 @@ src/ov009/code_020d7d24.cpp:
     .bss        start:0x020dc164 end:0x020dc188
 
 // provisional: file name and boundaries
-src/ov009/code_020d8918.cpp:
+src/ov009/s_logo.cpp:
     complete
     .text       start:0x020d8918 end:0x020d8c50
     .init       start:0x020da518 end:0x020da570
@@ -101,7 +101,7 @@ src/ov009/code_020d8918.cpp:
     .bss        start:0x020dc188 end:0x020dc1a0
 
 // provisional: file name and boundaries
-src/ov009/code_020d8c50.cpp:
+src/ov009/s_hana.cpp:
     complete
     .text       start:0x020d8c50 end:0x020d8fe8
     .rodata     start:0x020d9928 end:0x020d9930

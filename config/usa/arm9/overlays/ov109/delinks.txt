@@ -5,7 +5,7 @@
     .bss        start:0x0218c7a0 end:0x0218c7c0 kind:bss align:32
 
 // provisional: file name and boundaries
-src/ov109/code_021899e0_ov109.cpp:
+src/ov109/path_tile_chain.cpp:
     complete
     .text       start:0x021899e0 end:0x0218c2e4
     .rodata     start:0x0218c584 end:0x0218c5b4

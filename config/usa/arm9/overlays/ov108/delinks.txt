@@ -6,7 +6,7 @@
     .bss        start:0x0218b020 end:0x0218b060 kind:bss align:32
 
 // provisional: file name and boundaries
-src/ov108/code_021899e0_ov108.cpp:
+src/ov108/crasher.cpp:
     complete
     .text       start:0x021899e0 end:0x0218ada4
     .init       start:0x0218add0 end:0x0218aea0

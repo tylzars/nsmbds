@@ -2,10 +2,10 @@
 
 #include "ov010/unk_types.h"
 #include "ov000/code_020abcfc.h"
-#include "main/code_0200a234.h"
+#include "main/file_slot.h"
 #include "main/code_02018b1c.h"
 #include "main/code_020018ec.h"
-#include "ov000/code_020986e0.h"
+#include "ov000/reactive_object.h"
 #include "types.h"
 #include "autoload_2/code_0204c568.h"
 

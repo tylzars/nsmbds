@@ -120,8 +120,8 @@ gKoopaJrDefaultVisibilityFrames kind:data(any) addr:0x02140f38
 gKoopaJrJumpVelocityY kind:data(any) addr:0x02140f48
 gKoopaJrGuardEndFrameSpeeds kind:data(any) addr:0x02140f58
 gKoopaJrColliderParams kind:data(any) addr:0x02140f68
-__sinit_code_0213bf00_ov028.cpp kind:function(arm,size=0x358) addr:0x02140f84 local
-.p__sinit_code_0213bf00_ov028.cpp kind:data(word) addr:0x021412dc local
+__sinit_koopa_jr.cpp kind:function(arm,size=0x358) addr:0x02140f84 local
+.p__sinit_koopa_jr.cpp kind:data(word) addr:0x021412dc local
 @5510 kind:data(any) addr:0x02141300 local
 @5516 kind:data(any) addr:0x02141308 local
 @5522 kind:data(any) addr:0x02141310 local

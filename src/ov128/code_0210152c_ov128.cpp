@@ -1,4 +1,4 @@
-#include "main/code_0200bed4.h"
+#include "main/sub_oam.h"
 #include "ov128/code_0210152c_ov128.h"
 
 OamSourceEntry gRibbonImage1Entries[1] = {{0x1f840fc, 0xffff107a}};

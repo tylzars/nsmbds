@@ -225,12 +225,12 @@ gPaipoTopBounds kind:data(any) addr:0x02151ad4
 gPaipoSideBounds kind:data(any) addr:0x02151ae0
 gCeilingSlideTopBounds kind:data(any) addr:0x02151aec
 gColliderParams kind:data(any) addr:0x02151afc
-__sinit_code_02146c60_ov042.cpp kind:function(arm,size=0x68) addr:0x02151b18 local
-__sinit_code_02147514_ov042.cpp kind:function(arm,size=0x50) addr:0x02151b80 local
-__sinit_code_0214929c_ov042.cpp kind:function(arm,size=0x24) addr:0x02151bd0 local
-.p__sinit_code_02146c60_ov042.cpp kind:data(word) addr:0x02151bf4 local
-.p__sinit_code_02147514_ov042.cpp kind:data(word) addr:0x02151bf8 local
-.p__sinit_code_0214929c_ov042.cpp kind:data(word) addr:0x02151bfc local
+__sinit_killer_creator.cpp kind:function(arm,size=0x68) addr:0x02151b18 local
+__sinit_killer_cannon.cpp kind:function(arm,size=0x50) addr:0x02151b80 local
+__sinit_killer.cpp kind:function(arm,size=0x24) addr:0x02151bd0 local
+.p__sinit_killer_creator.cpp kind:data(word) addr:0x02151bf4 local
+.p__sinit_killer_cannon.cpp kind:data(word) addr:0x02151bf8 local
+.p__sinit_killer.cpp kind:data(word) addr:0x02151bfc local
 @3347 kind:data(any) addr:0x02151c20 local
 @3341 kind:data(any) addr:0x02151c28 local
 @3353 kind:data(any) addr:0x02151c30 local

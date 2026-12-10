@@ -10,7 +10,7 @@
 #include "main/code_02012638.h"
 #include "main/code_02013c00.h"
 #include "ov008/code_020ddd50.h"
-#include "ov008/code_020df110.h"
+#include "ov008/line_glyphs.h"
 #include "code_0205a340.h"
 #include "code_02044cc8.h"
 

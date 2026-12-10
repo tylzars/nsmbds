@@ -3,8 +3,8 @@
 #include "ov000/code_020a5b28.h"
 #include "ov000/code_020a9c8c.h"
 #include "ov000/code_020adc74.h"
-#include "ov000/code_020986e0.h"
-#include "itcm/code_01ffef50.h"
+#include "ov000/reactive_object.h"
+#include "itcm/tile_contact_top.h"
 #include "ov000/code_020a94c8.h"
 #include "ov000/code_020b2408.h"
 

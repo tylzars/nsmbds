@@ -1,0 +1,191 @@
+#include "ov099/puyo_lift.h"
+#include "ov011/slot_player_state.h"
+#include "main/code_02005230.h"
+#include "main/code_02006b64.h"
+#include "main/code_02009560.h"
+#include "main/sub_oam.h"
+#include "code_01ff9010.h"
+#include "autoload_2/code_02043380.h"
+#include "code_02061d7c.h"
+#include "registers.h"
+#include "ov099/unk_types.h"
+#include "ov010/code_02108bec.h"
+#include "autoload_2/code_0204c568.h"
+#include "autoload_3/data_02085b10.h"
+#include "code_02044cc8.h"
+#include "code_01ffc968.h"
+
+static inline void func_ov099_vtx_inline(s32 xCoord, s16 yCoord, s16 zCoord) {
+    reg_G3_VTX_16 = (u16) xCoord | (u16) yCoord << 16;
+    reg_G3_VTX_16 = zCoord;
+}
+
+static inline void func_ov099_tex_inline(s32 sCoord, s32 tCoord) {
+    reg_G3_TEXCOORD = (u16) sCoord | (u16) tCoord << 16;
+}
+
+Process *CreatePuyoLift() {
+    return new PuyoLift();
+}
+
+s32 PuyoLift::TryInitOnCreate() {
+    if (TryCreateFittedHeap(0x40, gProcessHeap) == 0) {
+        return 0;
+    }
+    if (mTextureHolder.TryReadImageParam(&mTexImageParam, 0) == 0) {
+        return 0;
+    }
+    mTexImageParam = mTexImageParam | 0x30000;
+    if (mTextureHolder.TryReadPaletteBase(&mTexPlttBase, 0) == 0) {
+        return 0;
+    }
+    PuyoLiftCreationView creationValue;
+    creationValue.mWord = mCreationParam;
+    SetState(creationValue.mFields.mStateBits);
+    mScale.x = 0x1000;
+    mScale.y = 0x1000;
+    mScale.z = 0x1000;
+    mBounds.InitWithBounds(this, -0x30000, 0x40000, 0x30000, 0, NULL, NULL, NULL, 0, 0, &mScale);
+    mBounds.AddToList();
+    mHoldTimer = 4;
+    mPendingReactions = 1;
+    return 1;
+}
+
+BOOL PuyoLift::TryCreateModelsOrLocateTexture() {
+    return mTextureHolder.LocateTexture(FindSlotFileData(FILE_ENEMY_PUYO_LIFT_NSBTX)) != 0;
+}
+
+s32 PuyoLift::Release() {
+    mBounds.RemoveFromList();
+    return 1;
+}
+
+void PuyoLift::NotifyEndRequested() {}
+
+s32 PuyoLift::DrawObject() {
+    NNS_G3dGeFlushBuffer();
+    reg_G3_MTX_PUSH = 0;
+    G3_LoadMtx43(&gViewMatrix);
+    s32 i;
+    s32 posX = mPos.x;
+    s32 posZ = mPos.z;
+    s32 posY = mPos.y;
+    reg_G3_MTX_TRANS = posX - 0x30000;
+    reg_G3_MTX_TRANS = posY;
+    reg_G3_MTX_TRANS = posZ;
+    reg_G3_MTX_SCALE = 0x100000;
+    reg_G3_MTX_SCALE = 0x100000;
+    reg_G3_MTX_SCALE = 0x100000;
+    reg_G3_DIF_AMB = 0xc318;
+    reg_G3_SPE_EMI = 0;
+    reg_G3_TEXIMAGE_PARAM = mTexImageParam;
+    reg_G3_TEXPLTT_BASE = mTexPlttBase;
+    reg_G3_POLYGON_ATTR = 0x1f00c0;
+    reg_G3_BEGIN_VTXS = 3;
+    s64 edgeOffsetScale = MUL_FIXED12_ROUNDED(0x1000 - mScale.y, 0x20000);
+    s32 tablePos;
+    s32 tCoordPos;
+    for (i = 0, tablePos = 0, tCoordPos = 0; i < 9; i++) {
+        func_ov099_tex_inline(0, tCoordPos << 8 >> 16);
+        s32 tableValue = data_02080304[(u16) tablePos >> 4 << 1];
+        s32 edgeOffset = MUL_FIXED12_ROUNDED(edgeOffsetScale, tableValue);
+        func_ov099_vtx_inline(-edgeOffset << 8 >> 16, mSegmentHeight * i, 0);
+        func_ov099_tex_inline(0x600, tCoordPos << 8 >> 16);
+        func_ov099_vtx_inline(edgeOffset + 0x60000 << 8 >> 16, mSegmentHeight * i, 0);
+        tablePos += 0x1000;
+        tCoordPos = (s32) (tCoordPos - 0x8000);
+    }
+    reg_G3_END_VTXS = 0;
+    reg_G3_MTX_POP = 1;
+    return 1;
+}
+
+BOOL PuyoLift::AdvanceNormalState() {
+    if (RequestEndIfOutOfBounds(0) == 0) {
+        AdvanceState();
+        mBounds.InitWithBounds(this, -0x30000, 0x40000, 0x30000, 0, NULL, NULL, NULL, 0, 0, &mScale);
+        mSegmentHeight = MUL_FIXED12_ROUNDED(mScale.y, 0x40000) >> 8;
+        mSegmentHeight = FX_Div(mSegmentHeight, 0x8000);
+    }
+    return TRUE;
+}
+
+void PuyoLift::AdvanceSquashWhileContactState() {
+    s32 target;
+    s32 fraction;
+    if (mBounds.mAttachedContacts[0] != NULL) {
+        target = 0x800;
+        fraction = 0x100;
+    } else {
+        target = 0x1000;
+        fraction = 0x400;
+    }
+    if (mHoldTimer != 0) {
+        mHoldTimer = mHoldTimer - 1;
+        return;
+    }
+    if (ApproachTargetValueByFraction(&mScale.y, target, fraction, 0x800, 0x10) == 0) {
+        mHoldTimer = 4;
+    }
+}
+
+void PuyoLift::AdvanceLaunchPulseState() {
+    s32 target;
+    s32 fraction;
+    if (mFacing != FACING_RIGHT) {
+        target = 0x1400;
+        fraction = 0x400;
+        if (mScale.y >= 0x1000) {
+            TileContact *contact = mBounds.mAttachedContacts[0];
+            while (contact != NULL) {
+                ReactiveObject *owner = contact->mOwner;
+                u8 group = owner->mGroup;
+                BOOL isGroupOne = group == 1;
+                if (isGroupOne != 0) {
+                    ((SlotPlayer *) owner)->func_ov011_0212be28(0x4000, 0x18, 1, 1, 0);
+                } else {
+                    BOOL isGroupTwo = group == 2;
+                    if (isGroupTwo != 0) {
+                        owner->mVelocity.y = 0x4000;
+                    }
+                }
+                contact = contact->mNextAttached[0];
+            }
+        }
+    } else {
+        target = 0x800;
+        fraction = 0x100;
+    }
+    if (mHoldTimer != 0) {
+        mHoldTimer = mHoldTimer - 1;
+        return;
+    }
+    if (ApproachTargetValueByFraction(&mScale.y, target, fraction, 0x800, 0x10) != 0) {
+        return;
+    }
+    if (mFacing != FACING_RIGHT) {
+        mHoldTimer = 10;
+    } else {
+        mHoldTimer = 30;
+    }
+    mFacing = mFacing ^ 1;
+}
+
+void PuyoLift::SetState(s32 stateNumber) {
+    static PuyoLiftStateFn stateFuncs[2] = {&PuyoLift::AdvanceLaunchPulseState,
+                                            &PuyoLift::AdvanceSquashWhileContactState};
+    mStateNumber = stateNumber;
+    mStateFunc = stateFuncs[stateNumber];
+}
+
+void PuyoLift::AdvanceState() {
+    (this->*mStateFunc)();
+}
+
+BOOL LoadPuyoLiftFiles() {
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_PUYO_LIFT_NSBTX, 0);
+    return TRUE;
+}
+
+ProcessKindRecord gPuyoLiftRecord = {{CreatePuyoLift, 0xe9, 0xc4}, LoadPuyoLiftFiles};

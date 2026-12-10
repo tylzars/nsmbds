@@ -2,8 +2,8 @@
 
 #include "types.h"
 #include "ov000/code_020abcfc.h"
-#include "ov000/code_020986e0.h"
-#include "main/code_0200a234.h"
+#include "ov000/reactive_object.h"
+#include "main/file_slot.h"
 
 #define TILE_CLEAR_SWITCH_STEP_CLEAR_LEFTWARD_ROW 0
 #define TILE_CLEAR_SWITCH_STEP_ZOOM_AT_DEFEAT_PROGRESS 1

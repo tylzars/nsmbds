@@ -2,7 +2,7 @@
 
 #include "types.h"
 #include "main/code_020030d8.h"
-#include "main/code_0200a234.h"
+#include "main/file_slot.h"
 
 s32 ComputeSquareRoot(u64 value);
 PlaneVector ComputePairDifference(PlaneVector *vector, s32 *subtrahend);

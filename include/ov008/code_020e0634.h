@@ -1,8 +1,8 @@
 #pragma once
 
 #include "types.h"
-#include "main/code_020076ac.h"
-#include "main/code_0200a234.h"
+#include "main/screen_transition.h"
+#include "main/file_slot.h"
 #include "main/code_02018b1c.h"
 #include "main/code_02018fb8.h"
 

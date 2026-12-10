@@ -6,7 +6,7 @@
     .bss        start:0x02137580 end:0x021375c0 kind:bss align:32
 
 // provisional: file name and boundaries
-src/ov019/code_0212f900_ov019.cpp:
+src/ov019/chorotank.cpp:
     complete
     .text       start:0x0212f900 end:0x0213703c
     .init       start:0x021371e4 end:0x021372bc

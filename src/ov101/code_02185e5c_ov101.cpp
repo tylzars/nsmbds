@@ -1,6 +1,6 @@
 #include "ov101/code_02185e5c_ov101.h"
 #include "main/code_020119e8.h"
-#include "ov000/code_020986e0.h"
+#include "ov000/reactive_object.h"
 #include "ov000/code_020a25ac.h"
 #include "ov000/code_020a3e04.h"
 #include "main/code_02003bf8.h"
@@ -15,7 +15,7 @@
 #include "autoload_3/data_0208b0f4.h"
 #include "autoload_2/code_0204c568.h"
 #include "code_02044cc8.h"
-#include "ov000/code_020a12dc.h"
+#include "ov000/course_scene.h"
 
 inline Vector::Vector() {}
 

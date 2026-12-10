@@ -2,7 +2,7 @@
 
 #include "types.h"
 #include "ov042/code_02147af0_ov042.h"
-#include "ov000/code_020986e0.h"
+#include "ov000/reactive_object.h"
 
 extern KillerCannonFn gDefeatedFlightFuncEntry;
 extern KillerCannonFn gAdvanceCreateOrBreakApartFunc;

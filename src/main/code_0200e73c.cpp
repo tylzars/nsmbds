@@ -3,7 +3,7 @@
 #include "registers.h"
 #include "main/code_02010094.h"
 #include "autoload_3/data_02088a48.h"
-#include "autoload_2/code_02043fe0.h"
+#include "autoload_2/vector.h"
 #include "main/code_02010c18.h"
 #include "main/code_02025f18.h"
 #include "code_02063894.h"

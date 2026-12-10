@@ -6,7 +6,7 @@
     .bss        start:0x02178580 end:0x021785e0 kind:bss align:32
 
 // provisional: file name and boundaries
-src/ov069/code_021759a0_ov069.cpp:
+src/ov069/gorem.cpp:
     complete
     .text       start:0x021759a0 end:0x021781d4
     .init       start:0x0217824c end:0x021783bc

@@ -6,7 +6,7 @@
     .bss        start:0x0217b5e0 end:0x0217b600 kind:bss align:32
 
 // provisional: file name and boundaries
-src/ov078/code_021799c0_ov078.cpp:
+src/ov078/hojiro.cpp:
     complete
     .text       start:0x021799c0 end:0x0217aa48
     .init       start:0x0217b2f0 end:0x0217b340
@@ -16,7 +16,7 @@ src/ov078/code_021799c0_ov078.cpp:
     .bss        start:0x0217b5e0 end:0x0217b5f0
 
 // provisional: file name and boundaries
-src/ov078/code_0217aa48_ov078.cpp:
+src/ov078/hojiro_creator.cpp:
     complete
     .text       start:0x0217aa48 end:0x0217b1f8
     .init       start:0x0217b340 end:0x0217b364

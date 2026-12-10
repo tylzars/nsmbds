@@ -52,8 +52,8 @@ gDropKindByIndex kind:data(any) addr:0x021781f4
 data_ov069_02178208 kind:data(any) addr:0x02178208
 data_ov069_0217821c kind:data(any) addr:0x0217821c
 gGoremColliderParams kind:data(any) addr:0x02178230
-__sinit_code_021759a0_ov069.cpp kind:function(arm,size=0x170) addr:0x0217824c local
-.p__sinit_code_021759a0_ov069.cpp kind:data(word) addr:0x021783bc local
+__sinit_gorem.cpp kind:function(arm,size=0x170) addr:0x0217824c local
+.p__sinit_gorem.cpp kind:data(word) addr:0x021783bc local
 @4386 kind:data(any) addr:0x021783e0 local
 @4422 kind:data(any) addr:0x021783e8 local
 @4416 kind:data(any) addr:0x021783f0 local

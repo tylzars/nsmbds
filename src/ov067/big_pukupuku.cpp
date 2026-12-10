@@ -1,0 +1,372 @@
+#include "ov067/big_pukupuku.h"
+#include "main/code_020119e8.h"
+#include "ov000/code_020a3e04.h"
+#include "ov000/reactive_object.h"
+#include "main/code_02009560.h"
+#include "main/code_02013c00.h"
+#include "main/code_020204d0.h"
+#include "code_01ffef50.h"
+#include "code_0204430c.h"
+#include "code_0205a340.h"
+#include "autoload_2/code_0204c568.h"
+#include "autoload_2/code_0204d23c.h"
+#include "itcm/irq_wake.h"
+#include "ov067/unk_types.h"
+#include "ov010/code_02108bec.h"
+#include "main/code_02025a44.h"
+#include "autoload_2/code_02045760.h"
+#include "code_0205a050.h"
+#include "code_02044cc8.h"
+#include "ov000/code_020acd84.h"
+
+inline Vector::Vector() {}
+
+BigPukupukuFn gVelocityYFromTablesFuncEntry = &BigPukupuku::AdvanceVelocityYFromTablesAndMove;
+
+BigPukupukuFn gBigPukupukuHandler = &BigPukupuku::func_ov067_02175cfc;
+
+u16 gBigPukupukuTexPlttBase;
+const u16 data_ov067_02176698[2] = {0, 0x20};
+const s16 gBigPukupukuAngleYByFacing[2] = {0x4000, -0x4000};
+const s32 data_ov067_021766c0[2] = {0x400, -0x400};
+const s32 data_ov067_021766b8[2] = {-0x20, 0x20};
+const s32 gBigPukupukuHorizontalVelocities[2] = {0x800, -0x800};
+const s32 gBobVelocityLimitsKindZero[2] = {-0x400, 0x400};
+const s32 data_ov067_021766a0[2] = {0x68000, -0x68000};
+const s32 gBobVelocityStepsKindZero[2] = {-0x100, 0x100};
+const s32 gBobVelocityLimitsKindNonzero[2] = {-0x100, 0x100};
+const ColliderParams gBigPukupukuColliderParams = {0, 0,    0x16000, 0x16000, 5,
+                                                   0, 0x93, 0x406,   0,       ResolveEnemyOrPlayerContact};
+
+ProcessKindRecord gBigPukupukuRecord = {{CreateBigPukupuku, 0x1d, 0x29}, LoadBigPukupukuFilesAndTexPlttBase};
+
+Process *CreateBigPukupuku(void) {
+    return new BigPukupuku;
+}
+
+BOOL LoadBigPukupukuFilesAndTexPlttBase(void) {
+    NNSG3dResMdlSet *modelSet;
+    NNSG3dResMdl *model;
+    NNSG3dResMat *materialSet;
+    NNSG3dResMatData *materialData;
+
+    LoadedFile *modelFile = AcquireHeapFileInActiveSlots(FILE_ENEMY_BIG_PUKUPUKU_NSBMD, 0);
+    if (modelFile != NULL) {
+        modelSet = NNS_G3dGetMdlSet((NNSG3dResFileHeader *) modelFile);
+        NNSG3dResDictEntryHeader *modelDictEntry =
+            PTR_AT(NNSG3dResDictEntryHeader, &modelSet->mDict, modelSet->mDict.mOfsEntry);
+        model = PTR_AT(NNSG3dResMdl, modelSet, modelDictEntry->mUnk_04);
+        materialSet = PTR_AT(NNSG3dResMat, model, model->mOfsMat);
+        NNSG3dResDictEntryHeader *materialDictEntry =
+            PTR_AT(NNSG3dResDictEntryHeader, &materialSet->mDict, materialSet->mDict.mOfsEntry);
+        materialData = PTR_AT(NNSG3dResMatData, materialSet, materialDictEntry->mUnk_04);
+        gBigPukupukuTexPlttBase = materialData->mTexPlttBase;
+    }
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_BIG_PUKUPUKU_NSBCA, 0);
+    return TRUE;
+}
+
+BOOL BigPukupuku::SetCurrentFunc(BigPukupukuFn *newFuncEntry) {
+    if (mCurrentFuncEntry != newFuncEntry) {
+        if (mCurrentFuncEntry != NULL) {
+            mCurrentFuncStep = -1;
+            (this->*(*mCurrentFuncEntry))();
+        }
+        mCurrentFuncEntry = newFuncEntry;
+        mCurrentFuncStep = 0;
+        (this->*(*mCurrentFuncEntry))();
+    }
+    return TRUE;
+}
+
+void BigPukupuku::AdvanceCurrentFuncOrDefault() {
+    if (mCurrentFuncEntry == NULL) {
+        SetCurrentFunc(&gVelocityYFromTablesFuncEntry);
+    }
+    (this->*(*mCurrentFuncEntry))();
+}
+
+BOOL BigPukupuku::ClampHeightToLimit() {
+    s32 v1 = gSurfaceHeights[gCurrentSlot];
+    v1 = v1 - 0x30000;
+    if (mPos.y >= v1) {
+        mPos.y = v1;
+        return TRUE;
+    }
+    return FALSE;
+}
+
+void BigPukupuku::ResolveContactWithPlayer(Collider *a, ReactiveObject *reactiveObject) {
+    SlotPlayer *p = (SlotPlayer *) reactiveObject;
+    BOOL anyInvulnerableTimer = p->mInvulnerableTimer != 0 || p->mSecondInvulnerableTimer != 0;
+    if (anyInvulnerableTimer != 0) {
+        return;
+    }
+    if (GetBlueShellSlideKind(reactiveObject) == 1) {
+        return;
+    }
+    reactiveObject->func_v25(this, 0, 0x4000, 0);
+}
+
+s32 BigPukupuku::ReactToHazard() {
+    mCollider.RemoveFromColliderList();
+    mTargetVelocity.y = -0x1000;
+    StartDefeatedFlight(gBigPukupukuHorizontalVelocities[mHazardSide], 0x1800, -0x100, 0);
+    return StartSoundId(SE_EMY_KAME_KERU, &mPos);
+}
+
+void BigPukupuku::ReactToPlayerAttack() {
+    ReactiveObject::ReactToPlayerAttack();
+    mTargetVelocity.y = -0x1000;
+    mVelocity.y = 0x1800;
+    mVerticalAcceleration = -0x100;
+}
+
+void BigPukupuku::ReactToEnemyContact() {
+    mCollider.RemoveFromColliderList();
+    mTargetVelocity.y = -0x1000;
+    StartDefeatedFlight(gBigPukupukuHorizontalVelocities[mFacing], 0x1800, -0x100, 0);
+}
+
+void BigPukupuku::ReactToProjectile() {
+    mCollider.RemoveFromColliderList();
+    CreateCoinAtCenter();
+    AddScoreAtOffsetUnlessTwoSlots(1, 0, 0x18000, mOwnerSlot);
+    StartSoundId(SE_EMY_KAME_KERU, &mPos);
+    mTargetVelocity.y = -0x1000;
+    StartDefeatedFlight(gBigPukupukuHorizontalVelocities[mFacing], 0x1800, -0x100, 0);
+}
+
+BOOL BigPukupuku::AdvanceVelocityYFromTablesAndMove() {
+    s8 step = mCurrentFuncStep;
+    if (step == 0) {
+        mCurrentFuncStep = step + 1;
+    } else if (step != -1) {
+        if ((gCourseFrames & 7) == 0) {
+            u8 tableIndex = mBobTableIndex & 1;
+            if (mBobKind != 0) {
+                mVelocity.y = mVelocity.y + data_ov067_021766b8[tableIndex];
+                if (mVelocity.y == gBobVelocityLimitsKindNonzero[tableIndex]) {
+                    mBobTableIndex++;
+                }
+            } else {
+                mVelocity.y = mVelocity.y + gBobVelocityStepsKindZero[tableIndex];
+                if (mVelocity.y == gBobVelocityLimitsKindZero[tableIndex]) {
+                    mBobTableIndex++;
+                }
+            }
+        }
+        if (mUnk_4ce == 0) {
+            Vector velocityDirection(mVelocity);
+            velocityDirection.z = 0;
+            velocityDirection = NormalizeUnlessZero(velocityDirection);
+            s16 targetAngle;
+            if (mFacing != FACING_RIGHT) {
+                targetAngle = ComputeAngleFromComponents(velocityDirection.x, -velocityDirection.y) + 0x4000;
+            } else {
+                targetAngle = ComputeAngleFromComponents(velocityDirection.x, velocityDirection.y) - 0x4000;
+            }
+            ApproachTargetAngle(&mRotation.mAngleX, targetAngle, 0x40);
+        }
+        AdvancePosByVelocity();
+        mModel.mFrameIndexCounter.AdvanceFrame();
+    }
+    return TRUE;
+}
+
+BOOL BigPukupuku::func_ov067_02175cfc() {
+    s8 step = mCurrentFuncStep;
+    if (step == 0) {
+        mCurrentFuncStep = step + 1;
+        mTimer = 0;
+    } else if (step != -1) {
+        SlotPlayer *nearestSlotObject = FindNearestSlotObject(NULL, NULL);
+        u8 v3 = mUnk_4ce;
+        if (v3 == 0 || v3 == 2) {
+            if (mTimer != 0) {
+                mTimer--;
+            }
+            if (mUnk_4ce == 2) {
+                Vector velocityDirection(mVelocity);
+                velocityDirection.z = 0;
+                velocityDirection = NormalizeUnlessZero(velocityDirection);
+                s16 targetAngle;
+                if (mFacing != FACING_RIGHT) {
+                    targetAngle = ComputeAngleFromComponents(velocityDirection.x, -velocityDirection.y) + 0x4000;
+                } else {
+                    targetAngle = ComputeAngleFromComponents(velocityDirection.x, velocityDirection.y) - 0x4000;
+                }
+                if (ApproachTargetAngle(&mRotation.mAngleX, targetAngle, 0x100) != 0) {
+                    mUnk_4ce = 0;
+                }
+            }
+            Vector maxXMinYCorner(0, mPos.y - 0x60000, 0);
+            Vector *nearestPosPtr = &nearestSlotObject->mPos;
+            Vector minXMaxYCorner(0, mPos.y + 0x60000, 0);
+            if (mFacing == FACING_RIGHT) {
+                maxXMinYCorner.x = mPos.x + data_ov067_021766a0[mFacing];
+                minXMaxYCorner.x = mPos.x;
+            } else {
+                minXMaxYCorner.x = mPos.x + data_ov067_021766a0[mFacing];
+                maxXMinYCorner.x = mPos.x;
+            }
+            if (maxXMinYCorner.x >= nearestPosPtr->x && minXMaxYCorner.x <= nearestPosPtr->x &&
+                maxXMinYCorner.y <= nearestPosPtr->y && minXMaxYCorner.y >= nearestPosPtr->y && mTimer == 0) {
+                mUnk_4ce = 1;
+                mModel.StartAnimation(0, 0, 0x2000, 0);
+            }
+            AdvanceVelocityYFromTablesAndMove();
+            ClampHeightToLimit();
+        } else {
+            Vector *nearestPosPtr = &nearestSlotObject->mPos;
+            Vector nearestPosCopy = *nearestPosPtr;
+            s32 deltaX = nearestPosCopy.x - mPos.x;
+            s32 deltaY = nearestPosCopy.y - mPos.y;
+            s16 targetAngle;
+            if (mFacing != FACING_RIGHT) {
+                targetAngle = ComputeAngleFromComponents(deltaX, -deltaY) + 0x4000;
+            } else {
+                targetAngle = ComputeAngleFromComponents(deltaX, deltaY) - 0x4000;
+            }
+            ApproachTargetAngle(&mRotation.mAngleX, targetAngle, 0x100);
+            Vector moveVector = ComputeVectorDifference(nearestPosCopy, mPos);
+            moveVector.z = 0;
+            moveVector = NormalizeUnlessZero(moveVector);
+            moveVector.MultiplyInPlace(0xc00);
+            s32 velocityX = moveVector.x;
+            s32 velocityY = moveVector.y;
+            mVelocity.x = velocityX;
+            mVelocity.y = velocityY;
+            mVelocity.z = 0;
+            AdvancePosByVelocity();
+            PlaneVector absDelta;
+            s32 absDeltaX = nearestPosCopy.x - mPos.x;
+            if (absDeltaX < 0) {
+                absDeltaX = -absDeltaX;
+            }
+            absDelta.mX = absDeltaX;
+            s32 absDeltaY = nearestPosCopy.y - mPos.y;
+            if (absDeltaY < 0) {
+                absDeltaY = -absDeltaY;
+            }
+            absDelta.mY = absDeltaY;
+            if (absDelta.mX < 0x2000 && absDelta.mY < 0x2000) {
+                mTimer = 8;
+                mUnk_4ce = 2;
+            }
+            ClampHeightToLimit();
+            if (mFacing == FACING_RIGHT) {
+                if (mPos.x >= nearestPosCopy.x) {
+                    mUnk_4ce = 2;
+                }
+                if (mPos.x + 0x60000 < nearestPosCopy.x) {
+                    mUnk_4ce = 2;
+                }
+            } else {
+                if (mPos.x < nearestPosCopy.x) {
+                    mUnk_4ce = 2;
+                }
+                if (mPos.x - 0x60000 >= nearestPosCopy.x) {
+                    mUnk_4ce = 2;
+                }
+            }
+            if (mUnk_4ce == 2) {
+                mVelocity.x = gBigPukupukuHorizontalVelocities[mFacing];
+                mVelocity.y = 0;
+                mVelocity.z = 0;
+                mBobTableIndex = 0;
+                mModel.StartAnimation(0, 0, 0x800, 0);
+            }
+            mModel.mFrameIndexCounter.AdvanceFrame();
+        }
+    }
+    return TRUE;
+}
+
+BOOL BigPukupuku::TryCreateModelsOrLocateTexture() {
+    return mModel.TryInitModelAndAnm(FindSlotFileData(FILE_ENEMY_BIG_PUKUPUKU_NSBMD),
+                                     FindSlotFileData(FILE_ENEMY_BIG_PUKUPUKU_NSBCA), 0, 0, 0) != 0;
+}
+
+s32 BigPukupuku::TryInitOnCreate() {
+    u32 creationValue = mCreationParam;
+    mVariant = creationValue & 0xf;
+    mBobKind = (creationValue >> 12) & 0xf;
+    mCenterOffset.x = 0;
+    mCenterOffset.y = 0x6000;
+    mCenterOffset.z = 0;
+    if (mVariant == 0) {
+        if (GetNearestHorizontalSignBit(this, &mPos) == 0) {
+            return FALSE;
+        }
+    }
+    if (TryCreateFittedHeap(0x80, gProcessHeap) == 0) {
+        return FALSE;
+    }
+    mScale.x = 0x4330;
+    mScale.y = 0x4330;
+    mScale.z = 0x4330;
+    mCollider.mShapeKind = 1;
+    mCollider.SetupCollider(this, &gBigPukupukuColliderParams, 0);
+    mCollider.AddToColliderList();
+    mRotationOffset.mX = 0;
+    mRotationOffset.mY = 0;
+    mDrawOffset.mX = 0;
+    mDrawOffset.mY = 0;
+    mAlpha = 0xff;
+    mIsFogEnabled = 0;
+    mUnk_49c = -1;
+    mUnk_4c8 = (-((mPos.y + 0x10000) >> 12)) >> 4;
+    SetIndexBit(mUnk_4c8);
+    mModel.StartAnimation(0, 0, 0x800, 0);
+    mFacing = GetNearestHorizontalSignBit(this, &mPos);
+    mRotation.mAngleY = gBigPukupukuAngleYByFacing[mFacing];
+    if (mBobKind != 0) {
+        mVelocity.x = data_ov067_021766c0[mFacing];
+        mVelocity.y = 0;
+        mVelocity.z = 0;
+    } else {
+        mVelocity.x = gBigPukupukuHorizontalVelocities[mFacing];
+        mVelocity.y = 0;
+        mVelocity.z = 0;
+    }
+    mBobTableIndex = 0;
+    mUnk_4ce = 0;
+    mPaletteIndex = 0;
+    if (mVariant == 0) {
+        SetCurrentFunc(&gVelocityYFromTablesFuncEntry);
+    } else if (mVariant == 1) {
+        mPaletteIndex = 1;
+        mBobKind = 0;
+        mVelocity.x = gBigPukupukuHorizontalVelocities[mFacing];
+        mVelocity.y = 0;
+        mVelocity.z = 0;
+        SetCurrentFunc(&gBigPukupukuHandler);
+    } else {
+        SetCurrentFunc(&gVelocityYFromTablesFuncEntry);
+    }
+    return TRUE;
+}
+
+BOOL BigPukupuku::AdvanceNormalState() {
+    AdvanceCurrentFuncOrDefault();
+    RequestEndIfOutOfBounds(0);
+    if (mReflectTimer != 0) {
+        mReflectTimer--;
+    }
+    return TRUE;
+}
+
+void BigPukupuku::NotifyBeforeDraw() {
+    NNSG3dResMatData *matData = mModel.GetMatData(0);
+    u16 paletteOffset = data_ov067_02176698[mPaletteIndex];
+    matData->mTexPlttBase = paletteOffset + gBigPukupukuTexPlttBase;
+}
+
+void BigPukupuku::NotifyEndRequested() {
+    ClearIndexBit(mUnk_4c8);
+}
+
+s32 BigPukupuku::Release() {
+    return TRUE;
+}

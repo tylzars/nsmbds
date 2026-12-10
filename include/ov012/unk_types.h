@@ -2,7 +2,7 @@
 
 #include "types.h"
 #include "ov010/unk_types.h"
-#include "main/code_0200a234.h"
+#include "main/file_slot.h"
 #include "main/code_020018ec.h"
 #include "main/code_02018fb8.h"
 #include "main/code_020a0edc.h"

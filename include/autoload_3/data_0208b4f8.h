@@ -1,7 +1,7 @@
 #pragma once
 
 #include "types.h"
-#include "main/code_02021108.h"
+#include "main/textured_strip.h"
 
 struct LoadedFile;
 

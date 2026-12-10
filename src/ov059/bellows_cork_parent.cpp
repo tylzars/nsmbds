@@ -1,0 +1,255 @@
+#include "autoload_2/data_02080304.h"
+#include "ov059/code_02172d98.h"
+#include "ov059/unk_types.h"
+#include "autoload_3/data_02085b10.h"
+#include "autoload_2/code_0204c568.h"
+#include "main/smoothed_value.h"
+#include "main/code_0201e64c.h"
+#include "main/code_02022a50.h"
+#include "ov000/code_020a9c8c.h"
+#include "ov000/code_020af0cc.h"
+#include "ov059/obj_bellows.h"
+#include "ov059/obj_cork.h"
+#include "code_02061d7c.h"
+#include "code_02044cc8.h"
+#include "code_01ff9010.h"
+#include "ov010/code_02108bec.h"
+#include "ov059/bellows_cork_parent.h"
+
+inline Vector::Vector() {}
+
+static inline void func_ov059_021732fc_inline(ObjCork *cork) {
+    cork->SetCurrentFunc(&ObjCork::AdvanceMoveSpinAndEmit, 0);
+}
+
+static inline BOOL func_ov059_02173568_inline(ReactiveObject *reactiveObject) {
+    return reactiveObject->mGroup == 1;
+}
+
+ProcessKindRecord gBellowsCorkParentRecord = {{CreateBellowsCorkParent, 0xcc, 0xfb}, LoadBellowsCorkParentFiles};
+
+Process *CreateBellowsCorkParent(void) {
+    return new BellowsCorkParent;
+}
+
+BOOL LoadBellowsCorkParentFiles(void) {
+    LoadObjBellowsNsbmd();
+    LoadObjCorkNsbmd();
+    LoadIDokanNsbtx();
+    return TRUE;
+}
+
+BOOL BellowsCorkParent::TryCreateModelsOrLocateTexture() {
+    return TryFillIDokanTextureParams(mDrawer.mTextureParams);
+}
+
+BOOL BellowsCorkParent::SetCurrentFunc(Unk0217472cFn newFunc, s32 funcArgument) {
+    if (mCurrentFunc != newFunc) {
+        if (mCurrentFunc != 0) {
+            mCurrentFuncStep = -1;
+            (this->*mCurrentFunc)(funcArgument);
+        }
+        mCurrentFunc = newFunc;
+        mCurrentFuncStep = 0;
+        (this->*mCurrentFunc)(funcArgument);
+    }
+    return TRUE;
+}
+
+void BellowsCorkParent::AdvanceCurrentFunc(s32 funcArgument) {
+    (this->*mCurrentFunc)(funcArgument);
+}
+
+BOOL BellowsCorkParent::TryClaimAttachedPlayer() {
+    TileContact *contact = mBounds.mAttachedContacts[0];
+    while (contact != NULL) {
+        s32 ownerHorizontal;
+        ReactiveObject *owner = contact->mOwner;
+        if (owner != NULL && func_ov059_02173568_inline(owner)) {
+            s8 ownerSlot = contact->mOwnerSlot;
+            if ((u32) ownerSlot < 2) {
+                ownerHorizontal = owner->mPos.x;
+                Vector topBounds;
+                TryGetTopBounds(&owner->mMainTileContact, &topBounds);
+                s32 centerHorizontal = mPos.x;
+                if (ownerHorizontal + topBounds.x > centerHorizontal - 0x10000 &&
+                    ownerHorizontal + topBounds.y < centerHorizontal + 0x10000) {
+                    if (((SlotPlayer *) owner)->TryClaimForApproach() != 0) {
+                        mLine = owner;
+                        mUnk_4b6 = ownerSlot;
+                        return TRUE;
+                    }
+                }
+            }
+        }
+        contact = contact->mNextAttached[0];
+    }
+    return FALSE;
+}
+
+BOOL BellowsCorkParent::AdvanceUntilBellowsContact(s32 a) {
+    s8 step = mCurrentFuncStep;
+    if (step == 0) {
+        mCurrentFuncStep = step + 1;
+        mBellows->mUnk_500 = mBellows->mUnk_500 & ~3;
+    } else if (step != -1) {
+        u32 bellowsBits = mBellows->mUnk_500;
+        if ((bellowsBits & 1) != 0) {
+            mHeightPerCall = 0x200;
+            SetCurrentFunc(&BellowsCorkParent::AdvanceGrowHeight, 0);
+        } else if ((bellowsBits & 2) != 0) {
+            mHeightPerCall = 0x600;
+            SetCurrentFunc(&BellowsCorkParent::AdvanceGrowHeight, 0);
+        }
+    }
+    return TRUE;
+}
+
+BOOL BellowsCorkParent::AdvanceGrowHeight(s32 a) {
+    s8 step = mCurrentFuncStep;
+    if (step == 0) {
+        mCurrentFuncStep = step + 1;
+        mTimer = 20;
+    } else if (step != -1) {
+        if (mTimer <= 10) {
+            ObjCork *cork = mCork;
+            cork->mPos.y = cork->mPos.y + (mHeightPerCall << 1);
+        }
+        mHeight = mHeight + mHeightPerCall;
+        if (mHeight >= 0xc800) {
+            SetCurrentFunc(&BellowsCorkParent::AdvanceLaunchCorkThenReduceHeight, 0);
+        } else {
+            mTimer = mTimer - 1;
+            if (mTimer == 0) {
+                SetCurrentFunc(&BellowsCorkParent::AdvanceUntilBellowsContact, 0);
+            }
+        }
+    }
+    return TRUE;
+}
+
+BOOL BellowsCorkParent::AdvanceLaunchCorkThenReduceHeight(s32 a) {
+    s8 step = mCurrentFuncStep;
+    if (step == 0) {
+        mCurrentFuncStep = step + 1;
+        mBellows->RequestEnd();
+        mBellows = NULL;
+        func_ov059_021732fc_inline(mCork);
+        mCork = NULL;
+        Vector emitterPos(mPos.x, mPos.y + mBounds.mLocalTopLeft.mY, mPos.z + 0x1000);
+        s16 angleSineCosine[3];
+        angleSineCosine[0] = data_02080304[0x801];
+        angleSineCosine[1] = data_02080304[0x800];
+        angleSineCosine[2] = 0;
+        CreateEmitterAtWithThreeHalfwords(0x98, &emitterPos, angleSineCosine);
+        CreateEmitterAtWithThreeHalfwords(0x99, &emitterPos, angleSineCosine);
+    } else if (step != -1) {
+        mHeight -= 0x2000;
+        if (mHeight <= 0) {
+            mHeight = 0;
+            SetCurrentFunc(&BellowsCorkParent::AdvanceUntilPlayerClaimed, 0);
+        }
+    }
+    return TRUE;
+}
+
+BOOL BellowsCorkParent::AdvanceUntilPlayerClaimed(s32 a) {
+    s8 step = mCurrentFuncStep;
+    if (step == 0) {
+        mCurrentFuncStep = step + 1;
+    } else if (step != -1) {
+        if (TryClaimAttachedPlayer() != 0) {
+            ReactiveObject *claimedPlayer = mLine;
+            Vector approachPos = mPos;
+            approachPos.y += 0x30000;
+            approachPos.z = -0x80000;
+            ((SlotPlayer *) claimedPlayer)->StartApproachTargetPosBelow(&approachPos);
+            SetFlatItemIndexAndEntryId(mEntryId, mUnk_4b8);
+            SetSlotEntryById(gEntryId, claimedPlayer->mOwnerSlot);
+        }
+    }
+    return TRUE;
+}
+
+s32 BellowsCorkParent::TryInitOnCreate() {
+    mCork = NULL;
+    mBellows = NULL;
+    if (TryCreateFittedHeap(0x40, gProcessHeap) == 0) {
+        return FALSE;
+    }
+    mPendingReactions = 1;
+    mPos.z = 0;
+    {
+        Vector corkPos = mPos;
+        corkPos.x += 0x1000;
+        corkPos.y += 0x30000;
+        corkPos.z -= 0x10000;
+        mCork = (ObjCork *) CreateWithStartValues(PROCESS_KIND_OBJ_CORK, 0, &corkPos, NULL, NULL, NULL);
+        if (mCork == NULL) {
+            return FALSE;
+        }
+    }
+    u32 creationValue = mCreationParam;
+    {
+        s32 horizontalOffset = (s32) ((creationValue & 0x1f0) >> 4) << 27 >> 11;
+        if (horizontalOffset < 0) {
+            horizontalOffset -= 0x20000;
+        } else {
+            horizontalOffset += 0x30000;
+        }
+        Vector bellowsPos = mPos;
+        bellowsPos.x += horizontalOffset;
+        bellowsPos.y += (s32) ((creationValue & 0x1f000) >> 12) << 27 >> 11;
+        mBellows = (ObjBellows *) CreateWithStartValues(PROCESS_KIND_OBJ_BELLOWS, 0, &bellowsPos, NULL, NULL, NULL);
+        if (mBellows == NULL) {
+            return FALSE;
+        }
+    }
+    mEntryId = creationValue & 0xf;
+    mUnk_4b8 = (creationValue & 0xf00000) >> 20;
+    mHeight = 0;
+    s32 scaledHeight = mDrawer.func_ov059_0217277c(mHeight);
+    mBounds.InitWithBounds(this, -0x10000, scaledHeight + 0x10000, 0x10000, 0, NULL, NULL, NULL, 0, 0, NULL);
+    mBounds.AddToList();
+    mCurrentFunc = 0;
+    SetCurrentFunc(&BellowsCorkParent::AdvanceUntilBellowsContact, 0);
+    return TRUE;
+}
+
+BOOL BellowsCorkParent::AdvanceNormalState() {
+    if (RequestEndIfOutOfBounds(0) != 0) {
+        return TRUE;
+    }
+    AdvanceCurrentFunc(0);
+    s32 scaledHeight = mDrawer.func_ov059_0217277c(mHeight);
+    {
+        PlaneVector *topLeftPtr = &mBounds.mLocalTopLeft;
+        PlaneVector topLeft = *topLeftPtr;
+        PlaneVector *bottomRightPtr = &mBounds.mLocalBottomRight;
+        PlaneVector bottomRight = *bottomRightPtr;
+        topLeft.mY = scaledHeight + 0x10000;
+        PlaneVector v4 = topLeft;
+        PlaneVector v5 = bottomRight;
+        mBounds.SetLocalBoundsFromVectors(&v4, &v5, NULL);
+    }
+    mBounds.RefreshBounds();
+    return TRUE;
+}
+
+s32 BellowsCorkParent::DrawObject() {
+    NNS_G3dGeFlushBuffer();
+    G3_LoadMtx43(&gViewMatrix);
+    mDrawer.DrawAtPosition(&mPos);
+    return TRUE;
+}
+
+s32 BellowsCorkParent::Release() {
+    mBounds.RemoveFromList();
+    if (mCork != NULL) {
+        mCork->RequestEnd();
+    }
+    if (mBellows != NULL) {
+        mBellows->RequestEnd();
+    }
+    return TRUE;
+}

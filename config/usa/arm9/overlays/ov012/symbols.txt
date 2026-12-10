@@ -73,10 +73,10 @@ data_ov012_02131f48 kind:data(any) addr:0x02131f48
 data_ov012_02131f58 kind:data(any) addr:0x02131f58
 data_ov012_02131f74 kind:data(word[9]) addr:0x02131f74
 gTileFollowerPlatformSpeeds kind:data(any) addr:0x02131f98
-__sinit_code_0212f900_ov012.cpp kind:function(arm,size=0x90) addr:0x02131fa8 local
-__sinit_code_0213093c_ov012.cpp kind:function(arm,size=0x24) addr:0x02132038 local
-.p__sinit_code_0212f900_ov012.cpp kind:data(word) addr:0x0213205c local
-.p__sinit_code_0213093c_ov012.cpp kind:data(word) addr:0x02132060 local
+__sinit_goal_flag.cpp kind:function(arm,size=0x90) addr:0x02131fa8 local
+__sinit_yajirusi.cpp kind:function(arm,size=0x24) addr:0x02132038 local
+.p__sinit_goal_flag.cpp kind:data(word) addr:0x0213205c local
+.p__sinit_yajirusi.cpp kind:data(word) addr:0x02132060 local
 @4038 kind:data(any) addr:0x02132080 local
 @4036 kind:data(any) addr:0x02132088 local
 @4032 kind:data(any) addr:0x02132090 local

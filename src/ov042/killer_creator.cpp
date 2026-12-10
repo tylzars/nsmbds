@@ -1,0 +1,239 @@
+#include "ov042/killer_creator.h"
+#include "main/code_020119e8.h"
+#include "ov011/slot_player_state.h"
+#include "ov010/code_02108bec.h"
+#include "main/code_02010094.h"
+#include "autoload_2/code_0204c568.h"
+#include "main/code_0200da60.h"
+#include "main/code_0201e64c.h"
+#include "main/code_020204d0.h"
+#include "ov042/code_02147af0_ov042.h"
+
+inline Vector::Vector() {}
+
+Process *CreateKillerCreator(void) {
+    return new KillerCreator();
+}
+
+BOOL LoadKillerNsbmdWrapper(void) {
+    LoadKillerNsbmd();
+    return TRUE;
+}
+
+BOOL KillerCreator::SetCurrentFunc(KillerCreatorFn *newFuncEntry) {
+    if (mCurrentFuncEntry != newFuncEntry) {
+        if (mCurrentFuncEntry != NULL) {
+            mCurrentFuncStep = -1;
+            (this->**mCurrentFuncEntry)();
+        }
+        mCurrentFuncEntry = newFuncEntry;
+        mCurrentFuncStep = 0;
+        (this->**mCurrentFuncEntry)();
+    }
+    return TRUE;
+}
+
+void KillerCreator::AdvanceCurrentFuncOrDefault() {
+    if (mCurrentFuncEntry == NULL) {
+        SetCurrentFunc(&gAdvanceCreateWhilePlayerInRectFunc);
+    }
+    (this->**mCurrentFuncEntry)();
+}
+
+BOOL KillerCreator::TryFindPlayerInXRange() {
+    if (GetSlotCount() == 1) {
+        SlotPlayer *currentPlayer = GetCurrentSlotObject();
+        s32 currentHorizontal = currentPlayer->mPos.x;
+        if (mRangeMinX <= currentHorizontal && mRangeMaxX >= currentHorizontal) {
+            return TRUE;
+        }
+        return FALSE;
+    }
+    SlotPlayer *secondPlayer = GetObjectBySlot(1);
+    SlotPlayer *firstPlayer = GetObjectBySlot(0);
+    s32 firstHorizontal = firstPlayer->mPos.x;
+    if (mRangeMinX <= firstHorizontal && mRangeMaxX >= firstHorizontal) {
+        mSlotIndex = firstPlayer->mOwnerSlot;
+        return TRUE;
+    }
+    s32 secondHorizontal = secondPlayer->mPos.x;
+    if (mRangeMinX <= secondHorizontal && mRangeMaxX >= secondHorizontal) {
+        mSlotIndex = secondPlayer->mOwnerSlot;
+        return TRUE;
+    }
+    return FALSE;
+}
+
+BOOL KillerCreator::IsPlayerInsideRect(SlotPlayer *player) {
+    s32 rectValues[4];
+    FindZoneRectById(mRectId, rectValues);
+    s32 rectLeft = rectValues[0];
+    s32 rectRight = rectLeft + rectValues[2];
+    s32 rectTop = rectValues[1];
+    s32 rectBottom = rectTop - rectValues[3];
+    Vector *playerPosPtr = &player->mPos;
+    if (rectLeft <= playerPosPtr->x && playerPosPtr->x <= rectRight && rectTop >= playerPosPtr->y &&
+        playerPosPtr->y >= rectBottom) {
+        return TRUE;
+    }
+    return FALSE;
+}
+
+void KillerCreator::CreateObjectAtHeightKind(SlotPlayer *player) {
+    Vector createPos;
+    createPos.x = 0;
+    createPos.y = 0;
+    createPos.z = 0x80000;
+    s8 slotIndex = player->mOwnerSlot;
+    createPos.x = gViewLeft[slotIndex] + gViewWidth[slotIndex] + 0x8000;
+    if (mHeightKind == 0) {
+        createPos.y = ((((AdvanceRandomAndSetCallerWrapper() >> 18) & 0x7f) + 32) << 12) - gViewTop[slotIndex];
+    } else if (mHeightKind == 1) {
+        createPos.y = player->mPos.y + player->mCenterOffset.y;
+    } else {
+        u8 spreadTiles = mSpreadTiles;
+        createPos.y = mHomeY + (((spreadTiles * (AdvanceRandomAndSetCaller() & 0x7fff)) >> 15) << 12) - 0x8000;
+    }
+    CreateWithStartValues(PROCESS_KIND_KILLER, 3, &createPos, NULL, NULL, NULL);
+}
+
+BOOL KillerCreator::AdvanceCreateWhilePlayerInRect() {
+    s8 step = mCurrentFuncStep;
+    if (step == 0) {
+        mCurrentFuncStep = step + 1;
+        mTimer = 31;
+    } else if (step != -1) {
+        SlotPlayer *player = GetCurrentSlotObject();
+        if (IsPlayerInsideRect(player) != 0) {
+            if (mTimer != 0) {
+                mTimer = mTimer - 1;
+            }
+            if (mTimer == 30) {
+                s8 slotIndex = player->mOwnerSlot;
+                Vector soundPos;
+                soundPos.x = gViewLeft[slotIndex] + gViewWidth[slotIndex] + 0x40000;
+                soundPos.y = player->mPos.y;
+                soundPos.z = 0;
+                StartSoundId(SE_EMY_KILLER_SHOT, &soundPos);
+            }
+            if (mTimer == 0) {
+                mTimer = ((AdvanceRandomAndSetCallerWrapper() >> 16) & 0x3f) + 240;
+                CreateObjectAtHeightKind(player);
+            }
+        }
+    }
+    return TRUE;
+}
+
+BOOL KillerCreator::AdvanceCreateAtHeadOffsets() {
+    s8 step = mCurrentFuncStep;
+    if (step == 0) {
+        mCurrentFuncStep = step + 1;
+        mTimer = 8;
+    } else if (step != -1) {
+        if (TryFindPlayerInXRange() != 0) {
+            if (mTimer != 0) {
+                mTimer = mTimer - 1;
+            } else {
+                mTimer = 160;
+                Vector createPos;
+                createPos.x = 0;
+                createPos.y = 0;
+                createPos.z = 0;
+                for (u8 i = 0; i < 4; i++) {
+                    createPos.x = gViewOffsetXByIndex[i] + gViewLeft[mSlotIndex];
+                    createPos.y = -(gViewTop[mSlotIndex] + gViewOffsetYByIndex[i]);
+                    createPos.z = 0x80000;
+                    CreateWithStartValues(PROCESS_KIND_KILLER, i + 2, &createPos, NULL, NULL, NULL);
+                    StartSoundId(SE_EMY_KILLER_SHOT, &createPos);
+                }
+            }
+        }
+    }
+    return TRUE;
+}
+
+BOOL KillerCreator::AdvanceCreateAtTailOffsets() {
+    s8 step = mCurrentFuncStep;
+    if (step == 0) {
+        mCurrentFuncStep = step + 1;
+        mTimer = 8;
+    } else if (step != -1) {
+        if (TryFindPlayerInXRange() != 0) {
+            if (mTimer != 0) {
+                mTimer = mTimer - 1;
+            } else {
+                mTimer = 160;
+                Vector createPos;
+                createPos.x = 0;
+                createPos.y = 0;
+                createPos.z = 0;
+                for (u8 i = 4; i < 8; i++) {
+                    createPos.x = gViewOffsetXByIndex[i] + gViewLeft[mSlotIndex];
+                    createPos.y = -(gViewTop[mSlotIndex] + gViewOffsetYByIndex[i]);
+                    createPos.z = 0x80000;
+                    CreateWithStartValues(PROCESS_KIND_KILLER, i + 2, &createPos, NULL, NULL, NULL);
+                    StartSoundId(SE_EMY_KILLER_SHOT, &createPos);
+                }
+            }
+        }
+    }
+    return TRUE;
+}
+
+s32 KillerCreator::TryInitOnCreate() {
+    mHomeY = mPos.y;
+    u32 param = mCreationParam;
+    mHeightKind = param & 0xf;
+    mSpreadTiles = (param >> 4) & 0xf;
+    if (mSpreadTiles == 0) {
+        mSpreadTiles = 1;
+    }
+    mRectId = param >> 8;
+    mUnk_40a = (param >> 16) & 0xf;
+    mVisible = 0;
+    mPendingReactions = 1;
+    SetCurrentFunc(&gAdvanceCreateWhilePlayerInRectFunc);
+    return 1;
+}
+
+void KillerCreator::RequestEndUnlessMatchesSlotObject() {
+    if (GetSlotCount() == 1) {
+        u8 inputSlotValue = GetObjectBySlot(gOwnParticipantIndex)->mContainingRectId;
+        if (inputSlotValue != mContainingRectId) {
+            RequestEndAndAdjustEntry(1);
+        }
+        return;
+    }
+    u8 firstSlotValue = GetObjectBySlot(0)->mContainingRectId;
+    u8 secondSlotValue = GetObjectBySlot(1)->mContainingRectId;
+    if (firstSlotValue == mContainingRectId) {
+        return;
+    }
+    if (secondSlotValue == mContainingRectId) {
+        return;
+    }
+    RequestEndAndAdjustEntry(1);
+}
+
+s32 KillerCreator::AdvanceOnExecute() {
+    AdvanceCurrentFuncOrDefault();
+    RequestEndUnlessMatchesSlotObject();
+    return 1;
+}
+
+ProcessKindRecord gKillerCreatorRecord = {{CreateKillerCreator, 0x3a, 0x48}, LoadKillerNsbmdWrapper};
+inline KillerCreatorFn KillerCreator::AdvanceCreateWhilePlayerInRectFunc() {
+    return &KillerCreator::AdvanceCreateWhilePlayerInRect;
+}
+inline KillerCreatorFn KillerCreator::AdvanceCreateAtHeadOffsetsFunc() {
+    return &KillerCreator::AdvanceCreateAtHeadOffsets;
+}
+inline KillerCreatorFn KillerCreator::AdvanceCreateAtTailOffsetsFunc() {
+    return &KillerCreator::AdvanceCreateAtTailOffsets;
+}
+const s32 gViewOffsetXByIndex[8] = {-65536, 1048576, 262144, 786432, 1048576, -65536, -65536, 1048576};
+KillerCreatorFn gAdvanceCreateWhilePlayerInRectFunc = KillerCreator::AdvanceCreateWhilePlayerInRectFunc();
+KillerCreatorFn gAdvanceCreateAtHeadOffsetsFunc = KillerCreator::AdvanceCreateAtHeadOffsetsFunc();
+KillerCreatorFn gAdvanceCreateAtTailOffsetsFunc = KillerCreator::AdvanceCreateAtTailOffsetsFunc();
+const s32 gViewOffsetYByIndex[8] = {131072, 524288, -65536, 884736, 327680, -65536, 622592, 622592};

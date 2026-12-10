@@ -1,0 +1,414 @@
+#include "ov088/lift_drawer.h"
+#include "registers.h"
+#include "ov000/reactive_object.h"
+#include "ov000/code_020a3e04.h"
+#include "ov000/tile_contact_find.h"
+#include "ov010/code_020d9fe4.h"
+#include "main/code_02003bf8.h"
+#include "main/code_02005230.h"
+#include "main/code_02006b64.h"
+#include "main/code_02009560.h"
+#include "main/code_0201cd7c.h"
+#include "code_01ff9010.h"
+#include "code_02061d7c.h"
+#include "code_0204430c.h"
+#include "ov088/unk_types.h"
+#include "autoload_2/code_0204c568.h"
+#include "ov010/code_02108bec.h"
+#include "main/code_020119e8.h"
+#include "ov010/code_020f51f0.h"
+#include "main/code_02005eb0.h"
+#include "main/smoothed_value.h"
+#include "ov012/code_02130e10.h"
+#include "ov000/code_020adc74.h"
+#include "main/bounds_outside_view.h"
+#include "autoload_3/data_02085b10.h"
+#include "autoload_3/data_02085a04.h"
+#include "main/code_02025a44.h"
+#include "main/code_020204d0.h"
+#include "code_02044cc8.h"
+#include "ov088/shifting_lift.h"
+
+inline AngleLine::~AngleLine() {}
+
+inline Vector::Vector() {}
+
+const s16 gShiftFactorByRiderCount[] = {0, 0x55, 0x88, 0};
+const s32 gLiftVerticalSpeeds[] = {0x400, -0x400};
+const s32 gMiddleSegmentTextureIndices[] = {7, 1};
+
+Process *CreateShiftingLift(void) {
+    return new ShiftingLift();
+}
+
+BOOL LoadShiftingLiftFiles(void) {
+    LoadBLiftNsbtx();
+    return TRUE;
+}
+
+BOOL ShiftingLift::TryCreateModelsOrLocateTexture() {
+    return mDrawer.mTextureHolder.TryLocateBLiftTexture();
+}
+
+BOOL ShiftingLift::SetCurrentFunc(ShiftingLiftFn newFunc, s32 funcArgument) {
+    if (mCurrentFunc != newFunc) {
+        if (mCurrentFunc != 0) {
+            mCurrentFuncStep = -1;
+            (this->*mCurrentFunc)(funcArgument);
+        }
+        mCurrentFunc = newFunc;
+        mCurrentFuncStep = 0;
+        (this->*mCurrentFunc)(funcArgument);
+    }
+    return TRUE;
+}
+
+void ShiftingLift::AdvanceCurrentFunc(s32 funcArgument) {
+    (this->*mCurrentFunc)(funcArgument);
+}
+
+s32 ShiftingLift::ScanRidersAndDefeatGroupTwo(s32 *offsetSum, s32 *diveFlag, s32 *contactFlags) {
+    s32 riderCount = 0;
+    *diveFlag = 0;
+    *offsetSum = 0;
+    *contactFlags = 0;
+    u8 diveTimer = mDiveTimer;
+    LineAttachment *attachment = mLine.mFirstRider;
+    if (attachment != NULL) {
+        do {
+            ReactiveObject *owner = attachment->mOwner;
+            if (owner->mGroup == 1) {
+                *offsetSum = *offsetSum + (attachment->mLineDistance - 0x3c000);
+                riderCount++;
+                if (mIsMovingDown == 0) {
+                    if ((((SlotPlayer *) owner)->mContactFlags & SLOT_PLAYER_STATE_CONTACT_FLAG_POSITIVE_Y_BLOCKED) !=
+                        0) {
+                        diveTimer = 30;
+                        *contactFlags = *contactFlags | 1;
+                    }
+                }
+                if ((((SlotPlayer *) owner)->mContactFlags & SLOT_PLAYER_STATE_CONTACT_X_BLOCKED_MASK) != 0) {
+                    *contactFlags = *contactFlags | 2;
+                }
+                if (diveTimer == 0) {
+                    if ((((SlotPlayer *) owner)->mUnk_778 & PLAYER_FLAG_GROUND_POUND_DIVE) != 0) {
+                        diveTimer = 30;
+                        *diveFlag = 1;
+                    }
+                }
+            } else if (owner->mGroup == WORLD_OBJECT_GROUP_REACTIVE_OBJECT) {
+                if (owner->mMainTileContact.RefreshContactFlags(0) != 0) {
+                    owner->mContactSide = ((attachment->mLineDistance - 0x3c000) >> 31) & 1;
+                    owner->DefeatAndAddScore();
+                }
+            }
+            attachment = attachment->mNextObject;
+        } while (attachment != NULL);
+    }
+    if (diveTimer != 0) {
+        mDiveTimer = diveTimer - 1;
+    }
+    return riderCount;
+}
+
+void ShiftingLift::AdvanceRotationToward(s16 targetAngle) {
+    s16 angle = mRotation.mAngleZ;
+    s16 newAngle;
+    if ((s16) (targetAngle - angle) < 0) {
+        s16 steppedAngle = angle - 0x100;
+        newAngle = steppedAngle;
+        if ((s16) (targetAngle - steppedAngle) > 0) {
+            newAngle = targetAngle;
+        }
+    } else {
+        s16 steppedAngle = angle + 0x100;
+        newAngle = steppedAngle;
+        if ((s16) (targetAngle - steppedAngle) < 0) {
+            newAngle = targetAngle;
+        }
+    }
+    mRotation.mAngleZ = newAngle;
+}
+
+BOOL ShiftingLift::AdvanceUntilEnoughRiders(s32 a) {
+    s8 funcStep = mCurrentFuncStep;
+    if (funcStep == 0) {
+        mCurrentFuncStep = funcStep + 1;
+        mDrawer.mSegmentTextureIndices[0] = 4;
+        switch (mMoveKind) {
+            case SHIFTING_LIFT_MOVE_KIND_ADD_SPEED:
+                mDrawer.mSegmentTextureIndices[3] = 8;
+                break;
+            case SHIFTING_LIFT_MOVE_KIND_SUBTRACT_SPEED:
+                mDrawer.mSegmentTextureIndices[3] = 2;
+                break;
+            case SHIFTING_LIFT_MOVE_KIND_BY_MOVING_DOWN_FLAG:
+                mDrawer.mSegmentTextureIndices[3] = (mIsMovingDown << 1) + 8;
+                break;
+        }
+        mDrawer.mSegmentTextureIndices[6] = 6;
+    } else if (funcStep != -1) {
+        s32 offsetSum;
+        s32 diveFlag;
+        s32 contactFlags;
+        if (ScanRidersAndDefeatGroupTwo(&offsetSum, &diveFlag, &contactFlags) >= mRidersToStart) {
+            SetCurrentFunc(&ShiftingLift::AdvanceMoving, 0);
+        }
+    }
+    return TRUE;
+}
+
+BOOL ShiftingLift::AdvanceMoving(s32 a) {
+    s8 funcStep = mCurrentFuncStep;
+    if (funcStep == 0) {
+        mCurrentFuncStep = funcStep + 1;
+        mDrawer.mSegmentTextureIndices[0] = 3;
+        switch (mMoveKind) {
+            case SHIFTING_LIFT_MOVE_KIND_ADD_SPEED:
+                mDrawer.mSegmentTextureIndices[3] = 7;
+                break;
+            case SHIFTING_LIFT_MOVE_KIND_SUBTRACT_SPEED:
+                mDrawer.mSegmentTextureIndices[3] = 1;
+                break;
+            case SHIFTING_LIFT_MOVE_KIND_BY_MOVING_DOWN_FLAG:
+                mDrawer.mSegmentTextureIndices[3] = (mIsMovingDown << 1) + 7;
+                break;
+        }
+        mDrawer.mSegmentTextureIndices[6] = 5;
+    } else if (funcStep != -1) {
+        s32 offsetSum;
+        s32 diveFlag;
+        s32 contactFlags;
+        s32 riderCount = ScanRidersAndDefeatGroupTwo(&offsetSum, &diveFlag, &contactFlags);
+        if (offsetSum < 0) {
+            mDrawer.mSegmentTextureIndices[0] = 3;
+            mDrawer.mSegmentTextureIndices[6] = 6;
+        } else if (offsetSum > 0) {
+            mDrawer.mSegmentTextureIndices[0] = 4;
+            mDrawer.mSegmentTextureIndices[6] = 5;
+        } else {
+            mDrawer.mSegmentTextureIndices[0] = 4;
+            mDrawer.mSegmentTextureIndices[6] = 6;
+        }
+        switch (mLifetimeKind) {
+            case SHIFTING_LIFT_LIFETIME_KIND_COUNT_DOWN:
+                mLifetimeRemaining = mLifetimeRemaining - 1;
+                break;
+            case SHIFTING_LIFT_LIFETIME_KIND_RESET_WITH_ONE_RIDER:
+            case SHIFTING_LIFT_LIFETIME_KIND_RESET_WITH_ALL_RIDERS:
+                if (riderCount < mRidersToKeep) {
+                    mLifetimeRemaining = mLifetimeRemaining - 1;
+                } else {
+                    mLifetimeRemaining = mLifetimeFrameCount;
+                }
+                break;
+        }
+        s32 shift;
+        if ((contactFlags & 2) != 0) {
+            shift = 0;
+        } else {
+            shift = MUL_FIXED12_ROUNDED(offsetSum, gShiftFactorByRiderCount[riderCount]);
+            if (shift < -0x4000) {
+                shift = -0x4000;
+            } else if (shift > 0x4000) {
+                shift = 0x4000;
+            }
+        }
+        mPos.x = mPos.x + shift;
+        switch (mMoveKind) {
+            case SHIFTING_LIFT_MOVE_KIND_ADD_SPEED:
+                mPos.y = mPos.y + 0x400;
+                break;
+            case SHIFTING_LIFT_MOVE_KIND_SUBTRACT_SPEED:
+                mPos.y = mPos.y - 0x400;
+                break;
+            case SHIFTING_LIFT_MOVE_KIND_BY_MOVING_DOWN_FLAG:
+                if ((contactFlags & 1) != 0) {
+                    mIsMovingDown = 1;
+                    mMovingDownTimer = 0x78;
+                } else if (diveFlag != 0) {
+                    if (mIsMovingDown != 0) {
+                        mIsMovingDown = 0;
+                        mMovingDownTimer = 0;
+                    }
+                }
+                if (mMovingDownTimer != 0) {
+                    mMovingDownTimer = mMovingDownTimer - 1;
+                    if (mMovingDownTimer == 0) {
+                        mIsMovingDown = 0;
+                    }
+                }
+                mDrawer.mSegmentTextureIndices[3] = gMiddleSegmentTextureIndices[mIsMovingDown & 1];
+                mPos.y = mPos.y + gLiftVerticalSpeeds[mIsMovingDown];
+                break;
+        }
+        if ((contactFlags & 2) == 0) {
+            AdvanceRotationToward(-shift >> 2);
+        }
+        RectRecord *rect = FindRectById(mContainingRectId, NULL);
+        s32 topLimit = -(rect->mTop << 12);
+        topLimit = topLimit - 0x80000;
+        if (mPos.y >= topLimit) {
+            mPos.y = topLimit;
+            SetCurrentFunc(&ShiftingLift::AdvanceStopped, 0);
+        }
+    }
+    return TRUE;
+}
+
+BOOL ShiftingLift::AdvanceStopped(s32 a) {
+    s8 funcStep = mCurrentFuncStep;
+    if (funcStep == 0) {
+        mCurrentFuncStep = funcStep + 1;
+        mDrawer.mSegmentTextureIndices[0] = 4;
+        switch (mMoveKind) {
+            case SHIFTING_LIFT_MOVE_KIND_ADD_SPEED:
+                mDrawer.mSegmentTextureIndices[3] = 8;
+                break;
+            case SHIFTING_LIFT_MOVE_KIND_SUBTRACT_SPEED:
+                mDrawer.mSegmentTextureIndices[3] = 2;
+                break;
+            case SHIFTING_LIFT_MOVE_KIND_BY_MOVING_DOWN_FLAG:
+                mDrawer.mSegmentTextureIndices[3] = (mIsMovingDown << 1) + 8;
+                break;
+        }
+        mDrawer.mSegmentTextureIndices[6] = 6;
+    } else if (funcStep != -1) {
+        AdvanceRotationToward(0);
+    }
+    return TRUE;
+}
+
+ProcessKindRecord gShiftingLiftRecord = {{CreateShiftingLift, 0xc6, 0xf5}, LoadShiftingLiftFiles};
+
+s32 ShiftingLift::TryInitOnCreate() {
+    mKeepsLineOnRelease = 0;
+    mLine.SetupFromArgs(this, 0, 0, 0x8000, 0x3c000, -0x3c000, 0, 0, NULL);
+    u32 startKind;
+    u32 creationValue = mCreationParam;
+    if ((creationValue & 0x100000) != 0 && data_02085a1c == 0) {
+        return FALSE;
+    }
+    if (TryCreateFittedHeap(0x40, gProcessHeap) == 0) {
+        return FALSE;
+    }
+    mPendingReactions = 1;
+    mBoundsOffset.mX = 0;
+    mBoundsOffset.mY = 0;
+    mEndBoundsSize.mX = 0x70;
+    mEndBoundsSize.mY = 0x10;
+    mViewBoundsSize.mX = 0x70;
+    mViewBoundsSize.mY = 0x10;
+    mRotation.mAngleZ = 0;
+    mDrawer.InitSegments();
+    mLine.AddToList();
+    mMoveKind = creationValue & 3;
+    mIsMovingDown = 0;
+    startKind = (creationValue & 0x30) >> 4;
+    switch (startKind) {
+        case 0:
+            mRidersToStart = 1;
+            break;
+        case 1:
+            mRidersToStart = GetSlotCount();
+            break;
+    }
+    mKeepsLineOnRelease = creationValue & 0x100;
+    mUnk_4d1 = 0;
+    u32 lifetimeKind = (creationValue & 0x3000) >> 12;
+    mLifetimeKind = lifetimeKind;
+    switch (lifetimeKind) {
+        case SHIFTING_LIFT_LIFETIME_KIND_RESET_WITH_ONE_RIDER:
+            mRidersToKeep = 1;
+            break;
+        case SHIFTING_LIFT_LIFETIME_KIND_RESET_WITH_ALL_RIDERS:
+            mRidersToKeep = GetSlotCount();
+            break;
+    }
+    u32 lifetimeMultiplier = (creationValue & 0xf0000) >> 16;
+    if (lifetimeMultiplier == 0) {
+        lifetimeMultiplier = 5;
+    }
+    mLifetimeFrameCount = (lifetimeMultiplier << 6);
+    mLifetimeRemaining = (lifetimeMultiplier << 6);
+    mDiveTimer = 0;
+    mMovingDownTimer = 0;
+    mCurrentFunc = 0;
+    if (startKind == 2) {
+        SetCurrentFunc(&ShiftingLift::AdvanceMoving, 0);
+    } else {
+        SetCurrentFunc(&ShiftingLift::AdvanceUntilEnoughRiders, 0);
+    }
+    return TRUE;
+}
+
+BOOL ShiftingLift::AdvanceNormalState() {
+    if (RequestEndIfOutOfBounds(0) != 0) {
+        return TRUE;
+    }
+    if (mLifetimeKind != 0 && mLifetimeRemaining <= 0) {
+        RequestEnd();
+        if (mEntryFlagsPointer != NULL) {
+            *mEntryFlagsPointer = 0;
+        }
+        return TRUE;
+    }
+    AdvanceCurrentFunc(0);
+    mLine.mAngle = mRotation.mAngleZ;
+    mLine.RefreshPointsFromOwner();
+    return TRUE;
+}
+
+s32 ShiftingLift::DrawObject() {
+    if (mLifetimeKind != 0 && mLifetimeRemaining < 0x80 && ((mLifetimeRemaining >> 2) & 1) != 0) {
+        return TRUE;
+    }
+    Vector drawPos = mPos;
+    Rotation rotation = mRotation;
+    CallWrapPositionFunc(&drawPos, &rotation, 1);
+    NNS_G3dGeFlushBuffer();
+    G3_LoadMtx43(&gViewMatrix);
+    {
+        Vector roundedPos(drawPos.x & -0x1000, drawPos.y & -0x1000, drawPos.z);
+        mDrawer.DrawSegments(&roundedPos, rotation.mAngleZ);
+    }
+    if (gWrapLevel == 1) {
+        if ((drawPos.x >> 19) != 0) {
+            drawPos.x = drawPos.x - 0x100000;
+        } else {
+            drawPos.x = drawPos.x + 0x100000;
+        }
+        G3_LoadMtx43(&gViewMatrix);
+        Vector wrappedPos(drawPos.x & -0x1000, drawPos.y & -0x1000, drawPos.z);
+        mDrawer.DrawSegments(&wrappedPos, rotation.mAngleZ);
+    }
+    return TRUE;
+}
+
+s32 ShiftingLift::Release() {
+    if (mKeepsLineOnRelease != 0) {
+        mUnk_4d1 = 1;
+        return FALSE;
+    }
+    mLine.RemoveFromList();
+    return TRUE;
+}
+
+void ReactiveObject::DefeatAndAddScore() {
+    Vector *posPtr = &mPos;
+    Vector pos = *posPtr;
+    Vector *centerOffsetPtr = &mCenterOffset;
+    Vector centerOffset = *centerOffsetPtr;
+    mDefeated = 1;
+    for (s32 i = 0; i < GetSlotCount(); i++) {
+        SlotPlayer *player = GetObjectBySlot(i);
+        if (player != NULL && player->mLinkedObject == this) {
+            TryUnlinkObject(player, this);
+        }
+    }
+    func_ov000_020a0aac_inline(pos, centerOffset);
+    CreateEmitters121And122At(pos);
+    StartSoundId(SE_EMY_KAME_KERU, &pos);
+    RequestEndAndAdjustEntry(1);
+    AddScoreAtOffsetUnlessTwoSlots(1, 0, 0x18000, gCurrentSlot);
+}

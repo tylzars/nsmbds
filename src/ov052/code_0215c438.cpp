@@ -1,9 +1,9 @@
-#include "main/code_0200aed8.h"
+#include "main/bounds_outside_view.h"
 #include "ov052/code_0215c0b8.h"
 #include "ov052/code_0215c3d4.h"
 #include "ov052/code_0215c824.h"
 #include "ov052/code_0215c848.h"
-#include "main/code_0200bed4.h"
+#include "main/sub_oam.h"
 #include "ov052/code_0215c438.h"
 
 FileTableEntry gFileTableSlot8Table[2] = {{0xc00f0798, data_ov052_0215c238, 0x19, 0},

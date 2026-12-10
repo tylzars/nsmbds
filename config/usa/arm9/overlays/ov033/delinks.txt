@@ -5,7 +5,7 @@
     .bss        start:0x02144800 end:0x02144800 kind:bss align:32
 
 // provisional: file name and boundaries
-src/ov033/code_02141e80_ov033.cpp:
+src/ov033/wiggler.cpp:
     complete
     .text       start:0x02141e80 end:0x021444f8
     .rodata     start:0x021444f8 end:0x02144614

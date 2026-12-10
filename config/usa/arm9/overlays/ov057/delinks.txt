@@ -5,25 +5,25 @@
     .bss        start:0x02175880 end:0x02175880 kind:bss align:32
 
 // provisional: file name and boundaries
-src/ov057/code_021726c0_ov057.cpp:
+src/ov057/w_pile_quad.cpp:
     complete
     .text       start:0x021726c0 end:0x021727f8
 
 // provisional: file name and boundaries
-src/ov057/code_021727f8_ov057.cpp:
+src/ov057/wanwan_anchor.cpp:
     complete
     .text       start:0x021727f8 end:0x021730d8
     .rodata     start:0x021754cc end:0x021754d4
     .data       start:0x02175540 end:0x02175680
 
 // provisional: file name and boundaries
-src/ov057/code_021730d8_ov057.cpp:
+src/ov057/wanwan_chain.cpp:
     complete
     .text       start:0x021730d8 end:0x02173a98
     .data       start:0x02175680 end:0x021756b0
 
 // provisional: file name and boundaries
-src/ov057/code_02173a98_ov057.cpp:
+src/ov057/wanwan.cpp:
     complete
     .text       start:0x02173a98 end:0x021754cc
     .rodata     start:0x021754d4 end:0x02175528

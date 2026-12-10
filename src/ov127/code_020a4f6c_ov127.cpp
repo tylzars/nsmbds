@@ -1,7 +1,7 @@
 #include "ov127/code_020a4f6c_ov127.h"
 #include "ov127/code_020a6bd0_ov127.h"
 #include "ov127/code_020a5390_ov127.h"
-#include "main/code_0201fb30.h"
+#include "main/frame_counter.h"
 #include "ov127/unk_types.h"
 #include "code_02065cb0.h"
 #include "code_0206d1cc.h"

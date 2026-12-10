@@ -5,7 +5,7 @@
     .bss        start:0x0213d9a0 end:0x0213d9a0 kind:bss align:32
 
 // provisional: file name and boundaries
-src/ov026/code_0213bf00_ov026.cpp:
+src/ov026/hanabi.cpp:
     complete
     .text       start:0x0213bf00 end:0x0213d780
     .rodata     start:0x0213d780 end:0x0213d7bc

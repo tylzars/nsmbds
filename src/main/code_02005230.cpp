@@ -6,7 +6,7 @@
 #include "autoload_3/data_020859dc.h"
 #include "autoload_3/data_02085998.h"
 #include "main/code_02010094.h"
-#include "itcm/code_01ffd0b0.h"
+#include "itcm/irq_wake.h"
 #include "main/code_02005eb0.h"
 #include "main/code_02006b64.h"
 #include "code_02061d7c.h"

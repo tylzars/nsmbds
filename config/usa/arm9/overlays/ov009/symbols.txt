@@ -432,23 +432,23 @@ data_ov009_020d98f0 kind:data(word) addr:0x020d98f0
 gKinojiEntryTable kind:data(byte[50]) addr:0x020d98f4
 gSHanaStartPosXs kind:data(word[2]) addr:0x020d9928
 gTtlBirdEntryTable kind:data(any) addr:0x020d9930
-__sinit_code_020cc2e0_ov009.cpp kind:function(arm,size=0x480) addr:0x020d9938 local
-__sinit_code_020d49dc.cpp kind:function(arm,size=0x70) addr:0x020d9db8 local
-__sinit_code_020d52d0.cpp kind:function(arm,size=0xd8) addr:0x020d9e28 local
-__sinit_code_020d598c.cpp kind:function(arm,size=0x70) addr:0x020d9f00 local
-__sinit_code_020d5d8c.cpp kind:function(arm,size=0x448) addr:0x020d9f70 local
-__sinit_code_020d76e0.cpp kind:function(arm,size=0xf0) addr:0x020da3b8 local
-__sinit_code_020d7d24.cpp kind:function(arm,size=0x70) addr:0x020da4a8 local
-__sinit_code_020d8918.cpp kind:function(arm,size=0x58) addr:0x020da518 local
+__sinit_title_menu.cpp kind:function(arm,size=0x480) addr:0x020d9938 local
+__sinit_title_flasher.cpp kind:function(arm,size=0x70) addr:0x020d9db8 local
+__sinit_title_koopajr.cpp kind:function(arm,size=0xd8) addr:0x020d9e28 local
+__sinit_shell_green_b.cpp kind:function(arm,size=0x70) addr:0x020d9f00 local
+__sinit_title_character.cpp kind:function(arm,size=0x448) addr:0x020d9f70 local
+__sinit_peach.cpp kind:function(arm,size=0xf0) addr:0x020da3b8 local
+__sinit_kinoji_entry.cpp kind:function(arm,size=0x70) addr:0x020da4a8 local
+__sinit_s_logo.cpp kind:function(arm,size=0x58) addr:0x020da518 local
 __sinit_code_020d8fe8.cpp kind:function(arm,size=0x70) addr:0x020da570 local
-.p__sinit_code_020cc2e0_ov009.cpp kind:data(word) addr:0x020da5e0 local
-.p__sinit_code_020d49dc.cpp kind:data(word) addr:0x020da5e4 local
-.p__sinit_code_020d52d0.cpp kind:data(word) addr:0x020da5e8 local
-.p__sinit_code_020d598c.cpp kind:data(word) addr:0x020da5ec local
-.p__sinit_code_020d5d8c.cpp kind:data(word) addr:0x020da5f0 local
-.p__sinit_code_020d76e0.cpp kind:data(word) addr:0x020da5f4 local
-.p__sinit_code_020d7d24.cpp kind:data(word) addr:0x020da5f8 local
-.p__sinit_code_020d8918.cpp kind:data(word) addr:0x020da5fc local
+.p__sinit_title_menu.cpp kind:data(word) addr:0x020da5e0 local
+.p__sinit_title_flasher.cpp kind:data(word) addr:0x020da5e4 local
+.p__sinit_title_koopajr.cpp kind:data(word) addr:0x020da5e8 local
+.p__sinit_shell_green_b.cpp kind:data(word) addr:0x020da5ec local
+.p__sinit_title_character.cpp kind:data(word) addr:0x020da5f0 local
+.p__sinit_peach.cpp kind:data(word) addr:0x020da5f4 local
+.p__sinit_kinoji_entry.cpp kind:data(word) addr:0x020da5f8 local
+.p__sinit_s_logo.cpp kind:data(word) addr:0x020da5fc local
 .p__sinit_code_020d8fe8.cpp kind:data(word) addr:0x020da600 local
 gIsShortNoInputLimit kind:data(any) addr:0x020da620
 @5064 kind:data(any) addr:0x020da624 local

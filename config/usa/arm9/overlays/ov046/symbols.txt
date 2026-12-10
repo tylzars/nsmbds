@@ -40,8 +40,8 @@ data_ov046_0214840c kind:data(any) addr:0x0214840c
 data_ov046_02148414 kind:data(any) addr:0x02148414
 data_ov046_0214841c kind:data(any) addr:0x0214841c
 data_ov046_02148438 kind:data(any) addr:0x02148438
-__sinit_code_02146c60_ov046.cpp kind:function(arm,size=0xb0) addr:0x02148454 local
-.p__sinit_code_02146c60_ov046.cpp kind:data(word) addr:0x02148504 local
+__sinit_bakubaku.cpp kind:function(arm,size=0xb0) addr:0x02148454 local
+.p__sinit_bakubaku.cpp kind:data(word) addr:0x02148504 local
 @3413 kind:data(any) addr:0x02148520 local
 @3858 kind:data(any) addr:0x02148528 local
 @3419 kind:data(any) addr:0x02148530 local

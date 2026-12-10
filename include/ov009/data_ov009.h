@@ -1,8 +1,8 @@
 #pragma once
 
 #include "types.h"
-#include "main/code_0200bed4.h"
-#include "main/code_0200aed8.h"
+#include "main/sub_oam.h"
+#include "main/bounds_outside_view.h"
 
 // code_020db198
 extern OamSourceEntry *data_ov009_020db198[];

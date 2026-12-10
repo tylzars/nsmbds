@@ -2,15 +2,15 @@
 
 #include "types.h"
 #include "ov000/code_020c4608.h"
-#include "ov000/code_020ac7bc.h"
+#include "ov000/tile_contact_find.h"
 #include "ov010/unk_types.h"
-#include "itcm/code_01fff93c.h"
+#include "itcm/tile_map_view.h"
 #include "ov000/code_020b16a0.h"
 #include "ov000/code_020bbbdc.h"
 #include "ov000/code_020b063c.h"
 #include "main/code_020018ec.h"
 #include "main/code_020030d8.h"
-#include "main/code_0200a234.h"
+#include "main/file_slot.h"
 #include "ov000/code_020af0cc.h"
 
 struct Unk020b7f28A {

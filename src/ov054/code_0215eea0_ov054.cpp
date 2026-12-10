@@ -5,7 +5,7 @@
 #include "main/code_02009560.h"
 #include "main/code_02016e98.h"
 #include "main/code_02005eb0.h"
-#include "main/code_0200aed8.h"
+#include "main/bounds_outside_view.h"
 #include "main/code_0200da60.h"
 #include "main/code_02010c18.h"
 #include "main/code_020119e8.h"
@@ -15,7 +15,7 @@
 #include "ov000/code_020a25ac.h"
 #include "ov000/code_020bd0cc.h"
 #include "ov054/code_02152840_ov054.h"
-#include "ov000/code_020a12dc.h"
+#include "ov000/course_scene.h"
 
 void CourseIntroScreen::LoadCourseFiles() {
     InitMainScreenVram();

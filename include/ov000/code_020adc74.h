@@ -1,7 +1,7 @@
 #pragma once
 
 #include "types.h"
-#include "main/code_0201da28.h"
+#include "main/smoothed_value.h"
 
 class TileMapView;
 class QuadGrid;

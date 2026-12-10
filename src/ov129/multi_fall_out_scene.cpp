@@ -1,0 +1,621 @@
+#include "ov129/code_0210fc14_ov129.h"
+#include "autoload_2/code_02045760.h"
+#include "ov129/code_02111158_ov129.h"
+#include "ov129/data_ov129.h"
+#include "ov129/code_02112668_ov129.h"
+#include "autoload_2/code_02043380.h"
+#include "code_02061d7c.h"
+#include "code_02063894.h"
+#include "code_0206320c.h"
+#include "code_02066e64.h"
+#include "code_02066e98.h"
+#include "code_02067258.h"
+#include "autoload_3/data_0208b4c4.h"
+#include "main/code_02010094.h"
+#include "autoload_3/data_0208b584.h"
+#include "autoload_2/data_02080304.h"
+#include "ov129/code_02113bb4_ov129.h"
+#include "main/code_02025f50.h"
+#include "main/code_02007f70.h"
+#include "main/minigames_text_screen.h"
+#include "ov127/matrix_entry.h"
+#include "ov129/live_scene.h"
+#include "ov129/code_020c3020_ov129.h"
+#include "ov129/code_020c5748_ov129.h"
+#include "registers.h"
+#include "code_020625d8.h"
+#include "code_02055adc.h"
+#include "code_01ffc968.h"
+
+const u16 gMultiDrawingBgColors[16] = {0, 0, 0x7fff, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0};
+
+static inline s16 func_ov129_0211baac_inline(volatile s16 *sourcePtr) {
+    return *sourcePtr;
+}
+
+static inline BOOL func_ov129_02114414_inline(u32 touchIndex) {
+    if (gTouchRecords[touchIndex].mDown != 0 && gTouchRecords[touchIndex].mDownChanged != 0) {
+        return TRUE;
+    }
+    return FALSE;
+}
+
+static inline const s16 *func_ov129_02112668_inline(s32 i) {
+    return &data_02080304[i];
+}
+
+inline Vector::Vector() {}
+
+MultiRibbon::MultiRibbon() {
+    mStatus = 0;
+}
+
+FallOutMarker::FallOutMarker() {}
+
+Process *CreateMultiFallOutScene() {
+    return new MultiFallOutScene();
+}
+
+void MultiFallOutScene::LoadBgAndObjGraphics() {
+    void *objCharData = LoadFileToHeapAndStoreCache(FILE_MG_TRAMPOLINE_US_D_2D_MGVS_TRAMPOLINE_NCG_BIN);
+    void *objPaletteData = LoadFileToHeapAndStoreCache(FILE_MG_TRAMPOLINE_D_2D_MGVS_TRAMPOLINE_NCL_BIN);
+    void *backgroundCharData = LoadFileToHeapAndStoreCache(FILE_MG_TRAMPOLINE_D_2D_MGVS_BG_TRAMPOLINE_NCG_BIN);
+    void *backgroundScreenData = LoadFileToHeapAndStoreCache(FILE_MG_TRAMPOLINE_D_2D_MGVS_BG_TRAMPOLINE_NSC_BIN);
+    void *backgroundPaletteData = LoadFileToHeapAndStoreCache(FILE_MG_TRAMPOLINE_D_2D_MGVS_BG_TRAMPOLINE_NCL_BIN);
+    reg_G2_BG2CNT = (reg_G2_BG2CNT & ~3) | 2;
+    reg_G2_BG2CNT = (reg_G2_BG2CNT & 0x43) | 0x8008;
+    reg_G2_BG2CNT &= ~0x40;
+    MIi_CpuClear16(0, G2_GetBG2CharPtr(), 0x4c00);
+    UncompressToHalfwords(backgroundCharData, BG2_CHAR_U8() + 0x4c00);
+    UncompressToHalfwords(backgroundScreenData, G2_GetBG2ScrPtr());
+    GX_LoadBGPltt(backgroundPaletteData, 288, 224);
+    reg_G2_BG1CNT = (reg_G2_BG1CNT & ~3) | 1;
+    reg_G2_BG1CNT = (reg_G2_BG1CNT & 0x43) | 0x410;
+    reg_G2_BG3CNT = (reg_G2_BG3CNT & ~3) | 1;
+    reg_G2_BG3CNT = (reg_G2_BG3CNT & 0x43) | 0x618;
+    reg_G2_BG3CNT &= ~0x40;
+    UncompressToHalfwords(objCharData, OBJ_VRAM_PTR);
+    GX_LoadOBJPltt(objPaletteData, 0, 96);
+    FreeBlockIfNotNull(backgroundCharData);
+    FreeBlockIfNotNull(backgroundScreenData);
+    FreeBlockIfNotNull(backgroundPaletteData);
+    FreeBlockIfNotNull(objCharData);
+    FreeBlockIfNotNull(objPaletteData);
+    InitDrawingBgs();
+}
+
+s32 MultiFallOutScene::TryInitOnCreate() {
+    LoadBgAndObjGraphics();
+    gMainDispcntFlags = 29;
+    G3X_SetFog(0, 0, 2, 0x1000);
+    reg_G3X_DISP3DCNT = (reg_G3X_DISP3DCNT & ~0x3000) | 8;
+    reg_G2_BG0CNT = (reg_G2_BG0CNT & ~3) | 1;
+    s32 cameraDepth = FX_Div(0xc0000, data_02080304[0x100]);
+    s32 v5 = 0;
+    s32 v6 = 0;
+    s32 v7 = 0;
+    s32 upMagnitude = 0x1000;
+    s32 flippedUpValue = -upMagnitude;
+    s32 fovAngle = 0x400;
+    s32 v11 = 0;
+    s32 targetHeight = 0x86000;
+    for (s32 i = 0; i < 4; i++) {
+        if ((gParticipantFlags[i] & 2) != 0) {
+            Camera *firstCamera;
+            Camera *secondCamera;
+            if ((u8) i == 255) {
+                firstCamera = gFirstCamera;
+            } else {
+                firstCamera = &((MultiCameraScene *) gLiveScene)->mCameras[(u8) i * 2];
+            }
+            if ((u8) i == 255) {
+                secondCamera = gSecondCamera;
+            } else {
+                secondCamera = &((MultiCameraScene *) gLiveScene)->mCameras[(u8) i * 2 + 1];
+            }
+            if (GetPlayerSide(i) == 0) {
+                firstCamera->mCamTarget.x = v7;
+                firstCamera->mCamTarget.y = -targetHeight;
+                firstCamera->mCamTarget.z = v7;
+                firstCamera->mCamPos.x = v7;
+                firstCamera->mCamPos.y = v7;
+                firstCamera->mCamPos.z = cameraDepth;
+                firstCamera->mFovAngle = fovAngle;
+                firstCamera->RefreshMatrices();
+                secondCamera->mCamTarget.x = v11;
+                secondCamera->mCamTarget.y = targetHeight;
+                secondCamera->mCamTarget.z = v11;
+                secondCamera->mCamPos.x = v11;
+                secondCamera->mCamPos.y = v11;
+                secondCamera->mCamPos.z = cameraDepth;
+                secondCamera->mFovAngle = fovAngle;
+                secondCamera->RefreshMatrices();
+            } else {
+                firstCamera->mCamTarget.x = v5;
+                firstCamera->mCamTarget.y = targetHeight;
+                firstCamera->mCamTarget.z = v5;
+                firstCamera->mCamPos.x = v5;
+                firstCamera->mCamPos.y = v5;
+                firstCamera->mCamPos.z = cameraDepth;
+                firstCamera->mFovAngle = fovAngle;
+                firstCamera->mCamUp.x = v5;
+                firstCamera->mCamUp.y = flippedUpValue;
+                firstCamera->mCamUp.z = v5;
+                firstCamera->RefreshMatrices();
+                secondCamera->mCamTarget.x = v6;
+                secondCamera->mCamTarget.y = -targetHeight;
+                secondCamera->mCamTarget.z = v6;
+                secondCamera->mCamPos.x = v6;
+                secondCamera->mCamPos.y = v6;
+                secondCamera->mCamPos.z = cameraDepth;
+                secondCamera->mFovAngle = fovAngle;
+                secondCamera->mCamUp.x = v6;
+                secondCamera->mCamUp.y = flippedUpValue;
+                secondCamera->mCamUp.z = v6;
+                secondCamera->RefreshMatrices();
+            }
+        }
+    }
+    if (mSlots->TryInitArray(3) == 0) {
+        return 0;
+    }
+    InitMultiRibbons(mRibbons, 6);
+    PTR_AT(LivePool, this, 0x28d4)->InitSlots(mMarkers, 72, 8);
+    SetScreenGap(16);
+    ResetForStartCode(-1);
+    return 1;
+}
+
+void MultiFallOutScene::ResetForStartCode(s32 startCode) {
+    G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 1, 46, 16, 16);
+    for (s32 i = 0; i < 4; i++) {
+        mSwipeStartPos[i].x = 0;
+        mSwipeStartPos[i].y = 0;
+        mTouchPos[i].x = 0;
+        mTouchPos[i].y = 0;
+        mIsSwiping[i] = 0;
+        mSwipeFinished[i] = 0;
+    }
+    mRoundIndex = 0;
+    if ((u32) mRoundIndex > 9998) {
+        mRoundIndex = 9998;
+    }
+    ResetEachObjectAndCounters(mRoundIndex);
+    gObjectCount = 1;
+    ClearMultiRibbonStatusesAndCounts(mRoundIndex);
+    PTR_AT(LivePool, this, 0x28d4)->ClearSlots();
+    mTouchEnabled = 0;
+    mIsObjectDrawHidden = 0;
+    MIi_CpuClear16(0, G2_GetBG3CharPtr(), 0xc000);
+    EnterIntroTimer();
+}
+
+BOOL MultiFallOutScene::TryAllowSceneFinish(s32 a) {
+    return TRUE;
+}
+
+void MultiFallOutScene::EnterIntroTimer() {
+    mTimer = 90;
+    mUnk_29f4 = 0x1000;
+    mHandlerFunc = &MultiFallOutScene::AdvanceIntroTimer;
+}
+
+void MultiFallOutScene::AdvanceIntroTimer() {
+    mTimer -= 1;
+    if (mTimer != 0) {
+        return;
+    }
+    EnterLaunchObjects();
+}
+
+void MultiFallOutScene::EnterLaunchObjects() {
+    mTimer = 600;
+    mTouchEnabled = 1;
+    StartSpreadLaunchTimers();
+    mHandlerFunc = &MultiFallOutScene::AdvanceObjectsUntilFallOutsUsedUp;
+}
+
+void MultiFallOutScene::AdvanceObjectsUntilFallOutsUsedUp() {
+    AdvanceMultiRibbons();
+    AdvanceEachObject();
+    if (ApproachTargetValue(&mTimer, 0, 1) != 0 && gObjectCount < 3) {
+        AddObjectAndStartTimer();
+        mTimer = 600;
+    }
+    if (gFallOutsRemainingBySide[1] != 0 && gFallOutsRemainingBySide[0] != 0) {
+        return;
+    }
+    mTouchEnabled = 0;
+    EnterEndLaunchUp();
+}
+
+void MultiFallOutScene::EnterEndLaunchUp() {
+    StartEachObjectLaunchUp();
+    SetLowMusicTargetBigStepFlagOn();
+    mTimer = 90;
+    mHandlerFunc = &MultiFallOutScene::AdvanceEndTimerThenShowResult;
+}
+
+void MultiFallOutScene::AdvanceEndTimerThenShowResult() {
+    AdvanceEachObject();
+    if (ApproachTargetValue(&mTimer, 0, 1) == 0) {
+        return;
+    }
+    if (DoesEveryObjectHaveClearPosYHandler() == 0) {
+        return;
+    }
+    if (GetPlayerSide(gOwnParticipantIndex) != 0) {
+        if (gFallOutsRemainingBySide[1] != 0) {
+            StartLiveSceneState(9);
+        } else {
+            StartLiveSceneState(11);
+        }
+    } else {
+        if (gFallOutsRemainingBySide[0] != 0) {
+            StartLiveSceneState(9);
+        } else {
+            StartLiveSceneState(11);
+        }
+    }
+    mHandlerFunc = &MultiFallOutScene::NopHandler;
+}
+
+void MultiFallOutScene::NopHandler() {}
+
+void MultiFallOutScene::AdvanceSwipe() {
+    if (mTouchEnabled == 0) {
+        return;
+    }
+    s32 i;
+    for (i = 0; i < 4; i++) {
+        if ((gParticipantFlags[i] & 2) != 0) {
+            if (mSwipeFinished[i] != 0) {
+                mIsSwiping[i] = 0;
+                continue;
+            }
+            BOOL isNewPress = func_ov129_02114414_inline(i);
+            if (isNewPress != 0) {
+                mTouchPos[i].x = gTouchRecords[i].mX;
+                mSwipeStartPos[i].x = mTouchPos[i].x;
+                mTouchPos[i].y = gTouchRecords[i].mY;
+                mSwipeStartPos[i].y = mTouchPos[i].y;
+                mIsSwiping[i] = 1;
+                mSwipeSoundHandle = 0;
+            }
+            if (mIsSwiping[i] == 1) {
+                if (gTouchRecords[i].mDown != 0) {
+                    s32 touchColumn = gTouchRecords[i].mX;
+                    s32 touchRow = gTouchRecords[i].mY;
+                    s32 startColumn;
+                    s32 startRow;
+                    s32 endColumn;
+                    s32 endRow;
+                    if (IsPlayerOnOtherSide(i) != 0) {
+                        startColumn = (s16) (255 - mTouchPos[i].x);
+                        startRow = (s16) (-1 - mTouchPos[i].y);
+                        endColumn = (s16) (255 - touchColumn);
+                        endRow = (s16) (-1 - touchRow);
+                    } else {
+                        startColumn = mTouchPos[i].x;
+                        startRow = mTouchPos[i].y;
+                        endColumn = touchColumn;
+                        endRow = touchRow;
+                    }
+                    DrawLine(startColumn, startRow, endColumn, endRow, 2, 4);
+                    mTouchPos[i].x = touchColumn;
+                    mTouchPos[i].y = touchRow;
+                    mSwipeSoundHandle = StartOrRenewEntryIdAndSetupTracks(
+                        mSwipeSoundHandle, 1, 319, 2, 0, ComputeSoundPanFromFixedX(mTouchPos[i].x << 12), 0, 0);
+                } else {
+                    BOOL isReleased = gTouchRecords[i].mDown == 0 && gTouchRecords[i].mDownChanged != 0;
+                    if (isReleased != 0) {
+                        mSwipeFinished[i] = 1;
+                    }
+                }
+            }
+        }
+    }
+}
+
+s32 MultiFallOutScene::AdvanceOnExecute() {
+    PTR_AT(LivePool, this, 0x28d4)->UpdateLiveItems();
+    (this->*mHandlerFunc)();
+    AdvanceSwipe();
+    return 1;
+}
+
+s32 data_ov129_0211ba6c[3] = {0x13, 0x1a, 0x2f};
+s32 gIsFrameStartBlockedByFade = 1;
+
+s32 MultiFallOutScene::DrawObject() {
+    PTR_AT(LivePool, this, 0x28d4)->DrawLiveItems();
+    Vector lightDirection;
+    lightDirection.x = 0;
+    lightDirection.y = 0;
+    lightDirection.z = -4088;
+    RotateYZ(lightDirection, -0x4000);
+    reg_G3_LIGHT_VECTOR = ((s16) lightDirection.x >> 3 & 0x3ff) | (((s16) lightDirection.y >> 3 & 0x3ff) << 10) |
+                          (((s16) lightDirection.z >> 3 & 0x3ff) << 20);
+    reg_G3_LIGHT_COLOR = 0x7fff;
+    reg_G3_LIGHT_COLOR = 0x40007fff;
+    if (gCurrentCameraIndex == 1) {
+        s32 upperMarkerColumn = 110;
+        s32 upperRemaining;
+        if (GetPlayerSide(gOwnParticipantIndex) != 0) {
+            upperRemaining = gFallOutsRemainingBySide[0];
+        } else {
+            upperRemaining = gFallOutsRemainingBySide[1];
+        }
+        for (s32 i = 0; i < 3; i++) {
+            if (i >= upperRemaining) {
+                DrawMatrixEntryOnUpperAsIs(gMultiEntryLists[1], upperMarkerColumn, 12, NULL);
+            } else {
+                DrawEntriesOnUpper(gFallOutsRemainingEntries, upperMarkerColumn, 12, -1, -1);
+            }
+            upperMarkerColumn += 18;
+        }
+    } else {
+        s32 lowerMarkerColumn = 110;
+        s32 lowerRemaining;
+        if (GetPlayerSide(gOwnParticipantIndex) != 0) {
+            lowerRemaining = gFallOutsRemainingBySide[1];
+        } else {
+            lowerRemaining = gFallOutsRemainingBySide[0];
+        }
+        for (s32 i = 0; i < 3; i++) {
+            if (i >= lowerRemaining) {
+                DrawMatrixEntryOnLowerAsIs(gMultiEntryLists[1], lowerMarkerColumn, 180, NULL);
+            } else {
+                DrawEntriesOnLower(gFallOutsRemainingEntries, lowerMarkerColumn, 180, -1, -1);
+            }
+            lowerMarkerColumn += 18;
+        }
+    }
+    if (mIsObjectDrawHidden == 0) {
+        WriteLightsAndDrawEachObject();
+        DrawMultiRibbons();
+    }
+    return 1;
+}
+
+s32 MultiFallOutScene::Release() {
+    return 1;
+}
+
+KindTableRecord gMultiFallOutSceneRecord = {{CreateMultiFallOutScene, 0x178, 0x178}, 1, 0xd, data_ov129_0211ba6c};
+
+u32 gMultiPixelRowScratch;
+
+BOOL MultiFallOutScene::TryAllocRibbonForPlayer(TouchPoint *startPoint, TouchPoint *endPoint, s32 player) {
+    startPoint->mPosY += 36;
+    endPoint->mPosY += 36;
+    BOOL isMirrored = FALSE;
+    if (GetPlayerSide(player) != 0) {
+        isMirrored = TRUE;
+        startPoint->mPosX = 256 - startPoint->mPosX;
+        startPoint->mPosY = -startPoint->mPosY;
+        endPoint->mPosX = 256 - endPoint->mPosX;
+        endPoint->mPosY = -endPoint->mPosY;
+    }
+    TouchPoint mirroredStart;
+    TouchPoint mirroredEnd;
+    mirroredStart.mPosX = startPoint->mPosX;
+    mirroredStart.mPosY = startPoint->mPosY;
+    mirroredEnd.mPosX = endPoint->mPosX;
+    mirroredEnd.mPosY = endPoint->mPosY;
+    return TryAllocMultiRibbonFromPoints(&mirroredStart, &mirroredEnd, isMirrored) != NULL;
+}
+
+BOOL MultiFallOutScene::TryContinueVBlankWrite() {
+    if (MultiCameraScene::TryContinueVBlankWrite() == 0) {
+        return FALSE;
+    }
+    if (gCurrentCameraIndex == 0) {
+        gMainDispcntFlags |= 2;
+        gMainDispcntFlags &= ~8;
+        SetMainBg2Scroll(0, 0);
+        reg_G2_BG2OFS = 0;
+    } else {
+        gMainDispcntFlags &= ~2;
+        gMainDispcntFlags |= 8;
+        SetMainBg2Scroll(0, 192);
+        reg_G2_BG2OFS = 0xc00000;
+    }
+    return TRUE;
+}
+
+s32 MultiFallOutScene::UpdateOnVBlank() {
+    return MultiCameraScene::UpdateOnVBlank() != 0;
+}
+
+BOOL MultiFallOutScene::TryContinueFrameStart() {
+    if (LiveScene::TryContinueFrameStart() == 0) {
+        return FALSE;
+    }
+    if (gLastSetObjectFade->IsFadeClear() != 0) {
+        gIsFrameStartBlockedByFade = 0;
+    } else if (gLastSetObjectFade->IsFading() != 0) {
+        gIsFrameStartBlockedByFade = 1;
+    }
+    if (gIsFrameStartBlockedByFade != 0) {
+        return FALSE;
+    }
+    s32 v1 = 0;
+    s32 v2 = 0;
+    s32 v3 = 0;
+    for (s32 i = 0; i < 4; i++) {
+        if ((gParticipantFlags[i] & 2) != 0 && mSwipeFinished[i] != 0) {
+            if (mSwipeStartPos[i].x < 24 && mTouchPos[i].x < 24 || mSwipeStartPos[i].x > 232 && mTouchPos[i].x > 232) {
+                StartSound(NCS_SE_SYS_BUZZER);
+            } else {
+                TouchPoint startPoint;
+                TouchPoint endPoint;
+                startPoint.mPosX = func_ov129_0211baac_inline(&mSwipeStartPos[i].x);
+                startPoint.mPosY = mSwipeStartPos[i].y;
+                endPoint.mPosX = mTouchPos[i].x;
+                endPoint.mPosY = mTouchPos[i].y;
+                if (TryAllocRibbonForPlayer(&startPoint, &endPoint, i) != 0) {
+                    s32 startColumn = mSwipeStartPos[i].x;
+                    s32 endColumn = mTouchPos[i].x;
+                    mUnk_29f4 += 128;
+                    StartSoundWithPanFromFixedX(NCS_SE_MGS_TRPOL2, (startColumn + endColumn) << 11);
+                } else {
+                    StartSound(NCS_SE_SYS_BUZZER);
+                }
+            }
+            if (IsPlayerOnOtherSide(i) != 0) {
+                MIi_CpuClear16(v1, G2_GetBG1CharPtr(), 0x6000);
+            } else {
+                MIi_CpuClear16(v2, G2_GetBG3CharPtr(), 0x6000);
+            }
+            mIsSwiping[i] = v3;
+            mSwipeFinished[i] = v3;
+        }
+    }
+    return TRUE;
+}
+
+void MultiFallOutScene::InitDrawingBgs() {
+    mIsMainDrawn = 1;
+    mDrawingBgIndex = 1;
+    u16 screenEntry = 0x1000;
+    u8 *lowerCharPtr;
+    u8 *upperCharPtr;
+    s32 entryIndex;
+    u16 *lowerScreenPtr = BG3_SCR_U16();
+    u16 *upperScreenPtr = BG1_SCR_U16();
+    lowerCharPtr = BG3_CHAR_U8();
+    upperCharPtr = BG1_CHAR_U8();
+    for (entryIndex = 0; entryIndex < 768; entryIndex++) {
+        MIi_CpuClear16(screenEntry, lowerScreenPtr, 2);
+        MIi_CpuClear16(screenEntry, upperScreenPtr, 2);
+        screenEntry = screenEntry + 1;
+        lowerScreenPtr++;
+        upperScreenPtr++;
+    }
+    MIi_CpuClear16(0, lowerCharPtr, 0x6000);
+    MIi_CpuClear16(0, upperCharPtr, 0x6000);
+    GX_LoadBGPltt(gMultiDrawingBgColors, 32, 32);
+}
+
+void MultiFallOutScene::StampLinePoint(s32 centerColumn, s32 centerRow, s32 color, s32 size) {
+    u8 *charBase;
+    s32 halfSize = size / 2;
+    u8 *rowPtr;
+    if (centerRow < 0) {
+        charBase = BG1_CHAR_U8();
+        centerRow += 192;
+    } else {
+        charBase = BG3_CHAR_U8();
+    }
+    s32 pixelColumn;
+    s32 pixelRow;
+    u32 *rowWordPtr;
+    s32 j;
+    s32 i;
+    i = 0;
+    pixelRow = centerRow - halfSize;
+    if (i < size) {
+        pixelRow = centerRow - halfSize;
+        do {
+            j = 0;
+            if (size > 0) {
+                if (j < size) {
+                    do {
+                        pixelColumn = j;
+                        pixelColumn += centerColumn - halfSize;
+                        if (pixelColumn >= 0 && pixelColumn < 256 && pixelRow >= 0 && pixelRow < 192) {
+                            rowPtr = charBase + (pixelRow / 8 * 32 + pixelColumn / 8) * 32;
+                            rowPtr += (pixelRow & 7) * 4;
+                            MIi_CpuCopy32(rowWordPtr = (u32 *) rowPtr, &gMultiPixelRowScratch, 4);
+                            s32 nibbleShift = (pixelColumn & 7) * 4;
+                            gMultiPixelRowScratch =
+                                gMultiPixelRowScratch & (-1 ^ 0xf << nibbleShift) | color << nibbleShift;
+                            MIi_CpuCopy32(&gMultiPixelRowScratch, rowWordPtr, 4);
+                        }
+                        j += 1;
+                    } while (j < size);
+                }
+            }
+            i++, pixelRow++;
+        } while (i < size);
+    }
+}
+
+s32 GetPlayerSide(s32 player) {
+    return player & 1;
+}
+
+BOOL IsPlayerOnOtherSide(s32 player) {
+    if ((gOwnParticipantIndex & 1) != 0) {
+        return (player & 1) == 0;
+    }
+    return (player & 1) != 0;
+}
+
+void FallOutMarker::StartAtPosWithIndex(PlaneVector *startPos, s16 imageIndex) {
+    mPos.mX = startPos->mX;
+    mPos.mY = startPos->mY;
+    s32 clampedColumn = mPos.mX;
+    if (clampedColumn < 0x20000) {
+        clampedColumn = 0x20000;
+    } else if (clampedColumn > 0xe0000) {
+        clampedColumn = 0xe0000;
+    }
+    mPos.mX = clampedColumn;
+    if (mPos.mY > 0) {
+        mVelocity.mX = 0;
+        mVelocity.mY = -0x400;
+    } else {
+        mVelocity.mX = 0;
+        mVelocity.mY = 0x400;
+    }
+    mSwayAngle = 0;
+    mSwayAmplitudeFactor = 0x1000;
+    mSwayAmplitude = 0x30000;
+    mImageIndex = imageIndex;
+    mIsActive = 1;
+    mTimer = 0x5a;
+}
+
+void FallOutMarker::UpdateLiveItem() {
+    if (ApproachTargetValueHalfword(&mTimer, 0, 1)) {
+        if (mImageIndex == 2) {
+            return;
+        }
+        RemoveFromOwnerList();
+        mIsActive = 0;
+        return;
+    }
+    mSwayAngle += 0x200;
+    mSwayAmplitude = (s32) (((s64) mSwayAmplitude * mSwayAmplitudeFactor + 0x800) >> 12);
+    if (mPos.mY > 0) {
+        mVelocity.mY -= 0x40;
+    } else {
+        mVelocity.mY += 0x40;
+    }
+    ApproachTargetValue(&mSwayAmplitudeFactor, 0x800, 16);
+    mPos.mX += mVelocity.mX;
+    mPos.mY += mVelocity.mY;
+}
+
+void FallOutMarker::DrawLiveItem() {
+    s32 swayedColumn =
+        mPos.mX + (s32) (((s64) mSwayAmplitude * data_02080304[((u16) mSwayAngle >> 4) * 2] + 0x800) >> 12);
+    DrawEntriesOnBoth(gFallOutMarkerImages[mImageIndex], (swayedColumn >> 12) + 23, mPos.mY >> 12, -1, -1);
+}
+
+void StartFallOutMarker(PlaneVector &startPos, s16 markerIndex) {
+    PlaneVector posCopy;
+    posCopy.mX = startPos.mX;
+    posCopy.mY = startPos.mY;
+    ((LivePool *) ((MultiFallOutScene *) gLiveScene)->mMarkerPool)->StartFirstFreeSlotAtPos(&posCopy, markerIndex);
+}
+
+FallOutMarker::~FallOutMarker() {}
+
+MultiRibbon::~MultiRibbon() {}
+
+inline MultiFallOutScene::~MultiFallOutScene() {}
+
+inline MultiRoamerTrapScene::MultiRoamerTrapScene() {}

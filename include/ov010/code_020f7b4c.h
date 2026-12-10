@@ -2,10 +2,10 @@
 
 #include "ov010/code_020f671c.h"
 #include "main/code_020030d8.h"
-#include "main/code_0200a234.h"
-#include "ov000/code_020986e0.h"
+#include "main/file_slot.h"
+#include "ov000/reactive_object.h"
 #include "ov000/code_020abcfc.h"
-#include "ov010/code_020f3860.h"
+#include "ov010/tile_follower_quad_grid.h"
 #include "types.h"
 
 struct TextureParams;

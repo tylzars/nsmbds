@@ -7,7 +7,7 @@
 #include "autoload_3/data_02085b10.h"
 #include "autoload_2/code_02045760.h"
 #include "main/code_02009560.h"
-#include "ov010/code_020cc2e0_ov010.h"
+#include "ov010/hanging_strip.h"
 #include "ov010/code_020d9fe4.h"
 #include "ov054/unk_types.h"
 #include "registers.h"

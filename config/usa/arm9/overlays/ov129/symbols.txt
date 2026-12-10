@@ -2086,42 +2086,42 @@ gExtraImageIndices kind:data(any) addr:0x021161f4
 gMultiTrapPointOffsets kind:data(any) addr:0x02116214
 gMultiRoamerCountByPattern kind:data(word[15]) addr:0x0211623c
 gMultiDrawingBgColors kind:data(any) addr:0x02116278
-__sinit_code_020b8920_ov129.cpp kind:function(arm,size=0x4) addr:0x02116298 local
-__sinit_code_020bd4d8_ov129.cpp kind:function(arm,size=0x194) addr:0x0211629c local
-__sinit_code_020c17dc_ov129.cpp kind:function(arm,size=0x17c) addr:0x02116430 local
+__sinit_live_scene.cpp kind:function(arm,size=0x4) addr:0x02116298 local
+__sinit_multi_character.cpp kind:function(arm,size=0x194) addr:0x0211629c local
+__sinit_multi_ribbon_character.cpp kind:function(arm,size=0x17c) addr:0x02116430 local
 __sinit_code_020ccd94_ov129.cpp kind:function(arm,size=0x1cc) addr:0x021165ac local
-__sinit_code_020d0b14_ov129.cpp kind:function(arm,size=0x238) addr:0x02116778 local
-__sinit_code_020d3018_ov129.cpp kind:function(arm,size=0x150) addr:0x021169b0 local
-__sinit_code_020d5f98_ov129.cpp kind:function(arm,size=0x98) addr:0x02116b00 local
-__sinit_code_020dbc74_ov129.cpp kind:function(arm,size=0x2ac) addr:0x02116b98 local
+__sinit_multi_piece_zone_scene.cpp kind:function(arm,size=0x238) addr:0x02116778 local
+__sinit_paddle_ball_scene.cpp kind:function(arm,size=0x150) addr:0x021169b0 local
+__sinit_multi_dice_scene.cpp kind:function(arm,size=0x98) addr:0x02116b00 local
+__sinit_multi_drop_bin_scene.cpp kind:function(arm,size=0x2ac) addr:0x02116b98 local
 __sinit_code_020e0a30_ov129.cpp kind:function(arm,size=0xa0) addr:0x02116e44 local
-__sinit_code_020e7260_ov129.cpp kind:function(arm,size=0x250) addr:0x02116ee4 local
-__sinit_code_020ead90_ov129.cpp kind:function(arm,size=0x2e0) addr:0x02117134 local
+__sinit_multi_find_scene.cpp kind:function(arm,size=0x250) addr:0x02116ee4 local
+__sinit_multi_pair_scene.cpp kind:function(arm,size=0x2e0) addr:0x02117134 local
 __sinit_code_020ee7e8_ov129.cpp kind:function(arm,size=0x150) addr:0x02117414 local
-__sinit_code_020f0ae8_ov129.cpp kind:function(arm,size=0x278) addr:0x02117564 local
-__sinit_code_020f53e4_ov129.cpp kind:function(arm,size=0x300) addr:0x021177dc local
-__sinit_code_020f9824_ov129.cpp kind:function(arm,size=0x290) addr:0x02117adc local
-__sinit_code_02102f9c_ov129.cpp kind:function(arm,size=0x1b4) addr:0x02117d6c local
+__sinit_multi_flyer_shot_scene.cpp kind:function(arm,size=0x278) addr:0x02117564 local
+__sinit_multi_catcher_scene.cpp kind:function(arm,size=0x300) addr:0x021177dc local
+__sinit_multi_grid_scene.cpp kind:function(arm,size=0x290) addr:0x02117adc local
+__sinit_multi_ball_scene.cpp kind:function(arm,size=0x1b4) addr:0x02117d6c local
 __sinit_code_021087ac_ov129.cpp kind:function(arm,size=0x1f4) addr:0x02117f20 local
-__sinit_code_02110428_ov129.cpp kind:function(arm,size=0x228) addr:0x02118114 local
-.p__sinit_code_020b8920_ov129.cpp kind:data(word) addr:0x0211833c local
-.p__sinit_code_020bd4d8_ov129.cpp kind:data(word) addr:0x02118340 local
-.p__sinit_code_020c17dc_ov129.cpp kind:data(word) addr:0x02118344 local
+__sinit_multi_roamer_trap_scene.cpp kind:function(arm,size=0x228) addr:0x02118114 local
+.p__sinit_live_scene.cpp kind:data(word) addr:0x0211833c local
+.p__sinit_multi_character.cpp kind:data(word) addr:0x02118340 local
+.p__sinit_multi_ribbon_character.cpp kind:data(word) addr:0x02118344 local
 .p__sinit_code_020ccd94_ov129.cpp kind:data(word) addr:0x02118348 local
-.p__sinit_code_020d0b14_ov129.cpp kind:data(word) addr:0x0211834c local
-.p__sinit_code_020d3018_ov129.cpp kind:data(word) addr:0x02118350 local
-.p__sinit_code_020d5f98_ov129.cpp kind:data(word) addr:0x02118354 local
-.p__sinit_code_020dbc74_ov129.cpp kind:data(word) addr:0x02118358 local
+.p__sinit_multi_piece_zone_scene.cpp kind:data(word) addr:0x0211834c local
+.p__sinit_paddle_ball_scene.cpp kind:data(word) addr:0x02118350 local
+.p__sinit_multi_dice_scene.cpp kind:data(word) addr:0x02118354 local
+.p__sinit_multi_drop_bin_scene.cpp kind:data(word) addr:0x02118358 local
 .p__sinit_code_020e0a30_ov129.cpp kind:data(word) addr:0x0211835c local
-.p__sinit_code_020e7260_ov129.cpp kind:data(word) addr:0x02118360 local
-.p__sinit_code_020ead90_ov129.cpp kind:data(word) addr:0x02118364 local
+.p__sinit_multi_find_scene.cpp kind:data(word) addr:0x02118360 local
+.p__sinit_multi_pair_scene.cpp kind:data(word) addr:0x02118364 local
 .p__sinit_code_020ee7e8_ov129.cpp kind:data(word) addr:0x02118368 local
-.p__sinit_code_020f0ae8_ov129.cpp kind:data(word) addr:0x0211836c local
-.p__sinit_code_020f53e4_ov129.cpp kind:data(word) addr:0x02118370 local
-.p__sinit_code_020f9824_ov129.cpp kind:data(word) addr:0x02118374 local
-.p__sinit_code_02102f9c_ov129.cpp kind:data(word) addr:0x02118378 local
+.p__sinit_multi_flyer_shot_scene.cpp kind:data(word) addr:0x0211836c local
+.p__sinit_multi_catcher_scene.cpp kind:data(word) addr:0x02118370 local
+.p__sinit_multi_grid_scene.cpp kind:data(word) addr:0x02118374 local
+.p__sinit_multi_ball_scene.cpp kind:data(word) addr:0x02118378 local
 .p__sinit_code_021087ac_ov129.cpp kind:data(word) addr:0x0211837c local
-.p__sinit_code_02110428_ov129.cpp kind:data(word) addr:0x02118380 local
+.p__sinit_multi_roamer_trap_scene.cpp kind:data(word) addr:0x02118380 local
 gPlayerOrder kind:data(any) addr:0x021183a0
 _ZTV9LiveScene kind:data(word[34]) addr:0x021183b0
 _ZTV22MultiSingleCameraScene kind:data(word[34]) addr:0x02118438

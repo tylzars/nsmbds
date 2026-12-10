@@ -1,4 +1,4 @@
-#include "ov000/code_020bd6b4.h"
+#include "ov000/sub_screen.h"
 #include "ov052/code_0215c29c.h"
 #include "ov054/code_0216f12c_ov054.h"
 

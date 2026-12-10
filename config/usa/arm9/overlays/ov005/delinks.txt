@@ -5,7 +5,7 @@
     .bss        start:0x020ccda0 end:0x020ccda0 kind:bss align:32
 
 // provisional: file name and boundaries
-src/ov005/code_020cc2e0_ov005.cpp:
+src/ov005/save_reset_scene.cpp:
     complete
     .text       start:0x020cc2e0 end:0x020ccd18
     .rodata     start:0x020ccd18 end:0x020ccd38

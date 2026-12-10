@@ -65,10 +65,10 @@ gRemainingOffsetYByIndex kind:data(any) addr:0x0217b2bc
 gRemainingOffsetXByIndex kind:data(any) addr:0x0217b2c8
 gChildStartYByRow kind:data(any) addr:0x0217b2d4
 gCreateTimerValues kind:data(any) addr:0x0217b2e0
-__sinit_code_021799c0_ov078.cpp kind:function(arm,size=0x50) addr:0x0217b2f0 local
-__sinit_code_0217aa48_ov078.cpp kind:function(arm,size=0x24) addr:0x0217b340 local
-.p__sinit_code_021799c0_ov078.cpp kind:data(word) addr:0x0217b364 local
-.p__sinit_code_0217aa48_ov078.cpp kind:data(word) addr:0x0217b368 local
+__sinit_hojiro.cpp kind:function(arm,size=0x50) addr:0x0217b2f0 local
+__sinit_hojiro_creator.cpp kind:function(arm,size=0x24) addr:0x0217b340 local
+.p__sinit_hojiro.cpp kind:data(word) addr:0x0217b364 local
+.p__sinit_hojiro_creator.cpp kind:data(word) addr:0x0217b368 local
 @3704 kind:data(any) addr:0x0217b380 local
 @3702 kind:data(any) addr:0x0217b388 local
 gHojiroRecord kind:data(any) addr:0x0217b390 ambiguous

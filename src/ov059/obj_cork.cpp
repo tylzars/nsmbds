@@ -1,0 +1,117 @@
+#include "ov059/obj_cork.h"
+#include "main/code_020119e8.h"
+#include "ov059/unk_types.h"
+#include "autoload_3/data_0208b6e8.h"
+#include "autoload_2/code_0204c568.h"
+#include "main/code_02009560.h"
+#include "main/code_02021d78.h"
+#include "code_02044cc8.h"
+
+inline Vector::Vector() {}
+
+Process *CreateObjCork(void) {
+    return new ObjCork;
+}
+
+BOOL LoadObjCorkNsbmd(void) {
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_OBJ_CORK_NSBMD, 0);
+    return TRUE;
+}
+
+BOOL ObjCork::TryCreateModelsOrLocateTexture() {
+    return mObjCorkNsbmd.InitModelRenderObject(FindSlotFileData(FILE_ENEMY_OBJ_CORK_NSBMD), 0, 0) != 0;
+}
+
+BOOL ObjCork::SetCurrentFunc(ObjCorkFn newFunc, s32 funcArgument) {
+    if (mCurrentFunc != newFunc) {
+        if (mCurrentFunc != 0) {
+            mCurrentFuncStep = -1;
+            (this->*mCurrentFunc)(funcArgument);
+        }
+        mCurrentFunc = newFunc;
+        mCurrentFuncStep = 0;
+        (this->*mCurrentFunc)(funcArgument);
+    }
+    return TRUE;
+}
+
+void ObjCork::AdvanceCurrentFunc(s32 funcArgument) {
+    (this->*mCurrentFunc)(funcArgument);
+}
+
+BOOL ObjCork::func_ov059_02174514(s32 a) {
+    s8 step = mCurrentFuncStep;
+    if (step == 0) {
+        mCurrentFuncStep = step + 1;
+    }
+    return TRUE;
+}
+
+BOOL ObjCork::AdvanceMoveSpinAndEmit(s32 a) {
+    s8 step = mCurrentFuncStep;
+    if (step == 0) {
+        mCurrentFuncStep = step + 1;
+        mVelocity.x = 0;
+        mVelocity.y = 0x8000;
+        mVelocity.z = 0;
+        mTargetVelocity.x = 0;
+        mTargetVelocity.y = 0x8000;
+        mTargetVelocity.z = 0;
+        mVerticalAcceleration = 0;
+        StartSoundId(SE_OBJ_CORK_PON, &mPos);
+    } else if (step != -1) {
+        if (RequestEndIfOutOfBounds(0) != 0) {
+            return TRUE;
+        }
+        AdvancePosByVelocity();
+        mRotation.mAngleX = mRotation.mAngleX + 0x1000;
+        Vector emitterPos = mPos;
+        emitterPos.y -= 0x18000;
+        mUnk_4f8 = KeepOrAddEmitterEntry(mUnk_4f8, 0x9a, emitterPos, NULL, NULL, NULL, NULL);
+    }
+    return TRUE;
+}
+
+s32 ObjCork::TryInitOnCreate() {
+    if (TryCreateFittedHeap(0x40, gProcessHeap) == 0) {
+        return FALSE;
+    }
+    mPendingReactions = 1;
+    mBoundsOffset.mX = 0;
+    mBoundsOffset.mY = 0;
+    mEndBoundsSize.mX = 0x18;
+    mEndBoundsSize.mY = 0x30;
+    mViewBoundsSize.mX = 0x18;
+    mViewBoundsSize.mY = 0x30;
+    mScale.x = 0x1000;
+    mScale.y = 0x1000;
+    mScale.z = 0x1000;
+    mRotation.mAngleX = 0;
+    mUnk_484.InitWithBounds(this, -0xc000, 0x18000, 0xc000, -0x18000, NULL, NULL, NULL, 0, 0, NULL);
+    mUnk_484.AddToList();
+    mUnk_4f8 = 0;
+    mCurrentFunc = 0;
+    SetCurrentFunc(&ObjCork::func_ov059_02174514, 0);
+    return TRUE;
+}
+
+BOOL ObjCork::AdvanceNormalState() {
+    AdvanceCurrentFunc(0);
+    mUnk_484.RefreshBounds();
+    return TRUE;
+}
+
+s32 ObjCork::DrawObject() {
+    WriteTranslationMatrix(&gScratchMatrix, mPos.x, mPos.y, mPos.z);
+    ConcatRotationMatrixX(&gScratchMatrix, mRotation.mAngleX);
+    mObjCorkNsbmd.mDrawMatrix = gScratchMatrix;
+    mObjCorkNsbmd.DrawWithScale(&mScale);
+    return TRUE;
+}
+
+s32 ObjCork::Release() {
+    mUnk_484.RemoveFromList();
+    return TRUE;
+}
+
+ProcessKindRecord gObjCorkRecord = {{CreateObjCork, 0xcd, 0xfc}, LoadObjCorkNsbmd};

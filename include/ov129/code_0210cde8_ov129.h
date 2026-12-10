@@ -2,7 +2,7 @@
 
 #include "types.h"
 #include "ov129/unk_types.h"
-#include "ov129/code_020bfab8_ov129.h"
+#include "ov129/entries_and_counters.h"
 #include "ov130/code_02124a70_ov130.h"
 #include "main/code_020030d8.h"
 #include "ov127/data_ov127.h"

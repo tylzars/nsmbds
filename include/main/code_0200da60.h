@@ -1,7 +1,7 @@
 #pragma once
 
 #include "types.h"
-#include "main/code_0200bed4.h"
+#include "main/sub_oam.h"
 #include "main/code_02006b64.h"
 
 struct RowFifteenOverlayEntry {

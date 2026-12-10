@@ -2,7 +2,7 @@
 
 #include "types.h"
 #include "main/code_02018fb8.h"
-#include "main/code_0200a234.h"
+#include "main/file_slot.h"
 #include "main/code_0201fe74.h"
 #include "code_02057b94.h"
 #include "code_0205339c.h"

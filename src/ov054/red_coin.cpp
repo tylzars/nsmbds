@@ -1,0 +1,270 @@
+#include "ov054/code_02152840_ov054.h"
+#include "main/code_020119e8.h"
+#include "ov000/reactive_object.h"
+#include "ov010/code_02108bec.h"
+#include "ov054/code_0216ee54_ov054.h"
+#include "autoload_3/data_02085880.h"
+#include "autoload_3/data_02088b4c.h"
+#include "autoload_3/data_0208af3c.h"
+#include "autoload_3/data_0208b6e8.h"
+#include "autoload_3/data_02085c24.h"
+#include "autoload_3/data_0208596c.h"
+#include "main/code_02025a44.h"
+#include "autoload_2/code_0204c568.h"
+#include "main/main_oam.h"
+#include "main/code_020204d0.h"
+#include "main/code_02022a50.h"
+#include "ov010/code_020e4ef8.h"
+#include "main/code_02006b64.h"
+
+RedCoinFn gRedCoinUntilFlagSetFuncEntry = &RedCoin::AdvanceUntilFlagSet;
+RedCoinFn gRedCoinDefaultFuncEntry = &RedCoin::AdvanceCollectUntilFlagClear;
+RedCoinFn gRedCoinJumpAndPulseFuncEntry = &RedCoin::AdvanceJumpAndPulse;
+
+BoundsRecord gRedCoinBoundsRecord = {-0x8000, 0x10000, 0x8000, 0, NULL, NULL, NULL};
+ProcessKindRecord gRedCoinRecord = {{CreateRedCoin, 0x50, 0x5f}, 0};
+
+extern "C" const u16 gRedCoinImageSequence[4] = {0, 1, 0xe, 1};
+extern "C" const u32 gRedCoinContentKinds[3] = {0x1088, 0x1089, 0x1087};
+
+inline Vector::Vector() {}
+
+inline ModelObject::~ModelObject() {}
+
+inline RedCoin::~RedCoin() {}
+
+Process *CreateRedCoin(void) {
+    return new RedCoin;
+}
+
+BOOL RedCoin::SetCurrentFunc(RedCoinFn *newFuncEntry) {
+    if (mCurrentFuncEntry != newFuncEntry) {
+        if (mCurrentFuncEntry != NULL) {
+            mCurrentFuncStep = -1;
+            (this->*(*mCurrentFuncEntry))();
+        }
+        mCurrentFuncEntry = newFuncEntry;
+        mCurrentFuncStep = 0;
+        (this->*(*mCurrentFuncEntry))();
+    }
+    return TRUE;
+}
+
+void RedCoin::AdvanceCurrentFuncOrDefault() {
+    if (mCurrentFuncEntry == NULL) {
+        SetCurrentFunc(&gRedCoinDefaultFuncEntry);
+    }
+    (this->*(*mCurrentFuncEntry))();
+}
+
+BOOL RedCoin::TryCollectOnContact() {
+    if ((mBounds.mContactFlags & BOUNDS_CONTACT_FLAG_COIN_COLLECTED) != 0) {
+        TryAddCoin(GetCurrentSlotObject()->mOwnerSlot);
+        gRedCoinCounts[mCounterIndex] = gRedCoinCounts[mCounterIndex] + 1;
+        Vector emitterPos(mPos.x, mPos.y + 0x8000, 0x200000);
+        CreateEmitterAt(0xea, &emitterPos);
+        mCollectedCount = gRedCoinCounts[mCounterIndex];
+        if (mCollectedCount >= 8) {
+            mCollectedCount = 8;
+        }
+        StartSoundIdWithVolume(SE_OBJ_GET_RED_COIN, &mPos, (u8) mCollectedCount);
+        if (gRedCoinCounts[mCounterIndex] >= 8) {
+            gRedCoinCounts[mCounterIndex] = 0;
+        }
+        SetCurrentFunc(&gRedCoinJumpAndPulseFuncEntry);
+        return TRUE;
+    }
+    mBounds.AddToList();
+    return FALSE;
+}
+
+void RedCoin::CreateContentByPower() {
+    Vector position(0, 0, 0);
+    SlotPlayer *firstPlayer = GetObjectBySlot(0);
+    Vector *playerPosPtr = &firstPlayer->mPos;
+    Vector playerPos = *playerPosPtr;
+    position.x = playerPos.x & gWrapMask;
+    position.y = -0x2000 - gViewTop[0];
+    s32 powerClass;
+    s8 power = firstPlayer->mPower;
+    if (power == 0 || power == 4) {
+        powerClass = 0;
+    } else if (power == 1) {
+        powerClass = 1;
+    } else {
+        powerClass = 2;
+    }
+    if (powerClass == 2) {
+        StartSoundId(SE_SYS_STOCK_ITEM_USE, &mPos);
+    }
+    CreateWithStartValues(PROCESS_KIND_CONTENT_OBJECT, gRedCoinContentKinds[powerClass], &position, NULL, NULL, NULL);
+}
+
+BOOL RedCoin::AdvanceUntilFlagSet() {
+    if (mCurrentFuncStep == 0) {
+        mCurrentFuncStep = mCurrentFuncStep + 1;
+    } else if (mCurrentFuncStep != -1) {
+        if ((mFlagMask & gFlags) != 0) {
+            mIsEnabled = 1;
+            SetCurrentFunc(&gRedCoinDefaultFuncEntry);
+        }
+    }
+    return TRUE;
+}
+
+BOOL RedCoin::AdvanceCollectUntilFlagClear() {
+    if (mCurrentFuncStep == 0) {
+        mCurrentFuncStep = mCurrentFuncStep + 1;
+    } else if (mCurrentFuncStep != -1) {
+        if (TryCollectOnContact() == 0) {
+            if ((mFlagMask & gFlags) == 0) {
+                gRedCoinCounts[mCounterIndex] = 0;
+                mIsEnabled = 0;
+                SetCurrentFunc(&gRedCoinUntilFlagSetFuncEntry);
+            }
+        }
+    }
+    return TRUE;
+}
+
+BOOL RedCoin::AdvanceJumpAndPulse() {
+    if (mCurrentFuncStep == 0) {
+        mCurrentFuncStep = mCurrentFuncStep + 1;
+        mStep = 0;
+        mTimer = 0;
+        mIsShrinking = 0;
+        mPulseCount = 0;
+        mTargetVelocity.y = -0x4000;
+        mVerticalAcceleration = -0x300;
+        mVelocity.y = 0x3000;
+        mDrawScale.mX = 0x1000;
+        mDrawScale.mY = 0x1000;
+        mSequenceTimer = 5;
+        mSequenceIndex = 0;
+        mImageIndex = 0;
+        mEndBoundsSize.mX = 0x10;
+        mEndBoundsSize.mY = 0x10;
+        mBoundsOffset.mX = 0;
+        mBoundsOffset.mY = 0x10;
+        mViewBoundsSize.mX = 0x20;
+        mViewBoundsSize.mY = 0x20;
+    } else if (mCurrentFuncStep != -1) {
+        if (mStep == 0) {
+            AdvanceVelocityY();
+            AdvancePositionByAngle();
+            if (mVelocity.y <= -0x1800) {
+                mTimer = 8;
+                mStep = 1;
+            }
+        } else if (mStep == 1) {
+            if (mTimer != 0) {
+                mTimer = mTimer - 1;
+            }
+            if (mTimer == 0) {
+                if (mCollectedCount == 8) {
+                    mStep = 2;
+                } else {
+                    this->RequestEnd();
+                }
+            }
+        }
+        if (mCollectedCount == 8) {
+            if (mIsShrinking == 0) {
+                mDrawScale.mX += 0x8f;
+                if (mDrawScale.mX >= 0x1664) {
+                    mDrawScale.mX = 0x1664;
+                    mIsShrinking = 1;
+                    if (mPulseCount == 1) {
+                        CreateContentByPower();
+                    }
+                }
+            } else {
+                mDrawScale.mX -= 0x8f;
+                if (mDrawScale.mX <= 0x1000) {
+                    mDrawScale.mX = 0x1000;
+                    mIsShrinking = 0;
+                    mPulseCount = mPulseCount + 1;
+                    if (mPulseCount >= 4) {
+                        this->RequestEnd();
+                    }
+                }
+            }
+            mDrawScale.mY = mDrawScale.mX;
+            if (mSequenceTimer != 0) {
+                mSequenceTimer = mSequenceTimer - 1;
+            }
+            if (mSequenceTimer == 0) {
+                mSequenceTimer = 5;
+                mSequenceIndex = mSequenceIndex + 1;
+                if (mSequenceIndex >= 4) {
+                    mSequenceIndex = 0;
+                }
+                mImageIndex = gRedCoinImageSequence[mSequenceIndex];
+            }
+        }
+    }
+    return TRUE;
+}
+
+s32 RedCoin::TryInitOnCreate() {
+    mParameter = mCreationParam;
+    mCounterIndex = mParameter & 0xf;
+    mCollectedCount = 0;
+    mBounds.InitFromRecord(this, &gRedCoinBoundsRecord, 0x20002, 0, NULL);
+    mBounds.AddToList();
+    mScale.x = 0x1000;
+    mScale.y = 0x1000;
+    mScale.z = 0x1000;
+    mAlpha = 0xff;
+    mUnk_49c = 0;
+    mRotationOffset.mX = 0;
+    mRotationOffset.mY = 0;
+    mDrawOffset.mX = 0;
+    mDrawOffset.mY = 0;
+    mEndBoundsSize.mX = 0x10;
+    mEndBoundsSize.mY = 0x10;
+    mBoundsOffset.mX = 0;
+    mBoundsOffset.mY = 8;
+    mViewBoundsSize.mX = 0x10;
+    mViewBoundsSize.mY = 0x10;
+    if ((gCreationFlagMask.mUnk_00 & gFlags) == 0) {
+        mIsEnabled = 0;
+        SetCurrentFunc(&gRedCoinUntilFlagSetFuncEntry);
+    } else {
+        mIsEnabled = 1;
+        SetCurrentFunc(&gRedCoinDefaultFuncEntry);
+    }
+    return TRUE;
+}
+
+s32 RedCoin::Release() {
+    mBounds.RemoveFromList();
+    return TRUE;
+}
+
+BOOL RedCoin::AdvanceNormalState() {
+    mBounds.RemoveFromList();
+    AdvanceCurrentFuncOrDefault();
+    RequestEndIfOutOfBounds(0);
+    if (mIsEnabled != 0) {
+        mBounds.RefreshBounds();
+    }
+    return TRUE;
+}
+
+s32 RedCoin::DrawObject() {
+    u16 collectedCount = mCollectedCount;
+    if (collectedCount != 0) {
+        AddMainOamEntriesScrolled(data_ov011_0212ee74[collectedCount - 1], mPos.x, mPos.y + 0x8000, 0, mImageIndex, 3,
+                                  &mDrawScale, 0, NULL, 0);
+    } else {
+        if (mIsEnabled == 0) {
+            return TRUE;
+        }
+        u8 cycleFrame = gCycleFrameIndex;
+        u8 drawFlags = ComputeStateDrawFlags(0);
+        AddMainOamEntriesScrolled(data_ov011_0212f180[cycleFrame + 15], mPos.x, mPos.y + 0x8000, drawFlags, 1, 3, NULL,
+                                  0, NULL, 0);
+    }
+    return TRUE;
+}

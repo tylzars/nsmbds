@@ -1,6 +1,6 @@
 #include "ov129/code_020ccd94_ov129.h"
 #include "main/code_02003bf8.h"
-#include "main/code_0202509c.h"
+#include "main/nameplate_screen.h"
 #include "code_02060f04.h"
 #include "code_02061d7c.h"
 #include "code_02062f5c.h"

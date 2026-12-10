@@ -1,4 +1,4 @@
-#include "main/code_0200bed4.h"
+#include "main/sub_oam.h"
 #include "ov128/code_02101260_ov128.h"
 
 OamSourceEntry gBurstImage1Entries[6] = {{0x1f380f1, 0x5104}, {0x11fb00ef, 0x5105}, {0x1ff40f1, 0x5106},

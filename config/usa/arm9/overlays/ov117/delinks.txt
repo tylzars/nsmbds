@@ -5,14 +5,14 @@
     .bss        start:0x0218e1e0 end:0x0218e1e0 kind:bss align:32
 
 // provisional: file name and boundaries
-src/ov117/code_0218c7c0_ov117.cpp:
+src/ov117/i_dokan_yajirushi.cpp:
     complete
     .text       start:0x0218c7c0 end:0x0218ca28
     .rodata     start:0x0218de90 end:0x0218de9c
     .data       start:0x0218dee0 end:0x0218e000
 
 // provisional: file name and boundaries
-src/ov117/code_0218ca28_ov117.cpp:
+src/ov117/w_ben.cpp:
     complete
     .text       start:0x0218ca28 end:0x0218de90
     .rodata     start:0x0218de9c end:0x0218ded4

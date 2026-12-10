@@ -1,0 +1,414 @@
+#include "ov008/world_map_node_exit.h"
+#include "ov008/unk_types.h"
+#include "autoload_3/data_0208b6e8.h"
+#include "autoload_2/code_0204c568.h"
+#include "main/code_02009560.h"
+#include "main/code_0200da60.h"
+#include "main/code_020119e8.h"
+#include "main/code_020204d0.h"
+#include "main/code_02021d78.h"
+#include "ov008/code_020cd6e8.h"
+#include "ov008/world_map.h"
+#include "code_01ffbcac.h"
+#include "code_0205a050.h"
+#include "code_0205a340.h"
+#include "code_02044cc8.h"
+
+inline ScriptedCursorFn ScriptedCursor::AdvanceHideTimerFunc() {
+    return &ScriptedCursor::AdvanceHideTimer;
+}
+
+inline ScriptedCursorFn ScriptedCursor::AdvanceFollowPathFunc() {
+    return &ScriptedCursor::AdvanceFollowPath;
+}
+
+inline ScriptedCursorFn ScriptedCursor::EnterFollowPathFunc() {
+    return &ScriptedCursor::EnterFollowPath;
+}
+
+inline ScriptedCursorFn ScriptedCursor::AdvanceEndTimerFunc() {
+    return &ScriptedCursor::AdvanceEndTimer;
+}
+
+inline ScriptedCursorFn ScriptedCursor::EnterHideTimerFunc() {
+    return &ScriptedCursor::EnterHideTimer;
+}
+
+inline ScriptedCursorFn ScriptedCursor::EnterEndTimerFunc() {
+    return &ScriptedCursor::EnterEndTimer;
+}
+
+inline ScriptedCursorFn ScriptedCursor::NopStateHandlerFunc() {
+    return &ScriptedCursor::NopStateHandler;
+}
+
+inline ScriptedCursorFn ScriptedCursor::AdvanceStartOnHandlersEnabledFunc() {
+    return &ScriptedCursor::AdvanceStartOnHandlersEnabled;
+}
+
+void (ScriptedCursor::*gScriptedCursorEnterFuncs[])() = {
+    ScriptedCursor::NopStateHandlerFunc(), ScriptedCursor::EnterFollowPathFunc(), ScriptedCursor::EnterHideTimerFunc(),
+    ScriptedCursor::EnterEndTimerFunc()};
+
+void (ScriptedCursor::*gScriptedCursorStateFuncs[])() = {
+    ScriptedCursor::AdvanceStartOnHandlersEnabledFunc(), ScriptedCursor::AdvanceFollowPathFunc(),
+    ScriptedCursor::AdvanceHideTimerFunc(), ScriptedCursor::AdvanceEndTimerFunc()};
+
+const u16 gTexturePaletteOffsetByKind[2] = {0, 0xffff};
+Unk020e98d8 gCursorFilePairs[2] = {{0x61c, 0x61b}, {0x61e, 0x61d}};
+
+inline Vector::Vector() {}
+
+void RoamingModel::DrawModelsWithTexPlttBase(MtxFx43 *drawMatrix, Vector *scale, Vector *roamingOffset) {
+    u16 tableValue = gTexturePaletteOffsetByKind[mKind];
+    if (tableValue != 0xffff) {
+        NNSG3dResMatData *material = mBodyNsbmdAndNsbca.GetMatData(0);
+        u16 texturePaletteOffsetByKind = gTexturePaletteOffsetByKind[mKind];
+        material->mTexPlttBase = texturePaletteOffsetByKind + gTexPlttBase;
+    }
+    mBodyNsbmdAndNsbca.mDrawMatrix = *drawMatrix;
+    mBodyNsbmdAndNsbca.DrawWithScale(scale);
+    if (mKind == 0) {
+        MtxFx43 nodeMatrix;
+        if (mBodyNsbmdAndNsbca.TryGetNodeMatrix(3, &nodeMatrix) == 0) {
+            return;
+        }
+        gScratchMatrix = nodeMatrix;
+        ConcatRotationMatrixX(&gScratchMatrix, -0x4000);
+        ConcatRotationMatrixY(&gScratchMatrix, -0x8000);
+        ConcatTranslationMatrix(&gScratchMatrix, 0, 0x5000, 0);
+        mSecondNsbmd.mDrawMatrix = gScratchMatrix;
+        mSecondNsbmd.DrawWithScale(scale);
+    } else if (mKind == 1) {
+        MtxFx43 translation;
+        MtxFx43 combinedMatrix;
+        WriteTranslationMatrix(&translation, 0, -roamingOffset->y, 0);
+        MTX_Concat43(&translation, drawMatrix, &combinedMatrix);
+        mSecondNsbmd.mDrawMatrix = combinedMatrix;
+        mSecondNsbmd.DrawWithScale(scale);
+    }
+}
+
+void RoamingModel::AdvanceAnimations() {
+    mBodyNsbmdAndNsbca.mFrameIndexCounter.AdvanceFrame();
+    if (mKind != 1) {
+        return;
+    }
+    mSecondNsbca.AdvanceAnimationFrame();
+}
+
+void RoamingModel::StartAnimations(s32 animationIndex) {
+    mBodyNsbmdAndNsbca.StartAnimation(gBodyAnimationIndices[mKind][animationIndex], 0, 0x800, 0);
+    if (mKind != 1) {
+        return;
+    }
+    mSecondNsbca.StartAnimation(gSecondAnimationIndices[animationIndex], 0, 0x800, 0);
+}
+
+BOOL LoadFilesAndTexPlttBase(void) {
+    LoadedFile *modelFile = AcquireHeapFileInActiveSlots(FILE_ENEMY_HAMMER_BROS_NSBMD, 0);
+    if (modelFile != NULL) {
+        NNSG3dResMdlSet *modelSet = NNS_G3dGetMdlSet((NNSG3dResFileHeader *) modelFile);
+        NNSG3dResDictEntryHeader *modelDictEntry =
+            PTR_AT(NNSG3dResDictEntryHeader, &modelSet->mDict, modelSet->mDict.mOfsEntry);
+        NNSG3dResMdl *model = PTR_AT(NNSG3dResMdl, modelSet, modelDictEntry->mUnk_04);
+        NNSG3dResMat *materialBlock = PTR_AT(NNSG3dResMat, model, model->mOfsMat);
+        NNSG3dResDictEntryHeader *materialDictEntry =
+            PTR_AT(NNSG3dResDictEntryHeader, &materialBlock->mDict, materialBlock->mDict.mOfsEntry);
+        NNSG3dResMatData *materialEntry = PTR_AT(NNSG3dResMatData, materialBlock, materialDictEntry->mUnk_04);
+        gTexPlttBase = materialEntry->mTexPlttBase;
+    }
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_HAMMER_BROS_NSBCA, 0);
+    AcquireHeapFileInActiveSlots(FILE_MAP_HAMMER_MAP_NSBMD, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_PATA_BLOCK_NSBMD, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_PATA_BLOCK_NSBTP, 0);
+    AcquireHeapFileInActiveSlots(FILE_MAP_MAP_SWING_NSBCA, 0);
+    AcquireHeapFileInActiveSlots(FILE_MAP_MAP_SHADOW_NSBMD, 0);
+    AcquireHeapFileInActiveSlots(FILE_MAP_MAP_SHADOW_NSBCA, 0);
+    return TRUE;
+}
+
+Process *CreateScriptedCursor(void) {
+    return new ScriptedCursor();
+}
+
+s32 ScriptedCursor::TryInitOnCreate() {
+    if (TryCreateFittedHeap(0xa0, gProcessHeap) == 0) {
+        return 0;
+    }
+    mScale.x = 0x1000;
+    mScale.y = 0x1000;
+    mScale.z = 0x1000;
+    mIsModelShown = 1;
+    mCursorModel.StartAnimation(0, 0, 0x1000, 0);
+    Unk020daaacB creationParams = *(Unk020daaacB *) &mCreationParam;
+    mScriptIndex = creationParams.mUnk_00;
+    mScriptPairPtr = gCurrentScriptPairs[mScriptIndex];
+    mIsAnimationReversed = 0;
+    s32 v3 = 0x1000;
+    if ((mScriptPairPtr[1] & 0x10) != 0) {
+        mIsAnimationReversed = 1;
+        v3 = -v3;
+    }
+    mPlayerCursorNsbmdAndMoveNsbca.StartAnimation(gCurrentPaths[mScriptPairPtr[0]].mAnimationIndex, 0x40000000, v3, 0);
+    mPlayerCursorNsbmdAndMoveNsbca.mRenderObject.mFlag = mPlayerCursorNsbmdAndMoveNsbca.mRenderObject.mFlag | 4;
+    if (mIsAnimationReversed != 0) {
+        mPlayerCursorNsbmdAndMoveNsbca.mFrameIndexCounter.mFramePosition =
+            mPlayerCursorNsbmdAndMoveNsbca.mFrameIndexCounter.GetFrameCount() << 12;
+    }
+    if ((mScriptPairPtr[1] & 8) != 0) {
+        s32 initialScale = mPlayerCursorNsbmdAndMoveNsbca.mFrameIndexCounter.GetFrameCount() << 6;
+        initialScale = 0x1000 - initialScale;
+        if (initialScale < 0) {
+            initialScale = 0;
+        }
+        mScale.x = initialScale;
+        mScale.y = initialScale;
+        mScale.z = initialScale;
+    }
+    SetState(SCRIPTED_CURSOR_STATE_FOLLOW_PATH);
+    return 1;
+}
+
+BOOL ScriptedCursor::TryCreateModelsOrLocateTexture() {
+    Unk020daaacA creationParams = *(Unk020daaacA *) &mCreationParam;
+    s32 worldIndex = gSaveCache.mWorldIndex;
+    mFilePairIndex = (creationParams.mUnk_00 >> 28) & 1;
+    NNSG3dResFileHeader *cursorModelFile = FindSlotFileData(gCursorFilePairs[mFilePairIndex].mModelFileId);
+    NNSG3dResFileHeader *cursorAnimationFile = FindSlotFileData(gCursorFilePairs[mFilePairIndex].mAnimationFileId);
+    if (mCursorModel.TryInitModelAndAnm(cursorModelFile, cursorAnimationFile, 0, 0, 0) == 0) {
+        return FALSE;
+    }
+    NNSG3dResFileHeader *playerCursorModelFile = FindSlotFileData(FILE_MAP_PLAYER_CURSOR_NSBMD);
+    NNSG3dResFileHeader *playerCursorMoveFile = FindSlotFileData(GetWorldFileId(worldIndex, 1));
+    if (mPlayerCursorNsbmdAndMoveNsbca.TryInitModelAndAnm(playerCursorModelFile, playerCursorMoveFile, 0, 0, 0) != 0) {
+        return TRUE;
+    }
+    return FALSE;
+}
+
+s32 ScriptedCursor::Release() {
+    gWorldMapFlags = gWorldMapFlags | 4;
+    return 1;
+}
+
+void ScriptedCursor::NotifyEndRequested() {}
+
+s32 ScriptedCursor::DrawObject() {
+    if ((gWorldMapFlags & 1) != 0) {
+        if (mIsModelShown != 0) {
+            Vector unitScale(0x1000, 0x1000, 0x1000);
+            WriteTranslationMatrix(&gScratchMatrix, mPos.x, mPos.y, mPos.z);
+            mPlayerCursorNsbmdAndMoveNsbca.DrawWithMatrixAndScale(&gScratchMatrix, &unitScale);
+            mPlayerCursorNsbmdAndMoveNsbca.TryGetNodeMatrix(0, &gScratchMatrix);
+            mNodePos.x = gScratchMatrix.mRows[3].x;
+            mNodePos.y = gScratchMatrix.mRows[3].y;
+            mNodePos.z = gScratchMatrix.mRows[3].z;
+            if ((gWorldMapFlags & 1) != 0) {
+                if (mIsAnimationReversed != 0) {
+                    ConcatRotationMatrixY(&gScratchMatrix, -0x8000);
+                }
+                MtxFx43 cursorMatrix = gScratchMatrix;
+                if (mState == SCRIPTED_CURSOR_STATE_HIDE_TIMER) {
+                    cursorMatrix.mRows[0].x = 0x1000;
+                    cursorMatrix.mRows[0].y = 0;
+                    cursorMatrix.mRows[0].z = 0;
+                    cursorMatrix.mRows[1].x = 0;
+                    cursorMatrix.mRows[1].y = 0x1000;
+                    cursorMatrix.mRows[1].z = 0;
+                    cursorMatrix.mRows[2].x = 0;
+                    cursorMatrix.mRows[2].y = 0;
+                    cursorMatrix.mRows[2].z = 0x1000;
+                }
+                mCursorModel.DrawWithMatrixAndScale(&cursorMatrix, &mScale);
+            }
+        } else {
+            Vector cameraTarget(gCameraTargetPos.x, gCameraTargetPos.y, gCameraTargetPos.z);
+            mRemainingDistance = ApproachTargetValueByFraction(&mNodePos.x, cameraTarget.x, 0x200, 0x10000, 0x4400);
+        }
+        gCameraTargetPos.x = mNodePos.x;
+        gCameraTargetPos.y = 0;
+        gCameraTargetPos.z = 0;
+    }
+    return 1;
+}
+
+s32 ScriptedCursor::AdvanceOnExecute() {
+    if (gIsMapPaused != 0) {
+        return 1;
+    }
+    if ((gWorldMapFlags & 1) != 0) {
+        AdvanceState();
+    }
+    return 1;
+}
+
+void ScriptedCursor::NopStateHandler() {}
+
+void ScriptedCursor::AdvanceStartOnHandlersEnabled() {
+    if (gIsMapHandlersEnabled == 0) {
+        return;
+    }
+    SetState(SCRIPTED_CURSOR_STATE_FOLLOW_PATH);
+}
+
+void ScriptedCursor::EnterFollowPath() {
+    mOnGroundObjectId = 0;
+    mPrevHeight = mNodePos.y;
+    mIsInAir = 0;
+    u8 pairFlags = mScriptPairPtr[1];
+    if ((pairFlags & 4) != 0) {
+        gBuildingIndex = pairFlags & 3;
+    }
+}
+
+void ScriptedCursor::AdvanceFollowPath() {
+    u8 pairFlags = mScriptPairPtr[1];
+    if ((pairFlags & 4) != 0) {
+        if (mScale.x != 0) {
+            mScale.x = mScale.x - 0x40;
+            mScale.y = mScale.y - 0x40;
+            mScale.z = mScale.z - 0x40;
+        }
+    } else if ((pairFlags & 8) != 0) {
+        if (mScale.x < 0x1000) {
+            mScale.x = mScale.x + 0x40;
+            mScale.y = mScale.y + 0x40;
+            mScale.z = mScale.z + 0x40;
+        }
+    } else {
+        s32 nodeHeight = mNodePos.y;
+        s32 v3 = mPrevHeight;
+        mPrevHeight = nodeHeight;
+        u8 wasInAir = mIsInAir;
+        v3 = nodeHeight - v3;
+        if (wasInAir != 0) {
+            if (v3 < 0) {
+                v3 = -v3;
+            }
+            if (v3 < 16) {
+                CreateEmitterAt(13, &mNodePos);
+                mIsInAir = 0;
+            }
+        } else {
+            if (v3 > 16) {
+                CreateEmitterAt(13, &mNodePos);
+                mIsInAir = 1;
+            } else {
+                mOnGroundObjectId = KeepOrAddEmitterEntry(mOnGroundObjectId, 21, mNodePos, NULL, NULL, NULL, NULL);
+            }
+            if (mFilePairIndex == 0) {
+                if (mCursorModel.mFrameIndexCounter.DoesStepPassFrame(3) != 0 ||
+                    mCursorModel.mFrameIndexCounter.DoesStepPassFrame(18) != 0) {
+                    StartSoundId(SE_EMY_MAP_KPJR_FOOT, NULL);
+                }
+            }
+        }
+    }
+    mCursorModel.mFrameIndexCounter.AdvanceFrame();
+    mPlayerCursorNsbmdAndMoveNsbca.mFrameIndexCounter.AdvanceFrame();
+    if (mPlayerCursorNsbmdAndMoveNsbca.mFrameIndexCounter.IsAtEnd() == 0) {
+        return;
+    }
+    u8 previousPairFlags = mScriptPairPtr[1];
+    if ((previousPairFlags & 4) != 0) {
+        gBuildingIndex = previousPairFlags & 3;
+        gWorldMapFlags = gWorldMapFlags | 0x10;
+    } else if ((previousPairFlags & 8) != 0) {
+        mScale.x = 0x1000;
+        mScale.y = 0x1000;
+        mScale.z = 0x1000;
+    }
+    mScriptPairPtr = mScriptPairPtr + 2;
+    if ((mScriptPairPtr[1] & 4) != 0 && mFilePairIndex != 0) {
+        StartSoundId(SE_EMY_MAP_KPJR_JUMP, NULL);
+    }
+    if ((mScriptPairPtr[1] & 0x20) != 0 && mFilePairIndex != 0) {
+        StartSoundId(SE_VOC_MAP_P_HELP, NULL);
+    }
+    if (mScriptPairPtr[0] == 0xff) {
+        if ((u16) (gCurrentNodes[gSaveCache.mCourseIndex].mBits & 0x10) != 0) {
+            this->RequestEnd();
+            return;
+        }
+        SetState(SCRIPTED_CURSOR_STATE_HIDE_TIMER);
+        return;
+    }
+    mIsAnimationReversed = 0;
+    s32 v6 = 0x1000;
+    if ((mScriptPairPtr[1] & 0x10) != 0) {
+        mIsAnimationReversed = 1;
+        v6 = -v6;
+    }
+    mPlayerCursorNsbmdAndMoveNsbca.StartAnimation(gCurrentPaths[mScriptPairPtr[0]].mAnimationIndex, 0x40000000, v6, 0);
+    if (mIsAnimationReversed != 0) {
+        mPlayerCursorNsbmdAndMoveNsbca.mFrameIndexCounter.mFramePosition =
+            mPlayerCursorNsbmdAndMoveNsbca.mFrameIndexCounter.GetFrameCount() << 12;
+    }
+}
+
+void ScriptedCursor::EnterHideTimer() {
+    mTimer = 60;
+}
+
+void ScriptedCursor::AdvanceHideTimer() {
+    mCursorModel.mFrameIndexCounter.AdvanceFrame();
+    mTimer = mTimer - 1;
+    if (mTimer != 0) {
+        return;
+    }
+    mIsModelShown = 0;
+    if ((gWorldMapFlags & 8) != 0) {
+        gCameraHorizontal = gCameraTargetPos.x;
+        gIsTargetFromCameraHorizontal = 1;
+        this->RequestEnd();
+    } else {
+        SetState(SCRIPTED_CURSOR_STATE_END_TIMER);
+    }
+}
+
+void ScriptedCursor::EnterEndTimer() {
+    if (mScriptIndex == 0) {
+        data_ov008_020ee388 = 1;
+    }
+    mRemainingDistance = 1;
+    mTimer = 10;
+}
+
+void ScriptedCursor::AdvanceEndTimer() {
+    if (mRemainingDistance != 0) {
+        return;
+    }
+    mTimer = mTimer - 1;
+    if (mTimer != 0) {
+        return;
+    }
+    gCameraHorizontal = gCameraTargetPos.x;
+    this->RequestEnd();
+}
+
+void ScriptedCursor::SetState(s32 newState) {
+    mState = newState;
+    mStateFunc = gScriptedCursorStateFuncs[newState];
+    mEnterPending = 1;
+}
+
+void ScriptedCursor::AdvanceState() {
+    if (mEnterPending != 0) {
+        (this->*gScriptedCursorEnterFuncs[mState])();
+        mEnterPending = 0;
+    }
+    (this->*mStateFunc)();
+}
+
+BOOL func_ov008_020db28c(void) {
+    AcquireHeapFileInActiveSlots(FILE_MAP_CURSOR_KOOPA_JR_NSBMD, 0);
+    AcquireHeapFileInActiveSlots(FILE_MAP_CURSOR_KOOPA_JR_NSBCA, 0);
+    AcquireHeapFileInActiveSlots(FILE_MAP_CURSOR_PEACH_NSBMD, 0);
+    AcquireHeapFileInActiveSlots(FILE_MAP_CURSOR_PEACH_NSBCA, 0);
+    return TRUE;
+}
+
+inline ScriptedCursor::~ScriptedCursor() {}
+
+ProcessKindRecord gScriptedCursorRecord = {{CreateScriptedCursor, 0x140, 0x127}, func_ov008_020db28c};

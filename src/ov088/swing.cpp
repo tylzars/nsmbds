@@ -1,0 +1,97 @@
+#include "ov088/swing.h"
+#include "registers.h"
+#include "ov000/reactive_object.h"
+#include "ov000/code_020a3e04.h"
+#include "ov000/tile_contact_find.h"
+#include "ov010/code_020d9fe4.h"
+#include "main/code_02003bf8.h"
+#include "main/code_02005230.h"
+#include "main/code_02006b64.h"
+#include "main/code_02009560.h"
+#include "main/code_0201cd7c.h"
+#include "code_01ff9010.h"
+#include "code_02061d7c.h"
+#include "code_0204430c.h"
+#include "ov088/unk_types.h"
+#include "autoload_2/code_0204c568.h"
+#include "ov010/code_02108bec.h"
+#include "main/code_020119e8.h"
+#include "ov010/code_020f51f0.h"
+#include "main/code_02005eb0.h"
+#include "main/smoothed_value.h"
+#include "ov012/code_02130e10.h"
+#include "ov000/code_020adc74.h"
+#include "main/bounds_outside_view.h"
+#include "autoload_3/data_0208b6e8.h"
+#include "code_02044cc8.h"
+
+inline AngleLine::~AngleLine() {}
+
+inline Vector::Vector() {}
+
+ProcessKindRecord gSwingRecord = {{CreateSwing, 0xe4, 0xbf}, LoadSwingNsbmd};
+
+Process *CreateSwing(void) {
+    return new Swing();
+}
+
+s32 Swing::TryInitOnCreate() {
+    if (TryCreateFittedHeap(0x40, gProcessHeap) == 0) {
+        return FALSE;
+    }
+    CreationParamView parameterFields;
+    parameterFields.mWord = mCreationParam;
+    s32 scaleValue = parameterFields.mFields.mUnk_1c << 11;
+    if (scaleValue == 0) {
+        scaleValue = 0x800;
+    }
+    mScale.x = scaleValue;
+    mScale.y = scaleValue;
+    mScale.z = scaleValue;
+    mAngleAmplitude = parameterFields.mFields.mUnk_18 << 10;
+    mWaveAnglePerCall = parameterFields.mFields.mUnk_14 << 6;
+    mWaveAngle = (u16) (parameterFields.mFields.mUnk_10 << 12) + mWaveAnglePerCall * gCourseFrames;
+    mRotation.mAngleZ = MUL_FIXED12_ROUNDED(mAngleAmplitude, data_02080304[(mWaveAngle >> 4) * 2]);
+    mLine.SetupFromArgs(this, 0, 0, -0x70000, 0x40000, -0x40000, mRotation.mAngleZ, 0, &mScale);
+    mLine.AddToList();
+    mPendingReactions = 1;
+    return TRUE;
+}
+
+BOOL Swing::TryCreateModelsOrLocateTexture() {
+    return mSwingNsbmd.InitModelRenderObject(FindSlotFileData(FILE_ENEMY_SWING_NSBMD), 0, 0) != 0;
+}
+
+s32 Swing::Release() {
+    mLine.RemoveFromList();
+    return TRUE;
+}
+
+void Swing::NotifyEndRequested() {}
+
+s32 Swing::DrawObject() {
+    Vector drawPosition = mPos;
+    Rotation drawRotation = mRotation;
+    CallWrapPositionFunc(&drawPosition, &drawRotation, 1);
+    WriteTranslationMatrix(&gScratchMatrix, drawPosition.x, drawPosition.y, drawPosition.z);
+    ConcatRotationMatrixZ(&gScratchMatrix, drawRotation.mAngleZ);
+    ConcatRotationMatrixX(&gScratchMatrix, drawRotation.mAngleX);
+    ConcatRotationMatrixY(&gScratchMatrix, drawRotation.mAngleY);
+    mSwingNsbmd.mDrawMatrix = gScratchMatrix;
+    mSwingNsbmd.DrawWithScale(&mScale);
+    return TRUE;
+}
+
+BOOL Swing::AdvanceNormalState() {
+    mWaveAngle = mWaveAngle + mWaveAnglePerCall;
+    mRotation.mAngleZ = MUL_FIXED12_ROUNDED(mAngleAmplitude, data_02080304[(mWaveAngle >> 4) * 2]);
+    mLine.mAngle = mRotation.mAngleZ;
+    mLine.RefreshPointsFromOwner();
+    RequestEndIfOutOfBounds(0);
+    return TRUE;
+}
+
+BOOL LoadSwingNsbmd(void) {
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_SWING_NSBMD, 0);
+    return TRUE;
+}

@@ -1,4 +1,4 @@
-#include "main/code_0200bed4.h"
+#include "main/sub_oam.h"
 #include "ov128/code_02102e08_ov128.h"
 
 OamSourceEntry data_ov128_02102e54[4] = {

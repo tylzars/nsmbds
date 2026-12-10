@@ -50,8 +50,8 @@ gJugemFollowTileBounds kind:data(any) addr:0x021788a4
 gJugemColliderParams kind:data(any) addr:0x021788b0
 gJugemDefeatedColliderParams kind:data(any) addr:0x021788cc
 gJugemPartBounds kind:data(any) addr:0x021788e8
-__sinit_code_021759a0_ov066.cpp kind:function(arm,size=0x24) addr:0x02178908 local
-.p__sinit_code_021759a0_ov066.cpp kind:data(word) addr:0x0217892c local
+__sinit_jugem_creator.cpp kind:function(arm,size=0x24) addr:0x02178908 local
+.p__sinit_jugem_creator.cpp kind:data(word) addr:0x0217892c local
 @3325 kind:data(any) addr:0x02178940 local
 gJugemCreatorRecord kind:data(any) addr:0x02178948 ambiguous
 @3528 kind:data(any) addr:0x02178a68 local

@@ -5,13 +5,13 @@
     .bss        start:0x02177860 end:0x02177880 kind:bss align:32
 
 // provisional: file name and boundaries
-src/ov070/code_021759a0_ov070.cpp:
+src/ov070/keronpa_creator.cpp:
     complete
     .text       start:0x021759a0 end:0x02175df0
     .data       start:0x02177480 end:0x021775a8
 
 // provisional: file name and boundaries
-src/ov070/code_02175df0_ov070.cpp:
+src/ov070/keronpa.cpp:
     complete
     .text       start:0x02175df0 end:0x02176f60
     .rodata     start:0x02177444 end:0x02177460
@@ -19,7 +19,7 @@ src/ov070/code_02175df0_ov070.cpp:
     .bss        start:0x02177860 end:0x02177880
 
 // provisional: file name and boundaries
-src/ov070/code_02176f60_ov070.cpp:
+src/ov070/keronpa_body.cpp:
     complete
     .text       start:0x02176f60 end:0x02177444
     .rodata     start:0x02177460 end:0x0217747c

@@ -16,7 +16,7 @@ src/ov123/code_0218c7c0_ov123.cpp:
     .bss        start:0x0218f7a0 end:0x0218f7e8
 
 // provisional: file name and boundaries
-src/ov123/code_0218d7ec_ov123.cpp:
+src/ov123/child_block.cpp:
     complete
     .text       start:0x0218d7ec end:0x0218f110
     .init       start:0x0218f274 end:0x0218f384

@@ -4,8 +4,8 @@
 #include "main/code_02023acc.h"
 #include "main/code_02023f04.h"
 #include "main/code_02022a50.h"
-#include "main/code_020249dc.h"
-#include "main/code_020247a8.h"
+#include "main/end_fade_process.h"
+#include "main/screen_oam.h"
 #include "main/code_02003bf8.h"
 #include "code_020689f0.h"
 #include "registers.h"
@@ -17,7 +17,7 @@
 #include "main/code_02025a44.h"
 #include "main/code_02010094.h"
 #include "overlay_ids.h"
-#include "itcm/code_01ffd0b0.h"
+#include "itcm/irq_wake.h"
 #include "main/code_020046d8.h"
 #include "main/code_02005230.h"
 #include "main/code_02007f70.h"
@@ -31,7 +31,7 @@
 #include "code_02063fd4.h"
 #include "code_02044cc8.h"
 #include "code_01ffa438.h"
-#include "main/code_0200a3d0.h"
+#include "main/input_repeat.h"
 
 #pragma thumb on
 extern "C" u8 gBackupString[8] = "Mario2d";

@@ -91,8 +91,8 @@ gThunderJugemTopBounds kind:data(any) addr:0x02133928
 gThunderJugemSideBounds kind:data(any) addr:0x02133938
 gThunderJugemColliderParams kind:data(word[7]) addr:0x02133948
 data_ov017_02133964 kind:data(any) addr:0x02133964
-__sinit_code_0212f900_ov017.cpp kind:function(arm,size=0x1d8) addr:0x02133980 local
-.p__sinit_code_0212f900_ov017.cpp kind:data(word) addr:0x02133b58 local
+__sinit_thunder_jugem.cpp kind:function(arm,size=0x1d8) addr:0x02133980 local
+.p__sinit_thunder_jugem.cpp kind:data(word) addr:0x02133b58 local
 @4813 kind:data(any) addr:0x02133b60 local
 @4885 kind:data(any) addr:0x02133b68 local
 @4819 kind:data(any) addr:0x02133b70 local

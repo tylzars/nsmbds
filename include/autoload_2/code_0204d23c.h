@@ -4,7 +4,7 @@
 #include "autoload_2/process_kinds.h"
 #include "autoload_2/code_02043380.h"
 #include "autoload_2/code_0204d428.h"
-#include "itcm/code_01ffd0b0.h"
+#include "itcm/irq_wake.h"
 
 class Heap;
 

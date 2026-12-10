@@ -1,0 +1,66 @@
+#pragma once
+
+#include "types.h"
+#include "ov127/unk_types.h"
+#include "ov130/code_02124a70_ov130.h"
+#include "main/file_slot.h"
+#include "main/code_020a0edc.h"
+#include "main/unk_types.h"
+
+struct NNSG3dResFileHeader;
+
+class FallingPart {
+public:
+    FallingPart();
+    ~FallingPart();
+    void RefreshModelMatrix();
+    void RefreshAndDrawModel();
+    void AdvanceFallAndTumble();
+    void StartFall(Vector startPos, Vector startVelocity);
+    void InitModelAndDeactivate(NNSG3dResFileHeader *modelResource);
+
+    /* 00 */ Vector mPos;
+    /* 10 */ Vector mVelocity;
+    /* 20 */ Vector mGravity;
+    /* 30 */ Vector mUpAxis;
+    /* 40 */ Quaternion mRotation;
+    /* 50 */ s32 mIsActive;
+    /* 54 */ ModelRenderDefaultScale mModel;
+    /* e4 */ s16 mTimer;
+    /* e6 */ u8 pad_e6[0x2];
+};
+
+class PartDropper;
+typedef void (PartDropper::*Unk0209f540Fn)();
+
+class PartDropper {
+public:
+    PartDropper();
+    ~PartDropper();
+    void func_ov127_0209f53c();
+    void StartHateFileAnm();
+    void NopLikeFileAnmHandler();
+    void StartLikeFileAnm();
+    void AdvanceDropThenEnterReady();
+    void StartDropPart();
+    void NopHandler();
+    void EnterReadyState();
+    void ClearFallingPartsAndEnterReady();
+    void DrawModelAndFallingParts();
+    void AdvanceHandlerAndFallingParts();
+    BOOL InitModelAndFallingParts();
+
+    /* 00 */ Unk0209f540Fn mHandlerFunc;
+    /* 08 */ FallingPart mFallingParts[22];
+    /* 13f8 */ ModelRenderDefaultScaleAnimation mModel;
+    /* 14a4 */ ModelFile mModelFile;
+    /* 14ac */ ModelFile mFallingPartModelFile;
+    /* 14b4 */ UnkStruct_021249ec mWaitAnimationFile;
+    /* 14bc */ UnkStruct_021249ec mPickAnimationFile;
+    /* 14c4 */ UnkStruct_021249ec mLikeAnimationFile;
+    /* 14cc */ UnkStruct_021249ec mHateAnimationFile;
+    /* 14d4 */ Vector mUnk_14d4;
+    /* 14e4 */ Rotation mUnk_14e4;
+};
+
+extern const Vec3 gUpVector;

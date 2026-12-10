@@ -6,7 +6,7 @@
     .bss        start:0x0217c7e0 end:0x0217c820 kind:bss align:32
 
 // provisional: file name and boundaries
-src/ov077/code_021799c0_ov077.cpp:
+src/ov077/wakaba.cpp:
     complete
     .text       start:0x021799c0 end:0x0217c450
     .init       start:0x0217c524 end:0x0217c634

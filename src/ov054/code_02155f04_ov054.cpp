@@ -1,5 +1,5 @@
 #include "ov054/code_02155f04_ov054_pch.h"
-#include "ov000/code_020a12dc.h"
+#include "ov000/course_scene.h"
 
 ProcessKindRecord gEntranceColliderRecord = {{CreateEntranceCollider, 0x57, 0x6e}, NULL};
 

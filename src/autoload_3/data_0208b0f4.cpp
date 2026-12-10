@@ -1,5 +1,5 @@
 #include "autoload_3/data_0208b0f4.h"
-#include "main/code_0200a234.h"
+#include "main/file_slot.h"
 #include "main/code_0201f624.h"
 
 u8 data_0208b0f4[4];

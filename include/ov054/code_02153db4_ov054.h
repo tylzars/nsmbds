@@ -1,6 +1,6 @@
 #pragma once
 
-#include "main/code_0200a234.h"
+#include "main/file_slot.h"
 #include "main/code_02013c00.h"
 #include "ov000/unk_types.h"
 #include "ov010/code_020cd7e0.h"

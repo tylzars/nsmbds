@@ -19,7 +19,7 @@ src/ov101/code_02185e5c_ov101.cpp:
     .data       start:0x02187588 end:0x021876d0
 
 // provisional: file name and boundaries
-src/ov101/code_02186b84_ov101.cpp:
+src/ov101/i_tekkyu.cpp:
     complete
     .text       start:0x02186b84 end:0x0218727c
     .rodata     start:0x0218742c end:0x0218745c

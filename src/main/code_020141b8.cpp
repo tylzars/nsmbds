@@ -11,7 +11,7 @@
 #include "ov011/code_0212e6c0.h"
 #include "main/code_02005230.h"
 #include "main/code_02007f70.h"
-#include "main/code_0200ce10.h"
+#include "main/main_oam.h"
 #include "registers.h"
 #include "code_02060d30.h"
 #include "code_02066e64.h"
@@ -24,7 +24,7 @@
 #include "code_02060f04.h"
 #include "code_02066e98.h"
 #include "main/file_ids.h"
-#include "main/code_0200a3d0.h"
+#include "main/input_repeat.h"
 
 u8 ComputeFirstLineRow(s32 areaHeight, s32 lineCount, s32 lineSpacing) {
     u8 row;

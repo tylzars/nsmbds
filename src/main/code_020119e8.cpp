@@ -2,13 +2,13 @@
 #include "autoload_3/data_02088b4c.h"
 #include "autoload_3/data_0208b0f4.h"
 #include "main/code_02025a44.h"
-#include "ov000/code_020ac7bc.h"
-#include "main/code_0201fb30.h"
+#include "ov000/tile_contact_find.h"
+#include "main/frame_counter.h"
 #include "code_0204430c.h"
 #include "code_0204de10.h"
 #include "code_0204e924.h"
 #include "main/code_02006b64.h"
-#include "main/code_020132a0.h"
+#include "main/screen_transition_process.h"
 
 u32 gSoundSeqArcTable[451][2] = {
     {0, 0},       {0, 1},       {0, 2},       {0, 3},       {0, 4},       {0, 5},       {0, 6},       {0, 7},

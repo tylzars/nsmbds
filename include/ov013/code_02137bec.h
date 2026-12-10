@@ -1,7 +1,7 @@
 #pragma once
 
 #include "types.h"
-#include "ov000/code_020986e0.h"
+#include "ov000/reactive_object.h"
 #include "main/code_02018b1c.h"
 #include "main/code_020030d8.h"
 #include "main/code_02018fb8.h"

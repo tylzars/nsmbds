@@ -1,7 +1,7 @@
 #pragma once
 
 #include "types.h"
-#include "main/code_0200a234.h"
+#include "main/file_slot.h"
 #include "ov000/code_020b2408.h"
 
 extern Vector gSlotEntryPositions[];

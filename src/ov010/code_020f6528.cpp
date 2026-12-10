@@ -9,7 +9,7 @@
 #include "ov010/code_020f7b4c.h"
 #include "main/code_02009560.h"
 #include "ov000/code_020a9c8c.h"
-#include "ov000/code_020ac7bc.h"
+#include "ov000/tile_contact_find.h"
 #include "ov010/code_020d9fe4.h"
 #include "registers.h"
 #include "code_02061d7c.h"

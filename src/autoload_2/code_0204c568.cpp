@@ -7,7 +7,7 @@
 #include "autoload_2/code_0204d23c.h"
 #include "main/code_0202614c.h"
 #include "code_02063ff8.h"
-#include "itcm/code_01ffd0b0.h"
+#include "itcm/irq_wake.h"
 #include "code_0204430c.h"
 #include "code_0205d4b0.h"
 #include "code_0205ea1c.h"

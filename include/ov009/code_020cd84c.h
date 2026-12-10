@@ -1,11 +1,11 @@
 #pragma once
 
 #include "types.h"
-#include "main/code_0200bed4.h"
+#include "main/sub_oam.h"
 #include "main/code_02012638.h"
 #include "main/code_02016e98.h"
 #include "main/code_020018ec.h"
-#include "main/code_02021108.h"
+#include "main/textured_strip.h"
 #include "ov009/unk_types.h"
 
 struct TouchRectTable {

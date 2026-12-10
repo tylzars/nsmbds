@@ -5,14 +5,14 @@
     .bss        start:0x02143d40 end:0x02143d40 kind:bss align:32
 
 // provisional: file name and boundaries
-src/ov035/code_02141e80_ov035.cpp:
+src/ov035/bomb_menbo.cpp:
     complete
     .text       start:0x02141e80 end:0x021430d8
     .rodata     start:0x02143a00 end:0x02143a38
     .data       start:0x02143a80 end:0x02143c10
 
 // provisional: file name and boundaries
-src/ov035/code_0214332c_ov035.cpp:
+src/ov035/bakudan.cpp:
     complete
     .text       start:0x021430d8 end:0x02143a00
     .rodata     start:0x02143a38 end:0x02143a64

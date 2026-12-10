@@ -1,5 +1,5 @@
 #include "main/data_0203d378.h"
-#include "main/code_0200bed4.h"
+#include "main/sub_oam.h"
 
 OamSourceEntry gOamSourceEntry227[1] = {{0x81f040f6, 0xffff33c2}};
 OamSourceEntry data_0203d480[1] = {{0x81f000f0, 0xffff006f}};

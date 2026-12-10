@@ -6,7 +6,7 @@
     .bss        start:0x02132500 end:0x02132560 kind:bss align:32
 
 // provisional: file name and boundaries
-src/ov012/code_0212f900_ov012.cpp:
+src/ov012/goal_flag.cpp:
     complete
     .text       start:0x0212f900 end:0x0213093c
     .init       start:0x02131fa8 end:0x02132038
@@ -16,7 +16,7 @@ src/ov012/code_0212f900_ov012.cpp:
     .bss        start:0x02132500 end:0x02132520
 
 // provisional: file name and boundaries
-src/ov012/code_0213093c_ov012.cpp:
+src/ov012/yajirusi.cpp:
     complete
     .text       start:0x0213093c end:0x02130f24
     .init       start:0x02132038 end:0x0213205c
@@ -26,7 +26,7 @@ src/ov012/code_0213093c_ov012.cpp:
     .bss        start:0x02132520 end:0x02132528
 
 // provisional: file name and boundaries
-src/ov012/code_02130f24_ov012.cpp:
+src/ov012/tile_follower_platform.cpp:
     complete
     .text       start:0x02130f24 end:0x02131944
     .rodata     start:0x02131f98 end:0x02131fa8

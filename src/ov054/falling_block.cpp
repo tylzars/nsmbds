@@ -1,0 +1,162 @@
+#include "ov054/falling_block.h"
+#include "ov054/unk_types.h"
+#include "ov054/code_0216f70c_ov054.h"
+#include "autoload_2/code_0204c568.h"
+#include "main/main_oam.h"
+#include "ov000/code_020b2408.h"
+
+BoundsRecord gFallingBlockBoundsRecord = {-0x8000, 0x10000, 0x8000, 0x8000, FallingBlock::RecordPlayerContactSlot,
+                                          NULL,    NULL};
+
+ProcessKindRecord gFallingBlockRecord = {{CreateFallingBlock, 0x47, 0x53}, NULL};
+
+inline Vector::Vector() {}
+
+FallingBlockFn gFallingBlockDefaultFuncEntry = &FallingBlock::AdvanceJitterThenFall;
+
+inline FallingBlock::~FallingBlock() {}
+
+Process *CreateFallingBlock(void) {
+    return new FallingBlock;
+}
+
+BOOL FallingBlock::SetCurrentFunc(FallingBlockFn *newFuncEntry) {
+    if (mCurrentFuncEntry != newFuncEntry) {
+        if (mCurrentFuncEntry != NULL) {
+            mCurrentFuncStep = -1;
+            (this->*(*mCurrentFuncEntry))();
+        }
+        mCurrentFuncEntry = newFuncEntry;
+        mCurrentFuncStep = 0;
+        (this->*(*mCurrentFuncEntry))();
+    }
+    return TRUE;
+}
+
+void FallingBlock::AdvanceCurrentFuncOrDefault() {
+    if (mCurrentFuncEntry == NULL) {
+        SetCurrentFunc(&gFallingBlockDefaultFuncEntry);
+    }
+    (this->*(*mCurrentFuncEntry))();
+}
+
+void FallingBlock::RecordPlayerContactSlot(FallingBlock *block, ReactiveObject *contactObject) {
+    BOOL isPlayerGroup = contactObject->mGroup == 1;
+    if (isPlayerGroup == 0) {
+        return;
+    }
+    s8 slot = contactObject->mOwnerSlot;
+    block->mContactSlots[slot] = slot;
+    block->mContactTimer = 4;
+}
+
+void FallingBlock::UpdateContactTimerAndEnd() {
+    if (mContactSlots[0] >= 0 || mContactSlots[1] >= 0) {
+        mContactTimer = 4;
+    }
+    if (mContactSlots[0] != -1) {
+        return;
+    }
+    if (mContactSlots[1] != -1) {
+        return;
+    }
+    if (mVerticalAcceleration != 0) {
+        return;
+    }
+    if (mContactTimer != 0) {
+        mContactTimer -= 1;
+        return;
+    }
+    gTileMapView->WriteTileValueFromTable(((mPos.x - 0x8000) >> 12), (-((mPos.y + 0x10000) >> 12)), 9, 0);
+    this->RequestEnd();
+}
+
+BOOL FallingBlock::AdvanceJitterThenFall() {
+    s8 step = mCurrentFuncStep;
+    if (step == 0) {
+        mCurrentFuncStep = step + 1;
+        mFallTimer = 0x70;
+        mOffsetX = 0;
+    } else if (step != -1) {
+        UpdateContactTimerAndEnd();
+        AdvanceVelocityY();
+        AdvancePositionByAngle();
+        if (mFallTimer < 0x50) {
+            if (mFallTimer == 0x40) {
+                mVerticalAcceleration = -0x300;
+                mOffsetX = 0;
+            }
+            if (mVerticalAcceleration == 0) {
+                if ((gCourseFrames & 2) != 0) {
+                    mOffsetX ^= 0x1000;
+                }
+            } else {
+                if (RefreshFallSlowdown(&mPos, -0x300) == 0) {
+                    mTargetVelocity.y = -0x2000;
+                }
+                AddCrossingRippleAndEmitters(mPos, &mPrevPos, mRippleAmplitudeIndex, 1);
+            }
+        }
+    }
+    return TRUE;
+}
+
+s32 FallingBlock::TryInitOnCreate() {
+    mPos.x += 0x8000;
+    mPos.y -= 0x10000;
+    mPrevPos.x = mPos.x;
+    mPrevPos.y = mPos.y;
+    mPrevPos.z = mPos.z;
+    mScale.x = 0x1000;
+    mScale.y = 0x1000;
+    mScale.z = 0x1000;
+    mBoundsScale.x = mScale.x;
+    mBoundsScale.y = mScale.y;
+    mBoundsScale.z = mScale.z;
+    mBounds.InitFromRecord(this, &gFallingBlockBoundsRecord, 0, 0, &mBoundsScale);
+    mBounds.mScanFlags = 0xd0;
+    mBounds.AddToList();
+    mContactSlots[0] = -1;
+    mContactSlots[1] = -1;
+    mVelocity.x = 0;
+    mVelocity.y = 0;
+    mVelocity.z = 0;
+    mTargetVelocity.x = 0;
+    mTargetVelocity.y = -0x2000;
+    mTargetVelocity.z = 0;
+    mVerticalAcceleration = 0;
+    mContactTimer = 4;
+    mEndBoundsSize.mX = 0x10;
+    mEndBoundsSize.mY = 0x10;
+    mBoundsOffset.mX = 0;
+    mBoundsOffset.mY = 8;
+    mViewBoundsSize.mX = 0x10;
+    mViewBoundsSize.mY = 0x10;
+    SetCurrentFunc(&gFallingBlockDefaultFuncEntry);
+    FallingBlock::DrawObject();
+    return 1;
+}
+
+BOOL FallingBlock::AdvanceNormalState() {
+    if (mFallTimer != 0) {
+        mFallTimer -= 1;
+    }
+    AdvanceCurrentFuncOrDefault();
+    mBounds.RefreshBounds();
+    mContactSlots[0] = -1;
+    mContactSlots[1] = -1;
+    RequestEndIfOutOfBounds(0);
+    return TRUE;
+}
+
+s32 FallingBlock::DrawObject() {
+    AddMainOamEntriesScrolled(data_ov054_0216f71c, mPos.x + mOffsetX, mPos.y + 0x8000, 0x10, 0, 0, NULL, 0, NULL, 0);
+    return 1;
+}
+
+void FallingBlock::AdvanceVisualsAfterMove() {}
+
+s32 FallingBlock::Release() {
+    mBounds.RemoveFromList();
+    return 1;
+}

@@ -5,12 +5,12 @@
     .bss        start:0x02148120 end:0x02148120 kind:bss align:32
 
 // provisional: file name and boundaries
-src/ov049/code_02146c60_ov049.cpp:
+src/ov049/plain_ride_height_drawer.cpp:
     complete
     .text       start:0x02146c60 end:0x021471dc
 
 // provisional: file name and boundaries
-src/ov049/code_021471dc_ov049.cpp:
+src/ov049/plain_ride_height_mushroom.cpp:
     complete
     .text       start:0x021471dc end:0x02147f5c
     .rodata     start:0x02147f5c end:0x02147f78

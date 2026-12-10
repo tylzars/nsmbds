@@ -1,0 +1,154 @@
+#include "ov129/live_scene.h"
+#include "ov129/unk_types.h"
+#include "autoload_2/data_02080304.h"
+#include "ov129/data_ov129.h"
+#include "ov129/code_020b9e04_ov129.h"
+#include "main/code_02025f50.h"
+#include "main/code_02010094.h"
+#include "autoload_3/data_0208b584.h"
+#include "main/code_02005eb0.h"
+#include "main/code_02007f70.h"
+#include "main/code_02008a6c.h"
+#include "main/unk_types.h"
+#include "ov127/matrix_entry.h"
+#include "ov130/unk_types.h"
+#include "registers.h"
+#include "code_02060d30.h"
+#include "code_02061d7c.h"
+#include "code_020625d8.h"
+#include "code_02063894.h"
+#include "code_020580c4.h"
+#include "code_02060d78.h"
+#include "code_02060f04.h"
+#include "code_02061ac4.h"
+#include "code_0206320c.h"
+#include "code_02067258.h"
+
+const u8 gEightSoundIdOffsets[8] = {0, 0x40, 0x80, 0xc0, 0xc0, 0, 0, 0};
+
+void StartSoundWithPanFromX(s32 soundId, s32 centerOffset) {
+    StartSoundWithPanFromFixedX(soundId, centerOffset + 0x80000);
+}
+
+void StartSoundWithIdOffsetAndPanFromX(s32 offsetIndex, s32 soundId, s32 centerOffset) {
+    soundId += gEightSoundIdOffsets[offsetIndex];
+    StartSoundSeqArcAndSetupTracks(0, soundId, 4, 0, 0, ComputeSoundPanFromCenterX(centerOffset));
+}
+
+void StartSoundWithPitchAndPanFromX(s32 soundId, s32 centerOffset, s32 pitch) {
+    StartSoundAndSetupTracks(soundId, 6, 0, pitch, ComputeSoundPanFromFixedX(centerOffset + 0x80000));
+}
+
+s32 ComputeSoundPanFromCenterX(s32 centerOffset) {
+    return ComputeSoundPanFromFixedX(centerOffset + 0x80000);
+}
+
+void MultiSingleCameraScene::SetupBanksAndLoadObjFiles() {
+    reg_GXS_DB_DISPCNT |= 0x10000;
+    gScreenGap = 0;
+    ClearBgScrolls();
+    DisableAllVramBanks();
+    gMainDispcntFlags = 16;
+    gSubDispcntFlags = 16;
+    reg_GX_DISPCNT = reg_GX_DISPCNT & ~0x7000000;
+    reg_GX_DISPCNT = reg_GX_DISPCNT & ~0x38000000;
+    GX_SetBankForBG(2);
+    GX_SetBankForOBJ(16);
+    GX_SetBankForTex(1);
+    GX_SetBankForTexPltt(32);
+    GX_SetGraphicsMode(1, 0, 1);
+    reg_GX_DISPCNT = reg_GX_DISPCNT & 0xffcfffef;
+    GX_SetBankForSubBG(4);
+    GX_SetBankForSubOBJ(8);
+    void *p = LoadFileToHeapAndStoreCache(FILE_MGVS_COMMON_US_D_2D_MGVS_COMMON_NCG_BIN);
+    u8 *q = OBJ_VRAM_U8;
+    q += 0x4000;
+    UncompressToHalfwords(p, q);
+    q = SUB_OBJ_VRAM_U8;
+    q += 0x4000;
+    UncompressToHalfwords(p, q);
+    FreeBlockIfNotNull(p);
+    p = LoadFileToHeapAndStoreCache(FILE_MGVS_COMMON_D_2D_MGVS_COMMON_NCL_BIN);
+    FlushCacheRangeOrAll(p, 0x100);
+    GX_LoadOBJPltt(p, 0x100, 0x100);
+    GXS_LoadOBJPltt(p, 0x100, 0x100);
+    FreeBlockIfNotNull(p);
+    ResetButtonsParticlesAndTileSlots();
+    SetIrqsPerFrame(1);
+    G3X_SetFog(0, 0, 2, 0x1000);
+    ResetVramAllocators();
+    RemoveButtonsOfKind(47);
+    reg_G3_LIGHT_COLOR = 0x7fff;
+    reg_G3_LIGHT_COLOR = 0x40007fff;
+}
+
+void MultiSingleCameraScene::ProcessCreateResult(s32 createResult) {
+    if (createResult == 2) {
+        mEmitterManagers.InitEmitterManagers(0);
+    }
+    LiveScene::ProcessCreateResult(createResult);
+}
+
+BOOL MultiSingleCameraScene::TryPassExecuteGate() {
+    if (!LiveScene::TryPassExecuteGate()) {
+        return FALSE;
+    }
+    if (data_0208b668 & 1) {
+        mEmitterManagers.AdvanceEmitterManagers();
+    }
+    return TRUE;
+}
+
+s32 MultiSingleCameraScene::TryPassDrawGate() {
+    if (!LiveScene::TryPassDrawGate()) {
+        return 0;
+    }
+    DrawEmitterManagers();
+    return 1;
+}
+
+void MultiSingleCameraScene::ProcessDeleteResult(s32 deleteResult) {
+    if (deleteResult == 2) {
+        NNS_G3dGlbLightVector(0, 0, -0xb50, -0xb50);
+        NNS_G3dGlbLightColor(0, 0x7fff);
+    }
+    LiveScene::ProcessDeleteResult(deleteResult);
+}
+
+s32 MultiSingleCameraScene::GetScreenMode() {
+    return 1;
+}
+
+void LiveScene::LoadMainBg3() {
+    void *p = LoadFileToHeapAndStoreCache(FILE_CARD_D_2D_MG_BG_CARD2_NCG_BIN);
+    gMainDispcntFlags = gMainDispcntFlags | 8;
+    reg_G2_BG3CNT = (reg_G2_BG3CNT & 0x43) | 0x214;
+    UncompressToHalfwords(p, G2_GetBG3CharPtr());
+    FreeBlockIfNotNull(p);
+    p = LoadFileToHeapAndStoreCache(FILE_CARD_D_2D_MG_BG_CARD2_NCL_BIN);
+    GX_LoadBGPltt(p, 0x60, 0x1a0);
+    FreeBlockIfNotNull(p);
+    p = LoadFileToHeapAndStoreCache(FILE_CARD_D_2D_MG_BG_CARD_NSC_BIN);
+    GX_LoadBG3Scr(p, 0, 0x800);
+    FreeBlockIfNotNull(p);
+    reg_G2_BG3CNT = reg_G2_BG3CNT & ~0x40;
+    reg_G2_BG3OFS = 0;
+    reg_G2_BG3CNT = (reg_G2_BG3CNT & ~3) | 1;
+}
+
+void LiveScene::LoadSubBg3() {
+    void *p = LoadFileToHeapAndStoreCache(FILE_CARD_D_2D_MG_BG_CARD2_NCG_BIN);
+    gSubDispcntFlags = gSubDispcntFlags | 8;
+    reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & 0x43) | 0x214;
+    UncompressToHalfwords(p, G2S_GetBG3CharPtr());
+    FreeBlockIfNotNull(p);
+    p = LoadFileToHeapAndStoreCache(FILE_CARD_D_2D_MG_BG_CARD2_NCL_BIN);
+    GXS_LoadBGPltt(p, 0x60, 0x1a0);
+    FreeBlockIfNotNull(p);
+    p = LoadFileToHeapAndStoreCache(FILE_CARD_D_2D_MG_BG_CARD2_NSC_BIN);
+    GXS_LoadBG3Scr(p, 0, 0x800);
+    FreeBlockIfNotNull(p);
+    reg_G2S_DB_BG3CNT = reg_G2S_DB_BG3CNT & ~0x40;
+    reg_G2S_DB_BG3OFS = 0;
+    reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & ~3) | 1;
+}

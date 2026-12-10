@@ -5,7 +5,7 @@
     .bss        start:0x02132620 end:0x02132620 kind:bss align:32
 
 // provisional: file name and boundaries
-src/ov018/code_0212f900_ov018.cpp:
+src/ov018/bosspuku.cpp:
     complete
     .text       start:0x0212f900 end:0x021323a0
     .rodata     start:0x021323a0 end:0x02132464

@@ -144,10 +144,10 @@ gGessoChildStartVelocityXByFacing kind:data(any) addr:0x02141534
 gGessoChildVelocityTargets kind:data(any) addr:0x02141538
 gGessoChildBobOffsetByFrame kind:data(any) addr:0x02141540
 gGessoChildColliderParams kind:data(any) addr:0x02141550
-__sinit_code_0213bf00_ov025.cpp kind:function(arm,size=0x50) addr:0x0214156c local
-__sinit_code_0213cf84_ov025.cpp kind:function(arm,size=0xd0) addr:0x021415bc local
-.p__sinit_code_0213bf00_ov025.cpp kind:data(word) addr:0x0214168c local
-.p__sinit_code_0213cf84_ov025.cpp kind:data(word) addr:0x02141690 local
+__sinit_pukupuku_creator.cpp kind:function(arm,size=0x50) addr:0x0214156c local
+__sinit_pukupuku.cpp kind:function(arm,size=0xd0) addr:0x021415bc local
+.p__sinit_pukupuku_creator.cpp kind:data(word) addr:0x0214168c local
+.p__sinit_pukupuku.cpp kind:data(word) addr:0x02141690 local
 @3534 kind:data(any) addr:0x021416a0 local
 @3536 kind:data(any) addr:0x021416a8 local
 gPukupukuCreatorRecord kind:data(any) addr:0x021416b0

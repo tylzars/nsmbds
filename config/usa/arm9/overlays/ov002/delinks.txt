@@ -6,7 +6,7 @@
     .bss        start:0x020cd300 end:0x020cd320 kind:bss align:32
 
 // provisional: file name and boundaries
-src/ov002/code_020cc2e0_ov002.cpp:
+src/ov002/entry_menu_process.cpp:
     complete
     .text       start:0x020cc2e0 end:0x020cd114
     .init       start:0x020cd1c0 end:0x020cd1fc

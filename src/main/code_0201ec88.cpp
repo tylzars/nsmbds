@@ -1,14 +1,14 @@
 #include "main/code_0201e64c.h"
 #include "autoload_3/data_02088b4c.h"
-#include "main/code_0201da28.h"
+#include "main/smoothed_value.h"
 #include "autoload_3/data_0208b0f4.h"
 #include "autoload_3/data_02085a04.h"
 #include "main/code_02025a44.h"
 #include "main/code_020119e8.h"
-#include "main/code_020076ac.h"
+#include "main/screen_transition.h"
 #include "main/code_02007f70.h"
 #include "main/code_0201f2e0.h"
-#include "main/code_0201fb30.h"
+#include "main/frame_counter.h"
 #include "main/code_02006b64.h"
 
 extern "C" const u8 data_02026bb4[188] = {

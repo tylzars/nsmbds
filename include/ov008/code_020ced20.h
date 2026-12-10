@@ -1,7 +1,7 @@
 #pragma once
 
 #include "types.h"
-#include "main/code_0200bed4.h"
+#include "main/sub_oam.h"
 
 extern OamSourceEntry gWorldMapValueTwoDigitEntries[6];
 extern OamSourceEntry gWorldMapValueThreeDigitEntries[8];

@@ -1,0 +1,220 @@
+#include "ov088/rider_started_quad.h"
+#include "registers.h"
+#include "ov000/reactive_object.h"
+#include "ov000/code_020a3e04.h"
+#include "ov000/tile_contact_find.h"
+#include "ov010/code_020d9fe4.h"
+#include "main/code_02003bf8.h"
+#include "main/code_02005230.h"
+#include "main/code_02006b64.h"
+#include "main/code_02009560.h"
+#include "main/code_0201cd7c.h"
+#include "code_01ff9010.h"
+#include "code_02061d7c.h"
+#include "code_0204430c.h"
+#include "ov088/unk_types.h"
+#include "ov010/code_020db4c0.h"
+#include "autoload_2/code_0204c568.h"
+#include "ov010/code_02108bec.h"
+#include "main/code_020119e8.h"
+#include "ov010/code_020f51f0.h"
+#include "main/code_02005eb0.h"
+#include "main/smoothed_value.h"
+#include "ov012/code_02130e10.h"
+#include "ov000/code_020adc74.h"
+#include "main/bounds_outside_view.h"
+#include "autoload_3/data_0208af3c.h"
+#include "autoload_3/data_02085b10.h"
+
+inline AngleLine::~AngleLine() {}
+
+inline ThreePartQuadObject::~ThreePartQuadObject() {}
+inline UnkStruct_021256bc::~UnkStruct_021256bc() {}
+
+inline Vector::Vector() {}
+
+const RiderStartedQuadVelocity gRiderStartedQuadVelocities[3][4] = {
+    {{0, 0x1000}, {0, -0x1000}, {0x1000, 0}, {-0x1000, 0}},
+    {{0, 0x800}, {0, -0x800}, {0x800, 0}, {-0x800, 0}},
+    {{0, 0x400}, {0, -0x400}, {0x400, 0}, {-0x400, 0}},
+};
+
+Process *CreateRiderStartedQuad(void) {
+    return new RiderStartedQuad();
+}
+
+BOOL RiderStartedQuad::SetCurrentFunc(RiderStartedQuadFn newFunc, s32 funcArgument) {
+    if (mCurrentFunc != newFunc) {
+        if (mCurrentFunc != 0) {
+            mCurrentFuncStep = -1;
+            (this->*mCurrentFunc)(funcArgument);
+        }
+        mCurrentFunc = newFunc;
+        mCurrentFuncStep = 0;
+        (this->*mCurrentFunc)(funcArgument);
+    }
+    return TRUE;
+}
+
+void RiderStartedQuad::AdvanceCurrentFunc(s32 funcArgument) {
+    (this->*mCurrentFunc)(funcArgument);
+}
+
+BOOL RiderStartedQuad::TryCombineRiderPushedSideBit() {
+    LineAttachment *attachment = mLine.mFirstRider;
+    while (attachment != NULL) {
+        SlotPlayer *owner = (SlotPlayer *) attachment->mOwner;
+        if (owner->mGroup == 1) {
+            owner->mMoverPushedSideBits = owner->mMoverPushedSideBits | SLOT_PLAYER_MOVER_PUSHED_SIDE_CEILING;
+            return TRUE;
+        }
+        attachment = attachment->mNextObject;
+    }
+    return FALSE;
+}
+
+BOOL RiderStartedQuad::AdvanceHiddenState(s32 a) {
+    s8 step = mCurrentFuncStep;
+    if (step == 0) {
+        mCurrentFuncStep = step + 1;
+        mDrawFunc = &RiderStartedQuad::NopDraw;
+        mPos.x = mHomePos.x;
+        mPos.y = mHomePos.y;
+        mPos.z = mHomePos.z;
+        mVelocity.x = 0;
+        mVelocity.y = 0;
+        mVelocity.z = 0;
+    } else if (step != -1) {
+        if ((gFlags & mFlagMask) != 0) {
+            SetCurrentFunc(&RiderStartedQuad::AdvanceShownState, 0);
+        }
+    }
+    return TRUE;
+}
+
+BOOL RiderStartedQuad::AdvanceShownState(s32 a) {
+    s8 step = mCurrentFuncStep;
+    if (step == 0) {
+        mCurrentFuncStep = step + 1;
+        mLine.AddToList();
+        mDrawFunc = &RiderStartedQuad::FlushBufferAndDrawAtRoundedPosition;
+        mVelocity.x = 0;
+        mVelocity.y = 0;
+        mVelocity.z = 0;
+    } else if (step != -1) {
+        if (mFlagGated != 0 && (gFlags & mFlagMask) == 0) {
+            mLine.RemoveFromList();
+            SetCurrentFunc(&RiderStartedQuad::AdvanceHiddenState, 0);
+        } else if (TryCombineRiderPushedSideBit() != 0) {
+            SetCurrentFunc(&RiderStartedQuad::AdvanceMovingState, 0);
+        }
+        mLine.RefreshPointsFromOwner();
+    }
+    return TRUE;
+}
+
+BOOL RiderStartedQuad::AdvanceMovingState(s32 a) {
+    s8 step = mCurrentFuncStep;
+    s32 velocityY;
+    const RiderStartedQuadVelocity *c;
+    const RiderStartedQuadVelocity *d;
+    const RiderStartedQuadVelocity *e;
+    s32 targetVelocityY;
+    if (step == 0) {
+        mCurrentFuncStep = step + 1;
+        u32 speedIndex = (mCreationParam & 0x3000000) >> 24;
+        if (speedIndex >= 3) {
+            speedIndex = 2;
+        }
+        u32 directionIndex = (mCreationParam & 0x30000) >> 16;
+        const RiderStartedQuadVelocity *speedRow = gRiderStartedQuadVelocities[speedIndex];
+        e = speedRow + directionIndex;
+        velocityY = e->mVelocityY;
+        d = &speedRow[directionIndex];
+        mVelocity.x = d->mVelocityX;
+        c = d;
+        mVelocity.y = velocityY;
+        mVelocity.z = 0;
+        targetVelocityY = e->mVelocityY;
+        mTargetVelocity.x = c->mVelocityX;
+        mTargetVelocity.y = targetVelocityY;
+        mTargetVelocity.z = 0;
+    } else if (step != -1) {
+        AdvancePosByVelocity();
+        if (mIsYClamped != 0) {
+            if (mPos.y > -0x128000) {
+                mPos.y = -0x128000;
+            }
+        }
+        TryCombineRiderPushedSideBit();
+        if (mFlagGated != 0 && (gFlags & mFlagMask) == 0) {
+            mLine.RemoveFromList();
+            SetCurrentFunc(&RiderStartedQuad::AdvanceHiddenState, 0);
+        }
+        mLine.RefreshPointsFromOwner();
+    }
+    return TRUE;
+}
+
+void RiderStartedQuad::NopDraw() {}
+
+ProcessKindRecord gRiderStartedQuadRecord = {{CreateRiderStartedQuad, 0xae, 0xd5}, LoadFileAndResetNextZIndex};
+
+void RiderStartedQuad::FlushBufferAndDrawAtRoundedPosition() {
+    Vector position = mPos;
+    position.x = position.x & -0x1000;
+    position.y = position.y & -0x1000;
+    NNS_G3dGeFlushBuffer();
+    G3_LoadMtx43(&gViewMatrix);
+    mThreePartQuad.DrawQuadsOfLength(&position, &mDrawOffset, mLength, 0);
+}
+
+s32 RiderStartedQuad::TryInitOnCreate() {
+    if (ThreePartQuadObject::TryInitOnCreate() == 0) {
+        return FALSE;
+    }
+    mVerticalAcceleration = 0;
+    u32 creationValue = mCreationParam;
+    u32 lengthUnits = (creationValue & 0xf) + 1;
+    if (lengthUnits < 2) {
+        lengthUnits = 2;
+    }
+    mLength = lengthUnits << 16;
+    mDrawOffset.x = -lengthUnits << 15;
+    mDrawOffset.y = 0x8000;
+    mDrawOffset.z = 0;
+    mThreePartQuad.SetupWithFlipBits(0);
+    s32 edgeOffset = (lengthUnits << 15) + 0x4000;
+    mLine.SetupFromArgs(this, 0, 0, 0x8000, edgeOffset, -edgeOffset, 0, 0, NULL);
+    mIsYClamped = (creationValue & 0x100000) >> 20;
+    mCurrentFunc = 0;
+    u32 flagGated = creationValue & 0x100;
+    mFlagGated = flagGated;
+    if (flagGated != 0) {
+        mHomePos.x = mPos.x;
+        mHomePos.y = mPos.y;
+        mHomePos.z = mPos.z;
+        SetCurrentFunc(&RiderStartedQuad::AdvanceHiddenState, 0);
+    } else {
+        SetCurrentFunc(&RiderStartedQuad::AdvanceShownState, 0);
+    }
+    return TRUE;
+}
+
+BOOL RiderStartedQuad::AdvanceNormalState() {
+    if (RequestEndIfOutOfBounds(0) != 0) {
+        return TRUE;
+    }
+    AdvanceCurrentFunc(0);
+    return TRUE;
+}
+
+s32 RiderStartedQuad::DrawObject() {
+    (this->*mDrawFunc)();
+    return TRUE;
+}
+
+s32 RiderStartedQuad::Release() {
+    mLine.RemoveFromList();
+    return TRUE;
+}

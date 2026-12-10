@@ -1,0 +1,362 @@
+#include "ov110/w_awa.h"
+#include "main/code_020119e8.h"
+#include "ov000/reactive_object.h"
+#include "ov000/code_020a3e04.h"
+#include "ov000/code_020a0500.h"
+#include "main/code_02005230.h"
+#include "main/code_02009560.h"
+#include "main/code_02013c00.h"
+#include "main/code_02021d78.h"
+#include "main/code_0200da60.h"
+#include "main/code_020a0edc.h"
+#include "autoload_2/code_0204c568.h"
+#include "code_0204430c.h"
+#include "autoload_2/code_02045760.h"
+#include "code_01ffef50.h"
+#include "ov110/unk_types.h"
+#include "ov011/slot_player_state.h"
+#include "ov010/code_02108bec.h"
+#include "autoload_3/data_0208af3c.h"
+#include "autoload_3/data_0208b6e8.h"
+#include "main/code_020204d0.h"
+#include "code_02044cc8.h"
+
+typedef Vector (*Unk02045bdcFn)(const Vector &, const Vec3 &);
+
+inline Vector::Vector() {}
+
+inline ModelObject::~ModelObject() {}
+
+WAwaFn gWAwaDefaultFuncEntry = &WAwa::AdvanceScaleCycleThenShrink;
+WAwaFn data_ov110_0218a958 = &WAwa::AdvanceShrinkState;
+WAwaFn data_ov110_0218a950 = &WAwa::AdvanceHiddenState;
+WAwaFn gWAwaGrowFuncEntry = &WAwa::AdvanceGrowState;
+
+Process *CreateWAwa(void) {
+    return new WAwa();
+}
+
+BOOL LoadWAwaNsbmd(void) {
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_W_AWA_NSBMD, 0);
+    return TRUE;
+}
+
+BOOL WAwa::SetCurrentFunc(WAwaFn *newFuncEntry) {
+    if (mCurrentFuncEntry != newFuncEntry) {
+        if (mCurrentFuncEntry != NULL) {
+            mCurrentFuncStep = -1;
+            (this->*(*mCurrentFuncEntry))();
+        }
+        mCurrentFuncEntry = newFuncEntry;
+        mCurrentFuncStep = 0;
+        (this->*(*mCurrentFuncEntry))();
+    }
+    return TRUE;
+}
+
+void WAwa::AdvanceCurrentFuncOrDefault() {
+    if (mCurrentFuncEntry == NULL) {
+        SetCurrentFunc(&gWAwaDefaultFuncEntry);
+    }
+    (this->*(*mCurrentFuncEntry))();
+}
+
+void WAwa::ResolveContactWithPlayer(Collider *collider, ReactiveObject *reactiveObject) {
+    WorldObject *owner = collider->mOwner;
+    Vector *ownerPosPtr = &owner->mPos;
+    Vector ownerPos = *ownerPosPtr;
+    Vector *reactivePosPtr = &reactiveObject->mPos;
+    Vector reactivePos = *reactivePosPtr;
+    Vector *reactiveCenterOffsetPtr = &reactiveObject->mCenterOffset;
+    Vector reactiveCenterOffset = *reactiveCenterOffsetPtr;
+    Vector *ownerCenterOffsetPtr = &owner->mCenterOffset;
+    Vector ownerCenterOffset = *ownerCenterOffsetPtr;
+    Vector v6 = ((Unk02045bdcFn) ComputeVectorDifference)(
+        ((Unk02045bdcFn) ComputeVectorSum)(ownerPos, ownerCenterOffset),
+        ((Unk02045bdcFn) ComputeVectorSum)(reactivePos, reactiveCenterOffset));
+    v6.z = 0;
+    v6 = NormalizeUnlessZero(v6);
+    v6.MultiplyInPlace(0x1700);
+    s32 slot = reactiveObject->mOwnerSlot;
+    mUnk_4d3[slot] = slot;
+    mPushTimer[slot] = 4;
+    mUnk_4a4[slot].mX = -v6.x;
+    mUnk_4a4[slot].mY = -v6.y;
+    mUnk_4d1 = 1;
+    mUnk_4d0 = 0;
+    mTimer = 0x40;
+    mUnk_4c0 = 0x1300;
+    mUnk_4c4 = 0x100;
+}
+
+void WAwa::ReactToPowerThreeContact() {
+    Vector v1(mPos);
+    CreateEmitters118To120At(v1);
+    ReactiveObject::ReactToPowerThreeContact();
+}
+
+void WAwa::ReactToStomp() {}
+
+s32 WAwa::ReactToHazard() {}
+
+void WAwa::ReactToProjectile() {}
+
+void WAwa::ReactToPlayerAttack() {}
+
+void WAwa::AdvanceSlotPush(s32 slot) {
+    if (mPushTimer[slot] != 0) {
+        u16 *pushTimers = mPushTimer;
+        pushTimers[slot] = pushTimers[slot] - 1;
+    }
+    if (mPushTimer[slot] != 0) {
+        SlotPlayer *slotPlayer = GetObjectBySlot(mUnk_4d3[slot]);
+        slotPlayer->mMoveSpeed = mUnk_4a4[slot].mX;
+        slotPlayer->mVelocity.y = mUnk_4a4[slot].mY;
+        mUnk_4ce[slot] = slot;
+        StartSoundId(SE_OBJ_TRAMPOLINE_JUMP2, &mPos);
+    } else {
+        mUnk_4d3[slot] = -1;
+        mPushTimer[slot] = 0;
+    }
+}
+
+void WAwa::AdvanceSlotPushes() {
+    if (mUnk_4d3[0] >= 0) {
+        AdvanceSlotPush(0);
+    }
+    if (mUnk_4d3[1] < 0) {
+        return;
+    }
+    AdvanceSlotPush(1);
+}
+
+void WAwa::AdvanceScaleCycle(s32 isTimerRunning) {
+    s32 scaleLimit;
+    if (isTimerRunning != 0) {
+        mUnk_4bc = 0x100;
+        scaleLimit = mUnk_4c0;
+    } else {
+        if (mUnk_4c0 > 0x1200) {
+            mUnk_4c0 = mUnk_4c0 - 8;
+        } else {
+            mUnk_4c0 = 0x1200;
+        }
+        if (mUnk_4bc > 0x20) {
+            mUnk_4bc = mUnk_4bc - 4;
+        } else {
+            mUnk_4bc = 0x20;
+        }
+        scaleLimit = mUnk_4c0;
+    }
+    if (mScaleCycleStep == 0) {
+        mScale.y = mScale.y + mUnk_4bc;
+        mScale.x = mScale.x - (mUnk_4bc >> 1);
+        if (mScale.y >= scaleLimit) {
+            mScaleCycleStep = (mScaleCycleStep + 1) & 3;
+        }
+        return;
+    }
+    if (mScaleCycleStep == 1) {
+        mScale.y = mScale.y - mUnk_4bc;
+        mScale.x = mScale.x + (mUnk_4bc >> 1);
+        if (mScale.y <= 0x1000) {
+            mScaleCycleStep = (mScaleCycleStep + 1) & 3;
+        }
+        return;
+    }
+    if (mScaleCycleStep == 2) {
+        mScale.x = mScale.x + mUnk_4bc;
+        mScale.y = mScale.y - (mUnk_4bc >> 1);
+        if (mScale.x >= scaleLimit) {
+            mScaleCycleStep = (mScaleCycleStep + 1) & 3;
+        }
+        return;
+    }
+    mScale.x = mScale.x - mUnk_4bc;
+    mScale.y = mScale.y + (mUnk_4bc >> 1);
+    if (mScale.x > 0x1000) {
+        return;
+    }
+    mScale.x = 0x1000;
+    mScale.y = 0x1000;
+    mScaleCycleStep = (mScaleCycleStep + 1) & 3;
+}
+
+BOOL WAwa::AdvanceScaleCycleThenShrink() {
+    s8 step = mCurrentFuncStep;
+    if (step == 0) {
+        mCurrentFuncStep = step + 1;
+        mUnk_4d1 = 0;
+        mTimer = 0;
+        mUnk_4d3[0] = -1;
+        mUnk_4d3[1] = -1;
+        mPushTimer[0] = 0;
+        mPushTimer[1] = 0;
+        mScaleCycleStep = ((AdvanceRandomAndSetCaller() & 0x7fff) << 2) >> 15;
+        if (mScaleCycleStep == 1) {
+            mScale.y = 0x1100;
+            mScale.x = 0xf80;
+        }
+        if (mScaleCycleStep == 3) {
+            mScale.y = 0xf80;
+            mScale.x = 0x1100;
+        }
+    } else if (step != -1) {
+        AdvanceSlotPushes();
+        if (mUnk_4d1 != 0) {
+            if (mTimer != 0) {
+                mTimer = mTimer - 1;
+            }
+            if (mTimer == 0) {
+                mUnk_4d1 = 0;
+                mUnk_4ce[0] = -1;
+                mUnk_4ce[1] = -1;
+                AdvanceScaleCycle(0);
+            } else {
+                AdvanceScaleCycle(1);
+                if (mTimer >= 16) {
+                    if (mUnk_4ce[0] >= 0) {
+                        SlotPlayer *firstSlotPlayer = GetObjectBySlot(0);
+                        firstSlotPlayer->mUnk_77c |= 0x80;
+                    }
+                    if (mUnk_4ce[1] >= 0) {
+                        SlotPlayer *secondSlotPlayer = GetObjectBySlot(1);
+                        secondSlotPlayer->mUnk_77c |= 0x80;
+                    }
+                }
+            }
+        } else {
+            AdvanceScaleCycle(0);
+        }
+        if (((Unk0209bf10B *) this)->mFlagHandles != 0 && (mFlagMask & gFlags) != 0) {
+            SetCurrentFunc(&data_ov110_0218a958);
+        }
+    }
+    return TRUE;
+}
+
+BOOL WAwa::AdvanceShrinkState() {
+    s8 step = mCurrentFuncStep;
+    if (step == 0) {
+        mCurrentFuncStep = step + 1;
+        mCollider.RemoveFromColliderList();
+        mScale.x = 0x1000;
+        mScale.y = 0x1000;
+        mScale.z = 0x1000;
+    } else if (step == -1) {
+        mVisible = 0;
+    } else {
+        mScale.x -= 0x400;
+        if (mScale.x <= 0) {
+            mScale.x = 0;
+            SetCurrentFunc(&data_ov110_0218a950);
+        }
+        mScale.y = mScale.x;
+        mScale.z = mScale.x;
+    }
+    return TRUE;
+}
+
+BOOL WAwa::AdvanceHiddenState() {
+    s8 step = mCurrentFuncStep;
+    if (step == 0) {
+        mCurrentFuncStep = step + 1;
+    } else if (step != -1 && ((Unk0209bf10B *) this)->mFlagHandles != 0 && (mFlagMask & gFlags) == 0) {
+        SetCurrentFunc(&gWAwaGrowFuncEntry);
+    }
+    return TRUE;
+}
+
+BOOL WAwa::AdvanceGrowState() {
+    s8 step = mCurrentFuncStep;
+    if (step == 0) {
+        mCurrentFuncStep = step + 1;
+        mVisible = 1;
+        mScale.x = 0;
+        mScale.y = 0;
+        mScale.z = 0;
+    } else if (step == -1) {
+        mCollider.AddToColliderList();
+    } else {
+        mScale.x += 0x400;
+        if (mScale.x >= 0x1000) {
+            mScale.x = 0x1000;
+            SetCurrentFunc(&gWAwaDefaultFuncEntry);
+        }
+        mScale.y = mScale.x;
+        mScale.z = mScale.x;
+    }
+    return TRUE;
+}
+
+BOOL WAwa::TryCreateModelsOrLocateTexture() {
+    return mModel.InitModelRenderObject(FindSlotFileData(FILE_ENEMY_W_AWA_NSBMD), 0, 0) != 0;
+}
+
+s32 WAwa::TryInitOnCreate() {
+    if (TryCreateFittedHeap(0x40, gProcessHeap) == 0) {
+        return 0;
+    }
+    u32 createParams = mCreationParam;
+    u32 bits4To7 = createParams >> 4;
+    mPos.z = 0x80000;
+    u32 bits0To3 = createParams & 0xf;
+    bits4To7 &= 0xf;
+    if (bits4To7 != 0) {
+        if (bits0To3 != 0) {
+            mPos.x += bits4To7 << 13;
+        } else {
+            mPos.x -= bits4To7 << 13;
+        }
+    }
+    mScale.x = 0x1000;
+    mScale.y = 0x1000;
+    mScale.z = 0x1000;
+    mCollider.SetupCollider(this, &gWAwaColliderParams, 0);
+    mCollider.mShapeKind = 1;
+    mCollider.AddToColliderList();
+    mRotationOffset.mX = 0;
+    mRotationOffset.mY = 0;
+    mDrawOffset.mX = 0;
+    mDrawOffset.mY = 0;
+    mAlpha = 0xff;
+    mUnk_49c = 0;
+    mCenterOffset.x = 0;
+    mCenterOffset.y = 0;
+    mCenterOffset.z = 0;
+    mUnk_4ce[0] = -1;
+    mUnk_4ce[1] = -1;
+    if (gCreationFlagHandles.mUnk_00 != 0 && (gCreationFlagMask.mUnk_00 & gFlags) != 0) {
+        SetCurrentFunc(&data_ov110_0218a950);
+        return 1;
+    }
+    SetCurrentFunc(&gWAwaDefaultFuncEntry);
+    return 1;
+}
+
+BOOL WAwa::AdvanceNormalState() {
+    AdvanceCurrentFuncOrDefault();
+    RequestEndIfOutOfBounds(0);
+    return TRUE;
+}
+
+s32 WAwa::DrawObject() {
+    Vector drawPos(mPos);
+    Rotation drawRotation = mRotation;
+    mDrawScale.x = mScale.x;
+    mDrawScale.y = mScale.y;
+    mDrawScale.z = mScale.z;
+    CallWrapPositionFunc(&drawPos, &drawRotation, 1);
+    WriteTranslationMatrix(&gScratchMatrix, drawPos.x, drawPos.y, drawPos.z);
+    ConcatRotationMatrixY(&gScratchMatrix, drawRotation.mAngleY);
+    ConcatRotationMatrixX(&gScratchMatrix, drawRotation.mAngleX);
+    ConcatRotationMatrixZ(&gScratchMatrix, drawRotation.mAngleZ);
+    mModel.mDrawMatrix = gScratchMatrix;
+    ModelRender *model = &mModel;
+    model->DrawWithScale(&mDrawScale);
+    return 1;
+}
+
+ProcessKindRecord gWAwaRecord = {{CreateWAwa, 0x7c, 0x8f}, LoadWAwaNsbmd};
+const ColliderParams gWAwaColliderParams = {0, -0x2000, 0x1c000, 0x1c000, 4,
+                                            0, 0x83,    0x406,   0,       ResolveEnemyOrPlayerContact};

@@ -1,7 +1,7 @@
 #pragma once
 
 #include "types.h"
-#include "main/code_0200bed4.h"
+#include "main/sub_oam.h"
 
 extern s32 gOwnWinsOamIndexIfLastWinner[3];
 extern OamSourceEntry *gOwnWinsOamEntriesKindZero[3];

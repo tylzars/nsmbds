@@ -1,0 +1,1671 @@
+#include "ov017/code_0212f900.h"
+#include "main/code_020119e8.h"
+#include "ov000/reactive_object.h"
+#include "ov010/code_02108bec.h"
+#include "ov017/code_02130de0.h"
+#include "ov017/code_02132188.h"
+#include "autoload_2/code_0204c568.h"
+#include "autoload_3/data_0208af3c.h"
+#include "main/code_02025a44.h"
+#include "main/code_02009560.h"
+#include "main/code_020204d0.h"
+#include "main/code_02021d78.h"
+#include "main/code_02022a50.h"
+#include "ov000/code_020a25ac.h"
+#include "ov000/tile_contact_find.h"
+#include "ov010/code_0211ebe4.h"
+#include "ov015/code_02134200.h"
+#include "ov042/togezo.h"
+#include "registers.h"
+#include "code_020625d8.h"
+#include "code_0205a340.h"
+#include "code_02044cc8.h"
+#include "main/code_02006b64.h"
+#include "ov000/course_scene.h"
+
+static inline BOOL func_ov017_0212f9b8_inline(s32 first, s32 second) {
+    return first == second;
+}
+
+inline Vector::Vector() {}
+
+static inline BOOL func_ov017_021325a4_inline(s32 first, s32 second) {
+    return first == second;
+}
+
+Process *CreateThunderJugem(void) {
+    return new ThunderJugem();
+}
+
+BOOL LoadThunderJugemFiles(void) {
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_THUNDER_JUGEM_NSBMD, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_THUNDER_JUGEM_NSBCA, 0);
+    LoadTogezoPaipoAndShellFiles();
+    LoadKoopaKeyNsbmd();
+    return TRUE;
+}
+
+BOOL ThunderJugem::SetCurrentFunc(ThunderJugemFn *newFuncEntry) {
+    if (mCurrentFuncEntry != newFuncEntry) {
+        if (mCurrentFuncEntry != NULL) {
+            mCurrentFuncStep = -1;
+            (this->*(*mCurrentFuncEntry))();
+        }
+        mCurrentFuncEntry = newFuncEntry;
+        mCurrentFuncStep = 0;
+        (this->*(*mCurrentFuncEntry))();
+    }
+    return TRUE;
+}
+
+void ThunderJugem::SetCurrentFuncOnly(ThunderJugemFn *newFuncEntry) {
+    mCurrentFuncEntry = newFuncEntry;
+}
+
+void ThunderJugem::AdvanceCurrentFuncOrDefault() {
+    if (mCurrentFuncEntry == NULL) {
+        SetCurrentFunc(&gThunderJugemDefaultFuncEntry);
+    }
+    (this->*(*mCurrentFuncEntry))();
+}
+
+void ThunderJugem::UpdateFlash() {
+    if (mFlashIntervalTimer != 0) {
+        return;
+    }
+    if (mFlashRemaining <= 1) {
+        return;
+    }
+    mFlashToggle = (mFlashToggle + 1) & 1;
+    if (mFlashToggle == 0) {
+        mIsFogEnabled = 1;
+    } else {
+        mIsFogEnabled = 0;
+    }
+    mFlashIntervalTimer = 8;
+}
+
+BOOL ThunderJugem::StartHurtOrDefeat() {
+    BOOL isDefeated = FALSE;
+    if (mDamage < 150) {
+        mFlashRemaining = 0x40;
+    } else {
+        SetCurrentFunc(&gDefeatFuncEntry);
+        AddScoreAtOffsetUnlessTwoSlots(6, 0, 0x18000, mOwnerSlot);
+        mFlashRemaining = 16;
+        isDefeated = TRUE;
+    }
+    mIsFogEnabled = 1;
+    mFlashToggle = 0;
+    mFlashIntervalTimer = 0;
+    mCollider.RemoveFromColliderList();
+    return isDefeated;
+}
+
+void ThunderJugem::ResolveEnemyContact(Collider *a, ReactiveObject *reactiveObject) {}
+
+void ThunderJugem::ResolveContactWithPlayer(Collider *collider, ReactiveObject *reactiveObject) {
+    s8 power = ((SlotPlayer *) reactiveObject)->mPower;
+    if (func_ov017_021325a4_inline(power, 3)) {
+        mStomperSlot = reactiveObject->mOwnerSlot;
+        mOwnerSlot = reactiveObject->mOwnerSlot;
+        RequestStomp(reactiveObject);
+        if (ResolveStompContact(collider, 0x480, 1, 1) != 0) {
+            mGiantContactResult = 1;
+        } else {
+            mGiantContactResult = 2;
+        }
+        return;
+    }
+    s32 isGroundPoundDive = 0;
+    if (func_ov017_021325a4_inline(power, 4)) {
+        if ((((SlotPlayer *) reactiveObject)->mUnk_778 & PLAYER_FLAG_GROUND_POUND_DIVE) != 0) {
+            isGroundPoundDive = 1;
+        }
+    }
+    s32 stompResult = ResolveStompContact(collider, 0x480, 1, 1);
+    if (stompResult != 0) {
+        if (stompResult == 2) {
+            return;
+        }
+        if (isGroundPoundDive != 0) {
+            Vector *objectPosPtr = &reactiveObject->mPos;
+            Vector objectPos;
+            objectPos.x = objectPosPtr->x;
+            objectPos.y = objectPosPtr->y;
+            objectPos.z = objectPosPtr->z;
+            CreateEmitterAt(0xe2, &Vector(objectPos.x, objectPos.y, objectPos.z + 0x40000));
+        }
+        RequestStomp(reactiveObject);
+        mStomperSlot = reactiveObject->mOwnerSlot;
+        return;
+    }
+    if (GetBlueShellSlideKind(reactiveObject) == 1) {
+        if (mKnockBackTimer != 0) {
+            return;
+        }
+        s32 signBit = GetNearestHorizontalSignBit(this, &mPos);
+        PlaneVector knockBackVector;
+        knockBackVector.mX = gKnockBackVelocityXBySignBit[signBit];
+        knockBackVector.mY = 0x2000;
+        ((SlotPlayer *) reactiveObject)->KnockBackOrNudgeLight(&knockBackVector);
+        mKnockBackTimer = 10;
+        return;
+    }
+    if (reactiveObject->func_v25(this, 0, 0x4000, 0) == 0) {
+        return;
+    }
+    s32 isRightOfOther = IsRightOfOther(reactiveObject);
+    mReflectTimer = 2;
+    mDrawAngleY = gAngleYBySide[isRightOfOther];
+}
+
+void ThunderJugem::ReactToStomp() {
+    if (func_ov017_021325a4_inline((s32) mCurrentFuncEntry, (s32) (&gHurtAfterStompFuncEntry))) {
+        return;
+    }
+    if (func_ov017_021325a4_inline((s32) mCurrentFuncEntry, (s32) (&gSpinToHomeHeightFuncEntry))) {
+        return;
+    }
+    SlotPlayer *objectBySlot = GetObjectBySlot(mStomperSlot);
+    if (mGiantContactResult == 1) {
+        mGiantContactResult = 0;
+        AddScoreAtOffsetUnlessTwoSlots(6, 0, 0x18000, mOwnerSlot);
+        AddGaugeValueClamped(mOwnerSlot, 10);
+        StartSoundId(SE_EMY_BOSS_FUMARE, &mPos);
+        SetCurrentFunc(&gSquashFuncEntry);
+        return;
+    } else if (mGiantContactResult == 2) {
+        mGiantContactResult = 0;
+        mSavedFuncEntry = mCurrentFuncEntry;
+        SetCurrentFunc(&gKnockBackSpinFuncEntry);
+        s32 signBit = GetNearestHorizontalSignBit(this, &mPos);
+        Vector emitterPos;
+        s32 ownX = mPos.x;
+        s32 ownY = mPos.y;
+        emitterPos.x = ownX + gEmitterOffsetXBySignBit[signBit];
+        emitterPos.y = ownY;
+        emitterPos.z = 0x200000;
+        CreateSecondEmitterAt(8, emitterPos);
+        CreateSecondEmitterAt(9, emitterPos);
+        CreateSecondEmitterAt(10, emitterPos);
+        PlaneVector knockBackVector;
+        knockBackVector.mX = gKnockBackVelocityXBySignBit[signBit];
+        knockBackVector.mY = 0x2000;
+        GetObjectBySlot(gCurrentSlot)->KnockBackOrNudgeLight(&knockBackVector);
+        mVelocity.x = gOwnVelocityXByFlippedSignBit[signBit ^ 1];
+        return;
+    }
+    objectBySlot->TryJumpWithSpeed(objectBySlot->mPowerRecord->mJumpSpeed + 0x580, 0, 1, 1, 0);
+    Vector *slotObjectPosPtr = &objectBySlot->mPos;
+    Vector slotObjectPos;
+    slotObjectPos.x = slotObjectPosPtr->x;
+    slotObjectPos.y = slotObjectPosPtr->y;
+    slotObjectPos.z = slotObjectPosPtr->z;
+    s32 y = objectBySlot->mMoveSpeed;
+    s32 x = mPos.x;
+    s32 newMoveSpeed = y >> 2;
+    s32 absSpeed;
+    if (newMoveSpeed < 0) {
+        absSpeed = -newMoveSpeed;
+    } else {
+        absSpeed = newMoveSpeed;
+    }
+    if (absSpeed < 0x1000) {
+        s32 horizontalDistance = slotObjectPos.x - x;
+        s32 wrapMask = gWrapMask;
+        s32 halfWrap = wrapMask + 1 >> 1;
+        if (horizontalDistance < 0) {
+            horizontalDistance = -horizontalDistance;
+        }
+        if (horizontalDistance > halfWrap) {
+            if (x < halfWrap) {
+                x += wrapMask + 0x1000;
+            } else if (slotObjectPos.x < halfWrap) {
+                slotObjectPos.x = slotObjectPos.x + (wrapMask + 0x1000);
+            }
+        }
+        if (slotObjectPos.x < x) {
+            newMoveSpeed = -0x1000;
+        } else {
+            newMoveSpeed = 0x1000;
+        }
+    }
+    objectBySlot->mMoveSpeed = newMoveSpeed;
+    objectBySlot->mVelocity.x = newMoveSpeed;
+    s32 damageLevel = GetDamageLevel();
+    mSavedFuncEntry = mCurrentFuncEntry;
+    SetCurrentFunc(&gHurtAfterStompFuncEntry);
+    if (mGroundPoundCount != 0) {
+        mDamage = 150;
+    } else {
+        mDamage += 0x32;
+    }
+    mAttackTableIndex = 0;
+    if (StartHurtOrDefeat() == 0) {
+        AddScoreAtOffsetUnlessTwoSlots(gScoreIndexByDamageLevel[damageLevel], 0, 0x18000, mOwnerSlot);
+    }
+    mHurtTimer = 0x20;
+    mStompCount++;
+}
+
+void ThunderJugem::func_v47() {}
+
+void ThunderJugem::ReactToPowerThreeContact() {}
+
+void ThunderJugem::ReactToGroundPoundDive() {
+    if (func_ov017_021325a4_inline((s32) mCurrentFuncEntry, (s32) &gHurtAfterStompFuncEntry)) {
+        return;
+    }
+    if (func_ov017_021325a4_inline((s32) mCurrentFuncEntry, (s32) &gSpinToHomeHeightFuncEntry)) {
+        return;
+    }
+    SlotPlayer *objectBySlot = GetObjectBySlot(gCurrentSlot);
+    Vector *slotObjectPosPtr = &objectBySlot->mPos;
+    Vector slotObjectPos;
+    slotObjectPos.x = slotObjectPosPtr->x;
+    slotObjectPos.y = slotObjectPosPtr->y;
+    slotObjectPos.z = slotObjectPosPtr->z;
+    s8 power = objectBySlot->mPower;
+    if (func_ov017_021325a4_inline(power, 3)) {
+        StartSoundId(SE_PLY_HIP_ATTACK, &slotObjectPos);
+        StartSoundId(SE_EMY_BOSS_FUMARE, &mPos);
+        AddGaugeValueClamped(mOwnerSlot, 10);
+        AddScoreAtOffsetUnlessTwoSlots(6, 0, 0x18000, mOwnerSlot);
+        SetCurrentFunc(&gSquashFuncEntry);
+        return;
+    }
+    if (func_ov017_021325a4_inline(power, 4) || func_ov017_021325a4_inline(power, 0)) {
+        {
+            Vector emitterPos;
+            emitterPos.x = slotObjectPos.x;
+            emitterPos.y = slotObjectPos.y;
+            emitterPos.z = slotObjectPos.z + 0x40000;
+            CreateEmitterAt(0xe2, &emitterPos);
+        }
+        StartSoundId(SE_EMY_BOSS_HIP, &mPos);
+    } else {
+        {
+            Vector emitterPos;
+            emitterPos.x = slotObjectPos.x;
+            emitterPos.y = slotObjectPos.y;
+            emitterPos.z = slotObjectPos.z + 0x40000;
+            CreateEmitterAt(0xe1, &emitterPos);
+        }
+        StartSoundId(SE_EMY_BOSS_HIP, &mPos);
+    }
+    if (mStompCount != 0) {
+        mDamage = 150;
+    } else {
+        mDamage += 75;
+    }
+    mAttackTableIndex = 0;
+    if (mDamage >= 150) {
+        SetCurrentFunc(&gDefeatFuncEntry);
+        AddScoreAtOffsetUnlessTwoSlots(6, 0, 0x18000, mOwnerSlot);
+        mIsFogEnabled = 1;
+        mFlashToggle = 0;
+        mFlashIntervalTimer = 0;
+        mFlashRemaining = 16;
+        mCollider.RemoveFromColliderList();
+    } else {
+        mSavedFuncEntry = mCurrentFuncEntry;
+        SetCurrentFunc(&gSpinToHomeHeightFuncEntry);
+        mIsFogEnabled = 1;
+        mFlashToggle = 0;
+        mFlashIntervalTimer = 0;
+        mFlashRemaining = 0x40;
+        mCollider.RemoveFromColliderList();
+        AddScoreAtOffsetUnlessTwoSlots(5, 0, 0x18000, mOwnerSlot);
+    }
+    mGroundPoundCount++;
+}
+
+void ThunderJugem::ReactToProjectile() {
+    if (mFlashRemaining != 0) {
+        return;
+    }
+    mUnk_530 = mModel.mAnimationIndex;
+    mUnk_572 = 1;
+    mModel.StartAnimation(2, 0x40000000, 0x800, 0);
+    StartSoundId(SE_EMY_BOSS_DAMAGE, &mPos);
+    mDamage += 10;
+    if (StartHurtOrDefeat() != 0) {
+        StartSoundId(SE_EMY_KAME_KERU, &mPos);
+    }
+    mFlashRemaining = 5;
+    mFlashToggle = 1;
+}
+
+void ThunderJugem::ReactToMovingPlayer() {}
+
+void ThunderJugem::ReactToPlayerAttack() {}
+
+void ThunderJugem::ReactToEnemyContact() {}
+
+void ThunderJugem::ReactToBlueShellSlide() {
+    mSavedFuncEntry = mCurrentFuncEntry;
+    SetCurrentFunc(&gKnockBackSpinFuncEntry);
+    PlaneVector knockBackVector;
+    s32 signBit = GetNearestHorizontalSignBit(this, &mPos);
+    knockBackVector.mX = gKnockBackVelocityXBySignBit[signBit];
+    knockBackVector.mY = 0x2000;
+    GetObjectBySlot(gCurrentSlot)->KnockBackOrNudgeLight(&knockBackVector);
+    mVelocity.x = gOwnVelocityXByFlippedSignBit[signBit ^ 1];
+    StartSoundId(SE_EMY_BOSS_DAMAGE, &mPos);
+    s32 damageLevel = GetDamageLevel();
+    mDamage += 0x32;
+    if (StartHurtOrDefeat() == 0) {
+        AddScoreAtOffsetUnlessTwoSlots(gScoreIndexByDamageLevel[damageLevel], 0, 0x18000, mOwnerSlot);
+    } else {
+        StartSoundId(SE_EMY_KAME_KERU, &mPos);
+    }
+}
+
+BOOL ThunderJugem::GetDamageLevel() {
+    u16 damage = mDamage;
+    BOOL damageLevel = FALSE;
+    if (damage >= 100) {
+        damageLevel = 2;
+    } else if (damage >= 50) {
+        damageLevel = 1;
+    }
+    return damageLevel;
+}
+
+void ThunderJugem::AdvanceFogTable() {
+    u32 fogByte;
+    u32 packedFogEntry;
+    switch (mFogState) {
+        case 0:
+            mFogDirection = 1;
+            mUnk_5ab = 0;
+            G3X_SetFog(1, 0, 2, 0x1800);
+            mFogTableByte = 0x80;
+            fogByte = mFogTableByte;
+            packedFogEntry = (fogByte << 24) | (fogByte << 16) | (fogByte << 8) | fogByte;
+            for (s32 i = 0; i < 8; i++) {
+                mFogTable[i] = packedFogEntry;
+            }
+            G3X_SetFogTable(mFogTable);
+            reg_G3X_FOG_COLOR = 0x1f7fff;
+            mFogState = THUNDER_JUGEM_FOG_STATE_PULSE_START;
+            mFogPulseCount = 0;
+            mIsFogEnabled = 1;
+            break;
+        case THUNDER_JUGEM_FOG_STATE_PULSE_START:
+            mUnk_5ab = 1;
+            mFogPulseTimer = 12;
+            mFogState = THUNDER_JUGEM_FOG_STATE_PULSE;
+            mUnk_5a9 = 0;
+            func_02021f58(0x8000);
+            break;
+        case THUNDER_JUGEM_FOG_STATE_PULSE:
+            if (mFogDirection == 1) {
+                mFogTableByte += 0x20;
+                mFogPulseTimer--;
+                if (mFogPulseTimer == 0) {
+                    mFogPulseTimer = 12;
+                    mFogDirection = 2;
+                }
+            } else if (mFogDirection == 2) {
+                mFogTableByte -= 0x20;
+                mFogPulseTimer--;
+                if (mFogPulseTimer == 0) {
+                    mFogPulseTimer = 12;
+                    mFogDirection = 1;
+                    mFogPulseCount++;
+                    if (mFogPulseCount == 2) {
+                        mFogState = THUNDER_JUGEM_FOG_STATE_RAMP;
+                    }
+                }
+            }
+            fogByte = mFogTableByte;
+            packedFogEntry = (fogByte << 24) | (fogByte << 16) | (fogByte << 8) | fogByte;
+            for (s32 i = 0; i < 8; i++) {
+                mFogTable[i] = packedFogEntry;
+            }
+            G3X_SetFogTable(mFogTable);
+            break;
+        case THUNDER_JUGEM_FOG_STATE_RAMP:
+            if (mFogTableByte < 0xff) {
+                if (mFogTableByte >= 0xf8) {
+                    mFogTableByte = 0xff;
+                } else {
+                    mFogTableByte += 8;
+                }
+            } else {
+                mFogPulseTimer = 20;
+                mFogState = THUNDER_JUGEM_FOG_STATE_HOLD_AFTER_RAMP;
+            }
+            fogByte = mFogTableByte;
+            packedFogEntry = (fogByte << 24) | (fogByte << 16) | (fogByte << 8) | fogByte;
+            for (s32 i = 0; i < 8; i++) {
+                mFogTable[i] = packedFogEntry;
+            }
+            G3X_SetFogTable(mFogTable);
+            break;
+        case THUNDER_JUGEM_FOG_STATE_HOLD_AFTER_RAMP:
+            if (mUnk_5a9 >= 0x50) {
+                mFogState = 5;
+            }
+            break;
+    }
+}
+
+BOOL ThunderJugem::IsOutsideViewBox(s32 halfWidthIndex) {
+    BoundsRect boundsRect;
+    boundsRect.mOffsetX = 0;
+    boundsRect.mOffsetY = mBoundsOffset.mY << 12;
+    boundsRect.mHalfWidth = gOutsideViewBoxHalfWidthByIndex[halfWidthIndex] << 11;
+    boundsRect.mHalfHeight = mViewBoundsSize.mY << 11;
+    if (IsBoundsOutsideView(&mPos, &boundsRect, gCurrentSlot)) {
+        return TRUE;
+    }
+    return FALSE;
+}
+
+void ThunderJugem::KeepFlightEmitter() {
+    mFlightEmitterEntry = KeepOrCreateSecondEmitterEntry(mFlightEmitterEntry, 15, mPos, NULL, NULL, NULL, NULL);
+}
+
+void ThunderJugem::KeepChargeEmitters() {
+    mFirstChargeEmitterEntry =
+        KeepOrCreateSecondEmitterEntry(mFirstChargeEmitterEntry, 11, mPos, NULL, NULL, NULL, NULL);
+    mSecondChargeEmitterEntry =
+        KeepOrCreateSecondEmitterEntry(mSecondChargeEmitterEntry, 12, mPos, NULL, NULL, NULL, NULL);
+}
+
+void ThunderJugem::StopChargeEmitters() {
+    TryStopEmitInSecondManager(mFirstChargeEmitterEntry);
+    TryStopEmitInSecondManager(mSecondChargeEmitterEntry);
+}
+
+void ThunderJugem::KeepStrikeEmitters() {
+    mFirstStrikeEmitterEntry =
+        KeepOrCreateSecondEmitterEntry(mFirstStrikeEmitterEntry, 13, mPos, NULL, NULL, NULL, NULL);
+    mSecondStrikeEmitterEntry =
+        KeepOrCreateSecondEmitterEntry(mSecondStrikeEmitterEntry, 14, mPos, NULL, NULL, NULL, NULL);
+}
+
+void ThunderJugem::StopStrikeEmitters() {
+    TryStopEmitInSecondManager(mFirstStrikeEmitterEntry);
+    TryStopEmitInSecondManager(mSecondStrikeEmitterEntry);
+}
+
+void ThunderJugem::StartNextAttack() {
+    BOOL damageLevel = GetDamageLevel();
+    mAttackTableIndex = (mAttackTableIndex + 1) & 3;
+    if (damageLevel == 0) {
+        if (mAttackTableIndex >= 3) {
+            mAttackTableIndex = 0;
+        }
+    }
+    u8 attackKind = gAttackKindByTableIndex[mAttackTableIndex + damageLevel * 4];
+    if (attackKind == 0) {
+        SetCurrentFunc(&gFlipFacingFuncEntry);
+    } else if (attackKind == 1) {
+        mThrowCount = 0;
+        SetCurrentFunc(&gFlyThenThrowFuncEntry);
+    } else {
+        mThrowCount = 0;
+        mLightningCount = 0;
+        SetCurrentFunc(&gFlyAndCreateLightningFuncEntry);
+    }
+}
+
+BOOL ThunderJugem::IsRightOfBoundsCenter(s32 pointX, s32 slotIndex) {
+    s32 c;
+    s32 viewLeft = gViewLeft[slotIndex];
+    c = gViewWidth[slotIndex];
+    c = viewLeft + (c >> 1);
+    u32 wrapMask = gWrapMask;
+    s32 horizontalDistance = c - pointX;
+    s32 halfWrap = (s32) (wrapMask + 1) >> 1;
+    if (horizontalDistance < 0) {
+        horizontalDistance = -horizontalDistance;
+    }
+    if (horizontalDistance > halfWrap) {
+        c = gViewWidth[slotIndex];
+        c = viewLeft + (c >> 1);
+        if (pointX < halfWrap) {
+            pointX += wrapMask + 0x1000;
+        } else if (c < halfWrap) {
+            c = c + (wrapMask + 0x1000);
+            c = (u32) c;
+        }
+    }
+    return pointX > c;
+}
+
+s32 ThunderJugem::AddSlotOffsetAndWrap(s32 pointX, s32 slotIndex) {
+    pointX += ((Vector *) &gSlotViewVelocity[slotIndex])->x;
+    return pointX & gWrapMask;
+}
+
+void ThunderJugem::AdvanceSidewaysFlight(s32 flightMode) {
+    s32 x;
+    s32 y;
+    u8 isOutsideView = 0;
+    SlotPlayer *nearestSlotObject = FindNearestSlotObject(&x, &y);
+    s8 ownerSlot = nearestSlotObject->mOwnerSlot;
+    if (flightMode == 2) {
+        if (IsOutsideViewBox(1) != 0) {
+            isOutsideView++;
+        }
+    }
+    if (isOutsideView != 0) {
+        s32 isRightOfCenter = IsRightOfBoundsCenter(mPos.x, ownerSlot);
+        s32 savedVelocityX = mVelocity.x;
+        mVelocity.x = gOutsideViewVelocityXBySide[isRightOfCenter];
+        AdvancePosByVelocity();
+        mVelocity.x = savedVelocityX;
+    } else {
+        ApproachTargetVelocityX();
+        AdvancePosByVelocity();
+    }
+    if (flightMode == 2) {
+        mPos.x &= gWrapMask;
+    } else {
+        mPos.x = AddSlotOffsetAndWrap(mPos.x, ownerSlot);
+    }
+    if (mVelocity.x == mTargetVelocity.x) {
+        if (flightMode == 0 || flightMode == 2) {
+            mTargetVelocity.x = gTargetVelocityXByRightOfCenter[IsRightOfBoundsCenter(mPos.x, ownerSlot)];
+        } else {
+            mFacing ^= 1;
+            mTargetVelocity.x = gTargetVelocityXByFacing[mFacing];
+        }
+    }
+    if (flightMode == 2 && mAtBoundsEdge == 0) {
+        s32 viewLeft = gViewLeft[ownerSlot];
+        s32 viewRight = viewLeft + gViewWidth[ownerSlot];
+        s32 ownX = mPos.x;
+        if (ownX - 0x8000 <= viewLeft) {
+            mPos.x = viewLeft + 0x8000;
+        } else if (ownX + 0x8000 >= viewRight) {
+            mPos.x = viewRight - 0x8000;
+        }
+    }
+    if (y > 0) {
+        y = -y;
+    }
+    ApproachTargetAngleByDivisorNoMin(&mRotation.mAngleY, ComputeAngleFromComponents(x, -y), 0x10, 0x200);
+    KeepFlightEmitter();
+}
+
+void ThunderJugem::AdvanceSwoop() {
+    s32 horizontalDelta;
+    s32 verticalDelta;
+    SlotPlayer *nearestSlotObject = FindNearestSlotObject(&horizontalDelta, &verticalDelta);
+    s8 ownerSlot = nearestSlotObject->mOwnerSlot;
+    if (mSwoopKind == 0) {
+        if (mVelocity.y > 0) {
+            mSwoopSpeedPerCall = 0xc0;
+            mSpeedPerCall = mSwoopSpeedPerCall;
+        }
+    } else if (mSwoopKind == 2) {
+        if (mVelocity.y > 0) {
+            mSwoopSpeedPerCall = 0xc0;
+            mSpeedPerCall = mSwoopSpeedPerCall;
+        }
+    }
+    mVelocity.y += 0x100;
+    if (mVelocity.y >= 0x2000) {
+        mVelocity.y = 0x2000;
+    }
+    ApproachTargetVelocityX();
+    AdvancePosByVelocity();
+    if (mVelocity.x == mTargetVelocity.x) {
+        s32 isRightOfCenter = IsRightOfBoundsCenter(mPos.x, ownerSlot);
+        if (mSwoopKind == 0) {
+            mTargetVelocity.x = gSwoopKind0TargetVelocityX[isRightOfCenter];
+        } else if (mSwoopKind == 1) {
+            mTargetVelocity.x = gSwoopKind1TargetVelocityX[isRightOfCenter];
+        } else if (mSwoopKind == 2) {
+            mTargetVelocity.x = gSwoopKind2TargetVelocityX[isRightOfCenter];
+        }
+    }
+    if (verticalDelta > 0) {
+        verticalDelta = -verticalDelta;
+    }
+    ApproachTargetAngleByDivisorNoMin(&mRotation.mAngleY, ComputeAngleFromComponents(horizontalDelta, -verticalDelta),
+                                      0x10, 0x200);
+    KeepFlightEmitter();
+}
+
+void ThunderJugem::AdvanceCirclePosition() {
+    s32 horizontalDelta;
+    s32 verticalDelta;
+    SlotPlayer *nearestSlotObject = FindNearestSlotObject(&horizontalDelta, &verticalDelta);
+    mCircleCenter.x = AddSlotOffsetAndWrap(mCircleCenter.x, nearestSlotObject->mOwnerSlot);
+    if (mFacing == FACING_RIGHT) {
+        mCircleAngle -= 0x800;
+    } else {
+        mCircleAngle += 0x800;
+    }
+    mAngleProgress += 0x800;
+    s32 i = ((u16) mCircleAngle) >> 4;
+    mPos.x = mCircleCenter.x + MUL_FIXED12_ROUNDED(data_02080304[i * 2 + 1], 0x10000);
+    mPos.y = mCircleCenter.y + MUL_FIXED12_ROUNDED(data_02080304[i * 2], 0x10000);
+}
+
+BOOL ThunderJugem::AdvanceUntilFlag() {
+    s8 step = mCurrentFuncStep;
+    if (step == 0) {
+        mCurrentFuncStep = step + 1;
+    } else if (step != -1) {
+        if ((gFlags & ((u64) 1 << (mFirstFlagHandle - 1))) != 0) {
+            mCollider.AddToColliderList();
+            mUnk_581 = 0;
+            mVisible = 1;
+            mPos.x = gViewLeft[mUnk_581] + gViewWidth[mUnk_581] - 0x40000;
+            SetCurrentFunc(&gIntroGrowFuncEntry);
+            mUnk_534 |= 0x80000001;
+            gViewScrollMode = 1;
+        }
+    }
+    return TRUE;
+}
+
+BOOL ThunderJugem::AdvanceIntroGrow() {
+    s32 horizontalDelta;
+    s32 verticalDelta;
+    SlotPlayer *nearestSlotObject = FindNearestSlotObject(&horizontalDelta, &verticalDelta);
+    s8 step = mCurrentFuncStep;
+    s8 ownerSlot = nearestSlotObject->mOwnerSlot;
+    if (step == 0) {
+        mCurrentFuncStep = step + 1;
+        mModel.StartAnimation(8, 0, 0x800, 0);
+        mScale.x = 0;
+        mScale.y = 0;
+        mScale.z = 0;
+        mAngleProgress = 0;
+        mIntroSwayAmplitude = 0x20000;
+        mPos.x = gViewLeft[ownerSlot] + gViewWidth[ownerSlot] - 0x40000;
+        mIntroSwayCenter = mPos.x;
+        StartSoundId(SE_EMY_ELCJ_APP, &mPos);
+        mUnk_583 = 1;
+    } else if (step != -1) {
+        mAngleProgress += 0x400;
+        mIntroSwayAmplitude -= 0x303;
+        if (mIntroSwayAmplitude <= 0) {
+            mIntroSwayAmplitude = 0;
+        }
+        mPos.x = mIntroSwayCenter +
+                 MUL_FIXED12_ROUNDED(mIntroSwayAmplitude, data_02080304[(((u16) mAngleProgress) >> 4) * 2 + 1]);
+        s32 newScale = mScale.x + 24;
+        if (newScale >= 0x1000) {
+            newScale = 0x1000;
+        }
+        mScale.x = newScale;
+        mScale.y = newScale;
+        mScale.z = newScale;
+        if (verticalDelta > 0) {
+            verticalDelta = -verticalDelta;
+        }
+        ApproachTargetAngleByDivisorNoMin(&mRotation.mAngleY,
+                                          ComputeAngleFromComponents(horizontalDelta, -verticalDelta), 0x10, 0x200);
+        if (newScale == 0x1000 && mIntroSwayAmplitude == 0) {
+            StartSeqRememberingId(BGM_BOSS);
+            SetCurrentFunc(&gIntroLightningFuncEntry);
+        }
+        mModel.mFrameIndexCounter.AdvanceFrame();
+    }
+    return TRUE;
+}
+
+BOOL ThunderJugem::AdvanceIntroLightning() {
+    s8 step = mCurrentFuncStep;
+    if (step == 0) {
+        mCurrentFuncStep = step + 1;
+        mChargeTimer = 0x40;
+        mChargeEmitterTimer = 0x4f;
+        mStrikeEmitterTimer = 0;
+        mModel.StartAnimation(4, 0x40000000, 0x800, 0);
+        KeepChargeEmitters();
+        StartSoundId(SE_EMY_ELCJ_CHARGE, &mPos);
+    } else if (step != -1) {
+        if (mChargeTimer != 0) {
+            mChargeTimer--;
+        }
+        if (mChargeEmitterTimer != 0) {
+            mChargeEmitterTimer--;
+        }
+        if (mStrikeEmitterTimer != 0) {
+            mStrikeEmitterTimer--;
+        }
+        if (mChargeEmitterTimer != 0) {
+            KeepChargeEmitters();
+        }
+        if (mChargeTimer == 15) {
+            mStrikeEmitterTimer = 15;
+        }
+        if (mChargeTimer == 14) {
+            StopStrikeEmitters();
+        }
+        if (mStrikeEmitterTimer != 0) {
+            KeepStrikeEmitters();
+        }
+        if (mChargeTimer == 1) {
+            mModel.StartAnimation(5, 0x40000000, 0x800, 0);
+            StopChargeEmitters();
+            Vector lightningPosition(mPos);
+            ThunderJugemLightning *thunderJugemLightningObject = CreateThunderJugemLightningObject(&lightningPosition);
+            if (thunderJugemLightningObject != NULL) {
+                thunderJugemLightningObject->SetOwner(this);
+                StartSoundId(SE_AMB_THUNDER, &mPos);
+                SetSurpriseRequested(1);
+            }
+            mFirstTimer = 0x20;
+            mSecondTimer = 0x40;
+            mLightningCount++;
+        }
+        if (mModel.mAnimationIndex == 5 && mModel.mFrameIndexCounter.IsAtEnd() != 0) {
+            mModel.StartAnimation(8, 0, 0x800, 0);
+            SetCurrentFunc(&gIntroEndFuncEntry);
+        }
+        mModel.mFrameIndexCounter.AdvanceFrame();
+    }
+    return TRUE;
+}
+
+BOOL ThunderJugem::AdvanceIntroEnd() {
+    s8 step = mCurrentFuncStep;
+    if (step == 0) {
+        mCurrentFuncStep = step + 1;
+        mFirstTimer = 0x20;
+        mFacing = FACING_RIGHT;
+        mVelocity.x = 0;
+        mTargetVelocity.x = gTargetVelocityXByFacing[mFacing];
+        mSpeedPerCall = 0x80;
+    } else if (step != -1) {
+        AdvanceSidewaysFlight(1);
+        if (mFirstTimer == 0) {
+            StartDefaultActionWithGroundMove(GetObjectBySlot(mUnk_581));
+            data_ov000_020ca880 &= ~1;
+            gTimeRemainingGateFlags &= ~0x10;
+            SetCurrentFunc(&gCircleAndSwoopFuncEntry);
+            mEdgeZoomActive = 1;
+            mUnk_534 &= ~1;
+        }
+        mModel.mFrameIndexCounter.AdvanceFrame();
+    }
+    return TRUE;
+}
+
+void ThunderJugem::StartSwoop() {
+    SlotPlayer *nearestSlotObject = FindNearestSlotObject(NULL, NULL);
+    s32 ownerSlot = (s64) nearestSlotObject->mOwnerSlot;
+    Vector *nearestPosPtr = &nearestSlotObject->mPos;
+    Vector nearestPos;
+    nearestPos.x = nearestPosPtr->x;
+    nearestPos.y = nearestPosPtr->y;
+    nearestPos.z = nearestPosPtr->z;
+    s32 isRightOfCenter = IsRightOfBoundsCenter(mPos.x, ownerSlot);
+    s32 isNearestRightOfCenter = IsRightOfBoundsCenter(nearestPos.x, ownerSlot);
+    s32 distanceFromViewLeft = nearestPos.x - gViewLeft[ownerSlot];
+    if (distanceFromViewLeft <= 0x30000) {
+        if (isRightOfCenter != 0) {
+            mSwoopKind = 2;
+        } else {
+            mSwoopKind = 1;
+        }
+    } else if (distanceFromViewLeft >= 0xc0000) {
+        if (isRightOfCenter == 0) {
+            mSwoopKind = 2;
+        } else {
+            mSwoopKind = 1;
+        }
+    } else if ((isRightOfCenter ^ isNearestRightOfCenter) == 0) {
+        mSwoopKind = 1;
+    }
+    if (mSwoopKind == 0) {
+        mSwoopSpeedPerCall = 0x100;
+        mTargetVelocity.x = gSwoopKind0TargetVelocityX[isRightOfCenter];
+    }
+    if (mSwoopKind == 1) {
+        mSwoopSpeedPerCall = 0xa0;
+        mTargetVelocity.x = gSwoopKind1TargetVelocityX[isRightOfCenter];
+    }
+    if (mSwoopKind == 2) {
+        mSwoopSpeedPerCall = 0x100;
+        mTargetVelocity.x = gSwoopKind2TargetVelocityX[isRightOfCenter];
+    }
+    mVelocity.x = 0;
+    mVelocity.y = -0x3800;
+    mSpeedPerCall = mSwoopSpeedPerCall;
+    mModel.StartAnimation(0, 0, 0x800, 0);
+}
+
+BOOL ThunderJugem::AdvanceCircleAndSwoop() {
+    SlotPlayer *nearestSlotObject = FindNearestSlotObject(NULL, NULL);
+    s8 step = mCurrentFuncStep;
+    s8 ownerSlot = nearestSlotObject->mOwnerSlot;
+    if (step == 0) {
+        mCurrentFuncStep = step + 1;
+        s32 isRightOfCenter = IsRightOfBoundsCenter(mPos.x, ownerSlot);
+        mCircleCenter.x = mPos.x;
+        mCircleCenter.y = mPos.y;
+        mCircleCenter.z = mPos.z;
+        mCircleCenter.x += gCircleCenterOffsetXBySide[isRightOfCenter];
+        mSwoopStarted = 0;
+        mAngleProgress = 0;
+        mSwoopKind = 0;
+        if (isRightOfCenter == 0) {
+            mCircleAngle = -0x8000;
+        } else {
+            mCircleAngle = 0;
+        }
+        mFacing = isRightOfCenter;
+        StartSoundId(SE_EMY_ELCJ_PRE_DIVE, &mPos);
+    } else if (step != -1) {
+        if (mSwoopStarted == 0) {
+            AdvanceCirclePosition();
+            if (mAngleProgress >= 0x10000) {
+                mCircleCenter.x -= gCircleCenterOffsetXBySide[mFacing];
+                mPos.x = mCircleCenter.x;
+                mPos.y = mCircleCenter.y;
+                mPos.z = mCircleCenter.z;
+                mSwoopStarted++;
+                StartSwoop();
+            }
+        } else {
+            AdvanceSwoop();
+            StartSoundIdUnlessRunning(SE_EMY_ELCJ_DIVE, &mPos);
+            if (mPos.y >= mHomeHeight) {
+                mPos.y = mHomeHeight;
+                StartNextAttack();
+            }
+        }
+        mModel.mFrameIndexCounter.AdvanceFrame();
+    }
+    return TRUE;
+}
+
+BOOL ThunderJugem::AdvanceFlipFacing() {
+    s8 step = mCurrentFuncStep;
+    if (step == 0) {
+        mCurrentFuncStep = step + 1;
+        mVelocity.y = 0;
+        mFirstTimer = 2;
+        mFacing ^= 1;
+        mTargetVelocity.x = gTargetVelocityXByFacing[mFacing];
+        mSpeedPerCall = 0x80;
+        mModel.StartAnimation(8, 0, 0x800, 0);
+    } else if (step != -1) {
+        AdvanceSidewaysFlight(1);
+        if (mFirstTimer == 0) {
+            SetCurrentFunc(&gCircleAndSwoopFuncEntry);
+        }
+        mModel.mFrameIndexCounter.AdvanceFrame();
+    }
+    return TRUE;
+}
+
+BOOL ThunderJugem::AdvanceFlyThenThrow() {
+    s32 horizontalDelta;
+    s32 verticalDelta;
+    SlotPlayer *nearestSlotObject = FindNearestSlotObject(&horizontalDelta, &verticalDelta);
+    s8 step = mCurrentFuncStep;
+    if (step == 0) {
+        mCurrentFuncStep = step + 1;
+        mTargetVelocity.x =
+            gTargetVelocityXByRightOfCenter[IsRightOfBoundsCenter(mPos.x, nearestSlotObject->mOwnerSlot)];
+        mVelocity.y = 0;
+        mSpeedPerCall = 0x80;
+        mThrowTimer = 0x20;
+        mModel.StartAnimation(8, 0, 0x800, 0);
+    } else if (step != -1) {
+        AdvanceSidewaysFlight(0);
+        if (mThrowCount < 2) {
+            if (mThrowTimer != 0) {
+                mThrowTimer--;
+            }
+            if (mThrowTimer == 0) {
+                SetCurrentFunc(&gCreateAndThrowFuncEntry);
+            }
+        } else {
+            s32 absVelocityX = mVelocity.x;
+            if (absVelocityX < 0) {
+                absVelocityX = -absVelocityX;
+            }
+            if (absVelocityX < 0x800) {
+                StartNextAttack();
+            }
+        }
+        mModel.mFrameIndexCounter.AdvanceFrame();
+    }
+    return TRUE;
+}
+
+void ThunderJugem::SetThrownVelocity(Togezo *togezo) {
+    s32 baseVelocityX = FindNearestSlotObject(NULL, NULL)->mVelocity.x;
+    if (GetNearestHorizontalSignBit(this, &mPos) != 0) {
+        baseVelocityX -= 0x1000;
+    } else {
+        baseVelocityX += 0x1000;
+    }
+    s32 thrownVelocityX = baseVelocityX + mVelocity.x;
+    togezo->mFacing = (thrownVelocityX & 0x80000000) >> 31;
+    togezo->mVelocity.x = thrownVelocityX;
+    togezo->mVelocity.y = -0x2000;
+    togezo->mVelocity.z = 0;
+}
+
+BOOL ThunderJugem::AdvanceCreateAndThrow() {
+    s32 horizontalDelta;
+    s32 verticalDelta;
+    SlotPlayer *nearestSlotObject = FindNearestSlotObject(&horizontalDelta, &verticalDelta);
+    s8 step = mCurrentFuncStep;
+    if (step == 0) {
+        mCurrentFuncStep = step + 1;
+        Togezo *createdTogezo = (Togezo *) CreateWithMaskedParam(&mPos, 0x1001);
+        if (createdTogezo != NULL) {
+            createdTogezo->mSecondCarrierObjectId = mId;
+            createdTogezo->mIsCarried = 1;
+            mCarriedObjectId = createdTogezo->mId;
+        }
+        mModel.StartAnimation(3, 0x40000000, 0x1000, 0);
+    } else if (step == -1) {
+        mModel.StartAnimation(8, 0, 0x800, 0);
+    } else {
+        AdvanceSidewaysFlight(0);
+        if ((((u32) mModel.mFrameIndexCounter.mFramePosition << 4) >> 16) == 0x37 && mCarriedObjectId != 0) {
+            Togezo *carriedTogezo = (Togezo *) FindObjectById(mCarriedObjectId);
+            if (carriedTogezo != NULL) {
+                carriedTogezo->mIsCarried = 0;
+                SetThrownVelocity(carriedTogezo);
+                s32 y = mThrowNodePos.y;
+                carriedTogezo->mPos.x = mThrowNodePos.x;
+                carriedTogezo->mPos.y = y;
+                carriedTogezo->mPos.z = 0xc0000;
+                StartSoundId(SE_EMY_ELCJ_THROW, &mPos);
+            }
+            mCarriedObjectId = 0;
+        }
+        if (mModel.mFrameIndexCounter.IsAtEnd() != 0) {
+            mThrowCount++;
+            SetCurrentFunc(&gFlyThenThrowFuncEntry);
+            if (mThrowCount > 2) {
+                mTargetVelocity.x =
+                    gThrowEndTargetVelocityX[IsRightOfBoundsCenter(mPos.x, nearestSlotObject->mOwnerSlot)];
+                mVelocity.y = 0;
+                mSpeedPerCall = 0x100;
+            }
+            mThrowTimer = 10;
+        }
+        mModel.mFrameIndexCounter.AdvanceFrame();
+    }
+    return TRUE;
+}
+
+void ThunderJugem::CreateEmitterAtBoundsCenter() {
+    s8 ownerSlot = FindNearestSlotObject(NULL, NULL)->mOwnerSlot;
+    Vector emitterPos;
+    s32 z = mPos.z;
+    s32 x = gViewTop[ownerSlot] + (gViewHeight[ownerSlot] >> 1);
+    s32 y = gViewLeft[ownerSlot] + (gViewWidth[ownerSlot] >> 1);
+    emitterPos.x = y;
+    emitterPos.y = -x;
+    emitterPos.z = z;
+    CreateSecondEmitterAt(16, emitterPos);
+}
+
+void ThunderJugem::RefreshEdgeAndClearContact() {
+    s8 ownerSlot = FindNearestSlotObject(NULL, NULL)->mOwnerSlot;
+    mAtBoundsEdge = 0;
+    mLightningContact = 0;
+    s32 viewLeft = gViewLeft[ownerSlot];
+    s32 viewRight = viewLeft + gViewWidth[ownerSlot];
+    s32 x = mPos.x;
+    if (x - 0x8000 <= viewLeft) {
+        mAtBoundsEdge = 1;
+        return;
+    }
+    if (x + 0x8000 >= viewRight) {
+        mAtBoundsEdge = 1;
+    }
+}
+
+BOOL ThunderJugem::AdvanceFlyAndCreateLightning() {
+    s32 horizontalDelta;
+    s32 verticalDelta;
+    SlotPlayer *nearestSlotObject = FindNearestSlotObject(&horizontalDelta, &verticalDelta);
+    s8 step = mCurrentFuncStep;
+    s8 ownerSlot = nearestSlotObject->mOwnerSlot;
+    if (step == 0) {
+        mCurrentFuncStep = step + 1;
+        mTargetVelocity.x = gTargetVelocityXByRightOfCenter[IsRightOfBoundsCenter(mPos.x, ownerSlot)];
+        mVelocity.y = 0;
+        mSpeedPerCall = 0x80;
+        mFirstTimer = 0x40;
+        mChargeTimer = 0;
+        RefreshEdgeAndClearContact();
+        mModel.StartAnimation(8, 0, 0x800, 0);
+    } else if (step == -1) {
+        mVisible = 1;
+    } else {
+        if (mLightningContact == 0) {
+            if (mAtBoundsEdge != 0) {
+                s32 viewLeft = gViewLeft[ownerSlot];
+                s32 viewWidth = gViewWidth[ownerSlot];
+                s32 x = mPos.x;
+                s32 viewRight = viewLeft + viewWidth;
+                if (x - 0x8000 > viewLeft && x + 0x8000 < viewRight) {
+                    mAtBoundsEdge = 0;
+                }
+            }
+            if (mAtBoundsEdge != 0) {
+                AdvanceSidewaysFlight(0);
+                mFirstTimer++;
+            } else {
+                AdvanceSidewaysFlight(2);
+            }
+        }
+        BOOL damageLevel = GetDamageLevel();
+        u32 lightningLimit = 2;
+        if (damageLevel != 0) {
+            lightningLimit = 3;
+        }
+        if (mLightningCount >= lightningLimit) {
+            if (mSecondTimer == 0) {
+                s32 absVelocityX = mVelocity.x;
+                if (absVelocityX < 0) {
+                    absVelocityX = -absVelocityX;
+                }
+                if (absVelocityX < 0x800) {
+                    StartNextAttack();
+                } else if (mLightningContact != 0) {
+                    AdvanceSidewaysFlight(2);
+                }
+            }
+        } else if (mFirstTimer == 0) {
+            if (mChargeTimer == 0) {
+                mChargeTimer = 0x40;
+                mChargeEmitterTimer = 0x4f;
+                mStrikeEmitterTimer = 0;
+                mModel.StartAnimation(4, 0x40000000, 0x800, 0);
+                KeepChargeEmitters();
+                StartSoundId(SE_EMY_ELCJ_CHARGE, &mPos);
+            }
+        }
+        if (mChargeTimer != 0) {
+            mChargeTimer--;
+        }
+        if (mChargeEmitterTimer != 0) {
+            mChargeEmitterTimer--;
+        }
+        if (mStrikeEmitterTimer != 0) {
+            mStrikeEmitterTimer--;
+        }
+        if (mChargeEmitterTimer != 0) {
+            KeepChargeEmitters();
+        }
+        if (mChargeTimer == 15) {
+            mStrikeEmitterTimer = 15;
+        }
+        if (mChargeTimer == 14) {
+            StopStrikeEmitters();
+        }
+        if (mStrikeEmitterTimer != 0) {
+            KeepStrikeEmitters();
+        }
+        if (mChargeTimer == 1) {
+            mModel.StartAnimation(5, 0x40000000, 0x800, 0);
+            StopChargeEmitters();
+            Vector lightningPosition(mPos);
+            ThunderJugemLightning *thunderJugemLightningObject = CreateThunderJugemLightningObject(&lightningPosition);
+            if (thunderJugemLightningObject != NULL) {
+                thunderJugemLightningObject->SetOwner(this);
+                StartSoundId(SE_AMB_THUNDER, &mPos);
+            }
+            CreateEmitterAtBoundsCenter();
+            mFirstTimer = 0x20;
+            mSecondTimer = 0x40;
+            mLightningCount++;
+        }
+        if (mModel.mAnimationIndex == 5) {
+            if (mModel.mFrameIndexCounter.IsAtEnd() != 0) {
+                mModel.StartAnimation(8, 0, 0x800, 0);
+            }
+        }
+        mModel.mFrameIndexCounter.AdvanceFrame();
+    }
+    return TRUE;
+}
+
+BOOL ThunderJugem::AdvanceHurtAfterStomp() {
+    s8 step = mCurrentFuncStep;
+    if (step == 0) {
+        mCurrentFuncStep = step + 1;
+        mModel.StartAnimation(2, 0x40000000, 0x800, 0);
+    } else if (step != -1) {
+        s32 horizontalDelta;
+        s32 verticalDelta;
+        s8 ownerSlot = FindNearestSlotObject(&horizontalDelta, &verticalDelta)->mOwnerSlot;
+        mPos.x = AddSlotOffsetAndWrap(mPos.x, ownerSlot);
+        if (mHurtTimer != 0) {
+            mHurtTimer--;
+        }
+        if (mHurtTimer == 0) {
+            SetCurrentFuncOnly(mSavedFuncEntry);
+        }
+        mModel.mFrameIndexCounter.AdvanceFrame();
+    }
+    return TRUE;
+}
+
+BOOL ThunderJugem::AdvanceKnockBackSpin() {
+    s8 step = mCurrentFuncStep;
+    if (step == 0) {
+        mCurrentFuncStep = step + 1;
+        mModel.StartAnimation(2, 0x40000000, 0x800, 0);
+        mSpeedPerCall = 0x300;
+        mVelocity.y = 0;
+        mTargetVelocity.x = 0;
+        mSavedRotation = mRotation.mAngleY;
+        mKnockBackSpinPerCall = 0x1000;
+        mSubStep = 0;
+        mCollider.RemoveFromColliderList();
+    } else if (step != -1) {
+        ApproachTargetVelocityX();
+        AdvancePositionByAngle();
+        u8 hasReachedSavedAngle = 0;
+        if (mSubStep == 0) {
+            if (mFacing != FACING_RIGHT) {
+                mRotation.mAngleY += mKnockBackSpinPerCall;
+            } else {
+                mRotation.mAngleY -= mKnockBackSpinPerCall;
+            }
+        } else {
+            s32 spinPerCall = mKnockBackSpinPerCall;
+            if (spinPerCall == 0x200) {
+                if (ApproachTargetAngle(&mRotation.mAngleY, mSavedRotation, spinPerCall) != 0) {
+                    hasReachedSavedAngle = 1;
+                }
+            } else if (mFacing != FACING_RIGHT) {
+                mRotation.mAngleY += spinPerCall;
+            } else {
+                mRotation.mAngleY -= spinPerCall;
+            }
+        }
+        if (mTargetVelocity.x == mVelocity.x) {
+            mSubStep = 1;
+            mKnockBackSpinPerCall -= 0x80;
+            if (mKnockBackSpinPerCall <= 0x200) {
+                mKnockBackSpinPerCall = 0x200;
+                if (hasReachedSavedAngle != 0) {
+                    RefreshEdgeAndClearContact();
+                    if (mSavedFuncEntry == &gCircleAndSwoopFuncEntry && mSwoopStarted == 0) {
+                        mSwoopStarted = 1;
+                        StartSwoop();
+                    }
+                    SetCurrentFuncOnly(mSavedFuncEntry);
+                    mCollider.AddToColliderList();
+                }
+            }
+        }
+        mModel.mFrameIndexCounter.AdvanceFrame();
+    }
+    return TRUE;
+}
+
+BOOL ThunderJugem::AdvanceSquash() {
+    s8 step = mCurrentFuncStep;
+    if (step == 0) {
+        mCurrentFuncStep = step + 1;
+        mScale.x = 0x1000;
+        mScale.y = 0x1000;
+        mScale.z = 0x1000;
+        GetObjectBySlot(mStomperSlot)->TryEnterInertAction(1);
+        mSubStep = 0;
+        mIsFogEnabled = 1;
+        mFlashToggle = 0;
+        mFlashIntervalTimer = 0;
+        mFlashRemaining = 0x20;
+        mMainTileContact.SetBoundsFromObject(this, &gThunderJugemTopBounds, NULL, &gThunderJugemSideBounds, NULL);
+        mCollider.RemoveFromColliderList();
+        mVelocity.x = 0;
+        mVelocity.y = -0x4000;
+        Vector emitterPos(mPos);
+        func_ov010_02105640_inline(emitterPos, mPos.x, mPos.y + 0x18000, mPos.z);
+        CreateSecondEmitterAt(23, emitterPos);
+        CreateSecondEmitterAt(24, emitterPos);
+        CreateSecondEmitterAt(25, emitterPos);
+        CreateSecondEmitterAt(26, emitterPos);
+        CreateSecondEmitterAt(27, emitterPos);
+    } else if (step == -1) {
+        GetObjectBySlot(mUnk_581)->EnterDefaultAction();
+    } else {
+        AdvancePositionByAngle();
+        SlotPlayer *objectBySlot = GetObjectBySlot(mUnk_581);
+        Vector *slotObjectPosPtr = &objectBySlot->mPos;
+        Vector carryPos(*slotObjectPosPtr);
+        carryPos.y = mCarryNodePos.y;
+        func_ov010_02105640_inline(objectBySlot->mPos, carryPos.x, carryPos.y, carryPos.z);
+        u32 topContactResult = mMainTileContact.RefreshTopContactWithLine();
+        if (topContactResult != 0) {
+            mVelocity.y = 0;
+        }
+        u8 subStep = mSubStep;
+        if (subStep == 0) {
+            if (topContactResult != 0) {
+                mSubStep = subStep + 1;
+            }
+        } else if (subStep == 1) {
+            mScale.y -= 0x100;
+            mScale.x += 0x100;
+            if (mScale.x >= 0x1800) {
+                mScale.x = 0x1800;
+                mSquashHoldTimer = 0x20;
+                mSubStep++;
+            }
+        } else if (subStep == 2) {
+            if (mSquashHoldTimer == 0) {
+                mSubStep = subStep + 1;
+            }
+        } else {
+            mScale.y += 0x200;
+            mScale.x -= 0x200;
+            if (mScale.x <= 0x1000) {
+                mScale.x = 0x1000;
+                mScale.y = 0x1000;
+                mScale.z = 0x1000;
+                SetCurrentFunc(&gDefeatFuncEntry);
+            }
+        }
+        mModel.mFrameIndexCounter.AdvanceFrame();
+    }
+    return TRUE;
+}
+
+BOOL ThunderJugem::AdvanceSpinToHomeHeight() {
+    s8 step = mCurrentFuncStep;
+    if (step == 0) {
+        mCurrentFuncStep = step + 1;
+        mSpinProgress = 0;
+        mSpinPerCall = 0x1000;
+        mUnk_54a = 0;
+        mSwoopSpeedPerCall = 0xa0;
+        mTargetVelocity.x = gSpinTargetVelocityXByFacing[mFacing];
+        mVelocity.x = 0;
+        mVelocity.y = -0x2000;
+        mSpeedPerCall = mSwoopSpeedPerCall;
+    } else if (step != -1) {
+        AdvanceSwoop();
+        u8 finishedCount = 0;
+        s8 ownerSlot = FindNearestSlotObject(NULL, NULL)->mOwnerSlot;
+        mPos.x = AddSlotOffsetAndWrap(mPos.x, ownerSlot);
+        if (mSpinProgress >= 0x14000) {
+            mSpinPerCall -= 0x200;
+            if (mSpinPerCall <= 0x200) {
+                mSpinPerCall = 0x200;
+            }
+        }
+        mRotation.mAngleX += mSpinPerCall;
+        mSpinProgress += mSpinPerCall;
+        if (mSpinProgress >= 0x20000) {
+            mSpinProgress = 0x20000;
+            mRotation.mAngleX = 0;
+            finishedCount++;
+        }
+        if (mPos.y >= mHomeHeight) {
+            mPos.y = mHomeHeight;
+            mSwoopSpeedPerCall = 0;
+            mTargetVelocity.x = 0;
+            mVelocity.x = 0;
+            mSpeedPerCall = mSwoopSpeedPerCall;
+            finishedCount++;
+        }
+        if (finishedCount == 2) {
+            mColliderEnableTimer = 0x10;
+            SetCurrentFuncOnly(mSavedFuncEntry);
+        }
+        mModel.mFrameIndexCounter.AdvanceFrame();
+    }
+    return TRUE;
+}
+
+void ThunderJugem::WriteDefeatTiles() {
+    s32 i = 0;
+    s32 y = mGroundContactHeight + 0x10000;
+    for (; i < 11; i++) {
+        s32 negatedHeight = -y >> 12;
+        gTileMapView->WriteTileValueFromTable(0x210, negatedHeight, 0, 0);
+        gTileMapView->WriteTileValueFromTable(0x360, negatedHeight, 0, 0);
+        y += 0x10000;
+    }
+}
+
+BOOL ThunderJugem::AdvanceDefeat() {
+    s8 step = mCurrentFuncStep;
+    if (step == 0) {
+        mCurrentFuncStep = step + 1;
+        mDefeatTimer = 0x60;
+        mUnk_564 = 0x10;
+        mUnk_566 = 0;
+        mModel.StartAnimation(6, 0x40000000, 0x800, 0);
+        data_ov000_020ca298 = 0;
+        gCourseEndFlags |= COURSE_END_SLOT0_BIT;
+        StopSeqAndClearRequest(0x3c);
+        mIsExecuteHoldSkipped = 1;
+        GetObjectBySlot(data_ov000_020ca298)->mStompChainCount = 0;
+        mMainTileContact.SetBoundsFromObject(this, &gThunderJugemTopBounds, NULL, &gThunderJugemSideBounds, NULL);
+        mDefeatStep = 0;
+        mDefeatStartHeight = mPos.y;
+        mVerticalAcceleration = 0;
+        mVelocity.y = -0x3000;
+        mVelocity.x = 0;
+        mFogState = 0;
+        mGroundContactHeight = 0;
+        mEdgeZoomActive = 0;
+        mUnk_534 |= 8;
+        StartSoundId(SE_EMY_ELCJ_DOWN, &mPos);
+        data_ov000_020cad08 |= 1;
+    } else if (step != -1) {
+        this->AdvanceVelocityY();
+        this->AdvancePositionByAngle();
+        if (mDefeatStep == 0) {
+            s32 targetHeight = mDefeatStartHeight - 0x18000;
+            if (mPos.y <= targetHeight) {
+                mPos.y = targetHeight;
+                mDefeatStep = 1;
+                s32 distanceFromViewLeft = mPos.x - gViewLeft[0];
+                s32 i = 1;
+                if (distanceFromViewLeft <= 0x40000) {
+                    i = 0;
+                } else if (distanceFromViewLeft < 0xb0000) {
+                    i = mFacing;
+                }
+                mVelocity.x = gDefeatVelocityXByIndex[i];
+                mVelocity.y = 0x6000;
+                mGroundCheckTimer = 5;
+                mGroundContactCount = 0;
+                mVerticalAcceleration = -0x300;
+            }
+        } else if (mDefeatStep == 1) {
+            if (mPos.x <= 0x200000) {
+                mPos.x = 0x200000;
+                mVelocity.x = -mVelocity.x;
+            }
+            if (mGroundCheckTimer != 0) {
+                mGroundCheckTimer--;
+            }
+            if (mGroundCheckTimer == 0) {
+                if (mMainTileContact.RefreshTopContactWithLine() != 0) {
+                    mGroundContactHeight = mPos.y;
+                    mGroundContactCount++;
+                    mVerticalAcceleration = -0x500;
+                    mVelocity.x >>= 1;
+                    StartSoundIdWithVolume(SE_EMY_ELCJ_DOWN_2, &mPos,
+                                           gDefeatBounceVolumeByCount[mGroundContactCount - 1]);
+                    if (mVelocity.y < 0) {
+                        mVelocity.y = -mVelocity.y;
+                        if (mVelocity.y <= 0x500) {
+                            mVelocity.y = 0;
+                            mVelocity.x = 0;
+                        }
+                        mVelocity.y = MUL_FIXED12_ROUNDED(mVelocity.y, 0xe00);
+                    }
+                }
+                if (mMainTileContact.RefreshSideContactFlags(NULL, 0) != 0) {
+                    mVelocity.x = -mVelocity.x;
+                }
+                if (mGroundContactCount >= 3) {
+                    mVelocity.x = 0;
+                    mVelocity.y = 0;
+                    mDefeatStep = 2;
+                    mModel.StartAnimation(7, 0x40000000, 0x800, 0);
+                }
+            }
+        } else {
+            mMainTileContact.RefreshTopContactWithLine();
+            s32 newDrawOffset = mDrawOffset.mY - 0x1000;
+            if (newDrawOffset <= -0x8000) {
+                newDrawOffset = -0x8000;
+            }
+            mDrawOffset.mY = newDrawOffset;
+            Vector emitterPos(mPos);
+            emitterPos.y += 0x8000;
+            if (mDefeatTimer != 0) {
+                mDefeatTimer--;
+            }
+            if (mDefeatTimer == 0) {
+                WriteDefeatTiles();
+                gViewScrollMode = 0;
+                CreateWithStartValues(PROCESS_KIND_KOOPA_KEY, 0, &emitterPos, NULL, NULL, NULL);
+                CreateSecondEmitterAt(0, emitterPos);
+                CreateSecondEmitterAt(1, emitterPos);
+                CreateSecondEmitterAt(2, emitterPos);
+                CreateSecondEmitterAt(3, emitterPos);
+                CreateSecondEmitterAt(4, emitterPos);
+                CreateSecondEmitterAt(5, emitterPos);
+                RequestEndAndAdjustEntry(1);
+            } else if (mDefeatTimer == 0x51) {
+                AdvanceFogTable();
+            } else if (mDefeatTimer <= 0x50) {
+                if (mFirstDefeatEmitterEntry == 0) {
+                    StartSoundId(SE_EMY_BOSS_DEATH, &emitterPos);
+                }
+                mFirstDefeatEmitterEntry = KeepOrCreateSecondEmitterEntry(mFirstDefeatEmitterEntry, 6, emitterPos, NULL,
+                                                                          NULL, NULL, GetEmitterKeeper());
+                mSecondDefeatEmitterEntry = KeepOrCreateSecondEmitterEntry(mSecondDefeatEmitterEntry, 7, emitterPos,
+                                                                           NULL, NULL, NULL, GetEmitterKeeper());
+                AdvanceFogTable();
+            }
+        }
+        mModel.mFrameIndexCounter.AdvanceFrame();
+    }
+    return TRUE;
+}
+
+BOOL ThunderJugem::TryCreateModelsOrLocateTexture() {
+    NNSG3dResFileHeader *modelFileData = FindSlotFileData(FILE_ENEMY_THUNDER_JUGEM_NSBMD);
+    NNSG3dResFileHeader *animationFileData = FindSlotFileData(FILE_ENEMY_THUNDER_JUGEM_NSBCA);
+    return mModel.TryInitModelAndAnm(modelFileData, animationFileData, 0, 0, 0) != 0;
+}
+
+s32 ThunderJugem::TryInitOnCreate() {
+    if (TryCreateFittedHeap(0x80, gProcessHeap) == 0) {
+        return 0;
+    }
+    s32 horizontalDelta;
+    s32 verticalDelta;
+    FindNearestSlotObject(&horizontalDelta, &verticalDelta);
+    mFacing = (horizontalDelta & 0x80000000) >> 31;
+    mScale.x = 0x1000;
+    mScale.y = 0x1000;
+    mScale.z = 0x1000;
+    mCollider.SetupCollider(this, &gThunderJugemColliderParams, 0);
+    mVisible = 0;
+    mAlwaysInView = 1;
+    mAttackTableIndex = 0;
+    mLightningContact = 0;
+    mThrowCount = 0;
+    mSavedFuncEntry = NULL;
+    mColliderEnableTimer = 0;
+    mUnk_572 = 0;
+    mUnk_530 = 0;
+    mGroundContactHeight = 0;
+    mEdgeZoomActive = 0;
+    mGroundPoundCount = 0;
+    mStompCount = 0;
+    mGiantContactResult = 0;
+    mUnk_583 = 0;
+    mFlightEmitterEntry = 0;
+    mFirstChargeEmitterEntry = 0;
+    mSecondChargeEmitterEntry = 0;
+    mFirstStrikeEmitterEntry = 0;
+    mSecondStrikeEmitterEntry = 0;
+    mFirstDefeatEmitterEntry = 0;
+    mSecondDefeatEmitterEntry = 0;
+    mRotation.mAngleY = gAngleYBySide[mFacing];
+    mEndBoundsSize.mX = 0x30;
+    mEndBoundsSize.mY = 0x30;
+    mBoundsOffset.mX = 0;
+    mBoundsOffset.mY = 0x18;
+    mViewBoundsSize.mX = 0x30;
+    mViewBoundsSize.mY = 0x30;
+    mRotationOffset.mX = 0;
+    mRotationOffset.mY = 0x8000;
+    mDrawOffset.mX = 0;
+    mDrawOffset.mY = 0;
+    mVerticalAcceleration = -0x300;
+    mHomeHeight = mPos.y;
+    mAlpha = 0xff;
+    mIsFogEnabled = 0;
+    mUnk_49c = -1;
+    mPendingReactions = 1;
+    mTargetVelocity.x = 0;
+    mTargetVelocity.y = -0x4000;
+    mTargetVelocity.z = 0;
+    SetCurrentFunc(&gThunderJugemDefaultFuncEntry);
+    return 1;
+}
+
+BOOL ThunderJugem::AdvanceNormalState() {
+    if (mSquashHoldTimer != 0) {
+        mSquashHoldTimer--;
+    }
+    if (mKnockBackTimer != 0) {
+        mKnockBackTimer--;
+    }
+    if (mColliderEnableTimer != 0) {
+        mColliderEnableTimer--;
+    }
+    if (mFlashIntervalTimer != 0) {
+        mFlashIntervalTimer--;
+    }
+    if (mFlashRemaining != 0) {
+        mFlashRemaining--;
+        if (mFlashRemaining == 1) {
+            mUnk_572 = 0;
+            mIsFogEnabled = 0;
+            if (!func_ov017_0212f9b8_inline((s32) mCurrentFuncEntry, (s32) &gSpinToHomeHeightFuncEntry) &&
+                !func_ov017_0212f9b8_inline((s32) mCurrentFuncEntry, (s32) &gDefeatFuncEntry)) {
+                mCollider.AddToColliderList();
+            }
+        }
+        UpdateFlash();
+    }
+    if (mColliderEnableTimer == 1) {
+        mCollider.AddToColliderList();
+    }
+    AdvanceCurrentFuncOrDefault();
+    if (mUnk_583 != 0) {
+        {
+            Vector aimPosition(mPos);
+            SetAimPosFromVector(&aimPosition);
+        }
+        SetAimRequested(1);
+    }
+    if (mEdgeZoomActive != 0) {
+        RequestEdgeZoom(mPos.x);
+        mUnk_534 &= ~4;
+    }
+    if (mReflectTimer != 0) {
+        mReflectTimer--;
+    }
+    return TRUE;
+}
+
+void ThunderJugem::RefreshNodePositionsAfterDraw() {
+    mModel.TryGetNodePosition(5, &mThrowNodePos);
+    mThrowNodePos.y -= 0x4000;
+    mModel.TryGetNodePosition(6, &mCarryNodePos);
+}
+
+inline ThunderJugemFn ThunderJugem::AdvanceCircleAndSwoopFunc() {
+    return &ThunderJugem::AdvanceCircleAndSwoop;
+}
+
+inline ThunderJugemFn ThunderJugem::AdvanceIntroLightningFunc() {
+    return &ThunderJugem::AdvanceIntroLightning;
+}
+
+ThunderJugemFn gThunderJugemDefaultFuncEntry = ThunderJugem::AdvanceUntilFlagFunc();
+inline ThunderJugemFn ThunderJugem::AdvanceCreateAndThrowFunc() {
+    return &ThunderJugem::AdvanceCreateAndThrow;
+}
+
+ThunderJugemFn gIntroGrowFuncEntry = ThunderJugem::AdvanceIntroGrowFunc();
+ThunderJugemFn gIntroLightningFuncEntry = ThunderJugem::AdvanceIntroLightningFunc();
+const s32 gOutsideViewBoxHalfWidthByIndex[3] = {8, 0x20, 0x10};
+const s32 gTargetVelocityXByFacing[2] = {0x400, -0x400};
+inline ThunderJugemFn ThunderJugem::AdvanceIntroGrowFunc() {
+    return &ThunderJugem::AdvanceIntroGrow;
+}
+
+inline ThunderJugemFn ThunderJugem::AdvanceFlipFacingFunc() {
+    return &ThunderJugem::AdvanceFlipFacing;
+}
+
+const s32 gKnockBackVelocityXBySignBit[2] = {0x2000, -0x2000};
+ThunderJugemFn gIntroEndFuncEntry = ThunderJugem::AdvanceIntroEndFunc();
+inline ThunderJugemFn ThunderJugem::AdvanceFlyThenThrowFunc() {
+    return &ThunderJugem::AdvanceFlyThenThrow;
+}
+
+ProcessKindRecord gThunderJugemRecord = {{CreateThunderJugem, 0x81, 0x93}, LoadThunderJugemFiles};
+const s32 gOwnVelocityXByFlippedSignBit[2] = {0x5000, -0x5000};
+inline ThunderJugemFn ThunderJugem::AdvanceFlyAndCreateLightningFunc() {
+    return &ThunderJugem::AdvanceFlyAndCreateLightning;
+}
+
+inline ThunderJugemFn ThunderJugem::AdvanceHurtAfterStompFunc() {
+    return &ThunderJugem::AdvanceHurtAfterStomp;
+}
+
+inline ThunderJugemFn ThunderJugem::AdvanceKnockBackSpinFunc() {
+    return &ThunderJugem::AdvanceKnockBackSpin;
+}
+
+ThunderJugemFn gCircleAndSwoopFuncEntry = ThunderJugem::AdvanceCircleAndSwoopFunc();
+const s32 gSwoopKind0TargetVelocityX[2] = {0x3000, -0x3000};
+ThunderJugemFn gFlipFacingFuncEntry = ThunderJugem::AdvanceFlipFacingFunc();
+ThunderJugemFn gFlyThenThrowFuncEntry = ThunderJugem::AdvanceFlyThenThrowFunc();
+ThunderJugemFn gCreateAndThrowFuncEntry = ThunderJugem::AdvanceCreateAndThrowFunc();
+ThunderJugemFn gFlyAndCreateLightningFuncEntry = ThunderJugem::AdvanceFlyAndCreateLightningFunc();
+ThunderJugemFn gHurtAfterStompFuncEntry = ThunderJugem::AdvanceHurtAfterStompFunc();
+inline ThunderJugemFn ThunderJugem::AdvanceDefeatFunc() {
+    return &ThunderJugem::AdvanceDefeat;
+}
+
+const ColliderParams gThunderJugemColliderParams = {0, 0x6000, 0xe000, 0xa000, 4,
+                                                    0, 0x93,   0xfffe, 0,      ResolveEnemyOrPlayerContact};
+const TileBoundsRecord gThunderJugemTopBounds = {1, -0xe000, 0xe000, {-0x8000}};
+const s32 gScoreIndexByDamageLevel[3] = {4, 5, 6};
+const s32 gCircleCenterOffsetXBySide[2] = {0x10000, -0x10000};
+const s32 gOutsideViewVelocityXBySide[2] = {0x4800, -0x4800};
+const u8 gDefeatBounceVolumeByCount[4] = {0x7f, 0x46, 0x28, 0};
+const TileBoundsRecord gThunderJugemSideBounds = {1, 0x8000, 0, {0x10000}};
+const u8 gAttackKindByTableIndex[12] = {0, 0, 2, 0, 0, 1, 0, 1, 0, 2, 0, 1};
+const s32 gSwoopKind2TargetVelocityX[2] = {0x3c00, -0x3c00};
+inline ThunderJugemFn ThunderJugem::AdvanceSquashFunc() {
+    return &ThunderJugem::AdvanceSquash;
+}
+
+ThunderJugemFn gKnockBackSpinFuncEntry = ThunderJugem::AdvanceKnockBackSpinFunc();
+const s32 gSpinTargetVelocityXByFacing[2] = {0x1800, -0x1800};
+inline ThunderJugemFn ThunderJugem::AdvanceIntroEndFunc() {
+    return &ThunderJugem::AdvanceIntroEnd;
+}
+
+ThunderJugemFn gSquashFuncEntry = ThunderJugem::AdvanceSquashFunc();
+const s32 gThrowEndTargetVelocityX[2] = {0x3000, -0x3000};
+const s32 gEmitterOffsetXBySignBit[2] = {0xe000, -0xe000};
+const s16 gAngleYBySide[2] = {0x4000, -0x4000};
+const s32 gTargetVelocityXByRightOfCenter[2] = {0x2800, -0x2800};
+inline ThunderJugemFn ThunderJugem::AdvanceUntilFlagFunc() {
+    return &ThunderJugem::AdvanceUntilFlag;
+}
+
+ThunderJugemFn gSpinToHomeHeightFuncEntry = ThunderJugem::AdvanceSpinToHomeHeightFunc();
+ThunderJugemFn gDefeatFuncEntry = ThunderJugem::AdvanceDefeatFunc();
+inline ThunderJugemFn ThunderJugem::AdvanceSpinToHomeHeightFunc() {
+    return &ThunderJugem::AdvanceSpinToHomeHeight;
+}
+
+const s32 gDefeatVelocityXByIndex[2] = {0x2000, -0x2000};
+const s32 gSwoopKind1TargetVelocityX[2] = {0x2800, -0x2800};

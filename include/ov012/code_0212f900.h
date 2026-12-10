@@ -5,7 +5,7 @@
 #include "main/code_02018fb8.h"
 #include "ov000/unk_types.h"
 #include "ov000/code_020abcfc.h"
-#include "main/code_0200a234.h"
+#include "main/file_slot.h"
 
 struct ProcessKindRecord;
 

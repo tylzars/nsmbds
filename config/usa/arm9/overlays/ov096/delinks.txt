@@ -4,7 +4,7 @@
     .bss        start:0x02188340 end:0x02188380 kind:bss align:32
 
 // provisional: file name and boundaries
-src/ov096/code_02185600_ov096.cpp:
+src/ov096/w_tuta.cpp:
     complete
     .text       start:0x02185600 end:0x02185b88
     .data       start:0x02187ee0 end:0x02188010
@@ -17,7 +17,7 @@ src/ov096/code_02185b88_ov096.cpp:
     .bss        start:0x02188340 end:0x02188380
 
 // provisional: file name and boundaries
-src/ov096/code_02186d08_ov096.cpp:
+src/ov096/barrel.cpp:
     complete
     .text       start:0x02186d08 end:0x02187ec4
     .data       start:0x02188160 end:0x02188328

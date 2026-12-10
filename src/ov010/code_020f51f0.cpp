@@ -2,7 +2,7 @@
 #include "main/code_020119e8.h"
 #include "ov000/code_020a3e04.h"
 #include "ov010/code_020e6320.h"
-#include "ov010/code_020f3860.h"
+#include "ov010/tile_follower_quad_grid.h"
 
 const ColliderParams gTiledPartQuadBarColliderParams = {0, 0, 0x10000, 0x10000, 4,
                                                         7, 2, 0x18,    0,       ResolveEnemyOrPlayerContact};

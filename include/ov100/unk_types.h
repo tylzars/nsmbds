@@ -1,12 +1,12 @@
 #pragma once
 
 #include "types.h"
-#include "ov000/code_020986e0.h"
+#include "ov000/reactive_object.h"
 #include "main/code_020018ec.h"
 #include "main/code_02018fb8.h"
 #include "ov010/unk_types.h"
 #include "ov010/code_020f51f0.h"
-#include "main/code_0200a234.h"
+#include "main/file_slot.h"
 
 // StopRecord: side offset, end distance, start distance and angle of one line; Lift also steps through them as stops.
 struct StopRecord {

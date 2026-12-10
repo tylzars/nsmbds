@@ -2,7 +2,7 @@
 
 #include "types.h"
 #include "main/code_02025f50.h"
-#include "main/code_020249dc.h"
+#include "main/end_fade_process.h"
 
 class NoLevelFade : public VirtualRoot {
 public:

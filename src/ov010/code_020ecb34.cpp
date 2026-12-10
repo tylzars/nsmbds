@@ -1,5 +1,5 @@
 #include "ov010/code_020ecb34.h"
-#include "ov010/code_020eab14.h"
+#include "ov010/tile_follower_advance.h"
 #include "main/code_0200c7d4.h"
 #include "ov010/unk_types.h"
 

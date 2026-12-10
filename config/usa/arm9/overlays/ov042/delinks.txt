@@ -6,7 +6,7 @@
     .bss        start:0x02152800 end:0x02152840 kind:bss align:32
 
 // provisional: file name and boundaries
-src/ov042/code_02146c60_ov042.cpp:
+src/ov042/killer_creator.cpp:
     complete
     .text       start:0x02146c60 end:0x02147514
     .init       start:0x02151b18 end:0x02151b80
@@ -16,7 +16,7 @@ src/ov042/code_02146c60_ov042.cpp:
     .bss        start:0x02152800 end:0x02152818
 
 // provisional: file name and boundaries
-src/ov042/code_02147514_ov042.cpp:
+src/ov042/killer_cannon.cpp:
     complete
     .text       start:0x02147514 end:0x0214929c
     .init       start:0x02151b80 end:0x02151bd0
@@ -26,7 +26,7 @@ src/ov042/code_02147514_ov042.cpp:
     .bss        start:0x02152818 end:0x02152828
 
 // provisional: file name and boundaries
-src/ov042/code_0214929c_ov042.cpp:
+src/ov042/killer.cpp:
     complete
     .text       start:0x0214929c end:0x0214ab14
     .init       start:0x02151bd0 end:0x02151bf4
@@ -36,21 +36,21 @@ src/ov042/code_0214929c_ov042.cpp:
     .bss        start:0x02152828 end:0x02152830
 
 // provisional: file name and boundaries
-src/ov042/code_0214ab14_ov042.cpp:
+src/ov042/obj_rot_cannon.cpp:
     complete
     .text       start:0x0214ab14 end:0x0214bcec
     .rodata     start:0x02151958 end:0x021519dc
     .data       start:0x021521f0 end:0x02152358
 
 // provisional: file name and boundaries
-src/ov042/code_0214bcec_ov042.cpp:
+src/ov042/bombhei.cpp:
     complete
     .text       start:0x0214bcec end:0x0214e308
     .rodata     start:0x021519dc end:0x02151a70
     .data       start:0x02152358 end:0x02152580
 
 // provisional: file name and boundaries
-src/ov042/code_0214e308.cpp:
+src/ov042/togezo.cpp:
     complete
     .text       start:0x0214e308 end:0x021517ec
     .rodata     start:0x02151a70 end:0x02151b18
