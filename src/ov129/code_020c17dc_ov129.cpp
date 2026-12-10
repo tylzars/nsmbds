@@ -39,14 +39,14 @@ BOOL MultiRibbonCharacter::TryInitArray(s32 objectCount) {
     gObjectArray = this;
     for (s32 i = 0; i < gObjectCount; i++) {
         if (!gObjectArray[i].TryInitModelAndAnimation()) {
-            return 0;
+            return FALSE;
         }
-        MultiRibbonCharacter *v1 = &gObjectArray[i];
+        MultiRibbonCharacter *target = &gObjectArray[i];
         if (i < 5) {
-            gMultiRibbonTargets[i] = v1;
+            gMultiRibbonTargets[i] = target;
         }
     }
-    return 1;
+    return TRUE;
 }
 
 void MultiRibbonCharacter::RefreshSpeedsFromSquared(s32 speedSquared) {
@@ -126,9 +126,9 @@ void AddObjectAndStartTimer() {
         if (gObjectArray[i].mHandlerFunc == func_ov129_0211893c_inline()) {
             gObjectArray[i].StartTimerBeforeShowAndLaunch(i * 20);
             gObjectArray[i].mPos.x = 0;
-            s32 v2 = gObjectArray[i].mLaunchSpeedX;
-            s32 v3 = (i << 11) - 4096;
-            gObjectArray[i].mVelocity.x = ((s64) v2 * v3 + 0x800) >> 12;
+            s32 launchSpeedX = gObjectArray[i].mLaunchSpeedX;
+            s32 spread = (i << 11) - 4096;
+            gObjectArray[i].mVelocity.x = ((s64) launchSpeedX * spread + 0x800) >> 12;
             gObjectArray[i].RefreshModelMatrix();
             return;
         }
@@ -146,10 +146,10 @@ void StartEachObjectLaunchUp() {
 BOOL DoesEveryObjectHaveClearPosYHandler() {
     for (s32 i = 0; i < gObjectCount; i++) {
         if (gObjectArray[i].mHandlerFunc != func_ov129_0211894c_inline()) {
-            return 0;
+            return FALSE;
         }
     }
-    return 1;
+    return TRUE;
 }
 
 MultiRibbonCharacter::MultiRibbonCharacter() {}
@@ -186,7 +186,7 @@ BOOL MultiRibbonCharacter::TryInitModelAndAnimation() {
     data_ov129_02121adc = AcquireFileHeader(&data_ov129_02121b2c);
     BOOL result = mModelAndAnimation.TryInitModelAndAnm(modelFile, data_ov129_02121af8, 0, 0, 0);
     mAnimationIndex = 0;
-    if (gFirstCamera != 0) {
+    if (gFirstCamera != NULL) {
         gFirstCamera->ProjectToScreen(&mPos, &mScreenPosX);
     }
     mGravity = 0;
@@ -215,9 +215,9 @@ void MultiRibbonCharacter::ClearPosY() {
 }
 
 void MultiRibbonCharacter::StartSoundBySideForLocalPlayer() {
-    s32 v1 = mPos.x;
+    s32 posX = mPos.x;
     s32 soundId;
-    if (v1 > 0 && gOwnParticipantIndex == 0 || v1 <= 0 && gOwnParticipantIndex == 1) {
+    if (posX > 0 && gOwnParticipantIndex == 0 || posX <= 0 && gOwnParticipantIndex == 1) {
         soundId = 219;
     } else {
         soundId = 218;
@@ -232,17 +232,17 @@ void MultiRibbonCharacter::StartSoundForLocalPlayer(s32 soundId, s32 centerOffse
     StartSoundWithPanFromX(soundId, centerOffset);
 }
 
-static inline void func_ov129_020c1ed0_inline(Vector *a, const Vec3 &b) {
-    VEC_Subtract(a, &b, a);
+static inline void func_ov129_020c1ed0_inline(Vector *minuend, const Vec3 &subtrahend) {
+    VEC_Subtract(minuend, &subtrahend, minuend);
 }
 
-static inline s32 func_ov129_020c1ed0_dot(Vector *a, const Vec3 &b) {
-    return VEC_DotProduct(a, &b);
+static inline s32 func_ov129_020c1ed0_dot(Vector *firstVec, const Vec3 &secondVec) {
+    return VEC_DotProduct(firstVec, &secondVec);
 }
 
-static inline u32 func_ov129_020c1ed0_inline1(u32 a, s32 x, s32 y, s32 z) {
+static inline u32 func_ov129_020c1ed0_inline1(u32 handle, s32 x, s32 y, s32 z) {
     Vector v(x, y, z);
-    return KeepOrAddEmitterEntry(a, 8, v, 0, 0, 0, 0);
+    return KeepOrAddEmitterEntry(handle, 8, v, 0, 0, 0, 0);
 }
 
 void MultiRibbonCharacter::StartIdOffsetSoundForLocalPlayer(s32 soundId, s32 centerOffset) {
@@ -286,18 +286,18 @@ void MultiRibbonCharacter::AdvanceFallingMove() {
         return;
     }
     gFirstCamera->ProjectToScreen(&mPos, &mScreenPosX);
-    s32 v1 = mPos.x;
-    if ((v1 < -425984 && mVelocity.x < 0) || (v1 > 425984 && mVelocity.x > 0)) {
-        if (v1 < -589824) {
-            v1 = -589824;
-        } else if (v1 > 589824) {
-            v1 = 589824;
+    s32 posX = mPos.x;
+    if ((posX < -425984 && mVelocity.x < 0) || (posX > 425984 && mVelocity.x > 0)) {
+        if (posX < -589824) {
+            posX = -589824;
+        } else if (posX > 589824) {
+            posX = 589824;
         }
-        mPos.x = v1;
+        mPos.x = posX;
         mVelocity.x = (s32) (((s64) mVelocity.x * -3584 + 0x800) >> 12);
         StartSoundBySideForLocalPlayer();
-        s32 v2 = mVelocity.y;
-        if ((v2 > -2048 && mPos.y < 0) || (v2 < 2048 && mPos.y > 0)) {
+        s32 velocityY = mVelocity.y;
+        if ((velocityY > -2048 && mPos.y < 0) || (velocityY < 2048 && mPos.y > 0)) {
             if (ApproachTargetValue(&mEdgeContactCount, 5, 1) == 0) {
                 if (mPos.y > 0) {
                     mVelocity.y = -2048;
@@ -316,16 +316,16 @@ void MultiRibbonCharacter::AdvanceFallingMove() {
         ClearRibbonContactKind();
         mVelocity.x = (s32) (((s64) mVelocity.x * -3584 + 0x800) >> 12);
     }
-    s32 v3 = mVelocity.x;
-    if (v3 > 8192) {
+    s32 velocityX = mVelocity.x;
+    if (velocityX > 8192) {
         ApproachTargetAngle(&mRotation.mAngleY, 8192, 3072);
-    } else if (v3 < -8192) {
+    } else if (velocityX < -8192) {
         ApproachTargetAngle(&mRotation.mAngleY, -8192, 3072);
     } else {
-        ApproachTargetAngle(&mRotation.mAngleY, v3, 3072);
+        ApproachTargetAngle(&mRotation.mAngleY, velocityX, 3072);
     }
-    s32 v4 = mPos.y;
-    if (v4 < -966656 || v4 > 966656) {
+    s32 posY = mPos.y;
+    if (posY < -966656 || posY > 966656) {
         StartFallOut();
     }
 }
@@ -369,10 +369,10 @@ void MultiRibbonCharacter::AdvanceFallOut() {
         StartTimerBeforeLaunchAtRandomX();
     } else {
         mVelocity.x = (s32) (((s64) mVelocity.x * 3072 + 0x800) >> 12);
-        s32 v4 = mPos.x;
-        if (v4 < -442368) {
+        s32 posX = mPos.x;
+        if (posX < -442368) {
             mPos.x = -442368;
-        } else if (v4 > 442368) {
+        } else if (posX > 442368) {
             mPos.x = 442368;
         }
     }
@@ -435,21 +435,22 @@ void MultiRibbonCharacter::StartLaunchAlternatingSide() {
 
 void MultiRibbonCharacter::StartImpulseMove() {
     RefreshSpeedsAddingToSquared(96);
-    s32 v1 = mCrossOffset;
-    s32 v2 = mCrossHalfLength;
-    if (v1 < 0) {
-        v1 = -v1;
+    s32 crossOffsetMagnitude = mCrossOffset;
+    s32 crossHalfLength = mCrossHalfLength;
+    if (crossOffsetMagnitude < 0) {
+        crossOffsetMagnitude = -crossOffsetMagnitude;
     }
-    Vector *p1 = &mCrossDirection;
-    Vector contactVector(*p1);
+    Vector *crossDirectionPtr = &mCrossDirection;
+    Vector contactVector(*crossDirectionPtr);
     s32 velocityAlongContact = func_ov129_020c1ed0_dot(&mVelocity, contactVector);
     {
         Vector removedPart = contactVector.ComputeMultiplied((s32) (((s64) velocityAlongContact * 4608 + 0x800) >> 12));
         func_ov129_020c1ed0_inline(&mVelocity, removedPart);
     }
     {
-        Vector impulse =
-            contactVector.ComputeMultiplied((s32) (((s64) mLaunchSpeedY * FX_Div(v2, v2 + v1) + 0x800) >> 12));
+        Vector impulse = contactVector.ComputeMultiplied(
+            (s32) (((s64) mLaunchSpeedY * FX_Div(crossHalfLength, crossHalfLength + crossOffsetMagnitude) + 0x800) >>
+                   12));
         func_ov000_020a0aac_inline(mVelocity, impulse);
     }
     s32 clampedVelocityX = mVelocity.x;
@@ -460,17 +461,17 @@ void MultiRibbonCharacter::StartImpulseMove() {
     }
     mVelocity.x = clampedVelocityX;
     if (mPos.y > 0) {
-        s32 v8 = (s32) (((s64) -mLaunchSpeedY * 1536 + 0x800) >> 12);
-        if (mVelocity.y <= v8) {
-            v8 = mVelocity.y;
+        s32 limitedVelocityY = (s32) (((s64) -mLaunchSpeedY * 1536 + 0x800) >> 12);
+        if (mVelocity.y <= limitedVelocityY) {
+            limitedVelocityY = mVelocity.y;
         }
-        mVelocity.y = v8;
+        mVelocity.y = limitedVelocityY;
     } else {
-        s32 v9 = (s32) (((s64) mLaunchSpeedY * 1536 + 0x800) >> 12);
-        if (mVelocity.y >= v9) {
-            v9 = mVelocity.y;
+        s32 limitedVelocityY = (s32) (((s64) mLaunchSpeedY * 1536 + 0x800) >> 12);
+        if (mVelocity.y >= limitedVelocityY) {
+            limitedVelocityY = mVelocity.y;
         }
-        mVelocity.y = v9;
+        mVelocity.y = limitedVelocityY;
     }
     ClearRibbonContactKind();
     mEdgeContactCount = 0;
@@ -487,42 +488,42 @@ void MultiRibbonCharacter::StartImpulseMove() {
 }
 
 void MultiRibbonCharacter::AdvanceRisingMove() {
-    s32 v1 = mVelocity.y;
-    if ((v1 <= 0 && mPos.y < 0) || (v1 > 0 && mPos.y >= 0)) {
+    s32 velocityY = mVelocity.y;
+    if ((velocityY <= 0 && mPos.y < 0) || (velocityY > 0 && mPos.y >= 0)) {
         StartFallingMove();
         return;
     }
     gFirstCamera->ProjectToScreen(&mPos, &mScreenPosX);
-    s32 v2 = mPos.x;
-    if ((v2 < -425984 && mVelocity.x < 0) || (v2 > 425984 && mVelocity.x > 0)) {
-        if (v2 < -589824) {
-            v2 = -589824;
-        } else if (v2 > 589824) {
-            v2 = 589824;
+    s32 posX = mPos.x;
+    if ((posX < -425984 && mVelocity.x < 0) || (posX > 425984 && mVelocity.x > 0)) {
+        if (posX < -589824) {
+            posX = -589824;
+        } else if (posX > 589824) {
+            posX = 589824;
         }
-        mPos.x = v2;
+        mPos.x = posX;
         if (ApproachTargetValue(&mEdgeContactCount, 5, 1) == 0) {
-            s32 v3 = (s32) (((s64) -mVelocity.x * 4608 + 0x800) >> 12);
-            if (v3 < -5120) {
-                v3 = -5120;
-            } else if (v3 > 5120) {
-                v3 = 5120;
+            s32 reboundVelocityX = (s32) (((s64) -mVelocity.x * 4608 + 0x800) >> 12);
+            if (reboundVelocityX < -5120) {
+                reboundVelocityX = -5120;
+            } else if (reboundVelocityX > 5120) {
+                reboundVelocityX = 5120;
             }
-            mVelocity.x = v3;
+            mVelocity.x = reboundVelocityX;
             if (mPos.y > 0) {
                 mVelocity.y = mVelocity.y - (s32) (((s64) mLaunchSpeedY * 1024 + 0x800) >> 12);
-                s32 v4 = -mMaxSpeedY;
-                if (mVelocity.y >= v4) {
-                    v4 = mVelocity.y;
+                s32 limitedVelocityY = -mMaxSpeedY;
+                if (mVelocity.y >= limitedVelocityY) {
+                    limitedVelocityY = mVelocity.y;
                 }
-                mVelocity.y = v4;
+                mVelocity.y = limitedVelocityY;
             } else {
                 mVelocity.y = mVelocity.y + (s32) (((s64) mLaunchSpeedY * 1024 + 0x800) >> 12);
-                s32 v5 = mMaxSpeedY;
-                if (mVelocity.y <= v5) {
-                    v5 = mVelocity.y;
+                s32 limitedVelocityY = mMaxSpeedY;
+                if (mVelocity.y <= limitedVelocityY) {
+                    limitedVelocityY = mVelocity.y;
                 }
-                mVelocity.y = v5;
+                mVelocity.y = limitedVelocityY;
             }
             mAnimationIndex = 2;
             mModelAndAnimation.StartAnm(*gObjectAnimationRefs[mAnimationIndex], 0, 1073741824, 2048, 0);
@@ -534,67 +535,68 @@ void MultiRibbonCharacter::AdvanceRisingMove() {
         ClearRibbonContactKind();
         mVelocity.x = (s32) (((s64) mVelocity.x * -3584 + 0x800) >> 12);
     }
-    s32 v6 = mVelocity.x;
-    if (v6 > 8192) {
+    s32 velocityX = mVelocity.x;
+    if (velocityX > 8192) {
         ApproachTargetAngle(&mRotation.mAngleY, 8192, 3072);
-    } else if (v6 < -8192) {
+    } else if (velocityX < -8192) {
         ApproachTargetAngle(&mRotation.mAngleY, -8192, 3072);
     } else {
-        ApproachTargetAngle(&mRotation.mAngleY, v6, 3072);
+        ApproachTargetAngle(&mRotation.mAngleY, velocityX, 3072);
     }
 }
 
 void MultiRibbonCharacter::StartImpulseMoveWithEmitters() {
     RefreshSpeedsAddingToSquared(96);
-    s32 v1 = mCrossOffset;
-    s32 v2 = mCrossHalfLength;
-    if (v1 < 0) {
-        v1 = -v1;
+    s32 crossOffsetMagnitude = mCrossOffset;
+    s32 crossHalfLength = mCrossHalfLength;
+    if (crossOffsetMagnitude < 0) {
+        crossOffsetMagnitude = -crossOffsetMagnitude;
     }
-    Vector *p1 = &mCrossDirection;
-    Vector v3(*p1);
-    s32 v4 = func_ov129_020c1ed0_dot(&mVelocity, v3);
+    Vector *crossDirectionPtr = &mCrossDirection;
+    Vector contactVector(*crossDirectionPtr);
+    s32 velocityAlongContact = func_ov129_020c1ed0_dot(&mVelocity, contactVector);
     {
-        Vector v5 = v3.ComputeMultiplied((s32) (((s64) v4 * 5120 + 0x800) >> 12));
-        func_ov129_020c1ed0_inline(&mVelocity, v5);
+        Vector removedPart = contactVector.ComputeMultiplied((s32) (((s64) velocityAlongContact * 5120 + 0x800) >> 12));
+        func_ov129_020c1ed0_inline(&mVelocity, removedPart);
     }
     {
-        Vector v6 = v3.ComputeMultiplied((s32) (((s64) mMaxSpeedY * FX_Div(v2, v2 + v1) + 0x800) >> 12));
-        func_ov000_020a0aac_inline(mVelocity, v6);
+        Vector impulse = contactVector.ComputeMultiplied(
+            (s32) (((s64) mMaxSpeedY * FX_Div(crossHalfLength, crossHalfLength + crossOffsetMagnitude) + 0x800) >> 12));
+        func_ov000_020a0aac_inline(mVelocity, impulse);
     }
-    s32 v7 = mVelocity.x;
-    if (v7 < -10240) {
-        v7 = -10240;
-    } else if (v7 > 10240) {
-        v7 = 10240;
+    s32 clampedVelocityX = mVelocity.x;
+    if (clampedVelocityX < -10240) {
+        clampedVelocityX = -10240;
+    } else if (clampedVelocityX > 10240) {
+        clampedVelocityX = 10240;
     }
-    mVelocity.x = v7;
+    mVelocity.x = clampedVelocityX;
     if (mPos.y > 0) {
-        s32 v8 = (s32) (((s64) -mMaxSpeedY * 3072 + 0x800) >> 12);
-        if (mVelocity.y <= v8) {
-            v8 = mVelocity.y;
+        s32 limitedVelocityY = (s32) (((s64) -mMaxSpeedY * 3072 + 0x800) >> 12);
+        if (mVelocity.y <= limitedVelocityY) {
+            limitedVelocityY = mVelocity.y;
         }
-        mVelocity.y = v8;
+        mVelocity.y = limitedVelocityY;
     } else {
-        s32 v9 = (s32) (((s64) mMaxSpeedY * 3072 + 0x800) >> 12);
-        if (mVelocity.y >= v9) {
-            v9 = mVelocity.y;
+        s32 limitedVelocityY = (s32) (((s64) mMaxSpeedY * 3072 + 0x800) >> 12);
+        if (mVelocity.y >= limitedVelocityY) {
+            limitedVelocityY = mVelocity.y;
         }
-        mVelocity.y = v9;
+        mVelocity.y = limitedVelocityY;
     }
     mUnk_6c = mVelocity.y;
-    s16 v10[3];
-    v10[0] = v3.x;
-    v10[1] = v3.y;
-    v10[2] = v3.z;
+    s16 contactVectorShorts[3];
+    contactVectorShorts[0] = contactVector.x;
+    contactVectorShorts[1] = contactVector.y;
+    contactVectorShorts[2] = contactVector.z;
     if (mHandlerFunc != func_ov129_0211895c_inline()) {
         {
-            Vector v11(mPos.x, mPos.y, mPos.z);
-            KeepOrAddEmitterEntry(0, 6, v11, v10, 0, 0, 0);
+            Vector emitterPos(mPos.x, mPos.y, mPos.z);
+            KeepOrAddEmitterEntry(0, 6, emitterPos, contactVectorShorts, 0, 0, 0);
         }
         {
-            Vector v12(mPos.x, mPos.y, mPos.z);
-            KeepOrAddEmitterEntry(0, 7, v12, v10, 0, 0, 0);
+            Vector emitterPos(mPos.x, mPos.y, mPos.z);
+            KeepOrAddEmitterEntry(0, 7, emitterPos, contactVectorShorts, 0, 0, 0);
         }
         mObjectId = func_ov129_020c1ed0_inline1(mObjectId, mPos.x, mPos.y, mPos.z);
     }
@@ -610,8 +612,8 @@ void MultiRibbonCharacter::StartImpulseMoveWithEmitters() {
 }
 
 void MultiRibbonCharacter::AdvanceRisingMoveWithFrameSounds() {
-    s32 v1 = mVelocity.y;
-    if ((v1 <= 0 && mPos.y < 0) || (v1 > 0 && mPos.y >= 0)) {
+    s32 velocityY = mVelocity.y;
+    if ((velocityY <= 0 && mPos.y < 0) || (velocityY > 0 && mPos.y >= 0)) {
         StartFallingMove();
         return;
     }
@@ -622,40 +624,40 @@ void MultiRibbonCharacter::AdvanceRisingMoveWithFrameSounds() {
         }
     }
     gFirstCamera->ProjectToScreen(&mPos, &mScreenPosX);
-    s32 v2 = mPos.x;
-    if ((v2 < -425984 && mVelocity.x < 0) || (v2 > 425984 && mVelocity.x > 0)) {
-        if (v2 < -589824) {
-            v2 = -589824;
-        } else if (v2 > 589824) {
-            v2 = 589824;
+    s32 posX = mPos.x;
+    if ((posX < -425984 && mVelocity.x < 0) || (posX > 425984 && mVelocity.x > 0)) {
+        if (posX < -589824) {
+            posX = -589824;
+        } else if (posX > 589824) {
+            posX = 589824;
         }
-        mPos.x = v2;
+        mPos.x = posX;
         if (ApproachTargetValue(&mEdgeContactCount, 5, 1) == 0) {
             mAnimationIndex = 2;
             mModelAndAnimation.StartAnm(*gObjectAnimationRefs[mAnimationIndex], 0, 1073741824, 2048, 0);
             mModelAndAnimation.mFrameIndexCounter.mFramePosition = 0;
             StartIdOffsetSoundForLocalPlayer(mAnimationIndex, mPos.x);
-            s32 v3 = (s32) (((s64) -mVelocity.x * 4608 + 0x800) >> 12);
-            if (v3 < -5120) {
-                v3 = -5120;
-            } else if (v3 > 5120) {
-                v3 = 5120;
+            s32 reboundVelocityX = (s32) (((s64) -mVelocity.x * 4608 + 0x800) >> 12);
+            if (reboundVelocityX < -5120) {
+                reboundVelocityX = -5120;
+            } else if (reboundVelocityX > 5120) {
+                reboundVelocityX = 5120;
             }
-            mVelocity.x = v3;
+            mVelocity.x = reboundVelocityX;
             if (mPos.y > 0) {
                 mVelocity.y = mVelocity.y - (s32) (((s64) mLaunchSpeedY * 1024 + 0x800) >> 12);
-                s32 v4 = -mMaxSpeedY;
-                if (mVelocity.y >= v4) {
-                    v4 = mVelocity.y;
+                s32 limitedVelocityY = -mMaxSpeedY;
+                if (mVelocity.y >= limitedVelocityY) {
+                    limitedVelocityY = mVelocity.y;
                 }
-                mVelocity.y = v4;
+                mVelocity.y = limitedVelocityY;
             } else {
                 mVelocity.y = mVelocity.y + (s32) (((s64) mLaunchSpeedY * 1024 + 0x800) >> 12);
-                s32 v5 = mMaxSpeedY;
-                if (mVelocity.y <= v5) {
-                    v5 = mVelocity.y;
+                s32 limitedVelocityY = mMaxSpeedY;
+                if (mVelocity.y <= limitedVelocityY) {
+                    limitedVelocityY = mVelocity.y;
                 }
-                mVelocity.y = v5;
+                mVelocity.y = limitedVelocityY;
             }
             StartSoundBySideForLocalPlayer();
         }
@@ -663,13 +665,13 @@ void MultiRibbonCharacter::AdvanceRisingMoveWithFrameSounds() {
         ClearRibbonContactKind();
         mVelocity.x *= -1;
     }
-    s32 v6 = mVelocity.x;
-    if (v6 > 8192) {
+    s32 velocityX = mVelocity.x;
+    if (velocityX > 8192) {
         ApproachTargetAngle(&mRotation.mAngleY, 8192, 3072);
-    } else if (v6 < -8192) {
+    } else if (velocityX < -8192) {
         ApproachTargetAngle(&mRotation.mAngleY, -8192, 3072);
     } else {
-        ApproachTargetAngle(&mRotation.mAngleY, v6, 3072);
+        ApproachTargetAngle(&mRotation.mAngleY, velocityX, 3072);
     }
 }
 
@@ -761,16 +763,16 @@ void MultiRibbonCharacter::StartLaunchUpThenReset() {
 }
 
 void MultiRibbonCharacter::ResetIfPastYLimits() {
-    s32 v1 = mPos.y;
-    if (v1 < -1376256 || v1 > 1376256) {
+    s32 posY = mPos.y;
+    if (posY < -1376256 || posY > 1376256) {
         mVelocity.y = 0;
         ResetToStart();
     }
 }
 
 void MultiRibbonCharacter::AdvanceVelocityAndPosition() {
-    s32 v1 = mPos.y;
-    if ((v1 < 0 || (v1 < 196608 && mVelocity.y < 0)) && (v1 <= -196608 || mVelocity.y <= 0)) {
+    s32 posY = mPos.y;
+    if ((posY < 0 || (posY < 196608 && mVelocity.y < 0)) && (posY <= -196608 || mVelocity.y <= 0)) {
         ApproachTargetValue(&mVelocity.y, mVelocityYLimit, mGravity);
     } else {
         ApproachTargetValue(&mVelocity.y, -mVelocityYLimit, mGravity);
@@ -831,15 +833,15 @@ static s32 data_ov129_unused_08[2] = {1, 1}; // no code reads it; the link drops
 static s32 data_ov129_unused_04[2] = {1, 1}; // no code reads it; the link drops it
 
 BOOL MultiRibbonCharacter::IsCrossable() {
-    BOOL v1 = 0;
-    BOOL v2 = mHandlerFunc != &MultiRibbonCharacter::AdvanceFallOut;
-    if (v2) {
-        BOOL v3 = mHandlerFunc != &MultiRibbonCharacter::ClearPosY;
-        if (v3) {
-            v1 = 1;
+    BOOL result = FALSE;
+    BOOL isNotFallOutHandler = mHandlerFunc != &MultiRibbonCharacter::AdvanceFallOut;
+    if (isNotFallOutHandler) {
+        BOOL isNotClearPosYHandler = mHandlerFunc != &MultiRibbonCharacter::ClearPosY;
+        if (isNotClearPosYHandler) {
+            result = TRUE;
         }
     }
-    return v1;
+    return result;
 }
 
 static s32 data_ov129_unused_10[2] = {1, 1}; // no code reads it; the link drops it

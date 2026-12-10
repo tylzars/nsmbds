@@ -50,169 +50,170 @@
 inline EndFadeProcess::~EndFadeProcess() {}
 
 void AddOamEntriesWithScaleAndAngle(s32 listIndex, void *entries, s32 anchorColumn, s32 anchorRow, s32 upperField,
-                                    s32 lowerField, s32 horizontalScale, s32 verticalScale, s32 angle, s32 j) {
-    OamSourceEntry *v1 = (OamSourceEntry *) entries;
-    s32 *v2;
-    s32 *v3;
-    s32 v9;
+                                    s32 lowerField, s32 horizontalScale, s32 verticalScale, s32 angle,
+                                    s32 overrideField) {
+    OamSourceEntry *entry = (OamSourceEntry *) entries;
+    s32 *recordCountPtr;
+    s32 *matrixUsedCountPtr;
+    s32 matrixIndex;
     s32 v10;
     s32 v7;
-    OamRecord *v4;
-    s32 v5;
-    s32 v6;
+    OamRecord *record;
+    s32 entryColumn;
+    s32 entryRow;
     s32 v8;
-    s32 m[4];
+    s32 matrix[4];
     if (listIndex == 0) {
-        v4 = gOamBufferFirstScreen + gFirstScreenOamEntryCount;
-        v2 = &gFirstScreenOamEntryCount;
-        v3 = &gFirstScreenMatrixRecordCount;
+        record = gOamBufferFirstScreen + gFirstScreenOamEntryCount;
+        recordCountPtr = &gFirstScreenOamEntryCount;
+        matrixUsedCountPtr = &gFirstScreenMatrixRecordCount;
     } else {
-        v4 = gOamBufferSecondScreen + gSecondScreenOamEntryCount;
-        v2 = &gSecondScreenOamEntryCount;
-        v3 = &gSecondScreenMatrixRecordCount;
+        record = gOamBufferSecondScreen + gSecondScreenOamEntryCount;
+        recordCountPtr = &gSecondScreenOamEntryCount;
+        matrixUsedCountPtr = &gSecondScreenMatrixRecordCount;
     }
-    s32 v15 = ((u16) (s16) angle >> 4) * 2;
+    s32 rotationTableIndex = ((u16) (s16) angle >> 4) * 2;
     s32 v18 = 0;
     s32 v19 = 0x300;
     s32 v20 = 0x100;
     while (true) {
-        if (*v2 >= 128) {
+        if (*recordCountPtr >= 128) {
             return;
         }
-        OamSourceEntry *o = (OamSourceEntry *) v1;
-        v5 = o->mX;
-        if (v5 >= 256) {
-            v5 -= 512;
+        OamSourceEntry *o = (OamSourceEntry *) entry;
+        entryColumn = o->mX;
+        if (entryColumn >= 256) {
+            entryColumn -= 512;
         }
-        v6 = v1->mUnk_00s;
-        v7 = GetOamWidth((v1->mUnk_00 << 16) >> 30, v1->mUnk_00 >> 30);
-        v8 = GetOamHeight((v1->mUnk_00 << 16) >> 30, v1->mUnk_00 >> 30);
+        entryRow = entry->mUnk_00s;
+        v7 = GetOamWidth((entry->mUnk_00 << 16) >> 30, entry->mUnk_00 >> 30);
+        v8 = GetOamHeight((entry->mUnk_00 << 16) >> 30, entry->mUnk_00 >> 30);
         if (horizontalScale != 0x1000 || verticalScale != 0x1000 || angle != 0) {
-            s32 v38 = (v5 + (v7 >> 1)) << 12;
-            s32 v39 = (v6 + (v8 >> 1)) << 12;
-            s32 v21 = v7 >> 1;
-            s32 v22 = v8 >> 1;
+            s32 centerX = (entryColumn + (v7 >> 1)) << 12;
+            s32 centerY = (entryRow + (v8 >> 1)) << 12;
+            s32 halfWidth = v7 >> 1;
+            s32 halfHeight = v8 >> 1;
             if (horizontalScale != 0x1000) {
-                v38 = FX_Div(v38, horizontalScale);
+                centerX = FX_Div(centerX, horizontalScale);
             }
             if (verticalScale != 0x1000) {
-                v39 = FX_Div(v39, verticalScale);
+                centerY = FX_Div(centerY, verticalScale);
             }
             if (angle != 0) {
-                s32 v23 = data_02080304[v15];
-                s32 v24 = data_02080304[v15 + 1];
-                s64 w1 = (s64) v23 * v39;
-                s64 w2 = (s64) v24 * v39;
-                s64 w3 = (s64) v24 * v38;
-                s64 w4 = (s64) v23 * v38;
-                s32 v25 = (s32) ((w3 + 0x800) >> 12) - (s32) ((w1 + 0x800) >> 12);
-                s32 v26 = (s32) ((w2 + 0x800) >> 12) + (s32) ((w4 + 0x800) >> 12);
-                v5 = (v25 >> 12) - v21;
-                v6 = (v26 >> 12) - v22;
+                s32 sineValue = data_02080304[rotationTableIndex];
+                s32 cosineValue = data_02080304[rotationTableIndex + 1];
+                s64 sineTimesY = (s64) sineValue * centerY;
+                s64 cosineTimesY = (s64) cosineValue * centerY;
+                s64 cosineTimesX = (s64) cosineValue * centerX;
+                s64 sineTimesX = (s64) sineValue * centerX;
+                s32 rotatedX = (s32) ((cosineTimesX + 0x800) >> 12) - (s32) ((sineTimesY + 0x800) >> 12);
+                s32 rotatedY = (s32) ((cosineTimesY + 0x800) >> 12) + (s32) ((sineTimesX + 0x800) >> 12);
+                entryColumn = (rotatedX >> 12) - halfWidth;
+                entryRow = (rotatedY >> 12) - halfHeight;
             } else {
-                v5 = (v38 >> 12) - v21;
-                v6 = (v39 >> 12) - v22;
+                entryColumn = (centerX >> 12) - halfWidth;
+                entryRow = (centerY >> 12) - halfHeight;
             }
-            if (((v1->mUnk_00 << 22) >> 30) != 1) {
-                v5 -= v21;
+            if (((entry->mUnk_00 << 22) >> 30) != 1) {
+                entryColumn -= halfWidth;
                 v7 <<= 1;
-                v6 -= v22;
+                entryRow -= halfHeight;
                 v8 <<= 1;
             }
         }
-        v5 += anchorColumn;
-        v6 += anchorRow;
+        entryColumn += anchorColumn;
+        entryRow += anchorRow;
         if (angle != 0) {
             if (v7 < v8) {
                 v7 = v8;
             }
-            if (v5 + v7 < 0 || v5 > 256) {
-                if (v1->mUnk_06 == 0xffff) {
+            if (entryColumn + v7 < 0 || entryColumn > 256) {
+                if (entry->mUnk_06 == 0xffff) {
                     return;
                 }
-                v1++;
+                entry++;
                 continue;
             }
-            if (v6 + v7 < 0 || v6 > 192) {
-                if (v1->mUnk_06 == 0xffff) {
+            if (entryRow + v7 < 0 || entryRow > 192) {
+                if (entry->mUnk_06 == 0xffff) {
                     return;
                 }
-                v1++;
+                entry++;
                 continue;
             }
         } else {
-            if (v5 + v7 < 0 || v5 > 256) {
-                if (v1->mUnk_06 == 0xffff) {
+            if (entryColumn + v7 < 0 || entryColumn > 256) {
+                if (entry->mUnk_06 == 0xffff) {
                     return;
                 }
-                v1++;
+                entry++;
                 continue;
             }
-            if (v6 + v8 < 0 || v6 > 192) {
-                if (v1->mUnk_06 == 0xffff) {
+            if (entryRow + v8 < 0 || entryRow > 192) {
+                if (entry->mUnk_06 == 0xffff) {
                     return;
                 }
-                v1++;
+                entry++;
                 continue;
             }
         }
-        s32 v27;
-        s32 v28;
+        s32 upperValue;
+        s32 lowerValue;
         if (upperField == -1) {
-            v27 = (v1->mUnk_04 << 16) >> 28;
+            upperValue = (entry->mUnk_04 << 16) >> 28;
         } else {
-            v27 = upperField;
+            upperValue = upperField;
         }
         if (lowerField == -1) {
-            v28 = (v1->mUnk_04 << 20) >> 30;
+            lowerValue = (entry->mUnk_04 << 20) >> 30;
         } else {
-            v28 = lowerField;
+            lowerValue = lowerField;
         }
-        if (j > 0) {
-            v8 = j;
+        if (overrideField > 0) {
+            v8 = overrideField;
         } else {
-            v8 = (v1->mUnk_00 << 20) >> 30;
+            v8 = (entry->mUnk_00 << 20) >> 30;
         }
         if (horizontalScale != 0x1000 || verticalScale != 0x1000 || angle != 0) {
-            s32 v29 = (angle >> 4) * 2;
-            s16 v30 = data_02080304[v29 + 1];
-            s16 v31 = data_02080304[v29];
-            m[0] = (v30 * horizontalScale + 0x800) >> 12;
-            m[1] = (v31 * horizontalScale + 0x800) >> 12;
-            m[2] = -((v31 * verticalScale + 0x800) >> 12);
-            m[3] = (v30 * verticalScale + 0x800) >> 12;
+            s32 matrixTableIndex = (angle >> 4) * 2;
+            s16 cosineForMatrix = data_02080304[matrixTableIndex + 1];
+            s16 sineForMatrix = data_02080304[matrixTableIndex];
+            matrix[0] = (cosineForMatrix * horizontalScale + 0x800) >> 12;
+            matrix[1] = (sineForMatrix * horizontalScale + 0x800) >> 12;
+            matrix[2] = -((sineForMatrix * verticalScale + 0x800) >> 12);
+            matrix[3] = (cosineForMatrix * verticalScale + 0x800) >> 12;
             if (o->mUnk_00 & 0x10000000) {
-                m[0] = -m[0];
-                m[1] = -m[1];
+                matrix[0] = -matrix[0];
+                matrix[1] = -matrix[1];
             }
             if (o->mUnk_00 & 0x20000000) {
-                m[2] = -m[2];
-                m[3] = -m[3];
+                matrix[2] = -matrix[2];
+                matrix[3] = -matrix[3];
             }
-            v9 = FindOrAddMatrix(v4 - *v2, v3, m);
-            if (v9 == -1) {
-                if (v1->mUnk_06 == 0xffff) {
+            matrixIndex = FindOrAddMatrix(record - *recordCountPtr, matrixUsedCountPtr, matrix);
+            if (matrixIndex == -1) {
+                if (entry->mUnk_06 == 0xffff) {
                     return;
                 }
-                v1++;
+                entry++;
                 continue;
             }
-            if (((v1->mUnk_00 << 22) >> 30) == 1) {
+            if (((entry->mUnk_00 << 22) >> 30) == 1) {
                 v10 = v20;
             } else {
                 v10 = v19;
             }
         } else {
-            v9 = v18;
-            v10 = v1->mUnk_00 & 0x30000000;
+            matrixIndex = v18;
+            v10 = entry->mUnk_00 & 0x30000000;
         }
-        func_ov130_02126780_inline(v4, v5, v6, v28, v8, o->mUnk_0c, v10, o->mUnk_00 & 0xc000c000, o->mUnk_0d, o->mT,
-                                   v27, v9);
-        v4++;
-        *v2 += 1;
-        if (v1->mUnk_06 == 0xffff) {
+        func_ov130_02126780_inline(record, entryColumn, entryRow, lowerValue, v8, o->mUnk_0c, v10,
+                                   o->mUnk_00 & 0xc000c000, o->mUnk_0d, o->mT, upperValue, matrixIndex);
+        record++;
+        *recordCountPtr += 1;
+        if (entry->mUnk_06 == 0xffff) {
             return;
         }
-        v1++;
+        entry++;
     }
 }

@@ -19,83 +19,84 @@ static inline void func_ov097_021863d8_inline3(s16 x, s16 y) {
 }
 
 void ThreePartHeightBand::LoadThreePartHeightBandFiles() {
-    const u16 *v1 = gThreePartHeightBandFileIds;
-    const u16 *v2 = &gThreePartHeightBandFileIds[3];
+    const u16 *fileIdCursor = gThreePartHeightBandFileIds;
+    const u16 *fileIdEnd = &gThreePartHeightBandFileIds[3];
     do {
-        AcquireHeapFileInActiveSlots(*v1, 0);
-        v1++;
-    } while (v1 < v2);
+        AcquireHeapFileInActiveSlots(*fileIdCursor, 0);
+        fileIdCursor++;
+    } while (fileIdCursor < fileIdEnd);
 }
 
 BOOL ThreePartHeightBand::TryLocateAllTexture() {
-    const u16 *v2 = gThreePartHeightBandFileIds;
-    const u16 *v3 = &gThreePartHeightBandFileIds[3];
-    TextureHolder *v1 = mTextureHolders;
+    const u16 *fileIdCursor = gThreePartHeightBandFileIds;
+    const u16 *fileIdEnd = &gThreePartHeightBandFileIds[3];
+    TextureHolder *holder = mTextureHolders;
     do {
-        if (!v1++->LocateTexture(FindSlotFileData(*v2))) {
+        if (!holder++->LocateTexture(FindSlotFileData(*fileIdCursor))) {
             return FALSE;
         }
-        v2++;
-    } while (v2 < v3);
+        fileIdCursor++;
+    } while (fileIdCursor < fileIdEnd);
     return TRUE;
 }
 
 void ThreePartHeightBand::SetupTextureParams() {
-    TextureHolder *v1 = mTextureHolders;
-    TextureHolder *v3 = &mTextureHolders[3];
-    TextureParams *v2 = mTextureParams;
+    TextureHolder *holder = mTextureHolders;
+    TextureHolder *holderEnd = &mTextureHolders[3];
+    TextureParams *params = mTextureParams;
     do {
-        WriteTextureParams(v1, v2, 0x10000, 0, 0);
-        v1++;
-        v2++;
-    } while (v1 < v3);
+        WriteTextureParams(holder, params, 0x10000, 0, 0);
+        holder++;
+        params++;
+    } while (holder < holderEnd);
 }
 
-void ThreePartHeightBand::DrawWithHeights(Vector *drawPos, s16 *b, s32 columnCount, s32 leftX, s32 e) {
-    if (e != 0) {
-        s32 firstHeight = b[0];
-        s32 v4 = leftX >> 6;
-        s16 v3 = firstHeight + 320;
-        s16 v2 = firstHeight - 704;
+void ThreePartHeightBand::DrawWithHeights(Vector *drawPos, s16 *heights, s32 columnCount, s32 leftX,
+                                          s32 useFirstHeightOnly) {
+    if (useFirstHeightOnly != 0) {
+        s32 firstHeight = heights[0];
+        s32 quadX = leftX >> 6;
+        s16 highY = firstHeight + 320;
+        s16 lowY = firstHeight - 704;
         SetTranslateScaleAndAttr(*drawPos, &gDrawScale);
         SetTexImageParamAndPlttBase(&mTextureParams[1]);
         reg_G3_BEGIN_VTXS = 1;
         func_ov097_021863d8_inline1(0, 0);
-        func_ov097_021863d8_inline2(v4, v3, 0);
+        func_ov097_021863d8_inline2(quadX, highY, 0);
         func_ov097_021863d8_inline1(0, 0x100);
-        func_ov097_021863d8_inline3(v4, v2);
-        v4 += columnCount < 5 ? (columnCount - 1) << 8 : 0x400;
-        s32 v7 = columnCount < 5 ? (columnCount - 1) << 14 : 0x10000;
-        func_ov097_021863d8_inline1(v7 >> 8, 0x100);
-        func_ov097_021863d8_inline3(v4, v2);
-        func_ov097_021863d8_inline1(v7 >> 8, 0);
-        func_ov097_021863d8_inline3(v4, v3);
+        func_ov097_021863d8_inline3(quadX, lowY);
+        quadX += columnCount < 5 ? (columnCount - 1) << 8 : 0x400;
+        s32 endTexCoordSShifted = columnCount < 5 ? (columnCount - 1) << 14 : 0x10000;
+        func_ov097_021863d8_inline1(endTexCoordSShifted >> 8, 0x100);
+        func_ov097_021863d8_inline3(quadX, lowY);
+        func_ov097_021863d8_inline1(endTexCoordSShifted >> 8, 0);
+        func_ov097_021863d8_inline3(quadX, highY);
         reg_G3_END_VTXS = 0;
         SetTexImageParamAndPlttBase(&mTextureParams[0]);
         reg_G3_BEGIN_VTXS = 1;
         func_ov097_021863d8_inline1(0, 0);
-        func_ov097_021863d8_inline3(v4, v3);
+        func_ov097_021863d8_inline3(quadX, highY);
         func_ov097_021863d8_inline1(0, 0x100);
-        func_ov097_021863d8_inline3(v4, v2);
-        s32 v9 = columnCount - 1;
-        v4 += (v9 << 8) - 0x800;
-        s32 v11 = (v9 << 14) - 0x20000;
-        func_ov097_021863d8_inline1(v11 >> 8, 0x100);
-        func_ov097_021863d8_inline3(v4, v2);
-        func_ov097_021863d8_inline1(v11 >> 8, 0);
-        func_ov097_021863d8_inline3(v4, v3);
+        func_ov097_021863d8_inline3(quadX, lowY);
+        s32 stepCount = columnCount - 1;
+        quadX += (stepCount << 8) - 0x800;
+        s32 middleEndTexCoordSShifted = (stepCount << 14) - 0x20000;
+        func_ov097_021863d8_inline1(middleEndTexCoordSShifted >> 8, 0x100);
+        func_ov097_021863d8_inline3(quadX, lowY);
+        func_ov097_021863d8_inline1(middleEndTexCoordSShifted >> 8, 0);
+        func_ov097_021863d8_inline3(quadX, highY);
         reg_G3_END_VTXS = 0;
         SetTexImageParamAndPlttBase(&mTextureParams[2]);
         reg_G3_BEGIN_VTXS = 1;
         func_ov097_021863d8_inline1(0, 0);
-        func_ov097_021863d8_inline3(v4, v3);
+        func_ov097_021863d8_inline3(quadX, highY);
         func_ov097_021863d8_inline1(0, 0x100);
-        func_ov097_021863d8_inline3(v4, v2);
-        v4 += 0x400;
+        func_ov097_021863d8_inline3(quadX, lowY);
+        quadX += 0x400;
         func_ov097_021863d8_inline1(0x100, 0x100);
-        func_ov097_021863d8_inline3(v4, v2);
+        func_ov097_021863d8_inline3(quadX, lowY);
         func_ov097_021863d8_inline1(0x100, 0);
-        func_ov097_021863d8_inline3(v4, v3);
+        func_ov097_021863d8_inline3(quadX, highY);
         reg_G3_END_VTXS = 0;
         return;
     }
@@ -103,111 +104,111 @@ void ThreePartHeightBand::DrawWithHeights(Vector *drawPos, s16 *b, s32 columnCou
         return;
     }
     SetTranslateScaleAndAttr(*drawPos, &gDrawScale);
-    s16 *v1 = b + columnCount;
-    s32 v3 = leftX >> 6;
-    s16 *v2 = columnCount < 5 ? v1 - 1 : b + 4;
-    if (b < v2) {
+    s16 *heightsEnd = heights + columnCount;
+    s32 vertexX = leftX >> 6;
+    s16 *segmentEnd = columnCount < 5 ? heightsEnd - 1 : heights + 4;
+    if (heights < segmentEnd) {
         SetTexImageParamAndPlttBase(&mTextureParams[1]);
         reg_G3_BEGIN_VTXS = 3;
-        s32 v4 = *b;
+        s32 lastHeight = *heights;
         func_ov097_021863d8_inline1(0, 0);
-        func_ov097_021863d8_inline2(v3, v4 + 320, 0);
+        func_ov097_021863d8_inline2(vertexX, lastHeight + 320, 0);
         func_ov097_021863d8_inline1(0, 0x100);
-        func_ov097_021863d8_inline3(v3, v4 - 704);
-        b++;
-        v3 += 0x100;
-        s32 v8 = 0x4000;
-        if (b < v2) {
+        func_ov097_021863d8_inline3(vertexX, lastHeight - 704);
+        heights++;
+        vertexX += 0x100;
+        s32 texCoordSShifted = 0x4000;
+        if (heights < segmentEnd) {
             do {
-                s32 v10 = b[0];
-                s32 v11 = b[1];
-                if (v10 != v4 || v10 != v11) {
-                    func_ov097_021863d8_inline1(v8 >> 8, 0);
-                    func_ov097_021863d8_inline3(v3, v10 + 320);
-                    func_ov097_021863d8_inline1(v8 >> 8, 0x100);
-                    func_ov097_021863d8_inline3(v3, v10 - 704);
+                s32 height = heights[0];
+                s32 nextHeight = heights[1];
+                if (height != lastHeight || height != nextHeight) {
+                    func_ov097_021863d8_inline1(texCoordSShifted >> 8, 0);
+                    func_ov097_021863d8_inline3(vertexX, height + 320);
+                    func_ov097_021863d8_inline1(texCoordSShifted >> 8, 0x100);
+                    func_ov097_021863d8_inline3(vertexX, height - 704);
                 }
-                b++;
-                v4 = v10;
-                v8 += 0x4000;
-                v3 += 0x100;
-            } while (b < v2);
+                heights++;
+                lastHeight = height;
+                texCoordSShifted += 0x4000;
+                vertexX += 0x100;
+            } while (heights < segmentEnd);
         }
-        v4 = *b;
-        func_ov097_021863d8_inline1(v8 >> 8, 0);
-        func_ov097_021863d8_inline3(v3, v4 + 320);
-        func_ov097_021863d8_inline1(v8 >> 8, 0x100);
-        func_ov097_021863d8_inline3(v3, v4 - 704);
+        lastHeight = *heights;
+        func_ov097_021863d8_inline1(texCoordSShifted >> 8, 0);
+        func_ov097_021863d8_inline3(vertexX, lastHeight + 320);
+        func_ov097_021863d8_inline1(texCoordSShifted >> 8, 0x100);
+        func_ov097_021863d8_inline3(vertexX, lastHeight - 704);
         reg_G3_END_VTXS = 0;
     }
-    v2 = v1 - 5;
-    if (b < v2) {
+    segmentEnd = heightsEnd - 5;
+    if (heights < segmentEnd) {
         SetTexImageParamAndPlttBase(&mTextureParams[0]);
         reg_G3_BEGIN_VTXS = 3;
-        s32 v4 = *b;
+        s32 lastHeight = *heights;
         func_ov097_021863d8_inline1(0, 0);
-        func_ov097_021863d8_inline3(v3, v4 + 320);
+        func_ov097_021863d8_inline3(vertexX, lastHeight + 320);
         func_ov097_021863d8_inline1(0, 0x100);
-        func_ov097_021863d8_inline3(v3, v4 - 704);
-        b++;
-        v3 += 0x100;
-        s32 v8 = 0x4000;
-        if (b < v2) {
+        func_ov097_021863d8_inline3(vertexX, lastHeight - 704);
+        heights++;
+        vertexX += 0x100;
+        s32 texCoordSShifted = 0x4000;
+        if (heights < segmentEnd) {
             do {
-                s32 v10 = b[0];
-                s32 v11 = b[1];
-                if (v10 != v4 || v10 != v11) {
-                    func_ov097_021863d8_inline1(v8 >> 8, 0);
-                    func_ov097_021863d8_inline3(v3, v10 + 320);
-                    func_ov097_021863d8_inline1(v8 >> 8, 0x100);
-                    func_ov097_021863d8_inline3(v3, v10 - 704);
+                s32 height = heights[0];
+                s32 nextHeight = heights[1];
+                if (height != lastHeight || height != nextHeight) {
+                    func_ov097_021863d8_inline1(texCoordSShifted >> 8, 0);
+                    func_ov097_021863d8_inline3(vertexX, height + 320);
+                    func_ov097_021863d8_inline1(texCoordSShifted >> 8, 0x100);
+                    func_ov097_021863d8_inline3(vertexX, height - 704);
                 }
-                b++;
-                v4 = v10;
-                v8 += 0x4000;
-                v3 += 0x100;
-            } while (b < v2);
+                heights++;
+                lastHeight = height;
+                texCoordSShifted += 0x4000;
+                vertexX += 0x100;
+            } while (heights < segmentEnd);
         }
-        v4 = *b;
-        func_ov097_021863d8_inline1(v8 >> 8, 0);
-        func_ov097_021863d8_inline3(v3, v4 + 320);
-        func_ov097_021863d8_inline1(v8 >> 8, 0x100);
-        func_ov097_021863d8_inline3(v3, v4 - 704);
+        lastHeight = *heights;
+        func_ov097_021863d8_inline1(texCoordSShifted >> 8, 0);
+        func_ov097_021863d8_inline3(vertexX, lastHeight + 320);
+        func_ov097_021863d8_inline1(texCoordSShifted >> 8, 0x100);
+        func_ov097_021863d8_inline3(vertexX, lastHeight - 704);
         reg_G3_END_VTXS = 0;
     }
-    v2 = v1 - 1;
-    if (b < v2) {
+    segmentEnd = heightsEnd - 1;
+    if (heights < segmentEnd) {
         SetTexImageParamAndPlttBase(&mTextureParams[2]);
         reg_G3_BEGIN_VTXS = 3;
-        s32 v4 = *b;
+        s32 lastHeight = *heights;
         func_ov097_021863d8_inline1(0, 0);
-        func_ov097_021863d8_inline3(v3, v4 + 320);
+        func_ov097_021863d8_inline3(vertexX, lastHeight + 320);
         func_ov097_021863d8_inline1(0, 0x100);
-        func_ov097_021863d8_inline3(v3, v4 - 704);
-        b++;
-        v3 += 0x100;
-        s32 v8 = 0x4000;
-        if (b < v2) {
+        func_ov097_021863d8_inline3(vertexX, lastHeight - 704);
+        heights++;
+        vertexX += 0x100;
+        s32 texCoordSShifted = 0x4000;
+        if (heights < segmentEnd) {
             do {
-                s32 v10 = b[0];
-                s32 v11 = b[1];
-                if (v10 != v4 || v10 != v11) {
-                    func_ov097_021863d8_inline1(v8 >> 8, 0);
-                    func_ov097_021863d8_inline3(v3, v10 + 320);
-                    func_ov097_021863d8_inline1(v8 >> 8, 0x100);
-                    func_ov097_021863d8_inline3(v3, v10 - 704);
+                s32 height = heights[0];
+                s32 nextHeight = heights[1];
+                if (height != lastHeight || height != nextHeight) {
+                    func_ov097_021863d8_inline1(texCoordSShifted >> 8, 0);
+                    func_ov097_021863d8_inline3(vertexX, height + 320);
+                    func_ov097_021863d8_inline1(texCoordSShifted >> 8, 0x100);
+                    func_ov097_021863d8_inline3(vertexX, height - 704);
                 }
-                b++;
-                v4 = v10;
-                v8 += 0x4000;
-                v3 += 0x100;
-            } while (b < v2);
+                heights++;
+                lastHeight = height;
+                texCoordSShifted += 0x4000;
+                vertexX += 0x100;
+            } while (heights < segmentEnd);
         }
-        v4 = *b;
-        func_ov097_021863d8_inline1(v8 >> 8, 0);
-        func_ov097_021863d8_inline3(v3, v4 + 320);
-        func_ov097_021863d8_inline1(v8 >> 8, 0x100);
-        func_ov097_021863d8_inline3(v3, v4 - 704);
+        lastHeight = *heights;
+        func_ov097_021863d8_inline1(texCoordSShifted >> 8, 0);
+        func_ov097_021863d8_inline3(vertexX, lastHeight + 320);
+        func_ov097_021863d8_inline1(texCoordSShifted >> 8, 0x100);
+        func_ov097_021863d8_inline3(vertexX, lastHeight - 704);
         reg_G3_END_VTXS = 0;
     }
 }

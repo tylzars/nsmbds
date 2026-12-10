@@ -322,7 +322,7 @@ void AddNumberPopup(s32 a, s32 b, s32 c);
 void StartSoundWithPanFromFixedX(s32 soundId, s32 positionX);
 BOOL TryStartJingleAndSetVolumeTargets(s32 jingleId, s32 musicVolumeTarget, s32 jingleVolumeTarget, s32 amount, s32 e);
 void StartMusicOrStopIfNegative(s32 musicId);
-void AddOamEntriesWithScaleAndAngle(s32 a, void *b, s32 c, s32 d, s32 e, s32 f, s32 g, s32 h, s32 i, s32 j);
+void AddOamEntriesWithScaleAndAngle(s32 a, void *b, s32 c, s32 d, s32 e, s32 f, s32 g, s32 h, s32 i, s32 overrideField);
 void AddOamEntriesToSecondListEx(void *a, s32 b, s32 c, s32 d, s32 e);
 struct OamRecord;
 void AddOamEntryWithMatrix(s32 a, void *b, s32 c, s32 d, s32 e, s32 f, void *g);
