@@ -57,11 +57,11 @@ s32 NewSection(NNSSndHeap *heap);
 s32 InitHeap(NNSSndHeap *heap, void *handle);
 void InitHeapSection(void *section);
 s32 NNS_SndHeapLoadState(NNSSndHeap *heap, s32 level);
-s32 NNS_SndHeapSaveState(NNSSndHeap *a);
+s32 NNS_SndHeapSaveState(NNSSndHeap *heap);
 void *NNS_SndHeapAlloc(NNSSndHeap *heap, s32 size, void (*callback)(void *heap, s32 size, void *callback, s32 data1),
                        void *data1, s32 data2);
 s32 NNS_SndHeapClear(NNSSndHeap *heap);
-void NNS_SndHeapDestroy(NNSSndHeap *a);
+void NNS_SndHeapDestroy(NNSSndHeap *heap);
 NNSSndHeap *NNS_SndHeapCreate(void *startAddress, u32 size);
 s32 LoadSingleWaves(SNDWaveArc *waveArc, SNDBankData *bank, u32 waveArcNo, u32 fileId, void *heap);
 s32 LoadSingleWave(SNDWaveArc *waveArc, u32 waveNo, u32 fileId, void *heap);

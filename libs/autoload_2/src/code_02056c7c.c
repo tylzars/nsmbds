@@ -45,27 +45,27 @@ static inline BOOL func_02057520_inline3(NNSiFndArchiveHeader *a, u32 s, u32 v) 
     }
     return r;
 }
-u32 NNSi_G2dGetUnpackedFont(NNSiFndArchiveHeader *a, Unk02057268 *b) {
+u32 NNSi_G2dGetUnpackedFont(NNSiFndArchiveHeader *file, Unk02057268 *fontOut) {
     u32 c;
     Unk02057210A *d;
 
-    if (func_02057520_inline3(a, 0x4e465452, 0x100)) {
+    if (func_02057520_inline3(file, 0x4e465452, 0x100)) {
         c = 0;
-    } else if (func_02057520_inline3(a, 0x4e465452, 1)) {
+    } else if (func_02057520_inline3(file, 0x4e465452, 1)) {
         c = 1;
     } else {
         HaltWithRegisters();
     }
-    NNSi_G2dUnpackNFT(a);
-    d = FindPartByTag(a, 0x46494e46);
+    NNSi_G2dUnpackNFT(file);
+    d = FindPartByTag(file, 0x46494e46);
     if (d == 0) {
-        b->mUnk_00 = 0;
+        fontOut->mUnk_00 = 0;
         return 0;
     }
-    b->mUnk_00 = (Unk02057268B *) (d + 1);
+    fontOut->mUnk_00 = (Unk02057268B *) (d + 1);
     if (c != 0) {
-        b->mUnk_00->mUnk_07 = b->mUnk_00->mUnk_06;
-        b->mUnk_00->mUnk_06 = 0;
+        fontOut->mUnk_00->mUnk_07 = fontOut->mUnk_00->mUnk_06;
+        fontOut->mUnk_00->mUnk_06 = 0;
     }
     return c + 1;
 }
@@ -150,34 +150,34 @@ u16 GetGlyphIndex(NNSG2dFontCodeMap *pMap, u32 code) {
     return c;
 }
 
-void NNS_G2dFontInitUTF16(Unk02057268 *a, void *b) {
-    a->mUnk_08 = NNSi_G2dGetUnpackedFont(b, a) - 1;
-    a->mUnk_0a = a->mUnk_08 != 0 ? 2 : 3;
-    a->mUnk_04 = NNSi_G2dSplitCharUTF16;
+void NNS_G2dFontInitUTF16(Unk02057268 *pFont, void *pNftrFile) {
+    pFont->mUnk_08 = NNSi_G2dGetUnpackedFont(pNftrFile, pFont) - 1;
+    pFont->mUnk_0a = pFont->mUnk_08 != 0 ? 2 : 3;
+    pFont->mUnk_04 = NNSi_G2dSplitCharUTF16;
 }
 
-u16 NNS_G2dFontFindGlyphIndex(Unk02057268 *a, u32 b) {
+u16 NNS_G2dFontFindGlyphIndex(Unk02057268 *pFont, u32 code) {
     NNSG2dFontCodeMap *c;
 
-    c = a->mUnk_00->mUnk_10;
+    c = pFont->mUnk_00->mUnk_10;
     while (c != 0) {
-        if (c->mCcodeBegin <= b && b <= c->mCcodeEnd) {
-            return GetGlyphIndex(c, b);
+        if (c->mCcodeBegin <= code && code <= c->mCcodeEnd) {
+            return GetGlyphIndex(c, code);
         }
         c = c->mNext;
     }
     return 0xffff;
 }
 
-void *NNS_G2dFontGetCharWidthsFromIndex(Unk02057268 *a, u32 b) {
+void *NNS_G2dFontGetCharWidthsFromIndex(Unk02057268 *pFont, u32 idx) {
     Unk02057268C *d;
     Unk02057268B *c;
 
-    c = a->mUnk_00;
+    c = pFont->mUnk_00;
     d = c->mUnk_0c;
     while (d != 0) {
-        if (d->mUnk_00 <= b && b <= d->mUnk_02) {
-            return (u8 *) (d + 1) + a->mUnk_0a * (b - d->mUnk_00);
+        if (d->mUnk_00 <= idx && idx <= d->mUnk_02) {
+            return (u8 *) (d + 1) + pFont->mUnk_0a * (idx - d->mUnk_00);
         }
         d = d->mUnk_04;
     }

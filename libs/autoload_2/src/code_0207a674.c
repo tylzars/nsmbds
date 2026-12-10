@@ -19,25 +19,25 @@
 
 extern void _Z17HaltWithRegistersv(void);
 
-u8 *MBi_SetRecvBufferFromParent(MBCommParentBlockHeader *a, u8 *b) {
-    a->mType = *b++;
-    switch (a->mType) {
-    case 4:
-        a->mFid = *b++;
-        a->mFid |= *b++ << 8;
-        a->mSeqno = *b++;
-        a->mSeqno |= *b++ << 8;
-        break;
-    case 1:
-    case 2:
-    case 3:
-    case 5:
-    case 6:
-        break;
-    default:
-        return 0;
+u8 *MBi_SetRecvBufferFromParent(MBCommParentBlockHeader *message, u8 *buffer) {
+    message->mType = *buffer++;
+    switch (message->mType) {
+        case 4:
+            message->mFid = *buffer++;
+            message->mFid |= *buffer++ << 8;
+            message->mSeqno = *buffer++;
+            message->mSeqno |= *buffer++ << 8;
+            break;
+        case 1:
+        case 2:
+        case 3:
+        case 5:
+        case 6:
+            break;
+        default:
+            return 0;
     }
-    return b;
+    return buffer;
 }
 
 void MBi_WMSetBuffer(Unk0207c1e4 *a) {

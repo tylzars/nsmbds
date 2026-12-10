@@ -80,7 +80,7 @@ typedef struct Unk02072498 {
     /* 1d4 */ Unk02072498S mUnk_1d4[16];
 } Unk02072498;
 
-s32 WBTi_CheckRequest(Unk02072498 *a, u8 *b, s32 c);
+s32 WBTi_CheckRequest(Unk02072498 *transfer, u8 *buffer, s32 bufferSize);
 s32 ReplyToBlockNodeRequestAlways(Unk02072498 *a, s32 b, u8 *c, s32 d);
 s32 ReplyToBlockNodeRequest(Unk02072498 *a, s32 b, u8 *c, s32 d);
 s32 ReplyToBlockDataRequest(Unk02072498 *a, s32 b, u8 *c, s32 d);

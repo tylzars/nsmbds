@@ -97,20 +97,20 @@ void SPLManager_DrawChildParticles(Unk0204f4e0M *mgr) {
     } while (p != 0);
 }
 
-void SPLManager_DoDraw(Unk0204f4e0M *a) {
+void SPLManager_DoDraw(Unk0204f4e0M *mgr) {
     Unk0204f4e0R *r;
 
-    r = a->mUnk_40->mUnk_20->mUnk_00;
+    r = mgr->mUnk_40->mUnk_20->mUnk_00;
     if (r->mUnk_00.mUnk_b21 != 0) {
-        SPLManager_DrawChildParticles(a);
+        SPLManager_DrawChildParticles(mgr);
         if (r->mUnk_00.mUnk_b22 == 0) {
-            SPLManager_DrawParticles(a);
+            SPLManager_DrawParticles(mgr);
         }
     } else {
         if (r->mUnk_00.mUnk_b22 == 0) {
-            SPLManager_DrawParticles(a);
+            SPLManager_DrawParticles(mgr);
         }
-        SPLManager_DrawChildParticles(a);
+        SPLManager_DrawChildParticles(mgr);
     }
 }
 
@@ -118,12 +118,12 @@ void func_0204fd18(Unk0204f4e0M *a, ParticleEmitter *b, Unk0204f4e0L *c) {
     SPLEmitter_EmitParticles((Unk020539c4 *) b, (ParticleList *) c, a->mUnk_44);
 }
 
-s32 SPLUtil_AllocTextureVRAM(s32 a, s32 b) {
-    return (data_02085338(a, b, 0) & 0xffff) << 3;
+s32 SPLUtil_AllocTextureVRAM(s32 size, s32 is4x4) {
+    return (data_02085338(size, is4x4, 0) & 0xffff) << 3;
 }
 
-s32 SPLUtil_AllocPaletteVRAM(s32 a, s32 b) {
-    return (data_02085340(a, b, 0) & 0xffff) << 3;
+s32 SPLUtil_AllocPaletteVRAM(s32 size, s32 is4Pltt) {
+    return (data_02085340(size, is4Pltt, 0) & 0xffff) << 3;
 }
 
 Unk0204f4e0M *SPLManager_Create(void *(*alloc)(u32), s32 maxEmitters, s32 maxParticles, s32 fixPolyId, u16 minPolyId,
@@ -320,12 +320,12 @@ s32 SPLManager_UploadPalettesEx(Unk0204f4e0M *mgr, s32 (*vramAlloc)(s32, s32)) {
     return 1;
 }
 
-s32 SPLManager_UploadTextures(Unk0204f4e0M *a) {
-    return SPLManager_UploadTexturesEx(a, SPLUtil_AllocTextureVRAM);
+s32 SPLManager_UploadTextures(Unk0204f4e0M *mgr) {
+    return SPLManager_UploadTexturesEx(mgr, SPLUtil_AllocTextureVRAM);
 }
 
-s32 SPLManager_UploadPalettes(Unk0204f4e0M *a) {
-    return SPLManager_UploadPalettesEx(a, SPLUtil_AllocPaletteVRAM);
+s32 SPLManager_UploadPalettes(Unk0204f4e0M *mgr) {
+    return SPLManager_UploadPalettesEx(mgr, SPLUtil_AllocPaletteVRAM);
 }
 
 void SPLManager_Update(Unk0204f4e0M *mgr) {

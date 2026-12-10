@@ -140,9 +140,9 @@ NNSSndHeap *NNS_SndHeapCreate(void *startAddress, u32 size) {
     return 0;
 }
 
-void NNS_SndHeapDestroy(NNSSndHeap *a) {
-    NNS_SndHeapClear(a);
-    NNS_FndDestroyFrmHeap(a->mHandle);
+void NNS_SndHeapDestroy(NNSSndHeap *heap) {
+    NNS_SndHeapClear(heap);
+    NNS_FndDestroyFrmHeap(heap->mHandle);
 }
 
 s32 NNS_SndHeapClear(NNSSndHeap *heap) {
@@ -184,14 +184,14 @@ void *NNS_SndHeapAlloc(NNSSndHeap *heap, s32 size, void (*callback)(void *heap, 
     return p->mUnk_20;
 }
 
-s32 NNS_SndHeapSaveState(NNSSndHeap *a) {
-    if (NNS_FndRecordStateForFrmHeap(a->mHandle, a->mSectionList.mCount) == 0) {
+s32 NNS_SndHeapSaveState(NNSSndHeap *heap) {
+    if (NNS_FndRecordStateForFrmHeap(heap->mHandle, heap->mSectionList.mCount) == 0) {
         return -1;
     }
-    if (NewSection(a) != 0) {
-        return a->mSectionList.mCount - 1;
+    if (NewSection(heap) != 0) {
+        return heap->mSectionList.mCount - 1;
     }
-    NNS_FndFreeByStateToFrmHeap(a->mHandle, 0);
+    NNS_FndFreeByStateToFrmHeap(heap->mHandle, 0);
     return -1;
 }
 

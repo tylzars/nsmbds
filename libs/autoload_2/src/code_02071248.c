@@ -10,8 +10,8 @@
 #include "code_0207cd98.h"
 #include "code_0206f558.h"
 
-s32 WM_EndKeySharing(WMDataSharingInfo *a) {
-    return WM_EndDataSharing(a);
+s32 WM_EndKeySharing(WMDataSharingInfo *buf) {
+    return WM_EndDataSharing(buf);
 }
 
 s32 WM_StartDataSharing(WMDataSharingInfo *dsInfo, u16 port, u32 aidBitmap, u32 dataLength, s32 doubleMode) {
@@ -86,22 +86,22 @@ s32 WM_StartDataSharing(WMDataSharingInfo *dsInfo, u16 port, u32 aidBitmap, u32 
     return 0;
 }
 
-s32 WM_EndDataSharing(WMDataSharingInfo *a) {
+s32 WM_EndDataSharing(WMDataSharingInfo *dsInfo) {
     s32 r;
 
     r = WMi_CheckStateEx(2, 9, 10);
     if (r != 0) {
         return r;
     }
-    if (a == NULL) {
+    if (dsInfo == NULL) {
         return 6;
     }
-    if (a->mMemberMask == 0) {
+    if (dsInfo->mMemberMask == 0) {
         return 3;
     }
-    WM_SetPortCallback(a->mPort, NULL, NULL);
-    a->mMemberMask = 0;
-    a->mStatus = 0;
+    WM_SetPortCallback(dsInfo->mPort, NULL, NULL);
+    dsInfo->mMemberMask = 0;
+    dsInfo->mStatus = 0;
     return 0;
 }
 

@@ -41,7 +41,7 @@ static inline void func_02050aa4_inline2(u32 a, Unk02050aa4A b) {
     reg_G3_TEXPLTT_BASE = a >> (4 - (b == 2));
 }
 
-void SPLDraw_Polygon(Unk0204f4e0M *a, Unk0204f4e0P *b) {
+void SPLDraw_Polygon(Unk0204f4e0M *mgr, Unk0204f4e0P *ptcl) {
     s32 i;
     MtxFx43 m0;
     MtxFx43 m1;
@@ -53,62 +53,62 @@ void SPLDraw_Polygon(Unk0204f4e0M *a, Unk0204f4e0P *b) {
     s32 c;
     s32 d;
 
-    s = b->mUnk_2e_a * (b->mUnk_2e_b + 1);
-    t = a->mUnk_40->mUnk_20->mUnk_00->mUnk_34;
-    func_020507b4_inline(a->mUnk_3c, 0, 3, b->mUnk_2e_c, s >> 5, 0);
+    s = ptcl->mUnk_2e_a * (ptcl->mUnk_2e_b + 1);
+    t = mgr->mUnk_40->mUnk_20->mUnk_00->mUnk_34;
+    func_020507b4_inline(mgr->mUnk_3c, 0, 3, ptcl->mUnk_2e_c, s >> 5, 0);
     reg_G3_POLYGON_ATTR;
     if ((s >> 5) == 0) {
         return;
     }
-    i = (b->mUnk_20 >> 4) * 2;
-    m1.mRows[0].x = b->mUnk_22;
-    data_0208532c[a->mUnk_40->mUnk_20->mUnk_00->mUnk_00.mUnk_g](data_02080304[i], data_02080304[i + 1], &m1);
-    x = ((s64) b->mUnk_30 * t + 0x800) >> 12;
-    y = b->mUnk_30;
-    switch (a->mUnk_40->mUnk_20->mUnk_00->mUnk_4c.mUnk_0f) {
+    i = (ptcl->mUnk_20 >> 4) * 2;
+    m1.mRows[0].x = ptcl->mUnk_22;
+    data_0208532c[mgr->mUnk_40->mUnk_20->mUnk_00->mUnk_00.mUnk_g](data_02080304[i], data_02080304[i + 1], &m1);
+    x = ((s64) ptcl->mUnk_30 * t + 0x800) >> 12;
+    y = ptcl->mUnk_30;
+    switch (mgr->mUnk_40->mUnk_20->mUnk_00->mUnk_4c.mUnk_0f) {
         case 0:
-            x = ((s64) x * b->mUnk_34 + 0x800) >> 12;
-            y = ((s64) y * b->mUnk_34 + 0x800) >> 12;
+            x = ((s64) x * ptcl->mUnk_34 + 0x800) >> 12;
+            y = ((s64) y * ptcl->mUnk_34 + 0x800) >> 12;
             break;
         case 1:
-            x = ((s64) x * b->mUnk_34 + 0x800) >> 12;
+            x = ((s64) x * ptcl->mUnk_34 + 0x800) >> 12;
             break;
         case 2:
-            y = ((s64) y * b->mUnk_34 + 0x800) >> 12;
+            y = ((s64) y * ptcl->mUnk_34 + 0x800) >> 12;
             break;
         case 3:
-            x = ((s64) x * b->mUnk_34 + 0x800) >> 12;
+            x = ((s64) x * ptcl->mUnk_34 + 0x800) >> 12;
             y = 0x7fff - x;
             break;
     }
     MTX_Scale43_(&m2, x, y, y);
     MTX_Concat43(&m2, &m1, &m0);
-    if (a->mUnk_40->mUnk_20->mUnk_00->mUnk_00.mUnk_b23 == 0) {
-        m0.mRows[3].x = b->mUnk_08.x + b->mUnk_38.x;
-        m0.mRows[3].y = b->mUnk_08.y + b->mUnk_38.y;
-        m0.mRows[3].z = b->mUnk_08.z + b->mUnk_38.z;
-        G3_LoadMtx43(a->mUnk_44);
+    if (mgr->mUnk_40->mUnk_20->mUnk_00->mUnk_00.mUnk_b23 == 0) {
+        m0.mRows[3].x = ptcl->mUnk_08.x + ptcl->mUnk_38.x;
+        m0.mRows[3].y = ptcl->mUnk_08.y + ptcl->mUnk_38.y;
+        m0.mRows[3].z = ptcl->mUnk_08.z + ptcl->mUnk_38.z;
+        G3_LoadMtx43(mgr->mUnk_44);
         G3_MultMtx43(&m0);
     } else {
-        m0.mRows[3].x = b->mUnk_08.x + b->mUnk_38.x - a->mUnk_40->mUnk_20->mUnk_00->mUnk_04.x;
-        m0.mRows[3].y = b->mUnk_08.y + b->mUnk_38.y - a->mUnk_40->mUnk_20->mUnk_00->mUnk_04.y;
-        m0.mRows[3].z = b->mUnk_08.z + b->mUnk_38.z - a->mUnk_40->mUnk_20->mUnk_00->mUnk_04.z;
+        m0.mRows[3].x = ptcl->mUnk_08.x + ptcl->mUnk_38.x - mgr->mUnk_40->mUnk_20->mUnk_00->mUnk_04.x;
+        m0.mRows[3].y = ptcl->mUnk_08.y + ptcl->mUnk_38.y - mgr->mUnk_40->mUnk_20->mUnk_00->mUnk_04.y;
+        m0.mRows[3].z = ptcl->mUnk_08.z + ptcl->mUnk_38.z - mgr->mUnk_40->mUnk_20->mUnk_00->mUnk_04.z;
         reg_G3_MTX_IDENTITY = 0;
-        func_020507b4_inline2(a->mUnk_40->mUnk_20->mUnk_00->mUnk_04.x, a->mUnk_40->mUnk_20->mUnk_00->mUnk_04.y,
-                              a->mUnk_40->mUnk_20->mUnk_00->mUnk_04.z);
-        G3_MultMtx43(a->mUnk_44);
+        func_020507b4_inline2(mgr->mUnk_40->mUnk_20->mUnk_00->mUnk_04.x, mgr->mUnk_40->mUnk_20->mUnk_00->mUnk_04.y,
+                              mgr->mUnk_40->mUnk_20->mUnk_00->mUnk_04.z);
+        G3_MultMtx43(mgr->mUnk_44);
         G3_MultMtx43(&m0);
     }
-    c = b->mUnk_36;
-    d = a->mUnk_40->mUnk_76;
+    c = ptcl->mUnk_36;
+    d = mgr->mUnk_40->mUnk_76;
     reg_G3_COLOR = (u16) (((c & 0x1f) * (d & 0x1f) >> 5) | (((c & 0x3e0) * (d & 0x3e0) >> 15) << 5) |
                           (((c & 0x7c00) * (d & 0x7c00) >> 25) << 10));
-    data_02085324[a->mUnk_40->mUnk_20->mUnk_00->mUnk_00.mUnk_b19](a->mUnk_40->mUnk_7c, a->mUnk_40->mUnk_7e,
-                                                                  a->mUnk_40->mUnk_20->mUnk_00->mUnk_54,
-                                                                  a->mUnk_40->mUnk_20->mUnk_00->mUnk_56);
+    data_02085324[mgr->mUnk_40->mUnk_20->mUnk_00->mUnk_00.mUnk_b19](mgr->mUnk_40->mUnk_7c, mgr->mUnk_40->mUnk_7e,
+                                                                    mgr->mUnk_40->mUnk_20->mUnk_00->mUnk_54,
+                                                                    mgr->mUnk_40->mUnk_20->mUnk_00->mUnk_56);
 }
 
-void SPLDraw_Child_Polygon(Unk0204f4e0M *a, Unk0204f4e0P *b) {
+void SPLDraw_Child_Polygon(Unk0204f4e0M *mgr, Unk0204f4e0P *ptcl) {
     MtxFx43 m0;
     MtxFx43 m1;
     MtxFx43 m2;
@@ -120,60 +120,60 @@ void SPLDraw_Child_Polygon(Unk0204f4e0M *a, Unk0204f4e0P *b) {
     s32 d;
     s32 i;
 
-    s = b->mUnk_2e_a * (b->mUnk_2e_b + 1);
-    t = a->mUnk_40->mUnk_20->mUnk_00->mUnk_34;
-    func_020507b4_inline(a->mUnk_3c, 0, 3, b->mUnk_2e_c, s >> 5, 0);
+    s = ptcl->mUnk_2e_a * (ptcl->mUnk_2e_b + 1);
+    t = mgr->mUnk_40->mUnk_20->mUnk_00->mUnk_34;
+    func_020507b4_inline(mgr->mUnk_3c, 0, 3, ptcl->mUnk_2e_c, s >> 5, 0);
     reg_G3_POLYGON_ATTR;
     if ((s >> 5) == 0) {
         return;
     }
-    i = (b->mUnk_20 >> 4) * 2;
-    m1.mRows[0].x = b->mUnk_22;
-    data_0208532c[a->mUnk_40->mUnk_20->mUnk_14->mUnk_0c](data_02080304[i], data_02080304[i + 1], &m1);
-    x = ((s64) b->mUnk_30 * t + 0x800) >> 12;
-    y = b->mUnk_30;
-    switch (a->mUnk_40->mUnk_20->mUnk_00->mUnk_4c.mUnk_0f) {
+    i = (ptcl->mUnk_20 >> 4) * 2;
+    m1.mRows[0].x = ptcl->mUnk_22;
+    data_0208532c[mgr->mUnk_40->mUnk_20->mUnk_14->mUnk_0c](data_02080304[i], data_02080304[i + 1], &m1);
+    x = ((s64) ptcl->mUnk_30 * t + 0x800) >> 12;
+    y = ptcl->mUnk_30;
+    switch (mgr->mUnk_40->mUnk_20->mUnk_00->mUnk_4c.mUnk_0f) {
         case 0:
-            x = ((s64) x * b->mUnk_34 + 0x800) >> 12;
-            y = ((s64) y * b->mUnk_34 + 0x800) >> 12;
+            x = ((s64) x * ptcl->mUnk_34 + 0x800) >> 12;
+            y = ((s64) y * ptcl->mUnk_34 + 0x800) >> 12;
             break;
         case 1:
-            x = ((s64) x * b->mUnk_34 + 0x800) >> 12;
+            x = ((s64) x * ptcl->mUnk_34 + 0x800) >> 12;
             break;
         case 2:
-            y = ((s64) y * b->mUnk_34 + 0x800) >> 12;
+            y = ((s64) y * ptcl->mUnk_34 + 0x800) >> 12;
             break;
         case 3:
-            x = ((s64) x * b->mUnk_34 + 0x800) >> 12;
+            x = ((s64) x * ptcl->mUnk_34 + 0x800) >> 12;
             y = 0x7fff - x;
             break;
     }
     MTX_Scale43_(&m2, x, y, y);
     MTX_Concat43(&m1, &m2, &m0);
-    if (a->mUnk_40->mUnk_20->mUnk_00->mUnk_00.mUnk_b23 == 0) {
-        m0.mRows[3].x = b->mUnk_08.x + b->mUnk_38.x;
-        m0.mRows[3].y = b->mUnk_08.y + b->mUnk_38.y;
-        m0.mRows[3].z = b->mUnk_08.z + b->mUnk_38.z;
-        G3_LoadMtx43(a->mUnk_44);
+    if (mgr->mUnk_40->mUnk_20->mUnk_00->mUnk_00.mUnk_b23 == 0) {
+        m0.mRows[3].x = ptcl->mUnk_08.x + ptcl->mUnk_38.x;
+        m0.mRows[3].y = ptcl->mUnk_08.y + ptcl->mUnk_38.y;
+        m0.mRows[3].z = ptcl->mUnk_08.z + ptcl->mUnk_38.z;
+        G3_LoadMtx43(mgr->mUnk_44);
         G3_MultMtx43(&m0);
     } else {
-        m0.mRows[3].x = b->mUnk_08.x + b->mUnk_38.x - a->mUnk_40->mUnk_20->mUnk_00->mUnk_04.x;
-        m0.mRows[3].y = b->mUnk_08.y + b->mUnk_38.y - a->mUnk_40->mUnk_20->mUnk_00->mUnk_04.y;
-        m0.mRows[3].z = b->mUnk_08.z + b->mUnk_38.z - a->mUnk_40->mUnk_20->mUnk_00->mUnk_04.z;
+        m0.mRows[3].x = ptcl->mUnk_08.x + ptcl->mUnk_38.x - mgr->mUnk_40->mUnk_20->mUnk_00->mUnk_04.x;
+        m0.mRows[3].y = ptcl->mUnk_08.y + ptcl->mUnk_38.y - mgr->mUnk_40->mUnk_20->mUnk_00->mUnk_04.y;
+        m0.mRows[3].z = ptcl->mUnk_08.z + ptcl->mUnk_38.z - mgr->mUnk_40->mUnk_20->mUnk_00->mUnk_04.z;
         reg_G3_MTX_IDENTITY = 0;
-        func_020507b4_inline2(a->mUnk_40->mUnk_20->mUnk_00->mUnk_04.x, a->mUnk_40->mUnk_20->mUnk_00->mUnk_04.y,
-                              a->mUnk_40->mUnk_20->mUnk_00->mUnk_04.z);
-        G3_MultMtx43(a->mUnk_44);
+        func_020507b4_inline2(mgr->mUnk_40->mUnk_20->mUnk_00->mUnk_04.x, mgr->mUnk_40->mUnk_20->mUnk_00->mUnk_04.y,
+                              mgr->mUnk_40->mUnk_20->mUnk_00->mUnk_04.z);
+        G3_MultMtx43(mgr->mUnk_44);
         G3_MultMtx43(&m0);
     }
-    c = b->mUnk_36;
-    d = a->mUnk_40->mUnk_76;
+    c = ptcl->mUnk_36;
+    d = mgr->mUnk_40->mUnk_76;
     reg_G3_COLOR = (u16) (((c & 0x1f) * (d & 0x1f) >> 5) | (((c & 0x3e0) * (d & 0x3e0) >> 15) << 5) |
                           (((c & 0x7c00) * (d & 0x7c00) >> 25) << 10));
-    data_02085324[a->mUnk_40->mUnk_20->mUnk_14->mUnk_0d](a->mUnk_40->mUnk_80, a->mUnk_40->mUnk_82, 0, 0);
+    data_02085324[mgr->mUnk_40->mUnk_20->mUnk_14->mUnk_0d](mgr->mUnk_40->mUnk_80, mgr->mUnk_40->mUnk_82, 0, 0);
 }
 
-void SPLDraw_DirectionalPolygon(Unk0204f4e0M *a, Unk0204f4e0P *b) {
+void SPLDraw_DirectionalPolygon(Unk0204f4e0M *mgr, Unk0204f4e0P *ptcl) {
     s32 i;
     MtxFx43 m0;
     MtxFx43 m1;
@@ -190,20 +190,20 @@ void SPLDraw_DirectionalPolygon(Unk0204f4e0M *a, Unk0204f4e0P *b) {
     Vec3 v3;
     MtxFx43 m3;
 
-    s = b->mUnk_2e_a * (b->mUnk_2e_b + 1);
-    t = a->mUnk_40->mUnk_20->mUnk_00->mUnk_34;
-    func_020507b4_inline(a->mUnk_3c, 0, 3, b->mUnk_2e_c, s >> 5, 0);
+    s = ptcl->mUnk_2e_a * (ptcl->mUnk_2e_b + 1);
+    t = mgr->mUnk_40->mUnk_20->mUnk_00->mUnk_34;
+    func_020507b4_inline(mgr->mUnk_3c, 0, 3, ptcl->mUnk_2e_c, s >> 5, 0);
     reg_G3_POLYGON_ATTR;
     if ((s >> 5) == 0) {
         return;
     }
-    i = (b->mUnk_20 >> 4) * 2;
-    data_0208532c[a->mUnk_40->mUnk_20->mUnk_00->mUnk_00.mUnk_g](data_02080304[i], data_02080304[i + 1], &m1);
+    i = (ptcl->mUnk_20 >> 4) * 2;
+    data_0208532c[mgr->mUnk_40->mUnk_20->mUnk_00->mUnk_00.mUnk_g](data_02080304[i], data_02080304[i + 1], &m1);
     MTX_Identity43_(&m3);
-    if (a->mUnk_40->mUnk_20->mUnk_00->mUnk_4c.mUnk_0c == 0) {
-        VEC_Normalize(&b->mUnk_14, &v0);
+    if (mgr->mUnk_40->mUnk_20->mUnk_00->mUnk_4c.mUnk_0c == 0) {
+        VEC_Normalize(&ptcl->mUnk_14, &v0);
     } else {
-        VEC_Normalize(&b->mUnk_08, &v0);
+        VEC_Normalize(&ptcl->mUnk_08, &v0);
         v0.x = -v0.x;
         v0.y = -v0.y;
         v0.z = -v0.z;
@@ -229,52 +229,52 @@ void SPLDraw_DirectionalPolygon(Unk0204f4e0M *a, Unk0204f4e0P *b) {
     m3.mRows[2].y = v2.y;
     m3.mRows[2].z = v2.z;
     MTX_Concat43(&m1, &m3, &m1);
-    x = ((s64) b->mUnk_30 * t + 0x800) >> 12;
-    y = b->mUnk_30;
-    switch (a->mUnk_40->mUnk_20->mUnk_00->mUnk_4c.mUnk_0f) {
+    x = ((s64) ptcl->mUnk_30 * t + 0x800) >> 12;
+    y = ptcl->mUnk_30;
+    switch (mgr->mUnk_40->mUnk_20->mUnk_00->mUnk_4c.mUnk_0f) {
         case 0:
-            x = ((s64) x * b->mUnk_34 + 0x800) >> 12;
-            y = ((s64) y * b->mUnk_34 + 0x800) >> 12;
+            x = ((s64) x * ptcl->mUnk_34 + 0x800) >> 12;
+            y = ((s64) y * ptcl->mUnk_34 + 0x800) >> 12;
             break;
         case 1:
-            x = ((s64) x * b->mUnk_34 + 0x800) >> 12;
+            x = ((s64) x * ptcl->mUnk_34 + 0x800) >> 12;
             break;
         case 2:
-            y = ((s64) y * b->mUnk_34 + 0x800) >> 12;
+            y = ((s64) y * ptcl->mUnk_34 + 0x800) >> 12;
             break;
         case 3:
-            x = ((s64) x * b->mUnk_34 + 0x800) >> 12;
+            x = ((s64) x * ptcl->mUnk_34 + 0x800) >> 12;
             y = 0x7fff - x;
             break;
     }
     MTX_Scale43_(&m2, x, y, y);
     MTX_Concat43(&m2, &m1, &m0);
-    if (a->mUnk_40->mUnk_20->mUnk_00->mUnk_00.mUnk_b23 == 0) {
-        m0.mRows[3].x = b->mUnk_08.x + b->mUnk_38.x;
-        m0.mRows[3].y = b->mUnk_08.y + b->mUnk_38.y;
-        m0.mRows[3].z = b->mUnk_08.z + b->mUnk_38.z;
-        G3_LoadMtx43(a->mUnk_44);
+    if (mgr->mUnk_40->mUnk_20->mUnk_00->mUnk_00.mUnk_b23 == 0) {
+        m0.mRows[3].x = ptcl->mUnk_08.x + ptcl->mUnk_38.x;
+        m0.mRows[3].y = ptcl->mUnk_08.y + ptcl->mUnk_38.y;
+        m0.mRows[3].z = ptcl->mUnk_08.z + ptcl->mUnk_38.z;
+        G3_LoadMtx43(mgr->mUnk_44);
         G3_MultMtx43(&m0);
     } else {
-        m0.mRows[3].x = b->mUnk_08.x + b->mUnk_38.x - a->mUnk_40->mUnk_20->mUnk_00->mUnk_04.x;
-        m0.mRows[3].y = b->mUnk_08.y + b->mUnk_38.y - a->mUnk_40->mUnk_20->mUnk_00->mUnk_04.y;
-        m0.mRows[3].z = b->mUnk_08.z + b->mUnk_38.z - a->mUnk_40->mUnk_20->mUnk_00->mUnk_04.z;
+        m0.mRows[3].x = ptcl->mUnk_08.x + ptcl->mUnk_38.x - mgr->mUnk_40->mUnk_20->mUnk_00->mUnk_04.x;
+        m0.mRows[3].y = ptcl->mUnk_08.y + ptcl->mUnk_38.y - mgr->mUnk_40->mUnk_20->mUnk_00->mUnk_04.y;
+        m0.mRows[3].z = ptcl->mUnk_08.z + ptcl->mUnk_38.z - mgr->mUnk_40->mUnk_20->mUnk_00->mUnk_04.z;
         reg_G3_MTX_IDENTITY = 0;
-        func_020507b4_inline2(a->mUnk_40->mUnk_20->mUnk_00->mUnk_04.x, a->mUnk_40->mUnk_20->mUnk_00->mUnk_04.y,
-                              a->mUnk_40->mUnk_20->mUnk_00->mUnk_04.z);
-        G3_MultMtx43(a->mUnk_44);
+        func_020507b4_inline2(mgr->mUnk_40->mUnk_20->mUnk_00->mUnk_04.x, mgr->mUnk_40->mUnk_20->mUnk_00->mUnk_04.y,
+                              mgr->mUnk_40->mUnk_20->mUnk_00->mUnk_04.z);
+        G3_MultMtx43(mgr->mUnk_44);
         G3_MultMtx43(&m0);
     }
-    c = b->mUnk_36;
-    d = a->mUnk_40->mUnk_76;
+    c = ptcl->mUnk_36;
+    d = mgr->mUnk_40->mUnk_76;
     reg_G3_COLOR = (u16) (((c & 0x1f) * (d & 0x1f) >> 5) | (((c & 0x3e0) * (d & 0x3e0) >> 15) << 5) |
                           (((c & 0x7c00) * (d & 0x7c00) >> 25) << 10));
-    data_02085324[a->mUnk_40->mUnk_20->mUnk_00->mUnk_00.mUnk_b19](a->mUnk_40->mUnk_7c, a->mUnk_40->mUnk_7e,
-                                                                  a->mUnk_40->mUnk_20->mUnk_00->mUnk_54,
-                                                                  a->mUnk_40->mUnk_20->mUnk_00->mUnk_56);
+    data_02085324[mgr->mUnk_40->mUnk_20->mUnk_00->mUnk_00.mUnk_b19](mgr->mUnk_40->mUnk_7c, mgr->mUnk_40->mUnk_7e,
+                                                                    mgr->mUnk_40->mUnk_20->mUnk_00->mUnk_54,
+                                                                    mgr->mUnk_40->mUnk_20->mUnk_00->mUnk_56);
 }
 
-void SPLDraw_Child_DirectionalPolygon(Unk0204f4e0M *a, Unk0204f4e0P *b) {
+void SPLDraw_Child_DirectionalPolygon(Unk0204f4e0M *mgr, Unk0204f4e0P *ptcl) {
     s32 i;
     MtxFx43 m0;
     MtxFx43 m1;
@@ -291,20 +291,20 @@ void SPLDraw_Child_DirectionalPolygon(Unk0204f4e0M *a, Unk0204f4e0P *b) {
     Vec3 v3;
     MtxFx43 m3;
 
-    s = b->mUnk_2e_a * (b->mUnk_2e_b + 1);
-    t = a->mUnk_40->mUnk_20->mUnk_00->mUnk_34;
-    func_020507b4_inline(a->mUnk_3c, 0, 3, b->mUnk_2e_c, s >> 5, 0);
+    s = ptcl->mUnk_2e_a * (ptcl->mUnk_2e_b + 1);
+    t = mgr->mUnk_40->mUnk_20->mUnk_00->mUnk_34;
+    func_020507b4_inline(mgr->mUnk_3c, 0, 3, ptcl->mUnk_2e_c, s >> 5, 0);
     reg_G3_POLYGON_ATTR;
     if ((s >> 5) == 0) {
         return;
     }
-    i = (b->mUnk_20 >> 4) * 2;
-    data_0208532c[a->mUnk_40->mUnk_20->mUnk_14->mUnk_0c](data_02080304[i], data_02080304[i + 1], &m1);
+    i = (ptcl->mUnk_20 >> 4) * 2;
+    data_0208532c[mgr->mUnk_40->mUnk_20->mUnk_14->mUnk_0c](data_02080304[i], data_02080304[i + 1], &m1);
     MTX_Identity43_(&m3);
-    if (a->mUnk_40->mUnk_20->mUnk_14->mUnk_10_e == 0) {
-        VEC_Normalize(&b->mUnk_14, &v0);
+    if (mgr->mUnk_40->mUnk_20->mUnk_14->mUnk_10_e == 0) {
+        VEC_Normalize(&ptcl->mUnk_14, &v0);
     } else {
-        VEC_Normalize(&b->mUnk_08, &v0);
+        VEC_Normalize(&ptcl->mUnk_08, &v0);
         v0.x = -v0.x;
         v0.y = -v0.y;
         v0.z = -v0.z;
@@ -330,47 +330,47 @@ void SPLDraw_Child_DirectionalPolygon(Unk0204f4e0M *a, Unk0204f4e0P *b) {
     m3.mRows[2].y = v2.y;
     m3.mRows[2].z = v2.z;
     MTX_Concat43(&m1, &m3, &m1);
-    x = ((s64) b->mUnk_30 * t + 0x800) >> 12;
-    y = b->mUnk_30;
-    switch (a->mUnk_40->mUnk_20->mUnk_00->mUnk_4c.mUnk_0f) {
+    x = ((s64) ptcl->mUnk_30 * t + 0x800) >> 12;
+    y = ptcl->mUnk_30;
+    switch (mgr->mUnk_40->mUnk_20->mUnk_00->mUnk_4c.mUnk_0f) {
         case 0:
-            x = ((s64) x * b->mUnk_34 + 0x800) >> 12;
-            y = ((s64) y * b->mUnk_34 + 0x800) >> 12;
+            x = ((s64) x * ptcl->mUnk_34 + 0x800) >> 12;
+            y = ((s64) y * ptcl->mUnk_34 + 0x800) >> 12;
             break;
         case 1:
-            x = ((s64) x * b->mUnk_34 + 0x800) >> 12;
+            x = ((s64) x * ptcl->mUnk_34 + 0x800) >> 12;
             break;
         case 2:
-            y = ((s64) y * b->mUnk_34 + 0x800) >> 12;
+            y = ((s64) y * ptcl->mUnk_34 + 0x800) >> 12;
             break;
         case 3:
-            x = ((s64) x * b->mUnk_34 + 0x800) >> 12;
+            x = ((s64) x * ptcl->mUnk_34 + 0x800) >> 12;
             y = 0x7fff - x;
             break;
     }
     MTX_Scale43_(&m2, x, y, y);
     MTX_Concat43(&m1, &m2, &m0);
-    if (a->mUnk_40->mUnk_20->mUnk_00->mUnk_00.mUnk_b23 == 0) {
-        m0.mRows[3].x = b->mUnk_08.x + b->mUnk_38.x;
-        m0.mRows[3].y = b->mUnk_08.y + b->mUnk_38.y;
-        m0.mRows[3].z = b->mUnk_08.z + b->mUnk_38.z;
-        G3_LoadMtx43(a->mUnk_44);
+    if (mgr->mUnk_40->mUnk_20->mUnk_00->mUnk_00.mUnk_b23 == 0) {
+        m0.mRows[3].x = ptcl->mUnk_08.x + ptcl->mUnk_38.x;
+        m0.mRows[3].y = ptcl->mUnk_08.y + ptcl->mUnk_38.y;
+        m0.mRows[3].z = ptcl->mUnk_08.z + ptcl->mUnk_38.z;
+        G3_LoadMtx43(mgr->mUnk_44);
         G3_MultMtx43(&m0);
     } else {
-        m0.mRows[3].x = b->mUnk_08.x + b->mUnk_38.x - a->mUnk_40->mUnk_20->mUnk_00->mUnk_04.x;
-        m0.mRows[3].y = b->mUnk_08.y + b->mUnk_38.y - a->mUnk_40->mUnk_20->mUnk_00->mUnk_04.y;
-        m0.mRows[3].z = b->mUnk_08.z + b->mUnk_38.z - a->mUnk_40->mUnk_20->mUnk_00->mUnk_04.z;
+        m0.mRows[3].x = ptcl->mUnk_08.x + ptcl->mUnk_38.x - mgr->mUnk_40->mUnk_20->mUnk_00->mUnk_04.x;
+        m0.mRows[3].y = ptcl->mUnk_08.y + ptcl->mUnk_38.y - mgr->mUnk_40->mUnk_20->mUnk_00->mUnk_04.y;
+        m0.mRows[3].z = ptcl->mUnk_08.z + ptcl->mUnk_38.z - mgr->mUnk_40->mUnk_20->mUnk_00->mUnk_04.z;
         reg_G3_MTX_IDENTITY = 0;
-        func_020507b4_inline2(a->mUnk_40->mUnk_20->mUnk_00->mUnk_04.x, a->mUnk_40->mUnk_20->mUnk_00->mUnk_04.y,
-                              a->mUnk_40->mUnk_20->mUnk_00->mUnk_04.z);
-        G3_MultMtx43(a->mUnk_44);
+        func_020507b4_inline2(mgr->mUnk_40->mUnk_20->mUnk_00->mUnk_04.x, mgr->mUnk_40->mUnk_20->mUnk_00->mUnk_04.y,
+                              mgr->mUnk_40->mUnk_20->mUnk_00->mUnk_04.z);
+        G3_MultMtx43(mgr->mUnk_44);
         G3_MultMtx43(&m0);
     }
-    c = b->mUnk_36;
-    d = a->mUnk_40->mUnk_76;
+    c = ptcl->mUnk_36;
+    d = mgr->mUnk_40->mUnk_76;
     reg_G3_COLOR = (u16) (((c & 0x1f) * (d & 0x1f) >> 5) | (((c & 0x3e0) * (d & 0x3e0) >> 15) << 5) |
                           (((c & 0x7c00) * (d & 0x7c00) >> 25) << 10));
-    data_02085324[a->mUnk_40->mUnk_20->mUnk_14->mUnk_0d](a->mUnk_40->mUnk_80, a->mUnk_40->mUnk_82, 0, 0);
+    data_02085324[mgr->mUnk_40->mUnk_20->mUnk_14->mUnk_0d](mgr->mUnk_40->mUnk_80, mgr->mUnk_40->mUnk_82, 0, 0);
 }
 
 void SPLUtil_SetTexture(ParticleTexture *tex) {
@@ -387,76 +387,76 @@ void SPLUtil_SetTexture(ParticleTexture *tex) {
 
 void SPLUtil_SetTextureNop(void) {}
 
-void SPLEmitter_Init(ParticleEmitter *a, Unk0204f4e0F *b, Vec3 *c) {
+void SPLEmitter_Init(ParticleEmitter *emtr, Unk0204f4e0F *res, Vec3 *pos) {
     Unk0204f4e0R *r;
     u16 d;
     u32 e;
     struct ParticleEmitter *f;
     u16 g;
-    a->mUnk_20 = b;
-    a->mUnk_24 = 0;
-    a->mUnk_28 = c->x + a->mUnk_20->mUnk_00->mUnk_04.x;
-    a->mUnk_2c = c->y + a->mUnk_20->mUnk_00->mUnk_04.y;
-    a->mUnk_30 = c->z + a->mUnk_20->mUnk_00->mUnk_04.z;
-    a->mUnk_40 = 0;
-    a->mUnk_44 = 0;
-    a->mUnk_48 = 0;
-    a->mUnk_3c = 0;
-    a->mUnk_38 = a->mUnk_3c;
-    a->mUnk_34 = a->mUnk_38;
-    a->mUnk_4c = 0;
-    a->mUnk_4e = 0;
-    r = a->mUnk_20->mUnk_00;
+    emtr->mUnk_20 = res;
+    emtr->mUnk_24 = 0;
+    emtr->mUnk_28 = pos->x + emtr->mUnk_20->mUnk_00->mUnk_04.x;
+    emtr->mUnk_2c = pos->y + emtr->mUnk_20->mUnk_00->mUnk_04.y;
+    emtr->mUnk_30 = pos->z + emtr->mUnk_20->mUnk_00->mUnk_04.z;
+    emtr->mUnk_40 = 0;
+    emtr->mUnk_44 = 0;
+    emtr->mUnk_48 = 0;
+    emtr->mUnk_3c = 0;
+    emtr->mUnk_38 = emtr->mUnk_3c;
+    emtr->mUnk_34 = emtr->mUnk_38;
+    emtr->mUnk_4c = 0;
+    emtr->mUnk_4e = 0;
+    r = emtr->mUnk_20->mUnk_00;
     d = *((volatile u16 *) (&r->mUnk_20));
     g = r->mUnk_22;
-    a->mUnk_50 = d;
+    emtr->mUnk_50 = d;
     d = g;
-    a->mUnk_52 = d;
-    a->mUnk_54 = r->mUnk_24;
-    a->mUnk_56 = a->mUnk_20->mUnk_00->mUnk_3c;
-    a->mUnk_58 = a->mUnk_20->mUnk_00->mUnk_10;
-    a->mUnk_5c = a->mUnk_20->mUnk_00->mUnk_14;
-    a->mUnk_60 = a->mUnk_20->mUnk_00->mUnk_18;
-    a->mUnk_64 = a->mUnk_20->mUnk_00->mUnk_1c;
-    a->mUnk_68 = a->mUnk_20->mUnk_00->mUnk_28;
-    a->mUnk_6c = a->mUnk_20->mUnk_00->mUnk_2c;
-    a->mUnk_70 = a->mUnk_20->mUnk_00->mUnk_30;
-    a->mUnk_74 = a->mUnk_20->mUnk_00->mUnk_42;
-    a->mUnk_76 = 0x7fff;
-    a->mUnk_84 = a->mUnk_20->mUnk_00->mUnk_48;
-    a->mUnk_85 = a->mUnk_20->mUnk_00->mUnk_49;
-    a->mUnk_84_b = 0;
-    a->mUnk_84_c = 0;
-    a->mUnk_78 = 0x80000000;
-    a->mUnk_7c = 0x1000 << a->mUnk_20->mUnk_00->mUnk_4c.mUnk_0d;
-    a->mUnk_7e = 0x1000 << a->mUnk_20->mUnk_00->mUnk_4c.mUnk_0e;
-    if (a->mUnk_20->mUnk_00->mUnk_50_a != 0) {
-        a->mUnk_7c *= -1;
+    emtr->mUnk_52 = d;
+    emtr->mUnk_54 = r->mUnk_24;
+    emtr->mUnk_56 = emtr->mUnk_20->mUnk_00->mUnk_3c;
+    emtr->mUnk_58 = emtr->mUnk_20->mUnk_00->mUnk_10;
+    emtr->mUnk_5c = emtr->mUnk_20->mUnk_00->mUnk_14;
+    emtr->mUnk_60 = emtr->mUnk_20->mUnk_00->mUnk_18;
+    emtr->mUnk_64 = emtr->mUnk_20->mUnk_00->mUnk_1c;
+    emtr->mUnk_68 = emtr->mUnk_20->mUnk_00->mUnk_28;
+    emtr->mUnk_6c = emtr->mUnk_20->mUnk_00->mUnk_2c;
+    emtr->mUnk_70 = emtr->mUnk_20->mUnk_00->mUnk_30;
+    emtr->mUnk_74 = emtr->mUnk_20->mUnk_00->mUnk_42;
+    emtr->mUnk_76 = 0x7fff;
+    emtr->mUnk_84 = emtr->mUnk_20->mUnk_00->mUnk_48;
+    emtr->mUnk_85 = emtr->mUnk_20->mUnk_00->mUnk_49;
+    emtr->mUnk_84_b = 0;
+    emtr->mUnk_84_c = 0;
+    emtr->mUnk_78 = 0x80000000;
+    emtr->mUnk_7c = 0x1000 << emtr->mUnk_20->mUnk_00->mUnk_4c.mUnk_0d;
+    emtr->mUnk_7e = 0x1000 << emtr->mUnk_20->mUnk_00->mUnk_4c.mUnk_0e;
+    if (emtr->mUnk_20->mUnk_00->mUnk_50_a != 0) {
+        emtr->mUnk_7c *= -1;
     }
-    if (a->mUnk_20->mUnk_00->mUnk_50_b != 0) {
-        a->mUnk_7e *= -1;
+    if (emtr->mUnk_20->mUnk_00->mUnk_50_b != 0) {
+        emtr->mUnk_7e *= -1;
     }
-    e = a->mUnk_20->mUnk_00->mUnk_00.mUnk_b16;
+    e = emtr->mUnk_20->mUnk_00->mUnk_00.mUnk_b16;
     if (e != 0) {
-        a->mUnk_80 = 0x1000 << a->mUnk_20->mUnk_14->mUnk_10_a;
-        a->mUnk_82 = 0x1000 << a->mUnk_20->mUnk_14->mUnk_10_b;
-        if (a->mUnk_20->mUnk_14->mUnk_10_c != 0) {
-            a->mUnk_80 *= -1;
+        emtr->mUnk_80 = 0x1000 << emtr->mUnk_20->mUnk_14->mUnk_10_a;
+        emtr->mUnk_82 = 0x1000 << emtr->mUnk_20->mUnk_14->mUnk_10_b;
+        if (emtr->mUnk_20->mUnk_14->mUnk_10_c != 0) {
+            emtr->mUnk_80 *= -1;
         }
-        if (a->mUnk_20->mUnk_14->mUnk_10_d != 0) {
-            a->mUnk_82 *= -1;
+        if (emtr->mUnk_20->mUnk_14->mUnk_10_d != 0) {
+            emtr->mUnk_82 *= -1;
         }
     }
-    a->mUnk_04 = 0;
-    f = *((struct ParticleEmitter *volatile *) (&a->mUnk_04));
-    a->mUnk_00 = f;
-    a->mUnk_14 = 0;
-    a->mUnk_08 = a->mUnk_14;
-    a->mUnk_18 = 0;
-    a->mUnk_0c = a->mUnk_18;
-    a->mUnk_94 = 0;
-    a->mUnk_98 = 0;
-    a->mUnk_9c = 0;
-    a->mUnk_a0 = a->mUnk_20->mUnk_00->mUnk_5c;
-    a->mUnk_a2 = 0;
+    emtr->mUnk_04 = 0;
+    f = *((struct ParticleEmitter *volatile *) (&emtr->mUnk_04));
+    emtr->mUnk_00 = f;
+    emtr->mUnk_14 = 0;
+    emtr->mUnk_08 = emtr->mUnk_14;
+    emtr->mUnk_18 = 0;
+    emtr->mUnk_0c = emtr->mUnk_18;
+    emtr->mUnk_94 = 0;
+    emtr->mUnk_98 = 0;
+    emtr->mUnk_9c = 0;
+    emtr->mUnk_a0 = emtr->mUnk_20->mUnk_00->mUnk_5c;
+    emtr->mUnk_a2 = 0;
 }

@@ -106,35 +106,35 @@ typedef struct MBiSegmentHeaderInfo {
     /* 0c */ u32 mLen;
 } MBiSegmentHeaderInfo;
 
-void MBi_CommParentCallback(s32 a, Unk02075688M *b);
+void MBi_CommParentCallback(s32 eventCode, Unk02075688M *eventData);
 s32 MBi_CommChangeParentStateCallbackOnly(s32 a, s32 b, s32 c);
-void MBi_CommChangeParentState(s32 a, s32 b, s32 c);
-s32 MB_CommResponseRequest(s32 a, s32 b);
+void MBi_CommChangeParentState(s32 child, s32 value, s32 data);
+s32 MB_CommResponseRequest(s32 child, s32 pairIndex);
 s32 MB_CommIsBootable(s32 a);
-u8 *MB_CommGetChildUser(s32 a);
+u8 *MB_CommGetChildUser(s32 child);
 void MB_CommSetParentStateCallback(void (*a)(s32, s32, s32));
 s32 IsAbleToLoad(s32 rangeIndex, u32 address, u32 size);
-s32 MBi_IsAbleToRecv(s32 a, u32 b, u32 c);
+s32 MBi_IsAbleToRecv(s32 rangeIndex, u32 address, u32 size);
 s32 MBi_get_blockinfo(Unk02074b6cO *a, Unk02074b6cA *b, u32 c, Unk02074b6cE *d);
 s32 MBi_MakeBlockInfoTable(Unk02074b6cA *a, Unk02074b6cE *b);
-void MBi_SetSegmentInfo(Unk02076170B *a, u32 *b, Unk02076170S *c, u32 *d);
+void MBi_SetSegmentInfo(Unk02076170B *source, u32 *kindWord, Unk02076170S *range, u32 *nextAddress);
 void MBi_MakeDownloadFileInfo(Unk02074b6cE *record, Unk02076170B *source);
-s32 MB_RegisterFile(u8 *a, Unk02076170B *b);
+s32 MB_RegisterFile(u8 *rangeTable, Unk02076170B *source);
 void MBi_ReadSegmentHeader(MBiSegmentHeaderInfo *segmentHeader, u32 offsetStart, u32 offsetEnd, s32 fillFlag);
 s32 MB_ReadSegment(FSFile *a, Unk02076170B *b, u32 c);
 u32 MB_GetSegmentLength(FSFile *file);
 u16 MBi_calc_cksum(const u16 *data, s32 byteCount);
 s32 MBi_BlockHeaderEnd(s32 a, u16 b, void *c);
-Unk02097edcE *MB_GetGameInfoRecvList(s32 a);
+Unk02097edcE *MB_GetGameInfoRecvList(s32 entryIndex);
 void MB_DeleteRecvGameInfoWithoutBssdesc(s32 entryIndex);
 void MB_DeleteRecvGameInfo(s32 a);
 void MBi_UnlockScanTarget(void);
 void MBi_LockScanTarget(s32 a);
 void MBi_RecvVolatBeacon(s32 entryIndex);
-void MBi_RecvFixedBeacon(s32 a);
+void MBi_RecvFixedBeacon(s32 entryIndex);
 void MBi_InvalidateGameInfoBssID(u8 *a);
-void MBi_CheckSeqNoVolat(s32 a);
-void MBi_CheckSeqNoFixed(s32 a);
+void MBi_CheckSeqNoVolat(s32 entryIndex);
+void MBi_CheckSeqNoFixed(s32 entryIndex);
 
 #ifdef __cplusplus
 }

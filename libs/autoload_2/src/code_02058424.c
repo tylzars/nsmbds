@@ -41,35 +41,35 @@ void *data_02085578[32] = {NNSi_G3dFuncSbc_NOP,      NNSi_G3dFuncSbc_RET,    NNS
                            NNSi_G3dFuncSbc_NODEMIX,  NNSi_G3dFuncSbc_CALLDL, NNSi_G3dFuncSbc_POSSCALE,
                            NNSi_G3dFuncSbc_ENVMAP,   NNSi_G3dFuncSbc_PRJMAP};
 
-void NNS_G3dMdlSetMdlDiffAll(NNSG3dResMdl *a, u32 b) {
+void NNS_G3dMdlSetMdlDiffAll(NNSG3dResMdl *mdl, u32 color) {
     u32 i;
 
-    for (i = 0; i < a->mInfo.mNumMat; i++) {
-        NNS_G3dMdlSetMdlDiff(a, i, b);
+    for (i = 0; i < mdl->mInfo.mNumMat; i++) {
+        NNS_G3dMdlSetMdlDiff(mdl, i, color);
     }
 }
 
-void NNS_G3dMdlSetMdlAmbAll(NNSG3dResMdl *a, u32 b) {
+void NNS_G3dMdlSetMdlAmbAll(NNSG3dResMdl *mdl, u32 color) {
     u32 i;
 
-    for (i = 0; i < a->mInfo.mNumMat; i++) {
-        NNS_G3dMdlSetMdlAmb(a, i, b);
+    for (i = 0; i < mdl->mInfo.mNumMat; i++) {
+        NNS_G3dMdlSetMdlAmb(mdl, i, color);
     }
 }
 
-void NNS_G3dMdlSetMdlLightEnableFlagAll(NNSG3dResMdl *a, u32 b) {
+void NNS_G3dMdlSetMdlLightEnableFlagAll(NNSG3dResMdl *mdl, u32 light) {
     u32 i;
 
-    for (i = 0; i < a->mInfo.mNumMat; i++) {
-        NNS_G3dMdlSetMdlLightEnableFlag(a, i, b);
+    for (i = 0; i < mdl->mInfo.mNumMat; i++) {
+        NNS_G3dMdlSetMdlLightEnableFlag(mdl, i, light);
     }
 }
 
-void NNS_G3dMdlSetMdlPolygonModeAll(NNSG3dResMdl *a, u32 b) {
+void NNS_G3dMdlSetMdlPolygonModeAll(NNSG3dResMdl *mdl, u32 polyMode) {
     u32 i;
 
-    for (i = 0; i < a->mInfo.mNumMat; i++) {
-        NNS_G3dMdlSetMdlPolygonMode(a, i, b);
+    for (i = 0; i < mdl->mInfo.mNumMat; i++) {
+        NNS_G3dMdlSetMdlPolygonMode(mdl, i, polyMode);
     }
 }
 
@@ -79,19 +79,19 @@ extern void *(*data_02085340)(u32 a, u32 b, u32 c);
 extern void (*data_02085344)(void *a);
 extern void (*data_0208533c)(void *a);
 
-void NNS_G3dMdlSetMdlPolygonIDAll(NNSG3dResMdl *a, u32 b) {
+void NNS_G3dMdlSetMdlPolygonIDAll(NNSG3dResMdl *mdl, u32 polygonId) {
     u32 i;
 
-    for (i = 0; i < a->mInfo.mNumMat; i++) {
-        NNS_G3dMdlSetMdlPolygonID(a, i, b);
+    for (i = 0; i < mdl->mInfo.mNumMat; i++) {
+        NNS_G3dMdlSetMdlPolygonID(mdl, i, polygonId);
     }
 }
 
-void NNS_G3dMdlSetMdlAlphaAll(NNSG3dResMdl *a, u32 b) {
+void NNS_G3dMdlSetMdlAlphaAll(NNSG3dResMdl *mdl, u32 alpha) {
     u32 i;
 
-    for (i = 0; i < a->mInfo.mNumMat; i++) {
-        NNS_G3dMdlSetMdlAlpha(a, i, b);
+    for (i = 0; i < mdl->mInfo.mNumMat; i++) {
+        NNS_G3dMdlSetMdlAlpha(mdl, i, alpha);
     }
 }
 
@@ -204,8 +204,8 @@ BOOL NNS_G3dResDefaultSetup(u32 *file) {
     }
 }
 
-void NNS_G3dGeUseFastDma(s32 a) {
-    data_02092bb8 = a;
+void NNS_G3dGeUseFastDma(s32 enabled) {
+    data_02092bb8 = enabled;
 }
 
 void NNS_G3dDraw1Mat1Shp(NNSG3dResMdl *resMdl, s32 matId, s32 shpId, s32 sendMat) {
@@ -611,29 +611,29 @@ void NNSi_G3dFuncSbc_NODEMIX(Unk02058bb4A *state) {
     state->mUnk_00 = state->mUnk_00 + (state->mUnk_00[2] + 1) * 3;
 }
 
-void NNSi_G3dFuncSbc_CALLDL(Unk02058424 *a) {
-    u32 st = a->mUnk_34 ? a->mUnk_96 : 0;
+void NNSi_G3dFuncSbc_CALLDL(Unk02058424 *state) {
+    u32 st = state->mUnk_34 ? state->mUnk_96 : 0;
     u32 f;
     u8 *p;
 
     if (st == 1) {
-        a->mUnk_08 &= ~0x40;
-        a->mUnk_34(a);
-        st = a->mUnk_34 ? a->mUnk_96 : 0;
-        f = a->mUnk_08 & 0x40;
+        state->mUnk_08 &= ~0x40;
+        state->mUnk_34(state);
+        st = state->mUnk_34 ? state->mUnk_96 : 0;
+        f = state->mUnk_08 & 0x40;
     } else {
         f = 0;
     }
-    if (!(a->mUnk_08 & 0x100) && f == 0) {
-        p = a->mUnk_00;
+    if (!(state->mUnk_08 & 0x100) && f == 0) {
+        p = state->mUnk_00;
         NNS_G3dGeSendDL((u32 *) (p + (p[1] | p[2] << 8 | p[3] << 16 | p[4] << 24)),
                         p[5] | p[6] << 8 | p[7] << 16 | p[8] << 24);
     }
     if (st == 3) {
-        a->mUnk_08 &= ~0x40;
-        a->mUnk_34(a);
+        state->mUnk_08 &= ~0x40;
+        state->mUnk_34(state);
     }
-    a->mUnk_00 += 9;
+    state->mUnk_00 += 9;
 }
 
 void NNSi_G3dFuncSbc_ENVMAP(Unk02058424 *state) {

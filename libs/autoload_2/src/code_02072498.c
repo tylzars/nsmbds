@@ -149,35 +149,37 @@ s32 ReplyToBlockNodeRequestAlways(Unk02072498 *a, s32 b, u8 *c, s32 d) {
     return r;
 }
 
-s32 WBTi_CheckRequest(Unk02072498 *a, u8 *b, s32 c) {
+s32 WBTi_CheckRequest(Unk02072498 *transfer, u8 *buffer, s32 bufferSize) {
     s32 i;
     Unk02072498B *q;
     s32 t;
     s32 r;
     u16 d;
     r = 0;
-    switch (a->mUnk_00.mUnk_00) {
+    switch (transfer->mUnk_00.mUnk_00) {
         case 2:
-            return WriteBlockCountRequestPacket(b, a->mUnk_00.mUnk_08, a->mUnk_00.mUnk_0c, WBT_GetOwnPacketLength(),
-                                                WBT_GetPeerPacketLength());
+            return WriteBlockCountRequestPacket(buffer, transfer->mUnk_00.mUnk_08, transfer->mUnk_00.mUnk_0c,
+                                                WBT_GetOwnPacketLength(), WBT_GetPeerPacketLength());
 
         case 4:
 
         case 6:
             for (i = r; i < 16; i++) {
-                q = &a->mUnk_1d4[i].mUnk_24;
-                if (a->mUnk_00.mUnk_08 & (u16) (1 << i)) {
+                q = &transfer->mUnk_1d4[i].mUnk_24;
+                if (transfer->mUnk_00.mUnk_08 & (u16) (1 << i)) {
                     t = WBTi_FindBitmapIndex(q);
-                    d = a->mUnk_00.mUnk_08;
+                    d = transfer->mUnk_00.mUnk_08;
                     if (t == -1) {
-                        r = WriteNoMissingChunkPacket(b, (u16) (1 << i), a->mUnk_00.mUnk_0c,
-                                                      a->mUnk_00.mUnk_14.a.mUnk_14);
+                        r = WriteNoMissingChunkPacket(buffer, (u16) (1 << i), transfer->mUnk_00.mUnk_0c,
+                                                      transfer->mUnk_00.mUnk_14.a.mUnk_14);
                     } else {
-                        d = a->mUnk_00.mUnk_08;
-                        if (a->mUnk_00.mUnk_00 == 4) {
-                            r = WriteBlockDataRequestPacket(b, d, a->mUnk_00.mUnk_0c, a->mUnk_00.mUnk_14.a.mUnk_14, t);
+                        d = transfer->mUnk_00.mUnk_08;
+                        if (transfer->mUnk_00.mUnk_00 == 4) {
+                            r = WriteBlockDataRequestPacket(buffer, d, transfer->mUnk_00.mUnk_0c,
+                                                            transfer->mUnk_00.mUnk_14.a.mUnk_14, t);
                         } else {
-                            r = WriteBlockNodeRequestPacket(b, d, a->mUnk_00.mUnk_0c, a->mUnk_00.mUnk_14.a.mUnk_14, t);
+                            r = WriteBlockNodeRequestPacket(buffer, d, transfer->mUnk_00.mUnk_0c,
+                                                            transfer->mUnk_00.mUnk_14.a.mUnk_14, t);
                         }
                     }
                     if (r != 0) {
@@ -189,8 +191,8 @@ s32 WBTi_CheckRequest(Unk02072498 *a, u8 *b, s32 c) {
             break;
 
         case 10:
-            return WriteBytesPacket(b, a->mUnk_00.mUnk_08, a->mUnk_00.mUnk_0c, a->mUnk_00.mUnk_14.c.mUnk_14,
-                                 a->mUnk_00.mUnk_14.c.mUnk_1d);
+            return WriteBytesPacket(buffer, transfer->mUnk_00.mUnk_08, transfer->mUnk_00.mUnk_0c,
+                                    transfer->mUnk_00.mUnk_14.c.mUnk_14, transfer->mUnk_00.mUnk_14.c.mUnk_1d);
     }
 
     return r;

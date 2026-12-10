@@ -41,14 +41,14 @@ typedef struct WMscanParam {
     /* 04 */ u16 mChannel;
 } WMscanParam;
 
-void MBi_InitTaskThread(Unk02098080 *a, u32 b);
+void MBi_InitTaskThread(Unk02098080 *workerQueue, u32 totalSize);
 s32 MBi_IsTaskAvailable(void);
 void MBi_InitTaskInfo(void *a);
 u32 MBi_IsTaskBusy(Unk0207a414 *a);
 void MBi_SetTask(Unk0207a414 *a, void *b, void (*c)(void), u32 d);
 void MBi_EndTaskThread(void (*a)(void));
 void MBi_InitCache(void *a);
-void MBi_AttachCacheBuffer(MBiCacheList *a, u32 b, u32 c, u8 *d, u32 e);
+void MBi_AttachCacheBuffer(MBiCacheList *table, u32 offset, u32 size, u8 *data, u32 value);
 u32 MBi_ReadFromCache(MBiCacheList *table, s32 offset, void *destination, u32 byteCount);
 u32 changeScanChannel(WMscanParam *scanParams);
 u32 MBi_IsSendEnabled(void);

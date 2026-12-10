@@ -192,19 +192,19 @@ NNSFndHeapHandle NNS_FndCreateExpHeapEx(void *startAddress, u32 size, u16 optFla
     return InitExpHeap((void *) e, (void *) d, optFlag);
 }
 
-void NNS_FndDestroyExpHeap(NNSFndHeapHandle a) {
-    NNSi_FndFinalizeHeap(a);
+void NNS_FndDestroyExpHeap(NNSFndHeapHandle heap) {
+    NNSi_FndFinalizeHeap(heap);
 }
 
-void *NNS_FndAllocFromExpHeapEx(NNSFndHeapHandle a, u32 b, s32 c) {
-    if (b == 0) {
-        b = 1;
+void *NNS_FndAllocFromExpHeapEx(NNSFndHeapHandle heap, u32 size, s32 alignment) {
+    if (size == 0) {
+        size = 1;
     }
-    b = (b + 3) & ~3;
-    if (c >= 0) {
-        return AllocFromHead(a, b, c);
+    size = (size + 3) & ~3;
+    if (alignment >= 0) {
+        return AllocFromHead(heap, size, alignment);
     }
-    return AllocFromTail(a, b, -c);
+    return AllocFromTail(heap, size, -alignment);
 }
 
 u32 NNS_FndResizeForMBlockExpHeap(NNSFndHeapHandle heap, void *memBlock, u32 size) {

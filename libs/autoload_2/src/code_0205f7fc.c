@@ -120,12 +120,12 @@ s32 NNS_SndArcPlayerStartSeq(void *handle, s32 seqNo) {
     return StartSeq(handle, l->mUnk_09, l->mUnk_04, l->mUnk_08, l, seqNo);
 }
 
-s32 NNS_SndArcPlayerStartSeqArc(void *a, u32 b, s32 c) {
+s32 NNS_SndArcPlayerStartSeqArc(void *handle, u32 seqArcNo, s32 index) {
     u32 *k;
     void *r;
     Unk0205f7fcL *l;
 
-    k = NNS_SndArcGetSeqArcInfo(b);
+    k = NNS_SndArcGetSeqArcInfo(seqArcNo);
     if (k == 0) {
         return 0;
     }
@@ -133,11 +133,11 @@ s32 NNS_SndArcPlayerStartSeqArc(void *a, u32 b, s32 c) {
     if (r == 0) {
         return 0;
     }
-    l = (void *)NNSi_SndSeqArcGetSeqInfo(r, c);
+    l = (void *) NNSi_SndSeqArcGetSeqInfo(r, index);
     if (l == 0) {
         return 0;
     }
-    return StartSeqArc(a, l->mUnk_09, l->mUnk_04, l->mUnk_08, l, r, b, c);
+    return StartSeqArc(handle, l->mUnk_09, l->mUnk_04, l->mUnk_08, l, r, seqArcNo, index);
 }
 
 s32 StartSeq(void *handle, s32 playerNo, u32 bankNo, s32 playerPrio, Unk0205f7fcL *info, s32 seqNo) {
@@ -190,8 +190,8 @@ s32 NNS_SndArcLoadGroup(s32 groupNo, void *heap) {
     return NNSi_SndArcLoadGroup(groupNo, heap) == 0;
 }
 
-s32 NNS_SndArcLoadSeq(u32 a, void *b) {
-    return NNSi_SndArcLoadSeq(a, 255, b, 1, 0) == 0;
+s32 NNS_SndArcLoadSeq(u32 seqNo, void *heap) {
+    return NNSi_SndArcLoadSeq(seqNo, 255, heap, 1, 0) == 0;
 }
 
 s32 NNSi_SndArcLoadGroup(u32 groupNo, void *heap) {

@@ -91,11 +91,11 @@ void MBi_calc_sendblock(u32 a) {
     e->mUnk_1d48 = t;
 }
 
-u32 MBi_calc_nextsendblock(u32 a, u32 b) {
-    if (b <= a) {
-        b = a;
+u32 MBi_calc_nextsendblock(u32 first, u32 second) {
+    if (second <= first) {
+        second = first;
     }
-    return b;
+    return second;
 }
 
 u32 IsChildAidValid(u32 a) {
@@ -105,11 +105,11 @@ u32 IsChildAidValid(u32 a) {
     return 0;
 }
 
-s32 MBi_CommCallParentError(u32 a, u16 b) {
+s32 MBi_CommCallParentError(u32 aid, u16 errcode) {
     u16 t;
 
-    t = b;
-    return MBi_CommChangeParentStateCallbackOnly(a, 13, (s32) (&t));
+    t = errcode;
+    return MBi_CommChangeParentStateCallbackOnly(aid, 13, (s32) (&t));
 }
 
 u32 GetRequestId(void) {
@@ -191,19 +191,19 @@ Unk02072fc4N *FindBlockById(u32 a) {
     return 0;
 }
 
-void WBT_SetOwnAid(u32 a) {
-    data_02085744 = a;
+void WBT_SetOwnAid(u32 index) {
+    data_02085744 = index;
 }
 
 u32 WBT_GetOwnAid(void) {
     return data_02085744;
 }
 
-s32 WBT_AidbitmapToAid(s32 a) {
+s32 WBT_AidbitmapToAid(s32 mask) {
     s32 i;
 
     for (i = 0; i < 16; i++) {
-        if ((a >> i) & 1) {
+        if ((mask >> i) & 1) {
             return i;
         }
     }
@@ -248,40 +248,40 @@ s32 WBT_NumOfRegisteredBlock(void) {
     return i;
 }
 
-s32 WBT_RegisterBlock(Unk02072fc4N *a, u32 b, void *c, void *d, u32 e, u16 f) {
+s32 WBT_RegisterBlock(Unk02072fc4N *node, u32 blockId, void *userId, void *data, u32 size, u16 permissionBmp) {
     u32 s;
     Unk02072fc4N *t;
 
     s = OS_DisableInterrupts();
     if (GetBlockListHead() == 0) {
-        SetBlockListHead(a);
+        SetBlockListHead(node);
     } else {
         t = GetBlockListHead();
         while (t->mUnk_28 != 0) {
             t = t->mUnk_28;
         }
-        t->mUnk_28 = a;
+        t->mUnk_28 = node;
     }
-    if (d == 0) {
-        a->mUnk_32 = 1;
+    if (data == 0) {
+        node->mUnk_32 = 1;
     } else {
-        a->mUnk_2c = d;
-        a->mUnk_32 = 0;
+        node->mUnk_2c = data;
+        node->mUnk_32 = 0;
     }
-    a->mUnk_28 = 0;
-    a->mUnk_00 = b;
-    a->mUnk_04 = e;
-    a->mUnk_30 = f;
-    if (c != 0) {
-        MI_CpuCopy8(c, a->mUnk_08, 32);
+    node->mUnk_28 = 0;
+    node->mUnk_00 = blockId;
+    node->mUnk_04 = size;
+    node->mUnk_30 = permissionBmp;
+    if (userId != 0) {
+        MI_CpuCopy8(userId, node->mUnk_08, 32);
     } else {
-        MI_CpuFill8(a->mUnk_08, 0, 32);
+        MI_CpuFill8(node->mUnk_08, 0, 32);
     }
     OS_RestoreInterrupts(s);
     return 1;
 }
 
-Unk02072fc4N *WBT_UnregisterBlock(u32 a) {
+Unk02072fc4N *WBT_UnregisterBlock(u32 blockId) {
     Unk02072fc4N *p;
     Unk02072fc4N *n;
     u32 s;
@@ -292,14 +292,14 @@ Unk02072fc4N *WBT_UnregisterBlock(u32 a) {
         OS_RestoreInterrupts(s);
         return 0;
     }
-    if (n->mUnk_00 == a) {
+    if (n->mUnk_00 == blockId) {
         SetBlockListHead(n->mUnk_28);
         OS_RestoreInterrupts(s);
         return n;
     }
     p = n->mUnk_28;
     while (p != 0) {
-        if (p->mUnk_00 == a) {
+        if (p->mUnk_00 == blockId) {
             n->mUnk_28 = p->mUnk_28;
             OS_RestoreInterrupts(s);
             return p;
@@ -624,12 +624,12 @@ void WBT_End(void) {
     OS_RestoreInterrupts(s);
 }
 
-u32 WBT_MpParentSendHook(u8 *a, s32 b) {
+u32 WBT_MpParentSendHook(u8 *buffer, s32 bufferSize) {
     u16 r;
 
     r = 0;
-    if (b > 0 && a != 0) {
-        r = BuildParentPacketUnchecked(a, b);
+    if (bufferSize > 0 && buffer != 0) {
+        r = BuildParentPacketUnchecked(buffer, bufferSize);
     }
     return r;
 }
@@ -880,20 +880,20 @@ s32 PickSendChunkIndex(u32 a, s32 b) {
     return -1;
 }
 
-u8 *WBTi_GetPacketBuffer(u32 a, s32 b) {
+u8 *WBTi_GetPacketBuffer(u32 blockIdOrPosition, s32 chunkIndex) {
     Unk02072fc4N *n;
     u32 i;
     u8 *q;
 
     n = GetBlockListHead();
-    if (a < 1000) {
+    if (blockIdOrPosition < 1000) {
         i = 0;
         while (TRUE) {
             if (n == 0) {
                 break;
             }
-            if (i == a) {
-                return (u8 *) n + b * WBT_GetOwnPacketLength();
+            if (i == blockIdOrPosition) {
+                return (u8 *) n + chunkIndex * WBT_GetOwnPacketLength();
             }
             i++;
             n = n->mUnk_28;
@@ -901,31 +901,31 @@ u8 *WBTi_GetPacketBuffer(u32 a, s32 b) {
         return 0;
     }
     while (n != 0) {
-        if (n->mUnk_00 == a) {
+        if (n->mUnk_00 == blockIdOrPosition) {
             q = n->mUnk_2c;
-            return q + b * WBT_GetOwnPacketLength();
+            return q + chunkIndex * WBT_GetOwnPacketLength();
         }
         n = n->mUnk_28;
     }
     return 0;
 }
 
-void WBTi_InitBitmap(Unk02072498B *a, s32 b, u32 *c, u8 *d) {
+void WBTi_InitBitmap(Unk02072498B *bitmap, s32 size, u32 *chunkBitmap, u8 *buffer) {
     s32 s;
     s32 t;
     s32 q;
 
     s = WBT_GetPeerPacketLength();
-    a->mUnk_00 = b;
-    a->mUnk_08 = 0;
-    a->mUnk_0c = 0;
-    a->mUnk_10 = 0;
-    t = (b % s != 0) ? 1 : 0;
-    q = b / s;
-    a->mUnk_04 = q + t;
-    a->mUnk_14 = c;
-    a->mUnk_18 = d;
-    MI_CpuFill8(c, 0, WBT_CalcPacketbitmapSize(b));
+    bitmap->mUnk_00 = size;
+    bitmap->mUnk_08 = 0;
+    bitmap->mUnk_0c = 0;
+    bitmap->mUnk_10 = 0;
+    t = (size % s != 0) ? 1 : 0;
+    q = size / s;
+    bitmap->mUnk_04 = q + t;
+    bitmap->mUnk_14 = chunkBitmap;
+    bitmap->mUnk_18 = buffer;
+    MI_CpuFill8(chunkBitmap, 0, WBT_CalcPacketbitmapSize(size));
 }
 
 s32 IsChunkReceived(Unk02072498B *a, s32 b) {
@@ -946,7 +946,7 @@ void MarkChunkReceived(Unk02072498B *a, s32 b) {
     a->mUnk_14[b >> 5] |= 1 << (b & 31);
 }
 
-s32 WBTi_FindBitmapIndex(Unk02072498B *a) {
+s32 WBTi_FindBitmapIndex(Unk02072498B *bitmap) {
     s32 i;
     s32 j;
     s32 k;
@@ -954,12 +954,12 @@ s32 WBTi_FindBitmapIndex(Unk02072498B *a) {
     s32 n;
     u32 *base;
 
-    i = a->mUnk_0c + 1;
-    n = a->mUnk_04;
+    i = bitmap->mUnk_0c + 1;
+    n = bitmap->mUnk_04;
     if (i >= n) {
         i = 0;
     }
-    base = a->mUnk_14;
+    base = bitmap->mUnk_14;
     p = base + (i >> 5);
     j = i;
     k = i & 31;
@@ -981,7 +981,7 @@ s32 WBTi_FindBitmapIndex(Unk02072498B *a) {
                 break;
             }
         } else {
-            a->mUnk_08 = i;
+            bitmap->mUnk_08 = i;
             return i;
         }
     }
@@ -1059,47 +1059,47 @@ void WBTi_NotifySystemCallback(Unk02072498 *a, s32 b, s32 c, u16 d) {
     }
 }
 
-void WBTi_NotifyCompletionCallback(Unk02072498 *a, s32 b, s32 c) {
+void WBTi_NotifyCompletionCallback(Unk02072498 *transfer, s32 event, s32 entryIndex) {
     Unk02072498S *s;
     u16 m;
 
-    s = &a->mUnk_1d4[c];
-    m = 1 << c;
-    a->mUnk_00.mUnk_0a = m;
-    if (a->mUnk_00.mUnk_0c != s->mUnk_02) {
+    s = &transfer->mUnk_1d4[entryIndex];
+    m = 1 << entryIndex;
+    transfer->mUnk_00.mUnk_0a = m;
+    if (transfer->mUnk_00.mUnk_0c != s->mUnk_02) {
         return;
     }
-    a->mUnk_00.mUnk_0d = s->mUnk_02;
-    if (a->mUnk_00.mUnk_08 & m) {
-        a->mUnk_00.mUnk_08 &= ~m;
-        switch (b) {
-        case 0:
-        case 1:
-        case 2:
-            break;
-        case 3:
-            a->mUnk_00.mUnk_14.b.mUnk_14 = s->mUnk_0a;
-            a->mUnk_00.mUnk_14.b.mUnk_16 = s->mUnk_06;
-            a->mUnk_00.mUnk_14.b.mUnk_18 = s->mUnk_04;
-            break;
-            break;
-        case 4:
-        case 5:
-        case 6:
-        case 7:
-        case 8:
-        case 9:
-        case 10:
-        case 11:
-            break;
+    transfer->mUnk_00.mUnk_0d = s->mUnk_02;
+    if (transfer->mUnk_00.mUnk_08 & m) {
+        transfer->mUnk_00.mUnk_08 &= ~m;
+        switch (event) {
+            case 0:
+            case 1:
+            case 2:
+                break;
+            case 3:
+                transfer->mUnk_00.mUnk_14.b.mUnk_14 = s->mUnk_0a;
+                transfer->mUnk_00.mUnk_14.b.mUnk_16 = s->mUnk_06;
+                transfer->mUnk_00.mUnk_14.b.mUnk_18 = s->mUnk_04;
+                break;
+                break;
+            case 4:
+            case 5:
+            case 6:
+            case 7:
+            case 8:
+            case 9:
+            case 10:
+            case 11:
+                break;
         }
-        a->mUnk_00.mUnk_04 = b;
-        a->mUnk_00.mUnk_0e = 0;
-        if (a->mUnk_00.mUnk_10.mUnk_cb != 0) {
-            a->mUnk_00.mUnk_10.mUnk_cb(&a->mUnk_00);
+        transfer->mUnk_00.mUnk_04 = event;
+        transfer->mUnk_00.mUnk_0e = 0;
+        if (transfer->mUnk_00.mUnk_10.mUnk_cb != 0) {
+            transfer->mUnk_00.mUnk_10.mUnk_cb(&transfer->mUnk_00);
         }
     }
-    if (a->mUnk_00.mUnk_08 == 0) {
-        a->mUnk_00.mUnk_00 = 0;
+    if (transfer->mUnk_00.mUnk_08 == 0) {
+        transfer->mUnk_00.mUnk_00 = 0;
     }
 }

@@ -92,27 +92,27 @@ void SPLBehavior_ApplyConvergence(Unk0205531c *a, ParticleInstance *b) {
     b->mOffset.z = b->mOffset.z + MUL_FIXED12_ROUNDED(a->mUnk_0c, a->mUnk_00.z - b->mOffset.z);
 }
 
-void SPLAnim_Scale(ParticleInstance *a, Unk02054f6c *b, s32 c) {
+void SPLAnim_Scale(ParticleInstance *ptcl, Unk02054f6c *res, s32 lifeRate) {
     Unk02055298 *d;
     s32 e;
     s32 f;
     s32 g;
 
-    d = b->mUnk_04;
+    d = res->mUnk_04;
     f = d->mUnk_06;
     g = d->mUnk_07;
-    if (c < f) {
+    if (lifeRate < f) {
         e = d->mUnk_00;
-        a->mScale = e + c * (d->mUnk_02 - e) / f;
-    } else if (c < g) {
-        a->mScale = d->mUnk_02;
+        ptcl->mScale = e + lifeRate * (d->mUnk_02 - e) / f;
+    } else if (lifeRate < g) {
+        ptcl->mScale = d->mUnk_02;
     } else {
         e = d->mUnk_04;
-        a->mScale = e + (c - 255) * (e - d->mUnk_02) / (255 - g);
+        ptcl->mScale = e + (lifeRate - 255) * (e - d->mUnk_02) / (255 - g);
     }
 }
 
-void SPLAnim_Color(ParticleInstance *a, Unk02054f6c *b, s32 c) {
+void SPLAnim_Color(ParticleInstance *ptcl, Unk02054f6c *res, s32 lifeRate) {
     s32 k = 0;
     Unk020550e4 *d;
     u16 g;
@@ -127,16 +127,16 @@ void SPLAnim_Color(ParticleInstance *a, Unk02054f6c *b, s32 c) {
     s32 j;
     s32 m;
     s32 q;
-    d = b->mUnk_08;
-    e = b->mUnk_00;
+    d = res->mUnk_08;
+    e = res->mUnk_00;
     n = d->mUnk_04;
     o = d->mUnk_05;
     p = d->mUnk_06;
-    if (c < n) {
-        a->mColor = d->mUnk_00;
+    if (lifeRate < n) {
+        ptcl->mColor = d->mUnk_00;
         return;
     }
-    if (c < o) {
+    if (lifeRate < o) {
         f = d->mUnk_00;
         g = e->mUnk_26;
         h = f & 31;
@@ -146,13 +146,13 @@ void SPLAnim_Color(ParticleInstance *a, Unk02054f6c *b, s32 c) {
         l = g >> 5 & 31;
         m = g >> 10 & 31;
         if (d->mUnk_08_2 == 0) {
-            a->mColor = k | l << 5 | m << 10;
+            ptcl->mColor = k | l << 5 | m << 10;
             return;
         }
-        q = c - n;
+        q = lifeRate - n;
         o = o - n;
-        a->mColor = h + q * (k - h) / o | i + q * (l - i) / o << 5 | j + q * (m - j) / o << 10;
-    } else if (c < p) {
+        ptcl->mColor = h + q * (k - h) / o | i + q * (l - i) / o << 5 | j + q * (m - j) / o << 10;
+    } else if (lifeRate < p) {
         p = d->mUnk_06;
         p = p;
         f = d->mUnk_02;
@@ -164,14 +164,14 @@ void SPLAnim_Color(ParticleInstance *a, Unk02054f6c *b, s32 c) {
         m = g >> 10 & 31;
         j = f >> 10 & 31;
         if (d->mUnk_08_2 == 0) {
-            a->mColor = h | i << 5 | j << 10;
+            ptcl->mColor = h | i << 5 | j << 10;
             return;
         }
-        q = c - o;
+        q = lifeRate - o;
         p = p - o;
-        a->mColor = k + q * (h - k) / p | l + q * (i - l) / p << 5 | m + q * (j - m) / p << 10;
+        ptcl->mColor = k + q * (h - k) / p | l + q * (i - l) / p << 5 | m + q * (j - m) / p << 10;
     } else {
-        a->mColor = d->mUnk_02;
+        ptcl->mColor = d->mUnk_02;
     }
 }
 

@@ -44,7 +44,7 @@ typedef struct Unk02058424 {
 
 void NNSi_G3dFuncSbc_PRJMAP(Unk02058424 *state);
 void NNSi_G3dFuncSbc_ENVMAP(Unk02058424 *state);
-void NNSi_G3dFuncSbc_CALLDL(Unk02058424 *a);
+void NNSi_G3dFuncSbc_CALLDL(Unk02058424 *state);
 
 #ifdef __cplusplus
 }

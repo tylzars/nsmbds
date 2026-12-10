@@ -202,7 +202,7 @@ void MBi_WMStateOutStartConnect(Unk0207b298 *a);
 void MBi_WMStartConnect(Unk0207c0d4 *a);
 void MBi_WMSetCallback(void *a);
 void MBi_WMSetBuffer(Unk0207c1e4 *a);
-u8 *MBi_SetRecvBufferFromParent(MBCommParentBlockHeader *a, u8 *b);
+u8 *MBi_SetRecvBufferFromParent(MBCommParentBlockHeader *message, u8 *buffer);
 u8 MBi_SendRequestDataPiece(void *a, void *b);
 u8 *MBi_MakeChildSendBuffer(Unk0207c474 *message, u8 *buffer);
 s32 IsGetAllRequestData(s32 a);

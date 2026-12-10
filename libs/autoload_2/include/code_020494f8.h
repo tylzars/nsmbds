@@ -77,7 +77,7 @@ u32 ReloadRomArchiveFromBlock(u32 *a);
 void ReadHeaderRangesIntoBlock(FSFile *a, s32 b);
 s32 ProcessRomArchiveCommand(FSFile *a, u32 b);
 s32 ReloadRomArchiveWriteCallback(FSArchive *a, const void *b, u32 c, u32 d);
-s32 FSi_ReadMemoryCore(FSArchive *a, void *b, u32 c, u32 d);
+s32 FSi_ReadMemoryCore(FSArchive *archive, void *dst, u32 pos, u32 size);
 u8 *func_02049b20(u32 a);
 u16 func_02049b5c(u8 *a);
 u8 *FindChildRecord(u32 childIndex);

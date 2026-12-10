@@ -53,8 +53,8 @@ s32 NNS_SndPlayerCreateHeap(s32 index, void *heap, s32 size) {
     return 1;
 }
 
-void NNS_SndPlayerStopSeq(NNSSndHandle *a, s32 b) {
-    NNSi_SndPlayerStopSeq(a->mPlayer, b);
+void NNS_SndPlayerStopSeq(NNSSndHandle *handle, s32 fadeSteps) {
+    NNSi_SndPlayerStopSeq(handle->mPlayer, fadeSteps);
 }
 
 void func_0205de34(s32 a, s32 b) {
@@ -100,8 +100,8 @@ void func_0205dd5c(s32 a) {
     } while (n != 0);
 }
 
-void NNS_SndHandleInit(NNSSndHandle *a) {
-    a->mPlayer = 0;
+void NNS_SndHandleInit(NNSSndHandle *handle) {
+    handle->mPlayer = 0;
 }
 
 void NNS_SndHandleReleaseSeq(NNSSndHandle *handle) {
@@ -129,8 +129,8 @@ void NNS_SndPlayerSetInitialVolume(NNSSndHandle *handle, s32 volume) {
     }
 }
 
-void NNS_SndPlayerMoveVolume(NNSSndHandle *a, s32 b, s32 c) {
-    NNSSndSeqPlayer *p = a->mPlayer;
+void NNS_SndPlayerMoveVolume(NNSSndHandle *handle, s32 target, s32 steps) {
+    NNSSndSeqPlayer *p = handle->mPlayer;
 
     if (p == 0) {
         return;
@@ -138,7 +138,7 @@ void NNS_SndPlayerMoveVolume(NNSSndHandle *a, s32 b, s32 c) {
     if (p->mStatus == 2) {
         return;
     }
-    NNSi_SndFaderSet(&p->mFader, b << 8, c);
+    NNSi_SndFaderSet(&p->mFader, target << 8, steps);
 }
 
 void NNS_SndPlayerSetChannelPriority(NNSSndHandle *handle, s32 priority) {
@@ -337,20 +337,20 @@ void NNSi_SndPlayerStartSeq(NNSSndSeqPlayer *seq, const void *data, u32 offset, 
     seq->mStatus = 1;
 }
 
-void NNSi_SndPlayerStopSeq(NNSSndSeqPlayer *a, s32 b) {
-    if (a == 0) {
+void NNSi_SndPlayerStopSeq(NNSSndSeqPlayer *seq, s32 fadeSteps) {
+    if (seq == 0) {
         return;
     }
-    if (a->mStatus == 0) {
+    if (seq->mStatus == 0) {
         return;
     }
-    if (b == 0) {
-        ForceStopSeq(a);
+    if (fadeSteps == 0) {
+        ForceStopSeq(seq);
         return;
     }
-    NNSi_SndFaderSet(&a->mFader, 0, b);
-    SetPlayerPriority(a, 0);
-    a->mStatus = 2;
+    NNSi_SndFaderSet(&seq->mFader, 0, fadeSteps);
+    SetPlayerPriority(seq, 0);
+    seq->mStatus = 2;
 }
 
 void NNSi_SndPlayerPause(NNSSndSeqPlayer *a, s32 b) {

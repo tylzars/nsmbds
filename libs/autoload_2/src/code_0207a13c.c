@@ -15,18 +15,19 @@ extern Unk02098048 *p_mbi_param;
 
 #include "main/halt_with_registers.h"
 
-void MBi_InitTaskThread(Unk02098080 *a, u32 b) {
+void MBi_InitTaskThread(Unk02098080 *workerQueue, u32 totalSize) {
     u32 c;
     u32 d;
 
     c = OS_DisableInterrupts();
     if (mbi_task_work == 0) {
-        mbi_task_work = a;
-        MBi_InitTaskInfo(&a->mUnk_c4);
-        a->mUnk_c0 = 0;
-        d = (b - 0xe4) & ~3;
-        OS_CreateThread(&a->mUnk_00, (void (*)(u32)) MBi_TaskThread, (u32) a, (a->mUnk_e4 + d), d, 0);
-        OS_WakeupThreadDirect(&a->mUnk_00);
+        mbi_task_work = workerQueue;
+        MBi_InitTaskInfo(&workerQueue->mUnk_c4);
+        workerQueue->mUnk_c0 = 0;
+        d = (totalSize - 0xe4) & ~3;
+        OS_CreateThread(&workerQueue->mUnk_00, (void (*)(u32)) MBi_TaskThread, (u32) workerQueue,
+                        (workerQueue->mUnk_e4 + d), d, 0);
+        OS_WakeupThreadDirect(&workerQueue->mUnk_00);
     }
     OS_RestoreInterrupts(c);
 }
@@ -133,23 +134,23 @@ void MBi_InitCache(void *a) {
     MI_CpuFill8(a, 0, 0x70);
 }
 
-void MBi_AttachCacheBuffer(MBiCacheList *a, u32 b, u32 c, u8 *d, u32 e) {
+void MBi_AttachCacheBuffer(MBiCacheList *table, u32 offset, u32 size, u8 *data, u32 value) {
     u32 f;
     Unk0207a294E *g;
     Unk0207a294E *h;
 
     f = OS_DisableInterrupts();
-    g = a->mList;
-    h = a->mList + 4;
+    g = table->mList;
+    h = table->mList + 4;
     for (;; g++) {
         if (g >= h) {
             HaltWithRegisters();
         }
         if (g->mUnk_0c == 0) {
-            g->mUnk_00 = b;
-            g->mUnk_04 = c;
-            g->mUnk_08 = d;
-            g->mUnk_0c = e;
+            g->mUnk_00 = offset;
+            g->mUnk_04 = size;
+            g->mUnk_08 = data;
+            g->mUnk_0c = value;
             break;
         }
     }

@@ -21,13 +21,13 @@ extern "C" {
 extern void (*data_0208532c[])(s32 a, s32 b, MtxFx43 *c);
 extern void (*data_02085324[])(s32 a, s32 b, s32 c, s32 d);
 
-void SPLEmitter_Init(ParticleEmitter *a, Unk0204f4e0F *b, Vec3 *c);
+void SPLEmitter_Init(ParticleEmitter *emtr, Unk0204f4e0F *res, Vec3 *pos);
 void SPLUtil_SetTextureNop(void);
 void SPLUtil_SetTexture(ParticleTexture *tex);
-void SPLDraw_Child_DirectionalPolygon(Unk0204f4e0M *a, Unk0204f4e0P *b);
-void SPLDraw_DirectionalPolygon(Unk0204f4e0M *a, Unk0204f4e0P *b);
-void SPLDraw_Child_Polygon(Unk0204f4e0M *a, Unk0204f4e0P *b);
-void SPLDraw_Polygon(Unk0204f4e0M *a, Unk0204f4e0P *b);
+void SPLDraw_Child_DirectionalPolygon(Unk0204f4e0M *mgr, Unk0204f4e0P *ptcl);
+void SPLDraw_DirectionalPolygon(Unk0204f4e0M *mgr, Unk0204f4e0P *ptcl);
+void SPLDraw_Child_Polygon(Unk0204f4e0M *mgr, Unk0204f4e0P *ptcl);
+void SPLDraw_Polygon(Unk0204f4e0M *mgr, Unk0204f4e0P *ptcl);
 
 #ifdef __cplusplus
 }

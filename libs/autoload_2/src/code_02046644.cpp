@@ -1657,13 +1657,10 @@ u8 *func_02049b20(u32 a) {
     return data_0208b920[a - 1].mUnk_16;
 }
 
-s32 FSi_ReadMemoryCore(FSArchive *a, void *b, u32 c, u32 d) {
-    MI_CpuCopy8((const void *)c, b, d);
+s32 FSi_ReadMemoryCore(FSArchive *archive, void *dst, u32 pos, u32 size) {
+    MI_CpuCopy8((const void *) pos, dst, size);
     return 0;
 }
-
-
-
 
 s32 ReloadRomArchiveWriteCallback(FSArchive *a, const void *b, u32 c, u32 d) {
     return 1;

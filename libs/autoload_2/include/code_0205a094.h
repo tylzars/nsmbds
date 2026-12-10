@@ -40,13 +40,13 @@ typedef struct Unk0205a094M {
     /* 2c */ u32 mUnk_2c;
 } Unk0205a094M;
 
-void NNS_G3dMdlSetMdlAlpha(NNSG3dResMdl *a, s32 b, u32 c);
-void NNS_G3dMdlSetMdlPolygonID(NNSG3dResMdl *a, s32 b, u32 c);
-void NNS_G3dMdlSetMdlPolygonMode(NNSG3dResMdl *a, s32 b, u32 c);
-void NNS_G3dMdlSetMdlLightEnableFlag(NNSG3dResMdl *a, s32 b, u32 c);
-void NNS_G3dMdlSetMdlEmi(NNSG3dResMdl *a, s32 b, u32 c);
-void NNS_G3dMdlSetMdlAmb(NNSG3dResMdl *a, s32 b, u32 c);
-void NNS_G3dMdlSetMdlDiff(NNSG3dResMdl *a, s32 b, u32 c);
+void NNS_G3dMdlSetMdlAlpha(NNSG3dResMdl *mdl, s32 matId, u32 alpha);
+void NNS_G3dMdlSetMdlPolygonID(NNSG3dResMdl *mdl, s32 matId, u32 polygonId);
+void NNS_G3dMdlSetMdlPolygonMode(NNSG3dResMdl *mdl, s32 matId, u32 polyMode);
+void NNS_G3dMdlSetMdlLightEnableFlag(NNSG3dResMdl *mdl, s32 matId, u32 light);
+void NNS_G3dMdlSetMdlEmi(NNSG3dResMdl *mdl, s32 matId, u32 color);
+void NNS_G3dMdlSetMdlAmb(NNSG3dResMdl *mdl, s32 matId, u32 color);
+void NNS_G3dMdlSetMdlDiff(NNSG3dResMdl *mdl, s32 matId, u32 color);
 void func_0205a270(NNSG3dResMdl *a, s32 b, u32 c);
 void func_0205a2d8(NNSG3dResMdl *a, s32 b, u16 c);
 
