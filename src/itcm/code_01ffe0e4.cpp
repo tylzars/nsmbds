@@ -21,7 +21,7 @@ u32 TileContact::ProbeSideTile(s32 columnOffset, s32 rowOffset, u32 requestFlags
     u32 resultBits;
     s32 column;
     u32 tileValue;
-    u32 r;
+    u32 sampleColumnMask;
     s32 s;
     s32 t;
 
@@ -46,7 +46,7 @@ u32 TileContact::ProbeSideTile(s32 columnOffset, s32 rowOffset, u32 requestFlags
         }
         tileValue &= ~0x1c0000;
     }
-    Vector u(tileLeft + 0x8000, tileTop - 0x8000, 0);
+    Vector tileCenterPos(tileLeft + 0x8000, tileTop - 0x8000, 0);
     if (tileValue >= 0x28 && tileValue < 0x2b) {
         if (requestFlags & 0x200000) {
             gTileMapView->QueueTileWriteWithTimer(tileValue, tileColumn, tileRow);
@@ -55,7 +55,7 @@ u32 TileContact::ProbeSideTile(s32 columnOffset, s32 rowOffset, u32 requestFlags
     }
     if (tileValue & 0x20000) {
         if (requestFlags & 0x100000) {
-            CollectCoinTile(tileColumn, tileRow, tileValue, &u);
+            CollectCoinTile(tileColumn, tileRow, tileValue, &tileCenterPos);
         }
         goto end;
     }
@@ -72,7 +72,7 @@ u32 TileContact::ProbeSideTile(s32 columnOffset, s32 rowOffset, u32 requestFlags
             AddGaugeValueClamped(mOwnerSlot, 10);
         }
         if (requestFlags & 0x4000000) {
-            StartSoundId(SE_PLY_STAR_ATTACK, &u);
+            StartSoundId(SE_PLY_STAR_ATTACK, &tileCenterPos);
         }
         resultBits |= 0x10000000;
         goto end;
@@ -94,7 +94,7 @@ u32 TileContact::ProbeSideTile(s32 columnOffset, s32 rowOffset, u32 requestFlags
                 resultBits |= 0x80000000;
             }
             if (requestFlags & 0x4000000) {
-                StartSoundId(SE_PLY_STAR_ATTACK, &u);
+                StartSoundId(SE_PLY_STAR_ATTACK, &tileCenterPos);
             }
             if (requestFlags & 0x10000000) {
                 return 0;
@@ -118,17 +118,17 @@ u32 TileContact::ProbeSideTile(s32 columnOffset, s32 rowOffset, u32 requestFlags
         if (tileValue & 0x8000000) {
             if ((tileValue & 0xf) & (1 << (((tileColumn & 8) >> 3) + ((tileRow & 8) >> 2)))) {
                 pushed = 1;
-                r = 0x7000;
+                sampleColumnMask = 0x7000;
             }
         } else {
-            r = 0xf000;
+            sampleColumnMask = 0xf000;
             pushed = 1;
         }
         if (pushed != 0) {
             column &= ~0xfff;
             if (side != 0) {
                 s = mPosDelta.mX;
-                t = r - (r & sampleColumn);
+                t = sampleColumnMask - (sampleColumnMask & sampleColumn);
                 if (s != 0) {
                     s = -s;
                     if (s < 0x2000) {
@@ -140,7 +140,7 @@ u32 TileContact::ProbeSideTile(s32 columnOffset, s32 rowOffset, u32 requestFlags
                 }
             } else {
                 s = mPosDelta.mX;
-                t = -(sampleColumn & r);
+                t = -(sampleColumn & sampleColumnMask);
                 if (s != 0) {
                     s = -s;
                     if (s > -0x2000) {

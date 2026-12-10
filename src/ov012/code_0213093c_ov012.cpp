@@ -19,41 +19,41 @@ Process *CreateYajirusi(void) {
 BOOL LoadYajirusiFiles(void) {
     AcquireHeapFileInActiveSlots(FILE_ENEMY_YAJIRUSI_L_NSBMD, 0);
     AcquireHeapFileInActiveSlots(FILE_ENEMY_YAJIRUSI_R_NSBMD, 0);
-    return 1;
+    return TRUE;
 }
 
-BOOL Yajirusi::SetCurrentFunc(YajirusiFn *a) {
-    if (mCurrentFuncEntry != a) {
-        if (mCurrentFuncEntry != 0) {
+BOOL Yajirusi::SetCurrentFunc(YajirusiFn *newFuncEntry) {
+    if (mCurrentFuncEntry != newFuncEntry) {
+        if (mCurrentFuncEntry != NULL) {
             mCurrentFuncStep = -1;
             (this->*(*mCurrentFuncEntry))();
         }
-        mCurrentFuncEntry = a;
+        mCurrentFuncEntry = newFuncEntry;
         mCurrentFuncStep = 0;
         (this->*(*mCurrentFuncEntry))();
     }
-    return 1;
+    return TRUE;
 }
 
 void Yajirusi::AdvanceCurrentFuncOrDefault() {
-    if (mCurrentFuncEntry == 0) {
+    if (mCurrentFuncEntry == NULL) {
         SetCurrentFunc(&data_ov012_02132520);
     }
     (this->*(*mCurrentFuncEntry))();
 }
 
 BOOL Yajirusi::func_ov012_02130dc0() {
-    return 0;
+    return FALSE;
 }
 
 BOOL Yajirusi::func_ov012_02130d84() {
-    s32 s = mCurrentFuncStep;
-    if (s == 0) {
-        mCurrentFuncStep = s + 1;
-    } else if (s != -1) {
+    s32 step = mCurrentFuncStep;
+    if (step == 0) {
+        mCurrentFuncStep = step + 1;
+    } else if (step != -1) {
         func_ov012_02130dc0();
     }
-    return 1;
+    return TRUE;
 }
 
 BOOL Yajirusi::TryCreateModelsOrLocateTexture() {
@@ -73,15 +73,15 @@ s32 Yajirusi::TryInitOnCreate() {
     if (TryCreateFittedHeap(0x40, gProcessHeap) == 0) {
         return 0;
     }
-    u32 f = mCreationParam;
-    mUnk_4a4 = (f >> 16) & 0xf;
-    mRotation.mAngleZ = data_ov012_02131f38[(f >> 4) & 0xf];
+    u32 creationParam = mCreationParam;
+    mUnk_4a4 = (creationParam >> 16) & 0xf;
+    mRotation.mAngleZ = data_ov012_02131f38[(creationParam >> 4) & 0xf];
     if (mUnk_4a4 == 0) {
-        mPos.x += data_ov012_02131f2c[(f >> 12) & 0xf];
-        mPos.y += data_ov012_02131f48[(f >> 8) & 0xf];
+        mPos.x += data_ov012_02131f2c[(creationParam >> 12) & 0xf];
+        mPos.y += data_ov012_02131f48[(creationParam >> 8) & 0xf];
     } else {
-        mPos.x += data_ov012_02131f74[(f >> 12) & 0xf];
-        mPos.y += data_ov012_02131f58[(f >> 8) & 0xf];
+        mPos.x += data_ov012_02131f74[(creationParam >> 12) & 0xf];
+        mPos.y += data_ov012_02131f58[(creationParam >> 8) & 0xf];
     }
     mPos.z = 0;
     if (mUnk_4a4 != 0) {
@@ -110,19 +110,19 @@ s32 Yajirusi::TryInitOnCreate() {
 BOOL Yajirusi::AdvanceNormalState() {
     AdvanceCurrentFuncOrDefault();
     RequestEndIfOutOfBounds(0);
-    return 1;
+    return TRUE;
 }
 
 s32 Yajirusi::DrawObject() {
-    Vector a(mPos);
-    Rotation b(mRotation);
+    Vector drawPos(mPos);
+    Rotation drawRotation(mRotation);
     RefreshDrawScale();
-    CallWrapPositionFunc(&a, &b, 1);
-    WriteTranslationMatrix(&gScratchMatrix, a.x, a.y, a.z);
-    ConcatRotationMatrixY(&gScratchMatrix, b.mAngleY);
-    ConcatRotationMatrixX(&gScratchMatrix, b.mAngleX);
+    CallWrapPositionFunc(&drawPos, &drawRotation, 1);
+    WriteTranslationMatrix(&gScratchMatrix, drawPos.x, drawPos.y, drawPos.z);
+    ConcatRotationMatrixY(&gScratchMatrix, drawRotation.mAngleY);
+    ConcatRotationMatrixX(&gScratchMatrix, drawRotation.mAngleX);
     ConcatTranslationMatrix(&gScratchMatrix, 0, mRotationOffset.mY, 0);
-    ConcatRotationMatrixZ(&gScratchMatrix, b.mAngleZ);
+    ConcatRotationMatrixZ(&gScratchMatrix, drawRotation.mAngleZ);
     ConcatTranslationMatrix(&gScratchMatrix, 0, -mRotationOffset.mY, 0);
     mModel.mDrawMatrix = gScratchMatrix;
     mModel.DrawWithScale(&mDrawScale);

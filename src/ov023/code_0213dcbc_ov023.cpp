@@ -150,12 +150,12 @@ void FSnake::UpdateTrail() {
 }
 
 void FSnake::func_ov023_0213e490() {
-    Collider *p = mTrailColliders;
-    Collider *q = p + 4;
+    Collider *trailCollider = mTrailColliders;
+    Collider *trailCollidersEnd = trailCollider + 4;
     do {
-        p->ResetContactsKeepPrevBits();
-        p++;
-    } while (p < q);
+        trailCollider->ResetContactsKeepPrevBits();
+        trailCollider++;
+    } while (trailCollider < trailCollidersEnd);
 }
 
 void FSnake::RemoveTrailCollidersWrapper() {
@@ -174,8 +174,8 @@ void FSnake::DrawTrail() {
         Vector drawPos(point->mX, point->mY, drawZ);
         WriteTranslationMatrix(&gScratchMatrix, drawPos.x, drawPos.y, drawPos.z);
         mFBodyNsbmd.mDrawMatrix = gScratchMatrix;
-        static Vector v(0x1000, 0x1000, 0x1000);
-        mFBodyNsbmd.DrawWithScale(&v);
+        static Vector trailScale(0x1000, 0x1000, 0x1000);
+        mFBodyNsbmd.DrawWithScale(&trailScale);
         drawZ -= 0x1000;
         point++;
     } while (point < pointsEnd);

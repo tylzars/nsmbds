@@ -35,24 +35,24 @@ ProcessKindRecord gBilikyuRecord = {{CreateBilikyu, 0x6e, 0x80}, LoadBilikyuAndE
 const ColliderParams gBilikyuColliderParams = {0x0, 0x0,  0xa000, 0xa000, 0x4,
                                                0x0, 0x91, 0x0,    0x0,    ResolveEnemyOrPlayerContact};
 
-BOOL Bilikyu::SetCurrentFunc(BilikyuFn newFunc, s32 b) {
+BOOL Bilikyu::SetCurrentFunc(BilikyuFn newFunc, s32 funcArgument) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
             mCurrentFuncStep = -1;
-            (this->*mCurrentFunc)(b);
+            (this->*mCurrentFunc)(funcArgument);
         }
         mCurrentFunc = newFunc;
         mCurrentFuncStep = 0;
-        (this->*mCurrentFunc)(b);
+        (this->*mCurrentFunc)(funcArgument);
     }
     return TRUE;
 }
 
-void Bilikyu::AdvanceCurrentFuncOrDefault(s32 a) {
+void Bilikyu::AdvanceCurrentFuncOrDefault(s32 funcArgument) {
     if (mCurrentFunc == 0) {
         SetCurrentFunc(&Bilikyu::AdvanceElecShown, 0);
     }
-    (this->*mCurrentFunc)(a);
+    (this->*mCurrentFunc)(funcArgument);
 }
 
 void Bilikyu::UpdateBobOffset() {

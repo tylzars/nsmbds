@@ -35,7 +35,7 @@ BOOL LoadOneMatTextureParams() {
                PTR_AT(NNSG3dResDictEntryHeader, &materialBlock->mDict, materialBlock->mDict.mOfsEntry)->mUnk_04);
     gMatTexPlttBase = materialEntry->mTexPlttBase;
     gMatTexImageParam = materialEntry->mTexImageParam;
-    return 1;
+    return TRUE;
 }
 
 ShellModel::ShellModel() {}
@@ -68,7 +68,7 @@ BOOL ShellModel::Draw(BOOL drawFlag, u32 b, u32 diffuseColor, u32 ambientColor, 
     } else {
         mModel.DrawWithoutTransformSetup();
     }
-    return 1;
+    return TRUE;
 }
 
 BOOL LoadTwoMatTextureParams() {
@@ -96,17 +96,17 @@ BOOL LoadTwoMatTextureParams() {
     gMatTexPlttBases[1] = materialEntry->mTexPlttBase;
     gMatTexImageParams[1] = materialEntry->mTexImageParam;
     AcquireHeapFileInActiveSlots(0xc51b06ce, 1);
-    return 1;
+    return TRUE;
 }
 
 CapModel::CapModel() {}
 
 CapModel::~CapModel() {}
 
-BOOL CapModel::TryInitModelAndAnm(u8 a) {
-    mTableIndex = a;
-    if (mModel.InitModelRenderObject(FindSlotFileData(gCapModelFileIdByCharacter[a]), 0, 1) == 0) {
-        return 0;
+BOOL CapModel::TryInitModelAndAnm(u8 tableIndex) {
+    mTableIndex = tableIndex;
+    if (mModel.InitModelRenderObject(FindSlotFileData(gCapModelFileIdByCharacter[tableIndex]), 0, 1) == 0) {
+        return FALSE;
     }
     return ((AnimationHolder *) &mAnimation)
                ->InitAnimationObject(&mModel.mRenderObject, FindSlotFileData(0xc51b06ce), 0, 0) != 0;
@@ -149,7 +149,7 @@ BOOL CapModel::Draw(BOOL drawFlag, u32 frameIndexFixed, u32 paletteRow, u32 diff
     } else {
         mModel.DrawWithoutTransformSetup();
     }
-    return 1;
+    return TRUE;
 }
 
 void CapModel::StartKindAnimation(s32 kind, BOOL modelIndex, s32 c) {

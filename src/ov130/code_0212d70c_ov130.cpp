@@ -33,12 +33,12 @@
 #include "ov130/code_0212d70c_ov130.h"
 #include "main/data_0203d378.h"
 
-static inline BOOL func_ov130_0212dff4_inline(MovingWidget *a) {
-    return a->mMoveState != 0;
+static inline BOOL func_ov130_0212dff4_inline(MovingWidget *movingWidget) {
+    return movingWidget->mMoveState != 0;
 }
 
-static inline BOOL func_ov130_0212dff4_inline2(MovingWidget *a) {
-    return !func_ov130_0212dff4_inline(a);
+static inline BOOL func_ov130_0212dff4_inline2(MovingWidget *movingWidget) {
+    return !func_ov130_0212dff4_inline(movingWidget);
 }
 
 inline EndFadeProcess::~EndFadeProcess() {}

@@ -75,11 +75,11 @@ TransientPool::TransientPool() {
 }
 
 TransientPool::~TransientPool() {
-    gTransientPool = 0;
+    gTransientPool = NULL;
 }
 
 BOOL TransientPool::func_ov010_020e6834() {
-    return 1;
+    return TRUE;
 }
 
 BOOL TransientPool::AddTransient(s32 kind, Vector *pos, u32 c, s16 direction, s8 slotIndex, u32 initValue) {
@@ -97,11 +97,11 @@ BOOL TransientPool::AddTransient(s32 kind, Vector *pos, u32 c, s16 direction, s8
             }
             mActiveIndices[mActiveCount] = i;
             mActiveCount = mActiveCount + 1;
-            return 1;
+            return TRUE;
         }
         transient++;
     }
-    return 0;
+    return FALSE;
 }
 
 void TransientPool::DrawTransients() {
@@ -532,7 +532,7 @@ BOOL Transient::SetupAtPosition(s32 kind, Vector *pos, u32 c, s16 direction, s8 
     mDrawFunc = kindFuncs[mKind].mDrawFunc;
     (this->*kindFuncs[mKind].mSetupFunc)();
     SetCurrentFunc(kindFuncs[mKind].mInitialFunc);
-    return 1;
+    return TRUE;
 }
 
 void Transient::SetCurrentFunc(TransientFn func) {

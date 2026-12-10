@@ -78,16 +78,16 @@ s32 PeachAndSign::TryCreateModelsOrLocateTexture() {
     return 1;
 }
 
-BOOL PeachAndSign::SetCurrentFunc(PeachAndSignFn newFunc, s32 b) {
+BOOL PeachAndSign::SetCurrentFunc(PeachAndSignFn newFunc, s32 funcArgument) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
             mCurrentFuncStep = -1;
-            (this->*mCurrentFunc)(b);
+            (this->*mCurrentFunc)(funcArgument);
         }
         mCurrentFunc = newFunc;
         if (mCurrentFunc != 0) {
             mCurrentFuncStep = 0;
-            (this->*mCurrentFunc)(b);
+            (this->*mCurrentFunc)(funcArgument);
         }
     }
     return TRUE;
@@ -202,11 +202,11 @@ BOOL PeachAndSign::AdvanceOhCryFallThankYouAndKiss(s32 argument) {
                     mAdvanceRequested = 0;
                     mStep = PEACH_AND_SIGN_FALL_STEP_DECREASE_ANGLE_Y_UNTIL_ADVANCE;
                 } else {
-                    Vector *q = &GetObjectBySlot(0)->mPos;
+                    Vector *slotZeroObjectPos = &GetObjectBySlot(0)->mPos;
                     Vector argument;
-                    argument.x = q->x;
-                    argument.y = q->y;
-                    argument.z = q->z;
+                    argument.x = slotZeroObjectPos->x;
+                    argument.y = slotZeroObjectPos->y;
+                    argument.z = slotZeroObjectPos->z;
                     s32 angle = ComputeAngleFromComponents(argument.x - mPos.x, -(argument.y - mPos.y));
                     if (angle >= 0) {
                         angle = 0;
@@ -230,11 +230,11 @@ BOOL PeachAndSign::AdvanceOhCryFallThankYouAndKiss(s32 argument) {
             case PEACH_AND_SIGN_FALL_STEP_WAIT_ANIMATION_END_THEN_START_FALL:
                 if (mPeachNsbmdAndNsbca.mFrameIndexCounter.IsAtEnd() != 0) {
                     mPeachNsbmdAndNsbca.StartAnimation(7, 0, 0x1000, 0);
-                    Vector *q = &GetObjectBySlot(0)->mPos;
+                    Vector *slotZeroObjectPos = &GetObjectBySlot(0)->mPos;
                     Vector argument;
-                    argument.x = q->x;
-                    argument.y = q->y;
-                    argument.z = q->z;
+                    argument.x = slotZeroObjectPos->x;
+                    argument.y = slotZeroObjectPos->y;
+                    argument.z = slotZeroObjectPos->z;
                     gFocusCenterX = argument.x;
                     argument.y = argument.y + 0x28000;
                     gFocusCenterY = -argument.y;
@@ -393,8 +393,8 @@ BOOL PeachAndSign::AdvanceFlipSignAfterRequest(s32 argument) {
     return TRUE;
 }
 
-void PeachAndSign::AdvanceCurrentFunc(s32 a) {
-    (this->*mCurrentFunc)(a);
+void PeachAndSign::AdvanceCurrentFunc(s32 funcArgument) {
+    (this->*mCurrentFunc)(funcArgument);
 }
 
 BOOL PeachAndSign::AdvanceNormalState() {

@@ -28,21 +28,21 @@ BOOL LoadKeronpaFilesWrapper(void) {
     return LoadKeronpaAndKeronpaBodyFiles();
 }
 
-BOOL KeronpaCreator::SetCurrentFunc(KeronpaCreatorFn newFunc, s32 b) {
+BOOL KeronpaCreator::SetCurrentFunc(KeronpaCreatorFn newFunc, s32 funcArgument) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
             mCurrentFuncStep = -1;
-            (this->*mCurrentFunc)(b);
+            (this->*mCurrentFunc)(funcArgument);
         }
         mCurrentFunc = newFunc;
         mCurrentFuncStep = 0;
-        (this->*mCurrentFunc)(b);
+        (this->*mCurrentFunc)(funcArgument);
     }
     return TRUE;
 }
 
-void KeronpaCreator::AdvanceCurrentFunc(s32 a) {
-    (this->*mCurrentFunc)(a);
+void KeronpaCreator::AdvanceCurrentFunc(s32 funcArgument) {
+    (this->*mCurrentFunc)(funcArgument);
 }
 
 s32 KeronpaCreator::CreateChildAtRightEdge(ReactiveObject *slotObject) {

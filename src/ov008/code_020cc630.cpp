@@ -35,8 +35,8 @@ ProcessKind gWorldSelectSceneRecord = {CreateWorldSelectScene, 8, 0x10};
 
 s32 WorldSelectScene::TryInitOnCreate() {
     u8 b;
-    u32 p = mCreationParam;
-    gWorldMapCreationValue = p;
+    u32 creationParam = mCreationParam;
+    gWorldMapCreationValue = creationParam;
     gSaveCache.mCourseIndex = 0;
     ShutDownConnection();
     gCurrentSlot = 0;
@@ -106,26 +106,26 @@ s32 WorldSelectScene::TryInitOnCreate() {
     data_02085e0c = 0;
     func_ov008_020cd478();
     LoadMainObjPalette(0xc0080787, 0, 0);
-    u8 *e = (u8 *) HW_OBJ_VRAM;
+    u8 *objVramPtr = (u8 *) HW_OBJ_VRAM;
     b = 0xff;
     for (s32 i = 0; i < 0x80; i++) {
-        MI_CpuCopy8(&b, e, 1);
-        e++;
+        MI_CpuCopy8(&b, objVramPtr, 1);
+        objVramPtr++;
     }
     gFadeInBlendPlane1 = 0x10;
     gFadeInBlendPlane2 = 0x37;
     gFadeInBlendEv1 = 0x10;
     gFadeInBlendEv2 = 0x10;
     s32 k;
-    u8 *q = SUB_BG0_CHAR_U8();
+    u8 *subBgCharPtr = SUB_BG0_CHAR_U8();
     k = 0;
     b = 0;
     for (; k < 0x20; k++) {
-        MI_CpuCopy8(&b, q, 1);
-        q++;
+        MI_CpuCopy8(&b, subBgCharPtr, 1);
+        subBgCharPtr++;
     }
     gCameraObject = (WorldObject *) CreateChildOrNullIfEndRequested(PROCESS_KIND_WORLD_SELECT_CAMERA, this, 0, 0);
-    CreateWithStartValues(PROCESS_KIND_WORLD_SELECT_RING, p, 0, 0, 0, 0);
+    CreateWithStartValues(PROCESS_KIND_WORLD_SELECT_RING, creationParam, 0, 0, 0, 0);
     ResetHeapAndLoadSeqAndGroupZero(-1);
     return 1;
 }

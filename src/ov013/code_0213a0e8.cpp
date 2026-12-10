@@ -21,12 +21,13 @@ ProcessKindRecord gTileClearSwitchRecord = {{CreateTileClearSwitch, 0x109, 0x9b}
 
 inline Vector::Vector() {}
 
-static inline BOOL func_ov013_0213b2dc_inline(u8 a) {
-    return a == 1;
+static inline BOOL func_ov013_0213b2dc_inline(u8 group) {
+    return group == 1;
 }
 
-static inline BOOL func_ov013_0213a1f4_inline(BOOL (TileClearSwitch::**a)(s32), BOOL (TileClearSwitch::**b)(s32)) {
-    return *a == *b;
+static inline BOOL func_ov013_0213a1f4_inline(BOOL (TileClearSwitch::**firstFuncAddress)(s32),
+                                              BOOL (TileClearSwitch::**secondFuncAddress)(s32)) {
+    return *firstFuncAddress == *secondFuncAddress;
 }
 
 Process *CreateTileClearSwitch() {
@@ -67,7 +68,7 @@ BOOL TileClearSwitch::AdvanceReadKindUntilContact(s32 handlerArg) {
     } else if (step != -1) {
         if (mKind == 0x3ffff) {
             Process *foundObject = FindNextObjectOfKind(0x72, 0);
-            if (foundObject != 0) {
+            if (foundObject != NULL) {
                 mFoundParam = FindObjectById(foundObject->mId)->mCreationParam;
                 mKind = mFoundParam & 0xf;
                 mUnk_484 = (mFoundParam >> 20) & 0xff;
@@ -81,7 +82,7 @@ BOOL TileClearSwitch::AdvanceReadKindUntilContact(s32 handlerArg) {
             }
         }
     }
-    return 1;
+    return TRUE;
 }
 
 BOOL TileClearSwitch::AdvanceContactThenEnterClear(s32 handlerArg) {
@@ -128,7 +129,7 @@ BOOL TileClearSwitch::AdvanceContactThenEnterClear(s32 handlerArg) {
             }
         }
     }
-    return 1;
+    return TRUE;
 }
 
 BOOL TileClearSwitch::ClearNextTileDown(u32 clearTotal) {
@@ -141,9 +142,9 @@ BOOL TileClearSwitch::ClearNextTileDown(u32 clearTotal) {
     mClearPos.y = mClearPos.y - 0x10000;
     mTilesCleared = mTilesCleared + 1;
     if (mTilesCleared >= clearTotal) {
-        return 1;
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
 void TileClearSwitch::ClearTileRowRight() {
@@ -394,17 +395,17 @@ BOOL TileClearSwitch::AdvanceClearTilesAndCameraByStep(s32 handlerArg) {
                 break;
         }
     }
-    return 1;
+    return TRUE;
 }
 
-void TileClearSwitch::AdvanceCurrentFunc(s32 a) {
-    (this->*mCurrentFunc)(a);
+void TileClearSwitch::AdvanceCurrentFunc(s32 funcArgument) {
+    (this->*mCurrentFunc)(funcArgument);
 }
 
 BOOL TileClearSwitch::AdvanceNormalState() {
     AdvanceCurrentFunc(0);
     mBounds.RefreshBounds();
-    return 1;
+    return TRUE;
 }
 
 s32 TileClearSwitch::TryInitOnCreate() {

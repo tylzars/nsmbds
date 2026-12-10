@@ -81,12 +81,12 @@ s32 MultiCameraScene::TryPassCreateGate() {
     return 1;
 }
 
-void MultiCameraScene::ProcessCreateResult(s32 a) {
-    if (a == 2) {
+void MultiCameraScene::ProcessCreateResult(s32 result) {
+    if (result == 2) {
         mEmitterManagers.InitEmitterManagers(0);
     }
     mIsSubDispBitCleared = 0;
-    LiveScene::ProcessCreateResult(a);
+    LiveScene::ProcessCreateResult(result);
 }
 
 s32 MultiCameraScene::TryPassExecuteGate() {
@@ -107,18 +107,18 @@ s32 MultiCameraScene::TryPassDrawGate() {
     return 1;
 }
 
-void MultiCameraScene::ProcessDrawResult(s32 a) {
+void MultiCameraScene::ProcessDrawResult(s32 result) {
     s32 scanline = reg_GX_VCOUNT;
     if (scanline > 185 && scanline <= 192) {
         do {
             scanline = reg_GX_VCOUNT;
         } while (scanline < 192);
     }
-    EndFadeProcess::ProcessDrawResult(a);
+    EndFadeProcess::ProcessDrawResult(result);
 }
 
-void MultiCameraScene::ProcessDeleteResult(s32 a) {
-    if (a == 2) {
+void MultiCameraScene::ProcessDeleteResult(s32 result) {
+    if (result == 2) {
         reg_G3_LIGHT_VECTOR = 0x296a5800;
         reg_G3_LIGHT_COLOR = 0x7fff;
         reg_G3_LIGHT_VECTOR = 0x696a5800;
@@ -128,7 +128,7 @@ void MultiCameraScene::ProcessDeleteResult(s32 a) {
         FreeBlockIfNotNull(gObjPlttFile);
     }
     gIsSubBgCaptureSetUp = 0;
-    LiveScene::ProcessDeleteResult(a);
+    LiveScene::ProcessDeleteResult(result);
 }
 
 s32 MultiCameraScene::TryContinueVBlankWrite() {

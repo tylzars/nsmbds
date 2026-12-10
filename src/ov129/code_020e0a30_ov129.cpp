@@ -139,21 +139,21 @@ static inline const MultiChainFn &data_ov129_02119d4c_inline() {
     return &MultiChain::AdvanceTargetAngleToRandomPoint;
 }
 
-static inline BOOL func_ov129_020e37f8_inline(s32 a) {
-    if (gTouchRecords[a].mDown != 0 && gTouchRecords[a].mDownChanged != 0) {
-        return 1;
+static inline BOOL func_ov129_020e37f8_inline(s32 touchRecordIndex) {
+    if (gTouchRecords[touchRecordIndex].mDown != 0 && gTouchRecords[touchRecordIndex].mDownChanged != 0) {
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
-static inline void func_ov129_020e2288_inline(PlaneVector *p, const PlaneVector &t) {
-    p->mX = t.mX;
-    p->mY = t.mY;
+static inline void func_ov129_020e2288_inline(PlaneVector *destPos, const PlaneVector &sourcePos) {
+    destPos->mX = sourcePos.mX;
+    destPos->mY = sourcePos.mY;
 }
 
-static inline void func_ov129_020e0f44_inline(PlaneVector *a, const PlaneVector &b) {
-    a->mX += b.mX;
-    a->mY += b.mY;
+static inline void func_ov129_020e0f44_inline(PlaneVector *accumPos, const PlaneVector &addendPos) {
+    accumPos->mX += addendPos.mX;
+    accumPos->mY += addendPos.mY;
 }
 
 MultiChain::MultiChain() {}
@@ -324,7 +324,7 @@ void MultiChainScene::EnterTouch() {
 
 BOOL MultiChainScene::TryTargetChainTouchByPlayer(s32 playerIndex) {
     if (!ApproachTargetValue(&mPlayerMissTimers[playerIndex], 0, 1)) {
-        return 0;
+        return FALSE;
     }
     if (func_ov129_020e37f8_inline(playerIndex)) {
         PlaneVector touchPos(gTouchRecords[playerIndex].mX << 12, gTouchRecords[playerIndex].mY << 12);
@@ -349,7 +349,7 @@ BOOL MultiChainScene::TryTargetChainTouchByPlayer(s32 playerIndex) {
                 PTR_AT(LivePool, this, 0xd44)->StartFirstFreeSlotAtPos(&tokenPos, playerIndex);
             }
             EnterReveal();
-            return 1;
+            return TRUE;
         }
         s32 nearIndex = -1;
         for (s32 i = 0; i < gMultiChainCount; i++) {
@@ -365,7 +365,7 @@ BOOL MultiChainScene::TryTargetChainTouchByPlayer(s32 playerIndex) {
             PTR_AT(LivePool, this, 0xe50)->StartFirstFreeSlotAtPos(&missPos, playerIndex);
         }
     }
-    return 0;
+    return FALSE;
 }
 
 s16 gMultiSharedAppearanceCount;

@@ -16,8 +16,8 @@
 
 inline Vector::Vector() {}
 
-static inline BOOL func_ov020_021316a8_inline(s32 a, s32 b) {
-    if (a != b) {
+static inline BOOL func_ov020_021316a8_inline(s32 value, s32 comparedValue) {
+    if (value != comparedValue) {
         return TRUE;
     }
     return FALSE;

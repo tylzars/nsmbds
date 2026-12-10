@@ -72,7 +72,7 @@ void MHole::AdvanceCurrentFunc(s32 handlerArg) {
 s32 MHole::ComputeContactKind() {
     LineAttachment *contactNode = mBounds.mFirstRider;
     s32 result = 0;
-    while (contactNode != 0) {
+    while (contactNode != NULL) {
         ReactiveObject *touching = (ReactiveObject *) contactNode->mOwner;
         if (touching->mGroup == 1) {
             if ((((SlotPlayerState *) touching)->mUnk_778 & PLAYER_FLAG_GROUND_POUND_DIVE) != 0) {

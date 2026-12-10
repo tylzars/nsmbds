@@ -166,10 +166,10 @@ BOOL NodeMarker::EnterShownState(u32 nodeIndex, s32 timerIndex) {
     return TRUE;
 }
 
-BOOL NodeMarker::EnterHiddenBlinkState(u32 a, s32 b) {
-    mTimerIndex = b;
+BOOL NodeMarker::EnterHiddenBlinkState(u32 nodeIndex, s32 timerIndex) {
+    mTimerIndex = timerIndex;
     mIsVisible = 0;
-    RefreshNodePos(&mPos, a);
+    RefreshNodePos(&mPos, nodeIndex);
     return TRUE;
 }
 
@@ -180,10 +180,10 @@ void NodeMarker::AdvanceHiddenBlink(u16 *timers) {
     EnterBlinkStateByIndex(3, -1, mTimerIndex);
 }
 
-BOOL NodeMarker::EnterShownBlinkState(u32 a, s32 b) {
-    mTimerIndex = b;
+BOOL NodeMarker::EnterShownBlinkState(u32 nodeIndex, s32 timerIndex) {
+    mTimerIndex = timerIndex;
     mIsVisible = 1;
-    RefreshNodePos(&mPos, a);
+    RefreshNodePos(&mPos, nodeIndex);
     return TRUE;
 }
 
