@@ -16,8 +16,8 @@
 #include "code_01ffbbe0.h"
 #include "code_01ffc968.h"
 
-inline void *ModelRender::operator new(unsigned long a) {
-    return func_0204c0d0(a);
+inline void *ModelRender::operator new(unsigned long size) {
+    return func_0204c0d0(size);
 }
 
 const u32 gBodyModelFileIdByCharacter[2] = {0xc52c06dc, 0xc52606d6};
@@ -202,8 +202,8 @@ void CharacterModel::SetRenderUserData(void *userData) {
     }
 }
 
-void CharacterModel::Draw(MtxFx43 *matrix, Vector *scale, u32 paletteRow, BOOL d, u32 diffuseColor, u32 ambientColor,
-                          BOOL g) {
+void CharacterModel::Draw(MtxFx43 *matrix, Vector *scale, u32 paletteRow, BOOL drawFlag, u32 diffuseColor,
+                          u32 ambientColor, BOOL drawUntexturedPass) {
     NNSG3dResMatData *bodyMatData;
     NNSG3dResMatData *partMatData0;
     NNSG3dResMatData *partMatData2;
@@ -223,7 +223,7 @@ void CharacterModel::Draw(MtxFx43 *matrix, Vector *scale, u32 paletteRow, BOOL d
     u32 v8;
     u32 v9;
 
-    if (g != 0) {
+    if (drawUntexturedPass != 0) {
         paletteRow = 3;
     }
     bodyMatData = mModelSets[mBodyIndex].mBodyModel->GetMatData(0);
@@ -261,7 +261,7 @@ void CharacterModel::Draw(MtxFx43 *matrix, Vector *scale, u32 paletteRow, BOOL d
             break;
     }
     bodyModel->mDrawMatrix = *matrix;
-    if (d != 0) {
+    if (drawFlag != 0) {
         bodyModel->mRenderObject.mFlag |= 4;
         partModel->mRenderObject.mFlag |= 4;
     } else {
@@ -279,7 +279,7 @@ void CharacterModel::Draw(MtxFx43 *matrix, Vector *scale, u32 paletteRow, BOOL d
     currentAnimationObject->mFrame = mBodyFrameCounter.mFramePosition;
     currentAnimationObject->mRatio = mBlendRatio;
     otherAnimationObject->mRatio = 0x1000 - mBlendRatio;
-    if (g != 0) {
+    if (drawUntexturedPass != 0) {
         SetBodyPolygonModeTwo(bodyModel);
         bodyModel->DrawWithScale(scale);
         SetBodyPolygonModeZero(bodyModel);
@@ -320,12 +320,13 @@ void CharacterModel::Draw(MtxFx43 *matrix, Vector *scale, u32 paletteRow, BOOL d
     if ((u8) (mDrawFlags & CHARACTER_MODEL_DRAW_FLAG_CAP) != 0) {
         v8 = 29;
         NNS_G3dGeBufferOP_N(20, &v8, 1);
-        mCapModel.Draw(d, GetAnimationFrameIndexFixed(), paletteRow, diffuseColor, ambientColor, g);
+        mCapModel.Draw(drawFlag, GetAnimationFrameIndexFixed(), paletteRow, diffuseColor, ambientColor,
+                       drawUntexturedPass);
     }
     if ((u8) (mDrawFlags & CHARACTER_MODEL_DRAW_FLAG_SHELL) != 0) {
         v9 = 30;
         NNS_G3dGeBufferOP_N(20, &v9, 1);
-        mShellModel.Draw(d, paletteRow, diffuseColor, ambientColor, g);
+        mShellModel.Draw(drawFlag, paletteRow, diffuseColor, ambientColor, drawUntexturedPass);
     }
 }
 

@@ -9,8 +9,8 @@ struct NNSG3dResFileHeader;
 
 extern const u32 gArchiveSlotByEntryArchiveIndex[];
 
-BOOL TryReadTexturePaletteBase(NNSG3dResTex *a, u32 b, u32 *c);
-BOOL TryReadTextureImageParam(NNSG3dResTex *a, u32 b, u32 *c);
+BOOL TryReadTexturePaletteBase(NNSG3dResTex *texture, u32 paletteIndex, u32 *paletteBaseOut);
+BOOL TryReadTextureImageParam(NNSG3dResTex *texture, u32 textureIndex, u32 *imageParamOut);
 void InitG3d(void);
 
 extern "C" {}

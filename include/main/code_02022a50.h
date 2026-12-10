@@ -86,20 +86,20 @@ extern const SecondResourceRow gSecondResourceRows[9];
 class ReactiveObject;
 void AllocTextureOffsetFromEnd(u32 *offsetOut, s32 size);
 
-ParticleEmitter *CreateEmitterAtWithWord(u32 resourceId, Vector *position, void *c);
-void StoreEmitterWord(ParticleEmitter *particleEmitter, void *b);
-void func_02022a70(ParticleEmitter *particleEmitter, void *b);
-ParticleEmitter *CreateEmitterAtWithThreeHalfwords(u32 resourceId, Vector *position, void *c);
-void StoreEmitterThreeHalfwords(ParticleEmitter *particleEmitter, void *b);
-ParticleEmitter *CreateEmitterAtWithOptionalCallback(u32 resourceId, Vector *position, void *c,
-                                                     ParticleEmitterStoreFn d);
+ParticleEmitter *CreateEmitterAtWithWord(u32 resourceId, Vector *position, void *callbackData);
+void StoreEmitterWord(ParticleEmitter *particleEmitter, void *sourceWord);
+void func_02022a70(ParticleEmitter *particleEmitter, void *sourceWord);
+ParticleEmitter *CreateEmitterAtWithThreeHalfwords(u32 resourceId, Vector *position, void *callbackData);
+void StoreEmitterThreeHalfwords(ParticleEmitter *particleEmitter, void *sourceHalfwords);
+ParticleEmitter *CreateEmitterAtWithOptionalCallback(u32 resourceId, Vector *position, void *callbackData,
+                                                     ParticleEmitterStoreFn storeFn);
 ParticleEmitter *CreateEmitterAt(u32 resourceId, Vector *position);
 void DrawEmitterManagers(void);
 u32 LookupSecondResourceFileId(void);
 const SecondResourceRow *FindSecondResourceRow(s32 flatIndex);
 u32 AllocEmitterPoolBytes(s32 byteCount);
 void func_020232bc(ReactiveObject *reactiveObject, Vector *position);
-s32 AllocTextureOffsetFromEndCallback(s32 a);
+s32 AllocTextureOffsetFromEndCallback(s32 size);
 LoadedFile *GetEmitterResourceFile(void);
 void SetEmitterResourceFile(LoadedFile *loadedFile);
 LoadedFile *GetMgvsEmitterResourceFile(void);

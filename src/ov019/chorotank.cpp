@@ -79,8 +79,8 @@ const ColliderParams gChorotankColliderParams = {0, 0x9000, 0x8000, 0x8000, 4,
                                                  0, 0x93,   0xffde, 0,      ResolveEnemyOrPlayerContact};
 const Unk0213746cC gChorotankTireOffsets[3] = {{0, -0x9000, 0xe000}, {0, -0x9000, 0}, {0, -0x9000, -0xe000}};
 
-static inline BOOL func_ov019_0212f99c_inline(s32 a, s32 b) {
-    if (a == b) {
+static inline BOOL func_ov019_0212f99c_inline(s32 firstValue, s32 secondValue) {
+    if (firstValue == secondValue) {
         return TRUE;
     }
     return FALSE;
@@ -100,18 +100,18 @@ static inline BOOL func_ov019_0213454c_inline(ChorotankVoidNoArgFn *firstFunc, C
     return *firstFunc == *secondFunc;
 }
 
-static inline BOOL func_ov019_02135ff4_inline(s32 a, s32 b) {
-    if (a == b) {
+static inline BOOL func_ov019_02135ff4_inline(s32 firstValue, s32 secondValue) {
+    if (firstValue == secondValue) {
         return TRUE;
     }
     return FALSE;
 }
 
-static inline s32 func_ov019_02135bf4_inline(s32 a) {
-    if (a < 0) {
-        a = -a;
+static inline s32 func_ov019_02135bf4_inline(s32 value) {
+    if (value < 0) {
+        value = -value;
     }
-    return a;
+    return value;
 }
 
 Process *CreateChorotank() {
@@ -138,15 +138,15 @@ void ScrollLimitTracker::Reset(ReactiveObject *owner, s32 targetOffsetX, s32 spe
     gTileMapView->StoreScrollLimit((s16) ((mLimitX + gViewWidth[limitIndex]) >> 12), 0);
 }
 
-void ScrollLimitTracker::SetTargetOffsetX(s32 a) {
-    mTargetOffsetX = a;
-    mTargetX = a + mOwner->mPos.x;
+void ScrollLimitTracker::SetTargetOffsetX(s32 targetOffsetX) {
+    mTargetOffsetX = targetOffsetX;
+    mTargetX = targetOffsetX + mOwner->mPos.x;
     mReachedTarget = 0;
 }
 
-void ScrollLimitTracker::SetMaxSpeedAndSpeedPerCall(s32 a, s32 b) {
-    mMaxSpeed = a;
-    mSpeedPerCall = b;
+void ScrollLimitTracker::SetMaxSpeedAndSpeedPerCall(s32 maxSpeed, s32 speedPerCall) {
+    mMaxSpeed = maxSpeed;
+    mSpeedPerCall = speedPerCall;
 }
 
 void ScrollLimitTracker::Halt() {
@@ -190,17 +190,17 @@ BOOL ScrollLimitTracker::Update() {
     }
     mTargetX = mTargetOffsetX + mOwner->mPos.x;
     if (mReachedTarget == 0) {
-        s32 e = mSpeedX;
+        s32 speedMagnitude = mSpeedX;
         s32 targetX = mTargetX;
         s32 limitX = mLimitX;
-        s32 d = targetX - limitX;
-        if (d < 0) {
-            d = -d;
+        s32 distanceToTarget = targetX - limitX;
+        if (distanceToTarget < 0) {
+            distanceToTarget = -distanceToTarget;
         }
-        if (e < 0) {
-            e = -e;
+        if (speedMagnitude < 0) {
+            speedMagnitude = -speedMagnitude;
         }
-        if (d < e) {
+        if (distanceToTarget < speedMagnitude) {
             mLimitX = targetX;
             mSpeedX = 0;
             mReachedTarget = 1;
@@ -232,15 +232,15 @@ void Chorotank::SetCurrentFunc(ChorotankVoidNoArgFn newFunc) {
     (this->*mCurrentFunc)();
 }
 
-void Chorotank::SetBodyState(s32 a, s32 b) {
-    if (b == mBodyStates[a]) {
+void Chorotank::SetBodyState(s32 bodyIndex, s32 newState) {
+    if (newState == mBodyStates[bodyIndex]) {
         return;
     }
-    mBodyStateSteps[a] = -1;
-    (this->*gChorotankBodyStateFuncs[mBodyStates[a]])(a);
-    mBodyStates[a] = b;
-    mBodyStateSteps[a] = 0;
-    (this->*gChorotankBodyStateFuncs[mBodyStates[a]])(a);
+    mBodyStateSteps[bodyIndex] = -1;
+    (this->*gChorotankBodyStateFuncs[mBodyStates[bodyIndex]])(bodyIndex);
+    mBodyStates[bodyIndex] = newState;
+    mBodyStateSteps[bodyIndex] = 0;
+    (this->*gChorotankBodyStateFuncs[mBodyStates[bodyIndex]])(bodyIndex);
 }
 
 void Chorotank::SetChoropuCurrentFunc(ChorotankVoidNoArgFn newFunc) {
@@ -296,17 +296,17 @@ void Chorotank::AdvanceIntroDrive() {
         mSpeedPerCall = 0x10;
         mVelocity.x = 0x2000;
         mTargetVelocity.x = 0x2000;
-        s32 v;
+        s32 scrollTargetOffsetX;
         if (func_ov019_02135ff4_inline(slotPlayer->mPower, 0)) {
-            v = -0x34000;
+            scrollTargetOffsetX = -0x34000;
         } else if (func_ov019_02135ff4_inline(slotPlayer->mPower, SLOT_PLAYER_STATE_POWER_TINY)) {
-            v = -0x36000;
+            scrollTargetOffsetX = -0x36000;
         } else if (func_ov019_02135ff4_inline(slotPlayer->mPower, SLOT_PLAYER_STATE_POWER_GIANT)) {
-            v = -0x24000;
+            scrollTargetOffsetX = -0x24000;
         } else {
-            v = -0x34000;
+            scrollTargetOffsetX = -0x34000;
         }
-        mScrollLimitTracker.Reset(this, v, -0x2000, 0x2000, 0x10, 0);
+        mScrollLimitTracker.Reset(this, scrollTargetOffsetX, -0x2000, 0x2000, 0x10, 0);
         mRotation.mAngleX = 0;
         mIntroTimer = 0x70;
         data_ov000_020ca86c = 1;
@@ -332,14 +332,14 @@ void Chorotank::AdvanceIntroDrive() {
                 SetCurrentFunc(GetAttackFromIntroDrive());
             } else {
                 Vector effectPosition;
-                PlaneVector w;
+                PlaneVector knockBack;
                 StartDefaultActionWithGroundMove(slotPlayer);
                 data_ov000_020ca880 &= ~1;
                 gTimeRemainingGateFlags &= ~0x10;
                 mScrollLimitTracker.Reset(this, gChorotankScrollOffsetsX[0], 0, 0x400, 0x10, 0);
-                w.mX = 0x4800;
-                w.mY = 0;
-                StartKnockBackLightGrounded(slotPlayer, (s32) (&w));
+                knockBack.mX = 0x4800;
+                knockBack.mY = 0;
+                StartKnockBackLightGrounded(slotPlayer, (s32) (&knockBack));
                 mVelocity.x = 0;
                 mTargetVelocity.x = 0x400;
                 mVelocity.y = 0x3800;
@@ -516,21 +516,21 @@ void Chorotank::AdvanceSweepAcross() {
         mMainTileContact.RefreshTopContactFlags(0);
         DecayVelocityOnGround(0x300, 0x1000, 0x800);
         AdvanceBodyStates();
-        s32 v = mPos.x - ComputeViewCenterX(0);
+        s32 offsetFromViewCenterX = mPos.x - ComputeViewCenterX(0);
         if (mSweepTimer != 0) {
             mSweepTimer--;
         } else {
-            s32 w = v < 0 ? -v : v;
-            if (w < 0x20000) {
+            s32 distanceFromViewCenterX = offsetFromViewCenterX < 0 ? -offsetFromViewCenterX : offsetFromViewCenterX;
+            if (distanceFromViewCenterX < 0x20000) {
                 SetCurrentFunc(GetStopSweepFromSweepAcross());
                 return;
             }
         }
-        if (v >= 0x30000) {
+        if (offsetFromViewCenterX >= 0x30000) {
             mVelocity.x = gChorotankVelocityXBySide[1];
             return;
         }
-        if (v <= -0x30000) {
+        if (offsetFromViewCenterX <= -0x30000) {
             mVelocity.x = gChorotankVelocityXBySide[0];
         }
     }
@@ -613,9 +613,9 @@ void Chorotank::AdvanceDefeatFog() {
                 mFogState = 2;
             }
             u32 fogTableByte = mFogTableByte;
-            u32 b = fogTableByte << 24 | fogTableByte << 16 | fogTableByte << 8 | fogTableByte;
+            u32 fogWord = fogTableByte << 24 | fogTableByte << 16 | fogTableByte << 8 | fogTableByte;
             for (s32 i = 0; i < 8; i++) {
-                mFogTable[i] = b;
+                mFogTable[i] = fogWord;
             }
             G3X_SetFogTable(&mFogTable);
         } else if (mFogState == 2) {
@@ -630,9 +630,9 @@ void Chorotank::AdvanceDefeatFog() {
                 }
             }
             u32 fogTableByte = mFogTableByte;
-            u32 b = fogTableByte << 24 | fogTableByte << 16 | fogTableByte << 8 | fogTableByte;
+            u32 fogWord = fogTableByte << 24 | fogTableByte << 16 | fogTableByte << 8 | fogTableByte;
             for (s32 i = 0; i < 8; i++) {
-                mFogTable[i] = b;
+                mFogTable[i] = fogWord;
             }
             G3X_SetFogTable(&mFogTable);
         } else if (mFogState == 3) {
@@ -644,9 +644,9 @@ void Chorotank::AdvanceDefeatFog() {
                     mFogTableByte += 8;
                 }
                 u32 fogTableByte = mFogTableByte;
-                u32 b = fogTableByte << 24 | fogTableByte << 16 | fogTableByte << 8 | fogTableByte;
+                u32 fogWord = fogTableByte << 24 | fogTableByte << 16 | fogTableByte << 8 | fogTableByte;
                 for (s32 i = 0; i < 8; i++) {
-                    mFogTable[i] = b;
+                    mFogTable[i] = fogWord;
                 }
                 G3X_SetFogTable(&mFogTable);
             }
@@ -658,12 +658,12 @@ void Chorotank::AdvanceDefeatFog() {
             }
         }
         if (mFogPulseStarted != 0) {
-            Vector e(mPos);
-            e.y += gChorotankBodyOffsetsY[mLastBodyIndex];
-            mFirstDefeatEmitterEntry =
-                KeepOrCreateSecondEmitterEntry(mFirstDefeatEmitterEntry, 6, e, NULL, NULL, NULL, GetEmitterKeeper());
-            mSecondDefeatEmitterEntry =
-                KeepOrCreateSecondEmitterEntry(mSecondDefeatEmitterEntry, 7, e, NULL, NULL, NULL, GetEmitterKeeper());
+            Vector emitterPosition(mPos);
+            emitterPosition.y += gChorotankBodyOffsetsY[mLastBodyIndex];
+            mFirstDefeatEmitterEntry = KeepOrCreateSecondEmitterEntry(mFirstDefeatEmitterEntry, 6, emitterPosition,
+                                                                      NULL, NULL, NULL, GetEmitterKeeper());
+            mSecondDefeatEmitterEntry = KeepOrCreateSecondEmitterEntry(mSecondDefeatEmitterEntry, 7, emitterPosition,
+                                                                       NULL, NULL, NULL, GetEmitterKeeper());
         }
     }
 }
@@ -863,9 +863,9 @@ void Chorotank::UpdateTires() {
         func_ov000_020a0aac_inline(mTirePos, mTireVelocity);
         mRotation.mAngleX -= 0x200;
         mRotation.mAngleZ += 0x400;
-        s32 v = -0x40000 - (gViewTop[0] + gViewHeight[0]);
-        if (mTirePos.y < v) {
-            mTirePos.y = v;
+        s32 fallLimitY = -0x40000 - (gViewTop[0] + gViewHeight[0]);
+        if (mTirePos.y < fallLimitY) {
+            mTirePos.y = fallLimitY;
             mDefeated |= 0x10;
         }
         return;
@@ -887,8 +887,8 @@ void Chorotank::UpdateTires() {
     mTireRotations[2].mAngleX += mVelocity.x >> 1;
     if (mDriveSoundOn == 0) {
         mDriveSoundOn = 1;
-        ChorotankVoidNoArgFn t = GetSweepAcrossFromUpdateTires();
-        if (func_ov019_0213454c_inline(&mCurrentFunc, &t)) {
+        ChorotankVoidNoArgFn sweepAcrossFunc = GetSweepAcrossFromUpdateTires();
+        if (func_ov019_0213454c_inline(&mCurrentFunc, &sweepAcrossFunc)) {
             StartSoundId(SE_EMY_CHORO_BOUSOU, &mPos);
         }
         StartSoundId(SE_AMB_CHORO_MOVE, &mPos);
@@ -917,338 +917,342 @@ void Chorotank::UpdateTires() {
     }
 }
 
-void Chorotank::AdvanceBodyReady(s32 a) {
-    if (mBodyStateSteps[a] == 0) {
-        mBodyModels[a].StartAnimation(data_ov019_02137084[a], 0x40000000, 0x800, 0);
-        mBodyModels[a].mFrameIndexCounter.mFramePosition = 0;
-        mReadyBodyBits |= (u8) (1 << a);
-        mBodyStateSteps[a]++;
-    } else if (mBodyStateSteps[a] == -1) {
-        mReadyBodyBits &= (u8) ~(1 << a);
+void Chorotank::AdvanceBodyReady(s32 bodyIndex) {
+    if (mBodyStateSteps[bodyIndex] == 0) {
+        mBodyModels[bodyIndex].StartAnimation(data_ov019_02137084[bodyIndex], 0x40000000, 0x800, 0);
+        mBodyModels[bodyIndex].mFrameIndexCounter.mFramePosition = 0;
+        mReadyBodyBits |= (u8) (1 << bodyIndex);
+        mBodyStateSteps[bodyIndex]++;
+    } else if (mBodyStateSteps[bodyIndex] == -1) {
+        mReadyBodyBits &= (u8) ~(1 << bodyIndex);
     } else if (mPendingActivations != 0 || mPlayerOnTopTooLong != 0) {
-        ChorotankVoidNoArgFn t = GetSweepAcrossFromBodyReady();
-        if (func_ov019_0213454c_inline(&mCurrentFunc, &t)) {
-            SetBodyState(a, CHOROTANK_BODY_STATE_SWEEP_FIRE);
+        ChorotankVoidNoArgFn sweepAcrossFunc = GetSweepAcrossFromBodyReady();
+        if (func_ov019_0213454c_inline(&mCurrentFunc, &sweepAcrossFunc)) {
+            SetBodyState(bodyIndex, CHOROTANK_BODY_STATE_SWEEP_FIRE);
         }
     }
 }
 
-void Chorotank::AdvanceBodyUntilActivated(s32 a) {
-    if (mBodyStateSteps[a] == 0) {
-        mBodyModels[a].StartAnimation(data_ov019_02137090[a], 0x40000000, 0x800, 0);
-        mBodyModels[a].mFrameIndexCounter.mFramePosition = 0;
-        mBodyStateSteps[a]++;
-    } else if (mBodyStateSteps[a] != -1) {
+void Chorotank::AdvanceBodyUntilActivated(s32 bodyIndex) {
+    if (mBodyStateSteps[bodyIndex] == 0) {
+        mBodyModels[bodyIndex].StartAnimation(data_ov019_02137090[bodyIndex], 0x40000000, 0x800, 0);
+        mBodyModels[bodyIndex].mFrameIndexCounter.mFramePosition = 0;
+        mBodyStateSteps[bodyIndex]++;
+    } else if (mBodyStateSteps[bodyIndex] != -1) {
         if (mActivateNextBody != 0) {
             mActivateNextBody = 0;
             mLastBodyIndex++;
-            if (a == mLastBodyIndex) {
-                SetBodyState(a, CHOROTANK_BODY_STATE_ACTIVATE);
+            if (bodyIndex == mLastBodyIndex) {
+                SetBodyState(bodyIndex, CHOROTANK_BODY_STATE_ACTIVATE);
             }
         }
     }
 }
 
-void Chorotank::AdvanceBodyFlipSide(s32 a) {
-    if (mBodyStateSteps[a] == 0) {
-        mBodyModels[a].StartAnimation(data_ov019_02137084[a], 0x40000000, 0x800, 0);
-        mBodyModels[a].mFrameIndexCounter.mFramePosition = 0;
-        mBodySides[a] ^= 1;
+void Chorotank::AdvanceBodyFlipSide(s32 bodyIndex) {
+    if (mBodyStateSteps[bodyIndex] == 0) {
+        mBodyModels[bodyIndex].StartAnimation(data_ov019_02137084[bodyIndex], 0x40000000, 0x800, 0);
+        mBodyModels[bodyIndex].mFrameIndexCounter.mFramePosition = 0;
+        mBodySides[bodyIndex] ^= 1;
         StartSoundId(SE_OBJ_CHORO_HOUDAI_TURN, &mPos);
-        mBodyStateSteps[a]++;
-    } else if (mBodyStateSteps[a] != -1) {
-        mBodyRotations[a].mAngleY += gChorotankBodyYawStepsBySide[mLastBodyIndex + a][mBodySides[a]];
-        u8 bodySide = mBodySides[a];
-        if ((bodySide != 0 && mBodyRotations[a].mAngleY < gChorotankFacingAngleY[bodySide]) ||
-            (bodySide == 0 && mBodyRotations[a].mAngleY > gChorotankFacingAngleY[bodySide])) {
-            mBodyRotations[a].mAngleY = gChorotankFacingAngleY[bodySide];
-            SetBodyState(a, CHOROTANK_BODY_STATE_READY);
+        mBodyStateSteps[bodyIndex]++;
+    } else if (mBodyStateSteps[bodyIndex] != -1) {
+        mBodyRotations[bodyIndex].mAngleY +=
+            gChorotankBodyYawStepsBySide[mLastBodyIndex + bodyIndex][mBodySides[bodyIndex]];
+        u8 bodySide = mBodySides[bodyIndex];
+        if ((bodySide != 0 && mBodyRotations[bodyIndex].mAngleY < gChorotankFacingAngleY[bodySide]) ||
+            (bodySide == 0 && mBodyRotations[bodyIndex].mAngleY > gChorotankFacingAngleY[bodySide])) {
+            mBodyRotations[bodyIndex].mAngleY = gChorotankFacingAngleY[bodySide];
+            SetBodyState(bodyIndex, CHOROTANK_BODY_STATE_READY);
         }
     }
 }
 
-void Chorotank::CreateBodyShotEmitters(s32 a) {
-    Vector e;
+void Chorotank::CreateBodyShotEmitters(s32 bodyIndex) {
+    Vector emitterPosition;
     {
-        Vector vectorSum = ComputeVectorSum(mPos, mBodyPos[a]);
-        e = vectorSum;
+        Vector vectorSum = ComputeVectorSum(mPos, mBodyPos[bodyIndex]);
+        emitterPosition = vectorSum;
     }
-    e.z += 0x5000;
-    if ((mBodyRotations[a].mAngleY & 0x8000) != 0) {
-        e.x -= gChorotankBodyEmitterOffsetsX[a] << 12;
-        CreateSecondEmitterAt(0x16, e);
-        CreateSecondEmitterAt(0x19, e);
+    emitterPosition.z += 0x5000;
+    if ((mBodyRotations[bodyIndex].mAngleY & 0x8000) != 0) {
+        emitterPosition.x -= gChorotankBodyEmitterOffsetsX[bodyIndex] << 12;
+        CreateSecondEmitterAt(0x16, emitterPosition);
+        CreateSecondEmitterAt(0x19, emitterPosition);
     } else {
-        e.x += gChorotankBodyEmitterOffsetsX[a] << 12;
-        CreateSecondEmitterAt(0x1b, e);
-        CreateSecondEmitterAt(0x1e, e);
+        emitterPosition.x += gChorotankBodyEmitterOffsetsX[bodyIndex] << 12;
+        CreateSecondEmitterAt(0x1b, emitterPosition);
+        CreateSecondEmitterAt(0x1e, emitterPosition);
     }
 }
 
-void Chorotank::KeepBodyShotEmitters(s32 a) {
-    Vector e;
-    if (mShotEmitterTimers[a] != 0) {
-        mShotEmitterTimers[a]--;
+void Chorotank::KeepBodyShotEmitters(s32 bodyIndex) {
+    Vector emitterPosition;
+    if (mShotEmitterTimers[bodyIndex] != 0) {
+        mShotEmitterTimers[bodyIndex]--;
         {
-            Vector vectorSum = ComputeVectorSum(mPos, mBodyPos[a]);
-            e = vectorSum;
+            Vector vectorSum = ComputeVectorSum(mPos, mBodyPos[bodyIndex]);
+            emitterPosition = vectorSum;
         }
-        e.z += 0x5000;
-        if ((mBodyRotations[a].mAngleY & 0x8000) != 0) {
-            e.x -= gChorotankBodyEmitterOffsetsX[a] << 12;
-            mFirstLeftShotEmitterEntries[a] =
-                KeepOrCreateSecondEmitterEntry(mFirstLeftShotEmitterEntries[a], 0x17, e, NULL, NULL, NULL, NULL);
-            mSecondLeftShotEmitterEntries[a] =
-                KeepOrCreateSecondEmitterEntry(mSecondLeftShotEmitterEntries[a], 0x18, e, NULL, NULL, NULL, NULL);
+        emitterPosition.z += 0x5000;
+        if ((mBodyRotations[bodyIndex].mAngleY & 0x8000) != 0) {
+            emitterPosition.x -= gChorotankBodyEmitterOffsetsX[bodyIndex] << 12;
+            mFirstLeftShotEmitterEntries[bodyIndex] = KeepOrCreateSecondEmitterEntry(
+                mFirstLeftShotEmitterEntries[bodyIndex], 0x17, emitterPosition, NULL, NULL, NULL, NULL);
+            mSecondLeftShotEmitterEntries[bodyIndex] = KeepOrCreateSecondEmitterEntry(
+                mSecondLeftShotEmitterEntries[bodyIndex], 0x18, emitterPosition, NULL, NULL, NULL, NULL);
         } else {
-            e.x += gChorotankBodyEmitterOffsetsX[a] << 12;
-            mFirstRightShotEmitterEntries[a] =
-                KeepOrCreateSecondEmitterEntry(mFirstRightShotEmitterEntries[a], 0x1c, e, NULL, NULL, NULL, NULL);
-            mSecondRightShotEmitterEntries[a] =
-                KeepOrCreateSecondEmitterEntry(mSecondRightShotEmitterEntries[a], 0x1d, e, NULL, NULL, NULL, NULL);
+            emitterPosition.x += gChorotankBodyEmitterOffsetsX[bodyIndex] << 12;
+            mFirstRightShotEmitterEntries[bodyIndex] = KeepOrCreateSecondEmitterEntry(
+                mFirstRightShotEmitterEntries[bodyIndex], 0x1c, emitterPosition, NULL, NULL, NULL, NULL);
+            mSecondRightShotEmitterEntries[bodyIndex] = KeepOrCreateSecondEmitterEntry(
+                mSecondRightShotEmitterEntries[bodyIndex], 0x1d, emitterPosition, NULL, NULL, NULL, NULL);
         }
     }
 }
 
-void Chorotank::KeepBodyTrailEmitters(s32 a) {
-    Vector e;
-    if (mTrailEmitterTimers[a] != 0) {
-        mTrailEmitterTimers[a]--;
+void Chorotank::KeepBodyTrailEmitters(s32 bodyIndex) {
+    Vector emitterPosition;
+    if (mTrailEmitterTimers[bodyIndex] != 0) {
+        mTrailEmitterTimers[bodyIndex]--;
         {
-            Vector vectorSum = ComputeVectorSum(mPos, mBodyPos[a]);
-            e = vectorSum;
+            Vector vectorSum = ComputeVectorSum(mPos, mBodyPos[bodyIndex]);
+            emitterPosition = vectorSum;
         }
-        e.z += 0x5000;
-        if ((mBodyRotations[a].mAngleY & 0x8000) != 0) {
-            e.x -= gChorotankBodyEmitterOffsetsX[a] << 12;
-            mLeftTrailEmitterEntries[a] =
-                KeepOrCreateSecondEmitterEntry(mLeftTrailEmitterEntries[a], 0x1a, e, NULL, NULL, NULL, NULL);
+        emitterPosition.z += 0x5000;
+        if ((mBodyRotations[bodyIndex].mAngleY & 0x8000) != 0) {
+            emitterPosition.x -= gChorotankBodyEmitterOffsetsX[bodyIndex] << 12;
+            mLeftTrailEmitterEntries[bodyIndex] = KeepOrCreateSecondEmitterEntry(
+                mLeftTrailEmitterEntries[bodyIndex], 0x1a, emitterPosition, NULL, NULL, NULL, NULL);
         } else {
-            e.x += gChorotankBodyEmitterOffsetsX[a] << 12;
-            mRightTrailEmitterEntries[a] =
-                KeepOrCreateSecondEmitterEntry(mRightTrailEmitterEntries[a], 0x1f, e, NULL, NULL, NULL, NULL);
+            emitterPosition.x += gChorotankBodyEmitterOffsetsX[bodyIndex] << 12;
+            mRightTrailEmitterEntries[bodyIndex] = KeepOrCreateSecondEmitterEntry(
+                mRightTrailEmitterEntries[bodyIndex], 0x1f, emitterPosition, NULL, NULL, NULL, NULL);
         }
     }
 }
 
-void Chorotank::AdvanceBodyFire(s32 a) {
-    Vector e;
-    if (mBodyStateSteps[a] == 0) {
-        mBodyModels[a].StartAnimation(gChorotankFireAnimationIndices[a], 0x40000000, 0x800, 0);
-        mBodyModels[a].mFrameIndexCounter.mFramePosition = 0;
-        mShotEmitterTimers[a] = 0;
-        mTrailEmitterTimers[a] = 0;
-        mBodyStateSteps[a]++;
-    } else if (mBodyStateSteps[a] != -1) {
-        u8 *fireTimer = &mFireTimers[a];
+void Chorotank::AdvanceBodyFire(s32 bodyIndex) {
+    Vector shotPosition;
+    if (mBodyStateSteps[bodyIndex] == 0) {
+        mBodyModels[bodyIndex].StartAnimation(gChorotankFireAnimationIndices[bodyIndex], 0x40000000, 0x800, 0);
+        mBodyModels[bodyIndex].mFrameIndexCounter.mFramePosition = 0;
+        mShotEmitterTimers[bodyIndex] = 0;
+        mTrailEmitterTimers[bodyIndex] = 0;
+        mBodyStateSteps[bodyIndex]++;
+    } else if (mBodyStateSteps[bodyIndex] != -1) {
+        u8 *fireTimer = &mFireTimers[bodyIndex];
         if (*fireTimer != 0) {
             (*fireTimer)--;
             if (mPendingActivations != 0 || mPlayerOnTopTooLong != 0) {
-                SetBodyState(a, CHOROTANK_BODY_STATE_READY);
+                SetBodyState(bodyIndex, CHOROTANK_BODY_STATE_READY);
             }
             return;
         } else {
-            mBodyModels[a].mFrameIndexCounter.AdvanceFrame();
-            if (gChorotankFireAnimationIndices[a] == mBodyModels[a].mAnimationIndex) {
-                if (mBodyModels[a].mFrameIndexCounter.IsAtEnd() != 0) {
-                    mBodyModels[a].StartAnimation(data_ov019_02137084[a], 0x40000000, 0x800, 0);
-                    mBodyModels[a].mFrameIndexCounter.mFramePosition = 0;
-                    e.x = mPos.x + mShotNodeOffsets[a].x + gSignByDirection[mBodySides[a]] * 0xd000;
-                    e.y = mPos.y + mShotNodeOffsets[a].y;
-                    e.z = 0;
-                    StartSoundId(SE_EMY_CHORO_SHOT, &e);
+            mBodyModels[bodyIndex].mFrameIndexCounter.AdvanceFrame();
+            if (gChorotankFireAnimationIndices[bodyIndex] == mBodyModels[bodyIndex].mAnimationIndex) {
+                if (mBodyModels[bodyIndex].mFrameIndexCounter.IsAtEnd() != 0) {
+                    mBodyModels[bodyIndex].StartAnimation(data_ov019_02137084[bodyIndex], 0x40000000, 0x800, 0);
+                    mBodyModels[bodyIndex].mFrameIndexCounter.mFramePosition = 0;
+                    shotPosition.x =
+                        mPos.x + mShotNodeOffsets[bodyIndex].x + gSignByDirection[mBodySides[bodyIndex]] * 0xd000;
+                    shotPosition.y = mPos.y + mShotNodeOffsets[bodyIndex].y;
+                    shotPosition.z = 0;
+                    StartSoundId(SE_EMY_CHORO_SHOT, &shotPosition);
                 }
             } else {
-                if (mBodyModels[a].mFrameIndexCounter.IsAtEnd() != 0) {
-                    SetBodyState(a, CHOROTANK_BODY_STATE_READY);
+                if (mBodyModels[bodyIndex].mFrameIndexCounter.IsAtEnd() != 0) {
+                    SetBodyState(bodyIndex, CHOROTANK_BODY_STATE_READY);
                 } else {
-                    if (mBodyModels[a].mFrameIndexCounter.mFramePosition == 0x7000) {
-                        e.x = mPos.x + mShotNodeOffsets[a].x + gSignByDirection[(s64) mBodySides[a]] * 0xd000;
-                        e.y = mPos.y + mShotNodeOffsets[a].y;
-                        e.z = 0;
-                        WorldObject *smallShot =
-                            (WorldObject *) TryCreateSmallShotBelowCount(&e, mBodySides[a] << 4 | 0x10000001, 0);
-                        smallShot->mVelocity.x = gChorotankSmallShotVelocityX[mBodySides[a]];
+                    if (mBodyModels[bodyIndex].mFrameIndexCounter.mFramePosition == 0x7000) {
+                        shotPosition.x = mPos.x + mShotNodeOffsets[bodyIndex].x +
+                                         gSignByDirection[(s64) mBodySides[bodyIndex]] * 0xd000;
+                        shotPosition.y = mPos.y + mShotNodeOffsets[bodyIndex].y;
+                        shotPosition.z = 0;
+                        WorldObject *smallShot = (WorldObject *) TryCreateSmallShotBelowCount(
+                            &shotPosition, mBodySides[bodyIndex] << 4 | 0x10000001, 0);
+                        smallShot->mVelocity.x = gChorotankSmallShotVelocityX[mBodySides[bodyIndex]];
                         StartShakeOnMatchingSlots(4, mContainingRectId);
-                        CreateBodyShotEmitters(a);
-                        mShotEmitterTimers[a] = 6;
-                        mTrailEmitterTimers[a] = 0x41;
+                        CreateBodyShotEmitters(bodyIndex);
+                        mShotEmitterTimers[bodyIndex] = 6;
+                        mTrailEmitterTimers[bodyIndex] = 0x41;
                         StartShakeOnMatchingSlots(4, mContainingRectId);
                     }
-                    KeepBodyShotEmitters(a);
+                    KeepBodyShotEmitters(bodyIndex);
                 }
             }
         }
     }
 }
 
-void Chorotank::AdvanceBodySweepFire(s32 a) {
+void Chorotank::AdvanceBodySweepFire(s32 bodyIndex) {
     Vector position;
-    if (mBodyStateSteps[a] == 0) {
-        mBodyModels[a].StartAnimation(data_ov019_02137084[a], 0x40000000, 0x800, 0);
-        mBodyModels[a].mFrameIndexCounter.mFramePosition = 0;
-        mShotEmitterTimers[a] = 0;
-        mBodyAngleSpeeds[a] = gChorotankAngleSpeedsBySide[a][mBodySides[a]];
-        mBodyColliders[a].mOptionFlags = BOUNDS_OPTION_FLAG_NO_ATTACHED_X_SHIFT;
-        mSweepShotTimers[a] = 0;
+    if (mBodyStateSteps[bodyIndex] == 0) {
+        mBodyModels[bodyIndex].StartAnimation(data_ov019_02137084[bodyIndex], 0x40000000, 0x800, 0);
+        mBodyModels[bodyIndex].mFrameIndexCounter.mFramePosition = 0;
+        mShotEmitterTimers[bodyIndex] = 0;
+        mBodyAngleSpeeds[bodyIndex] = gChorotankAngleSpeedsBySide[bodyIndex][mBodySides[bodyIndex]];
+        mBodyColliders[bodyIndex].mOptionFlags = BOUNDS_OPTION_FLAG_NO_ATTACHED_X_SHIFT;
+        mSweepShotTimers[bodyIndex] = 0;
         mSweepShotTimer = 0;
-        mBodyStateSteps[a]++;
-    } else if (mBodyStateSteps[a] == -1) {
-        mBodyColliders[a].mOptionFlags = 0;
+        mBodyStateSteps[bodyIndex]++;
+    } else if (mBodyStateSteps[bodyIndex] == -1) {
+        mBodyColliders[bodyIndex].mOptionFlags = 0;
     } else {
-        mBodyRotations[a].mAngleY += mBodyAngleSpeeds[a];
+        mBodyRotations[bodyIndex].mAngleY += mBodyAngleSpeeds[bodyIndex];
         if (mSweepTimer != 0) {
             if (mSweepShotTimer != 0) {
                 mSweepShotTimer--;
-            } else if (mSweepShotTimers[a] != 0) {
-                mSweepShotTimers[a]--;
+            } else if (mSweepShotTimers[bodyIndex] != 0) {
+                mSweepShotTimers[bodyIndex]--;
             } else {
-                s16 angleY = mBodyRotations[a].mAngleY;
+                s16 angleY = mBodyRotations[bodyIndex].mAngleY;
                 if (gChorotankFacingAngleY[1] - 0x280 < angleY && angleY < gChorotankFacingAngleY[1] + 0x280) {
-                    position.x = mPos.x + mShotNodeOffsets[a].x - 0xd000;
+                    position.x = mPos.x + mShotNodeOffsets[bodyIndex].x - 0xd000;
                     position.z = 0;
-                    position.y = mPos.y + mShotNodeOffsets[a].y;
+                    position.y = mPos.y + mShotNodeOffsets[bodyIndex].y;
                     WorldObject *smallShot = (WorldObject *) TryCreateSmallShotBelowCount(&position, 0x20000011, 0);
                     smallShot->mVelocity.x = -0x2800;
-                    mSweepShotTimers[a] = 6;
-                    CreateBodyShotEmitters(a);
-                    mShotEmitterTimers[a] = 6;
+                    mSweepShotTimers[bodyIndex] = 6;
+                    CreateBodyShotEmitters(bodyIndex);
+                    mShotEmitterTimers[bodyIndex] = 6;
                     StartShakeOnMatchingSlots(4, mContainingRectId);
                     mSweepShotTimer = 0x10;
                 } else if (gChorotankFacingAngleY[0] - 0x280 < angleY && angleY < gChorotankFacingAngleY[0] + 0x280) {
-                    position.x = mPos.x + mShotNodeOffsets[a].x + 0xd000;
+                    position.x = mPos.x + mShotNodeOffsets[bodyIndex].x + 0xd000;
                     position.z = 0;
-                    position.y = mPos.y + mShotNodeOffsets[a].y;
+                    position.y = mPos.y + mShotNodeOffsets[bodyIndex].y;
                     WorldObject *smallShot = (WorldObject *) TryCreateSmallShotBelowCount(&position, 0x20000001, 0);
                     smallShot->mVelocity.x = 0x2000;
-                    mSweepShotTimers[a] = 6;
-                    CreateBodyShotEmitters(a);
-                    mShotEmitterTimers[a] = 6;
+                    mSweepShotTimers[bodyIndex] = 6;
+                    CreateBodyShotEmitters(bodyIndex);
+                    mShotEmitterTimers[bodyIndex] = 6;
                     StartShakeOnMatchingSlots(4, mContainingRectId);
                     mSweepShotTimer = 0x10;
                 }
             }
-            KeepBodyShotEmitters(a);
+            KeepBodyShotEmitters(bodyIndex);
         } else {
-            u8 c = (mBodyAngleSpeeds[a] & 0x8000) >> 15;
-            mBodyAngleSpeeds[a] += gChorotankAngleSpeedSteps[a][c];
-            s16 bodyAngleSpeed = mBodyAngleSpeeds[a];
-            if ((bodyAngleSpeed > 0 && bodyAngleSpeed < gChorotankAngleSpeedLimits[c]) ||
-                (bodyAngleSpeed < 0 && bodyAngleSpeed > gChorotankAngleSpeedLimits[c])) {
-                mBodyAngleSpeeds[a] = gChorotankAngleSpeedLimits[c];
+            u8 angleSpeedSign = (mBodyAngleSpeeds[bodyIndex] & 0x8000) >> 15;
+            mBodyAngleSpeeds[bodyIndex] += gChorotankAngleSpeedSteps[bodyIndex][angleSpeedSign];
+            s16 bodyAngleSpeed = mBodyAngleSpeeds[bodyIndex];
+            if ((bodyAngleSpeed > 0 && bodyAngleSpeed < gChorotankAngleSpeedLimits[angleSpeedSign]) ||
+                (bodyAngleSpeed < 0 && bodyAngleSpeed > gChorotankAngleSpeedLimits[angleSpeedSign])) {
+                mBodyAngleSpeeds[bodyIndex] = gChorotankAngleSpeedLimits[angleSpeedSign];
             }
-            s32 d = mBodyRotations[a].mAngleY - gChorotankFacingAngleY[mBodySides[a]];
-            if (d < 0) {
-                d = -d;
+            s32 angleOffsetFromFacing =
+                mBodyRotations[bodyIndex].mAngleY - gChorotankFacingAngleY[mBodySides[bodyIndex]];
+            if (angleOffsetFromFacing < 0) {
+                angleOffsetFromFacing = -angleOffsetFromFacing;
             }
-            if (d <= 0x280) {
-                mBodyRotations[a].mAngleY = gChorotankFacingAngleY[mBodySides[a]];
+            if (angleOffsetFromFacing <= 0x280) {
+                mBodyRotations[bodyIndex].mAngleY = gChorotankFacingAngleY[mBodySides[bodyIndex]];
                 if (mPlayerOnTopTooLong != 0) {
                     mBodyActivating = 0;
-                    SetBodyState(a, CHOROTANK_BODY_STATE_READY);
+                    SetBodyState(bodyIndex, CHOROTANK_BODY_STATE_READY);
                 } else {
-                    SetBodyState(a, CHOROTANK_BODY_STATE_REQUEST_NEXT);
+                    SetBodyState(bodyIndex, CHOROTANK_BODY_STATE_REQUEST_NEXT);
                 }
             }
         }
     }
 }
 
-void Chorotank::AdvanceBodyRequestNext(s32 a) {
-    s8 *bodyStateStep = &mBodyStateSteps[a];
+void Chorotank::AdvanceBodyRequestNext(s32 bodyIndex) {
+    s8 *bodyStateStep = &mBodyStateSteps[bodyIndex];
     if (*bodyStateStep == 0) {
-        mBodyModels[a].StartAnimation(data_ov019_02137084[a], 0x40000000, 0x800, 0);
-        mBodyModels[a].mFrameIndexCounter.mFramePosition = 0;
+        mBodyModels[bodyIndex].StartAnimation(data_ov019_02137084[bodyIndex], 0x40000000, 0x800, 0);
+        mBodyModels[bodyIndex].mFrameIndexCounter.mFramePosition = 0;
         if (mLastBodyIndex < 2) {
             mActivateNextBody = 1;
         }
         (*bodyStateStep)++;
     } else if (*bodyStateStep != -1) {
         if (mBodyActivating == 0) {
-            SetBodyState(a, CHOROTANK_BODY_STATE_READY);
+            SetBodyState(bodyIndex, CHOROTANK_BODY_STATE_READY);
         }
     }
 }
 
-void Chorotank::AdvanceBodyActivate(s32 a) {
-    s8 *bodyStateStep = &mBodyStateSteps[a];
-    s16 b;
+void Chorotank::AdvanceBodyActivate(s32 bodyIndex) {
+    s8 *bodyStateStep = &mBodyStateSteps[bodyIndex];
+    s16 facingAngleY;
     if (*bodyStateStep == 0) {
-        mBodyModels[a].StartAnimation(data_ov019_02137090[a], 0x40000000, 0x800, 0);
-        mBodyModels[a].mFrameIndexCounter.mFramePosition = 0;
-        mBodySides[a] = mBodySides[a - 1] ^ 1;
-        b = gChorotankFacingAngleY[mBodySides[a]];
-        mBodyRotations[a].mAngleX = 0;
-        mBodyRotations[a].mAngleY = b;
-        mBodyRotations[a].mAngleZ = 0;
+        mBodyModels[bodyIndex].StartAnimation(data_ov019_02137090[bodyIndex], 0x40000000, 0x800, 0);
+        mBodyModels[bodyIndex].mFrameIndexCounter.mFramePosition = 0;
+        mBodySides[bodyIndex] = mBodySides[bodyIndex - 1] ^ 1;
+        facingAngleY = gChorotankFacingAngleY[mBodySides[bodyIndex]];
+        mBodyRotations[bodyIndex].mAngleX = 0;
+        mBodyRotations[bodyIndex].mAngleY = facingAngleY;
+        mBodyRotations[bodyIndex].mAngleZ = 0;
         mBodyActivating = 1;
-        mBodyColliderHalfSizes[a].mX = gChorotankBodyColliderHalfSizes[(a - 1) * 2];
-        mBodyColliderHalfSizes[a].mY = gChorotankBodyColliderHalfSizes[(a - 1) * 2 + 1];
-        mBodyColliderBounds[a].mLeft = mBodyPos[a].x - mBodyColliderHalfSizes[a].mX;
-        mBodyColliderBounds[a].mTop = mBodyPos[a].y + mBodyColliderHalfSizes[a].mY;
-        mBodyColliderBounds[a].mRight = mBodyPos[a].x + mBodyColliderHalfSizes[a].mX;
-        mBodyColliderBounds[a].mBottom = mBodyPos[a].y - mBodyColliderHalfSizes[a].mY;
-        mBodyColliderBounds[a].mTopContactFunc = ResolveBodyTopContact;
-        mBodyColliderBounds[a].mUndersideContactFunc = (BoundsContactFn) ExplodeBombheiOnContact;
-        mBodyColliderBounds[a].mSideContactFunc = (BoundsContactFn) gChorotankBodySideContactFuncs[a];
-        mBodyColliders[a].InitFromRecord(this, &mBodyColliderBounds[a], 0, 0, &mScale);
-        mBodyColliders[a].AddToList();
-        mShotColliderHalfSizes[a].mX = gChorotankShotColliderHalfSizes[(a - 1) * 2];
-        mShotColliderHalfSizes[a].mY = gChorotankShotColliderHalfSizes[(a - 1) * 2 + 1];
-        mShotColliderBounds[a].mLeft = mShotNodeOffsets[a].x - mShotColliderHalfSizes[a].mX;
-        mShotColliderBounds[a].mTop = mShotNodeOffsets[a].y + mShotColliderHalfSizes[a].mY;
-        mShotColliderBounds[a].mRight = mShotNodeOffsets[a].x + mShotColliderHalfSizes[a].mX;
-        mShotColliderBounds[a].mBottom = mShotNodeOffsets[a].y - mShotColliderHalfSizes[a].mY;
-        mShotColliderBounds[a].mTopContactFunc = ResolveBodyTopContact;
-        mShotColliderBounds[a].mUndersideContactFunc = (BoundsContactFn) ExplodeBombheiOnContact;
-        mShotColliderBounds[a].mSideContactFunc = (BoundsContactFn) gChorotankShotSideContactFuncs[a];
-        mShotColliders[a].InitFromRecord(this, &mShotColliderBounds[a], 0, 0, &mScale);
-        mShotColliders[a].AddToList();
+        mBodyColliderHalfSizes[bodyIndex].mX = gChorotankBodyColliderHalfSizes[(bodyIndex - 1) * 2];
+        mBodyColliderHalfSizes[bodyIndex].mY = gChorotankBodyColliderHalfSizes[(bodyIndex - 1) * 2 + 1];
+        mBodyColliderBounds[bodyIndex].mLeft = mBodyPos[bodyIndex].x - mBodyColliderHalfSizes[bodyIndex].mX;
+        mBodyColliderBounds[bodyIndex].mTop = mBodyPos[bodyIndex].y + mBodyColliderHalfSizes[bodyIndex].mY;
+        mBodyColliderBounds[bodyIndex].mRight = mBodyPos[bodyIndex].x + mBodyColliderHalfSizes[bodyIndex].mX;
+        mBodyColliderBounds[bodyIndex].mBottom = mBodyPos[bodyIndex].y - mBodyColliderHalfSizes[bodyIndex].mY;
+        mBodyColliderBounds[bodyIndex].mTopContactFunc = ResolveBodyTopContact;
+        mBodyColliderBounds[bodyIndex].mUndersideContactFunc = (BoundsContactFn) ExplodeBombheiOnContact;
+        mBodyColliderBounds[bodyIndex].mSideContactFunc = (BoundsContactFn) gChorotankBodySideContactFuncs[bodyIndex];
+        mBodyColliders[bodyIndex].InitFromRecord(this, &mBodyColliderBounds[bodyIndex], 0, 0, &mScale);
+        mBodyColliders[bodyIndex].AddToList();
+        mShotColliderHalfSizes[bodyIndex].mX = gChorotankShotColliderHalfSizes[(bodyIndex - 1) * 2];
+        mShotColliderHalfSizes[bodyIndex].mY = gChorotankShotColliderHalfSizes[(bodyIndex - 1) * 2 + 1];
+        mShotColliderBounds[bodyIndex].mLeft = mShotNodeOffsets[bodyIndex].x - mShotColliderHalfSizes[bodyIndex].mX;
+        mShotColliderBounds[bodyIndex].mTop = mShotNodeOffsets[bodyIndex].y + mShotColliderHalfSizes[bodyIndex].mY;
+        mShotColliderBounds[bodyIndex].mRight = mShotNodeOffsets[bodyIndex].x + mShotColliderHalfSizes[bodyIndex].mX;
+        mShotColliderBounds[bodyIndex].mBottom = mShotNodeOffsets[bodyIndex].y - mShotColliderHalfSizes[bodyIndex].mY;
+        mShotColliderBounds[bodyIndex].mTopContactFunc = ResolveBodyTopContact;
+        mShotColliderBounds[bodyIndex].mUndersideContactFunc = (BoundsContactFn) ExplodeBombheiOnContact;
+        mShotColliderBounds[bodyIndex].mSideContactFunc = (BoundsContactFn) gChorotankShotSideContactFuncs[bodyIndex];
+        mShotColliders[bodyIndex].InitFromRecord(this, &mShotColliderBounds[bodyIndex], 0, 0, &mScale);
+        mShotColliders[bodyIndex].AddToList();
         (*bodyStateStep)++;
     } else if (*bodyStateStep == -1) {
         mBodyActivating = 0;
         mPendingActivations--;
     } else {
-        FrameCounter *frameIndexCounter = &mBodyModels[a].mFrameIndexCounter;
+        FrameCounter *frameIndexCounter = &mBodyModels[bodyIndex].mFrameIndexCounter;
         frameIndexCounter->AdvanceFrame();
-        if (mBodyModels[a].mFrameIndexCounter.IsAtEnd() != 0) {
-            SetBodyState(a, CHOROTANK_BODY_STATE_READY);
+        if (mBodyModels[bodyIndex].mFrameIndexCounter.IsAtEnd() != 0) {
+            SetBodyState(bodyIndex, CHOROTANK_BODY_STATE_READY);
             return;
         }
-        if (mBodyModels[a].mFrameIndexCounter.mFramePosition == 0x5000) {
+        if (mBodyModels[bodyIndex].mFrameIndexCounter.mFramePosition == 0x5000) {
             StartShakeOnMatchingSlots(2, mContainingRectId);
             StartSoundId(SE_OBJ_CHORO_HOUDAI_GROW, &mPos);
         }
     }
 }
 
-void Chorotank::AdvanceBodyFallAway(s32 a) {
-    if (mBodyStateSteps[a] == 0) {
+void Chorotank::AdvanceBodyFallAway(s32 bodyIndex) {
+    if (mBodyStateSteps[bodyIndex] == 0) {
         if (mDefeatedByGiant != 0) {
-            mBodyVelocities[a].x = gSignByDirection[mContactSide] * gChorotankGiantFallVelocitiesX[a];
-            mBodyVelocities[a].y = gChorotankGiantFallVelocitiesY[a];
+            mBodyVelocities[bodyIndex].x = gSignByDirection[mContactSide] * gChorotankGiantFallVelocitiesX[bodyIndex];
+            mBodyVelocities[bodyIndex].y = gChorotankGiantFallVelocitiesY[bodyIndex];
         } else {
-            mBodyVelocities[a].x = gChorotankFallVelocitiesX[a];
-            mBodyVelocities[a].y = gChorotankFallVelocitiesY[a];
+            mBodyVelocities[bodyIndex].x = gChorotankFallVelocitiesX[bodyIndex];
+            mBodyVelocities[bodyIndex].y = gChorotankFallVelocitiesY[bodyIndex];
         }
-        mBodyVelocities[a].z = 0;
-        mBodyColliders[a].RemoveFromList();
-        mShotColliders[a].RemoveFromList();
-        mBodyPos[a].x = mPos.x;
-        mBodyPos[a].y = mPos.y;
-        mBodyPos[a].z = mPos.z;
-        mBodyPos[a].y += gChorotankBodyOffsetsY[a];
-        mBodyStateSteps[a]++;
-    } else if (mBodyStateSteps[a] != -1) {
-        if ((mDefeated & (1 << a)) == 0) {
-            mBodyVelocities[a].y -= 0x300;
-            func_ov000_020a0aac_inline(mBodyPos[a], mBodyVelocities[a]);
-            mBodyRotations[a].mAngleX += gChorotankFallSpinStepsX[a];
-            mBodyRotations[a].mAngleZ += gChorotankFallSpinStepsZ[a];
-            s32 v = -0x40000 - (gViewTop[0] + gViewHeight[0]);
-            if (mBodyPos[a].y < v) {
-                mBodyPos[a].y = v;
-                mDefeated |= 1 << a;
+        mBodyVelocities[bodyIndex].z = 0;
+        mBodyColliders[bodyIndex].RemoveFromList();
+        mShotColliders[bodyIndex].RemoveFromList();
+        mBodyPos[bodyIndex].x = mPos.x;
+        mBodyPos[bodyIndex].y = mPos.y;
+        mBodyPos[bodyIndex].z = mPos.z;
+        mBodyPos[bodyIndex].y += gChorotankBodyOffsetsY[bodyIndex];
+        mBodyStateSteps[bodyIndex]++;
+    } else if (mBodyStateSteps[bodyIndex] != -1) {
+        if ((mDefeated & (1 << bodyIndex)) == 0) {
+            mBodyVelocities[bodyIndex].y -= 0x300;
+            func_ov000_020a0aac_inline(mBodyPos[bodyIndex], mBodyVelocities[bodyIndex]);
+            mBodyRotations[bodyIndex].mAngleX += gChorotankFallSpinStepsX[bodyIndex];
+            mBodyRotations[bodyIndex].mAngleZ += gChorotankFallSpinStepsZ[bodyIndex];
+            s32 fallLimitY = -0x40000 - (gViewTop[0] + gViewHeight[0]);
+            if (mBodyPos[bodyIndex].y < fallLimitY) {
+                mBodyPos[bodyIndex].y = fallLimitY;
+                mDefeated |= 1 << bodyIndex;
             }
         }
     }
@@ -1262,11 +1266,11 @@ void Chorotank::AdvanceBodyStates() {
 }
 
 void Chorotank::UpdateChoropuFallSpeed() {
-    s32 v = mChoropuVelocity.y + mChoropuGravity;
-    if (v < mChoropuMinVelocity.y) {
-        v = mChoropuMinVelocity.y;
+    s32 newVelocityY = mChoropuVelocity.y + mChoropuGravity;
+    if (newVelocityY < mChoropuMinVelocity.y) {
+        newVelocityY = mChoropuMinVelocity.y;
     }
-    mChoropuVelocity.y = v;
+    mChoropuVelocity.y = newVelocityY;
 }
 
 void Chorotank::AdvanceChoropuReady() {
@@ -1293,11 +1297,11 @@ void Chorotank::AdvanceChoropuReady() {
         ApproachTargetAngle(&mChoropuRotation.mAngleY, gChorotankChoropuAngleY[mChoropuFacing], 0x100);
         mChoropuModel.mFrameIndexCounter.AdvanceFrame();
         if (mChoropuModel.mFrameIndexCounter.IsAtEnd() != 0) {
-            ChorotankVoidNoArgFn a = GetUntilFlagFromChoropuReady();
-            if (!func_ov019_02133008_inline(&mCurrentFunc, &a)) {
-                ChorotankVoidNoArgFn b = GetIntroDriveFromChoropuReady();
-                if (!func_ov019_02133008_inline(&mCurrentFunc, &b) && mSecondTimer == 0 && mPendingActivations == 0 &&
-                    mPlayerOnTopTooLong == 0) {
+            ChorotankVoidNoArgFn untilFlagFunc = GetUntilFlagFromChoropuReady();
+            if (!func_ov019_02133008_inline(&mCurrentFunc, &untilFlagFunc)) {
+                ChorotankVoidNoArgFn introDriveFunc = GetIntroDriveFromChoropuReady();
+                if (!func_ov019_02133008_inline(&mCurrentFunc, &introDriveFunc) && mSecondTimer == 0 &&
+                    mPendingActivations == 0 && mPlayerOnTopTooLong == 0) {
                     SetChoropuCurrentFunc(GetChoropuJumpStartFromChoropuReady());
                     return;
                 }
@@ -1340,9 +1344,9 @@ void Chorotank::AdvanceChoropuJumpRise() {
         UpdateChoropuFallSpeed();
         mChoropuPos.y = mChoropuPos.y + mChoropuVelocity.y;
         if (mChoropuVelocity.y < 0) {
-            s32 v = mPos.y + mBodyPos[0].y + gChorotankChoropuOffsetsY[mLastBodyIndex];
-            if (mChoropuPos.y <= v) {
-                mChoropuPos.y = v;
+            s32 lowestY = mPos.y + mBodyPos[0].y + gChorotankChoropuOffsetsY[mLastBodyIndex];
+            if (mChoropuPos.y <= lowestY) {
+                mChoropuPos.y = lowestY;
                 mChoropuVelocity.y = 0;
                 if (mChoropuModel.mFrameIndexCounter.IsAtEnd() != 0) {
                     SetChoropuCurrentFunc(GetChoropuJumpLandFromChoropuJumpRise());
@@ -1416,17 +1420,17 @@ void Chorotank::AdvanceChoropuAim() {
 
 void Chorotank::ThrowBombhei(Bombhei *bombhei) {
     GetObjectBySlot(0);
-    PlaneVector e;
-    u32 v = ((AdvanceRandomAndSetCaller() & 0x7fff) * 5 >> 15) + 5;
-    s32 c = v * gSignByDirection[mChoropuFacing];
-    e.mX = c * 0x500 + gChorotankChoropuFacingOffsetX[mChoropuFacing];
-    e.mY = 0x3800;
+    PlaneVector throwVelocity;
+    u32 randomMultiplier = ((AdvanceRandomAndSetCaller() & 0x7fff) * 5 >> 15) + 5;
+    s32 signedMultiplier = randomMultiplier * gSignByDirection[mChoropuFacing];
+    throwVelocity.mX = signedMultiplier * 0x500 + gChorotankChoropuFacingOffsetX[mChoropuFacing];
+    throwVelocity.mY = 0x3800;
     bombhei->mFacing = mChoropuFacing;
     bombhei->mRotation.mAngleY = mChoropuRotation.mAngleY;
-    s32 d = e.mY;
-    s32 f = e.mX;
-    bombhei->mVelocity.x = f;
-    bombhei->mVelocity.y = d;
+    s32 throwSpeedY = throwVelocity.mY;
+    s32 throwSpeedX = throwVelocity.mX;
+    bombhei->mVelocity.x = throwSpeedX;
+    bombhei->mVelocity.y = throwSpeedY;
     bombhei->mVelocity.z = 0;
 }
 
@@ -1435,14 +1439,14 @@ void Chorotank::AdvanceChoropuThrowBomb() {
         mChoropuModel.StartAnimation(6, 0x40000000, 0x800, 0);
         mChoropuModel.mFrameIndexCounter.mFramePosition = 0;
         if (mCarriedBombheiId == 0) {
-            Bombhei *p = (Bombhei *) CreateBombheiByKind(&mPos, 0);
-            if (p != NULL) {
-                p->mCarrierObjectId = mId;
-                p->mIsCarried = 1;
-                p->mFacing = mChoropuFacing;
-                p->mRotation.mAngleY = mChoropuRotation.mAngleY;
-                p->mFuseTimer = gChorotankFuseTimers[((AdvanceRandomAndSetCaller() & 0x7fff) << 2) >> 15];
-                mCarriedBombheiId = p->mId;
+            Bombhei *newBombhei = (Bombhei *) CreateBombheiByKind(&mPos, 0);
+            if (newBombhei != NULL) {
+                newBombhei->mCarrierObjectId = mId;
+                newBombhei->mIsCarried = 1;
+                newBombhei->mFacing = mChoropuFacing;
+                newBombhei->mRotation.mAngleY = mChoropuRotation.mAngleY;
+                newBombhei->mFuseTimer = gChorotankFuseTimers[((AdvanceRandomAndSetCaller() & 0x7fff) << 2) >> 15];
+                mCarriedBombheiId = newBombhei->mId;
             }
         }
         mChoropuCurrentFuncStep++;
@@ -1462,10 +1466,10 @@ void Chorotank::AdvanceChoropuThrowBomb() {
                 SetChoropuCurrentFunc(GetChoropuAimFromChoropuThrowBomb());
             }
         } else if (mChoropuModel.mFrameIndexCounter.mFramePosition == 0x18000 && mCarriedBombheiId != 0) {
-            Bombhei *p = (Bombhei *) FindObjectById(mCarriedBombheiId);
-            if (p != NULL) {
-                p->mIsCarried = 0;
-                ThrowBombhei(p);
+            Bombhei *carriedBombhei = (Bombhei *) FindObjectById(mCarriedBombheiId);
+            if (carriedBombhei != NULL) {
+                carriedBombhei->mIsCarried = 0;
+                ThrowBombhei(carriedBombhei);
                 StartSoundId(SE_EMY_CHORO_THROW, &mChoropuPos);
             }
             mCarriedBombheiId = 0;
@@ -1485,9 +1489,9 @@ void Chorotank::AdvanceChoropuDuckAfterContact() {
         mChoropuPos.z = mPos.z + mBodyPos[0].z;
         UpdateChoropuFallSpeed();
         mChoropuPos.y = mChoropuPos.y + mChoropuVelocity.y;
-        s32 v = mPos.y + mBodyPos[0].y - 0xa000;
-        if (mChoropuPos.y <= v) {
-            mChoropuPos.y = v;
+        s32 lowestY = mPos.y + mBodyPos[0].y - 0xa000;
+        if (mChoropuPos.y <= lowestY) {
+            mChoropuPos.y = lowestY;
             mChoropuVelocity.y = 0;
             if (mChoropuModel.mFrameIndexCounter.IsAtEnd() != 0) {
                 SetChoropuCurrentFunc(GetChoropuHideAfterContactFromChoropuDuckAfterContact());
@@ -1553,9 +1557,9 @@ void Chorotank::AdvanceChoropuHurtSameLevel() {
         UpdateChoropuFallSpeed();
         mChoropuPos.y = mChoropuPos.y + mChoropuVelocity.y;
         mChoropuModel.mFrameIndexCounter.AdvanceFrame();
-        s32 v = mPos.y + mBodyPos[0].y + gChorotankChoropuOffsetsY[mLastBodyIndex];
-        if (mChoropuPos.y <= v) {
-            mChoropuPos.y = v;
+        s32 lowestY = mPos.y + mBodyPos[0].y + gChorotankChoropuOffsetsY[mLastBodyIndex];
+        if (mChoropuPos.y <= lowestY) {
+            mChoropuPos.y = lowestY;
             mChoropuVelocity.y = 0;
             if (mChoropuModel.mFrameIndexCounter.IsAtEnd() != 0) {
                 if (mSecondTimer != 0) {
@@ -1578,9 +1582,9 @@ void Chorotank::AdvanceChoropuBlownOff() {
     } else if (mChoropuCurrentFuncStep != -1 && (mDefeated & 8) == 0) {
         UpdateChoropuFallSpeed();
         func_ov000_020a0aac_inline(mChoropuPos, mChoropuVelocity);
-        s32 v = -0x40000 - (gViewTop[0] + gViewHeight[0]);
-        if (mChoropuPos.y < v) {
-            mChoropuPos.y = v;
+        s32 fallLimitY = -0x40000 - (gViewTop[0] + gViewHeight[0]);
+        if (mChoropuPos.y < fallLimitY) {
+            mChoropuPos.y = fallLimitY;
             mChoropuVelocity.y = 0;
             mDefeated |= 8;
         }
@@ -1598,9 +1602,9 @@ void Chorotank::AdvanceChoropuDuckAfterHurt() {
         mChoropuPos.z = mPos.z + mBodyPos[0].z;
         UpdateChoropuFallSpeed();
         mChoropuPos.y = mChoropuPos.y + mChoropuVelocity.y;
-        s32 v = mPos.y + mBodyPos[0].y - 0xa000;
-        if (mChoropuPos.y <= v) {
-            mChoropuPos.y = v;
+        s32 lowestY = mPos.y + mBodyPos[0].y - 0xa000;
+        if (mChoropuPos.y <= lowestY) {
+            mChoropuPos.y = lowestY;
             mChoropuVelocity.y = 0;
             if (mChoropuModel.mFrameIndexCounter.IsAtEnd() != 0) {
                 SetChoropuCurrentFunc(GetChoropuHideAfterHurtFromChoropuDuckAfterHurt());
@@ -1657,9 +1661,9 @@ void Chorotank::AdvanceChoropuDefeatFall() {
                 mChoropuPos.z = 0x1c0000;
             }
             func_ov000_020a0aac_inline(mChoropuPos, mChoropuVelocity);
-            s32 v = -0x40000 - (gViewTop[0] + gViewHeight[0]);
-            if (mChoropuPos.y < v) {
-                mChoropuPos.y = v;
+            s32 fallLimitY = -0x40000 - (gViewTop[0] + gViewHeight[0]);
+            if (mChoropuPos.y < fallLimitY) {
+                mChoropuPos.y = fallLimitY;
                 mChoropuVelocity.y = 0;
                 mDefeated |= 8;
             }
@@ -1681,8 +1685,8 @@ void Chorotank::UpdateChoropu() {
         mHurtTimer--;
     }
     (this->*mChoropuCurrentFunc)();
-    ChorotankVoidNoArgFn t = GetUntilFlagFromUpdateChoropu();
-    if (!func_ov019_02131c54_inline(&mCurrentFunc, &t)) {
+    ChorotankVoidNoArgFn untilFlagFunc = GetUntilFlagFromUpdateChoropu();
+    if (!func_ov019_02131c54_inline(&mCurrentFunc, &untilFlagFunc)) {
         a.x = mChoropuPos.x;
         a.y = mChoropuPos.y;
         a.z = mChoropuPos.z;
@@ -1693,12 +1697,12 @@ void Chorotank::UpdateChoropu() {
         }
         SetAimRequested(1);
     }
-    s32 c = mChoropuPos.x - mPos.x;
-    a.x = c;
-    s32 d = mChoropuPos.y - mPos.y;
-    a.y = d;
-    mCollider.mParams.mOffsetX = c;
-    mCollider.mParams.mOffsetY = d;
+    s32 offsetX = mChoropuPos.x - mPos.x;
+    a.x = offsetX;
+    s32 offsetY = mChoropuPos.y - mPos.y;
+    a.y = offsetY;
+    mCollider.mParams.mOffsetX = offsetX;
+    mCollider.mParams.mOffsetY = offsetY;
 }
 
 BOOL Chorotank::AdvanceNormalState() {
@@ -1718,22 +1722,22 @@ BOOL Chorotank::AdvanceNormalState() {
     return TRUE;
 }
 
-void Chorotank::RefreshNodeOffset(s32 a) {
-    MtxFx43 m;
-    mBodyModels[a].TryGetNodeMatrix(0, &m);
-    Vec3 v;
-    v.x = gChorotankShotNodeOffsetsX[a];
-    v.y = 0;
-    v.z = 0;
-    MTX_MultVec43(&v, &m, &mShotNodeOffsets[a]);
-    func_ov128_020c0abc_inline(mShotNodeOffsets[a], mPos);
+void Chorotank::RefreshNodeOffset(s32 bodyIndex) {
+    MtxFx43 nodeMatrix;
+    mBodyModels[bodyIndex].TryGetNodeMatrix(0, &nodeMatrix);
+    Vec3 nodeOffset;
+    nodeOffset.x = gChorotankShotNodeOffsetsX[bodyIndex];
+    nodeOffset.y = 0;
+    nodeOffset.z = 0;
+    MTX_MultVec43(&nodeOffset, &nodeMatrix, &mShotNodeOffsets[bodyIndex]);
+    func_ov128_020c0abc_inline(mShotNodeOffsets[bodyIndex], mPos);
 }
 
 void Chorotank::RefreshNodeOffsetPosition() {
-    MtxFx43 a;
-    mChoropuModel.TryGetNodeMatrix(5, &a);
+    MtxFx43 nodeMatrix;
+    mChoropuModel.TryGetNodeMatrix(5, &nodeMatrix);
     Vec3 chorotankNodeOffset = gChorotankNodeOffset;
-    MTX_MultVec43(&chorotankNodeOffset, &a, &mNodeOffsetPos);
+    MTX_MultVec43(&chorotankNodeOffset, &nodeMatrix, &mNodeOffsetPos);
 }
 
 s32 Chorotank::DrawObject() {
@@ -1852,11 +1856,11 @@ s32 Chorotank::DrawObject() {
             mBodyColliders[i].SetBoundsFromRecord(&mBodyColliderBounds[i], &mScale);
             if (mBodyStates[i] != CHOROTANK_BODY_STATE_ACTIVATE) {
                 RefreshNodeOffset(i);
-                s32 t = (i != 0) ? mShotNodeOffsets[i].y : mShotNodeOffsets[i].y - 0x6000;
+                s32 shotColliderY = (i != 0) ? mShotNodeOffsets[i].y : mShotNodeOffsets[i].y - 0x6000;
                 mShotColliderBounds[i].mLeft = mShotNodeOffsets[i].x - mShotColliderHalfSizes[i].mX;
-                mShotColliderBounds[i].mTop = t + mShotColliderHalfSizes[i].mY;
+                mShotColliderBounds[i].mTop = shotColliderY + mShotColliderHalfSizes[i].mY;
                 mShotColliderBounds[i].mRight = mShotNodeOffsets[i].x + mShotColliderHalfSizes[i].mX;
-                mShotColliderBounds[i].mBottom = t - mShotColliderHalfSizes[i].mY;
+                mShotColliderBounds[i].mBottom = shotColliderY - mShotColliderHalfSizes[i].mY;
                 mShotColliders[i].SetBoundsFromRecord(&mShotColliderBounds[i], &mScale);
             }
         }
@@ -1883,24 +1887,24 @@ s32 Chorotank::DrawObject() {
     return 1;
 }
 
-void SetJointTranslation(NNSG3dJntAnmResult *a, Unk0213746cC *b) {
-    a->mTrans.x = b->mUnk_00;
-    a->mTrans.y = b->mUnk_04;
-    a->mTrans.z = b->mUnk_08;
+void SetJointTranslation(NNSG3dJntAnmResult *jointResult, Unk0213746cC *tireOffset) {
+    jointResult->mTrans.x = tireOffset->mUnk_00;
+    jointResult->mTrans.y = tireOffset->mUnk_04;
+    jointResult->mTrans.z = tireOffset->mUnk_08;
 }
 
-void ConcatJointRotation(NNSG3dJntAnmResult *a, Rotation *rotation) {
-    a->mFlag &= ~2;
+void ConcatJointRotation(NNSG3dJntAnmResult *jointResult, Rotation *rotation) {
+    jointResult->mFlag &= ~2;
     WriteRotationsYXZ(&gScratchMatrix, rotation->mAngleX, rotation->mAngleY, rotation->mAngleZ);
-    MTX_Concat33(&a->mRot, &gScratchMatrix.mAxes, &a->mRot);
+    MTX_Concat33(&jointResult->mRot, &gScratchMatrix.mAxes, &jointResult->mRot);
 }
 
-void WriteTireNodeOffsetsAndRotations(NNSG3dRS *a) {
+void WriteTireNodeOffsetsAndRotations(NNSG3dRS *nodeCallbackState) {
     NNSG3dJntAnmResult *jointAnimResult;
-    s32 v = (a->mFlag & 0x10) ? (a->mCurrentNodeDesc) : (-1);
-    Chorotank *chorotank = (Chorotank *) a->mRenderObj->mPtrUser;
-    jointAnimResult = a->mJntAnmResult;
-    switch (v) {
+    s32 currentNodeDesc = (nodeCallbackState->mFlag & 0x10) ? (nodeCallbackState->mCurrentNodeDesc) : (-1);
+    Chorotank *chorotank = (Chorotank *) nodeCallbackState->mRenderObj->mPtrUser;
+    jointAnimResult = nodeCallbackState->mJntAnmResult;
+    switch (currentNodeDesc) {
         case 1:
             SetJointTranslation(jointAnimResult, &chorotank->mTireOffsets[0]);
             ConcatJointRotation(jointAnimResult, &chorotank->mTireRotations[0]);
@@ -1922,29 +1926,29 @@ void Chorotank::NotifyEndRequested() {}
 
 s32 Chorotank::Release() {
     if (mCarriedBombheiId != 0) {
-        Process *p = FindObjectById(mCarriedBombheiId);
-        if (p != NULL) {
-            ((ReactiveObject *) p)->RequestEndAndAdjustEntry(0);
+        Process *carriedBombhei = FindObjectById(mCarriedBombheiId);
+        if (carriedBombhei != NULL) {
+            ((ReactiveObject *) carriedBombhei)->RequestEndAndAdjustEntry(0);
         }
     }
     mTireCollider.RemoveFromList();
     s32 i;
-    Bounds *p = mBodyColliders;
-    Bounds *q = mShotColliders;
+    Bounds *bodyColliderCursor = mBodyColliders;
+    Bounds *shotColliderCursor = mShotColliders;
     for (i = 0; i < 3; i++) {
-        p->RemoveFromList();
-        q->RemoveFromList();
-        p++;
-        q++;
+        bodyColliderCursor->RemoveFromList();
+        shotColliderCursor->RemoveFromList();
+        bodyColliderCursor++;
+        shotColliderCursor++;
     }
     return 1;
 }
 
-void Chorotank::AddDamageAndStartHurtOrDefeat(s32 a) {
+void Chorotank::AddDamageAndStartHurtOrDefeat(s32 damageAdded) {
     s32 damage = mDamage;
-    mDamage = damage + a;
-    s32 w = mDamage >> 12;
-    if (w == (damage >> 12)) {
+    mDamage = damage + damageAdded;
+    s32 damageLevel = mDamage >> 12;
+    if (damageLevel == (damage >> 12)) {
         SetChoropuCurrentFunc(GetChoropuHurtSameLevelFromAddDamageAndStartHurtOrDefeat());
         return;
     }
@@ -1956,35 +1960,35 @@ void Chorotank::AddDamageAndStartHurtOrDefeat(s32 a) {
     SetChoropuCurrentFunc(GetChoropuHurtNewLevelFromAddDamageAndStartHurtOrDefeat());
 }
 
-void Chorotank::StartPlayerStompJump(SlotPlayer *slotPlayer, s32 b) {
-    s32 v = b + slotPlayer->mPowerRecord->mJumpSpeed;
+void Chorotank::StartPlayerStompJump(SlotPlayer *slotPlayer, s32 extraJumpSpeed) {
+    s32 jumpSpeed = extraJumpSpeed + slotPlayer->mPowerRecord->mJumpSpeed;
     if (slotPlayer->mPower == SLOT_PLAYER_STATE_POWER_TINY) {
-        v = MUL_FIXED12_ROUNDED(v, 0xd00);
+        jumpSpeed = MUL_FIXED12_ROUNDED(jumpSpeed, 0xd00);
     } else if (func_ov011_0212bb90(slotPlayer)) {
-        v = MUL_FIXED12_ROUNDED(v, 0xd80);
+        jumpSpeed = MUL_FIXED12_ROUNDED(jumpSpeed, 0xd80);
     }
-    slotPlayer->func_ov011_0212be70(v, 0, 0, 1, slotPlayer->mStompJumpKind);
+    slotPlayer->func_ov011_0212be70(jumpSpeed, 0, 0, 1, slotPlayer->mStompJumpKind);
     gPostStompTimer = 4;
 }
 
 void Chorotank::ResolveContactWithPlayer(Collider *collider, ReactiveObject *reactiveObject) {
-    u8 c;
-    PlaneVector e;
-    c = (collider->mHalfOverlapColumns[0] & 0x80000000) >> 31 ^ 1;
+    u8 flippedOverlapSign;
+    PlaneVector scoreOffset;
+    flippedOverlapSign = (collider->mHalfOverlapColumns[0] & 0x80000000) >> 31 ^ 1;
     s32 stompContactResult = ResolveStompContact(collider, 0x480, 1, 1);
     if (stompContactResult != 0) {
-        reactiveObject->mMoveSpeed = data_ov019_0213704c[c];
+        reactiveObject->mMoveSpeed = data_ov019_0213704c[flippedOverlapSign];
         if (stompContactResult == 1) {
             s32 damage = (s64) mDamage;
             AddDamageAndStartHurtOrDefeat(0x1000);
-            s32 w = mDamage >> 12;
-            if (w > damage >> 12) {
-                s32 d = mChoropuPos.y - mPos.y + 0x18000;
-                s32 f = mChoropuPos.x - mPos.x;
-                e.mX = f;
-                e.mY = d;
-                (this)->AddScoreAtOffsetUnlessTwoSlots(gChorotankScoreIndices[w - 1], e.mX, e.mY,
-                                                       reactiveObject->mOwnerSlot);
+            s32 damageLevel = mDamage >> 12;
+            if (damageLevel > damage >> 12) {
+                s32 offsetY = mChoropuPos.y - mPos.y + 0x18000;
+                s32 offsetX = mChoropuPos.x - mPos.x;
+                scoreOffset.mX = offsetX;
+                scoreOffset.mY = offsetY;
+                (this)->AddScoreAtOffsetUnlessTwoSlots(gChorotankScoreIndices[damageLevel - 1], scoreOffset.mX,
+                                                       scoreOffset.mY, reactiveObject->mOwnerSlot);
             }
         }
     } else {
@@ -1993,16 +1997,17 @@ void Chorotank::ResolveContactWithPlayer(Collider *collider, ReactiveObject *rea
 }
 
 void Chorotank::ReactToProjectile() {
-    PlaneVector e;
+    PlaneVector scoreOffset;
     s32 damage = mDamage;
     AddDamageAndStartHurtOrDefeat(0x600);
-    s32 w = mDamage >> 12;
-    if (w > (damage >> 12)) {
-        s32 c = mChoropuPos.y - mPos.y + 0x18000;
-        s32 d = mChoropuPos.x - mPos.x;
-        e.mX = d;
-        e.mY = c;
-        AddScoreAtOffsetUnlessTwoSlots(gChorotankScoreIndices[w - 1], e.mX, e.mY, mOwnerSlot);
+    s32 damageLevel = mDamage >> 12;
+    if (damageLevel > (damage >> 12)) {
+        s32 offsetY = mChoropuPos.y - mPos.y + 0x18000;
+        s32 offsetX = mChoropuPos.x - mPos.x;
+        scoreOffset.mX = offsetX;
+        scoreOffset.mY = offsetY;
+        AddScoreAtOffsetUnlessTwoSlots(gChorotankScoreIndices[damageLevel - 1], scoreOffset.mX, scoreOffset.mY,
+                                       mOwnerSlot);
     }
     StartSoundId(SE_EMY_BOSS_DAMAGE, &mPos);
 }
@@ -2092,16 +2097,17 @@ void Chorotank::ReactToPowerThreeContact() {
 }
 
 void Chorotank::ReactToEnemyContact() {
-    PlaneVector e;
+    PlaneVector scoreOffset;
     s32 damage = mDamage;
     AddDamageAndStartHurtOrDefeat(0x800);
-    s32 w = mDamage >> 12;
-    if (w > (damage >> 12)) {
-        s32 c = mChoropuPos.y - mPos.y + 0x18000;
-        s32 d = mChoropuPos.x - mPos.x;
-        e.mX = d;
-        e.mY = c;
-        AddScoreAtOffsetUnlessTwoSlots(gChorotankScoreIndices[w - 1], e.mX, e.mY, mOwnerSlot);
+    s32 damageLevel = mDamage >> 12;
+    if (damageLevel > (damage >> 12)) {
+        s32 offsetY = mChoropuPos.y - mPos.y + 0x18000;
+        s32 offsetX = mChoropuPos.x - mPos.x;
+        scoreOffset.mX = offsetX;
+        scoreOffset.mY = offsetY;
+        AddScoreAtOffsetUnlessTwoSlots(gChorotankScoreIndices[damageLevel - 1], scoreOffset.mX, scoreOffset.mY,
+                                       mOwnerSlot);
     }
     StartSoundId(SE_EMY_KAME_KERU, &mPos);
 }
@@ -2140,18 +2146,18 @@ void ResolveBodyTopContact(Chorotank *chorotank, SlotPlayer *slotPlayer) {
             return;
         }
         if (slotPlayer->mUnk_778 & PLAYER_FLAG_GROUND_POUND_DIVE) {
-            Vector f;
-            s32 c = chorotank->mPos.y;
-            s32 d = chorotank->mPos.x;
-            s32 g = c + 0x4c000;
-            f.x = d;
-            f.y = g;
-            f.z = 0x200000;
-            CreateSecondEmitterAt(0x20, f);
-            CreateSecondEmitterAt(0x21, f);
-            CreateSecondEmitterAt(0x22, f);
-            CreateSecondEmitterAt(0x23, f);
-            CreateSecondEmitterAt(0x24, f);
+            Vector effectPosition;
+            s32 chorotankY = chorotank->mPos.y;
+            s32 chorotankX = chorotank->mPos.x;
+            s32 effectY = chorotankY + 0x4c000;
+            effectPosition.x = chorotankX;
+            effectPosition.y = effectY;
+            effectPosition.z = 0x200000;
+            CreateSecondEmitterAt(0x20, effectPosition);
+            CreateSecondEmitterAt(0x21, effectPosition);
+            CreateSecondEmitterAt(0x22, effectPosition);
+            CreateSecondEmitterAt(0x23, effectPosition);
+            CreateSecondEmitterAt(0x24, effectPosition);
         }
         chorotank->StartDefeatByGiant();
     } else {
@@ -2187,19 +2193,19 @@ void ResolveTireContact(Chorotank *chorotank, SlotPlayer *b) {
         return;
     }
     if (func_ov019_0212f99c_inline(b->mGroup, 1)) {
-        PlaneVector e;
-        u8 c = ((b->mPos.x - chorotank->mPos.x) & 0x80000000) >> 31;
+        PlaneVector speedVector;
+        u8 deltaXSignBit = ((b->mPos.x - chorotank->mPos.x) & 0x80000000) >> 31;
         if (func_ov019_0212f99c_inline(b->mPower, SLOT_PLAYER_STATE_POWER_GIANT) || GetBlueShellSlideKind(b) == 1) {
-            e.mX = data_ov019_0213704c[c];
-            if (c != b->mFacing) {
-                e.mX = e.mX << 1;
+            speedVector.mX = data_ov019_0213704c[deltaXSignBit];
+            if (deltaXSignBit != b->mFacing) {
+                speedVector.mX = speedVector.mX << 1;
             }
-            e.mY = 0x2000;
-            StartKnockBackLightGrounded(b, (s32) (&e));
+            speedVector.mY = 0x2000;
+            StartKnockBackLightGrounded(b, (s32) (&speedVector));
         } else {
             if (chorotank->mIntroTimer == 0) {
-                e.mX = gSignByDirection[c] * 0x1800;
-                b->mMoveSpeed = e.mX;
+                speedVector.mX = gSignByDirection[deltaXSignBit] * 0x1800;
+                b->mMoveSpeed = speedVector.mX;
             }
         }
     } else if (func_ov019_0212f99c_inline(b->mGroup, 2)) {
@@ -2226,34 +2232,34 @@ void ResolveFirstBodyContact(Chorotank *chorotank, SlotPlayer *slotPlayer) {
     if (!func_ov019_0212f99c_inline(slotPlayer->mGroup, 1)) {
         return;
     }
-    PlaneVector e;
-    u8 c = ((slotPlayer->mPos.x - chorotank->mPos.x) & 0x80000000) >> 31;
+    PlaneVector speedVector;
+    u8 deltaXSignBit = ((slotPlayer->mPos.x - chorotank->mPos.x) & 0x80000000) >> 31;
     if (func_ov019_0212f99c_inline(slotPlayer->mPower, SLOT_PLAYER_STATE_POWER_GIANT) ||
         GetBlueShellSlideKind(slotPlayer) == 1) {
-        Vector f;
-        e.mX = data_ov019_0213704c[c];
-        if (c != slotPlayer->mFacing) {
-            e.mX = e.mX << 1;
+        Vector effectPosition;
+        speedVector.mX = data_ov019_0213704c[deltaXSignBit];
+        if (deltaXSignBit != slotPlayer->mFacing) {
+            speedVector.mX = speedVector.mX << 1;
         }
-        e.mY = 0x2000;
-        StartKnockBackLightGrounded(slotPlayer, (s32) (&e));
-        if (c != 0) {
-            f.x = chorotank->mPos.x + chorotank->mBodyPos[0].x - chorotank->mBodyColliderHalfSizes[0].mX;
+        speedVector.mY = 0x2000;
+        StartKnockBackLightGrounded(slotPlayer, (s32) (&speedVector));
+        if (deltaXSignBit != 0) {
+            effectPosition.x = chorotank->mPos.x + chorotank->mBodyPos[0].x - chorotank->mBodyColliderHalfSizes[0].mX;
         } else {
-            f.x = chorotank->mPos.x + chorotank->mBodyPos[0].x + chorotank->mBodyColliderHalfSizes[0].mX;
+            effectPosition.x = chorotank->mPos.x + chorotank->mBodyPos[0].x + chorotank->mBodyColliderHalfSizes[0].mX;
         }
-        f.y = chorotank->mPos.y + chorotank->mBodyPos[0].y;
-        f.z = 0x200000;
+        effectPosition.y = chorotank->mPos.y + chorotank->mBodyPos[0].y;
+        effectPosition.z = 0x200000;
         if (func_ov019_0212f99c_inline(slotPlayer->mPower, SLOT_PLAYER_STATE_POWER_GIANT)) {
-            CreateSecondEmitterAt(0x13, f);
+            CreateSecondEmitterAt(0x13, effectPosition);
         }
-        CreateSecondEmitterAt(0x14, f);
-        CreateSecondEmitterAt(0x15, f);
-        StartSoundId(SE_PLY_CLASH_2, &f);
+        CreateSecondEmitterAt(0x14, effectPosition);
+        CreateSecondEmitterAt(0x15, effectPosition);
+        StartSoundId(SE_PLY_CLASH_2, &effectPosition);
     } else {
         if (chorotank->mIntroTimer == 0) {
-            e.mX = gSignByDirection[c] * 0x1800;
-            slotPlayer->mMoveSpeed = e.mX;
+            speedVector.mX = gSignByDirection[deltaXSignBit] * 0x1800;
+            slotPlayer->mMoveSpeed = speedVector.mX;
         }
     }
 }
@@ -2268,34 +2274,34 @@ void ResolveSecondBodyContact(Chorotank *chorotank, SlotPlayer *slotPlayer) {
     if (!func_ov019_0212f99c_inline(slotPlayer->mGroup, 1)) {
         return;
     }
-    PlaneVector e;
-    u8 c = ((slotPlayer->mPos.x - chorotank->mPos.x) & 0x80000000) >> 31;
+    PlaneVector speedVector;
+    u8 deltaXSignBit = ((slotPlayer->mPos.x - chorotank->mPos.x) & 0x80000000) >> 31;
     if (func_ov019_0212f99c_inline(slotPlayer->mPower, SLOT_PLAYER_STATE_POWER_GIANT) ||
         GetBlueShellSlideKind(slotPlayer) == 1) {
-        Vector f;
-        e.mX = data_ov019_0213704c[c];
-        if (c != slotPlayer->mFacing) {
-            e.mX = e.mX << 1;
+        Vector effectPosition;
+        speedVector.mX = data_ov019_0213704c[deltaXSignBit];
+        if (deltaXSignBit != slotPlayer->mFacing) {
+            speedVector.mX = speedVector.mX << 1;
         }
-        e.mY = 0x2000;
-        StartKnockBackLightGrounded(slotPlayer, (s32) (&e));
-        if (c != 0) {
-            f.x = chorotank->mPos.x + chorotank->mBodyPos[1].x - chorotank->mBodyColliderHalfSizes[1].mX;
+        speedVector.mY = 0x2000;
+        StartKnockBackLightGrounded(slotPlayer, (s32) (&speedVector));
+        if (deltaXSignBit != 0) {
+            effectPosition.x = chorotank->mPos.x + chorotank->mBodyPos[1].x - chorotank->mBodyColliderHalfSizes[1].mX;
         } else {
-            f.x = chorotank->mPos.x + chorotank->mBodyPos[1].x + chorotank->mBodyColliderHalfSizes[1].mX;
+            effectPosition.x = chorotank->mPos.x + chorotank->mBodyPos[1].x + chorotank->mBodyColliderHalfSizes[1].mX;
         }
-        f.y = chorotank->mPos.y + chorotank->mBodyPos[1].y;
-        f.z = 0x200000;
+        effectPosition.y = chorotank->mPos.y + chorotank->mBodyPos[1].y;
+        effectPosition.z = 0x200000;
         if (func_ov019_0212f99c_inline(slotPlayer->mPower, SLOT_PLAYER_STATE_POWER_GIANT)) {
-            CreateSecondEmitterAt(0x13, f);
+            CreateSecondEmitterAt(0x13, effectPosition);
         }
-        CreateSecondEmitterAt(0x14, f);
-        CreateSecondEmitterAt(0x15, f);
-        StartSoundId(SE_PLY_CLASH_2, &f);
+        CreateSecondEmitterAt(0x14, effectPosition);
+        CreateSecondEmitterAt(0x15, effectPosition);
+        StartSoundId(SE_PLY_CLASH_2, &effectPosition);
     } else {
         if (chorotank->mIntroTimer == 0) {
-            e.mX = gSignByDirection[c] * 0x1800;
-            slotPlayer->mMoveSpeed = e.mX;
+            speedVector.mX = gSignByDirection[deltaXSignBit] * 0x1800;
+            slotPlayer->mMoveSpeed = speedVector.mX;
         }
     }
 }
@@ -2310,34 +2316,34 @@ void ResolveThirdBodyContact(Chorotank *chorotank, SlotPlayer *slotPlayer) {
     if (!func_ov019_0212f99c_inline(slotPlayer->mGroup, 1)) {
         return;
     }
-    PlaneVector e;
-    u8 c = ((slotPlayer->mPos.x - chorotank->mPos.x) & 0x80000000) >> 31;
+    PlaneVector speedVector;
+    u8 deltaXSignBit = ((slotPlayer->mPos.x - chorotank->mPos.x) & 0x80000000) >> 31;
     if (func_ov019_0212f99c_inline(slotPlayer->mPower, SLOT_PLAYER_STATE_POWER_GIANT) ||
         GetBlueShellSlideKind(slotPlayer) == 1) {
-        Vector f;
-        e.mX = data_ov019_0213704c[c];
-        if (c != slotPlayer->mFacing) {
-            e.mX = e.mX << 1;
+        Vector effectPosition;
+        speedVector.mX = data_ov019_0213704c[deltaXSignBit];
+        if (deltaXSignBit != slotPlayer->mFacing) {
+            speedVector.mX = speedVector.mX << 1;
         }
-        e.mY = 0x2000;
-        StartKnockBackLightGrounded(slotPlayer, (s32) (&e));
-        if (c != 0) {
-            f.x = chorotank->mPos.x + chorotank->mBodyPos[2].x - chorotank->mBodyColliderHalfSizes[2].mX;
+        speedVector.mY = 0x2000;
+        StartKnockBackLightGrounded(slotPlayer, (s32) (&speedVector));
+        if (deltaXSignBit != 0) {
+            effectPosition.x = chorotank->mPos.x + chorotank->mBodyPos[2].x - chorotank->mBodyColliderHalfSizes[2].mX;
         } else {
-            f.x = chorotank->mPos.x + chorotank->mBodyPos[2].x + chorotank->mBodyColliderHalfSizes[2].mX;
+            effectPosition.x = chorotank->mPos.x + chorotank->mBodyPos[2].x + chorotank->mBodyColliderHalfSizes[2].mX;
         }
-        f.y = chorotank->mPos.y + chorotank->mBodyPos[2].y;
-        f.z = 0x200000;
+        effectPosition.y = chorotank->mPos.y + chorotank->mBodyPos[2].y;
+        effectPosition.z = 0x200000;
         if (func_ov019_0212f99c_inline(slotPlayer->mPower, SLOT_PLAYER_STATE_POWER_GIANT)) {
-            CreateSecondEmitterAt(0x13, f);
+            CreateSecondEmitterAt(0x13, effectPosition);
         }
-        CreateSecondEmitterAt(0x14, f);
-        CreateSecondEmitterAt(0x15, f);
-        StartSoundId(SE_PLY_CLASH_2, &f);
+        CreateSecondEmitterAt(0x14, effectPosition);
+        CreateSecondEmitterAt(0x15, effectPosition);
+        StartSoundId(SE_PLY_CLASH_2, &effectPosition);
     } else {
         if (chorotank->mIntroTimer == 0) {
-            e.mX = gSignByDirection[c] * 0x1800;
-            slotPlayer->mMoveSpeed = e.mX;
+            speedVector.mX = gSignByDirection[deltaXSignBit] * 0x1800;
+            slotPlayer->mMoveSpeed = speedVector.mX;
         }
     }
 }
@@ -2350,33 +2356,35 @@ void ResolveFirstShotColliderContact(Chorotank *chorotank, SlotPlayer *b) {
         return;
     }
     if (func_ov019_0212f99c_inline(b->mGroup, 1)) {
-        PlaneVector e;
-        u8 c = ((b->mPos.x - chorotank->mPos.x) & 0x80000000) >> 31;
+        PlaneVector speedVector;
+        u8 deltaXSignBit = ((b->mPos.x - chorotank->mPos.x) & 0x80000000) >> 31;
         if (func_ov019_0212f99c_inline(b->mPower, SLOT_PLAYER_STATE_POWER_GIANT) || GetBlueShellSlideKind(b) == 1) {
-            Vector f;
-            e.mX = data_ov019_0213704c[c];
-            if (c != b->mFacing) {
-                e.mX = e.mX << 1;
+            Vector effectPosition;
+            speedVector.mX = data_ov019_0213704c[deltaXSignBit];
+            if (deltaXSignBit != b->mFacing) {
+                speedVector.mX = speedVector.mX << 1;
             }
-            e.mY = 0x2000;
-            StartKnockBackLightGrounded(b, (s32) (&e));
-            if (c != 0) {
-                f.x = chorotank->mPos.x + chorotank->mShotNodeOffsets[0].x - chorotank->mShotColliderHalfSizes[0].mX;
+            speedVector.mY = 0x2000;
+            StartKnockBackLightGrounded(b, (s32) (&speedVector));
+            if (deltaXSignBit != 0) {
+                effectPosition.x =
+                    chorotank->mPos.x + chorotank->mShotNodeOffsets[0].x - chorotank->mShotColliderHalfSizes[0].mX;
             } else {
-                f.x = chorotank->mPos.x + chorotank->mShotNodeOffsets[0].x + chorotank->mShotColliderHalfSizes[0].mX;
+                effectPosition.x =
+                    chorotank->mPos.x + chorotank->mShotNodeOffsets[0].x + chorotank->mShotColliderHalfSizes[0].mX;
             }
-            f.y = chorotank->mPos.y + chorotank->mShotNodeOffsets[0].y;
-            f.z = 0x200000;
+            effectPosition.y = chorotank->mPos.y + chorotank->mShotNodeOffsets[0].y;
+            effectPosition.z = 0x200000;
             if (func_ov019_0212f99c_inline(b->mPower, SLOT_PLAYER_STATE_POWER_GIANT)) {
-                CreateSecondEmitterAt(0x13, f);
+                CreateSecondEmitterAt(0x13, effectPosition);
             }
-            CreateSecondEmitterAt(0x14, f);
-            CreateSecondEmitterAt(0x15, f);
-            StartSoundId(SE_PLY_CLASH_2, &f);
+            CreateSecondEmitterAt(0x14, effectPosition);
+            CreateSecondEmitterAt(0x15, effectPosition);
+            StartSoundId(SE_PLY_CLASH_2, &effectPosition);
         } else {
             if (chorotank->mIntroTimer == 0) {
-                e.mX = gSignByDirection[c] * 0x1800;
-                b->mMoveSpeed = e.mX;
+                speedVector.mX = gSignByDirection[deltaXSignBit] * 0x1800;
+                b->mMoveSpeed = speedVector.mX;
             }
         }
     } else if (func_ov019_0212f99c_inline(b->mGroup, 2)) {
@@ -2403,34 +2411,36 @@ void ResolveSecondShotColliderContact(Chorotank *chorotank, SlotPlayer *slotPlay
     if (!func_ov019_0212f99c_inline(slotPlayer->mGroup, 1)) {
         return;
     }
-    PlaneVector e;
-    u8 c = ((slotPlayer->mPos.x - chorotank->mPos.x) & 0x80000000) >> 31;
+    PlaneVector speedVector;
+    u8 deltaXSignBit = ((slotPlayer->mPos.x - chorotank->mPos.x) & 0x80000000) >> 31;
     if (func_ov019_0212f99c_inline(slotPlayer->mPower, SLOT_PLAYER_STATE_POWER_GIANT) ||
         GetBlueShellSlideKind(slotPlayer) == 1) {
-        Vector f;
-        e.mX = data_ov019_0213704c[c];
-        if (c != slotPlayer->mFacing) {
-            e.mX = e.mX << 1;
+        Vector effectPosition;
+        speedVector.mX = data_ov019_0213704c[deltaXSignBit];
+        if (deltaXSignBit != slotPlayer->mFacing) {
+            speedVector.mX = speedVector.mX << 1;
         }
-        e.mY = 0x2000;
-        StartKnockBackLightGrounded(slotPlayer, (s32) (&e));
-        if (c != 0) {
-            f.x = chorotank->mPos.x + chorotank->mShotNodeOffsets[1].x - chorotank->mShotColliderHalfSizes[1].mX;
+        speedVector.mY = 0x2000;
+        StartKnockBackLightGrounded(slotPlayer, (s32) (&speedVector));
+        if (deltaXSignBit != 0) {
+            effectPosition.x =
+                chorotank->mPos.x + chorotank->mShotNodeOffsets[1].x - chorotank->mShotColliderHalfSizes[1].mX;
         } else {
-            f.x = chorotank->mPos.x + chorotank->mShotNodeOffsets[1].x + chorotank->mShotColliderHalfSizes[1].mX;
+            effectPosition.x =
+                chorotank->mPos.x + chorotank->mShotNodeOffsets[1].x + chorotank->mShotColliderHalfSizes[1].mX;
         }
-        f.y = chorotank->mPos.y + chorotank->mShotNodeOffsets[1].y;
-        f.z = 0x200000;
+        effectPosition.y = chorotank->mPos.y + chorotank->mShotNodeOffsets[1].y;
+        effectPosition.z = 0x200000;
         if (func_ov019_0212f99c_inline(slotPlayer->mPower, SLOT_PLAYER_STATE_POWER_GIANT)) {
-            CreateSecondEmitterAt(0x13, f);
+            CreateSecondEmitterAt(0x13, effectPosition);
         }
-        CreateSecondEmitterAt(0x14, f);
-        CreateSecondEmitterAt(0x15, f);
-        StartSoundId(SE_PLY_CLASH_2, &f);
+        CreateSecondEmitterAt(0x14, effectPosition);
+        CreateSecondEmitterAt(0x15, effectPosition);
+        StartSoundId(SE_PLY_CLASH_2, &effectPosition);
     } else {
         if (chorotank->mIntroTimer == 0) {
-            e.mX = gSignByDirection[c] * 0x1800;
-            slotPlayer->mMoveSpeed = e.mX;
+            speedVector.mX = gSignByDirection[deltaXSignBit] * 0x1800;
+            slotPlayer->mMoveSpeed = speedVector.mX;
         }
     }
 }
@@ -2445,34 +2455,36 @@ void ResolveThirdShotColliderContact(Chorotank *chorotank, SlotPlayer *slotPlaye
     if (!func_ov019_0212f99c_inline(slotPlayer->mGroup, 1)) {
         return;
     }
-    PlaneVector e;
-    u8 c = ((slotPlayer->mPos.x - chorotank->mPos.x) & 0x80000000) >> 31;
+    PlaneVector speedVector;
+    u8 deltaXSignBit = ((slotPlayer->mPos.x - chorotank->mPos.x) & 0x80000000) >> 31;
     if (func_ov019_0212f99c_inline(slotPlayer->mPower, SLOT_PLAYER_STATE_POWER_GIANT) ||
         GetBlueShellSlideKind(slotPlayer) == 1) {
-        Vector f;
-        e.mX = data_ov019_0213704c[c];
-        if (c != slotPlayer->mFacing) {
-            e.mX = e.mX << 1;
+        Vector effectPosition;
+        speedVector.mX = data_ov019_0213704c[deltaXSignBit];
+        if (deltaXSignBit != slotPlayer->mFacing) {
+            speedVector.mX = speedVector.mX << 1;
         }
-        e.mY = 0x2000;
-        StartKnockBackLightGrounded(slotPlayer, (s32) (&e));
-        if (c != 0) {
-            f.x = chorotank->mPos.x + chorotank->mShotNodeOffsets[2].x - chorotank->mShotColliderHalfSizes[2].mX;
+        speedVector.mY = 0x2000;
+        StartKnockBackLightGrounded(slotPlayer, (s32) (&speedVector));
+        if (deltaXSignBit != 0) {
+            effectPosition.x =
+                chorotank->mPos.x + chorotank->mShotNodeOffsets[2].x - chorotank->mShotColliderHalfSizes[2].mX;
         } else {
-            f.x = chorotank->mPos.x + chorotank->mShotNodeOffsets[2].x + chorotank->mShotColliderHalfSizes[2].mX;
+            effectPosition.x =
+                chorotank->mPos.x + chorotank->mShotNodeOffsets[2].x + chorotank->mShotColliderHalfSizes[2].mX;
         }
-        f.y = chorotank->mPos.y + chorotank->mShotNodeOffsets[2].y;
-        f.z = 0x200000;
+        effectPosition.y = chorotank->mPos.y + chorotank->mShotNodeOffsets[2].y;
+        effectPosition.z = 0x200000;
         if (func_ov019_0212f99c_inline(slotPlayer->mPower, SLOT_PLAYER_STATE_POWER_GIANT)) {
-            CreateSecondEmitterAt(0x13, f);
+            CreateSecondEmitterAt(0x13, effectPosition);
         }
-        CreateSecondEmitterAt(0x14, f);
-        CreateSecondEmitterAt(0x15, f);
-        StartSoundId(SE_PLY_CLASH_2, &f);
+        CreateSecondEmitterAt(0x14, effectPosition);
+        CreateSecondEmitterAt(0x15, effectPosition);
+        StartSoundId(SE_PLY_CLASH_2, &effectPosition);
     } else {
         if (chorotank->mIntroTimer == 0) {
-            e.mX = gSignByDirection[c] * 0x1800;
-            slotPlayer->mMoveSpeed = e.mX;
+            speedVector.mX = gSignByDirection[deltaXSignBit] * 0x1800;
+            slotPlayer->mMoveSpeed = speedVector.mX;
         }
     }
 }
@@ -2482,9 +2494,9 @@ void Chorotank::ResetFogTable() {
     mFogTableByte = 0x80;
     mFogPulseStarted = 0;
     u32 fogTableByte = mFogTableByte;
-    u32 b = fogTableByte << 24 | fogTableByte << 16 | fogTableByte << 8 | fogTableByte;
+    u32 fogWord = fogTableByte << 24 | fogTableByte << 16 | fogTableByte << 8 | fogTableByte;
     for (s32 i = 0; i < 8; i++) {
-        mFogTable[i] = b;
+        mFogTable[i] = fogWord;
     }
     G3X_SetFogTable(&mFogTable);
     reg_G3X_FOG_COLOR = 0x1f7fff;

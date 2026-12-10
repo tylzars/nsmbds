@@ -154,5 +154,5 @@ public:
 };
 
 void NopReleaseG3d(void);
-NNSG3dResMdl *FindModelAndTexture(NNSG3dResFileHeader *a, u32 b, NNSG3dResTex **c);
-BOOL TryGetNodeMatrixFromDict(NNSG3dResDict *a, s32 b, MtxFx43 *c);
+NNSG3dResMdl *FindModelAndTexture(NNSG3dResFileHeader *modelFileData, u32 modelIndex, NNSG3dResTex **textureOut);
+BOOL TryGetNodeMatrixFromDict(NNSG3dResDict *nodeDict, s32 nodeIndex, MtxFx43 *matrixOut);

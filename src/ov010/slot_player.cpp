@@ -5021,8 +5021,8 @@ BOOL SlotPlayer::AdvanceBossKeyGetEscortShyKiss(s32 b) {
     return TRUE;
 }
 
-BOOL SlotPlayer::AdvanceBlockedWithAnimation(s32 b) {
-    u8 *hiddenFlagPtr = (u8 *) b;
+BOOL SlotPlayer::AdvanceBlockedWithAnimation(s32 funcArgument) {
+    u8 *hiddenFlagPtr = (u8 *) funcArgument;
     switch (mActionFuncStep) {
         case 0:
             if (hiddenFlagPtr != NULL) {
@@ -5056,8 +5056,8 @@ BOOL SlotPlayer::AdvanceBlockedWithAnimation(s32 b) {
     return TRUE;
 }
 
-BOOL SlotPlayer::AdvanceShootFlightAction(s32 b) {
-    ShootLaunch *record = (ShootLaunch *) b;
+BOOL SlotPlayer::AdvanceShootFlightAction(s32 funcArgument) {
+    ShootLaunch *record = (ShootLaunch *) funcArgument;
     SlotPlayer *object = this;
     switch (object->mActionFuncStep) {
         case 0:
@@ -8682,8 +8682,8 @@ void SlotPlayer::RefreshGroundPoundFallFlag() {
     }
 }
 
-static inline BOOL func_ov010_02111f78_inline(SlotPlayer *slotPlayer, s32 b) {
-    return slotPlayer->mPower == b;
+static inline BOOL func_ov010_02111f78_inline(SlotPlayer *slotPlayer, s32 power) {
+    return slotPlayer->mPower == power;
 }
 
 BOOL SlotPlayer::AdvanceGroundPound(s32 startsAtHalt) {
@@ -13231,10 +13231,10 @@ static inline BOOL func_ov010_02107e44_inline2(SlotPlayer *slotPlayer, SlotPlaye
     return slotPlayer->mCurrentFunc == compareFunc;
 }
 
-static inline void func_ov010_02107e44_inline3(Vector *vector, s32 b, s32 c, s32 d) {
-    vector->x = b;
-    vector->y = c;
-    vector->z = d;
+static inline void func_ov010_02107e44_inline3(Vector *vector, s32 x, s32 y, s32 z) {
+    vector->x = x;
+    vector->y = y;
+    vector->z = z;
 }
 
 void SlotPlayer::RefreshCollidersByAnimation(s32 approachKind) {
@@ -15020,8 +15020,8 @@ void SlotPlayer::RequestPowerOneForListedPowers() {
     }
 }
 
-BOOL SlotPlayer::StartKnockBack(SlotPlayer *other, s32 c, s32 d) {
-    KnockBackStartParams record(c, d);
+BOOL SlotPlayer::StartKnockBack(SlotPlayer *other, s32 knockBackSpeedX, s32 knockBackSpeedY) {
+    KnockBackStartParams record(knockBackSpeedX, knockBackSpeedY);
     if (other != NULL) {
         s32 distanceAhead = (other->mPos.x - mPos.x) * gSideSigns[mFacing];
         if (distanceAhead < 0) {
@@ -15058,7 +15058,8 @@ static inline BOOL IsAnyInvulnerableTimerRunning(SlotPlayer *slotPlayer) {
     return slotPlayer->mInvulnerableTimer != 0 || slotPlayer->mSecondInvulnerableTimer != 0;
 }
 
-BOOL SlotPlayer::TryStartDamageReaction(ColliderObject *other, s32 c, s32 d, s32 reactionKind) {
+BOOL SlotPlayer::TryStartDamageReaction(ColliderObject *other, s32 knockBackSpeedX, s32 knockBackSpeedY,
+                                        s32 reactionKind) {
     switch (mKind) {
         case 4:
         case SLOT_PLAYER_KIND_DEATH:
@@ -15090,7 +15091,7 @@ BOOL SlotPlayer::TryStartDamageReaction(ColliderObject *other, s32 c, s32 d, s32
                     ((ReactiveObject *) this)->RemoveCoinsCreateSecondPickupCoin(0, 0);
                     RequestPowerOneForListedPowers();
                     if (reactionKind == 1) {
-                        StartKnockBack((SlotPlayer *) other, c, d);
+                        StartKnockBack((SlotPlayer *) other, knockBackSpeedX, knockBackSpeedY);
                     } else {
                         mInvulnerableTimer = 0x7f;
                         if (func_ov010_02104368_inline(this, GetAdvanceBuriedFromTryStartDamageReaction()) != 0) {
@@ -15109,7 +15110,7 @@ BOOL SlotPlayer::TryStartDamageReaction(ColliderObject *other, s32 c, s32 d, s32
     return FALSE;
 }
 
-BOOL SlotPlayer::TryTakeDamage(ColliderObject *other, s32 c, u32 d, s32 reactionKind) {
+BOOL SlotPlayer::TryTakeDamage(ColliderObject *other, s32 knockBackSpeedX, u32 knockBackSpeedY, s32 reactionKind) {
     if (mPower != mRequestedPower || mPowerChangeState != 0) {
         return FALSE;
     }
@@ -15120,7 +15121,7 @@ BOOL SlotPlayer::TryTakeDamage(ColliderObject *other, s32 c, u32 d, s32 reaction
     if (IsAnyInvulnerableTimerRunning(this) == 0 && (mUnk_780 & 0x80000000) == 0 &&
         func_ov010_021041e8_inline(gInvincibleTimers[mOwnerSlot]) == 0 &&
         func_ov010_0210407c_inline(mPower, SLOT_PLAYER_STATE_POWER_GIANT) == 0) {
-        return TryStartDamageReaction(other, c, d, reactionKind);
+        return TryStartDamageReaction(other, knockBackSpeedX, knockBackSpeedY, reactionKind);
     }
     return FALSE;
 }
@@ -15158,7 +15159,7 @@ BOOL SlotPlayer::KnockBackOrNudgeHeavy(PlaneVector *knockBackVector) {
     return FALSE;
 }
 
-BOOL SlotPlayer::TryKnockBackHeavy(PlaneVector *knockBackVector, s32 c) {
+BOOL SlotPlayer::TryKnockBackHeavy(PlaneVector *knockBackVector, s32 losesUpToThreeCoins) {
     s32 handlerArguments[2];
     if (func_ov010_02104368_inline(this, GetAdvanceKnockBackHeavyFromTryKnockBackHeavyFirst()) != 0) {
         return FALSE;
@@ -15166,7 +15167,7 @@ BOOL SlotPlayer::TryKnockBackHeavy(PlaneVector *knockBackVector, s32 c) {
     UnlinkObjectIfLinked();
     StartSoundStacked(0x151, &mPos);
     handlerArguments[0] = (s32) knockBackVector;
-    handlerArguments[1] = c;
+    handlerArguments[1] = losesUpToThreeCoins;
     SetCurrentFunc(GetAdvanceKnockBackHeavyFromTryKnockBackHeavySecond(), (s32) handlerArguments);
     return TRUE;
 }

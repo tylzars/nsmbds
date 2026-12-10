@@ -171,7 +171,7 @@ public:
     /* 985 */ s8 mCurrentFuncStep;
 };
 
-void WriteNodeRotationYOrX(NNSG3dRS *a);
+void WriteNodeRotationYOrX(NNSG3dRS *nodeCallbackState);
 void ClearShakesWrapper();
 void StartShakeOnMatchingSlots(s32 presetIndex, u8 matchValue);
 void AddModelProjectileWithRotation(s32 kind, Vector *startPos, s32 startValue, s32 initValue, Vector *scale,
