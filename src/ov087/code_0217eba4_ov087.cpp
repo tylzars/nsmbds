@@ -185,9 +185,9 @@ BOOL WaterlandUzu::AdvanceTimerThenShrinkState(s32 a) {
             mCollider.AddToColliderList();
         } else {
             if (step == 1) {
-                s32 isOutsideViewSlot0 = IsBoundsOutsideView(&mPos, &data_ov087_0217f5d0, 0);
-                s32 isOutsideViewSlot1 = IsBoundsOutsideView(&mPos, &data_ov087_0217f5d0, 1);
-                if (isOutsideViewSlot0 == 0 || isOutsideViewSlot1 == 0) {
+                s32 isOutsideFirstSlotView = IsBoundsOutsideView(&mPos, &data_ov087_0217f5d0, 0);
+                s32 isOutsideSecondSlotView = IsBoundsOutsideView(&mPos, &data_ov087_0217f5d0, 1);
+                if (isOutsideFirstSlotView == 0 || isOutsideSecondSlotView == 0) {
                     mCurrentFuncStep = mCurrentFuncStep + 1;
                 }
             } else if (DecrementSignedHalfwordUnlessZero(&mTimer) == 0) {

@@ -105,8 +105,8 @@ BOOL IsBoundsOutsideViewPadded(Vector *position, const BoundsRect *boundsRect, s
 }
 
 BOOL IsBoundsOutsideEverySlotView(Vector *position, const BoundsRect *boundsRect, s32 rectId) {
-    BOOL isOutsideSlot0View;
-    BOOL isOutsideSlot1View;
+    BOOL isOutsideFirstSlotView;
+    BOOL isOutsideSecondSlotView;
 
     if (GetSlotCount() < 2) {
         if ((u8) (gCourseTables[0]->mBits & 0x20)) {
@@ -115,13 +115,13 @@ BOOL IsBoundsOutsideEverySlotView(Vector *position, const BoundsRect *boundsRect
         return IsBoundsOutsideViewPadded(position, boundsRect, gCurrentSlot, rectId);
     }
     if ((u8) (gCourseTables[0]->mBits & 0x20)) {
-        isOutsideSlot0View = IsBoundsOutsideViewPaddedWrapped(position, boundsRect, 0, rectId);
-        isOutsideSlot1View = IsBoundsOutsideViewPaddedWrapped(position, boundsRect, 1, rectId);
+        isOutsideFirstSlotView = IsBoundsOutsideViewPaddedWrapped(position, boundsRect, 0, rectId);
+        isOutsideSecondSlotView = IsBoundsOutsideViewPaddedWrapped(position, boundsRect, 1, rectId);
     } else {
-        isOutsideSlot0View = IsBoundsOutsideViewPadded(position, boundsRect, 0, rectId);
-        isOutsideSlot1View = IsBoundsOutsideViewPadded(position, boundsRect, 1, rectId);
+        isOutsideFirstSlotView = IsBoundsOutsideViewPadded(position, boundsRect, 0, rectId);
+        isOutsideSecondSlotView = IsBoundsOutsideViewPadded(position, boundsRect, 1, rectId);
     }
-    if (isOutsideSlot0View != 0 && isOutsideSlot1View != 0) {
+    if (isOutsideFirstSlotView != 0 && isOutsideSecondSlotView != 0) {
         return TRUE;
     }
     return FALSE;
