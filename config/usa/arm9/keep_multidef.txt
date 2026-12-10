@@ -4,12 +4,12 @@
 # local: the symbol becomes local to that object, for a unit that needs its own copy of an inline function (or vtable)
 #   that another module also has: references inside the object bind to its copy and the global name stays with the
 #   other module. Relocations from other units cannot name a local copy.
-ov088/code_0217db60_ov088.o _ZN13ThreePartQuadD1Ev
-ov129/code_021137ac_ov129.o _ZN18UnkStruct_02026014C1Ev local
-ov054/code_0215f208_ov054.o _ZN18UnkStruct_02026014C1Ev local
-ov010/code_020cdd1c_ov010.o _ZN10CameraPoseD1Ev local
-ov010/code_020cdd1c_ov010.o _ZN10CameraPoseD0Ev local
-ov010/code_020cdd1c_ov010.o _ZTV10CameraPose local
+ov088/mirrored_line_pair.o _ZN13ThreePartQuadD1Ev
+ov129/multi_fall_out_scene.o _ZN18UnkStruct_02026014C1Ev local
+ov054/value_gauge.o _ZN18UnkStruct_02026014C1Ev local
+ov010/course_camera.o _ZN10CameraPoseD1Ev local
+ov010/course_camera.o _ZN10CameraPoseD0Ev local
+ov010/course_camera.o _ZTV10CameraPose local
 main/code_02003000.o _ZN11PlaneVectorD0Ev weak
 main/code_02003000.o _ZN8RotationD0Ev weak
 main/code_02003000.o _ZN6VectorD0Ev weak
@@ -19,12 +19,12 @@ main/code_02003000.o _ZN11PlaneVectorC1Ev global
 main/code_02003000.o .dwarf._ZN6VectorD0Ev weak
 main/code_02003000.o .dwarf._ZN8RotationD0Ev weak
 main/code_02003000.o .dwarf._ZN11PlaneVectorD0Ev weak
-ov001/code_020ccffc_ov001.o _ZN19SecondStartupScreenD0Ev weak
-ov001/code_020ccffc_ov001.o .dwarf._ZN19SecondStartupScreenD0Ev weak
-ov001/code_020ccffc_ov001.o _ZN19SecondStartupScreenD1Ev weak
-ov001/code_020ccffc_ov001.o .dwarf._ZN19SecondStartupScreenD1Ev weak
-ov001/code_020ccffc_ov001.o _ZN19SecondStartupScreenD2Ev weak
-ov001/code_020ccffc_ov001.o .dwarf._ZN19SecondStartupScreenD2Ev weak
-ov123/code_0218d7ec_ov123.o _ZN12BumpingBlockD1Ev local
-ov123/code_0218d7ec_ov123.o _ZN12BumpingBlockD0Ev local
-ov123/code_0218d7ec_ov123.o _ZTV12BumpingBlock local
+ov001/no_level_fade.o _ZN19SecondStartupScreenD0Ev weak
+ov001/no_level_fade.o .dwarf._ZN19SecondStartupScreenD0Ev weak
+ov001/no_level_fade.o _ZN19SecondStartupScreenD1Ev weak
+ov001/no_level_fade.o .dwarf._ZN19SecondStartupScreenD1Ev weak
+ov001/no_level_fade.o _ZN19SecondStartupScreenD2Ev weak
+ov001/no_level_fade.o .dwarf._ZN19SecondStartupScreenD2Ev weak
+ov123/child_block.o _ZN12BumpingBlockD1Ev local
+ov123/child_block.o _ZN12BumpingBlockD0Ev local
+ov123/child_block.o _ZTV12BumpingBlock local
