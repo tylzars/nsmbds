@@ -17,14 +17,14 @@ class Collider;
 
 typedef BOOL (Mominoki::*MominokiFn)(s32);
 
-extern const s32 data_ov116_0218ef14[2];
-extern const s32 data_ov116_0218ef1c[2];
-extern const s32 data_ov116_0218ef24[2];
-extern const s32 data_ov116_0218ef2c[2];
-extern const s32 data_ov116_0218ef34[3];
-extern const s32 data_ov116_0218ef40[5];
-extern const s32 data_ov116_0218ef54[7];
-extern const s32 data_ov116_0218ef70[7];
+extern const s32 gDrawTargetsPowerTiny[2];
+extern const s32 gDrawTargetsPower0[2];
+extern const s32 gDrawTargetsPowerOther[2];
+extern const s32 gSurfaceTargetsPowerTiny[2];
+extern const s32 gSurfaceTargetsPower0[3];
+extern const s32 gSurfaceTargetsPowerOther[5];
+extern const s32 gSurfaceTargetsPowerGiant[7];
+extern const s32 gDrawTargetsPowerGiant[7];
 extern const TileBoundsRecord gMominokiTopBounds;
 extern const ColliderParams gMominokiColliderParams;
 

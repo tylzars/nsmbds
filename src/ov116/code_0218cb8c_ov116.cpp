@@ -111,26 +111,26 @@ void SinkingSurface::UpdateTargetsFromRiders() {
             if ((power == 3 ? 1 : 0) != 0) {
                 surfaceColumn -= 2;
                 drawColumn -= 1;
-                surfaceProfilePtr = data_ov116_0218ef54;
+                surfaceProfilePtr = gSurfaceTargetsPowerGiant;
                 surfaceEndColumn = surfaceColumn + 7;
-                drawProfilePtr = data_ov116_0218ef70;
+                drawProfilePtr = gDrawTargetsPowerGiant;
                 drawEndColumn = drawColumn + 7;
             } else if ((power == 4 ? 1 : 0) != 0) {
                 surfaceEndColumn = segmentIndex + 2;
-                surfaceProfilePtr = data_ov116_0218ef2c;
-                drawProfilePtr = data_ov116_0218ef14;
+                surfaceProfilePtr = gSurfaceTargetsPowerTiny;
+                drawProfilePtr = gDrawTargetsPowerTiny;
                 drawEndColumn = surfaceEndColumn;
             } else if ((power == 0 ? 1 : 0) != 0) {
                 surfaceColumn -= 1;
-                surfaceProfilePtr = data_ov116_0218ef34;
-                drawProfilePtr = data_ov116_0218ef1c;
+                surfaceProfilePtr = gSurfaceTargetsPower0;
+                drawProfilePtr = gDrawTargetsPower0;
                 surfaceEndColumn = surfaceColumn + 3;
                 drawEndColumn = segmentIndex + 2;
             } else {
                 surfaceColumn -= 2;
-                surfaceProfilePtr = data_ov116_0218ef40;
+                surfaceProfilePtr = gSurfaceTargetsPowerOther;
                 surfaceEndColumn = surfaceColumn + 5;
-                drawProfilePtr = data_ov116_0218ef24;
+                drawProfilePtr = gDrawTargetsPowerOther;
                 drawEndColumn = segmentIndex + 2;
             }
             for (; surfaceColumn < surfaceEndColumn; surfaceProfilePtr++, surfaceColumn++) {
@@ -326,11 +326,11 @@ s32 SinkingSurface::DrawObject() {
 }
 
 ProcessKindRecord gSinkingSurfaceRecord = {{CreateSinkingSurface, 0xc8, 0xf7}, LoadIYukiYukaNsbtxWrapper};
-const s32 data_ov116_0218ef1c[2] = {0xd800, 0xd800};
-const s32 data_ov116_0218ef24[2] = {0xb000, 0xb000};
-const s32 data_ov116_0218ef2c[2] = {0xb000, 0xb000};
-const s32 data_ov116_0218ef14[2] = {0xec00, 0xec00};
-const s32 data_ov116_0218ef34[3] = {0x6000, 0x6000, 0x6000};
-const s32 data_ov116_0218ef40[5] = {0x6000, -0x4000, -0x4000, -0x4000, 0x6000};
-const s32 data_ov116_0218ef54[7] = {0x6000, -0x4000, -0x4000, -0x4000, -0x4000, -0x4000, 0x6000};
-const s32 data_ov116_0218ef70[7] = {0xd800, 0xb000, 0xb000, 0xb000, 0xb000, 0xb000, 0xd800};
+const s32 gDrawTargetsPower0[2] = {0xd800, 0xd800};
+const s32 gDrawTargetsPowerOther[2] = {0xb000, 0xb000};
+const s32 gSurfaceTargetsPowerTiny[2] = {0xb000, 0xb000};
+const s32 gDrawTargetsPowerTiny[2] = {0xec00, 0xec00};
+const s32 gSurfaceTargetsPower0[3] = {0x6000, 0x6000, 0x6000};
+const s32 gSurfaceTargetsPowerOther[5] = {0x6000, -0x4000, -0x4000, -0x4000, 0x6000};
+const s32 gSurfaceTargetsPowerGiant[7] = {0x6000, -0x4000, -0x4000, -0x4000, -0x4000, -0x4000, 0x6000};
+const s32 gDrawTargetsPowerGiant[7] = {0xd800, 0xb000, 0xb000, 0xb000, 0xb000, 0xb000, 0xd800};
