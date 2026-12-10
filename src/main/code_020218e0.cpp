@@ -41,16 +41,16 @@ BOOL func_02023328(u32 a) {
     return FALSE;
 }
 
-void SetMgvsEmitterResourceFile(LoadedFile *a) {
-    gMgvsEmitterResourceFile = a;
+void SetMgvsEmitterResourceFile(LoadedFile *loadedFile) {
+    gMgvsEmitterResourceFile = loadedFile;
 }
 
 LoadedFile *GetMgvsEmitterResourceFile(void) {
     return gMgvsEmitterResourceFile;
 }
 
-void SetEmitterResourceFile(LoadedFile *a) {
-    gEmitterResourceFile = a;
+void SetEmitterResourceFile(LoadedFile *loadedFile) {
+    gEmitterResourceFile = loadedFile;
 }
 
 LoadedFile *GetEmitterResourceFile(void) {
@@ -63,8 +63,8 @@ s32 AllocTextureOffsetFromEndCallback(s32 a) {
     return v;
 }
 
-void func_020232bc(ReactiveObject *a, Vector *b) {
-    a->RefreshRectIdAt(b);
+void func_020232bc(ReactiveObject *reactiveObject, Vector *position) {
+    reactiveObject->RefreshRectIdAt(position);
 }
 
 UnkStruct_02023180::UnkStruct_02023180() {
@@ -96,9 +96,9 @@ UnkStruct_02023180::~UnkStruct_02023180() {
 }
 
 u32 AllocEmitterPoolBytes(s32 byteCount) {
-    u32 r = gEmitterPoolCursor;
-    gEmitterPoolCursor = r + byteCount;
-    return r;
+    u32 oldCursor = gEmitterPoolCursor;
+    gEmitterPoolCursor = oldCursor + byteCount;
+    return oldCursor;
 }
 
 void UnkStruct_02023180::InitEmitterManagers(s32 a) {
@@ -171,12 +171,12 @@ void UnkStruct_02023180::InitEmitterManagers(s32 a) {
 // Returns the row whose flat item index equals the argument, or NULL when no row has it.
 const SecondResourceRow *FindSecondResourceRow(s32 flatIndex) {
     const SecondResourceRow *result = NULL;
-    const SecondResourceRow *p = gSecondResourceRows;
+    const SecondResourceRow *currentRow = gSecondResourceRows;
     s32 i;
 
-    for (i = 0; i < 9; i++, p++) {
-        if (p->mFlatItemIndex == flatIndex) {
-            result = p;
+    for (i = 0; i < 9; i++, currentRow++) {
+        if (currentRow->mFlatItemIndex == flatIndex) {
+            result = currentRow;
             break;
         }
     }
@@ -231,57 +231,57 @@ void func_02022be4(void) {
     SPLManager_Draw(gEmitterManagers->mSecondEmitterManager, &gViewMatrix);
 }
 
-ParticleEmitter *CreateEmitterAt(u32 a, Vector *b) {
+ParticleEmitter *CreateEmitterAt(u32 resourceId, Vector *position) {
     Vector v;
 
-    v.x = b->x;
-    v.y = b->y;
-    v.z = b->z;
+    v.x = position->x;
+    v.y = position->y;
+    v.z = position->z;
     if (GetMainFunctionIndex() == 0) {
         gWrapPositionFunc(&v, 1);
     }
-    return SPLManager_CreateEmitter(gEmitterManagers->mFirstEmitterManager, a, &v);
+    return SPLManager_CreateEmitter(gEmitterManagers->mFirstEmitterManager, resourceId, &v);
 }
 
-ParticleEmitter *CreateEmitterAtWithOptionalCallback(u32 a, Vector *b, void *c, Unk02022aacFn d) {
+ParticleEmitter *CreateEmitterAtWithOptionalCallback(u32 resourceId, Vector *position, void *c, Unk02022aacFn d) {
     Vector v;
 
-    v.x = b->x;
-    v.y = b->y;
-    v.z = b->z;
+    v.x = position->x;
+    v.y = position->y;
+    v.z = position->z;
     if (GetMainFunctionIndex() == 0) {
         gWrapPositionFunc(&v, 1);
     }
     if (c != NULL) {
-        return SPLManager_CreateEmitterWithCallback(gActiveEmitterManager, a, &v, c, d);
+        return SPLManager_CreateEmitterWithCallback(gActiveEmitterManager, resourceId, &v, c, d);
     }
-    return SPLManager_CreateEmitter(gActiveEmitterManager, a, &v);
+    return SPLManager_CreateEmitter(gActiveEmitterManager, resourceId, &v);
 }
 
-void StoreEmitterThreeHalfwords(ParticleEmitter *a, void *b) {
-    a->mUnk_50 = ((s16 *) b)[0];
-    a->mUnk_52 = ((s16 *) b)[1];
-    a->mUnk_54 = ((s16 *) b)[2];
+void StoreEmitterThreeHalfwords(ParticleEmitter *particleEmitter, void *b) {
+    particleEmitter->mUnk_50 = ((s16 *) b)[0];
+    particleEmitter->mUnk_52 = ((s16 *) b)[1];
+    particleEmitter->mUnk_54 = ((s16 *) b)[2];
 }
 
-ParticleEmitter *CreateEmitterAtWithThreeHalfwords(u32 a, Vector *b, void *c) {
-    return CreateEmitterAtWithOptionalCallback(a, b, c, StoreEmitterThreeHalfwords);
+ParticleEmitter *CreateEmitterAtWithThreeHalfwords(u32 resourceId, Vector *position, void *c) {
+    return CreateEmitterAtWithOptionalCallback(resourceId, position, c, StoreEmitterThreeHalfwords);
 }
 
-void func_02022a70(ParticleEmitter *a, void *b) {
-    a->mUnk_78 = *(s32 *) b;
+void func_02022a70(ParticleEmitter *particleEmitter, void *b) {
+    particleEmitter->mUnk_78 = *(s32 *) b;
 }
 
-void StoreEmitterWord(ParticleEmitter *a, void *b) {
-    a->mUnk_5c = *(s32 *) b;
+void StoreEmitterWord(ParticleEmitter *particleEmitter, void *b) {
+    particleEmitter->mUnk_5c = *(s32 *) b;
 }
 
-ParticleEmitter *CreateEmitterAtWithWord(u32 a, Vector *b, void *c) {
-    return CreateEmitterAtWithOptionalCallback(a, b, c, StoreEmitterWord);
+ParticleEmitter *CreateEmitterAtWithWord(u32 resourceId, Vector *position, void *c) {
+    return CreateEmitterAtWithOptionalCallback(resourceId, position, c, StoreEmitterWord);
 }
 
-void StoreEmitterHalfword(ParticleEmitter *a, void *b) {
-    a->mUnk_74 = *(u16 *) b;
+void StoreEmitterHalfword(ParticleEmitter *particleEmitter, void *b) {
+    particleEmitter->mUnk_74 = *(u16 *) b;
 }
 
 void *CreateEmitterAtWithHalfword(u32 a, Vector &b, void *c) {
@@ -331,7 +331,8 @@ u32 KeepOrAddEmitterEntry(u32 handle, u32 emitterIndex, const Vector &position, 
     return AddEmitterEntry(table, emitterIndex, &wrappedPosition.x, d, e, f, (EmitterKeeper *) keeper);
 }
 
-u32 KeepOrCreateSecondEmitterEntry(u32 a, u32 b, Vector &c, const s16 *d, const s32 *e, const s16 *f, s32 *g) {
+u32 KeepOrCreateSecondEmitterEntry(u32 handle, u32 emitterIndex, Vector &position, const s16 *d, const s32 *e,
+                                   const s16 *f, s32 *keeper) {
     SPLManager *m = gEmitterManagers->mSecondEmitterManager;
     u32 r;
 
@@ -339,18 +340,19 @@ u32 KeepOrCreateSecondEmitterEntry(u32 a, u32 b, Vector &c, const s16 *d, const 
         return 0;
     }
     gActiveEmitterManager = m;
-    r = KeepOrAddEmitterEntry(a, b, c, d, e, f, g);
+    r = KeepOrAddEmitterEntry(handle, emitterIndex, position, d, e, f, keeper);
     gActiveEmitterManager = gEmitterManagers->mFirstEmitterManager;
     return r;
 }
 
-u32 KeepEmitterWithStopEmitExpireKeeper(u32 handle, u32 b, s32 c, s32 d, s32 e, s16 *f) {
+u32 KeepEmitterWithStopEmitExpireKeeper(u32 handle, u32 emitterIndex, s32 positionX, s32 positionY, s32 positionZ,
+                                        s16 *f) {
     Vector v;
 
-    v.x = c;
-    v.y = d;
-    v.z = e;
-    return KeepOrAddEmitterEntry(handle, b, v, f, 0, 0, &gEmitterManagers->mStopEmitExpireKeeper);
+    v.x = positionX;
+    v.y = positionY;
+    v.z = positionZ;
+    return KeepOrAddEmitterEntry(handle, emitterIndex, v, f, 0, 0, &gEmitterManagers->mStopEmitExpireKeeper);
 }
 
 u32 KeepEmitterWithExpireAllKeeper(u32 handle, u32 emitterIndex, s32 positionX, s32 positionY, s32 positionZ, s16 *f) {
@@ -362,182 +364,182 @@ u32 KeepEmitterWithExpireAllKeeper(u32 handle, u32 emitterIndex, s32 positionX, 
     return KeepOrAddEmitterEntry(handle, emitterIndex, position, f, 0, 0, &gEmitterManagers->mExpireAllKeeper);
 }
 
-void func_020226e4(s32 a, s32 b, s32 c) {
-    Unk02021d78C *p = gEmitterManagers;
-    u32 h = p->mUnk_75c;
-    s32 *q = p->mUnk_760;
-    u32 r;
+void func_020226e4(s32 positionX, s32 positionY, s32 positionZ) {
+    Unk02021d78C *emitterManagers = gEmitterManagers;
+    u32 handle = emitterManagers->mUnk_75c;
+    s32 *keeper = emitterManagers->mUnk_760;
+    u32 newHandle;
 
     {
         Vector v;
 
-        v.x = a;
-        v.y = b;
-        v.z = c;
-        r = KeepOrAddEmitterEntry(h, 227, v, 0, 0, 0, q);
+        v.x = positionX;
+        v.y = positionY;
+        v.z = positionZ;
+        newHandle = KeepOrAddEmitterEntry(handle, 227, v, 0, 0, 0, keeper);
     }
-    gEmitterManagers->mUnk_75c = r;
+    gEmitterManagers->mUnk_75c = newHandle;
 }
 
-void func_02022674(s32 a, s32 b, s32 c) {
-    Unk02021d78C *p = gEmitterManagers;
-    u32 h = p->mUnk_77c;
-    s32 *q = p->mUnk_780;
-    u32 r;
+void func_02022674(s32 positionX, s32 positionY, s32 positionZ) {
+    Unk02021d78C *emitterManagers = gEmitterManagers;
+    u32 handle = emitterManagers->mUnk_77c;
+    s32 *keeper = emitterManagers->mUnk_780;
+    u32 newHandle;
 
     {
         Vector v;
 
-        v.x = a;
-        v.y = b;
-        v.z = c;
-        r = KeepOrAddEmitterEntry(h, 213, v, 0, 0, 0, q);
+        v.x = positionX;
+        v.y = positionY;
+        v.z = positionZ;
+        newHandle = KeepOrAddEmitterEntry(handle, 213, v, 0, 0, 0, keeper);
     }
-    gEmitterManagers->mUnk_77c = r;
+    gEmitterManagers->mUnk_77c = newHandle;
 }
 
-void func_020225fc(s32 a, s32 b, s32 c) {
-    Unk02021d78C *p = gEmitterManagers;
-    u32 h = p->mUnk_788;
-    s32 *q = p->mUnk_78c;
-    u32 r;
+void func_020225fc(s32 positionX, s32 positionY, s32 positionZ) {
+    Unk02021d78C *emitterManagers = gEmitterManagers;
+    u32 handle = emitterManagers->mUnk_788;
+    s32 *keeper = emitterManagers->mUnk_78c;
+    u32 newHandle;
 
     {
         Vector v;
 
-        v.x = a;
-        v.y = b;
-        v.z = c;
-        r = KeepOrAddEmitterEntry(h, 212, v, 0, 0, 0, q);
+        v.x = positionX;
+        v.y = positionY;
+        v.z = positionZ;
+        newHandle = KeepOrAddEmitterEntry(handle, 212, v, 0, 0, 0, keeper);
     }
-    gEmitterManagers->mUnk_788 = r;
+    gEmitterManagers->mUnk_788 = newHandle;
 }
 
-void func_02022528(s32 a, s32 b, s32 c) {
-    Unk02021d78C *p = gEmitterManagers;
-    u32 h = p->mUnk_794;
-    s32 *q = p->mUnk_798;
-    u32 r;
+void func_02022528(s32 positionX, s32 positionY, s32 positionZ) {
+    Unk02021d78C *emitterManagers = gEmitterManagers;
+    u32 handle = emitterManagers->mUnk_794;
+    s32 *keeper = emitterManagers->mUnk_798;
+    u32 newHandle;
 
     {
         Vector v;
 
-        v.x = a;
-        v.y = b;
-        v.z = c;
-        r = KeepOrAddEmitterEntry(h, 113, v, 0, 0, 0, q);
+        v.x = positionX;
+        v.y = positionY;
+        v.z = positionZ;
+        newHandle = KeepOrAddEmitterEntry(handle, 113, v, 0, 0, 0, keeper);
     }
-    gEmitterManagers->mUnk_794 = r;
-    p = gEmitterManagers;
-    h = p->mUnk_7a0;
-    q = p->mUnk_7a4;
+    gEmitterManagers->mUnk_794 = newHandle;
+    emitterManagers = gEmitterManagers;
+    handle = emitterManagers->mUnk_7a0;
+    keeper = emitterManagers->mUnk_7a4;
     {
         Vector w;
 
-        w.x = a;
-        w.y = b;
-        w.z = c;
-        r = KeepOrAddEmitterEntry(h, 114, w, 0, 0, 0, q);
+        w.x = positionX;
+        w.y = positionY;
+        w.z = positionZ;
+        newHandle = KeepOrAddEmitterEntry(handle, 114, w, 0, 0, 0, keeper);
     }
-    gEmitterManagers->mUnk_7a0 = r;
+    gEmitterManagers->mUnk_7a0 = newHandle;
 }
 
-void func_0202245c(s32 a, s32 b, s32 c) {
-    Unk02021d78C *p = gEmitterManagers;
-    u32 h = p->mUnk_7ac;
-    s32 *q = p->mUnk_7b0;
-    u32 r;
+void func_0202245c(s32 positionX, s32 positionY, s32 positionZ) {
+    Unk02021d78C *emitterManagers = gEmitterManagers;
+    u32 handle = emitterManagers->mUnk_7ac;
+    s32 *keeper = emitterManagers->mUnk_7b0;
+    u32 newHandle;
 
     {
         Vector v;
 
-        v.x = a;
-        v.y = b;
-        v.z = c;
-        r = KeepOrAddEmitterEntry(h, 111, v, 0, 0, 0, q);
+        v.x = positionX;
+        v.y = positionY;
+        v.z = positionZ;
+        newHandle = KeepOrAddEmitterEntry(handle, 111, v, 0, 0, 0, keeper);
     }
-    gEmitterManagers->mUnk_7ac = r;
-    p = gEmitterManagers;
-    h = p->mUnk_7b8;
-    q = p->mUnk_7bc;
+    gEmitterManagers->mUnk_7ac = newHandle;
+    emitterManagers = gEmitterManagers;
+    handle = emitterManagers->mUnk_7b8;
+    keeper = emitterManagers->mUnk_7bc;
     {
         Vector w;
 
-        w.x = a;
-        w.y = b;
-        w.z = c;
-        r = KeepOrAddEmitterEntry(h, 112, w, 0, 0, 0, q);
+        w.x = positionX;
+        w.y = positionY;
+        w.z = positionZ;
+        newHandle = KeepOrAddEmitterEntry(handle, 112, w, 0, 0, 0, keeper);
     }
-    gEmitterManagers->mUnk_7b8 = r;
+    gEmitterManagers->mUnk_7b8 = newHandle;
 }
 
-void func_020223e4(s32 a, s32 b, s32 c) {
-    Unk02021d78C *p = gEmitterManagers;
-    u32 h = p->mUnk_7c4;
-    s32 *q = p->mUnk_7c8;
-    u32 r;
+void func_020223e4(s32 positionX, s32 positionY, s32 positionZ) {
+    Unk02021d78C *emitterManagers = gEmitterManagers;
+    u32 handle = emitterManagers->mUnk_7c4;
+    s32 *keeper = emitterManagers->mUnk_7c8;
+    u32 newHandle;
 
     {
         Vector v;
 
-        v.x = a;
-        v.y = b;
-        v.z = c;
-        r = KeepOrAddEmitterEntry(h, 235, v, 0, 0, 0, q);
+        v.x = positionX;
+        v.y = positionY;
+        v.z = positionZ;
+        newHandle = KeepOrAddEmitterEntry(handle, 235, v, 0, 0, 0, keeper);
     }
-    gEmitterManagers->mUnk_7c4 = r;
+    gEmitterManagers->mUnk_7c4 = newHandle;
 }
 
-u32 func_02022364(s32 a, s32 b, s32 c) {
-    Unk02021d78C *p = gEmitterManagers;
-    u32 h = p->mUnk_7d0;
-    s32 *q = p->mUnk_7d4;
-    u32 r;
+u32 func_02022364(s32 positionX, s32 positionY, s32 positionZ) {
+    Unk02021d78C *emitterManagers = gEmitterManagers;
+    u32 handle = emitterManagers->mUnk_7d0;
+    s32 *keeper = emitterManagers->mUnk_7d4;
+    u32 newHandle;
 
     {
         Vector v;
 
-        v.x = a;
-        v.y = b;
-        v.z = c;
-        r = KeepOrAddEmitterEntry(h, 207, v, 0, 0, 0, q);
+        v.x = positionX;
+        v.y = positionY;
+        v.z = positionZ;
+        newHandle = KeepOrAddEmitterEntry(handle, 207, v, 0, 0, 0, keeper);
     }
-    gEmitterManagers->mUnk_7d0 = r;
+    gEmitterManagers->mUnk_7d0 = newHandle;
     return gEmitterManagers->mUnk_7d0;
 }
 
-void func_020222ec(s32 a, s32 b, s32 c) {
-    Unk02021d78C *p = gEmitterManagers;
-    u32 h = p->mUnk_7e8;
-    s32 *q = &p->mUnk_7ec;
-    u32 r;
+void func_020222ec(s32 positionX, s32 positionY, s32 positionZ) {
+    Unk02021d78C *emitterManagers = gEmitterManagers;
+    u32 handle = emitterManagers->mUnk_7e8;
+    s32 *keeper = &emitterManagers->mUnk_7ec;
+    u32 newHandle;
 
     {
         Vector v;
 
-        v.x = a;
-        v.y = b;
-        v.z = c;
-        r = KeepOrAddEmitterEntry(h, 156, v, 0, 0, 0, q);
+        v.x = positionX;
+        v.y = positionY;
+        v.z = positionZ;
+        newHandle = KeepOrAddEmitterEntry(handle, 156, v, 0, 0, 0, keeper);
     }
-    gEmitterManagers->mUnk_7e8 = r;
+    gEmitterManagers->mUnk_7e8 = newHandle;
 }
 
-void func_02022274(s32 a, s32 b, s32 c) {
-    Unk02021d78C *p = gEmitterManagers;
-    u32 h = p->mEmitOnStartHandle;
-    s32 *q = p->mEmitOnStartExpireKeeper;
-    u32 r;
+void func_02022274(s32 positionX, s32 positionY, s32 positionZ) {
+    Unk02021d78C *emitterManagers = gEmitterManagers;
+    u32 handle = emitterManagers->mEmitOnStartHandle;
+    s32 *keeper = emitterManagers->mEmitOnStartExpireKeeper;
+    u32 newHandle;
 
     {
         Vector v;
 
-        v.x = a;
-        v.y = b;
-        v.z = c;
-        r = KeepOrAddEmitterEntry(h, 218, v, 0, 0, 0, q);
+        v.x = positionX;
+        v.y = positionY;
+        v.z = positionZ;
+        newHandle = KeepOrAddEmitterEntry(handle, 218, v, 0, 0, 0, keeper);
     }
-    gEmitterManagers->mEmitOnStartHandle = r;
+    gEmitterManagers->mEmitOnStartHandle = newHandle;
 }
 
 void func_02022244(Vector &a) {
@@ -566,49 +568,49 @@ void func_020221b4(Vector &a) {
     CreateEmitterAt(164, &a);
 }
 
-void *CreateSecondEmitterAt(u32 a, Vector &b) {
-    Vector v = b;
+void *CreateSecondEmitterAt(u32 resourceId, Vector &position) {
+    Vector v = position;
 
     if (GetMainFunctionIndex() == 0) {
         gWrapPositionFunc(&v, 1);
     }
-    return SPLManager_CreateEmitter(gEmitterManagers->mSecondEmitterManager, a, &v);
+    return SPLManager_CreateEmitter(gEmitterManagers->mSecondEmitterManager, resourceId, &v);
 }
 
-void *func_020220d8(u32 a, Vector &b, void *c) {
+void *func_020220d8(u32 resourceId, Vector &position, void *c) {
     SPLManager *m = gEmitterManagers->mSecondEmitterManager;
-    void *r;
+    void *createdEmitter;
 
     if (m == NULL) {
         return NULL;
     }
     gActiveEmitterManager = m;
-    r = CreateEmitterAtWithOptionalCallback(a, &b, c, func_02022a70);
+    createdEmitter = CreateEmitterAtWithOptionalCallback(resourceId, &position, c, func_02022a70);
     gActiveEmitterManager = gEmitterManagers->mFirstEmitterManager;
-    return r;
+    return createdEmitter;
 }
 
 ParticleEmitter *FindEmitterByHandle(u32 handle) {
-    ParticleEmitter *r = NULL;
-    EmitterEntryTable *l = &gEmitterManagers->mEntryTable;
-    EmitterEntry *n;
+    ParticleEmitter *foundEmitter = NULL;
+    EmitterEntryTable *entryTable = &gEmitterManagers->mEntryTable;
+    EmitterEntry *emitterEntry;
 
-    if (l != NULL) {
-        n = FindEmitterEntry(l, handle);
-        if (n != NULL) {
-            r = n->mEmitter;
+    if (entryTable != NULL) {
+        emitterEntry = FindEmitterEntry(entryTable, handle);
+        if (emitterEntry != NULL) {
+            foundEmitter = emitterEntry->mEmitter;
         }
     }
-    return r;
+    return foundEmitter;
 }
 
 // Sets emitter flag value 2; the library emits periodically only while that bit is clear.
 BOOL TryStopEmitByHandle(u32 handle) {
-    ParticleEmitter *o = FindEmitterByHandle(handle);
+    ParticleEmitter *particleEmitter = FindEmitterByHandle(handle);
     BOOL result = FALSE;
 
-    if (o != NULL) {
-        o->mUnk_24 |= 2;
+    if (particleEmitter != NULL) {
+        particleEmitter->mUnk_24 |= 2;
         result = TRUE;
     }
     return result;
@@ -627,55 +629,55 @@ BOOL TryStopEmitInSecondManager(u32 handle) {
     return result;
 }
 
-void func_02022008(u32 a, s32 b) {
-    ParticleEmitter *o = FindEmitterByHandle(a);
+void func_02022008(u32 handle, s32 b) {
+    ParticleEmitter *particleEmitter = FindEmitterByHandle(handle);
 
-    if (o != NULL) {
-        o->mUnk_58 = b;
+    if (particleEmitter != NULL) {
+        particleEmitter->mUnk_58 = b;
     }
 }
 
-void func_02021ff0(u32 a, u16 b) {
-    ParticleEmitter *o = FindEmitterByHandle(a);
+void func_02021ff0(u32 handle, u16 b) {
+    ParticleEmitter *particleEmitter = FindEmitterByHandle(handle);
 
-    if (o != NULL) {
-        o->mUnk_74 = b;
+    if (particleEmitter != NULL) {
+        particleEmitter->mUnk_74 = b;
     }
 }
 
-u32 func_02021f7c(u32 a, u32 b, Vector &c, s16 *d, s32 *e, s16 *f, s16 *g, s32 *h) {
-    u32 r = KeepOrAddEmitterEntry(a, b, c, d, e, f, h);
-    EmitterEntry *n = FindEmitterEntry(&gEmitterManagers->mEntryTable, a);
+u32 func_02021f7c(u32 handle, u32 emitterIndex, Vector &position, s16 *d, s32 *e, s16 *f, s16 *g, s32 *keeper) {
+    u32 newHandle = KeepOrAddEmitterEntry(handle, emitterIndex, position, d, e, f, keeper);
+    EmitterEntry *emitterEntry = FindEmitterEntry(&gEmitterManagers->mEntryTable, handle);
 
-    if (n != NULL && g != NULL) {
-        ParticleEmitter *o = n->mEmitter;
+    if (emitterEntry != NULL && g != NULL) {
+        ParticleEmitter *particleEmitter = emitterEntry->mEmitter;
 
-        if (o != NULL) {
-            o->mUnk_6c = *g;
+        if (particleEmitter != NULL) {
+            particleEmitter->mUnk_6c = *g;
         }
     }
-    return r;
+    return newHandle;
 }
 
 void func_02021f58(s32 a) {
-    Unk02021d78C *p = gEmitterManagers;
+    Unk02021d78C *emitterManagers = gEmitterManagers;
 
-    if (p == NULL) {
+    if (emitterManagers == NULL) {
         return;
     }
-    if (p->mSecondEmitterManager != NULL) {
-        p->mSecondEmitterManager->mUnk_3c = a;
+    if (emitterManagers->mSecondEmitterManager != NULL) {
+        emitterManagers->mSecondEmitterManager->mUnk_3c = a;
     }
 }
 
 void func_02021f30(void) {
-    Unk02021d78C *p = gEmitterManagers;
+    Unk02021d78C *emitterManagers = gEmitterManagers;
 
-    if (p == NULL) {
+    if (emitterManagers == NULL) {
         return;
     }
-    if (p->mSecondEmitterManager != NULL) {
-        p->mSecondEmitterManager->mUnk_3c = 0;
+    if (emitterManagers->mSecondEmitterManager != NULL) {
+        emitterManagers->mSecondEmitterManager->mUnk_3c = 0;
     }
 }
 
@@ -695,19 +697,19 @@ EmitOnStartKeeper::EmitOnStartKeeper() {
     mKeptEmitFraction = 0;
 }
 
-void EmitOnStartKeeper::InitStartedRecord(ParticleEmitter *b) {
-    b->mUnk_24 |= 2;
-    b->mUnk_4e = mKeptEmitFraction;
-    func_0204f324(gActiveEmitterManager, b);
+void EmitOnStartKeeper::InitStartedRecord(ParticleEmitter *particleEmitter) {
+    particleEmitter->mUnk_24 |= 2;
+    particleEmitter->mUnk_4e = mKeptEmitFraction;
+    func_0204f324(gActiveEmitterManager, particleEmitter);
 }
 
-BOOL EmitOnStartKeeper::TryKeepRecord(ParticleEmitter *b, s32 c) {
-    mKeptEmitFraction = b->mUnk_4e;
+BOOL EmitOnStartKeeper::TryKeepRecord(ParticleEmitter *particleEmitter, s32 c) {
+    mKeptEmitFraction = particleEmitter->mUnk_4e;
     return TRUE;
 }
 
-BOOL EmitOnStartExpireKeeper::TryKeepRecord(ParticleEmitter *b, s32 c) {
-    Unk0204f4e0P *n = b->mUnk_08;
+BOOL EmitOnStartExpireKeeper::TryKeepRecord(ParticleEmitter *particleEmitter, s32 c) {
+    Unk0204f4e0P *n = particleEmitter->mUnk_08;
 
     while (n != NULL) {
         if (IsInFlaggedTileOrBelowLimit(n->mUnk_08.x + n->mUnk_38.x, n->mUnk_08.y + n->mUnk_38.y, 0, -1) == 0) {
@@ -715,16 +717,16 @@ BOOL EmitOnStartExpireKeeper::TryKeepRecord(ParticleEmitter *b, s32 c) {
         }
         n = n->mUnk_00;
     }
-    return EmitOnStartKeeper::TryKeepRecord(b, c);
+    return EmitOnStartKeeper::TryKeepRecord(particleEmitter, c);
 }
 
-BOOL StopEmitExpireKeeper::TryKeepRecord(ParticleEmitter *b, s32 c) {
-    Unk0204f4e0P *n = b->mUnk_08;
+BOOL StopEmitExpireKeeper::TryKeepRecord(ParticleEmitter *particleEmitter, s32 c) {
+    Unk0204f4e0P *n = particleEmitter->mUnk_08;
 
     if (c != 0) {
-        b->mUnk_24 &= ~2;
+        particleEmitter->mUnk_24 &= ~2;
     } else {
-        b->mUnk_24 |= 2;
+        particleEmitter->mUnk_24 |= 2;
         if (n == NULL) {
             return FALSE;
         }
@@ -738,14 +740,14 @@ BOOL StopEmitExpireKeeper::TryKeepRecord(ParticleEmitter *b, s32 c) {
     return TRUE;
 }
 
-BOOL ExpireAllKeeper::TryKeepRecord(ParticleEmitter *b, s32 c) {
+BOOL ExpireAllKeeper::TryKeepRecord(ParticleEmitter *particleEmitter, s32 c) {
     if (c == 0) {
-        Unk0204f4e0P *p = b->mUnk_08;
+        Unk0204f4e0P *p = particleEmitter->mUnk_08;
         while (p != NULL) {
             p->mUnk_26 = p->mUnk_24;
             p = p->mUnk_00;
         }
-        p = b->mUnk_14;
+        p = particleEmitter->mUnk_14;
         while (p != NULL) {
             p->mUnk_26 = p->mUnk_24;
             p = p->mUnk_00;
@@ -762,37 +764,37 @@ s32 *GetEmitterKeeper(void) {
     return NULL;
 }
 
-s32 CreateEmitterEntry(EmitterEntry *a, u32 b, u32 c, s32 *d, const s16 *e, const s32 *f, const s16 *g,
-                       EmitterKeeper *h) {
-    SPLManager *x = gActiveEmitterManager;
-    Unk0204f4e0R *p = x->mUnk_28[c].mUnk_00;
+s32 CreateEmitterEntry(EmitterEntry *emitterEntry, u32 handle, u32 emitterIndex, s32 *position, const s16 *e,
+                       const s32 *f, const s16 *g, EmitterKeeper *emitterKeeper) {
+    SPLManager *activeEmitterManager = gActiveEmitterManager;
+    Unk0204f4e0R *p = activeEmitterManager->mUnk_28[emitterIndex].mUnk_00;
     p->mUnk_00.mUnk_b14 = 0;
-    a->mEmitter = SPLManager_CreateEmitter(x, c, (Vec3 *) d);
-    if (a->mEmitter == NULL) {
+    emitterEntry->mEmitter = SPLManager_CreateEmitter(activeEmitterManager, emitterIndex, (Vec3 *) position);
+    if (emitterEntry->mEmitter == NULL) {
         return 0;
     }
     p->mUnk_40 = 0;
     if (e != NULL) {
-        ParticleEmitter *q = a->mEmitter;
+        ParticleEmitter *q = emitterEntry->mEmitter;
         q->mUnk_50 = e[0];
         q->mUnk_52 = e[1];
         q->mUnk_54 = e[2];
     }
     if (f != NULL) {
-        a->mEmitter->mUnk_78 = *f;
+        emitterEntry->mEmitter->mUnk_78 = *f;
     }
     if (g != NULL) {
-        a->mEmitter->mUnk_70 = *g;
+        emitterEntry->mEmitter->mUnk_70 = *g;
     }
-    if (h != NULL) {
-        h->InitStartedRecord(a->mEmitter);
+    if (emitterKeeper != NULL) {
+        emitterKeeper->InitStartedRecord(emitterEntry->mEmitter);
     }
-    a->mHandle = b;
-    a->mEmitterIndex = c;
-    a->mIsKept = 1;
-    a->mKeeper = h;
-    a->mPrev = NULL;
-    a->mNext = NULL;
+    emitterEntry->mHandle = handle;
+    emitterEntry->mEmitterIndex = emitterIndex;
+    emitterEntry->mIsKept = 1;
+    emitterEntry->mKeeper = emitterKeeper;
+    emitterEntry->mPrev = NULL;
+    emitterEntry->mNext = NULL;
     return 1;
 }
 
@@ -865,21 +867,23 @@ EmitterEntry *FindEmitterEntry(EmitterEntryTable *table, u32 handle) {
     return NULL;
 }
 
-s32 AddEmitterEntry(EmitterEntryTable *a, u32 b, s32 *c, const s16 *d, const s32 *e, const s16 *f, EmitterKeeper *g) {
+s32 AddEmitterEntry(EmitterEntryTable *emitterEntryTable, u32 emitterIndex, s32 *c, const s16 *d, const s32 *e,
+                    const s16 *f, EmitterKeeper *emitterKeeper) {
     s32 i;
     for (i = 0; i < gEmitterEntryCount; i++) {
-        if (a->mEntries[a->mSearchStartIndex].mHandle == 0) {
-            a->mLastHandle++;
-            if (a->mLastHandle == 0) {
-                a->mLastHandle++;
+        if (emitterEntryTable->mEntries[emitterEntryTable->mSearchStartIndex].mHandle == 0) {
+            emitterEntryTable->mLastHandle++;
+            if (emitterEntryTable->mLastHandle == 0) {
+                emitterEntryTable->mLastHandle++;
             }
-            if (CreateEmitterEntry(&a->mEntries[a->mSearchStartIndex], a->mLastHandle, b, c, d, e, f, g) == 0) {
+            if (CreateEmitterEntry(&emitterEntryTable->mEntries[emitterEntryTable->mSearchStartIndex],
+                                   emitterEntryTable->mLastHandle, emitterIndex, c, d, e, f, emitterKeeper) == 0) {
                 return 0;
             }
-            LinkEmitterEntry(a, &a->mEntries[a->mSearchStartIndex]);
-            return a->mLastHandle;
+            LinkEmitterEntry(emitterEntryTable, &emitterEntryTable->mEntries[emitterEntryTable->mSearchStartIndex]);
+            return emitterEntryTable->mLastHandle;
         }
-        a->mSearchStartIndex = (a->mSearchStartIndex + 1) % gEmitterEntryCount;
+        emitterEntryTable->mSearchStartIndex = (emitterEntryTable->mSearchStartIndex + 1) % gEmitterEntryCount;
     }
     return 0;
 }

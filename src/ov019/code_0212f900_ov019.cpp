@@ -133,16 +133,16 @@ static inline BOOL func_ov019_0212f99c_inline(s32 a, s32 b) {
 
 inline Vector::Vector() {}
 
-static inline BOOL func_ov019_02131c54_inline(ChorotankVoidNoArgFn *a, ChorotankVoidNoArgFn *b) {
-    return *a == *b;
+static inline BOOL func_ov019_02131c54_inline(ChorotankVoidNoArgFn *firstFunc, ChorotankVoidNoArgFn *secondFunc) {
+    return *firstFunc == *secondFunc;
 }
 
-static inline BOOL func_ov019_02133008_inline(ChorotankVoidNoArgFn *a, ChorotankVoidNoArgFn *b) {
-    return *a == *b;
+static inline BOOL func_ov019_02133008_inline(ChorotankVoidNoArgFn *firstFunc, ChorotankVoidNoArgFn *secondFunc) {
+    return *firstFunc == *secondFunc;
 }
 
-static inline BOOL func_ov019_0213454c_inline(ChorotankVoidNoArgFn *a, ChorotankVoidNoArgFn *b) {
-    return *a == *b;
+static inline BOOL func_ov019_0213454c_inline(ChorotankVoidNoArgFn *firstFunc, ChorotankVoidNoArgFn *secondFunc) {
+    return *firstFunc == *secondFunc;
 }
 
 static inline BOOL func_ov019_02135ff4_inline(s32 a, s32 b) {
@@ -165,21 +165,22 @@ Process *CreateChorotank() {
 
 ScrollLimitTracker::ScrollLimitTracker() {}
 
-void ScrollLimitTracker::Reset(ReactiveObject *a, s32 b, s32 c, s32 d, s32 e, s8 f) {
-    if (a == 0) {
+void ScrollLimitTracker::Reset(ReactiveObject *owner, s32 targetOffsetX, s32 speedX, s32 maxSpeed, s32 speedPerCall,
+                               s8 limitIndex) {
+    if (owner == NULL) {
         return;
     }
-    mOwner = a;
-    mLimitIndex = f;
-    mLimitX = gViewLeft[f];
-    mTargetX = b + a->mPos.x;
-    mTargetOffsetX = b;
-    mSpeedX = c;
-    mMaxSpeed = d;
-    mSpeedPerCall = e;
+    mOwner = owner;
+    mLimitIndex = limitIndex;
+    mLimitX = gViewLeft[limitIndex];
+    mTargetX = targetOffsetX + owner->mPos.x;
+    mTargetOffsetX = targetOffsetX;
+    mSpeedX = speedX;
+    mMaxSpeed = maxSpeed;
+    mSpeedPerCall = speedPerCall;
     mReachedTarget = 0;
     gTileMapView->StoreScrollLimit((s16) (mLimitX >> 12), 1);
-    gTileMapView->StoreScrollLimit((s16) ((mLimitX + gViewWidth[f]) >> 12), 0);
+    gTileMapView->StoreScrollLimit((s16) ((mLimitX + gViewWidth[limitIndex]) >> 12), 0);
 }
 
 void ScrollLimitTracker::SetTargetOffsetX(s32 a) {
@@ -287,8 +288,8 @@ void Chorotank::SetBodyState(s32 a, s32 b) {
     (this->*gChorotankBodyStateFuncs[mBodyStates[a]])(a);
 }
 
-void Chorotank::SetChoropuCurrentFunc(ChorotankVoidNoArgFn a) {
-    if (mChoropuCurrentFunc == a) {
+void Chorotank::SetChoropuCurrentFunc(ChorotankVoidNoArgFn newFunc) {
+    if (mChoropuCurrentFunc == newFunc) {
         return;
     }
     if (mChoropuCurrentFunc != 0) {
@@ -296,7 +297,7 @@ void Chorotank::SetChoropuCurrentFunc(ChorotankVoidNoArgFn a) {
         (this->*mChoropuCurrentFunc)();
     }
     mChoropuPrevFunc = mChoropuCurrentFunc;
-    mChoropuCurrentFunc = a;
+    mChoropuCurrentFunc = newFunc;
     mChoropuCurrentFuncStep = 0;
     (this->*mChoropuCurrentFunc)();
 }
@@ -335,17 +336,17 @@ void Chorotank::AdvanceUntilFlag() {
 }
 
 void Chorotank::AdvanceIntroDrive() {
-    SlotPlayer *p = GetObjectBySlot(0);
+    SlotPlayer *slotPlayer = GetObjectBySlot(0);
     if (mCurrentFuncStep == 0) {
         mSpeedPerCall = 0x10;
         mVelocity.x = 0x2000;
         mTargetVelocity.x = 0x2000;
         s32 v;
-        if (func_ov019_02135ff4_inline(p->mPower, 0)) {
+        if (func_ov019_02135ff4_inline(slotPlayer->mPower, 0)) {
             v = -0x34000;
-        } else if (func_ov019_02135ff4_inline(p->mPower, SLOT_PLAYER_STATE_POWER_TINY)) {
+        } else if (func_ov019_02135ff4_inline(slotPlayer->mPower, SLOT_PLAYER_STATE_POWER_TINY)) {
             v = -0x36000;
-        } else if (func_ov019_02135ff4_inline(p->mPower, SLOT_PLAYER_STATE_POWER_GIANT)) {
+        } else if (func_ov019_02135ff4_inline(slotPlayer->mPower, SLOT_PLAYER_STATE_POWER_GIANT)) {
             v = -0x24000;
         } else {
             v = -0x34000;
@@ -375,26 +376,26 @@ void Chorotank::AdvanceIntroDrive() {
             if (mIntroStep != 0) {
                 SetCurrentFunc(func_ov019_02135bf4_inline2());
             } else {
-                Vector e;
+                Vector effectPosition;
                 PlaneVector w;
-                StartDefaultActionWithGroundMove(p);
+                StartDefaultActionWithGroundMove(slotPlayer);
                 data_ov000_020ca880 &= ~1;
                 gTimeRemainingGateFlags &= ~0x10;
                 mScrollLimitTracker.Reset(this, gChorotankScrollOffsetsX[0], 0, 0x400, 0x10, 0);
                 w.mX = 0x4800;
                 w.mY = 0;
-                StartKnockBackLightGrounded(p, (s32) (&w));
+                StartKnockBackLightGrounded(slotPlayer, (s32) (&w));
                 mVelocity.x = 0;
                 mTargetVelocity.x = 0x400;
                 mVelocity.y = 0x3800;
                 StartSoundId(SE_PLY_CLASH_2, &mPos);
-                e.x = mPos.x + mShotNodeOffsets[0].x + mShotColliderHalfSizes[0].mX;
-                e.y = mPos.y + mShotNodeOffsets[0].y;
-                e.z = 0x200000;
-                CreateSecondEmitterAt(0x13, e);
-                CreateSecondEmitterAt(0x14, e);
-                CreateSecondEmitterAt(0x15, e);
-                if (func_ov019_02135ff4_inline(p->mPower, SLOT_PLAYER_STATE_POWER_GIANT)) {
+                effectPosition.x = mPos.x + mShotNodeOffsets[0].x + mShotColliderHalfSizes[0].mX;
+                effectPosition.y = mPos.y + mShotNodeOffsets[0].y;
+                effectPosition.z = 0x200000;
+                CreateSecondEmitterAt(0x13, effectPosition);
+                CreateSecondEmitterAt(0x14, effectPosition);
+                CreateSecondEmitterAt(0x15, effectPosition);
+                if (func_ov019_02135ff4_inline(slotPlayer->mPower, SLOT_PLAYER_STATE_POWER_GIANT)) {
                     StartShakeOnMatchingSlots(9, mContainingRectId);
                 } else {
                     StartShakeOnMatchingSlots(2, mContainingRectId);
@@ -406,9 +407,10 @@ void Chorotank::AdvanceIntroDrive() {
             ApproachTargetAngle(&mRotation.mAngleX, 0, 0xc0);
             mBodyRotations[0].mAngleX = mRotation.mAngleX;
         } else {
-            s32 d = p->mPos.x - mPos.x;
-            s32 t = func_ov019_02135ff4_inline(p->mPower, SLOT_PLAYER_STATE_POWER_GIANT) ? 0x58000 : 0x48000;
-            if ((d < 0 ? -d : d) >= t) {
+            s32 deltaX = slotPlayer->mPos.x - mPos.x;
+            s32 distanceLimit =
+                func_ov019_02135ff4_inline(slotPlayer->mPower, SLOT_PLAYER_STATE_POWER_GIANT) ? 0x58000 : 0x48000;
+            if ((deltaX < 0 ? -deltaX : deltaX) >= distanceLimit) {
                 return;
             }
             ApproachTargetAngle(&mRotation.mAngleX, 0x1000, 0x100);
@@ -713,24 +715,24 @@ void Chorotank::AdvanceDefeatFog() {
 
 void Chorotank::AdvanceDefeatFinish() {
     if (mCurrentFuncStep == 0) {
-        SlotPlayer *p = GetObjectBySlot(0);
-        Vector e(mPos);
-        e.y += gChorotankBodyOffsetsY[mLastBodyIndex];
-        CreateWithStartValues(PROCESS_KIND_KOOPA_KEY, 1, &e, 0, 0, 0);
-        p->mStompChainCount = 0;
+        SlotPlayer *slotPlayer = GetObjectBySlot(0);
+        Vector offsetPosition(mPos);
+        offsetPosition.y += gChorotankBodyOffsetsY[mLastBodyIndex];
+        CreateWithStartValues(PROCESS_KIND_KOOPA_KEY, 1, &offsetPosition, 0, 0, 0);
+        slotPlayer->mStompChainCount = 0;
         data_ov000_020ca298 = 0;
         gCourseEndFlags |= COURSE_END_SLOT0_BIT;
         StopSeqAndClearRequest(0x3c);
         mIsExecuteHoldSkipped = 1;
-        CreateSecondEmitterAt(0, e);
-        CreateSecondEmitterAt(1, e);
-        CreateSecondEmitterAt(2, e);
-        CreateSecondEmitterAt(3, e);
-        CreateSecondEmitterAt(4, e);
-        CreateSecondEmitterAt(5, e);
-        CreateSecondEmitterAt(0x10, e);
-        CreateSecondEmitterAt(0x11, e);
-        CreateSecondEmitterAt(0x12, e);
+        CreateSecondEmitterAt(0, offsetPosition);
+        CreateSecondEmitterAt(1, offsetPosition);
+        CreateSecondEmitterAt(2, offsetPosition);
+        CreateSecondEmitterAt(3, offsetPosition);
+        CreateSecondEmitterAt(4, offsetPosition);
+        CreateSecondEmitterAt(5, offsetPosition);
+        CreateSecondEmitterAt(0x10, offsetPosition);
+        CreateSecondEmitterAt(0x11, offsetPosition);
+        CreateSecondEmitterAt(0x12, offsetPosition);
         for (s32 i = 0; i < 3; i++) {
             SetBodyState(i, CHOROTANK_BODY_STATE_FALL_AWAY);
         }
@@ -742,8 +744,8 @@ void Chorotank::AdvanceDefeatFinish() {
         mTireVelocity.y = 0x1800;
         mTireVelocity.z = 0;
         StartShakeOnMatchingSlots(9, mContainingRectId);
-        StartSoundId(SE_EMY_CHORO_DOWN, &e);
-        AddGaugeValueClamped(p->mOwnerSlot, 10);
+        StartSoundId(SE_EMY_CHORO_DOWN, &offsetPosition);
+        AddGaugeValueClamped(slotPlayer->mOwnerSlot, 10);
         mCurrentFuncStep++;
     } else if (mCurrentFuncStep != -1) {
         AdvanceBodyStates();
@@ -1313,10 +1315,10 @@ void Chorotank::AdvanceChoropuReady() {
         mChoropuModel.StartAnimation(5, 0x40000000, 0x800, 0);
         mChoropuModel.mFrameIndexCounter.mFramePosition = 0;
         if (mCarriedBombheiId != 0) {
-            Bombhei *p = (Bombhei *) FindObjectById(mCarriedBombheiId);
-            if (p != 0) {
-                p->mIsCarried = 0;
-                p->ResetStateValueAndStartExplode();
+            Bombhei *carriedBombhei = (Bombhei *) FindObjectById(mCarriedBombheiId);
+            if (carriedBombhei != NULL) {
+                carriedBombhei->mIsCarried = 0;
+                carriedBombhei->ResetStateValueAndStartExplode();
                 mCarriedBombheiId = 0;
             }
         }
@@ -1426,9 +1428,9 @@ void Chorotank::AdvanceChoropuAim() {
         if (mChoropuFacingTimer != 0) {
             mChoropuFacingTimer--;
         } else {
-            u8 v = GetNearestHorizontalSignBit(this, &mPos);
-            if (ApproachTargetAngle(&mChoropuRotation.mAngleY, gFacingAngleY[v], 0x800) != 0) {
-                mChoropuFacing = v;
+            u8 nearestHorizontalSignBit = GetNearestHorizontalSignBit(this, &mPos);
+            if (ApproachTargetAngle(&mChoropuRotation.mAngleY, gFacingAngleY[nearestHorizontalSignBit], 0x800) != 0) {
+                mChoropuFacing = nearestHorizontalSignBit;
                 mChoropuFacingTimer = 0x60;
             }
         }
@@ -1453,20 +1455,20 @@ void Chorotank::AdvanceChoropuAim() {
     }
 }
 
-void Chorotank::ThrowBombhei(Bombhei *a) {
+void Chorotank::ThrowBombhei(Bombhei *bombhei) {
     GetObjectBySlot(0);
     PlaneVector e;
     u32 v = ((AdvanceRandomAndSetCaller() & 0x7fff) * 5 >> 15) + 5;
     s32 c = v * gSignByDirection[mChoropuFacing];
     e.mX = c * 0x500 + gChorotankChoropuFacingOffsetX[mChoropuFacing];
     e.mY = 0x3800;
-    a->mFacing = mChoropuFacing;
-    a->mRotation.mAngleY = mChoropuRotation.mAngleY;
+    bombhei->mFacing = mChoropuFacing;
+    bombhei->mRotation.mAngleY = mChoropuRotation.mAngleY;
     s32 d = e.mY;
     s32 f = e.mX;
-    a->mVelocity.x = f;
-    a->mVelocity.y = d;
-    a->mVelocity.z = 0;
+    bombhei->mVelocity.x = f;
+    bombhei->mVelocity.y = d;
+    bombhei->mVelocity.z = 0;
 }
 
 void Chorotank::AdvanceChoropuThrowBomb() {
@@ -1475,7 +1477,7 @@ void Chorotank::AdvanceChoropuThrowBomb() {
         mChoropuModel.mFrameIndexCounter.mFramePosition = 0;
         if (mCarriedBombheiId == 0) {
             Bombhei *p = (Bombhei *) CreateBombheiByKind(&mPos, 0);
-            if (p != 0) {
+            if (p != NULL) {
                 p->mCarrierObjectId = mId;
                 p->mIsCarried = 1;
                 p->mFacing = mChoropuFacing;
@@ -1502,7 +1504,7 @@ void Chorotank::AdvanceChoropuThrowBomb() {
             }
         } else if (mChoropuModel.mFrameIndexCounter.mFramePosition == 0x18000 && mCarriedBombheiId != 0) {
             Bombhei *p = (Bombhei *) FindObjectById(mCarriedBombheiId);
-            if (p != 0) {
+            if (p != NULL) {
                 p->mIsCarried = 0;
                 ThrowBombhei(p);
                 StartSoundId(SE_EMY_CHORO_THROW, &mChoropuPos);
@@ -1743,8 +1745,8 @@ void Chorotank::UpdateChoropu() {
 BOOL Chorotank::AdvanceNormalState() {
     mScrollLimitTracker.Update();
     if (mIntroTimer != 0) {
-        SlotPlayer *p = GetObjectBySlot(0);
-        p->mUnk_77c |= 0x80;
+        SlotPlayer *slotPlayer = GetObjectBySlot(0);
+        slotPlayer->mUnk_77c |= 0x80;
         mIntroTimer--;
         if (mIntroTimer == 0) {
             data_ov000_020ca86c = 0;
@@ -1928,9 +1930,9 @@ void SetJointTranslation(NNSG3dJntAnmResult *a, Unk0213746cC *b) {
     a->mTrans.z = b->mUnk_08;
 }
 
-void ConcatJointRotation(NNSG3dJntAnmResult *a, Rotation *b) {
+void ConcatJointRotation(NNSG3dJntAnmResult *a, Rotation *rotation) {
     a->mFlag &= ~2;
-    func_02044774(&gScratchMatrix, b->mAngleX, b->mAngleY, b->mAngleZ);
+    func_02044774(&gScratchMatrix, rotation->mAngleX, rotation->mAngleY, rotation->mAngleZ);
     MTX_Concat33(&a->mRot, (MtxFx33 *) &gScratchMatrix, &a->mRot);
 }
 
@@ -1962,7 +1964,7 @@ void Chorotank::NotifyEndRequested() {}
 s32 Chorotank::Release() {
     if (mCarriedBombheiId != 0) {
         Process *p = FindObjectById(mCarriedBombheiId);
-        if (p != 0) {
+        if (p != NULL) {
             ((ReactiveObject *) p)->RequestEndAndAdjustEntry(0);
         }
     }
@@ -1995,24 +1997,24 @@ void Chorotank::AddDamageAndStartHurtOrDefeat(s32 a) {
     SetChoropuCurrentFunc(func_ov019_02132438_inline());
 }
 
-void Chorotank::StartPlayerStompJump(SlotPlayer *a, s32 b) {
-    s32 v = b + a->mPowerRecord->mJumpSpeed;
-    if (a->mPower == SLOT_PLAYER_STATE_POWER_TINY) {
+void Chorotank::StartPlayerStompJump(SlotPlayer *slotPlayer, s32 b) {
+    s32 v = b + slotPlayer->mPowerRecord->mJumpSpeed;
+    if (slotPlayer->mPower == SLOT_PLAYER_STATE_POWER_TINY) {
         v = MUL_FIXED12_ROUNDED(v, 0xd00);
-    } else if (func_ov011_0212bb90(a)) {
+    } else if (func_ov011_0212bb90(slotPlayer)) {
         v = MUL_FIXED12_ROUNDED(v, 0xd80);
     }
-    a->func_ov011_0212be70(v, 0, 0, 1, a->mStompJumpKind);
+    slotPlayer->func_ov011_0212be70(v, 0, 0, 1, slotPlayer->mStompJumpKind);
     gPostStompTimer = 4;
 }
 
-void Chorotank::ResolveContactWithPlayer(Collider *a, ReactiveObject *b) {
+void Chorotank::ResolveContactWithPlayer(Collider *collider, ReactiveObject *reactiveObject) {
     u8 c;
     PlaneVector e;
-    c = (a->mHalfOverlapColumns[0] & 0x80000000) >> 31 ^ 1;
-    s32 r = ResolveStompContact(a, 0x480, 1, 1);
+    c = (collider->mHalfOverlapColumns[0] & 0x80000000) >> 31 ^ 1;
+    s32 r = ResolveStompContact(collider, 0x480, 1, 1);
     if (r != 0) {
-        b->mMoveSpeed = data_ov019_0213704c[c];
+        reactiveObject->mMoveSpeed = data_ov019_0213704c[c];
         if (r == 1) {
             s32 v = (s64) mDamage;
             AddDamageAndStartHurtOrDefeat(0x1000);
@@ -2022,11 +2024,12 @@ void Chorotank::ResolveContactWithPlayer(Collider *a, ReactiveObject *b) {
                 s32 f = mChoropuPos.x - mPos.x;
                 e.mX = f;
                 e.mY = d;
-                (this)->AddScoreAtOffsetUnlessTwoSlots(gChorotankScoreIndices[w - 1], e.mX, e.mY, b->mOwnerSlot);
+                (this)->AddScoreAtOffsetUnlessTwoSlots(gChorotankScoreIndices[w - 1], e.mX, e.mY,
+                                                       reactiveObject->mOwnerSlot);
             }
         }
     } else {
-        b->func_v25(this, 0, 0x4000, 0);
+        reactiveObject->func_v25(this, 0, 0x4000, 0);
     }
 }
 
@@ -2046,67 +2049,69 @@ void Chorotank::ReactToProjectile() {
 }
 
 void Chorotank::ReactToPlayerAttack() {
-    SlotPlayer *p = GetObjectBySlot(mOwnerSlot);
-    PlaneVector e;
-    p->mMoveSpeed = data_ov019_0213704c[mContactSide ^ 1];
-    p->func_ov011_0212be70(0x4000, 0, 0, 1, 0);
-    s32 v = (s64) mDamage;
+    SlotPlayer *slotPlayer = GetObjectBySlot(mOwnerSlot);
+    PlaneVector scoreOffset;
+    slotPlayer->mMoveSpeed = data_ov019_0213704c[mContactSide ^ 1];
+    slotPlayer->func_ov011_0212be70(0x4000, 0, 0, 1, 0);
+    s32 damageBefore = (s64) mDamage;
     AddDamageAndStartHurtOrDefeat(0x1000);
-    s32 w = mDamage >> 12;
-    if (w > v >> 12) {
-        s32 c = mChoropuPos.y - mPos.y + 0x18000;
-        s32 d = mChoropuPos.x - mPos.x;
-        e.mX = d;
-        e.mY = c;
-        AddScoreAtOffsetUnlessTwoSlots(gChorotankScoreIndices[w - 1], e.mX, e.mY, mOwnerSlot);
+    s32 damageLevel = mDamage >> 12;
+    if (damageLevel > damageBefore >> 12) {
+        s32 offsetY = mChoropuPos.y - mPos.y + 0x18000;
+        s32 offsetX = mChoropuPos.x - mPos.x;
+        scoreOffset.mX = offsetX;
+        scoreOffset.mY = offsetY;
+        AddScoreAtOffsetUnlessTwoSlots(gChorotankScoreIndices[damageLevel - 1], scoreOffset.mX, scoreOffset.mY,
+                                       mOwnerSlot);
     }
 }
 
 void Chorotank::ReactToGroundPoundDive() {
-    SlotPlayer *p = GetObjectBySlot(mOwnerSlot);
-    PlaneVector e;
-    if (p->mUnk_778 & PLAYER_FLAG_GROUND_POUND_DIVE) {
+    SlotPlayer *slotPlayer = GetObjectBySlot(mOwnerSlot);
+    PlaneVector scoreOffset;
+    if (slotPlayer->mUnk_778 & PLAYER_FLAG_GROUND_POUND_DIVE) {
         StartSoundId(SE_EMY_BOSS_HIP, &mPos);
     }
-    p->mMoveSpeed = data_ov019_0213704c[mContactSide ^ 1];
-    p->func_ov011_0212be70(0x4000, 0, 0, 1, 0);
-    s32 v = mDamage;
+    slotPlayer->mMoveSpeed = data_ov019_0213704c[mContactSide ^ 1];
+    slotPlayer->func_ov011_0212be70(0x4000, 0, 0, 1, 0);
+    s32 damageBefore = mDamage;
     AddDamageAndStartHurtOrDefeat(0x2000);
-    s32 w = mDamage >> 12;
-    if (w > (v >> 12)) {
-        s32 c = mChoropuPos.y - mPos.y + 0x18000;
-        s32 d = mChoropuPos.x - mPos.x;
-        e.mX = d;
-        e.mY = c;
-        AddScoreAtOffsetUnlessTwoSlots(gChorotankScoreIndices[w - 1], e.mX, e.mY, mOwnerSlot);
+    s32 damageLevel = mDamage >> 12;
+    if (damageLevel > (damageBefore >> 12)) {
+        s32 offsetY = mChoropuPos.y - mPos.y + 0x18000;
+        s32 offsetX = mChoropuPos.x - mPos.x;
+        scoreOffset.mX = offsetX;
+        scoreOffset.mY = offsetY;
+        AddScoreAtOffsetUnlessTwoSlots(gChorotankScoreIndices[damageLevel - 1], scoreOffset.mX, scoreOffset.mY,
+                                       mOwnerSlot);
     }
-    s8 s = p->mPower;
-    if (func_ov019_0212f99c_inline(s, 4) || func_ov019_0212f99c_inline(s, 0)) {
+    s8 power = slotPlayer->mPower;
+    if (func_ov019_0212f99c_inline(power, 4) || func_ov019_0212f99c_inline(power, 0)) {
         CreateEmitterAt(0xe2, &mPos);
     } else {
         CreateEmitterAt(0xe1, &mPos);
     }
-    Vector f;
-    s32 g = (mOwnContactPoint.mY + mOtherContactPoint.mY) >> 1;
-    s32 h = (mOwnContactPoint.mX + mOtherContactPoint.mX) >> 1;
-    f.x = h;
-    f.y = g;
-    f.z = 0x200000;
-    CreateEmitterAt(0xba, &f);
-    CreateEmitterAt(0xbb, &f);
-    CreateEmitterAt(0xbc, &f);
+    Vector contactMidpoint;
+    s32 midpointY = (mOwnContactPoint.mY + mOtherContactPoint.mY) >> 1;
+    s32 midpointX = (mOwnContactPoint.mX + mOtherContactPoint.mX) >> 1;
+    contactMidpoint.x = midpointX;
+    contactMidpoint.y = midpointY;
+    contactMidpoint.z = 0x200000;
+    CreateEmitterAt(0xba, &contactMidpoint);
+    CreateEmitterAt(0xbb, &contactMidpoint);
+    CreateEmitterAt(0xbc, &contactMidpoint);
 }
 
 void Chorotank::StartDefeatByGiant() {
-    SlotPlayer *p = GetObjectBySlot(0);
-    s32 v = mPos.x - p->mPos.x;
+    SlotPlayer *slotPlayer = GetObjectBySlot(0);
+    s32 deltaX = mPos.x - slotPlayer->mPos.x;
     mScrollLimitTracker.Halt();
     StopSoundId(SE_EMY_CHORO_BOUSOU);
     StopSoundId(SE_AMB_CHORO_MOVE);
     mDefeatActive = 1;
     mDefeatedByGiant = 1;
     mFirstTimer = 0;
-    mContactSide = (v & 0x80000000) >> 31;
+    mContactSide = (deltaX & 0x80000000) >> 31;
     AddScoreAtOffsetUnlessTwoSlots(6, mBodyPos[mLastBodyIndex].x, mBodyPos[mLastBodyIndex].y + 0x18000, 0);
     mTireCollider.RemoveFromList();
     mTirePos.x = mPos.x;
@@ -2118,7 +2123,7 @@ void Chorotank::StartDefeatByGiant() {
     SetCurrentFunc(func_ov019_021351f0_inline());
     SetChoropuCurrentFunc(func_ov019_021321d8_inline());
     StartSoundId(SE_EMY_BOSS_FUMARE, &mPos);
-    if (p->mUnk_778 & PLAYER_FLAG_GROUND_POUND_DIVE) {
+    if (slotPlayer->mUnk_778 & PLAYER_FLAG_GROUND_POUND_DIVE) {
         StartSoundId(SE_EMY_BOSS_HIP, &mPos);
     }
 }
@@ -2143,41 +2148,42 @@ void Chorotank::ReactToEnemyContact() {
 }
 
 void Chorotank::ReactToBlueShellSlide() {
-    SlotPlayer *p = GetObjectBySlot(mOwnerSlot);
-    PlaneVector e;
-    p->mMoveSpeed = data_ov019_0213704c[mContactSide ^ 1];
-    p->func_ov011_0212be70(0x4000, 0, 0, 1, 0);
-    s32 v = mDamage;
+    SlotPlayer *slotPlayer = GetObjectBySlot(mOwnerSlot);
+    PlaneVector scoreOffset;
+    slotPlayer->mMoveSpeed = data_ov019_0213704c[mContactSide ^ 1];
+    slotPlayer->func_ov011_0212be70(0x4000, 0, 0, 1, 0);
+    s32 damageBefore = mDamage;
     AddDamageAndStartHurtOrDefeat(0x1000);
-    s32 w = mDamage >> 12;
+    s32 damageLevel = mDamage >> 12;
     StartSoundId(SE_EMY_BOSS_DAMAGE, &mPos);
-    if (w > (v >> 12)) {
-        s32 c = mChoropuPos.y - mPos.y + 0x18000;
-        s32 d = mChoropuPos.x - mPos.x;
-        e.mX = d;
-        e.mY = c;
-        AddScoreAtOffsetUnlessTwoSlots(gChorotankScoreIndices[w - 1], e.mX, e.mY, mOwnerSlot);
+    if (damageLevel > (damageBefore >> 12)) {
+        s32 offsetY = mChoropuPos.y - mPos.y + 0x18000;
+        s32 offsetX = mChoropuPos.x - mPos.x;
+        scoreOffset.mX = offsetX;
+        scoreOffset.mY = offsetY;
+        AddScoreAtOffsetUnlessTwoSlots(gChorotankScoreIndices[damageLevel - 1], scoreOffset.mX, scoreOffset.mY,
+                                       mOwnerSlot);
     }
 }
 
-void ResolveBodyTopContact(Chorotank *a, SlotPlayer *b) {
+void ResolveBodyTopContact(Chorotank *chorotank, SlotPlayer *slotPlayer) {
     if ((u8) (gExecuteBlockedMask & 4)) {
         return;
     }
     if (gCourseSceneFlags & 1) {
         return;
     }
-    if (!func_ov019_0212f99c_inline(b->mGroup, 1)) {
+    if (!func_ov019_0212f99c_inline(slotPlayer->mGroup, 1)) {
         return;
     }
-    if (func_ov019_0212f99c_inline(b->mPower, SLOT_PLAYER_STATE_POWER_GIANT)) {
-        if (b->mVelocity.y >= 0) {
+    if (func_ov019_0212f99c_inline(slotPlayer->mPower, SLOT_PLAYER_STATE_POWER_GIANT)) {
+        if (slotPlayer->mVelocity.y >= 0) {
             return;
         }
-        if (b->mUnk_778 & PLAYER_FLAG_GROUND_POUND_DIVE) {
+        if (slotPlayer->mUnk_778 & PLAYER_FLAG_GROUND_POUND_DIVE) {
             Vector f;
-            s32 c = a->mPos.y;
-            s32 d = a->mPos.x;
+            s32 c = chorotank->mPos.y;
+            s32 d = chorotank->mPos.x;
             s32 g = c + 0x4c000;
             f.x = d;
             f.y = g;
@@ -2188,10 +2194,10 @@ void ResolveBodyTopContact(Chorotank *a, SlotPlayer *b) {
             CreateSecondEmitterAt(0x23, f);
             CreateSecondEmitterAt(0x24, f);
         }
-        a->StartDefeatByGiant();
+        chorotank->StartDefeatByGiant();
     } else {
-        a->mPlayerOnTop = 1;
-        a->mSecondTimer = 0xc0;
+        chorotank->mPlayerOnTop = 1;
+        chorotank->mSecondTimer = 0xc0;
     }
 }
 
@@ -2214,7 +2220,7 @@ void ExplodeBombheiOnContact(Chorotank *a, SlotPlayer *b) {
     ((Bombhei *) b)->ResetStateValueAndStartExplode();
 }
 
-void ResolveTireContact(Chorotank *a, SlotPlayer *b) {
+void ResolveTireContact(Chorotank *chorotank, SlotPlayer *b) {
     if ((u8) (gExecuteBlockedMask & 4)) {
         return;
     }
@@ -2223,7 +2229,7 @@ void ResolveTireContact(Chorotank *a, SlotPlayer *b) {
     }
     if (func_ov019_0212f99c_inline(b->mGroup, 1)) {
         PlaneVector e;
-        u8 c = ((b->mPos.x - a->mPos.x) & 0x80000000) >> 31;
+        u8 c = ((b->mPos.x - chorotank->mPos.x) & 0x80000000) >> 31;
         if (func_ov019_0212f99c_inline(b->mPower, SLOT_PLAYER_STATE_POWER_GIANT) || GetBlueShellSlideKind(b) == 1) {
             e.mX = data_ov019_0213704c[c];
             if (c != b->mFacing) {
@@ -2232,7 +2238,7 @@ void ResolveTireContact(Chorotank *a, SlotPlayer *b) {
             e.mY = 0x2000;
             StartKnockBackLightGrounded(b, (s32) (&e));
         } else {
-            if (a->mIntroTimer == 0) {
+            if (chorotank->mIntroTimer == 0) {
                 e.mX = gSignByDirection[c] * 0x1800;
                 b->mMoveSpeed = e.mX;
             }
@@ -2251,130 +2257,133 @@ void ResolveTireContact(Chorotank *a, SlotPlayer *b) {
     }
 }
 
-void ResolveFirstBodyContact(Chorotank *a, SlotPlayer *b) {
+void ResolveFirstBodyContact(Chorotank *chorotank, SlotPlayer *slotPlayer) {
     if ((u8) (gExecuteBlockedMask & 4)) {
         return;
     }
     if (gCourseSceneFlags & 1) {
         return;
     }
-    if (!func_ov019_0212f99c_inline(b->mGroup, 1)) {
+    if (!func_ov019_0212f99c_inline(slotPlayer->mGroup, 1)) {
         return;
     }
     PlaneVector e;
-    u8 c = ((b->mPos.x - a->mPos.x) & 0x80000000) >> 31;
-    if (func_ov019_0212f99c_inline(b->mPower, SLOT_PLAYER_STATE_POWER_GIANT) || GetBlueShellSlideKind(b) == 1) {
+    u8 c = ((slotPlayer->mPos.x - chorotank->mPos.x) & 0x80000000) >> 31;
+    if (func_ov019_0212f99c_inline(slotPlayer->mPower, SLOT_PLAYER_STATE_POWER_GIANT) ||
+        GetBlueShellSlideKind(slotPlayer) == 1) {
         Vector f;
         e.mX = data_ov019_0213704c[c];
-        if (c != b->mFacing) {
+        if (c != slotPlayer->mFacing) {
             e.mX = e.mX << 1;
         }
         e.mY = 0x2000;
-        StartKnockBackLightGrounded(b, (s32) (&e));
+        StartKnockBackLightGrounded(slotPlayer, (s32) (&e));
         if (c != 0) {
-            f.x = a->mPos.x + a->mBodyPos[0].x - a->mBodyColliderHalfSizes[0].mX;
+            f.x = chorotank->mPos.x + chorotank->mBodyPos[0].x - chorotank->mBodyColliderHalfSizes[0].mX;
         } else {
-            f.x = a->mPos.x + a->mBodyPos[0].x + a->mBodyColliderHalfSizes[0].mX;
+            f.x = chorotank->mPos.x + chorotank->mBodyPos[0].x + chorotank->mBodyColliderHalfSizes[0].mX;
         }
-        f.y = a->mPos.y + a->mBodyPos[0].y;
+        f.y = chorotank->mPos.y + chorotank->mBodyPos[0].y;
         f.z = 0x200000;
-        if (func_ov019_0212f99c_inline(b->mPower, SLOT_PLAYER_STATE_POWER_GIANT)) {
+        if (func_ov019_0212f99c_inline(slotPlayer->mPower, SLOT_PLAYER_STATE_POWER_GIANT)) {
             CreateSecondEmitterAt(0x13, f);
         }
         CreateSecondEmitterAt(0x14, f);
         CreateSecondEmitterAt(0x15, f);
         StartSoundId(SE_PLY_CLASH_2, &f);
     } else {
-        if (a->mIntroTimer == 0) {
+        if (chorotank->mIntroTimer == 0) {
             e.mX = gSignByDirection[c] * 0x1800;
-            b->mMoveSpeed = e.mX;
+            slotPlayer->mMoveSpeed = e.mX;
         }
     }
 }
 
-void ResolveSecondBodyContact(Chorotank *a, SlotPlayer *b) {
+void ResolveSecondBodyContact(Chorotank *chorotank, SlotPlayer *slotPlayer) {
     if ((u8) (gExecuteBlockedMask & 4)) {
         return;
     }
     if (gCourseSceneFlags & 1) {
         return;
     }
-    if (!func_ov019_0212f99c_inline(b->mGroup, 1)) {
+    if (!func_ov019_0212f99c_inline(slotPlayer->mGroup, 1)) {
         return;
     }
     PlaneVector e;
-    u8 c = ((b->mPos.x - a->mPos.x) & 0x80000000) >> 31;
-    if (func_ov019_0212f99c_inline(b->mPower, SLOT_PLAYER_STATE_POWER_GIANT) || GetBlueShellSlideKind(b) == 1) {
+    u8 c = ((slotPlayer->mPos.x - chorotank->mPos.x) & 0x80000000) >> 31;
+    if (func_ov019_0212f99c_inline(slotPlayer->mPower, SLOT_PLAYER_STATE_POWER_GIANT) ||
+        GetBlueShellSlideKind(slotPlayer) == 1) {
         Vector f;
         e.mX = data_ov019_0213704c[c];
-        if (c != b->mFacing) {
+        if (c != slotPlayer->mFacing) {
             e.mX = e.mX << 1;
         }
         e.mY = 0x2000;
-        StartKnockBackLightGrounded(b, (s32) (&e));
+        StartKnockBackLightGrounded(slotPlayer, (s32) (&e));
         if (c != 0) {
-            f.x = a->mPos.x + a->mBodyPos[1].x - a->mBodyColliderHalfSizes[1].mX;
+            f.x = chorotank->mPos.x + chorotank->mBodyPos[1].x - chorotank->mBodyColliderHalfSizes[1].mX;
         } else {
-            f.x = a->mPos.x + a->mBodyPos[1].x + a->mBodyColliderHalfSizes[1].mX;
+            f.x = chorotank->mPos.x + chorotank->mBodyPos[1].x + chorotank->mBodyColliderHalfSizes[1].mX;
         }
-        f.y = a->mPos.y + a->mBodyPos[1].y;
+        f.y = chorotank->mPos.y + chorotank->mBodyPos[1].y;
         f.z = 0x200000;
-        if (func_ov019_0212f99c_inline(b->mPower, SLOT_PLAYER_STATE_POWER_GIANT)) {
+        if (func_ov019_0212f99c_inline(slotPlayer->mPower, SLOT_PLAYER_STATE_POWER_GIANT)) {
             CreateSecondEmitterAt(0x13, f);
         }
         CreateSecondEmitterAt(0x14, f);
         CreateSecondEmitterAt(0x15, f);
         StartSoundId(SE_PLY_CLASH_2, &f);
     } else {
-        if (a->mIntroTimer == 0) {
+        if (chorotank->mIntroTimer == 0) {
             e.mX = gSignByDirection[c] * 0x1800;
-            b->mMoveSpeed = e.mX;
+            slotPlayer->mMoveSpeed = e.mX;
         }
     }
 }
 
-void ResolveThirdBodyContact(Chorotank *a, SlotPlayer *b) {
+void ResolveThirdBodyContact(Chorotank *chorotank, SlotPlayer *slotPlayer) {
     if ((u8) (gExecuteBlockedMask & 4)) {
         return;
     }
     if (gCourseSceneFlags & 1) {
         return;
     }
-    if (!func_ov019_0212f99c_inline(b->mGroup, 1)) {
+    if (!func_ov019_0212f99c_inline(slotPlayer->mGroup, 1)) {
         return;
     }
     PlaneVector e;
-    u8 c = ((b->mPos.x - a->mPos.x) & 0x80000000) >> 31;
-    if (func_ov019_0212f99c_inline(b->mPower, SLOT_PLAYER_STATE_POWER_GIANT) || GetBlueShellSlideKind(b) == 1) {
+    u8 c = ((slotPlayer->mPos.x - chorotank->mPos.x) & 0x80000000) >> 31;
+    if (func_ov019_0212f99c_inline(slotPlayer->mPower, SLOT_PLAYER_STATE_POWER_GIANT) ||
+        GetBlueShellSlideKind(slotPlayer) == 1) {
         Vector f;
         e.mX = data_ov019_0213704c[c];
-        if (c != b->mFacing) {
+        if (c != slotPlayer->mFacing) {
             e.mX = e.mX << 1;
         }
         e.mY = 0x2000;
-        StartKnockBackLightGrounded(b, (s32) (&e));
+        StartKnockBackLightGrounded(slotPlayer, (s32) (&e));
         if (c != 0) {
-            f.x = a->mPos.x + a->mBodyPos[2].x - a->mBodyColliderHalfSizes[2].mX;
+            f.x = chorotank->mPos.x + chorotank->mBodyPos[2].x - chorotank->mBodyColliderHalfSizes[2].mX;
         } else {
-            f.x = a->mPos.x + a->mBodyPos[2].x + a->mBodyColliderHalfSizes[2].mX;
+            f.x = chorotank->mPos.x + chorotank->mBodyPos[2].x + chorotank->mBodyColliderHalfSizes[2].mX;
         }
-        f.y = a->mPos.y + a->mBodyPos[2].y;
+        f.y = chorotank->mPos.y + chorotank->mBodyPos[2].y;
         f.z = 0x200000;
-        if (func_ov019_0212f99c_inline(b->mPower, SLOT_PLAYER_STATE_POWER_GIANT)) {
+        if (func_ov019_0212f99c_inline(slotPlayer->mPower, SLOT_PLAYER_STATE_POWER_GIANT)) {
             CreateSecondEmitterAt(0x13, f);
         }
         CreateSecondEmitterAt(0x14, f);
         CreateSecondEmitterAt(0x15, f);
         StartSoundId(SE_PLY_CLASH_2, &f);
     } else {
-        if (a->mIntroTimer == 0) {
+        if (chorotank->mIntroTimer == 0) {
             e.mX = gSignByDirection[c] * 0x1800;
-            b->mMoveSpeed = e.mX;
+            slotPlayer->mMoveSpeed = e.mX;
         }
     }
 }
 
-void ResolveFirstShotColliderContact(Chorotank *a, SlotPlayer *b) {
+void ResolveFirstShotColliderContact(Chorotank *chorotank, SlotPlayer *b) {
     if ((u8) (gExecuteBlockedMask & 4)) {
         return;
     }
@@ -2383,7 +2392,7 @@ void ResolveFirstShotColliderContact(Chorotank *a, SlotPlayer *b) {
     }
     if (func_ov019_0212f99c_inline(b->mGroup, 1)) {
         PlaneVector e;
-        u8 c = ((b->mPos.x - a->mPos.x) & 0x80000000) >> 31;
+        u8 c = ((b->mPos.x - chorotank->mPos.x) & 0x80000000) >> 31;
         if (func_ov019_0212f99c_inline(b->mPower, SLOT_PLAYER_STATE_POWER_GIANT) || GetBlueShellSlideKind(b) == 1) {
             Vector f;
             e.mX = data_ov019_0213704c[c];
@@ -2393,11 +2402,11 @@ void ResolveFirstShotColliderContact(Chorotank *a, SlotPlayer *b) {
             e.mY = 0x2000;
             StartKnockBackLightGrounded(b, (s32) (&e));
             if (c != 0) {
-                f.x = a->mPos.x + a->mShotNodeOffsets[0].x - a->mShotColliderHalfSizes[0].mX;
+                f.x = chorotank->mPos.x + chorotank->mShotNodeOffsets[0].x - chorotank->mShotColliderHalfSizes[0].mX;
             } else {
-                f.x = a->mPos.x + a->mShotNodeOffsets[0].x + a->mShotColliderHalfSizes[0].mX;
+                f.x = chorotank->mPos.x + chorotank->mShotNodeOffsets[0].x + chorotank->mShotColliderHalfSizes[0].mX;
             }
-            f.y = a->mPos.y + a->mShotNodeOffsets[0].y;
+            f.y = chorotank->mPos.y + chorotank->mShotNodeOffsets[0].y;
             f.z = 0x200000;
             if (func_ov019_0212f99c_inline(b->mPower, SLOT_PLAYER_STATE_POWER_GIANT)) {
                 CreateSecondEmitterAt(0x13, f);
@@ -2406,7 +2415,7 @@ void ResolveFirstShotColliderContact(Chorotank *a, SlotPlayer *b) {
             CreateSecondEmitterAt(0x15, f);
             StartSoundId(SE_PLY_CLASH_2, &f);
         } else {
-            if (a->mIntroTimer == 0) {
+            if (chorotank->mIntroTimer == 0) {
                 e.mX = gSignByDirection[c] * 0x1800;
                 b->mMoveSpeed = e.mX;
             }
@@ -2425,84 +2434,86 @@ void ResolveFirstShotColliderContact(Chorotank *a, SlotPlayer *b) {
     }
 }
 
-void ResolveSecondShotColliderContact(Chorotank *a, SlotPlayer *b) {
+void ResolveSecondShotColliderContact(Chorotank *chorotank, SlotPlayer *slotPlayer) {
     if ((u8) (gExecuteBlockedMask & 4)) {
         return;
     }
     if (gCourseSceneFlags & 1) {
         return;
     }
-    if (!func_ov019_0212f99c_inline(b->mGroup, 1)) {
+    if (!func_ov019_0212f99c_inline(slotPlayer->mGroup, 1)) {
         return;
     }
     PlaneVector e;
-    u8 c = ((b->mPos.x - a->mPos.x) & 0x80000000) >> 31;
-    if (func_ov019_0212f99c_inline(b->mPower, SLOT_PLAYER_STATE_POWER_GIANT) || GetBlueShellSlideKind(b) == 1) {
+    u8 c = ((slotPlayer->mPos.x - chorotank->mPos.x) & 0x80000000) >> 31;
+    if (func_ov019_0212f99c_inline(slotPlayer->mPower, SLOT_PLAYER_STATE_POWER_GIANT) ||
+        GetBlueShellSlideKind(slotPlayer) == 1) {
         Vector f;
         e.mX = data_ov019_0213704c[c];
-        if (c != b->mFacing) {
+        if (c != slotPlayer->mFacing) {
             e.mX = e.mX << 1;
         }
         e.mY = 0x2000;
-        StartKnockBackLightGrounded(b, (s32) (&e));
+        StartKnockBackLightGrounded(slotPlayer, (s32) (&e));
         if (c != 0) {
-            f.x = a->mPos.x + a->mShotNodeOffsets[1].x - a->mShotColliderHalfSizes[1].mX;
+            f.x = chorotank->mPos.x + chorotank->mShotNodeOffsets[1].x - chorotank->mShotColliderHalfSizes[1].mX;
         } else {
-            f.x = a->mPos.x + a->mShotNodeOffsets[1].x + a->mShotColliderHalfSizes[1].mX;
+            f.x = chorotank->mPos.x + chorotank->mShotNodeOffsets[1].x + chorotank->mShotColliderHalfSizes[1].mX;
         }
-        f.y = a->mPos.y + a->mShotNodeOffsets[1].y;
+        f.y = chorotank->mPos.y + chorotank->mShotNodeOffsets[1].y;
         f.z = 0x200000;
-        if (func_ov019_0212f99c_inline(b->mPower, SLOT_PLAYER_STATE_POWER_GIANT)) {
+        if (func_ov019_0212f99c_inline(slotPlayer->mPower, SLOT_PLAYER_STATE_POWER_GIANT)) {
             CreateSecondEmitterAt(0x13, f);
         }
         CreateSecondEmitterAt(0x14, f);
         CreateSecondEmitterAt(0x15, f);
         StartSoundId(SE_PLY_CLASH_2, &f);
     } else {
-        if (a->mIntroTimer == 0) {
+        if (chorotank->mIntroTimer == 0) {
             e.mX = gSignByDirection[c] * 0x1800;
-            b->mMoveSpeed = e.mX;
+            slotPlayer->mMoveSpeed = e.mX;
         }
     }
 }
 
-void ResolveThirdShotColliderContact(Chorotank *a, SlotPlayer *b) {
+void ResolveThirdShotColliderContact(Chorotank *chorotank, SlotPlayer *slotPlayer) {
     if ((u8) (gExecuteBlockedMask & 4)) {
         return;
     }
     if (gCourseSceneFlags & 1) {
         return;
     }
-    if (!func_ov019_0212f99c_inline(b->mGroup, 1)) {
+    if (!func_ov019_0212f99c_inline(slotPlayer->mGroup, 1)) {
         return;
     }
     PlaneVector e;
-    u8 c = ((b->mPos.x - a->mPos.x) & 0x80000000) >> 31;
-    if (func_ov019_0212f99c_inline(b->mPower, SLOT_PLAYER_STATE_POWER_GIANT) || GetBlueShellSlideKind(b) == 1) {
+    u8 c = ((slotPlayer->mPos.x - chorotank->mPos.x) & 0x80000000) >> 31;
+    if (func_ov019_0212f99c_inline(slotPlayer->mPower, SLOT_PLAYER_STATE_POWER_GIANT) ||
+        GetBlueShellSlideKind(slotPlayer) == 1) {
         Vector f;
         e.mX = data_ov019_0213704c[c];
-        if (c != b->mFacing) {
+        if (c != slotPlayer->mFacing) {
             e.mX = e.mX << 1;
         }
         e.mY = 0x2000;
-        StartKnockBackLightGrounded(b, (s32) (&e));
+        StartKnockBackLightGrounded(slotPlayer, (s32) (&e));
         if (c != 0) {
-            f.x = a->mPos.x + a->mShotNodeOffsets[2].x - a->mShotColliderHalfSizes[2].mX;
+            f.x = chorotank->mPos.x + chorotank->mShotNodeOffsets[2].x - chorotank->mShotColliderHalfSizes[2].mX;
         } else {
-            f.x = a->mPos.x + a->mShotNodeOffsets[2].x + a->mShotColliderHalfSizes[2].mX;
+            f.x = chorotank->mPos.x + chorotank->mShotNodeOffsets[2].x + chorotank->mShotColliderHalfSizes[2].mX;
         }
-        f.y = a->mPos.y + a->mShotNodeOffsets[2].y;
+        f.y = chorotank->mPos.y + chorotank->mShotNodeOffsets[2].y;
         f.z = 0x200000;
-        if (func_ov019_0212f99c_inline(b->mPower, SLOT_PLAYER_STATE_POWER_GIANT)) {
+        if (func_ov019_0212f99c_inline(slotPlayer->mPower, SLOT_PLAYER_STATE_POWER_GIANT)) {
             CreateSecondEmitterAt(0x13, f);
         }
         CreateSecondEmitterAt(0x14, f);
         CreateSecondEmitterAt(0x15, f);
         StartSoundId(SE_PLY_CLASH_2, &f);
     } else {
-        if (a->mIntroTimer == 0) {
+        if (chorotank->mIntroTimer == 0) {
             e.mX = gSignByDirection[c] * 0x1800;
-            b->mMoveSpeed = e.mX;
+            slotPlayer->mMoveSpeed = e.mX;
         }
     }
 }

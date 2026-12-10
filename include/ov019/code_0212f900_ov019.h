@@ -278,19 +278,19 @@ BOOL LoadBombheiFiles();
 
 extern const s32 gChorotankScrollOffsetsX[];
 
-void ResolveFirstShotColliderContact(Chorotank *a, SlotPlayer *b);
-void ResolveFirstBodyContact(Chorotank *a, SlotPlayer *b);
-void ResolveTireContact(Chorotank *a, SlotPlayer *b);
+void ResolveFirstShotColliderContact(Chorotank *chorotank, SlotPlayer *b);
+void ResolveFirstBodyContact(Chorotank *chorotank, SlotPlayer *slotPlayer);
+void ResolveTireContact(Chorotank *chorotank, SlotPlayer *b);
 void ExplodeBombheiOnContact(Chorotank *a, SlotPlayer *b);
-void ResolveBodyTopContact(Chorotank *a, SlotPlayer *b);
+void ResolveBodyTopContact(Chorotank *chorotank, SlotPlayer *slotPlayer);
 void WriteTireNodeOffsetsAndRotations(NNSG3dRS *a);
-void ConcatJointRotation(NNSG3dJntAnmResult *a, Rotation *b);
+void ConcatJointRotation(NNSG3dJntAnmResult *a, Rotation *rotation);
 void SetJointTranslation(NNSG3dJntAnmResult *a, Unk0213746cC *b);
 Process *CreateChorotank();
-void ResolveThirdShotColliderContact(Chorotank *a, SlotPlayer *b);
-void ResolveSecondShotColliderContact(Chorotank *a, SlotPlayer *b);
-void ResolveThirdBodyContact(Chorotank *a, SlotPlayer *b);
-void ResolveSecondBodyContact(Chorotank *a, SlotPlayer *b);
+void ResolveThirdShotColliderContact(Chorotank *chorotank, SlotPlayer *slotPlayer);
+void ResolveSecondShotColliderContact(Chorotank *chorotank, SlotPlayer *slotPlayer);
+void ResolveThirdBodyContact(Chorotank *chorotank, SlotPlayer *slotPlayer);
+void ResolveSecondBodyContact(Chorotank *chorotank, SlotPlayer *slotPlayer);
 BOOL LoadChorotankFiles(void);
 
 extern ProcessKindRecord gChorotankRecord;

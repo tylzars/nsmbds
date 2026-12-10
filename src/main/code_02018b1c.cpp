@@ -83,14 +83,14 @@ ModelRender::ModelRender() {
 
 ModelRender::~ModelRender() {}
 
-BOOL ModelRender::InitModelRenderObject(NNSG3dResFileHeader *a, u32 b, s32 c) {
+BOOL ModelRender::InitModelRenderObject(NNSG3dResFileHeader *a, u32 b, s32 polygonId) {
     mModelResource = FindModelAndTexture(a, b, &mTextureResource);
     if (mModelResource == NULL) {
         return FALSE;
     }
     NNS_G3dRenderObjInit(&mRenderObject, mModelResource);
     mRenderObject.mPtrUser = 0;
-    NNS_G3dMdlSetMdlPolygonIDAll(mModelResource, c);
+    NNS_G3dMdlSetMdlPolygonIDAll(mModelResource, polygonId);
     CombineOrClearAllMaterialFlags(mModelResource, 0, 0x80);
     CombineOrClearAllMaterialFlags(mModelResource, 0, 0x400);
     return TRUE;
@@ -117,12 +117,12 @@ void ModelRender::DrawWithScale(Vec3 *a) {
     DrawRenderObject();
 }
 
-void ModelRender::DrawWithMatrixAndScale(MtxFx43 *a, Vec3 *b) {
-    MI_Copy36B(a, &data_027e0184);
+void ModelRender::DrawWithMatrixAndScale(MtxFx43 *matrix, Vec3 *scale) {
+    MI_Copy36B(matrix, &data_027e0184);
     NNS_G3dGlb.mFlag &= ~0xa4;
-    NNS_G3dGlbSetBaseTrans(&a->mRows[3]);
-    if (b != NULL) {
-        NNS_G3dGlbSetBaseScale(b);
+    NNS_G3dGlbSetBaseTrans(&matrix->mRows[3]);
+    if (scale != NULL) {
+        NNS_G3dGlbSetBaseScale(scale);
     }
     FlushGlobalState();
     DrawRenderObject();
@@ -132,8 +132,8 @@ void ModelRender::DrawWithoutTransformSetup() {
     DrawRenderObject();
 }
 
-void ModelRender::SetRenderObjectCallback(NNSG3dSbcCallBackFunc a, u8 *b, u8 c, u32 d) {
-    NNS_G3dRenderObjSetCallBack(&mRenderObject, a, b, c, d);
+void ModelRender::SetRenderObjectCallback(NNSG3dSbcCallBackFunc callbackFn, u8 *b, u8 c, u32 d) {
+    NNS_G3dRenderObjSetCallBack(&mRenderObject, callbackFn, b, c, d);
 }
 
 NNSG3dResMatData *ModelRender::GetMatData(u32 matIndex) {
@@ -176,7 +176,7 @@ BOOL ModelRender::TryGetNodeMatrix(s32 a, MtxFx43 *b) {
     return TryGetNodeMatrixFromDict(&mModelResource->mNodeInfo, a, b);
 }
 
-BOOL ModelRender::TryGetNodePosition(s32 a, Vector *b) {
+BOOL ModelRender::TryGetNodePosition(s32 a, Vector *nodePosition) {
     MtxFx43 m;
     if (TryGetNodeMatrixFromDict(&mModelResource->mNodeInfo, a, &m) == 0) {
         return FALSE;
@@ -184,9 +184,9 @@ BOOL ModelRender::TryGetNodePosition(s32 a, Vector *b) {
     s32 z = m.mRows[3].z;
     s32 y = m.mRows[3].y;
     s32 x = m.mRows[3].x;
-    b->x = x;
-    b->y = y;
-    b->z = z;
+    nodePosition->x = x;
+    nodePosition->y = y;
+    nodePosition->z = z;
     return TRUE;
 }
 
@@ -242,9 +242,9 @@ void ModelRenderAnimation::DrawWithScale(Vec3 *a) {
     ModelRender::DrawWithScale(a);
 }
 
-void ModelRenderAnimation::DrawWithMatrixAndScale(MtxFx43 *a, Vec3 *b) {
+void ModelRenderAnimation::DrawWithMatrixAndScale(MtxFx43 *matrix, Vec3 *scale) {
     mAnimationObject->mFrame = mFrameIndexCounter.mFramePosition;
-    ModelRender::DrawWithMatrixAndScale(a, b);
+    ModelRender::DrawWithMatrixAndScale(matrix, scale);
 }
 
 void ModelRenderAnimation::DrawWithoutTransformSetup() {
@@ -337,13 +337,13 @@ void ModelRenderAnimationBlend::DrawWithScale(Vec3 *a) {
     ModelRender::DrawWithScale(a);
 }
 
-void ModelRenderAnimationBlend::DrawWithMatrixAndScale(MtxFx43 *a, Vec3 *b) {
-    NNSG3dAnmObj *p = mAnimationEntries[mCurrentEntryIndex].mAnimationObject;
-    NNSG3dAnmObj *q = mAnimationEntries[mPreviousEntryIndex].mAnimationObject;
-    p->mFrame = mFrameIndexCounter.mFramePosition;
-    p->mRatio = mBlendRatio;
-    q->mRatio = 0x1000 - mBlendRatio;
-    ModelRender::DrawWithMatrixAndScale(a, b);
+void ModelRenderAnimationBlend::DrawWithMatrixAndScale(MtxFx43 *matrix, Vec3 *scale) {
+    NNSG3dAnmObj *currentAnimationObject = mAnimationEntries[mCurrentEntryIndex].mAnimationObject;
+    NNSG3dAnmObj *previousAnimationObject = mAnimationEntries[mPreviousEntryIndex].mAnimationObject;
+    currentAnimationObject->mFrame = mFrameIndexCounter.mFramePosition;
+    currentAnimationObject->mRatio = mBlendRatio;
+    previousAnimationObject->mRatio = 0x1000 - mBlendRatio;
+    ModelRender::DrawWithMatrixAndScale(matrix, scale);
 }
 
 void ModelRenderAnimationBlend::DrawWithoutTransformSetup() {
@@ -409,27 +409,28 @@ AnimationHolderBase::AnimationHolderBase() {
 
 AnimationHolderBase::~AnimationHolderBase() {}
 
-BOOL AnimationHolder::InitAnimationObject(NNSG3dRenderObj *a, void *b, s32 c, NNSG3dResTex *d) {
-    AnimationResource *p;
+BOOL AnimationHolder::InitAnimationObject(NNSG3dRenderObj *renderObject, void *animationFileData, s32 animationIndex,
+                                          NNSG3dResTex *textureResource) {
+    AnimationResource *animationResource;
 
-    mAnimationFile = (NNSG3dResFileHeader *) b;
+    mAnimationFile = (NNSG3dResFileHeader *) animationFileData;
     if (mAnimationFile == NULL) {
         return FALSE;
     }
-    p = (AnimationResource *) GetFileEntryByIndex(mAnimationFile, c);
-    if (p == NULL) {
+    animationResource = (AnimationResource *) GetFileEntryByIndex(mAnimationFile, animationIndex);
+    if (animationResource == NULL) {
         return FALSE;
     }
-    mRenderObject = a;
-    mModelResource = a->mResMdl;
-    mTextureResource = d;
-    mAnimationObject = (u32 *) func_0204c0c4(NNS_G3dAnmObjCalcSizeRequired(p, mModelResource));
+    mRenderObject = renderObject;
+    mModelResource = renderObject->mResMdl;
+    mTextureResource = textureResource;
+    mAnimationObject = (u32 *) func_0204c0c4(NNS_G3dAnmObjCalcSizeRequired(animationResource, mModelResource));
     if (mAnimationObject == NULL) {
         return FALSE;
     }
-    mAnimationIndex = c;
-    NNS_G3dAnmObjInit((NNSG3dAnmObj *) mAnimationObject, p, mModelResource, mTextureResource);
-    mFrameCount = p->mUnk_04;
+    mAnimationIndex = animationIndex;
+    NNS_G3dAnmObjInit((NNSG3dAnmObj *) mAnimationObject, animationResource, mModelResource, mTextureResource);
+    mFrameCount = animationResource->mUnk_04;
     NNS_G3dRenderObjAddAnmObj(mRenderObject, (NNSG3dAnmObj *) mAnimationObject);
     return TRUE;
 }
@@ -445,15 +446,15 @@ void AnimationHolder::SetupAnimationAndFrame(s32 animationIndex, s32 frame) {
 }
 
 BOOL AnimationHolder::TryInitAnimationByIndex(s32 animationIndex) {
-    AnimationResource *p;
+    AnimationResource *animationResource;
 
     mAnimationIndex = animationIndex;
-    p = (AnimationResource *) GetFileEntryByIndex(mAnimationFile, animationIndex);
-    if (p == NULL) {
+    animationResource = (AnimationResource *) GetFileEntryByIndex(mAnimationFile, animationIndex);
+    if (animationResource == NULL) {
         return FALSE;
     }
-    NNS_G3dAnmObjInit((NNSG3dAnmObj *) mAnimationObject, p, mModelResource, mTextureResource);
-    mFrameCount = p->mUnk_04;
+    NNS_G3dAnmObjInit((NNSG3dAnmObj *) mAnimationObject, animationResource, mModelResource, mTextureResource);
+    mFrameCount = animationResource->mUnk_04;
     return TRUE;
 }
 
@@ -505,11 +506,11 @@ TextureHolder::TextureHolder() {}
 
 TextureHolder::~TextureHolder() {}
 
-BOOL TextureHolder::LocateTexture(NNSG3dResFileHeader *a) {
-    if (a == NULL) {
+BOOL TextureHolder::LocateTexture(NNSG3dResFileHeader *textureFileData) {
+    if (textureFileData == NULL) {
         return FALSE;
     }
-    mUnk_04 = NNS_G3dGetTex(a);
+    mUnk_04 = NNS_G3dGetTex(textureFileData);
     return mUnk_04 != NULL;
 }
 

@@ -10,18 +10,18 @@
 
 inline Vector::Vector() {}
 
-static inline BOOL func_ov000_020ac288_inline(SlotPlayer *a) {
-    return a->mGroup == 1;
+static inline BOOL func_ov000_020ac288_inline(SlotPlayer *slotPlayer) {
+    return slotPlayer->mGroup == 1;
 }
 
-static inline BOOL func_ov000_020ac288_inline2(SlotPlayer *a, SlotPlayerFn b) {
-    return a->mCurrentFunc == b;
+static inline BOOL func_ov000_020ac288_inline2(SlotPlayer *slotPlayer, SlotPlayerFn compareFunc) {
+    return slotPlayer->mCurrentFunc == compareFunc;
 }
 
-static inline BOOL func_ov000_020ac288_inline3(SlotPlayer *a);
+static inline BOOL func_ov000_020ac288_inline3(SlotPlayer *slotPlayer);
 
-static inline BOOL func_ov000_020ab18c_inline(ReactiveObject *a) {
-    return a->mGroup == 1;
+static inline BOOL func_ov000_020ab18c_inline(ReactiveObject *reactiveObject) {
+    return reactiveObject->mGroup == 1;
 }
 
 u32 TileContact::FindUndersideContactsWithWrap(u32 requestFlags, s32 unusedOffset) {
@@ -553,109 +553,110 @@ void Bounds::ClearLinks() {
     mInList = 0;
 }
 
-void Bounds::InitWithBounds(ReactiveObject *a, s32 b, s32 c, s32 d, s32 e, void *f, BoundsContactFn g,
-                            BoundsContactFn h, u32 i, u8 j, Vector *k) {
-    mOwner = a;
+void Bounds::InitWithBounds(ReactiveObject *owner, s32 left, s32 top, s32 right, s32 bottom, void *topContactFunc,
+                            BoundsContactFn undersideContactFunc, BoundsContactFn sideContactFunc, u32 i,
+                            u8 depthFilter, Vector *scale) {
+    mOwner = owner;
     mOptionFlags = 0;
-    SetLocalBoundsFromInts(b, c, d, e, k);
+    SetLocalBoundsFromInts(left, top, right, bottom, scale);
     mPendingShift.mX = 0;
     mPendingShift.mY = 0;
-    mTopContactFunc = f;
-    mUndersideContactFunc = g;
-    mSideContactFunc = h;
+    mTopContactFunc = topContactFunc;
+    mUndersideContactFunc = undersideContactFunc;
+    mSideContactFunc = sideContactFunc;
     mUnk_60 = i;
-    mDepthFilter = j;
+    mDepthFilter = depthFilter;
     RefreshBounds();
 }
 
-void Bounds::InitFromRecord(ReactiveObject *a, BoundsRecord *b, u32 c, u8 d, Vector *e) {
-    mOwner = a;
+void Bounds::InitFromRecord(ReactiveObject *owner, BoundsRecord *record, u32 c, u8 depthFilter, Vector *scale) {
+    mOwner = owner;
     mOptionFlags = 0;
-    SetBoundsFromRecord(b, e);
+    SetBoundsFromRecord(record, scale);
     mPendingShift.mX = 0;
     mPendingShift.mY = 0;
-    mTopContactFunc = b->mTopContactFunc;
-    mUndersideContactFunc = b->mUndersideContactFunc;
-    mSideContactFunc = b->mSideContactFunc;
+    mTopContactFunc = record->mTopContactFunc;
+    mUndersideContactFunc = record->mUndersideContactFunc;
+    mSideContactFunc = record->mSideContactFunc;
     mUnk_60 = c;
-    mDepthFilter = d;
+    mDepthFilter = depthFilter;
     RefreshBounds();
 }
 
-void Bounds::SetLocalBoundsFromInts(s32 a, s32 b, s32 c, s32 d, Vector *e) {
-    if (e == NULL) {
+void Bounds::SetLocalBoundsFromInts(s32 left, s32 top, s32 right, s32 bottom, Vector *scale) {
+    if (scale == NULL) {
         if (mOptionFlags & BOUNDS_OPTION_FLAG_STORE_PENDING_SHIFT) {
-            mPendingShift.mX = a - mLocalTopLeft.mX;
-            mPendingShift.mY = b - mLocalTopLeft.mY;
+            mPendingShift.mX = left - mLocalTopLeft.mX;
+            mPendingShift.mY = top - mLocalTopLeft.mY;
         }
-        mLocalTopLeft.mX = a;
-        mLocalTopLeft.mY = b;
-        mLocalBottomRight.mX = c;
-        mLocalBottomRight.mY = d;
+        mLocalTopLeft.mX = left;
+        mLocalTopLeft.mY = top;
+        mLocalBottomRight.mX = right;
+        mLocalBottomRight.mY = bottom;
     } else {
-        s32 x = MUL_FIXED12_ROUNDED(a, e->x);
-        s32 y = MUL_FIXED12_ROUNDED(b, e->y);
+        s32 x = MUL_FIXED12_ROUNDED(left, scale->x);
+        s32 y = MUL_FIXED12_ROUNDED(top, scale->y);
         if (mOptionFlags & BOUNDS_OPTION_FLAG_STORE_PENDING_SHIFT) {
             mPendingShift.mX = x - mLocalTopLeft.mX;
             mPendingShift.mY = y - mLocalTopLeft.mY;
         }
         mLocalTopLeft.mX = x;
         mLocalTopLeft.mY = y;
-        mLocalBottomRight.mX = MUL_FIXED12_ROUNDED(c, e->x);
-        mLocalBottomRight.mY = MUL_FIXED12_ROUNDED(d, e->y);
+        mLocalBottomRight.mX = MUL_FIXED12_ROUNDED(right, scale->x);
+        mLocalBottomRight.mY = MUL_FIXED12_ROUNDED(bottom, scale->y);
     }
 }
 
-void Bounds::SetLocalBoundsFromVectors(PlaneVector *a, PlaneVector *b, PlaneVector *c) {
-    if (c == NULL) {
+void Bounds::SetLocalBoundsFromVectors(PlaneVector *topLeft, PlaneVector *bottomRight, PlaneVector *scale) {
+    if (scale == NULL) {
         if (mOptionFlags & BOUNDS_OPTION_FLAG_STORE_PENDING_SHIFT) {
-            mPendingShift = ComputePairDifference(a, &mLocalTopLeft.mX);
+            mPendingShift = ComputePairDifference(topLeft, &mLocalTopLeft.mX);
         }
-        mLocalTopLeft.mX = a->mX;
-        mLocalTopLeft.mY = a->mY;
-        mLocalBottomRight.mX = b->mX;
-        mLocalBottomRight.mY = b->mY;
+        mLocalTopLeft.mX = topLeft->mX;
+        mLocalTopLeft.mY = topLeft->mY;
+        mLocalBottomRight.mX = bottomRight->mX;
+        mLocalBottomRight.mY = bottomRight->mY;
     } else {
-        PlaneVector t;
-        t.mX = MUL_FIXED12_ROUNDED(a->mX, c->mX);
-        t.mY = MUL_FIXED12_ROUNDED(a->mY, c->mY);
+        PlaneVector scaledTopLeft;
+        scaledTopLeft.mX = MUL_FIXED12_ROUNDED(topLeft->mX, scale->mX);
+        scaledTopLeft.mY = MUL_FIXED12_ROUNDED(topLeft->mY, scale->mY);
         if (mOptionFlags & BOUNDS_OPTION_FLAG_STORE_PENDING_SHIFT) {
-            mPendingShift = ComputePairDifference(&t, &mLocalTopLeft.mX);
+            mPendingShift = ComputePairDifference(&scaledTopLeft, &mLocalTopLeft.mX);
         }
-        mLocalTopLeft.mX = t.mX;
-        mLocalTopLeft.mY = t.mY;
-        mLocalBottomRight.mX = MUL_FIXED12_ROUNDED(b->mX, c->mX);
-        mLocalBottomRight.mY = MUL_FIXED12_ROUNDED(b->mY, c->mY);
+        mLocalTopLeft.mX = scaledTopLeft.mX;
+        mLocalTopLeft.mY = scaledTopLeft.mY;
+        mLocalBottomRight.mX = MUL_FIXED12_ROUNDED(bottomRight->mX, scale->mX);
+        mLocalBottomRight.mY = MUL_FIXED12_ROUNDED(bottomRight->mY, scale->mY);
     }
 }
 
-void Bounds::SetBoundsFromRecord(const BoundsRecord *a, Vector *b) {
-    if (b == NULL) {
+void Bounds::SetBoundsFromRecord(const BoundsRecord *record, Vector *scale) {
+    if (scale == NULL) {
         if (mOptionFlags & BOUNDS_OPTION_FLAG_STORE_PENDING_SHIFT) {
-            mPendingShift.mX = a->mLeft - mLocalTopLeft.mX;
-            mPendingShift.mY = a->mTop - mLocalTopLeft.mY;
+            mPendingShift.mX = record->mLeft - mLocalTopLeft.mX;
+            mPendingShift.mY = record->mTop - mLocalTopLeft.mY;
         }
-        s32 y = a->mTop;
-        s32 x = a->mLeft;
+        s32 y = record->mTop;
+        s32 x = record->mLeft;
         mLocalTopLeft.mX = x;
         mLocalTopLeft.mY = y;
-        s32 w = a->mBottom;
-        s32 z = a->mRight;
+        s32 w = record->mBottom;
+        s32 z = record->mRight;
         mLocalBottomRight.mX = z;
         mLocalBottomRight.mY = w;
     } else {
-        PlaneVector t;
-        t.mX = MUL_FIXED12_ROUNDED(a->mLeft, b->x);
-        t.mY = MUL_FIXED12_ROUNDED(a->mTop, b->y);
+        PlaneVector scaledTopLeft;
+        scaledTopLeft.mX = MUL_FIXED12_ROUNDED(record->mLeft, scale->x);
+        scaledTopLeft.mY = MUL_FIXED12_ROUNDED(record->mTop, scale->y);
         if (mOptionFlags & BOUNDS_OPTION_FLAG_STORE_PENDING_SHIFT) {
-            PlaneVector u = ComputePairDifference(&t, &mLocalTopLeft.mX);
+            PlaneVector u = ComputePairDifference(&scaledTopLeft, &mLocalTopLeft.mX);
             mPendingShift.mX = u.mX;
             mPendingShift.mY = u.mY;
         }
-        mLocalTopLeft.mX = t.mX;
-        mLocalTopLeft.mY = t.mY;
-        mLocalBottomRight.mX = MUL_FIXED12_ROUNDED(a->mRight, b->x);
-        mLocalBottomRight.mY = MUL_FIXED12_ROUNDED(a->mBottom, b->y);
+        mLocalTopLeft.mX = scaledTopLeft.mX;
+        mLocalTopLeft.mY = scaledTopLeft.mY;
+        mLocalBottomRight.mX = MUL_FIXED12_ROUNDED(record->mRight, scale->x);
+        mLocalBottomRight.mY = MUL_FIXED12_ROUNDED(record->mBottom, scale->y);
     }
 }
 
@@ -743,8 +744,8 @@ void Bounds::OffsetMembersByOwnerDelta() {
 }
 
 Bounds *gBoundsListTail;
-static inline BOOL func_ov000_020ac288_inline3(SlotPlayer *a) {
-    return func_ov000_020ac288_inline2(a, &SlotPlayer::AdvanceShootFlight);
+static inline BOOL func_ov000_020ac288_inline3(SlotPlayer *slotPlayer) {
+    return func_ov000_020ac288_inline2(slotPlayer, &SlotPlayer::AdvanceShootFlight);
 }
 Bounds *gBoundsListHead;
 Unk020cac04Fn gFindTopContactsFunc;
