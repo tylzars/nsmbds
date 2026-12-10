@@ -66,12 +66,12 @@ const s32 gBodyScaleByIndex[2] = {0x1440, 0x1b00};
 const Unk0213b414 gJumpSpeedXByDirection = {{-2048, 0x800}};
 const u32 gJumpFramePosThirdKind[2] = {0x2f000, 0x29800};
 const CarryHeightTable gCarryHeightByScale = {{0xc000, 0x10000}};
-const Unk0213b41c gPushXBySide = {{0x2000, -8192}};
+const PushXBySideTable gPushXBySide = {{0x2000, -8192}};
 const RecoilSpeedTable gRecoilSpeeds = {{0x1200, 0x1400}};
 const s8 gDefeatPieceIndices[8] = {0, 1, 1, 2, 2, 3, 4, -1};
 const u32 gActionFramePosSecondKind[2] = {0x2b000, 0x28800};
 const u32 gAttackFramePosThirdKind[2] = {0x2f000, 0x29800};
-const Unk0213b3f4 gMoveParamByDirection = {{8, 0x10008}};
+const ParamByDirectionTable gMoveParamByDirection = {{8, 0x10008}};
 
 static inline void func_ov013_0213b888_inline(KoopaNewVoidNoArgFn *out) {
     *out = &KoopaNew::StartImpactSecondKind;
@@ -79,14 +79,14 @@ static inline void func_ov013_0213b888_inline(KoopaNewVoidNoArgFn *out) {
 
 const s32 gPushXByScale[2] = {0x2000, 0x4000};
 const s32 gPushYByScale[2] = {0x2000, 0x3200};
-const Unk0213b484 gAttackChoiceMasks = {{1, 3}};
+const ChoiceMaskTable gAttackChoiceMasks = {{1, 3}};
 const s16 gJumpTimersFirstKind[4] = {0xc, 0xf, 0x12, 0x14};
 const s16 gJumpTimersSecondKind[4] = {0xd, 0xe, 0xf, 0xe};
 const s16 gJumpTimersThirdKind[4] = {9, 0xb, 0xd, 0xf};
 const u32 gAttackFramePosFirstKind[2] = {0x2f000, 0x29800};
 const u32 gJumpFramePosFirstKind[2] = {0x2f000, 0x29800};
 const s16 gBarrageAngles[6] = {-25088, -29824, 0x7970, 0x6680, 0x5400, 0};
-const Unk0213b498 gMoveSpeedByKind = {{0x580, 0x840, 0x580}};
+const SpeedByKindTable gMoveSpeedByKind = {{0x580, 0x840, 0x580}};
 const u32 gJumpEndFramePosByKind[3] = {0x31800, 0x20000, 0x31800};
 const u32 gJumpAirFramePosByKind[3] = {0x23000, 0x10000, 0x23000};
 const s32 gJumpSpeedYByKind[3] = {0x6400, 0x6400, 0x7400};
@@ -107,7 +107,7 @@ const BoundEdgeOffsetTable gMinBoundEdgeOffsets = {{{0x30000, -196608}, {0x38000
 const s16 gAttackTimersFirstKind[8] = {0x19, 0xc, 0x19, 0x19, 0x19, 0xc, 0xc, 0x19};
 const s16 gAttackTimersSecondKind[8] = {0xc, 6, 0xc, 0xc, 0xc, 6, 6, 0xc};
 const s16 gAttackTimersThirdKind[8] = {0x15, 0xa, 0x15, 0x15, 0x15, 0xa, 0xa, 0x15};
-const Unk0213b59c gPieceModelFileIds = {{0x4d2, 0x4d3, 0x4d4, 0x4d5, 0x4d6, 0x4d7}};
+const PieceModelFileIdTable gPieceModelFileIds = {{0x4d2, 0x4d3, 0x4d4, 0x4d5, 0x4d6, 0x4d7}};
 const Unk0213b5b4 gHeadParticleIdsByKind[3] = {{3, 4}, {6, 7}, {0x11, 0x12}};
 const ColliderParams gBodyBoxSmall = {-0x5000, 0x16000, 0xd000, 0x16000, 4, 0, 0x93, 2, 0, ResolveEnemyOrPlayerContact};
 const ColliderParams gHeadBoxSmall = {0x7000, 0, 0x10000, 0xa000, 4, 0, 0x93, 2, 0, ResolveEnemyOrPlayerContact};
@@ -758,7 +758,7 @@ s32 KoopaNew::TryCreateModelsOrLocateTexture() {
         if (mBodyModel.TryInitModelAndAnmEntries(modelFile, pairFile, 0, 0, 0) == 0) {
             return 0;
         }
-        Unk0213b59c fileIds = gPieceModelFileIds;
+        PieceModelFileIdTable fileIds = gPieceModelFileIds;
         for (s32 i = 0; i < 6; i++) {
             if (mPieceModels[i].InitModelRenderObject(FindSlotFileData(fileIds.mPieceModelFileIds[i]), 0, 0) == 0) {
                 return 0;
@@ -1058,7 +1058,7 @@ void KoopaNew::PushSlotObjectBack(SlotPlayer *slotObject) {
 }
 
 void KoopaNew::KnockBackSlotObjectBySide(SlotPlayer *slotObject) {
-    Unk0213b41c pushXBySide = gPushXBySide;
+    PushXBySideTable pushXBySide = gPushXBySide;
     PlaneVector pushVelocity;
     pushVelocity.mX = pushXBySide.mPushXBySide[GetNearestHorizontalSignBit(this, &mPos)];
     pushVelocity.mY = 0x2000;
@@ -1100,7 +1100,7 @@ void KoopaNew::ToggleDirectionAndStartMoveToEdge() {
 }
 
 BOOL KoopaNew::StartMoveToEdge() {
-    Unk0213b3f4 moveParams = gMoveParamByDirection;
+    ParamByDirectionTable moveParams = gMoveParamByDirection;
     mHandlerParam = moveParams.mParamByDirection[mMoveDirection];
     SetKoopaNewCurrentFunc(this, func_ov013_0213b880_inline(), 1);
     return TRUE;
@@ -1109,7 +1109,7 @@ BOOL KoopaNew::StartMoveToEdge() {
 void KoopaNew::StartRandomAttack(s32 argument) {
     static KoopaNewCurrentFn attackFuncs[4] = {func_ov013_0213b768_inline(), func_ov013_0213b878_inline(),
                                                func_ov013_0213b730_inline(), func_ov013_0213b870_inline()};
-    Unk0213b484 masks = gAttackChoiceMasks;
+    ChoiceMaskTable masks = gAttackChoiceMasks;
     u32 randomValue = (AdvanceRandomAndSetCaller() & 0x7fff) * 0x7fff;
     s32 mask = masks.mChoiceMasks[GetAttackRaised()];
     SetKoopaNewCurrentFunc(this, attackFuncs[(u16) (randomValue >> 15) & mask], 1);
@@ -1701,7 +1701,7 @@ BOOL KoopaNew::AdvanceMoveToEdge(s32 a) {
 void KoopaNew::StartMoveInDirection() {
     mFaceTimer = 0;
     mIsHeadAngleEnabled = 1;
-    Unk0213b498 speeds = gMoveSpeedByKind;
+    SpeedByKindTable speeds = gMoveSpeedByKind;
     if (RefreshMoveDirection() == 0) {
         mVelocity.x = -speeds.mSpeedByKind[mKind];
         mVelocity.y = 0;

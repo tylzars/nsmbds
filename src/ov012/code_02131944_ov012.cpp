@@ -79,7 +79,7 @@ s32 SFlag::AdvanceOnExecute() {
     return 1;
 }
 
-BOOL SFlag::SetCurrentFunc(Unk02131d04Fn newFunc, s32 funcArgument) {
+BOOL SFlag::SetCurrentFunc(SFlagFn newFunc, s32 funcArgument) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
             mCurrentFuncStep = -1;

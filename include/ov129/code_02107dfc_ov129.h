@@ -29,7 +29,7 @@ public:
 };
 
 class TeamRoulette;
-typedef void (TeamRoulette::*Unk021089d0Fn)();
+typedef void (TeamRoulette::*TeamRouletteFn)();
 
 class TeamRoulette {
 public:
@@ -45,7 +45,7 @@ public:
     BOOL TryFinishTicks();
     void StartWithTeamTableIndex(s32 a);
 
-    /* 00 */ Unk021089d0Fn mHandlerFunc;
+    /* 00 */ TeamRouletteFn mHandlerFunc;
     /* 08 */ PlaneVector mPos;
     /* 14 */ s32 mTickFramesRemaining;
     /* 18 */ s32 mTicksRemaining;

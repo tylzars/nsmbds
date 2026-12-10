@@ -94,7 +94,7 @@ ValueTableSceneStateMachine::ValueTableSceneStateMachine() {
 }
 
 void ValueTableSceneStateMachine::StartState(s32 state) {
-    static Unk020be0d4Fn enterFuncs[20] = {
+    static ValueTableSceneStateMachineFn enterFuncs[20] = {
         &ValueTableSceneStateMachine::EnterOverridableKindThenFadeOut,
         &ValueTableSceneStateMachine::EnterTimerThenFadeOut,
         &ValueTableSceneStateMachine::EnterKindThenFadeOut,

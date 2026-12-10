@@ -25,7 +25,7 @@ Process *CreateFallingQuadPlatform(void) {
     return new FallingQuadPlatform;
 }
 
-BOOL FallingQuadPlatform::SetCurrentFunc(Unk0217fa64Fn newFunc, s32 funcArgument) {
+BOOL FallingQuadPlatform::SetCurrentFunc(FallingQuadPlatformFn newFunc, s32 funcArgument) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
             mCurrentFuncStep = -1;

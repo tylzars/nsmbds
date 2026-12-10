@@ -750,8 +750,8 @@ static inline BOOL func_ov000_020ac288_inline3(SlotPlayer *slotPlayer) {
 Bounds *gBoundsListHead;
 TileContactFindContactsFn gFindTopContactsFunc;
 TileContactFindContactsFn gFindUndersideContactsFunc;
-Unk020a94c8Fn gFindSideContactsFunc;
-Unk020a94c8FnB gFindSideContactsInBoundsFunc;
+TileContactSideContactsFn gFindSideContactsFunc;
+TileContactSideContactsInBoundsFn gFindSideContactsInBoundsFunc;
 TileContactFindContactsFn gFindTopContactsFuncs[3] = {
     &TileContact::FindTopContacts,
     &TileContact::FindTopContactsWithWrap,
@@ -762,12 +762,12 @@ TileContactFindContactsFn gFindUndersideContactsFuncs[3] = {
     &TileContact::FindUndersideContactsWithWrap,
     &TileContact::FindUndersideContactsWithWrap,
 };
-Unk020a94c8Fn gFindSideContactsFuncs[3] = {
+TileContactSideContactsFn gFindSideContactsFuncs[3] = {
     &TileContact::FindSideContacts,
     &TileContact::FindSideContactsWithWrap,
     &TileContact::FindSideContactsWithWrap,
 };
-Unk020a94c8FnB gFindSideContactsInBoundsFuncs[3] = {
+TileContactSideContactsInBoundsFn gFindSideContactsInBoundsFuncs[3] = {
     &TileContact::FindSideContactsInBounds,
     &TileContact::FindSideContactsInBoundsWithWrap,
     &TileContact::FindSideContactsInBoundsWithWrap,

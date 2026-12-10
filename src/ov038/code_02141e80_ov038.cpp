@@ -18,7 +18,7 @@ Process *CreateCrow(void) {
     return new Crow;
 }
 
-BOOL Crow::SetCurrentFunc(Unk0214337cFn newFunc) {
+BOOL Crow::SetCurrentFunc(CrowFn newFunc) {
     if (mCurrentFunc != 0) {
         mCurrentFuncStep = -1;
         (this->*mCurrentFunc)();

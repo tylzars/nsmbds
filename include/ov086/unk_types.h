@@ -10,7 +10,7 @@
 
 class SandTornado;
 
-typedef BOOL (SandTornado::*Unk0217ec9cFn)(s32);
+typedef BOOL (SandTornado::*SandTornadoFn)(s32);
 
 // WheelLift: kuruma is Japanese for a car or cart, from the names of its model and texture files.
 class WheelLift : public UnkStruct_021256bc {
@@ -51,12 +51,12 @@ public:
     virtual BOOL AdvanceNormalState();
     BOOL AdvanceStepOnly(s32 a);
     void AdvanceCurrentFuncOrDefault(s32 a);
-    BOOL SetCurrentFunc(Unk0217ec9cFn a, s32 b);
+    BOOL SetCurrentFunc(SandTornadoFn a, s32 b);
 
     /* 3f4 */ ModelRenderAnimation mSandTornadoNsbmdAndNsbca;
     /* 49c */ AnimationHolder mSandTornadoNsbta;
-    /* 4c8 */ Unk0217ec9cFn mCurrentFunc;
-    /* 4d0 */ Unk0217ec9cFn mPrevFunc;
+    /* 4c8 */ SandTornadoFn mCurrentFunc;
+    /* 4d0 */ SandTornadoFn mPrevFunc;
     /* 4d8 */ s32 mUnk_4d8;
     /* 4dc */ s32 mUnk_4dc;
     /* 4e0 */ u8 pad_4e0[8];

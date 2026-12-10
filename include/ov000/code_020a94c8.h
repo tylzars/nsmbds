@@ -6,8 +6,8 @@
 class TileContact;
 struct Bounds;
 
-typedef u32 (TileContact::*Unk020a94c8Fn)(u32, u32, s32);
-typedef u32 (TileContact::*Unk020a94c8FnB)(Bounds *, u32, s32);
+typedef u32 (TileContact::*TileContactSideContactsFn)(u32, u32, s32);
+typedef u32 (TileContact::*TileContactSideContactsInBoundsFn)(Bounds *, u32, s32);
 typedef u32 (TileContact::*TileContactFindContactsFn)(u32, s32);
 
 struct Unk020a94c8D {
@@ -31,5 +31,5 @@ typedef void (TileContact::*TileContactVoidNoArgFn)();
 
 extern s32 gIsTileProbeBitsMasked;
 extern TileContactFindContactsFn gFindTopContactsFunc;
-extern Unk020a94c8Fn gFindSideContactsFunc;
+extern TileContactSideContactsFn gFindSideContactsFunc;
 extern TileContactFindContactsFn gFindUndersideContactsFunc;

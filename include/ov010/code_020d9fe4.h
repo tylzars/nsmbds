@@ -32,4 +32,4 @@ LoadedFile *LoadFileById(u32 fileId);
 void SetTexImageParamAndPlttBase(TextureParams *textureParams);
 void WriteTextureParams(TextureHolder *holder, TextureParams *record, u32 flags, u32 textureIndex, u32 plttIndex);
 
-extern Unk02125368Fn gRotatingPlatformDefaultFuncEntry;
+extern RotatingPlatformFn gRotatingPlatformDefaultFuncEntry;

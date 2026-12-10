@@ -47,7 +47,7 @@ inline Vector::Vector() {}
 
 static inline BOOL func_ov127_0209dfc4_inline2(Dealer *dealer);
 
-static inline Unk0209dba8Fn func_ov127_020b1a0c_inline() {
+static inline PathModelFn func_ov127_020b1a0c_inline() {
     return &PathModel::AdvanceAlongPath;
 }
 
@@ -55,7 +55,7 @@ static inline DealerFn func_ov127_020b1a04_inline() {
     return &Dealer::AdvanceFail;
 }
 
-static inline Unk0209dba8Fn func_ov127_020b1a1c_inline() {
+static inline PathModelFn func_ov127_020b1a1c_inline() {
     return &PathModel::AdvanceAlongPath;
 }
 
@@ -67,7 +67,7 @@ static inline BOOL func_ov127_0209e7d0_inline(Dealer *dealer) {
     return dealer->mHandlerFunc == &Dealer::NopHandler;
 }
 
-static inline Unk0209dba8Fn func_ov127_020b19f4_inline() {
+static inline PathModelFn func_ov127_020b19f4_inline() {
     return &PathModel::AdvanceTimerThenStartPath;
 }
 

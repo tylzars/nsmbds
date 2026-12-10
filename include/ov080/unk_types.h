@@ -15,7 +15,7 @@ class GasagosoCreator;
 class Gamaguchi;
 
 typedef BOOL (Gasagoso::*Unk021799c0Fn)();
-typedef BOOL (GasagosoCreator::*Unk0217b918Fn)();
+typedef BOOL (GasagosoCreator::*GasagosoCreatorFn)();
 typedef BOOL (Gamaguchi::*GamaguchiFn)();
 
 class Process;
@@ -115,10 +115,10 @@ public:
     Process *CreateChildPairNearPlayer(SlotPlayer *a);
     BOOL IsInsideRect(SlotPlayer *a);
     void AdvanceCurrentFuncOrDefault();
-    BOOL SetCurrentFunc(Unk0217b918Fn *a);
+    BOOL SetCurrentFunc(GasagosoCreatorFn *a);
 
     /* 3f4 */ Vector mUnk_3f4;
-    /* 404 */ Unk0217b918Fn *mCurrentFuncEntry;
+    /* 404 */ GasagosoCreatorFn *mCurrentFuncEntry;
     /* 408 */ u16 mFirstCreateTimer;
     /* 40a */ u16 mSecondCreateTimer;
     /* 40c */ u16 mCreateCount;
@@ -203,7 +203,7 @@ extern Unk021799c0Fn gSpinWithOscillationFuncEntry;
 extern Unk021799c0Fn gCountdownThenCurveFuncEntry;
 extern Unk021799c0Fn gNearOrLengthDownFuncEntry;
 extern Unk021799c0Fn gUntilSlotObjectNearFuncEntry;
-extern Unk0217b918Fn gGasagosoCreatorInRectFuncEntry;
+extern GasagosoCreatorFn gGasagosoCreatorInRectFuncEntry;
 extern GamaguchiFn data_ov080_0217db18;
 extern GamaguchiFn data_ov080_0217db20;
 extern GamaguchiFn gGamaguchiUntilWithinFuncEntry;

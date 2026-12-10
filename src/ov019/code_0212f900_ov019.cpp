@@ -106,10 +106,10 @@ const s32 gChorotankFireAnimationIndices[3] = {0x5, 0x6, 0x7};
 const s32 data_ov019_02137084[3] = {0x2, 0x3, 0x4};
 const s32 data_ov019_02137090[3] = {0x2, 0x0, 0x1};
 const s32 gChorotankBodyEmitterOffsetsX[3] = {0x28, 0x22, 0x1f};
-Unk0213746cFnC gChorotankBodySideContactFuncs[3] = {ResolveFirstBodyContact, ResolveSecondBodyContact,
-                                                    ResolveThirdBodyContact};
-Unk0213746cFnC gChorotankShotSideContactFuncs[3] = {ResolveFirstShotColliderContact, ResolveSecondShotColliderContact,
-                                                    ResolveThirdShotColliderContact};
+ChorotankSideContactFn gChorotankBodySideContactFuncs[3] = {ResolveFirstBodyContact, ResolveSecondBodyContact,
+                                                            ResolveThirdBodyContact};
+ChorotankSideContactFn gChorotankShotSideContactFuncs[3] = {
+    ResolveFirstShotColliderContact, ResolveSecondShotColliderContact, ResolveThirdShotColliderContact};
 ProcessKindRecord gChorotankRecord = {{CreateChorotank, 0x2b, 0x39}, LoadChorotankFiles};
 const s32 gChorotankChoropuOffsetsY[3] = {0xe800, 0x26000, 0x3d800};
 const s16 gChorotankAngleSpeedSteps[3][2] = {{-0x6, 0x6}, {-0x5, 0x5}, {-0x4, 0x4}};

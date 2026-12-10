@@ -12,7 +12,7 @@
 #include "code_0205a340.h"
 #include "code_02044cc8.h"
 
-static inline BOOL func_ov027_0213bff8_inline(Unk0213cd2cFn *funcPtr, Unk0213cd2cFn otherFunc) {
+static inline BOOL func_ov027_0213bff8_inline(BasabasaFn *funcPtr, BasabasaFn otherFunc) {
     return *funcPtr == otherFunc;
 }
 
@@ -35,7 +35,7 @@ BOOL LoadBasabasaFiles(void) {
     return TRUE;
 }
 
-BOOL Basabasa::SetCurrentFunc(Unk0213cd2cFn newFunc) {
+BOOL Basabasa::SetCurrentFunc(BasabasaFn newFunc) {
     if (mCurrentFunc != 0) {
         mCurrentFuncStep = -1;
         (this->*mCurrentFunc)();

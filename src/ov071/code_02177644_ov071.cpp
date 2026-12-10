@@ -35,7 +35,7 @@ BOOL LoadFingerFiles(void) {
 }
 
 Finger::Finger() {
-    Unk02177be4Fn v1 = 0;
+    FingerFn v1 = 0;
     mCurrentFunc = v1;
     mPrevFunc = v1;
     mScale.x = 0x1000;
@@ -97,7 +97,7 @@ BOOL Finger::AdvanceNormalState() {
     return TRUE;
 }
 
-BOOL Finger::SetCurrentFunc(Unk02177be4Fn newFunc, s32 funcArgument) {
+BOOL Finger::SetCurrentFunc(FingerFn newFunc, s32 funcArgument) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
             mCurrentFuncStep = -1;

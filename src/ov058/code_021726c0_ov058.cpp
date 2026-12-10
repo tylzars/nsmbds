@@ -19,7 +19,7 @@ Process *CreateTogepuku(void) {
     return new Togepuku;
 }
 
-BOOL Togepuku::SetCurrentFunc(Unk02173694Fn newFunc) {
+BOOL Togepuku::SetCurrentFunc(TogepukuFn newFunc) {
     if (mCurrentFunc != 0) {
         mCurrentFuncStep = -1;
         (this->*mCurrentFunc)();

@@ -26,7 +26,7 @@ class Chorotank;
 
 typedef void (Chorotank::*ChorotankVoidNoArgFn)();
 typedef void (Chorotank::*ChorotankIndexFn)(s32);
-typedef void (*Unk0213746cFnC)(Chorotank *, SlotPlayer *);
+typedef void (*ChorotankSideContactFn)(Chorotank *, SlotPlayer *);
 
 struct ScrollLimitTracker {
     ScrollLimitTracker();
@@ -240,8 +240,8 @@ class Process;
 
 extern ChorotankIndexFn gChorotankBodyStateFuncs[];
 extern const ColliderParams gChorotankColliderParams;
-extern Unk0213746cFnC gChorotankBodySideContactFuncs[];
-extern Unk0213746cFnC gChorotankShotSideContactFuncs[];
+extern ChorotankSideContactFn gChorotankBodySideContactFuncs[];
+extern ChorotankSideContactFn gChorotankShotSideContactFuncs[];
 extern const s16 gChorotankAngleSpeedLimits[];
 extern const s16 gChorotankAngleSpeedSteps[][2];
 extern const s16 gChorotankAngleSpeedsBySide[][2];

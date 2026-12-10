@@ -170,10 +170,10 @@ public:
     /* 48 */ OamSourceEntry mEntries[32];
 };
 
-typedef struct Unk020a6d00 {
+typedef struct FirstTileTable {
     /* 00 */ s32 mUnk_00[3];
-} Unk020a6d00;
-extern const Unk020a6d00 gSlotFirstTiles;
+} FirstTileTable;
+extern const FirstTileTable gSlotFirstTiles;
 extern TouchButtonFn gStyleAdvanceFuncs[16];
 extern TouchButtonFn gStyleStartFuncs[16];
 extern TouchButtonFn gStyleDrawFuncs[16];

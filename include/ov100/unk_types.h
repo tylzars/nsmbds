@@ -46,7 +46,7 @@ public:
 
 class Lift;
 
-typedef BOOL (Lift::*Unk021891ccFn)(s32);
+typedef BOOL (Lift::*LiftFn)(s32);
 
 class Lift : public LiftLineSet {
 public:
@@ -73,10 +73,10 @@ public:
     void AdvanceScale();
     void InitScale();
     void AdvanceCurrentFunc(s32 a);
-    BOOL SetCurrentFunc(Unk021891ccFn a, s32 b);
+    BOOL SetCurrentFunc(LiftFn a, s32 b);
 
     /* 47c */ Vector mHomePos;
-    /* 48c */ Unk021891ccFn mCurrentFunc;
+    /* 48c */ LiftFn mCurrentFunc;
     /* 494 */ s16 mAnglePerCall;
     /* 496 */ s16 mScaleFactor;
     /* 498 */ s16 mScaleAmplitude;
@@ -131,7 +131,7 @@ public:
 
 class RLift;
 
-typedef BOOL (RLift::*Unk02189664Fn)(s32);
+typedef BOOL (RLift::*RLiftFn)(s32);
 
 // RLift: r_lift_S and r_lift_L are the stems of the two model files /enemy/r_lift_S.nsbmd and r_lift_L.nsbmd it loads.
 class RLift : public UnkStruct_021256bc {
@@ -145,11 +145,11 @@ public:
     BOOL AdvanceSpinThenHold(s32 a);
     BOOL AdvanceHoldThenSpin(s32 a);
     void AdvanceCurrentFunc(s32 a);
-    BOOL SetCurrentFunc(Unk02189664Fn a, s32 b);
+    BOOL SetCurrentFunc(RLiftFn a, s32 b);
 
     /* 3f4 */ ModelRender mRLiftNsbmd;
     /* 484 */ AngleLine mLines[2];
-    /* 564 */ Unk02189664Fn mCurrentFunc;
+    /* 564 */ RLiftFn mCurrentFunc;
     /* 56c */ s8 mCurrentFuncStep;
     /* 56d */ u8 mHoldTimer;
     /* 56e */ u8 mSpinTimer;

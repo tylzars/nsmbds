@@ -40,7 +40,7 @@ typedef struct WalkPath {
 } WalkPath;
 
 class PathModel;
-typedef void (PathModel::*Unk0209dba8Fn)();
+typedef void (PathModel::*PathModelFn)();
 
 class PathModel {
 public:
@@ -64,7 +64,7 @@ public:
     /* 20 */ ModelRenderDefaultScaleBlend mModel;
     /* ec */ ShadowModel mShadow;
     /* f8 */ WalkPath *mPath;
-    /* fc */ Unk0209dba8Fn mHandlerFunc;
+    /* fc */ PathModelFn mHandlerFunc;
     /* 104 */ Vector mUnk_104;
     /* 114 */ Vector mPos;
     /* 124 */ Vector mDirection;

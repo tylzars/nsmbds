@@ -12,8 +12,8 @@ class ObjBellows;
 class ObjCork;
 
 typedef BOOL (BellowsCorkParent::*Unk0217472cFn)(s32);
-typedef BOOL (ObjBellows::*Unk0217487cFn)(s32);
-typedef BOOL (ObjCork::*Unk021749a4Fn)(s32);
+typedef BOOL (ObjBellows::*ObjBellowsFn)(s32);
+typedef BOOL (ObjCork::*ObjCorkFn)(s32);
 
 struct Unk0217472cA {
     u16 ComputeWhiteToRedColor(s32 a);
@@ -81,13 +81,13 @@ public:
     void UpdateJointScales(s32 a);
     s32 UpdateContactLevel();
     void AdvanceCurrentFunc(s32 a);
-    BOOL SetCurrentFunc(Unk0217487cFn a, s32 b);
+    BOOL SetCurrentFunc(ObjBellowsFn a, s32 b);
 
     /* 3f4 */ ModelRender mObjBellowsNsbmd;
     /* 484 */ Bounds mUnk_484;
     /* 4f0 */ s32 mJointScale;
     /* 4f4 */ s32 mInverseJointScale;
-    /* 4f8 */ Unk0217487cFn mCurrentFunc;
+    /* 4f8 */ ObjBellowsFn mCurrentFunc;
     /* 500 */ u32 mUnk_500;
     /* 504 */ s8 mCurrentFuncStep;
     /* 505 */ u8 mContactLevel;
@@ -107,11 +107,11 @@ public:
     BOOL AdvanceMoveSpinAndEmit(s32 a);
     BOOL func_ov059_02174514(s32 a);
     void AdvanceCurrentFunc(s32 a);
-    BOOL SetCurrentFunc(Unk021749a4Fn a, s32 b);
+    BOOL SetCurrentFunc(ObjCorkFn a, s32 b);
 
     /* 3f4 */ ModelRender mObjCorkNsbmd;
     /* 484 */ Bounds mUnk_484;
-    /* 4f0 */ Unk021749a4Fn mCurrentFunc;
+    /* 4f0 */ ObjCorkFn mCurrentFunc;
     /* 4f8 */ u32 mUnk_4f8;
     /* 4fc */ s8 mCurrentFuncStep;
     /* 4fd */ u8 pad_4fd[3];

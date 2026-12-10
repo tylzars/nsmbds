@@ -7,12 +7,12 @@
 #include "main/code_02018fb8.h"
 #include "ov013/code_02130e58.h"
 
-struct Unk0213b59c {
+struct PieceModelFileIdTable {
     /* 00 */ u32 mPieceModelFileIds[6];
 };
 
 class Koopafire;
-typedef BOOL (Koopafire::*Unk02138b6cFn)(s32);
+typedef BOOL (Koopafire::*KoopafireFn)(s32);
 
 class Koopafire : public ReactiveObject {
 public:
@@ -43,11 +43,11 @@ public:
     virtual void NotifyEndRequested();
     virtual s32 Release();
     virtual BOOL IsOutsideView();
-    BOOL SetCurrentFunc(Unk02138b6cFn b, s32 c);
+    BOOL SetCurrentFunc(KoopafireFn b, s32 c);
 
     /* 3f4 */ ModelRender mModel;
     /* 484 */ AnimationHolder mNsbtaAnimationObject;
-    /* 4b0 */ Unk02138b6cFn mCurrentFunc;
+    /* 4b0 */ KoopafireFn mCurrentFunc;
     /* 4b8 */ s8 mCurrentFuncStep;
     /* 4b9 */ u8 pad_4b9[3];
     /* 4bc */ u32 mFirstEmitterHandle;

@@ -10,8 +10,8 @@
 class SFlag;
 class TileFollowerPlatform;
 
-typedef BOOL (SFlag::*Unk02131d04Fn)(s32);
-typedef BOOL (TileFollowerPlatform::*Unk02132378Fn)(s32);
+typedef BOOL (SFlag::*SFlagFn)(s32);
+typedef BOOL (TileFollowerPlatform::*TileFollowerPlatformFn)(s32);
 
 class SFlag : public WorldObject {
 public:
@@ -24,11 +24,11 @@ public:
 
     BOOL func_ov012_02131944(s32 a);
     void AdvanceCurrentFuncOrDefault(s32 a);
-    BOOL SetCurrentFunc(Unk02131d04Fn a, s32 b);
+    BOOL SetCurrentFunc(SFlagFn a, s32 b);
 
     /* 120 */ ModelRenderAnimation mSFlagNsbmdAndNsbca;
-    /* 1c8 */ Unk02131d04Fn mCurrentFunc;
-    /* 1d0 */ Unk02131d04Fn mPrevFunc;
+    /* 1c8 */ SFlagFn mCurrentFunc;
+    /* 1d0 */ SFlagFn mPrevFunc;
     /* 1d8 */ s32 mUnk_1d8;
     /* 1dc */ s8 mCurrentFuncStep;
     /* 1dd */ u8 pad_1dd[0x3];
@@ -48,7 +48,7 @@ public:
     void StartTileFollower();
     BOOL IsPlayerOnLine();
     void AdvanceCurrentFunc(s32 a);
-    BOOL SetCurrentFunc(Unk02132378Fn a, s32 b);
+    BOOL SetCurrentFunc(TileFollowerPlatformFn a, s32 b);
     void SetScaleFull();
     void StartScaleShrink();
     void StartScaleWave();
@@ -57,7 +57,7 @@ public:
 
     /* 430 */ AngleLine mLine;
     /* 4a0 */ TileFollower mTileFollower;
-    /* 514 */ Unk02132378Fn mCurrentFunc;
+    /* 514 */ TileFollowerPlatformFn mCurrentFunc;
     /* 51c */ Vector mStartPos;
     /* 52c */ u32 mFlagGated;
     /* 530 */ s8 mCurrentFuncStep;

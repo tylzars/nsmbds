@@ -302,7 +302,7 @@ static inline const Unk021799c0Fn &data_ov080_0217d670_inline() {
     return &Gasagoso::AdvanceReverseFacingToMove;
 }
 
-static inline const Unk020ccb50Fn &data_ov080_0217d668_inline() {
+static inline const TipCurveStripFn &data_ov080_0217d668_inline() {
     return &TipCurveStrip::AdvanceWaveDirection;
 }
 
@@ -322,7 +322,7 @@ static inline const Unk021799c0Fn &data_ov080_0217d6c8_inline() {
     return &Gasagoso::AdvanceCountdownThenCurve;
 }
 
-static inline const Unk020ccb50Fn &data_ov080_0217d6c0_inline() {
+static inline const TipCurveStripFn &data_ov080_0217d6c0_inline() {
     return &TipCurveStrip::AdvanceLengthToTarget;
 }
 

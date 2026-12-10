@@ -11,14 +11,14 @@ class BalanceA;
 class SurfaceRebounder;
 typedef BOOL (WRift::*Unk021487fcFn)(s32);
 typedef BOOL (BalanceA::*Unk02148934Fn)(s32);
-typedef BOOL (SurfaceRebounder::*Unk02148a5cFn)();
+typedef BOOL (SurfaceRebounder::*SurfaceRebounderFn)();
 
 extern const u16 gWRiftTiltAngleLimits[4];
 extern const u16 data_ov048_02148700[2];
 extern const u16 gSurfaceRebounderImageIndices[16];
 extern const s32 gSurfaceRebounderLaunchValues[25];
 extern const ColliderParams gSurfaceRebounderColliderParams;
-extern Unk02148a5cFn gSurfaceRebounderDefaultFuncEntry;
+extern SurfaceRebounderFn gSurfaceRebounderDefaultFuncEntry;
 
 // WRift: the stem of the file W_rift.nsbmd, the model of this object that is drawn rotated by its tilt angle.
 class WRift : public ReactiveObject {
@@ -101,9 +101,9 @@ public:
     void UpdateTrail();
     void AddTrailEntry();
     void AdvanceCurrentFuncOrDefault();
-    BOOL SetCurrentFunc(Unk02148a5cFn *a);
+    BOOL SetCurrentFunc(SurfaceRebounderFn *a);
 
-    /* 3f4 */ Unk02148a5cFn *mCurrentFuncEntry;
+    /* 3f4 */ SurfaceRebounderFn *mCurrentFuncEntry;
     /* 3f8 */ Vector mTrailPositions[8];
     /* 478 */ s32 mHomeY;
     /* 47c */ u8 pad_47c[0xc];

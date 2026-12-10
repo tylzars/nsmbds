@@ -132,7 +132,7 @@ extern const ColliderParams data_ov068_0217906c;
 extern const TileBoundsRecord data_ov068_02178ff0;
 
 class Bilikyu;
-typedef BOOL (Bilikyu::*Unk02179434Fn)(s32);
+typedef BOOL (Bilikyu::*BilikyuFn)(s32);
 
 class Collider;
 
@@ -151,14 +151,14 @@ public:
     BOOL AdvanceElecShown(s32 a);
     void UpdateBobOffset();
     void AdvanceCurrentFuncOrDefault(s32 a);
-    BOOL SetCurrentFunc(Unk02179434Fn a, s32 b);
+    BOOL SetCurrentFunc(BilikyuFn a, s32 b);
 
     /* 3f4 */ ModelRenderAnimation mBilikyuNsbmdAndNsbca;
     /* 49c */ ModelRender mElecNsbmd;
     /* 52c */ AnimationHolder mElecNsbtp;
     /* 558 */ AnimationHolderBase mElecNsbta;
     /* 570 */ u8 pad_570[8];
-    /* 578 */ Unk02179434Fn mCurrentFunc;
+    /* 578 */ BilikyuFn mCurrentFunc;
     /* 580 */ ColliderParams mColliderParams;
     /* 59c */ s16 mBobOffset;
     /* 59e */ u8 mBobFrames;

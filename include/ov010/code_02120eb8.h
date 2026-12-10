@@ -10,7 +10,7 @@ struct ProcessKindRecord;
 class Process;
 
 class GrowingPartQuadBar;
-typedef BOOL (GrowingPartQuadBar::*Unk021291d0Fn)(s32);
+typedef BOOL (GrowingPartQuadBar::*GrowingPartQuadBarFn)(s32);
 
 class GrowingPartQuadBar : public WorldObject {
 public:
@@ -24,12 +24,12 @@ public:
     BOOL AdvanceGrowPartQuadBarLength(s32 a);
     BOOL AdvanceToBlinkOnSlotSignal(s32 a);
     BOOL AdvanceCurrentFuncOrDefault(s32 a);
-    BOOL SetCurrentFunc(Unk021291d0Fn a, s32 b);
+    BOOL SetCurrentFunc(GrowingPartQuadBarFn a, s32 b);
 
     /* 120 */ Bounds mBounds;
     /* 18c */ PartQuadBar mPartQuadBar;
-    /* 378 */ Unk021291d0Fn mCurrentFunc;
-    /* 380 */ Unk021291d0Fn mPrevFunc;
+    /* 378 */ GrowingPartQuadBarFn mCurrentFunc;
+    /* 380 */ GrowingPartQuadBarFn mPrevFunc;
     /* 388 */ s32 mHasSlotContact;
     /* 38c */ s32 mTimer;
     /* 390 */ s32 mPartQuadBarLength;

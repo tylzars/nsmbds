@@ -28,7 +28,7 @@ BOOL LoadKeronpaFilesWrapper(void) {
     return LoadKeronpaAndKeronpaBodyFiles();
 }
 
-BOOL KeronpaCreator::SetCurrentFunc(Unk0217749cFn newFunc, s32 b) {
+BOOL KeronpaCreator::SetCurrentFunc(KeronpaCreatorFn newFunc, s32 b) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
             mCurrentFuncStep = -1;

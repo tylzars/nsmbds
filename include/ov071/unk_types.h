@@ -10,7 +10,7 @@
 
 class Finger;
 
-typedef BOOL (Finger::*Unk02177be4Fn)(s32);
+typedef BOOL (Finger::*FingerFn)(s32);
 
 class Finger : public ReactiveObject {
 public:
@@ -22,11 +22,11 @@ public:
     virtual BOOL AdvanceNormalState();
     BOOL AdvanceApproachAngleAndAnimation(s32 a);
     void AdvanceCurrentFuncOrDefault(s32 a);
-    BOOL SetCurrentFunc(Unk02177be4Fn a, s32 b);
+    BOOL SetCurrentFunc(FingerFn a, s32 b);
 
     /* 3f4 */ ModelRenderAnimationBlend mFingerNsbmdAndNsbca;
-    /* 4b8 */ Unk02177be4Fn mCurrentFunc;
-    /* 4c0 */ Unk02177be4Fn mPrevFunc;
+    /* 4b8 */ FingerFn mCurrentFunc;
+    /* 4c0 */ FingerFn mPrevFunc;
     /* 4c8 */ u8 pad_4c8[8];
     /* 4d0 */ s8 mCurrentFuncStep;
     /* 4d1 */ u8 pad_4d1[3];
@@ -34,7 +34,7 @@ public:
 
 class FingerTarget;
 
-typedef BOOL (FingerTarget::*Unk02178264Fn)(s32);
+typedef BOOL (FingerTarget::*FingerTargetFn)(s32);
 
 class Collider;
 
@@ -51,11 +51,11 @@ public:
     BOOL AdvanceHoldShownThenPatrol(s32 a);
     BOOL AdvancePatrolHidden(s32 a);
     void AdvanceCurrentFuncOrDefault(s32 a);
-    BOOL SetCurrentFunc(Unk02178264Fn a, s32 b);
+    BOOL SetCurrentFunc(FingerTargetFn a, s32 b);
 
     /* 3f4 */ Vector mUnk_3f4;
-    /* 404 */ Unk02178264Fn mCurrentFunc;
-    /* 40c */ Unk02178264Fn mPrevFunc;
+    /* 404 */ FingerTargetFn mCurrentFunc;
+    /* 40c */ FingerTargetFn mPrevFunc;
     /* 414 */ s32 mLimitMin;
     /* 418 */ s32 mLimitMax;
     /* 41c */ s32 mUnk_41c;

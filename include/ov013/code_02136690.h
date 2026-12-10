@@ -5,15 +5,15 @@
 
 class KoopaNew;
 
-struct Unk0213b3f4 {
+struct ParamByDirectionTable {
     /* 00 */ s32 mParamByDirection[2];
 };
 
-struct Unk0213b41c {
+struct PushXBySideTable {
     /* 00 */ s32 mPushXBySide[2];
 };
 
-struct Unk0213b484 {
+struct ChoiceMaskTable {
     /* 00 */ s32 mChoiceMasks[2];
 };
 

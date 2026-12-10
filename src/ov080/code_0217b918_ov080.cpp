@@ -29,7 +29,7 @@ BOOL LoadGasagosoFilesWrapper() {
     return TRUE;
 }
 
-BOOL GasagosoCreator::SetCurrentFunc(Unk0217b918Fn *newFuncEntry) {
+BOOL GasagosoCreator::SetCurrentFunc(GasagosoCreatorFn *newFuncEntry) {
     if (mCurrentFuncEntry != newFuncEntry) {
         if (mCurrentFuncEntry != NULL) {
             mCurrentFuncStep = -1;
@@ -192,7 +192,7 @@ s32 GasagosoCreator::AdvanceOnExecute() {
     return TRUE;
 }
 
-Unk0217b918Fn gGasagosoCreatorInRectFuncEntry = &GasagosoCreator::AdvanceCreateWhileInRect;
+GasagosoCreatorFn gGasagosoCreatorInRectFuncEntry = &GasagosoCreator::AdvanceCreateWhileInRect;
 
 const s32 gGasagosoCreatorFirstChildY[4] = {0x20000, 0x10000, 0x20000, 0x20000};
 const u16 gGasagosoCreatorCreateTimers[8] = {0xf0, 0x12c, 0xf0, 0x12c, 0xf0, 0xb4, 0xf0, 0x12c};

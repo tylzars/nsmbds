@@ -10,7 +10,7 @@ class TipCurveStrip;
 class BulgeCurveStrip;
 
 typedef void (HangingStrip::*Unk020cc2e0Fn)();
-typedef void (TipCurveStrip::*Unk020ccb50Fn)();
+typedef void (TipCurveStrip::*TipCurveStripFn)();
 typedef void (BulgeCurveStrip::*Unk020cd5c8Fn)();
 
 class HangingStrip {
@@ -60,8 +60,8 @@ public:
     /* 030 */ PlaneVector mUnk_30[9];
     /* 09c */ Vector mPosition;
     /* 0ac */ Vector mOffset;
-    /* 0bc */ Unk020ccb50Fn mUpdateFunc;
-    /* 0c4 */ Unk020ccb50Fn mDrawFunc;
+    /* 0bc */ TipCurveStripFn mUpdateFunc;
+    /* 0c4 */ TipCurveStripFn mDrawFunc;
     /* 0cc */ s32 mLengthVelocity;
     /* 0d0 */ s32 mLength;
     /* 0d4 */ s32 mTargetLength;

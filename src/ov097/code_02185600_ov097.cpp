@@ -24,9 +24,9 @@ const PointRecord gPointsPositiveY[12] = {{0x0, 0x0, 0x0},         {0x20000, 0x0
                                           {0x50000, 0x0, 0x50000}, {0x58000, 0x0, 0x58000}, {0x68000, 0x0, 0x60000},
                                           {0xa8000, 0x0, 0x60000}, {0xb8000, 0x0, 0x58000}, {0xc0000, 0x0, 0x50000},
                                           {0xd0000, 0x0, 0x30000}, {0xf0000, 0x0, 0x10000}, {0x110000, 0x0, 0x0}};
-Unk02188844Fn gStateEnterFuncsOv097[4] = {&SunaSurface::func_ov097_02185b74, &SunaSurface::func_ov097_02185b24,
+SunaSurfaceFn gStateEnterFuncsOv097[4] = {&SunaSurface::func_ov097_02185b74, &SunaSurface::func_ov097_02185b24,
                                           &SunaSurface::func_ov097_02185a08, &SunaSurface::func_ov097_021859b8};
-Unk02188844Fn gStateAdvanceFuncsOv097[4] = {&SunaSurface::AdvanceUntilFlagSet, &SunaSurface::AdvanceRampUpState,
+SunaSurfaceFn gStateAdvanceFuncsOv097[4] = {&SunaSurface::AdvanceUntilFlagSet, &SunaSurface::AdvanceRampUpState,
                                             &SunaSurface::AdvanceUntilFlagClear, &SunaSurface::AdvanceRampDownState};
 
 Process *CreateSunaSurface(void) {

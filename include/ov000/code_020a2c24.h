@@ -12,13 +12,13 @@ struct Unk020c6d44 {
     /* 04 */ s32 mUsesChoiceIndex;
 };
 
-typedef void (CourseScene::*Unk020a1d3cFn)();
+typedef void (CourseScene::*CourseSceneFn)();
 
 extern Unk020c6d44 gLinkPausePanelByPage[];
 extern Unk020c6d44 gPausePanelByPage[];
 extern OamSourceEntry *gCourseValueDigitEntryLists[];
-extern Unk020a1d3cFn gCourseSceneAdvanceHandlers[];
-extern Unk020a1d3cFn gCourseSceneDrawHandlers[];
+extern CourseSceneFn gCourseSceneAdvanceHandlers[];
+extern CourseSceneFn gCourseSceneDrawHandlers[];
 extern Vector gFingerTargetPos;
 extern u16 gFingerBlockedBits;
 extern u8 gFingerTargetActive;

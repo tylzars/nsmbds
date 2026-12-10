@@ -80,7 +80,7 @@ s32 Koopafire::TryCreateModelsOrLocateTexture() {
                                                                mModel.mTextureResource) != 0;
 }
 
-BOOL Koopafire::SetCurrentFunc(Unk02138b6cFn newFunc, s32 handlerArg) {
+BOOL Koopafire::SetCurrentFunc(KoopafireFn newFunc, s32 handlerArg) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
             mCurrentFuncStep = -1;
@@ -372,7 +372,7 @@ s32 Koopafire::TryInitOnCreate() {
 }
 
 void Koopafire::EnterKindHandler() {
-    static Unk02138b6cFn kindHandlers[4] = {
+    static KoopafireFn kindHandlers[4] = {
         &Koopafire::AdvanceConstantLeftVelocity, &Koopafire::AdvanceMoveLeftThenAimAtPlayer,
         &Koopafire::AdvanceAimAtPointsThenAtPlayer, &Koopafire::AdvanceReduceSpeedThenCoast};
     SetCurrentFunc(kindHandlers[mCreationParam & 15], 1);

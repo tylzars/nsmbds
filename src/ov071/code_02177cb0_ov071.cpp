@@ -37,7 +37,7 @@ BOOL LoadFingerTargetObjVramFiles(void) {
 FingerTarget::FingerTarget() {
     Vector slotObjectCenter = FindNearestSlotObject(0, 0)->ComputeCenterPos();
     mFacing = mPos.x < slotObjectCenter.x ? UNK_020986e0_A_0 : UNK_020986e0_A_1;
-    Unk02178264Fn v2 = 0;
+    FingerTargetFn v2 = 0;
     mCurrentFunc = v2;
     mPrevFunc = v2;
     mUnk_3f4.x = mPos.x;
@@ -105,7 +105,7 @@ BOOL FingerTarget::AdvanceNormalState() {
     return TRUE;
 }
 
-BOOL FingerTarget::SetCurrentFunc(Unk02178264Fn newFunc, s32 funcArgument) {
+BOOL FingerTarget::SetCurrentFunc(FingerTargetFn newFunc, s32 funcArgument) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
             mCurrentFuncStep = -1;

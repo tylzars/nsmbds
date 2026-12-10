@@ -31,7 +31,7 @@ s32 Seesaw::TryCreateModelsOrLocateTexture() {
     return mSeesawNsbmd.InitModelRenderObject(modelFileData, 0, 0) != 0;
 }
 
-BOOL Seesaw::SetCurrentFunc(Unk0217fbb4FnA newFunc, s32 funcArgument) {
+BOOL Seesaw::SetCurrentFunc(SeesawCurrentFn newFunc, s32 funcArgument) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
             mCurrentFuncStep = -1;

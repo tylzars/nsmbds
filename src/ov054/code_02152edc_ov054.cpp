@@ -25,7 +25,7 @@ Process *CreateObjE3Ring(void) {
     return new ObjE3Ring;
 }
 
-BOOL ObjE3Ring::SetCurrentFunc(Unk0216cda4Fn newFunc, s32 funcArgument) {
+BOOL ObjE3Ring::SetCurrentFunc(ObjE3RingFn newFunc, s32 funcArgument) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
             mCurrentFuncStep = -1;

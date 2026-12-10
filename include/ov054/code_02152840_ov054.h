@@ -30,7 +30,7 @@ public:
 };
 
 class ObjE3Ring;
-typedef BOOL (ObjE3Ring::*Unk0216cda4Fn)(s32);
+typedef BOOL (ObjE3Ring::*ObjE3RingFn)(s32);
 
 class ObjE3Ring : public ReactiveObject {
 public:
@@ -47,12 +47,12 @@ public:
     void ApproachTargetValuePerCall(s16 *a, s16 b, s32 c);
     BOOL AdvanceUntilPlayerInside(s32 a);
     BOOL AdvanceAngleThenCurrentFunc(s32 a);
-    BOOL SetCurrentFunc(Unk0216cda4Fn a, s32 b);
+    BOOL SetCurrentFunc(ObjE3RingFn a, s32 b);
 
     /* 3f4 */ ModelRender mObjE3RingNsbmd;
     /* 484 */ AnimationHolderPadded mTexturePatternAnimation;
-    /* 4a4 */ Unk0216cda4Fn mCurrentFunc;
-    /* 4ac */ Unk0216cda4Fn mPrevFunc;
+    /* 4a4 */ ObjE3RingFn mCurrentFunc;
+    /* 4ac */ ObjE3RingFn mPrevFunc;
     /* 4b4 */ PlaneVector mPlayerOffsets[2];
     /* 4cc */ PlaneVector mPrevPlayerOffsets[2];
     /* 4e4 */ u8 pad_4e4[4];

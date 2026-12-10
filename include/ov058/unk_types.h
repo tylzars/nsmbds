@@ -7,7 +7,7 @@
 class Togepuku;
 class TogepukuCreator;
 
-typedef BOOL (Togepuku::*Unk02173694Fn)();
+typedef BOOL (Togepuku::*TogepukuFn)();
 typedef BOOL (TogepukuCreator::*Unk021737bcFn)();
 
 // Togepuku: toge is Japanese for a spike.
@@ -26,11 +26,11 @@ public:
     BOOL AdvanceDiveThenRise();
     BOOL AdvanceFollowSurfaceThenDive();
     void AdvanceCurrentFunc();
-    BOOL SetCurrentFunc(Unk02173694Fn a);
+    BOOL SetCurrentFunc(TogepukuFn a);
 
     /* 3f4 */ ModelRenderAnimation mTogepukuNsbmdAndNsbca;
-    /* 49c */ Unk02173694Fn mCurrentFunc;
-    /* 4a4 */ Unk02173694Fn mPrevFunc;
+    /* 49c */ TogepukuFn mCurrentFunc;
+    /* 4a4 */ TogepukuFn mPrevFunc;
     /* 4ac */ s32 mUnk_4ac;
     /* 4b0 */ s32 mUnk_4b0;
     /* 4b4 */ u8 mUnk_4b4;

@@ -33,7 +33,7 @@ extern const s32 gMaxByDigitCount[];
 extern const u8 data_ov128_020fb2c4[];
 
 class ValueTableSceneStateMachine;
-typedef void (ValueTableSceneStateMachine::*Unk020be0d4Fn)();
+typedef void (ValueTableSceneStateMachine::*ValueTableSceneStateMachineFn)();
 
 // ValueTableSceneStateMachine: StartState picks an enter function by state; ending handlers call ResetWithStartCode.
 class ValueTableSceneStateMachine {
@@ -88,9 +88,9 @@ public:
     void AdvanceFadeOutThenFinish();
     void EnterOverridableKindThenFadeOut();
 
-    /* 00 */ Unk020be0d4Fn mEnterFunc;
-    /* 08 */ Unk020be0d4Fn mHandlerFunc;
-    /* 10 */ Unk020be0d4Fn mDrawFunc;
+    /* 00 */ ValueTableSceneStateMachineFn mEnterFunc;
+    /* 08 */ ValueTableSceneStateMachineFn mHandlerFunc;
+    /* 10 */ ValueTableSceneStateMachineFn mDrawFunc;
     /* 18 */ s32 mState;
     /* 1c */ s32 mTimer;
     /* 20 */ s32 mUnk_20;

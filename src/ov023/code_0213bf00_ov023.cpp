@@ -72,7 +72,7 @@ s32 Sanbo::TryCreateModelsOrLocateTexture() {
     return TRUE;
 }
 
-BOOL Sanbo::SetCurrentFunc(Unk0213ec04Fn newFunc, s32 funcArgument) {
+BOOL Sanbo::SetCurrentFunc(SanboFn newFunc, s32 funcArgument) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
             mCurrentFuncStep = -1;

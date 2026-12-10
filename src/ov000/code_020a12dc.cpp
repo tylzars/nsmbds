@@ -1140,7 +1140,7 @@ u8 gMenuChoiceAccepted;
 s32 gCurrentLayoutId;
 s32 gPosXClampLimit;
 u32 gCourseEndFlags;
-Unk020a1d3cFn gCourseSceneDrawHandlers[4] = {
+CourseSceneFn gCourseSceneDrawHandlers[4] = {
     &CourseScene::NopStateHandler,
     &CourseScene::NopStateHandler,
     &CourseScene::DrawPauseMenu,
@@ -1150,7 +1150,7 @@ u8 data_ov000_020ca880;
 u8 gMenuIsPagePreselected;
 u32 gCourseSceneFlags;
 s32 gTimeRemaining;
-Unk020a1d3cFn gCourseSceneAdvanceHandlers[4] = {
+CourseSceneFn gCourseSceneAdvanceHandlers[4] = {
     &CourseScene::AdvanceStartState,
     &CourseScene::AdvanceActiveState,
     &CourseScene::AdvancePauseMenuState,

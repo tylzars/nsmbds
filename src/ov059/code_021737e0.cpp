@@ -26,7 +26,7 @@ s32 ObjBellows::TryCreateModelsOrLocateTexture() {
     return mObjBellowsNsbmd.InitModelRenderObject(FindSlotFileData(FILE_ENEMY_OBJ_BELLOWS_NSBMD), 0, 0) != 0;
 }
 
-BOOL ObjBellows::SetCurrentFunc(Unk0217487cFn newFunc, s32 b) {
+BOOL ObjBellows::SetCurrentFunc(ObjBellowsFn newFunc, s32 b) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
             mCurrentFuncStep = -1;

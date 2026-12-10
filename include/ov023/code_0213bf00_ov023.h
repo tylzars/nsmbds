@@ -11,7 +11,7 @@ struct ProcessKindRecord;
 
 class Sanbo;
 
-typedef BOOL (Sanbo::*Unk0213ec04Fn)(s32);
+typedef BOOL (Sanbo::*SanboFn)(s32);
 
 extern const s16 data_ov023_0213eb14[9][2];
 extern const s32 gSegmentVelocityOffsets[9][2];
@@ -43,13 +43,13 @@ public:
     void StartDefeatedFlight();
     BOOL AdvanceMoveSwayAndFall(s32 a);
     void AdvanceCurrentFuncOrDefault(s32 a);
-    BOOL SetCurrentFunc(Unk0213ec04Fn a, s32 b);
+    BOOL SetCurrentFunc(SanboFn a, s32 b);
 
     /* 3f4 */ ModelRender mSegmentModels[9];
     /* 904 */ Vector mSegmentOffsets[9];
     /* 994 */ Collider mSegmentColliders[9];
-    /* fc4 */ Unk0213ec04Fn mCurrentFunc;
-    /* fcc */ Unk0213ec04Fn mPrevFunc;
+    /* fc4 */ SanboFn mCurrentFunc;
+    /* fcc */ SanboFn mPrevFunc;
     /* fd4 */ ColliderParams mColliderParams;
     /* ff0 */ u16 mRemovedSegmentBits;
     /* ff2 */ u16 mOutOfBoundsMask;

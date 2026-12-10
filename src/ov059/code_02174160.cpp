@@ -22,7 +22,7 @@ s32 ObjCork::TryCreateModelsOrLocateTexture() {
     return mObjCorkNsbmd.InitModelRenderObject(FindSlotFileData(FILE_ENEMY_OBJ_CORK_NSBMD), 0, 0) != 0;
 }
 
-BOOL ObjCork::SetCurrentFunc(Unk021749a4Fn newFunc, s32 funcArgument) {
+BOOL ObjCork::SetCurrentFunc(ObjCorkFn newFunc, s32 funcArgument) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
             mCurrentFuncStep = -1;

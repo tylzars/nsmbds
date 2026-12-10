@@ -5,7 +5,7 @@
 
 class GoombaOrBombheiCreator;
 
-typedef BOOL (GoombaOrBombheiCreator::*Unk0213c55cFn)();
+typedef BOOL (GoombaOrBombheiCreator::*GoombaOrBombheiCreatorFn)();
 
 // GoombaOrBombheiCreator: invisible; at each timer end it creates a Bombhei or a Goomba unless 8 or more are counted.
 class GoombaOrBombheiCreator : public ReactiveObject {
@@ -18,9 +18,9 @@ public:
     void CreateBombheiUnlessAtLimit();
     void CreateGoombaUnlessAtLimit();
     void AdvanceCurrentFuncOrDefault();
-    BOOL SetCurrentFunc(const Unk0213c55cFn *a);
+    BOOL SetCurrentFunc(const GoombaOrBombheiCreatorFn *a);
 
-    /* 3f4 */ const Unk0213c55cFn *mCurrentFuncEntry;
+    /* 3f4 */ const GoombaOrBombheiCreatorFn *mCurrentFuncEntry;
 // Creation value bits 4 to 7: non-zero creates Bombhei objects, zero creates Goomba objects.
     /* 3f8 */ s32 mKind;
     /* 3fc */ u16 mTimer;

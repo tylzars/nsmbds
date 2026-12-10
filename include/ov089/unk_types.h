@@ -20,9 +20,9 @@ class FallingQuadPlatform;
 class Seesaw;
 class WCannon;
 
-typedef BOOL (FallingQuadPlatform::*Unk0217fa64Fn)(s32);
-typedef BOOL (Seesaw::*Unk0217fbb4FnA)(s32);
-typedef void (Seesaw::*Unk0217fbb4FnB)();
+typedef BOOL (FallingQuadPlatform::*FallingQuadPlatformFn)(s32);
+typedef BOOL (Seesaw::*SeesawCurrentFn)(s32);
+typedef void (Seesaw::*SeesawDrawFn)();
 typedef BOOL (WCannon::*WCannonFn)();
 
 // FallingQuadPlatform: waits for an object of group 1 on its line, then falls and asks to end when out of bounds.
@@ -38,11 +38,11 @@ public:
     BOOL AdvanceUntilRiddenThenFall(s32 a);
     BOOL IsPlayerOnLine();
     void AdvanceCurrentFunc(s32 a);
-    BOOL SetCurrentFunc(Unk0217fa64Fn a, s32 b);
+    BOOL SetCurrentFunc(FallingQuadPlatformFn a, s32 b);
 
     /* 430 */ AngleLine mLine;
     /* 4a0 */ Vector mDrawOffset;
-    /* 4b0 */ Unk0217fa64Fn mCurrentFunc;
+    /* 4b0 */ FallingQuadPlatformFn mCurrentFunc;
     /* 4b8 */ s32 mLength;
     /* 4bc */ s8 mCurrentFuncStep;
     /* 4bd */ u8 pad_4bd[3];
@@ -63,12 +63,12 @@ public:
     BOOL AdvanceHiddenState(s32 a);
     BOOL TrySetAngleAccelerationFromRiders();
     void AdvanceCurrentFunc(s32 a);
-    BOOL SetCurrentFunc(Unk0217fbb4FnA a, s32 b);
+    BOOL SetCurrentFunc(SeesawCurrentFn a, s32 b);
 
     /* 3f4 */ ModelRender mSeesawNsbmd;
     /* 484 */ AngleLine mLine;
-    /* 4f4 */ Unk0217fbb4FnA mCurrentFunc;
-    /* 4fc */ Unk0217fbb4FnB mDrawFunc;
+    /* 4f4 */ SeesawCurrentFn mCurrentFunc;
+    /* 4fc */ SeesawDrawFn mDrawFunc;
     /* 504 */ u32 mFlagGated;
     /* 508 */ s8 mCurrentFuncStep;
     /* 509 */ s8 mAngleAcceleration;

@@ -41,7 +41,7 @@ static inline TouchButtonFn AdvanceFramesThenSlideAndRock_inline() {
     return &TouchButton::AdvanceFramesThenSlideAndRock;
 }
 
-const Unk020a6d00 gSlotFirstTiles = {{0x380, 0x300, 0x340}};
+const FirstTileTable gSlotFirstTiles = {{0x380, 0x300, 0x340}};
 
 static inline TouchButtonFn DrawUnpressedEntry_inline() {
     return &TouchButton::DrawUnpressedEntry;
@@ -1206,7 +1206,7 @@ void TouchButton::Open(s32 kind, s32 column, s32 row, s32 screen, s32 priority, 
     u8 *primaryVram;
     u8 *secondaryVram;
     OamSourceEntry *entryList;
-    Unk020a6d00 slotFirstTiles;
+    FirstTileTable slotFirstTiles;
     s32 i;
 
     secondaryVram = NULL;

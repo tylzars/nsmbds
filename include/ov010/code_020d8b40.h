@@ -9,7 +9,7 @@
 #include "code_02057b94.h"
 
 class RotatingPlatform;
-typedef BOOL (RotatingPlatform::*Unk02125368Fn)();
+typedef BOOL (RotatingPlatform::*RotatingPlatformFn)();
 
 class RotatingPlatform : public ModelObject {
 public:
@@ -27,11 +27,11 @@ public:
     BOOL AdvanceAngleToTarget(s16 *a, s16 b, s16 c);
     BOOL PlaceEachSlotObject();
     void AdvanceCurrentFuncOrDefault();
-    BOOL SetCurrentFunc(Unk02125368Fn *a);
+    BOOL SetCurrentFunc(RotatingPlatformFn *a);
 
     /* 4a0 */ Bounds mBounds;
     /* 50c */ BoundsRecord mBoundsRecord;
-    /* 528 */ Unk02125368Fn *mCurrentFuncEntry;
+    /* 528 */ RotatingPlatformFn *mCurrentFuncEntry;
     /* 52c */ Vector mBoundsScale;
     /* 53c */ Vec3 mNodeTranslation;
     /* 548 */ s32 mAnglePerCallRamp;

@@ -33,7 +33,7 @@ s32 RLift::TryCreateModelsOrLocateTexture() {
     return mRLiftNsbmd.InitModelRenderObject(FindSlotFileData(gRLiftFileIds[mKind & 1]), 0, 0) != 0;
 }
 
-BOOL RLift::SetCurrentFunc(Unk02189664Fn newFunc, s32 funcArgument) {
+BOOL RLift::SetCurrentFunc(RLiftFn newFunc, s32 funcArgument) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
             mCurrentFuncStep = -1;

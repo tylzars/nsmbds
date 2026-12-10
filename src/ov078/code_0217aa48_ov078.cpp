@@ -21,7 +21,7 @@ BOOL LoadHojiroFilesWrapper() {
     return TRUE;
 }
 
-BOOL HojiroCreator::SetCurrentFunc(Unk0217b4d4Fn *newFuncEntry) {
+BOOL HojiroCreator::SetCurrentFunc(HojiroCreatorFn *newFuncEntry) {
     if (mCurrentFuncEntry != newFuncEntry) {
         if (mCurrentFuncEntry != NULL) {
             mCurrentFuncStep = -1;
@@ -53,7 +53,7 @@ BOOL HojiroCreator::IsInsideRect(SlotPlayer *slotPlayer) {
     return FALSE;
 }
 
-Unk0217b4d4Fn gHojiroCreatorInRectFuncEntry = &HojiroCreator::AdvanceCreateWhileInRect;
+HojiroCreatorFn gHojiroCreatorInRectFuncEntry = &HojiroCreator::AdvanceCreateWhileInRect;
 
 inline Vector::Vector() {}
 

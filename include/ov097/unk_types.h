@@ -18,7 +18,7 @@ class SunaSurface;
 class HeightBump;
 class PendulumPlatform;
 
-typedef void (SunaSurface::*Unk02188844Fn)();
+typedef void (SunaSurface::*SunaSurfaceFn)();
 typedef void (HeightBump::*Unk0218629cFn)();
 typedef BOOL (PendulumPlatform::*Unk02188aacFn)(s32);
 
@@ -71,7 +71,7 @@ public:
     /* a04 */ TextureHolder mTexture;
     /* a0c */ u32 mTextureImageParams[2];
     /* a14 */ u32 mTexturePaletteBase;
-    /* a18 */ Unk02188844Fn mStateFunc;
+    /* a18 */ SunaSurfaceFn mStateFunc;
     /* a20 */ s32 mState;
     /* a24 */ s32 mEnterPending;
     /* a28 */ s32 mFillBottomY;
@@ -131,8 +131,8 @@ public:
     /* 53d */ u8 pad_53d[3];
 };
 
-extern Unk02188844Fn gStateEnterFuncsOv097[];
-extern Unk02188844Fn gStateAdvanceFuncsOv097[];
+extern SunaSurfaceFn gStateEnterFuncsOv097[];
+extern SunaSurfaceFn gStateAdvanceFuncsOv097[];
 extern s32 gFillBottomYs[2];
 extern const PointRecord gPointsPositiveY[12];
 extern const PointRecord gPointsNegativeY[12];

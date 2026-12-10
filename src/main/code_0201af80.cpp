@@ -421,8 +421,8 @@ Unk0201cd7c *data_0208ae8c;
 PointLine *gListTail;
 PointLine *gListHead;
 
-Unk0201d174Fn gHandlers[3] = {&LineAttachment::TrySnapToLineByKind, &LineAttachment::TrySnapToLineByKindWithWrap,
-                              &LineAttachment::TrySnapToLineByKindWithWrap};
+LineAttachmentSnapFn gHandlers[3] = {&LineAttachment::TrySnapToLineByKind, &LineAttachment::TrySnapToLineByKindWithWrap,
+                                     &LineAttachment::TrySnapToLineByKindWithWrap};
 
 Unk0208aebc gLineSnapHandlers = {
     {
@@ -437,7 +437,7 @@ Unk0208aebc gLineSnapHandlers = {
      &LineAttachment::TrySnapToFlatLineWithBounds},
 };
 
-Unk0201d174Fn gHandler;
+LineAttachmentSnapFn gHandler;
 
 inline Vector::Vector() {}
 

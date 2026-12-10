@@ -37,7 +37,7 @@ BOOL LoadPartQuadBarFilesWrapper(void) {
 }
 
 GrowingPartQuadBar::GrowingPartQuadBar() {
-    Unk021291d0Fn emptyFunc = 0;
+    GrowingPartQuadBarFn emptyFunc = 0;
     mCurrentFunc = emptyFunc;
     mPrevFunc = emptyFunc;
 }
@@ -81,7 +81,7 @@ s32 GrowingPartQuadBar::AdvanceOnExecute() {
     return 1;
 }
 
-BOOL GrowingPartQuadBar::SetCurrentFunc(Unk021291d0Fn newFunc, s32 argument) {
+BOOL GrowingPartQuadBar::SetCurrentFunc(GrowingPartQuadBarFn newFunc, s32 argument) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
             mCurrentFuncStep = -1;

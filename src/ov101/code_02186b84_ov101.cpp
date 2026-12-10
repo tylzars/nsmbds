@@ -31,7 +31,7 @@ BOOL LoadITekkyuFiles(void) {
 }
 
 ITekkyu::ITekkyu() {
-    Unk02187180Fn v1 = 0;
+    ITekkyuFn v1 = 0;
     mCurrentFunc = v1;
     mPrevFunc = v1;
     mScale.x = 0x1000;
@@ -94,7 +94,7 @@ BOOL ITekkyu::AdvanceNormalState() {
     return TRUE;
 }
 
-BOOL ITekkyu::SetCurrentFunc(Unk02187180Fn newFunc, s32 funcArgument) {
+BOOL ITekkyu::SetCurrentFunc(ITekkyuFn newFunc, s32 funcArgument) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
             mCurrentFuncStep = -1;

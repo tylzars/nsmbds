@@ -7,7 +7,7 @@
 
 class Basabasa;
 
-typedef BOOL (Basabasa::*Unk0213cd2cFn)();
+typedef BOOL (Basabasa::*BasabasaFn)();
 
 class Collider;
 
@@ -28,10 +28,10 @@ public:
     BOOL AdvanceDiveState();
     BOOL AdvanceInitialState();
     void AdvanceCurrentFunc();
-    BOOL SetCurrentFunc(Unk0213cd2cFn a);
+    BOOL SetCurrentFunc(BasabasaFn a);
 
     /* 3f4 */ ModelRenderAnimation mModels[2];
-    /* 544 */ Unk0213cd2cFn mCurrentFunc;
+    /* 544 */ BasabasaFn mCurrentFunc;
     /* 54c */ s16 mReflectAngleY;
     /* 54e */ u8 mModelIndex;
     /* 54f */ s8 mNearestOwnerSlot;

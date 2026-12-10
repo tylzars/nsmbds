@@ -9,7 +9,7 @@
 
 inline Vector::Vector() {}
 
-Unk0213c55cFn data_ov022_0213c680 = &GoombaOrBombheiCreator::AdvanceCreateOnTimerOrEnd;
+GoombaOrBombheiCreatorFn data_ov022_0213c680 = &GoombaOrBombheiCreator::AdvanceCreateOnTimerOrEnd;
 
 ProcessKindRecord gGoombaOrBombheiCreatorRecord = {{CreateGoombaOrBombheiCreator, 0x40, 0x4e},
                                                    LoadGoombaOrBombheiCreatorFiles};
@@ -24,7 +24,7 @@ BOOL LoadGoombaOrBombheiCreatorFiles() {
     return TRUE;
 }
 
-BOOL GoombaOrBombheiCreator::SetCurrentFunc(const Unk0213c55cFn *newFuncEntry) {
+BOOL GoombaOrBombheiCreator::SetCurrentFunc(const GoombaOrBombheiCreatorFn *newFuncEntry) {
     if (mCurrentFuncEntry != newFuncEntry) {
         if (mCurrentFuncEntry != NULL) {
             mCurrentFuncStep = -1;

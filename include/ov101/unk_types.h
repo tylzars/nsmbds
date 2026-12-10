@@ -16,7 +16,7 @@ class ITekkyu;
 
 typedef BOOL (Burner1x3::*Unk02185cd8Fn)(s32);
 typedef BOOL (Burner1x6::*Burner1x6Fn)(s32);
-typedef BOOL (ITekkyu::*Unk02187180Fn)(s32);
+typedef BOOL (ITekkyu::*ITekkyuFn)(s32);
 
 struct Unk021872a8 {
     /* 00 */ s32 mOffsetX;
@@ -127,11 +127,11 @@ public:
     void UpdateColliderAndPointsFromAngle();
     BOOL AdvanceRotationState(s32 a);
     void AdvanceCurrentFuncOrDefault(s32 a);
-    BOOL SetCurrentFunc(Unk02187180Fn a, s32 b);
+    BOOL SetCurrentFunc(ITekkyuFn a, s32 b);
 
     /* 3f4 */ ModelRenderAnimation mITekkyuNsbmdAndNsbca;
-    /* 49c */ Unk02187180Fn mCurrentFunc;
-    /* 4a4 */ Unk02187180Fn mPrevFunc;
+    /* 49c */ ITekkyuFn mCurrentFunc;
+    /* 4a4 */ ITekkyuFn mPrevFunc;
     /* 4ac */ Vector mUnk_4ac[2];
     /* 4cc */ u8 pad_4cc[8];
     /* 4d4 */ s16 mUnk_4d4;

@@ -10,7 +10,7 @@ struct Unk0213b414 {
     /* 00 */ s32 mSpeedXBySide[2];
 };
 
-struct Unk0213b498 {
+struct SpeedByKindTable {
     /* 00 */ s32 mSpeedByKind[3];
 };
 

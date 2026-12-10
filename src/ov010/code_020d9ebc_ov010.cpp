@@ -48,7 +48,7 @@ inline ModelObject::~ModelObject() {}
 
 inline RotatingPlatform::~RotatingPlatform() {}
 
-Unk02125368Fn gRotatingPlatformDefaultFuncEntry = &RotatingPlatform::AdvanceMotion;
+RotatingPlatformFn gRotatingPlatformDefaultFuncEntry = &RotatingPlatform::AdvanceMotion;
 
 ProcessKindRecord gRotatingPlatformRecord = {{&CreateRotatingPlatform, 0xfe, 0x5b}, &LoadRotatingPlatformModel};
 ProcessKindRecord data_ov010_0212533c = {{&func_ov010_020daa78, 0xff, 0x5c}, 0};
@@ -81,7 +81,7 @@ BOOL LoadRotatingPlatformModel(void) {
     return 1;
 }
 
-BOOL RotatingPlatform::SetCurrentFunc(Unk02125368Fn *newEntry) {
+BOOL RotatingPlatform::SetCurrentFunc(RotatingPlatformFn *newEntry) {
     if (mCurrentFuncEntry != newEntry) {
         if (mCurrentFuncEntry != 0) {
             mCurrentFuncStep = -1;

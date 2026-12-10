@@ -18,7 +18,7 @@ static inline BOOL func_ov048_02148524_inline(SlotPlayer *slotPlayer) {
     return slotPlayer->mInvulnerableTimer != 0 || slotPlayer->mSecondInvulnerableTimer != 0;
 }
 
-Unk02148a5cFn gSurfaceRebounderDefaultFuncEntry = &SurfaceRebounder::AdvanceReboundState;
+SurfaceRebounderFn gSurfaceRebounderDefaultFuncEntry = &SurfaceRebounder::AdvanceReboundState;
 
 Process *CreateSurfaceRebounder(void) {
     return new SurfaceRebounder();
@@ -29,7 +29,7 @@ BOOL LoadFileTableToObjVramOnceWrapper(void) {
     return TRUE;
 }
 
-BOOL SurfaceRebounder::SetCurrentFunc(Unk02148a5cFn *newFuncEntry) {
+BOOL SurfaceRebounder::SetCurrentFunc(SurfaceRebounderFn *newFuncEntry) {
     if (mCurrentFuncEntry != newFuncEntry) {
         if (mCurrentFuncEntry != NULL) {
             mCurrentFuncStep = -1;

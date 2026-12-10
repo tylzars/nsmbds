@@ -6,7 +6,7 @@
 #include "ov100/unk_types.h"
 #include "autoload_3/data_0208af3c.h"
 
-BOOL Lift::SetCurrentFunc(Unk021891ccFn newFunc, s32 funcArgument) {
+BOOL Lift::SetCurrentFunc(LiftFn newFunc, s32 funcArgument) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
             mCurrentFuncStep = -1;

@@ -35,13 +35,13 @@ typedef struct NodePositionTable {
     /* 05 */ u8 pad_05[3];
 } NodePositionTable;
 
-typedef BOOL (NodeMarker::*Unk020dcd88A)(s32, s32);
+typedef BOOL (NodeMarker::*NodeMarkerEnterFn)(s32, s32);
 typedef BOOL (NodeMarker::*Unk020dcd88B)(BlinkTimers *);
 typedef BOOL (NodeCursor::*Unk020dc6a0A)(PlayerNodeMarker *, BlinkTimers *);
 typedef BOOL (PlayerNodeMarker::*Unk020dc9d0A)(BlinkTimers *);
 
 typedef struct BlinkStateEntry {
-    /* 00 */ Unk020dcd88A mEnterFunc;
+    /* 00 */ NodeMarkerEnterFn mEnterFunc;
     /* 08 */ Unk020dcd88B mBlinkHandlerFunc;
 } BlinkStateEntry;
 

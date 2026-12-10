@@ -42,7 +42,7 @@ struct Unk0201cd7c {
     /* 55 */ u8 mUnk_55;
 };
 
-typedef s32 (LineAttachment::*Unk0201d174Fn)(Unk0201cd7c *, s32, s32, s32);
+typedef s32 (LineAttachment::*LineAttachmentSnapFn)(Unk0201cd7c *, s32, s32, s32);
 typedef s32 (LineAttachment::*Unk0201d49cFn)(Unk0201cd7c *, s32, u32, s32, s32);
 
 #define LINE_ATTACHMENT_FLAG_NOT_CARRIED 4
@@ -104,7 +104,7 @@ void SetHandler(s32 handlerIndex);
 extern const s16 data_02080304[];
 extern Unk0201cd7c *data_0208ae8c;
 extern s32 data_0208ae98;
-extern Unk0201d174Fn gHandler;
-extern Unk0201d174Fn gHandlers[];
+extern LineAttachmentSnapFn gHandler;
+extern LineAttachmentSnapFn gHandlers[];
 
 extern "C" {}

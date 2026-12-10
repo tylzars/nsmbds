@@ -11,7 +11,7 @@ class Hojiro;
 class HojiroCreator;
 
 typedef BOOL (Hojiro::*Unk021799c0Fn)();
-typedef BOOL (HojiroCreator::*Unk0217b4d4Fn)();
+typedef BOOL (HojiroCreator::*HojiroCreatorFn)();
 
 class Collider;
 
@@ -90,10 +90,10 @@ public:
     void CreateNextRemainingChild();
     BOOL IsInsideRect(SlotPlayer *a);
     void AdvanceCurrentFuncOrDefault();
-    BOOL SetCurrentFunc(Unk0217b4d4Fn *a);
+    BOOL SetCurrentFunc(HojiroCreatorFn *a);
 
     /* 3f4 */ Vector mUnk_3f4;
-    /* 404 */ Unk0217b4d4Fn *mCurrentFuncEntry;
+    /* 404 */ HojiroCreatorFn *mCurrentFuncEntry;
     /* 408 */ u8 pad_408[8];
     /* 410 */ s32 mUnk_410;
     /* 414 */ s32 mUnk_414;
@@ -113,7 +113,7 @@ public:
 
 extern Unk021799c0Fn gMoveBackAndForthFuncEntry;
 extern Unk021799c0Fn gStopThenAccelerateFuncEntry;
-extern Unk0217b4d4Fn gHojiroCreatorInRectFuncEntry;
+extern HojiroCreatorFn gHojiroCreatorInRectFuncEntry;
 
 extern const s16 gAngleYPerCallByFacing[2];
 extern const s16 gAngleYLimitByFacing[2];

@@ -79,7 +79,7 @@ extern ModelFile gHeadModelFile;
 extern AnimationFile gThrowAnmFile;
 
 class MultiSceneStateMachine;
-typedef void (MultiSceneStateMachine::*Unk020ba4b8Fn)();
+typedef void (MultiSceneStateMachine::*MultiSceneStateMachineFn)();
 
 class MultiSceneStateMachine {
 public:
@@ -122,9 +122,9 @@ public:
     s32 SetSyncBitAndDoAllPlayersHaveIt();
     s32 DoAllPlayersHaveSyncBit();
 
-    /* 00 */ Unk020ba4b8Fn mEnterFunc;
-    /* 08 */ Unk020ba4b8Fn mHandlerFunc;
-    /* 10 */ Unk020ba4b8Fn mDrawFunc;
+    /* 00 */ MultiSceneStateMachineFn mEnterFunc;
+    /* 08 */ MultiSceneStateMachineFn mHandlerFunc;
+    /* 10 */ MultiSceneStateMachineFn mDrawFunc;
     /* 18 */ ReservedByte mReservedByte;
     /* 20 */ s32 mState;
     /* 24 */ s32 mTimer;

@@ -55,8 +55,8 @@ void MessageQueue::ResetQueue() {
 }
 
 BOOL MessageQueue::PushMessage(u32 handlerIndex, u32 bufferSize, u8 *dataPtr) {
-    Unk02088ab4A *entry;
-    Unk02088ab4A *entries;
+    MessageQueueEntry *entry;
+    MessageQueueEntry *entries;
     BOOL isSlotFree;
     u8 writeIndex;
 
@@ -82,7 +82,7 @@ u8 MessageQueue::PopMessageByte() {
     u8 isSlotEmpty;
     u8 state;
     u8 readIndex;
-    Unk02088ab4A *entry;
+    MessageQueueEntry *entry;
     isSlotEmpty = 0;
     resultByte = 0;
     state = mUnk_26;

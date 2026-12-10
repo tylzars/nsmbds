@@ -32,7 +32,7 @@ Process *CreateTileFollowerPlatform(void) {
     return new TileFollowerPlatform();
 }
 
-BOOL TileFollowerPlatform::SetCurrentFunc(Unk02132378Fn newFunc, s32 funcArgument) {
+BOOL TileFollowerPlatform::SetCurrentFunc(TileFollowerPlatformFn newFunc, s32 funcArgument) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
             mCurrentFuncStep = -1;

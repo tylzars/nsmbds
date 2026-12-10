@@ -35,7 +35,7 @@ ProcessKindRecord gBilikyuRecord = {{CreateBilikyu, 0x6e, 0x80}, LoadBilikyuAndE
 const ColliderParams gBilikyuColliderParams = {0x0, 0x0,  0xa000, 0xa000, 0x4,
                                                0x0, 0x91, 0x0,    0x0,    ResolveEnemyOrPlayerContact};
 
-BOOL Bilikyu::SetCurrentFunc(Unk02179434Fn newFunc, s32 b) {
+BOOL Bilikyu::SetCurrentFunc(BilikyuFn newFunc, s32 b) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
             mCurrentFuncStep = -1;
@@ -158,7 +158,7 @@ BOOL Bilikyu::AdvanceNormalState() {
 }
 
 void Bilikyu::ResolveContactWithPlayer(Collider *collider, ReactiveObject *otherObject) {
-    Unk02179434Fn elecShownFunc = &Bilikyu::AdvanceElecShown;
+    BilikyuFn elecShownFunc = &Bilikyu::AdvanceElecShown;
     BOOL isElecShown = mCurrentFunc == elecShownFunc;
     if (isElecShown != 0) {
         if (otherObject->func_v25(this, 0, 0x4000, 3) != 0) {
@@ -177,7 +177,7 @@ s32 Bilikyu::DrawObject() {
     RefreshDrawScale();
     mBilikyuNsbmdAndNsbca.mDrawMatrix = gScratchMatrix;
     mBilikyuNsbmdAndNsbca.DrawWithScale(&mDrawScale);
-    Unk02179434Fn elecShownFunc = &Bilikyu::AdvanceElecShown;
+    BilikyuFn elecShownFunc = &Bilikyu::AdvanceElecShown;
     BOOL isElecShown = mCurrentFunc == elecShownFunc;
     if (isElecShown != 0) {
         mElecNsbmd.mDrawMatrix = gScratchMatrix;

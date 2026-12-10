@@ -9,7 +9,7 @@
 class Crow;
 class CrowCreator;
 
-typedef BOOL (Crow::*Unk0214337cFn)();
+typedef BOOL (Crow::*CrowFn)();
 typedef BOOL (CrowCreator::*Unk021434a4Fn)();
 
 class Collider;
@@ -34,11 +34,11 @@ public:
     BOOL func_ov038_021429cc();
     BOOL func_ov038_02142c00();
     void AdvanceCurrentFunc();
-    BOOL SetCurrentFunc(Unk0214337cFn a);
+    BOOL SetCurrentFunc(CrowFn a);
 
     /* 3f4 */ ModelRenderAnimation mCrowNsbmdAndNsbca;
-    /* 49c */ Unk0214337cFn mCurrentFunc;
-    /* 4a4 */ Unk0214337cFn mPrevFunc;
+    /* 49c */ CrowFn mCurrentFunc;
+    /* 4a4 */ CrowFn mPrevFunc;
     /* 4ac */ ColliderParams mUnk_4ac;
     /* 4c8 */ Vector mUnk_4c8;
     /* 4d8 */ u32 mUnk_4d8;

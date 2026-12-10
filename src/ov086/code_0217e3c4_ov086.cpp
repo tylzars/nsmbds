@@ -146,7 +146,7 @@ BOOL SandTornado::AdvanceNormalState() {
     return TRUE;
 }
 
-BOOL SandTornado::SetCurrentFunc(Unk0217ec9cFn newFunc, s32 funcArgument) {
+BOOL SandTornado::SetCurrentFunc(SandTornadoFn newFunc, s32 funcArgument) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
             mCurrentFuncStep = -1;

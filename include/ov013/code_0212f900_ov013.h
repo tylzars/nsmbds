@@ -2,17 +2,17 @@
 
 #include "types.h"
 
-struct Unk0213b3f4;
+struct ParamByDirectionTable;
 struct CarryHeightTable;
 struct Unk0213b414;
-struct Unk0213b41c;
+struct PushXBySideTable;
 struct RecoilSpeedTable;
-struct Unk0213b484;
-struct Unk0213b498;
+struct ChoiceMaskTable;
+struct SpeedByKindTable;
 struct ObjectParamTable;
 struct Unk0213b540;
 struct BoundEdgeOffsetTable;
-struct Unk0213b59c;
+struct PieceModelFileIdTable;
 struct TileBoundsRecord;
 
 extern const s16 gRotationPerCallByDirection[2];
@@ -45,14 +45,14 @@ extern const u32 gJumpFramePosFirstKind[2];
 extern const u32 gAttackFramePosFirstKind[2];
 extern const s16 gJumpTimersThirdKind[4];
 extern const s16 gJumpTimersFirstKind[4];
-extern const Unk0213b484 gAttackChoiceMasks;
+extern const ChoiceMaskTable gAttackChoiceMasks;
 extern const s8 gDefeatPieceIndices[8];
-extern const Unk0213b3f4 gMoveParamByDirection;
+extern const ParamByDirectionTable gMoveParamByDirection;
 extern const s32 gPushXByScale[2];
 extern const s32 gPushYByScale[2];
 extern const CarryHeightTable gCarryHeightByScale;
 extern const Unk0213b414 gJumpSpeedXByDirection;
-extern const Unk0213b41c gPushXBySide;
+extern const PushXBySideTable gPushXBySide;
 extern const s32 gBodyScaleByIndex[2];
 extern const RecoilSpeedTable gRecoilSpeeds;
 extern const ObjectParamTable gThreeObjectParams;
@@ -63,7 +63,7 @@ extern const u32 gEventFramePosWindowByKind[3];
 extern const u32 gTripleParticleSecondIdByKind[3];
 extern const u32 gTripleParticleThirdIdByKind[3];
 extern const s16 gBarrageAngles[6];
-extern const Unk0213b498 gMoveSpeedByKind;
+extern const SpeedByKindTable gMoveSpeedByKind;
 extern const u32 gJumpAirFramePosByKind[3];
 extern const s32 gJumpSpeedYByKind[3];
 extern const TileBoundsRecord gKoopaNewTopBounds;
@@ -76,7 +76,7 @@ extern const s16 gAttackTimersFirstKind[8];
 extern const s16 gAttackTimersSecondKind[8];
 extern const BoundEdgeOffsetTable gMinBoundEdgeOffsets;
 extern const s16 gAttackTimersThirdKind[8];
-extern const Unk0213b59c gPieceModelFileIds;
+extern const PieceModelFileIdTable gPieceModelFileIds;
 
 struct ProcessKindRecord;
 extern ProcessKindRecord gFirstKindRecord;
