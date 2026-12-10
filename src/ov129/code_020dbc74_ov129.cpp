@@ -1356,7 +1356,7 @@ void MultiDropBinScene::DrawPenalties() {
                     imageBlockOffset = 60;
                     break;
             }
-            DrawMatrixEntryOnLowerAsIs(gDigitGlyphEntryLists[imageBlockOffset + 2], drawLeft + 8, drawTop, 0);
+            DrawMatrixEntryOnLowerAsIs(gMultiDigitGlyphEntryLists[imageBlockOffset + 2], drawLeft + 8, drawTop, 0);
         }
     }
 }

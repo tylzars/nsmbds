@@ -296,12 +296,12 @@ void DrawNumberByDivision(s32 drawX, s32 drawY, s32 value, s32 drawMode, s32 dra
             break;
     }
     if (value == 0) {
-        DrawEntryOnScreenWithNullMatrix(gDigitGlyphEntryLists[glyphBase], drawX, drawY, drawMode, drawArg);
+        DrawEntryOnScreenWithNullMatrix(gMultiDigitGlyphEntryLists[glyphBase], drawX, drawY, drawMode, drawArg);
         return;
     }
     while (value > 0) {
-        DrawEntryOnScreenWithNullMatrix(gDigitGlyphEntryLists[value % 10 + glyphBase], drawX + offset, drawY, drawMode,
-                                        drawArg);
+        DrawEntryOnScreenWithNullMatrix(gMultiDigitGlyphEntryLists[value % 10 + glyphBase], drawX + offset, drawY,
+                                        drawMode, drawArg);
         value /= 10;
         offset -= 16;
     }
@@ -333,22 +333,24 @@ void DrawFourDigitNumberWithMatrix(s32 drawX, s32 drawY, s32 value, s32 drawMode
     }
     data_02080304_inline4(matrix, angle, scale);
     if (thousands != 0) {
-        DrawMatrixEntryOnScreen(gDigitGlyphEntryLists[thousands + glyphBase], drawX - 48, drawY, drawMode, drawArg,
+        DrawMatrixEntryOnScreen(gMultiDigitGlyphEntryLists[thousands + glyphBase], drawX - 48, drawY, drawMode, drawArg,
                                 matrix);
-        DrawMatrixEntryOnScreen(gDigitGlyphEntryLists[hundreds + glyphBase], drawX - 16, drawY, drawMode, drawArg,
+        DrawMatrixEntryOnScreen(gMultiDigitGlyphEntryLists[hundreds + glyphBase], drawX - 16, drawY, drawMode, drawArg,
                                 matrix);
-        DrawMatrixEntryOnScreen(gDigitGlyphEntryLists[tens + glyphBase], drawX + 16, drawY, drawMode, drawArg, matrix);
+        DrawMatrixEntryOnScreen(gMultiDigitGlyphEntryLists[tens + glyphBase], drawX + 16, drawY, drawMode, drawArg,
+                                matrix);
         drawX += 48;
     } else if (hundreds != 0) {
-        DrawMatrixEntryOnScreen(gDigitGlyphEntryLists[hundreds + glyphBase], drawX - 32, drawY, drawMode, drawArg,
+        DrawMatrixEntryOnScreen(gMultiDigitGlyphEntryLists[hundreds + glyphBase], drawX - 32, drawY, drawMode, drawArg,
                                 matrix);
-        DrawMatrixEntryOnScreen(gDigitGlyphEntryLists[tens + glyphBase], drawX, drawY, drawMode, drawArg, matrix);
+        DrawMatrixEntryOnScreen(gMultiDigitGlyphEntryLists[tens + glyphBase], drawX, drawY, drawMode, drawArg, matrix);
         drawX += 32;
     } else if (tens != 0) {
-        DrawMatrixEntryOnScreen(gDigitGlyphEntryLists[tens + glyphBase], drawX - 16, drawY, drawMode, drawArg, matrix);
+        DrawMatrixEntryOnScreen(gMultiDigitGlyphEntryLists[tens + glyphBase], drawX - 16, drawY, drawMode, drawArg,
+                                matrix);
         drawX += 16;
     }
-    DrawMatrixEntryOnScreen(gDigitGlyphEntryLists[value + glyphBase], drawX, drawY, drawMode, drawArg, matrix);
+    DrawMatrixEntryOnScreen(gMultiDigitGlyphEntryLists[value + glyphBase], drawX, drawY, drawMode, drawArg, matrix);
 }
 
 void DrawSixDigitNumber(s32 drawX, s32 drawY, s32 value, s32 drawMode, s32 drawArg, s32 alignment, s32 glyphBase) {
@@ -398,7 +400,7 @@ void DrawSixDigitNumber(s32 drawX, s32 drawY, s32 value, s32 drawMode, s32 drawA
             drawX -= 40;
         }
         for (j = 5, i = 0; i < 5; i++, j--) {
-            DrawEntryOnScreenWithNullMatrix(gDigitGlyphEntryLists[glyphBase + digits[j]], drawX, drawY, drawMode,
+            DrawEntryOnScreenWithNullMatrix(gMultiDigitGlyphEntryLists[glyphBase + digits[j]], drawX, drawY, drawMode,
                                             drawArg);
             drawX += 8;
         }
@@ -409,7 +411,7 @@ void DrawSixDigitNumber(s32 drawX, s32 drawY, s32 value, s32 drawMode, s32 drawA
             drawX -= 32;
         }
         for (i = 4, j = 0; j < 4; j++, i--) {
-            DrawEntryOnScreenWithNullMatrix(gDigitGlyphEntryLists[glyphBase + digits[i]], drawX, drawY, drawMode,
+            DrawEntryOnScreenWithNullMatrix(gMultiDigitGlyphEntryLists[glyphBase + digits[i]], drawX, drawY, drawMode,
                                             drawArg);
             drawX += 8;
         }
@@ -420,7 +422,7 @@ void DrawSixDigitNumber(s32 drawX, s32 drawY, s32 value, s32 drawMode, s32 drawA
             drawX -= 24;
         }
         for (i = 3, j = 0; j < 3; j++, i--) {
-            DrawEntryOnScreenWithNullMatrix(gDigitGlyphEntryLists[glyphBase + digits[i]], drawX, drawY, drawMode,
+            DrawEntryOnScreenWithNullMatrix(gMultiDigitGlyphEntryLists[glyphBase + digits[i]], drawX, drawY, drawMode,
                                             drawArg);
             drawX += 8;
         }
@@ -431,7 +433,7 @@ void DrawSixDigitNumber(s32 drawX, s32 drawY, s32 value, s32 drawMode, s32 drawA
             drawX -= 16;
         }
         for (i = 2, j = 0; j < 2; j++, i--) {
-            DrawEntryOnScreenWithNullMatrix(gDigitGlyphEntryLists[glyphBase + digits[i]], drawX, drawY, drawMode,
+            DrawEntryOnScreenWithNullMatrix(gMultiDigitGlyphEntryLists[glyphBase + digits[i]], drawX, drawY, drawMode,
                                             drawArg);
             drawX += 8;
         }
@@ -441,10 +443,11 @@ void DrawSixDigitNumber(s32 drawX, s32 drawY, s32 value, s32 drawMode, s32 drawA
         } else if (alignment == 1) {
             drawX -= 8;
         }
-        DrawEntryOnScreenWithNullMatrix(gDigitGlyphEntryLists[glyphBase + digits[1]], drawX, drawY, drawMode, drawArg);
+        DrawEntryOnScreenWithNullMatrix(gMultiDigitGlyphEntryLists[glyphBase + digits[1]], drawX, drawY, drawMode,
+                                        drawArg);
         drawX += 8;
     }
-    DrawEntryOnScreenWithNullMatrix(gDigitGlyphEntryLists[digits[0] + glyphBase], drawX, drawY, drawMode, drawArg);
+    DrawEntryOnScreenWithNullMatrix(gMultiDigitGlyphEntryLists[digits[0] + glyphBase], drawX, drawY, drawMode, drawArg);
 }
 
 void LiveScene::func_v31() {}

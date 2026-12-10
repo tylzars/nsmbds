@@ -101,7 +101,7 @@ s32 data_ov129_0211fea0[2] = {0x1fc80f8, -0x4d7a};
 s32 data_ov129_0211fe98[2] = {0x1fc80f8, -0x4d79};
 s32 data_ov129_0211fe90[2] = {0x1fc80f8, -0x4d78};
 s32 data_ov129_0211fe88[2] = {0x1fc80f8, -0x4d77};
-void *gDigitGlyphEntryLists[100] = {
+void *gMultiDigitGlyphEntryLists[100] = {
     data_ov129_021201a0, data_ov129_02120198, data_ov129_02120190, data_ov129_02120188, data_ov129_02120180,
     data_ov129_02120178, data_ov129_02120170, data_ov129_02120168, data_ov129_02120160, data_ov129_02120158,
     data_ov129_02120150, data_ov129_02120148, data_ov129_02120140, data_ov129_02120138, data_ov129_02120130,

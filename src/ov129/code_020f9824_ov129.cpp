@@ -1475,8 +1475,8 @@ void RisingToken::DrawLiveItem() {
             playerEntryOffset = 60;
             break;
     }
-    DrawMatrixEntryOnLowerAsIs(gDigitGlyphEntryLists[playerEntryOffset + 1], screenHorizontal + 8, screenVertical + 16,
-                               0);
+    DrawMatrixEntryOnLowerAsIs(gMultiDigitGlyphEntryLists[playerEntryOffset + 1], screenHorizontal + 8,
+                               screenVertical + 16, 0);
 }
 
 void SinkingToken::StartAtPosWithIndex(PlaneVector *startPos, s16 playerIndex) {
@@ -1535,8 +1535,8 @@ void SinkingToken::DrawLiveItem() {
             playerEntryOffset = 60;
             break;
     }
-    DrawMatrixEntryOnLowerAsIs(gDigitGlyphEntryLists[playerEntryOffset + 1], screenHorizontal + 8, screenVertical + 16,
-                               0);
+    DrawMatrixEntryOnLowerAsIs(gMultiDigitGlyphEntryLists[playerEntryOffset + 1], screenHorizontal + 8,
+                               screenVertical + 16, 0);
 }
 
 SinkingToken::~SinkingToken() {}

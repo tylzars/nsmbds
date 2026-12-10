@@ -1523,7 +1523,7 @@ extern const u16 gShadowVertices[];
 extern s32 gPlayerOrder[4];
 extern void *data_ov129_0211d2d8[];
 extern void *gCardImageEntryLists[];
-extern void *gDigitGlyphEntryLists[];
+extern void *gMultiDigitGlyphEntryLists[];
 extern const u8 gEightSoundIdOffsets[];
 extern u16 gCurrentCameraIndex;
 

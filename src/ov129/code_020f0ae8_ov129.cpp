@@ -979,7 +979,7 @@ void MultiFlyerShotScene::DrawScorePopups() {
                             break;
                     }
 
-                    DrawEntryOnScreenWithNullMatrix(gDigitGlyphEntryLists[digit + digitSetOffset],
+                    DrawEntryOnScreenWithNullMatrix(gMultiDigitGlyphEntryLists[digit + digitSetOffset],
                                                     drawHorizontal + digitHorizontalOffset, drawVertical, -1, 0);
                     score /= 10;
                     digitHorizontalOffset -= 14;

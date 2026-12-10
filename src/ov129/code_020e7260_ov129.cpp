@@ -1597,7 +1597,8 @@ void MultiFindCounterAddToken::DrawLiveItem() {
             glyphBase = 60;
             break;
     }
-    DrawMatrixEntryOnLowerAsIs(gDigitGlyphEntryLists[glyphBase + 1], clampedHorizontal + 8, clampedVertical + 16, 0);
+    DrawMatrixEntryOnLowerAsIs(gMultiDigitGlyphEntryLists[glyphBase + 1], clampedHorizontal + 8, clampedVertical + 16,
+                               0);
 }
 
 void MultiFindCounterRemoveToken::StartAtPosWithIndex(PlaneVector *startPos, s16 playerIndex) {
@@ -1660,7 +1661,8 @@ void MultiFindCounterRemoveToken::DrawLiveItem() {
             glyphBase = 60;
             break;
     }
-    DrawMatrixEntryOnLowerAsIs(gDigitGlyphEntryLists[glyphBase + 1], clampedHorizontal + 8, clampedVertical + 8, 0);
+    DrawMatrixEntryOnLowerAsIs(gMultiDigitGlyphEntryLists[glyphBase + 1], clampedHorizontal + 8, clampedVertical + 8,
+                               0);
 }
 
 MultiFindCounterRemoveToken::~MultiFindCounterRemoveToken() {}

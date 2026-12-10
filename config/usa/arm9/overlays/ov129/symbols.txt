@@ -3449,7 +3449,7 @@ data_ov129_02120188 kind:data(any) addr:0x02120188
 data_ov129_02120190 kind:data(any) addr:0x02120190
 data_ov129_02120198 kind:data(any) addr:0x02120198
 data_ov129_021201a0 kind:data(any) addr:0x021201a0
-gDigitGlyphEntryLists kind:data(word[100]) addr:0x021201a8
+gMultiDigitGlyphEntryLists kind:data(word[100]) addr:0x021201a8
 gShotImages kind:data(any) addr:0x02120338
 data_ov129_02120340 kind:data(any) addr:0x02120340
 data_ov129_02120348 kind:data(any) addr:0x02120348
