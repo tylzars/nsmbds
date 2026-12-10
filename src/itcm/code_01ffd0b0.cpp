@@ -35,7 +35,7 @@ void IrqWakeThreadsAndWriteScroll(void) {
     OS_WakeupThread(&data_020859b0);
     p = (u32 *) data_027e0000 + 0xc00;
     p[0x3fe] |= 1;
-    data_ov009_020dbbac->mScrollingBackground.WriteScrollAndTileData();
+    gIrqTitleSequence->mScrollingBackground.WriteScrollAndTileData();
 }
 
 void NopBeforeResetDisplayRegisters(void) {}

@@ -941,7 +941,7 @@ void ResetSlotsAndRememberedState(void) {
     ResetRememberedGameState();
     gPendingCourseLowBits = 0;
     gRememberedLowBits = 0;
-    data_02085a10 = 0;
+    gStuckWatchEnabled = 0;
     gStuckWatchMode = 0;
 }
 

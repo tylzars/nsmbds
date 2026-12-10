@@ -225,7 +225,7 @@ BOOL func_0201ed0c(u32 a) {
 u8 SetStuckWatchMode(u32 a) {
     u8 v = GetStuckWatchModeOfFlatItem(a);
 
-    if (data_02085a10 != 0) {
+    if (gStuckWatchEnabled != 0) {
         if (v == 0 ||
             (u8) (gSaveCache.mFirstEntryFlags.mFlagsByEntry[gSaveCache.mWorldIndex][(u8) gSaveCache.mCourseIndex] &
                   0x80) == 0) {

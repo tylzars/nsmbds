@@ -1,3 +1,3 @@
 #include "autoload_3/data_02085a6c.h"
 
-u16 data_02085a6c;
+u16 gCourseNodeBits;

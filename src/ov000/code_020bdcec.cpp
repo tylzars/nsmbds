@@ -394,7 +394,7 @@ void SubScreenPanel::RefreshSlotPanel(s32 slot) {
 
     if (!func_020c03c8_inline1()) {
         WriteDecimalDigitTiles(gScoreDigitEntries, gDecimalDigitEntryLists, GetScore(slot), 8, 1);
-        WriteDecimalDigitTiles((OamSourceEntry *) data_ov000_020ca00c[data_02085a50], gDecimalDigitEntryLists,
+        WriteDecimalDigitTiles((OamSourceEntry *) data_ov000_020ca00c[gCharacterIndex], gDecimalDigitEntryLists,
                                func_02020570(slot), 2, 3);
     } else {
         slotWins = gWinsBySlot[slot];
@@ -1021,7 +1021,7 @@ void SubScreenPanel::DrawAndAdvanceProgressMarkers() {
         slotMarkerX = 212;
     }
     if ((markerMask & gCourseSceneFrames) != 0) {
-        AddSubOamEntriesAtEntryPos(7, data_ov000_020ca104[data_02085a50], 0, 0, 0, 0, 0, 0, 0,
+        AddSubOamEntriesAtEntryPos(7, data_ov000_020ca104[gCharacterIndex], 0, 0, 0, 0, 0, 0, 0,
                                    slotMarkerX - gSubBgScrollHorizontal, 6);
     }
     if (IsRememberedCourseCurrent() == 0) {
@@ -1055,7 +1055,8 @@ void SubScreenPanel::DrawAndAdvanceProgressMarkers() {
 }
 
 void SubScreenPanel::DrawLivesDigits() {
-    AddSubOamEntriesAtEntryPos(6, data_ov000_020ca00c[data_02085a50], 0, 0, 0, 0, 0, 0, 0, -gSubBgScrollHorizontal, 0);
+    AddSubOamEntriesAtEntryPos(6, data_ov000_020ca00c[gCharacterIndex], 0, 0, 0, 0, 0, 0, 0, -gSubBgScrollHorizontal,
+                               0);
 }
 
 void SubScreenPanel::DrawScoreDigits() {

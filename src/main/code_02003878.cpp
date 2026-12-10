@@ -56,8 +56,8 @@ void SetSecondLayoutSet(Unk02055978 *a, LayoutFile *layoutFile, void *rectTable)
     gRectTables[1] = (Unk02055a0c *) rectTable;
 }
 
-void func_020042d8(Unk02003bf8B *layoutEntry, Unk02003bf8B *alternateEntry, s32 useSubScreen, PlaneVector *scale,
-                   u16 angle, s32 offsetX, s32 offsetY, u8 f, s32 flags) {
+void AddOamEntriesForLayoutEntry(Unk02003bf8B *layoutEntry, Unk02003bf8B *alternateEntry, s32 useSubScreen,
+                                 PlaneVector *scale, u16 angle, s32 offsetX, s32 offsetY, u8 f, s32 flags) {
     OamSourceEntry oamSourceEntry;
     RotationCenter rotationCenter;
     s32 i;

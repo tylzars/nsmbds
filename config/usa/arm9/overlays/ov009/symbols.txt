@@ -415,13 +415,13 @@ _ZN7TtlBirdD1Ev kind:function(arm,size=0x44) addr:0x020d9558
 _ZN7TtlBirdC1Ev kind:function(arm,size=0x5c) addr:0x020d959c
 _Z13CreateTtlBirdv kind:function(arm,size=0x28) addr:0x020d95f8
 gOtherSlotsByFirstSlot kind:data(any) addr:0x020d9620
-data_ov009_020d9628 kind:data(any) addr:0x020d9628
-data_ov009_020d9630 kind:data(any) addr:0x020d9630
+gTitleSceneGroupList kind:data(any) addr:0x020d9628
+gTitleSceneSeqList kind:data(any) addr:0x020d9630
 gTouchRects kind:data(any) addr:0x020d963c
-data_ov009_020d964c kind:data(any) addr:0x020d964c
+gTileImageByteOffsets kind:data(any) addr:0x020d964c
 gBgIdentityMatrix kind:data(any) addr:0x020d965c
 gLogoPartResetTable kind:data(any) addr:0x020d966c
-data_ov009_020d9684 kind:data(word[18]) addr:0x020d9684
+gLogoPartDrawEntries kind:data(word[18]) addr:0x020d9684
 data_ov009_020d96cc kind:data(any) addr:0x020d96cc
 gFileAnimationIndexByAnimation kind:data(any) addr:0x020d96d0
 gTitleAnimationRecords kind:data(word[108]) addr:0x020d9718
@@ -450,7 +450,7 @@ __sinit_code_020d8fe8.cpp kind:function(arm,size=0x70) addr:0x020da570 local
 .p__sinit_code_020d7d24.cpp kind:data(word) addr:0x020da5f8 local
 .p__sinit_code_020d8918.cpp kind:data(word) addr:0x020da5fc local
 .p__sinit_code_020d8fe8.cpp kind:data(word) addr:0x020da600 local
-data_ov009_020da620 kind:data(any) addr:0x020da620
+gIsShortNoInputLimit kind:data(any) addr:0x020da620
 @4906 kind:data(any) addr:0x020da624 local
 @2991 kind:data(any) addr:0x020da62c local
 @5978 kind:data(any) addr:0x020da634 local
@@ -512,9 +512,9 @@ data_ov009_020da620 kind:data(any) addr:0x020da620
 @4792 kind:data(any) addr:0x020da7f4 local
 @4466 kind:data(any) addr:0x020da7fc local
 @4882 kind:data(any) addr:0x020da804 local
-data_ov009_020da80c kind:data(any) addr:0x020da80c
+gFirstRowButtonEntryIndices kind:data(any) addr:0x020da80c
 data_ov009_020da814 kind:data(any) addr:0x020da814
-data_ov009_020da81c kind:data(any) addr:0x020da81c
+gRowButtonSourceEntries kind:data(any) addr:0x020da81c
 @4436 kind:data(any) addr:0x020da824 local
 @4430 kind:data(any) addr:0x020da82c local
 @4424 kind:data(any) addr:0x020da834 local
@@ -542,18 +542,18 @@ data_ov009_020da81c kind:data(any) addr:0x020da81c
 @3597 kind:data(any) addr:0x020da8e4 local
 @4714 kind:data(any) addr:0x020da8ec local
 @4900 kind:data(any) addr:0x020da8f4 local
-data_ov009_020da8fc kind:data(any) addr:0x020da8fc
+gSecondRowFlagButtonSourceEntries kind:data(any) addr:0x020da8fc
 @3585 kind:data(any) addr:0x020da904 local
 @3579 kind:data(any) addr:0x020da90c local
 @4660 kind:data(any) addr:0x020da914 local
 @3292 kind:data(any) addr:0x020da91c local
 @3567 kind:data(any) addr:0x020da924 local
-data_ov009_020da92c kind:data(any) addr:0x020da92c
+gSecondRowFlagSourceEntries kind:data(any) addr:0x020da92c
 @4666 kind:data(any) addr:0x020da934 local
 @3561 kind:data(any) addr:0x020da93c local
 @3555 kind:data(any) addr:0x020da944 local
 @3549 kind:data(any) addr:0x020da94c local
-data_ov009_020da954 kind:data(any) addr:0x020da954
+gSecondRowButtonEntryIndices kind:data(any) addr:0x020da954
 @3091 kind:data(any) addr:0x020da95c local
 @4678 kind:data(any) addr:0x020da964 local
 @3322 kind:data(any) addr:0x020da96c local
@@ -564,23 +564,23 @@ data_ov009_020da954 kind:data(any) addr:0x020da954
 @3121 kind:data(any) addr:0x020da994 local
 @3286 kind:data(any) addr:0x020da99c local
 @3280 kind:data(any) addr:0x020da9a4 local
-data_ov009_020da9ac kind:data(any) addr:0x020da9ac
+gSecondRowFlagEntryIndices kind:data(any) addr:0x020da9ac
 @3274 kind:data(any) addr:0x020da9b4 local
 @3268 kind:data(any) addr:0x020da9bc local
 @3262 kind:data(any) addr:0x020da9c4 local
 @3256 kind:data(any) addr:0x020da9cc local
 @3250 kind:data(any) addr:0x020da9d4 local
 @3244 kind:data(any) addr:0x020da9dc local
-data_ov009_020da9e4 kind:data(any) addr:0x020da9e4
-data_ov009_020da9f0 kind:data(any) addr:0x020da9f0
-data_ov009_020da9fc kind:data(any) addr:0x020da9fc
-data_ov009_020daa08 kind:data(any) addr:0x020daa08
+gSlotPanelSourceEntries kind:data(any) addr:0x020da9e4
+gSlotStatusSourceEntries kind:data(any) addr:0x020da9f0
+gFirstRowLevelEntryIndices kind:data(any) addr:0x020da9fc
+gFirstRowLevelSourceEntries kind:data(any) addr:0x020daa08
 _ZTV13TitleSequence kind:data(any) addr:0x020daa14
-data_ov009_020daa24 kind:data(any) addr:0x020daa24
-data_ov009_020daa34 kind:data(any) addr:0x020daa34
-data_ov009_020daa44 kind:data(any) addr:0x020daa44
-data_ov009_020daa54 kind:data(any) addr:0x020daa54
-data_ov009_020daa6c kind:data(any) addr:0x020daa6c
+gMenuEntryOamEntryIndices kind:data(any) addr:0x020daa24
+gMenuEntryOamSourceEntries kind:data(any) addr:0x020daa34
+gSecondRowFlagButtonEntryIndices kind:data(any) addr:0x020daa44
+gBackButtonSourceEntries kind:data(any) addr:0x020daa54
+gSlotWorldSourceEntries kind:data(any) addr:0x020daa6c
 _ZTV9TitleMenu kind:data(any) addr:0x020daa8c
 gOrthographicCameraRecord kind:data(any) addr:0x020daadc
 _ZTV18OrthographicCamera kind:data(word[20]) addr:0x020daae4
@@ -741,9 +741,9 @@ _ZGVv1$3327 kind:bss addr:0x020dbb98 local
 _ZGVv1$4489 kind:bss addr:0x020dbb9c local
 _ZGVv1$3063 kind:bss addr:0x020dbba0 local
 _ZGVv1$3126 kind:bss addr:0x020dbba4 local
-data_ov009_020dbba8 kind:bss addr:0x020dbba8
-data_ov009_020dbbac kind:bss addr:0x020dbbac
-data_ov009_020dbbb0 kind:bss addr:0x020dbbb0
+gTitleMenu kind:bss addr:0x020dbba8
+gIrqTitleSequence kind:bss addr:0x020dbbac
+gTitleSequence kind:bss addr:0x020dbbb0
 v1$4911 kind:bss addr:0x020dbbb4 local
 v1$3063 kind:bss addr:0x020dbbdc local
 v1$4489 kind:bss addr:0x020dbc04 local

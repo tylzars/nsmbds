@@ -6,8 +6,8 @@ struct MtxFx44;
 class Process;
 class Vector;
 
-extern const u32 data_ov009_020d9628[];
-extern const u32 data_ov009_020d9630[];
+extern const u32 gTitleSceneGroupList[];
+extern const u32 gTitleSceneSeqList[];
 
 extern MtxFx44 data_027e00d0;
 

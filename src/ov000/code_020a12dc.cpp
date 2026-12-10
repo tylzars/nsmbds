@@ -919,7 +919,7 @@ void RequestFadeOutByFlags(u32 flags) {
         } else if (flags & 4) {
             data_02085acc |= 8;
         }
-        if (gSaveCache.mWorldIndex == 7 && (u16) (data_02085a6c & 0x10) && (flags & 1)) {
+        if (gSaveCache.mWorldIndex == 7 && (u16) (gCourseNodeBits & 0x10) && (flags & 1)) {
             gSaveCache.mWorldFlags.mWords[7] = gSaveCache.mWorldFlags.mWords[7] | 0x80;
             gTransitionFrameCountOverride = 0x78;
             RequestFadeOutAndEnableSubScreen(12, 0);

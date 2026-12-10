@@ -132,7 +132,7 @@ void CourseScene::InitUpperFileIdSetup() {
     gLineTail = NULL;
     gLineHead = NULL;
     ClearFileTableLoadedFlags();
-    data_02087700 = (u32) data_02087710;
+    gObjVramLoadOffset = (u32) gSavedObjVramLoadOffset;
     RestoreFramePaletteVramState();
     func_ov000_020a16f0();
     LoadCompressedFileInto(FILE_DAT_2D_D_2D_UI_O_2P_GAME_IN_O_UD_NCL_BIN, OBJ_PLTT_PTR);

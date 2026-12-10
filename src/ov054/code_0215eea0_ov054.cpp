@@ -32,7 +32,7 @@ void CourseIntroScreen::LoadCourseFiles() {
         LoadFileTableByIndex(13);
     }
     ClearFileTableLoadedFlags();
-    data_02087700 = 0xe00;
+    gObjVramLoadOffset = 0xe00;
     LoadFileTableToObjVramOnce(0);
     LoadFileTableToObjVramOnce(7);
     LoadFileTableToObjVramOnce(9);
@@ -41,7 +41,7 @@ void CourseIntroScreen::LoadCourseFiles() {
         LoadFileTableToObjVramOnce(16);
     }
     RunCallbacksAndSavePaletteState();
-    data_02087710 = (__typeof__(data_02087710)) data_02087700;
+    gSavedObjVramLoadOffset = (__typeof__(gSavedObjVramLoadOffset)) gObjVramLoadOffset;
     gTileMapView->LoadFilesAndUploadBgPalettes();
     gTileMapView->SetGraphicsModeAndBgControl();
     data_ov000_020ca8d4 = AcquireHeapFileInActiveSlots(FILE_UISTUDIO_UI_O_1P_GAME_IN_U_BNCL, 0);

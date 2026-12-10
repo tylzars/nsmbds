@@ -98,7 +98,7 @@ s32 OpponentSearchScreen::TryInitOnCreate() {
     LoadCompressedFileInto(FILE_UISTUDIO_D_2D_UI_O_2P_GAME_BOOT_B_U_NSC_BIN, G2_GetBG3ScrPtr());
     LoadCompressedFileInto(FILE_UISTUDIO_D_2D_UI_O_2P_GAME_BOOT_B_D_NCL_BIN, BG_PLTT_PTR);
     ClearFileTableLoadedFlags();
-    data_02087700 = 0;
+    gObjVramLoadOffset = 0;
     LoadFileTableToObjVramOnce(0);
     LoadCompressedFileInto(FILE_UISTUDIO_D_2D_UI_O_2P_GAME_BOOT_O_UD_NCL_BIN, OBJ_PLTT_PTR);
     gDispcntLayerBits = 24;

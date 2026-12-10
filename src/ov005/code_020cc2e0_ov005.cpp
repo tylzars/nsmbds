@@ -72,7 +72,7 @@ s32 SaveResetScene::TryInitOnCreate() {
     reg_G2_BG3CNT = (reg_G2_BG3CNT & ~3) | 2;
     data_02085e0c = 0;
     ClearFileTableLoadedFlags();
-    data_02087700 = 0;
+    gObjVramLoadOffset = 0;
     LoadFileTableToObjVramOnce(0);
     LoadMainObjPalette(0x75c, 0, 1);
     mMessages = LoadFileToHeapAndStoreCache(GetMessageFileId(2));

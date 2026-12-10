@@ -38,7 +38,7 @@ gHaltScreenNumber kind:bss(size=0x4) addr:0x02085a00
 gRememberedCourseIndex kind:bss(size=0x1) addr:0x02085a04
 data_02085a08 kind:bss(size=0x1) addr:0x02085a08
 gKeySetting kind:bss(size=0x1) addr:0x02085a0c
-data_02085a10 kind:bss(size=0x1) addr:0x02085a10
+gStuckWatchEnabled kind:bss(size=0x1) addr:0x02085a10
 gCurrentSubgroup kind:bss(size=0x1) addr:0x02085a14
 gCurrentGroup kind:bss(size=0x1) addr:0x02085a18
 data_02085a1c kind:bss(size=0x1) addr:0x02085a1c
@@ -54,14 +54,14 @@ data_02085a40 kind:bss(size=0x1) addr:0x02085a40
 data_02085a44 kind:bss(size=0x1) addr:0x02085a44
 data_02085a48 kind:bss(size=0x1) addr:0x02085a48
 data_02085a4c kind:bss(size=0x1) addr:0x02085a4c
-data_02085a50 kind:bss(size=0x1) addr:0x02085a50
+gCharacterIndex kind:bss(size=0x1) addr:0x02085a50
 gCountedRandomAdvanceCount kind:bss(size=0x1) addr:0x02085a54
 data_02085a58 kind:bss(size=0x1) addr:0x02085a58
 data_02085a5c kind:bss(size=0x1) addr:0x02085a5c
 gStuckWatchMode kind:bss(size=0x1) addr:0x02085a60
 data_02085a64 kind:bss(size=0x1) addr:0x02085a64
 data_02085a68 kind:bss addr:0x02085a68
-data_02085a6c kind:bss(size=0x2) addr:0x02085a6c
+gCourseNodeBits kind:bss(size=0x2) addr:0x02085a6c
 gCountedRandomState kind:bss addr:0x02085a70
 gSwapBuffersBit0 kind:bss addr:0x02085a74
 gSwapBuffersBit1 kind:bss addr:0x02085a78
@@ -154,11 +154,11 @@ gSubFirstNextIndex kind:bss(size=0x2) addr:0x020876f0
 gMainFirstNextIndex kind:bss(size=0x2) addr:0x020876f4
 gSubMatrixRecordCount kind:bss(size=0x4) addr:0x020876f8
 gInverseZoomY kind:bss(size=0x4) addr:0x020876fc
-data_02087700 kind:bss(size=0x4) addr:0x02087700
+gObjVramLoadOffset kind:bss(size=0x4) addr:0x02087700
 gMainMatrixRecordCount kind:bss(size=0x4) addr:0x02087704
 gMainPrevMatrixRecordCount kind:bss(size=0x4) addr:0x02087708
 gInverseZoomX kind:bss(size=0x4) addr:0x0208770c
-data_02087710 kind:bss(size=0x4) addr:0x02087710
+gSavedObjVramLoadOffset kind:bss(size=0x4) addr:0x02087710
 @1357 kind:bss(size=0xc) addr:0x02087714 local
 gMatrixInverseScales kind:bss(size=0x30) addr:0x02087720
 gMainEntryLists kind:bss(size=0x40) addr:0x02087760

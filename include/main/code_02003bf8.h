@@ -63,5 +63,5 @@ void AddMainOamEntriesAtEntryPos(s32 idx, void *sourceEntries, s32 flags, u8 c, 
                                  u16 angle, void *rotationCenter, u8 h, s32 dx, s32 dy);
 void AddSubOamEntriesAtEntryPos(s32 idx, void *sourceEntries, s32 flags, u8 c, u8 listRecordIndex, s32 scale, u16 angle,
                                 void *rotationCenter, u8 h, s32 dx, s32 dy);
-void func_020042d8(Unk02003bf8B *layoutEntry, Unk02003bf8B *alternateEntry, s32 useSubScreen, PlaneVector *scale,
-                   u16 angle, s32 dx, s32 dy, u8 f, s32 flags);
+void AddOamEntriesForLayoutEntry(Unk02003bf8B *layoutEntry, Unk02003bf8B *alternateEntry, s32 useSubScreen,
+                                 PlaneVector *scale, u16 angle, s32 dx, s32 dy, u8 f, s32 flags);

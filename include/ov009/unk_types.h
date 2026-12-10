@@ -167,7 +167,7 @@ class Kinoji;
 class SLogo;
 class SHana;
 class TtlBird;
-extern TitleMenu *data_ov009_020dbba8;
+extern TitleMenu *gTitleMenu;
 
 #define TITLE_SEQUENCE_STATE_SHOW_CHILDREN_WHEN_READY 0
 #define TITLE_SEQUENCE_STATE_START_SOUND_AFTER_FRAMES 1
@@ -229,7 +229,7 @@ typedef struct TitleSequence {
     /* 018 */ TitleKoopajr *mKoopajr;
     /* 01c */ Peach *mPeach;
     /* 020 */ ShellGreenB *mShellGreenB;
-    /* 024 */ TitleFlasher *mUnk_024;
+    /* 024 */ TitleFlasher *mFlasher;
     /* 028 */ Kinoji *mKinoji;
     /* 02c */ SLogo *mSLogo;
     /* 030 */ SHana *mFirstHana;
@@ -252,7 +252,7 @@ typedef struct TitleSequence {
     /* 906 */ u8 mSkipUpdate;
     /* 907 */ u8 mChildrenHidden;
 } TitleSequence;
-extern TitleSequence *data_ov009_020dbbb0;
+extern TitleSequence *gTitleSequence;
 
 class Kinoji;
 extern Kinoji *gKinoji;

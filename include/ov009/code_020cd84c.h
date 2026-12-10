@@ -171,7 +171,7 @@ public:
     /* 80 */ s32 mMenuEntryOffset;
     /* 84 */ s32 mFirstButtonOffset;
     /* 88 */ s32 mSecondButtonOffset;
-    /* 8c */ s32 mUnk_8c;
+    /* 8c */ s32 mLastEntrySlideOffsetY;
     /* 90 */ s32 mButtonRowsOffset;
     /* 94 */ s32 mSlideOffset;
     /* 98 */ s32 mBackButtonSlideOffset;
@@ -189,12 +189,12 @@ public:
 };
 
 extern const TouchRectTable gTouchRects;
-extern const s32 data_ov009_020d964c[];
+extern const s32 gTileImageByteOffsets[];
 extern const s32 gBgIdentityMatrix[];
-extern void *data_ov009_020da9e4[];
-extern void *data_ov009_020da9f0[];
-extern void *data_ov009_020daa6c[];
-extern OamSourceEntry data_ov009_020daa54[];
+extern void *gSlotPanelSourceEntries[];
+extern void *gSlotStatusSourceEntries[];
+extern void *gSlotWorldSourceEntries[];
+extern OamSourceEntry gBackButtonSourceEntries[];
 extern u16 data_ov009_020dbb88[];
 
 void ResetTitleSLogo(SLogo *logo);

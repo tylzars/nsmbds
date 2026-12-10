@@ -1258,14 +1258,14 @@ void InitMainScreenLoadOverlaysAndFiles(void) {
     SetSlotCount(2);
     SetSlotMask(3);
     ClearFileTableLoadedFlags();
-    data_02087700 = 0xe00;
+    gObjVramLoadOffset = 0xe00;
     LoadFileTableToObjVramOnce(0);
     LoadFileTableToObjVramOnce(8);
     LoadFileTableToObjVramOnce(9);
     LoadFileTableToObjVramOnce(0x10);
     LoadFileTableToObjVramOnce(0xb);
     RunCallbacksAndSavePaletteState();
-    data_02087710 = (Unk02087710 *) data_02087700;
+    gSavedObjVramLoadOffset = (Unk02087710 *) gObjVramLoadOffset;
     gTileMapView->LoadFilesAndUploadBgPalettes();
     SetEmitterResourceFile((LoadedFile *) LoadFileToHeapAndStoreCache(FILE_PARTICLE_SPL_MAIN_VS_SPA));
     data_ov000_020ca8d4 = AcquireHeapFileInActiveSlots(0xc00e0797, 0);

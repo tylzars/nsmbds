@@ -430,7 +430,7 @@ void EntryMenuProcess::AdvanceRowMenu() {
         ResetRememberedGameState();
         data_02085a1c = 0;
     }
-    data_02085a10 = mUnk_220;
+    gStuckWatchEnabled = mUnk_220;
     SetupCourseAndRequestObject(13, 0, mGroupIndex, mSubgroupIndex, mItemIndex, 0, slotMask, firstSlotCharacter,
                                 secondSlotCharacter, (u8) data_ov002_020cd300, mSubitemIndex, gChoiceBits[mChoiceIndex],
                                 (u8) mUnk_1f0, (u8) mUnk_20c, (u8) mUnk_210, (u8) mUnk_220, -1);

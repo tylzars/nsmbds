@@ -136,7 +136,7 @@ void CourseScene::InitCourseSetup() {
     gLineTail = NULL;
     gLineHead = NULL;
     ClearFileTableLoadedFlags();
-    data_02087700 = (u32) data_02087710;
+    gObjVramLoadOffset = (u32) gSavedObjVramLoadOffset;
     RestoreFramePaletteVramState();
     mEmitterManagers.InitEmitterManagers(0);
     func_ov000_020a16f0();

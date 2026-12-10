@@ -32,7 +32,7 @@ void LoadFileTableToObjVram(FileTableEntry *table) {
     u32 offset;
     u32 loadedSize;
 
-    offset = data_02087700;
+    offset = gObjVramLoadOffset;
     if (table->mFileId != FILE_TABLE_ENTRY_END_FILE_ID) {
         do {
             if (offset < 0x20000) {
@@ -43,7 +43,7 @@ void LoadFileTableToObjVram(FileTableEntry *table) {
             offset += loadedSize;
         } while (table->mFileId != FILE_TABLE_ENTRY_END_FILE_ID);
     }
-    data_02087700 = offset;
+    gObjVramLoadOffset = offset;
 }
 
 void RefreshTileIndicesForOffset(FileTableEntry *record, s32 newOffset) {

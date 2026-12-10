@@ -208,8 +208,8 @@ void NodeMarker::DrawIfVisible() {
     if (mIsVisible == 0) {
         return;
     }
-    func_020042d8(&gLayoutFiles[1]->mEntries[mEntryIndex], NULL, 1, 0, 0, mPos.mX - gSubBgScrollHorizontal, mPos.mY, 0,
-                  0);
+    AddOamEntriesForLayoutEntry(&gLayoutFiles[1]->mEntries[mEntryIndex], NULL, 1, 0, 0,
+                                mPos.mX - gSubBgScrollHorizontal, mPos.mY, 0, 0);
 }
 
 PlayerNodeMarker::PlayerNodeMarker() {}
@@ -331,7 +331,7 @@ NodeCursor::NodeCursor() {}
 NodeCursor::~NodeCursor() {}
 
 void NodeCursor::InitCursor(BlinkTimers *timers) {
-    u8 tableIndex = data_02085a50;
+    u8 tableIndex = gCharacterIndex;
     mNodeIndex = gSaveCache.mCourseIndex;
     InitMarker(1, mNodeIndex, gCursorEntryIndices[tableIndex], 1);
     EnterCursorStateByIndex(0, NULL, timers);

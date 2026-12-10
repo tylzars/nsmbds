@@ -102,7 +102,7 @@ s32 CourseIntroScreen::TryInitOnCreate() {
     FreeBlockIfNotNull(layoutFile);
     gLayoutFiles[0] = (LayoutFile *) mLayoutFileCopy;
     ClearFileTableLoadedFlags();
-    data_02087700 = 0x1c000;
+    gObjVramLoadOffset = 0x1c000;
     LoadFileTableToObjVramOnce(2);
     void *paletteBuffer = func_0204c0c4(0x200);
     LoadCompressedFileInto(FILE_UISTUDIO_D_2D_UI_O_1P_COURSE_IN_DEMO_O_U_NCL_BIN, paletteBuffer);

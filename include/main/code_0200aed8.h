@@ -26,7 +26,7 @@ extern s32 gCurrentSlot;
 extern s32 gViewTop[];
 extern s32 gViewLeft[];
 extern s32 gViewWidth[];
-extern u32 data_02087700;
+extern u32 gObjVramLoadOffset;
 extern const s16 data_02080304[];
 
 BOOL IsBoundsOutsideEverySlotView(Vector *position, const BoundsRect *boundsRect, s32 rectId);

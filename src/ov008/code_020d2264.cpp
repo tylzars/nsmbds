@@ -396,7 +396,7 @@ s32 WorldMap::TryInitOnCreate() {
     mPathPolygonIds[3] = 3;
     mMapNsbmd.mRenderObject.mPtrUser = this;
     mMapNsbmd.SetRenderObjectCallback(ApplyPathAlphaAndPolygonIdWrapper, 0, 4, 1);
-    mCharacterIndex = data_02085a50;
+    mCharacterIndex = gCharacterIndex;
     mCharacterModels[mCharacterIndex].StartAnimation(0, 0);
     s32 characterScale = gCharacterScaleByPower[GetSlotPower(0)];
     mCharacterScale.x = characterScale;

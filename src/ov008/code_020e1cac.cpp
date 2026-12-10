@@ -82,7 +82,7 @@ void InitStateAndLoadObjFiles(void) {
     gChoicePanelState = 0;
     gSelectedOptionIndex = 0;
     ClearFileTableLoadedFlags();
-    data_02087700 = 0;
+    gObjVramLoadOffset = 0;
     LoadFileTableToObjVramOnce(0);
     LoadMainObjPalette(0x75c, 0, 1);
     data_ov008_020f15d0.HidePanel();
