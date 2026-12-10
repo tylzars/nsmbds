@@ -29,7 +29,7 @@
 #include "code_02066e98.h"
 #include "ov000/world_object.h"
 #include "ov000/course_scene.h"
-#include "ov000/code_020acd84.h"
+#include "ov000/tile_map_view_ov000.h"
 
 extern "C" const u16 gPlayerContactBitBySlot[2] = {1, 2};
 extern "C" const s16 gSlideVelocityXHighByFacing[2] = {0x3000, -12288};

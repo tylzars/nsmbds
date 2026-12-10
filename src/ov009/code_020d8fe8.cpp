@@ -1,7 +1,7 @@
 #include "ov009/code_020d8fe8.h"
 #include "ov009/unk_types.h"
 #include "autoload_3/data_0208b6e8.h"
-#include "autoload_2/code_0204c568.h"
+#include "autoload_2/process_create_delete.h"
 #include "main/code_02009560.h"
 #include "main/code_0200da60.h"
 #include "ov000/code_020b16a0.h"

@@ -9,7 +9,7 @@
 #include "main/main_oam.h"
 #include "main/code_02021d78.h"
 #include "main/code_02013c00.h"
-#include "autoload_2/code_0204c568.h"
+#include "autoload_2/process_create_delete.h"
 #include "main/bounds_outside_view.h"
 #include "main/file_slot.h"
 #include "main/code_02003bf8.h"

@@ -1,6 +1,6 @@
 #include "ov020/pickup_coin.h"
 #include "ov020/unk_types.h"
-#include "autoload_2/code_0204c568.h"
+#include "autoload_2/process_create_delete.h"
 #include "ov011/slot_player_state.h"
 #include "ov010/code_02108bec.h"
 #include "main/code_020119e8.h"

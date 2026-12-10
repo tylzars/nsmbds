@@ -9,7 +9,7 @@
 #include "overlay_ids.h"
 #include "main/text_panel.h"
 #include "main/code_02005eb0.h"
-#include "autoload_2/code_0204c568.h"
+#include "autoload_2/process_create_delete.h"
 #include "main/screen_transition.h"
 #include "main/code_02007f70.h"
 #include "main/code_02008a6c.h"

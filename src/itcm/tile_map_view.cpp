@@ -9,7 +9,7 @@
 #include "ov000/tile_contact_find.h"
 #include "code_01ff8378.h"
 #include "code_01ff83fc.h"
-#include "ov000/code_020acd84.h"
+#include "ov000/tile_map_view_ov000.h"
 
 static inline void func_01fff93c_inlineB(u8 *objectBytes, const Unk020cac04 *entry) {
     u8 *adjustedObject;

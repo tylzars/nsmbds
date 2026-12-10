@@ -8,7 +8,7 @@
 #include "ov054/code_0216f70c_ov054.h"
 #include "autoload_3/data_0208af3c.h"
 #include "main/code_02025a44.h"
-#include "autoload_2/code_0204c568.h"
+#include "autoload_2/process_create_delete.h"
 #include "main/code_02006b64.h"
 #include "main/main_oam.h"
 #include "main/code_020204d0.h"

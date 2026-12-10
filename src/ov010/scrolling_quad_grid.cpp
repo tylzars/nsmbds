@@ -30,7 +30,7 @@
 #include "code_02044cc8.h"
 #include "ov010/scrolling_quad_grid.h"
 #include "ov000/world_object.h"
-#include "ov000/code_020acd84.h"
+#include "ov000/tile_map_view_ov000.h"
 #include "ov000/course_scene.h"
 
 inline Vector::Vector() {}

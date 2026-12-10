@@ -10,7 +10,7 @@
 #include "autoload_3/data_02085c24.h"
 #include "autoload_3/data_0208596c.h"
 #include "main/code_02025a44.h"
-#include "autoload_2/code_0204c568.h"
+#include "autoload_2/process_create_delete.h"
 #include "main/main_oam.h"
 #include "main/code_020204d0.h"
 #include "main/code_02022a50.h"

@@ -22,7 +22,7 @@
 #include "ov052/code_02152840_ov052.h"
 #include "ov052/unk_types.h"
 #include "registers.h"
-#include "autoload_2/code_0204c568.h"
+#include "autoload_2/process_create_delete.h"
 #include "ov052/code_02156fa4.h"
 #include "code_02060d30.h"
 #include "code_02061d7c.h"

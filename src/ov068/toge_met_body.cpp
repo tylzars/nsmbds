@@ -11,7 +11,7 @@
 #include "code_01ffef50.h"
 #include "ov000/code_020a6d3c.h"
 #include "main/code_02005230.h"
-#include "autoload_2/code_0204c568.h"
+#include "autoload_2/process_create_delete.h"
 #include "ov068/unk_types.h"
 #include "autoload_3/data_0208b6e8.h"
 #include "code_02044cc8.h"

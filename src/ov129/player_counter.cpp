@@ -1,4 +1,4 @@
-#include "ov129/code_020bba38_ov129.h"
+#include "ov129/player_counter_tally.h"
 #include "main/code_02010094.h"
 #include "ov127/scene.h"
 #include "ov129/unk_types.h"

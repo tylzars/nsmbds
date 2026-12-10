@@ -1,7 +1,7 @@
 #pragma once
 
 #include "types.h"
-#include "ov129/code_020bba38_ov129.h"
+#include "ov129/player_counter_tally.h"
 
 class UnkStruct_020bf8a4 : public LiveItem {
 public:

@@ -6,7 +6,7 @@
 #include "ov010/code_02108bec.h"
 #include "ov018/code_02130b64_ov018.h"
 #include "ov018/code_021313b8_ov018.h"
-#include "autoload_2/code_0204c568.h"
+#include "autoload_2/process_create_delete.h"
 #include "autoload_3/data_0208af3c.h"
 #include "autoload_3/data_0208b6e8.h"
 #include "main/code_02025a44.h"
@@ -24,7 +24,7 @@
 #include "code_02044cc8.h"
 #include "code_02059220.h"
 #include "ov000/course_scene.h"
-#include "ov000/code_020acd84.h"
+#include "ov000/tile_map_view_ov000.h"
 
 static inline BOOL func_ov018_021318d8_inline(s32 firstValue, s32 secondValue) {
     return firstValue == secondValue;

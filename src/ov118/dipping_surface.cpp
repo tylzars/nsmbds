@@ -10,7 +10,7 @@
 #include "main/smoothed_value.h"
 #include "code_0204430c.h"
 #include "code_01ffef50.h"
-#include "autoload_2/code_0204c568.h"
+#include "autoload_2/process_create_delete.h"
 #include "ov118/unk_types.h"
 #include "ov010/code_02108bec.h"
 #include "main/code_02006b64.h"

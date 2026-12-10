@@ -1,4 +1,4 @@
-#include "ov129/code_020bba38_ov129.h"
+#include "ov129/player_counter_tally.h"
 #include "main/code_02010094.h"
 #include "autoload_2/code_02045760.h"
 #include "main/minigames_text_screen.h"

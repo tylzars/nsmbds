@@ -6,7 +6,7 @@
 #include "main/code_02005230.h"
 #include "main/code_02009560.h"
 #include "main/code_02013c00.h"
-#include "autoload_2/code_0204c568.h"
+#include "autoload_2/process_create_delete.h"
 #include "autoload_2/code_0204d23c.h"
 #include "code_0204430c.h"
 #include "code_0205a094.h"

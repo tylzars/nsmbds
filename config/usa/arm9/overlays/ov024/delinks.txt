@@ -26,7 +26,7 @@ src/ov024/dossun.cpp:
     .bss        start:0x0213fa90 end:0x0213fac0
 
 // provisional: file name and boundaries
-src/ov024/code_0213e58c_ov024.cpp:
+src/ov024/firebar_1.cpp:
     complete
     .text       start:0x0213e58c end:0x0213f0d8
     .init       start:0x0213f3ec end:0x0213f410

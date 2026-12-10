@@ -1,6 +1,6 @@
 #include "ov008/world_map_camera.h"
 #include "ov008/code_020d113c.h"
-#include "autoload_2/code_0204c568.h"
+#include "autoload_2/process_create_delete.h"
 #include "autoload_3/data_0208b6e8.h"
 #include "main/code_02025a44.h"
 #include "main/code_02009560.h"

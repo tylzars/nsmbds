@@ -6,7 +6,7 @@
 #include "autoload_3/data_02085b10.h"
 #include "autoload_3/data_02085a04.h"
 #include "main/code_02025a44.h"
-#include "autoload_2/code_0204c568.h"
+#include "autoload_2/process_create_delete.h"
 #include "main/code_02009560.h"
 #include "main/code_020119e8.h"
 #include "main/code_02021d78.h"
@@ -19,7 +19,7 @@
 #include "code_02044cc8.h"
 #include "main/code_02006b64.h"
 #include "ov000/course_scene.h"
-#include "ov000/code_020acd84.h"
+#include "ov000/tile_map_view_ov000.h"
 
 ProcessKindRecord gLavaSurfaceRecord = {{CreateLavaSurface, 0x117, 0x136}, LoadLavaSurfaceFiles};
 ProcessKindRecord gPoisonSurfaceRecord = {{CreatePoisonSurface, 0x119, 0x137}, LoadPoisonSurfaceFiles};

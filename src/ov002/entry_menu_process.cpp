@@ -8,7 +8,7 @@
 #include "main/minigames_text_screen.h"
 #include "main/code_02009560.h"
 #include "code_02063894.h"
-#include "autoload_2/code_0204c568.h"
+#include "autoload_2/process_create_delete.h"
 #include "autoload_3/data_02087630.h"
 #include "autoload_3/data_0208b4e8.h"
 #include "autoload_3/data_02085a04.h"

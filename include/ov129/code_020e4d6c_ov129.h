@@ -2,7 +2,7 @@
 
 #include "types.h"
 #include "ov129/unk_types.h"
-#include "ov129/code_020bba38_ov129.h"
+#include "ov129/player_counter_tally.h"
 #include "ov129/code_020bdbb0_ov129.h"
 #include "ov129/live_pool.h"
 #include "ov129/entries_and_counters.h"

@@ -14,7 +14,7 @@
 #include "main/code_0201cd7c.h"
 #include "main/frame_counter.h"
 #include "main/code_02021d78.h"
-#include "autoload_2/code_0204c568.h"
+#include "autoload_2/process_create_delete.h"
 #include "autoload_3/data_02088b4c.h"
 #include "autoload_3/data_0208b6e8.h"
 #include "main/code_02025a44.h"

@@ -4,7 +4,7 @@
 #include "ov010/code_020ced44.h"
 #include "ov000/reactive_object.h"
 #include "main/code_02025a44.h"
-#include "autoload_2/code_0204c568.h"
+#include "autoload_2/process_create_delete.h"
 #include "main/main_oam.h"
 #include "main/code_0201e64c.h"
 #include "main/code_020204d0.h"

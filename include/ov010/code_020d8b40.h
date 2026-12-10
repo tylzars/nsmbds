@@ -5,7 +5,7 @@
 #include "main/file_slot.h"
 #include "ov010/code_020cd7e0.h"
 #include "types.h"
-#include "autoload_2/code_0204c568.h"
+#include "autoload_2/process_create_delete.h"
 #include "code_02057b94.h"
 
 class RotatingPlatform;

@@ -40,7 +40,7 @@
 #include "code_01ff83fc.h"
 #include "ov000/world_object.h"
 #include "ov000/course_scene.h"
-#include "ov000/code_020acd84.h"
+#include "ov000/tile_map_view_ov000.h"
 
 inline Vector::Vector() {}
 

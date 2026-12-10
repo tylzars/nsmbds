@@ -29,7 +29,7 @@
 #include "ov000/code_020a0500.h"
 #include "ov000/sub_screen.h"
 #include "ov052/code_0215b85c.h"
-#include "autoload_2/code_0204c568.h"
+#include "autoload_2/process_create_delete.h"
 #include "overlay_ids.h"
 #include "registers.h"
 #include "code_02060d30.h"

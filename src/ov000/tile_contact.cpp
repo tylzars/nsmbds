@@ -27,7 +27,7 @@
 #include "ov000/code_020b2408.h"
 #include "code_01ffef50.h"
 #include "main/code_02006b64.h"
-#include "ov000/code_020acd84.h"
+#include "ov000/tile_map_view_ov000.h"
 
 
 inline Unk020a8d20Fn TileContact::AdvanceCrawlLeftFunc() {

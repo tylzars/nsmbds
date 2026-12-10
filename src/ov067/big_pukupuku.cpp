@@ -8,7 +8,7 @@
 #include "code_01ffef50.h"
 #include "code_0204430c.h"
 #include "code_0205a340.h"
-#include "autoload_2/code_0204c568.h"
+#include "autoload_2/process_create_delete.h"
 #include "autoload_2/code_0204d23c.h"
 #include "itcm/irq_wake.h"
 #include "ov067/unk_types.h"
@@ -17,7 +17,7 @@
 #include "autoload_2/code_02045760.h"
 #include "code_0205a050.h"
 #include "code_02044cc8.h"
-#include "ov000/code_020acd84.h"
+#include "ov000/tile_map_view_ov000.h"
 
 inline Vector::Vector() {}
 

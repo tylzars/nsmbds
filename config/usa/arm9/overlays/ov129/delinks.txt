@@ -35,7 +35,7 @@ src/ov129/multi_scene_state_machine.cpp:
     .bss        start:0x021218d8 end:0x021219a8
 
 // provisional: file name and boundaries
-src/ov129/code_020bba38_ov129.cpp:
+src/ov129/player_counter_tally.cpp:
     complete
     .text       start:0x020bba38 end:0x020bc63c
     .data       start:0x021186e8 end:0x02118700
@@ -250,7 +250,7 @@ src/ov129/code_020ec240_ov129.cpp:
     .bss        start:0x021220f8 end:0x021220fc
 
 // provisional: file name and boundaries
-src/ov129/code_020ee7e8_ov129.cpp:
+src/ov129/multi_piece_scene.cpp:
     complete
     .text       start:0x020ee7e8 end:0x020f0ae8
     .init       start:0x02117414 end:0x02117564

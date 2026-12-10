@@ -9,7 +9,7 @@
 #include "main/code_02010094.h"
 #include "main/text_panel.h"
 #include "ov011/code_0212e6c0.h"
-#include "autoload_2/code_0204c568.h"
+#include "autoload_2/process_create_delete.h"
 #include "autoload_3/data_02087650.h"
 #include "main/code_02001000.h"
 #include "main/code_020046d8.h"

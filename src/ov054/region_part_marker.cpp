@@ -1,7 +1,7 @@
 #include "ov054/region_part_marker.h"
 #include "ov054/unk_types.h"
 #include "ov000/reactive_object.h"
-#include "autoload_2/code_0204c568.h"
+#include "autoload_2/process_create_delete.h"
 #include "ov000/code_020b2408.h"
 
 ProcessKindRecord gRegionPartMarkerRecord = {{CreateRegionPartMarker, 0x11d, 0x121}, 0};

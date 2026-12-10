@@ -79,7 +79,7 @@ src/ov000/tile_contact_find.cpp:
     .text       start:0x020ac7bc end:0x020acd84
 
 // provisional: file name and boundaries
-src/ov000/code_020acd84.cpp:
+src/ov000/tile_map_view_ov000.cpp:
     complete
     .text       start:0x020acd84 end:0x020ba98c
     .init       start:0x020c356c end:0x020c4608

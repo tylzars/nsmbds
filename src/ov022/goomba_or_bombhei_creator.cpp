@@ -1,11 +1,11 @@
 #include "ov022/goomba_or_bombhei_creator.h"
 #include "ov022/unk_types.h"
-#include "autoload_2/code_0204c568.h"
+#include "autoload_2/process_create_delete.h"
 #include "main/code_02025a44.h"
 #include "main/code_02009560.h"
 #include "ov000/code_020a0500.h"
 #include "ov000/tile_contact_find.h"
-#include "ov000/code_020acd84.h"
+#include "ov000/tile_map_view_ov000.h"
 
 inline Vector::Vector() {}
 

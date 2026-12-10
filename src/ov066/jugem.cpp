@@ -3,7 +3,7 @@
 #include "ov066/unk_types.h"
 #include "ov011/slot_player_state.h"
 #include "ov010/code_02108bec.h"
-#include "autoload_2/code_0204c568.h"
+#include "autoload_2/process_create_delete.h"
 #include "autoload_2/code_0204d23c.h"
 #include "itcm/irq_wake.h"
 #include "ov000/reactive_object.h"

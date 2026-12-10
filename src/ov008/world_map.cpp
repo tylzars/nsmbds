@@ -11,7 +11,7 @@
 #include "ov008/code_020d4cdc.h"
 #include "ov008/code_020d3774.h"
 #include "ov008/world_map.h"
-#include "autoload_2/code_0204c568.h"
+#include "autoload_2/process_create_delete.h"
 #include "autoload_3/data_02088b4c.h"
 #include "autoload_3/data_0208b6e8.h"
 #include "autoload_3/data_02087630.h"

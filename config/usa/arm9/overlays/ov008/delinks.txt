@@ -37,7 +37,7 @@ src/ov008/world_select_ring.cpp:
     .bss        start:0x020ee354 end:0x020ee374
 
 // provisional: file name and boundaries
-src/ov008/code_020cd9ac.cpp:
+src/ov008/world_map_scene.cpp:
     complete
     .text       start:0x020cd9ac end:0x020d1544
     .init       start:0x020e4de4 end:0x020e4f0c

@@ -35,7 +35,7 @@
 #include "autoload_3/data_0208b4c4.h"
 #include "autoload_3/data_0208b584.h"
 #include "main/code_02025f50.h"
-#include "autoload_2/code_0204c568.h"
+#include "autoload_2/process_create_delete.h"
 #include "main/code_02005eb0.h"
 #include "code_02060d30.h"
 #include "code_02060d78.h"

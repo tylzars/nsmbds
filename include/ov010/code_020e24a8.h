@@ -4,7 +4,7 @@
 #include "main/code_0201cd7c.h"
 #include "ov010/code_020df9f8.h"
 #include "types.h"
-#include "autoload_2/code_0204c568.h"
+#include "autoload_2/process_create_delete.h"
 
 class Paragoomba : public Goomba {
 public:

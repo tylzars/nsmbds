@@ -6,7 +6,7 @@
 #include "autoload_3/data_0208af3c.h"
 #include "autoload_3/data_0208b6e8.h"
 #include "main/code_02025a44.h"
-#include "autoload_2/code_0204c568.h"
+#include "autoload_2/process_create_delete.h"
 #include "main/code_02009560.h"
 #include "main/bounds_outside_view.h"
 #include "main/code_0200da60.h"
@@ -33,7 +33,7 @@
 #include "code_01ffb720.h"
 #include "code_01ffbc3c.h"
 #include "ov000/course_scene.h"
-#include "ov000/code_020acd84.h"
+#include "ov000/tile_map_view_ov000.h"
 
 s8 gIsAttackRaised;
 s8 gDefeatProgress;

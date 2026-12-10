@@ -13,7 +13,7 @@
 #include "ov052/code_0215c0b8.h"
 #include "ov052/unk_types.h"
 #include "code_02066e98.h"
-#include "autoload_2/code_0204c568.h"
+#include "autoload_2/process_create_delete.h"
 #include "ov052/code_02159680.h"
 #include "ov000/course_scene.h"
 

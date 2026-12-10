@@ -2,7 +2,7 @@
 
 #include "types.h"
 #include "ov129/unk_types.h"
-#include "ov129/code_020bba38_ov129.h"
+#include "ov129/player_counter_tally.h"
 #include "main/code_020030d8.h"
 
 class UnkStruct_0210921c : public LiveItem {

@@ -26,7 +26,7 @@
 #include "main/textured_strip.h"
 #include "autoload_3/data_0208af3c.h"
 #include "autoload_3/data_02085b10.h"
-#include "autoload_2/code_0204c568.h"
+#include "autoload_2/process_create_delete.h"
 #include "ov090/unk_types.h"
 #include "code_02044cc8.h"
 

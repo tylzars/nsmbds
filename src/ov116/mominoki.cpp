@@ -21,7 +21,7 @@
 #include "main/smoothed_value.h"
 #include "main/code_02022a50.h"
 #include "code_01ffef50.h"
-#include "autoload_2/code_0204c568.h"
+#include "autoload_2/process_create_delete.h"
 #include "autoload_3/data_0208b6e8.h"
 #include "autoload_3/data_0208b320.h"
 #include "code_02044cc8.h"

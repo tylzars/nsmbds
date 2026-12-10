@@ -2,7 +2,7 @@
 #include "main/code_020119e8.h"
 #include "ov000/reactive_object.h"
 #include "ov010/code_02108bec.h"
-#include "autoload_2/code_0204c568.h"
+#include "autoload_2/process_create_delete.h"
 #include "autoload_3/data_0208af3c.h"
 #include "autoload_3/data_0208b6e8.h"
 #include "main/code_02025a44.h"
@@ -23,7 +23,7 @@
 #include "code_0205a340.h"
 #include "code_02044cc8.h"
 #include "ov000/course_scene.h"
-#include "ov000/code_020acd84.h"
+#include "ov000/tile_map_view_ov000.h"
 
 static inline BOOL func_ov028_0213c0f0_inline(KoopaJrFn *firstEntry, KoopaJrFn *secondEntry) {
     if (firstEntry == secondEntry) {

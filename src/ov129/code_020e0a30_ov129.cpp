@@ -6,7 +6,7 @@
 #include "main/unk_types.h"
 #include "autoload_2/data_02080304.h"
 #include "ov129/live_scene.h"
-#include "ov129/code_020bba38_ov129.h"
+#include "ov129/player_counter_tally.h"
 #include "ov129/entries_and_counters.h"
 #include "main/nameplate_screen.h"
 #include "registers.h"

@@ -1,6 +1,6 @@
 #include "ov020/straight_quad_platform.h"
 #include "ov020/unk_types.h"
-#include "autoload_2/code_0204c568.h"
+#include "autoload_2/process_create_delete.h"
 #include "ov010/code_020db4c0.h"
 #include "ov011/slot_player_state.h"
 #include "ov010/code_02108bec.h"

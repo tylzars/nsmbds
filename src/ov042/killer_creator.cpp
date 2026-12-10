@@ -3,7 +3,7 @@
 #include "ov011/slot_player_state.h"
 #include "ov010/code_02108bec.h"
 #include "main/code_02010094.h"
-#include "autoload_2/code_0204c568.h"
+#include "autoload_2/process_create_delete.h"
 #include "main/code_0200da60.h"
 #include "main/code_0201e64c.h"
 #include "main/code_020204d0.h"

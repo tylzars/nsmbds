@@ -1,7 +1,7 @@
 #pragma once
 
 #include "types.h"
-#include "autoload_2/code_0204c568.h"
+#include "autoload_2/process_create_delete.h"
 
 struct TileBoundsRecord;
 class TimedBump;

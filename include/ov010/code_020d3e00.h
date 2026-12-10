@@ -5,7 +5,7 @@
 #include "ov010/code_020ced44.h"
 #include "ov010/code_020d0288.h"
 #include "types.h"
-#include "autoload_2/code_0204c568.h"
+#include "autoload_2/process_create_delete.h"
 
 class ContentChild : public ContentObject {
 public:

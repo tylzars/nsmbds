@@ -114,7 +114,7 @@ src/ov128/drop_bin_scene.cpp:
     .bss        start:0x02105c5c end:0x02105d1c
 
 // provisional: file name and boundaries
-src/ov128/code_020d0eac_ov128.cpp:
+src/ov128/chain.cpp:
     complete
     .text       start:0x020d0eac end:0x020d4838
     .init       start:0x020fc79c end:0x020fc83c
@@ -175,7 +175,7 @@ src/ov128/shot_scene.cpp:
     .bss        start:0x0210614c end:0x02106214
 
 // provisional: file name and boundaries
-src/ov128/code_020e1574_ov128.cpp:
+src/ov128/shot_scene_catchers.cpp:
     complete
     .text       start:0x020e1574 end:0x020e6094
     .init       start:0x020fd1a0 end:0x020fd470

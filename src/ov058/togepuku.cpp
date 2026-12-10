@@ -3,7 +3,7 @@
 #include "ov058/unk_types.h"
 #include "ov000/reactive_object.h"
 #include "ov010/code_02108bec.h"
-#include "autoload_2/code_0204c568.h"
+#include "autoload_2/process_create_delete.h"
 #include "autoload_3/data_0208b6e8.h"
 #include "main/code_02025a44.h"
 #include "main/code_02009560.h"
@@ -11,7 +11,7 @@
 #include "ov000/tile_contact_find.h"
 #include "code_0205a340.h"
 #include "code_02044cc8.h"
-#include "ov000/code_020acd84.h"
+#include "ov000/tile_map_view_ov000.h"
 
 inline Vector::Vector() {}
 

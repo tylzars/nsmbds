@@ -1,7 +1,7 @@
 #include "ov120/i_test_kui.h"
 #include "ov000/reactive_object.h"
 #include "ov000/code_020a3e04.h"
-#include "autoload_2/code_0204c568.h"
+#include "autoload_2/process_create_delete.h"
 #include "code_01ffe660.h"
 #include "code_01ffef50.h"
 #include "main/code_02005230.h"
@@ -14,7 +14,7 @@
 #include "main/code_02025a44.h"
 #include "main/code_02022a50.h"
 #include "code_02044cc8.h"
-#include "ov000/code_020acd84.h"
+#include "ov000/tile_map_view_ov000.h"
 
 const s16 gShortEaseTable[28] = {0x8,  0xf,  0x17, 0x20, 0x28, 0x31, 0x3a, 0x43, 0x4d, 0x56, 0x60,  0x6b,  0x75,  0x80,
                                  0x8b, 0x96, 0xa2, 0xad, 0xb9, 0xc6, 0xd2, 0xdf, 0xec, 0xf9, 0x100, 0x100, 0x100, 0x0};

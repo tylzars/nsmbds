@@ -1,7 +1,7 @@
 #include "ov008/world_select_scene.h"
 #include "ov008/save_slot_scene.h"
 #include "ov000/reactive_object.h"
-#include "autoload_2/code_0204c568.h"
+#include "autoload_2/process_create_delete.h"
 #include "autoload_3/data_02085b10.h"
 #include "autoload_3/data_02085c24.h"
 #include "autoload_3/data_02087630.h"

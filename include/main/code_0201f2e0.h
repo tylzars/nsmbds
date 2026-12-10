@@ -2,7 +2,7 @@
 
 #include "types.h"
 #include "main/smoothed_value.h"
-#include "autoload_2/code_0204c568.h"
+#include "autoload_2/process_create_delete.h"
 
 struct Unk0201f340 {
     /* 00 */ s32 mUnk_00;

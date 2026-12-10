@@ -1,6 +1,6 @@
 #include "ov096/w_tuta.h"
 #include "ov096/unk_types.h"
-#include "autoload_2/code_0204c568.h"
+#include "autoload_2/process_create_delete.h"
 
 ProcessKindRecord gWTutaRecord = {{CreateWTuta, 0xc5, 0xf3}, LoadWTutaFile};
 

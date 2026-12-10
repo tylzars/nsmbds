@@ -4,7 +4,7 @@
 #include "ov010/code_02108bec.h"
 #include "ov012/code_02130e10.h"
 #include "ov010/unk_types.h"
-#include "autoload_2/code_0204c568.h"
+#include "autoload_2/process_create_delete.h"
 #include "ov010/code_020db4c0.h"
 #include "autoload_3/data_0208af3c.h"
 #include "autoload_3/data_02085b10.h"

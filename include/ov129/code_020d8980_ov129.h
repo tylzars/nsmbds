@@ -4,7 +4,7 @@
 #include "ov129/unk_types.h"
 #include "main/code_020030d8.h"
 #include "ov127/code_0209dcac_ov127.h"
-#include "ov129/code_020bba38_ov129.h"
+#include "ov129/player_counter_tally.h"
 #include "ov129/player_cycle.h"
 #include "ov129/code_020d4a68_ov129.h"
 

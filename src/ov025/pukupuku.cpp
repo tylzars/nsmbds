@@ -1,6 +1,6 @@
 #include "ov025/pukupuku.h"
 #include "ov025/unk_types.h"
-#include "autoload_2/code_0204c568.h"
+#include "autoload_2/process_create_delete.h"
 #include "ov010/code_02108bec.h"
 #include "ov010/code_020d775c.h"
 #include "main/code_020119e8.h"
@@ -14,7 +14,7 @@
 #include "code_0205a050.h"
 #include "code_0205a340.h"
 #include "code_02044cc8.h"
-#include "ov000/code_020acd84.h"
+#include "ov000/tile_map_view_ov000.h"
 
 inline Vector::Vector() {}
 

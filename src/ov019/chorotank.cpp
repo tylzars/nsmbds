@@ -1,5 +1,5 @@
 #include "ov019/chorotank.h"
-#include "autoload_2/code_0204c568.h"
+#include "autoload_2/process_create_delete.h"
 #include "main/code_020119e8.h"
 #include "ov000/reactive_object.h"
 #include "ov011/slot_player_state.h"

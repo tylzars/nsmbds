@@ -652,7 +652,7 @@ gStaffrollMaterialName kind:data(byte[11]) addr:0x020e418c
 gStaffrollTextureEntries kind:data(word[735]) addr:0x020e4198
 __sinit_world_select_camera.cpp kind:function(arm,size=0x50) addr:0x020e4d14 local
 __sinit_world_select_ring.cpp kind:function(arm,size=0x80) addr:0x020e4d64 local
-__sinit_code_020cd9ac.cpp kind:function(arm,size=0x128) addr:0x020e4de4 local
+__sinit_world_map_scene.cpp kind:function(arm,size=0x128) addr:0x020e4de4 local
 __sinit_world_map_camera.cpp kind:function(arm,size=0x80) addr:0x020e4f0c local
 __sinit_world_map.cpp kind:function(arm,size=0x460) addr:0x020e4f8c local
 __sinit_scripted_cursor.cpp kind:function(arm,size=0xe0) addr:0x020e53ec local
@@ -664,7 +664,7 @@ __sinit_code_020e1cac.cpp kind:function(arm,size=0x34) addr:0x020e57ac local
 __sinit_code_020e2b48.cpp kind:function(arm,size=0x4) addr:0x020e57e0 local
 .p__sinit_world_select_camera.cpp kind:data(word) addr:0x020e57e4 local
 .p__sinit_world_select_ring.cpp kind:data(word) addr:0x020e57e8 local
-.p__sinit_code_020cd9ac.cpp kind:data(word) addr:0x020e57ec local
+.p__sinit_world_map_scene.cpp kind:data(word) addr:0x020e57ec local
 .p__sinit_world_map_camera.cpp kind:data(word) addr:0x020e57f0 local
 .p__sinit_world_map.cpp kind:data(word) addr:0x020e57f4 local
 .p__sinit_scripted_cursor.cpp kind:data(word) addr:0x020e57f8 local

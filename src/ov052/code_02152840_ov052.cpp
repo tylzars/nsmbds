@@ -5,7 +5,7 @@
 #include "main/code_02025a44.h"
 #include "main/code_02009560.h"
 #include "main/code_02010094.h"
-#include "autoload_2/code_0204c568.h"
+#include "autoload_2/process_create_delete.h"
 #include "main/code_02003bf8.h"
 #include "main/screen_transition.h"
 #include "main/code_02007f70.h"

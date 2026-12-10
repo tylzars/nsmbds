@@ -8,7 +8,7 @@
 #include "code_0204430c.h"
 #include "ov101/unk_types.h"
 #include "autoload_3/data_0208b6e8.h"
-#include "autoload_2/code_0204c568.h"
+#include "autoload_2/process_create_delete.h"
 #include "main/code_020119e8.h"
 #include "code_02044cc8.h"
 

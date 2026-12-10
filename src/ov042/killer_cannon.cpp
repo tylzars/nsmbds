@@ -10,7 +10,7 @@
 #include "ov042/code_02147fec.h"
 #include "ov042/code_02148c00.h"
 #include "autoload_3/data_0208b6e8.h"
-#include "autoload_2/code_0204c568.h"
+#include "autoload_2/process_create_delete.h"
 #include "main/code_02009560.h"
 #include "main/code_0200da60.h"
 #include "main/code_02022a50.h"
