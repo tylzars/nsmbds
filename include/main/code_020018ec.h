@@ -173,6 +173,8 @@ public:
     UnkStruct_0200313c();
 };
 
+#define OBJECT_ID_LIST_MASK 7
+
 // ObjectIdList: one of eight lists of object links, picked by object id & 7 (the array gObjectIdLists).
 class ObjectIdList : public UnkStruct_0200313c {
 public:

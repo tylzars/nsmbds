@@ -287,11 +287,11 @@ s32 LookupLoopProcName(s32 loopNumber) {
 }
 
 s32 ObjectLinks::ComputeIdListIndex() {
-    return mIdLink.mOwner->mId & 7;
+    return mIdLink.mOwner->mId & OBJECT_ID_LIST_MASK;
 }
 
 Process *FindObjectById(s32 objectId) {
-    ObjectLink *link = gObjectIdLists[objectId & 7].FindLinkByObjectId(objectId);
+    ObjectLink *link = gObjectIdLists[objectId & OBJECT_ID_LIST_MASK].FindLinkByObjectId(objectId);
 
     return link != NULL ? link->mOwner : NULL;
 }

@@ -48,6 +48,9 @@ class Lift;
 
 typedef BOOL (Lift::*LiftFn)(s32);
 
+#define LIFT_KIND_PAUSE 1
+#define LIFT_KIND_BALANCE 2
+
 class Lift : public LiftLineSet {
 public:
     virtual ~Lift() {}

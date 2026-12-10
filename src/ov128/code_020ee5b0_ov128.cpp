@@ -191,7 +191,7 @@ void BallScene::AdvanceFastRightThenBrake(s32 drifterIndex) {
             mDrifters[drifterIndex].mRunRemaining = 0;
         }
     } else {
-        mDrifters[drifterIndex].mHorizontalStep = 3;
+        mDrifters[drifterIndex].mHorizontalStep = DRIFTER_HORIZONTAL_STEP_BRAKE;
     }
 }
 
@@ -217,7 +217,7 @@ void BallScene::AdvanceFastLeftThenBrake(s32 drifterIndex) {
             mDrifters[drifterIndex].mRunRemaining = 0;
         }
     } else {
-        mDrifters[drifterIndex].mHorizontalStep = 3;
+        mDrifters[drifterIndex].mHorizontalStep = DRIFTER_HORIZONTAL_STEP_BRAKE;
     }
 }
 
@@ -283,7 +283,7 @@ void BallScene::AdvanceSlowRightThenBrake(s32 drifterIndex) {
             mDrifters[drifterIndex].mRunRemaining = 0;
         }
     } else {
-        mDrifters[drifterIndex].mHorizontalStep = 3;
+        mDrifters[drifterIndex].mHorizontalStep = DRIFTER_HORIZONTAL_STEP_BRAKE;
         mDrifters[drifterIndex].mRunRemaining =
             (u8) (((AdvanceRandomState(&gTickSeededRandomState.mStateWord) >> 16 & 0x7fff) * 32 >> 15) + 32);
     }
@@ -311,7 +311,7 @@ void BallScene::AdvanceSlowLeftThenBrake(s32 drifterIndex) {
             mDrifters[drifterIndex].mRunRemaining = 0;
         }
     } else {
-        mDrifters[drifterIndex].mHorizontalStep = 3;
+        mDrifters[drifterIndex].mHorizontalStep = DRIFTER_HORIZONTAL_STEP_BRAKE;
         mDrifters[drifterIndex].mRunRemaining =
             (u8) (((AdvanceRandomState(&gTickSeededRandomState.mStateWord) >> 16 & 0x7fff) * 32 >> 15) + 32);
     }
@@ -362,7 +362,7 @@ void BallScene::AdvanceVerticalToTarget(s32 drifterIndex) {
             mDrifters[drifterIndex].mVerticalRemaining = 0;
         }
     } else {
-        mDrifters[drifterIndex].mVerticalStep = 2;
+        mDrifters[drifterIndex].mVerticalStep = DRIFTER_VERTICAL_STEP_REMAINING_THEN_LOWER;
         mDrifters[drifterIndex].mVerticalRemaining =
             (u8) (((AdvanceRandomState(&gTickSeededRandomState.mStateWord) >> 16 & 0x7fff) * 32 >> 15) + 32);
     }
@@ -630,7 +630,7 @@ s32 BallScene::AdvanceOnExecute() {
             }
             if (mAllPointsBlocked == 1 || mFramesRemaining <= 0) {
                 mIsFailed = 1;
-                mState = 4;
+                mState = BALL_SCENE_STATE_FAIL_END_FRAMES;
                 break;
             }
             mFramesRemaining--;
@@ -645,20 +645,20 @@ s32 BallScene::AdvanceOnExecute() {
             }
             if (mPos.mY - mRadius < (mFinishY << 12) + 0x10000) {
                 SetLatestValueAndBeatBestIfLive(mElapsedFrames);
-                mState = 2;
+                mState = BALL_SCENE_STATE_GOAL_REACHED;
                 StartSound2(NCS_SE_MGH_SB_GOAL);
             }
             break;
         }
-        case 2:
+        case BALL_SCENE_STATE_GOAL_REACHED:
             mEndFrames++;
             if (mEndFrames >= 60) {
                 SetOverrideKind(4);
                 StartStateAndClearRevealIfLive(19);
                 mResultRemaining = 180;
-                mState = 3;
+                mState = BALL_SCENE_STATE_RESULT_REMAINING;
             }
-        case 3: {
+        case BALL_SCENE_STATE_RESULT_REMAINING: {
             mIsEntryEnabled = 0;
             if (mResultRemaining > 0) {
                 mResultRemaining--;
@@ -709,7 +709,7 @@ s32 BallScene::AdvanceOnExecute() {
             }
             break;
         }
-        case 4:
+        case BALL_SCENE_STATE_FAIL_END_FRAMES:
             if (mEndFrames < 60) {
                 if (mVelocity.mX != 0 || mVelocity.mY != 0) {
                     s32 speed = ComputeLength(mVelocity) + 256;
@@ -751,7 +751,7 @@ s32 BallScene::AdvanceOnExecute() {
                 if (mEndFrames >= 90) {
                     SetOverrideKind(15);
                     StartStateAndClearRevealIfLive(3);
-                    mState = 5;
+                    mState = BALL_SCENE_STATE_AFTER_FAIL;
                 }
             }
             if (ComputeLength(mVelocity) >= 16) {
@@ -759,7 +759,7 @@ s32 BallScene::AdvanceOnExecute() {
                 mRotation.mAngleZ = ComputeAngleFromComponents(mVelocity.mX, mVelocity.mY);
             }
             break;
-        case 5:
+        case BALL_SCENE_STATE_AFTER_FAIL:
             mIsEntryEnabled = 0;
             break;
     }
@@ -822,7 +822,7 @@ s32 BallScene::DrawObject() {
                             DrawEntriesOnBoth(data_ov128_02104224[0], mDecorPos[i].mX - mScrollPos.mX >> 12,
                                               (v3 - v5 >> 12) - 272, -1, 1);
                             break;
-                        case 3: {
+                        case BALL_SCENE_DECOR_KIND_BY_SIDE: {
                             s32 decorX = mDecorPos[i].mX;
                             s32 decorEntryIndex;
                             if (decorX < 0x80000) {
@@ -850,7 +850,9 @@ s32 BallScene::DrawObject() {
         DrawNumberWithMatrix(128, 96, countdownNumber, -1, -1, 0x800, 0);
     } else {
         s32 state = mState;
-        if (state == 1 || state == 2 || (state == 3 && mResultRemaining > 0) || (state == 4 && mEndFrames <= 60)) {
+        if (state == 1 || state == BALL_SCENE_STATE_GOAL_REACHED ||
+            (state == BALL_SCENE_STATE_RESULT_REMAINING && mResultRemaining > 0) ||
+            (state == BALL_SCENE_STATE_FAIL_END_FRAMES && mEndFrames <= 60)) {
             s32 framesRemaining = mFramesRemaining;
             s32 seconds = framesRemaining / 60;
             s32 remainderFrames = framesRemaining % 60;
@@ -1124,7 +1126,7 @@ void BallScene::ResetMapPiecesAndDecor() {
                                  (AdvanceRandomState(&gTickSeededRandomState.mStateWord) >> 16 & 0x7fff) >>
                              15) +
                             2;
-                        mTileKinds[randomPieceColumn][i] = 12;
+                        mTileKinds[randomPieceColumn][i] = TILE_KIND_PIECE;
                         pieceCooldown = 16;
                         for (s32 j = 0; j < 128; j++) {
                             if (mPieceActive[j] == 0) {
@@ -1146,7 +1148,7 @@ void BallScene::ResetMapPiecesAndDecor() {
                         } else {
                             edgePieceColumn = rightWall - 2;
                         }
-                        mTileKinds[edgePieceColumn][i] = 12;
+                        mTileKinds[edgePieceColumn][i] = TILE_KIND_PIECE;
                         pieceCooldown = 16;
                         for (s32 j = 0; j < 128; j++) {
                             if (mPieceActive[j] == 0) {
@@ -1537,7 +1539,7 @@ BOOL BallScene::IsPointSolid(PlaneVector *point) {
                 return TRUE;
             }
             return FALSE;
-        case 12:
+        case TILE_KIND_PIECE:
             return FALSE;
         default:
             return FALSE;
@@ -1614,7 +1616,7 @@ BOOL BallScene::IsPointBlocked(PlaneVector *point) {
         case TILE_KIND_BLOCKED_FULL:
             return TRUE;
         case TILE_KIND_BLOCKED_LEFT_HALF:
-        case 27:
+        case TILE_KIND_FINISH_ROW_BLOCKED_LEFT_HALF:
             if ((pixelColumn & 8) == 0) {
                 return TRUE;
             }
@@ -1640,7 +1642,7 @@ BOOL BallScene::IsPointBlocked(PlaneVector *point) {
             }
             return FALSE;
         case TILE_KIND_BLOCKED_RIGHT_HALF:
-        case 28:
+        case TILE_KIND_FINISH_ROW_BLOCKED_RIGHT_HALF:
             if ((pixelColumn & 8) != 0) {
                 return TRUE;
             }
@@ -1665,7 +1667,7 @@ BOOL BallScene::IsPointBlocked(PlaneVector *point) {
                 return TRUE;
             }
             return FALSE;
-        case 12:
+        case TILE_KIND_PIECE:
             return FALSE;
         default:
             return FALSE;

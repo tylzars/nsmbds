@@ -62,6 +62,8 @@ public:
     /* 4b9 */ u8 pad_4b9[3];
 };
 
+#define OBJ_BELLOWS_CONTACT_LEVEL_GROUND_POUND_DIVE 2
+
 class ObjBellows : public ReactiveObject {
 public:
     ObjBellows() {}

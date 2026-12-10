@@ -878,9 +878,9 @@ s32 MultiDraggableCardScene::CountHandCards(s32 playerIndex) {
 BOOL MultiDraggableCardScene::IsRankAdjacent(DraggableCard *card, DraggableCard *centerCard) {
     u8 rank = card->mRank;
     if (rank == 1) {
-        return centerCard->mRank == 2 || centerCard->mRank == 13;
+        return centerCard->mRank == 2 || centerCard->mRank == MAX_CARD_RANK;
     }
-    if (rank == 13) {
+    if (rank == MAX_CARD_RANK) {
         return centerCard->mRank == 1 || centerCard->mRank == 12;
     }
     return centerCard->mRank == rank - 1 || centerCard->mRank == rank + 1;

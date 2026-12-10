@@ -17,6 +17,13 @@ typedef BOOL (Wakaba::*WakabaFn)();
 
 class Collider;
 
+#define WAKABA_CRAWL_STEP_CRAWL_ALONG_SURFACE 0
+#define WAKABA_CRAWL_STEP_APPROACH_BEND_ANGLE 1
+#define WAKABA_CRAWL_STEP_HOLD_BEND_ANGLE 2
+#define WAKABA_CRAWL_STEP_APPROACH_STRAIGHT_ANGLE 3
+#define WAKABA_CRAWL_STEP_TAIL_FOLLOW_TO_CORNER 5
+#define WAKABA_CRAWL_STEP_CORNER_MOVE 6
+
 // Wakaba: wakaba is Japanese for young leaves; yoko in wakaba_yoko.nsbmd means side (third file: I_wakaba.nsbmd).
 class Wakaba : public ModelObject {
 public:

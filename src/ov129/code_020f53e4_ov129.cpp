@@ -1969,7 +1969,7 @@ void MultiCatcherScene::EnterRandomEndMove(s32 runnerIndex) {
     if (mRunners[runnerIndex].mLastMoveKind != MULTI_RUNNER_LAST_MOVE_KIND_NONE) {
         if (isRunning == mRunners[runnerIndex].mLastMoveKind) {
             mRunners[runnerIndex].mSameKindCount++;
-            if (mRunners[runnerIndex].mSameKindCount >= 2) {
+            if (mRunners[runnerIndex].mSameKindCount >= MULTI_RUNNER_SAME_KIND_COUNT_LIMIT) {
                 if (isRunning != 0) {
                     mRunners[runnerIndex].mState = MULTI_RUNNER_STATE_STAND_OR_END_POSE_IMAGES;
                     mRunners[runnerIndex].mCyclesRemaining = (AdvanceRandomAndSetCaller() >> 16 & 0x7fff) * 2 >> 15;

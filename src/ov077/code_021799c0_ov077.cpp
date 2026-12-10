@@ -606,7 +606,7 @@ BOOL Wakaba::AdvanceCrawl() {
         mTailPos.z = mPos.z;
         mMoveSpeed = gSignByDirection[mFacing] * 0xa80;
         mSlowMoveSpeed = gSignByDirection[mFacing] * 0x600;
-        mStep = 0;
+        mStep = WAKABA_CRAWL_STEP_CRAWL_ALONG_SURFACE;
         mAlignedFrames = 0;
         mStateCounter = 0;
         mSegmentDepthFollowsPos = 1;
@@ -671,7 +671,7 @@ BOOL Wakaba::AdvanceCrawl() {
             mBodyCollider.mParams.mHalfHeight = verticalSpan;
         }
         switch (mStep) {
-            case 0: {
+            case WAKABA_CRAWL_STEP_CRAWL_ALONG_SURFACE: {
                 Vector movement;
                 u16 slopeAngle = mCrawlContact.mSlopeAngle;
                 movement.x = MUL_FIXED12_ROUNDED(mMoveSpeed, data_02080304[(slopeAngle >> 4) * 2 + 1]);
@@ -705,7 +705,7 @@ BOOL Wakaba::AdvanceCrawl() {
                     mAlignedFrames = mAlignedFrames + 1;
                     if (mAlignedFrames >= 26) {
                         mTimer = 5;
-                        mStep = 1;
+                        mStep = WAKABA_CRAWL_STEP_APPROACH_BEND_ANGLE;
                         mUnk_17c4 = 0;
                         mTailCatchingUp = 1;
                         mStateCounter = 0;
@@ -719,7 +719,7 @@ BOOL Wakaba::AdvanceCrawl() {
                     }
                 } else {
                     mTimer = 5;
-                    mStep = 5;
+                    mStep = WAKABA_CRAWL_STEP_TAIL_FOLLOW_TO_CORNER;
                     mUnk_17c4 = 0;
                     mTailCatchingUp = 1;
                     mStateCounter = 0;
@@ -727,7 +727,7 @@ BOOL Wakaba::AdvanceCrawl() {
                 }
                 break;
             }
-            case 1:
+            case WAKABA_CRAWL_STEP_APPROACH_BEND_ANGLE:
                 if (mTailCatchingUp != 0) {
                     mStateCounter = mStateCounter + 1;
                     mUnk_1290 += mPathDirection;
@@ -744,12 +744,12 @@ BOOL Wakaba::AdvanceCrawl() {
                 }
                 if (mStateCounter >= 15) {
                     if (ApproachTargetAngle(&mRotation.mAngleZ, mBendAngle, 0x180) != 0) {
-                        mStep = 2;
+                        mStep = WAKABA_CRAWL_STEP_HOLD_BEND_ANGLE;
                         mTimer = 5;
                     }
                 }
                 break;
-            case 2:
+            case WAKABA_CRAWL_STEP_HOLD_BEND_ANGLE:
                 if (mTailCatchingUp != 0) {
                     mStateCounter = mStateCounter + 1;
                     mUnk_1290 += mPathDirection;
@@ -766,19 +766,19 @@ BOOL Wakaba::AdvanceCrawl() {
                 } else {
                     mTimer = mTimer - 1;
                     if (mTimer == 0) {
-                        mStep = 3;
+                        mStep = WAKABA_CRAWL_STEP_APPROACH_STRAIGHT_ANGLE;
                         mTimer = 1;
                     }
                 }
                 break;
-            case 3:
+            case WAKABA_CRAWL_STEP_APPROACH_STRAIGHT_ANGLE:
                 if (ApproachTargetAngle(&mRotation.mAngleZ, mStraightAngle, 0x180) != 0) {
-                    mStep = 0;
+                    mStep = WAKABA_CRAWL_STEP_CRAWL_ALONG_SURFACE;
                     mTimer = 0;
                     mAlignedFrames = 0;
                 }
                 break;
-            case 5:
+            case WAKABA_CRAWL_STEP_TAIL_FOLLOW_TO_CORNER:
                 if (mTailCatchingUp != 0) {
                     mStateCounter = mStateCounter + 1;
                     mUnk_1290 += mPathDirection;
@@ -791,11 +791,11 @@ BOOL Wakaba::AdvanceCrawl() {
                     mTailPos.y = mTailPath[mTailPathIndex].mY;
                     if (mTailPathIndex == ((mPathPosIndex - mTailPathLag) & 0x7f)) {
                         mTailCatchingUp = 0;
-                        mStep = 6;
+                        mStep = WAKABA_CRAWL_STEP_CORNER_MOVE;
                     }
                 }
                 break;
-            case 6: {
+            case WAKABA_CRAWL_STEP_CORNER_MOVE: {
                 Vector cornerMovement;
                 u16 cornerSlopeAngle = mCrawlContact.mSlopeAngle;
                 cornerMovement.x = MUL_FIXED12_ROUNDED(mSlowMoveSpeed, data_02080304[(cornerSlopeAngle >> 4) * 2 + 1]);
@@ -836,7 +836,7 @@ BOOL Wakaba::AdvanceCrawl() {
                 mCollider.SetRotatedOffset(mRotation.mAngleZ, 0, 0x8000);
                 if ((mRotation.mAngleZ & 0xfff) == 0) {
                     mSurfaceAngle = cornerSlopeAngle;
-                    mStep = 0;
+                    mStep = WAKABA_CRAWL_STEP_CRAWL_ALONG_SURFACE;
                     mTimer = 0;
                     mAlignedFrames = 0;
                 }

@@ -38,6 +38,7 @@ struct Unk020f53e4A {
 
 #define MULTI_RUNNER_STEP_RUN_TO_STOP_COLUMN 2
 #define MULTI_RUNNER_IMAGE_INDEX_STAND 16
+#define MULTI_RUNNER_SAME_KIND_COUNT_LIMIT 2
 
 struct MultiRunner {
     /* 00 */ s32 mPosX;

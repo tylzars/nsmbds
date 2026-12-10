@@ -76,7 +76,7 @@ s32 MHole::ComputeContactKind() {
         ReactiveObject *touching = (ReactiveObject *) contactNode->mOwner;
         if (touching->mGroup == 1) {
             if ((((SlotPlayerState *) touching)->mUnk_778 & PLAYER_FLAG_GROUND_POUND_DIVE) != 0) {
-                return 2;
+                return MHOLE_CONTACT_KIND_GROUND_POUND_DIVE;
             }
             result = 1;
         }
@@ -150,7 +150,7 @@ BOOL MHole::AdvanceWaveOnContact(s32 a) {
                     }
                     mWasKindOneContact = 1;
                     break;
-                case 2:
+                case MHOLE_CONTACT_KIND_GROUND_POUND_DIVE:
                     SetCurrentFunc(NegDecayFromWave(), 0);
                     break;
                 default:

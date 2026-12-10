@@ -872,7 +872,7 @@ SlotPlayer *Jugem::FindFollowedPlayer(s32 followMode, s32 *horizontalOffset, s32
             }
             return player;
         }
-        case 2:
+        case JUGEM_FOLLOW_MODE_NEAREST_SLOT:
             break;
     }
     return FindNearestSlotObject(horizontalOffset, verticalOffset);

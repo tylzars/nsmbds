@@ -179,6 +179,9 @@ extern const Unk020fb3dc gWrongFigureFrameOrder;
 #define BRIDGE_LAYOUT_SOLVED_SPEED_UP_EVERY_OTHER_SOLVED 1
 #define BRIDGE_LAYOUT_SOLVED_SPEED_UP_EVERY_SOLVED 2
 
+#define BRIDGE_LAYOUT_UPPER_BRIDGE_KIND_ALL_WITH_RANDOM_SKIPS 2
+#define BRIDGE_LAYOUT_UPPER_BRIDGE_KIND_ALL 3
+
 typedef struct BridgeLayout {
     /* 00 */ s32 mTokenCount;
     /* 04 */ s32 mCorrectLaneCount;

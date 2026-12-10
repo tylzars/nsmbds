@@ -3,6 +3,8 @@
 #include "types.h"
 #include "main/code_020030d8.h"
 
+#define MAX_CARD_RANK 13
+
 class Card {
 public:
     Card() {}

@@ -177,6 +177,8 @@ public:
 class MHole;
 typedef BOOL (MHole::*MHoleFn)(s32);
 
+#define MHOLE_CONTACT_KIND_GROUND_POUND_DIVE 2
+
 class MHole : public ReactiveObject {
 public:
     MHole() {}

@@ -23,6 +23,9 @@ class SPulley;
 typedef BOOL (SPulley::*SPulleyFn)(s32);
 typedef void (SPulley::*SPulleyVoidNoArgFn)();
 
+#define SPULLEY_RIDER_BITS_SECOND_PLATFORM 1
+#define SPULLEY_RIDER_BITS_FIRST_PLATFORM 2
+
 class SPulley : public UnkStruct_021256bc {
 public:
     virtual ~SPulley() {}

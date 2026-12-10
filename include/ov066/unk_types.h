@@ -58,6 +58,8 @@ typedef BOOL (Jugem::*JugemFn)(s32);
 
 class Collider;
 
+#define JUGEM_FOLLOW_MODE_NEAREST_SLOT 2
+
 // Jugem: the stem of the five files /enemy/jugem.nsbca, jugem_body.nsbmd, jugem_cloud.nsbca, jugem_cloud.nsbmd and
 // jugem_wait.nsbtp this object loads.
 class Jugem : public ReactiveObject {

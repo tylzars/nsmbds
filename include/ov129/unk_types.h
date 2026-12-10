@@ -524,6 +524,13 @@ typedef struct ZoneTileBlock {
     /* 0e */ u8 pad_0e[0x2];
 } ZoneTileBlock;
 
+#define MULTI_ZONE_PIECE_STATE_DRAG_UNTIL_RELEASE 2
+#define MULTI_ZONE_PIECE_STATE_TIMER_THEN_START_REMOVAL 3
+#define MULTI_ZONE_PIECE_STATE_MOVE_IN_ZONE 5
+#define MULTI_ZONE_PIECE_STATE_BY_STEP 6
+#define MULTI_ZONE_PIECE_IMAGE_GROUP_EXPIRING 2
+#define MULTI_ZONE_PIECE_IMAGE_GROUP_REMOVAL 3
+
 typedef struct MultiZonePiece {
     /* 00 */ s32 mPosX;
     /* 04 */ s32 mPosY;

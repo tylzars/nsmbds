@@ -412,7 +412,7 @@ s32 Lift::TryInitOnCreate() {
     u32 liftKind = (param & 0x300) >> 8;
     u32 tableIndex = (param & 0x1000000) >> 24;
     switch (liftKind) {
-        case 1:
+        case LIFT_KIND_PAUSE:
             mStopIndex = 0;
             mPauseMax = gLiftPauseFrameCounts[tableIndex];
             u32 directionBit = (param & 0x10000) >> 16;
@@ -447,7 +447,7 @@ s32 Lift::TryInitOnCreate() {
                 }
             }
             break;
-        case 2:
+        case LIFT_KIND_BALANCE:
             if (isFlagControlled != 0) {
                 if ((gCreationFlagMask.mUnk_00 & gFlags) != 0) {
                     ResetToHomeAndStartScaleWave();

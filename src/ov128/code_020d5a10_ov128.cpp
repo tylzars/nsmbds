@@ -158,7 +158,7 @@ s32 FindScene::TryInitOnCreate() {
     mRound.mState = FIND_STATE_START_CURTAINS;
     FreeBlockIfNotNull(bg3CharFile);
     SetScreenGap(48);
-    mRound.mSecondsRemaining = 10;
+    mRound.mSecondsRemaining = FIND_ROUND_SECONDS_REMAINING_START;
     OpenButton(14, 128, 168, 1, -1, 16);
     gValueTableKindX = 128;
     gValueTableKindY = -28;
@@ -191,7 +191,7 @@ void FindScene::ResetForStartCode(s32 startCode) {
         }
     }
     if (startCode == 18) {
-        mRound.mSecondsRemaining = 10;
+        mRound.mSecondsRemaining = FIND_ROUND_SECONDS_REMAINING_START;
         mRoundIndex = 0;
         if ((u32) mRoundIndex > 0x270e) {
             mRoundIndex = 0x270e;
@@ -1307,8 +1307,8 @@ void FindScene::AdvanceCorrectPopup() {
             mCorrectPopup.mCounter = 0;
             mCorrectPopup.mSecondsToGive--;
             mRound.mSecondsRemaining++;
-            if (mRound.mSecondsRemaining >= 50) {
-                mRound.mSecondsRemaining = 50;
+            if (mRound.mSecondsRemaining >= FIND_ROUND_SECONDS_REMAINING_MAX) {
+                mRound.mSecondsRemaining = FIND_ROUND_SECONDS_REMAINING_MAX;
                 mRound.mSecondFrames = 0;
             }
         }

@@ -86,6 +86,7 @@ struct Dasher {
 };
 
 #define ROAMER_FADE_LEVEL_MAX 16
+#define ROAMER_SPEED_KIND_SUBTRACT_SPEED 8
 
 struct Roamer {
     /* 00 */ s32 mPosX;
@@ -133,6 +134,7 @@ struct Marker {
 
 #define ORDER_NUMBER_STEP_TIMER_THEN_START_RISE 0
 #define ORDER_NUMBER_STEP_RISE_UNTIL_TIMER_ENDS 1
+#define ORDER_NUMBER_STEP_RISE_TIMER_ENDED 2
 
 struct OrderNumber {
     /* 00 */ s32 mPosX;

@@ -132,6 +132,9 @@ struct FindCorrectPopup {
     /* 13 */ u8 mIsVisible;
 };
 
+#define FIND_ROUND_SECONDS_REMAINING_START 10
+#define FIND_ROUND_SECONDS_REMAINING_MAX 50
+
 struct FindRound {
     /* 000 */ u8 pad_000[0xc];
     /* 00c */ s32 mPosX[120];

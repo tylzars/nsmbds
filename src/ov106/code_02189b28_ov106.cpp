@@ -278,10 +278,10 @@ BOOL SPulley::AdvanceMoveByRiders(s32 funcArgument) {
             s32 v3 = 0;
             s32 newOffsetYPerCall;
             switch (platformRiderBits) {
-                case 1:
+                case SPULLEY_RIDER_BITS_SECOND_PLATFORM:
                     newOffsetYPerCall = prevOffsetYPerCall - 85;
                     break;
-                case 2:
+                case SPULLEY_RIDER_BITS_FIRST_PLATFORM:
                     newOffsetYPerCall = prevOffsetYPerCall + 85;
                     break;
                 default:
@@ -310,12 +310,12 @@ BOOL SPulley::AdvanceMoveByRiders(s32 funcArgument) {
             mOffsetY = mOffsetY + newOffsetYPerCall;
             if (mOffsetY > mOffsetYLimit) {
                 mOffsetY = mOffsetYLimit;
-                v3 = platformRiderBits & 2;
+                v3 = platformRiderBits & SPULLEY_RIDER_BITS_FIRST_PLATFORM;
                 newOffsetYPerCall = 0;
             } else if (mOffsetY < 0) {
                 newOffsetYPerCall = 0;
                 mOffsetY = newOffsetYPerCall;
-                v3 = platformRiderBits & 1;
+                v3 = platformRiderBits & SPULLEY_RIDER_BITS_SECOND_PLATFORM;
             }
             if (newOffsetYPerCall != 0) {
                 Vector soundPos(mPos);

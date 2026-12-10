@@ -51,10 +51,10 @@ s32 ObjBellows::UpdateContactLevel() {
         if (owner != NULL && owner->mGroup == 1) {
             if (owner != NULL) {
                 if ((((SlotPlayerState *) owner)->mUnk_778 & PLAYER_FLAG_GROUND_POUND_DIVE) != 0) {
-                    mContactLevel = 2;
-                    return 2;
+                    mContactLevel = OBJ_BELLOWS_CONTACT_LEVEL_GROUND_POUND_DIVE;
+                    return OBJ_BELLOWS_CONTACT_LEVEL_GROUND_POUND_DIVE;
                 }
-                if (contactLevel != 2) {
+                if (contactLevel != OBJ_BELLOWS_CONTACT_LEVEL_GROUND_POUND_DIVE) {
                     contactLevel = 1;
                 }
             }
@@ -111,7 +111,7 @@ BOOL ObjBellows::AdvanceUntilContactThenLower(s32 a) {
                 mLowerShift = 2;
                 SetCurrentFunc(&ObjBellows::AdvanceLowerTopUntilNoContact, 0);
                 break;
-            case 2:
+            case OBJ_BELLOWS_CONTACT_LEVEL_GROUND_POUND_DIVE:
                 mUnk_500 = mUnk_500 | 2;
                 mLowerShift = 0;
                 SetCurrentFunc(&ObjBellows::AdvanceLowerTopUntilNoContact, 0);

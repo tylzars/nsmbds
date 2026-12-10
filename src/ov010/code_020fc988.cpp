@@ -2766,7 +2766,7 @@ BOOL SlotPlayer::AdvanceActionFuncOrDefault(s32 funcArgument) {
     if (mActionFunc == 0) {
         SetActionFunc(func_ov010_0211e670_inline10(), 0);
     }
-    return (this->*(Unk0211ed40Fn &) mActionFunc)(funcArgument);
+    return (this->*mActionFunc)(funcArgument);
 }
 
 BOOL SlotPlayer::TryStartBlockedThenRoundBanner() {

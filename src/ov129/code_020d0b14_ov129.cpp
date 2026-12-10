@@ -332,7 +332,7 @@ void MultiPieceZoneScene::StartLaunchesByZoneCount() {
         playerSideOnePieceSideZeroBottom = playerSideZeroPieceSideOneTop = playerSideZeroPieceSideOneBottom =
             playerSideOnePieceSideOneTop = playerSideOnePieceSideOneBottom = 0;
     for (s32 i = 0; i < 84; i++) {
-        if (mPieces[i].mPresent != 0 && mPieces[i].mState == 5) {
+        if (mPieces[i].mPresent != 0 && mPieces[i].mState == MULTI_ZONE_PIECE_STATE_MOVE_IN_ZONE) {
             if (mPieces[i].mPlayerSide == 0) {
                 if (mPieces[i].mSide != 0) {
                     if (mPieces[i].mPosY < 0x60000) {
@@ -445,14 +445,14 @@ void MultiPieceZoneScene::AdvanceLifeTimerAndMove(s32 pieceIndex) {
             mPieces[pieceIndex].mLifeTimer = 0;
         }
         if (mPieces[pieceIndex].mLifeTimer <= 128) {
-            if (mPieces[pieceIndex].mImageGroup != 2) {
-                mPieces[pieceIndex].mImageGroup = 2;
+            if (mPieces[pieceIndex].mImageGroup != MULTI_ZONE_PIECE_IMAGE_GROUP_EXPIRING) {
+                mPieces[pieceIndex].mImageGroup = MULTI_ZONE_PIECE_IMAGE_GROUP_EXPIRING;
             }
         }
     } else {
         mPieces[pieceIndex].mLifeTimer = 0;
         mPieces[pieceIndex].mState = 4;
-        mPieces[pieceIndex].mImageGroup = 3;
+        mPieces[pieceIndex].mImageGroup = MULTI_ZONE_PIECE_IMAGE_GROUP_REMOVAL;
         mPieces[pieceIndex].mImageIndex = 0;
         mPieces[pieceIndex].mImageShownFrames = 0;
         if (mIsEnding == 0) {
@@ -501,7 +501,7 @@ void MultiPieceZoneScene::AdvanceTimerThenStartRemoval(s32 pieceIndex) {
         return;
     }
     mPieces[pieceIndex].mState = 4;
-    mPieces[pieceIndex].mImageGroup = 3;
+    mPieces[pieceIndex].mImageGroup = MULTI_ZONE_PIECE_IMAGE_GROUP_REMOVAL;
     mPieces[pieceIndex].mImageIndex = 0;
     mPieces[pieceIndex].mImageShownFrames = 0;
 }
@@ -637,7 +637,7 @@ void MultiPieceZoneScene::AdvancePieceImage(s32 pieceIndex) {
     u16 *shownFramesPtr = &mPieces[pieceIndex].mImageShownFrames;
     s32 imageIndex = mPieces[pieceIndex].mImageIndex;
     u8 *imageIndexPtr = &mPieces[pieceIndex].mImageIndex;
-    if (imageGroup != 3 && imageGroup != 0 && mIsEnding == 0) {
+    if (imageGroup != MULTI_ZONE_PIECE_IMAGE_GROUP_REMOVAL && imageGroup != 0 && mIsEnding == 0) {
         mPieces[pieceIndex].mPlayingSoundId =
             StartOrRenewEntryIdAndSetupTracks(mPieces[pieceIndex].mPlayingSoundId, 1, 0x15e, 4, 0, 0,
                                               ComputeSoundPanFromFixedX(mPieces[pieceIndex].mPosX), 0);
@@ -645,8 +645,9 @@ void MultiPieceZoneScene::AdvancePieceImage(s32 pieceIndex) {
     if (*shownFramesPtr >= gPieceImageFrameCountsByGroup[imageGroup][imageIndex]) {
         *shownFramesPtr = 0;
         imageIndex++;
-        if (imageGroup != 3 && mPieces[pieceIndex].mState != 2 &&
-            (imageGroup != 0 || mPieces[pieceIndex].mState != 5) && mIsEnding == 0 &&
+        if (imageGroup != MULTI_ZONE_PIECE_IMAGE_GROUP_REMOVAL &&
+            mPieces[pieceIndex].mState != MULTI_ZONE_PIECE_STATE_DRAG_UNTIL_RELEASE &&
+            (imageGroup != 0 || mPieces[pieceIndex].mState != MULTI_ZONE_PIECE_STATE_MOVE_IN_ZONE) && mIsEnding == 0 &&
             mPieces[pieceIndex].mPresent == 1) {
             if (mPieces[pieceIndex].mSide != 0) {
                 StartSoundWithPanFromFixedX(NCS_SE_MGS_BSTEP_B, mPieces[pieceIndex].mPosX);
@@ -654,12 +655,12 @@ void MultiPieceZoneScene::AdvancePieceImage(s32 pieceIndex) {
                 StartSoundWithPanFromFixedX(NCS_SE_MGS_BSTPE_R, mPieces[pieceIndex].mPosX);
             }
         }
-        if (imageGroup == 3 && imageIndex == 1) {
+        if (imageGroup == MULTI_ZONE_PIECE_IMAGE_GROUP_REMOVAL && imageIndex == 1) {
             StartSoundWithPanFromFixedX(NCS_SE_MGS_BOMBOM, mPieces[pieceIndex].mPosX);
         }
     }
     if (imageIndex >= gPieceImageCountByGroup[imageGroup]) {
-        if (imageGroup == 3) {
+        if (imageGroup == MULTI_ZONE_PIECE_IMAGE_GROUP_REMOVAL) {
             mPieces[pieceIndex].mPresent = 0;
             mPieces[pieceIndex].mIsVisible = 0;
         }
@@ -755,7 +756,7 @@ void MultiPieceZoneScene::ReflectAtWallsAndCorners(s32 pieceIndex) {
     if (cornerNumber == 0) {
         return;
     }
-    if (mPieces[pieceIndex].mState != 2) {
+    if (mPieces[pieceIndex].mState != MULTI_ZONE_PIECE_STATE_DRAG_UNTIL_RELEASE) {
         return;
     }
     cornerNumber--;
@@ -785,7 +786,7 @@ void MultiPieceZoneScene::StartDragIfPressed(s32 pieceIndex) {
                 mIsTouchDragging[i] = 1;
                 mPieces[pieceIndex].mTouchIndex = i;
                 mPieces[pieceIndex].mImageGroup = 1;
-                mPieces[pieceIndex].mState = 2;
+                mPieces[pieceIndex].mState = MULTI_ZONE_PIECE_STATE_DRAG_UNTIL_RELEASE;
                 mPieces[pieceIndex].mGrabOffsetX = columnOffset << 12;
                 mPieces[pieceIndex].mGrabOffsetY = lineOffset << 12;
                 StartSoundWithPanFromFixedX(NCS_SE_MGS_TUKAMU, mPieces[pieceIndex].mPosX);
@@ -805,7 +806,7 @@ void MultiPieceZoneScene::EnterOwnZoneIfInside(s32 pieceIndex) {
         if (line >= 72 && line <= 136) {
             return;
         }
-        mPieces[pieceIndex].mState = 5;
+        mPieces[pieceIndex].mState = MULTI_ZONE_PIECE_STATE_MOVE_IN_ZONE;
         mPieces[pieceIndex].mImageGroup = 0;
         mPieces[pieceIndex].mImageIndex = 0;
         mPieces[pieceIndex].mImageShownFrames = 0;
@@ -818,7 +819,7 @@ void MultiPieceZoneScene::EnterOwnZoneIfInside(s32 pieceIndex) {
         if (line >= 72 && line <= 136) {
             return;
         }
-        mPieces[pieceIndex].mState = 5;
+        mPieces[pieceIndex].mState = MULTI_ZONE_PIECE_STATE_MOVE_IN_ZONE;
         mPieces[pieceIndex].mImageGroup = 0;
         mPieces[pieceIndex].mImageIndex = 0;
         mPieces[pieceIndex].mImageShownFrames = 0;
@@ -843,7 +844,7 @@ void MultiPieceZoneScene::StartEndingIfInOtherZone(s32 pieceIndex) {
         mIsEnding = 1;
         mPieces[pieceIndex].mLifeTimer = 0;
         mPieces[pieceIndex].mState = 4;
-        mPieces[pieceIndex].mImageGroup = 3;
+        mPieces[pieceIndex].mImageGroup = MULTI_ZONE_PIECE_IMAGE_GROUP_REMOVAL;
         mPieces[pieceIndex].mImageIndex = 0;
         mPieces[pieceIndex].mImageShownFrames = 0;
         StartRemovalOfPiecesOnSide(pieceIndex);
@@ -860,7 +861,7 @@ void MultiPieceZoneScene::StartEndingIfInOtherZone(s32 pieceIndex) {
         mIsEnding = 1;
         mPieces[pieceIndex].mLifeTimer = 0;
         mPieces[pieceIndex].mState = 4;
-        mPieces[pieceIndex].mImageGroup = 3;
+        mPieces[pieceIndex].mImageGroup = MULTI_ZONE_PIECE_IMAGE_GROUP_REMOVAL;
         mPieces[pieceIndex].mImageIndex = 0;
         mPieces[pieceIndex].mImageShownFrames = 0;
         StartRemovalOfPiecesOnSide(pieceIndex);
@@ -870,7 +871,7 @@ void MultiPieceZoneScene::StartEndingIfInOtherZone(s32 pieceIndex) {
 void MultiPieceZoneScene::StartRemovalOfPiecesOnSide(s32 pieceIndex) {
     for (s32 i = 0; i < 84; i++) {
         if (mPieces[i].mPresent != 0 && i != pieceIndex && mPieces[i].mPlayerSide == mPieces[pieceIndex].mPlayerSide) {
-            mPieces[i].mState = 3;
+            mPieces[i].mState = MULTI_ZONE_PIECE_STATE_TIMER_THEN_START_REMOVAL;
             mPieces[i].mTimer = 32;
         }
     }
@@ -1080,15 +1081,15 @@ void MultiPieceZoneScene::StartLaunchOfZoneHalf(s32 slotIndex) {
     for (s32 i = 0; i < 84; i++) {
         s32 playerSide = (slotIndex & 4) != 0 ? 1 : 0;
         s32 pieceSide = (slotIndex & 2) != 0 ? 1 : 0;
-        if (mPieces[i].mPresent != 0 && mPieces[i].mState == 5 && playerSide == mPieces[i].mPlayerSide &&
-            pieceSide == mPieces[i].mSide) {
+        if (mPieces[i].mPresent != 0 && mPieces[i].mState == MULTI_ZONE_PIECE_STATE_MOVE_IN_ZONE &&
+            playerSide == mPieces[i].mPlayerSide && pieceSide == mPieces[i].mSide) {
             s32 sideAndHalf = slotIndex & 3;
             if ((sideAndHalf & 1) && mPieces[i].mPosY >= 0x60000) {
-                mPieces[i].mState = 6;
+                mPieces[i].mState = MULTI_ZONE_PIECE_STATE_BY_STEP;
                 mPieces[i].mStep = 0;
             }
             if (!(sideAndHalf & 1) && mPieces[i].mPosY <= 0x60000) {
-                mPieces[i].mState = 6;
+                mPieces[i].mState = MULTI_ZONE_PIECE_STATE_BY_STEP;
                 mPieces[i].mStep = 0;
             }
         }
