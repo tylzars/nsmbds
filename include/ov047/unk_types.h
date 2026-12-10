@@ -18,6 +18,11 @@ struct DossyCreationWord {
     u32 mPathId : 4;
 };
 
+union DossyCreationView {
+    u32 mWord;
+    DossyCreationWord mFields;
+};
+
 // SpeedScaledPathFollower: the PathFollower whose speed update scales the target speed by the factor it is given.
 class SpeedScaledPathFollower : public PathFollower {
 public:

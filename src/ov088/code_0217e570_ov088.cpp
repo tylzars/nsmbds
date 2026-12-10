@@ -39,17 +39,18 @@ s32 Swing::TryInitOnCreate() {
     if (TryCreateFittedHeap(0x40, gProcessHeap) == 0) {
         return FALSE;
     }
-    CreationParamFields parameterFields = *(CreationParamFields *) &mCreationParam;
-    s32 scaleValue = parameterFields.mUnk_1c << 11;
+    CreationParamView parameterFields;
+    parameterFields.mWord = mCreationParam;
+    s32 scaleValue = parameterFields.mFields.mUnk_1c << 11;
     if (scaleValue == 0) {
         scaleValue = 0x800;
     }
     mScale.x = scaleValue;
     mScale.y = scaleValue;
     mScale.z = scaleValue;
-    mAngleAmplitude = parameterFields.mUnk_18 << 10;
-    mWaveAnglePerCall = parameterFields.mUnk_14 << 6;
-    mWaveAngle = (u16) (parameterFields.mUnk_10 << 12) + mWaveAnglePerCall * gCourseFrames;
+    mAngleAmplitude = parameterFields.mFields.mUnk_18 << 10;
+    mWaveAnglePerCall = parameterFields.mFields.mUnk_14 << 6;
+    mWaveAngle = (u16) (parameterFields.mFields.mUnk_10 << 12) + mWaveAnglePerCall * gCourseFrames;
     mRotation.mAngleZ = MUL_FIXED12_ROUNDED(mAngleAmplitude, data_02080304[(mWaveAngle >> 4) * 2]);
     mLine.SetupFromArgs(this, 0, 0, -0x70000, 0x40000, -0x40000, mRotation.mAngleZ, 0, &mScale);
     mLine.AddToList();

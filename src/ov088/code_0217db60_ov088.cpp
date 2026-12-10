@@ -40,24 +40,25 @@ s32 MirroredLinePair::TryInitOnCreate() {
     if (TryCreateFittedHeap(0x40, gProcessHeap) == 0) {
         return FALSE;
     }
-    CreationParamFields creationValue = *(CreationParamFields *) &mCreationParam;
+    CreationParamView creationValue;
+    creationValue.mWord = mCreationParam;
     mScale.x = 0x1000;
     mScale.y = 0x1000;
     mScale.z = 0x1000;
-    mAngleLimit = creationValue.mUnk_10 << 11;
+    mAngleLimit = creationValue.mFields.mUnk_10 << 11;
     if (mAngleLimit == 0) {
         mAngleLimit = 0x3000;
     }
     mRotation.mAngleZ = mAngleLimit;
-    mAnglePerCall = creationValue.mUnk_0c << 6;
+    mAnglePerCall = creationValue.mFields.mUnk_0c << 6;
     if (mAnglePerCall != 0) {
         mAnglePerCall = 0x40;
     }
-    mIsFlagInverted = creationValue.mUnk_00;
+    mIsFlagInverted = creationValue.mFields.mUnk_00;
     SetState(MIRRORED_LINE_PAIR_STATE_HOLD_AFTER_SUBTRACT_SPEED);
     mThreePartQuads[0].SetupWithFlipBits(0);
     mThreePartQuads[1].SetupWithFlipBits(1);
-    Vector lineScale(creationValue.mUnk_1c << 12, 0x1000, 0x1000);
+    Vector lineScale(creationValue.mFields.mUnk_1c << 12, 0x1000, 0x1000);
     if (lineScale.x == 0) {
         lineScale.x = 0x1000;
     }
@@ -120,8 +121,9 @@ BOOL MirroredLinePair::AdvanceNormalState() {
 }
 
 void MirroredLinePair::EnterHoldAfterAddSpeedState() {
-    CreationParamFields creationValue = *(CreationParamFields *) &mCreationParam;
-    mTimer = creationValue.mUnk_18 * 30;
+    CreationParamView creationValue;
+    creationValue.mWord = mCreationParam;
+    mTimer = creationValue.mFields.mUnk_18 * 30;
 }
 
 void MirroredLinePair::AdvanceHoldAfterAddSpeed() {
@@ -163,8 +165,9 @@ void MirroredLinePair::AdvanceSubtractSpeedFromAngle() {
 }
 
 void MirroredLinePair::EnterHoldAfterSubtractSpeedState() {
-    CreationParamFields creationValue = *(CreationParamFields *) &mCreationParam;
-    mTimer = creationValue.mUnk_14 * 30;
+    CreationParamView creationValue;
+    creationValue.mWord = mCreationParam;
+    mTimer = creationValue.mFields.mUnk_14 * 30;
 }
 
 void MirroredLinePair::AdvanceHoldAfterSubtractSpeed() {

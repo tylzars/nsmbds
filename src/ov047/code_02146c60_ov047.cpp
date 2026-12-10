@@ -44,18 +44,19 @@ Process *CreateDossy(void) {
 }
 
 s32 Dossy::TryInitOnCreate() {
-    DossyCreationWord spawnParams = *(DossyCreationWord *) &mCreationParam;
+    DossyCreationView spawnParams;
+    spawnParams.mWord = mCreationParam;
     s32 i;
     for (i = 0; i < 4; i++) {
         mAllLines[i] = NULL;
     }
-    if (spawnParams.mStartIndex != 0xff) {
+    if (spawnParams.mFields.mStartIndex != 0xff) {
         if (data_02085a1c != 0) {
-            if (spawnParams.mStartIndex == 0) {
+            if (spawnParams.mFields.mStartIndex == 0) {
                 return FALSE;
             }
         } else {
-            if (spawnParams.mStartIndex != 0) {
+            if (spawnParams.mFields.mStartIndex != 0) {
                 return FALSE;
             }
         }
@@ -64,8 +65,8 @@ s32 Dossy::TryInitOnCreate() {
         return FALSE;
     }
     mDossyNsbmdAndNsbca.StartAnimationBlend(0, 10, 0, 0x800, 0);
-    mFacing = spawnParams.mFacingBits;
-    mSizeIndex = spawnParams.mSizeIndexBits & 3;
+    mFacing = spawnParams.mFields.mFacingBits;
+    mSizeIndex = spawnParams.mFields.mSizeIndexBits & 3;
     s32 scale = gDossyScaleBySize[mSizeIndex];
     mScale.x = scale;
     mScale.y = scale;
@@ -89,7 +90,8 @@ s32 Dossy::TryInitOnCreate() {
     mSpeedScale = 0x1000;
     mSpeedScaleTimer = 0;
     mEmitterHandle = 0;
-    mPathFollower.TryStartOnPath(spawnParams.mPathId, &mPathPos, &mVelocity, &mMoveSpeed, spawnParams.mStartIndex, 0);
+    mPathFollower.TryStartOnPath(spawnParams.mFields.mPathId, &mPathPos, &mVelocity, &mMoveSpeed,
+                                 spawnParams.mFields.mStartIndex, 0);
     mPos.x = mPathPos.x;
     mPos.y = mPathPos.y;
     mPos.z = mPathPos.z;

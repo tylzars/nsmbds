@@ -28,6 +28,11 @@ struct CreationParamFields {
     u32 mUnk_1c : 4;
 };
 
+union CreationParamView {
+    u32 mWord;
+    CreationParamFields mFields;
+};
+
 extern MirroredLinePairFn gMirroredLinePairStateEnterFuncs[6];
 extern MirroredLinePairFn gMirroredLinePairStateAdvanceFuncs[6];
 extern AngleLineRecord gMirroredLinePairLineRecords[2];

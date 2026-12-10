@@ -39,8 +39,9 @@ s32 PuyoLift::TryInitOnCreate() {
     if (mTextureHolder.TryReadPaletteBase(&mTexPlttBase, 0) == 0) {
         return 0;
     }
-    PuyoLiftCreationWord creationValue = *(PuyoLiftCreationWord *) &mCreationParam;
-    SetState(creationValue.mUnk_00 >> 28);
+    PuyoLiftCreationView creationValue;
+    creationValue.mWord = mCreationParam;
+    SetState(creationValue.mFields.mStateBits);
     mScale.x = 0x1000;
     mScale.y = 0x1000;
     mScale.z = 0x1000;

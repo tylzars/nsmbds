@@ -9,7 +9,13 @@ class PuyoLift;
 class FlagRamp;
 
 struct PuyoLiftCreationWord {
-    u32 mUnk_00;
+    u32 pad_00 : 28;
+    u32 mStateBits : 4;
+};
+
+union PuyoLiftCreationView {
+    u32 mWord;
+    PuyoLiftCreationWord mFields;
 };
 
 struct Unk021864e4A {
