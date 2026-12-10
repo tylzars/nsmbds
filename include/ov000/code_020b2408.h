@@ -70,12 +70,12 @@ struct PaletteCycle {
 
 typedef void (TileMapView::*Unk020b54f4Fn)(TileRectWriter *);
 
-extern u16 data_ov000_020c77b8[];
-extern u16 data_ov000_020c7638[];
-extern u16 data_ov000_020c7324[];
+extern u16 gFlaggedTileValueIndices[];
+extern u16 gSixAndFourRandomTileValues[];
+extern u16 gThreeRandomTileValues[];
 extern u16 data_ov000_020c7658[];
-extern u16 data_ov000_020c7648[];
-extern u8 data_ov000_020c726c[];
+extern u16 gSixAndHighRandomTileValues[];
+extern u8 gAttributePageIndicesByTileValue[];
 
 #define TILE_RECT_WRITER_NO_PAGE 0xffff
 #define TILE_RECT_WRITER_COLUMN_LIMIT 0x200
@@ -149,7 +149,7 @@ struct AttributeRect {
     /* 0x12 */ s16 mContainingRight;
     /* 0x14 */ u16 mFlags;
 };
-struct Unk020b3f8cB;
+struct TileEntryBlock;
 
 #define BG_LAYER_MODE_NONE 0xffff
 #define BG_LAYER_MODE_PARALLAX_INDEX_MASK 0xf
@@ -333,7 +333,7 @@ public:
     u8 GetTilePageIndex(u16 b, u16 c);
     void AdvanceHorizontalToTarget(Vector *b, s32 c);
     void AdvanceBg2ImagePhases();
-    void WriteBlockAt(TileRectWriter *a, s32 b, s32 c, Unk020b3f8cB *d);
+    void WriteBlockAt(TileRectWriter *a, s32 b, s32 c, TileEntryBlock *d);
     void RefreshBg1FromTopAndBg1Control(s32 b);
     void RefreshBg1FromBottomAndBg1Control(s32 b);
     void RefreshBg1FromTop(s32 b);
@@ -392,7 +392,7 @@ public:
     /* 4ee */ u16 mSecondPaletteIndex;
     /* 4f0 */ u16 mSecondPaletteFrames;
     /* 4f2 */ PaletteCycle mPaletteCycles[4];
-    /* 502 */ Unk020bbbdcN mImageSteps[4];
+    /* 502 */ ImageStep mImageSteps[4];
     /* 512 */ u8 pad_512[2];
     /* 514 */ s32 mFirstPhase;
     /* 518 */ u16 mFirstImageIndex;

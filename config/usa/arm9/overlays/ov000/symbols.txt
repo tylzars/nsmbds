@@ -486,7 +486,7 @@ _ZN11TileMapView14CopyTileRegionEtttt kind:function(arm,size=0x144) addr:0x020b3
 _ZN11TileMapView16LoadTileMapFilesEj kind:function(arm,size=0x3dc) addr:0x020b3924
 _ZN11TileMapView23WriteRectFromRowEntriesEP14TileRectWriter kind:function(arm,size=0x28c) addr:0x020b3d00
 _ZN11TileMapView19WriteRectFromBlocksEP14TileRectWriter kind:function(arm,size=0x364) addr:0x020b3f8c
-_ZN11TileMapView12WriteBlockAtEP14TileRectWriteriiP12Unk020b3f8cB kind:function(arm,size=0xaa4) addr:0x020b42f0
+_ZN11TileMapView12WriteBlockAtEP14TileRectWriteriiP14TileEntryBlock kind:function(arm,size=0xaa4) addr:0x020b42f0
 _ZN11TileMapView13WriteEntryRowEP14TileRectWriterPii kind:function(arm,size=0x760) addr:0x020b4d94
 _ZN11TileMapView16StoreDecodedTileEP14TileRectWriter kind:function(arm,size=0x140) addr:0x020b54f4
 _ZN11TileMapView13ReadTileEntryEP14TileRectWriteri kind:function(arm,size=0x38) addr:0x020b5634
@@ -879,7 +879,7 @@ data_ov000_020c7168 kind:data(word[25]) addr:0x020c7168
 @3431 kind:data(word[2]) addr:0x020c7224 local
 @3407 kind:data(any) addr:0x020c722c local
 data_ov000_020c7234 kind:data(any) addr:0x020c7234
-data_ov000_020c7238 kind:data(any) addr:0x020c7238
+gFlagFadeMasks kind:data(any) addr:0x020c7238
 data_ov000_020c723c kind:data(any) addr:0x020c723c
 data_ov000_020c7240 kind:data(any) addr:0x020c7240
 data_ov000_020c7244 kind:data(any) addr:0x020c7244
@@ -888,9 +888,9 @@ data_ov000_020c724c kind:data(any) addr:0x020c724c
 data_ov000_020c7250 kind:data(any) addr:0x020c7250
 data_ov000_020c7254 kind:data(any) addr:0x020c7254
 data_ov000_020c7258 kind:data(any) addr:0x020c7258
-data_ov000_020c725c kind:data(any) addr:0x020c725c
-data_ov000_020c7264 kind:data(any) addr:0x020c7264
-data_ov000_020c726c kind:data(any) addr:0x020c726c
+gBg3SequenceLengths kind:data(any) addr:0x020c725c
+gFlagFadeCharOffsets kind:data(any) addr:0x020c7264
+gAttributePageIndicesByTileValue kind:data(any) addr:0x020c726c
 @8372 kind:data(any) addr:0x020c7274 local
 @8327 kind:data(any) addr:0x020c727c local
 @8670 kind:data(any) addr:0x020c7284 local
@@ -913,17 +913,17 @@ data_ov000_020c726c kind:data(any) addr:0x020c726c
 @8532 kind:data(any) addr:0x020c730c local
 @8512 kind:data(any) addr:0x020c7314 local
 @8502 kind:data(any) addr:0x020c731c local
-data_ov000_020c7324 kind:data(any) addr:0x020c7324
+gThreeRandomTileValues kind:data(any) addr:0x020c7324
 @8367 kind:data(any) addr:0x020c732c local
 @8542 kind:data(any) addr:0x020c7334 local
-data_ov000_020c733c kind:data(any) addr:0x020c733c
+gFlagFadeStepFrames kind:data(any) addr:0x020c733c
 @8472 kind:data(any) addr:0x020c7344 local
 @8462 kind:data(any) addr:0x020c734c local
 @8680 kind:data(any) addr:0x020c7354 local
 @8442 kind:data(any) addr:0x020c735c local
 @8427 kind:data(any) addr:0x020c7364 local
 @8422 kind:data(any) addr:0x020c736c local
-data_ov000_020c7374 kind:data(any) addr:0x020c7374
+gBg3FourTileImageOffsets kind:data(any) addr:0x020c7374
 @8267 kind:data(any) addr:0x020c737c local
 @8392 kind:data(any) addr:0x020c7384 local
 @8382 kind:data(any) addr:0x020c738c local
@@ -985,7 +985,7 @@ data_ov000_020c74d4 kind:data(any) addr:0x020c74d4
 data_ov000_020c754c kind:data(byte[9]) addr:0x020c754c
 data_ov000_020c7558 kind:data(byte[9]) addr:0x020c7558
 data_ov000_020c7564 kind:data(any) addr:0x020c7564
-data_ov000_020c7570 kind:data(any) addr:0x020c7570
+gPaletteCycleStepOffsets kind:data(any) addr:0x020c7570
 data_ov000_020c757c kind:data(any) addr:0x020c757c
 data_ov000_020c7588 kind:data(any) addr:0x020c7588
 data_ov000_020c7594 kind:data(any) addr:0x020c7594
@@ -994,13 +994,13 @@ data_ov000_020c75ac kind:data(any) addr:0x020c75ac
 data_ov000_020c75b8 kind:data(byte[13]) addr:0x020c75b8
 data_ov000_020c75c8 kind:data(any) addr:0x020c75c8
 data_ov000_020c75d8 kind:data(any) addr:0x020c75d8
-data_ov000_020c75e8 kind:data(any) addr:0x020c75e8
+gBg1SixTileImageOffsets kind:data(any) addr:0x020c75e8
 data_ov000_020c75f8 kind:data(any) addr:0x020c75f8
-data_ov000_020c7608 kind:data(any) addr:0x020c7608
-data_ov000_020c7618 kind:data(any) addr:0x020c7618
-data_ov000_020c7628 kind:data(any) addr:0x020c7628
-data_ov000_020c7638 kind:data(any) addr:0x020c7638
-data_ov000_020c7648 kind:data(any) addr:0x020c7648
+gBg3SequenceFrameTables kind:data(any) addr:0x020c7608
+gBg3SequenceImageTables kind:data(any) addr:0x020c7618
+gBg3CycleImageOffsets kind:data(any) addr:0x020c7628
+gSixAndFourRandomTileValues kind:data(any) addr:0x020c7638
+gSixAndHighRandomTileValues kind:data(any) addr:0x020c7648
 data_ov000_020c7658 kind:data(any) addr:0x020c7658
 data_ov000_020c7668 kind:data(any) addr:0x020c7668
 data_ov000_020c767c kind:data(any) addr:0x020c767c
@@ -1016,7 +1016,7 @@ data_ov000_020c7754 kind:data(any) addr:0x020c7754
 data_ov000_020c776c kind:data(any) addr:0x020c776c
 data_ov000_020c7784 kind:data(any) addr:0x020c7784
 data_ov000_020c779c kind:data(any) addr:0x020c779c
-data_ov000_020c77b8 kind:data(any) addr:0x020c77b8
+gFlaggedTileValueIndices kind:data(any) addr:0x020c77b8
 data_ov000_020c77d8 kind:data(any) addr:0x020c77d8
 data_ov000_020c77f8 kind:data(any) addr:0x020c77f8
 data_ov000_020c7818 kind:data(any) addr:0x020c7818
@@ -1039,15 +1039,15 @@ data_ov000_020c7acc kind:data(any) addr:0x020c7acc
 data_ov000_020c7b08 kind:data(any) addr:0x020c7b08
 data_ov000_020c7b48 kind:data(word[16]) addr:0x020c7b48
 _ZTV11TileMapView kind:data(any) addr:0x020c7b88
-data_ov000_020c7bd8 kind:data(any) addr:0x020c7bd8
-data_ov000_020c7c2c kind:data(any) addr:0x020c7c2c
+gBg1LineScrollRowLists kind:data(any) addr:0x020c7bd8
+gBg3LineScrollRowLists kind:data(any) addr:0x020c7c2c
 data_ov000_020c7c80 kind:data(any) addr:0x020c7c80
 data_ov000_020c7cec kind:data(any) addr:0x020c7cec
-data_ov000_020c7d7c kind:data(any) addr:0x020c7d7c
-data_ov000_020c7e14 kind:data(any) addr:0x020c7e14
+gBg1LineScrollRowListIndices kind:data(any) addr:0x020c7d7c
+gBg3LineScrollRowListIndices kind:data(any) addr:0x020c7e14
 data_ov000_020c7eac kind:data(any) addr:0x020c7eac
-data_ov000_020c7fc4 kind:data(any) addr:0x020c7fc4
-data_ov000_020c80f4 kind:data(any) addr:0x020c80f4
+gEntryOffsetsFileIds kind:data(any) addr:0x020c7fc4
+gEntryDataFileIds kind:data(any) addr:0x020c80f4
 data_ov000_020c8224 kind:data(any) addr:0x020c8224
 data_ov000_020c8354 kind:data(any) addr:0x020c8354
 data_ov000_020c8484 kind:data(any) addr:0x020c8484
@@ -1443,7 +1443,7 @@ data_ov000_020cafb0 kind:bss addr:0x020cafb0
 gTilePages kind:bss addr:0x020cafe0
 data_ov000_020cb1e0 kind:bss addr:0x020cb1e0
 data_ov000_020cb3e0 kind:bss addr:0x020cb3e0
-data_ov000_020cb640 kind:bss addr:0x020cb640
+gRandomTileValueHandlers kind:bss addr:0x020cb640
 data_ov000_020cb8a0 kind:bss addr:0x020cb8a0
 data_ov000_020cbb00 kind:bss(size=0x260) addr:0x020cbb00
 data_ov000_020cbd60 kind:bss(size=0x260) addr:0x020cbd60

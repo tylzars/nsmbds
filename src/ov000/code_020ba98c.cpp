@@ -544,8 +544,8 @@ void TileMapView::ResetSlot(Vector *b, s32 c, BOOL d) {
     mLastFlagBits = 0;
     mFadingFlagBits = 7;
     for (g = 0; g < 3; g++) {
-        mImageSteps[g].mUnk_02 = 0x100;
-        mImageSteps[g].mUnk_00 = 3;
+        mImageSteps[g].mStepFrames = 0x100;
+        mImageSteps[g].mStepIndex = 3;
     }
     if (gFileAndHandlerTableIndex == 0x17) {
         AdvanceFlagFadeImagesAndBg3Cycle();

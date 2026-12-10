@@ -12,7 +12,7 @@ struct TileRectWriter;
 typedef void (TileMapView::*RandomTileValueFn)(TileRectWriter *);
 typedef void (TileMapView::*TileMapViewIndexFn)(s32);
 
-extern RandomTileValueFn data_ov000_020cb640[76];
+extern RandomTileValueFn gRandomTileValueHandlers[76];
 
 extern TileMapViewIndexFn data_ov000_020caf58[5];
 

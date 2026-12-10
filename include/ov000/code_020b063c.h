@@ -50,5 +50,5 @@ struct Unk020b063cA : public Process {
 
 extern u8 gRegionEntryPassCount[];
 extern s32 gCurrentSlot;
-extern u16 data_ov000_020c7d7c[];
-extern u16 data_ov000_020c7e14[];
+extern u16 gBg1LineScrollRowListIndices[];
+extern u16 gBg3LineScrollRowListIndices[];

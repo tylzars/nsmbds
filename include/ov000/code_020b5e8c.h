@@ -5,14 +5,14 @@
 class TileMapView;
 typedef void (TileMapView::*TileMapViewVoidNoArgFn)();
 
-extern u16 data_ov000_020c7570[];
-extern u16 data_ov000_020c7374[];
-extern u16 *data_ov000_020c7608[];
-extern u16 *data_ov000_020c7618[];
-extern u16 data_ov000_020c725c[];
-extern u8 data_ov000_020c7238[];
-extern u16 data_ov000_020c733c[];
-extern u16 data_ov000_020c7264[];
-extern u16 data_ov000_020c7628[];
+extern u16 gPaletteCycleStepOffsets[];
+extern u16 gBg3FourTileImageOffsets[];
+extern u16 *gBg3SequenceFrameTables[];
+extern u16 *gBg3SequenceImageTables[];
+extern u16 gBg3SequenceLengths[];
+extern u8 gFlagFadeMasks[];
+extern u16 gFlagFadeStepFrames[];
+extern u16 gFlagFadeCharOffsets[];
+extern u16 gBg3CycleImageOffsets[];
 extern u16 data_ov000_020c75c8[];
-extern u16 data_ov000_020c75e8[];
+extern u16 gBg1SixTileImageOffsets[];

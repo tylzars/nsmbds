@@ -51,9 +51,9 @@ struct Unk020bbbdcJ {
     /* 10 */ s32 mUnk_10;
 };
 
-struct Unk020bbbdcN {
-    /* 00 */ u16 mUnk_00;
-    /* 02 */ u16 mUnk_02;
+struct ImageStep {
+    /* 00 */ u16 mStepIndex;
+    /* 02 */ u16 mStepFrames;
 };
 
 struct Unk020ac7bcB {

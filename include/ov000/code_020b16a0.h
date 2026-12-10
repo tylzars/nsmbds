@@ -42,6 +42,6 @@ struct LineScrollRow {
     /* 0a */ u8 pad_0a[2];
 };
 
-extern LineScrollRow *data_ov000_020c7bd8[];
-extern LineScrollRow *data_ov000_020c7c2c[];
+extern LineScrollRow *gBg1LineScrollRowLists[];
+extern LineScrollRow *gBg3LineScrollRowLists[];
 extern const s16 data_02080304[];
