@@ -50,21 +50,23 @@ Process *CreateNetNokonoko(void) {
 }
 
 void LoadNetNokonokoNsbmdAndTexPlttBase(void) {
-    NNSG3dResMdlSet *s;
-    NNSG3dResMdl *m;
-    NNSG3dResMat *t;
-    NNSG3dResMatData *x;
-    void *v = AcquireHeapFileInActiveSlots(FILE_ENEMY_NET_NOKONOKO_NSBMD, 0);
-    if (v == 0) {
+    NNSG3dResMdlSet *modelSet;
+    NNSG3dResMdl *model;
+    NNSG3dResMat *materialSet;
+    NNSG3dResMatData *materialData;
+    void *modelFileData = AcquireHeapFileInActiveSlots(FILE_ENEMY_NET_NOKONOKO_NSBMD, 0);
+    if (modelFileData == NULL) {
         return;
     }
-    s = NNS_G3dGetMdlSet((NNSG3dResFileHeader *) v);
-    NNSG3dResDictEntryHeader *e1 = PTR_AT(NNSG3dResDictEntryHeader, &s->mDict, s->mDict.mOfsEntry);
-    m = PTR_AT(NNSG3dResMdl, s, e1->mUnk_04);
-    t = PTR_AT(NNSG3dResMat, m, m->mOfsMat);
-    NNSG3dResDictEntryHeader *e2 = PTR_AT(NNSG3dResDictEntryHeader, &t->mDict, t->mDict.mOfsEntry);
-    x = PTR_AT(NNSG3dResMatData, t, e2->mUnk_04);
-    gNetNokonokoTexPlttBase = x->mTexPlttBase;
+    modelSet = NNS_G3dGetMdlSet((NNSG3dResFileHeader *) modelFileData);
+    NNSG3dResDictEntryHeader *modelDictEntry =
+        PTR_AT(NNSG3dResDictEntryHeader, &modelSet->mDict, modelSet->mDict.mOfsEntry);
+    model = PTR_AT(NNSG3dResMdl, modelSet, modelDictEntry->mUnk_04);
+    materialSet = PTR_AT(NNSG3dResMat, model, model->mOfsMat);
+    NNSG3dResDictEntryHeader *materialDictEntry =
+        PTR_AT(NNSG3dResDictEntryHeader, &materialSet->mDict, materialSet->mDict.mOfsEntry);
+    materialData = PTR_AT(NNSG3dResMatData, materialSet, materialDictEntry->mUnk_04);
+    gNetNokonokoTexPlttBase = materialData->mTexPlttBase;
 }
 
 BOOL LoadNetNokonokoFiles(void) {
@@ -74,30 +76,30 @@ BOOL LoadNetNokonokoFiles(void) {
 }
 
 s32 NetNokonoko::TryCreateModelsOrLocateTexture() {
-    NNSG3dResFileHeader *v1 = FindSlotFileData(FILE_ENEMY_NET_NOKONOKO_NSBMD);
-    NNSG3dResFileHeader *v2 = FindSlotFileData(FILE_ENEMY_NET_NOKONOKO_NSBCA);
-    if (mNetNokonokoNsbmdAndNsbca.TryInitModelAndAnm(v1, v2, 0, 0, 0) != 0) {
+    NNSG3dResFileHeader *modelFileData = FindSlotFileData(FILE_ENEMY_NET_NOKONOKO_NSBMD);
+    NNSG3dResFileHeader *animationFileData = FindSlotFileData(FILE_ENEMY_NET_NOKONOKO_NSBCA);
+    if (mNetNokonokoNsbmdAndNsbca.TryInitModelAndAnm(modelFileData, animationFileData, 0, 0, 0) != 0) {
         return TRUE;
     }
     return FALSE;
 }
 
-BOOL NetNokonoko::SetCurrentFunc(Unk02145214Fn newFunc, s32 b) {
+BOOL NetNokonoko::SetCurrentFunc(Unk02145214Fn newFunc, s32 funcArgument) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
             mCurrentFuncStep = -1;
-            (this->*mCurrentFunc)(b);
+            (this->*mCurrentFunc)(funcArgument);
         }
         mPrevFunc = mCurrentFunc;
         mCurrentFunc = newFunc;
         mCurrentFuncStep = 0;
-        (this->*mCurrentFunc)(b);
+        (this->*mCurrentFunc)(funcArgument);
     }
     return TRUE;
 }
 
-void NetNokonoko::AdvanceCurrentFunc(s32 a) {
-    (this->*mCurrentFunc)(a);
+void NetNokonoko::AdvanceCurrentFunc(s32 funcArgument) {
+    (this->*mCurrentFunc)(funcArgument);
 }
 
 BOOL NetNokonoko::AdvanceMoveAlongXUntilNoFlaggedTile(s32 a) {
@@ -116,11 +118,11 @@ BOOL NetNokonoko::AdvanceMoveAlongXUntilNoFlaggedTile(s32 a) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (mCurrentFuncStep != -1) {
         AdvancePosByVelocity();
-        s32 v1 = mTravelledDistanceX;
-        if (v1 < 0) {
-            v1 = -v1;
+        s32 absTravelledX = mTravelledDistanceX;
+        if (absTravelledX < 0) {
+            absTravelledX = -absTravelledX;
         }
-        if (v1 < 0x8000) {
+        if (absTravelledX < 0x8000) {
             mTravelledDistanceX = mTravelledDistanceX + (mPos.x - mPrevPos.x);
         }
         mMainTileContact.RefreshSideContactFlags(0, 0);
@@ -129,11 +131,11 @@ BOOL NetNokonoko::AdvanceMoveAlongXUntilNoFlaggedTile(s32 a) {
             mFacing = mFacing ^ 1;
             mVelocity.x = -mVelocity.x;
         } else {
-            s32 v2 = mTravelledDistanceX;
-            if (v2 < 0) {
-                v2 = -v2;
+            s32 absTravelledXRecheck = mTravelledDistanceX;
+            if (absTravelledXRecheck < 0) {
+                absTravelledXRecheck = -absTravelledXRecheck;
             }
-            if (v2 >= 0x8000) {
+            if (absTravelledXRecheck >= 0x8000) {
                 if (GetFlaggedTileValueAtBounds(&data_ov034_02144f5c) == 0) {
                     mPos.x = mPrevPos.x;
                     SetCurrentFunc(func_ov034_02142900_inline(), 0);
@@ -316,9 +318,9 @@ BOOL NetNokonoko::AdvanceNormalState() {
     return TRUE;
 }
 
-void NetNokonoko::StartDefeatedFlight(s32 a, s32 b, s32 c, u8 d) {
+void NetNokonoko::StartDefeatedFlight(s32 horizontalVelocity, s32 verticalVelocity, s32 verticalAcceleration, u8 d) {
     mTargetVelocity.y = -0x4000;
-    ReactiveObject::StartDefeatedFlight(a, b, c, d);
+    ReactiveObject::StartDefeatedFlight(horizontalVelocity, verticalVelocity, verticalAcceleration, d);
     mRotation.mAngleY = 0;
     if (mDepthIndex != 0) {
         mPos.z = -0x100000;
@@ -333,33 +335,33 @@ void NetNokonoko::ReactToStomp() {
     StartDefeatedFlight(0, 0, -0x300, 0);
 }
 
-void NetNokonoko::ResolveContactWithPlayer(Collider *a, ReactiveObject *b) {
-    s32 v1 = a->mHalfOverlapColumns[0];
-    s32 v2 = ResolveStompContact(a, 0x480, 1, 0);
-    if (v2 != 0) {
-        if (v2 == 1) {
-            SetOwnerSlot(b->mOwnerSlot);
-            mContactSide = (v1 & 0x80000000) >> 31;
+void NetNokonoko::ResolveContactWithPlayer(Collider *collider, ReactiveObject *reactiveObject) {
+    s32 firstHalfOverlapColumn = collider->mHalfOverlapColumns[0];
+    s32 stompResult = ResolveStompContact(collider, 0x480, 1, 0);
+    if (stompResult != 0) {
+        if (stompResult == 1) {
+            SetOwnerSlot(reactiveObject->mOwnerSlot);
+            mContactSide = (firstHalfOverlapColumn & 0x80000000) >> 31;
             mPendingReactions = mPendingReactions | REACTIVE_OBJECT_REACTION_STOMP;
         }
     } else {
-        b->func_v25(this, 0, 0x4000, 0);
+        reactiveObject->func_v25(this, 0, 0x4000, 0);
     }
 }
 
 s32 NetNokonoko::DrawObject() {
     mNetNokonokoNsbmdAndNsbca.SetNetNokonokoTexPlttBase(0, mUnk_08 & 1);
     mNetNokonokoNsbmdAndNsbca.SetNetNokonokoTexPlttBase(1, mUnk_08 & 1);
-    Vector a = mPos;
-    Rotation b = mRotation;
-    CallWrapPositionFunc(&a, &b, 1);
-    WriteTranslationMatrix(&gScratchMatrix, a.x, a.y, a.z);
+    Vector drawPos = mPos;
+    Rotation drawRotation = mRotation;
+    CallWrapPositionFunc(&drawPos, &drawRotation, 1);
+    WriteTranslationMatrix(&gScratchMatrix, drawPos.x, drawPos.y, drawPos.z);
     RefreshDrawScale();
-    ConcatRotationMatrixY(&gScratchMatrix, b.mAngleY);
+    ConcatRotationMatrixY(&gScratchMatrix, drawRotation.mAngleY);
     ConcatTranslationMatrix(&gScratchMatrix, 0, 0x8000, 0);
-    ConcatRotationMatrixX(&gScratchMatrix, b.mAngleX);
+    ConcatRotationMatrixX(&gScratchMatrix, drawRotation.mAngleX);
     ConcatTranslationMatrix(&gScratchMatrix, 0, -0x8000, 0);
-    ConcatRotationMatrixZ(&gScratchMatrix, b.mAngleZ);
+    ConcatRotationMatrixZ(&gScratchMatrix, drawRotation.mAngleZ);
     mNetNokonokoNsbmdAndNsbca.mDrawMatrix = gScratchMatrix;
     mNetNokonokoNsbmdAndNsbca.DrawWithScale(&mDrawScale);
     return TRUE;
@@ -379,84 +381,84 @@ s32 NetNokonoko::ReactToHazard() {
     StartDefeatedFlight(gSideVelocityX[mFacing], 0x3000, -0x300, 0);
 }
 
-s32 NetNokonoko::GetFlaggedTileValueAtBounds(const TileBoundsRecord *a) {
-    u32 v4 = mFacing;
-    s32 v5 = gSignByDirection[v4 ^ 1];
-    s32 v1 = a->mFirst * v5 + mPos.x;
-    s32 v2;
-    if (v4 != 0) {
-        v1 = v1 - 0x1000;
+s32 NetNokonoko::GetFlaggedTileValueAtBounds(const TileBoundsRecord *tileBounds) {
+    u32 facing = mFacing;
+    s32 directionSign = gSignByDirection[facing ^ 1];
+    s32 tilePosX = tileBounds->mFirst * directionSign + mPos.x;
+    s32 tilePosY;
+    if (facing != 0) {
+        tilePosX = tilePosX - 0x1000;
     }
-    v2 = (s64) (mPos.y + a->mSecond);
-    v2 = v2 + 0x1000;
-    s32 v3 = GetTileValueAtFixedPos(v1, v2);
-    if (v3 & 0x4000000) {
-        if ((u32) v3 >= 0x4000002) {
-            return v3;
+    tilePosY = (s64) (mPos.y + tileBounds->mSecond);
+    tilePosY = tilePosY + 0x1000;
+    s32 tileValue = GetTileValueAtFixedPos(tilePosX, tilePosY);
+    if (tileValue & 0x4000000) {
+        if ((u32) tileValue >= 0x4000002) {
+            return tileValue;
         }
     }
     return 0;
 }
 
-void ModelRenderAnimation::SetNetNokonokoTexPlttBase(u32 b, u32 c) {
-    NNSG3dResMatData *v1 = GetMatData(b);
-    u16 v2 = gNetNokonokoPaletteOffsetByIndex[c];
-    u16 v3 = gNetNokonokoTexPlttBase;
-    v1->mTexPlttBase = v2 + v3;
+void ModelRenderAnimation::SetNetNokonokoTexPlttBase(u32 materialIndex, u32 paletteIndex) {
+    NNSG3dResMatData *matData = GetMatData(materialIndex);
+    u16 paletteOffset = gNetNokonokoPaletteOffsetByIndex[paletteIndex];
+    u16 texPlttBase = gNetNokonokoTexPlttBase;
+    matData->mTexPlttBase = paletteOffset + texPlttBase;
 }
 
-void ResolveNetNokonokoContact(Collider *a, Collider *b) {
-    ReactiveObject *p = (ReactiveObject *) a->mOwner;
-    ReactiveObject *q = (ReactiveObject *) b->mOwner;
-    PlaneVector *v = &a->mBoxCenter;
-    PlaneVector *w = &b->mBoxCenter;
-    p->mOwnContactPoint.mX = v->mX;
-    p->mOwnContactPoint.mY = v->mY;
-    p->mOtherContactPoint.mX = w->mX;
-    p->mOtherContactPoint.mY = w->mY;
-    if (q->mGroup == WORLD_OBJECT_GROUP_REACTIVE_OBJECT) {
-        if ((u16) (a->mContactSecondCategoryBits & COLLIDER_NONZERO_SECOND_CATEGORY_BITS)) {
-            a->mDisabledBits |= COLLIDER_DISABLED_UNTIL_CONTACTS_CLEARED;
+void ResolveNetNokonokoContact(Collider *ownCollider, Collider *otherCollider) {
+    ReactiveObject *ownObject = (ReactiveObject *) ownCollider->mOwner;
+    ReactiveObject *otherObject = (ReactiveObject *) otherCollider->mOwner;
+    PlaneVector *ownBoxCenter = &ownCollider->mBoxCenter;
+    PlaneVector *otherBoxCenter = &otherCollider->mBoxCenter;
+    ownObject->mOwnContactPoint.mX = ownBoxCenter->mX;
+    ownObject->mOwnContactPoint.mY = ownBoxCenter->mY;
+    ownObject->mOtherContactPoint.mX = otherBoxCenter->mX;
+    ownObject->mOtherContactPoint.mY = otherBoxCenter->mY;
+    if (otherObject->mGroup == WORLD_OBJECT_GROUP_REACTIVE_OBJECT) {
+        if ((u16) (ownCollider->mContactSecondCategoryBits & COLLIDER_NONZERO_SECOND_CATEGORY_BITS)) {
+            ownCollider->mDisabledBits |= COLLIDER_DISABLED_UNTIL_CONTACTS_CLEARED;
             return;
         }
-        p->ResolveEnemyContact(a, q);
+        ownObject->ResolveEnemyContact(ownCollider, otherObject);
         return;
     }
-    if (q->mGroup != 1) {
+    if (otherObject->mGroup != 1) {
         return;
     }
-    if (IsColliderOffViewTop(p->mPos.y, a, q->mOwnerSlot)) {
+    if (IsColliderOffViewTop(ownObject->mPos.y, ownCollider, otherObject->mOwnerSlot)) {
         return;
     }
-    if (p->mSlotContactBlockRemaining[q->mOwnerSlot] != 0) {
+    if (ownObject->mSlotContactBlockRemaining[otherObject->mOwnerSlot] != 0) {
         return;
     }
-    p->mSlotContactBlockRemaining[q->mOwnerSlot] = 5;
-    if (b->mParams.mSecondCategory != 9) {
-        u8 v1 = a->mDepthFilter;
-        if (v1 == 0) {
-            BOOL v2 = (s32) ((SlotPlayer *) q)->mRotationAngle == 0x8000;
+    ownObject->mSlotContactBlockRemaining[otherObject->mOwnerSlot] = 5;
+    if (otherCollider->mParams.mSecondCategory != 9) {
+        u8 depthFilter = ownCollider->mDepthFilter;
+        if (depthFilter == 0) {
+            BOOL v2 = (s32) ((SlotPlayer *) otherObject)->mRotationAngle == 0x8000;
             if (v2 != 0) {
                 goto L1;
             }
         }
-        if (v1 != 1) {
+        if (depthFilter != 1) {
             return;
         }
-        BOOL v3 = (s32) ((SlotPlayer *) q)->mRotationAngle == 0;
+        BOOL v3 = (s32) ((SlotPlayer *) otherObject)->mRotationAngle == 0;
         if (v3 == 0) {
             return;
         }
     }
 L1:
-    if (p->TryClaimContactFromPlayer(a, b)) {
-        a->mDisabledBits |= COLLIDER_DISABLED_UNTIL_CONTACTS_CLEARED;
+    if (ownObject->TryClaimContactFromPlayer(ownCollider, otherCollider)) {
+        ownCollider->mDisabledBits |= COLLIDER_DISABLED_UNTIL_CONTACTS_CLEARED;
         return;
     }
-    if ((u16) (b->mContactCategoryBits & 2)) {
+    if ((u16) (otherCollider->mContactCategoryBits & 2)) {
         return;
     }
-    p->ResolveContactWithPlayer(a, q);
+    ownObject->ResolveContactWithPlayer(ownCollider, otherObject);
 }
 
 const s16 data_ov034_02144f54[2] = {0xc00, -0xc00};

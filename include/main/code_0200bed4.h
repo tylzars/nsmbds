@@ -105,7 +105,9 @@ extern const EntrySize gEntrySizes[12];
 
 BOOL AddSubOamEntriesWithScaleAndAngle(OamSourceEntry *a, s32 b, s32 c, u32 d, u8 e, u8 f, s32 *g, u16 h,
                                        RotationCenter *i, u8 j);
-BOOL AddSubOamEntriesWithMatrix(OamSourceEntry *a, s32 b, s32 c, u32 d, u8 e, u8 f, s32 *g, u8 j);
-BOOL AddSubOamEntriesUnscaled(OamSourceEntry *a, s32 b, s32 c, s32 d, u8 e, u8 f, u8 j);
-BOOL AddSubOamEntriesWithScale(OamSourceEntry *a, s32 b, s32 c, u32 d, u8 e, u8 f, s32 *g, u16 h, RotationCenter *i,
-                               u8 j);
+BOOL AddSubOamEntriesWithMatrix(OamSourceEntry *entries, s32 anchorColumn, s32 anchorRow, u32 flags, u8 addend,
+                                u8 listRecordIndex, s32 *matrix, u8 stopBits);
+BOOL AddSubOamEntriesUnscaled(OamSourceEntry *entries, s32 anchorColumn, s32 anchorRow, s32 flags, u8 addend,
+                              u8 listRecordIndex, u8 stopBits);
+BOOL AddSubOamEntriesWithScale(OamSourceEntry *a, s32 b, s32 c, u32 flags, u8 addend, u8 listRecordIndex, s32 *g,
+                               u16 angle, RotationCenter *center, u8 stopBits);

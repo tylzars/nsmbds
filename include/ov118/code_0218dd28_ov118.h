@@ -11,7 +11,7 @@ class Vector;
 
 struct ProcessKindRecord;
 
-void ApplyNodeAngles(NNSG3dRS *a);
+void ApplyNodeAngles(NNSG3dRS *nodeCallbackState);
 BOOL LoadWTurntableNsbmd(void);
 Process *CreateWTurntable(void);
 void DrawVertexStrip(u16 *bottomCoord, Vector *pos, PlaneVector *controlPoints, PlaneVector *controlPointsEnd,

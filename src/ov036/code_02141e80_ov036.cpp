@@ -9,12 +9,12 @@
 #include "code_0205a340.h"
 #include "code_02044cc8.h"
 
-static inline BOOL func_ov036_02143380_inline(DonketuFn *a, DonketuFn *b) {
-    return a == b;
+static inline BOOL func_ov036_02143380_inline(DonketuFn *funcEntry, DonketuFn *otherFuncEntry) {
+    return funcEntry == otherFuncEntry;
 }
 
-static inline BOOL func_ov036_02142724_inline(DonketuFn *a, DonketuFn *b) {
-    return a == b;
+static inline BOOL func_ov036_02142724_inline(DonketuFn *funcEntry, DonketuFn *otherFuncEntry) {
+    return funcEntry == otherFuncEntry;
 }
 
 inline Vector::Vector() {}
@@ -26,12 +26,12 @@ Process *CreateDonketu() {
 BOOL LoadDonketuFiles() {
     AcquireHeapFileInActiveSlots(FILE_ENEMY_DONKETU_NSBMD, 0);
     AcquireHeapFileInActiveSlots(FILE_ENEMY_DONKETU_NSBCA, 0);
-    return 1;
+    return TRUE;
 }
 
 BOOL Donketu::SetCurrentFunc(DonketuFn *newFuncEntry) {
     if (mCurrentFuncEntry != newFuncEntry) {
-        if (mCurrentFuncEntry != 0) {
+        if (mCurrentFuncEntry != NULL) {
             mCurrentFuncStep = -1;
             (this->*(*mCurrentFuncEntry))();
         }
@@ -43,46 +43,46 @@ BOOL Donketu::SetCurrentFunc(DonketuFn *newFuncEntry) {
 }
 
 void Donketu::AdvanceCurrentFuncOrDefault() {
-    if (mCurrentFuncEntry == 0) {
+    if (mCurrentFuncEntry == NULL) {
         SetCurrentFunc(&data_ov036_021438a8);
     }
     (this->*(*mCurrentFuncEntry))();
 }
 
 void Donketu::ResolveEnemyContact(Collider *d, ReactiveObject *e) {
-    s32 b = mCollider.mHalfOverlapColumns[4];
-    u8 a = mFacing;
-    if (!(a == 1 && b > 0)) {
-        if (a != 0) {
+    s32 halfOverlapColumn = mCollider.mHalfOverlapColumns[4];
+    u8 facing = mFacing;
+    if (!(facing == 1 && halfOverlapColumn > 0)) {
+        if (facing != 0) {
             return;
         }
-        if (b >= 0) {
+        if (halfOverlapColumn >= 0) {
             return;
         }
     }
-    DonketuFn *c = mCurrentFuncEntry;
-    if (func_ov036_02143380_inline(c, &data_ov036_021438c8)) {
+    DonketuFn *funcEntry = mCurrentFuncEntry;
+    if (func_ov036_02143380_inline(funcEntry, &data_ov036_021438c8)) {
         return;
     }
-    if (func_ov036_02143380_inline(c, &data_ov036_021438c0)) {
+    if (func_ov036_02143380_inline(funcEntry, &data_ov036_021438c0)) {
         return;
     }
-    if (func_ov036_02143380_inline(c, &data_ov036_021438b8)) {
+    if (func_ov036_02143380_inline(funcEntry, &data_ov036_021438b8)) {
         return;
     }
     SetCurrentFunc(&data_ov036_021438c8);
 }
 
-void Donketu::ResolveContactWithPlayer(Collider *a, ReactiveObject *b) {
+void Donketu::ResolveContactWithPlayer(Collider *collider, ReactiveObject *reactiveObject) {
     u32 v1 = 0;
-    s32 v2 = 0x480;
-    if ((((SlotPlayer *) b)->mUnk_778 & PLAYER_FLAG_GROUND_POUND_DIVE) != 0) {
-        v2 = v1;
+    s32 jumpSpeed = 0x480;
+    if ((((SlotPlayer *) reactiveObject)->mUnk_778 & PLAYER_FLAG_GROUND_POUND_DIVE) != 0) {
+        jumpSpeed = v1;
         v1 = 1;
     }
-    s32 v3 = ResolveStompContact(a, v2, 1, 1);
-    if (v3 != 0) {
-        if (v3 == 2) {
+    s32 stompResult = ResolveStompContact(collider, jumpSpeed, 1, 1);
+    if (stompResult != 0) {
+        if (stompResult == 2) {
             return;
         }
         mCollider.mParams.mCategoryMask = mCollider.mParams.mCategoryMask & ~3;
@@ -95,11 +95,11 @@ void Donketu::ResolveContactWithPlayer(Collider *a, ReactiveObject *b) {
         }
         mSavedFuncEntry = mCurrentFuncEntry;
         SetCurrentFunc(&data_ov036_021438c0);
-        s32 v5 = 0x5000;
-        s32 v6 = 0x7000;
+        s32 velocityMagnitude = 0x5000;
+        s32 largeVelocityMagnitude = 0x7000;
         if (mUnk_3eb != 0) {
-            v5 = 0x5800;
-            v6 = 0x7000;
+            velocityMagnitude = 0x5800;
+            largeVelocityMagnitude = 0x7000;
         }
         if (mUnk_3eb != 0) {
             if (v1 != 0) {
@@ -111,53 +111,53 @@ void Donketu::ResolveContactWithPlayer(Collider *a, ReactiveObject *b) {
             mSlideSpeedPerCall = 0x500;
         }
         if (v1 != 0) {
-            Vector v7;
-            s32 v8 = (b->mCollider.mBoxCenter.mY + a->mBoxCenter.mY) >> 1;
-            s32 v9 = (b->mCollider.mBoxCenter.mX + a->mBoxCenter.mX) >> 1;
-            v7.x = v9;
-            v7.y = v8;
-            v7.z = 0x200000;
-            CreateEmitterAt(0xb6, &v7);
-            CreateEmitterAt(0xb7, &v7);
-            CreateEmitterAt(0xb8, &v7);
-            CreateEmitterAt(0xb9, &v7);
+            Vector emitterPos;
+            s32 midpointY = (reactiveObject->mCollider.mBoxCenter.mY + collider->mBoxCenter.mY) >> 1;
+            s32 midpointX = (reactiveObject->mCollider.mBoxCenter.mX + collider->mBoxCenter.mX) >> 1;
+            emitterPos.x = midpointX;
+            emitterPos.y = midpointY;
+            emitterPos.z = 0x200000;
+            CreateEmitterAt(0xb6, &emitterPos);
+            CreateEmitterAt(0xb7, &emitterPos);
+            CreateEmitterAt(0xb8, &emitterPos);
+            CreateEmitterAt(0xb9, &emitterPos);
         }
         if (mContactKind == 0) {
-            if (b->mPos.x >= mPos.x) {
-                mVelocity.x = -v5;
+            if (reactiveObject->mPos.x >= mPos.x) {
+                mVelocity.x = -velocityMagnitude;
             } else {
-                mVelocity.x = v5;
+                mVelocity.x = velocityMagnitude;
             }
             mSpeedPerCall = mSlideSpeedPerCall;
         } else {
             if (mContactKind == 1) {
-                if (b->mPos.x >= mPos.x) {
-                    mLandVelocityX = -v5;
+                if (reactiveObject->mPos.x >= mPos.x) {
+                    mLandVelocityX = -velocityMagnitude;
                 } else {
-                    mLandVelocityX = v5;
+                    mLandVelocityX = velocityMagnitude;
                 }
             } else {
-                if (b->mPos.x >= mPos.x) {
-                    mLandVelocityX = -v6;
+                if (reactiveObject->mPos.x >= mPos.x) {
+                    mLandVelocityX = -largeVelocityMagnitude;
                 } else {
-                    mLandVelocityX = v6;
+                    mLandVelocityX = largeVelocityMagnitude;
                 }
             }
             mLandSpeedPerCall = mSlideSpeedPerCall;
             mVelocity.x = 0;
             mSpeedPerCall = 0;
         }
-        Vector *v8 = &b->mVelocity;
-        s32 v9 = v8->z;
-        s32 v10 = v8->y;
-        b->mVelocity.x = 0;
-        b->mVelocity.y = v10;
-        b->mVelocity.z = v9;
-        b->mMoveSpeed = 0;
+        Vector *velocityPtr = &reactiveObject->mVelocity;
+        s32 velocityZ = velocityPtr->z;
+        s32 velocityY = velocityPtr->y;
+        reactiveObject->mVelocity.x = 0;
+        reactiveObject->mVelocity.y = velocityY;
+        reactiveObject->mVelocity.z = velocityZ;
+        reactiveObject->mMoveSpeed = 0;
     } else {
-        u8 v4 = (a->mHalfOverlapColumns[0] & 0x80000000) >> 31;
-        if (ResolveBlueShellSlideContact(a, b) != 0) {
-            if (mFacing == v4) {
+        u8 columnSignBit = (collider->mHalfOverlapColumns[0] & 0x80000000) >> 31;
+        if (ResolveBlueShellSlideContact(collider, reactiveObject) != 0) {
+            if (mFacing == columnSignBit) {
                 return;
             }
             if (func_ov036_02142724_inline(mCurrentFuncEntry, &data_ov036_021438c8)) {
@@ -166,10 +166,10 @@ void Donketu::ResolveContactWithPlayer(Collider *a, ReactiveObject *b) {
             SetCurrentFunc(&data_ov036_021438c8);
             return;
         }
-        if (b->func_v25(this, 0, 0x4000, 0) == 0) {
+        if (reactiveObject->func_v25(this, 0, 0x4000, 0) == 0) {
             return;
         }
-        mFacing = IsRightOfOther(b);
+        mFacing = IsRightOfOther(reactiveObject);
         mRotation.mAngleY = gFacingAngleY[mFacing];
         if (func_ov036_02142724_inline(mCurrentFuncEntry, &data_ov036_021438b8)) {
             return;
@@ -192,12 +192,12 @@ void Donketu::ReactToMovingPlayer() {}
 void Donketu::func_ov036_0214302c() {}
 
 BOOL Donketu::func_ov036_02142fb8() {
-    BoundsRect v1;
-    v1.mOffsetX = mBoundsOffset.mX << 12;
-    v1.mOffsetY = mBoundsOffset.mY << 12;
-    v1.mHalfWidth = mEndBoundsSize.mX << 11;
-    v1.mHalfHeight = mEndBoundsSize.mY << 11;
-    if (IsBoundsOutsideRectById(&mPos, &v1, mContainingRectId) == 0) {
+    BoundsRect endBoundsRect;
+    endBoundsRect.mOffsetX = mBoundsOffset.mX << 12;
+    endBoundsRect.mOffsetY = mBoundsOffset.mY << 12;
+    endBoundsRect.mHalfWidth = mEndBoundsSize.mX << 11;
+    endBoundsRect.mHalfHeight = mEndBoundsSize.mY << 11;
+    if (IsBoundsOutsideRectById(&mPos, &endBoundsRect, mContainingRectId) == 0) {
         return FALSE;
     }
     RequestEndAndAdjustEntry(1);
@@ -205,7 +205,7 @@ BOOL Donketu::func_ov036_02142fb8() {
 }
 
 BOOL Donketu::func_ov036_02142f74() {
-    if ((FindNearestSlotObject(0, 0)->mMainTileContact.mContactFlags & TILE_CONTACT_TOP_MASK) != 0) {
+    if ((FindNearestSlotObject(NULL, NULL)->mMainTileContact.mContactFlags & TILE_CONTACT_TOP_MASK) != 0) {
         if (IsPlayerWithinXYDistance(mNearDistanceX, 0x1f000) != 0) {
             return TRUE;
         }
@@ -586,9 +586,9 @@ BOOL Donketu::AdvanceRemoveColliderRotateXThenEnd() {
 }
 
 s32 Donketu::TryCreateModelsOrLocateTexture() {
-    NNSG3dResFileHeader *v1 = FindSlotFileData(FILE_ENEMY_DONKETU_NSBMD);
-    NNSG3dResFileHeader *v2 = FindSlotFileData(FILE_ENEMY_DONKETU_NSBCA);
-    return mModel.TryInitModelAndAnm(v1, v2, 0, 0, 0) != 0;
+    NNSG3dResFileHeader *modelFileData = FindSlotFileData(FILE_ENEMY_DONKETU_NSBMD);
+    NNSG3dResFileHeader *animationFileData = FindSlotFileData(FILE_ENEMY_DONKETU_NSBCA);
+    return mModel.TryInitModelAndAnm(modelFileData, animationFileData, 0, 0, 0) != 0;
 }
 
 s32 Donketu::TryInitOnCreate() {
@@ -600,9 +600,9 @@ s32 Donketu::TryInitOnCreate() {
     mScale.z = 0x1000;
     mFacing = GetNearestHorizontalSignBit(this, &mPos);
     mRotation.mAngleY = gFacingAngleY[mFacing];
-    s32 v1 = MUL_FIXED12_ROUNDED(mScale.y, 0xc000);
+    s32 centerOffsetY = MUL_FIXED12_ROUNDED(mScale.y, 0xc000);
     mCenterOffset.x = 0;
-    mCenterOffset.y = v1;
+    mCenterOffset.y = centerOffsetY;
     mCenterOffset.z = 0;
     mCollider.SetupCollider(this, &data_ov036_02143590, 0);
     mCollider.AddToColliderList();

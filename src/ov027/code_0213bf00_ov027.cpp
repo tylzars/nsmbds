@@ -12,8 +12,8 @@
 #include "code_0205a340.h"
 #include "code_02044cc8.h"
 
-static inline BOOL func_ov027_0213bff8_inline(Unk0213cd2cFn *a, Unk0213cd2cFn b) {
-    return *a == b;
+static inline BOOL func_ov027_0213bff8_inline(Unk0213cd2cFn *funcPtr, Unk0213cd2cFn otherFunc) {
+    return *funcPtr == otherFunc;
 }
 
 inline Vector::Vector() {}
@@ -50,16 +50,16 @@ void Basabasa::AdvanceCurrentFunc() {
     (this->*mCurrentFunc)();
 }
 
-void Basabasa::ResolveContactWithPlayer(Collider *a, ReactiveObject *b) {
-    s32 v1 = ResolveStompContact(a, 0x480, 1, 0);
-    if (v1 != 0) {
-        if (v1 == 1) {
-            mOwnerSlot = b->mOwnerSlot;
+void Basabasa::ResolveContactWithPlayer(Collider *collider, ReactiveObject *reactiveObject) {
+    s32 stompResult = ResolveStompContact(collider, 0x480, 1, 0);
+    if (stompResult != 0) {
+        if (stompResult == 1) {
+            mOwnerSlot = reactiveObject->mOwnerSlot;
             mPendingReactions = mPendingReactions | REACTIVE_OBJECT_REACTION_STOMP;
         }
     } else {
-        if (GetBlueShellSlideKind(b) != 1) {
-            TryResolveContactAndReflect(b);
+        if (GetBlueShellSlideKind(reactiveObject) != 1) {
+            TryResolveContactAndReflect(reactiveObject);
         }
     }
 }
@@ -74,13 +74,13 @@ BOOL Basabasa::AdvanceInitialState() {
         mUnk_3f4[mUnk_54e].StartAnimation(0, 0, 0x800, 0);
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (mCurrentFuncStep != -1) {
-        s32 v1;
-        s32 v2;
-        SlotPlayer *v3 = FindNearestSlotObject(&v1, &v2);
+        s32 nearestOffsetX;
+        s32 nearestOffsetY;
+        SlotPlayer *nearestSlotObject = FindNearestSlotObject(&nearestOffsetX, &nearestOffsetY);
         if (IsSolidAtWrappedPosition(mPos.x, mPos.y + 0x11000) == 0) {
-            mFacing = (((v1 & 0x80000000) >> 31)) ^ 1;
-            s8 v4 = v3->mOwnerSlot;
-            AddScoreAtOffsetUnlessTwoSlots(1, 0, 0x18000, v4);
+            mFacing = (((nearestOffsetX & 0x80000000) >> 31)) ^ 1;
+            s8 nearestOwnerSlot = nearestSlotObject->mOwnerSlot;
+            AddScoreAtOffsetUnlessTwoSlots(1, 0, 0x18000, nearestOwnerSlot);
             StartSoundId(SE_EMY_KAME_KERU, &mPos);
             mTargetVelocity.y = -0x4000;
             StartDefeatedFlight(gSideVelocityX[mFacing], 0, -0x300, 0);
@@ -89,21 +89,21 @@ BOOL Basabasa::AdvanceInitialState() {
         u32 v5 = data_ov000_020ca2c0;
         if (((v5 & 0xa) != 0 && ((1 << mContainingRectId) & data_ov000_020ca2c4[0]) != 0) ||
             ((v5 & 0x14) != 0 && ((1 << mContainingRectId) & data_ov000_020ca2c4[1]) != 0)) {
-            mFacing = (v1 & 0x80000000) >> 31;
-            mUnk_54f = v3->mOwnerSlot;
+            mFacing = (nearestOffsetX & 0x80000000) >> 31;
+            mUnk_54f = nearestSlotObject->mOwnerSlot;
             SetCurrentFunc(&Basabasa::AdvanceDiveState);
             return TRUE;
         }
-        if (v3 != 0 && v2 < 0) {
-            s32 v6;
-            if (v1 < 0) {
-                v6 = -v1;
+        if (nearestSlotObject != NULL && nearestOffsetY < 0) {
+            s32 distanceX;
+            if (nearestOffsetX < 0) {
+                distanceX = -nearestOffsetX;
             } else {
-                v6 = v1;
+                distanceX = nearestOffsetX;
             }
-            if (v6 < 0x50) {
-                mFacing = (v1 & 0x80000000) >> 31;
-                mUnk_54f = v3->mOwnerSlot;
+            if (distanceX < 0x50) {
+                mFacing = (nearestOffsetX & 0x80000000) >> 31;
+                mUnk_54f = nearestSlotObject->mOwnerSlot;
                 SetCurrentFunc(&Basabasa::AdvanceDiveState);
             }
         }
@@ -113,7 +113,7 @@ BOOL Basabasa::AdvanceInitialState() {
 }
 
 BOOL Basabasa::AdvanceDiveState() {
-    SlotPlayer *v1 = GetObjectBySlot(mUnk_54f);
+    SlotPlayer *slotPlayer = GetObjectBySlot(mUnk_54f);
     if (mCurrentFuncStep == 0) {
         StartSoundId(SE_EMY_BASABASA, &mPos);
         mVerticalTarget = -0x2000;
@@ -121,8 +121,8 @@ BOOL Basabasa::AdvanceDiveState() {
     } else if (mCurrentFuncStep != -1) {
         ApproachTargetVelocityY();
         AdvancePosByVelocity();
-        if (v1 != 0) {
-            if (v1->mPos.y - mPos.y > -0x20000) {
+        if (slotPlayer != NULL) {
+            if (slotPlayer->mPos.y - mPos.y > -0x20000) {
                 SetCurrentFunc(&Basabasa::func_ov027_0213c5a0);
             }
         }
@@ -132,7 +132,7 @@ BOOL Basabasa::AdvanceDiveState() {
 }
 
 BOOL Basabasa::func_ov027_0213c5a0() {
-    SlotPlayer *v1 = GetObjectBySlot(mUnk_54f);
+    SlotPlayer *slotPlayer = GetObjectBySlot(mUnk_54f);
     if (mCurrentFuncStep == 0) {
         mUnk_54e = 1;
         mUnk_3f4[mUnk_54e].StartAnimation(0, 0, 0xc00, 0);
@@ -146,18 +146,19 @@ BOOL Basabasa::func_ov027_0213c5a0() {
         ApproachTargetVelocityX();
         ApproachTargetVelocityY();
         AdvancePosByVelocity();
-        s32 v2 = mRotation.mAngleY;
-        if (v2 != gFacingAngleY[mFacing]) {
-            mRotation.mAngleY = v2 + (gRotateYawPerCallByFacing[mFacing] << 2);
+        s32 angleY = mRotation.mAngleY;
+        if (angleY != gFacingAngleY[mFacing]) {
+            mRotation.mAngleY = angleY + (gRotateYawPerCallByFacing[mFacing] << 2);
         } else {
-            u16 v3 = (u16) mRotation.mAngleX - 0x800;
-            if (v3 > 0x8000) {
-                v3 = 0;
+            u16 nextAngleX = (u16) mRotation.mAngleX - 0x800;
+            if (nextAngleX > 0x8000) {
+                nextAngleX = 0;
             }
-            mRotation.mAngleX = v3;
+            mRotation.mAngleX = nextAngleX;
             if (mRotation.mAngleX == 0 && mVelocity.y == 0) {
-                s32 v4 = (v1->mPos.x + v1->mCenterOffset.x) - (mPos.x + mCenterOffset.x);
-                if ((((v4 & 0x80000000) >> 31) ^ mFacing) != 0) {
+                s32 offsetToSlotPlayerX =
+                    (slotPlayer->mPos.x + slotPlayer->mCenterOffset.x) - (mPos.x + mCenterOffset.x);
+                if ((((offsetToSlotPlayerX & 0x80000000) >> 31) ^ mFacing) != 0) {
                     SetCurrentFunc(&Basabasa::AdvanceRiseState);
                 }
             }
@@ -182,14 +183,14 @@ BOOL Basabasa::AdvanceRiseState() {
 }
 
 s32 Basabasa::TryCreateModelsOrLocateTexture() {
-    NNSG3dResFileHeader *v1 = FindSlotFileData(FILE_ENEMY_BASABASA_WAIT_NSBMD);
-    NNSG3dResFileHeader *v2 = FindSlotFileData(FILE_ENEMY_BASABASA2_NSBCA);
-    if (mUnk_3f4[0].TryInitModelAndAnm(v1, v2, 0, 0, 0) == 0) {
+    NNSG3dResFileHeader *modelFileData0 = FindSlotFileData(FILE_ENEMY_BASABASA_WAIT_NSBMD);
+    NNSG3dResFileHeader *animationFileData0 = FindSlotFileData(FILE_ENEMY_BASABASA2_NSBCA);
+    if (mUnk_3f4[0].TryInitModelAndAnm(modelFileData0, animationFileData0, 0, 0, 0) == 0) {
         return FALSE;
     }
-    NNSG3dResFileHeader *v3 = FindSlotFileData(FILE_ENEMY_BASABASA_NSBMD);
-    NNSG3dResFileHeader *v4 = FindSlotFileData(FILE_ENEMY_BASABASA_NSBCA);
-    if (mUnk_3f4[1].TryInitModelAndAnm(v3, v4, 0, 0, 0) != 0) {
+    NNSG3dResFileHeader *modelFileData1 = FindSlotFileData(FILE_ENEMY_BASABASA_NSBMD);
+    NNSG3dResFileHeader *animationFileData1 = FindSlotFileData(FILE_ENEMY_BASABASA_NSBCA);
+    if (mUnk_3f4[1].TryInitModelAndAnm(modelFileData1, animationFileData1, 0, 0, 0) != 0) {
         return TRUE;
     }
     return FALSE;
@@ -241,40 +242,40 @@ BOOL Basabasa::AdvanceNormalState() {
 }
 
 s32 Basabasa::DrawObject() {
-    Vector a = mPos;
-    Rotation b = mRotation;
-    Vector c;
-    u32 v4 = mUnk_08;
+    Vector drawPos = mPos;
+    Rotation drawRotation = mRotation;
+    Vector pivotOffset;
+    u32 offsetShift = mUnk_08;
     if (mReflectTimer != 0) {
-        b.mAngleY = mReflectAngleY;
+        drawRotation.mAngleY = mReflectAngleY;
     }
     RefreshDrawScale();
-    CallWrapPositionFunc(&a, &b, 1);
-    WriteTranslationMatrix(&gScratchMatrix, a.x, a.y, a.z);
-    c.x = 0;
-    c.y = 0x8000 << v4;
-    c.z = -0x4000 << v4;
-    ConcatTranslationMatrix(&gScratchMatrix, 0, 0, c.z);
-    ConcatRotationMatrixY(&gScratchMatrix, b.mAngleY);
-    ConcatTranslationMatrix(&gScratchMatrix, 0, 0, -c.z);
-    ConcatTranslationMatrix(&gScratchMatrix, 0, c.y, 0);
-    ConcatRotationMatrixX(&gScratchMatrix, b.mAngleX);
-    ConcatTranslationMatrix(&gScratchMatrix, 0, -c.y, 0);
-    ConcatRotationMatrixZ(&gScratchMatrix, b.mAngleZ);
+    CallWrapPositionFunc(&drawPos, &drawRotation, 1);
+    WriteTranslationMatrix(&gScratchMatrix, drawPos.x, drawPos.y, drawPos.z);
+    pivotOffset.x = 0;
+    pivotOffset.y = 0x8000 << offsetShift;
+    pivotOffset.z = -0x4000 << offsetShift;
+    ConcatTranslationMatrix(&gScratchMatrix, 0, 0, pivotOffset.z);
+    ConcatRotationMatrixY(&gScratchMatrix, drawRotation.mAngleY);
+    ConcatTranslationMatrix(&gScratchMatrix, 0, 0, -pivotOffset.z);
+    ConcatTranslationMatrix(&gScratchMatrix, 0, pivotOffset.y, 0);
+    ConcatRotationMatrixX(&gScratchMatrix, drawRotation.mAngleX);
+    ConcatTranslationMatrix(&gScratchMatrix, 0, -pivotOffset.y, 0);
+    ConcatRotationMatrixZ(&gScratchMatrix, drawRotation.mAngleZ);
     mUnk_3f4[mUnk_54e].mDrawMatrix = gScratchMatrix;
     mUnk_3f4[mUnk_54e].DrawWithScale(&mDrawScale);
     return TRUE;
 }
 
-BOOL Basabasa::TryResolveContactAndReflect(ReactiveObject *a) {
-    if (a->func_v25(this, 0, 0x4000, 0) != 0) {
-        u8 v1 = IsRightOfOther(a);
+BOOL Basabasa::TryResolveContactAndReflect(ReactiveObject *reactiveObject) {
+    if (reactiveObject->func_v25(this, 0, 0x4000, 0) != 0) {
+        u8 isRightOfOther = IsRightOfOther(reactiveObject);
         mReflectTimer = 2;
         mReflectAngleY = mRotation.mAngleY;
         if (func_ov027_0213bff8_inline(&mCurrentFunc, &Basabasa::func_ov027_0213c5a0) ||
             func_ov027_0213bff8_inline(&mCurrentFunc, &Basabasa::AdvanceRiseState)) {
-            if (mFacing != v1) {
-                mReflectAngleY = gFacingAngleY[v1];
+            if (mFacing != isRightOfOther) {
+                mReflectAngleY = gFacingAngleY[isRightOfOther];
             }
         }
         return TRUE;

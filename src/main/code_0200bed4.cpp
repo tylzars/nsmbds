@@ -5,211 +5,220 @@
 #include "code_01ffaa50.h"
 #include "code_01ffc968.h"
 
-BOOL AddSubOamEntriesWithScale(OamSourceEntry *entries, s32 anchorColumn, s32 anchorRow, u32 d, u8 e, u8 f,
-                               s32 *scaleRecord, u16 h, RotationCenter *i, u8 j) {
-    MtxFx22 m;
-    s32 p;
-    u16 r;
-    MTX_Identity22_(&m);
-    if (scaleRecord != 0) {
-        m.mElements[0] = FX_Div(m.mElements[0], scaleRecord[1]);
-        m.mElements[3] = FX_Div(m.mElements[3], scaleRecord[2]);
+BOOL AddSubOamEntriesWithScale(OamSourceEntry *entries, s32 anchorColumn, s32 anchorRow, u32 flags, u8 addend,
+                               u8 listRecordIndex, s32 *scaleRecord, u16 angle, RotationCenter *center, u8 stopBits) {
+    MtxFx22 scaleMatrix;
+    s32 absElement0;
+    u16 flipBitsShifted;
+    MTX_Identity22_(&scaleMatrix);
+    if (scaleRecord != NULL) {
+        scaleMatrix.mElements[0] = FX_Div(scaleMatrix.mElements[0], scaleRecord[1]);
+        scaleMatrix.mElements[3] = FX_Div(scaleMatrix.mElements[3], scaleRecord[2]);
     }
-    if (d & 4 || m.mElements[0] == 0x1000 && m.mElements[3] == 0x1000 && h == 0) {
-        return AddSubOamEntriesUnscaled(entries, anchorColumn, anchorRow, d, e, f, j);
+    if (flags & 4 || scaleMatrix.mElements[0] == 0x1000 && scaleMatrix.mElements[3] == 0x1000 && angle == 0) {
+        return AddSubOamEntriesUnscaled(entries, anchorColumn, anchorRow, flags, addend, listRecordIndex, stopBits);
     }
-    r = (d & 3) << 12;
-    if ((entries->mUnk_02 ^ r) & 0x1000) {
-        m.mElements[0] = -m.mElements[0];
+    flipBitsShifted = (flags & 3) << 12;
+    if ((entries->mUnk_02 ^ flipBitsShifted) & 0x1000) {
+        scaleMatrix.mElements[0] = -scaleMatrix.mElements[0];
     }
-    if ((entries->mUnk_02 ^ r) & 0x2000) {
-        m.mElements[3] = -m.mElements[3];
+    if ((entries->mUnk_02 ^ flipBitsShifted) & 0x2000) {
+        scaleMatrix.mElements[3] = -scaleMatrix.mElements[3];
     }
-    p = m.mElements[0];
-    if (p < 0) {
-        p = -p;
+    absElement0 = scaleMatrix.mElements[0];
+    if (absElement0 < 0) {
+        absElement0 = -absElement0;
     }
-    if (p < 0x1000 || (m.mElements[3] < 0 ? -m.mElements[3] : m.mElements[3]) < 0x1000 || h != 0) {
-        Unk0200c600A v;
-        v.mCenterX = 0;
-        v.mCenterY = 0;
-        if (i != 0) {
-            v.mCenterX = i->mCenterX;
-            v.mCenterY = i->mCenterY;
+    if (absElement0 < 0x1000 ||
+        (scaleMatrix.mElements[3] < 0 ? -scaleMatrix.mElements[3] : scaleMatrix.mElements[3]) < 0x1000 || angle != 0) {
+        Unk0200c600A centerPoint;
+        centerPoint.mCenterX = 0;
+        centerPoint.mCenterY = 0;
+        if (center != NULL) {
+            centerPoint.mCenterX = center->mCenterX;
+            centerPoint.mCenterY = center->mCenterY;
         }
-        Unk0200c600A w = v;
-        return AddSubOamEntriesWithScaleAndAngle(entries, anchorColumn, anchorRow, d, e, f, m.mElements, h, &w, j);
+        Unk0200c600A w = centerPoint;
+        return AddSubOamEntriesWithScaleAndAngle(entries, anchorColumn, anchorRow, flags, addend, listRecordIndex,
+                                                 scaleMatrix.mElements, angle, &w, stopBits);
     } else {
-        return AddSubOamEntriesWithMatrix(entries, anchorColumn, anchorRow, d, e, f, m.mElements, j);
+        return AddSubOamEntriesWithMatrix(entries, anchorColumn, anchorRow, flags, addend, listRecordIndex,
+                                          scaleMatrix.mElements, stopBits);
     }
 }
 
-BOOL AddSubOamEntriesUnscaled(OamSourceEntry *a, s32 b, s32 c, s32 d, u8 e, u8 f, u8 j) {
-    OamSourceEntry o;
-    u32 g;
-    u32 h;
-    u32 k;
-    u8 l;
-    u8 n;
+BOOL AddSubOamEntriesUnscaled(OamSourceEntry *entries, s32 anchorColumn, s32 anchorRow, s32 flags, u8 addend,
+                              u8 listRecordIndex, u8 stopBits) {
+    OamSourceEntry newEntry;
+    u32 flipBitsShifted;
+    u32 columnFlipBit;
+    u32 rowFlipBit;
+    u8 flagBitsShifted;
+    u8 flagBitsHigh;
     s32 y;
-    u32 v1;
+    u32 sizeTableIndex;
     s32 x;
-    s16 v3;
-    g = (d & 3) << 28;
-    h = d & 1;
-    k = d & 2;
-    l = (d & 0x30) >> 4;
-    n = (d & 0xc0) >> 6;
+    s16 signExtendedColumn;
+    flipBitsShifted = (flags & 3) << 28;
+    columnFlipBit = flags & 1;
+    rowFlipBit = flags & 2;
+    flagBitsShifted = (flags & 0x30) >> 4;
+    flagBitsHigh = (flags & 0xc0) >> 6;
 
     do {
         if (gSubRemainingEntryCount == 0) {
-            return 0;
+            return FALSE;
         }
-        if ((u8) a->mUnk_06 != 1) {
-            v1 = a->mSizeIndex + (a->mShapeIndex << 2);
-            v3 = a->mX;
-            if (v3 & 0x100) {
-                v3 = v3 | 0xfe00;
+        if ((u8) entries->mUnk_06 != 1) {
+            sizeTableIndex = entries->mSizeIndex + (entries->mShapeIndex << 2);
+            signExtendedColumn = entries->mX;
+            if (signExtendedColumn & 0x100) {
+                signExtendedColumn = signExtendedColumn | 0xfe00;
             }
-            if (h != 0) {
-                x = b - v3 - gEntrySizes[v1].mWidth;
+            if (columnFlipBit != 0) {
+                x = anchorColumn - signExtendedColumn - gEntrySizes[sizeTableIndex].mWidth;
             } else {
-                x = b + v3;
+                x = anchorColumn + signExtendedColumn;
             }
-            if (x >= -gEntrySizes[v1].mWidth && x < 256) {
-                if (k != 0) {
-                    y = c - a->mUnk_00s - gEntrySizes[v1].mHeight;
+            if (x >= -gEntrySizes[sizeTableIndex].mWidth && x < 256) {
+                if (rowFlipBit != 0) {
+                    y = anchorRow - entries->mUnk_00s - gEntrySizes[sizeTableIndex].mHeight;
                 } else {
-                    y = c + a->mUnk_00s;
+                    y = anchorRow + entries->mUnk_00s;
                 }
-                if (y >= -gEntrySizes[v1].mHeight && y < 192) {
-                    o.mUnk_00 = a->mUnk_00 & 0xc000fc00;
-                    o.mUnk_04h = a->mUnk_04h & ~0xf000;
-                    o.mX = x;
-                    o.mY = y;
-                    o.mUnk_00 |= (a->mUnk_00 & 0x30000000) ^ g;
-                    o.mL = e + a->mL;
-                    o.mP = l;
-                    o.mM = n;
-                    if (d & 8) {
-                        o.mUnk_06 = gSubEntryLists[f].mUnk_02;
-                        gSubEntryPool[gSubSecondNextIndex] = o;
-                        gSubEntryLists[f].mUnk_02 = gSubSecondNextIndex;
-                        gSubEntryLists[f].mUnk_06++;
+                if (y >= -gEntrySizes[sizeTableIndex].mHeight && y < 192) {
+                    newEntry.mUnk_00 = entries->mUnk_00 & 0xc000fc00;
+                    newEntry.mUnk_04h = entries->mUnk_04h & ~0xf000;
+                    newEntry.mX = x;
+                    newEntry.mY = y;
+                    newEntry.mUnk_00 |= (entries->mUnk_00 & 0x30000000) ^ flipBitsShifted;
+                    newEntry.mL = addend + entries->mL;
+                    newEntry.mP = flagBitsShifted;
+                    newEntry.mM = flagBitsHigh;
+                    if (flags & 8) {
+                        newEntry.mUnk_06 = gSubEntryLists[listRecordIndex].mUnk_02;
+                        gSubEntryPool[gSubSecondNextIndex] = newEntry;
+                        gSubEntryLists[listRecordIndex].mUnk_02 = gSubSecondNextIndex;
+                        gSubEntryLists[listRecordIndex].mUnk_06++;
                         gSubSecondNextIndex--;
                     } else {
-                        o.mUnk_06 = gSubEntryLists[f].mUnk_00h;
-                        gSubEntryPool[gSubFirstNextIndex] = o;
-                        gSubEntryLists[f].mUnk_00h = gSubFirstNextIndex;
-                        gSubEntryLists[f].mUnk_04h++;
+                        newEntry.mUnk_06 = gSubEntryLists[listRecordIndex].mUnk_00h;
+                        gSubEntryPool[gSubFirstNextIndex] = newEntry;
+                        gSubEntryLists[listRecordIndex].mUnk_00h = gSubFirstNextIndex;
+                        gSubEntryLists[listRecordIndex].mUnk_04h++;
                         gSubFirstNextIndex++;
                     }
                     gSubRemainingEntryCount--;
                 }
             }
         }
-        if (a->mUnk_06 & 0x8000) {
+        if (entries->mUnk_06 & 0x8000) {
             break;
         }
-        if (j & 1) {
+        if (stopBits & 1) {
             break;
         }
-        a++;
+        entries++;
     } while (1);
-    return 1;
+    return TRUE;
 }
 
-BOOL AddSubOamEntriesWithMatrix(OamSourceEntry *a, s32 b, s32 c, u32 d, u8 e, u8 f, s32 *g, u8 j) {
-    OamSourceEntry o;
-    s32 v2;
+BOOL AddSubOamEntriesWithMatrix(OamSourceEntry *entries, s32 anchorColumn, s32 anchorRow, u32 flags, u8 addend,
+                                u8 listRecordIndex, s32 *matrix, u8 stopBits) {
+    OamSourceEntry newEntry;
+    s32 inverseScaleRow;
     s32 x;
-    s32 v7;
-    u8 k;
-    s32 w;
-    s32 v3;
-    s32 v4;
-    Unk02087fe0 *p;
-    u16 v11;
+    s32 signExtendedColumn;
+    u8 flagBitsShifted;
+    s32 width;
+    s32 inverseScaleColumn;
+    s32 height;
+    Unk02087fe0 *matrixRecords;
+    u16 matrixIndex;
     BoundsRect v1[2];
-    u32 v9;
+    u32 sizeTableIndex;
     s32 y;
 
     if (gSubMatrixRecordCount >= 128) {
-        return 0;
+        return FALSE;
     }
-    k = (s32) (d & 0x30) >> 4;
-    CopyBoundsRect((BoundsRect *) g, v1);
-    v2 = FX_Div(0x1000, g[3]);
-    if (v2 < 0) {
-        v2 = -v2;
+    flagBitsShifted = (s32) (flags & 0x30) >> 4;
+    CopyBoundsRect((BoundsRect *) matrix, v1);
+    inverseScaleRow = FX_Div(0x1000, matrix[3]);
+    if (inverseScaleRow < 0) {
+        inverseScaleRow = -inverseScaleRow;
     }
-    v3 = FX_Div(0x1000, g[0]);
-    if (v3 < 0) {
-        v3 = -v3;
+    inverseScaleColumn = FX_Div(0x1000, matrix[0]);
+    if (inverseScaleColumn < 0) {
+        inverseScaleColumn = -inverseScaleColumn;
     }
-    v11 = gSubMatrixRecordCount / 4;
-    p = &gSubOamRecords[gSubMatrixRecordCount];
-    p[0].mMatrixValue = v1[0].mOffsetX >> 4;
-    p[1].mMatrixValue = v1[0].mOffsetY >> 4;
-    p[2].mMatrixValue = v1[0].mHalfWidth >> 4;
-    p[3].mMatrixValue = v1[0].mHalfHeight >> 4;
+    matrixIndex = gSubMatrixRecordCount / 4;
+    matrixRecords = &gSubOamRecords[gSubMatrixRecordCount];
+    matrixRecords[0].mMatrixValue = v1[0].mOffsetX >> 4;
+    matrixRecords[1].mMatrixValue = v1[0].mOffsetY >> 4;
+    matrixRecords[2].mMatrixValue = v1[0].mHalfWidth >> 4;
+    matrixRecords[3].mMatrixValue = v1[0].mHalfHeight >> 4;
     gSubMatrixRecordCount += 4;
 
     do {
         if (gSubRemainingEntryCount == 0) {
-            return 0;
+            return FALSE;
         }
-        if ((u8) a->mUnk_06 != 1) {
-            v9 = a->mSizeIndex + (a->mShapeIndex << 2);
-            w = gEntrySizes[v9].mWidth;
-            v4 = gEntrySizes[v9].mHeight;
-            v7 = a->mX;
-            if (v7 & 0x100) {
-                v7 = (s16) (v7 | 0xfe00);
+        if ((u8) entries->mUnk_06 != 1) {
+            sizeTableIndex = entries->mSizeIndex + (entries->mShapeIndex << 2);
+            width = gEntrySizes[sizeTableIndex].mWidth;
+            height = gEntrySizes[sizeTableIndex].mHeight;
+            signExtendedColumn = entries->mX;
+            if (signExtendedColumn & 0x100) {
+                signExtendedColumn = (s16) (signExtendedColumn | 0xfe00);
             }
-            if (d & 1) {
-                x = b - (s32) ((((s64) v3 * (v7 + w / 2)) + 0x800) >> 12) - w / 2;
+            if (flags & 1) {
+                x = anchorColumn -
+                    (s32) ((((s64) inverseScaleColumn * (signExtendedColumn + width / 2)) + 0x800) >> 12) - width / 2;
             } else {
-                x = b + (s32) ((((s64) v3 * (v7 + w / 2)) + 0x800) >> 12) - w / 2;
+                x = anchorColumn +
+                    (s32) ((((s64) inverseScaleColumn * (signExtendedColumn + width / 2)) + 0x800) >> 12) - width / 2;
             }
-            if (x >= -w && x < 256) {
-                if (d & 2) {
-                    y = c - (s32) ((((s64) v2 * (a->mUnk_00s + v4 / 2)) + 0x800) >> 12) - v4 / 2;
+            if (x >= -width && x < 256) {
+                if (flags & 2) {
+                    y = anchorRow - (s32) ((((s64) inverseScaleRow * (entries->mUnk_00s + height / 2)) + 0x800) >> 12) -
+                        height / 2;
                 } else {
-                    y = c + (s32) ((((s64) v2 * (a->mUnk_00s + v4 / 2)) + 0x800) >> 12) - v4 / 2;
+                    y = anchorRow + (s32) ((((s64) inverseScaleRow * (entries->mUnk_00s + height / 2)) + 0x800) >> 12) -
+                        height / 2;
                 }
-                if (y >= -v4 && y < 192) {
-                    o.mUnk_00 = (a->mUnk_00 & 0xc000fc00) | 0x100;
-                    o.mUnk_04h = a->mUnk_04h & ~0xf000;
-                    o.mX = x;
-                    o.mY = y;
-                    o.mA = v11;
-                    o.mL = e + a->mL;
-                    o.mP = k;
-                    if (d & 8) {
-                        o.mUnk_06 = gSubEntryLists[f].mUnk_02;
-                        gSubEntryPool[gSubSecondNextIndex] = o;
-                        gSubEntryLists[f].mUnk_02 = gSubSecondNextIndex;
-                        gSubEntryLists[f].mUnk_06++;
+                if (y >= -height && y < 192) {
+                    newEntry.mUnk_00 = (entries->mUnk_00 & 0xc000fc00) | 0x100;
+                    newEntry.mUnk_04h = entries->mUnk_04h & ~0xf000;
+                    newEntry.mX = x;
+                    newEntry.mY = y;
+                    newEntry.mA = matrixIndex;
+                    newEntry.mL = addend + entries->mL;
+                    newEntry.mP = flagBitsShifted;
+                    if (flags & 8) {
+                        newEntry.mUnk_06 = gSubEntryLists[listRecordIndex].mUnk_02;
+                        gSubEntryPool[gSubSecondNextIndex] = newEntry;
+                        gSubEntryLists[listRecordIndex].mUnk_02 = gSubSecondNextIndex;
+                        gSubEntryLists[listRecordIndex].mUnk_06++;
                         gSubSecondNextIndex--;
                     } else {
-                        o.mUnk_06 = gSubEntryLists[f].mUnk_00h;
-                        gSubEntryPool[gSubFirstNextIndex] = o;
-                        gSubEntryLists[f].mUnk_00h = gSubFirstNextIndex;
-                        gSubEntryLists[f].mUnk_04h++;
+                        newEntry.mUnk_06 = gSubEntryLists[listRecordIndex].mUnk_00h;
+                        gSubEntryPool[gSubFirstNextIndex] = newEntry;
+                        gSubEntryLists[listRecordIndex].mUnk_00h = gSubFirstNextIndex;
+                        gSubEntryLists[listRecordIndex].mUnk_04h++;
                         gSubFirstNextIndex++;
                     }
                     gSubRemainingEntryCount--;
                 }
             }
         }
-        if (a->mUnk_06 & 0x8000) {
+        if (entries->mUnk_06 & 0x8000) {
             break;
         }
-        if (j & 1) {
+        if (stopBits & 1) {
             break;
         }
-        a++;
+        entries++;
     } while (1);
-    return 1;
+    return TRUE;
 }

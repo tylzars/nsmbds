@@ -148,4 +148,4 @@ extern const TileBoundsRecord data_ov034_02144fd4;
 extern ProcessKindRecord gNetNokonokoRecord;
 extern ProcessKindRecord gBattanRecord;
 
-void ResolveNetNokonokoContact(Collider *a, Collider *b);
+void ResolveNetNokonokoContact(Collider *ownCollider, Collider *otherCollider);

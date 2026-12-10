@@ -36,12 +36,12 @@ void SetVertexCoord(u16 *outCoord, s32 value) {
 void DrawVertexStrip(u16 *bottomCoord, Vector *pos, PlaneVector *controlPoints, PlaneVector *controlPointsEnd,
                      PlaneVector *curvePoints) {
     PlaneVector *curveEnd = WriteCurveFromControlPoints(controlPoints, controlPointsEnd, curvePoints, 4, 0x400);
-    s32 v2 = pos->z;
-    s32 v3 = pos->y;
-    s32 v4 = pos->x;
-    reg_G3_MTX_TRANS = v4;
-    reg_G3_MTX_TRANS = v3;
-    reg_G3_MTX_TRANS = v2;
+    s32 posZ = pos->z;
+    s32 posY = pos->y;
+    s32 posX = pos->x;
+    reg_G3_MTX_TRANS = posX;
+    reg_G3_MTX_TRANS = posY;
+    reg_G3_MTX_TRANS = posZ;
     reg_G3_MTX_SCALE = 0x40000;
     reg_G3_MTX_SCALE = 0x40000;
     reg_G3_MTX_SCALE = 0x40000;
@@ -51,21 +51,21 @@ void DrawVertexStrip(u16 *bottomCoord, Vector *pos, PlaneVector *controlPoints, 
     reg_G3_TEXIMAGE_PARAM = 0;
     reg_G3_BEGIN_VTXS = 3;
     reg_G3_COLOR = 0x3ff;
-    u16 v6 = (s16) ((curvePoints->mX) >> 6);
-    u16 v7 = (s16) ((curvePoints->mY) >> 6);
-    reg_G3_VTX_16 = v6 | (v7 << 16);
+    u16 firstVertexX = (s16) ((curvePoints->mX) >> 6);
+    u16 firstVertexY = (s16) ((curvePoints->mY) >> 6);
+    reg_G3_VTX_16 = firstVertexX | (firstVertexY << 16);
     reg_G3_VTX_16 = 0;
     reg_G3_COLOR = 0x210;
-    reg_G3_VTX_XY = v6 | (*bottomCoord << 16);
+    reg_G3_VTX_XY = firstVertexX | (*bottomCoord << 16);
     curvePoints++;
     do {
         reg_G3_COLOR = 0x3ff;
-        u16 v8 = (s16) ((curvePoints->mX) >> 6);
-        u16 v9 = (s16) ((curvePoints->mY) >> 6);
-        reg_G3_VTX_XY = v8 | (v9 << 16);
+        u16 vertexX = (s16) ((curvePoints->mX) >> 6);
+        u16 vertexY = (s16) ((curvePoints->mY) >> 6);
+        reg_G3_VTX_XY = vertexX | (vertexY << 16);
         reg_G3_COLOR = 0x210;
         curvePoints++;
-        reg_G3_VTX_XY = v8 | (*bottomCoord << 16);
+        reg_G3_VTX_XY = vertexX | (*bottomCoord << 16);
     } while (curvePoints < curveEnd);
     reg_G3_END_VTXS = 0;
 }
@@ -75,8 +75,8 @@ Process *CreateWTurntable(void) {
 }
 
 s32 WTurntable::TryCreateModelsOrLocateTexture() {
-    NNSG3dResFileHeader *v1 = FindSlotFileData(FILE_ENEMY_W_TURNTABLE_NSBMD);
-    return mWTurntableNsbmd.InitModelRenderObject(v1, 0, 0) != 0;
+    NNSG3dResFileHeader *modelFileData = FindSlotFileData(FILE_ENEMY_W_TURNTABLE_NSBMD);
+    return mWTurntableNsbmd.InitModelRenderObject(modelFileData, 0, 0) != 0;
 }
 
 s32 WTurntable::Release() {
@@ -107,7 +107,7 @@ void WTurntable::AdvanceFindObject() {
     s32 riderDistance;
     BOOL isRiderFound = FALSE;
     SlotPlayer *rider = FindMatchingObject(&riderDistance);
-    if (rider != 0) {
+    if (rider != NULL) {
         if (mWasRiderAbsent != 0) {
             mRider = rider;
             data_ov000_020ca8d0 = data_ov000_020ca8d0 | 1;
@@ -142,8 +142,8 @@ void WTurntable::AdvanceFindObject() {
     }
 }
 
-static inline BOOL func_ov118_0218e288_inline(SlotPlayer *a) {
-    if (a->mGroup == 1) {
+static inline BOOL func_ov118_0218e288_inline(SlotPlayer *object) {
+    if (object->mGroup == 1) {
         return FALSE;
     }
     return TRUE;
@@ -160,11 +160,11 @@ void WTurntable::EnterRotateNodesAndFlip() {
 }
 
 void WTurntable::AdvanceRotateNodesAndFlip() {
-    BOOL isFlipDone = 0;
+    BOOL isFlipDone = FALSE;
     u16 step = mStep;
     if (step == 0) {
         SlotPlayer *rider = mRider;
-        if (FindMatchingObject(0) == rider) {
+        if (FindMatchingObject(NULL) == rider) {
             if (rider->RequestStop() != 1) {
                 return;
             }
@@ -219,7 +219,7 @@ void WTurntable::AdvanceRotateNodesAndFlip() {
     mRotation.mAngleY = mRotation.mAngleY + gAnglePerFrameBySide[mFacing];
     mFlipTimer = mFlipTimer - 1;
     if (mFlipTimer == 0) {
-        isFlipDone = 1;
+        isFlipDone = TRUE;
     }
     if (isFlipDone != 0) {
         mFacing = mFacing ^ 1;
@@ -262,7 +262,7 @@ void WTurntable::AdvanceFindAfterObjectGone() {
         SlotPlayer *rider = FindMatchingObject(&riderDistance);
         SetState(3);
         mLine.RemoveFromList();
-        if (rider != 0) {
+        if (rider != NULL) {
             if (mWasRiderAbsent != 0) {
                 mRider = rider;
                 if (mUnk_5db == 0) {
@@ -290,7 +290,7 @@ void WTurntable::AdvanceFindAfterObjectGone() {
         } else {
             mRiderCarry = -1;
         }
-    } else if (FindMatchingObject(&unusedDistance) == 0) {
+    } else if (FindMatchingObject(&unusedDistance) == NULL) {
         mStep = isRiderFound;
     }
     if (isRiderFound != 0) {
@@ -312,10 +312,10 @@ void WTurntable::AdvanceState() {
         mEnterPending = 0;
     }
     (this->*mStateFunc)();
-    s32 v1 = mSecondFlagHandle - 1;
-    u64 v2 = (u64) 1 << v1;
-    if ((gFlags & v2) != 0) {
-        gFlags = gFlags & ~v2;
+    s32 flagIndex = mSecondFlagHandle - 1;
+    u64 flagMask = (u64) 1 << flagIndex;
+    if ((gFlags & flagMask) != 0) {
+        gFlags = gFlags & ~flagMask;
     }
 }
 
@@ -325,23 +325,23 @@ s32 WTurntable::ComputeSineFactor(s32 amplitude, s32 angle) {
         return (MUL_FIXED12_ROUNDED(amplitude, data_02080304[(((u16) shiftedAngle) >> 4) * 2 + 1]) >> 7) + 0x1000;
     }
     s16 v3 = angle - 0x4000;
-    s32 v2 = (MUL_FIXED12_ROUNDED(amplitude, data_02080304[(((u16) v3) >> 4) * 2 + 1]) >> 8) + 0x1000;
-    if (v2 < 0x800) {
-        v2 = 0x800;
+    s32 factor = (MUL_FIXED12_ROUNDED(amplitude, data_02080304[(((u16) v3) >> 4) * 2 + 1]) >> 8) + 0x1000;
+    if (factor < 0x800) {
+        factor = 0x800;
     }
-    return v2;
+    return factor;
 }
 
 SlotPlayer *WTurntable::FindMatchingObject(s32 *outValue) {
     LineAttachment *listEntry = mLine.mFirstRider;
-    while (listEntry != 0) {
+    while (listEntry != NULL) {
         SlotPlayer *object = (SlotPlayer *) listEntry->mOwner;
         if (func_ov118_0218e288_inline(object) == 0) {
             if (mUnk_5db == 0) {
-                if (outValue != 0) {
+                if (outValue != NULL) {
                     *outValue = listEntry->mLineDistance;
                 }
-            } else if (outValue != 0) {
+            } else if (outValue != NULL) {
                 PlaneVector offsetToRider;
                 Vector *riderPositionPtr = &object->mPos;
                 Vector riderPosition = *riderPositionPtr;
@@ -353,7 +353,7 @@ SlotPlayer *WTurntable::FindMatchingObject(s32 *outValue) {
         }
         listEntry = listEntry->mNextObject;
     }
-    return 0;
+    return NULL;
 }
 
 BOOL LoadWTurntableNsbmd(void) {
@@ -361,45 +361,45 @@ BOOL LoadWTurntableNsbmd(void) {
     return TRUE;
 }
 
-void WTurntable::SetCallbackUser(void *a) {
-    mWTurntableNsbmd.mRenderObject.mPtrUser = a;
+void WTurntable::SetCallbackUser(void *callbackUser) {
+    mWTurntableNsbmd.mRenderObject.mPtrUser = callbackUser;
 }
 
-void ApplyNodeAngles(NNSG3dRS *a) {
-    WTurntable *v1 = (WTurntable *) a->mRenderObj->mPtrUser;
-    if (a->mC[1] == 2) {
-        a->mJntAnmResult->mFlag = a->mJntAnmResult->mFlag & ~2;
-        WriteRotationMatrixZ(&gScratchMatrix, v1->mFirstNodeAngle.mAngleZ);
-        ConcatRotationMatrixY(&gScratchMatrix, v1->mFirstNodeAngle.mAngleY);
-        ConcatRotationMatrixX(&gScratchMatrix, v1->mFirstNodeAngle.mAngleX);
-        CopyMatrix(gScratchMatrix.mAxes.mElements, a->mJntAnmResult->mRot.mElements);
+void ApplyNodeAngles(NNSG3dRS *nodeCallbackState) {
+    WTurntable *turntable = (WTurntable *) nodeCallbackState->mRenderObj->mPtrUser;
+    if (nodeCallbackState->mC[1] == 2) {
+        nodeCallbackState->mJntAnmResult->mFlag = nodeCallbackState->mJntAnmResult->mFlag & ~2;
+        WriteRotationMatrixZ(&gScratchMatrix, turntable->mFirstNodeAngle.mAngleZ);
+        ConcatRotationMatrixY(&gScratchMatrix, turntable->mFirstNodeAngle.mAngleY);
+        ConcatRotationMatrixX(&gScratchMatrix, turntable->mFirstNodeAngle.mAngleX);
+        CopyMatrix(gScratchMatrix.mAxes.mElements, nodeCallbackState->mJntAnmResult->mRot.mElements);
     }
-    if (a->mC[1] == 3) {
-        a->mJntAnmResult->mFlag = a->mJntAnmResult->mFlag & ~2;
-        WriteRotationMatrixZ(&gScratchMatrix, v1->mSecondNodeAngle.mAngleZ);
-        ConcatRotationMatrixY(&gScratchMatrix, v1->mSecondNodeAngle.mAngleY);
-        ConcatRotationMatrixX(&gScratchMatrix, v1->mSecondNodeAngle.mAngleX);
-        CopyMatrix(gScratchMatrix.mAxes.mElements, a->mJntAnmResult->mRot.mElements);
+    if (nodeCallbackState->mC[1] == 3) {
+        nodeCallbackState->mJntAnmResult->mFlag = nodeCallbackState->mJntAnmResult->mFlag & ~2;
+        WriteRotationMatrixZ(&gScratchMatrix, turntable->mSecondNodeAngle.mAngleZ);
+        ConcatRotationMatrixY(&gScratchMatrix, turntable->mSecondNodeAngle.mAngleY);
+        ConcatRotationMatrixX(&gScratchMatrix, turntable->mSecondNodeAngle.mAngleX);
+        CopyMatrix(gScratchMatrix.mAxes.mElements, nodeCallbackState->mJntAnmResult->mRot.mElements);
     }
 }
 
-void WTurntable::SetNodeCallback(NNSG3dSbcCallBackFunc a) {
-    mWTurntableNsbmd.SetRenderObjectCallback(a, 0, 6, 2);
+void WTurntable::SetNodeCallback(NNSG3dSbcCallBackFunc nodeCallback) {
+    mWTurntableNsbmd.SetRenderObjectCallback(nodeCallback, 0, 6, 2);
 }
 
 void WTurntable::ComputeJointPos() {
-    MtxFx43 v1;
-    mWTurntableNsbmd.TryGetNodeMatrix(3, &v1);
-    Vec3 v2 = gJointOffset;
-    MTX_MultVec43(&v2, &v1, &mJointPos);
+    MtxFx43 nodeMatrix;
+    mWTurntableNsbmd.TryGetNodeMatrix(3, &nodeMatrix);
+    Vec3 jointOffset = gJointOffset;
+    MTX_MultVec43(&jointOffset, &nodeMatrix, &mJointPos);
 }
 
 s32 WTurntable::DrawObject() {
-    Vector v1 = mPos;
-    Rotation v2 = mRotation;
-    CallWrapPositionFunc(&v1, &v2, 1);
-    WriteTranslationMatrix(&gScratchMatrix, v1.x, v1.y, v1.z);
-    ConcatRotationsYXZ(&gScratchMatrix, v2.mAngleX, v2.mAngleY, v2.mAngleZ);
+    Vector drawPos = mPos;
+    Rotation drawRotation = mRotation;
+    CallWrapPositionFunc(&drawPos, &drawRotation, 1);
+    WriteTranslationMatrix(&gScratchMatrix, drawPos.x, drawPos.y, drawPos.z);
+    ConcatRotationsYXZ(&gScratchMatrix, drawRotation.mAngleX, drawRotation.mAngleY, drawRotation.mAngleZ);
     mWTurntableNsbmd.mDrawMatrix = gScratchMatrix;
     mWTurntableNsbmd.DrawWithScale(&mScale);
     ComputeJointPos();
@@ -419,11 +419,11 @@ s32 WTurntable::TryInitOnCreate() {
     mSecondNodeAngle.mAngleY = 0;
     mSecondNodeAngle.mAngleZ = 0;
     mPos.z = 0xc0000;
-    WTurntableCreationWord v1 = *(WTurntableCreationWord *) &mUnk_08;
+    WTurntableCreationWord creationWord = *(WTurntableCreationWord *) &mUnk_08;
     mWasRiderAbsent = 1;
     SetState(0);
     mPos.x = mPos.x + 0x8000;
-    mFacing = (u8) v1.mFacingBits & 1;
+    mFacing = (u8) creationWord.mFacingBits & 1;
     mRotation.mAngleY = gAngleBySide[mFacing];
     mRotation.mAngleZ = 0;
     mLine.SetupFromArgs(this, 0, 0x1000, 0, 0x8000, -0x8000, 0, 0, &mScale);
