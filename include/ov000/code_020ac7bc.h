@@ -32,7 +32,7 @@ union Unk020ba33c {
 };
 
 class TileMapView;
-s32 func_ov000_020ad01c(TileMapView *a, s32 b);
+BOOL func_ov000_020ad01c(TileMapView *a, s32 b);
 void SetFindContactFuncsByWrapLevel(s32 wrapLevel);
 void func_ov000_020b02ac(u16 a);
 

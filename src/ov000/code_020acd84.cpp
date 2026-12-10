@@ -6280,17 +6280,17 @@ void TileMapView::ApplyRectsAndRefreshSlots() {
     }
 }
 
-s32 func_ov000_020ad01c(TileMapView *a, s32 b) {
+BOOL func_ov000_020ad01c(TileMapView *a, s32 b) {
     u16 i;
 
     i = 0;
     while (data_ov000_020c779c[i] != 0x4c) {
         if (b == data_ov000_020c779c[i]) {
-            return 1;
+            return TRUE;
         }
         i++;
     }
-    return 0;
+    return FALSE;
 }
 
 void TileMapView::StoreScrollLimit(s32 b, u32 c) {
