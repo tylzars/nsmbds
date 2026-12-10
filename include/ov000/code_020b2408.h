@@ -206,7 +206,7 @@ public:
     void DrawQuadGrid(s32 b);
     void AdvanceFlagFadeImagesAndBg3Cycle();
     void UpdateSlotScroll(Vector *b, Vector *c, u8 d);
-    s32 func_ov000_020b9428(ViewTransform *b, s32 c, s32 d);
+    s32 AdvanceVerticalFollowScroll(ViewTransform *b, s32 c, s32 d);
     void ApproachFollowOffsets(s32 b);
     s32 AdvanceVerticalCatchUp(s32 b, s32 c);
     s32 AdvanceHorizontalCatchUp(s32 b, s32 c, s32 d);
@@ -253,8 +253,8 @@ public:
     void CopyBg2FrameImages(s32 b);
     void InsertSortedScrollEdge(s32 b, s32 c, u8 d, s32 e);
     void RefreshBg3ParallaxAndSwapHalves(s32 b);
-    s32 func_ov000_020b9900(ViewTransform *b, s32 c, s32 d);
-    s32 func_ov000_020ba1b4(ViewTransform *b, s32 c, s32 d);
+    s32 ClampVerticalScrollToBounds(ViewTransform *b, s32 c, s32 d);
+    s32 ClampHorizontalScrollToBounds(ViewTransform *b, s32 c, s32 d);
     void RefreshBg1HorizontalAutoScroll(s32 b);
     void RefreshBg1HorizontalParallax(s32 b);
     void LoadThemeFilesAndResetBg3Sequence(u32 b);

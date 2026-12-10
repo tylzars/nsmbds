@@ -530,9 +530,9 @@ void TileMapView::ResetSlot(Vector *b, s32 c, BOOL d) {
     mFrozenScrollY = 0;
     data_ov000_020cac70 = 0;
     data_ov000_020cacf4 = 0;
-    mScrollLimits[c].mUnk_10 = 0;
-    data_ov000_020cacfc = 0;
-    data_ov000_020cace8[c] = 0;
+    mScrollLimits[c].mScrollPerCall = 0;
+    gHorizontalScrollOffset = 0;
+    gIsAutoScrollActive[c] = 0;
     mAutoScrollSpeed[c] = 0;
     mUnk_a924[c] = 0;
     mAutoScrollOffset[c] = 0;
@@ -628,10 +628,10 @@ void TileMapView::ResetSlot(Vector *b, s32 c, BOOL d) {
     mUnk_7244[c].mTopFollowOffset = mUnk_7244[c].mTopFollowTarget;
     mUnk_7244[c].mBottomFollowOffset = mUnk_7244[c].mBottomFollowTarget;
     k = gSlotRectLeftRightFixed[c][1] - gSlotRectLeftRightFixed[c][0];
-    k = MUL_FIXED12_ROUNDED(k, data_ov000_020c7b48[mBg1Layers[c].mHorizontalMode & BG_LAYER_MODE_PARALLAX_INDEX_MASK]);
+    k = MUL_FIXED12_ROUNDED(k, gParallaxFactors[mBg1Layers[c].mHorizontalMode & BG_LAYER_MODE_PARALLAX_INDEX_MASK]);
     mBg1ParallaxLimit[c] = k;
     k = gSlotRectLeftRightFixed[c][1] - gSlotRectLeftRightFixed[c][0];
-    k = MUL_FIXED12_ROUNDED(k, data_ov000_020c7b48[mBg3Layers[c].mHorizontalMode & BG_LAYER_MODE_PARALLAX_INDEX_MASK]);
+    k = MUL_FIXED12_ROUNDED(k, gParallaxFactors[mBg3Layers[c].mHorizontalMode & BG_LAYER_MODE_PARALLAX_INDEX_MASK]);
     mBg3ParallaxLimit[c] = k;
     if (c == gCurrentSlot) {
         ResetBg1Layer(c);

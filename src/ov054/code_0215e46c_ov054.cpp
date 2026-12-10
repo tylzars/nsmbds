@@ -82,8 +82,8 @@ void CourseScene::InitCourseSetup() {
         SetSlotPositionAndCopyFlag(1, 0, 0);
         LoadGroupWhenIdDiffers();
     }
-    data_ov000_020cadfc[0] = 0;
-    data_ov000_020cadfc[1] = 0;
+    gVerticalScrollOffsets[0] = 0;
+    gVerticalScrollOffsets[1] = 0;
     func_0201de54(data_02085a5c);
     gLayoutFiles[0] = (LayoutFile *) data_ov000_020ca8d4;
     gExecuteBlockedMask = 6;

@@ -840,9 +840,9 @@ void CourseScene::AdvanceCourseEndState() {
     }
     if (gCourseEndFlags & 0x8000) {
         scrollStep = MUL_FIXED12_ROUNDED(scrollStep, 0x800);
-        s32 scrollOffset = data_ov000_020cadfc[data_ov000_020ca298];
+        s32 scrollOffset = gVerticalScrollOffsets[data_ov000_020ca298];
         scrollOffset -= scrollStep;
-        data_ov000_020cadfc[data_ov000_020ca298] = scrollOffset;
+        gVerticalScrollOffsets[data_ov000_020ca298] = scrollOffset;
         mStep -= 1;
         if (mStep == 0) {
             gCourseEndFlags &= ~0x8000;

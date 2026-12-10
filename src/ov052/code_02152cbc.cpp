@@ -82,8 +82,8 @@ void CourseScene::InitUpperFileIdSetup() {
     SetSlotEntryById(slotEntryIds[1], 1);
     SetSlotPositionAndCopyFlag(0, 0, 0);
     SetSlotPositionAndCopyFlag(1, 0, 0);
-    data_ov000_020cadfc[0] = 0;
-    data_ov000_020cadfc[1] = 0;
+    gVerticalScrollOffsets[0] = 0;
+    gVerticalScrollOffsets[1] = 0;
     ResetSoundState();
     func_0201de54(data_02085a5c);
     gLayoutFiles[0] = (LayoutFile *) data_ov000_020ca8d4;

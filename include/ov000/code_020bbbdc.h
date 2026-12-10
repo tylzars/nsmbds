@@ -48,7 +48,7 @@ struct Unk020bbbdcJ {
     /* 04 */ s32 mBottomLimit;
     /* 08 */ s32 mLeftLimit;
     /* 0c */ s32 mRightLimit;
-    /* 10 */ s32 mUnk_10;
+    /* 10 */ s32 mScrollPerCall;
 };
 
 struct ImageStep {
@@ -79,7 +79,7 @@ extern s32 data_ov000_020cae14[];
 extern u16 data_ov000_020cacb0;
 extern u8 gIsAlternateFollowActive[];
 extern s32 data_ov000_020cacf4;
-extern s32 data_ov000_020cacfc;
-extern u8 data_ov000_020cace8[];
+extern s32 gHorizontalScrollOffset;
+extern u8 gIsAutoScrollActive[];
 extern s32 gDisplayLayerMask;
-extern s32 data_ov000_020c7b48[];
+extern s32 gParallaxFactors[];

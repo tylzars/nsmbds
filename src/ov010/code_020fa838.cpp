@@ -64,7 +64,7 @@ BOOL UpdateEdgeYOffset(s32 firstX, s32 secondX) {
                 gZoomYOffset = -0x60000;
             }
         }
-        data_ov000_020cacfc = gZoomYOffset - v3;
+        gHorizontalScrollOffset = gZoomYOffset - v3;
         return 1;
     }
     if (secondX < leftLimit + 0x10000 || rightLimit - 0x10000 < secondX) {
@@ -74,10 +74,10 @@ BOOL UpdateEdgeYOffset(s32 firstX, s32 secondX) {
                 gZoomYOffset = -0x60000;
             }
         }
-        data_ov000_020cacfc = gZoomYOffset - v3;
+        gHorizontalScrollOffset = gZoomYOffset - v3;
         return 1;
     }
-    data_ov000_020cacfc = gZoomYOffset - v3;
+    gHorizontalScrollOffset = gZoomYOffset - v3;
     return 0;
 }
 
@@ -130,7 +130,7 @@ void AdvanceEdgeZoom(void) {
                     gZoomDecreasePerCall = 0x10000;
                 }
             }
-            data_ov000_020cacfc = gZoomYOffset - (gHorizontalScrolls[0].mMainScroll - gViewLeft[0]);
+            gHorizontalScrollOffset = gZoomYOffset - (gHorizontalScrolls[0].mMainScroll - gViewLeft[0]);
         }
         gZoom[0] = zoom;
     }
@@ -149,8 +149,8 @@ void AdvanceZoomToNormal(void) {
         gZoomState = ZOOM_STATE_EDGE;
         return;
     }
-    yOffset = gTileMapView->ApproachZero(data_ov000_020cacfc, 0x800);
-    data_ov000_020cacfc = yOffset;
+    yOffset = gTileMapView->ApproachZero(gHorizontalScrollOffset, 0x800);
+    gHorizontalScrollOffset = yOffset;
     zoom = gZoom[0] - 16;
     if (zoom < 0x1000) {
         zoom = 0x1000;
