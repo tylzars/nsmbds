@@ -576,7 +576,9 @@ public:
     /* 328c */ NoTouchDie mNoTouchDice[5];
     /* 33cc */ s16 mState;
     /* 33ce */ s16 mTimer;
-    /* 33d0 */ s16 mUnk_33d0[5];
+    /* 33d0 */ s16 mUnk_33d0;
+    /* 33d2 */ s16 mUnk_33d2[2];
+    /* 33d6 */ s16 mUnk_33d6[2];
     /* 33da */ s16 mAlternatingFrames;
     /* 33dc */ s16 mShownHighestTallyCount;
     /* 33de */ u8 mUnk_33de;
