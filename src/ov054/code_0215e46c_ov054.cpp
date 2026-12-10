@@ -129,14 +129,14 @@ void CourseScene::InitCourseSetup() {
     ((SubScreen *) &mSubScreen)->InitSubScreen();
     u16 v7 = 0;
     GXS_LoadBGPltt(&v7, 0, 2);
-    gSceneDriver = (WorldObject *) CreateWithStartValues(PROCESS_KIND_SCENE_DRIVER, 0, NULL, NULL, NULL, NULL);
+    gSceneDriver = (ReactiveObject *) CreateWithStartValues(PROCESS_KIND_SCENE_DRIVER, 0, NULL, NULL, NULL, NULL);
     InitColliderList();
     gListTail = NULL;
     gListHead = NULL;
     gLineTail = NULL;
     gLineHead = NULL;
     ClearFileTableLoadedFlags();
-    gObjVramLoadOffset = (u32) gSavedObjVramLoadOffset;
+    gObjVramLoadOffset = gSavedObjVramLoadOffset;
     RestoreFramePaletteVramState();
     mEmitterManagers.InitEmitterManagers(0);
     func_ov000_020a16f0();

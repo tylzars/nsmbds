@@ -26,7 +26,8 @@ typedef struct Unk0208b77c {
 extern Unk0208b77c gZeroRotation;
 
 class WorldObject;
-extern WorldObject *gSceneDriver;
+class ReactiveObject;
+extern ReactiveObject *gSceneDriver;
 
 typedef struct PathEntry {
     /* 00 */ s32 mLength;
@@ -165,8 +166,7 @@ extern volatile s32 gBuiltWindowEdgeTableIndex;
 
 typedef struct Unk020859a4 Unk020859a4;
 
-typedef struct Unk02087710 Unk02087710;
-extern Unk02087710 *gSavedObjVramLoadOffset;
+extern u32 gSavedObjVramLoadOffset;
 
 extern s32 gSubBgScrollHorizontal;
 

@@ -1107,7 +1107,7 @@ Unk020c6d44 gPausePanelByPage[10] = {{1, 0}, {2, 1}, {4, 0}, {2, 1}, {2, 1}, {2,
 u8 data_ov000_020ca87c;
 u8 gTimeRemainingGateFlags;
 u8 gMenuNumberPageIsOptionsLayout;
-WorldObject *gSceneDriver;
+ReactiveObject *gSceneDriver;
 u32 gSavedFramePlttVramState[2];
 ChoicePanel gChoicePanel;
 u8 gMenuChoiceIndex;

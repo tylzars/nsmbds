@@ -30,7 +30,7 @@ void LineAttachment::InitOwner(WorldObject *owner, u8 layer) {
 }
 
 void LineAttachment::SetupPosition(Vector *position, u8 layer) {
-    mOwner = (ReactiveObject *) gSceneDriver;
+    mOwner = gSceneDriver;
     mPosition = position;
     mLayer = layer;
     mAttachFlags = 0;

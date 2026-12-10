@@ -146,7 +146,7 @@ u16 gSubFirstNextIndex;
 u16 gSubSecondNextIndex;
 s32 gInverseZoomX;
 u32 gMainPrevMatrixRecordCount;
-Unk02087710 *gSavedObjVramLoadOffset;
+u32 gSavedObjVramLoadOffset;
 s32 gSubMatrixRecordCount;
 s32 gInverseZoomY;
 u32 gObjVramLoadOffset;

@@ -172,7 +172,7 @@ void LoadOverlayAndSetHandlers(u32 b) {
     isMultiBootChild = ConnectionMB_IsMultiBootChild();
     InitSoundEngineWithZero();
     if (isMultiBootChild != 0) {
-        SetCaptureOutputFromLevel((u8) ((u32 *) &gSaveCache.mValueTableBlock.mPackedValues[13][7])[17]);
+        SetCaptureOutputFromLevel((u8) gSaveCache.mSlotIndexBlock.mCaptureOutputLevel);
     }
     InitFileIdRangeInsideOverlay(isMultiBootChild);
     if (isMultiBootChild == 0) {

@@ -3,11 +3,12 @@
 #include "types.h"
 #include "main/code_0201fb30.h"
 
+struct OamSourceEntry;
 struct SubScreenPanel;
 
 typedef void (SubScreenPanel::*SubScreenPanelIndexFn)(s32);
 
-extern void *gLivesDigitEntriesByCharacter[];
+extern OamSourceEntry *gLivesDigitEntriesByCharacter[];
 extern void *gProgressMarkerEntriesByCharacter[];
 extern u32 gDecimalPlaceValues[];
 extern void *gWorldAndNodeKindEntries[24];

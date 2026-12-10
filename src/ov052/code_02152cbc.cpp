@@ -125,14 +125,14 @@ void CourseScene::InitUpperFileIdSetup() {
     ((SubScreen *) &mSubScreen)->InitSubScreen();
     s16 v10 = 0;
     GXS_LoadBGPltt(&v10, 0, 2);
-    gSceneDriver = (WorldObject *) CreateWithStartValues(PROCESS_KIND_SCENE_DRIVER, 0, NULL, NULL, NULL, NULL);
+    gSceneDriver = (ReactiveObject *) CreateWithStartValues(PROCESS_KIND_SCENE_DRIVER, 0, NULL, NULL, NULL, NULL);
     InitColliderList();
     gListTail = NULL;
     gListHead = NULL;
     gLineTail = NULL;
     gLineHead = NULL;
     ClearFileTableLoadedFlags();
-    gObjVramLoadOffset = (u32) gSavedObjVramLoadOffset;
+    gObjVramLoadOffset = gSavedObjVramLoadOffset;
     RestoreFramePaletteVramState();
     func_ov000_020a16f0();
     LoadCompressedFileInto(FILE_DAT_2D_D_2D_UI_O_2P_GAME_IN_O_UD_NCL_BIN, OBJ_PLTT_PTR);

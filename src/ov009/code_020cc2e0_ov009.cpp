@@ -2938,7 +2938,7 @@ void TitleSequence::LoadBgGraphics() {
 void TitleSequence::LoadObjFileTablesAndPalette() {
     data_02085e0c = 0;
     ClearFileTableLoadedFlags();
-    gObjVramLoadOffset = (u32) gSavedObjVramLoadOffset;
+    gObjVramLoadOffset = gSavedObjVramLoadOffset;
     LoadFileTableToObjVramOnce(4);
     LoadFileTableToObjVramOnce(5);
     LoadMainObjPalette(0x778, 0, 1);

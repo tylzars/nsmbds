@@ -246,7 +246,7 @@ void EndResetHook::NotifyEndFadeRequestCleared() {
     if (gIsSoundEngineReady != 0) {
         SetPlayableSeqCounts();
     }
-    SetCaptureOutputFromLevel((u8) ((u32 *) &gSaveCache.mValueTableBlock.mPackedValues[13][7])[17]);
+    SetCaptureOutputFromLevel((u8) gSaveCache.mSlotIndexBlock.mCaptureOutputLevel);
 }
 #pragma thumb off
 

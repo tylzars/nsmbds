@@ -1936,7 +1936,7 @@ void SetJointTranslation(NNSG3dJntAnmResult *a, Unk0213746cC *b) {
 void ConcatJointRotation(NNSG3dJntAnmResult *a, Rotation *rotation) {
     a->mFlag &= ~2;
     WriteRotationsYXZ(&gScratchMatrix, rotation->mAngleX, rotation->mAngleY, rotation->mAngleZ);
-    MTX_Concat33(&a->mRot, (MtxFx33 *) &gScratchMatrix, &a->mRot);
+    MTX_Concat33(&a->mRot, &gScratchMatrix.mAxes, &a->mRot);
 }
 
 void WriteTireNodeOffsetsAndRotations(NNSG3dRS *a) {

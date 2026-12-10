@@ -66,7 +66,7 @@ static inline SubScreenPanelIndexFn func_ov000_020ca04c_inline() {
     return &SubScreenPanel::AdvanceFadeOutAfterTimer;
 }
 
-void *gLivesDigitEntriesByCharacter[2] = {gLivesDigitEntriesCharacterZero, gLivesDigitEntriesCharacterOne};
+OamSourceEntry *gLivesDigitEntriesByCharacter[2] = {gLivesDigitEntriesCharacterZero, gLivesDigitEntriesCharacterOne};
 
 static inline SubScreenPanelIndexFn func_ov000_020ca0ec_inline() {
     return &SubScreenPanel::RefreshBoxScaleFromTable;
@@ -396,8 +396,8 @@ void SubScreenPanel::RefreshSlotPanel(s32 slot) {
 
     if (!func_020c03c8_inline1()) {
         WriteDecimalDigitTiles(gScoreDigitEntries, gDecimalDigitEntryLists, GetScore(slot), 8, 1);
-        WriteDecimalDigitTiles((OamSourceEntry *) gLivesDigitEntriesByCharacter[gCharacterIndex],
-                               gDecimalDigitEntryLists, func_02020570(slot), 2, 3);
+        WriteDecimalDigitTiles(gLivesDigitEntriesByCharacter[gCharacterIndex], gDecimalDigitEntryLists,
+                               func_02020570(slot), 2, 3);
     } else {
         slotWins = gWinsBySlot[slot];
         otherSlotWins = gWinsBySlot[slot ^ 1];

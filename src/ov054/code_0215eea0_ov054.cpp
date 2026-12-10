@@ -41,7 +41,7 @@ void CourseIntroScreen::LoadCourseFiles() {
         LoadFileTableToObjVramOnce(16);
     }
     RunCallbacksAndSavePaletteState();
-    gSavedObjVramLoadOffset = (__typeof__(gSavedObjVramLoadOffset)) gObjVramLoadOffset;
+    gSavedObjVramLoadOffset = gObjVramLoadOffset;
     gTileMapView->LoadFilesAndUploadBgPalettes();
     gTileMapView->SetGraphicsModeAndBgControl();
     gAcquiredLayoutFile = AcquireHeapFileInActiveSlots(FILE_UISTUDIO_UI_O_1P_GAME_IN_U_BNCL, 0);

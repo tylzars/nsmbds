@@ -28,7 +28,7 @@ typedef struct GameInfoEntry {
     /* 220 */ u8 mUnk_220[0x16];
     /* 236 */ u8 mUnk_236;
     /* 237 */ u8 mUnk_237;
-    /* 238 */ u8 mUnk_238[0x60];
+    /* 238 */ u16 mUnk_238[0x30];
     /* 298 */ u8 mUnk_298[0xc0];
     /* 358 */ u8 mUnk_358;
     /* 359 */ u8 mUnk_359;
