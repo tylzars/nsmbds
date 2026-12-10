@@ -89,7 +89,7 @@ const TileRecord gTwoSubCanvasTileRecords[4] = {{0x0, 0x0, 0x0, 0x0, 0xc0004000}
                                                 {0x10, 0x0, 0x40, 0x0, 0xc0004000},
                                                 {0x18, 0x0, 0x60, 0x0, 0x80000000}};
 
-void TextPanel::SetupTwoSubCanvases(u32 b, u32 c) {
+void TextPanel::SetupTwoSubCanvases(u32 isSelectedOpponentKindZero, u32 c) {
     s32 firstEntryIndex;
     s32 secondEntryIndex;
     Unk02015258 *canvas;
@@ -103,12 +103,12 @@ void TextPanel::SetupTwoSubCanvases(u32 b, u32 c) {
         SetCanvasTileRecords(canvas, gTwoSubCanvasTileRecords, 4);
         canvas->mFirstLineRow = ComputeFirstLineRow(0x20, CountCanvasLines(canvas), 0);
         canvas->mAlignment = 1;
-        if (b != 0 && c != 0) {
+        if (isSelectedOpponentKindZero != 0 && c != 0) {
             canvas->mColorPaletteIndices[0] = 0xd;
         } else {
             canvas->mColorPaletteIndices[0] = 0xb;
         }
-        WriteSubOamSourceEntries(gTwoSubCanvasTileRecords, 4, mOamEntries, 0x100, (u16) b, 0);
+        WriteSubOamSourceEntries(gTwoSubCanvasTileRecords, 4, mOamEntries, 0x100, (u16) isSelectedOpponentKindZero, 0);
     }
     secondEntryIndex = 1;
     canvas = CreateCanvasFromEntry(GetTextRenderer(), (u32) func_02017a90_inline4(0x2e00), 0x1c, 4, mMessages,
@@ -117,12 +117,13 @@ void TextPanel::SetupTwoSubCanvases(u32 b, u32 c) {
         SetCanvasTileRecords(canvas, gTwoSubCanvasTileRecords, 4);
         canvas->mFirstLineRow = ComputeFirstLineRow(0x20, CountCanvasLines(canvas), 0);
         canvas->mAlignment = 1;
-        if (b == 0 && c != 0) {
+        if (isSelectedOpponentKindZero == 0 && c != 0) {
             canvas->mColorPaletteIndices[0] = 0xd;
         } else {
             canvas->mColorPaletteIndices[0] = 0xb;
         }
-        WriteSubOamSourceEntries(gTwoSubCanvasTileRecords, 4, &mOamEntries[4], 0x170, (u16) (b ? 0 : 1), 0);
+        WriteSubOamSourceEntries(gTwoSubCanvasTileRecords, 4, &mOamEntries[4], 0x170,
+                                 (u16) (isSelectedOpponentKindZero ? 0 : 1), 0);
     }
     mFirstPositionX = 0;
     mFirstPositionY = 0;

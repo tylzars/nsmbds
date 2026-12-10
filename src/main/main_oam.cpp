@@ -159,7 +159,7 @@ Unk02087fe0 gSubOamRecords[128];
 OamSourceEntry gSubEntryPool[128];
 OamSourceEntry gMainEntryPool[128];
 
-BOOL AddMainOamEntriesWithScale(OamSourceEntry *entries, s32 anchorColumn, s32 anchorRow, s32 flags, u8 e,
+BOOL AddMainOamEntriesWithScale(OamSourceEntry *entries, s32 anchorColumn, s32 anchorRow, s32 flags, u8 addend,
                                 u8 listRecordIndex, PlaneVector *scale, u16 angle, RotationCenter *rotationCenter,
                                 u8 optionBits) {
     MtxFx22 matrix;
@@ -171,7 +171,7 @@ BOOL AddMainOamEntriesWithScale(OamSourceEntry *entries, s32 anchorColumn, s32 a
         matrix.mElements[3] = FX_Div(matrix.mElements[3], scale->mY);
     }
     if (flags & 4 || matrix.mElements[0] == 0x1000 && matrix.mElements[3] == 0x1000 && angle == 0) {
-        return AddMainOamEntriesUnscaled(entries, anchorColumn, anchorRow, flags, e, listRecordIndex, optionBits);
+        return AddMainOamEntriesUnscaled(entries, anchorColumn, anchorRow, flags, addend, listRecordIndex, optionBits);
     }
     flipBits = (flags & 3) << 12;
     if ((entries->mUnk_02 ^ flipBits) & 0x1000) {
@@ -194,14 +194,14 @@ BOOL AddMainOamEntriesWithScale(OamSourceEntry *entries, s32 anchorColumn, s32 a
             pivot.mCenterY = rotationCenter->mCenterY;
         }
         Unk0200c600A pivotCopy = pivot;
-        return func_0200c7d4(entries, anchorColumn, anchorRow, flags, e, listRecordIndex, matrix.mElements, -1, angle,
-                             &pivotCopy, optionBits);
+        return func_0200c7d4(entries, anchorColumn, anchorRow, flags, addend, listRecordIndex, matrix.mElements, -1,
+                             angle, &pivotCopy, optionBits);
     } else {
-        return AddMainOamEntriesWithMatrix(entries, anchorColumn, anchorRow, flags, e, listRecordIndex,
+        return AddMainOamEntriesWithMatrix(entries, anchorColumn, anchorRow, flags, addend, listRecordIndex,
                                            matrix.mElements, -1, optionBits);
     }
 }
-void AddMainOamEntriesScrolled(OamSourceEntry *entries, s32 anchorColumn, s32 anchorRow, u8 flags, u8 e,
+void AddMainOamEntriesScrolled(OamSourceEntry *entries, s32 anchorColumn, s32 anchorRow, u8 flags, u8 addend,
                                u8 listRecordIndex, PlaneVector *scale, u16 angle, RotationCenter *rotationCenter,
                                u8 optionBits) {
     s32 matrix[4];
@@ -235,7 +235,7 @@ void AddMainOamEntriesScrolled(OamSourceEntry *entries, s32 anchorColumn, s32 an
         matrix[3] = FX_Div(matrix[3], scale->mY);
     }
     if ((flags & 4) || (matrix[0] == 0x1000 && matrix[3] == 0x1000 && angle == 0)) {
-        AddMainOamEntriesUnscaled(entries, anchorColumn, anchorRow, flags, e, listRecordIndex, optionBits);
+        AddMainOamEntriesUnscaled(entries, anchorColumn, anchorRow, flags, addend, listRecordIndex, optionBits);
         return;
     }
     flipBits = (flags & 3) << 12;
@@ -264,15 +264,15 @@ void AddMainOamEntriesScrolled(OamSourceEntry *entries, s32 anchorColumn, s32 an
             pivot.mCenterY = rotationCenter->mCenterY;
         }
         Unk0200c600A pivotCopy = pivot;
-        func_0200c7d4(entries, anchorColumn, anchorRow, flags, e, listRecordIndex, matrix, matrixIndex, angle,
+        func_0200c7d4(entries, anchorColumn, anchorRow, flags, addend, listRecordIndex, matrix, matrixIndex, angle,
                       &pivotCopy, optionBits);
     } else {
-        AddMainOamEntriesWithMatrix(entries, anchorColumn, anchorRow, flags, e, listRecordIndex, matrix, matrixIndex,
-                                    optionBits);
+        AddMainOamEntriesWithMatrix(entries, anchorColumn, anchorRow, flags, addend, listRecordIndex, matrix,
+                                    matrixIndex, optionBits);
     }
 }
 
-BOOL AddMainOamEntriesUnscaled(OamSourceEntry *entries, s32 anchorColumn, s32 anchorRow, s32 flags, u8 e,
+BOOL AddMainOamEntriesUnscaled(OamSourceEntry *entries, s32 anchorColumn, s32 anchorRow, s32 flags, u8 addend,
                                u8 listRecordIndex, u8 optionBits) {
     OamSourceEntry entry;
     u32 flipBits;
@@ -317,7 +317,7 @@ BOOL AddMainOamEntriesUnscaled(OamSourceEntry *entries, s32 anchorColumn, s32 an
                     entry.mX = x;
                     entry.mY = y;
                     entry.mUnk_00 |= (entries->mUnk_00 & 0x30000000) ^ flipBits;
-                    entry.mL = e + entries->mL;
+                    entry.mL = addend + entries->mL;
                     entry.mP = flagsBits4To5;
                     entry.mM = flagsBits6To7;
                     if (flags & 8) {
@@ -348,7 +348,7 @@ BOOL AddMainOamEntriesUnscaled(OamSourceEntry *entries, s32 anchorColumn, s32 an
     return TRUE;
 }
 
-BOOL AddMainOamEntriesWithMatrix(OamSourceEntry *entries, s32 anchorColumn, s32 anchorRow, s32 flags, u8 e,
+BOOL AddMainOamEntriesWithMatrix(OamSourceEntry *entries, s32 anchorColumn, s32 anchorRow, s32 flags, u8 addend,
                                  u8 listRecordIndex, s32 *matrixValues, s32 matrixIndex, u8 optionBits) {
     s32 x;
     u32 sizeIndex;
@@ -421,7 +421,7 @@ BOOL AddMainOamEntriesWithMatrix(OamSourceEntry *entries, s32 anchorColumn, s32 
                     entry.mX = x;
                     entry.mY = y;
                     entry.mA = matrixSlot;
-                    entry.mL = e + entries->mL;
+                    entry.mL = addend + entries->mL;
                     entry.mP = flagsBits4To5;
                     entry.mM = flagsBits6To7;
                     if (flags & 8) {

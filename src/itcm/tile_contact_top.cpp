@@ -77,7 +77,7 @@ u32 TileContact::ProbeTopTileSpan(const TileBoundsRecord *bounds, u32 requestFla
 u32 TileContact::ProbeTopTile(s32 b, s32 c, u32 requestFlags) {
     s32 positionY;
     s32 probeY;
-    s32 v;
+    s32 passesTileTest;
     s32 yMask;
     Vector *position;
     u16 tileX;
@@ -88,7 +88,7 @@ u32 TileContact::ProbeTopTile(s32 b, s32 c, u32 requestFlags) {
     s32 cellX;
     s32 cellY;
     u32 tileTestMask;
-    s32 p;
+    s32 tableKind;
     s32 q;
     s32 r;
     s32 a;
@@ -106,7 +106,7 @@ u32 TileContact::ProbeTopTile(s32 b, s32 c, u32 requestFlags) {
         mTopTileValue = tileValue;
     }
     result = 0;
-    v = 0;
+    passesTileTest = 0;
     cellNegY = (tileY & 0xfff0) << 12;
     cellX = (tileX & 0xfff0) << 12;
     cellY = -cellNegY;
@@ -127,14 +127,14 @@ u32 TileContact::ProbeTopTile(s32 b, s32 c, u32 requestFlags) {
             CollectCoinTile(tileX, tileY, tileValue, &cellCenter);
         }
     } else if ((requestFlags & 0x02002000) == 0x02002000 && (tileValue & 0x1c0000) && !(tileValue & 0x20000000)) {
-        p = 1;
+        tableKind = 1;
         if (tileValue & 0x40000) {
-            p = 0;
+            tableKind = 0;
         }
         if (tileValue & 0x80000) {
-            p = 2;
+            tableKind = 2;
         }
-        WriteTileAndBreakBlock(cellX, cellY, tileValue & 0xff, p, 3, mOwnerSlot, GetOwnerGroup());
+        WriteTileAndBreakBlock(cellX, cellY, tileValue & 0xff, tableKind, 3, mOwnerSlot, GetOwnerGroup());
         if (GetOwnerGroup() == 1) {
             AddGaugeValueClamped(mOwnerSlot, 10);
         }
@@ -168,27 +168,27 @@ u32 TileContact::ProbeTopTile(s32 b, s32 c, u32 requestFlags) {
             }
             if (tileValue & 0x8000000) {
                 if ((tileValue & 0xf) & (1 << (((tileX & 8) >> 3) + ((tileY & 8) >> 2)))) {
-                    v = 1;
+                    passesTileTest = 1;
                     yMask = 0x7000;
                 }
             } else {
                 yMask = 0xf000;
-                v = 1;
+                passesTileTest = 1;
             }
             q = tileValue & 0x80000400;
             if (q != 0 && (tileValue & 0xf000) != 0x3000) {
                 r = mPrevPos.mY;
                 if (r != 0) {
                     if (-r > cellNegY) {
-                        v = 0;
+                        passesTileTest = 0;
                     }
                 } else if (mOwner != NULL) {
                     if (-mOwner->mPrevPos.y > cellNegY) {
-                        v = 0;
+                        passesTileTest = 0;
                     }
                 }
             }
-            if (v != 0) {
+            if (passesTileTest != 0) {
                 if (q != 0) {
                     result |= 0x40000000;
                 } else {

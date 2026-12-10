@@ -10,13 +10,13 @@
 #include "code_01ffb720.h"
 
 void DrawTexturedStrip(Unk02021338 *translationSource) {
-    u16 *p = gStripPoints;
-    u32 *q = gStripTextureCoords;
+    u16 *pointCursor = gStripPoints;
+    u32 *coordCursor = gStripTextureCoords;
     s32 stripPointCount = gStripPointCount;
     s32 pairCount = stripPointCount >> 1;
     s32 i;
     MtxFx43 *viewMatrix = &gViewMatrix;
-    if (p == NULL || q == NULL || stripPointCount < 4 || (stripPointCount & 1) != 0) {
+    if (pointCursor == NULL || coordCursor == NULL || stripPointCount < 4 || (stripPointCount & 1) != 0) {
         return;
     }
     NNS_G3dGeFlushBuffer();
@@ -39,50 +39,50 @@ void DrawTexturedStrip(Unk02021338 *translationSource) {
     reg_G3_TEXIMAGE_PARAM = gStripTextureImageParam;
     reg_G3_TEXPLTT_BASE = gStripTexturePaletteBase;
     reg_G3_BEGIN_VTXS = 3;
-    reg_G3_TEXCOORD = q[0];
-    reg_G3_VTX_16 = p[0] | (p[1] << 16);
+    reg_G3_TEXCOORD = coordCursor[0];
+    reg_G3_VTX_16 = pointCursor[0] | (pointCursor[1] << 16);
     reg_G3_VTX_16 = 0;
-    reg_G3_TEXCOORD = q[1];
-    reg_G3_VTX_XY = p[2] | (p[3] << 16);
-    q += 2;
-    p += 4;
+    reg_G3_TEXCOORD = coordCursor[1];
+    reg_G3_VTX_XY = pointCursor[2] | (pointCursor[3] << 16);
+    coordCursor += 2;
+    pointCursor += 4;
     for (i = 1; i < pairCount; i++) {
-        reg_G3_TEXCOORD = q[0];
-        reg_G3_VTX_XY = p[0] | (p[1] << 16);
-        reg_G3_TEXCOORD = q[1];
-        reg_G3_VTX_XY = p[2] | (p[3] << 16);
-        q += 2;
-        p += 4;
+        reg_G3_TEXCOORD = coordCursor[0];
+        reg_G3_VTX_XY = pointCursor[0] | (pointCursor[1] << 16);
+        reg_G3_TEXCOORD = coordCursor[1];
+        reg_G3_VTX_XY = pointCursor[2] | (pointCursor[3] << 16);
+        coordCursor += 2;
+        pointCursor += 4;
     }
     reg_G3_END_VTXS = 0;
 }
 
 void DrawTexturedStripVertices(void) {
-    u16 *p = gStripPoints;
+    u16 *pointCursor = gStripPoints;
     s32 stripPointCount = gStripPointCount;
-    u32 *q = gStripTextureCoords;
+    u32 *coordCursor = gStripTextureCoords;
     s32 pairCount = stripPointCount >> 1;
     s32 i;
-    if (p == NULL || q == NULL || stripPointCount < 4 || (stripPointCount & 1) != 0) {
+    if (pointCursor == NULL || coordCursor == NULL || stripPointCount < 4 || (stripPointCount & 1) != 0) {
         return;
     }
     reg_G3_TEXIMAGE_PARAM = gStripTextureImageParam;
     reg_G3_TEXPLTT_BASE = gStripTexturePaletteBase;
     reg_G3_BEGIN_VTXS = 3;
-    reg_G3_TEXCOORD = q[0];
-    reg_G3_VTX_16 = p[0] | (p[1] << 16);
+    reg_G3_TEXCOORD = coordCursor[0];
+    reg_G3_VTX_16 = pointCursor[0] | (pointCursor[1] << 16);
     reg_G3_VTX_16 = 0;
-    reg_G3_TEXCOORD = q[1];
-    reg_G3_VTX_XY = p[2] | (p[3] << 16);
-    q += 2;
-    p += 4;
+    reg_G3_TEXCOORD = coordCursor[1];
+    reg_G3_VTX_XY = pointCursor[2] | (pointCursor[3] << 16);
+    coordCursor += 2;
+    pointCursor += 4;
     for (i = 1; i < pairCount; i++) {
-        reg_G3_TEXCOORD = q[0];
-        reg_G3_VTX_XY = p[0] | (p[1] << 16);
-        reg_G3_TEXCOORD = q[1];
-        reg_G3_VTX_XY = p[2] | (p[3] << 16);
-        q += 2;
-        p += 4;
+        reg_G3_TEXCOORD = coordCursor[0];
+        reg_G3_VTX_XY = pointCursor[0] | (pointCursor[1] << 16);
+        reg_G3_TEXCOORD = coordCursor[1];
+        reg_G3_VTX_XY = pointCursor[2] | (pointCursor[3] << 16);
+        coordCursor += 2;
+        pointCursor += 4;
     }
     reg_G3_END_VTXS = 0;
 }
@@ -92,7 +92,7 @@ void SetNodeTranslationAndRotateZ(NNSG3dRS *renderState) {
     u16 *nodeRecord;
     NNSG3dJntAnmResult *nodeAnimResult;
     u8 *userData;
-    MtxFx43 m;
+    MtxFx43 rotationMatrix;
     u8 *dict = (u8 *) renderState->mResNodeInfo;
 
     if ((renderState->mFlag & 0x10) != 0) {
@@ -123,9 +123,9 @@ void SetNodeTranslationAndRotateZ(NNSG3dRS *renderState) {
         return;
     }
     *nodeRecord &= ~2;
-    MTX_Copy33To43_(&nodeAnimResult->mRot, &m);
+    MTX_Copy33To43_(&nodeAnimResult->mRot, &rotationMatrix);
     WriteRotationMatrixZ(&gScratchMatrix, *(s16 *) (userData + 0xb98));
-    MTX_Concat43(&m, &gScratchMatrix, &gScratchMatrix);
+    MTX_Concat43(&rotationMatrix, &gScratchMatrix, &gScratchMatrix);
     CopyMatrix(gScratchMatrix.mAxes.mElements, nodeAnimResult->mRot.mElements);
 }
 

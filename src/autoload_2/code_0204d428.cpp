@@ -75,9 +75,9 @@ s32 WrapValueOnceIntoRange(s32 value, s32 endA, s32 endB) {
     s32 span = endB - endA;
 
     if (span < 0) {
-        s32 t = endA;
+        s32 swapTemp = endA;
         endA = endB;
-        endB = t;
+        endB = swapTemp;
         span = endB - endA;
     }
     if (value < endA) {

@@ -21,9 +21,9 @@
 #include "code_0206320c.h"
 #include "code_02067258.h"
 
-static inline void func_ov129_020f9c68_inline(LivePool *livePool, PlaneVector *startPos, s16 c) {
+static inline void func_ov129_020f9c68_inline(LivePool *livePool, PlaneVector *startPos, s16 playerIndex) {
     PlaneVector v1 = *startPos;
-    livePool->StartFirstFreeSlotAtPos(&v1, c);
+    livePool->StartFirstFreeSlotAtPos(&v1, playerIndex);
 }
 
 RisingToken::RisingToken() {}

@@ -552,7 +552,7 @@ void PaddleBallScene::DrawBall(s32 ballIndex) {
     s32 imageNumber;
     s32 line;
     s32 imageGroup;
-    s32 v3;
+    s32 drawPriority;
     s32 drawScale;
 
     if (mBalls[ballIndex].mIsVisible == 0) {
@@ -560,7 +560,7 @@ void PaddleBallScene::DrawBall(s32 ballIndex) {
     }
     imageGroup = mBalls[ballIndex].mImageGroup;
     imageIndex = mBalls[ballIndex].mImageIndex;
-    v3 = 0;
+    drawPriority = 0;
     if (mBalls[ballIndex].mUsesSecondImageSet != 0) {
         imageNumber = gSecondSetImageIndices[imageGroup][imageIndex];
     } else {
@@ -579,22 +579,22 @@ void PaddleBallScene::DrawBall(s32 ballIndex) {
         line = -32 - ((mBalls[ballIndex].mPosY - mBalls[ballIndex].mHeightOffsetY) >> 12);
     }
     if (imageGroup == 4) {
-        v3 = 2;
+        drawPriority = 2;
     }
     if (imageGroup != 3 && imageGroup != 4) {
         drawScale = (mBalls[ballIndex].mHeightOffsetY >> 7) + 4096;
         if (mBalls[ballIndex].mHasMissed != 0) {
             drawScale = 4096;
-            v3 = 0;
+            drawPriority = 0;
         }
         if (drawScale <= 2048) {
             drawScale = 2048;
         }
         s32 scaleMatrix[4];
         data_02080304_inline4(scaleMatrix, 0, drawScale);
-        DrawMatrixEntryOnBoth(gBallImageTable[imageNumber], column, line, -1, v3, scaleMatrix);
+        DrawMatrixEntryOnBoth(gBallImageTable[imageNumber], column, line, -1, drawPriority, scaleMatrix);
     } else {
-        DrawEntriesOnBoth(gBallImageTable[imageNumber], column, line, -1, v3);
+        DrawEntriesOnBoth(gBallImageTable[imageNumber], column, line, -1, drawPriority);
     }
 }
 

@@ -56,7 +56,7 @@ u32 SetFlatItemIndexAndEntryIdFromId(u32 entryId) {
     return 1;
 }
 
-u32 ResolveEntryAtPositionForSlot(s32 positionX, s32 b, s32 slot) {
+u32 ResolveEntryAtPositionForSlot(s32 positionX, s32 positionY, s32 slot) {
     s32 x;
     s32 entryCount;
     s32 y;
@@ -67,7 +67,7 @@ u32 ResolveEntryAtPositionForSlot(s32 positionX, s32 b, s32 slot) {
     CourseEntry *entry;
     s32 i;
     positionX &= gWrapMask;
-    b = -b;
+    positionY = -positionY;
     entry = GetEntries();
     entryCount = GetEntryCount();
     for (i = 0; i < entryCount; i++, entry++) {
@@ -119,11 +119,11 @@ u32 ResolveEntryAtPositionForSlot(s32 positionX, s32 b, s32 slot) {
         if (positionX >= x) {
             continue;
         }
-        if (y > b) {
+        if (y > positionY) {
             continue;
         }
         y += height;
-        if (b >= y) {
+        if (positionY >= y) {
             continue;
         }
         if (flags & 8) {
@@ -217,12 +217,12 @@ void func_0201e808(u8 a) {
 }
 
 u32 func_0201e744(void) {
-    s32 v;
+    s32 itemInSubgroup;
     ObjectArgument argumentRecord;
     u32 argumentWord;
     if (gTimeRemaining + 0xfff >> 12 != 0) {
-        if (SplitFlatItemIndex(gFlatItemIndex, NULL, NULL, &v)) {
-            s32 tableValue = data_0208b0f4[v];
+        if (SplitFlatItemIndex(gFlatItemIndex, NULL, NULL, &itemInSubgroup)) {
+            s32 tableValue = data_0208b0f4[itemInSubgroup];
             if (tableValue == 0xff || tableValue < 0x70 && tableValue != gRememberedSeqId) {
                 StopSeqIfNoRequestAndSetLoadPending(30);
             }

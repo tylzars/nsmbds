@@ -1460,11 +1460,11 @@ _ZGVv1$3862 kind:bss addr:0x020cbfe4 local
 gTenPaletteData kind:bss addr:0x020cbfe8
 gTenPaletteSize kind:bss addr:0x020cbfec
 gMenuOptionGraphicsData kind:bss addr:0x020cbff0
-_ZGVv2$3867 kind:bss addr:0x020cbff4 local
+_ZGVmenuOpenHandlers$3867 kind:bss addr:0x020cbff4 local
 _ZGVv1$3925 kind:bss addr:0x020cbff8 local
 v1$3862 kind:bss addr:0x020cbffc local
 gSubScreenStateBySlot kind:bss addr:0x020cc004
-v2$3867 kind:bss addr:0x020cc00c local
+menuOpenHandlers$3867 kind:bss addr:0x020cc00c local
 v1$3925 kind:bss(size=0x58) addr:0x020cc05c local
 gSubBg3ScreenIndex kind:bss(size=0x1) addr:0x020cc0b4
 gStarCoinPulseFlags kind:bss(size=0x1) addr:0x020cc0b8

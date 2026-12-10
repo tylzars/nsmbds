@@ -135,7 +135,7 @@ BOOL AddSubOamEntriesWithMatrix(OamSourceEntry *entries, s32 anchorColumn, s32 a
     s32 height;
     Unk02087fe0 *matrixRecords;
     u16 matrixIndex;
-    BoundsRect v1[2];
+    BoundsRect matrixBounds[2];
     u32 sizeTableIndex;
     s32 y;
 
@@ -143,7 +143,7 @@ BOOL AddSubOamEntriesWithMatrix(OamSourceEntry *entries, s32 anchorColumn, s32 a
         return FALSE;
     }
     flagBitsShifted = (s32) (flags & 0x30) >> 4;
-    CopyBoundsRect((BoundsRect *) matrix, v1);
+    CopyBoundsRect((BoundsRect *) matrix, matrixBounds);
     inverseScaleRow = FX_Div(0x1000, matrix[3]);
     if (inverseScaleRow < 0) {
         inverseScaleRow = -inverseScaleRow;
@@ -154,10 +154,10 @@ BOOL AddSubOamEntriesWithMatrix(OamSourceEntry *entries, s32 anchorColumn, s32 a
     }
     matrixIndex = gSubMatrixRecordCount / 4;
     matrixRecords = &gSubOamRecords[gSubMatrixRecordCount];
-    matrixRecords[0].mMatrixValue = v1[0].mOffsetX >> 4;
-    matrixRecords[1].mMatrixValue = v1[0].mOffsetY >> 4;
-    matrixRecords[2].mMatrixValue = v1[0].mHalfWidth >> 4;
-    matrixRecords[3].mMatrixValue = v1[0].mHalfHeight >> 4;
+    matrixRecords[0].mMatrixValue = matrixBounds[0].mOffsetX >> 4;
+    matrixRecords[1].mMatrixValue = matrixBounds[0].mOffsetY >> 4;
+    matrixRecords[2].mMatrixValue = matrixBounds[0].mHalfWidth >> 4;
+    matrixRecords[3].mMatrixValue = matrixBounds[0].mHalfHeight >> 4;
     gSubMatrixRecordCount += 4;
 
     do {

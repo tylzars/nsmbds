@@ -24,66 +24,69 @@ static inline void func_01fff93c_inlineB(u8 *objectBytes, const Unk020cac04 *ent
     handler(adjustedObject);
 }
 
-u32 TileMapView::ProbeTilePointShape(TilePointRecord *b) {
+u32 TileMapView::ProbeTilePointShape(TilePointRecord *pointRecord) {
     s32 currentSlot;
     s32 pointX;
     s32 attributePageIndex;
-    u16 f;
+    u16 attributeValue;
     u16 testMask;
-    u16 h;
+    u16 shapeIndex;
     u16 tableIndex;
-    u16 m;
+    u16 rowInTile;
 
     currentSlot = gCurrentSlot;
-    b->mAttributeValue = 0;
-    b->mAttributePageIndex = 0;
-    pointX = b->mPointX;
-    if (pointX < b->mLeft || pointX >= b->mRight || b->mPointY < b->mTop || b->mPointY >= b->mBottom) {
+    pointRecord->mAttributeValue = 0;
+    pointRecord->mAttributePageIndex = 0;
+    pointX = pointRecord->mPointX;
+    if (pointX < pointRecord->mLeft || pointX >= pointRecord->mRight || pointRecord->mPointY < pointRecord->mTop ||
+        pointRecord->mPointY >= pointRecord->mBottom) {
         return 1;
     }
-    attributePageIndex = GetAttributePageIndex(pointX, b->mPointY);
-    b->mAttributePageIndex = attributePageIndex;
+    attributePageIndex = GetAttributePageIndex(pointX, pointRecord->mPointY);
+    pointRecord->mAttributePageIndex = attributePageIndex;
     if (attributePageIndex == 1) {
         return 1;
     }
     if (attributePageIndex == 0) {
         return 0;
     }
-    f = gAttributePages[attributePageIndex][(u16) ((((b->mPointX >> 4) & 15) + (b->mPointY & 0xf0)))];
-    b->mAttributeValue = f;
-    testMask = b->mTestMask;
-    if ((testMask & TILE_POINT_RECORD_TEST_BOUND_MASK & f) == 0) {
+    attributeValue = gAttributePages[attributePageIndex]
+                                    [(u16) ((((pointRecord->mPointX >> 4) & 15) + (pointRecord->mPointY & 0xf0)))];
+    pointRecord->mAttributeValue = attributeValue;
+    testMask = pointRecord->mTestMask;
+    if ((testMask & TILE_POINT_RECORD_TEST_BOUND_MASK & attributeValue) == 0) {
         return 0;
     }
     if (testMask & 0x80) {
-        if ((testMask & 0x80 & f) == 0) {
+        if ((testMask & 0x80 & attributeValue) == 0) {
             return 0;
         }
     }
-    if (f & 0x80) {
+    if (attributeValue & 0x80) {
         if ((testMask & TILE_POINT_RECORD_VERTICAL_BOUND_MASK & mBoundFlags[currentSlot]) == 0) {
             return 0;
         }
     }
-    h = f & 0x7f;
-    tableIndex = h << 4;
-    m = b->mPointY & 15;
-    tableIndex += m;
-    return (gTileShapeRowMasks[tableIndex] & gColumnBitMasks[b->mPointX & 15]) != 0;
+    shapeIndex = attributeValue & 0x7f;
+    tableIndex = shapeIndex << 4;
+    rowInTile = pointRecord->mPointY & 15;
+    tableIndex += rowInTile;
+    return (gTileShapeRowMasks[tableIndex] & gColumnBitMasks[pointRecord->mPointX & 15]) != 0;
 }
 
-void TileMapView::StepPointWhileProbeZeroThenOne(TilePointRecord *b, s32 c, s32 d, s32 e, s32 f) {
-    while (ProbeTilePointShape(b) == 0) {
-        b->mPointX += c;
-        b->mPointY += e;
+void TileMapView::StepPointWhileProbeZeroThenOne(TilePointRecord *pointRecord, s32 stepXWhileZero, s32 stepXWhileOne,
+                                                 s32 stepYWhileZero, s32 stepYWhileOne) {
+    while (ProbeTilePointShape(pointRecord) == 0) {
+        pointRecord->mPointX += stepXWhileZero;
+        pointRecord->mPointY += stepYWhileZero;
     }
-    if (ProbeTilePointShape(b) != 1) {
+    if (ProbeTilePointShape(pointRecord) != 1) {
         return;
     }
     do {
-        b->mPointX += d;
-        b->mPointY += f;
-    } while (ProbeTilePointShape(b) == 1);
+        pointRecord->mPointX += stepXWhileOne;
+        pointRecord->mPointY += stepYWhileOne;
+    } while (ProbeTilePointShape(pointRecord) == 1);
 }
 
 void TileMapView::StopOrResetDmaChannels() {

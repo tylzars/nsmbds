@@ -102,23 +102,23 @@ void SubScreen::LoadSubScreenGraphics(s32 slot) {
 
 void SubScreen::AdvanceSubScreen() {
     static Unk020bd6b4Fn v1[1] = {&SubScreen::AdvanceButtonStateUnlessZero};
-    static Unk020bd6b4Fn v2[10] = {&SubScreen::AdvanceBySelectionStateAndCopyState,
-                                   &SubScreen::func_ov000_020bd158,
-                                   &SubScreen::AdvanceRowsOrScrollAndCopyState,
-                                   &SubScreen::AdvanceSelectionInputAndCopyState,
-                                   &SubScreen::AdvanceBySelectionStateAndCopyState,
-                                   &SubScreen::AdvanceBySelectionStateAndCopyState,
-                                   &SubScreen::AdvanceBySelectionStateAndCopyState,
-                                   &SubScreen::AdvanceBySelectionStateAndCopyState,
-                                   &SubScreen::func_ov000_020bd108,
-                                   &SubScreen::AdvanceRowsOrScrollAndCopyState};
+    static Unk020bd6b4Fn menuOpenHandlers[10] = {&SubScreen::AdvanceBySelectionStateAndCopyState,
+                                                 &SubScreen::func_ov000_020bd158,
+                                                 &SubScreen::AdvanceRowsOrScrollAndCopyState,
+                                                 &SubScreen::AdvanceSelectionInputAndCopyState,
+                                                 &SubScreen::AdvanceBySelectionStateAndCopyState,
+                                                 &SubScreen::AdvanceBySelectionStateAndCopyState,
+                                                 &SubScreen::AdvanceBySelectionStateAndCopyState,
+                                                 &SubScreen::AdvanceBySelectionStateAndCopyState,
+                                                 &SubScreen::func_ov000_020bd108,
+                                                 &SubScreen::AdvanceRowsOrScrollAndCopyState};
     s32 slot;
 
     for (slot = 0; slot < func_020bd6b4_inline2(); slot++) {
         if (gMenuOpen == 0) {
             (this->*v1[gSubScreenStateBySlot[slot]])(slot);
         } else if (gSubScreenStateBySlot[slot] != 0) {
-            (this->*v2[gSubScreenStateBySlot[slot] - 1])(slot);
+            (this->*menuOpenHandlers[gSubScreenStateBySlot[slot] - 1])(slot);
             UploadSubObjPalettes(&mPanel);
         }
     }
