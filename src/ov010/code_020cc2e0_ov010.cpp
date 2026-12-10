@@ -46,16 +46,16 @@ void HangingStrip::UpdateLengthScale() {
 void HangingStrip::UpdateOffsetsAndVelocities() {
     s32 *velocityPtr = mVelocities;
     s32 *curvaturePtr = mCurvatures;
-    s32 *q = velocityPtr + 1;
-    s32 *e = velocityPtr + 31;
-    s32 *p = mOffsetsX;
+    s32 *velocityCursor = velocityPtr + 1;
+    s32 *velocityEnd = velocityPtr + 31;
+    s32 *offsetCursor = mOffsetsX;
     do {
-        s32 y = p[1];
-        s32 x = p[0];
-        *q = *q + MUL_FIXED12_ROUNDED(y, -20) + MUL_FIXED12_ROUNDED(x - y, 0xcc);
-        p++;
-        q++;
-    } while (q < e);
+        s32 y = offsetCursor[1];
+        s32 x = offsetCursor[0];
+        *velocityCursor = *velocityCursor + MUL_FIXED12_ROUNDED(y, -20) + MUL_FIXED12_ROUNDED(x - y, 0xcc);
+        offsetCursor++;
+        velocityCursor++;
+    } while (velocityCursor < velocityEnd);
     s32 *qSecond;
     s32 *eSecond;
     s32 *pSecond;
@@ -74,91 +74,91 @@ void HangingStrip::UpdateOffsetsAndVelocities() {
     } while (qSecond < eSecond);
     *rSecond = pSecond[0] - pSecond[1];
     if (mSideOffset != 0) {
-        s32 g;
-        s32 *s;
-        s32 *z;
-        s32 m;
-        m = MUL_FIXED12_ROUNDED(mSideOffset, mPointSpacing);
-        s = velocityPtr + 31;
-        z = velocityPtr + 22;
-        g = 0;
-        while (s > z) {
-            s32 h = data_02080304[(g >> 4) * 2 + 1];
-            s--;
-            s32 v = *s;
-            s32 t = MUL_FIXED12_ROUNDED(m, h);
-            v += t;
+        s32 tableAngle;
+        s32 *sideCursor;
+        s32 *sideEnd;
+        s32 scaledSideOffset;
+        scaledSideOffset = MUL_FIXED12_ROUNDED(mSideOffset, mPointSpacing);
+        sideCursor = velocityPtr + 31;
+        sideEnd = velocityPtr + 22;
+        tableAngle = 0;
+        while (sideCursor > sideEnd) {
+            s32 tableValue = data_02080304[(tableAngle >> 4) * 2 + 1];
+            sideCursor--;
+            s32 velocity = *sideCursor;
+            s32 t = MUL_FIXED12_ROUNDED(scaledSideOffset, tableValue);
+            velocity += t;
             if (t < 0) {
-                if (t > v) {
-                    v = t;
+                if (t > velocity) {
+                    velocity = t;
                 }
-            } else if (t < v) {
-                v = t;
+            } else if (t < velocity) {
+                velocity = t;
             }
-            *s = v;
-            g += 0x71c;
+            *sideCursor = velocity;
+            tableAngle += 0x71c;
         }
     }
-    s32 v1;
-    s32 k;
-    s32 *e3;
-    s32 *q3;
-    s32 *p3;
-    s32 *r3;
-    s32 v2;
-    q3 = velocityPtr + 1;
-    e3 = velocityPtr + 31;
-    v1 = MUL_FIXED12_ROUNDED(mPointSpacing, 0xcc);
-    k = 0xe66;
-    v2 = 0;
-    p3 = mOffsetsX;
-    r3 = curvaturePtr + 1;
+    s32 clampLimit;
+    s32 velocityFactor;
+    s32 *clampEnd;
+    s32 *clampVelocityCursor;
+    s32 *clampOffsetCursor;
+    s32 *curvatureCursor;
+    s32 totalOffsetDelta;
+    clampVelocityCursor = velocityPtr + 1;
+    clampEnd = velocityPtr + 31;
+    clampLimit = MUL_FIXED12_ROUNDED(mPointSpacing, 0xcc);
+    velocityFactor = 0xe66;
+    totalOffsetDelta = 0;
+    clampOffsetCursor = mOffsetsX;
+    curvatureCursor = curvaturePtr + 1;
     do {
-        s32 t = MUL_FIXED12_ROUNDED(*q3, k);
+        s32 t = MUL_FIXED12_ROUNDED(*clampVelocityCursor, velocityFactor);
         if (t < 0) {
-            if (p3[1] < 0) {
-                if (t < -v1) {
-                    t = -v1;
+            if (clampOffsetCursor[1] < 0) {
+                if (t < -clampLimit) {
+                    t = -clampLimit;
                 }
             }
-        } else if (p3[1] > 0) {
-            if (t > v1) {
-                t = v1;
+        } else if (clampOffsetCursor[1] > 0) {
+            if (t > clampLimit) {
+                t = clampLimit;
             }
         }
-        v1 += MUL_FIXED12_ROUNDED(mPointSpacing, 0xcc);
-        *q3 = t;
-        p3[1] = p3[1] + t;
-        p3[1] = p3[1] + MUL_FIXED12_ROUNDED(*r3, 0x4cc);
-        s32 d = p3[0] - p3[1];
-        if (d < 0) {
-            d = -d;
+        clampLimit += MUL_FIXED12_ROUNDED(mPointSpacing, 0xcc);
+        *clampVelocityCursor = t;
+        clampOffsetCursor[1] = clampOffsetCursor[1] + t;
+        clampOffsetCursor[1] = clampOffsetCursor[1] + MUL_FIXED12_ROUNDED(*curvatureCursor, 0x4cc);
+        s32 offsetDelta = clampOffsetCursor[0] - clampOffsetCursor[1];
+        if (offsetDelta < 0) {
+            offsetDelta = -offsetDelta;
         }
-        q3++;
-        k += 12;
-        v2 += d;
-        p3++;
-        r3++;
-    } while (q3 < e3);
-    u16 n = FX_Atan2Idx(v2, mPointSpacing * 30);
-    mSpacingFactor = data_02080304[(n >> 4) * 2 + 1];
+        clampVelocityCursor++;
+        velocityFactor += 12;
+        totalOffsetDelta += offsetDelta;
+        clampOffsetCursor++;
+        curvatureCursor++;
+    } while (clampVelocityCursor < clampEnd);
+    u16 angleIndex = FX_Atan2Idx(totalOffsetDelta, mPointSpacing * 30);
+    mSpacingFactor = data_02080304[(angleIndex >> 4) * 2 + 1];
 }
 
 void HangingStrip::UpdateStripPointPairs() {
-    s32 b = -0x78000;
-    s32 a = mPointSpacing;
-    PlaneVector *q = mStripPoints;
-    s32 *p = mOffsetsX;
-    PlaneVector *e = q + 62;
+    s32 stripY = -0x78000;
+    s32 pointSpacing = mPointSpacing;
+    PlaneVector *pointCursor = mStripPoints;
+    s32 *offsetCursor = mOffsetsX;
+    PlaneVector *pointEnd = pointCursor + 62;
     do {
-        s32 v = *(p++);
-        q[0].mX = v + 0x1000;
-        q[0].mY = b;
-        q[1].mX = v - 0x1000;
-        q[1].mY = b;
-        q += 2;
-        b -= a;
-    } while (q < e);
+        s32 offsetX = *(offsetCursor++);
+        pointCursor[0].mX = offsetX + 0x1000;
+        pointCursor[0].mY = stripY;
+        pointCursor[1].mX = offsetX - 0x1000;
+        pointCursor[1].mY = stripY;
+        pointCursor += 2;
+        stripY -= pointSpacing;
+    } while (pointCursor < pointEnd);
 }
 
 void HangingStrip::FlushAndDrawStrip() {
@@ -178,28 +178,28 @@ void HangingStrip::FlushAndDrawStrip() {
     reg_G3_POLYGON_ATTR = 0x1f00c0;
     reg_G3_TEXIMAGE_PARAM = 0;
     reg_G3_BEGIN_VTXS = 3;
-    PlaneVector *p = mStripPoints;
-    s32 f = p[0].mY + 0x80000;
-    s32 g = p[0].mX;
-    u16 h = (u16) ((s16) (f >> 6));
-    reg_G3_VTX_16 = (u16) ((s16) (g >> 6)) | (h << 16);
+    PlaneVector *stripPointCursor = mStripPoints;
+    s32 firstY = stripPointCursor[0].mY + 0x80000;
+    s32 firstX = stripPointCursor[0].mX;
+    u16 firstYPacked = (u16) ((s16) (firstY >> 6));
+    reg_G3_VTX_16 = (u16) ((s16) (firstX >> 6)) | (firstYPacked << 16);
     reg_G3_VTX_16 = 0;
-    reg_G3_VTX_XY = (u16) ((s16) (p[1].mX >> 6)) | (h << 16);
-    PlaneVector *e = p + 62;
-    while (p < e) {
-        s32 a = p[0].mX;
-        s32 b = p[0].mY;
-        reg_G3_VTX_XY = (u16) ((s16) (a >> 6)) | ((u16) ((s16) (b >> 6)) << 16);
-        s32 c = p[1].mX;
-        s32 d = p[1].mY;
-        reg_G3_VTX_XY = (u16) ((s16) (c >> 6)) | ((u16) ((s16) (d >> 6)) << 16);
-        p += 2;
+    reg_G3_VTX_XY = (u16) ((s16) (stripPointCursor[1].mX >> 6)) | (firstYPacked << 16);
+    PlaneVector *pointEnd = stripPointCursor + 62;
+    while (stripPointCursor < pointEnd) {
+        s32 pointX = stripPointCursor[0].mX;
+        s32 pointY = stripPointCursor[0].mY;
+        reg_G3_VTX_XY = (u16) ((s16) (pointX >> 6)) | ((u16) ((s16) (pointY >> 6)) << 16);
+        s32 nextPointX = stripPointCursor[1].mX;
+        s32 nextPointY = stripPointCursor[1].mY;
+        reg_G3_VTX_XY = (u16) ((s16) (nextPointX >> 6)) | ((u16) ((s16) (nextPointY >> 6)) << 16);
+        stripPointCursor += 2;
     }
     reg_G3_END_VTXS = 0;
 }
 
-void HangingStrip::InitAtPosition(Vector *position, u8 b) {
-    mIsCappedAtTarget = b;
+void HangingStrip::InitAtPosition(Vector *position, u8 isCappedAtTarget) {
+    mIsCappedAtTarget = isCappedAtTarget;
     s32 y = position->y + 0x78000;
     s32 z = position->z;
     s32 x = position->x;
@@ -230,17 +230,17 @@ void HangingStrip::Update() {
 void HangingStrip::GetPointPastEndAndAngle(s32 *outX, s32 *outY, u16 *outAngle, s32 distance) {
     PlaneVector *p = mStripPoints;
     u16 angle = FX_Atan2Idx(p[61].mX - p[51].mX, p[51].mY - p[61].mY);
-    s32 e;
-    s32 f;
+    s32 pastEndX;
+    s32 pastEndY;
     *outAngle = angle;
-    s32 i = angle >> 4;
-    s32 s = data_02080304[i * 2];
-    s32 k = data_02080304[i * (u32) 2 + 1];
-    e = (p[61].mX + p[60].mX >> 1) + ((s32) ((s64) distance * s + 0x800 >> 12) << 3);
-    *outX = e + mTranslation.x;
+    s32 tableIndex = angle >> 4;
+    s32 xFactor = data_02080304[tableIndex * 2];
+    s32 yFactor = data_02080304[tableIndex * (u32) 2 + 1];
+    pastEndX = (p[61].mX + p[60].mX >> 1) + ((s32) ((s64) distance * xFactor + 0x800 >> 12) << 3);
+    *outX = pastEndX + mTranslation.x;
     s32 neg14 = -p[61].mY;
-    f = -(neg14 + ((u32) (distance * (s64) k + 0x800 >> 12) << 3));
-    *outY = f + mTranslation.y;
+    pastEndY = -(neg14 + ((u32) (distance * (s64) yFactor + 0x800 >> 12) << 3));
+    *outY = pastEndY + mTranslation.y;
 }
 
 void HangingStrip::Draw() {

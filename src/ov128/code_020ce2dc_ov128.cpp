@@ -42,9 +42,9 @@ const s32 gSeekRowY[6] = {-0xa8, -0x6c, -0x30, 0x30, 0x70, 0xb0};
 const u8 gActorCycleFrameCounts[4] = {0x4, 0x4, 0x6, 0x4};
 const s32 gSpinnerRowExtent[6] = {0x12, 0x12, 0x12, 0x1a, 0x1a, 0x1a};
 
-static inline void func_ov128_020d1844_inline(PlaneVector *a, const PlaneVector &b) {
-    a->mX += b.mX;
-    a->mY += b.mY;
+static inline void func_ov128_020d1844_inline(PlaneVector *destination, const PlaneVector &addend) {
+    destination->mX += addend.mX;
+    destination->mY += addend.mY;
 }
 
 Process *CreateDropBinScene(void) {
@@ -55,35 +55,35 @@ s32 DropBinScene::TryInitOnCreate() {
     gMainDispcntFlags |= 8;
     reg_G2_BG3CNT &= ~3;
     reg_G2_BG3CNT = (reg_G2_BG3CNT & 0x43) | 0x1210;
-    void *v1 = LoadFileToHeapAndStoreCache(FILE_VS_WRECKING_CREW_US_D_2D_MGVS_BG_WRECKING_CREW_NCG_BIN);
-    UncompressToHalfwords(v1, BG3_CHAR_U8() + 0x4000);
-    FreeBlockIfNotNull(v1);
-    v1 = LoadFileToHeapAndStoreCache(FILE_VS_WRECKING_CREW_D_2D_MGVS_BG_WRECKING_CREW_NCL_BIN);
-    GX_LoadBGPltt(v1, 288, 224);
-    FreeBlockIfNotNull(v1);
-    v1 = LoadFileToHeapAndStoreCache(FILE_VS_WRECKING_CREW_D_2D_MGVS_BG_WRECKING_CREW_UP_NSC_BIN);
-    UncompressToHalfwords(v1, G2_GetBG3ScrPtr());
-    FreeBlockIfNotNull(v1);
-    void *v2 = LoadFileToHeapAndStoreCache(FILE_VS_WRECKING_CREW_D_2D_MGVS_WRECKING_CREW_NCG_BIN);
-    void *v3 = LoadFileToHeapAndStoreCache(FILE_VS_WRECKING_CREW_D_2D_MGVS_WRECKING_CREW_NCL_BIN);
-    UncompressToHalfwords(v2, OBJ_VRAM_PTR);
-    GX_LoadOBJPltt(v3, 0, 256);
+    void *loadedFile = LoadFileToHeapAndStoreCache(FILE_VS_WRECKING_CREW_US_D_2D_MGVS_BG_WRECKING_CREW_NCG_BIN);
+    UncompressToHalfwords(loadedFile, BG3_CHAR_U8() + 0x4000);
+    FreeBlockIfNotNull(loadedFile);
+    loadedFile = LoadFileToHeapAndStoreCache(FILE_VS_WRECKING_CREW_D_2D_MGVS_BG_WRECKING_CREW_NCL_BIN);
+    GX_LoadBGPltt(loadedFile, 288, 224);
+    FreeBlockIfNotNull(loadedFile);
+    loadedFile = LoadFileToHeapAndStoreCache(FILE_VS_WRECKING_CREW_D_2D_MGVS_BG_WRECKING_CREW_UP_NSC_BIN);
+    UncompressToHalfwords(loadedFile, G2_GetBG3ScrPtr());
+    FreeBlockIfNotNull(loadedFile);
+    void *objCharacterFile = LoadFileToHeapAndStoreCache(FILE_VS_WRECKING_CREW_D_2D_MGVS_WRECKING_CREW_NCG_BIN);
+    void *objPaletteFile = LoadFileToHeapAndStoreCache(FILE_VS_WRECKING_CREW_D_2D_MGVS_WRECKING_CREW_NCL_BIN);
+    UncompressToHalfwords(objCharacterFile, OBJ_VRAM_PTR);
+    GX_LoadOBJPltt(objPaletteFile, 0, 256);
     gSubDispcntFlags |= 8;
     reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & ~3) | 3;
     reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & 0x43) | 0x1210;
-    v1 = LoadFileToHeapAndStoreCache(FILE_VS_WRECKING_CREW_US_D_2D_MGVS_BG_WRECKING_CREW_NCG_BIN);
-    UncompressToHalfwords(v1, SUB_BG3_CHAR_U8() + 0x4000);
-    FreeBlockIfNotNull(v1);
-    v1 = LoadFileToHeapAndStoreCache(FILE_VS_WRECKING_CREW_D_2D_MGVS_BG_WRECKING_CREW_NCL_BIN);
-    GXS_LoadBGPltt(v1, 288, 224);
-    FreeBlockIfNotNull(v1);
-    v1 = LoadFileToHeapAndStoreCache(FILE_VS_WRECKING_CREW_D_2D_MGVS_BG_WRECKING_CREW_DOWN_NSC_BIN);
-    UncompressToHalfwords(v1, G2S_GetBG3ScrPtr());
-    FreeBlockIfNotNull(v1);
-    UncompressToHalfwords(v2, SUB_OBJ_VRAM_PTR);
-    GXS_LoadOBJPltt(v3, 0, 256);
-    FreeBlockIfNotNull(v2);
-    FreeBlockIfNotNull(v3);
+    loadedFile = LoadFileToHeapAndStoreCache(FILE_VS_WRECKING_CREW_US_D_2D_MGVS_BG_WRECKING_CREW_NCG_BIN);
+    UncompressToHalfwords(loadedFile, SUB_BG3_CHAR_U8() + 0x4000);
+    FreeBlockIfNotNull(loadedFile);
+    loadedFile = LoadFileToHeapAndStoreCache(FILE_VS_WRECKING_CREW_D_2D_MGVS_BG_WRECKING_CREW_NCL_BIN);
+    GXS_LoadBGPltt(loadedFile, 288, 224);
+    FreeBlockIfNotNull(loadedFile);
+    loadedFile = LoadFileToHeapAndStoreCache(FILE_VS_WRECKING_CREW_D_2D_MGVS_BG_WRECKING_CREW_DOWN_NSC_BIN);
+    UncompressToHalfwords(loadedFile, G2S_GetBG3ScrPtr());
+    FreeBlockIfNotNull(loadedFile);
+    UncompressToHalfwords(objCharacterFile, SUB_OBJ_VRAM_PTR);
+    GXS_LoadOBJPltt(objPaletteFile, 0, 256);
+    FreeBlockIfNotNull(objCharacterFile);
+    FreeBlockIfNotNull(objPaletteFile);
     gSubDispcntFlags |= 4;
     reg_G2S_DB_BG2CNT &= ~3;
     reg_G2S_DB_BG2CNT = (reg_G2S_DB_BG2CNT & 0x43) | 0x1410;
@@ -167,21 +167,21 @@ void DropBinScene::AdvanceDropsBinsUntilAllTouched() {
     if (mState == DROP_BIN_SCENE_STATE_DROPS_BINS_THEN_SET_LATEST_VALUE) {
         return;
     }
-    s32 a = 0;
+    s32 hasUntouchedFilledBin = 0;
     for (s32 j = 0; j < 24; j++) {
         if (mBins[j].mDropCount != 0 && mBins[j].mIsTouched == 0) {
-            a++;
+            hasUntouchedFilledBin++;
             break;
         }
     }
-    if (a != 0) {
+    if (hasUntouchedFilledBin != 0) {
         return;
     }
     mState = DROP_BIN_SCENE_STATE_DROPS_BINS_THEN_SET_LATEST_VALUE;
     mTimer = 64;
     mAreAllFilledBinsTouched = 1;
-    s32 b = gLiveObject != NULL ? gLiveObject->mTargetAmount : 0;
-    if (b > mTopValueAtStart) {
+    s32 targetAmount = gLiveObject != NULL ? gLiveObject->mTargetAmount : 0;
+    if (targetAmount > mTopValueAtStart) {
         mDoesAmountBeatTopValue = 1;
     } else {
         mDoesAmountBeatTopValue = 0;
@@ -255,8 +255,8 @@ void DropBinScene::AdvanceTimerThenBlankBinTiles() {
         }
         return;
     }
-    s32 a = gLiveObject != NULL ? gLiveObject->mTargetAmount : 0;
-    if (a != 0) {
+    s32 targetAmount = gLiveObject != NULL ? gLiveObject->mTargetAmount : 0;
+    if (targetAmount != 0) {
         mIsActorCycleBlocked = 0;
         StartActorCycleUnlessBlocked();
     }
@@ -275,14 +275,14 @@ void DropBinScene::AdvanceFinishAfterTimerOrTouch() {
         return;
     }
     mTimer--;
-    s32 b = 0;
-    u8 a = gTouchRecordIndex;
-    if (gTouchRecords[a].mDown != 0) {
-        if (gTouchRecords[a].mDownChanged != 0) {
-            b = 1;
+    s32 isTouchDownChanged = 0;
+    u8 touchRecordIndex = gTouchRecordIndex;
+    if (gTouchRecords[touchRecordIndex].mDown != 0) {
+        if (gTouchRecords[touchRecordIndex].mDownChanged != 0) {
+            isTouchDownChanged = 1;
         }
     }
-    if (b != 0 && mTimer <= 128) {
+    if (isTouchDownChanged != 0 && mTimer <= 128) {
         mTimer = 0;
         StartSound2(NCS_SE_SYS_TITLE_BUTTON);
     } else if (mTimer < 128) {
@@ -364,7 +364,7 @@ void DropBinScene::ResetAllRecords() {
 }
 
 void DropBinScene::InitDrops() {
-    u8 a = 0;
+    u8 rowCycleIndex = 0;
     for (s32 i = 0; i < 40; i++) {
         mDrops[i].mPosX =
             (((AdvanceRandomState(&gTickSeededRandomState.mStateWord) >> 16 & 0x7fff) * 8 >> 15) * 32 + 16) << 12;
@@ -373,10 +373,10 @@ void DropBinScene::InitDrops() {
         mDrops[i].mIsShown = 1;
         mDrops[i].mTimer =
             (i & 15) * 8 + ((AdvanceRandomState(&gTickSeededRandomState.mStateWord) >> 16 & 0x7fff) * 16 >> 15) * 16;
-        mDrops[i].mTargetRow = a + 3;
-        a++;
-        if (a >= 3) {
-            a = 0;
+        mDrops[i].mTargetRow = rowCycleIndex + 3;
+        rowCycleIndex++;
+        if (rowCycleIndex >= 3) {
+            rowCycleIndex = 0;
         }
     }
 }
@@ -413,11 +413,11 @@ void DropBinScene::AdvanceDropsThenAllowTouch() {
 }
 
 void DropBinScene::ReverseXVelocityAtSideLimits(s32 dropIndex) {
-    s32 b = mDrops[dropIndex].mPosX >> 12;
-    if (b < 8) {
+    s32 posXPixels = mDrops[dropIndex].mPosX >> 12;
+    if (posXPixels < 8) {
         mDrops[dropIndex].mPosX = 0x8000;
         mDrops[dropIndex].mVelocityX = -mDrops[dropIndex].mVelocityX;
-    } else if (b > 248) {
+    } else if (posXPixels > 248) {
         mDrops[dropIndex].mPosX = 0xf8000;
         mDrops[dropIndex].mVelocityX = -mDrops[dropIndex].mVelocityX;
     }
@@ -436,36 +436,36 @@ void DropBinScene::AdvanceDropTimerThenFall(s32 dropIndex) {
 }
 
 void DropBinScene::AdvanceDropFallThroughRows(s32 dropIndex) {
-    s32 f;
+    s32 rowExtent;
     u32 g;
-    s32 j;
+    s32 rowY;
     mDrops[dropIndex].mPosX += mDrops[dropIndex].mVelocityX;
     mDrops[dropIndex].mPosY += mDrops[dropIndex].mVelocityY;
     mDrops[dropIndex].mVelocityY += 1024;
     ReverseXVelocityAtSideLimits(dropIndex);
-    u8 h = mDrops[dropIndex].mLandingsRemaining;
-    s32 b = mDrops[dropIndex].mPosY >> 12;
-    u8 i = mDrops[dropIndex].mCurrentRow;
-    if (h != 0) {
-        g = gFallRowExtent[i];
-        f = g;
-        j = *((volatile s32 *) (&gFallRowY[i]));
-        if (b < j - f) {
+    u8 landingsRemaining = mDrops[dropIndex].mLandingsRemaining;
+    s32 posYPixels = mDrops[dropIndex].mPosY >> 12;
+    u8 currentRow = mDrops[dropIndex].mCurrentRow;
+    if (landingsRemaining != 0) {
+        g = gFallRowExtent[currentRow];
+        rowExtent = g;
+        rowY = *((volatile s32 *) (&gFallRowY[currentRow]));
+        if (posYPixels < rowY - rowExtent) {
             return;
         }
         mDrops[dropIndex].mVelocityX =
             gFallVelocityChoicesX[(AdvanceRandomState(&gTickSeededRandomState.mStateWord) >> 16 & 0x7fff) * 3 >> 15];
         mDrops[dropIndex].mVelocityY = -11776;
-        mDrops[dropIndex].mPosY = j - f << 12;
+        mDrops[dropIndex].mPosY = rowY - rowExtent << 12;
         mDrops[dropIndex].mLandingsRemaining--;
-        s32 d = (mDrops[dropIndex].mPosX >> 12) - 128 >> 1;
-        if (d >= 60) {
-            d = 60;
+        s32 pan = (mDrops[dropIndex].mPosX >> 12) - 128 >> 1;
+        if (pan >= 60) {
+            pan = 60;
         }
-        if (d <= -60) {
-            d = -60;
+        if (pan <= -60) {
+            pan = -60;
         }
-        StartSoundSeqArcAndSetTrackPan(1, NCS_SE_MGM_COIN_BOUNCE, 0xffff, d);
+        StartSoundSeqArcAndSetTrackPan(1, NCS_SE_MGM_COIN_BOUNCE, 0xffff, pan);
         if (mDrops[dropIndex].mLandingsRemaining == 0) {
             mDrops[dropIndex].mCurrentRow++;
         }
@@ -474,8 +474,8 @@ void DropBinScene::AdvanceDropFallThroughRows(s32 dropIndex) {
         }
     } else {
         mDrops[dropIndex].mLandingsRemaining = 1;
-        s32 e = (AdvanceRandomState(&gTickSeededRandomState.mStateWord) >> 16 & 0x7fff) * 8 >> 15;
-        if (e == 2 || e == 5) {
+        s32 randomChoice = (AdvanceRandomState(&gTickSeededRandomState.mStateWord) >> 16 & 0x7fff) * 8 >> 15;
+        if (randomChoice == 2 || randomChoice == 5) {
             mDrops[dropIndex].mLandingsRemaining++;
         }
     }
@@ -486,34 +486,34 @@ void DropBinScene::AdvanceDropSeekBin(s32 dropIndex) {
     mDrops[dropIndex].mPosY += mDrops[dropIndex].mVelocityY;
     mDrops[dropIndex].mVelocityY += 1024;
     ReverseXVelocityAtSideLimits(dropIndex);
-    s32 b = mDrops[dropIndex].mTargetRow;
-    if (mDrops[dropIndex].mPosY >> 12 > (gSeekRowY[b] - gSeekRowExtent[b])) {
-        mDrops[dropIndex].mPosY = (gSeekRowY[b] - gSeekRowExtent[b]) << 12;
+    s32 targetRow = mDrops[dropIndex].mTargetRow;
+    if (mDrops[dropIndex].mPosY >> 12 > (gSeekRowY[targetRow] - gSeekRowExtent[targetRow])) {
+        mDrops[dropIndex].mPosY = (gSeekRowY[targetRow] - gSeekRowExtent[targetRow]) << 12;
         mDrops[dropIndex].mVelocityY = 0;
         if (mDrops[dropIndex].mVelocityX == 0) {
-            s32 d = ((AdvanceRandomState(&gTickSeededRandomState.mStateWord) >> 16 & 0x7fff) * 2 >> 15) & 1;
-            if (d != 0) {
+            s32 randomBit = ((AdvanceRandomState(&gTickSeededRandomState.mStateWord) >> 16 & 0x7fff) * 2 >> 15) & 1;
+            if (randomBit != 0) {
                 mDrops[dropIndex].mVelocityX = 3072;
             } else {
                 mDrops[dropIndex].mVelocityX = -3072;
             }
         }
     }
-    s32 k = mDrops[dropIndex].mPosY;
-    if (k != (gSeekRowY[b] - gSeekRowExtent[b]) << 12) {
+    s32 posY = mDrops[dropIndex].mPosY;
+    if (posY != (gSeekRowY[targetRow] - gSeekRowExtent[targetRow]) << 12) {
         return;
     }
-    s32 e = (b - 3) << 3;
+    s32 firstBinIndex = (targetRow - 3) << 3;
     s32 i;
-    s32 h = mDrops[dropIndex].mPosX >> 12;
+    s32 posXPixels = mDrops[dropIndex].mPosX >> 12;
     for (i = 0; i < 8; i++) {
-        s32 f = e + i;
-        if ((mBins[f].mPosX >> 12) - h > -6 && (mBins[f].mPosX >> 12) - h < 6 && mBins[f].mIsBlocked == 0 &&
-            (s32) mBins[f].mDropCount <= BIN_DROP_COUNT_LIMIT) {
-            mBins[f].mDropCount++;
+        s32 binIndex = firstBinIndex + i;
+        if ((mBins[binIndex].mPosX >> 12) - posXPixels > -6 && (mBins[binIndex].mPosX >> 12) - posXPixels < 6 &&
+            mBins[binIndex].mIsBlocked == 0 && (s32) mBins[binIndex].mDropCount <= BIN_DROP_COUNT_LIMIT) {
+            mBins[binIndex].mDropCount++;
             mDrops[dropIndex].mState = DROP_STATE_INTO_BIN;
             mDrops[dropIndex].mVelocityY = 512;
-            mDrops[dropIndex].mBinIndex = f;
+            mDrops[dropIndex].mBinIndex = binIndex;
             return;
         }
     }
@@ -522,12 +522,12 @@ void DropBinScene::AdvanceDropSeekBin(s32 dropIndex) {
 void DropBinScene::AdvanceDropIntoBin(s32 dropIndex) {
     mDrops[dropIndex].mPosY += mDrops[dropIndex].mVelocityY;
     mDrops[dropIndex].mVelocityY += 1024;
-    s32 b = gIntoBinRowY[mDrops[dropIndex].mTargetRow];
-    if (mDrops[dropIndex].mPosY >> 12 <= b) {
+    s32 rowY = gIntoBinRowY[mDrops[dropIndex].mTargetRow];
+    if (mDrops[dropIndex].mPosY >> 12 <= rowY) {
         return;
     }
     mDrops[dropIndex].mPosX = mBins[mDrops[dropIndex].mBinIndex].mPosX;
-    mDrops[dropIndex].mPosY = b << 12;
+    mDrops[dropIndex].mPosY = rowY << 12;
     mDrops[dropIndex].mVelocityY = 0;
     mDrops[dropIndex].mVelocityX = 0;
     mDrops[dropIndex].mState = DROP_STATE_HIDDEN_NO_ADVANCE;
@@ -540,25 +540,25 @@ void AddOneToTargetAmountIfLive(void) {
 }
 
 void DropBinScene::AdvanceDropRiseThenAddToAmount(s32 dropIndex) {
-    s32 b = mDrops[dropIndex].mVelocityY;
-    mDrops[dropIndex].mPosY += b;
+    s32 velocityY = mDrops[dropIndex].mVelocityY;
+    mDrops[dropIndex].mPosY += velocityY;
     mDrops[dropIndex].mVelocityY += 1536;
-    if (b <= 0 && mDrops[dropIndex].mVelocityY >= 0) {
-        s32 c = ((mDrops[dropIndex].mPosX >> 12) - 128) >> 1;
-        if (c >= 60) {
-            c = 60;
+    if (velocityY <= 0 && mDrops[dropIndex].mVelocityY >= 0) {
+        s32 pan = ((mDrops[dropIndex].mPosX >> 12) - 128) >> 1;
+        if (pan >= 60) {
+            pan = 60;
         }
-        if (c <= -60) {
-            c = -60;
+        if (pan <= -60) {
+            pan = -60;
         }
-        StartSoundSeqArcAndSetTrackPan(1, NCS_SE_MGT_COIN_COIN, 0xffff, c);
+        StartSoundSeqArcAndSetTrackPan(1, NCS_SE_MGT_COIN_COIN, 0xffff, pan);
     }
-    s32 d = mDrops[dropIndex].mPosY >> 12;
-    u8 e = mDrops[dropIndex].mTargetRow;
+    s32 posYPixels = mDrops[dropIndex].mPosY >> 12;
+    u8 targetRow = mDrops[dropIndex].mTargetRow;
     if (mDrops[dropIndex].mVelocityY < 0) {
         return;
     }
-    if (d <= gRiseExitRowY[e] - 32) {
+    if (posYPixels <= gRiseExitRowY[targetRow] - 32) {
         return;
     }
     mDrops[dropIndex].mState = DROP_STATE_HIDDEN_NO_ADVANCE;
@@ -576,10 +576,11 @@ void DropBinScene::DrawDrops() {
     }
     for (s32 i = 0; i < 40; i++) {
         if (mDrops[i].mIsShown != 0) {
-            u8 a = mDrops[i].mState;
-            s32 b = mDrops[i].mPosX >> 12;
-            s32 c = mDrops[i].mPosY >> 12;
-            DrawMatrixEntryOnBoth(data_ov127_020b4244[mDrops[i].mImageIndex], b, c, -1, a >= 3 ? 1 : 0, 0);
+            u8 dropState = mDrops[i].mState;
+            s32 posXPixels = mDrops[i].mPosX >> 12;
+            s32 posYPixels = mDrops[i].mPosY >> 12;
+            DrawMatrixEntryOnBoth(data_ov127_020b4244[mDrops[i].mImageIndex], posXPixels, posYPixels, -1,
+                                  dropState >= 3 ? 1 : 0, 0);
         }
     }
 }
@@ -593,51 +594,54 @@ void DropBinScene::StartDropRiseFromBin(s32 binIndex) {
             mDrops[i].mState = DROP_STATE_RISE_THEN_ADD_TO_AMOUNT;
             mDrops[i].mVelocityY = -0x4800;
             mDrops[i].mTimer = 0;
-            s32 b = ((mBins[binIndex].mPosX >> 12) - 128) >> 1;
-            if (b >= 60) {
-                b = 60;
+            s32 pan = ((mBins[binIndex].mPosX >> 12) - 128) >> 1;
+            if (pan >= 60) {
+                pan = 60;
             }
-            if (b <= -60) {
-                b = -60;
+            if (pan <= -60) {
+                pan = -60;
             }
-            StartSoundSeqArcAndSetTrackPan(1, NCS_SE_MGT_COIN_PUNCH, 0xffff, b);
+            StartSoundSeqArcAndSetTrackPan(1, NCS_SE_MGT_COIN_PUNCH, 0xffff, pan);
             return;
         }
     }
 }
 
 void DropBinScene::InitBins() {
-    s32 a[3];
-    s32 b[3];
+    s32 firstBlockedColumn[3];
+    s32 secondBlockedColumn[3];
     s32 i;
     for (i = 0; i < 3; i++) {
-        a[i] = (AdvanceRandomState(&gTickSeededRandomState.mStateWord) >> 16 & 0x7fff) * 8 >> 15;
+        firstBlockedColumn[i] = (AdvanceRandomState(&gTickSeededRandomState.mStateWord) >> 16 & 0x7fff) * 8 >> 15;
     }
     for (i = 0; i < 3; i++) {
-        b[i] = (a[i] + ((AdvanceRandomState(&gTickSeededRandomState.mStateWord) >> 16 & 0x7fff) * 6 >> 15) + 1) & 7;
+        secondBlockedColumn[i] =
+            (firstBlockedColumn[i] +
+             ((AdvanceRandomState(&gTickSeededRandomState.mStateWord) >> 16 & 0x7fff) * 6 >> 15) + 1) &
+            7;
     }
-    s32 c;
-    s32 d;
-    for (d = 0, c = 0, i = 0; i < 24; i++) {
-        mBins[i].mPosX = (c * 32 + 16) << 12;
-        mBins[i].mPosY = gBinRowY[d] << 12;
+    s32 column;
+    s32 row;
+    for (row = 0, column = 0, i = 0; i < 24; i++) {
+        mBins[i].mPosX = (column * 32 + 16) << 12;
+        mBins[i].mPosY = gBinRowY[row] << 12;
         mBins[i].mIsActive = 1;
         mBins[i].mIsShown = 0;
         mBins[i].mImageIndex = 0;
         mBins[i].mImageShownFrames = 0;
         WriteBinTiles(i);
-        c++;
-        if (c >= 8) {
-            c = 0;
-            d++;
+        column++;
+        if (column >= 8) {
+            column = 0;
+            row++;
         }
     }
-    mBins[a[0]].mIsBlocked = 1;
-    mBins[b[0]].mIsBlocked = 1;
-    mBins[a[1] + 8].mIsBlocked = 1;
-    mBins[b[1] + 8].mIsBlocked = 1;
-    mBins[a[2] + 16].mIsBlocked = 1;
-    mBins[b[2] + 16].mIsBlocked = 1;
+    mBins[firstBlockedColumn[0]].mIsBlocked = 1;
+    mBins[secondBlockedColumn[0]].mIsBlocked = 1;
+    mBins[firstBlockedColumn[1] + 8].mIsBlocked = 1;
+    mBins[secondBlockedColumn[1] + 8].mIsBlocked = 1;
+    mBins[firstBlockedColumn[2] + 16].mIsBlocked = 1;
+    mBins[secondBlockedColumn[2] + 16].mIsBlocked = 1;
 }
 
 void DropBinScene::AdvanceBins() {
@@ -661,19 +665,19 @@ void DropBinScene::AdvanceBinImageAndHandleTouch(s32 binIndex) {
     if (mState != DROP_BIN_SCENE_STATE_DROPS_BINS_UNTIL_ALL_TOUCHED) {
         return;
     }
-    s32 c = 0;
-    u8 b = gTouchRecordIndex;
-    if (gTouchRecords[b].mDown != 0) {
-        if (gTouchRecords[b].mDownChanged != 0) {
-            c = 1;
+    s32 isTouchDownChanged = 0;
+    u8 touchRecordIndex = gTouchRecordIndex;
+    if (gTouchRecords[touchRecordIndex].mDown != 0) {
+        if (gTouchRecords[touchRecordIndex].mDownChanged != 0) {
+            isTouchDownChanged = 1;
         }
     }
-    if (c == 0) {
+    if (isTouchDownChanged == 0) {
         return;
     }
-    s32 d = gTouchRecords[b].mX - (mBins[binIndex].mPosX >> 12);
-    s32 e = gTouchRecords[b].mY - (mBins[binIndex].mPosY >> 12);
-    if (d <= -16 || d >= 16 || e <= -16 || e >= 16) {
+    s32 touchOffsetX = gTouchRecords[touchRecordIndex].mX - (mBins[binIndex].mPosX >> 12);
+    s32 touchOffsetY = gTouchRecords[touchRecordIndex].mY - (mBins[binIndex].mPosY >> 12);
+    if (touchOffsetX <= -16 || touchOffsetX >= 16 || touchOffsetY <= -16 || touchOffsetY >= 16) {
         return;
     }
     mBins[binIndex].mIsTouched = 1;
@@ -689,18 +693,18 @@ void DropBinScene::AdvanceBinImageAndHandleTouch(s32 binIndex) {
         mBins[binIndex].mIsShown = 0;
         mState = DROP_BIN_SCENE_STATE_DROPS_BINS_THEN_SET_LATEST_VALUE;
         mTimer = 64;
-        s32 f = ((mBins[binIndex].mPosX >> 12) - 128) >> 1;
-        if (f >= 60) {
-            f = 60;
+        s32 pan = ((mBins[binIndex].mPosX >> 12) - 128) >> 1;
+        if (pan >= 60) {
+            pan = 60;
         }
-        if (f <= -60) {
-            f = -60;
+        if (pan <= -60) {
+            pan = -60;
         }
-        StartSoundSeqArcAndSetTrackPan(1, NCS_SE_MGT_COIN_BLOCK, 0xffff, f);
+        StartSoundSeqArcAndSetTrackPan(1, NCS_SE_MGT_COIN_BLOCK, 0xffff, pan);
         StartSound2(NCS_SE_MGT_COIN_WARIO_VO_1);
         mBins[binIndex].mState = BIN_STATE_CLEAR_ACTIVE;
-        s32 g = gLiveObject != NULL ? gLiveObject->mTargetAmount : 0;
-        if (g > mTopValueAtStart) {
+        s32 targetAmount = gLiveObject != NULL ? gLiveObject->mTargetAmount : 0;
+        if (targetAmount > mTopValueAtStart) {
             mDoesAmountBeatTopValue = 1;
         } else {
             mDoesAmountBeatTopValue = 0;
@@ -730,8 +734,8 @@ void DropBinScene::AdvanceBinJump(s32 binIndex) {
     }
 }
 
-void DropBinScene::func_ov128_020cf4f0(s32 a) {
-    mBins[a].mIsActive = 0;
+void DropBinScene::func_ov128_020cf4f0(s32 binIndex) {
+    mBins[binIndex].mIsActive = 0;
 }
 
 void DropBinScene::DrawBinsAndCounts() {
@@ -739,20 +743,20 @@ void DropBinScene::DrawBinsAndCounts() {
         return;
     }
     for (s32 i = 0; i < 24; i++) {
-        u8 a = mBins[i].mState;
-        s32 d = a == BIN_STATE_CLEAR_ACTIVE ? 1 : 0;
-        s32 b = mBins[i].mPosX >> 12;
-        s32 c = mBins[i].mPosY >> 12;
+        u8 binState = mBins[i].mState;
+        s32 isClearActive = binState == BIN_STATE_CLEAR_ACTIVE ? 1 : 0;
+        s32 posXPixels = mBins[i].mPosX >> 12;
+        s32 posYPixels = mBins[i].mPosY >> 12;
         s32 e = mState == DROP_BIN_SCENE_STATE_FINISH_AFTER_TIMER_OR_TOUCH ? 1 : 0;
-        if (a == BIN_STATE_CLEAR_ACTIVE) {
+        if (binState == BIN_STATE_CLEAR_ACTIVE) {
             e = 1;
         }
         if (mState != DROP_BIN_SCENE_STATE_FINISH_AFTER_TIMER_OR_TOUCH) {
             if (mBins[i].mIsShown != 0) {
-                DrawEntriesOnBoth(data_ov127_020b425c[d], b, c, -1, e);
+                DrawEntriesOnBoth(data_ov127_020b425c[isClearActive], posXPixels, posYPixels, -1, e);
             }
         } else if (mBins[i].mIsTouched == 0 && mBins[i].mDropCount != 0) {
-            DrawNumberUncapped(b, c, mBins[i].mDropCount, 0, -1, 0, 0);
+            DrawNumberUncapped(posXPixels, posYPixels, mBins[i].mDropCount, 0, -1, 0, 0);
         }
     }
 }
@@ -778,8 +782,8 @@ void DropBinScene::DrawShownAmountRow() {
     DrawEntriesOnUpper(gOamSourceEntries[4], 128, 76, -1, -1);
     DrawFixedEntryOnScreen(108, 92, 1, -1);
     DrawMatrixEntryOnUpperAsIs(gOamSourceEntries[1], 126, 92, 0);
-    s32 a = gLiveObject != NULL ? gLiveObject->mShownAmount : 0;
-    DrawNumberUncapped(144, 92, a, 1, -1, 2, 0);
+    s32 shownAmount = gLiveObject != NULL ? gLiveObject->mShownAmount : 0;
+    DrawNumberUncapped(144, 92, shownAmount, 1, -1, 2, 0);
 }
 
 void DropBinScene::DrawTopValueRow() {
@@ -793,50 +797,52 @@ void DropBinScene::DrawTopValueRow() {
 }
 
 void DropBinScene::AddFragmentsAtBin(s32 binIndex) {
-    s32 b;
-    for (b = 0; b < 4; b++) {
-        if (mFragments[b].mIsActive == 0) {
-            mFragments[b].mIsActive = 1;
-            mFragments[b].mIsShown = 1;
-            mFragments[b].mPosX = mBins[binIndex].mPosX + (gFragmentOffsets[b * 2] << 12);
-            mFragments[b].mPosY = mBins[binIndex].mPosY + (gFragmentOffsets[b * 2 + 1] << 12);
-            s32 c = (gFragmentAngles[b] >> 4) * 2;
-            mFragments[b].mVelocityX = (s32) (((s64) data_02080304[c + 1] * 0x2000 + 0x800) >> 12);
-            mFragments[b].mVelocityY = (s32) (((s64) data_02080304[c] * 0x2000 + 0x800) >> 12);
-            mFragments[b].mTimer = 24;
+    s32 fragmentIndex;
+    for (fragmentIndex = 0; fragmentIndex < 4; fragmentIndex++) {
+        if (mFragments[fragmentIndex].mIsActive == 0) {
+            mFragments[fragmentIndex].mIsActive = 1;
+            mFragments[fragmentIndex].mIsShown = 1;
+            mFragments[fragmentIndex].mPosX = mBins[binIndex].mPosX + (gFragmentOffsets[fragmentIndex * 2] << 12);
+            mFragments[fragmentIndex].mPosY = mBins[binIndex].mPosY + (gFragmentOffsets[fragmentIndex * 2 + 1] << 12);
+            s32 angleTableIndex = (gFragmentAngles[fragmentIndex] >> 4) * 2;
+            mFragments[fragmentIndex].mVelocityX =
+                (s32) (((s64) data_02080304[angleTableIndex + 1] * 0x2000 + 0x800) >> 12);
+            mFragments[fragmentIndex].mVelocityY =
+                (s32) (((s64) data_02080304[angleTableIndex] * 0x2000 + 0x800) >> 12);
+            mFragments[fragmentIndex].mTimer = 24;
         }
     }
 }
 
 void DropBinScene::AdvanceFragments() {
-    s32 a;
-    for (a = 0; a < 32; a++) {
-        if (mFragments[a].mIsActive != 0) {
-            if (mFragments[a].mTimer != 0) {
-                mFragments[a].mTimer--;
+    s32 fragmentIndex;
+    for (fragmentIndex = 0; fragmentIndex < 32; fragmentIndex++) {
+        if (mFragments[fragmentIndex].mIsActive != 0) {
+            if (mFragments[fragmentIndex].mTimer != 0) {
+                mFragments[fragmentIndex].mTimer--;
             } else {
-                mFragments[a].mIsActive = 0;
-                mFragments[a].mIsShown = 0;
+                mFragments[fragmentIndex].mIsActive = 0;
+                mFragments[fragmentIndex].mIsShown = 0;
                 return;
             }
-            mFragments[a].mPosX += mFragments[a].mVelocityX;
-            mFragments[a].mPosY += mFragments[a].mVelocityY;
-            mFragments[a].mVelocityY += 384;
-            if (mFragments[a].mVelocityX > 768) {
-                mFragments[a].mVelocityX -= 384;
-            } else if (mFragments[a].mVelocityX < -768) {
-                mFragments[a].mVelocityX += 384;
+            mFragments[fragmentIndex].mPosX += mFragments[fragmentIndex].mVelocityX;
+            mFragments[fragmentIndex].mPosY += mFragments[fragmentIndex].mVelocityY;
+            mFragments[fragmentIndex].mVelocityY += 384;
+            if (mFragments[fragmentIndex].mVelocityX > 768) {
+                mFragments[fragmentIndex].mVelocityX -= 384;
+            } else if (mFragments[fragmentIndex].mVelocityX < -768) {
+                mFragments[fragmentIndex].mVelocityX += 384;
             }
         }
     }
 }
 
 void DropBinScene::DrawFragments() {
-    s32 a;
-    for (a = 0; a < 32; a++) {
-        if (mFragments[a].mIsShown != 0) {
-            DrawMatrixEntryOnBothAsIs(data_ov127_020b3fa4[mFragments[a].mImageIndex], mFragments[a].mPosX >> 12,
-                                      mFragments[a].mPosY >> 12, 0);
+    s32 fragmentIndex;
+    for (fragmentIndex = 0; fragmentIndex < 32; fragmentIndex++) {
+        if (mFragments[fragmentIndex].mIsShown != 0) {
+            DrawMatrixEntryOnBothAsIs(data_ov127_020b3fa4[mFragments[fragmentIndex].mImageIndex],
+                                      mFragments[fragmentIndex].mPosX >> 12, mFragments[fragmentIndex].mPosY >> 12, 0);
         }
     }
 }
@@ -850,13 +856,13 @@ void DropBinScene::StartCountNumber(s32 binIndex) {
 }
 
 void DropBinScene::AdvanceCountNumbers() {
-    s32 a;
-    for (a = 0; a < 24; a++) {
-        if (mCountNumbers[a].mIsActive != 0) {
-            if (mCountNumbers[a].mTimer != 0) {
-                mCountNumbers[a].mTimer--;
-                if ((s16) mCountNumbers[a].mTimer <= 0) {
-                    mCountNumbers[a].mIsShown = 1;
+    s32 countNumberIndex;
+    for (countNumberIndex = 0; countNumberIndex < 24; countNumberIndex++) {
+        if (mCountNumbers[countNumberIndex].mIsActive != 0) {
+            if (mCountNumbers[countNumberIndex].mTimer != 0) {
+                mCountNumbers[countNumberIndex].mTimer--;
+                if ((s16) mCountNumbers[countNumberIndex].mTimer <= 0) {
+                    mCountNumbers[countNumberIndex].mIsShown = 1;
                 }
             }
         }
@@ -869,11 +875,11 @@ void DropBinScene::DrawCountNumbers() {
             return;
         }
     }
-    s32 a;
-    for (a = 0; a < 24; a++) {
-        if (mCountNumbers[a].mIsShown != 0) {
-            DrawNumberUncapped(mCountNumbers[a].mPosX >> 12, mCountNumbers[a].mPosY >> 12, mCountNumbers[a].mNumber, 0,
-                               -1, 0, 0);
+    s32 countNumberIndex;
+    for (countNumberIndex = 0; countNumberIndex < 24; countNumberIndex++) {
+        if (mCountNumbers[countNumberIndex].mIsShown != 0) {
+            DrawNumberUncapped(mCountNumbers[countNumberIndex].mPosX >> 12, mCountNumbers[countNumberIndex].mPosY >> 12,
+                               mCountNumbers[countNumberIndex].mNumber, 0, -1, 0, 0);
         }
     }
 }
@@ -941,15 +947,15 @@ void DropBinScene::AdvanceActorSequenceThenNextState(s32 actorIndex) {
         StartSpinnerRise();
         StartSound2(NCS_SE_MGT_COIN_WARIO_PUNCH);
     }
-    u8 b = mActors[actorIndex].mSequenceIndex;
-    if (b >= 14) {
+    u8 sequenceIndex = mActors[actorIndex].mSequenceIndex;
+    if (sequenceIndex >= 14) {
         mActors[actorIndex].mTimer = 180;
         mActors[actorIndex].mState = ACTOR_STATE_CYCLE_THEN_TIMER;
         mActors[actorIndex].mSequenceIndex = 0;
         mActors[actorIndex].mImageShownFrames = 0;
         mState++;
     } else {
-        mActors[actorIndex].mImageIndex = gActorSequenceImages[b];
+        mActors[actorIndex].mImageIndex = gActorSequenceImages[sequenceIndex];
     }
 }
 
@@ -974,8 +980,8 @@ void DropBinScene::AdvanceActorCycleThenTimer(s32 actorIndex) {
     mActors[actorIndex].mTimer = 0;
 }
 
-void DropBinScene::ClearActorImageIndex(s32 a) {
-    mActors[a].mImageIndex = 0;
+void DropBinScene::ClearActorImageIndex(s32 actorIndex) {
+    mActors[actorIndex].mImageIndex = 0;
 }
 
 void DropBinScene::AdvanceActorSequenceAndUnblock(s32 actorIndex) {
@@ -1094,21 +1100,21 @@ void DropBinScene::AdvanceSpinnerFall(s32 spinnerIndex) {
     } else {
         mSpinners[spinnerIndex].mAngle -= 1024;
     }
-    s32 b = mSpinners[spinnerIndex].mPosY >> 12;
-    s32 d = mSpinners[spinnerIndex].mCurrentRow;
-    if (d >= 6) {
-        if (b >= 208) {
+    s32 posYPixels = mSpinners[spinnerIndex].mPosY >> 12;
+    s32 currentRow = mSpinners[spinnerIndex].mCurrentRow;
+    if (currentRow >= 6) {
+        if (posYPixels >= 208) {
             mSpinners[spinnerIndex].mIsShown = 0;
             mSpinners[spinnerIndex].mIsActive = 0;
         }
         return;
     }
     if (mSpinners[spinnerIndex].mLandingsRemaining != 0) {
-        if (b < gSpinnerRowY[d] - gSpinnerRowExtent[d]) {
+        if (posYPixels < gSpinnerRowY[currentRow] - gSpinnerRowExtent[currentRow]) {
             return;
         }
-        s32 c = (AdvanceRandomState(&gTickSeededRandomState.mStateWord) >> 16 & 0x7fff) * 2 >> 15;
-        mSpinners[spinnerIndex].mVelocityX = gSpinnerVelocityChoicesX[c];
+        s32 velocityChoice = (AdvanceRandomState(&gTickSeededRandomState.mStateWord) >> 16 & 0x7fff) * 2 >> 15;
+        mSpinners[spinnerIndex].mVelocityX = gSpinnerVelocityChoicesX[velocityChoice];
         mSpinners[spinnerIndex].mVelocityY = -12288;
         mSpinners[spinnerIndex].mLandingsRemaining--;
         StartSoundWithPanFromFixedX(NCS_SE_MGT_COIN_PUNCH, mSpinners[spinnerIndex].mPosX);
@@ -1124,16 +1130,16 @@ void DropBinScene::DrawSpinner() {
     if (mSpinners[0].mIsShown == 0) {
         return;
     }
-    s32 k = mSpinners[0].mImageIndex;
-    s32 b = mSpinners[0].mPosX >> 12;
-    s32 c = mSpinners[0].mPosY >> 12;
+    s32 imageIndex = mSpinners[0].mImageIndex;
+    s32 posXPixels = mSpinners[0].mPosX >> 12;
+    s32 posYPixels = mSpinners[0].mPosY >> 12;
     s32 f[4];
     data_02080304_inline4(f, mSpinners[0].mAngle, 0x1000);
-    DrawMatrixEntryOnBothPaletteOnly(data_ov127_020b41fc[k], b, c, -1, f);
+    DrawMatrixEntryOnBothPaletteOnly(data_ov127_020b41fc[imageIndex], posXPixels, posYPixels, -1, f);
 }
 
 void DropBinScene::WriteBinTiles(s32 binIndex) {
-    u16 v1;
+    u16 tileBase;
     s32 y;
     u16 *scr;
     u16 val;
@@ -1143,17 +1149,17 @@ void DropBinScene::WriteBinTiles(s32 binIndex) {
     s32 x;
     x = mBins[binIndex].mPosX >> 12;
     y = mBins[binIndex].mPosY >> 12;
-    v1 = 0xe380 + mBins[binIndex].mImageIndex * 4;
+    tileBase = 0xe380 + mBins[binIndex].mImageIndex * 4;
     if (mBins[binIndex].mImageIndex == BIN_IMAGE_INDEX_BLANK) {
-        v1 = 512;
+        tileBase = 512;
     }
     off = (u16) ((x >> 3) - 2 + (((y >> 3) - 2) << 5));
     for (i = 0; i < 4; i++) {
         scr = SUB_BG2_SCR_U16() + i * 32 + off;
-        val = i * 32 + v1;
+        val = i * 32 + tileBase;
         for (j = 0; j < 4; j++) {
-            if (v1 == 512) {
-                val = v1;
+            if (tileBase == 512) {
+                val = tileBase;
             }
             MIi_CpuClear16(val, scr, 2);
             scr++;
@@ -1166,18 +1172,18 @@ void DropBinScene::WriteBinMarkerTiles(s32 binIndex) {
     s32 x;
     u16 *scr;
     s32 y;
-    s32 v1;
+    s32 tileBase;
     u16 val;
     u32 off;
     s32 i;
     s32 j;
     x = mBins[binIndex].mPosX >> 15;
     y = mBins[binIndex].mPosY >> 15;
-    v1 = 0xe310;
+    tileBase = 0xe310;
     off = (u16) (x - 2 + ((y - 2) << 5));
     for (i = 0; i < 4; i++) {
         scr = SUB_BG2_SCR_U16() + i * 32 + off;
-        val = i * 32 + v1;
+        val = i * 32 + tileBase;
         for (j = 0; j < 4; j++) {
             MIi_CpuClear16(val, scr, 2);
             scr++;
@@ -1191,27 +1197,27 @@ void DropBinScene::AdvanceTimerAndAlternatingOffset() {
         return;
     }
     mAlternatingOffsetTimer--;
-    s32 a = mAlternatingOffsetTimer;
-    s32 b;
-    s32 c;
-    if (a == 0) {
-        b = 0;
+    s32 timerValue = mAlternatingOffsetTimer;
+    s32 scrollOffset;
+    s32 toggleBit;
+    if (timerValue == 0) {
+        scrollOffset = 0;
     } else {
-        if (a >= 48) {
-            b = 2;
-            c = 3;
-        } else if (a >= 32) {
-            b = 1;
-            c = 3;
+        if (timerValue >= 48) {
+            scrollOffset = 2;
+            toggleBit = 3;
+        } else if (timerValue >= 32) {
+            scrollOffset = 1;
+            toggleBit = 3;
         } else {
-            b = 1;
-            c = 2;
+            scrollOffset = 1;
+            toggleBit = 2;
         }
-        if (((a >> c) & 1) == 0) {
-            b = -b;
+        if (((timerValue >> toggleBit) & 1) == 0) {
+            scrollOffset = -scrollOffset;
         }
     }
-    SetMainBg3Scroll(0, b);
+    SetMainBg3Scroll(0, scrollOffset);
 }
 
 inline DropBinScene::~DropBinScene() {}

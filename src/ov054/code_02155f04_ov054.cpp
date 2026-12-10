@@ -1,7 +1,7 @@
 #include "ov054/code_02155f04_ov054_pch.h"
 #include "ov000/code_020a12dc.h"
 
-ProcessKindRecord gEntranceColliderRecord = {{CreateEntranceCollider, 0x57, 0x6e}, 0};
+ProcessKindRecord gEntranceColliderRecord = {{CreateEntranceCollider, 0x57, 0x6e}, NULL};
 
 extern "C" const ColliderParams gEntranceColliderParams = {0, 0, 0x10000, 0x10000, 4, 0, 3, 0xfffe, 0, NULL};
 
@@ -15,17 +15,17 @@ Process *CreateEntranceCollider(void) {
     return new EntranceCollider;
 }
 
-BOOL EntranceCollider::SetCurrentFunc(EntranceColliderFn *a) {
-    if (mCurrentFuncEntry != a) {
+BOOL EntranceCollider::SetCurrentFunc(EntranceColliderFn *newFuncEntry) {
+    if (mCurrentFuncEntry != newFuncEntry) {
         if (mCurrentFuncEntry != 0) {
             mCurrentFuncStep = -1;
             (this->*(*mCurrentFuncEntry))();
         }
-        mCurrentFuncEntry = a;
+        mCurrentFuncEntry = newFuncEntry;
         mCurrentFuncStep = 0;
         (this->*(*mCurrentFuncEntry))();
     }
-    return 1;
+    return TRUE;
 }
 
 void EntranceCollider::AdvanceCurrentFuncOrDefault() {
@@ -51,36 +51,36 @@ void EntranceCollider::StartEntrance(SlotPlayer *slotPlayer) {
 
 BOOL EntranceCollider::TryStartOnPlayerContact() {
     if ((u16) (mCollider.mContactCategoryBits & 1) != 0) {
-        SlotPlayer *v1 = GetContactSlotPlayer(&mCollider);
+        SlotPlayer *contactSlotPlayer = GetContactSlotPlayer(&mCollider);
         if (mAllowsGiant == 0) {
-            if (v1->mPower == SLOT_PLAYER_STATE_POWER_GIANT) {
-                return 0;
+            if (contactSlotPlayer->mPower == SLOT_PLAYER_STATE_POWER_GIANT) {
+                return FALSE;
             }
         }
         if (mConditionKind == 1) {
-            if ((v1->mUnk_778 & PLAYER_FLAG_ON_NET_OR_PEA_PLANT) == 0) {
-                return 0;
+            if ((contactSlotPlayer->mUnk_778 & PLAYER_FLAG_ON_NET_OR_PEA_PLANT) == 0) {
+                return FALSE;
             }
         }
-        if (v1->mActionsBlocked != 0) {
-            return 0;
+        if (contactSlotPlayer->mActionsBlocked != 0) {
+            return FALSE;
         }
         if (mConditionKind != 3 && mIsImmediateStart != 0) {
             mStep = 2;
-            v1->StartBlockedWithAnimation(1);
+            contactSlotPlayer->StartBlockedWithAnimation(1);
             mGroupMask = mGroupMask & ~4;
             data_ov000_020ca8d0 = data_ov000_020ca8d0 | 1;
             StartEntrance(mContactPlayer);
-            return 1;
+            return TRUE;
         }
-        BOOL v5 = func_ov054_02156274_inline2(v1);
+        BOOL v5 = func_ov054_02156274_inline2(contactSlotPlayer);
         if (v5) {
             if (mTimerKind == 0) {
                 mTimer = 0x58;
                 mTimerKind = 2;
                 mStep = 1;
-                mContactPlayer = v1;
-                v1->StartBlockedWithAnimation(1);
+                mContactPlayer = contactSlotPlayer;
+                contactSlotPlayer->StartBlockedWithAnimation(1);
                 mGroupMask = mGroupMask & ~4;
                 data_ov000_020ca8d0 = data_ov000_020ca8d0 | 1;
             }
@@ -89,34 +89,34 @@ BOOL EntranceCollider::TryStartOnPlayerContact() {
                 mTimer = 10;
                 mTimerKind = 3;
                 mStep = 1;
-                mContactPlayer = v1;
-                v1->StartBlockedWithAnimation(1);
+                mContactPlayer = contactSlotPlayer;
+                contactSlotPlayer->StartBlockedWithAnimation(1);
                 mGroupMask = mGroupMask & ~4;
                 data_ov000_020ca8d0 = data_ov000_020ca8d0 | 1;
-                Vector *v6 = &v1->mPos;
-                Vector v3 = *v6;
-                StartSoundIdStacked(SE_PLY_CHANGE_SMALL, &v3);
+                Vector *contactPlayerPos = &contactSlotPlayer->mPos;
+                Vector soundPos = *contactPlayerPos;
+                StartSoundIdStacked(SE_PLY_CHANGE_SMALL, &soundPos);
             }
         }
-        return 1;
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
 BOOL EntranceCollider::AdvanceContactThenStartEntrance() {
-    s8 v1 = mCurrentFuncStep;
-    if (v1 == 0) {
-        mCurrentFuncStep = v1 + 1;
-    } else if (v1 != -1) {
-        u8 v2 = 0;
+    s8 funcStep = mCurrentFuncStep;
+    if (funcStep == 0) {
+        mCurrentFuncStep = funcStep + 1;
+    } else if (funcStep != -1) {
+        u8 isConditionMet = 0;
         if (*(u16 *) &mFirstFlagHandle != 0) {
             if ((gFlags & mFlagMask) != 0) {
-                v2++;
+                isConditionMet++;
             }
         } else {
-            v2++;
+            isConditionMet++;
         }
-        if (v2 != 0) {
+        if (isConditionMet != 0) {
             if (mStep == 0) {
                 TryStartOnPlayerContact();
             } else if (mStep == 1) {
@@ -124,9 +124,9 @@ BOOL EntranceCollider::AdvanceContactThenStartEntrance() {
                     mTimer = mTimer - 1;
                 }
                 if (mTimerKind == 2 && mTimer == 10) {
-                    Vector v3 = mContactPlayer->mPos;
+                    Vector soundPos = mContactPlayer->mPos;
                     if (mIsImmediateStart == 0) {
-                        StartSoundIdStacked(SE_PLY_CHANGE_SMALL, &v3);
+                        StartSoundIdStacked(SE_PLY_CHANGE_SMALL, &soundPos);
                     }
                 }
                 if (mTimer == 1) {
@@ -135,7 +135,7 @@ BOOL EntranceCollider::AdvanceContactThenStartEntrance() {
             }
         }
     }
-    return 1;
+    return TRUE;
 }
 
 s32 EntranceCollider::TryInitOnCreate() {
@@ -152,12 +152,12 @@ s32 EntranceCollider::TryInitOnCreate() {
     mStep = 0;
     mWidthTiles = mWidthTiles + 1;
     mHeightTiles = mHeightTiles + 1;
-    s32 v1 = (mWidthTiles << 16) >> 1;
-    s32 v2 = (mHeightTiles << 16) >> 1;
-    mColliderRect[0] = v1;
-    mColliderRect[1] = -v2;
-    mColliderRect[2] = v1;
-    mColliderRect[3] = v2;
+    s32 halfWidth = (mWidthTiles << 16) >> 1;
+    s32 halfHeight = (mHeightTiles << 16) >> 1;
+    mColliderRect[0] = halfWidth;
+    mColliderRect[1] = -halfHeight;
+    mColliderRect[2] = halfWidth;
+    mColliderRect[3] = halfHeight;
     mCollider.SetupCollider(this, &gEntranceColliderParams, 0);
     mCollider.mParams.mOffsetX = mColliderRect[0];
     mCollider.mParams.mOffsetY = mColliderRect[1];

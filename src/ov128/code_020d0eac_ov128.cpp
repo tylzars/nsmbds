@@ -174,9 +174,9 @@ static inline void func_ov128_020d2ea4_inline(PlaneVector *destination, const Pl
     destination->mY = source.mY;
 }
 
-static inline void func_ov128_020d1844_inline(PlaneVector *a, const PlaneVector &b) {
-    a->mX += b.mX;
-    a->mY += b.mY;
+static inline void func_ov128_020d1844_inline(PlaneVector *destination, const PlaneVector &addend) {
+    destination->mX += addend.mX;
+    destination->mY += addend.mY;
 }
 
 s32 ChainScene::TryInitOnCreate() {

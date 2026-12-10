@@ -76,16 +76,16 @@ BOOL KoopaKey::EnterCarriedStateOnContact() {
         data_ov000_020ca298 = mCollider.mContactSlot;
         mCollider.RemoveFromColliderList();
         SetCurrentFunc(&data_ov040_02146c48);
-        SlotPlayer *v1;
+        SlotPlayer *slotPlayer;
         if (GetSlotCount() == 1) {
-            v1 = GetCurrentSlotObject();
+            slotPlayer = GetCurrentSlotObject();
         } else {
-            v1 = GetObjectBySlot(data_ov000_020ca298);
+            slotPlayer = GetObjectBySlot(data_ov000_020ca298);
         }
         StartSoundId(SE_OBJ_KEY_APP, &mPos);
-        v1->mUnk_780 = v1->mUnk_780 | 0x800000;
-        Vector a(mPos);
-        SetMoveTargetPosFromVector(&a);
+        slotPlayer->mUnk_780 = slotPlayer->mUnk_780 | 0x800000;
+        Vector moveTargetPos(mPos);
+        SetMoveTargetPosFromVector(&moveTargetPos);
     }
     return FALSE;
 }
@@ -109,7 +109,7 @@ BOOL KoopaKey::AdvancePathToMarkerThenDrop() {
             fallbackIndex = 0;
         }
         mMoveSpeed = 0;
-        PositionMarker *marker = (PositionMarker *) FindNextObjectOfKind(PROCESS_KIND_POSITION_MARKER, 0);
+        PositionMarker *marker = (PositionMarker *) FindNextObjectOfKind(PROCESS_KIND_POSITION_MARKER, NULL);
         mUnk_4c8.x = data_ov040_021464e4[fallbackIndex][0];
         mUnk_4c8.y = data_ov040_021464e4[fallbackIndex][1];
         mUnk_4c8.z = data_ov040_021464e4[fallbackIndex][2];
@@ -252,22 +252,22 @@ BOOL KoopaKey::AdvanceCarriedState() {
                         data_ov000_020ca8d0 |= COURSE_SCENE_FLAG_COUNTER_OFFSET;
                     }
                     mUnk_504 = 8;
-                    BOOL r = 0;
+                    BOOL reachedCountLimit = FALSE;
                     switch (mUnk_518) {
                         case 0:
-                            r = AdvanceBreakTilesDownUntilCount(4);
+                            reachedCountLimit = AdvanceBreakTilesDownUntilCount(4);
                             break;
                         case 1:
-                            r = AdvanceBreakTilesDownUntilCount(5);
+                            reachedCountLimit = AdvanceBreakTilesDownUntilCount(5);
                             break;
                         case 2:
-                            r = AdvanceBreakTilesDownUntilCount(5);
+                            reachedCountLimit = AdvanceBreakTilesDownUntilCount(5);
                             break;
                         case 3:
-                            r = AdvanceBreakTilesDownUntilCount(4);
+                            reachedCountLimit = AdvanceBreakTilesDownUntilCount(4);
                             break;
                         case 4:
-                            r = AdvanceBreakTilesDownUntilCount(4);
+                            reachedCountLimit = AdvanceBreakTilesDownUntilCount(4);
                             break;
                         case 5:
                         case 6:
@@ -275,7 +275,7 @@ BOOL KoopaKey::AdvanceCarriedState() {
                         case 8:
                             break;
                     }
-                    if (r != 0) {
+                    if (reachedCountLimit != 0) {
                         mUnk_504 = 31;
                         mUnk_530 = 40;
                     }
@@ -349,9 +349,9 @@ BOOL KoopaKey::AdvanceCarriedState() {
             case 10:
                 mUnk_504 = mUnk_504 - 1;
                 if (mUnk_504 == 0) {
-                    Vector a(GetObjectBySlot(0)->mPos);
-                    StartSoundId(SE_VOC_JRDM_UN_02, &a);
-                    ((PeachAndSign *) FindNextObjectOfKind(PROCESS_KIND_PEACH_AND_SIGN, 0))->mAdvanceRequested = 1;
+                    Vector soundPos(GetObjectBySlot(0)->mPos);
+                    StartSoundId(SE_VOC_JRDM_UN_02, &soundPos);
+                    ((PeachAndSign *) FindNextObjectOfKind(PROCESS_KIND_PEACH_AND_SIGN, NULL))->mAdvanceRequested = 1;
                     mUnk_504 = 60;
                     mUnk_530 = 11;
                 }
@@ -380,9 +380,9 @@ BOOL KoopaKey::AdvanceCarriedState() {
             case 31:
                 mUnk_504 = mUnk_504 - 1;
                 if (mUnk_504 == 0) {
-                    u32 c = gCourseEndFlags;
+                    u32 courseEndFlags = gCourseEndFlags;
                     gScreenTransitionHolder.mScreenTransition.mPlacementKind = 3;
-                    gCourseEndFlags = c | 0x10;
+                    gCourseEndFlags = courseEndFlags | 0x10;
                     mUnk_530 = 20;
                 }
                 break;
@@ -431,56 +431,57 @@ s32 KoopaKey::TryInitOnCreate() {
     mScale.z = 0x4800;
     mCollider.SetupCollider(this, &data_ov040_021464c8, 0);
     mCollider.RemoveFromColliderList();
-    mMainTileContact.SetBoundsFromObject(this, &data_ov040_021464bc, 0, &data_ov040_021464b0, 0);
+    mMainTileContact.SetBoundsFromObject(this, &data_ov040_021464bc, NULL, &data_ov040_021464b0, NULL);
     mFacing = GetNearestHorizontalSignBit(this, &mPos);
     mAlpha = 0xff;
     if (mUnk_08 & 1) {
-        s32 v1 = gViewLeft[0] << 4 >> 16;
-        gTileMapView->StoreScrollLimit(v1, 1);
-        gTileMapView->StoreScrollLimit((s16) (v1 + 0x100), 0);
-        PositionMarker *v2 = (PositionMarker *) FindNextObjectOfKind(PROCESS_KIND_POSITION_MARKER, 0);
-        Vector *w = &v2->mPos;
-        Vector a = *w;
+        s32 viewLeftLimit = gViewLeft[0] << 4 >> 16;
+        gTileMapView->StoreScrollLimit(viewLeftLimit, 1);
+        gTileMapView->StoreScrollLimit((s16) (viewLeftLimit + 0x100), 0);
+        PositionMarker *marker = (PositionMarker *) FindNextObjectOfKind(PROCESS_KIND_POSITION_MARKER, NULL);
+        Vector *markerPos = &marker->mPos;
+        Vector a = *markerPos;
         a.x = (gViewLeft[0] & 0x0ffff000) + 0xf0000;
-        v2->mPos = a;
+        marker->mPos = a;
         a.y = a.y - 0x10000;
         a.x = (gViewLeft[0] & 0x0ffff000) + 0x230000;
-        CreateWithStartValues(0x72, 0x15, &a, 0, 0, 0);
-        u16 v3 = ((vu32) (gViewLeft[0] << 4) >> 16) + 15 & 0xfff0;
-        u16 v4 = ((u32) (gViewTop[0] << 4) >> 16) + 15 & 0xfff0;
-        gTileMapView->CopyTileRegion(v3 + 0x180, v4, 0, v4 + 0x100);
+        CreateWithStartValues(0x72, 0x15, &a, NULL, NULL, NULL);
+        u16 roundedViewLeft = ((vu32) (gViewLeft[0] << 4) >> 16) + 15 & 0xfff0;
+        u16 roundedViewTop = ((u32) (gViewTop[0] << 4) >> 16) + 15 & 0xfff0;
+        gTileMapView->CopyTileRegion(roundedViewLeft + 0x180, roundedViewTop, 0, roundedViewTop + 0x100);
     }
-    mUnk_4a4 = FindNextObjectOfKind(0x72, 0)->mId;
+    mUnk_4a4 = FindNextObjectOfKind(0x72, NULL)->mId;
     mUnk_510 = FindObjectById(mUnk_4a4)->mUnk_08;
     mUnk_518 = mUnk_510 & 0xf;
     mUnk_514 = mUnk_510 >> 20 & 0xff;
     if (mUnk_518 == 3) {
-        Vector b;
-        ReactiveObject *v5 = (ReactiveObject *) FindNextObjectOfKind(PROCESS_KIND_BLOCK, 0);
-        Vector *w2 = &v5->mPos;
-        b.x = w2->x;
-        b.y = w2->y;
-        b.z = w2->z;
-        b.y = b.y + 0x10000;
-        CreateEmitters121And122At(b);
-        v5->RequestEnd();
-        PlainRideHeightMushroom *v6 =
-            (PlainRideHeightMushroom *) FindNextObjectOfKind(PROCESS_KIND_PLAIN_RIDE_HEIGHT_MUSHROOM, 0);
+        Vector effectPos;
+        ReactiveObject *blockObject = (ReactiveObject *) FindNextObjectOfKind(PROCESS_KIND_BLOCK, NULL);
+        Vector *blockPos = &blockObject->mPos;
+        effectPos.x = blockPos->x;
+        effectPos.y = blockPos->y;
+        effectPos.z = blockPos->z;
+        effectPos.y = effectPos.y + 0x10000;
+        CreateEmitters121And122At(effectPos);
+        blockObject->RequestEnd();
+        PlainRideHeightMushroom *mushroom =
+            (PlainRideHeightMushroom *) FindNextObjectOfKind(PROCESS_KIND_PLAIN_RIDE_HEIGHT_MUSHROOM, NULL);
         while (1) {
-            if (v6 == 0) {
+            if (mushroom == NULL) {
                 break;
             }
-            BOOL v7 = v6->mCurrentFunc == &PlainRideHeightMushroom::AdvanceRemoved;
-            if (v7 == 0) {
-                Vector *w = &v6->mPos;
-                b.x = w->x;
-                b.y = w->y;
-                b.z = w->z;
-                b.y = b.y + 0x30000;
-                func_02022244(b);
-                v6->RequestEnd();
+            BOOL isRemoved = mushroom->mCurrentFunc == &PlainRideHeightMushroom::AdvanceRemoved;
+            if (isRemoved == 0) {
+                Vector *mushroomPos = &mushroom->mPos;
+                effectPos.x = mushroomPos->x;
+                effectPos.y = mushroomPos->y;
+                effectPos.z = mushroomPos->z;
+                effectPos.y = effectPos.y + 0x30000;
+                func_02022244(effectPos);
+                mushroom->RequestEnd();
             }
-            v6 = (PlainRideHeightMushroom *) FindNextObjectOfKind(PROCESS_KIND_PLAIN_RIDE_HEIGHT_MUSHROOM, v6);
+            mushroom =
+                (PlainRideHeightMushroom *) FindNextObjectOfKind(PROCESS_KIND_PLAIN_RIDE_HEIGHT_MUSHROOM, mushroom);
         }
     }
     SetCurrentFunc(&data_ov040_02146c40);
@@ -492,7 +493,7 @@ s32 KoopaKey::TryInitOnCreate() {
 
 BOOL KoopaKey::AdvanceNormalState() {
     AdvanceCurrentFuncOrDefault();
-    return 1;
+    return TRUE;
 }
 
 void KoopaKey::UpdateCarriedPlacement() {
@@ -505,15 +506,15 @@ void KoopaKey::UpdateCarriedPlacement() {
         return;
     }
     mOwnerSlot = data_ov000_020ca298;
-    SlotPlayer *p = GetObjectBySlot(data_ov000_020ca298);
-    s32 v = p->mPower;
-    if (func_ov040_021450e0_inline(v, 0)) {
+    SlotPlayer *slotPlayer = GetObjectBySlot(data_ov000_020ca298);
+    s32 power = slotPlayer->mPower;
+    if (func_ov040_021450e0_inline(power, 0)) {
         b += 0x1000;
-        if (p->IsDownKeyDownWrapper()) {
+        if (slotPlayer->IsDownKeyDownWrapper()) {
             a += 0x2000;
         }
-    } else if (func_ov040_021450e0_inline(v, 1)) {
-        if (p->IsDownKeyDownWrapper()) {
+    } else if (func_ov040_021450e0_inline(power, 1)) {
+        if (slotPlayer->IsDownKeyDownWrapper()) {
             a += 0x1000;
         }
     }
@@ -523,15 +524,15 @@ void KoopaKey::UpdateCarriedPlacement() {
 s32 KoopaKey::DrawObject() {
     if (mUnk_536 != 0) {
         UpdateCarriedPlacement();
-        Vector a(mPos);
-        Rotation b(mRotation);
-        a.y = a.y + 0xc000;
+        Vector drawPos(mPos);
+        Rotation drawRotation(mRotation);
+        drawPos.y = drawPos.y + 0xc000;
         RefreshDrawScale();
-        CallWrapPositionFunc(&a, &b, 1);
-        WriteTranslationMatrix(&gScratchMatrix, a.x, a.y, a.z);
-        ConcatRotationMatrixX(&gScratchMatrix, b.mAngleX);
-        ConcatRotationMatrixY(&gScratchMatrix, b.mAngleY);
-        ConcatRotationMatrixZ(&gScratchMatrix, b.mAngleZ);
+        CallWrapPositionFunc(&drawPos, &drawRotation, 1);
+        WriteTranslationMatrix(&gScratchMatrix, drawPos.x, drawPos.y, drawPos.z);
+        ConcatRotationMatrixX(&gScratchMatrix, drawRotation.mAngleX);
+        ConcatRotationMatrixY(&gScratchMatrix, drawRotation.mAngleY);
+        ConcatRotationMatrixZ(&gScratchMatrix, drawRotation.mAngleZ);
         mModel.mDrawMatrix = gScratchMatrix;
         mModel.DrawWithScale(&mDrawScale);
     }
@@ -543,7 +544,7 @@ Unk021469c4Fn data_ov040_02146c50 = func_ov040_02144e80_inline2();
 Unk021469c4Fn data_ov040_02146c48 = func_ov040_02144e80_inline3();
 const TileBoundsRecord data_ov040_021464b0 = {0, 0xc000, 0x8000};
 const TileBoundsRecord data_ov040_021464bc = {0, 0, 0};
-const ColliderParams data_ov040_021464c8 = {0, 0x12000, 0xc000, 0x12000, 6, 0, 3, 0xfffe, 0, 0};
+const ColliderParams data_ov040_021464c8 = {0, 0x12000, 0xc000, 0x12000, 6, 0, 3, 0xfffe, 0, NULL};
 const s32 data_ov040_021464e4[8][3] = {{0x2e8000, 0xffe30000, 0},
                                        {0x388000, 0xfff20000, 0},
                                        {0x208000, 0xffe20000, 0},

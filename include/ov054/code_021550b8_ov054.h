@@ -11,6 +11,6 @@ extern Unk0216d168Fn gJumpStepDefaultFuncEntry;
 extern Unk0216d168Fn gJumpStepNopFuncEntry;
 extern EntranceColliderFn gEntranceColliderFuncEntry;
 
-void WriteJumpStepNodeScale(NNSG3dRS *a);
-void ResolveJumpStepPlayerContact(Collider *a, Collider *b);
+void WriteJumpStepNodeScale(NNSG3dRS *renderState);
+void ResolveJumpStepPlayerContact(Collider *jumpStepCollider, Collider *playerCollider);
 Process *CreateJumpStep(void);

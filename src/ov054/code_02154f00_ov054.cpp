@@ -38,33 +38,33 @@ Process *CreateJumpStep(void) {
 
 BOOL JumpStep::LoadJumpStepNsbmd() {
     AcquireHeapFileInActiveSlots(FILE_ENEMY_JUMP_STEP_NSBMD, 0);
-    return 1;
+    return TRUE;
 }
 
-BOOL JumpStep::TryCatchPlayerOnTop(Collider *a, SlotPlayer *b) {
+BOOL JumpStep::TryCatchPlayerOnTop(Collider *collider, SlotPlayer *slotPlayer) {
     Vector v8;
-    Vector *playerPos = &b->mPos;
+    Vector *playerPos = &slotPlayer->mPos;
     s32 playerX = playerPos->x;
     s32 playerY = playerPos->y;
     s32 playerZ = playerPos->z;
-    BOOL isCaught = 0;
-    if (b->mVelocity.y < 0) {
-        s32 height = a->mParams.mHalfHeight << 1;
+    BOOL isCaught = FALSE;
+    if (slotPlayer->mVelocity.y < 0) {
+        s32 height = collider->mParams.mHalfHeight << 1;
         s32 objectVertical = mPos.y;
         if (height - (playerY - objectVertical) < 0xa000) {
-            b->mUnk_778 = b->mUnk_778 | 0x40;
-            b->mPos.x = playerX;
-            b->mPos.y = objectVertical + height;
-            b->mPos.z = playerZ;
-            isCaught = 1;
+            slotPlayer->mUnk_778 = slotPlayer->mUnk_778 | 0x40;
+            slotPlayer->mPos.x = playerX;
+            slotPlayer->mPos.y = objectVertical + height;
+            slotPlayer->mPos.z = playerZ;
+            isCaught = TRUE;
         }
     }
     return isCaught;
 }
 
-void ResolveJumpStepPlayerContact(Collider *a, Collider *b) {
-    SlotPlayer *player = (SlotPlayer *) b->mOwner;
-    JumpStep *jumpStep = (JumpStep *) a->mOwner;
+void ResolveJumpStepPlayerContact(Collider *jumpStepCollider, Collider *playerCollider) {
+    SlotPlayer *player = (SlotPlayer *) playerCollider->mOwner;
+    JumpStep *jumpStep = (JumpStep *) jumpStepCollider->mOwner;
     s8 slot = player->mOwnerSlot;
     if (jumpStep->mIsPlayerOn[slot] != 0) {
         return;
@@ -72,7 +72,7 @@ void ResolveJumpStepPlayerContact(Collider *a, Collider *b) {
     if (jumpStep->mReentryTimers[slot] != 0) {
         return;
     }
-    if (jumpStep->TryCatchPlayerOnTop(a, player) == 0) {
+    if (jumpStep->TryCatchPlayerOnTop(jumpStepCollider, player) == 0) {
         return;
     }
     jumpStep->mIsPlayerOn[slot] = 1;
@@ -84,13 +84,13 @@ void ResolveJumpStepPlayerContact(Collider *a, Collider *b) {
     }
 }
 
-BOOL JumpStep::SetCurrentFunc(Unk0216d168Fn *a) {
-    if (mCurrentFuncEntry != a) {
+BOOL JumpStep::SetCurrentFunc(Unk0216d168Fn *funcEntry) {
+    if (mCurrentFuncEntry != funcEntry) {
         if (mCurrentFuncEntry != 0) {
             mCurrentFuncStep = -1;
             (this->*(*mCurrentFuncEntry))();
         }
-        mCurrentFuncEntry = a;
+        mCurrentFuncEntry = funcEntry;
         mCurrentFuncStep = 0;
         (this->*(*mCurrentFuncEntry))();
     }
@@ -121,83 +121,83 @@ BOOL JumpStep::UpdateCompressAndCarry() {
     if (mIsCompressing == 0 && mCompressTimer == 0 && mCatchTimer == 0 &&
         (u16) (mCollider.mContactCategoryBits & 1) != 0) {
         if (TryStartBeingCarriedBy(GetContactSlotPlayer(&mCollider)) != 0) {
-            mCollider.mParams.mContactCallback = 0;
+            mCollider.mParams.mContactCallback = NULL;
             SetCurrentFunc(&gJumpStepNopFuncEntry);
         }
     }
-    return 1;
+    return TRUE;
 }
 
-BOOL JumpStep::IsLaunchInputGiven(SlotPlayer *a, s32 b) {
-    if (mWasJumpHeld[b] != 0) {
-        if (a->IsJumpKeyDown() == 0) {
-            mWasJumpHeld[b] = 0;
-            return 1;
+BOOL JumpStep::IsLaunchInputGiven(SlotPlayer *player, s32 slot) {
+    if (mWasJumpHeld[slot] != 0) {
+        if (player->IsJumpKeyDown() == 0) {
+            mWasJumpHeld[slot] = 0;
+            return TRUE;
         }
-    } else if (a->IsJumpKeyPressed() != 0) {
-        return 1;
+    } else if (player->IsJumpKeyPressed() != 0) {
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
-void JumpStep::AdvancePlayerLaunch(s32 a) {
-    SlotPlayer *player = GetObjectBySlot(a);
+void JumpStep::AdvancePlayerLaunch(s32 slot) {
+    SlotPlayer *player = GetObjectBySlot(slot);
     if ((player->mMainTileContact.mContactFlags & TILE_CONTACT_UNDERSIDE_MASK) != 0) {
-        mLaunchKinds[a] = 0;
-        mIsPlayerOn[a] = 0;
-        mWasJumpHeld[a] = 0;
-        mReentryTimers[a] = 8;
+        mLaunchKinds[slot] = 0;
+        mIsPlayerOn[slot] = 0;
+        mWasJumpHeld[slot] = 0;
+        mReentryTimers[slot] = 8;
         return;
     }
     player->mMoveSpeed = 0;
     if (mSizeIndex == 0) {
-        if (IsLaunchInputGiven(player, a) != 0) {
-            mLaunchSpeeds[a] = gJumpStepLaunchSpeeds[mSizeIndex];
-            mLaunchKinds[a] = 1;
+        if (IsLaunchInputGiven(player, slot) != 0) {
+            mLaunchSpeeds[slot] = gJumpStepLaunchSpeeds[mSizeIndex];
+            mLaunchKinds[slot] = 1;
         } else if (mCompressTimer == 1) {
-            if (mLaunchKinds[a] == 0) {
-                mLaunchSpeeds[a] = 0x2d00;
-                mLaunchKinds[a] = 2;
+            if (mLaunchKinds[slot] == 0) {
+                mLaunchSpeeds[slot] = 0x2d00;
+                mLaunchKinds[slot] = 2;
             }
         }
     } else {
-        if (IsLaunchInputGiven(player, a) != 0) {
-            mLaunchSpeeds[a] = gJumpStepLaunchSpeeds[mSizeIndex];
-            mLaunchKinds[a] = 1;
+        if (IsLaunchInputGiven(player, slot) != 0) {
+            mLaunchSpeeds[slot] = gJumpStepLaunchSpeeds[mSizeIndex];
+            mLaunchKinds[slot] = 1;
         } else if (mCompressTimer < 3) {
-            if (mLaunchKinds[a] == 0) {
-                mLaunchSpeeds[a] = 0x2d00;
-                mLaunchKinds[a] = 2;
+            if (mLaunchKinds[slot] == 0) {
+                mLaunchSpeeds[slot] = 0x2d00;
+                mLaunchKinds[slot] = 2;
             }
         }
     }
     player->mPos.y = mTopNodePos.y + gJumpStepPlayerOffsets[mSizeIndex];
-    player->mPos.x = mPlayerPosXs[a];
+    player->mPos.x = mPlayerPosXs[slot];
     if (mCompressTimer == 1) {
         StartSoundId(SE_PLY_JUMPDAI, &mPos);
-        if (mLaunchKinds[a] == 0) {
+        if (mLaunchKinds[slot] == 0) {
             return;
         }
-        if (mLaunchKinds[a] == 2) {
-            player->func_ov011_0212be70(mLaunchSpeeds[a], 0, 0, 1, 0);
+        if (mLaunchKinds[slot] == 2) {
+            player->func_ov011_0212be70(mLaunchSpeeds[slot], 0, 0, 1, 0);
         } else {
-            player->func_ov011_0212be70(mLaunchSpeeds[a], 0, 1, 1, 0);
+            player->func_ov011_0212be70(mLaunchSpeeds[slot], 0, 1, 1, 0);
         }
         player->mMoveSpeed = 0;
-        mLaunchKinds[a] = 0;
-        mIsPlayerOn[a] = 0;
-        mWasJumpHeld[a] = 0;
+        mLaunchKinds[slot] = 0;
+        mIsPlayerOn[slot] = 0;
+        mWasJumpHeld[slot] = 0;
     } else {
         player->mUnk_77c = player->mUnk_77c | 0x80;
     }
 }
 
 BOOL JumpStep::AdvanceCompressAndLaunch() {
-    s8 v1 = mCurrentFuncStep;
-    if (v1 == 0) {
-        mCurrentFuncStep = v1 + 1;
+    s8 funcStep = mCurrentFuncStep;
+    if (funcStep == 0) {
+        mCurrentFuncStep = funcStep + 1;
         mVerticalAcceleration = -0x200;
-    } else if (v1 != -1) {
+    } else if (funcStep != -1) {
         if (mCompressTimer != 0) {
             mCompressTimer = mCompressTimer - 1;
         }
@@ -273,7 +273,7 @@ BOOL JumpStep::AdvanceCompressAndLaunch() {
             mCollider.mParams.mHalfHeight = mColliderHalfHeight;
         }
     }
-    return 1;
+    return TRUE;
 }
 
 BOOL JumpStep::AdvanceThrownReverseKeepSpeedState() {
@@ -300,28 +300,28 @@ BOOL JumpStep::AdvanceThrownReverseKeepSpeedState() {
             mVelocity.x = 0;
             JumpStep::StopBeingThrown();
             mOwnerSlot = -1;
-            return 1;
+            return TRUE;
         }
     } else if ((mMainTileContact.mContactFlags & TILE_CONTACT_UNDERSIDE_MASK) != 0) {
         mVelocity.y = -0xd00;
     }
-    u8 v1 = mFacing;
-    if ((mMainTileContact.mContactFlags & (TILE_CONTACT_SIDE_RIGHT_MASK << v1)) != 0) {
-        mFacing = v1 ^ 1;
+    u8 facing = mFacing;
+    if ((mMainTileContact.mContactFlags & (TILE_CONTACT_SIDE_RIGHT_MASK << facing)) != 0) {
+        mFacing = facing ^ 1;
         mVelocity.x = -mVelocity.x;
         mTargetVelocity.x = -mTargetVelocity.x;
         StartSoundId(SE_OBJ_KOURA, &mPos);
     }
     RefreshFallSlowdownAndAddRipple(-0x300);
     RequestEndIfOutOfBounds((u32) ((mFlags & REACTIVE_OBJECT_FLAG_NO_END_OUT_OF_BOUNDS) << 15) >> 16);
-    return 1;
+    return TRUE;
 }
 
 BOOL JumpStep::NopHandler() {
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
     }
-    return 1;
+    return TRUE;
 }
 
 void JumpStep::StartBeingCarried() {}
@@ -350,33 +350,33 @@ void JumpStep::StopBeingThrown() {
     mCollider.mParams.mContactCallback = ResolveJumpStepPlayerContact;
 }
 
-void JumpStep::SetRenderObjectUser(void *a) {
-    mModel.mRenderObject.mPtrUser = a;
+void JumpStep::SetRenderObjectUser(void *userData) {
+    mModel.mRenderObject.mPtrUser = userData;
 }
 
-void WriteJumpStepNodeScale(NNSG3dRS *a) {
-    if (a->mC[1] == 1) {
-        JumpStep *v1 = (JumpStep *) a->mRenderObj->mPtrUser;
-        if (v1 != 0) {
-            a->mJntAnmResult->mFlag = a->mJntAnmResult->mFlag & ~1;
-            a->mJntAnmResult->mScale.x = v1->mSquashScale;
-            a->mJntAnmResult->mScale.y = 0x1000;
-            a->mJntAnmResult->mScale.z = 0x1000;
+void WriteJumpStepNodeScale(NNSG3dRS *renderState) {
+    if (renderState->mC[1] == 1) {
+        JumpStep *v1 = (JumpStep *) renderState->mRenderObj->mPtrUser;
+        if (v1 != NULL) {
+            renderState->mJntAnmResult->mFlag = renderState->mJntAnmResult->mFlag & ~1;
+            renderState->mJntAnmResult->mScale.x = v1->mSquashScale;
+            renderState->mJntAnmResult->mScale.y = 0x1000;
+            renderState->mJntAnmResult->mScale.z = 0x1000;
         }
     }
-    if (a->mC[1] == 2) {
-        JumpStep *v1 = (JumpStep *) a->mRenderObj->mPtrUser;
-        if (v1 != 0) {
-            a->mJntAnmResult->mFlag = a->mJntAnmResult->mFlag & ~1;
-            a->mJntAnmResult->mScale.x = v1->mInverseSquashScale;
-            a->mJntAnmResult->mScale.y = 0x1000;
-            a->mJntAnmResult->mScale.z = 0x1000;
+    if (renderState->mC[1] == 2) {
+        JumpStep *v1 = (JumpStep *) renderState->mRenderObj->mPtrUser;
+        if (v1 != NULL) {
+            renderState->mJntAnmResult->mFlag = renderState->mJntAnmResult->mFlag & ~1;
+            renderState->mJntAnmResult->mScale.x = v1->mInverseSquashScale;
+            renderState->mJntAnmResult->mScale.y = 0x1000;
+            renderState->mJntAnmResult->mScale.z = 0x1000;
         }
     }
 }
 
-void JumpStep::SetRenderObjectCallback(NNSG3dSbcCallBackFunc a) {
-    mModel.SetRenderObjectCallback(a, 0, 6, 2);
+void JumpStep::SetRenderObjectCallback(NNSG3dSbcCallBackFunc renderCallback) {
+    mModel.SetRenderObjectCallback(renderCallback, 0, 6, 2);
 }
 
 s32 JumpStep::TryCreateModelsOrLocateTexture() {
@@ -390,9 +390,9 @@ s32 JumpStep::TryInitOnCreate() {
     SetRenderObjectCallback(WriteJumpStepNodeScale);
     SetRenderObjectUser(this);
     mAlwaysInView = 1;
-    u32 v1 = mUnk_08;
-    mSizeIndex = v1 & 0xf;
-    if (((v1 >> 4) & 0xf) != 0) {
+    u32 sizeAndOffsetBits = mUnk_08;
+    mSizeIndex = sizeAndOffsetBits & 0xf;
+    if (((sizeAndOffsetBits >> 4) & 0xf) != 0) {
         mPos.x = mPos.x + 0x8000;
     }
     mSquashScale = 0x1000;

@@ -71,41 +71,41 @@ BOOL PlainRideHeightStalkBodyDrawer::TryLocateIKinokoKukiU3Texture() {
 }
 
 void PlainRideHeightStalkBodyDrawer::SetupTextureParams() {
-    u32 v1 = mTextureHolder.GetTexImageParam(0);
-    mSecondQuadTexImageParam = v1;
-    mFirstQuadTexImageParam = ((v1 & -0x3900000) | (((v1 & 0xffff) + 0x20) & 0xffff)) | 0x820000;
+    u32 texImageParam = mTextureHolder.GetTexImageParam(0);
+    mSecondQuadTexImageParam = texImageParam;
+    mFirstQuadTexImageParam = ((texImageParam & -0x3900000) | (((texImageParam & 0xffff) + 0x20) & 0xffff)) | 0x820000;
     mTexPlttBase = mTextureHolder.GetPlttBase(0);
 }
 
 void PlainRideHeightStalkBodyDrawer::DrawWithHeights(Vector *drawPos, s32 maxHeight, s32 height) {
     SetTranslateScaleAndAttr(*drawPos, &gDrawScale);
-    u32 v1 = (u16) (maxHeight << 8 >> 16) << 16;
-    s32 v2 = height << 10 >> 16;
-    u32 v3 = (u16) v2 << 16;
+    u32 maxHeightTexCoord = (u16) (maxHeight << 8 >> 16) << 16;
+    s32 heightVertexY = height << 10 >> 16;
+    u32 heightVertexYHigh = (u16) heightVertexY << 16;
     reg_G3_TEXPLTT_BASE = mTexPlttBase;
-    s32 v4 = (u16) ((s16) (v2 + 0x400)) << 16;
+    s32 offsetVertexYHigh = (u16) ((s16) (heightVertexY + 0x400)) << 16;
     reg_G3_TEXIMAGE_PARAM = mFirstQuadTexImageParam;
     reg_G3_BEGIN_VTXS = 1;
-    reg_G3_TEXCOORD = v1;
+    reg_G3_TEXCOORD = maxHeightTexCoord;
     reg_G3_VTX_16 = 0xfe00;
     reg_G3_VTX_16 = 0;
-    reg_G3_TEXCOORD = v1 | 0x100;
+    reg_G3_TEXCOORD = maxHeightTexCoord | 0x100;
     reg_G3_VTX_XY = 0x200;
     reg_G3_TEXCOORD = 0x100;
-    reg_G3_VTX_XY = v3 | 0x200;
+    reg_G3_VTX_XY = heightVertexYHigh | 0x200;
     reg_G3_TEXCOORD = 0;
-    reg_G3_VTX_XY = v3 | 0xfe00;
+    reg_G3_VTX_XY = heightVertexYHigh | 0xfe00;
     reg_G3_END_VTXS = 0;
     reg_G3_TEXIMAGE_PARAM = mSecondQuadTexImageParam;
     reg_G3_BEGIN_VTXS = 1;
     reg_G3_TEXCOORD = 0x1000000;
-    reg_G3_VTX_XY = v3 | 0xfe00;
+    reg_G3_VTX_XY = heightVertexYHigh | 0xfe00;
     reg_G3_TEXCOORD = 0x1000100;
-    reg_G3_VTX_XY = v3 | 0x200;
+    reg_G3_VTX_XY = heightVertexYHigh | 0x200;
     reg_G3_TEXCOORD = 0x100;
-    reg_G3_VTX_XY = v4 | (u32) 0x200;
+    reg_G3_VTX_XY = offsetVertexYHigh | (u32) 0x200;
     reg_G3_TEXCOORD = 0;
-    reg_G3_VTX_XY = v4 | 0xfe00u;
+    reg_G3_VTX_XY = offsetVertexYHigh | 0xfe00u;
     reg_G3_END_VTXS = 0;
 }
 
@@ -137,35 +137,35 @@ void PlainRideHeightDrawer::DrawCapAtPosition(Vector *drawPos) {
     s16 leftEdge = mLeftVertexX;
     s16 top = mTopVertexY;
     s16 bottom = mBottomVertexY;
-    s16 v8 = leftEdge + 0x400;
+    s16 columnX = leftEdge + 0x400;
     func_ov049_02146c60_inline1(0, 0);
     func_ov049_02146c60_inline2(leftEdge, top, 0);
     func_ov049_02146c60_inline1(0, 0x180);
     func_ov049_02146c60_inline3(leftEdge, bottom);
     func_ov049_02146c60_inline1(0x100, 0x180);
-    func_ov049_02146c60_inline3(v8, bottom);
+    func_ov049_02146c60_inline3(columnX, bottom);
     func_ov049_02146c60_inline1(0x100, 0);
-    func_ov049_02146c60_inline3(v8, top);
-    s16 v10 = mMiddleEndVertexX;
-    while (v8 < v10) {
+    func_ov049_02146c60_inline3(columnX, top);
+    s16 middleEndX = mMiddleEndVertexX;
+    while (columnX < middleEndX) {
         func_ov049_02146c60_inline1(0x100, 0);
-        func_ov049_02146c60_inline3(v8, top);
+        func_ov049_02146c60_inline3(columnX, top);
         func_ov049_02146c60_inline1(0x100, 0x180);
-        func_ov049_02146c60_inline3(v8, bottom);
-        v8 += 0x400;
+        func_ov049_02146c60_inline3(columnX, bottom);
+        columnX += 0x400;
         func_ov049_02146c60_inline1(0x200, 0x180);
-        func_ov049_02146c60_inline3(v8, bottom);
+        func_ov049_02146c60_inline3(columnX, bottom);
         func_ov049_02146c60_inline1(0x200, 0);
-        func_ov049_02146c60_inline3(v8, top);
+        func_ov049_02146c60_inline3(columnX, top);
     }
     func_ov049_02146c60_inline1(0x700, 0);
-    func_ov049_02146c60_inline3(v8, top);
+    func_ov049_02146c60_inline3(columnX, top);
     func_ov049_02146c60_inline1(0x700, 0x180);
-    func_ov049_02146c60_inline3(v8, bottom);
-    v8 += 0x400;
+    func_ov049_02146c60_inline3(columnX, bottom);
+    columnX += 0x400;
     func_ov049_02146c60_inline1(0x800, 0x180);
-    func_ov049_02146c60_inline3(v8, bottom);
+    func_ov049_02146c60_inline3(columnX, bottom);
     func_ov049_02146c60_inline1(0x800, 0);
-    func_ov049_02146c60_inline3(v8, top);
+    func_ov049_02146c60_inline3(columnX, top);
     reg_G3_END_VTXS = 0;
 }

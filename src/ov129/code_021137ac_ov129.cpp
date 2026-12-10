@@ -94,8 +94,8 @@ s32 MultiFallOutScene::TryInitOnCreate() {
     s32 v5 = 0;
     s32 v6 = 0;
     s32 v7 = 0;
-    s32 v8 = 0x1000;
-    s32 flippedUpValue = -v8;
+    s32 upMagnitude = 0x1000;
+    s32 flippedUpValue = -upMagnitude;
     s32 fovAngle = 0x400;
     s32 v11 = 0;
     s32 targetHeight = 0x86000;

@@ -42,13 +42,13 @@ BOOL Crow::func_ov038_02142c00() {
         mVelocity.z = 0;
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (mCurrentFuncStep != -1) {
-        s8 v1 = FindNearestSlotObject(0, 0)->mOwnerSlot;
+        s8 nearestOwnerSlot = FindNearestSlotObject(NULL, NULL)->mOwnerSlot;
         AdvancePosByVelocity();
-        Vector *r = &gSlotViewVelocity[v1];
-        mPos.x = mPos.x + r->x;
-        s32 v2 = ComputeViewCenterX(v1);
-        if ((mFacing == 0 && mPos.x > v2 + 0x20000) || (mFacing != 0 && mPos.x < v2 - 0x20000)) {
-            mUnk_4e6 = v1;
+        Vector *slotViewVelocity = &gSlotViewVelocity[nearestOwnerSlot];
+        mPos.x = mPos.x + slotViewVelocity->x;
+        s32 viewCenterX = ComputeViewCenterX(nearestOwnerSlot);
+        if ((mFacing == 0 && mPos.x > viewCenterX + 0x20000) || (mFacing != 0 && mPos.x < viewCenterX - 0x20000)) {
+            mUnk_4e6 = nearestOwnerSlot;
             SetCurrentFunc(&Crow::func_ov038_021429cc);
             return TRUE;
         }
@@ -69,13 +69,13 @@ BOOL Crow::func_ov038_021429cc() {
         mVelocity.x = MUL_FIXED12_ROUNDED(mMoveSpeed, data_02080304[((s32) (mUnk_4d8 >> 12) >> 4) * 2 + 1]);
         mVelocity.y = MUL_FIXED12_ROUNDED(0x600, data_02080304[((s32) (mUnk_4d8 >> 12) >> 4) * 2]);
         AdvancePosByVelocity();
-        Vector *r = &gSlotViewVelocity[mUnk_4e6];
-        mPos.x = mPos.x + r->x;
+        Vector *slotViewVelocity = &gSlotViewVelocity[mUnk_4e6];
+        mPos.x = mPos.x + slotViewVelocity->x;
         if (mUnk_4d8 >= 0xc000000) {
-            Vector *p = &GetObjectBySlot(mUnk_4e6)->mPos;
-            mUnk_4c8.x = p->x;
-            mUnk_4c8.y = p->y;
-            mUnk_4c8.z = p->z;
+            Vector *slotObjectPos = &GetObjectBySlot(mUnk_4e6)->mPos;
+            mUnk_4c8.x = slotObjectPos->x;
+            mUnk_4c8.y = slotObjectPos->y;
+            mUnk_4c8.z = slotObjectPos->z;
             if (mUnk_4c8.y + 0x28000 <= mPos.y) {
                 SetCurrentFunc(&Crow::AdvanceDiveState);
             } else {
@@ -107,8 +107,8 @@ BOOL Crow::AdvanceDiveState() {
         mUnk_4e0 = 0x1c000;
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (mCurrentFuncStep != -1) {
-        SlotPlayer *p = GetObjectBySlot(mUnk_4e6);
-        Vector *q = &p->mPos;
+        SlotPlayer *slotPlayer = GetObjectBySlot(mUnk_4e6);
+        Vector *slotPlayerPos = &slotPlayer->mPos;
         if (mUnk_4d8 < 0x10000000) {
             mUnk_4d8 = mUnk_4d8 + (data_ov038_021432f8[mUnk_4e4] << 12);
         }
@@ -124,14 +124,15 @@ BOOL Crow::AdvanceDiveState() {
             MUL_FIXED12_ROUNDED(mMoveSpeed, data_02080304[((s32) ((mUnk_4d8 & 0xffff000) >> 12) >> 4) * 2 + 1]);
         mVelocity.y = MUL_FIXED12_ROUNDED(-data_ov038_021432e8[mUnk_4e4],
                                           data_02080304[((s32) ((mUnk_4dc & 0xffff000) >> 12) >> 4) * 2]);
-        Vector *r = &gSlotViewVelocity[mUnk_4e6];
-        mPos.x = mPos.x + r->x;
+        Vector *slotViewVelocity = &gSlotViewVelocity[mUnk_4e6];
+        mPos.x = mPos.x + slotViewVelocity->x;
         AdvancePosByVelocity();
-        s16 v1 = ComputeAngleFromComponents(mVelocity.x, -mVelocity.y);
-        ApproachTargetAngle(&mRotation.mAngleY, v1, 0x200);
-        s16 v2 = ComputeAngleFromComponents(-mVelocity.y, mVelocity.x * gSignByDirection[mFacing]);
-        ApproachTargetAngle(&mRotation.mAngleX, v2, 0x200);
-        if ((mFacing == 0 && mPos.x > q->x + 0x10000) || (mFacing != 0 && mPos.x < q->x - 0x10000)) {
+        s16 targetAngleY = ComputeAngleFromComponents(mVelocity.x, -mVelocity.y);
+        ApproachTargetAngle(&mRotation.mAngleY, targetAngleY, 0x200);
+        s16 targetAngleX = ComputeAngleFromComponents(-mVelocity.y, mVelocity.x * gSignByDirection[mFacing]);
+        ApproachTargetAngle(&mRotation.mAngleX, targetAngleX, 0x200);
+        if ((mFacing == 0 && mPos.x > slotPlayerPos->x + 0x10000) ||
+            (mFacing != 0 && mPos.x < slotPlayerPos->x - 0x10000)) {
             SetCurrentFunc(&Crow::func_ov038_021425b4);
             return TRUE;
         }
@@ -151,13 +152,13 @@ BOOL Crow::func_ov038_021425b4() {
         mVerticalAcceleration = -0x300;
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (mCurrentFuncStep != -1) {
-        Vector *r = &gSlotViewVelocity[mUnk_4e6];
-        mPos.x = mPos.x + r->x;
+        Vector *slotViewVelocity = &gSlotViewVelocity[mUnk_4e6];
+        mPos.x = mPos.x + slotViewVelocity->x;
         AdvancePosByVelocity();
         ApproachTargetVelocityX();
         ApproachTargetVelocityY();
-        s16 v1 = ComputeAngleFromComponents(-(mVelocity.y - 0x1000), mVelocity.x * gSignByDirection[mFacing]);
-        ApproachTargetAngleByDivisorNoMin(&mRotation.mAngleX, v1, 8, 0x400);
+        s16 targetAngleX = ComputeAngleFromComponents(-(mVelocity.y - 0x1000), mVelocity.x * gSignByDirection[mFacing]);
+        ApproachTargetAngleByDivisorNoMin(&mRotation.mAngleX, targetAngleX, 8, 0x400);
         if (mRotation.mAngleY != data_ov038_021432cc[mFacing]) {
             ApproachTargetAngleByDivisorNoMin(&mRotation.mAngleY, data_ov038_021432cc[mFacing], 0x10, 0x400);
         }
@@ -183,8 +184,8 @@ BOOL Crow::func_ov038_02142414() {
             MUL_FIXED12_ROUNDED(mMoveSpeed, data_02080304[((s32) ((mUnk_4d8 & 0xffff000) >> 12) >> 4) * 2 + 1]);
         mVelocity.y = MUL_FIXED12_ROUNDED(0x600, data_02080304[((s32) ((mUnk_4d8 & 0xffff000) >> 12) >> 4) * 2]);
         AdvancePosByVelocity();
-        Vector *r = &gSlotViewVelocity[mUnk_4e6];
-        mPos.x = mPos.x + r->x;
+        Vector *slotViewVelocity = &gSlotViewVelocity[mUnk_4e6];
+        mPos.x = mPos.x + slotViewVelocity->x;
         mRotation.mAngleY = data_ov038_021432cc[mFacing] + (mUnk_4d8 >> 12);
         if (mRotation.mAngleZ != 0) {
             ApproachTargetAngleByDivisorNoMin(&mRotation.mAngleZ, 0, 0x10, 0x400);
@@ -201,9 +202,9 @@ BOOL LoadCrowFiles(void) {
 }
 
 s32 Crow::TryCreateModelsOrLocateTexture() {
-    NNSG3dResFileHeader *v1 = FindSlotFileData(FILE_ENEMY_CROW_NSBMD);
-    NNSG3dResFileHeader *v2 = FindSlotFileData(FILE_ENEMY_CROW_NSBCA);
-    if (mCrowNsbmdAndNsbca.TryInitModelAndAnm(v1, v2, 0, 0, 0) != 0) {
+    NNSG3dResFileHeader *modelFileData = FindSlotFileData(FILE_ENEMY_CROW_NSBMD);
+    NNSG3dResFileHeader *animationFileData = FindSlotFileData(FILE_ENEMY_CROW_NSBCA);
+    if (mCrowNsbmdAndNsbca.TryInitModelAndAnm(modelFileData, animationFileData, 0, 0, 0) != 0) {
         return TRUE;
     }
     return FALSE;
@@ -235,21 +236,21 @@ BOOL Crow::AdvanceNormalState() {
     return TRUE;
 }
 
-void Crow::ResolveContactWithPlayer(Collider *a, ReactiveObject *b) {
-    u8 v1 = (mCollider.mHalfOverlapColumns[0] & 0x80000000) >> 31;
-    s32 v2 = ResolveStompContact(a, 0x480, 1, 0);
-    if (v2 != 0) {
-        if (v2 == 1) {
-            mOwnerSlot = b->mOwnerSlot;
-            mContactSide = v1;
+void Crow::ResolveContactWithPlayer(Collider *collider, ReactiveObject *otherObject) {
+    u8 contactSide = (mCollider.mHalfOverlapColumns[0] & 0x80000000) >> 31;
+    s32 stompResult = ResolveStompContact(collider, 0x480, 1, 0);
+    if (stompResult != 0) {
+        if (stompResult == 1) {
+            mOwnerSlot = otherObject->mOwnerSlot;
+            mContactSide = contactSide;
             mPendingReactions = mPendingReactions | REACTIVE_OBJECT_REACTION_STOMP;
         }
         return;
     }
-    if (GetBlueShellSlideKind(b) == 1) {
+    if (GetBlueShellSlideKind(otherObject) == 1) {
         return;
     }
-    b->func_v25(this, 0, 0x4000, 0);
+    otherObject->func_v25(this, 0, 0x4000, 0);
 }
 
 const s32 data_ov038_021432e0[2] = {0x3000, -0x3000};
@@ -257,12 +258,12 @@ const s16 data_ov038_021432e8[8] = {0x1800, 0x1b6d, 0x1eda, 0x2247, 0x25b4, 0x29
 
 const s32 data_ov038_021432d0[2] = {0x2000, -0x2000};
 
-void Crow::StartDefeatedFlight(s32 a, s32 b, s32 c, u8 d) {
-    Vector v;
-    ReactiveObject::StartDefeatedFlight(a, b, c, d);
-    v = ComputeVectorSum(mPos, mCenterOffset);
-    CreateEmitterAt(0x9d, &v);
-    CreateEmitterAt(0x9e, &v);
+void Crow::StartDefeatedFlight(s32 horizontalVelocity, s32 verticalVelocity, s32 verticalAcceleration, u8 d) {
+    Vector emitterPos;
+    ReactiveObject::StartDefeatedFlight(horizontalVelocity, verticalVelocity, verticalAcceleration, d);
+    emitterPos = ComputeVectorSum(mPos, mCenterOffset);
+    CreateEmitterAt(0x9d, &emitterPos);
+    CreateEmitterAt(0x9e, &emitterPos);
 }
 
 const s16 data_ov038_02143308[8] = {0x280, 0x220, 0x1f0, 0x1c8, 0x1b0, 0x1a0, 0x190, 0x182};
@@ -277,19 +278,19 @@ void Crow::ReactToStomp() {
 const s32 data_ov038_021432d8[2] = {0x2000, -0x2000};
 
 void Crow::ReactToGroundPoundDive() {
-    Vector a;
+    Vector emitterPos;
     ReactiveObject::ReactToGroundPoundDive();
-    a = ComputeVectorSum(mPos, mCenterOffset);
-    CreateEmitterAt(0x9d, &a);
-    CreateEmitterAt(0x9e, &a);
+    emitterPos = ComputeVectorSum(mPos, mCenterOffset);
+    CreateEmitterAt(0x9d, &emitterPos);
+    CreateEmitterAt(0x9e, &emitterPos);
 }
 
 s32 Crow::DrawObject() {
-    Vector v1 = mPos;
-    Rotation v2 = mRotation;
-    CallWrapPositionFunc(&v1, &v2, 1);
-    WriteTranslationMatrix(&gScratchMatrix, v1.x, v1.y, v1.z);
-    ConcatRotationsYXZ(&gScratchMatrix, v2.mAngleX, v2.mAngleY, v2.mAngleZ);
+    Vector drawPos = mPos;
+    Rotation drawRotation = mRotation;
+    CallWrapPositionFunc(&drawPos, &drawRotation, 1);
+    WriteTranslationMatrix(&gScratchMatrix, drawPos.x, drawPos.y, drawPos.z);
+    ConcatRotationsYXZ(&gScratchMatrix, drawRotation.mAngleX, drawRotation.mAngleY, drawRotation.mAngleZ);
     RefreshDrawScale();
     mCrowNsbmdAndNsbca.mDrawMatrix = gScratchMatrix;
     mCrowNsbmdAndNsbca.DrawWithScale(&mDrawScale);
