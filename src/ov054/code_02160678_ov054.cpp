@@ -484,26 +484,26 @@ BandPoint *CurveBand::RefreshBandPoints(PlaneVector *points, PlaneVector *points
         curveCursor = mCurvePoints;
         if (totalDistance < 0x100) {
             do {
-                bandPoints->mUnk_00.mX = curveCursor->mX;
-                bandPoints->mUnk_00.mY = curveCursor->mY;
-                bandPoints->mUnk_0c = startDistance;
+                bandPoints->mPos.mX = curveCursor->mX;
+                bandPoints->mPos.mY = curveCursor->mY;
+                bandPoints->mDistance = startDistance;
                 curveCursor++;
                 bandPoints++;
             } while (curveCursor < curveEnd - 1);
         } else {
             distanceCursor = mCurveDistances;
-            bandPoints->mUnk_00.mX = curveCursor->mX;
-            bandPoints->mUnk_00.mY = curveCursor->mY;
-            bandPoints->mUnk_0c = startDistance;
+            bandPoints->mPos.mX = curveCursor->mX;
+            bandPoints->mPos.mY = curveCursor->mY;
+            bandPoints->mDistance = startDistance;
             curveCursor++;
             bandPoints++;
             do {
-                bandPoints->mUnk_00.mX = curveCursor->mX;
-                bandPoints->mUnk_00.mY = curveCursor->mY;
+                bandPoints->mPos.mX = curveCursor->mX;
+                bandPoints->mPos.mY = curveCursor->mY;
                 s64 ratio = FX_InvFx64c(*distanceCursor, totalDistance);
                 s32 pointDistance = ((ratio * windowLength + 0x80000000LL) >> 32);
                 pointDistance += startDistance;
-                bandPoints->mUnk_0c = pointDistance;
+                bandPoints->mDistance = pointDistance;
                 curveCursor++;
                 distanceCursor++;
                 bandPoints++;
@@ -514,9 +514,9 @@ BandPoint *CurveBand::RefreshBandPoints(PlaneVector *points, PlaneVector *points
         startDistance = windowStartDistance + (lengths[1] >> 1);
         lengths++;
     } while (points < pointsEnd - 2);
-    bandPoints->mUnk_00.mX = curveCursor->mX;
-    bandPoints->mUnk_00.mY = curveCursor->mY;
-    bandPoints->mUnk_0c = startDistance;
+    bandPoints->mPos.mX = curveCursor->mX;
+    bandPoints->mPos.mY = curveCursor->mY;
+    bandPoints->mDistance = startDistance;
     return bandPoints + 1;
 }
 
@@ -559,7 +559,7 @@ void CurveBand::Draw(Vector *pos, BandPoint *point, BandPoint *bandPointsEnd) {
     s16 vertexX;
     BandPoint *nextPoint;
     for (nextPoint = point + 1; nextPoint < bandPointsEnd; nextPoint++) {
-        if (ComputeOffsetAndRoundedOr(&point->mUnk_00, &nextPoint->mUnk_00, &pointOffset) != 0) {
+        if (ComputeOffsetAndRoundedOr(&point->mPos, &nextPoint->mPos, &pointOffset) != 0) {
             break;
         }
     }
@@ -588,28 +588,28 @@ void CurveBand::Draw(Vector *pos, BandPoint *point, BandPoint *bandPointsEnd) {
         firstSideOffset.mX *= halfWidth;
         firstSideOffset.mY *= halfWidth;
         {
-            PlaneVector firstPointPlusOffset = ComputeSum(point->mUnk_00, &firstSideOffset.mX);
+            PlaneVector firstPointPlusOffset = ComputeSum(point->mPos, &firstSideOffset.mX);
             vertexY = firstPointPlusOffset.mY >> 6;
             vertexX = firstPointPlusOffset.mX >> 6;
             u32 firstPlusPacked = (u16) vertexX | ((u16) vertexY << 16);
-            reg_G3_TEXCOORD = (u16) (s16) (point->mUnk_0c >> 8);
+            reg_G3_TEXCOORD = (u16) (s16) (point->mDistance >> 8);
             reg_G3_VTX_16 = firstPlusPacked;
             reg_G3_VTX_16 = 0;
         }
         {
-            PlaneVector firstPointMinusOffset = ComputePairDifference(&point->mUnk_00, &firstSideOffset.mX);
+            PlaneVector firstPointMinusOffset = ComputePairDifference(&point->mPos, &firstSideOffset.mX);
             u16 heightTexCoord = (s16) (textureHeight >> 8);
             vertexY = firstPointMinusOffset.mY >> 6;
             vertexX = firstPointMinusOffset.mX >> 6;
             u32 firstMinusPacked = (u16) vertexX | ((u16) vertexY << 16);
             heightTexCoordBits = heightTexCoord << 16;
-            reg_G3_TEXCOORD = (u16) (s16) (point->mUnk_0c >> 8) | (heightTexCoord << 16);
+            reg_G3_TEXCOORD = (u16) (s16) (point->mDistance >> 8) | (heightTexCoord << 16);
             reg_G3_VTX_XY = firstMinusPacked;
         }
     }
     point = nextPoint;
     for (nextPoint++; nextPoint < bandPointsEnd; nextPoint++) {
-        if (ComputeOffsetAndRoundedOr(&point->mUnk_00, &nextPoint->mUnk_00, &pointOffset) != 0) {
+        if (ComputeOffsetAndRoundedOr(&point->mPos, &nextPoint->mPos, &pointOffset) != 0) {
             u16 nextSegmentAngle = FX_Atan2Idx(pointOffset.mY, pointOffset.mX);
             s32 interiorTableIndex =
                 (u16) (s16) (segmentAngle + (s16) ((((s16) ((s16) nextSegmentAngle - segmentAngle)) >> 1) + 0x4000)) >>
@@ -619,20 +619,20 @@ void CurveBand::Draw(Vector *pos, BandPoint *point, BandPoint *bandPointsEnd) {
             interiorSideOffset.mX *= halfWidth;
             interiorSideOffset.mY *= halfWidth;
             {
-                PlaneVector interiorPointPlusOffset = ComputeSum(point->mUnk_00, &interiorSideOffset.mX);
+                PlaneVector interiorPointPlusOffset = ComputeSum(point->mPos, &interiorSideOffset.mX);
                 vertexY = interiorPointPlusOffset.mY >> 6;
                 vertexX = interiorPointPlusOffset.mX >> 6;
                 u32 interiorPlusPacked = (u16) vertexX | ((u16) vertexY << 16);
-                reg_G3_TEXCOORD = (u16) (s16) (point->mUnk_0c >> 8);
+                reg_G3_TEXCOORD = (u16) (s16) (point->mDistance >> 8);
                 reg_G3_VTX_XY = interiorPlusPacked;
             }
             {
-                PlaneVector interiorPointMinusOffset = ComputePairDifference(&point->mUnk_00, &interiorSideOffset.mX);
+                PlaneVector interiorPointMinusOffset = ComputePairDifference(&point->mPos, &interiorSideOffset.mX);
                 vertexY = interiorPointMinusOffset.mY >> 6;
                 vertexX = interiorPointMinusOffset.mX >> 6;
                 u32 interiorMinusPacked = (u16) vertexX | ((u16) vertexY << 16);
                 segmentAngle = nextSegmentAngle;
-                reg_G3_TEXCOORD = heightTexCoordBits | (u16) (s16) (point->mUnk_0c >> 8);
+                reg_G3_TEXCOORD = heightTexCoordBits | (u16) (s16) (point->mDistance >> 8);
                 point = nextPoint;
                 reg_G3_VTX_XY = interiorMinusPacked;
             }
@@ -644,19 +644,19 @@ void CurveBand::Draw(Vector *pos, BandPoint *point, BandPoint *bandPointsEnd) {
         lastSideOffset.mX *= halfWidth;
         lastSideOffset.mY *= halfWidth;
         {
-            PlaneVector lastPointPlusOffset = ComputeSum(point->mUnk_00, &lastSideOffset.mX);
+            PlaneVector lastPointPlusOffset = ComputeSum(point->mPos, &lastSideOffset.mX);
             vertexY = lastPointPlusOffset.mY >> 6;
             vertexX = lastPointPlusOffset.mX >> 6;
             u32 lastPlusPacked = (u16) vertexX | ((u16) vertexY << 16);
-            reg_G3_TEXCOORD = (u16) (s16) (point->mUnk_0c >> 8);
+            reg_G3_TEXCOORD = (u16) (s16) (point->mDistance >> 8);
             reg_G3_VTX_XY = lastPlusPacked;
         }
         {
-            PlaneVector lastPointMinusOffset = ComputePairDifference(&point->mUnk_00, &lastSideOffset.mX);
+            PlaneVector lastPointMinusOffset = ComputePairDifference(&point->mPos, &lastSideOffset.mX);
             vertexY = lastPointMinusOffset.mY >> 6;
             vertexX = lastPointMinusOffset.mX >> 6;
             u32 lastMinusPacked = (u16) vertexX | ((u16) vertexY << 16);
-            reg_G3_TEXCOORD = heightTexCoordBits | (u16) (s16) (point->mUnk_0c >> 8);
+            reg_G3_TEXCOORD = heightTexCoordBits | (u16) (s16) (point->mDistance >> 8);
             reg_G3_VTX_XY = lastMinusPacked;
         }
     }

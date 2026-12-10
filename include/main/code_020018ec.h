@@ -60,10 +60,10 @@ public:
     /* 0x10 */ LineAttachment *mFirstRider;
     /* 0x14 */ PlaneVector mUnk_14;
     /* 0x20 */ PlaneVector mUnk_20;
-    /* 0x2c */ PlaneVector mUnk_2c;
+    /* 0x2c */ PlaneVector mPointDifference;
     /* 0x38 */ PlaneVector mUnk_38;
     /* 0x44 */ s32 mLength;
-    /* 0x48 */ s32 mUnk_48;
+    /* 0x48 */ s32 mPointYMovement;
     /* 0x4c */ s16 mAngle;
     /* 0x4e */ u16 mLineFlags;
     /* 0x50 */ u8 mLineKind;
@@ -164,8 +164,8 @@ public:
     BandPoint();
     ~BandPoint();
 
-    /* 0x0 */ PlaneVector mUnk_00;
-    /* 0xc */ s32 mUnk_0c;
+    /* 0x0 */ PlaneVector mPos;
+    /* 0xc */ s32 mDistance;
 };
 
 class UnkStruct_0200313c : public LinkList {

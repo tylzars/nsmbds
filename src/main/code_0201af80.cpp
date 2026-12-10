@@ -908,12 +908,12 @@ void AngleLine::RefreshPointsFromOwner() {
                                            (s32) (((s64) mSideOffset * sineValue + 0x800) >> 12)));
     mUnk_20.mY = position->y + (mOffset.mY + ((s32) (((s64) mStartDistance * sineValue + 0x800) >> 12) +
                                               (s32) (((s64) mSideOffset * cosineValue + 0x800) >> 12)));
-    mUnk_2c.mX = mUnk_14.mX - mUnk_20.mX;
-    mUnk_2c.mY = mUnk_14.mY - mUnk_20.mY;
+    mPointDifference.mX = mUnk_14.mX - mUnk_20.mX;
+    mPointDifference.mY = mUnk_14.mY - mUnk_20.mY;
     CarryRidersAlongLine();
     mFirstRider = NULL;
     mGroundPoundDiveFlags = 0;
-    mUnk_48 = mUnk_20.mY - mUnk_38.mY;
+    mPointYMovement = mUnk_20.mY - mUnk_38.mY;
 }
 
 TwoPointLine::TwoPointLine() {
@@ -924,7 +924,7 @@ void TwoPointLine::SetupFromPoints(WorldObject *owner, PlaneVector *firstPoint, 
     mOwner = owner;
     SortPointsLeftToRight(*firstPoint, *secondPoint);
     RefreshPointsFromOwner();
-    mLength = ComputeLength(mUnk_2c);
+    mLength = ComputeLength(mPointDifference);
 }
 
 void TwoPointLine::SetupFromArgs(WorldObject *owner, s32 firstHorizontal, s32 firstVertical, s32 secondHorizontal,
@@ -932,7 +932,7 @@ void TwoPointLine::SetupFromArgs(WorldObject *owner, s32 firstHorizontal, s32 fi
     mOwner = owner;
     SortCoordinatesLeftToRight(firstHorizontal, firstVertical, secondHorizontal, secondVertical);
     RefreshPointsFromOwner();
-    mLength = ComputeLength(mUnk_2c);
+    mLength = ComputeLength(mPointDifference);
 }
 
 void TwoPointLine::SortPointsLeftToRight(PlaneVector firstPoint, PlaneVector secondPoint) {
@@ -972,13 +972,13 @@ void TwoPointLine::RefreshPointsFromOwner() {
     mUnk_20.mY = mLeftOffset.mY + position->y;
     mUnk_14.mX = mRightOffset.mX + wrappedX;
     mUnk_14.mY = mRightOffset.mY + position->y;
-    mUnk_2c.mX = mUnk_14.mX - mUnk_20.mX;
-    mUnk_2c.mY = mUnk_14.mY - mUnk_20.mY;
-    mAngle = FX_Atan2Idx(mUnk_2c.mY, mUnk_2c.mX);
+    mPointDifference.mX = mUnk_14.mX - mUnk_20.mX;
+    mPointDifference.mY = mUnk_14.mY - mUnk_20.mY;
+    mAngle = FX_Atan2Idx(mPointDifference.mY, mPointDifference.mX);
     CarryRidersAlongLine();
     mFirstRider = NULL;
     mGroundPoundDiveFlags = 0;
-    mUnk_48 = mUnk_20.mY - mUnk_38.mY;
+    mPointYMovement = mUnk_20.mY - mUnk_38.mY;
 }
 
 ThreePartLine::ThreePartLine() {
@@ -994,7 +994,7 @@ void ThreePartLine::SetupFromPoints(WorldObject *owner, PlaneVector *firstPoint,
     mSecondInnerOffset.mX = secondInnerOffset->mX;
     mSecondInnerOffset.mY = secondInnerOffset->mY;
     RefreshPointsFromOwner();
-    mLength = ComputeLength(mUnk_2c);
+    mLength = ComputeLength(mPointDifference);
 }
 
 void ThreePartLine::SortPointsLeftToRight(PlaneVector firstPoint, PlaneVector secondPoint) {
@@ -1018,19 +1018,20 @@ void ThreePartLine::RefreshPointsFromOwner() {
     mUnk_20.mY = mLeftOffset.mY + position->y;
     mUnk_14.mX = mRightOffset.mX + position->x;
     mUnk_14.mY = mRightOffset.mY + position->y;
-    mUnk_2c.mX = mUnk_14.mX - mUnk_20.mX;
-    mUnk_2c.mY = mUnk_14.mY - mUnk_20.mY;
-    mAngle = FX_Atan2Idx(mUnk_2c.mY, mUnk_2c.mX);
+    mPointDifference.mX = mUnk_14.mX - mUnk_20.mX;
+    mPointDifference.mY = mUnk_14.mY - mUnk_20.mY;
+    mAngle = FX_Atan2Idx(mPointDifference.mY, mPointDifference.mX);
     mFirstInnerPoint.mX = mUnk_20.mX + mFirstInnerOffset.mX;
-    mFirstInnerPoint.mY = mUnk_20.mY + mFirstInnerOffset.mY +
-                          FX_Div((s32) (((s64) mFirstInnerOffset.mX * mUnk_2c.mY + 0x800) >> 12), mUnk_2c.mX);
+    mFirstInnerPoint.mY =
+        mUnk_20.mY + mFirstInnerOffset.mY +
+        FX_Div((s32) (((s64) mFirstInnerOffset.mX * mPointDifference.mY + 0x800) >> 12), mPointDifference.mX);
     mSecondInnerPoint.mX = mFirstInnerPoint.mX + mSecondInnerOffset.mX - mFirstInnerOffset.mX;
     innerSpanX = mSecondInnerOffset.mX - mFirstInnerOffset.mX;
     mSecondInnerPoint.mY = mFirstInnerPoint.mY + mSecondInnerOffset.mY - mFirstInnerOffset.mY +
-                           FX_Div((s32) (((s64) innerSpanX * mUnk_2c.mY + 0x800) >> 12), mUnk_2c.mX);
+                           FX_Div((s32) (((s64) innerSpanX * mPointDifference.mY + 0x800) >> 12), mPointDifference.mX);
     mFirstRider = NULL;
     mGroundPoundDiveFlags = 0;
-    mUnk_48 = mUnk_20.mY - mUnk_38.mY;
+    mPointYMovement = mUnk_20.mY - mUnk_38.mY;
 }
 
 void ThreePartLine::func_v4() {}

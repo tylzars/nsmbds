@@ -250,10 +250,10 @@ struct Unk0218258cA {
 
     /* 00 */ TextureHolder mTextureHolder;
     /* 08 */ TextureParams mTextureParams;
-    /* 10 */ u32 mUnk_10;
-    /* 14 */ u32 mUnk_14;
-    /* 18 */ u32 mUnk_18;
-    /* 1c */ u32 mUnk_1c;
+    /* 10 */ u32 mTexCoordSizeXHighY;
+    /* 14 */ u32 mTexCoordSizeXLowY;
+    /* 18 */ u32 mTexCoordSizeYLowX;
+    /* 1c */ u32 mTexCoordSizeYHighX;
     /* 20 */ u16 mLeftEdge;
     /* 22 */ u16 mRightEdge;
     /* 24 */ u16 mLeftInnerEdge;

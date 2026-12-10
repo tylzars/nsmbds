@@ -156,8 +156,8 @@ BOOL SaggingRope::AdvanceNormalState() {
             if ((mPrevContactSlots & slotBit) == 0) {
                 (&mFirstSlotSag)[slot].mValue =
                     contactObjects[contactIndex]->mPos.y -
-                    (mPos.y +
-                     FX_Div(func_v20_inline(mCurvePoints[pointIndex].mX, mCurve.mUnk_2c.mY), mCurve.mUnk_2c.mX));
+                    (mPos.y + FX_Div(func_v20_inline(mCurvePoints[pointIndex].mX, mCurve.mPointDifference.mY),
+                                     mCurve.mPointDifference.mX));
             }
             s32 alongOffset = mCurvePoints[pointIndex].mX;
             s32 targetSag = -0x18000;
