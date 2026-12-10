@@ -164,11 +164,11 @@ BOOL LoadContentFiles(void) {
         NNSG3dResMdlSet *modelSet = NNS_G3dGetMdlSet((NNSG3dResFileHeader *) fileHeader);
         NNSG3dResDictEntryHeader *e1 = PTR_AT(NNSG3dResDictEntryHeader, &modelSet->mDict, modelSet->mDict.mOfsEntry);
         NNSG3dResMdl *model = PTR_AT(NNSG3dResMdl, modelSet, e1->mUnk_04);
-        Unk020207f4A *materialBlock = PTR_AT(Unk020207f4A, model, model->mOfsMat);
+        NNSG3dResMat *materialBlock = PTR_AT(NNSG3dResMat, model, model->mOfsMat);
         NNSG3dResDictEntryHeader *e2 =
-            PTR_AT(NNSG3dResDictEntryHeader, &materialBlock->mUnk_04, materialBlock->mUnk_04.mOfsEntry);
-        Unk020207f4B *material = PTR_AT(Unk020207f4B, materialBlock, e2->mUnk_04);
-        gMatTexPlttBaseAddend = material->mMatTexPlttBase;
+            PTR_AT(NNSG3dResDictEntryHeader, &materialBlock->mDict, materialBlock->mDict.mOfsEntry);
+        NNSG3dResMatData *material = PTR_AT(NNSG3dResMatData, materialBlock, e2->mUnk_04);
+        gMatTexPlttBaseAddend = material->mTexPlttBase;
     }
     AcquireHeapFileInActiveSlots(0xc50b0528, 0);
     AcquireHeapFileInActiveSlots(0xc52f05a2, 0);

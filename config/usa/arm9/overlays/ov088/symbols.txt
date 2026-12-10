@@ -158,10 +158,10 @@ gSwingRecord kind:data(any) addr:0x02182050 ambiguous
 @3719 kind:data(any) addr:0x02182190 local
 @3766 kind:data(any) addr:0x02182198 local
 gAJikuRecord kind:data(any) addr:0x021821a0 ambiguous
-@3970 kind:data(any) addr:0x021822c0 local
-@3974 kind:data(any) addr:0x021822c8 local
-@3929 kind:data(any) addr:0x021822d0 local
-@3864 kind:data(any) addr:0x021822d8 local
+@3972 kind:data(any) addr:0x021822c0 local
+@3976 kind:data(any) addr:0x021822c8 local
+@3931 kind:data(any) addr:0x021822d0 local
+@3866 kind:data(any) addr:0x021822d8 local
 gShiftingLiftRecord kind:data(any) addr:0x021822e0 ambiguous
 @3540 kind:data(any) addr:0x02182400 local
 @3630 kind:data(any) addr:0x02182408 local
@@ -172,9 +172,9 @@ gShiftingLiftRecord kind:data(any) addr:0x021822e0 ambiguous
 @3558 kind:data(any) addr:0x02182430 local
 @3548 kind:data(any) addr:0x02182438 local
 gRiderStartedQuadRecord kind:data(any) addr:0x02182440 ambiguous
-@3934 kind:data(any) addr:0x02182560 local
-@3974 kind:data(any) addr:0x02182568 local
-@3978 kind:data(any) addr:0x02182570 local
+@3936 kind:data(any) addr:0x02182560 local
+@3976 kind:data(any) addr:0x02182568 local
+@3980 kind:data(any) addr:0x02182570 local
 gWNegiRecord kind:data(any) addr:0x02182578 ambiguous
 gMirroredLinePairStateEnterFuncs kind:bss addr:0x021826a0
 gMirroredLinePairStateAdvanceFuncs kind:bss(size=0x30) addr:0x021826d0

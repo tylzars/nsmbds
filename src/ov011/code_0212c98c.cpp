@@ -346,8 +346,8 @@ void CharacterModel::func_ov011_0212d104(ModelRender *a) {
 
 static inline void func_ov011_0212cfe4_inline(NNSG3dResMat *m, u32 k, u32 v) {
     NNSG3dResDictEntryHeader *e = PTR_AT(NNSG3dResDictEntryHeader, &m->mDict, m->mDict.mOfsEntry);
-    Unk020207f4B *x = PTR_AT(Unk020207f4B, m, *(u32 *) (e->mData + e->mSizeUnit * k));
-    x->mMatTexImageParam = GetMatTexImageParam(v);
+    NNSG3dResMatData *x = PTR_AT(NNSG3dResMatData, m, *(u32 *) (e->mData + e->mSizeUnit * k));
+    x->mTexImageParam = GetMatTexImageParam(v);
 }
 void CharacterModel::ApplyMaterialTextureIds() {
     NNSG3dResMat *m;
@@ -356,7 +356,7 @@ void CharacterModel::ApplyMaterialTextureIds() {
     NNSG3dResDictEntryHeader *e;
     u32 i;
     u32 d;
-    Unk020207f4B *x;
+    NNSG3dResMatData *x;
     u32 *t;
     u32 *q;
     Unk0212db78A *p;
@@ -365,8 +365,8 @@ void CharacterModel::ApplyMaterialTextureIds() {
     for (i = 0; i < 2; i++) {
         m = p[i].mUnk_00->GetMatBlock();
         e = PTR_AT(NNSG3dResDictEntryHeader, &m->mDict, m->mDict.mOfsEntry);
-        x = PTR_AT(Unk020207f4B, m, e->mUnk_04);
-        x->mMatTexImageParam = GetMatTexImageParam(q[i]);
+        x = PTR_AT(NNSG3dResMatData, m, e->mUnk_04);
+        x->mTexImageParam = GetMatTexImageParam(q[i]);
         t = data_ov011_0212f870[mCharacterIndex][i];
         for (j = 0; j < 4; j++) {
             m = p[i].mUnk_04[j]->GetMatBlock();

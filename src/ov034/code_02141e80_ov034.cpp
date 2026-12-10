@@ -52,8 +52,8 @@ Process *CreateNetNokonoko(void) {
 void LoadNetNokonokoNsbmdAndTexPlttBase(void) {
     NNSG3dResMdlSet *s;
     NNSG3dResMdl *m;
-    Unk020207f4A *t;
-    Unk020207f4B *x;
+    NNSG3dResMat *t;
+    NNSG3dResMatData *x;
     void *v = AcquireHeapFileInActiveSlots(FILE_ENEMY_NET_NOKONOKO_NSBMD, 0);
     if (v == 0) {
         return;
@@ -61,10 +61,10 @@ void LoadNetNokonokoNsbmdAndTexPlttBase(void) {
     s = NNS_G3dGetMdlSet((NNSG3dResFileHeader *) v);
     NNSG3dResDictEntryHeader *e1 = PTR_AT(NNSG3dResDictEntryHeader, &s->mDict, s->mDict.mOfsEntry);
     m = PTR_AT(NNSG3dResMdl, s, e1->mUnk_04);
-    t = PTR_AT(Unk020207f4A, m, m->mOfsMat);
-    NNSG3dResDictEntryHeader *e2 = PTR_AT(NNSG3dResDictEntryHeader, &t->mUnk_04, t->mUnk_04.mOfsEntry);
-    x = PTR_AT(Unk020207f4B, t, e2->mUnk_04);
-    gNetNokonokoTexPlttBase = x->mMatTexPlttBase;
+    t = PTR_AT(NNSG3dResMat, m, m->mOfsMat);
+    NNSG3dResDictEntryHeader *e2 = PTR_AT(NNSG3dResDictEntryHeader, &t->mDict, t->mDict.mOfsEntry);
+    x = PTR_AT(NNSG3dResMatData, t, e2->mUnk_04);
+    gNetNokonokoTexPlttBase = x->mTexPlttBase;
 }
 
 BOOL LoadNetNokonokoFiles(void) {

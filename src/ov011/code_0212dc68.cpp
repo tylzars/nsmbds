@@ -23,18 +23,18 @@ u32 gMatTexImageParam;
 BOOL LoadOneMatTextureParams() {
     NNSG3dResMdlSet *modelSet;
     NNSG3dResMdl *model;
-    Unk020207f4A *materialBlock;
-    Unk020207f4B *materialEntry;
+    NNSG3dResMat *materialBlock;
+    NNSG3dResMatData *materialEntry;
 
     modelSet = NNS_G3dGetMdlSet((NNSG3dResFileHeader *) AcquireHeapFileInActiveSlots(0xc52d06dd, 1));
     model = PTR_AT(NNSG3dResMdl, modelSet,
                    PTR_AT(NNSG3dResDictEntryHeader, &modelSet->mDict, modelSet->mDict.mOfsEntry)->mUnk_04);
-    materialBlock = PTR_AT(Unk020207f4A, model, model->mOfsMat);
+    materialBlock = PTR_AT(NNSG3dResMat, model, model->mOfsMat);
     materialEntry =
-        PTR_AT(Unk020207f4B, materialBlock,
-               PTR_AT(NNSG3dResDictEntryHeader, &materialBlock->mUnk_04, materialBlock->mUnk_04.mOfsEntry)->mUnk_04);
-    gMatTexPlttBase = materialEntry->mMatTexPlttBase;
-    gMatTexImageParam = materialEntry->mMatTexImageParam;
+        PTR_AT(NNSG3dResMatData, materialBlock,
+               PTR_AT(NNSG3dResDictEntryHeader, &materialBlock->mDict, materialBlock->mDict.mOfsEntry)->mUnk_04);
+    gMatTexPlttBase = materialEntry->mTexPlttBase;
+    gMatTexImageParam = materialEntry->mTexImageParam;
     return 1;
 }
 
@@ -74,27 +74,27 @@ BOOL ShellModel::Draw(BOOL drawFlag, u32 b, u32 diffuseColor, u32 ambientColor, 
 BOOL LoadTwoMatTextureParams() {
     NNSG3dResMdlSet *modelSet;
     NNSG3dResMdl *model;
-    Unk020207f4A *materialBlock;
-    Unk020207f4B *materialEntry;
+    NNSG3dResMat *materialBlock;
+    NNSG3dResMatData *materialEntry;
 
     modelSet = NNS_G3dGetMdlSet((NNSG3dResFileHeader *) AcquireHeapFileInActiveSlots(0xc51c06cf, 1));
     model = PTR_AT(NNSG3dResMdl, modelSet,
                    PTR_AT(NNSG3dResDictEntryHeader, &modelSet->mDict, modelSet->mDict.mOfsEntry)->mUnk_04);
-    materialBlock = PTR_AT(Unk020207f4A, model, model->mOfsMat);
+    materialBlock = PTR_AT(NNSG3dResMat, model, model->mOfsMat);
     materialEntry =
-        PTR_AT(Unk020207f4B, materialBlock,
-               PTR_AT(NNSG3dResDictEntryHeader, &materialBlock->mUnk_04, materialBlock->mUnk_04.mOfsEntry)->mUnk_04);
-    gMatTexPlttBases[0] = materialEntry->mMatTexPlttBase;
-    gMatTexImageParams[0] = materialEntry->mMatTexImageParam;
+        PTR_AT(NNSG3dResMatData, materialBlock,
+               PTR_AT(NNSG3dResDictEntryHeader, &materialBlock->mDict, materialBlock->mDict.mOfsEntry)->mUnk_04);
+    gMatTexPlttBases[0] = materialEntry->mTexPlttBase;
+    gMatTexImageParams[0] = materialEntry->mTexImageParam;
     modelSet = NNS_G3dGetMdlSet((NNSG3dResFileHeader *) AcquireHeapFileInActiveSlots(0xc52106d0, 1));
     model = PTR_AT(NNSG3dResMdl, modelSet,
                    PTR_AT(NNSG3dResDictEntryHeader, &modelSet->mDict, modelSet->mDict.mOfsEntry)->mUnk_04);
-    materialBlock = PTR_AT(Unk020207f4A, model, model->mOfsMat);
+    materialBlock = PTR_AT(NNSG3dResMat, model, model->mOfsMat);
     materialEntry =
-        PTR_AT(Unk020207f4B, materialBlock,
-               PTR_AT(NNSG3dResDictEntryHeader, &materialBlock->mUnk_04, materialBlock->mUnk_04.mOfsEntry)->mUnk_04);
-    gMatTexPlttBases[1] = materialEntry->mMatTexPlttBase;
-    gMatTexImageParams[1] = materialEntry->mMatTexImageParam;
+        PTR_AT(NNSG3dResMatData, materialBlock,
+               PTR_AT(NNSG3dResDictEntryHeader, &materialBlock->mDict, materialBlock->mDict.mOfsEntry)->mUnk_04);
+    gMatTexPlttBases[1] = materialEntry->mTexPlttBase;
+    gMatTexImageParams[1] = materialEntry->mTexImageParam;
     AcquireHeapFileInActiveSlots(0xc51b06ce, 1);
     return 1;
 }

@@ -66,10 +66,10 @@ BOOL LoadPukupukuFilesAndTexPlttBase(void) {
         NNSG3dResMdlSet *v2 = NNS_G3dGetMdlSet((NNSG3dResFileHeader *) v1);
         NNSG3dResDictEntryHeader *e1 = PTR_AT(NNSG3dResDictEntryHeader, &v2->mDict, v2->mDict.mOfsEntry);
         NNSG3dResMdl *v3 = PTR_AT(NNSG3dResMdl, v2, e1->mUnk_04);
-        Unk020207f4A *v4 = PTR_AT(Unk020207f4A, v3, v3->mOfsMat);
-        NNSG3dResDictEntryHeader *e2 = PTR_AT(NNSG3dResDictEntryHeader, &v4->mUnk_04, v4->mUnk_04.mOfsEntry);
-        Unk020207f4B *v5 = PTR_AT(Unk020207f4B, v4, e2->mUnk_04);
-        gPukupukuTexPlttBase = v5->mMatTexPlttBase;
+        NNSG3dResMat *v4 = PTR_AT(NNSG3dResMat, v3, v3->mOfsMat);
+        NNSG3dResDictEntryHeader *e2 = PTR_AT(NNSG3dResDictEntryHeader, &v4->mDict, v4->mDict.mOfsEntry);
+        NNSG3dResMatData *v5 = PTR_AT(NNSG3dResMatData, v4, e2->mUnk_04);
+        gPukupukuTexPlttBase = v5->mTexPlttBase;
     }
     AcquireHeapFileInActiveSlots(FILE_ENEMY_PUKUPUKU_NSBCA, 0);
     return TRUE;

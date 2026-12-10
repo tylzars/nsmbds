@@ -31,7 +31,7 @@ data_ov058_02173638 kind:data(any) addr:0x02173638
 @3318 kind:data(any) addr:0x02173670 local
 @3355 kind:data(any) addr:0x02173678 local
 gTogepukuRecord kind:data(any) addr:0x02173680 ambiguous
-@1971 kind:data(any) addr:0x021737a0 local
+@1973 kind:data(any) addr:0x021737a0 local
 gTogepukuCreatorRecord kind:data(any) addr:0x021737a8 ambiguous
 _ZTV8Togepuku kind:data(word[69]) addr:0x0217368c
 _ZTV15TogepukuCreator kind:data(word[69]) addr:0x021737b4

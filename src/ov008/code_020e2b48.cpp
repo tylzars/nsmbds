@@ -51,19 +51,19 @@ BOOL IsAnyUploadQueued(void) {
 
 BOOL QueueModelTextureAndPalette(NNSG3dResMdl *model, const char *materialName, u8 *textureData, u32 textureSize,
                                  u8 *palette, s32 paletteSize, u32 extraTextureOffset, u32 extraPaletteOffset) {
-    Unk020207f4A *materialBlock = PTR_AT(Unk020207f4A, model, model->mOfsMat);
+    NNSG3dResMat *materialBlock = PTR_AT(NNSG3dResMat, model, model->mOfsMat);
     NNSG3dResDictEntryHeader *v2;
-    Unk020207f4B *materialEntry;
+    NNSG3dResMatData *materialEntry;
     s32 textureOffset;
     s32 paletteOffset;
     BOOL allQueued;
     s32 materialIndex;
     materialIndex = GetMaterialIndexByName(model, materialName);
-    v2 = PTR_AT(NNSG3dResDictEntryHeader, &materialBlock->mUnk_04, materialBlock->mUnk_04.mOfsEntry);
-    materialEntry = PTR_AT(Unk020207f4B, materialBlock,
+    v2 = PTR_AT(NNSG3dResDictEntryHeader, &materialBlock->mDict, materialBlock->mDict.mOfsEntry);
+    materialEntry = PTR_AT(NNSG3dResMatData, materialBlock,
                            PTR_AT(NNSG3dResDictEntryHeader, v2, v2->mSizeUnit * materialIndex)->mUnk_04);
-    textureOffset = extraTextureOffset + materialEntry->ComputeTextureOffset();
-    paletteOffset = extraPaletteOffset + materialEntry->ComputePaletteOffset();
+    textureOffset = extraTextureOffset + ComputeTextureOffset(materialEntry);
+    paletteOffset = extraPaletteOffset + ComputePaletteOffset(materialEntry);
     allQueued = 1;
     while (textureSize > data_ov008_020ee32c[0]) {
         allQueued = allQueued & QueueUpload(textureData, textureOffset, data_ov008_020ee32c[0], 0);

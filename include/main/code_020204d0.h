@@ -4,27 +4,18 @@
 #include "main/code_02013c00.h"
 #include "code_02057a78.h"
 #include "code_0204de10.h"
+#include "code_02057b94.h"
+#include "code_0205a050.h"
 
 class Vector;
 
 class Rotation;
 
-struct Unk020207f4A {
-    /* 00 */ u8 pad_00[4];
-    /* 04 */ NNSG3dResDict mUnk_04;
-};
-
-struct Unk020207f4B {
-    s32 ComputePaletteOffset();
-    u32 ComputeTextureOffset();
-    /* 00 */ u8 pad_00[0x14];
-    /* 14 */ u32 mMatTexImageParam;
-    /* 18 */ u8 pad_18[4];
-    /* 1c */ u16 mMatTexPlttBase;
-};
-
 extern const u16 gSlotPlayerObjectIds[2];
 extern u8 gLivesLevel;
+
+u32 ComputeTextureOffset(NNSG3dResMatData *material);
+s32 ComputePaletteOffset(NNSG3dResMatData *material);
 
 void SetLifeRemovalCount(s32 slotIndex, s32 count);
 s32 RemoveLifeFromSlot(u32 a);

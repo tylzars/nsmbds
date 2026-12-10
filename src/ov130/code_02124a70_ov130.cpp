@@ -224,8 +224,8 @@ void ModelRenderDefaultScale::SetInitFunc(NNSG3dSbcCallBackFunc a) {
 }
 
 NNSG3dResMatData *ModelRenderDefaultScale::GetMatData(s32 matIndex) {
-    Unk020207f4A *t = PTR_AT(Unk020207f4A, mModelResource, mModelResource->mOfsMat);
-    NNSG3dResDictEntryHeader *e = PTR_AT(NNSG3dResDictEntryHeader, &t->mUnk_04, t->mUnk_04.mOfsEntry);
+    NNSG3dResMat *t = PTR_AT(NNSG3dResMat, mModelResource, mModelResource->mOfsMat);
+    NNSG3dResDictEntryHeader *e = PTR_AT(NNSG3dResDictEntryHeader, &t->mDict, t->mDict.mOfsEntry);
     return PTR_AT(NNSG3dResMatData, t, *(u32 *) (e->mData + e->mSizeUnit * matIndex));
 }
 
@@ -463,20 +463,20 @@ void MaterialShapeModel::DrawMaterialShape(void *a, s32 b, void *c, s32 d, s32 e
 void MaterialShapeModel::DrawTwiceWithPolyAttr(MtxFx43 *a, s32 b, s32 c, s32 d, u8 e) {
     (void) &data_ov130_unused;
     s32 v1[3];
-    Unk020207f4A *t;
+    NNSG3dResMat *t;
     NNSG3dResMatData *m;
     v1[0] = b;
     v1[1] = c;
     v1[2] = d;
-    t = PTR_AT(Unk020207f4A, mModelResource, mModelResource->mOfsMat);
-    NNSG3dResDictEntryHeader *e2 = PTR_AT(NNSG3dResDictEntryHeader, &t->mUnk_04, t->mUnk_04.mOfsEntry);
+    t = PTR_AT(NNSG3dResMat, mModelResource, mModelResource->mOfsMat);
+    NNSG3dResDictEntryHeader *e2 = PTR_AT(NNSG3dResDictEntryHeader, &t->mDict, t->mDict.mOfsEntry);
     m = PTR_AT(NNSG3dResMatData, t, e2->mUnk_04);
     m->mPolyAttr &= 0xc0e0ff0f;
     m->mPolyAttr |= (e << 16) | 0x70;
     gScratchMatrix = *a;
     gScratchMatrix.mRows[3].y += 0x2000;
     DrawMaterialShape(&gScratchMatrix, 1, v1, 0, 0);
-    NNSG3dResDictEntryHeader *e3 = PTR_AT(NNSG3dResDictEntryHeader, &t->mUnk_04, t->mUnk_04.mOfsEntry);
+    NNSG3dResDictEntryHeader *e3 = PTR_AT(NNSG3dResDictEntryHeader, &t->mDict, t->mDict.mOfsEntry);
     m = PTR_AT(NNSG3dResMatData, t, e3->mUnk_04);
     m->mPolyAttr &= 0xc0ffff0f;
     m->mPolyAttr |= 0x010000b0;

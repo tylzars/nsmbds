@@ -30,8 +30,8 @@ Process *CreateBoomerangBros(void) {
 BOOL AllKindsLoadFilesAndTexPlttBase(void) {
     NNSG3dResMdlSet *modelSet;
     NNSG3dResMdl *model;
-    Unk020207f4A *materialDict;
-    Unk020207f4B *materialData;
+    NNSG3dResMat *materialDict;
+    NNSG3dResMatData *materialData;
 
     LoadedFile *modelFile = AcquireHeapFileInActiveSlots(FILE_ENEMY_HAMMER_BROS_NSBMD, 0);
     if (modelFile != 0) {
@@ -39,11 +39,11 @@ BOOL AllKindsLoadFilesAndTexPlttBase(void) {
         NNSG3dResDictEntryHeader *modelEntry =
             PTR_AT(NNSG3dResDictEntryHeader, &modelSet->mDict, modelSet->mDict.mOfsEntry);
         model = PTR_AT(NNSG3dResMdl, modelSet, modelEntry->mUnk_04);
-        materialDict = PTR_AT(Unk020207f4A, model, model->mOfsMat);
+        materialDict = PTR_AT(NNSG3dResMat, model, model->mOfsMat);
         NNSG3dResDictEntryHeader *materialEntry =
-            PTR_AT(NNSG3dResDictEntryHeader, &materialDict->mUnk_04, materialDict->mUnk_04.mOfsEntry);
-        materialData = PTR_AT(Unk020207f4B, materialDict, materialEntry->mUnk_04);
-        gAllKindsPaletteBase = materialData->mMatTexPlttBase;
+            PTR_AT(NNSG3dResDictEntryHeader, &materialDict->mDict, materialDict->mDict.mOfsEntry);
+        materialData = PTR_AT(NNSG3dResMatData, materialDict, materialEntry->mUnk_04);
+        gAllKindsPaletteBase = materialData->mTexPlttBase;
     }
     AcquireHeapFileInActiveSlots(FILE_ENEMY_HAMMER_BROS_NSBCA, 0);
     AcquireHeapFileInActiveSlots(FILE_ENEMY_BOOMERANG_NSBMD, 0);

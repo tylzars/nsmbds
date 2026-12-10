@@ -46,18 +46,18 @@ Process *CreateBigPukupuku(void) {
 BOOL LoadBigPukupukuFilesAndTexPlttBase(void) {
     NNSG3dResMdlSet *v1;
     NNSG3dResMdl *v2;
-    Unk020207f4A *v3;
-    Unk020207f4B *v4;
+    NNSG3dResMat *v3;
+    NNSG3dResMatData *v4;
 
     LoadedFile *v5 = AcquireHeapFileInActiveSlots(FILE_ENEMY_BIG_PUKUPUKU_NSBMD, 0);
     if (v5 != 0) {
         v1 = NNS_G3dGetMdlSet((NNSG3dResFileHeader *) v5);
         NNSG3dResDictEntryHeader *e1 = PTR_AT(NNSG3dResDictEntryHeader, &v1->mDict, v1->mDict.mOfsEntry);
         v2 = PTR_AT(NNSG3dResMdl, v1, e1->mUnk_04);
-        v3 = PTR_AT(Unk020207f4A, v2, v2->mOfsMat);
-        NNSG3dResDictEntryHeader *e2 = PTR_AT(NNSG3dResDictEntryHeader, &v3->mUnk_04, v3->mUnk_04.mOfsEntry);
-        v4 = PTR_AT(Unk020207f4B, v3, e2->mUnk_04);
-        gBigPukupukuTexPlttBase = v4->mMatTexPlttBase;
+        v3 = PTR_AT(NNSG3dResMat, v2, v2->mOfsMat);
+        NNSG3dResDictEntryHeader *e2 = PTR_AT(NNSG3dResDictEntryHeader, &v3->mDict, v3->mDict.mOfsEntry);
+        v4 = PTR_AT(NNSG3dResMatData, v3, e2->mUnk_04);
+        gBigPukupukuTexPlttBase = v4->mTexPlttBase;
     }
     AcquireHeapFileInActiveSlots(FILE_ENEMY_BIG_PUKUPUKU_NSBCA, 0);
     return TRUE;

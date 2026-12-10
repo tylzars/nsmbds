@@ -146,8 +146,8 @@ gSquareLiftRecord kind:data(any) addr:0x02189518 ambiguous
 @3380 kind:data(any) addr:0x02189640 local
 @3364 kind:data(any) addr:0x02189648 local
 gRLiftRecord kind:data(any) addr:0x02189650 ambiguous
-@3598 kind:data(any) addr:0x02189770 local
-@3600 kind:data(any) addr:0x02189778 local
+@3600 kind:data(any) addr:0x02189770 local
+@3602 kind:data(any) addr:0x02189778 local
 gKaitenAmiRecord kind:data(any) addr:0x02189780 ambiguous
 gKaitenWakuRecord kind:data(any) addr:0x0218978c ambiguous
 _ZTV9KaitenAmi kind:data(any) addr:0x021898ac weak

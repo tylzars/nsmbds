@@ -67,18 +67,18 @@ Process *CreateHammerBros(void) {
 BOOL LoadHammerBrosFilesAndTexPlttBase(void) {
     NNSG3dResMdlSet *v1;
     NNSG3dResMdl *v2;
-    Unk020207f4A *v3;
-    Unk020207f4B *v4;
+    NNSG3dResMat *v3;
+    NNSG3dResMatData *v4;
 
     LoadedFile *v5 = AcquireHeapFileInActiveSlots(FILE_ENEMY_HAMMER_BROS_NSBMD, 0);
     if (v5 != 0) {
         v1 = NNS_G3dGetMdlSet((NNSG3dResFileHeader *) v5);
         NNSG3dResDictEntryHeader *e1 = PTR_AT(NNSG3dResDictEntryHeader, &v1->mDict, v1->mDict.mOfsEntry);
         v2 = PTR_AT(NNSG3dResMdl, v1, *(u32 *) e1->mData);
-        v3 = PTR_AT(Unk020207f4A, v2, v2->mOfsMat);
-        NNSG3dResDictEntryHeader *e2 = PTR_AT(NNSG3dResDictEntryHeader, &v3->mUnk_04, v3->mUnk_04.mOfsEntry);
-        v4 = PTR_AT(Unk020207f4B, v3, *(u32 *) e2->mData);
-        gHammerBrosTexPlttBase = v4->mMatTexPlttBase;
+        v3 = PTR_AT(NNSG3dResMat, v2, v2->mOfsMat);
+        NNSG3dResDictEntryHeader *e2 = PTR_AT(NNSG3dResDictEntryHeader, &v3->mDict, v3->mDict.mOfsEntry);
+        v4 = PTR_AT(NNSG3dResMatData, v3, *(u32 *) e2->mData);
+        gHammerBrosTexPlttBase = v4->mTexPlttBase;
     }
     AcquireHeapFileInActiveSlots(FILE_ENEMY_HAMMER_BROS_NSBCA, 0);
     AcquireHeapFileInActiveSlots(FILE_ENEMY_I_HANMMER_NSBMD, 0);
