@@ -53,7 +53,7 @@
 
 const TouchRectTable gTouchRects = {{{0, 0xe0, 0xa0, 0xff, 0xbf}, {-1, 0, 0, 0, 0}}};
 const u32 gTitleSceneSeqList[3] = {0x6d, 0x6e, 0x70};
-inline TitleSequenceFn TitleSequence::GetNopStateHandlerFourth() {
+inline TitleSequenceFn TitleSequence::GetNopStateHandlerForState12() {
     return &TitleSequence::NopStateHandler;
 }
 
@@ -384,7 +384,7 @@ inline TitleMenuFn TitleMenu::GetAdvanceSlotListSlideOutToExtra() {
 }
 
 s32 gSecondRowFlagEntryIndices[2] = {8, 7};
-inline TitleSequenceFn TitleSequence::GetNopStateHandlerEighth() {
+inline TitleSequenceFn TitleSequence::GetNopStateHandlerForState17() {
     return &TitleSequence::NopStateHandler;
 }
 
@@ -758,7 +758,7 @@ inline TitleMenuFn TitleMenu::GetAdvanceSlotPairEntryOffsetShrink() {
     return &TitleMenu::AdvanceSlotPairEntryOffsetShrink;
 }
 
-inline TitleSequenceFn TitleSequence::GetNopStateHandlerTenth() {
+inline TitleSequenceFn TitleSequence::GetNopStateHandlerForState19() {
     return &TitleSequence::NopStateHandler;
 }
 
@@ -826,11 +826,11 @@ inline TitleMenuFn TitleMenu::GetAdvanceSingleSlotSlideThenSlotList() {
     return &TitleMenu::AdvanceSingleSlotSlideThenSlotList;
 }
 
-inline TitleSequenceFn TitleSequence::GetNopStateHandlerFirst() {
+inline TitleSequenceFn TitleSequence::GetNopStateHandlerForState6() {
     return &TitleSequence::NopStateHandler;
 }
 
-inline TitleSequenceFn TitleSequence::GetNopStateHandlerNinth() {
+inline TitleSequenceFn TitleSequence::GetNopStateHandlerForState18() {
     return &TitleSequence::NopStateHandler;
 }
 
@@ -2141,7 +2141,7 @@ void TitleMenu::AdvanceButtonRowsSlideOutToMenu() {
     }
 }
 
-inline TitleSequenceFn TitleSequence::GetResetSceneAfterTransitionSecond() {
+inline TitleSequenceFn TitleSequence::GetResetSceneAfterTransitionForState28() {
     return &TitleSequence::ResetSceneAfterTransition;
 }
 
@@ -2175,7 +2175,7 @@ inline TitleMenuFn TitleMenu::GetAdvanceSlotPairChoiceSlideIn() {
     return &TitleMenu::AdvanceSlotPairChoiceSlideIn;
 }
 
-inline TitleSequenceFn TitleSequence::GetNopStateHandlerEleventh() {
+inline TitleSequenceFn TitleSequence::GetNopStateHandlerForState21() {
     return &TitleSequence::NopStateHandler;
 }
 
@@ -2222,30 +2222,30 @@ TitleSequenceFn gStateHandlers[30] = {
     TitleSequence::GetLeaveHaltStateAfterFrames(),
     TitleSequence::GetEnableWindowAfterFrames(),
     TitleSequence::GetEnterKoopajrStateAfterFrames(),
-    TitleSequence::GetNopStateHandlerFirst(),
-    TitleSequence::GetNopStateHandlerSecond(),
+    TitleSequence::GetNopStateHandlerForState6(),
+    TitleSequence::GetNopStateHandlerForState7(),
     TitleSequence::GetDisableWindowAfterFrames(),
-    TitleSequence::GetNopStateHandlerThird(),
+    TitleSequence::GetNopStateHandlerForState9(),
     TitleSequence::GetFinishDemoOrContinueAfterFrames(),
     TitleSequence::GetStartLuigiMovingAfterFrames(),
-    TitleSequence::GetNopStateHandlerFourth(),
-    TitleSequence::GetNopStateHandlerFifth(),
-    TitleSequence::GetNopStateHandlerSixth(),
+    TitleSequence::GetNopStateHandlerForState12(),
+    TitleSequence::GetNopStateHandlerForState13(),
+    TitleSequence::GetNopStateHandlerForState14(),
     TitleSequence::GetMoveFirstCharacterRightAfterFrames(),
-    TitleSequence::GetNopStateHandlerSeventh(),
-    TitleSequence::GetNopStateHandlerEighth(),
-    TitleSequence::GetNopStateHandlerNinth(),
-    TitleSequence::GetNopStateHandlerTenth(),
+    TitleSequence::GetNopStateHandlerForState16(),
+    TitleSequence::GetNopStateHandlerForState17(),
+    TitleSequence::GetNopStateHandlerForState18(),
+    TitleSequence::GetNopStateHandlerForState19(),
     TitleSequence::GetMoveLuigiRightAfterFrames(),
-    TitleSequence::GetNopStateHandlerEleventh(),
+    TitleSequence::GetNopStateHandlerForState21(),
     TitleSequence::GetPutBackgroundTwoInFrontAfterFrames(),
-    TitleSequence::GetNopStateHandlerTwelfth(),
+    TitleSequence::GetNopStateHandlerForState23(),
     TitleSequence::GetRequestTransitionAfterFrames(),
-    TitleSequence::GetResetSceneAfterTransitionFirst(),
+    TitleSequence::GetResetSceneAfterTransitionForState25(),
     TitleSequence::GetResetToLogoScreenAfterTransition(),
     TitleSequence::GetAdvanceNoInputFrames(),
-    TitleSequence::GetResetSceneAfterTransitionSecond(),
-    TitleSequence::GetNopStateHandlerThirteenth(),
+    TitleSequence::GetResetSceneAfterTransitionForState28(),
+    TitleSequence::GetNopStateHandlerForState29(),
 };
 inline TitleSequenceFn TitleSequence::GetAdvanceNoInputFrames() {
     return &TitleSequence::AdvanceNoInputFrames;
@@ -2275,7 +2275,7 @@ inline TitleSequenceFn TitleSequence::GetDisableWindowAfterFrames() {
     return &TitleSequence::DisableWindowAfterFrames;
 }
 
-inline TitleSequenceFn TitleSequence::GetNopStateHandlerThird() {
+inline TitleSequenceFn TitleSequence::GetNopStateHandlerForState9() {
     return &TitleSequence::NopStateHandler;
 }
 
@@ -2318,7 +2318,7 @@ inline TitleMenuFn TitleMenu::GetAdvanceSlotPairCopyAfterTimer() {
     return &TitleMenu::AdvanceSlotPairCopyAfterTimer;
 }
 
-inline TitleSequenceFn TitleSequence::GetNopStateHandlerTwelfth() {
+inline TitleSequenceFn TitleSequence::GetNopStateHandlerForState23() {
     return &TitleSequence::NopStateHandler;
 }
 
@@ -2339,20 +2339,20 @@ inline TitleMenuFn TitleMenu::GetAdvanceMenuEntryOffsetGrow() {
     return &TitleMenu::AdvanceMenuEntryOffsetGrow;
 }
 
-inline TitleSequenceFn TitleSequence::GetNopStateHandlerThirteenth() {
+inline TitleSequenceFn TitleSequence::GetNopStateHandlerForState29() {
     return &TitleSequence::NopStateHandler;
 }
 
-inline TitleSequenceFn TitleSequence::GetNopStateHandlerSecond() {
+inline TitleSequenceFn TitleSequence::GetNopStateHandlerForState7() {
     return &TitleSequence::NopStateHandler;
 }
 
 void *data_ov009_020da814[2] = {CreateTitleMenu, (void *) 0xc0004};
-inline TitleSequenceFn TitleSequence::GetNopStateHandlerFifth() {
+inline TitleSequenceFn TitleSequence::GetNopStateHandlerForState13() {
     return &TitleSequence::NopStateHandler;
 }
 
-inline TitleSequenceFn TitleSequence::GetNopStateHandlerSixth() {
+inline TitleSequenceFn TitleSequence::GetNopStateHandlerForState14() {
     return &TitleSequence::NopStateHandler;
 }
 
@@ -2360,7 +2360,7 @@ inline TitleMenuFn TitleMenu::GetAdvanceMenuSlideOutAndOpenEntry() {
     return &TitleMenu::AdvanceMenuSlideOutAndOpenEntry;
 }
 
-inline TitleSequenceFn TitleSequence::GetResetSceneAfterTransitionFirst() {
+inline TitleSequenceFn TitleSequence::GetResetSceneAfterTransitionForState25() {
     return &TitleSequence::ResetSceneAfterTransition;
 }
 
@@ -3890,7 +3890,7 @@ TitleLogoPartFn gOffsetStateHandlers[16] = {
     TitleLogoPart::GetThirdStopAtZero(),
     TitleLogoPart::GetNopStateHandler(),
 };
-inline TitleSequenceFn TitleSequence::GetNopStateHandlerSeventh() {
+inline TitleSequenceFn TitleSequence::GetNopStateHandlerForState16() {
     return &TitleSequence::NopStateHandler;
 }
 

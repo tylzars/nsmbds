@@ -163,15 +163,15 @@ void RemoveTransientFromPool(s32 poolIndex) {
     gTransientPool->RemoveTransient(poolIndex);
 }
 
-inline TransientFn Transient::DrawByKindForKindFour() {
+inline TransientFn Transient::DrawByKindForKind4() {
     return &Transient::DrawByKind;
 }
 
-inline TransientFn Transient::DrawFixedFrameForKindSeventeen() {
+inline TransientFn Transient::DrawFixedFrameForKind17() {
     return &Transient::DrawFixedFrame;
 }
 
-inline TransientFn Transient::CopySlotValueForKindZero() {
+inline TransientFn Transient::CopySlotValueForKind0() {
     return &Transient::CopySlotValue;
 }
 
@@ -181,139 +181,139 @@ extern "C" const s32 gThrottledPartRowsPlainSecond[40] = {
     0x4000,  0x3c00, 0x3000, 0x1800, -0x3000, 0x1800, -0x1800, 0x3000, -0x1800, 0x1800,
     0,       0x6c00, 0x2800, 0x800,  -0x2800, 0x800,  0x1800,  0x3000, 0x1800,  0x1800};
 
-inline TransientFn Transient::DrawByKindForKindFive() {
+inline TransientFn Transient::DrawByKindForKind5() {
     return &Transient::DrawByKind;
 }
 
-inline TransientFn Transient::AdvanceUntilTimerOrChangeForKindFive() {
+inline TransientFn Transient::AdvanceUntilTimerOrChangeForKind5() {
     return &Transient::AdvanceUntilTimerOrChange;
 }
 
-inline TransientFn Transient::CopySlotValueForKindSix() {
+inline TransientFn Transient::CopySlotValueForKind6() {
     return &Transient::CopySlotValue;
 }
 
-inline TransientFn Transient::DrawByKindForKindZero() {
+inline TransientFn Transient::DrawByKindForKind0() {
     return &Transient::DrawByKind;
 }
 
-inline TransientFn Transient::AdvanceUntilTimerOrChangeForKindSix() {
+inline TransientFn Transient::AdvanceUntilTimerOrChangeForKind6() {
     return &Transient::AdvanceUntilTimerOrChange;
 }
 
-inline TransientFn Transient::CopySlotValueForKindSeven() {
+inline TransientFn Transient::CopySlotValueForKind7() {
     return &Transient::CopySlotValue;
 }
 
-inline TransientFn Transient::AdvanceEntryTableThenRemoveForKindEighteen() {
+inline TransientFn Transient::AdvanceEntryTableThenRemoveForKind18() {
     return &Transient::AdvanceEntryTableThenRemove;
 }
 
-inline TransientFn Transient::AdvanceUntilTimerOrChangeForKindSeven() {
+inline TransientFn Transient::AdvanceUntilTimerOrChangeForKind7() {
     return &Transient::AdvanceUntilTimerOrChange;
 }
 
-inline TransientFn Transient::CopySlotValueForKindEight() {
+inline TransientFn Transient::CopySlotValueForKind8() {
     return &Transient::CopySlotValue;
 }
 
-inline TransientFn Transient::DrawByKindForKindEight() {
+inline TransientFn Transient::DrawByKindForKind8() {
     return &Transient::DrawByKind;
 }
 
-inline TransientFn Transient::AdvanceUntilTimerOrChangeForKindEight() {
+inline TransientFn Transient::AdvanceUntilTimerOrChangeForKind8() {
     return &Transient::AdvanceUntilTimerOrChange;
 }
 
-inline TransientFn Transient::SetupFirstPartsForKindTwentyOne() {
+inline TransientFn Transient::SetupFirstPartsForKind21() {
     return &Transient::SetupFirstParts;
 }
 
-inline TransientFn Transient::AdvanceFramesThenRemoveForKindNineteen() {
+inline TransientFn Transient::AdvanceFramesThenRemoveForKind19() {
     return &Transient::AdvanceFramesThenRemove;
 }
 
-inline TransientFn Transient::AdvanceFramesThenRemoveForKindTwenty() {
+inline TransientFn Transient::AdvanceFramesThenRemoveForKind20() {
     return &Transient::AdvanceFramesThenRemove;
 }
 
-inline TransientFn Transient::SetupFrameSequenceForKindTen() {
+inline TransientFn Transient::SetupFrameSequenceForKind10() {
     return &Transient::SetupFrameSequence;
 }
 
-inline TransientFn Transient::AdvanceUntilTimerOrChangeForKindNine() {
+inline TransientFn Transient::AdvanceUntilTimerOrChangeForKind9() {
     return &Transient::AdvanceUntilTimerOrChange;
 }
 
-inline TransientFn Transient::AdvanceFrameSequenceForKindTen() {
+inline TransientFn Transient::AdvanceFrameSequenceForKind10() {
     return &Transient::AdvanceFrameSequence;
 }
 
-inline TransientFn Transient::SetupFrameSequenceForKindEleven() {
+inline TransientFn Transient::SetupFrameSequenceForKind11() {
     return &Transient::SetupFrameSequence;
 }
 
-inline TransientFn Transient::DrawSequenceFrameForKindEleven() {
+inline TransientFn Transient::DrawSequenceFrameForKind11() {
     return &Transient::DrawSequenceFrame;
 }
 
-inline TransientFn Transient::DrawByKindForKindNine() {
+inline TransientFn Transient::DrawByKindForKind9() {
     return &Transient::DrawByKind;
 }
 
-inline TransientFn Transient::SetupFrameSequenceForKindTwelve() {
+inline TransientFn Transient::SetupFrameSequenceForKind12() {
     return &Transient::SetupFrameSequence;
 }
 
-inline TransientFn Transient::DrawSequenceFrameForKindTwelve() {
+inline TransientFn Transient::DrawSequenceFrameForKind12() {
     return &Transient::DrawSequenceFrame;
 }
 
-inline TransientFn Transient::AdvanceFrameSequenceForKindTwelve() {
+inline TransientFn Transient::AdvanceFrameSequenceForKind12() {
     return &Transient::AdvanceFrameSequence;
 }
 
-inline TransientFn Transient::SetupFrameSequenceForKindThirteen() {
+inline TransientFn Transient::SetupFrameSequenceForKind13() {
     return &Transient::SetupFrameSequence;
 }
 
-inline TransientFn Transient::DrawSequenceFrameForKindThirteen() {
+inline TransientFn Transient::DrawSequenceFrameForKind13() {
     return &Transient::DrawSequenceFrame;
 }
 
-inline TransientFn Transient::AdvanceFrameSequenceForKindThirteen() {
+inline TransientFn Transient::AdvanceFrameSequenceForKind13() {
     return &Transient::AdvanceFrameSequence;
 }
 
-inline TransientFn Transient::SetupFrameSequenceForKindFourteen() {
+inline TransientFn Transient::SetupFrameSequenceForKind14() {
     return &Transient::SetupFrameSequence;
 }
 
-inline TransientFn Transient::DrawSequenceFrameForKindFourteen() {
+inline TransientFn Transient::DrawSequenceFrameForKind14() {
     return &Transient::DrawSequenceFrame;
 }
 
-inline TransientFn Transient::AdvanceFrameSequenceForKindFourteen() {
+inline TransientFn Transient::AdvanceFrameSequenceForKind14() {
     return &Transient::AdvanceFrameSequence;
 }
 
-inline TransientFn Transient::NopHandlerForKindFifteen() {
+inline TransientFn Transient::NopHandlerForKind15() {
     return &Transient::NopHandler;
 }
 
-inline TransientFn Transient::AdvanceThrottledPartsForKindTwentyTwo() {
+inline TransientFn Transient::AdvanceThrottledPartsForKind22() {
     return &Transient::AdvanceThrottledParts;
 }
 
-inline TransientFn Transient::DrawFixedFrameForKindFifteen() {
+inline TransientFn Transient::DrawFixedFrameForKind15() {
     return &Transient::DrawFixedFrame;
 }
 
-inline TransientFn Transient::DrawScatteredPartsForKindTwentyThree() {
+inline TransientFn Transient::DrawScatteredPartsForKind23() {
     return &Transient::DrawScatteredParts;
 }
 
-inline TransientFn Transient::DrawByKindForKindOne() {
+inline TransientFn Transient::DrawByKindForKind1() {
     return &Transient::DrawByKind;
 }
 
@@ -321,155 +321,155 @@ inline TransientFn Transient::AdvanceToCountPositionAfterRise() {
     return &Transient::AdvanceToCountPosition;
 }
 
-inline TransientFn Transient::DrawFixedFrameForKindSixteen() {
+inline TransientFn Transient::DrawFixedFrameForKind16() {
     return &Transient::DrawFixedFrame;
 }
 
-inline TransientFn Transient::AdvanceUntilTimerOrChangeForKindThree() {
+inline TransientFn Transient::AdvanceUntilTimerOrChangeForKind3() {
     return &Transient::AdvanceUntilTimerOrChange;
 }
 
-inline TransientFn Transient::CopySlotValueForKindFour() {
+inline TransientFn Transient::CopySlotValueForKind4() {
     return &Transient::CopySlotValue;
 }
 
-inline TransientFn Transient::AdvanceUntilTimerOrChangeForKindOne() {
+inline TransientFn Transient::AdvanceUntilTimerOrChangeForKind1() {
     return &Transient::AdvanceUntilTimerOrChange;
 }
 
-inline TransientFn Transient::CopySlotValueForKindOne() {
+inline TransientFn Transient::CopySlotValueForKind1() {
     return &Transient::CopySlotValue;
 }
 
-inline TransientFn Transient::SetupEntryTableForKindEighteen() {
+inline TransientFn Transient::SetupEntryTableForKind18() {
     return &Transient::SetupEntryTable;
 }
 
-inline TransientFn Transient::AdvanceUntilTimerOrChangeForKindFour() {
+inline TransientFn Transient::AdvanceUntilTimerOrChangeForKind4() {
     return &Transient::AdvanceUntilTimerOrChange;
 }
 
-inline TransientFn Transient::CopySlotValueForKindFive() {
+inline TransientFn Transient::CopySlotValueForKind5() {
     return &Transient::CopySlotValue;
 }
 
-inline TransientFn Transient::DrawByKindForKindSix() {
+inline TransientFn Transient::DrawByKindForKind6() {
     return &Transient::DrawByKind;
 }
 
-inline TransientFn Transient::DrawByInitValueForKindTwentyFour() {
+inline TransientFn Transient::DrawByInitValueForKind24() {
     return &Transient::DrawByInitValue;
 }
 
-inline TransientFn Transient::DrawSixFramesForKindNineteen() {
+inline TransientFn Transient::DrawSixFramesForKind19() {
     return &Transient::DrawSixFrames;
 }
 
-inline TransientFn Transient::DrawSequenceFrameForKindTen() {
+inline TransientFn Transient::DrawSequenceFrameForKind10() {
     return &Transient::DrawSequenceFrame;
 }
 
-inline TransientFn Transient::CopySlotValueForKindNine() {
+inline TransientFn Transient::CopySlotValueForKind9() {
     return &Transient::CopySlotValue;
 }
 
-inline TransientFn Transient::SetupFiveFramesForKindTwenty() {
+inline TransientFn Transient::SetupFiveFramesForKind20() {
     return &Transient::SetupFiveFrames;
 }
 
-inline TransientFn Transient::AdvanceUntilTimerOrChangeForKindZero() {
+inline TransientFn Transient::AdvanceUntilTimerOrChangeForKind0() {
     return &Transient::AdvanceUntilTimerOrChange;
 }
 
-inline TransientFn Transient::DrawFirstPartsForKindTwentyOne() {
+inline TransientFn Transient::DrawFirstPartsForKind21() {
     return &Transient::DrawFirstParts;
 }
 
-inline TransientFn Transient::AdvanceFrameSequenceForKindEleven() {
+inline TransientFn Transient::AdvanceFrameSequenceForKind11() {
     return &Transient::AdvanceFrameSequence;
 }
 
-inline TransientFn Transient::SetupThrottledPartsForKindTwentyTwo() {
+inline TransientFn Transient::SetupThrottledPartsForKind22() {
     return &Transient::SetupThrottledParts;
 }
 
-inline TransientFn Transient::DrawThrottledPartsForKindTwentyTwo() {
+inline TransientFn Transient::DrawThrottledPartsForKind22() {
     return &Transient::DrawThrottledParts;
 }
 
-inline TransientFn Transient::AdvanceFirstPartsForKindTwentyOne() {
+inline TransientFn Transient::AdvanceFirstPartsForKind21() {
     return &Transient::AdvanceFirstParts;
 }
 
-inline TransientFn Transient::AdvanceScatteredPartsForKindTwentyThree() {
+inline TransientFn Transient::AdvanceScatteredPartsForKind23() {
     return &Transient::AdvanceScatteredParts;
 }
 
-inline TransientFn Transient::SetupScatteredPartsForKindTwentyThree() {
+inline TransientFn Transient::SetupScatteredPartsForKind23() {
     return &Transient::SetupScatteredParts;
 }
 
-inline TransientFn Transient::DrawByKindForKindThree() {
+inline TransientFn Transient::DrawByKindForKind3() {
     return &Transient::DrawByKind;
 }
 
-inline TransientFn Transient::NopHandlerForKindSeventeen() {
+inline TransientFn Transient::NopHandlerForKind17() {
     return &Transient::NopHandler;
 }
 
-inline TransientFn Transient::AdvanceFallInWorldForKindSeventeen() {
+inline TransientFn Transient::AdvanceFallInWorldForKind17() {
     return &Transient::AdvanceFallInWorld;
 }
 
-inline TransientFn Transient::AdvanceRiseAndPulseForKindTwentyFour() {
+inline TransientFn Transient::AdvanceRiseAndPulseForKind24() {
     return &Transient::AdvanceRiseAndPulse;
 }
 
-inline TransientFn Transient::DrawFiveFramesForKindTwenty() {
+inline TransientFn Transient::DrawFiveFramesForKind20() {
     return &Transient::DrawFiveFrames;
 }
 
-inline TransientFn Transient::DrawByKindForKindSeven() {
+inline TransientFn Transient::DrawByKindForKind7() {
     return &Transient::DrawByKind;
 }
 
-inline TransientFn Transient::SetupSixFramesForKindNineteen() {
+inline TransientFn Transient::SetupSixFramesForKind19() {
     return &Transient::SetupSixFrames;
 }
 
-inline TransientFn Transient::CopySlotValueForKindTwo() {
+inline TransientFn Transient::CopySlotValueForKind2() {
     return &Transient::CopySlotValue;
 }
 
-inline TransientFn Transient::DrawEntryTableForKindEighteen() {
+inline TransientFn Transient::DrawEntryTableForKind18() {
     return &Transient::DrawEntryTable;
 }
 
-inline TransientFn Transient::AdvanceRiseThenToCountPositionForKindFifteen() {
+inline TransientFn Transient::AdvanceRiseThenToCountPositionForKind15() {
     return &Transient::AdvanceRiseThenToCountPosition;
 }
 
-inline TransientFn Transient::NopHandlerForKindSixteen() {
+inline TransientFn Transient::NopHandlerForKind16() {
     return &Transient::NopHandler;
 }
 
-inline TransientFn Transient::AdvanceFallOnScreenForKindSixteen() {
+inline TransientFn Transient::AdvanceFallOnScreenForKind16() {
     return &Transient::AdvanceFallOnScreen;
 }
 
-inline TransientFn Transient::SetupForKindTwentyFour() {
+inline TransientFn Transient::SetupForKind24() {
     return &Transient::func_ov010_020e57c0;
 }
 
-inline TransientFn Transient::DrawByKindForKindTwo() {
+inline TransientFn Transient::DrawByKindForKind2() {
     return &Transient::DrawByKind;
 }
 
-inline TransientFn Transient::AdvanceUntilTimerOrChangeForKindTwo() {
+inline TransientFn Transient::AdvanceUntilTimerOrChangeForKind2() {
     return &Transient::AdvanceUntilTimerOrChange;
 }
 
-inline TransientFn Transient::CopySlotValueForKindThree() {
+inline TransientFn Transient::CopySlotValueForKind3() {
     return &Transient::CopySlotValue;
 }
 
@@ -490,36 +490,31 @@ TransientPart::~TransientPart() {}
 
 BOOL Transient::SetupAtPosition(s32 kind, Vector *pos, u32 c, s16 direction, s8 slotIndex, u32 initValue) {
     static TransientKindFuncs kindFuncs[25] = {
-        {CopySlotValueForKindZero(), DrawByKindForKindZero(), AdvanceUntilTimerOrChangeForKindZero()},
-        {CopySlotValueForKindOne(), DrawByKindForKindOne(), AdvanceUntilTimerOrChangeForKindOne()},
-        {CopySlotValueForKindTwo(), DrawByKindForKindTwo(), AdvanceUntilTimerOrChangeForKindTwo()},
-        {CopySlotValueForKindThree(), DrawByKindForKindThree(), AdvanceUntilTimerOrChangeForKindThree()},
-        {CopySlotValueForKindFour(), DrawByKindForKindFour(), AdvanceUntilTimerOrChangeForKindFour()},
-        {CopySlotValueForKindFive(), DrawByKindForKindFive(), AdvanceUntilTimerOrChangeForKindFive()},
-        {CopySlotValueForKindSix(), DrawByKindForKindSix(), AdvanceUntilTimerOrChangeForKindSix()},
-        {CopySlotValueForKindSeven(), DrawByKindForKindSeven(), AdvanceUntilTimerOrChangeForKindSeven()},
-        {CopySlotValueForKindEight(), DrawByKindForKindEight(), AdvanceUntilTimerOrChangeForKindEight()},
-        {CopySlotValueForKindNine(), DrawByKindForKindNine(), AdvanceUntilTimerOrChangeForKindNine()},
-        {SetupFrameSequenceForKindTen(), DrawSequenceFrameForKindTen(), AdvanceFrameSequenceForKindTen()},
-        {SetupFrameSequenceForKindEleven(), DrawSequenceFrameForKindEleven(), AdvanceFrameSequenceForKindEleven()},
-        {SetupFrameSequenceForKindTwelve(), DrawSequenceFrameForKindTwelve(), AdvanceFrameSequenceForKindTwelve()},
-        {SetupFrameSequenceForKindThirteen(), DrawSequenceFrameForKindThirteen(),
-         AdvanceFrameSequenceForKindThirteen()},
-        {SetupFrameSequenceForKindFourteen(), DrawSequenceFrameForKindFourteen(),
-         AdvanceFrameSequenceForKindFourteen()},
-        {NopHandlerForKindFifteen(), DrawFixedFrameForKindFifteen(), AdvanceRiseThenToCountPositionForKindFifteen()},
-        {NopHandlerForKindSixteen(), DrawFixedFrameForKindSixteen(), AdvanceFallOnScreenForKindSixteen()},
-        {NopHandlerForKindSeventeen(), DrawFixedFrameForKindSeventeen(), AdvanceFallInWorldForKindSeventeen()},
-        {SetupEntryTableForKindEighteen(), DrawEntryTableForKindEighteen(),
-         AdvanceEntryTableThenRemoveForKindEighteen()},
-        {SetupSixFramesForKindNineteen(), DrawSixFramesForKindNineteen(), AdvanceFramesThenRemoveForKindNineteen()},
-        {SetupFiveFramesForKindTwenty(), DrawFiveFramesForKindTwenty(), AdvanceFramesThenRemoveForKindTwenty()},
-        {SetupFirstPartsForKindTwentyOne(), DrawFirstPartsForKindTwentyOne(), AdvanceFirstPartsForKindTwentyOne()},
-        {SetupThrottledPartsForKindTwentyTwo(), DrawThrottledPartsForKindTwentyTwo(),
-         AdvanceThrottledPartsForKindTwentyTwo()},
-        {SetupScatteredPartsForKindTwentyThree(), DrawScatteredPartsForKindTwentyThree(),
-         AdvanceScatteredPartsForKindTwentyThree()},
-        {SetupForKindTwentyFour(), DrawByInitValueForKindTwentyFour(), AdvanceRiseAndPulseForKindTwentyFour()}};
+        {CopySlotValueForKind0(), DrawByKindForKind0(), AdvanceUntilTimerOrChangeForKind0()},
+        {CopySlotValueForKind1(), DrawByKindForKind1(), AdvanceUntilTimerOrChangeForKind1()},
+        {CopySlotValueForKind2(), DrawByKindForKind2(), AdvanceUntilTimerOrChangeForKind2()},
+        {CopySlotValueForKind3(), DrawByKindForKind3(), AdvanceUntilTimerOrChangeForKind3()},
+        {CopySlotValueForKind4(), DrawByKindForKind4(), AdvanceUntilTimerOrChangeForKind4()},
+        {CopySlotValueForKind5(), DrawByKindForKind5(), AdvanceUntilTimerOrChangeForKind5()},
+        {CopySlotValueForKind6(), DrawByKindForKind6(), AdvanceUntilTimerOrChangeForKind6()},
+        {CopySlotValueForKind7(), DrawByKindForKind7(), AdvanceUntilTimerOrChangeForKind7()},
+        {CopySlotValueForKind8(), DrawByKindForKind8(), AdvanceUntilTimerOrChangeForKind8()},
+        {CopySlotValueForKind9(), DrawByKindForKind9(), AdvanceUntilTimerOrChangeForKind9()},
+        {SetupFrameSequenceForKind10(), DrawSequenceFrameForKind10(), AdvanceFrameSequenceForKind10()},
+        {SetupFrameSequenceForKind11(), DrawSequenceFrameForKind11(), AdvanceFrameSequenceForKind11()},
+        {SetupFrameSequenceForKind12(), DrawSequenceFrameForKind12(), AdvanceFrameSequenceForKind12()},
+        {SetupFrameSequenceForKind13(), DrawSequenceFrameForKind13(), AdvanceFrameSequenceForKind13()},
+        {SetupFrameSequenceForKind14(), DrawSequenceFrameForKind14(), AdvanceFrameSequenceForKind14()},
+        {NopHandlerForKind15(), DrawFixedFrameForKind15(), AdvanceRiseThenToCountPositionForKind15()},
+        {NopHandlerForKind16(), DrawFixedFrameForKind16(), AdvanceFallOnScreenForKind16()},
+        {NopHandlerForKind17(), DrawFixedFrameForKind17(), AdvanceFallInWorldForKind17()},
+        {SetupEntryTableForKind18(), DrawEntryTableForKind18(), AdvanceEntryTableThenRemoveForKind18()},
+        {SetupSixFramesForKind19(), DrawSixFramesForKind19(), AdvanceFramesThenRemoveForKind19()},
+        {SetupFiveFramesForKind20(), DrawFiveFramesForKind20(), AdvanceFramesThenRemoveForKind20()},
+        {SetupFirstPartsForKind21(), DrawFirstPartsForKind21(), AdvanceFirstPartsForKind21()},
+        {SetupThrottledPartsForKind22(), DrawThrottledPartsForKind22(), AdvanceThrottledPartsForKind22()},
+        {SetupScatteredPartsForKind23(), DrawScatteredPartsForKind23(), AdvanceScatteredPartsForKind23()},
+        {SetupForKind24(), DrawByInitValueForKind24(), AdvanceRiseAndPulseForKind24()}};
     mPresent = 1;
     mKind = kind;
     mPos.x = pos->x;

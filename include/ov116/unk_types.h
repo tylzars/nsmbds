@@ -108,13 +108,13 @@ public:
     MominokiFn GetSwayWhenPlayerNear();
     MominokiFn GetStartFallAfterSway();
     MominokiFn GetFallAfterStartFall();
-    MominokiFn GetShrinkYukiFromFallPrimary();
+    MominokiFn GetShrinkYukiFromFallOnTopContact();
     MominokiFn GetInitialWaitFunc();
     MominokiFn GetNoYukiAfterHold();
     MominokiFn GetNoYukiSilentAfterFall();
-    MominokiFn GetHoldAfterShrinkFirst();
-    MominokiFn GetHoldAfterShrinkSecond();
-    MominokiFn GetShrinkYukiFromFallSecondary();
+    MominokiFn GetHoldAfterShrinkReachesZero();
+    MominokiFn GetHoldAfterShrinkAlreadyZero();
+    MominokiFn GetShrinkYukiFromFallOnPlayerContactFlag();
 
     /* 3f4 */ ModelRender mModels[4];
     /* 634 */ SlotPlayer *mContactPlayer;

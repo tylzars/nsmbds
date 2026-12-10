@@ -22,7 +22,7 @@ static inline BOOL func_ov117_0218dc30_inline(WBenFn *first, WBenFn *second) {
 
 inline Vector::Vector() {}
 
-inline WBenFn WBen::GetAdvanceUntilContactThenRotateAfterRotateBackSeventhFacing() {
+inline WBenFn WBen::GetAdvanceUntilContactThenRotateAfterRotateBackFacing6() {
     return &WBen::AdvanceUntilContactThenRotate;
 }
 
@@ -30,7 +30,7 @@ inline WBenFn WBen::GetAdvanceQuiverFunc() {
     return &WBen::AdvanceQuiver;
 }
 
-inline WBenFn WBen::GetAdvanceUntilContactThenRotateAfterRotateBackFifthFacing() {
+inline WBenFn WBen::GetAdvanceUntilContactThenRotateAfterRotateBackFacing4() {
     return &WBen::AdvanceUntilContactThenRotate;
 }
 
@@ -54,59 +54,59 @@ inline WBenFn WBen::GetAdvanceRotateAwayFunc() {
     return &WBen::AdvanceRotateAway;
 }
 
-inline WBenFn WBen::GetAdvanceUntilNearestOutOfRangeAfterRotateAwayFirstFacing() {
+inline WBenFn WBen::GetAdvanceUntilNearestOutOfRangeAfterRotateAwayFacing0() {
     return &WBen::AdvanceUntilNearestOutOfRange;
 }
 
-inline WBenFn WBen::GetAdvanceUntilNearestOutOfRangeAfterRotateAwaySecondFacing() {
+inline WBenFn WBen::GetAdvanceUntilNearestOutOfRangeAfterRotateAwayFacing1() {
     return &WBen::AdvanceUntilNearestOutOfRange;
 }
 
-inline WBenFn WBen::GetAdvanceUntilNearestOutOfRangeAfterRotateAwayThirdFacing() {
+inline WBenFn WBen::GetAdvanceUntilNearestOutOfRangeAfterRotateAwayFacing2() {
     return &WBen::AdvanceUntilNearestOutOfRange;
 }
 
-inline WBenFn WBen::GetAdvanceUntilNearestOutOfRangeAfterRotateAwayFourthFacing() {
+inline WBenFn WBen::GetAdvanceUntilNearestOutOfRangeAfterRotateAwayFacing3() {
     return &WBen::AdvanceUntilNearestOutOfRange;
 }
 
-inline WBenFn WBen::GetAdvanceUntilNearestOutOfRangeAfterRotateAwayFifthFacing() {
+inline WBenFn WBen::GetAdvanceUntilNearestOutOfRangeAfterRotateAwayFacing4() {
     return &WBen::AdvanceUntilNearestOutOfRange;
 }
 
-inline WBenFn WBen::GetAdvanceUntilNearestOutOfRangeAfterRotateAwaySixthFacing() {
+inline WBenFn WBen::GetAdvanceUntilNearestOutOfRangeAfterRotateAwayFacing5() {
     return &WBen::AdvanceUntilNearestOutOfRange;
 }
 
-inline WBenFn WBen::GetAdvanceUntilNearestOutOfRangeAfterRotateAwaySeventhFacing() {
+inline WBenFn WBen::GetAdvanceUntilNearestOutOfRangeAfterRotateAwayFacing6() {
     return &WBen::AdvanceUntilNearestOutOfRange;
 }
 
-inline WBenFn WBen::GetAdvanceUntilNearestOutOfRangeAfterRotateAwayEighthFacing() {
+inline WBenFn WBen::GetAdvanceUntilNearestOutOfRangeAfterRotateAwayFacing7() {
     return &WBen::AdvanceUntilNearestOutOfRange;
 }
 
-inline WBenFn WBen::GetAdvanceUntilContactThenRotateAfterRotateBackEighthFacing() {
+inline WBenFn WBen::GetAdvanceUntilContactThenRotateAfterRotateBackFacing7() {
     return &WBen::AdvanceUntilContactThenRotate;
 }
 
-inline WBenFn WBen::GetAdvanceUntilContactThenRotateAfterRotateBackSixthFacing() {
+inline WBenFn WBen::GetAdvanceUntilContactThenRotateAfterRotateBackFacing5() {
     return &WBen::AdvanceUntilContactThenRotate;
 }
 
-inline WBenFn WBen::GetAdvanceUntilContactThenRotateAfterRotateBackFirstFacing() {
+inline WBenFn WBen::GetAdvanceUntilContactThenRotateAfterRotateBackFacing0() {
     return &WBen::AdvanceUntilContactThenRotate;
 }
 
-inline WBenFn WBen::GetAdvanceUntilContactThenRotateAfterRotateBackSecondFacing() {
+inline WBenFn WBen::GetAdvanceUntilContactThenRotateAfterRotateBackFacing1() {
     return &WBen::AdvanceUntilContactThenRotate;
 }
 
-inline WBenFn WBen::GetAdvanceUntilContactThenRotateAfterRotateBackThirdFacing() {
+inline WBenFn WBen::GetAdvanceUntilContactThenRotateAfterRotateBackFacing2() {
     return &WBen::AdvanceUntilContactThenRotate;
 }
 
-inline WBenFn WBen::GetAdvanceUntilContactThenRotateAfterRotateBackFourthFacing() {
+inline WBenFn WBen::GetAdvanceUntilContactThenRotateAfterRotateBackFacing3() {
     return &WBen::AdvanceUntilContactThenRotate;
 }
 
@@ -264,56 +264,56 @@ BOOL WBen::AdvanceRotateAway(s32 a) {
                 mRotation.mAngleZ = mRotation.mAngleZ - 0x400;
                 if (mRotation.mAngleZ <= -0x4000) {
                     mRotation.mAngleZ = -0x4000;
-                    SetCurrentFunc(GetAdvanceUntilNearestOutOfRangeAfterRotateAwayFirstFacing(), 0);
+                    SetCurrentFunc(GetAdvanceUntilNearestOutOfRangeAfterRotateAwayFacing0(), 0);
                 }
                 break;
             case 1:
                 mRotation.mAngleZ = mRotation.mAngleZ + 0x400;
                 if (mRotation.mAngleZ >= 0x4000) {
                     mRotation.mAngleZ = 0x4000;
-                    SetCurrentFunc(GetAdvanceUntilNearestOutOfRangeAfterRotateAwaySecondFacing(), 0);
+                    SetCurrentFunc(GetAdvanceUntilNearestOutOfRangeAfterRotateAwayFacing1(), 0);
                 }
                 break;
             case 2:
                 mRotation.mAngleZ = mRotation.mAngleZ + 0x400;
                 if (mRotation.mAngleZ >= -0x4000) {
                     mRotation.mAngleZ = -0x4000;
-                    SetCurrentFunc(GetAdvanceUntilNearestOutOfRangeAfterRotateAwayThirdFacing(), 0);
+                    SetCurrentFunc(GetAdvanceUntilNearestOutOfRangeAfterRotateAwayFacing2(), 0);
                 }
                 break;
             case 3:
                 mRotation.mAngleZ = mRotation.mAngleZ - 0x400;
                 if (mRotation.mAngleZ <= 0x4000) {
                     mRotation.mAngleZ = 0x4000;
-                    SetCurrentFunc(GetAdvanceUntilNearestOutOfRangeAfterRotateAwayFourthFacing(), 0);
+                    SetCurrentFunc(GetAdvanceUntilNearestOutOfRangeAfterRotateAwayFacing3(), 0);
                 }
                 break;
             case 4:
                 mRotation.mAngleZ = mRotation.mAngleZ + 0x800;
                 if (mRotation.mAngleZ >= 0) {
                     mRotation.mAngleZ = 0;
-                    SetCurrentFunc(GetAdvanceUntilNearestOutOfRangeAfterRotateAwayFifthFacing(), 0);
+                    SetCurrentFunc(GetAdvanceUntilNearestOutOfRangeAfterRotateAwayFacing4(), 0);
                 }
                 break;
             case 5:
                 mRotation.mAngleZ = mRotation.mAngleZ - 0x800;
                 if ((u16) mRotation.mAngleZ <= 0x8000) {
                     mRotation.mAngleZ = -0x8000;
-                    SetCurrentFunc(GetAdvanceUntilNearestOutOfRangeAfterRotateAwaySixthFacing(), 0);
+                    SetCurrentFunc(GetAdvanceUntilNearestOutOfRangeAfterRotateAwayFacing5(), 0);
                 }
                 break;
             case 6:
                 mRotation.mAngleZ = mRotation.mAngleZ - 0x800;
                 if (mRotation.mAngleZ <= 0) {
                     mRotation.mAngleZ = 0;
-                    SetCurrentFunc(GetAdvanceUntilNearestOutOfRangeAfterRotateAwaySeventhFacing(), 0);
+                    SetCurrentFunc(GetAdvanceUntilNearestOutOfRangeAfterRotateAwayFacing6(), 0);
                 }
                 break;
             case 7:
                 mRotation.mAngleZ = mRotation.mAngleZ + 0x800;
                 if ((u16) mRotation.mAngleZ >= 0x8000) {
                     mRotation.mAngleZ = -0x8000;
-                    SetCurrentFunc(GetAdvanceUntilNearestOutOfRangeAfterRotateAwayEighthFacing(), 0);
+                    SetCurrentFunc(GetAdvanceUntilNearestOutOfRangeAfterRotateAwayFacing7(), 0);
                 }
                 break;
         }
@@ -503,56 +503,56 @@ BOOL WBen::AdvanceRotateBack(s32 a) {
                 mRotation.mAngleZ = mRotation.mAngleZ + 0x800;
                 if (mRotation.mAngleZ >= 0) {
                     mRotation.mAngleZ = 0;
-                    SetCurrentFunc(GetAdvanceUntilContactThenRotateAfterRotateBackFirstFacing(), 0);
+                    SetCurrentFunc(GetAdvanceUntilContactThenRotateAfterRotateBackFacing0(), 0);
                 }
                 break;
             case 1:
                 mRotation.mAngleZ = mRotation.mAngleZ - 0x800;
                 if (mRotation.mAngleZ <= 0) {
                     mRotation.mAngleZ = 0;
-                    SetCurrentFunc(GetAdvanceUntilContactThenRotateAfterRotateBackSecondFacing(), 0);
+                    SetCurrentFunc(GetAdvanceUntilContactThenRotateAfterRotateBackFacing1(), 0);
                 }
                 break;
             case 2:
                 mRotation.mAngleZ = mRotation.mAngleZ - 0x800;
                 if ((u16) mRotation.mAngleZ <= 0x8000) {
                     mRotation.mAngleZ = -0x8000;
-                    SetCurrentFunc(GetAdvanceUntilContactThenRotateAfterRotateBackThirdFacing(), 0);
+                    SetCurrentFunc(GetAdvanceUntilContactThenRotateAfterRotateBackFacing2(), 0);
                 }
                 break;
             case 3:
                 mRotation.mAngleZ = mRotation.mAngleZ + 0x800;
                 if ((u16) mRotation.mAngleZ >= 0x8000) {
                     mRotation.mAngleZ = -0x8000;
-                    SetCurrentFunc(GetAdvanceUntilContactThenRotateAfterRotateBackFourthFacing(), 0);
+                    SetCurrentFunc(GetAdvanceUntilContactThenRotateAfterRotateBackFacing3(), 0);
                 }
                 break;
             case 4:
                 mRotation.mAngleZ = mRotation.mAngleZ - 0x800;
                 if (mRotation.mAngleZ <= -0x4000) {
                     mRotation.mAngleZ = -0x4000;
-                    SetCurrentFunc(GetAdvanceUntilContactThenRotateAfterRotateBackFifthFacing(), 0);
+                    SetCurrentFunc(GetAdvanceUntilContactThenRotateAfterRotateBackFacing4(), 0);
                 }
                 break;
             case 5:
                 mRotation.mAngleZ = mRotation.mAngleZ + 0x800;
                 if (mRotation.mAngleZ >= -0x4000) {
                     mRotation.mAngleZ = -0x4000;
-                    SetCurrentFunc(GetAdvanceUntilContactThenRotateAfterRotateBackSixthFacing(), 0);
+                    SetCurrentFunc(GetAdvanceUntilContactThenRotateAfterRotateBackFacing5(), 0);
                 }
                 break;
             case 6:
                 mRotation.mAngleZ = mRotation.mAngleZ + 0x800;
                 if (mRotation.mAngleZ >= 0x4000) {
                     mRotation.mAngleZ = 0x4000;
-                    SetCurrentFunc(GetAdvanceUntilContactThenRotateAfterRotateBackSeventhFacing(), 0);
+                    SetCurrentFunc(GetAdvanceUntilContactThenRotateAfterRotateBackFacing6(), 0);
                 }
                 break;
             case 7:
                 mRotation.mAngleZ = mRotation.mAngleZ - 0x800;
                 if (mRotation.mAngleZ <= 0x4000) {
                     mRotation.mAngleZ = 0x4000;
-                    SetCurrentFunc(GetAdvanceUntilContactThenRotateAfterRotateBackEighthFacing(), 0);
+                    SetCurrentFunc(GetAdvanceUntilContactThenRotateAfterRotateBackFacing7(), 0);
                 }
                 break;
         }

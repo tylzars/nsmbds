@@ -182,15 +182,15 @@ public:
     void EnterInput();
     void AdvanceRoamingMove();
     static WorldMapFn GetEnterRevealPaths();
-    static WorldMapFn GetAdvanceTravelSecond();
+    static WorldMapFn GetAdvanceTravelForState3();
     static WorldMapFn GetEnterScriptedTravelTimer();
-    static WorldMapFn GetNopFirst();
+    static WorldMapFn GetNopEnterForState12();
     static WorldMapFn GetAdvanceLeaveTimer();
     static WorldMapFn GetAdvanceScriptedTravel();
     static WorldMapFn GetEnterBridge();
     static WorldMapFn GetEnterRequirementMessage();
     static WorldMapFn GetAdvanceApproachCursor();
-    static WorldMapFn GetAdvanceTravelFirst();
+    static WorldMapFn GetAdvanceTravelForState2();
     static WorldMapFn GetEnterRemoveKinoko();
     static WorldMapFn GetEnterScriptedCursor();
     static WorldMapFn GetAdvanceScrollView();
@@ -208,8 +208,8 @@ public:
     static WorldMapFn GetAdvanceRequirementMessage();
     static WorldMapFn GetEnterInput();
     static WorldMapFn GetEnterLeaveTimer();
-    static WorldMapFn GetEnterTravelFirst();
-    static WorldMapFn GetEnterTravelSecond();
+    static WorldMapFn GetEnterTravelForState2();
+    static WorldMapFn GetEnterTravelForState3();
     static WorldMapFn GetEnterScriptedTravel();
     static WorldMapFn GetEnterBuildingEntry();
     static WorldMapFn GetEnterNodeOpen();
@@ -219,7 +219,7 @@ public:
     static WorldMapFn GetEnterRemoveRoaming();
     static WorldMapFn GetAdvanceScriptedCursor();
     static WorldMapFn GetAdvanceBlinkFanfareAndPulseScale();
-    static WorldMapFn GetNopSecond();
+    static WorldMapFn GetNopEnterForState13();
     static WorldMapFn GetAdvanceScriptedTravelTimer();
 
     /* 120 */ WorldMapCharacterModel mCharacterModels[2];

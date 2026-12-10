@@ -284,10 +284,10 @@ BOOL Mominoki::AdvanceFallState(s32 a) {
                 Vector z(mPos);
                 mYukiPos.y = z.y - 0x4000;
             }
-            SetCurrentFunc(GetShrinkYukiFromFallPrimary(), 0);
+            SetCurrentFunc(GetShrinkYukiFromFallOnTopContact(), 0);
         } else if (mContactPlayer != NULL) {
             if ((mContactPlayer->mContactFlags & 1) != 0) {
-                SetCurrentFunc(GetShrinkYukiFromFallSecondary(), 0);
+                SetCurrentFunc(GetShrinkYukiFromFallOnPlayerContactFlag(), 0);
             } else if ((mContactPlayer->mUnk_780 & 0x10000) == 0) {
                 {
                     Vector emitterPos(mYukiPos.x, mYukiPos.y, 0x200000);
@@ -391,11 +391,11 @@ BOOL Mominoki::AdvanceShrinkYukiState(s32 a) {
             mScale.y -= 0x800;
             if (mScale.y < 0) {
                 mScale.y = 0;
-                SetCurrentFunc(GetHoldAfterShrinkFirst(), 0);
+                SetCurrentFunc(GetHoldAfterShrinkReachesZero(), 0);
             }
         } else {
             mScale.y = 0;
-            SetCurrentFunc(GetHoldAfterShrinkSecond(), 0);
+            SetCurrentFunc(GetHoldAfterShrinkAlreadyZero(), 0);
         }
     }
     return TRUE;
@@ -612,7 +612,7 @@ inline MominokiFn Mominoki::GetFallAfterStartFall() {
     return &Mominoki::AdvanceFallState;
 }
 
-inline MominokiFn Mominoki::GetShrinkYukiFromFallPrimary() {
+inline MominokiFn Mominoki::GetShrinkYukiFromFallOnTopContact() {
     return &Mominoki::AdvanceShrinkYukiState;
 }
 
@@ -628,15 +628,15 @@ inline MominokiFn Mominoki::GetNoYukiSilentAfterFall() {
     return &Mominoki::AdvanceNoYukiState;
 }
 
-inline MominokiFn Mominoki::GetHoldAfterShrinkFirst() {
+inline MominokiFn Mominoki::GetHoldAfterShrinkReachesZero() {
     return &Mominoki::AdvanceHoldThenNoYuki;
 }
 
-inline MominokiFn Mominoki::GetHoldAfterShrinkSecond() {
+inline MominokiFn Mominoki::GetHoldAfterShrinkAlreadyZero() {
     return &Mominoki::AdvanceHoldThenNoYuki;
 }
 
-inline MominokiFn Mominoki::GetShrinkYukiFromFallSecondary() {
+inline MominokiFn Mominoki::GetShrinkYukiFromFallOnPlayerContactFlag() {
     return &Mominoki::AdvanceShrinkYukiState;
 }
 

@@ -47,7 +47,7 @@ inline WorldMapFn WorldMap::GetEnterRevealPaths() {
     return &WorldMap::EnterRevealPaths;
 }
 
-inline WorldMapFn WorldMap::GetAdvanceTravelSecond() {
+inline WorldMapFn WorldMap::GetAdvanceTravelForState3() {
     return &WorldMap::AdvanceTravel;
 }
 
@@ -55,7 +55,7 @@ inline WorldMapFn WorldMap::GetEnterScriptedTravelTimer() {
     return &WorldMap::EnterScriptedTravelTimer;
 }
 
-inline WorldMapFn WorldMap::GetNopFirst() {
+inline WorldMapFn WorldMap::GetNopEnterForState12() {
     return &WorldMap::func_ov008_020d4784;
 }
 
@@ -79,7 +79,7 @@ inline WorldMapFn WorldMap::GetAdvanceApproachCursor() {
     return &WorldMap::AdvanceApproachCursor;
 }
 
-inline WorldMapFn WorldMap::GetAdvanceTravelFirst() {
+inline WorldMapFn WorldMap::GetAdvanceTravelForState2() {
     return &WorldMap::AdvanceTravel;
 }
 
@@ -153,11 +153,11 @@ inline WorldMapFn WorldMap::GetEnterLeaveTimer() {
     return &WorldMap::EnterLeaveTimer;
 }
 
-inline WorldMapFn WorldMap::GetEnterTravelFirst() {
+inline WorldMapFn WorldMap::GetEnterTravelForState2() {
     return &WorldMap::EnterTravel;
 }
 
-inline WorldMapFn WorldMap::GetEnterTravelSecond() {
+inline WorldMapFn WorldMap::GetEnterTravelForState3() {
     return &WorldMap::EnterTravel;
 }
 
@@ -197,7 +197,7 @@ inline WorldMapFn WorldMap::GetAdvanceBlinkFanfareAndPulseScale() {
     return &WorldMap::AdvanceBlinkFanfareAndPulseScale;
 }
 
-inline WorldMapFn WorldMap::GetNopSecond() {
+inline WorldMapFn WorldMap::GetNopEnterForState13() {
     return &WorldMap::func_ov008_020d45c0;
 }
 
@@ -3263,37 +3263,27 @@ Vector gFixedObjectPositions[2] = {
 };
 
 WorldMapFn gWorldMapStateEnterFuncs[] = {
-    WorldMap::GetEnterInput(),
-    WorldMap::GetEnterLeaveTimer(),
-    WorldMap::GetEnterTravelFirst(),
-    WorldMap::GetEnterTravelSecond(),
-    WorldMap::GetEnterScriptedTravel(),
-    WorldMap::GetEnterBuildingEntry(),
-    WorldMap::GetEnterNodeOpen(),
-    WorldMap::GetEnterRoamingMove(),
-    WorldMap::GetEnterRemoveRoaming(),
-    WorldMap::GetEnterRevealPaths(),
-    WorldMap::GetEnterRemoveKinoko(),
-    WorldMap::GetEnterAppearKinoko(),
-    WorldMap::GetNopFirst(),
-    WorldMap::GetNopSecond(),
-    WorldMap::GetEnterScriptedCursor(),
-    WorldMap::GetEnterScriptedTravelTimer(),
-    WorldMap::GetEnterRemoveDragon(),
-    WorldMap::GetEnterRequirementMessage(),
-    WorldMap::GetEnterBridge(),
-    WorldMap::GetEnterBlinkFanfareAndPulseScale(),
+    WorldMap::GetEnterInput(),           WorldMap::GetEnterLeaveTimer(),
+    WorldMap::GetEnterTravelForState2(), WorldMap::GetEnterTravelForState3(),
+    WorldMap::GetEnterScriptedTravel(),  WorldMap::GetEnterBuildingEntry(),
+    WorldMap::GetEnterNodeOpen(),        WorldMap::GetEnterRoamingMove(),
+    WorldMap::GetEnterRemoveRoaming(),   WorldMap::GetEnterRevealPaths(),
+    WorldMap::GetEnterRemoveKinoko(),    WorldMap::GetEnterAppearKinoko(),
+    WorldMap::GetNopEnterForState12(),   WorldMap::GetNopEnterForState13(),
+    WorldMap::GetEnterScriptedCursor(),  WorldMap::GetEnterScriptedTravelTimer(),
+    WorldMap::GetEnterRemoveDragon(),    WorldMap::GetEnterRequirementMessage(),
+    WorldMap::GetEnterBridge(),          WorldMap::GetEnterBlinkFanfareAndPulseScale(),
 };
 
 WorldMapFn gWorldMapStateAdvanceFuncs[] = {
-    WorldMap::GetAdvanceInput(),          WorldMap::GetAdvanceLeaveTimer(),
-    WorldMap::GetAdvanceTravelFirst(),    WorldMap::GetAdvanceTravelSecond(),
-    WorldMap::GetAdvanceScriptedTravel(), WorldMap::GetAdvanceBuildingEntry(),
-    WorldMap::GetAdvanceNodeOpen(),       WorldMap::GetAdvanceRoamingMove(),
-    WorldMap::GetAdvanceRemoveRoaming(),  WorldMap::GetAdvanceRevealPaths(),
-    WorldMap::GetAdvanceRemoveKinoko(),   WorldMap::GetAdvanceAppearKinoko(),
-    WorldMap::GetAdvanceScrollView(),     WorldMap::GetAdvanceApproachCursor(),
-    WorldMap::GetAdvanceScriptedCursor(), WorldMap::GetAdvanceScriptedTravelTimer(),
-    WorldMap::GetAdvanceRemoveDragon(),   WorldMap::GetAdvanceRequirementMessage(),
-    WorldMap::GetAdvanceBridge(),         WorldMap::GetAdvanceBlinkFanfareAndPulseScale(),
+    WorldMap::GetAdvanceInput(),           WorldMap::GetAdvanceLeaveTimer(),
+    WorldMap::GetAdvanceTravelForState2(), WorldMap::GetAdvanceTravelForState3(),
+    WorldMap::GetAdvanceScriptedTravel(),  WorldMap::GetAdvanceBuildingEntry(),
+    WorldMap::GetAdvanceNodeOpen(),        WorldMap::GetAdvanceRoamingMove(),
+    WorldMap::GetAdvanceRemoveRoaming(),   WorldMap::GetAdvanceRevealPaths(),
+    WorldMap::GetAdvanceRemoveKinoko(),    WorldMap::GetAdvanceAppearKinoko(),
+    WorldMap::GetAdvanceScrollView(),      WorldMap::GetAdvanceApproachCursor(),
+    WorldMap::GetAdvanceScriptedCursor(),  WorldMap::GetAdvanceScriptedTravelTimer(),
+    WorldMap::GetAdvanceRemoveDragon(),    WorldMap::GetAdvanceRequirementMessage(),
+    WorldMap::GetAdvanceBridge(),          WorldMap::GetAdvanceBlinkFanfareAndPulseScale(),
 };
