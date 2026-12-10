@@ -83,15 +83,15 @@ BOOL Barrel::AdvanceFollowSurfaceState(s32 a) {
     return TRUE;
 }
 
-BOOL Barrel::func_ov096_02187b5c(s32 a) {
-    s32 v1 = mCurrentFuncStep;
-    if (v1 == 0) {
+BOOL Barrel::AdvanceTinyRiderAtSurfaceState(s32 a) {
+    s32 step = mCurrentFuncStep;
+    if (step == 0) {
         mVelocity.y = 0;
         mVelocityYPerCall = 0;
         mVelocityYDecreasePerCall = 0;
         mPos.y = mSurfaceY;
         mCurrentFuncStep = mCurrentFuncStep + 1;
-    } else if (v1 != -1) {
+    } else if (step != -1) {
         if (TryUpdateRiderPower() != 0) {
             if (mRiderPower == SLOT_PLAYER_STATE_POWER_TINY) {
                 if (TryUpdateRiderPower() == 0) {
@@ -122,19 +122,19 @@ BOOL Barrel::AdvanceLowerState(s32 a) {
         mVelocityYPerCall = 0;
     } else if (TryUpdateRiderPower() != 0) {
         mVelocity.y = mVelocity.y - mVelocityYPerCall;
-        s32 v2 = mSurfaceY - 0x4000;
-        if (mPos.y < v2) {
+        s32 lowerLimit = mSurfaceY - 0x4000;
+        if (mPos.y < lowerLimit) {
             if (mRiderPower == SLOT_PLAYER_STATE_POWER_TINY) {
                 SetCurrentFunc(&Barrel::AdvanceRiseState, 0);
             } else {
-                mPos.y = v2;
+                mPos.y = lowerLimit;
                 mVelocity.y = 0;
                 mVelocityYDecreasePerCall = 0x80;
-                Vector v3(mPos.x, data_ov000_020cae0c[gCurrentSlot], 0x80000);
-                v3.y = v3.y - 0x8000;
+                Vector surfacePos(mPos.x, data_ov000_020cae0c[gCurrentSlot], 0x80000);
+                surfacePos.y = surfacePos.y - 0x8000;
                 StartSoundId(SE_OBJ_SPRAY, &mPos);
                 AddSurfaceRipple(mPos.x, 2);
-                SetCurrentFunc(&Barrel::func_ov096_021876ec, 0);
+                SetCurrentFunc(&Barrel::AdvanceSinkWithRiderState, 0);
             }
         }
     } else {
@@ -151,10 +151,10 @@ BOOL Barrel::AdvanceLowerState(s32 a) {
 BOOL Barrel::AdvanceRiseState(s32 a) {
     s32 step = mCurrentFuncStep;
     if (step == 0) {
-        s32 v2 = mRiderPower;
-        if (v2 == SLOT_PLAYER_STATE_POWER_TINY) {
+        s32 riderPower = mRiderPower;
+        if (riderPower == SLOT_PLAYER_STATE_POWER_TINY) {
             mVelocityYPerCall = 0x80;
-        } else if (v2 == 0) {
+        } else if (riderPower == 0) {
             mVelocityYPerCall = 0x800;
         } else {
             mVelocityYPerCall = 0x1000;
@@ -165,12 +165,12 @@ BOOL Barrel::AdvanceRiseState(s32 a) {
         mVelocityYPerCall = 0;
     } else if (TryUpdateRiderPower() == 0) {
         mVelocity.y = mVelocity.y + mVelocityYPerCall;
-        s32 v3 = mSurfaceY;
-        if (mPos.y > v3) {
-            mPos.y = v3;
+        s32 surfaceNoRider = mSurfaceY;
+        if (mPos.y > surfaceNoRider) {
+            mPos.y = surfaceNoRider;
             if (mRiderPower == SLOT_PLAYER_STATE_POWER_TINY) {
                 mSecondSpinTimer = 0x14;
-                SetCurrentFunc(&Barrel::func_ov096_02187b5c, 0);
+                SetCurrentFunc(&Barrel::AdvanceTinyRiderAtSurfaceState, 0);
             } else {
                 mFirstSpinTimer = 0x14;
                 SetCurrentFunc(&Barrel::AdvanceFollowSurfaceState, 0);
@@ -178,10 +178,10 @@ BOOL Barrel::AdvanceRiseState(s32 a) {
         }
     } else if (mRiderPower == SLOT_PLAYER_STATE_POWER_TINY) {
         mVelocity.y = mVelocity.y + mVelocityYPerCall;
-        s32 v4 = mSurfaceY;
-        if (mPos.y > v4) {
-            mPos.y = v4;
-            SetCurrentFunc(&Barrel::func_ov096_02187b5c, 0);
+        s32 surfaceTinyRider = mSurfaceY;
+        if (mPos.y > surfaceTinyRider) {
+            mPos.y = surfaceTinyRider;
+            SetCurrentFunc(&Barrel::AdvanceTinyRiderAtSurfaceState, 0);
         }
     } else {
         SetCurrentFunc(&Barrel::AdvanceLowerState, 0);
@@ -189,34 +189,34 @@ BOOL Barrel::AdvanceRiseState(s32 a) {
     return TRUE;
 }
 
-BOOL Barrel::func_ov096_021876ec(s32 a) {
-    s32 v1 = mCurrentFuncStep;
-    if (v1 == 0) {
+BOOL Barrel::AdvanceSinkWithRiderState(s32 a) {
+    s32 step = mCurrentFuncStep;
+    if (step == 0) {
         mVelocityYDecreasePerCall = 0x100;
         mHasHalvedVelocity = 0;
         mCurrentFuncStep = mCurrentFuncStep + 1;
-    } else if (v1 != -1) {
+    } else if (step != -1) {
         if (TryUpdateRiderPower() == 0) {
             mFirstSpinTimer = 0x14;
             mVelocityYDecreasePerCall = -0x100;
-            SetCurrentFunc(&Barrel::func_ov096_0218751c, 0);
+            SetCurrentFunc(&Barrel::AdvanceRiseUntilSurfaceThenBob, 0);
         } else {
-            s32 v2 = mVelocity.y;
-            if (v2 >= -0x2000) {
-                mVelocity.y = v2 - mVelocityYDecreasePerCall;
+            s32 velocityY = mVelocity.y;
+            if (velocityY >= -0x2000) {
+                mVelocity.y = velocityY - mVelocityYDecreasePerCall;
             }
-            s32 v5;
-            s32 v3 = mSurfaceY;
-            s32 v4 = mPos.y;
-            if (v4 > v3 - 0x14000 && mHasHalvedVelocity == 0) {
+            s32 depthLimit;
+            s32 surface = mSurfaceY;
+            s32 currentY = mPos.y;
+            if (currentY > surface - 0x14000 && mHasHalvedVelocity == 0) {
                 mVelocity.y = mVelocity.y >> 1;
                 mHasHalvedVelocity = 1;
             } else if (mVelocity.y < 0) {
-                v5 = 0x40000;
+                depthLimit = 0x40000;
                 if (mRiderPower == SLOT_PLAYER_STATE_POWER_GIANT) {
-                    v5 = 0x80000;
+                    depthLimit = 0x80000;
                 }
-                if (v4 >= v3 - v5) {
+                if (currentY >= surface - depthLimit) {
                     mLine.mLineFlags = mLine.mLineFlags & ~POINT_LINE_FLAG_Y_NOT_CARRIED;
                 } else {
                     mLine.mLineFlags = mLine.mLineFlags | POINT_LINE_FLAG_Y_NOT_CARRIED;
@@ -230,42 +230,42 @@ BOOL Barrel::func_ov096_021876ec(s32 a) {
 }
 
 BOOL Barrel::AdvanceTwoFramesThenSecondSpin(s32 a) {
-    s32 v1 = mCurrentFuncStep;
-    if (v1 == 0) {
+    s32 step = mCurrentFuncStep;
+    if (step == 0) {
         mStateFrames = 0;
         mHasHalvedVelocity = 0;
         mCurrentFuncStep = mCurrentFuncStep + 1;
-    } else if (v1 != -1) {
+    } else if (step != -1) {
         mVelocity.y = mVelocity.y - mVelocityYDecreasePerCall;
         mStateFrames = mStateFrames + 1;
         if (mStateFrames >= 2) {
             mSecondSpinTimer = 0x14;
             mVelocityYDecreasePerCall = -0x100;
-            SetCurrentFunc(&Barrel::func_ov096_0218751c, 0);
+            SetCurrentFunc(&Barrel::AdvanceRiseUntilSurfaceThenBob, 0);
         }
     }
     return TRUE;
 }
 
-BOOL Barrel::func_ov096_0218751c(s32 a) {
-    s32 v1 = mCurrentFuncStep;
-    if (v1 == 0) {
+BOOL Barrel::AdvanceRiseUntilSurfaceThenBob(s32 a) {
+    s32 step = mCurrentFuncStep;
+    if (step == 0) {
         mVelocityYDecreasePerCall = -0x100;
         mHasHalvedVelocity = 0;
         mCurrentFuncStep = mCurrentFuncStep + 1;
-    } else if (v1 != -1) {
+    } else if (step != -1) {
         if (TryUpdateRiderPower() != 0 && mRiderPower != SLOT_PLAYER_STATE_POWER_TINY) {
             mLine.mLineFlags = mLine.mLineFlags & ~POINT_LINE_FLAG_Y_NOT_CARRIED;
-            SetCurrentFunc(&Barrel::func_ov096_021873f4, 0);
+            SetCurrentFunc(&Barrel::AdvanceRiseThenSinkNearSurface, 0);
         } else {
-            s32 v2 = mVelocity.y;
-            if (v2 < 0x2000) {
-                mVelocity.y = v2 - mVelocityYDecreasePerCall;
+            s32 velocityY = mVelocity.y;
+            if (velocityY < 0x2000) {
+                mVelocity.y = velocityY - mVelocityYDecreasePerCall;
             }
             if (mPos.y > mSurfaceY) {
                 SetCurrentFunc(&Barrel::AdvanceBobByImpactDepth, 0);
-                Vector v3(mPos.x, data_ov000_020cae0c[gCurrentSlot], 0x80000);
-                v3.y = v3.y - 0x8000;
+                Vector surfacePos(mPos.x, data_ov000_020cae0c[gCurrentSlot], 0x80000);
+                surfacePos.y = surfacePos.y - 0x8000;
                 StartSoundId(SE_OBJ_SPRAY, &mPos);
                 AddSurfaceRipple(mPos.x, 2);
             }
@@ -274,25 +274,25 @@ BOOL Barrel::func_ov096_0218751c(s32 a) {
     return TRUE;
 }
 
-BOOL Barrel::func_ov096_021873f4(s32 a) {
-    s32 v1 = mCurrentFuncStep;
-    if (v1 == 0) {
+BOOL Barrel::AdvanceRiseThenSinkNearSurface(s32 a) {
+    s32 step = mCurrentFuncStep;
+    if (step == 0) {
         mVelocityYDecreasePerCall = -0x100;
         mHasHalvedVelocity = 0;
         mCurrentFuncStep = mCurrentFuncStep + 1;
-    } else if (v1 != -1) {
-        s32 v2 = mVelocity.y;
-        if (v2 < 0x2000) {
-            mVelocity.y = v2 - mVelocityYDecreasePerCall;
+    } else if (step != -1) {
+        s32 velocityY = mVelocity.y;
+        if (velocityY < 0x2000) {
+            mVelocity.y = velocityY - mVelocityYDecreasePerCall;
         }
         if (mPos.y >= mSurfaceY - 0x10000) {
             mVelocityYDecreasePerCall = 0x80;
-            SetCurrentFunc(&Barrel::func_ov096_021876ec, 0);
+            SetCurrentFunc(&Barrel::AdvanceSinkWithRiderState, 0);
         }
         if (mPos.y > mSurfaceY) {
             SetCurrentFunc(&Barrel::AdvanceBobByImpactDepth, 0);
-            Vector v3(mPos.x, data_ov000_020cae0c[gCurrentSlot], 0x80000);
-            v3.y = v3.y - 0x8000;
+            Vector surfacePos(mPos.x, data_ov000_020cae0c[gCurrentSlot], 0x80000);
+            surfacePos.y = surfacePos.y - 0x8000;
             StartSoundId(SE_OBJ_SPRAY, &mPos);
             AddSurfaceRipple(mPos.x, 2);
         }
@@ -301,14 +301,14 @@ BOOL Barrel::func_ov096_021873f4(s32 a) {
 }
 
 BOOL Barrel::AdvanceBobByImpactDepth(s32 a) {
-    s32 v1 = mCurrentFuncStep;
-    if (v1 == 0) {
-        s32 v2 = mVelocity.y;
-        if (v2 >= 0x1800) {
+    s32 step = mCurrentFuncStep;
+    if (step == 0) {
+        s32 velocityY = mVelocity.y;
+        if (velocityY >= 0x1800) {
             mImpactDepth = 4;
-        } else if (v2 >= 0x1000) {
+        } else if (velocityY >= 0x1000) {
             mImpactDepth = 3;
-        } else if (v2 > 0xd00) {
+        } else if (velocityY > 0xd00) {
             mImpactDepth = 2;
         } else {
             mImpactDepth = 1;
@@ -317,21 +317,21 @@ BOOL Barrel::AdvanceBobByImpactDepth(s32 a) {
         mVelocityYDecreasePerCall = mVelocityYDecreasePerCall ^ -1;
         mVelocityYDecreasePerCall = mVelocityYDecreasePerCall + 1;
         mCurrentFuncStep = mCurrentFuncStep + 1;
-    } else if (v1 != -1) {
+    } else if (step != -1) {
         if (TryUpdateRiderPower() != 0 && mRiderPower != SLOT_PLAYER_STATE_POWER_TINY) {
-            SetCurrentFunc(&Barrel::func_ov096_021876ec, 0);
+            SetCurrentFunc(&Barrel::AdvanceSinkWithRiderState, 0);
         } else {
             mVelocity.y = mVelocity.y - mVelocityYDecreasePerCall;
-            s32 v3 = mVelocityYDecreasePerCall;
-            if (v3 > 0) {
+            s32 decreasePerCall = mVelocityYDecreasePerCall;
+            if (decreasePerCall > 0) {
                 if (mPos.y < mSurfaceY - (mImpactDepth << 12)) {
-                    mVelocityYDecreasePerCall = v3 ^ -1;
+                    mVelocityYDecreasePerCall = decreasePerCall ^ -1;
                     mVelocityYDecreasePerCall = mVelocityYDecreasePerCall + 1;
                     mVelocity.y = mVelocity.y >> 1;
                     mImpactDepth = mImpactDepth >> 2;
                 }
             } else if (mPos.y > mSurfaceY) {
-                mVelocityYDecreasePerCall = v3 ^ -1;
+                mVelocityYDecreasePerCall = decreasePerCall ^ -1;
                 mVelocityYDecreasePerCall = mVelocityYDecreasePerCall + 1;
                 mVelocity.y = mVelocity.y >> 2;
                 if (mImpactDepth == 0) {

@@ -101,13 +101,13 @@ public:
     virtual s32 TryCreateModelsOrLocateTexture();
     virtual BOOL AdvanceNormalState();
     BOOL AdvanceBobByImpactDepth(s32 a);
-    BOOL func_ov096_021873f4(s32 a);
-    BOOL func_ov096_0218751c(s32 a);
+    BOOL AdvanceRiseThenSinkNearSurface(s32 a);
+    BOOL AdvanceRiseUntilSurfaceThenBob(s32 a);
     BOOL AdvanceTwoFramesThenSecondSpin(s32 a);
-    BOOL func_ov096_021876ec(s32 a);
+    BOOL AdvanceSinkWithRiderState(s32 a);
     BOOL AdvanceRiseState(s32 a);
     BOOL AdvanceLowerState(s32 a);
-    BOOL func_ov096_02187b5c(s32 a);
+    BOOL AdvanceTinyRiderAtSurfaceState(s32 a);
     BOOL AdvanceFollowSurfaceState(s32 a);
     BOOL TryUpdateRiderPower();
     void SetCurrentFunc(Unk0218821cFn a, s32 b);
