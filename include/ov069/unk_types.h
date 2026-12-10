@@ -60,6 +60,17 @@ public:
     void RemoveAllHeads();
     void AdvanceCurrentFuncOrDefault();
     BOOL SetCurrentFunc(GoremFn *newFuncEntry);
+    static GoremFn AdvanceHoldThenMatchFacingFunc();
+    static GoremFn AdvanceStrideFunc();
+    static GoremFn AdvanceFlipFacingAndRotateFunc();
+    static GoremFn AdvanceRotateToZeroFunc();
+    static GoremFn AdvanceLandAnimationFunc();
+    static GoremFn AdvanceReverseAnimationFunc();
+    static GoremFn AdvanceHoldAfterHeadRemovedFunc();
+    static GoremFn AdvanceUntilPlayerNearFunc();
+    static GoremFn AdvanceWhilePlayerNearFunc();
+    static GoremFn AdvanceCrouchThenLeapFunc();
+    static GoremFn AdvanceLeapFunc();
 
     /* 4bc */ ModelRender mGoremHead1Nsbmd;
     /* 54c */ AnimationHolder mGoremNsbtp;

@@ -1119,6 +1119,18 @@ public:
     BOOL TryMarkFullIcons();
     void RefreshCellTiles();
     void ResetCellTiles();
+    static ValueGaugeVoidNoArgFn AdvanceLaunchIconsFunc();
+    static ValueGaugeVoidNoArgFn AdvanceSlideInFunc();
+    static ValueGaugeVoidNoArgFn AdvanceSlideOutFunc();
+    static ValueGaugeEnterFn EnterHiddenStateFunc();
+    static ValueGaugeCreateFn CreateContentAtIconFunc();
+    static ValueGaugeEnterFn EnterBlinkAnchorStateFunc();
+    static ValueGaugeVoidNoArgFn AdvanceRiseToSlotValueFunc();
+    static ValueGaugeVoidNoArgFn AdvanceSlideInOnColorTimerFunc();
+    static ValueGaugeVoidNoArgFn AdvanceBlinkAnchorFunc();
+    static ValueGaugeCreateFn CreateContentWithVelocityAtIconFunc();
+    static ValueGaugeEnterFn EnterSlideInStateFunc();
+    static ValueGaugeVoidNoArgFn AdvanceFollowFrameOffsetFunc();
 
     /* 5c */ s16 mAnchorPosX;
     /* 5e */ s16 mAnchorPosY;

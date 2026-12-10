@@ -15,14 +15,11 @@
 
 inline Vector::Vector() {}
 
-static inline ValueGaugeEnterFn func_ov054_0216e2c0_inline();
-static inline ValueGaugeVoidNoArgFn func_ov054_0216e2f0_inline();
-
 OamSourceEntry *gGaugeIconEntriesPtr = &data_ov011_0212ec00;
 OamSourceEntry *gGaugeCellEntriesPtr = gGaugeCellEntries;
 OamSourceEntry *gGaugeAnchorEntriesPtr = gGaugeAnchorEntries;
 
-static inline ValueGaugeVoidNoArgFn func_ov054_0216e300_inline() {
+inline ValueGaugeVoidNoArgFn ValueGauge::AdvanceLaunchIconsFunc() {
     return &ValueGauge::AdvanceLaunchIcons;
 }
 
@@ -34,58 +31,60 @@ OamSourceEntry *gCellTileEntries[21] = {&gCellTileEmptyEntry,     &gCellTilePart
                                         &gCellTilePartial15Entry, &gCellTilePartial16Entry, &gCellTilePartial17Entry,
                                         &gCellTilePartial18Entry, &gCellTilePartial19Entry, &gCellTileFullEntry};
 
-static inline ValueGaugeVoidNoArgFn func_ov054_0216e2f8_inline() {
+inline ValueGaugeVoidNoArgFn ValueGauge::AdvanceSlideInFunc() {
     return &ValueGauge::AdvanceSlideIn;
 }
 
-static inline ValueGaugeVoidNoArgFn func_ov054_0216e2e8_inline() {
+inline ValueGaugeVoidNoArgFn ValueGauge::AdvanceSlideOutFunc() {
     return &ValueGauge::AdvanceSlideOut;
 }
 
-static inline ValueGaugeEnterFn func_ov054_0216e2a8_inline() {
+inline ValueGaugeEnterFn ValueGauge::EnterHiddenStateFunc() {
     return &ValueGauge::EnterHiddenState;
 }
 
-static inline ValueGaugeCreateFn func_ov054_0216e2d8_inline() {
+inline ValueGaugeCreateFn ValueGauge::CreateContentAtIconFunc() {
     return &ValueGauge::CreateContentAtIcon;
 }
 
-static inline ValueGaugeEnterFn func_ov054_0216e2d0_inline() {
+inline ValueGaugeEnterFn ValueGauge::EnterBlinkAnchorStateFunc() {
     return &ValueGauge::EnterBlinkAnchorState;
 }
 
-static inline ValueGaugeVoidNoArgFn func_ov054_0216e2c8_inline() {
+inline ValueGaugeVoidNoArgFn ValueGauge::AdvanceRiseToSlotValueFunc() {
     return &ValueGauge::AdvanceRiseToSlotValue;
 }
 
-static inline ValueGaugeVoidNoArgFn func_ov054_0216e2b8_inline() {
+inline ValueGaugeVoidNoArgFn ValueGauge::AdvanceSlideInOnColorTimerFunc() {
     return &ValueGauge::AdvanceSlideInOnColorTimer;
 }
 
-static inline ValueGaugeVoidNoArgFn func_ov054_0216e2e0_inline() {
+inline ValueGaugeVoidNoArgFn ValueGauge::AdvanceBlinkAnchorFunc() {
     return &ValueGauge::AdvanceBlinkAnchor;
 }
 
-GaugeStateEntry gGaugeStateFuncs[5] = {{func_ov054_0216e2a8_inline(), func_ov054_0216e2b8_inline()},
-                                       {func_ov054_0216e2c0_inline(), func_ov054_0216e2f8_inline()},
-                                       {0, func_ov054_0216e2c8_inline()},
-                                       {0, func_ov054_0216e2e8_inline()},
-                                       {func_ov054_0216e2d0_inline(), func_ov054_0216e2e0_inline()}};
+GaugeStateEntry gGaugeStateFuncs[5] = {
+    {ValueGauge::EnterHiddenStateFunc(), ValueGauge::AdvanceSlideInOnColorTimerFunc()},
+    {ValueGauge::EnterSlideInStateFunc(), ValueGauge::AdvanceSlideInFunc()},
+    {0, ValueGauge::AdvanceRiseToSlotValueFunc()},
+    {0, ValueGauge::AdvanceSlideOutFunc()},
+    {ValueGauge::EnterBlinkAnchorStateFunc(), ValueGauge::AdvanceBlinkAnchorFunc()}};
 ValueGauge *gValueGauge;
 
-static inline ValueGaugeCreateFn func_ov054_0216e2a0_inline() {
+inline ValueGaugeCreateFn ValueGauge::CreateContentWithVelocityAtIconFunc() {
     return &ValueGauge::CreateContentWithVelocityAtIcon;
 }
 
-static inline ValueGaugeEnterFn func_ov054_0216e2c0_inline() {
+inline ValueGaugeEnterFn ValueGauge::EnterSlideInStateFunc() {
     return &ValueGauge::EnterSlideInState;
 }
 
-ValueGaugeVoidNoArgFn gGaugeLaunchStateFuncs[2] = {func_ov054_0216e2f0_inline(), func_ov054_0216e300_inline()};
+ValueGaugeVoidNoArgFn gGaugeLaunchStateFuncs[2] = {ValueGauge::AdvanceFollowFrameOffsetFunc(),
+                                                   ValueGauge::AdvanceLaunchIconsFunc()};
 
 ProcessKind gValueGaugeRecord = {CreateValueGauge, 0xa0, 0x6};
 
-static inline ValueGaugeVoidNoArgFn func_ov054_0216e2f0_inline() {
+inline ValueGaugeVoidNoArgFn ValueGauge::AdvanceFollowFrameOffsetFunc() {
     return &ValueGauge::AdvanceFollowFrameOffset;
 }
 
@@ -303,9 +302,9 @@ void ValueGauge::AdvanceSlideOut() {
 
 BOOL ValueGauge::EnterBlinkAnchorState() {
     if ((gCourseEndFlags & COURSE_END_SLOT_BITS) != 0) {
-        mCreateFunc = func_ov054_0216e2a0_inline();
+        mCreateFunc = ValueGauge::CreateContentWithVelocityAtIconFunc();
     } else {
-        mCreateFunc = func_ov054_0216e2d8_inline();
+        mCreateFunc = ValueGauge::CreateContentAtIconFunc();
     }
     return TRUE;
 }

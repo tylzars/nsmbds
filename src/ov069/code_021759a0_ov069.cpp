@@ -1073,48 +1073,36 @@ void Gorem::RefreshNodePositionsAfterDraw() {
     }
 }
 
-static inline GoremFn func_ov069_02177110_inline();
-static inline GoremFn func_ov069_02176f84_inline();
-static inline GoremFn func_ov069_02176d0c_inline();
-static inline GoremFn func_ov069_02176bd0_inline();
-static inline GoremFn func_ov069_02176ad4_inline();
-static inline GoremFn func_ov069_021769ac_inline();
-static inline GoremFn func_ov069_021767b0_inline();
-static inline GoremFn func_ov069_021766cc_inline();
-static inline GoremFn func_ov069_02176618_inline();
-static inline GoremFn func_ov069_02176424_inline();
-static inline GoremFn func_ov069_021762c8_inline();
-
-GoremFn gUntilPlayerNearFuncEntry = func_ov069_02177110_inline();
+GoremFn gUntilPlayerNearFuncEntry = Gorem::AdvanceUntilPlayerNearFunc();
 const s32 data_ov069_0217821c[5] = {0x3000, 0x14000, 0x24000, 0x34000, 0x44000};
 const s32 gStrideSpeedX[2] = {0x1000, -0x1000};
-GoremFn gWhilePlayerNearFuncEntry = func_ov069_02176f84_inline();
-GoremFn gCrouchThenLeapFuncEntry = func_ov069_02176d0c_inline();
-GoremFn gLeapFuncEntry = func_ov069_02176bd0_inline();
-GoremFn gLandAnimationFuncEntry = func_ov069_02176ad4_inline();
-GoremFn gHoldThenMatchFacingFuncEntry = func_ov069_021769ac_inline();
-GoremFn gStrideFuncEntry = func_ov069_021767b0_inline();
-GoremFn gFlipFacingAndRotateFuncEntry = func_ov069_021766cc_inline();
-GoremFn gRotateToZeroFuncEntry = func_ov069_02176618_inline();
-GoremFn gReverseAnimationFuncEntry = func_ov069_02176424_inline();
-GoremFn gHoldAfterHeadRemovedFuncEntry = func_ov069_021762c8_inline();
-static inline GoremFn func_ov069_021769ac_inline() {
+GoremFn gWhilePlayerNearFuncEntry = Gorem::AdvanceWhilePlayerNearFunc();
+GoremFn gCrouchThenLeapFuncEntry = Gorem::AdvanceCrouchThenLeapFunc();
+GoremFn gLeapFuncEntry = Gorem::AdvanceLeapFunc();
+GoremFn gLandAnimationFuncEntry = Gorem::AdvanceLandAnimationFunc();
+GoremFn gHoldThenMatchFacingFuncEntry = Gorem::AdvanceHoldThenMatchFacingFunc();
+GoremFn gStrideFuncEntry = Gorem::AdvanceStrideFunc();
+GoremFn gFlipFacingAndRotateFuncEntry = Gorem::AdvanceFlipFacingAndRotateFunc();
+GoremFn gRotateToZeroFuncEntry = Gorem::AdvanceRotateToZeroFunc();
+GoremFn gReverseAnimationFuncEntry = Gorem::AdvanceReverseAnimationFunc();
+GoremFn gHoldAfterHeadRemovedFuncEntry = Gorem::AdvanceHoldAfterHeadRemovedFunc();
+inline GoremFn Gorem::AdvanceHoldThenMatchFacingFunc() {
     return &Gorem::AdvanceHoldThenMatchFacing;
 }
 
-static inline GoremFn func_ov069_021767b0_inline() {
+inline GoremFn Gorem::AdvanceStrideFunc() {
     return &Gorem::AdvanceStride;
 }
 
-static inline GoremFn func_ov069_021766cc_inline() {
+inline GoremFn Gorem::AdvanceFlipFacingAndRotateFunc() {
     return &Gorem::AdvanceFlipFacingAndRotate;
 }
 
-static inline GoremFn func_ov069_02176618_inline() {
+inline GoremFn Gorem::AdvanceRotateToZeroFunc() {
     return &Gorem::AdvanceRotateToZero;
 }
 
-static inline GoremFn func_ov069_02176ad4_inline() {
+inline GoremFn Gorem::AdvanceLandAnimationFunc() {
     return &Gorem::AdvanceLandAnimation;
 }
 
@@ -1125,27 +1113,27 @@ const ColliderParams gGoremColliderParams = {0, 0, 0, 0, 4, 0, 0x93, 0xfffe, 0, 
 const s32 gDropKindByIndex[5] = {0, 0, 1, 3, 0};
 const s32 data_ov069_02178208[5] = {0x6000, 0x14000, 0x24000, 0x34000, 0x44000};
 const s32 gLeapSpeedX[2] = {0x1200, -0x1200};
-static inline GoremFn func_ov069_02176424_inline() {
+inline GoremFn Gorem::AdvanceReverseAnimationFunc() {
     return &Gorem::AdvanceReverseAnimation;
 }
 
-static inline GoremFn func_ov069_021762c8_inline() {
+inline GoremFn Gorem::AdvanceHoldAfterHeadRemovedFunc() {
     return &Gorem::AdvanceHoldAfterHeadRemoved;
 }
 
-static inline GoremFn func_ov069_02177110_inline() {
+inline GoremFn Gorem::AdvanceUntilPlayerNearFunc() {
     return &Gorem::AdvanceUntilPlayerNear;
 }
 
-static inline GoremFn func_ov069_02176f84_inline() {
+inline GoremFn Gorem::AdvanceWhilePlayerNearFunc() {
     return &Gorem::AdvanceWhilePlayerNear;
 }
 
-static inline GoremFn func_ov069_02176d0c_inline() {
+inline GoremFn Gorem::AdvanceCrouchThenLeapFunc() {
     return &Gorem::AdvanceCrouchThenLeap;
 }
 
-static inline GoremFn func_ov069_02176bd0_inline() {
+inline GoremFn Gorem::AdvanceLeapFunc() {
     return &Gorem::AdvanceLeap;
 }
 
