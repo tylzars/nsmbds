@@ -47,9 +47,9 @@ extern "C" const s32 gSlotKindVelocityXs[2] = {0x3a00, -14848};
 extern "C" const s32 gKindThreeVelocityXs[2] = {0x1d00, -7424};
 extern "C" const s32 gDiagonalVelocityYs[2] = {0xb00, 0x500};
 extern "C" const s32 gDiagonalVelocityXs[2] = {0xb00, 0xe00};
-extern "C" const TileBoundsRecord data_ov010_021218b4 = {0, 0x4000, 0x4000};
-extern "C" const TileBoundsRecord data_ov010_0212189c = {0, 0, 0};
-extern "C" const TileBoundsRecord data_ov010_021218a8 = {0, 0, 0x8000};
+extern "C" const TileBoundsRecord gProjectileSideBounds = {0, 0x4000, 0x4000};
+extern "C" const TileBoundsRecord gProjectileTopBounds = {0, 0, 0};
+extern "C" const TileBoundsRecord gProjectileUndersideBounds = {0, 0, 0x8000};
 extern "C" const BoundsRect gProjectileBoundsRect = {0, 0, 0x8000, 0x8000};
 extern "C" const ColliderParams gSlotColliderParams = {0, 0, 0x3000, 0x3000, 7, 1, 0x373, 0, 0, SlotColliderCallback};
 
@@ -279,8 +279,8 @@ BOOL Projectile::AdvanceSlotKind(s32 a) {
         UpdateVelocityY();
         contact->ResetResult();
         gProjectilePlacements[mPoolIndex].SetLine(0);
-        contact->SetupFromPointers(&mPos, &mVelocity, &mKind, &data_ov010_0212189c, &data_ov010_021218a8,
-                                   &data_ov010_021218b4, placement, 0);
+        contact->SetupFromPointers(&mPos, &mVelocity, &mKind, &gProjectileTopBounds, &gProjectileUndersideBounds,
+                                   &gProjectileSideBounds, placement, 0);
         UpdateTileDrawBits(&mPos);
         if (AddCrossingRippleAndEmitters(mPos, &mPrevPos, 1, 1) == 2) {
             StartSoundId(SE_OBJ_FIREBALL_DISAPP, &mPos);
@@ -556,8 +556,8 @@ BOOL Projectile::AdvanceKindThree(s32 a) {
         UpdateVelocityY();
         contact->ResetResult();
         gProjectilePlacements[mPoolIndex].SetLine(0);
-        contact->SetupFromPointers(&mPos, &mVelocity, &mKind, &data_ov010_0212189c, &data_ov010_021218a8,
-                                   &data_ov010_021218b4, &gProjectilePlacements[mPoolIndex], 0);
+        contact->SetupFromPointers(&mPos, &mVelocity, &mKind, &gProjectileTopBounds, &gProjectileUndersideBounds,
+                                   &gProjectileSideBounds, &gProjectilePlacements[mPoolIndex], 0);
         if (AddCrossingRippleAndEmitters(mPos, &mPrevPos, 1, 1) == 2) {
             StartSoundId(SE_OBJ_FIREBALL_DISAPP, &mPos);
             CreateEmittersAndRemove();

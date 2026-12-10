@@ -21,7 +21,7 @@ inline void *ModelRender::operator new(unsigned long a) {
 }
 
 const u32 gBodyModelFileIdByCharacter[2] = {0xc52c06dc, 0xc52606d6};
-const u16 data_ov011_0212e534[4] = {0x0, 0x20, 0x0, 0x20};
+const u16 gPartTexPlttBaseOffsets[4] = {0x0, 0x20, 0x0, 0x20};
 const u32 data_ov011_0212e524[2] = {0x0, 0x1};
 const u16 data_ov011_0212e52c[4] = {0x0, 0x20, 0x40, 0x60};
 u32 data_ov011_0212f850[2][2] = {{0x0, 0x1}, {0x10, 0x11}};
@@ -250,13 +250,13 @@ void CharacterModel::Draw(MtxFx43 *matrix, Vector *scale, u32 paletteRow, BOOL d
     switch (mPartIndex) {
         case 0:
             partMatData0 = mModelSets[mBodyIndex].mUnk_04[mPartIndex]->GetMatData(1);
-            partMatData0->mTexPlttBase =
-                data_ov011_0212e534[paletteRow] + GetMatTexPlttBase(data_ov011_0212e544[mCharacterIndex][mBodyIndex]);
+            partMatData0->mTexPlttBase = gPartTexPlttBaseOffsets[paletteRow] +
+                                         GetMatTexPlttBase(data_ov011_0212e544[mCharacterIndex][mBodyIndex]);
             break;
         case 2:
             partMatData2 = mModelSets[mBodyIndex].mUnk_04[mPartIndex]->GetMatData(1);
-            partMatData2->mTexPlttBase =
-                data_ov011_0212e534[paletteRow] + GetMatTexPlttBase(data_ov011_0212e564[mCharacterIndex][mBodyIndex]);
+            partMatData2->mTexPlttBase = gPartTexPlttBaseOffsets[paletteRow] +
+                                         GetMatTexPlttBase(data_ov011_0212e564[mCharacterIndex][mBodyIndex]);
             break;
     }
     bodyModel->mDrawMatrix = *matrix;

@@ -2380,11 +2380,11 @@ void TitleMenu::DrawSlotPair() {
     }
     if (mChoiceVisible != 0) {
         u8 choiceButtonImage = ComputeChoiceButtonImage(0);
-        AddSubOamEntriesAtEntryPos(23, data_ov009_020db7f4, 0, choiceButtonImage, 0, 0, 0, NULL, 0, mFirstButtonOffset,
-                                   mMenuEntryOffset + mFirstButtonOffset);
+        AddSubOamEntriesAtEntryPos(23, gFirstChoiceButtonEntries, 0, choiceButtonImage, 0, 0, 0, NULL, 0,
+                                   mFirstButtonOffset, mMenuEntryOffset + mFirstButtonOffset);
         choiceButtonImage = ComputeChoiceButtonImage(1);
-        AddSubOamEntriesAtEntryPos(24, data_ov009_020db8b4, 0, choiceButtonImage, 0, 0, 0, NULL, 0, mSecondButtonOffset,
-                                   mMenuEntryOffset + mSecondButtonOffset);
+        AddSubOamEntriesAtEntryPos(24, gSecondChoiceButtonEntries, 0, choiceButtonImage, 0, 0, 0, NULL, 0,
+                                   mSecondButtonOffset, mMenuEntryOffset + mSecondButtonOffset);
     }
     if (mIndicatorVisible != 0) {
         if (mIndicatorStopPending != 0 && mIndicatorImageIndex == 0) {
@@ -2416,11 +2416,11 @@ void TitleMenu::DrawSingleSlot() {
     }
     if (mChoiceVisible != 0) {
         u8 choiceButtonImage = ComputeChoiceButtonImage(0);
-        AddSubOamEntriesAtEntryPos(23, data_ov009_020db7f4, 0, choiceButtonImage, 0, 0, 0, NULL, 0, mFirstButtonOffset,
-                                   mMenuEntryOffset + mFirstButtonOffset);
+        AddSubOamEntriesAtEntryPos(23, gFirstChoiceButtonEntries, 0, choiceButtonImage, 0, 0, 0, NULL, 0,
+                                   mFirstButtonOffset, mMenuEntryOffset + mFirstButtonOffset);
         choiceButtonImage = ComputeChoiceButtonImage(1);
-        AddSubOamEntriesAtEntryPos(24, data_ov009_020db8b4, 0, choiceButtonImage, 0, 0, 0, NULL, 0, mSecondButtonOffset,
-                                   mMenuEntryOffset + mSecondButtonOffset);
+        AddSubOamEntriesAtEntryPos(24, gSecondChoiceButtonEntries, 0, choiceButtonImage, 0, 0, 0, NULL, 0,
+                                   mSecondButtonOffset, mMenuEntryOffset + mSecondButtonOffset);
     }
     if (mStep == 13 && mSubCanvasSlideTimer == 0) {
         AddSubOamEntriesAtEntryPos(1, data_ov009_020db644, 0, 0, 0, 0, 0, NULL, 0, 0, 0);

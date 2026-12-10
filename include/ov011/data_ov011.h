@@ -31,7 +31,7 @@ extern const TexturePatternRow data_ov011_0212e404[];
 extern const TexturePatternRow data_ov011_0212e494[];
 extern EntryTable data_ov011_0212ed10[];
 extern EntryTable data_ov011_0212f018[];
-extern OamSourceEntry *data_ov011_0212ea58[];
+extern OamSourceEntry *gFirstPartsFrameEntries[];
 extern OamSourceEntry *data_ov011_0212ed70[];
 extern OamSourceEntry *data_ov011_0212ee5c[];
 extern OamSourceEntry *data_ov011_0212ee74[];

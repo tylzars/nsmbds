@@ -205,7 +205,7 @@ data_ov011_0212e404 kind:data(any) addr:0x0212e404
 data_ov011_0212e494 kind:data(word[36]) addr:0x0212e494
 data_ov011_0212e524 kind:data(any) addr:0x0212e524
 data_ov011_0212e52c kind:data(any) addr:0x0212e52c
-data_ov011_0212e534 kind:data(any) addr:0x0212e534
+gPartTexPlttBaseOffsets kind:data(any) addr:0x0212e534
 gBodyModelFileIdByCharacter kind:data(any) addr:0x0212e53c
 data_ov011_0212e544 kind:data(any) addr:0x0212e544
 data_ov011_0212e554 kind:data(any) addr:0x0212e554
@@ -330,7 +330,7 @@ data_ov011_0212ea38 kind:data(any) addr:0x0212ea38
 data_ov011_0212ea40 kind:data(any) addr:0x0212ea40
 data_ov011_0212ea48 kind:data(any) addr:0x0212ea48
 data_ov011_0212ea50 kind:data(any) addr:0x0212ea50
-data_ov011_0212ea58 kind:data(any) addr:0x0212ea58
+gFirstPartsFrameEntries kind:data(any) addr:0x0212ea58
 data_ov011_0212ea60 kind:data(any) addr:0x0212ea60
 data_ov011_0212ea68 kind:data(any) addr:0x0212ea68
 data_ov011_0212ea70 kind:data(any) addr:0x0212ea70

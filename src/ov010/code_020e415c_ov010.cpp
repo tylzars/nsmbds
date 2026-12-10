@@ -970,7 +970,7 @@ void Transient::DrawFirstParts() {
     }
     s32 i = 0;
     for (; i < 4; i++) {
-        AddMainOamEntriesScrolled(data_ov011_0212ea58[mFirstParts[i].mDrawFrameIndex], mFirstParts[i].mPos.x,
+        AddMainOamEntriesScrolled(gFirstPartsFrameEntries[mFirstParts[i].mDrawFrameIndex], mFirstParts[i].mPos.x,
                                   mFirstParts[i].mPos.y, 0, drawParam, 1, &scale, 0, 0, 0);
     }
 }

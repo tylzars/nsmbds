@@ -117,7 +117,7 @@ OamSourceEntry data_ov011_0212ea78 = {0x41f820f8, 0xffff0008};
 OamSourceEntry data_ov011_0212ea70 = {0x41f820f8, 0xffff0004};
 OamSourceEntry data_ov011_0212ea68 = {0x41f820f8, 0xffff3000};
 OamSourceEntry data_ov011_0212ea60 = {0x41f820f8, 0xffff3002};
-OamSourceEntry *data_ov011_0212ea58[2] = {&data_ov011_0212ea68, &data_ov011_0212ea60};
+OamSourceEntry *gFirstPartsFrameEntries[2] = {&data_ov011_0212ea68, &data_ov011_0212ea60};
 OamSourceEntry data_ov011_0212ea50 = {0x61f820f8, 0xffff000e};
 OamSourceEntry data_ov011_0212ea48 = {0x41f800f8, 0xffff1000};
 OamSourceEntry data_ov011_0212ea40 = {0x41f800f8, 0xffff1001};
@@ -291,11 +291,11 @@ OamSourceEntry *gGoombaDrawEntries[34] = {
     &data_ov011_0212ead8, data_ov011_0212ed30,  data_ov011_0212ed40,  data_ov011_0212ed50,  data_ov011_0212ed60,
     data_ov011_0212ec50,  data_ov011_0212ec60,  data_ov011_0212ec70,  data_ov011_0212ec80};
 FileTableEntry data_ov011_0212f344[10] = {
-    {0xc50d06a8, data_ov011_0212f08c, 0x13, 0x0}, {0xc50a06a2, data_ov011_0212eef4, 0x8, 0x0},
-    {0xc51106b2, data_ov011_0212ee5c, 0x6, 0x0},  {0xc51006b1, data_ov011_0212ed70, 0x5, 0x0},
-    {0xc509069b, data_ov011_0212ea58, 0x2, 0x0},  {0xc502068b, data_ov011_0212f180, 0x17, 0x0},
-    {0xc501068a, data_ov011_0212f23c, 0x20, 0x0}, {0xc50c06a3, data_ov011_0212f0d8, 0x15, 0x0},
-    {0xc51306bc, data_ov011_0212ee74, 0x8, 0x0},  {FILE_TABLE_ENTRY_END_FILE_ID, 0x0, 0x1, 0x0}};
+    {0xc50d06a8, data_ov011_0212f08c, 0x13, 0x0},    {0xc50a06a2, data_ov011_0212eef4, 0x8, 0x0},
+    {0xc51106b2, data_ov011_0212ee5c, 0x6, 0x0},     {0xc51006b1, data_ov011_0212ed70, 0x5, 0x0},
+    {0xc509069b, gFirstPartsFrameEntries, 0x2, 0x0}, {0xc502068b, data_ov011_0212f180, 0x17, 0x0},
+    {0xc501068a, data_ov011_0212f23c, 0x20, 0x0},    {0xc50c06a3, data_ov011_0212f0d8, 0x15, 0x0},
+    {0xc51306bc, data_ov011_0212ee74, 0x8, 0x0},     {FILE_TABLE_ENTRY_END_FILE_ID, 0x0, 0x1, 0x0}};
 OamSourceEntry *data_ov011_0212f3e4[42] = {
     &data_ov011_0212e9d8, &data_ov011_0212e9d0, &data_ov011_0212e9c8, &data_ov011_0212e9c0, &data_ov011_0212e9b8,
     &data_ov011_0212e9b0, &data_ov011_0212e9a8, &data_ov011_0212e9a0, &data_ov011_0212e998, &data_ov011_0212e990,

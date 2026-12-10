@@ -716,9 +716,9 @@ data_ov009_020db744 kind:data(any) addr:0x020db744
 data_ov009_020db764 kind:data(any) addr:0x020db764
 data_ov009_020db794 kind:data(any) addr:0x020db794
 data_ov009_020db7c4 kind:data(any) addr:0x020db7c4
-data_ov009_020db7f4 kind:data(any) addr:0x020db7f4
+gFirstChoiceButtonEntries kind:data(any) addr:0x020db7f4
 data_ov009_020db854 kind:data(any) addr:0x020db854
-data_ov009_020db8b4 kind:data(any) addr:0x020db8b4
+gSecondChoiceButtonEntries kind:data(any) addr:0x020db8b4
 data_ov009_020db914 kind:data(any) addr:0x020db914
 data_ov009_020db974 kind:data(word[28]) addr:0x020db974
 data_ov009_020db9e4 kind:data(any) addr:0x020db9e4

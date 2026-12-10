@@ -41,9 +41,9 @@ extern OamSourceEntry data_ov009_020db744[];
 extern OamSourceEntry data_ov009_020db764[];
 extern OamSourceEntry data_ov009_020db794[];
 extern OamSourceEntry data_ov009_020db7c4[];
-extern OamSourceEntry data_ov009_020db7f4[];
+extern OamSourceEntry gFirstChoiceButtonEntries[];
 extern OamSourceEntry data_ov009_020db854[];
-extern OamSourceEntry data_ov009_020db8b4[];
+extern OamSourceEntry gSecondChoiceButtonEntries[];
 extern OamSourceEntry data_ov009_020db914[];
 extern OamSourceEntry data_ov009_020db974[];
 

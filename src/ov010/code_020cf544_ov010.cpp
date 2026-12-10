@@ -26,14 +26,14 @@ extern "C" const TileBoundsRecord data_ov010_0212144c = {0x90080000, 0, 0x10000}
 extern "C" const s32 data_ov010_02121438[2] = {0x20000, -0x20000};
 extern "C" const s32 data_ov010_02121430[2] = {0x1a000, -0xa000};
 extern "C" const u16 data_ov010_02121458[10] = {1, 2, 0, 0, 1, 1, 3, 5, 0x11, 0};
-u8 data_ov010_02124020[32] = {1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 1,
-                              0, 0, 0, 0, 0, 1, 0, 0, 1, 1, 0, 1, 1, 0, 1, 0};
+u8 gContentKindFlags[32] = {1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 1,
+                            0, 0, 0, 0, 0, 1, 0, 0, 1, 1, 0, 1, 1, 0, 1, 0};
 extern "C" const ColliderParams data_ov010_0212146c = {0, 0x8000, 0x9000, 0x9000, 4,
                                                        0, 0x2d0,  0,      0,      StrikeObjectTouchingBlock};
-ContentBlockFn data_ov010_02129350 = &ContentBlock::AdvanceBumpUp;
-ContentBlockFn data_ov010_02129348 = &ContentBlock::AdvanceBumpDown;
+ContentBlockFn gBumpUpFuncEntry = &ContentBlock::AdvanceBumpUp;
+ContentBlockFn gBumpDownFuncEntry = &ContentBlock::AdvanceBumpDown;
 ContentBlockFn data_ov010_02129358 = &ContentBlock::func_ov010_020cfdf0;
-ContentBlockFn data_ov010_02129360 = &ContentBlock::AdvanceOrbit;
+ContentBlockFn gOrbitFuncEntry = &ContentBlock::AdvanceOrbit;
 extern "C" const s32 data_ov010_02121488[9] = {0, 5, 0, 0, 0, 0, 0, 0, 4};
 
 Process *CreateContentBlock(void) {
@@ -104,7 +104,7 @@ BOOL ContentBlock::SetCurrentFunc(ContentBlockFn *newFunc) {
 
 void ContentBlock::AdvanceCurrentFuncOrDefault() {
     if (mCurrentFuncEntry == 0) {
-        SetCurrentFunc(&data_ov010_02129350);
+        SetCurrentFunc(&gBumpUpFuncEntry);
     }
     (this->**mCurrentFuncEntry)();
 }
@@ -515,18 +515,18 @@ s32 ContentBlock::TryInitOnCreate() {
         mContentKind = 15;
     }
     u8 startsBumpDown = 0;
-    if (data_ov010_02124020[mContentKind] != 0) {
+    if (gContentKindFlags[mContentKind] != 0) {
         if (mStrikeKind == 3) {
             startsBumpDown++;
         }
     }
     if (startsBumpDown != 0) {
         mMainTileContact.SetBoundsFromObject(this, &data_ov010_02121440, 0, 0, 0);
-        SetCurrentFunc(&data_ov010_02129348);
+        SetCurrentFunc(&gBumpDownFuncEntry);
     } else if (mMovementKind == 1) {
-        SetCurrentFunc(&data_ov010_02129360);
+        SetCurrentFunc(&gOrbitFuncEntry);
     } else {
-        SetCurrentFunc(&data_ov010_02129350);
+        SetCurrentFunc(&gBumpUpFuncEntry);
     }
     mScale.x = 0x1000;
     mScale.y = 0x1000;

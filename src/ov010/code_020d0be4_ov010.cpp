@@ -1936,7 +1936,7 @@ BOOL ContentObject::TryInitOnCreate() {
         mVelocity.x = gRunSpeedByFacing[mFacing];
         return 1;
     }
-    if (data_ov010_02124020[mMode] != 0) {
+    if (gContentKindFlags[mMode] != 0) {
         if (mDirection == 3) {
             landingBits = 3;
         }

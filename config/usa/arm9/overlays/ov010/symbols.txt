@@ -1699,9 +1699,9 @@ gDiagonalVelocityYs kind:data(any) addr:0x0212187c
 gKindThreeVelocityXs kind:data(any) addr:0x02121884
 gDiagonalVelocityXs kind:data(any) addr:0x0212188c
 gSlotKindVelocityXs kind:data(any) addr:0x02121894
-data_ov010_0212189c kind:data(any) addr:0x0212189c
-data_ov010_021218a8 kind:data(any) addr:0x021218a8
-data_ov010_021218b4 kind:data(any) addr:0x021218b4
+gProjectileTopBounds kind:data(any) addr:0x0212189c
+gProjectileUndersideBounds kind:data(any) addr:0x021218a8
+gProjectileSideBounds kind:data(any) addr:0x021218b4
 gProjectileBoundsRect kind:data(any) addr:0x021218c0
 gOverlapColliderParams kind:data(any) addr:0x021218d0
 gSlotColliderParams kind:data(any) addr:0x021218ec
@@ -1900,7 +1900,7 @@ _ZTV19AnimatedModelObject kind:data(word[71]) addr:0x02123ed8
 @3538 kind:data(any) addr:0x02124004 local
 @3536 kind:data(any) addr:0x0212400c local
 gContentBlockRecord kind:data(any) addr:0x02124014
-data_ov010_02124020 kind:data(any) addr:0x02124020
+gContentKindFlags kind:data(any) addr:0x02124020
 _ZTV12ContentBlock kind:data(any) addr:0x02124040
 _ZTV12BumpingBlock kind:data(word[69]) addr:0x02124154 weak
 @4082 kind:data(any) addr:0x02124268 local
@@ -2739,10 +2739,10 @@ data_ov010_02129320 kind:bss addr:0x02129320
 data_ov010_02129324 kind:bss addr:0x02129324
 gCamStateEnterFuncs kind:bss addr:0x02129328
 gCamStateUpdateFuncs kind:bss(size=0x10) addr:0x02129338
-data_ov010_02129348 kind:bss addr:0x02129348
-data_ov010_02129350 kind:bss addr:0x02129350
+gBumpDownFuncEntry kind:bss addr:0x02129348
+gBumpUpFuncEntry kind:bss addr:0x02129350
 data_ov010_02129358 kind:bss addr:0x02129358
-data_ov010_02129360 kind:bss(size=0x8) addr:0x02129360
+gOrbitFuncEntry kind:bss(size=0x8) addr:0x02129360
 gMatTexPlttBaseAddend kind:bss(size=0x2) addr:0x02129368
 gWaveAdvanceFuncs kind:bss(size=0x70) addr:0x0212936c
 gMoveThenFallFuncEntry kind:bss addr:0x021293dc
