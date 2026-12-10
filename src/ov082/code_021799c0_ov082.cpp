@@ -22,41 +22,41 @@
 
 inline Vector::Vector() {}
 
-static inline BOOL func_ov082_02179f7c_inline(s32 a, s32 b) {
-    return a == b;
+static inline BOOL func_ov082_02179f7c_inline(s32 first, s32 second) {
+    return first == second;
 }
 
-static inline BOOL func_ov082_02179f7c_inline2(s32 a) {
-    return a != 0;
+static inline BOOL func_ov082_02179f7c_inline2(s32 value) {
+    return value != 0;
 }
 
 Process *CreateIYukidama(void) {
     return new IYukidama;
 }
 
-BOOL IYukidama::SetCurrentFunc(Unk0217b93cFn newFunc, s32 b) {
+BOOL IYukidama::SetCurrentFunc(Unk0217b93cFn newFunc, s32 funcArgument) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
             mCurrentFuncStep = -1;
-            (this->*mCurrentFunc)(b);
+            (this->*mCurrentFunc)(funcArgument);
         }
         mCurrentFunc = newFunc;
         mCurrentFuncStep = 0;
-        (this->*mCurrentFunc)(b);
+        (this->*mCurrentFunc)(funcArgument);
     }
     return TRUE;
 }
 
-void IYukidama::AdvanceCurrentFunc(s32 a) {
-    (this->*mCurrentFunc)(a);
+void IYukidama::AdvanceCurrentFunc(s32 funcArgument) {
+    (this->*mCurrentFunc)(funcArgument);
 }
 
 BOOL IYukidama::func_ov082_0217a0ac(s32 a) {
-    s8 v1 = mCurrentFuncStep;
-    if (v1 == 0) {
+    s8 step = mCurrentFuncStep;
+    if (step == 0) {
         mUnk_4d0 = 0;
         mCurrentFuncStep = mCurrentFuncStep + 1;
-    } else if (v1 != -1) {
+    } else if (step != -1) {
         if (mVelocity.x > 0) {
             mFacing = 0;
         } else {
@@ -65,13 +65,13 @@ BOOL IYukidama::func_ov082_0217a0ac(s32 a) {
         ApproachTargetVelocityX();
         AdvanceVelocityY();
         AdvancePositionByAngle();
-        u32 v2 = mMainTileContact.RefreshTopContactWithLine();
+        u32 topContactResult = mMainTileContact.RefreshTopContactWithLine();
         if ((mMainTileContact.mContactFlags & TILE_CONTACT_TOP_MASK) != 0) {
-            s32 v3 = mVelocity.x;
-            if (v3 < 0) {
-                v3 = -v3;
+            s32 absVelocityX = mVelocity.x;
+            if (absVelocityX < 0) {
+                absVelocityX = -absVelocityX;
             }
-            mUnk_4d0 = mUnk_4d0 + v3;
+            mUnk_4d0 = mUnk_4d0 + absVelocityX;
             if (mUnk_4d0 >= 0x1000) {
                 mUnk_4d0 = 0;
                 if (mUnk_4cc < 0x4000) {
@@ -79,40 +79,40 @@ BOOL IYukidama::func_ov082_0217a0ac(s32 a) {
                     if (mUnk_4cc > 0x4000) {
                         mUnk_4cc = 0x4000;
                     }
-                    s32 v5 = MUL_FIXED12_ROUNDED(mUnk_4cc, 0x400);
-                    mScale.x = v5;
-                    mScale.y = v5;
-                    mScale.z = v5;
-                    s32 v6 = MUL_FIXED12_ROUNDED(mUnk_4cc, -0x4000);
-                    mUnk_48c.mFirst = v6;
-                    mUnk_49c.mFirst = v6;
-                    s32 v7 = MUL_FIXED12_ROUNDED(mUnk_4cc, 0x3000);
-                    mUnk_48c.mSecond = v7;
-                    mUnk_49c.mSecond = v7;
+                    s32 scaleValue = MUL_FIXED12_ROUNDED(mUnk_4cc, 0x400);
+                    mScale.x = scaleValue;
+                    mScale.y = scaleValue;
+                    mScale.z = scaleValue;
+                    s32 scaledFirst = MUL_FIXED12_ROUNDED(mUnk_4cc, -0x4000);
+                    mUnk_48c.mFirst = scaledFirst;
+                    mUnk_49c.mFirst = scaledFirst;
+                    s32 scaledSecond = MUL_FIXED12_ROUNDED(mUnk_4cc, 0x3000);
+                    mUnk_48c.mSecond = scaledSecond;
+                    mUnk_49c.mSecond = scaledSecond;
                     mUnk_48c.mThird = MUL_FIXED12_ROUNDED(mUnk_4cc, 0x8000);
                     mUnk_4ac.mFirst = MUL_FIXED12_ROUNDED(mUnk_4cc, 0x6000);
                     mUnk_4ac.mSecond = MUL_FIXED12_ROUNDED(mUnk_4cc, 0x7000);
                     mUnk_4ac.mThird = MUL_FIXED12_ROUNDED(mUnk_4cc, 0x7000);
                     mMainTileContact.SetBoundsFromObject(this, (TileBoundsRecord *) &mUnk_49c,
                                                          (TileBoundsRecord *) &mUnk_48c, (TileBoundsRecord *) &mUnk_4ac,
-                                                         0);
-                    s32 v4 = MUL_FIXED12_ROUNDED(mUnk_4cc, 0x7000);
-                    mCollider.mParams.mHalfWidth = v4;
-                    mCollider.mParams.mHalfHeight = v4;
-                    mCenterOffset.y = v4;
-                    mCollider.mParams.mOffsetY = v4;
-                    mBoundsOffset.mY = v4 >> 12;
+                                                         NULL);
+                    s32 scaledColliderValue = MUL_FIXED12_ROUNDED(mUnk_4cc, 0x7000);
+                    mCollider.mParams.mHalfWidth = scaledColliderValue;
+                    mCollider.mParams.mHalfHeight = scaledColliderValue;
+                    mCenterOffset.y = scaledColliderValue;
+                    mCollider.mParams.mOffsetY = scaledColliderValue;
+                    mBoundsOffset.mY = scaledColliderValue >> 12;
                 }
             }
             mVelocity.y = 0;
-            mUnk_4d4 = KeepOrAddEmitterEntry(mUnk_4d4, 0xf2, mPos, 0, 0, 0, 0);
+            mUnk_4d4 = KeepOrAddEmitterEntry(mUnk_4d4, 0xf2, mPos, NULL, NULL, NULL, NULL);
             StartSoundIdUnlessRunning(SE_OBJ_YUKIDAMA_ROLL, &mPos);
         }
-        if (mMainTileContact.RefreshContactFlags(v2) != 0) {
+        if (mMainTileContact.RefreshContactFlags(topContactResult) != 0) {
             mPendingReactions = mPendingReactions | REACTIVE_OBJECT_REACTION_ENEMY_CONTACT;
             return TRUE;
         }
-        mMainTileContact.RefreshSideContactFlags(0, 0);
+        mMainTileContact.RefreshSideContactFlags(NULL, 0);
         if ((mMainTileContact.mContactFlags & (TILE_CONTACT_SIDE_RIGHT_MASK << mFacing)) != 0) {
             mPendingReactions = mPendingReactions | REACTIVE_OBJECT_REACTION_ENEMY_CONTACT;
             return TRUE;
@@ -126,30 +126,31 @@ BOOL IYukidama::func_ov082_0217a0ac(s32 a) {
     return TRUE;
 }
 
-BOOL func_ov082_02179f7c(Collider *a, Collider *b) {
-    ReactiveObject *v2;
-    u8 v3;
-    ReactiveObject *v1 = (ReactiveObject *) b->mOwner;
-    v2 = (ReactiveObject *) a->mOwner;
-    v3 = v2->IsRightOfOther(v1);
-    if (v1->mGroup == 1) {
-        if (IsColliderOffViewTop(v2->mPos.y, a, v1->mOwnerSlot) != 0) {
+BOOL func_ov082_02179f7c(Collider *ownerCollider, Collider *otherCollider) {
+    ReactiveObject *ownerObject;
+    u8 isRightOfOther;
+    ReactiveObject *otherObject = (ReactiveObject *) otherCollider->mOwner;
+    ownerObject = (ReactiveObject *) ownerCollider->mOwner;
+    isRightOfOther = ownerObject->IsRightOfOther(otherObject);
+    if (otherObject->mGroup == 1) {
+        if (IsColliderOffViewTop(ownerObject->mPos.y, ownerCollider, otherObject->mOwnerSlot) != 0) {
             return TRUE;
         }
-        SlotPlayer *p = (SlotPlayer *) v1;
-        if (func_ov082_02179f7c_inline(p->mPower, SLOT_PLAYER_STATE_POWER_GIANT) != 0 ||
-            func_ov082_02179f7c_inline2(gInvincibleTimers[v1->mOwnerSlot]) != 0 ||
-            (p->mUnk_778 & PLAYER_FLAG_IN_BLUE_SHELL) != 0) {
-            v2->mContactSide = v3 ^ 1;
-            v2->mPendingReactions = v2->mPendingReactions | REACTIVE_OBJECT_REACTION_ENEMY_CONTACT;
+        SlotPlayer *slotPlayer = (SlotPlayer *) otherObject;
+        if (func_ov082_02179f7c_inline(slotPlayer->mPower, SLOT_PLAYER_STATE_POWER_GIANT) != 0 ||
+            func_ov082_02179f7c_inline2(gInvincibleTimers[otherObject->mOwnerSlot]) != 0 ||
+            (slotPlayer->mUnk_778 & PLAYER_FLAG_IN_BLUE_SHELL) != 0) {
+            ownerObject->mContactSide = isRightOfOther ^ 1;
+            ownerObject->mPendingReactions = ownerObject->mPendingReactions | REACTIVE_OBJECT_REACTION_ENEMY_CONTACT;
         } else {
-            v1->func_v25(v2, 0, 0x4000, 0);
+            otherObject->func_v25(ownerObject, 0, 0x4000, 0);
         }
-    } else if (v1->mGroup == WORLD_OBJECT_GROUP_REACTIVE_OBJECT) {
-        if ((b->mParams.mSecondCategoryMask & 0x400) != 0 || v1->mKindNumber == PROCESS_KIND_I_YUKIDAMA) {
-            v1->mContactSide = v3;
-            v1->mPendingReactions = v1->mPendingReactions | REACTIVE_OBJECT_REACTION_ENEMY_CONTACT;
-            StartSoundId(SE_EMY_KAME_KERU, &v2->mPos);
+    } else if (otherObject->mGroup == WORLD_OBJECT_GROUP_REACTIVE_OBJECT) {
+        if ((otherCollider->mParams.mSecondCategoryMask & 0x400) != 0 ||
+            otherObject->mKindNumber == PROCESS_KIND_I_YUKIDAMA) {
+            otherObject->mContactSide = isRightOfOther;
+            otherObject->mPendingReactions = otherObject->mPendingReactions | REACTIVE_OBJECT_REACTION_ENEMY_CONTACT;
+            StartSoundId(SE_EMY_KAME_KERU, &ownerObject->mPos);
         }
     }
     return TRUE;
@@ -198,7 +199,7 @@ s32 IYukidama::TryInitOnCreate() {
     mUnk_49c = data_ov082_0217b868;
     mUnk_4ac = data_ov082_0217b878;
     mMainTileContact.SetBoundsFromObject(this, (TileBoundsRecord *) &mUnk_49c, (TileBoundsRecord *) &mUnk_48c,
-                                         (TileBoundsRecord *) &mUnk_4ac, 0);
+                                         (TileBoundsRecord *) &mUnk_4ac, NULL);
     mVerticalAcceleration = -0x300;
     mTargetVelocity.x = 0;
     mTargetVelocity.y = -0x4000;
@@ -217,12 +218,12 @@ ProcessKindRecord gIYukidamaRecord = {{CreateIYukidama, 0x9c, 0xb5}, LoadIYukida
 const FixedTileBoundsRecord data_ov082_0217b868 = {1, -0x4000, 0x3000, 0};
 
 s32 IYukidama::DrawObject() {
-    Vector v1 = mPos;
-    Rotation v2 = mRotation;
-    v1.y = v1.y + mCenterOffset.y;
-    CallWrapPositionFunc(&v1, &v2, 1);
-    WriteTranslationMatrix(&gScratchMatrix, v1.x, v1.y, v1.z);
-    ConcatRotationsYXZ(&gScratchMatrix, v2.mAngleX, v2.mAngleY, v2.mAngleZ);
+    Vector drawPos = mPos;
+    Rotation drawRotation = mRotation;
+    drawPos.y = drawPos.y + mCenterOffset.y;
+    CallWrapPositionFunc(&drawPos, &drawRotation, 1);
+    WriteTranslationMatrix(&gScratchMatrix, drawPos.x, drawPos.y, drawPos.z);
+    ConcatRotationsYXZ(&gScratchMatrix, drawRotation.mAngleX, drawRotation.mAngleY, drawRotation.mAngleZ);
     mIYukidamaNsbmd.mDrawMatrix = gScratchMatrix;
     mIYukidamaNsbmd.DrawWithScale(&mScale);
     return TRUE;
@@ -242,15 +243,15 @@ s32 IYukidama::ReactToHazard() {
 }
 
 void IYukidama::ReactToEnemyContact() {
-    Vector v1;
-    v1 = ComputeVectorSum(mPos, mCenterOffset);
+    Vector centerPos;
+    centerPos = ComputeVectorSum(mPos, mCenterOffset);
     if (mScale.x < 0xc00) {
-        CreateEmitters121And122At(v1);
+        CreateEmitters121And122At(centerPos);
     } else {
-        func_02022244(v1);
+        func_02022244(centerPos);
     }
     RequestEndAndAdjustEntry(1);
-    StartSoundId(SE_OBJ_YUKIDAMA_BREAK, &v1);
+    StartSoundId(SE_OBJ_YUKIDAMA_BREAK, &centerPos);
 }
 
 BOOL IYukidama::AdvanceDefeatedFlightState() {
@@ -268,10 +269,10 @@ BOOL IYukidama::AdvanceSoundStartedFlightState() {
     return TRUE;
 }
 
-void IYukidama::StartDefeatedFlight(s32 a, s32 b, s32 c, u8 d) {
-    s16 v1 = mRotation.mAngleY;
-    ReactiveObject::StartDefeatedFlight(a, b, c, d);
-    mRotation.mAngleY = v1;
+void IYukidama::StartDefeatedFlight(s32 velocityX, s32 velocityY, s32 verticalAcceleration, u8 d) {
+    s16 savedAngleY = mRotation.mAngleY;
+    ReactiveObject::StartDefeatedFlight(velocityX, velocityY, verticalAcceleration, d);
+    mRotation.mAngleY = savedAngleY;
 }
 
 const FixedTileBoundsRecord data_ov082_0217b878 = {1, 0x6000, 0x7000, 0x7000};

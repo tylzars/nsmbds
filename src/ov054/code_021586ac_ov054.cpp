@@ -25,9 +25,9 @@ extern "C" const u16 data_ov054_0216c108[2] = {5, 6};
 extern "C" const s32 gRotatingBlockContentKinds[4] = {0, 1, 3, 3};
 extern "C" const s32 gRotatingBlockImageIndices[3] = {9, 9, 4};
 
-ProcessKindRecord gRotatingBlockRecord = {{CreateRotatingBlock, 0xfb, 0x69}, 0};
-ProcessKindRecord data_ov054_0216d9b8 = {{func_ov054_02159338, 0xfc, 0x6b}, 0};
-ProcessKindRecord data_ov054_0216d9c4 = {{func_ov054_021592cc, 0xfd, 0x6c}, 0};
+ProcessKindRecord gRotatingBlockRecord = {{CreateRotatingBlock, 0xfb, 0x69}, NULL};
+ProcessKindRecord data_ov054_0216d9b8 = {{func_ov054_02159338, 0xfc, 0x6b}, NULL};
+ProcessKindRecord data_ov054_0216d9c4 = {{func_ov054_021592cc, 0xfd, 0x6c}, NULL};
 
 inline Vector::Vector() {}
 
@@ -47,13 +47,13 @@ Process *func_ov054_021592cc(void) {
     return new UnkStruct_0216db08;
 }
 
-BOOL RotatingBlock::SetCurrentFunc(RotatingBlockFn *a) {
-    if (mCurrentFuncEntry != a) {
-        if (mCurrentFuncEntry != 0) {
+BOOL RotatingBlock::SetCurrentFunc(RotatingBlockFn *newFuncEntry) {
+    if (mCurrentFuncEntry != newFuncEntry) {
+        if (mCurrentFuncEntry != NULL) {
             mCurrentFuncStep = -1;
             (this->*(*mCurrentFuncEntry))();
         }
-        mCurrentFuncEntry = a;
+        mCurrentFuncEntry = newFuncEntry;
         mCurrentFuncStep = 0;
         (this->*(*mCurrentFuncEntry))();
     }
@@ -61,16 +61,16 @@ BOOL RotatingBlock::SetCurrentFunc(RotatingBlockFn *a) {
 }
 
 void RotatingBlock::AdvanceCurrentFuncOrDefault() {
-    if (mCurrentFuncEntry == 0) {
+    if (mCurrentFuncEntry == NULL) {
         SetCurrentFunc(&gRotatingBlockRotateFuncEntry);
     }
     (this->*(*mCurrentFuncEntry))();
 }
 
 void RotatingBlock::CreateContent() {
-    Vector v1(mPos.x, mPos.y - 0x8000, 0);
-    CreateContentObjectBySlotSide(&v1, gRotatingBlockContentKinds[mContentIndex], mStrikerSlot, mStrikeKind << 18, 0,
-                                  0);
+    Vector contentPos(mPos.x, mPos.y - 0x8000, 0);
+    CreateContentObjectBySlotSide(&contentPos, gRotatingBlockContentKinds[mContentIndex], mStrikerSlot,
+                                  mStrikeKind << 18, 0, 0);
     if (mContentIndex == 3) {
         gTileMapView->MarkTileChanged(mTilePos.mX, mTilePos.mY);
     }
@@ -82,18 +82,18 @@ void RotatingBlock::DamageSlotPlayer(SlotPlayer *slotPlayer) {
 
 BOOL RotatingBlock::ResolveContacts() {
     if (mHasGiantContact != 0) {
-        s8 v2;
-        s8 v1 = mGiantSlots[0];
-        if (v1 != -1) {
-            mStrikerSlot = v1;
-            v2 = mGiantVariants[0];
+        s8 giantVariant;
+        s8 giantSlot = mGiantSlots[0];
+        if (giantSlot != -1) {
+            mStrikerSlot = giantSlot;
+            giantVariant = mGiantVariants[0];
         }
-        v1 = mGiantSlots[1];
-        if (v1 != -1) {
-            mStrikerSlot = v1;
-            v2 = mGiantVariants[1];
+        giantSlot = mGiantSlots[1];
+        if (giantSlot != -1) {
+            mStrikerSlot = giantSlot;
+            giantVariant = mGiantVariants[1];
         }
-        CreateTimedBumpAndAddScore(mPos.x, mPos.y, v2, 0, 1, mStrikerSlot, data_ov054_0216c108[mIsStopped]);
+        CreateTimedBumpAndAddScore(mPos.x, mPos.y, giantVariant, 0, 1, mStrikerSlot, data_ov054_0216c108[mIsStopped]);
         AddGaugeValueClamped(mStrikerSlot, 10);
         this->RequestEnd();
         return FALSE;
@@ -102,16 +102,16 @@ BOOL RotatingBlock::ResolveContacts() {
         return FALSE;
     }
     if (mBumpActive != 0) {
-        s8 v1 = mStrikerSlots[0];
-        if (v1 != -1) {
-            mStrikerSlot = v1;
+        s8 strikerSlotEntry = mStrikerSlots[0];
+        if (strikerSlotEntry != -1) {
+            mStrikerSlot = strikerSlotEntry;
         }
-        v1 = mStrikerSlots[1];
-        if (v1 != -1) {
-            mStrikerSlot = v1;
+        strikerSlotEntry = mStrikerSlots[1];
+        if (strikerSlotEntry != -1) {
+            mStrikerSlot = strikerSlotEntry;
         }
-        s16 v3 = mRotation.mAngleZ;
-        if (v3 <= 0x4000 && v3 >= -0x4000) {
+        s16 angleZ = mRotation.mAngleZ;
+        if (angleZ <= 0x4000 && angleZ >= -0x4000) {
             SetCurrentFunc(&gRotatingBlockBumpUpFuncEntry);
             mStrikeKind = 2;
             if (mContentIndex == 0) {
@@ -127,8 +127,8 @@ BOOL RotatingBlock::ResolveContacts() {
         }
     }
     if (mContactKind == 2) {
-        u32 v4 = mRotationAngle;
-        if (v4 >= 0x6000 && v4 < 0xa000) {
+        u32 rotationAngle = mRotationAngle;
+        if (rotationAngle >= 0x6000 && rotationAngle < 0xa000) {
             mStrikeKind = 3;
             SetCurrentFunc(&gRotatingBlockBumpDownFuncEntry);
             if (mContentIndex == 0) {
@@ -142,8 +142,8 @@ BOOL RotatingBlock::ResolveContacts() {
             DamageSlotPlayer(GetObjectBySlot(mStrikerSlots[1]));
         }
     }
-    u32 v5 = mRotationAngle;
-    if (v5 <= 0x2000 || v5 >= 0xe000) {
+    u32 rotationAngle = mRotationAngle;
+    if (rotationAngle <= 0x2000 || rotationAngle >= 0xe000) {
         if (mContactSlots[0] != -1) {
             DamageSlotPlayer(GetObjectBySlot(mContactSlots[0]));
         }
@@ -155,10 +155,10 @@ BOOL RotatingBlock::ResolveContacts() {
 }
 
 BOOL RotatingBlock::AdvanceRotating() {
-    s8 v1 = mCurrentFuncStep;
-    if (v1 == 0) {
-        mCurrentFuncStep = v1 + 1;
-    } else if (v1 != -1) {
+    s8 step = mCurrentFuncStep;
+    if (step == 0) {
+        mCurrentFuncStep = step + 1;
+    } else if (step != -1) {
         ResolveContacts();
         if (mIsStopped != 0) {
             return TRUE;
@@ -167,13 +167,13 @@ BOOL RotatingBlock::AdvanceRotating() {
             mHoldTimer = mHoldTimer - 1;
         } else {
             mRotationAngle = mRotationAngle + 0x800;
-            u16 v2 = mLimitIndex;
-            u32 v3 = gRotatingBlockAngleLimits[v2];
-            if (mRotationAngle >= v3) {
-                if (v2 == 1) {
+            u16 limitIndex = mLimitIndex;
+            u32 angleLimit = gRotatingBlockAngleLimits[limitIndex];
+            if (mRotationAngle >= angleLimit) {
+                if (limitIndex == 1) {
                     mRotationAngle = 0;
                 } else {
-                    mRotationAngle = v3;
+                    mRotationAngle = angleLimit;
                 }
                 mLimitIndex = (mLimitIndex + 1) & 1;
                 mHoldTimer = 0x50;
@@ -185,30 +185,30 @@ BOOL RotatingBlock::AdvanceRotating() {
             mRotation.mAngleZ = -mRotationAngle;
         }
         if (mHoldTimer == 0) {
-            s32 v4 = -1;
+            s32 contactSlot = -1;
             if (mContactSlots[0] != -1) {
-                v4 = mContactSlots[0];
+                contactSlot = mContactSlots[0];
             }
             if (mContactSlots[1] != -1) {
-                v4 = mContactSlots[1];
+                contactSlot = mContactSlots[1];
             }
-            if (v4 >= 0) {
-                SlotPlayer *pushedPlayer = GetObjectBySlot(v4);
-                Vector *v6 = &pushedPlayer->mVelocity;
-                s32 v7;
+            if (contactSlot >= 0) {
+                SlotPlayer *pushedPlayer = GetObjectBySlot(contactSlot);
+                Vector *pushedVelocity = &pushedPlayer->mVelocity;
+                s32 pushSpeed;
                 if (mIsReversed != 0) {
-                    v7 = -0x3000;
+                    pushSpeed = -0x3000;
                 } else {
-                    v7 = 0x3000;
+                    pushSpeed = 0x3000;
                 }
-                v6->x = v7;
-                pushedPlayer->mMoveSpeed = v7;
-                s32 v8 = v6->z;
-                s32 v9 = v6->y;
-                s32 v10 = v6->x;
-                pushedPlayer->mVelocity.x = v10;
-                pushedPlayer->mVelocity.y = v9;
-                pushedPlayer->mVelocity.z = v8;
+                pushedVelocity->x = pushSpeed;
+                pushedPlayer->mMoveSpeed = pushSpeed;
+                s32 velocityZ = pushedVelocity->z;
+                s32 velocityY = pushedVelocity->y;
+                s32 velocityX = pushedVelocity->x;
+                pushedPlayer->mVelocity.x = velocityX;
+                pushedPlayer->mVelocity.y = velocityY;
+                pushedPlayer->mVelocity.z = velocityZ;
             }
         }
     }
@@ -216,11 +216,11 @@ BOOL RotatingBlock::AdvanceRotating() {
 }
 
 BOOL RotatingBlock::AdvanceBumpUp() {
-    s8 v1 = mCurrentFuncStep;
-    if (v1 == 0) {
+    s8 step = mCurrentFuncStep;
+    if (step == 0) {
         mVelocity.y = 0x2800;
         mCurrentFuncStep = mCurrentFuncStep + 1;
-    } else if (v1 != -1) {
+    } else if (step != -1) {
         mVelocity.y = mVelocity.y - 0x400;
         if (mVelocity.y <= -0x2000) {
             mVelocity.y = -0x2000;
@@ -262,11 +262,11 @@ BOOL RotatingBlock::AdvanceBumpUp() {
 }
 
 BOOL RotatingBlock::AdvanceBumpDown() {
-    s8 v1 = mCurrentFuncStep;
-    if (v1 == 0) {
+    s8 step = mCurrentFuncStep;
+    if (step == 0) {
         mVelocity.y = -0x2800;
         mCurrentFuncStep = mCurrentFuncStep + 1;
-    } else if (v1 != -1) {
+    } else if (step != -1) {
         mVelocity.y = mVelocity.y + 0x400;
         if (mVelocity.y >= 0x2000) {
             mVelocity.y = 0x2000;
@@ -340,9 +340,9 @@ s32 RotatingBlock::TryInitOnCreate() {
     mScale.x = 0x1000;
     mScale.y = 0x1000;
     mScale.z = 0x1000;
-    u32 v1 = mUnk_08;
-    mContentIndex = v1 & 0xf;
-    mIsReversed = (v1 >> 4) & 0xf;
+    u32 creationValue = mUnk_08;
+    mContentIndex = creationValue & 0xf;
+    mIsReversed = (creationValue >> 4) & 0xf;
     mBoundsScale.x = mScale.x;
     mBoundsScale.y = mScale.y;
     mBoundsScale.z = mScale.z;
@@ -379,12 +379,12 @@ BOOL RotatingBlock::AdvanceNormalState() {
 }
 
 s32 RotatingBlock::DrawObject() {
-    u16 v1 = mSequenceIndex;
+    u16 imageTableIndex = mSequenceIndex;
     if (mIsStopped != 0) {
-        v1 = 2;
+        imageTableIndex = 2;
     }
-    AddMainOamEntriesScrolled(data_ov011_0212f180[gRotatingBlockImageIndices[v1]], mPos.x, mPos.y, 0x20, 0, 0,
-                              &mBumpScale, mRotation.mAngleZ, 0, 0);
+    AddMainOamEntriesScrolled(data_ov011_0212f180[gRotatingBlockImageIndices[imageTableIndex]], mPos.x, mPos.y, 0x20, 0,
+                              0, &mBumpScale, mRotation.mAngleZ, NULL, 0);
     return 1;
 }
 

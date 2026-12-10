@@ -9,6 +9,6 @@ class Process;
 
 BOOL LoadWNegiNsbmdAndWBouNsbtx(void);
 Process *CreatePendulumPlatform(void);
-void WriteWNegiNodeRotation(NNSG3dRS *a);
+void WriteWNegiNodeRotation(NNSG3dRS *sbcContext);
 
 extern ProcessKindRecord gPendulumPlatformRecord;

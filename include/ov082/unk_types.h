@@ -108,4 +108,4 @@ extern const TileBoundsRecord gGabonTopBounds;
 extern const TileBoundsRecord gGabonSideBounds;
 extern const ColliderParams gGabonColliderParams;
 
-BOOL func_ov082_02179f7c(Collider *a, Collider *b);
+BOOL func_ov082_02179f7c(Collider *ownerCollider, Collider *otherCollider);

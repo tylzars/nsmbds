@@ -72,4 +72,4 @@ extern const s32 gQuadOffsetsHorizontal[2];
 extern const s32 gQuadLengths[2];
 extern const ColliderParams data_ov086_0217eb40;
 
-void func_ov086_0217e8fc(Collider *a, Collider *b);
+void func_ov086_0217e8fc(Collider *ownerCollider, Collider *otherCollider);

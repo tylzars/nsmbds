@@ -35,48 +35,48 @@ BOOL LoadWNegiNsbmdAndWBouNsbtx(void) {
 }
 
 s32 PendulumPlatform::TryCreateModelsOrLocateTexture() {
-    NNSG3dResFileHeader *v1 = FindSlotFileData(FILE_ENEMY_W_NEGI_NSBMD);
-    if (mWNegiNsbmd.InitModelRenderObject(v1, 0, 0) == 0) {
+    NNSG3dResFileHeader *modelFileData = FindSlotFileData(FILE_ENEMY_W_NEGI_NSBMD);
+    if (mWNegiNsbmd.InitModelRenderObject(modelFileData, 0, 0) == 0) {
         return FALSE;
     }
     return mWBouDrawer.TryLocateWBouTexture();
 }
 
-void PendulumPlatform::SetRenderObjectUser(void *a) {
-    mWNegiNsbmd.mRenderObject.mPtrUser = a;
+void PendulumPlatform::SetRenderObjectUser(void *userPtr) {
+    mWNegiNsbmd.mRenderObject.mPtrUser = userPtr;
 }
 
-void WriteWNegiNodeRotation(NNSG3dRS *a) {
-    PendulumPlatform *user = (PendulumPlatform *) a->mRenderObj->mPtrUser;
-    if (a->mC[1] != 2) {
+void WriteWNegiNodeRotation(NNSG3dRS *sbcContext) {
+    PendulumPlatform *user = (PendulumPlatform *) sbcContext->mRenderObj->mPtrUser;
+    if (sbcContext->mC[1] != 2) {
         return;
     }
-    a->mJntAnmResult->mFlag = a->mJntAnmResult->mFlag & ~2;
+    sbcContext->mJntAnmResult->mFlag = sbcContext->mJntAnmResult->mFlag & ~2;
     WriteRotationMatrixZ(&gScratchMatrix, user->mNodeRotation.mAngleZ);
     ConcatRotationMatrixY(&gScratchMatrix, user->mNodeRotation.mAngleY);
     ConcatRotationMatrixX(&gScratchMatrix, user->mNodeRotation.mAngleX);
-    CopyMatrix(gScratchMatrix.mAxes.mElements, a->mJntAnmResult->mRot.mElements);
+    CopyMatrix(gScratchMatrix.mAxes.mElements, sbcContext->mJntAnmResult->mRot.mElements);
 }
 
-void PendulumPlatform::SetRenderObjectCallback(NNSG3dSbcCallBackFunc a) {
-    mWNegiNsbmd.SetRenderObjectCallback(a, 0, 6, 2);
+void PendulumPlatform::SetRenderObjectCallback(NNSG3dSbcCallBackFunc sbcCallback) {
+    mWNegiNsbmd.SetRenderObjectCallback(sbcCallback, 0, 6, 2);
 }
 
-BOOL PendulumPlatform::SetCurrentFunc(Unk02188aacFn newFunc, s32 b) {
+BOOL PendulumPlatform::SetCurrentFunc(Unk02188aacFn newFunc, s32 funcArgument) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
             mCurrentFuncStep = -1;
-            (this->*mCurrentFunc)(b);
+            (this->*mCurrentFunc)(funcArgument);
         }
         mCurrentFunc = newFunc;
         mCurrentFuncStep = 0;
-        (this->*mCurrentFunc)(b);
+        (this->*mCurrentFunc)(funcArgument);
     }
     return TRUE;
 }
 
-void PendulumPlatform::AdvanceCurrentFunc(s32 a) {
-    (this->*mCurrentFunc)(a);
+void PendulumPlatform::AdvanceCurrentFunc(s32 funcArgument) {
+    (this->*mCurrentFunc)(funcArgument);
 }
 
 s32 PendulumPlatform::ComputeRiderInputs(s32 *direction, s32 *directionInputCount, s32 *otherInputCount) {
@@ -124,8 +124,8 @@ void PendulumPlatform::UpdateAmplitude(s32 a, s32 otherInputCount) {
     if (otherInputCount != 0) {
         a = 2;
     } else if (a != 0) {
-        s32 v4 = (s16) (phase + 0x4000);
-        if ((v4 ^ a) < 0) {
+        s32 shiftedPhase = (s16) (phase + 0x4000);
+        if ((shiftedPhase ^ a) < 0) {
             a = 2;
         } else {
             a = 1;
@@ -170,52 +170,52 @@ BOOL PendulumPlatform::AdvanceRiderDriven(s32 a) {
         s32 otherInputCount;
         s32 riderCount = ComputeRiderInputs(&direction, &directionInputCount, &otherInputCount);
         if (riderCount != 0 && mRiderCount == 0) {
-            s32 v6 = mRotation.mAngleZ;
-            s32 v7 = mLine.mRiderMoveSpeed * data_02080304[((u16) v6 >> 4) * 2 + 1];
-            if (v6 < 0) {
-                s32 v8 = v7 >> 14;
-                if (v8 < 0) {
-                    u32 v9 = -v6;
-                    mAmplitude = v9 - v8;
-                    mPhase = ComputeAngleFromSineRatio(v6, mAmplitude);
+            s32 angleZ = mRotation.mAngleZ;
+            s32 riderSpeedProduct = mLine.mRiderMoveSpeed * data_02080304[((u16) angleZ >> 4) * 2 + 1];
+            if (angleZ < 0) {
+                s32 amplitudeAdjust = riderSpeedProduct >> 14;
+                if (amplitudeAdjust < 0) {
+                    u32 negatedAngle = -angleZ;
+                    mAmplitude = negatedAngle - amplitudeAdjust;
+                    mPhase = ComputeAngleFromSineRatio(angleZ, mAmplitude);
                     mPhase = 0x8000 - mPhase;
                 } else {
-                    u32 v9 = -v6;
-                    mAmplitude = v9 + v8;
-                    mPhase = ComputeAngleFromSineRatio(v6, mAmplitude);
+                    u32 negatedAngle = -angleZ;
+                    mAmplitude = negatedAngle + amplitudeAdjust;
+                    mPhase = ComputeAngleFromSineRatio(angleZ, mAmplitude);
                 }
             } else {
-                s32 v8 = v7 >> 14;
-                if (v8 < 0) {
-                    mAmplitude = v6 - v8;
-                    mPhase = ComputeAngleFromSineRatio(v6, mAmplitude);
+                s32 amplitudeAdjust = riderSpeedProduct >> 14;
+                if (amplitudeAdjust < 0) {
+                    mAmplitude = angleZ - amplitudeAdjust;
+                    mPhase = ComputeAngleFromSineRatio(angleZ, mAmplitude);
                     mPhase = 0x8000 - mPhase;
                 } else {
-                    mAmplitude = v6 + v8;
-                    mPhase = ComputeAngleFromSineRatio(v6, mAmplitude);
+                    mAmplitude = angleZ + amplitudeAdjust;
+                    mPhase = ComputeAngleFromSineRatio(angleZ, mAmplitude);
                 }
             }
         }
-        s32 v10 = mAmplitude;
-        if (v10 < 0) {
+        s32 amplitude = mAmplitude;
+        if (amplitude < 0) {
             mAmplitude = 0;
-        } else if (v10 > 0x3fff) {
+        } else if (amplitude > 0x3fff) {
             mAmplitude = 0x3fff;
         }
-        s16 v11 = mPhase + mPhasePerCall;
-        mPhase = v11;
+        s16 newPhase = mPhase + mPhasePerCall;
+        mPhase = newPhase;
         UpdateAngleFromPhase();
         UpdateAmplitude(direction, otherInputCount);
         if (mAmplitude <= 0) {
             if (direction < 0) {
-                v11 = -0x8000;
+                newPhase = -0x8000;
             } else {
-                v11 = 0;
+                newPhase = 0;
             }
-            mPhase = v11;
+            mPhase = newPhase;
         }
         mRiderCount = riderCount;
-        mUnk_594 = v11;
+        mUnk_594 = newPhase;
     }
     return TRUE;
 }
@@ -313,20 +313,20 @@ BOOL PendulumPlatform::AdvanceNormalState() {
 
 s32 PendulumPlatform::DrawObject() {
     {
-        Vector v1(mPos);
-        v1.x = v1.x & -0x1000;
-        v1.y = v1.y & -0x1000;
-        v1.z = v1.z + 0x400;
-        WriteTranslationMatrix(&gScratchMatrix, v1.x, v1.y, v1.z);
+        Vector wNegiPos(mPos);
+        wNegiPos.x = wNegiPos.x & -0x1000;
+        wNegiPos.y = wNegiPos.y & -0x1000;
+        wNegiPos.z = wNegiPos.z + 0x400;
+        WriteTranslationMatrix(&gScratchMatrix, wNegiPos.x, wNegiPos.y, wNegiPos.z);
     }
     mWNegiNsbmd.mDrawMatrix = gScratchMatrix;
     mWNegiNsbmd.DrawWithScale(&mScale);
-    Vector v2(mPos);
-    v2.x = v2.x & -0x1000;
-    v2.y = v2.y & -0x1000;
+    Vector wBouPos(mPos);
+    wBouPos.x = wBouPos.x & -0x1000;
+    wBouPos.y = wBouPos.y & -0x1000;
     NNS_G3dGeFlushBuffer();
     G3_LoadMtx43(&gViewMatrix);
-    mWBouDrawer.DrawAtAngle(&v2, mRotation.mAngleZ);
+    mWBouDrawer.DrawAtAngle(&wBouPos, mRotation.mAngleZ);
     return TRUE;
 }
 

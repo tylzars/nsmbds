@@ -17,8 +17,8 @@
 #include "code_0205a340.h"
 #include "code_02044cc8.h"
 
-static inline BOOL func_ov086_0217e8fc_inline(s32 a, s32 b) {
-    return a == b;
+static inline BOOL func_ov086_0217e8fc_inline(s32 first, s32 second) {
+    return first == second;
 }
 
 inline Vector::Vector() {}
@@ -34,55 +34,55 @@ BOOL LoadSandTornadoFiles(void) {
     return TRUE;
 }
 
-void func_ov086_0217e8fc(Collider *a, Collider *b) {
-    SlotPlayer *v1 = (SlotPlayer *) b->mOwner;
-    ReactiveObject *v2 = (ReactiveObject *) a->mOwner;
-    if (!func_ov086_0217e8fc_inline(v1->mGroup, 1)) {
+void func_ov086_0217e8fc(Collider *ownerCollider, Collider *otherCollider) {
+    SlotPlayer *slotPlayer = (SlotPlayer *) otherCollider->mOwner;
+    ReactiveObject *ownObject = (ReactiveObject *) ownerCollider->mOwner;
+    if (!func_ov086_0217e8fc_inline(slotPlayer->mGroup, 1)) {
         return;
     }
-    if (func_ov086_0217e8fc_inline(v1->mPower, SLOT_PLAYER_STATE_POWER_GIANT)) {
+    if (func_ov086_0217e8fc_inline(slotPlayer->mPower, SLOT_PLAYER_STATE_POWER_GIANT)) {
         return;
     }
-    if (v1->func_v64() == 0) {
-        if (!func_ov086_0217e8fc_inline(v1->mUnk_7a9, 6)) {
+    if (slotPlayer->func_v64() == 0) {
+        if (!func_ov086_0217e8fc_inline(slotPlayer->mUnk_7a9, 6)) {
             return;
         }
     }
-    GuidedByObjectState *v3 = &v1->mGuidedByObjectState;
-    v3->mContactThisCall = 1;
-    Vector *v4 = &v2->mPos;
-    Vector *v5 = &v1->mPos;
-    if (func_ov086_0217e8fc_inline(v3->mGuided, 0)) {
-        s32 v6 = v5->x - v4->x;
-        v3->mGuided = 1;
-        v3->mHorizontalOffset = v6;
-        v3->mAngle = 0;
-        v3->mLiftRemaining = 10;
-        v3->mAnchorPos.x = v4->x;
-        v3->mAnchorPos.y = v4->y;
-        v3->mAnchorPos.z = v4->z;
-        if (v6 < 0) {
-            v3->mUnk_22 = 1;
+    GuidedByObjectState *guidedState = &slotPlayer->mGuidedByObjectState;
+    guidedState->mContactThisCall = 1;
+    Vector *objectPos = &ownObject->mPos;
+    Vector *slotPlayerPos = &slotPlayer->mPos;
+    if (func_ov086_0217e8fc_inline(guidedState->mGuided, 0)) {
+        s32 startOffsetX = slotPlayerPos->x - objectPos->x;
+        guidedState->mGuided = 1;
+        guidedState->mHorizontalOffset = startOffsetX;
+        guidedState->mAngle = 0;
+        guidedState->mLiftRemaining = 10;
+        guidedState->mAnchorPos.x = objectPos->x;
+        guidedState->mAnchorPos.y = objectPos->y;
+        guidedState->mAnchorPos.z = objectPos->z;
+        if (startOffsetX < 0) {
+            guidedState->mUnk_22 = 1;
         } else {
-            v3->mUnk_22 = 0;
+            guidedState->mUnk_22 = 0;
         }
-        v1->TryEnterGuidedByObjectState();
+        slotPlayer->TryEnterGuidedByObjectState();
     } else {
-        v3->mAngle = v3->mAngle + 0x800;
-        ApproachTargetValueByFraction(&v3->mHorizontalOffset, 0, 0x800, 0x100, 0x2000);
+        guidedState->mAngle = guidedState->mAngle + 0x800;
+        ApproachTargetValueByFraction(&guidedState->mHorizontalOffset, 0, 0x800, 0x100, 0x2000);
     }
-    s32 v7 = v3->mHorizontalOffset;
-    s32 v8 = data_02080304[((u16) v3->mAngle >> 4) * 2 + 1];
-    s32 v9 = v4->x;
-    s32 v10 = v5->x;
-    v5->x = v9 + MUL_FIXED12_ROUNDED(v7, v8);
-    if (v5->x - v10 < 0) {
-        v3->mExitSpeed = -0x800;
+    s32 horizontalOffset = guidedState->mHorizontalOffset;
+    s32 angleTableEntry = data_02080304[((u16) guidedState->mAngle >> 4) * 2 + 1];
+    s32 objectX = objectPos->x;
+    s32 previousX = slotPlayerPos->x;
+    slotPlayerPos->x = objectX + MUL_FIXED12_ROUNDED(horizontalOffset, angleTableEntry);
+    if (slotPlayerPos->x - previousX < 0) {
+        guidedState->mExitSpeed = -0x800;
     } else {
-        v3->mExitSpeed = 0x800;
+        guidedState->mExitSpeed = 0x800;
     }
-    if (DecrementHalfwordUnlessZero((u16 *) &v3->mLiftRemaining) == 0) {
-        v1->mVelocity.y = 0x1000;
+    if (DecrementHalfwordUnlessZero((u16 *) &guidedState->mLiftRemaining) == 0) {
+        slotPlayer->mVelocity.y = 0x1000;
     }
 }
 
@@ -91,13 +91,13 @@ SandTornado::SandTornado() {}
 SandTornado::~SandTornado() {}
 
 s32 SandTornado::TryCreateModelsOrLocateTexture() {
-    NNSG3dResFileHeader *v1 = FindSlotFileData(FILE_ENEMY_SAND_TORNADO_NSBMD);
-    NNSG3dResFileHeader *v2 = FindSlotFileData(FILE_ENEMY_SAND_TORNADO_NSBCA);
-    if (mSandTornadoNsbmdAndNsbca.TryInitModelAndAnm(v1, v2, 0, 0, 0) == 0) {
+    NNSG3dResFileHeader *modelFileData = FindSlotFileData(FILE_ENEMY_SAND_TORNADO_NSBMD);
+    NNSG3dResFileHeader *animationFileData = FindSlotFileData(FILE_ENEMY_SAND_TORNADO_NSBCA);
+    if (mSandTornadoNsbmdAndNsbca.TryInitModelAndAnm(modelFileData, animationFileData, 0, 0, 0) == 0) {
         return FALSE;
     }
-    void *v3 = FindSlotFileData(FILE_ENEMY_SAND_TORNADO_NSBTA);
-    return mSandTornadoNsbta.InitAnimationObjectAndCounter(&mSandTornadoNsbmdAndNsbca.mRenderObject, v3, 0,
+    void *patternFileData = FindSlotFileData(FILE_ENEMY_SAND_TORNADO_NSBTA);
+    return mSandTornadoNsbta.InitAnimationObjectAndCounter(&mSandTornadoNsbmdAndNsbca.mRenderObject, patternFileData, 0,
                                                            mSandTornadoNsbmdAndNsbca.mTextureResource) != 0;
 }
 
@@ -135,36 +135,36 @@ BOOL SandTornado::AdvanceNormalState() {
     mSandTornadoNsbmdAndNsbca.mFrameIndexCounter.AdvanceFrame();
     mSandTornadoNsbta.AdvanceAnimationFrame();
     RequestEndIfOutOfBounds(0);
-    Vector v1;
-    s32 v3 = mPos.z;
-    s32 v2 = mPos.y + 0x60000;
-    s32 v4 = mPos.x;
-    v1.x = v4;
-    v1.y = v2;
-    v1.z = v3;
-    StartSoundIdUnlessRunning(SE_AMB_TORNADO, &v1);
+    Vector soundPos;
+    s32 soundZ = mPos.z;
+    s32 soundY = mPos.y + 0x60000;
+    s32 soundX = mPos.x;
+    soundPos.x = soundX;
+    soundPos.y = soundY;
+    soundPos.z = soundZ;
+    StartSoundIdUnlessRunning(SE_AMB_TORNADO, &soundPos);
     return TRUE;
 }
 
-BOOL SandTornado::SetCurrentFunc(Unk0217ec9cFn newFunc, s32 b) {
+BOOL SandTornado::SetCurrentFunc(Unk0217ec9cFn newFunc, s32 funcArgument) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
             mCurrentFuncStep = -1;
-            (this->*mCurrentFunc)(b);
+            (this->*mCurrentFunc)(funcArgument);
         }
         mPrevFunc = mCurrentFunc;
         mCurrentFunc = newFunc;
         mCurrentFuncStep = 0;
-        (this->*mCurrentFunc)(b);
+        (this->*mCurrentFunc)(funcArgument);
     }
     return TRUE;
 }
 
-void SandTornado::AdvanceCurrentFuncOrDefault(s32 a) {
+void SandTornado::AdvanceCurrentFuncOrDefault(s32 funcArgument) {
     if (mCurrentFunc == 0) {
         SetCurrentFunc(&SandTornado::func_ov086_0217e3c4, 0);
     }
-    (this->*mCurrentFunc)(a);
+    (this->*mCurrentFunc)(funcArgument);
 }
 
 BOOL SandTornado::func_ov086_0217e3c4(s32 a) {
