@@ -84,7 +84,7 @@ s32 PlainEntryPickScreen::TryInitOnCreate() {
     gSubDispcntFlags = 0;
     reg_GX_DISPCNT = reg_GX_DISPCNT & ~0x1f00;
     reg_GXS_DB_DISPCNT = reg_GXS_DB_DISPCNT & ~0x1f00;
-    func_02024ee0();
+    DisableEachVramBankWrapper();
     GX_SetBankForBG(1);
     GX_SetBankForOBJ(2);
     GX_SetBankForSubBG(4);

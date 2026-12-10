@@ -82,7 +82,7 @@ s32 PickedEntryScreen::TryInitOnCreate() {
     void *paletteData;
     if (mInitLatch == 0) {
         data_ov130_0213ace0 = 0;
-        func_02024ee0();
+        DisableEachVramBankWrapper();
         GX_SetBankForBG(1);
         GX_SetBankForOBJ(2);
         GX_SetBankForSubBG(4);

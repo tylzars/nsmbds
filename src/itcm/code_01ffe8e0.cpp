@@ -115,7 +115,7 @@ again:
                 }
                 if (b & 0x20000000) {
                     if (mOwner != NULL && mVelocity->y > 0) {
-                        PlaneVector ownerOffset = func_0200b2ac(
+                        PlaneVector ownerOffset = ComputeRotatedPair(
                             mOwner->mPrevPos.x - (gSlopeOrigins[slopeShape].mOffsetX + (tileColumn << 12)),
                             mOwner->mPrevPos.y - (gSlopeOrigins[slopeShape].mOffsetY + (-workRow << 12)),
                             -gSlopeAnglesByShape[slopeShape].mAngle);

@@ -78,39 +78,39 @@ s16 ComputeAngleFromComponents(s32 firstComponent, s32 secondComponent) {
     } else if (firstComponent >= 0) {
         if (secondComponent >= 0) {
             if (secondComponent >= firstComponent) {
-                angle = data_020848e4[FX_Div(firstComponent, secondComponent) >> 2];
+                angle = gAngleByRatioTable[FX_Div(firstComponent, secondComponent) >> 2];
             } else {
-                angle = 0x4000 - data_020848e4[FX_Div(secondComponent, firstComponent) >> 2];
+                angle = 0x4000 - gAngleByRatioTable[FX_Div(secondComponent, firstComponent) >> 2];
             }
         } else if (-secondComponent < firstComponent) {
-            angle = 0x4000 + data_020848e4[FX_Div(-secondComponent, firstComponent) >> 2];
+            angle = 0x4000 + gAngleByRatioTable[FX_Div(-secondComponent, firstComponent) >> 2];
         } else {
-            angle = 0x8000 - data_020848e4[FX_Div(firstComponent, -secondComponent) >> 2];
+            angle = 0x8000 - gAngleByRatioTable[FX_Div(firstComponent, -secondComponent) >> 2];
         }
     } else if (secondComponent < 0.0f) {
         if (secondComponent <= firstComponent) {
-            angle = 0x8000 + data_020848e4[FX_Div(-firstComponent, -secondComponent) >> 2];
+            angle = 0x8000 + gAngleByRatioTable[FX_Div(-firstComponent, -secondComponent) >> 2];
         } else {
-            angle = 0xc000 - data_020848e4[FX_Div(-secondComponent, -firstComponent) >> 2];
+            angle = 0xc000 - gAngleByRatioTable[FX_Div(-secondComponent, -firstComponent) >> 2];
         }
     } else if (secondComponent < -firstComponent) {
-        angle = 0xc000 + data_020848e4[FX_Div(secondComponent, -firstComponent) >> 2];
+        angle = 0xc000 + gAngleByRatioTable[FX_Div(secondComponent, -firstComponent) >> 2];
     } else {
-        angle = -data_020848e4[FX_Div(-firstComponent, secondComponent) >> 2];
+        angle = -gAngleByRatioTable[FX_Div(-firstComponent, secondComponent) >> 2];
     }
     return (s16) angle;
 }
 
-TreeLink *func_02043b58(TreeLink *a) {
+TreeLink *ClearTreeLinksAndReturnLink(TreeLink *a) {
     ClearTreeLinks(a);
     return a;
 }
 
 void ClearTreeLinks(TreeLink *link) {
-    link->mUnk_00 = NULL;
-    link->mUnk_04 = NULL;
-    link->mUnk_08 = NULL;
-    link->mUnk_0c = NULL;
+    link->mParent = NULL;
+    link->mFirstChild = NULL;
+    link->mPrevSibling = NULL;
+    link->mNextSibling = NULL;
 }
 
 BOOL AddTreeLinkAsLastChildOrRoot(ObjectTree *tree, ObjectTreeLink *link, TreeLink *parent) {
@@ -118,16 +118,16 @@ BOOL AddTreeLinkAsLastChildOrRoot(ObjectTree *tree, ObjectTreeLink *link, TreeLi
 
     if (link != NULL) {
         if (parent != NULL) {
-            link->mUnk_00 = parent;
-            sibling = parent->mUnk_04;
+            link->mParent = parent;
+            sibling = parent->mFirstChild;
             if (sibling == NULL) {
-                parent->mUnk_04 = link;
+                parent->mFirstChild = link;
             } else {
-                while (sibling->mUnk_0c != NULL) {
-                    sibling = sibling->mUnk_0c;
+                while (sibling->mNextSibling != NULL) {
+                    sibling = sibling->mNextSibling;
                 }
-                sibling->mUnk_0c = link;
-                link->mUnk_08 = sibling;
+                sibling->mNextSibling = link;
+                link->mPrevSibling = sibling;
             }
         } else {
             if (tree->mRootLink != NULL) {
@@ -145,27 +145,27 @@ BOOL TryRemoveLeafTreeLink(ObjectTree *tree, TreeLink *link) {
     TreeLink *c;
 
     if (link != NULL) {
-        if (link->mUnk_04 != NULL) {
+        if (link->mFirstChild != NULL) {
             return FALSE;
         }
-        c = link->mUnk_08;
+        c = link->mPrevSibling;
         if (c != NULL) {
-            c->mUnk_0c = link->mUnk_0c;
+            c->mNextSibling = link->mNextSibling;
         } else {
-            c = link->mUnk_00;
+            c = link->mParent;
             if (c != NULL) {
-                c->mUnk_04 = link->mUnk_0c;
+                c->mFirstChild = link->mNextSibling;
             } else {
                 tree->mRootLink = NULL;
             }
         }
-        c = link->mUnk_0c;
+        c = link->mNextSibling;
         if (c != NULL) {
-            c->mUnk_08 = link->mUnk_08;
+            c->mPrevSibling = link->mPrevSibling;
         }
-        link->mUnk_08 = NULL;
-        link->mUnk_0c = NULL;
-        link->mUnk_00 = NULL;
+        link->mPrevSibling = NULL;
+        link->mNextSibling = NULL;
+        link->mParent = NULL;
     } else {
         return FALSE;
     }
@@ -175,7 +175,7 @@ BOOL TryRemoveLeafTreeLink(ObjectTree *tree, TreeLink *link) {
 ObjectTreeLink *ComputeNextLinkDepthFirst(TreeLink *link) {
     TreeLink *nextLink;
 
-    nextLink = link->mUnk_04;
+    nextLink = link->mFirstChild;
     if (nextLink == NULL) {
         nextLink = ComputeNextLinkAfterSubtree(link);
     }
@@ -185,16 +185,16 @@ ObjectTreeLink *ComputeNextLinkDepthFirst(TreeLink *link) {
 TreeLink *ComputeNextLinkAfterSubtree(TreeLink *link) {
     TreeLink *b;
 
-    b = link->mUnk_0c;
+    b = link->mNextSibling;
     if (b != NULL) {
         return b;
     }
-    b = link->mUnk_00;
+    b = link->mParent;
     while (b != NULL) {
-        if (b->mUnk_0c != NULL) {
-            return b->mUnk_0c;
+        if (b->mNextSibling != NULL) {
+            return b->mNextSibling;
         }
-        b = b->mUnk_00;
+        b = b->mParent;
     }
     return NULL;
 }
@@ -530,7 +530,7 @@ inline UnkStruct_02026014::UnkStruct_02026014(s16 a, s16 b) {
 
 s32 data_0208b668;
 UnkStruct_02026014 data_0208b674(0, 0);
-u16 data_020848e4[1026] = {
+u16 gAngleByRatioTable[1026] = {
     0x0,    0xa,    0x14,   0x1f,   0x29,   0x33,   0x3d,   0x47,   0x51,   0x5c,   0x66,   0x70,   0x7a,   0x84,
     0x8f,   0x99,   0xa3,   0xad,   0xb7,   0xc2,   0xcc,   0xd6,   0xe0,   0xea,   0xf4,   0xff,   0x109,  0x113,
     0x11d,  0x127,  0x131,  0x13c,  0x146,  0x150,  0x15a,  0x164,  0x16f,  0x179,  0x183,  0x18d,  0x197,  0x1a1,

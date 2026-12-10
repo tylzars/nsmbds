@@ -10,15 +10,15 @@ struct LinkList;
 struct ObjectTree;
 
 struct TreeLink {
-    /* 00 */ TreeLink *mUnk_00;
-    /* 04 */ TreeLink *mUnk_04;
-    /* 08 */ TreeLink *mUnk_08;
-    /* 0c */ TreeLink *mUnk_0c;
+    /* 00 */ TreeLink *mParent;
+    /* 04 */ TreeLink *mFirstChild;
+    /* 08 */ TreeLink *mPrevSibling;
+    /* 0c */ TreeLink *mNextSibling;
 };
 
 extern "C" {
 extern u8 data_020391e8[];
-extern u16 data_020848e4[];
+extern u16 gAngleByRatioTable[];
 extern s32 data_0208b668;
 extern s32 data_0208b66c;
 
@@ -51,7 +51,7 @@ ObjectTreeLink *ComputeNextLinkDepthFirst(TreeLink *link);
 BOOL TryRemoveLeafTreeLink(ObjectTree *tree, TreeLink *link);
 BOOL AddTreeLinkAsLastChildOrRoot(ObjectTree *tree, ObjectTreeLink *link, TreeLink *parent);
 void ClearTreeLinks(TreeLink *link);
-TreeLink *func_02043b58(TreeLink *a);
+TreeLink *ClearTreeLinksAndReturnLink(TreeLink *a);
 s16 ComputeAngleFromComponents(s32 firstComponent, s32 secondComponent);
 void func_02043d10(void);
 s16 ComputeAngleToPointXZ(Vector *startPoint, Vector *endPoint);

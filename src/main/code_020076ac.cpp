@@ -56,7 +56,7 @@ BOOL ScreenTransition::StartFadeIn(s32 frames, s32 slot) {
                     break;
                 case 2:
                     mDisplayRestoreTimer = 4;
-                    data_02085a28 |= 1 << slot;
+                    gTransitionModelSlotBits |= 1 << slot;
                     reg_GX_DISPCNT &= ~0x1f00;
                     break;
             }
@@ -102,7 +102,7 @@ BOOL ScreenTransition::StartFadeOut(s32 frames, s32 slot) {
                     SetupHBlankWindows(8, slot);
                     break;
                 case 2:
-                    data_02085a28 |= 1 << slot;
+                    gTransitionModelSlotBits |= 1 << slot;
                     break;
             }
         }

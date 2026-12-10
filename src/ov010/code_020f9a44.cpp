@@ -143,7 +143,7 @@ s32 PathProgressTracker::ComputeProgress(u8 rectId) {
             pointX = *((volatile s16 *) (&points[mSegmentIndex].mX));
             localOffset.mX = maskedX - (pointX << 12);
             localOffset.mY = mOwner->mPos.y + (ReadPointY(point) << 12);
-            localOffset = func_0200b2ac(localOffset.mX, localOffset.mY, mSegmentAngle);
+            localOffset = ComputeRotatedPair(localOffset.mX, localOffset.mY, mSegmentAngle);
             if (localOffset.mX < 0) {
                 localOffset.mX = 0;
                 if (mSegmentIndex != 0 && stepAllowed != 0) {

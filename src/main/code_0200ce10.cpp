@@ -210,7 +210,7 @@ void AddMainOamEntriesScrolled(OamSourceEntry *entries, s32 anchorColumn, s32 an
     u16 flipBits;
     s32 currentSlot = gCurrentSlot;
 
-    if ((u8) (data_02085a28 & (1 << currentSlot))) {
+    if ((u8) (gTransitionModelSlotBits & (1 << currentSlot))) {
         if ((flags & 0x30) < 0x10) {
             flags &= ~0x30;
             flags |= 0x10;

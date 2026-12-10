@@ -111,7 +111,7 @@ void DrawTouchButtons(void) {
 }
 
 void DisableAllVramBanks(void) {
-    func_02024ee0();
+    DisableEachVramBankWrapper();
 }
 
 void ClearBgScrolls(void) {

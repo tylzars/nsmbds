@@ -17,7 +17,7 @@ extern u8 data_02085a38;
 extern u8 gRememberedLowBits;
 extern u8 gRememberedWorldIndex;
 extern u8 gPendingCourseLowBits;
-extern u8 data_02085a28;
+extern u8 gTransitionModelSlotBits;
 extern u8 data_02085a24;
 extern u8 data_02085a20;
 extern u8 data_02085a1c;

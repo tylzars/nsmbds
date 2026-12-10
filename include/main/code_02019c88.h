@@ -41,13 +41,13 @@ public:
     StraightLine();
     virtual s32 GetAngle();
     virtual ~StraightLine();
-    void func_0201a020(s16 a);
+    void SetAngleAndStoreChange(s16 a);
     void CarryRider(LineRider *a);
     void CarryRiders();
     void UpdateLine();
     void SetupLine(WorldObject *a, s32 b, s32 c, s32 d, s32 e, s16 f, u8 g, Vector *h, u8 i, u8 j);
 
-    /* 28 */ PlaneVector mUnk_28;
+    /* 28 */ PlaneVector mEndPos;
     /* 34 */ PlaneVector mStartPos;
     /* 40 */ PlaneVector mOffset;
     /* 4c */ s32 mEndDistance;

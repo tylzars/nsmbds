@@ -35,7 +35,7 @@ u16 func_0200b0f0(s32 tableIndex);
 BOOL IsBoundsOutsideViewPaddedWrapped(Vector *position, const BoundsRect *boundsRect, s8 slotIndex, s32 rectId);
 void CopyMatrix(s32 *source, s32 *destination);
 PlaneVector func_0200b288(PlaneVector *planeVector, s16 angle);
-PlaneVector func_0200b2ac(s32 vectorX, s32 vectorY, s16 angle);
+PlaneVector ComputeRotatedPair(s32 vectorX, s32 vectorY, s16 angle);
 extern "C" void FillWordPairs(u32 a, u32 b, void *c, u32 d);
 void WriteDecimalDigitTiles(OamSourceEntry *a, OamSourceEntry **b, s32 c, s32 d, u32 e);
 void LoadFileTableEntries(FileTableEntry *a);

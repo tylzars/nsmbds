@@ -377,13 +377,13 @@ void Dossy::UpdatePointLinesFromAngleLines() {
     if (mFacing != 0) {
         firstPoint.mX = mAngleLines[0].mUnk_14.mX - mPos.x;
         firstPoint.mY = mAngleLines[0].mUnk_14.mY - mPos.y;
-        secondPoint = func_0200b2ac(MUL_FIXED12_ROUNDED(mScale.x, 0x40000), 0, -0x1800);
+        secondPoint = ComputeRotatedPair(MUL_FIXED12_ROUNDED(mScale.x, 0x40000), 0, -0x1800);
         secondPoint.mX = secondPoint.mX + firstPoint.mX;
         secondPoint.mY = secondPoint.mY + firstPoint.mY;
     } else {
         secondPoint.mX = mAngleLines[0].mUnk_20.mX - mPos.x;
         secondPoint.mY = mAngleLines[0].mUnk_20.mY - mPos.y;
-        firstPoint = func_0200b2ac(MUL_FIXED12_ROUNDED(mScale.x, -0x40000), 0, 0x1800);
+        firstPoint = ComputeRotatedPair(MUL_FIXED12_ROUNDED(mScale.x, -0x40000), 0, 0x1800);
         firstPoint.mX = firstPoint.mX + secondPoint.mX;
         firstPoint.mY = firstPoint.mY + secondPoint.mY;
     }

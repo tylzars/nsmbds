@@ -135,7 +135,7 @@ s32 Process::Release() {
 }
 
 s32 Process::TryPassDeleteGate() {
-    if (mUnk_54 != NULL && mUnk_54->func_0204d82c() == 0 || mLinks.mUnk_04 != NULL) {
+    if (mUnk_54 != NULL && mUnk_54->func_0204d82c() == 0 || mLinks.mFirstChild != NULL) {
         return 0;
     }
     return 1;
@@ -174,8 +174,8 @@ void Process::RequestEnd() {
 }
 
 Process *Process::GetParent() {
-    if (mLinks.mUnk_00 != NULL) {
-        return ((ObjectTreeLink *) mLinks.mUnk_00)->mOwner;
+    if (mLinks.mParent != NULL) {
+        return ((ObjectTreeLink *) mLinks.mParent)->mOwner;
     }
     return NULL;
 }
@@ -341,12 +341,12 @@ void Process::RunCreateOrQueue() {
 }
 
 s32 Process::RunCreatePass() {
-    return func_01ffd524(this, data_02085240_inline(), data_02085238_inline(), data_02085228_inline());
+    return RunGatedPass(this, data_02085240_inline(), data_02085238_inline(), data_02085228_inline());
 }
 
 s32 Process::RunDeletePass() {
     u16 kindNumber = mKindNumber;
-    s32 result = func_01ffd524(this, data_02085230_inline(), data_02085248_inline(), data_02085250_inline());
+    s32 result = RunGatedPass(this, data_02085230_inline(), data_02085248_inline(), data_02085250_inline());
     if (result == 1) {
         RunReleaseKindOverlaysHook(kindNumber);
     }
@@ -356,7 +356,7 @@ s32 Process::RunDeletePass() {
 s32 Process::IsAnyChildCreating() {
     TreeLink *headLinks = &mLinks;
     TreeLink *endLinks = ComputeNextLinkAfterSubtree(headLinks);
-    ObjectTreeLink *childLinks = (ObjectTreeLink *) headLinks->mUnk_04;
+    ObjectTreeLink *childLinks = (ObjectTreeLink *) headLinks->mFirstChild;
     u32 isCreating;
     while (childLinks != NULL && childLinks != endLinks) {
         isCreating = childLinks->mOwner->mLifecycleState == 0;

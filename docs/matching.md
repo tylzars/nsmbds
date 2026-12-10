@@ -881,7 +881,7 @@
 - A parameter read as `ldr r1, [sp, #32]` for its second word but `add r1, sp, #28; ldrne r2, [r1]` for its first, with
   `asr #1`, `ands #1` and a table load -> a pointer to member function called with `(a->*c)()`, not a struct of two
   words; constants such as `{0x20, 1}` beside it are `&Class::func_v8` (offset of the virtual function, low bit set)
-  (func_01ffd524).
+  (RunGatedPass).
 - `this` and a pointer local swapped (r4 / r5) in a function with calls through a vtable -> a real virtual call, not a
   call through a cast member of the table (MultiSceneStateMachine::AdvanceFadeInThenFinish).
 - A small function that keeps its argument in `r0` to the end and loads a zero into another register returns `this`: a

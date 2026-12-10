@@ -28,7 +28,7 @@ void MultiCameraScene::SetupBanksAndLoadObjFiles() {
     ClearBgScrolls();
     DisableAllVramBanks();
     data_0208b5f8 = 1;
-    func_02024ee0();
+    DisableEachVramBankWrapper();
     GX_SetBankForTex(1);
     GX_SetBankForTexPltt(64);
     reg_GX_DISPCNT = reg_GX_DISPCNT & ~0x7000000;

@@ -8,7 +8,7 @@
 #pragma define_section ITCM ".text" ".bss" abs32 RWX
 #pragma section ITCM begin
 
-s32 func_01ffd524(Process *a, Unk01ffd524FnA second, Unk01ffd524FnA first, Unk01ffd524FnB apply) {
+s32 RunGatedPass(Process *a, Unk01ffd524FnA second, Unk01ffd524FnA first, Unk01ffd524FnB apply) {
     s32 value;
     s32 state;
 
@@ -101,11 +101,11 @@ s32 Process::AdvanceListMembership() {
             }
             AddObjectLinkToFront(&gDeleteList, &mLinks.mFirstPriorityLink);
             mLifecycleState = 2;
-            childLinks = (ObjectLinks *) mLinks.mUnk_04;
+            childLinks = (ObjectLinks *) mLinks.mFirstChild;
             if (childLinks != 0) {
                 do {
                     childLinks->mOwner->RequestEnd();
-                    childLinks = (ObjectLinks *) childLinks->mUnk_0c;
+                    childLinks = (ObjectLinks *) childLinks->mNextSibling;
                 } while (childLinks != 0);
             }
             break;
@@ -160,13 +160,13 @@ s32 Process::AdvanceListMembership() {
 }
 
 s32 Process::RunExecutePass() {
-    return func_01ffd524(this, *(Unk01ffd524FnA *) data_01ffd1b0, *(Unk01ffd524FnA *) data_01ffd1b8,
-                  *(Unk01ffd524FnB *) data_01ffd198);
+    return RunGatedPass(this, *(Unk01ffd524FnA *) gAdvanceOnExecuteMethod,
+                        *(Unk01ffd524FnA *) gTryPassExecuteGateMethod, *(Unk01ffd524FnB *) gProcessExecuteResultMethod);
 }
 
 s32 Process::RunDrawPass() {
-    return func_01ffd524(this, *(Unk01ffd524FnA *) data_01ffd1a0, *(Unk01ffd524FnA *) data_01ffd1a8,
-                  *(Unk01ffd524FnB *) data_01ffd1c0);
+    return RunGatedPass(this, *(Unk01ffd524FnA *) gDrawObjectMethod, *(Unk01ffd524FnA *) gTryPassDrawGateMethod,
+                        *(Unk01ffd524FnB *) gProcessDrawResultMethod);
 }
 
 #pragma section ITCM end

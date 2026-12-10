@@ -6,10 +6,10 @@
 
 struct FSOverlayInfo;
 
-extern char data_0203a280[];
-extern char data_0203a290[];
-extern char data_0203a2a0[];
-extern char data_0203a2b4[];
+extern char gOpenFileFunctionName[];
+extern char gReadFileFunctionName[];
+extern char gOpenFileFastFunctionName[];
+extern char gConvertPathToFileIdFunctionName[];
 extern void *(*gOpenFileLoadFuncs[])(FSFile *, s32);
 
 void HaltWithRegisters(void);

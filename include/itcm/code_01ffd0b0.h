@@ -9,14 +9,14 @@ typedef void (Process::*Unk01ffd524FnB)(s32);
 class TileMapView;
 extern TileMapView *gTileMapView;
 
-extern u32 data_01ffd198[2];
-extern u32 data_01ffd1a0[2];
-extern u32 data_01ffd1a8[2];
-extern u32 data_01ffd1b0[2];
-extern u32 data_01ffd1b8[2];
-extern u32 data_01ffd1c0[2];
+extern u32 gProcessExecuteResultMethod[2];
+extern u32 gDrawObjectMethod[2];
+extern u32 gTryPassDrawGateMethod[2];
+extern u32 gAdvanceOnExecuteMethod[2];
+extern u32 gTryPassExecuteGateMethod[2];
+extern u32 gProcessDrawResultMethod[2];
 
-s32 func_01ffd524(Process *a, Unk01ffd524FnA b, Unk01ffd524FnA c, Unk01ffd524FnB d);
+s32 RunGatedPass(Process *a, Unk01ffd524FnA b, Unk01ffd524FnA c, Unk01ffd524FnB d);
 void IrqWakeThreads(void);
 void IrqWakeThreadsAndStopOrResetDma(void);
 void IrqWakeThreadsAndWriteScroll(void);

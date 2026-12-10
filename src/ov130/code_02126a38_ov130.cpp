@@ -21,7 +21,7 @@ s32 EntryMenuScreen::TryPassCreateGate() {
     if (EndFadeProcess::TryPassCreateGate() == 0) {
         return 0;
     }
-    func_02024ee0();
+    DisableEachVramBankWrapper();
     mIsTouchPickEnabled = 1;
     SetEntryCount();
     reg_GXS_DB_DISPCNT |= 0x10000;

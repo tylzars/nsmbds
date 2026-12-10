@@ -306,7 +306,7 @@ BOOL PendulumPlatform::AdvanceNormalState() {
         }
     }
     mLine.mUnk_1e = mPhase;
-    mLine.func_0201a020(mRotation.mAngleZ);
+    mLine.SetAngleAndStoreChange(mRotation.mAngleZ);
     mLine.UpdateLine();
     return TRUE;
 }

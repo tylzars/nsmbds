@@ -74,7 +74,7 @@ s32 TallyScreen::TryInitOnCreate() {
     u8 isAllTied;
     u8 rankStarts[4];
     void *fileData;
-    func_02024ee0();
+    DisableEachVramBankWrapper();
     GX_SetBankForTex(1);
     GX_SetBankForTexPltt(0x40);
     GX_SetBankForBG(0x30);

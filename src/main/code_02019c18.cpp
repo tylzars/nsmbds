@@ -108,7 +108,7 @@ BOOL LineRider::TryAttachToStraightLine(SegmentedLine *line) {
 
                 l.mX = centerOffsetHorizontal + mObject->mPos.x - line->mPoints[1].mX;
                 l.mY = centerOffsetVertical + mObject->mPos.y - line->mPoints[1].mY;
-                l = func_0200b2ac(l.mX, l.mY, -angle);
+                l = ComputeRotatedPair(l.mX, l.mY, -angle);
                 mLineDistance = l.mY - centerOffsetVertical;
                 maxDistance = line->mLength - centerOffsetVertical * 2;
                 minDistance = (line->mEndBits & LINE_END_BIT_NO_CENTER_OFFSET) ? 0 : -centerOffsetVertical;
@@ -204,7 +204,7 @@ BOOL LineRider::TryAttachToSegmentedLine(SegmentedLine *line) {
 
                 l.mX = centerOffsetHorizontal + (line->mPoints[segmentIndex].mX - mObject->mPos.x);
                 l.mY = centerOffsetVertical + (line->mPoints[segmentIndex].mY - mObject->mPos.y);
-                l = func_0200b2ac(l.mX, l.mY, -angle);
+                l = ComputeRotatedPair(l.mX, l.mY, -angle);
                 mLineDistance = passedLength + (l.mY - centerOffsetVertical);
                 mSegmentDistance = l.mY - centerOffsetVertical;
                 verticalGap = line->mLength;
@@ -466,9 +466,9 @@ void StraightLine::UpdateLine() {
     s32 sine = data_02080304[tableIndex];
     s32 cosine;
     position = &mOwner->mPos;
-    mUnk_28.mX = mOffset.mX + position->x - (s32) ((s64) mEndDistance * sine + 0x800 >> 12);
+    mEndPos.mX = mOffset.mX + position->x - (s32) ((s64) mEndDistance * sine + 0x800 >> 12);
     cosine = data_02080304[tableIndex + 1];
-    mUnk_28.mY = mOffset.mY + position->y + (s32) ((s64) mEndDistance * cosine + 0x800 >> 12);
+    mEndPos.mY = mOffset.mY + position->y + (s32) ((s64) mEndDistance * cosine + 0x800 >> 12);
     mStartPos.mX = mOffset.mX + position->x - (s32) ((s64) mStartDistance * sine + 0x800 >> 12);
     mStartPos.mY = mOffset.mY + position->y + (s32) ((s64) mStartDistance * cosine + 0x800 >> 12);
     CarryRiders();
@@ -516,7 +516,7 @@ void StraightLine::CarryRider(LineRider *rider) {
     position->y = mStartPos.mY + (s32) ((s64) distance * data_02080304[i * 2 + 1] + 0x800 >> 12);
 }
 
-void StraightLine::func_0201a020(s16 a) {
+void StraightLine::SetAngleAndStoreChange(s16 a) {
     mUnk_1c = a - mAngle;
     mAngle = a;
 }

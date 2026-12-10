@@ -51,7 +51,7 @@ s32 UnkStruct_0203d330::TryInitOnCreate() {
     void *p;
     u32 *q;
 
-    ((void (*)(void *)) func_02024ee0)(this);
+    ((void (*)(void *)) DisableEachVramBankWrapper)(this);
     GX_SetBankForBG(1);
     GX_SetBankForOBJ(2);
     GX_SetBankForSubBG(4);
@@ -107,7 +107,7 @@ s32 UnkStruct_0203d330::TryInitOnCreate() {
     GX_DispOn();
     reg_GXS_DB_DISPCNT |= 0x10000;
     RegisterTextScreenCallbacks();
-    func_020246d0();
+    SetMinigamesGgidAndTryParentEntry();
     mState = 0;
     gObjectFade.mIsPositiveBrightness = 0x7fff;
     InitTextRendering();

@@ -357,9 +357,9 @@ s32 LineAttachment::TrySnapToRotatedLine(Unk0201cd7c *line, s32 topResult, u32 l
         }
     }
     negatedAngle = -lineAngle;
-    PlaneVector rotatedSpan = func_0200b2ac(rightEnd - leftEnd, line->mUnk_1c - leftHeight, negatedAngle);
+    PlaneVector rotatedSpan = ComputeRotatedPair(rightEnd - leftEnd, line->mUnk_1c - leftHeight, negatedAngle);
     PlaneVector rotatedPosition =
-        func_0200b2ac(wrappedPosition.x - leftEnd, wrappedPosition.y - leftHeight, negatedAngle);
+        ComputeRotatedPair(wrappedPosition.x - leftEnd, wrappedPosition.y - leftHeight, negatedAngle);
     if ((mLayer == line->mUnk_53 || mLayer == LINE_ATTACHMENT_LAYER_ANY || line->mUnk_53 == 0xff) &&
         mOwner != line->mUnk_04 && rotatedPosition.mX >= 0 && rotatedPosition.mX < rotatedSpan.mX) {
         accepted = 0;
@@ -388,7 +388,7 @@ s32 LineAttachment::TrySnapToRotatedLine(Unk0201cd7c *line, s32 topResult, u32 l
             }
             if (lineFlags & 1) {
                 PlaneVector rotatedPrevPosition =
-                    func_0200b2ac(mOwner->mPrevPos.x - leftEnd, mOwner->mPrevPos.y - leftHeight, negatedAngle);
+                    ComputeRotatedPair(mOwner->mPrevPos.x - leftEnd, mOwner->mPrevPos.y - leftHeight, negatedAngle);
                 if (rotatedPrevPosition.mY > -0x1000) {
                     lineFlags &= ~1;
                 }
@@ -1128,7 +1128,7 @@ void CircleLine::CarryRidersAlongLine() {
             do {
                 if ((u8) (attachment->mAttachFlags & LINE_ATTACHMENT_FLAG_NOT_CARRIED) == 0) {
                     position = attachment->mPosition;
-                    l = func_0200b2ac(attachment->mCenterOffset.mX, attachment->mCenterOffset.mY, angleDelta);
+                    l = ComputeRotatedPair(attachment->mCenterOffset.mX, attachment->mCenterOffset.mY, angleDelta);
                     position->x = l.mX + mCenter.mX;
                     if ((mLineFlags & POINT_LINE_FLAG_Y_NOT_CARRIED) == 0) {
                         position->y = l.mY + mCenter.mY;

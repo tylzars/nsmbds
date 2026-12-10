@@ -23,10 +23,10 @@
 #include "code_0206af5c.h"
 #include "main/code_020a0edc.h"
 
-char data_0203a280[] = "dFS_OpenFile";
-char data_0203a290[] = "dFS_ReadFile";
-char data_0203a2a0[] = "dFS_OpenFileFast";
-char data_0203a2b4[] = "dFS_ConvertPathToFileID";
+char gOpenFileFunctionName[] = "dFS_OpenFile";
+char gReadFileFunctionName[] = "dFS_ReadFile";
+char gOpenFileFastFunctionName[] = "dFS_OpenFileFast";
+char gConvertPathToFileIdFunctionName[] = "dFS_ConvertPathToFileID";
 
 inline Vector::Vector() {}
 
@@ -204,7 +204,7 @@ u32 ConvertPathToFileIdOrHalt(FSFileID *a, const u8 *b) {
 
     c = FS_ConvertPathToFileID(a, b);
     if (c == 0) {
-        ExitThreadWithFunctionName(data_0203a2b4);
+        ExitThreadWithFunctionName(gConvertPathToFileIdFunctionName);
         HaltWithRegisters();
     }
     return c;
@@ -215,7 +215,7 @@ u32 OpenFileFastOrHalt(FSFile *a, FSFileID b) {
 
     c = FS_OpenFileFast(a, b);
     if (c == 0) {
-        ExitThreadWithFunctionName(data_0203a2a0);
+        ExitThreadWithFunctionName(gOpenFileFastFunctionName);
         HaltWithRegisters();
     }
     return c;
@@ -226,7 +226,7 @@ u32 OpenFileOrHalt(FSFile *a, const u8 *b) {
 
     c = FS_OpenFile(a, b);
     if (c == 0) {
-        ExitThreadWithFunctionName(data_0203a280);
+        ExitThreadWithFunctionName(gOpenFileFunctionName);
         HaltWithRegisters();
     }
     return c;
@@ -237,7 +237,7 @@ s32 ReadFileOrHalt(FSFile *a, void *b, s32 c) {
 
     d = FS_ReadFile(a, b, c);
     if (d != c) {
-        ExitThreadWithFunctionName(data_0203a290);
+        ExitThreadWithFunctionName(gReadFileFunctionName);
         HaltWithRegisters();
     }
     return d;
@@ -295,7 +295,7 @@ void ScreenTransition::SetupTransition(u8 mode, s32 isPositiveBrightness, s32 se
                 break;
             case 2:
                 if (TryInitModelSlotsWrapper(this) != 0) {
-                    data_02085a28 = 3;
+                    gTransitionModelSlotBits = 3;
                     G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 1, 62, 15, 15);
                     break;
                 }
@@ -339,7 +339,7 @@ void ScreenTransition::UpdateTransition() {
             }
             mLevel[i] = 0;
             mLevelFlags[i] = 0;
-            data_02085a28 &= ~(1 << i);
+            gTransitionModelSlotBits &= ~(1 << i);
             if (i != currentSlot) {
                 continue;
             }
@@ -365,7 +365,7 @@ void ScreenTransition::UpdateTransition() {
             }
             mLevel[i] = 0x1000;
             mLevelFlags[i] = 0x40;
-            data_02085a28 &= ~(1 << i);
+            gTransitionModelSlotBits &= ~(1 << i);
             if (i != currentSlot) {
                 continue;
             }

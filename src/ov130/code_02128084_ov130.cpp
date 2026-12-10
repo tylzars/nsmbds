@@ -42,7 +42,7 @@ Process *CreateLobbyKindScreen(void) {
 }
 
 s32 LobbyKindScreen::TryInitOnCreate() {
-    func_02024ee0();
+    DisableEachVramBankWrapper();
     GX_SetBankForBG(1);
     GX_SetBankForOBJ(2);
     GX_SetBankForSubBG(4);

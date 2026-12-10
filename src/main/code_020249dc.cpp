@@ -34,7 +34,7 @@ void func_02024ee8(void) {
     ResetDisplayRegisters();
 }
 
-void func_02024ee0(void) {
+void DisableEachVramBankWrapper(void) {
     DisableEachVramBank();
 }
 

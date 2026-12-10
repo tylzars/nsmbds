@@ -7272,7 +7272,8 @@ BOOL SlotPlayer::AdvanceSlopeRotation(s32 funcArgument) {
             mSpeedPerCall = 0;
             mMoveSpeed = 0;
             mVelocity.y = 0;
-            rotatedOffset = func_0200b2ac(mNegatedCenterOffsetX, mNegatedCenterOffsetY, mSlopeTiltAngle - mUnk_b50);
+            rotatedOffset =
+                ComputeRotatedPair(mNegatedCenterOffsetX, mNegatedCenterOffsetY, mSlopeTiltAngle - mUnk_b50);
             mPos.x = mUnk_b14 + rotatedOffset.mX;
             mPos.y = mStartCenterY + rotatedOffset.mY;
             if (mSlopeTiltAngle == 0) {
@@ -13450,7 +13451,7 @@ void SlotPlayer::RefreshCollidersByAnimation(s32 approachKind) {
             break;
         }
     }
-    tiltedOffset = func_0200b2ac(centerOffset.x, centerOffset.y, mSlopeTiltAngle);
+    tiltedOffset = ComputeRotatedPair(centerOffset.x, centerOffset.y, mSlopeTiltAngle);
     func_ov010_02107e44_inline3(&mCenterOffset, tiltedOffset.mX, tiltedOffset.mY, centerOffset.z);
     if (!func_ov010_02107e44_inline1(mPower, SLOT_PLAYER_STATE_POWER_TINY)) {
         if ((mUnk_780 & 0x200000) == 0) {

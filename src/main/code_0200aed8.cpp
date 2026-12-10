@@ -6,7 +6,7 @@
 #include "main/code_02006b64.h"
 #include "ov000/code_020a12dc.h"
 
-PlaneVector func_0200b2ac(s32 vectorX, s32 vectorY, s16 angle) {
+PlaneVector ComputeRotatedPair(s32 vectorX, s32 vectorY, s16 angle) {
     PlaneVector rotated;
     s32 angleIndex = (u16) angle >> 4;
     s32 firstFactor = data_02080304[angleIndex * 2];
@@ -20,7 +20,7 @@ PlaneVector func_0200b2ac(s32 vectorX, s32 vectorY, s16 angle) {
 }
 
 PlaneVector func_0200b288(PlaneVector *planeVector, s16 angle) {
-    return func_0200b2ac(planeVector->mX, planeVector->mY, angle);
+    return ComputeRotatedPair(planeVector->mX, planeVector->mY, angle);
 }
 
 void CopyMatrix(s32 *source, s32 *destination) {

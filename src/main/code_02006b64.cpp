@@ -918,7 +918,7 @@ void InitGlobalDefaults(void) {
     data_02085aa8 = -1;
     gCourseSetupFlags = 16;
     data_02085a24 = 0;
-    data_02085a28 = 0;
+    gTransitionModelSlotBits = 0;
     gKeySetting = 0;
     data_02085a90 = -1;
     data_02085aac = 0;

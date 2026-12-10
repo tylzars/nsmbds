@@ -43,7 +43,7 @@ void Collider::SetupCollider(WorldObject *owner, const ColliderParams *params, u
 }
 
 void Collider::SetRotatedOffset(s16 angle, s32 vectorX, s32 vectorY) {
-    PlaneVector rotated = func_0200b2ac(vectorX, vectorY, angle);
+    PlaneVector rotated = ComputeRotatedPair(vectorX, vectorY, angle);
     mParams.mOffsetX = rotated.mX;
     mParams.mOffsetY = rotated.mY;
 }

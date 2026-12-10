@@ -15,7 +15,7 @@ u8 data_02085a38;
 u8 gRememberedLowBits;
 u8 gRememberedWorldIndex;
 u8 gPendingCourseLowBits;
-u8 data_02085a28;
+u8 gTransitionModelSlotBits;
 u8 data_02085a24;
 u8 data_02085a20;
 u8 data_02085a1c;

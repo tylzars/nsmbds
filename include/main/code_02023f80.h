@@ -5,9 +5,9 @@
 
 struct Unk02010aa8;
 
-extern Unk02010aa8 data_0203d0f4;
-extern Unk02010aa8 data_0203d130;
-extern Unk02010aa8 data_0203d16c;
+extern Unk02010aa8 gMinigamesParentInfoRegion45;
+extern Unk02010aa8 gMinigamesParentInfoRegion4a;
+extern Unk02010aa8 gMinigamesParentInfoOtherRegion;
 
 void SetPlayableSeqCounts(void);
 void StopSeqsAndClearCountsExceptOne(void);
@@ -24,7 +24,7 @@ void SuspendAndAdvanceSound(void);
 void AddLinkLevelOamEntry(u32 tile, u32 palette);
 BOOL SetMinigamesGgidAndTryStartFakeScan(void);
 BOOL SetMinigamesGgidAndTryStartParent(void);
-void func_020246d0(void);
+void SetMinigamesGgidAndTryParentEntry(void);
 void RegisterTextScreenCallbacks(void);
 Unk02010aa8 *GetMinigamesParentInfoForRegionCode(void);
 u32 GetMinigamesGgidForRegionCode(void);
