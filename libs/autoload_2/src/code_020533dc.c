@@ -77,15 +77,15 @@ void SPLEmitter_EmitChildren(ParticleInstance *ptcl, Unk020536b0Owner *emtr, Par
 }
 
 static inline void func_020535f8_inline2(s16 x, s16 y) {
-    *((vu32 *) 0x04000490) = x >> 6 & 0x3ff | (y >> 6 & 0x3ff) << 10;
+    reg_G3_VTX_10 = x >> 6 & 0x3ff | (y >> 6 & 0x3ff) << 10;
 }
 
 static inline void func_020535f8_inline(s32 s, s32 t) {
-    *((vu32 *) 0x04000488) = (u16) (s >> 8) | (u16) (t >> 8) << 16;
+    reg_G3_TEXCOORD = (u16) (s >> 8) | (u16) (t >> 8) << 16;
 }
 
 void SPLUtil_DrawXYPlane(s32 texCoordU, s32 texCoordV, s32 centerX, s32 centerY) {
-    *((vu32 *) 0x04000500) = 1;
+    reg_G3_BEGIN_VTXS = 1;
     func_020535f8_inline(0, 0);
     func_020535f8_inline2(centerX - 0x1000, centerY + 0x1000);
     func_020535f8_inline(texCoordU, 0);
@@ -94,7 +94,7 @@ void SPLUtil_DrawXYPlane(s32 texCoordU, s32 texCoordV, s32 centerX, s32 centerY)
     func_020535f8_inline2(centerX + 0x1000, centerY - 0x1000);
     func_020535f8_inline(0, texCoordV);
     func_020535f8_inline2(centerX - 0x1000, centerY - 0x1000);
-    *((vu32 *) 0x04000504) = 0;
+    reg_G3_END_VTXS = 0;
 }
 
 static inline s32 func_02053540_inline(s32 c) {
@@ -103,20 +103,20 @@ static inline s32 func_02053540_inline(s32 c) {
 
 void SPLUtil_DrawXZPlane(s32 texCoordU, s32 texCoordV, s32 centerX, s32 centerZ) {
     u32 f;
-    *((vu32 *) 0x04000500) = 1;
-    *((vu32 *) 0x04000488) = 0;
+    reg_G3_BEGIN_VTXS = 1;
+    reg_G3_TEXCOORD = 0;
     f = texCoordV << 8;
     f >>= 16;
-    *((vu32 *) 0x04000490) = (s16) func_02053540_inline(centerX) >> 6 & 0x3ff | ((s16) (centerZ + 0x1000) >> 6 & 0x3ff)
+    reg_G3_VTX_10 = (s16) func_02053540_inline(centerX) >> 6 & 0x3ff | ((s16) (centerZ + 0x1000) >> 6 & 0x3ff)
                                                                                     << 20;
-    *((vu32 *) 0x04000488) = (u32) (texCoordU << 8) >> 16;
+    reg_G3_TEXCOORD = (u32) (texCoordU << 8) >> 16;
     f = (s32) f;
-    *((vu32 *) 0x04000490) = (s16) (centerX + 0x1000) >> 6 & 0x3ff | ((s16) (centerZ + 0x1000) >> 6 & 0x3ff) << 20;
-    *((vu32 *) 0x04000488) = (u32) (texCoordU << 8) >> 16 | f << 16;
-    *((vu32 *) 0x04000490) = (s16) (centerX + 0x1000) >> 6 & 0x3ff | ((s16) (centerZ - 0x1000) >> 6 & 0x3ff) << 20;
-    *((vu32 *) 0x04000488) = f << 16;
-    *((vu32 *) 0x04000490) = (s16) (centerX - 0x1000) >> 6 & 0x3ff | ((s16) (centerZ - 0x1000) >> 6 & 0x3ff) << 20;
-    *((vu32 *) 0x04000504) = 0;
+    reg_G3_VTX_10 = (s16) (centerX + 0x1000) >> 6 & 0x3ff | ((s16) (centerZ + 0x1000) >> 6 & 0x3ff) << 20;
+    reg_G3_TEXCOORD = (u32) (texCoordU << 8) >> 16 | f << 16;
+    reg_G3_VTX_10 = (s16) (centerX + 0x1000) >> 6 & 0x3ff | ((s16) (centerZ - 0x1000) >> 6 & 0x3ff) << 20;
+    reg_G3_TEXCOORD = f << 16;
+    reg_G3_VTX_10 = (s16) (centerX - 0x1000) >> 6 & 0x3ff | ((s16) (centerZ - 0x1000) >> 6 & 0x3ff) << 20;
+    reg_G3_END_VTXS = 0;
 }
 
 void func_02053484(s32 a, s32 b, Unk02053484 *c) {

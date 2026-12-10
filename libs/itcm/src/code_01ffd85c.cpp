@@ -8,8 +8,8 @@ void StartDmaTransferAndChannel0Dummy(u32 channelIndex, u32 source, u32 destinat
     vu32 *f;
 
     e = OS_DisableInterrupts();
-    f = (vu32 *) (0x040000b0 + channelIndex * 12);
-    ((vu32 *) (0x040000b0 + channelIndex * 12))[0] = source;
+    f = (vu32 *) ((u8 *) &reg_MI_DMA0SAD + channelIndex * 12);
+    ((vu32 *) ((u8 *) &reg_MI_DMA0SAD + channelIndex * 12))[0] = source;
     f[1] = destination;
     f[2] = control;
     reg_MI_DMA0SAD;
@@ -23,16 +23,16 @@ void StartDmaTransferAndChannel0Dummy(u32 channelIndex, u32 source, u32 destinat
 }
 
 void StartDmaTransferWithoutIrqDisable(u32 channelIndex, u32 source, u32 destination, u32 control) {
-    ((vu32 *) (0x040000b0 + channelIndex * 12))[0] = source;
-    ((vu32 *) (0x040000b0 + channelIndex * 12))[1] = destination;
-    ((vu32 *) (0x040000b0 + channelIndex * 12))[2] = control;
+    ((vu32 *) ((u8 *) &reg_MI_DMA0SAD + channelIndex * 12))[0] = source;
+    ((vu32 *) ((u8 *) &reg_MI_DMA0SAD + channelIndex * 12))[1] = destination;
+    ((vu32 *) ((u8 *) &reg_MI_DMA0SAD + channelIndex * 12))[2] = control;
 }
 
 void StartDmaTransferAndChannel0DummyWithoutIrqDisable(u32 channelIndex, u32 source, u32 destination, u32 control) {
     vu32 *f;
 
-    f = (vu32 *) (0x040000b0 + channelIndex * 12);
-    ((vu32 *) (0x040000b0 + channelIndex * 12))[0] = source;
+    f = (vu32 *) ((u8 *) &reg_MI_DMA0SAD + channelIndex * 12);
+    ((vu32 *) ((u8 *) &reg_MI_DMA0SAD + channelIndex * 12))[0] = source;
     f[1] = destination;
     f[2] = control;
     reg_MI_DMA0SAD;

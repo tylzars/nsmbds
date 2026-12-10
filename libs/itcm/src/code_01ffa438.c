@@ -32,16 +32,16 @@ void StartDmaTransfer(u32 channelIndex, u8 *source, u32 destination, u32 control
     u32 e;
 
     e = OS_DisableInterrupts();
-    ((vu32 *) (0x040000b0 + channelIndex * 12))[0] = (u32) source;
-    ((vu32 *) (0x040000b0 + channelIndex * 12))[1] = destination;
-    ((vu32 *) (0x040000b0 + channelIndex * 12))[2] = control;
+    ((vu32 *) ((u8 *) &reg_MI_DMA0SAD + channelIndex * 12))[0] = (u32) source;
+    ((vu32 *) ((u8 *) &reg_MI_DMA0SAD + channelIndex * 12))[1] = destination;
+    ((vu32 *) ((u8 *) &reg_MI_DMA0SAD + channelIndex * 12))[2] = control;
     OS_RestoreInterrupts(e);
 }
 
 void MIi_DMACallback(u32 arg) {
     u32 b;
     OS_DisableIrqMask(0x200000);
-    *((vu32 *) 0x04000600) = data_027e0414.mUnk_18 << 30 | *((vu32 *) 0x04000600) & ~0xc0000000;
+    reg_G3X_GXSTAT = data_027e0414.mUnk_18 << 30 | reg_G3X_GXSTAT & ~0xc0000000;
     OS_SetIrqFunction(0x200000, data_027e0414.mUnk_1c);
     b = data_027e0414.mUnk_14;
     data_027e0414.mUnk_00 = 0;

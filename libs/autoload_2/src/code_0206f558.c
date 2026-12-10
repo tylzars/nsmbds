@@ -142,7 +142,7 @@ void WmReceiveFifo(u32 tag, Unk0206f558M *callback, s32 err) {
                     p->mUnk_14c &= ~(1 << j);
                 }
                 p->mUnk_150 = m;
-                MI_CpuFill8(&data_02096b98, 0, 0x44);
+                MI_CpuFill8(&data_02096b98, 0, sizeof(data_02096b98));
                 data_02096b98.mUnk_00 = 0x82;
                 data_02096b98.mUnk_04 = i;
                 data_02096b98.mUnk_12 = j;

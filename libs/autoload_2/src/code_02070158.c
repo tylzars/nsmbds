@@ -95,7 +95,7 @@ s32 WM_SetPortCallback(u16 a, void (*b)(void *), void *c) {
     Unk0206f9e4 *w;
 
     if (b != NULL) {
-        MI_CpuFill8(&m, 0, 0x44);
+        MI_CpuFill8(&m, 0, sizeof(m));
         m.mUnk_00 = 0x82;
         m.mUnk_02 = 0;
         m.mUnk_04 = 25;

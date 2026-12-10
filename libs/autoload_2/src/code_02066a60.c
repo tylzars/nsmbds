@@ -1,6 +1,7 @@
 #include "code_02066a60.h"
 #include "code_01ffa438.h"
 #include "code_01ffd798.h"
+#include "registers.h"
 
 extern void MIi_CheckDma0SourceAddress(u32 a, const void *b, u32 c, u32 d);
 extern void MIi_CheckAnotherAutoDMA(u32 a, u32 b);
@@ -43,11 +44,11 @@ void MI_DmaFill32(u32 dmaNo, void *dest, u32 data, u32 size) {
     if (size == 0) {
         return;
     }
-    p = (vu32 *) (0x040000b0 + (dmaNo * 3 + 2) * 4);
+    p = &reg_MI_DMA0SAD + (dmaNo * 3 + 2);
     while (*p & 0x80000000) {
     }
     s = OS_DisableInterrupts();
-    *(vu32 *) (0x040000e0 + dmaNo * 4) = data;
+    *(&reg_MI_DMA0_CLR_DATA + dmaNo) = data;
     StartDmaTransferAndChannel0DummyWithoutIrqDisable(dmaNo, 0x040000e0 + dmaNo * 4, (u32) dest,
                                                       (size >> 2) | 0x85000000);
     OS_RestoreInterrupts(s);
@@ -62,7 +63,7 @@ void MI_DmaCopy32(u32 dmaNo, const void *src, void *dest, u32 size) {
     if (size == 0) {
         return;
     }
-    p = (vu32 *) (0x040000b0 + (dmaNo * 3 + 2) * 4);
+    p = &reg_MI_DMA0SAD + (dmaNo * 3 + 2);
     while (*p & 0x80000000) {
     }
     StartDmaTransferAndChannel0Dummy(dmaNo, (u32) src, (u32) dest, (size >> 2) | 0x84000000);
@@ -77,7 +78,7 @@ void MI_DmaCopy16(u32 dmaNo, const void *src, void *dest, u32 size) {
         return;
     }
     MIi_CheckDma0SourceAddress(dmaNo, src, size, 0);
-    p = (vu32 *) (0x040000b0 + (dmaNo * 3 + 2) * 4);
+    p = &reg_MI_DMA0SAD + (dmaNo * 3 + 2);
     while (*p & 0x80000000) {
     }
     StartDmaTransferAndChannel0Dummy(dmaNo, (u32) src, (u32) dest, (size >> 1) | 0x80000000);
@@ -98,12 +99,12 @@ void MI_DmaFill32Async(u32 dmaNo, void *dest, u32 data, u32 size, void (*callbac
     if (callback != 0) {
         OSi_EnterDmaCallback(dmaNo, callback, arg);
         s = OS_DisableInterrupts();
-        *(vu32 *) (0x040000e0 + dmaNo * 4) = data;
+        *(vu32 *) ((u32) &reg_MI_DMA0_CLR_DATA + dmaNo * 4) = data;
         StartDmaTransferWithoutIrqDisable(dmaNo, 0x040000e0 + dmaNo * 4, (u32) dest, (size >> 2) | 0xc5000000);
         OS_RestoreInterrupts(s);
     } else {
         s = OS_DisableInterrupts();
-        *(vu32 *) (0x040000e0 + dmaNo * 4) = data;
+        *(vu32 *) ((u32) &reg_MI_DMA0_CLR_DATA + dmaNo * 4) = data;
         StartDmaTransferWithoutIrqDisable(dmaNo, 0x040000e0 + dmaNo * 4, (u32) dest, (size >> 2) | 0x85000000);
         OS_RestoreInterrupts(s);
     }

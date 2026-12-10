@@ -382,10 +382,10 @@ void SPLUtil_SetTexture(ParticleTexture *tex) {
     func_02050aa4_inline(w.mFormat, 1, w.mSizeS, w.mSizeT, w.mWrapS, w.mWrapT, w.mColor0Transparent,
                          tex->mTextureVramAddr);
     func_02050aa4_inline2(tex->mPaletteVramAddr, w.mFormat);
-    *((vu32 *) 0x04000440) = 3;
-    *((vu32 *) 0x04000454) = 0;
+    reg_G3_MTX_MODE = 3;
+    reg_G3_MTX_IDENTITY = 0;
     func_02050aa4_inline3(tex->mWidth << 12, tex->mHeight << 12, 0);
-    *((vu32 *) 0x04000440) = 1;
+    reg_G3_MTX_MODE = 1;
 }
 
 void SPLUtil_SetTextureNop(void) {}

@@ -21,7 +21,7 @@ void G3X_InitTable(void) {
     i = a;
     if (i < 32) {
         do {
-            *((vu32 *) 0x040004d0) = a;
+            reg_G3_SHININESS = a;
             i = i + 1;
         } while (i < 32);
     }

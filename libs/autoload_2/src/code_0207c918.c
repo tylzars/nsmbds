@@ -52,19 +52,19 @@ void CTRDGi_InitModuleInfo(void) {
         return;
     }
     data_020980a8 = 1;
-    if ((*((vu16 *) 0x04000300) & 1) == 0) {
+    if ((reg_OS_PAUSE & 1) == 0) {
         return;
     }
     q = OS_SetIrqMask(0x40000);
-    e = *((vu16 *) 0x04000208);
-    *((vu16 *) 0x04000208) = 1;
+    e = reg_OS_IME;
+    reg_OS_IME = 1;
     CTRDGi_LockByProcessor(CTRDGi_Work[1], (Unk0207c81c *)&a);
-    x = (*((vu16 *) 0x04000204) & 0x8000) >> 15;
+    x = (reg_MI_EXMEMCNT & 0x8000) >> 15;
     CTRDGi_ChangeLatestAccessCycle((Unk0207c89c *) &b);
-    *((vu16 *) 0x04000204) &= ~0x8000;
+    reg_MI_EXMEMCNT &= ~0x8000;
     DC_InvalidateRange((u8 *) (&data_020980c0) + 0x80, 0x40);
     MI_DmaCopy16(1, (void *) 0x08000080, (u8 *) (&data_020980c0) + 0x80, 0x40);
-    *((vu16 *) 0x04000204) = *((vu16 *) 0x04000204) & ~0x8000 | x << 15;
+    reg_MI_EXMEMCNT = reg_MI_EXMEMCNT & ~0x8000 | x << 15;
     CTRDGi_RestoreAccessCycle((Unk0207c89c *) &b);
     CTRDGi_UnlockByProcessor(CTRDGi_Work[1], (Unk0207c81c *)&a);
     c = &((OSSystemWork *) 0x027ffc00)->mCartridgeModuleInfo;
@@ -83,8 +83,8 @@ void CTRDGi_InitModuleInfo(void) {
         WaitByLoop(1);
     }
 
-    *((vu16 *) 0x04000208);
-    *((vu16 *) 0x04000208) = e;
+    reg_OS_IME;
+    reg_OS_IME = e;
     OS_SetIrqMask(q);
 }
 

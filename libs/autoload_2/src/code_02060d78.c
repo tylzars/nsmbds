@@ -11,11 +11,11 @@ void GX_DispOn(void) {
     a = data_02094244;
     switch (a) {
         default:
-            *((vu32 *) 0x04000000) = *((vu32 *) 0x04000000) & ~0x30000 | a << 16;
+            reg_GX_DISPCNT = reg_GX_DISPCNT & ~0x30000 | a << 16;
             break;
 
         case 0:
-            *((vu32 *) 0x04000000) |= 0x10000;
+            reg_GX_DISPCNT |= 0x10000;
             break;
     }
 }

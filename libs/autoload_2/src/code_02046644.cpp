@@ -2514,7 +2514,7 @@ void StartParentBlockSession(u16 a, void (*b)(s32 a), void *(*c)(void *, s32, vo
         i = *(Unk0208b7c4 *volatile *) &data_0208b7c4;
         j = &i->mUnk_440_b;
         i->mUnk_00 = 1;
-        MI_CpuFill8(j, 0, 0x3570);
+        MI_CpuFill8(j, 0, sizeof(*j));
         DC_FlushRange(j, 0x3570);
         DC_WaitWriteBufferEmpty();
         l = j->mUnk_00c0;
@@ -2553,7 +2553,7 @@ void StartParentBlockSession(u16 a, void (*b)(s32 a), void *(*c)(void *, s32, vo
         l->mUnk_000 = j->mUnk_3544;
         j->mUnk_3544 = l;
         l->mUnk_084 = 1;
-        MI_CpuFill8(l, 0, 0x8c0);
+        MI_CpuFill8(l, 0, sizeof(*l));
         WBT_RegisterBlock((Unk02072fc4N *) l->mUnk_004, 0x20000, (void *) data_0208025c, i->mUnk_20,
                           data_0208b7c4->mUnk_24, 0);
         i->mUnk_0c = 1;
@@ -2782,7 +2782,7 @@ u32 TryInitWirelessWithTimeout(s32 a) {
     u64 t;
     data_0208b7dc = 1;
     MI_CpuFill8(gParticipantPresent, 0, 16);
-    MI_CpuFill8(data_0208c0c0, 0, 0x300);
+    MI_CpuFill8(data_0208c0c0, 0, sizeof(data_0208c0c0));
     data_0208b7b8 = 0;
     data_0208b798 = 0;
     data_0208b7e8 = 0;
@@ -2989,12 +2989,12 @@ void AddScannedParentDescription(Unk0208c0c0 *a) {
     }
     for (i = 0; i < data_0208b798; i++) {
         if (func_020472a8_inline(&data_0208c0c0[i], a)) {
-            MI_CpuCopy8(a, &data_0208c0c0[i], 0xc0);
+            MI_CpuCopy8(a, &data_0208c0c0[i], sizeof(Unk0208c0c0));
             return;
         }
     }
     if (data_0208b798 < 4) {
-        MI_CpuCopy8(a, &data_0208c0c0[data_0208b798], 0xc0);
+        MI_CpuCopy8(a, &data_0208c0c0[data_0208b798], sizeof(Unk0208c0c0));
         data_0208b798++;
     }
 }
@@ -3091,14 +3091,14 @@ u32 func_02046ecc(void *a) {
     u16 i;
     void *r;
 
-    MI_CpuCopy8(a, data_0208b8a0, 0x3e);
+    MI_CpuCopy8(a, data_0208b8a0, sizeof(data_0208b8a0));
     MI_CpuFill8(gParticipantPresent, 0, 16);
     if (GetWirelessState() == 5 && TryStepDataSharing(data_0208b8a0) != 0) {
         gParticipantCount = 0;
         for (i = 0; i < 4; i++) {
             r = (void *) GetSharedDataAddress(i);
             if (r != 0) {
-                MI_CpuCopy8(r, &gParticipantRecords[i], 0x3e);
+                MI_CpuCopy8(r, &gParticipantRecords[i], sizeof(ParticipantRecord));
                 gParticipantPresent[i] = 1;
                 gParticipantCount++;
             }
@@ -3354,7 +3354,7 @@ u32 TryStartFakeScan(u32 a) {
     gFakeScanActive = 1;
     gFakeScanState = 2;
     gFakeChildState = 20;
-    MI_CpuFill8(data_0208e7e0, 0, 0x1300);
+    MI_CpuFill8(data_0208e7e0, 0, sizeof(data_0208e7e0));
     data_0208b7d4 = a;
     SetParentGgid(a);
     if (TryInitWirelessWithTimeout(0) == 0) {

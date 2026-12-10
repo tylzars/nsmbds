@@ -64,7 +64,7 @@ void MBi_SetChildMPMaxSize(s32 a) {
 
 void MBi_SetParentPieceBuffer(Unk0207c414 *a) {
     req_buf = a;
-    MI_CpuFill8(a, 0, 540);
+    MI_CpuFill8(a, 0, sizeof(*a));
 }
 
 void MBi_ClearParentPieceBuffer(s32 a) {

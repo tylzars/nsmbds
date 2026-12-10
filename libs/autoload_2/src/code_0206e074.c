@@ -35,10 +35,10 @@ extern void CARD_InitPulledOutCallback(void);
 void CARDi_SetCardDma(void) {
     CARDiCommon *const d = &cardi_common;
     u32 a;
-    MIi_CardDmaCopy32(d->mDma, &(*((vu32 *) 0x04100010)), d->mDst, 0x200);
+    MIi_CardDmaCopy32(d->mDma, &reg_MI_MCD1, d->mDst, 0x200);
     a = (u32) d->mSrc;
     CARDi_SetRomOp(a >> 8 | 0xb7000000, a << 24);
-    *((vu32 *) 0x040001a4) = rom_stat.mCtrl;
+    reg_MI_MCCNT1 = rom_stat.mCtrl;
 }
 
 static inline void func_0206ee38_inline(void) {

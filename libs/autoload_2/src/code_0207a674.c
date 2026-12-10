@@ -404,7 +404,7 @@ void SetupFakeChild(Unk0207b6e4 *workBuffer, void *userRecord) {
         return;
     }
     mbf_initialize = 1;
-    MI_CpuFill8(workBuffer, 0, 0x5f20);
+    MI_CpuFill8(workBuffer, 0, sizeof(*workBuffer));
     mbf_work = workBuffer;
     workBuffer->mUnk_5f0e = 0;
     MI_CpuCopy8(userRecord, mbf_work->mUnk_05c4, 22);
@@ -668,7 +668,7 @@ s32 MB_FakeEntryToParent(u32 a) {
     MBi_WMSetBuffer(&mbf_work->mUnk_05a0);
     MBi_WMSetCallback(MBFi_WMCallback);
     MBFi_CommChangeChildState(1, 0);
-    MI_CpuCopy8(&p->mUnk_4c0, &mbf_work->mUnk_04c0, 0xc0);
+    MI_CpuCopy8(&p->mUnk_4c0, &mbf_work->mUnk_04c0, sizeof(p->mUnk_4c0));
     MBi_WMStartConnect(&mbf_work->mUnk_04c0);
     return 1;
 }
@@ -927,7 +927,7 @@ s32 MB_FakeGetParentBssDesc(u32 index, void *destination) {
         OS_RestoreInterrupts(e);
         return 0;
     }
-    MI_CpuCopy8(&p->mUnk_4c0, destination, 0xc0);
+    MI_CpuCopy8(&p->mUnk_4c0, destination, sizeof(p->mUnk_4c0));
     OS_RestoreInterrupts(e);
     return 1;
 }

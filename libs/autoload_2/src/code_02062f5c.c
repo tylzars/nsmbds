@@ -1,5 +1,6 @@
 #include "code_02062f5c.h"
 #include "code_02060f04.h"
+#include "registers.h"
 
 #include "autoload_3/data_02094248.h"
 #include "autoload_3/data_02094264.h"
@@ -31,11 +32,11 @@ void func_02062f5c(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g, MtxFx44 *h) 
     if (f != 0x1000) {
         i = i * f / 0x1000;
     }
-    *((vu64 *) 0x04000290) = (u64) ((u32) i) << 32;
-    *((vu64 *) 0x04000298) = (u32) c;
+    reg_CP_DIV_NUMER = (u64) ((u32) i) << 32;
+    reg_CP_DIV_DENOM = (u32) c;
     if (g != 0) {
-        *((vu32 *) 0x04000440) = 0;
-        o = &(*((vu32 *) 0x04000458));
+        reg_G3_MTX_MODE = 0;
+        o = &reg_G3_MTX_LOAD_4x4;
     }
     if (h != 0) {
         h->mRows[0].y = 0;
@@ -52,8 +53,8 @@ void func_02062f5c(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g, MtxFx44 *h) 
         h->mRows[3].wComponent = 0;
     }
     j = FX_GetDivResult();
-    *((vu64 *) 0x04000290) = 0x100000000000ULL;
-    *((vu64 *) 0x04000298) = (u32) (d - e);
+    reg_CP_DIV_NUMER = 0x100000000000ULL;
+    reg_CP_DIV_DENOM = (u32) (d - e);
     if (g != 0) {
         *o = j;
         *o = 0;

@@ -1,5 +1,6 @@
 #include "code_02067330.h"
 #include "code_01ffa438.h"
+#include "registers.h"
 
 extern void MIi_CheckAnotherAutoDMA(u32 a, u32 b);
 extern void MIi_CheckDma0SourceAddress(u32 a, const void *b, u32 c, u32 d);
@@ -12,7 +13,7 @@ void MIi_CardDmaCopy32(u32 dmaNo, const void *src, void *dest, u32 size) {
     if (size == 0) {
         return;
     }
-    channel = (vu32 *) (0x040000b0 + (dmaNo * 3 + 2) * 4);
+    channel = &reg_MI_DMA0SAD + (dmaNo * 3 + 2);
     while (*channel & 0x80000000) {
     }
     StartDmaTransfer(dmaNo, src, (u32)dest, 0xaf000001);

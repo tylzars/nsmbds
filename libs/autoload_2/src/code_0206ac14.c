@@ -24,7 +24,7 @@ u32 FSi_CompareDigest(const Unk0206ae18 *expected, const u8 *data, u32 size) {
     u8 e[0x40];
     u32 f;
     u32 *g;
-    MI_CpuFill8(d, 0, 0x14);
+    MI_CpuFill8(d, 0, sizeof(d));
     MI_CpuCopy8(fsi_digest_key_ptr, e, fsi_digest_key_len);
     DGT_Hash2CalcHmac(d, data, size, e, fsi_digest_key_len);
     f = 0;
