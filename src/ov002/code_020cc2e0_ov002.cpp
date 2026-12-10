@@ -313,7 +313,7 @@ void EntryMenuProcess::AdvanceRowMenu() {
             if ((e & 0x10) != 0 || (e & 0x20) != 0) {
                 mUnk_20c ^= 1;
             }
-            data_02085ad4[0] = mUnk_20c;
+            gButtonLayouts[0] = mUnk_20c;
             break;
         }
         case ENTRY_MENU_PROCESS_ROW_LIVES: {

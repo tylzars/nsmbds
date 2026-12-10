@@ -172,10 +172,10 @@ void HeightBumpSurface::UpdateColumnHeights() {
     for (; bump < bumpEnd; bump++) {
         s32 bumpCenter = bump->mCenterX;
         s32 bumpHeight = bump->mHeight;
-        if (data_02085a98 != 0) {
+        if (gWrapLevel != 0) {
             s32 v9;
             s32 v7 = -0x3000;
-            u32 v8 = data_02085aa4;
+            u32 v8 = gWrapMask;
             s32 v10 = (bumpCenter & v8) - (mLeftX & v8);
             v9 = (v10 & v8) - 0x10000;
             for (s32 i = 0; i < 8; i++) {
@@ -227,7 +227,7 @@ s32 HeightBumpSurface::DrawObject() {
     func_ov000_020a04c0(&drawPos, NULL, 1);
     G3_LoadMtx43(&data_02085b20);
     mHeightBand.DrawWithHeights(&drawPos, mColumnHeights, mColumnCount, mLeftX, !isBumpActive);
-    if (data_02085a98 == 1) {
+    if (gWrapLevel == 1) {
         if ((drawPos.x >> 19) != 0) {
             drawPos.x -= 0x100000;
         } else {

@@ -178,11 +178,11 @@ s32 LineAttachment::TrySnapToLineByKindWithWrap(Unk0201cd7c *line, s32 topResult
     handlerEntry = &data_0208aebc.mUnk_00[lineKind][tableColumn];
     snapped = (this->*handlerEntry[0])(line, topResult, lineFlags, 0, extendEnds);
     if (snapped == 0) {
-        wrapMask = data_02085aa4;
+        wrapMask = gWrapMask;
         snapped = (this->*handlerEntry[0])(line, topResult, lineFlags, 1 + wrapMask, extendEnds);
     }
     if (snapped == 0) {
-        wrapMask = data_02085aa4;
+        wrapMask = gWrapMask;
         snapped = (this->*handlerEntry[0])(line, topResult, lineFlags, -(wrapMask + 1), extendEnds);
     }
     if (snapped != 0) {
@@ -230,7 +230,7 @@ s32 LineAttachment::TrySnapToSlopedLine(Unk0201cd7c *line, s32 topResult, u32 li
         }
     }
     Vector wrappedPosition = *position;
-    wrappedPosition.x &= data_02085aa4;
+    wrappedPosition.x &= gWrapMask;
     leftEnd = wrapOffset + line->mUnk_24;
     rightEnd = wrapOffset + line->mUnk_18;
     depthLimit = 0x8000;
@@ -331,7 +331,7 @@ s32 LineAttachment::TrySnapToRotatedLine(Unk0201cd7c *line, s32 topResult, u32 l
         }
     }
     Vector wrappedPosition = *position;
-    wrappedPosition.x &= data_02085aa4;
+    wrappedPosition.x &= gWrapMask;
     leftEnd = wrapOffset + line->mUnk_24;
     rightEnd = wrapOffset + line->mUnk_18;
     depthLimit = 0x8000;
@@ -451,7 +451,7 @@ BOOL LineAttachment::TrySnapToThreePartLine(Unk0201c1e4B *line, s32 topResult, s
     Vector wrappedPosition = *position;
     s32 lineHeight;
 
-    wrappedPosition.x &= data_02085aa4;
+    wrappedPosition.x &= gWrapMask;
     if (mLayer == line->mUnk_53 || mLayer == LINE_ATTACHMENT_LAYER_ANY || line->mUnk_53 == 0xff) {
         if ((lineFlags & 1) == 0 && mOwner != line->mUnk_04 && wrappedPosition.x > line->mUnk_24 &&
             wrappedPosition.x < line->mUnk_18) {
@@ -514,7 +514,7 @@ BOOL LineAttachment::TrySnapToCircleUpperHalf(Unk0201c1e4B *line, s32 b, s32 c, 
         }
     }
     Vector wrappedPosition = *position;
-    wrappedPosition.x &= data_02085aa4;
+    wrappedPosition.x &= gWrapMask;
     if (mLayer == line->mUnk_53 || mLayer == LINE_ATTACHMENT_LAYER_ANY || line->mUnk_53 == 0xff) {
         if (mOwner != line->mUnk_04) {
             UnkStruct_020030d8 offsetFromCenter;
@@ -596,7 +596,7 @@ BOOL LineAttachment::TrySnapToCircleLowerHalf(Unk0201c1e4B *line, s32 b, s32 c, 
         }
     }
     Vector wrappedPosition = *position;
-    wrappedPosition.x &= data_02085aa4;
+    wrappedPosition.x &= gWrapMask;
     if (mLayer == line->mUnk_53 || mLayer == LINE_ATTACHMENT_LAYER_ANY || line->mUnk_53 == 0xff) {
         if (mOwner != line->mUnk_04) {
             UnkStruct_020030d8 offsetFromCenter;
@@ -675,7 +675,7 @@ BOOL LineAttachment::TrySnapToFlatLineWithBounds(Unk0201c1e4B *line, s32 topResu
     }
     position = mPosition;
     Vector wrappedPosition(*position);
-    wrappedPosition.x &= data_02085aa4;
+    wrappedPosition.x &= gWrapMask;
     leftEnd = wrapOffset + line->mUnk_24;
     rightEnd = wrapOffset + line->mUnk_18;
     if (mLayer == line->mUnk_53 || mLayer == LINE_ATTACHMENT_LAYER_ANY || line->mUnk_53 == 0xff) {
@@ -805,7 +805,7 @@ void PointLine::CarryRidersAlongLine() {
                 y = (s32) (((s64) attachment->mLineDistance * sineValue + 0x800) >> 12);
                 if (!(u8) (attachment->mAttachFlags & LINE_ATTACHMENT_FLAG_X_NOT_CARRIED)) {
                     s32 t = mUnk_20.mX + x;
-                    position->x = (position->x & ~data_02085aa4) + (t & data_02085aa4);
+                    position->x = (position->x & ~gWrapMask) + (t & gWrapMask);
                 }
                 if (!(mLineFlags & POINT_LINE_FLAG_Y_NOT_CARRIED)) {
                     position->y = mUnk_20.mY + y;
@@ -898,7 +898,7 @@ void AngleLine::RefreshPointsFromOwner() {
     mUnk_38.mY = mUnk_20.mY;
     s = data_02080304[i];
     c = data_02080304[i + 1];
-    m = p->x & data_02085aa4;
+    m = p->x & gWrapMask;
     mUnk_14.mX = m + (mOffset.mX +
                       ((s32) (((s64) mEndDistance * c + 0x800) >> 12) - (s32) (((s64) mSideOffset * s + 0x800) >> 12)));
     mUnk_14.mY =
@@ -968,7 +968,7 @@ void TwoPointLine::RefreshPointsFromOwner() {
     p = &mOwner->mPos;
     mUnk_38.mX = mUnk_20.mX;
     mUnk_38.mY = mUnk_20.mY;
-    m = p->x & data_02085aa4;
+    m = p->x & gWrapMask;
     mUnk_20.mX = mLeftOffset.mX + m;
     mUnk_20.mY = mLeftOffset.mY + p->y;
     mUnk_14.mX = mRightOffset.mX + m;

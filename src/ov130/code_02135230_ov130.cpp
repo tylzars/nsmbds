@@ -278,7 +278,7 @@ void WindowFade::UpdateFade() {
         case 0:
             return;
         case WINDOW_FADE_STATE_FADING_IN: {
-            BOOL canAdvance = (data_020887fc != 8 || data_02088814 == 0);
+            BOOL canAdvance = (gConnectionState != 8 || gConnectionStep == 0);
             if (canAdvance != 0) {
                 mFadeLevel += mSpeedPerCall;
                 mSpeedPerCall += mAccelerationPerCall;
@@ -295,7 +295,7 @@ void WindowFade::UpdateFade() {
         case WINDOW_FADE_STATE_CLEAR:
             return;
         case WINDOW_FADE_STATE_FADING_OUT: {
-            BOOL canAdvance = (data_020887fc != 8 || data_02088814 == 0);
+            BOOL canAdvance = (gConnectionState != 8 || gConnectionStep == 0);
             if (canAdvance != 0) {
                 mFadeLevel += mSpeedPerCall;
                 mSpeedPerCall += mAccelerationPerCall;

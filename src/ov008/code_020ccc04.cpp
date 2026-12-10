@@ -60,8 +60,8 @@ s32 WorldSelectCamera::TryInitOnCreate() {
     NNS_G3dGlbMaterialColorDiffAmb(0x2954, 0x18c6, 0);
     NNS_G3dGlbMaterialColorSpecEmi(0x20a, 0x38c6, 0);
     NNS_G3dGlbPolygonAttr(0, 0, 2, 0, 0x1c, 0x800);
-    data_02085a74 = 0;
-    data_02085a78 = 1;
+    gSwapBuffersBit0 = 0;
+    gSwapBuffersBit1 = 1;
     mDistance = 0x113000;
     mPitchAngle = -0xb00;
     SetState(0);

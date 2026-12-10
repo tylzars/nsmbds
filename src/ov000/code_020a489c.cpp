@@ -990,7 +990,7 @@ s32 TileContact::TrySetTileBlock(s32 a, s32 b) {
 }
 
 u32 GetTileValueAt(u32 coordColumn, u16 coordRow) {
-    return gTileMapView->GetTileFlagsForSlot((u16) (coordColumn & ((s32) data_02085aa4 >> 12)), coordRow, gCurrentSlot);
+    return gTileMapView->GetTileFlagsForSlot((u16) (coordColumn & ((s32) gWrapMask >> 12)), coordRow, gCurrentSlot);
 }
 
 u32 TileContact::ClearDeltaRefreshTopContactWithLine() {
@@ -2362,7 +2362,7 @@ BOOL func_ov000_020a7684(u32 a, s32 b) {
 }
 
 u32 GetTileBitsAtWrappedPos(u32 a, s32 b, u32 c) {
-    u32 v = GetTileValueAt(((a & data_02085aa4) << 4) >> 16, -b >> 12);
+    u32 v = GetTileValueAt(((a & gWrapMask) << 4) >> 16, -b >> 12);
     return v & c;
 }
 

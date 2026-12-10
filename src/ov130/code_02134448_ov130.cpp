@@ -90,7 +90,7 @@ s32 HubScreen::TryInitOnCreate() {
     ResetPlayerTables();
     SetChoiceIndex(0);
     mState = 0;
-    for (s32 playerIndex = 0; playerIndex < data_02088804; playerIndex++) {
+    for (s32 playerIndex = 0; playerIndex < gPresentParticipantCount; playerIndex++) {
         mPlayerRows[playerIndex].InitPlayerRow(playerIndex, 0, 0);
     }
     HubButton *button = mHubButtons;
@@ -162,7 +162,7 @@ s32 HubScreen::AdvanceOnExecute() {
 }
 
 s32 HubScreen::DrawObject() {
-    for (s32 playerIndex = data_02088804 - 1; playerIndex >= 0; playerIndex--) {
+    for (s32 playerIndex = gPresentParticipantCount - 1; playerIndex >= 0; playerIndex--) {
         mPlayerRows[playerIndex].DrawItem();
     }
     HubButton *button = mHubButtons;
@@ -184,7 +184,7 @@ void StartMessageCycle(s32 textIndex, s32 count) {
 }
 
 void AdvanceMessageCycle(void) {
-    gMessageCycleTimer -= data_0203996c;
+    gMessageCycleTimer -= gIrqsPerFrame;
     if (gMessageCycleTimer != 0) {
         return;
     }
@@ -201,7 +201,7 @@ void AdvanceMessageCycle(void) {
 }
 
 void StorePlayerRankOrLast(u8 playerIndex, u8 rank) {
-    if (rank >= data_02088804 - 1) {
+    if (rank >= gPresentParticipantCount - 1) {
         gPlayerRanks[playerIndex] = 3;
     } else {
         gPlayerRanks[playerIndex] = rank;
@@ -234,7 +234,7 @@ void HubButton::DrawParentOrChildImage(s32 buttonIndex) {
         entryOffset = 2;
     }
     u8 imageIndex = gHubButtonImageIndices[buttonIndex + entryOffset];
-    AddOamEntriesToSecondList(data_02042590[imageIndex + mIsAlternateImage], mPosX, mPosY);
+    AddOamEntriesToSecondList(gOamSourceEntryTable[imageIndex + mIsAlternateImage], mPosX, mPosY);
 }
 
 BOOL HubButton::TryTakeHubPress() {

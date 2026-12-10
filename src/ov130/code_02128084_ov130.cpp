@@ -31,7 +31,7 @@
 
 static inline BOOL func_ov130_021282ec_inline(void) {
     BOOL v1 = 0;
-    if (data_020887fc != 0 && data_020887fc != 9) {
+    if (gConnectionState != 0 && gConnectionState != 9) {
         v1 = 1;
     }
     return v1;
@@ -156,7 +156,7 @@ void LobbyKindButton::InitLobbyKindButton(s32 buttonIndex) {
 inline UnkStruct_0203d2d0::~UnkStruct_0203d2d0() {}
 
 void LobbyKindButton::DrawItem() {
-    AddOamEntriesToSecondList(data_02042590[mImageIndex + mIsAlternateImage], mPosX, mPosY);
+    AddOamEntriesToSecondList(gOamSourceEntryTable[mImageIndex + mIsAlternateImage], mPosX, mPosY);
 }
 
 BOOL LobbyKindButton::TryTakeLobbyKindPress() {

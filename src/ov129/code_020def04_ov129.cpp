@@ -171,7 +171,7 @@ s32 UnkStruct_020def04::DrawObject() {
         DrawNumberPlusOneAndEntry(mRoundIndex, 222, 60, -1, 1);
     }
     if (mUnk_2400 == 1) {
-        if (mCurrentPlayer == data_020887f0) {
+        if (mCurrentPlayer == gOwnParticipantIndex) {
             if (mUnk_23fe == 1) {
                 DrawEntriesOnBoth(data_ov129_02120df0[0], data_0203bcd4 == 74 ? 24 : 38, data_0203bcd4 == 74 ? 96 : 160,
                                   -1, 1);
@@ -449,7 +449,7 @@ void UnkStruct_020def04::StartNextPlayer() {
     } else {
         mCurrentPlayer += 1;
     }
-    if (mCurrentPlayer >= data_02088804) {
+    if (mCurrentPlayer >= gPresentParticipantCount) {
         mCurrentPlayer = 0;
     }
     OpenButton(mCurrentPlayer + 28, 128, 184, 0, -1, 4);
@@ -560,7 +560,7 @@ void UnkStruct_020def04::AdvanceDraggingAndTakePieces() {
             mPiecesTakenCount += 1;
             if (mPiecesRemaining > 0) {
                 if (mPiecesTakenCount == 1) {
-                    if (mCurrentPlayer == data_020887f0) {
+                    if (mCurrentPlayer == gOwnParticipantIndex) {
                         mUnk_23fe = 1;
                     }
                 } else if (mPiecesTakenCount >= 3) {
@@ -629,7 +629,7 @@ void UnkStruct_020def04::StartResultTimerAndAdjustCounters() {
     mUnk_23ff = 1;
     mHandlerFunc = data_ov129_02119c4c_inline();
     for (s32 i = 0; i < 4; i++) {
-        if ((data_02088854[i] & 2) != 0) {
+        if ((gParticipantFlags[i] & 2) != 0) {
             if (mUnk_23fc == 1) {
                 if (mCurrentPlayer != i) {
                     mUnk_2434[i] = 0;
@@ -655,7 +655,7 @@ void UnkStruct_020def04::AdvanceTimerThenNextRoundOrEnd() {
         mResultTimer -= 1;
         if (mResultTimer == 0) {
             if (DoesAnotherRoundRemain()) {
-                u8 playerCount = data_02088804;
+                u8 playerCount = gPresentParticipantCount;
                 randomValue = AdvanceRandomAndSetCaller() >> 16;
                 mFirstPlayer = (randomValue & 0x7fff) * playerCount >> 15;
                 func_ov129_020b91cc(4);

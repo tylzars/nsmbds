@@ -43,20 +43,20 @@ BOOL IsBoundsOutsideViewWrapped(const Vector *position, const BoundsRect *bounds
     s32 v2 = gViewLeft[slotIndex];
     s32 v3 = gViewWidth[slotIndex] + o.x * 2;
     x = position->x + boundsRect->mOffsetX - o.x;
-    x &= data_02085aa4;
-    x -= data_02085aa4 + 1;
+    x &= gWrapMask;
+    x -= gWrapMask + 1;
     v1 = 0;
     if ((x - v2 + o.x * 2) <= (u32) v3) {
         v1++;
     }
-    x = x & data_02085aa4;
+    x = x & gWrapMask;
     if ((x - v2 + o.x * 2) <= (u32) v3) {
         v1++;
     }
-    if ((x - (v2 + (data_02085aa4 + 1)) + o.x * 2) <= (u32) v3) {
+    if ((x - (v2 + (gWrapMask + 1)) + o.x * 2) <= (u32) v3) {
         v1++;
     }
-    if ((x - (v2 - (data_02085aa4 + 1)) + o.x * 2) <= (u32) v3) {
+    if ((x - (v2 - (gWrapMask + 1)) + o.x * 2) <= (u32) v3) {
         v1++;
     }
     if (v1 == 0) {
@@ -157,7 +157,7 @@ void func_0200a9d0(void) {
         p->mProjectileMask = k[0];
         p->mUnk_12 = k[1];
         p->mUnk_14 = k[2];
-        func_0200a784(data_02085ad4[i], i);
+        func_0200a784(gButtonLayouts[i], i);
     }
 }
 

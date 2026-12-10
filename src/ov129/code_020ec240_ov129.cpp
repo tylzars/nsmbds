@@ -284,7 +284,7 @@ void MultiRisingTarget::Draw() {
         }
 
         case MULTI_RISING_TARGET_STATE_GAIN_PRESSED_LOWER: {
-            if (mPlayerIndex != data_020887f0) {
+            if (mPlayerIndex != gOwnParticipantIndex) {
                 DrawMatrixEntryOnLower(data_ov129_0211bc44[30], (mHomePos.mX >> 12) + (mOffset.mX >> 12),
                                        (mHomePos.mY >> 12) + (mOffset.mY >> 12) - 20, -1, 0, 0);
             }
@@ -334,7 +334,7 @@ void MultiRisingTarget::Draw() {
         }
 
         case MULTI_RISING_TARGET_STATE_PENALTY_PRESSED_LOWER: {
-            if (mPlayerIndex != data_020887f0) {
+            if (mPlayerIndex != gOwnParticipantIndex) {
                 DrawMatrixEntryOnLower(data_ov129_0211bc44[30], (mHomePos.mX >> 12) + (mOffset.mX >> 12),
                                        (mHomePos.mY >> 12) + (mOffset.mY >> 12) - 28, -1, 0, 0);
             }
@@ -515,7 +515,7 @@ void MultiPile::SetDropPosX(s32 dropColumn) {
 
 void MultiPlayerPiles::ClearPiles() {
     for (s32 i = 0; i < 4; i++) {
-        if ((data_02088854[i] & 2) != 0) {
+        if ((gParticipantFlags[i] & 2) != 0) {
             mPiles[i].Clear();
         }
     }
@@ -523,7 +523,7 @@ void MultiPlayerPiles::ClearPiles() {
 
 void MultiPlayerPiles::AdvancePiles() {
     for (s32 i = 0; i < 4; i++) {
-        if ((data_02088854[i] & 2) != 0) {
+        if ((gParticipantFlags[i] & 2) != 0) {
             mPiles[i].Advance();
         }
     }
@@ -531,7 +531,7 @@ void MultiPlayerPiles::AdvancePiles() {
 
 void MultiPlayerPiles::DrawPiles() {
     for (s32 i = 0; i < 4; i++) {
-        if ((data_02088854[i] & 2) != 0) {
+        if ((gParticipantFlags[i] & 2) != 0) {
             mPiles[i].Draw();
         }
     }
@@ -709,7 +709,7 @@ void UnkStruct_020ec240::ResetForStartCode(s32 a) {
         mTargets[i].Reset(&homePos);
     }
     mPlayerPiles.ClearPiles();
-    for (s32 j = 0; j < data_02088804; j++) {
+    for (s32 j = 0; j < gPresentParticipantCount; j++) {
         mPlayerPiles.SetDropPosXForPlayer(j, mEntriesAndCounters.mOffset.mX + mEntriesAndCounters.mEntries[j].mPosX);
     }
     mCountdownRemaining = 0;
@@ -776,7 +776,7 @@ void UnkStruct_020ec240::AdvanceRound() {
     }
     for (s32 i = 0; i < 20; i++) {
         mTargets[i].Advance();
-        for (s32 j = 0; j < data_02088804; j++) {
+        for (s32 j = 0; j < gPresentParticipantCount; j++) {
             s32 playerIndex = GetPlayerInOrder(j);
             if (mTargets[i].IsGainPressed(playerIndex) != 0) {
                 mTargets[i].EnterPressedState();

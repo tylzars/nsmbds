@@ -61,7 +61,7 @@ void MovingImage::StartMoveBetween(PlaneVector *startPos, PlaneVector *targetPos
 }
 
 PlaneVector UnkStruct_020c984c::GetDrawPos() {
-    if (mOwnerPlayer == data_020887f0) {
+    if (mOwnerPlayer == gOwnParticipantIndex) {
         return mPos;
     }
     return mDrawPos;
@@ -176,9 +176,9 @@ void UnkStruct_020c970c::ResetForStartCode(s32 a) {
     mNextRoundTimer = 0;
     mIsOtherPlayersShown = 0;
     for (s32 i = 0; i < 4; i++) {
-        if (data_02088854[i] & 2) {
+        if (gParticipantFlags[i] & 2) {
             mPlayerEntryPositions[i].mX = 0x10000;
-            if (i == data_020887f0) {
+            if (i == gOwnParticipantIndex) {
                 mPlayerEntryPositions[i].mY = 0x10000;
             } else {
                 mPlayerEntryPositions[i].mY = ComputePlayerEntryPosY(i) - 0x10000;
@@ -191,7 +191,7 @@ void UnkStruct_020c970c::ResetForStartCode(s32 a) {
 
 BOOL UnkStruct_020c970c::IsAnotherRoundAllowed() {
     for (s32 i = 0; i < 4; i++) {
-        if (data_02088854[i] & 2) {
+        if (gParticipantFlags[i] & 2) {
             if (mScores[i] <= 0) {
                 return 0;
             }
@@ -330,7 +330,7 @@ void UnkStruct_020c970c::AdvanceCardsAndTotalPosX() {
         mCards[i].AdvanceOpenProgressAndMove();
     }
     for (s32 i = 0; i < 4; i++) {
-        if (data_02088854[i] & 2) {
+        if (gParticipantFlags[i] & 2) {
             ApproachTargetValue(&mTotalPosX[i], mTotalTargetPosX[i], 0x4000);
         }
     }
@@ -359,7 +359,7 @@ s32 UnkStruct_020c970c::DrawObject() {
 
 void UnkStruct_020c970c::DrawHandsAndTotals() {
     for (s32 i = 0; i < 4; i++) {
-        if (data_02088854[i] & 2) {
+        if (gParticipantFlags[i] & 2) {
             if (mIsTotalVisibleByPlayer[i] != 0 && mHandCounts[i] >= 1) {
                 s32 totalColumn = mTotalPosX[i] / 4096;
                 if (totalColumn >= 232) {
@@ -387,7 +387,7 @@ void UnkStruct_020c970c::DrawPlayerEntriesAndScores() {
     void *v1 = 0;
     s32 v2 = 0;
     for (s32 i = 0; i < 4; i++) {
-        if ((data_02088854[i] & 2) && (i == data_020887f0 || mIsOtherPlayersShown != 0)) {
+        if ((gParticipantFlags[i] & 2) && (i == gOwnParticipantIndex || mIsOtherPlayersShown != 0)) {
             s32 entryColumn = mPlayerEntryPositions[i].mX >> 12;
             s32 entryRow = mPlayerEntryPositions[i].mY >> 12;
             DrawEntryByIndex(i, entryColumn, entryRow, -1, -1);
@@ -407,13 +407,13 @@ void UnkStruct_020c970c::DrawPlayerEntriesAndScores() {
 }
 
 void UnkStruct_020c970c::DrawCardAndDoneButtons() {
-    if (mExcludedPlayer == data_020887f0) {
+    if (mExcludedPlayer == gOwnParticipantIndex) {
         return;
     }
-    if (!IsInputOpenForPlayer(data_020887f0)) {
+    if (!IsInputOpenForPlayer(gOwnParticipantIndex)) {
         return;
     }
-    if (mCurrentPlayer != data_020887f0) {
+    if (mCurrentPlayer != gOwnParticipantIndex) {
         return;
     }
     if (mAfterActionTimer > 0) {
@@ -452,26 +452,26 @@ void UnkStruct_020c970c::DrawResultLinesAndNet() {
     s32 lineRow = 60;
     s32 localPlayer;
     for (s32 i = 0; i < 4; i++) {
-        if ((data_02088854[i] & 2) == 0) {
+        if ((gParticipantFlags[i] & 2) == 0) {
             continue;
         }
-        if (i == data_020887f0) {
+        if (i == gOwnParticipantIndex) {
             continue;
         }
         s32 totalColumn = 48;
         s32 difference;
-        if (mIsWinnerByPlayer[data_020887f0] == 1 && mIsWinnerByPlayer[i] == 0 ||
-            mIsWinnerByPlayer[data_020887f0] == 0 && mIsWinnerByPlayer[i] == 1) {
+        if (mIsWinnerByPlayer[gOwnParticipantIndex] == 1 && mIsWinnerByPlayer[i] == 0 ||
+            mIsWinnerByPlayer[gOwnParticipantIndex] == 0 && mIsWinnerByPlayer[i] == 1) {
             s32 digitShift = 0;
-            if (mIsWinnerByPlayer[data_020887f0] == 1 && ComputeHandTotal(i) <= 21 ||
-                mIsWinnerByPlayer[data_020887f0] == 0 && ComputeHandTotal(data_020887f0) <= 21) {
-                DrawNumberByDivision(48, lineRow, ComputeHandTotal(data_020887f0), 0, 0, 1, 60);
+            if (mIsWinnerByPlayer[gOwnParticipantIndex] == 1 && ComputeHandTotal(i) <= 21 ||
+                mIsWinnerByPlayer[gOwnParticipantIndex] == 0 && ComputeHandTotal(gOwnParticipantIndex) <= 21) {
+                DrawNumberByDivision(48, lineRow, ComputeHandTotal(gOwnParticipantIndex), 0, 0, 1, 60);
                 DrawMatrixEntryOnLowerAsIs(data_ov129_0211bc44[19], 64, lineRow, 0);
                 DrawEntriesOnLower(data_ov129_0211d4f8[i], 80, lineRow, -1, -1);
                 DrawNumberByDivision(112, lineRow, ComputeHandTotal(i), 0, 0, 1, 60);
                 DrawMatrixEntryOnLowerAsIs(data_ov129_0211bc44[29], 128, lineRow, 0);
                 totalColumn += 96;
-                localPlayer = data_020887f0;
+                localPlayer = gOwnParticipantIndex;
                 difference = ComputeHandTotal(localPlayer) - ComputeHandTotal(i);
                 if (difference < 0) {
                     difference = -difference;
@@ -480,7 +480,7 @@ void UnkStruct_020c970c::DrawResultLinesAndNet() {
                 if (ComputeHandTotal(i) > 21) {
                     DrawEntriesOnLower(data_ov129_0211d4f8[i], 64, lineRow, -1, -1);
                 } else {
-                    DrawEntriesOnLower(data_ov129_0211d4f8[data_020887f0], 64, lineRow, -1, -1);
+                    DrawEntriesOnLower(data_ov129_0211d4f8[gOwnParticipantIndex], 64, lineRow, -1, -1);
                 }
                 DrawEntriesOnLower(data_ov129_0211d4f8[4], 104, lineRow, -1, -1);
                 difference = 5;
@@ -490,15 +490,15 @@ void UnkStruct_020c970c::DrawResultLinesAndNet() {
                 digitShift += 16;
             }
             func_ov129_020b9194(totalColumn, lineRow, -1, -1);
-            if (mIsWinnerByPlayer[data_020887f0] == 1) {
+            if (mIsWinnerByPlayer[gOwnParticipantIndex] == 1) {
                 DrawMatrixEntryOnLowerAsIs(data_ov129_0211bc44[10], totalColumn + 16 + digitShift, lineRow, 0);
             } else {
                 DrawMatrixEntryOnLowerAsIs(data_ov129_0211bc44[16], totalColumn + 16 + digitShift, lineRow, 0);
             }
             DrawNumberByDivision(totalColumn + 48, lineRow, difference, 0, 0, 1, 0);
-            if (mIsWinnerByPlayer[data_020887f0] == 1 && ComputeHandTotal(data_020887f0) == 21) {
+            if (mIsWinnerByPlayer[gOwnParticipantIndex] == 1 && ComputeHandTotal(gOwnParticipantIndex) == 21) {
                 DrawMatrixEntryOnLowerAsIs(data_ov129_0211bc44[23], totalColumn + 64, lineRow, 0);
-                if (IsTwoCardHandAtLimit(data_020887f0)) {
+                if (IsTwoCardHandAtLimit(gOwnParticipantIndex)) {
                     DrawNumberByDivision(totalColumn + 80, lineRow, 3, 0, 0, 1, 0);
                 } else {
                     DrawNumberByDivision(totalColumn + 80, lineRow, 2, 0, 0, 1, 0);
@@ -550,10 +550,10 @@ void UnkStruct_020c970c::DrawNetAmountsByPlayer() {
     void *v3 = 0;
     s32 v4 = 0;
     for (s32 i = 0; i < 4; i++) {
-        if ((data_02088854[i] & 2) && i != data_020887f0) {
+        if ((gParticipantFlags[i] & 2) && i != gOwnParticipantIndex) {
             s32 netAmount = 0;
             for (s32 j = 0; j < 4; j++) {
-                if ((data_02088854[j] & 2) && i != j) {
+                if ((gParticipantFlags[j] & 2) && i != j) {
                     netAmount = netAmount + mAmountByWinnerAndLoser[i][j] - mAmountByWinnerAndLoser[j][i];
                 }
             }
@@ -590,7 +590,7 @@ void UnkStruct_020c970c::AdvanceUntilPlayerCycleEnds() {
 }
 
 void UnkStruct_020c970c::StartInitialHandOut() {
-    mDealer.StartShuffleThenDeal(4, data_02088804 * 2, &mHandedOutCardCount);
+    mDealer.StartShuffleThenDeal(4, gPresentParticipantCount * 2, &mHandedOutCardCount);
     mDealer.mUnk_2ea = 1;
     mDealer.mMode = 2;
     mHandlerFunc = &UnkStruct_020c970c::AdvanceInitialHandOut;
@@ -614,7 +614,7 @@ void UnkStruct_020c970c::AdvanceInitialHandOut() {
             OpenButton(mScoredRoundCount + 32, 128, 96, 0, -1, 4);
         }
     }
-    s32 playerCount = data_02088804;
+    s32 playerCount = gPresentParticipantCount;
     s32 placedCount = mPlacedCardCount;
     s32 receivingPlayer = placedCount % playerCount;
     if (receivingPlayer == playerCount) {
@@ -635,7 +635,7 @@ void UnkStruct_020c970c::AdvanceInitialHandOut() {
 void UnkStruct_020c970c::StartCardRequests() {
     mHandlerFunc = &UnkStruct_020c970c::AdvanceCardRequestOrDone;
     for (s32 i = 0; i < 4; i++) {
-        if (data_02088854[i] & 2) {
+        if (gParticipantFlags[i] & 2) {
             if (ComputeHandTotal(i) < 21) {
                 mAutoDoneTimers[i] = 0;
             } else {
@@ -648,7 +648,7 @@ void UnkStruct_020c970c::StartCardRequests() {
     mHandedOutCardCount = 0;
     mAfterActionTimer = 0;
     ShowPlayerBanner(mCurrentPlayer);
-    mIsTotalVisibleByPlayer[data_020887f0] = 1;
+    mIsTotalVisibleByPlayer[gOwnParticipantIndex] = 1;
 }
 
 void UnkStruct_020c970c::AdvanceCardRequestOrDone() {
@@ -659,7 +659,7 @@ void UnkStruct_020c970c::AdvanceCardRequestOrDone() {
         }
         s32 previousPlayer = mCurrentPlayer;
         s32 isAllDone = 1;
-        for (s32 i = 0; i < data_02088804; i++) {
+        for (s32 i = 0; i < gPresentParticipantCount; i++) {
             if (ComputeHandTotal(i) < 21) {
                 if (mIsDoneByPlayer[i] == 0) {
                     isAllDone = 0;
@@ -670,7 +670,7 @@ void UnkStruct_020c970c::AdvanceCardRequestOrDone() {
         if (isAllDone == 0) {
             do {
                 mCurrentPlayer++;
-                if (mCurrentPlayer >= data_02088804) {
+                if (mCurrentPlayer >= gPresentParticipantCount) {
                     mCurrentPlayer = 0;
                 }
             } while (mIsDoneByPlayer[mCurrentPlayer] == 1 && previousPlayer != mCurrentPlayer);
@@ -728,7 +728,7 @@ void UnkStruct_020c970c::AdvanceCardRequestOrDone() {
 void UnkStruct_020c970c::StartRevealHands() {
     mRevealTimer = 76;
     for (s32 i = 0; i < 4; i++) {
-        if (data_02088854[i] & 2) {
+        if (gParticipantFlags[i] & 2) {
             for (s32 j = 0; j < 208; j++) {
                 if (mHandCards[j][i] != 0) {
                     mHandCards[j][i]->SetFaceUpForAllPlayers();
@@ -746,7 +746,7 @@ void UnkStruct_020c970c::AdvanceTimerThenShowTotals() {
             return;
         }
         for (s32 i = 0; i < 4; i++) {
-            if (data_02088854[i] & 2) {
+            if (gParticipantFlags[i] & 2) {
                 mIsTotalVisibleByPlayer[i] = 1;
             }
         }
@@ -763,7 +763,7 @@ void UnkStruct_020c970c::RefreshWinnersAndAmounts() {
     mIsTie = 1;
     for (s32 i = 0; i < 4; i++) {
         mIsWinnerByPlayer[i] = 0;
-        if (data_02088854[i] & 2) {
+        if (gParticipantFlags[i] & 2) {
             s32 total = ComputeHandTotal(i);
             if (total <= 21 && total >= bestTotal) {
                 bestTotal = total;
@@ -778,7 +778,7 @@ void UnkStruct_020c970c::RefreshWinnersAndAmounts() {
 
     if (bestTotal != 0) {
         for (s32 i = 0; i < 4; i++) {
-            if (data_02088854[i] & 2) {
+            if (gParticipantFlags[i] & 2) {
                 if (ComputeHandTotal(i) != bestTotal || hasTwoCardBest != IsTwoCardHandAtLimit(i)) {
                     mIsTie = 0;
                     break;
@@ -796,7 +796,7 @@ void UnkStruct_020c970c::RefreshWinnersAndAmounts() {
 
     if (mIsTie == 0) {
         for (s32 i = 0; i < 4; i++) {
-            if (data_02088854[i] & 2) {
+            if (gParticipantFlags[i] & 2) {
                 if (ComputeHandTotal(i) == 21) {
                     if (hasTwoCardBest == 0 || IsTwoCardHandAtLimit(i) == 1) {
                         mIsWinnerByPlayer[i] = 1;
@@ -810,9 +810,9 @@ void UnkStruct_020c970c::RefreshWinnersAndAmounts() {
         }
 
         for (s32 i = 0; i < 4; i++) {
-            if (data_02088854[i] & 2) {
+            if (gParticipantFlags[i] & 2) {
                 for (s32 j = 0; j < 4; j++) {
-                    if (data_02088854[j] & 2 && i != j && mIsWinnerByPlayer[i] == 1 && mIsWinnerByPlayer[j] == 0) {
+                    if (gParticipantFlags[j] & 2 && i != j && mIsWinnerByPlayer[i] == 1 && mIsWinnerByPlayer[j] == 0) {
                         if (ComputeHandTotal(j) > 21) {
                             mAmountByWinnerAndLoser[i][j] = 5;
                         } else {
@@ -830,10 +830,10 @@ void UnkStruct_020c970c::RefreshWinnersAndAmounts() {
 
         s32 netAmount = 0;
         s32 j;
-        s32 localPlayer = data_020887f0;
+        s32 localPlayer = gOwnParticipantIndex;
         if (mIsWinnerByPlayer[localPlayer] == 1) {
             for (j = 0; j < 4; j++) {
-                if (data_02088854[j] & 2 && j != localPlayer) {
+                if (gParticipantFlags[j] & 2 && j != localPlayer) {
                     if (mIsWinnerByPlayer[j] == 0) {
                         netAmount += mAmountByWinnerAndLoser[localPlayer][j];
                     }
@@ -844,7 +844,7 @@ void UnkStruct_020c970c::RefreshWinnersAndAmounts() {
             mLocalNetAmount = netAmount;
         } else {
             for (winnerIndex = 0; winnerIndex < 4; winnerIndex++) {
-                if (data_02088854[winnerIndex] & 2 && winnerIndex != localPlayer) {
+                if (gParticipantFlags[winnerIndex] & 2 && winnerIndex != localPlayer) {
                     if (mIsWinnerByPlayer[winnerIndex] == 1) {
                         netAmount += mAmountByWinnerAndLoser[winnerIndex][localPlayer];
                     }
@@ -861,7 +861,7 @@ void UnkStruct_020c970c::RefreshWinnersAndAmounts() {
 
 void UnkStruct_020c970c::StartLocalResultSound() {
     mHandlerFunc = &UnkStruct_020c970c::StartWinnerHandBlink;
-    if (mIsWinnerByPlayer[data_020887f0] == 1) {
+    if (mIsWinnerByPlayer[gOwnParticipantIndex] == 1) {
         func_ov130_021232a8(NCS_SE_MGM_CASINO_WIN);
     } else {
         func_ov130_021232a8(NCS_SE_MGM_CASINO_BAD);
@@ -884,7 +884,7 @@ void UnkStruct_020c970c::AdvanceWinnerHandBlink() {
     }
     mBlinkTimer--;
     for (s32 i = 0; i < 4; i++) {
-        if (data_02088854[i] & 2) {
+        if (gParticipantFlags[i] & 2) {
             if (mIsWinnerByPlayer[i] == 1) {
                 if (mBlinkTimer % 60 < 30) {
                     mIsHandVisibleByPlayer[i] = 1;
@@ -926,7 +926,7 @@ void UnkStruct_020c970c::StartMoveWinnerEntries() {
 
 void UnkStruct_020c970c::AdvanceWinnerEntriesRight() {
     for (s32 i = 0; i < 4; i++) {
-        if ((data_02088854[i] & 2) && mIsWinnerByPlayer[i] == 1) {
+        if ((gParticipantFlags[i] & 2) && mIsWinnerByPlayer[i] == 1) {
             mPlayerEntryPositions[i].mX += 0x4000;
             if (mPlayerEntryPositions[i].mX >= 0x80000) {
                 mPlayerEntryPositions[i].mX = 0x80000;
@@ -985,7 +985,7 @@ void UnkStruct_020c970c::AdvanceTimerThenWinnerEntriesLeft() {
         return;
     }
     for (s32 i = 0; i < 4; i++) {
-        if ((data_02088854[i] & 2) && mIsWinnerByPlayer[i] == 1) {
+        if ((gParticipantFlags[i] & 2) && mIsWinnerByPlayer[i] == 1) {
             mPlayerEntryPositions[i].mX -= 0x4000;
             if (mPlayerEntryPositions[i].mX <= 0x10000) {
                 mPlayerEntryPositions[i].mX = 0x10000;
@@ -1018,7 +1018,7 @@ void UnkStruct_020c970c::AdvanceTimersThenNextRoundOrEnd() {
     if (IsAnotherRoundAllowed()) {
         if (mIsTie == 1) {
             ResetForStartCode(3);
-        } else if (mIsWinnerByPlayer[data_020887f0] == 1) {
+        } else if (mIsWinnerByPlayer[gOwnParticipantIndex] == 1) {
             ResetForStartCode(1);
         } else {
             ResetForStartCode(2);
@@ -1042,10 +1042,10 @@ void UnkStruct_020c970c::StartFinalEntryMove() {
 
 void UnkStruct_020c970c::AdvanceFinalEntryMove() {
     for (s32 i = 0; i < 4; i++) {
-        if (data_02088854[i] & 2) {
+        if (gParticipantFlags[i] & 2) {
             s32 finalFixedX = (16 + i * 64) << 12;
             mPlayerEntryPositions[i].mX += (finalFixedX - 0x10000) / 32;
-            if (i != data_020887f0) {
+            if (i != gOwnParticipantIndex) {
                 s32 entryFixedY = ComputePlayerEntryPosY(i) - 0x10000;
                 mPlayerEntryPositions[i].mY += (0x10000 - entryFixedY) / 32;
             }
@@ -1057,7 +1057,7 @@ void UnkStruct_020c970c::AdvanceFinalEntryMove() {
     }
     mHandlerFunc = &UnkStruct_020c970c::StartFinalTimer;
     for (s32 i = 0; i < 4; i++) {
-        if (data_02088854[i] & 2) {
+        if (gParticipantFlags[i] & 2) {
             mPlayerEntryPositions[i].mX = (16 + i * 64) << 12;
             mPlayerEntryPositions[i].mY = 0x10000;
         }
@@ -1084,8 +1084,8 @@ void UnkStruct_020c970c::StartFinalRankMessage() {
     RemoveButtonsOfKind(47);
     s32 isAllEqual = 1;
     for (s32 i = 0; i < 4; i++) {
-        if ((data_02088854[i] & 2) && i != data_020887f0) {
-            if (mScores[i] != mScores[data_020887f0]) {
+        if ((gParticipantFlags[i] & 2) && i != gOwnParticipantIndex) {
+            if (mScores[i] != mScores[gOwnParticipantIndex]) {
                 isAllEqual = 0;
             }
         }
@@ -1095,8 +1095,8 @@ void UnkStruct_020c970c::StartFinalRankMessage() {
     } else {
         s32 messageIndex = 13;
         for (s32 i = 0; i < 4; i++) {
-            if ((data_02088854[i] & 2) && i != data_020887f0) {
-                if (mScores[data_020887f0] < mScores[i]) {
+            if ((gParticipantFlags[i] & 2) && i != gOwnParticipantIndex) {
+                if (mScores[gOwnParticipantIndex] < mScores[i]) {
                     messageIndex++;
                 }
             }
@@ -1114,13 +1114,13 @@ void UnkStruct_020c970c::StartFinalRankMessage() {
 void UnkStruct_020c970c::NopHandler() {}
 
 s32 UnkStruct_020c970c::ComputePlayerEntryPosY(s32 playerIndex) {
-    if (playerIndex == data_020887f0) {
+    if (playerIndex == gOwnParticipantIndex) {
         return 0x90000;
     }
-    if (playerIndex < data_020887f0) {
-        return ((data_02088804 - 1 - playerIndex) * -64 + 32) << 12;
+    if (playerIndex < gOwnParticipantIndex) {
+        return ((gPresentParticipantCount - 1 - playerIndex) * -64 + 32) << 12;
     }
-    return ((data_02088804 - 1 - playerIndex) * -64 - 32) << 12;
+    return ((gPresentParticipantCount - 1 - playerIndex) * -64 - 32) << 12;
 }
 
 BOOL UnkStruct_020c970c::IsInputOpenForPlayer(s32 playerIndex) {
@@ -1227,7 +1227,7 @@ void UnkStruct_020c970c::AddDeckCardToHand(s32 playerIndex) {
     } else {
         card->SetFaceUpForAllPlayers();
     }
-    if (playerIndex == data_020887f0) {
+    if (playerIndex == gOwnParticipantIndex) {
         card->SetFaceUpForOwner();
     }
     mHandCounts[playerIndex]++;

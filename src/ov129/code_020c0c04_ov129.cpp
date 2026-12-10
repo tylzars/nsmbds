@@ -162,7 +162,7 @@ void RankRows::AdvanceRankAndPlaceRows() {
     if (mIsTimeMode == 0) {
         s32 highestValue;
         for (i = 0; i < 4; i++) {
-            if ((data_02088854[i] & 2) != 0) {
+            if ((gParticipantFlags[i] & 2) != 0) {
                 values[i] = GetCounterValueIfLive(i);
             } else {
                 values[i] = 0;
@@ -214,7 +214,7 @@ void RankRows::AdvanceRankAndPlaceRows() {
     } else if (mIsTimeMode == 1) {
         s32 timeRanks[4];
         for (b = 0; b < 4; b++) {
-            if ((data_02088854[b] & 2) != 0) {
+            if ((gParticipantFlags[b] & 2) != 0) {
                 timeValues[b] = mRows[b].mValue;
                 timeRanks[b] = -1;
             } else {
@@ -269,7 +269,7 @@ void RankRows::AdvanceRankAndPlaceRows() {
     }
     hasDifferentRank = 0;
     for (d = 1; d < 4; d++) {
-        if ((data_02088854[d] & 2) != 0 && mRows[0].mRank != mRows[d].mRank) {
+        if ((gParticipantFlags[d] & 2) != 0 && mRows[0].mRank != mRows[d].mRank) {
             hasDifferentRank = 1;
             break;
         }
@@ -279,10 +279,10 @@ void RankRows::AdvanceRankAndPlaceRows() {
         mIsAllTied = 1;
     }
     v6 = 0;
-    v7 = data_02088804;
+    v7 = gPresentParticipantCount;
     for (i = 0; i < 4; i++) {
         for (j = 0; j < 4; j++) {
-            if (i == mRows[j].mRank && (data_02088854[j] & 2) != 0) {
+            if (i == mRows[j].mRank && (gParticipantFlags[j] & 2) != 0) {
                 mRows[j].mPosY = v6 * gRankRowLayoutYByCount[v7 * 2 + 1] + gRankRowLayoutYByCount[v7 * 2];
                 v6++;
             }
@@ -305,7 +305,7 @@ void RankRows::AdvanceRevealFirst() {
     }
     mTimer = 48;
     for (s32 i = 0; i < 4; i++) {
-        if (mRows[i].mRank == 0 && (data_02088854[i] & 2) != 0) {
+        if (mRows[i].mRank == 0 && (gParticipantFlags[i] & 2) != 0) {
             mRows[i].mIsShown = 1;
             mRevealedCount++;
             func_ov130_021232a8(NCS_SE_MGS_TOUCH2);
@@ -321,7 +321,7 @@ void RankRows::AdvanceRevealSecond() {
     }
     s32 v1 = 0;
     for (s32 i = 0; i < 4; i++) {
-        if (mRows[i].mRank == 1 && (data_02088854[i] & 2) != 0) {
+        if (mRows[i].mRank == 1 && (gParticipantFlags[i] & 2) != 0) {
             mRows[i].mIsShown = 1;
             mRevealedCount++;
             func_ov130_021232a8(NCS_SE_MGS_TOUCH2);
@@ -344,7 +344,7 @@ void RankRows::AdvanceRevealThird() {
     mTimer = 48;
     s32 v1 = 0;
     for (s32 i = 0; i < 4; i++) {
-        if (mRows[i].mRank == 2 && (data_02088854[i] & 2) != 0) {
+        if (mRows[i].mRank == 2 && (gParticipantFlags[i] & 2) != 0) {
             mRows[i].mIsShown = 1;
             mRevealedCount++;
             func_ov130_021232a8(NCS_SE_MGS_TOUCH2);
@@ -364,7 +364,7 @@ void RankRows::AdvanceRevealFourth() {
     }
     s32 v1 = 0;
     for (s32 i = 0; i < 4; i++) {
-        if (mRows[i].mRank == 3 && (data_02088854[i] & 2) != 0) {
+        if (mRows[i].mRank == 3 && (gParticipantFlags[i] & 2) != 0) {
             mRows[i].mIsShown = 1;
             mRevealedCount++;
             func_ov130_021232a8(NCS_SE_MGS_TOUCH2);
@@ -387,7 +387,7 @@ void RankRows::AdvanceBlinkLocalRow() {
     mBlinkFrames++;
     if (mBlinkFrames >= 24) {
         mBlinkFrames = 0;
-        mRows[data_020887f0].mIsShown ^= 1;
+        mRows[gOwnParticipantIndex].mIsShown ^= 1;
     }
     mIsRevealDone = 1;
 }

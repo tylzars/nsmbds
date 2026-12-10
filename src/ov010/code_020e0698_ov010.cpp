@@ -920,7 +920,7 @@ s32 Goomba::DrawObject() {
     }
     AddMainOamEntriesScrolled(data_ov011_0212f2bc[mDrawIndex + imageSetOffset], position.x, position.y, drawFlags, 0, 3,
                               &drawScale, (u16) rotation.mAngleX, &rotationCenter, 0);
-    if (data_02085a98 == 1) {
+    if (gWrapLevel == 1) {
         BOOL shifted = FALSE;
         if (position.x < 0x10000) {
             position.x = position.x + 0x100000;

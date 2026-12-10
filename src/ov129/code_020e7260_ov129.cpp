@@ -365,7 +365,7 @@ void UnkStruct_020e7260::AdvanceResultState() {
     }
     mResultFrames++;
     if (mResultFrames == 32) {
-        u8 localPlayer = data_020887f0;
+        u8 localPlayer = gOwnParticipantIndex;
         gThirdKindX = 128;
         gThirdKindY = 160;
         if (mEntriesAndCounters.DoCounterValuesMatch()) {
@@ -729,7 +729,7 @@ void UnkStruct_020e7260::AdvancePieceTouch() {
         if (mLockouts[playerIndex].mTimer != 0) {
             continue;
         }
-        if (!func_ov129_020e933c_inline(playerIndex) || (data_02088854[playerIndex] & 2) == 0) {
+        if (!func_ov129_020e933c_inline(playerIndex) || (gParticipantFlags[playerIndex] & 2) == 0) {
             continue;
         }
         s32 targetOffsetHorizontal = data_0208b4c8[playerIndex].mX - (mPosX[mTargetNumberOrPlacedCount - 1] >> 12);
@@ -743,7 +743,7 @@ void UnkStruct_020e7260::AdvancePieceTouch() {
             } else if (mRoundIndex >= 5) {
                 soundTier = 1;
             }
-            if (playerIndex == data_020887f0) {
+            if (playerIndex == gOwnParticipantIndex) {
                 StartSound(NCS_SE_SYS_CORRECT_CHIME);
             } else {
                 StartSound(NCS_SE_VS_RIVAL_POINT);
@@ -1559,7 +1559,7 @@ void UnkStruct_020e7330::UpdateLiveItem() {
 void UnkStruct_020e7330::DrawLiveItem() {
     s32 positionHorizontal = mPos.mX >> 12;
     s32 markerVertical = (mTargetPos.mY + 65536) >> 12;
-    if (mPlayerIndex != data_020887f0) {
+    if (mPlayerIndex != gOwnParticipantIndex) {
         DrawMatrixEntryOnLowerAsIs(data_ov129_0211bc44[30], positionHorizontal, markerVertical, 0);
     }
     s32 clampedHorizontal;
@@ -1622,7 +1622,7 @@ void UnkStruct_020e7368::UpdateLiveItem() {
 void UnkStruct_020e7368::DrawLiveItem() {
     s32 positionHorizontal = mPos.mX >> 12;
     s32 markerVertical = (mTargetPos.mY - 196608) >> 12;
-    if (mPlayerIndex != data_020887f0) {
+    if (mPlayerIndex != gOwnParticipantIndex) {
         DrawMatrixEntryOnLowerAsIs(data_ov129_0211bc44[30], positionHorizontal, markerVertical, 0);
     }
     s32 clampedHorizontal;

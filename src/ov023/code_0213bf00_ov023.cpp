@@ -436,7 +436,7 @@ void Sanbo::ReactToEnemyContact() {
 void Sanbo::ReactToProjectile() {
     if (mContactSegmentIndex == 0) {
         Vector a = ComputeVectorSum(mPos, mSegmentOffsets[mContactSegmentIndex]);
-        a.x = a.x & data_02085aa4;
+        a.x = a.x & gWrapMask;
         ReactiveObject *b = (ReactiveObject *) CreateWithStartValues(PROCESS_KIND_COIN, 5, &a, 0, 0, 0);
         if (b != 0) {
             b->mPos.x = b->mPos.x - 0x8000;

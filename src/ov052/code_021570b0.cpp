@@ -101,7 +101,7 @@ s32 OpponentSearchScreen::TryInitOnCreate() {
     data_02087700 = 0;
     LoadFileTableToObjVramOnce(0);
     LoadCompressedFileInto(FILE_UISTUDIO_D_2D_UI_O_2P_GAME_BOOT_O_UD_NCL_BIN, OBJ_PLTT_PTR);
-    data_02085a88 = 24;
+    gDispcntLayerBits = 24;
     reg_G2_BG3CNT = (reg_G2_BG3CNT & ~3) | 3;
     reg_G2_BG3OFS = 0;
     reg_G2_BG3CNT = reg_G2_BG3CNT & ~0x40;
@@ -136,7 +136,7 @@ s32 OpponentSearchScreen::TryInitOnCreate() {
     }
     mFoundIndex = 0;
     mValueExchange.SetupBuffersAndHandler(2, ReceiveSlotValueCallback, this);
-    mSentValue = data_02085ad4[0];
+    mSentValue = gButtonLayouts[0];
     mUnk_21d = data_02088bdc.mSlotIndexBlock.mCaptureOutputLevel;
     mReceivedMask = 0;
     for (i = 0; i < 3; i++) {
@@ -239,7 +239,7 @@ void OpponentSearchScreen::SetPage(Page *page) {
 void OpponentSearchScreen::EnterInitialPage() {
     void *bnblFile = func_02009c64(FILE_UISTUDIO_UI_O_2P_GAME_BOOT_SELECT01_D_BNBL, 0);
     func_02004564(0, (Unk02003bf8E *) func_02009c64(FILE_UISTUDIO_UI_O_2P_GAME_BOOT_SELECT01_D_BNCL, 0), bnblFile);
-    reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | (data_02085a88 << 8);
+    reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | (gDispcntLayerBits << 8);
     reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | 0x1800;
     RefreshLabels();
     TryEnableWirelessOutsideConnection();
@@ -333,7 +333,7 @@ void OpponentSearchScreen::EnterSecondPage() {
     void *bnblFile = func_02009c64(FILE_UISTUDIO_UI_O_2P_GAME_BOOT_SELECT02_D_BNBL, 0);
     s32 messageIndex;
     func_02004564(0, (Unk02003bf8E *) func_02009c64(FILE_UISTUDIO_UI_O_2P_GAME_BOOT_SELECT02_D_BNCL, 0), bnblFile);
-    reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | (data_02085a88 << 8);
+    reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | (gDispcntLayerBits << 8);
     reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | 0x1800;
     messageIndex = 2;
     mTextPanel.SetupMainCanvasWithArgument(&messageIndex);
@@ -463,7 +463,7 @@ void OpponentSearchScreen::AdvanceThirdPage() {
     if (mStep == 0) {
         BOOL isLinkStateNotZeroEightOrNine = 0;
         BOOL isLinkStateNotZeroOrNine = 0;
-        u8 linkState = data_020887fc;
+        u8 linkState = gConnectionState;
         if (linkState != 0 && linkState != 9) {
             isLinkStateNotZeroOrNine = 1;
         }
@@ -537,7 +537,7 @@ void OpponentSearchScreen::AdvanceFourthPage() {
             return;
         }
         case 1:
-            if (IsMultiBootParentActive() != 0 && data_02088804 < 2) {
+            if (IsMultiBootParentActive() != 0 && gPresentParticipantCount < 2) {
                 StartSoundId(SE_SYS_DECIDE, 0);
                 mStep = 4;
                 return;
@@ -753,7 +753,7 @@ void OpponentSearchScreen::AdvanceConnectPage() {
     }
     switch (mStep) {
         case OPPONENT_SEARCH_CONNECT_STEP_WAIT_LINK_STATE_CHANGE: {
-            BOOL isLinkStateOne = data_020887fc == 1;
+            BOOL isLinkStateOne = gConnectionState == 1;
             if (isLinkStateOne) {
                 mCounter++;
                 if (mCounter >= 0x708) {
@@ -768,7 +768,7 @@ void OpponentSearchScreen::AdvanceConnectPage() {
         case OPPONENT_SEARCH_CONNECT_STEP_WAIT_LINK_CONNECTED: {
             BOOL isLinkConnected = data_02088800 == 2;
             if (isLinkConnected) {
-                if (data_02088804 != 2) {
+                if (gPresentParticipantCount != 2) {
                     gStatusBits |= 0x8000;
                     break;
                 }
@@ -911,7 +911,7 @@ BOOL OpponentSearchScreen::TryStartSearch() {
             started = SetGgidAndTryCreateMessageThread();
             break;
         case OPPONENT_SEARCH_KIND_FIND_ENTRY:
-            started = func_02010a3c();
+            started = SetGgidAndTryStartParentEntry();
             break;
         case OPPONENT_SEARCH_KIND_PARENT_SESSION:
             started = SetGgidAndTryStartParentSession(mSelectedCharacter);
@@ -936,10 +936,10 @@ u8 *OpponentSearchScreen::FindEntry() {
                 }
             }
         }
-    } else if (data_02088804 == 2) {
+    } else if (gPresentParticipantCount == 2) {
         s32 i;
         for (i = 1; i < 4; i++) {
-            ParticipantInfo *tableEntry = &data_02088850[i];
+            ParticipantInfo *tableEntry = &gParticipantInfos[i];
             u8 *flaggedEntry;
             if (tableEntry->mIsFilled != 0) {
                 flaggedEntry = (u8 *) tableEntry;
@@ -957,9 +957,9 @@ u8 *OpponentSearchScreen::FindEntry() {
 void OpponentSearchScreen::ReceiveSlotValue(s32 slotIndex) {
     u8 *deliveredValue = mValueExchange.mParticipantBuffers[slotIndex];
     if (mSearchKind == OPPONENT_SEARCH_KIND_PARENT_SESSION && slotIndex != 0) {
-        data_02085ad4[slotIndex] = data_02085ad4[0];
+        gButtonLayouts[slotIndex] = gButtonLayouts[0];
     } else {
-        data_02085ad4[slotIndex] = *deliveredValue;
+        gButtonLayouts[slotIndex] = *deliveredValue;
     }
     mReceivedMask |= 1 << slotIndex;
 }

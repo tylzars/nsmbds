@@ -63,7 +63,7 @@ s32 TwoPlayerCourseIntroScreen::TryInitOnCreate() {
     GX_SetGraphicsMode(1, 5, 1);
     reg_GX_POWCNT = reg_GX_POWCNT | 0x8000;
     reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x1000;
-    data_02085a88 = 0x10;
+    gDispcntLayerBits = 0x10;
     reg_G2_BG0CNT = reg_G2_BG0CNT & ~3;
     reg_G2_BG1CNT = (reg_G2_BG1CNT & ~3) | 3;
     reg_G2_BG2CNT = (reg_G2_BG2CNT & ~3) | 1;
@@ -97,7 +97,7 @@ s32 TwoPlayerCourseIntroScreen::Release() {
 void TwoPlayerCourseIntroScreen::NotifyEndRequested() {}
 
 s32 TwoPlayerCourseIntroScreen::DrawObject() {
-    if (data_0208ae54[data_020887f0] == 0) {
+    if (data_0208ae54[gOwnParticipantIndex] == 0) {
         func_0200421c(0, data_ov052_0215c3f8, 0, 0, 0, 0, 0, 0, 0, 0, 0);
     } else {
         func_0200421c(1, data_ov052_0215c418, 0, 0, 0, 0, 0, 0, 0, 0, 0);

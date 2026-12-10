@@ -25,15 +25,15 @@ void *gLinkLevelTiles[4][2] = {{data_0203bf1c, data_0203be1c},
 void ResetConnectionStateAndParentId(void) {
     OwnerInfo o;
 
-    data_020887fc = 0;
-    data_02088814 = 0;
+    gConnectionState = 0;
+    gConnectionStep = 0;
     data_02088800 = 0;
-    data_02088810 = 0;
-    data_02088804 = 1;
+    gIsMultiBootOrFakeScan = 0;
+    gPresentParticipantCount = 1;
     data_0208880c = 0;
-    data_020887f0 = 0;
+    gOwnParticipantIndex = 0;
     MI_CpuFill8(gParentId, 0xff, sizeof(gParentId));
-    MI_CpuFill8(data_02088854, 0, data_0208882c);
+    MI_CpuFill8(gParticipantFlags, 0, gMaxParticipantCount);
     data_02088834 = 0;
     OS_GetOwnerInfo(&o);
     data_020887e8 = o.mLanguage;
@@ -82,20 +82,20 @@ u32 TryEntryToParent(u32 a) {
             return 0;
         }
         MI_CpuCopy8(p[a].mUnk_04, gParentId, sizeof(gParentId));
-        data_02088814 = 1;
+        gConnectionStep = 1;
         return 1;
     }
     if (!func_02046fdc(a)) {
         gStatusBits = 1;
         return 0;
     }
-    data_02088814 = 1;
+    gConnectionStep = 1;
     data_02088844 = 0x1a4;
     return 1;
 }
 
 void func_0200f170(void) {
-    data_020887f0 = func_02046c28();
+    gOwnParticipantIndex = func_02046c28();
     data_02088800 = 1;
     data_020887f4 = 1;
     StartConnectionState(5);
@@ -110,16 +110,16 @@ void RunMessageThread(u32 a) {
     OSMessage m;
 
     while (1) {
-        if (!OS_ReceiveMessage(&data_020888b0, &m, 0)) {
-            if (data_02088808 != 0) {
+        if (!OS_ReceiveMessage(&gMessageThreadQueue, &m, 0)) {
+            if (gMessageThreadBusy != 0) {
                 OS_LockMutex((struct OSMutex *) &gMutexHolder);
-                data_02088808 = 0;
+                gMessageThreadBusy = 0;
                 ResetStagesIfChildAndThreadFlagOff();
                 OS_UnlockMutex((struct OSMutex *) &gMutexHolder);
             }
-            OS_ReceiveMessage(&data_020888b0, &m, 1);
+            OS_ReceiveMessage(&gMessageThreadQueue, &m, 1);
         }
-        data_02088808 = 1;
+        gMessageThreadBusy = 1;
         if (m == (OSMessage) 1) {
             RunQueuedCallback(&gCallbackQueue);
         } else if (m == (OSMessage) 2) {
@@ -129,29 +129,29 @@ void RunMessageThread(u32 a) {
 }
 
 void CreateMessageThread(void) {
-    OS_InitMessageQueue(&data_020888b0, data_02088884, 5);
-    data_0208886c = gCurrentHeap;
-    data_02088870 = (u8 *) AllocFromHeapExWrapper(gCurrentHeap, 0x1000, -4);
-    OS_CreateThread(&data_02088988, (void (*)(u32)) RunMessageThread, 0, data_02088870 + 0x1000, 0x1000, 15);
-    OS_SetThreadStackWarningOffset(&data_02088988, 1024);
-    SetThreadHeap(&data_02088988, gCurrentHeap);
-    OS_WakeupThreadDirect(&data_02088988);
-    data_020887ec = 1;
+    OS_InitMessageQueue(&gMessageThreadQueue, gMessageThreadQueueBuffer, 5);
+    gMessageThreadHeap = gCurrentHeap;
+    gMessageThreadStack = (u8 *) AllocFromHeapExWrapper(gCurrentHeap, 0x1000, -4);
+    OS_CreateThread(&gMessageThread, (void (*)(u32)) RunMessageThread, 0, gMessageThreadStack + 0x1000, 0x1000, 15);
+    OS_SetThreadStackWarningOffset(&gMessageThread, 1024);
+    SetThreadHeap(&gMessageThread, gCurrentHeap);
+    OS_WakeupThreadDirect(&gMessageThread);
+    gMessageThreadCreated = 1;
 }
 
 void DeleteMessageThread(void) {
-    if (data_020887ec == 0) {
+    if (gMessageThreadCreated == 0) {
         return;
     }
-    OS_JamMessage(&data_020888b0, (OSMessage) 2, 1);
-    while (OS_IsThreadTerminated(&data_02088988) == 0) {
+    OS_JamMessage(&gMessageThreadQueue, (OSMessage) 2, 1);
+    while (OS_IsThreadTerminated(&gMessageThread) == 0) {
     }
-    if (data_02088870 != NULL) {
-        FreeToHeapWrapper(data_0208886c, data_02088870);
-        data_02088870 = NULL;
+    if (gMessageThreadStack != NULL) {
+        FreeToHeapWrapper(gMessageThreadHeap, gMessageThreadStack);
+        gMessageThreadStack = NULL;
     }
-    data_02088808 = 0;
-    data_020887ec = 0;
+    gMessageThreadBusy = 0;
+    gMessageThreadCreated = 0;
 }
 
 s32 RunOrQueueCallbackWithStage(void (*a)(s32), s32 b, s32 c, u32 d) {
@@ -159,10 +159,10 @@ s32 RunOrQueueCallbackWithStage(void (*a)(s32), s32 b, s32 c, u32 d) {
     BOOL f = FALSE;
     BOOL t = FALSE;
 
-    if (data_020887fc != 0 && data_020887fc != 9) {
+    if (gConnectionState != 0 && gConnectionState != 9) {
         t = TRUE;
     }
-    if (t && data_020887fc != 8) {
+    if (t && gConnectionState != 8) {
         f = TRUE;
     }
 
@@ -173,7 +173,7 @@ s32 RunOrQueueCallbackWithStage(void (*a)(s32), s32 b, s32 c, u32 d) {
     entryIndex = QueueCallback(&gCallbackQueue, a, b, c);
     if (entryIndex >= 0) {
         RequestStage(d);
-        OS_SendMessage(&data_020888b0, (OSMessage) 1, 0);
+        OS_SendMessage(&gMessageThreadQueue, (OSMessage) 1, 0);
     }
     return entryIndex;
 }
@@ -182,7 +182,7 @@ BOOL IsQueuedCallbackDone(s32 a) {
     if (a >= 0) {
         return IsCallbackEntryDone(&gCallbackQueue, a);
     }
-    if (IsEveryCallbackEntryDone(&gCallbackQueue) && data_02088808 == 0) {
+    if (IsEveryCallbackEntryDone(&gCallbackQueue) && gMessageThreadBusy == 0) {
         return TRUE;
     }
     return FALSE;
@@ -192,10 +192,10 @@ void func_0200edd4(u32 a) {
     BOOL f = FALSE;
     BOOL t = FALSE;
 
-    if (data_020887fc != 0 && data_020887fc != 9) {
+    if (gConnectionState != 0 && gConnectionState != 9) {
         t = TRUE;
     }
-    if (t && data_020887fc != 8) {
+    if (t && gConnectionState != 8) {
         f = TRUE;
     }
 
@@ -209,7 +209,7 @@ void func_0200edd4(u32 a) {
 }
 
 void ResetStagesIfChildAndThreadFlagOff(void) {
-    if (data_02088808 != 0) {
+    if (gMessageThreadBusy != 0) {
         return;
     }
     if (!ConnectionMB_IsMultiBootChild()) {
@@ -230,7 +230,7 @@ void RequestStage(u32 a) {
     if (!ConnectionMB_IsMultiBootChild()) {
         return;
     }
-    if ((u8) (data_020887fc + 250) <= 1) {
+    if ((u8) (gConnectionState + 250) <= 1) {
         gRequestedStage = a;
     }
 }
@@ -262,8 +262,8 @@ BOOL IsAnyParticipantMultiBootChild(void) {
     s32 i;
     u8 n;
     ParticipantInfo *entry;
-    for (i = 0, n = data_0208882c; i < n; i++) {
-        entry = &data_02088850[i];
+    for (i = 0, n = gMaxParticipantCount; i < n; i++) {
+        entry = &gParticipantInfos[i];
         if (entry->mIsMultiBootChild != 0) {
             return TRUE;
         }
@@ -289,10 +289,10 @@ SharedRecord *FindParticipantRecordOrOwn(u32 a) {
     BOOL f = FALSE;
     BOOL t = FALSE;
 
-    if (data_020887fc != 0 && data_020887fc != 9) {
+    if (gConnectionState != 0 && gConnectionState != 9) {
         t = TRUE;
     }
-    if (t && data_020887fc != 8) {
+    if (t && gConnectionState != 8) {
         f = TRUE;
     }
 
@@ -301,12 +301,12 @@ SharedRecord *FindParticipantRecordOrOwn(u32 a) {
         if (p) {
             return p;
         }
-        if (a == data_020887f0) {
+        if (a == gOwnParticipantIndex) {
             return &gOwnParticipantRecord;
         }
         return NULL;
     }
-    if (a == data_020887f0) {
+    if (a == gOwnParticipantIndex) {
         return &gOwnParticipantRecord;
     }
     return NULL;
@@ -382,10 +382,10 @@ void UploadObjPltt(u32 a, u32 b, u32 c) {
     BOOL f = FALSE;
     BOOL t = FALSE;
 
-    if (data_020887fc != 0 && data_020887fc != 9) {
+    if (gConnectionState != 0 && gConnectionState != 9) {
         t = TRUE;
     }
-    if (t && data_020887fc != 8) {
+    if (t && gConnectionState != 8) {
         f = TRUE;
     }
 
@@ -402,15 +402,15 @@ void UploadObjPltt(u32 a, u32 b, u32 c) {
 void DrawLinkLevelTiles(u32 a, u32 b, u8 c) {
     u32 i;
 
-    if (!(data_02088818 & 2)) {
+    if (!(gConnectionInitBits & 2)) {
         return;
     }
     BOOL f = FALSE;
     BOOL t = FALSE;
-    if (data_020887fc != 0 && data_020887fc != 9) {
+    if (gConnectionState != 0 && gConnectionState != 9) {
         t = TRUE;
     }
-    if (t && data_020887fc != 8) {
+    if (t && gConnectionState != 8) {
         f = TRUE;
     }
     if (!f && !IsWirelessEnabled()) {
@@ -418,7 +418,7 @@ void DrawLinkLevelTiles(u32 a, u32 b, u8 c) {
     }
     i = GetLinkLevel();
     UploadObjTilePair(c ? HW_DB_OBJ_VRAM : OBJ_VRAM_PTR, gLinkLevelTiles[i][0], gLinkLevelTiles[i][1], a, c);
-    data_02088868(a, b);
+    gLinkLevelOamCallback(a, b);
 }
 
 u32 GetParticipantDownBits(u32 a) {

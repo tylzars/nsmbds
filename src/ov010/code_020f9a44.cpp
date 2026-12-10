@@ -91,7 +91,7 @@ void PathProgressTracker::ClearProgressMarker() {
 
 void PathProgressTracker::RefreshProgressFromPosition() {
     mProgress = ComputeProgress(GetContainingRectId(&mOwner->mPos));
-    data_02085ab8 = mProgress;
+    gRememberedProgress = mProgress;
 }
 
 static inline s16 ReadPointY(PathPoint *v7) {
@@ -138,7 +138,7 @@ s32 PathProgressTracker::ComputeProgress(u8 rectId) {
         while (1) {
             points = (PathPoint *) data_0208b168[11] + mPath->mFirstPointIndex;
             point = points + mSegmentIndex;
-            maskedX = mOwner->mPos.x & data_02085aa4;
+            maskedX = mOwner->mPos.x & gWrapMask;
             maskedX = (u32) maskedX;
             pointX = *((volatile s16 *) (&points[mSegmentIndex].mX));
             localOffset.mX = maskedX - (pointX << 12);

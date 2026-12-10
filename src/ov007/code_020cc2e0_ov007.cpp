@@ -40,7 +40,7 @@ s32 UnkStruct_020cc5d8::TryInitOnCreate() {
     GX_SetBankForOBJ(0x60);
     GX_SetBankForLCDC(8);
     GX_SetGraphicsMode(1, 0, 1);
-    data_02085a88 = 18;
+    gDispcntLayerBits = 18;
     reg_GX_DISPCNT = reg_GX_DISPCNT & ~0x7000000;
     reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x38000000) | 0x8000000;
     reg_G2_BG1CNT = reg_G2_BG1CNT & ~3;

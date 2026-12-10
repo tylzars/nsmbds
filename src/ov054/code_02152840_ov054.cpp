@@ -89,7 +89,7 @@ s32 CourseIntroScreen::TryInitOnCreate() {
     GX_SetGraphicsMode(1, 5, 1);
     reg_GX_POWCNT = reg_GX_POWCNT | 0x8000;
     reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x1000;
-    data_02085a88 = 0x10;
+    gDispcntLayerBits = 0x10;
     reg_G2_BG0CNT = reg_G2_BG0CNT & ~3;
     reg_G2_BG1CNT = (reg_G2_BG1CNT & ~3) | 3;
     reg_G2_BG2CNT = (reg_G2_BG2CNT & ~3) | 1;

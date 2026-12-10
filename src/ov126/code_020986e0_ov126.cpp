@@ -193,7 +193,7 @@ s32 PlainEntryPickScreen::TryInitOnCreate() {
     MIi_CpuClear16(0x3ff, G2S_GetBG0ScrPtr(), 0x800);
     MIi_CpuClear16(0x3ff, G2S_GetBG2ScrPtr(), 0x800);
     RefreshEntryScrollAndPalettes();
-    mPopupMenu.InitButtonsForSlot(data_020887f0);
+    mPopupMenu.InitButtonsForSlot(gOwnParticipantIndex);
     mState = PLAIN_ENTRY_PICK_STATE_SLIDE_IN_TABS;
     mScrollFixedPos.mX = 0;
     mScrollFixedPos.mY = 0;
@@ -809,10 +809,12 @@ void PlainEntryTab::DrawTab(BOOL isSelected) {
         imagePairIndex = 4;
     }
     if (isSelected != 0) {
-        AddOamEntriesToSecondListEx(data_02042590[imagePairIndex * 2 + 87], mPos.mX / 0x1000, mPos.mY / 0x1000, -1, 0);
+        AddOamEntriesToSecondListEx(gOamSourceEntryTable[imagePairIndex * 2 + 87], mPos.mX / 0x1000, mPos.mY / 0x1000,
+                                    -1, 0);
         return;
     }
-    AddOamEntriesToSecondListEx(data_02042590[imagePairIndex * 2 + 86], mPos.mX / 0x1000, mPos.mY / 0x1000, -1, 0);
+    AddOamEntriesToSecondListEx(gOamSourceEntryTable[imagePairIndex * 2 + 86], mPos.mX / 0x1000, mPos.mY / 0x1000, -1,
+                                0);
 }
 
 ProcessKind gPlainEntryPickScreenRecord = {CreatePlainEntryPickScreen, 0x153, 0x153};

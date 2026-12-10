@@ -29,12 +29,12 @@ u32 TileContact::FindUndersideContactsWithWrap(u32 requestFlags, s32 unusedOffse
 
     result = FindUndersideContacts(requestFlags, 0);
     if (result == 0) {
-        result = FindUndersideContacts(requestFlags, data_02085aa4 + 1);
+        result = FindUndersideContacts(requestFlags, gWrapMask + 1);
     }
     if (result != 0) {
         return result;
     }
-    return FindUndersideContacts(requestFlags, -(data_02085aa4 + 1));
+    return FindUndersideContacts(requestFlags, -(gWrapMask + 1));
 }
 
 u32 TileContact::FindUndersideContacts(u32 requestFlags, s32 wrapOffset) {
@@ -68,7 +68,7 @@ u32 TileContact::FindUndersideContacts(u32 requestFlags, s32 wrapOffset) {
         }
     }
     position = *mPosition;
-    position.x &= data_02085aa4;
+    position.x &= gWrapMask;
     mAttachedTo[1] = NULL;
     mNextAttached[1] = NULL;
     bounds = gBoundsListHead;
@@ -185,12 +185,12 @@ u32 TileContact::FindSideContactsWithWrap(u32 requestFlags, u32 side, s32 unused
 
     result = FindSideContacts(requestFlags, side, 0);
     if (result == 0) {
-        result = FindSideContacts(requestFlags, side, data_02085aa4 + 1);
+        result = FindSideContacts(requestFlags, side, gWrapMask + 1);
     }
     if (result != 0) {
         return result;
     }
-    return FindSideContacts(requestFlags, side, -(data_02085aa4 + 1));
+    return FindSideContacts(requestFlags, side, -(gWrapMask + 1));
 }
 
 u32 TileContact::FindSideContacts(u32 requestFlags, u32 side, s32 wrapOffset) {
@@ -215,7 +215,7 @@ u32 TileContact::FindSideContacts(u32 requestFlags, u32 side, s32 wrapOffset) {
         return 0;
     }
     position = *mPosition;
-    position.x &= data_02085aa4;
+    position.x &= gWrapMask;
     mAttachedTo[2] = NULL;
     mNextAttached[2] = NULL;
     bounds = gBoundsListHead;
@@ -348,7 +348,7 @@ u32 TileContact::FindSideContacts(u32 requestFlags, u32 side, s32 wrapOffset) {
         bounds = bounds->mNext;
     }
     if (result != 0) {
-        s32 t = mPosition->x & data_02085aa4;
+        s32 t = mPosition->x & gWrapMask;
         if (position.x >= t + 0x8000) {
             position.x = t + 0x8000;
         }
@@ -365,12 +365,12 @@ u32 TileContact::FindSideContactsInBoundsWithWrap(Bounds *bounds, u32 side, s32 
 
     result = FindSideContactsInBounds(bounds, side, 0);
     if (result == 0) {
-        result = FindSideContactsInBounds(bounds, side, data_02085aa4 + 1);
+        result = FindSideContactsInBounds(bounds, side, gWrapMask + 1);
     }
     if (result != 0) {
         return result;
     }
-    return FindSideContactsInBounds(bounds, side, -(data_02085aa4 + 1));
+    return FindSideContactsInBounds(bounds, side, -(gWrapMask + 1));
 }
 
 u32 TileContact::FindSideContactsInBounds(Bounds *bounds, u32 side, s32 wrapOffset) {
@@ -394,7 +394,7 @@ u32 TileContact::FindSideContactsInBounds(Bounds *bounds, u32 side, s32 wrapOffs
     position.x = positionPtr->x;
     position.y = positionPtr->y;
     position.z = positionPtr->z;
-    position.x &= data_02085aa4;
+    position.x &= gWrapMask;
     if (mDepthFilter != bounds->mDepthFilter && mDepthFilter != TILE_CONTACT_DEPTH_FILTER_ANY &&
         bounds->mDepthFilter != BOUNDS_DEPTH_FILTER_ANY) {
         goto end;
@@ -452,7 +452,7 @@ u32 TileContact::FindSideContactsInBounds(Bounds *bounds, u32 side, s32 wrapOffs
     }
 end:
     if (result != 0) {
-        s32 t = mPosition->x & data_02085aa4;
+        s32 t = mPosition->x & gWrapMask;
         if (position.x >= t + 0x8000) {
             position.x = t + 0x8000;
         }
@@ -513,7 +513,7 @@ BOOL TryAddToParentLists(TileContact *contact) {
 BOOL IsPointInsideAnyBoundsWithFilter(s32 pointX, s32 pointY, u32 depthFilter) {
     Bounds *bounds;
 
-    pointX &= data_02085aa4;
+    pointX &= gWrapMask;
     bounds = gBoundsListHead;
     while (bounds != NULL) {
         if (depthFilter == bounds->mDepthFilter) {
@@ -693,7 +693,7 @@ void Bounds::RemoveFromList() {
 
 void Bounds::RefreshBounds() {
     Vector *p = &mOwner->mPos;
-    s32 t = p->x & data_02085aa4;
+    s32 t = p->x & gWrapMask;
 
     mTopLeft.mX = mLocalTopLeft.mX + t;
     mTopLeft.mY = mLocalTopLeft.mY + p->y;

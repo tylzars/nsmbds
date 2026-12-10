@@ -173,7 +173,7 @@ s32 MultiFlyerShotScene::AdvanceOnExecute() {
             if (mEndTimer != 0) {
                 mEndTimer--;
                 if ((s16) mEndTimer <= 0) {
-                    u8 localPlayerIndex = data_020887f0;
+                    u8 localPlayerIndex = gOwnParticipantIndex;
                     if (mEntriesAndCounters.DoCounterValuesMatch()) {
                         func_ov129_020b91cc(12);
                     } else if (mEntriesAndCounters.IsCounterHighest(localPlayerIndex)) {
@@ -567,7 +567,7 @@ void MultiFlyerShotScene::DrawThrownShots() {
         if (mShots[i].mIsShown) {
             s32 column = mShots[i].mPosX >> 12;
             s32 row = mShots[i].mPosY >> 12;
-            if (data_020887f0) {
+            if (gOwnParticipantIndex) {
                 column = 256 - column;
                 row = -(row + 32);
             }
@@ -587,7 +587,7 @@ void MultiFlyerShotScene::ClearShotFlags() {
 void MultiFlyerShotScene::RefreshBandLines(s32 shotIndex) {
     if (mShots[shotIndex].mPosX != mShots[shotIndex].mPrevPosX ||
         mShots[shotIndex].mPosY != mShots[shotIndex].mPrevPosY) {
-        if (data_020887f0 == 0) {
+        if (gOwnParticipantIndex == 0) {
             if (mShots[shotIndex].mPlayerIndex == 0) {
                 MIi_CpuClear16(0, G2S_GetBG2CharPtr(), 0x6000);
             } else {
@@ -611,7 +611,7 @@ void MultiFlyerShotScene::RefreshBandLines(s32 shotIndex) {
             if (i == 0) {
                 endColumn = mShots[shotIndex].mPosX >> 12;
                 shotVertical = mShots[shotIndex].mPosY >> 12;
-                if (data_020887f0 == 0) {
+                if (gOwnParticipantIndex == 0) {
                     if (mShots[shotIndex].mPlayerIndex == 0) {
                         cursorColumn = 108;
                         cursorRow = 66;
@@ -658,7 +658,7 @@ void MultiFlyerShotScene::RefreshBandLines(s32 shotIndex) {
             } else {
                 endColumn = mShots[shotIndex].mPosX >> 12;
                 shotVertical = mShots[shotIndex].mPosY >> 12;
-                if (data_020887f0 == 0) {
+                if (gOwnParticipantIndex == 0) {
                     if (mShots[shotIndex].mPlayerIndex == 0) {
                         cursorColumn = 148;
                         cursorRow = 66;
@@ -823,7 +823,7 @@ void MultiFlyerShotScene::PlotBg2Block(s32 plotHorizontal, s32 pixelRow, s32 col
             blockRowOffset <<= 5;
             pixelRowOffset = (pixelVertical & 7) << 2;
             u8 *bitmapStart;
-            if (data_020887f0 & 1) {
+            if (gOwnParticipantIndex & 1) {
                 if (playerIndex) {
                     bitmapStart = SUB_BG2_CHAR_U8();
                 } else {
@@ -865,7 +865,7 @@ void MultiFlyerShotScene::ClearBandNearFixedPointOrReflected(s32 playerIndex) {
         return;
     }
     *bandShotNumber = 0;
-    if (!data_020887f0) {
+    if (!gOwnParticipantIndex) {
         if (playerIndex == 0) {
             MIi_CpuClear16(0, G2S_GetBG2CharPtr(), 0x6000);
         } else {
@@ -936,7 +936,7 @@ void MultiFlyerShotScene::DrawScorePopups() {
             s32 drawHorizontal = mScorePopups[i].mPosX >> 12;
             s32 drawVertical = mScorePopups[i].mPosY >> 12;
             s32 score = mScorePopups[i].mScore;
-            if (data_020887f0) {
+            if (gOwnParticipantIndex) {
                 drawHorizontal = 256 - drawHorizontal;
                 drawVertical = -(drawVertical + 32);
             }
@@ -1049,7 +1049,7 @@ void MultiFlyerShotScene::DrawBursts() {
             u8 imageIndex = mBursts[i].mImageIndex;
             drawVertical >>= 12;
             drawHorizontal >>= 12;
-            if (data_020887f0) {
+            if (gOwnParticipantIndex) {
                 drawVertical = -(drawVertical + 32);
                 drawHorizontal = 256 - drawHorizontal;
             }
@@ -1127,7 +1127,7 @@ void MultiFlyerShotScene::DrawFlyers() {
             drawVertical >>= 12;
             drawHorizontal >>= 12;
             imageIndex = direction + 2;
-            if (data_020887f0) {
+            if (gOwnParticipantIndex) {
                 drawVertical = -(drawVertical + 32);
                 drawHorizontal = 256 - drawHorizontal;
             }
@@ -1167,7 +1167,7 @@ void MultiFlyerShotScene::RemoveFlyerAndAddBurstIfShotNear(s32 flyerIndex) {
         mFlyerMarkers[mFlyers[flyerIndex].mMarkerIndex].mIsActive = 0;
         mFlyerMarkers[mFlyers[flyerIndex].mMarkerIndex].mIsShown = 0;
         u8 shotPlayerIndex = mShots[i].mPlayerIndex;
-        if (shotPlayerIndex && data_020887f0 || !shotPlayerIndex && !data_020887f0) {
+        if (shotPlayerIndex && gOwnParticipantIndex || !shotPlayerIndex && !gOwnParticipantIndex) {
             if (mFlyers[flyerIndex].mBonusIndex == 255) {
                 s32 soundOffset = mShots[i].mSentAwayCount;
                 if (soundOffset >= 4) {
@@ -1565,7 +1565,7 @@ void MultiFlyerShotScene::DrawBonuses() {
         if (mBonuses[i].mIsShown) {
             s32 drawHorizontal = mBonuses[i].mPosX >> 12;
             s32 drawVertical = mBonuses[i].mPosY >> 12;
-            if (data_020887f0) {
+            if (gOwnParticipantIndex) {
                 drawHorizontal = 256 - drawHorizontal;
                 drawVertical = -(drawVertical + 32);
             }
@@ -1607,14 +1607,14 @@ void MultiFlyerShotScene::StartBonusFloatAway(s32 flyerIndex, s32 bonusIndex) {
     mBonuses[bonusIndex].mUnk_10 = mBonuses[bonusIndex].mPosY;
     if ((mBonuses[bonusIndex].mPosY >> 12) < -16) {
         mBonuses[bonusIndex].mVelocityY = -256;
-        if (data_020887f0 & 1) {
+        if (gOwnParticipantIndex & 1) {
             func_ov130_021232a8(NCS_SE_VS_JUGEM_HIT_STAR_OK);
         } else {
             func_ov130_021232a8(NCS_SE_VS_JUGEM_HIT_STAR_NG);
         }
     } else {
         mBonuses[bonusIndex].mVelocityY = 256;
-        if (data_020887f0 & 1) {
+        if (gOwnParticipantIndex & 1) {
             func_ov130_021232a8(NCS_SE_VS_JUGEM_HIT_STAR_NG);
         } else {
             func_ov130_021232a8(NCS_SE_VS_JUGEM_HIT_STAR_OK);
@@ -1678,7 +1678,7 @@ void MultiFlyerShotScene::AdvanceFloatAwayThenAddBonus(s32 bonusIndex) {
         AddToCounterIfLive(2, 1000);
         AddScorePopup(mBonuses[bonusIndex].mPosX, mBonuses[bonusIndex].mPosY, 1000, 0);
     }
-    if (data_020887f0 != 0) {
+    if (gOwnParticipantIndex != 0) {
         func_ov130_021232a8(NCS_SE_VS_JUGEM_STAR_POINT);
     }
     AddBonusSparks(bonusIndex);
@@ -1686,7 +1686,7 @@ void MultiFlyerShotScene::AdvanceFloatAwayThenAddBonus(s32 bonusIndex) {
 
 void MultiFlyerShotScene::ResetBackgroundScroll() {
     mBackgroundScroll = 0;
-    if (data_020887f0 & 1) {
+    if (gOwnParticipantIndex & 1) {
         mBackgroundScrollPerCall = 0x800;
     } else {
         mBackgroundScrollPerCall = -0x800;
@@ -1745,7 +1745,7 @@ void MultiFlyerShotScene::DrawFlyerMarkers() {
             s32 drawHorizontal = mFlyerMarkers[i].mPosX >> 12;
             s32 drawVertical = mFlyerMarkers[i].mPosY >> 12;
             data_02080304_inline4(tiltMatrix, 0, mFlyerMarkers[i].mAngle);
-            if (data_020887f0 != 0) {
+            if (gOwnParticipantIndex != 0) {
                 drawVertical = -(drawVertical + 32);
                 drawHorizontal = 256 - drawHorizontal;
             }
@@ -1758,7 +1758,7 @@ void MultiFlyerShotScene::FollowFlyerAndRefreshTilt(s32 markerIndex) {
     AdvanceTiltEase(markerIndex);
     s32 flyerIndex = mFlyerMarkers[markerIndex].mFlyerIndex;
     mFlyerMarkers[markerIndex].mPosX = mFlyers[flyerIndex].mPosX;
-    if (data_020887f0 != 0) {
+    if (gOwnParticipantIndex != 0) {
         mFlyerMarkers[markerIndex].mPosY = mFlyers[flyerIndex].mPosY - 0x18000;
     } else {
         mFlyerMarkers[markerIndex].mPosY = mFlyers[flyerIndex].mPosY + 0x18000;
@@ -1770,7 +1770,7 @@ void MultiFlyerShotScene::func_ov129_020f1700(s32 a) {
     AdvanceTiltEase(a);
     s32 idx = mFlyerMarkers[a].mFlyerIndex;
     mFlyerMarkers[a].mPosX = mFlyers[idx].mPosX;
-    if (data_020887f0 != 0) {
+    if (gOwnParticipantIndex != 0) {
         mFlyerMarkers[a].mPosY = mFlyers[idx].mPosY - 0x18000;
     } else {
         mFlyerMarkers[a].mPosY = mFlyers[idx].mPosY + 0x18000;
@@ -1923,7 +1923,7 @@ void MultiFlyerShotScene::DrawBonusPuffs() {
         if (mBonusPuffs[i].mUnk_12 != 0) {
             s32 drawHorizontal = mBonusPuffs[i].mPosX >> 12;
             s32 drawVertical = mBonusPuffs[i].mPosY >> 12;
-            if (data_020887f0 != 0) {
+            if (gOwnParticipantIndex != 0) {
                 drawVertical = -(drawVertical + 32);
                 drawHorizontal = 256 - drawHorizontal;
             }
@@ -2006,7 +2006,7 @@ void MultiFlyerShotScene::DrawContactSparks() {
         if (mContactSparks[i].mUnk_11 != 0) {
             s32 drawHorizontal = mContactSparks[i].mPosX >> 12;
             s32 drawVertical = mContactSparks[i].mPosY >> 12;
-            if (data_020887f0 != 0) {
+            if (gOwnParticipantIndex != 0) {
                 drawVertical = -(drawVertical + 32);
                 drawHorizontal = 256 - drawHorizontal;
             }
@@ -2091,7 +2091,7 @@ void MultiFlyerShotScene::DrawBonusSparks() {
         if (mBonusSparks[i].mIsShown != 0) {
             s32 drawHorizontal = mBonusSparks[i].mPosX >> 12;
             s32 drawVertical = mBonusSparks[i].mPosY >> 12;
-            if (data_020887f0 != 0) {
+            if (gOwnParticipantIndex != 0) {
                 drawVertical = -(drawVertical + 32);
                 drawHorizontal = 256 - drawHorizontal;
             }

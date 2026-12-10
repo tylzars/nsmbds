@@ -122,7 +122,7 @@ void UnkStruct_020ba4b8::ClearSyncBit() {
 BOOL UnkStruct_020ba4b8::DoAllPlayersHaveFlag() {
     s32 i;
     for (i = 0; i < 4; i++) {
-        if (data_02088854[i] & 2) {
+        if (gParticipantFlags[i] & 2) {
             if ((GetParticipantByte(i, mReservedByte.mUnk_04) & 64) == 0) {
                 return 0;
             }
@@ -331,7 +331,7 @@ void UnkStruct_020ba4b8::func_ov129_020babf4() {
     }
     playerMask = 0;
     for (playerIndex = 0; playerIndex < 4; playerIndex++) {
-        if (data_02088854[playerIndex] & 2) {
+        if (gParticipantFlags[playerIndex] & 2) {
             if (GetParticipantByte(playerIndex, mReservedByte.mUnk_04) == 64) {
                 playerMask |= 1 << playerIndex;
             }
@@ -339,7 +339,7 @@ void UnkStruct_020ba4b8::func_ov129_020babf4() {
     }
     mTimer = 6;
     gShownPlayerMask = playerMask;
-    if (GetParticipantByte(data_020887f0, mReservedByte.mUnk_04) == 64) {
+    if (GetParticipantByte(gOwnParticipantIndex, mReservedByte.mUnk_04) == 64) {
         gSeqStartedLatch = 1;
         StartJingle(23);
         OpenButton(9, gFirstKindX, gFirstKindY, 0, -1, 15);
@@ -360,7 +360,7 @@ void UnkStruct_020ba4b8::AdvanceMaskSoundAndKindsByOwnByte() {
     }
     playerMask = 0;
     for (playerIndex = 0; playerIndex < 4; playerIndex++) {
-        if (data_02088854[playerIndex] & 2) {
+        if (gParticipantFlags[playerIndex] & 2) {
             if (GetParticipantByte(playerIndex, mReservedByte.mUnk_04) == 64) {
                 playerMask |= 1 << playerIndex;
             }
@@ -368,7 +368,7 @@ void UnkStruct_020ba4b8::AdvanceMaskSoundAndKindsByOwnByte() {
     }
     mTimer = 6;
     gShownPlayerMask = playerMask;
-    if (GetParticipantByte(data_020887f0, mReservedByte.mUnk_04) == 64) {
+    if (GetParticipantByte(gOwnParticipantIndex, mReservedByte.mUnk_04) == 64) {
         gSeqStartedLatch = 1;
         StartJingle(23);
         OpenButton(9, gFirstKindX, gFirstKindY, 0, -1, 15);
@@ -389,7 +389,7 @@ void UnkStruct_020ba4b8::AdvanceMaskSoundByOwnByteThenKind() {
     }
     playerMask = 0;
     for (playerIndex = 0; playerIndex < 4; playerIndex++) {
-        if (data_02088854[playerIndex] & 2) {
+        if (gParticipantFlags[playerIndex] & 2) {
             if (GetParticipantByte(playerIndex, mReservedByte.mUnk_04) == 64) {
                 playerMask |= 1 << playerIndex;
             }
@@ -397,7 +397,7 @@ void UnkStruct_020ba4b8::AdvanceMaskSoundByOwnByteThenKind() {
     }
     mTimer = 6;
     gShownPlayerMask = playerMask;
-    if (GetParticipantByte(data_020887f0, mReservedByte.mUnk_04) == 64) {
+    if (GetParticipantByte(gOwnParticipantIndex, mReservedByte.mUnk_04) == 64) {
         gSeqStartedLatch = 1;
         StartJingle(23);
     } else {
@@ -424,7 +424,7 @@ void UnkStruct_020ba4b8::AdvanceMaskKindThenSoundByOwnByte() {
     }
     playerMask = 0;
     for (playerIndex = 0; playerIndex < 4; playerIndex++) {
-        if (data_02088854[playerIndex] & 2) {
+        if (gParticipantFlags[playerIndex] & 2) {
             if (GetParticipantByte(playerIndex, mReservedByte.mUnk_04) == 64) {
                 playerMask |= 1 << playerIndex;
             }
@@ -433,7 +433,7 @@ void UnkStruct_020ba4b8::AdvanceMaskKindThenSoundByOwnByte() {
     mTimer = 6;
     gShownPlayerMask = playerMask;
     OpenButton(46, gThirdKindX, gThirdKindY, gKindLayer, -1, 0);
-    if (GetParticipantByte(data_020887f0, mReservedByte.mUnk_04) == 64) {
+    if (GetParticipantByte(gOwnParticipantIndex, mReservedByte.mUnk_04) == 64) {
         func_ov130_021232a8(NCS_SE_MGM_CASINO_WIN);
     } else {
         func_ov130_021232a8(NCS_SE_MGM_CASINO_BAD);
@@ -454,7 +454,7 @@ void UnkStruct_020ba4b8::AdvanceStoreBytesThenFinish() {
     s32 i;
     if (DoAllPlayersHaveSyncBit() != 0) {
         for (i = 0; i < 4; i++) {
-            if (data_02088854[i] & 2) {
+            if (gParticipantFlags[i] & 2) {
                 StorePlayerRankOrLast(i, GetParticipantByte(i, mReservedByte.mUnk_04) & ~64);
             }
         }
@@ -492,7 +492,7 @@ void UnkStruct_020ba4b8::AdvanceStoreBytesThenFinish() {
         return;
     }
     for (i = 0; i < 4; i++) {
-        if (data_02088854[i] & 2) {
+        if (gParticipantFlags[i] & 2) {
             StorePlayerRankOrLast(i, GetParticipantByte(i, mReservedByte.mUnk_04) & ~64);
         }
     }

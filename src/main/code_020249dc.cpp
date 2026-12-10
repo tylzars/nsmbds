@@ -121,7 +121,7 @@ s32 UnkStruct_0203d2d0::TryPassExecuteGate() {
             gEndHook = &gEndResetHook;
             c = 0;
             b = c;
-            d = data_020887fc;
+            d = gConnectionState;
             if (d != 0 && d != 9) {
                 b = 1;
             }

@@ -202,7 +202,7 @@ TitleMenu::~TitleMenu() {}
 s32 TitleMenu::TryInitOnCreate() {
     u16 a;
 
-    func_02010a84();
+    RegisterMessageScreenCallbacks();
     ShutDownConnection();
     reg_GX_DISPCNT = reg_GX_DISPCNT & ~0x1f00;
     mTitleSequence.InitVramLoadFilesAndEnterState(this);
@@ -232,7 +232,7 @@ s32 TitleMenu::TryInitOnCreate() {
         mIsSlotListReentered = 0;
         mStepTimer = 0;
         mSlotListSelected = 0;
-        mSecondRowFlag = data_02085ad4[0];
+        mSecondRowFlag = gButtonLayouts[0];
         mFirstRowLevel = data_02088bdc.mSlotIndexBlock.mCaptureOutputLevel;
         mIsBackEntry = 0;
         mBackButtonImageIndex = 0;
@@ -2084,7 +2084,7 @@ void TitleMenu::AdvanceButtonRowsSelectionInput() {
         func_02006444(mFirstRowLevel);
     }
     if (mSecondRowFlag != b) {
-        data_02085ad4[0] = mSecondRowFlag;
+        gButtonLayouts[0] = mSecondRowFlag;
         data_02088bdc.mSlotIndexBlock.mButtonLayout = mSecondRowFlag;
     }
 }
@@ -2740,7 +2740,7 @@ void TitleSequence::InitVramLoadFilesAndEnterState(TitleMenu *a) {
     GX_SetGraphicsMode(1, 5, 1);
     reg_GX_POWCNT |= 0x8000;
     GX_LoadBGPltt(data_ov009_020dbb88, 0, 2);
-    data_02085a88 = 31;
+    gDispcntLayerBits = 31;
     mFirstCharacterIndex = 0;
     if (data_ov009_020dbba8->mUnk_08 != 0) {
         mFirstCharacterIndex = data_02085a50;

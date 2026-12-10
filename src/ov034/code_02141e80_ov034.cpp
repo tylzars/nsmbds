@@ -64,7 +64,7 @@ void LoadNetNokonokoNsbmdAndTexPlttBase(void) {
     t = PTR_AT(Unk020207f4A, m, m->mOfsMat);
     NNSG3dResDictEntryHeader *e2 = PTR_AT(NNSG3dResDictEntryHeader, &t->mUnk_04, t->mUnk_04.mOfsEntry);
     x = PTR_AT(Unk020207f4B, t, e2->mUnk_04);
-    gNetNokonokoTexPlttBase = x->mUnk_1c;
+    gNetNokonokoTexPlttBase = x->mMatTexPlttBase;
 }
 
 BOOL LoadNetNokonokoFiles(void) {

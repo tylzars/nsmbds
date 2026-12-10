@@ -28,7 +28,7 @@
 #include "ov128/code_02100cf4_ov128.h"
 
 static inline BOOL func_ov128_020d5e14_inline() {
-    return data_020887fc != 8 || data_02088814 == 0;
+    return gConnectionState != 8 || gConnectionStep == 0;
 }
 
 UnkStruct_020d4b9c::UnkStruct_020d4b9c() {}

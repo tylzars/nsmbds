@@ -4934,7 +4934,7 @@ void TileMapView::CopyRowToBg2Screen(u16 b, u16 c) {
     u16 r;
     u16 *q;
 
-    m = data_02085aa4 >> 12;
+    m = gWrapMask >> 12;
     b &= m;
     p = data_ov000_020cad30;
     for (i = 0; i < 0x20; i++) {

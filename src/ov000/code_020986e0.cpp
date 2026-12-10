@@ -1384,9 +1384,9 @@ u32 AddStrikeAtTile(s32 strikeX, s32 strikeY) {
 
 BOOL ReactiveObject::func_ov000_0209ec28(s32 a, s32 b, s32 c, u8 d, u8 e) {
     BOOL r;
-    if (data_02085a98 == 1) {
-        b &= data_02085aa4;
-        a &= data_02085aa4;
+    if (gWrapLevel == 1) {
+        b &= gWrapMask;
+        a &= gWrapMask;
     }
     r = FALSE;
     if (d == 2) {
@@ -1429,7 +1429,7 @@ BOOL ResolveTileStrike(u32 a, s32 b, u32 c, s32 d, u8 e, u8 f, s8 g, u8 h) {
     Vector *q;
     Unk0209dab8A *s;
     u16 n;
-    a &= data_02085aa4;
+    a &= gWrapMask;
     if (g == -1) {
         if (d == 1 || d == 2) {
             WriteTileAndBreakBlock(a, b, c, d, e, g, h);
@@ -1517,7 +1517,7 @@ BOOL WriteTileAndBreakBlock(u32 a, s32 b, u32 c, s32 d, u8 e, s8 f, u8 g) {
     u16 w = 0;
     s32 k = 0;
 
-    a &= data_02085aa4;
+    a &= gWrapMask;
     if (f == -1) {
         f = 3;
     }
@@ -1549,7 +1549,7 @@ BOOL WriteTileAndBreakBlock(u32 a, s32 b, u32 c, s32 d, u8 e, s8 f, u8 g) {
 }
 
 void ClearTileCreateCoin(u32 a, u32 b, s32 c) {
-    a &= data_02085aa4;
+    a &= gWrapMask;
     if (c == -1) {
         c = 3;
     }
@@ -1602,7 +1602,7 @@ Unk0209dab8A *ReactiveObject::CreateContentObjectWithSound(Vector *a, u32 b, u32
 }
 
 void CreateFallingBlockOrPlatform(u32 a, s32 b, s32 c) {
-    u32 x = a & data_02085aa4;
+    u32 x = a & gWrapMask;
     Vector v;
     v.x = x;
     v.y = b;
@@ -1664,7 +1664,7 @@ void ReactiveObject::RemoveCoinsCreateSecondPickupCoin(BOOL a, BOOL b) {
     SetCollectedCoinCount(c, m);
     Vector v;
     v.x = mPos.x;
-    v.x &= data_02085aa4;
+    v.x &= gWrapMask;
     v.y = mPos.y;
     v.z = 0x80000;
     if (((SlotPlayer *) this)->mPower == SLOT_PLAYER_STATE_POWER_TINY || ((SlotPlayer *) this)->mPower == 0) {
@@ -1949,7 +1949,7 @@ BOOL ReactiveObject::TryRequestNetAttackContact(ReactiveObject *other) {
 
 void ReactiveObject::CreateCoinAtCenter() {
     Vector v = ComputeVectorSum(mPos, mCenterOffset);
-    v.x &= data_02085aa4;
+    v.x &= gWrapMask;
     ReactiveObject *p = (ReactiveObject *) CreateWithStartValues(PROCESS_KIND_COIN, 5, &v, 0, 0, 0);
     if (p != NULL) {
         p->mPos.x -= 0x8000;
@@ -2436,7 +2436,7 @@ void InitFogAndClearTables(void) {
         CreateEntryObjectsForSlot(0, 0);
         CreateEntryObjectsForSlot(1, 0);
     } else {
-        CreateEntryObjectsForSlot(data_020887f0, 0);
+        CreateEntryObjectsForSlot(gOwnParticipantIndex, 0);
     }
 }
 
@@ -2588,9 +2588,9 @@ BOOL IsEntryInSlotView(Unk0209b040A *a, Unk0209b040B *b, s32 c) {
     v3 = (j << 4) + halfV1;
     v4 = k + (v2 >> 1);
     if ((u8) (f & 0x20)) {
-        if (data_02085a98 != 1) {
+        if (gWrapLevel != 1) {
             i = c2 - v3;
-            l = data_02085aa4 + 1;
+            l = gWrapMask + 1;
             g = l >> 12;
             if (i < 0) {
                 i = -i;
@@ -2681,7 +2681,7 @@ void CreateEntriesAtEdge(EntryScanRange *a, s32 b, s32 c) {
             x1 = x0 + e->mUnk_04;
             y1 = y0 + e->mUnk_06;
             if ((u8) (data_0208b168[0]->mBits & 0x20)) {
-                m = data_02085aa4;
+                m = gWrapMask;
                 if (m != 0xfffff) {
                     x0 &= m >> 16;
                     x1 &= m >> 16;
@@ -2764,7 +2764,7 @@ void CreateEntryObjectsForSlotView(s32 a) {
     s32 m;
 
     if ((u8) (data_0208b168[0]->mBits & 0x20)) {
-        m = data_02085aa4;
+        m = gWrapMask;
         if (m != 0xfffff) {
             p5 &= m >> 16;
             p6 &= m >> 16;
@@ -2859,7 +2859,7 @@ void AdvanceEntryObjects(void) {
         return;
     }
     if (GetSlotCount() == 1) {
-        CreateEntryObjectsForSlotView(data_020887f0);
+        CreateEntryObjectsForSlotView(gOwnParticipantIndex);
         return;
     }
     DecrementEntryTimersAndClearFlags();
@@ -2933,7 +2933,7 @@ void CreateEntryObjectsByRectId(s32 slot) {
     w = x1 - x0;
     v10 = w >> 1;
     v11 = x0 + (w >> 1);
-    v12 = (s32) (data_02085aa4 + 1) >> 12;
+    v12 = (s32) (gWrapMask + 1) >> 12;
     v9 = h0 >> 1;
     v13 = v12 >> 1;
     if (p->mUnk_00 == 0xffff) {
@@ -2961,7 +2961,7 @@ void CreateEntryObjectsByRectId(s32 slot) {
                 if (z == rectId) {
                     if (p->mUnk_00 == 0x12a) {
                         if ((u8) (data_0208b168[0]->mBits & 0x20)) {
-                            if (data_02085aa4 != 0xfffff) {
+                            if (gWrapMask != 0xfffff) {
                                 h++;
                             }
                         }
@@ -2972,7 +2972,7 @@ void CreateEntryObjectsByRectId(s32 slot) {
                         v17 = (p->mUnk_02 + e->mUnk_08 << 4) + ((v15 = e->mUnk_04 << 4) >> 1);
                         v18 = (p->mUnk_04 + e->mUnk_0a << 4) + ((v16 = e->mUnk_06 << 4) >> 1);
                         if ((u8) (data_0208b168[0]->mBits & 0x20)) {
-                            if (data_02085a98 != 1) {
+                            if (gWrapLevel != 1) {
                                 d = v11 - v17;
                                 if (d < 0) {
                                     d = -d;
@@ -3078,7 +3078,7 @@ void CreateEntryObjectsFromRectTable(s32 slot) {
             h = 0;
             if (v1->mUnk_00 == 0x12a) {
                 if ((u8) (data_0208b168[0]->mBits & 0x20)) {
-                    if (data_02085aa4 != 0xfffff) {
+                    if (gWrapMask != 0xfffff) {
                         h++;
                     }
                 }
@@ -3538,7 +3538,7 @@ void ReactiveObject::PlaceAtCarrier(s32 a, s32 b, s32 c) {
     }
     carrier = GetObjectBySlot(mOwnerSlot);
     Vector attachPosition = carrier->GetAttachPosition();
-    attachPosition.x &= data_02085aa4;
+    attachPosition.x &= gWrapMask;
     data_0208b6e8 = carrier->mAttachMatrix;
     ConcatTranslationMatrix(&data_0208b6e8, c, b, a);
     mPos.x = attachPosition.x + data_0208b6e8.mRows[3].x;
@@ -4322,7 +4322,7 @@ BOOL ReactiveObject::IsObjectInRect(ReactiveObject *other, u32 rectId) {
     s32 rectRight = rectangle[0] + rectangle[2];
     s32 rectBottom = rectangle[1] - rectangle[3];
     Vector *otherPos = &other->mPos;
-    otherPos->x &= data_02085aa4;
+    otherPos->x &= gWrapMask;
     if (rectangle[0] <= otherPos->x && otherPos->x <= rectRight && rectangle[1] >= otherPos->y &&
         otherPos->y >= rectBottom) {
         return TRUE;

@@ -13,23 +13,28 @@
 #include "code_02066e98.h"
 #include "code_01ffa9a0.h"
 
-extern "C" char data_0203abd4[28] = "/ipl/d_2d_new_mario_ncg.bin";
-extern "C" char data_0203abb8[28] = "/ipl/d_2d_new_mario_ncl.bin";
+extern "C" char gIplNewMarioNcgPath[28] = "/ipl/d_2d_new_mario_ncg.bin";
+extern "C" char gIplNewMarioNclPath[28] = "/ipl/d_2d_new_mario_ncl.bin";
 extern "C" u16 data_0203abf0[16] = L"New\x30b9\x30fc\x30d1\x30fc\x30de\x30ea\x30aa\x30d6\x30e9\x30b6\x30fc\x30ba";
 extern "C" u16 data_0203ac10[22] = L"New Super Mario Bros.";
 extern "C" u16 data_0203ac3c[22] = L"New SUPER MARIO BROS.";
-extern "C" Unk02010aa8 data_0203ac68 = {
-    0, data_0203ac3c, data_0203ad6c, data_0203abd4, data_0203abb8, 0x800055, 2, 0, 0, {0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-                                                                                       0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-                                                                                       0, 0, 0, 0, 0, 0, 0, 0, 0, 0}};
-extern "C" Unk02010aa8 data_0203aca4 = {
-    0, data_0203abf0, data_0203ad1c, data_0203abd4, data_0203abb8, 0x42, 2, 0, 0, {0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-                                                                                   0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-                                                                                   0, 0, 0, 0, 0, 0, 0, 0, 0, 0}};
-extern "C" Unk02010aa8 data_0203ace0 = {
-    0, data_0203ac10, data_0203ade8, data_0203abd4, data_0203abb8, 0x400150, 2, 0, 0, {0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-                                                                                       0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-                                                                                       0, 0, 0, 0, 0, 0, 0, 0, 0, 0}};
+extern "C" Unk02010aa8 gParentSessionInfoRegion45 = {
+    0, data_0203ac3c, data_0203ad6c, gIplNewMarioNcgPath, gIplNewMarioNclPath, 0x800055, 2, 0, 0, {0, 0, 0, 0, 0, 0,
+                                                                                                   0, 0, 0, 0, 0, 0,
+                                                                                                   0, 0, 0, 0, 0, 0,
+                                                                                                   0, 0, 0, 0, 0, 0,
+                                                                                                   0, 0, 0, 0, 0, 0}};
+extern "C" Unk02010aa8 gParentSessionInfoRegion4a = {
+    0, data_0203abf0, data_0203ad1c, gIplNewMarioNcgPath, gIplNewMarioNclPath, 0x42, 2, 0, 0, {0, 0, 0, 0, 0, 0, 0, 0,
+                                                                                               0, 0, 0, 0, 0, 0, 0, 0,
+                                                                                               0, 0, 0, 0, 0, 0, 0, 0,
+                                                                                               0, 0, 0, 0, 0, 0}};
+extern "C" Unk02010aa8 gParentSessionInfoOtherRegion = {
+    0, data_0203ac10, data_0203ade8, gIplNewMarioNcgPath, gIplNewMarioNclPath, 0x400150, 2, 0, 0, {0, 0, 0, 0, 0, 0,
+                                                                                                   0, 0, 0, 0, 0, 0,
+                                                                                                   0, 0, 0, 0, 0, 0,
+                                                                                                   0, 0, 0, 0, 0, 0,
+                                                                                                   0, 0, 0, 0, 0, 0}};
 extern "C" u16 data_0203ad1c[40] = L"\x3064\x304e\x3064\x304e\x3068\x3000\x3042\x3089\x308f\x308c\x308b\x3000\x30b9"
                                    L"\x30bf\x30fc\x30b3\x30a4\x30f3\n\x3042\x3064\x3081\x3066\x3000\x3046\x3070\x3063"
                                    L"\x3066\x3000\x3057\x3087\x3046\x308a\x3092\x3081\x3056\x305b\xff01\xff01";
@@ -38,43 +43,43 @@ extern "C" u16 data_0203ad6c[62] = L"\xd7\xd7\xd7\xd7\xd7\xd7\xd7\xd7\xd7\xd7\xd
                                    L"\xd7\xd7\xd7\xd7\xd7\xd7\xd7\xd7\xd7\xd7\xd7\xd7\xd7\xd7\xd7\xd7\xd7\xd7\xd7\xd7"
                                    L"\xd7";
 extern "C" u16 data_0203ade8[66] = L"Grab and steal as many Big Stars as you\ncan from your bro to win!";
-extern "C" OamSourceEntry data_0203abb0 = {0x40000000, 0xffff0000};
+extern "C" OamSourceEntry gLinkLevelOamEntry = {0x40000000, 0xffff0000};
 
 u8 data_02088838;
-u8 data_02088818;
+u8 gConnectionInitBits;
 u8 gRequestedStage;
 u8 data_020887e8;
-u8 data_02088810;
+u8 gIsMultiBootOrFakeScan;
 u8 data_02088824;
 u8 data_02088800;
 u8 data_02088828;
-u8 data_0208882c;
-u8 data_02088804;
-u8 data_020887ec;
+u8 gMaxParticipantCount;
+u8 gPresentParticipantCount;
+u8 gMessageThreadCreated;
 u8 data_0208880c;
 u8 data_02088834;
-u8 data_020887f0;
+u8 gOwnParticipantIndex;
 u8 data_0208881c;
-u8 data_020887fc;
+u8 gConnectionState;
 u8 gCurrentStage;
 u8 data_02088820;
 u8 data_020887f4;
-u8 data_02088808;
-u8 data_02088814;
+u8 gMessageThreadBusy;
+u8 gConnectionStep;
 u16 gStatusBits;
 u16 data_02088840;
 u16 data_02088844;
 u16 data_02088848;
-void (*data_02088864)(void);
-Heap *data_0208886c;
-u8 *data_02088870;
+void (*gShutDownCallback)(void);
+Heap *gMessageThreadHeap;
+u8 *gMessageThreadStack;
 u8 data_0208884c[4];
-ParticipantInfo *data_02088850;
-u32 data_02088858;
-u8 *data_02088854;
+ParticipantInfo *gParticipantInfos;
+u32 gSessionGgid;
+u8 *gParticipantFlags;
 u32 gRandomCallerAddress;
-void (*data_02088860)(void);
-void (*data_02088868)(u32 a, u32 b);
+void (*gWaitLoopCallback)(void);
+void (*gLinkLevelOamCallback)(u32 a, u32 b);
 
 class MutexHolder {
 public:
@@ -93,7 +98,7 @@ inline UnkStruct_02088920::UnkStruct_02088920() {
 
 static inline BOOL func_02010784_inline(CallbackQueueEntry *e) {
     BOOL r = FALSE;
-    if (e->mCallback == NULL && e->mStatus == 0) {
+    if (e->mCallback == NULL && e->mStatus == CALLBACK_QUEUE_ENTRY_STATUS_FREE) {
         r = TRUE;
     }
     return r;
@@ -126,12 +131,12 @@ void ValueExchange::SetupBuffersAndHandler(u8 bufferSize, void (*receiveFunc)(s3
 }
 
 BOOL ValueExchange::TrySendValue(s32 *valuePtr) {
-    u8 g;
+    u8 connectionState;
     BOOL y;
     if (mIsRegistered == 0) {
         return FALSE;
     }
-    y = (g = data_020887fc) != 0 && g != 9 && g != 8;
+    y = (connectionState = gConnectionState) != 0 && connectionState != 9 && connectionState != 8;
     if (y) {
         return TrySendExchangeMessage(mHandlerIndex, mMessageSize, (u8 *) valuePtr);
     }
@@ -153,31 +158,32 @@ u32 GetGgidForRegionCode(void) {
 Unk02010aa8 *GetParentSessionInfoForRegionCode(void) {
     switch (data_0203bcd4) {
         case 0x4a:
-            return &data_0203aca4;
+            return &gParentSessionInfoRegion4a;
         case 0x45:
-            return &data_0203ac68;
+            return &gParentSessionInfoRegion45;
         case 0x55:
             break;
     }
-    return &data_0203ace0;
+    return &gParentSessionInfoOtherRegion;
 }
 
-void func_02010a84(void) {
-    func_020103bc(SuspendThenUpdateSoundRequest, RunMessageScreenWithLcdAndSound, func_0201097c);
+void RegisterMessageScreenCallbacks(void) {
+    RegisterConnectionCallbacks(SuspendThenUpdateSoundRequest, RunMessageScreenWithLcdAndSound,
+                                AddLinkLevelSubOamEntry);
 }
 
 BOOL SetGgidAndTryCreateMessageThread(void) {
-    data_02088858 = GetGgidForRegionCode();
+    gSessionGgid = GetGgidForRegionCode();
     return TryCreateMessageThread();
 }
 
-BOOL func_02010a3c(void) {
-    data_02088858 = GetGgidForRegionCode();
-    return func_0200f6b0();
+BOOL SetGgidAndTryStartParentEntry(void) {
+    gSessionGgid = GetGgidForRegionCode();
+    return TryStartParentEntry();
 }
 
 BOOL SetGgidAndTryStartParentSession(u8 selectedCharacter) {
-    data_02088858 = GetGgidForRegionCode();
+    gSessionGgid = GetGgidForRegionCode();
     Unk02010aa8 *parentInfo = GetParentSessionInfoForRegionCode();
     parentInfo->mUnk_1d = selectedCharacter;
     return TryStartParentSessionWithInfo(parentInfo);
@@ -192,9 +198,9 @@ BOOL DoesParentGgidMatchAnyInfo(void) {
     return FALSE;
 }
 
-void func_0201097c(u32 a, u32 b) {
-    data_0203abb0.mUnk_04h = a | (b << 12);
-    AddSubOamEntriesWithScale(&data_0203abb0, 2, 0xae, 0x10, 0, 0, NULL, 0, NULL, 0);
+void AddLinkLevelSubOamEntry(u32 tile, u32 palette) {
+    gLinkLevelOamEntry.mUnk_04h = tile | (palette << 12);
+    AddSubOamEntriesWithScale(&gLinkLevelOamEntry, 2, 0xae, 0x10, 0, 0, NULL, 0, NULL, 0);
 }
 
 void SuspendThenUpdateSoundRequest(void) {
@@ -204,60 +210,60 @@ void SuspendThenUpdateSoundRequest(void) {
 
 MutexHolder::~MutexHolder() {}
 
-void InitCallbackQueue(CallbackQueue *a) {
+void InitCallbackQueue(CallbackQueue *callbackQueue) {
     s32 i;
 
     for (i = 0; i < CALLBACK_QUEUE_ENTRY_COUNT; i++) {
-        a->mEntries[i].mCallback = NULL;
-        a->mEntries[i].mStatus = 0;
+        callbackQueue->mEntries[i].mCallback = NULL;
+        callbackQueue->mEntries[i].mStatus = CALLBACK_QUEUE_ENTRY_STATUS_FREE;
     }
-    a->mQueueIndex = 0;
-    a->mRunIndex = 0;
+    callbackQueue->mQueueIndex = 0;
+    callbackQueue->mRunIndex = 0;
 }
 
-s32 QueueCallback(CallbackQueue *a, void (*b)(s32), s32 c, s32 d) {
-    CallbackQueueEntry *entry = &a->mEntries[a->mQueueIndex];
+s32 QueueCallback(CallbackQueue *callbackQueue, void (*callback)(s32), s32 callbackArgument, s32 timeLimit) {
+    CallbackQueueEntry *entry = &callbackQueue->mEntries[callbackQueue->mQueueIndex];
     s32 entryIndex = -1;
-    u32 v1 = func_02010784_inline(entry);
-    if (v1) {
-        entry->mCallback = b;
-        entry->mCallbackArgument = c;
-        entry->mTimeLimit = d;
+    u32 isFree = func_02010784_inline(entry);
+    if (isFree) {
+        entry->mCallback = callback;
+        entry->mCallbackArgument = callbackArgument;
+        entry->mTimeLimit = timeLimit;
         entry->mStartTick = 0;
-        entry->mStatus = 1;
-        entryIndex = a->mQueueIndex;
-        a->mQueueIndex = entryIndex + 1;
-        if (a->mQueueIndex >= CALLBACK_QUEUE_ENTRY_COUNT) {
-            a->mQueueIndex = 0;
+        entry->mStatus = CALLBACK_QUEUE_ENTRY_STATUS_QUEUED;
+        entryIndex = callbackQueue->mQueueIndex;
+        callbackQueue->mQueueIndex = entryIndex + 1;
+        if (callbackQueue->mQueueIndex >= CALLBACK_QUEUE_ENTRY_COUNT) {
+            callbackQueue->mQueueIndex = 0;
         }
     }
     return entryIndex;
 }
 
-void RunQueuedCallback(CallbackQueue *a) {
-    CallbackQueueEntry *entry = &a->mEntries[a->mRunIndex];
-    void (*f)(s32);
+void RunQueuedCallback(CallbackQueue *callbackQueue) {
+    CallbackQueueEntry *entry = &callbackQueue->mEntries[callbackQueue->mRunIndex];
+    void (*entryCallback)(s32);
 
-    if (entry->mStatus == 1) {
-        f = entry->mCallback;
+    if (entry->mStatus == CALLBACK_QUEUE_ENTRY_STATUS_QUEUED) {
+        entryCallback = entry->mCallback;
     } else {
-        f = NULL;
+        entryCallback = NULL;
     }
-    if (f == NULL) {
+    if (entryCallback == NULL) {
         return;
     }
     entry->mStartTick = OS_GetTick();
-    f(a->mEntries[a->mRunIndex].mCallbackArgument);
-    a->mEntries[a->mRunIndex].mStatus = CALLBACK_QUEUE_ENTRY_STATUS_CALLBACK_RAN;
-    a->mRunIndex = a->mRunIndex + 1;
-    if (a->mRunIndex >= CALLBACK_QUEUE_ENTRY_COUNT) {
-        a->mRunIndex = 0;
+    entryCallback(callbackQueue->mEntries[callbackQueue->mRunIndex].mCallbackArgument);
+    callbackQueue->mEntries[callbackQueue->mRunIndex].mStatus = CALLBACK_QUEUE_ENTRY_STATUS_CALLBACK_RAN;
+    callbackQueue->mRunIndex = callbackQueue->mRunIndex + 1;
+    if (callbackQueue->mRunIndex >= CALLBACK_QUEUE_ENTRY_COUNT) {
+        callbackQueue->mRunIndex = 0;
     }
 }
 
-void ClearEntryCallbackAndStatus(CallbackQueue *a, s32 b) {
-    a->mEntries[b].mCallback = NULL;
-    a->mEntries[b].mStatus = 0;
+void ClearEntryCallbackAndStatus(CallbackQueue *callbackQueue, s32 entryIndex) {
+    callbackQueue->mEntries[entryIndex].mCallback = NULL;
+    callbackQueue->mEntries[entryIndex].mStatus = CALLBACK_QUEUE_ENTRY_STATUS_FREE;
 }
 
 // TRUE for an empty entry or a status 2 entry (cleared here); otherwise FALSE, after setting bit 0x8000 of gStatusBits
@@ -279,23 +285,23 @@ BOOL IsCallbackEntryDone(CallbackQueue *queue, s32 entryIndex) {
 
 // Runs the entry test on all four entries, without stopping at the first miss.
 BOOL IsEveryCallbackEntryDone(CallbackQueue *queue) {
-    s32 r = 1;
+    BOOL r = TRUE;
     s32 i;
 
     for (i = 0; i < CALLBACK_QUEUE_ENTRY_COUNT; i++) {
         if (IsCallbackEntryDone(queue, i) == 0) {
-            r = 0;
+            r = FALSE;
         }
     }
     return r;
 }
 
-BOOL IsTimeLimitExceeded(CallbackQueueEntry *a) {
-    u64 d;
+BOOL IsTimeLimitExceeded(CallbackQueueEntry *entry) {
+    u64 elapsedTicks;
 
-    if (a->mStartTick != 0) {
-        d = OS_GetTick() - a->mStartTick;
-        if ((d << 6) / 0x1ff6210 > a->mTimeLimit) {
+    if (entry->mStartTick != 0) {
+        elapsedTicks = OS_GetTick() - entry->mStartTick;
+        if ((elapsedTicks << 6) / 0x1ff6210 > entry->mTimeLimit) {
             return TRUE;
         }
     }
@@ -303,31 +309,31 @@ BOOL IsTimeLimitExceeded(CallbackQueueEntry *a) {
 }
 
 void InitConnectionState(u32 a) {
-    Unk02044444 u;
-    OwnerInfo o;
+    Unk02044444 touch;
+    OwnerInfo ownerInfo;
     func_0204776c(0x1ff621);
     InitByteExchange();
     gStatusBits = 0;
     data_02088840 = 0;
-    data_0208882c = 4;
+    gMaxParticipantCount = 4;
     data_02088844 = 0;
     data_02088848 = 0;
-    data_020887fc = 0;
-    data_02088814 = 0;
+    gConnectionState = 0;
+    gConnectionStep = 0;
     data_02088800 = 0;
     data_0208881c = a - 1;
-    data_02088804 = 1;
+    gPresentParticipantCount = 1;
     data_0208880c = 0;
-    data_020887f0 = 0;
+    gOwnParticipantIndex = 0;
     if (ConnectionMB_IsMultiBootChild() != 0) {
-        data_02088810 = 1;
+        gIsMultiBootOrFakeScan = 1;
         MI_CpuCopy8(func_02046860(), data_0208884c, 2);
         data_020887e8 = data_0208884c[0];
     } else {
-        data_02088810 = 0;
+        gIsMultiBootOrFakeScan = 0;
         MI_CpuFill8(data_0208884c, 0, 2);
-        OS_GetOwnerInfo(&o);
-        data_020887e8 = o.mLanguage;
+        OS_GetOwnerInfo(&ownerInfo);
+        data_020887e8 = ownerInfo.mLanguage;
     }
     data_020887f4 = 0;
     gCurrentStage = 0;
@@ -337,44 +343,45 @@ void InitConnectionState(u32 a) {
     data_02088820 = 1;
     data_02088834 = 0;
     data_02088824 = 0;
-    data_02088850 = (ParticipantInfo *) func_02044a8c(data_0208882c * 30, 32);
-    MI_CpuFill8(data_02088850, 0, data_0208882c * 30);
-    data_02088854 = (u8 *) func_02044a8c(data_0208882c, 4);
-    MI_CpuFill8(data_02088854, 0, data_0208882c);
+    gParticipantInfos = (ParticipantInfo *) func_02044a8c(gMaxParticipantCount * 30, 32);
+    MI_CpuFill8(gParticipantInfos, 0, gMaxParticipantCount * 30);
+    gParticipantFlags = (u8 *) func_02044a8c(gMaxParticipantCount, 4);
+    MI_CpuFill8(gParticipantFlags, 0, gMaxParticipantCount);
     MI_CpuFill8(&gOwnParticipantRecord, 0, sizeof(SharedRecord));
     gOwnParticipantRecord.mPayloadCode = 0;
     gOwnParticipantRecord.mDownBits = GetInputDown();
-    u = func_02010094_inline();
-    gOwnParticipantRecord.mTouchDown = u.mUnk_04;
-    data_02088818 |= 2;
-    gOwnParticipantRecord.mTouchX = u.mUnk_00;
-    gOwnParticipantRecord.mTouchY = u.mUnk_02;
+    touch = func_02010094_inline();
+    gOwnParticipantRecord.mTouchDown = touch.mUnk_04;
+    gConnectionInitBits |= 2;
+    gOwnParticipantRecord.mTouchX = touch.mUnk_00;
+    gOwnParticipantRecord.mTouchY = touch.mUnk_02;
 }
 
-void func_020103bc(void (*a)(void), void (*b)(void), void (*c)(u32, u32)) {
-    u16 g = data_020887fc;
-    BOOL y = 0;
-    BOOL x = (u16) g != 0 && g != 9;
-    if (x && (u16) g != 8) {
-        y = 1;
+void RegisterConnectionCallbacks(void (*waitLoopCallback)(void), void (*shutDownCallback)(void),
+                                 void (*linkLevelOamCallback)(u32, u32)) {
+    u16 connectionState = gConnectionState;
+    BOOL y = FALSE;
+    BOOL x = (u16) connectionState != 0 && connectionState != 9;
+    if (x && (u16) connectionState != 8) {
+        y = TRUE;
     }
     if (y) {
         return;
     }
-    data_02088860 = a;
-    data_02088864 = b;
-    data_02088868 = c;
-    data_02088818 |= 4;
+    gWaitLoopCallback = waitLoopCallback;
+    gShutDownCallback = shutDownCallback;
+    gLinkLevelOamCallback = linkLevelOamCallback;
+    gConnectionInitBits |= 4;
 }
 
 void WriteOwnRecordAndExchangeBytes(void) {
-    if ((data_02088818 & 2) == 0) {
+    if ((gConnectionInitBits & 2) == 0) {
         return;
     }
     data_02088840++;
     WriteExchangeBytes();
     gOwnParticipantRecord.mUnk_00 = data_02088840;
-    switch (data_020887fc) {
+    switch (gConnectionState) {
         case 3:
         case 4:
             WriteParticipantInfo(&gOwnParticipantRecord.mPayload.mInfo);
@@ -386,16 +393,16 @@ void WriteOwnRecordAndExchangeBytes(void) {
 }
 
 void AdvanceConnection(void) {
-    u8 r;
-    u32 v;
-    Unk02044444 u;
+    u8 payloadCode;
+    u32 exchangeResult;
+    Unk02044444 touch;
 
     gOwnParticipantRecord.mDownBits = GetInputDown();
-    u = func_02010094_inline();
-    gOwnParticipantRecord.mTouchDown = u.mUnk_04;
-    gOwnParticipantRecord.mTouchX = u.mUnk_00;
-    gOwnParticipantRecord.mTouchY = u.mUnk_02;
-    switch (data_020887fc) {
+    touch = func_02010094_inline();
+    gOwnParticipantRecord.mTouchDown = touch.mUnk_04;
+    gOwnParticipantRecord.mTouchX = touch.mUnk_00;
+    gOwnParticipantRecord.mTouchY = touch.mUnk_02;
+    switch (gConnectionState) {
         case 0:
             break;
         case 1:
@@ -408,50 +415,50 @@ void AdvanceConnection(void) {
             func_020014f0();
             break;
         case 4:
-            func_0200fee4();
+            AdvanceConnectionParentEntry();
             break;
         case 5:
             ExchangeAndReadParticipantRecords(2);
-            func_0200f7f8();
+            CheckParticipantsAndSeeds();
             if (func_02010a14_inline(data_02088800)) {
                 func_0200f144();
             }
             break;
         case 6:
             if (gRequestedStage == 1) {
-                r = 0x13;
+                payloadCode = 0x13;
             } else if (gRequestedStage == 2) {
-                r = 0x23;
+                payloadCode = 0x23;
             } else {
-                r = 3;
+                payloadCode = 3;
             }
-            v = ExchangeAndReadParticipantRecords(r);
-            func_0200f7f8();
-            if (v & 2) {
+            exchangeResult = ExchangeAndReadParticipantRecords(payloadCode);
+            CheckParticipantsAndSeeds();
+            if (exchangeResult & 2) {
                 SetStageAndStartConnectionState(1);
-            } else if (v & 4) {
+            } else if (exchangeResult & 4) {
                 SetStageAndStartConnectionState(2);
             }
             break;
         case 7:
-            func_0200fdf0();
+            AdvanceConnectionStageExchange();
             break;
         case 8:
             NopConnectionStateHandler();
             break;
     }
     ReadExchangeBytes();
-    switch (data_020887fc) {
+    switch (gConnectionState) {
         case 0:
         case 8:
         case 9:
             return;
     }
     if (data_02088800 >= 1) {
-        u8 *p = data_02088854;
-        if ((*p & 1) == 0) {
+        u8 *participantFlags = gParticipantFlags;
+        if ((*participantFlags & 1) == 0) {
             gStatusBits |= 0x10;
-        } else if ((p[data_020887f0] & 1) == 0) {
+        } else if ((participantFlags[gOwnParticipantIndex] & 1) == 0) {
             gStatusBits |= 0x20;
         }
         if (func_02046bb4() != 0) {
@@ -463,7 +470,7 @@ void AdvanceConnection(void) {
     if ((gStatusBits & ~4) == 0) {
         return;
     }
-    if (data_020887fc == 1) {
+    if (gConnectionState == 1) {
         AdvanceMultiBootParentSession(6);
     } else if (IsFakeScanActive() != 0) {
         TryEndFakeScanAndFreeBuffer();
@@ -471,16 +478,16 @@ void AdvanceConnection(void) {
         TryShutDownWireless();
     }
     DeleteMessageThread();
-    data_020887fc = 9;
-    if (data_02088864 != NULL) {
-        data_02088864();
+    gConnectionState = 9;
+    if (gShutDownCallback != NULL) {
+        gShutDownCallback();
     }
 }
 
-s32 data_02088874;
-OSMessage data_02088884[5];
+s32 gSeedMatchCount;
+OSMessage gMessageThreadQueueBuffer[5];
 MutexHolder gMutexHolder;
-OSMessageQueue data_020888b0;
+OSMessageQueue gMessageThreadQueue;
 SharedRecord gOwnParticipantRecord __attribute__((aligned(32)));
 UnkStruct_02088920 gCallbackQueue;
-OSThread data_02088988;
+OSThread gMessageThread;

@@ -9,7 +9,7 @@ extern RandomState gCountedRandomState;
 extern u32 data_02085ad0;
 extern u8 data_02085ac8[4];
 extern u32 gRandomSeed;
-extern u32 data_02085ab8;
+extern u32 gRememberedProgress;
 extern u32 data_02085aac;
 extern s32 data_02085aa0;
 extern s32 data_02085a8c;

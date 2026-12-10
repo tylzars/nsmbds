@@ -65,7 +65,7 @@ s32 StaffrollScene::TryInitOnCreate() {
     GX_SetGraphicsMode(1, 0, 1);
     reg_GX_POWCNT = reg_GX_POWCNT | 0x8000;
     reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x1100;
-    data_02085a88 = 0x11;
+    gDispcntLayerBits = 0x11;
     reg_G2_BG0CNT = (reg_G2_BG0CNT & ~3) | 1;
     data_02085e0c = 0;
     data_ov000_020caa38 =
@@ -80,7 +80,7 @@ s32 StaffrollScene::TryInitOnCreate() {
     InitStateAndLoadObjFiles();
     CreateWithStartValues(PROCESS_KIND_STAFFROLL_AND_END, 0, 0, 0, 0, 0);
     ResetHeapAndLoadSeqAndGroupLists(gStaffrollSceneSeqList, gStaffrollSceneGroupList);
-    data_02085aa4 = -1;
+    gWrapMask = -1;
     gViewLeft[0] = 0;
     gViewTop[0] = 0;
     CopyGameCountersToCache();

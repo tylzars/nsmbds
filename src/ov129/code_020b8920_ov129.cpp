@@ -99,8 +99,8 @@ s32 UnkStruct_020b9698::TryPassCreateGate() {
     if (!func_0200e73c()) {
         return 0;
     }
-    u8 a = data_02088804;
-    mFirstPlayer = (s32) GetParticipantRandomSeed(data_020887f0) % a;
+    u8 a = gPresentParticipantCount;
+    mFirstPlayer = (s32) GetParticipantRandomSeed(gOwnParticipantIndex) % a;
     if (GetScreenMode() == 0) {
         FlushAndDisableG3x();
     } else {
@@ -156,8 +156,8 @@ s32 UnkStruct_020b9698::TryPassExecuteGate() {
         mUnk_7c = 0;
     }
     for (i = 0; i < 4; i++) {
-        if (data_02088854[i] & 2) {
-            if (ApproachTargetValue(&gPlayerOrder[i], data_02088804, 1)) {
+        if (gParticipantFlags[i] & 2) {
+            if (ApproachTargetValue(&gPlayerOrder[i], gPresentParticipantCount, 1)) {
                 gPlayerOrder[i] = 0;
             }
         }

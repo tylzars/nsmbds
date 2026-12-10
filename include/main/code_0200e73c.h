@@ -59,12 +59,12 @@ struct TouchData {
 };
 
 extern RandomState gByteExchangeRandomState;
-extern OSMessage data_02088884[];
+extern OSMessage gMessageThreadQueueBuffer[];
 extern MutexHolder gMutexHolder;
-extern OSMessageQueue data_020888b0;
+extern OSMessageQueue gMessageThreadQueue;
 extern SharedRecord gOwnParticipantRecord;
 extern UnkStruct_02088920 gCallbackQueue;
-extern OSThread data_02088988;
+extern OSThread gMessageThread;
 extern u8 gParentId[6];
 extern void *gLinkLevelTiles[4][2];
 extern u16 data_0203bf9c[16];
@@ -74,9 +74,9 @@ void ClearOwnSyncBit(u32 bit);
 void SetOwnSyncBit(u32 bit);
 s32 IsCallbackEntryDone(CallbackQueue *queue, s32 entryIndex);
 s32 IsEveryCallbackEntryDone(CallbackQueue *queue);
-s32 QueueCallback(CallbackQueue *a, void (*b)(s32), s32 c, s32 d);
-void RunQueuedCallback(CallbackQueue *a);
-void StartConnectionState(u8 a);
+s32 QueueCallback(CallbackQueue *callbackQueue, void (*callback)(s32), s32 callbackArgument, s32 timeLimit);
+void RunQueuedCallback(CallbackQueue *callbackQueue);
+void StartConnectionState(u8 connectionState);
 
 void ResetConnectionStateAndParentId(void);
 void *FindParentEntry(u8 a);

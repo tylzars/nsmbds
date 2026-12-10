@@ -49,7 +49,7 @@ u16 data_ov130_0213954c[6] = {0x76, 0x72, 0x74, 0x48, 0x4a, 0x78};
 PopupMenu::PopupMenu() {
     mState = 0;
     mTransitionState = 0;
-    mSlotIndex = data_020887f0;
+    mSlotIndex = gOwnParticipantIndex;
     mActiveCount = 0;
     for (s32 i = 0; i < 4; i++) {
         mActiveWidgets[i] = 0;
@@ -126,7 +126,7 @@ u8 PopupMenu::UpdateMenu() {
 
         } else if (mTransitionState == 1) {
             if (DecrementHalfwordUnlessZero(&mTimer) == 0) {
-                u8 v1 = data_020887fc;
+                u8 v1 = gConnectionState;
                 BOOL v3 = 0;
                 BOOL v2 = 0;
                 if (v1 != 0) {
@@ -269,8 +269,8 @@ u8 PopupMenu::DrawMenu() {
         mActiveWidgets[i]->DrawItem();
     }
     if (mState == POPUP_MENU_STATE_OUTPUT_LEVEL_BUTTONS) {
-        AddOamEntriesToSecondList(data_02042590[61], 128, 28);
-        AddOamEntriesToSecondList(data_02042590[62], 40, 56);
+        AddOamEntriesToSecondList(gOamSourceEntryTable[61], 128, 28);
+        AddOamEntriesToSecondList(gOamSourceEntryTable[62], 40, 56);
     }
     return mState;
 }
@@ -411,7 +411,7 @@ MenuButton::MenuButton() {}
 MenuButton::~MenuButton() {}
 
 void MenuButton::InitMenuButton(s32 buttonIndex, s32 imageKind, s32 nextState, s32 slotIndex) {
-    if (slotIndex == data_020887f0) {
+    if (slotIndex == gOwnParticipantIndex) {
         mImageIndex = data_ov130_02139538[imageKind];
     } else {
         mImageIndex = data_ov130_02139530[imageKind];
@@ -421,7 +421,7 @@ void MenuButton::InitMenuButton(s32 buttonIndex, s32 imageKind, s32 nextState, s
 }
 
 void MenuButton::DrawItem() {
-    AddOamEntriesToSecondList(data_02042590[mImageIndex + mIsAlternateImage], mPosX, mPosY);
+    AddOamEntriesToSecondList(gOamSourceEntryTable[mImageIndex + mIsAlternateImage], mPosX, mPosY);
 }
 
 BOOL MenuButton::TryTakeMenuPress(s32 slotIndex) {
@@ -459,7 +459,7 @@ void LevelButton::InitLevelButton(s32 buttonKind, s32 column, s32 row) {
 }
 
 void LevelButton::DrawItem() {
-    AddOamEntriesToSecondList(data_02042590[mImageIndex + mIsAlternateImage], mPosX, mPosY);
+    AddOamEntriesToSecondList(gOamSourceEntryTable[mImageIndex + mIsAlternateImage], mPosX, mPosY);
 }
 
 BOOL LevelButton::TryTakeLevelPress() {
@@ -483,7 +483,7 @@ ConfirmButton::ConfirmButton() {}
 ConfirmButton::~ConfirmButton() {}
 
 void ConfirmButton::InitConfirmButton(s32 buttonIndex, s32 slotIndex) {
-    if (slotIndex == data_020887f0) {
+    if (slotIndex == gOwnParticipantIndex) {
         mImageIndex = data_ov130_02139528[buttonIndex];
     } else {
         mImageIndex = data_ov130_02139524[buttonIndex];
@@ -492,7 +492,7 @@ void ConfirmButton::InitConfirmButton(s32 buttonIndex, s32 slotIndex) {
 }
 
 void ConfirmButton::DrawItem() {
-    AddOamEntriesToSecondList(data_02042590[mImageIndex + mIsAlternateImage], mPosX, mPosY);
+    AddOamEntriesToSecondList(gOamSourceEntryTable[mImageIndex + mIsAlternateImage], mPosX, mPosY);
 }
 
 BOOL ConfirmButton::TryTakeConfirmPress(s32 slotIndex) {

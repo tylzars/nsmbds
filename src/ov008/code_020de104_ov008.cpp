@@ -390,8 +390,8 @@ s32 FixedOrthographicCamera::TryInitOnCreate() {
     NNS_G3dGlbMaterialColorSpecEmi(0x20a, 0x38c6, 0);
     NNS_G3dGlbPolygonAttr(0, 0, 2, 0, 0x1c, 0x800);
     SetState(0);
-    data_02085a74 = 1;
-    data_02085a78 = 0;
+    gSwapBuffersBit0 = 1;
+    gSwapBuffersBit1 = 0;
     AdvanceOnExecute();
     return 1;
 }

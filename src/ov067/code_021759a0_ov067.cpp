@@ -57,7 +57,7 @@ BOOL LoadBigPukupukuFilesAndTexPlttBase(void) {
         v3 = PTR_AT(Unk020207f4A, v2, v2->mOfsMat);
         NNSG3dResDictEntryHeader *e2 = PTR_AT(NNSG3dResDictEntryHeader, &v3->mUnk_04, v3->mUnk_04.mOfsEntry);
         v4 = PTR_AT(Unk020207f4B, v3, e2->mUnk_04);
-        gBigPukupukuTexPlttBase = v4->mUnk_1c;
+        gBigPukupukuTexPlttBase = v4->mMatTexPlttBase;
     }
     func_02009c64(FILE_ENEMY_BIG_PUKUPUKU_NSBCA, 0);
     return TRUE;

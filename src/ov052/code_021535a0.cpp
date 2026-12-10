@@ -300,7 +300,7 @@ s32 SettingsScreen::TryInitOnCreate() {
     GX_SetBankForSubOBJ(0x100);
     GX_SetGraphicsMode(1, 0, 0);
     GXS_SetGraphicsMode(0);
-    data_02085a88 = 0x1c;
+    gDispcntLayerBits = 0x1c;
     reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x1c00;
     if (IsMultiBootParentActive() != 0) {
         reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | 0x1e00;
@@ -865,7 +865,7 @@ void SettingsScreen::StartGameWithLives() {
     SetLivesRemaining(1, gLivesByLevel[gLivesLevel]);
     s32 a = gLinkSessionKind;
     u8 selectedEntryValue = GetEntryArchiveIndex();
-    SetupCourseAndRequestObject(0xf, (u8) a, 9, selectedEntryValue, 0, data_020887f0, 3, data_0208ae54[0],
+    SetupCourseAndRequestObject(0xf, (u8) a, 9, selectedEntryValue, 0, gOwnParticipantIndex, 3, data_0208ae54[0],
                                 data_0208ae54[1], 0, 0xff, 1, 1, 0xff, 0, 0, -1);
     gScreenTransitionHolder.mScreenTransition.EnableMainScreenBothSlots();
     gScreenTransitionHolder.mScreenTransition.EnableSubScreenBothSlots();
@@ -974,7 +974,7 @@ void SettingsScreen::DrawRowsAndButtons() {
     } else {
         a = 2;
     }
-    s32 b = data_0208ae54[data_020887f0];
+    s32 b = data_0208ae54[gOwnParticipantIndex];
     func_0200419c(data_ov052_0215b618[b], data_ov052_0215b628[b], 0, a, 0, 0, 0, 0, 0, 0, z);
     func_0200419c(data_ov052_0215b788[gLivesLevel], data_ov052_0215b794[gLivesLevel], 0, a, 0, 0, 0, 0, 0, 0, z);
     if (mSelectedRow == 3) {
@@ -1241,7 +1241,7 @@ void InitMainScreenLoadOverlaysAndFiles(void) {
             func_02009c64(gExtendedPaletteFileIds[i][j], 1);
         }
     }
-    if (data_0208ae54[data_020887f0] == 0) {
+    if (data_0208ae54[gOwnParticipantIndex] == 0) {
         LoadFileTableByIndex(0xe);
     } else {
         LoadFileTableByIndex(0xf);

@@ -90,7 +90,7 @@ const s32 gCurtainStartXs[2] = {-0x40, 0x140};
 u16 gPatternPieceCounts[20] = {4, 16, 48, 80, 100, 48, 80, 100, 100, 8, 80, 80, 100, 80, 100, 90, 100, 110, 90, 110};
 
 static inline BOOL func_ov128_020d5e14_inline() {
-    return data_020887fc != 8 || data_02088814 == 0;
+    return gConnectionState != 8 || gConnectionStep == 0;
 }
 
 Process *CreateFindScene(void) {

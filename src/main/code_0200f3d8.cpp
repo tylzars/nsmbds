@@ -7,14 +7,14 @@
 #include "code_02065a28.h"
 #include "code_02066e98.h"
 
-void func_0200fee4(void) {
-    u32 r;
-    u32 m;
+void AdvanceConnectionParentEntry(void) {
+    u32 exchangeResult;
+    u32 participantMask;
     s32 i;
 
-    switch (data_02088814) {
+    switch (gConnectionStep) {
         case 0:
-            if (data_02088810 != 0) {
+            if (gIsMultiBootOrFakeScan != 0) {
                 if (TryEntryToParent(4) == 0) {
                     data_02088844++;
                     if (data_02088844 > 180) {
@@ -25,8 +25,8 @@ void func_0200fee4(void) {
             break;
         case 1:
             if (func_02046f9c()) {
-                data_02088814 = 2;
-                data_020887f0 = func_02046c28();
+                gConnectionStep = 2;
+                gOwnParticipantIndex = func_02046c28();
                 ResetStages();
             } else {
                 data_02088844--;
@@ -36,67 +36,67 @@ void func_0200fee4(void) {
             }
             break;
         case 2:
-            r = ExchangeAndReadParticipantRecords(1);
-            if (!(r & 16)) {
+            exchangeResult = ExchangeAndReadParticipantRecords(1);
+            if (!(exchangeResult & 16)) {
                 UpdateParticipantFlagsAndCount();
-                if (r & 1) {
+                if (exchangeResult & 1) {
                     func_0200f170();
-                } else if (!(*data_02088854 & 1)) {
-                    if (data_02088810 != 0) {
+                } else if (!(*gParticipantFlags & 1)) {
+                    if (gIsMultiBootOrFakeScan != 0) {
                         gStatusBits |= 2;
                     }
                 }
             }
             break;
     }
-    if (data_02088810 == 0) {
+    if (gIsMultiBootOrFakeScan == 0) {
         return;
     }
-    m = func_02046ba8();
-    for (i = 0; i < data_0208882c; i++) {
-        if (m & (1 << i)) {
-            data_02088854[i] |= 4;
-        } else if (data_02088854[i] & 4) {
+    participantMask = func_02046ba8();
+    for (i = 0; i < gMaxParticipantCount; i++) {
+        if (participantMask & (1 << i)) {
+            gParticipantFlags[i] |= 4;
+        } else if (gParticipantFlags[i] & 4) {
             gStatusBits = 8;
         }
     }
 }
 
-void func_0200fdf0(void) {
-    u32 r;
-    u8 t;
-    u8 x;
+void AdvanceConnectionStageExchange(void) {
+    u32 exchangeResult;
+    u8 requestedStage;
+    u8 payloadCode;
 
-    switch (data_02088814) {
+    switch (gConnectionStep) {
         case 0:
-            t = gRequestedStage;
-            if (t == 0) {
-                data_02088814 = 1;
+            requestedStage = gRequestedStage;
+            if (requestedStage == 0) {
+                gConnectionStep = 1;
             } else {
-                if (t == 1) {
-                    x = 19;
-                } else if (t == 2) {
-                    x = 35;
+                if (requestedStage == 1) {
+                    payloadCode = 19;
+                } else if (requestedStage == 2) {
+                    payloadCode = 35;
                 } else {
-                    x = 51;
+                    payloadCode = 51;
                 }
-                r = ExchangeAndReadParticipantRecords(x);
-                func_0200f7f8();
+                exchangeResult = ExchangeAndReadParticipantRecords(payloadCode);
+                CheckParticipantsAndSeeds();
                 break;
             }
         case 1:
-            r = ExchangeAndReadParticipantRecords(51);
-            func_0200f7f8();
+            exchangeResult = ExchangeAndReadParticipantRecords(51);
+            CheckParticipantsAndSeeds();
             break;
     }
-    if (r & 8) {
+    if (exchangeResult & 8) {
         if (ConnectionMB_IsMultiBootChild() == 0) {
             ResetStages();
         }
         func_0200f170();
         return;
     }
-    if (r & 4) {
+    if (exchangeResult & 4) {
         OS_LockMutex((struct OSMutex *) &gMutexHolder);
         if (gCurrentStage == 1) {
             gCurrentStage = 2;
@@ -107,15 +107,15 @@ void func_0200fdf0(void) {
     }
 }
 
-u32 ExchangeAndReadParticipantRecords(u8 a) {
-    u32 r;
+u32 ExchangeAndReadParticipantRecords(u8 payloadCode) {
+    u32 resultBits;
     u8 i;
     Unk02046e98 *record;
-    u8 n;
+    u8 payloadCode51Count;
     u8 j;
 
-    gOwnParticipantRecord.mPayloadCode = a;
-    r = 0;
+    gOwnParticipantRecord.mPayloadCode = payloadCode;
+    resultBits = 0;
     if (gCurrentStage == 2) {
         if (ConnectionMB_IsMultiBootChild() != 0) {
             return 0;
@@ -123,10 +123,10 @@ u32 ExchangeAndReadParticipantRecords(u8 a) {
     }
     while (func_02046ecc(&gOwnParticipantRecord) == 0) {
         if (func_02046bb4()) {
-            for (i = 0; i < data_0208882c; i++) {
-                data_02088854[i] &= ~1;
+            for (i = 0; i < gMaxParticipantCount; i++) {
+                gParticipantFlags[i] &= ~1;
             }
-            if (data_02088810 == 0) {
+            if (gIsMultiBootOrFakeScan == 0) {
                 if (data_02088800 < 1) {
                     gStatusBits = 4;
                     return 0;
@@ -138,60 +138,60 @@ u32 ExchangeAndReadParticipantRecords(u8 a) {
         if (gCurrentStage == 2) {
             return 0;
         }
-        if (data_02088810 != 0) {
+        if (gIsMultiBootOrFakeScan != 0) {
             if (data_02088800 < 1) {
                 return 16;
             }
         }
-        data_02088860();
+        gWaitLoopCallback();
         UpdateSleep();
     }
-    n = 0;
-    for (j = 0; j < data_0208882c; j++) {
+    payloadCode51Count = 0;
+    for (j = 0; j < gMaxParticipantCount; j++) {
         record = (Unk02046e98 *) FindParticipantRecord(j);
         if (record != NULL) {
             switch (record->mPayloadCode) {
                 case 2:
                     if (j == 0) {
-                        if (data_020887fc == 4) {
-                            if (data_02088814 == 2) {
-                                r |= 1;
+                        if (gConnectionState == 4) {
+                            if (gConnectionStep == 2) {
+                                resultBits |= 1;
                             }
                         }
                     }
                     break;
                 case 1: {
-                    ParticipantInfo *info = &data_02088850[j];
+                    ParticipantInfo *info = &gParticipantInfos[j];
                     info->mUnk_00 = record->mUnk_08;
                     info->mNickNameLength = record->mNickNameLength;
                     info->mNickName = record->mNickName;
-                    MI_CpuCopy8(record->mMacAddress, data_02088850[j].mMacAddress,
-                                sizeof(data_02088850[j].mMacAddress));
-                    data_02088850[j].mIsMultiBootChild = record->mIsMultiBootChild;
-                    data_02088850[j].mIsFilled = 1;
+                    MI_CpuCopy8(record->mMacAddress, gParticipantInfos[j].mMacAddress,
+                                sizeof(gParticipantInfos[j].mMacAddress));
+                    gParticipantInfos[j].mIsMultiBootChild = record->mIsMultiBootChild;
+                    gParticipantInfos[j].mIsFilled = 1;
                     break;
                 }
                 case 3:
                     break;
                 case 19:
-                    r |= 2;
+                    resultBits |= 2;
                     break;
                 case 35:
-                    r |= 4;
+                    resultBits |= 4;
                     break;
                 case 51:
-                    n++;
+                    payloadCode51Count++;
                     break;
             }
-            data_02088854[j] |= 1;
+            gParticipantFlags[j] |= 1;
         } else {
-            data_02088854[j] &= ~1;
+            gParticipantFlags[j] &= ~1;
         }
     }
-    if (n == data_02088804) {
-        r |= 8;
+    if (payloadCode51Count == gPresentParticipantCount) {
+        resultBits |= 8;
     }
-    return r;
+    return resultBits;
 }
 
 void UpdateParticipantFlagsAndCount(void) {
@@ -199,32 +199,32 @@ void UpdateParticipantFlagsAndCount(void) {
     u8 i;
 
     presentCount = 0;
-    for (i = 0; i < data_0208882c; i++) {
-        if (IsParticipantPresent(i) && data_02088850[i].mIsFilled != 0) {
-            data_02088854[i] |= 2;
+    for (i = 0; i < gMaxParticipantCount; i++) {
+        if (IsParticipantPresent(i) && gParticipantInfos[i].mIsFilled != 0) {
+            gParticipantFlags[i] |= 2;
             presentCount++;
         } else {
-            data_02088854[i] &= ~2;
+            gParticipantFlags[i] &= ~2;
         }
     }
     if (presentCount >= 1) {
-        data_02088804 = presentCount;
+        gPresentParticipantCount = presentCount;
         return;
     }
-    data_02088804 = 1;
-    data_02088854[data_020887f0] |= 2;
+    gPresentParticipantCount = 1;
+    gParticipantFlags[gOwnParticipantIndex] |= 2;
 }
 
-void func_0200f7f8(void) {
+void CheckParticipantsAndSeeds(void) {
     u8 i;
-    u8 f;
+    u8 participantFlagByte;
     BOOL t;
-    s32 a;
-    BOOL v1;
-    u8 b;
-    for (i = 0; i < data_0208882c; i++) {
-        f = data_02088854[i];
-        if (f & 2 && !(f & 1)) {
+    s32 firstSeed;
+    BOOL allRecordsMatch;
+    u8 participantIndex;
+    for (i = 0; i < gMaxParticipantCount; i++) {
+        participantFlagByte = gParticipantFlags[i];
+        if (participantFlagByte & 2 && !(participantFlagByte & 1)) {
             gStatusBits |= 0x100 << i;
             return;
         }
@@ -233,10 +233,10 @@ void func_0200f7f8(void) {
     t = data_02088800 == 2;
     if (t) {
         if (data_020887f4 != 0) {
-            a = GetParticipantRandomSeed(0);
-            for (i = 1; i < data_0208882c; i++) {
-                if (data_02088854[i] & 2) {
-                    if (a != GetParticipantRandomSeed(i)) {
+            firstSeed = GetParticipantRandomSeed(0);
+            for (i = 1; i < gMaxParticipantCount; i++) {
+                if (gParticipantFlags[i] & 2) {
+                    if (firstSeed != GetParticipantRandomSeed(i)) {
                         gStatusBits |= 0x80;
                     }
                 }
@@ -252,65 +252,66 @@ void func_0200f7f8(void) {
         if (GetParticipantPayloadCode(0) != 2) {
             return;
         }
-        a = GetParticipantRandomSeed(0);
-        v1 = TRUE;
-        for (b = 1; b < data_0208882c; b++) {
-            if (data_02088854[b] & 2) {
-                if (a != GetParticipantRandomSeed(b) || GetParticipantPayloadCode(b) != 2) {
-                    v1 = FALSE;
+        firstSeed = GetParticipantRandomSeed(0);
+        allRecordsMatch = TRUE;
+        for (participantIndex = 1; participantIndex < gMaxParticipantCount; participantIndex++) {
+            if (gParticipantFlags[participantIndex] & 2) {
+                if (firstSeed != GetParticipantRandomSeed(participantIndex) ||
+                    GetParticipantPayloadCode(participantIndex) != 2) {
+                    allRecordsMatch = FALSE;
                     break;
                 }
             }
         }
 
-        if (v1) {
-            data_02088874++;
-            if (data_02088874 >= 3) {
+        if (allRecordsMatch) {
+            gSeedMatchCount++;
+            if (gSeedMatchCount >= 3) {
                 data_02088800 = 2;
-                data_02088874 = 0;
+                gSeedMatchCount = 0;
             }
         } else {
-            data_02088874 = 0;
-            data_02088840 = a;
+            gSeedMatchCount = 0;
+            data_02088840 = firstSeed;
         }
     }
 }
 
-void StartConnectionState(u8 a) {
-    data_020887fc = a;
-    data_02088814 = 0;
+void StartConnectionState(u8 connectionState) {
+    gConnectionState = connectionState;
+    gConnectionStep = 0;
     data_02088844 = 0;
 }
 
-BOOL func_0200f6b0(void) {
+BOOL TryStartParentEntry(void) {
     BOOL t;
-    u8 a;
+    u8 connectionState;
     BOOL b;
 
-    t = data_02088818 == 6;
+    t = gConnectionInitBits == 6;
     if (!t) {
         return FALSE;
     }
     b = FALSE;
-    a = data_020887fc;
-    if (a != 0 && a != 9) {
+    connectionState = gConnectionState;
+    if (connectionState != 0 && connectionState != 9) {
         b = TRUE;
     }
     if (b) {
-        if (a != 2) {
+        if (connectionState != 2) {
             return FALSE;
         }
     }
     TryDisableWirelessOutsideConnection();
     if (ConnectionMB_IsMultiBootChild() != 0) {
-        BootInfo *c = &SYSTEM_WORK_PTR->mWmBootBuf;
-        t = c->mBootType == BOOT_INFO_BOOT_TYPE_MULTIBOOT_CHILD;
-        MI_CpuCopy8((t ? c->mParentBssDesc : NULL) + 4, gParentId, sizeof(gParentId));
+        BootInfo *bootInfo = &SYSTEM_WORK_PTR->mWmBootBuf;
+        t = bootInfo->mBootType == BOOT_INFO_BOOT_TYPE_MULTIBOOT_CHILD;
+        MI_CpuCopy8((t ? bootInfo->mParentBssDesc : NULL) + 4, gParentId, sizeof(gParentId));
     }
-    if (func_020471a0(data_02088858, gParentId) != 0) {
-        ResetConnectionAndParticipants(0);
+    if (func_020471a0(gSessionGgid, gParentId) != 0) {
+        ResetConnectionAndParticipants(FALSE);
         StartConnectionState(4);
-        if (data_02088810 != 0) {
+        if (gIsMultiBootOrFakeScan != 0) {
             gCurrentStage = 2;
         }
         CreateMessageThread();
@@ -319,10 +320,10 @@ BOOL func_0200f6b0(void) {
     return FALSE;
 }
 
-s32 TryEnableWirelessOutsideConnection(void) {
+BOOL TryEnableWirelessOutsideConnection(void) {
     BOOL t = FALSE;
-    u8 a = data_020887fc;
-    if (a != 0 && a != 9) {
+    u8 connectionState = gConnectionState;
+    if (connectionState != 0 && connectionState != 9) {
         t = TRUE;
     }
     if (!t) {
@@ -330,13 +331,13 @@ s32 TryEnableWirelessOutsideConnection(void) {
             return TryInitAndEnableWireless();
         }
     }
-    return 1;
+    return TRUE;
 }
 
-s32 TryDisableWirelessOutsideConnection(void) {
+BOOL TryDisableWirelessOutsideConnection(void) {
     BOOL t = FALSE;
-    u8 a = data_020887fc;
-    if (a != 0 && a != 9) {
+    u8 connectionState = gConnectionState;
+    if (connectionState != 0 && connectionState != 9) {
         t = TRUE;
     }
     if (!t) {
@@ -344,57 +345,57 @@ s32 TryDisableWirelessOutsideConnection(void) {
             return TryDisableAndFinishWireless();
         }
     }
-    return 1;
+    return TRUE;
 }
 
-void ResetConnectionAndParticipants(BOOL a) {
+void ResetConnectionAndParticipants(BOOL writeOwnInfo) {
     gStatusBits = 0;
     data_02088840 = 0;
-    data_02088804 = 1;
-    data_020887f0 = 0;
+    gPresentParticipantCount = 1;
+    gOwnParticipantIndex = 0;
     data_020887f4 = 0;
     gCurrentStage = 0;
     gRequestedStage = 0;
-    if (a) {
-        WriteParticipantInfo(data_02088850);
-        OS_GetMacAddress(data_02088850->mMacAddress);
-        data_02088850->mIsMultiBootChild = 0;
-        data_02088850->mIsFilled = 1;
-        MI_CpuFill8(data_02088850 + 1, 0, (data_0208882c - 1) * 30);
+    if (writeOwnInfo) {
+        WriteParticipantInfo(gParticipantInfos);
+        OS_GetMacAddress(gParticipantInfos->mMacAddress);
+        gParticipantInfos->mIsMultiBootChild = 0;
+        gParticipantInfos->mIsFilled = 1;
+        MI_CpuFill8(gParticipantInfos + 1, 0, (gMaxParticipantCount - 1) * 30);
     } else {
-        MI_CpuFill8(data_02088850, 0, data_0208882c * 30);
+        MI_CpuFill8(gParticipantInfos, 0, gMaxParticipantCount * 30);
     }
-    MI_CpuFill8(data_02088854, 0, data_0208882c);
+    MI_CpuFill8(gParticipantFlags, 0, gMaxParticipantCount);
     MI_CpuFill8(&gOwnParticipantRecord, 0, 62);
     ResetByteExchange();
 }
 
-void WriteParticipantInfo(ParticipantInfo *a) {
-    OwnerInfo info;
+void WriteParticipantInfo(ParticipantInfo *participantInfo) {
+    OwnerInfo ownerInfo;
 
-    OS_GetOwnerInfo(&info);
-    a->mUnk_00 = (a->mUnk_00 & ~0xf) | (info.mFavoriteColor & 0xf);
-    a->mUnk_00 = (a->mUnk_00 & ~0xf0) | ((data_020887f0 & 0xf) << 4);
-    a->mNickNameLength = info.mNickNameLength;
-    MI_CpuCopy8(info.mNickName, &a->mNickName, 20);
+    OS_GetOwnerInfo(&ownerInfo);
+    participantInfo->mUnk_00 = (participantInfo->mUnk_00 & ~0xf) | (ownerInfo.mFavoriteColor & 0xf);
+    participantInfo->mUnk_00 = (participantInfo->mUnk_00 & ~0xf0) | ((gOwnParticipantIndex & 0xf) << 4);
+    participantInfo->mNickNameLength = ownerInfo.mNickNameLength;
+    MI_CpuCopy8(ownerInfo.mNickName, &participantInfo->mNickName, 20);
 }
 
 void ShutDownConnection(void) {
-    u8 a;
+    u8 connectionState;
 
-    a = data_020887fc;
-    if (a == 0) {
+    connectionState = gConnectionState;
+    if (connectionState == 0) {
         return;
     }
-    if (a == 1) {
-        data_02088814 = 2;
+    if (connectionState == 1) {
+        gConnectionStep = 2;
         data_02088844 = 300;
         return;
     }
-    if (a == 2) {
+    if (connectionState == 2) {
         TryEndFakeScanAndFreeBuffer();
-    } else if (a == 8) {
-        data_02088814 = 3;
+    } else if (connectionState == 8) {
+        gConnectionStep = 3;
         data_02088844 = 300;
         return;
     } else {

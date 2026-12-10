@@ -167,7 +167,7 @@ s32 MultiCatcherScene::AdvanceOnExecute() {
                     if (mResultKind == 2) {
                         func_ov129_020b91cc(12);
                     } else {
-                        func_ov129_020b91cc(ComputeCounterRankIfLive(data_020887f0) + 5);
+                        func_ov129_020b91cc(ComputeCounterRankIfLive(gOwnParticipantIndex) + 5);
                     }
                 }
             }
@@ -243,7 +243,7 @@ void MultiCatcherScene::AddShotsWhenTimersEnd() {
         return;
     }
     for (s32 i = 0; i < 4; i++) {
-        if ((data_02088854[i] & 2) == 0) {
+        if ((gParticipantFlags[i] & 2) == 0) {
             continue;
         }
         if (mNextShotTimerByPlayer[i] == 0) {
@@ -278,14 +278,14 @@ void MultiCatcherScene::AddShotsWhenTimersEnd() {
             mShots[j].mDragDistance = 4;
             mShots[j].mPlayerIndex = i;
             mShots[j].mKind = i;
-            if (i == data_020887f0) {
+            if (i == gOwnParticipantIndex) {
                 mBandShotNumber = j + 1;
                 mShots[j].mIsShown = 1;
             } else {
                 mShots[j].mIsShown = 0;
             }
             if (mHasAddedShot != 0) {
-                if (i == data_020887f0) {
+                if (i == gOwnParticipantIndex) {
                     func_ov130_021232a8(NCS_SE_MGM_TAMAIRE_LOAD_BALL);
                 }
             } else {
@@ -626,7 +626,7 @@ void MultiCatcherScene::AdvanceFallUntilGround(s32 shotIndex) {
     s32 column = mShots[shotIndex].mPosX >> 12;
     u8 playerIndex = mShots[shotIndex].mPlayerIndex;
     s32 row = mShots[shotIndex].mPosY >> 12;
-    if (playerIndex != data_020887f0) {
+    if (playerIndex != gOwnParticipantIndex) {
         if (row >= -16) {
             mShots[shotIndex].mIsShown = 0;
         }
@@ -703,7 +703,7 @@ void MultiCatcherScene::AdvanceFlightThenEnterFall(s32 shotIndex) {
         mShots[shotIndex].mState = MULTI_THROWN_SHOT_STATE_REMOVE_SHOT;
     }
     playerIndex = mShots[shotIndex].mPlayerIndex;
-    if (playerIndex == data_020887f0) {
+    if (playerIndex == gOwnParticipantIndex) {
         ClearBandWhenShotNearFixedPoint();
         if (mBandShotNumber != 0) {
             RefreshBandLines();
@@ -746,7 +746,7 @@ void MultiCatcherScene::AdvanceDragThenLaunchOnRelease(s32 shotIndex) {
         s32 rootSum = ComputeSquareRoot(deltaColumn * deltaColumn + deltaRow * deltaRow);
         s32 previousDistance = mShots[shotIndex].mDragDistance;
         mShots[shotIndex].mDragDistance = rootSum;
-        if (playerIndex == data_020887f0 && rootSum > previousDistance) {
+        if (playerIndex == gOwnParticipantIndex && rootSum > previousDistance) {
             if (rootSum > previousDistance + 10) {
                 mShots[shotIndex].mPlayingSoundId = StartOrRenewEntryId(mShots[shotIndex].mPlayingSoundId, 1, 0x122, 0);
             } else {
@@ -793,7 +793,7 @@ void MultiCatcherScene::AdvanceDragThenLaunchOnRelease(s32 shotIndex) {
             mShots[shotIndex].mState = MULTI_THROWN_SHOT_STATE_UNTIL_GRABBED_THEN_ENTER_DRAG;
         }
     }
-    if (playerIndex == data_020887f0) {
+    if (playerIndex == gOwnParticipantIndex) {
         RefreshBandLines();
     }
 }
@@ -814,7 +814,7 @@ void MultiCatcherScene::AdvanceUntilGrabbedThenEnterDrag(s32 shotIndex) {
         mShots[shotIndex].mGrabOffsetY = grabRowOffset << 12;
         mShots[shotIndex].mUnk_3b = 0;
     }
-    if (playerIndex == data_020887f0) {
+    if (playerIndex == gOwnParticipantIndex) {
         RefreshBandLines();
     }
 }
@@ -1126,7 +1126,7 @@ void MultiCatcherScene::EnterFlyToTargetWhenSecondsRunOut() {
     SetLowMusicTargetBigStepFlagOn();
     mState = MULTI_CATCHER_SCENE_STATE_TIMER_THEN_FINISH_WHEN_FIRST_THREE_DROPPED;
     mStateTimer = 0x40;
-    s32 playerCount = data_02088804;
+    s32 playerCount = gPresentParticipantCount;
     if (playerCount >= 3) {
         mStateTimer = mStateTimer + ((playerCount - 2) << 6);
     }
@@ -1144,7 +1144,7 @@ void MultiCatcherScene::ClearCatchers() {
 
 void MultiCatcherScene::ResetParticipantCatchers() {
     for (s32 i = 0; i < 4; i++) {
-        if (data_02088854[i] & 2) {
+        if (gParticipantFlags[i] & 2) {
             mCatchers[i].mIsActive = 1;
             mCatchers[i].mState = MULTI_CATCHER_STATE_TIMER_THEN_ENTER_LAYOUT_MOVE;
             mCatchers[i].mStep = 0;
@@ -1193,7 +1193,7 @@ void MultiCatcherScene::AdvanceEllipseMoveAndSound(s32 catcherIndex) {
 }
 
 void MultiCatcherScene::StartFallIntoEllipse(s32 catcherIndex) {
-    u8 playerCount = data_02088804;
+    u8 playerCount = gPresentParticipantCount;
     mCatchers[catcherIndex].mStep = 1;
     mCatchers[catcherIndex].mIsShown = 1;
     const s32 *startTable = gEllipseStartByPlayerCount[playerCount];
@@ -1207,7 +1207,7 @@ void MultiCatcherScene::StartFallIntoEllipse(s32 catcherIndex) {
 }
 
 void MultiCatcherScene::AdvanceFallIntoEllipse(s32 catcherIndex) {
-    s32 slotStart = gEllipseFallSlotStart[data_02088804];
+    s32 slotStart = gEllipseFallSlotStart[gPresentParticipantCount];
     mCatchers[catcherIndex].mPosY += mCatchers[catcherIndex].mVelocityY;
     if (mCatchers[catcherIndex].mVelocityY < 0x1800) {
         mCatchers[catcherIndex].mVelocityY += 0x30;
@@ -1263,7 +1263,7 @@ void MultiCatcherScene::AdvanceRectangleMoveAndSound(s32 catcherIndex) {
 }
 
 void MultiCatcherScene::StartFallIntoRectangle(s32 catcherIndex) {
-    u8 playerCount = data_02088804;
+    u8 playerCount = gPresentParticipantCount;
     mCatchers[catcherIndex].mStep = 1;
     mCatchers[catcherIndex].mIsShown = 1;
     const s32 *startTable = gRectangleStartByPlayerCount[playerCount];
@@ -1275,7 +1275,7 @@ void MultiCatcherScene::StartFallIntoRectangle(s32 catcherIndex) {
 }
 
 void MultiCatcherScene::AdvanceFallIntoRectangle(s32 catcherIndex) {
-    s32 slotStart = ((const s32 *) gRectangleFallSlotStart)[data_02088804];
+    s32 slotStart = ((const s32 *) gRectangleFallSlotStart)[gPresentParticipantCount];
     mCatchers[catcherIndex].mPosY += mCatchers[catcherIndex].mVelocityY;
     mCatchers[catcherIndex].mVelocityY += 64;
     s32 slotIndex = slotStart + catcherIndex;
@@ -1377,7 +1377,7 @@ void MultiCatcherScene::AdvanceTwoAngleMoveAndSound(s32 catcherIndex) {
 }
 
 void MultiCatcherScene::StartFallIntoTwoAngleOrbit(s32 catcherIndex) {
-    u8 playerCount = data_02088804;
+    u8 playerCount = gPresentParticipantCount;
     mCatchers[catcherIndex].mStep = 1;
     mCatchers[catcherIndex].mIsShown = 1;
     const s32 *startTable = gTwoAngleStartByPlayerCount[playerCount];
@@ -1392,7 +1392,7 @@ void MultiCatcherScene::StartFallIntoTwoAngleOrbit(s32 catcherIndex) {
 }
 
 void MultiCatcherScene::AdvanceFallIntoTwoAngleOrbit(s32 catcherIndex) {
-    s32 slotStart = gTwoAngleFallSlotStart[data_02088804];
+    s32 slotStart = gTwoAngleFallSlotStart[gPresentParticipantCount];
     mCatchers[catcherIndex].mPosY += mCatchers[catcherIndex].mVelocityY;
     if (mCatchers[catcherIndex].mVelocityY < 0x1800) {
         mCatchers[catcherIndex].mVelocityY += 0x30;
@@ -1454,7 +1454,7 @@ void MultiCatcherScene::AdvanceTimerThenFlyToTarget(s32 catcherIndex) {
     s32 targetColumn;
     s32 slotStart;
     s32 deltaColumn;
-    slotStart = gCatcherTargetSlotStart[data_02088804];
+    slotStart = gCatcherTargetSlotStart[gPresentParticipantCount];
     targetColumn = gCatcherTargetsX[slotStart + catcherIndex];
     deltaColumn = mCatchers[catcherIndex].mPosX >> 12;
     deltaRow = mCatchers[catcherIndex].mPosY >> 12;
@@ -1499,7 +1499,7 @@ void MultiCatcherScene::AdvanceDropCaughtShots(s32 catcherIndex) {
 }
 
 void MultiCatcherScene::AdvanceTimerThenFlyUpAndOut(s32 catcherIndex) {
-    s32 slotStart = gCatcherExitSlotStart[data_02088804];
+    s32 slotStart = gCatcherExitSlotStart[gPresentParticipantCount];
     if (mCatchers[catcherIndex].mTimer != 0) {
         mCatchers[catcherIndex].mTimer--;
         if ((s16) mCatchers[catcherIndex].mTimer > 0) {
@@ -1603,7 +1603,7 @@ void MultiCatcherScene::DrawCatchers() {
         if (mCatchers[i].mIsShown != 0) {
             s32 column = mCatchers[i].mPosX >> 12;
             s32 row = mCatchers[i].mPosY >> 12;
-            if (i == data_020887f0 && mCatchers[i].mIsMarkerHidden == 0) {
+            if (i == gOwnParticipantIndex && mCatchers[i].mIsMarkerHidden == 0) {
                 DrawEntriesOnBoth(data_ov129_0211ea98[i], column, row - 16, -1, -1);
                 DrawEntryByIndex(i, column, row - 32, -1, -1);
             }
@@ -1646,7 +1646,7 @@ void MultiCatcherScene::FinishWhenFirstThreeCatchersDropped() {
 }
 
 void MultiCatcherScene::EnterResultState() {
-    u8 resultKind = data_020887f0;
+    u8 resultKind = gOwnParticipantIndex;
     if (mEntriesAndCounters.DoCounterValuesMatch()) {
         resultKind = 2;
     } else if (mEntriesAndCounters.IsCounterHighest(resultKind)) {

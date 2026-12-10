@@ -213,7 +213,7 @@ void ThunderJugem::ReactToStomp() {
     }
     if (a < 0x1000) {
         s32 e = w.x - x;
-        s32 t = data_02085aa4;
+        s32 t = gWrapMask;
         s32 h = t + 1 >> 1;
         if (e < 0) {
             e = -e;
@@ -515,7 +515,7 @@ s32 ThunderJugem::IsRightOfBoundsCenter(s32 a, s32 b) {
     s32 v1 = gViewLeft[b];
     c = gViewWidth[b];
     c = v1 + (c >> 1);
-    u32 m = data_02085aa4;
+    u32 m = gWrapMask;
     s32 d = c - a;
     s32 h = (s32) (m + 1) >> 1;
     if (d < 0) {
@@ -536,7 +536,7 @@ s32 ThunderJugem::IsRightOfBoundsCenter(s32 a, s32 b) {
 
 s32 ThunderJugem::AddSlotOffsetAndWrap(s32 a, s32 b) {
     a += ((Vector *) &data_ov000_020caed8[b])->x;
-    return a & data_02085aa4;
+    return a & gWrapMask;
 }
 
 void ThunderJugem::AdvanceSidewaysFlight(s32 a) {
@@ -561,7 +561,7 @@ void ThunderJugem::AdvanceSidewaysFlight(s32 a) {
         AdvancePosByVelocity();
     }
     if (a == 2) {
-        mPos.x &= data_02085aa4;
+        mPos.x &= gWrapMask;
     } else {
         mPos.x = AddSlotOffsetAndWrap(mPos.x, t);
     }

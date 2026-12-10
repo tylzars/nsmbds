@@ -138,7 +138,7 @@ s32 UnkStruct_020d917c::TryInitOnCreate() {
     mShownRoundIndex = 0;
     mIsRoundNumberShown = 1;
     for (s32 j = 0; j < 4; j++) {
-        if ((data_02088854[j] & 2) != 0) {
+        if ((gParticipantFlags[j] & 2) != 0) {
             PlaneVector startPos = PlaneVector(0x80000, 0x80000);
             mPlayerCards[j].InitWithHomePosAndPlayerIndex(&startPos, j);
             startPos.mY = 0x10000;
@@ -169,12 +169,12 @@ void UnkStruct_020d917c::ResetForStartCode(s32 startCode) {
     mTokenPool.ClearSlots();
     Unk0211554c startPosYByCount = gOtherStartPosYByPlayerCount;
     Unk0211554c spacingYByCount = gOtherSpacingYByPlayerCount;
-    s32 countIndex = data_02088804 - 2;
+    s32 countIndex = gPresentParticipantCount - 2;
     PlaneVector otherPos = PlaneVector(0, startPosYByCount.mYByPlayerCount[countIndex]);
     s32 playerSpacing = spacingYByCount.mYByPlayerCount[countIndex];
     for (s32 i = 0; i < 4; i++) {
         mPlayerCounters[i].ResetCounterState();
-        if (i == data_020887f0) {
+        if (i == gOwnParticipantIndex) {
             mPlayerCounters[i].mLayer = 0;
             mPlayerCounters[i].mOffsetPos.mX = 0;
             mPlayerCounters[i].mOffsetPos.mY = 0;
@@ -190,13 +190,13 @@ void UnkStruct_020d917c::ResetForStartCode(s32 startCode) {
         }
         PlaneVector tallyScreenPos = mPlayerCounters[i].GetTallyPos();
         PlaneVector amountScreenPos = mPlayerCounters[i].GetAmountPos();
-        if (i != data_020887f0) {
+        if (i != gOwnParticipantIndex) {
             tallyScreenPos.mY -= (GetScreenGap() + 192) << 12;
             amountScreenPos.mY -= (GetScreenGap() + 192) << 12;
         }
     }
     for (s32 j = 0; j < 4; j++) {
-        if ((data_02088854[j] & 2) != 0) {
+        if ((gParticipantFlags[j] & 2) != 0) {
             mPlayerCards[j].ResetWithNewDeckIndex();
         }
     }
@@ -218,7 +218,7 @@ void UnkStruct_020d917c::ResetForStartCode(s32 startCode) {
 
 BOOL UnkStruct_020d917c::DoesAnotherRoundRemain() {
     for (s32 i = 0; i < 4; i++) {
-        if ((data_02088854[i] & 2) != 0) {
+        if ((gParticipantFlags[i] & 2) != 0) {
             if (mPlayerCounters[i].GetAmount() == 0) {
                 return FALSE;
             }
@@ -248,7 +248,7 @@ s32 UnkStruct_020d917c::AdvanceOnExecute() {
     mDealer.AdvanceHandlerLightsAndPathModel();
     mTokenPool.AdvanceLiveListAndTimer();
     for (s32 i = 0; i < 4; i++) {
-        if ((data_02088854[i] & 2) != 0) {
+        if ((gParticipantFlags[i] & 2) != 0) {
             mPlayerCards[i].AdvanceByState();
         }
     }
@@ -304,7 +304,7 @@ void UnkStruct_020d917c::AdvanceArrivalAndStartTokens() {
     }
     if (mDealer.IsReady() != 0) {
         for (s32 i = 0; i < 4; i++) {
-            if ((data_02088854[i] & 2) != 0) {
+            if ((gParticipantFlags[i] & 2) != 0) {
                 mPlayerCounters[i].StartTokensFromAmountToTally(1);
             }
         }
@@ -321,7 +321,7 @@ void UnkStruct_020d917c::AdvanceArrivalAndStartTokens() {
         data_0208b594 &= ~1;
     }
     for (s32 j = 0; j < 4; j++) {
-        if ((data_02088854[j] & 2) != 0) {
+        if ((gParticipantFlags[j] & 2) != 0) {
             mPlayerCards[j].mState = 1;
         }
     }
@@ -333,7 +333,7 @@ BOOL UnkStruct_020d917c::AdvancePlayerOrderAndIsDone() {
         s32 orderOffset = gPlayerOrderOffset + 1;
         gPlayerOrderOffset = orderOffset;
         u8 playerInOrder = mFirstPlayer + (u8) orderOffset & 3;
-        if (orderOffset < 4 && (data_02088854[playerInOrder] & 2) != 0) {
+        if (orderOffset < 4 && (gParticipantFlags[playerInOrder] & 2) != 0) {
             RemoveButtonsOfKind(gCurrentBannerId);
             gActedPlayerCount++;
             OpenButton(playerInOrder + 28, 128, 119, 0, -1, 4);
@@ -360,7 +360,7 @@ void UnkStruct_020d917c::AdvanceConfirmByPlayerOrder() {
     }
     while (gPlayerOrderOffset < 4) {
         u8 playerInOrder = (mFirstPlayer + (u8) gPlayerOrderOffset) & 3;
-        if ((data_02088854[playerInOrder] & 2) != 0) {
+        if ((gParticipantFlags[playerInOrder] & 2) != 0) {
             s32 playerSlot = playerInOrder;
             if (mPlayerCounters[playerSlot].mIsTouchEnabled == 0) {
                 if (mPlayerCounters[playerSlot].GetAmount() == 0 && (gLivePool->mTimer == 0 ? TRUE : FALSE) != 0) {
@@ -433,12 +433,12 @@ void UnkStruct_020d917c::AdvanceStartOwnReveal() {
 
 void UnkStruct_020d917c::StartOwnReveal() {
     mTimer = 60;
-    mPlayerCards[data_020887f0].mIsFaceUp = 1;
-    UnkStruct_020d9314 *ownCard = &mPlayerCards[data_020887f0];
+    mPlayerCards[gOwnParticipantIndex].mIsFaceUp = 1;
+    UnkStruct_020d9314 *ownCard = &mPlayerCards[gOwnParticipantIndex];
     ownCard->mImageIndexFixed = 0;
     ownCard->mIsRevealed = 1;
     func_ov130_021232a8(NCS_SE_MGM_C_TURN_POKER);
-    mPlayerCards[data_020887f0].mState = 6;
+    mPlayerCards[gOwnParticipantIndex].mState = 6;
     mHandlerFunc = func_ov129_020dab74_inline();
 }
 
@@ -464,7 +464,7 @@ void UnkStruct_020d917c::AdvanceTimerThenFlagWinners() {
             winnerFlags.mIsTopByPlayer[i] = 0;
         } else {
             for (s32 j = 0; j < 4; j++) {
-                if ((data_02088854[j] & 2) != 0 && i != j && mPlayerCounters[j].mHasGivenUp == 0) {
+                if ((gParticipantFlags[j] & 2) != 0 && i != j && mPlayerCounters[j].mHasGivenUp == 0) {
                     if (ComputeRankStrength(mPlayerCards[i].mRankIndex) <
                         ComputeRankStrength(mPlayerCards[j].mRankIndex)) {
                         winnerFlags.mIsTopByPlayer[i] = 0;
@@ -481,20 +481,20 @@ void UnkStruct_020d917c::AdvanceTimerThenFlagWinners() {
         }
     }
     for (s32 k = 0; k < 4; k++) {
-        if ((data_02088854[k] & 2) != 0) {
+        if ((gParticipantFlags[k] & 2) != 0) {
             if (winnerFlags.mIsTopByPlayer[k] != 0) {
                 mPlayerCards[k].mIsBlinking = 1;
             }
         }
     }
     s32 payoutAmount;
-    if (winnerFlags.mIsTopByPlayer[data_020887f0] != 0) {
+    if (winnerFlags.mIsTopByPlayer[gOwnParticipantIndex] != 0) {
         s32 potAmount = gTallyTotal;
-        payoutAmount = potAmount - mPlayerCounters[data_020887f0].GetTally();
+        payoutAmount = potAmount - mPlayerCounters[gOwnParticipantIndex].GetTally();
         mDealer.StartWin();
         func_ov130_021232a8(NCS_SE_MGM_CASINO_WIN);
     } else {
-        payoutAmount = -mPlayerCounters[data_020887f0].GetTally();
+        payoutAmount = -mPlayerCounters[gOwnParticipantIndex].GetTally();
         mDealer.StartFail();
         func_ov130_021232a8(NCS_SE_MGM_CASINO_BAD);
     }
@@ -535,7 +535,7 @@ void UnkStruct_020d917c::StartCountersToFinalPositions() {
     RemoveButtonsOfKind(47);
     mIsPayoutShown = 0;
     for (s32 i = 0; i < 4; i++) {
-        if ((data_02088854[i] & 2) != 0) {
+        if ((gParticipantFlags[i] & 2) != 0) {
             {
                 PlaneVector homePos(gCounterPosXByPlayer[i], 0x8000);
                 mPlayerCounters[i].StartOffsetMoveToPos(&homePos);
@@ -566,16 +566,16 @@ void UnkStruct_020d917c::FlagTopAmountAndStartRankTimer() {
         data_0208b594 |= 1;
     }
     for (s32 i = 0; i < 4; i++) {
-        if ((data_02088854[i] & 2) != 0) {
-            u8 localPlayer = data_020887f0;
+        if ((gParticipantFlags[i] & 2) != 0) {
+            u8 localPlayer = gOwnParticipantIndex;
             if (i != localPlayer) {
                 mPlayerCounters[i].GetAmount();
                 mPlayerCounters[localPlayer].GetAmount();
             }
         }
-        if ((data_02088854[i] & 2) != 0) {
+        if ((gParticipantFlags[i] & 2) != 0) {
             for (s32 j = 0; j < 4; j++) {
-                if ((data_02088854[j] & 2) != 0 && i != j) {
+                if ((gParticipantFlags[j] & 2) != 0 && i != j) {
                     s32 firstAmount = mPlayerCounters[i].GetAmount();
                     s32 secondAmount = mPlayerCounters[j].GetAmount();
                     if (firstAmount < secondAmount) {
@@ -586,7 +586,7 @@ void UnkStruct_020d917c::FlagTopAmountAndStartRankTimer() {
         }
     }
     for (s32 k = 0; k < 4; k++) {
-        if ((data_02088854[k] & 2) != 0) {
+        if ((gParticipantFlags[k] & 2) != 0) {
             if (topFlags.mIsTopByPlayer[k] != 0) {
                 mPlayerCounters[k].mIsAmountHidden = 1;
             }
@@ -604,18 +604,18 @@ void UnkStruct_020d917c::AdvanceTimerThenStartRankMessage() {
     Unk02115608 topFlags = data_ov129_02115618;
     s32 isAllEqual = 1;
     for (s32 i = 0; i < 4; i++) {
-        if ((data_02088854[i] & 2) != 0) {
-            if (i != data_020887f0) {
-                s32 localAmount = mPlayerCounters[data_020887f0].GetAmount();
+        if ((gParticipantFlags[i] & 2) != 0) {
+            if (i != gOwnParticipantIndex) {
+                s32 localAmount = mPlayerCounters[gOwnParticipantIndex].GetAmount();
                 s32 otherAmount = mPlayerCounters[i].GetAmount();
                 if (localAmount != otherAmount) {
                     isAllEqual = 0;
                 }
             }
         }
-        if ((data_02088854[i] & 2) != 0) {
+        if ((gParticipantFlags[i] & 2) != 0) {
             for (s32 j = 0; j < 4; j++) {
-                if ((data_02088854[j] & 2) != 0 && i != j) {
+                if ((gParticipantFlags[j] & 2) != 0 && i != j) {
                     s32 firstAmount = mPlayerCounters[i].GetAmount();
                     s32 secondAmount = mPlayerCounters[j].GetAmount();
                     if (firstAmount < secondAmount) {
@@ -626,7 +626,7 @@ void UnkStruct_020d917c::AdvanceTimerThenStartRankMessage() {
         }
     }
     for (s32 k = 0; k < 4; k++) {
-        if ((data_02088854[k] & 2) != 0) {
+        if ((gParticipantFlags[k] & 2) != 0) {
             if (topFlags.mIsTopByPlayer[k] != 0) {
                 mPlayerCounters[k].mIsAmountHidden = 1;
             }
@@ -637,8 +637,8 @@ void UnkStruct_020d917c::AdvanceTimerThenStartRankMessage() {
     } else {
         s32 rankMessage = 13;
         for (s32 m = 0; m < 4; m++) {
-            if ((data_02088854[m] & 2) != 0 && m != data_020887f0) {
-                s32 ownAmount = mPlayerCounters[data_020887f0].GetAmount();
+            if ((gParticipantFlags[m] & 2) != 0 && m != gOwnParticipantIndex) {
+                s32 ownAmount = mPlayerCounters[gOwnParticipantIndex].GetAmount();
                 s32 rivalAmount = mPlayerCounters[m].GetAmount();
                 if (ownAmount < rivalAmount) {
                     rankMessage++;
@@ -656,11 +656,11 @@ void UnkStruct_020d917c::AdvanceTimerThenStartRankMessage() {
 }
 
 BOOL UnkStruct_020d917c::DoesAnyPlayerRemainToAct() {
-    if (gActedPlayerCount < data_02088804) {
+    if (gActedPlayerCount < gPresentParticipantCount) {
         return TRUE;
     }
     for (s32 i = 0; i < 4; i++) {
-        if ((data_02088854[i] & 2) != 0) {
+        if ((gParticipantFlags[i] & 2) != 0) {
             if (mPlayerCounters[i].mHasGivenUp == 0) {
                 s32 topTally = gHighestTally;
                 s32 playerTally = mPlayerCounters[i].GetTally();
@@ -699,7 +699,7 @@ s32 UnkStruct_020d917c::DrawObject() {
     DrawOtherPlayerEntry();
     mTokenPool.func_ov129_020bf8f0();
     for (s32 i = 0; i < 4; i++) {
-        if ((data_02088854[i] & 2) != 0) {
+        if ((gParticipantFlags[i] & 2) != 0) {
             if ((data_0208b594 & 8) != 0 || mPlayerCounters[i].mLayer != 1) {
                 mPlayerCounters[i].DrawMarkerAmountAndTally();
             }
@@ -708,8 +708,8 @@ s32 UnkStruct_020d917c::DrawObject() {
     s32 j;
     UnkStruct_020d9314 *currentCard = mPlayerCards;
     for (j = 0; j < 4; j++) {
-        if ((data_02088854[j] & 2) != 0) {
-            if (j == data_020887f0) {
+        if ((gParticipantFlags[j] & 2) != 0) {
+            if (j == gOwnParticipantIndex) {
                 currentCard->DrawAtOffset(&mOwnOffsetPos);
             } else {
                 currentCard->DrawAtOffset(&currentCard->mOffsetPos);
@@ -819,7 +819,7 @@ void UnkStruct_020d9314::AdvanceByState() {
         }
         BOOL isTopReached = ApproachTargetValue(&mPos.mY, mTargetPos.mY, mSpeedPerCall.mY);
         if (ApproachTargetValue(&mPos.mX, mTargetPos.mX, mSpeedPerCall.mX) != 0 && isTopReached != 0) {
-            if (mPlayerIndex != data_020887f0) {
+            if (mPlayerIndex != gOwnParticipantIndex) {
                 func_ov130_021232a8(NCS_SE_MGM_C_TURN_ONLY);
             }
             mState = 2;
@@ -876,7 +876,7 @@ void UnkStruct_020d9314::DrawAtOffset(PlaneVector *offsetPos) {
     s32 drawLeft = drawPos.mX >> 12;
     s32 drawTop = (drawPos.mY >> 12) + 24;
     s32 imageSlot = 0;
-    if (mPlayerIndex != data_020887f0 || mIsRevealed != 0) {
+    if (mPlayerIndex != gOwnParticipantIndex || mIsRevealed != 0) {
         imageSlot = mImageIndexFixed >> 12;
     }
     if (imageSlot > 2) {
@@ -888,7 +888,7 @@ void UnkStruct_020d9314::DrawAtOffset(PlaneVector *offsetPos) {
         }
         imageSlot += deckIndex << 1;
     }
-    if (mPlayerIndex == data_020887f0) {
+    if (mPlayerIndex == gOwnParticipantIndex) {
         DrawEntriesOnLower(data_ov129_02119964[imageSlot], drawLeft, drawTop, -1, -1);
     } else {
         DrawEntriesOnUpper(data_ov129_02119964[imageSlot], drawLeft, drawTop, -1, -1);
@@ -900,7 +900,7 @@ s32 UnkStruct_020d9314::GetOffscreenTopPosY() {
 }
 
 void UnkStruct_020d917c::DrawOtherPlayerEntry() {
-    u8 localPlayer = data_020887f0;
+    u8 localPlayer = gOwnParticipantIndex;
     if (mPlayerCounters[localPlayer].mIsTouchEnabled == 0) {
         return;
     }
@@ -908,7 +908,7 @@ void UnkStruct_020d917c::DrawOtherPlayerEntry() {
     if (playerInOrder == localPlayer) {
         return;
     }
-    if ((data_02088854[playerInOrder] & 2) == 0) {
+    if ((gParticipantFlags[playerInOrder] & 2) == 0) {
         return;
     }
     DrawEntryByIndex(playerInOrder, 120, 80, 0, -1);
@@ -936,7 +936,7 @@ void UnkStruct_020d977c::InitForPlayerWithAmount(s32 a, s32 playerIndex) {
     mAmountPos.mY = 655360;
     mTouchPos.mX = 524288;
     mTouchPos.mY = 73728;
-    if (playerIndex == data_020887f0) {
+    if (playerIndex == gOwnParticipantIndex) {
         mTallyPos.mX = 851968;
         mTallyPos.mY = 65536;
         mMarkerPos.mX = 65536;
@@ -982,21 +982,21 @@ void UnkStruct_020d977c::GiveUpWithTally(s32 a) {
 BOOL AdvanceTallyPayoutAndIsDone(UnkStruct_020d977c *counters, s16 *payoutTimer, s16 *c) {
     BOOL hasWinner = FALSE;
     for (s32 i = 0; i < 4; i++) {
-        if ((data_02088854[i] & 2) != 0 && data_ov129_021219b8[i] != 0) {
+        if ((gParticipantFlags[i] & 2) != 0 && data_ov129_021219b8[i] != 0) {
             hasWinner = TRUE;
         }
     }
     if (hasWinner == 0) {
         return TRUE;
     }
-    if ((GetParticipantRandomSeed(data_020887f0) & 3) == 0) {
+    if ((GetParticipantRandomSeed(gOwnParticipantIndex) & 3) == 0) {
         s32 hasMoved = 0;
         for (s32 j = 0; j < 4; j++) {
             UnkStruct_020d977c *tallyCounter = 0;
             s32 k = 0;
             UnkStruct_020d977c *currentCounter = counters;
             for (; k < 4; k++) {
-                if ((data_02088854[k] & 2) != 0 && currentCounter->GetTally() != 0) {
+                if ((gParticipantFlags[k] & 2) != 0 && currentCounter->GetTally() != 0) {
                     tallyCounter = &counters[k];
                     break;
                 }
@@ -1005,7 +1005,7 @@ BOOL AdvanceTallyPayoutAndIsDone(UnkStruct_020d977c *counters, s16 *payoutTimer,
             if (tallyCounter == 0) {
                 break;
             }
-            if ((data_02088854[j] & 2) != 0 && data_ov129_021219b8[j] != 0) {
+            if ((gParticipantFlags[j] & 2) != 0 && data_ov129_021219b8[j] != 0) {
                 tallyCounter->RemoveFromTally(1);
                 PlaneVector tallyPos = tallyCounter->GetTallyPos();
                 StartTokenToAmount(tallyPos, j, 1, tallyCounter->mLayer);
@@ -1040,7 +1040,7 @@ void UnkStruct_020d977c::StartOffsetMoveToPos(PlaneVector *targetPos) {
 BOOL AdvanceAllOffsetsToTargets(UnkStruct_020d977c *counters) {
     BOOL areAllArrived = TRUE;
     for (s32 i = 0; i < 4; i++) {
-        if ((data_02088854[i] & 2) != 0) {
+        if ((gParticipantFlags[i] & 2) != 0) {
             if (ApproachTargetPairByDistance(&counters->mOffsetPos, &counters->mTargetOffsetPos,
                                              counters->mSpeedPerCall) == 0) {
                 areAllArrived = FALSE;

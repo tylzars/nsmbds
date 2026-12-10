@@ -452,7 +452,7 @@ void MultiCharacter::AdvanceFallingMove() {
                     Vector v7(mPos.x, mPos.y, mPos.z);
                     CreateEmitterAt(0, &v7);
                 }
-                if (mPlayerIndex == data_020887f0) {
+                if (mPlayerIndex == gOwnParticipantIndex) {
                     HideLocalCharacterIndicator();
                     {
                         Vector v8(touchWorldPos);
@@ -675,7 +675,7 @@ void MultiCharacter::DrawModelAndIndicator() {
         NNS_G3dMdlSetMdlDiffAll(mModelAndAnimation.mModelResource, 0x7fff);
         NNS_G3dMdlSetMdlAmbAll(mModelAndAnimation.mModelResource, gAmbientColorFirstCamera);
     }
-    if (gIsCharacterIndicatorShown != 0 && mPlayerIndex == data_020887f0) {
+    if (gIsCharacterIndicatorShown != 0 && mPlayerIndex == gOwnParticipantIndex) {
         s16 indicatorScreenPos[2];
         gCurrentCamera->ProjectToScreen(&mPos, indicatorScreenPos);
         indicatorScreenPos[1] =

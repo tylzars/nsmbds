@@ -23,12 +23,12 @@ u32 TileContact::FindTopContactsWithWrap(u32 a, s32 b) {
 
     r = FindTopContacts(a, 0);
     if (r == 0) {
-        r = FindTopContacts(a, data_02085aa4 + 1);
+        r = FindTopContacts(a, gWrapMask + 1);
     }
     if (r != 0) {
         return r;
     }
-    return FindTopContacts(a, -(data_02085aa4 + 1));
+    return FindTopContacts(a, -(gWrapMask + 1));
 }
 
 u32 TileContact::FindTopContacts(u32 a, s32 b) {
@@ -54,7 +54,7 @@ u32 TileContact::FindTopContacts(u32 a, s32 b) {
         return 0;
     }
     o3 = *mPosition;
-    o3.x &= data_02085aa4;
+    o3.x &= gWrapMask;
     mAttachedTo[0] = 0;
     mNextAttached[0] = 0;
     n = gBoundsListHead;

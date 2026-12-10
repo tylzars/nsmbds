@@ -495,7 +495,7 @@ void UnkStruct_020f55ac::DrawCountdown() {
 
 void UnkStruct_020f55ac::ResetForStartCode(s32 a) {
     SetLatestValueAndBeatBestIfLive(0);
-    for (s32 i = 0; i < data_02088804; i++) {
+    for (s32 i = 0; i < gPresentParticipantCount; i++) {
         PlaneVector startPos(0x80000, 0x80000);
         mActor.Reset(0, &startPos);
     }
@@ -654,7 +654,7 @@ void UnkStruct_020f55ac::AdvanceEndTimer() {
     if (mEndTimer <= 0) {
         mHandlerFunc = &UnkStruct_020f55ac::EnterAdvanceActorState;
     }
-    for (s32 i = 0; i < data_02088804; i++) {
+    for (s32 i = 0; i < gPresentParticipantCount; i++) {
         mActor.AdvanceState();
     }
 }
@@ -665,7 +665,7 @@ void UnkStruct_020f55ac::EnterAdvanceActorState() {
 }
 
 void UnkStruct_020f55ac::AdvanceActorState() {
-    for (s32 i = 0; i < data_02088804; i++) {
+    for (s32 i = 0; i < gPresentParticipantCount; i++) {
         mActor.AdvanceState();
     }
 }

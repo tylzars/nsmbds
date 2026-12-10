@@ -8,21 +8,24 @@ struct RotationCenter;
 
 extern s32 gCurrentSlot;
 extern s32 gViewTop[];
-extern s32 data_0208770c;
-extern s32 data_020876fc;
-extern s32 data_02087704;
-extern UnkStruct_020030d8 data_02087720[4];
-extern u16 data_020876e4;
-extern u16 data_020876e8;
-extern u16 data_020876f4;
+extern s32 gInverseZoomX;
+extern s32 gInverseZoomY;
+extern s32 gMainMatrixRecordCount;
+extern UnkStruct_020030d8 gMatrixInverseScales[4];
+extern u16 gMainRemainingEntryCount;
+extern u16 gMainSecondNextIndex;
+extern u16 gMainFirstNextIndex;
 extern u16 gSubSecondNextIndex;
 extern u16 gSubRemainingEntryCount;
 extern u16 gSubFirstNextIndex;
 
 BOOL func_0200c7d4(OamSourceEntry *a, s32 b, s32 c, s32 d, u8 e, u8 f, s32 *g, s32 q, s32 h, RotationCenter *i, u8 j);
-BOOL func_0200ce10(OamSourceEntry *a, s32 b, s32 c, s32 d, u8 e, u8 f, s32 *g, s32 h, u8 j);
-BOOL func_0200d2a4(OamSourceEntry *a, s32 b, s32 c, s32 d, u8 e, u8 f, u8 j);
-void AddMainOamEntriesScrolled(OamSourceEntry *a, s32 b, s32 c, u8 d, u8 e, u8 f, PlaneVector *g, u16 h,
-                               RotationCenter *i, u8 j);
-BOOL AddMainOamEntriesWithScale(OamSourceEntry *a, s32 b, s32 c, s32 d, u8 e, u8 f, PlaneVector *g, u16 h,
-                                RotationCenter *i, u8 j);
+BOOL AddMainOamEntriesWithMatrix(OamSourceEntry *entries, s32 anchorColumn, s32 anchorRow, s32 flags, u8 e,
+                                 u8 listRecordIndex, s32 *matrixValues, s32 matrixIndex, u8 j);
+BOOL AddMainOamEntriesUnscaled(OamSourceEntry *entries, s32 anchorColumn, s32 anchorRow, s32 flags, u8 e,
+                               u8 listRecordIndex, u8 j);
+void AddMainOamEntriesScrolled(OamSourceEntry *entries, s32 anchorColumn, s32 anchorRow, u8 flags, u8 e,
+                               u8 listRecordIndex, PlaneVector *scale, u16 angle, RotationCenter *rotationCenter, u8 j);
+BOOL AddMainOamEntriesWithScale(OamSourceEntry *entries, s32 anchorColumn, s32 anchorRow, s32 flags, u8 e,
+                                u8 listRecordIndex, PlaneVector *scale, u16 angle, RotationCenter *rotationCenter,
+                                u8 j);

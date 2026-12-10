@@ -90,7 +90,7 @@ void PenMarkers::SetKindForAllPlayers(s32 kind) {
 void PenMarkers::PlaceMarker(s32 playerIndex, u16 markerX, u16 markerY) {
     mMarkers[playerIndex].mPosX = markerX;
     mMarkers[playerIndex].mPosY = markerY;
-    if (playerIndex != data_020887f0) {
+    if (playerIndex != gOwnParticipantIndex) {
         mMarkers[playerIndex].mEnabled = 1;
         mMarkers[playerIndex].mVisible = 1;
     }
@@ -98,14 +98,14 @@ void PenMarkers::PlaceMarker(s32 playerIndex, u16 markerX, u16 markerY) {
 
 void PenMarkers::ShowMarkers(s32 playerIndex) {
     if (playerIndex != -1) {
-        if ((data_02088854[playerIndex] & 2) != 0) {
+        if ((gParticipantFlags[playerIndex] & 2) != 0) {
             mMarkers[playerIndex].mEnabled = 1;
             mMarkers[playerIndex].mVisible = 1;
         }
     } else {
         for (s32 i = 0; i < 4; i++) {
-            if ((data_02088854[i] & 2) != 0) {
-                if (i != data_020887f0) {
+            if ((gParticipantFlags[i] & 2) != 0) {
+                if (i != gOwnParticipantIndex) {
                     mMarkers[i].mEnabled = 1;
                     mMarkers[i].mVisible = 1;
                 }

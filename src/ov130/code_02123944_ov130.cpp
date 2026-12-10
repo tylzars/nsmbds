@@ -120,7 +120,7 @@ void Widget::UpdateItem() {
     if (mFlipTimer <= 0) {
         return;
     }
-    mFlipTimer = mFlipTimer - data_0203996c;
+    mFlipTimer = mFlipTimer - gIrqsPerFrame;
     if (mFlipTimer > 0) {
         return;
     }
@@ -138,7 +138,7 @@ BOOL Widget::TryTakePress(s32 slotIndex) {
         return FALSE;
     }
     if (slotIndex < 0) {
-        slotIndex = data_020887f0;
+        slotIndex = gOwnParticipantIndex;
     }
     s32 isTaken = 0;
     s32 isInside = 0;
@@ -271,7 +271,7 @@ void BackButton::UpdateItem() {
 }
 
 void BackButton::DrawItem() {
-    AddOamEntriesToSecondList(data_02042590[mImageIndex + mIsAlternateImage], mPosX, mPosY);
+    AddOamEntriesToSecondList(gOamSourceEntryTable[mImageIndex + mIsAlternateImage], mPosX, mPosY);
 }
 
 BOOL BackButton::TryTakeBackPress(s32 slotIndex) {
@@ -329,7 +329,7 @@ void CornerBadge::DrawItem() {
     if (mIsDrawn == 0) {
         return;
     }
-    AddOamEntriesToSecondList(data_02042590[mImageIndex + mIsAlternateImage], mPosX, mPosY);
+    AddOamEntriesToSecondList(gOamSourceEntryTable[mImageIndex + mIsAlternateImage], mPosX, mPosY);
 }
 
 void CornerBadge::StartSlideToShownPos() {
@@ -350,7 +350,7 @@ void PlayerNameplate::InitPlayerNameplate(s32 playerIndex, s32 column, s32 row, 
     mOamListKind = oamListKind;
     mIsBlinking = 0;
     mCycle = 0;
-    ParticipantInfo *slotRecord = &data_02088850[playerIndex];
+    ParticipantInfo *slotRecord = &gParticipantInfos[playerIndex];
     if (slotRecord->mIsFilled == 0) {
         slotRecord = NULL;
     }
@@ -376,17 +376,19 @@ void PlayerNameplate::DrawItem() {
     p.x = mPosX;
     p.y = mPosY;
     if (mOamListKind != 1) {
-        AddOamEntriesWithScaleAndAngle(0, data_02042590[mPlayerIndex + 0xd3], p.x, p.y, -1, -1, 0x1000, 0x1000, 0, -1);
-        AddOamEntriesWithScaleAndAngle(0, data_02042590[mNameImageIndex], p.x, p.y, v2, -1, 0x1000, 0x1000, 0, -1);
+        AddOamEntriesWithScaleAndAngle(0, gOamSourceEntryTable[mPlayerIndex + 0xd3], p.x, p.y, -1, -1, 0x1000, 0x1000,
+                                       0, -1);
+        AddOamEntriesWithScaleAndAngle(0, gOamSourceEntryTable[mNameImageIndex], p.x, p.y, v2, -1, 0x1000, 0x1000, 0,
+                                       -1);
     }
     if (mOamListKind != 0) {
-        AddOamEntriesToSecondList(data_02042590[mPlayerIndex + 0xd3], p.x, p.y);
-        AddOamEntriesToSecondListEx(data_02042590[mNameImageIndex], p.x, p.y, v2, -1);
+        AddOamEntriesToSecondList(gOamSourceEntryTable[mPlayerIndex + 0xd3], p.x, p.y);
+        AddOamEntriesToSecondListEx(gOamSourceEntryTable[mNameImageIndex], p.x, p.y, v2, -1);
     }
 }
 
 void PlayerNameplate::StartBlinkIfOwnPlayer() {
-    if (mPlayerIndex == data_020887f0) {
+    if (mPlayerIndex == gOwnParticipantIndex) {
         mIsBlinking = 1;
         mCycle = 0;
     }
@@ -401,17 +403,17 @@ void SlidingPlayerNameplate::InitSlidingPlayerNameplate(s32 playerIndex) {
 }
 
 void SlidingPlayerNameplate::StartSlideIn() {
-    if (mPlayerIndex != data_020887f0) {
+    if (mPlayerIndex != gOwnParticipantIndex) {
         mPosX = 0x168;
-        mPosY = gSlideRowByPlayerCountAndPlayer[data_02088804 - 1][mPlayerIndex];
+        mPosY = gSlideRowByPlayerCountAndPlayer[gPresentParticipantCount - 1][mPlayerIndex];
     }
-    s32 fixedRow = gSlideRowByPlayerCountAndPlayer[data_02088804 - 1][mPlayerIndex] << 12;
+    s32 fixedRow = gSlideRowByPlayerCountAndPlayer[gPresentParticipantCount - 1][mPlayerIndex] << 12;
     PlaneVector a(0x80000, fixedRow);
     {
         PlaneVector b(0x80000, fixedRow);
         StartEasedMove(&b, 0x20000);
     }
-    ParticipantInfo *slotRecord = &data_02088850[mPlayerIndex];
+    ParticipantInfo *slotRecord = &gParticipantInfos[mPlayerIndex];
     if (slotRecord->mIsFilled == 0) {
         slotRecord = NULL;
     }
@@ -428,7 +430,7 @@ void PlayerRow::InitPlayerRow(s32 playerIndex, s32 oamListKind, s32 isRankAndCou
     s32 row;
     for (orderIndex = 0; playerIndex != gPlayerByOrder[orderIndex]; orderIndex++) {
     }
-    lastIndex = data_02088804 - 1;
+    lastIndex = gPresentParticipantCount - 1;
     row = (u8) (orderIndex * gRowSpacingByPlayerCount[lastIndex] + gFirstRowByPlayerCount[lastIndex]);
     if (isRankAndCountShown != 0) {
         InitPlayerNameplate(playerIndex, (s16) (orderIndex * 12 + 120), row, oamListKind);
@@ -438,7 +440,7 @@ void PlayerRow::InitPlayerRow(s32 playerIndex, s32 oamListKind, s32 isRankAndCou
     StartBlinkIfOwnPlayer();
     mCount = gPlayerCounts[gPlayerByOrder[orderIndex]];
     mRank = gPlayerRanks[(u8) playerIndex];
-    lastIndex = data_02088804 - 1;
+    lastIndex = gPresentParticipantCount - 1;
     if (mRank >= lastIndex) {
         mRank = lastIndex;
     }
@@ -447,22 +449,22 @@ void PlayerRow::InitPlayerRow(s32 playerIndex, s32 oamListKind, s32 isRankAndCou
 
 void PlayerRow::DrawItem() {
     if (mIsRankAndCountShown != 0) {
-        AddOamEntriesWithScaleAndAngle(0, data_02042590[mRank + 0x35], mPosX - 88, mPosY + 8, -1, -1, 0x1000, 0x1000, 0,
-                                       -1);
+        AddOamEntriesWithScaleAndAngle(0, gOamSourceEntryTable[mRank + 0x35], mPosX - 88, mPosY + 8, -1, -1, 0x1000,
+                                       0x1000, 0, -1);
         s32 v1 = mCount;
         BOOL v2 = FALSE;
         if (v1 >= 100) {
-            AddOamEntriesWithScaleAndAngle(0, data_02042590[v1 / 100 + 4], mPosX + 60, mPosY + 4, -1, -1, 0x1000,
+            AddOamEntriesWithScaleAndAngle(0, gOamSourceEntryTable[v1 / 100 + 4], mPosX + 60, mPosY + 4, -1, -1, 0x1000,
                                            0x1000, 0, -1);
             v1 = v1 % 100;
             v2 = TRUE;
         }
         if (v2 != 0 || v1 >= 10) {
-            AddOamEntriesWithScaleAndAngle(0, data_02042590[v1 / 10 + 4], mPosX + 68, mPosY + 4, -1, -1, 0x1000, 0x1000,
-                                           0, -1);
+            AddOamEntriesWithScaleAndAngle(0, gOamSourceEntryTable[v1 / 10 + 4], mPosX + 68, mPosY + 4, -1, -1, 0x1000,
+                                           0x1000, 0, -1);
         }
-        AddOamEntriesWithScaleAndAngle(0, data_02042590[v1 % 10 + 4], mPosX + 76, mPosY + 4, -1, -1, 0x1000, 0x1000, 0,
-                                       -1);
+        AddOamEntriesWithScaleAndAngle(0, gOamSourceEntryTable[v1 % 10 + 4], mPosX + 76, mPosY + 4, -1, -1, 0x1000,
+                                       0x1000, 0, -1);
     }
     PlayerNameplate::DrawItem();
 }

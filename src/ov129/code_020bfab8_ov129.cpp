@@ -58,7 +58,7 @@ void UnkStruct_020bfab8::AdvanceBlinkingAndOffsetMove() {
 
 void UnkStruct_020bfab8::DrawEntriesAndCounters() {
     if (mIsLocalEntryShown != 0) {
-        DrawEntryByIndex(data_020887f0, mLocalEntryPosX >> 12, mLocalEntryPosY >> 12, mLocalEntryDrawMode, -1);
+        DrawEntryByIndex(gOwnParticipantIndex, mLocalEntryPosX >> 12, mLocalEntryPosY >> 12, mLocalEntryDrawMode, -1);
     }
     for (s32 i = 0; i < 4; i++) {
         s8 drawMode;
@@ -107,7 +107,7 @@ void UnkStruct_020bfab8::DrawEntriesAndCounters() {
                 DrawNumberByDivision(counterColumn, counterLine, shownValue, drawMode, -1, alignment, glyphBase);
             }
         }
-        u8 localPlayer = data_020887f0;
+        u8 localPlayer = gOwnParticipantIndex;
         if (mIsMarkerShown != 0 && localPlayer == i &&
             (mCounters[i].mIsBlinking == 0 || mCounters[i].mIsBlinkOn != 0)) {
             mMarkerFrames++;
@@ -173,14 +173,14 @@ void UnkStruct_020bfab8::SetEntryPosXAndDrawMode(s32 position, s32 drawMode, s32
         for (s32 i = 0; i < 4; i++) {
             mEntries[i].mPosX = position;
             mEntries[i].mDrawMode = drawMode;
-            if (i == data_020887f0) {
+            if (i == gOwnParticipantIndex) {
                 mMarkerLeftPosX = position;
             }
         }
     } else {
         mEntries[playerIndex].mPosX = position;
         mEntries[playerIndex].mDrawMode = drawMode;
-        if (playerIndex == data_020887f0) {
+        if (playerIndex == gOwnParticipantIndex) {
             mMarkerLeftPosX = position;
         }
     }
@@ -191,14 +191,14 @@ void UnkStruct_020bfab8::SetCounterPosXAndDrawMode(s32 position, s32 drawMode, s
         for (s32 i = 0; i < 4; i++) {
             mCounters[i].mPosX = position;
             mCounters[i].mDrawMode = drawMode;
-            if (i == data_020887f0) {
+            if (i == gOwnParticipantIndex) {
                 mMarkerRightPosX = position;
             }
         }
     } else {
         mCounters[playerIndex].mPosX = position;
         mCounters[playerIndex].mDrawMode = drawMode;
-        if (playerIndex == data_020887f0) {
+        if (playerIndex == gOwnParticipantIndex) {
             mMarkerRightPosX = position;
         }
     }
@@ -209,14 +209,14 @@ void UnkStruct_020bfab8::SetEntryPosYAndDrawMode(s32 position, s32 drawMode, s32
         for (s32 i = 0; i < 4; i++) {
             mEntries[i].mPosY = position;
             mEntries[i].mDrawMode = drawMode;
-            if (i == data_020887f0) {
+            if (i == gOwnParticipantIndex) {
                 mUnk_d8 = position;
             }
         }
     } else {
         mEntries[playerIndex].mPosY = position;
         mEntries[playerIndex].mDrawMode = drawMode;
-        if (playerIndex == data_020887f0) {
+        if (playerIndex == gOwnParticipantIndex) {
             mUnk_d8 = position;
         }
     }
@@ -227,14 +227,14 @@ void UnkStruct_020bfab8::SetCounterPosYAndDrawMode(s32 position, s32 drawMode, s
         for (s32 i = 0; i < 4; i++) {
             mCounters[i].mPosY = position;
             mCounters[i].mDrawMode = drawMode;
-            if (i == data_020887f0) {
+            if (i == gOwnParticipantIndex) {
                 mUnk_e0 = position;
             }
         }
     } else {
         mCounters[playerIndex].mPosY = position;
         mCounters[playerIndex].mDrawMode = drawMode;
-        if (playerIndex == data_020887f0) {
+        if (playerIndex == gOwnParticipantIndex) {
             mUnk_e0 = position;
         }
     }
@@ -243,7 +243,7 @@ void UnkStruct_020bfab8::SetCounterPosYAndDrawMode(s32 position, s32 drawMode, s
 void UnkStruct_020bfab8::SetSixDigitDrawAndGlyphBases() {
     mUsesSixDigitDraw = 1;
     for (s32 i = 0; i < 4; i++) {
-        if ((data_02088854[i] & 2) != 0) {
+        if ((gParticipantFlags[i] & 2) != 0) {
             mCounters[i].mGlyphBase = gSixDigitGlyphBases[i];
         }
     }
@@ -253,7 +253,7 @@ void AddToCounterIfLive(s32 playerIndex, s32 amount) {
     if (gLiveCounters == 0) {
         return;
     }
-    if ((data_02088854[playerIndex] & 2) == 0) {
+    if ((gParticipantFlags[playerIndex] & 2) == 0) {
         return;
     }
     gLiveCounters->AddToCounter(playerIndex, amount);
@@ -263,7 +263,7 @@ void RemoveFromCounterIfLive(s32 playerIndex, s32 amount) {
     if (gLiveCounters == 0) {
         return;
     }
-    if ((data_02088854[playerIndex] & 2) == 0) {
+    if ((gParticipantFlags[playerIndex] & 2) == 0) {
         return;
     }
     gLiveCounters->RemoveFromCounter(playerIndex, amount);
@@ -317,13 +317,13 @@ void UnkStruct_020bfab8::SetCounterAlignment(u8 alignment, s32 playerIndex) {
     if (playerIndex == -1) {
         for (s32 i = 0; i < 4; i++) {
             mCounters[i].mAlignment = alignment;
-            if (i == data_020887f0) {
+            if (i == gOwnParticipantIndex) {
                 mLocalAlignment = alignment;
             }
         }
     } else {
         mCounters[playerIndex].mAlignment = alignment;
-        if (playerIndex == data_020887f0) {
+        if (playerIndex == gOwnParticipantIndex) {
             mLocalAlignment = alignment;
         }
     }
@@ -339,7 +339,7 @@ void UnkStruct_020bfab8::StartOffsetMove(s32 targetY) {
     mIsOffsetMoving = 1;
     mHasOffsetMoveStarted = mIsOffsetMoving;
     for (s32 i = 0; i < 4; i++) {
-        if ((data_02088854[i] & 2) != 0 && mEntries[i].mDrawMode == 1) {
+        if ((gParticipantFlags[i] & 2) != 0 && mEntries[i].mDrawMode == 1) {
             s32 v1 = GetScreenGap();
             mEntries[i].mPosY = -(786432 - mEntries[i].mPosY + (v1 << 12));
             mEntries[i].mDrawMode = 255;
@@ -357,7 +357,7 @@ s16 UnkStruct_020bfab8::GetCounterValue(s32 a) {
 
 void UnkStruct_020bfab8::PlaceEntriesAndCountersAtFixedY() {
     for (s32 i = 0; i < 4; i++) {
-        if ((data_02088854[i] & 2) != 0) {
+        if ((gParticipantFlags[i] & 2) != 0) {
             mEntries[i].mPosY = 671744;
             mCounters[i].mPosY = 737280;
         }
@@ -367,8 +367,8 @@ void UnkStruct_020bfab8::PlaceEntriesAndCountersAtFixedY() {
 void UnkStruct_020bfab8::SetupEntriesAndCounters() {
     s32 participantIndex = 0;
     for (s32 i = 0; i < 4; i++) {
-        if ((data_02088854[i] & 2) != 0) {
-            s32 layoutIndex = data_02088804 * 2;
+        if ((gParticipantFlags[i] & 2) != 0) {
+            s32 layoutIndex = gPresentParticipantCount * 2;
             mEntries[i].mPosX =
                 participantIndex * gEntryLayoutXByCount[layoutIndex + 1] + gEntryLayoutXByCount[layoutIndex];
             participantIndex++;
@@ -388,7 +388,7 @@ void UnkStruct_020bfab8::SetupEntriesAndCounters() {
         }
     }
     mIsMarkerShown = 1;
-    s32 localPlayer = data_020887f0;
+    s32 localPlayer = gOwnParticipantIndex;
     mMarkerLeftPosX = mEntries[localPlayer].mPosX;
     mUnk_d8 = mEntries[localPlayer].mPosY;
     mMarkerRightPosX = mCounters[localPlayer].mPosX;
@@ -487,13 +487,13 @@ void UnkStruct_020bfab8::HideCounter(s32 playerIndex) {
     if (playerIndex == -1) {
         for (s32 i = 0; i < 4; i++) {
             mCounters[i].mIsShown = 0;
-            if (i == data_020887f0) {
+            if (i == gOwnParticipantIndex) {
                 mIsMarkerShown = 0;
             }
         }
     } else {
         mCounters[playerIndex].mIsShown = 0;
-        if (playerIndex == data_020887f0) {
+        if (playerIndex == gOwnParticipantIndex) {
             mIsMarkerShown = 0;
         }
     }
@@ -513,11 +513,11 @@ void UnkStruct_020bfab8::StartBlinking(s32 playerIndex, u8 blinkCycles) {
 u8 UnkStruct_020bfab8::ComputeCounterRank(s32 playerIndex) {
     s32 values[4];
     s32 ranks[4];
-    if ((data_02088854[playerIndex] & 2) == 0) {
+    if ((gParticipantFlags[playerIndex] & 2) == 0) {
         return 3;
     }
     for (s32 i = 0; i < 4; i++) {
-        if ((data_02088854[i] & 2) != 0) {
+        if ((gParticipantFlags[i] & 2) != 0) {
             values[i] = mCounters[i].mValue;
             ranks[i] = -1;
         } else {
@@ -559,7 +559,7 @@ u8 UnkStruct_020bfab8::ComputeCounterRank(s32 playerIndex) {
 BOOL UnkStruct_020bfab8::IsCounterHighest(s32 playerIndex) {
     s16 ownValue = mCounters[playerIndex].mValue;
     for (s32 i = 0; i < 4; i++) {
-        if ((data_02088854[i] & 2) != 0 && i != playerIndex) {
+        if ((gParticipantFlags[i] & 2) != 0 && i != playerIndex) {
             if (ownValue < mCounters[i].mValue) {
                 return 0;
             }
@@ -571,7 +571,7 @@ BOOL UnkStruct_020bfab8::IsCounterHighest(s32 playerIndex) {
 BOOL UnkStruct_020bfab8::DoCounterValuesMatch() {
     s16 firstValue = mCounters[0].mValue;
     for (s32 i = 1; i < 4; i++) {
-        if ((data_02088854[i] & 2) != 0) {
+        if ((gParticipantFlags[i] & 2) != 0) {
             if (firstValue != mCounters[i].mValue) {
                 return 0;
             }

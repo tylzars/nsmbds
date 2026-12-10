@@ -156,7 +156,7 @@ ZoneRect *FindZoneRectById(u32 a, s32 *b) {
 }
 
 BOOL IsPointInExpandedRectRecord(Vector *position, RectRecord *rect) {
-    s32 x = position->x & data_02085aa4;
+    s32 x = position->x & gWrapMask;
     s32 y = -position->y;
     s32 l = rect->mLeft << 12;
     s32 t;

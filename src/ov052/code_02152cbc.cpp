@@ -173,7 +173,7 @@ void CourseScene::InitUpperFileIdSetup() {
     s32 v15 = 0;
     if ((u8) (data_0208b168[0]->mBits & 0x20) != 0) {
         s32 v16 = data_ov000_020cae60[currentSlot][1] - 1;
-        data_02085aa4 = v16;
+        gWrapMask = v16;
         v15 = 2;
         if (v16 == 0xfffff) {
             data_ov000_020ca8d0 |= 0x1000;
@@ -182,7 +182,7 @@ void CourseScene::InitUpperFileIdSetup() {
         }
         data_02085aa8 = v16;
     }
-    data_02085a98 = v15;
+    gWrapLevel = v15;
     SetWrapLevel(v15);
     InitOverlapFuncs(v15);
     SetHandler(v15);

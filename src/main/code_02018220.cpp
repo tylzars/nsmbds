@@ -212,10 +212,10 @@ u32 GetCommandWidth(u16 *a) {
             if (c == 1) {
                 Unk020188d0 d;
                 ParticipantInfo *e;
-                if (data_02088850[gCommandRecordIndex].mIsFilled == 0) {
+                if (gParticipantInfos[gCommandRecordIndex].mIsFilled == 0) {
                     e = 0;
                 } else {
-                    e = &data_02088850[gCommandRecordIndex];
+                    e = &gParticipantInfos[gCommandRecordIndex];
                 }
                 ConvertTextToGlyphs(e, &d);
                 return d.mPixelWidth;
@@ -263,10 +263,10 @@ void AppendCommandGlyphs(u16 *a) {
                 Unk020188d0 d;
                 s32 i;
                 ParticipantInfo *e;
-                if (data_02088850[gCommandRecordIndex].mIsFilled == 0) {
+                if (gParticipantInfos[gCommandRecordIndex].mIsFilled == 0) {
                     e = 0;
                 } else {
-                    e = &data_02088850[gCommandRecordIndex];
+                    e = &gParticipantInfos[gCommandRecordIndex];
                 }
                 ConvertTextToGlyphs(e, &d);
                 for (i = 0; i < d.mGlyphCount; i++) {
@@ -399,10 +399,10 @@ void RenderEntryTextToScreenMap(u32 entryIndex, u16 mapOffset, s32 widthTiles, u
     u32 g;
     s32 i;
     ParticipantInfo *j;
-    if (data_02088850[entryIndex].mIsFilled == 0) {
+    if (gParticipantInfos[entryIndex].mIsFilled == 0) {
         j = 0;
     } else {
-        j = &data_02088850[entryIndex];
+        j = &gParticipantInfos[entryIndex];
     }
     j->RenderTextToTiles(gTileData + (gFirstTextTileIndex + gTileCursor << 5), widthTiles, alignment, maskSelect);
     f = gScreenMap + mapOffset;

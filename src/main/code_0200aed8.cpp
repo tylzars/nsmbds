@@ -43,8 +43,8 @@ BOOL IsBoundsOutsideViewPaddedWrapped(Vector *position, const BoundsRect *bounds
         Vector o(p, 0, 0);
         x = position->x + boundsRect->mOffsetX - p;
         tab1c = gViewLeft[slotIndex];
-        x &= data_02085aa4;
-        maskPlusOne = data_02085aa4 + 1;
+        x &= gWrapMask;
+        maskPlusOne = gWrapMask + 1;
         x -= maskPlusOne;
         diff = x;
         diff -= tab1c;
@@ -52,7 +52,7 @@ BOOL IsBoundsOutsideViewPaddedWrapped(Vector *position, const BoundsRect *bounds
         if ((diff + p * 2) <= bound) {
             k++;
         }
-        x = x & data_02085aa4;
+        x = x & gWrapMask;
         if ((x - tab1c + (u32) p * 2) <= bound) {
             k++;
         }

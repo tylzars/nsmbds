@@ -65,8 +65,8 @@ s32 CourseCamera::TryInitOnCreate() {
     data_ov010_02129324 = 0;
     NNS_G3dGlbPolygonAttr(0, 0, 2, 0, 0x1c, 0x800);
     SetState(0);
-    data_02085a74 = 1;
-    data_02085a78 = 0;
+    gSwapBuffersBit0 = 1;
+    gSwapBuffersBit1 = 0;
     AdvanceOnExecute();
     return 1;
 }
@@ -88,7 +88,7 @@ s32 CourseCamera::DrawObject() {
 
 s32 CourseCamera::AdvanceOnExecute() {
     NNS_G3dGeFlushBuffer();
-    data_02085ab4 = gViewLeft[gCurrentSlot];
+    gCurrentViewLeft = gViewLeft[gCurrentSlot];
     AdvanceState();
     return 1;
 }
@@ -186,8 +186,8 @@ void CourseCamera::AdvanceState() {
 Vector CourseCamera::ComputeWrappedPosition(s32 horizontal, s32 vertical, s32 depth) {
     Vector wrapped;
     if ((u8) (data_0208b168[0]->mBits & 0x20) != 0) {
-        wrapped.x = horizontal & data_02085aa4;
-        if (data_02085a98 == 2) {
+        wrapped.x = horizontal & gWrapMask;
+        if (gWrapLevel == 2) {
             s32 wrapSize = data_ov000_020cae60[gCurrentSlot][1];
             if (wrapped.x < wrapSize / 2) {
                 wrapped.x = wrapped.x + wrapSize;
@@ -195,7 +195,7 @@ Vector CourseCamera::ComputeWrappedPosition(s32 horizontal, s32 vertical, s32 de
         }
         wrapped.y = vertical;
         wrapped.z = 0;
-        data_02085ab0 = wrapped.x - data_ov000_020cae60[gCurrentSlot][1] / 2;
+        gWrapLimit = wrapped.x - data_ov000_020cae60[gCurrentSlot][1] / 2;
     } else {
         wrapped.x = horizontal;
         wrapped.y = vertical;

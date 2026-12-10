@@ -370,7 +370,7 @@ void ValueGauge::AdvanceLaunchIcons() {
     mLaunchedIcon = -1;
     iconMask = mIconMask;
     if (iconMask != 0) {
-        viewScaleVertical = data_020876fc;
+        viewScaleVertical = gInverseZoomY;
         currentSlot = gCurrentSlot;
         viewTop = gViewTop[currentSlot];
         viewLeft = gViewLeft[currentSlot];
@@ -414,7 +414,7 @@ s32 ValueGauge::AdvanceOnExecute() {
 
 s32 ValueGauge::DrawObject() {
     if (mIconMask != 0) {
-        PlaneVector v1(data_0208770c, data_020876fc);
+        PlaneVector v1(gInverseZoomX, gInverseZoomY);
         s32 v2;
         for (v2 = 0; v2 < 5; v2++) {
             if ((mIconMask & (1 << v2)) != 0) {

@@ -167,7 +167,7 @@ BOOL func_ov010_020d4fd8(void) {
         Unk020207f4A *v4 = PTR_AT(Unk020207f4A, model, model->mOfsMat);
         NNSG3dResDictEntryHeader *e2 = PTR_AT(NNSG3dResDictEntryHeader, &v4->mUnk_04, v4->mUnk_04.mOfsEntry);
         Unk020207f4B *v5 = PTR_AT(Unk020207f4B, v4, e2->mUnk_04);
-        gMatTexPlttBaseAddend = v5->mUnk_1c;
+        gMatTexPlttBaseAddend = v5->mMatTexPlttBase;
     }
     func_02009c64(0xc50b0528, 0);
     func_02009c64(0xc52f05a2, 0);
@@ -2060,7 +2060,7 @@ s32 ContentObject::DrawObject() {
         f = 0x8000;
     }
     AddMainOamEntriesScrolled(data_ov011_0212f0d8[a], v1.x, v1.y + f, d | b, c, 3, &v3, 0, 0, 0);
-    if (data_02085a98 == 1) {
+    if (gWrapLevel == 1) {
         s32 g = 0;
         if (v1.x < 0x8000) {
             v1.x += 0x100000;

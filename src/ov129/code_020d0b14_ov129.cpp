@@ -306,7 +306,7 @@ void MultiPieceZoneScene::DrawPieces() {
             s32 line = mPieces[i].mPosY >> 12;
             s32 column = mPieces[i].mPosX >> 12;
             s32 screenIndex;
-            if (mPlayerSides[data_020887f0] == 0) {
+            if (mPlayerSides[gOwnParticipantIndex] == 0) {
                 if (mPieces[i].mPlayerSide == 0) {
                     screenIndex = 0;
                 } else {
@@ -412,7 +412,7 @@ void MultiPieceZoneScene::FinishIfEndingSidePiecesGone() {
             isOtherSide[i] = 1;
         }
     }
-    if (isOtherSide[data_020887f0] != 0) {
+    if (isOtherSide[gOwnParticipantIndex] != 0) {
         func_ov129_020b91cc(9);
     } else {
         func_ov129_020b91cc(11);
@@ -777,7 +777,7 @@ void MultiPieceZoneScene::StartDragIfPressed(s32 pieceIndex) {
         if (data_0208b4c8[i].mDown != 0 && data_0208b4c8[i].mDownChanged != 0) {
             isPressed = 1;
         }
-        if (isPressed != 0 && (data_02088854[i] & 2) != 0 && mPieces[i].mTouchIndex == 255 &&
+        if (isPressed != 0 && (gParticipantFlags[i] & 2) != 0 && mPieces[i].mTouchIndex == 255 &&
             mPlayerSides[i] == mPieces[pieceIndex].mPlayerSide && mIsTouchDragging[i] == 0) {
             s32 columnOffset = data_0208b4c8[i].mX - (mPieces[pieceIndex].mPosX >> 12);
             s32 lineOffset = data_0208b4c8[i].mY - (mPieces[pieceIndex].mPosY >> 12);
@@ -968,7 +968,7 @@ void MultiPieceZoneScene::DrawEntranceActors() {
             u8 imageIndex = mEntranceActors[i].mImageIndex;
             void *image = ((i & 1) != 0) ? (data_ov127_020b3654[imageIndex]) : (data_ov127_020b3748[imageIndex]);
             s32 screenIndex;
-            if (mPlayerSides[data_020887f0] == 0) {
+            if (mPlayerSides[gOwnParticipantIndex] == 0) {
                 if (mEntranceActors[i].mPlayerSide == 0) {
                     screenIndex = 0;
                 } else {
@@ -1040,7 +1040,7 @@ void MultiPieceZoneScene::DrawCycleActors() {
             u8 imageIndex = mCycleActors[i].mImageIndex;
             void *image = ((i & 1) != 0) ? (data_ov127_020b2e48[imageIndex]) : (data_ov127_020b2eb8[imageIndex]);
             s32 screenIndex;
-            if (mPlayerSides[data_020887f0] == 0) {
+            if (mPlayerSides[gOwnParticipantIndex] == 0) {
                 if (mCycleActors[i].mPlayerSide == 0) {
                     screenIndex = 0;
                 } else {
@@ -1189,7 +1189,7 @@ void MultiPieceZoneScene::WriteZoneTileBlock(s32 slotIndex) {
         if (i == secondStartRow) {
             tileIndex = 18;
         }
-        if (mPlayerSides[data_020887f0] == 0) {
+        if (mPlayerSides[gOwnParticipantIndex] == 0) {
             if ((slotIndex & 4) != 0) {
                 tileDest =
                     BG3_SCR_U16() + mZoneTileBlocks[slotIndex].mPosX + ((i + mZoneTileBlocks[slotIndex].mPosY) * 32);

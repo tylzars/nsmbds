@@ -87,7 +87,7 @@ s32 UnkStruct_020c5f08::TryInitOnCreate() {
     mInkMap = (u8 *) func_02044a6c(0x15000);
     mBottomY = 152;
     mTopY = -184;
-    for (s32 i = 0; i < data_02088804; i++) {
+    for (s32 i = 0; i < gPresentParticipantCount; i++) {
         if (i % 2 == 0) {
             mIsMirroredByPlayer[i] = 0;
         } else {
@@ -139,8 +139,8 @@ s32 UnkStruct_020c5f08::TryInitOnCreate() {
     FreeBlockIfNotNull(loadedFile);
     mUnk_358 = mRoundIndex * 5;
     mPenMarkers.ResetMarkers();
-    for (s32 i = 0; i < data_02088804; i++) {
-        if (i % 2 == data_020887f0 % 2) {
+    for (s32 i = 0; i < gPresentParticipantCount; i++) {
+        if (i % 2 == gOwnParticipantIndex % 2) {
             mPenMarkers.SetFollowPen(i);
         } else {
             mPenMarkers.SetFollowPenMirrored(i);
@@ -269,7 +269,7 @@ void UnkStruct_020c5f08::DrawLanesAndTokens() {
     for (s32 i = 0; i < 2; i++) {
         for (s32 j = 0; j < 4; j++) {
             if (mCorrectLanesByEnd[j][i] != 0) {
-                s32 isLocalMirrored = mIsMirroredByPlayer[data_020887f0];
+                s32 isLocalMirrored = mIsMirroredByPlayer[gOwnParticipantIndex];
                 s32 figureColumn;
                 if (isLocalMirrored == 1) {
                     figureColumn = 255 - (mFigurePositions[j][i].mX >> 12);
@@ -285,7 +285,7 @@ void UnkStruct_020c5f08::DrawLanesAndTokens() {
                 DrawEntriesOnBoth(data_ov127_020b4574[mCorrectFigureFrameIndex], figureColumn, figureRow, -1, 0);
             } else {
                 frameOrderCopy = frameOrder;
-                s32 isLocalMirroredForWrong = mIsMirroredByPlayer[data_020887f0];
+                s32 isLocalMirroredForWrong = mIsMirroredByPlayer[gOwnParticipantIndex];
                 s32 wrongFigureColumn;
                 if (isLocalMirroredForWrong == 1) {
                     wrongFigureColumn = 255 - (mFigurePositions[j][i].mX >> 12);
@@ -307,7 +307,7 @@ void UnkStruct_020c5f08::DrawLanesAndTokens() {
     for (s32 i = 0; i < mTokenCount; i++) {
         s32 tokenDrawColumn;
         s32 tokenDrawRow;
-        if (mIsMirroredByPlayer[data_020887f0] == 1) {
+        if (mIsMirroredByPlayer[gOwnParticipantIndex] == 1) {
             tokenDrawColumn = 255 - mTokens[i].mX;
             tokenDrawRow = -32 - mTokens[i].mY;
         } else {
@@ -346,7 +346,7 @@ void UnkStruct_020c5f08::SetupLayout() {
     }
     MIi_CpuClear16(0, G2_GetBG0CharPtr(), 0x6000);
     MIi_CpuClear16(0, G2S_GetBG0CharPtr(), 0x6000);
-    for (s32 i = 0; i < data_02088804; i++) {
+    for (s32 i = 0; i < gPresentParticipantCount; i++) {
         mBridgeFirstPoints[i].mX = -1;
         mBridgeFirstPoints[i].mY = -1;
         mBridgeSecondPoints[i].mX = -1;
@@ -470,13 +470,13 @@ void UnkStruct_020c5f08::ShuffleLanesAndResetTokens() {
 
 void UnkStruct_020c5f08::SaveBg0CharsOfCurrentPlayer() {
     if (mIsMirroredByPlayer[mCurrentPlayer] == 1) {
-        if (mIsMirroredByPlayer[data_020887f0] == 1) {
+        if (mIsMirroredByPlayer[gOwnParticipantIndex] == 1) {
             SaveSubBg0Chars();
         } else {
             SaveMainBg0Chars();
         }
     } else {
-        if (mIsMirroredByPlayer[data_020887f0] == 1) {
+        if (mIsMirroredByPlayer[gOwnParticipantIndex] == 1) {
             SaveMainBg0Chars();
         } else {
             SaveSubBg0Chars();
@@ -496,13 +496,13 @@ void UnkStruct_020c5f08::SaveMainBg0Chars() {
 
 void UnkStruct_020c5f08::RestoreBg0CharsOfCurrentPlayer() {
     if (mIsMirroredByPlayer[mCurrentPlayer] == 1) {
-        if (mIsMirroredByPlayer[data_020887f0] == 1) {
+        if (mIsMirroredByPlayer[gOwnParticipantIndex] == 1) {
             RestoreSubBg0Chars();
         } else {
             RestoreMainBg0Chars();
         }
     } else {
-        if (mIsMirroredByPlayer[data_020887f0] == 1) {
+        if (mIsMirroredByPlayer[gOwnParticipantIndex] == 1) {
             RestoreMainBg0Chars();
         } else {
             RestoreSubBg0Chars();
@@ -554,7 +554,7 @@ void UnkStruct_020c5f08::AdvanceToken(s32 tokenIndex) {
         mEndTimer = 60;
         mState = TOKEN_SCENE_STATE_END_TIMER;
         mFailed = 1;
-        if (mIsMirroredByPlayer[data_020887f0] == 1) {
+        if (mIsMirroredByPlayer[gOwnParticipantIndex] == 1) {
             mIsFailureAtViewTop = 1;
         } else {
             mIsFailureAtViewTop = 0;
@@ -588,7 +588,7 @@ void UnkStruct_020c5f08::AdvanceToken(s32 tokenIndex) {
         mEndTimer = 60;
         mState = TOKEN_SCENE_STATE_END_TIMER;
         mFailed = 1;
-        if (mIsMirroredByPlayer[data_020887f0] == 1) {
+        if (mIsMirroredByPlayer[gOwnParticipantIndex] == 1) {
             mIsFailureAtViewTop = 0;
         } else {
             mIsFailureAtViewTop = 1;
@@ -902,7 +902,7 @@ void UnkStruct_020c5f08::AdvanceBridgeDrawing() {
         return;
     }
     s32 i;
-    for (i = 0; i < data_02088804; i++) {
+    for (i = 0; i < gPresentParticipantCount; i++) {
         mCurrentPlayer = i;
         s32 previousColumn = mLastTouchPoints[i].mX;
         s32 previousRow = mLastTouchPoints[i].mY;
@@ -1146,7 +1146,7 @@ void UnkStruct_020c5f08::RefreshSpeedUpFromTouch() {
     }
 
     for (i = 0; i < 4; i++) {
-        if ((data_02088854[i] & 2) == 0) {
+        if ((gParticipantFlags[i] & 2) == 0) {
             continue;
         }
         if (func_ov129_020c69f4_inline((s64) i) != 0) {
@@ -1222,7 +1222,7 @@ void UnkStruct_020c5f08::StampLinePoint(s32 a, s32 b, s32 c, s32 d) {
         return;
     }
     if (mIsWritingInk == 1) {
-        if (mIsMirroredByPlayer[data_020887f0] == 1) {
+        if (mIsMirroredByPlayer[gOwnParticipantIndex] == 1) {
             UnkStruct_02099be0::StampLinePoint(255 - a, -32 - b, c, 4);
         } else {
             UnkStruct_02099be0::StampLinePoint(a, b, c, 4);
@@ -1234,7 +1234,7 @@ void UnkStruct_020c5f08::StampLinePoint(s32 a, s32 b, s32 c, s32 d) {
         return;
     }
     if (mHasBridgeSecondByPlayer[mCurrentPlayer] == 1) {
-        if (mIsMirroredByPlayer[data_020887f0] == 1) {
+        if (mIsMirroredByPlayer[gOwnParticipantIndex] == 1) {
             UnkStruct_02099be0::StampLinePoint(255 - a, -32 - b, c, 2);
         } else {
             UnkStruct_02099be0::StampLinePoint(a, b, c, 2);
@@ -1243,7 +1243,7 @@ void UnkStruct_020c5f08::StampLinePoint(s32 a, s32 b, s32 c, s32 d) {
     }
     s32 mapRow = b + 184;
     if (mIsDrawingLayout != 0) {
-        if (mIsMirroredByPlayer[data_020887f0] == 1) {
+        if (mIsMirroredByPlayer[gOwnParticipantIndex] == 1) {
             UnkStruct_02099be0::StampLinePoint(255 - a, -32 - b, c, 4);
         } else {
             UnkStruct_02099be0::StampLinePoint(a, b, c, 4);
@@ -1253,7 +1253,7 @@ void UnkStruct_020c5f08::StampLinePoint(s32 a, s32 b, s32 c, s32 d) {
         }
     } else {
         if (a < 0 || a >= 256 || mapRow < 0 || mapRow >= 336) {
-            if (mIsMirroredByPlayer[data_020887f0] == 1) {
+            if (mIsMirroredByPlayer[gOwnParticipantIndex] == 1) {
                 UnkStruct_02099be0::StampLinePoint(255 - a, -32 - b, c, 4);
             } else {
                 UnkStruct_02099be0::StampLinePoint(a, b, c, 4);
@@ -1282,7 +1282,7 @@ void UnkStruct_020c5f08::StampLinePoint(s32 a, s32 b, s32 c, s32 d) {
             return;
         }
         if (mHasBridgeFirstByPlayer[mCurrentPlayer] == 0) {
-            if (mIsMirroredByPlayer[data_020887f0] == 1) {
+            if (mIsMirroredByPlayer[gOwnParticipantIndex] == 1) {
                 UnkStruct_02099be0::StampLinePoint(255 - a, -32 - b, c, 2);
             } else {
                 UnkStruct_02099be0::StampLinePoint(a, b, c, 2);
@@ -1297,7 +1297,7 @@ void UnkStruct_020c5f08::StampLinePoint(s32 a, s32 b, s32 c, s32 d) {
             return;
         }
     }
-    if (mIsMirroredByPlayer[data_020887f0] == 1) {
+    if (mIsMirroredByPlayer[gOwnParticipantIndex] == 1) {
         UnkStruct_02099be0::StampLinePoint(255 - a, -32 - b, c, 2);
     } else {
         UnkStruct_02099be0::StampLinePoint(a, b, c, 2);

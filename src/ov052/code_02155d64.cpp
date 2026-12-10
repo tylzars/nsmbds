@@ -133,7 +133,7 @@ RoundResultScreen::~RoundResultScreen() {}
 s32 gLastWinnerSlot = 0;
 
 s32 RoundResultScreen::TryInitOnCreate() {
-    u8 ownSlot = data_020887f0;
+    u8 ownSlot = gOwnParticipantIndex;
     gFadeInBlendPlane1 = 0;
     gFadeInBlendPlane2 = 0x3e;
     gFadeInBlendEv1 = 0x10;
@@ -206,7 +206,7 @@ s32 RoundResultScreen::TryInitOnCreate() {
     LoadCompressedFileInto(FILE_MENU_TITLE_UI_O_2P_GAME_RESULT_O_U_NCG_BIN, objectVram + 0x1a000);
     LoadCompressedFileInto(FILE_MENU_TITLE_D_2D_UI_O_2P_GAME_RESULT_O_U_NCL_BIN, OBJ_PLTT_PTR);
     reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x300010) | 0x200010;
-    data_02085a88 = 0x1f;
+    gDispcntLayerBits = 0x1f;
     reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x1f00;
     reg_G2_BG0CNT = reg_G2_BG0CNT & ~3;
     reg_G2_BG1CNT = (reg_G2_BG1CNT & ~3) | 1;
@@ -387,7 +387,7 @@ void RoundResultScreen::AdvanceHoldThenRequestScene() {
             return;
         }
         if (func_02046c5c() != 0) {
-            data_02085ad4[0] = data_02085ad4[1];
+            gButtonLayouts[0] = gButtonLayouts[1];
         }
         ShutDownConnection();
         BOOL a = ((OSSystemWork *) 0x027ffc00)->mWmBootBuf.mBootType == BOOT_INFO_BOOT_TYPE_MULTIBOOT_CHILD;

@@ -314,7 +314,7 @@ void MultiGridScene::AdvanceSyncThenMessageOrScroll() {
         if (mEntriesAndCounters.DoCounterValuesMatch()) {
             return;
         }
-        if (mEntriesAndCounters.IsCounterHighest(data_020887f0)) {
+        if (mEntriesAndCounters.IsCounterHighest(gOwnParticipantIndex)) {
             StartScroll();
         }
     }
@@ -329,7 +329,7 @@ void MultiGridScene::AdvanceScrollThenShowRank() {
     if (mStateCounter != 48) {
         return;
     }
-    u8 localPlayerIndex = data_020887f0;
+    u8 localPlayerIndex = gOwnParticipantIndex;
     if (mEntriesAndCounters.DoCounterValuesMatch()) {
         func_ov129_020b91cc(12);
     } else {
@@ -761,11 +761,11 @@ void MultiGridScene::ClaimCellAtTouchAndToggleIfLocal() {
                 continue;
             }
             mCellOwnerNumbers[cell] = playerIndex + 1;
-            if (playerIndex != data_020887f0) {
+            if (playerIndex != gOwnParticipantIndex) {
                 func_ov130_021232a8(NCS_SE_VS_PANEL_OTHER_TOUCH);
                 mPenMarkers.PlaceMarker(playerIndex, mCellPosX[cell] >> 12, mCellPosY[cell] >> 12);
             }
-            if (playerIndex == data_020887f0 && mBusyCellCount == 0) {
+            if (playerIndex == gOwnParticipantIndex && mBusyCellCount == 0) {
                 mPenMarkers.PlaceMarker(playerIndex, mCellPosX[cell] >> 12, mCellPosY[cell] >> 12);
                 s32 columnCount = 3;
                 mTouchedCells[mTouchedCellCount] = cell;
@@ -1354,7 +1354,7 @@ BOOL MultiGridScene::TryEnterRoundEndAndStartToken() {
     if (hasSolver == 0) {
         return FALSE;
     }
-    if (GetParticipantByte(data_020887f0, mSolvedByte.mUnk_04)) {
+    if (GetParticipantByte(gOwnParticipantIndex, mSolvedByte.mUnk_04)) {
         mIsSolvedByLocalPlayer = TRUE;
         mStateCounter = 16;
     } else {
@@ -1393,7 +1393,7 @@ void MultiGridScene::ClearCellOwnersByReleaseByte() {
                 if (GetParticipantByte(playerIndex, mReleaseByte.mUnk_04) &&
                     playerIndex + 1 == mCellOwnerNumbers[cell]) {
                     mPenMarkers.HideMarkers(playerIndex);
-                    if (playerIndex == data_020887f0) {
+                    if (playerIndex == gOwnParticipantIndex) {
                         SetByte(mReleaseByte.mUnk_04, 0);
                     }
                     releasedCount++;

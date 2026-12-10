@@ -515,7 +515,7 @@ s32 ValueTableScene::TryPassExecuteGate() {
             return 0;
         }
     }
-    ApproachTargetValue(&mShownAmount, mTargetAmount, data_0203996c);
+    ApproachTargetValue(&mShownAmount, mTargetAmount, gIrqsPerFrame);
     mUnk_7c++;
     if (mUnk_7c >= 40) {
         mUnk_7c = 0;
@@ -645,7 +645,7 @@ void ValueTableScene::AdvanceButtons() {
     ApproachTargetValueHalfword(&mFirstButtonPos.mPosX, 128, 16);
     ApproachTargetValueHalfword(&mSecondButtonPos.mPosX, 128, 16);
     ApproachTargetValueHalfword(&mThirdButtonPos.mPosY, 144, 5);
-    touchIndex = data_020887f0;
+    touchIndex = gOwnParticipantIndex;
     if (TryGetChangedDownTouchIndex(&touchIndex) && mButtonChoice < 0) {
         touchPos.mPosX = data_0208b4c8[touchIndex].mX;
         touchPos.mPosY = data_0208b4c8[touchIndex].mY;

@@ -2,4 +2,4 @@
 
 #include "types.h"
 
-extern void *data_02042590[230];
+extern void *gOamSourceEntryTable[230];

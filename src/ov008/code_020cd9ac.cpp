@@ -1515,7 +1515,7 @@ s32 WorldMapScene::TryInitOnCreate() {
     NNS_GfdInitFrmTexVramManager(2, 1);
     NNS_GfdInitFrmPlttVramManager(0x10000, 1);
     reg_GX_DISPCNT = (reg_GX_DISPCNT & 0xffbfff9f) | 0x20;
-    data_02085a88 = 0x11;
+    gDispcntLayerBits = 0x11;
     reg_G2_BG0CNT = (reg_G2_BG0CNT & ~3) | 1;
     reg_G2_BG1CNT = (reg_G2_BG1CNT & ~3) | 2;
     reg_G2_BG2CNT = (reg_G2_BG2CNT & ~3) | 3;

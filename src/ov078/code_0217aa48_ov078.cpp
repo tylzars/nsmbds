@@ -180,7 +180,7 @@ s32 HojiroCreator::TryInitOnCreate() {
 
 void HojiroCreator::RequestEndIfNoPlayerInZone() {
     if (GetSlotCount() == 1) {
-        SlotPlayer *player = GetObjectBySlot(data_020887f0);
+        SlotPlayer *player = GetObjectBySlot(gOwnParticipantIndex);
         if ((player)->mContainingRectId == mContainingRectId) {
             return;
         }

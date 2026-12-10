@@ -585,7 +585,7 @@ void TileMapView::ResetSlot(Vector *b, s32 c, BOOL d) {
     t->mHalfWidth = 0;
     t->mHalfHeight = 0x1000;
     mUnk_a8c4[c] = 0;
-    if (c == data_020887f0 || d != 0) {
+    if (c == gOwnParticipantIndex || d != 0) {
         gDisplayLayerMask = 23;
         reg_G2_BG0CNT = reg_G2_BG0CNT & ~3;
         reg_G2_BG1CNT = (reg_G2_BG1CNT & ~3) | 3;
@@ -612,7 +612,7 @@ void TileMapView::ResetSlot(Vector *b, s32 c, BOOL d) {
     data_ov000_020cae0c[c] = 0xff000000;
     data_ov000_020cadac[c] = 0xff000000;
     g = GetBg3EntryOrFirst(h)->mScreenIndex;
-    if ((c == data_020887f0 || d != 0) && g != 0xffff) {
+    if ((c == gOwnParticipantIndex || d != 0) && g != 0xffff) {
         if (data_ov000_020cbd60[(u8) g] != 0) {
             (this->*data_ov000_020cbd60[(u8) g])(h);
         }
@@ -636,7 +636,7 @@ void TileMapView::ResetSlot(Vector *b, s32 c, BOOL d) {
         ResetBg1Layer(c);
         ResetBg3Layer(c);
     }
-    data_02085a88 = gDisplayLayerMask;
+    gDispcntLayerBits = gDisplayLayerMask;
     v.x = 0;
     v.y = 0;
     v.z = 0;
@@ -874,8 +874,8 @@ s32 TileMapViewProcess::Release() {
 void TileMapViewProcess::NotifyEndRequested() {}
 
 s32 TileMapViewProcess::DrawObject() {
-    RefreshQuadGridCells(data_020887f0);
-    DrawQuadGrid(data_020887f0);
+    RefreshQuadGridCells(gOwnParticipantIndex);
+    DrawQuadGrid(gOwnParticipantIndex);
     return 1;
 }
 

@@ -53,19 +53,19 @@ static inline BOOL func_ov000_020a3310_inline(u8 a) {
 }
 
 static inline BOOL func_ov000_020a3b08_inline() {
-    return data_020887fc != 0 && data_020887fc != 9;
+    return gConnectionState != 0 && gConnectionState != 9;
 }
 
 static inline BOOL func_ov000_020a3b08_inline2() {
-    return func_ov000_020a3b08_inline() && data_020887fc != 8;
+    return func_ov000_020a3b08_inline() && gConnectionState != 8;
 }
 
 static inline BOOL func_ov000_020a1d3c_inline() {
-    return data_020887fc != 0 && data_020887fc != 9;
+    return gConnectionState != 0 && gConnectionState != 9;
 }
 
 static inline BOOL func_ov000_020a1d3c_inline2() {
-    return func_ov000_020a1d3c_inline() && data_020887fc != 8;
+    return func_ov000_020a1d3c_inline() && gConnectionState != 8;
 }
 
 inline Vector::Vector() {}
@@ -277,9 +277,9 @@ s32 CourseScene::Release() {
     data_ov000_020ca84c = 0;
     gTileMapViewEnabled = 1;
     gTileMapViewVisible = 1;
-    data_02085aa4 = -1;
+    gWrapMask = -1;
     data_02085aa8 = -1;
-    data_02085a98 = 0;
+    gWrapLevel = 0;
     SetWrapLevel(0);
     InitOverlapFuncs(0);
     SetHandler(0);
@@ -328,7 +328,7 @@ void NopCourseScene(void) {}
 void CourseScene::NotifyEndRequested() {}
 
 s32 CourseScene::DrawObject() {
-    func_0200dc48();
+    RefreshZoomAndFourMatrices();
     func_02022be4();
     ((SubScreen *) &mSubScreen)->DrawSubScreen();
     data_02085a38 = 0;
@@ -652,7 +652,7 @@ void CourseScene::AdvancePauseMenuState() {
                             if (func_ov000_020a1d3c_inline2()) {
                                 if (func_02046c5c()) {
                                     if (ConnectionMB_IsMultiBootChild() == 0) {
-                                        data_02085ad4[0] = data_02088bdc.mSlotIndexBlock.mButtonLayout;
+                                        gButtonLayouts[0] = data_02088bdc.mSlotIndexBlock.mButtonLayout;
                                     }
                                 }
                                 ShutDownConnection();

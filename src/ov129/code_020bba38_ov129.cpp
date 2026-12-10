@@ -28,8 +28,9 @@ void UnkStruct_020bc97c::DrawMarkerAmountAndTally() {
     if (mIsMarkerHidden == 0 || (data_0208b668 & 16)) {
         DrawEntryByIndex(mPlayerIndex, markerDrawX, markerDrawY, mLayer, -1);
     }
-    if (mIsTouchEnabled != 0 && mHasGivenUp == 0 && mPlayerIndex == data_020887f0) {
-        if (data_ov129_021219b4 < data_02088804 && gHighestTally < mTally + mAmount && mRaiseCount < mRaiseLimit) {
+    if (mIsTouchEnabled != 0 && mHasGivenUp == 0 && mPlayerIndex == gOwnParticipantIndex) {
+        if (data_ov129_021219b4 < gPresentParticipantCount && gHighestTally < mTally + mAmount &&
+            mRaiseCount < mRaiseLimit) {
             PlaneVector touchPos = GetTouchPos();
             s32 touchDrawY;
             s32 touchDrawX;

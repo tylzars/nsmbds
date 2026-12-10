@@ -88,7 +88,7 @@ static inline BOOL func_02005100_inline(u8 v) {
 }
 
 s32 func_02005100(u32 a, u32 b) {
-    if (func_02005100_inline(data_020887fc)) {
+    if (func_02005100_inline(gConnectionState)) {
         return 0;
     }
     StartSoundId(a, 0);
@@ -158,7 +158,7 @@ void func_02004f3c(void) {
         InitSoundHeapAndCapture();
     }
     func_02043d10();
-    data_0208fb98 = (Unk0201f3a4B **) data_0203997c;
+    data_0208fb98 = (Unk0201f3a4B **) gKindRecordTable;
     ClearTouchState();
     func_020133a4();
     NNS_G3dGeFlushBuffer();
@@ -189,7 +189,7 @@ void MainLoop(void) {
         }
         data_0208b668++;
         NNS_G3dGeFlushBuffer();
-        reg_G3_SWAP_BUFFERS = (data_02085a78 << 1) | data_02085a74;
+        reg_G3_SWAP_BUFFERS = (gSwapBuffersBit1 << 1) | gSwapBuffersBit0;
         WriteOwnRecordAndExchangeBytes();
         SuspendUntilIrqCountThenCallback();
         AdvanceConnection();

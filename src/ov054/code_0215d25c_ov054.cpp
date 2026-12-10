@@ -78,7 +78,7 @@ BOOL LoadHammerBrosFilesAndTexPlttBase(void) {
         v3 = PTR_AT(Unk020207f4A, v2, v2->mOfsMat);
         NNSG3dResDictEntryHeader *e2 = PTR_AT(NNSG3dResDictEntryHeader, &v3->mUnk_04, v3->mUnk_04.mOfsEntry);
         v4 = PTR_AT(Unk020207f4B, v3, *(u32 *) e2->mData);
-        gHammerBrosTexPlttBase = v4->mUnk_1c;
+        gHammerBrosTexPlttBase = v4->mMatTexPlttBase;
     }
     func_02009c64(FILE_ENEMY_HAMMER_BROS_NSBCA, 0);
     func_02009c64(FILE_ENEMY_I_HANMMER_NSBMD, 0);
@@ -291,7 +291,7 @@ void HammerBros::RefreshFacing() {
     if ((u8) (data_0208b168[0]->mBits & 0x20) == 0) {
         return;
     }
-    if (data_02085aa4 != 0xfffff) {
+    if (gWrapMask != 0xfffff) {
         return;
     }
     SlotPlayer *nearestSlotObject = FindNearestSlotObject(0, 0);

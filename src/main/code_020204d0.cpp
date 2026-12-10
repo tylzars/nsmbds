@@ -26,138 +26,138 @@ void func_020210dc(s32 a) {
 }
 
 s32 LoadMarioMatTextureParams(void) {
-    Unk020207f4A *t = 0;
-    NNSG3dResMdlSet *s;
-    NNSG3dResMdl *m;
-    Unk020207f4B *x;
+    Unk020207f4A *materialTable = NULL;
+    NNSG3dResMdlSet *modelSet;
+    NNSG3dResMdl *model;
+    Unk020207f4B *material;
     Unk020207f4B *b;
     Unk020207f4A *a;
     u32 i;
     u8 *c;
-    s = NNS_G3dGetMdlSet((NNSG3dResFileHeader *) func_02009c64(0xc52c06dc, 1));
-    m = PTR_AT(NNSG3dResMdl, s, *((u32 *) ((u8 *) s + s->mDict.mOfsEntry + 12)));
-    t = func_020207f4_inline3(m);
-    x = func_020207f4_inline4(t, 0);
-    SetMatTexPlttBase(0, x->mUnk_1c);
-    SetMatTexImageParam(0, x->mUnk_14);
-    m = func_020207f4_inline2(s, 1);
-    t = func_020207f4_inline3(m);
-    x = func_020207f4_inline4(t, 0);
-    SetMatTexPlttBase(1, x->mUnk_1c);
-    SetMatTexImageParam(1, x->mUnk_14);
-    s = NNS_G3dGetMdlSet((NNSG3dResFileHeader *) func_02009c64(0xc52a06d9, 1));
-    m = PTR_AT(NNSG3dResMdl, s, *((u32 *) ((u8 *) s + s->mDict.mOfsEntry + 12)));
-    a = PTR_AT(Unk020207f4A, m, m->mOfsMat);
-    t = a;
-    x = func_020207f4_inline4(t, 1);
-    SetMatTexPlttBase(2, x->mUnk_1c);
-    for (i = 0; i < t->mUnk_04.mNumEntry; i++) {
-        x = func_020207f4_inline4(t, i);
-        SetMatTexImageParam(i + 2, x->mUnk_14);
+    modelSet = NNS_G3dGetMdlSet((NNSG3dResFileHeader *) func_02009c64(0xc52c06dc, 1));
+    model = PTR_AT(NNSG3dResMdl, modelSet, *((u32 *) ((u8 *) modelSet + modelSet->mDict.mOfsEntry + 12)));
+    materialTable = func_020207f4_inline3(model);
+    material = func_020207f4_inline4(materialTable, 0);
+    SetMatTexPlttBase(0, material->mMatTexPlttBase);
+    SetMatTexImageParam(0, material->mMatTexImageParam);
+    model = func_020207f4_inline2(modelSet, 1);
+    materialTable = func_020207f4_inline3(model);
+    material = func_020207f4_inline4(materialTable, 0);
+    SetMatTexPlttBase(1, material->mMatTexPlttBase);
+    SetMatTexImageParam(1, material->mMatTexImageParam);
+    modelSet = NNS_G3dGetMdlSet((NNSG3dResFileHeader *) func_02009c64(0xc52a06d9, 1));
+    model = PTR_AT(NNSG3dResMdl, modelSet, *((u32 *) ((u8 *) modelSet + modelSet->mDict.mOfsEntry + 12)));
+    a = PTR_AT(Unk020207f4A, model, model->mOfsMat);
+    materialTable = a;
+    material = func_020207f4_inline4(materialTable, 1);
+    SetMatTexPlttBase(2, material->mMatTexPlttBase);
+    for (i = 0; i < materialTable->mUnk_04.mNumEntry; i++) {
+        material = func_020207f4_inline4(materialTable, i);
+        SetMatTexImageParam(i + 2, material->mMatTexImageParam);
     }
 
-    m = func_020207f4_inline2(s, 1);
-    t = func_020207f4_inline3(m);
-    x = func_020207f4_inline4(t, 1);
-    SetMatTexPlttBase(3, x->mUnk_1c);
-    for (i = 0; i < t->mUnk_04.mNumEntry; i++) {
-        x = func_020207f4_inline4(t, i);
-        SetMatTexImageParam(i + 4, x->mUnk_14);
+    model = func_020207f4_inline2(modelSet, 1);
+    materialTable = func_020207f4_inline3(model);
+    material = func_020207f4_inline4(materialTable, 1);
+    SetMatTexPlttBase(3, material->mMatTexPlttBase);
+    for (i = 0; i < materialTable->mUnk_04.mNumEntry; i++) {
+        material = func_020207f4_inline4(materialTable, i);
+        SetMatTexImageParam(i + 4, material->mMatTexImageParam);
     }
 
-    m = PTR_AT(NNSG3dResMdl, (s = NNS_G3dGetMdlSet((NNSG3dResFileHeader *) func_02009c64(0xc52b06da, 1))),
-               *((u32 *) ((u8 *) s + s->mDict.mOfsEntry + 12)));
-    t = func_020207f4_inline3(m);
-    for (i = 0; i < t->mUnk_04.mNumEntry; i++) {
-        b = func_020207f4_inline4(t, i);
-        SetMatTexImageParam(i + 6, b->mUnk_14);
+    model = PTR_AT(NNSG3dResMdl, (modelSet = NNS_G3dGetMdlSet((NNSG3dResFileHeader *) func_02009c64(0xc52b06da, 1))),
+                   *((u32 *) ((u8 *) modelSet + modelSet->mDict.mOfsEntry + 12)));
+    materialTable = func_020207f4_inline3(model);
+    for (i = 0; i < materialTable->mUnk_04.mNumEntry; i++) {
+        b = func_020207f4_inline4(materialTable, i);
+        SetMatTexImageParam(i + 6, b->mMatTexImageParam);
     }
 
-    m = func_020207f4_inline2(s, 1);
-    t = func_020207f4_inline3(m);
-    for (i = 0; i < t->mUnk_04.mNumEntry; i++) {
-        x = func_020207f4_inline4(t, i);
-        SetMatTexImageParam(i + 8, x->mUnk_14);
+    model = func_020207f4_inline2(modelSet, 1);
+    materialTable = func_020207f4_inline3(model);
+    for (i = 0; i < materialTable->mUnk_04.mNumEntry; i++) {
+        material = func_020207f4_inline4(materialTable, i);
+        SetMatTexImageParam(i + 8, material->mMatTexImageParam);
     }
 
-    s = NNS_G3dGetMdlSet((NNSG3dResFileHeader *) func_02009c64(0xc52806d7, 1));
-    m = PTR_AT(NNSG3dResMdl, s, *((u32 *) ((u8 *) s + s->mDict.mOfsEntry + 12)));
-    t = func_020207f4_inline3(m);
-    x = func_020207f4_inline4(t, 1);
-    SetMatTexPlttBase(4, x->mUnk_1c);
-    for (i = 0; i < t->mUnk_04.mNumEntry; i++) {
-        x = func_020207f4_inline4(t, i);
-        SetMatTexImageParam(i + 10, x->mUnk_14);
+    modelSet = NNS_G3dGetMdlSet((NNSG3dResFileHeader *) func_02009c64(0xc52806d7, 1));
+    model = PTR_AT(NNSG3dResMdl, modelSet, *((u32 *) ((u8 *) modelSet + modelSet->mDict.mOfsEntry + 12)));
+    materialTable = func_020207f4_inline3(model);
+    material = func_020207f4_inline4(materialTable, 1);
+    SetMatTexPlttBase(4, material->mMatTexPlttBase);
+    for (i = 0; i < materialTable->mUnk_04.mNumEntry; i++) {
+        material = func_020207f4_inline4(materialTable, i);
+        SetMatTexImageParam(i + 10, material->mMatTexImageParam);
     }
 
-    m = func_020207f4_inline2(s, 1);
-    t = func_020207f4_inline3(m);
-    x = func_020207f4_inline4(t, 1);
-    SetMatTexPlttBase(5, x->mUnk_1c);
-    for (i = 0; i < t->mUnk_04.mNumEntry; i++) {
-        x = func_020207f4_inline4(t, i);
-        SetMatTexImageParam(i + 12, x->mUnk_14);
+    model = func_020207f4_inline2(modelSet, 1);
+    materialTable = func_020207f4_inline3(model);
+    material = func_020207f4_inline4(materialTable, 1);
+    SetMatTexPlttBase(5, material->mMatTexPlttBase);
+    for (i = 0; i < materialTable->mUnk_04.mNumEntry; i++) {
+        material = func_020207f4_inline4(materialTable, i);
+        SetMatTexImageParam(i + 12, material->mMatTexImageParam);
     }
 
-    s = NNS_G3dGetMdlSet((NNSG3dResFileHeader *) func_02009c64(0xc52906d8, 1));
-    c = (u8 *) s;
-    m = PTR_AT(NNSG3dResMdl, s, *((u32 *) (c + s->mDict.mOfsEntry + 12)));
-    t = func_020207f4_inline3(m);
-    for (i = 0; i < t->mUnk_04.mNumEntry; i++) {
-        x = func_020207f4_inline4(t, i);
-        SetMatTexImageParam(i + 14, x->mUnk_14);
+    modelSet = NNS_G3dGetMdlSet((NNSG3dResFileHeader *) func_02009c64(0xc52906d8, 1));
+    c = (u8 *) modelSet;
+    model = PTR_AT(NNSG3dResMdl, modelSet, *((u32 *) (c + modelSet->mDict.mOfsEntry + 12)));
+    materialTable = func_020207f4_inline3(model);
+    for (i = 0; i < materialTable->mUnk_04.mNumEntry; i++) {
+        material = func_020207f4_inline4(materialTable, i);
+        SetMatTexImageParam(i + 14, material->mMatTexImageParam);
     }
 
     return 1;
 }
 
 s32 LoadLuigiMatTextureParams(void) {
-    NNSG3dResMdlSet *s;
-    Unk020207f4A *t;
+    NNSG3dResMdlSet *modelSet;
+    Unk020207f4A *materialTable;
     u32 i;
-    Unk020207f4B *x;
-    s = NNS_G3dGetMdlSet((NNSG3dResFileHeader *) func_02009c64(0xc52606d6, 1));
-    x = func_020207f4_inline4(func_020207f4_inline3(func_020207f4_inline2(s, 0)), 0);
-    SetMatTexPlttBase(6, x->mUnk_1c);
-    SetMatTexImageParam(16, x->mUnk_14);
-    x = func_020207f4_inline4(func_020207f4_inline3(func_020207f4_inline2(s, 1)), 0);
-    SetMatTexPlttBase(7, x->mUnk_1c);
-    SetMatTexImageParam(17, x->mUnk_14);
-    s = NNS_G3dGetMdlSet((NNSG3dResFileHeader *) func_02009c64(0xc52406d3, 1));
-    t = func_020207f4_inline3(func_020207f4_inline2(s, 0));
-    SetMatTexPlttBase(8, func_020207f4_inline4(t, 1)->mUnk_1c);
-    for (i = 0; i < t->mUnk_04.mNumEntry; i++) {
-        SetMatTexImageParam(i + 18, func_020207f4_inline4(t, i)->mUnk_14);
+    Unk020207f4B *material;
+    modelSet = NNS_G3dGetMdlSet((NNSG3dResFileHeader *) func_02009c64(0xc52606d6, 1));
+    material = func_020207f4_inline4(func_020207f4_inline3(func_020207f4_inline2(modelSet, 0)), 0);
+    SetMatTexPlttBase(6, material->mMatTexPlttBase);
+    SetMatTexImageParam(16, material->mMatTexImageParam);
+    material = func_020207f4_inline4(func_020207f4_inline3(func_020207f4_inline2(modelSet, 1)), 0);
+    SetMatTexPlttBase(7, material->mMatTexPlttBase);
+    SetMatTexImageParam(17, material->mMatTexImageParam);
+    modelSet = NNS_G3dGetMdlSet((NNSG3dResFileHeader *) func_02009c64(0xc52406d3, 1));
+    materialTable = func_020207f4_inline3(func_020207f4_inline2(modelSet, 0));
+    SetMatTexPlttBase(8, func_020207f4_inline4(materialTable, 1)->mMatTexPlttBase);
+    for (i = 0; i < materialTable->mUnk_04.mNumEntry; i++) {
+        SetMatTexImageParam(i + 18, func_020207f4_inline4(materialTable, i)->mMatTexImageParam);
     }
-    t = func_020207f4_inline3(func_020207f4_inline2(s, 1));
-    SetMatTexPlttBase(9, func_020207f4_inline4(t, 1)->mUnk_1c);
-    for (i = 0; i < t->mUnk_04.mNumEntry; i++) {
-        SetMatTexImageParam(i + 20, func_020207f4_inline4(t, i)->mUnk_14);
+    materialTable = func_020207f4_inline3(func_020207f4_inline2(modelSet, 1));
+    SetMatTexPlttBase(9, func_020207f4_inline4(materialTable, 1)->mMatTexPlttBase);
+    for (i = 0; i < materialTable->mUnk_04.mNumEntry; i++) {
+        SetMatTexImageParam(i + 20, func_020207f4_inline4(materialTable, i)->mMatTexImageParam);
     }
     func_02009c64(0xc52506d4, 1);
-    t = func_020207f4_inline3(func_020207f4_inline2(s, 0));
-    for (i = 0; i < t->mUnk_04.mNumEntry; i++) {
-        SetMatTexImageParam(i + 22, func_020207f4_inline4(t, i)->mUnk_14);
+    materialTable = func_020207f4_inline3(func_020207f4_inline2(modelSet, 0));
+    for (i = 0; i < materialTable->mUnk_04.mNumEntry; i++) {
+        SetMatTexImageParam(i + 22, func_020207f4_inline4(materialTable, i)->mMatTexImageParam);
     }
-    t = func_020207f4_inline3(func_020207f4_inline2(s, 1));
-    for (i = 0; i < t->mUnk_04.mNumEntry; i++) {
-        SetMatTexImageParam(i + 24, func_020207f4_inline4(t, i)->mUnk_14);
+    materialTable = func_020207f4_inline3(func_020207f4_inline2(modelSet, 1));
+    for (i = 0; i < materialTable->mUnk_04.mNumEntry; i++) {
+        SetMatTexImageParam(i + 24, func_020207f4_inline4(materialTable, i)->mMatTexImageParam);
     }
-    s = NNS_G3dGetMdlSet((NNSG3dResFileHeader *) func_02009c64(0xc52206d1, 1));
-    t = func_020207f4_inline3(func_020207f4_inline2(s, 0));
-    SetMatTexPlttBase(10, func_020207f4_inline4(t, 1)->mUnk_1c);
-    for (i = 0; i < t->mUnk_04.mNumEntry; i++) {
-        SetMatTexImageParam(i + 26, func_020207f4_inline4(t, i)->mUnk_14);
+    modelSet = NNS_G3dGetMdlSet((NNSG3dResFileHeader *) func_02009c64(0xc52206d1, 1));
+    materialTable = func_020207f4_inline3(func_020207f4_inline2(modelSet, 0));
+    SetMatTexPlttBase(10, func_020207f4_inline4(materialTable, 1)->mMatTexPlttBase);
+    for (i = 0; i < materialTable->mUnk_04.mNumEntry; i++) {
+        SetMatTexImageParam(i + 26, func_020207f4_inline4(materialTable, i)->mMatTexImageParam);
     }
-    t = func_020207f4_inline3(func_020207f4_inline2(s, 1));
-    SetMatTexPlttBase(11, func_020207f4_inline4(t, 1)->mUnk_1c);
-    for (i = 0; i < t->mUnk_04.mNumEntry; i++) {
-        SetMatTexImageParam(i + 28, func_020207f4_inline4(t, i)->mUnk_14);
+    materialTable = func_020207f4_inline3(func_020207f4_inline2(modelSet, 1));
+    SetMatTexPlttBase(11, func_020207f4_inline4(materialTable, 1)->mMatTexPlttBase);
+    for (i = 0; i < materialTable->mUnk_04.mNumEntry; i++) {
+        SetMatTexImageParam(i + 28, func_020207f4_inline4(materialTable, i)->mMatTexImageParam);
     }
-    s = NNS_G3dGetMdlSet((NNSG3dResFileHeader *) func_02009c64(0xc52306d2, 1));
-    t = func_020207f4_inline3(func_020207f4_inline2(s, 0));
-    for (i = 0; i < t->mUnk_04.mNumEntry; i++) {
-        SetMatTexImageParam(i + 30, func_020207f4_inline4(t, i)->mUnk_14);
+    modelSet = NNS_G3dGetMdlSet((NNSG3dResFileHeader *) func_02009c64(0xc52306d2, 1));
+    materialTable = func_020207f4_inline3(func_020207f4_inline2(modelSet, 0));
+    for (i = 0; i < materialTable->mUnk_04.mNumEntry; i++) {
+        SetMatTexImageParam(i + 30, func_020207f4_inline4(materialTable, i)->mMatTexImageParam);
     }
     return 1;
 }
@@ -214,8 +214,8 @@ void ResetAllSlots(void) {
     }
 }
 
-void SlotPlayer::SetSlotObject(s32 b) {
-    gObjectBySlot[b] = this;
+void SlotPlayer::SetSlotObject(s32 slotIndex) {
+    gObjectBySlot[slotIndex] = this;
 }
 
 SlotPlayer *GetObjectBySlot(u32 slot) {
@@ -226,9 +226,10 @@ SlotPlayer *GetCurrentSlotObject(void) {
     return gObjectBySlot[gCurrentSlot];
 }
 
-void CreateSlotObject(u32 a, u32 b, u32 c, Vector *d, Rotation *e) {
-    gObjectBySlot[a] = (SlotPlayer *) CreateWithStartValues(gSlotPlayerObjectIds[b],
-                                                            (a & 15) + ((c & ~0xff) + ((b & 15) << 4)), d, e, 0, 0);
+void CreateSlotObject(u32 slotIndex, u32 character, u32 c, Vector *position, Rotation *rotation) {
+    gObjectBySlot[slotIndex] = (SlotPlayer *) CreateWithStartValues(
+        gSlotPlayerObjectIds[character], (slotIndex & 15) + ((c & ~0xff) + ((character & 15) << 4)), position, rotation,
+        0, 0);
 }
 
 void SetLivesRemaining(s32 slotIndex, s32 lives) {
@@ -279,6 +280,6 @@ s32 RemoveLifeFromSlot(u32 slotIndex) {
     return 0;
 }
 
-void func_020204d0(s32 a, s32 b) {
-    gLifeRemovalCounts[a] = b;
+void SetLifeRemovalCount(s32 slotIndex, s32 count) {
+    gLifeRemovalCounts[slotIndex] = count;
 }

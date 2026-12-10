@@ -402,7 +402,7 @@ void ScreenTransition::UpdateTransition() {
                     if (mDisplayRestoreTimer != 0) {
                         mDisplayRestoreTimer--;
                         if (mDisplayRestoreTimer == 0) {
-                            reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | (data_02085a88 << 8);
+                            reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | (gDispcntLayerBits << 8);
                             G2x_SetBlendAlpha_(&reg_G2_BLDCNT, gFadeInBlendPlane1, gFadeInBlendPlane2, gFadeInBlendEv1,
                                                gFadeInBlendEv2);
                         }

@@ -52,7 +52,8 @@ void UnkStruct_020bc97c::AdvanceTouchInput() {
     }
     s32 deltaX = data_0208b4c8[playerIndex].mX - (mTouchPos.mX >> 12);
     s32 deltaY = data_0208b4c8[playerIndex].mY - (mTouchPos.mY >> 12);
-    if (data_ov129_021219b4 < data_02088804 && gHighestTally < mTally + mAmount && mRaiseCount < mRaiseLimit) {
+    if (data_ov129_021219b4 < gPresentParticipantCount && gHighestTally < mTally + mAmount &&
+        mRaiseCount < mRaiseLimit) {
         if (deltaX < 0) {
             deltaX = -deltaX;
         }

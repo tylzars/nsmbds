@@ -43,7 +43,7 @@ BOOL LoadKabochanFilesAndTexPlttBase(void) {
         Unk020207f4A *v4 = PTR_AT(Unk020207f4A, v3, v3->mOfsMat);
         NNSG3dResDictEntryHeader *e2 = PTR_AT(NNSG3dResDictEntryHeader, &v4->mUnk_04, v4->mUnk_04.mOfsEntry);
         Unk020207f4B *v5 = PTR_AT(Unk020207f4B, v4, e2->mUnk_04);
-        gKabochanTexPlttBase = v5->mUnk_1c;
+        gKabochanTexPlttBase = v5->mMatTexPlttBase;
     }
     func_02009c64(FILE_ENEMY_KABOCHAN_NSBCA, 0);
     func_02009c64(FILE_ENEMY_KABOCHAN_NSBTP, 0);

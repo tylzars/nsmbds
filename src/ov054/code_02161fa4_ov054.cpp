@@ -68,7 +68,7 @@ BOOL CheckpointFlagFlight::AdvanceFlight() {
         mScale.x = scale;
         mScale.y = scale;
         mScale.z = scale;
-        mViewPos.x = (player->mPos.x & data_02085aa4) - 0x10000 - gViewLeft[0];
+        mViewPos.x = (player->mPos.x & gWrapMask) - 0x10000 - gViewLeft[0];
         {
             Vector v4 = func_ov011_0212bbdc(player);
             mViewPos.y = v4.y + 0x8000 + gViewTop[0];

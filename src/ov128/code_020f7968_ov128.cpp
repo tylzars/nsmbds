@@ -685,7 +685,7 @@ void UnkStruct_020f7968::AdvanceInvulnerableOrStartHurt(s32 playerIndex) {
         mPlayers[playerIndex].mImageShownFrames = 0;
         mPlayers[playerIndex].mInvulnerableTimer = 128;
         mPlayers[playerIndex].mHurtY = mPlayers[playerIndex].mPosY;
-        if (playerIndex == data_020887f0) {
+        if (playerIndex == gOwnParticipantIndex) {
             mMicLevel = 0;
         }
         mPlayers[playerIndex].mVelocityY = 0;

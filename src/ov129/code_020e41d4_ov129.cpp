@@ -126,7 +126,7 @@ s32 UnkStruct_020e41d4::TryInitOnCreate() {
     secondCamera->mFovAngle = 2048;
     secondCamera->RefreshMatrices();
     PTR_AT(UnkStruct_020bba38, this, 0x15ac)->InitSlots(&mMarkers, 72, 8);
-    if (!mCharacters[0].TryInitCharacters(data_02088804)) {
+    if (!mCharacters[0].TryInitCharacters(gPresentParticipantCount)) {
         return FALSE;
     }
     SetScreenGap(16);
@@ -144,7 +144,7 @@ void UnkStruct_020e41d4::AddGravityToCharactersAndScroll() {
     }
     for (s32 i = 0; i < 4; i++) {
         MultiCharacter *character = &mCharacters[i];
-        if (data_02088854[character->GetPlayerIndex()] & 2) {
+        if (gParticipantFlags[character->GetPlayerIndex()] & 2) {
             BOOL isBeforeRestart = TRUE;
             BOOL isNotTimerRestartHandler = character->mHandlerFunc != &MultiCharacter::AdvanceTimerThenRestart;
             if (isNotTimerRestartHandler) {
@@ -226,7 +226,7 @@ void UnkStruct_020e41d4::AdvanceUntilAtMostOneHasLives() {
     }
     s32 livingCount = 0;
     for (s32 i = 0; i < 4; i++) {
-        if (data_02088854[i] & 2) {
+        if (gParticipantFlags[i] & 2) {
             if (mLivesRemaining[i] != 0) {
                 livingCount++;
             }
@@ -244,7 +244,7 @@ void UnkStruct_020e41d4::StartOffscreenAndEnterFinishTimer() {
     mPenMarkers.HideMarkers(-1);
     u8 livingFlags[4] = {0, 0, 0, 0};
     for (s32 i = 0; i < 4; i++) {
-        if (data_02088854[i] & 2) {
+        if (gParticipantFlags[i] & 2) {
             if (mLivesRemaining[i] != 0) {
                 livingFlags[i] = 1;
             }
@@ -264,12 +264,12 @@ void UnkStruct_020e41d4::AdvanceFinishTimerThenEnterResult() {
 void UnkStruct_020e41d4::AdvanceUntilAllHiddenThenShowResult() {
     if (DoAllCharactersHidden()) {
         if (mIconOffsetY == (GetScreenGap() << 12) + 786432) {
-            if (mLivesRemaining[data_020887f0] != 0) {
+            if (mLivesRemaining[gOwnParticipantIndex] != 0) {
                 func_ov129_020b91cc(9);
             } else {
                 s32 haveSameLives = 1;
                 for (s32 i = 1; i < 4; i++) {
-                    if (data_02088854[i] & 2) {
+                    if (gParticipantFlags[i] & 2) {
                         if (mLivesRemaining[0] != mLivesRemaining[i]) {
                             haveSameLives = 0;
                             break;
@@ -309,7 +309,7 @@ void SetGlobalLight(void) {
 void UnkStruct_020e41d4::AdvanceLifeLostTimersAndIcons() {
     s32 isLastLifeTimerDone = 0;
     for (s32 i = 0; i < 4; i++) {
-        if (data_02088854[i] & 2) {
+        if (gParticipantFlags[i] & 2) {
             for (s32 j = 0; j < 3; j++) {
                 if (mLivesRemaining[i] <= j) {
                     if (ApproachTargetValueHalfword(&mLifeLostTimers[i][j], 0, 1)) {
@@ -339,7 +339,7 @@ void UnkStruct_020e41d4::DrawLifeIcons() {
     s32 leftHorizontal = 32;
     s32 rightHorizontal = 192;
     for (s32 i = 0; i < 4; i++) {
-        if (data_02088854[i] & 2) {
+        if (gParticipantFlags[i] & 2) {
             livesRemaining = mLivesRemaining[i];
             if (livesRemaining < 3 && (mLifeLostTimers[i][livesRemaining] & 8)) {
                 continue;

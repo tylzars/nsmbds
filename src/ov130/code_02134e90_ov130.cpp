@@ -60,10 +60,10 @@ void UnkStruct_02139140::RequestEntryScene(s32 entryIndex) {
     BOOL v2 = 0;
     BOOL v1 = 0;
     u16 entryCode = gMenuEntryCodes[entryIndex];
-    if (data_020887fc != 0 && data_020887fc != 9) {
+    if (gConnectionState != 0 && gConnectionState != 9) {
         v1 = 1;
     }
-    if (v1 != 0 && data_020887fc != 8) {
+    if (v1 != 0 && gConnectionState != 8) {
         v2 = 1;
     }
     if (v2 != 0) {

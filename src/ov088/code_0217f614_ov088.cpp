@@ -372,7 +372,7 @@ s32 ShiftingLift::DrawObject() {
         Vector roundedPos(drawPos.x & -0x1000, drawPos.y & -0x1000, drawPos.z);
         mDrawer.DrawSegments(&roundedPos, rotation.mAngleZ);
     }
-    if (data_02085a98 == 1) {
+    if (gWrapLevel == 1) {
         if ((drawPos.x >> 19) != 0) {
             drawPos.x = drawPos.x - 0x100000;
         } else {

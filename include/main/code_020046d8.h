@@ -8,7 +8,7 @@ struct OSThread;
 extern u16 gHeapOptionFlags;
 extern const s32 data_02026248[4];
 extern u8 data_02039808[8];
-extern void *data_0203997c[385];
+extern void *gKindRecordTable[385];
 extern s32 (*gSleepInHook)(void);
 extern s32 (*gSleepOutHook)(void);
 extern s32 (*data_02039824)(void);

@@ -203,7 +203,7 @@ void CountIrqWakeThreadsUpdateSceneHooks(void) {
     u32 *p;
 
     gIrqCount++;
-    if (gIrqCount >= data_0203996c && gSuspendedUntilIrqCount != 0) {
+    if (gIrqCount >= gIrqsPerFrame && gSuspendedUntilIrqCount != 0) {
         OS_WakeupThread(&data_020859a8);
         gIrqCount = 0;
         WriteVBlankRegisters();
@@ -397,7 +397,7 @@ void UpdateSleep(void) {
     u16 buttonXyBits;
     u8 amountPerCall;
     BOOL isConnectionStateNotZeroOrNine;
-    connectionState = data_020887fc;
+    connectionState = gConnectionState;
     sleepState = gSleepState;
     delayTimer = gSleepDelayTimer;
     d = 1;

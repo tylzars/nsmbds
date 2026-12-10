@@ -182,7 +182,7 @@ BOOL StartSeqArcIfWithinBounds(u32 seqArc, u32 index, Vector *position, s32 volu
             f[0] = position->x;
             f[1] = position->y;
         } else {
-            s32 g = data_02085aa4;
+            s32 g = gWrapMask;
 
             if (g == -1) {
                 f[0] = (position->x - gViewLeft[gCurrentSlot]) >> 12;

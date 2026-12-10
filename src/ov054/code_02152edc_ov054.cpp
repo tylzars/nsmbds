@@ -192,7 +192,7 @@ void ObjE3Ring::RefreshPlayerOffset(s32 slot) {
         Vector *playerPos = &player->mPos;
         Vector *playerCenterOffset = &player->mCenterOffset;
         mPlayerOffsets[slot].mX = playerPos->x + playerCenterOffset->x;
-        mPlayerOffsets[slot].mX &= data_02085aa4;
+        mPlayerOffsets[slot].mX &= gWrapMask;
         mPlayerOffsets[slot].mX -= mPos.x + mCenterOffset.x;
         mPlayerOffsets[slot].mY = (playerPos->y + playerCenterOffset->y) - (mPos.y + mCenterOffset.y);
         return;

@@ -68,8 +68,8 @@ s32 OrthographicCamera::TryInitOnCreate() {
     NNS_G3dGlbMaterialColorDiffAmb(0x2954, 0x18c6, 0);
     NNS_G3dGlbMaterialColorSpecEmi(0x20a, 0x38c6, 0);
     NNS_G3dGlbPolygonAttr(0, 0, 2, 0, 0x1c, 0x800);
-    data_02085a74 = 1;
-    data_02085a78 = 0;
+    gSwapBuffersBit0 = 1;
+    gSwapBuffersBit1 = 0;
     s32 a = gViewTop[0] & ~0xfff;
     mCamTarget = Vector(gViewLeft[0] & ~0xfff, -(a + gViewHeight[0]), 0);
     SetOrthoProjection(gViewHeight[0], 0, 0, gViewWidth[0]);

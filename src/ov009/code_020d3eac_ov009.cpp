@@ -27,16 +27,16 @@ BOOL LoadMatTextureParams(void) {
     materialEntry =
         PTR_AT(Unk020207f4B, materialBlock,
                PTR_AT(NNSG3dResDictEntryHeader, &materialBlock->mUnk_04, materialBlock->mUnk_04.mOfsEntry)->mUnk_04);
-    SetMatTexPlttBase(0, materialEntry->mUnk_1c);
-    SetMatTexImageParam(0, materialEntry->mUnk_14);
+    SetMatTexPlttBase(0, materialEntry->mMatTexPlttBase);
+    SetMatTexImageParam(0, materialEntry->mMatTexImageParam);
     dict = PTR_AT(NNSG3dResDictEntryHeader, &reusedModelSet->mDict, reusedModelSet->mDict.mOfsEntry);
     model = PTR_AT(NNSG3dResMdl, reusedModelSet, PTR_AT(NNSG3dResDictEntryHeader, dict, dict->mSizeUnit)->mUnk_04);
     materialBlock = PTR_AT(Unk020207f4A, model, model->mOfsMat);
     materialEntry =
         PTR_AT(Unk020207f4B, materialBlock,
                PTR_AT(NNSG3dResDictEntryHeader, &materialBlock->mUnk_04, materialBlock->mUnk_04.mOfsEntry)->mUnk_04);
-    SetMatTexPlttBase(1, materialEntry->mUnk_1c);
-    SetMatTexImageParam(1, materialEntry->mUnk_14);
+    SetMatTexPlttBase(1, materialEntry->mMatTexPlttBase);
+    SetMatTexImageParam(1, materialEntry->mMatTexImageParam);
     heldBlockModelSet = NNS_G3dGetMdlSet((NNSG3dResFileHeader *) func_02009c64(0xc52a06d9, 1));
     model = PTR_AT(
         NNSG3dResMdl, heldBlockModelSet,
@@ -45,12 +45,12 @@ BOOL LoadMatTextureParams(void) {
     dict = PTR_AT(NNSG3dResDictEntryHeader, &heldMaterialBlock->mUnk_04, heldMaterialBlock->mUnk_04.mOfsEntry);
     materialEntry =
         PTR_AT(Unk020207f4B, heldMaterialBlock, PTR_AT(NNSG3dResDictEntryHeader, dict, dict->mSizeUnit)->mUnk_04);
-    SetMatTexPlttBase(2, materialEntry->mUnk_1c);
+    SetMatTexPlttBase(2, materialEntry->mMatTexPlttBase);
     for (i = 0; i < heldMaterialBlock->mUnk_04.mNumEntry; i++) {
         dict = PTR_AT(NNSG3dResDictEntryHeader, &heldMaterialBlock->mUnk_04, heldMaterialBlock->mUnk_04.mOfsEntry);
         materialEntry = PTR_AT(Unk020207f4B, heldMaterialBlock,
                                PTR_AT(NNSG3dResDictEntryHeader, dict, dict->mSizeUnit * i)->mUnk_04);
-        SetMatTexImageParam(i + 2, materialEntry->mUnk_14);
+        SetMatTexImageParam(i + 2, materialEntry->mMatTexImageParam);
     }
 
     dict = PTR_AT(NNSG3dResDictEntryHeader, &heldBlockModelSet->mDict, heldBlockModelSet->mDict.mOfsEntry);
@@ -59,12 +59,12 @@ BOOL LoadMatTextureParams(void) {
     dict = PTR_AT(NNSG3dResDictEntryHeader, &materialBlock->mUnk_04, materialBlock->mUnk_04.mOfsEntry);
     materialEntry =
         PTR_AT(Unk020207f4B, materialBlock, PTR_AT(NNSG3dResDictEntryHeader, dict, dict->mSizeUnit)->mUnk_04);
-    SetMatTexPlttBase(3, materialEntry->mUnk_1c);
+    SetMatTexPlttBase(3, materialEntry->mMatTexPlttBase);
     for (i = 0; i < materialBlock->mUnk_04.mNumEntry; i++) {
         dict = PTR_AT(NNSG3dResDictEntryHeader, &materialBlock->mUnk_04, materialBlock->mUnk_04.mOfsEntry);
         materialEntry =
             PTR_AT(Unk020207f4B, materialBlock, PTR_AT(NNSG3dResDictEntryHeader, dict, dict->mSizeUnit * i)->mUnk_04);
-        SetMatTexImageParam(i + 4, materialEntry->mUnk_14);
+        SetMatTexImageParam(i + 4, materialEntry->mMatTexImageParam);
     }
 
     loopOnlyModelSet = NNS_G3dGetMdlSet((NNSG3dResFileHeader *) func_02009c64(0xc52b06da, 1));
@@ -76,7 +76,7 @@ BOOL LoadMatTextureParams(void) {
         dict = PTR_AT(NNSG3dResDictEntryHeader, &materialBlock->mUnk_04, materialBlock->mUnk_04.mOfsEntry);
         materialEntry =
             PTR_AT(Unk020207f4B, materialBlock, PTR_AT(NNSG3dResDictEntryHeader, dict, dict->mSizeUnit * i)->mUnk_04);
-        SetMatTexImageParam(i + 6, materialEntry->mUnk_14);
+        SetMatTexImageParam(i + 6, materialEntry->mMatTexImageParam);
     }
 
     dict = PTR_AT(NNSG3dResDictEntryHeader, &loopOnlyModelSet->mDict, loopOnlyModelSet->mDict.mOfsEntry);
@@ -86,7 +86,7 @@ BOOL LoadMatTextureParams(void) {
         dict = PTR_AT(NNSG3dResDictEntryHeader, &materialBlock->mUnk_04, materialBlock->mUnk_04.mOfsEntry);
         materialEntry =
             PTR_AT(Unk020207f4B, materialBlock, PTR_AT(NNSG3dResDictEntryHeader, dict, dict->mSizeUnit * i)->mUnk_04);
-        SetMatTexImageParam(i + 8, materialEntry->mUnk_14);
+        SetMatTexImageParam(i + 8, materialEntry->mMatTexImageParam);
     }
 
     modelSet = NNS_G3dGetMdlSet((NNSG3dResFileHeader *) func_02009c64(0xc52806d7, 1));
@@ -96,12 +96,12 @@ BOOL LoadMatTextureParams(void) {
     dict = PTR_AT(NNSG3dResDictEntryHeader, &materialBlock->mUnk_04, materialBlock->mUnk_04.mOfsEntry);
     materialEntry =
         PTR_AT(Unk020207f4B, materialBlock, PTR_AT(NNSG3dResDictEntryHeader, dict, dict->mSizeUnit)->mUnk_04);
-    SetMatTexPlttBase(4, materialEntry->mUnk_1c);
+    SetMatTexPlttBase(4, materialEntry->mMatTexPlttBase);
     for (i = 0; i < materialBlock->mUnk_04.mNumEntry; i++) {
         dict = PTR_AT(NNSG3dResDictEntryHeader, &materialBlock->mUnk_04, materialBlock->mUnk_04.mOfsEntry);
         materialEntry =
             PTR_AT(Unk020207f4B, materialBlock, PTR_AT(NNSG3dResDictEntryHeader, dict, dict->mSizeUnit * i)->mUnk_04);
-        SetMatTexImageParam(i + 10, materialEntry->mUnk_14);
+        SetMatTexImageParam(i + 10, materialEntry->mMatTexImageParam);
     }
 
     modelSet = NNS_G3dGetMdlSet((NNSG3dResFileHeader *) func_02009c64(0xc52906d8, 1));
@@ -112,7 +112,7 @@ BOOL LoadMatTextureParams(void) {
         dict = PTR_AT(NNSG3dResDictEntryHeader, &materialBlock->mUnk_04, materialBlock->mUnk_04.mOfsEntry);
         materialEntry =
             PTR_AT(Unk020207f4B, materialBlock, PTR_AT(NNSG3dResDictEntryHeader, dict, dict->mSizeUnit * i)->mUnk_04);
-        SetMatTexImageParam(i + 14, materialEntry->mUnk_14);
+        SetMatTexImageParam(i + 14, materialEntry->mMatTexImageParam);
     }
 
     reusedModelSet = NNS_G3dGetMdlSet((NNSG3dResFileHeader *) func_02009c64(0xc52606d6, 1));
@@ -122,16 +122,16 @@ BOOL LoadMatTextureParams(void) {
     materialEntry =
         PTR_AT(Unk020207f4B, materialBlock,
                PTR_AT(NNSG3dResDictEntryHeader, &materialBlock->mUnk_04, materialBlock->mUnk_04.mOfsEntry)->mUnk_04);
-    SetMatTexPlttBase(6, materialEntry->mUnk_1c);
-    SetMatTexImageParam(16, materialEntry->mUnk_14);
+    SetMatTexPlttBase(6, materialEntry->mMatTexPlttBase);
+    SetMatTexImageParam(16, materialEntry->mMatTexImageParam);
     dict = PTR_AT(NNSG3dResDictEntryHeader, &reusedModelSet->mDict, reusedModelSet->mDict.mOfsEntry);
     model = PTR_AT(NNSG3dResMdl, reusedModelSet, PTR_AT(NNSG3dResDictEntryHeader, dict, dict->mSizeUnit)->mUnk_04);
     materialBlock = PTR_AT(Unk020207f4A, model, model->mOfsMat);
     materialEntry =
         PTR_AT(Unk020207f4B, materialBlock,
                PTR_AT(NNSG3dResDictEntryHeader, &materialBlock->mUnk_04, materialBlock->mUnk_04.mOfsEntry)->mUnk_04);
-    SetMatTexPlttBase(7, materialEntry->mUnk_1c);
-    SetMatTexImageParam(17, materialEntry->mUnk_14);
+    SetMatTexPlttBase(7, materialEntry->mMatTexPlttBase);
+    SetMatTexImageParam(17, materialEntry->mMatTexImageParam);
     reusedModelSet = NNS_G3dGetMdlSet((NNSG3dResFileHeader *) func_02009c64(0xc52406d3, 1));
     model = PTR_AT(NNSG3dResMdl, reusedModelSet,
                    PTR_AT(NNSG3dResDictEntryHeader, &reusedModelSet->mDict, reusedModelSet->mDict.mOfsEntry)->mUnk_04);
@@ -139,12 +139,12 @@ BOOL LoadMatTextureParams(void) {
     dict = PTR_AT(NNSG3dResDictEntryHeader, &materialBlock->mUnk_04, materialBlock->mUnk_04.mOfsEntry);
     materialEntry =
         PTR_AT(Unk020207f4B, materialBlock, PTR_AT(NNSG3dResDictEntryHeader, dict, dict->mSizeUnit)->mUnk_04);
-    SetMatTexPlttBase(8, materialEntry->mUnk_1c);
+    SetMatTexPlttBase(8, materialEntry->mMatTexPlttBase);
     for (i = 0; i < materialBlock->mUnk_04.mNumEntry; i++) {
         dict = PTR_AT(NNSG3dResDictEntryHeader, &materialBlock->mUnk_04, materialBlock->mUnk_04.mOfsEntry);
         materialEntry =
             PTR_AT(Unk020207f4B, materialBlock, PTR_AT(NNSG3dResDictEntryHeader, dict, dict->mSizeUnit * i)->mUnk_04);
-        SetMatTexImageParam(i + 18, materialEntry->mUnk_14);
+        SetMatTexImageParam(i + 18, materialEntry->mMatTexImageParam);
     }
 
     dict = PTR_AT(NNSG3dResDictEntryHeader, &reusedModelSet->mDict, reusedModelSet->mDict.mOfsEntry);
@@ -153,12 +153,12 @@ BOOL LoadMatTextureParams(void) {
     dict = PTR_AT(NNSG3dResDictEntryHeader, &materialBlock->mUnk_04, materialBlock->mUnk_04.mOfsEntry);
     materialEntry =
         PTR_AT(Unk020207f4B, materialBlock, PTR_AT(NNSG3dResDictEntryHeader, dict, dict->mSizeUnit)->mUnk_04);
-    SetMatTexPlttBase(9, materialEntry->mUnk_1c);
+    SetMatTexPlttBase(9, materialEntry->mMatTexPlttBase);
     for (i = 0; i < materialBlock->mUnk_04.mNumEntry; i++) {
         dict = PTR_AT(NNSG3dResDictEntryHeader, &materialBlock->mUnk_04, materialBlock->mUnk_04.mOfsEntry);
         materialEntry =
             PTR_AT(Unk020207f4B, materialBlock, PTR_AT(NNSG3dResDictEntryHeader, dict, dict->mSizeUnit * i)->mUnk_04);
-        SetMatTexImageParam(i + 20, materialEntry->mUnk_14);
+        SetMatTexImageParam(i + 20, materialEntry->mMatTexImageParam);
     }
 
     func_02009c64(0xc52506d4, 1);
@@ -169,7 +169,7 @@ BOOL LoadMatTextureParams(void) {
         dict = PTR_AT(NNSG3dResDictEntryHeader, &materialBlock->mUnk_04, materialBlock->mUnk_04.mOfsEntry);
         materialEntry =
             PTR_AT(Unk020207f4B, materialBlock, PTR_AT(NNSG3dResDictEntryHeader, dict, dict->mSizeUnit * i)->mUnk_04);
-        SetMatTexImageParam(i + 22, materialEntry->mUnk_14);
+        SetMatTexImageParam(i + 22, materialEntry->mMatTexImageParam);
     }
 
     dict = PTR_AT(NNSG3dResDictEntryHeader, &reusedModelSet->mDict, reusedModelSet->mDict.mOfsEntry);
@@ -179,7 +179,7 @@ BOOL LoadMatTextureParams(void) {
         dict = PTR_AT(NNSG3dResDictEntryHeader, &materialBlock->mUnk_04, materialBlock->mUnk_04.mOfsEntry);
         materialEntry =
             PTR_AT(Unk020207f4B, materialBlock, PTR_AT(NNSG3dResDictEntryHeader, dict, dict->mSizeUnit * i)->mUnk_04);
-        SetMatTexImageParam(i + 24, materialEntry->mUnk_14);
+        SetMatTexImageParam(i + 24, materialEntry->mMatTexImageParam);
     }
 
     modelSet = NNS_G3dGetMdlSet((NNSG3dResFileHeader *) func_02009c64(0xc52206d1, 1));
@@ -189,12 +189,12 @@ BOOL LoadMatTextureParams(void) {
     dict = PTR_AT(NNSG3dResDictEntryHeader, &materialBlock->mUnk_04, materialBlock->mUnk_04.mOfsEntry);
     materialEntry =
         PTR_AT(Unk020207f4B, materialBlock, PTR_AT(NNSG3dResDictEntryHeader, dict, dict->mSizeUnit)->mUnk_04);
-    SetMatTexPlttBase(10, materialEntry->mUnk_1c);
+    SetMatTexPlttBase(10, materialEntry->mMatTexPlttBase);
     for (i = 0; i < materialBlock->mUnk_04.mNumEntry; i++) {
         dict = PTR_AT(NNSG3dResDictEntryHeader, &materialBlock->mUnk_04, materialBlock->mUnk_04.mOfsEntry);
         materialEntry =
             PTR_AT(Unk020207f4B, materialBlock, PTR_AT(NNSG3dResDictEntryHeader, dict, dict->mSizeUnit * i)->mUnk_04);
-        SetMatTexImageParam(i + 26, materialEntry->mUnk_14);
+        SetMatTexImageParam(i + 26, materialEntry->mMatTexImageParam);
     }
 
     modelSet = NNS_G3dGetMdlSet((NNSG3dResFileHeader *) func_02009c64(0xc52306d2, 1));
@@ -205,7 +205,7 @@ BOOL LoadMatTextureParams(void) {
         dict = PTR_AT(NNSG3dResDictEntryHeader, &materialBlock->mUnk_04, materialBlock->mUnk_04.mOfsEntry);
         materialEntry =
             PTR_AT(Unk020207f4B, materialBlock, PTR_AT(NNSG3dResDictEntryHeader, dict, dict->mSizeUnit * i)->mUnk_04);
-        SetMatTexImageParam(i + 30, materialEntry->mUnk_14);
+        SetMatTexImageParam(i + 30, materialEntry->mMatTexImageParam);
     }
 
     func_02009c64(FILE_PLAYER_PL_TTL_LZ_BIN, 1);

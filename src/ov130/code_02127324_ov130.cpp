@@ -39,7 +39,7 @@ static inline BOOL func_ov130_02127794_inline(s32 a) {
 
 static inline BOOL func_ov130_02127794_inlineB(void) {
     BOOL v1 = 0;
-    if (data_020887fc != 0 && data_020887fc != 9) {
+    if (gConnectionState != 0 && gConnectionState != 9) {
         v1 = 1;
     }
     return v1;
@@ -215,7 +215,7 @@ void TitleButton::InitTitleButton(s32 buttonIndex) {
 }
 
 void TitleButton::DrawItem() {
-    AddOamEntriesToSecondList(data_02042590[mImageIndex + mIsAlternateImage], mPosX, mPosY);
+    AddOamEntriesToSecondList(gOamSourceEntryTable[mImageIndex + mIsAlternateImage], mPosX, mPosY);
 }
 
 BOOL TitleButton::TryTakeTitlePress() {
@@ -259,9 +259,9 @@ void BottomMarkers::DrawItem() {
             }
         }
     }
-    AddOamEntriesWithScaleAndAngle(0, data_02042590[0xe4], mPosX, mPosY, -1, -1, 0x1000, 0x1000, 0, -1);
-    AddOamEntriesWithScaleAndAngle(0, data_02042590[0xe5], 12, mOffset + 0xb0, -1, -1, 0x1000, 0x1000, 0, -1);
-    AddOamEntriesWithScaleAndAngle(0, data_02042590[0xe5], 0xf4, mOffset + 0xb0, -1, -1, 0x1000, 0x1000, 0, -1);
+    AddOamEntriesWithScaleAndAngle(0, gOamSourceEntryTable[0xe4], mPosX, mPosY, -1, -1, 0x1000, 0x1000, 0, -1);
+    AddOamEntriesWithScaleAndAngle(0, gOamSourceEntryTable[0xe5], 12, mOffset + 0xb0, -1, -1, 0x1000, 0x1000, 0, -1);
+    AddOamEntriesWithScaleAndAngle(0, gOamSourceEntryTable[0xe5], 0xf4, mOffset + 0xb0, -1, -1, 0x1000, 0x1000, 0, -1);
 }
 
 ProcessKind gTitleScreenRecord = {CreateTitleScreen, 0x148, 0x148};

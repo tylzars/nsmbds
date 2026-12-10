@@ -604,7 +604,7 @@ s32 MultiDraggedActorScene::AdvanceOnExecute() {
         (this->*mHandlerFunc)();
     }
     if (mIsOwnEntryShown == 1) {
-        if (mActors[data_020887f0].IsDragging()) {
+        if (mActors[gOwnParticipantIndex].IsDragging()) {
             mIsOwnEntryShown = 0;
         }
     }
@@ -613,7 +613,7 @@ s32 MultiDraggedActorScene::AdvanceOnExecute() {
 
 s32 MultiDraggedActorScene::DrawObject() {
     mEntriesAndCounters.DrawEntriesAndCounters();
-    for (s32 i = 0; i < data_02088804; i++) {
+    for (s32 i = 0; i < gPresentParticipantCount; i++) {
         for (s32 j = 0; j < 3; j++) {
             s32 lifeIconHorizontalPos =
                 j * 16 + (mEntriesAndCounters.mOffset.mX + mEntriesAndCounters.mCounters[i].mPosX) / 4096 - 16;
@@ -626,10 +626,10 @@ s32 MultiDraggedActorScene::DrawObject() {
         }
     }
     DrawCountdown();
-    for (s32 i = 0; i < data_02088804; i++) {
+    for (s32 i = 0; i < gPresentParticipantCount; i++) {
         mActors[i].Draw();
-        if (i == data_020887f0 && mActors[i].mState == 1 && mIsOwnEntryShown == 1) {
-            DrawEntryByIndex(data_020887f0, mActors[i].mPos.mX / 4096, mActors[i].mPos.mY / 4096 - 32, -1, -1);
+        if (i == gOwnParticipantIndex && mActors[i].mState == 1 && mIsOwnEntryShown == 1) {
+            DrawEntryByIndex(gOwnParticipantIndex, mActors[i].mPos.mX / 4096, mActors[i].mPos.mY / 4096 - 32, -1, -1);
             DrawEntriesOnBoth(data_ov129_0211d69c[i], mActors[i].mPos.mX / 4096, mActors[i].mPos.mY / 4096 - 24, -1, 0);
         }
     }
@@ -670,7 +670,7 @@ void MultiDraggedActorScene::ResetForStartCode(s32 startCode) {
     mEntriesAndCounters.ClearBlinkValuesAndOffset();
     mEntriesAndCounters.SetSixDigitDrawAndGlyphBases();
     HideCounterIfLive(-1);
-    for (s32 i = 0; i < data_02088804; i++) {
+    for (s32 i = 0; i < gPresentParticipantCount; i++) {
         PlaneVector startPos(((i % 2) * 128 + 64) << 12, ((i / 2) * 64 + 64) << 12);
         mActors[i].Reset(i, &startPos);
     }
@@ -726,7 +726,7 @@ void MultiDraggedActorScene::AdvanceCountdown() {
         RemoveButtonsOfKind(13);
         mHandlerFunc = &MultiDraggedActorScene::EnterRound;
     }
-    for (s32 i = 0; i < data_02088804; i++) {
+    for (s32 i = 0; i < gPresentParticipantCount; i++) {
         mActors[i].RefreshTouchAndAdvanceState();
     }
 }
@@ -740,7 +740,7 @@ void MultiDraggedActorScene::AdvanceRound() {
     if (mRoundFrames >= 0xf423f) {
         mRoundFrames = 0xf423f;
     }
-    for (s32 i = 0; i < data_02088804; i++) {
+    for (s32 i = 0; i < gPresentParticipantCount; i++) {
         MultiDraggedActor *actor = &mActors[i];
         actor->AdvanceMoveToTouch();
         if (mActors[i].mState == 1 && mActors[i].mBlinkRemaining <= 0) {
@@ -801,7 +801,7 @@ void MultiDraggedActorScene::AdvanceRound() {
                             break;
                     }
                     shotStartColumn <<= 12;
-                    s32 factor = data_02088804;
+                    s32 factor = gPresentParticipantCount;
                     shotStartRow <<= 12;
                     u32 word = AdvanceRandomAndSetCaller();
                     s32 targetActorIndex = (word >> 16 & 0x7fff) * factor >> 15;
@@ -832,11 +832,11 @@ void MultiDraggedActorScene::AdvanceRound() {
         mEdgeShots[j].Advance();
     }
     s32 outOfLivesCount = 0;
-    for (s32 i = 0; i < data_02088804; i++) {
+    for (s32 i = 0; i < gPresentParticipantCount; i++) {
         if (mActors[i].mLivesRemaining <= 0) {
             outOfLivesCount++;
         }
-        if (outOfLivesCount >= data_02088804 - 1) {
+        if (outOfLivesCount >= gPresentParticipantCount - 1) {
             mHandlerFunc = &MultiDraggedActorScene::StartEndTimer;
         }
     }
@@ -845,9 +845,9 @@ void MultiDraggedActorScene::AdvanceRound() {
     s32 wasSeparated;
     do {
         wasSeparated = 0;
-        for (s32 i = 0; i < data_02088804 - 1; i++) {
+        for (s32 i = 0; i < gPresentParticipantCount - 1; i++) {
             if (mActors[i].mState == 1) {
-                for (s32 j = i + 1; j < data_02088804; j++) {
+                for (s32 j = i + 1; j < gPresentParticipantCount; j++) {
                     if (mActors[j].mState == 1) {
                         MultiDraggedActor *otherActor = &mActors[j];
                         PlaneVector otherPosCopy = *func_ov129_0210dfb8_inline(otherActor);
@@ -884,7 +884,7 @@ void MultiDraggedActorScene::AdvanceEndTimer() {
     if (mEndTimer <= 0) {
         mHandlerFunc = &MultiDraggedActorScene::StartRankMessage;
     }
-    for (s32 i = 0; i < data_02088804; i++) {
+    for (s32 i = 0; i < gPresentParticipantCount; i++) {
         mActors[i].AdvanceBlinkAndState();
     }
 }
@@ -895,7 +895,7 @@ void MultiDraggedActorScene::StartRankMessage() {
     s32 isAllEqual = 1;
     s32 v3 = 0;
     s32 v4 = 0;
-    for (s32 i = 0; i < data_02088804; i++) {
+    for (s32 i = 0; i < gPresentParticipantCount; i++) {
         if (highestValue < GetCounterValueIfLive(i)) {
             highestValue = GetCounterValueIfLive(i);
             isAllEqual = v4;
@@ -906,12 +906,12 @@ void MultiDraggedActorScene::StartRankMessage() {
     if (isAllEqual == 1) {
         func_ov129_020b91cc(12);
     } else {
-        func_ov129_020b91cc(ComputeCounterRankIfLive(data_020887f0) + 13);
+        func_ov129_020b91cc(ComputeCounterRankIfLive(gOwnParticipantIndex) + 13);
     }
 }
 
 void MultiDraggedActorScene::AdvanceActorState() {
-    for (s32 i = 0; i < data_02088804; i++) {
+    for (s32 i = 0; i < gPresentParticipantCount; i++) {
         mActors[i].AdvanceBlinkAndState();
     }
 }

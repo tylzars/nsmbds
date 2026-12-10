@@ -18,11 +18,11 @@
 extern "C" u16 data_0203ae6c = 1;
 
 static inline BOOL func_02011058_inline2() {
-    return data_020887fc != 0 && data_020887fc != 9;
+    return gConnectionState != 0 && gConnectionState != 9;
 }
 
 static inline BOOL func_02011058_inline() {
-    return func_02011058_inline2() && data_020887fc != 8;
+    return func_02011058_inline2() && gConnectionState != 8;
 }
 
 void ResetHeapAndLoadFixedSeqs(void) {
@@ -277,14 +277,14 @@ BOOL DoesEveryParticipantHavePayloadBits(u32 byteIndex, u32 mask) {
             return 0;
         }
         for (participant = 0; participant < 4; participant++) {
-            if (data_02088854[(u8) participant] & 2) {
+            if (gParticipantFlags[(u8) participant] & 2) {
                 if (!(mask & GetParticipantPayloadByte(participant, byteIndex))) {
                     return 0;
                 }
             }
         }
     } else {
-        if (!(mask & GetParticipantPayloadByte(data_020887f0, byteIndex))) {
+        if (!(mask & GetParticipantPayloadByte(gOwnParticipantIndex, byteIndex))) {
             return 0;
         }
     }

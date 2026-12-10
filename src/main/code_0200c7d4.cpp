@@ -23,7 +23,7 @@ BOOL func_0200c7d4(OamSourceEntry *a, s32 b, s32 c, s32 d, u8 e, u8 f, s32 *g, s
     v1 = data_02080304[(h >> 4) * 2];
     v2 = data_02080304[(h >> 4) * 2 + 1];
     if (q < 0) {
-        if (data_02087704 >= 128) {
+        if (gMainMatrixRecordCount >= 128) {
             return 0;
         }
         s32 prod[4];
@@ -31,24 +31,24 @@ BOOL func_0200c7d4(OamSourceEntry *a, s32 b, s32 c, s32 d, u8 e, u8 f, s32 *g, s
         prod[1] = (((s64) v1 * g[0]) + 0x800) >> 12;
         prod[2] = (((s64) -v1 * g[3]) + 0x800) >> 12;
         prod[3] = (((s64) v2 * g[3]) + 0x800) >> 12;
-        v11 = data_02087704 / 4;
-        Unk02087fe0 *p = &data_020877e0[data_02087704];
+        v11 = gMainMatrixRecordCount / 4;
+        Unk02087fe0 *p = &gMainOamRecords[gMainMatrixRecordCount];
         p[0].mMatrixValue = prod[0] >> 4;
         p[1].mMatrixValue = prod[1] >> 4;
         p[2].mMatrixValue = prod[2] >> 4;
         p[3].mMatrixValue = prod[3] >> 4;
-        data_02087704 += 4;
+        gMainMatrixRecordCount += 4;
         s32 recip = FX_Div(0x1000, g[0]);
         s.mX = recip < 0 ? -recip : recip;
         recip = FX_Div(0x1000, g[3]);
         s.mY = recip < 0 ? -recip : recip;
     } else {
         v11 = q;
-        s = data_02087720[q];
+        s = gMatrixInverseScales[q];
     }
 
     do {
-        if (data_020876e4 == 0) {
+        if (gMainRemainingEntryCount == 0) {
             return 0;
         }
         if ((u8) a->mUnk_06 != 1) {
@@ -101,19 +101,19 @@ BOOL func_0200c7d4(OamSourceEntry *a, s32 b, s32 c, s32 d, u8 e, u8 f, s32 *g, s
                 o.mP = k;
                 o.mM = n;
                 if (d & 8) {
-                    o.mUnk_06 = data_02087760[f].mUnk_02;
-                    data_02087be0[data_020876e8] = o;
-                    data_02087760[f].mUnk_02 = data_020876e8;
-                    data_02087760[f].mUnk_06++;
-                    data_020876e8--;
+                    o.mUnk_06 = gMainEntryLists[f].mUnk_02;
+                    gMainEntryPool[gMainSecondNextIndex] = o;
+                    gMainEntryLists[f].mUnk_02 = gMainSecondNextIndex;
+                    gMainEntryLists[f].mUnk_06++;
+                    gMainSecondNextIndex--;
                 } else {
-                    o.mUnk_06 = data_02087760[f].mUnk_00h;
-                    data_02087be0[data_020876f4] = o;
-                    data_02087760[f].mUnk_00h = data_020876f4;
-                    data_02087760[f].mUnk_04h++;
-                    data_020876f4++;
+                    o.mUnk_06 = gMainEntryLists[f].mUnk_00h;
+                    gMainEntryPool[gMainFirstNextIndex] = o;
+                    gMainEntryLists[f].mUnk_00h = gMainFirstNextIndex;
+                    gMainEntryLists[f].mUnk_04h++;
+                    gMainFirstNextIndex++;
                 }
-                data_020876e4--;
+                gMainRemainingEntryCount--;
             }
         }
         if (a->mUnk_06 & 0x8000) {

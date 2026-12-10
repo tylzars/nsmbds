@@ -143,7 +143,7 @@ s32 UnkStruct_020fc7e8::TryInitOnCreate() {
     loadedFile = LoadFileToHeapAndStoreCache(FILE_VS_RIVERSI_D_2D_MGVS_BG_RIVERSI_DOWN_NCG_BIN);
     func_02067258(loadedFile, G2S_GetBG2CharPtr());
     FreeBlockIfNotNull(loadedFile);
-    switch (data_02088804) {
+    switch (gPresentParticipantCount) {
         case 2:
             loadedFile = LoadFileToHeapAndStoreCache(FILE_VS_RIVERSI_D_2D_MGVS_BG_RIVERSI_2P_BOARD_NSC_BIN);
             break;
@@ -267,13 +267,13 @@ s32 UnkStruct_020fc7e8::DrawObject() {
     }
     if (mEliminationTimer > 0) {
         s32 shownCount = 0;
-        for (s32 i = 0; i < data_02088804; i++) {
+        for (s32 i = 0; i < gPresentParticipantCount; i++) {
             if (mIsEliminatedByPlayer[i] == 1) {
                 shownCount++;
             }
         }
         s32 shownIndex = 0;
-        for (s32 i = 0; i < data_02088804; i++) {
+        for (s32 i = 0; i < gPresentParticipantCount; i++) {
             if (mIsEliminatedByPlayer[i] == 1) {
                 mPiecesByKind[i].DrawImage(96 - shownCount * 12 + shownIndex * 24, mEliminatedRowPosY);
                 shownIndex++;
@@ -299,7 +299,7 @@ s32 UnkStruct_020fc7e8::DrawObject() {
             mCells[i][j].DrawSwitchImageIfShown();
             s32 kind = mCells[i][j].mKind;
             if (IsPlacementAllowed(i, j, mPieceKindByPlayer[mCurrentPlayer]) == 1) {
-                if (mPlacementFrames >= 180 && mCurrentPlayer == data_020887f0) {
+                if (mPlacementFrames >= 180 && mCurrentPlayer == gOwnParticipantIndex) {
                     mHintMarker.DrawImage(mCells[i][j].mPos.mX >> 12, mCells[i][j].mPos.mY >> 12);
                 }
             } else if (kind >= 0) {
@@ -512,7 +512,7 @@ static inline Unk020fc7e8Fn data_ov129_0211b224_inline() {
 void UnkStruct_020fc7e8::ResetForStartCode(s32 a) {
     mHandlerFunc = data_ov129_0211b20c_inline();
     mEntriesAndCounters.ClearBlinkValuesAndOffset();
-    switch (data_02088804) {
+    switch (gPresentParticipantCount) {
         case 2:
             mSideCellCount = 6;
             mBoardPosX = 80;
@@ -541,7 +541,7 @@ void UnkStruct_020fc7e8::ResetForStartCode(s32 a) {
             mCells[i][j].SetupAtPosWithKind(&cellStartPos, -1);
         }
     }
-    switch (data_02088804) {
+    switch (gPresentParticipantCount) {
         case 2:
             SetCellKindAndStartSwitch(3, 3, 0, 0);
             SetCellKindAndStartSwitch(4, 3, 1, 0);
@@ -667,12 +667,12 @@ BOOL UnkStruct_020fc7e8::IsBoardFull() {
 
 BOOL UnkStruct_020fc7e8::IsAtMostOnePlayerWithPieces() {
     s32 emptyPlayerCount = 0;
-    for (s32 i = 0; i < data_02088804; i++) {
+    for (s32 i = 0; i < gPresentParticipantCount; i++) {
         if (CountCellsOfKind(i) <= 0) {
             emptyPlayerCount++;
         }
     }
-    return emptyPlayerCount >= data_02088804 - 1;
+    return emptyPlayerCount >= gPresentParticipantCount - 1;
 }
 
 s32 UnkStruct_020fc7e8::CountCellsOfKind(s32 kind) {
@@ -762,7 +762,7 @@ s32 UnkStruct_020fc7e8::ComputeNthPlayerAfterCurrent(s32 offset) {
     s32 player = mCurrentPlayer;
     for (s32 i = 0; i < offset; i++) {
         player++;
-        if (player >= data_02088804) {
+        if (player >= gPresentParticipantCount) {
             player = 0;
         }
     }
@@ -1027,7 +1027,7 @@ void UnkStruct_020fc7e8::AdvanceQueueThenNextPlayer() {
 
 void UnkStruct_020fc7e8::StartNextPlayer() {
     mCurrentPlayer++;
-    if (mCurrentPlayer >= data_02088804) {
+    if (mCurrentPlayer >= gPresentParticipantCount) {
         mCurrentPlayer = 0;
     }
     if (IsBoardFull()) {
@@ -1043,7 +1043,7 @@ void UnkStruct_020fc7e8::StartNextPlayer() {
         mConsecutivePassCount = 0;
         mNextPlayerTimer = 5;
     }
-    if (mCurrentPlayer == data_020887f0 && mBannerState == 1) {
+    if (mCurrentPlayer == gOwnParticipantIndex && mBannerState == 1) {
         mBannerState = 2;
         mBannerPosX = 384;
         mBannerTimer = 0;
@@ -1067,7 +1067,7 @@ void UnkStruct_020fc7e8::AdvanceNextPlayerTimer() {
         mHandlerFunc = data_ov129_0211b21c_inline();
         return;
     }
-    if (mConsecutivePassCount >= data_02088804) {
+    if (mConsecutivePassCount >= gPresentParticipantCount) {
         mHandlerFunc = data_ov129_0211b1d4_inline();
         return;
     }
@@ -1133,7 +1133,7 @@ void UnkStruct_020fc7e8::AdvancePlacement() {
             mSecondTileSequence.mIsRunning = 1;
             StartFrontPieceFlight();
             s32 isAnyEliminated = 0;
-            for (s32 i = 0; i < data_02088804; i++) {
+            for (s32 i = 0; i < gPresentParticipantCount; i++) {
                 if (CountCellsOfKind(i) > 0) {
                     continue;
                 }
@@ -1143,15 +1143,15 @@ void UnkStruct_020fc7e8::AdvancePlacement() {
                 isAnyEliminated = 1;
                 mPieceKindByPlayer[i] = 4;
                 mIsEliminatedByPlayer[i] = 1;
-                if (i == data_020887f0) {
+                if (i == gOwnParticipantIndex) {
                     s32 playersWithoutPieces = 0;
-                    for (s32 j = 0; j < data_02088804; j++) {
+                    for (s32 j = 0; j < gPresentParticipantCount; j++) {
                         if (CountCellsOfKind(j) <= 0) {
                             playersWithoutPieces++;
                         }
                     }
 
-                    if (playersWithoutPieces <= data_02088804 - 2) {
+                    if (playersWithoutPieces <= gPresentParticipantCount - 2) {
                         mBannerState = 1;
                     }
                 }
@@ -1261,7 +1261,7 @@ void UnkStruct_020fc7e8::AdvanceElimination() {
         for (s32 i = 0; i < 5; i++) {
             mIsEliminatedBySlot[i] = 0;
         }
-        for (s32 i = 0; i < data_02088804; i++) {
+        for (s32 i = 0; i < gPresentParticipantCount; i++) {
             mIsEliminatedByPlayer[i] = 0;
         }
         mHandlerFunc = data_ov129_0211b22c_inline();
@@ -1290,10 +1290,10 @@ void UnkStruct_020fc7e8::AdvanceUntilCellTimersEnd() {
 }
 
 void UnkStruct_020fc7e8::StartSortPieces() {
-    for (s32 i = 0; i < data_02088804; i++) {
+    for (s32 i = 0; i < gPresentParticipantCount; i++) {
         mPieceCountByPlayer[i] = GetCounterValueIfLive(i);
     }
-    u8 playerCount = data_02088804;
+    u8 playerCount = gPresentParticipantCount;
     s32 placedCountByKind[5];
     s32 startIndexByKind[9];
     for (s32 i = 0; i < 5; i++) {
@@ -1341,7 +1341,7 @@ void UnkStruct_020fc7e8::AdvanceSortThenBlinkHighest() {
         if (mEndTimer != 0) {
             return;
         }
-        for (s32 i = 0; i < data_02088804; i++) {
+        for (s32 i = 0; i < gPresentParticipantCount; i++) {
             if (mEntriesAndCounters.IsCounterHighest(i)) {
                 StartBlinkingIfLive(i, 4);
             }
@@ -1355,7 +1355,7 @@ void UnkStruct_020fc7e8::AdvanceSortThenBlinkHighest() {
 
 void UnkStruct_020fc7e8::StartNonHighestPieceImages() {
     s32 isAnyNonHighestPiece = 0;
-    for (s32 i = 0; i < data_02088804; i++) {
+    for (s32 i = 0; i < gPresentParticipantCount; i++) {
         if (mEntriesAndCounters.IsCounterHighest(i) == 0) {
             mPiecesByKind[i].SetupFromTable(&gNonHighestPieceImage, 1, 1, 1, 1);
             if (GetCounterValueIfLive(i) > 0) {

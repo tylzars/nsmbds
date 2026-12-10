@@ -963,7 +963,7 @@ s32 KoopaTroopa::DrawObject() {
     u8 drawParam = gDrawParamByKind[mUnk_08 & 3];
     mEntryTable.AddCurrentRowMainOamEntries(position.x, position.y, v2 | direction, drawParam, 3, &drawScale,
                                             rotation.mAngleX, &rotationCenter, 0);
-    if (data_02085a98 == 1) {
+    if (gWrapLevel == 1) {
         s32 shifted = 0;
         if (position.x < 0x10000) {
             position.x = position.x + 0x100000;

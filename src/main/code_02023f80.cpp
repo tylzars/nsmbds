@@ -66,21 +66,21 @@ Unk02010aa8 *GetMinigamesParentInfoForRegionCode(void) {
 }
 
 void RegisterTextScreenCallbacks(void) {
-    func_020103bc(SuspendAndAdvanceSound, SetupTextScreenByMultiBootRole, AddLinkLevelOamEntry);
+    RegisterConnectionCallbacks(SuspendAndAdvanceSound, SetupTextScreenByMultiBootRole, AddLinkLevelOamEntry);
 }
 
 void func_020246d0(void) {
-    data_02088858 = GetMinigamesGgidForRegionCode();
-    func_0200f6b0();
+    gSessionGgid = GetMinigamesGgidForRegionCode();
+    TryStartParentEntry();
 }
 
 BOOL SetMinigamesGgidAndTryStartParent(void) {
-    data_02088858 = GetMinigamesGgidForRegionCode();
+    gSessionGgid = GetMinigamesGgidForRegionCode();
     return TryStartParentSessionWithInfo(GetMinigamesParentInfoForRegionCode());
 }
 
 BOOL SetMinigamesGgidAndTryStartFakeScan(void) {
-    data_02088858 = GetMinigamesGgidForRegionCode();
+    gSessionGgid = GetMinigamesGgidForRegionCode();
     return TryStartFakeScanConnection();
 }
 
@@ -173,7 +173,7 @@ s32 AdvanceSoundAndHideScreensOnPressed(void) {
     if (gIsSoundEngineReady != 0) {
         AdvanceSound();
     }
-    x = data_020887fc == 9;
+    x = gConnectionState == 9;
     if (x && ConnectionMB_IsMultiBootChild() == 0) {
         AdvanceConnection();
         UpdateInputAndRepeatBits();
@@ -211,7 +211,7 @@ void SetupTextScreenByMultiBootRole(void) {
 void ShowTextScreenAndRestoreLcd(u32 a, u32 b, BOOL c) {
     BOOL y = 0;
     BOOL x = 0;
-    u8 d = data_020887fc;
+    u8 d = gConnectionState;
     if (d != 0 && d != 9) {
         x = 1;
     }

@@ -100,7 +100,7 @@ s32 MultiFallOutScene::TryInitOnCreate() {
     s32 v11 = 0;
     s32 targetHeight = 0x86000;
     for (s32 i = 0; i < 4; i++) {
-        if ((data_02088854[i] & 2) != 0) {
+        if ((gParticipantFlags[i] & 2) != 0) {
             Camera *firstCamera;
             Camera *secondCamera;
             if ((u8) i == 255) {
@@ -244,7 +244,7 @@ void MultiFallOutScene::AdvanceEndTimerThenShowResult() {
     if (DoesEveryObjectHaveClearPosYHandler() == 0) {
         return;
     }
-    if (GetPlayerSide(data_020887f0) != 0) {
+    if (GetPlayerSide(gOwnParticipantIndex) != 0) {
         if (gFallOutsRemainingBySide[1] != 0) {
             func_ov129_020b91cc(9);
         } else {
@@ -268,7 +268,7 @@ void MultiFallOutScene::AdvanceSwipe() {
     }
     s32 i;
     for (i = 0; i < 4; i++) {
-        if ((data_02088854[i] & 2) != 0) {
+        if ((gParticipantFlags[i] & 2) != 0) {
             if (mSwipeFinished[i] != 0) {
                 mIsSwiping[i] = 0;
                 continue;
@@ -341,7 +341,7 @@ s32 MultiFallOutScene::DrawObject() {
     if (gCurrentCameraIndex == 1) {
         s32 upperMarkerColumn = 110;
         s32 upperRemaining;
-        if (GetPlayerSide(data_020887f0) != 0) {
+        if (GetPlayerSide(gOwnParticipantIndex) != 0) {
             upperRemaining = gFallOutsRemainingBySide[0];
         } else {
             upperRemaining = gFallOutsRemainingBySide[1];
@@ -357,7 +357,7 @@ s32 MultiFallOutScene::DrawObject() {
     } else {
         s32 lowerMarkerColumn = 110;
         s32 lowerRemaining;
-        if (GetPlayerSide(data_020887f0) != 0) {
+        if (GetPlayerSide(gOwnParticipantIndex) != 0) {
             lowerRemaining = gFallOutsRemainingBySide[1];
         } else {
             lowerRemaining = gFallOutsRemainingBySide[0];
@@ -444,7 +444,7 @@ s32 MultiFallOutScene::TryContinueFrameStart() {
     s32 v2 = 0;
     s32 v3 = 0;
     for (s32 i = 0; i < 4; i++) {
-        if ((data_02088854[i] & 2) != 0 && mSwipeFinished[i] != 0) {
+        if ((gParticipantFlags[i] & 2) != 0 && mSwipeFinished[i] != 0) {
             if (mSwipeStartPos[i].x < 24 && mTouchPos[i].x < 24 || mSwipeStartPos[i].x > 232 && mTouchPos[i].x > 232) {
                 StartSound(NCS_SE_SYS_BUZZER);
             } else {
@@ -547,7 +547,7 @@ s32 GetPlayerSide(s32 player) {
 }
 
 BOOL IsPlayerOnOtherSide(s32 player) {
-    if ((data_020887f0 & 1) != 0) {
+    if ((gOwnParticipantIndex & 1) != 0) {
         return (player & 1) == 0;
     }
     return (player & 1) != 0;

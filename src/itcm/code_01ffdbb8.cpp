@@ -172,16 +172,16 @@ BOOL TrySetPairOverlapWrapped(Collider *a, Collider *b) {
     if (g == b->mOwner) {
         return 0;
     }
-    c = a->mParams.mOffsetX + g->mPos.x & (e = data_02085aa4);
+    c = a->mParams.mOffsetX + g->mPos.x & (e = gWrapMask);
     f = b->mParams.mOffsetX + b->mOwner->mPos.x;
     d = f & e;
     if (a->TrySetPairOverlapAtX(b, c, d) != 0) {
         return 1;
     }
     if (c < d) {
-        c += data_02085aa4 + 1;
+        c += gWrapMask + 1;
     } else {
-        d += data_02085aa4 + 1;
+        d += gWrapMask + 1;
     }
     return a->TrySetPairOverlapAtX(b, c, d);
 }

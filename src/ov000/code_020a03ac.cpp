@@ -388,12 +388,12 @@ SlotPlayer *FindNearestWrapped(s32 goalColumn, s32 goalRow, s32 *outColumn, s32 
     i = 0;
     SlotPlayer *nearest = 0;
 
-    goalColumn &= ((s32) data_02085aa4) >> 12;
+    goalColumn &= ((s32) gWrapMask) >> 12;
     smallestDistanceSquared = 0x7fffffff;
     for (i = 0; i < GetSlotCount(); i++) {
         object = GetObjectBySlot(i);
         if (object != 0) {
-            mask = data_02085aa4;
+            mask = gWrapMask;
             y = (object->mPos.y + object->mCenterOffset.y) >> 12;
             halfPeriod = (mask + 1) / 2 >> 12;
             x = object->mPos.x + object->mCenterOffset.x;
@@ -448,7 +448,7 @@ BOOL IsLess(s32 a, s32 b) {
 }
 
 BOOL IsLessWrapped(s32 a, s32 b) {
-    s32 mask = data_02085aa4;
+    s32 mask = gWrapMask;
     s32 difference = (a & mask) - (b & mask);
     s32 halfPeriod = (mask + 1) / 2;
     if (difference < 0) {

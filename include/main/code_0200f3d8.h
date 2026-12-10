@@ -19,19 +19,19 @@ struct Unk02046e98 {
     /* 24 */ u8 mIsMultiBootChild;
 };
 
-extern void (*data_02088860)(void);
-extern s32 data_02088874;
+extern void (*gWaitLoopCallback)(void);
+extern s32 gSeedMatchCount;
 
 extern "C" {}
 
 void ShutDownConnection(void);
-void WriteParticipantInfo(ParticipantInfo *a);
-void ResetConnectionAndParticipants(BOOL a);
-s32 TryDisableWirelessOutsideConnection(void);
-s32 TryEnableWirelessOutsideConnection(void);
-BOOL func_0200f6b0(void);
-void func_0200f7f8(void);
+void WriteParticipantInfo(ParticipantInfo *participantInfo);
+void ResetConnectionAndParticipants(BOOL writeOwnInfo);
+BOOL TryDisableWirelessOutsideConnection(void);
+BOOL TryEnableWirelessOutsideConnection(void);
+BOOL TryStartParentEntry(void);
+void CheckParticipantsAndSeeds(void);
 void UpdateParticipantFlagsAndCount(void);
-u32 ExchangeAndReadParticipantRecords(u8 a);
-void func_0200fdf0(void);
-void func_0200fee4(void);
+u32 ExchangeAndReadParticipantRecords(u8 payloadCode);
+void AdvanceConnectionStageExchange(void);
+void AdvanceConnectionParentEntry(void);

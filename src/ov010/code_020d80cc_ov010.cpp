@@ -884,7 +884,7 @@ s32 Coin::DrawObject() {
             }
         }
         AddMainOamEntriesScrolled(data_ov011_0212f180[frameIndex + 15], mPos.x, mPos.y + 0x8000, v3, 0, 3, 0, 0, 0, 0);
-        if (data_02085a98 == 1) {
+        if (gWrapLevel == 1) {
             Vector wrappedPos(mPos);
             BOOL isWrapped = 0;
             if (wrappedPos.x < 0x8000) {

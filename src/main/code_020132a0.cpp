@@ -55,7 +55,7 @@ UnkStruct_020137b8::~UnkStruct_020137b8() {
         if (func_020137b8_inline5()) {
             if (func_02046c5c() != 0) {
                 if (ConnectionMB_IsMultiBootChild() == 0) {
-                    data_02085ad4[0] = data_02088bdc.mSlotIndexBlock.mButtonLayout;
+                    gButtonLayouts[0] = data_02088bdc.mSlotIndexBlock.mButtonLayout;
                 }
             }
             ShutDownConnection();
@@ -112,11 +112,11 @@ static inline BOOL func_020137b8_inline3(s32 a) {
 }
 
 static inline BOOL func_020137b8_inline4() {
-    return data_020887fc != 0 && data_020887fc != 9;
+    return gConnectionState != 0 && gConnectionState != 9;
 }
 
 static inline BOOL func_020137b8_inline5() {
-    return func_020137b8_inline4() && data_020887fc != 8;
+    return func_020137b8_inline4() && gConnectionState != 8;
 }
 
 s32 UnkStruct_020137b8::TryPassExecuteGate() {
@@ -201,7 +201,7 @@ void func_020133a4(void) {
         r = ReadSlotIndexBlock(&data_02088bdc.mSlotIndexBlock);
         if (r == 0) {
             data_0203bd30 = 4;
-            data_02085ad4[0] = data_02088bdc.mSlotIndexBlock.mButtonLayout;
+            gButtonLayouts[0] = data_02088bdc.mSlotIndexBlock.mButtonLayout;
             func_02006444(data_02088bdc.mSlotIndexBlock.mCaptureOutputLevel);
         } else {
             if ((u32) (r - 2) <= 1) {

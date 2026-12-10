@@ -182,7 +182,7 @@ s32 JugemCreator::TryInitOnCreate() {
 
 void JugemCreator::RequestEndIfNoPlayerInZone() {
     if (GetSlotCount() == 1) {
-        u8 inputSlotValue = GetObjectBySlot(data_020887f0)->mContainingRectId;
+        u8 inputSlotValue = GetObjectBySlot(gOwnParticipantIndex)->mContainingRectId;
         if (inputSlotValue == mContainingRectId) {
             return;
         }

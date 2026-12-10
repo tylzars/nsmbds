@@ -77,7 +77,7 @@ void ValueExchangeScreen::SetupMainAndSubScreens() {
     reg_G2_BG2OFS = 0;
     reg_G2_BG3OFS = 0;
     reg_GX_DISPCNT &= ~0x1f00;
-    data_02085a88 = 16;
+    gDispcntLayerBits = 16;
     reg_GX_POWCNT = (reg_GX_POWCNT & 0xfffffdf1) | 0x20e;
     GX_DispOn();
     reg_GXS_DB_DISPCNT |= 0x10000;
@@ -100,8 +100,8 @@ s32 ValueExchangeScreen::TryInitOnCreate() {
     GX_LoadBGPltt(&s, 0, 2);
     data_02088f30 = 0;
     SetupMainAndSubScreens();
-    func_02010a84();
-    func_02010a3c();
+    RegisterMessageScreenCallbacks();
+    SetGgidAndTryStartParentEntry();
     mState = 0;
     func_02006674(1);
     mElapsedFrames = 0;
@@ -164,7 +164,7 @@ s32 ValueExchangeScreen::AdvanceOnExecute() {
                 func_0200e7b8(0);
                 InitByteExchangeRandomState();
                 ClearSeqIdOverride();
-                p = data_02088850;
+                p = gParticipantInfos;
                 if (p->mIsFilled == 0) {
                     p = NULL;
                 }
@@ -199,8 +199,8 @@ void ValueExchangeScreen::ReceiveSlotValue(s32 slotIndex) {
 
     if (slotIndex == 0) {
         deliveredValue = mValueExchange.mParticipantBuffers[slotIndex];
-        data_02085ad4[0] = deliveredValue[0];
-        data_02085ad4[1] = deliveredValue[0];
+        gButtonLayouts[0] = deliveredValue[0];
+        gButtonLayouts[1] = deliveredValue[0];
         func_02006444(deliveredValue[1]);
     }
     mReceivedMask |= 1 << slotIndex;

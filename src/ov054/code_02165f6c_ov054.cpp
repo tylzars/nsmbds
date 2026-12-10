@@ -188,7 +188,7 @@ void SurfaceWaves::Draw(Vector *b, s32 c) {
     v1.x &= -0x10000;
     Vector v2 = v1;
     func_ov000_020a04c0(&v2, 0, 1);
-    if (data_02085a98 == 1) {
+    if (gWrapLevel == 1) {
         v2.x = -0x10000;
     }
     UpdateColumnHeights(&v1, &v2);

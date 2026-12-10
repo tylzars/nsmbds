@@ -103,7 +103,7 @@ s32 Path::GetNearestPointIndex(Vector *position) {
         if (pointCount != 0) {
             firstIndex = mFirstPointIndex;
             point = (PathPoint *) data_0208b168[11] + firstIndex;
-            localPosition.mX = position->x & data_02085aa4;
+            localPosition.mX = position->x & gWrapMask;
             localPosition.mY = -position->y;
             for (i = 0; i < pointCount; i++, point++) {
                 offset.mX = (point->mX << 12) - localPosition.mX;

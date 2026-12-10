@@ -1549,9 +1549,9 @@ void LoadScreenGraphics(void) {
     v1 = LoadFileToHeapAndStoreCache(FILE_ENDING_UI_KOOPA_NSC_BIN);
     GX_LoadBG1Scr(v1, 0, 0x800);
     FreeBlockIfNotNull(v1);
-    u32 v2 = data_02085a88 | 2;
+    u32 v2 = gDispcntLayerBits | 2;
     reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | (v2 << 8);
-    data_02085a88 = v2;
+    gDispcntLayerBits = v2;
     GXS_LoadBGPltt(data_ov008_020e9c48, 0, 2);
     GX_LoadBGPltt(&data_ov008_020ee8a0, 0, 2);
     ResetGlyphState();

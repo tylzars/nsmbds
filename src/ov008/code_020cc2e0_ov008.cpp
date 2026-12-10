@@ -48,7 +48,7 @@ s32 SaveSlotScene::TryInitOnCreate() {
     GX_SetBankForBGExtPltt(0x40);
     GX_SetBankForOBJExtPltt(0x20);
     GX_SetGraphicsMode(1, 0, 1);
-    data_02085a88 = 0x12;
+    gDispcntLayerBits = 0x12;
     reg_GX_POWCNT = reg_GX_POWCNT | 0x8000;
     reg_GX_DISPCNT = reg_GX_DISPCNT & 0xffcfffef;
     reg_GX_DISPCNT = reg_GX_DISPCNT & ~0x7000000;

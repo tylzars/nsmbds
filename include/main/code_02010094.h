@@ -7,6 +7,8 @@ class Heap;
 struct ParticipantInfo;
 
 #define CALLBACK_QUEUE_ENTRY_COUNT 4
+#define CALLBACK_QUEUE_ENTRY_STATUS_FREE 0
+#define CALLBACK_QUEUE_ENTRY_STATUS_QUEUED 1
 #define CALLBACK_QUEUE_ENTRY_STATUS_CALLBACK_RAN 2
 
 struct CallbackQueueEntry {
@@ -43,24 +45,24 @@ struct Unk02010aa8 {
     /* 1e */ u8 mUnk_1e[0x1e];
 };
 
-extern u8 data_020887fc;
+extern u8 gConnectionState;
 extern u8 data_02088800;
-extern u8 data_02088804;
+extern u8 gPresentParticipantCount;
 extern u8 data_0208880c;
-extern u8 data_02088810;
-extern u8 data_02088814;
-extern u8 data_02088818;
-extern u8 data_0208882c;
+extern u8 gIsMultiBootOrFakeScan;
+extern u8 gConnectionStep;
+extern u8 gConnectionInitBits;
+extern u8 gMaxParticipantCount;
 extern u8 gRequestedStage;
 extern u8 data_02088834;
 extern u16 gStatusBits;
 extern u16 data_02088840;
 extern u16 data_02088844;
 extern u8 data_0208884c[];
-extern u8 *data_02088854;
-extern void (*data_02088868)(u32, u32);
+extern u8 *gParticipantFlags;
+extern void (*gLinkLevelOamCallback)(u32, u32);
 extern u8 data_020887e8;
-extern u8 data_020887f0;
+extern u8 gOwnParticipantIndex;
 extern u8 data_020887f4;
 extern u8 gCurrentStage;
 extern s8 data_0203bcd4;
@@ -71,51 +73,52 @@ void func_020014f0(void);
 void NopConnectionStateHandler(void);
 BOOL TryStartParentSessionWithInfo(Unk02010aa8 *parentInfo);
 BOOL TryCreateMessageThread(void);
-BOOL IsTimeLimitExceeded(CallbackQueueEntry *a);
-void ClearEntryCallbackAndStatus(CallbackQueue *a, s32 b);
-void InitCallbackQueue(CallbackQueue *a);
+BOOL IsTimeLimitExceeded(CallbackQueueEntry *entry);
+void ClearEntryCallbackAndStatus(CallbackQueue *callbackQueue, s32 entryIndex);
+void InitCallbackQueue(CallbackQueue *callbackQueue);
 void SuspendThenUpdateSoundRequest(void);
-void func_0201097c(u32 a, u32 b);
+void AddLinkLevelSubOamEntry(u32 tile, u32 palette);
 BOOL DoesParentGgidMatchAnyInfo(void);
 BOOL SetGgidAndTryStartParentSession(u8 selectedCharacter);
-BOOL func_02010a3c(void);
+BOOL SetGgidAndTryStartParentEntry(void);
 BOOL SetGgidAndTryCreateMessageThread(void);
-void func_02010a84(void);
+void RegisterMessageScreenCallbacks(void);
 Unk02010aa8 *GetParentSessionInfoForRegionCode(void);
 u32 GetGgidForRegionCode(void);
-void func_020103bc(void (*a)(void), void (*b)(void), void (*c)(u32, u32));
+void RegisterConnectionCallbacks(void (*waitLoopCallback)(void), void (*shutDownCallback)(void),
+                                 void (*linkLevelOamCallback)(u32, u32));
 
 void UpdateSoundRequest(void);
 void AdvanceConnection(void);
 void WriteOwnRecordAndExchangeBytes(void);
 void InitConnectionState(u32 a);
 
-extern char data_0203abb8[28];
-extern char data_0203abd4[28];
+extern char gIplNewMarioNclPath[28];
+extern char gIplNewMarioNcgPath[28];
 extern u16 data_0203abf0[16];
 extern u16 data_0203ac10[22];
 extern u16 data_0203ac3c[22];
-extern Unk02010aa8 data_0203ac68;
-extern Unk02010aa8 data_0203aca4;
-extern OamSourceEntry data_0203abb0;
-extern Unk02010aa8 data_0203ace0;
+extern Unk02010aa8 gParentSessionInfoRegion45;
+extern Unk02010aa8 gParentSessionInfoRegion4a;
+extern OamSourceEntry gLinkLevelOamEntry;
+extern Unk02010aa8 gParentSessionInfoOtherRegion;
 extern u16 data_0203ad1c[40];
 extern u16 data_0203ad6c[62];
 extern u16 data_0203ade8[66];
 
-extern u8 data_02088808;
-extern u8 data_020887ec;
+extern u8 gMessageThreadBusy;
+extern u8 gMessageThreadCreated;
 extern u8 data_02088838;
 extern u8 data_02088828;
 extern u8 data_02088824;
 extern u8 data_02088820;
 extern u8 data_0208881c;
 extern u16 data_02088848;
-extern u32 data_02088858;
-extern void (*data_02088860)(void);
-extern void (*data_02088864)(void);
-extern ParticipantInfo *data_02088850;
+extern u32 gSessionGgid;
+extern void (*gWaitLoopCallback)(void);
+extern void (*gShutDownCallback)(void);
+extern ParticipantInfo *gParticipantInfos;
 extern u32 gRandomCallerAddress;
-extern void (*data_02088868)(u32 a, u32 b);
-extern Heap *data_0208886c;
-extern u8 *data_02088870;
+extern void (*gLinkLevelOamCallback)(u32 a, u32 b);
+extern Heap *gMessageThreadHeap;
+extern u8 *gMessageThreadStack;

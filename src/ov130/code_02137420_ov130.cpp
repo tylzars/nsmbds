@@ -166,7 +166,7 @@ s32 GetChoiceIndex(void) {
 }
 
 u8 IsChoiceOwnIndex(void) {
-    return gChoiceIndex == data_020887f0;
+    return gChoiceIndex == gOwnParticipantIndex;
 }
 
 void SetStoredEntryIndex(s32 a) {

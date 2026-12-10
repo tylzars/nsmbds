@@ -1219,7 +1219,7 @@ s32 Togezo::DrawObject() {
             mTogezoShellNsbmd.mDrawMatrix = data_0208b6e8;
             mTogezoShellNsbmd.DrawWithScale(&mDrawScale);
         }
-        if (data_02085a98 == 1) {
+        if (gWrapLevel == 1) {
             s32 horizontalPos = drawPos.x;
             s32 isWrapped = 0;
             if (horizontalPos < 0x10000) {

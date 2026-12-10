@@ -218,7 +218,7 @@ s32 ViewTopObjectCreator::TryInitOnCreate() {
 
 void ViewTopObjectCreator::RequestEndIfNoPlayerInZone() {
     if (GetSlotCount() == 1) {
-        SlotPlayer *singlePlayer = GetObjectBySlot(data_020887f0);
+        SlotPlayer *singlePlayer = GetObjectBySlot(gOwnParticipantIndex);
         if (singlePlayer->mContainingRectId == mContainingRectId) {
             return;
         }

@@ -109,7 +109,7 @@ s32 EntryScreen::TryInitOnCreate() {
     for (v1 = 0; v1 < 5; v1++) {
         mEntryButtons[v1].InitEntryButton(v1);
     }
-    for (v1 = 0; v1 < data_02088804; v1++) {
+    for (v1 = 0; v1 < gPresentParticipantCount; v1++) {
         mPlayerRows[v1].InitPlayerRow(v1, 0, 0);
     }
     mIncreaseButton.InitRoundCountButton(1);
@@ -199,7 +199,7 @@ s32 EntryScreen::AdvanceOnExecute() {
             s32 takenEntryIndex;
             if (IsMultiBootParentActive() != 0) {
                 if (mMessageTimer != 0) {
-                    mMessageTimer = mMessageTimer - data_0203996c;
+                    mMessageTimer = mMessageTimer - gIrqsPerFrame;
                     if (mMessageTimer == 0) {
                         RenderTextToScreenMap(118, 0, 0, 1, 0);
                     }
@@ -213,7 +213,7 @@ s32 EntryScreen::AdvanceOnExecute() {
                 }
             }
             if (takenEntryIndex < 5) {
-                if (data_02088804 != 2 && takenEntryIndex == 3) {
+                if (gPresentParticipantCount != 2 && takenEntryIndex == 3) {
                     StartMessageCycle(118, 5);
                     if (IsMultiBootParentActive() != 0) {
                         RenderTextToScreenMap(123, 0, 0, 1, 0);
@@ -265,10 +265,10 @@ s32 EntryScreen::DrawObject() {
         return 1;
     }
     s32 v1;
-    for (v1 = data_02088804 - 1; v1 >= 0; v1--) {
+    for (v1 = gPresentParticipantCount - 1; v1 >= 0; v1--) {
         mPlayerRows[v1].DrawItem();
     }
-    AddOamEntriesToSecondList(data_02042590[mRoundCount + 34], 448 - gSubBg2ScrollX, 100);
+    AddOamEntriesToSecondList(gOamSourceEntryTable[mRoundCount + 34], 448 - gSubBg2ScrollX, 100);
     if (IsMultiBootParentActive() != 0) {
         if (mRoundCount < 6) {
             mIncreaseButton.DrawItem();
@@ -298,7 +298,7 @@ EntryButton::~EntryButton() {}
 void EntryButton::InitEntryButton(s32 entryIndex) {
     InitMovingWidget(1, -72, data_ov130_02138c18[entryIndex], 56, 16);
     mEntryIndex = entryIndex;
-    if (entryIndex == 3 && data_02088804 != 2) {
+    if (entryIndex == 3 && gPresentParticipantCount != 2) {
         mFlipTimerMax = 2;
     }
 }
@@ -321,8 +321,8 @@ BOOL EntryButton::IsAtSlideTarget() {
 }
 
 void EntryButton::DrawItem() {
-    if (data_02088804 != 2 && mEntryIndex == 3) {
-        AddOamEntriesToSecondList(data_02042590[156], mPosX, mPosY);
+    if (gPresentParticipantCount != 2 && mEntryIndex == 3) {
+        AddOamEntriesToSecondList(gOamSourceEntryTable[156], mPosX, mPosY);
         return;
     }
     s32 tableOffset;
@@ -333,13 +333,13 @@ void EntryButton::DrawItem() {
     }
     s32 altImage = mIsAlternateImage;
     s32 imageIndex = data_ov130_02138c28[mEntryIndex + tableOffset];
-    AddOamEntriesToSecondList(data_02042590[imageIndex + altImage], mPosX, mPosY);
+    AddOamEntriesToSecondList(gOamSourceEntryTable[imageIndex + altImage], mPosX, mPosY);
 }
 
 BOOL EntryButton::TryTakeEntryPress() {
     BOOL isTaken = TryTakePressUnlessMoving(0);
     if (isTaken != 0) {
-        if (data_02088804 != 2 && mEntryIndex == 3) {
+        if (gPresentParticipantCount != 2 && mEntryIndex == 3) {
             FlipImageAndStartTimer();
         } else {
             ShowAlternateImageOrFlip();
@@ -369,7 +369,8 @@ void RoundCountButton::StartSlideIn() {
 }
 
 void RoundCountButton::DrawItem() {
-    AddOamEntriesToSecondList(data_02042590[data_ov130_02138c10[mButtonIndex] + mIsAlternateImage], mPosX, mPosY);
+    AddOamEntriesToSecondList(gOamSourceEntryTable[data_ov130_02138c10[mButtonIndex] + mIsAlternateImage], mPosX,
+                              mPosY);
 }
 
 UnkStruct_0212da50::UnkStruct_0212da50() {}

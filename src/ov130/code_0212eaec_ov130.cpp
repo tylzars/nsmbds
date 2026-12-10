@@ -105,7 +105,7 @@ s32 RouletteScreen::TryInitOnCreate() {
     mSequenceFrames = 0;
     mSequenceIndex = 0;
     mCursorIndex = GetCursorIndex();
-    for (s32 playerIndex = 0; playerIndex < data_02088804; playerIndex++) {
+    for (s32 playerIndex = 0; playerIndex < gPresentParticipantCount; playerIndex++) {
         mPlayerRows[playerIndex].InitPlayerRow(playerIndex, 0, mRoundIndex);
     }
     mRoundIndex = mRoundIndex + 1;
@@ -169,7 +169,7 @@ s32 RouletteScreen::AdvanceOnExecute() {
             }
             break;
         case ROULETTE_SCREEN_STATE_RANDOM_ENTRY_SPIN:
-            entryCount = data_02088804 != 2 ? 3 : 4;
+            entryCount = gPresentParticipantCount != 2 ? 3 : 4;
             mSpinFrames = mSpinFrames + 1;
             mMoveFrames = mMoveFrames + 1;
             if (mSpinFrames < mSpinFrameCount) {
@@ -370,7 +370,7 @@ s32 RouletteScreen::AdvanceOnExecute() {
 }
 
 s32 RouletteScreen::DrawObject() {
-    for (s32 v1 = data_02088804 - 1; v1 >= 0; v1--) {
+    for (s32 v1 = gPresentParticipantCount - 1; v1 >= 0; v1--) {
         mPlayerRows[gPlayerByOrder[v1 & 0xff]].DrawItem();
     }
     DrawRandomEntryAndRoundNumbers();
@@ -433,7 +433,7 @@ void RouletteScreen::DrawRandomEntryAndRoundNumbers() {
     if (GetStoredEntryIndex() != 4) {
         return;
     }
-    AddOamEntriesToSecondList(data_02042590[mRandomEntryIndex + 218], 128 - gSubBg0ScrollX, 112);
+    AddOamEntriesToSecondList(gOamSourceEntryTable[mRandomEntryIndex + 218], 128 - gSubBg0ScrollX, 112);
     DrawRoundNumbers(0);
 }
 
@@ -454,7 +454,7 @@ void RouletteScreen::DrawCursor() {
     if (mState == ROULETTE_SCREEN_STATE_WAIT_FADE_CLEAR) {
         return;
     }
-    AddOamEntriesToSecondListEx(data_02042590[gCursorImageSequence[mSequenceIndex]],
+    AddOamEntriesToSecondListEx(gOamSourceEntryTable[gCursorImageSequence[mSequenceIndex]],
                                 gCursorCellPosX[mCursorIndex + cellTableOffset],
                                 gCursorCellPosY[mCursorIndex + cellTableOffset], -1, 1);
 }
@@ -465,10 +465,10 @@ void RouletteScreen::DrawRevealedNumber() {
         return;
     }
     if (mState < ROULETTE_SCREEN_STATE_TIMER_THEN_SET_ROUND_INDEX) {
-        AddOamEntriesToSecondListEx(data_02042590[52], 104, 112, -1, 1);
+        AddOamEntriesToSecondListEx(gOamSourceEntryTable[52], 104, 112, -1, 1);
         v1 = AdvanceRandomAndSetCaller() % 100;
-        AddOamEntriesToSecondListEx(data_02042590[v1 / 10 + 34], 136, 112, -1, 1);
-        AddOamEntriesToSecondListEx(data_02042590[v1 % 10 + 34], 152, 112, -1, 1);
+        AddOamEntriesToSecondListEx(gOamSourceEntryTable[v1 / 10 + 34], 136, 112, -1, 1);
+        AddOamEntriesToSecondListEx(gOamSourceEntryTable[v1 % 10 + 34], 152, 112, -1, 1);
         return;
     }
     if (data_ov130_0213acb4 + 1 == 10) {
@@ -476,15 +476,15 @@ void RouletteScreen::DrawRevealedNumber() {
     } else {
         v1 = 104;
     }
-    AddOamEntriesToSecondListEx(data_02042590[52], v1, 112, -1, 1);
+    AddOamEntriesToSecondListEx(gOamSourceEntryTable[52], v1, 112, -1, 1);
     if (data_ov130_0213acb4 + 1 == 10) {
-        AddOamEntriesToSecondListEx(data_02042590[35], (u8) (v1 + 24), 112, -1, 1);
+        AddOamEntriesToSecondListEx(gOamSourceEntryTable[35], (u8) (v1 + 24), 112, -1, 1);
         v1 = v1 + 40;
     } else {
         v1 = v1 + 32;
     }
-    AddOamEntriesToSecondListEx(data_02042590[(data_ov130_0213acb4 + 1) % 10 + 34], v1, 112, -1, 1);
-    AddOamEntriesToSecondListEx(data_02042590[34], (u8) (v1 + 16), 112, -1, 1);
+    AddOamEntriesToSecondListEx(gOamSourceEntryTable[(data_ov130_0213acb4 + 1) % 10 + 34], v1, 112, -1, 1);
+    AddOamEntriesToSecondListEx(gOamSourceEntryTable[34], (u8) (v1 + 16), 112, -1, 1);
 }
 
 void RouletteScreen::DrawRoundNumbers(s32 isFixed) {
@@ -499,11 +499,11 @@ void RouletteScreen::DrawRoundNumbers(s32 isFixed) {
     }
     if (mRoundIndex != GetRoundCount()) {
         s32 imageColumn = 152 - scrollOffset;
-        AddOamEntriesToSecondListEx(data_02042590[50], imageColumn, 72, -1, fixedFlag);
-        AddOamEntriesToSecondListEx(data_02042590[mRoundIndex + 24], imageColumn, 72, -1, fixedFlag);
-        AddOamEntriesToSecondListEx(data_02042590[GetRoundCount() + 24], 176 - scrollOffset, 80, -1, fixedFlag);
+        AddOamEntriesToSecondListEx(gOamSourceEntryTable[50], imageColumn, 72, -1, fixedFlag);
+        AddOamEntriesToSecondListEx(gOamSourceEntryTable[mRoundIndex + 24], imageColumn, 72, -1, fixedFlag);
+        AddOamEntriesToSecondListEx(gOamSourceEntryTable[GetRoundCount() + 24], 176 - scrollOffset, 80, -1, fixedFlag);
     } else {
-        AddOamEntriesToSecondListEx(data_02042590[151], 124 - scrollOffset, 76, -1, fixedFlag);
+        AddOamEntriesToSecondListEx(gOamSourceEntryTable[151], 124 - scrollOffset, 76, -1, fixedFlag);
     }
 }
 

@@ -41,7 +41,7 @@ void UpdateTouchRecords(void) {
             SetTouchRecordFromTouchData(i, p->mTouch);
         }
     }
-    data_0208b4c4 = data_020887f0;
+    data_0208b4c4 = gOwnParticipantIndex;
 }
 
 void SetTouchRecordFromTouchData(s32 slotIndex, TouchData touch) {

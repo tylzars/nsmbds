@@ -490,7 +490,7 @@ void StraightLine::CarryRiders() {
     do {
         s32 b = rider->mLineDistance;
         position = &rider->mObject->mPos;
-        mask = data_02085aa4;
+        mask = gWrapMask;
         x = (s32) ((s64) b * sine + 0x800 >> 12);
         d = mStartPos.mX - x;
         position->x = (position->x & ~mask) + (d & mask);
@@ -508,7 +508,7 @@ void StraightLine::CarryRider(LineRider *rider) {
     Vector *position;
     u32 c;
     y = -((s32) ((s64) distance * data_02080304[i * 2] + 0x800 >> 12));
-    mask = data_02085aa4;
+    mask = gWrapMask;
     position = &riderObject->mPos;
     c = mStartPos.mX + y;
     position->x = (position->x & ~mask) + (c & mask);

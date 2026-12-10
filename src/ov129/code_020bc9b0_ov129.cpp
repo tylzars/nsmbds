@@ -36,7 +36,7 @@ void PlayerCycle::AdvanceCycleToTargetPlayer() {
         return;
     }
     mCurrentPlayer++;
-    if (mCurrentPlayer == data_02088804) {
+    if (mCurrentPlayer == gPresentParticipantCount) {
         mCurrentPlayer = 0;
     }
     if (mTimer > 150) {

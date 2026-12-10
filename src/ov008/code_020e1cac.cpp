@@ -63,14 +63,14 @@ s32 GetDictionaryIndexByName(NNSG3dResDict *dict, const u8 *name) {
 }
 
 u32 Unk020207f4B::ComputeTextureOffset() {
-    return (mUnk_14 & 0xffff) << 3;
+    return (mMatTexImageParam & 0xffff) << 3;
 }
 
 s32 Unk020207f4B::ComputePaletteOffset() {
-    if (((mUnk_14 & 0x1c000000) >> 26) == 2) {
-        return mUnk_1c << 3;
+    if (((mMatTexImageParam & 0x1c000000) >> 26) == 2) {
+        return mMatTexPlttBase << 3;
     } else {
-        return mUnk_1c << 4;
+        return mMatTexPlttBase << 4;
     }
 }
 
@@ -101,9 +101,9 @@ void AdvanceFadeAndSelectionState(void) {
             data_ov008_020f15bc = 30;
             StartOptionsWithFirstSelected();
             data_ov008_020f15b4 = 4;
-            v1 = data_02085a88 & ~3;
+            v1 = gDispcntLayerBits & ~3;
             reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | (v1 << 8);
-            data_02085a88 = v1;
+            gDispcntLayerBits = v1;
             G2x_SetBlendBrightness_(&reg_G2_BLDCNT, 0x3f, -16);
             break;
         }
@@ -447,8 +447,8 @@ void DrawQuadWithModelTexture(s32 a, NNSG3dResMdl *b, u32 c, u32 d) {
     v1 = PTR_AT(Unk020207f4A, b, b->mOfsMat);
     NNSG3dResDictEntryHeader *e2 = PTR_AT(NNSG3dResDictEntryHeader, &v1->mUnk_04, v1->mUnk_04.mOfsEntry);
     v2 = PTR_AT(Unk020207f4B, v1, e2->mUnk_04);
-    reg_G3_TEXIMAGE_PARAM = v2->mUnk_14 + (c >> 3);
-    reg_G3_TEXPLTT_BASE = v2->mUnk_1c + (d >> 4);
+    reg_G3_TEXIMAGE_PARAM = v2->mMatTexImageParam + (c >> 3);
+    reg_G3_TEXPLTT_BASE = v2->mMatTexPlttBase + (d >> 4);
     func_02044814(&data_0208b6e8, 0x80000, -0x60000, a);
     func_020449f8(&data_0208b6e8, 0x20000, 0x20000, 0x20000);
     MTX_Concat43(&data_0208b6e8, &data_02085b20, &v3);

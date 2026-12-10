@@ -83,7 +83,7 @@ void RedCoin::CreateContentByPower() {
     SlotPlayer *firstPlayer = GetObjectBySlot(0);
     Vector *playerPosPtr = &firstPlayer->mPos;
     Vector playerPos = *playerPosPtr;
-    position.x = playerPos.x & data_02085aa4;
+    position.x = playerPos.x & gWrapMask;
     position.y = -0x2000 - gViewTop[0];
     s32 powerClass;
     s8 power = firstPlayer->mPower;

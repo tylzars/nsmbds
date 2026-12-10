@@ -135,14 +135,14 @@ s32 UnkStruct_0203d330::AdvanceOnExecute() {
         }
         if (mHasElements != 0) {
             mElementSetupFrames++;
-            if (mSetupElementCount < data_02088804) {
+            if (mSetupElementCount < gPresentParticipantCount) {
                 if (mElementSetupFrames == 1) {
                     PlaneVector a(0x80000, 0x60000);
                     PlaneVector b(0x80000, 0x60000);
-                    mElements[data_020887f0].StartEasedMove(&b, 0x20000);
+                    mElements[gOwnParticipantIndex].StartEasedMove(&b, 0x20000);
                 } else if (mElementSetupFrames == 180) {
                     s32 j;
-                    mSetupElementCount = data_02088804;
+                    mSetupElementCount = gPresentParticipantCount;
                     for (j = 0; j < mSetupElementCount; j++) {
                         mElements[j].StartSlideIn();
                         mElements[j].StartBlinkIfOwnPlayer();

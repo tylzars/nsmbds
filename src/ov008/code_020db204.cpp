@@ -115,7 +115,7 @@ BOOL LoadFilesAndTexPlttBase(void) {
         NNSG3dResDictEntryHeader *e2 =
             PTR_AT(NNSG3dResDictEntryHeader, &materialBlock->mUnk_04, materialBlock->mUnk_04.mOfsEntry);
         Unk020207f4B *materialEntry = PTR_AT(Unk020207f4B, materialBlock, e2->mUnk_04);
-        gTexPlttBase = materialEntry->mUnk_1c;
+        gTexPlttBase = materialEntry->mMatTexPlttBase;
     }
     func_02009c64(FILE_ENEMY_HAMMER_BROS_NSBCA, 0);
     func_02009c64(FILE_MAP_HAMMER_MAP_NSBMD, 0);

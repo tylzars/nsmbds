@@ -43,7 +43,7 @@ BOOL AllKindsLoadFilesAndTexPlttBase(void) {
         NNSG3dResDictEntryHeader *materialEntry =
             PTR_AT(NNSG3dResDictEntryHeader, &materialDict->mUnk_04, materialDict->mUnk_04.mOfsEntry);
         materialData = PTR_AT(Unk020207f4B, materialDict, materialEntry->mUnk_04);
-        gAllKindsPaletteBase = materialData->mUnk_1c;
+        gAllKindsPaletteBase = materialData->mMatTexPlttBase;
     }
     func_02009c64(FILE_ENEMY_HAMMER_BROS_NSBCA, 0);
     func_02009c64(FILE_ENEMY_BOOMERANG_NSBMD, 0);

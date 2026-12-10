@@ -688,7 +688,7 @@ s32 FlagGate::TryInitOnCreate() {
 
 void FlagGate::RequestEndIfNoPlayerInZone() {
     if (GetSlotCount() == 1) {
-        SlotPlayer *slotPlayer = GetObjectBySlot(data_020887f0);
+        SlotPlayer *slotPlayer = GetObjectBySlot(gOwnParticipantIndex);
         if (slotPlayer->mContainingRectId == mContainingRectId) {
             return;
         }

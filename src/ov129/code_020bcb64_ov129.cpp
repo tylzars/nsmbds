@@ -41,7 +41,7 @@ void Card::StartMoveToPosInFrames(PlaneVector *targetPos, s32 frameCount) {
 
 void Card::AdvanceOpenProgressAndMove() {
     for (s32 i = 0; i < 4; i++) {
-        if ((data_02088854[i] & 2) != 0) {
+        if ((gParticipantFlags[i] & 2) != 0) {
             if (mFaceUpByPlayer[i] != 0) {
                 ApproachTargetValue(&mOpenProgressByPlayer[i], 0x4000, mOpenSpeedPerCall);
             } else {
@@ -66,11 +66,11 @@ void Card::AdvanceOpenProgressAndMove() {
 
 void Card::DrawIfVisible() {
     NopBeforeDraw();
-    if (mVisibleByPlayer[data_020887f0] != 0) {
+    if (mVisibleByPlayer[gOwnParticipantIndex] != 0) {
         PlaneVector pos = GetDrawPos();
         s32 drawX = pos.mX >> 12;
         s32 drawY = pos.mY >> 12;
-        s32 openProgress = mOpenProgressByPlayer[data_020887f0];
+        s32 openProgress = mOpenProgressByPlayer[gOwnParticipantIndex];
         s32 entryIndex;
         if (openProgress < 12288) {
             entryIndex = openProgress >> 12;

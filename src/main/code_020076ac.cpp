@@ -49,7 +49,7 @@ BOOL ScreenTransition::StartFadeIn(s32 frames, s32 slot) {
             mLevelPerFrame[slot] = FX_Div(-0x1000, frames << 12);
         }
         if (slot == currentSlot && (u8) (mScreenFlags[slot] & SCREEN_TRANSITION_SCREEN_FLAG_MAIN_SCREEN) != 0) {
-            reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | (data_02085a88 << 8);
+            reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | (gDispcntLayerBits << 8);
             switch (mMode) {
                 case 1:
                     SetupHBlankWindows(1, slot);

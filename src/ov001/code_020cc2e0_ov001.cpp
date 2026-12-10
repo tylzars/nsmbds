@@ -85,7 +85,7 @@ s32 StartupScreen::TryInitOnCreate() {
         func_02067258(gSubBg2CharData, G2S_GetBG2CharPtr());
         GXS_LoadBGPltt(gSubBgPalette, 0, 0x20);
         func_02067258(gSubBg2ScrData, G2S_GetBG2ScrPtr());
-        data_02085a88 = 1;
+        gDispcntLayerBits = 1;
         reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | 0x400;
     }
     if (func_0200563c() == 0) {
@@ -126,7 +126,7 @@ static inline BOOL func_ov001_020cc580_inline(u8 i) {
 s32 StartupScreen::AdvanceOnExecute() {
     u32 pressedBits;
     s32 timerStep;
-    timerStep = data_0203996c;
+    timerStep = gIrqsPerFrame;
     pressedBits = data_02087650[data_02087634].mPressedBits;
     DecrementHalfwordUnlessZero(&mTimer);
     if (gStartupThreadDone == 0) {
@@ -163,7 +163,7 @@ s32 StartupScreen::AdvanceOnExecute() {
                             func_020131d8(mResultMasks[2] | 5);
                         }
                     } else {
-                        data_02085ad4[0] = data_02088bdc.mSlotIndexBlock.mButtonLayout;
+                        gButtonLayouts[0] = data_02088bdc.mSlotIndexBlock.mButtonLayout;
                         func_02006444(data_02088bdc.mSlotIndexBlock.mCaptureOutputLevel);
                         if (data_02087650[data_02087634].mDownBits == 0xf03) {
                             func_020131d8(11);

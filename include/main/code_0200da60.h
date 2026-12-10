@@ -19,9 +19,9 @@ public:
 };
 
 extern s32 gZoom[];
-extern u8 data_0203ab68[];
-extern const u32 data_0202630c[2];
-extern u32 data_02087708;
+extern u8 gMatrixFlipBits[];
+extern const u32 gOamFillWords[2];
+extern u32 gMainPrevMatrixRecordCount;
 extern const u8 gOverlayIdRowOrder[16];
 extern const s32 gOverlayIdTable[16][10];
 extern const Unk0200dee0 data_0202633c[10];
@@ -33,7 +33,7 @@ void BuildAndUploadOam(void);
 void ResetOamBuffers(void);
 void func_0200e50c(void);
 }
-void func_0200dc48(void);
+void RefreshZoomAndFourMatrices(void);
 void func_0200dee0(u8 *a, s32 b);
 void SetupKindOverlayHooks(void);
 void ReleaseOverlaysForHighKind(s32 kindNumber);
@@ -54,9 +54,9 @@ u32 AdvanceRandomAndSetCaller(void);
 extern u8 data_0203ab70;
 extern u8 data_0203ab6c;
 
-extern OamSourceEntry data_02087760[8];
-extern OamSourceEntry data_02087be0[128];
+extern OamSourceEntry gMainEntryLists[8];
+extern OamSourceEntry gMainEntryPool[128];
 extern OamSourceEntry gSubEntryLists[8];
-extern Unk02087fe0 data_020877e0[128];
+extern Unk02087fe0 gMainOamRecords[128];
 extern Unk02087fe0 gSubOamRecords[128];
 extern OamSourceEntry gSubEntryPool[128];

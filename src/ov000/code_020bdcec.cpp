@@ -251,7 +251,7 @@ static inline BOOL func_020bec0c_inline1(void) {
 }
 
 static inline u32 func_ov000_020bf530_inline(void) {
-    return data_02085aa4;
+    return gWrapMask;
 }
 
 static inline BOOL func_020c01f4_inline1(s32 a) {
@@ -447,7 +447,7 @@ void SubScreenPanel::RefreshSlotPanel(s32 b) {
             return;
         }
         if (func_020c03c8_inline1()) {
-            if (b != data_020887f0) {
+            if (b != gOwnParticipantIndex) {
                 return;
             }
         }
@@ -884,7 +884,7 @@ void CreatePickedProcessByCoinsAndSound(s32 slotIndex) {
     slotPosPtr = &GetObjectBySlot(slotIndex)->mPos;
     Vector slotPos(*slotPosPtr);
     Vector createPos(0, 0, 0);
-    createPos.x = slotPos.x & data_02085aa4;
+    createPos.x = slotPos.x & gWrapMask;
     createPos.y = -0x2000 - gViewTop[slotIndex];
     i = slotIndex ^ 1;
     coinDifference = (s32) GetCollectedCoinCount(slotIndex) - (s32) GetCollectedCoinCount(i);
@@ -1026,7 +1026,7 @@ void SubScreenPanel::DrawAndAdvanceProgressMarkers() {
     if (IsRememberedCourseCurrent() == 0) {
         return;
     }
-    savedMarkerX = (s32) (data_02085ab8 * 212) / 4096;
+    savedMarkerX = (s32) (gRememberedProgress * 212) / 4096;
     switch (mUnk_73) {
         case 2:
             func_0200419c(8, &data_ov054_0216f164, 0, 0, 0, 0, 0, 0, 0, savedMarkerX - gSubBgScrollHorizontal, 4);
@@ -1214,7 +1214,7 @@ void SubScreenPanel::DrawButton(s32 b) {
 }
 
 s32 ComputeSavedProgressX(void) {
-    return data_0208588c[1]->mEntries[8].mX + (s32) (data_02085ab8 * 212) / 4096;
+    return data_0208588c[1]->mEntries[8].mX + (s32) (gRememberedProgress * 212) / 4096;
 }
 
 void SubScreenPanel::AdvanceMosaicTransition() {

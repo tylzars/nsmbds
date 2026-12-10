@@ -65,7 +65,7 @@ u32 ResolveEntryAtPositionForSlot(s32 a, s32 b, s32 slot) {
     u32 d;
     CourseEntry *entry;
     s32 i;
-    a &= data_02085aa4;
+    a &= gWrapMask;
     b = -b;
     entry = GetEntries();
     entryCount = GetEntryCount();

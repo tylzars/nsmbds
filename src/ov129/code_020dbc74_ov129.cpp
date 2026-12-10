@@ -228,7 +228,7 @@ void UnkStruct_020dbc74::AdvanceDropsBinsThenEndMessage() {
         if (mTimer > 0) {
             return;
         }
-        if (ComputeCounterRankIfLive(data_020887f0) == 0) {
+        if (ComputeCounterRankIfLive(gOwnParticipantIndex) == 0) {
             mIsActorCycleBlocked = 0;
             StartActorCycleUnlessBlocked();
             func_ov130_021232a8(NCS_SE_VS_COIN_WARIO_WIN);
@@ -271,7 +271,7 @@ void UnkStruct_020dbc74::AdvanceTimerShowingRankMessage() {
         mBins[i].mImageIndex = 9;
         WriteBinTiles(i);
     }
-    u8 localPlayer = data_020887f0;
+    u8 localPlayer = gOwnParticipantIndex;
     if (mCounterGroup.DoCounterValuesMatch()) {
         func_ov129_020b91cc(12);
     } else {
@@ -565,7 +565,7 @@ void UnkStruct_020dbc74::AdvanceDropRiseThenStartMove(s32 dropIndex) {
     PlaneVector startPos(mDrops[dropIndex].mPosX, mDrops[dropIndex].mPosY);
     s32 presentBefore = 0;
     s32 i;
-    u8 *presentFlags = data_02088854;
+    u8 *presentFlags = gParticipantFlags;
     for (i = 0; i < 4; i++) {
         if ((*presentFlags & 2) != 0) {
             if (i == mDrops[dropIndex].mPlayerIndex) {
@@ -575,7 +575,7 @@ void UnkStruct_020dbc74::AdvanceDropRiseThenStartMove(s32 dropIndex) {
         }
         presentFlags++;
     }
-    s32 tableOffset = data_02088804 * 2;
+    s32 tableOffset = gPresentParticipantCount * 2;
     PlaneVector targetPos((presentBefore * gPlayerColumnStartSpacingXByCount[tableOffset + 1] +
                            gPlayerColumnStartSpacingXByCount[tableOffset])
                               << 12,
@@ -829,7 +829,7 @@ void UnkStruct_020dbc74::AdvanceBinImageAndHandleTouch(s32 binIndex) {
     if (!func_ov129_020dd614_inline1(touchPlayer)) {
         return;
     }
-    if ((data_02088854[touchPlayer] & 2) == 0) {
+    if ((gParticipantFlags[touchPlayer] & 2) == 0) {
         return;
     }
     if (!func_ov129_020dd614_inline2(touchPlayer)) {
@@ -1372,7 +1372,7 @@ void UnkStruct_020dbc74::ClearButtons() {
 
 void UnkStruct_020dbc74::ShowButtons() {
     for (s32 i = 0; i < 4; i++) {
-        if ((data_02088854[i] & 2) != 0) {
+        if ((gParticipantFlags[i] & 2) != 0) {
             mButtons[i].mIsEnabled = 1;
             mButtons[i].mIsShown = 1;
             mButtons[i].mIsTouched = 0;
@@ -1381,7 +1381,7 @@ void UnkStruct_020dbc74::ShowButtons() {
                 mButtons[i].mPosX -= 16;
             }
             mButtons[i].mPosY = 16;
-            if (i == data_020887f0) {
+            if (i == gOwnParticipantIndex) {
                 data_0208b590 = data_0208b590 | 1;
             }
         }
@@ -1410,7 +1410,7 @@ void UnkStruct_020dbc74::AdvanceButtons() {
                             mButtonTouchCount++;
                             mCounterGroup.StopEntryBlinking(mCurrentPlayer);
                             RemoveButtonsOfKind(mCurrentPlayer + 28);
-                            if (mButtonTouchCount < data_02088804) {
+                            if (mButtonTouchCount < gPresentParticipantCount) {
                                 OpenButton(21, 128, 80, 0, -1, 16);
                             }
                             mStep = 1;
@@ -1427,7 +1427,7 @@ void UnkStruct_020dbc74::AdvanceButtons() {
                     mButtons[i].mIsEnabled = 0;
                     mButtons[i].mIsShown = 0;
                     RemoveButtonsOfKind(21);
-                    if (i == data_020887f0) {
+                    if (i == gOwnParticipantIndex) {
                         data_0208b590 = data_0208b590 & ~1;
                     }
                     mStep = 2;
@@ -1438,7 +1438,7 @@ void UnkStruct_020dbc74::AdvanceButtons() {
 }
 
 void UnkStruct_020dbc74::RefreshLocalButtonFlag() {
-    u8 localPlayer = data_020887f0;
+    u8 localPlayer = gOwnParticipantIndex;
     if (mButtons[localPlayer].mIsEnabled == 0) {
         return;
     }
@@ -1479,7 +1479,7 @@ void UnkStruct_020dbc74::AdvanceNextPlayerAfterStepFrames() {
         if (mCurrentPlayer >= 4) {
             mCurrentPlayer = 0;
         }
-    } while ((data_02088854[mCurrentPlayer] & 2) == 0);
+    } while ((gParticipantFlags[mCurrentPlayer] & 2) == 0);
     mCounterGroup.StartEntryBlinking(mCurrentPlayer);
     OpenButton(mCurrentPlayer + 28, 128, 80, 0, -1, 4);
 }
@@ -1493,7 +1493,7 @@ void UnkStruct_020dbc74::ClearTouchMarkers() {
 
 void UnkStruct_020dbc74::EnableTouchMarkers() {
     for (s32 i = 0; i < 4; i++) {
-        if ((data_02088854[i] & 2) != 0) {
+        if ((gParticipantFlags[i] & 2) != 0) {
             mTouchMarkers[i].mIsEnabled = 1;
         }
     }
@@ -1501,7 +1501,7 @@ void UnkStruct_020dbc74::EnableTouchMarkers() {
 
 void UnkStruct_020dbc74::DrawTouchMarkers() {
     for (s32 i = 0; i < 4; i++) {
-        if (mTouchMarkers[i].mIsShown != 0 && i != data_020887f0) {
+        if (mTouchMarkers[i].mIsShown != 0 && i != gOwnParticipantIndex) {
             DrawEntriesOnLower(data_ov127_020b6ef0[i], mTouchMarkers[i].mPosX, mTouchMarkers[i].mPosY, -1, -1);
         }
     }

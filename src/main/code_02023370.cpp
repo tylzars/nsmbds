@@ -43,7 +43,7 @@ s32 MuteAndClearSeqCounts(void) {
 }
 
 s32 func_0202367c(s32 a, s32 b) {
-    BOOL c = data_020887fc == 9 ? 1 : 0;
+    BOOL c = gConnectionState == 9 ? 1 : 0;
     if (c == 0) {
         StartSound(a);
         return b;
@@ -101,7 +101,7 @@ void InitSystemBeforeMainLoop(void) {
     func_02044ad8(0x3b000, 0);
     InitDisplayAndG3x();
     func_02043d10();
-    data_0208fb98 = (Unk0201f3a4B **) data_0203997c;
+    data_0208fb98 = (Unk0201f3a4B **) gKindRecordTable;
     InitRandomFromTicks();
     StartDisplayAndRequestObject();
     reg_G3_LIGHT_VECTOR = 0x296a5800;
@@ -109,7 +109,7 @@ void InitSystemBeforeMainLoop(void) {
     reg_G3_DIF_AMB = 0x7fff;
     reg_G3_SPE_EMI = 0;
     SetupKindOverlayHooks();
-    data_02085aa4 = -1;
+    gWrapMask = -1;
     InitScreenOamBuffers();
     NopAfterSystemInit();
 }

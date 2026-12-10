@@ -20,7 +20,7 @@ void UpdateInputAndRepeatBits(void) {
         }
         return;
     }
-    data_02087634 = data_020887f0;
+    data_02087634 = gOwnParticipantIndex;
     for (i = 0; i < 4; i++) {
         func_0200a508(i, GetParticipantDownBits(i));
     }

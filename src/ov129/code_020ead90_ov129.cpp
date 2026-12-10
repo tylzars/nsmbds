@@ -382,7 +382,7 @@ void UnkStruct_020ead90::AdvanceResultTimerThenShowRank() {
             return;
         }
         mResultTimer = 0;
-        u8 localPlayer = data_020887f0;
+        u8 localPlayer = gOwnParticipantIndex;
         if (mEntriesAndCounters.DoCounterValuesMatch()) {
             func_ov129_020b91cc(12);
             mDealer.StartWin();
@@ -603,7 +603,7 @@ void UnkStruct_020ead90::ResolveOpenedPair() {
             if (mCurrentPlayer >= 4) {
                 mCurrentPlayer = 0;
             }
-        } while ((data_02088854[mCurrentPlayer] & 2) == 0);
+        } while ((gParticipantFlags[mCurrentPlayer] & 2) == 0);
         mEntriesAndCounters.StartEntryBlinking(mCurrentPlayer);
         OpenButton(mCurrentPlayer + 28, 128, 176, 1, -1, 4);
     }

@@ -275,7 +275,7 @@ void UnkStruct_020f07e4::AdvanceSecondsAndPieces() {
                     }
                     if (areBothOtherPiecesTouched == 0) {
                         s32 isOpponent = 0;
-                        if (playerIndex != data_020887f0) {
+                        if (playerIndex != gOwnParticipantIndex) {
                             isOpponent = 1;
                         }
                         OpenButton(24, 128, 96, isOpponent, -1, 9);
@@ -370,7 +370,7 @@ void UnkStruct_020f07e4::AdvanceTimerThenShowResult() {
     }
     if (winnerIndex == -1) {
         func_ov129_020b91cc(12);
-    } else if (winnerIndex == data_020887f0) {
+    } else if (winnerIndex == gOwnParticipantIndex) {
         mDealer.StartWin();
         func_ov129_020b91cc(9);
     } else {
@@ -427,7 +427,7 @@ void UnkStruct_020f07e4::DrawCountPanels() {
     for (s32 playerIndex = 0; playerIndex < 2; playerIndex++) {
         s32 panelHorizontal = (s16) (mCountPos.mX >> 12);
         s32 panelVertical = (s16) (mCountPos.mY >> 12);
-        if (playerIndex == data_020887f0) {
+        if (playerIndex == gOwnParticipantIndex) {
             DrawEntriesOnLower(gImageEntryLists.mUnk_00, panelHorizontal, panelVertical, -1, -1);
         } else {
             panelVertical = (s16) (192 - panelVertical);
@@ -452,7 +452,7 @@ void UnkStruct_020f07e4::DrawEntriesAndPiecesToStart() {
         panelVerticalFixed = mCountPos.mY;
         entryHorizontal = panelHorizontalFixed >> 12;
         entryVertical = panelVerticalFixed >> 12;
-        if (playerIndex == data_020887f0) {
+        if (playerIndex == gOwnParticipantIndex) {
             DrawEntryByIndex(playerIndex, entryHorizontal, entryVertical - 24, 0, -1);
             DrawNumberByDivision(entryHorizontal, entryVertical, piecesToStart, 0, -1, 0, 60);
         } else {
@@ -471,7 +471,7 @@ void MultiPiece::InitWithSlotIndex(s32 slotIndex) {
         mTimer = slotIndex % 5 * 2 + 1;
     }
     mImageIndexFixed = 0;
-    if (mPlayerPieces->mPlayerIndex == data_020887f0) {
+    if (mPlayerPieces->mPlayerIndex == gOwnParticipantIndex) {
         mIsOpponent = 0;
     } else {
         mIsOpponent = 1;
@@ -539,7 +539,7 @@ void MultiPiece::StartFlyToReserve(PlayerPieces *receivingPlayerPieces, s32 time
         mPos.mY = 688128 - mPos.mY;
         mPos.mY -= (GetScreenGap() + 192) << 12;
     }
-    if (receivingPlayerIndex != data_020887f0) {
+    if (receivingPlayerIndex != gOwnParticipantIndex) {
         mTargetPos.mY -= (GetScreenGap() + 192) << 12;
     }
     {
@@ -780,7 +780,7 @@ void MultiPiece::DrawIfShown() {
         DrawEntriesOnBoth(image, drawHorizontal, drawVertical, -1, -1);
         return;
     }
-    if (mPlayerPieces->mPlayerIndex == data_020887f0) {
+    if (mPlayerPieces->mPlayerIndex == gOwnParticipantIndex) {
         DrawEntriesOnLower(image, drawHorizontal, drawVertical, -1, -1);
         return;
     }

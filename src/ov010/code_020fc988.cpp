@@ -9373,7 +9373,7 @@ BOOL SlotPlayer::AdvanceAddProjectile(s32 b) {
                 Vector projectilePosition = *(Vector *) ((u8 *) matrixRowPtr - 4);
                 projectilePosition.y -= 0x4000;
                 if (func_ov010_02110dc0_inline3() != 0) {
-                    projectilePosition.x &= data_02085aa4;
+                    projectilePosition.x &= gWrapMask;
                 }
                 u8 direction;
                 if ((mUnk_780 & 0x200000) != 0) {
@@ -18195,7 +18195,7 @@ void SlotPlayer::DrawModelWithViewFlag() {
     BOOL v1;
     BOOL drawFlag;
     MtxFx43 *matrix = &data_0208b6e8;
-    if (data_02085a98 == 1) {
+    if (gWrapLevel == 1) {
         v1 = mUnk_7b5 == 0;
         DrawModel(v1);
         if (data_ov010_0212afc0.x < 0x30000) {

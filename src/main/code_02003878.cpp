@@ -208,7 +208,7 @@ void SubScreenAnimation::LoadSubScreen() {
     if (ConnectionMB_IsMultiBootChild() != 0) {
         playerIndex = 1;
     } else {
-        playerIndex = data_020887f0;
+        playerIndex = gOwnParticipantIndex;
     }
     if (data_0208ae54[playerIndex] == 1) {
         mPaletteOffset = 1;

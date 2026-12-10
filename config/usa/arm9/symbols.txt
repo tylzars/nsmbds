@@ -380,12 +380,12 @@ _Z26AddSubOamEntriesWithMatrixP14OamSourceEntryiijhhPih kind:function(arm,size=0
 _Z24AddSubOamEntriesUnscaledP14OamSourceEntryiiihhh kind:function(arm,size=0x2d4) addr:0x0200c32c
 _Z25AddSubOamEntriesWithScaleP14OamSourceEntryiijhhPitP14RotationCenterh kind:function(arm,size=0x1d4) addr:0x0200c600
 _Z13func_0200c7d4P14OamSourceEntryiiihhPiiiP14RotationCenterh kind:function(arm,size=0x63c) addr:0x0200c7d4
-_Z13func_0200ce10P14OamSourceEntryiiihhPiih kind:function(arm,size=0x494) addr:0x0200ce10
-_Z13func_0200d2a4P14OamSourceEntryiiihhh kind:function(arm,size=0x2d4) addr:0x0200d2a4
+_Z27AddMainOamEntriesWithMatrixP14OamSourceEntryiiihhPiih kind:function(arm,size=0x494) addr:0x0200ce10
+_Z25AddMainOamEntriesUnscaledP14OamSourceEntryiiihhh kind:function(arm,size=0x2d4) addr:0x0200d2a4
 _Z25AddMainOamEntriesScrolledP14OamSourceEntryiihhhP11PlaneVectortP14RotationCenterh kind:function(arm,size=0x304) addr:0x0200d578
 _Z26AddMainOamEntriesWithScaleP14OamSourceEntryiiihhP11PlaneVectortP14RotationCenterh kind:function(arm,size=0x1e4) addr:0x0200d87c
 BuildAndUploadOam kind:function(arm,size=0x1e8) addr:0x0200da60
-_Z13func_0200dc48v kind:function(arm,size=0x14c) addr:0x0200dc48
+_Z26RefreshZoomAndFourMatricesv kind:function(arm,size=0x14c) addr:0x0200dc48
 ResetOamBuffers kind:function(arm,size=0x128) addr:0x0200dd94
 __arraydtor$1356 kind:function(arm,size=0x24) addr:0x0200debc local
 _Z13func_0200dee0Phi kind:function(arm,size=0x160) addr:0x0200dee0
@@ -449,16 +449,16 @@ _Z20WriteParticipantInfoP15ParticipantInfo kind:function(arm,size=0x6c) addr:0x0
 _Z30ResetConnectionAndParticipantsi kind:function(arm,size=0x128) addr:0x0200f4e0
 _Z35TryDisableWirelessOutsideConnectionv kind:function(arm,size=0x54) addr:0x0200f608
 _Z34TryEnableWirelessOutsideConnectionv kind:function(arm,size=0x54) addr:0x0200f65c
-_Z13func_0200f6b0v kind:function(arm,size=0x11c) addr:0x0200f6b0
+_Z19TryStartParentEntryv kind:function(arm,size=0x11c) addr:0x0200f6b0
 _Z20StartConnectionStateh kind:function(arm,size=0x2c) addr:0x0200f7cc
-_Z13func_0200f7f8v kind:function(arm,size=0x200) addr:0x0200f7f8
+_Z25CheckParticipantsAndSeedsv kind:function(arm,size=0x200) addr:0x0200f7f8
 _Z30UpdateParticipantFlagsAndCountv kind:function(arm,size=0xe8) addr:0x0200f9f8
 _Z33ExchangeAndReadParticipantRecordsh kind:function(arm,size=0x310) addr:0x0200fae0
-_Z13func_0200fdf0v kind:function(arm,size=0xf4) addr:0x0200fdf0
-_Z13func_0200fee4v kind:function(arm,size=0x1b0) addr:0x0200fee4
+_Z30AdvanceConnectionStageExchangev kind:function(arm,size=0xf4) addr:0x0200fdf0
+_Z28AdvanceConnectionParentEntryv kind:function(arm,size=0x1b0) addr:0x0200fee4
 _Z17AdvanceConnectionv kind:function(arm,size=0x288) addr:0x02010094
 _Z30WriteOwnRecordAndExchangeBytesv kind:function(arm,size=0xa0) addr:0x0201031c
-_Z13func_020103bcPFvvES0_PFvjjE kind:function(arm,size=0x88) addr:0x020103bc
+_Z27RegisterConnectionCallbacksPFvvES0_PFvjjE kind:function(arm,size=0x88) addr:0x020103bc
 _Z19InitConnectionStatej kind:function(arm,size=0x290) addr:0x02010444
 _Z19IsTimeLimitExceededP18CallbackQueueEntry kind:function(arm,size=0x6c) addr:0x020106d4
 _Z24IsEveryCallbackEntryDoneP13CallbackQueue kind:function(arm,size=0x44) addr:0x02010740
@@ -469,12 +469,12 @@ _Z13QueueCallbackP13CallbackQueuePFviEii kind:function(arm,size=0x7c) addr:0x020
 _Z17InitCallbackQueueP13CallbackQueue kind:function(arm,size=0x30) addr:0x02010930
 _ZN11MutexHolderD1Ev kind:function(arm,size=0x4) addr:0x02010960
 _Z29SuspendThenUpdateSoundRequestv kind:function(arm,size=0x18) addr:0x02010964
-_Z13func_0201097cjj kind:function(arm,size=0x4c) addr:0x0201097c
+_Z23AddLinkLevelSubOamEntryjj kind:function(arm,size=0x4c) addr:0x0201097c
 _Z26DoesParentGgidMatchAnyInfov kind:function(arm,size=0x4c) addr:0x020109c8
 _Z31SetGgidAndTryStartParentSessionh kind:function(arm,size=0x28) addr:0x02010a14
-_Z13func_02010a3cv kind:function(arm,size=0x24) addr:0x02010a3c
+_Z29SetGgidAndTryStartParentEntryv kind:function(arm,size=0x24) addr:0x02010a3c
 _Z32SetGgidAndTryCreateMessageThreadv kind:function(arm,size=0x24) addr:0x02010a60
-_Z13func_02010a84v kind:function(arm,size=0x24) addr:0x02010a84
+_Z30RegisterMessageScreenCallbacksv kind:function(arm,size=0x24) addr:0x02010a84
 _Z33GetParentSessionInfoForRegionCodev kind:function(arm,size=0x48) addr:0x02010aa8
 _Z20GetGgidForRegionCodev kind:function(arm,size=0x44) addr:0x02010af0
 _ZN13ValueExchange12TrySendValueEPi kind:function(arm,size=0x7c) addr:0x02010b34
@@ -1143,7 +1143,7 @@ _Z21GetCollectedCoinCounti kind:function(arm,size=0x10) addr:0x0202046c
 _Z21SetCollectedCoinCountjj kind:function(arm,size=0x10) addr:0x0202047c
 _Z29AddLifeRemovalIfTimeRemainingi kind:function(arm,size=0x34) addr:0x0202048c
 _Z19GetLifeRemovalCounti kind:function(arm,size=0x10) addr:0x020204c0
-_Z13func_020204d0ii kind:function(arm,size=0x10) addr:0x020204d0
+_Z19SetLifeRemovalCountii kind:function(arm,size=0x10) addr:0x020204d0
 _Z18RemoveLifeFromSlotj kind:function(arm,size=0x64) addr:0x020204e0
 _Z13AddLifeToSlotj kind:function(arm,size=0x2c) addr:0x02020544
 _Z13func_02020570i kind:function(arm,size=0x10) addr:0x02020570
@@ -1426,7 +1426,7 @@ gDefaultToonTable kind:data(word[16]) addr:0x02026290
 data_020262d0 kind:data(any) addr:0x020262d0
 data_020262dc kind:data(word[4]) addr:0x020262dc
 data_020262ec kind:data(word[8]) addr:0x020262ec
-data_0202630c kind:data(any) addr:0x0202630c
+gOamFillWords kind:data(any) addr:0x0202630c
 gEntrySizes kind:data(word[6]) addr:0x02026314
 gOverlayIdRowOrder kind:data(any) addr:0x0202632c
 data_0202633c kind:data(any) addr:0x0202633c
@@ -1535,9 +1535,9 @@ data_02039838 kind:data(word[24]) addr:0x02039838
 @1553 kind:data(byte[10]) addr:0x02039954 local
 @1565 kind:data(byte[5]) addr:0x02039960 local
 gWrapPositionFunc kind:data(any) addr:0x02039968
-data_0203996c kind:data(any) addr:0x0203996c
+gIrqsPerFrame kind:data(any) addr:0x0203996c
 gWrapPositionFuncs kind:data(any) addr:0x02039970
-data_0203997c kind:data(word[385]) addr:0x0203997c
+gKindRecordTable kind:data(word[385]) addr:0x0203997c
 gCircleEdgeTable kind:data(word[192]) addr:0x02039f80
 data_0203a280 kind:data(byte[13]) addr:0x0203a280
 data_0203a290 kind:data(byte[13]) addr:0x0203a290
@@ -1646,21 +1646,21 @@ gArchiveSlots kind:data(any) addr:0x0203a6c0
 @1193 kind:data(byte[9]) addr:0x0203ab48 local
 @1230 kind:data(word) addr:0x0203ab54 local
 _ZTV8FileSlot kind:data(word[4]) addr:0x0203ab58
-data_0203ab68 kind:data(word) addr:0x0203ab68
+gMatrixFlipBits kind:data(word) addr:0x0203ab68
 data_0203ab6c kind:data(byte[1]) addr:0x0203ab6c
 data_0203ab70 kind:data(byte[1]) addr:0x0203ab70
 _ZTV7EndHook kind:data(word[5]) addr:0x0203ab74
 gParentId kind:data(byte[6]) addr:0x0203ab88
 gLinkLevelTiles kind:data(word[8]) addr:0x0203ab90
-data_0203abb0 kind:data(any) addr:0x0203abb0
-data_0203abb8 kind:data(any) addr:0x0203abb8
-data_0203abd4 kind:data(any) addr:0x0203abd4
+gLinkLevelOamEntry kind:data(any) addr:0x0203abb0
+gIplNewMarioNclPath kind:data(any) addr:0x0203abb8
+gIplNewMarioNcgPath kind:data(any) addr:0x0203abd4
 data_0203abf0 kind:data(any) addr:0x0203abf0
 data_0203ac10 kind:data(any) addr:0x0203ac10
 data_0203ac3c kind:data(any) addr:0x0203ac3c
-data_0203ac68 kind:data(any) addr:0x0203ac68
-data_0203aca4 kind:data(any) addr:0x0203aca4
-data_0203ace0 kind:data(any) addr:0x0203ace0
+gParentSessionInfoRegion45 kind:data(any) addr:0x0203ac68
+gParentSessionInfoRegion4a kind:data(any) addr:0x0203aca4
+gParentSessionInfoOtherRegion kind:data(any) addr:0x0203ace0
 data_0203ad1c kind:data(any) addr:0x0203ad1c
 data_0203ad6c kind:data(any) addr:0x0203ad6c
 data_0203ade8 kind:data(word[33]) addr:0x0203ade8
@@ -2046,7 +2046,7 @@ data_02042040 kind:data(any) addr:0x02042040
 data_02042190 kind:data(any) addr:0x02042190
 data_020422e0 kind:data(any) addr:0x020422e0
 data_02042438 kind:data(any) addr:0x02042438
-data_02042590 kind:data(word[230]) addr:0x02042590
+gOamSourceEntryTable kind:data(word[230]) addr:0x02042590
 SDK_OVERLAYTABLE_DIGEST kind:data(any) addr:0x02042928
 OverlaySignatures kind:data(word[655]) addr:0x0204293c
 SDK_OVERLAY_DIGEST_END kind:data(any) addr:0x02043378

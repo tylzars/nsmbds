@@ -673,7 +673,7 @@ void UnkStruct_020f31d8::AdvanceRound() {
     }
     for (s32 i = 0; i < 20; i++) {
         mTargets[i].Advance();
-        for (s32 j = 0; j < data_02088804; j++) {
+        for (s32 j = 0; j < gPresentParticipantCount; j++) {
             if (mTargets[i].IsGainPressed(j) != 0) {
                 mTargets[i].EnterPressedState();
                 mTargets[i].StartParticlesAndScorePopup(j, 1);

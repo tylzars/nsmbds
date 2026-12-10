@@ -51,7 +51,7 @@ void UnkStruct_020b9ce0::SetupBanksAndLoadObjFiles() {
     GXS_SetGraphicsMode(5);
     reg_GX_DISPCNT = reg_GX_DISPCNT & 0xffcfffef;
     Camera *firstCamera;
-    u8 localPlayerForFirst = data_020887f0;
+    u8 localPlayerForFirst = gOwnParticipantIndex;
     if (localPlayerForFirst == 255) {
         firstCamera = gFirstCamera;
     } else {
@@ -59,7 +59,7 @@ void UnkStruct_020b9ce0::SetupBanksAndLoadObjFiles() {
     }
     gFirstCamera = firstCamera;
     Camera *secondCamera;
-    u8 localPlayerForSecond = data_020887f0;
+    u8 localPlayerForSecond = gOwnParticipantIndex;
     if (localPlayerForSecond == 255) {
         secondCamera = gSecondCamera;
     } else {

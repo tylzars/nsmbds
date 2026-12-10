@@ -330,7 +330,7 @@ BOOL UnkStruct_020e0a30::TryTargetChainTouchByPlayer(s32 playerIndex) {
         PlaneVector headPos = *&mTargetChain->mSegmentPos[0];
         if (mTargetChain->IsTouchable() && mTargetChain->IsAnySegmentNearPoint(&touchPos)) {
             mIsTargetTouched = 1;
-            if (playerIndex == data_020887f0) {
+            if (playerIndex == gOwnParticipantIndex) {
                 StartSound(NCS_SE_SYS_CORRECT_CHIME);
             } else {
                 func_ov130_021232a8(NCS_SE_VS_RIVAL_POINT);
@@ -372,7 +372,7 @@ s16 gMultiSharedAppearanceCount;
 void UnkStruct_020e0a30::AdvanceTouchOrCountdown() {
     for (s32 i = 0; i < 4; i++) {
         s32 playerIndex = GetPlayerInOrder(i);
-        if ((data_02088854[playerIndex] & 2) && TryTargetChainTouchByPlayer(playerIndex)) {
+        if ((gParticipantFlags[playerIndex] & 2) && TryTargetChainTouchByPlayer(playerIndex)) {
             break;
         }
     }
@@ -419,7 +419,7 @@ void UnkStruct_020e0a30::AdvanceRevealThenEnterByTouch() {
         if (mEntriesAndCounters.DoCounterValuesMatch()) {
             func_ov129_020b91cc(12);
         } else {
-            func_ov129_020b91cc(ComputeCounterRankIfLive(data_020887f0) + 13);
+            func_ov129_020b91cc(ComputeCounterRankIfLive(gOwnParticipantIndex) + 13);
         }
         func_ov129_020e3590();
     } else if (mIsTargetTouched != 0) {
@@ -1301,7 +1301,7 @@ void CounterAddToken::DrawLiveItem() {
             break;
     }
     DrawNumberByDivision(screenHorizontal + 8, iconVertical, 1, 0, -1, 0, glyphBase);
-    if (mPlayerIndex == data_020887f0) {
+    if (mPlayerIndex == gOwnParticipantIndex) {
         return;
     }
     DrawMatrixEntryOnBothAsIs(data_ov129_0211bc44[30], mTargetPos.mX >> 12, (mTargetPos.mY - 32768) >> 12, 0);
@@ -1357,7 +1357,7 @@ void CounterRemoveToken::DrawLiveItem() {
     }
 
     DrawNumberByDivision(screenHorizontal + 8, screenVertical, 1, 0, -1, 0, glyphBase);
-    if (mPlayerIndex == data_020887f0) {
+    if (mPlayerIndex == gOwnParticipantIndex) {
         return;
     }
     DrawMatrixEntryOnBothAsIs(data_ov129_0211bc44[30], mTargetPos.mX >> 12, mTargetPos.mY - 163840 >> 12, 0);

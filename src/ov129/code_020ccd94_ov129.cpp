@@ -166,7 +166,7 @@ void UnkStruct_020ccd94::AdvanceCounterThenShowRankMessage() {
     if (mIsAllTied != 0) {
         func_ov129_020b91cc(12);
     } else {
-        func_ov129_020b91cc(mRankByPlayer[data_020887f0] + 21);
+        func_ov129_020b91cc(mRankByPlayer[gOwnParticipantIndex] + 21);
     }
 }
 
@@ -180,7 +180,7 @@ BOOL UnkStruct_020ccd94::TryAssignRanksAndStartRankTimer() {
         for (;;) {
             unrankedCount = 0;
             for (s32 i = 0; i < 4; i++) {
-                if (mRankByPlayer[i] == 255 && (data_02088854[i] & 2) != 0) {
+                if (mRankByPlayer[i] == 255 && (gParticipantFlags[i] & 2) != 0) {
                     highestPixels = mPlayers[i].mPosY >> 12;
                     StartFallAndBurstLiveFollowers(i);
                     unrankedCount++;
@@ -190,7 +190,7 @@ BOOL UnkStruct_020ccd94::TryAssignRanksAndStartRankTimer() {
                 break;
             }
             for (s32 i = 0; i < 4; i++) {
-                if (mRankByPlayer[i] == 255 && (data_02088854[i] & 2) != 0) {
+                if (mRankByPlayer[i] == 255 && (gParticipantFlags[i] & 2) != 0) {
                     playerPixels = mPlayers[i].mPosY >> 12;
                     if (playerPixels < highestPixels) {
                         highestPixels = playerPixels;
@@ -199,7 +199,7 @@ BOOL UnkStruct_020ccd94::TryAssignRanksAndStartRankTimer() {
             }
             tiedCount = 0;
             for (s32 i = 0; i < 4; i++) {
-                if (mRankByPlayer[i] == 255 && (data_02088854[i] & 2) != 0 &&
+                if (mRankByPlayer[i] == 255 && (gParticipantFlags[i] & 2) != 0 &&
                     highestPixels == (mPlayers[i].mPosY >> 12)) {
                     mRankByPlayer[i] = mNextRank;
                     tiedCount++;
@@ -234,10 +234,10 @@ BOOL UnkStruct_020ccd94::TryAssignRanksAndStartRankTimer() {
         s32 i;
         s32 differentRankCount = 0;
         for (i = 0; i < 4; i++) {
-            if (i != 0 && mRankByPlayer[0] != mRankByPlayer[i] && (data_02088854[i] & 2) != 0) {
+            if (i != 0 && mRankByPlayer[0] != mRankByPlayer[i] && (gParticipantFlags[i] & 2) != 0) {
                 differentRankCount++;
             }
-            if (i == data_020887f0 && (data_02088854[i] & 2) != 0) {
+            if (i == gOwnParticipantIndex && (gParticipantFlags[i] & 2) != 0) {
                 StartRankTimer(mRankByPlayer[i]);
             }
         }
@@ -247,7 +247,7 @@ BOOL UnkStruct_020ccd94::TryAssignRanksAndStartRankTimer() {
         return 1;
     }
     for (s32 i = 0; i < 4; i++) {
-        if (GetParticipantByte(i, mRankTimerDoneByte.mUnk_04) == 0 && (data_02088854[i] & 2) != 0) {
+        if (GetParticipantByte(i, mRankTimerDoneByte.mUnk_04) == 0 && (gParticipantFlags[i] & 2) != 0) {
             pendingCount++;
         }
         if (mPlayers[i].mState == MULTI_PLAYER_STATE_TIMER_THEN_SET_CRASH_END_IMAGES) {
@@ -258,7 +258,7 @@ BOOL UnkStruct_020ccd94::TryAssignRanksAndStartRankTimer() {
     for (s32 i = 0; i < 4; i++) {
         s32 playerIndex = GetPlayerInOrder(i);
         if (GetParticipantByte(playerIndex, mTopReachedByte.mUnk_04) != 0 && mRankByPlayer[playerIndex] == 255 &&
-            (data_02088854[playerIndex] & 2) != 0) {
+            (gParticipantFlags[playerIndex] & 2) != 0) {
             mRankByPlayer[playerIndex] = mNextRank;
             mFramesToTopByPlayer[playerIndex] = (19 - mTimeLimitSecondsRemaining) * 60 + mTimeLimitSecondFrames;
             func_ov130_021232a8(NCS_SE_VS_BAL_GOAL);
@@ -267,7 +267,7 @@ BOOL UnkStruct_020ccd94::TryAssignRanksAndStartRankTimer() {
                     mPlayers[playerIndex].mFollowerBurstImageIndex[j] = 1;
                 }
             }
-            if (playerIndex == data_020887f0) {
+            if (playerIndex == gOwnParticipantIndex) {
                 StartRankTimer(mNextRank);
             }
             rankedCount++;
@@ -278,7 +278,7 @@ BOOL UnkStruct_020ccd94::TryAssignRanksAndStartRankTimer() {
         return 0;
     }
     for (s32 i = 0; i < 4; i++) {
-        if (mRankByPlayer[i] == 255 && (data_02088854[i] & 2) != 0) {
+        if (mRankByPlayer[i] == 255 && (gParticipantFlags[i] & 2) != 0) {
             mRankByPlayer[i] = mNextRank;
         }
     }
@@ -350,7 +350,7 @@ void UnkStruct_020ccd94::WriteTileRowsForLayer(s32 layerIndex) {
 }
 
 void UnkStruct_020ccd94::AdvanceScrollToPlayer() {
-    u8 ownIndex = data_020887f0;
+    u8 ownIndex = gOwnParticipantIndex;
     for (s32 i = 0; i < 3; i++) {
         if ((mPlayers[ownIndex].mPosY >> 12) >= 928) {
             mLayerScrolls[i].mScrollY = 0x260000;
@@ -388,8 +388,8 @@ void UnkStruct_020ccd94::ClearPlayers() {
 void UnkStruct_020ccd94::SetupPlayersOnGround() {
     s32 orderIndex = 0;
     for (s32 i = 0; i < 4; i++) {
-        if ((data_02088854[i] & 2) != 0) {
-            s32 tableRow = data_02088804 * 2;
+        if ((gParticipantFlags[i] & 2) != 0) {
+            s32 tableRow = gPresentParticipantCount * 2;
             mPlayers[i].mIsActive = 1;
             mPlayers[i].mPosX =
                 gMultiStartXAndSpacingByCount[tableRow] + orderIndex * gMultiStartXAndSpacingByCount[tableRow + 1];
@@ -464,7 +464,7 @@ void UnkStruct_020ccd94::EnterFlyStateAfterCountdown(s32 playerIndex) {
 }
 
 void UnkStruct_020ccd94::AdvanceMicFlyUntilTop(s32 playerIndex) {
-    if (playerIndex == data_020887f0 && IsRecentlySlept() == 0) {
+    if (playerIndex == gOwnParticipantIndex && IsRecentlySlept() == 0) {
         CopyMicSamples();
         SetByte(mMicLevelByte.mUnk_04, ComputeMicLevel());
     }
@@ -477,7 +477,7 @@ void UnkStruct_020ccd94::AdvanceMicFlyUntilTop(s32 playerIndex) {
     mPlayers[playerIndex].mVelocityY = -3072;
     mPlayers[playerIndex].mFramesRemainingAtTop = (mTimeLimitSecondsRemaining + 1) * 60 - mTimeLimitSecondFrames;
     mPlayers[playerIndex].mInvulnerableTimer = 0;
-    if (playerIndex != data_020887f0) {
+    if (playerIndex != gOwnParticipantIndex) {
         return;
     }
     RemoveButtonsOfKind(27);
@@ -674,7 +674,7 @@ void UnkStruct_020ccd94::AdvanceInvulnerableOrStartHurt(s32 playerIndex) {
             mPlayers[playerIndex].mImageShownFrames = 0;
             mPlayers[playerIndex].mInvulnerableTimer = 192;
             mPlayers[playerIndex].mHurtY = mPlayers[playerIndex].mPosY;
-            if (playerIndex == data_020887f0) {
+            if (playerIndex == gOwnParticipantIndex) {
                 SetByte(mMicLevelByte.mUnk_04, 0);
             }
             mPlayers[playerIndex].mVelocityY = 0;
@@ -712,7 +712,7 @@ void UnkStruct_020ccd94::AdvanceInvulnerableOrStartHurt(s32 playerIndex) {
 }
 
 void UnkStruct_020ccd94::AdvanceObstacleProximitySound(s32 playerIndex) {
-    if (playerIndex != data_020887f0) {
+    if (playerIndex != gOwnParticipantIndex) {
         return;
     }
     s32 seenCount = 0;
@@ -804,7 +804,7 @@ s32 UnkStruct_020ccd94::ComputeFollowerTargetOffsetY(s32 playerIndex, s32 follow
 
 void UnkStruct_020ccd94::SetupFollowersAndFlyImageSequence() {
     for (s32 i = 0; i < 4; i++) {
-        if ((data_02088854[i] & 2) != 0) {
+        if ((gParticipantFlags[i] & 2) != 0) {
             mPlayers[i].mMicStartStep = 0;
             for (s32 j = 0; j < 2; j++) {
                 mPlayers[i].mFollowerState[j] = 0;
@@ -1166,7 +1166,7 @@ void UnkStruct_020ccd94::ClearMarkers() {
 
 void UnkStruct_020ccd94::StartLocalMarker() {
     for (s32 i = 0; i < 4; i++) {
-        if ((data_02088854[i] & 2) != 0 && i == data_020887f0) {
+        if ((gParticipantFlags[i] & 2) != 0 && i == gOwnParticipantIndex) {
             mMarkers[i].mIsActive = 1;
             mMarkers[i].mIsShown = 1;
             mMarkers[i].mPosX = mPlayers[i].mPosX >> 12;
@@ -1193,7 +1193,7 @@ void UnkStruct_020ccd94::AdvanceMarkersThenClearOnMicInput() {
             }
         }
     }
-    if (GetParticipantByte(data_020887f0, mMicLevelByte.mUnk_04) != 0) {
+    if (GetParticipantByte(gOwnParticipantIndex, mMicLevelByte.mUnk_04) != 0) {
         ClearMarkers();
     }
 }
@@ -1597,7 +1597,7 @@ void UnkStruct_020ccd94::StartMicPrompt() {
 }
 
 void UnkStruct_020ccd94::AdvanceMicPrompt() {
-    u8 ownIndex = data_020887f0;
+    u8 ownIndex = gOwnParticipantIndex;
     if (mIsPromptActive == 0) {
         return;
     }

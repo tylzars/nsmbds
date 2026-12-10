@@ -217,7 +217,7 @@ void UnkStruct_020c3294::ClearPosY() {
 void UnkStruct_020c3294::StartSoundBySideForLocalPlayer() {
     s32 v1 = mPos.x;
     s32 soundId;
-    if (v1 > 0 && data_020887f0 == 0 || v1 <= 0 && data_020887f0 == 1) {
+    if (v1 > 0 && gOwnParticipantIndex == 0 || v1 <= 0 && gOwnParticipantIndex == 1) {
         soundId = 219;
     } else {
         soundId = 218;
@@ -226,7 +226,7 @@ void UnkStruct_020c3294::StartSoundBySideForLocalPlayer() {
 }
 
 void UnkStruct_020c3294::StartSoundForLocalPlayer(s32 soundId, s32 centerOffset) {
-    if (data_020887f0 == 1) {
+    if (gOwnParticipantIndex == 1) {
         centerOffset = -centerOffset;
     }
     StartSoundWithPanFromX(soundId, centerOffset);
@@ -246,7 +246,7 @@ static inline u32 func_ov129_020c1ed0_inline1(u32 a, s32 x, s32 y, s32 z) {
 }
 
 void UnkStruct_020c3294::StartIdOffsetSoundForLocalPlayer(s32 soundId, s32 centerOffset) {
-    if (data_020887f0 == 1) {
+    if (gOwnParticipantIndex == 1) {
         centerOffset = -centerOffset;
     }
     StartSoundWithIdOffsetAndPanFromX(0, soundId, centerOffset);

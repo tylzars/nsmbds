@@ -197,7 +197,7 @@ void AdvanceSelectionInput(void) {
         func_02006444(gFirstRowValue);
     }
     if (gSecondRowValue != flagBefore) {
-        data_02085ad4[0] = gSecondRowValue;
+        gButtonLayouts[0] = gSecondRowValue;
         data_02088bdc.mSlotIndexBlock.mButtonLayout = gSecondRowValue;
         func_0200a784(gSecondRowValue, 0);
     }
@@ -273,7 +273,7 @@ void AdvanceScrollShrinkUntilZero(void) {
 void InitSelectionRows(void) {
     UploadMenuOptionSubObjGraphics();
     gSelectedRow = 0;
-    gSecondRowValue = data_02085ad4[0];
+    gSecondRowValue = gButtonLayouts[0];
     gFirstRowValue = data_02088bdc.mSlotIndexBlock.mCaptureOutputLevel;
     gSelectionScreenState = 3;
 }

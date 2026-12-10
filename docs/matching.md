@@ -159,7 +159,7 @@
 - A pool address loaded once into a saved register at the start of a block and used for every field and for `&p->f`
   after calls -> `T *const p = &data` at the start of an inline; a plain `T *p` is folded into `&data`.
 - A word read again after its bits were taken apart -> the first reads are bit-fields of a struct and the second is the
-  whole word; two reads of the same whole word are merged into one (func_0200d2a4, AddSubOamEntriesUnscaled).
+  whole word; two reads of the same whole word are merged into one (AddMainOamEntriesUnscaled, AddSubOamEntriesUnscaled).
 - A byte loaded once and tested with `ands r1, r0, #n`, then used again as r0 in the next block -> one of the two reads
   is an 8-bit bit-field of a struct and the other a plain `*p`; two plain reads give `ands r0, r1` (func_0207f730).
 - A global table read again after a store to a member of `this` -> the table is declared as plain integers, not as a
@@ -542,7 +542,7 @@
 - A register stepped by 64 beside one stepped by 0x4000, the second used only after the loop -> one variable stepped by
   0x4000, `v >> 8` passed to the inlines in the loop (ThreePartHeightBand::DrawWithHeights).
 - A counter that is kept up but not read in the loop -> the source indexes with it (`n = &table[j];` ... `j += 4;`) and
-  a pointer is stepped beside it in the output (func_0200dc48).
+  a pointer is stepped beside it in the output (RefreshZoomAndFourMatrices).
 - A pointer stepped once per turn, right but for its register -> index it with the loop counter, `p[i]`, not `p++`
   (ApplyMaterialTextureIds).
 - Two addresses stepped by a loop in higher registers than a masked and shifted value made before it -> index both
@@ -893,7 +893,7 @@
 - Three members stored twice into a new object and the vtable word stored only after them -> a constructor whose base
   class constructor copies the members (`: Base(*a) {}`), followed by `v = v;` (SandWorm::func_v49).
 - A local with a vtable store at each return -> a real class with an inline destructor; a member copy from an array of
-  the class is one assignment (func_0200ce10, func_0200c7d4).
+  the class is one assignment (AddMainOamEntriesWithMatrix, func_0200c7d4).
 - A vtable address kept in one register for several locals -> the locals declared together (default constructed) and
   filled later, not built one at a time (SetupBoundsBetweenEnds).
 - A class local's vtable store late among the first statements -> declare it after the other locals are set.
@@ -981,7 +981,7 @@
 - A vector copied through three loads and stores -> one whole-object assignment, also between array elements; a new
   object built from the three members adds stack space (UpdateSegmentPositions).
 - A whole struct copied into a table element (`table[i] = o;`) keeps the two word stores together, before the next store
-  to another table; storing the two words through the members lets that other store move in between (func_0200d2a4,
+  to another table; storing the two words through the members lets that other store move in between (AddMainOamEntriesUnscaled,
   AddSubOamEntriesUnscaled, AddSubOamEntriesWithMatrix).
 - Two halves of a pair copied from a fixed address -> struct copy `v[0] = *(T *) ADDRESS;` (ReadHeaderRangesIntoBlock).
 - `v += w` and `u -= w` on pairs where each component of `w` is loaded once and stays in a register -> an inline for

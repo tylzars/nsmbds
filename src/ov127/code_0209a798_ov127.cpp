@@ -1339,7 +1339,7 @@ void TouchButton::Open(s32 kind, s32 column, s32 row, s32 screen, s32 priority, 
     entryList = gKindEntryLists[mKind];
     if (mKind >= 28 && mKind <= 31) {
         i = mKind - 28;
-        if (i == data_020887f0) {
+        if (i == gOwnParticipantIndex) {
             func_ov130_021232a8(NCS_SE_VS_PLAYER_YOU);
             entryList = data_ov127_020b2208[i];
         } else {
@@ -1360,7 +1360,7 @@ void TouchButton::Open(s32 kind, s32 column, s32 row, s32 screen, s32 priority, 
     mDrawFunc = gStyleDrawFuncs[mEntranceStyle];
 
     if (mKind >= 28 && mKind <= 31) {
-        if (mKind - 28 == data_020887f0) {
+        if (mKind - 28 == gOwnParticipantIndex) {
             return;
         }
         mDrawFunc = DrawEntriesAndPlayerMarker_inline();

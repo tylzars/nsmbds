@@ -43,8 +43,8 @@ s32 MI_ReadUncompLZ8(MIUncompContextLZ *a, void *b, u32 c);
 void HaltWithRegisters(void);
 u32 OpenFileOrHalt(FSFile *a, const u8 *b);
 u32 ConvertPathToFileIdOrHalt(FSFileID *a, const u8 *b);
-void FlushCacheRangeOrAll(const void *a, u32 b);
-void StoreCacheRangeOrAll(const void *a, u32 b);
+void FlushCacheRangeOrAll(const void *startAddress, u32 byteSize);
+void StoreCacheRangeOrAll(const void *startAddress, u32 byteSize);
 BOOL TryLoadOverlayAndCountReference(u32 a);
 
 void *LoadOpenFileStreamed(FSFile *a, s32 b);

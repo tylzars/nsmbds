@@ -159,7 +159,7 @@ void PaddleBallScene::AdvanceEndedState() {
         func_ov129_020b91cc(12);
         return;
     }
-    if (mLosingSide == data_020887f0) {
+    if (mLosingSide == gOwnParticipantIndex) {
         func_ov129_020b91cc(11);
         return;
     }
@@ -520,7 +520,7 @@ void PaddleBallScene::AdvanceBallImage(s32 ballIndex) {
         mBalls[ballIndex].mImageShownFrames = 0;
         imageIndex++;
         if (imageGroup == 4 && imageIndex == 23) {
-            if (mPlayerSides[data_020887f0] != 0) {
+            if (mPlayerSides[gOwnParticipantIndex] != 0) {
                 StartSoundWithPanFromFixedX(NCS_SE_MGS_BOMBOM, 0x100000 - mBalls[ballIndex].mPosX);
             } else {
                 StartSoundWithPanFromFixedX(NCS_SE_MGS_BOMBOM, mBalls[ballIndex].mPosX);
@@ -571,7 +571,7 @@ void PaddleBallScene::DrawBall(s32 ballIndex) {
             imageNumber -= 2;
         }
     }
-    if (mPlayerSides[data_020887f0] == 0) {
+    if (mPlayerSides[gOwnParticipantIndex] == 0) {
         column = mBalls[ballIndex].mPosX >> 12;
         line = (mBalls[ballIndex].mPosY + mBalls[ballIndex].mHeightOffsetY) >> 12;
     } else {
@@ -659,7 +659,7 @@ BOOL PaddleBallScene::ReflectOrMissAtPaddles(s32 ballIndex) {
         mBalls[ballIndex].mState = 4;
         mBalls[ballIndex].mImageGroup = 0;
         mBalls[ballIndex].mStep = 0;
-        if (mPlayerSides[data_020887f0] != 0) {
+        if (mPlayerSides[gOwnParticipantIndex] != 0) {
             StartSoundWithPanFromFixedX(NCS_SE_VS_THROW_TRP, 0x100000 - mBalls[ballIndex].mPosX);
         } else {
             StartSoundWithPanFromFixedX(NCS_SE_VS_THROW_TRP, mBalls[ballIndex].mPosX);
@@ -675,7 +675,7 @@ BOOL PaddleBallScene::ReflectOrMissAtPaddles(s32 ballIndex) {
     mShadows[ballIndex].mIsVisible = 0;
     mBalls[ballIndex].mUnk_3d = 0;
     mBalls[ballIndex].mHasMissed = 1;
-    if (mPlayerSides[data_020887f0] != 0) {
+    if (mPlayerSides[gOwnParticipantIndex] != 0) {
         StartSoundWithPanFromFixedX(NCS_SE_VS_THROW_POCHA, 0x100000 - mBalls[ballIndex].mPosX);
     } else {
         StartSoundWithPanFromFixedX(NCS_SE_VS_THROW_POCHA, mBalls[ballIndex].mPosX);
@@ -769,7 +769,7 @@ void PaddleBallScene::DrawPaddles() {
         if (mPaddles[i].mIsVisible != 0) {
             s32 column = mPaddles[i].mPosX >> 12;
             s32 line = mPaddles[i].mPosY >> 12;
-            if (mPlayerSides[data_020887f0] != 0) {
+            if (mPlayerSides[gOwnParticipantIndex] != 0) {
                 line = -32 - line;
                 column = 256 - column;
             }
@@ -861,7 +861,7 @@ void PaddleBallScene::AdvanceDragUntilRelease(s32 paddleIndex) {
     mPaddles[paddleIndex].mLastPosX = mPaddles[paddleIndex].mPosX;
     mPaddles[paddleIndex].mLastPosY = mPaddles[paddleIndex].mPosY;
     if ((s64) column * mPaddles[paddleIndex].mLastMoveX < 0 || (s64) line * mPaddles[paddleIndex].mLastMoveY < 0) {
-        if (paddleIndex == data_020887f0) {
+        if (paddleIndex == gOwnParticipantIndex) {
             func_ov130_021232a8(NCS_SE_VS_THROW_TOUCH);
         }
         mPaddles[paddleIndex].mTimer = 10;
@@ -1010,7 +1010,7 @@ void PaddleBallScene::DrawShadows() {
         if (mShadows[i].mIsVisible != 0) {
             s32 column = mShadows[i].mPosX >> 12;
             s32 line = mShadows[i].mPosY >> 12;
-            if (mPlayerSides[data_020887f0] != 0) {
+            if (mPlayerSides[gOwnParticipantIndex] != 0) {
                 line = -32 - line;
                 column = 256 - column;
             }
@@ -1039,7 +1039,7 @@ void PaddleBallScene::DrawLives() {
         s32 column = 92;
         for (; j < 5; j++) {
             s32 line = i == 0 ? 176 : -208;
-            if (mPlayerSides[data_020887f0] != 0) {
+            if (mPlayerSides[gOwnParticipantIndex] != 0) {
                 line = -32 - line;
             }
             if (j < mLivesRemaining[i]) {

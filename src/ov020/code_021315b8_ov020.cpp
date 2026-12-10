@@ -493,7 +493,7 @@ s32 PickupCoin::TryInitOnCreate() {
             mIsLaunched = 1;
             Vector probePos(mPos);
             probePos.y = probePos.y + 0x80000;
-            probePos.x = probePos.x & data_02085aa4;
+            probePos.x = probePos.x & gWrapMask;
             mContainingRectId = GetContainingRectId(&probePos);
             mPos.y = mPos.y + 0x20000;
             mVelocity.y = 0x8000;

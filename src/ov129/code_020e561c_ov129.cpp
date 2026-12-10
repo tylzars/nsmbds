@@ -176,7 +176,7 @@ s32 UnkStruct_020e561c::TryInitOnCreate() {
     PTR_AT(UnkStruct_020bba38, this, 0x2748)->InitSlots(&mFallOutRemoveTokens, 72, 8);
     mEntriesAndCounters.ResetAll();
     gIsScorePopupEnabled = 1;
-    if (!mCharacters[0].TryInitCharacters(data_02088804)) {
+    if (!mCharacters[0].TryInitCharacters(gPresentParticipantCount)) {
         return FALSE;
     }
     gContactCallback = StartContactCounterTokens;
@@ -296,7 +296,7 @@ void UnkStruct_020e561c::AdvanceFinishTimerThenStartResult() {
     u8 highestFlags[4] = {0, 0, 0, 0};
     if (!mEntriesAndCounters.DoCounterValuesMatch()) {
         for (s32 i = 0; i < 4; i++) {
-            if (data_02088854[i] & 2) {
+            if (gParticipantFlags[i] & 2) {
                 if (mEntriesAndCounters.IsCounterHighest((s16) i)) {
                     highestFlags[i] = 1;
                 }
@@ -313,7 +313,7 @@ void UnkStruct_020e561c::AdvanceUntilAllHiddenThenShowResult() {
     if (DoAllCharactersHidden() && IsEveryFloaterParked()) {
         if (mEntriesAndCounters.DoCounterValuesMatch()) {
             func_ov129_020b91cc(12);
-        } else if (mEntriesAndCounters.IsCounterHighest(data_020887f0)) {
+        } else if (mEntriesAndCounters.IsCounterHighest(gOwnParticipantIndex)) {
             func_ov129_020b91cc(9);
         } else {
             func_ov129_020b91cc(10);
@@ -406,7 +406,7 @@ void UnkStruct_020e582c::DrawLiveItem() {
     if (mTimer >= 64) {
         return;
     }
-    if (mPlayerIndex != data_020887f0) {
+    if (mPlayerIndex != gOwnParticipantIndex) {
         return;
     }
     s32 positionHorizontal = mPos.mX >> 12;
@@ -456,7 +456,7 @@ void UnkStruct_020e5864::UpdateLiveItem() {
 }
 
 void UnkStruct_020e5864::DrawLiveItem() {
-    if (mPlayerIndex != data_020887f0) {
+    if (mPlayerIndex != gOwnParticipantIndex) {
         return;
     }
     s32 imageHorizontal = (mPos.mX - 8) >> 12;
@@ -505,7 +505,7 @@ void UnkStruct_020e589c::UpdateLiveItem() {
 }
 
 void UnkStruct_020e589c::DrawLiveItem() {
-    if (mPlayerIndex != data_020887f0) {
+    if (mPlayerIndex != gOwnParticipantIndex) {
         return;
     }
     s32 imageHorizontal = (mPos.mX - 8) >> 12;
@@ -567,7 +567,7 @@ void UnkStruct_020e58d4::UpdateLiveItem() {
 }
 
 void UnkStruct_020e58d4::DrawLiveItem() {
-    if (mPlayerIndex != data_020887f0) {
+    if (mPlayerIndex != gOwnParticipantIndex) {
         return;
     }
     s32 swayedHorizontal;

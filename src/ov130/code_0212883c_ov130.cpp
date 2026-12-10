@@ -37,11 +37,11 @@
 #include "main/data_0203d378.h"
 
 static inline BOOL func_ov130_02128fb8_inline_a(void) {
-    return data_020887fc == 2;
+    return gConnectionState == 2;
 }
 
 static inline BOOL func_ov130_02128fb8_inline_b(void) {
-    return data_020887fc == 1;
+    return gConnectionState == 1;
 }
 
 static inline BOOL func_ov130_02128fb8_inline_c(void) {
@@ -184,7 +184,7 @@ s32 LobbyScreen::AdvanceOnExecute() {
         case LOBBY_SCREEN_STATE_TAKE_START_PRESS: {
             PrintSlotEntryTexts();
 
-            s32 playerCount = data_02088804;
+            s32 playerCount = gPresentParticipantCount;
             if (playerCount == 4 || (playerCount > 1 && mStartButton.TryTakeStartPress(0) != 0)) {
                 if (mKind == 0) {
                     func_020010a8();
@@ -389,7 +389,7 @@ s32 LobbyScreen::AdvanceOnExecute() {
         case LOBBY_SCREEN_STATE_AFTER_SHUT_DOWN_CONNECTION: {
             BOOL v13 = 0;
             BOOL v12 = 0;
-            u8 v14 = data_020887fc;
+            u8 v14 = gConnectionState;
             if (v14 != 0 && v14 != 9) {
                 v12 = 1;
             }
@@ -424,20 +424,20 @@ s32 LobbyScreen::AdvanceOnExecute() {
     }
     if (mIsStartCounting != 0) {
         mStartFrames += 1;
-        if (mSlideInEntryCount < data_02088804) {
+        if (mSlideInEntryCount < gPresentParticipantCount) {
             if (mStartFrames == 1) {
                 PlaneVector v15(0x80000, 0x60000);
                 {
                     PlaneVector v16(0x80000, 0x60000);
-                    mEntries[data_020887f0].StartEasedMove(&v16, 0x20000);
+                    mEntries[gOwnParticipantIndex].StartEasedMove(&v16, 0x20000);
                 }
-                ParticipantInfo *v17 = &data_02088850[data_020887f0];
+                ParticipantInfo *v17 = &gParticipantInfos[gOwnParticipantIndex];
                 if (v17->mIsFilled == 0) {
                     v17 = 0;
                 }
-                v17->RenderTextToObjVram(1, data_020887f0, 0, 0);
+                v17->RenderTextToObjVram(1, gOwnParticipantIndex, 0, 0);
             } else if (mStartFrames == 180) {
-                mSlideInEntryCount = data_02088804;
+                mSlideInEntryCount = gPresentParticipantCount;
                 for (s32 v18 = 0; v18 < mSlideInEntryCount; v18++) {
                     mEntries[v18].StartSlideIn();
                     mEntries[v18].StartBlinkIfOwnPlayer();
@@ -526,7 +526,7 @@ void LobbyStartButton::InitLobbyStartButton() {
 void LobbyStartButton::UpdateItem() {
     MovingWidget::UpdateItem();
     BOOL v1 = func_ov130_02128b88_inline(mMoveState);
-    if (mIsShown != 0 && data_02088804 > 1) {
+    if (mIsShown != 0 && gPresentParticipantCount > 1) {
         StartSlideToColumn(1);
         if (v1 == 0) {
             if (func_ov130_02128b88_inline(mMoveState) != 0) {
@@ -555,7 +555,7 @@ void LobbyStartButton::DrawItem() {
     if (IsMultiBootParentActive() == 0) {
         return;
     }
-    AddOamEntriesToSecondList(data_02042590[mIsAlternateImage + 134], mPosX, mPosY);
+    AddOamEntriesToSecondList(gOamSourceEntryTable[mIsAlternateImage + 134], mPosX, mPosY);
 }
 
 BOOL LobbyStartButton::TryTakeStartPress(s32 slotIndex) {
@@ -587,7 +587,7 @@ void SlotButton::InitSlotButton(s32 slotIndex) {
 }
 
 void SlotButton::DrawItem() {
-    AddOamEntriesToSecondList(data_02042590[mImageIndex + mIsAlternateImage], mPosX, mPosY);
+    AddOamEntriesToSecondList(gOamSourceEntryTable[mImageIndex + mIsAlternateImage], mPosX, mPosY);
 }
 
 void SlotButton::StartSlideToRow(s32 presentCount, s32 slotIndex) {

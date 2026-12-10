@@ -65,7 +65,7 @@ s32 SaveResetScene::TryInitOnCreate() {
     GX_SetGraphicsMode(1, 5, 1);
     reg_GX_POWCNT = reg_GX_POWCNT | 0x8000;
     reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x1000;
-    data_02085a88 = 16;
+    gDispcntLayerBits = 16;
     reg_G2_BG0CNT = reg_G2_BG0CNT & ~3;
     reg_G2_BG1CNT = (reg_G2_BG1CNT & ~3) | 3;
     reg_G2_BG2CNT = (reg_G2_BG2CNT & ~3) | 1;
@@ -241,7 +241,7 @@ void SaveResetScene::AdvanceResetState() {
         }
         SetupMessage(10);
         mTimer = 120;
-        data_02085ad4[0] = data_02088bdc.mSlotIndexBlock.mButtonLayout;
+        gButtonLayouts[0] = data_02088bdc.mSlotIndexBlock.mButtonLayout;
         func_02006444(data_02088bdc.mSlotIndexBlock.mCaptureOutputLevel);
     } else {
         SetupMessage(8);

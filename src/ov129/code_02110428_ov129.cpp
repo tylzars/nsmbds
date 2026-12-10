@@ -300,7 +300,7 @@ void MultiRoamerTrapScene::AdvanceResultThenMessageOrRank() {
     if (mIsRankMessageShown != 0) {
         return;
     }
-    u8 ownIndex = data_020887f0;
+    u8 ownIndex = gOwnParticipantIndex;
     if (mEntriesAndCounters.DoCounterValuesMatch()) {
         func_ov129_020b91cc(12);
     } else {
@@ -364,7 +364,7 @@ void MultiRoamerTrapScene::ResetRoundState() {
 }
 
 void MultiRoamerTrapScene::RefreshTouch() {
-    u8 ownIndex = data_020887f0;
+    u8 ownIndex = gOwnParticipantIndex;
     if (data_0208b4c8[ownIndex].mDown != 0) {
         if (mIsTouching == 0) {
             mTouchPosX = data_0208b4c8[data_0208b4c4].mX;
@@ -426,9 +426,9 @@ void MultiRoamerTrapScene::SetupRoamersForRound() {
     }
     mPatternIndex = patternIndex;
     s32 playerCountOffset = 0;
-    if (data_02088804 == 3) {
+    if (gPresentParticipantCount == 3) {
         playerCountOffset = 5;
-    } else if (data_02088804 == 4) {
+    } else if (gPresentParticipantCount == 4) {
         playerCountOffset = 10;
     }
     s32 roamerCount = gMultiRoamerCountByPattern[patternIndex + playerCountOffset];
@@ -773,7 +773,7 @@ void MultiRoamerTrapScene::TrapIfSharedOrStrokeAtPoints(s32 roamerIndex) {
             mRoamers[roamerIndex].mCounter = 0x40;
             mRoamers[roamerIndex].mTrapperIndex = playerIndex;
             mTrappedCount++;
-            if (data_020887f0 == playerIndex) {
+            if (gOwnParticipantIndex == playerIndex) {
                 AddMarker(roamerIndex);
             }
             StartSoundWithPanFromFixedX(NCS_SE_MGS_TFOUND, mRoamers[roamerIndex].mPosX);
@@ -804,7 +804,7 @@ void MultiRoamerTrapScene::TrapIfSharedOrStrokeAtPoints(s32 roamerIndex) {
     if (centerStrokeCount == 0) {
         return;
     }
-    u32 ownMask = GetParticipantFourBytes(data_020887f0, mTrappedMasks.mReservedByteIndex);
+    u32 ownMask = GetParticipantFourBytes(gOwnParticipantIndex, mTrappedMasks.mReservedByteIndex);
     ownMask = roamerBit | ownMask;
     SetFourBytes(mTrappedMasks.mReservedByteIndex, ownMask);
 }
@@ -855,7 +855,7 @@ void MultiRoamerTrapScene::DrawRoamers() {
                 blendFlag = 1;
             }
             trapperIndex = mRoamers[roamerIndex].mTrapperIndex;
-            ownIndex = data_020887f0;
+            ownIndex = gOwnParticipantIndex;
             drawArgument = mRoamers[roamerIndex].mPriority;
             if (trapperIndex != ownIndex && mState == MULTI_ROAMER_TRAP_SCENE_STATE_DRAWING_AND_COUNTDOWN) {
                 if (mRoamers[roamerIndex].mState == MULTI_ROAMER_STATE_TIMER_THEN_ADD_BURST_AND_REMOVE) {
@@ -910,7 +910,7 @@ void MultiRoamerTrapScene::EnterNumberingIfTimeUpOrAllTrapped() {
         }
     }
 
-    if (trappedCounts[data_020887f0] >= highestCount) {
+    if (trappedCounts[gOwnParticipantIndex] >= highestCount) {
         mIsSuccess = 1;
     } else {
         mIsSuccess = 0;
@@ -1314,9 +1314,9 @@ void MultiRoamerTrapScene::AdvanceBlink() {
 
 void MultiRoamerTrapScene::ResetCountdown() {
     mIsCountdownStarted = 0;
-    if (data_02088804 == 2) {
+    if (gPresentParticipantCount == 2) {
         mSecondsRemaining = 20;
-    } else if (data_02088804 == 3) {
+    } else if (gPresentParticipantCount == 3) {
         mSecondsRemaining = 15;
     } else {
         mSecondsRemaining = 10;

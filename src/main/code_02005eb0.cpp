@@ -81,8 +81,8 @@ void SetupCourseAndRequestObject(u32 objectId, s32 linkSessionKind, u8 groupInde
     } else {
         gCourseSetupFlags &= ~2;
     }
-    func_0200a784(data_02085ad4[0], 0);
-    func_0200a784(data_02085ad4[1], 1);
+    func_0200a784(gButtonLayouts[0], 0);
+    func_0200a784(gButtonLayouts[1], 1);
     if (func_02006968_inline()) {
         gCourseSetupFlags &= ~0x10;
     } else {
@@ -147,14 +147,14 @@ s32 func_02006868(u32 a) {
 void NopWrapPositionFunc(void) {}
 
 void WrapPositionX(UnkStruct_02085aa4 *position) {
-    position->mUnk_04 &= data_02085aa4;
+    position->mUnk_04 &= gWrapMask;
 }
 
 void WrapPositionXAddPeriodBelowLimit(UnkStruct_02085aa4 *position, BOOL b) {
-    position->mUnk_04 &= data_02085aa4;
+    position->mUnk_04 &= gWrapMask;
     if (b) {
-        if (position->mUnk_04 < data_02085ab0) {
-            position->mUnk_04 += data_02085aa4 + 1;
+        if (position->mUnk_04 < gWrapLimit) {
+            position->mUnk_04 += gWrapMask + 1;
         }
     }
 }
@@ -182,7 +182,7 @@ void func_02006740(void) {
 void ResetRememberedGameState(void) {
     gRememberedCourseIndex = 0xff;
     gRememberedWorldIndex = 0xff;
-    data_02085ab8 = 0;
+    gRememberedProgress = 0;
     data_02085a1c = 0;
 }
 
@@ -202,7 +202,7 @@ void func_02006690(void) {
 }
 
 void func_02006674(s32 a) {
-    data_0203996c = a;
+    gIrqsPerFrame = a;
     data_02039810 = a;
 }
 
@@ -223,7 +223,7 @@ void CopyGameStateToSaved(void) {
     gSavedGameState.mCourseIndex = gRememberedCourseIndex;
     gSavedGameState.mWorldIndex = gRememberedWorldIndex;
     gSavedGameState.mUnk_18 = data_02085a1c;
-    gSavedGameState.mProgress = data_02085ab8;
+    gSavedGameState.mProgress = gRememberedProgress;
 }
 
 void RestoreSavedGameState(void) {
@@ -244,7 +244,7 @@ void RestoreSavedGameState(void) {
     gRememberedCourseIndex = gSavedGameState.mCourseIndex;
     gRememberedWorldIndex = gSavedGameState.mWorldIndex;
     data_02085a1c = gSavedGameState.mUnk_18;
-    data_02085ab8 = gSavedGameState.mProgress;
+    gRememberedProgress = gSavedGameState.mProgress;
 }
 
 void func_02006444(u32 a) {

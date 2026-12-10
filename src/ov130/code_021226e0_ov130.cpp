@@ -131,7 +131,7 @@ void ResetMenuArchivesAndSound(void) {
 BOOL TryEndWirelessResetAndRequestTitle(void) {
     BOOL v3 = FALSE;
     BOOL v2 = FALSE;
-    u8 v1 = data_020887fc;
+    u8 v1 = gConnectionState;
     if (v1 != 0) {
         if (v1 != 9) {
             v2 = TRUE;

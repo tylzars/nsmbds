@@ -31,7 +31,7 @@ Process *func_ov129_02102ec4() {
 }
 
 PlaneVector DraggableCard::GetDrawPos() {
-    if (mOwnerPlayer == data_020887f0) {
+    if (mOwnerPlayer == gOwnParticipantIndex) {
         return mPos;
     }
     return mDrawPos;
@@ -66,21 +66,21 @@ void DraggableCard::AdvanceDrag() {
     s32 product;
     mPos.mX = mPos.mX + ((data_0208b4c8[mOwnerPlayer].mX - mPrevPenPos.mX) << 12);
     mPos.mY = mPos.mY + ((data_0208b4c8[mOwnerPlayer].mY - mPrevPenPos.mY) << 12);
-    if (mOwnerPlayer == data_020887f0) {
+    if (mOwnerPlayer == gOwnParticipantIndex) {
         s32 ownVertical = mPos.mY;
         s32 ownHorizontal = mPos.mX;
         mDrawPos.mX = ownHorizontal;
         mDrawPos.mY = ownVertical;
-    } else if (mOwnerPlayer < data_020887f0) {
+    } else if (mOwnerPlayer < gOwnParticipantIndex) {
         s32 earlierVertical = mPos.mY;
         s32 earlierHorizontal = mPos.mX;
-        product = (earlierVertical - 0x28000) * (((data_02088804 - 1 - mOwnerPlayer) << 3) + 1);
+        product = (earlierVertical - 0x28000) * (((gPresentParticipantCount - 1 - mOwnerPlayer) << 3) + 1);
         mDrawPos.mX = ((((earlierHorizontal >> 12) - 116) * (72 - (earlierVertical >> 12)) / 32) << 12) + 0x74000;
         mDrawPos.mY = 0x28000 - product / 8;
     } else {
         s32 laterVertical = mPos.mY;
         s32 laterHorizontal = mPos.mX;
-        scaled = (data_02088804 - 1 - mOwnerPlayer) << 3;
+        scaled = (gPresentParticipantCount - 1 - mOwnerPlayer) << 3;
         mDrawPos.mX = ((((laterHorizontal >> 12) - 116) * (72 - (laterVertical >> 12)) / 32) << 12) + 0x74000;
         mDrawPos.mY = 0x28000 - (laterVertical - 0x28000) * (scaled + 9) / 8;
     }
@@ -138,7 +138,7 @@ void DraggableCard::AdvanceAfterMove() {
                 mState = DRAGGABLE_CARD_STATE_IN_HAND_SLOT;
                 break;
             case DRAGGABLE_CARD_STATE_MOVE_TO_CENTER_PILE:
-                if (mOpenProgressByPlayer[data_020887f0] == 0x4000) {
+                if (mOpenProgressByPlayer[gOwnParticipantIndex] == 0x4000) {
                     mState = DRAGGABLE_CARD_STATE_ON_CENTER_PILE;
                     if (mCardBelow != 0) {
                         mCardBelow = 0;
@@ -204,7 +204,7 @@ s32 UnkStruct_02100d04::TryInitOnCreate() {
 
 void UnkStruct_02100d04::ResetForStartCode(s32 a) {
     mDealSequenceCount = 0;
-    mDealer.StartShuffleThenDeal(4, data_02088804, &mDealSequenceCount);
+    mDealer.StartShuffleThenDeal(4, gPresentParticipantCount, &mDealSequenceCount);
     mDealer.mUnk_2ea = 1;
     mDealer.mMode = 2;
     mHandlerFunc = &UnkStruct_02100d04::StartIntroDecks;
@@ -240,11 +240,11 @@ void UnkStruct_02100d04::SetupShuffledDecks() {
     }
     mCardCount = 0;
     PlaneVector deckStartPos(0x80000, -0x120000);
-    for (s32 i = 0; i < data_02088804; i++) {
+    for (s32 i = 0; i < gPresentParticipantCount; i++) {
         s32 deckIndex = 0;
         for (s32 j = 0; j < 13; j++) {
             for (s32 k = 0; k < 2; k++) {
-                if (data_02088804 <= 2) {
+                if (gPresentParticipantCount <= 2) {
                     mCards[mCardCount].SetupSuitRankAtPos(&deckStartPos, k + i * 2, j + 1, 0);
                 } else {
                     mCards[mCardCount].SetupSuitRankAtPos(&deckStartPos, i, j + 1, 0);
@@ -308,7 +308,7 @@ s32 UnkStruct_02100d04::DrawObject() {
 }
 
 void UnkStruct_02100d04::DrawRevealCountdown() {
-    if (mIsFinishedByPlayer[data_020887f0] == 1) {
+    if (mIsFinishedByPlayer[gOwnParticipantIndex] == 1) {
         return;
     }
     s32 timer = mRevealTimer;
@@ -363,12 +363,12 @@ void UnkStruct_02100d04::DrawPlayableCardHints() {
     if (mHandlerFunc != &UnkStruct_02100d04::AdvanceCardDragsAndFinishes) {
         return;
     }
-    s32 ownIndex = data_020887f0;
+    s32 ownIndex = gOwnParticipantIndex;
     if (mNoTouchFramesByPlayer[ownIndex] < 180) {
         return;
     }
     for (s32 i = 0; i < 4; i++) {
-        for (s32 j = 0; j < data_02088804; j++) {
+        for (s32 j = 0; j < gPresentParticipantCount; j++) {
             if (mHandCards[ownIndex][i] != 0 && mCenterPiles[j] != 0 &&
                 IsRankAdjacent(mHandCards[ownIndex][i], mCenterPiles[j]) != 0) {
                 PlaneVector cardHorizontalPos = mHandCards[ownIndex][i]->GetDrawPos();
@@ -410,7 +410,7 @@ void UnkStruct_02100d04::AdvanceIntroDecksThenDealHands() {
         mIsDisplayMaskSet = 1;
     }
     if (mIntroDeckIndex != mDealSequenceCount) {
-        if ((data_02088854[mIntroDeckIndex] & 2) != 0) {
+        if ((gParticipantFlags[mIntroDeckIndex] & 2) != 0) {
             mIsEntryShownByPlayer[mIntroDeckIndex] = 1;
             for (s32 i = 0; i < 104; i++) {
                 if (mDecks[mIntroDeckIndex][i] != 0) {
@@ -433,7 +433,7 @@ void UnkStruct_02100d04::AdvanceIntroDecksThenDealHands() {
         return;
     }
     for (s32 i = 0; i < 4; i++) {
-        if ((data_02088854[i] & 2) != 0) {
+        if ((gParticipantFlags[i] & 2) != 0) {
             for (s32 j = 0; j < 4; j++) {
                 if (mHandCards[i][j] == 0) {
                     mHandCards[i][j] = PopDeckCard(i);
@@ -459,7 +459,7 @@ void UnkStruct_02100d04::SetupRevealCards() {
     RemoveButtonsOfKind(23);
     for (s32 i = 0; i < 4; i++) {
         mRevealSlotByPlayer[i] = -1;
-        if ((data_02088854[i] & 2) == 0) {
+        if ((gParticipantFlags[i] & 2) == 0) {
             mIsRevealReadyByPlayer[i] = 0;
             continue;
         }
@@ -468,14 +468,14 @@ void UnkStruct_02100d04::SetupRevealCards() {
             continue;
         }
         if (CountDeckCards(i) > 0) {
-            if (i == data_020887f0) {
+            if (i == gOwnParticipantIndex) {
                 OpenButton(23, 128, 72, 0, -1, 16);
             }
             mIsRevealReadyByPlayer[i] = 1;
             continue;
         }
         if (CountHandCards(i) >= 2) {
-            if (i == data_020887f0) {
+            if (i == gOwnParticipantIndex) {
                 OpenButton(20, 128, 72, 0, -1, 16);
             }
             mIsRevealReadyByPlayer[i] = 0;
@@ -506,7 +506,7 @@ void UnkStruct_02100d04::SetupRevealCards() {
 
 void UnkStruct_02100d04::AdvanceUntilRevealCardsReady() {
     for (s32 i = 0; i < 4; i++) {
-        if ((data_02088854[i] & 2) != 0 && IsOutOfCards(i) == 0 && mIsRevealReadyByPlayer[i] == 0) {
+        if ((gParticipantFlags[i] & 2) != 0 && IsOutOfCards(i) == 0 && mIsRevealReadyByPlayer[i] == 0) {
             for (s32 j = 0; j < 4; j++) {
                 if (mHandCards[i][j] != 0 && mHandCards[i][j]->IsOwnerTouchOverCard() != 0) {
                     mRevealSlotByPlayer[i] = j;
@@ -522,7 +522,7 @@ void UnkStruct_02100d04::AdvanceUntilRevealCardsReady() {
                         PlaneVector raisedDrawPos(slotDrawHorizontalPos.mX, slotDrawVerticalPos.mY - 0x8000);
                         mHandCards[i][j]->StartDrawMoveToPosInFrames(&raisedDrawPos, 16);
                     }
-                    if (i == data_020887f0) {
+                    if (i == gOwnParticipantIndex) {
                         StartSound(NCS_SE_MGM_C_UP);
                         RemoveButtonsOfKind(20);
                     }
@@ -533,7 +533,7 @@ void UnkStruct_02100d04::AdvanceUntilRevealCardsReady() {
         }
     }
     for (s32 i = 0; i < 4; i++) {
-        if ((data_02088854[i] & 2) != 0 && IsOutOfCards(i) == 0 && mIsRevealReadyByPlayer[i] == 0) {
+        if ((gParticipantFlags[i] & 2) != 0 && IsOutOfCards(i) == 0 && mIsRevealReadyByPlayer[i] == 0) {
             return;
         }
     }
@@ -549,7 +549,7 @@ void UnkStruct_02100d04::StartRevealCountdown() {
 void UnkStruct_02100d04::AdvanceRevealCountdownThenReveal() {
     mRevealTimer--;
     if (mRevealTimer == 60) {
-        if (mIsFinishedByPlayer[data_020887f0] == 0) {
+        if (mIsFinishedByPlayer[gOwnParticipantIndex] == 0) {
             OpenButton(13, 128, 96, 0, -1, 16);
         }
         StartSound(NCS_SE_SYS_START_COUNT_0);
@@ -564,7 +564,7 @@ void UnkStruct_02100d04::AdvanceRevealCountdownThenReveal() {
     }
     RemoveButtonsOfKind(13);
     for (s32 i = 0; i < 4; i++) {
-        if ((data_02088854[i] & 2) != 0 && IsOutOfCards(i) == 0) {
+        if ((gParticipantFlags[i] & 2) != 0 && IsOutOfCards(i) == 0) {
             if (CountDeckCards(i) > 0) {
                 DraggableCard *deckCard = PopDeckCard(i);
                 if (deckCard != 0) {
@@ -608,7 +608,7 @@ void UnkStruct_02100d04::StartCardDrags() {
 void UnkStruct_02100d04::AdvanceCardDragsAndFinishes() {
     s32 finishedCountAtStart = mFinishedCount;
     for (s32 i = 0; i < 4; i++) {
-        if ((data_02088854[i] & 2) != 0) {
+        if ((gParticipantFlags[i] & 2) != 0) {
             if (IsOutOfCards(i) == 0) {
                 if (data_0208b4c8[i].mDown != 0) {
                     mNoTouchFramesByPlayer[i] = 0;
@@ -630,7 +630,7 @@ void UnkStruct_02100d04::AdvanceCardDragsAndFinishes() {
                     mDraggedCards[i]->AdvanceDrag();
                 } else {
                     PlaneVector cardPos = mDraggedCards[i]->mPos;
-                    for (s32 k = 0; k < data_02088804; k++) {
+                    for (s32 k = 0; k < gPresentParticipantCount; k++) {
                         BOOL isRightOfPileLeft;
                         BOOL isLeftOfPileRight;
                         BOOL isBelowPileTop;
@@ -710,7 +710,7 @@ void UnkStruct_02100d04::AdvanceCardDragsAndFinishes() {
             }
             if (mIsFinishedByPlayer[i] == 0 && IsOutOfCards(i) != 0) {
                 mIsFinishedByPlayer[i] = 1;
-                if (i == data_020887f0) {
+                if (i == gOwnParticipantIndex) {
                     OpenButton(24, 128, 96, 0, -1, 9);
                     SetLowMusicTargetBigStepFlagOn();
                     func_ov130_021232a8(NCS_SE_VS_FINISH);
@@ -721,14 +721,14 @@ void UnkStruct_02100d04::AdvanceCardDragsAndFinishes() {
             }
         }
     }
-    if (mFinishedCount >= data_02088804 - 1) {
+    if (mFinishedCount >= gPresentParticipantCount - 1) {
         mHandlerFunc = &UnkStruct_02100d04::StartEndTimer;
-        if (mIsFinishedByPlayer[data_020887f0] == 0) {
+        if (mIsFinishedByPlayer[gOwnParticipantIndex] == 0) {
             SetLowMusicTargetBigStepFlagOn();
         }
         for (s32 i = 0; i < 4; i++) {
             if (mIsFinishedByPlayer[i] == 0) {
-                mRankByPlayer[i] = data_02088804 - 1;
+                mRankByPlayer[i] = gPresentParticipantCount - 1;
                 mRankRows.SetRowValue(i, -1);
             }
         }
@@ -736,7 +736,7 @@ void UnkStruct_02100d04::AdvanceCardDragsAndFinishes() {
     if (mHandlerFunc == &UnkStruct_02100d04::AdvanceCardDragsAndFinishes && IsAnyHandCardPlayable() == 0) {
         mUnplayableFrames++;
         if (mUnplayableFrames == 30) {
-            if (mIsFinishedByPlayer[data_020887f0] != 0) {
+            if (mIsFinishedByPlayer[gOwnParticipantIndex] != 0) {
                 return;
             }
             OpenButton(23, 128, 72, 0, -1, 16);
@@ -747,7 +747,7 @@ void UnkStruct_02100d04::AdvanceCardDragsAndFinishes() {
         }
         mHandlerFunc = &UnkStruct_02100d04::SetupRevealCards;
         for (s32 i = 0; i < 4; i++) {
-            if ((data_02088854[i] & 2) != 0 && mDraggedCards[i] != 0) {
+            if ((gParticipantFlags[i] & 2) != 0 && mDraggedCards[i] != 0) {
                 mDraggedCards[i]->StartMoveToHome();
                 mDraggedCards[i] = 0;
                 mDragSlotByPlayer[i] = -1;
@@ -756,7 +756,7 @@ void UnkStruct_02100d04::AdvanceCardDragsAndFinishes() {
         return;
     }
     mUnplayableFrames = 0;
-    if (mIsFinishedByPlayer[data_020887f0] == 1 || IsPlayerHandCardPlayable(data_020887f0) != 0) {
+    if (mIsFinishedByPlayer[gOwnParticipantIndex] == 1 || IsPlayerHandCardPlayable(gOwnParticipantIndex) != 0) {
         RemoveButtonsOfKind(23);
         mLocalUnplayableFrames = 0;
         return;
@@ -804,7 +804,7 @@ void UnkStruct_02100d04::StartFinalRankMessage() {
     mHandlerFunc = &UnkStruct_02100d04::NopHandler;
     s32 isTied = 1;
     for (s32 i = 0; i < 4; i++) {
-        if ((data_02088854[i] & 2) != 0 && mRankByPlayer[i] > 0) {
+        if ((gParticipantFlags[i] & 2) != 0 && mRankByPlayer[i] > 0) {
             isTied = 0;
             break;
         }
@@ -813,20 +813,20 @@ void UnkStruct_02100d04::StartFinalRankMessage() {
     if (isTied == 1) {
         func_ov129_020b91cc(12);
     } else {
-        func_ov129_020b91cc(mRankByPlayer[data_020887f0] + 21);
+        func_ov129_020b91cc(mRankByPlayer[gOwnParticipantIndex] + 21);
     }
 }
 
 void UnkStruct_02100d04::NopHandler() {}
 
 PlaneVector ComputeDeckPos(s32 playerIndex) {
-    if (playerIndex == data_020887f0) {
+    if (playerIndex == gOwnParticipantIndex) {
         return PlaneVector(0x80000, 0xa0000);
     }
-    if (playerIndex < data_020887f0) {
-        return PlaneVector(0xe0000, ((data_02088804 - 1) * -64 + 32 + (playerIndex << 6)) << 12);
+    if (playerIndex < gOwnParticipantIndex) {
+        return PlaneVector(0xe0000, ((gPresentParticipantCount - 1) * -64 + 32 + (playerIndex << 6)) << 12);
     }
-    return PlaneVector(0xe0000, (data_02088804 * -64 + 32 + (playerIndex << 6)) << 12);
+    return PlaneVector(0xe0000, (gPresentParticipantCount * -64 + 32 + (playerIndex << 6)) << 12);
 }
 
 PlaneVector ComputeHandSlotPos(s32 playerIndex, s32 slot) {
@@ -834,20 +834,21 @@ PlaneVector ComputeHandSlotPos(s32 playerIndex, s32 slot) {
 }
 
 PlaneVector ComputeHandSlotDrawPos(s32 playerIndex, s32 slot) {
-    if (playerIndex == data_020887f0) {
+    if (playerIndex == gOwnParticipantIndex) {
         return PlaneVector((slot * 48 + 56) << 12, 0x68000);
     }
-    if (playerIndex < data_020887f0) {
-        return PlaneVector((176 - slot * 48) << 12, ((data_02088804 - 1) * -64 + 32 + (playerIndex << 6)) << 12);
+    if (playerIndex < gOwnParticipantIndex) {
+        return PlaneVector((176 - slot * 48) << 12, ((gPresentParticipantCount - 1) * -64 + 32 + (playerIndex << 6))
+                                                        << 12);
     }
-    return PlaneVector((176 - slot * 48) << 12, (data_02088804 * -64 + 32 + (playerIndex << 6)) << 12);
+    return PlaneVector((176 - slot * 48) << 12, (gPresentParticipantCount * -64 + 32 + (playerIndex << 6)) << 12);
 }
 
 PlaneVector ComputeCenterPilePos(s32 pileIndex) {
-    if (data_02088804 <= 2) {
+    if (gPresentParticipantCount <= 2) {
         return PlaneVector((pileIndex * 96 + 80) << 12, 0x28000);
     }
-    if (data_02088804 == 3) {
+    if (gPresentParticipantCount == 3) {
         return PlaneVector((pileIndex * 80 + 48) << 12, 0x28000);
     }
     return PlaneVector(((pileIndex << 6) + 32) << 12, 0x28000);
@@ -909,12 +910,12 @@ BOOL UnkStruct_02100d04::IsOutOfCards(s32 playerIndex) {
 }
 
 BOOL UnkStruct_02100d04::IsPlayerHandCardPlayable(s32 playerIndex) {
-    if ((data_02088854[playerIndex] & 2) == 0) {
+    if ((gParticipantFlags[playerIndex] & 2) == 0) {
         return 0;
     }
     for (s32 j = 0; j < 4; j++) {
         if (mHandCards[playerIndex][j] != 0) {
-            for (s32 k = 0; k < data_02088804; k++) {
+            for (s32 k = 0; k < gPresentParticipantCount; k++) {
                 if (IsRankAdjacent(mHandCards[playerIndex][j], mCenterPiles[k]) == 1) {
                     return 1;
                 }
@@ -926,10 +927,10 @@ BOOL UnkStruct_02100d04::IsPlayerHandCardPlayable(s32 playerIndex) {
 
 BOOL UnkStruct_02100d04::IsAnyHandCardPlayable() {
     for (s32 i = 0; i < 4; i++) {
-        if ((data_02088854[i] & 2) != 0) {
+        if ((gParticipantFlags[i] & 2) != 0) {
             for (s32 j = 0; j < 4; j++) {
                 if (mHandCards[i][j] != 0) {
-                    for (s32 k = 0; k < data_02088804; k++) {
+                    for (s32 k = 0; k < gPresentParticipantCount; k++) {
                         if (IsRankAdjacent(mHandCards[i][j], mCenterPiles[k]) == 1) {
                             return 1;
                         }

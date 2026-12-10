@@ -77,7 +77,7 @@ void FrameSequence::AdvanceImage() {
     if (mIsRunning == 0) {
         return;
     }
-    mImageShownFrames += data_0203996c;
+    mImageShownFrames += gIrqsPerFrame;
     if (mImageShownFrames < mImageFrameCount) {
         return;
     }

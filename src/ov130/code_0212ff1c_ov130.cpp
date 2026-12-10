@@ -195,7 +195,7 @@ s32 EntryPickScreen::TryInitOnCreate() {
     MIi_CpuClear16(0x3ff, G2S_GetBG2ScrPtr(), 0x800);
     mPopupMenu.InitButtonsForSlot(GetChoiceIndex());
     u8 roundIndex = GetRoundIndex();
-    for (s32 playerIndex = 0; playerIndex < data_02088804; playerIndex++) {
+    for (s32 playerIndex = 0; playerIndex < gPresentParticipantCount; playerIndex++) {
         mPlayerRows[playerIndex].InitPlayerRow(playerIndex, 0, roundIndex);
     }
     SetRoundIndex((u8) (roundIndex + 1));
@@ -356,7 +356,7 @@ s32 EntryPickScreen::AdvanceOnExecute() {
             StartSound(NCS_SE_SYS_BUZZER);
         } else {
             for (s32 playerIndex = 0; playerIndex < 4; playerIndex++) {
-                if ((data_02088854[playerIndex] & 2) != 0 && playerIndex != GetChoiceIndex()) {
+                if ((gParticipantFlags[playerIndex] & 2) != 0 && playerIndex != GetChoiceIndex()) {
                     BOOL isNewTouch = func_ov130_02131120_inline(playerIndex);
                     if (isNewTouch != 0) {
                         StartSound(NCS_SE_SYS_BUZZER);
@@ -400,7 +400,7 @@ u8 EntryPickScreen::func_ov130_02131080() {
 }
 
 void EntryPickScreen::DrawTabsAndWidgets() {
-    for (s32 orderIndex = data_02088804 - 1; orderIndex >= 0; orderIndex--) {
+    for (s32 orderIndex = gPresentParticipantCount - 1; orderIndex >= 0; orderIndex--) {
         mPlayerRows[gPlayerByOrder[(u8) orderIndex]].DrawItem();
     }
     for (s32 entryIndex = 0; entryIndex < 4; entryIndex++) {
@@ -422,7 +422,7 @@ void EntryPickScreen::ClearTimerAndPrintEntryMessage(s32 entryIndex) {
     if (IsChoiceOwnIndex() == 0) {
         return;
     }
-    if (entryIndex == 3 && data_02088804 >= 3) {
+    if (entryIndex == 3 && gPresentParticipantCount >= 3) {
         messageIndex = 123;
     } else {
         switch (entryIndex) {
@@ -556,7 +556,7 @@ void EntryPickScreen::UpdateEntrySelection() {
             GetChoiceIndex();
             if (data_0208b4c8[GetChoiceIndex()].mX <= 80 && data_0208b4c8[GetChoiceIndex()].mY >= 2 + entryIndex * 48 &&
                 data_0208b4c8[GetChoiceIndex()].mY <= 46 + entryIndex * 48) {
-                if (entryIndex == 3 && data_02088804 >= 3) {
+                if (entryIndex == 3 && gPresentParticipantCount >= 3) {
                     if (func_ov130_02130680_inline(GetChoiceIndex())) {
                         ClearTimerAndPrintEntryMessage(entryIndex);
                         mTimer = 240;
@@ -578,7 +578,7 @@ void EntryPickScreen::UpdateEntrySelection() {
         }
     } else if (mSelectedTimer > 0 && data_0208b4c8[GetChoiceIndex()].mDown != 0) {
         for (s32 entryIndex = 0; entryIndex < 4; entryIndex++) {
-            if (entryIndex == 3 && data_02088804 >= 3) {
+            if (entryIndex == 3 && gPresentParticipantCount >= 3) {
                 continue;
             }
             GetChoiceIndex();
@@ -605,7 +605,7 @@ void EntryPickScreen::UpdateCellPick() {
     if (mChoiceLatch != 0) {
         return;
     }
-    if (data_ov130_021395f0 == 3 && data_02088804 >= 3) {
+    if (data_ov130_021395f0 == 3 && gPresentParticipantCount >= 3) {
         if (func_ov130_02130680_inline(GetChoiceIndex())) {
             mIsPressedWhileCellPickBlocked = 1;
         }
@@ -757,14 +757,14 @@ void EntryTab::AdvanceSlideIn() {
 
 void EntryTab::DrawTab(s32 isSelected) {
     if (isSelected != 0) {
-        AddOamEntriesToSecondListEx(data_02042590[mIndex * 2 + 87], mPos.mX / 0x1000, mPos.mY / 0x1000, -1, 0);
+        AddOamEntriesToSecondListEx(gOamSourceEntryTable[mIndex * 2 + 87], mPos.mX / 0x1000, mPos.mY / 0x1000, -1, 0);
         return;
     }
-    if (IsChoiceOwnIndex() == 0 || (mIndex == 3 && data_02088804 >= 3)) {
-        AddOamEntriesToSecondListEx(data_02042590[mIndex + 169], mPos.mX / 0x1000, mPos.mY / 0x1000, -1, 0);
+    if (IsChoiceOwnIndex() == 0 || (mIndex == 3 && gPresentParticipantCount >= 3)) {
+        AddOamEntriesToSecondListEx(gOamSourceEntryTable[mIndex + 169], mPos.mX / 0x1000, mPos.mY / 0x1000, -1, 0);
         return;
     }
-    AddOamEntriesToSecondListEx(data_02042590[mIndex * 2 + 86], mPos.mX / 0x1000, mPos.mY / 0x1000, -1, 0);
+    AddOamEntriesToSecondListEx(gOamSourceEntryTable[mIndex * 2 + 86], mPos.mX / 0x1000, mPos.mY / 0x1000, -1, 0);
 }
 
 EntryTab::~EntryTab() {}
