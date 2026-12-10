@@ -43,7 +43,7 @@ CheckpointFlagFlight::CheckpointFlagFlight() {
     mFollowTimer = 0x30;
     mIsShrinking = 0;
     mViewPos.z = 0x200000;
-    mModel = 0;
+    mModel = NULL;
 }
 
 BOOL CheckpointFlagFlight::AdvanceFlight() {
@@ -77,12 +77,12 @@ BOOL CheckpointFlagFlight::AdvanceFlight() {
         target.y = -(gViewHeight[0] + 0x20000);
         target.z = 0x200000;
         mPath.StartPath(&target, &mViewPos, 0x60000, 0x40);
-        return 0;
+        return FALSE;
     }
     if (mPath.AdvancePath(&mViewPos) != 0) {
-        return 1;
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
 void CheckpointFlagFlight::DrawModel() {
@@ -108,19 +108,19 @@ void CheckpointFlagFlight::DrawModel() {
 BOOL LoadSFlagNsbmdAndNsbca(void) {
     AcquireHeapFileInActiveSlots(FILE_ENEMY_S_FLAG_NSBMD, 0);
     AcquireHeapFileInActiveSlots(FILE_ENEMY_S_FLAG_NSBCA, 0);
-    return 1;
+    return TRUE;
 }
 
 s32 CheckpointFlag::TryCreateModelsOrLocateTexture() {
-    NNSG3dResFileHeader *v1 = FindSlotFileData(FILE_ENEMY_S_FLAG_NSBMD);
-    NNSG3dResFileHeader *v2 = FindSlotFileData(FILE_ENEMY_S_FLAG_NSBCA);
-    return mSFlagNsbmdAndNsbca.TryInitModelAndAnm(v1, v2, 0, 0, 0) != 0;
+    NNSG3dResFileHeader *modelFileData = FindSlotFileData(FILE_ENEMY_S_FLAG_NSBMD);
+    NNSG3dResFileHeader *animationFileData = FindSlotFileData(FILE_ENEMY_S_FLAG_NSBCA);
+    return mSFlagNsbmdAndNsbca.TryInitModelAndAnm(modelFileData, animationFileData, 0, 0, 0) != 0;
 }
 
 BOOL CheckpointFlag::IsPlayerOnOtherSide() {
-    BOOL v2 = GetObjectBySlot(0)->mUnk_7a9 == SLOT_PLAYER_KIND_DEATH;
-    if (v2 != 0) {
-        return 0;
+    BOOL isDeathKind = GetObjectBySlot(0)->mUnk_7a9 == SLOT_PLAYER_KIND_DEATH;
+    if (isDeathKind != 0) {
+        return FALSE;
     }
     u8 side;
     if (mKindNumber == PROCESS_KIND_CHECKPOINT_FLAG_OFFSET_X) {
@@ -137,7 +137,7 @@ s32 CheckpointFlag::TryInitOnCreate() {
     }
     mPathProgressTracker.InitForOwner(this);
     if (data_02085a1c != 0 || IsRememberedCourseCurrent() != 0) {
-        if (gLastEntryFlagsPointer != 0) {
+        if (gLastEntryFlagsPointer != NULL) {
             *gLastEntryFlagsPointer |= 1;
         }
         mPathProgressTracker.RefreshProgressFromPosition();
@@ -162,11 +162,11 @@ s32 CheckpointFlag::TryInitOnCreate() {
 BOOL CheckpointFlag::AdvanceNormalState() {
     if (mIsReached == 0) {
         if (IsPlayerOnOtherSide() != 0) {
-            SlotPlayer *v1 = GetObjectBySlot(0);
+            SlotPlayer *slotPlayer = GetObjectBySlot(0);
             func_02006740();
             mPathProgressTracker.RefreshProgressFromPosition();
             mFlight.mIsVisible = 1;
-            StartSoundId(SE_SYS_MID_POINT, &v1->mPos);
+            StartSoundId(SE_SYS_MID_POINT, &slotPlayer->mPos);
             mIsReached = 1;
             mAlwaysInView = 1;
             mDefeated = 1;
@@ -175,9 +175,9 @@ BOOL CheckpointFlag::AdvanceNormalState() {
         }
     } else if (mFlight.AdvanceFlight() != 0) {
         RequestEndAndAdjustEntry(1);
-        return 1;
+        return TRUE;
     }
-    return 1;
+    return TRUE;
 }
 
 s32 CheckpointFlag::DrawObject() {

@@ -61,8 +61,8 @@ BOOL PukupukuCreator::IsInsideRect(SlotPlayer *player) {
     return FALSE;
 }
 
-static inline SlotPlayer *func_ov025_0213c544_inline(u32 a) {
-    return GetObjectBySlot(a);
+static inline SlotPlayer *func_ov025_0213c544_inline(u32 slotIndex) {
+    return GetObjectBySlot(slotIndex);
 }
 
 void PukupukuCreator::CreateChildAtRightEdge(SlotPlayer *player, s32 childIndex) {
@@ -104,7 +104,7 @@ s32 PukupukuCreator::FindEmptyChildIndexAndClearEnded() {
         if (mChildIds[index] == 0) {
             break;
         }
-        if (FindObjectById(mChildIds[index]) == 0) {
+        if (FindObjectById(mChildIds[index]) == NULL) {
             mChildIds[index] = 0;
             break;
         }

@@ -22,35 +22,35 @@ s32 ObjCork::TryCreateModelsOrLocateTexture() {
     return mObjCorkNsbmd.InitModelRenderObject(FindSlotFileData(FILE_ENEMY_OBJ_CORK_NSBMD), 0, 0) != 0;
 }
 
-BOOL ObjCork::SetCurrentFunc(Unk021749a4Fn newFunc, s32 b) {
+BOOL ObjCork::SetCurrentFunc(Unk021749a4Fn newFunc, s32 funcArgument) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
             mCurrentFuncStep = -1;
-            (this->*mCurrentFunc)(b);
+            (this->*mCurrentFunc)(funcArgument);
         }
         mCurrentFunc = newFunc;
         mCurrentFuncStep = 0;
-        (this->*mCurrentFunc)(b);
+        (this->*mCurrentFunc)(funcArgument);
     }
     return TRUE;
 }
 
-void ObjCork::AdvanceCurrentFunc(s32 a) {
-    (this->*mCurrentFunc)(a);
+void ObjCork::AdvanceCurrentFunc(s32 funcArgument) {
+    (this->*mCurrentFunc)(funcArgument);
 }
 
 BOOL ObjCork::func_ov059_02174514(s32 a) {
-    s8 v1 = mCurrentFuncStep;
-    if (v1 == 0) {
-        mCurrentFuncStep = v1 + 1;
+    s8 step = mCurrentFuncStep;
+    if (step == 0) {
+        mCurrentFuncStep = step + 1;
     }
     return TRUE;
 }
 
 BOOL ObjCork::AdvanceMoveSpinAndEmit(s32 a) {
-    s8 v1 = mCurrentFuncStep;
-    if (v1 == 0) {
-        mCurrentFuncStep = v1 + 1;
+    s8 step = mCurrentFuncStep;
+    if (step == 0) {
+        mCurrentFuncStep = step + 1;
         mVelocity.x = 0;
         mVelocity.y = 0x8000;
         mVelocity.z = 0;
@@ -59,15 +59,15 @@ BOOL ObjCork::AdvanceMoveSpinAndEmit(s32 a) {
         mTargetVelocity.z = 0;
         mVerticalAcceleration = 0;
         StartSoundId(SE_OBJ_CORK_PON, &mPos);
-    } else if (v1 != -1) {
+    } else if (step != -1) {
         if (RequestEndIfOutOfBounds(0) != 0) {
             return TRUE;
         }
         AdvancePosByVelocity();
         mRotation.mAngleX = mRotation.mAngleX + 0x1000;
-        Vector v2 = mPos;
-        v2.y -= 0x18000;
-        mUnk_4f8 = KeepOrAddEmitterEntry(mUnk_4f8, 0x9a, v2, 0, 0, 0, 0);
+        Vector emitterPos = mPos;
+        emitterPos.y -= 0x18000;
+        mUnk_4f8 = KeepOrAddEmitterEntry(mUnk_4f8, 0x9a, emitterPos, 0, 0, 0, 0);
     }
     return TRUE;
 }

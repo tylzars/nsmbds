@@ -52,20 +52,20 @@ s32 WMaruta::Release() {
 void WMaruta::NotifyEndRequested() {}
 
 s32 WMaruta::DrawObject() {
-    Vector v1 = mPos;
-    Rotation v2 = mRotation;
-    CallWrapPositionFunc(&v1, &v2, 1);
-    WriteTranslationMatrix(&gScratchMatrix, v1.x, v1.y, v1.z);
-    ConcatRotationMatrixZ(&gScratchMatrix, v2.mAngleZ);
-    ConcatRotationMatrixX(&gScratchMatrix, v2.mAngleX);
-    ConcatRotationMatrixY(&gScratchMatrix, v2.mAngleY);
+    Vector drawPos = mPos;
+    Rotation drawRotation = mRotation;
+    CallWrapPositionFunc(&drawPos, &drawRotation, 1);
+    WriteTranslationMatrix(&gScratchMatrix, drawPos.x, drawPos.y, drawPos.z);
+    ConcatRotationMatrixZ(&gScratchMatrix, drawRotation.mAngleZ);
+    ConcatRotationMatrixX(&gScratchMatrix, drawRotation.mAngleX);
+    ConcatRotationMatrixY(&gScratchMatrix, drawRotation.mAngleY);
     mWMarutaNsbmd.mDrawMatrix = gScratchMatrix;
     mWMarutaNsbmd.DrawWithScale(&mScale);
     return TRUE;
 }
 
 BOOL WMaruta::AdvanceNormalState() {
-    if (mUnk_484.mFirstRider != 0) {
+    if (mUnk_484.mFirstRider != NULL) {
         if (mMoveSpeed < 0x400) {
             mMoveSpeed += 2;
             if (mMoveSpeed >= 0x80) {

@@ -26,8 +26,8 @@ Process *CreateGabon(void) {
     return new Gabon;
 }
 
-static inline BOOL func_ov082_0217a6ac_inline(GabonFn *a, GabonFn b) {
-    return *a == b;
+static inline BOOL func_ov082_0217a6ac_inline(GabonFn *currentFuncPtr, GabonFn expectedFunc) {
+    return *currentFuncPtr == expectedFunc;
 }
 
 BOOL Gabon::SetCurrentFunc(GabonFn newFunc) {
@@ -263,20 +263,20 @@ BOOL Gabon::AdvanceNormalState() {
     return TRUE;
 }
 
-void Gabon::ResolveContactWithPlayer(Collider *a, ReactiveObject *b) {
-    u8 contactSide = (a->mHalfOverlapColumns[0] & 0x80000000) >> 31;
-    s32 v2 = ResolveStompContact(a, 0x480, 1, 0);
-    switch (v2) {
+void Gabon::ResolveContactWithPlayer(Collider *collider, ReactiveObject *otherObject) {
+    u8 contactSide = (collider->mHalfOverlapColumns[0] & 0x80000000) >> 31;
+    s32 stompResult = ResolveStompContact(collider, 0x480, 1, 0);
+    switch (stompResult) {
         case 1:
-            mOwnerSlot = b->mOwnerSlot;
+            mOwnerSlot = otherObject->mOwnerSlot;
             mContactSide = contactSide;
             mPendingReactions = mPendingReactions | REACTIVE_OBJECT_REACTION_STOMP;
             return;
         case 0:
-            if (GetBlueShellSlideKind(b) == 1) {
+            if (GetBlueShellSlideKind(otherObject) == 1) {
                 return;
             }
-            TryResolveContactAndReflect(b);
+            TryResolveContactAndReflect(otherObject);
             return;
     }
 }
@@ -324,9 +324,9 @@ s32 Gabon::DrawObject() {
     mModel.DrawWithScale(&mDrawScale);
     mModel.TryGetNodePosition(7, &mThrowNodePos);
     MtxFx43 nodeMatrix;
-    Vec3 v3 = gGabonCarriedNodeOffset;
+    Vec3 carriedNodeOffset = gGabonCarriedNodeOffset;
     mModel.TryGetNodeMatrix(gGabonCarriedNodeByFacing[mFacing], &nodeMatrix);
-    MTX_MultVec43(&v3, &nodeMatrix, &mCarriedNodePos);
+    MTX_MultVec43(&carriedNodeOffset, &nodeMatrix, &mCarriedNodePos);
     if (mIsProjectileShown != 0 && mIsOutsideView == 0) {
         drawPos.x = mProjectilePos.x;
         drawPos.y = mProjectilePos.y;
@@ -386,7 +386,7 @@ void Gabon::AdvanceVisualsAfterMove() {
 }
 
 BOOL Gabon::RequestEndIfEveryPartOutside() {
-    s32 v3 = 0;
+    s32 outsideCount = 0;
     if (func_ov082_0217a6ac_inline(&mCurrentFunc, &Gabon::AdvanceHoldThenProjectileFlight) ||
         func_ov082_0217a6ac_inline(&mCurrentFunc, &Gabon::AdvanceTurnState)) {
         return RequestEndIfOutOfBounds(0);
@@ -404,7 +404,7 @@ BOOL Gabon::RequestEndIfEveryPartOutside() {
     bounds.mHalfHeight = mEndBoundsSize.mY << 11;
     if (IsBoundsOutsideEverySlotView(&mPos, &bounds, mContainingRectId) != 0 ||
         IsBoundsOutsideRectById(&mPos, &bounds, mContainingRectId) != 0) {
-        v3 = v3 + 1;
+        outsideCount = outsideCount + 1;
     }
     bounds.mOffsetX = mBoundsOffset.mX << 12;
     bounds.mOffsetY = mBoundsOffset.mY << 12;
@@ -412,9 +412,9 @@ BOOL Gabon::RequestEndIfEveryPartOutside() {
     bounds.mHalfHeight = 0x18000;
     if (IsBoundsOutsideEverySlotView(&mProjectilePos, &bounds, mContainingRectId) != 0 ||
         IsBoundsOutsideRectById(&mProjectilePos, &bounds, mContainingRectId) != 0) {
-        v3 = v3 + 1;
+        outsideCount = outsideCount + 1;
     }
-    if (v3 != 2) {
+    if (outsideCount != 2) {
         return FALSE;
     }
     RequestEndAndAdjustEntry(mDefeated);
