@@ -79,26 +79,26 @@ s32 TimedBump::TryInitOnCreate() {
     mBumpKind = (initWord >> 24) & 3;
     mPos.x += 0x8000;
     mPos.y -= 0x10000;
-    mMainTileContact.SetBoundsFromObject(this, 0, &gTimedBumpBounds, 0, 0);
+    mMainTileContact.SetBoundsFromObject(this, NULL, &gTimedBumpBounds, NULL, NULL);
     u8 slotIndex = (initWord >> 16) & 3;
     s8 ownerSlot = slotIndex;
     mOwnerSlot = ownerSlot;
     mMainTileContact.mOwnerSlot = ownerSlot;
-    BOOL v5 = FALSE;
+    BOOL isSlotPowerGiant = FALSE;
     if (slotIndex != 3) {
         BOOL isGiant = GetObjectBySlot(slotIndex)->mPower == SLOT_PLAYER_STATE_POWER_GIANT;
         if (isGiant) {
-            v5 = TRUE;
+            isSlotPowerGiant = TRUE;
         }
     }
-    u16 v6 = 0;
-    if (v5) {
-        v6 = 2;
+    u16 giantAndRandomBits = 0;
+    if (isSlotPowerGiant) {
+        giantAndRandomBits = 2;
     }
     if (AdvanceRandomAndSetCallerWrapper() & 0x80000000) {
-        v6 = v6 + 1;
+        giantAndRandomBits = giantAndRandomBits + 1;
     }
-    mUnk_4e0 = v6;
+    mUnk_4e0 = giantAndRandomBits;
     mCurrentFuncSlot = 4;
     mInList = 0;
     mChainCount = 1;
@@ -112,7 +112,7 @@ s32 TimedBump::TryInitOnCreate() {
             mBoundsScale.z = mScale.z;
             mBoundsRecord.mTopContactFunc = RecordContactSlotAndStrikeObject;
             mBoundsRecord.mUndersideContactFunc = (BoundsContactFn) RecordStrikerSlotAndStartBump;
-            mBoundsRecord.mSideContactFunc = 0;
+            mBoundsRecord.mSideContactFunc = NULL;
             mBoundsRecord.mLeft = -0x8000;
             mBoundsRecord.mTop = 0x10000;
             mBoundsRecord.mRight = 0x8000;

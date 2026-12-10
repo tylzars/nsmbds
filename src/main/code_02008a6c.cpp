@@ -166,13 +166,13 @@ ArchiveSlot gArchiveSlots[48] = {
 };
 
 void LoadOverlayOrHalt(u32 overlayId) {
-    BOOL t;
+    BOOL isMultibootChild;
 
     if (TryLoadOverlayAndCountReference(overlayId)) {
         return;
     }
-    t = SYSTEM_WORK_PTR->mWmBootBuf.mBootType == BOOT_INFO_BOOT_TYPE_MULTIBOOT_CHILD;
-    if (t) {
+    isMultibootChild = SYSTEM_WORK_PTR->mWmBootBuf.mBootType == BOOT_INFO_BOOT_TYPE_MULTIBOOT_CHILD;
+    if (isMultibootChild) {
         OS_ExitThread();
     } else {
         HaltWithRegisters();
@@ -184,7 +184,7 @@ void DecrementOverlayCountOrHalt(s32 overlayId) {
     u32 i;
     LoadedOverlay *entry;
 
-    foundEntry = 0;
+    foundEntry = NULL;
     entry = gLoadedOverlays;
     for (i = 0; i < 16; i++, entry++) {
         if (entry->mOverlayId == overlayId) {
@@ -192,20 +192,20 @@ void DecrementOverlayCountOrHalt(s32 overlayId) {
             foundEntry = entry;
         }
     }
-    if (foundEntry == 0) {
+    if (foundEntry == NULL) {
         HaltWithRegisters();
     }
 }
 
 void InitLoadedOverlays(void) {
     u32 i;
-    LoadedOverlay *p;
+    LoadedOverlay *entry;
 
-    p = gLoadedOverlays;
-    for (i = 0; i < 16; i++, p++) {
-        p->mOverlayId = -1;
-        p->mAddress = 0;
-        p->mSize = 0;
+    entry = gLoadedOverlays;
+    for (i = 0; i < 16; i++, entry++) {
+        entry->mOverlayId = -1;
+        entry->mAddress = 0;
+        entry->mSize = 0;
     }
 }
 
@@ -226,7 +226,7 @@ void InitFileSystem(void) {
 
 BOOL SetFileIdCount(u16 fileCount) {
     data_02085d00 = fileCount;
-    return 1;
+    return TRUE;
 }
 
 void RefreshFileIdOffset(s32 fileIndex, s32 tableId) {
@@ -236,10 +236,10 @@ void RefreshFileIdOffset(s32 fileIndex, s32 tableId) {
 }
 
 u32 ComputeFileTableId(u32 fileId) {
-    BOOL t;
+    BOOL isLinkSession;
     if (fileId & 0xffff0000) {
-        t = gLinkSessionKind != 0;
-        if (t) {
+        isLinkSession = gLinkSessionKind != 0;
+        if (isLinkSession) {
             fileId >>= 16;
         } else {
             fileId &= 0xffff;
@@ -255,34 +255,35 @@ u16 GetFileIdByPath(u32 path) {
     return id.mFileId;
 }
 
-void *LoadArchiveFromFile(const char *a, const char *b, Heap *c, s32 d) {
-    FSFile f;
-    void *r;
-    void *m;
-    void *p;
-    u32 s;
-    u32 n;
+void *LoadArchiveFromFile(const char *archiveName, const char *filePath, Heap *heap, s32 alignment) {
+    FSFile file;
+    void *result;
+    void *archiveBlock;
+    void *fileBuffer;
+    u32 fileSize;
+    u32 alignedSize;
 
-    r = 0;
-    FS_InitFile(&f);
-    OpenFileOrHalt(&f, (const u8 *) b);
-    s = f.mProp.w.mUnk_08 - f.mProp.w.mUnk_04;
-    n = (s + 15) & ~15;
-    m = AllocFromHeapExWrapper(c, n + 0x70, d);
-    p = (u8 *) m + 0x70;
-    FlushCacheRangeOrAll(p, n);
-    if (s == ReadFileOrHalt(&f, p, s) && ArchiveLoadFromMemory((struct NNSFndArchive *) m, (const u8 *) a, p)) {
-        r = m;
+    result = NULL;
+    FS_InitFile(&file);
+    OpenFileOrHalt(&file, (const u8 *) filePath);
+    fileSize = file.mProp.w.mUnk_08 - file.mProp.w.mUnk_04;
+    alignedSize = (fileSize + 15) & ~15;
+    archiveBlock = AllocFromHeapExWrapper(heap, alignedSize + 0x70, alignment);
+    fileBuffer = (u8 *) archiveBlock + 0x70;
+    FlushCacheRangeOrAll(fileBuffer, alignedSize);
+    if (fileSize == ReadFileOrHalt(&file, fileBuffer, fileSize) &&
+        ArchiveLoadFromMemory((struct NNSFndArchive *) archiveBlock, (const u8 *) archiveName, fileBuffer)) {
+        result = archiveBlock;
     } else {
-        FreeToHeapWrapper(c, m);
+        FreeToHeapWrapper(heap, archiveBlock);
     }
-    FS_CloseFile(&f);
-    return r;
+    FS_CloseFile(&file);
+    return result;
 }
 
-void UnloadArchiveAndFree(void *a, Heap *b) {
-    ArchiveUnload((struct NNSFndArchive *) a);
-    FreeToHeapWrapper(b, a);
+void UnloadArchiveAndFree(void *archive, Heap *heap) {
+    ArchiveUnload((struct NNSFndArchive *) archive);
+    FreeToHeapWrapper(heap, archive);
 }
 
 BOOL TryLoadArchiveSlot(u32 slotIndex, s32 alignmentSelector, Heap *heap) {
@@ -291,10 +292,10 @@ BOOL TryLoadArchiveSlot(u32 slotIndex, s32 alignmentSelector, Heap *heap) {
     s32 alignment;
 
     slot = &gArchiveSlots[slotIndex];
-    if (heap == 0) {
+    if (heap == NULL) {
         heap = gMainHeap;
     }
-    if (slot->mMemorySource != 0) {
+    if (slot->mMemorySource != NULL) {
         slot->mHeap = heap;
         archiveBlock = AllocFromHeapExWrapper(slot->mHeap, 0x70, 16);
         if (ArchiveLoadFromMemory((struct NNSFndArchive *) archiveBlock, (const u8 *) slot->mArchiveName,
@@ -302,12 +303,12 @@ BOOL TryLoadArchiveSlot(u32 slotIndex, s32 alignmentSelector, Heap *heap) {
             slot->mArchive = archiveBlock;
         } else {
             FreeToHeapWrapper(slot->mHeap, archiveBlock);
-            slot->mHeap = 0;
-            return 0;
+            slot->mHeap = NULL;
+            return FALSE;
         }
-        return 1;
+        return TRUE;
     }
-    if (slot->mArchive == 0) {
+    if (slot->mArchive == NULL) {
         if (alignmentSelector <= 0) {
             alignment = -16;
         } else {
@@ -317,7 +318,7 @@ BOOL TryLoadArchiveSlot(u32 slotIndex, s32 alignmentSelector, Heap *heap) {
         FS_ChangeDir((const u8 *) "/ARCHIVE");
         slot->mArchive = LoadArchiveFromFile(slot->mArchiveName, slot->mFilePath, slot->mHeap, alignment);
     }
-    return slot->mArchive != 0;
+    return slot->mArchive != NULL;
 }
 
 BOOL TryLoadArchiveSlotNegativeAlignment(u32 slotIndex, Heap *heap) {
@@ -331,23 +332,23 @@ BOOL TryLoadArchiveSlotPositiveAlignment(u32 slotIndex, Heap *heap) {
 BOOL TryLoadArchiveSlotList(const s32 *slotList, s32 alignmentSelector, Heap *heap) {
     while (*slotList != '/') {
         if (!TryLoadArchiveSlot(*slotList, alignmentSelector, heap)) {
-            return 0;
+            return FALSE;
         }
         slotList++;
     }
-    return 1;
+    return TRUE;
 }
 
 void UnloadArchiveSlot(u32 slotIndex) {
     ArchiveSlot *slot;
 
     slot = &gArchiveSlots[slotIndex];
-    if (slot->mArchive == 0) {
+    if (slot->mArchive == NULL) {
         return;
     }
     UnloadArchiveAndFree(slot->mArchive, slot->mHeap);
-    slot->mArchive = 0;
-    slot->mHeap = 0;
+    slot->mArchive = NULL;
+    slot->mHeap = NULL;
 }
 
 void UnloadArchiveSlotList(const s32 *slotList) {
@@ -363,22 +364,22 @@ void UnloadArchiveSlotsLoadedFromFile(void) {
     void *z;
 
     slot = gArchiveSlots;
-    z = 0;
+    z = NULL;
     for (i = 0; i < 48; i++, slot++) {
-        if (slot->mMemorySource == 0 && slot->mArchive != 0) {
+        if (slot->mMemorySource == NULL && slot->mArchive != NULL) {
             UnloadArchiveAndFree(slot->mArchive, slot->mHeap);
             slot->mArchive = z;
         }
     }
 }
 
-BOOL TryReloadArchiveSlotList(s32 *a, s32 *b, s32 alignmentSelector, Heap *heap) {
-    while (*a != '/' && *b != '/' && *a == *b) {
-        a++;
-        b++;
+BOOL TryReloadArchiveSlotList(s32 *slotListToLoad, s32 *slotListToUnload, s32 alignmentSelector, Heap *heap) {
+    while (*slotListToLoad != '/' && *slotListToUnload != '/' && *slotListToLoad == *slotListToUnload) {
+        slotListToLoad++;
+        slotListToUnload++;
     }
-    UnloadArchiveSlotList(b);
-    return TryLoadArchiveSlotList(a, alignmentSelector, heap);
+    UnloadArchiveSlotList(slotListToUnload);
+    return TryLoadArchiveSlotList(slotListToLoad, alignmentSelector, heap);
 }
 
 void UnloadLookupLoadedArchive(void) {
@@ -389,65 +390,65 @@ void UnloadLookupLoadedArchive(void) {
     gLookupLoadedArchiveSlot = -1;
 }
 
-void *FindOrLoadArchiveFile(u32 a) {
+void *FindOrLoadArchiveFile(u32 fileId) {
     u32 i;
-    ArchiveSlot *p;
+    ArchiveSlot *slot;
 
-    if (a < 0x8000) {
-        return 0;
+    if (fileId < 0x8000) {
+        return NULL;
     }
-    p = gArchiveSlots;
-    for (i = 0; i < 48; i++, p++) {
-        if (p->mFirstFileId <= a && a < p->mEndFileId) {
-            if (p->mArchive == 0) {
-                if (TryLoadArchiveSlotNegativeAlignment(i, 0)) {
+    slot = gArchiveSlots;
+    for (i = 0; i < 48; i++, slot++) {
+        if (slot->mFirstFileId <= fileId && fileId < slot->mEndFileId) {
+            if (slot->mArchive == NULL) {
+                if (TryLoadArchiveSlotNegativeAlignment(i, NULL)) {
                     gLookupLoadedArchiveSlot = i;
                 }
-                if (p->mArchive == 0) {
+                if (slot->mArchive == NULL) {
                     HaltWithRegisters();
-                    return 0;
+                    return NULL;
                 }
             }
-            return NNS_FndGetArchiveFileByIndex((struct NNSFndArchive *) p->mArchive, a - p->mFirstFileId);
+            return NNS_FndGetArchiveFileByIndex((struct NNSFndArchive *) slot->mArchive, fileId - slot->mFirstFileId);
         }
     }
     HaltWithRegisters();
-    return 0;
+    return NULL;
 }
 
-BOOL OpenFileByIdOrHalt(FSFile *a, u32 b) {
-    BOOL r;
+BOOL OpenFileByIdOrHalt(FSFile *file, u32 fileId) {
+    BOOL result;
     u32 i;
-    ArchiveSlot *p;
+    ArchiveSlot *slot;
     FSFileID id;
 
-    r = 0;
-    FS_InitFile(a);
-    if (b < 0x8000) {
-        id = ComputeRomFileId(b);
-        r = OpenFileFastOrHalt(a, id);
+    result = FALSE;
+    FS_InitFile(file);
+    if (fileId < 0x8000) {
+        id = ComputeRomFileId(fileId);
+        result = OpenFileFastOrHalt(file, id);
     } else {
-        p = gArchiveSlots;
-        for (i = 0; i < 48; i++, p++) {
-            if (p->mFirstFileId <= b && b < p->mEndFileId) {
-                if (p->mArchive == 0) {
-                    if (TryLoadArchiveSlotNegativeAlignment(i, 0)) {
+        slot = gArchiveSlots;
+        for (i = 0; i < 48; i++, slot++) {
+            if (slot->mFirstFileId <= fileId && fileId < slot->mEndFileId) {
+                if (slot->mArchive == NULL) {
+                    if (TryLoadArchiveSlotNegativeAlignment(i, NULL)) {
                         gLookupLoadedArchiveSlot = i;
                     }
-                    if (p->mArchive == 0) {
+                    if (slot->mArchive == NULL) {
                         HaltWithRegisters();
-                        return 0;
+                        return FALSE;
                     }
                 }
-                r = func_02056a5c(a, (struct NNSFndArchive *) p->mArchive, b - p->mFirstFileId);
+                result = func_02056a5c(file, (struct NNSFndArchive *) slot->mArchive, fileId - slot->mFirstFileId);
                 break;
             }
         }
     }
-    if (r == 0) {
+    if (result == 0) {
         HaltWithRegisters();
     }
-    return r;
+    return result;
 }
 
 FSFileID ComputeRomFileId(u32 fileId) {
@@ -462,35 +463,35 @@ BOOL DoesStartWithLz77Signature(void *data) {
     return memcmp((const u8 *) data, (const u8 *) "LZ77", 4) == 0;
 }
 
-s32 ReadOpenFileToBuffer(FSFile *a, void *b, u32 c) {
-    u32 n;
-    s32 r;
+s32 ReadOpenFileToBuffer(FSFile *file, void *buffer, u32 sizeLimit) {
+    u32 readSize;
+    s32 readResult;
 
-    n = a->mProp.w.mUnk_08 - a->mProp.w.mUnk_04;
-    if (n > c) {
-        n = c;
+    readSize = file->mProp.w.mUnk_08 - file->mProp.w.mUnk_04;
+    if (readSize > sizeLimit) {
+        readSize = sizeLimit;
     }
-    FlushCacheRangeOrAll(b, n);
-    r = ReadFileOrHalt(a, b, n);
-    FS_CloseFile(a);
+    FlushCacheRangeOrAll(buffer, readSize);
+    readResult = ReadFileOrHalt(file, buffer, readSize);
+    FS_CloseFile(file);
     UnloadLookupLoadedArchive();
-    if (n != r) {
+    if (readSize != readResult) {
         return 0;
     }
-    DoesStartWithLz77Signature(b);
-    StoreCacheRangeOrAll(b, n);
-    return n;
+    DoesStartWithLz77Signature(buffer);
+    StoreCacheRangeOrAll(buffer, readSize);
+    return readSize;
 }
 
-s32 ReadFileIdToBuffer(FSFileID a, void *b, u32 c) {
-    FSFile f;
+s32 ReadFileIdToBuffer(FSFileID fileId, void *buffer, u32 sizeLimit) {
+    FSFile file;
 
-    FS_InitFile(&f);
-    if (!OpenFileFastOrHalt(&f, a)) {
+    FS_InitFile(&file);
+    if (!OpenFileFastOrHalt(&file, fileId)) {
         HaltWithRegisters();
         return 0;
     }
-    return ReadOpenFileToBuffer(&f, b, c);
+    return ReadOpenFileToBuffer(&file, buffer, sizeLimit);
 }
 
 s32 ReadFileByPathToBuffer(const u8 *path, void *buffer, u32 sizeLimit) {
@@ -500,79 +501,80 @@ s32 ReadFileByPathToBuffer(const u8 *path, void *buffer, u32 sizeLimit) {
     return ReadFileIdToBuffer(id, buffer, sizeLimit);
 }
 
-void *LoadOpenFileStreamed(FSFile *a, s32 b) {
-    void *r;
-    Heap *h;
-    void *m;
-    Heap *g;
+void *LoadOpenFileStreamed(FSFile *file, s32 shouldStoreCache) {
+    void *result;
+    Heap *destHeap;
+    void *tempBuffer;
+    Heap *mainHeap;
     u32 n;
-    u32 v1[2];
-    s32 s;
-    s32 t;
+    u32 headerWords[2];
+    s32 uncompressedSize;
+    s32 savedHeapBits;
     MIUncompContextLZ ctx;
-    s32 z;
+    s32 heapAllocatableSize;
     MIUncompContextLZ *c;
 
-    r = 0;
-    h = 0;
-    g = gMainHeap;
-    if (r == 0) {
-        h = gCurrentHeap;
+    result = NULL;
+    destHeap = NULL;
+    mainHeap = gMainHeap;
+    if (result == NULL) {
+        destHeap = gCurrentHeap;
     }
-    n = a->mProp.w.mUnk_08 - a->mProp.w.mUnk_04;
+    n = file->mProp.w.mUnk_08 - file->mProp.w.mUnk_04;
     if (n < 8) {
-        r = AllocFromHeapExWrapper(h, n, 4);
-        if (r != 0) {
-            ReadFileOrHalt(a, r, n);
+        result = AllocFromHeapExWrapper(destHeap, n, 4);
+        if (result != NULL) {
+            ReadFileOrHalt(file, result, n);
         }
-    } else if (ReadFileOrHalt(a, v1, 8) != -1) {
-        if (v1[0] == 0x37375a4c || v1[0] == 0x4c5a3737) {
-            s = v1[1] >> 8;
-            r = AllocFromHeapExWrapper(h, s, 4);
-            if (r != 0) {
-                t = ExchangeHeapBits(g, 0);
-                ExchangeHeapBits(g, t & ~HEAP_FLAG_HALT_ON_ZERO_RESULT);
-                m = AllocFromHeapExWrapper(g, n - 4, -4);
-                if (m != 0) {
-                    MI_CpuCopy8(&v1[1], m, 4);
+    } else if (ReadFileOrHalt(file, headerWords, 8) != -1) {
+        if (headerWords[0] == 0x37375a4c || headerWords[0] == 0x4c5a3737) {
+            uncompressedSize = headerWords[1] >> 8;
+            result = AllocFromHeapExWrapper(destHeap, uncompressedSize, 4);
+            if (result != NULL) {
+                savedHeapBits = ExchangeHeapBits(mainHeap, 0);
+                ExchangeHeapBits(mainHeap, savedHeapBits & ~HEAP_FLAG_HALT_ON_ZERO_RESULT);
+                tempBuffer = AllocFromHeapExWrapper(mainHeap, n - 4, -4);
+                if (tempBuffer != NULL) {
+                    MI_CpuCopy8(&headerWords[1], tempBuffer, 4);
                     DC_StoreAll();
                     DC_FlushAll();
-                    if (ReadFileOrHalt(a, (u8 *) m + 4, n - 8) != -1) {
-                        MI_UncompressLZ8(m, r);
+                    if (ReadFileOrHalt(file, (u8 *) tempBuffer + 4, n - 8) != -1) {
+                        MI_UncompressLZ8(tempBuffer, result);
                     }
                 } else {
-                    z = GetHeapAllocatableSize(g, -4);
-                    m = AllocFromHeapExWrapper(g, z, -4);
-                    if (m != 0) {
-                        MI_InitUncompContextLZ(&ctx, (u8 *) r, (MICompressionHeader *) &v1[1]);
+                    heapAllocatableSize = GetHeapAllocatableSize(mainHeap, -4);
+                    tempBuffer = AllocFromHeapExWrapper(mainHeap, heapAllocatableSize, -4);
+                    if (tempBuffer != NULL) {
+                        MI_InitUncompContextLZ(&ctx, (u8 *) result, (MICompressionHeader *) &headerWords[1]);
                         c = &ctx;
-                        s32 w;
-                        while ((w = ReadFileOrHalt(a, m, z)) != -1 && MI_ReadUncompLZ8(c, m, w) != 0) {
+                        s32 chunkBytesRead;
+                        while ((chunkBytesRead = ReadFileOrHalt(file, tempBuffer, heapAllocatableSize)) != -1 &&
+                               MI_ReadUncompLZ8(c, tempBuffer, chunkBytesRead) != 0) {
                         }
                     }
                 }
-                if (m != 0) {
-                    FreeToHeapWrapper(g, m);
+                if (tempBuffer != NULL) {
+                    FreeToHeapWrapper(mainHeap, tempBuffer);
                 }
-                ExchangeHeapBits(g, t);
-                n = s;
+                ExchangeHeapBits(mainHeap, savedHeapBits);
+                n = uncompressedSize;
             }
         } else {
-            r = AllocFromHeapExWrapper(h, n, 4);
-            if (r != 0) {
-                MI_CpuCopy8(v1, r, 8);
-                ReadFileOrHalt(a, (u8 *) r + 8, n - 8);
+            result = AllocFromHeapExWrapper(destHeap, n, 4);
+            if (result != NULL) {
+                MI_CpuCopy8(headerWords, result, 8);
+                ReadFileOrHalt(file, (u8 *) result + 8, n - 8);
             }
         }
     }
-    if (a->mError != 0 && r != 0) {
-        FreeToHeapWrapper(h, r);
-        r = 0;
+    if (file->mError != 0 && result != NULL) {
+        FreeToHeapWrapper(destHeap, result);
+        result = NULL;
     }
-    FS_CloseFile(a);
+    FS_CloseFile(file);
     UnloadLookupLoadedArchive();
-    if (b != 0) {
-        StoreCacheRangeOrAll(r, n);
+    if (shouldStoreCache != 0) {
+        StoreCacheRangeOrAll(result, n);
     }
-    return r;
+    return result;
 }

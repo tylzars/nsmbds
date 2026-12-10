@@ -37,7 +37,7 @@ void func_ov000_020a140c(void);
 void OpenMenuPageAndWriteNumber(u32 tableIndex, u32 useOptionsLayout);
 void DrawChoicePanelByKind(void *a, s32 panelKind, s32 cursorRow);
 void CreateLinesCanvasForMenuPage(void);
-void UploadExtendedPalettes(u8 a);
+void UploadExtendedPalettes(u8 rectId);
 void func_ov000_020a16f0(void);
 void RestoreFramePaletteVramState(void);
 void RunCallbacksAndSavePaletteState(void);

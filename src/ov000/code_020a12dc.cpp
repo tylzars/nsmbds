@@ -70,8 +70,8 @@ static inline BOOL func_ov000_020a1d3c_inline2() {
 
 inline Vector::Vector() {}
 
-static inline BOOL func_ov000_020a1758_inline(s32 a) {
-    return a != 0;
+static inline BOOL func_ov000_020a1758_inline(s32 linkSessionKind) {
+    return linkSessionKind != 0;
 }
 
 CourseScene *CreateCourseScene(void) {
@@ -84,7 +84,7 @@ void CourseScene::DrawCounters() {
     }
     BOOL isLinkSession = gLinkSessionKind != 0;
     if (isLinkSession) {
-        AddMainOamEntriesAtEntryPos(10, data_ov052_0215c178, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+        AddMainOamEntriesAtEntryPos(10, data_ov052_0215c178, 0, 0, 0, 0, 0, NULL, 0, 0, 0);
         return;
     }
     if (!(data_02085acc & 0x20)) {
@@ -97,8 +97,8 @@ void CourseScene::DrawCounters() {
                 mCounterOffset += 2;
             }
         }
-        AddMainOamEntriesAtEntryPos(0, &gCoinDigitEntries, 0, 0, 0, 0, 0, 0, 0, 0, mCounterOffset);
-        AddMainOamEntriesAtEntryPos(1, &gSecondsDigitEntries, 0, 0, 0, 0, 0, 0, 0, 0, mCounterOffset);
+        AddMainOamEntriesAtEntryPos(0, &gCoinDigitEntries, 0, 0, 0, 0, 0, NULL, 0, 0, mCounterOffset);
+        AddMainOamEntriesAtEntryPos(1, &gSecondsDigitEntries, 0, 0, 0, 0, 0, NULL, 0, 0, mCounterOffset);
         return;
     }
     if (data_02085a9c != 23) {
@@ -116,7 +116,7 @@ void CourseScene::DrawCounters() {
         entries = &gCourseValueThreeDigitEntries;
         entryIndex = 2;
     }
-    AddMainOamEntriesAtEntryPos(entryIndex, entries, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+    AddMainOamEntriesAtEntryPos(entryIndex, entries, 0, 0, 0, 0, 0, NULL, 0, 0, 0);
     if (entryIndex != 2) {
         return;
     }
@@ -132,7 +132,7 @@ void CourseScene::DrawCounters() {
     s32 pulseHeight = (s32) (((s64) data_02080304[(mPulseAngle >> 4) * 2] * 0x260 + 0x800) >> 12) + 0x1180;
     mPulseScale.mX = pulseHeight;
     mPulseScale.mY = pulseHeight;
-    AddMainOamEntriesAtEntryPos(5, &data_ov054_0216ec70, 0, 0, 0, (s32) &mPulseScale, 0, 0, 0, 0, 0);
+    AddMainOamEntriesAtEntryPos(5, &data_ov054_0216ec70, 0, 0, 0, (s32) &mPulseScale, 0, NULL, 0, 0, 0);
 }
 
 void CourseScene::RefreshCounterDigits() {
@@ -161,7 +161,7 @@ void CourseScene::RefreshCounterDigits() {
             mDecrementTimer = 4;
         } else {
             mDecrementTimer -= 1;
-            StartSoundId(SE_SYS_STAR_COIN_DEC, 0);
+            StartSoundId(SE_SYS_STAR_COIN_DEC, NULL);
         }
     }
     if (mDisplayedValue < 100) {
@@ -206,8 +206,8 @@ s32 CourseScene::TryInitOnCreate() {
         }
     }
     func_0200e7b8(0);
-    BOOL h = gLinkSessionKind != 0;
-    if (h) {
+    BOOL hasLinkSessionKind = gLinkSessionKind != 0;
+    if (hasLinkSessionKind) {
         func_02012768();
         mUnk_60 = 8;
     }
@@ -257,8 +257,8 @@ void InitMainScreenVram(void) {
 
 void func_ov000_020a3114(void) {
     func_0201f624(data_02085a94, 1);
-    BOOL e = gLinkSessionKind != 0;
-    if (e) {
+    BOOL isLinkSession = gLinkSessionKind != 0;
+    if (isLinkSession) {
         ResetPathProgress();
         RefreshPathLengths();
         RefreshPathOffsetsAndTotal();
@@ -300,8 +300,8 @@ s32 CourseScene::Release() {
     if (a == 9) {
         CopyGameCountersToCache();
     }
-    BOOL e = gLinkSessionKind != 0;
-    if (e) {
+    BOOL isLinkSession = gLinkSessionKind != 0;
+    if (isLinkSession) {
         ReleaseAlternateFilesAndResetTempo();
         if (mExitRequested != 0) {
             ReleaseAllSlotFilesInBothSets();
@@ -315,8 +315,8 @@ s32 CourseScene::Release() {
         }
     }
     StopSubBgScrollWrites();
-    BOOL g = gLinkSessionKind != 0;
-    if (g) {
+    BOOL hasLinkSessionKind = gLinkSessionKind != 0;
+    if (hasLinkSessionKind) {
         UnloadEntryArchiveSlot();
     }
     gSleepFlags &= ~0x80;
@@ -468,7 +468,7 @@ void CourseScene::AdvanceActiveState() {
                     } else if (((gTimeRemaining + 0xfff) >> 12) <= 100) {
                         if (gTempoRatio != 0x166) {
                             TrySetTempoRatio(0x166);
-                            StartSoundId(SE_SYS_HURRY_UP, 0);
+                            StartSoundId(SE_SYS_HURRY_UP, NULL);
                         }
                     }
                 }
@@ -510,7 +510,7 @@ void CourseScene::AdvanceActiveState() {
     if (openRequested != 0) {
         if (data_ov000_020ca884 == 0) {
             func_0204e47c(1);
-            StartSoundId(SE_SYS_PAUSE, 0);
+            StartSoundId(SE_SYS_PAUSE, NULL);
         }
         openRequested = 1;
         gMenuOpen = 1;
@@ -615,18 +615,18 @@ void CourseScene::AdvancePauseMenuState() {
                     u16 repeatBits = gRepeatBits[mMenuSlot];
                     if (repeatBits & 0x80) {
                         if (gMenuCursorRow < 1) {
-                            StartSoundId(SE_SYS_CURSOR, 0);
+                            StartSoundId(SE_SYS_CURSOR, NULL);
                             gMenuCursorRow++;
                         }
                     } else if (repeatBits & 0x40) {
                         if (gMenuCursorRow != 0) {
-                            StartSoundId(SE_SYS_CURSOR, 0);
+                            StartSoundId(SE_SYS_CURSOR, NULL);
                             gMenuCursorRow--;
                         }
                     }
                     u16 pressedBits = data_02087650[mMenuSlot].mPressedBits;
                     if (pressedBits & 1) {
-                        StartSoundId(SE_SYS_DECIDE, 0);
+                        StartSoundId(SE_SYS_DECIDE, NULL);
                         if (gMenuCursorRow == 0) {
                             mCloseRequested = 1;
                         } else {
@@ -642,12 +642,12 @@ void CourseScene::AdvancePauseMenuState() {
                     u16 repeatBits = gRepeatBits[mMenuSlot];
                     if (((repeatBits & 0x10) && gMenuChoiceIndex == 0) ||
                         ((repeatBits & 0x20) && gMenuChoiceIndex == 1)) {
-                        StartSoundId(SE_SYS_CURSOR, 0);
+                        StartSoundId(SE_SYS_CURSOR, NULL);
                         gMenuChoiceIndex ^= 1;
                     }
                     u16 pressedBits = data_02087650[mMenuSlot].mPressedBits;
                     if (pressedBits & 1) {
-                        StartSoundId(SE_SYS_DECIDE, 0);
+                        StartSoundId(SE_SYS_DECIDE, NULL);
                         if (gMenuChoiceIndex == 0) {
                             if (func_ov000_020a1d3c_inline2()) {
                                 if (func_02046c5c()) {
@@ -671,7 +671,7 @@ void CourseScene::AdvancePauseMenuState() {
                             gMenuPage = 0;
                         }
                     } else if (pressedBits & 2) {
-                        StartSoundId(SE_SYS_DECIDE, 0);
+                        StartSoundId(SE_SYS_DECIDE, NULL);
                         gMenuPage = 0;
                     }
                     break;
@@ -683,7 +683,7 @@ void CourseScene::AdvancePauseMenuState() {
                     u16 repeatBits = gRepeatBits[0];
                     if (repeatBits & 0x80) {
                         if (gMenuCursorRow < 3) {
-                            StartSoundId(SE_SYS_CURSOR, 0);
+                            StartSoundId(SE_SYS_CURSOR, NULL);
                             gMenuCursorRow++;
                             if (gMenuCursorRow == 1) {
                                 if (gMenuSecondRowEnabled == 0) {
@@ -693,7 +693,7 @@ void CourseScene::AdvancePauseMenuState() {
                         }
                     } else if (repeatBits & 0x40) {
                         if (gMenuCursorRow != 0) {
-                            StartSoundId(SE_SYS_CURSOR, 0);
+                            StartSoundId(SE_SYS_CURSOR, NULL);
                             gMenuCursorRow--;
                             if (gMenuCursorRow == 1) {
                                 if (gMenuSecondRowEnabled == 0) {
@@ -707,7 +707,7 @@ void CourseScene::AdvancePauseMenuState() {
                         if (gMenuCursorRow == 0) {
                             mCloseRequested = 1;
                         } else {
-                            StartSoundId(SE_SYS_DECIDE, 0);
+                            StartSoundId(SE_SYS_DECIDE, NULL);
                             if (gMenuCursorRow == 1) {
                                 gMenuPage = 1;
                                 gMenuChoiceIndex = 1;
@@ -731,12 +731,12 @@ void CourseScene::AdvancePauseMenuState() {
                     u16 repeatBits = gRepeatBits[0];
                     if (((repeatBits & 0x10) && gMenuChoiceIndex == 0) ||
                         ((repeatBits & 0x20) && gMenuChoiceIndex == 1)) {
-                        StartSoundId(SE_SYS_CURSOR, 0);
+                        StartSoundId(SE_SYS_CURSOR, NULL);
                         gMenuChoiceIndex ^= 1;
                     }
                     u16 pressedBits = data_02087650[data_02087634].mPressedBits;
                     if (pressedBits & 1) {
-                        StartSoundId(SE_SYS_DECIDE, 0);
+                        StartSoundId(SE_SYS_DECIDE, NULL);
                         if (gMenuChoiceIndex == 0) {
                             if (gMenuPage == 1) {
                                 RequestFadeOutByFlags(4);
@@ -753,7 +753,7 @@ void CourseScene::AdvancePauseMenuState() {
                             gMenuPage = 0;
                         }
                     } else if (pressedBits & 2) {
-                        StartSoundId(SE_SYS_BACK, 0);
+                        StartSoundId(SE_SYS_BACK, NULL);
                         gMenuPage = 0;
                     }
                     break;
@@ -770,12 +770,12 @@ void CourseScene::AdvancePauseMenuState() {
                     u16 repeatBits = gRepeatBits[0];
                     if (((repeatBits & 0x10) && gMenuChoiceIndex == 0) ||
                         ((repeatBits & 0x20) && gMenuChoiceIndex == 1)) {
-                        StartSoundId(SE_SYS_CURSOR, 0);
+                        StartSoundId(SE_SYS_CURSOR, NULL);
                         gMenuChoiceIndex ^= 1;
                     }
                     u16 pressedBits = data_02087650[data_02087634].mPressedBits;
                     if (pressedBits & 1) {
-                        StartSoundId(SE_SYS_DECIDE, 0);
+                        StartSoundId(SE_SYS_DECIDE, NULL);
                         if (gMenuChoiceIndex == 0) {
                             gMenuChoiceAccepted = 1;
                         } else {
@@ -783,7 +783,7 @@ void CourseScene::AdvancePauseMenuState() {
                         }
                         mCloseRequested = 1;
                     } else if (pressedBits & 2) {
-                        StartSoundId(SE_SYS_BACK, 0);
+                        StartSoundId(SE_SYS_BACK, NULL);
                         gMenuChoiceAccepted = 0;
                         mCloseRequested = 1;
                     }
@@ -792,7 +792,7 @@ void CourseScene::AdvancePauseMenuState() {
                 case 8:
                 case 9:
                     if (data_02087650[data_02087634].mPressedBits & 1) {
-                        StartSoundId(SE_SYS_DECIDE, 0);
+                        StartSoundId(SE_SYS_DECIDE, NULL);
                         gMenuChoiceAccepted = 0;
                         mCloseRequested = 1;
                     }
@@ -808,7 +808,7 @@ void CourseScene::AdvancePauseMenuState() {
         data_ov000_020ca890 = 0;
         if (skipPauseSound == 0) {
             func_0204e47c(0);
-            StartSoundId(SE_SYS_PAUSE, 0);
+            StartSoundId(SE_SYS_PAUSE, NULL);
         }
         data_ov000_020ca884 = 0;
         mInputClearPending[mMenuSlot] = 1;
@@ -850,7 +850,7 @@ void CourseScene::AdvanceCourseEndState() {
     }
     if (gCourseEndFlags & 0x20000) {
         if (gTimeRemaining != 0) {
-            StartSoundIdUnlessRunning(SE_SYS_SLOT, 0);
+            StartSoundIdUnlessRunning(SE_SYS_SLOT, NULL);
             s32 bonusScore = 0;
             s32 drainCount = 0;
             do {
@@ -869,18 +869,20 @@ void CourseScene::AdvanceCourseEndState() {
     }
     if (gCourseEndFlags & 0x400) {
         gCourseEndFlags &= ~0x400;
-        Vector v2(0x80, gScaleLevelParams[GetCurrentSlotObject()->ComputeScaleLevel()].mFirstBannerY, 0);
+        Vector firstBannerPos(0x80, gScaleLevelParams[GetCurrentSlotObject()->ComputeScaleLevel()].mFirstBannerY, 0);
         if (gCourseEndFlags & (1 << gCurrentSlot)) {
             CreateWithStartValues(PROCESS_KIND_ROUND_BANNER,
-                                  ComputeCreateArgument(1, GetSlotCharacter(gCurrentSlot), 0), &v2, 0, 0, 0);
+                                  ComputeCreateArgument(1, GetSlotCharacter(gCurrentSlot), 0), &firstBannerPos, NULL,
+                                  NULL, NULL);
         }
     }
     if (gCourseEndFlags & 0x10000) {
         gCourseEndFlags &= ~0x10000;
-        Vector v3(0x80, gScaleLevelParams[GetCurrentSlotObject()->ComputeScaleLevel()].mSecondBannerY, 0);
+        Vector secondBannerPos(0x80, gScaleLevelParams[GetCurrentSlotObject()->ComputeScaleLevel()].mSecondBannerY, 0);
         if (!(gCourseEndFlags & (1 << gCurrentSlot))) {
             CreateWithStartValues(PROCESS_KIND_ROUND_BANNER,
-                                  ComputeCreateArgument(2, GetSlotCharacter(gCurrentSlot), 0), &v3, 0, 0, 0);
+                                  ComputeCreateArgument(2, GetSlotCharacter(gCurrentSlot), 0), &secondBannerPos, NULL,
+                                  NULL, NULL);
         }
     }
     if (gCourseEndFlags & 0x10) {
@@ -983,11 +985,11 @@ void func_ov000_020a16f0(void) {
     GetHeapAllocatableSizeWordAligned(gMainHeap);
 }
 
-void UploadExtendedPalettes(u8 a) {
-    s32 i = GetRectPaletteIndex(a);
-    UploadMainBgExtendedPalette(gExtendedPaletteFileIds[0][i], 0x4000);
-    UploadMainObjExtendedPalette(gExtendedPaletteFileIds[0][i], 0);
-    UploadMainObjExtendedPalette(gExtendedPaletteFileIds[1][i], 0x400);
+void UploadExtendedPalettes(u8 rectId) {
+    s32 rectPaletteIndex = GetRectPaletteIndex(rectId);
+    UploadMainBgExtendedPalette(gExtendedPaletteFileIds[0][rectPaletteIndex], 0x4000);
+    UploadMainObjExtendedPalette(gExtendedPaletteFileIds[0][rectPaletteIndex], 0);
+    UploadMainObjExtendedPalette(gExtendedPaletteFileIds[1][rectPaletteIndex], 0x400);
 }
 
 // Returns NULL when the layout id a is already stored; otherwise sets the layout from b and creates the canvas.
@@ -1071,10 +1073,10 @@ void func_ov000_020a140c(void) {
     if (func_ov000_020a1758_inline(gLinkSessionKind)) {
         return;
     }
-    u32 t = data_ov000_020ca8d0;
+    u32 flagBits = data_ov000_020ca8d0;
 
-    if (t & 0x2000) {
-        data_ov000_020ca8d0 = t & ~0x2000;
+    if (flagBits & 0x2000) {
+        data_ov000_020ca8d0 = flagBits & ~0x2000;
         gExecuteBlockedMask = 0;
     }
     data_ov000_020ca8d0 |= 0x4000;

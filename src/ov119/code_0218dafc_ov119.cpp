@@ -26,9 +26,9 @@ BOOL LoadPathWigglerFiles(void) {
 
 s32 PathWiggler::TryCreateModelsOrLocateTexture() {
     s32 i;
-    NNSG3dResFileHeader *v1 = FindSlotFileData(FILE_ENEMY_T_HEAD_NSBMD);
-    if (mTHeadNsbmdAndTHanachanHeadNsbca.TryInitModelAndAnm(v1, FindSlotFileData(FILE_ENEMY_T_HANACHAN_HEAD_NSBCA), 0,
-                                                            0, 0) == 0) {
+    NNSG3dResFileHeader *modelFileData = FindSlotFileData(FILE_ENEMY_T_HEAD_NSBMD);
+    if (mTHeadNsbmdAndTHanachanHeadNsbca.TryInitModelAndAnm(
+            modelFileData, FindSlotFileData(FILE_ENEMY_T_HANACHAN_HEAD_NSBCA), 0, 0, 0) == 0) {
         return FALSE;
     }
     mTHeadNsbmdAndTHanachanHeadNsbca.StartAnimation(0, 0, 0x800, 0);
@@ -109,10 +109,10 @@ s32 PathWiggler::TryInitOnCreate() {
         mPrevSegmentPos[i].x = mSegmentPos[i].x;
         mPrevSegmentPos[i].y = mSegmentPos[i].y;
         mPrevSegmentPos[i].z = mSegmentPos[i].z;
-        Vector v2 = ComputeVectorDifference(mSegmentPos[i], mPos);
-        mSegmentOffset[i].x = v2.x;
-        mSegmentOffset[i].y = v2.y;
-        mSegmentOffset[i].z = v2.z;
+        Vector offsetFromPos = ComputeVectorDifference(mSegmentPos[i], mPos);
+        mSegmentOffset[i].x = offsetFromPos.x;
+        mSegmentOffset[i].y = offsetFromPos.y;
+        mSegmentOffset[i].z = offsetFromPos.z;
     }
     mPendingReactions = 1;
     return TRUE;

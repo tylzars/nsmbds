@@ -72,7 +72,7 @@ extern "C" const s32 gScatterMaskByLevel[3] = {0x1fff, 0x3fff, 0x7fff};
 extern "C" const s32 gSideVelocityXByFacing[2] = {0x1000, -4096};
 CoinFn gStraightMoveFuncEntry;
 extern "C" const s16 gMoveAngleByIndex[4] = {0, 0x1000, 0x2000, 0};
-BoundsRecord gCoinBoundsRecord = {-0x8000, 0x10000, 0x8000, 0, NULL, (BoundsContactFn) TakeOnUndersideContact, 0};
+BoundsRecord gCoinBoundsRecord = {-0x8000, 0x10000, 0x8000, 0, NULL, (BoundsContactFn) TakeOnUndersideContact, NULL};
 extern "C" const s32 gSlideSpeedBySlope[5] = {0x800, 0x600, 0x400, 0x200, 0};
 CoinFn gMoveThenFallFuncEntry;
 extern "C" const TileBoundsRecord gCoinTopBounds = {0, 0, 0};
@@ -106,21 +106,21 @@ Process *CreateCoin(void) {
     return new Coin();
 }
 
-BOOL Coin::SetCurrentFunc(CoinFn *a) {
-    if (mCurrentFuncEntry != a) {
-        if (mCurrentFuncEntry != 0) {
+BOOL Coin::SetCurrentFunc(CoinFn *newFuncEntry) {
+    if (mCurrentFuncEntry != newFuncEntry) {
+        if (mCurrentFuncEntry != NULL) {
             mCurrentFuncStep = -1;
             (this->*(*mCurrentFuncEntry))();
         }
-        mCurrentFuncEntry = a;
+        mCurrentFuncEntry = newFuncEntry;
         mCurrentFuncStep = 0;
         (this->*(*mCurrentFuncEntry))();
     }
-    return 1;
+    return TRUE;
 }
 
 void Coin::AdvanceCurrentFuncOrDefault() {
-    if (mCurrentFuncEntry == 0) {
+    if (mCurrentFuncEntry == NULL) {
         SetCurrentFunc(&gStationaryFuncEntry);
     }
     (this->*(*mCurrentFuncEntry))();
@@ -151,10 +151,10 @@ BOOL Coin::TryEndIfCollected() {
             gTileMapView->MarkTileChanged(mTilePos.x >> 12, -(mTilePos.y >> 12));
         }
         this->RequestEnd();
-        return 1;
+        return TRUE;
     }
     mBounds.AddToList();
-    return 0;
+    return FALSE;
 }
 
 s32 Coin::ReactToHazard() {
@@ -284,7 +284,7 @@ BOOL Coin::AdvanceStationary() {
             }
         }
     }
-    return 1;
+    return TRUE;
 }
 
 BOOL Coin::AdvanceScatter() {
@@ -319,17 +319,17 @@ BOOL Coin::AdvanceScatter() {
                 mVelocity.z = 0;
             }
         }
-        mMainTileContact.SetBoundsFromObject(this, &gCoinTopBounds, &gCoinUndersideBounds, &gCoinSideBounds, 0);
+        mMainTileContact.SetBoundsFromObject(this, &gCoinTopBounds, &gCoinUndersideBounds, &gCoinSideBounds, NULL);
         mLandingCount = 0;
         mFlags |= 4;
     } else if (funcStep != -1) {
-        BOOL isRising = 0;
+        BOOL isRising = FALSE;
         if (mLandingCount == 0) {
             isRising = mVelocity.y > 0;
         }
         if (isRising == 0) {
             if (TryEndIfCollected()) {
-                return 1;
+                return TRUE;
             }
         }
         this->AdvanceVelocityY();
@@ -349,13 +349,13 @@ BOOL Coin::AdvanceScatter() {
         if (mMainTileContact.RefreshContactFlags(0)) {
             mVelocity.y = -0x2000;
         }
-        if (mMainTileContact.RefreshSideContactFlags(0, 0)) {
+        if (mMainTileContact.RefreshSideContactFlags(NULL, 0)) {
             mVelocity.x = -mVelocity.x;
         }
         RefreshFallSlowdownAndAddRipple(-0x280);
         AdvanceLifeTimerAndBlink();
     }
-    return 1;
+    return TRUE;
 }
 
 BOOL Coin::AdvanceScatterThenSlide() {
@@ -378,12 +378,12 @@ BOOL Coin::AdvanceScatterThenSlide() {
         mVelocity.y = 0;
         mVelocity.z = 0;
         mSpeedPerCall = 0;
-        mMainTileContact.SetBoundsFromObject(this, &gCoinTopBounds, 0, &gCoinSideBounds, 0);
+        mMainTileContact.SetBoundsFromObject(this, &gCoinTopBounds, NULL, &gCoinSideBounds, NULL);
         mLandingCount = 0;
         mFlags |= 4;
     } else if (funcStep != -1) {
         if (TryEndIfCollected()) {
-            return 1;
+            return TRUE;
         }
         ApproachTargetVelocityX();
         AdvanceVelocityY();
@@ -430,13 +430,13 @@ BOOL Coin::AdvanceScatterThenSlide() {
                 }
             }
         }
-        if (mMainTileContact.RefreshSideContactFlags(0, 0)) {
+        if (mMainTileContact.RefreshSideContactFlags(NULL, 0)) {
             mVelocity.x = -mVelocity.x;
         }
         RefreshFallSlowdownAndAddRipple(-0x280);
         AdvanceLifeTimerAndBlink();
     }
-    return 1;
+    return TRUE;
 }
 
 BOOL Coin::AdvanceDropFall() {
@@ -447,12 +447,12 @@ BOOL Coin::AdvanceDropFall() {
         mTargetVelocity.y = -0x8000;
         mTargetVelocity.z = 0;
         mVerticalAcceleration = -0x280;
-        mMainTileContact.SetBoundsFromObject(this, &gCoinTopBounds, 0, &gCoinSideBounds, 0);
+        mMainTileContact.SetBoundsFromObject(this, &gCoinTopBounds, NULL, &gCoinSideBounds, NULL);
         mFlags |= 4;
         mLandingCount = 0;
     } else if (funcStep != -1) {
         if (TryEndIfCollected()) {
-            return 1;
+            return TRUE;
         }
         this->AdvanceVelocityY();
         this->AdvancePositionByAngle();
@@ -469,13 +469,13 @@ BOOL Coin::AdvanceDropFall() {
                 mVelocity.x = 0;
             }
         }
-        if (mMainTileContact.RefreshSideContactFlags(0, 0)) {
+        if (mMainTileContact.RefreshSideContactFlags(NULL, 0)) {
             mVelocity.x = -mVelocity.x;
         }
         RefreshFallSlowdownAndAddRipple(-0x280);
         AdvanceLifeTimerAndBlink();
     }
-    return 1;
+    return TRUE;
 }
 
 BOOL Coin::AdvanceStraightMove() {
@@ -487,7 +487,7 @@ BOOL Coin::AdvanceStraightMove() {
         this->AdvancePosByVelocity();
         AdvancePulseScale();
     }
-    return 1;
+    return TRUE;
 }
 
 BOOL Coin::AdvanceAngledMoveWithTrail() {
@@ -520,11 +520,11 @@ BOOL Coin::AdvanceAngledMoveWithTrail() {
                 trailPos.x = trailHorizontal - gTrailOffsetXByCount[mTrailRemaining];
             }
             trailPos.y += gTrailOffsetYByCount[mTrailRemaining];
-            CreateWithStartValues(PROCESS_KIND_COIN, ((mTrailRemaining - 1) << 8) | 1, &trailPos, 0, 0, 0);
+            CreateWithStartValues(PROCESS_KIND_COIN, ((mTrailRemaining - 1) << 8) | 1, &trailPos, NULL, NULL, NULL);
             mTrailRemaining -= 1;
         }
     }
-    return 1;
+    return TRUE;
 }
 
 BOOL Coin::AdvanceUntilCreatorGone() {
@@ -532,11 +532,11 @@ BOOL Coin::AdvanceUntilCreatorGone() {
     if (funcStep == 0) {
         mCurrentFuncStep = funcStep + 1;
     } else if (funcStep != -1) {
-        if (FindObjectById((s32) mCreatorId) == 0) {
+        if (FindObjectById((s32) mCreatorId) == NULL) {
             SetCurrentFunc(&gMoveThenFallFuncEntry);
         }
     }
-    return 1;
+    return TRUE;
 }
 
 BOOL Coin::AdvanceMoveThenFall() {
@@ -548,7 +548,7 @@ BOOL Coin::AdvanceMoveThenFall() {
     } else if (funcStep != -1) {
         if (mBounds.mContactFlags & BOUNDS_CONTACT_FLAG_COIN_COLLECTED) {
             this->RequestEnd();
-            return 1;
+            return TRUE;
         }
         this->AdvancePosByVelocity();
         if (mMoveTimer != 0) {
@@ -563,7 +563,7 @@ BOOL Coin::AdvanceMoveThenFall() {
         }
         AdvancePulseScale();
     }
-    return 1;
+    return TRUE;
 }
 
 BOOL Coin::AdvanceCollectedThenAddCoin() {
@@ -604,7 +604,7 @@ BOOL Coin::AdvanceCollectedThenAddCoin() {
             this->RequestEnd();
         }
     }
-    return 1;
+    return TRUE;
 }
 
 BOOL Coin::AdvanceFallToFacingSide() {
@@ -618,14 +618,14 @@ BOOL Coin::AdvanceFallToFacingSide() {
         mVelocity.x = gSideVelocityXByFacing[mFacing];
         mVelocity.y = 0x3400;
         mVelocity.z = 0;
-        mMainTileContact.SetBoundsFromObject(this, &gCoinTopBounds, &gCoinUndersideBounds, &gCoinSideBounds, 0);
+        mMainTileContact.SetBoundsFromObject(this, &gCoinTopBounds, &gCoinUndersideBounds, &gCoinSideBounds, NULL);
         mLandingCount = 0;
         mCollisionActive = 0;
         mCollisionTimer = 6;
         mFlags |= 4;
     } else if (funcStep != -1) {
         if (TryEndIfCollected()) {
-            return 1;
+            return TRUE;
         }
         this->AdvanceVelocityY();
         this->AdvancePositionByAngle();
@@ -653,14 +653,14 @@ BOOL Coin::AdvanceFallToFacingSide() {
             if (mMainTileContact.RefreshContactFlags(0)) {
                 mVelocity.y = -0x2000;
             }
-            if (mMainTileContact.RefreshSideContactFlags(0, 0)) {
+            if (mMainTileContact.RefreshSideContactFlags(NULL, 0)) {
                 mVelocity.x = -mVelocity.x;
             }
             this->RefreshFallSlowdownAndAddRipple(-0x280);
         }
         AdvanceLifeTimerAndBlink();
     }
-    return 1;
+    return TRUE;
 }
 
 void Coin::InitPulseAndExtraScale() {
@@ -704,7 +704,7 @@ s32 Coin::TryInitOnCreate() {
     mScale.y = 0x1200;
     mScale.z = 0x1200;
     mPendingReactions = mPendingReactions & ~6;
-    mBounds.InitFromRecord(this, &gCoinBoundsRecord, 0x20000, 0, 0);
+    mBounds.InitFromRecord(this, &gCoinBoundsRecord, 0x20000, 0, NULL);
     if (mDepthIndex != 0) {
         mBounds.mDepthFilter = data_ov000_020c4ec0[mDepthIndex];
     } else {
@@ -843,12 +843,12 @@ BOOL Coin::AdvanceNormalState() {
     AdvanceExtraScale();
     this->RequestEndIfOutOfBounds(0);
     mBounds.RefreshBounds();
-    return 1;
+    return TRUE;
 }
 
 void Coin::DrawExtraEntry() {
     AddMainOamEntriesScrolled(data_ov011_0212f180[mFlickerIndex + 21], mPos.x, mPos.y + 0x8000, 0, 0, 3, &mExtraScale,
-                              0, 0, 0);
+                              0, NULL, 0);
 }
 
 s32 Coin::DrawObject() {
@@ -857,15 +857,15 @@ s32 Coin::DrawObject() {
     }
     if (mDrawPulsed != 0) {
         if (mExtraScaleEnabled == 0) {
-            u8 v1 = this->ComputeStateDrawFlags(0);
-            AddMainOamEntriesScrolled(data_ov011_0212f180[mDrawFrameIndex + 15], mPos.x, mPos.y + 0x8000, v1, 0, 3,
-                                      &mPulseScale, 0, 0, 0);
+            u8 pulseOamFlags = this->ComputeStateDrawFlags(0);
+            AddMainOamEntriesScrolled(data_ov011_0212f180[mDrawFrameIndex + 15], mPos.x, mPos.y + 0x8000, pulseOamFlags,
+                                      0, 3, &mPulseScale, 0, NULL, 0);
         } else {
             if (mFlickerIndex != 0) {
                 DrawExtraEntry();
             }
-            AddMainOamEntriesScrolled(data_ov011_0212f180[mDrawFrameIndex + 15], mPos.x, mPos.y + 0x8000, 0, 0, 3, 0, 0,
-                                      0, 0);
+            AddMainOamEntriesScrolled(data_ov011_0212f180[mDrawFrameIndex + 15], mPos.x, mPos.y + 0x8000, 0, 0, 3, NULL,
+                                      0, NULL, 0);
             if (mFlickerIndex == 0) {
                 DrawExtraEntry();
             }
@@ -877,26 +877,27 @@ s32 Coin::DrawObject() {
         } else {
             frameIndex = mDrawFrameIndex;
         }
-        u8 v3 = this->ComputeStateDrawFlags(0);
+        u8 oamFlags = this->ComputeStateDrawFlags(0);
         if (mKind == 0) {
             if (mDepthIndex != 0) {
-                v3 = 32;
+                oamFlags = 32;
             }
         }
-        AddMainOamEntriesScrolled(data_ov011_0212f180[frameIndex + 15], mPos.x, mPos.y + 0x8000, v3, 0, 3, 0, 0, 0, 0);
+        AddMainOamEntriesScrolled(data_ov011_0212f180[frameIndex + 15], mPos.x, mPos.y + 0x8000, oamFlags, 0, 3, NULL,
+                                  0, NULL, 0);
         if (gWrapLevel == 1) {
             Vector wrappedPos(mPos);
-            BOOL isWrapped = 0;
+            BOOL isWrapped = FALSE;
             if (wrappedPos.x < 0x8000) {
-                isWrapped = 1;
+                isWrapped = TRUE;
                 wrappedPos.x += 0x100000;
             } else if (wrappedPos.x > 0xf8000) {
                 wrappedPos.x -= 0x100000;
-                isWrapped = 1;
+                isWrapped = TRUE;
             }
             if (isWrapped) {
-                AddMainOamEntriesScrolled(data_ov011_0212f180[frameIndex + 15], wrappedPos.x, wrappedPos.y + 0x8000, v3,
-                                          0, 3, 0, 0, 0, 2);
+                AddMainOamEntriesScrolled(data_ov011_0212f180[frameIndex + 15], wrappedPos.x, wrappedPos.y + 0x8000,
+                                          oamFlags, 0, 3, NULL, 0, NULL, 2);
             }
         }
     }
@@ -905,16 +906,16 @@ s32 Coin::DrawObject() {
 
 void Coin::AdvanceVisualsAfterMove() {}
 
-void Process::func_ov010_020d823c(void *b) {
-    ((Coin *) this)->mCreatorId = b;
+void Process::func_ov010_020d823c(void *creatorId) {
+    ((Coin *) this)->mCreatorId = creatorId;
 }
 
-void Coin::StartDropFall(s32 a, u8 b) {
-    BOOL v1 = mCurrentFuncEntry == &gDropFallFuncEntry;
-    if (v1) {
+void Coin::StartDropFall(s32 facing, u8 b) {
+    BOOL isDropFalling = mCurrentFuncEntry == &gDropFallFuncEntry;
+    if (isDropFalling) {
         return;
     }
     SetCurrentFunc(&gDropFallFuncEntry);
-    mVelocity.x = gDropVelocityXByFacing[a];
+    mVelocity.x = gDropVelocityXByFacing[facing];
     mVelocity.y = 0;
 }
