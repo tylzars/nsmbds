@@ -734,16 +734,16 @@ s32 BossPackun::ApplyBoundsContactDamage() {
     return result;
 }
 
-BOOL BossPackun::SetCurrentFunc(BossPackunFn newFunc, s32 handlerArg) {
+BOOL BossPackun::SetCurrentFunc(BossPackunFn newFunc, s32 funcArgument) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
             mCurrentFuncStep = -1;
-            (this->*mCurrentFunc)(handlerArg);
+            (this->*mCurrentFunc)(funcArgument);
         }
         mCurrentFunc = newFunc;
         if (mCurrentFunc != 0) {
             mCurrentFuncStep = 0;
-            (this->*mCurrentFunc)(handlerArg);
+            (this->*mCurrentFunc)(funcArgument);
         }
     }
     return TRUE;
@@ -1754,9 +1754,9 @@ BOOL BossPackun::AdvanceDefeatFog(s32 a) {
     return TRUE;
 }
 
-void BossPackun::AdvanceCurrentFunc(s32 handlerArg) {
+void BossPackun::AdvanceCurrentFunc(s32 funcArgument) {
     FindNearestSlotObject(&mNearestPlayerOffset.mX, &mNearestPlayerOffset.mY);
-    (this->*mCurrentFunc)(handlerArg);
+    (this->*mCurrentFunc)(funcArgument);
 }
 
 void BossPackun::UpdateBlink() {

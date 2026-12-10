@@ -46,16 +46,16 @@ void func_ov013_0213b2d8(void *callbackArg) {}
 
 void func_ov013_0213b2d4(void *callbackArg) {}
 
-BOOL TileClearSwitch::SetCurrentFunc(BOOL (TileClearSwitch::*newFunc)(s32), s32 handlerArg) {
+BOOL TileClearSwitch::SetCurrentFunc(BOOL (TileClearSwitch::*newFunc)(s32), s32 funcArgument) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
             mCurrentFuncStep = -1;
-            (this->*(mCurrentFunc))(handlerArg);
+            (this->*(mCurrentFunc))(funcArgument);
         }
         mCurrentFunc = newFunc;
         if (mCurrentFunc != 0) {
             mCurrentFuncStep = 0;
-            (this->*(mCurrentFunc))(handlerArg);
+            (this->*(mCurrentFunc))(funcArgument);
         }
     }
     return TRUE;

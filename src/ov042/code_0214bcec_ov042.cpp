@@ -196,22 +196,22 @@ BOOL Bombhei::TryCreateModelsOrLocateTexture() {
     return FALSE;
 }
 
-BOOL Bombhei::SetCurrentFunc(BombheiFn newFunc, s32 handlerArg) {
+BOOL Bombhei::SetCurrentFunc(BombheiFn newFunc, s32 funcArgument) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
             mCurrentFuncStep = -1;
-            (this->*mCurrentFunc)(handlerArg);
+            (this->*mCurrentFunc)(funcArgument);
         }
         mPrevFunc = mCurrentFunc;
         mCurrentFunc = newFunc;
         mCurrentFuncStep = 0;
-        (this->*mCurrentFunc)(handlerArg);
+        (this->*mCurrentFunc)(funcArgument);
     }
     return TRUE;
 }
 
-void Bombhei::AdvanceCurrentFunc(s32 handlerArg) {
-    (this->*mCurrentFunc)(handlerArg);
+void Bombhei::AdvanceCurrentFunc(s32 funcArgument) {
+    (this->*mCurrentFunc)(funcArgument);
 }
 
 BOOL Bombhei::AdvanceMoveUntilWall(s32 handlerArg) {

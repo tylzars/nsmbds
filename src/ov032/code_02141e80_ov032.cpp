@@ -171,7 +171,7 @@ BOOL VPakkun::AdvanceHoldThenForwardMove(s32 funcArgument) {
         mCollider.mParams.mContactCallback = (ColliderContactFn) ResolveEnemyOrPlayerContact;
     } else {
         PlaneVector nearestOffset;
-        SlotPlayer *nearestSlotObject = FindNearestSlotObject(&nearestOffset.mX, 0);
+        SlotPlayer *nearestSlotObject = FindNearestSlotObject(&nearestOffset.mX, NULL);
         if (nearestSlotObject->mActionsBlocked != 0) {
             mUnk_590 = 0x38;
             return TRUE;

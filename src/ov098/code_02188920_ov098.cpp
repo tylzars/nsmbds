@@ -52,21 +52,21 @@ BOOL MHole::TryCreateModelsOrLocateTexture() {
     return mModel.InitModelRenderObject(FindSlotFileData(FILE_ENEMY_M_HOLE_NSBMD), 0, 0) != 0;
 }
 
-BOOL MHole::SetCurrentFunc(MHoleFn newFunc, s32 handlerArg) {
+BOOL MHole::SetCurrentFunc(MHoleFn newFunc, s32 funcArgument) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
             mCurrentFuncStep = -1;
-            (this->*mCurrentFunc)(handlerArg);
+            (this->*mCurrentFunc)(funcArgument);
         }
         mCurrentFunc = newFunc;
         mCurrentFuncStep = 0;
-        (this->*mCurrentFunc)(handlerArg);
+        (this->*mCurrentFunc)(funcArgument);
     }
     return TRUE;
 }
 
-void MHole::AdvanceCurrentFunc(s32 handlerArg) {
-    (this->*mCurrentFunc)(handlerArg);
+void MHole::AdvanceCurrentFunc(s32 funcArgument) {
+    (this->*mCurrentFunc)(funcArgument);
 }
 
 s32 MHole::ComputeContactKind() {

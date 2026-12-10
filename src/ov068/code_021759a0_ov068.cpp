@@ -134,7 +134,7 @@ BOOL Met::SetCurrentFunc(MetFn newFunc, s32 b) {
     return TRUE;
 }
 
-void Met::AdvanceUpsideDownPitchAndFunc(s32 handlerArgument) {
+void Met::AdvanceUpsideDownPitchAndFunc(s32 funcArgument) {
     if (mIsUpsideDown != 0) {
         u16 nextAngle = (u16) mRotation.mAngleX + 0x800;
         if (nextAngle > 0x8000) {
@@ -142,7 +142,7 @@ void Met::AdvanceUpsideDownPitchAndFunc(s32 handlerArgument) {
         }
         mRotation.mAngleX = nextAngle;
     }
-    (this->*mCurrentFunc)(handlerArgument);
+    (this->*mCurrentFunc)(funcArgument);
 }
 
 BOOL Met::AdvanceMoveOnGround(s32 a) {

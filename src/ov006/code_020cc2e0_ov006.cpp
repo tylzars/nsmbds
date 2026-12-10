@@ -90,9 +90,9 @@ s32 SoundStartScene::AdvanceOnExecute() {
             if ((pressedBits & 2) != 0) {
                 StopSeqAndAllSeqArcSlots();
             } else if ((pressedBits & 1) != 0) {
-                StartSoundId(mSecondIndex, 0);
+                StartSoundId(mSecondIndex, NULL);
             } else if ((pressedBits & 0x400) != 0) {
-                StartSoundIdStacked(mSecondIndex, 0);
+                StartSoundIdStacked(mSecondIndex, NULL);
             }
             break;
         }

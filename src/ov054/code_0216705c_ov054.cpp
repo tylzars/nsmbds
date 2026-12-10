@@ -6,7 +6,7 @@
 #include "ov000/code_020b2408.h"
 
 BoundsRecord gFallingBlockBoundsRecord = {-0x8000, 0x10000, 0x8000, 0x8000, FallingBlock::RecordPlayerContactSlot,
-                                          0,       0};
+                                          NULL,    NULL};
 
 ProcessKindRecord gFallingBlockRecord = {{CreateFallingBlock, 0x47, 0x53}, NULL};
 

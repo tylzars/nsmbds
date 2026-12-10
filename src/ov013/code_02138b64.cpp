@@ -80,15 +80,15 @@ s32 Koopafire::TryCreateModelsOrLocateTexture() {
                                                                mModel.mTextureResource) != 0;
 }
 
-BOOL Koopafire::SetCurrentFunc(KoopafireFn newFunc, s32 handlerArg) {
+BOOL Koopafire::SetCurrentFunc(KoopafireFn newFunc, s32 funcArgument) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
             mCurrentFuncStep = -1;
-            (this->*(mCurrentFunc))(handlerArg);
+            (this->*(mCurrentFunc))(funcArgument);
         }
         mCurrentFunc = newFunc;
         mCurrentFuncStep = 0;
-        (this->*(mCurrentFunc))(handlerArg);
+        (this->*(mCurrentFunc))(funcArgument);
     }
     return TRUE;
 }
@@ -101,11 +101,11 @@ void Koopafire::RequestEndOnEvent(ReactiveObject *a) {
     RequestEndAndAdjustEntry(1);
 }
 
-BOOL Koopafire::AdvanceCurrentFunc(s32 handlerArg) {
+BOOL Koopafire::AdvanceCurrentFunc(s32 funcArgument) {
     if (mCurrentFunc == 0) {
         return TRUE;
     }
-    return (this->*mCurrentFunc)(handlerArg);
+    return (this->*mCurrentFunc)(funcArgument);
 }
 
 s32 Koopafire::ResolvePlayerContact() {
