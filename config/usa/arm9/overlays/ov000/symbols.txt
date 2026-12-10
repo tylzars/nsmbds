@@ -401,7 +401,7 @@ _ZN11TileMapViewD1Ev kind:function(arm,size=0x40) addr:0x020acd84 weak
 _ZN11TileMapViewD0Ev kind:function(arm,size=0x48) addr:0x020acdc4 weak
 _ZN11TileMapView16UpdateStuckWatchEv kind:function(arm,size=0x144) addr:0x020ace0c
 _ZN11TileMapView16StoreScrollLimitEij kind:function(arm,size=0xcc) addr:0x020acf50
-_Z19func_ov000_020ad01cP11TileMapViewi kind:function(arm,size=0x50) addr:0x020ad01c
+_Z19IsScreenIndexListedP11TileMapViewi kind:function(arm,size=0x50) addr:0x020ad01c
 _ZN11TileMapView25ApplyRectsAndRefreshSlotsEv kind:function(arm,size=0x204) addr:0x020ad06c
 _ZN11TileMapView24RefreshBgScrollPositionsEi kind:function(arm,size=0x324) addr:0x020ad270
 _ZN11TileMapView18RefreshShakeOffsetEP11PlaneVector kind:function(arm,size=0xc8) addr:0x020ad594
@@ -438,8 +438,8 @@ _ZN11TileMapView25ComputeAlternateTileFlagsEj kind:function(arm,size=0x44) addr:
 _ZN11TileMapView24ComputeRemappedTileFlagsEjj kind:function(arm,size=0xb0) addr:0x020afc9c
 _ZN11TileMapView18CopyRowToBg2ScreenEtt kind:function(arm,size=0x11c) addr:0x020afd4c
 _ZN11TileMapView21CopyColumnToBg2ScreenEttt kind:function(arm,size=0x108) addr:0x020afe68
-_ZN11TileMapView19func_ov000_020aff70Ettt kind:function(arm,size=0x33c) addr:0x020aff70
-_Z19func_ov000_020b02act kind:function(arm,size=0x10) addr:0x020b02ac
+_ZN11TileMapView28StoreQuadGridValueAndGetTileEttt kind:function(arm,size=0x33c) addr:0x020aff70
+_Z27SetFileAndHandlerTableIndext kind:function(arm,size=0x10) addr:0x020b02ac
 _ZN11TileMapView20GetBg2ScreenEntryPtrEtt kind:function(arm,size=0x4c) addr:0x020b02bc
 _ZN11TileMapView16GetTilePageIndexEtt kind:function(arm,size=0x54) addr:0x020b0308
 _ZN11TileMapView11LoadTileMapEv kind:function(arm,size=0x168) addr:0x020b035c
@@ -878,16 +878,16 @@ data_ov000_020c7168 kind:data(word[25]) addr:0x020c7168
 @3411 kind:data(any) addr:0x020c721c local
 @3431 kind:data(word[2]) addr:0x020c7224 local
 @3407 kind:data(any) addr:0x020c722c local
-data_ov000_020c7234 kind:data(any) addr:0x020c7234
+gQuadGridValuesTilePairs kind:data(any) addr:0x020c7234
 gFlagFadeMasks kind:data(any) addr:0x020c7238
-data_ov000_020c723c kind:data(any) addr:0x020c723c
+gQuadGridTileListValues kind:data(any) addr:0x020c723c
 data_ov000_020c7240 kind:data(any) addr:0x020c7240
 data_ov000_020c7244 kind:data(any) addr:0x020c7244
 data_ov000_020c7248 kind:data(any) addr:0x020c7248
 data_ov000_020c724c kind:data(any) addr:0x020c724c
 data_ov000_020c7250 kind:data(any) addr:0x020c7250
 data_ov000_020c7254 kind:data(any) addr:0x020c7254
-data_ov000_020c7258 kind:data(any) addr:0x020c7258
+gFileLoadBuffer kind:data(any) addr:0x020c7258
 gBg3SequenceLengths kind:data(any) addr:0x020c725c
 gFlagFadeCharOffsets kind:data(any) addr:0x020c7264
 gAttributePageIndicesByTileValue kind:data(any) addr:0x020c726c
@@ -967,7 +967,7 @@ gBg3FourTileImageOffsets kind:data(any) addr:0x020c7374
 @8454 kind:data(any) addr:0x020c74bc local
 @8389 kind:data(any) addr:0x020c74c4 local
 @8449 kind:data(any) addr:0x020c74cc local
-data_ov000_020c74d4 kind:data(any) addr:0x020c74d4
+gQuadGridTileList kind:data(any) addr:0x020c74d4
 @8459 kind:data(any) addr:0x020c74dc local
 @8609 kind:data(any) addr:0x020c74e4 local
 @8604 kind:data(any) addr:0x020c74ec local
@@ -982,16 +982,16 @@ data_ov000_020c74d4 kind:data(any) addr:0x020c74d4
 @8559 kind:data(any) addr:0x020c7534 local
 @8509 kind:data(any) addr:0x020c753c local
 @8549 kind:data(any) addr:0x020c7544 local
-data_ov000_020c754c kind:data(byte[9]) addr:0x020c754c
-data_ov000_020c7558 kind:data(byte[9]) addr:0x020c7558
-data_ov000_020c7564 kind:data(any) addr:0x020c7564
+gQuadGridValuesTile315 kind:data(byte[9]) addr:0x020c754c
+gQuadGridValuesTile5f0 kind:data(byte[9]) addr:0x020c7558
+gBg1LineScrollRowsKind20 kind:data(any) addr:0x020c7564
 gPaletteCycleStepOffsets kind:data(any) addr:0x020c7570
-data_ov000_020c757c kind:data(any) addr:0x020c757c
-data_ov000_020c7588 kind:data(any) addr:0x020c7588
-data_ov000_020c7594 kind:data(any) addr:0x020c7594
-data_ov000_020c75a0 kind:data(any) addr:0x020c75a0
-data_ov000_020c75ac kind:data(any) addr:0x020c75ac
-data_ov000_020c75b8 kind:data(byte[13]) addr:0x020c75b8
+gQuadGridValuesTile5b0 kind:data(any) addr:0x020c757c
+gBg1LineScrollRowsKind2 kind:data(any) addr:0x020c7588
+gBg3LineScrollRowsKind2 kind:data(any) addr:0x020c7594
+gBg1LineScrollRowsKind7 kind:data(any) addr:0x020c75a0
+gBg3LineScrollRowsKind7 kind:data(any) addr:0x020c75ac
+gQuadGridValuesTile300 kind:data(byte[13]) addr:0x020c75b8
 data_ov000_020c75c8 kind:data(any) addr:0x020c75c8
 gBg1FourTileImageOffsets kind:data(any) addr:0x020c75d8
 gBg1SixTileImageOffsets kind:data(any) addr:0x020c75e8
@@ -1003,54 +1003,54 @@ gSixAndFourRandomTileValues kind:data(any) addr:0x020c7638
 gSixAndHighRandomTileValues kind:data(any) addr:0x020c7648
 data_ov000_020c7658 kind:data(any) addr:0x020c7658
 gBg2TenImageIndices kind:data(any) addr:0x020c7668
-data_ov000_020c767c kind:data(any) addr:0x020c767c
-data_ov000_020c7694 kind:data(any) addr:0x020c7694
-data_ov000_020c76ac kind:data(any) addr:0x020c76ac
-data_ov000_020c76c4 kind:data(any) addr:0x020c76c4
-data_ov000_020c76dc kind:data(any) addr:0x020c76dc
-data_ov000_020c76f4 kind:data(any) addr:0x020c76f4
-data_ov000_020c770c kind:data(any) addr:0x020c770c
-data_ov000_020c7724 kind:data(any) addr:0x020c7724
-data_ov000_020c773c kind:data(any) addr:0x020c773c
-data_ov000_020c7754 kind:data(any) addr:0x020c7754
-data_ov000_020c776c kind:data(any) addr:0x020c776c
-data_ov000_020c7784 kind:data(any) addr:0x020c7784
-data_ov000_020c779c kind:data(any) addr:0x020c779c
+gBg3LineScrollRowsKind5 kind:data(any) addr:0x020c767c
+gBg3LineScrollRowsKind18 kind:data(any) addr:0x020c7694
+gBg1LineScrollRowsKind9 kind:data(any) addr:0x020c76ac
+gBg3LineScrollRowsKind9 kind:data(any) addr:0x020c76c4
+gBg3LineScrollRowsKind12 kind:data(any) addr:0x020c76dc
+gAttributePageFileIds kind:data(any) addr:0x020c76f4
+gListedTileFlagValues kind:data(any) addr:0x020c770c
+gBg1LineScrollRowsKind1 kind:data(any) addr:0x020c7724
+gBg1LineScrollRowsKind3 kind:data(any) addr:0x020c773c
+gBg3LineScrollRowsKind3 kind:data(any) addr:0x020c7754
+gBg1LineScrollRowsKind4 kind:data(any) addr:0x020c776c
+gBg3LineScrollRowsKind17 kind:data(any) addr:0x020c7784
+gListedScreenIndices kind:data(any) addr:0x020c779c
 gFlaggedTileValueIndices kind:data(any) addr:0x020c77b8
 data_ov000_020c77d8 kind:data(any) addr:0x020c77d8
 data_ov000_020c77f8 kind:data(any) addr:0x020c77f8
 data_ov000_020c7818 kind:data(any) addr:0x020c7818
-data_ov000_020c7838 kind:data(any) addr:0x020c7838
-data_ov000_020c785c kind:data(any) addr:0x020c785c
-data_ov000_020c7880 kind:data(any) addr:0x020c7880
-data_ov000_020c78a4 kind:data(any) addr:0x020c78a4
-data_ov000_020c78c8 kind:data(any) addr:0x020c78c8
-data_ov000_020c78ec kind:data(any) addr:0x020c78ec
-data_ov000_020c7910 kind:data(any) addr:0x020c7910
-data_ov000_020c7934 kind:data(any) addr:0x020c7934
-data_ov000_020c7958 kind:data(any) addr:0x020c7958
-data_ov000_020c7988 kind:data(any) addr:0x020c7988
-data_ov000_020c79b8 kind:data(any) addr:0x020c79b8
-data_ov000_020c79e8 kind:data(any) addr:0x020c79e8
-data_ov000_020c7a18 kind:data(any) addr:0x020c7a18
-data_ov000_020c7a54 kind:data(any) addr:0x020c7a54
-data_ov000_020c7a90 kind:data(any) addr:0x020c7a90
-data_ov000_020c7acc kind:data(any) addr:0x020c7acc
-data_ov000_020c7b08 kind:data(any) addr:0x020c7b08
+gBg3LineScrollRowsKind8 kind:data(any) addr:0x020c7838
+gBg1LineScrollRowsKind11 kind:data(any) addr:0x020c785c
+gBg3LineScrollRowsKind11 kind:data(any) addr:0x020c7880
+gBg1LineScrollRowsKind12 kind:data(any) addr:0x020c78a4
+gBg3LineScrollRowsKind14 kind:data(any) addr:0x020c78c8
+gBg3LineScrollRowsKind15 kind:data(any) addr:0x020c78ec
+gBg3LineScrollRowsKind6 kind:data(any) addr:0x020c7910
+gBg1LineScrollRowsKind17 kind:data(any) addr:0x020c7934
+gListedTileValues kind:data(any) addr:0x020c7958
+gBg1LineScrollRowsKind19 kind:data(any) addr:0x020c7988
+gBg1LineScrollRowsKind21 kind:data(any) addr:0x020c79b8
+gBg1LineScrollRowsKind15 kind:data(any) addr:0x020c79e8
+gBg1LineScrollRowsKind10 kind:data(any) addr:0x020c7a18
+gBg1LineScrollRowsKind13 kind:data(any) addr:0x020c7a54
+gBg1LineScrollRowsKind6 kind:data(any) addr:0x020c7a90
+gBg1LineScrollRowsKind16 kind:data(any) addr:0x020c7acc
+gViewShakeDirections kind:data(any) addr:0x020c7b08
 gParallaxFactors kind:data(word[16]) addr:0x020c7b48
 _ZTV11TileMapView kind:data(any) addr:0x020c7b88
 gBg1LineScrollRowLists kind:data(any) addr:0x020c7bd8
 gBg3LineScrollRowLists kind:data(any) addr:0x020c7c2c
-data_ov000_020c7c80 kind:data(any) addr:0x020c7c80
-data_ov000_020c7cec kind:data(any) addr:0x020c7cec
+gQuadGridValuesByTileValueIndex kind:data(any) addr:0x020c7c80
+gQuadGridValuesTile70 kind:data(any) addr:0x020c7cec
 gBg1LineScrollRowListIndices kind:data(any) addr:0x020c7d7c
 gBg3LineScrollRowListIndices kind:data(any) addr:0x020c7e14
 data_ov000_020c7eac kind:data(any) addr:0x020c7eac
 gEntryOffsetsFileIds kind:data(any) addr:0x020c7fc4
 gEntryDataFileIds kind:data(any) addr:0x020c80f4
-data_ov000_020c8224 kind:data(any) addr:0x020c8224
+gTileFlagFileIds kind:data(any) addr:0x020c8224
 gTileImageFileIds kind:data(any) addr:0x020c8354
-data_ov000_020c8484 kind:data(any) addr:0x020c8484
+gTileFlagsBelow100 kind:data(any) addr:0x020c8484
 data_ov000_020c8884 kind:data(word[544]) addr:0x020c8884
 data_ov000_020c9104 kind:data(any) addr:0x020c9104
 data_ov000_020c9108 kind:data(any) addr:0x020c9108
@@ -1392,7 +1392,7 @@ data_ov000_020cad34 kind:bss addr:0x020cad34
 gTileImageFileBuffer kind:bss addr:0x020cad38
 gPaletteCycleTable kind:bss addr:0x020cad3c
 gTileMapView kind:bss addr:0x020cad40
-data_ov000_020cad44 kind:bss addr:0x020cad44
+gQuadGridCellValues kind:bss addr:0x020cad44
 data_ov000_020cad48 kind:bss addr:0x020cad48
 gFirstPaletteTable kind:bss addr:0x020cad4c
 data_ov000_020cad50 kind:bss addr:0x020cad50

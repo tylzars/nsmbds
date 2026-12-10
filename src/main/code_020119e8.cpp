@@ -429,7 +429,7 @@ void CreatePlayerHeapOrLoadSequences(void) {
     func_0204ef04();
     data_02088b5c = 0;
     if (data_02085a90 != -2) {
-        if (func_ov000_020ad01c(gTileMapView, gCourseTables[2]->mBits) != 0) {
+        if (IsScreenIndexListed(gTileMapView, gCourseTables[2]->mBits) != 0) {
             if (CreatePlayerHeapAndSaveState() != 0) {
                 data_02088b5c = 1;
             }

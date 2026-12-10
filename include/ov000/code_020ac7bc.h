@@ -32,11 +32,11 @@ union Unk020ba33c {
 };
 
 class TileMapView;
-BOOL func_ov000_020ad01c(TileMapView *a, s32 b);
+BOOL IsScreenIndexListed(TileMapView *tileMapView, s32 screenIndex);
 void SetFindContactFuncsByWrapLevel(s32 wrapLevel);
-void func_ov000_020b02ac(u16 a);
+void SetFileAndHandlerTableIndex(u16 index);
 
-extern u16 data_ov000_020c779c[];
+extern u16 gListedScreenIndices[];
 extern Unk020cac04Fn gFindTopContactsFuncs[];
 extern Unk020cac04Fn gFindUndersideContactsFuncs[];
 extern Unk020a94c8Fn gFindSideContactsFuncs[];
@@ -53,7 +53,7 @@ extern u16 *data_ov000_020cad18;
 extern s32 *data_ov000_020cad1c;
 extern s32 *data_ov000_020cad20;
 extern const s16 data_02080304[];
-extern s32 data_ov000_020c7b08[][2];
+extern s32 gViewShakeDirections[][2];
 extern u16 data_ov000_020c77d8[16];
 extern u8 data_ov000_020cac70;
 extern u8 data_ov000_020cac78;

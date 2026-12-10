@@ -585,7 +585,7 @@ void TileMapView::ResetSlot(Vector *b, s32 c, BOOL d) {
     t->mOffsetY = 0;
     t->mHalfWidth = 0;
     t->mHalfHeight = 0x1000;
-    mUnk_a8c4[c] = 0;
+    mFollowOffsetOverride[c] = 0;
     if (c == gOwnParticipantIndex || d != 0) {
         gDisplayLayerMask = 23;
         reg_G2_BG0CNT = reg_G2_BG0CNT & ~3;
@@ -727,19 +727,19 @@ s32 TileMapViewProcess::TryInitOnCreate() {
     data_ov000_020cad2c = 0;
     for (j = 0; j < 64; j++) {
         record = &mTileWriteRecords[j];
-        record->mUnk_00 = 0;
-        record->mUnk_02 = 0;
-        record->mUnk_04 = 0;
+        record->mX = 0;
+        record->mY = 0;
+        record->mWriteDelayTimer = 0;
     }
     mTileWriteRecordIndex = 0;
     for (i = 0; i < 16; i++) {
         mRegionRecords[i].mPartCount = 0;
         for (partIndex = 0; partIndex < 4; partIndex++) {
             mRegionRecords[i].mParts[partIndex].mEntryCount = 0;
-            mRegionRecords[i].mParts[partIndex].mBounds.mUnk_00 = 0;
-            mRegionRecords[i].mParts[partIndex].mBounds.mUnk_04 = 0;
-            mRegionRecords[i].mParts[partIndex].mBounds.mUnk_08 = 0;
-            mRegionRecords[i].mParts[partIndex].mBounds.mUnk_0c = 0;
+            mRegionRecords[i].mParts[partIndex].mBounds.mNegatedVerticalMin = 0;
+            mRegionRecords[i].mParts[partIndex].mBounds.mNegatedVerticalMax = 0;
+            mRegionRecords[i].mParts[partIndex].mBounds.mHorizontalMin = 0;
+            mRegionRecords[i].mParts[partIndex].mBounds.mHorizontalMax = 0;
             for (entryIndex = 0; entryIndex < 8; entryIndex++) {
                 *(s32 *) ((u8 *) this + i * 0x304 + partIndex * 0xc0 + entryIndex * 20 + 0x7840) = 0;
                 *(s32 *) ((u8 *) this + i * 0x304 + partIndex * 0xc0 + entryIndex * 20 + 0x7844) = 0;
@@ -754,7 +754,7 @@ s32 TileMapViewProcess::TryInitOnCreate() {
     mRotationAngle = 0;
     mTrackedFlagValue = 0;
     mMirrorWidth = 0;
-    func_ov000_020b02ac(gCourseTables[0]->mUnk_0c);
+    SetFileAndHandlerTableIndex(gCourseTables[0]->mUnk_0c);
     mUnk_476 = gCourseTables[0]->mUnk_0e;
     LoadTileMap();
     LoadTileFlagTable();
@@ -1007,7 +1007,9 @@ void TileMapView::AdvanceFilledRightByRegion(s32 slot, u16 c) {
     if ((s16) e < (s16) d) {
         c = mRightFillSourceColumn;
         if (c != 0) {
-            g = (u16) (mRegionRecords[mRegionIndex[slot]].mParts[(u8) (gRegionPartNumber[slot] - 1)].mBounds.mUnk_0c >>
+            g = (u16) (mRegionRecords[mRegionIndex[slot]]
+                           .mParts[(u8) (gRegionPartNumber[slot] - 1)]
+                           .mBounds.mHorizontalMax >>
                        12) &
                 0xfff0;
             if (!((s16) e <= (s16) g)) {
@@ -1039,7 +1041,9 @@ void TileMapView::AdvanceFilledLeftByRegion(s32 slot, u16 c) {
     if ((s16) e > (s16) d) {
         c = mLeftFillSourceColumn;
         if (c != 0) {
-            g = (u16) (mRegionRecords[mRegionIndex[slot]].mParts[(u8) (gRegionPartNumber[slot] - 1)].mBounds.mUnk_0c >>
+            g = (u16) (mRegionRecords[mRegionIndex[slot]]
+                           .mParts[(u8) (gRegionPartNumber[slot] - 1)]
+                           .mBounds.mHorizontalMax >>
                        12) &
                 0xfff0;
             if (!((s16) e >= (s16) g)) {

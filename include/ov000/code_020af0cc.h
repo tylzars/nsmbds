@@ -6,9 +6,9 @@ class TileMapView;
 class QuadGrid;
 
 struct Unk020af0ccA {
-    /* 00 */ u16 *mUnk_00;
-    /* 04 */ u16 *mUnk_04;
-    /* 08 */ u16 mUnk_08;
+    /* 00 */ u16 *mFirstScreenEntryPtr;
+    /* 04 */ u16 *mSecondScreenEntryPtr;
+    /* 08 */ u16 mSourceOffset;
     /* 0a */ u8 pad_0a[2];
 };
 
@@ -21,19 +21,19 @@ struct Unk020af0ccB {
 extern s32 gCurrentSlot;
 extern u8 gTileMapViewVisible;
 extern u8 gTileMapViewEnabled;
-extern u8 data_ov000_020c7c80[];
-extern u8 data_ov000_020c7cec[];
-extern u32 data_ov000_020c8224[];
-extern u32 data_ov000_020c8484[];
-extern u16 data_ov000_020c7958[];
-extern u32 data_ov000_020c770c[];
-extern u8 data_ov000_020c75b8[];
-extern u8 data_ov000_020c754c[];
-extern u8 data_ov000_020c7234[];
-extern u8 data_ov000_020c757c[];
-extern u8 data_ov000_020c7558[];
-extern u16 data_ov000_020c74d4[];
-extern u8 data_ov000_020c723c[];
+extern u8 gQuadGridValuesByTileValueIndex[];
+extern u8 gQuadGridValuesTile70[];
+extern u32 gTileFlagFileIds[];
+extern u32 gTileFlagsBelow100[];
+extern u16 gListedTileValues[];
+extern u32 gListedTileFlagValues[];
+extern u8 gQuadGridValuesTile300[];
+extern u8 gQuadGridValuesTile315[];
+extern u8 gQuadGridValuesTilePairs[];
+extern u8 gQuadGridValuesTile5b0[];
+extern u8 gQuadGridValuesTile5f0[];
+extern u16 gQuadGridTileList[];
+extern u8 gQuadGridTileListValues[];
 
 void InitQuadGrid(QuadGrid *a);
 s32 FillQuadGrid(void *a, s32 b);
@@ -42,5 +42,5 @@ void LoadTextureParamTable(void *a);
 void LoadIDokanNsbtx(void);
 
 extern "C" {
-s32 ClampZoom(s32 a);
+s32 ClampZoom(s32 zoom);
 }

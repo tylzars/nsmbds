@@ -297,7 +297,7 @@ public:
     u32 ComputeAlternateTileFlags(u32 b);
     u32 ComputeRemappedTileFlags(u32 b, u32 c);
     void CopyColumnToBg2Screen(u16 b, u16 c, u16 d);
-    u16 func_ov000_020aff70(u16 b, u16 c, u16 d);
+    u16 StoreQuadGridValueAndGetTile(u16 b, u16 c, u16 d);
     u16 *GetBg2ScreenEntryPtr(u16 b, u16 c);
     void LoadTileMap();
     void CopyTilePageIndicesLeftToRight();
@@ -455,7 +455,7 @@ public:
     /* 781c */ s32 mZoneOffset[2];
     /* 7824 */ RegionRecord mRegionRecords[16];
     /* a864 */ Unk020bbbdcH mSlotViews[2];
-    /* a8c4 */ s32 mUnk_a8c4[2];
+    /* a8c4 */ s32 mFollowOffsetOverride[2];
     /* a8cc */ u16 *mMirrorBuffer;
     /* a8d0 */ s32 mMirrorCenterX;
     /* a8d4 */ s32 mMirrorCenterY;

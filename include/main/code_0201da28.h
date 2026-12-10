@@ -119,7 +119,7 @@ extern PlaneVector gSlotPositions[];
 extern CourseEntry gSlotPositionEntries[];
 
 extern "C" {
-s32 ClampZoom(s32 a);
+s32 ClampZoom(s32 zoom);
 }
 
 RectRecord *FindRectById(u32 a, s32 *b);

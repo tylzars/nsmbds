@@ -718,7 +718,7 @@
 - A halfword's last value kept in its first register -> `h -= 16`, not `h = (u16) (h - 16)`
   (Unk020ba33cA::AdvanceFilledLeftWithWrapMask, Unk020ba33cA::AdvanceFilledRightWithWrapMask).
 - A halfword compared with many constants, in the register of a temporary that is made later -> the local holding it is
-  an s32, and the loop counter a u16 (`lsl`/`lsr` by 16 of the counter) (TileMapView::func_ov000_020aff70).
+  an s32, and the loop counter a u16 (`lsl`/`lsr` by 16 of the counter) (TileMapView::StoreQuadGridValueAndGetTile).
 - `and` then `ands` with 255 on the same value -> the masked bit is cast, `(u8) (x & 1) == 0` (SetSlotPositionAndCopyFlag).
 - A byte mask kept on a bit field (`and #255` early) -> cast it when read and adjust the sign right there, before any
   stores: `s32 v = (u8) x.f; if (v >= 8) v -= 16;` (SaggingRope::func_v0).

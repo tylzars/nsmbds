@@ -165,7 +165,7 @@ extern u16 *data_ov000_020cad30;
 
 extern u16 *gPaletteCycleTable;
 
-extern u8 *data_ov000_020cad44;
+extern u8 *gQuadGridCellValues;
 
 typedef struct Unk020cad48 Unk020cad48;
 extern Unk020cad48 *data_ov000_020cad48;

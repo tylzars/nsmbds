@@ -4,10 +4,10 @@
 #include "autoload_2/code_0204d23c.h"
 
 struct Unk020b063cB {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
+    /* 00 */ s32 mNegatedVerticalMin;
+    /* 04 */ s32 mNegatedVerticalMax;
+    /* 08 */ s32 mHorizontalMin;
+    /* 0c */ s32 mHorizontalMax;
 };
 
 struct RegionPartEntry {
