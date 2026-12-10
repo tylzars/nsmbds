@@ -219,8 +219,8 @@ void FlushAndDrawQuadGrid(QuadGrid *owner, void *pos, void *c, u32 alpha, u16 e)
     DrawQuadGrid(&owner->mCells[0][0], (Vector *) pos, (s32) c, alpha, e);
 }
 
-static inline s32 func_ov010_020f40d0_inline(PlaneVector *e) {
-    return *((volatile s32 *) (&e->mX));
+static inline s32 func_ov010_020f40d0_inline(PlaneVector *planeVector) {
+    return *((volatile s32 *) (&planeVector->mX));
 }
 
 s32 FillQuadGrid(void *grid, s32 value) {

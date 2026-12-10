@@ -42,11 +42,11 @@ s32 MuteAndClearSeqCounts(void) {
     return 0;
 }
 
-s32 StartSoundUnlessState9(s32 a, s32 b) {
-    BOOL c = gConnectionState == 9 ? 1 : 0;
-    if (c == 0) {
-        StartSound(a);
-        return b;
+s32 StartSoundUnlessState9(s32 soundId, s32 returnValue) {
+    BOOL isConnectionState9 = gConnectionState == 9 ? 1 : 0;
+    if (isConnectionState9 == 0) {
+        StartSound(soundId);
+        return returnValue;
     }
     return 0;
 }
@@ -73,7 +73,7 @@ s32 AdvanceSoundIfReady(void) {
 }
 
 void InitSystemBeforeMainLoop(void) {
-    u32 a;
+    u32 isMultiBootChild;
     OS_InitIrqTable();
     ResetIrqQueuesAndSetCountHandler();
     OS_EnableIrqMask(1);
@@ -81,7 +81,7 @@ void InitSystemBeforeMainLoop(void) {
     reg_OS_IME = 1;
     OS_EnableInterrupts();
     GX_VBlankIntr(1);
-    a = ConnectionMB_IsMultiBootChild();
+    isMultiBootChild = ConnectionMB_IsMultiBootChild();
     InitTick();
     GetScaledTick();
     NopBeforeResetDisplayRegisters();
@@ -92,10 +92,10 @@ void InitSystemBeforeMainLoop(void) {
     InitBackupAndStoreString((void *) 0xd01, gBackupString);
     InitFileSystem();
     LoadStartupArchiveSlotList();
-    if (a != 0) {
+    if (isMultiBootChild != 0) {
         OS_DisableIrqMask(0x100000);
     }
-    if (a == 0) {
+    if (isMultiBootChild == 0) {
         LoadBuildtimeText();
     }
     func_02044ad8(0x3b000, 0);
@@ -115,8 +115,8 @@ void InitSystemBeforeMainLoop(void) {
 }
 
 void KeyHistoryMainLoop(void) {
-    u32 a;
-    u8 b;
+    u32 downBits;
+    u8 writeIndex;
     G2x_SetBlendBrightness_(&reg_G2_BLDCNT, 63, -16);
     G2x_SetBlendBrightness_(&reg_G2S_DB_BLDCNT, 63, -16);
     while (1) {
@@ -128,11 +128,11 @@ void KeyHistoryMainLoop(void) {
         UpdateTouchRecords();
         gMainLoopStage = 23;
         UpdateInputAndRepeatBits();
-        a = data_02087650[data_02087634].mDownBits;
-        gLatestDownBits = a;
-        b = gKeyHistoryWriteIndex;
-        gKeyHistory[b] = a;
-        gKeyHistoryWriteIndex = (b + 1) & 0x1f;
+        downBits = data_02087650[data_02087634].mDownBits;
+        gLatestDownBits = downBits;
+        writeIndex = gKeyHistoryWriteIndex;
+        gKeyHistory[writeIndex] = downBits;
+        gKeyHistoryWriteIndex = (writeIndex + 1) & 0x1f;
         UpdateEndFadeRequest();
         gMainLoopStage = 3;
         CreateRequestedObjectIfPending();
@@ -166,16 +166,16 @@ void InitAndRunMainLoop(void) {
 }
 
 void LoadOverlayAndSetHandlers(u32 b) {
-    u32 a;
+    u32 isMultiBootChild;
     LoadOverlayOrHalt((u32) SDK_OVERLAY_OV130_ID);
     gIsOverlay130Loaded = 1;
-    a = ConnectionMB_IsMultiBootChild();
+    isMultiBootChild = ConnectionMB_IsMultiBootChild();
     InitSoundEngineWithZero();
-    if (a != 0) {
+    if (isMultiBootChild != 0) {
         SetCaptureOutputFromLevel((u8) ((u32 *) &gSaveCache.mValueTableBlock.mPackedValues[13][7])[17]);
     }
-    InitFileIdRangeInsideOverlay(a);
-    if (a == 0) {
+    InitFileIdRangeInsideOverlay(isMultiBootChild);
+    if (isMultiBootChild == 0) {
         SetupSoundGroupWithOne(0);
     }
     SetMgvsEmitterResourceFile((LoadedFile *) LoadFileToHeapAndStoreCache(FILE_PARTICLE_MGVS_SPL_SPA));

@@ -21,7 +21,7 @@ extern s32 data_0208ae58;
 extern u8 data_020391e8[];
 
 extern "C" {
-void LoadOverlayAndSetHandlers(u32 a);
+void LoadOverlayAndSetHandlers(u32 isMultiBootChild);
 void InitMainScreenLoadOverlaysAndFiles(void);
 }
 

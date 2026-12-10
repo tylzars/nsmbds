@@ -46,7 +46,7 @@ BOOL PartDropper::InitModelAndFallingParts() {
         mFallingParts[i].InitModelAndDeactivate(partModelResource);
         mFallingParts[i].mIsActive = 0;
     }
-    return 1;
+    return TRUE;
 }
 
 void PartDropper::AdvanceHandlerAndFallingParts() {
@@ -173,16 +173,16 @@ void FallingPart::StartFall(Vector startPos, Vector startVelocity) {
     mIsActive = 1;
 }
 
-static inline void func_ov127_0209f240_inline(Vector *a, Vec3 *b) {
-    VEC_Add(a, b, a);
+static inline void func_ov127_0209f240_inline(Vector *vector, Vec3 *addend) {
+    VEC_Add(vector, addend, vector);
 }
 
-static inline void func_ov127_0209f240_inlineB(Vector *a, Vec3 *b) {
-    VEC_Subtract(a, b, a);
+static inline void func_ov127_0209f240_inlineB(Vector *vector, Vec3 *subtrahend) {
+    VEC_Subtract(vector, subtrahend, vector);
 }
 
-static inline s32 func_ov127_0209f240_inlineC(Vector *a, Vec3 *b) {
-    return VEC_DotProduct(a, b);
+static inline s32 func_ov127_0209f240_inlineC(Vector *vector, Vec3 *other) {
+    return VEC_DotProduct(vector, other);
 }
 
 void FallingPart::AdvanceFallAndTumble() {

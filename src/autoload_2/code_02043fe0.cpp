@@ -22,8 +22,8 @@ u32 AdvanceRandomState(u32 *state) {
     return multiplier;
 }
 
-TouchPoint TouchPoint::ComputeDifference(TouchPoint *c) {
-    return TouchPoint(mPosX - c->mPosX, mPosY - c->mPosY);
+TouchPoint TouchPoint::ComputeDifference(TouchPoint *other) {
+    return TouchPoint(mPosX - other->mPosX, mPosY - other->mPosY);
 }
 
 s32 Vector::ApproachTarget(Vector *target, s32 fraction, s32 maxLength, s32 minLength) {
@@ -56,31 +56,31 @@ s32 Vector::ApproachTarget(Vector *target, s32 fraction, s32 maxLength, s32 minL
     return ComputeDistanceTo((Vec3 *) &target->x);
 }
 
-s32 PlaneVector::ApproachTarget(PlaneVector *b, s32 c, s32 d, s32 e) {
-    PlaneVector f;
+s32 PlaneVector::ApproachTarget(PlaneVector *target, s32 fraction, s32 maxLength, s32 minLength) {
+    PlaneVector offset;
 
-    if (IsNotEqualTo(&b->mX)) {
-        f = ComputePairDifference(this, &b->mX);
-        s32 h = ComputeLength(f);
-        if (h < e) {
-            mX = b->mX;
-            mY = b->mY;
+    if (IsNotEqualTo(&target->mX)) {
+        offset = ComputePairDifference(this, &target->mX);
+        s32 distance = ComputeLength(offset);
+        if (distance < minLength) {
+            mX = target->mX;
+            mY = target->mY;
         } else {
-            s32 i = (s32) (((s64) h * c + 0x800) >> 12);
-            f.MultiplyInPlace(c);
-            if (i != 0) {
-                if (i > d) {
-                    f.MultiplyInPlace(FX_Div(d, i));
-                } else if (i < e) {
-                    f.MultiplyInPlace(FX_Div(e, i));
+            s32 length = (s32) (((s64) distance * fraction + 0x800) >> 12);
+            offset.MultiplyInPlace(fraction);
+            if (length != 0) {
+                if (length > maxLength) {
+                    offset.MultiplyInPlace(FX_Div(maxLength, length));
+                } else if (length < minLength) {
+                    offset.MultiplyInPlace(FX_Div(minLength, length));
                 }
-                mX -= f.mX;
-                mY -= f.mY;
+                mX -= offset.mX;
+                mY -= offset.mY;
             } else {
-                mX = b->mX;
-                mY = b->mY;
+                mX = target->mX;
+                mY = target->mY;
             }
         }
     }
-    return ComputeDistanceTo(&b->mX);
+    return ComputeDistanceTo(&target->mX);
 }

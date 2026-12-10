@@ -730,7 +730,7 @@ void ValueTableSceneStateMachine::EnterValueTable() {
 }
 
 void ValueTableSceneStateMachine::AdvanceValueTableShowKindThenTouch() {
-    s32 a;
+    s32 kind;
     s32 b;
     if (mTimer == 0) {
         if (TryGetChangedDownTouchIndex(0) != 0) {
@@ -746,17 +746,17 @@ void ValueTableSceneStateMachine::AdvanceValueTableShowKindThenTouch() {
     if (gLiveObject != NULL) {
         gLiveObject->NotifyKindButtonOpening();
     }
-    a = 5;
+    kind = 5;
     b = gOverrideKind;
     if (b != 47) {
         gOverrideKind = 47;
-        a = b;
+        kind = b;
     }
     b = gValueTableKindY;
     if (b < 0) {
         b -= GetScreenGap();
     }
-    OpenButton(a, gValueTableKindX, b, -1, -1, 16);
+    OpenButton(kind, gValueTableKindX, b, -1, -1, 16);
     StartJingle(1);
 }
 
@@ -837,10 +837,10 @@ void ValueTableSceneStateMachine::DrawLatestValueDigitsAndEntries() {
         return;
     }
     DrawNumberUncapped(gLatestDigitsX + 4, gLatestDigitsY, (u32) GetLatestValueIfLive() / 100, -1, -1, 1, 0);
-    s32 a = GetLatestValueIfLive();
-    DrawNumberUncapped(gLatestDigitsX + 28, gLatestDigitsY, (u32) a % 100 / 10, -1, -1, 1, 0);
-    s32 b = GetLatestValueIfLive();
-    DrawNumberUncapped(gLatestDigitsX + 44, gLatestDigitsY, (u32) b % 10, -1, -1, 1, 0);
+    s32 latestValueForTens = GetLatestValueIfLive();
+    DrawNumberUncapped(gLatestDigitsX + 28, gLatestDigitsY, (u32) latestValueForTens % 100 / 10, -1, -1, 1, 0);
+    s32 latestValueForOnes = GetLatestValueIfLive();
+    DrawNumberUncapped(gLatestDigitsX + 44, gLatestDigitsY, (u32) latestValueForOnes % 10, -1, -1, 1, 0);
     DrawMatrixEntryOnLowerAsIs(gOamSourceEntries[3], gLatestDigitsX - 36, gLatestDigitsY, 0);
     DrawMatrixEntryOnLowerAsIs(gOamSourceEntries[7], gLatestDigitsX + 16, gLatestDigitsY, 0);
 }
@@ -858,15 +858,15 @@ void ValueTableSceneStateMachine::DrawValueTableAndEntry() {
 }
 
 void SetKindPositions(void) {
-    s32 a = -28 - GetScreenGap();
+    s32 yWithGap = -28 - GetScreenGap();
     gOverridableSoundKindX = 128;
-    gOverridableSoundKindY = a;
-    a = -28 - GetScreenGap();
+    gOverridableSoundKindY = yWithGap;
+    yWithGap = -28 - GetScreenGap();
     gSoundKindX = 128;
-    gSoundKindY = a;
-    a = -28 - GetScreenGap();
+    gSoundKindY = yWithGap;
+    yWithGap = -28 - GetScreenGap();
     gFinishKindX = 128;
-    gFinishKindY = a;
+    gFinishKindY = yWithGap;
     gValueTableKindX = 128;
     gValueTableKindY = -28;
     data_ov128_020fe420 = 128;
@@ -877,8 +877,8 @@ void SetOverrideKindSix(void) {
     SetOverrideKind(6);
 }
 
-void SetOverrideKind(s32 a) {
-    gOverrideKind = a;
+void SetOverrideKind(s32 kind) {
+    gOverrideKind = kind;
 }
 
 s32 gOverridableKindX = 128;

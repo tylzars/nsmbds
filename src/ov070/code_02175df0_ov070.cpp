@@ -20,9 +20,9 @@ static inline const KeronpaFn &func_ov070_02176904_inline1();
 static inline const KeronpaFn &func_ov070_02176a58_inline1();
 static inline const KeronpaFn &func_ov070_02176904_inline2();
 
-static inline BOOL func_ov070_0217606c_inline(ReactiveObject *a) {
-    SlotPlayer *p = (SlotPlayer *) a;
-    return p->mInvulnerableTimer != 0 || p->mSecondInvulnerableTimer != 0;
+static inline BOOL func_ov070_0217606c_inline(ReactiveObject *reactiveObject) {
+    SlotPlayer *slotPlayer = (SlotPlayer *) reactiveObject;
+    return slotPlayer->mInvulnerableTimer != 0 || slotPlayer->mSecondInvulnerableTimer != 0;
 }
 
 Process *CreateKeronpa(void) {
@@ -55,21 +55,21 @@ s32 Keronpa::TryCreateModelsOrLocateTexture() {
     return TRUE;
 }
 
-BOOL Keronpa::SetCurrentFunc(KeronpaFn newFunc, s32 b) {
+BOOL Keronpa::SetCurrentFunc(KeronpaFn newFunc, s32 funcArgument) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
             mCurrentFuncStep = -1;
-            (this->*mCurrentFunc)(b);
+            (this->*mCurrentFunc)(funcArgument);
         }
         mCurrentFunc = newFunc;
         mCurrentFuncStep = 0;
-        (this->*mCurrentFunc)(b);
+        (this->*mCurrentFunc)(funcArgument);
     }
     return TRUE;
 }
 
-void Keronpa::AdvanceCurrentFunc(s32 a) {
-    (this->*mCurrentFunc)(a);
+void Keronpa::AdvanceCurrentFunc(s32 funcArgument) {
+    (this->*mCurrentFunc)(funcArgument);
 }
 
 void Keronpa::InitTrail() {
@@ -178,7 +178,7 @@ BOOL Keronpa::AdvanceShootSegment(s32 a) {
             Vector shotPos(mPos.x + (data_02080304[tableIndex * 2 + 1] << 2),
                            mPos.y + (data_02080304[tableIndex * 2] << 2), mPos.z + 0x20000);
             Process *shotObject = CreateWithStartValues(PROCESS_KIND_KERONPA_BODY, 0, &shotPos, 0, 0, 0);
-            if (shotObject != 0) {
+            if (shotObject != NULL) {
                 StartSoundId(SE_EMY_BUBBLE, &mPos);
                 ((KeronpaBody *) shotObject)->func_ov070_02177108(mAimAngle);
             }

@@ -82,11 +82,11 @@ void MultiSingleCameraScene::SetupBanksAndLoadObjFiles() {
     reg_G3_LIGHT_COLOR = 0x40007fff;
 }
 
-void MultiSingleCameraScene::ProcessCreateResult(s32 a) {
-    if (a == 2) {
+void MultiSingleCameraScene::ProcessCreateResult(s32 createResult) {
+    if (createResult == 2) {
         mEmitterManagers.InitEmitterManagers(0);
     }
-    LiveScene::ProcessCreateResult(a);
+    LiveScene::ProcessCreateResult(createResult);
 }
 
 s32 MultiSingleCameraScene::TryPassExecuteGate() {
@@ -107,12 +107,12 @@ s32 MultiSingleCameraScene::TryPassDrawGate() {
     return 1;
 }
 
-void MultiSingleCameraScene::ProcessDeleteResult(s32 a) {
-    if (a == 2) {
+void MultiSingleCameraScene::ProcessDeleteResult(s32 deleteResult) {
+    if (deleteResult == 2) {
         NNS_G3dGlbLightVector(0, 0, -0xb50, -0xb50);
         NNS_G3dGlbLightColor(0, 0x7fff);
     }
-    LiveScene::ProcessDeleteResult(a);
+    LiveScene::ProcessDeleteResult(deleteResult);
 }
 
 s32 MultiSingleCameraScene::GetScreenMode() {

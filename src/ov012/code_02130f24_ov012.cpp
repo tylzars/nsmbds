@@ -19,8 +19,8 @@ ProcessKindRecord gTileFollowerPlatformRecord = {{CreateTileFollowerPlatform, 0x
 // Row picked by bit 16 of the creation word, column by bits 24 and 25: the speed of the tile follower.
 const s16 gTileFollowerPlatformSpeeds[2][4] = {{0x1000, 0x1800, 0x2000, 0x3000}, {-0x1000, -0x1800, -0x2000, -0x3000}};
 
-static inline BOOL func_ov012_02131100_inline(s32 a, s32 b) {
-    return a == b;
+static inline BOOL func_ov012_02131100_inline(s32 value, s32 compareValue) {
+    return value == compareValue;
 }
 
 inline AngleLine::~AngleLine() {}
@@ -32,21 +32,21 @@ Process *CreateTileFollowerPlatform(void) {
     return new TileFollowerPlatform();
 }
 
-BOOL TileFollowerPlatform::SetCurrentFunc(Unk02132378Fn newFunc, s32 b) {
+BOOL TileFollowerPlatform::SetCurrentFunc(Unk02132378Fn newFunc, s32 funcArgument) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
             mCurrentFuncStep = -1;
-            (this->*mCurrentFunc)(b);
+            (this->*mCurrentFunc)(funcArgument);
         }
         mCurrentFunc = newFunc;
         mCurrentFuncStep = 0;
-        (this->*mCurrentFunc)(b);
+        (this->*mCurrentFunc)(funcArgument);
     }
     return TRUE;
 }
 
-void TileFollowerPlatform::AdvanceCurrentFunc(s32 a) {
-    (this->*mCurrentFunc)(a);
+void TileFollowerPlatform::AdvanceCurrentFunc(s32 funcArgument) {
+    (this->*mCurrentFunc)(funcArgument);
 }
 
 BOOL TileFollowerPlatform::IsPlayerOnLine() {
@@ -203,8 +203,8 @@ s32 TileFollowerPlatform::DrawObject() {
     drawPos.y = drawPos.y & -0x1000;
     NNS_G3dGeFlushBuffer();
     G3_LoadMtx43(&gViewMatrix);
-    static Vector b(-0x20000, 0x8000, 0);
-    mThreePartQuad.DrawQuadsOfLength(&drawPos, &b, 0x40000, 0);
+    static Vector quadOffset(-0x20000, 0x8000, 0);
+    mThreePartQuad.DrawQuadsOfLength(&drawPos, &quadOffset, 0x40000, 0);
     return 1;
 }
 

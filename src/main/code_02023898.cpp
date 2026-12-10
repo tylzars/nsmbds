@@ -34,20 +34,20 @@ void BrightnessFade::UpdateFade() {
     }
 }
 
-s32 BrightnessFade::StartFadeIn(s32 a, s32 b) {
-    if (a == 0) {
+s32 BrightnessFade::StartFadeIn(s32 stepDivisor, s32 b) {
+    if (stepDivisor == 0) {
         mUnk_08 = -0x1000;
     } else {
-        mUnk_08 = FX_Div(-0x1000, a << 12);
+        mUnk_08 = FX_Div(-0x1000, stepDivisor << 12);
     }
     return IsFadeClear();
 }
 
-s32 BrightnessFade::StartFadeOut(s32 a, s32 b) {
-    if (a == 0) {
+s32 BrightnessFade::StartFadeOut(s32 stepDivisor, s32 b) {
+    if (stepDivisor == 0) {
         mUnk_08 = 0x1000;
     } else {
-        mUnk_08 = FX_Div(0x1000, a << 12);
+        mUnk_08 = FX_Div(0x1000, stepDivisor << 12);
     }
     return IsFaded();
 }
@@ -83,11 +83,11 @@ void BrightnessFade::SetFadeClear() {
 
 void BrightnessFade::func_02023934() {
     s32 a = mUnk_08;
-    s32 b = a >= 0 ? 0x1000 : 0;
+    s32 targetValue = a >= 0 ? 0x1000 : 0;
     if (a < 0) {
         a = -a;
     }
-    ApproachTargetValue(&mUnk_04, b, a);
+    ApproachTargetValue(&mUnk_04, targetValue, a);
 }
 
 BlendBrightnessFade::~BlendBrightnessFade() {}
@@ -96,8 +96,8 @@ void BlendBrightnessFade::UpdateFade() {
     s32 a = mUnk_04;
     func_02023934();
     if (mUnk_04 != a) {
-        s32 b = mIsPositiveBrightness != 0 ? 16 : -16;
-        a = (mUnk_04 * b) >> 12;
+        s32 scale = mIsPositiveBrightness != 0 ? 16 : -16;
+        a = (mUnk_04 * scale) >> 12;
         if (a != 0) {
             G2x_SetBlendBrightness_(&reg_G2_BLDCNT, 63, a);
             G2x_SetBlendBrightness_(&reg_G2S_DB_BLDCNT, 63, a);
