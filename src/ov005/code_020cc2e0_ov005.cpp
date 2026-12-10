@@ -147,7 +147,7 @@ s32 SaveResetScene::DrawObject() {
             break;
     }
     mChoicePanel.DrawLinesAndOptions(0, 0);
-    AddShiftedOamTableWithScale(0, 0, 0);
+    AddShiftedOamTableWithScale(0, 0, NULL);
     return 1;
 }
 
@@ -232,10 +232,10 @@ void SaveResetScene::AdvanceUntilPressed() {
 
 void SaveResetScene::AdvanceResetState() {
     if (TryResetAndWriteBlocksForCheckMask() != 0) {
-        u32 a = mCreationParam & SAVE_RESET_SCENE_ENTRY_SLOTS_AND_VALUE_TABLE;
-        if (mEntryMask == SAVE_RESET_SCENE_ENTRY_SLOT_INDEX && a != 0) {
+        u32 paramEntryMask = mCreationParam & SAVE_RESET_SCENE_ENTRY_SLOTS_AND_VALUE_TABLE;
+        if (mEntryMask == SAVE_RESET_SCENE_ENTRY_SLOT_INDEX && paramEntryMask != 0) {
             mState = SAVE_RESET_SCENE_STATE_TIMER_BEFORE_NEXT_ENTRY;
-            mEntryMask = a;
+            mEntryMask = paramEntryMask;
         } else {
             mState = SAVE_RESET_SCENE_STATE_TIMER_AFTER_RESET;
         }
@@ -320,12 +320,12 @@ void SaveResetScene::SetupMessage(s32 messageIndex) {
 void SaveResetScene::ReadArgumentTextsForCheckMask() {
     s32 count = 0;
     GetTextRenderer()->ClearArgumentTexts(4);
-    s32 b = -1;
+    s32 entryValue = -1;
     s32 position = 0;
     for (s32 i = 0; i < 4; i++) {
         if ((mEntryMask & gEntryMaskBits[i]) != 0) {
-            b = gEntryValues[i];
-            ReadEntryToArgumentText(GetTextRenderer(), position, mMessages, &b);
+            entryValue = gEntryValues[i];
+            ReadEntryToArgumentText(GetTextRenderer(), position, mMessages, &entryValue);
             position = position + 1;
             count = count + 1;
         }

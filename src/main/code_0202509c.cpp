@@ -47,9 +47,9 @@ void LoadOverlaysAndSetMenuLevel(s32 a) {
 }
 
 s32 NameplateScreen::TryInitOnCreate() {
-    u32 n;
+    u32 copySize;
     void *p;
-    u32 *q;
+    u32 *subBg3Destination;
 
     ((void (*)(void *)) DisableEachVramBankWrapper)(this);
     GX_SetBankForBG(1);
@@ -69,10 +69,10 @@ s32 NameplateScreen::TryInitOnCreate() {
     reg_G2_BG3CNT = (reg_G2_BG3CNT & 0x43) | 8;
     reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & 0x43) | 0x108;
     p = LoadFileToHeapAndStoreCache(FILE_MENU_COMMON_USA_D_2D_MGVS_BG_MENU_COMMON_NCG_BIN);
-    n = *(u32 *) p >> 8;
+    copySize = *(u32 *) p >> 8;
     UncompressToHalfwords(p, G2_GetBG3CharPtr());
-    q = SUB_BG3_CHAR_U32();
-    MIi_CpuCopyFast(G2_GetBG3CharPtr(), q, n);
+    subBg3Destination = SUB_BG3_CHAR_U32();
+    MIi_CpuCopyFast(G2_GetBG3CharPtr(), subBg3Destination, copySize);
     FreeBlockIfNotNull(p);
     p = LoadFileToHeapAndStoreCache(FILE_MENU_COMMON_D_2D_MGVS_BG_MENU_COMMON_J_NCL_BIN);
     GX_LoadBGPltt(p, 0, 0x200);
@@ -81,10 +81,10 @@ s32 NameplateScreen::TryInitOnCreate() {
     LoadCompressedFileInto(FILE_MENU_COMMON_D_2D_MGVS_BG_LAYER_MESSAGE01_NSC_BIN, G2_GetBG1ScrPtr());
     LoadCompressedFileInto(FILE_MENU_COMMON_D_2D_MGVS_BG_LAYER01_NSC_BIN, G2_GetBG2ScrPtr());
     p = LoadFileToHeapAndStoreCache(FILE_MENU_COMMON_D_2D_MGVS_BG_MENU_COMMON01_NSC_BIN);
-    n = *(u32 *) p >> 8;
+    copySize = *(u32 *) p >> 8;
     UncompressToHalfwords(p, G2_GetBG3ScrPtr());
-    q = SUB_BG3_SCR_U32();
-    MIi_CpuCopyFast(G2_GetBG3ScrPtr(), q, n);
+    subBg3Destination = SUB_BG3_SCR_U32();
+    MIi_CpuCopyFast(G2_GetBG3ScrPtr(), subBg3Destination, copySize);
     FreeBlockIfNotNull(p);
     LoadCompressedFileInto(FILE_MENU_COMMON_USA_D_2D_MGVS_MENU_COMMON_NCE_NCG_BIN, SUB_OBJ_VRAM_PTR);
     p = LoadFileToHeapAndStoreCache(FILE_MENU_COMMON_D_2D_MGVS_MENU_COMMON_J_NCL_BIN);
@@ -138,8 +138,8 @@ s32 NameplateScreen::AdvanceOnExecute() {
             if (mSetupElementCount < gPresentParticipantCount) {
                 if (mElementSetupFrames == 1) {
                     PlaneVector a(0x80000, 0x60000);
-                    PlaneVector b(0x80000, 0x60000);
-                    mElements[gOwnParticipantIndex].StartEasedMove(&b, 0x20000);
+                    PlaneVector targetPos(0x80000, 0x60000);
+                    mElements[gOwnParticipantIndex].StartEasedMove(&targetPos, 0x20000);
                 } else if (mElementSetupFrames == 180) {
                     s32 j;
                     mSetupElementCount = gPresentParticipantCount;

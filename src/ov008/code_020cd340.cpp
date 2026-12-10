@@ -88,28 +88,28 @@ s32 WorldSelectRing::Release() {
 void WorldSelectRing::NotifyEndRequested() {}
 
 s32 WorldSelectRing::DrawObject() {
-    Vector a;
-    Vector b;
-    s16 d = *(s16 *) &gCameraObject->mExtraVelocity.x;
-    a.y = 0;
+    Vector position;
+    Vector scale;
+    s16 rotationAngleX = *(s16 *) &gCameraObject->mExtraVelocity.x;
+    position.y = 0;
     for (s32 i = 0; i < 8; i++) {
-        u16 e;
+        u16 elementAngle;
         if (i == ((u32) (u16) mAngle >> 13) && mStateNumber == WORLD_SELECT_RING_STATE_SELECTION) {
-            b.x = 0x1800;
-            b.y = 0x1800;
-            b.z = 0x1800;
+            scale.x = 0x1800;
+            scale.y = 0x1800;
+            scale.z = 0x1800;
         } else {
-            b.x = 0x1000;
-            b.y = 0x1000;
-            b.z = 0x1000;
+            scale.x = 0x1000;
+            scale.y = 0x1000;
+            scale.z = 0x1000;
         }
-        e = i * 0x2000 - mAngle;
-        a.x = MUL_FIXED12_ROUNDED(mRadius, data_02080304[(e >> 4) * 2]);
-        a.z = MUL_FIXED12_ROUNDED(mRadius, data_02080304[(e >> 4) * 2 + 1]);
-        WriteTranslationMatrix(&gScratchMatrix, a.x, a.y, a.z);
-        ConcatRotationMatrixX(&gScratchMatrix, d);
+        elementAngle = i * 0x2000 - mAngle;
+        position.x = MUL_FIXED12_ROUNDED(mRadius, data_02080304[(elementAngle >> 4) * 2]);
+        position.z = MUL_FIXED12_ROUNDED(mRadius, data_02080304[(elementAngle >> 4) * 2 + 1]);
+        WriteTranslationMatrix(&gScratchMatrix, position.x, position.y, position.z);
+        ConcatRotationMatrixX(&gScratchMatrix, rotationAngleX);
         mWorldNsbmd[i].mDrawMatrix = gScratchMatrix;
-        mWorldNsbmd[i].DrawWithScale(&b);
+        mWorldNsbmd[i].DrawWithScale(&scale);
     }
     return 1;
 }
@@ -118,13 +118,13 @@ s32 WorldSelectRing::AdvanceOnExecute() {
     AdvanceState();
     if ((data_02087650[data_02087634].mDownBits & 0x100) != 0 ||
         (data_02087650[data_02087634].mDownBits & 0x200) != 0) {
-        u16 j = data_02087650[data_02087634].mDownBits;
+        u16 inputBits = data_02087650[data_02087634].mDownBits;
         if ((data_02087650[data_02087634].mDownBits & 0x200) != 0) {
-            j = data_02087650[data_02087634].mPressedBits;
+            inputBits = data_02087650[data_02087634].mPressedBits;
         }
-        if ((j & 0x10) != 0) {
+        if ((inputBits & 0x10) != 0) {
             mRadius = mRadius + 0x800;
-        } else if ((j & 0x20) != 0) {
+        } else if ((inputBits & 0x20) != 0) {
             mRadius = mRadius - 0x800;
         }
     }
@@ -134,18 +134,18 @@ s32 WorldSelectRing::AdvanceOnExecute() {
 void WorldSelectRing::NopEnterSelection() {}
 
 void WorldSelectRing::AdvanceSelection() {
-    u16 k = data_02087650[data_02087634].mPressedBits;
-    if ((k & 1) != 0) {
-        StartSoundId(SE_SYS_COURSE_IN, 0);
+    u16 pressedBits = data_02087650[data_02087634].mPressedBits;
+    if ((pressedBits & 1) != 0) {
+        StartSoundId(SE_SYS_COURSE_IN, NULL);
         RequestObjectAndFadeOut(9, mSelectedIndex);
         return;
     }
-    if ((k & 0x10) != 0) {
+    if ((pressedBits & 0x10) != 0) {
         mIsSlideReversed = 0;
         SetState(WORLD_SELECT_RING_STATE_SLIDE_OFFSET_AND_SELECTED_INDEX);
         return;
     }
-    if ((k & 0x20) != 0) {
+    if ((pressedBits & 0x20) != 0) {
         mIsSlideReversed = 1;
         SetState(WORLD_SELECT_RING_STATE_SLIDE_OFFSET_AND_SELECTED_INDEX);
     }
@@ -165,7 +165,7 @@ void WorldSelectRing::AdvanceSlideOffsetAndSelectedIndex() {
     if (mTimer != 0) {
         return;
     }
-    StartSoundId(SE_PLY_ARRIVE_POINT, 0);
+    StartSoundId(SE_PLY_ARRIVE_POINT, NULL);
     SetState(WORLD_SELECT_RING_STATE_SELECTION);
     if (mIsSlideReversed != 0) {
         mSelectedIndex = mSelectedIndex - 1;
@@ -175,9 +175,9 @@ void WorldSelectRing::AdvanceSlideOffsetAndSelectedIndex() {
     mSelectedIndex = mSelectedIndex & 7;
 }
 
-void WorldSelectRing::SetState(s32 a) {
-    mStateNumber = a;
-    mStateFunc = gWorldSelectRingStateAdvanceFuncs[a];
+void WorldSelectRing::SetState(s32 stateNumber) {
+    mStateNumber = stateNumber;
+    mStateFunc = gWorldSelectRingStateAdvanceFuncs[stateNumber];
     mEnterPending = 1;
 }
 
@@ -193,7 +193,7 @@ BOOL func_ov008_020cd478(void) {
     for (s32 i = 0; i < 8; i++) {
         AcquireHeapFileInActiveSlots(gWorldNsbmdFileIds[i], 0);
     }
-    return 1;
+    return TRUE;
 }
 
 ProcessKindRecord gWorldSelectRingRecord = {{CreateWorldSelectRing, 0x13d, 0x124}, func_ov008_020cd478};

@@ -23,17 +23,17 @@ void WTuta::ResetPointsAndLengths() {
     mWTutaDrawer.ResetPointsAndParams();
 }
 
-void WTuta::SetPointOffset(PlaneVector *a, s32 b) {
-    mWTutaDrawer.mControlPoints[b].mX = a->mX;
-    mWTutaDrawer.mControlPoints[b].mY = a->mY;
+void WTuta::SetPointOffset(PlaneVector *planeVector, s32 pointIndex) {
+    mWTutaDrawer.mControlPoints[pointIndex].mX = planeVector->mX;
+    mWTutaDrawer.mControlPoints[pointIndex].mY = planeVector->mY;
 }
 
-void WTuta::SetSegmentLength(s32 a, s32 b) {
-    mWTutaDrawer.mSegmentLengths[b] = a;
+void WTuta::SetSegmentLength(s32 length, s32 segmentIndex) {
+    mWTutaDrawer.mSegmentLengths[segmentIndex] = length;
 }
 
-void WTuta::DrawThroughPoints(Vector *a, s32 b) {
-    mWTutaDrawer.FlushAndDraw(a, mTotalLength, b);
+void WTuta::DrawThroughPoints(Vector *pos, s32 pointCount) {
+    mWTutaDrawer.FlushAndDraw(pos, mTotalLength, pointCount);
 }
 
 ThreePartBandPoint::~ThreePartBandPoint() {}

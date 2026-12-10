@@ -329,7 +329,7 @@ void RoundResultScreen::AdvanceButtonInput() {
                 mSelectedButton = touchedButton;
                 mState = ROUND_RESULT_SCREEN_STATE_HOLD_THEN_REQUEST_SCENE;
                 mHoldTimer = 30;
-                StartSoundId(SE_SYS_DECIDE, 0);
+                StartSoundId(SE_SYS_DECIDE, NULL);
                 break;
         }
     } else {
@@ -338,18 +338,18 @@ void RoundResultScreen::AdvanceButtonInput() {
             mState = ROUND_RESULT_SCREEN_STATE_BUTTON_OFFSET_GROW;
             mSelectedPaletteOffset = 2;
             mTimer = 3;
-            StartSoundId(SE_SYS_DECIDE, 0);
+            StartSoundId(SE_SYS_DECIDE, NULL);
         } else if (pressedBits & 0x40) {
             if (previousSelection == 1) {
                 mSelectedButton = 0;
                 if (gCurrentSlot == 0) {
-                    StartSoundId(SE_SYS_CURSOR, 0);
+                    StartSoundId(SE_SYS_CURSOR, NULL);
                 }
             }
         } else if (pressedBits & 0x80) {
             if (previousSelection == 0) {
                 mSelectedButton = 1;
-                StartSoundId(SE_SYS_CURSOR, 0);
+                StartSoundId(SE_SYS_CURSOR, NULL);
             }
         }
     }
@@ -393,8 +393,9 @@ void RoundResultScreen::AdvanceHoldThenRequestScene() {
             gButtonLayouts[0] = gButtonLayouts[1];
         }
         ShutDownConnection();
-        BOOL a = ((OSSystemWork *) 0x027ffc00)->mWmBootBuf.mBootType == BOOT_INFO_BOOT_TYPE_MULTIBOOT_CHILD;
-        if (a) {
+        BOOL isMultibootChild =
+            ((OSSystemWork *) 0x027ffc00)->mWmBootBuf.mBootType == BOOT_INFO_BOOT_TYPE_MULTIBOOT_CHILD;
+        if (isMultibootChild) {
             RunMessageScreen();
         }
         RequestObjectAndFadeOut(4, 0);
@@ -429,42 +430,42 @@ void RoundResultScreen::DrawWinsAndButtons() {
     u8 ownSlot = mOwnSlot;
     if (gLastWinnerSlot == ownSlot) {
         if (data_0208ae54[ownSlot] == 0) {
-            u8 b = gWinsBySlot[ownSlot];
-            AddMainOamEntriesAtEntryPos(gOwnWinsOamIndexIfLastWinner[b - 1], gOwnWinsOamEntriesKindZero[b - 1], 0, 0, 0,
-                                        0, 0, 0, 0, 0, 0);
-            b = gWinsBySlot[mOwnSlot ^ 1];
-            if (b != 0) {
-                AddMainOamEntriesAtEntryPos(gOtherWinsOamIndexIfLastWinner[b - 1], gOtherWinsOamEntriesKindZero[b - 1],
-                                            0, 0, 0, 0, 0, 0, 0, 0, 0);
+            u8 winCount = gWinsBySlot[ownSlot];
+            AddMainOamEntriesAtEntryPos(gOwnWinsOamIndexIfLastWinner[winCount - 1],
+                                        gOwnWinsOamEntriesKindZero[winCount - 1], 0, 0, 0, 0, 0, 0, 0, 0, 0);
+            winCount = gWinsBySlot[mOwnSlot ^ 1];
+            if (winCount != 0) {
+                AddMainOamEntriesAtEntryPos(gOtherWinsOamIndexIfLastWinner[winCount - 1],
+                                            gOtherWinsOamEntriesKindZero[winCount - 1], 0, 0, 0, 0, 0, 0, 0, 0, 0);
             }
         } else {
-            u8 b = gWinsBySlot[ownSlot];
-            AddMainOamEntriesAtEntryPos(gOwnWinsOamIndexIfLastWinner[b - 1], gOwnWinsOamEntriesKindOne[b - 1], 0, 0, 0,
-                                        0, 0, 0, 0, 0, 0);
-            b = gWinsBySlot[mOwnSlot ^ 1];
-            if (b != 0) {
-                AddMainOamEntriesAtEntryPos(gOtherWinsOamIndexIfLastWinner[b - 1], gOtherWinsOamEntriesKindOne[b - 1],
-                                            0, 0, 0, 0, 0, 0, 0, 0, 0);
+            u8 winCount = gWinsBySlot[ownSlot];
+            AddMainOamEntriesAtEntryPos(gOwnWinsOamIndexIfLastWinner[winCount - 1],
+                                        gOwnWinsOamEntriesKindOne[winCount - 1], 0, 0, 0, 0, 0, 0, 0, 0, 0);
+            winCount = gWinsBySlot[mOwnSlot ^ 1];
+            if (winCount != 0) {
+                AddMainOamEntriesAtEntryPos(gOtherWinsOamIndexIfLastWinner[winCount - 1],
+                                            gOtherWinsOamEntriesKindOne[winCount - 1], 0, 0, 0, 0, 0, 0, 0, 0, 0);
             }
         }
     } else {
         if ((data_0208ae54[ownSlot] ^ 1) == 0) {
-            u8 b = gWinsBySlot[ownSlot ^ 1];
-            AddMainOamEntriesAtEntryPos(gOtherWinsOamIndexIfNotLastWinner[b - 1], gOtherWinsOamEntriesKindOne[b - 1], 0,
-                                        0, 0, 0, 0, 0, 0, 0, 0);
-            b = gWinsBySlot[mOwnSlot];
-            if (b != 0) {
-                AddMainOamEntriesAtEntryPos(gOwnWinsOamIndexIfNotLastWinner[b - 1], gOwnWinsOamEntriesKindOne[b - 1], 0,
-                                            0, 0, 0, 0, 0, 0, 0, 0);
+            u8 winCount = gWinsBySlot[ownSlot ^ 1];
+            AddMainOamEntriesAtEntryPos(gOtherWinsOamIndexIfNotLastWinner[winCount - 1],
+                                        gOtherWinsOamEntriesKindOne[winCount - 1], 0, 0, 0, 0, 0, 0, 0, 0, 0);
+            winCount = gWinsBySlot[mOwnSlot];
+            if (winCount != 0) {
+                AddMainOamEntriesAtEntryPos(gOwnWinsOamIndexIfNotLastWinner[winCount - 1],
+                                            gOwnWinsOamEntriesKindOne[winCount - 1], 0, 0, 0, 0, 0, 0, 0, 0, 0);
             }
         } else {
-            u8 b = gWinsBySlot[ownSlot ^ 1];
-            AddMainOamEntriesAtEntryPos(gOtherWinsOamIndexIfNotLastWinner[b - 1], gOtherWinsOamEntriesKindZero[b - 1],
-                                        0, 0, 0, 0, 0, 0, 0, 0, 0);
-            b = gWinsBySlot[mOwnSlot];
-            if (b != 0) {
-                AddMainOamEntriesAtEntryPos(gOwnWinsOamIndexIfNotLastWinner[b - 1], gOwnWinsOamEntriesKindZero[b - 1],
-                                            0, 0, 0, 0, 0, 0, 0, 0, 0);
+            u8 winCount = gWinsBySlot[ownSlot ^ 1];
+            AddMainOamEntriesAtEntryPos(gOtherWinsOamIndexIfNotLastWinner[winCount - 1],
+                                        gOtherWinsOamEntriesKindZero[winCount - 1], 0, 0, 0, 0, 0, 0, 0, 0, 0);
+            winCount = gWinsBySlot[mOwnSlot];
+            if (winCount != 0) {
+                AddMainOamEntriesAtEntryPos(gOwnWinsOamIndexIfNotLastWinner[winCount - 1],
+                                            gOwnWinsOamEntriesKindZero[winCount - 1], 0, 0, 0, 0, 0, 0, 0, 0, 0);
             }
         }
     }
@@ -481,9 +482,9 @@ void RoundResultScreen::DrawWinsAndButtons() {
         firstPaletteOffset = unselectedPaletteOffset;
         secondPaletteOffset = mSelectedPaletteOffset;
     }
-    AddSubOamEntriesAtEntryPos(0, &gFirstButtonOamEntries, 0, firstPaletteOffset, 0, 0, 0, 0, 0,
+    AddSubOamEntriesAtEntryPos(0, &gFirstButtonOamEntries, 0, firstPaletteOffset, 0, 0, 0, NULL, 0,
                                mButtonOffsets[0].mX >> 12, mButtonOffsets[0].mY >> 12);
-    AddSubOamEntriesAtEntryPos(1, &gSecondButtonOamEntries, 0, secondPaletteOffset, 0, 0, 0, 0, 0,
+    AddSubOamEntriesAtEntryPos(1, &gSecondButtonOamEntries, 0, secondPaletteOffset, 0, 0, 0, NULL, 0,
                                mButtonOffsets[1].mX >> 12, mButtonOffsets[1].mY >> 12);
 }
 

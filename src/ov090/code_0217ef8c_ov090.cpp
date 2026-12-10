@@ -51,21 +51,21 @@ BOOL RockingMushroom::TryCreateModelsOrLocateTexture() {
     return mDrawer.TryLocateTextures(mTextureTableIndex);
 }
 
-BOOL RockingMushroom::SetCurrentFunc(RockingMushroomFn newFunc, s32 b) {
+BOOL RockingMushroom::SetCurrentFunc(RockingMushroomFn newFunc, s32 funcArgument) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
             mCurrentFuncStep = -1;
-            (this->*mCurrentFunc)(b);
+            (this->*mCurrentFunc)(funcArgument);
         }
         mCurrentFunc = newFunc;
         mCurrentFuncStep = 0;
-        (this->*mCurrentFunc)(b);
+        (this->*mCurrentFunc)(funcArgument);
     }
     return TRUE;
 }
 
-void RockingMushroom::AdvanceCurrentFunc(s32 a) {
-    (this->*mCurrentFunc)(a);
+void RockingMushroom::AdvanceCurrentFunc(s32 funcArgument) {
+    (this->*mCurrentFunc)(funcArgument);
 }
 
 void RockingMushroom::RefreshLines(PlaneVector *centerPos, s32 angle) {
@@ -104,7 +104,7 @@ BOOL RockingMushroom::IsPlayerOnLines() {
     AngleLine *linesEnd = line + 3;
     do {
         LineAttachment *attachment = line->mFirstRider;
-        while (attachment != 0) {
+        while (attachment != NULL) {
             ReactiveObject *owner = attachment->mOwner;
             if (owner->mGroup == 1) {
                 return TRUE;
@@ -177,15 +177,15 @@ s32 RockingMushroom::TryInitOnCreate() {
     mDrawPos.y = mDrawPos.y + halfHeight;
     halfWidth = (widthBits << 16) + 0xe000;
     mHalfWidth = halfWidth;
-    lines[0].SetupFromArgs(this, 0, halfHeight, halfHeight + 0xc000, halfWidth, -halfWidth, 0, 0, 0);
+    lines[0].SetupFromArgs(this, 0, halfHeight, halfHeight + 0xc000, halfWidth, -halfWidth, 0, 0, NULL);
     lines[0].mTileType = 11;
     lines[0].mLineFlags = 0x180;
     lines[0].mLineFlags = lines[0].mLineFlags | 0xc00;
-    lines[1].SetupFromArgs(this, 0, 0, 0, 0x14330, 0, 0, 0, 0);
+    lines[1].SetupFromArgs(this, 0, 0, 0, 0x14330, 0, 0, 0, NULL);
     lines[1].mTileType = 11;
     lines[1].mLineFlags = 0x100;
     lines[1].mLineFlags = lines[1].mLineFlags | 0x800;
-    lines[2].SetupFromArgs(this, 0, 0, 0, 0, -0x14330, 0, 0, 0);
+    lines[2].SetupFromArgs(this, 0, 0, 0, 0, -0x14330, 0, 0, NULL);
     lines[2].mTileType = 11;
     lines[2].mLineFlags = 0x80;
     lines[2].mLineFlags = lines[2].mLineFlags | 0x400;

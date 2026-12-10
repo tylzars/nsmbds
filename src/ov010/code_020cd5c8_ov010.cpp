@@ -32,9 +32,9 @@ void ResetPointValues(void) {
 u16 GetPointValue(u32 positionX, u32 positionY) {
     u16 x = positionX >> 12;
     u16 y = positionY >> 12;
-    u16 k = data_02085a3c;
+    u16 flagTableIndex = data_02085a3c;
     for (s32 i = 0; i < 32; i++) {
-        if (k == gPointValues[i].mFlagTableIndex && x == gPointValues[i].mX && y == gPointValues[i].mY) {
+        if (flagTableIndex == gPointValues[i].mFlagTableIndex && x == gPointValues[i].mX && y == gPointValues[i].mY) {
             return gPointValues[i].mValue;
         }
     }
@@ -44,10 +44,10 @@ u16 GetPointValue(u32 positionX, u32 positionY) {
 void SetPointValue(u32 positionX, u32 positionY, u16 value) {
     u16 x = positionX >> 12;
     u16 y = positionY >> 12;
-    u16 k = data_02085a3c;
+    u16 flagTableIndex = data_02085a3c;
     s32 freeIndex = 32;
     for (s32 i = 0; i < 32; i++) {
-        if (k == gPointValues[i].mFlagTableIndex && x == gPointValues[i].mX && y == gPointValues[i].mY) {
+        if (flagTableIndex == gPointValues[i].mFlagTableIndex && x == gPointValues[i].mX && y == gPointValues[i].mY) {
             gPointValues[i].mValue = value;
             return;
         }
@@ -56,7 +56,7 @@ void SetPointValue(u32 positionX, u32 positionY, u16 value) {
         }
     }
     if (freeIndex < 32) {
-        gPointValues[freeIndex].mFlagTableIndex = k;
+        gPointValues[freeIndex].mFlagTableIndex = flagTableIndex;
         gPointValues[freeIndex].mX = x;
         gPointValues[freeIndex].mY = y;
         gPointValues[freeIndex].mValue = value;
@@ -203,19 +203,19 @@ void BulgeCurveStrip::AdvanceRetract() {
     }
 }
 
-void BulgeCurveStrip::InitAtPosition(Vector *position, s32 b, s32 c) {
+void BulgeCurveStrip::InitAtPosition(Vector *position, s32 startExtent, s32 maxExtent) {
     mPosition.x = position->x;
-    if (b == 0) {
-        b = 0x40000;
+    if (startExtent == 0) {
+        startExtent = 0x40000;
     }
     mPosition.y = position->y;
     mPosition.z = position->z;
-    if (c == 0) {
-        c = 0x80000;
+    if (maxExtent == 0) {
+        maxExtent = 0x80000;
     }
-    mExtent = b;
-    mMaxExtent = c;
-    mExtentAmplitude = c - b;
+    mExtent = startExtent;
+    mMaxExtent = maxExtent;
+    mExtentAmplitude = maxExtent - startExtent;
     mExtentAmplitudePerCall = 0;
     mIsWaveAnglePerCallRandom = 0;
     mIsDecayedAfterFirstQuarter = 0;
@@ -230,7 +230,7 @@ void BulgeCurveStrip::InitAtPosition(Vector *position, s32 b, s32 c) {
     mWaveAmplitude = 0;
     mTargetPosY = mPosition.y + 0x10000;
     mFinished = 0;
-    InitControlPoints(c - 0x1000, mExtent, mWaveEndAngle, 0);
+    InitControlPoints(maxExtent - 0x1000, mExtent, mWaveEndAngle, 0);
 }
 
 void BulgeCurveStrip::Update() {
@@ -252,16 +252,16 @@ void BulgeCurveStrip::FlushAndDraw() {
 }
 
 void BulgeCurveStrip::GetEndOffset(PlaneVector *endOffset) {
-    PlaneVector *p = &mEndOffset;
-    endOffset->mX = p->mX;
-    endOffset->mY = p->mY;
+    PlaneVector *ownEndOffset = &mEndOffset;
+    endOffset->mX = ownEndOffset->mX;
+    endOffset->mY = ownEndOffset->mY;
     endOffset->mY = endOffset->mY + mRiseOffset;
 }
 
-void BulgeCurveStrip::StartCycle(u8 a, u8 b) {
+void BulgeCurveStrip::StartCycle(u8 isWaveAnglePerCallRandom, u8 isDecayedAfterFirstQuarter) {
     mUpdateFunc = &BulgeCurveStrip::AdvanceFirstQuarter;
-    mIsWaveAnglePerCallRandom = a;
-    mIsDecayedAfterFirstQuarter = b;
+    mIsWaveAnglePerCallRandom = isWaveAnglePerCallRandom;
+    mIsDecayedAfterFirstQuarter = isDecayedAfterFirstQuarter;
 }
 
 void BulgeCurveStrip::StartDecayedCycle() {

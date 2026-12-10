@@ -14,8 +14,8 @@
 #include "code_02044cc8.h"
 #include "ov000/code_020a12dc.h"
 
-static inline BOOL func_ov012_0212fcac_inline(s32 a, s32 b) {
-    return a == b;
+static inline BOOL func_ov012_0212fcac_inline(s32 first, s32 second) {
+    return first == second;
 }
 
 inline Vector::Vector() {}
@@ -33,7 +33,7 @@ BOOL LoadGoalFlagAndSFlagFiles(void) {
     AcquireHeapFileInActiveSlots(FILE_ENEMY_ALL_GOAL_FLAGR_NSBMD, 0);
     AcquireHeapFileInActiveSlots(FILE_ENEMY_OBJ_GOAL_FLAG_NSBCA, 0);
     LoadSFlagFiles();
-    return 1;
+    return TRUE;
 }
 
 void func_ov012_02130860(void) {}
@@ -63,21 +63,21 @@ void Collider::StopPlayerAtGoalFlag(Collider *a, Collider *otherCollider) {
     player->mMoveSpeed = 0;
 }
 
-BOOL GoalFlag::SetCurrentFunc(GoalFlagFn *a) {
-    if (mCurrentFuncEntry != a) {
-        if (mCurrentFuncEntry != 0) {
+BOOL GoalFlag::SetCurrentFunc(GoalFlagFn *newFuncEntry) {
+    if (mCurrentFuncEntry != newFuncEntry) {
+        if (mCurrentFuncEntry != NULL) {
             mCurrentFuncStep = -1;
             (this->*(*mCurrentFuncEntry))();
         }
-        mCurrentFuncEntry = a;
+        mCurrentFuncEntry = newFuncEntry;
         mCurrentFuncStep = 0;
         (this->*(*mCurrentFuncEntry))();
     }
-    return 1;
+    return TRUE;
 }
 
 void GoalFlag::AdvanceCurrentFuncOrDefault() {
-    if (mCurrentFuncEntry == 0) {
+    if (mCurrentFuncEntry == NULL) {
         SetCurrentFunc(&gGoalFlagUntilGrabbedFuncEntry);
     }
     (this->*(*mCurrentFuncEntry))();
@@ -146,10 +146,10 @@ BOOL GoalFlag::TryStartGrabAndAward() {
                 }
             }
             func_020068f0(mCreationParam);
-            return 1;
+            return TRUE;
         }
     }
-    return 0;
+    return FALSE;
 }
 
 void GoalFlag::WritePoleTiles() {
@@ -178,7 +178,7 @@ BOOL GoalFlag::AdvanceUntilGrabbed() {
         TryStartGrabAndAward();
         mModel.mFrameIndexCounter.AdvanceFrame();
     }
-    return 1;
+    return TRUE;
 }
 
 BOOL GoalFlag::AdvanceKnockedAway() {
@@ -201,7 +201,7 @@ BOOL GoalFlag::AdvanceKnockedAway() {
             mRotation.mAngleZ = (s16) mRotation.mAngleZ + 0x800;
         }
     }
-    return 1;
+    return TRUE;
 }
 
 BOOL GoalFlag::AdvanceLowerFlag() {
@@ -226,7 +226,7 @@ BOOL GoalFlag::AdvanceLowerFlag() {
         }
         mModel.mFrameIndexCounter.AdvanceFrame();
     }
-    return 1;
+    return TRUE;
 }
 
 BOOL GoalFlag::AdvanceAtBottom() {
@@ -236,7 +236,7 @@ BOOL GoalFlag::AdvanceAtBottom() {
     } else if (step != -1) {
         mModel.mFrameIndexCounter.AdvanceFrame();
     }
-    return 1;
+    return TRUE;
 }
 
 BOOL GoalFlag::TryCreateModelsOrLocateTexture() {
@@ -315,10 +315,10 @@ s32 GoalFlag::AdvanceOnExecute() {
         mBlockerCollider.AddToColliderList();
         mTopCollider.AddToColliderList();
     } else if (!func_ov012_0212fcac_inline((s32) mCurrentFuncEntry, (s32) &gGoalFlagKnockedAwayFuncEntry)) {
-        Vector *w = &currentPlayer->mPos;
-        s32 y = w->y;
-        s32 z = w->z;
-        if (w->x >= mPos.x + 0x18000) {
+        Vector *playerPos = &currentPlayer->mPos;
+        s32 y = playerPos->y;
+        s32 z = playerPos->z;
+        if (playerPos->x >= mPos.x + 0x18000) {
             Vector zero(0, 0, 0);
             currentPlayer->mMoveSpeed = zero.x;
             currentPlayer->mPos.x = mPos.x + 0x18000;

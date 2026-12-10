@@ -580,7 +580,7 @@ void MultiDropBinScene::AdvanceDropRiseThenStartMove(s32 dropIndex) {
                            gPlayerColumnStartSpacingXByCount[tableOffset])
                               << 12,
                           -786432);
-    AddToParticlePool(1, 32, &startPos, &startPos, &targetPos, 0);
+    AddToParticlePool(1, 32, &startPos, &startPos, &targetPos, NULL);
 }
 
 static inline const MultiDropBinSceneIndexFn &GetAdvanceActorSequenceThenNext() {

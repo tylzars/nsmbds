@@ -8,13 +8,13 @@
 #pragma define_section ITCM ".text" ".bss" abs32 RWX
 #pragma section ITCM begin
 
-s32 RunGatedPass(Process *a, Unk01ffd524FnA second, Unk01ffd524FnA first, Unk01ffd524FnB apply) {
+s32 RunGatedPass(Process *process, Unk01ffd524FnA second, Unk01ffd524FnA first, Unk01ffd524FnB apply) {
     s32 value;
     s32 state;
 
-    value = (a->*first)();
+    value = (process->*first)();
     if (value != 0) {
-        value = (a->*second)();
+        value = (process->*second)();
         if (value == -1) {
             state = 3;
         } else if (value == 1) {
@@ -25,7 +25,7 @@ s32 RunGatedPass(Process *a, Unk01ffd524FnA second, Unk01ffd524FnA first, Unk01f
     } else {
         state = 0;
     }
-    (a->*apply)(state);
+    (process->*apply)(state);
     return value;
 }
 
@@ -55,20 +55,20 @@ s32 Process::TryPassDrawGate() {
 
 void Process::ProcessDrawResult(s32 a) {}
 
-static inline BOOL func_01ffd290_inline(u8 a) {
+static inline BOOL func_01ffd290_inline(u8 lifecycleState) {
     BOOL result;
 
     result = 0;
-    if (a == 1) {
+    if (lifecycleState == 1) {
         result = 1;
     }
     return result;
 }
 
-static inline BOOL func_01ffd290_inline2(u8 a) {
+static inline BOOL func_01ffd290_inline2(u8 lifecycleState) {
     BOOL result;
 
-    if (a == 2) {
+    if (lifecycleState == 2) {
         result = 1;
     } else {
         result = 0;
@@ -76,8 +76,8 @@ static inline BOOL func_01ffd290_inline2(u8 a) {
     return result;
 }
 
-static inline BOOL func_01ffd290_inline5(const ObjectPriorityLink *a) {
-    const ObjectPriorityLink *copy = a;
+static inline BOOL func_01ffd290_inline5(const ObjectPriorityLink *objectPriorityLink) {
+    const ObjectPriorityLink *copy = objectPriorityLink;
     return copy->mNextPriority != copy->mListPriority;
 }
 
@@ -102,17 +102,17 @@ s32 Process::AdvanceListMembership() {
             AddObjectLinkToFront(&gDeleteList, &mLinks.mFirstPriorityLink);
             mLifecycleState = 2;
             childLinks = (ObjectLinks *) mLinks.mFirstChild;
-            if (childLinks != 0) {
+            if (childLinks != NULL) {
                 do {
                     childLinks->mOwner->RequestEnd();
                     childLinks = (ObjectLinks *) childLinks->mNextSibling;
-                } while (childLinks != 0);
+                } while (childLinks != NULL);
             }
             break;
 
         case 0:
             parent = GetParent();
-            if (parent != 0) {
+            if (parent != NULL) {
                 parentFlags = parent->mGateBlockFlags;
                 if (parentFlags & PROCESS_FLAG_BLOCK_CHILD_EXECUTE || parentFlags & PROCESS_FLAG_BLOCK_EXECUTE) {
                     mGateBlockFlags |= PROCESS_FLAG_BLOCK_EXECUTE;

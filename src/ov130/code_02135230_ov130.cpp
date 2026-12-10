@@ -97,7 +97,7 @@ void WindowFade::StopHBlankWindows() {
     reg_OS_IME = 0;
     OS_DisableIrqMask(2);
     GX_HBlankIntr(0);
-    OS_SetIrqFunction(2, 0);
+    OS_SetIrqFunction(2, NULL);
     if (previousMasterEnable != 0) {
         reg_OS_IME;
         reg_OS_IME = 1;
@@ -110,12 +110,12 @@ void WindowFade::StopHBlankWindows() {
     }
 }
 
-s32 WindowFade::StartFadeIn(s32 a, s32 b) {
+s32 WindowFade::StartFadeIn(s32 stepDivisor, s32 b) {
     if (mFadeKind == 1) {
-        return BlendBrightnessFade::StartFadeIn(a, b);
+        return BlendBrightnessFade::StartFadeIn(stepDivisor, b);
     }
     if (mState == 0 || mState == WINDOW_FADE_STATE_FADED) {
-        if (a == 0) {
+        if (stepDivisor == 0) {
             mSpeedPerCall = 0x200000;
             mAccelerationPerCall = 0;
         } else {
@@ -170,13 +170,13 @@ s32 WindowFade::StartFadeIn(s32 a, s32 b) {
     return 0;
 }
 
-s32 WindowFade::StartFadeOut(s32 a, s32 b) {
+s32 WindowFade::StartFadeOut(s32 stepDivisor, s32 b) {
     u16 previousMasterEnable;
     if (mState == 0 || mState == WINDOW_FADE_STATE_CLEAR) {
         if (mFadeKind == 1) {
-            return BlendBrightnessFade::StartFadeOut(a, b);
+            return BlendBrightnessFade::StartFadeOut(stepDivisor, b);
         }
-        if (a == 0) {
+        if (stepDivisor == 0) {
             mSpeedPerCall = -0x200000;
             mAccelerationPerCall = 0;
         } else {
@@ -560,16 +560,16 @@ void WindowFade::SetFadeClear() {
     BlendBrightnessFade::SetFadeClear();
 }
 
-void WindowFade::RequestFadeKind(s32 a) {
-    if (a == mFadeKind) {
+void WindowFade::RequestFadeKind(s32 fadeKind) {
+    if (fadeKind == mFadeKind) {
         mHasPendingFadeKind = 0;
         return;
     }
     if (IsFading() != 0) {
-        mPendingFadeKind = a;
+        mPendingFadeKind = fadeKind;
         mHasPendingFadeKind = 1;
     } else {
-        mFadeKind = a;
+        mFadeKind = fadeKind;
         mHasPendingFadeKind = 0;
     }
 }
