@@ -30,43 +30,40 @@ extern "C" const WaveSegmentSigns gWaveSegmentSigns[6] = {{1, 1}, {-1, -1}, {1, 
 
 inline Vector::Vector() {}
 
-static inline SurfaceFn func_ov054_02170280_inline();
-static inline SurfaceFn func_ov054_02170270_inline();
-
-static inline SurfaceFn func_ov054_02170278_inline() {
+inline SurfaceFn Surface::DrawIfSetAndNotBelowBoundFromTryInitPoisonFunc() {
     return &Surface::DrawIfSetAndNotBelowBound;
 }
 
-static inline SurfaceFn func_ov054_02170258_inline() {
+inline SurfaceFn Surface::AdvanceMoveClampedToViewFunc() {
     return &Surface::AdvanceMoveClampedToView;
 }
 
-static inline SurfaceFn func_ov054_02170288_inline() {
+inline SurfaceFn Surface::RefreshHoldFrameCountsFunc() {
     return &Surface::RefreshHoldFrameCounts;
 }
 
-static inline SurfaceFn func_ov054_02170250_inline() {
+inline SurfaceFn Surface::DrawIfSetAndNotBelowBoundFromTryInitWaterFunc() {
     return &Surface::DrawIfSetAndNotBelowBound;
 }
 
-SurfaceStateEntry gStateEntries[3] = {{0, func_ov054_02170270_inline(), 0},
-                                      {0, func_ov054_02170258_inline(), 0},
-                                      {func_ov054_02170288_inline(), func_ov054_02170280_inline(), 0}};
+SurfaceStateEntry gStateEntries[3] = {{0, Surface::AdvanceMoveByFlagsFunc(), 0},
+                                      {0, Surface::AdvanceMoveClampedToViewFunc(), 0},
+                                      {Surface::RefreshHoldFrameCountsFunc(), Surface::AdvanceWaveFunc(), 0}};
 SurfaceWaves gSurfaceWaves;
 
-static inline SurfaceFn func_ov054_02170268_inline() {
+inline SurfaceFn Surface::DrawIfSetAndNotBelowBoundFromTryInitLavaFunc() {
     return &Surface::DrawIfSetAndNotBelowBound;
 }
 
-static inline SurfaceFn func_ov054_02170280_inline() {
+inline SurfaceFn Surface::AdvanceWaveFunc() {
     return &Surface::AdvanceWave;
 }
 
-static inline SurfaceFn func_ov054_02170270_inline() {
+inline SurfaceFn Surface::AdvanceMoveByFlagsFunc() {
     return &Surface::AdvanceMoveByFlags;
 }
 
-static inline SurfaceFn func_ov054_02170260_inline() {
+inline SurfaceFn Surface::DrawQuadIfInRangeFunc() {
     return &Surface::DrawQuadIfInRange;
 }
 
@@ -332,7 +329,7 @@ BOOL Surface::TryInitWater() {
     }
     mAlpha = (u16) ((parameter >> 16) & 0xff);
     gSurfaceAlpha = mAlpha;
-    SetDrawFunc(func_ov054_02170250_inline());
+    SetDrawFunc(Surface::DrawIfSetAndNotBelowBoundFromTryInitWaterFunc());
     AdvanceNormalState();
     UpdateHorizontalPos();
     RequestEndIfOutOfBounds(2);
@@ -358,7 +355,7 @@ BOOL Surface::TryInitLava() {
     data_ov000_020cadac[gCurrentSlot] = mPos.y - mSurfaceDrop;
     data_ov000_020cace0[(s8) currentSlot] = 2;
     mAlpha = 0x1f;
-    SetDrawFunc(func_ov054_02170268_inline());
+    SetDrawFunc(Surface::DrawIfSetAndNotBelowBoundFromTryInitLavaFunc());
     AdvanceNormalState();
     UpdateHorizontalPos();
     RequestEndIfOutOfBounds(2);
@@ -382,7 +379,7 @@ BOOL Surface::TryInitPoison() {
     data_ov000_020cadac[gCurrentSlot] = mPos.y - mSurfaceDrop;
     data_ov000_020cace0[(s8) currentSlot] = 4;
     mAlpha = 0x18;
-    SetDrawFunc(func_ov054_02170278_inline());
+    SetDrawFunc(Surface::DrawIfSetAndNotBelowBoundFromTryInitPoisonFunc());
     AdvanceNormalState();
     UpdateHorizontalPos();
     RequestEndIfOutOfBounds(2);
@@ -401,7 +398,7 @@ BOOL Surface::TryInitQuad() {
     mHasSurfaceLevel = 0;
     data_ov000_020cace0[(s8) currentSlot] = 3;
     mAlpha = 0x1f;
-    SetDrawFunc(func_ov054_02170260_inline());
+    SetDrawFunc(Surface::DrawQuadIfInRangeFunc());
     AdvanceNormalState();
     UpdateHorizontalPos();
     RequestEndIfOutOfBounds(2);

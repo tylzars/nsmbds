@@ -35,6 +35,9 @@ extern Vector gEndKpjrPos;
 #define SCRIPTED_CURSOR_STATE_HIDE_TIMER 2
 #define SCRIPTED_CURSOR_STATE_END_TIMER 3
 
+class ScriptedCursor;
+typedef void (ScriptedCursor::*ScriptedCursorFn)();
+
 class ScriptedCursor : public WorldObject {
 public:
     ScriptedCursor() {}
@@ -55,6 +58,14 @@ public:
     void EnterFollowPath();
     void AdvanceStartOnHandlersEnabled();
     void NopStateHandler();
+    static ScriptedCursorFn AdvanceHideTimerFunc();
+    static ScriptedCursorFn AdvanceFollowPathFunc();
+    static ScriptedCursorFn EnterFollowPathFunc();
+    static ScriptedCursorFn AdvanceEndTimerFunc();
+    static ScriptedCursorFn EnterHideTimerFunc();
+    static ScriptedCursorFn EnterEndTimerFunc();
+    static ScriptedCursorFn NopStateHandlerFunc();
+    static ScriptedCursorFn AdvanceStartOnHandlersEnabledFunc();
 
     /* 120 */ ModelRenderAnimation mCursorModel;
     /* 1c8 */ ModelRenderAnimation mPlayerCursorNsbmdAndMoveNsbca;

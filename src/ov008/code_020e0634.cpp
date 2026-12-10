@@ -16,34 +16,6 @@
 
 inline ScreenTransitionHolder::~ScreenTransitionHolder() {}
 
-typedef BOOL (Staffroll::*StaffrollBoolFn)();
-typedef void (Staffroll::*StaffrollVoidFn)();
-typedef BOOL (EndKp::*EndKpBoolFn)();
-typedef void (EndKp::*EndKpVoidFn)();
-typedef BOOL (EndKpjr::*EndKpjrBoolFn)();
-typedef void (EndKpjr::*EndKpjrVoidFn)();
-static inline EndKpjrBoolFn GetEndKpjrNopTryEnterState();
-static inline EndKpjrBoolFn GetEndKpjrStartSecondAnimation();
-static inline EndKpjrVoidFn GetEndKpjrAdvanceUntilEnd();
-static inline EndKpjrVoidFn GetEndKpjrAdvanceMoveSoundWrapper();
-static inline EndKpBoolFn GetEndKpStartSecondAnimationBlend();
-static inline EndKpVoidFn GetEndKpAdvanceInitialState();
-static inline EndKpjrVoidFn GetEndKpjrAdvanceInitialState();
-static inline EndKpBoolFn GetEndKpNopTryEnterState();
-static inline EndKpjrBoolFn GetEndKpjrStartFirstAnimationOnce();
-static inline EndKpBoolFn GetEndKpStartSecondAnimation();
-static inline EndKpjrBoolFn GetEndKpjrTryStartSecondAnimation();
-static inline EndKpVoidFn GetEndKpAdvanceFollowUntilFlagClear();
-static inline EndKpVoidFn GetEndKpAdvanceAnimationUntilFlagSet();
-static inline StaffrollBoolFn GetStaffrollEnterTextureState();
-static inline StaffrollVoidFn GetStaffrollNopStateHandler();
-static inline StaffrollVoidFn GetStaffrollAdvanceTextureState();
-static inline EndKpVoidFn GetEndKpAdvanceFollowAndTransition();
-static inline StaffrollBoolFn GetStaffrollNopTryEnterState();
-static inline EndKpjrVoidFn GetEndKpjrAdvanceMoveSound();
-static inline StaffrollVoidFn GetStaffrollAdvanceInitialState();
-static inline EndKpBoolFn GetEndKpStartFirstAnimationOnce();
-static inline StaffrollBoolFn GetStaffrollInitModelTexture();
 
 BOOL StaffrollAndEnd::TryCreateModelsOrLocateTexture() {
     if (mStaffroll.TryInitModelsAndAnimations() == 0) {
@@ -117,21 +89,21 @@ BOOL Staffroll::AdvanceStateWrapper() {
 }
 
 s32 gTextureCount = 0x69;
-static inline EndKpjrBoolFn GetEndKpjrStartFirstAnimationOnce() {
+inline EndKpjrBoolFn EndKpjr::StartFirstAnimationOnceAndSetFlagFunc() {
     return &EndKpjr::StartFirstAnimationOnceAndSetFlag;
 }
-static inline EndKpVoidFn GetEndKpAdvanceFollowAndTransition() {
+inline EndKpVoidFn EndKp::AdvanceFollowPosAndTransitionFunc() {
     return &EndKp::AdvanceFollowPosAndTransition;
 }
-static inline EndKpjrBoolFn GetEndKpjrTryStartSecondAnimation() {
+inline EndKpjrBoolFn EndKpjr::TryStartSecondAnimationAndSetFlagFunc() {
     return &EndKpjr::TryStartSecondAnimationAndSetFlag;
 }
-static inline EndKpjrVoidFn GetEndKpjrAdvanceUntilEnd() {
+inline EndKpjrVoidFn EndKpjr::AdvanceAnimationAndSoundUntilEndFunc() {
     return &EndKpjr::AdvanceAnimationAndSoundUntilEnd;
 }
 
 Vector gInitialPos(0x3c000, -0xb0000, -0x64000);
-static inline EndKpVoidFn GetEndKpAdvanceInitialState() {
+inline EndKpVoidFn EndKp::AdvanceInitialStateFunc() {
     return &EndKp::AdvanceInitialState;
 }
 const StaffrollTextureEntry gStaffrollTextureEntries[105] = {
@@ -162,7 +134,7 @@ const StaffrollTextureEntry gStaffrollTextureEntries[105] = {
     {0x496, "W8_05", 0, 7, 7},  {0x497, "W8_06", 0, 7, 8},  {0x498, "W8_07", 0, 7, 9},  {0x499, "W8_08", 0, 7, 10},
     {0x49a, "W8_T2", 0, 7, 11}, {0x49b, "W8_T2", 1, 7, 11}, {0x49c, "W8_S2", 0, 7, 12}, {0x49d, "W8_S2", 1, 7, 12},
     {0x49e, "W8_S2", 0, 7, 12}};
-static inline StaffrollBoolFn GetStaffrollEnterTextureState() {
+inline StaffrollBoolFn Staffroll::EnterTextureStateFunc() {
     return &Staffroll::EnterTextureState;
 }
 
@@ -255,13 +227,13 @@ void Staffroll::CopyNewEnpgIntoFileBuffer() {
 
 const char gStaffrollMaterialName[11] = "mat_s_roll";
 u8 gTransitionFramesStarted __attribute__((aligned(4)));
-static inline EndKpBoolFn GetEndKpStartFirstAnimationOnce() {
+inline EndKpBoolFn EndKp::StartFirstAnimationOnceFunc() {
     return &EndKp::StartFirstAnimationOnce;
 }
 
 BOOL Staffroll::TryEnterState(s32 state) {
-    static StaffrollBoolFn v1[3] = {GetStaffrollInitModelTexture(), GetStaffrollEnterTextureState(),
-                                    GetStaffrollNopTryEnterState()};
+    static StaffrollBoolFn v1[3] = {Staffroll::InitModelTextureFunc(), Staffroll::EnterTextureStateFunc(),
+                                    Staffroll::NopTryEnterStateFunc()};
     if (state < 3) {
         if ((this->*v1[state])() != 0) {
             mState = state;
@@ -271,18 +243,18 @@ BOOL Staffroll::TryEnterState(s32 state) {
     return FALSE;
 }
 
-static inline StaffrollBoolFn GetStaffrollNopTryEnterState() {
+inline StaffrollBoolFn Staffroll::NopTryEnterStateFunc() {
     return &Staffroll::NopTryEnterState;
 }
 s32 gTextureFrameCount = 1;
 u8 data_ov008_020f1468 __attribute__((aligned(4)));
-static inline StaffrollVoidFn GetStaffrollNopStateHandler() {
+inline StaffrollVoidFn Staffroll::NopStateHandlerFunc() {
     return &Staffroll::NopStateHandler;
 }
 
 void Staffroll::AdvanceState() {
-    static StaffrollVoidFn v1[3] = {GetStaffrollAdvanceInitialState(), GetStaffrollAdvanceTextureState(),
-                                    GetStaffrollNopStateHandler()};
+    static StaffrollVoidFn v1[3] = {Staffroll::AdvanceInitialStateFunc(), Staffroll::AdvanceTextureStateFunc(),
+                                    Staffroll::NopStateHandlerFunc()};
     if (mState < 3) {
         (this->*v1[mState])();
     }
@@ -432,13 +404,13 @@ BOOL EndKp::func_ov008_020e0f98() {
     return TRUE;
 }
 
-static inline EndKpVoidFn GetEndKpAdvanceAnimationUntilFlagSet() {
+inline EndKpVoidFn EndKp::AdvanceAnimationUntilFlagSetFunc() {
     return &EndKp::AdvanceAnimationUntilFlagSet;
 }
 
 BOOL EndKp::TryEnterState(s32 state) {
-    static EndKpBoolFn v1[4] = {GetEndKpNopTryEnterState(), GetEndKpStartSecondAnimation(),
-                                GetEndKpStartFirstAnimationOnce(), GetEndKpStartSecondAnimationBlend()};
+    static EndKpBoolFn v1[4] = {EndKp::NopTryEnterStateFunc(), EndKp::StartSecondAnimationFunc(),
+                                EndKp::StartFirstAnimationOnceFunc(), EndKp::StartSecondAnimationBlendFunc()};
     if (state < 4) {
         if ((this->*v1[state])() != 0) {
             mState = state;
@@ -448,23 +420,23 @@ BOOL EndKp::TryEnterState(s32 state) {
     return FALSE;
 }
 
-static inline EndKpBoolFn GetEndKpStartSecondAnimationBlend() {
+inline EndKpBoolFn EndKp::StartSecondAnimationBlendFunc() {
     return &EndKp::StartSecondAnimationBlend;
 }
-static inline EndKpjrVoidFn GetEndKpjrAdvanceInitialState() {
+inline EndKpjrVoidFn EndKpjr::AdvanceInitialStateFunc() {
     return &EndKpjr::AdvanceInitialState;
 }
-static inline EndKpBoolFn GetEndKpStartSecondAnimation() {
+inline EndKpBoolFn EndKp::StartSecondAnimationFunc() {
     return &EndKp::StartSecondAnimation;
 }
 const u32 gTextureOffsets[2] = {0, 0x10000};
-static inline EndKpBoolFn GetEndKpNopTryEnterState() {
+inline EndKpBoolFn EndKp::NopTryEnterStateFunc() {
     return &EndKp::NopTryEnterState;
 }
 
 void EndKp::AdvanceState() {
-    static EndKpVoidFn v1[4] = {GetEndKpAdvanceInitialState(), GetEndKpAdvanceFollowUntilFlagClear(),
-                                GetEndKpAdvanceAnimationUntilFlagSet(), GetEndKpAdvanceFollowAndTransition()};
+    static EndKpVoidFn v1[4] = {EndKp::AdvanceInitialStateFunc(), EndKp::AdvanceFollowPosUntilFlagClearFunc(),
+                                EndKp::AdvanceAnimationUntilFlagSetFunc(), EndKp::AdvanceFollowPosAndTransitionFunc()};
     if (mState < 4) {
         (this->*v1[mState])();
     }
@@ -606,23 +578,24 @@ BOOL EndKpjr::func_ov008_020e090c() {
     return TRUE;
 }
 
-static inline StaffrollVoidFn GetStaffrollAdvanceTextureState() {
+inline StaffrollVoidFn Staffroll::AdvanceTextureStateFunc() {
     return &Staffroll::AdvanceTextureState;
 }
-static inline EndKpjrVoidFn GetEndKpjrAdvanceMoveSound() {
+inline EndKpjrVoidFn EndKpjr::AdvanceMoveSoundAndNextStateFunc() {
     return &EndKpjr::AdvanceMoveSoundAndNextState;
 }
-static inline StaffrollVoidFn GetStaffrollAdvanceInitialState() {
+inline StaffrollVoidFn Staffroll::AdvanceInitialStateFunc() {
     return &Staffroll::AdvanceInitialState;
 }
 const u32 gPaletteOffsets[2] = {0, 0x200};
-static inline EndKpjrBoolFn GetEndKpjrStartSecondAnimation() {
+inline EndKpjrBoolFn EndKpjr::StartSecondAnimationFunc() {
     return &EndKpjr::StartSecondAnimation;
 }
 
 BOOL EndKpjr::TryEnterState(s32 state) {
-    static EndKpjrBoolFn v1[4] = {GetEndKpjrNopTryEnterState(), GetEndKpjrStartSecondAnimation(),
-                                  GetEndKpjrStartFirstAnimationOnce(), GetEndKpjrTryStartSecondAnimation()};
+    static EndKpjrBoolFn v1[4] = {EndKpjr::NopTryEnterStateFunc(), EndKpjr::StartSecondAnimationFunc(),
+                                  EndKpjr::StartFirstAnimationOnceAndSetFlagFunc(),
+                                  EndKpjr::TryStartSecondAnimationAndSetFlagFunc()};
     if (state < 4) {
         if ((this->*v1[state])() != 0) {
             mState = state;
@@ -635,19 +608,20 @@ BOOL EndKpjr::TryEnterState(s32 state) {
 inline Vector::Vector() {}
 Vector gEndKpjrPos;
 u8 data_ov008_020f146c __attribute__((aligned(4)));
-static inline StaffrollBoolFn GetStaffrollInitModelTexture() {
+inline StaffrollBoolFn Staffroll::InitModelTextureFunc() {
     return &Staffroll::InitModelTexture;
 }
-static inline EndKpjrBoolFn GetEndKpjrNopTryEnterState() {
+inline EndKpjrBoolFn EndKpjr::NopTryEnterStateFunc() {
     return &EndKpjr::NopTryEnterState;
 }
-static inline EndKpVoidFn GetEndKpAdvanceFollowUntilFlagClear() {
+inline EndKpVoidFn EndKp::AdvanceFollowPosUntilFlagClearFunc() {
     return &EndKp::AdvanceFollowPosUntilFlagClear;
 }
 
 void EndKpjr::AdvanceState() {
-    static EndKpjrVoidFn v1[4] = {GetEndKpjrAdvanceInitialState(), GetEndKpjrAdvanceMoveSound(),
-                                  GetEndKpjrAdvanceUntilEnd(), GetEndKpjrAdvanceMoveSoundWrapper()};
+    static EndKpjrVoidFn v1[4] = {EndKpjr::AdvanceInitialStateFunc(), EndKpjr::AdvanceMoveSoundAndNextStateFunc(),
+                                  EndKpjr::AdvanceAnimationAndSoundUntilEndFunc(),
+                                  EndKpjr::AdvanceMoveSoundAndNextStateWrapperFunc()};
     if (mState < 4) {
         (this->*v1[mState])();
     }
@@ -722,7 +696,7 @@ Vector *GetEndKpjrPos(void) {
     return &gEndKpjrPos;
 }
 
-static inline EndKpjrVoidFn GetEndKpjrAdvanceMoveSoundWrapper() {
+inline EndKpjrVoidFn EndKpjr::AdvanceMoveSoundAndNextStateWrapperFunc() {
     return &EndKpjr::AdvanceMoveSoundAndNextStateWrapper;
 }
 ProcessKindRecord gStaffrollAndEndRecord = {{CreateStaffrollAndEnd, 0x13a, 0x131}, NULL};

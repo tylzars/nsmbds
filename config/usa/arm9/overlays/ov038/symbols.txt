@@ -37,13 +37,13 @@ data_ov038_021432e8 kind:data(any) addr:0x021432e8
 data_ov038_021432f8 kind:data(any) addr:0x021432f8
 data_ov038_02143308 kind:data(any) addr:0x02143308
 gCrowColliderParams kind:data(any) addr:0x02143318
-@3457 kind:data(any) addr:0x02143340 local
-@3461 kind:data(any) addr:0x02143348 local
-@3498 kind:data(any) addr:0x02143350 local
-@3547 kind:data(any) addr:0x02143358 local
-@3439 kind:data(any) addr:0x02143360 local
+@3463 kind:data(any) addr:0x02143340 local
+@3467 kind:data(any) addr:0x02143348 local
+@3504 kind:data(any) addr:0x02143350 local
+@3553 kind:data(any) addr:0x02143358 local
+@3445 kind:data(any) addr:0x02143360 local
 gCrowRecord kind:data(any) addr:0x02143368
-@3131 kind:data(any) addr:0x02143488 local
+@3137 kind:data(any) addr:0x02143488 local
 gCrowCreatorRecord kind:data(any) addr:0x02143490
 _ZTV4Crow kind:data(word[69]) addr:0x02143374
 _ZTV11CrowCreator kind:data(word[69]) addr:0x0214349c

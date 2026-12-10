@@ -352,6 +352,15 @@ class WinMarks {
 public:
     WinMarks();
     ~WinMarks();
+    static Unk02159680FnB AdvanceNewMarkHiddenFunc();
+    static Unk02159680FnB AdvanceShrinkNewMarkFunc();
+    static Unk02159680FnB AdvanceNewMarkShownFunc();
+    static Unk02159680Fn EnterNewMarkHiddenStateFunc();
+    static Unk02159680Fn EnterHiddenStateFunc();
+    static Unk02159680FnB AdvanceShowWinsFunc();
+    static Unk02159680Fn EnterShrinkNewMarkStateFunc();
+    static Unk02159680Fn EnterShowWinsStateFunc();
+    static Unk02159680Fn EnterNewMarkShownStateFunc();
 
     void HideMarks(PlayerPanel *panel);
     void StartShowingWins(PlayerPanel *panel);
@@ -401,6 +410,17 @@ class LifeIcons {
 public:
     LifeIcons();
     ~LifeIcons();
+    static LifeIconsStateFn AdvanceBlinkShownFunc();
+    static LifeIconsStateFn AdvanceBlinkHiddenFunc();
+    static LifeIconsEnterFn EnterBlinkShownStateFunc();
+    static LifeIconsStateFn AdvanceLastLifeHiddenFunc();
+    static LifeIconsEnterFn EnterLastLifeHiddenStateFunc();
+    static LifeIconsEnterFn EnterLastLifeShownStateFunc();
+    static LifeIconsStateFn AdvanceLastLifeShownFunc();
+    static LifeIconsEnterFn EnterBlinkHiddenStateFunc();
+    static LifeIconsStateFn AdvanceUntilPlayerDyingFunc();
+    static LifeIconsStateFn AdvanceWhilePlayerDyingFunc();
+    static LifeIconsEnterFn EnterRemoveLifeStateFunc();
 
     void DrawIcons(PlayerPanel *panel);
     void Update(PlayerPanel *panel);
@@ -446,6 +466,16 @@ class CoinIcons {
 public:
     CoinIcons();
     ~CoinIcons();
+    static Unk02159fd4FnB EnterBlinkHiddenStateFunc();
+    static Unk02159fd4Fn AdvanceBlinkHiddenFunc();
+    static Unk02159fd4FnB EnterBlinkShownStateFunc();
+    static Unk02159fd4Fn AdvanceBlinkShownFunc();
+    static Unk02159fd4FnB EnterSlideIconsTogetherStateFunc();
+    static Unk02159fd4Fn AdvanceSlideIconsTogetherFunc();
+    static Unk02159fd4FnB EnterSlideIconsApartStateFunc();
+    static Unk02159fd4Fn AdvanceSlideIconsApartFunc();
+    static Unk02159fd4FnB EnterFollowCoinCountStateFunc();
+    static Unk02159fd4Fn AdvanceFollowCoinCountFunc();
 
     void DrawIcons(PlayerPanel *panel);
     void Update(PlayerPanel *panel, s32 winnerSlot);

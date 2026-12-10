@@ -16,43 +16,43 @@
 
 inline Vector::Vector() {}
 
-static inline const CoinFn &data_ov010_021251d8_inline() {
+inline const CoinFn &Coin::GetAdvanceStraightMoveFunc() {
     return &Coin::AdvanceStraightMove;
 }
 
-static inline const CoinFn &data_ov010_021251c8_inline() {
+inline const CoinFn &Coin::GetAdvanceDropFallFunc() {
     return &Coin::AdvanceDropFall;
 }
 
-static inline const CoinFn &data_ov010_021251b0_inline() {
+inline const CoinFn &Coin::GetAdvanceMoveThenFallFunc() {
     return &Coin::AdvanceMoveThenFall;
 }
 
-static inline const CoinFn &data_ov010_021251d0_inline() {
+inline const CoinFn &Coin::GetAdvanceScatterThenSlideFunc() {
     return &Coin::AdvanceScatterThenSlide;
 }
 
-static inline const CoinFn &data_ov010_021251f0_inline() {
+inline const CoinFn &Coin::GetAdvanceCollectedThenAddCoinFunc() {
     return &Coin::AdvanceCollectedThenAddCoin;
 }
 
-static inline const CoinFn &data_ov010_021251e0_inline() {
+inline const CoinFn &Coin::GetAdvanceFallToFacingSideFunc() {
     return &Coin::AdvanceFallToFacingSide;
 }
 
-static inline const CoinFn &data_ov010_021251b8_inline() {
+inline const CoinFn &Coin::GetAdvanceScatterFunc() {
     return &Coin::AdvanceScatter;
 }
 
-static inline const CoinFn &data_ov010_021251a8_inline() {
+inline const CoinFn &Coin::GetAdvanceStationaryFunc() {
     return &Coin::AdvanceStationary;
 }
 
-static inline const CoinFn &data_ov010_021251e8_inline() {
+inline const CoinFn &Coin::GetAdvanceUntilCreatorGoneFunc() {
     return &Coin::AdvanceUntilCreatorGone;
 }
 
-static inline const CoinFn &data_ov010_021251c0_inline() {
+inline const CoinFn &Coin::GetAdvanceAngledMoveWithTrailFunc() {
     return &Coin::AdvanceAngledMoveWithTrail;
 }
 
@@ -88,16 +88,16 @@ extern "C" const TileBoundsRecord gCoinUndersideBounds = {0, 0, 0x10000};
 
 struct Init {
     Init() {
-        gStationaryFuncEntry = data_ov010_021251a8_inline();
-        gScatterFuncEntry = data_ov010_021251b8_inline();
-        gScatterThenSlideFuncEntry = data_ov010_021251d0_inline();
-        gDropFallFuncEntry = data_ov010_021251c8_inline();
-        gStraightMoveFuncEntry = data_ov010_021251d8_inline();
-        gAngledMoveWithTrailFuncEntry = data_ov010_021251c0_inline();
-        gUntilCreatorGoneFuncEntry = data_ov010_021251e8_inline();
-        gMoveThenFallFuncEntry = data_ov010_021251b0_inline();
-        gCollectedThenAddCoinFuncEntry = data_ov010_021251f0_inline();
-        gFallToFacingSideFuncEntry = data_ov010_021251e0_inline();
+        gStationaryFuncEntry = Coin::GetAdvanceStationaryFunc();
+        gScatterFuncEntry = Coin::GetAdvanceScatterFunc();
+        gScatterThenSlideFuncEntry = Coin::GetAdvanceScatterThenSlideFunc();
+        gDropFallFuncEntry = Coin::GetAdvanceDropFallFunc();
+        gStraightMoveFuncEntry = Coin::GetAdvanceStraightMoveFunc();
+        gAngledMoveWithTrailFuncEntry = Coin::GetAdvanceAngledMoveWithTrailFunc();
+        gUntilCreatorGoneFuncEntry = Coin::GetAdvanceUntilCreatorGoneFunc();
+        gMoveThenFallFuncEntry = Coin::GetAdvanceMoveThenFallFunc();
+        gCollectedThenAddCoinFuncEntry = Coin::GetAdvanceCollectedThenAddCoinFunc();
+        gFallToFacingSideFuncEntry = Coin::GetAdvanceFallToFacingSideFunc();
     }
 };
 static Init sInit;

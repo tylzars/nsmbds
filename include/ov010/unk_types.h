@@ -4,6 +4,7 @@
 #include "ov000/unk_types.h"
 #include "ov011/unk_types.h"
 #include "ov000/code_020986e0.h"
+#include "ov010/code_020fad9c.h"
 #include "main/code_020018ec.h"
 #include "main/code_0200a234.h"
 #include "main/code_020a0edc.h"
@@ -166,6 +167,82 @@ public:
     void Draw();
     void ClearPresent();
     void SetCurrentFunc(TransientFn func);
+    static TransientFn DrawByKindForKindFour();
+    static TransientFn DrawFixedFrameForKindSeventeen();
+    static TransientFn CopySlotValueForKindZero();
+    static TransientFn DrawByKindForKindFive();
+    static TransientFn AdvanceUntilTimerOrChangeForKindFive();
+    static TransientFn CopySlotValueForKindSix();
+    static TransientFn DrawByKindForKindZero();
+    static TransientFn AdvanceUntilTimerOrChangeForKindSix();
+    static TransientFn CopySlotValueForKindSeven();
+    static TransientFn AdvanceEntryTableThenRemoveForKindEighteen();
+    static TransientFn AdvanceUntilTimerOrChangeForKindSeven();
+    static TransientFn CopySlotValueForKindEight();
+    static TransientFn DrawByKindForKindEight();
+    static TransientFn AdvanceUntilTimerOrChangeForKindEight();
+    static TransientFn SetupFirstPartsForKindTwentyOne();
+    static TransientFn AdvanceFramesThenRemoveForKindNineteen();
+    static TransientFn AdvanceFramesThenRemoveForKindTwenty();
+    static TransientFn SetupFrameSequenceForKindTen();
+    static TransientFn AdvanceUntilTimerOrChangeForKindNine();
+    static TransientFn AdvanceFrameSequenceForKindTen();
+    static TransientFn SetupFrameSequenceForKindEleven();
+    static TransientFn DrawSequenceFrameForKindEleven();
+    static TransientFn DrawByKindForKindNine();
+    static TransientFn SetupFrameSequenceForKindTwelve();
+    static TransientFn DrawSequenceFrameForKindTwelve();
+    static TransientFn AdvanceFrameSequenceForKindTwelve();
+    static TransientFn SetupFrameSequenceForKindThirteen();
+    static TransientFn DrawSequenceFrameForKindThirteen();
+    static TransientFn AdvanceFrameSequenceForKindThirteen();
+    static TransientFn SetupFrameSequenceForKindFourteen();
+    static TransientFn DrawSequenceFrameForKindFourteen();
+    static TransientFn AdvanceFrameSequenceForKindFourteen();
+    static TransientFn NopHandlerForKindFifteen();
+    static TransientFn AdvanceThrottledPartsForKindTwentyTwo();
+    static TransientFn DrawFixedFrameForKindFifteen();
+    static TransientFn DrawScatteredPartsForKindTwentyThree();
+    static TransientFn DrawByKindForKindOne();
+    static TransientFn AdvanceToCountPositionAfterRise();
+    static TransientFn DrawFixedFrameForKindSixteen();
+    static TransientFn AdvanceUntilTimerOrChangeForKindThree();
+    static TransientFn CopySlotValueForKindFour();
+    static TransientFn AdvanceUntilTimerOrChangeForKindOne();
+    static TransientFn CopySlotValueForKindOne();
+    static TransientFn SetupEntryTableForKindEighteen();
+    static TransientFn AdvanceUntilTimerOrChangeForKindFour();
+    static TransientFn CopySlotValueForKindFive();
+    static TransientFn DrawByKindForKindSix();
+    static TransientFn DrawByInitValueForKindTwentyFour();
+    static TransientFn DrawSixFramesForKindNineteen();
+    static TransientFn DrawSequenceFrameForKindTen();
+    static TransientFn CopySlotValueForKindNine();
+    static TransientFn SetupFiveFramesForKindTwenty();
+    static TransientFn AdvanceUntilTimerOrChangeForKindZero();
+    static TransientFn DrawFirstPartsForKindTwentyOne();
+    static TransientFn AdvanceFrameSequenceForKindEleven();
+    static TransientFn SetupThrottledPartsForKindTwentyTwo();
+    static TransientFn DrawThrottledPartsForKindTwentyTwo();
+    static TransientFn AdvanceFirstPartsForKindTwentyOne();
+    static TransientFn AdvanceScatteredPartsForKindTwentyThree();
+    static TransientFn SetupScatteredPartsForKindTwentyThree();
+    static TransientFn DrawByKindForKindThree();
+    static TransientFn NopHandlerForKindSeventeen();
+    static TransientFn AdvanceFallInWorldForKindSeventeen();
+    static TransientFn AdvanceRiseAndPulseForKindTwentyFour();
+    static TransientFn DrawFiveFramesForKindTwenty();
+    static TransientFn DrawByKindForKindSeven();
+    static TransientFn SetupSixFramesForKindNineteen();
+    static TransientFn CopySlotValueForKindTwo();
+    static TransientFn DrawEntryTableForKindEighteen();
+    static TransientFn AdvanceRiseThenToCountPositionForKindFifteen();
+    static TransientFn NopHandlerForKindSixteen();
+    static TransientFn AdvanceFallOnScreenForKindSixteen();
+    static TransientFn SetupForKindTwentyFour();
+    static TransientFn DrawByKindForKindTwo();
+    static TransientFn AdvanceUntilTimerOrChangeForKindTwo();
+    static TransientFn CopySlotValueForKindThree();
     BOOL SetupAtPosition(s32 kind, Vector *pos, u32 c, s16 direction, s8 slotIndex, u32 initValue);
     void AdvanceScatteredParts();
     void DrawScatteredParts();
@@ -821,6 +898,27 @@ public:
     void AdvanceStart();
     void NopDraw();
     void InitStart();
+    static RoundBannerFn InitStartOnCreate();
+    static RoundBannerFn InitDropInOnCreate();
+    static RoundBannerFn InitScaleInOnCreate();
+    static RoundBannerFn InitSlideInWithHoldOnCreate();
+    static RoundBannerFn InitDropInWithHoldOnCreate();
+    static RoundBannerFn AdvanceHoldThenSlideOnExecute();
+    static RoundBannerFn InitRecordAndYOnCreate();
+    static RoundBannerFn NopDrawForStart();
+    static RoundBannerFn DrawAtPositionForSlideIn();
+    static RoundBannerFn DrawWithStretchForDropIn();
+    static RoundBannerFn DrawAtScreenCenterForScaleIn();
+    static RoundBannerFn DrawAtCenterXForRecordAndY();
+    static RoundBannerFn DrawAtPositionForSlideInWithHold();
+    static RoundBannerFn DrawWithStretchForDropInWithHold();
+    static RoundBannerFn InitSlideInOnCreate();
+    static RoundBannerFn AdvanceDropInAndOutOnExecute();
+    static RoundBannerFn AdvanceScaleOrRequestEndOnExecute();
+    static RoundBannerFn AdvanceScaleInThenCompareOnExecute();
+    static RoundBannerFn AdvanceSlideInAndOutOnExecute();
+    static RoundBannerFn AdvanceHoldThenDropOnExecute();
+    static RoundBannerFn AdvanceStartOnExecute();
 
     /* 121 */ u8 pad_121[3];
     /* 124 */ s32 mState;

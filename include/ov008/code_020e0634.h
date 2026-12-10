@@ -8,6 +8,10 @@
 
 struct ProcessKindRecord;
 
+class EndKp;
+typedef BOOL (EndKp::*EndKpBoolFn)();
+typedef void (EndKp::*EndKpVoidFn)();
+
 // EndKp: a model with its animation file, a position and a four-entry state table; its states copy the position that
 // EndKpjr stores in gEndKpjrPos and one of them sets up a screen transition.
 class EndKp {
@@ -27,6 +31,14 @@ public:
     BOOL AdvanceStateWrapper();
     BOOL InitPosAndStartAnimation();
     BOOL TryInitModelAndAnmEntries();
+    static EndKpVoidFn AdvanceFollowPosAndTransitionFunc();
+    static EndKpVoidFn AdvanceInitialStateFunc();
+    static EndKpBoolFn StartFirstAnimationOnceFunc();
+    static EndKpVoidFn AdvanceAnimationUntilFlagSetFunc();
+    static EndKpBoolFn StartSecondAnimationBlendFunc();
+    static EndKpBoolFn StartSecondAnimationFunc();
+    static EndKpBoolFn NopTryEnterStateFunc();
+    static EndKpVoidFn AdvanceFollowPosUntilFlagClearFunc();
 
     /* 00 */ ModelRenderAnimationBlend mModelAndAnimation;
     /* c4 */ Vector mPos;
@@ -48,6 +60,10 @@ typedef struct StaffrollTextureEntry {
     /* 1a */ u8 mSaveCacheEntryIndex;
     /* 1b */ u8 pad_1b;
 } StaffrollTextureEntry;
+
+class Staffroll;
+typedef BOOL (Staffroll::*StaffrollBoolFn)();
+typedef void (Staffroll::*StaffrollVoidFn)();
 
 // Staffroll: queues the file of each row of gStaffrollTextureEntries that passes its save cache bit test as the texture
 // of its model; a three-entry state table, of which state 1 steps from row to row and counts the timer of each row
@@ -73,6 +89,12 @@ public:
     BOOL AdvanceStateWrapper();
     BOOL InitBuffersAndEnterState();
     BOOL TryInitModelsAndAnimations();
+    static StaffrollBoolFn EnterTextureStateFunc();
+    static StaffrollBoolFn NopTryEnterStateFunc();
+    static StaffrollVoidFn NopStateHandlerFunc();
+    static StaffrollVoidFn AdvanceTextureStateFunc();
+    static StaffrollVoidFn AdvanceInitialStateFunc();
+    static StaffrollBoolFn InitModelTextureFunc();
 
     /* 00 */ ModelRenderAnimation mStaffrollNsbmdAndNsbca;
     /* a8 */ ModelRenderAnimation mStaffrollBackNsbmd;

@@ -32,6 +32,16 @@ public:
     void StartDropFall(s32 facing, u8 b);
     void DrawExtraEntry();
     BOOL SetCurrentFunc(CoinFn *newFuncEntry);
+    static const CoinFn &GetAdvanceStraightMoveFunc();
+    static const CoinFn &GetAdvanceDropFallFunc();
+    static const CoinFn &GetAdvanceMoveThenFallFunc();
+    static const CoinFn &GetAdvanceScatterThenSlideFunc();
+    static const CoinFn &GetAdvanceCollectedThenAddCoinFunc();
+    static const CoinFn &GetAdvanceFallToFacingSideFunc();
+    static const CoinFn &GetAdvanceScatterFunc();
+    static const CoinFn &GetAdvanceStationaryFunc();
+    static const CoinFn &GetAdvanceUntilCreatorGoneFunc();
+    static const CoinFn &GetAdvanceAngledMoveWithTrailFunc();
     void InitPulseAndExtraScale();
     BOOL AdvanceFallToFacingSide();
     BOOL AdvanceCollectedThenAddCoin();

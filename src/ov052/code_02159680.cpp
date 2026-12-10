@@ -805,161 +805,152 @@ void WinMarks::HideMarks(PlayerPanel *panel) {
 
 OamSourceEntry *gCoinIconsOamEntries[2] = {data_ov052_0215c120, data_ov052_0215c128};
 
-static inline Unk02159fd4FnB GetEnterFollowCoinCountStateFunc();
-static inline LifeIconsEnterFn GetEnterLastLifeShownStateFunc();
-static inline LifeIconsStateFn GetLastLifeShownFunc();
-static inline LifeIconsEnterFn func_ov052_02159e54_inline();
-static inline LifeIconsStateFn GetUntilPlayerDyingFunc();
-static inline LifeIconsStateFn GetWhilePlayerDyingFunc();
-static inline LifeIconsEnterFn GetEnterRemoveLifeStateFunc();
-static inline Unk02159fd4Fn GetFollowCoinCountFunc();
-
-static inline LifeIconsStateFn GetBlinkShownFunc() {
+inline LifeIconsStateFn LifeIcons::AdvanceBlinkShownFunc() {
     return &LifeIcons::AdvanceBlinkShown;
 }
 
-static inline LifeIconsStateFn GetBlinkHiddenFunc() {
+inline LifeIconsStateFn LifeIcons::AdvanceBlinkHiddenFunc() {
     return &LifeIcons::AdvanceBlinkHidden;
 }
 
-static inline Unk02159680FnB GetNewMarkHiddenFunc() {
+inline Unk02159680FnB WinMarks::AdvanceNewMarkHiddenFunc() {
     return &WinMarks::AdvanceNewMarkHidden;
 }
 
-static inline Unk02159fd4FnB GetEnterBlinkHiddenStateFunc() {
+inline Unk02159fd4FnB CoinIcons::EnterBlinkHiddenStateFunc() {
     return &CoinIcons::EnterBlinkHiddenState;
 }
 
-static inline Unk02159fd4Fn GetCoinIconsBlinkHiddenFunc() {
+inline Unk02159fd4Fn CoinIcons::AdvanceBlinkHiddenFunc() {
     return &CoinIcons::AdvanceBlinkHidden;
 }
 
-static inline Unk02159fd4FnB GetEnterBlinkShownStateFunc() {
+inline Unk02159fd4FnB CoinIcons::EnterBlinkShownStateFunc() {
     return &CoinIcons::EnterBlinkShownState;
 }
 
-static inline Unk02159fd4Fn GetCoinIconsBlinkShownFunc() {
+inline Unk02159fd4Fn CoinIcons::AdvanceBlinkShownFunc() {
     return &CoinIcons::AdvanceBlinkShown;
 }
 
-static inline Unk02159fd4FnB GetEnterSlideIconsTogetherStateFunc() {
+inline Unk02159fd4FnB CoinIcons::EnterSlideIconsTogetherStateFunc() {
     return &CoinIcons::EnterSlideIconsTogetherState;
 }
 
-static inline Unk02159fd4Fn GetSlideIconsTogetherFunc() {
+inline Unk02159fd4Fn CoinIcons::AdvanceSlideIconsTogetherFunc() {
     return &CoinIcons::AdvanceSlideIconsTogether;
 }
 
-static inline Unk02159fd4FnB GetEnterSlideIconsApartStateFunc() {
+inline Unk02159fd4FnB CoinIcons::EnterSlideIconsApartStateFunc() {
     return &CoinIcons::EnterSlideIconsApartState;
 }
 
-static inline Unk02159fd4Fn GetSlideIconsApartFunc() {
+inline Unk02159fd4Fn CoinIcons::AdvanceSlideIconsApartFunc() {
     return &CoinIcons::AdvanceSlideIconsApart;
 }
 
 CoinIconsStateEntry gCoinIconsStateFuncs[5] = {
-    {GetEnterFollowCoinCountStateFunc(), GetFollowCoinCountFunc()},
-    {GetEnterBlinkHiddenStateFunc(), GetCoinIconsBlinkHiddenFunc()},
-    {GetEnterBlinkShownStateFunc(), GetCoinIconsBlinkShownFunc()},
-    {GetEnterSlideIconsTogetherStateFunc(), GetSlideIconsTogetherFunc()},
-    {GetEnterSlideIconsApartStateFunc(), GetSlideIconsApartFunc()},
+    {CoinIcons::EnterFollowCoinCountStateFunc(), CoinIcons::AdvanceFollowCoinCountFunc()},
+    {CoinIcons::EnterBlinkHiddenStateFunc(), CoinIcons::AdvanceBlinkHiddenFunc()},
+    {CoinIcons::EnterBlinkShownStateFunc(), CoinIcons::AdvanceBlinkShownFunc()},
+    {CoinIcons::EnterSlideIconsTogetherStateFunc(), CoinIcons::AdvanceSlideIconsTogetherFunc()},
+    {CoinIcons::EnterSlideIconsApartStateFunc(), CoinIcons::AdvanceSlideIconsApartFunc()},
 };
 
-static inline LifeIconsEnterFn GetLifeIconsEnterBlinkShownFunc() {
+inline LifeIconsEnterFn LifeIcons::EnterBlinkShownStateFunc() {
     return &LifeIcons::EnterBlinkShownState;
 }
 
 ProcessKind data_ov052_0215c67c = {CreateRoundScoreboard, 0x130, 5};
 
-static inline Unk02159680FnB GetShrinkNewMarkFunc() {
+inline Unk02159680FnB WinMarks::AdvanceShrinkNewMarkFunc() {
     return &WinMarks::AdvanceShrinkNewMark;
 }
 
-static inline LifeIconsStateFn GetLastLifeHiddenFunc() {
+inline LifeIconsStateFn LifeIcons::AdvanceLastLifeHiddenFunc() {
     return &LifeIcons::AdvanceLastLifeHidden;
 }
 
-static inline Unk02159680FnB GetNewMarkShownFunc() {
+inline Unk02159680FnB WinMarks::AdvanceNewMarkShownFunc() {
     return &WinMarks::AdvanceNewMarkShown;
 }
 
-static inline LifeIconsEnterFn GetEnterLastLifeHiddenStateFunc() {
+inline LifeIconsEnterFn LifeIcons::EnterLastLifeHiddenStateFunc() {
     return &LifeIcons::EnterLastLifeHiddenState;
 }
 
-static inline Unk02159680Fn GetEnterNewMarkHiddenStateFunc() {
+inline Unk02159680Fn WinMarks::EnterNewMarkHiddenStateFunc() {
     return &WinMarks::EnterNewMarkHiddenState;
 }
 
-static inline Unk02159680Fn GetEnterHiddenStateFunc() {
+inline Unk02159680Fn WinMarks::EnterHiddenStateFunc() {
     return &WinMarks::EnterHiddenState;
 }
 
-static inline Unk02159680FnB GetShowWinsFunc() {
+inline Unk02159680FnB WinMarks::AdvanceShowWinsFunc() {
     return &WinMarks::AdvanceShowWins;
 }
 
-static inline Unk02159fd4FnB GetEnterFollowCoinCountStateFunc() {
+inline Unk02159fd4FnB CoinIcons::EnterFollowCoinCountStateFunc() {
     return &CoinIcons::EnterFollowCoinCountState;
 }
 
-static inline Unk02159680Fn GetEnterShrinkNewMarkStateFunc() {
+inline Unk02159680Fn WinMarks::EnterShrinkNewMarkStateFunc() {
     return &WinMarks::EnterShrinkNewMarkState;
 }
 
 LifeIconsStateEntry gLifeIconsStateFuncs[6] = {
-    {0, GetUntilPlayerDyingFunc()},
-    {func_ov052_02159e54_inline(), GetBlinkHiddenFunc()},
-    {GetLifeIconsEnterBlinkShownFunc(), GetBlinkShownFunc()},
-    {GetEnterRemoveLifeStateFunc(), GetWhilePlayerDyingFunc()},
-    {GetEnterLastLifeHiddenStateFunc(), GetLastLifeHiddenFunc()},
-    {GetEnterLastLifeShownStateFunc(), GetLastLifeShownFunc()},
+    {0, LifeIcons::AdvanceUntilPlayerDyingFunc()},
+    {LifeIcons::EnterBlinkHiddenStateFunc(), LifeIcons::AdvanceBlinkHiddenFunc()},
+    {LifeIcons::EnterBlinkShownStateFunc(), LifeIcons::AdvanceBlinkShownFunc()},
+    {LifeIcons::EnterRemoveLifeStateFunc(), LifeIcons::AdvanceWhilePlayerDyingFunc()},
+    {LifeIcons::EnterLastLifeHiddenStateFunc(), LifeIcons::AdvanceLastLifeHiddenFunc()},
+    {LifeIcons::EnterLastLifeShownStateFunc(), LifeIcons::AdvanceLastLifeShownFunc()},
 };
 
-static inline LifeIconsEnterFn GetEnterLastLifeShownStateFunc() {
+inline LifeIconsEnterFn LifeIcons::EnterLastLifeShownStateFunc() {
     return &LifeIcons::EnterLastLifeShownState;
 }
 
-static inline Unk02159680Fn GetEnterShowWinsStateFunc() {
+inline Unk02159680Fn WinMarks::EnterShowWinsStateFunc() {
     return &WinMarks::EnterShowWinsState;
 }
 
-static inline Unk02159680Fn GetEnterNewMarkShownStateFunc() {
+inline Unk02159680Fn WinMarks::EnterNewMarkShownStateFunc() {
     return &WinMarks::EnterNewMarkShownState;
 }
 
-static inline LifeIconsStateFn GetLastLifeShownFunc() {
+inline LifeIconsStateFn LifeIcons::AdvanceLastLifeShownFunc() {
     return &LifeIcons::AdvanceLastLifeShown;
 }
 
-static inline LifeIconsEnterFn func_ov052_02159e54_inline() {
+inline LifeIconsEnterFn LifeIcons::EnterBlinkHiddenStateFunc() {
     return &LifeIcons::func_ov052_02159e54;
 }
 
-static inline LifeIconsStateFn GetUntilPlayerDyingFunc() {
+inline LifeIconsStateFn LifeIcons::AdvanceUntilPlayerDyingFunc() {
     return &LifeIcons::AdvanceUntilPlayerDying;
 }
 
-static inline LifeIconsStateFn GetWhilePlayerDyingFunc() {
+inline LifeIconsStateFn LifeIcons::AdvanceWhilePlayerDyingFunc() {
     return &LifeIcons::AdvanceWhilePlayerDying;
 }
 
-static inline LifeIconsEnterFn GetEnterRemoveLifeStateFunc() {
+inline LifeIconsEnterFn LifeIcons::EnterRemoveLifeStateFunc() {
     return &LifeIcons::EnterRemoveLifeState;
 }
 
-static inline Unk02159fd4Fn GetFollowCoinCountFunc() {
+inline Unk02159fd4Fn CoinIcons::AdvanceFollowCoinCountFunc() {
     return &CoinIcons::AdvanceFollowCoinCount;
 }
 
 WinMarksStateEntry gWinMarksStateFuncs[6] = {
     {0, 0},
-    {GetEnterShowWinsStateFunc(), GetShowWinsFunc()},
-    {GetEnterShrinkNewMarkStateFunc(), GetShrinkNewMarkFunc()},
-    {GetEnterNewMarkShownStateFunc(), GetNewMarkShownFunc()},
-    {GetEnterNewMarkHiddenStateFunc(), GetNewMarkHiddenFunc()},
-    {GetEnterHiddenStateFunc(), 0},
+    {WinMarks::EnterShowWinsStateFunc(), WinMarks::AdvanceShowWinsFunc()},
+    {WinMarks::EnterShrinkNewMarkStateFunc(), WinMarks::AdvanceShrinkNewMarkFunc()},
+    {WinMarks::EnterNewMarkShownStateFunc(), WinMarks::AdvanceNewMarkShownFunc()},
+    {WinMarks::EnterNewMarkHiddenStateFunc(), WinMarks::AdvanceNewMarkHiddenFunc()},
+    {WinMarks::EnterHiddenStateFunc(), 0},
 };
 
 extern "C" const CoinIconsLayout gCoinIconsLayoutByCharacter[2] = {

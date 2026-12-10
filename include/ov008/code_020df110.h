@@ -18,6 +18,10 @@ typedef struct LineEntry {
     /* 07 */ u8 mIsKept;
 } LineEntry;
 
+class EndKpjr;
+typedef BOOL (EndKpjr::*EndKpjrBoolFn)();
+typedef void (EndKpjr::*EndKpjrVoidFn)();
+
 // EndKpjr: a model with its animation file, a position and a four-entry state table; each execute call runs the state
 // function and stores the position in gEndKpjrPos.
 class EndKpjr {
@@ -37,6 +41,14 @@ public:
     BOOL AdvanceStateAndSetPos();
     BOOL InitPosAndStartAnimation();
     BOOL TryInitModelAndAnmEntries();
+    static EndKpjrBoolFn StartFirstAnimationOnceAndSetFlagFunc();
+    static EndKpjrBoolFn TryStartSecondAnimationAndSetFlagFunc();
+    static EndKpjrVoidFn AdvanceAnimationAndSoundUntilEndFunc();
+    static EndKpjrVoidFn AdvanceInitialStateFunc();
+    static EndKpjrVoidFn AdvanceMoveSoundAndNextStateFunc();
+    static EndKpjrBoolFn StartSecondAnimationFunc();
+    static EndKpjrBoolFn NopTryEnterStateFunc();
+    static EndKpjrVoidFn AdvanceMoveSoundAndNextStateWrapperFunc();
 
     /* 00 */ ModelRenderAnimationBlend mModelAndAnimation;
     /* c4 */ AnimationHolderBase mUnk_c4;

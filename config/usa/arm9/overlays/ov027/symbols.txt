@@ -18,12 +18,12 @@ _Z14CreateBasabasav kind:function(arm,size=0x5c) addr:0x0213cc28
 gBasabasaTargetVelocityXByFacing kind:data(any) addr:0x0213cc84
 data_ov027_0213cc8c kind:data(any) addr:0x0213cc8c
 data_ov027_0213cca8 kind:data(any) addr:0x0213cca8
-@3579 kind:data(any) addr:0x0213cce0 local
-@3505 kind:data(any) addr:0x0213cce8 local
-@3540 kind:data(any) addr:0x0213ccf0 local
-@3479 kind:data(any) addr:0x0213ccf8 local
-@3576 kind:data(any) addr:0x0213cd00 local
-@3462 kind:data(any) addr:0x0213cd08 local
-@3450 kind:data(any) addr:0x0213cd10 local
+@3585 kind:data(any) addr:0x0213cce0 local
+@3511 kind:data(any) addr:0x0213cce8 local
+@3546 kind:data(any) addr:0x0213ccf0 local
+@3485 kind:data(any) addr:0x0213ccf8 local
+@3582 kind:data(any) addr:0x0213cd00 local
+@3468 kind:data(any) addr:0x0213cd08 local
+@3456 kind:data(any) addr:0x0213cd10 local
 gBasabasaRecord kind:data(any) addr:0x0213cd18
 _ZTV8Basabasa kind:data(word[69]) addr:0x0213cd24

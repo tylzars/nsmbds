@@ -695,54 +695,50 @@ s32 ChildBlock::Release() {
     return TRUE;
 }
 
-static inline ChildBlockFn func_ov123_0218e8f4_inline();
-static inline ChildBlockFn func_ov123_0218e09c_inline();
-static inline ChildBlockFn func_ov123_0218e690_inline();
-
 const u8 gChildBlockPlainImageIndices[8] = {21, 22, 23, 24, 25, 0, 0, 0};
-ChildBlockFn gChildBlockOnParentFlagsFuncEntry = func_ov123_0218e8f4_inline();
-static inline ChildBlockFn func_ov123_0218e850_inline() {
+ChildBlockFn gChildBlockOnParentFlagsFuncEntry = ChildBlock::AdvanceOnParentFlagsFunc();
+inline ChildBlockFn ChildBlock::AdvanceUntilParentFlagFunc() {
     return &ChildBlock::AdvanceUntilParentFlag;
 }
 
-ChildBlockFn gChildBlockUntilParentFlagFuncEntry = func_ov123_0218e850_inline();
-ChildBlockFn gChildBlockBumpUpFuncEntry = func_ov123_0218e09c_inline();
-ChildBlockFn gChildBlockHopAndSignalFuncEntry = func_ov123_0218e690_inline();
-static inline ChildBlockFn func_ov123_0218e414_inline() {
+ChildBlockFn gChildBlockUntilParentFlagFuncEntry = ChildBlock::AdvanceUntilParentFlagFunc();
+ChildBlockFn gChildBlockBumpUpFuncEntry = ChildBlock::AdvanceBumpUpFunc();
+ChildBlockFn gChildBlockHopAndSignalFuncEntry = ChildBlock::AdvanceHopAndSignalFunc();
+inline ChildBlockFn ChildBlock::AdvanceMarkOnBumpFunc() {
     return &ChildBlock::AdvanceMarkOnBump;
 }
 
-static inline ChildBlockFn func_ov123_0218e09c_inline() {
+inline ChildBlockFn ChildBlock::AdvanceBumpUpFunc() {
     return &ChildBlock::AdvanceBumpUp;
 }
 
-static inline ChildBlockFn func_ov123_0218e690_inline() {
+inline ChildBlockFn ChildBlock::AdvanceHopAndSignalFunc() {
     return &ChildBlock::AdvanceHopAndSignal;
 }
 
-static inline ChildBlockFn func_ov123_0218e5c8_inline() {
+inline ChildBlockFn ChildBlock::AdvanceCycleUntilBumpFunc() {
     return &ChildBlock::AdvanceCycleUntilBump;
 }
 
-static inline ChildBlockFn func_ov123_0218deb8_inline() {
+inline ChildBlockFn ChildBlock::AdvanceNoContactsFunc() {
     return &ChildBlock::AdvanceNoContacts;
 }
 
-ChildBlockFn gChildBlockCycleUntilBumpFuncEntry = func_ov123_0218e5c8_inline();
-static inline ChildBlockFn func_ov123_0218df24_inline() {
+ChildBlockFn gChildBlockCycleUntilBumpFuncEntry = ChildBlock::AdvanceCycleUntilBumpFunc();
+inline ChildBlockFn ChildBlock::AdvanceBumpDownFunc() {
     return &ChildBlock::AdvanceBumpDown;
 }
 
-ChildBlockFn gChildBlockMarkOnBumpFuncEntry = func_ov123_0218e414_inline();
-static inline ChildBlockFn func_ov123_0218e8f4_inline() {
+ChildBlockFn gChildBlockMarkOnBumpFuncEntry = ChildBlock::AdvanceMarkOnBumpFunc();
+inline ChildBlockFn ChildBlock::AdvanceOnParentFlagsFunc() {
     return &ChildBlock::AdvanceOnParentFlags;
 }
 
-ChildBlockFn gChildBlockBumpDownFuncEntry = func_ov123_0218df24_inline();
+ChildBlockFn gChildBlockBumpDownFuncEntry = ChildBlock::AdvanceBumpDownFunc();
 
 ProcessKindRecord gChildBlockRecord = {{CreateChildBlock, 0x108, 0xb9}, 0};
 const u8 gChildBlockCycleImageIndices[4] = {5, 6, 7, 8};
 const u8 gChildBlockAboveImageIndices[4] = {28, 28, 28, 28};
 const u8 gChildBlockQuarterImageIndices[4] = {0, 2, 3, 4};
 const u8 gChildBlockAlternateImageIndices[8] = {16, 17, 18, 19, 20, 0, 0, 0};
-ChildBlockFn gChildBlockNoContactsFuncEntry = func_ov123_0218deb8_inline();
+ChildBlockFn gChildBlockNoContactsFuncEntry = ChildBlock::AdvanceNoContactsFunc();

@@ -913,6 +913,14 @@ public:
     void RefreshHoldFrameCounts();
     void AdvanceMoveByFlags();
     void DrawByDrawFunc();
+    static SurfaceFn DrawIfSetAndNotBelowBoundFromTryInitPoisonFunc();
+    static SurfaceFn AdvanceMoveClampedToViewFunc();
+    static SurfaceFn RefreshHoldFrameCountsFunc();
+    static SurfaceFn DrawIfSetAndNotBelowBoundFromTryInitWaterFunc();
+    static SurfaceFn DrawIfSetAndNotBelowBoundFromTryInitLavaFunc();
+    static SurfaceFn AdvanceWaveFunc();
+    static SurfaceFn AdvanceMoveByFlagsFunc();
+    static SurfaceFn DrawQuadIfInRangeFunc();
 
     /* 3f4 */ u8 pad_3f4[4];
     /* 3f8 */ TextureHolder mTextureAnimation;

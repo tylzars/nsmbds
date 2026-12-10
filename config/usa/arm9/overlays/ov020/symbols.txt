@@ -84,24 +84,24 @@ gPlatformCreationRecords kind:data(any) addr:0x02132f34
 gPlatformVelocityRecords kind:data(any) addr:0x02132f54
 __sinit_code_021315b8_ov020.cpp kind:function(arm,size=0x68) addr:0x02132f94 local
 .p__sinit_code_021315b8_ov020.cpp kind:data(word) addr:0x02132ffc local
-@3488 kind:data(any) addr:0x02133020 local
-@3591 kind:data(any) addr:0x02133028 local
-@3586 kind:data(any) addr:0x02133030 local
-@3608 kind:data(any) addr:0x02133038 local
-@3603 kind:data(any) addr:0x02133040 local
-@3596 kind:data(any) addr:0x02133048 local
-@3679 kind:data(any) addr:0x02133050 local
-@3613 kind:data(any) addr:0x02133058 local
-@3581 kind:data(any) addr:0x02133060 local
-@3574 kind:data(any) addr:0x02133068 local
-@3539 kind:data(any) addr:0x02133070 local
-@3522 kind:data(any) addr:0x02133078 local
-@3507 kind:data(any) addr:0x02133080 local
-@3492 kind:data(any) addr:0x02133088 local
+@3494 kind:data(any) addr:0x02133020 local
+@3597 kind:data(any) addr:0x02133028 local
+@3592 kind:data(any) addr:0x02133030 local
+@3614 kind:data(any) addr:0x02133038 local
+@3609 kind:data(any) addr:0x02133040 local
+@3602 kind:data(any) addr:0x02133048 local
+@3685 kind:data(any) addr:0x02133050 local
+@3619 kind:data(any) addr:0x02133058 local
+@3587 kind:data(any) addr:0x02133060 local
+@3580 kind:data(any) addr:0x02133068 local
+@3545 kind:data(any) addr:0x02133070 local
+@3528 kind:data(any) addr:0x02133078 local
+@3513 kind:data(any) addr:0x02133080 local
+@3498 kind:data(any) addr:0x02133088 local
 gDamagingEdgeMoverRecord kind:data(any) addr:0x02133090 ambiguous
-@3703 kind:data(any) addr:0x021331b0 local
-@3707 kind:data(any) addr:0x021331b8 local
-@3705 kind:data(any) addr:0x021331c0 local
+@3709 kind:data(any) addr:0x021331b0 local
+@3713 kind:data(any) addr:0x021331b8 local
+@3711 kind:data(any) addr:0x021331c0 local
 gFirstPickupCoinRecord kind:data(any) addr:0x021331c8 ambiguous
 gSecondPickupCoinRecord kind:data(any) addr:0x021331d4 ambiguous
 _ZTV10PickupCoin kind:data(word[69]) addr:0x021331e0
@@ -110,9 +110,9 @@ gStraightQuadPlatformRecord kind:data(any) addr:0x02133414
 gDroppedCoinFuncEntry kind:bss addr:0x02133540
 gPlacedCoinFuncEntry kind:bss addr:0x02133548
 gCreatePlacedCoinsFuncEntry kind:bss(size=0x8) addr:0x02133550
-_ZGVorigin$3078 kind:bss addr:0x02133558 local
-@3081 kind:bss addr:0x0213355c local
-origin$3078 kind:bss(size=0x10) addr:0x02133568 local
+_ZGVorigin$3084 kind:bss addr:0x02133558 local
+@3087 kind:bss addr:0x0213355c local
+origin$3084 kind:bss(size=0x10) addr:0x02133568 local
 _ZTV17DamagingEdgeMover kind:data(word[69]) addr:0x0213309c
 _ZTV27StraightQuadPlatformCreator kind:data(word[69]) addr:0x02133300
 _ZTV20StraightQuadPlatform kind:data(word[69]) addr:0x02133420

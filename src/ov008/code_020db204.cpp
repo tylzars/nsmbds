@@ -14,45 +14,45 @@
 #include "code_0205a340.h"
 #include "code_02044cc8.h"
 
-typedef void (ScriptedCursor::*ScriptedCursorFn)();
-
-static inline ScriptedCursorFn func_ov008_020db404_inline() {
+inline ScriptedCursorFn ScriptedCursor::AdvanceHideTimerFunc() {
     return &ScriptedCursor::AdvanceHideTimer;
 }
 
-static inline ScriptedCursorFn func_ov008_020db498_inline() {
+inline ScriptedCursorFn ScriptedCursor::AdvanceFollowPathFunc() {
     return &ScriptedCursor::AdvanceFollowPath;
 }
 
-static inline ScriptedCursorFn func_ov008_020db790_inline() {
+inline ScriptedCursorFn ScriptedCursor::EnterFollowPathFunc() {
     return &ScriptedCursor::EnterFollowPath;
 }
 
-static inline ScriptedCursorFn func_ov008_020db380_inline() {
+inline ScriptedCursorFn ScriptedCursor::AdvanceEndTimerFunc() {
     return &ScriptedCursor::AdvanceEndTimer;
 }
 
-static inline ScriptedCursorFn func_ov008_020db48c_inline() {
+inline ScriptedCursorFn ScriptedCursor::EnterHideTimerFunc() {
     return &ScriptedCursor::EnterHideTimer;
 }
 
-static inline ScriptedCursorFn func_ov008_020db3d8_inline() {
+inline ScriptedCursorFn ScriptedCursor::EnterEndTimerFunc() {
     return &ScriptedCursor::EnterEndTimer;
 }
 
-static inline ScriptedCursorFn func_ov008_020db7f4_inline() {
+inline ScriptedCursorFn ScriptedCursor::NopStateHandlerFunc() {
     return &ScriptedCursor::NopStateHandler;
 }
 
-static inline ScriptedCursorFn func_ov008_020db7c4_inline() {
+inline ScriptedCursorFn ScriptedCursor::AdvanceStartOnHandlersEnabledFunc() {
     return &ScriptedCursor::AdvanceStartOnHandlersEnabled;
 }
 
-void (ScriptedCursor::*gScriptedCursorEnterFuncs[])() = {func_ov008_020db7f4_inline(), func_ov008_020db790_inline(),
-                                                         func_ov008_020db48c_inline(), func_ov008_020db3d8_inline()};
+void (ScriptedCursor::*gScriptedCursorEnterFuncs[])() = {
+    ScriptedCursor::NopStateHandlerFunc(), ScriptedCursor::EnterFollowPathFunc(), ScriptedCursor::EnterHideTimerFunc(),
+    ScriptedCursor::EnterEndTimerFunc()};
 
-void (ScriptedCursor::*gScriptedCursorStateFuncs[])() = {func_ov008_020db7c4_inline(), func_ov008_020db498_inline(),
-                                                         func_ov008_020db404_inline(), func_ov008_020db380_inline()};
+void (ScriptedCursor::*gScriptedCursorStateFuncs[])() = {
+    ScriptedCursor::AdvanceStartOnHandlersEnabledFunc(), ScriptedCursor::AdvanceFollowPathFunc(),
+    ScriptedCursor::AdvanceHideTimerFunc(), ScriptedCursor::AdvanceEndTimerFunc()};
 
 const u16 gTexturePaletteOffsetByKind[2] = {0, 0xffff};
 Unk020e98d8 gCursorFilePairs[2] = {{0x61c, 0x61b}, {0x61e, 0x61d}};
