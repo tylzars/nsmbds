@@ -152,11 +152,11 @@ s32 MBi_StartCommon(void) {
         if (a != 2) {
             return 8;
         }
-        WM_SetIndCallback((s32) (p_mbi_param->mUnk_508));
+        WM_SetIndCallback((void (*)(void *)) (p_mbi_param->mUnk_508));
         p_mbi_param->mUnk_50d = 1;
         return 0;
     }
-    WM_SetIndCallback((s32) (p_mbi_param->mUnk_508));
+    WM_SetIndCallback((void (*)(void *)) (p_mbi_param->mUnk_508));
     p_mbi_param->mUnk_50d = 1;
     MBi_OnInitializeDone();
     return 0;

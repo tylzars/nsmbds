@@ -68,7 +68,7 @@ s32 WM_Disconnect(void (*callback)(void *), u32 aid) {
     return r;
 }
 
-s32 WM_SetIndCallback(s32 callback) {
+s32 WM_SetIndCallback(void (*callback)(void *)) {
     u32 i;
     s32 r;
 
@@ -78,7 +78,7 @@ s32 WM_SetIndCallback(s32 callback) {
         OS_RestoreInterrupts(i);
         return r;
     }
-    WMi_GetSystemWork()->mUnk_0c8 = (void (*)(void *)) callback;
+    WMi_GetSystemWork()->mUnk_0c8 = callback;
     OS_RestoreInterrupts(i);
     return 0;
 }

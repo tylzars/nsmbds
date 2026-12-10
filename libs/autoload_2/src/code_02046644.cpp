@@ -1090,7 +1090,7 @@ void ProcessInitializeMessage(WirelessMessage *a) {
         SetWirelessState(10);
         return;
     }
-    r = WM_SetIndCallback((s32) HaltOnIndicationCode);
+    r = WM_SetIndCallback((void (*)(void *)) HaltOnIndicationCode);
     if (r != 0) {
         RecordFirstWirelessResult(r);
         SetWirelessState(10);
@@ -2779,7 +2779,7 @@ u32 TryInitWirelessWithTimeout(s32 a) {
     if (a != 0) {
         func_0204a960((s32) func_02047bdc);
     }
-    if (WM_SetIndCallback((s32) ProcessIndicationMessage) != 0) {
+    if (WM_SetIndCallback((void (*)(void *)) ProcessIndicationMessage) != 0) {
         TryShutDownWireless();
         return 0;
     }

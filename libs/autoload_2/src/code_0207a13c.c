@@ -236,7 +236,7 @@ u32 MBi_IsSendEnabled(void) {
 void MBi_OnInitializeDone(void) {
     s32 a;
 
-    a = WM_SetIndCallback((s32) MBi_ParentCallback);
+    a = WM_SetIndCallback((void (*)(void *)) MBi_ParentCallback);
     MBi_CheckWmErrcode(0x80, a);
     a = WM_SetLifeTime(MBi_ParentCallback, mbi_life_table_no, mbi_life_cam, mbi_life_frame, mbi_life_mp);
     MBi_CheckWmErrcode(0x1d, a);
