@@ -151,18 +151,18 @@ extern const u16 gAsciiDigits[10];
 
 extern "C" {}
 
-u8 ReadByte(void *a);
-u16 ReadHalfword(void *a);
-u32 ReadWord(void *a);
-u32 ReadWordReversed(void *a);
+u8 ReadByte(void *source);
+u16 ReadHalfword(void *source);
+u32 ReadWord(void *source);
+u32 ReadWordReversed(void *source);
 
 void WriteText(void *destination, void *source, u32 length);
 void WriteOwnerNickname(void *destination);
-u16 ReadPayloadHalfwordWrapper(TextCommand *a);
-void ReadPayloadHalfword(TextCommand *a, u16 *b);
-void ReadCommand(TextCommand *a, u8 *b);
-TextCommand *InitCommand(TextCommand *a, u8 *b);
-u16 ReadHalfwordAt(u8 *a, s32 b);
-u8 ReadByteAt(u8 *a, s32 b);
-void ReadCharacter(Unk02016c7c *a);
-Unk02016c7c *InitCharacterAt(Unk02016c7c *a, u16 *b);
+u16 ReadPayloadHalfwordWrapper(TextCommand *command);
+void ReadPayloadHalfword(TextCommand *command, u16 *output);
+void ReadCommand(TextCommand *command, u8 *commandBytes);
+TextCommand *InitCommand(TextCommand *command, u8 *commandBytes);
+u16 ReadHalfwordAt(u8 *bytes, s32 index);
+u8 ReadByteAt(u8 *bytes, s32 index);
+void ReadCharacter(Unk02016c7c *decodedCharacter);
+Unk02016c7c *InitCharacterAt(Unk02016c7c *decodedCharacter, u16 *text);

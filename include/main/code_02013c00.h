@@ -95,7 +95,8 @@ extern "C" {
 Vector *GetEndKpjrPos(void);
 }
 
-Unk02015258 *CreateOptionCanvas(void *a, void *b, s32 *c, u32 d, OamSourceEntry *e);
+Unk02015258 *CreateOptionCanvas(void *a, void *fileData, s32 *entryIndexPtr, u32 destinationOffset,
+                                OamSourceEntry *entries);
 s32 GetOptionEdgeY(void);
-void func_02014824(s32 a, s32 b);
-void func_0201486c(s32 a, s32 b, PlaneVector *c);
+void func_02014824(s32 columnShift, s32 rowShift);
+void func_0201486c(s32 columnShift, s32 rowShift, PlaneVector *scale);

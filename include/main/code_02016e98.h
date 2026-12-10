@@ -66,10 +66,10 @@ extern s32 (*data_02039824)(void);
 
 extern "C" {}
 
-void LoadFont(NNSG2dFont *a, u32 b);
-void LoadFontWrapper(NNSG2dFont *a, u32 b);
-u32 GetMessageFileId(u32 a);
-u8 ComputeFirstLineRow(s32 a, s32 b, s32 c);
+void LoadFont(NNSG2dFont *font, u32 fileId);
+void LoadFontWrapper(NNSG2dFont *font, u32 fileId);
+u32 GetMessageFileId(u32 messageFileIndex);
+u8 ComputeFirstLineRow(s32 areaHeight, s32 lineCount, s32 lineSpacing);
 s32 UpdateMessageScreen(void);
 void RunFirstTwoMessageFrames(void);
 void SetupMessageScreen(void);

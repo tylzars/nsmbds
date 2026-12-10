@@ -52,34 +52,34 @@ static inline const Unk01ffd524FnB &data_02085250_inline() {
     return &Process::ProcessDeleteResult;
 }
 
-static inline s32 func_0204ccec_inline(Process *v1, Heap *v2) {
-    s32 r;
-    Heap *f;
-    u32 t = v2->mStart & 0x10;
+static inline s32 func_0204ccec_inline(Process *process, Heap *heap) {
+    s32 createResult;
+    Heap *previousHeap;
+    u32 heapStartBit = heap->mStart & 0x10;
 
-    if (t != 0) {
-        AllocFromHeapEx(v2, 16, 16);
+    if (heapStartBit != 0) {
+        AllocFromHeapEx(heap, 16, 16);
     }
-    f = SetCurrentHeap(v2);
-    r = v1->TryCreateModelsOrLocateTexture();
-    SetCurrentHeap(f);
-    if (t == 0) {
-        if (AllocFromHeapEx(v2, 16, 16) == 0) {
-            r = 0;
+    previousHeap = SetCurrentHeap(heap);
+    createResult = process->TryCreateModelsOrLocateTexture();
+    SetCurrentHeap(previousHeap);
+    if (heapStartBit == 0) {
+        if (AllocFromHeapEx(heap, 16, 16) == NULL) {
+            createResult = 0;
         }
     }
-    return r;
+    return createResult;
 }
 
-static inline void func_0204d2ac_inline(ObjectPriorityLink *a, u16 v) {
-    ObjectPriorityLink *b = a;
-    b->mListPriority = v;
-    b->mNextPriority = v;
+static inline void func_0204d2ac_inline(ObjectPriorityLink *priorityLink, u16 priority) {
+    ObjectPriorityLink *b = priorityLink;
+    b->mListPriority = priority;
+    b->mNextPriority = priority;
 }
 
 Process::Process() : mLinks(this) {
-    Process *p;
-    KindTableRecord *e;
+    Process *parent;
+    KindTableRecord *kindRecord;
 
     mId = data_02085224;
     data_02085224++;
@@ -88,16 +88,17 @@ Process::Process() : mLinks(this) {
     mCategory = data_0208faec;
     AddTreeLinkAsLastChildOrRoot(&gConnectTree, &mLinks, data_0208faf8);
     AddObjectLinkToFront(&gObjectIdLists[mLinks.ComputeIdListIndex()], &mLinks.mIdLink);
-    e = data_0208fb98[mKindNumber];
-    func_0204d2ac_inline(&mLinks.mFirstPriorityLink, e->mKind.mFirstPriority);
-    func_0204d2ac_inline(&mLinks.mSecondPriorityLink, e->mKind.mSecondPriority);
-    p = GetParent();
-    if (p != 0) {
-        if ((p->mGateBlockFlags & PROCESS_FLAG_BLOCK_CHILD_EXECUTE) ||
-            (p->mGateBlockFlags & PROCESS_FLAG_BLOCK_EXECUTE)) {
+    kindRecord = data_0208fb98[mKindNumber];
+    func_0204d2ac_inline(&mLinks.mFirstPriorityLink, kindRecord->mKind.mFirstPriority);
+    func_0204d2ac_inline(&mLinks.mSecondPriorityLink, kindRecord->mKind.mSecondPriority);
+    parent = GetParent();
+    if (parent != NULL) {
+        if ((parent->mGateBlockFlags & PROCESS_FLAG_BLOCK_CHILD_EXECUTE) ||
+            (parent->mGateBlockFlags & PROCESS_FLAG_BLOCK_EXECUTE)) {
             mGateBlockFlags |= PROCESS_FLAG_BLOCK_EXECUTE;
         }
-        if ((p->mGateBlockFlags & PROCESS_FLAG_BLOCK_CHILD_DRAW) || (p->mGateBlockFlags & PROCESS_FLAG_BLOCK_DRAW)) {
+        if ((parent->mGateBlockFlags & PROCESS_FLAG_BLOCK_CHILD_DRAW) ||
+            (parent->mGateBlockFlags & PROCESS_FLAG_BLOCK_DRAW)) {
             mGateBlockFlags |= PROCESS_FLAG_BLOCK_DRAW;
         }
     }
@@ -113,9 +114,9 @@ s32 Process::TryPassCreateGate() {
     return 1;
 }
 
-void Process::ProcessCreateResult(s32 a) {
+void Process::ProcessCreateResult(s32 state) {
     u32 b;
-    if (a != 2) {
+    if (state != 2) {
         return;
     }
     RemoveObjectLink(&gCreateList, &mLinks.mFirstPriorityLink);
@@ -134,23 +135,23 @@ s32 Process::Release() {
 }
 
 s32 Process::TryPassDeleteGate() {
-    if (mUnk_54 != 0 && mUnk_54->func_0204d82c() == 0 || mLinks.mUnk_04 != 0) {
+    if (mUnk_54 != NULL && mUnk_54->func_0204d82c() == 0 || mLinks.mUnk_04 != NULL) {
         return 0;
     }
     return 1;
 }
 
-void Process::ProcessDeleteResult(s32 a) {
-    if (a != 2) {
+void Process::ProcessDeleteResult(s32 state) {
+    if (state != 2) {
         return;
     }
     TryRemoveLeafTreeLink(&gConnectTree, &mLinks);
     RemoveObjectLink(&gObjectIdLists[mLinks.ComputeIdListIndex()], &mLinks.mIdLink);
     RemoveObjectLink(&gDeleteList, &mLinks.mFirstPriorityLink);
-    if (mHeap != 0) {
+    if (mHeap != NULL) {
         DeleteHeapWrapper(mHeap);
     }
-    if (mUnk_54 != 0) {
+    if (mUnk_54 != NULL) {
         mUnk_54->func_0204d908();
     }
     this->~Process();
@@ -173,47 +174,47 @@ void Process::RequestEnd() {
 }
 
 Process *Process::GetParent() {
-    if (mLinks.mUnk_00 != 0) {
+    if (mLinks.mUnk_00 != NULL) {
         return ((ObjectTreeLink *) mLinks.mUnk_00)->mOwner;
     }
-    return 0;
+    return NULL;
 }
 
 s32 Process::TryCreateFittedHeap(u32 size, Heap *parentHeap) {
-    Heap *f;
+    Heap *previousHeap;
     Heap *trialHeap;
-    u32 r6;
-    Heap *r4;
+    u32 alignedUsedSize;
+    Heap *exactSizeHeap;
     s32 r5;
-    u32 c;
+    u32 heapExtent;
     u32 t;
-    Heap *d;
-    trialHeap = 0;
-    if (mHeap != 0) {
+    Heap *fallbackPreviousHeap;
+    trialHeap = NULL;
+    if (mHeap != NULL) {
         return 1;
     }
     if (size != 0) {
         trialHeap = CreateFrameHeapEx(size, parentHeap, 32);
-        if (trialHeap != 0) {
+        if (trialHeap != NULL) {
             t = trialHeap->mStart & 0x10;
             if (t != 0) {
                 AllocFromHeapEx(trialHeap, 16, 16);
             }
-            f = SetCurrentHeap(trialHeap);
+            previousHeap = SetCurrentHeap(trialHeap);
             r5 = TryCreateModelsOrLocateTexture();
-            SetCurrentHeap(f);
+            SetCurrentHeap(previousHeap);
             if (t == 0) {
-                if (AllocFromHeapEx(trialHeap, 16, 16) == 0) {
+                if (AllocFromHeapEx(trialHeap, 16, 16) == NULL) {
                     r5 = 0;
                 }
             }
             if (r5 == 0) {
                 DeleteHeap(trialHeap);
-                trialHeap = 0;
+                trialHeap = NULL;
             } else {
                 t = trialHeap->mExtent;
-                r6 = t - GetHeapAllocatableSizeWordAligned(trialHeap) + 31 & ~31;
-                if (size == r6) {
+                alignedUsedSize = t - GetHeapAllocatableSizeWordAligned(trialHeap) + 31 & ~31;
+                if (size == alignedUsedSize) {
                     AdjustHeap(trialHeap);
                     mHeap = trialHeap;
                     return 1;
@@ -221,18 +222,18 @@ s32 Process::TryCreateFittedHeap(u32 size, Heap *parentHeap) {
             }
         }
     }
-    if (trialHeap == 0) {
+    if (trialHeap == NULL) {
         trialHeap = CreateFrameHeapEx(-1, parentHeap, 32);
         size = trialHeap->mStart;
         size &= 0x10;
         if (size != 0) {
             AllocFromHeapEx(trialHeap, 16, 16);
         }
-        d = SetCurrentHeap(trialHeap);
+        fallbackPreviousHeap = SetCurrentHeap(trialHeap);
         r5 = TryCreateModelsOrLocateTexture();
-        SetCurrentHeap(d);
+        SetCurrentHeap(fallbackPreviousHeap);
         if (size == 0) {
-            if (AllocFromHeapEx(trialHeap, 16, 16) == 0) {
+            if (AllocFromHeapEx(trialHeap, 16, 16) == NULL) {
                 r5 = 0;
             }
         }
@@ -242,37 +243,37 @@ s32 Process::TryCreateFittedHeap(u32 size, Heap *parentHeap) {
             return 0;
         }
         size = trialHeap->mExtent;
-        r6 = size - GetHeapAllocatableSizeWordAligned(trialHeap) + 31 & ~31;
+        alignedUsedSize = size - GetHeapAllocatableSizeWordAligned(trialHeap) + 31 & ~31;
     }
-    if (trialHeap != 0) {
-        r4 = 0;
-        c = trialHeap->mExtent;
-        r5 = c - GetHeapAllocatableSizeWordAligned(trialHeap);
+    if (trialHeap != NULL) {
+        exactSizeHeap = NULL;
+        heapExtent = trialHeap->mExtent;
+        r5 = heapExtent - GetHeapAllocatableSizeWordAligned(trialHeap);
         if ((r5 + 15 & ~15) + 0x30 < GetHeapAllocatableSizeWordAligned(parentHeap)) {
-            r4 = CreateFrameHeapEx(r6, parentHeap, 32);
+            exactSizeHeap = CreateFrameHeapEx(alignedUsedSize, parentHeap, 32);
         }
-        if (r4 != 0) {
-            if (r4 < trialHeap) {
+        if (exactSizeHeap != NULL) {
+            if (exactSizeHeap < trialHeap) {
                 DeleteHeap(trialHeap);
-                trialHeap = 0;
-                f = SetCurrentHeap(r4);
+                trialHeap = NULL;
+                previousHeap = SetCurrentHeap(exactSizeHeap);
                 r5 = TryCreateModelsOrLocateTexture();
-                SetCurrentHeap(f);
+                SetCurrentHeap(previousHeap);
                 if (r5 == 0) {
-                    DeleteHeap(r4);
-                    r4 = trialHeap;
+                    DeleteHeap(exactSizeHeap);
+                    exactSizeHeap = trialHeap;
                 }
             } else {
-                DeleteHeap(r4);
-                r4 = 0;
+                DeleteHeap(exactSizeHeap);
+                exactSizeHeap = NULL;
             }
         }
-        if (r4 != 0) {
-            AdjustHeap(r4);
-            mHeap = r4;
+        if (exactSizeHeap != NULL) {
+            AdjustHeap(exactSizeHeap);
+            mHeap = exactSizeHeap;
             return 1;
         }
-        if (trialHeap != 0) {
+        if (trialHeap != NULL) {
             AdjustHeap(trialHeap);
             mHeap = trialHeap;
             return 1;
@@ -286,12 +287,12 @@ s32 Process::TryCreateExactHeap(u32 size, Heap *parentHeap) {
     Heap *newHeap;
     s32 hookResult;
 
-    if (mHeap != 0) {
+    if (mHeap != NULL) {
         return 1;
     }
     if (size != 0) {
         newHeap = CreateFrameHeapEx(size, parentHeap, 32);
-        if (newHeap != 0) {
+        if (newHeap != NULL) {
             hookResult = func_0204ccec_inline(this, newHeap);
             GetHeapAllocatableSizeWordAligned(newHeap);
             if (hookResult == 0) {
@@ -311,16 +312,16 @@ s32 Process::TryCreateModelsOrLocateTexture() {
 }
 
 void *Process::operator new(unsigned long size) {
-    void *p = AllocFromHeapEx(gProcessHeap, size, -4);
-    if (p == 0) {
-        return 0;
+    void *memory = AllocFromHeapEx(gProcessHeap, size, -4);
+    if (memory == NULL) {
+        return NULL;
     }
-    MI_CpuFill8(p, 0, size);
-    return p;
+    MI_CpuFill8(memory, 0, size);
+    return memory;
 }
 
-void Process::operator delete(void *p) {
-    FreeToHeap(gProcessHeap, p);
+void Process::operator delete(void *memory) {
+    FreeToHeap(gProcessHeap, memory);
 }
 
 void Process::RunCreateOrQueue() {
@@ -357,7 +358,7 @@ s32 Process::IsAnyChildCreating() {
     TreeLink *endLinks = ComputeNextLinkAfterSubtree(headLinks);
     ObjectTreeLink *childLinks = (ObjectTreeLink *) headLinks->mUnk_04;
     u32 isCreating;
-    while (childLinks != 0 && childLinks != endLinks) {
+    while (childLinks != NULL && childLinks != endLinks) {
         isCreating = childLinks->mOwner->mLifecycleState == 0;
         if (isCreating) {
             return 1;
@@ -368,60 +369,60 @@ s32 Process::IsAnyChildCreating() {
     return 0;
 }
 
-void func_0204ca80(u16 a, ObjectLinks *b, u32 c, u32 d) {
-    data_0208fb04 = c;
-    data_0208faf4 = a;
-    data_0208faec = d;
-    data_0208faf8 = b;
+void func_0204ca80(u16 kindNumber, ObjectLinks *parentLinks, u32 creationParam, u32 category) {
+    data_0208fb04 = creationParam;
+    data_0208faf4 = kindNumber;
+    data_0208faec = category;
+    data_0208faf8 = parentLinks;
 }
 
-Process *func_0204c9a4(u16 a, ObjectLinks *b, u32 c, u32 d) {
-    Process *r;
+Process *func_0204c9a4(u16 kindNumber, ObjectLinks *parentLinks, u32 creationParam, u32 category) {
+    Process *process;
 
-    gCreatingObjectId = a;
+    gCreatingObjectId = kindNumber;
     gCreatingObjectStep = 1;
-    if (func_0204c974(a) == 3) {
-        return 0;
+    if (func_0204c974(kindNumber) == 3) {
+        return NULL;
     }
     gCreatingObjectStep = 2;
-    func_0204ca80(a, b, c, d);
+    func_0204ca80(kindNumber, parentLinks, creationParam, category);
     gCreatingObjectStep = 3;
-    r = data_0208fb98[a]->mKind.mCreateFunc();
-    if (r == 0) {
+    process = data_0208fb98[kindNumber]->mKind.mCreateFunc();
+    if (process == NULL) {
         gCreatingObjectStep = 0;
         gCreatingObjectId = 0xffff;
-        return 0;
+        return NULL;
     }
     gCreatingObjectStep = 4;
-    r->RunCreateOrQueue();
+    process->RunCreateOrQueue();
     gCreatingObjectStep = 0;
     gCreatingObjectId = 0xffff;
-    return r;
+    return process;
 }
 
-s32 func_0204c974(u16 a) {
-    if (data_0208fafc == 0) {
+s32 func_0204c974(u16 kindNumber) {
+    if (data_0208fafc == NULL) {
         return 2;
     }
-    return data_0208fafc(a);
+    return data_0208fafc(kindNumber);
 }
 
-void func_0204c948(u16 a) {
-    if (data_0208fb00 == 0) {
+void func_0204c948(u16 kindNumber) {
+    if (data_0208fb00 == NULL) {
         return;
     }
-    data_0208fb00(a);
+    data_0208fb00(kindNumber);
 }
 
-Process *func_0204c920(u16 a, Process *b, u32 c, u32 d) {
-    if (b == 0) {
-        return 0;
+Process *func_0204c920(u16 kindNumber, Process *parentProcess, u32 creationParam, u32 category) {
+    if (parentProcess == NULL) {
+        return NULL;
     }
-    return func_0204c9a4(a, &b->mLinks, c, d);
+    return func_0204c9a4(kindNumber, &parentProcess->mLinks, creationParam, category);
 }
 
-Process *func_0204c908(u16 a, u32 b, u32 c) {
-    return func_0204c9a4(a, 0, b, c);
+Process *func_0204c908(u16 kindNumber, u32 creationParam, u32 category) {
+    return func_0204c9a4(kindNumber, NULL, creationParam, category);
 }
 
 void InitTick(void) {
@@ -432,99 +433,99 @@ u64 GetScaledTick(void) {
     return OS_GetTick() * 64000 / 0x82ea;
 }
 
-s32 InitBackupAndStoreString(void *a, u8 *b) {
-    s32 r5;
+s32 InitBackupAndStoreString(void *backupType, u8 *sourceString) {
+    s32 lockId;
     u32 i;
-    u8 *p;
-    u8 v;
+    u8 *writeCursor;
+    u8 currentByte;
 
     if (ConnectionMB_IsMultiBootChild() != 0) {
         return 1;
     }
     CARD_Init();
-    r5 = OS_GetLockID();
-    if (r5 == -3) {
+    lockId = OS_GetLockID();
+    if (lockId == -3) {
         return 1;
     }
-    CARD_LockBackup(r5);
-    if (CARD_IdentifyBackup((s32) a) == 0) {
-        CARD_UnlockBackup(r5);
-        OS_ReleaseLockID(r5);
+    CARD_LockBackup(lockId);
+    if (CARD_IdentifyBackup((s32) backupType) == 0) {
+        CARD_UnlockBackup(lockId);
+        OS_ReleaseLockID(lockId);
         return 1;
     }
-    CARD_UnlockBackup(r5);
-    OS_ReleaseLockID(r5);
+    CARD_UnlockBackup(lockId);
+    OS_ReleaseLockID(lockId);
     MI_CpuFill8(gBackupBlockString, 0, sizeof(gBackupBlockString));
-    p = gBackupBlockString;
+    writeCursor = gBackupBlockString;
     for (i = 0; i < 8; i++) {
-        v = b[i];
-        if (v == 0) {
+        currentByte = sourceString[i];
+        if (currentByte == 0) {
             break;
         }
-        *p++ = v;
+        *writeCursor++ = currentByte;
     }
     return 0;
 }
 
-s32 WriteBackupBlockToBothHalves(u8 *a, u32 b, u32 c) {
-    u8 v1[10];
+s32 WriteBackupBlockToBothHalves(u8 *data, u32 dataSize, u32 unitIndex) {
+    u8 header[10];
     s32 r7;
     u32 i;
-    u16 s;
-    s32 v2;
+    u16 mixedSum;
+    s32 lockId;
     u8 *p;
-    u32 d;
-    u32 f;
+    u32 stringIndex;
+    u32 firstCopyOffset;
     if (ConnectionMB_IsMultiBootChild() != 0) {
         return 1;
     }
     r7 = CARD_GetBackupTotalSize() >> 1;
-    f = c << 7;
-    if (r7 <= f) {
+    firstCopyOffset = unitIndex << 7;
+    if (r7 <= firstCopyOffset) {
         return 1;
     }
-    if (b > r7 - f - 10) {
+    if (dataSize > r7 - firstCopyOffset - 10) {
         return 1;
     }
-    s = 0;
-    for (d = 0; d < 8; d++) {
-        s += gBackupBlockString[d];
+    mixedSum = 0;
+    for (stringIndex = 0; stringIndex < 8; stringIndex++) {
+        mixedSum += gBackupBlockString[stringIndex];
     }
 
     i = 0;
-    while (i < b) {
-        s = (s << 1 & 0xfffe) | (s >> 15 & 1);
-        p = a;
+    while (i < dataSize) {
+        mixedSum = (mixedSum << 1 & 0xfffe) | (mixedSum >> 15 & 1);
+        p = data;
         p += i;
-        s = s ^ *p & 0xff;
+        mixedSum = mixedSum ^ *p & 0xff;
         i++;
     }
 
-    v1[0] = s;
-    v1[1] = s >> 8;
-    MI_CpuCopy8(gBackupBlockString, &v1[2], 8);
-    v2 = OS_GetLockID();
-    if (v2 == -3) {
+    header[0] = mixedSum;
+    header[1] = mixedSum >> 8;
+    MI_CpuCopy8(gBackupBlockString, &header[2], 8);
+    lockId = OS_GetLockID();
+    if (lockId == -3) {
         return 1;
     }
-    CARD_LockBackup(v2);
-    r7 = r7 + f;
-    p = v1;
+    CARD_LockBackup(lockId);
+    r7 = r7 + firstCopyOffset;
+    p = header;
     if (CARDi_RequestStreamCommand((u32) p, r7, 10, 0, 0, 0, 8, 10, 2) != 1 ||
-        CARDi_RequestStreamCommand((u32) a, r7 + 10, b, 0, 0, 0, 8, 10, 2) != 1) {
-        CARD_UnlockBackup(v2);
-        OS_ReleaseLockID(v2);
+        CARDi_RequestStreamCommand((u32) data, r7 + 10, dataSize, 0, 0, 0, 8, 10, 2) != 1) {
+        CARD_UnlockBackup(lockId);
+        OS_ReleaseLockID(lockId);
         return 1;
     }
-    CARD_UnlockBackup(v2);
-    CARD_LockBackup(v2);
-    if (CARDi_RequestStreamCommand((u32) p, f, 10, 0, 0, 0, 8, 10, 2) != 1 ||
-        CARDi_RequestStreamCommand((u32) a, f + 10, b, 0, 0, 0, 8, 10, 2) != 1) {
-        CARD_UnlockBackup(v2);
-        OS_ReleaseLockID(v2);
+    CARD_UnlockBackup(lockId);
+    CARD_LockBackup(lockId);
+    if (CARDi_RequestStreamCommand((u32) p, firstCopyOffset, 10, 0, 0, 0, 8, 10, 2) != 1 ||
+        CARDi_RequestStreamCommand((u32) data, firstCopyOffset + 10, dataSize, 0, 0, 0, 8, 10, 2) != 1) {
+        CARD_UnlockBackup(lockId);
+        OS_ReleaseLockID(lockId);
         return 1;
     }
-    CARD_UnlockBackup(v2);
-    OS_ReleaseLockID(v2);
+    CARD_UnlockBackup(lockId);
+    OS_ReleaseLockID(lockId);
     return 0;
 }

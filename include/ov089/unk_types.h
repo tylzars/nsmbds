@@ -141,6 +141,6 @@ extern Unk0217fd20Fn gWCannonNodeTranslateFuncEntry;
 extern Unk0217fd20Fn gWCannonAfterLaunchFuncEntry;
 extern Unk0217fd20Fn gWCannonRotateNodesFuncEntry;
 
-void WriteNodeTransform(NNSG3dRS *a);
+void WriteNodeTransform(NNSG3dRS *renderState);
 
 void RecordWCannonNearbyPlayer(WCannon *cannon, SlotPlayer *player);

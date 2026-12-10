@@ -16,8 +16,8 @@
 #include "code_02044cc8.h"
 #include "autoload_3/data_0208b6e8.h"
 
-static inline BOOL func_ov089_0217f738_inline(u8 a) {
-    if (a == 1) {
+static inline BOOL func_ov089_0217f738_inline(u8 group) {
+    if (group == 1) {
         return TRUE;
     }
     return FALSE;
@@ -88,19 +88,19 @@ BOOL WCannon::AdvanceUntilPlayerCarried() {
                 SlotPlayer *player = GetObjectBySlot(mNearbySlot);
                 if (player->TryClaimForApproach() != 0) {
                     mClaimStep = 1;
-                    Vector *v5 = &player->mPos;
-                    Vector v2 = *v5;
-                    Vector v3 = v2;
-                    v3.x = mPos.x;
-                    v3.y = mPos.y + 0x18000;
-                    player->StartApproachTargetPosAndFlag(&v3);
+                    Vector *playerPos = &player->mPos;
+                    Vector v2 = *playerPos;
+                    Vector approachTarget = v2;
+                    approachTarget.x = mPos.x;
+                    approachTarget.y = mPos.y + 0x18000;
+                    player->StartApproachTargetPosAndFlag(&approachTarget);
                     gTimeRemainingGateFlags = gTimeRemainingGateFlags | 0x10;
                     data_ov000_020ca880 = data_ov000_020ca880 | 0x10;
                 }
             }
         } else if (mClaimStep == 1) {
-            SlotPlayer *v4 = GetObjectBySlot(mNearbySlot);
-            if ((v4->mUnk_77c & PLAYER_FLAG_APPROACH_DONE) != 0) {
+            SlotPlayer *nearbyPlayer = GetObjectBySlot(mNearbySlot);
+            if ((nearbyPlayer->mUnk_77c & PLAYER_FLAG_APPROACH_DONE) != 0) {
                 mCarriedSlot = mNearbySlot;
                 mIsPlayerCarried = 1;
                 mBounds.RemoveFromList();
@@ -183,11 +183,11 @@ BOOL WCannon::AdvanceNodeAngleToLimitState() {
             StartSoundId(SE_OBJ_WDOKAN_TILT_START, &mPos);
         }
         if (mTimer == 0) {
-            s32 v1 = mNodeAngleZ;
-            s32 v2 = -0x2000;
-            mNodeAngleZ = v1 + 0x100;
-            if (mNodeAngleZ >= v2) {
-                mNodeAngleZ = v2;
+            s32 currentAngleZ = mNodeAngleZ;
+            s32 angleLimit = -0x2000;
+            mNodeAngleZ = currentAngleZ + 0x100;
+            if (mNodeAngleZ >= angleLimit) {
+                mNodeAngleZ = angleLimit;
                 StartSoundId(SE_OBJ_WDOKAN_TILT_END, &mPos);
                 SetCurrentFunc(&gWCannonLaunchPlayerFuncEntry);
             }
@@ -219,15 +219,15 @@ BOOL WCannon::AdvanceLaunchPlayerState() {
                 } else {
                     StartSoundId(SE_PLY_WDOKAN_SHOT_L, &mPos);
                 }
-                Vector v2 = ComputeVectorDifference(mLaunchNodePos, mCarryPos);
-                v2.Normalize();
-                s16 v4[3];
-                v4[0] = v2.x;
-                v4[1] = v2.y;
-                v4[2] = v2.z;
-                func_02022a7c(0x7b, &mLaunchNodePos, v4);
-                func_02022a7c(0x7c, &mLaunchNodePos, v4);
-                func_02022a7c(0x7d, &mLaunchNodePos, v4);
+                Vector nodeDirection = ComputeVectorDifference(mLaunchNodePos, mCarryPos);
+                nodeDirection.Normalize();
+                s16 directionComponents[3];
+                directionComponents[0] = nodeDirection.x;
+                directionComponents[1] = nodeDirection.y;
+                directionComponents[2] = nodeDirection.z;
+                func_02022a7c(0x7b, &mLaunchNodePos, directionComponents);
+                func_02022a7c(0x7c, &mLaunchNodePos, directionComponents);
+                func_02022a7c(0x7d, &mLaunchNodePos, directionComponents);
             }
             mWCannonNsbmdAndNsbca.mFrameIndexCounter.AdvanceFrame();
         }
@@ -249,44 +249,44 @@ void WCannon::SetRenderObjectUser(WCannon *cannon) {
     mWCannonNsbmdAndNsbca.mRenderObject.mPtrUser = cannon;
 }
 
-void WriteNodeTransform(NNSG3dRS *a) {
-    NNSG3dJntAnmResult *v1 = a->mJntAnmResult;
-    s32 v2;
-    if ((a->mFlag & 0x10) != 0) {
-        v2 = a->mCurrentNodeDesc;
+void WriteNodeTransform(NNSG3dRS *renderState) {
+    NNSG3dJntAnmResult *jointResult = renderState->mJntAnmResult;
+    s32 currentNode;
+    if ((renderState->mFlag & 0x10) != 0) {
+        currentNode = renderState->mCurrentNodeDesc;
     } else {
-        v2 = -1;
+        currentNode = -1;
     }
-    WCannon *v3 = (WCannon *) a->mRenderObj->mPtrUser;
-    if (v3 == 0) {
+    WCannon *cannon = (WCannon *) renderState->mRenderObj->mPtrUser;
+    if (cannon == NULL) {
         return;
     }
-    if (v2 == 2) {
-        v1->mFlag = v1->mFlag & ~2;
-        Vec3 *v4 = &v3->mNodeTranslation;
-        v1->mTrans = *v4;
-        WriteRotationMatrixX(&gScratchMatrix, v3->mNodeAngleX);
-        CopyMatrix(gScratchMatrix.mAxes.mElements, a->mJntAnmResult->mRot.mElements);
+    if (currentNode == 2) {
+        jointResult->mFlag = jointResult->mFlag & ~2;
+        Vec3 *nodeTranslation = &cannon->mNodeTranslation;
+        jointResult->mTrans = *nodeTranslation;
+        WriteRotationMatrixX(&gScratchMatrix, cannon->mNodeAngleX);
+        CopyMatrix(gScratchMatrix.mAxes.mElements, renderState->mJntAnmResult->mRot.mElements);
     }
-    if (v2 == 4) {
-        a->mJntAnmResult->mFlag = a->mJntAnmResult->mFlag & ~2;
-        WriteRotationMatrixZ(&gScratchMatrix, v3->mNodeAngleZ);
-        CopyMatrix(gScratchMatrix.mAxes.mElements, a->mJntAnmResult->mRot.mElements);
+    if (currentNode == 4) {
+        renderState->mJntAnmResult->mFlag = renderState->mJntAnmResult->mFlag & ~2;
+        WriteRotationMatrixZ(&gScratchMatrix, cannon->mNodeAngleZ);
+        CopyMatrix(gScratchMatrix.mAxes.mElements, renderState->mJntAnmResult->mRot.mElements);
     }
 }
 
-void WCannon::SetRenderObjectCallback(NNSG3dSbcCallBackFunc a) {
-    mWCannonNsbmdAndNsbca.SetRenderObjectCallback(a, 0, 6, 2);
+void WCannon::SetRenderObjectCallback(NNSG3dSbcCallBackFunc renderCallback) {
+    mWCannonNsbmdAndNsbca.SetRenderObjectCallback(renderCallback, NULL, 6, 2);
 }
 
 s32 WCannon::TryCreateModelsOrLocateTexture() {
-    NNSG3dResFileHeader *v1 = FindSlotFileData(FILE_ENEMY_W_CANNON_NSBMD);
-    NNSG3dResFileHeader *v2 = FindSlotFileData(FILE_ENEMY_W_CANNON_NSBCA);
-    if (mWCannonNsbmdAndNsbca.TryInitModelAndAnm(v1, v2, 0, 0, 0) == 0) {
+    NNSG3dResFileHeader *nsbmdData = FindSlotFileData(FILE_ENEMY_W_CANNON_NSBMD);
+    NNSG3dResFileHeader *nsbcaData = FindSlotFileData(FILE_ENEMY_W_CANNON_NSBCA);
+    if (mWCannonNsbmdAndNsbca.TryInitModelAndAnm(nsbmdData, nsbcaData, 0, 0, 0) == 0) {
         return FALSE;
     }
-    void *v3 = FindSlotFileData(FILE_ENEMY_W_CANNON_NSBTP);
-    return mWCannonNsbtp.InitAnimationObjectAndCounter(&mWCannonNsbmdAndNsbca.mRenderObject, v3, 0,
+    void *nsbtpData = FindSlotFileData(FILE_ENEMY_W_CANNON_NSBTP);
+    return mWCannonNsbtp.InitAnimationObjectAndCounter(&mWCannonNsbmdAndNsbca.mRenderObject, nsbtpData, 0,
                                                        mWCannonNsbmdAndNsbca.mTextureResource) != 0;
 }
 
@@ -305,10 +305,10 @@ s32 WCannon::TryInitOnCreate() {
     }
     SetRenderObjectCallback(WriteNodeTransform);
     SetRenderObjectUser(this);
-    s32 v5 = mPos.x;
-    s32 v6 = mPos.y;
-    mPos.x = v5 + 0x10000;
-    mPos.y = v6 + 0x10000;
+    s32 originalX = mPos.x;
+    s32 originalY = mPos.y;
+    mPos.x = originalX + 0x10000;
+    mPos.y = originalY + 0x10000;
     mPos.z = 0x180000;
     mNodeTranslation.x = 0xa000;
     mNodeTranslation.y = 0;
@@ -358,17 +358,17 @@ BOOL WCannon::AdvanceNormalState() {
     mLeftLine.RefreshPointsFromOwner();
     mRightLine.RefreshPointsFromOwner();
     if (mIsPlayerCarried != 0) {
-        SlotPlayer *v1 = GetObjectBySlot(mCarriedSlot);
-        v1->TryEnterCarriedStateAtPoint(this, &mCarryPos, (s16) -mNodeAngleZ, (s16) (mNodeAngleX + 0x4400));
+        SlotPlayer *carriedPlayer = GetObjectBySlot(mCarriedSlot);
+        carriedPlayer->TryEnterCarriedStateAtPoint(this, &mCarryPos, (s16) -mNodeAngleZ, (s16) (mNodeAngleX + 0x4400));
         Unk0217fd20B v2 = *(Unk0217fd20B *) &mUnk_08;
         u32 v3 = v2.mUnk_28;
-        s32 v4;
+        s32 worldIndex;
         if (v3 != 0) {
-            v4 = v3 - 1;
+            worldIndex = v3 - 1;
         } else {
-            v4 = gSaveCache.mWorldIndex;
+            worldIndex = gSaveCache.mWorldIndex;
         }
-        data_02085ac4 = v4 | 0x2000;
+        data_02085ac4 = worldIndex | 0x2000;
     }
     mHasNearbyPlayer = 0;
     RequestEndIfOutOfBounds(0);
@@ -376,8 +376,8 @@ BOOL WCannon::AdvanceNormalState() {
 }
 
 s32 WCannon::DrawObject() {
-    Vector v1 = mPos;
-    WriteTranslationMatrix(&gScratchMatrix, v1.x, v1.y, v1.z);
+    Vector position = mPos;
+    WriteTranslationMatrix(&gScratchMatrix, position.x, position.y, position.z);
     ConcatRotationsYXZ(&gScratchMatrix, mRotation.mAngleX, mRotation.mAngleY, mRotation.mAngleZ);
     mWCannonNsbmdAndNsbca.mDrawMatrix = gScratchMatrix;
     mWCannonNsbmdAndNsbca.DrawWithScale(&mScale);

@@ -167,7 +167,8 @@ extern TextSystem gTextSystem;
 extern TileRecord gOptionTileRecords[2];
 extern TileRecord gLineTileRecords[8];
 
-void WriteMainOamSourceEntries(const TileRecord *a, s32 b, OamSourceEntry *c, u32 d, u16 e, u16 f);
+void WriteMainOamSourceEntries(const TileRecord *tileRecords, s32 recordCount, OamSourceEntry *entries, u32 tileBase,
+                               u16 lhValue, u16 phValue);
 void FlushTextCanvases(void);
 void RenderTextCanvases(void);
 void LoadFontsAndResetTextSources(void);
@@ -175,4 +176,4 @@ TextRenderer *GetTextRenderer(void);
 EntryParser *GetEntryParser(void);
 NNSG2dFont *GetSecondFont(void);
 NNSG2dFont *GetFirstFont(void);
-void GetBlockDimensions(u32 *a, u32 *b, u32 c);
+void GetBlockDimensions(u32 *widthOut, u32 *heightOut, u32 shapeSizeBits);
