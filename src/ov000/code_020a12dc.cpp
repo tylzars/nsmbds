@@ -663,7 +663,7 @@ void CourseScene::AdvancePauseMenuState() {
                             if (w) {
                                 RunMessageScreen();
                             } else {
-                                func_ov000_020a183c(4, 0);
+                                RequestFadeOutAndEnableSubScreen(4, 0);
                                 mMenuInputEnabled = 0;
                                 mExitRequested = 1;
                                 return;
@@ -744,7 +744,7 @@ void CourseScene::AdvancePauseMenuState() {
                                 mMenuInputEnabled = 0;
                                 return;
                             } else if (gMenuPage == 3) {
-                                func_ov000_020a183c(4, 0);
+                                RequestFadeOutAndEnableSubScreen(4, 0);
                                 mMenuInputEnabled = 0;
                                 return;
                             } else {
@@ -894,9 +894,9 @@ void func_ov000_020a189c(u32 a) {
     u32 r4;
 
     if (data_02085a84 == 1) {
-        func_ov000_020a183c(5, 1);
+        RequestFadeOutAndEnableSubScreen(5, 1);
     } else if (data_02085a84 == 2) {
-        func_ov000_020a183c(5, 0);
+        RequestFadeOutAndEnableSubScreen(5, 0);
     } else {
         r5 = data_02085ac4 | 0x100;
         r4 = r5 & 0xf;
@@ -921,16 +921,16 @@ void func_ov000_020a189c(u32 a) {
         if (data_02088bdc.mWorldIndex == 7 && (u16) (data_02085a6c & 0x10) && (a & 1)) {
             data_02088bdc.mWorldFlags.mWords[7] = data_02088bdc.mWorldFlags.mWords[7] | 0x80;
             gTransitionFrameCountOverride = 0x78;
-            func_ov000_020a183c(12, 0);
+            RequestFadeOutAndEnableSubScreen(12, 0);
         } else {
-            func_ov000_020a183c(9, r5);
+            RequestFadeOutAndEnableSubScreen(9, r5);
         }
     }
     StopSeqAndClearRequest(30);
     gScreenTransitionHolder.mScreenTransition.EnableMainScreenBothSlots();
 }
 
-void func_ov000_020a183c(s32 a, u32 b) {
+void RequestFadeOutAndEnableSubScreen(s32 a, u32 b) {
     data_02085974 |= 0x80;
     RequestObjectAndFadeOut(a, b);
     if (a == 3 || a == 5) {
@@ -985,7 +985,7 @@ void func_ov000_020a16f0(void) {
 }
 
 void UploadExtendedPalettes(u8 a) {
-    s32 i = func_ov000_020baa2c(a);
+    s32 i = GetRectPaletteIndex(a);
     UploadMainBgExtendedPalette(data_ov000_020c6d54[0][i], 0x4000);
     UploadMainObjExtendedPalette(data_ov000_020c6d54[0][i], 0);
     UploadMainObjExtendedPalette(data_ov000_020c6d54[1][i], 0x400);

@@ -265,7 +265,7 @@ BOOL Gabon::AdvanceNormalState() {
 
 void Gabon::ResolveContactWithPlayer(Collider *a, ReactiveObject *b) {
     u8 contactSide = (a->mHalfOverlapColumns[0] & 0x80000000) >> 31;
-    s32 v2 = func_ov000_0209a80c(a, 0x480, 1, 0);
+    s32 v2 = ResolveStompContact(a, 0x480, 1, 0);
     switch (v2) {
         case 1:
             mOwnerSlot = b->mOwnerSlot;

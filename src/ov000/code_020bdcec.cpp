@@ -559,7 +559,7 @@ void SubScreenPanel::AdvanceFadeOutAfterTimer(s32 slot) {
     if (mButtonOffset[1].mUnk_08H[slot] != 0) {
         return;
     }
-    func_ov000_020a183c(5, 0);
+    RequestFadeOutAndEnableSubScreen(5, 0);
 }
 
 void SubScreenPanel::AdvanceCurrentSlotFadeOutAfterTimer(s32 slot) {
@@ -572,7 +572,7 @@ void SubScreenPanel::AdvanceCurrentSlotFadeOutAfterTimer(s32 slot) {
     if (mButtonOffset[1].mUnk_08H[slot] != 0) {
         return;
     }
-    func_ov000_020a183c(10, 0);
+    RequestFadeOutAndEnableSubScreen(10, 0);
 }
 
 void func_ov000_020bffdc(s32 a, u32 b) {

@@ -110,7 +110,7 @@ BOOL Koopafire::AdvanceCurrentFunc(s32 handlerArg) {
 
 s32 Koopafire::ResolvePlayerContact() {
     if ((u16) (mCollider.mContactCategoryBits & 1) != 0) {
-        SlotPlayer *touchedObject = func_ov000_020a3d68(&mCollider);
+        SlotPlayer *touchedObject = GetContactSlotPlayer(&mCollider);
         if (func_ov013_02139c88_inline(gInvincibleTimers[touchedObject->mOwnerSlot]) == 0) {
             if (GetBlueShellSlideKind(touchedObject) == 1) {
                 StartSoundId(SE_OBJ_FIREBALL_DISAPP, &mPos);
@@ -125,7 +125,7 @@ s32 Koopafire::ResolvePlayerContact() {
                 return 1;
             }
             if (func_ov013_02139c88_inline_79c(touchedObject) == 0) {
-                if (func_ov000_02098dd8(mPos.y, &mCollider, touchedObject->mOwnerSlot) != 0) {
+                if (IsColliderOffViewTop(mPos.y, &mCollider, touchedObject->mOwnerSlot) != 0) {
                     return 2;
                 }
                 touchedObject->TryTakeDamage(this, 0, 0x4000, 0);

@@ -126,7 +126,7 @@ void BigPukupuku::ReactToEnemyContact() {
 
 void BigPukupuku::ReactToProjectile() {
     mCollider.RemoveFromColliderList();
-    func_ov000_0209d694();
+    CreateCoinAtCenter();
     AddScoreAtOffsetUnlessTwoSlots(1, 0, 0x18000, mOwnerSlot);
     StartSoundId(SE_EMY_KAME_KERU, &mPos);
     mTargetVelocity.y = -0x1000;

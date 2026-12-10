@@ -317,9 +317,9 @@ BOOL Projectile::AdvanceSlotKind(s32 a) {
             (placement->GetLineOrFoundLine() != 0 && (u16) (placement->GetLineOrFoundLine()->mUnk_4e & 0x1000) != 0)) {
             if ((u16) (gProjectileCollider.mContactCategoryBits & 1) != 0) {
                 Collider *collider = (Collider *) &gProjectileCollider;
-                SlotPlayer *hitObject = func_ov000_020a3d68(collider);
-                SlotPlayer *hitObjectForSlot = func_ov000_020a3d68(collider);
-                if (func_ov000_02098dd8(mPos.y, collider, hitObjectForSlot->mOwnerSlot) == 0) {
+                SlotPlayer *hitObject = GetContactSlotPlayer(collider);
+                SlotPlayer *hitObjectForSlot = GetContactSlotPlayer(collider);
+                if (IsColliderOffViewTop(mPos.y, collider, hitObjectForSlot->mOwnerSlot) == 0) {
                     if (func_ov010_020e2a3c_inline2(hitObject) ||
                         (hitObject->mUnk_778 & PLAYER_FLAG_IN_BLUE_SHELL) != 0) {
                         StartSoundId(SE_OBJ_FIREBALL_DISAPP, &mPos);
@@ -401,7 +401,7 @@ void SlotColliderCallback(Collider *self, Collider *other) {
         otherOwner->mPendingReactions = otherOwner->mPendingReactions | REACTIVE_OBJECT_REACTION_PROJECTILE;
     } else if (otherOwner->mGroup == 1) {
         s8 otherSlot = otherOwner->mOwnerSlot;
-        if (func_ov000_02098dd8(selfOwner->mPos.y, self, otherSlot) != 0) {
+        if (IsColliderOffViewTop(selfOwner->mPos.y, self, otherSlot) != 0) {
             return;
         }
         if (otherSlot == selfOwner->mOwnerSlot) {
@@ -441,7 +441,7 @@ BOOL Projectile::TryContactForSlot() {
     Collider *collider = &gProjectileCollider;
     data_ov000_020ca8b8->mVelocity.x = mVelocity.x;
     data_ov000_020ca8b8->SetOwnerSlot(mKind);
-    collider->func_ov000_020a4714();
+    collider->ResetContactsKeepPrevBits();
     collider->func_ov000_020a445c(&mPos, &gSlotColliderParams, slotObject->mCollider.mDepthFilter, 0);
     if ((u16) (collider->mContactCategoryBits & 0x331) != 0) {
         if ((u8) (collider->mUnk_a5 & 1) != 0) {
@@ -496,11 +496,11 @@ BOOL Projectile::AdvanceDiagonal(s32 a) {
         }
         if (IsOverlappingObject() != 0) {
             Collider *collider = &gProjectileCollider;
-            SlotPlayer *hitObject = func_ov000_020a3d68(collider);
-            SlotPlayer *hitObjectForSlot = func_ov000_020a3d68(collider);
+            SlotPlayer *hitObject = GetContactSlotPlayer(collider);
+            SlotPlayer *hitObjectForSlot = GetContactSlotPlayer(collider);
             s32 hitSlot = hitObjectForSlot->mOwnerSlot;
             if (!func_ov010_020e2a3c_inline(hitObject)) {
-                if (func_ov000_02098dd8(mPos.y, collider, hitSlot) == 0) {
+                if (IsColliderOffViewTop(mPos.y, collider, hitSlot) == 0) {
                     if (func_ov010_020e2a3c_inline2(hitObject) ||
                         (hitObject->mUnk_778 & PLAYER_FLAG_IN_BLUE_SHELL) != 0) {
                         StartSoundId(SE_OBJ_FIREBALL_DISAPP, &mPos);
@@ -517,7 +517,7 @@ BOOL Projectile::AdvanceDiagonal(s32 a) {
 }
 
 BOOL Projectile::IsOverlappingObject() {
-    gProjectileCollider.func_ov000_020a4714();
+    gProjectileCollider.ResetContactsKeepPrevBits();
     gProjectileCollider.func_ov000_020a445c(&mPos, &gOverlapColliderParams, 0, 0);
     return (u16) (gProjectileCollider.mContactCategoryBits & 1) != 0;
 }
@@ -585,11 +585,11 @@ BOOL Projectile::AdvanceKindThree(s32 a) {
         }
         if (IsOverlappingObject() != 0) {
             Collider *collider = &gProjectileCollider;
-            SlotPlayer *hitObject = func_ov000_020a3d68(collider);
-            SlotPlayer *hitObjectForSlot = func_ov000_020a3d68(collider);
+            SlotPlayer *hitObject = GetContactSlotPlayer(collider);
+            SlotPlayer *hitObjectForSlot = GetContactSlotPlayer(collider);
             s32 hitSlot = hitObjectForSlot->mOwnerSlot;
             if (!func_ov010_020e2a3c_inline(hitObject)) {
-                if (func_ov000_02098dd8(mPos.y, collider, hitSlot) == 0) {
+                if (IsColliderOffViewTop(mPos.y, collider, hitSlot) == 0) {
                     if (func_ov010_020e2a3c_inline2(hitObject) ||
                         (hitObject->mUnk_778 & PLAYER_FLAG_IN_BLUE_SHELL) != 0) {
                         StartSoundId(SE_OBJ_FIREBALL_DISAPP, &mPos);

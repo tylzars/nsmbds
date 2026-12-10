@@ -111,7 +111,7 @@ void HammerBros::ResolveContactWithPlayer(Collider *a, ReactiveObject *b) {
     if (mBehaviorState == 2) {
         return;
     }
-    s32 v1 = this->func_ov000_0209a80c(a, 0x480, 1, 0);
+    s32 v1 = this->ResolveStompContact(a, 0x480, 1, 0);
     if (v1 != 0) {
         if (v1 == 2) {
             return;
@@ -216,7 +216,7 @@ void HammerBros::CreateRandomContent() {
         }
     }
     Vector v3(mPos.x, mPos.y + 0x10000, 0);
-    func_ov000_0209e49c(&v3, v2, GetCurrentSlotObject()->mOwnerSlot, 0x1000000, 1, 0);
+    CreateContentObjectBySlotSide(&v3, v2, GetCurrentSlotObject()->mOwnerSlot, 0x1000000, 1, 0);
     RemoveMatchingRoamingEntry(0);
 }
 

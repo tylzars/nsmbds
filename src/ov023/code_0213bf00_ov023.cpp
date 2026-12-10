@@ -344,7 +344,7 @@ BOOL Sanbo::AdvanceNormalState() {
         s32 b = mSegmentOffsets[i].x;
         mSegmentColliders[i].mParams.mOffsetX = b;
         mSegmentColliders[i].mParams.mOffsetY = a + 0x8000;
-        mSegmentColliders[i].func_ov000_020a4714();
+        mSegmentColliders[i].ResetContactsKeepPrevBits();
         if (!(mRemovedSegmentBits & (1 << i))) {
             mOutOfBoundsMask &= ~(1 << i);
             mOutOfBoundsMask &= mAllSegmentsMask;
@@ -534,7 +534,7 @@ void ResolveSegmentContact(Collider *ownCollider, Collider *otherCollider) {
         }
         sanbo->TrySetContactSegment(ownCollider);
     } else if (otherObject->mGroup == 1) {
-        if (func_ov000_02098dd8(sanbo->mPos.y, ownCollider, otherObject->mOwnerSlot) != 0) {
+        if (IsColliderOffViewTop(sanbo->mPos.y, ownCollider, otherObject->mOwnerSlot) != 0) {
             return;
         }
         if (func_ov023_0213c1bc_inline(otherObject->mPower, SLOT_PLAYER_STATE_POWER_GIANT)) {

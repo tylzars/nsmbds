@@ -45,7 +45,7 @@ void FlagKaitenWakuContact(Collider *a, Collider *b) {
     SlotPlayer *v1 = (SlotPlayer *) b->mOwner;
     v2 = (KaitenWaku *) a->mOwner;
     if (v1->mGroup == 1) {
-        if (a->func_ov000_020a3cc0(&v1->mCollider) == 0) {
+        if (a->DoesContainCollider(&v1->mCollider) == 0) {
             return;
         }
         s8 v3 = v1->mOwnerSlot;
@@ -73,7 +73,7 @@ void FlagKaitenWakuContact(Collider *a, Collider *b) {
         v2->mIsTriggered = 1;
         data_ov000_020ca29c = 1;
     } else if (v1->mGroup == 2) {
-        if (a->func_ov000_020a3cc0(b) == 0) {
+        if (a->DoesContainCollider(b) == 0) {
             return;
         }
         ReactiveObject *v5 = (ReactiveObject *) b->mOwner;

@@ -359,7 +359,7 @@ BOOL PickupCoin::AdvanceDroppedCoinState() {
                 }
                 mSolidProbeTimer = 0;
             } else {
-                u32 contactBits = func_ov000_020991f8();
+                u32 contactBits = RefreshTileContactsClearVelocityY();
                 if (contactBits & 1) {
                     mVelocity.y = 0x4000;
                     mUnk_4ec = 1;

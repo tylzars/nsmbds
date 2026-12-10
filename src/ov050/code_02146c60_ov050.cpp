@@ -114,7 +114,7 @@ void SurfaceJumper::ResolveContactWithPlayer(Collider *a, ReactiveObject *b) {
     Unk021483c4Fn v2 = func_ov050_02146c60_inline1();
     BOOL v3 = mCurrentFunc == v2;
     if (v3 != 0) {
-        v1 = func_ov000_0209a80c(a, 0x480, 1, 1);
+        v1 = ResolveStompContact(a, 0x480, 1, 1);
     }
     if (v1 == 1) {
         ReactToStomp();

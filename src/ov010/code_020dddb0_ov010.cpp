@@ -378,7 +378,7 @@ BOOL KoopaTroopa::AdvanceJumpOnLanding() {
         AdvancePositionByAngle();
         RefreshSurfaceVelocity();
         mMainTileContact.RefreshContactFlags(mMainTileContact.mContactFlags);
-        func_ov000_02099040();
+        RefreshSideContactsByMove();
         if ((mMainTileContact.mContactFlags & TILE_CONTACT_TOP_MASK) != 0) {
             mVelocity.y = 0x3900;
         }
@@ -411,7 +411,7 @@ BOOL KoopaTroopa::AdvanceReverseThenPrevFunc() {
         AdvanceVelocityY();
         RefreshSurfaceVelocity();
         mMainTileContact.RefreshContactFlags(mMainTileContact.mContactFlags);
-        func_ov000_02099040();
+        RefreshSideContactsByMove();
         if ((mMainTileContact.mContactFlags & TILE_CONTACT_TOP_MASK) != 0) {
             mVelocity.y = 0x3900;
         }
@@ -449,7 +449,7 @@ BOOL KoopaTroopa::AdvanceGroundMove() {
         AdvancePositionByAngle();
         RefreshSurfaceVelocity();
         mMainTileContact.RefreshContactFlags(mMainTileContact.mContactFlags);
-        func_ov000_02099040();
+        RefreshSideContactsByMove();
         if ((mMainTileContact.mContactFlags & TILE_CONTACT_TOP_MASK) != 0) {
             mIsGrounded = 1;
             mVelocity.y = 0;
@@ -521,7 +521,7 @@ BOOL KoopaTroopa::AdvanceUntilCounterEnds() {
         AdvancePositionByAngle();
         RefreshSurfaceVelocity();
         mMainTileContact.RefreshContactFlags(mMainTileContact.mContactFlags);
-        func_ov000_02099040();
+        RefreshSideContactsByMove();
         if ((mMainTileContact.mContactFlags & TILE_CONTACT_TOP_MASK) != 0) {
             DecayVelocityOnGround(0x300, 0x800, 0x800);
         }
@@ -561,7 +561,7 @@ BOOL KoopaTroopa::AdvanceFacingEntry() {
         AdvancePositionByAngle();
         RefreshSurfaceVelocity();
         mMainTileContact.RefreshContactFlags(mMainTileContact.mContactFlags);
-        func_ov000_02099040();
+        RefreshSideContactsByMove();
         if ((mMainTileContact.mContactFlags & TILE_CONTACT_TOP_MASK) != 0) {
             mVelocity.y = 0;
         }
@@ -619,7 +619,7 @@ BOOL KoopaTroopa::AdvanceFlipDirectionEntry() {
         AdvancePositionByAngle();
         RefreshSurfaceVelocity();
         mMainTileContact.RefreshContactFlags(mMainTileContact.mContactFlags);
-        func_ov000_02099040();
+        RefreshSideContactsByMove();
         if ((mMainTileContact.mContactFlags & TILE_CONTACT_TOP_MASK) != 0) {
             mIsGrounded = 1;
             mVelocity.y = 0;
@@ -648,7 +648,7 @@ BOOL KoopaTroopa::AdvanceResetDirectionYEntry() {
         AdvancePositionByAngle();
         RefreshSurfaceVelocity();
         mMainTileContact.RefreshContactFlags(mMainTileContact.mContactFlags);
-        func_ov000_02099040();
+        RefreshSideContactsByMove();
         if ((mMainTileContact.mContactFlags & TILE_CONTACT_TOP_MASK) != 0) {
             mIsGrounded = 1;
             mVelocity.y = 0;
@@ -837,7 +837,7 @@ void KoopaTroopa::ResolveContactWithPlayer(Collider *collider, ReactiveObject *o
             mPendingReactions = mPendingReactions | REACTIVE_OBJECT_REACTION_BLUE_SHELL_SLIDE;
             return;
         }
-        if (this->func_ov000_0209a80c(collider, 0x480, 1, 0) == 1) {
+        if (this->ResolveStompContact(collider, 0x480, 1, 0) == 1) {
             mVelocity.y = 0;
             if (func_ov010_020de3a8_inline(&mCurrentFunc, func_ov010_02126054_inline()) != 0 ||
                 func_ov010_020de3a8_inline(&mCurrentFunc, func_ov010_021260e4_inline()) != 0 ||
@@ -876,7 +876,7 @@ void KoopaTroopa::ResolveContactWithPlayer(Collider *collider, ReactiveObject *o
         StartSlideFromStriker(other);
         return;
     }
-    s32 contactResult = this->func_ov000_0209a80c(collider, 0x480, 1, 0);
+    s32 contactResult = this->ResolveStompContact(collider, 0x480, 1, 0);
     if (contactResult != 0) {
         if (contactResult != 1) {
             return;
@@ -1127,6 +1127,6 @@ void KoopaTroopa::ReactToGroundPoundDive() {
 
 void KoopaTroopa::ReactToStomp() {
     Vector a(mPos.x, mPos.y + 0x10000, 0);
-    func_ov000_0209e49c(&a, 6, mOwnerSlot, 0x30000200, 1, 0);
+    CreateContentObjectBySlotSide(&a, 6, mOwnerSlot, 0x30000200, 1, 0);
     RequestEndAndAdjustEntry(1);
 }

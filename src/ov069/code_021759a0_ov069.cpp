@@ -168,8 +168,8 @@ void Gorem::RemoveAllHeads() {
     s32 baseHeight = mNodePos.y - 0x8000 + mHeadOffsetY;
     while (headCount != 0) {
         s32 stackOffset = headCount << 12;
-        func_ov000_0209ee64(mPos.x - 0x8000, baseHeight + (s32) (((s64) stackOffset * 0x10000 + 0x800) >> 12), 2, 1, 0,
-                            mOwnerSlot, 0);
+        AddBreakTransientAndScore(mPos.x - 0x8000, baseHeight + (s32) (((s64) stackOffset * 0x10000 + 0x800) >> 12), 2,
+                                  1, 0, mOwnerSlot, 0);
         headCount--;
     }
     mHeadsRemaining = 0;
@@ -185,7 +185,7 @@ void Gorem::CreateDropFromIndex() {
         return;
     }
     Vector dropPos(mPos.x, mPos.y + 0x10000, 0);
-    func_ov000_0209e49c(&dropPos, gDropKindByIndex[mDropIndex], mOwnerSlot, 0x30000000, 1, 0);
+    CreateContentObjectBySlotSide(&dropPos, gDropKindByIndex[mDropIndex], mOwnerSlot, 0x30000000, 1, 0);
 }
 
 void RequestRemoveHeadOnContact(Gorem *a, SlotPlayer *b) {
@@ -261,7 +261,7 @@ void Gorem::RemoveHeadOnRequest() {
     headOffset -= 0x8000;
     headHeight = mPos.y;
     headHeight += headOffset;
-    func_ov000_0209ee64(mPos.x - 0x8000, headHeight, 2, 1, 0, mOwnerSlot, 0);
+    AddBreakTransientAndScore(mPos.x - 0x8000, headHeight, 2, 1, 0, mOwnerSlot, 0);
     Unk02178464Fn *entryBefore = mCurrentFuncEntry;
     BOOL isNearEntry = entryBefore == &gWhilePlayerNearFuncEntry;
     if (!isNearEntry) {

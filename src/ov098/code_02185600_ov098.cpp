@@ -140,7 +140,8 @@ void UnkStruct_021894a8::CreateContent() {
         contentFlags = 0;
     }
     mContentObjectId =
-        func_ov000_0209e49c(&createPos, mContentKind, mStrikerSlot, contentFlags | (strikeCode << 18), 0, 0)->mId;
+        CreateContentObjectBySlotSide(&createPos, mContentKind, mStrikerSlot, contentFlags | (strikeCode << 18), 0, 0)
+            ->mId;
     if (mContentKind == 3) {
         gTileMapView->MarkTileChanged(mTilePos.mX, mTilePos.mY);
     }
@@ -211,7 +212,7 @@ BOOL UnkStruct_021894a8::ResolveStrikeAndBreak() {
         mIsHidden = 1;
         mBounds.RemoveFromList();
         SetCurrentFunc(&gCurveBrokenFuncEntry);
-        func_ov000_0209eefc(mPos.x, mPos.y, breakCode, 0, 1, mStrikerSlot, gCurveBreakValues[mIsUsed]);
+        CreateTimedBumpAndAddScore(mPos.x, mPos.y, breakCode, 0, 1, mStrikerSlot, gCurveBreakValues[mIsUsed]);
         AddGaugeValueClamped(mStrikerSlot, 10);
         return FALSE;
     }

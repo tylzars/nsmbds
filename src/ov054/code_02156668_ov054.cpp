@@ -82,7 +82,7 @@ void FlagTileRect::RefreshTiles(s32 a, s32 b) {
                             if (mTileIndex == 3) {
                                 v10 = 1;
                             }
-                            func_ov000_0209ee64(v7 << 12, (-v3) << 12, 2, 1, 0, 3, v10);
+                            AddBreakTransientAndScore(v7 << 12, (-v3) << 12, 2, 1, 0, 3, v10);
                         }
                     } else {
                         emitterPosition.y = (-(v3 + 8)) << 12;

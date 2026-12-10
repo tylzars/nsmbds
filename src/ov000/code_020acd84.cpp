@@ -2337,7 +2337,7 @@ void TileMapView::ReplaceSixAndHighTileValuesAtRandom(TileRectWriter *writer) {
         writer->mTileValue <= TILE_RECT_WRITER_RANDOM_TILE_LAST) {
         writer->mTileValue = data_ov000_020c7648[draw & 7];
     } else if (writer->mTileValue >= TILE_RECT_WRITER_SIX_HIGH_RANDOM_TILE_FIRST &&
-        writer->mTileValue <= TILE_RECT_WRITER_SIX_HIGH_RANDOM_TILE_LAST) {
+               writer->mTileValue <= TILE_RECT_WRITER_SIX_HIGH_RANDOM_TILE_LAST) {
         writer->mTileValue = data_ov000_020c7648[draw & 7] + 0x30;
     }
 }
@@ -3557,7 +3557,7 @@ void TileMapView::SuspendOrResumeMinVerticalTarget(u32 slot) {
     }
 }
 
-s32 TileMapView::func_ov000_020b303c(s32 current, s32 target, s32 perCall) {
+s32 TileMapView::ComputeValueTowardTarget(s32 current, s32 target, s32 perCall) {
     if (target != current) {
         if (target > current) {
             current += perCall;
@@ -3655,10 +3655,10 @@ void TileMapView::ApproachTopScrollBound(Unk01fffe10B *pointRecord, s32 perCall,
             mPrevTopTarget[slot] = target;
         }
     }
-    h = func_ov000_020b303c(data_ov000_020cad74[slot], target, perCall);
+    h = ComputeValueTowardTarget(data_ov000_020cad74[slot], target, perCall);
     if (e != 0) {
         while (h != target) {
-            h = func_ov000_020b303c(h, target, perCall);
+            h = ComputeValueTowardTarget(h, target, perCall);
         }
     }
     data_ov000_020cad74[slot] = h;
@@ -3721,10 +3721,10 @@ void TileMapView::ApproachBottomScrollBound(Unk01fffe10B *pointRecord, s32 perCa
         }
         mPrevBottomTarget[slot] = target;
     }
-    h = func_ov000_020b303c(mBottomBound[slot], target, perCall);
+    h = ComputeValueTowardTarget(mBottomBound[slot], target, perCall);
     if (e != 0) {
         while (h != target) {
-            h = func_ov000_020b303c(h, target, perCall);
+            h = ComputeValueTowardTarget(h, target, perCall);
         }
     }
     mBottomBound[slot] = h;
@@ -3799,10 +3799,10 @@ void TileMapView::UpdateScrollBounds(s32 a, s32 b, u32 c, s32 d) {
         }
         mPrevLeftTarget[c] = e;
     }
-    i = func_ov000_020b303c(data_ov000_020cadc4[c], e, f);
+    i = ComputeValueTowardTarget(data_ov000_020cadc4[c], e, f);
     if (d != 0) {
         while (i != e) {
-            i = func_ov000_020b303c(i, e, f);
+            i = ComputeValueTowardTarget(i, e, f);
         }
     }
     data_ov000_020cadc4[c] = i;
@@ -3839,10 +3839,10 @@ void TileMapView::UpdateScrollBounds(s32 a, s32 b, u32 c, s32 d) {
         }
         mPrevRightTarget[c] = e;
     }
-    i = func_ov000_020b303c(data_ov000_020cadf4[c], e, f);
+    i = ComputeValueTowardTarget(data_ov000_020cadf4[c], e, f);
     if (d != 0 || data_ov000_020cac70 != 0) {
         while (i != e) {
-            i = func_ov000_020b303c(i, e, f);
+            i = ComputeValueTowardTarget(i, e, f);
         }
     }
     data_ov000_020cadf4[c] = i;

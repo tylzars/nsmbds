@@ -97,10 +97,10 @@ BOOL ModelProjectile::AdvanceSecondKind() {
 
 BOOL ModelProjectile::ApplySecondKindContact() {
     Collider *collider = &gModelProjectileCollider;
-    collider->func_ov000_020a4714();
+    collider->ResetContactsKeepPrevBits();
     if ((collider->func_ov000_020a445c(&mPos, &gSecondKindColliderParams, 0, 0) & 1) != 0) {
-        SlotPlayer *object = func_ov000_020a3d68(collider);
-        if (func_ov000_02098dd8(mPos.y, collider, collider->mContactSlot) != 0) {
+        SlotPlayer *object = GetContactSlotPlayer(collider);
+        if (IsColliderOffViewTop(mPos.y, collider, collider->mContactSlot) != 0) {
             return 0;
         }
         if (object != 0) {

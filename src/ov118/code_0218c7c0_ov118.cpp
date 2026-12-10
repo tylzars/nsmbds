@@ -150,7 +150,7 @@ BOOL FlagEntrance::DisableOnSecondStep(s32 a) {
 
 void FlagEntrance::StartEntranceFromContact() {
     u32 creationValue = mUnk_08;
-    SlotPlayer *slotPlayer = func_ov000_020a3d68(&mCollider);
+    SlotPlayer *slotPlayer = GetContactSlotPlayer(&mCollider);
     SetFlatItemIndexAndEntryId(creationValue & 0xff, (creationValue >> 8) & 0xff);
     SetSlotEntryById(gEntryId, slotPlayer->mOwnerSlot);
     slotPlayer->StartApproachTargetPosAndColor(&mPos);

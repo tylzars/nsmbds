@@ -452,7 +452,7 @@ BOOL VPakkun::AdvanceNormalState() {
     s32 v4 = mPos.y;
     mCollider.mParams.mOffsetX = v1 - v2;
     mCollider.mParams.mOffsetY = v3 - v4;
-    mUnk_4dc.func_ov000_020a4714();
+    mUnk_4dc.ResetContactsKeepPrevBits();
     return TRUE;
 }
 

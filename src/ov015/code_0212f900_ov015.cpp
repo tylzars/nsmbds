@@ -340,7 +340,7 @@ void BossPackun::ResolveContactWithPlayer(Collider *ownCollider, ReactiveObject 
     if (func_ov015_02132f80_inline(player->mPower, SLOT_PLAYER_STATE_POWER_GIANT)) {
         contactFlags = 0;
     }
-    s32 contactResult = func_ov000_0209a80c(ownCollider, contactFlags, 0, 1);
+    s32 contactResult = ResolveStompContact(ownCollider, contactFlags, 0, 1);
     mStompSoundId = savedValue;
     if (mDamageableKind == 1) {
         if (contactResult == 1) {

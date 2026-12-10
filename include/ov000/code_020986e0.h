@@ -48,17 +48,17 @@ BOOL func_ov000_020a6c9c(void *a);
 class Rotation;
 class Process;
 Process *CreateWithStartValues(u16 kind, u32 param, Vector *position, Rotation *rotation, s32 *scale, s8 *ownerSlot);
-SlotPlayer *func_ov000_020a3d68(Collider *a);
-BOOL func_ov000_02098dd8(s32 a, Collider *b, s32 c);
+SlotPlayer *GetContactSlotPlayer(Collider *a);
+BOOL IsColliderOffViewTop(s32 ownerY, Collider *collider, s32 slot);
 
-void func_ov000_02099b6c(Collider *a, Collider *b);
-void func_ov000_02099fb4(Collider *a, Collider *b);
-BOOL func_ov000_0209a070(s32 a, s32 b, u32 c, u32 d, u8 e, u8 f, s8 g);
+void ResolveSlideOrThrownContact(Collider *ownCollider, Collider *otherCollider);
+void RecordPlayerContact(Collider *ownCollider, Collider *otherCollider);
+BOOL TryCreateTileRunProcess(s32 a, s32 b, u32 c, u32 d, u8 e, u8 f, s8 g);
 u32 AdvanceRandomAndSetCallerWrapper(void);
 void func_ov000_0209a990(Vector *a, u32 b, s32 c);
 void AddScoreAtPosition(Vector *position, u32 b, s32 slot);
-void func_ov000_0209aad0(Vector *a, u32 b, s32 c);
-void func_ov000_0209ab04(s32 a, s32 b);
+void AddCoinTransient(Vector *position, u32 coinIndex, s32 slot);
+void AddScoreAboveSlotPlayer(s32 scoreIndex, s32 slot);
 void AddScoreAtPositionUnlessTwoSlots(Vector *position, u32 b, s32 slot);
 u8 GetNearestVerticalSignBit(void *a, Vector *b);
 u8 GetNearestHorizontalSignBit(void *a, Vector *b);
@@ -194,12 +194,12 @@ public:
     void WriteFlagAndFlagTimer(u8 a, s32 b, BOOL c, u8 d, BOOL e);
     void RefreshRectIdAt(Vector *a);
     Vector NormalizeUnlessZero(Vector &a);
-    s32 func_ov000_02099040();
+    s32 RefreshSideContactsByMove();
     s32 RefreshSurfaceVelocity();
     BOOL IsPushedIntoSurface();
     BOOL TryRequestGroundPoundDive(ReactiveObject *a);
     BOOL TryCreateEmittersAtEndPos(Vector *a);
-    u32 func_ov000_020991f8();
+    u32 RefreshTileContactsClearVelocityY();
     BOOL IsPlayerWithinXYDistance(s32 a, s32 b);
     BOOL IsPlayerWithinDistance(s32 a);
     BOOL AdvanceRotationToLimit(const s16 *a, const s16 *b);
@@ -223,7 +223,7 @@ public:
     void AdvancePositionByAngle();
     void RequestStomp(ReactiveObject *a);
     BOOL func_ov000_0209d240(ReactiveObject *a);
-    void func_ov000_0209d694();
+    void CreateCoinAtCenter();
     u32 TryFollowCarrier(s32 a, s32 b, s32 c);
     BOOL RequestEndIfOutOfBounds(u32 a);
     BOOL RefreshSideContactAndIsCenterSolid();
@@ -231,10 +231,10 @@ public:
     void func_ov000_020a01b4();
     void func_ov000_020a020c();
     u8 IsRightOfOther(ReactiveObject *a);
-    void func_ov000_0209e13c(BOOL a, BOOL b);
+    void RemoveCoinsCreateSecondPickupCoin(BOOL a, BOOL b);
     void AddTransientAtOffsetToPool(s32 a, s32 b, u32 c);
-    Unk0209dab8A *func_ov000_0209e3f8(Vector *a, u32 b, u32 c, u32 d, u8 e);
-    Unk0209dab8A *func_ov000_0209e49c(Vector *a, u32 b, u32 c, u32 d, u8 e, u8 f);
+    Unk0209dab8A *CreateContentObjectWithSound(Vector *a, u32 b, u32 c, u32 d, u8 e);
+    Unk0209dab8A *CreateContentObjectBySlotSide(Vector *a, u32 b, u32 c, u32 d, u8 e, u8 f);
     BOOL func_ov000_0209ec28(s32 a, s32 b, s32 c, u8 d, u8 e);
     SlotPlayer *FindNearestSlotObject(void *a, void *b);
     BOOL IsAnySlotObjectInSameRect();
@@ -247,8 +247,8 @@ public:
     void PlaceAtCarrier(s32 a, s32 b, s32 c);
     u32 func_ov000_0209a23c(s32 a, u32 b, s32 c);
     BOOL IsWithinStompReach(Collider *a, SlotPlayer *b, s32 c);
-    void func_ov000_0209a5bc(SlotPlayer *a, s32 b, u8 c);
-    s32 func_ov000_0209a80c(Collider *a, s32 b, s32 c, u8 d);
+    void ResolvePlayerStomp(SlotPlayer *a, s32 b, u8 c);
+    s32 ResolveStompContact(Collider *a, s32 b, s32 c, u8 d);
 
     /* 2c4 */ u8 mUnk_2c4;
     /* 2c5 */ u8 pad_2c5;
@@ -374,14 +374,14 @@ struct Unk0209dab8C {
 class TileMapView;
 BOOL AddTransientForSlotToPool(s8 a, Vector *b, s8 c);
 
-void func_ov000_0209eefc(s32 a, s32 b, u8 c, u32 d, u8 e, s8 f, u16 g);
-void func_ov000_0209ee64(s32 a, s32 b, u32 c, s32 d, u8 e, s8 f, u16 g);
+void CreateTimedBumpAndAddScore(s32 a, s32 b, u8 c, u32 d, u8 e, s8 f, u16 g);
+void AddBreakTransientAndScore(s32 a, s32 b, u32 c, s32 d, u8 e, s8 f, u16 g);
 u32 func_ov000_0209ece4(s32 a, s32 b);
-BOOL func_ov000_0209e7d0(u32 a, s32 b, u32 c, s32 d, u8 e, u8 f, s8 g, u8 h);
-BOOL func_ov000_0209e660(u32 a, s32 b, u32 c, s32 d, u8 e, s8 f, u8 g);
-void func_ov000_0209e5a8(u32 a, u32 b, s32 c);
-void func_ov000_0209e2c8(u32 a, s32 b, s32 c);
-void func_ov000_0209e038(void);
+BOOL ResolveTileStrike(u32 a, s32 b, u32 c, s32 d, u8 e, u8 f, s8 g, u8 h);
+BOOL WriteTileAndBreakBlock(u32 a, s32 b, u32 c, s32 d, u8 e, s8 f, u8 g);
+void ClearTileCreateCoin(u32 a, u32 b, s32 c);
+void CreateFallingBlockOrPlatform(u32 a, s32 b, s32 c);
+void CreateRandomViewTopObjectCreator(void);
 
 extern s32 data_02085a84;
 extern TileMapView *gTileMapView;
@@ -508,7 +508,7 @@ extern u8 (*gLessFunc)(s32 a, s32 b);
 extern SlotPlayer *(*gNearestFinder)(s32 a, s32 b, void *c, void *d);
 
 void ResolveEnemyOrPlayerContact(Collider *ownCollider, Collider *otherCollider);
-void func_ov000_0209997c(Collider *a, Collider *b);
+void ResolveCarriedContact(Collider *ownCollider, Collider *otherCollider);
 void SetNearestFinder(u32 a);
 void func_ov000_020a04c0(void *a, void *b, s32 c);
 void SetWrapPositionFuncWrapper(u32 a);

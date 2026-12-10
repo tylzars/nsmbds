@@ -24,17 +24,17 @@ BOOL Moray::AdvanceNormalState() {
                 RequestEndIfOutOfBounds(0);
             }
         }
-        mFirstPartCollider.func_ov000_020a4714();
-        mSecondPartCollider.func_ov000_020a4714();
-        mThirdPartCollider.func_ov000_020a4714();
-        mFourthPartCollider.func_ov000_020a4714();
-        mFifthPartCollider.func_ov000_020a4714();
-        mSixthPartCollider.func_ov000_020a4714();
-        mFirstSegmentCollider.func_ov000_020a4714();
-        mSecondSegmentCollider.func_ov000_020a4714();
-        mThirdSegmentCollider.func_ov000_020a4714();
-        mFourthSegmentCollider.func_ov000_020a4714();
-        mFifthSegmentCollider.func_ov000_020a4714();
+        mFirstPartCollider.ResetContactsKeepPrevBits();
+        mSecondPartCollider.ResetContactsKeepPrevBits();
+        mThirdPartCollider.ResetContactsKeepPrevBits();
+        mFourthPartCollider.ResetContactsKeepPrevBits();
+        mFifthPartCollider.ResetContactsKeepPrevBits();
+        mSixthPartCollider.ResetContactsKeepPrevBits();
+        mFirstSegmentCollider.ResetContactsKeepPrevBits();
+        mSecondSegmentCollider.ResetContactsKeepPrevBits();
+        mThirdSegmentCollider.ResetContactsKeepPrevBits();
+        mFourthSegmentCollider.ResetContactsKeepPrevBits();
+        mFifthSegmentCollider.ResetContactsKeepPrevBits();
     } else {
         RequestEndIfOutOfBounds(0);
     }

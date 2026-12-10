@@ -67,7 +67,7 @@ BOOL TryAddCoin(s32 slotIndex) {
         if (gCoinCounts[slotIndex] != 99) {
             gCoinCounts[slotIndex]++;
         } else {
-            func_ov000_0209ab04(8, slotIndex);
+            AddScoreAboveSlotPlayer(8, slotIndex);
             gCoinCounts[slotIndex] = 0;
         }
     }

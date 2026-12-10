@@ -132,7 +132,7 @@ BOOL TileClearSwitch::AdvanceContactThenEnterClear(s32 handlerArg) {
 
 BOOL TileClearSwitch::ClearNextTileDown(u32 clearTotal) {
     gTileMapView->WriteTileValueFromTable((u16) (mClearPos.x >> 12), (u16) (-mClearPos.y >> 12), 0, 0);
-    func_ov000_0209ee64(mClearPos.x, mClearPos.y, 2, 1, 0, 3, 7);
+    AddBreakTransientAndScore(mClearPos.x, mClearPos.y, 2, 1, 0, 3, 7);
     Vector burstPos(mClearPos);
     burstPos.x = burstPos.x + 0x8000;
     burstPos.y = burstPos.y - 0x8000;
@@ -148,7 +148,7 @@ BOOL TileClearSwitch::ClearNextTileDown(u32 clearTotal) {
 void TileClearSwitch::ClearTileRowRight() {
     for (s32 i = 0; i < 4; i++) {
         gTileMapView->WriteTileValueFromTable((u16) (mClearPos.x >> 12), (u16) (-mClearPos.y >> 12), 0, 0);
-        func_ov000_0209ee64(mClearPos.x, mClearPos.y, 2, 1, 0, 3, 4);
+        AddBreakTransientAndScore(mClearPos.x, mClearPos.y, 2, 1, 0, 3, 4);
         Vector burstPos(mClearPos);
         burstPos.x = burstPos.x + 0x8000;
         burstPos.y = burstPos.y - 0x8000;
@@ -189,7 +189,7 @@ BOOL TileClearSwitch::AdvanceClearTilesAndCameraByStep(s32 handlerArg) {
                     func_02022220(mLeftwardClearPos);
                     gTileMapView->WriteTileValueFromTable((u16) (mLeftwardClearPos.x >> 12),
                                                           (u16) (-mLeftwardClearPos.y >> 12), 0, 0);
-                    func_ov000_0209ee64(mLeftwardClearPos.x, mLeftwardClearPos.y, 2, 1, 0, 3, 4);
+                    AddBreakTransientAndScore(mLeftwardClearPos.x, mLeftwardClearPos.y, 2, 1, 0, 3, 4);
                     mTimer = 5;
                     mLeftwardClearPos.x = mLeftwardClearPos.x - 0x10000;
                     mTimerEndCount = mTimerEndCount + 1;

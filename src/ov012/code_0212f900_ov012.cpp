@@ -165,8 +165,8 @@ void GoalFlag::WritePoleTiles() {
     gTileMapView->WriteTileValueFromTable(rightColumn, row, 0x87, 0);
     s32 topVertical = 0x8000 - (row << 12);
     s32 topHorizontal = rightColumn << 12;
-    func_ov000_0209ee64(topHorizontal, topVertical, 2, 1, 0, -1, 2);
-    func_ov000_0209ee64(topHorizontal, topVertical, 0, 1, 0, -1, 2);
+    AddBreakTransientAndScore(topHorizontal, topVertical, 2, 1, 0, -1, 2);
+    AddBreakTransientAndScore(topHorizontal, topVertical, 0, 1, 0, -1, 2);
 }
 
 BOOL GoalFlag::AdvanceUntilGrabbed() {

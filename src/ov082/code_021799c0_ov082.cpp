@@ -133,7 +133,7 @@ BOOL func_ov082_02179f7c(Collider *a, Collider *b) {
     v2 = (ReactiveObject *) a->mOwner;
     v3 = v2->IsRightOfOther(v1);
     if (v1->mGroup == 1) {
-        if (func_ov000_02098dd8(v2->mPos.y, a, v1->mOwnerSlot) != 0) {
+        if (IsColliderOffViewTop(v2->mPos.y, a, v1->mOwnerSlot) != 0) {
             return TRUE;
         }
         SlotPlayer *p = (SlotPlayer *) v1;

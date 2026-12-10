@@ -80,7 +80,7 @@ void Donketu::ResolveContactWithPlayer(Collider *a, ReactiveObject *b) {
         v2 = v1;
         v1 = 1;
     }
-    s32 v3 = func_ov000_0209a80c(a, v2, 1, 1);
+    s32 v3 = ResolveStompContact(a, v2, 1, 1);
     if (v3 != 0) {
         if (v3 == 2) {
             return;

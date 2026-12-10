@@ -136,9 +136,9 @@ BOOL ModelProjectile::AdvanceFourthKind() {
 BOOL ModelProjectile::ApplyFourthKindContact() {
     Collider *collider = &gModelProjectileCollider;
     u32 verticalPos;
-    collider->func_ov000_020a4714();
+    collider->ResetContactsKeepPrevBits();
     if ((collider->func_ov000_020a445c(&mPos, &gFourthKindColliderParams, 0, 0) & 1) != 0) {
-        SlotPlayer *object = func_ov000_020a3d68(collider);
+        SlotPlayer *object = GetContactSlotPlayer(collider);
         if (object != 0) {
             Vector emitterPos;
             verticalPos = mPos.y;
@@ -159,7 +159,7 @@ BOOL ModelProjectile::ApplyFourthKindContact() {
                 StartSoundId(SE_EMY_KAME_KERU, &mPos);
                 func_02022220(emitterPos);
             } else {
-                if (func_ov000_02098dd8(mPos.y, collider, object->mOwnerSlot) != 0) {
+                if (IsColliderOffViewTop(mPos.y, collider, object->mOwnerSlot) != 0) {
                     return 1;
                 }
                 s32 emitterArgument = -0xa0000 - gViewTop[gCurrentSlot];

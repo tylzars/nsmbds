@@ -841,7 +841,7 @@ BOOL Kuribo::AdvanceUntilFlag(s32 a) {
     } else if (step != -1) {
         AdvanceVelocityY();
         AdvancePositionByAngle();
-        func_ov000_020991f8();
+        RefreshTileContactsClearVelocityY();
         if ((gFlags & ((u64) 1 << (mFirstFlagHandle - 1))) != 0) {
             SetCurrentFunc(func_ov014_0212f900_inline16(), 0);
             mUnk_760 |= 0x80000001;
@@ -981,7 +981,7 @@ BOOL Kuribo::AdvanceMoveInFacing(s32 a) {
         UpdateSquash();
         AdvanceVelocityY();
         AdvancePositionByAngle();
-        if ((func_ov000_020991f8() & 4) != 0) {
+        if ((RefreshTileContactsClearVelocityY() & 4) != 0) {
             SetCurrentFunc(func_ov014_0212f900_inline19(), 0);
             mFlipByChance = 0;
             mFlipTimer += 0x20;
@@ -1030,7 +1030,7 @@ BOOL Kuribo::AdvanceFlipFacingAndRotate(s32 a) {
         UpdateSquash();
         AdvanceVelocityY();
         AdvancePositionByAngle();
-        func_ov000_020991f8();
+        RefreshTileContactsClearVelocityY();
         if (mFlipAnimationEnded == 0) {
             if (mModel.mFrameIndexCounter.IsAtEnd() != 0) {
                 mFlipAnimationEnded++;
@@ -1075,7 +1075,7 @@ BOOL Kuribo::AdvanceRecoil(s32 a) {
         ApproachTargetVelocityX();
         AdvanceVelocityY();
         AdvancePositionByAngle();
-        func_ov000_020991f8();
+        RefreshTileContactsClearVelocityY();
         if (mModel.mFrameIndexCounter.IsAtEnd() != 0) {
             Unk021330fcFn t = func_ov014_0212f900_inline24();
             if (func_ov014_02130c10_inline(&mCurrentFunc, &t)) {
@@ -1108,7 +1108,7 @@ BOOL Kuribo::AdvanceHurtCarryPlayer(s32 a) {
     } else if (step != -1) {
         AdvanceVelocityY();
         AdvancePositionByAngle();
-        func_ov000_020991f8();
+        RefreshTileContactsClearVelocityY();
         SlotPlayer *p = GetObjectBySlot(mStomperSlot);
         Vector w;
         Vector *q = &p->mPos;
@@ -1170,7 +1170,7 @@ BOOL Kuribo::AdvanceHurtThrowPlayerAway(s32 a) {
     } else {
         AdvanceVelocityY();
         AdvancePositionByAngle();
-        func_ov000_020991f8();
+        RefreshTileContactsClearVelocityY();
         if (mModel.mFrameIndexCounter.IsAtEnd() != 0) {
             SetCurrentFunc(func_ov014_0212f900_inline27(), 0);
             mFlipByChance = 0;
@@ -1196,7 +1196,7 @@ BOOL Kuribo::AdvanceSpinThenDefeat(s32 a) {
     } else if (step != -1) {
         AdvanceVelocityY();
         AdvancePositionByAngle();
-        func_ov000_020991f8();
+        RefreshTileContactsClearVelocityY();
         mSpinTotal = mSpinTotal + (u16) mSpinSpeed;
         mSpinSpeed = mSpinSpeed - mSpinSlowdownPerCall;
         if (mSpinSpeed <= 0x100) {
@@ -1233,7 +1233,7 @@ BOOL Kuribo::AdvanceDefeatWithoutPlayer(s32 a) {
     } else if (step != -1) {
         AdvanceVelocityY();
         AdvancePositionByAngle();
-        func_ov000_020991f8();
+        RefreshTileContactsClearVelocityY();
         if (mModel.mFrameIndexCounter.IsAtEnd() != 0) {
             StartSoundId(SE_EMY_BATTAN_FALLDOWN, &mPos);
             SetCurrentFunc(func_ov014_0212f900_inline29(), 0);
@@ -1502,7 +1502,7 @@ BOOL Kuribo::AdvanceNormalState() {
         RequestEdgeZoom(mPos.x);
         mUnk_760 &= ~4;
     }
-    mUnk_4e8.func_ov000_020a4714();
+    mUnk_4e8.ResetContactsKeepPrevBits();
     mPlayerVelocityY = GetObjectBySlot(gCurrentSlot)->mVelocity.y;
     return 1;
 }

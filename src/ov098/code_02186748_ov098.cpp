@@ -143,7 +143,8 @@ void UnkStruct_02189604::CreateContentAndSetPointValue() {
         contentFlags = 0;
     }
     mContentObjectId =
-        func_ov000_0209e49c(&createPos, mContentKind, mStrikerSlot, contentFlags | (strikeCode << 18), 0, 0)->mId;
+        CreateContentObjectBySlotSide(&createPos, mContentKind, mStrikerSlot, contentFlags | (strikeCode << 18), 0, 0)
+            ->mId;
     SetPointValue(mStartPos.mX, mStartPos.mY, 1);
     if (mContentKind == 3) {
         gTileMapView->MarkTileChanged(mTilePos.mX, mTilePos.mY);
@@ -217,7 +218,7 @@ BOOL UnkStruct_02189604::ResolveStrikeBreakAndSide() {
         mIsHidden = 1;
         mBounds.RemoveFromList();
         SetCurrentFunc(&gStripBrokenFuncEntry);
-        func_ov000_0209eefc(mPos.x, mPos.y, breakCode, 0, 1, mStrikerSlot, gStripBreakValues[mIsUsed]);
+        CreateTimedBumpAndAddScore(mPos.x, mPos.y, breakCode, 0, 1, mStrikerSlot, gStripBreakValues[mIsUsed]);
         AddGaugeValueClamped(mStrikerSlot, 10);
         return FALSE;
     }

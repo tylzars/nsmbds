@@ -159,7 +159,7 @@ BOOL func_ov121_0218cc34(Collider *a, Collider *b) {
     ReactiveObject *v1 = (ReactiveObject *) b->mOwner;
     v2 = (IronBall *) a->mOwner;
     if (v1->mGroup == 1) {
-        if (func_ov000_02098dd8(v2->mPos.y, a, v1->mOwnerSlot) != 0) {
+        if (IsColliderOffViewTop(v2->mPos.y, a, v1->mOwnerSlot) != 0) {
             return TRUE;
         }
         if (v2->TryClaimContactFromPlayer(a, b) != 0) {

@@ -130,7 +130,7 @@ void Pukupuku::ResolveContactWithPlayer(Collider *a, ReactiveObject *b) {
         if (mBehaviorState == 2) {
             return;
         }
-        s32 v3 = func_ov000_0209a80c(a, 0x480, 1, 0);
+        s32 v3 = ResolveStompContact(a, 0x480, 1, 0);
         if (v3 != 0) {
             if (v3 == 2) {
                 return;
@@ -209,13 +209,13 @@ void Pukupuku::ReactToProjectile() {
     mModel.mFrameIndexCounter.mSpeedPerCall = 0x800;
     StartDropTrailCoins();
     if (mVariant == 2) {
-        func_ov000_0209d694();
+        CreateCoinAtCenter();
         AddScoreAtOffsetUnlessTwoSlots(1, 0, 0x18000, mOwnerSlot);
         StartSoundId(SE_EMY_KAME_KERU, &mPos);
         mTargetVelocity.y = -0x4000;
         StartDefeatedFlight(data_ov025_02141440[mFacing], 0x3000, -0x300, 0);
     } else {
-        func_ov000_0209d694();
+        CreateCoinAtCenter();
         AddScoreAtOffsetUnlessTwoSlots(1, 0, 0x18000, mOwnerSlot);
         StartSoundId(SE_EMY_KAME_KERU, &mPos);
         mTargetVelocity.y = -0x1000;

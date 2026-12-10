@@ -171,7 +171,7 @@ void SandWorm::ResolveContactWithPlayer(Collider *a, ReactiveObject *b) {
         if (func_ov016_02132960_inline(s, 3)) {
             mOwnerSlot = b->mOwnerSlot;
             RequestStomp(b);
-            if (func_ov000_0209a80c(a, 0x480, 1, 1) != 0) {
+            if (ResolveStompContact(a, 0x480, 1, 1) != 0) {
                 mGiantContactResult = 1;
             } else {
                 mGiantContactResult = 2;
@@ -185,7 +185,7 @@ void SandWorm::ResolveContactWithPlayer(Collider *a, ReactiveObject *b) {
             }
             mStompSoundId = -1;
         }
-        s32 r = func_ov000_0209a80c(a, 0x480, 1, 1);
+        s32 r = ResolveStompContact(a, 0x480, 1, 1);
         if (r != 0) {
             if (r != 2) {
                 if (f != 0) {
@@ -1644,10 +1644,10 @@ BOOL SandWorm::AdvanceNormalState() {
         }
         SetAimRequested(1);
     }
-    mFirstPartCollider.func_ov000_020a4714();
-    mSecondPartCollider.func_ov000_020a4714();
-    mThirdPartCollider.func_ov000_020a4714();
-    mFourthPartCollider.func_ov000_020a4714();
+    mFirstPartCollider.ResetContactsKeepPrevBits();
+    mSecondPartCollider.ResetContactsKeepPrevBits();
+    mThirdPartCollider.ResetContactsKeepPrevBits();
+    mFourthPartCollider.ResetContactsKeepPrevBits();
     return 1;
 }
 

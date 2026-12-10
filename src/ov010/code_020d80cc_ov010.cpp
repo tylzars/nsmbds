@@ -168,7 +168,7 @@ s32 Coin::ReactToHazard() {
         if (coinIndex < 0) {
             coinIndex = 7;
         }
-        func_ov000_0209aad0(&mPos, coinIndex, slot);
+        AddCoinTransient(&mPos, coinIndex, slot);
     }
     StartSoundId(SE_OBJ_GET_COIN, &mPos);
     this->RequestEnd();
@@ -596,7 +596,7 @@ BOOL Coin::AdvanceCollectedThenAddCoin() {
                 if (coinIndex < 0) {
                     coinIndex = 7;
                 }
-                func_ov000_0209aad0(&mPos, coinIndex, mSlotIndex);
+                AddCoinTransient(&mPos, coinIndex, mSlotIndex);
             }
             this->AddTransientAtOffsetToPool(0, 0, 2);
             this->RequestEnd();

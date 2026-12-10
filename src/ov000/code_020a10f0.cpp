@@ -45,7 +45,7 @@ s32 ColliderObject::TryPassExecuteGate() {
 
 void ColliderObject::ProcessExecuteResult(s32 b) {
     if ((u8) (data_ov000_020ca850 & mGroupMask) == 0) {
-        mCollider.func_ov000_020a4714();
+        mCollider.ResetContactsKeepPrevBits();
         if (mEndRequested == 0) {
             TryAddToParentLists(&mMainTileContact);
             mMainLineAttachment.TryAttachToFoundLine();

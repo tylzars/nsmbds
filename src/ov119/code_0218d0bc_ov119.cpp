@@ -208,7 +208,7 @@ BOOL PathWiggler::AdvanceNormalState() {
             s32 v19 = gSegmentExtent[mSegmentKind[i]];
             mSegmentColliders[i].mParams.mHalfWidth = v19;
             mSegmentColliders[i].mParams.mHalfHeight = v19;
-            mSegmentColliders[i].func_ov000_020a4714();
+            mSegmentColliders[i].ResetContactsKeepPrevBits();
         }
         mPrevSegmentPos[i].x = mSegmentPos[i].x;
         mPrevSegmentPos[i].y = mSegmentPos[i].y;

@@ -175,7 +175,7 @@ BOOL KoopaKey::AdvancePathToMarkerThenDrop() {
 
 BOOL KoopaKey::func_ov040_02145d04(u32 a) {
     gTileMapView->WriteTileValueFromTable(mUnk_4b8.x >> 12, -mUnk_4b8.y >> 12, 0, 0);
-    func_ov000_0209ee64(mUnk_4b8.x, mUnk_4b8.y, 2, 1, 0, 3, 7);
+    AddBreakTransientAndScore(mUnk_4b8.x, mUnk_4b8.y, 2, 1, 0, 3, 7);
     Vector b(mUnk_4b8);
     b.z = mPos.z;
     func_02022220(b);
@@ -400,7 +400,7 @@ void KoopaKey::StartBeingThrown() {
 }
 
 void KoopaKey::StopBeingThrown() {
-    mCollider.mParams.mContactCallback = (Unk020a4820Fn) func_ov000_02099fb4;
+    mCollider.mParams.mContactCallback = (Unk020a4820Fn) RecordPlayerContact;
     SetCurrentFunc(&data_ov040_02146c40);
 }
 

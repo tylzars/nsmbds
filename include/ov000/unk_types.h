@@ -60,12 +60,12 @@ public:
     u16 func_ov000_020a44b0(s32 b);
     void RemoveFromColliderList();
     void AddToColliderList();
-    void func_ov000_020a4714();
+    void ResetContactsKeepPrevBits();
     void func_ov000_020a4758(s16 b, s32 c, s32 d);
     void SetupCollider(WorldObject *b, const ColliderParams *c, u8 d);
-    void func_ov000_020a4808();
+    void ClearListLinks();
     static void ResolveSlotObjectContact(Collider *self, Collider *otherCollider);
-    BOOL func_ov000_020a3cc0(Collider *a);
+    BOOL DoesContainCollider(Collider *a);
     void SlotColliderCallback(Collider *b);
     void func_ov010_020e7ac4(Collider *b);
     static void ShiftPlayerAndFlagUpwardContact(Collider *self, Collider *otherCollider);
@@ -116,8 +116,8 @@ public:
     void func_ov000_020bd108(s32 b);
     void AdvanceSelectionInputAndCopyState(s32 b);
     void func_ov000_020bd158(s32 b);
-    void func_ov000_020bd180(s32 b);
-    void func_ov000_020bd1c0(s32 b);
+    void AdvanceRowsOrScrollAndCopyState(s32 b);
+    void AdvanceBySelectionStateAndCopyState(s32 b);
     void DrawByButtonStateWrapper(s32 b);
 
     /* 04 */ SubScreenPanel mPanel;

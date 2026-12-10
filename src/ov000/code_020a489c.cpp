@@ -423,7 +423,7 @@ void TileContact::CollectCoinTile(u16 column, u16 row, s32 tileValue, Vector *po
     BOOL showsCount = data_02085a84 != 0;
     if (showsCount) {
         s8 slot = mOwnerSlot;
-        func_ov000_0209aad0(position, GetCoinCount(slot), slot);
+        AddCoinTransient(position, GetCoinCount(slot), slot);
     }
     TryAddCoin(mOwnerSlot);
     AddScore(mOwnerSlot, 100);
@@ -597,7 +597,7 @@ u32 TileContact::ProbeTilePoint(const TileBoundsRecord *a, u32 b) {
     f.mUnk_08 = 0;
     r |= ProbeUndersideBumpTile(a->mFirst, a->mSecond, b, &f);
     if (f.mUnk_08 != 0 && (f.mUnk_08 & 0x40000)) {
-        func_ov000_0209e7d0(f.mUnk_00, f.mUnk_04, f.mUnk_08 & 0xc3f, 0, 2, 0, mOwnerSlot, GetOwnerGroup());
+        ResolveTileStrike(f.mUnk_00, f.mUnk_04, f.mUnk_08 & 0xc3f, 0, 2, 0, mOwnerSlot, GetOwnerGroup());
     }
     SnapBelowUndersideTile(r, a->mSecond, b);
     return r;
@@ -661,7 +661,7 @@ u32 TileContact::ProbeTileSpan(const TileBoundsRecord *a, u32 b) {
         n2++;
     }
     if (f.mUnk_08 != 0 && (f.mUnk_08 & 0x40000)) {
-        func_ov000_0209e7d0(f.mUnk_00, f.mUnk_04, f.mUnk_08 & 0xc3f, 0, 2, 0, mOwnerSlot, GetOwnerGroup());
+        ResolveTileStrike(f.mUnk_00, f.mUnk_04, f.mUnk_08 & 0xc3f, 0, 2, 0, mOwnerSlot, GetOwnerGroup());
     }
     SnapBelowUndersideTile(r, t, b);
     if (n1 != n2) {
@@ -704,7 +704,7 @@ u32 TileContact::ProbeUndersideTile(s32 a, s32 b, u32 c) {
             if (c & 0x100000) {
                 CollectCoinTile(v1, v2, v, &o);
             } else if (c & 0x80000) {
-                func_ov000_0209e5a8(v4, v3, mOwnerSlot);
+                ClearTileCreateCoin(v4, v3, mOwnerSlot);
             }
         } else {
             if ((v & 0x10000000) && ((v & 4) || (v & 3) == 3)) {
@@ -723,7 +723,7 @@ u32 TileContact::ProbeUndersideTile(s32 a, s32 b, u32 c) {
                 if (v & 0x80000) {
                     m = 2;
                 }
-                func_ov000_0209e660(v4, v3, v & 0xff, m, 2, mOwnerSlot, GetOwnerGroup());
+                WriteTileAndBreakBlock(v4, v3, v & 0xff, m, 2, mOwnerSlot, GetOwnerGroup());
                 if (GetOwnerGroup() == 1) {
                     AddGaugeValueClamped(mOwnerSlot, 10);
                 }
@@ -799,13 +799,13 @@ u32 TileContact::ProbeUndersideBumpTile(s32 a, s32 b, u32 c, Unk020abcfcF *d) {
         if (v5) {
             if (v & 0x40000) {
                 if (c & 0x400000) {
-                    func_ov000_0209e7d0(v3, v4, v & 0x3f, 0, 2, 0, mOwnerSlot, GetOwnerGroup());
+                    ResolveTileStrike(v3, v4, v & 0x3f, 0, 2, 0, mOwnerSlot, GetOwnerGroup());
                     r |= 0x80002000;
                 }
             } else if (v & 0x100000) {
                 BOOL w = func_ov000_020aa11c_inline(v, c);
                 if (w) {
-                    if (func_ov000_0209e7d0(v3, v4, v & 0xff, 1, 2, 0, mOwnerSlot, GetOwnerGroup())) {
+                    if (ResolveTileStrike(v3, v4, v & 0xff, 1, 2, 0, mOwnerSlot, GetOwnerGroup())) {
                         r |= 0x80000000;
                     } else {
                         r |= 0x100000;
@@ -814,7 +814,7 @@ u32 TileContact::ProbeUndersideBumpTile(s32 a, s32 b, u32 c, Unk020abcfcF *d) {
                         StartSoundId(SE_PLY_STAR_ATTACK, &o);
                     }
                 } else if (c & 0x1000000) {
-                    func_ov000_0209e7d0(v3, v4, v & 0xff, 1, 2, 1, mOwnerSlot, GetOwnerGroup());
+                    ResolveTileStrike(v3, v4, v & 0xff, 1, 2, 1, mOwnerSlot, GetOwnerGroup());
                     r |= 0x80000000;
                 }
             }
@@ -822,7 +822,7 @@ u32 TileContact::ProbeUndersideBumpTile(s32 a, s32 b, u32 c, Unk020abcfcF *d) {
     }
     if (d != 0 && d->mUnk_08 != 0) {
         if (d->mUnk_08 & 0x40000) {
-            func_ov000_0209e7d0(d->mUnk_00, d->mUnk_04, d->mUnk_08 & 0xc3f, 0, 2, 0, mOwnerSlot, GetOwnerGroup());
+            ResolveTileStrike(d->mUnk_00, d->mUnk_04, d->mUnk_08 & 0xc3f, 0, 2, 0, mOwnerSlot, GetOwnerGroup());
         }
         d->mUnk_08 = 0;
     }
@@ -2456,7 +2456,7 @@ void Unk020a70a0::ProbeTilesInRect(u32 requestFlags, u8 direction, s8 ownerSlot,
                 if (tileValue & 0x80000) {
                     g = 2;
                 }
-                func_ov000_0209e660(v1 << 12, v3, tileValue & 0xff, g, direction, ownerSlot, d);
+                WriteTileAndBreakBlock(v1 << 12, v3, tileValue & 0xff, g, direction, ownerSlot, d);
                 if (d == 1) {
                     AddGaugeValueClamped(ownerSlot, 10);
                 }
@@ -2471,7 +2471,7 @@ void Unk020a70a0::ProbeTilesInRect(u32 requestFlags, u8 direction, s8 ownerSlot,
                 if (m5 != 0) {
                     e = q->mOwnerSlot;
                     if (data_02085a84 != 0 ? 1 : 0) {
-                        func_ov000_0209aad0(&o, GetCoinCount(e), e);
+                        AddCoinTransient(&o, GetCoinCount(e), e);
                     }
                     TryAddCoin(e);
                     AddScore(q->mOwnerSlot, 100);
@@ -2481,16 +2481,16 @@ void Unk020a70a0::ProbeTilesInRect(u32 requestFlags, u8 direction, s8 ownerSlot,
                 }
             } else if (tileValue & 0x40000) {
                 if (m6 != 0) {
-                    func_ov000_0209e7d0(v1 << 12, v3, tileValue & 0xff, 0, direction, 0, ownerSlot, d);
+                    ResolveTileStrike(v1 << 12, v3, tileValue & 0xff, 0, direction, 0, ownerSlot, d);
                 }
             } else if (func_ov000_020a70a0_inline2(tileValue, m7, m8)) {
-                func_ov000_0209e660(v1 << 12, v3, tileValue & 0xff, 1, direction, ownerSlot, d);
+                WriteTileAndBreakBlock(v1 << 12, v3, tileValue & 0xff, 1, direction, ownerSlot, d);
                 if (m3 != 0) {
                     StartSoundId(SE_PLY_STAR_ATTACK, &o);
                 }
             } else if (tileValue & 0x80000) {
                 if (m7 != 0) {
-                    func_ov000_0209e7d0(v1 << 12, v3, tileValue & 0xff, 2, direction, 0, ownerSlot, d);
+                    ResolveTileStrike(v1 << 12, v3, tileValue & 0xff, 2, direction, 0, ownerSlot, d);
                     if (m3 != 0) {
                         StartSoundId(SE_PLY_STAR_ATTACK, &o);
                     }
@@ -2817,7 +2817,7 @@ void TileRunScan::CreateColumnPairRun() {
         AddGaugeValueClamped(mOwnerSlot, 100);
     }
     mKindAndSetIndex |= s << 5;
-    if (((BOOL(*)(s32, s32, u16, u8, u8, u8, s8)) func_ov000_0209a070)(
+    if (((BOOL(*)(s32, s32, u16, u8, u8, u8, s8)) TryCreateTileRunProcess)(
             column << 12, -(row << 12), mKindAndSetIndex, tileCount, tileCount, mDirection, mOwnerSlot) == 0) {
         return;
     }
@@ -2898,8 +2898,8 @@ void TileRunScan::CreateRowPairRun() {
         }
     }
     mKindAndSetIndex |= s << 5;
-    if (func_ov000_0209a070(column << 12, -(row << 12), (u16) mKindAndSetIndex, (u8) tileCount, (u8) tileCount,
-                            mDirection, mOwnerSlot) == 0) {
+    if (TryCreateTileRunProcess(column << 12, -(row << 12), (u16) mKindAndSetIndex, (u8) tileCount, (u8) tileCount,
+                                mDirection, mOwnerSlot) == 0) {
         return;
     }
     if (tileCount == 0) {
@@ -3021,8 +3021,8 @@ void TileRunScan::CreateColumnRun() {
         StartSoundAtCoord();
         AddGaugeValueClamped(mOwnerSlot, 100);
     }
-    if (func_ov000_0209a070(column << 12, -(row << 12), (u16) mKindAndSetIndex, (u8) tileCount, (u8) tileCount,
-                            mDirection, mOwnerSlot) == 0) {
+    if (TryCreateTileRunProcess(column << 12, -(row << 12), (u16) mKindAndSetIndex, (u8) tileCount, (u8) tileCount,
+                                mDirection, mOwnerSlot) == 0) {
         return;
     }
     if (tileCount == 0) {
@@ -3096,8 +3096,8 @@ void TileRunScan::CreateRowRun() {
             mKindAndSetIndex = 47;
         }
     }
-    if (func_ov000_0209a070(column << 12, -(row << 12), (u16) mKindAndSetIndex, (u8) tileCount, (u8) tileCount,
-                            mDirection, mOwnerSlot) == 0) {
+    if (TryCreateTileRunProcess(column << 12, -(row << 12), (u16) mKindAndSetIndex, (u8) tileCount, (u8) tileCount,
+                                mDirection, mOwnerSlot) == 0) {
         return;
     }
     if (tileCount == 0) {

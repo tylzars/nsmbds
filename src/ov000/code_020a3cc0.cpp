@@ -12,13 +12,13 @@ BOOL(*data_ov000_020c6efc[3])
 (Collider *, Collider *) = {TrySetPairOverlap, TrySetPairOverlapWrapped, TrySetPairOverlapWrapped};
 
 Collider::Collider() {
-    func_ov000_020a4808();
-    func_ov000_020a4714();
+    ClearListLinks();
+    ResetContactsKeepPrevBits();
 }
 
 Collider::~Collider() {}
 
-void Collider::func_ov000_020a4808() {
+void Collider::ClearListLinks() {
     mNext = NULL;
     mPrev = NULL;
     mUnk_a9 = 0;
@@ -48,7 +48,7 @@ void Collider::func_ov000_020a4758(s16 b, s32 c, s32 d) {
     mParams.mOffsetY = e.mY;
 }
 
-void Collider::func_ov000_020a4714() {
+void Collider::ResetContactsKeepPrevBits() {
     s32 i;
     mPrevContactCategoryBits = mContactCategoryBits;
     mContactCategoryBits = 0;
@@ -91,7 +91,7 @@ void Collider::RemoveFromColliderList() {
     } else {
         gColliderHead = mNext;
     }
-    func_ov000_020a4808();
+    ClearListLinks();
 }
 
 u16 Collider::func_ov000_020a44b0(s32 b) {
@@ -177,7 +177,7 @@ void InitColliderList(void) {
     InitOverlapFuncs(0);
 }
 
-BOOL func_ov000_020a4344(Collider *a, Collider *b) {
+BOOL IsCenterDistanceWithinSizes(Collider *a, Collider *b) {
     WorldObject *f = a->mOwner;
     WorldObject *g = b->mOwner;
     if (f == g) {
@@ -226,11 +226,11 @@ s32 func_ov000_020a427c(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f) {
     return 2;
 }
 
-BOOL func_ov000_020a4264(Collider *a, Collider *b) {
-    return func_ov000_020a40a4(b, a);
+BOOL DoesBoxOverlapXSlope(Collider *a, Collider *b) {
+    return DoesXSlopeOverlapBox(b, a);
 }
 
-BOOL func_ov000_020a40a4(Collider *a, Collider *b) {
+BOOL DoesXSlopeOverlapBox(Collider *a, Collider *b) {
     WorldObject *c = a->mOwner;
     WorldObject *d = b->mOwner;
     if (c == d) {
@@ -310,11 +310,11 @@ s32 func_ov000_020a3fdc(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f) {
     return 2;
 }
 
-BOOL func_ov000_020a3fc4(Collider *a, Collider *b) {
-    return func_ov000_020a3e04(b, a);
+BOOL DoesBoxOverlapYSlope(Collider *a, Collider *b) {
+    return DoesYSlopeOverlapBox(b, a);
 }
 
-BOOL func_ov000_020a3e04(Collider *a, Collider *b) {
+BOOL DoesYSlopeOverlapBox(Collider *a, Collider *b) {
     WorldObject *c = a->mOwner;
     WorldObject *d = b->mOwner;
     if (c == d) {
@@ -370,28 +370,28 @@ BOOL func_ov000_020a3e04(Collider *a, Collider *b) {
 
 void InitOverlapFuncs(s32 a) {
     gOverlapFuncs[0] = data_ov000_020c6efc[a];
-    gOverlapFuncs[1] = func_ov000_020a4344;
-    gOverlapFuncs[2] = func_ov000_020a40a4;
-    gOverlapFuncs[3] = func_ov000_020a3e04;
-    gOverlapFuncs[4] = func_ov000_020a4344;
-    gOverlapFuncs[5] = func_ov000_020a4344;
-    gOverlapFuncs[6] = func_ov000_020a40a4;
-    gOverlapFuncs[7] = func_ov000_020a3e04;
-    gOverlapFuncs[8] = func_ov000_020a4264;
-    gOverlapFuncs[9] = func_ov000_020a4264;
-    gOverlapFuncs[10] = func_ov000_020a4264;
-    gOverlapFuncs[11] = func_ov000_020a4264;
-    gOverlapFuncs[12] = func_ov000_020a3fc4;
-    gOverlapFuncs[13] = func_ov000_020a3fc4;
-    gOverlapFuncs[14] = func_ov000_020a3fc4;
-    gOverlapFuncs[15] = func_ov000_020a3fc4;
+    gOverlapFuncs[1] = IsCenterDistanceWithinSizes;
+    gOverlapFuncs[2] = DoesXSlopeOverlapBox;
+    gOverlapFuncs[3] = DoesYSlopeOverlapBox;
+    gOverlapFuncs[4] = IsCenterDistanceWithinSizes;
+    gOverlapFuncs[5] = IsCenterDistanceWithinSizes;
+    gOverlapFuncs[6] = DoesXSlopeOverlapBox;
+    gOverlapFuncs[7] = DoesYSlopeOverlapBox;
+    gOverlapFuncs[8] = DoesBoxOverlapXSlope;
+    gOverlapFuncs[9] = DoesBoxOverlapXSlope;
+    gOverlapFuncs[10] = DoesBoxOverlapXSlope;
+    gOverlapFuncs[11] = DoesBoxOverlapXSlope;
+    gOverlapFuncs[12] = DoesBoxOverlapYSlope;
+    gOverlapFuncs[13] = DoesBoxOverlapYSlope;
+    gOverlapFuncs[14] = DoesBoxOverlapYSlope;
+    gOverlapFuncs[15] = DoesBoxOverlapYSlope;
 }
 
-SlotPlayer *func_ov000_020a3d68(Collider *a) {
+SlotPlayer *GetContactSlotPlayer(Collider *a) {
     return GetObjectBySlot(a->mContactSlot);
 }
 
-BOOL Collider::func_ov000_020a3cc0(Collider *a) {
+BOOL Collider::DoesContainCollider(Collider *a) {
     WorldObject *b = mOwner;
     WorldObject *c = a->mOwner;
     s32 *i = &mParams.mOffsetX;

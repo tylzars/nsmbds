@@ -365,7 +365,7 @@ BOOL Hanabi::AdvanceNormalState() {
 
 void Hanabi::ResolveContactWithPlayer(Collider *a, ReactiveObject *b) {
     u8 v1 = (a->mHalfOverlapColumns[0] & 0x80000000) >> 31;
-    s32 v2 = func_ov000_0209a80c(a, 0x480, 1, 0);
+    s32 v2 = ResolveStompContact(a, 0x480, 1, 0);
     if (v2 != 0) {
         if (v2 == 1) {
             mOwnerSlot = b->mOwnerSlot;
@@ -525,7 +525,7 @@ void ResolveHanabiContact(Collider *a, Collider *b) {
             StartSoundId(SE_EMY_KAME_HIT_7, &v2->mPos);
         }
     } else if (v2->mGroup == 1) {
-        if (func_ov000_02098dd8(v1->mPos.y, a, v2->mOwnerSlot) != 0) {
+        if (IsColliderOffViewTop(v1->mPos.y, a, v2->mOwnerSlot) != 0) {
             return;
         }
         v2->func_v25(v1, 0, 0x4000, 0);

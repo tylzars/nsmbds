@@ -73,7 +73,7 @@ void Wakaba::ResolveContactWithPlayer(Collider *a, ReactiveObject *b) {
     if (GetBlueShellSlideKind(b) == 1) {
         return;
     }
-    s32 v1 = func_ov000_0209a80c(a, 0x480, 0, 1);
+    s32 v1 = ResolveStompContact(a, 0x480, 0, 1);
     if (v1 == 1) {
         ReactiveObject::ReactToEnemyContact();
         mBehaviorState = 0;

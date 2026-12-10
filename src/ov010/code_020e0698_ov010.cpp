@@ -300,7 +300,7 @@ void Goomba::ResolveContactWithPlayer(Collider *collider, ReactiveObject *other)
     if (mIsSmall != 0 && mFallSlowed != 0 && ((SlotPlayer *) other)->mPower == SLOT_PLAYER_STATE_POWER_TINY) {
         v1 = 1;
     }
-    s32 contactResult = this->func_ov000_0209a80c(collider, v1, 1, 0);
+    s32 contactResult = this->ResolveStompContact(collider, v1, 1, 0);
     if (contactResult != 0) {
         if (mHasWings == 1) {
             if (contactResult == 2) {
@@ -550,7 +550,7 @@ BOOL Goomba::AdvanceDefaultMove(s32 a) {
             AdvancePositionByAngle();
         }
         mRotation.mAngleX = 0;
-        u32 contactBits = func_ov000_020991f8();
+        u32 contactBits = RefreshTileContactsClearVelocityY();
         if ((contactBits & 1) != 0) {
             mStompReachIndex = 0;
         }
@@ -576,7 +576,7 @@ BOOL Goomba::AdvanceStopFlipSequence(s32 a) {
             AdvanceVelocityY();
             AdvancePositionByAngle();
         }
-        if ((func_ov000_020991f8() & 1) != 0) {
+        if ((RefreshTileContactsClearVelocityY() & 1) != 0) {
             mStompReachIndex = 0;
         }
         RefreshFallSlowdownAndAddRipple(-0x300);
@@ -647,7 +647,7 @@ BOOL Goomba::AdvanceFallUntilGround(s32 a) {
     } else if (mCurrentFuncStep != -1) {
         AdvanceVelocityY();
         AdvancePositionByAngle();
-        if ((func_ov000_020991f8() & 1) != 0) {
+        if ((RefreshTileContactsClearVelocityY() & 1) != 0) {
             SetCurrentFunc(func_ov010_0212633c_inline(), 0);
         }
         RefreshFallSlowdownAndAddRipple(-0x300);
@@ -673,7 +673,7 @@ BOOL Goomba::AdvanceFacingMove(s32 a) {
         AdvancePositionByAngle();
         AdvanceVelocityY();
         mFacingFrames = mFacingFrames + 1;
-        u32 contactBits = func_ov000_020991f8();
+        u32 contactBits = RefreshTileContactsClearVelocityY();
         if ((contactBits & 1) != 0) {
             mSequenceKind = 3;
             if (mUnk_3ea == 0) {
@@ -724,7 +724,7 @@ BOOL Goomba::AdvanceReverseFlipSequence(s32 a) {
     } else if (mCurrentFuncStep != -1) {
         AdvanceVelocityY();
         AdvancePositionByAngle();
-        func_ov000_020991f8();
+        RefreshTileContactsClearVelocityY();
         TrySetVelocityY(0x3000);
         RefreshFallSlowdownAndAddRipple(-0x300);
         if (mSequenceKind != 5) {

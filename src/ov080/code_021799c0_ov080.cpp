@@ -72,7 +72,7 @@ void Gasagoso::ResolveContactWithPlayer(Collider *a, ReactiveObject *b) {
     if (mBehaviorState == 2) {
         return;
     }
-    s32 v1 = func_ov000_0209a80c(a, 0x480, 1, 0);
+    s32 v1 = ResolveStompContact(a, 0x480, 1, 0);
     if (v1 != 0) {
         if (v1 == 2) {
             return;
@@ -606,7 +606,7 @@ BOOL Gasagoso::AdvanceMoveOnGround() {
             mVelocity.y = v2;
             v2 = 1;
         }
-        if (func_ov000_02099040() != 0) {
+        if (RefreshSideContactsByMove() != 0) {
             SetCurrentFunc(&gReverseFacingToMoveFuncEntry);
             mIsAtWall = 1;
             mAnimationSpeed = 0x1000;
@@ -698,7 +698,7 @@ BOOL Gasagoso::AdvanceMoveFast() {
         if (mMainTileContact.RefreshTopContactWithLine() != 0) {
             mVelocity.y = 0;
         }
-        if (func_ov000_02099040() != 0) {
+        if (RefreshSideContactsByMove() != 0) {
             SetCurrentFunc(&gReverseFacingToMoveFuncEntry);
             mIsAtWall = 1;
             mAnimationSpeed = 0x1000;
@@ -741,7 +741,7 @@ BOOL Gasagoso::AdvanceSlowToStop() {
         if (mMainTileContact.RefreshTopContactWithLine() != 0) {
             mVelocity.y = 0;
         }
-        if (func_ov000_02099040() != 0) {
+        if (RefreshSideContactsByMove() != 0) {
             SetCurrentFunc(&gReverseFacingToMoveFuncEntry);
             mIsAtWall = 1;
             if (mWallTimer == 0) {

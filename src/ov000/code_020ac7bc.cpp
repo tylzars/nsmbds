@@ -128,7 +128,8 @@ u32 TileContact::FindTopContacts(u32 a, s32 b) {
                     if (f & 0x80000) {
                         g = 2;
                     }
-                    func_ov000_0209eefc((k + l) >> 1, (j + (s32) m) >> 1, 3, g, GetOwnerGroup(), *mOwnerSlotPtr, 0);
+                    CreateTimedBumpAndAddScore((k + l) >> 1, (j + (s32) m) >> 1, 3, g, GetOwnerGroup(), *mOwnerSlotPtr,
+                                               0);
                 }
             } else {
                 if ((f & 0x40000) && (a & 0x400000)) {

@@ -400,7 +400,7 @@ void Keronpa::ResolveContactWithPlayer(Collider *collider, ReactiveObject *other
         otherObject->func_v25(this, 0, 0x4000, 0);
         return;
     }
-    s32 contactKind = func_ov000_0209a80c(collider, 0x480, 1, 0);
+    s32 contactKind = ResolveStompContact(collider, 0x480, 1, 0);
     switch (contactKind) {
         case 0:
             if (func_ov070_0217606c_inline(otherObject)) {

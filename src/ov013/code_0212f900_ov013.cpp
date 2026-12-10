@@ -820,7 +820,7 @@ BOOL KoopaNew::IsStompContact(Collider *collider, s32 c) {
     if ((u16) (collider->mContactCategoryBits & 1) == 0) {
         return 0;
     }
-    return IsWithinStompReach(collider, func_ov000_020a3d68(collider), c) != 0;
+    return IsWithinStompReach(collider, GetContactSlotPlayer(collider), c) != 0;
 }
 
 void KoopaNew::StartDefeatFromContact(SlotPlayer *slotObject) {
@@ -960,8 +960,8 @@ void KoopaNew::ReactToProjectile() {
     if (func_ov013_02137bec_inline_u16(mFlashTimer)) {
         return;
     }
-    mMainCollider.func_ov000_020a4714();
-    mHeadCollider.func_ov000_020a4714();
+    mMainCollider.ResetContactsKeepPrevBits();
+    mHeadCollider.ResetContactsKeepPrevBits();
     mPulseTimer = 24;
     StartSoundId(SE_EMY_OLKP_DAMAGE, &mPos);
     mHealth = mHealth - 1;
@@ -992,8 +992,8 @@ void KoopaNew::ReactToBlueShellSlide() {
     mIsFlashing = 1;
     mFlashTimer = 4;
     StartSoundId(SE_EMY_OLKP_DAMAGE, &mPos);
-    mMainCollider.func_ov000_020a4714();
-    mHeadCollider.func_ov000_020a4714();
+    mMainCollider.ResetContactsKeepPrevBits();
+    mHeadCollider.ResetContactsKeepPrevBits();
     mContactTimer = 40;
     if (mKind == 2) {
         mHealth = mHealth - 10;

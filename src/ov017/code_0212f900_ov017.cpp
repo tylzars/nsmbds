@@ -108,7 +108,7 @@ void ThunderJugem::ResolveContactWithPlayer(Collider *a, ReactiveObject *reactiv
         mStomperSlot = reactiveObject->mOwnerSlot;
         mOwnerSlot = reactiveObject->mOwnerSlot;
         RequestStomp(reactiveObject);
-        if (func_ov000_0209a80c(a, 0x480, 1, 1) != 0) {
+        if (ResolveStompContact(a, 0x480, 1, 1) != 0) {
             mGiantContactResult = 1;
         } else {
             mGiantContactResult = 2;
@@ -121,7 +121,7 @@ void ThunderJugem::ResolveContactWithPlayer(Collider *a, ReactiveObject *reactiv
             f = 1;
         }
     }
-    s32 r = func_ov000_0209a80c(a, 0x480, 1, 1);
+    s32 r = ResolveStompContact(a, 0x480, 1, 1);
     if (r != 0) {
         if (r == 2) {
             return;

@@ -114,7 +114,7 @@ BOOL WaterCurrent::TryPushPlayer() {
     if ((u16) (mCollider.mContactCategoryBits & 1) == 0) {
         return FALSE;
     }
-    SlotPlayer *v1 = func_ov000_020a3d68(&mCollider);
+    SlotPlayer *v1 = GetContactSlotPlayer(&mCollider);
     Vector v2 = mPos;
     if ((mDirectionIndex & 2) != 0) {
         s32 v3 = v1->mMoveSpeed;

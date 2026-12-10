@@ -904,7 +904,7 @@ BOOL SlotPlayerState::RemoveLifeOnce() {
             func_ov000_020a189c(0);
         } else {
             func_02012d6c(data_02088bdc.mSlotIndexBlock.mSlotIndex, &data_02088bdc);
-            func_ov000_020a183c(14, 0);
+            RequestFadeOutAndEnableSubScreen(14, 0);
         }
     }
     return 0;

@@ -662,7 +662,7 @@ BOOL Wiggler::AdvanceNormalState() {
     UpdateSegments();
     RequestEndIfOutOfBounds(0);
     for (s32 i = 0; i < 5; i++) {
-        mSegmentColliders[i].func_ov000_020a4714();
+        mSegmentColliders[i].ResetContactsKeepPrevBits();
     }
     return TRUE;
 }
@@ -703,7 +703,7 @@ void Wiggler::ResolveContactWithPlayer(Collider *a, ReactiveObject *b) {
     s32 jumpSpeed = player->mPowerRecord->mJumpSpeed + 0x480;
     if (func_ov033_02142714_inline(&mCurrentFunc, func_ov033_02141e80_inline12()) ||
         func_ov033_02142714_inline(&mCurrentFunc, func_ov033_02141e80_inline13())) {
-        s32 stompResult = func_ov000_0209a80c(a, 0x480, 1, 1);
+        s32 stompResult = ResolveStompContact(a, 0x480, 1, 1);
         if (stompResult != 0) {
             if (stompResult == 1) {
                 mScalePulseRemaining = 0x30;
@@ -734,7 +734,7 @@ void Wiggler::ResolveContactWithPlayer(Collider *a, ReactiveObject *b) {
         player->TryJumpWithSpeed(jumpSpeed, 0, 1, 1, 0);
         StartSoundId(mStompSoundId, &mPos);
     } else {
-        if (func_ov000_0209a80c(a, 0x480, 1, 1) != 0) {
+        if (ResolveStompContact(a, 0x480, 1, 1) != 0) {
             mScalePulseRemaining = 0x18;
             mScalePulse = 0x1000;
             return;

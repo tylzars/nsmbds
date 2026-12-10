@@ -78,7 +78,7 @@ void Karon::ResolveContactWithPlayer(Collider *a, ReactiveObject *b) {
     }
     u8 v1 = 0;
     if (mIsLarge != 0) {
-        s32 v2 = func_ov000_0209a80c(a, 0x480, 1, 1);
+        s32 v2 = ResolveStompContact(a, 0x480, 1, 1);
         if (v2 != 0) {
             if (v2 != 2) {
                 Unk0213f470Fn *v3 = mCurrentFuncEntry;
@@ -93,7 +93,7 @@ void Karon::ResolveContactWithPlayer(Collider *a, ReactiveObject *b) {
             v1 += 1;
         }
     } else {
-        s32 v2 = func_ov000_0209a80c(a, 0x480, 1, 0);
+        s32 v2 = ResolveStompContact(a, 0x480, 1, 0);
         if (v2 != 0) {
             if (v2 != 2) {
                 mSavedFuncEntry = mCurrentFuncEntry;

@@ -245,7 +245,7 @@ void KoopaJr::ResolveContactKindZeroOrThree(Collider *a, ReactiveObject *b) {
         if (isTiny != 0) {
             mStompSoundId = -1;
         }
-        s32 v7 = func_ov000_0209a80c(a, 0x580, 0, 1);
+        s32 v7 = ResolveStompContact(a, 0x580, 0, 1);
         if (v7 != 0) {
             if (v7 != 2) {
                 mOwnerSlot = (b)->mOwnerSlot;
@@ -280,7 +280,7 @@ void KoopaJr::ResolveContactKindOneOrTwo(Collider *a, ReactiveObject *b) {
         if (isTiny != 0) {
             mStompSoundId = -1;
         }
-        s32 v4 = func_ov000_0209a80c(a, 0x580, 0, 1);
+        s32 v4 = ResolveStompContact(a, 0x580, 0, 1);
         if (v4 != 0) {
             if (v4 != 2) {
                 mOwnerSlot = (b)->mOwnerSlot;
@@ -301,7 +301,7 @@ void KoopaJr::ResolveContactWithPlayer(Collider *a, ReactiveObject *b) {
     if (isGiant != 0) {
         mOwnerSlot = (b)->mOwnerSlot;
         RequestStomp(b);
-        if (func_ov000_0209a80c(a, 0x580, 0, 1) != 0) {
+        if (ResolveStompContact(a, 0x580, 0, 1) != 0) {
             mGiantContactResult = 1;
         } else {
             mGiantContactResult = 2;
@@ -739,7 +739,7 @@ BOOL KoopaJr::AdvanceIntro() {
     } else if (mCurrentFuncStep != -1) {
         AdvanceVelocityY();
         AdvancePositionByAngle();
-        func_ov000_020991f8();
+        RefreshTileContactsClearVelocityY();
         if (mEndIntroOnFlag != 0 && *(u16 *) &mFirstFlagHandle != 0) {
             if ((mFlagMask & gFlags) != 0) {
                 SetCurrentFunc(&data_ov028_021415b0);
@@ -825,7 +825,7 @@ BOOL KoopaJr::AdvanceReady() {
         }
         AdvanceVelocityY();
         AdvancePositionByAngle();
-        if ((func_ov000_020991f8() & 1) == 0) {
+        if ((RefreshTileContactsClearVelocityY() & 1) == 0) {
             mVelocity.y = 0;
             mPos.x = mPrevPos.x;
             mMainTileContact.RefreshTopContactWithLine();
@@ -858,7 +858,7 @@ BOOL KoopaJr::AdvanceJumpThenRun() {
     } else if (mCurrentFuncStep != -1) {
         AdvanceVelocityY();
         AdvancePositionByAngle();
-        if ((func_ov000_020991f8() & 1) != 0) {
+        if ((RefreshTileContactsClearVelocityY() & 1) != 0) {
             StartSoundId(SE_EMY_KPJR_LAND, &mPos);
             CreateEmitterAt(0xa0, &mPos);
             SetCurrentFunc(&data_ov028_02141510);
@@ -885,7 +885,7 @@ BOOL KoopaJr::AdvanceRunAtFixedSpeed() {
         ApproachTargetVelocityX();
         AdvanceVelocityY();
         AdvancePositionByAngle();
-        u32 v2 = func_ov000_020991f8();
+        u32 v2 = RefreshTileContactsClearVelocityY();
         if ((v2 & 1) == 0) {
             mVelocity.y = 0;
             mPos.x = mPrevPos.x;
@@ -987,7 +987,7 @@ BOOL KoopaJr::AdvanceRunTowardPlayer() {
         AdvanceVelocityY();
         AdvancePositionByAngle();
         StartRunSoundAtFrame();
-        u32 v2 = func_ov000_020991f8();
+        u32 v2 = RefreshTileContactsClearVelocityY();
         if ((v2 & 1) == 0) {
             mVelocity.y = 0;
             mPos.x = mPrevPos.x;
@@ -1056,7 +1056,7 @@ BOOL KoopaJr::AdvanceSlowToStop() {
         if (mSkidding == 0) {
             LowerAnimationSpeed(0x40);
         }
-        u32 v1 = func_ov000_020991f8();
+        u32 v1 = RefreshTileContactsClearVelocityY();
         if ((v1 & 1) != 0) {
             if (mSkidding != 0) {
                 func_020226e4(mPos.x, mPos.y, mPos.z + 0x10000);
@@ -1093,7 +1093,7 @@ BOOL KoopaJr::AdvanceJumpStart() {
     } else if (mCurrentFuncStep != -1) {
         AdvanceVelocityY();
         AdvancePositionByAngle();
-        func_ov000_020991f8();
+        RefreshTileContactsClearVelocityY();
         if (mModel.mFrameIndexCounter.IsAtEnd() != 0) {
             SetCurrentFunc(&data_ov028_021415c8);
         }
@@ -1127,7 +1127,7 @@ BOOL KoopaJr::AdvanceJumpAirborne() {
             mModel.StartAnimation(0x11, 0x40000000, 0x800, 0);
         }
         AdvancePositionByAngle();
-        if ((func_ov000_020991f8() & 1) != 0) {
+        if ((RefreshTileContactsClearVelocityY() & 1) != 0) {
             SetCurrentFunc(&data_ov028_021415b8);
             StartSoundId(SE_EMY_KPJR_LAND, &mPos);
             CreateEmitterAt(0xa0, &mPos);
@@ -1145,7 +1145,7 @@ BOOL KoopaJr::AdvanceJumpLanding() {
     } else if (mCurrentFuncStep != -1) {
         AdvanceVelocityY();
         AdvancePositionByAngle();
-        func_ov000_020991f8();
+        RefreshTileContactsClearVelocityY();
         if (mModel.mFrameIndexCounter.IsAtEnd() != 0) {
             SetCurrentFunc(&data_ov028_021415b0);
         }
@@ -1167,7 +1167,7 @@ BOOL KoopaJr::AdvanceProjectileBegin() {
     } else if (mCurrentFuncStep != -1) {
         AdvanceVelocityY();
         AdvancePositionByAngle();
-        func_ov000_020991f8();
+        RefreshTileContactsClearVelocityY();
         if (TryStartAttack() == 0) {
             if (mModel.mFrameIndexCounter.IsAtEnd() != 0) {
                 SetCurrentFunc(&data_ov028_021415a8);
@@ -1212,7 +1212,7 @@ BOOL KoopaJr::AdvanceProjectileHold() {
     } else if (mCurrentFuncStep != -1) {
         AdvanceVelocityY();
         AdvancePositionByAngle();
-        func_ov000_020991f8();
+        RefreshTileContactsClearVelocityY();
         if (TryStartAttack() == 0) {
             if (mProjectileHoldTimer != 0) {
                 mProjectileHoldTimer = mProjectileHoldTimer - 1;
@@ -1242,7 +1242,7 @@ BOOL KoopaJr::AdvanceProjectileThrow() {
     } else if (mCurrentFuncStep != -1) {
         AdvanceVelocityY();
         AdvancePositionByAngle();
-        func_ov000_020991f8();
+        RefreshTileContactsClearVelocityY();
         if (TryStartAttack() == 0) {
             if (mProjectileCreated == 0 && ((mModel.mFrameIndexCounter.mFramePosition + 0x1000) & -0x1000) >= 0x4000) {
                 CreateProjectile();
@@ -1290,7 +1290,7 @@ BOOL KoopaJr::AdvanceGuard() {
         }
         AdvanceVelocityY();
         AdvancePositionByAngle();
-        u32 v1 = func_ov000_020991f8();
+        u32 v1 = RefreshTileContactsClearVelocityY();
         if ((v1 & 1) == 0) {
             mVelocity.x = 0;
             mVelocity.y = 0;
@@ -1359,7 +1359,7 @@ BOOL KoopaJr::AdvanceGuardEnd() {
         }
         AdvanceVelocityY();
         AdvancePositionByAngle();
-        u32 v1 = func_ov000_020991f8();
+        u32 v1 = RefreshTileContactsClearVelocityY();
         if ((v1 & 1) == 0) {
             mVelocity.x = 0;
             mVelocity.y = 0;
@@ -1420,7 +1420,7 @@ BOOL KoopaJr::AdvanceKnockedUp() {
     } else if (mCurrentFuncStep != -1) {
         AdvanceVelocityY();
         AdvancePositionByAngle();
-        func_ov000_020991f8();
+        RefreshTileContactsClearVelocityY();
         if (mModel.mFrameIndexCounter.IsAtEnd() != 0) {
             SetCurrentFunc(&data_ov028_02141578);
         }
@@ -1448,7 +1448,7 @@ BOOL KoopaJr::AdvanceStunned() {
     } else {
         AdvanceVelocityY();
         AdvancePositionByAngle();
-        func_ov000_020991f8();
+        RefreshTileContactsClearVelocityY();
         if (mStunTimer != 0) {
             mStunTimer = mStunTimer - 1;
         }
@@ -1494,7 +1494,7 @@ BOOL KoopaJr::AdvanceHurtAfterStomp() {
     } else if (mCurrentFuncStep != -1) {
         AdvanceVelocityY();
         AdvancePositionByAngle();
-        func_ov000_020991f8();
+        RefreshTileContactsClearVelocityY();
         if (mPlayerReleaseTimer != 0) {
             mPlayerReleaseTimer = mPlayerReleaseTimer - 1;
             if (mPlayerReleaseTimer == 1) {
@@ -1562,7 +1562,7 @@ BOOL KoopaJr::AdvanceAnimationThenReady() {
     } else if (mCurrentFuncStep != -1) {
         AdvanceVelocityY();
         AdvancePositionByAngle();
-        func_ov000_020991f8();
+        RefreshTileContactsClearVelocityY();
         if (mModel.mFrameIndexCounter.IsAtEnd() != 0) {
             SetCurrentFunc(&data_ov028_021415b0);
             mAttackTimer = 0x20;
@@ -1605,7 +1605,7 @@ BOOL KoopaJr::AdvanceDefeatGroundContacts() {
                 mModel.StartAnimation(0xc, 0x40000000, 0x800, 0);
             }
         } else if (mEndStep == 1) {
-            if ((func_ov000_020991f8() & 1) != 0) {
+            if ((RefreshTileContactsClearVelocityY() & 1) != 0) {
                 if (mGroundContactCount == 0) {
                     mVelocity.y = 0x3000;
                 } else if (mGroundContactCount == 1) {
@@ -1626,7 +1626,7 @@ BOOL KoopaJr::AdvanceDefeatGroundContacts() {
                 mGroundContactCount = mGroundContactCount + 1;
             }
         } else if (mEndStep == 2) {
-            if ((func_ov000_020991f8() & 1) != 0) {
+            if ((RefreshTileContactsClearVelocityY() & 1) != 0) {
                 if (mModel.mFrameIndexCounter.IsAtEnd() != 0) {
                     v1 = 1;
                 }
@@ -1691,7 +1691,7 @@ BOOL KoopaJr::AdvanceAnimationAfterSignal() {
     } else if (mCurrentFuncStep != -1) {
         AdvanceVelocityY();
         AdvancePositionByAngle();
-        func_ov000_020991f8();
+        RefreshTileContactsClearVelocityY();
         if (mAttackTimer != 0) {
             mAttackTimer = mAttackTimer - 1;
         }
@@ -1737,7 +1737,7 @@ BOOL KoopaJr::AdvanceRotateToFaceRight() {
     } else if (mCurrentFuncStep != -1) {
         AdvanceVelocityY();
         AdvancePositionByAngle();
-        func_ov000_020991f8();
+        RefreshTileContactsClearVelocityY();
         if (TryFinishRotation(1) != 0) {
             SetCurrentFunc(&data_ov028_02141550);
         }
@@ -1760,7 +1760,7 @@ BOOL KoopaJr::AdvanceExitJumpStart() {
     } else if (mCurrentFuncStep != -1) {
         AdvanceVelocityY();
         AdvancePositionByAngle();
-        func_ov000_020991f8();
+        RefreshTileContactsClearVelocityY();
         if (mModel.mFrameIndexCounter.IsAtEnd() != 0) {
             SetCurrentFunc(&data_ov028_02141508);
         }

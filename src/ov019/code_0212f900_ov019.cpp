@@ -2007,7 +2007,7 @@ void Chorotank::ResolveContactWithPlayer(Collider *a, ReactiveObject *b) {
     u8 c;
     PlaneVector e;
     c = (a->mHalfOverlapColumns[0] & 0x80000000) >> 31 ^ 1;
-    s32 r = func_ov000_0209a80c(a, 0x480, 1, 1);
+    s32 r = ResolveStompContact(a, 0x480, 1, 1);
     if (r != 0) {
         b->mMoveSpeed = data_ov019_0213704c[c];
         if (r == 1) {

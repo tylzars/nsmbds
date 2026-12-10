@@ -67,7 +67,7 @@ u32 TileContact::ProbeSideTile(s32 columnOffset, s32 rowOffset, u32 requestFlags
         if (tileValue & 0x80000) {
             s = 2;
         }
-        func_ov000_0209e660(tileLeft, tileTop, tileValue & 0xff, s, side & 0xff, mOwnerSlot, GetOwnerGroup());
+        WriteTileAndBreakBlock(tileLeft, tileTop, tileValue & 0xff, s, side & 0xff, mOwnerSlot, GetOwnerGroup());
         if (GetOwnerGroup() == 1) {
             AddGaugeValueClamped(mOwnerSlot, 10);
         }
@@ -82,15 +82,15 @@ u32 TileContact::ProbeSideTile(s32 columnOffset, s32 rowOffset, u32 requestFlags
             return 0;
         }
         if (requestFlags & 0x400000) {
-            func_ov000_0209e7d0(tileLeft, tileTop, tileValue & 0xff, 0, side & 0xff, 0, mOwnerSlot, GetOwnerGroup());
+            ResolveTileStrike(tileLeft, tileTop, tileValue & 0xff, 0, side & 0xff, 0, mOwnerSlot, GetOwnerGroup());
             resultBits |= 0x80000000;
         }
     }
     if (tileValue & solidMask) {
         s = func_01ffe0e4_inline(tileValue, requestFlags);
         if (s != 0) {
-            if (func_ov000_0209e7d0(tileLeft, tileTop, tileValue & 0xff, 1, side & 0xff, 0, mOwnerSlot,
-                                    GetOwnerGroup()) != 0) {
+            if (ResolveTileStrike(tileLeft, tileTop, tileValue & 0xff, 1, side & 0xff, 0, mOwnerSlot,
+                                  GetOwnerGroup()) != 0) {
                 resultBits |= 0x80000000;
             }
             if (requestFlags & 0x4000000) {

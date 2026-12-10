@@ -152,7 +152,7 @@ void FSnake::func_ov023_0213e490() {
     Collider *p = mTrailColliders;
     Collider *q = p + 4;
     do {
-        p->func_ov000_020a4714();
+        p->ResetContactsKeepPrevBits();
         p++;
     } while (p < q);
 }

@@ -229,7 +229,7 @@ u32 func_0201e744(void) {
     s.mUnk_02 = gFlatItemIndex;
     s.mUnk_01 = gEntryId;
     w = *((u32 *) (&s));
-    func_ov000_020a183c(3, w);
+    RequestFadeOutAndEnableSubScreen(3, w);
     return 0;
 }
 

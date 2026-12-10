@@ -122,7 +122,7 @@ void UploadSubObjGraphicsAndPalette(void) {
     MIi_CpuCopyFast(gSubObjPaletteData, SUB_OBJ_PLTT_PTR, gSubObjPaletteSize);
 }
 
-void SubScreen::func_ov000_020bd1c0(s32 slot) {
+void SubScreen::AdvanceBySelectionStateAndCopyState(s32 slot) {
     switch (gSelectionScreenState) {
         case 1:
             AdvanceScrollGrowHideBgsSetOffsets();
@@ -143,7 +143,7 @@ void SubScreen::func_ov000_020bd1c0(s32 slot) {
     gSubScreenStateBySlot[slot] = gSelectionScreenState;
 }
 
-void SubScreen::func_ov000_020bd180(s32 slot) {
+void SubScreen::AdvanceRowsOrScrollAndCopyState(s32 slot) {
     if (gSelectionScreenState == 3) {
         AdvanceRowOffsetsToZero();
     } else {
@@ -624,12 +624,10 @@ void TileMapView::ResetSlot(Vector *b, s32 c, BOOL d) {
     mUnk_7244[c].mUnk_18 = mUnk_7244[c].mUnk_08;
     mUnk_7244[c].mUnk_1c = mUnk_7244[c].mUnk_0c;
     k = data_ov000_020cae60[c][1] - data_ov000_020cae60[c][0];
-    k = MUL_FIXED12_ROUNDED(k,
-                            data_ov000_020c7b48[mBg1Layers[c].mHorizontalMode & BG_LAYER_MODE_PARALLAX_INDEX_MASK]);
+    k = MUL_FIXED12_ROUNDED(k, data_ov000_020c7b48[mBg1Layers[c].mHorizontalMode & BG_LAYER_MODE_PARALLAX_INDEX_MASK]);
     mBg1ParallaxLimit[c] = k;
     k = data_ov000_020cae60[c][1] - data_ov000_020cae60[c][0];
-    k = MUL_FIXED12_ROUNDED(k,
-                            data_ov000_020c7b48[mBg3Layers[c].mHorizontalMode & BG_LAYER_MODE_PARALLAX_INDEX_MASK]);
+    k = MUL_FIXED12_ROUNDED(k, data_ov000_020c7b48[mBg3Layers[c].mHorizontalMode & BG_LAYER_MODE_PARALLAX_INDEX_MASK]);
     mBg3ParallaxLimit[c] = k;
     if (c == gCurrentSlot) {
         ResetBg1Layer(c);
@@ -1169,7 +1167,7 @@ s32 TileMapViewProcess::AdvanceOnExecute() {
     return 1;
 }
 
-s32 func_ov000_020baa2c(u32 a) {
+s32 GetRectPaletteIndex(u32 a) {
     u16 v;
 
     v = GetBg1EntryOrFirst(GetRectBg1BackgroundId(a))->mScreenIndex;

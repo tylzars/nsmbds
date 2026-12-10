@@ -2212,7 +2212,7 @@ BOOL SlotPlayer::AdvancePowerGrow() {
             StartPowerRevert(mCharacterModel.GetAnimationFrameIndexFixed());
             return 1;
         }
-        func_ov000_0209ab04(4, mOwnerSlot);
+        AddScoreAboveSlotPlayer(4, mOwnerSlot);
         SetColorTimer(mOwnerSlot, 0x348);
         RequestSoundForCurrentSlot(3);
         FinishPowerChange();
@@ -5287,7 +5287,7 @@ void SlotPlayer::StartDeath() {
     RequestPauseOtherSlotObjects();
     data_02088b8c[slot] = 1;
     if (func_02020570(slot) > 1) {
-        ((ReactiveObject *) this)->func_ov000_0209e13c(1, 0);
+        ((ReactiveObject *) this)->RemoveCoinsCreateSecondPickupCoin(1, 0);
     }
     mPower = 0;
 }
@@ -8778,7 +8778,7 @@ BOOL SlotPlayer::AdvanceGroundPound(s32 b) {
                             switch (mPower) {
                                 case SLOT_PLAYER_STATE_POWER_GIANT:
                                     StartShakeOnSlotAndMatchingOther(2, mContainingRectId, mOwnerSlot);
-                                    func_ov000_0209e038();
+                                    CreateRandomViewTopObjectCreator();
                                     if (data_ov000_020ca2b0 == 0) {
                                         StartSoundStacked(0x14e, &mPos);
                                     }
@@ -9527,7 +9527,7 @@ BOOL SlotPlayer::AdvanceKnockBackLight(s32 b) {
     switch (mCurrentFuncStep) {
         case 0:
             mCurrentFuncStep++;
-            ((ReactiveObject *) this)->func_ov000_0209e13c(0, 0);
+            ((ReactiveObject *) this)->RemoveCoinsCreateSecondPickupCoin(0, 0);
             UnlinkObjectIfLinked();
             mUnk_77c |= 2;
             mUnk_780 |= 0x400;
@@ -9662,7 +9662,7 @@ BOOL SlotPlayer::AdvanceKnockBackHeavy(s32 b) {
                 mVelocity.y = 0x2000;
                 v1 = 0;
             }
-            ((ReactiveObject *) this)->func_ov000_0209e13c(0, v1);
+            ((ReactiveObject *) this)->RemoveCoinsCreateSecondPickupCoin(0, v1);
             if (func_ov010_021103b8_inline1() != 0) {
                 if (func_ov010_021103b8_inline2(this) == 0) {
                     mSecondInvulnerableTimer = 2;
@@ -15066,7 +15066,7 @@ BOOL SlotPlayer::TryStartDamageReaction(s32 b, s32 c, s32 d, s32 e) {
                 if (v2 == 0 || v2 == 4) {
                     SetActionFunc(func_ov010_02119b24_inline3(), 0);
                 } else {
-                    ((ReactiveObject *) this)->func_ov000_0209e13c(0, 0);
+                    ((ReactiveObject *) this)->RemoveCoinsCreateSecondPickupCoin(0, 0);
                     RequestPowerOneForListedPowers();
                     if (e == 1) {
                         StartKnockBack((SlotPlayer *) b, c, d);
@@ -16339,7 +16339,7 @@ BOOL SlotPlayer::TryApplyBlueShellSlideSpeed(s32 b, s32 c) {
             return 1;
         case 2:
             if (c != 0) {
-                ((ReactiveObject *) this)->func_ov000_0209e13c(0, 0);
+                ((ReactiveObject *) this)->RemoveCoinsCreateSecondPickupCoin(0, 0);
                 mTargetSpeed = 0;
                 mMoveSpeed = mMoveSpeed >> 1;
                 if (func_ov010_021007b4_inline(this, func_ov010_02111180_inline10()) == 0) {

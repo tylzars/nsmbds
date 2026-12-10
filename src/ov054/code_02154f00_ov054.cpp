@@ -118,7 +118,7 @@ BOOL JumpStep::UpdateCompressAndCarry() {
     }
     if (mIsCompressing == 0 && mCompressTimer == 0 && mCatchTimer == 0 &&
         (u16) (mCollider.mContactCategoryBits & 1) != 0) {
-        if (TryStartBeingCarriedBy(func_ov000_020a3d68(&mCollider)) != 0) {
+        if (TryStartBeingCarriedBy(GetContactSlotPlayer(&mCollider)) != 0) {
             mCollider.mParams.mContactCallback = 0;
             SetCurrentFunc(&gJumpStepNopFuncEntry);
         }
@@ -201,7 +201,7 @@ BOOL JumpStep::AdvanceCompressAndLaunch() {
         }
         AdvanceVelocityY();
         AdvancePositionByAngle();
-        if ((func_ov000_020991f8() & 1) != 0) {
+        if ((RefreshTileContactsClearVelocityY() & 1) != 0) {
             mWasOnGround = 1;
             mHasSavedSurfaceVelocityX = 0;
             mVelocity.x = 0;
@@ -279,7 +279,7 @@ BOOL JumpStep::AdvanceThrownReverseKeepSpeedState() {
     AdvancePositionByAngle();
     RefreshSurfaceVelocity();
     mMainTileContact.RefreshContactFlags(mMainTileContact.mContactFlags);
-    func_ov000_02099040();
+    RefreshSideContactsByMove();
     if (IsPushedIntoSurface() != 0) {
         AddScoreAtOffsetUnlessTwoSlots(1, 0, 0x18000, mOwnerSlot);
         BurstAndRequestEnd();
@@ -339,7 +339,7 @@ void JumpStep::StopBeingCarried() {
 void JumpStep::StartBeingThrown() {
     RefreshSurfaceVelocity();
     mMainTileContact.RefreshContactFlags(mMainTileContact.mContactFlags);
-    func_ov000_02099040();
+    RefreshSideContactsByMove();
 }
 
 void JumpStep::StopBeingThrown() {

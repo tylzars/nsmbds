@@ -161,7 +161,7 @@ BOOL Met::AdvanceMoveOnGround(s32 a) {
         AdvancePositionByAngle();
         RefreshSurfaceVelocity();
         mMainTileContact.RefreshContactFlags(mMainTileContact.mContactFlags);
-        func_ov000_02099040();
+        RefreshSideContactsByMove();
         if ((mMainTileContact.mContactFlags & TILE_CONTACT_TOP_MASK) != 0) {
             mVelocity.y = 0;
         }
@@ -386,7 +386,7 @@ BOOL Met::AdvanceUpsideDownUntilRecovered(s32 a) {
         AdvancePositionByAngle();
         RefreshSurfaceVelocity();
         mMainTileContact.RefreshContactFlags(mMainTileContact.mContactFlags);
-        func_ov000_02099040();
+        RefreshSideContactsByMove();
         if ((mMainTileContact.mContactFlags & TILE_CONTACT_TOP_MASK) != 0) {
             DecayVelocityOnGround(0x300, 0x800, 0x800);
         }
@@ -422,7 +422,7 @@ BOOL Met::AdvanceFlipFacingAndRotateYaw(s32 a) {
         AdvancePositionByAngle();
         RefreshSurfaceVelocity();
         mMainTileContact.RefreshContactFlags(mMainTileContact.mContactFlags);
-        func_ov000_02099040();
+        RefreshSideContactsByMove();
         if (mModelKind == 0) {
             if ((mMainTileContact.mContactFlags & TILE_CONTACT_TOP_MASK) != 0) {
                 mVelocity.y = 0;
@@ -536,7 +536,7 @@ void Met::ResolveContactWithPlayer(Collider *collider, ReactiveObject *otherObje
         }
     }
 hit: {
-    s32 contactKind = func_ov000_0209a80c(collider, 0x480, 1, 0);
+    s32 contactKind = ResolveStompContact(collider, 0x480, 1, 0);
     if (contactKind != 0) {
         if (contactKind != 1) {
             return;

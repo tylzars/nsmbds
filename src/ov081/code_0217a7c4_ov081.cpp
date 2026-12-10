@@ -263,7 +263,7 @@ BOOL Pakkun::AdvanceNormalState() {
     mCollider.mParams.mOffsetX = v1;
     mCollider.mParams.mOffsetY = v2;
     RequestEndIfOutOfBounds(0);
-    mUnk_4a4.func_ov000_020a4714();
+    mUnk_4a4.ResetContactsKeepPrevBits();
     return TRUE;
 }
 

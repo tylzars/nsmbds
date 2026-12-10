@@ -77,7 +77,7 @@ void ThrowingBros::ResolveContactWithPlayer(Collider *collider, ReactiveObject *
     if (mBehaviorState == 2) {
         return;
     }
-    s32 stompResult = func_ov000_0209a80c(collider, 0x480, 1, 0);
+    s32 stompResult = ResolveStompContact(collider, 0x480, 1, 0);
     if (stompResult != 0) {
         if (stompResult == 2) {
             return;

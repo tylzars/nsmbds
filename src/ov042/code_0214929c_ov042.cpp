@@ -134,7 +134,7 @@ void Killer::ResolveContactWithPlayer(Collider *collider, ReactiveObject *other)
     }
     BOOL proceed = 0;
     if (collider == &mCollider) {
-        s32 contactResult = func_ov000_0209a80c(collider, 0x480, 1, 0);
+        s32 contactResult = ResolveStompContact(collider, 0x480, 1, 0);
         if (contactResult != 0) {
             if (contactResult != 2) {
                 RequestStomp(other);
@@ -261,7 +261,7 @@ BOOL Killer::TryResolveSlopeLineContacts() {
         if (seen == 1) {
             if (kindOneObject->mUnk_778 & PLAYER_FLAG_GROUND_POUND_DIVE) {
                 if (kindOneObject->mPower == SLOT_PLAYER_STATE_POWER_TINY) {
-                    func_ov000_0209a5bc(kindOneObject, 0x480, 0);
+                    ResolvePlayerStomp(kindOneObject, 0x480, 0);
                     Killer::ReactToStomp();
                 } else {
                     mOwnerSlot = kindOneObject->mOwnerSlot;
@@ -287,7 +287,7 @@ BOOL Killer::TryResolveSlopeLineContacts() {
                 data_ov000_020ca290 = 4;
                 return 1;
             }
-            func_ov000_0209a5bc(kindOneObject, 0x480, 0);
+            ResolvePlayerStomp(kindOneObject, 0x480, 0);
         }
         if (kindTwoObject->mKindNumber == PROCESS_KIND_CONTENT_OBJECT) {
             return 0;
@@ -586,7 +586,7 @@ BOOL Killer::AdvanceNormalState() {
     if (mHasSlopeLineAndCollider != 0) {
         PointLine *lineObject = &mSlopeLine;
         lineObject->RefreshPointsFromOwner();
-        mSecondCollider.func_ov000_020a4714();
+        mSecondCollider.ResetContactsKeepPrevBits();
     }
     RequestEndIfOutOfBounds(0);
     return 1;

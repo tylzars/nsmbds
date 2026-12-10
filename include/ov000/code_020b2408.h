@@ -271,7 +271,7 @@ public:
     void ApproachBottomScrollBound(Unk01fffe10B *b, s32 c, u32 d, s32 e);
     void ApproachTopScrollBound(Unk01fffe10B *b, s32 c, u32 d, s32 e);
     void RefreshPointAttribute(Unk01fffe10B *b);
-    s32 func_ov000_020b303c(s32 b, s32 c, s32 d);
+    s32 ComputeValueTowardTarget(s32 b, s32 c, s32 d);
     void SuspendOrResumeMinVerticalTarget(u32 b);
     u32 GetAttributePageIndex(u16 b, u16 c);
     void StopOrResetDmaChannels();

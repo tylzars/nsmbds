@@ -105,7 +105,7 @@ BOOL ModelProjectile::ApplyThirdKindContact() {
     s16 angle;
     u16 colliderBits;
     Collider *collider = &gModelProjectileCollider;
-    collider->func_ov000_020a4714();
+    collider->ResetContactsKeepPrevBits();
     angle = mRotation.mAngleZ;
     if (angle < 0) {
         angle = -angle;
@@ -116,8 +116,8 @@ BOOL ModelProjectile::ApplyThirdKindContact() {
         colliderBits = collider->func_ov000_020a445c(&mPos, &data_ov010_02121e28, 0, 0);
     }
     if ((colliderBits & 1) != 0) {
-        SlotPlayer *object = func_ov000_020a3d68(collider);
-        if (func_ov000_02098dd8(mPos.y, collider, collider->mContactSlot) != 0) {
+        SlotPlayer *object = GetContactSlotPlayer(collider);
+        if (IsColliderOffViewTop(mPos.y, collider, collider->mContactSlot) != 0) {
             return 0;
         }
         if (object != 0) {

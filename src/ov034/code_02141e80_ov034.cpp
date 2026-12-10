@@ -335,7 +335,7 @@ void NetNokonoko::ReactToStomp() {
 
 void NetNokonoko::ResolveContactWithPlayer(Collider *a, ReactiveObject *b) {
     s32 v1 = a->mHalfOverlapColumns[0];
-    s32 v2 = func_ov000_0209a80c(a, 0x480, 1, 0);
+    s32 v2 = ResolveStompContact(a, 0x480, 1, 0);
     if (v2 != 0) {
         if (v2 == 1) {
             SetOwnerSlot(b->mOwnerSlot);
@@ -425,7 +425,7 @@ void ResolveNetNokonokoContact(Collider *a, Collider *b) {
     if (q->mGroup != 1) {
         return;
     }
-    if (func_ov000_02098dd8(p->mPos.y, a, q->mOwnerSlot)) {
+    if (IsColliderOffViewTop(p->mPos.y, a, q->mOwnerSlot)) {
         return;
     }
     if (p->mSlotContactBlockRemaining[q->mOwnerSlot] != 0) {

@@ -227,7 +227,7 @@ BOOL Bombhei::AdvanceMoveUntilWall(s32 handlerArg) {
             mVelocity.y = 0;
         }
         mMainTileContact.RefreshContactFlags(mMainTileContact.mContactFlags);
-        func_ov000_02099040();
+        RefreshSideContactsByMove();
         if ((mMainTileContact.mContactFlags & (0x15 << mFacing)) != 0) {
             SetCurrentFunc(func_ov042_0214bcec_inline32(), 0);
             return 1;
@@ -253,7 +253,7 @@ BOOL Bombhei::AdvanceFlipFacingAndRotate(s32 handlerArg) {
             mVelocity.y = 0;
         }
         mMainTileContact.RefreshContactFlags(mMainTileContact.mContactFlags);
-        func_ov000_02099040();
+        RefreshSideContactsByMove();
         s16 yaw = mRotation.mAngleY;
         if (yaw == data_ov000_020c4ec8[mFacing]) {
             SetCurrentFunc(mPrevFunc, 0);
@@ -294,7 +294,7 @@ BOOL Bombhei::AdvanceMoveAndCountFuse(s32 handlerArg) {
                 }
             }
             mMainTileContact.RefreshContactFlags(mMainTileContact.mContactFlags);
-            func_ov000_02099040();
+            RefreshSideContactsByMove();
         }
         if (TryExpireFuse() != 0) {
             SetCurrentFunc(func_ov042_0214bcec_inline31(), 0);
@@ -338,7 +338,7 @@ BOOL Bombhei::AdvanceSlideAndHalveAtWalls(s32 handlerArg) {
             }
         }
         mMainTileContact.RefreshContactFlags(contactBits);
-        func_ov000_02099040();
+        RefreshSideContactsByMove();
         if ((mMainTileContact.mContactFlags & (0x15 << mFacing)) != 0) {
             mFacing ^= 1;
             mRotation.mAngleY = data_ov000_020c4ec8[mFacing];
@@ -361,7 +361,7 @@ void Bombhei::StartBeingCarried() {
     mBombheiNsbmdAndNsbca.StartAnimation(0, 0, 0x800, 0);
     mCollider.mParams.mCategoryMask = mCollider.mParams.mCategoryMask | 0x100;
     mCollider.mParams.mSecondCategory = 10;
-    mCollider.mParams.mContactCallback = func_ov000_0209997c;
+    mCollider.mParams.mContactCallback = ResolveCarriedContact;
 }
 
 void Bombhei::StopBeingCarried() {
@@ -436,7 +436,7 @@ BOOL Bombhei::AdvanceMoveAndReverseAtWalls(s32 a) {
         s32 contactBits = RefreshSurfaceVelocity();
         DecayVelocityOnGround(0x300, 0x800, 0x800);
         mMainTileContact.RefreshContactFlags(contactBits);
-        func_ov000_02099040();
+        RefreshSideContactsByMove();
         u8 facingBit = mFacing;
         if ((mMainTileContact.mContactFlags & (0x15 << facingBit)) != 0) {
             mFacing = facingBit ^ 1;
@@ -679,7 +679,7 @@ hit: {
     return;
 }
 miss:
-    s32 contactResult = func_ov000_0209a80c(collider, 0x480, 1, 0);
+    s32 contactResult = ResolveStompContact(collider, 0x480, 1, 0);
     if (contactResult != 0) {
         if (contactResult != 1) {
             return;
@@ -893,7 +893,7 @@ void ResolveExplosionContact(Collider *ownCollider, Collider *otherCollider) {
             StartSoundId(SE_EMY_KAME_HIT_7, &other->mPos);
         }
     } else if (other->mGroup == 1) {
-        if (func_ov000_02098dd8(bomb->mPos.y, ownCollider, other->mOwnerSlot) != 0) {
+        if (IsColliderOffViewTop(bomb->mPos.y, ownCollider, other->mOwnerSlot) != 0) {
             return;
         }
         other->func_v25(bomb, 0, 0x4000, 0);
@@ -951,7 +951,7 @@ void ResolveMovingContact(Collider *ownCollider, Collider *otherCollider) {
         }
         ownCollider->mDisabledBits = ownCollider->mDisabledBits | COLLIDER_DISABLED_UNTIL_CONTACTS_CLEARED;
     } else if (other->mGroup == 1) {
-        if (func_ov000_02098dd8(bomb->mPos.y, ownCollider, other->mOwnerSlot) != 0) {
+        if (IsColliderOffViewTop(bomb->mPos.y, ownCollider, other->mOwnerSlot) != 0) {
             return;
         }
         if (bomb->mSlotContactBlockRemaining[other->mOwnerSlot] != 0) {
@@ -1042,7 +1042,7 @@ void ResolveSlidingContact(Collider *ownCollider, Collider *otherCollider) {
             StartSoundId(SE_EMY_KAME_HIT_7, &bomb->mPos);
         }
     } else if (other->mGroup == 1) {
-        if (func_ov000_02098dd8(bomb->mPos.y, ownCollider, other->mOwnerSlot) != 0) {
+        if (IsColliderOffViewTop(bomb->mPos.y, ownCollider, other->mOwnerSlot) != 0) {
             return;
         }
         if (bomb->mSlotContactBlockRemaining[other->mOwnerSlot] != 0) {

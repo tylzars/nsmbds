@@ -760,7 +760,7 @@ void Jugem::ResolveContactWithPlayer(Collider *collider, ReactiveObject *otherOb
         if (mScale.x <= 0x800) {
             return;
         }
-        s32 contactKind = func_ov000_0209a80c(collider, 0x480, 1, 0);
+        s32 contactKind = ResolveStompContact(collider, 0x480, 1, 0);
         if (contactKind == 0) {
             return;
         }
@@ -777,7 +777,7 @@ void Jugem::ResolveContactWithPlayer(Collider *collider, ReactiveObject *otherOb
     if (func_ov066_02176c28_inlineB(&mCurrentFunc, data_ov066_02178a80_inline())) {
         return;
     }
-    s32 contactKind = func_ov000_0209a80c(collider, 0x480, 1, 0);
+    s32 contactKind = ResolveStompContact(collider, 0x480, 1, 0);
     if (contactKind != 0) {
         if (contactKind != 1) {
             return;
@@ -929,7 +929,7 @@ void Jugem::ReactToEnemyContact() {
 }
 
 void Jugem::ReactToProjectile() {
-    func_ov000_0209d694();
+    CreateCoinAtCenter();
     AddScoreAtOffsetUnlessTwoSlots(4, 0, 0x18000, mOwnerSlot);
     StartSoundId(SE_EMY_KAME_KERU, &mPos);
     StartBodyFall();

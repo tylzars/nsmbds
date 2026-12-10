@@ -69,7 +69,8 @@ void RotatingBlock::AdvanceCurrentFuncOrDefault() {
 
 void RotatingBlock::CreateContent() {
     Vector v1(mPos.x, mPos.y - 0x8000, 0);
-    func_ov000_0209e49c(&v1, gRotatingBlockContentKinds[mContentIndex], mStrikerSlot, mStrikeKind << 18, 0, 0);
+    CreateContentObjectBySlotSide(&v1, gRotatingBlockContentKinds[mContentIndex], mStrikerSlot, mStrikeKind << 18, 0,
+                                  0);
     if (mContentIndex == 3) {
         gTileMapView->MarkTileChanged(mTilePos.mX, mTilePos.mY);
     }
@@ -92,7 +93,7 @@ BOOL RotatingBlock::ResolveContacts() {
             mStrikerSlot = v1;
             v2 = mUnk_410;
         }
-        func_ov000_0209eefc(mPos.x, mPos.y, v2, 0, 1, mStrikerSlot, data_ov054_0216c108[mIsStopped]);
+        CreateTimedBumpAndAddScore(mPos.x, mPos.y, v2, 0, 1, mStrikerSlot, data_ov054_0216c108[mIsStopped]);
         AddGaugeValueClamped(mStrikerSlot, 10);
         this->RequestEnd();
         return FALSE;

@@ -631,7 +631,7 @@ BOOL Bakubaku::AdvanceNormalState() {
     UpdateSecondColliderOffset();
     RequestEndIfOutOfBounds(0);
     UpdateColliderFromNodePos();
-    mSecondCollider.func_ov000_020a4714();
+    mSecondCollider.ResetContactsKeepPrevBits();
     return 1;
 }
 

@@ -127,7 +127,7 @@ void Bosspuku::ResolveContactWithPlayer(Collider *a, ReactiveObject *b) {
             if (p->mPower == SLOT_PLAYER_STATE_POWER_TINY) {
                 mStompSoundId = -1;
             }
-            r = func_ov000_0209a80c(a, 0x480, 1, 1);
+            r = ResolveStompContact(a, 0x480, 1, 1);
             mStompSoundId = k;
         }
         if (r == 1) {

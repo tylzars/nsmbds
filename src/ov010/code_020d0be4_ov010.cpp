@@ -367,7 +367,7 @@ void ContentObject::StorePowerIfStoredAllows(s32 slotIndex, u8 power, u32 stored
     if (slotIndex == gCurrentSlot) {
         StartSoundId(SE_SYS_STOCK_ITEM, 0);
     }
-    func_ov000_0209ab04(4, slotIndex);
+    AddScoreAboveSlotPlayer(4, slotIndex);
 }
 
 BOOL ContentObject::TryGiveToPlayer() {
@@ -441,9 +441,9 @@ BOOL ContentObject::TryGiveToPlayer() {
             if (giveResult != 0) {
                 if (giveResult != 3) {
                     if (giveResult == 1) {
-                        func_ov000_0209ab04(4, slotIndex);
+                        AddScoreAboveSlotPlayer(4, slotIndex);
                     } else {
-                        func_ov000_0209ab04(8, slotIndex);
+                        AddScoreAboveSlotPlayer(8, slotIndex);
                     }
                 }
                 this->RequestEnd();
@@ -760,7 +760,7 @@ BOOL ContentObject::AdvanceFallAndStay() {
         this->AdvancePositionByAngle();
         AdvanceHoldTimer();
         if (mHolding == 0) {
-            u32 contactBits = this->func_ov000_020991f8();
+            u32 contactBits = this->RefreshTileContactsClearVelocityY();
             if (contactBits & 1) {
                 mVelocity.y = 0;
                 mVelocity.x = 0;
@@ -813,7 +813,7 @@ BOOL ContentObject::AdvanceRun() {
         this->AdvancePositionByAngle();
         AdvanceHoldTimer();
         if (mHolding == 0) {
-            u32 contactBits = this->func_ov000_020991f8();
+            u32 contactBits = this->RefreshTileContactsClearVelocityY();
             if (contactBits & 1) {
                 if (mStartKind == 4 || mStartVariant == 1) {
                     mVelocity.x = gRunSpeedByFacing[mFacing];
@@ -896,7 +896,7 @@ BOOL ContentObject::AdvanceRunAndJump() {
     } else {
         this->AdvanceVelocityY();
         this->AdvancePositionByAngle();
-        u32 contactBits = this->func_ov000_020991f8();
+        u32 contactBits = this->RefreshTileContactsClearVelocityY();
         if (contactBits & 1) {
             if (mUnk_3ea == 0) {
                 mVelocity.y = 0x4000;
@@ -969,7 +969,7 @@ BOOL ContentObject::AdvanceRunAfterAnimation() {
                 mCollider.AddToColliderList();
                 mStartKind = 1;
             }
-            u32 contactBits = this->func_ov000_020991f8();
+            u32 contactBits = this->RefreshTileContactsClearVelocityY();
             if (this->IsPushedIntoSurface() != 0) {
                 CreateEmittersSoundAndRequestEnd();
                 return 1;
@@ -1529,7 +1529,7 @@ BOOL ContentObject::AdvanceFlyUntilPlayerContact() {
             GetObjectBySlot(currentSlot);
             if (mPowerTableIndex == 4) {
                 if (func_02020240(currentSlot) == 5) {
-                    func_ov000_0209ab04(4, currentSlot);
+                    AddScoreAboveSlotPlayer(4, currentSlot);
                     StartSoundId(SE_SYS_STOCK_ITEM, 0);
                 } else {
                     func_ov000_020bffdc(currentSlot, 5);
@@ -1737,7 +1737,7 @@ BOOL ContentObject::TryInitOnCreate() {
     if (mKind == 0 || mKind == 6 || mKind == 13) {
         mScaleStep = 0;
     }
-    mTexPlttBaseIndex = func_ov000_020baa2c(mContainingRectId);
+    mTexPlttBaseIndex = GetRectPaletteIndex(mContainingRectId);
     if (mMode == 18) {
         mScale.x = 0x1000;
         mScale.y = 0x1000;

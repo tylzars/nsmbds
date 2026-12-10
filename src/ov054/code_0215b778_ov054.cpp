@@ -270,7 +270,7 @@ BOOL FlyingRandomBlock::TryCreateContent(s32 a) {
             contentPosition.y = contentPosition.y - 0x3000;
             contentPosition.z = contentPosition.z - 0x4000;
         }
-        func_ov000_0209e49c(&contentPosition, v5, mStrikerSlot, a, 0, 1);
+        CreateContentObjectBySlotSide(&contentPosition, v5, mStrikerSlot, a, 0, 1);
     } else {
         u32 v6 = 0x50000000;
         if (a != 0x80000) {
@@ -278,7 +278,7 @@ BOOL FlyingRandomBlock::TryCreateContent(s32 a) {
                 v6 = 0x60000000;
             }
         }
-        func_ov000_0209e3f8(&contentPosition, v5, mStrikerSlot, v6, v4);
+        CreateContentObjectWithSound(&contentPosition, v5, mStrikerSlot, v6, v4);
     }
     RemoveMatchingRoamingEntry(1);
     return 1;

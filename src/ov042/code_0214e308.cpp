@@ -316,7 +316,7 @@ BOOL Togezo::AdvanceRollAndReflect() {
         AdvancePositionByAngle();
         RefreshSurfaceVelocity();
         mMainTileContact.RefreshContactFlags(mMainTileContact.mContactFlags);
-        func_ov000_02099040();
+        RefreshSideContactsByMove();
         if ((mUndersideBounds.mFlags & 0xc0000000) != 0) {
             if (mMainTileContact.mContactFlags != 0) {
                 mMainTileContact.mContactFlags = 0;
@@ -426,7 +426,7 @@ BOOL Togezo::AdvanceMoveUntilWallOrTile() {
         AdvancePositionByAngle();
         RefreshSurfaceVelocity();
         mMainTileContact.RefreshContactFlags(mMainTileContact.mContactFlags);
-        func_ov000_02099040();
+        RefreshSideContactsByMove();
         if ((mMainTileContact.mContactFlags & TILE_CONTACT_TOP_MASK) != 0) {
             mVelocity.y = 0;
             if (mTimer != 0) {
@@ -514,7 +514,7 @@ BOOL Togezo::AdvanceUpsideDownUntilRecovered() {
         AdvancePositionByAngle();
         RefreshSurfaceVelocity();
         mMainTileContact.RefreshContactFlags(mMainTileContact.mContactFlags);
-        func_ov000_02099040();
+        RefreshSideContactsByMove();
         if ((mMainTileContact.mContactFlags & TILE_CONTACT_TOP_MASK) != 0) {
             DecayVelocityOnGround(0x300, 0x800, 0x800);
         }
@@ -590,7 +590,7 @@ BOOL Togezo::AdvanceMoveAlongCeiling() {
             return 1;
         }
         mIsFlippingFacing = 0;
-        if (func_ov000_02099040() != 0) {
+        if (RefreshSideContactsByMove() != 0) {
             mVerticalAcceleration = 0;
             mIsFlippingFacing = 1;
             SetCurrentFunc(func_ov042_0214e308_inline28());
@@ -641,7 +641,7 @@ void Togezo::StartSlideFromStriker(ReactiveObject *striker) {
     mTargetVelocity.z = 0;
     mCollider.mParams.mCategoryMask = mCollider.mParams.mCategoryMask | 0x140;
     mCollider.mParams.mSecondCategory = 10;
-    mCollider.mParams.mContactCallback = func_ov000_02099b6c;
+    mCollider.mParams.mContactCallback = ResolveSlideOrThrownContact;
     mUndersideBounds.mFlags = mUndersideBounds.mFlags | 0x2400000;
     mSideBounds.mFlags = mSideBounds.mFlags | 0x2400000;
     Unk021526e0Fn kindFourFunc = GetMoveAlongCeilingFunc();
@@ -792,7 +792,7 @@ BOOL Togezo::AdvanceFlipFacingAndRotateYaw() {
             AdvancePositionByAngle();
             RefreshSurfaceVelocity();
             mMainTileContact.RefreshContactFlags(mMainTileContact.mContactFlags);
-            func_ov000_02099040();
+            RefreshSideContactsByMove();
             if ((mMainTileContact.mContactFlags & TILE_CONTACT_TOP_MASK) != 0) {
                 mVelocity.y = 0;
             }
@@ -812,7 +812,7 @@ BOOL Togezo::AdvanceFlipFacingAndRotateYaw() {
             AdvancePositionByAngle();
             RefreshSurfaceVelocity();
             mMainTileContact.RefreshContactFlags(mMainTileContact.mContactFlags);
-            func_ov000_02099040();
+            RefreshSideContactsByMove();
             if ((mMainTileContact.mContactFlags & TILE_CONTACT_TOP_MASK) != 0) {
                 mVelocity.y = 0;
                 if ((s32) data_02088b94[2] > 0) {
@@ -866,7 +866,7 @@ BOOL Togezo::AdvanceRotatePitchDown() {
         AdvancePositionByAngle();
         RefreshSurfaceVelocity();
         mMainTileContact.RefreshContactFlags(mMainTileContact.mContactFlags);
-        func_ov000_02099040();
+        RefreshSideContactsByMove();
         mIsInFlaggedTileOrBelowLimit = IsInFlaggedTileOrBelowLimit(mPos.x, mPos.y + 0x6000, 0, -1);
         if (mIsInFlaggedTileOrBelowLimit != 0) {
             if (mWasInFlaggedTileOrBelowLimit == 0) {
@@ -924,7 +924,7 @@ BOOL Togezo::AdvanceRotatePitchUp() {
         AdvancePositionByAngle();
         RefreshSurfaceVelocity();
         mMainTileContact.RefreshContactFlags(mMainTileContact.mContactFlags);
-        func_ov000_02099040();
+        RefreshSideContactsByMove();
         if (IsInFlaggedTileOrBelowLimit(mPos.x, mPos.y + 0x6000, 0, -1) != 0) {
             SetCurrentFunc(func_ov042_0214e308_inline26());
             return 1;

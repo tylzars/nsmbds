@@ -351,7 +351,7 @@ BOOL func_ov054_021634f4(Collider *a, Collider *b) {
     s32 y;
     UnkStruct_020030d8 *c;
     if (v1->mGroup == 1) {
-        if (func_ov000_02098dd8(v2->mPos.y, a, v1->mOwnerSlot) != 0) {
+        if (IsColliderOffViewTop(v2->mPos.y, a, v1->mOwnerSlot) != 0) {
             return 1;
         }
         if (func_ov054_021634f4_inline(v1) || func_ov054_021634f4_inline2(v1)) {

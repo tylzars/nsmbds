@@ -362,7 +362,7 @@ void Gesso::RecordHeadAndPlaceSegments() {
     mAnimationIndexHistory[mAnimationHistoryIndices[0]] = mGessoNsbmdAndNsbca[0].mAnimationIndex;
     mFramePositionHistory[mAnimationHistoryIndices[0]] = mGessoNsbmdAndNsbca[0].mFrameIndexCounter.mFramePosition;
     for (s32 i = 0; i < mSegmentCount; i++) {
-        mSegmentColliders[i].func_ov000_020a4714();
+        mSegmentColliders[i].ResetContactsKeepPrevBits();
         UnkStruct_02003080 *segmentEntry = &mPosHistory[mPositionHistoryIndices[i]];
         mSegmentPositions[i].x = segmentEntry->x;
         mSegmentPositions[i].y = segmentEntry->y;
@@ -499,7 +499,7 @@ void ResolveGessoContact(Collider *gessoCollider, Collider *otherCollider) {
     u8 segmentIndex = gessoCollider->mUnk_9c;
     gessoCollider->mDisabledBits = gessoCollider->mDisabledBits | COLLIDER_DISABLED_UNTIL_CONTACTS_CLEARED;
     if (other->mGroup == 1) {
-        if (func_ov000_02098dd8(gesso->mPos.y, gessoCollider, other->mOwnerSlot) != 0) {
+        if (IsColliderOffViewTop(gesso->mPos.y, gessoCollider, other->mOwnerSlot) != 0) {
             return;
         }
         if (func_0213f5fc_inline(((SlotPlayer *) other)->mPower, SLOT_PLAYER_STATE_POWER_GIANT)) {

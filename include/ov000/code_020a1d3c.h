@@ -61,7 +61,7 @@ public:
 };
 
 void CreateLinesCanvasForMenuPage(void);
-void func_ov000_020a183c(s32 a, u32 b);
+void RequestFadeOutAndEnableSubScreen(s32 a, u32 b);
 void func_ov000_020a189c(u32 a);
 void StartScrollGrow(void);
 void ShutDownConnection(void);

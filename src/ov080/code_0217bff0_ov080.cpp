@@ -75,7 +75,7 @@ void Gamaguchi::ResolveContactWithPlayer(Collider *a, ReactiveObject *b) {
     if (func_ov080_0217c5f8_inline(mCurrentFuncEntry, &data_ov080_0217db40)) {
         v3 = TRUE;
     }
-    s32 v1 = func_ov000_0209a80c(a, 0x480, 1, v3 != 0);
+    s32 v1 = ResolveStompContact(a, 0x480, 1, v3 != 0);
     if (v1 != 0) {
         if (v1 == 2) {
             return;
@@ -382,7 +382,7 @@ BOOL Gamaguchi::func_ov080_0217c32c() {
         func_ov080_0217c32c_inline(this, 0x6c);
         func_ov080_0217c32c_inline(this, 0x6d);
         Vector v4(mPos.x, mPos.y + 0x10000, 0);
-        func_ov000_0209e49c(&v4, 3, GetCurrentSlotObject()->mOwnerSlot, 0x30000000, 1, 0);
+        CreateContentObjectBySlotSide(&v4, 3, GetCurrentSlotObject()->mOwnerSlot, 0x30000000, 1, 0);
     }
     return TRUE;
 }

@@ -399,7 +399,7 @@ BOOL HiddenBlock::AdvanceCreateOnUpwardContact() {
         }
         if (GetTileValueAtFixedPos(mPos.x, mPos.y) == 0) {
             if (mTimer == 0 && mPlayerUpwardContact != 0 && mOffsetTileFilled == 0) {
-                func_ov000_0209e7d0(mPos.x - 0x8000, mPos.y + 0x8000, 0x20040033, 0, 2, 0, 0, 1);
+                ResolveTileStrike(mPos.x - 0x8000, mPos.y + 0x8000, 0x20040033, 0, 2, 0, 0, 1);
                 mTimer = 16;
             }
         }

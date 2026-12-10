@@ -314,7 +314,7 @@ void BombMenbo::ResolveContactWithPlayer(Collider *a, ReactiveObject *b) {
     if (GetBlueShellSlideKind(b) == 1) {
         return;
     }
-    s32 v2 = func_ov000_0209a80c(a, 0x480, 1, 0);
+    s32 v2 = ResolveStompContact(a, 0x480, 1, 0);
     if (v2 != 0) {
         if (v2 == 1) {
             SetOwnerSlot(b->mOwnerSlot);
@@ -341,7 +341,7 @@ void BombMenbo::ReactToProjectile() {
     w.x = w.x + q->x;
     w.y = w.y + q->y;
     mCollider.RemoveFromColliderList();
-    func_ov000_0209d694();
+    CreateCoinAtCenter();
     AddScoreAtOffsetUnlessTwoSlots(1, q->x, q->y, mOwnerSlot);
     StartSoundId(SE_EMY_KAME_KERU, &w);
     func_02022220(w);
@@ -373,7 +373,7 @@ void BombMenbo::ReactToPlayerAttack() {
     }
     AddScoreAtOffsetUnlessTwoSlots(p->mAttackChainCount, q->x, q->y, mOwnerSlot);
     StartSoundId(SE_EMY_KAME_KERU, &w);
-    func_ov000_0209d694();
+    CreateCoinAtCenter();
     func_02022220(w);
     RequestEnd();
 }
@@ -411,7 +411,7 @@ void BombMenbo::ReactToBlueShellSlide() {
     }
     AddScoreAtOffsetUnlessTwoSlots(p->mBlueShellChainCount, q->x, q->y, mOwnerSlot);
     StartSoundId(SE_EMY_KAME_KERU, &w);
-    func_ov000_0209d694();
+    CreateCoinAtCenter();
     func_02022220(w);
     RequestEnd();
 }

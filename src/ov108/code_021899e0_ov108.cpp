@@ -45,7 +45,7 @@ void Crasher::AdvanceCurrentFuncOrDefault() {
 }
 
 void Crasher::ResolveContactWithPlayer(Collider *a, ReactiveObject *b) {
-    s32 v1 = func_ov000_0209a80c(a, 0x480, 1, 0);
+    s32 v1 = ResolveStompContact(a, 0x480, 1, 0);
     if (v1 != 0) {
         if (v1 == 2) {
             return;

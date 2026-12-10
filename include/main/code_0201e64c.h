@@ -46,7 +46,7 @@ extern "C" {}
 u8 GetShapeIndexForCharacter(s32 character);
 struct Path;
 Path *FindPathById(u8 a);
-void func_ov000_020a183c(s32 a, u32 b);
+void RequestFadeOutAndEnableSubScreen(s32 a, u32 b);
 
 u32 func_0201e744(void);
 void func_0201e808(u8 a);

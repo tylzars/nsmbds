@@ -260,7 +260,7 @@ BOOL FlyingBlock::TryCreateContent(s32 a) {
         if (mIsVisible == 0) {
             func_02022244(burstPosition);
         }
-        func_ov000_0209e49c(&contentPosition, mKind, mStrikerSlot, a, 0, 1);
+        CreateContentObjectBySlotSide(&contentPosition, mKind, mStrikerSlot, a, 0, 1);
     }
     return 1;
 }

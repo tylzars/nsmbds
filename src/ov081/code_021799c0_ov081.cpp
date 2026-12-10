@@ -207,7 +207,7 @@ BOOL UnkStruct_0217b728::AdvanceNormalState() {
     mCollider.mParams.mOffsetX = v1;
     mCollider.mParams.mOffsetY = v2;
     RequestEndIfOutOfBounds(0);
-    mSecondCollider.func_ov000_020a4714();
+    mSecondCollider.ResetContactsKeepPrevBits();
     return TRUE;
 }
 

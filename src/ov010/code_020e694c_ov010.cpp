@@ -121,7 +121,7 @@ BOOL ModelProjectile::AdvanceFirstKind() {
 BOOL ModelProjectile::ApplyFirstKindContact() {
     Collider *collider = &gModelProjectileCollider;
     collider->mUnk_9c = 0;
-    collider->func_ov000_020a4714();
+    collider->ResetContactsKeepPrevBits();
     u16 colliderBits;
     s16 angle = mRotation.mAngleX;
     if (angle >= 0 && angle <= 0x4000) {
@@ -134,10 +134,10 @@ BOOL ModelProjectile::ApplyFirstKindContact() {
         colliderBits = collider->func_ov000_020a445c(&mPos, &data_ov010_02121d84, 0, 0);
     }
     if ((colliderBits & 1) != 0) {
-        if (func_ov000_02098dd8(mPos.y, collider, collider->mContactSlot) != 0) {
+        if (IsColliderOffViewTop(mPos.y, collider, collider->mContactSlot) != 0) {
             return 0;
         }
-        SlotPlayer *object = func_ov000_020a3d68(collider);
+        SlotPlayer *object = GetContactSlotPlayer(collider);
         if (object != 0) {
             if (!IsPlayerGiant(object)) {
                 if (GetBlueShellSlideKind(object) != 1) {
