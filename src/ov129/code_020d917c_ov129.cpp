@@ -502,7 +502,7 @@ void UnkStruct_020d917c::AdvanceTimerThenFlagWinners() {
     mPayoutAmount = payoutAmount;
     StartLiveSceneState(0);
     for (s32 m = 0; m < 4; m++) {
-        data_ov129_021219b8[m] = winnerFlags.mIsTopByPlayer[m];
+        gIsWinnerByPlayer[m] = winnerFlags.mIsTopByPlayer[m];
     }
     StartPayoutTimers();
 }
@@ -982,7 +982,7 @@ void UnkStruct_020d977c::GiveUpWithTally(s32 targetTally) {
 BOOL AdvanceTallyPayoutAndIsDone(UnkStruct_020d977c *counters, s16 *payoutTimer, s16 *c) {
     BOOL hasWinner = FALSE;
     for (s32 i = 0; i < 4; i++) {
-        if ((gParticipantFlags[i] & 2) != 0 && data_ov129_021219b8[i] != 0) {
+        if ((gParticipantFlags[i] & 2) != 0 && gIsWinnerByPlayer[i] != 0) {
             hasWinner = TRUE;
         }
     }
@@ -1005,7 +1005,7 @@ BOOL AdvanceTallyPayoutAndIsDone(UnkStruct_020d977c *counters, s16 *payoutTimer,
             if (tallyCounter == NULL) {
                 break;
             }
-            if ((gParticipantFlags[j] & 2) != 0 && data_ov129_021219b8[j] != 0) {
+            if ((gParticipantFlags[j] & 2) != 0 && gIsWinnerByPlayer[j] != 0) {
                 tallyCounter->RemoveFromTally(1);
                 PlaneVector tallyPos = tallyCounter->GetTallyPos();
                 StartTokenToAmount(tallyPos, j, 1, tallyCounter->mLayer);

@@ -43,8 +43,8 @@ _ZN8KoopaNew18AdvanceNormalStateEv kind:function(arm,size=0x1bc) addr:0x02130c78
 _ZN8KoopaNew25EaseHeadAngleToSlightTiltEv kind:function(arm,size=0x24) addr:0x02130e34
 _ZN8KoopaNew21EaseHeadAngleByHeightEv kind:function(arm,size=0xb0) addr:0x02130e58
 _ZN8KoopaNew19EaseHeadAngleToZeroEv kind:function(arm,size=0x20) addr:0x02130f08
-_ZN8KoopaNew19func_ov013_02130f28Ev kind:function(arm,size=0x20) addr:0x02130f28
-_ZN8KoopaNew19func_ov013_02130f48Ev kind:function(arm,size=0x20) addr:0x02130f48
+_ZN8KoopaNew24ThrowEaseHeadAngleToZeroEv kind:function(arm,size=0x20) addr:0x02130f28
+_ZN8KoopaNew25ObjectEaseHeadAngleToZeroEv kind:function(arm,size=0x20) addr:0x02130f48
 _ZN8KoopaNew31UpdateHeadAngleTowardSlotObjectEv kind:function(arm,size=0xe0) addr:0x02130f68
 _ZN8KoopaNew23UpdateSecondParticlePosEv kind:function(arm,size=0x44) addr:0x02131048
 _ZN8KoopaNew22UpdateFirstParticlePosEv kind:function(arm,size=0x44) addr:0x0213108c
@@ -127,7 +127,7 @@ _ZN8KoopaNew21AdvanceIntroThirdKindEi kind:function(arm,size=0x134) addr:0x02136
 _ZN8KoopaNew28AdvanceIntroMoveInSecondKindEi kind:function(arm,size=0x168) addr:0x02136528
 _ZN8KoopaNew29AdvanceIntroLandingSecondKindEi kind:function(arm,size=0x150) addr:0x02136690
 _ZN8KoopaNew28AdvanceIntroLandingFirstKindEi kind:function(arm,size=0x16c) addr:0x021367e0
-_ZN8KoopaNew19func_ov013_0213694cEv kind:function(arm,size=0x44) addr:0x0213694c
+_ZN8KoopaNew31StartDefaultActionAndClearFlagsEv kind:function(arm,size=0x44) addr:0x0213694c
 _ZN8KoopaNew19AdvanceFallToGroundEi kind:function(arm,size=0x11c) addr:0x02136990
 _ZN8KoopaNew16AdvanceUntilFlagEv kind:function(arm,size=0xb0) addr:0x02136aac
 _ZN8KoopaNew18AdvancePauseAtEdgeEi kind:function(arm,size=0x240) addr:0x02136b5c
@@ -173,9 +173,9 @@ _Z17SetDefeatProgressi kind:function(arm,size=0x10) addr:0x0213885c
 _Z14IsAttackRaisedv kind:function(arm,size=0x1c) addr:0x0213886c
 _Z15GetAttackRaisedv kind:function(arm,size=0x10) addr:0x02138888
 _Z15SetAttackRaisedi kind:function(arm,size=0x10) addr:0x02138898
-_Z19func_ov013_021388a8v kind:function(arm,size=0xe0) addr:0x021388a8
+_Z23CreateKoopaNewThirdKindv kind:function(arm,size=0xe0) addr:0x021388a8
 _ZN18UnkStruct_0212fae0C1Ev kind:function(arm,size=0x1c) addr:0x02138988
-_Z19func_ov013_021389a4v kind:function(arm,size=0xe0) addr:0x021389a4
+_Z24CreateKoopaNewSecondKindv kind:function(arm,size=0xe0) addr:0x021389a4
 _Z14CreateKoopaNewv kind:function(arm,size=0xe0) addr:0x02138a84
 _ZN8KoopaNew15NopTryInterruptEv kind:function(arm,size=0x8) addr:0x02138b64
 _ZN9KoopafireD1Ev kind:function(arm,size=0x84) addr:0x02138b6c weak
@@ -272,16 +272,16 @@ gJumpEndFramePosByKind kind:data(any) addr:0x0213b4a4
 gJumpAirFramePosByKind kind:data(any) addr:0x0213b4b0
 gJumpSpeedYByKind kind:data(any) addr:0x0213b4bc
 gThreeObjectParams kind:data(any) addr:0x0213b4c8
-data_ov013_0213b4d4 kind:data(any) addr:0x0213b4d4
-data_ov013_0213b4e0 kind:data(any) addr:0x0213b4e0
-data_ov013_0213b4ec kind:data(any) addr:0x0213b4ec
+gKoopaNewTopBounds kind:data(any) addr:0x0213b4d4
+gKoopaNewUndersideBounds kind:data(any) addr:0x0213b4e0
+gKoopaNewSideBounds kind:data(any) addr:0x0213b4ec
 gDamageLevelValues kind:data(any) addr:0x0213b4f8
 gEventParticleIdsByKind kind:data(any) addr:0x0213b504
 gEventFramePosWindowByKind kind:data(any) addr:0x0213b510
 gTripleParticleFirstIdByKind kind:data(any) addr:0x0213b51c
 gTripleParticleSecondIdByKind kind:data(any) addr:0x0213b528
 gTripleParticleThirdIdByKind kind:data(any) addr:0x0213b534
-data_ov013_0213b540 kind:data(any) addr:0x0213b540
+gKoopaNewHeapSizeByKind kind:data(any) addr:0x0213b540
 gMaxBoundEdgeOffsets kind:data(any) addr:0x0213b54c
 gMinBoundEdgeOffsets kind:data(any) addr:0x0213b55c
 gAttackTimersFirstKind kind:data(any) addr:0x0213b56c

@@ -70,8 +70,8 @@ BOOL LoadThirdKindFiles();
 BOOL LoadSecondKindFiles();
 BOOL LoadFirstKindFiles();
 s32 GetDefeatProgress();
-Process *func_ov013_021388a8();
-Process *func_ov013_021389a4();
+Process *CreateKoopaNewThirdKind();
+Process *CreateKoopaNewSecondKind();
 Process *CreateKoopaNew();
 
 BOOL LoadKoopafire1AndKoopafire2();

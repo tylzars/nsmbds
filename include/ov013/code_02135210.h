@@ -14,6 +14,6 @@ struct Unk0213b498 {
     /* 00 */ s32 mSpeedByKind[3];
 };
 
-typedef void (KoopaNew::*Unk021388a8FnA)(Vector *);
+typedef void (KoopaNew::*KoopaNewVectorFn)(Vector *);
 
 void AddModelProjectileWithRotation(s32 a, Vector *b, s32 c, s32 d, Vector *e, s32 f);

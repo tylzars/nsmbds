@@ -35,7 +35,7 @@ public:
     void InitInThreeColumnGrid(s32 a);
     void AdvanceTargetAngleToRandomPoint();
     void InitRandomPositions(s32 a);
-    void func_ov129_020e2cc8();
+    void WrapRandomRowAtEdges();
     void InitRowWithRandomTargetAngle(s32 a);
     void AdvanceHeadAngleToTargetAngle();
     void InitAtAlternatingSide(s32 a);
@@ -57,10 +57,10 @@ public:
     union {
         u16 mAppearance;
         struct {
-            /* 88 */ u16 mUnk_88a : 2;
-            /*    */ u16 mUnk_88b : 2;
-            /*    */ u16 mUnk_88c : 2;
-            /*    */ u16 mUnk_88d : 2;
+            /* 88 */ u16 mSecondSegmentImageOffset : 2;
+            /*    */ u16 mThirdSegmentImageOffset : 2;
+            /*    */ u16 mFourthSegmentImageOffset : 2;
+            /*    */ u16 mFifthSegmentImageOffset : 2;
             /*    */ u16 mUnk_88e : 8;
         };
     };
@@ -128,7 +128,7 @@ public:
     void InitChainsAndTarget();
     void LoadMainAndSubBg3();
 
-    /* c0 */ Unk020e0a30Fn mHandlerFunc;
+    /* c0 */ MultiChainSceneFn mHandlerFunc;
     /* c8 */ s32 mStartTimer;
     /* cc */ s32 mTimer;
     /* d0 */ s32 mSecondsRemaining;

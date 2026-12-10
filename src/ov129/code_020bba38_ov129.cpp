@@ -12,7 +12,7 @@ s32 gHighestTally;
 LivePool *gLivePool;
 s32 gConfirmedCount;
 s32 gTallyTotal;
-s32 data_ov129_021219b8[4];
+s32 gIsWinnerByPlayer[4];
 PlayerCounter *gPlayerCounters[4];
 
 void PlayerCounter::DrawMarkerAmountAndTally() {

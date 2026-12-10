@@ -12,11 +12,11 @@
 class Collider;
 class KoopaNew;
 
-typedef BOOL (KoopaNew::*Unk021388a8FnD)();
+typedef BOOL (KoopaNew::*KoopaNewBoolNoArgFn)();
 
 struct Unk0212f900A {
     union {
-        Unk021388a8FnD mFunc;
+        KoopaNewBoolNoArgFn mFunc;
         struct {
             /* 00 */ s32 mUnk_00;
             /* 04 */ s32 mUnk_04;
@@ -44,8 +44,8 @@ public:
 
 class Collider;
 
-typedef void (KoopaNew::*Unk021388a8FnC)(SlotPlayer *);
-typedef s32 (KoopaNew::*Unk021388a8FnE)();
+typedef void (KoopaNew::*KoopaNewSlotPlayerFn)(SlotPlayer *);
+typedef s32 (KoopaNew::*KoopaNewIntNoArgFn)();
 
 #define KOOPA_NEW_JUMP_CYCLE_STEP_POSITIVE_VELOCITY_UNTIL_CRY 2
 #define KOOPA_NEW_JUMP_CYCLE_STEP_POSITIVE_VELOCITY_UNTIL_SECOND_LIMIT 3
@@ -184,7 +184,7 @@ public:
     /* a00 */ void (KoopaNew::*mCreateObjectFunc)(Vector *);
     /* a08 */ BOOL (KoopaNew::*mTryInterruptFunc)();
     /* a10 */ s32 (KoopaNew::*mEdgeReachedFunc)();
-    /* a18 */ Unk021388a8FnC mContactFunc;
+    /* a18 */ KoopaNewSlotPlayerFn mContactFunc;
     /* a20 */ void (KoopaNew::*mSetBodyBoxFunc)();
     /* a28 */ void (KoopaNew::*mSetHeadBoxFunc)();
     /* a30 */ void (KoopaNew::*mSetSecondBodyBoxFunc)();
@@ -195,8 +195,8 @@ public:
     /* a58 */ void (KoopaNew::*mImpactFunc)();
     void EaseHeadAngleByHeight();
     BOOL EaseHeadAngleToZero();
-    BOOL func_ov013_02130f28();
-    BOOL func_ov013_02130f48();
+    BOOL ThrowEaseHeadAngleToZero();
+    BOOL ObjectEaseHeadAngleToZero();
     void UpdateHeadAngleTowardSlotObject();
     void UpdateSecondParticlePos();
     void UpdateFirstParticlePos();
@@ -209,7 +209,7 @@ public:
     void SetupKindFuncs();
     void StartThreeParticlesAt(Vector *b);
     void StartHeadParticles();
-    void func_ov013_0213694c();
+    void StartDefaultActionAndClearFlags();
     BOOL TrySetJumpDirection();
     BOOL TryStartActionThirdKind(s32 b);
     BOOL TryStartActionSecondKind(s32 b);

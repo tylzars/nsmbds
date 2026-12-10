@@ -890,7 +890,7 @@ _ZN10MultiChain14WrapRowAtEdgesEv kind:function(arm,size=0x7c) addr:0x020e2834
 _ZN10MultiChain21InitInThreeColumnGridEi kind:function(arm,size=0x224) addr:0x020e28b0
 _ZN10MultiChain31AdvanceTargetAngleToRandomPointEv kind:function(arm,size=0x128) addr:0x020e2ad4
 _ZN10MultiChain19InitRandomPositionsEi kind:function(arm,size=0xcc) addr:0x020e2bfc
-_ZN10MultiChain19func_ov129_020e2cc8Ev kind:function(arm,size=0x7c) addr:0x020e2cc8
+_ZN10MultiChain20WrapRandomRowAtEdgesEv kind:function(arm,size=0x7c) addr:0x020e2cc8
 _ZN10MultiChain28InitRowWithRandomTargetAngleEi kind:function(arm,size=0x1b8) addr:0x020e2d44
 _ZN10MultiChain29AdvanceHeadAngleToTargetAngleEv kind:function(arm,size=0x24) addr:0x020e2efc
 _ZN10MultiChain21InitAtAlternatingSideEi kind:function(arm,size=0x244) addr:0x020e2f20
@@ -2535,7 +2535,7 @@ gMultiChainCount kind:data(any) addr:0x02119d38
 @2610 kind:data(any) addr:0x02119d84 local
 @2525 kind:data(any) addr:0x02119d8c local
 @2615 kind:data(any) addr:0x02119d94 local
-data_ov129_02119d9c kind:data(any) addr:0x02119d9c
+gMultiChainSceneArchiveSlotList kind:data(any) addr:0x02119d9c
 @2600 kind:data(any) addr:0x02119da4 local
 @2595 kind:data(any) addr:0x02119dac local
 @2590 kind:data(any) addr:0x02119db4 local
@@ -2551,7 +2551,7 @@ data_ov129_02119d9c kind:data(any) addr:0x02119d9c
 @2625 kind:data(any) addr:0x02119e04 local
 @2535 kind:data(any) addr:0x02119e0c local
 @2530 kind:data(any) addr:0x02119e14 local
-data_ov129_02119e1c kind:data(any) addr:0x02119e1c
+gMultiChainSceneRecord kind:data(any) addr:0x02119e1c
 _ZTV15CounterAddToken kind:data(word[6]) addr:0x02119e30
 _ZTV18CounterRemoveToken kind:data(any) addr:0x02119e48
 _ZTV15MultiChainScene kind:data(word[34]) addr:0x02119e60
@@ -3650,7 +3650,7 @@ gHighestTally kind:bss addr:0x021219a8
 gLivePool kind:bss addr:0x021219ac
 gTallyTotal kind:bss addr:0x021219b0
 gConfirmedCount kind:bss addr:0x021219b4
-data_ov129_021219b8 kind:bss addr:0x021219b8
+gIsWinnerByPlayer kind:bss addr:0x021219b8
 gPlayerCounters kind:bss(size=0x10) addr:0x021219c8
 gIsEnding kind:bss(size=0x1) addr:0x021219d8
 gLaunchAtBottom kind:bss(size=0x1) addr:0x021219dc
@@ -3692,10 +3692,10 @@ gCharacterFirejmpAnmFile kind:bss addr:0x02121a64
 gLiveCounters kind:bss(size=0x4) addr:0x02121ad8
 data_ov129_02121adc kind:bss addr:0x02121adc
 data_ov129_02121ae0 kind:bss addr:0x02121ae0
-data_ov129_02121ae4 kind:bss addr:0x02121ae4
+gObjectFallOutAnmHeader kind:bss addr:0x02121ae4
 data_ov129_02121ae8 kind:bss addr:0x02121ae8
 data_ov129_02121aec kind:bss addr:0x02121aec
-data_ov129_02121af0 kind:bss addr:0x02121af0
+gObjectRisingAnmHeader kind:bss addr:0x02121af0
 gObjectArray kind:bss addr:0x02121af4
 data_ov129_02121af8 kind:bss addr:0x02121af8
 data_ov129_02121afc kind:bss addr:0x02121afc
@@ -3710,8 +3710,8 @@ data_ov129_02121b24 kind:bss addr:0x02121b24
 data_ov129_02121b2c kind:bss addr:0x02121b2c
 data_ov129_02121b34 kind:bss addr:0x02121b34
 data_ov129_02121b3c kind:bss addr:0x02121b3c
-data_ov129_02121b44 kind:bss addr:0x02121b44
-data_ov129_02121b4c kind:bss addr:0x02121b4c
+gObjectFallOutAnmFile kind:bss addr:0x02121b44
+gObjectRisingAnmFile kind:bss addr:0x02121b4c
 data_ov129_02121b54 kind:bss addr:0x02121b54
 @2830 kind:bss addr:0x02121b5c local
 @2831 kind:bss addr:0x02121b68 local

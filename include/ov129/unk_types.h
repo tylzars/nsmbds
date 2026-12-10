@@ -1345,7 +1345,7 @@ extern s32 gSeqStartedLatch;
 
 extern s32 gTallyTotal;
 
-extern s32 data_ov129_021219b8[];
+extern s32 gIsWinnerByPlayer[];
 
 extern u8 gIsEnding;
 
@@ -1381,13 +1381,13 @@ extern NNSG3dResFileHeader *data_ov129_02121adc;
 
 extern NNSG3dResFileHeader *data_ov129_02121ae0;
 
-extern NNSG3dResFileHeader *data_ov129_02121ae4;
+extern NNSG3dResFileHeader *gObjectFallOutAnmHeader;
 
 extern NNSG3dResFileHeader *data_ov129_02121ae8;
 
 extern NNSG3dResFileHeader *data_ov129_02121aec;
 
-extern NNSG3dResFileHeader *data_ov129_02121af0;
+extern NNSG3dResFileHeader *gObjectRisingAnmHeader;
 
 class MultiRibbonCharacter;
 extern MultiRibbonCharacter *gObjectArray;
@@ -1456,7 +1456,7 @@ extern s32 gMultiChainCount;
 class MultiChain;
 typedef void (MultiChain::*Unk020e0b50Fn)();
 class MultiChainScene;
-typedef void (MultiChainScene::*Unk020e0a30Fn)();
+typedef void (MultiChainScene::*MultiChainSceneFn)();
 extern void *data_ov129_0211bd24[];
 extern void *data_ov129_0211bccc[];
 extern const s16 gMultiMoveKindByLatestValue[];
@@ -1492,8 +1492,8 @@ extern AnimationFile data_ov129_02121b1c;
 extern AnimationFile data_ov129_02121b2c;
 extern AnimationFile data_ov129_02121b34;
 extern AnimationFile data_ov129_02121b3c;
-extern AnimationFile data_ov129_02121b44;
-extern AnimationFile data_ov129_02121b4c;
+extern AnimationFile gObjectFallOutAnmFile;
+extern AnimationFile gObjectRisingAnmFile;
 extern ModelFile data_ov129_02121b54;
 
 extern u32 gMultiRibbonTextureOffset;

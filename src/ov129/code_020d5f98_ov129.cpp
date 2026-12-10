@@ -656,7 +656,7 @@ void UnkStruct_020d9000::AdvanceTimerThenStartPayout() {
     StartLiveSceneState(0);
     s32 amountPerOpponent = gMultiAmountByRepeatKind[bestRepeatKind];
     for (s32 i = 0; i < 4; i++) {
-        data_ov129_021219b8[i] = winnerFlags.mIsTopByPlayer[i];
+        gIsWinnerByPlayer[i] = winnerFlags.mIsTopByPlayer[i];
         if ((gParticipantFlags[i] & 2) != 0 && isTie == 0 && winnerFlags.mIsTopByPlayer[i] == 0) {
             for (s32 j = 0; j < 4; j++) {
                 if ((gParticipantFlags[j] & 2) != 0 && winnerFlags.mIsTopByPlayer[j] != 0) {
@@ -1758,7 +1758,7 @@ BOOL UnkStruct_020d53f8::AdvanceTokenPayoutAndIsDone(s16 *payoutStartTimer, s16 
     s32 i = 0;
     UnkStruct_020d53f8 *counter = this;
     for (; i < 4; i++) {
-        if ((gParticipantFlags[i] & 2) != 0 && data_ov129_021219b8[i] != 0) {
+        if ((gParticipantFlags[i] & 2) != 0 && gIsWinnerByPlayer[i] != 0) {
             if (ApproachTargetPairByDistance(&counter->mOffsetPos, &winnerOffsetPos, 16384) == 0) {
                 isAllArrived = FALSE;
             }
@@ -1784,12 +1784,11 @@ BOOL UnkStruct_020d53f8::AdvanceTokenPayoutAndIsDone(s16 *payoutStartTimer, s16 
     if ((data_0208b668 & 3) == 0) {
         s32 hasMoved = 0;
         for (s32 j = 0; j < 4; j++) {
-            if ((gParticipantFlags[j] & 2) != 0 && data_ov129_021219b8[j] != 0) {
+            if ((gParticipantFlags[j] & 2) != 0 && gIsWinnerByPlayer[j] != 0) {
                 s32 k = 0;
                 UnkStruct_020d53f8 *loserCounter = this;
                 for (; k < 4; k++) {
-                    if ((gParticipantFlags[k] & 2) != 0 && loserCounter->GetTally() != 0 &&
-                        data_ov129_021219b8[k] == 0) {
+                    if ((gParticipantFlags[k] & 2) != 0 && loserCounter->GetTally() != 0 && gIsWinnerByPlayer[k] == 0) {
                         loserCounter->RemoveFromTally(1);
                         loserCounter->RemoveFromAmount(1);
                         PlaneVector tokenPos = loserCounter->GetAmountPos();

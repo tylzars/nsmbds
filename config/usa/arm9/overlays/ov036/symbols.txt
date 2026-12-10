@@ -25,12 +25,12 @@ _ZN7Donketu27AdvanceCurrentFuncOrDefaultEv kind:function(arm,size=0x48) addr:0x0
 _ZN7Donketu14SetCurrentFuncEPMS_FivE kind:function(arm,size=0x8c) addr:0x02143474
 _Z16LoadDonketuFilesv kind:function(arm,size=0x30) addr:0x02143500
 _Z13CreateDonketuv kind:function(arm,size=0x30) addr:0x02143530
-data_ov036_02143560 kind:data(any) addr:0x02143560
-data_ov036_02143568 kind:data(any) addr:0x02143568
-data_ov036_02143570 kind:data(any) addr:0x02143570
-data_ov036_02143578 kind:data(any) addr:0x02143578
-data_ov036_02143584 kind:data(any) addr:0x02143584
-data_ov036_02143590 kind:data(any) addr:0x02143590
+gDonketuAccelTargetXByFacing kind:data(any) addr:0x02143560
+gDonketuMoveVelocityXByFacing kind:data(any) addr:0x02143568
+gDonketuSpeedPerCallBySurfaceFlag kind:data(any) addr:0x02143570
+gDonketuTopBounds kind:data(any) addr:0x02143578
+gDonketuSideBounds kind:data(any) addr:0x02143584
+gDonketuColliderParams kind:data(any) addr:0x02143590
 __sinit_code_02141e80_ov036.cpp kind:function(arm,size=0x150) addr:0x021435ac local
 .p__sinit_code_02141e80_ov036.cpp kind:data(word) addr:0x021436fc local
 @3737 kind:data(any) addr:0x02143720 local
@@ -45,13 +45,13 @@ __sinit_code_02141e80_ov036.cpp kind:function(arm,size=0x150) addr:0x021435ac lo
 @3683 kind:data(any) addr:0x02143768 local
 gDonketuRecord kind:data(any) addr:0x02143770
 _ZTV7Donketu kind:data(word[71]) addr:0x0214377c
-data_ov036_021438a0 kind:bss addr:0x021438a0
-data_ov036_021438a8 kind:bss addr:0x021438a8
+gDonketuInitialFuncEntry kind:bss addr:0x021438a0
+gDonketuDefaultFuncEntry kind:bss addr:0x021438a8
 data_ov036_021438b0 kind:bss addr:0x021438b0
 data_ov036_021438b8 kind:bss addr:0x021438b8
 data_ov036_021438c0 kind:bss addr:0x021438c0
 data_ov036_021438c8 kind:bss addr:0x021438c8
 data_ov036_021438d0 kind:bss addr:0x021438d0
-data_ov036_021438d8 kind:bss addr:0x021438d8
-data_ov036_021438e0 kind:bss addr:0x021438e0
+gDonketuAccelerateInFacingFuncEntry kind:bss addr:0x021438d8
+gDonketuJumpUntilGroundFuncEntry kind:bss addr:0x021438e0
 data_ov036_021438e8 kind:bss(size=0x8) addr:0x021438e8

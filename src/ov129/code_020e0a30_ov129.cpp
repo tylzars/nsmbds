@@ -27,9 +27,9 @@
 
 const s16 gMultiMoveKindByLatestValue[8] = {0, 0, 1, 1, 2, 2, 3, 3};
 const s32 gMultiChainCountByLatestValue[8] = {3, 4, 3, 4, 3, 4, 0xf, 0xf};
-s32 data_ov129_02119d9c[2] = {0x10, 0x2f};
+s32 gMultiChainSceneArchiveSlotList[2] = {0x10, 0x2f};
 s32 gMultiChainCount = 3;
-KindTableRecord data_ov129_02119e1c = {{func_ov129_020e4064, 0x166, 0x166}, 1, 0xe, data_ov129_02119d9c};
+KindTableRecord gMultiChainSceneRecord = {{func_ov129_020e4064, 0x166, 0x166}, 1, 0xe, gMultiChainSceneArchiveSlotList};
 static inline const Unk020e0b50Fn &data_ov129_02119d7c_inline() {
     return &MultiChain::AdvanceReactionStartTimerThenReact;
 }
@@ -42,7 +42,7 @@ static inline const Unk020e0b50Fn &data_ov129_02119e14_inline() {
     return &MultiChain::AdvanceReactionStartTimerThenShrink;
 }
 
-static inline const Unk020e0a30Fn &data_ov129_02119e0c_inline() {
+static inline const MultiChainSceneFn &data_ov129_02119e0c_inline() {
     return &MultiChainScene::func_ov129_020e358c;
 }
 
@@ -50,19 +50,19 @@ static inline const Unk020e0b50Fn &data_ov129_02119ddc_inline() {
     return &MultiChain::AdvanceHeadAngleToTargetAngle;
 }
 
-static inline const Unk020e0a30Fn &data_ov129_02119dfc_inline() {
+static inline const MultiChainSceneFn &data_ov129_02119dfc_inline() {
     return &MultiChainScene::AdvanceStartTimerThenEnterTouch;
 }
 
-static inline const Unk020e0a30Fn &data_ov129_02119df4_inline() {
+static inline const MultiChainSceneFn &data_ov129_02119df4_inline() {
     return &MultiChainScene::AdvanceTouchOrCountdown;
 }
 
-static inline const Unk020e0a30Fn &data_ov129_02119dec_inline() {
+static inline const MultiChainSceneFn &data_ov129_02119dec_inline() {
     return &MultiChainScene::NopHandler;
 }
 
-static inline const Unk020e0a30Fn &data_ov129_02119de4_inline() {
+static inline const MultiChainSceneFn &data_ov129_02119de4_inline() {
     return &MultiChainScene::AdvanceRevealThenEnterByTouch;
 }
 
@@ -70,15 +70,15 @@ static inline const Unk020e0b50Fn &data_ov129_02119d6c_inline() {
     return &MultiChain::AdvanceHeadAngleAndBlink;
 }
 
-static inline const Unk020e0a30Fn &data_ov129_02119dd4_inline() {
+static inline const MultiChainSceneFn &data_ov129_02119dd4_inline() {
     return &MultiChainScene::AdvanceTouchOrCountdown;
 }
 
-static inline const Unk020e0a30Fn &data_ov129_02119dcc_inline() {
+static inline const MultiChainSceneFn &data_ov129_02119dcc_inline() {
     return &MultiChainScene::AdvanceRevealThenEnterByTouch;
 }
 
-static inline const Unk020e0a30Fn &data_ov129_02119dc4_inline() {
+static inline const MultiChainSceneFn &data_ov129_02119dc4_inline() {
     return &MultiChainScene::NopHandler;
 }
 
@@ -86,7 +86,7 @@ static inline const Unk020e0b50Fn &data_ov129_02119d5c_inline() {
     return &MultiChain::AdvanceHeadAngleAndBlink;
 }
 
-static inline const Unk020e0a30Fn &data_ov129_02119db4_inline() {
+static inline const MultiChainSceneFn &data_ov129_02119db4_inline() {
     return &MultiChainScene::AdvanceStartTimerThenEnterTouch;
 }
 
@@ -95,7 +95,7 @@ static inline const Unk020e0b50Fn &data_ov129_02119dac_inline() {
 }
 
 static inline const Unk020e0b50Fn &data_ov129_02119da4_inline() {
-    return &MultiChain::func_ov129_020e2cc8;
+    return &MultiChain::WrapRandomRowAtEdges;
 }
 
 static inline const Unk020e0b50Fn &data_ov129_02119d54_inline() {
@@ -110,7 +110,7 @@ static inline const Unk020e0b50Fn &data_ov129_02119d94_inline() {
     return &MultiChain::AdvanceHeadAngleToTargetAngle;
 }
 
-static inline const Unk020e0a30Fn &data_ov129_02119dbc_inline() {
+static inline const MultiChainSceneFn &data_ov129_02119dbc_inline() {
     return &MultiChainScene::func_ov129_020e358c;
 }
 
@@ -603,7 +603,7 @@ void MultiChain::InitRowWithRandomTargetAngle(s32 chainIndex) {
     mMoveHandlerFunc = mHandlerFunc;
 }
 
-void MultiChain::func_ov129_020e2cc8() {
+void MultiChain::WrapRandomRowAtEdges() {
     if (mTargetAngle < 0 && mSegmentPos[0].mX < -393216) {
         for (s32 i = 0; i < 5; i++) {
             mSegmentPos[i].mX += 1507328;
@@ -920,13 +920,13 @@ s32 MultiChain::GetSegmentImageIndex(s32 segmentIndex) {
         case 0:
             return mHeadImageIndex;
         case 1:
-            return mUnk_88a + 7;
+            return mSecondSegmentImageOffset + 7;
         case 2:
-            return mUnk_88b + 7;
+            return mThirdSegmentImageOffset + 7;
         case 3:
-            return mUnk_88c + 7;
+            return mFourthSegmentImageOffset + 7;
         default:
-            return mUnk_88d + 7;
+            return mFifthSegmentImageOffset + 7;
     }
 }
 

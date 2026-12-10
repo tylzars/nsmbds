@@ -161,16 +161,16 @@ MultiRibbonCharacter::~MultiRibbonCharacter() {
     ReleaseFileReference(&data_ov129_02121b14);
     ReleaseFileReference(&data_ov129_02121b24);
     ReleaseFileReference(&data_ov129_02121b1c);
-    ReleaseFileReference(&data_ov129_02121b4c);
-    ReleaseFileReference(&data_ov129_02121b44);
+    ReleaseFileReference(&gObjectRisingAnmFile);
+    ReleaseFileReference(&gObjectFallOutAnmFile);
     ReleaseFileReference(&data_ov129_02121b2c);
     data_ov129_02121af8 = 0;
     data_ov129_02121ae8 = 0;
     data_ov129_02121ae0 = 0;
     data_ov129_02121afc = 0;
     data_ov129_02121aec = 0;
-    data_ov129_02121af0 = 0;
-    data_ov129_02121ae4 = 0;
+    gObjectRisingAnmHeader = 0;
+    gObjectFallOutAnmHeader = 0;
     data_ov129_02121adc = 0;
 }
 
@@ -181,8 +181,8 @@ BOOL MultiRibbonCharacter::TryInitModelAndAnimation() {
     data_ov129_02121ae0 = AcquireFileHeader(&data_ov129_02121b14);
     data_ov129_02121afc = AcquireFileHeader(&data_ov129_02121b24);
     data_ov129_02121aec = AcquireFileHeader(&data_ov129_02121b1c);
-    data_ov129_02121af0 = AcquireFileHeader(&data_ov129_02121b4c);
-    data_ov129_02121ae4 = AcquireFileHeader(&data_ov129_02121b44);
+    gObjectRisingAnmHeader = AcquireFileHeader(&gObjectRisingAnmFile);
+    gObjectFallOutAnmHeader = AcquireFileHeader(&gObjectFallOutAnmFile);
     data_ov129_02121adc = AcquireFileHeader(&data_ov129_02121b2c);
     BOOL result = mModelAndAnimation.TryInitModelAndAnm(modelFile, data_ov129_02121af8, 0, 0, 0);
     mAnimationIndex = 0;
@@ -336,7 +336,7 @@ void MultiRibbonCharacter::StartFallOut() {
     } else {
         StartSound2(NCS_SE_MGS_MVFALL1);
     }
-    mModelAndAnimation.StartAnm(data_ov129_02121ae4, 0, 0, 2048, 0);
+    mModelAndAnimation.StartAnm(gObjectFallOutAnmHeader, 0, 0, 2048, 0);
     mTimer = 40;
     mHandlerFunc = func_ov129_0211890c_inline();
 }
@@ -602,7 +602,7 @@ void MultiRibbonCharacter::StartImpulseMoveWithEmitters() {
     }
     ClearRibbonContactKind();
     mEdgeContactCount = 0;
-    mModelAndAnimation.StartAnm(data_ov129_02121af0, 0, 1073741824, 2048, 0);
+    mModelAndAnimation.StartAnm(gObjectRisingAnmHeader, 0, 1073741824, 2048, 0);
     mModelAndAnimation.mFrameIndexCounter.mFramePosition = 0;
     StartIdOffsetSoundForLocalPlayer(4, mPos.x);
     StartSoundForLocalPlayer(NCS_SE_MGS_MJUMP1, mPos.x);
@@ -617,7 +617,7 @@ void MultiRibbonCharacter::AdvanceRisingMoveWithFrameSounds() {
         StartFallingMove();
         return;
     }
-    if (mModelAndAnimation.mAnimationResource == GetFileEntryByIndex(data_ov129_02121b4c.mData, 0)) {
+    if (mModelAndAnimation.mAnimationResource == GetFileEntryByIndex(gObjectRisingAnmFile.mData, 0)) {
         if (mModelAndAnimation.mFrameIndexCounter.DoesStepPassFrame(12) != 0 ||
             mModelAndAnimation.mFrameIndexCounter.DoesStepPassFrame(24) != 0) {
             StartSoundForLocalPlayer(NCS_SE_MGS_MJUMP1, mPos.x);
@@ -691,7 +691,7 @@ s32 data_ov129_02121b08;
 static s32 data_ov129_unused_02[2] = {1, 1}; // no code reads it; the link drops it
 static s32 data_ov129_unused_06[2] = {1, 1}; // no code reads it; the link drops it
 NNSG3dResFileHeader *data_ov129_02121ae0;
-NNSG3dResFileHeader *data_ov129_02121ae4;
+NNSG3dResFileHeader *gObjectFallOutAnmHeader;
 static s32 data_ov129_unused_13[2] = {1, 1}; // no code reads it; the link drops it
 MultiRibbonCharacter *gObjectArray;
 NNSG3dResFileHeader *data_ov129_02121af8;
@@ -732,10 +732,10 @@ AnimationFile data_ov129_02121b34(0xd300);
 AnimationFile data_ov129_02121b14(0xd30f);
 s32 gObjectCountLimit;
 AnimationFile data_ov129_02121b24(0xd301);
-NNSG3dResFileHeader *data_ov129_02121af0;
+NNSG3dResFileHeader *gObjectRisingAnmHeader;
 AnimationFile data_ov129_02121b1c(0xd304);
-AnimationFile data_ov129_02121b4c(0xd308);
-AnimationFile data_ov129_02121b44(0xd30b);
+AnimationFile gObjectRisingAnmFile(0xd308);
+AnimationFile gObjectFallOutAnmFile(0xd30b);
 static s32 data_ov129_unused_12[2] = {1, 1}; // no code reads it; the link drops it
 AnimationFile data_ov129_02121b2c(0xd30a);
 s32 gFallOutsRemainingBySide[2] = {3, 3};
@@ -757,7 +757,7 @@ void MultiRibbonCharacter::StartLaunchUpThenReset() {
     mVelocity.x = 0;
     mVelocity.y = 8192;
     StartSoundForLocalPlayer(NCS_SE_MGS_MVFALL1, mPos.x);
-    mModelAndAnimation.StartAnm(data_ov129_02121ae4, 0, 0, 2048, 0);
+    mModelAndAnimation.StartAnm(gObjectFallOutAnmHeader, 0, 0, 2048, 0);
     mModelAndAnimation.mFrameIndexCounter.mFramePosition = 0;
     mHandlerFunc = &MultiRibbonCharacter::ResetIfPastYLimits;
 }

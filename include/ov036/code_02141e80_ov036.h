@@ -65,21 +65,21 @@ public:
     /* 4fb */ u8 pad_4fb;
 };
 
-extern const s32 data_ov036_02143560[2];
-extern const s32 data_ov036_02143568[2];
-extern const s32 data_ov036_02143570[2];
-extern const TileBoundsRecord data_ov036_02143578;
-extern const TileBoundsRecord data_ov036_02143584;
-extern const ColliderParams data_ov036_02143590;
-extern DonketuFn data_ov036_021438a0;
-extern DonketuFn data_ov036_021438a8;
+extern const s32 gDonketuAccelTargetXByFacing[2];
+extern const s32 gDonketuMoveVelocityXByFacing[2];
+extern const s32 gDonketuSpeedPerCallBySurfaceFlag[2];
+extern const TileBoundsRecord gDonketuTopBounds;
+extern const TileBoundsRecord gDonketuSideBounds;
+extern const ColliderParams gDonketuColliderParams;
+extern DonketuFn gDonketuInitialFuncEntry;
+extern DonketuFn gDonketuDefaultFuncEntry;
 extern DonketuFn data_ov036_021438b0;
 extern DonketuFn data_ov036_021438b8;
 extern DonketuFn data_ov036_021438c0;
 extern DonketuFn data_ov036_021438c8;
 extern DonketuFn data_ov036_021438d0;
-extern DonketuFn data_ov036_021438d8;
-extern DonketuFn data_ov036_021438e0;
+extern DonketuFn gDonketuAccelerateInFacingFuncEntry;
+extern DonketuFn gDonketuJumpUntilGroundFuncEntry;
 extern DonketuFn data_ov036_021438e8;
 
 extern ProcessKindRecord gDonketuRecord;
