@@ -81,7 +81,7 @@ void func_ov086_0217e8fc(Collider *a, Collider *b) {
     } else {
         v3->mExitSpeed = 0x800;
     }
-    if (func_02043398((u16 *) &v3->mLiftRemaining) == 0) {
+    if (DecrementHalfwordUnlessZero((u16 *) &v3->mLiftRemaining) == 0) {
         v1->mVelocity.y = 0x1000;
     }
 }

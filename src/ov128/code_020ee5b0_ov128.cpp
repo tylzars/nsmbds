@@ -627,7 +627,7 @@ s32 UnkStruct_020ee5b0::AdvanceOnExecute() {
             if (ComputeLength(mVelocity) >= 16) {
                 mRotation.mAngleX += (u16) (ComputeLength(mVelocity) * 10000 / mRadius);
                 u16 v11 = func_02043b6c(mVelocity.mX, mVelocity.mY);
-                func_020433f8(&mRotation.mAngleZ, v11, ComputeLength(mVelocity) / 16);
+                ApproachTargetAngle(&mRotation.mAngleZ, v11, ComputeLength(mVelocity) / 16);
             }
             if (mAllPointsBlocked == 1 || mFramesRemaining <= 0) {
                 mIsFailed = 1;

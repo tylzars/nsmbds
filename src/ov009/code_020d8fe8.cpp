@@ -143,7 +143,7 @@ void TtlBirdEntry::AdvanceUntilSurprise() {
 
 void TtlBirdEntry::ShrinkUntilOffScreen() {
     const Unk020d9930 *tableRow = &data_ov009_020d9930[mTableIndex];
-    func_020433f8(&mAngleX, tableRow->mTargetAngleX, 0x550);
+    ApproachTargetAngle(&mAngleX, tableRow->mTargetAngleX, 0x550);
     ApproachTargetValue(&mScale, 0, 10);
     if (mPos.x > 0x120000 || mPos.x < -0x20000) {
         mState = 0;

@@ -243,7 +243,7 @@ BOOL Koopafire::AdvanceMoveLeftThenAimAtPlayer(s32 handlerArg) {
                 mApproachCallsRemaining = 7;
             }
             if (mApproachCallsRemaining > 0) {
-                func_020433f8(&mAngle, mTargetAngle, 0x100);
+                ApproachTargetAngle(&mAngle, mTargetAngle, 0x100);
                 mRotation.mAngleZ = mAngle + 0x8000;
                 s32 angleIndex = (u16) mAngle >> 4;
                 mVelocity.x = (s32) (((s64) data_02080304[angleIndex * 2 + 1] * 0xa00 + 0x800) >> 12);
@@ -290,7 +290,7 @@ BOOL Koopafire::AdvanceAimAtPointsThenAtPlayer(s32 handlerArg) {
                 mAimPos.mY = mAimPos.mY + mAimPosPerAim.mY;
             }
             if (mApproachCallsRemaining > 0) {
-                func_020433f8(&mAngle, mTargetAngle, 0x100);
+                ApproachTargetAngle(&mAngle, mTargetAngle, 0x100);
                 mRotation.mAngleZ = mAngle + 0x8000;
                 s32 angleIndex = (u16) mAngle >> 4;
                 s32 speed = mSpeed;
@@ -317,7 +317,7 @@ BOOL Koopafire::AdvanceAimAtPointsThenAtPlayer(s32 handlerArg) {
                 mApproachCallsRemaining = 7;
             }
             if (mApproachCallsRemaining > 0) {
-                func_020433f8(&mAngle, mTargetAngle, 0x100);
+                ApproachTargetAngle(&mAngle, mTargetAngle, 0x100);
                 mRotation.mAngleZ = mAngle + 0x8000;
                 s32 playerAngleIndex = (u16) mAngle >> 4;
                 mVelocity.x = (s32) (((s64) data_02080304[playerAngleIndex * 2 + 1] * 0xa00 + 0x800) >> 12);

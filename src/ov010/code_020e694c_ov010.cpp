@@ -261,8 +261,8 @@ BOOL ModelProjectile::SetDrawFunc(Unk020e73e0Fn newFunc) {
 
 void ModelProjectile::Update() {
     if (mCurrentFunc != 0) {
-        func_02043398(&mTimer);
-        func_02043398(&mVelocityXTimer);
+        DecrementHalfwordUnlessZero(&mTimer);
+        DecrementHalfwordUnlessZero(&mVelocityXTimer);
         (this->*mCurrentFunc)();
     }
 }

@@ -268,7 +268,8 @@ void VPakkun::UpdateNodeAngleToNearest() {
     } else {
         mUnk_597 = (v2 & 0x80000000) >> 31;
     }
-    func_02043604(&mNodeAngleX, data_ov032_02143938[(mUnk_598 << 2) + (v3 << 1) + mUnk_597], 8, 0x400);
+    ApproachTargetAngleByDivisorNoMin(&mNodeAngleX, data_ov032_02143938[(mUnk_598 << 2) + (v3 << 1) + mUnk_597], 8,
+                                      0x400);
 }
 
 BOOL VPakkun::AdvanceRotateAndAddProjectiles(s32 a) {
@@ -356,7 +357,7 @@ BOOL VPakkun::AdvanceReverseMoveAndAnimation(s32 a) {
         }
         AdvanceRotateToFacing();
         if (mUnk_596 != 0) {
-            func_02043604(&mNodeAngleX, 0, 6, 0x1800);
+            ApproachTargetAngleByDivisorNoMin(&mNodeAngleX, 0, 6, 0x1800);
         }
         mVPakkunNsbmdAndNsbca.mFrameIndexCounter.AdvanceFrame();
         s32 framePosition = mVPakkunNsbmdAndNsbca.mFrameIndexCounter.mFramePosition;

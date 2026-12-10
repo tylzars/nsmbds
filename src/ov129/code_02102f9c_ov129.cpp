@@ -642,7 +642,7 @@ void Unk02105e3cB::UpdateRotationFromVelocity() {
     }
     mRotation.mAngleX += (u16) (ComputeLength(mVelocity) * 10000 / mRadius);
     u16 headingAngle = func_02043b6c(mVelocity.mX, mVelocity.mY);
-    func_020433f8(&mRotation.mAngleZ, headingAngle, ComputeLength(mVelocity) / 16);
+    ApproachTargetAngle(&mRotation.mAngleZ, headingAngle, ComputeLength(mVelocity) / 16);
 }
 
 void Unk02105e3cB::RefreshModelMatrix() {

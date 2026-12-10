@@ -272,7 +272,7 @@ void SubScreenAnimation::ResetAnimation() {
 }
 
 void SubScreenAnimation::AdvanceFirstApproach() {
-    if (func_0204354c(&mFirstMarkerPosX, (s16) (mTargetPosX + 13), 1)) {
+    if (ApproachTargetValueHalfword(&mFirstMarkerPosX, (s16) (mTargetPosX + 13), 1)) {
         EnterFirstPulseState();
     }
 }
@@ -337,7 +337,7 @@ void SubScreenAnimation::EnterSecondApproachState() {
 }
 
 void SubScreenAnimation::AdvanceSecondApproach() {
-    if (func_0204354c(&mSecondMarkerPosX, (s16) (mTargetPosX + 15), 1) != 0) {
+    if (ApproachTargetValueHalfword(&mSecondMarkerPosX, (s16) (mTargetPosX + 15), 1) != 0) {
         EnterSecondPulseState();
     }
     mSecondMarkerAnimation.AdvanceEntryTable();
@@ -391,7 +391,7 @@ void SubScreenAnimation::EnterLeaveState() {
 void SubScreenAnimation::AdvanceLeave() {
     s32 randomValue;
 
-    if (func_0204354c(&mSecondMarkerPosX, -8, 1) == 0) {
+    if (ApproachTargetValueHalfword(&mSecondMarkerPosX, -8, 1) == 0) {
         return;
     }
     if (mLevel == 0) {

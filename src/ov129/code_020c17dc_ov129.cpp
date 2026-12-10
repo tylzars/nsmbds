@@ -259,7 +259,7 @@ void UnkStruct_020c3294::StartTimerBeforeShowAndLaunch(s16 frameCount) {
 }
 
 void UnkStruct_020c3294::AdvanceTimerThenShowAndLaunch() {
-    if (func_0204354c(&mTimer, 0, 1) == 0) {
+    if (ApproachTargetValueHalfword(&mTimer, 0, 1) == 0) {
         mPos.y = 0;
         return;
     }
@@ -318,11 +318,11 @@ void UnkStruct_020c3294::AdvanceFallingMove() {
     }
     s32 v3 = mVelocity.x;
     if (v3 > 8192) {
-        func_020433f8(&mRotation.mAngleY, 8192, 3072);
+        ApproachTargetAngle(&mRotation.mAngleY, 8192, 3072);
     } else if (v3 < -8192) {
-        func_020433f8(&mRotation.mAngleY, -8192, 3072);
+        ApproachTargetAngle(&mRotation.mAngleY, -8192, 3072);
     } else {
-        func_020433f8(&mRotation.mAngleY, v3, 3072);
+        ApproachTargetAngle(&mRotation.mAngleY, v3, 3072);
     }
     s32 v4 = mPos.y;
     if (v4 < -966656 || v4 > 966656) {
@@ -536,11 +536,11 @@ void UnkStruct_020c3294::AdvanceRisingMove() {
     }
     s32 v6 = mVelocity.x;
     if (v6 > 8192) {
-        func_020433f8(&mRotation.mAngleY, 8192, 3072);
+        ApproachTargetAngle(&mRotation.mAngleY, 8192, 3072);
     } else if (v6 < -8192) {
-        func_020433f8(&mRotation.mAngleY, -8192, 3072);
+        ApproachTargetAngle(&mRotation.mAngleY, -8192, 3072);
     } else {
-        func_020433f8(&mRotation.mAngleY, v6, 3072);
+        ApproachTargetAngle(&mRotation.mAngleY, v6, 3072);
     }
 }
 
@@ -665,11 +665,11 @@ void UnkStruct_020c3294::AdvanceRisingMoveWithFrameSounds() {
     }
     s32 v6 = mVelocity.x;
     if (v6 > 8192) {
-        func_020433f8(&mRotation.mAngleY, 8192, 3072);
+        ApproachTargetAngle(&mRotation.mAngleY, 8192, 3072);
     } else if (v6 < -8192) {
-        func_020433f8(&mRotation.mAngleY, -8192, 3072);
+        ApproachTargetAngle(&mRotation.mAngleY, -8192, 3072);
     } else {
-        func_020433f8(&mRotation.mAngleY, v6, 3072);
+        ApproachTargetAngle(&mRotation.mAngleY, v6, 3072);
     }
 }
 

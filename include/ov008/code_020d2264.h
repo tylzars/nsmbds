@@ -76,7 +76,7 @@ public:
     void RefreshNodePointIndices(s32 a);
     BOOL TryEnterNodeState();
     void RefreshRoamingKindAndEnableHandlers();
-    BOOL func_ov008_020d2be4();
+    BOOL TryEnterBlinkFanfareAndPulseScale();
     BOOL TryEnterScriptedTravelState();
     BOOL TryEnterRoamingMoveState();
     BOOL StartPendingMessage();

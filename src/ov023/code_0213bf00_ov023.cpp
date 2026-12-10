@@ -178,7 +178,7 @@ BOOL Sanbo::AdvanceMoveSwayAndFall(s32 a) {
             mVelocity.x = -mVelocity.x;
         }
         u8 nearestSign = GetNearestHorizontalSignBit(this, &mPos);
-        func_020433f8(&mRotation.mAngleY, data_ov023_0213eadc[nearestSign], 0x100);
+        ApproachTargetAngle(&mRotation.mAngleY, data_ov023_0213eadc[nearestSign], 0x100);
     }
     return TRUE;
 }

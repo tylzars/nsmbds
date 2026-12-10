@@ -150,12 +150,12 @@ void UnkStruct_020d4a54::AdvanceScrollAndLatestValue() {
             b = 1;
             break;
         case 1:
-            if (func_0204354c(&mTimer, b, 2)) {
+            if (ApproachTargetValueHalfword(&mTimer, b, 2)) {
                 b = 1;
             }
             break;
         default:
-            if (func_0204354c(&mTimer, b, 1)) {
+            if (ApproachTargetValueHalfword(&mTimer, b, 1)) {
                 b = 1;
             }
             break;
@@ -210,7 +210,7 @@ void UnkStruct_020d4a54::AdvanceScrollThenEnterFinish() {
     mScrollY += mScrollYPerCall;
     AdvanceFloatersAndPushApart();
     AdvanceCharactersAndFallMarkers();
-    if (func_0204354c(&mTimer, 0, 1) == 0) {
+    if (ApproachTargetValueHalfword(&mTimer, 0, 1) == 0) {
         return;
     }
     StartLowerCharactersOffscreen();
@@ -384,7 +384,7 @@ void UnkStruct_020d4b9c::UpdatePopup() {
     if (mIsActive == 0) {
         return;
     }
-    if (func_0204354c(&mTimer, 0, 1)) {
+    if (ApproachTargetValueHalfword(&mTimer, 0, 1)) {
         RemoveFromActiveList();
         mIsActive = 0;
     }

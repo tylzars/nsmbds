@@ -551,7 +551,7 @@ void MultiRibbon::AdvanceApplyTargetsAndMoveGrid() {
         }
     }
     UpdateGridNormals();
-    if (func_0204354c(&mTimer, 0, 1)) {
+    if (ApproachTargetValueHalfword(&mTimer, 0, 1)) {
         SetAlphaFadeAndGrowHandlerFunc();
     }
 }
@@ -564,7 +564,7 @@ void MultiRibbon::AdvanceAlphaFadeAndMoveGrid() {
     ApproachTargetValue(&mScale.x, 4096, 256);
     ApproachTargetValue(&mScale.y, 4096, 256);
     ApproachTargetValue(&mScale.z, 4096, 256);
-    if (func_020435a8(&mDoubledAlpha, 1, 1)) {
+    if (ApproachTargetValueByte(&mDoubledAlpha, 1, 1)) {
         if (mIsMirrored != 0) {
             gMultiMirroredRibbonCount--;
         } else {
@@ -606,7 +606,7 @@ const s32 gMultiRibbonGridWeights[16] = {0,      0x6000, 0x6000, 0,      0x6000,
                                          0x6000, 0x9000, 0x9000, 0x6000, 0,      0x6000, 0x6000, 0};
 
 void MultiRibbon::AdvanceAlphaFadeAndGrowScale() {
-    if (func_020435a8(&mDoubledAlpha, 1, 2)) {
+    if (ApproachTargetValueByte(&mDoubledAlpha, 1, 2)) {
         if (mIsMirrored != 0) {
             gMultiMirroredRibbonCount--;
         } else {

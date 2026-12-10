@@ -193,7 +193,7 @@ BOOL UnkStruct_020d9000::DoesAnotherRoundRemain() {
 }
 
 s32 UnkStruct_020d9000::TryAllowSceneFinish(s32 requestCode) {
-    if (func_02043750(requestCode, 13, 16) != 0 || requestCode == 12) {
+    if (IsValueBetweenInclusive(requestCode, 13, 16) != 0 || requestCode == 12) {
         return 1;
     }
     if (mHandlerFunc == &UnkStruct_020d9000::NopHandler) {
@@ -349,7 +349,7 @@ void UnkStruct_020d9000::StartDiceArrival() {
 }
 
 void UnkStruct_020d9000::AdvanceDiceArrival() {
-    if (func_0204354c(&mTimer, 0, 1) == 0) {
+    if (ApproachTargetValueHalfword(&mTimer, 0, 1) == 0) {
         if (mTimer == 1) {
             RemoveButtonsOfKind(mRoundIndex + 32);
         } else if (mTimer == 119) {
@@ -542,7 +542,7 @@ void UnkStruct_020d9000::StartRevealOtherPlayersDice() {
 }
 
 void UnkStruct_020d9000::AdvanceRevealTimer() {
-    if (func_0204354c(&mTimer, 0, 1) == 0) {
+    if (ApproachTargetValueHalfword(&mTimer, 0, 1) == 0) {
         return;
     }
     StartRepeatKindEntries();
@@ -576,7 +576,7 @@ void UnkStruct_020d9000::StartRepeatKindEntries() {
 }
 
 void UnkStruct_020d9000::AdvanceTimerThenStartPayout() {
-    if (func_0204354c(&mTimer, 0, 1) == 0) {
+    if (ApproachTargetValueHalfword(&mTimer, 0, 1) == 0) {
         return;
     }
     Unk021155a4 winnerFlags = data_ov129_021155b4;
@@ -681,7 +681,7 @@ void UnkStruct_020d9000::StartPayoutTimers() {
 }
 
 void UnkStruct_020d9000::AdvancePayoutAndSendDiceOffLeft() {
-    if (func_0204354c(&mTimer, 0, 1) != 0) {
+    if (ApproachTargetValueHalfword(&mTimer, 0, 1) != 0) {
         if (mPlayerCounters->AdvanceTokenPayoutAndIsDone(&mPayoutStartTimer, &mPayoutTimer) != 0) {
             StartNopHandler();
         }
@@ -767,7 +767,7 @@ void UnkStruct_020d9000::FlagTopAmountAndStartRankTimer() {
 }
 
 void UnkStruct_020d9000::AdvanceTimerThenStartRankMessage() {
-    if (func_0204354c(&mTimer, 0, 1) == 0) {
+    if (ApproachTargetValueHalfword(&mTimer, 0, 1) == 0) {
         return;
     }
     Unk021155a4 topFlags = data_ov129_021155a4;
@@ -1310,7 +1310,7 @@ void MultiDie::AdvanceState() {
     }
     if (mState == 1) {
         if (mTimer != 0) {
-            func_0204354c(&mTimer, 0, 1);
+            ApproachTargetValueHalfword(&mTimer, 0, 1);
             return;
         }
         BOOL isRowReached = ApproachTargetValue(&mPos.mY, mHomePos.mY, mSpeedPerCall.mY);
@@ -1352,7 +1352,7 @@ void MultiDie::AdvanceState() {
     } else if (mState == MULTI_DIE_STATE_MOVE_TO_ROW_Y) {
         ApproachTargetValue(&mPos.mY, 524288, 24576);
     } else if (mState == MULTI_DIE_STATE_TIMER_THEN_MOVE_TO_TARGET_X) {
-        if (func_0204354c(&mTimer, 0, 1) != 0) {
+        if (ApproachTargetValueHalfword(&mTimer, 0, 1) != 0) {
             ApproachTargetValue(&mPos.mX, mTargetPos.mX, mSpeedPerCall.mX);
         }
     }
@@ -1518,7 +1518,7 @@ BOOL PlayerDice::AdvanceDiceAndPos() {
     for (s32 i = 0; i < 5; i++) {
         mDice[i].AdvanceState();
     }
-    return func_02043d5c(&mPos, &mTargetPos, 32768);
+    return ApproachTargetPairByDistance(&mPos, &mTargetPos, 32768);
 }
 
 void PlayerDice::DrawDice() {
@@ -1732,7 +1732,7 @@ PlaneVector UnkStruct_020d53f8::GetMarkerPos() {
 }
 
 BOOL UnkStruct_020d53f8::AdvanceTokenPayoutAndIsDone(s16 *payoutStartTimer, s16 *payoutTimer) {
-    if (func_0204354c(payoutTimer, 0, 1) == 0) {
+    if (ApproachTargetValueHalfword(payoutTimer, 0, 1) == 0) {
         return FALSE;
     }
     BOOL hasWinner = FALSE;
@@ -1749,7 +1749,7 @@ BOOL UnkStruct_020d53f8::AdvanceTokenPayoutAndIsDone(s16 *payoutStartTimer, s16 
     UnkStruct_020d53f8 *counter = this;
     for (; i < 4; i++) {
         if ((data_02088854[i] & 2) != 0 && data_ov129_021219b8[i] != 0) {
-            if (func_02043d5c(&counter->mOffsetPos, &winnerOffsetPos, 16384) == 0) {
+            if (ApproachTargetPairByDistance(&counter->mOffsetPos, &winnerOffsetPos, 16384) == 0) {
                 isAllArrived = FALSE;
             }
             hasWinner = TRUE;
@@ -1762,7 +1762,7 @@ BOOL UnkStruct_020d53f8::AdvanceTokenPayoutAndIsDone(s16 *payoutStartTimer, s16 
     if (isAllArrived == 0) {
         return FALSE;
     }
-    if (func_0204354c(payoutStartTimer, 0, 1) == 0) {
+    if (ApproachTargetValueHalfword(payoutStartTimer, 0, 1) == 0) {
         return FALSE;
     }
     if (gTallyTotal <= 0) {
@@ -1813,7 +1813,8 @@ BOOL AdvanceAllCounterOffsets(UnkStruct_020d53f8 *counters) {
     BOOL areAllArrived = TRUE;
     for (s32 i = 0; i < 4; i++) {
         if ((data_02088854[i] & 2) != 0) {
-            if (func_02043d5c(&counters->mOffsetPos, &counters->mTargetOffsetPos, counters->mSpeedPerCall) == 0) {
+            if (ApproachTargetPairByDistance(&counters->mOffsetPos, &counters->mTargetOffsetPos,
+                                             counters->mSpeedPerCall) == 0) {
                 areAllArrived = FALSE;
             }
         }

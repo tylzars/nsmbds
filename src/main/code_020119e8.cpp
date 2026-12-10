@@ -305,7 +305,7 @@ s32 TrySetTempoRatio(u16 ratio) {
 
 void func_02011d40(void) {
     StopSeqAndClearRequest(0);
-    func_0204dd00(0);
+    StopAllSeqArcSlots(0);
 }
 
 void ResetHeapAndLoadGroup(s32 groupId) {

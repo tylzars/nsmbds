@@ -228,7 +228,7 @@ BOOL UnkStruct_020d917c::DoesAnotherRoundRemain() {
 }
 
 s32 UnkStruct_020d917c::TryAllowSceneFinish(s32 requestCode) {
-    if (func_02043750(requestCode, 13, 16) != 0 || requestCode == 12) {
+    if (IsValueBetweenInclusive(requestCode, 13, 16) != 0 || requestCode == 12) {
         return 1;
     }
     if (mHandlerFunc == &UnkStruct_020d917c::NopHandler) {
@@ -295,7 +295,7 @@ void UnkStruct_020d917c::StartArrival() {
 }
 
 void UnkStruct_020d917c::AdvanceArrivalAndStartTokens() {
-    if (func_0204354c(&mTimer, 0, 1) == 0) {
+    if (ApproachTargetValueHalfword(&mTimer, 0, 1) == 0) {
         if (mTimer == 1) {
             RemoveButtonsOfKind(47);
         } else if (mTimer == 119) {
@@ -355,7 +355,7 @@ BOOL UnkStruct_020d917c::AdvancePlayerOrderAndIsDone() {
 }
 
 void UnkStruct_020d917c::AdvanceConfirmByPlayerOrder() {
-    if (func_0204354c(&mTimer, 0, 1) == 0) {
+    if (ApproachTargetValueHalfword(&mTimer, 0, 1) == 0) {
         return;
     }
     while (gPlayerOrderOffset < 4) {
@@ -443,7 +443,7 @@ void UnkStruct_020d917c::StartOwnReveal() {
 }
 
 void UnkStruct_020d917c::AdvanceTimerThenStartWinnerTimer() {
-    if (func_0204354c(&mTimer, 0, 1) == 0) {
+    if (ApproachTargetValueHalfword(&mTimer, 0, 1) == 0) {
         return;
     }
     StartWinnerTimer();
@@ -455,7 +455,7 @@ void UnkStruct_020d917c::StartWinnerTimer() {
 }
 
 void UnkStruct_020d917c::AdvanceTimerThenFlagWinners() {
-    if (func_0204354c(&mTimer, 0, 1) == 0) {
+    if (ApproachTargetValueHalfword(&mTimer, 0, 1) == 0) {
         return;
     }
     Unk02115608 winnerFlags = data_ov129_02115608;
@@ -515,7 +515,7 @@ void UnkStruct_020d917c::StartPayoutTimers() {
 }
 
 void UnkStruct_020d917c::AdvanceTimerAndTallyPayout() {
-    if (func_0204354c(&mTimer, 0, 1) == 0) {
+    if (ApproachTargetValueHalfword(&mTimer, 0, 1) == 0) {
         return;
     }
     if (AdvanceTallyPayoutAndIsDone(mPlayerCounters, &mPayoutTimer, &mUnk_1a1e) == 0) {
@@ -598,7 +598,7 @@ void UnkStruct_020d917c::FlagTopAmountAndStartRankTimer() {
 }
 
 void UnkStruct_020d917c::AdvanceTimerThenStartRankMessage() {
-    if (func_0204354c(&mTimer, 0, 1) == 0) {
+    if (ApproachTargetValueHalfword(&mTimer, 0, 1) == 0) {
         return;
     }
     Unk02115608 topFlags = data_ov129_02115618;
@@ -814,7 +814,7 @@ void UnkStruct_020d9314::AdvanceByState() {
     }
     if (mState == 1) {
         if (mTimer != 0) {
-            func_0204354c(&mTimer, 0, 1);
+            ApproachTargetValueHalfword(&mTimer, 0, 1);
             return;
         }
         BOOL isTopReached = ApproachTargetValue(&mPos.mY, mTargetPos.mY, mSpeedPerCall.mY);
@@ -859,7 +859,7 @@ void UnkStruct_020d9314::AdvanceByState() {
     if (mState != 7) {
         return;
     }
-    if (func_0204354c(&mTimer, 0, 1) == 0) {
+    if (ApproachTargetValueHalfword(&mTimer, 0, 1) == 0) {
         return;
     }
     ApproachTargetValue(&mPos.mX, mOffLeftPos.mX, mSpeedPerCall.mX);
@@ -1019,7 +1019,7 @@ BOOL AdvanceTallyPayoutAndIsDone(UnkStruct_020d977c *counters, s16 *payoutTimer,
     if (gTallyTotal <= 0) {
         BOOL isPoolTimerZero = gLivePool->mTimer == 0 ? TRUE : FALSE;
         if (isPoolTimerZero != 0) {
-            if (func_0204354c(payoutTimer, 0, 1) != 0) {
+            if (ApproachTargetValueHalfword(payoutTimer, 0, 1) != 0) {
                 return TRUE;
             }
         }
@@ -1041,7 +1041,8 @@ BOOL AdvanceAllOffsetsToTargets(UnkStruct_020d977c *counters) {
     BOOL areAllArrived = TRUE;
     for (s32 i = 0; i < 4; i++) {
         if ((data_02088854[i] & 2) != 0) {
-            if (func_02043d5c(&counters->mOffsetPos, &counters->mTargetOffsetPos, counters->mSpeedPerCall) == 0) {
+            if (ApproachTargetPairByDistance(&counters->mOffsetPos, &counters->mTargetOffsetPos,
+                                             counters->mSpeedPerCall) == 0) {
                 areAllArrived = FALSE;
             }
         }

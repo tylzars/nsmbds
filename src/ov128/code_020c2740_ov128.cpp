@@ -318,7 +318,7 @@ void UnkStruct_020c2740::AdvanceApplyTargetsAndMoveGrid() {
     if (mPolygonId == 3) {
         return;
     }
-    if (func_0204354c(&mTimer, 0, 1) == 0) {
+    if (ApproachTargetValueHalfword(&mTimer, 0, 1) == 0) {
         return;
     }
     SetAlphaFadeAndGrowHandlerFunc();
@@ -330,7 +330,7 @@ void UnkStruct_020c2740::SetAlphaFadeHandlerFunc() {
 
 void UnkStruct_020c2740::AdvanceAlphaFadeAndMoveGrid() {
     if (data_0208b668 & 1) {
-        if (func_020435a8(&mAlpha, 0, 1) != 0) {
+        if (ApproachTargetValueByte(&mAlpha, 0, 1) != 0) {
             mStatus = 0;
         }
     }
@@ -364,7 +364,7 @@ void UnkStruct_020c2740::SetAlphaFadeAndGrowHandlerFunc() {
 }
 
 void UnkStruct_020c2740::AdvanceAlphaFadeAndGrowScale() {
-    if (func_020435a8(&mAlpha, 0, 1) != 0) {
+    if (ApproachTargetValueByte(&mAlpha, 0, 1) != 0) {
         mStatus = 0;
         return;
     }

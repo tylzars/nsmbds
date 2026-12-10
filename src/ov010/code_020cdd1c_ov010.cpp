@@ -145,7 +145,7 @@ void CourseCamera::AdvanceFollowState() {
         mFocusPos.ApproachTarget(&followPos, 0x110, 0x1000000, 0x100);
         ApproachTargetValueByFraction(&mHalfWidth, mGoalHalfWidth, 0x110, 0x1000000, 0x100);
         if ((data_ov000_020ca8c0 & 0x200) != 0) {
-            func_020433f8((s16 *) &mTiltAngle, tiltTarget, 0x100);
+            ApproachTargetAngle((s16 *) &mTiltAngle, tiltTarget, 0x100);
         }
     }
     Vector focus = ComputeWrappedPosition(mFocusPos.x, mFocusPos.y, mFocusPos.z);

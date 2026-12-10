@@ -170,7 +170,7 @@ BOOL UnkStruct_020db3bc::TryAllowSceneFinish(s32 a) {
             break;
         case 6:
             if (gFirstPiece != NULL && gFirstPiece->mIsShown != 0) {
-                if (func_0204354c(&mTimer, 0, 1) != 0) {
+                if (ApproachTargetValueHalfword(&mTimer, 0, 1) != 0) {
                     mTimer = 16;
                     v3 = mDealSequenceCount;
                     v1 = gLastVisiblePiece;
@@ -203,7 +203,7 @@ BOOL UnkStruct_020db3bc::TryAllowSceneFinish(s32 a) {
             mState++;
             break;
         case 8:
-            if (func_0204354c(&mTimer, 0, 1) != 0) {
+            if (ApproachTargetValueHalfword(&mTimer, 0, 1) != 0) {
                 return 1;
             }
             break;
@@ -534,7 +534,7 @@ void Piece::AdvanceStateAtSlot(s32 a) {
             mSpeedPerCall.mY = 0;
             return;
         case PIECE_STATE_MOVE_OFF_LEFT:
-            if (func_0204354c(&mTimer, 0, 1) == 0) {
+            if (ApproachTargetValueHalfword(&mTimer, 0, 1) == 0) {
                 return;
             }
             ApproachTargetValue(&mPos.mX, -0x30000, 0x10000);
@@ -716,7 +716,7 @@ void func_ov128_020db4c8(void) {
     s16 v2;
     s16 v3;
     if (gFirstTouchedPiece != NULL && gSecondTouchedPiece != NULL) {
-        if (func_0204354c(&gPairRemoveTimer, 0, 1) != 0) {
+        if (ApproachTargetValueHalfword(&gPairRemoveTimer, 0, 1) != 0) {
             v2 = gSecondTouchedPiece->mSlotIndex;
             v3 = gFirstTouchedPiece->mSlotIndex;
             if (v3 > v2) {

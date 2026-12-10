@@ -187,7 +187,7 @@ void Floater::AdvanceApproachAtGameStart() {
                 break;
         }
     }
-    func_0204354c(&mTimer, 0, 1);
+    ApproachTargetValueHalfword(&mTimer, 0, 1);
     if (mTimer == 1) {
         StartSoundWithPanFromFixedX(NCS_SE_MGS_HEIHOFLY, mPos.x + 0x80000);
     }
@@ -340,7 +340,7 @@ void Floater::AdvanceApproachDuringPlay() {
         }
         StartSoundWithPanFromFixedX(NCS_SE_MGS_HEIHOFLY, mPos.x + 0x80000);
     }
-    func_0204354c(&mTimer, 0, 1);
+    ApproachTargetValueHalfword(&mTimer, 0, 1);
     if (mTimer == 1) {
         StartSoundWithPanFromFixedX(NCS_SE_MGS_HEIHOFLY, mPos.x + 0x80000);
     }
@@ -386,9 +386,9 @@ void Floater::AdvanceFlyAwayThenPark() {
     }
     func_ov127_020a2278_inline(&mPos, &mVelocity);
     if (mVelocity.x > 0) {
-        func_020433f8(&mRotation.mAngleY, 0x3000, 0x200);
+        ApproachTargetAngle(&mRotation.mAngleY, 0x3000, 0x200);
     } else {
-        func_020433f8(&mRotation.mAngleY, -0x3000, 0x200);
+        ApproachTargetAngle(&mRotation.mAngleY, -0x3000, 0x200);
     }
     if ((mVelocity.x < 0 ? -mVelocity.x : mVelocity.x) < 32 && (mVelocity.y < 0 ? -mVelocity.y : mVelocity.y) < 32) {
         EnterParkedState();
@@ -432,9 +432,9 @@ void Floater::AdvanceWaveAcross() {
         mVelocity.x = -mVelocity.x;
     }
     if (mVelocity.x > 0) {
-        func_020433f8(&mRotation.mAngleY, 0x3000, 0x200);
+        ApproachTargetAngle(&mRotation.mAngleY, 0x3000, 0x200);
     } else {
-        func_020433f8(&mRotation.mAngleY, -0x3000, 0x200);
+        ApproachTargetAngle(&mRotation.mAngleY, -0x3000, 0x200);
     }
     StartSquashOrPushOnContact();
 }
@@ -485,9 +485,9 @@ void Floater::AdvanceReflectInFixedBox() {
     }
     func_ov127_020a2278_inline(&mPos, &mVelocity);
     if (mVelocity.x > 0) {
-        func_020433f8(&mRotation.mAngleY, 0x3000, 0x200);
+        ApproachTargetAngle(&mRotation.mAngleY, 0x3000, 0x200);
     } else {
-        func_020433f8(&mRotation.mAngleY, -0x3000, 0x200);
+        ApproachTargetAngle(&mRotation.mAngleY, -0x3000, 0x200);
     }
     StartSquashOrPushOnContact();
 }
@@ -591,9 +591,9 @@ void Floater::AdvanceVShapeShuttle() {
         mSineAngle = 0;
     }
     if (mVelocity.x > 0) {
-        func_020433f8(&mRotation.mAngleY, 0x3000, 0x200);
+        ApproachTargetAngle(&mRotation.mAngleY, 0x3000, 0x200);
     } else {
-        func_020433f8(&mRotation.mAngleY, -0x3000, 0x200);
+        ApproachTargetAngle(&mRotation.mAngleY, -0x3000, 0x200);
     }
     StartSquashOrPushOnContact();
 }
@@ -629,9 +629,9 @@ void Floater::AdvanceReflectInBounds() {
     }
     func_ov127_020a1440_inline(&mPos, &mVelocity);
     if (mVelocity.x > 0) {
-        func_020433f8(&mRotation.mAngleY, 0x3000, 0x200);
+        ApproachTargetAngle(&mRotation.mAngleY, 0x3000, 0x200);
     } else {
-        func_020433f8(&mRotation.mAngleY, -0x3000, 0x200);
+        ApproachTargetAngle(&mRotation.mAngleY, -0x3000, 0x200);
     }
     StartSquashOrPushOnContact();
 }
@@ -725,9 +725,9 @@ void Floater::AdvanceDiagonalShuttleFalling() {
         mSineAngle = 0;
     }
     if (mVelocity.x > 0) {
-        func_020433f8(&mRotation.mAngleY, 0x3000, 0x200);
+        ApproachTargetAngle(&mRotation.mAngleY, 0x3000, 0x200);
     } else {
-        func_020433f8(&mRotation.mAngleY, -0x3000, 0x200);
+        ApproachTargetAngle(&mRotation.mAngleY, -0x3000, 0x200);
     }
     StartSquashOrPushOnContact();
 }
@@ -816,9 +816,9 @@ void Floater::AdvanceDiagonalShuttleRising() {
         mSineAngle = 0;
     }
     if (mVelocity.x > 0) {
-        func_020433f8(&mRotation.mAngleY, 0x3000, 0x200);
+        ApproachTargetAngle(&mRotation.mAngleY, 0x3000, 0x200);
     } else {
-        func_020433f8(&mRotation.mAngleY, -0x3000, 0x200);
+        ApproachTargetAngle(&mRotation.mAngleY, -0x3000, 0x200);
     }
     StartSquashOrPushOnContact();
 }
@@ -855,9 +855,9 @@ void Floater::AdvanceEdgesClockwise() {
     }
     func_ov127_020a1440_inline(&mPos, &mVelocity);
     if (mVelocity.x > 0) {
-        func_020433f8(&mRotation.mAngleY, 0x3000, 0x200);
+        ApproachTargetAngle(&mRotation.mAngleY, 0x3000, 0x200);
     } else {
-        func_020433f8(&mRotation.mAngleY, -0x3000, 0x200);
+        ApproachTargetAngle(&mRotation.mAngleY, -0x3000, 0x200);
     }
     StartSquashOrPushOnContact();
 }
@@ -943,9 +943,9 @@ void Floater::AdvanceEdgesCounterclockwise() {
     }
     func_ov127_020a1440_inline(&mPos, &mVelocity);
     if (mVelocity.x > 0) {
-        func_020433f8(&mRotation.mAngleY, 0x3000, 0x200);
+        ApproachTargetAngle(&mRotation.mAngleY, 0x3000, 0x200);
     } else {
-        func_020433f8(&mRotation.mAngleY, -0x3000, 0x200);
+        ApproachTargetAngle(&mRotation.mAngleY, -0x3000, 0x200);
     }
     StartSquashOrPushOnContact();
 }
@@ -987,8 +987,8 @@ void Floater::AdvanceDodge() {
     if (hasReachedTargetVertical) {
         mVelocity.y = 0;
     }
-    if (hasReachedTargetHorizontal && hasReachedTargetVertical && func_020433f8(&mRotation.mAngleY, 0, 0x200) &&
-        func_0204354c(&mTimer, 0, 1)) {
+    if (hasReachedTargetHorizontal && hasReachedTargetVertical && ApproachTargetAngle(&mRotation.mAngleY, 0, 0x200) &&
+        ApproachTargetValueHalfword(&mTimer, 0, 1)) {
         Vector nearestPoint;
         nearestTarget = 0;
         nearestDistance = 0x20000;
@@ -1059,9 +1059,9 @@ void Floater::AdvanceDodge() {
     } else {
         c = mTargetPos.x - mPos.x;
         if (c > 0) {
-            func_020433f8(&mRotation.mAngleY, 0x3000, 0x200);
+            ApproachTargetAngle(&mRotation.mAngleY, 0x3000, 0x200);
         } else if (c < 0) {
-            func_020433f8(&mRotation.mAngleY, -0x3000, 0x200);
+            ApproachTargetAngle(&mRotation.mAngleY, -0x3000, 0x200);
         }
     }
     StartSquashOrPushOnContact();

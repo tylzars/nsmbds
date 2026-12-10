@@ -195,7 +195,7 @@ void UnkStruct_020e41d4::AdvanceBottomRaiseThenStartLaunch() {
     BOOL hasArrived = ApproachTargetValue(&mBottomRaise, mBottomRaiseTarget, raisePerCall);
     mScrollY -= raisePerCall >> 1;
     AddGravityToCharactersAndScroll();
-    if (func_0204354c(&mTimer, 0, 1) && hasArrived) {
+    if (ApproachTargetValueHalfword(&mTimer, 0, 1) && hasArrived) {
         PlaceCharactersAndStartLaunch();
         EnterUntilAtMostOneHasLives();
     }
@@ -214,12 +214,12 @@ void UnkStruct_020e41d4::AdvanceUntilAtMostOneHasLives() {
     ApproachTargetValue(&mBottomRaise, mBottomRaiseTarget, 128);
     AddGravityToCharactersAndScroll();
     AdvanceCharactersAndContacts();
-    if (func_0204354c(&mBottomRaiseTimer, 0, 1)) {
+    if (ApproachTargetValueHalfword(&mBottomRaiseTimer, 0, 1)) {
         func_ov130_021232a8(NCS_SE_MGS_TGRNDUP);
         ApproachTargetValue(&mBottomRaiseTarget, 507904, 32768);
         mBottomRaiseTimer = 480;
     }
-    if (func_0204354c(&mLaunchScaleFrames, 270, 1)) {
+    if (ApproachTargetValueHalfword(&mLaunchScaleFrames, 270, 1)) {
         mLaunchScaleFrames = 0;
         ApproachTargetValue(&mLaunchGravityScale, 14336, 320);
         RefreshLaunchAndGravity(mLaunchGravityScale);
@@ -256,7 +256,7 @@ void UnkStruct_020e41d4::StartOffscreenAndEnterFinishTimer() {
 
 void UnkStruct_020e41d4::AdvanceFinishTimerThenEnterResult() {
     AdvanceCharactersAndContacts();
-    if (func_0204354c(&mTimer, 0, 1)) {
+    if (ApproachTargetValueHalfword(&mTimer, 0, 1)) {
         mHandlerFunc = &UnkStruct_020e41d4::AdvanceUntilAllHiddenThenShowResult;
     }
 }
@@ -312,7 +312,7 @@ void UnkStruct_020e41d4::AdvanceLifeLostTimersAndIcons() {
         if (data_02088854[i] & 2) {
             for (s32 j = 0; j < 3; j++) {
                 if (mLivesRemaining[i] <= j) {
-                    if (func_0204354c(&mLifeLostTimers[i][j], 0, 1)) {
+                    if (ApproachTargetValueHalfword(&mLifeLostTimers[i][j], 0, 1)) {
                         if (j == 0) {
                             isLastLifeTimerDone = 1;
                         }
@@ -410,7 +410,7 @@ void RiseSwayMarker::UpdateLiveItem() {
     mSwayAmplitude = (s32) (((s64) mSwayAmplitude * mSwayAmplitudeFactor + 0x800) >> 12);
     mVelocity.mY -= 48;
     ApproachTargetValue(&mSwayAmplitudeFactor, 2048, 16);
-    if (func_0204354c(&mTimer, 0, 1)) {
+    if (ApproachTargetValueHalfword(&mTimer, 0, 1)) {
         RemoveFromOwnerList();
         mIsActive = 0;
         return;

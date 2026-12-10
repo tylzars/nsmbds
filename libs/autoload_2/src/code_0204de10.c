@@ -2,9 +2,9 @@
 #include "code_0205f7fc.h"
 
 extern s32 ComputeAbsoluteValue(s32 a);
-extern s32 func_0204dc54(s32 a, s32 b, s32 c);
-extern s32 func_0204dc6c(s32 a, s32 b, s32 c);
-extern s32 func_0204dc2c(s32 a, s32 b, s32 c);
+extern s32 ClampValueBetween(s32 value, s32 low, s32 high);
+extern s32 WrapValueOnceIntoRange(s32 value, s32 endA, s32 endB);
+extern s32 IsValueInRange(s32 value, s32 low, s32 high);
 extern void SetAndMovePlayerVolume(s32 a, s32 b);
 
 #include "autoload_3/data_0208fb98.h"
@@ -44,7 +44,7 @@ s32 func_0204e5ac(s32 a) {
     }
     i = data_0208fbf8;
     if (!(data_0208fbd8 == a && func_0204e3f8()) && a != 2 && a != 18 && a != 3) {
-        i = func_0204dc6c(data_0208fbf8 + 1, 0, 1);
+        i = WrapValueOnceIntoRange(data_0208fbf8 + 1, 0, 1);
         p = &data_0208fc08[i];
         NNS_SndPlayerStopSeq(&p->mUnk_00, 30);
         if (data_0208fbd8 == -1 || a == 4 || a == 28 || a == 5 || a == 20 || a == 22 || a == 19 || a == 111 || a == 33
@@ -57,7 +57,7 @@ s32 func_0204e5ac(s32 a) {
         }
         data_0208fc08[i].mUnk_08 = 1;
     } else if (a == 2 || a == 3 || a == 18) {
-        i = func_0204dc6c(data_0208fbf8 + 1, 0, 1);
+        i = WrapValueOnceIntoRange(data_0208fbf8 + 1, 0, 1);
         p = &data_0208fc08[i];
         NNS_SndPlayerStopSeq(&p->mUnk_00, 1);
         NNS_SndArcPlayerStartSeq(p, a);
@@ -148,9 +148,9 @@ Unk0204de10 *func_0204e358(s32 a) {
     s32 i;
     s32 r;
 
-    data_0208fbfc = func_0204dc6c(data_0208fbfc + 1, 0, 16);
+    data_0208fbfc = WrapValueOnceIntoRange(data_0208fbfc + 1, 0, 16);
     for (i = 0; i < 16; i++) {
-        r = func_0204dc6c(data_0208fbfc + i, 0, 16);
+        r = WrapValueOnceIntoRange(data_0208fbfc + i, 0, 16);
         if (data_0208fd48[r].mUnk_00.mPlayer == 0) {
             data_0208fbfc = r;
             return &data_0208fd48[r];
@@ -271,12 +271,12 @@ s32 func_0204de10(s32 a, s32 b, s32 *p, s32 c) {
     v = data_0208fbdc;
     f = 64;
     if (p != 0) {
-        if (func_0204dc2c(p[0], 0, 256)) {
+        if (IsValueInRange(p[0], 0, 256)) {
             f >>= 1;
         }
         g = p[0] - 128;
-        NNS_SndPlayerSetTrackPan(&e->mUnk_00, 0xffff, func_0204dc54(g * f / 128, -f, f));
-        w = func_0204dc54(v * 2 - ComputeAbsoluteValue(g), 0, 127);
+        NNS_SndPlayerSetTrackPan(&e->mUnk_00, 0xffff, ClampValueBetween(g * f / 128, -f, f));
+        w = ClampValueBetween(v * 2 - ComputeAbsoluteValue(g), 0, 127);
         if ((b == 0 && a == 3) || (b == 1 && a == 22) || (b == 6 && a == 2) || (b == 38 && a == 2)
             || (b == 31 && a == 14) || (b == 31 && a == 15) || (b == 31 && a == 16) || (b == 31 && a == 27)
             || (b == 29 && a == 6)) {

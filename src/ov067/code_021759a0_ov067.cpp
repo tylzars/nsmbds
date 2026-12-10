@@ -163,7 +163,7 @@ BOOL BigPukupuku::func_ov067_02176150() {
             } else {
                 v3 = func_02043b6c(a.x, a.y) - 0x4000;
             }
-            func_020433f8(&mRotation.mAngleX, v3, 0x40);
+            ApproachTargetAngle(&mRotation.mAngleX, v3, 0x40);
         }
         AdvancePosByVelocity();
         mModel.mFrameIndexCounter.AdvanceFrame();
@@ -193,7 +193,7 @@ BOOL BigPukupuku::func_ov067_02175cfc() {
                 } else {
                     v4 = func_02043b6c(a.x, a.y) - 0x4000;
                 }
-                if (func_020433f8(&mRotation.mAngleX, v4, 0x100) != 0) {
+                if (ApproachTargetAngle(&mRotation.mAngleX, v4, 0x100) != 0) {
                     mUnk_4ce = 0;
                 }
             }
@@ -224,7 +224,7 @@ BOOL BigPukupuku::func_ov067_02175cfc() {
             } else {
                 v4 = func_02043b6c(v8, v9) - 0x4000;
             }
-            func_020433f8(&mRotation.mAngleX, v4, 0x100);
+            ApproachTargetAngle(&mRotation.mAngleX, v4, 0x100);
             Vector f = ComputeVectorDifference(e, mPos);
             f.z = 0;
             f = NormalizeUnlessZero(f);

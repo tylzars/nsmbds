@@ -785,7 +785,7 @@ void Transient::AdvanceToCountPosition() {
         relativePosition.x = mPos.x - viewLeft;
         relativePosition.y = relativeVertical;
         relativePosition.z = 0;
-        if (func_02043e30(&relativePosition, &destination, 0x8000) == 1) {
+        if (ApproachTargetVectorByDistance(&relativePosition, &destination, 0x8000) == 1) {
             if (GetReachedCountPositions(mSlotIndex) < count) {
                 SetReachedCountPositions(mSlotIndex, count);
             }

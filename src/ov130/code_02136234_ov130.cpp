@@ -125,7 +125,7 @@ u8 PopupMenu::UpdateMenu() {
             }
 
         } else if (mTransitionState == 1) {
-            if (func_02043398(&mTimer) == 0) {
+            if (DecrementHalfwordUnlessZero(&mTimer) == 0) {
                 u8 v1 = data_020887fc;
                 BOOL v3 = 0;
                 BOOL v2 = 0;

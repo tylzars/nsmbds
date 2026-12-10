@@ -196,14 +196,13 @@ s32 gCurveYValues[36] = {0,     0x10f, 0x236,  0x36f,  0x4b7,  0x607,  0x760,  0
 
 u32 gBuildingEmitterKinds[4] = {0x14, 0x14, 12, 12};
 BOOL func_ov008_020daa18(s32 a, Unk020ee424A *b) {
-    if (func_ov008_020cda4c(a, b->mDestinationNodeIndex, 8) == 0) {
+    if (GetEntryBits(a, b->mDestinationNodeIndex, 8) == 0) {
         return TRUE;
     }
-    if (func_ov008_020cda4c(a, b->mDestinationNodeIndex, 1) == 0) {
+    if (GetEntryBits(a, b->mDestinationNodeIndex, 1) == 0) {
         return FALSE;
     }
-    if (func_ov008_020cda4c(a, b->mDestinationNodeIndex, 4) != 0 ||
-        func_ov008_020cda4c(a, b->mDestinationNodeIndex, 64) != 0) {
+    if (GetEntryBits(a, b->mDestinationNodeIndex, 4) != 0 || GetEntryBits(a, b->mDestinationNodeIndex, 64) != 0) {
         return FALSE;
     }
     return TRUE;
@@ -214,50 +213,51 @@ BOOL func_ov008_020da9a4(s32 a, Unk020ee424A *b) {
         return FALSE;
     }
     if ((u8) (data_02088bdc.mSecondEntryFlags.mFlagsByEntry[a][b->mPathIndex] & 0x40) == 0) {
-        if (func_ov008_020cda24(a, b->mPathIndex, 1) != 0) {
+        if (GetPathBits(a, b->mPathIndex, 1) != 0) {
             return FALSE;
         }
     }
     return func_ov008_020daa18(a, b);
 }
 
-BOOL func_ov008_020da7f4(s32 a, s32 b, s32 c) {
-    if (func_ov008_020cda4c(b, c, 1) == 0 || func_ov008_020cda4c(b, c, 4) != 0 || func_ov008_020cda4c(b, c, 64) != 0) {
+BOOL IsEntryEligibleForRandomChoice(s32 a, s32 b, s32 entryIndex) {
+    if (GetEntryBits(b, entryIndex, 1) == 0 || GetEntryBits(b, entryIndex, 4) != 0 ||
+        GetEntryBits(b, entryIndex, 64) != 0) {
         return FALSE;
     }
     if (b == 7 && (u8) (data_02088bdc.mFirstEntryFlags.mFlagsByEntry[b][6] & 0x80) == 0) {
         for (const u8 *p = gBridgeBlockedNodes; p < gBridgeBlockedNodes + 5; p++) {
-            if (*p == c) {
+            if (*p == entryIndex) {
                 return FALSE;
             }
         }
     }
-    s32 v1 = 0;
+    s32 isRoamingEntry = 0;
     for (s32 d = 0; d < 2; d++) {
-        if (c == data_02088bdc.mRoamingEntries.mEntries[b][d][0]) {
-            v1 = 1;
+        if (entryIndex == data_02088bdc.mRoamingEntries.mEntries[b][d][0]) {
+            isRoamingEntry = 1;
             break;
         }
     }
-    if (v1 != 0) {
+    if (isRoamingEntry != 0) {
         return FALSE;
     }
     if (a == b) {
-        s32 v2 = (data_ov008_020ee408[c].mPosX << 12) - data_ov008_020ee3c4;
-        if (v2 < 0) {
-            v2 = -v2;
+        s32 distance = (data_ov008_020ee408[entryIndex].mPosX << 12) - data_ov008_020ee3c4;
+        if (distance < 0) {
+            distance = -distance;
         }
-        if (v2 < 0xc0000) {
+        if (distance < 0xc0000) {
             return FALSE;
         }
     }
-    Unk020ee424A *v3 = GetEntryRecords(b, c);
+    Unk020ee424A *records = GetEntryRecords(b, entryIndex);
     s32 v4 = 0;
-    for (u32 e = 0; e < 4; e++, v3++) {
-        if (v3->mDestinationNodeIndex == 0xff) {
+    for (u32 e = 0; e < 4; e++, records++) {
+        if (records->mDestinationNodeIndex == 0xff) {
             break;
         }
-        if (func_ov008_020da9a4(b, v3) != 0) {
+        if (func_ov008_020da9a4(b, records) != 0) {
             v4++;
         }
     }
@@ -270,12 +270,12 @@ BOOL func_ov008_020da7f4(s32 a, s32 b, s32 c) {
 u8 ComputeRandomChoice(void) {
     u8 v2 = data_02088bdc.mWorldIndex;
     u8 v1 = data_02088bdc.mPrevWorldIndex;
-    s32 v3 = func_ov008_020cda7c(v1);
+    s32 v3 = GetWorldNodeCount(v1);
     u32 v4 = 0;
     u32 v5 = 0;
     u32 a = 0;
     for (; a < v3; a++) {
-        if (func_ov008_020da7f4(v2, (s64) v1, a) != 0) {
+        if (IsEntryEligibleForRandomChoice(v2, (s64) v1, a) != 0) {
             v4 = v4 | 1 << a;
             v5++;
         }
@@ -720,8 +720,9 @@ s32 WorldMap::TryInitOnCreate() {
             mMapDragonNsbtp[v3].SetFrameIndex(0);
         }
     }
-    if (func_ov008_020d2be4() == 0 && TryEnterScriptedCursorOrTravelTimer() == 0 && TryEnterRemoveKinokoState() == 0 &&
-        TryEnterRevealPathsState(0) == 0 && TryEnterRoamingMoveState() == 0 && TryEnterAppearKinokoState() == 0) {
+    if (TryEnterBlinkFanfareAndPulseScale() == 0 && TryEnterScriptedCursorOrTravelTimer() == 0 &&
+        TryEnterRemoveKinokoState() == 0 && TryEnterRevealPathsState(0) == 0 && TryEnterRoamingMoveState() == 0 &&
+        TryEnterAppearKinokoState() == 0) {
         if (StartPendingMessage() == 0) {
             mUnk_22f5 = 1;
         }
@@ -2951,7 +2952,7 @@ BOOL WorldMap::TryEnterScriptedTravelState() {
     return TRUE;
 }
 
-BOOL WorldMap::func_ov008_020d2be4() {
+BOOL WorldMap::TryEnterBlinkFanfareAndPulseScale() {
     if ((data_02088bdc.mProgressFlags & 0x10) != 0 && (data_02088bdc.mProgressFlags & 0x80) == 0) {
         data_ov008_020ee3e8 = data_ov008_020ee408[data_02088bdc.mCourseIndex].mPosX << 12;
         SetState(WORLD_MAP_STATE_BLINK_FANFARE_AND_PULSE_SCALE);

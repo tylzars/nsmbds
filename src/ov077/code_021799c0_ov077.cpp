@@ -359,8 +359,8 @@ BOOL Wakaba::AdvanceFall() {
         s32 isUpright = 1;
         if (mEntryKind == 1) {
             isUpright = 0;
-            func_020433f8(&mRotation.mAngleY, data_ov000_020c4ec8[mFacing], 0x400);
-            if (func_020433f8(&mRotation.mAngleX, isUpright, 0x800) != 0) {
+            ApproachTargetAngle(&mRotation.mAngleY, data_ov000_020c4ec8[mFacing], 0x400);
+            if (ApproachTargetAngle(&mRotation.mAngleX, isUpright, 0x800) != 0) {
                 isUpright = 1;
             }
         }
@@ -425,7 +425,7 @@ BOOL Wakaba::AdvanceLookAroundAfterLanding() {
         if (mEntryKind < 2) {
             if (mLookStep == 0) {
                 if (mTimer == 0) {
-                    if (func_020433f8(&mRotation.mAngleY, data_ov000_020c4ec8[mFacing ^ 1], 0x200) != 0) {
+                    if (ApproachTargetAngle(&mRotation.mAngleY, data_ov000_020c4ec8[mFacing ^ 1], 0x200) != 0) {
                         mTimer = 8;
                         mLookStep = 2;
                     }
@@ -434,7 +434,7 @@ BOOL Wakaba::AdvanceLookAroundAfterLanding() {
                 }
             } else if (mLookStep == 2) {
                 if (mTimer == 0) {
-                    if (func_020433f8(&mRotation.mAngleY, data_ov000_020c4ec8[mFacing], 0x200) != 0) {
+                    if (ApproachTargetAngle(&mRotation.mAngleY, data_ov000_020c4ec8[mFacing], 0x200) != 0) {
                         mStateCounter = mStateCounter + 1;
                         if (mStateCounter >= 1) {
                             mFacing = GetNearestHorizontalSignBit(this, &mPos);
@@ -455,7 +455,7 @@ BOOL Wakaba::AdvanceLookAroundAfterLanding() {
                 }
             } else if (mLookStep == 4) {
                 if (mTimer == 0) {
-                    if (func_020433f8(&mRotation.mAngleY, data_ov000_020c4ec8[mFacing], 0x200) != 0) {
+                    if (ApproachTargetAngle(&mRotation.mAngleY, data_ov000_020c4ec8[mFacing], 0x200) != 0) {
                         mTimer = 8;
                         mLookStep = 5;
                     }
@@ -477,7 +477,7 @@ BOOL Wakaba::AdvanceLookAroundAfterLanding() {
                     } else {
                         firstLookAngle = -0x5000;
                     }
-                    if (func_020433f8(&mRotation.mAngleY, firstLookAngle, 0x200) != 0) {
+                    if (ApproachTargetAngle(&mRotation.mAngleY, firstLookAngle, 0x200) != 0) {
                         mTimer = 8;
                         mLookStep = 2;
                     }
@@ -492,7 +492,7 @@ BOOL Wakaba::AdvanceLookAroundAfterLanding() {
                     } else {
                         secondLookAngle = -0xc00;
                     }
-                    if (func_020433f8(&mRotation.mAngleY, secondLookAngle, 0x200) != 0) {
+                    if (ApproachTargetAngle(&mRotation.mAngleY, secondLookAngle, 0x200) != 0) {
                         mStateCounter = mStateCounter + 1;
                         if (mStateCounter >= 1) {
                             mFacing = GetNearestHorizontalSignBit(this, &mPos);
@@ -513,7 +513,7 @@ BOOL Wakaba::AdvanceLookAroundAfterLanding() {
                 }
             } else if (mLookStep == 4) {
                 if (mTimer == 0) {
-                    if (func_020433f8(&mRotation.mAngleY, data_ov000_020c4ec8[mFacing], 0x200) != 0) {
+                    if (ApproachTargetAngle(&mRotation.mAngleY, data_ov000_020c4ec8[mFacing], 0x200) != 0) {
                         mTimer = 8;
                         mLookStep = 5;
                     }
@@ -743,7 +743,7 @@ BOOL Wakaba::AdvanceCrawl() {
                     }
                 }
                 if (mStateCounter >= 15) {
-                    if (func_020433f8(&mRotation.mAngleZ, mBendAngle, 0x180) != 0) {
+                    if (ApproachTargetAngle(&mRotation.mAngleZ, mBendAngle, 0x180) != 0) {
                         mStep = 2;
                         mTimer = 5;
                     }
@@ -772,7 +772,7 @@ BOOL Wakaba::AdvanceCrawl() {
                 }
                 break;
             case 3:
-                if (func_020433f8(&mRotation.mAngleZ, mStraightAngle, 0x180) != 0) {
+                if (ApproachTargetAngle(&mRotation.mAngleZ, mStraightAngle, 0x180) != 0) {
                     mStep = 0;
                     mTimer = 0;
                     mAlignedFrames = 0;

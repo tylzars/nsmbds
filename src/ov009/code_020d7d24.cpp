@@ -140,7 +140,7 @@ void KinojiEntry::StartJumpAfterFrames() {
 
 void KinojiEntry::AdvanceJumpToTarget() {
     const Unk020d98f4 *tableRow = &data_ov009_020d98f4[mTableIndex];
-    func_020437a4(&mPos.x, tableRow->mTargetX << 12, 0xa000, 0x4cd);
+    ApproachTargetValueByFractionNoMin(&mPos.x, tableRow->mTargetX << 12, 0xa000, 0x4cd);
     if (AdvanceVerticalMotion()) {
         mState = 2;
         mMotionQuadraticCoefficient = 0x29;
@@ -202,8 +202,8 @@ void KinojiEntry::AdvanceRandomMotion() {
 
 void KinojiEntry::AdvanceTowardPoint() {
     if (mMotionKind == 4) {
-        if (func_020433f8(&mAngle, 0x1000, 0x222)) {
-            if (func_020433f8(&mAngleZ, mAngleZTarget, 0x500)) {
+        if (ApproachTargetAngle(&mAngle, 0x1000, 0x222)) {
+            if (ApproachTargetAngle(&mAngleZ, mAngleZTarget, 0x500)) {
                 mAngleZTarget *= -1;
             }
             if (mWaitFrames > mWaitLimit) {
@@ -229,7 +229,7 @@ void KinojiEntry::AdvanceTowardPoint() {
         const Unk020d98f4 *tableRow = &data_ov009_020d98f4[mTableIndex];
         s32 lengthPerCall = (tableRow->mUnk_08 << 12) / 100;
         mTargetAngle = ComputeAngleToPoint(&mPos, &targetPoint);
-        func_020433f8(&mAngle, mTargetAngle, 0x222);
+        ApproachTargetAngle(&mAngle, mTargetAngle, 0x222);
         s32 reachedBits = 0x11;
         if (mPos.x < 0xbb000 || mPos.x > 0xc5000) {
             func_ov009_020d88c8(&mPos.x, lengthPerCall, mAngle);

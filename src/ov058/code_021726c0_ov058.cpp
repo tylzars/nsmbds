@@ -90,8 +90,8 @@ BOOL Togepuku::func_ov058_02172dd8() {
                 mRotation.mAngleY = v5;
             }
         }
-        func_020433f8(&mRotation.mAngleX, func_02043b6c(-mVelocity.y, mVelocity.x * data_ov000_020c4ec4[mFacing]),
-                      0x180);
+        ApproachTargetAngle(&mRotation.mAngleX, func_02043b6c(-mVelocity.y, mVelocity.x * data_ov000_020c4ec4[mFacing]),
+                            0x180);
         mTogepukuNsbmdAndNsbca.mFrameIndexCounter.AdvanceFrame();
         if (mUnk_4b4 != 0) {
             mUnk_4b4 = mUnk_4b4 - 1;
@@ -124,8 +124,8 @@ BOOL Togepuku::func_ov058_02172c9c() {
         if (mVelocity.y == mVerticalTarget) {
             mVerticalTarget = 0x4e00;
         }
-        func_020433f8(&mRotation.mAngleX, func_02043b6c(-mVelocity.y, mVelocity.x * data_ov000_020c4ec4[mFacing]),
-                      0x400);
+        ApproachTargetAngle(&mRotation.mAngleX, func_02043b6c(-mVelocity.y, mVelocity.x * data_ov000_020c4ec4[mFacing]),
+                            0x400);
         mTogepukuNsbmdAndNsbca.mFrameIndexCounter.AdvanceFrame();
     }
     return TRUE;
@@ -148,8 +148,8 @@ BOOL Togepuku::func_ov058_02172b4c() {
     } else {
         AdvancePosByVelocity();
         ApproachTargetVelocityY();
-        func_020433f8(&mRotation.mAngleX, func_02043b6c(-mVelocity.y, mVelocity.x * data_ov000_020c4ec4[mFacing]),
-                      0x200);
+        ApproachTargetAngle(&mRotation.mAngleX, func_02043b6c(-mVelocity.y, mVelocity.x * data_ov000_020c4ec4[mFacing]),
+                            0x200);
         if (mVelocity.y < 0 && mPos.y + 0x10000 < data_ov000_020cae0c[gCurrentSlot]) {
             mVelocity.y = -0x1800;
             mUnk_4b5 = 1;

@@ -222,7 +222,7 @@ void UnkStruct_020bbea0::StartFromFields(PlaneVector *startPos, s16 playerIndex,
 }
 
 void UnkStruct_020bbea0::UpdateLiveItem() {
-    if (func_0204354c(&mTimer, 0, 1) != 0) {
+    if (ApproachTargetValueHalfword(&mTimer, 0, 1) != 0) {
         if (mRemainingSigned > 0) {
             gPlayerCounters[mPlayerIndex]->AddToTally(1);
         } else {
@@ -243,10 +243,10 @@ void UnkStruct_020bbea0::UpdateLiveItem() {
     }
     if (mRemainingSigned >= 0) {
         PlaneVector tallyPos = ComputeTallyPosOfPlayer(mPlayerIndex);
-        func_02043d5c(&mPos, &tallyPos, mSpeedPerCall);
+        ApproachTargetPairByDistance(&mPos, &tallyPos, mSpeedPerCall);
     } else {
         PlaneVector amountPos = ComputeAmountPosOfPlayer(mPlayerIndex);
-        func_02043d5c(&mPos, &amountPos, mSpeedPerCall);
+        ApproachTargetPairByDistance(&mPos, &amountPos, mSpeedPerCall);
     }
 }
 

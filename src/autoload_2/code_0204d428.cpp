@@ -42,19 +42,19 @@ void StopMatchingSeqArcSlots(s32 a, s32 b) {
     }
 }
 
-void func_0204dd00(s32 a) {
+void StopAllSeqArcSlots(s32 a) {
     s32 i;
-    Unk0204de10 *p;
+    Unk0204de10 *slot;
 
     if (data_0208fbbc == 0 && data_0208fba8 == 0) {
         return;
     }
-    p = data_0208fd48;
+    slot = data_0208fd48;
     for (i = 0; i < 16; i++) {
-        NNS_SndPlayerStopSeq(&p->mUnk_00, a);
-        p->mUnk_04 = -1;
-        p->mUnk_08 = -1;
-        p++;
+        NNS_SndPlayerStopSeq(&slot->mUnk_00, a);
+        slot->mUnk_04 = -1;
+        slot->mUnk_08 = -1;
+        slot++;
     }
 }
 
@@ -71,32 +71,32 @@ void SetCaptureOutputEffectUnguarded(u32 a) {
     gCaptureOutputEffect = a;
 }
 
-s32 func_0204dc6c(s32 a, s32 b, s32 c) {
-    s32 d = c - b;
+s32 WrapValueOnceIntoRange(s32 value, s32 endA, s32 endB) {
+    s32 span = endB - endA;
 
-    if (d < 0) {
-        s32 t = b;
-        b = c;
-        c = t;
-        d = c - b;
+    if (span < 0) {
+        s32 t = endA;
+        endA = endB;
+        endB = t;
+        span = endB - endA;
     }
-    if (a < b) {
-        return a + d;
+    if (value < endA) {
+        return value + span;
     }
-    if (a >= c) {
-        return a - d;
+    if (value >= endB) {
+        return value - span;
     }
-    return a;
+    return value;
 }
 
-s32 func_0204dc54(s32 a, s32 b, s32 c) {
-    if (a < b) {
-        return b;
+s32 ClampValueBetween(s32 value, s32 low, s32 high) {
+    if (value < low) {
+        return low;
     }
-    if (a > c) {
-        a = c;
+    if (value > high) {
+        value = high;
     }
-    return a;
+    return value;
 }
 
 s32 ComputeAbsoluteValue(s32 a) {
@@ -106,8 +106,8 @@ s32 ComputeAbsoluteValue(s32 a) {
     return a;
 }
 
-BOOL func_0204dc2c(s32 a, s32 b, s32 c) {
-    if (a >= b && a < c) {
+BOOL IsValueInRange(s32 value, s32 low, s32 high) {
+    if (value >= low && value < high) {
         return 1;
     }
     return 0;
@@ -235,7 +235,7 @@ BOOL ObjectTree::RunHandlerOnAllObjects() {
     }
     link = mRootLink;
     while (link != 0) {
-        ObjectTreeLink *nextLink = func_02043a2c(link);
+        ObjectTreeLink *nextLink = ComputeNextLinkDepthFirst(link);
         (link->mOwner->*mHandlerFunc)();
         link = nextLink;
     }
@@ -248,7 +248,7 @@ ObjectTreeLink *ObjectTree::FindNextLinkOfKind(s32 kind, ObjectTreeLink *previou
     if (previous == 0) {
         link = mRootLink;
     } else {
-        link = func_02043a2c(previous);
+        link = ComputeNextLinkDepthFirst(previous);
     }
     if (link != 0) {
         do {
@@ -256,7 +256,7 @@ ObjectTreeLink *ObjectTree::FindNextLinkOfKind(s32 kind, ObjectTreeLink *previou
             if (isMatch) {
                 return link;
             }
-            link = func_02043a2c(link);
+            link = ComputeNextLinkDepthFirst(link);
         } while (link != 0);
     }
     return 0;
@@ -268,7 +268,7 @@ ObjectTreeLink *ObjectTree::FindNextLinkOfCategory(s32 category, ObjectTreeLink 
     if (previous == 0) {
         link = mRootLink;
     } else {
-        link = func_02043a2c(previous);
+        link = ComputeNextLinkDepthFirst(previous);
     }
     if (link != 0) {
         do {
@@ -276,7 +276,7 @@ ObjectTreeLink *ObjectTree::FindNextLinkOfCategory(s32 category, ObjectTreeLink 
             if (isMatch) {
                 return link;
             }
-            link = func_02043a2c(link);
+            link = ComputeNextLinkDepthFirst(link);
         } while (link != 0);
     }
     return 0;
@@ -342,16 +342,16 @@ BOOL ObjectPassList::InsertByPriority(ObjectPriorityLink *newLink) {
         return 0;
     }
     if (listLink == 0) {
-        return func_020438e8(this, newLink);
+        return AddObjectLinkToBack(this, newLink);
     }
     if (listLink->mListPriority > newLink->mListPriority) {
-        return func_02043990(this, newLink, 0);
+        return AddObjectLinkAfterOrToFront(this, newLink, 0);
     }
     while ((nextLink = (ObjectPriorityLink *) listLink->mNextLink) != 0 &&
            nextLink->mListPriority <= *(volatile u16 *) &newLink->mListPriority) {
         listLink = nextLink;
     }
-    return func_02043990(this, newLink, listLink);
+    return AddObjectLinkAfterOrToFront(this, newLink, listLink);
 }
 
 BOOL ObjectPassList::RunHandlerOnAllObjects() {

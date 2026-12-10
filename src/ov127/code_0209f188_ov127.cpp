@@ -188,7 +188,7 @@ static inline s32 func_ov127_0209f240_inlineC(Vector *a, Vec3 *b) {
 void FallingPart::AdvanceFallAndTumble() {
     s32 windStrength;
     s32 facingDot;
-    if (func_0204354c(&mTimer, 0, 1)) {
+    if (ApproachTargetValueHalfword(&mTimer, 0, 1)) {
         mIsActive = 0;
         return;
     }

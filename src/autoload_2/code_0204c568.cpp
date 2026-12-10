@@ -86,8 +86,8 @@ Process::Process() : mLinks(this) {
     mUnk_08 = data_0208fb04;
     mKindNumber = data_0208faf4;
     mCategory = data_0208faec;
-    func_02043acc(&gConnectTree, &mLinks, data_0208faf8);
-    func_020438b0(&gObjectIdLists[mLinks.ComputeIdListIndex()], &mLinks.mIdLink);
+    AddTreeLinkAsLastChildOrRoot(&gConnectTree, &mLinks, data_0208faf8);
+    AddObjectLinkToFront(&gObjectIdLists[mLinks.ComputeIdListIndex()], &mLinks.mIdLink);
     e = data_0208fb98[mKindNumber];
     func_0204d2ac_inline(&mLinks.mFirstPriorityLink, e->mUnk_00.mFirstPriority);
     func_0204d2ac_inline(&mLinks.mSecondPriorityLink, e->mUnk_00.mSecondPriority);
@@ -118,7 +118,7 @@ void Process::ProcessCreateResult(s32 a) {
     if (a != 2) {
         return;
     }
-    func_02043920(&gCreateList, &mLinks.mFirstPriorityLink);
+    RemoveObjectLink(&gCreateList, &mLinks.mFirstPriorityLink);
     b = gLoopProcNumber == 3;
     if (b) {
         mJoinPending = 1;
@@ -144,9 +144,9 @@ void Process::ProcessDeleteResult(s32 a) {
     if (a != 2) {
         return;
     }
-    func_02043a54(&gConnectTree, &mLinks);
-    func_02043920(&gObjectIdLists[mLinks.ComputeIdListIndex()], &mLinks.mIdLink);
-    func_02043920(&gDeleteList, &mLinks.mFirstPriorityLink);
+    TryRemoveLeafTreeLink(&gConnectTree, &mLinks);
+    RemoveObjectLink(&gObjectIdLists[mLinks.ComputeIdListIndex()], &mLinks.mIdLink);
+    RemoveObjectLink(&gDeleteList, &mLinks.mFirstPriorityLink);
     if (mHeap != 0) {
         DeleteHeapWrapper(mHeap);
     }
@@ -335,7 +335,7 @@ void Process::RunCreateOrQueue() {
             mQueuePending = 1;
             return;
         }
-        func_020438e8(&gCreateList, &mLinks.mFirstPriorityLink);
+        AddObjectLinkToBack(&gCreateList, &mLinks.mFirstPriorityLink);
     }
 }
 
@@ -354,7 +354,7 @@ s32 Process::RunDeletePass() {
 
 s32 Process::IsAnyChildCreating() {
     Unk02043750 *headLinks = &mLinks;
-    Unk02043750 *endLinks = func_020439f0(headLinks);
+    Unk02043750 *endLinks = ComputeNextLinkAfterSubtree(headLinks);
     ObjectTreeLink *childLinks = (ObjectTreeLink *) headLinks->mUnk_04;
     u32 isCreating;
     while (childLinks != 0 && childLinks != endLinks) {
@@ -362,7 +362,7 @@ s32 Process::IsAnyChildCreating() {
         if (isCreating) {
             return 1;
         }
-        childLinks = func_02043a2c(childLinks);
+        childLinks = ComputeNextLinkDepthFirst(childLinks);
     }
 
     return 0;

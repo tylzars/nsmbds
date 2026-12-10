@@ -240,7 +240,7 @@ void Bakubaku::AdvancePatrolMovement() {
     } else {
         angle = func_02043b6c(direction.x, direction.y) - 0x4000;
     }
-    func_020433f8(&mRotation.mAngleX, angle, 0x40);
+    ApproachTargetAngle(&mRotation.mAngleX, angle, 0x40);
     AdvancePatrolDirection();
     ApproachTargetVelocityX();
     AdvancePosByVelocity();
@@ -322,7 +322,7 @@ void Bakubaku::AdvanceTowardNearestSlotObject(s32 speed) {
         } else {
             v2 = func_02043b6c(e.x, e.y) - 0x4000;
         }
-        func_020433f8(&mRotation.mAngleX, v2, 0x200);
+        ApproachTargetAngle(&mRotation.mAngleX, v2, 0x200);
     } else {
         mFacing = v1;
         mIsRotatingYaw = 1;
@@ -345,7 +345,7 @@ void Bakubaku::AdvanceTowardOffsetToNearest(s32 speed) {
     } else {
         v1 = func_02043b6c(b.x, b.y) - 0x4000;
     }
-    func_020433f8(&mRotation.mAngleX, v1, 0x200);
+    ApproachTargetAngle(&mRotation.mAngleX, v1, 0x200);
     b = NormalizeUnlessZero(b);
     b.MultiplyInPlace(speed);
     s32 v2 = b.y;

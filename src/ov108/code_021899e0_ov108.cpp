@@ -283,7 +283,7 @@ BOOL Crasher::func_ov108_0218a278() {
         if (mStepTimer != 0) {
             mStepTimer--;
         } else if (mStep == 0) {
-            if (func_020433f8(&mRotation.mAngleY, 0, 0x400) != 0) {
+            if (ApproachTargetAngle(&mRotation.mAngleY, 0, 0x400) != 0) {
                 mStep = 1;
                 mUnk_50a = 0;
                 mStepTimer = 8;

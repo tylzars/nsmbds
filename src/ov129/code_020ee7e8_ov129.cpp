@@ -131,10 +131,10 @@ void UnkStruct_020f07e4::AdvanceDealThenCountdown() {
         data_0208b594 &= ~1;
         data_0208b594 |= 8;
     }
-    if (func_02043d5c(&mCountPos, &countPanelTarget, 0x10000) == 0) {
+    if (ApproachTargetPairByDistance(&mCountPos, &countPanelTarget, 0x10000) == 0) {
         return;
     }
-    if (func_0204354c(&mTimer, 0, 1) == 0) {
+    if (ApproachTargetValueHalfword(&mTimer, 0, 1) == 0) {
         return;
     }
     mPlayerPieces[0].mActivePieceCountFixed = (mDealProgress - 1) * 5 << 12;
@@ -301,7 +301,7 @@ void UnkStruct_020f07e4::EnterClearingState() {
 
 void UnkStruct_020f07e4::AdvanceClearingPieces() {
     s32 clearedFlags[2] = {0, 0};
-    if (func_0204354c(&mTimer, 0, 1) != 0) {
+    if (ApproachTargetValueHalfword(&mTimer, 0, 1) != 0) {
         for (s32 playerIndex = 0; playerIndex < 2; playerIndex++) {
             clearedFlags[playerIndex] = mPlayerPieces[playerIndex].RemoveLastVisiblePieceUnlessEmpty();
             if (clearedFlags[playerIndex] != 0) {
@@ -329,10 +329,10 @@ void UnkStruct_020f07e4::EnterResultState() {
 
 void UnkStruct_020f07e4::AdvanceTimerThenShowResult() {
     static PlaneVector countPanelTarget(0x80000, 0x20000);
-    if (func_02043d5c(&mCountPos, &countPanelTarget, 0x4000) == 0) {
+    if (ApproachTargetPairByDistance(&mCountPos, &countPanelTarget, 0x4000) == 0) {
         return;
     }
-    if (func_0204354c(&mTimer, 0, 1) == 0) {
+    if (ApproachTargetValueHalfword(&mTimer, 0, 1) == 0) {
         return;
     }
     s32 winnerIndex = -1;
@@ -376,7 +376,7 @@ s32 UnkStruct_020f07e4::AdvanceOnExecute() {
 
 s32 UnkStruct_020f07e4::DrawObject() {
     mUnk_c0.ResetView();
-    if (func_02043750(mCountdownSecondsRemaining, 1, 3) != 0) {
+    if (IsValueBetweenInclusive(mCountdownSecondsRemaining, 1, 3) != 0) {
         DrawFourDigitNumberWithMatrix(128, 96, mCountdownSecondsRemaining, 1, -1, 2048, 0, 60);
     }
     DrawMatrixEntryOnLowerAsIs(data_ov129_0211bc44[3], 24, 16, NULL);
@@ -703,7 +703,7 @@ void MultiPiece::AdvanceStateAtSlot(s32 slotIndex) {
             mSpeedPerCall.mY = 0;
             break;
         case MULTI_PIECE_STATE_TIMER_THEN_APPROACH_NEGATIVE_X:
-            if (func_0204354c(&mTimer, 0, 1) != 0) {
+            if (ApproachTargetValueHalfword(&mTimer, 0, 1) != 0) {
                 ApproachTargetValue(&mPos.mX, -196608, 65536);
             }
             break;
@@ -711,7 +711,7 @@ void MultiPiece::AdvanceStateAtSlot(s32 slotIndex) {
             ApproachTargetValue(&mPos.mX, mTargetPos.mX, mSpeedPerCall.mX);
             ApproachTargetValue(&mPos.mY, mTargetPos.mY, mSpeedPerCall.mY);
             ApproachTargetValue(&mImageIndexFixed, 0, 0x300);
-            if (func_0204354c(&mTimer, 0, 1) == 0) {
+            if (ApproachTargetValueHalfword(&mTimer, 0, 1) == 0) {
                 return;
             }
             if (mImageIndexFixed != 0) {

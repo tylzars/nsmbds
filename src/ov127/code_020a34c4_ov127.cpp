@@ -169,7 +169,7 @@ void Character::StartLaunchAfterTimer(s16 a) {
 }
 
 void Character::AdvanceLaunchAfterTimer() {
-    if (!func_0204354c(&mTimer, 0, 1)) {
+    if (!ApproachTargetValueHalfword(&mTimer, 0, 1)) {
         mPos.y = 0;
         return;
     }
@@ -224,9 +224,9 @@ void Character::AdvanceRisingMove() {
         return;
     }
     if (mVelocity.x > 0) {
-        func_02043604(&mRotation.mAngleY, 0x2800, 2, 0x1000);
+        ApproachTargetAngleByDivisorNoMin(&mRotation.mAngleY, 0x2800, 2, 0x1000);
     } else {
-        func_02043604(&mRotation.mAngleY, -0x2800, 2, 0x1000);
+        ApproachTargetAngleByDivisorNoMin(&mRotation.mAngleY, -0x2800, 2, 0x1000);
     }
 }
 
@@ -363,9 +363,9 @@ void Character::AdvanceFallingMove() {
         }
     }
     if (mVelocity.x > 0) {
-        func_02043604(&mRotation.mAngleY, 0x2800, 2, 0x1000);
+        ApproachTargetAngleByDivisorNoMin(&mRotation.mAngleY, 0x2800, 2, 0x1000);
     } else {
-        func_02043604(&mRotation.mAngleY, -0x2800, 2, 0x1000);
+        ApproachTargetAngleByDivisorNoMin(&mRotation.mAngleY, -0x2800, 2, 0x1000);
     }
 }
 
@@ -399,7 +399,7 @@ void Character::AdvanceHurtTimer() {
         s32 adjustedRow = mScreenPosY - 32;
         if (GetAbsoluteValue(mScreenPosX - data_0208b4c8[touchIndex].mX) < 24 &&
             GetAbsoluteValue(adjustedRow - touchRow) < 38) {
-            func_0204354c(&mTimer, 0, 8);
+            ApproachTargetValueHalfword(&mTimer, 0, 8);
         }
     }
     {
@@ -415,7 +415,7 @@ void Character::AdvanceHurtTimer() {
         mRequestCode = 0;
         mVelocity.y = gRequestLaunchVelocityY;
         StartRisingMoveWithSound();
-    } else if (func_0204354c(&mTimer, 0, 1)) {
+    } else if (ApproachTargetValueHalfword(&mTimer, 0, 1)) {
         mRequestCode = 0;
         if (mVelocity.y > 0) {
             StartRisingMove();

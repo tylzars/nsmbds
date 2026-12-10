@@ -579,7 +579,7 @@ void FallOutMarker::StartAtPosWithIndex(PlaneVector *startPos, s16 imageIndex) {
 }
 
 void FallOutMarker::UpdateLiveItem() {
-    if (func_0204354c(&mTimer, 0, 1)) {
+    if (ApproachTargetValueHalfword(&mTimer, 0, 1)) {
         if (mImageIndex == 2) {
             return;
         }

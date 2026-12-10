@@ -1547,13 +1547,13 @@ void UnkStruct_020e7330::StartAtPosWithIndex(PlaneVector *startPos, s16 playerIn
 }
 
 void UnkStruct_020e7330::UpdateLiveItem() {
-    if (func_0204354c(&mTimer, 0, 1)) {
+    if (ApproachTargetValueHalfword(&mTimer, 0, 1)) {
         AddToCounterIfLive(mPlayerIndex, 1);
         StartBlinkingIfLive(mPlayerIndex, 3);
         RemoveFromOwnerList();
         mIsActive = 0;
     }
-    func_02043f10(&mPos, &mTargetPos, 2048, 4096);
+    ApproachTargetPairByFractionNoMin(&mPos, &mTargetPos, 2048, 4096);
 }
 
 void UnkStruct_020e7330::DrawLiveItem() {
@@ -1611,12 +1611,12 @@ void UnkStruct_020e7368::StartAtPosWithIndex(PlaneVector *startPos, s16 playerIn
 }
 
 void UnkStruct_020e7368::UpdateLiveItem() {
-    if (func_0204354c(&mTimer, 0, 1)) {
+    if (ApproachTargetValueHalfword(&mTimer, 0, 1)) {
         RemoveFromCounterIfLive(mPlayerIndex, 1);
         RemoveFromOwnerList();
         mIsActive = 0;
     }
-    func_02043f10(&mPos, &mTargetPos, 2048, 4096);
+    ApproachTargetPairByFractionNoMin(&mPos, &mTargetPos, 2048, 4096);
 }
 
 void UnkStruct_020e7368::DrawLiveItem() {

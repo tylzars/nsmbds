@@ -191,7 +191,7 @@ void MovingWidget::UpdateItem() {
         if (mMoveState == 2) {
             mFixedPos.ApproachTarget(&mTargetFixedPos, 0x400, mSpeedPerCall, 0x800);
         } else {
-            func_02043d5c(&mFixedPos, &mTargetFixedPos, mSpeedPerCall);
+            ApproachTargetPairByDistance(&mFixedPos, &mTargetFixedPos, mSpeedPerCall);
         }
         mPosX = mFixedPos.mX >> 12;
         mPosY = mFixedPos.mY >> 12;

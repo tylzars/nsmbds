@@ -210,7 +210,7 @@ BOOL UnkStruct_020c970c::IsAnotherRoundAllowed() {
 }
 
 s32 UnkStruct_020c970c::TryAllowSceneFinish(s32 a) {
-    if (func_02043750(a, 13, 16) || a == 12) {
+    if (IsValueBetweenInclusive(a, 13, 16) || a == 12) {
         return 1;
     }
     if (mHandlerFunc == &UnkStruct_020c970c::AdvanceTimersThenNextRoundOrEnd) {

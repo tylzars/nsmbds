@@ -140,9 +140,9 @@ public:
 extern void (WorldMapScene::*gStateHandlerTable[])();
 
 Process *CreateWorldSelectRing(void);
-u8 func_ov008_020cda24(s32 a, s32 b, u32 c);
-u16 func_ov008_020cda4c(s32 a, s32 b, u32 c);
-u16 func_ov008_020cda7c(s32 a);
+u8 GetPathBits(s32 worldIndex, s32 pathIndex, u32 mask);
+u16 GetEntryBits(s32 worldIndex, s32 entryIndex, u32 mask);
+u16 GetWorldNodeCount(s32 worldIndex);
 Unk020ee424A *GetEntryRecords(s32 worldIndex, s32 entryIndex);
 BOOL IsAnyFlaggedEntryHighBitSet(s32 worldIndex);
 void StopSeqAndRequestScene(u32 sceneNumber, u32 sceneValue);

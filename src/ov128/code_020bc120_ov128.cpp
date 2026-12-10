@@ -39,14 +39,14 @@ s32 gLatestDigitsY = 128;
 s32 gOverrideKind = 47;
 
 void AmountSlot::AdvanceAfterTimerToTargetAddAmount() {
-    if (func_0204354c(&mTimer, 0, 1) == 0) {
+    if (ApproachTargetValueHalfword(&mTimer, 0, 1) == 0) {
         return;
     }
     ApproachTargetValue(&mPos.mX, mTargetPos.mX, mSpeedPerCall.mX);
     ApproachTargetValue(&mPos.mY, mTargetPos.mY, mSpeedPerCall.mY);
     PlaneVector distance = ComputePairDifference(&mTargetPos, &mPos.mX);
     if (distance.mX == 0 && distance.mY == 0) {
-        if (func_0204354c(&mTimer, 0, 1) != 0) {
+        if (ApproachTargetValueHalfword(&mTimer, 0, 1) != 0) {
             func_ov130_021232a8(NCS_SE_MGM_COIN_GET);
             AddToTargetAmountIfLive(1);
             ApproachTargetValue(&gAmountRemaining, 0, 1);

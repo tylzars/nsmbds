@@ -225,7 +225,7 @@ void Particle::AdvanceByKind() {
 }
 
 void Particle::AdvanceWithDragAndGravity() {
-    func_0204354c(&mTimer, 0, 1);
+    ApproachTargetValueHalfword(&mTimer, 0, 1);
     mVelocityOrStartPos.MultiplyInPlace(0xff8);
     mVelocityOrStartPos.mX += mGravityOrEndPos.mX;
     mVelocityOrStartPos.mY += mGravityOrEndPos.mY;
@@ -236,7 +236,7 @@ void Particle::AdvanceWithDragAndGravity() {
 void Particle::AdvanceBetweenPoints() {
     s32 remainingFraction;
     s32 elapsedFraction;
-    if (func_0204354c(&mTimer, 0, 1) && mArrivalFunc != 0) {
+    if (ApproachTargetValueHalfword(&mTimer, 0, 1) && mArrivalFunc != 0) {
         mArrivalFunc();
     }
     remainingFraction = FX_Div(mTimer << 12, mTotalFrameCounts << 12);
@@ -502,7 +502,7 @@ void TouchButton::StartSlideFromTop() {
 }
 
 void TouchButton::func_ov127_0209c93c() {
-    func_0204354c(&mPos.mUnk_02, mFinalPosY, 4);
+    ApproachTargetValueHalfword(&mPos.mUnk_02, mFinalPosY, 4);
 }
 
 void TouchButton::StartSlideFromBottom() {
@@ -510,7 +510,7 @@ void TouchButton::StartSlideFromBottom() {
 }
 
 void TouchButton::AdvanceSlideVertical() {
-    func_0204354c(&mPos.mUnk_02, mFinalPosY, 4);
+    ApproachTargetValueHalfword(&mPos.mUnk_02, mFinalPosY, 4);
 }
 
 void TouchButton::StartSlideFromLeft() {
@@ -518,7 +518,7 @@ void TouchButton::StartSlideFromLeft() {
 }
 
 void TouchButton::func_ov127_0209c8dc() {
-    if (func_0204354c(&mPos.mUnk_00, mFinalPosX, gSlideSpeedPerCall)) {
+    if (ApproachTargetValueHalfword(&mPos.mUnk_00, mFinalPosX, gSlideSpeedPerCall)) {
         mIsEnabled = 1;
     }
 }
@@ -528,7 +528,7 @@ void TouchButton::StartSlideFromRight() {
 }
 
 void TouchButton::AdvanceSlideThenEnable() {
-    if (func_0204354c(&mPos.mUnk_00, mFinalPosX, gSlideSpeedPerCall)) {
+    if (ApproachTargetValueHalfword(&mPos.mUnk_00, mFinalPosX, gSlideSpeedPerCall)) {
         mIsEnabled = 1;
     }
 }
@@ -862,7 +862,7 @@ void TouchButton::StartGrowAndSlide() {
 
 void TouchButton::AdvanceGrowAndSlideThenBurst() {
     ApproachTargetValue(&mProgress, mProgressEnd, 0x1000);
-    if (func_0204354c(&mPos.mUnk_02, mFinalPosY, 16)) {
+    if (ApproachTargetValueHalfword(&mPos.mUnk_02, mFinalPosY, 16)) {
         StartPulseWithBurst();
     }
 }
@@ -984,7 +984,7 @@ void TouchButton::AdvanceFramesThenSlideAndRock() {
         mProgress++;
         return;
     }
-    if (func_0204354c(&mPos.mUnk_02, mFinalPosY, 16)) {
+    if (ApproachTargetValueHalfword(&mPos.mUnk_02, mFinalPosY, 16)) {
         EnterRockingState();
     }
 }
@@ -1065,7 +1065,7 @@ void TouchButton::StartSlideFromRightAndProgress() {
 }
 
 void TouchButton::AdvanceSlideHorizontal() {
-    func_0204354c(&mPos.mUnk_00, mFinalPosX, gSlideSpeedPerCall);
+    ApproachTargetValueHalfword(&mPos.mUnk_00, mFinalPosX, gSlideSpeedPerCall);
 }
 
 void TouchButton::DrawEntriesAndPlayerMarker() {
@@ -1147,7 +1147,7 @@ void TouchButton::StartSlideDownAndBob() {
 }
 
 void TouchButton::AdvanceSlideDownThenBob() {
-    if (func_0204354c(&mPos.mUnk_02, mFinalPosY, 8)) {
+    if (ApproachTargetValueHalfword(&mPos.mUnk_02, mFinalPosY, 8)) {
         ApproachTargetValue(&mProgress, mProgressEnd, 0x800);
     }
 }

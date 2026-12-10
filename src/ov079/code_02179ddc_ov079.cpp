@@ -610,9 +610,9 @@ BOOL Moray::AdvanceStrike() {
 }
 
 BOOL Moray::AdvanceDefeatedFlightState() {
-    func_020433f8(&mRotation.mAngleZ, -0x8000, 0x400);
+    ApproachTargetAngle(&mRotation.mAngleZ, -0x8000, 0x400);
     if (mVelocity.y < 0) {
-        func_020433f8(&mRotation.mAngleX, -0x1000, 0x2a);
+        ApproachTargetAngle(&mRotation.mAngleX, -0x1000, 0x2a);
     }
     AdvanceVelocityY();
     AdvancePosByVelocity();

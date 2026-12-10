@@ -601,7 +601,7 @@ void KoopaJr::RefreshAimRotation() {
         }
         mAimRotation = -(s16) (v7 - 0x1000);
     } else {
-        func_020433f8(&mAimRotation, -0x3000, 0xc0);
+        ApproachTargetAngle(&mAimRotation, -0x3000, 0xc0);
     }
 }
 

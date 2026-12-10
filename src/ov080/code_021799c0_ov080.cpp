@@ -185,12 +185,12 @@ BOOL Gasagoso::TryFinishRotationsAfterDrop() {
         return TRUE;
     }
     if ((mRotationDoneFlags & 1) == 0) {
-        if (func_020433f8(&mRotation.mAngleX, mTargetRotationX, 0x400) != 0) {
+        if (ApproachTargetAngle(&mRotation.mAngleX, mTargetRotationX, 0x400) != 0) {
             mRotationDoneFlags = mRotationDoneFlags | 1;
         }
     }
     if ((mRotationDoneFlags & 2) == 0) {
-        if (func_020433f8(&mRotation.mAngleY, mTargetRotationY, 0x400) != 0) {
+        if (ApproachTargetAngle(&mRotation.mAngleY, mTargetRotationY, 0x400) != 0) {
             mRotationDoneFlags = mRotationDoneFlags | 2;
         }
     }
@@ -511,7 +511,7 @@ BOOL Gasagoso::AdvanceLengthDownToStart() {
             mCurveLength = 0x40000;
             SetCurrentFunc(&gUntilSlotObjectNearFuncEntry);
         }
-        func_020433f8(&mRotation.mAngleY, 0, 0x800);
+        ApproachTargetAngle(&mRotation.mAngleY, 0, 0x800);
         mModel.mFrameIndexCounter.AdvanceFrame();
     }
     return TRUE;

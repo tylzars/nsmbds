@@ -247,11 +247,11 @@ void UnkStruct_021087ac::EnterCountdownState() {
 }
 
 void UnkStruct_021087ac::AdvanceCountdownThenEnterMain() {
-    if (func_0204354c(&mSecondFramesRemaining, 0, 1) == 0) {
+    if (ApproachTargetValueHalfword(&mSecondFramesRemaining, 0, 1) == 0) {
         return;
     }
     mSecondFramesRemaining = 60;
-    if (func_0204354c(&mCountdownRemaining, 0, 1) != 0) {
+    if (ApproachTargetValueHalfword(&mCountdownRemaining, 0, 1) != 0) {
         OpenButton(13, 128, 96, 0, -1, 16);
         EnterReadyStateForPlayers();
         EnterReadyStateForSupplies();
@@ -267,7 +267,7 @@ void UnkStruct_021087ac::EnterMainState() {
 }
 
 void UnkStruct_021087ac::AdvanceSecondsThenEnterEnd() {
-    if (func_0204354c(&mSecondFramesRemaining, 0, 1) == 0) {
+    if (ApproachTargetValueHalfword(&mSecondFramesRemaining, 0, 1) == 0) {
         return;
     }
     mSecondFramesRemaining = 60;
@@ -275,7 +275,7 @@ void UnkStruct_021087ac::AdvanceSecondsThenEnterEnd() {
         RemoveButtonsOfKind(47);
         mIsBannerClearPending = 0;
     }
-    if (func_0204354c(&mSecondsRemaining, 0, 1) != 0) {
+    if (ApproachTargetValueHalfword(&mSecondsRemaining, 0, 1) != 0) {
         func_ov130_021232a8(NCS_SE_VS_TIMEUP_A);
         EnterEndState();
         return;
@@ -302,7 +302,7 @@ void UnkStruct_021087ac::EnterEndState() {
 }
 
 void UnkStruct_021087ac::AdvanceEndTimerThenEnterResult() {
-    if (func_0204354c(&mSecondFramesRemaining, 0, 1) == 0) {
+    if (ApproachTargetValueHalfword(&mSecondFramesRemaining, 0, 1) == 0) {
         return;
     }
     s32 teamScores[2] = {0, 0};
@@ -680,7 +680,7 @@ void Thrower::EnterRunToTargetState() {
 }
 
 void Thrower::AdvanceRunToTargetThenEnterStand() {
-    if (func_02043e30(&mPos, &mTargetPos, 0x2000) != 0) {
+    if (ApproachTargetVectorByDistance(&mPos, &mTargetPos, 0x2000) != 0) {
         EnterStandState();
     }
 }
@@ -749,9 +749,9 @@ void Thrower::AdvanceRunTowardTouchThenEnterReady() {
         mRunMarkerSequence.mIsShown = 1;
         if (mPos.IsNotEqualTo(&mTargetPos) != 0) {
             Vector targetOffset = ComputeVectorDifference(mTargetPos, mPos);
-            func_02043e30(&mPos, &mTargetPos, 0x2800);
+            ApproachTargetVectorByDistance(&mPos, &mTargetPos, 0x2800);
             mAimAngle = func_02043b6c(targetOffset.x, -targetOffset.y);
-            func_020433f8(&mRotation.mAngleY, mAimAngle, 0x800);
+            ApproachTargetAngle(&mRotation.mAngleY, mAimAngle, 0x800);
         }
         ScreenPoint screenPoint;
         ConvertWorldToTeamPoint(data_020887f0, &mPos, &screenPoint);
@@ -791,7 +791,7 @@ void Thrower::EnterThrowState() {
 
 void Thrower::AdvanceThrowThenEnterReadyOrRun() {
     mAimMarkerSequence.AdvanceImage();
-    func_020433f8(&mRotation.mAngleY, mAimAngle, 0x800);
+    ApproachTargetAngle(&mRotation.mAngleY, mAimAngle, 0x800);
     if (mBodyModel.mFrameIndexCounter.DoesStepPassFrame(6) != 0) {
         s32 soundId;
         if (IsPlayerOnOpposingTeam(mPlayerIndex) != 0) {
@@ -876,7 +876,7 @@ void Thrower::AdvanceRotationToFront() {
     if (GetTeamOfPlayer(data_020887f0) != 0) {
         targetAngle = -0x8000;
     }
-    func_020433f8(&mRotation.mAngleY, targetAngle, 0x800);
+    ApproachTargetAngle(&mRotation.mAngleY, targetAngle, 0x800);
 }
 
 void Thrower::EnterLoserState(s32 poseIndex) {
@@ -902,7 +902,7 @@ void Thrower::func_ov129_0210b1fc() {
     if (GetTeamOfPlayer(data_020887f0) != 0) {
         targetAngle = -0x8000;
     }
-    func_020433f8(&mRotation.mAngleY, targetAngle, 0x800);
+    ApproachTargetAngle(&mRotation.mAngleY, targetAngle, 0x800);
 }
 
 BOOL Thrower::IsAmmoCountShown() {
@@ -1753,11 +1753,11 @@ void ScoreToken::StartAtPosWithAmount(PlaneVector *posPtr, s16 playerIndex, s16 
 }
 
 void ScoreToken::UpdateLiveItem() {
-    if (func_0204354c(&mTimer, 0, 1)) {
+    if (ApproachTargetValueHalfword(&mTimer, 0, 1)) {
         RemoveFromOwnerList();
         mIsActive = 0;
     }
-    func_02043f10(&mPos, &mTargetPos, 2048, 4096);
+    ApproachTargetPairByFractionNoMin(&mPos, &mTargetPos, 2048, 4096);
 }
 
 void ScoreToken::DrawLiveItem() {
@@ -1817,7 +1817,7 @@ void TeamScore::DrawIconsAndScore() {
     }
     if (mPlayerMask & 1 << data_020887f0) {
         isLocalTeam = 1;
-        if (func_0204354c(&mImageShownFrames, 50, 1)) {
+        if (ApproachTargetValueHalfword(&mImageShownFrames, 50, 1)) {
             mImageIndex ^= 1;
             mImageShownFrames = 0;
         }

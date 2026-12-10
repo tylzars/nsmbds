@@ -106,7 +106,7 @@ void TitleFlasher::AdvanceApproach() {
     KeepFollowingEmitters();
     func_020434d8(&mPos.y, -0x28000, 0xf6);
     AdvanceSway(0x222, 2);
-    func_0204354c(&mEmitterParameter, 0x2000, 0x31);
+    ApproachTargetValueHalfword(&mEmitterParameter, 0x2000, 0x31);
     if (mCreator->mState == TITLE_SEQUENCE_STATE_ENTER_KOOPAJR_STATE_AFTER_FRAMES) {
         mState = TITLE_FLASHER_STATE_FLASHES;
         mFlashStep = 1;
@@ -161,7 +161,7 @@ void TitleFlasher::AdvanceDeparture() {
     if (mPos.x < 0x120000) {
         KeepFollowingEmitters();
     }
-    if (func_02043790(mSwayAngle, 0x5000) >= 0x100) {
+    if (ComputeAbsoluteAngleDifference(mSwayAngle, 0x5000) >= 0x100) {
         mSwayAngle = mSwayAngle - 0x350;
     }
     mPos.x += mStateFrames * MUL_FIXED12_ROUNDED(data_02080304[((u16) mSwayAngle >> 4) * 2], 0x7b);
@@ -174,7 +174,7 @@ void TitleFlasher::AdvanceDeparture() {
 }
 
 void TitleFlasher::AdvanceSway(s32 angleStep, s32 amplitudeShift) {
-    if (func_02043790(mSwayAngle, (s16) (angleStep + 1)) > angleStep) {
+    if (ComputeAbsoluteAngleDifference(mSwayAngle, (s16) (angleStep + 1)) > angleStep) {
         mSwayAngle = mSwayAngle - angleStep;
         s32 sineValue = data_02080304[((u16) mSwayAngle >> 4) * 2];
         mPos.x = gFlashPositionsX[0] + MUL_FIXED12_ROUNDED(sineValue, mSwayAmplitude);

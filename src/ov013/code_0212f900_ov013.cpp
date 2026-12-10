@@ -3662,7 +3662,7 @@ void KoopaNew::UpdateHeadAngleTowardSlotObject() {
     } else {
         targetAngle = 0x4200 - angleToSlot;
     }
-    func_020433f8(&mHeadAngle, targetAngle, 0x400);
+    ApproachTargetAngle(&mHeadAngle, targetAngle, 0x400);
     if (mHeadAngle < -0x2000) {
         mHeadAngle = -0x2000;
     } else if (mHeadAngle > 0x2000) {
@@ -3671,15 +3671,15 @@ void KoopaNew::UpdateHeadAngleTowardSlotObject() {
 }
 
 BOOL KoopaNew::func_ov013_02130f48() {
-    return func_020433f8(&mHeadAngle, 0, 0x400);
+    return ApproachTargetAngle(&mHeadAngle, 0, 0x400);
 }
 
 BOOL KoopaNew::func_ov013_02130f28() {
-    return func_020433f8(&mHeadAngle, 0, 0x400);
+    return ApproachTargetAngle(&mHeadAngle, 0, 0x400);
 }
 
 BOOL KoopaNew::EaseHeadAngleToZero() {
-    return func_020433f8(&mHeadAngle, 0, 0x400);
+    return ApproachTargetAngle(&mHeadAngle, 0, 0x400);
 }
 
 void KoopaNew::EaseHeadAngleByHeight() {
@@ -3688,14 +3688,14 @@ void KoopaNew::EaseHeadAngleByHeight() {
     Vec3 *jointPtr = &slotObject->mCharacterModel.mNodeMatrices[4].mRows[3];
     Vector jointPos(*jointPtr);
     if (slotPos.y - 0x10000 >= mHeadPos.y) {
-        func_020433f8(&mHeadAngle, -0x2000, 0x400);
+        ApproachTargetAngle(&mHeadAngle, -0x2000, 0x400);
     } else {
-        func_020433f8(&mHeadAngle, 0, 0x400);
+        ApproachTargetAngle(&mHeadAngle, 0, 0x400);
     }
 }
 
 BOOL KoopaNew::EaseHeadAngleToSlightTilt() {
-    return func_020433f8(&mHeadAngle, -0x800, 0x400);
+    return ApproachTargetAngle(&mHeadAngle, -0x800, 0x400);
 }
 
 BOOL KoopaNew::AdvanceNormalState() {

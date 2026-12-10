@@ -30,7 +30,7 @@ s32 UnkStruct_020ceb64::AdvanceOnExecute() {
                 break;
         }
         mUnk_6c = 7;
-        if (func_02043398(&mUnk_64) == 0) {
+        if (DecrementHalfwordUnlessZero(&mUnk_64) == 0) {
             RequestObjectIfChangedWithValue(0x148, 0, 0);
         }
     }

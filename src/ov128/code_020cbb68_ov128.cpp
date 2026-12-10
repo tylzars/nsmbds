@@ -174,7 +174,7 @@ BOOL UnkStruct_020cbb68::TryAllowSceneFinish(s32 a) {
                     break;
                 }
                 return 1;
-            } else if (func_0204354c(&mTimer, 0, 1) != 0) {
+            } else if (ApproachTargetValueHalfword(&mTimer, 0, 1) != 0) {
                 RemoveButtonsOfKind(47);
             }
             break;
@@ -193,7 +193,7 @@ BOOL UnkStruct_020cbb68::TryAllowSceneFinish(s32 a) {
             break;
         }
         case 4:
-            if (func_0204354c(&mTimer, 0, 1) != 0) {
+            if (ApproachTargetValueHalfword(&mTimer, 0, 1) != 0) {
                 return 1;
             }
             break;
@@ -968,7 +968,7 @@ void Die::AdvanceState() {
     }
     if (mState == 1) {
         if (mTimer != 0) {
-            func_0204354c(&mTimer, 0, 1);
+            ApproachTargetValueHalfword(&mTimer, 0, 1);
             return;
         }
         BOOL a = ApproachTargetValue(&mPos.mY, mHomePos.mY, mSpeedPerCall.mY);
@@ -1010,7 +1010,7 @@ void Die::AdvanceState() {
     } else if (c == DIE_STATE_MOVE_TO_ROW_Y) {
         ApproachTargetValue(&mPos.mY, 0x80000, 0x6000);
     } else if (c == DIE_STATE_TIMER_THEN_MOVE_TO_TARGET_X) {
-        if (func_0204354c(&mTimer, 0, 1) != 0) {
+        if (ApproachTargetValueHalfword(&mTimer, 0, 1) != 0) {
             ApproachTargetValue(&mPos.mX, mTargetPos.mX, mSpeedPerCall.mX);
         }
     }
@@ -1156,13 +1156,13 @@ void NoTouchDie::AdvanceState() {
         ApproachTargetValue(&mPos.mY, 0x10000, 0x6000);
     } else if (a == 1) {
         if (mTimer != 0) {
-            func_0204354c(&mTimer, 0, 1);
+            ApproachTargetValueHalfword(&mTimer, 0, 1);
         } else {
             ApproachTargetValue(&mPos.mY, mHomePos.mY, mSpeedPerCall.mY);
             ApproachTargetValue(&mPos.mX, mHomePos.mX, mSpeedPerCall.mX);
         }
     } else if (a == DIE_STATE_TIMER_THEN_MOVE_TO_TARGET_X) {
-        if (func_0204354c(&mTimer, 0, 1) != 0) {
+        if (ApproachTargetValueHalfword(&mTimer, 0, 1) != 0) {
             ApproachTargetValue(&mPos.mX, mTargetPos.mX, mSpeedPerCall.mX);
         }
     }

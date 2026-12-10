@@ -559,7 +559,7 @@ void Chain::InitAtAlternatingSide(s32 a) {
 }
 
 void Chain::AdvanceHeadAngleToTargetAngle() {
-    func_020433f8(mSegmentAngle, mTargetAngle - 8192, 256);
+    ApproachTargetAngle(mSegmentAngle, mTargetAngle - 8192, 256);
 }
 
 void Chain::InitRowWithRandomTargetAngle(s32 a) {
@@ -783,7 +783,7 @@ void Chain::UpdateSegmentAngles() {
     if (mIsStiff != 0) {
         return;
     }
-    func_02043604(&mSegmentAngle[1], mTargetAngle, 8, 256);
+    ApproachTargetAngleByDivisorNoMin(&mSegmentAngle[1], mTargetAngle, 8, 256);
     for (s32 i = 2; i < 5; i++) {
         s32 j = i - 1;
         PlaneVector a = ComputePairDifference(&mSegmentPos[i], &mSegmentPos[j].mX);
@@ -800,7 +800,7 @@ void Chain::UpdateSegmentAngles() {
                 x = d + 8192;
                 y = e + 8192;
             }
-            func_02043604(&mSegmentAngle[i], y, 2, 256);
+            ApproachTargetAngleByDivisorNoMin(&mSegmentAngle[i], y, 2, 256);
             b = mSegmentAngle[i];
             b = (s16) b;
             Rotate(a, x - (y - b));
@@ -810,7 +810,7 @@ void Chain::UpdateSegmentAngles() {
 
     s16 v = mTargetAngle - mSegmentAngle[1];
     PlaneVector c(0, -65536);
-    func_02043604(&mSegmentAngle[0], (s16) (mSegmentAngle[1] + v), 8, 256);
+    ApproachTargetAngleByDivisorNoMin(&mSegmentAngle[0], (s16) (mSegmentAngle[1] + v), 8, 256);
     Rotate(c, mSegmentAngle[0]);
     func_ov128_020d2ea4_inline(&mSegmentPos[0], ComputeSum(*((PlaneVector *) &mSegmentPos[0] + 1), &c.mX));
 }
@@ -1089,7 +1089,7 @@ void Chain::AdvanceHeadAngleAndBlinkThenResume() {
         return;
     }
     PlaneVector a(0, -65536);
-    func_020433f8(mSegmentAngle, mTargetAngle - 4096, 1024);
+    ApproachTargetAngle(mSegmentAngle, mTargetAngle - 4096, 1024);
     Rotate(a, mSegmentAngle[0]);
     {
         PlaneVector b = ComputeSum(mSegmentPos[1], &a.mX);
@@ -1127,7 +1127,7 @@ void Chain::AdvanceReactionStartTimerThenReact() {
 
 void Chain::AdvanceHeadAngleAndBlink() {
     ApproachTargetValue(&mHeadExtraImageRemaining, 0, 512);
-    if (func_0204354c(&mTimer, 0, 1)) {
+    if (ApproachTargetValueHalfword(&mTimer, 0, 1)) {
         if (mResumeHandlerFunc == func_ov128_020d3734_inline10()) {
             mIsStiff = 1;
             mHeadExtraImageRemaining = 12288;
@@ -1136,7 +1136,7 @@ void Chain::AdvanceHeadAngleAndBlink() {
         }
     } else {
         PlaneVector a(0, -65536);
-        func_020433f8(mSegmentAngle, mTargetAngle - 4096, 1024);
+        ApproachTargetAngle(mSegmentAngle, mTargetAngle - 4096, 1024);
         Rotate(a, mSegmentAngle[0]);
         {
             PlaneVector b = ComputeSum(mSegmentPos[1], &a.mX);
@@ -1152,7 +1152,7 @@ void Chain::AdvanceHeadAngleAndBlink() {
 }
 
 void Chain::AdvanceReactionStartTimerThenShrink() {
-    if (func_0204354c(&mReactionStartTimer, 0, 1)) {
+    if (ApproachTargetValueHalfword(&mReactionStartTimer, 0, 1)) {
         mIsStiff = 0;
         mIsReacting = 1;
         mReactionTimer = 33;
@@ -1173,7 +1173,7 @@ void Chain::AdvanceReactionStartTimerThenShrink() {
     mShrinkFrames++;
     for (s32 i = 0; i < 5; i++) {
         if (mShrinkFrames > (5 - i) * 3) {
-            func_020437a4(&mSegmentLength[i], 0x9800, 0x400, 0x200 + i * 320);
+            ApproachTargetValueByFractionNoMin(&mSegmentLength[i], 0x9800, 0x400, 0x200 + i * 320);
         }
     }
     RefreshSegmentsFromTail();
@@ -1187,7 +1187,7 @@ void Chain::AdvanceMoveThenShrink() {
     mShrinkFrames++;
     for (s32 i = 0; i < 5; i++) {
         if (mShrinkFrames > (5 - i) * 3) {
-            func_020437a4(&mSegmentLength[i], 0x9800, 0x400, 0x200 + i * 320);
+            ApproachTargetValueByFractionNoMin(&mSegmentLength[i], 0x9800, 0x400, 0x200 + i * 320);
         }
     }
     RefreshSegmentsFromTail();

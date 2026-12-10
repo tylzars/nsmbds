@@ -564,7 +564,7 @@ void UnkStruct_020e0b50::InitAtAlternatingSide(s32 chainIndex) {
 }
 
 void UnkStruct_020e0b50::AdvanceHeadAngleToTargetAngle() {
-    func_020433f8(&mSegmentAngle[0], mTargetAngle - 8192, 256);
+    ApproachTargetAngle(&mSegmentAngle[0], mTargetAngle - 8192, 256);
 }
 
 void UnkStruct_020e0b50::InitRowWithRandomTargetAngle(s32 chainIndex) {
@@ -787,7 +787,7 @@ void UnkStruct_020e0b50::UpdateSegmentAngles() {
     if (mIsStiff != 0) {
         return;
     }
-    func_02043604(&mSegmentAngle[1], mTargetAngle, 8, 256);
+    ApproachTargetAngleByDivisorNoMin(&mSegmentAngle[1], mTargetAngle, 8, 256);
     for (s32 i = 2; i < 5; i++) {
         s32 j = i - 1;
         PlaneVector linkVector = ComputePairDifference((&mSegmentPos[i]), &mSegmentPos[j].mX);
@@ -804,7 +804,7 @@ void UnkStruct_020e0b50::UpdateSegmentAngles() {
                 bendOverflow = angleDifference + 8192;
                 linkAngle = previousAngle + 8192;
             }
-            func_02043604(&mSegmentAngle[i], linkAngle, 2, 256);
+            ApproachTargetAngleByDivisorNoMin(&mSegmentAngle[i], linkAngle, 2, 256);
             settledAngle = mSegmentAngle[i];
             settledAngle = (s16) settledAngle;
             Rotate(linkVector, bendOverflow - (linkAngle - settledAngle));
@@ -814,7 +814,7 @@ void UnkStruct_020e0b50::UpdateSegmentAngles() {
 
     s16 targetDifference = mTargetAngle - mSegmentAngle[1];
     PlaneVector headOffset(0, -65536);
-    func_02043604(&mSegmentAngle[0], (s16) (mSegmentAngle[1] + targetDifference), 8, 256);
+    ApproachTargetAngleByDivisorNoMin(&mSegmentAngle[0], (s16) (mSegmentAngle[1] + targetDifference), 8, 256);
     Rotate(headOffset, mSegmentAngle[0]);
     func_ov129_020e2288_inline(&mSegmentPos[0], ComputeSum(*((PlaneVector *) (&mSegmentPos[0]) + 1), &headOffset.mX));
 }
@@ -1080,7 +1080,7 @@ void UnkStruct_020e0b50::AdvanceReactionStartTimerThenReact() {
 
 void UnkStruct_020e0b50::AdvanceHeadAngleAndBlink() {
     ApproachTargetValue(&mStiffLevel, 0, 512);
-    if (func_0204354c(&mTimer, 0, 1)) {
+    if (ApproachTargetValueHalfword(&mTimer, 0, 1)) {
         if (mResumeHandlerFunc == data_ov129_02119d74_inline()) {
             mIsStiff = 1;
             mStiffLevel = 12288;
@@ -1089,7 +1089,7 @@ void UnkStruct_020e0b50::AdvanceHeadAngleAndBlink() {
         }
     } else {
         PlaneVector headOffset(0, -65536);
-        func_020433f8(mSegmentAngle, mTargetAngle - 4096, 1024);
+        ApproachTargetAngle(mSegmentAngle, mTargetAngle - 4096, 1024);
         Rotate(headOffset, mSegmentAngle[0]);
         {
             PlaneVector headPos = ComputeSum(mSegmentPos[1], &headOffset.mX);
@@ -1105,7 +1105,7 @@ void UnkStruct_020e0b50::AdvanceHeadAngleAndBlink() {
 }
 
 void UnkStruct_020e0b50::AdvanceReactionStartTimerThenShrink() {
-    if (func_0204354c(&mReactionStartTimer, 0, 1)) {
+    if (ApproachTargetValueHalfword(&mReactionStartTimer, 0, 1)) {
         mIsStiff = 0;
         mIsReacting = 1;
         mReactionTimer = 33;
@@ -1126,7 +1126,7 @@ void UnkStruct_020e0b50::AdvanceReactionStartTimerThenShrink() {
     mShrinkFrames++;
     for (s32 i = 0; i < 5; i++) {
         if (mShrinkFrames > (5 - i) * 3) {
-            func_020437a4(&mSegmentLength[i], 0x9800, 0x400, 0x200 + i * 320);
+            ApproachTargetValueByFractionNoMin(&mSegmentLength[i], 0x9800, 0x400, 0x200 + i * 320);
         }
     }
     RefreshSegmentsFromTail();
@@ -1140,7 +1140,7 @@ void UnkStruct_020e0b50::AdvanceMoveThenShrink() {
     mShrinkFrames++;
     for (s32 i = 0; i < 5; i++) {
         if (mShrinkFrames > (5 - i) * 3) {
-            func_020437a4(&mSegmentLength[i], 0x9800, 0x400, 0x200 + i * 320);
+            ApproachTargetValueByFractionNoMin(&mSegmentLength[i], 0x9800, 0x400, 0x200 + i * 320);
         }
     }
     RefreshSegmentsFromTail();
@@ -1259,13 +1259,13 @@ void CounterAddToken::StartAtPosWithIndex(PlaneVector *startPos, s16 playerIndex
 }
 
 void CounterAddToken::UpdateLiveItem() {
-    if (func_0204354c(&mTimer, 0, 1)) {
+    if (ApproachTargetValueHalfword(&mTimer, 0, 1)) {
         AddToCounterIfLive(mPlayerIndex, 1);
         StartBlinkingIfLive(mPlayerIndex, 4);
         RemoveFromOwnerList();
         mIsActive = 0;
     }
-    func_02043f10(&mPos, &mTargetPos, 2048, 4096);
+    ApproachTargetPairByFractionNoMin(&mPos, &mTargetPos, 2048, 4096);
 }
 
 void CounterAddToken::DrawLiveItem() {
@@ -1312,11 +1312,11 @@ void CounterRemoveToken::StartAtPosWithIndex(PlaneVector *startPos, s16 playerIn
 }
 
 void CounterRemoveToken::UpdateLiveItem() {
-    if (func_0204354c(&mTimer, 0, 1)) {
+    if (ApproachTargetValueHalfword(&mTimer, 0, 1)) {
         RemoveFromOwnerList();
         mIsActive = 0;
     }
-    func_02043f10(&mPos, &mTargetPos, 2048, 4096);
+    ApproachTargetPairByFractionNoMin(&mPos, &mTargetPos, 2048, 4096);
 }
 
 void CounterRemoveToken::DrawLiveItem() {

@@ -128,9 +128,9 @@ BOOL Crow::AdvanceDiveState() {
         mPos.x = mPos.x + r->x;
         AdvancePosByVelocity();
         s16 v1 = func_02043b6c(mVelocity.x, -mVelocity.y);
-        func_020433f8(&mRotation.mAngleY, v1, 0x200);
+        ApproachTargetAngle(&mRotation.mAngleY, v1, 0x200);
         s16 v2 = func_02043b6c(-mVelocity.y, mVelocity.x * data_ov000_020c4ec4[mFacing]);
-        func_020433f8(&mRotation.mAngleX, v2, 0x200);
+        ApproachTargetAngle(&mRotation.mAngleX, v2, 0x200);
         if ((mFacing == 0 && mPos.x > q->x + 0x10000) || (mFacing != 0 && mPos.x < q->x - 0x10000)) {
             SetCurrentFunc(&Crow::func_ov038_021425b4);
             return TRUE;
@@ -157,12 +157,12 @@ BOOL Crow::func_ov038_021425b4() {
         ApproachTargetVelocityX();
         ApproachTargetVelocityY();
         s16 v1 = func_02043b6c(-(mVelocity.y - 0x1000), mVelocity.x * data_ov000_020c4ec4[mFacing]);
-        func_02043604(&mRotation.mAngleX, v1, 8, 0x400);
+        ApproachTargetAngleByDivisorNoMin(&mRotation.mAngleX, v1, 8, 0x400);
         if (mRotation.mAngleY != data_ov038_021432cc[mFacing]) {
-            func_02043604(&mRotation.mAngleY, data_ov038_021432cc[mFacing], 0x10, 0x400);
+            ApproachTargetAngleByDivisorNoMin(&mRotation.mAngleY, data_ov038_021432cc[mFacing], 0x10, 0x400);
         }
         if (mRotation.mAngleZ != 0) {
-            func_02043604(&mRotation.mAngleZ, 0, 0x10, 0x400);
+            ApproachTargetAngleByDivisorNoMin(&mRotation.mAngleZ, 0, 0x10, 0x400);
         }
         mCrowNsbmdAndNsbca.mFrameIndexCounter.AdvanceFrame();
     }
@@ -187,7 +187,7 @@ BOOL Crow::func_ov038_02142414() {
         mPos.x = mPos.x + r->x;
         mRotation.mAngleY = data_ov038_021432cc[mFacing] + (mUnk_4d8 >> 12);
         if (mRotation.mAngleZ != 0) {
-            func_02043604(&mRotation.mAngleZ, 0, 0x10, 0x400);
+            ApproachTargetAngleByDivisorNoMin(&mRotation.mAngleZ, 0, 0x10, 0x400);
         }
         mCrowNsbmdAndNsbca.mFrameIndexCounter.AdvanceFrame();
     }

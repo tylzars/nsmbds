@@ -1429,12 +1429,12 @@ void RisingToken::StartAtPosWithIndex(PlaneVector *startPos, s16 playerIndex) {
 }
 
 void RisingToken::UpdateLiveItem() {
-    if (func_0204354c(&mTimer, 0, 1)) {
+    if (ApproachTargetValueHalfword(&mTimer, 0, 1)) {
         StartBlinkingIfLive(mPlayerIndex, 3);
         RemoveFromOwnerList();
         mIsActive = 0;
     } else {
-        func_02043f10(&mPos, &mTargetPos, 2048, 4096);
+        ApproachTargetPairByFractionNoMin(&mPos, &mTargetPos, 2048, 4096);
     }
 }
 
@@ -1490,11 +1490,11 @@ void SinkingToken::StartAtPosWithIndex(PlaneVector *startPos, s16 playerIndex) {
 }
 
 void SinkingToken::UpdateLiveItem() {
-    if (func_0204354c(&mTimer, 0, 1)) {
+    if (ApproachTargetValueHalfword(&mTimer, 0, 1)) {
         RemoveFromOwnerList();
         mIsActive = 0;
     } else {
-        func_02043f10(&mPos, &mTargetPos, 2048, 4096);
+        ApproachTargetPairByFractionNoMin(&mPos, &mTargetPos, 2048, 4096);
     }
 }
 

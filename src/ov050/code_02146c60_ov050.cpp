@@ -255,7 +255,7 @@ BOOL SurfaceJumper::AdvanceMoveBelowSurface(s32 a) {
             if (v6 > 0x600) {
                 s16 v7 = func_02043b6c(-mVelocity.y, v5 * data_ov000_020c4ec4[mFacing]);
                 mRotation.mAngleX = v7;
-                func_02043604(&mRotation.mAngleX, v7, 0x40, 0x800);
+                ApproachTargetAngleByDivisorNoMin(&mRotation.mAngleX, v7, 0x40, 0x800);
             }
             mPukupukuNsbmdAndNsbca.mFrameIndexCounter.AdvanceFrame();
             if (mRotation.mAngleY == data_ov000_020c4ec8[mFacing]) {
@@ -297,7 +297,7 @@ BOOL SurfaceJumper::AdvanceMoveBelowSurface(s32 a) {
             if (v12 > 0x600) {
                 s16 v13 = func_02043b6c(-mVelocity.y, v11 * data_ov000_020c4ec4[mFacing]);
                 mRotation.mAngleX = v13;
-                func_02043604(&mRotation.mAngleX, v13, 0x40, 0x800);
+                ApproachTargetAngleByDivisorNoMin(&mRotation.mAngleX, v13, 0x40, 0x800);
             }
             s32 v15 = 0;
             s32 v16 = 0x30000;
@@ -388,7 +388,7 @@ BOOL SurfaceJumper::AdvanceDiveThenRise(s32 a) {
         }
         s16 v6 = func_02043b6c(-mVelocity.y, mVelocity.x * data_ov000_020c4ec4[mFacing]);
         mRotation.mAngleX = v6;
-        func_02043604(&mRotation.mAngleX, v6, 0x10, 0x1000);
+        ApproachTargetAngleByDivisorNoMin(&mRotation.mAngleX, v6, 0x10, 0x1000);
         mPukupukuNsbmdAndNsbca.mFrameIndexCounter.AdvanceFrame();
     }
     return TRUE;
@@ -442,9 +442,9 @@ BOOL SurfaceJumper::AdvanceJumpArc(s32 a) {
         s16 v5 = func_02043b6c(-mVelocity.y, mVelocity.x * data_ov000_020c4ec4[mFacing]);
         if (mIsBosspukuChild == 1) {
             mRotation.mAngleX = v5;
-            func_02043604(&mRotation.mAngleX, v5, 0x40, 0x1000);
+            ApproachTargetAngleByDivisorNoMin(&mRotation.mAngleX, v5, 0x40, 0x1000);
         } else {
-            func_02043604(&mRotation.mAngleX, v5, 12, 0x5000);
+            ApproachTargetAngleByDivisorNoMin(&mRotation.mAngleX, v5, 12, 0x5000);
         }
         if (mVelocity.y < 0) {
             if (mUnk_4c2 != 0) {

@@ -642,9 +642,9 @@ void ValueTableScene::AdvanceButtons() {
     if ((pressedBits & 0x40) || (pressedBits & 0x80) || (pressedBits & 0x20) || (pressedBits & 0x10)) {
         StartSound(NCS_SE_SYS_BUZZER);
     }
-    func_0204354c(&mFirstButtonPos.mPosX, 128, 16);
-    func_0204354c(&mSecondButtonPos.mPosX, 128, 16);
-    func_0204354c(&mThirdButtonPos.mPosY, 144, 5);
+    ApproachTargetValueHalfword(&mFirstButtonPos.mPosX, 128, 16);
+    ApproachTargetValueHalfword(&mSecondButtonPos.mPosX, 128, 16);
+    ApproachTargetValueHalfword(&mThirdButtonPos.mPosY, 144, 5);
     touchIndex = data_020887f0;
     if (func_02021514(&touchIndex) && mButtonChoice < 0) {
         touchPos.mPosX = data_0208b4c8[touchIndex].mX;
@@ -669,7 +669,7 @@ void ValueTableScene::AdvanceButtons() {
     if (!ApproachTargetValue(&mButtonChoiceProgress, 0x10000, 0x1000)) {
         return;
     }
-    if (!func_0204354c(&mButtonChoiceRemaining, 0, 1)) {
+    if (!ApproachTargetValueHalfword(&mButtonChoiceRemaining, 0, 1)) {
         return;
     }
     switch (mButtonChoice) {

@@ -252,7 +252,7 @@ void UnkStruct_020ee494::AdvanceSlotsSideSwapAndEnd() {
         }
         mTimer -= timerReduction;
     }
-    if (gSideSwapBlocked == 0 && func_0204354c(&mSideSwapRemaining, 0, 1)) {
+    if (gSideSwapBlocked == 0 && ApproachTargetValueHalfword(&mSideSwapRemaining, 0, 1)) {
         if (GetSide() != 0) {
             SetSide(0);
             mSideBlink.StartBlink(mSide);
@@ -265,7 +265,7 @@ void UnkStruct_020ee494::AdvanceSlotsSideSwapAndEnd() {
         mBlinkRemaining = 0;
         mBlinkFlag = 1;
     }
-    if (mSideSwapRemaining <= 60 && func_0204354c(&mBlinkRemaining, 0, 1)) {
+    if (mSideSwapRemaining <= 60 && ApproachTargetValueHalfword(&mBlinkRemaining, 0, 1)) {
         mBlinkRemaining = 10;
         if (mBlinkFlag != 0) {
             mBlinkFlag = 0;
@@ -659,7 +659,7 @@ void StackedNumberPopup::Advance() {
     if (mIsActive == 0) {
         return;
     }
-    if (func_0204354c(&mTimer, 0, 1)) {
+    if (ApproachTargetValueHalfword(&mTimer, 0, 1)) {
         RemoveFromActiveList();
         mIsActive = 0;
     }
@@ -697,7 +697,7 @@ void SideBlink::AdvanceBlink() {
     if (mIsActive == 0) {
         return;
     }
-    if (func_0204354c(&mBlinkRemaining, 0, 1)) {
+    if (ApproachTargetValueHalfword(&mBlinkRemaining, 0, 1)) {
         mIsActive = 0;
     }
     if ((mBlinkRemaining / 10 & 1) != 0) {

@@ -285,7 +285,7 @@ s32 CourseScene::Release() {
     func_ov000_020acce4(0);
     data_02085b18 = 0;
     reg_GX_POWCNT |= 0x8000;
-    func_0204dd00(0);
+    StopAllSeqArcSlots(0);
     if ((u8) (data_02085a20 & 2)) {
         StopSeqAndClearRequest(0);
     }

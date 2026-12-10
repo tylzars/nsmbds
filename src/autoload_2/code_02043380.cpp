@@ -5,54 +5,54 @@
 #include "code_01ffc968.h"
 #include "main/code_020a0edc.h"
 
-void func_02043f10(PlaneVector *a, PlaneVector *b, s32 c, s32 d) {
-    PlaneVector e;
+void ApproachTargetPairByFractionNoMin(PlaneVector *position, PlaneVector *target, s32 fraction, s32 maxLength) {
+    PlaneVector offset;
 
-    if (a->IsNotEqualTo(&b->mX)) {
-        e = (ComputePairDifference(a, &b->mX)).ComputeMultiplied(c);
-        if (ComputeLength(e) > d) {
-            e.Normalize();
-            e.MultiplyInPlace(d);
+    if (position->IsNotEqualTo(&target->mX)) {
+        offset = (ComputePairDifference(position, &target->mX)).ComputeMultiplied(fraction);
+        if (ComputeLength(offset) > maxLength) {
+            offset.Normalize();
+            offset.MultiplyInPlace(maxLength);
         }
-        a->mX = a->mX - e.mX;
-        a->mY = a->mY - e.mY;
+        position->mX = position->mX - offset.mX;
+        position->mY = position->mY - offset.mY;
     }
 }
 
-BOOL func_02043e30(Vector *a, Vector *b, s32 c) {
-    if (c != 0) {
-        Vector d = ComputeVectorDifference(*a, *b);
-        s32 f = func_02043e30_inline(d);
-        if (f == 0 || f <= c) {
-            a->x = b->x;
-            a->y = b->y;
-            a->z = b->z;
+BOOL ApproachTargetVectorByDistance(Vector *position, Vector *target, s32 distance) {
+    if (distance != 0) {
+        Vector difference = ComputeVectorDifference(*position, *target);
+        s32 remaining = func_02043e30_inline(difference);
+        if (remaining == 0 || remaining <= distance) {
+            position->x = target->x;
+            position->y = target->y;
+            position->z = target->z;
             return 1;
         }
-        Vector e = d.ComputeMultiplied(FX_Div(c, f));
-        VEC_Subtract(a, &e, a);
+        Vector step = difference.ComputeMultiplied(FX_Div(distance, remaining));
+        VEC_Subtract(position, &step, position);
     } else {
-        if (a->IsEqualTo((Vec3 *) &b->x)) {
+        if (position->IsEqualTo((Vec3 *) &target->x)) {
             return 1;
         }
     }
     return 0;
 }
 
-BOOL func_02043d5c(PlaneVector *a, PlaneVector *b, s32 c) {
-    if (c != 0) {
-        PlaneVector d = ComputePairDifference(a, &b->mX);
-        s32 f = ComputeLength(d);
-        if (f == 0 || f <= c) {
-            a->mX = b->mX;
-            a->mY = b->mY;
+BOOL ApproachTargetPairByDistance(PlaneVector *position, PlaneVector *target, s32 distance) {
+    if (distance != 0) {
+        PlaneVector difference = ComputePairDifference(position, &target->mX);
+        s32 remaining = ComputeLength(difference);
+        if (remaining == 0 || remaining <= distance) {
+            position->mX = target->mX;
+            position->mY = target->mY;
             return TRUE;
         }
-        PlaneVector e = d.ComputeMultiplied(FX_Div(c, f));
-        a->mX = a->mX - e.mX;
-        a->mY = a->mY - e.mY;
+        PlaneVector step = difference.ComputeMultiplied(FX_Div(distance, remaining));
+        position->mX = position->mX - step.mX;
+        position->mY = position->mY - step.mY;
     } else {
-        if (a->IsEqualTo(&b->mX)) {
+        if (position->IsEqualTo(&target->mX)) {
             return TRUE;
         }
     }
@@ -102,38 +102,38 @@ s16 func_02043b6c(s32 a, s32 b) {
 }
 
 Unk02043750 *func_02043b58(Unk02043750 *a) {
-    func_02043b40(a);
+    ClearTreeLinks(a);
     return a;
 }
 
-void func_02043b40(Unk02043750 *a) {
-    a->mUnk_00 = NULL;
-    a->mUnk_04 = NULL;
-    a->mUnk_08 = NULL;
-    a->mUnk_0c = NULL;
+void ClearTreeLinks(Unk02043750 *link) {
+    link->mUnk_00 = NULL;
+    link->mUnk_04 = NULL;
+    link->mUnk_08 = NULL;
+    link->mUnk_0c = NULL;
 }
 
-BOOL func_02043acc(ObjectTree *a, ObjectTreeLink *b, Unk02043750 *c) {
-    Unk02043750 *d;
+BOOL AddTreeLinkAsLastChildOrRoot(ObjectTree *tree, ObjectTreeLink *link, Unk02043750 *parent) {
+    Unk02043750 *sibling;
 
-    if (b != NULL) {
-        if (c != NULL) {
-            b->mUnk_00 = c;
-            d = c->mUnk_04;
-            if (d == NULL) {
-                c->mUnk_04 = b;
+    if (link != NULL) {
+        if (parent != NULL) {
+            link->mUnk_00 = parent;
+            sibling = parent->mUnk_04;
+            if (sibling == NULL) {
+                parent->mUnk_04 = link;
             } else {
-                while (d->mUnk_0c != NULL) {
-                    d = d->mUnk_0c;
+                while (sibling->mUnk_0c != NULL) {
+                    sibling = sibling->mUnk_0c;
                 }
-                d->mUnk_0c = b;
-                b->mUnk_08 = d;
+                sibling->mUnk_0c = link;
+                link->mUnk_08 = sibling;
             }
         } else {
-            if (a->mRootLink != NULL) {
+            if (tree->mRootLink != NULL) {
                 return FALSE;
             }
-            a->mRootLink = b;
+            tree->mRootLink = link;
         }
     } else {
         return FALSE;
@@ -141,55 +141,55 @@ BOOL func_02043acc(ObjectTree *a, ObjectTreeLink *b, Unk02043750 *c) {
     return TRUE;
 }
 
-BOOL func_02043a54(ObjectTree *a, Unk02043750 *b) {
+BOOL TryRemoveLeafTreeLink(ObjectTree *tree, Unk02043750 *link) {
     Unk02043750 *c;
 
-    if (b != NULL) {
-        if (b->mUnk_04 != NULL) {
+    if (link != NULL) {
+        if (link->mUnk_04 != NULL) {
             return FALSE;
         }
-        c = b->mUnk_08;
+        c = link->mUnk_08;
         if (c != NULL) {
-            c->mUnk_0c = b->mUnk_0c;
+            c->mUnk_0c = link->mUnk_0c;
         } else {
-            c = b->mUnk_00;
+            c = link->mUnk_00;
             if (c != NULL) {
-                c->mUnk_04 = b->mUnk_0c;
+                c->mUnk_04 = link->mUnk_0c;
             } else {
-                a->mRootLink = NULL;
+                tree->mRootLink = NULL;
             }
         }
-        c = b->mUnk_0c;
+        c = link->mUnk_0c;
         if (c != NULL) {
-            c->mUnk_08 = b->mUnk_08;
+            c->mUnk_08 = link->mUnk_08;
         }
-        b->mUnk_08 = NULL;
-        b->mUnk_0c = NULL;
-        b->mUnk_00 = NULL;
+        link->mUnk_08 = NULL;
+        link->mUnk_0c = NULL;
+        link->mUnk_00 = NULL;
     } else {
         return FALSE;
     }
     return TRUE;
 }
 
-ObjectTreeLink *func_02043a2c(Unk02043750 *a) {
-    Unk02043750 *b;
+ObjectTreeLink *ComputeNextLinkDepthFirst(Unk02043750 *link) {
+    Unk02043750 *nextLink;
 
-    b = a->mUnk_04;
-    if (b == NULL) {
-        b = func_020439f0(a);
+    nextLink = link->mUnk_04;
+    if (nextLink == NULL) {
+        nextLink = ComputeNextLinkAfterSubtree(link);
     }
-    return (ObjectTreeLink *) b;
+    return (ObjectTreeLink *) nextLink;
 }
 
-Unk02043750 *func_020439f0(Unk02043750 *a) {
+Unk02043750 *ComputeNextLinkAfterSubtree(Unk02043750 *link) {
     Unk02043750 *b;
 
-    b = a->mUnk_0c;
+    b = link->mUnk_0c;
     if (b != NULL) {
         return b;
     }
-    b = a->mUnk_00;
+    b = link->mUnk_00;
     while (b != NULL) {
         if (b->mUnk_0c != NULL) {
             return b->mUnk_0c;
@@ -199,21 +199,21 @@ Unk02043750 *func_020439f0(Unk02043750 *a) {
     return NULL;
 }
 
-BOOL func_02043990(LinkList *a, ObjectLink *b, ObjectLink *c) {
-    ObjectLink *d;
+BOOL AddObjectLinkAfterOrToFront(LinkList *list, ObjectLink *link, ObjectLink *anchorLink) {
+    ObjectLink *followingLink;
 
-    if (c == NULL) {
-        return func_020438b0(a, b);
+    if (anchorLink == NULL) {
+        return AddObjectLinkToFront(list, link);
     }
-    if (b != NULL) {
-        b->mNextLink = c->mNextLink;
-        b->mPrevLink = c;
-        c->mNextLink = b;
-        d = b->mNextLink;
-        if (d != NULL) {
-            d->mPrevLink = b;
+    if (link != NULL) {
+        link->mNextLink = anchorLink->mNextLink;
+        link->mPrevLink = anchorLink;
+        anchorLink->mNextLink = link;
+        followingLink = link->mNextLink;
+        if (followingLink != NULL) {
+            followingLink->mPrevLink = link;
         } else {
-            a->mUnk_04 = b;
+            list->mUnk_04 = link;
         }
     } else {
         return FALSE;
@@ -221,60 +221,60 @@ BOOL func_02043990(LinkList *a, ObjectLink *b, ObjectLink *c) {
     return TRUE;
 }
 
-BOOL func_02043920(LinkList *a, ObjectLink *b) {
-    ObjectLink *c;
+BOOL RemoveObjectLink(LinkList *list, ObjectLink *link) {
+    ObjectLink *neighborLink;
 
-    if (b != NULL) {
-        c = b->mPrevLink;
-        if (c != NULL) {
-            c->mNextLink = b->mNextLink;
-        } else if (b == a->mUnk_00) {
-            a->mUnk_00 = b->mNextLink;
+    if (link != NULL) {
+        neighborLink = link->mPrevLink;
+        if (neighborLink != NULL) {
+            neighborLink->mNextLink = link->mNextLink;
+        } else if (link == list->mUnk_00) {
+            list->mUnk_00 = link->mNextLink;
         }
-        c = b->mNextLink;
-        if (c != NULL) {
-            c->mPrevLink = b->mPrevLink;
-        } else if (b == a->mUnk_04) {
-            a->mUnk_04 = b->mPrevLink;
+        neighborLink = link->mNextLink;
+        if (neighborLink != NULL) {
+            neighborLink->mPrevLink = link->mPrevLink;
+        } else if (link == list->mUnk_04) {
+            list->mUnk_04 = link->mPrevLink;
         }
-        b->mPrevLink = NULL;
-        b->mNextLink = NULL;
+        link->mPrevLink = NULL;
+        link->mNextLink = NULL;
     } else {
         return FALSE;
     }
     return TRUE;
 }
 
-BOOL func_020438e8(LinkList *a, ObjectLink *b) {
-    ObjectLink *c;
+BOOL AddObjectLinkToBack(LinkList *list, ObjectLink *link) {
+    ObjectLink *lastLink;
 
-    if (b != NULL) {
-        c = a->mUnk_04;
-        if (c != NULL) {
-            c->mNextLink = b;
-            b->mPrevLink = a->mUnk_04;
+    if (link != NULL) {
+        lastLink = list->mUnk_04;
+        if (lastLink != NULL) {
+            lastLink->mNextLink = link;
+            link->mPrevLink = list->mUnk_04;
         } else {
-            a->mUnk_00 = b;
+            list->mUnk_00 = link;
         }
-        a->mUnk_04 = b;
+        list->mUnk_04 = link;
     } else {
         return FALSE;
     }
     return TRUE;
 }
 
-BOOL func_020438b0(LinkList *a, ObjectLink *b) {
-    ObjectLink *c;
+BOOL AddObjectLinkToFront(LinkList *list, ObjectLink *link) {
+    ObjectLink *firstLink;
 
-    if (b != NULL) {
-        c = a->mUnk_00;
-        if (c != NULL) {
-            c->mPrevLink = b;
-            b->mNextLink = a->mUnk_00;
+    if (link != NULL) {
+        firstLink = list->mUnk_00;
+        if (firstLink != NULL) {
+            firstLink->mPrevLink = link;
+            link->mNextLink = list->mUnk_00;
         } else {
-            a->mUnk_04 = b;
+            list->mUnk_04 = link;
         }
-        a->mUnk_00 = b;
+        list->mUnk_00 = link;
     } else {
         return FALSE;
     }
@@ -324,41 +324,41 @@ s32 ApproachTargetValueByFraction(s32 *a, s32 b, s32 c, s32 d, s32 e) {
     return f;
 }
 
-void func_020437a4(s32 *a, s32 b, s32 c, s32 d) {
-    s32 e;
-    s32 f;
-    if (*a != b) {
-        f = b - *a;
-        e = (s32) (f * (s64) c + 0x800 >> 12);
-        if (e > d) {
-            e = d;
-        } else if (e < -d) {
-            e = -d;
+void ApproachTargetValueByFractionNoMin(s32 *value, s32 target, s32 fraction, s32 maxStep) {
+    s32 step;
+    s32 gap;
+    if (*value != target) {
+        gap = target - *value;
+        step = (s32) (gap * (s64) fraction + 0x800 >> 12);
+        if (step > maxStep) {
+            step = maxStep;
+        } else if (step < -maxStep) {
+            step = -maxStep;
         }
-        *a = *a + e;
+        *value = *value + step;
     }
 }
 
-s32 func_02043790(s32 a, s32 b) {
-    s32 c;
+s32 ComputeAbsoluteAngleDifference(s32 angle, s32 otherAngle) {
+    s32 difference;
 
-    c = (s16) (a - b);
-    if (c < 0) {
-        c = -c;
+    difference = (s16) (angle - otherAngle);
+    if (difference < 0) {
+        difference = -difference;
     }
-    return c;
+    return difference;
 }
 
-BOOL func_02043750(s32 a, s32 b, s32 c) {
-    if (b < c) {
+BOOL IsValueBetweenInclusive(s32 value, s32 firstEnd, s32 secondEnd) {
+    if (firstEnd < secondEnd) {
         BOOL d = 0;
-        if ((a >= b && a <= c) != 0) {
+        if ((value >= firstEnd && value <= secondEnd) != 0) {
             d = 1;
         }
         return d;
     } else {
         BOOL d = 0;
-        if ((a >= c && a <= b) != 0) {
+        if ((value >= secondEnd && value <= firstEnd) != 0) {
             d = 1;
         }
         return d;
@@ -393,48 +393,48 @@ s32 ApproachTargetAngleByDivisor(s16 *a, s32 b, s32 c, s32 d, s32 e) {
     return b - *a;
 }
 
-void func_02043604(s16 *a, s32 b, s32 c, s32 d) {
-    s16 e;
-    e = (s16) (b - *a) / c;
-    if (e > d) {
-        *a += d;
-    } else if (e < -d) {
-        *a -= d;
+void ApproachTargetAngleByDivisorNoMin(s16 *angle, s32 target, s32 divisor, s32 maxStep) {
+    s16 step;
+    step = (s16) (target - *angle) / divisor;
+    if (step > maxStep) {
+        *angle += maxStep;
+    } else if (step < -maxStep) {
+        *angle -= maxStep;
     } else {
-        *a += e;
+        *angle += step;
     }
 }
 
-BOOL func_020435a8(u8 *a, s32 b, s32 c) {
-    s16 d;
+BOOL ApproachTargetValueByte(u8 *value, s32 target, s32 amount) {
+    s16 nextValue;
 
-    if (c != 0) {
-        if (*a > b) {
-            c = (s16) -c;
+    if (amount != 0) {
+        if (*value > target) {
+            amount = (s16) -amount;
         }
-        d = *a + c;
-        if (c * (d - b) >= 0) {
-            *a = b;
+        nextValue = *value + amount;
+        if (amount * (nextValue - target) >= 0) {
+            *value = target;
             return TRUE;
         }
-        *a = d;
-    } else if (*a == b) {
+        *value = nextValue;
+    } else if (*value == target) {
         return TRUE;
     }
     return FALSE;
 }
 
-BOOL func_0204354c(s16 *a, s32 b, s32 c) {
-    if (c != 0) {
-        if (*a > b) {
-            c = (s16) (-c);
+BOOL ApproachTargetValueHalfword(s16 *value, s32 target, s32 amount) {
+    if (amount != 0) {
+        if (*value > target) {
+            amount = (s16) (-amount);
         }
-        *a += c;
-        if (c * (*a - b) >= 0) {
-            *a = b;
+        *value += amount;
+        if (amount * (*value - target) >= 0) {
+            *value = target;
             return 1;
         }
-    } else if (*a == b) {
+    } else if (*value == target) {
         return 1;
     }
     return 0;
@@ -472,17 +472,17 @@ BOOL ApproachTargetValue(s32 *value, s32 target, s32 amount) {
     return FALSE;
 }
 
-BOOL func_020433f8(s16 *a, s16 b, s16 c) {
-    if (c != 0) {
-        if ((s16) (*a - b) > 0) {
-            c = -c;
+BOOL ApproachTargetAngle(s16 *value, s16 target, s16 amount) {
+    if (amount != 0) {
+        if ((s16) (*value - target) > 0) {
+            amount = -amount;
         }
-        *a += c;
-        if (c * (s16) (*a - b) >= 0) {
-            *a = b;
+        *value += amount;
+        if (amount * (s16) (*value - target) >= 0) {
+            *value = target;
             return 1;
         }
-    } else if (*a == b) {
+    } else if (*value == target) {
         return 1;
     }
     return 0;
@@ -509,11 +509,11 @@ s16 func_020433b0(s16 *a) {
     return *a;
 }
 
-u16 func_02043398(u16 *a) {
-    if (*a != 0) {
-        *a = *a - 1;
+u16 DecrementHalfwordUnlessZero(u16 *counter) {
+    if (*counter != 0) {
+        *counter = *counter - 1;
     }
-    return *a;
+    return *counter;
 }
 
 u32 func_02043380(u32 *a) {

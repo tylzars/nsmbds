@@ -795,7 +795,7 @@ BOOL Gorem::AdvanceRotateToZero() {
             mVelocity.y = 0;
             CreateLandingEmitterIfAirborne();
         }
-        if (func_020433f8(&mRotation.mAngleY, 0, 0x400) != 0 &&
+        if (ApproachTargetAngle(&mRotation.mAngleY, 0, 0x400) != 0 &&
             (mMainTileContact.mContactFlags & TILE_CONTACT_TOP_MASK) != 0) {
             SetCurrentFunc(&gReverseAnimationFuncEntry);
         }

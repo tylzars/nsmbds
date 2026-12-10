@@ -243,7 +243,7 @@ void MultiCharacter::StartLaunchAfterTimer(s32 timer) {
 }
 
 void MultiCharacter::AdvanceLaunchAfterTimer() {
-    if (func_0204354c(&mTimer, 0, 1) == 0) {
+    if (ApproachTargetValueHalfword(&mTimer, 0, 1) == 0) {
         mPos.y = 0;
         return;
     }
@@ -305,9 +305,9 @@ void MultiCharacter::AdvanceRisingMove() {
         return;
     }
     if (mVelocity.x > 0) {
-        func_02043604(&mRotation.mAngleY, 10240, 2, 4096);
+        ApproachTargetAngleByDivisorNoMin(&mRotation.mAngleY, 10240, 2, 4096);
     } else {
-        func_02043604(&mRotation.mAngleY, -10240, 2, 4096);
+        ApproachTargetAngleByDivisorNoMin(&mRotation.mAngleY, -10240, 2, 4096);
     }
 }
 
@@ -495,9 +495,9 @@ void MultiCharacter::AdvanceFallingMove() {
         }
     }
     if (mVelocity.x > 0) {
-        func_02043604(&mRotation.mAngleY, 10240, 2, 4096);
+        ApproachTargetAngleByDivisorNoMin(&mRotation.mAngleY, 10240, 2, 4096);
     } else {
-        func_02043604(&mRotation.mAngleY, -10240, 2, 4096);
+        ApproachTargetAngleByDivisorNoMin(&mRotation.mAngleY, -10240, 2, 4096);
     }
 }
 
@@ -532,7 +532,7 @@ void MultiCharacter::AdvanceHurtTimer() {
                 lineDistance = -lineDistance;
             }
             if (lineDistance < 38) {
-                func_0204354c(&mTimer, 0, 16);
+                ApproachTargetValueHalfword(&mTimer, 0, 16);
             }
         }
     }
@@ -549,7 +549,7 @@ void MultiCharacter::AdvanceHurtTimer() {
         StartRisingMoveWithSound();
         return;
     }
-    if (func_0204354c(&mTimer, 0, 1)) {
+    if (ApproachTargetValueHalfword(&mTimer, 0, 1)) {
         mRequestCode = 0;
         if (mVelocity.y > 0) {
             StartRisingMove();

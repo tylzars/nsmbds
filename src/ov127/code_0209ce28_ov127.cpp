@@ -43,7 +43,7 @@ Unk020b1a3cA gPaths[4] = {
     {4, data_ov127_020b1aa4}, {4, data_ov127_020b1ad4}, {3, data_ov127_020b1a80}, {3, data_ov127_020b1a5c}};
 
 static inline void func_ov127_0209d81c_inline(s32 d, s32 c, s32 b, s16 *a) {
-    func_02043604(a, b, c, d);
+    ApproachTargetAngleByDivisorNoMin(a, b, c, d);
 }
 
 inline Vector::Vector() {}
@@ -232,7 +232,7 @@ void UnkStruct_0209dcac::AdvanceHandlerLightsAndPathModel() {
         (this->*mHandlerFunc)();
     }
     mCharacterModel.AdvanceAnimationBlend();
-    if (func_0204354c(&mLightTimer, 0, 1)) {
+    if (ApproachTargetValueHalfword(&mLightTimer, 0, 1)) {
         mLightPattern = mLightPattern + 1;
         if (mLightPattern > 7) {
             mLightPattern = 1;
@@ -325,7 +325,7 @@ void UnkStruct_0209dcac::StartShuffleThenDeal(s32 a, s16 dealCycles, s16 *dealtC
         mCyclesRemaining = 1;
         mNotifyAtCyclesRemaining = 1;
     }
-    if (func_0204354c(&mShuffleStartCount, 5, 1)) {
+    if (ApproachTargetValueHalfword(&mShuffleStartCount, 5, 1)) {
         mShuffleStartCount = 0;
     }
     mIsDealEndSoundStarted = 0;
@@ -630,10 +630,10 @@ void UnkStruct_0209dba8::AdvanceHandlerAndFacing() {
         } else if (angleDifference > 0x3000) {
             angleDifference = 0x3000;
         }
-        func_02043604((s16 *) (&mTiltAngle), angleDifference, 8, 0x200);
+        ApproachTargetAngleByDivisorNoMin((s16 *) (&mTiltAngle), angleDifference, 8, 0x200);
         func_ov127_0209d81c_inline2(this, facingAngle, angleDifference);
     } else {
-        func_02043604((s16 *) (&mTiltAngle), 0, 8, 0x200);
+        ApproachTargetAngleByDivisorNoMin((s16 *) (&mTiltAngle), 0, 8, 0x200);
     }
 }
 
@@ -694,7 +694,7 @@ void UnkStruct_0209dba8::AdvanceAlongPath() {
     s32 absDirectionDepth;
     BOOL arrivedHorizontal;
     BOOL arrivedDepth;
-    func_02043604(&mRotation.mAngleY, mTargetAngle, 8, 0x100);
+    ApproachTargetAngleByDivisorNoMin(&mRotation.mAngleY, mTargetAngle, 8, 0x100);
     stepHorizontal = mDirection.x;
     if (stepHorizontal < 0) {
         stepHorizontal = -stepHorizontal;
@@ -730,7 +730,7 @@ void UnkStruct_0209dba8::AdvanceAlongPath() {
         } else {
             StartNextPath();
         }
-    } else if (func_0204354c(&mTimer, 0, 1)) {
+    } else if (ApproachTargetValueHalfword(&mTimer, 0, 1)) {
         if (mModel.mFrameIndexCounter.DoesStepPassFrame(0)) {
             StartPause();
         }
@@ -745,7 +745,7 @@ void UnkStruct_0209dba8::StartPause() {
 }
 
 void UnkStruct_0209dba8::AdvanceTimerThenStartPath() {
-    if (!func_0204354c(&mTimer, 0, 1)) {
+    if (!ApproachTargetValueHalfword(&mTimer, 0, 1)) {
         return;
     }
     mModel.StartAnimationBlend(mKinoWalkFile.mData, 0, 0, 0, 0x800, 0);

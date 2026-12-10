@@ -99,10 +99,10 @@ BOOL EntryMenuScreen::TryAdvanceUpRepeat() {
         return TRUE;
     }
     if (func_0200a488(NULL, 0x40) != 0) {
-        if (func_0204354c(&mUpRepeatFrames, mUpRepeatFrameCount, 1) != 0) {
+        if (ApproachTargetValueHalfword(&mUpRepeatFrames, mUpRepeatFrameCount, 1) != 0) {
             mUpRepeatFrames = 0;
             mUpRepeatFrameCount = gEntryMenuRepeatFrameCounts[mUpRepeatStage];
-            func_0204354c(&mUpRepeatStage, 4, 1);
+            ApproachTargetValueHalfword(&mUpRepeatStage, 4, 1);
             return TRUE;
         }
     } else {
@@ -121,9 +121,9 @@ BOOL EntryMenuScreen::TryAdvanceDownRepeat() {
         return TRUE;
     }
     if (func_0200a488(NULL, 0x80) != 0) {
-        if (func_0204354c(&mDownRepeatFrames, mDownRepeatFrameCount, 1) != 0) {
+        if (ApproachTargetValueHalfword(&mDownRepeatFrames, mDownRepeatFrameCount, 1) != 0) {
             mDownRepeatFrameCount = gEntryMenuRepeatFrameCounts[mDownRepeatStage];
-            func_0204354c(&mDownRepeatStage, 4, 1);
+            ApproachTargetValueHalfword(&mDownRepeatStage, 4, 1);
             mDownRepeatFrames = 0;
             return TRUE;
         }

@@ -318,9 +318,9 @@ BOOL Pukupuku::AdvanceBobAndRotateToVelocity() {
                 targetAngle = func_02043b6c(velocityDirection.x, velocityDirection.y) - 0x4000;
             }
             if (mSurfaceOffsetIndex == 0) {
-                func_020433f8(&mRotation.mAngleX, targetAngle, 0x100);
+                ApproachTargetAngle(&mRotation.mAngleX, targetAngle, 0x100);
             } else {
-                func_020433f8(&mRotation.mAngleX, targetAngle, 0x40);
+                ApproachTargetAngle(&mRotation.mAngleX, targetAngle, 0x40);
             }
             SetupSpin();
         }
@@ -351,7 +351,7 @@ BOOL Pukupuku::AdvanceChaseSlotObject() {
                 } else {
                     velocityAngle = func_02043b6c(velocityDirection.x, velocityDirection.y) - 0x4000;
                 }
-                if (func_020433f8(&mRotation.mAngleX, velocityAngle, 0x100) != 0) {
+                if (ApproachTargetAngle(&mRotation.mAngleX, velocityAngle, 0x100) != 0) {
                     mChaseStep = 0;
                 }
             }
@@ -385,7 +385,7 @@ BOOL Pukupuku::AdvanceChaseSlotObject() {
             } else {
                 angleToSlotObject = func_02043b6c(vectorToSlotObject.x, vectorToSlotObject.y) - 0x4000;
             }
-            func_020433f8(&mRotation.mAngleX, angleToSlotObject, 0x100);
+            ApproachTargetAngle(&mRotation.mAngleX, angleToSlotObject, 0x100);
             vectorToSlotObject.z = 0;
             vectorToSlotObject = NormalizeUnlessZero(vectorToSlotObject);
             vectorToSlotObject.MultiplyInPlace(0xc00);
@@ -484,9 +484,9 @@ BOOL Pukupuku::AdvanceHop() {
             v5 = func_02043b6c(v3.x, v3.y) - 0x4000;
         }
         if (mSurfaceOffsetIndex == 0) {
-            func_020433f8(&mRotation.mAngleX, v5, 0x100);
+            ApproachTargetAngle(&mRotation.mAngleX, v5, 0x100);
         } else {
-            func_020433f8(&mRotation.mAngleX, v5, 0x40);
+            ApproachTargetAngle(&mRotation.mAngleX, v5, 0x40);
         }
         AdvanceVelocityY();
         AdvancePositionByAngle();
@@ -578,9 +578,9 @@ BOOL Pukupuku::AdvanceAccelerateAndBob() {
             targetAngle = func_02043b6c(velocityDirection.x, velocityDirection.y) - 0x4000;
         }
         if (mSurfaceOffsetIndex == 0) {
-            func_020433f8(&mRotation.mAngleX, targetAngle, 0x100);
+            ApproachTargetAngle(&mRotation.mAngleX, targetAngle, 0x100);
         } else {
-            func_020433f8(&mRotation.mAngleX, targetAngle, 0x40);
+            ApproachTargetAngle(&mRotation.mAngleX, targetAngle, 0x40);
         }
         ApproachTargetVelocityX();
         AdvancePosByVelocity();

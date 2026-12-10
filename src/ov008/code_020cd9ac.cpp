@@ -59,8 +59,6 @@
 #include "main/code_0200a3d0.h"
 #include "ov000/code_020a3a5c.h"
 
-
-
 inline Vector::Vector() {}
 inline CameraProcess::~CameraProcess() {}
 inline UnkStruct_020e5940::~UnkStruct_020e5940() {}
@@ -953,10 +951,10 @@ static inline void (WorldMapScene::*const &data_ov008_020e5cd8_inline())() {
 Unk020ee424A data_ov008_020e5ca0[2] = {{0x8, 0x12, 0x40}, {0xff, 0x0, 0x0}};
 Unk020ee424A data_ov008_020e5f14[3] = {{0xa, 0x13, 0x2}, {0xe, 0x14, 0x50}, {0xff}};
 void *data_ov008_020e6d70[24] = {&data_ov054_0216e78c, data_ov054_0216e884, data_ov054_0216e894, data_ov054_0216e8e4,
-                                 data_ov054_0216e8a4, data_ov054_0216e8b4, data_ov054_0216e8c4, data_ov054_0216e8d4,
-                                 data_ov054_0216e8f4, data_ov054_0216e904, data_ov054_0216e914, data_ov054_0216e864,
-                                 data_ov054_0216e7b4, data_ov054_0216e7c4, data_ov054_0216e7f4, data_ov054_0216e794,
-                                 data_ov054_0216e824, data_ov054_0216e7a4, data_ov054_0216e7a4, data_ov054_0216e7a4,
+                                 data_ov054_0216e8a4,  data_ov054_0216e8b4, data_ov054_0216e8c4, data_ov054_0216e8d4,
+                                 data_ov054_0216e8f4,  data_ov054_0216e904, data_ov054_0216e914, data_ov054_0216e864,
+                                 data_ov054_0216e7b4,  data_ov054_0216e7c4, data_ov054_0216e7f4, data_ov054_0216e794,
+                                 data_ov054_0216e824,  data_ov054_0216e7a4, data_ov054_0216e7a4, data_ov054_0216e7a4,
                                  &data_ov054_0216e774, data_ov054_0216e954, data_ov054_0216e834, data_ov054_0216e7a4};
 Unk020ee424A data_ov008_020e5f50[3] = {{0x4, 0x4, 0x43}, {0x7, 0x5, 0x1}, {0xff}};
 Unk020ee424A data_ov008_020e5f68[3] = {{0x2, 0xd, 0x43}, {0x5, 0xe, 0x1}, {0xff}};
@@ -2492,16 +2490,16 @@ Unk020ee424A *GetEntryRecords(s32 worldIndex, s32 entryIndex) {
     return data_ov008_020e79c4[worldIndex].mNodes[entryIndex].mRecords;
 }
 
-u16 func_ov008_020cda7c(s32 a) {
-    return data_ov008_020e79c4[a].mNodeCount;
+u16 GetWorldNodeCount(s32 worldIndex) {
+    return data_ov008_020e79c4[worldIndex].mNodeCount;
 }
 
-u16 func_ov008_020cda4c(s32 a, s32 b, u32 c) {
-    return c & data_ov008_020e79c4[a].mNodes[b].mBits;
+u16 GetEntryBits(s32 worldIndex, s32 entryIndex, u32 mask) {
+    return mask & data_ov008_020e79c4[worldIndex].mNodes[entryIndex].mBits;
 }
 
-u8 func_ov008_020cda24(s32 a, s32 b, u32 c) {
-    return c & data_ov008_020e79c4[a].mPaths[b].mBits;
+u8 GetPathBits(s32 worldIndex, s32 pathIndex, u32 mask) {
+    return mask & data_ov008_020e79c4[worldIndex].mPaths[pathIndex].mBits;
 }
 
 inline WorldMapScene::~WorldMapScene() {}

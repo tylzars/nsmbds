@@ -94,12 +94,12 @@ s32 Process::AdvanceListMembership() {
         default:
             mEndRequested = 0;
             if (func_01ffd290_inline(mLifecycleState)) {
-                func_02043920(&gExecuteList, &mLinks.mFirstPriorityLink);
-                func_02043920(&gDrawList, &mLinks.mSecondPriorityLink);
+                RemoveObjectLink(&gExecuteList, &mLinks.mFirstPriorityLink);
+                RemoveObjectLink(&gDrawList, &mLinks.mSecondPriorityLink);
             } else {
-                func_02043920(&gCreateList, &mLinks.mFirstPriorityLink);
+                RemoveObjectLink(&gCreateList, &mLinks.mFirstPriorityLink);
             }
-            func_020438b0(&gDeleteList, &mLinks.mFirstPriorityLink);
+            AddObjectLinkToFront(&gDeleteList, &mLinks.mFirstPriorityLink);
             mLifecycleState = 2;
             childLinks = (ObjectLinks *) mLinks.mUnk_04;
             if (childLinks != 0) {
@@ -130,14 +130,14 @@ s32 Process::AdvanceListMembership() {
             if (mLifecycleState == 1 ? TRUE : FALSE) {
                 changedA = func_01ffd290_inline5(&mLinks.mFirstPriorityLink);
                 if (changedA) {
-                    func_02043920(&gExecuteList, &mLinks.mFirstPriorityLink);
+                    RemoveObjectLink(&gExecuteList, &mLinks.mFirstPriorityLink);
                     listA = &mLinks.mFirstPriorityLink;
                     listA->mListPriority = listA->mNextPriority;
                     gExecuteList.InsertByPriority(&mLinks.mFirstPriorityLink);
                 }
                 changedB = func_01ffd290_inline5(&mLinks.mSecondPriorityLink);
                 if (changedB) {
-                    func_02043920(&gDrawList, &mLinks.mSecondPriorityLink);
+                    RemoveObjectLink(&gDrawList, &mLinks.mSecondPriorityLink);
                     listB = &mLinks.mSecondPriorityLink;
                     listB->mListPriority = listB->mNextPriority;
                     gDrawList.InsertByPriority(&mLinks.mSecondPriorityLink);
@@ -145,7 +145,7 @@ s32 Process::AdvanceListMembership() {
             } else if (!(func_01ffd290_inline2(mLifecycleState))) {
                 if (mQueuePending != 0) {
                     mQueuePending = 0;
-                    func_020438e8(&gCreateList, &mLinks.mFirstPriorityLink);
+                    AddObjectLinkToBack(&gCreateList, &mLinks.mFirstPriorityLink);
                 } else if (mJoinPending != 0) {
                     mJoinPending = 0;
                     gExecuteList.InsertByPriority(&mLinks.mFirstPriorityLink);

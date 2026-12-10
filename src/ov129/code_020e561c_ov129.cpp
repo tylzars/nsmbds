@@ -221,12 +221,12 @@ void UnkStruct_020e561c::AdvanceRun() {
             isLaunchDue = 1;
             break;
         case 1:
-            if (func_0204354c(&mTimer, isLaunchDue, 2)) {
+            if (ApproachTargetValueHalfword(&mTimer, isLaunchDue, 2)) {
                 isLaunchDue = 1;
             }
             break;
         default:
-            if (func_0204354c(&mTimer, isLaunchDue, 1)) {
+            if (ApproachTargetValueHalfword(&mTimer, isLaunchDue, 1)) {
                 isLaunchDue = 1;
             }
             break;
@@ -260,11 +260,11 @@ void UnkStruct_020e561c::AdvanceRun() {
                 break;
         }
     }
-    if (!func_0204354c(&mSecondFrames, 60, 1)) {
+    if (!ApproachTargetValueHalfword(&mSecondFrames, 60, 1)) {
         return;
     }
     mSecondFrames = 0;
-    if (func_0204354c(&mSecondsRemaining, 0, 1)) {
+    if (ApproachTargetValueHalfword(&mSecondsRemaining, 0, 1)) {
         func_ov130_021232a8(NCS_SE_VS_TIMEUP_A);
         StartFinishTimer();
         return;
@@ -290,7 +290,7 @@ void UnkStruct_020e561c::AdvanceFinishTimerThenStartResult() {
     mScrollY += mScrollYPerCall;
     AdvanceFloatersAndPushApart();
     AdvanceCharactersAndContacts();
-    if (!func_0204354c(&mTimer, 0, 1)) {
+    if (!ApproachTargetValueHalfword(&mTimer, 0, 1)) {
         return;
     }
     u8 highestFlags[4] = {0, 0, 0, 0};
@@ -393,12 +393,12 @@ void UnkStruct_020e582c::StartAtPosWithAmount(PlaneVector *startPos, s16 playerI
 }
 
 void UnkStruct_020e582c::UpdateLiveItem() {
-    if (func_0204354c(&mTimer, 0, 1)) {
+    if (ApproachTargetValueHalfword(&mTimer, 0, 1)) {
         RemoveFromOwnerList();
         mIsActive = 0;
     }
     if (mTimer < 64) {
-        func_02043f10(&mPos, &mTargetPos, 2048, 4096);
+        ApproachTargetPairByFractionNoMin(&mPos, &mTargetPos, 2048, 4096);
     }
 }
 
@@ -448,11 +448,11 @@ void UnkStruct_020e5864::StartAtPosWithAmount(PlaneVector *startPos, s16 playerI
 }
 
 void UnkStruct_020e5864::UpdateLiveItem() {
-    if (func_0204354c(&mTimer, 0, 1)) {
+    if (ApproachTargetValueHalfword(&mTimer, 0, 1)) {
         RemoveFromOwnerList();
         mIsActive = 0;
     }
-    func_02043f10(&mPos, &mTargetPos, 2048, 4096);
+    ApproachTargetPairByFractionNoMin(&mPos, &mTargetPos, 2048, 4096);
 }
 
 void UnkStruct_020e5864::DrawLiveItem() {
@@ -497,11 +497,11 @@ void UnkStruct_020e589c::StartAtPosWithAmount(PlaneVector *startPos, s16 playerI
 }
 
 void UnkStruct_020e589c::UpdateLiveItem() {
-    if (func_0204354c(&mTimer, 0, 1)) {
+    if (ApproachTargetValueHalfword(&mTimer, 0, 1)) {
         RemoveFromOwnerList();
         mIsActive = 0;
     }
-    func_02043f10(&mPos, &mTargetPos, 2048, 4096);
+    ApproachTargetPairByFractionNoMin(&mPos, &mTargetPos, 2048, 4096);
 }
 
 void UnkStruct_020e589c::DrawLiveItem() {
@@ -557,7 +557,7 @@ void UnkStruct_020e58d4::UpdateLiveItem() {
     mSwayAmplitude = (s32) (((s64) mSwayAmplitude * mSwayAmplitudeFactor + 0x800) >> 12);
     mVelocity.mY -= 64;
     ApproachTargetValue(&mSwayAmplitudeFactor, 2048, 16);
-    if (func_0204354c(&mTimer, 0, 1)) {
+    if (ApproachTargetValueHalfword(&mTimer, 0, 1)) {
         RemoveFromOwnerList();
         mIsActive = 0;
         return;

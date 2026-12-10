@@ -159,14 +159,14 @@ void func_0204dad8(s32 a);
 void SetThreePlayersPlayableSeqCount(s32 a);
 void func_0204db48(s32 *a);
 extern "C" {
-BOOL func_0204dc2c(s32 a, s32 b, s32 c);
+BOOL IsValueInRange(s32 value, s32 low, s32 high);
 s32 ComputeAbsoluteValue(s32 a);
-s32 func_0204dc54(s32 a, s32 b, s32 c);
-s32 func_0204dc6c(s32 a, s32 b, s32 c);
+s32 ClampValueBetween(s32 value, s32 low, s32 high);
+s32 WrapValueOnceIntoRange(s32 value, s32 endA, s32 endB);
 void SetAndMovePlayerVolume(s32 a, s32 b);
 }
 void SetCaptureOutputEffectUnguarded(u32 a);
-void func_0204dd00(s32 a);
+void StopAllSeqArcSlots(s32 a);
 void StopMatchingSeqArcSlots(s32 a, s32 b);
 
 extern ObjectLinks *data_0208faf8;

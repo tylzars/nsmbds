@@ -128,7 +128,7 @@ s32 StartupScreen::AdvanceOnExecute() {
     s32 timerStep;
     timerStep = data_0203996c;
     pressedBits = data_02087650[data_02087634].mPressedBits;
-    func_02043398(&mTimer);
+    DecrementHalfwordUnlessZero(&mTimer);
     if (gStartupThreadDone == 0) {
         gStartupThreadDone = TryFreeThreadStackIfTerminated();
         if (gStartupThreadDone == 0) {

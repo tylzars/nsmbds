@@ -551,7 +551,7 @@ void AmountSlot::AdvanceVerticalMoveThenRemove() {
     s32 a = gRemovalTimerLength;
     s32 b = (-((mTimer - (a >> 1)) << 12)) / a - 1536;
     mPos.mY += (s32) (((s64) b * 0x4000 + 0x800) >> 12);
-    if (func_0204354c(&mTimer, 0, 1) != 0) {
+    if (ApproachTargetValueHalfword(&mTimer, 0, 1) != 0) {
         ApproachTargetValue(&gUsedSlotCount, 0, 1);
         ResetSlot();
     }
@@ -588,7 +588,7 @@ void AmountSlot::func_ov128_020be520() {
     s32 a = gRemovalTimerLength;
     s32 b = (-((mTimer - (a >> 1)) << 12)) / a - 1536;
     mPos.mY += (s32) (((s64) b * 0x4000 + 0x800) >> 12);
-    if (func_0204354c(&mTimer, 0, 1) != 0) {
+    if (ApproachTargetValueHalfword(&mTimer, 0, 1) != 0) {
         ApproachTargetValue(&gUsedSlotCount, 0, 1);
         ResetSlot();
     }

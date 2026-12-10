@@ -413,7 +413,7 @@ void RibbonCharacter::AdvanceMoveToLeftLimitAndTurn() {
             mModelAndAnimation.StartAnm(gRibbonTurnAnimation, 0, 0x40000000, 2048, 0);
             return;
         }
-        if (func_020433f8(&mRotation.mAngleY, -16384, 2048) != 0) {
+        if (ApproachTargetAngle(&mRotation.mAngleY, -16384, 2048) != 0) {
             mVelocity.x = -4096;
         }
         return;
@@ -467,7 +467,7 @@ void RibbonCharacter::AdvanceMoveToRightLimitAndTurn() {
             mModelAndAnimation.StartAnm(gRibbonTurnAnimation, 0, 0x40000000, 2048, 0);
             return;
         }
-        if (func_020433f8(&mRotation.mAngleY, 16384, 2048) != 0) {
+        if (ApproachTargetAngle(&mRotation.mAngleY, 16384, 2048) != 0) {
             mVelocity.x = 4096;
         }
         return;
@@ -557,11 +557,11 @@ void RibbonCharacter::AdvanceFallingMove() {
     }
     s32 currentVelocityX = mVelocity.x;
     if (currentVelocityX > 16384) {
-        func_020433f8(&mRotation.mAngleY, 16384, 3072);
+        ApproachTargetAngle(&mRotation.mAngleY, 16384, 3072);
     } else if (currentVelocityX < -32768) {
-        func_020433f8(&mRotation.mAngleY, -16384, 3072);
+        ApproachTargetAngle(&mRotation.mAngleY, -16384, 3072);
     } else {
-        func_020433f8(&mRotation.mAngleY, (s16) currentVelocityX, 3072);
+        ApproachTargetAngle(&mRotation.mAngleY, (s16) currentVelocityX, 3072);
     }
     if (mPos.y < -819200) {
         StartFallOut();
@@ -702,14 +702,14 @@ void RibbonCharacter::AdvanceRisingMove() {
     }
     s32 currentVelocityX = mVelocity.x;
     if (currentVelocityX > 16384) {
-        func_020433f8(&mRotation.mAngleY, 16384, 3072);
+        ApproachTargetAngle(&mRotation.mAngleY, 16384, 3072);
         return;
     }
     if (currentVelocityX < -16384) {
-        func_020433f8(&mRotation.mAngleY, -16384, 3072);
+        ApproachTargetAngle(&mRotation.mAngleY, -16384, 3072);
         return;
     }
-    func_020433f8(&mRotation.mAngleY, (s16) currentVelocityX, 3072);
+    ApproachTargetAngle(&mRotation.mAngleY, (s16) currentVelocityX, 3072);
 }
 
 static inline void func_ov128_020c0abc_inline1(u32 a, s32 x, s32 y, s32 z, s16 *c) {
@@ -828,14 +828,14 @@ void RibbonCharacter::AdvanceRisingMoveWithFrameSounds() {
     }
     s32 currentVelocityX = mVelocity.x;
     if (currentVelocityX > 16384) {
-        func_020433f8(&mRotation.mAngleY, 24576, 3072);
+        ApproachTargetAngle(&mRotation.mAngleY, 24576, 3072);
         return;
     }
     if (currentVelocityX < -16384) {
-        func_020433f8(&mRotation.mAngleY, -24576, 3072);
+        ApproachTargetAngle(&mRotation.mAngleY, -24576, 3072);
         return;
     }
-    func_020433f8(&mRotation.mAngleY, (s16) currentVelocityX, 3072);
+    ApproachTargetAngle(&mRotation.mAngleY, (s16) currentVelocityX, 3072);
 }
 
 void RibbonCharacter::StartLandOnRow() {
@@ -894,9 +894,9 @@ void RibbonCharacter::StartApproachRowHeight() {
 void RibbonCharacter::AdvanceApproachRowHeight() {
     ApproachTargetValue(&mPos.y, gHeightByRow[mRow], 16384);
     if (mPos.x > 0) {
-        func_020433f8(&mRotation.mAngleY, 16384, 4096);
+        ApproachTargetAngle(&mRotation.mAngleY, 16384, 4096);
     } else {
-        func_020433f8(&mRotation.mAngleY, -16384, 4096);
+        ApproachTargetAngle(&mRotation.mAngleY, -16384, 4096);
     }
     mVelocity.x = 0;
     mVelocity.y = 0;
@@ -933,7 +933,7 @@ void RibbonCharacter::AdvanceMoveOffscreenThenReset() {
         mVelocity.y = 0;
     }
     if (mModelAndAnimation.mAnimationResource == func_0205a70c(gRibbonRollJumpEndAnimationFile.mData, 0)) {
-        func_02043604(&mRotation.mAngleY, 0, 2, 4096);
+        ApproachTargetAngleByDivisorNoMin(&mRotation.mAngleY, 0, 2, 4096);
         if (mModelAndAnimation.mFrameIndexCounter.IsAtEnd() == 0) {
             return;
         }
@@ -942,10 +942,10 @@ void RibbonCharacter::AdvanceMoveOffscreenThenReset() {
     }
     if (mPos.x > 0) {
         ApproachTargetValue(&mVelocity.x, 16384, 2048);
-        func_0204354c(&mRotation.mAngleY, 16384, 4096);
+        ApproachTargetValueHalfword(&mRotation.mAngleY, 16384, 4096);
     } else {
         ApproachTargetValue(&mVelocity.x, -16384, 2048);
-        func_0204354c(&mRotation.mAngleY, -16384, 4096);
+        ApproachTargetValueHalfword(&mRotation.mAngleY, -16384, 4096);
     }
     if (mPos.x <= 589824 && mPos.x >= -589824) {
         return;
