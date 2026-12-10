@@ -146,17 +146,13 @@ public:
     /* 28 */ u8 mHasPendingFadeKind;
 };
 
-typedef struct Unk02138bb0A {
-    /* 00 */ s32 mUnk_00[4];
-} Unk02138bb0A;
-
 class BackgroundAffineWriter : public UnkStruct_02023e00 {
 public:
     virtual s32 TryContinueVBlankWrite();
     void UpdateScalePulse();
-    void ResetBackgroundAffine(Unk02138bb0A *a, s32 b, s32 c, s32 d, s32 e, s32 f);
+    void ResetBackgroundAffine(MtxFx22 *a, s32 b, s32 c, s32 d, s32 e, s32 f);
 
-    /* 04 */ Unk02138bb0A mMatrix;
+    /* 04 */ MtxFx22 mMatrix;
     /* 14 */ s32 mCenterX;
     /* 18 */ s32 mCenterY;
     /* 1c */ s32 mScrollX;
@@ -762,7 +758,7 @@ public:
     /* 394 */ ContinueButton mContinueButton;
     /* 3dc */ ExitButton mExitButton;
     /* 424 */ UnkStruct_02023180 mEmitterManagers;
-    /* c18 */ Unk02138bb0A mBackgroundMatrix;
+    /* c18 */ MtxFx22 mBackgroundMatrix;
     /* c28 */ u8 mUnk_c28[4];
     /* c2c */ u8 pad_c2c[0x8];
     /* c34 */ s32 mUnk_c34;
@@ -976,8 +972,8 @@ public:
     /* 420 */ NumberAdjustButton mIncreaseNumberButton;
     /* 468 */ NumberAdjustButton mDecreaseNumberButton;
     /* 4b0 */ s32 mCycle;
-    /* 4b4 */ s32 mIsQueuedCallbackDone;
-    /* 4b8 */ s32 mIsStartReady;
+    /* 4b4 */ BOOL mIsQueuedCallbackDone;
+    /* 4b8 */ BOOL mIsStartReady;
     /* 4bc */ s32 mIsControlsShown;
     /* 4c0 */ u8 pad_4c0[0x4];
     /* 4c4 */ u16 mTimer;

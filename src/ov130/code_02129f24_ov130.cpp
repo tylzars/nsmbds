@@ -1014,10 +1014,10 @@ void TallyScreen::LoadBackground() {
         mMaxSpeed = 0x8000;
         mBackgroundPosY = mBackgroundPosY + 160;
     }
-    mBackgroundMatrix.mUnk_00[0] = (s32) (((s64) data_02080304[1] * matrixScale + 0x800) >> 12);
-    mBackgroundMatrix.mUnk_00[1] = (s32) (((s64) data_02080304[0] * matrixScale + 0x800) >> 12);
-    mBackgroundMatrix.mUnk_00[2] = -mBackgroundMatrix.mUnk_00[1];
-    mBackgroundMatrix.mUnk_00[3] = mBackgroundMatrix.mUnk_00[0];
+    mBackgroundMatrix.mElements[0] = (s32) (((s64) data_02080304[1] * matrixScale + 0x800) >> 12);
+    mBackgroundMatrix.mElements[1] = (s32) (((s64) data_02080304[0] * matrixScale + 0x800) >> 12);
+    mBackgroundMatrix.mElements[2] = -mBackgroundMatrix.mElements[1];
+    mBackgroundMatrix.mElements[3] = mBackgroundMatrix.mElements[0];
     data_ov130_0213ac78.ResetBackgroundAffine(&mBackgroundMatrix, 128, 152, 0, mBackgroundPosY, isSubScreen);
 }
 
@@ -1323,7 +1323,7 @@ s32 BackgroundAffineWriter::TryContinueVBlankWrite() {
     return 1;
 }
 
-void BackgroundAffineWriter::ResetBackgroundAffine(Unk02138bb0A *a, s32 b, s32 c, s32 d, s32 e, s32 f) {
+void BackgroundAffineWriter::ResetBackgroundAffine(MtxFx22 *a, s32 b, s32 c, s32 d, s32 e, s32 f) {
     mMatrix = *a;
     mCenterX = b;
     mCenterY = c;
@@ -1351,10 +1351,10 @@ void BackgroundAffineWriter::UpdateScalePulse() {
             mDirection = 0;
         }
     }
-    mMatrix.mUnk_00[0] = (s32) (((s64) data_02080304[1] * mAmplitude + 0x800) >> 12);
-    mMatrix.mUnk_00[1] = (s32) (((s64) data_02080304[0] * mAmplitude + 0x800) >> 12);
-    mMatrix.mUnk_00[2] = -mMatrix.mUnk_00[1];
-    mMatrix.mUnk_00[3] = mMatrix.mUnk_00[0];
+    mMatrix.mElements[0] = (s32) (((s64) data_02080304[1] * mAmplitude + 0x800) >> 12);
+    mMatrix.mElements[1] = (s32) (((s64) data_02080304[0] * mAmplitude + 0x800) >> 12);
+    mMatrix.mElements[2] = -mMatrix.mElements[1];
+    mMatrix.mElements[3] = mMatrix.mElements[0];
 }
 
 inline TallyScreen::~TallyScreen() {}

@@ -182,7 +182,7 @@ s32 PickedEntryScreen::TryInitOnCreate() {
             mTimer = 1;
         }
         mCycle = 0;
-        mIsStartReady = 0;
+        mIsStartReady = FALSE;
         mIsControlsShown = 0;
         mTimeoutTimer = (60 / data_0203996c) * 40;
         mInitLatch = 1;
@@ -195,11 +195,11 @@ s32 PickedEntryScreen::TryInitOnCreate() {
             f = TRUE;
         }
         if (f) {
-            mIsQueuedCallbackDone = 0;
+            mIsQueuedCallbackDone = FALSE;
             mStartDelayTimer = 2;
         } else {
             LoadNextObjectArchivesAndSoundGroup(0);
-            mIsQueuedCallbackDone = 1;
+            mIsQueuedCallbackDone = TRUE;
             mStartDelayTimer = 2;
         }
     }
@@ -238,7 +238,7 @@ s32 PickedEntryScreen::AdvanceOnExecute() {
     if (mTimer != 0) {
         mTimer--;
     }
-    if (mIsStartReady == 0) {
+    if (!mIsStartReady) {
         BOOL f = FALSE;
         BOOL t = FALSE;
         if (data_020887fc != 0 && data_020887fc != 9) {
@@ -248,10 +248,10 @@ s32 PickedEntryScreen::AdvanceOnExecute() {
             f = TRUE;
         }
         if (f) {
-            if (mIsQueuedCallbackDone == 0) {
+            if (!mIsQueuedCallbackDone) {
                 mIsQueuedCallbackDone = IsQueuedCallbackDone(-1);
             }
-            if (mIsQueuedCallbackDone == 0 || !func_ov130_02133578_inlineC()) {
+            if (!mIsQueuedCallbackDone || !func_ov130_02133578_inlineC()) {
                 mTimeoutTimer--;
                 if (mTimeoutTimer <= 0) {
                     gStatusBits |= 0x8000;
@@ -259,7 +259,7 @@ s32 PickedEntryScreen::AdvanceOnExecute() {
                 return 1;
             }
         }
-        mIsStartReady = 1;
+        mIsStartReady = TRUE;
     }
     if (data_ov130_0213ad08.IsFading() != 0 || data_ov130_0213ad08.IsFadeClear() == 0) {
         return 1;
