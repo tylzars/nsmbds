@@ -12,6 +12,8 @@ typedef struct ParticipantRecord {
     /* 00 */ u8 mUnk_00[0x3e];
 } ParticipantRecord;
 
+extern u16 gFakeScanState;
+
 u32 TryStartFakeScan(u32 a);
 u32 GetFakeChildState(void);
 void SetFakeChildState(u32 state);

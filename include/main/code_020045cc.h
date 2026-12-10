@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "code_01ff8378.h"
+#include "main/halt_with_registers.h"
 
 extern "C" {
 void WaitByLoop(s32 a);
@@ -15,5 +16,4 @@ void RunHaltScreenLoop(u32 a);
 void func_020046c0(u32 a, void *b);
 void SendPxiWordWithRetry(s32 a, s32 b);
 void HaltWithSnapshot(void *a);
-void HaltWithRegisters(void);
 void func_020045cc(void);

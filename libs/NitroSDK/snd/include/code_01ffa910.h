@@ -13,6 +13,8 @@ typedef struct AlarmCallbackInfo {
     /* 08 */ u8 mId;
 } AlarmCallbackInfo;
 
+extern AlarmCallbackInfo sCallbackTable[8];
+
 void PxiFifoCallback(u32 tag, u32 data);
 void SNDi_CallAlarmHandler(int alarmNo);
 

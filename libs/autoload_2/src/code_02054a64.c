@@ -4,8 +4,8 @@
 #include "code_01ffb79c.h"
 #include "code_0205339c.h"
 #include "code_02055710.h"
+#include "autoload_2/data_02080304.h"
 
-extern const s16 data_02080304[];
 const Vec3s16 data_02080294 = {0, 0x1000, 0};
 
 void SPLBehavior_ApplyGravity(Vec3s16 *a, void *b, Vec3 *c) {

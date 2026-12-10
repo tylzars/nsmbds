@@ -5,9 +5,6 @@
 #include "code_02060f04.h"
 
 extern u8 data_027e0000[];
-extern Unk02063b4c data_027e0088[];
-extern Unk02063b4c data_027e008c[];
-extern Unk02063b4c data_027e0090[];
 #include "autoload_3/data_02094248.h"
 #include "autoload_3/data_02094264.h"
 

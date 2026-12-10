@@ -1,7 +1,6 @@
 #include "code_01ffa358.h"
+#include "main/halt_with_registers.h"
 #include "code_01ffa438.h"
-
-void HaltWithRegisters(void);
 
 void MIi_CheckDma0SourceAddress(u32 dmaNo, const void *src, u32 size, u32 dir) {
     u32 end;

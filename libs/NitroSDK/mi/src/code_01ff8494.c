@@ -1,7 +1,6 @@
 #include "code_01ff8494.h"
+#include "main/halt_with_registers.h"
 #include "registers.h"
-
-void HaltWithRegisters(void);
 
 void MIi_CheckAnotherAutoDMA(u32 dmaNo, u32 dmaType) {
     s32 channel;

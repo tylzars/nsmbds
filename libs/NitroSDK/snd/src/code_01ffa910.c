@@ -1,8 +1,6 @@
 #include "code_01ffa910.h"
 #include "code_01ffa438.h"
 
-extern AlarmCallbackInfo sCallbackTable[8];
-
 // Calls the handler of the alarm in the low byte of alarmNo when the id byte in the next byte is still the entry's id.
 void SNDi_CallAlarmHandler(int alarmNo) {
     AlarmCallbackInfo *info;

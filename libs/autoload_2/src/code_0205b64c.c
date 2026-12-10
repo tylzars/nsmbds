@@ -3,8 +3,7 @@
 #include "code_0205a390.h"
 #include "code_0205b9cc.h"
 #include "code_0205b34c.h"
-
-extern NNSG3dFuncAnm data_020853e8;
+#include "code_02057ba8.h"
 
 
 void GetTexSRTAnm_(const NNSG3dResTexSRTAnm *pTexAnm, u32 idx, u32 frame, NNSG3dMatAnmResult *pResult) {

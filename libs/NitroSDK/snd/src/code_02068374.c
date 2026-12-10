@@ -2,8 +2,6 @@
 #include "code_02065cb0.h"
 #include "code_01ffa910.h"
 
-extern AlarmCallbackInfo sCallbackTable[8];
-
 // Clears the status words, the tick counters and sets every variable to -1, then writes the area back to memory.
 void SNDi_InitSharedWork(SNDSharedWork *work) {
     s32 playerNo;

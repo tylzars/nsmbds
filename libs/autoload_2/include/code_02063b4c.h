@@ -12,6 +12,10 @@ typedef struct Unk02063b4c {
     /* 08 */ u32 mUnk_08;
 } Unk02063b4c;
 
+extern Unk02063b4c data_027e0088[];
+extern Unk02063b4c data_027e008c[];
+extern Unk02063b4c data_027e0090[];
+
 typedef struct Unk02084418 {
     /* 00 */ u16 mUnk_00;
     /* 02 */ u16 mUnk_02;

@@ -13,6 +13,8 @@ typedef struct OSThreadQueue {
     /* 04 */ OSThread *mTail;
 } OSThreadQueue;
 
+extern OSThreadQueue OSi_IrqThreadQueue;
+
 // A mutex: its thread queue, the holder, the lock count and the links into the mutex queue of the holder thread.
 typedef struct OSMutex {
     /* 00 */ OSThreadQueue mQueue;

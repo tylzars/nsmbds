@@ -3,7 +3,6 @@
 #include "code_02066e98.h"
 #include "code_0206b208.h"
 
-extern void (*data_0208572c)(DGTHash2Context *, u8 *, int);
 
 void (*data_0208572c)(DGTHash2Context *, u8 *, int) = DGTi_hash2_arm4_small;
 
