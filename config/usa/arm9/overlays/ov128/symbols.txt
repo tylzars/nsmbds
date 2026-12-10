@@ -2026,7 +2026,7 @@ data_ov128_02100d04 kind:data(any) addr:0x02100d04
 data_ov128_02100d0c kind:data(any) addr:0x02100d0c
 data_ov128_02100d14 kind:data(any) addr:0x02100d14
 data_ov128_02100d1c kind:data(any) addr:0x02100d1c
-data_ov128_02100d24 kind:data(any) addr:0x02100d24
+gOamSource21Entries kind:data(any) addr:0x02100d24
 gOamSource20Entries kind:data(any) addr:0x02100d2c
 data_ov128_02100d34 kind:data(any) addr:0x02100d34
 data_ov128_02100d3c kind:data(any) addr:0x02100d3c

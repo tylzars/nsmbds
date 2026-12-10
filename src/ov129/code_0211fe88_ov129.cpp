@@ -96,29 +96,34 @@ s32 data_ov129_0211fec8[2] = {0x1fc80f8, -0x4d7f};
 s32 data_ov129_0211fec0[2] = {0x1fc80f8, -0x4d7e};
 s32 data_ov129_0211feb8[2] = {0x1fc80f8, -0x4d7d};
 s32 data_ov129_0211feb0[2] = {0x1fc80f8, -0x4d7c};
-s32 data_ov129_0211fea8[2] = {0x1fc80f8, -0x4d7b};
-s32 data_ov129_0211fea0[2] = {0x1fc80f8, -0x4d7a};
-s32 data_ov129_0211fe98[2] = {0x1fc80f8, -0x4d79};
-s32 data_ov129_0211fe90[2] = {0x1fc80f8, -0x4d78};
+s32 gMultiDigitGlyphEntryList95[2] = {0x1fc80f8, -0x4d7b};
+s32 gMultiDigitGlyphEntryList96[2] = {0x1fc80f8, -0x4d7a};
+s32 gMultiDigitGlyphEntryList97[2] = {0x1fc80f8, -0x4d79};
+s32 gMultiDigitGlyphEntryList98[2] = {0x1fc80f8, -0x4d78};
 s32 gMultiDigitGlyphEntryList99[2] = {0x1fc80f8, -0x4d77};
 void *gMultiDigitGlyphEntryLists[100] = {
-    data_ov129_021201a0, data_ov129_02120198, data_ov129_02120190, data_ov129_02120188, data_ov129_02120180,
-    data_ov129_02120178, data_ov129_02120170, data_ov129_02120168, data_ov129_02120160, data_ov129_02120158,
-    data_ov129_02120150, data_ov129_02120148, data_ov129_02120140, data_ov129_02120138, data_ov129_02120130,
-    data_ov129_02120128, data_ov129_02120120, data_ov129_02120118, data_ov129_02120110, data_ov129_02120108,
-    data_ov129_02120100, data_ov129_021200f8, data_ov129_021200f0, data_ov129_021200e8, data_ov129_021200e0,
-    data_ov129_021200d8, data_ov129_021200d0, data_ov129_021200c8, data_ov129_021200c0, data_ov129_021200b8,
-    data_ov129_021200b0, data_ov129_021200a8, data_ov129_021200a0, data_ov129_02120098, data_ov129_02120090,
-    data_ov129_02120088, data_ov129_02120080, data_ov129_02120078, data_ov129_02120070, data_ov129_02120068,
-    data_ov129_02120060, data_ov129_02120058, data_ov129_02120050, data_ov129_02120048, data_ov129_02120040,
-    data_ov129_02120038, data_ov129_02120030, data_ov129_02120028, data_ov129_02120020, data_ov129_02120018,
-    data_ov129_02120010, data_ov129_02120008, data_ov129_02120000, data_ov129_0211fff8, data_ov129_0211fff0,
-    data_ov129_0211ffe8, data_ov129_0211ffe0, data_ov129_0211ffd8, data_ov129_0211ffd0, data_ov129_0211ffc8,
-    data_ov129_0211ffc0, data_ov129_0211ffb8, data_ov129_0211ffb0, data_ov129_0211ffa8, data_ov129_0211ffa0,
-    data_ov129_0211ff98, data_ov129_0211ff90, data_ov129_0211ff88, data_ov129_0211ff80, data_ov129_0211ff78,
-    data_ov129_0211ff70, data_ov129_0211ff68, data_ov129_0211ff60, data_ov129_0211ff58, data_ov129_0211ff50,
-    data_ov129_0211ff48, data_ov129_0211ff40, data_ov129_0211ff38, data_ov129_0211ff30, data_ov129_0211ff28,
-    data_ov129_0211ff20, data_ov129_0211ff18, data_ov129_0211ff10, data_ov129_0211ff08, data_ov129_0211ff00,
-    data_ov129_0211fef8, data_ov129_0211fef0, data_ov129_0211fee8, data_ov129_0211fee0, data_ov129_0211fed8,
-    data_ov129_0211fed0, data_ov129_0211fec8, data_ov129_0211fec0, data_ov129_0211feb8, data_ov129_0211feb0,
-    data_ov129_0211fea8, data_ov129_0211fea0, data_ov129_0211fe98, data_ov129_0211fe90, gMultiDigitGlyphEntryList99};
+    data_ov129_021201a0,         data_ov129_02120198,         data_ov129_02120190,         data_ov129_02120188,
+    data_ov129_02120180,         data_ov129_02120178,         data_ov129_02120170,         data_ov129_02120168,
+    data_ov129_02120160,         data_ov129_02120158,         data_ov129_02120150,         data_ov129_02120148,
+    data_ov129_02120140,         data_ov129_02120138,         data_ov129_02120130,         data_ov129_02120128,
+    data_ov129_02120120,         data_ov129_02120118,         data_ov129_02120110,         data_ov129_02120108,
+    data_ov129_02120100,         data_ov129_021200f8,         data_ov129_021200f0,         data_ov129_021200e8,
+    data_ov129_021200e0,         data_ov129_021200d8,         data_ov129_021200d0,         data_ov129_021200c8,
+    data_ov129_021200c0,         data_ov129_021200b8,         data_ov129_021200b0,         data_ov129_021200a8,
+    data_ov129_021200a0,         data_ov129_02120098,         data_ov129_02120090,         data_ov129_02120088,
+    data_ov129_02120080,         data_ov129_02120078,         data_ov129_02120070,         data_ov129_02120068,
+    data_ov129_02120060,         data_ov129_02120058,         data_ov129_02120050,         data_ov129_02120048,
+    data_ov129_02120040,         data_ov129_02120038,         data_ov129_02120030,         data_ov129_02120028,
+    data_ov129_02120020,         data_ov129_02120018,         data_ov129_02120010,         data_ov129_02120008,
+    data_ov129_02120000,         data_ov129_0211fff8,         data_ov129_0211fff0,         data_ov129_0211ffe8,
+    data_ov129_0211ffe0,         data_ov129_0211ffd8,         data_ov129_0211ffd0,         data_ov129_0211ffc8,
+    data_ov129_0211ffc0,         data_ov129_0211ffb8,         data_ov129_0211ffb0,         data_ov129_0211ffa8,
+    data_ov129_0211ffa0,         data_ov129_0211ff98,         data_ov129_0211ff90,         data_ov129_0211ff88,
+    data_ov129_0211ff80,         data_ov129_0211ff78,         data_ov129_0211ff70,         data_ov129_0211ff68,
+    data_ov129_0211ff60,         data_ov129_0211ff58,         data_ov129_0211ff50,         data_ov129_0211ff48,
+    data_ov129_0211ff40,         data_ov129_0211ff38,         data_ov129_0211ff30,         data_ov129_0211ff28,
+    data_ov129_0211ff20,         data_ov129_0211ff18,         data_ov129_0211ff10,         data_ov129_0211ff08,
+    data_ov129_0211ff00,         data_ov129_0211fef8,         data_ov129_0211fef0,         data_ov129_0211fee8,
+    data_ov129_0211fee0,         data_ov129_0211fed8,         data_ov129_0211fed0,         data_ov129_0211fec8,
+    data_ov129_0211fec0,         data_ov129_0211feb8,         data_ov129_0211feb0,         gMultiDigitGlyphEntryList95,
+    gMultiDigitGlyphEntryList96, gMultiDigitGlyphEntryList97, gMultiDigitGlyphEntryList98, gMultiDigitGlyphEntryList99};

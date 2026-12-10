@@ -393,10 +393,10 @@ data_ov011_0212ec30 kind:data(any) addr:0x0212ec30
 data_ov011_0212ec38 kind:data(any) addr:0x0212ec38
 data_ov011_0212ec40 kind:data(any) addr:0x0212ec40
 data_ov011_0212ec48 kind:data(any) addr:0x0212ec48
-data_ov011_0212ec50 kind:data(any) addr:0x0212ec50
-data_ov011_0212ec60 kind:data(any) addr:0x0212ec60
-data_ov011_0212ec70 kind:data(any) addr:0x0212ec70
-data_ov011_0212ec80 kind:data(any) addr:0x0212ec80
+gGoombaDrawEntry30 kind:data(any) addr:0x0212ec50
+gGoombaDrawEntry31 kind:data(any) addr:0x0212ec60
+gGoombaDrawEntry32 kind:data(any) addr:0x0212ec70
+gGoombaDrawEntry33 kind:data(any) addr:0x0212ec80
 data_ov011_0212ec90 kind:data(any) addr:0x0212ec90
 data_ov011_0212eca0 kind:data(any) addr:0x0212eca0
 data_ov011_0212ecb0 kind:data(any) addr:0x0212ecb0

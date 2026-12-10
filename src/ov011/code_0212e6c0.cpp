@@ -180,10 +180,10 @@ OamSourceEntry data_ov011_0212e880 = {0x41f820f8, 0xffff0002};
 OamSourceEntry data_ov011_0212e878 = {0x61f820f8, 0xffff000c};
 OamSourceEntry data_ov011_0212e870 = {0x81f020f0, 0xffff1018};
 OamSourceEntry data_ov011_0212e868 = {0x91f120e0, 0xffff2000};
-OamSourceEntry data_ov011_0212ec50[2] = {{0x91f020e0, 0x2020}, {0x91ef60e8, 0xffff20d2}};
-OamSourceEntry data_ov011_0212ec60[2] = {{0x91f020e0, 0x2028}, {0x91ef60e6, 0xffff20d6}};
-OamSourceEntry data_ov011_0212ec70[2] = {{0x91f020e0, 0x2030}, {0x91f060e5, 0xffff20da}};
-OamSourceEntry data_ov011_0212ec80[2] = {{0x91f020e0, 0x2038}, {0x91f060e4, 0xffff20de}};
+OamSourceEntry gGoombaDrawEntry30[2] = {{0x91f020e0, 0x2020}, {0x91ef60e8, 0xffff20d2}};
+OamSourceEntry gGoombaDrawEntry31[2] = {{0x91f020e0, 0x2028}, {0x91ef60e6, 0xffff20d6}};
+OamSourceEntry gGoombaDrawEntry32[2] = {{0x91f020e0, 0x2030}, {0x91f060e5, 0xffff20da}};
+OamSourceEntry gGoombaDrawEntry33[2] = {{0x91f020e0, 0x2038}, {0x91f060e4, 0xffff20de}};
 OamSourceEntry *data_ov011_0212ec90[4] = {&gSelectedLeftEdgeEntry, &gSelectedRightEdgeEntry, data_ov011_0212f54c,
                                           &data_ov011_0212e9e8};
 OamSourceEntry data_ov011_0212eca0[2] = {{0x51f920f0, 0x204e}, {0x11f1a0f0, 0xffff2050}};
@@ -289,7 +289,7 @@ OamSourceEntry *gGoombaDrawEntries[34] = {
     &data_ov011_0212e808, &data_ov011_0212e800, &data_ov011_0212e918, data_ov011_0212ecb0,  &data_ov011_0212e900,
     &data_ov011_0212e8f0, &data_ov011_0212e8e0, &data_ov011_0212eb28, data_ov011_0212ecd0,  &data_ov011_0212eae0,
     &data_ov011_0212ead8, data_ov011_0212ed30,  data_ov011_0212ed40,  data_ov011_0212ed50,  data_ov011_0212ed60,
-    data_ov011_0212ec50,  data_ov011_0212ec60,  data_ov011_0212ec70,  data_ov011_0212ec80};
+    gGoombaDrawEntry30,   gGoombaDrawEntry31,   gGoombaDrawEntry32,   gGoombaDrawEntry33};
 FileTableEntry data_ov011_0212f344[10] = {
     {0xc50d06a8, data_ov011_0212f08c, 0x13, 0x0},    {0xc50a06a2, data_ov011_0212eef4, 0x8, 0x0},
     {0xc51106b2, data_ov011_0212ee5c, 0x6, 0x0},     {0xc51006b1, data_ov011_0212ed70, 0x5, 0x0},

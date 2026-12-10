@@ -1,12 +1,12 @@
 #include "ov127/data_ov127.h"
 
-OamSourceEntry *gOtherParticipantEntryLists[4] = {data_ov127_020b22a8, data_ov127_020b2348, data_ov127_020b2368,
-                                                  gOtherParticipant3Entries};
-OamSourceEntry *gOwnParticipantEntryLists[4] = {data_ov127_020b2388, data_ov127_020b23d8, data_ov127_020b2428,
-                                                data_ov127_020b2450};
-OamSourceEntry data_ov127_020b22a8[4] = {
+OamSourceEntry *gOtherParticipantEntryLists[4] = {gOtherParticipantEntryList0, gOtherParticipantEntryList1,
+                                                  gOtherParticipantEntryList2, gOtherParticipant3Entries};
+OamSourceEntry *gOwnParticipantEntryLists[4] = {gOwnParticipantEntryList0, gOwnParticipantEntryList1,
+                                                gOwnParticipantEntryList2, gOwnParticipantEntryList3};
+OamSourceEntry gOtherParticipantEntryList0[4] = {
     {-0x7e03bf08, 0xa011}, {-0x7fe3bf08, 0xa015}, {0x3c80f8, 0xa019}, {-0x7e43bf08, -0x6000}};
-OamSourceEntry data_ov127_020b2348[4] = {
+OamSourceEntry gOtherParticipantEntryList1[4] = {
     {-0x7e03bf08, 0xb011}, {-0x7fe3bf08, 0xb015}, {0x3c80f8, 0xb019}, {-0x7e43bf08, -0x5000}};
 OamSourceEntry gKind4Entries[4] = {
     {-0x7e31ff10, 0x8000}, {-0x7e16ff10, 0x9004}, {-0x7ffcff10, 0xa008}, {-0x7fe8ff10, -0x4ff4}};
@@ -19,7 +19,7 @@ OamSourceEntry gKind17Entries[4] = {
     {-0x3e7fbf10, 0x9000}, {-0x3e3fbf10, 0x9008}, {-0x3fffbf10, 0x9010}, {-0x3fbfbf10, -0x6fe8}};
 OamSourceEntry data_ov127_020b2268[4] = {
     {-0x7fff7f10, 0xc008}, {0x401080f0, 0xc00a}, {-0x7e177f10, 0xc00b}, {0x41f880f0, -0x3ff3}};
-OamSourceEntry data_ov127_020b2368[4] = {
+OamSourceEntry gOtherParticipantEntryList2[4] = {
     {-0x7e03bf08, 0x8011}, {-0x7fe3bf08, 0x8015}, {0x3c80f8, 0x8019}, {-0x7e43bf08, -0x8000}};
 OamSourceEntry data_ov127_020b2248[4] = {
     {-0x7fff7f10, 0x8005}, {0x401080f0, 0x8007}, {-0x7e177f10, 0x800b}, {0x41f880f0, -0x7ff3}};
@@ -27,19 +27,19 @@ OamSourceEntry data_ov127_020b2228[4] = {
     {-0x7fff7f10, 0xb002}, {0x401080f0, 0xb004}, {-0x7e177f10, 0xb00b}, {0x41f880f0, -0x4ff3}};
 OamSourceEntry gKind12Entries[4] = {
     {-0x7e34ff10, 0xc000}, {-0x7e19ff10, 0xc004}, {-0x7e03ff10, 0xc008}, {-0x7febff10, -0x3ff4}};
-OamSourceEntry data_ov127_020b2388[5] = {
+OamSourceEntry gOwnParticipantEntryList0[5] = {
     {-0x7e43bf08, 0xa000}, {-0x7e23bf08, 0xa004}, {-0x7e03bf08, 0xa008}, {-0x7fe3bf08, 0xa00c}, {0x3c80f8, -0x5ff0}};
 OamSourceEntry gKind13Entries[5] = {
     {-0x7e3fff10, 0xa000}, {-0x7e24ff10, 0xa004}, {-0x7e0dff10, 0xa008}, {-0x7ff6ff10, 0xa00c}, {-0x7fdfff10, -0x5ffc}};
-OamSourceEntry data_ov127_020b23d8[5] = {
+OamSourceEntry gOwnParticipantEntryList1[5] = {
     {-0x7e43bf08, 0xb000}, {-0x7e23bf08, 0xb004}, {-0x7e03bf08, 0xb008}, {-0x7fe3bf08, 0xb00c}, {0x3c80f8, -0x4ff0}};
 OamSourceEntry gKind14Entries[5] = {
     {0x41e000f8, 0x8000}, {0x41ef00f8, 0x8002}, {0x41fa00f8, 0x8004}, {0x400400f8, 0x8006}, {0x401000f8, -0x7ff8}};
 OamSourceEntry gKind40Entries[5] = {
     {0x41e100f8, 0xc000}, {0x41f400f8, 0xc002}, {0x400200f8, 0xc004}, {0x400c00f8, 0xc006}, {0x401100f8, -0x3ff8}};
-OamSourceEntry data_ov127_020b2428[5] = {
+OamSourceEntry gOwnParticipantEntryList2[5] = {
     {-0x7e43bf08, 0x8000}, {-0x7e23bf08, 0x8004}, {-0x7e03bf08, 0x8008}, {-0x7fe3bf08, 0x800c}, {0x3c80f8, -0x7ff0}};
-OamSourceEntry data_ov127_020b2450[5] = {
+OamSourceEntry gOwnParticipantEntryList3[5] = {
     {-0x7e43bf08, 0xc000}, {-0x7e23bf08, 0xc004}, {-0x7e03bf08, 0xc008}, {-0x7fe3bf08, 0xc00c}, {0x3c80f8, -0x3ff0}};
 OamSourceEntry gKind25Entries[5] = {
     {-0x7e47bf08, 0xa000}, {-0x7e27bf08, 0xa004}, {-0x7e07bf08, 0xa008}, {-0x7fe7bf08, 0xa00c}, {0x403800f8, -0x5ff0}};

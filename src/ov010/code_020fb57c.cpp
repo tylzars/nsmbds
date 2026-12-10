@@ -25,9 +25,9 @@ Process *CreateRoundBanner(void) {
     return new RoundBanner();
 }
 
-u8 data_ov010_021277c8[12] = {14, 14, 14, 14, 15, 15, 15, 15, 1, 1, 0, 0};
+u8 gRoundBannerDrawArgumentsByVariant0[12] = {14, 14, 14, 14, 15, 15, 15, 15, 1, 1, 0, 0};
 
-u8 *gRoundBannerDrawArgumentsByVariant[2] = {data_ov010_021277c8, data_ov010_021277bc};
+u8 *gRoundBannerDrawArgumentsByVariant[2] = {gRoundBannerDrawArgumentsByVariant0, gRoundBannerDrawArgumentsByVariant1};
 OamSourceEntry *data_ov010_021276e4[2] = {data_ov052_0215c84c, data_ov052_0215c84c};
 OamSourceEntry *data_ov010_02127764[2] = {data_ov054_0216f6c8, data_ov054_0216f6c8};
 inline RoundBannerFn RoundBanner::InitStartOnCreate() {
@@ -166,7 +166,7 @@ inline RoundBannerFn RoundBanner::AdvanceStartOnExecute() {
 
 ProcessKindRecord gRoundBannerRecord = {{CreateRoundBanner, 0x12, 0x19}, 0};
 
-u8 data_ov010_021277bc[12] = {14, 14, 14, 14, 15, 15, 15, 15, 3, 3, 0, 0};
+u8 gRoundBannerDrawArgumentsByVariant1[12] = {14, 14, 14, 14, 15, 15, 15, 15, 3, 3, 0, 0};
 
 s32 RoundBanner::AdvanceOnExecute() {
     static RoundBannerFn handlers[7] = {AdvanceStartOnExecute(),

@@ -2335,8 +2335,8 @@ data_ov010_02127764 kind:data(any) addr:0x02127764
 @3564 kind:data(any) addr:0x021277a4 local
 @3558 kind:data(any) addr:0x021277ac local
 @3552 kind:data(any) addr:0x021277b4 local
-data_ov010_021277bc kind:data(byte[12]) addr:0x021277bc
-data_ov010_021277c8 kind:data(byte[12]) addr:0x021277c8
+gRoundBannerDrawArgumentsByVariant1 kind:data(byte[12]) addr:0x021277bc
+gRoundBannerDrawArgumentsByVariant0 kind:data(byte[12]) addr:0x021277c8
 gRoundBannerRecord kind:data(word[3]) addr:0x021277d4
 gOvershootScales kind:data(word[11]) addr:0x021277e0
 gPulseScales kind:data(word[11]) addr:0x0212780c
