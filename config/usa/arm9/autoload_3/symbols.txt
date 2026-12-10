@@ -60,7 +60,7 @@ data_02085a58 kind:bss(size=0x1) addr:0x02085a58
 data_02085a5c kind:bss(size=0x1) addr:0x02085a5c
 gStuckWatchMode kind:bss(size=0x1) addr:0x02085a60
 data_02085a64 kind:bss(size=0x1) addr:0x02085a64
-data_02085a68 kind:bss addr:0x02085a68
+gBgPlttLoadSource kind:bss addr:0x02085a68
 gCourseNodeBits kind:bss(size=0x2) addr:0x02085a6c
 gCountedRandomState kind:bss addr:0x02085a70
 gSwapBuffersBit0 kind:bss addr:0x02085a74

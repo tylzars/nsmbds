@@ -51,7 +51,7 @@ public:
 };
 
 extern HiddenBlockFn gDefaultCurrentFunc;
-extern const ColliderParams data_ov010_02122568;
+extern const ColliderParams gTiledPartQuadBarColliderParams;
 extern const ColliderParams gHiddenBlockColliderParams;
 extern const u32 gIDokanTextureIndices[6];
 extern const u8 gPartQuadBarTextureSourceIndices[56];

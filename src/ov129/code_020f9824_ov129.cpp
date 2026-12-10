@@ -444,7 +444,7 @@ void MultiGridScene::StartHintFlipThenSlideIfTimeUp() {
     }
 }
 
-u8 data_ov129_02122374[16];
+u8 gMultiPatternCellsOfIndex1[16];
 u8 data_ov129_021223b4[28];
 
 const s32 gMultiSmallStepOffsets[5] = {1, -1, 1, -1, 1};
@@ -453,21 +453,25 @@ u8 gMultiCellFlipEntryIndices[12] = {3, 4, 5, 1, 0, 0, 1, 2, 4, 3, 0, 0};
 u16 *gMultiCellPosXTables[3] = {gMultiCellPosXGridFour, gMultiCellPosXGridFive, gMultiCellPosXGridSix};
 u16 *gMultiCellPosYTables[3] = {gMultiCellPosYGridFour, gMultiCellPosYGridFive, gMultiCellPosYGridSix};
 u8 data_ov129_0211ad28[16] = {1, 0, 1, 0, 0, 1, 0, 1, 1, 0, 1, 0, 0, 1, 0, 1};
-s32 data_ov129_0211ad58[4] = {0x41f800f8, 0x20ba, 0x600f3, -0xdf67};
+s32 gMultiParticleEntry6[4] = {0x41f800f8, 0x20ba, 0x600f3, -0xdf67};
 u8 data_ov129_0211ad38[16] = {0, 0, 0, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 0, 0, 0};
-u8 data_ov129_0211acd8[16] = {0, 0, 0, 1, 0, 0, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1};
-u8 data_ov129_0211ace8[16] = {0, 1, 1, 0, 1, 0, 0, 1, 1, 0, 0, 1, 0, 1, 1, 0};
+u8 gMultiPatternCellsOfIndex2[16] = {0, 0, 0, 1, 0, 0, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1};
+u8 gMultiPatternCellsOfIndex3[16] = {0, 1, 1, 0, 1, 0, 0, 1, 1, 0, 0, 1, 0, 1, 1, 0};
 u8 data_ov129_0211acf8[16] = {1, 0, 0, 1, 1, 1, 0, 1, 1, 0, 1, 1, 1, 0, 0, 1};
-s32 data_ov129_0211ad48[4] = {0x1f000ee, 0x20b9, 0x1fc00fc, -0xdf87};
+s32 gMultiParticleEntry3[4] = {0x1f000ee, 0x20b9, 0x1fc00fc, -0xdf87};
 u8 data_ov129_0211adc4[28] = {0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 1, 1, 1, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0};
 u8 data_ov129_0211ade0[28] = {1, 0, 0, 0, 1, 1, 1, 0, 0, 1, 1, 0, 1, 0, 1, 1, 0, 0, 1, 1, 1, 0, 0, 0, 1, 0, 0, 0};
 u8 data_ov129_0211adfc[28] = {1, 1, 1, 1, 1, 1, 0, 0, 0, 1, 1, 0, 1, 0, 1, 1, 0, 0, 0, 1, 1, 1, 1, 1, 1, 0, 0, 0};
 u8 gMultiScrambleTouchCountByLevel[28] = {1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 3, 3, 3, 3,
                                           3, 3, 3, 3, 3, 3, 4, 4, 4, 4, 4, 0, 0, 0};
-u8 data_ov129_0211ae18[28] = {0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 0, 0, 0};
-u8 data_ov129_0211ae34[28] = {1, 1, 1, 1, 1, 1, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 1, 1, 1, 1, 1, 1, 0, 0, 0};
-u8 data_ov129_0211ae50[28] = {0, 0, 1, 0, 0, 0, 1, 1, 1, 0, 1, 1, 1, 1, 1, 0, 1, 1, 1, 0, 0, 1, 1, 1, 0, 0, 0, 0};
-u8 data_ov129_0211ae6c[28] = {0, 0, 1, 0, 0, 0, 1, 1, 1, 0, 1, 1, 1, 1, 1, 0, 1, 1, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0};
+u8 gMultiPatternCellsOfIndex12[28] = {0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1,
+                                      0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 0, 0, 0};
+u8 gMultiPatternCellsOfIndex13[28] = {1, 1, 1, 1, 1, 1, 0, 0, 0, 1, 1, 1, 1, 1,
+                                      1, 1, 0, 0, 0, 1, 1, 1, 1, 1, 1, 0, 0, 0};
+u8 gMultiPatternCellsOfIndex14[28] = {0, 0, 1, 0, 0, 0, 1, 1, 1, 0, 1, 1, 1, 1,
+                                      1, 0, 1, 1, 1, 0, 0, 1, 1, 1, 0, 0, 0, 0};
+u8 gMultiPatternCellsOfIndex15[28] = {0, 0, 1, 0, 0, 0, 1, 1, 1, 0, 1, 1, 1, 1,
+                                      1, 0, 1, 1, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0};
 u8 gMultiLevelNewPatternValues[28] = {1, 1, 1, 1, 1, 2, 0, 2, 0, 2, 1, 0, 0, 1,
                                       0, 2, 0, 0, 2, 0, 1, 0, 2, 0, 0, 0, 0, 0};
 u8 gMultiGridSideByLevel[28] = {4, 4, 5, 5, 4, 5, 5, 5, 5, 5, 4, 4, 4, 4, 4, 5, 5, 5, 5, 5, 4, 4, 5, 5, 5, 0, 0, 0};
@@ -479,10 +483,11 @@ u16 gMultiCellPosXGridFive[26] = {0x40, 0x60, 0x80, 0xa0, 0xc0, 0x40, 0x60, 0x80
                                   0xa0, 0xc0, 0x40, 0x60, 0x80, 0xa0, 0xc0, 0x40, 0x60, 0x80, 0xa0, 0xc0, 0};
 u16 gMultiCellPosYGridFive[26] = {0x20, 0x20, 0x20, 0x20, 0x20, 0x40, 0x40, 0x40, 0x40, 0x40, 0x60, 0x60, 0x60,
                                   0x60, 0x60, 0x80, 0x80, 0x80, 0x80, 0x80, 0xa0, 0xa0, 0xa0, 0xa0, 0xa0, 0};
-u8 *gMultiPatternCells[16] = {data_ov129_0211ad38, data_ov129_02122374, data_ov129_0211acd8, data_ov129_0211ace8,
-                              data_ov129_0211acf8, data_ov129_0211ad08, data_ov129_0211ad18, data_ov129_0211ad28,
-                              data_ov129_0211adc4, data_ov129_0211ade0, data_ov129_021223b4, data_ov129_0211adfc,
-                              data_ov129_0211ae18, data_ov129_0211ae34, data_ov129_0211ae50, data_ov129_0211ae6c};
+u8 *gMultiPatternCells[16] = {
+    data_ov129_0211ad38,         gMultiPatternCellsOfIndex1,  gMultiPatternCellsOfIndex2,  gMultiPatternCellsOfIndex3,
+    data_ov129_0211acf8,         data_ov129_0211ad08,         data_ov129_0211ad18,         data_ov129_0211ad28,
+    data_ov129_0211adc4,         data_ov129_0211ade0,         data_ov129_021223b4,         data_ov129_0211adfc,
+    gMultiPatternCellsOfIndex12, gMultiPatternCellsOfIndex13, gMultiPatternCellsOfIndex14, gMultiPatternCellsOfIndex15};
 u16 gMultiCellPosXGridSix[36] = {0x30, 0x50, 0x70, 0x90, 0xb0, 0xd0, 0x30, 0x50, 0x70, 0x90, 0xb0, 0xd0,
                                  0x30, 0x50, 0x70, 0x90, 0xb0, 0xd0, 0x30, 0x50, 0x70, 0x90, 0xb0, 0xd0,
                                  0x30, 0x50, 0x70, 0x90, 0xb0, 0xd0, 0x30, 0x50, 0x70, 0x90, 0xb0, 0xd0};
@@ -1191,17 +1196,18 @@ void MultiGridScene::AdvanceAlternatingOffsetThenScroll() {
 u8 data_ov129_0211ad18[16] = {0, 1, 1, 0, 1, 0, 0, 1, 1, 1, 1, 1, 1, 0, 0, 1};
 u8 data_ov129_0211ad08[16] = {1, 0, 0, 1, 0, 1, 1, 0, 0, 1, 1, 0, 1, 0, 0, 1};
 KindTableRecord gMultiGridSceneRecord = {{CreateMultiGridScene, 0x177, 0x177}, 2, 5, data_ov129_0211abf4};
-s32 data_ov129_0211adac[6] = {0x500f5, 0x2079, 0x41f800f8, 0x207a, 0x1f500f5, -0xdf67};
-void *gMultiParticleEntries[8] = {data_ov129_0211b01c, data_ov129_0211af3c, data_ov129_0211af64, data_ov129_0211ad48,
-                                  data_ov129_0211af8c, data_ov129_0211adac, data_ov129_0211ad58, data_ov129_0211ac84};
-s32 data_ov129_0211af3c[10] = {0x41ed00ee, 0x20ba,     0x1f00003, 0x2079,     0x90001,
-                               0x2099,     0x41f800f8, 0x207a,    0x700500ee, -0xdf46};
-s32 data_ov129_0211af64[10] = {0x900ef, 0x20b9,  0x1ed00fc, 0x20b9,     0x1f400f1,
-                               0x2079,  0x800ff, 0x20b9,    0x41f800f8, -0xdf46};
-s32 data_ov129_0211af8c[10] = {0x41f100f2, 0x20ba,    0x41f500f3, 0x2019,  0x580f3,
-                               0x201b,     0x1f54003, 0x2059,     0x50003, -0xdfa5};
-s32 data_ov129_0211b01c[16] = {0x500f5, 0x2079, 0x41f400f4, 0x2019, 0x480f4,    0x201b, 0x1f44004,  0x2059,
-                               0x40004, 0x205b, 0x41ed00ef, 0x207a, 0x41ee0003, 0x20ba, 0x40020001, -0xdf46};
+s32 gMultiParticleEntry5[6] = {0x500f5, 0x2079, 0x41f800f8, 0x207a, 0x1f500f5, -0xdf67};
+void *gMultiParticleEntries[8] = {gMultiParticleEntry0, gMultiParticleEntry1, gMultiParticleEntry2,
+                                  gMultiParticleEntry3, gMultiParticleEntry4, gMultiParticleEntry5,
+                                  gMultiParticleEntry6, gMultiParticleEntry7};
+s32 gMultiParticleEntry1[10] = {0x41ed00ee, 0x20ba,     0x1f00003, 0x2079,     0x90001,
+                                0x2099,     0x41f800f8, 0x207a,    0x700500ee, -0xdf46};
+s32 gMultiParticleEntry2[10] = {0x900ef, 0x20b9,  0x1ed00fc, 0x20b9,     0x1f400f1,
+                                0x2079,  0x800ff, 0x20b9,    0x41f800f8, -0xdf46};
+s32 gMultiParticleEntry4[10] = {0x41f100f2, 0x20ba,    0x41f500f3, 0x2019,  0x580f3,
+                                0x201b,     0x1f54003, 0x2059,     0x50003, -0xdfa5};
+s32 gMultiParticleEntry0[16] = {0x500f5, 0x2079, 0x41f400f4, 0x2019, 0x480f4,    0x201b, 0x1f44004,  0x2059,
+                                0x40004, 0x205b, 0x41ed00ef, 0x207a, 0x41ee0003, 0x20ba, 0x40020001, -0xdf46};
 
 void MultiGridScene::ClearParticles() {
     for (s32 particleIndex = 0; particleIndex < MULTI_GRID_PARTICLE_COUNT; particleIndex++) {
@@ -1606,7 +1612,7 @@ static inline MultiGridSceneVoidNoArgFn func_ov129_020fa954_inline() {
     return &MultiGridScene::StartTouchCounterSlideIn;
 }
 
-u16 data_ov129_0211ac84[4] = {252, 508, 8345, 65535};
+u16 gMultiParticleEntry7[4] = {252, 508, 8345, 65535};
 static inline MultiGridSceneVoidNoArgFn func_ov129_020fbffc_inline() {
     return &MultiGridScene::AdvanceTouchState;
 }

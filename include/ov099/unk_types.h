@@ -16,7 +16,7 @@ struct Unk021864e4A {
     u32 mUnk_00;
 };
 
-typedef void (PuyoLift::*Unk02186384Fn)();
+typedef void (PuyoLift::*PuyoLiftStateFn)();
 typedef void (FlagRamp::*FlagRampFn)();
 
 // PuyoLift: puyo_lift is the stem of the texture file /enemy/puyo_lift.nsbtx it loads.
@@ -40,7 +40,7 @@ public:
     /* 480 */ TextureHolder mTextureHolder;
     /* 488 */ u32 mTexImageParam;
     /* 48c */ u32 mTexPlttBase;
-    /* 490 */ Unk02186384Fn mStateFunc;
+    /* 490 */ PuyoLiftStateFn mStateFunc;
     /* 498 */ s32 mStateNumber;
     /* 49c */ s32 mHoldTimer;
     /* 4a0 */ u8 pad_4a0[2];

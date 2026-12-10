@@ -2765,7 +2765,7 @@ data_ov129_0211abf4 kind:data(any) addr:0x0211abf4
 @3775 kind:data(any) addr:0x0211ac6c local
 @3739 kind:data(any) addr:0x0211ac74 local
 @3811 kind:data(any) addr:0x0211ac7c local
-data_ov129_0211ac84 kind:data(any) addr:0x0211ac84
+gMultiParticleEntry7 kind:data(any) addr:0x0211ac84
 @3757 kind:data(any) addr:0x0211ac8c local
 @3715 kind:data(any) addr:0x0211ac94 local
 @3787 kind:data(any) addr:0x0211ac9c local
@@ -2774,38 +2774,38 @@ data_ov129_0211ac84 kind:data(any) addr:0x0211ac84
 gMultiCellFlipEntryIndices kind:data(any) addr:0x0211acb4
 gMultiCellPosXTables kind:data(any) addr:0x0211acc0
 gMultiCellPosYTables kind:data(any) addr:0x0211accc
-data_ov129_0211acd8 kind:data(any) addr:0x0211acd8
-data_ov129_0211ace8 kind:data(any) addr:0x0211ace8
+gMultiPatternCellsOfIndex2 kind:data(any) addr:0x0211acd8
+gMultiPatternCellsOfIndex3 kind:data(any) addr:0x0211ace8
 data_ov129_0211acf8 kind:data(any) addr:0x0211acf8
 data_ov129_0211ad08 kind:data(any) addr:0x0211ad08
 data_ov129_0211ad18 kind:data(any) addr:0x0211ad18
 data_ov129_0211ad28 kind:data(any) addr:0x0211ad28
 data_ov129_0211ad38 kind:data(any) addr:0x0211ad38
-data_ov129_0211ad48 kind:data(any) addr:0x0211ad48
-data_ov129_0211ad58 kind:data(any) addr:0x0211ad58
+gMultiParticleEntry3 kind:data(any) addr:0x0211ad48
+gMultiParticleEntry6 kind:data(any) addr:0x0211ad58
 gMultiGridSceneRecord kind:data(any) addr:0x0211ad68
 _ZTV11RisingToken kind:data(any) addr:0x0211ad7c
 _ZTV12SinkingToken kind:data(any) addr:0x0211ad94
-data_ov129_0211adac kind:data(any) addr:0x0211adac
+gMultiParticleEntry5 kind:data(any) addr:0x0211adac
 data_ov129_0211adc4 kind:data(any) addr:0x0211adc4
 data_ov129_0211ade0 kind:data(any) addr:0x0211ade0
 data_ov129_0211adfc kind:data(any) addr:0x0211adfc
-data_ov129_0211ae18 kind:data(any) addr:0x0211ae18
-data_ov129_0211ae34 kind:data(any) addr:0x0211ae34
-data_ov129_0211ae50 kind:data(any) addr:0x0211ae50
-data_ov129_0211ae6c kind:data(any) addr:0x0211ae6c
+gMultiPatternCellsOfIndex12 kind:data(any) addr:0x0211ae18
+gMultiPatternCellsOfIndex13 kind:data(any) addr:0x0211ae34
+gMultiPatternCellsOfIndex14 kind:data(any) addr:0x0211ae50
+gMultiPatternCellsOfIndex15 kind:data(any) addr:0x0211ae6c
 gMultiLevelNewPatternValues kind:data(any) addr:0x0211ae88
 gMultiScrambleTouchCountByLevel kind:data(any) addr:0x0211aea4
 gMultiGridSideByLevel kind:data(any) addr:0x0211aec0
 gMultiCellPosXGridFour kind:data(any) addr:0x0211aedc
 gMultiCellPosYGridFour kind:data(any) addr:0x0211aefc
 gMultiParticleEntries kind:data(any) addr:0x0211af1c
-data_ov129_0211af3c kind:data(any) addr:0x0211af3c
-data_ov129_0211af64 kind:data(any) addr:0x0211af64
-data_ov129_0211af8c kind:data(any) addr:0x0211af8c
+gMultiParticleEntry1 kind:data(any) addr:0x0211af3c
+gMultiParticleEntry2 kind:data(any) addr:0x0211af64
+gMultiParticleEntry4 kind:data(any) addr:0x0211af8c
 gMultiCellPosXGridFive kind:data(any) addr:0x0211afb4
 gMultiCellPosYGridFive kind:data(any) addr:0x0211afe8
-data_ov129_0211b01c kind:data(any) addr:0x0211b01c
+gMultiParticleEntry0 kind:data(any) addr:0x0211b01c
 gMultiPatternCells kind:data(any) addr:0x0211b05c
 gMultiCellPosXGridSix kind:data(any) addr:0x0211b09c
 gMultiCellPosYGridSix kind:data(any) addr:0x0211b0e4
@@ -3004,7 +3004,7 @@ data_ov129_0211bc0c kind:data(any) addr:0x0211bc0c
 data_ov129_0211bc1c kind:data(any) addr:0x0211bc1c
 data_ov129_0211bc2c kind:data(any) addr:0x0211bc2c
 gMultiEntryLists kind:data(word[31]) addr:0x0211bc44
-data_ov129_0211bcc0 kind:data(any) addr:0x0211bcc0
+gMultiLivesIndicatorEntry kind:data(any) addr:0x0211bcc0
 data_ov129_0211bcc4 kind:data(any) addr:0x0211bcc4
 data_ov129_0211bccc kind:data(any) addr:0x0211bccc
 data_ov129_0211bcd4 kind:data(any) addr:0x0211bcd4
@@ -3203,9 +3203,9 @@ data_ov129_0211e7b8 kind:data(any) addr:0x0211e7b8
 data_ov129_0211e7e8 kind:data(any) addr:0x0211e7e8
 data_ov129_0211e830 kind:data(word[18]) addr:0x0211e830
 gSupplySequenceTable kind:data(any) addr:0x0211e878
-data_ov129_0211e880 kind:data(any) addr:0x0211e880
-data_ov129_0211e888 kind:data(any) addr:0x0211e888
-data_ov129_0211e890 kind:data(any) addr:0x0211e890
+gSupplySequenceFirstImage kind:data(any) addr:0x0211e880
+gSupplySequenceSecondImage kind:data(any) addr:0x0211e888
+gSupplySequenceRows kind:data(any) addr:0x0211e890
 data_ov129_0211e8a8 kind:data(any) addr:0x0211e8a8
 data_ov129_0211e8b0 kind:data(any) addr:0x0211e8b0
 data_ov129_0211e8b8 kind:data(any) addr:0x0211e8b8
@@ -3346,9 +3346,9 @@ data_ov129_0211fb10 kind:data(any) addr:0x0211fb10
 data_ov129_0211fc18 kind:data(any) addr:0x0211fc18
 data_ov129_0211fd30 kind:data(any) addr:0x0211fd30
 gPlacedCellMarkerImage kind:data(any) addr:0x0211fe58
-data_ov129_0211fe60 kind:data(any) addr:0x0211fe60
-data_ov129_0211fe68 kind:data(any) addr:0x0211fe68
-data_ov129_0211fe70 kind:data(any) addr:0x0211fe70
+gPlacedCellMarkerSecondImage kind:data(any) addr:0x0211fe60
+gPlacedCellMarkerFirstImage kind:data(any) addr:0x0211fe68
+gPlacedCellMarkerRows kind:data(any) addr:0x0211fe70
 data_ov129_0211fe88 kind:data(any) addr:0x0211fe88
 data_ov129_0211fe90 kind:data(any) addr:0x0211fe90
 data_ov129_0211fe98 kind:data(any) addr:0x0211fe98
@@ -3451,12 +3451,12 @@ data_ov129_02120198 kind:data(any) addr:0x02120198
 data_ov129_021201a0 kind:data(any) addr:0x021201a0
 gMultiDigitGlyphEntryLists kind:data(word[100]) addr:0x021201a8
 gShotImages kind:data(any) addr:0x02120338
-data_ov129_02120340 kind:data(any) addr:0x02120340
-data_ov129_02120348 kind:data(any) addr:0x02120348
-data_ov129_02120350 kind:data(any) addr:0x02120350
-data_ov129_02120358 kind:data(any) addr:0x02120358
-data_ov129_02120360 kind:data(any) addr:0x02120360
-data_ov129_02120368 kind:data(any) addr:0x02120368
+gShotImageForPlayerIndex1 kind:data(any) addr:0x02120340
+gShotImageForPlayerIndex0 kind:data(any) addr:0x02120348
+gThrownShotRotatedEntriesKind3 kind:data(any) addr:0x02120350
+gThrownShotRotatedEntriesKind2 kind:data(any) addr:0x02120358
+gThrownShotRotatedEntriesKind1 kind:data(any) addr:0x02120360
+gThrownShotRotatedEntriesKind0 kind:data(any) addr:0x02120368
 gMultiThrownShotRotatedEntryLists kind:data(any) addr:0x02120370
 data_ov129_02120380 kind:data(any) addr:0x02120380
 data_ov129_02120398 kind:data(any) addr:0x02120398
@@ -3503,11 +3503,11 @@ gLowerWrongFigureImages kind:data(any) addr:0x02120794
 data_ov129_021207a4 kind:data(any) addr:0x021207a4
 data_ov129_021207bc kind:data(any) addr:0x021207bc
 data_ov129_021207d4 kind:data(any) addr:0x021207d4
-data_ov129_021207ec kind:data(any) addr:0x021207ec
+gUpperWrongFigureImage0 kind:data(any) addr:0x021207ec
 gUpperWrongFigureImages kind:data(any) addr:0x021207fc
-data_ov129_0212080c kind:data(any) addr:0x0212080c
-data_ov129_02120824 kind:data(any) addr:0x02120824
-data_ov129_0212083c kind:data(word[6]) addr:0x0212083c
+gUpperWrongFigureImage1 kind:data(any) addr:0x0212080c
+gUpperWrongFigureImage2 kind:data(any) addr:0x02120824
+gUpperWrongFigureImage3 kind:data(word[6]) addr:0x0212083c
 data_ov129_02120854 kind:data(any) addr:0x02120854
 data_ov129_02120864 kind:data(any) addr:0x02120864
 data_ov129_0212088c kind:data(any) addr:0x0212088c
@@ -3796,7 +3796,7 @@ gEllipseStepAdvanceFuncs kind:bss addr:0x021222bc
 gMultiRunnerStateAdvanceFuncs kind:bss addr:0x021222d4
 gMultiCatcherStateAdvanceFuncs kind:bss addr:0x021222fc
 gMultiThrownShotStateAdvanceFuncs kind:bss(size=0x40) addr:0x02122334
-data_ov129_02122374 kind:bss addr:0x02122374
+gMultiPatternCellsOfIndex1 kind:bss addr:0x02122374
 gMultiCellEntries kind:bss addr:0x02122384
 gMultiGridOffsetStepAdvanceFuncs kind:bss addr:0x0212239c
 data_ov129_021223b4 kind:bss addr:0x021223b4

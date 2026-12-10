@@ -26,7 +26,7 @@ public:
 };
 
 class MultiLivesScene;
-typedef void (MultiLivesScene::*Unk020e41d4Fn)();
+typedef void (MultiLivesScene::*MultiLivesSceneHandlerFn)();
 
 class MultiLivesScene : public MultiCameraScene {
 public:
@@ -52,7 +52,7 @@ public:
     void AdvanceUntilAtMostOneHasLives();
     void AddGravityToCharactersAndScroll();
 
-    /* f04 */ Unk020e41d4Fn mHandlerFunc;
+    /* f04 */ MultiLivesSceneHandlerFn mHandlerFunc;
     /* f0c */ MultiCharacter mCharacters[4];
     /* 136c */ RiseSwayMarker mMarkers[8];
     /* 15ac */ u8 pad_15ac[0x10c];

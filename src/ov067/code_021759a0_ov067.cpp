@@ -31,10 +31,10 @@ const s16 gBigPukupukuAngleYByFacing[2] = {0x4000, -0x4000};
 const s32 data_ov067_021766c0[2] = {0x400, -0x400};
 const s32 data_ov067_021766b8[2] = {-0x20, 0x20};
 const s32 gBigPukupukuHorizontalVelocities[2] = {0x800, -0x800};
-const s32 data_ov067_021766a8[2] = {-0x400, 0x400};
+const s32 gBobVelocityLimitsKindZero[2] = {-0x400, 0x400};
 const s32 data_ov067_021766a0[2] = {0x68000, -0x68000};
-const s32 data_ov067_021766b0[2] = {-0x100, 0x100};
-const s32 data_ov067_021766d0[2] = {-0x100, 0x100};
+const s32 gBobVelocityStepsKindZero[2] = {-0x100, 0x100};
+const s32 gBobVelocityLimitsKindNonzero[2] = {-0x100, 0x100};
 const ColliderParams gBigPukupukuColliderParams = {0, 0,    0x16000, 0x16000, 5,
                                                    0, 0x93, 0x406,   0,       ResolveEnemyOrPlayerContact};
 
@@ -146,12 +146,12 @@ BOOL BigPukupuku::AdvanceVelocityYFromTablesAndMove() {
             u8 tableIndex = mBobTableIndex & 1;
             if (mBobKind != 0) {
                 mVelocity.y = mVelocity.y + data_ov067_021766b8[tableIndex];
-                if (mVelocity.y == data_ov067_021766d0[tableIndex]) {
+                if (mVelocity.y == gBobVelocityLimitsKindNonzero[tableIndex]) {
                     mBobTableIndex++;
                 }
             } else {
-                mVelocity.y = mVelocity.y + data_ov067_021766b0[tableIndex];
-                if (mVelocity.y == data_ov067_021766a8[tableIndex]) {
+                mVelocity.y = mVelocity.y + gBobVelocityStepsKindZero[tableIndex];
+                if (mVelocity.y == gBobVelocityLimitsKindZero[tableIndex]) {
                     mBobTableIndex++;
                 }
             }

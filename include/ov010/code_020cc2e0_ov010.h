@@ -9,9 +9,9 @@ class HangingStrip;
 class TipCurveStrip;
 class BulgeCurveStrip;
 
-typedef void (HangingStrip::*Unk020cc2e0Fn)();
+typedef void (HangingStrip::*HangingStripDrawFn)();
 typedef void (TipCurveStrip::*TipCurveStripFn)();
-typedef void (BulgeCurveStrip::*Unk020cd5c8Fn)();
+typedef void (BulgeCurveStrip::*BulgeCurveStripUpdateFn)();
 
 class HangingStrip {
 public:
@@ -31,7 +31,7 @@ public:
     /* 374 */ s32 mVelocities[31];
     /* 3f0 */ s32 mCurvatures[31];
     /* 46c */ s32 mSideOffset;
-    /* 470 */ Unk020cc2e0Fn mDrawFunc;
+    /* 470 */ HangingStripDrawFn mDrawFunc;
     /* 478 */ s32 mPointSpacing;
     /* 47c */ s32 mLengthScale;
     /* 480 */ s32 mTargetLengthScale;
@@ -103,7 +103,7 @@ public:
     /* 0a4 */ u16 mEndAngle;
     /* 0a6 */ u8 mSideCount;
     /* 0a8 */ Vector mPosition;
-    /* 0b8 */ Unk020cd5c8Fn mUpdateFunc;
+    /* 0b8 */ BulgeCurveStripUpdateFn mUpdateFunc;
     /* 0c0 */ s32 mExtent;
     /* 0c4 */ s32 mMaxExtent;
     /* 0c8 */ s32 mExtentAmplitude;

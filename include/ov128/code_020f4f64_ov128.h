@@ -83,7 +83,7 @@ public:
 };
 
 class DraggedActorScene;
-typedef void (DraggedActorScene::*Unk020f55acFn)();
+typedef void (DraggedActorScene::*DraggedActorSceneHandlerFn)();
 
 class DraggedActorScene : public ValueTableScene {
 public:
@@ -124,5 +124,5 @@ public:
     /* 36c0 */ s32 mPlayingDropperSoundId;
     /* 36c4 */ FrameSequence mDropperEntry;
     /* 36fc */ FrameSequence mTrailEntry;
-    /* 3734 */ Unk020f55acFn mHandlerFunc;
+    /* 3734 */ DraggedActorSceneHandlerFn mHandlerFunc;
 };

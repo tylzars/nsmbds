@@ -46,7 +46,7 @@ void MultiLivesScene::ResetForStartCode(s32 restartArg) {
     RefreshLaunchAndGravity(4608);
     gFallOutCallback = RemoveLifeAndStartMarkerOfCharacter;
     gLaunchAtBottom = 1;
-    gIndicator = data_ov129_0211bcc0;
+    gIndicator = gMultiLivesIndicatorEntry;
     PTR_AT(LivePool, this, 0x15ac)->ClearSlots();
     mPenMarkers.ClearPositionsAndFlagsWrapper();
     for (s32 i = 0; i < 4; i++) {

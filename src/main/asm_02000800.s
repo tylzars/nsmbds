@@ -1,5 +1,5 @@
     .text
-    .extern _Z13func_02004c24v
+    .extern _Z22RunInitFunctionByIndexv
     .extern data_027e0000
     .extern OS_IrqHandler
     .extern INITi_CpuClear32
@@ -97,7 +97,7 @@ Entry_flush_zeroed_section_lines:
     str r0, [r1]
     // three init calls
     bl func_0207e528
-    bl _Z13func_02004c24v
+    bl _Z22RunInitFunctionByIndexv
     bl __call_static_initializers
     // jump to main; a return from main goes to Entry_return_address
     ldr r1, Entry_main

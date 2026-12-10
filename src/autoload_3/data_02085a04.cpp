@@ -24,5 +24,5 @@ u8 gCurrentSubgroup;
 u8 gStuckWatchEnabled;
 u8 gKeySetting;
 u8 data_02085a08;
-u16 data_02085a68[2];
+u16 gBgPlttLoadSource[2];
 u8 gRememberedCourseIndex;

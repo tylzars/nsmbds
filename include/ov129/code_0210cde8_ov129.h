@@ -88,7 +88,7 @@ public:
 };
 
 class MultiDraggedActorScene;
-typedef void (MultiDraggedActorScene::*Unk0210d5ccFn)();
+typedef void (MultiDraggedActorScene::*MultiDraggedActorSceneHandlerFn)();
 
 #define MULTI_DRAGGED_ACTOR_SCENE_TRAIL_STATE_POSITIVE_X_UNTIL_ENTRY_ENDS 2
 #define MULTI_DRAGGED_ACTOR_SCENE_TRAIL_STATE_NEGATIVE_X_START 3
@@ -140,7 +140,7 @@ public:
     /* 1524 */ u8 pad_1524[0x1];
     /* 1525 */ u8 mIsOwnEntryShown;
     /* 1526 */ u8 pad_1526[0x6];
-    /* 152c */ Unk0210d5ccFn mHandlerFunc;
+    /* 152c */ MultiDraggedActorSceneHandlerFn mHandlerFunc;
 };
 
 extern const s32 gTeamRowTwoPlayers[];

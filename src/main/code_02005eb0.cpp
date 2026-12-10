@@ -95,7 +95,7 @@ void SetupCourseAndRequestObject(u32 objectId, s32 linkSessionKind, u8 groupInde
     gScreenTransitionHolder.mScreenTransition.EnableSubScreenBothSlots();
     gRandomSeed = randomSeed;
     ResetFlagsSlotsAndRandom();
-    GX_LoadBGPltt(data_02085a68, 0, 2);
+    GX_LoadBGPltt(gBgPlttLoadSource, 0, 2);
 }
 
 u32 AdvanceRandomAndCount(void) {

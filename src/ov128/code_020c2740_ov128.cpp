@@ -13,11 +13,11 @@
 #include "code_02061d7c.h"
 #include "code_01ffc968.h"
 
-s32 data_ov128_020fe70c = 280;
-s32 data_ov128_020fe6f0 = 280;
-s32 data_ov128_020fe6f4 = -310;
-s32 data_ov128_020fe6f8 = -310;
-s32 data_ov128_020fe6fc = 280;
+s32 gApplyCrossedPitchCenter = 280;
+s32 gSetupSmallOffsetPitchCenter = 280;
+s32 gSetupCrossedPitchEnd = -310;
+s32 gApplySmallOffsetPitchEnd = -310;
+s32 gApplySmallOffsetPitchCenter = 280;
 
 inline Vector::Vector() {}
 
@@ -149,12 +149,14 @@ void Ribbon::SetupFromPoints(TouchPoint *firstPoint, TouchPoint *secondPoint) {
         mCrossedVelocity.z = bestTargetVelocity.z;
         s32 alongRatio = FX_Div((z < 0 ? -z : z), mHalfLength);
         if (func_ov128_020c39d8_inline3((z < 0 ? -z : z), mHalfLength) < 0x400000) {
-            s32 soundPitch = (data_ov128_020fe708 * alongRatio + data_ov128_020fe6f0 * (4096 - alongRatio)) >> 12;
+            s32 soundPitch =
+                (gSetupSmallOffsetPitchEnd * alongRatio + gSetupSmallOffsetPitchCenter * (4096 - alongRatio)) >> 12;
             crossedTarget->mRibbonContactKind = RIBBON_TARGET_CONTACT_KIND_CROSSED_SMALL_OFFSET;
             StartSoundAndSetupTracks(NCS_SE_MGS_TRP_SUPER, 6, 0, soundPitch,
                                      ComputeSoundPanFromFixedX(mCenter.x + 0x80000));
         } else {
-            s32 soundPitch = (data_ov128_020fe6f4 * alongRatio + data_ov128_020fe700 * (4096 - alongRatio)) >> 12;
+            s32 soundPitch =
+                (gSetupCrossedPitchEnd * alongRatio + gSetupCrossedPitchCenter * (4096 - alongRatio)) >> 12;
             crossedTarget->mRibbonContactKind = RIBBON_TARGET_CONTACT_KIND_CROSSED;
             StartSoundAndSetupTracks(NCS_SE_MGS_TRPOL1, 6, 0, soundPitch,
                                      ComputeSoundPanFromFixedX(mCenter.x + 0x80000));
@@ -258,12 +260,14 @@ BOOL Ribbon::ApplyCrossedTargets() {
             s32 alongRatio = FX_Div((alongPosition < 0 ? -alongPosition : alongPosition), mHalfLength);
             if (func_ov128_020c3350_inline3((alongPosition < 0 ? -alongPosition : alongPosition), mHalfLength) <
                 0x400000) {
-                s32 soundPitch = (data_ov128_020fe6f8 * alongRatio + data_ov128_020fe6fc * (4096 - alongRatio)) >> 12;
+                s32 soundPitch =
+                    (gApplySmallOffsetPitchEnd * alongRatio + gApplySmallOffsetPitchCenter * (4096 - alongRatio)) >> 12;
                 gRibbonTargets[j]->mRibbonContactKind = RIBBON_TARGET_CONTACT_KIND_CROSSED_SMALL_OFFSET;
                 StartSoundAndSetupTracks(NCS_SE_MGS_TRP_SUPER, 6, 0, soundPitch,
                                          ComputeSoundPanFromFixedX(mCenter.x + 0x80000));
             } else {
-                s32 soundPitch = (data_ov128_020fe704 * alongRatio + data_ov128_020fe70c * (4096 - alongRatio)) >> 12;
+                s32 soundPitch =
+                    (gApplyCrossedPitchEnd * alongRatio + gApplyCrossedPitchCenter * (4096 - alongRatio)) >> 12;
                 gRibbonTargets[j]->mRibbonContactKind = RIBBON_TARGET_CONTACT_KIND_CROSSED;
                 StartSoundAndSetupTracks(NCS_SE_MGS_TRPOL1, 6, 0, soundPitch,
                                          ComputeSoundPanFromFixedX(mCenter.x + 0x80000));
@@ -367,9 +371,9 @@ void Ribbon::AdvanceAlphaFadeAndMoveGrid() {
     UpdateGridNormals();
 }
 
-s32 data_ov128_020fe708 = -310;
-s32 data_ov128_020fe704 = -310;
-s32 data_ov128_020fe700 = 280;
+s32 gSetupSmallOffsetPitchEnd = -310;
+s32 gApplyCrossedPitchEnd = -310;
+s32 gSetupCrossedPitchCenter = 280;
 
 void Ribbon::SetAlphaFadeAndGrowHandlerFunc() {
     mHandlerFunc = &Ribbon::AdvanceAlphaFadeAndGrowScale;

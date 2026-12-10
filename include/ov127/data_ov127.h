@@ -335,12 +335,12 @@ extern s32 data_ov127_020b36a8[];
 extern s32 data_ov127_020b36d8[];
 extern s32 data_ov127_020b3708[];
 
-extern s32 data_ov127_020b3738[];
+extern s32 gEvenActorImage1[];
 extern void *gEvenActorImages[];
-extern s32 data_ov127_020b375c[];
-extern s32 data_ov127_020b377c[];
-extern s32 data_ov127_020b379c[];
-extern s32 data_ov127_020b37dc[];
+extern s32 gEvenActorImage2[];
+extern s32 gEvenActorImage3[];
+extern s32 gEvenActorImage4[];
+extern s32 gEvenActorImage0[];
 
 extern void *gFallMarkerImageByImageIndex[];
 extern s32 data_ov127_020b3828[];
@@ -471,9 +471,9 @@ extern s32 *data_ov127_020b3eb4[];
 extern void *data_ov127_020b3ee4[];
 extern s32 data_ov127_020b3eec[];
 extern s32 data_ov127_020b3ef4[];
-extern s32 data_ov127_020b3efc[];
-extern s32 data_ov127_020b3f04[];
-extern s32 data_ov127_020b3f0c[];
+extern s32 gOamEntryOfImageIndex2[];
+extern s32 gOamEntryOfImageIndex1[];
+extern s32 gOamEntryOfImageIndex0[];
 extern void *gOamEntriesByImageIndex[];
 
 extern ChainHeadShrinkEntries gChainHeadShrinkEntries;
@@ -572,10 +572,10 @@ extern s32 data_ov127_020b48dc[];
 extern s32 data_ov127_020b48fc[];
 extern void *data_ov127_020b491c[];
 
-extern s32 data_ov127_020b4954[];
-extern s32 data_ov127_020b495c[];
-extern s32 data_ov127_020b4964[];
-extern s32 data_ov127_020b496c[];
+extern s32 gEntryOfKind3[];
+extern s32 gEntryOfKind2[];
+extern s32 gEntryOfKind1[];
+extern s32 gEntryOfKind0[];
 extern void *gEntriesByKind[];
 extern s32 data_ov127_020b4984[];
 extern s32 data_ov127_020b4994[];

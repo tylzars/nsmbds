@@ -26,12 +26,13 @@ static inline ValueGaugeVoidNoArgFn func_ov054_0216e300_inline() {
     return &ValueGauge::AdvanceLaunchIcons;
 }
 
-OamSourceEntry *gCellTileEntries[21] = {
-    &gCellTileEmptyEntry, &data_ov054_0216ec30, &data_ov054_0216ec28, &data_ov054_0216ec20, &data_ov054_0216ec18,
-    &data_ov054_0216ec10, &data_ov054_0216ec08, &data_ov054_0216ec00, &data_ov054_0216ebf8, &data_ov054_0216ebf0,
-    &data_ov054_0216ebe8, &data_ov054_0216ebe0, &data_ov054_0216ebd8, &data_ov054_0216ebd0, &data_ov054_0216ebc8,
-    &data_ov054_0216ec78, &data_ov054_0216ebb8, &data_ov054_0216ec58, &data_ov054_0216eba8, &data_ov054_0216ec40,
-    &gCellTileFullEntry};
+OamSourceEntry *gCellTileEntries[21] = {&gCellTileEmptyEntry,     &gCellTilePartial1Entry,  &gCellTilePartial2Entry,
+                                        &gCellTilePartial3Entry,  &gCellTilePartial4Entry,  &gCellTilePartial5Entry,
+                                        &gCellTilePartial6Entry,  &gCellTilePartial7Entry,  &gCellTilePartial8Entry,
+                                        &gCellTilePartial9Entry,  &gCellTilePartial10Entry, &gCellTilePartial11Entry,
+                                        &gCellTilePartial12Entry, &gCellTilePartial13Entry, &gCellTilePartial14Entry,
+                                        &gCellTilePartial15Entry, &gCellTilePartial16Entry, &gCellTilePartial17Entry,
+                                        &gCellTilePartial18Entry, &gCellTilePartial19Entry, &gCellTileFullEntry};
 
 static inline ValueGaugeVoidNoArgFn func_ov054_0216e2f8_inline() {
     return &ValueGauge::AdvanceSlideIn;

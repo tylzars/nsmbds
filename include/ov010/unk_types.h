@@ -581,7 +581,7 @@ public:
 };
 
 class TileFollower;
-typedef void (TileFollower::*Unk020ea010Fn)();
+typedef void (TileFollower::*TileFollowerHandlerFn)();
 
 #define TILE_FOLLOWER_HANDLER_KIND_DIAGONAL_RISE 2
 #define TILE_FOLLOWER_HANDLER_KIND_DIAGONAL_LOWER 3
@@ -688,7 +688,7 @@ public:
                                    PlaneVector *outPoint);
 
     /* 00 */ PlaneVector mBlockOffsets[3];
-    /* 24 */ Unk020ea010Fn mHandlerFunc;
+    /* 24 */ TileFollowerHandlerFn mHandlerFunc;
     /* 2c */ PlaneVector mVelocity;
     /* 38 */ PlaneVector mPos;
     /* 44 */ PlaneVector mPrevPos;

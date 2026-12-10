@@ -46,12 +46,12 @@ public:
 extern const u16 data_ov067_02176698[2];
 extern const s16 gBigPukupukuAngleYByFacing[2];
 extern const s32 data_ov067_021766a0[2];
-extern const s32 data_ov067_021766a8[2];
-extern const s32 data_ov067_021766b0[2];
+extern const s32 gBobVelocityLimitsKindZero[2];
+extern const s32 gBobVelocityStepsKindZero[2];
 extern const s32 data_ov067_021766b8[2];
 extern const s32 data_ov067_021766c0[2];
 extern const s32 gBigPukupukuHorizontalVelocities[2];
-extern const s32 data_ov067_021766d0[2];
+extern const s32 gBobVelocityLimitsKindNonzero[2];
 extern const ColliderParams gBigPukupukuColliderParams;
 extern u16 gBigPukupukuTexPlttBase;
 extern BigPukupukuFn gVelocityYFromTablesFuncEntry;

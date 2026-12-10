@@ -21,12 +21,12 @@ _Z17CreateBigPukupukuv kind:function(arm,size=0x30) addr:0x02176668
 data_ov067_02176698 kind:data(any) addr:0x02176698
 gBigPukupukuAngleYByFacing kind:data(any) addr:0x0217669c
 data_ov067_021766a0 kind:data(any) addr:0x021766a0
-data_ov067_021766a8 kind:data(any) addr:0x021766a8
-data_ov067_021766b0 kind:data(any) addr:0x021766b0
+gBobVelocityLimitsKindZero kind:data(any) addr:0x021766a8
+gBobVelocityStepsKindZero kind:data(any) addr:0x021766b0
 data_ov067_021766b8 kind:data(any) addr:0x021766b8
 data_ov067_021766c0 kind:data(any) addr:0x021766c0
 gBigPukupukuHorizontalVelocities kind:data(any) addr:0x021766c8
-data_ov067_021766d0 kind:data(any) addr:0x021766d0
+gBobVelocityLimitsKindNonzero kind:data(any) addr:0x021766d0
 gBigPukupukuColliderParams kind:data(any) addr:0x021766d8
 __sinit_code_021759a0_ov067.cpp kind:function(arm,size=0x50) addr:0x021766f4 local
 .p__sinit_code_021759a0_ov067.cpp kind:data(word) addr:0x02176744 local

@@ -15,7 +15,7 @@ class Process;
 
 class MultiLivesScene;
 
-extern s32 *data_ov129_0211bcc0;
+extern s32 *gMultiLivesIndicatorEntry;
 
 class UnkStruct_020e5954 : public LiveItem {
 public:

@@ -26,5 +26,5 @@ extern u8 gCurrentSubgroup;
 extern u8 gStuckWatchEnabled;
 extern u8 gKeySetting;
 extern u8 data_02085a08;
-extern u16 data_02085a68[2];
+extern u16 gBgPlttLoadSource[2];
 extern u8 gRememberedCourseIndex;

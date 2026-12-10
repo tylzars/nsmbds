@@ -278,7 +278,7 @@ BOOL TryFreeThreadStackIfTerminated(void) {
     return TRUE;
 }
 
-void func_02004c24(void) {
+void RunInitFunctionByIndex(void) {
     func_020056a8();
 }
 

@@ -4,7 +4,8 @@
 #include "ov010/code_020e6320.h"
 #include "ov010/code_020f3860.h"
 
-const ColliderParams data_ov010_02122568 = {0, 0, 0x10000, 0x10000, 4, 7, 2, 0x18, 0, ResolveEnemyOrPlayerContact};
+const ColliderParams gTiledPartQuadBarColliderParams = {0, 0, 0x10000, 0x10000, 4,
+                                                        7, 2, 0x18,    0,       ResolveEnemyOrPlayerContact};
 const ColliderParams gHiddenBlockColliderParams = {0, 0, 0x8000, 0x8000, 4,
                                                    0, 3, 0,      0,      Collider::ShiftPlayerAndFlagUpwardContact};
 
@@ -90,7 +91,7 @@ BOOL TiledPartQuadBar::AdvanceRotateAndAccelerate(s32 handlerArg) {
 
 BOOL TiledPartQuadBar::AdvanceEndTimerAlternateOffset(s32 handlerArg) {
     if (mCurrentFuncStep == 0) {
-        mCollider.SetupCollider(this, &data_ov010_02122568, 0);
+        mCollider.SetupCollider(this, &gTiledPartQuadBarColliderParams, 0);
         mEndTimer = 0xb4;
         StartSoundId(SE_EMY_BATTAN_WALK, &mPos);
         mCurrentFuncStep = mCurrentFuncStep + 1;

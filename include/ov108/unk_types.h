@@ -85,6 +85,6 @@ extern const ColliderParams gCrasherColliderParams;
 extern PendulumChainFn gCrasherDefaultFuncEntry;
 extern PendulumChainFn data_ov108_0218b028;
 extern PendulumChainFn gCrasherApproachVelocityFuncEntry;
-extern PendulumChainFn data_ov108_0218b038;
+extern PendulumChainFn gCrasherJumpFuncEntry;
 extern PendulumChainFn data_ov108_0218b040;
 extern PendulumChainFn gCrasherFlipFacingFuncEntry;

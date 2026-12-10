@@ -212,7 +212,7 @@ BOOL Crasher::AdvanceMoveByFacingState() {
         if (IsPlayerWithinXYDistance(0x80000, 0xa0000) != 0) {
             if (GetBlueShellSlideKind(GetCurrentSlotObject()) != 1 &&
                 func_ov108_0218a5ec_inline(&gCrasherDefaultFuncEntry)) {
-                SetCurrentFunc(&data_ov108_0218b038);
+                SetCurrentFunc(&gCrasherJumpFuncEntry);
             }
         }
         s32 isAtPatrolLimit = 0;
@@ -328,7 +328,7 @@ BOOL Crasher::func_ov108_0218a278() {
             mIsRotationPending = 1;
             mUnk_528 = 0;
             mUnk_508 = 0;
-            SetCurrentFunc(&data_ov108_0218b038);
+            SetCurrentFunc(&gCrasherJumpFuncEntry);
         } else {
             mUnk_528 = 0;
             mUnk_508 = 0;
@@ -572,7 +572,7 @@ BOOL Crasher::AdvanceNormalState() {
 PendulumChainFn gCrasherDefaultFuncEntry = &Crasher::AdvanceMoveByFacingState;
 PendulumChainFn gCrasherFlipFacingFuncEntry = &Crasher::AdvanceFlipFacingState;
 PendulumChainFn data_ov108_0218b040 = &Crasher::func_ov108_0218a278;
-PendulumChainFn data_ov108_0218b038 = &Crasher::AdvanceJumpState;
+PendulumChainFn gCrasherJumpFuncEntry = &Crasher::AdvanceJumpState;
 PendulumChainFn gCrasherApproachVelocityFuncEntry = &Crasher::AdvanceApproachVelocityState;
 PendulumChainFn data_ov108_0218b028 = &Crasher::AdvanceStompedState;
 

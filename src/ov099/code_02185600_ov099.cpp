@@ -172,8 +172,8 @@ void PuyoLift::AdvanceLaunchPulseState() {
 }
 
 void PuyoLift::SetState(s32 stateNumber) {
-    static Unk02186384Fn stateFuncs[2] = {&PuyoLift::AdvanceLaunchPulseState,
-                                          &PuyoLift::AdvanceSquashWhileContactState};
+    static PuyoLiftStateFn stateFuncs[2] = {&PuyoLift::AdvanceLaunchPulseState,
+                                            &PuyoLift::AdvanceSquashWhileContactState};
     mStateNumber = stateNumber;
     mStateFunc = stateFuncs[stateNumber];
 }
