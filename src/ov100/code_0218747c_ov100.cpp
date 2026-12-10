@@ -33,23 +33,23 @@ s32 RLift::TryCreateModelsOrLocateTexture() {
     return mRLiftNsbmd.InitModelRenderObject(FindSlotFileData(gRLiftFileIds[mKind & 1]), 0, 0) != 0;
 }
 
-BOOL RLift::SetCurrentFunc(Unk02189664Fn newFunc, s32 b) {
+BOOL RLift::SetCurrentFunc(Unk02189664Fn newFunc, s32 funcArgument) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
             mCurrentFuncStep = -1;
-            (this->*mCurrentFunc)(b);
+            (this->*mCurrentFunc)(funcArgument);
         }
         mCurrentFunc = newFunc;
         mCurrentFuncStep = 0;
-        (this->*mCurrentFunc)(b);
+        (this->*mCurrentFunc)(funcArgument);
     }
     return TRUE;
 }
 
 const u32 gRLiftFileIds[2] = {FILE_ENEMY_R_LIFT_S_NSBMD, FILE_ENEMY_R_LIFT_L_NSBMD};
 
-void RLift::AdvanceCurrentFunc(s32 a) {
-    (this->*mCurrentFunc)(a);
+void RLift::AdvanceCurrentFunc(s32 funcArgument) {
+    (this->*mCurrentFunc)(funcArgument);
 }
 
 BOOL RLift::AdvanceHoldThenSpin(s32 a) {

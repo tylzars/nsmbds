@@ -96,22 +96,22 @@ inline UnkStruct_02088920::UnkStruct_02088920() {
     InitCallbackQueue(this);
 }
 
-static inline BOOL func_02010784_inline(CallbackQueueEntry *e) {
-    BOOL r = FALSE;
-    if (e->mCallback == NULL && e->mStatus == CALLBACK_QUEUE_ENTRY_STATUS_FREE) {
-        r = TRUE;
+static inline BOOL func_02010784_inline(CallbackQueueEntry *callbackQueueEntry) {
+    BOOL isEntryFree = FALSE;
+    if (callbackQueueEntry->mCallback == NULL && callbackQueueEntry->mStatus == CALLBACK_QUEUE_ENTRY_STATUS_FREE) {
+        isEntryFree = TRUE;
     }
-    return r;
+    return isEntryFree;
 }
 
 static inline Unk02044444 func_02010094_inline(void) {
-    Unk02044444 t;
-    ComputeTouch(&t);
-    return t;
+    Unk02044444 touch;
+    ComputeTouch(&touch);
+    return touch;
 }
 
-static inline BOOL func_02010a14_inline(s32 v) {
-    return v == 2;
+static inline BOOL func_02010a14_inline(s32 value) {
+    return value == 2;
 }
 
 void ValueExchange::SetupBuffersAndHandler(u8 bufferSize, void (*receiveFunc)(s32, ValueExchangeScreen *),
@@ -190,9 +190,9 @@ BOOL SetGgidAndTryStartParentSession(u8 selectedCharacter) {
 }
 
 BOOL DoesParentGgidMatchAnyInfo(void) {
-    u32 r = ComputeParentGgid();
+    u32 parentGgid = ComputeParentGgid();
 
-    if (r == 0x42 || r == 0x400150 || r == 0x800055) {
+    if (parentGgid == 0x42 || parentGgid == 0x400150 || parentGgid == 0x800055) {
         return TRUE;
     }
     return FALSE;
@@ -285,15 +285,15 @@ BOOL IsCallbackEntryDone(CallbackQueue *queue, s32 entryIndex) {
 
 // Runs the entry test on all four entries, without stopping at the first miss.
 BOOL IsEveryCallbackEntryDone(CallbackQueue *queue) {
-    BOOL r = TRUE;
+    BOOL isEveryEntryDone = TRUE;
     s32 i;
 
     for (i = 0; i < CALLBACK_QUEUE_ENTRY_COUNT; i++) {
         if (IsCallbackEntryDone(queue, i) == 0) {
-            r = FALSE;
+            isEveryEntryDone = FALSE;
         }
     }
-    return r;
+    return isEveryEntryDone;
 }
 
 BOOL IsTimeLimitExceeded(CallbackQueueEntry *entry) {

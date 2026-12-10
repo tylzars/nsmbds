@@ -28,9 +28,9 @@ Process *CreateGessoChild(void) {
 }
 
 s32 GessoChild::TryCreateModelsOrLocateTexture() {
-    NNSG3dResFileHeader *v1 = FindSlotFileData(FILE_ENEMY_GESSO_NSBMD);
-    NNSG3dResFileHeader *v2 = FindSlotFileData(FILE_ENEMY_GESSO_NSBCA);
-    return mGessoNsbmdAndNsbca.TryInitModelAndAnm(v1, v2, 0, 0, 0) != 0;
+    NNSG3dResFileHeader *modelFileData = FindSlotFileData(FILE_ENEMY_GESSO_NSBMD);
+    NNSG3dResFileHeader *animationFileData = FindSlotFileData(FILE_ENEMY_GESSO_NSBCA);
+    return mGessoNsbmdAndNsbca.TryInitModelAndAnm(modelFileData, animationFileData, 0, 0, 0) != 0;
 }
 
 BOOL GessoChild::SetCurrentFunc(Unk02140d3cFn newFunc) {

@@ -102,8 +102,8 @@ static inline WigglerFn func_ov033_02141e80_inline18() {
     return &Wiggler::AdvanceFlipOver;
 }
 
-static inline BOOL func_ov033_02142714_inline(WigglerFn *a, WigglerFn b) {
-    return *a == b;
+static inline BOOL func_ov033_02142714_inline(WigglerFn *currentFuncEntry, WigglerFn expectedFunc) {
+    return *currentFuncEntry == expectedFunc;
 }
 
 inline Vector::Vector() {}
@@ -439,7 +439,7 @@ s32 Wiggler::TryInitOnCreate() {
         mAnimationFrameRing[i] = 0;
         mAnimationIndexRing[i] = 0;
     }
-    Collider *p = mSegmentColliders;
+    Collider *segmentCollider = mSegmentColliders;
     s32 paramOffsetHorizontal = gWigglerColliderParams.mOffsetX;
     s32 paramOffsetVertical = gWigglerColliderParams.mOffsetY;
     s32 paramHalfWidth = gWigglerColliderParams.mHalfWidth;
@@ -450,7 +450,7 @@ s32 Wiggler::TryInitOnCreate() {
     u16 paramSecondCategoryMask = gWigglerColliderParams.mSecondCategoryMask;
     u16 paramExtraField = gWigglerColliderParams.mFlags;
     void (*paramContactCallback)(Collider *, Collider *) = gWigglerColliderParams.mContactCallback;
-    for (s32 i = 0; i < 5; p++, i++) {
+    for (s32 i = 0; i < 5; segmentCollider++, i++) {
         s32 spacing = gSegmentSpacings[mSpeedLevel][i];
         if (sizeFlag != 0) {
             spacing = spacing << 1;
@@ -483,8 +483,8 @@ s32 Wiggler::TryInitOnCreate() {
             (gSegmentColliderRows[i].mOffsetY << sizeFlag) + mSegmentPositions[i].y - mSegmentPositions[0].y;
         mColliderParams.mHalfWidth = gSegmentColliderRows[i].mHalfWidth << sizeFlag;
         mColliderParams.mHalfHeight = gSegmentColliderRows[i].mHalfHeight << sizeFlag;
-        p->SetupCollider(this, &mColliderParams, 0);
-        p->AddToColliderList();
+        segmentCollider->SetupCollider(this, &mColliderParams, 0);
+        segmentCollider->AddToColliderList();
     }
     mAnimationSpeed = 0x800;
     SetCurrentFunc(func_ov033_02141e80_inline8());
@@ -667,18 +667,18 @@ BOOL Wiggler::AdvanceNormalState() {
     return TRUE;
 }
 
-void Wiggler::StartDefeatedFlightWithSound(s32 a, s32 b, s32 c) {
+void Wiggler::StartDefeatedFlightWithSound(s32 horizontalVelocity, s32 verticalVelocity, s32 verticalAcceleration) {
     for (s32 i = 0; i < 5; i++) {
         mSegmentColliders[i].RemoveFromColliderList();
     }
-    ReactiveObject::StartDefeatedFlightWithSound(a, b, c);
+    ReactiveObject::StartDefeatedFlightWithSound(horizontalVelocity, verticalVelocity, verticalAcceleration);
 }
 
-void Wiggler::StartDefeatedFlight(s32 a, s32 b, s32 c, u8 d) {
+void Wiggler::StartDefeatedFlight(s32 horizontalVelocity, s32 verticalVelocity, s32 verticalAcceleration, u8 d) {
     for (s32 i = 0; i < 5; i++) {
         mSegmentColliders[i].RemoveFromColliderList();
     }
-    ReactiveObject::StartDefeatedFlight(a, b, c, d);
+    ReactiveObject::StartDefeatedFlight(horizontalVelocity, verticalVelocity, verticalAcceleration, d);
 }
 
 BOOL Wiggler::AdvanceDefeatedFlightState() {
@@ -698,12 +698,12 @@ BOOL Wiggler::AdvanceSoundStartedFlightState() {
     return TRUE;
 }
 
-void Wiggler::ResolveContactWithPlayer(Collider *a, ReactiveObject *b) {
-    SlotPlayer *player = (SlotPlayer *) b;
+void Wiggler::ResolveContactWithPlayer(Collider *collider, ReactiveObject *other) {
+    SlotPlayer *player = (SlotPlayer *) other;
     s32 jumpSpeed = player->mPowerRecord->mJumpSpeed + 0x480;
     if (func_ov033_02142714_inline(&mCurrentFunc, func_ov033_02141e80_inline12()) ||
         func_ov033_02142714_inline(&mCurrentFunc, func_ov033_02141e80_inline13())) {
-        s32 stompResult = ResolveStompContact(a, 0x480, 1, 1);
+        s32 stompResult = ResolveStompContact(collider, 0x480, 1, 1);
         if (stompResult != 0) {
             if (stompResult == 1) {
                 mScalePulseRemaining = 0x30;
@@ -714,40 +714,40 @@ void Wiggler::ResolveContactWithPlayer(Collider *a, ReactiveObject *b) {
                     SetCurrentFunc(func_ov033_02141e80_inline14());
                 }
             }
-        } else if (GetBlueShellSlideKind(b) == 1) {
-            u8 contactSide = (a->mHalfOverlapColumns[0] & 0x80000000) >> 31;
+        } else if (GetBlueShellSlideKind(other) == 1) {
+            u8 contactSide = (collider->mHalfOverlapColumns[0] & 0x80000000) >> 31;
             if (!func_ov033_02142714_inline(&mCurrentFunc, func_ov033_02141e80_inline15()) &&
                 !func_ov033_02142714_inline(&mCurrentFunc, func_ov033_02141e80_inline16())) {
                 return;
             }
-            if ((contactSide == 0 && b->mMoveSpeed > 0) || (contactSide != 0 && b->mMoveSpeed < 0)) {
-                b->mMoveSpeed = 0;
+            if ((contactSide == 0 && other->mMoveSpeed > 0) || (contactSide != 0 && other->mMoveSpeed < 0)) {
+                other->mMoveSpeed = 0;
             }
             if (mFacing == contactSide) {
                 return;
             }
             SetCurrentFunc(func_ov033_02141e80_inline17());
         } else {
-            b->func_v25(this, 0, 0x4000, 0);
+            other->func_v25(this, 0, 0x4000, 0);
         }
     } else if (func_ov033_02142714_inline(&mCurrentFunc, func_ov033_02141e80_inline18())) {
         player->TryJumpWithSpeed(jumpSpeed, 0, 1, 1, 0);
         StartSoundId(mStompSoundId, &mPos);
     } else {
-        if (ResolveStompContact(a, 0x480, 1, 1) != 0) {
+        if (ResolveStompContact(collider, 0x480, 1, 1) != 0) {
             mScalePulseRemaining = 0x18;
             mScalePulse = 0x1000;
             return;
         }
-        if (GetBlueShellSlideKind(b) == 1) {
+        if (GetBlueShellSlideKind(other) == 1) {
             return;
         }
-        b->func_v25(this, 0, 0x4000, 0);
+        other->func_v25(this, 0, 0x4000, 0);
     }
 }
 
-void Wiggler::ResolveEnemyContact(Collider *a, ReactiveObject *b) {
-    s32 otherSpeed = a->mHalfOverlapColumns[4];
+void Wiggler::ResolveEnemyContact(Collider *collider, ReactiveObject *b) {
+    s32 otherSpeed = collider->mHalfOverlapColumns[4];
     if (!func_ov033_02142714_inline(&mCurrentFunc, func_ov033_02141e80_inline19()) &&
         !func_ov033_02142714_inline(&mCurrentFunc, func_ov033_02141e80_inline20())) {
         return;

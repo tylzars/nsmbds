@@ -134,21 +134,21 @@ void RideHeightMushroom::FlushBufferAndDrawAtPosition() {
     mDrawer.DrawAtPosition(&mPos);
 }
 
-BOOL RideHeightMushroom::SetCurrentFunc(Unk0218509cFnB newFunc, s32 b) {
+BOOL RideHeightMushroom::SetCurrentFunc(Unk0218509cFnB newFunc, s32 funcArgument) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
             mCurrentFuncStep = -1;
-            (this->*mCurrentFunc)(b);
+            (this->*mCurrentFunc)(funcArgument);
         }
         mCurrentFunc = newFunc;
         mCurrentFuncStep = 0;
-        (this->*mCurrentFunc)(b);
+        (this->*mCurrentFunc)(funcArgument);
     }
     return TRUE;
 }
 
-void RideHeightMushroom::AdvanceCurrentFunc(s32 a) {
-    (this->*mCurrentFunc)(a);
+void RideHeightMushroom::AdvanceCurrentFunc(s32 funcArgument) {
+    (this->*mCurrentFunc)(funcArgument);
 }
 
 void ResolveRideHeightPlayerContact(Collider *ownCollider, Collider *otherCollider) {
@@ -164,17 +164,17 @@ void RideHeightMushroom::ResolveContactWithPlayer(Collider *a, ReactiveObject *b
 }
 
 void RideHeightMushroom::AddLines() {
-    AngleLine *v1 = mLines;
-    v1[0].AddToList();
-    v1[1].AddToList();
-    v1[2].AddToList();
+    AngleLine *lines = mLines;
+    lines[0].AddToList();
+    lines[1].AddToList();
+    lines[2].AddToList();
 }
 
 void RideHeightMushroom::RemoveLines() {
-    AngleLine *v1 = mLines;
-    v1[0].RemoveFromList();
-    v1[1].RemoveFromList();
-    v1[2].RemoveFromList();
+    AngleLine *lines = mLines;
+    lines[0].RemoveFromList();
+    lines[1].RemoveFromList();
+    lines[2].RemoveFromList();
 }
 
 void RideHeightMushroom::RefreshLines(PlaneVector *center, s32 topOffset) {
@@ -248,7 +248,7 @@ s32 RideHeightMushroom::GetRiderContactCode() {
     AngleLine *linesEnd = line + 3;
     do {
         LineAttachment *attachment = line->mFirstRider;
-        while (attachment != 0) {
+        while (attachment != NULL) {
             ReactiveObject *owner = attachment->mOwner;
             if (owner->mGroup == 1) {
                 if ((owner)->mMainTileContact.mContactFlags & TILE_CONTACT_TOP_MASK) {

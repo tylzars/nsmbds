@@ -40,8 +40,8 @@ static inline Unk0218fc44Fn func_ov118_0218c7c0_inline3() {
     return &FlagEntrance::DisableOnSecondStep;
 }
 
-static inline BOOL func_ov118_0218cdb4_inline(SlotPlayer *a) {
-    return a->mPower == SLOT_PLAYER_STATE_POWER_GIANT;
+static inline BOOL func_ov118_0218cdb4_inline(SlotPlayer *slotPlayer) {
+    return slotPlayer->mPower == SLOT_PLAYER_STATE_POWER_GIANT;
 }
 
 inline Vector::Vector() {}
@@ -188,15 +188,15 @@ BOOL FlagEntrance::UpdateMaskBit() {
     } else {
         mBitSet = 0;
     }
-    s8 v1 = mBitSet;
-    if (v1 != mPrevBitSet) {
-        if (v1 == 1 && mEnabled == 0) {
+    s8 currentBitSet = mBitSet;
+    if (currentBitSet != mPrevBitSet) {
+        if (currentBitSet == 1 && mEnabled == 0) {
             SetCurrentFunc(func_ov118_0218c7c0_inline2(), 0);
-        } else if (v1 == 0 && mEnabled == 1) {
+        } else if (currentBitSet == 0 && mEnabled == 1) {
             SetCurrentFunc(func_ov118_0218c7c0_inline3(), 0);
         }
     }
-    mPrevBitSet = v1;
+    mPrevBitSet = currentBitSet;
     return TRUE;
 }
 

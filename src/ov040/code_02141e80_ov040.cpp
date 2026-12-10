@@ -27,7 +27,7 @@ BOOL func_ov040_02143b04(void) {
     AcquireHeapFileInActiveSlots(FILE_ENEMY_KOOPAJR_DEMO_NSBVA, 0);
     AcquireHeapFileInActiveSlots(FILE_ENEMY_KOOPAJR_DEMO_NSBCA, 0);
     LoadPeachFilesAndW3SignAndW6Sign();
-    return 1;
+    return TRUE;
 }
 
 s32 UnkStruct_02146734::TryCreateModelsOrLocateTexture() {
@@ -42,7 +42,7 @@ s32 UnkStruct_02146734::TryCreateModelsOrLocateTexture() {
 }
 
 BOOL UnkStruct_02146734::SetCurrentFunc(Unk02146734Fn *newFuncEntry) {
-    if (mCurrentFuncEntry != 0) {
+    if (mCurrentFuncEntry != NULL) {
         mCurrentFuncStep = -1;
         (this->*(*mCurrentFuncEntry))();
     }
@@ -53,7 +53,7 @@ BOOL UnkStruct_02146734::SetCurrentFunc(Unk02146734Fn *newFuncEntry) {
 }
 
 void UnkStruct_02146734::AdvanceCurrentFuncOrDefault() {
-    if (mCurrentFuncEntry == 0) {
+    if (mCurrentFuncEntry == NULL) {
         SetCurrentFunc(&gDemoUntilPlayerNearFuncEntry);
     }
     (this->*(*mCurrentFuncEntry))();
@@ -75,11 +75,12 @@ BOOL UnkStruct_02146734::AdvanceUntilPlayerNear() {
             if (mKind != 5 && mKind != 8) {
                 Vector createPos;
                 if ((u32) (mKind - 6) <= 1) {
-                    ReactiveObject *p = (ReactiveObject *) FindNextObjectOfKind(PROCESS_KIND_TILE_CLEAR_SWITCH, 0);
-                    Vector *w = &p->mPos;
-                    mTileMarkPos.x = w->x;
-                    mTileMarkPos.y = w->y;
-                    mTileMarkPos.z = w->z;
+                    ReactiveObject *tileClearSwitch =
+                        (ReactiveObject *) FindNextObjectOfKind(PROCESS_KIND_TILE_CLEAR_SWITCH, 0);
+                    Vector *tileClearSwitchPos = &tileClearSwitch->mPos;
+                    mTileMarkPos.x = tileClearSwitchPos->x;
+                    mTileMarkPos.y = tileClearSwitchPos->y;
+                    mTileMarkPos.z = tileClearSwitchPos->z;
                     mTileMarkPos.y = mTileMarkPos.y + 0x10000;
                     createPos.x = mTileMarkPos.x;
                     createPos.y = mTileMarkPos.y;
@@ -87,11 +88,12 @@ BOOL UnkStruct_02146734::AdvanceUntilPlayerNear() {
                     createPos.x = createPos.x + 0xd0000;
                     createPos.y = createPos.y - 0x30000;
                 } else {
-                    PositionMarker *p = (PositionMarker *) FindNextObjectOfKind(PROCESS_KIND_POSITION_MARKER, 0);
-                    Vector *w = &p->mPos;
-                    mTileMarkPos.x = w->x;
-                    mTileMarkPos.y = w->y;
-                    mTileMarkPos.z = w->z;
+                    PositionMarker *positionMarker =
+                        (PositionMarker *) FindNextObjectOfKind(PROCESS_KIND_POSITION_MARKER, 0);
+                    Vector *positionMarkerPos = &positionMarker->mPos;
+                    mTileMarkPos.x = positionMarkerPos->x;
+                    mTileMarkPos.y = positionMarkerPos->y;
+                    mTileMarkPos.z = positionMarkerPos->z;
                     createPos.x = mTileMarkPos.x;
                     createPos.y = mTileMarkPos.y;
                     createPos.z = mTileMarkPos.z;
@@ -119,7 +121,7 @@ BOOL UnkStruct_02146734::AdvanceUntilPlayerNear() {
                     }
                 }
                 Process *createdProcess = CreateWithStartValues(PROCESS_KIND_PEACH_AND_SIGN, 1, &createPos, 0, 0, 0);
-                if (createdProcess != 0) {
+                if (createdProcess != NULL) {
                     mCreatedObjectId = createdProcess->mId;
                     mCreatedObject = FindObjectById(mCreatedObjectId);
                 }
@@ -146,19 +148,19 @@ BOOL UnkStruct_02146734::AdvanceUntilPlayerNear() {
                 StopSeqAndClearRequest(30);
                 gTimeRemainingGateFlags |= 0x10;
                 if (mKind == 5) {
-                    ReactiveObject *t = (ReactiveObject *) FindNextObjectOfKind(PROCESS_KIND_CHOROTANK, 0);
-                    Vector *w = &t->mPos;
-                    s32 x = w->x;
-                    s32 y = w->y;
-                    s32 z = w->z;
-                    t->mPos.x = x - 0x160000;
-                    t->mPos.y = y;
-                    t->mPos.z = z;
+                    ReactiveObject *chorotank = (ReactiveObject *) FindNextObjectOfKind(PROCESS_KIND_CHOROTANK, 0);
+                    Vector *chorotankPos = &chorotank->mPos;
+                    s32 x = chorotankPos->x;
+                    s32 y = chorotankPos->y;
+                    s32 z = chorotankPos->z;
+                    chorotank->mPos.x = x - 0x160000;
+                    chorotank->mPos.y = y;
+                    chorotank->mPos.z = z;
                 } else {
-                    s32 e[8];
-                    FindZoneRectById(mZoneId & 0xff, &e[4]);
-                    gTileMapView->StoreScrollLimit((e[4] << 4) >> 16, 1);
-                    mScrollLimitX = e[4];
+                    s32 zoneRectBuffer[8];
+                    FindZoneRectById(mZoneId & 0xff, &zoneRectBuffer[4]);
+                    gTileMapView->StoreScrollLimit((zoneRectBuffer[4] << 4) >> 16, 1);
+                    mScrollLimitX = zoneRectBuffer[4];
                 }
                 SetCurrentFunc(&gDemoFallFuncEntry);
                 data_ov000_020ca288 = 1;
@@ -166,7 +168,7 @@ BOOL UnkStruct_02146734::AdvanceUntilPlayerNear() {
         }
         mModel.mFrameIndexCounter.AdvanceFrame();
     }
-    return 1;
+    return TRUE;
 }
 
 BOOL UnkStruct_02146734::AdvanceFall() {
@@ -335,12 +337,12 @@ BOOL UnkStruct_02146734::AdvanceJumpForward() {
                 AdvancePositionByAngle();
                 break;
         }
-        BoundsRect v1;
-        v1.mOffsetX = 0;
-        v1.mOffsetY = mBoundsOffset.mY << 12;
-        v1.mHalfWidth = 0x10000;
-        v1.mHalfHeight = mViewBoundsSize.mY << 11;
-        if (IsBoundsOutsideView(&mPos, &v1, gCurrentSlot) != 0) {
+        BoundsRect boundsRect;
+        boundsRect.mOffsetX = 0;
+        boundsRect.mOffsetY = mBoundsOffset.mY << 12;
+        boundsRect.mHalfWidth = 0x10000;
+        boundsRect.mHalfHeight = mViewBoundsSize.mY << 11;
+        if (IsBoundsOutsideView(&mPos, &boundsRect, gCurrentSlot) != 0) {
             SetCurrentFunc(&gReplaceTilesFuncEntry);
             if (mKind == 1) {
                 WriteFlagAndFlagTimer((mFirstFlagHandle - 1), 0, 1, 0, 0);
@@ -359,9 +361,9 @@ void UnkStruct_02146734::StoreZoneScrollLimits() {
     gTileMapView->StoreScrollLimit((zoneRight << 4) >> 16, 0);
 }
 
-void UnkStruct_02146734::ReplaceTileAtMarker(u32 a, BOOL b) {
+void UnkStruct_02146734::ReplaceTileAtMarker(u32 replaceLimit, BOOL createsEffects) {
     gTileMapView->WriteTileValueFromTable(mTileMarkPos.x >> 12, -mTileMarkPos.y >> 12, 0x88, 0);
-    if (b != 0) {
+    if (createsEffects != 0) {
         Vector particlePos(mTileMarkPos);
         particlePos.x += 0x8000;
         particlePos.y -= 0x8000;
@@ -371,40 +373,40 @@ void UnkStruct_02146734::ReplaceTileAtMarker(u32 a, BOOL b) {
     mTileMarkPos.y += 0x10000;
     mReplacedCount = mReplacedCount + 1;
     mStateCounter = 8;
-    if (mReplacedCount >= a) {
+    if (mReplacedCount >= replaceLimit) {
         mUnk_532 = 2;
         mStateCounter = 60;
     }
 }
 
-void UnkStruct_02146734::ReplaceTileAtPosition(u32 a, Vector *b, BOOL c) {
-    gTileMapView->WriteTileValueFromTable((b->x + 0x10000) >> 12, -b->y >> 12, 0x88, 0);
+void UnkStruct_02146734::ReplaceTileAtPosition(u32 replaceLimit, Vector *position, BOOL createsEffects) {
+    gTileMapView->WriteTileValueFromTable((position->x + 0x10000) >> 12, -position->y >> 12, 0x88, 0);
     Vector particlePos;
-    particlePos.x = b->x;
-    particlePos.y = b->y;
-    particlePos.z = b->z;
-    if (c != 0) {
+    particlePos.x = position->x;
+    particlePos.y = position->y;
+    particlePos.z = position->z;
+    if (createsEffects != 0) {
         particlePos.x += 0x18000;
         particlePos.y -= 0x8000;
         CreateEmitters121And122At(particlePos);
         StartSoundId(SE_OBJ_BLOCK_BREAK, &particlePos);
     }
     if (mKind == 0 || mKind == 4) {
-        if (mReplacedCount >= a) {
-            gTileMapView->WriteTileValueFromTable((b->x + 0x10000) >> 12, -mTileMarkPos.y >> 12, 0x88, 0);
-            if (c != 0) {
+        if (mReplacedCount >= replaceLimit) {
+            gTileMapView->WriteTileValueFromTable((position->x + 0x10000) >> 12, -mTileMarkPos.y >> 12, 0x88, 0);
+            if (createsEffects != 0) {
                 particlePos.y += 0x18000;
                 CreateEmitters121And122At(particlePos);
             }
             if (mKind == 4) {
-                gTileMapView->WriteTileValueFromTable((b->x + 0x10000) >> 12, -(mTileMarkPos.y + 0x10000) >> 12, 0x88,
-                                                      0);
+                gTileMapView->WriteTileValueFromTable((position->x + 0x10000) >> 12, -(mTileMarkPos.y + 0x10000) >> 12,
+                                                      0x88, 0);
             }
         }
     }
 }
 
-void UnkStruct_02146734::ReplaceTileAtMarkerWithSound(u32 a) {
+void UnkStruct_02146734::ReplaceTileAtMarkerWithSound(u32 replaceLimit) {
     gTileMapView->WriteTileValueFromTable(mTileMarkPos.x >> 12, -mTileMarkPos.y >> 12, 0x88, 0);
     Vector particlePos(mTileMarkPos);
     particlePos.x += 0x8000;
@@ -414,7 +416,7 @@ void UnkStruct_02146734::ReplaceTileAtMarkerWithSound(u32 a) {
     mTileMarkPos.y += 0x10000;
     mReplacedCount = mReplacedCount + 1;
     mStateCounter = 8;
-    if (mReplacedCount >= a) {
+    if (mReplacedCount >= replaceLimit) {
         mUnk_532 = 2;
         mStateCounter = 60;
     }
@@ -452,26 +454,26 @@ BOOL UnkStruct_02146734::AdvanceReplaceTiles() {
             if (mStateCounter == 0) {
                 u32 kind = mKind;
                 if (kind == 0) {
-                    ReplaceTileAtMarker(4, 1);
-                    Vector a(mTileMarkPos);
-                    a.x -= 0x100000;
-                    a.y -= 0x10000;
-                    ReplaceTileAtPosition(4, &Vector(a), 1);
+                    ReplaceTileAtMarker(4, TRUE);
+                    Vector replacePos(mTileMarkPos);
+                    replacePos.x -= 0x100000;
+                    replacePos.y -= 0x10000;
+                    ReplaceTileAtPosition(4, &Vector(replacePos), TRUE);
                 } else if (kind == 1) {
-                    ReplaceTileAtMarker(5, 1);
+                    ReplaceTileAtMarker(5, TRUE);
                 } else if (kind == 2) {
-                    BOOL isReady = 1;
+                    BOOL isReady = TRUE;
                     if (mIsInvisible != 0) {
                         if ((mScrollLimitX & 0xfff000) != gViewLeft[0]) {
-                            isReady = 0;
+                            isReady = FALSE;
                         }
                     }
                     if (isReady != 0) {
-                        ReplaceTileAtMarker(5, 0);
-                        Vector a(mTileMarkPos);
-                        a.x -= 0x120000;
-                        a.y -= 0x10000;
-                        ReplaceTileAtPosition(4, &Vector(a), 1);
+                        ReplaceTileAtMarker(5, FALSE);
+                        Vector replacePos(mTileMarkPos);
+                        replacePos.x -= 0x120000;
+                        replacePos.y -= 0x10000;
+                        ReplaceTileAtPosition(4, &Vector(replacePos), TRUE);
                         if (mUnk_532 == 2) {
                             if (mIsInvisible != 0) {
                                 mStateCounter = 10;
@@ -482,21 +484,21 @@ BOOL UnkStruct_02146734::AdvanceReplaceTiles() {
                     }
                 } else if (kind == 3) {
                     while (1) {
-                        ReplaceTileAtMarker(4, 0);
-                        Vector a(mTileMarkPos);
-                        a.x -= 0x180000;
-                        a.y -= 0x10000;
-                        ReplaceTileAtPosition(4, &Vector(a), 0);
+                        ReplaceTileAtMarker(4, FALSE);
+                        Vector replacePos(mTileMarkPos);
+                        replacePos.x -= 0x180000;
+                        replacePos.y -= 0x10000;
+                        ReplaceTileAtPosition(4, &Vector(replacePos), FALSE);
                         if (mUnk_532 == 2) {
                             break;
                         }
                     }
                 } else if (kind == 4) {
-                    ReplaceTileAtMarker(4, 1);
-                    Vector a(mTileMarkPos);
-                    a.x -= 0x120000;
-                    a.y -= 0x10000;
-                    ReplaceTileAtPosition(4, &Vector(a), 0);
+                    ReplaceTileAtMarker(4, TRUE);
+                    Vector replacePos(mTileMarkPos);
+                    replacePos.x -= 0x120000;
+                    replacePos.y -= 0x10000;
+                    ReplaceTileAtPosition(4, &Vector(replacePos), FALSE);
                 } else if (kind == 5) {
                     mUnk_532 = 2;
                     mStateCounter = 60;
@@ -537,16 +539,16 @@ BOOL UnkStruct_02146734::AdvanceReplaceTiles() {
                 StartSeqRememberingId(BGM_BOSS);
             }
             if (mKind != 5 && mKind != 8) {
-                PeachAndSign *p = (PeachAndSign *) mCreatedObject;
-                Vector *q = &p->mPos;
-                Vector a;
-                a.x = q->x;
-                a.y = q->y;
-                a.z = q->z;
-                a.x -= 0x20000;
-                mPos.x = a.x;
-                mPos.y = a.y;
-                mPos.z = a.z;
+                PeachAndSign *peachAndSign = (PeachAndSign *) mCreatedObject;
+                Vector *peachAndSignPos = &peachAndSign->mPos;
+                Vector newPos;
+                newPos.x = peachAndSignPos->x;
+                newPos.y = peachAndSignPos->y;
+                newPos.z = peachAndSignPos->z;
+                newPos.x -= 0x20000;
+                mPos.x = newPos.x;
+                mPos.y = newPos.y;
+                mPos.z = newPos.z;
                 mRotation.mAngleY = 0;
                 SetCurrentFunc(&gFlagSequenceFuncEntry);
             } else {
@@ -555,7 +557,7 @@ BOOL UnkStruct_02146734::AdvanceReplaceTiles() {
         }
         mModel.mFrameIndexCounter.AdvanceFrame();
     }
-    return 1;
+    return TRUE;
 }
 
 BOOL UnkStruct_02146734::AdvanceFlagSequence() {
@@ -746,7 +748,7 @@ s32 UnkStruct_02146734::TryInitOnCreate() {
         Vector createPos(mPos);
         createPos.x += 0x20000;
         Process *createdProcess = CreateWithStartValues(PROCESS_KIND_PEACH_AND_SIGN, 1, &createPos, 0, 0, 0);
-        if (createdProcess != 0) {
+        if (createdProcess != NULL) {
             mCreatedObjectId = createdProcess->mId;
             mCreatedObject = FindObjectById(mCreatedObjectId);
         }

@@ -35,19 +35,19 @@ s32 AttributeRectMarker::TryInitOnCreate() {
     record.mContainingRight = rect->mLeft + rect->mWidth;
     record.mLeft = mPos.x >> 12;
     record.mRight = record.mLeft;
-    s16 v2 = (initWord & 0xf00) >> 4;
-    record.mRight += v2;
-    s16 v3 = initWord & 0xff;
+    s16 rightExtension = (initWord & 0xf00) >> 4;
+    record.mRight += rightExtension;
+    s16 bottomOffset = initWord & 0xff;
     record.mFillBottom = -mPos.y >> 12;
     if (initWord & 0xf0000000) {
-        v3 *= -1;
+        bottomOffset *= -1;
     }
     record.mFlags = ATTRIBUTE_RECT_FLAG_TOP_EDGE | ATTRIBUTE_RECT_FLAG_BOTTOM_EDGE | ATTRIBUTE_RECT_FLAG_ROWS_ABOVE |
                     ATTRIBUTE_RECT_FLAG_ROWS_BELOW;
-    record.mBottom = record.mFillBottom + v3;
+    record.mBottom = record.mFillBottom + bottomOffset;
     record.mTop = record.mBottom - 0xc0;
-    s16 v4 = (initWord & 0xf000) >> 8;
-    record.mFillTop = record.mFillBottom - v4;
+    s16 fillHeight = (initWord & 0xf000) >> 8;
+    record.mFillTop = record.mFillBottom - fillHeight;
     record.mFlags |= 0x800;
     if (mKindNumber == PROCESS_KIND_ATTRIBUTE_RECT_MARKER) {
         record.mFlags |= ATTRIBUTE_RECT_FLAG_ADD_CELL_BIT;

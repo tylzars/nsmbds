@@ -14,14 +14,14 @@ BOOL UnkStruct_ov106_021899e0::TryLocateNLiftLineTexture() {
     return mUnk_00.LocateTexture(FindSlotFileData(FILE_ENEMY_N_LIFT_LINE_NSBTX)) != 0;
 }
 
-void UnkStruct_ov106_021899e0::DrawQuadAtPosition(Vector *a, s32 b, s32 c) {
-    s32 v1 = a->z;
-    s32 v2 = a->y;
-    s32 v3 = a->x;
+void UnkStruct_ov106_021899e0::DrawQuadAtPosition(Vector *position, s32 b, s32 angle) {
+    s32 v1 = position->z;
+    s32 v2 = position->y;
+    s32 v3 = position->x;
     reg_G3_MTX_TRANS = v3;
     reg_G3_MTX_TRANS = v2;
     reg_G3_MTX_TRANS = v1;
-    ApplyRotZByAngle(c);
+    ApplyRotZByAngle(angle);
     reg_G3_MTX_SCALE = 0x40000;
     reg_G3_MTX_SCALE = b << 6;
     reg_G3_MTX_SCALE = 0x40000;

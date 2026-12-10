@@ -346,12 +346,12 @@ BOOL UnkStruct_020d917c::AdvancePlayerOrderAndIsDone() {
             }
         }
         mHandlerFunc = func_ov129_020daccc_inline();
-        return 0;
+        return FALSE;
     }
     gPlayerOrderOffset = 0;
     RemoveButtonsOfKind(gCurrentBannerId);
     StartOwnOffsetMove();
-    return 1;
+    return TRUE;
 }
 
 void UnkStruct_020d917c::AdvanceConfirmByPlayerOrder() {
@@ -930,8 +930,8 @@ void UnkStruct_020d9314::StartMoveOffLeft() {
 
 UnkStruct_020d977c::UnkStruct_020d977c() {}
 
-void UnkStruct_020d977c::InitForPlayerWithAmount(s32 a, s32 playerIndex) {
-    PlayerCounter::InitForPlayerWithAmount(a, playerIndex);
+void UnkStruct_020d977c::InitForPlayerWithAmount(s32 amount, s32 playerIndex) {
+    PlayerCounter::InitForPlayerWithAmount(amount, playerIndex);
     mAmountPos.mX = 32768;
     mAmountPos.mY = 655360;
     mTouchPos.mX = 524288;
@@ -975,8 +975,8 @@ PlaneVector UnkStruct_020d977c::GetMarkerPos() {
     return ComputeSum(mMarkerPos, &mOffsetPos.mX);
 }
 
-void UnkStruct_020d977c::GiveUpWithTally(s32 a) {
-    PlayerCounter::GiveUpWithTally(a);
+void UnkStruct_020d977c::GiveUpWithTally(s32 targetTally) {
+    PlayerCounter::GiveUpWithTally(targetTally);
 }
 
 BOOL AdvanceTallyPayoutAndIsDone(UnkStruct_020d977c *counters, s16 *payoutTimer, s16 *c) {
@@ -992,7 +992,7 @@ BOOL AdvanceTallyPayoutAndIsDone(UnkStruct_020d977c *counters, s16 *payoutTimer,
     if ((GetParticipantRandomSeed(gOwnParticipantIndex) & 3) == 0) {
         s32 hasMoved = 0;
         for (s32 j = 0; j < 4; j++) {
-            UnkStruct_020d977c *tallyCounter = 0;
+            UnkStruct_020d977c *tallyCounter = NULL;
             s32 k = 0;
             UnkStruct_020d977c *currentCounter = counters;
             for (; k < 4; k++) {
@@ -1002,7 +1002,7 @@ BOOL AdvanceTallyPayoutAndIsDone(UnkStruct_020d977c *counters, s16 *payoutTimer,
                 }
                 currentCounter++;
             }
-            if (tallyCounter == 0) {
+            if (tallyCounter == NULL) {
                 break;
             }
             if ((gParticipantFlags[j] & 2) != 0 && data_ov129_021219b8[j] != 0) {

@@ -19,12 +19,12 @@ inline void *KindModel::operator new(unsigned long a) {
     return func_0204c0d0(a);
 }
 
-static inline Vec3 *func_ov010_020e6f0c_inline(Vector *p) {
-    return p;
+static inline Vec3 *func_ov010_020e6f0c_inline(Vector *vector) {
+    return vector;
 }
 
-static inline BOOL IsPlayerGiant(SlotPlayer *a) {
-    return a->mPower == SLOT_PLAYER_STATE_POWER_GIANT;
+static inline BOOL IsPlayerGiant(SlotPlayer *slotPlayer) {
+    return slotPlayer->mPower == SLOT_PLAYER_STATE_POWER_GIANT;
 }
 
 inline Vector::Vector() {}
@@ -53,7 +53,7 @@ Unk020e73e0Fn gKindSetupTable[5] = {&ModelProjectile::SetupFirstKind, &ModelProj
 
 BOOL ModelProjectile::DrawKindModel() {
     ((Transient *) this)->DrawWithKindModelInPool();
-    return 1;
+    return TRUE;
 }
 
 BOOL ModelProjectile::AdvanceFirstKind() {
@@ -115,7 +115,7 @@ BOOL ModelProjectile::AdvanceFirstKind() {
             }
         }
     }
-    return 1;
+    return TRUE;
 }
 
 BOOL ModelProjectile::ApplyFirstKindContact() {
@@ -135,10 +135,10 @@ BOOL ModelProjectile::ApplyFirstKindContact() {
     }
     if ((colliderBits & 1) != 0) {
         if (IsColliderOffViewTop(mPos.y, collider, collider->mContactSlot) != 0) {
-            return 0;
+            return FALSE;
         }
         SlotPlayer *object = GetContactSlotPlayer(collider);
-        if (object != 0) {
+        if (object != NULL) {
             if (!IsPlayerGiant(object)) {
                 if (GetBlueShellSlideKind(object) != 1) {
                     object->TryTakeDamage(0, 0, 0x4000, 0);
@@ -150,11 +150,11 @@ BOOL ModelProjectile::ApplyFirstKindContact() {
         if ((colliderBits & 0x10) != 0) {
             if (collider->mUnk_9c != 0) {
                 RemoveFromPool();
-                return 1;
+                return TRUE;
             }
         }
     }
-    return 0;
+    return FALSE;
 }
 
 ModelProjectile::ModelProjectile() {
@@ -172,7 +172,7 @@ BOOL ModelProjectile::SetupWithDirection(s32 kind, Vector *startPos, s32 startVa
     mTimer = startValue;
     mDirection = direction;
     mPosRectId = GetContainingRectId(&mPos);
-    if (scale == 0) {
+    if (scale == NULL) {
         mScale.x = 0x1000;
         mScale.y = 0x1000;
         mScale.z = 0x1000;
@@ -183,13 +183,13 @@ BOOL ModelProjectile::SetupWithDirection(s32 kind, Vector *startPos, s32 startVa
     }
     (this->*gKindSetupTable[mKind])();
     if (mKindModelIndex != -1) {
-        if (gModelProjectilePool->mKindModels[mKindModelIndex] == 0) {
+        if (gModelProjectilePool->mKindModels[mKindModelIndex] == NULL) {
             mPresent = 0;
-            return 0;
+            return FALSE;
         }
     }
     mPresent = 1;
-    return 1;
+    return TRUE;
 }
 
 BOOL ModelProjectile::SetupWithRotation(s32 kind, Vector *startPos, s32 startValue, s32 initValue, Vector *scale,
@@ -202,7 +202,7 @@ BOOL ModelProjectile::SetupWithRotation(s32 kind, Vector *startPos, s32 startVal
     mTimer = startValue;
     mInitValue = initValue;
     mPosRectId = GetContainingRectId(&mPos);
-    if (scale == 0) {
+    if (scale == NULL) {
         mScale.x = 0x1000;
         mScale.y = 0x1000;
         mScale.z = 0x1000;
@@ -211,7 +211,7 @@ BOOL ModelProjectile::SetupWithRotation(s32 kind, Vector *startPos, s32 startVal
         mScale.y = scale->y;
         mScale.z = scale->z;
     }
-    if (rotation == 0) {
+    if (rotation == NULL) {
         mRotation.mAngleX = 0;
         mRotation.mAngleY = 0;
         mRotation.mAngleZ = 0;
@@ -222,13 +222,13 @@ BOOL ModelProjectile::SetupWithRotation(s32 kind, Vector *startPos, s32 startVal
     }
     (this->*gKindSetupTable[mKind])();
     if (mKindModelIndex != -1) {
-        if (gModelProjectilePool->mKindModels[mKindModelIndex] == 0) {
+        if (gModelProjectilePool->mKindModels[mKindModelIndex] == NULL) {
             mPresent = 0;
-            return 0;
+            return FALSE;
         }
     }
     mPresent = 1;
-    return 1;
+    return TRUE;
 }
 
 void ModelProjectile::RemoveFromPool() {
@@ -256,7 +256,7 @@ BOOL ModelProjectile::SetDrawFunc(Unk020e73e0Fn newFunc) {
         mDrawFuncStep = 0;
         (this->*mDrawFunc)();
     }
-    return 1;
+    return TRUE;
 }
 
 void ModelProjectile::Update() {
@@ -277,7 +277,7 @@ BOOL ModelProjectile::SetCurrentFunc(Unk020e73e0Fn newFunc) {
         mCurrentFuncStep = 0;
         (this->*mCurrentFunc)();
     }
-    return 1;
+    return TRUE;
 }
 
 void ModelProjectile::UpdateVelocityY() {
@@ -318,13 +318,13 @@ ModelProjectilePool::ModelProjectilePool() {
     gModelProjectilePool = this;
     s32 i = 0;
     for (; i < 5; i++) {
-        mKindModels[i] = 0;
+        mKindModels[i] = NULL;
     }
-    mHeap = 0;
+    mHeap = NULL;
 }
 
 ModelProjectilePool::~ModelProjectilePool() {
-    gModelProjectilePool = 0;
+    gModelProjectilePool = NULL;
 }
 
 BOOL ModelProjectilePool::InitKindModels() {
@@ -361,11 +361,11 @@ BOOL ModelProjectilePool::InitKindModels() {
         SetCurrentHeap(previousHeap);
         if (isModelReady == 0) {
             delete *modelSlot;
-            *modelSlot = 0;
+            *modelSlot = NULL;
         }
     }
     AdjustHeap(mHeap);
-    return 1;
+    return TRUE;
 }
 
 BOOL ModelProjectilePool::AddWithDirection(s32 kind, Vector *startPos, s32 startValue, u8 direction, s32 scaleAddress) {
@@ -377,7 +377,7 @@ BOOL ModelProjectilePool::AddWithDirection(s32 kind, Vector *startPos, s32 start
         }
         projectile++;
     }
-    return 0;
+    return FALSE;
 }
 
 BOOL ModelProjectilePool::AddWithRotation(s32 kind, Vector *startPos, s32 startValue, s32 initValue, Vector *scale,
@@ -390,7 +390,7 @@ BOOL ModelProjectilePool::AddWithRotation(s32 kind, Vector *startPos, s32 startV
         }
         projectile++;
     }
-    return 0;
+    return FALSE;
 }
 
 void ModelProjectilePool::DrawModelProjectiles() {
@@ -423,14 +423,14 @@ void ModelProjectilePool::ReleaseKindModels() {
     s8 i = 0;
     KindModel **modelSlot = mKindModels;
     for (; i < 5; i++) {
-        if (*modelSlot != 0) {
+        if (*modelSlot != NULL) {
             delete *modelSlot;
-            *modelSlot = 0;
+            *modelSlot = NULL;
         }
         modelSlot++;
     }
     DeleteHeap(mHeap);
-    mHeap = 0;
+    mHeap = NULL;
 }
 
 void InitKindModelsInPool(void) {

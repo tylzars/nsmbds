@@ -11,8 +11,8 @@ static inline Vec3 *func_ov010_020e8168_inline(Vector *p) {
     return p;
 }
 
-static inline BOOL IsPlayerGiant(SlotPlayer *a) {
-    return a->mPower == SLOT_PLAYER_STATE_POWER_GIANT;
+static inline BOOL IsPlayerGiant(SlotPlayer *slotPlayer) {
+    return slotPlayer->mPower == SLOT_PLAYER_STATE_POWER_GIANT;
 }
 
 inline Vector::Vector() {}

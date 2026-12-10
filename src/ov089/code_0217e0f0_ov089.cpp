@@ -27,32 +27,32 @@ BOOL LoadSeesawNsbmd(void) {
 ProcessKindRecord gSeesawRecord = {{CreateSeesaw, 0xab, 0xd2}, LoadSeesawNsbmd};
 
 s32 Seesaw::TryCreateModelsOrLocateTexture() {
-    NNSG3dResFileHeader *v1 = FindSlotFileData(FILE_ENEMY_SEESAW_NSBMD);
-    return mSeesawNsbmd.InitModelRenderObject(v1, 0, 0) != 0;
+    NNSG3dResFileHeader *modelFileData = FindSlotFileData(FILE_ENEMY_SEESAW_NSBMD);
+    return mSeesawNsbmd.InitModelRenderObject(modelFileData, 0, 0) != 0;
 }
 
-BOOL Seesaw::SetCurrentFunc(Unk0217fbb4FnA newFunc, s32 b) {
+BOOL Seesaw::SetCurrentFunc(Unk0217fbb4FnA newFunc, s32 funcArgument) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
             mCurrentFuncStep = -1;
-            (this->*mCurrentFunc)(b);
+            (this->*mCurrentFunc)(funcArgument);
         }
         mCurrentFunc = newFunc;
         mCurrentFuncStep = 0;
-        (this->*mCurrentFunc)(b);
+        (this->*mCurrentFunc)(funcArgument);
     }
     return TRUE;
 }
 
-void Seesaw::AdvanceCurrentFunc(s32 a) {
-    (this->*mCurrentFunc)(a);
+void Seesaw::AdvanceCurrentFunc(s32 funcArgument) {
+    (this->*mCurrentFunc)(funcArgument);
 }
 
 BOOL Seesaw::TrySetAngleAccelerationFromRiders() {
     s32 result = 0;
     s32 acceleration = 0;
     LineAttachment *attachment = mLine.mFirstRider;
-    while (attachment != 0) {
+    while (attachment != NULL) {
         ReactiveObject *rider = attachment->mOwner;
         if (rider->mGroup == 1) {
             if (rider->mPos.x < mPos.x) {

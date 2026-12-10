@@ -26,7 +26,7 @@ BOOL LoadHojiroFiles() {
 
 BOOL Hojiro::SetCurrentFunc(Unk021799c0Fn *newFuncEntry) {
     if (mCurrentFuncEntry != newFuncEntry) {
-        if (mCurrentFuncEntry != 0) {
+        if (mCurrentFuncEntry != NULL) {
             mCurrentFuncStep = -1;
             (this->*(*mCurrentFuncEntry))();
         }
@@ -38,7 +38,7 @@ BOOL Hojiro::SetCurrentFunc(Unk021799c0Fn *newFuncEntry) {
 }
 
 void Hojiro::AdvanceCurrentFuncOrDefault() {
-    if (mCurrentFuncEntry == 0) {
+    if (mCurrentFuncEntry == NULL) {
         SetCurrentFunc(&gMoveBackAndForthFuncEntry);
     }
     (this->*(*mCurrentFuncEntry))();
@@ -61,8 +61,8 @@ void Hojiro::StartDefeatedFlight() {
 
 void Hojiro::ResolveContactWithPlayer(Collider *collider, ReactiveObject *otherObject) {
     SlotPlayer *player = (SlotPlayer *) otherObject;
-    BOOL e1 = player->mInvulnerableTimer != 0 || player->mSecondInvulnerableTimer != 0;
-    if (e1) {
+    BOOL isInvulnerable = player->mInvulnerableTimer != 0 || player->mSecondInvulnerableTimer != 0;
+    if (isInvulnerable) {
         return;
     }
     if (GetBlueShellSlideKind(otherObject) == 1) {
@@ -158,8 +158,8 @@ BOOL Hojiro::AdvanceVelocityAndTryReverse() {
     return FALSE;
 }
 
-void Hojiro::ReduceAnimationSpeed(s32 a) {
-    mAnimationSpeed -= a;
+void Hojiro::ReduceAnimationSpeed(s32 speedReduction) {
+    mAnimationSpeed -= speedReduction;
     if (mAnimationSpeed <= 0x1000) {
         mAnimationSpeed = 0x1000;
     }

@@ -184,7 +184,7 @@ Process *CreateBombhei() {
 BOOL LoadBombheiFiles() {
     AcquireHeapFileInActiveSlots(0xc70904d1, 0);
     AcquireHeapFileInActiveSlots(0xc70804d0, 0);
-    return 1;
+    return TRUE;
 }
 
 s32 Bombhei::TryCreateModelsOrLocateTexture() {
@@ -231,11 +231,11 @@ BOOL Bombhei::AdvanceMoveUntilWall(s32 handlerArg) {
         RefreshSideContactsByMove();
         if ((mMainTileContact.mContactFlags & (TILE_CONTACT_SIDE_RIGHT_MASK << mFacing)) != 0) {
             SetCurrentFunc(func_ov042_0214bcec_inline32(), 0);
-            return 1;
+            return TRUE;
         }
         mBombheiNsbmdAndNsbca.mFrameIndexCounter.AdvanceFrame();
     }
-    return 1;
+    return TRUE;
 }
 
 BOOL Bombhei::AdvanceFlipFacingAndRotate(s32 handlerArg) {
@@ -258,12 +258,12 @@ BOOL Bombhei::AdvanceFlipFacingAndRotate(s32 handlerArg) {
         s16 yaw = mRotation.mAngleY;
         if (yaw == gFacingAngleY[mFacing]) {
             SetCurrentFunc(mPrevFunc, 0);
-            return 1;
+            return TRUE;
         }
         mRotation.mAngleY = yaw + gYawPerCallByFacing[mFacing];
         mBombheiNsbmdAndNsbca.mFrameIndexCounter.AdvanceFrame();
     }
-    return 1;
+    return TRUE;
 }
 
 BOOL Bombhei::TryExpireFuse() {
@@ -299,11 +299,11 @@ BOOL Bombhei::AdvanceMoveAndCountFuse(s32 handlerArg) {
         }
         if (TryExpireFuse() != 0) {
             SetCurrentFunc(func_ov042_0214bcec_inline31(), 0);
-            return 1;
+            return TRUE;
         }
         mBombheiNsbmdAndNsbca.mFrameIndexCounter.AdvanceFrame();
     }
-    return 1;
+    return TRUE;
 }
 
 BOOL Bombhei::AdvanceSlideAndHalveAtWalls(s32 handlerArg) {
@@ -347,15 +347,15 @@ BOOL Bombhei::AdvanceSlideAndHalveAtWalls(s32 handlerArg) {
         }
         if (TryExpireFuse() != 0) {
             SetCurrentFunc(func_ov042_0214bcec_inline30(), 0);
-            return 1;
+            return TRUE;
         }
         if (mVelocity.x == 0) {
             SetCurrentFunc(func_ov042_0214bcec_inline29(), 0);
-            return 1;
+            return TRUE;
         }
         mBombheiNsbmdAndNsbca.mFrameIndexCounter.AdvanceFrame();
     }
-    return 1;
+    return TRUE;
 }
 
 void Bombhei::StartBeingCarried() {
@@ -390,13 +390,13 @@ BOOL Bombhei::AdvanceBeingCarriedState() {
             StartSoundId(SE_EMY_KAME_KERU, &mPos);
             AddScoreAtOffsetUnlessTwoSlots(1, 0, 0x18000, mOwnerSlot);
             StartDefeatedFlight(0, 0x3000, -0x300, 0);
-            return 1;
+            return TRUE;
         }
         mLastPlayerSlot = mOwnerSlot;
         StopBeingCarried();
         mBehaviorState = 0;
         SetCurrentFunc(func_ov042_0214bcec_inline28(), 0);
-        return 1;
+        return TRUE;
     }
     return ReactiveObject::AdvanceBeingCarriedState();
 }
@@ -407,7 +407,7 @@ BOOL Bombhei::AdvanceThrownReverseKeepSpeedState() {
         StopBeingThrown();
         mBehaviorState = 0;
         SetCurrentFunc(func_ov042_0214bcec_inline18(), 0);
-        return 1;
+        return TRUE;
     }
     return ReactiveObject::AdvanceThrownReverseKeepSpeedState();
 }
@@ -446,14 +446,14 @@ BOOL Bombhei::AdvanceMoveAndReverseAtWalls(s32 a) {
         }
         if (mVelocity.x == 0) {
             SetCurrentFunc(func_ov042_0214bcec_inline23(), 0);
-            return 1;
+            return TRUE;
         }
         if (TryExpireFuse() != 0) {
             SetCurrentFunc(func_ov042_0214bcec_inline25(), 0);
-            return 1;
+            return TRUE;
         }
     }
-    return 1;
+    return TRUE;
 }
 
 BOOL Bombhei::AdvanceExplodeAndBreakTiles(s32 a) {
@@ -473,7 +473,7 @@ BOOL Bombhei::AdvanceExplodeAndBreakTiles(s32 a) {
         mExplosionFrames = 0;
         mColliderStartTimer = 1;
         mCollider.mParams.mCategoryMask = 0;
-        mCollider.mParams.mContactCallback = 0;
+        mCollider.mParams.mContactCallback = NULL;
         mRotation.mAngleY = gFacingAngleY[mFacing];
         mPos.y = mPos.y + 0x8000;
         mCurrentFuncStep = mCurrentFuncStep + 1;
@@ -481,7 +481,7 @@ BOOL Bombhei::AdvanceExplodeAndBreakTiles(s32 a) {
         if (mColliderStartTimer != 0) {
             mColliderStartTimer = mColliderStartTimer - 1;
             if (mColliderStartTimer != 0) {
-                return 1;
+                return TRUE;
             }
             mCollider.mParams.mSecondCategory = 10;
             mCollider.mParams.mCategoryMask = mCollider.mParams.mCategoryMask | 0x1b3;
@@ -528,11 +528,11 @@ BOOL Bombhei::AdvanceExplodeAndBreakTiles(s32 a) {
         }
         mExplosionFrames = mExplosionFrames + 1;
         if (mExplosionFrames < 16) {
-            return 1;
+            return TRUE;
         }
         RequestEndAndAdjustEntry(1);
     }
-    return 1;
+    return TRUE;
 }
 
 BOOL Bombhei::AdvanceWhileCarried(s32 a) {
@@ -548,11 +548,11 @@ BOOL Bombhei::AdvanceWhileCarried(s32 a) {
         if (mIsCarried == 0) {
             mLastPlayerSlot = 0;
             SetCurrentFunc(func_ov042_0214bcec_inline22(), 0);
-            return 1;
+            return TRUE;
         }
         mBombheiNsbmdAndNsbca.mFrameIndexCounter.AdvanceFrame();
     }
-    return 1;
+    return TRUE;
 }
 
 BOOL Bombhei::AdvanceMoveFromParamVelocity(s32 a) {
@@ -580,12 +580,12 @@ BOOL Bombhei::AdvanceMoveFromParamVelocity(s32 a) {
     } else {
         if (mFirstTimer == 0) {
             SetCurrentFunc(func_ov042_0214bcec_inline19(), 0);
-            return 1;
+            return TRUE;
         }
         AdvancePosByVelocity();
         mBombheiNsbmdAndNsbca.mFrameIndexCounter.AdvanceFrame();
     }
-    return 1;
+    return TRUE;
 }
 
 void Bombhei::StartDefeatedFlight(s32 horizontalVelocity, s32 verticalVelocity, s32 verticalAcceleration, u8 d) {
@@ -751,13 +751,13 @@ BOOL Bombhei::AdvanceNormalState() {
     if (isCarriedFunc == 0) {
         RequestEndIfOutOfBounds(0);
     }
-    return 1;
+    return TRUE;
 }
 
 s32 Bombhei::DrawObject() {
     if (mIsCarried != 0) {
         Unk0214c758A *carrier = (Unk0214c758A *) FindObjectById(mCarrierObjectId);
-        if (carrier != 0) {
+        if (carrier != NULL) {
             Vector *carrierPosition = &carrier->mUnk_83c;
             mPos.x = carrierPosition->x;
             mPos.y = carrierPosition->y;
@@ -1027,18 +1027,18 @@ void ResolveSlidingContact(Collider *ownCollider, Collider *otherCollider) {
         if (other->mScoreKind == REACTIVE_OBJECT_SCORE_KIND_NO_SCORE) {
             return;
         }
-        u8 n = bomb->mChainCount;
-        if (n < 8) {
-            n = n + 1;
+        u8 chainCount = bomb->mChainCount;
+        if (chainCount < 8) {
+            chainCount = chainCount + 1;
         }
-        bomb->mChainCount = n;
+        bomb->mChainCount = chainCount;
         if (other->mScoreKind == 0) {
-            other->AddScoreAtOffsetUnlessTwoSlots(n, 0, 0x18000, bomb->mOwnerSlot);
+            other->AddScoreAtOffsetUnlessTwoSlots(chainCount, 0, 0x18000, bomb->mOwnerSlot);
         } else if (other->mScoreKind == 1) {
-            other->AddScoreAtOffset(n, 0, 0x18000, bomb->mOwnerSlot);
+            other->AddScoreAtOffset(chainCount, 0, 0x18000, bomb->mOwnerSlot);
         }
-        if (n < 8) {
-            StartSoundId(0x70 + n, &bomb->mPos);
+        if (chainCount < 8) {
+            StartSoundId(0x70 + chainCount, &bomb->mPos);
         } else {
             StartSoundId(SE_EMY_KAME_HIT_7, &bomb->mPos);
         }

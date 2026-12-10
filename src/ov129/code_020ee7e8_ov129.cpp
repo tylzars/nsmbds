@@ -65,14 +65,14 @@ s32 MultiPieceScene::TryInitOnCreate() {
     SetScreenGap(32);
     LoadMainBg3();
     LoadSubBg3();
-    void *v1 = LoadFileToHeapAndStoreCache(FILE_CARD_US_D_2D_MG_CARD_NCG_BIN);
-    void *v2 = LoadFileToHeapAndStoreCache(FILE_CARD_D_2D_MG_CARD_NCL_BIN);
-    UncompressToHalfwords(v1, SUB_OBJ_VRAM_PTR);
-    UncompressToHalfwords(v1, OBJ_VRAM_PTR);
-    GX_LoadOBJPltt(v2, 0, 256);
-    GXS_LoadOBJPltt(v2, 0, 256);
-    FreeBlockIfNotNull(v1);
-    FreeBlockIfNotNull(v2);
+    void *compressedFileData = LoadFileToHeapAndStoreCache(FILE_CARD_US_D_2D_MG_CARD_NCG_BIN);
+    void *paletteFileData = LoadFileToHeapAndStoreCache(FILE_CARD_D_2D_MG_CARD_NCL_BIN);
+    UncompressToHalfwords(compressedFileData, SUB_OBJ_VRAM_PTR);
+    UncompressToHalfwords(compressedFileData, OBJ_VRAM_PTR);
+    GX_LoadOBJPltt(paletteFileData, 0, 256);
+    GXS_LoadOBJPltt(paletteFileData, 0, 256);
+    FreeBlockIfNotNull(compressedFileData);
+    FreeBlockIfNotNull(paletteFileData);
     gMainDispcntFlags = 17;
     gSubDispcntFlags = 24;
     reg_G2_BG0CNT = (reg_G2_BG0CNT & ~3) | 1;
@@ -251,9 +251,9 @@ void MultiPieceScene::AdvanceSecondsAndPieces() {
                 BOOL areBothTouched;
                 if (mPlayerPieces[playerIndex].mFirstTouchedPiece != NULL &&
                     mPlayerPieces[playerIndex].mSecondTouchedPiece != NULL) {
-                    areBothTouched = 1;
+                    areBothTouched = TRUE;
                 } else {
-                    areBothTouched = 0;
+                    areBothTouched = FALSE;
                 }
                 if (areBothTouched == 0) {
                     mPlayerPieces[playerIndex].mActivePieceCountFixed = 81920;
@@ -269,9 +269,9 @@ void MultiPieceScene::AdvanceSecondsAndPieces() {
                     BOOL areBothOtherPiecesTouched;
                     if (otherPlayerPieces->mFirstTouchedPiece != NULL &&
                         otherPlayerPieces->mSecondTouchedPiece != NULL) {
-                        areBothOtherPiecesTouched = 1;
+                        areBothOtherPiecesTouched = TRUE;
                     } else {
-                        areBothOtherPiecesTouched = 0;
+                        areBothOtherPiecesTouched = FALSE;
                     }
                     if (areBothOtherPiecesTouched == 0) {
                         s32 isOpponent = 0;
@@ -572,38 +572,38 @@ BOOL MultiPiece::IsAdjacentWithSameKind(MultiPiece *otherPiece) {
                 rowDifference = -rowDifference;
             }
             if (rowDifference < 2) {
-                return 1;
+                return TRUE;
             }
         }
     }
-    return 0;
+    return FALSE;
 }
 
 BOOL MultiPiece::IsTouchedWhenReady() {
     if (mPlayerPieces->mIsEnded != 0) {
-        return 0;
+        return FALSE;
     }
     if (mPlayerPieces->mHasMatchingPair == 0) {
-        return 0;
+        return FALSE;
     }
     s32 playerIndex = mPlayerPieces->mPlayerIndex;
     if (mPlayerPieces->IsAnyPieceBusy() == 0) {
         BOOL isPointerDown;
         if (gTouchRecords[playerIndex].mDown != 0 && gTouchRecords[playerIndex].mDownChanged != 0) {
-            isPointerDown = 1;
+            isPointerDown = TRUE;
         } else {
-            isPointerDown = 0;
+            isPointerDown = FALSE;
         }
         if (isPointerDown != 0) {
             s32 penOffsetHorizontal = gTouchRecords[playerIndex].mX - (mPos.mX >> 12);
             s32 penOffsetVertical = gTouchRecords[playerIndex].mY - (mPos.mY >> 12);
             if (penOffsetHorizontal > 7 && penOffsetHorizontal < 40 && penOffsetVertical > 0 &&
                 penOffsetVertical < 49) {
-                return 1;
+                return TRUE;
             }
         }
     }
-    return 0;
+    return FALSE;
 }
 
 void MultiPiece::RemovePieceFromList() {
@@ -796,7 +796,7 @@ BOOL PlayerPieces::IsAnyPieceBusy() {
     }
     if (laidOutCount == limit) {
         if (mMovingPieceCount == 0) {
-            if (mFirstTouchedPiece == 0 || mSecondTouchedPiece == 0) {
+            if (mFirstTouchedPiece == NULL || mSecondTouchedPiece == NULL) {
                 result = 0;
             }
         }
@@ -813,7 +813,7 @@ BOOL PlayerPieces::IsEveryPieceReady() {
     }
     if (laidOutCount == limit) {
         if (mMovingPieceCount == 0) {
-            if (mFirstTouchedPiece == 0 || mSecondTouchedPiece == 0) {
+            if (mFirstTouchedPiece == NULL || mSecondTouchedPiece == NULL) {
                 isReady = 1;
             }
         }
@@ -822,17 +822,17 @@ BOOL PlayerPieces::IsEveryPieceReady() {
 }
 
 BOOL PlayerPieces::DoesAnyPiecePairMatch() {
-    for (MultiPiece *firstPiece = mFirstPiece; firstPiece != 0 && firstPiece->mSlotIndex < MULTI_PIECE_SLOT_COUNT;
+    for (MultiPiece *firstPiece = mFirstPiece; firstPiece != NULL && firstPiece->mSlotIndex < MULTI_PIECE_SLOT_COUNT;
          firstPiece = firstPiece->mNextPiece) {
         for (MultiPiece *secondPiece = firstPiece->mNextPiece;
-             secondPiece != 0 && secondPiece->mSlotIndex < MULTI_PIECE_SLOT_COUNT;
+             secondPiece != NULL && secondPiece->mSlotIndex < MULTI_PIECE_SLOT_COUNT;
              secondPiece = secondPiece->mNextPiece) {
             if (firstPiece->IsAdjacentWithSameKind(secondPiece) != 0) {
-                return 1;
+                return TRUE;
             }
         }
     }
-    return 0;
+    return FALSE;
 }
 
 void PlayerPieces::InitPiecesWithKindsOf(MultiPiece *sourcePieces, MultiPiece *pieces) {
@@ -852,8 +852,8 @@ void PlayerPieces::InitPiecesWithKindsOf(MultiPiece *sourcePieces, MultiPiece *p
         pieces[i].mPlayerPieces = this;
         pieces[i].InitWithSlotIndex(i);
     }
-    mFirstTouchedPiece = 0;
-    mSecondTouchedPiece = 0;
+    mFirstTouchedPiece = NULL;
+    mSecondTouchedPiece = NULL;
     mPairRemoveTimer = 0;
     mMovingPieceCount = 0;
     mActivePieceCountFixed = 0;
@@ -870,9 +870,9 @@ void PlayerPieces::InitPiecesWithKindsOf(MultiPiece *sourcePieces, MultiPiece *p
     if (mPiecesRemaining > 20) {
         mFirstReservePiece = &pieces[20];
     } else {
-        mFirstReservePiece = 0;
+        mFirstReservePiece = NULL;
     }
-    mFirstFlyingPiece = 0;
+    mFirstFlyingPiece = NULL;
     for (s16 i = 20; i < mPiecesRemaining - 1; i++) {
         pieces[i].LinkNextPiece(&pieces[i + 1]);
     }
@@ -897,8 +897,8 @@ void PlayerPieces::InitPiecesUntilPairExists(MultiPiece *pieces) {
             pieces[i].mPlayerPieces = this;
             pieces[i].InitWithSlotIndex(i);
         }
-        mFirstTouchedPiece = 0;
-        mSecondTouchedPiece = 0;
+        mFirstTouchedPiece = NULL;
+        mSecondTouchedPiece = NULL;
         mPairRemoveTimer = 0;
         mMovingPieceCount = 0;
         mActivePieceCountFixed = 0;
@@ -913,9 +913,9 @@ void PlayerPieces::InitPiecesUntilPairExists(MultiPiece *pieces) {
         if (mPiecesRemaining > 20) {
             mFirstReservePiece = &pieces[20];
         } else {
-            mFirstReservePiece = 0;
+            mFirstReservePiece = NULL;
         }
-        mFirstFlyingPiece = 0;
+        mFirstFlyingPiece = NULL;
         for (s16 i = firstReserveSlot; i < mPiecesRemaining - 1; i++) {
             pieces[i].LinkNextPiece(&pieces[i + 1]);
         }
@@ -943,7 +943,7 @@ u8 PlayerPieces::ComputeWeightedKindAndLowerCount() {
 
 void PlayerPieces::AddFlyingPiece(MultiPiece *piece) {
     piece->mPlayerPieces = this;
-    if (mFirstFlyingPiece == 0) {
+    if (mFirstFlyingPiece == NULL) {
         mFirstFlyingPiece = piece;
         mLastFlyingPiece = piece;
         return;
@@ -957,12 +957,12 @@ void PlayerPieces::AddPieceToReserve(MultiPiece *piece) {
     mPiecesToStartRemaining++;
     piece->InitWithSlotIndex(21);
     piece->mPlayerPieces = this;
-    if (mFirstReservePiece == 0) {
+    if (mFirstReservePiece == NULL) {
         mFirstReservePiece = piece;
         return;
     }
     MultiPiece *lastReservePiece = mFirstReservePiece;
-    while (lastReservePiece->mNextPiece != 0) {
+    while (lastReservePiece->mNextPiece != NULL) {
         lastReservePiece = lastReservePiece->mNextPiece;
     }
     lastReservePiece->LinkNextPiece(piece);
@@ -971,12 +971,12 @@ void PlayerPieces::AddPieceToReserve(MultiPiece *piece) {
 void PlayerPieces::AddReservePiecesToBoard() {
     MultiPiece *reservePiece;
     reservePiece = mFirstReservePiece;
-    if (reservePiece == 0) {
+    if (reservePiece == NULL) {
         return;
     }
     MultiPiece *lastPiece = mLastVisiblePiece;
     s32 lastSlotIndex;
-    if (lastPiece == 0) {
+    if (lastPiece == NULL) {
         reservePiece = mFirstReservePiece;
         lastSlotIndex = 0;
         reservePiece->RemovePieceFromList();
@@ -994,7 +994,7 @@ void PlayerPieces::AddReservePiecesToBoard() {
         MultiPiece *addedPiece;
         do {
             addedPiece = mFirstReservePiece;
-            if (addedPiece == 0) {
+            if (addedPiece == NULL) {
                 break;
             }
             hasAddedPiece = addedValue;
@@ -1013,7 +1013,7 @@ void PlayerPieces::AddReservePiecesToBoard() {
 
 void PlayerPieces::AdvancePieces() {
     MultiPiece *piece = mFirstPiece;
-    if (mFirstTouchedPiece != 0 && mSecondTouchedPiece != 0) {
+    if (mFirstTouchedPiece != NULL && mSecondTouchedPiece != NULL) {
         mPairRemoveTimer--;
         if (mPairRemoveTimer == 0) {
             if (mFirstTouchedPiece->mSlotIndex > mSecondTouchedPiece->mSlotIndex) {
@@ -1025,12 +1025,12 @@ void PlayerPieces::AdvancePieces() {
             mFirstTouchedPiece->StartFlyToReserve(mOtherPlayerPieces, 24);
             mSecondTouchedPiece->RemovePieceFromList();
             mSecondTouchedPiece->StartFlyToReserve(mOtherPlayerPieces, 24);
-            mSecondTouchedPiece = 0;
+            mSecondTouchedPiece = NULL;
             mFirstTouchedPiece = mSecondTouchedPiece;
             ApproachTargetValue(&mPiecesRemaining, 0, 2);
         }
         for (s16 i = 0; i < (mActivePieceCountFixed >> 12); i++, piece = piece->mNextPiece) {
-            if (piece == 0) {
+            if (piece == NULL) {
                 break;
             }
             if (piece->mState == 1) {
@@ -1044,7 +1044,7 @@ void PlayerPieces::AdvancePieces() {
         }
         ApproachTargetValue(&mActivePieceCountFixed, pieceLimit << 12, mActivePieceCountPerCall);
         for (s16 i = 0; i < (mActivePieceCountFixed >> 12); i++, piece = piece->mNextPiece) {
-            if (piece == 0) {
+            if (piece == NULL) {
                 break;
             }
             piece->AdvanceStateAtSlot(i);
@@ -1052,7 +1052,7 @@ void PlayerPieces::AdvancePieces() {
     }
     piece = mFirstFlyingPiece;
     s16 flyingSlotIndex = 21;
-    for (; piece != 0; piece = piece->mNextPiece) {
+    for (; piece != NULL; piece = piece->mNextPiece) {
         piece->AdvanceStateAtSlot(flyingSlotIndex);
     }
 }
@@ -1060,7 +1060,7 @@ void PlayerPieces::AdvancePieces() {
 void PlayerPieces::DrawVisiblePieces() {
     MultiPiece *piece = mLastVisiblePiece;
     for (s32 i = 0; i < 20; i++, piece = piece->mPrevPiece) {
-        if (piece == 0) {
+        if (piece == NULL) {
             break;
         }
         if (piece->mSpeedPerCall.mY > 0) {
@@ -1069,7 +1069,7 @@ void PlayerPieces::DrawVisiblePieces() {
     }
     piece = mLastVisiblePiece;
     for (s32 i = 0; i < 20; i++, piece = piece->mPrevPiece) {
-        if (piece == 0) {
+        if (piece == NULL) {
             break;
         }
         if (piece->mSpeedPerCall.mY == 0) {
@@ -1080,7 +1080,7 @@ void PlayerPieces::DrawVisiblePieces() {
 
 void PlayerPieces::DrawFlyingPieces() {
     MultiPiece *piece = mLastFlyingPiece;
-    while (piece != 0) {
+    while (piece != NULL) {
         piece->DrawIfShown();
         piece = piece->mPrevPiece;
     }
@@ -1088,14 +1088,14 @@ void PlayerPieces::DrawFlyingPieces() {
 
 BOOL PlayerPieces::RemoveLastVisiblePieceUnlessEmpty() {
     MultiPiece *lastPiece = mLastVisiblePiece;
-    if (lastPiece == 0) {
-        return 1;
+    if (lastPiece == NULL) {
+        return TRUE;
     }
     lastPiece->RemovePieceFromList();
     ApproachTargetValue(&mPiecesRemaining, 0, 1);
     lastPiece->StartFlyToReserve(this, 16);
     StartSound(NCS_SE_MGM_C_KUBARU);
-    return 0;
+    return FALSE;
 }
 
 MultiPiece::~MultiPiece() {}

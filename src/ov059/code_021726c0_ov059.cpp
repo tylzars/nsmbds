@@ -2,27 +2,27 @@
 #include "ov059/unk_types.h"
 #include "registers.h"
 
-static inline void func_ov059_021726c0_inline(s32 a, s32 b, s32 c) {
-    reg_G3_MTX_TRANS = a;
-    reg_G3_MTX_TRANS = b;
-    reg_G3_MTX_TRANS = c;
+static inline void func_ov059_021726c0_inline(s32 translationX, s32 translationY, s32 translationZ) {
+    reg_G3_MTX_TRANS = translationX;
+    reg_G3_MTX_TRANS = translationY;
+    reg_G3_MTX_TRANS = translationZ;
 }
 
-static inline void func_ov059_021726c0_inline_b(s32 a, s32 b, s32 c) {
-    reg_G3_MTX_SCALE = a;
-    reg_G3_MTX_SCALE = b;
-    reg_G3_MTX_SCALE = c;
+static inline void func_ov059_021726c0_inline_b(s32 scaleX, s32 scaleY, s32 scaleZ) {
+    reg_G3_MTX_SCALE = scaleX;
+    reg_G3_MTX_SCALE = scaleY;
+    reg_G3_MTX_SCALE = scaleZ;
 }
 
-s32 Unk0217472cA::func_ov059_0217277c(s32 a) {
-    mUnk_30 = a;
-    s32 v1 = MUL_FIXED12_ROUNDED((a >> 1) + 0x20000, 0x80);
+s32 Unk0217472cA::func_ov059_0217277c(s32 height) {
+    mUnk_30 = height;
+    s32 v1 = MUL_FIXED12_ROUNDED((height >> 1) + 0x20000, 0x80);
     mUnk_34 = v1;
     return MUL_FIXED12_ROUNDED(v1, 0x20000);
 }
 
-void Unk0217472cA::DrawAtPosition(Vector *a) {
-    func_ov059_021726c0_inline(a->x, a->y, a->z);
+void Unk0217472cA::DrawAtPosition(Vector *position) {
+    func_ov059_021726c0_inline(position->x, position->y, position->z);
     func_ov059_021726c0_inline_b(0x10000, 0x10000, 0x10000);
     s32 v1 = mUnk_30;
     reg_G3_DIF_AMB = ComputeWhiteToRedColor(v1) | 0x8000;

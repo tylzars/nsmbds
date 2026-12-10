@@ -34,8 +34,8 @@ static inline u32 func_020c14e0_inline1(void) {
     return (reg_GXS_DB_DISPCNT & 0x1f00) >> 8;
 }
 
-static inline void func_020c14e0_inline2(u32 a) {
-    reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | (a << 8);
+static inline void func_020c14e0_inline2(u32 displayControlBits) {
+    reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | (displayControlBits << 8);
 }
 
 static inline BOOL func_020c18f0_inline1(void) {
@@ -49,15 +49,15 @@ void StartScrollGrow(void) {
 
 // State 1: the progress counts up to 12 scrolling the sub BGs; at 12 they are hidden, offsets set, state advances.
 void AdvanceScrollGrowHideBgsSetOffsets(void) {
-    u32 v1;
+    u32 verticalScroll;
 
     if (gScrollProgress < 12) {
         gScrollProgress++;
         gSubBgScrollHorizontal = gScrollProgress * 250 / 12;
-        v1 = data_0203bd34 == 9 ? 4 : 0;
-        RequestSubBgScroll(0, gSubBgScrollHorizontal, v1);
-        RequestSubBgScroll(1, gSubBgScrollHorizontal, v1);
-        RequestSubBgScroll(2, gSubBgScrollHorizontal, v1);
+        verticalScroll = data_0203bd34 == 9 ? 4 : 0;
+        RequestSubBgScroll(0, gSubBgScrollHorizontal, verticalScroll);
+        RequestSubBgScroll(1, gSubBgScrollHorizontal, verticalScroll);
+        RequestSubBgScroll(2, gSubBgScrollHorizontal, verticalScroll);
         return;
     }
     if (data_0203bd34 == 9) {
@@ -256,15 +256,15 @@ void AdvanceRowOffsetsGrowThenWrite(void) {
 
 // The progress counts down to 0 scrolling the sub backgrounds back; at 0 the state is set to 0.
 void AdvanceScrollShrinkUntilZero(void) {
-    u32 v1;
+    u32 verticalScroll;
 
     if (gScrollProgress != 0) {
         gScrollProgress--;
         gSubBgScrollHorizontal = gScrollProgress * 250 / 12;
-        v1 = data_0203bd34 == 9 ? 4 : 0;
-        RequestSubBgScroll(0, gSubBgScrollHorizontal, v1);
-        RequestSubBgScroll(1, gSubBgScrollHorizontal, v1);
-        RequestSubBgScroll(2, gSubBgScrollHorizontal, v1);
+        verticalScroll = data_0203bd34 == 9 ? 4 : 0;
+        RequestSubBgScroll(0, gSubBgScrollHorizontal, verticalScroll);
+        RequestSubBgScroll(1, gSubBgScrollHorizontal, verticalScroll);
+        RequestSubBgScroll(2, gSubBgScrollHorizontal, verticalScroll);
     } else {
         gSelectionScreenState = 0;
     }

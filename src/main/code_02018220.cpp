@@ -64,30 +64,30 @@ const u16 gGlyphCodes[388] = {
 #pragma thumb on
 
 void InitTextRendering(void) {
-    s32 a;
-    void *b;
+    s32 lineBufferBlockCount;
+    void *lineBuffers;
     if (gRegionCode == 0x4a) {
-        a = 0x1d;
+        lineBufferBlockCount = 0x1d;
     } else {
-        a = 0x3c;
+        lineBufferBlockCount = 0x3c;
     }
-    b = func_02044a6c(a << 6);
-    gTopLineBuffer = (u32 *) b;
-    gBottomLineBuffer = PTR_AT(u32, b, a * 32);
+    lineBuffers = func_02044a6c(lineBufferBlockCount << 6);
+    gTopLineBuffer = (u32 *) lineBuffers;
+    gBottomLineBuffer = PTR_AT(u32, lineBuffers, lineBufferBlockCount * 32);
     gGlyphWidths = gGlyphWidthTable;
     FreeAndSetFontData(LoadFileToHeapAndStoreCache(FILE_MESSAGE_COMMON_USA_D_2D_MARIO_3DFONT_NCG_BIN));
     FreeAndSetTextData(LoadFileToHeapAndStoreCache(FILE_MESSAGE_COMMON_USA_MSG_DATA_BIN));
 }
 
 void FreeAndSetTextData(void *textData) {
-    if (gTextData != 0) {
+    if (gTextData != NULL) {
         FreeBlockIfNotNull(gTextData);
     }
     gTextData = textData;
 }
 
 void FreeAndSetFontData(void *fontData) {
-    if (gFontData != 0) {
+    if (gFontData != NULL) {
         FreeBlockIfNotNull(gFontData);
     }
     gFontData = fontData;
@@ -141,7 +141,7 @@ void ConvertTextToGlyphs(ParticipantInfo *text, Unk020188d0 *out) {
     s32 count;
     u8 width;
     s32 i;
-    if (text == 0) {
+    if (text == NULL) {
         out->mGlyphCount = 0;
         out->mPixelWidth = 0;
         return;
@@ -205,27 +205,27 @@ u32 GetTextWidth(u16 *text) {
     }
 }
 
-u32 GetCommandWidth(u16 *a) {
-    u16 c = a[1];
-    switch (a[0] >> 8) {
+u32 GetCommandWidth(u16 *command) {
+    u16 commandValue = command[1];
+    switch (command[0] >> 8) {
         case 1:
-            if (c == 1) {
-                Unk020188d0 d;
-                ParticipantInfo *e;
+            if (commandValue == 1) {
+                Unk020188d0 convertedText;
+                ParticipantInfo *participantInfo;
                 if (gParticipantInfos[gCommandRecordIndex].mIsFilled == 0) {
-                    e = 0;
+                    participantInfo = NULL;
                 } else {
-                    e = &gParticipantInfos[gCommandRecordIndex];
+                    participantInfo = &gParticipantInfos[gCommandRecordIndex];
                 }
-                ConvertTextToGlyphs(e, &d);
-                return d.mPixelWidth;
+                ConvertTextToGlyphs(participantInfo, &convertedText);
+                return convertedText.mPixelWidth;
             }
             return 0;
 
         case 2: {
-            u8 f = gCommandGlyphIndices[c];
-            u8 *s = gGlyphWidths;
-            return s[f] + (s + f)[1];
+            u8 firstGlyphIndex = gCommandGlyphIndices[commandValue];
+            u8 *glyphWidths = gGlyphWidths;
+            return glyphWidths[firstGlyphIndex] + (glyphWidths + firstGlyphIndex)[1];
         }
     }
 
@@ -255,30 +255,30 @@ u32 AppendLineGlyphs(u8 pixelOffset) {
     }
 }
 
-void AppendCommandGlyphs(u16 *a) {
-    u16 c = a[1];
-    switch (a[0] >> 8) {
+void AppendCommandGlyphs(u16 *command) {
+    u16 commandValue = command[1];
+    switch (command[0] >> 8) {
         case 1:
-            if (c == 1) {
-                Unk020188d0 d;
+            if (commandValue == 1) {
+                Unk020188d0 convertedText;
                 s32 i;
-                ParticipantInfo *e;
+                ParticipantInfo *participantInfo;
                 if (gParticipantInfos[gCommandRecordIndex].mIsFilled == 0) {
-                    e = 0;
+                    participantInfo = NULL;
                 } else {
-                    e = &gParticipantInfos[gCommandRecordIndex];
+                    participantInfo = &gParticipantInfos[gCommandRecordIndex];
                 }
-                ConvertTextToGlyphs(e, &d);
-                for (i = 0; i < d.mGlyphCount; i++) {
-                    AppendGlyph(d.mGlyphIndices[i], gGlyphMaskSelect);
+                ConvertTextToGlyphs(participantInfo, &convertedText);
+                for (i = 0; i < convertedText.mGlyphCount; i++) {
+                    AppendGlyph(convertedText.mGlyphIndices[i], gGlyphMaskSelect);
                 }
             }
             break;
 
         case 2: {
-            u8 f = gCommandGlyphIndices[c];
-            AppendGlyph(f, gGlyphMaskSelect);
-            AppendGlyph((u8) (f + 1), gGlyphMaskSelect);
+            u8 firstGlyphIndex = gCommandGlyphIndices[commandValue];
+            AppendGlyph(firstGlyphIndex, gGlyphMaskSelect);
+            AppendGlyph((u8) (firstGlyphIndex + 1), gGlyphMaskSelect);
             break;
         }
     }
@@ -325,130 +325,131 @@ void AppendGlyph(u32 glyph, u32 maskSelect) {
 
 void RenderTextToScreenMap(u32 textIndex, u16 tileOffset, u16 mapOffset, u32 alignment, u8 maskSelect) {
     u8 *f = (u8 *) gTextData + 0x20;
-    s32 m;
-    u16 n2;
+    s32 isTextEnd;
+    u16 lineWidthTiles;
     gTextPos = (u16 *) (*((u32 *) (f + textIndex * 8 + 16)) + (u32) (f + *((u32 *) (f + 4)) + 8));
     gRenderedTextIndex = textIndex;
     gGlyphMaskSelect = maskSelect;
     ClearScreenMapRows(gScreenMapAtOffset, gLineWidthTiles, gLineCount);
     do {
-        u32 h;
-        s32 l;
-        u16 *g;
+        u32 mapEntryValue;
+        s32 textWidth;
+        u16 *mapCursor;
         s32 j;
-        s32 k;
+        s32 startPixelOffset;
         MIi_CpuClear32(0, gTileData + (gFirstTextTileIndex + tileOffset << 5), gLineWidthTiles << 6);
-        g = gScreenMapAtOffset;
-        g += mapOffset;
-        h = gMapEntryBits | gFirstTextTileIndex + tileOffset;
+        mapCursor = gScreenMapAtOffset;
+        mapCursor += mapOffset;
+        mapEntryValue = gMapEntryBits | gFirstTextTileIndex + tileOffset;
         j = 0;
-        n2 = gLineWidthTiles;
-        for (; j < n2; j++) {
-            g[0] = h;
-            g[0x20] = h + n2;
-            g++;
-            h++;
+        lineWidthTiles = gLineWidthTiles;
+        for (; j < lineWidthTiles; j++) {
+            mapCursor[0] = mapEntryValue;
+            mapCursor[0x20] = mapEntryValue + lineWidthTiles;
+            mapCursor++;
+            mapEntryValue++;
         }
 
-        l = GetTextWidth(gTextPos);
+        textWidth = GetTextWidth(gTextPos);
         if (alignment == 1) {
-            k = gLineWidthTiles * 8 - l >> 1;
+            startPixelOffset = gLineWidthTiles * 8 - textWidth >> 1;
         } else {
-            k = 0;
+            startPixelOffset = 0;
         }
-        m = AppendLineGlyphs(k & 7);
-        f = gTileData + ((k >> 3) + (gFirstTextTileIndex + tileOffset) << 5);
-        j = l + (k & 7) + 7 >> 3 << 5;
+        isTextEnd = AppendLineGlyphs(startPixelOffset & 7);
+        f = gTileData + ((startPixelOffset >> 3) + (gFirstTextTileIndex + tileOffset) << 5);
+        j = textWidth + (startPixelOffset & 7) + 7 >> 3 << 5;
         MIi_CpuCopy32(gTopLineBuffer, f, j);
         f += gLineWidthTiles * 32;
         MIi_CpuCopy32(gBottomLineBuffer, f, j);
         tileOffset = tileOffset + gLineWidthTiles * 2;
         mapOffset = mapOffset + 0x40;
-    } while (m == 0);
+    } while (isTextEnd == 0);
     gTileCursor = tileOffset;
 }
 
 void ParticipantInfo::RenderTextToTiles(u8 *tiles, s32 widthTiles, u32 alignment, u32 maskSelect) {
-    Unk020188d0 f;
-    s32 g;
+    Unk020188d0 convertedText;
+    s32 startPixelOffset;
     s32 i;
-    u8 *h;
-    u32 j;
+    u8 *copyDestination;
+    u32 copySize;
     MIi_CpuClear32(0, tiles, widthTiles << 6);
-    ConvertTextToGlyphs(this, &f);
-    if (f.mGlyphCount != 0) {
+    ConvertTextToGlyphs(this, &convertedText);
+    if (convertedText.mGlyphCount != 0) {
         if (alignment == 1) {
-            g = (widthTiles * 8 - f.mPixelWidth) >> 1;
+            startPixelOffset = (widthTiles * 8 - convertedText.mPixelWidth) >> 1;
         } else {
-            g = 0;
+            startPixelOffset = 0;
         }
-        ResetGlyphBuffers(g & 7);
-        for (i = 0; i < f.mGlyphCount; i++) {
-            AppendGlyph(f.mGlyphIndices[i], maskSelect);
+        ResetGlyphBuffers(startPixelOffset & 7);
+        for (i = 0; i < convertedText.mGlyphCount; i++) {
+            AppendGlyph(convertedText.mGlyphIndices[i], maskSelect);
         }
-        h = tiles + ((g >> 3) << 5);
-        j = ((f.mPixelWidth + (g & 7) + 7) >> 3) << 5;
-        MIi_CpuCopy32(gTopLineBuffer, h, j);
-        h += widthTiles * 32;
-        MIi_CpuCopy32(gBottomLineBuffer, h, j);
+        copyDestination = tiles + ((startPixelOffset >> 3) << 5);
+        copySize = ((convertedText.mPixelWidth + (startPixelOffset & 7) + 7) >> 3) << 5;
+        MIi_CpuCopy32(gTopLineBuffer, copyDestination, copySize);
+        copyDestination += widthTiles * 32;
+        MIi_CpuCopy32(gBottomLineBuffer, copyDestination, copySize);
     }
 }
 
 void RenderEntryTextToScreenMap(u32 entryIndex, u16 mapOffset, s32 widthTiles, u32 alignment, u8 maskSelect) {
-    u16 *f;
-    u32 g;
+    u16 *mapCursor;
+    u32 mapEntryValue;
     s32 i;
-    ParticipantInfo *j;
+    ParticipantInfo *participantInfo;
     if (gParticipantInfos[entryIndex].mIsFilled == 0) {
-        j = 0;
+        participantInfo = NULL;
     } else {
-        j = &gParticipantInfos[entryIndex];
+        participantInfo = &gParticipantInfos[entryIndex];
     }
-    j->RenderTextToTiles(gTileData + (gFirstTextTileIndex + gTileCursor << 5), widthTiles, alignment, maskSelect);
-    f = gScreenMap + mapOffset;
-    g = gMapEntryBits | gFirstTextTileIndex + gTileCursor;
+    participantInfo->RenderTextToTiles(gTileData + (gFirstTextTileIndex + gTileCursor << 5), widthTiles, alignment,
+                                       maskSelect);
+    mapCursor = gScreenMap + mapOffset;
+    mapEntryValue = gMapEntryBits | gFirstTextTileIndex + gTileCursor;
     for (i = 0; i < widthTiles; i++) {
-        f[0] = g;
-        f[0x20] = g + widthTiles;
-        f++;
-        g++;
+        mapCursor[0] = mapEntryValue;
+        mapCursor[0x20] = mapEntryValue + widthTiles;
+        mapCursor++;
+        mapEntryValue++;
     }
     gTileCursor += widthTiles * 2;
 }
 
 void ParticipantInfo::RenderTextToObjVram(s32 destination, s32 slot, s32 alignment, u8 maskSelect) {
-    Unk020188d0 f;
-    ConvertTextToGlyphs(this, &f);
-    if (f.mGlyphCount != 0) {
-        s32 g;
+    Unk020188d0 convertedText;
+    ConvertTextToGlyphs(this, &convertedText);
+    if (convertedText.mGlyphCount != 0) {
+        s32 startPixelOffset;
         s32 i;
         s32 j;
-        u8 *p;
+        u8 *copyDestination;
         if (alignment == 1) {
-            g = (0x60 - f.mPixelWidth) >> 1;
+            startPixelOffset = (0x60 - convertedText.mPixelWidth) >> 1;
         } else {
-            g = 3;
+            startPixelOffset = 3;
         }
-        ResetGlyphBuffers(g & 7);
-        i = g >> 3;
+        ResetGlyphBuffers(startPixelOffset & 7);
+        i = startPixelOffset >> 3;
         gBufferIndex += (u32) i << 3;
-        for (i = 0; i < f.mGlyphCount; i++) {
-            AppendGlyph(f.mGlyphIndices[i], *(volatile u8 *) &maskSelect);
+        for (i = 0; i < convertedText.mGlyphCount; i++) {
+            AppendGlyph(convertedText.mGlyphIndices[i], *(volatile u8 *) &maskSelect);
         }
         if (destination != 1) {
-            p = OBJ_VRAM_U8 + (data_020267d4[slot] << 7);
+            copyDestination = OBJ_VRAM_U8 + (data_020267d4[slot] << 7);
             for (j = 0; j < 3; j++) {
-                MIi_CpuCopy32(gTopLineBuffer + j * 32, p, 0x80);
-                MIi_CpuCopy32(gBottomLineBuffer + j * 32, p + 0x80, 0x80);
-                p += 0x100;
+                MIi_CpuCopy32(gTopLineBuffer + j * 32, copyDestination, 0x80);
+                MIi_CpuCopy32(gBottomLineBuffer + j * 32, copyDestination + 0x80, 0x80);
+                copyDestination += 0x100;
             }
         }
         if (destination != 0) {
-            p = SUB_OBJ_VRAM_U8 + (data_020267d4[slot] << 7);
+            copyDestination = SUB_OBJ_VRAM_U8 + (data_020267d4[slot] << 7);
             for (j = 0; j < 3; j++) {
-                MIi_CpuCopy32(gTopLineBuffer + j * 32, p, 0x80);
-                MIi_CpuCopy32(gBottomLineBuffer + j * 32, p + 0x80, 0x80);
-                p += 0x100;
+                MIi_CpuCopy32(gTopLineBuffer + j * 32, copyDestination, 0x80);
+                MIi_CpuCopy32(gBottomLineBuffer + j * 32, copyDestination + 0x80, 0x80);
+                copyDestination += 0x100;
             }
         }
     }

@@ -151,9 +151,9 @@ Unk020b7a10Fn gParticleAdvanceFuncs[2] = {
     AdvanceBetweenPoints_inline(),
 };
 
-static inline BOOL AdvancePressedProgress_inline(TouchButton *param_0) {
-    if (param_0->mHandlerFunc == &TouchButton::AdvancePressedProgress) {
-        if (param_0->mProgress == param_0->mProgressEnd) {
+static inline BOOL AdvancePressedProgress_inline(TouchButton *touchButton) {
+    if (touchButton->mHandlerFunc == &TouchButton::AdvancePressedProgress) {
+        if (touchButton->mProgress == touchButton->mProgressEnd) {
             return TRUE;
         }
     }
@@ -191,7 +191,7 @@ static inline TouchButtonFn func_ov127_0209bbd8_inline() {
 void AddToParticlePool(s32 kind, s16 frames, PlaneVector *position, PlaneVector *velocityOrStartPos,
                        PlaneVector *gravityOrEndPos, void (*arrivalFunc)()) {
     s32 i;
-    if (position == 0) {
+    if (position == NULL) {
         return;
     }
     for (i = 0; i < 64; i++) {
@@ -209,11 +209,11 @@ void Particle::Start(s32 kind, s16 frames, PlaneVector *position, PlaneVector *v
     mTotalFrameCounts = mTimer;
     mPos.mX = position->mX;
     mPos.mY = position->mY;
-    if (velocityOrStartPos != 0) {
+    if (velocityOrStartPos != NULL) {
         mVelocityOrStartPos.mX = velocityOrStartPos->mX;
         mVelocityOrStartPos.mY = velocityOrStartPos->mY;
     }
-    if (gravityOrEndPos != 0) {
+    if (gravityOrEndPos != NULL) {
         mGravityOrEndPos.mX = gravityOrEndPos->mX;
         mGravityOrEndPos.mY = gravityOrEndPos->mY;
     }
@@ -236,7 +236,7 @@ void Particle::AdvanceWithDragAndGravity() {
 void Particle::AdvanceBetweenPoints() {
     s32 remainingFraction;
     s32 elapsedFraction;
-    if (ApproachTargetValueHalfword(&mTimer, 0, 1) && mArrivalFunc != 0) {
+    if (ApproachTargetValueHalfword(&mTimer, 0, 1) && mArrivalFunc != NULL) {
         mArrivalFunc();
     }
     remainingFraction = FX_Div(mTimer << 12, mTotalFrameCounts << 12);
@@ -540,22 +540,22 @@ void TouchButton::StartGrowThenPulseWithBurst() {
     if (func_0202334c(data_0208b61c->mKindNumber) == 0) {
         return;
     }
-    PlaneVector a;
-    a.mX = 0;
-    a.mY = -0x2000;
-    PlaneVector b;
-    b.mX = 0;
-    b.mY = -0x1800;
-    PlaneVector c;
-    c.mX = 0;
-    c.mY = -0x4000;
+    PlaneVector rotatingVelocity;
+    rotatingVelocity.mX = 0;
+    rotatingVelocity.mY = -0x2000;
+    PlaneVector baseVelocity;
+    baseVelocity.mX = 0;
+    baseVelocity.mY = -0x1800;
+    PlaneVector rotatingOffset;
+    rotatingOffset.mX = 0;
+    rotatingOffset.mY = -0x4000;
     PlaneVector center(mPos.mUnk_00 << 12, mPos.mUnk_02 << 12);
     static PlaneVector gravity(0, 0xc0);
     for (i = 0; i < 32; i++) {
-        PlaneVector position = ComputeSum(center, &c.mX);
-        Rotate(a, 0x800);
-        Rotate(c, 0x800);
-        PlaneVector velocity = ComputeSum(b, &a.mX);
+        PlaneVector position = ComputeSum(center, &rotatingOffset.mX);
+        Rotate(rotatingVelocity, 0x800);
+        Rotate(rotatingOffset, 0x800);
+        PlaneVector velocity = ComputeSum(baseVelocity, &rotatingVelocity.mX);
         u32 randomBits = AdvanceRandomState(&gTickSeededRandomState.mStateWord) & 0x7fffffff;
         AddToParticlePool(0, ((s32) ((randomBits >> 19) * 60) >> 12) + 90, &position, &velocity, &gravity, 0);
     }
@@ -907,22 +907,22 @@ void TouchButton::StartPulseWithBurst() {
     mProgressEnd = (mEntryCount + 1) << 14;
     mHandlerFunc = func_ov127_0209b6a8_inline();
     mDrawFunc = DrawEntriesPulse_inline();
-    PlaneVector a;
-    a.mX = 0;
-    a.mY = -0x2000;
-    PlaneVector b;
-    b.mX = 0;
-    b.mY = -0x1800;
-    PlaneVector c;
-    c.mX = 0;
-    c.mY = -0x4000;
+    PlaneVector rotatingVelocity;
+    rotatingVelocity.mX = 0;
+    rotatingVelocity.mY = -0x2000;
+    PlaneVector baseVelocity;
+    baseVelocity.mX = 0;
+    baseVelocity.mY = -0x1800;
+    PlaneVector rotatingOffset;
+    rotatingOffset.mX = 0;
+    rotatingOffset.mY = -0x4000;
     PlaneVector center(mPos.mUnk_00 << 12, mPos.mUnk_02 << 12);
     static PlaneVector gravity(0, 0xc0);
     for (i = 0; i < 32; i++) {
-        PlaneVector position = ComputeSum(center, &c.mX);
-        Rotate(a, 0x800);
-        Rotate(c, 0x800);
-        PlaneVector velocity = ComputeSum(b, &a.mX);
+        PlaneVector position = ComputeSum(center, &rotatingOffset.mX);
+        Rotate(rotatingVelocity, 0x800);
+        Rotate(rotatingOffset, 0x800);
+        PlaneVector velocity = ComputeSum(baseVelocity, &rotatingVelocity.mX);
         u32 randomBits = AdvanceRandomState(&gTickSeededRandomState.mStateWord) & 0x7fffffff;
         AddToParticlePool(0, ((s32) ((randomBits >> 19) * 60) >> 12) + 90, &position, &velocity, &gravity, 0);
     }
@@ -1174,7 +1174,7 @@ void TouchButton::Open(s32 kind, s32 column, s32 row, s32 screen, s32 priority, 
     Unk020a6d00 slotFirstTiles;
     s32 i;
 
-    secondaryVram = 0;
+    secondaryVram = NULL;
     if (gActiveScene->GetScreenMode() == 2) {
         primaryVram = OBJ_VRAM_U8;
     } else if (screen == 0) {
@@ -1197,10 +1197,10 @@ void TouchButton::Open(s32 kind, s32 column, s32 row, s32 screen, s32 priority, 
     switch (kind) {
         case 0:
             mUsesTwoTileSlots = 1;
-            if (primaryVram != 0) {
+            if (primaryVram != NULL) {
                 UncompressToHalfwords(gKindChars[kind], primaryVram + 0x6000);
             }
-            if (secondaryVram != 0) {
+            if (secondaryVram != NULL) {
                 UncompressToHalfwords(gKindChars[kind], secondaryVram + 0x6000);
             }
             mFirstTileSlot = 1;
@@ -1230,10 +1230,10 @@ void TouchButton::Open(s32 kind, s32 column, s32 row, s32 screen, s32 priority, 
         case 46:
             mUsesTwoTileSlots = 1;
             if (IsTileSlotInUse(screen, 0) == 0) {
-                if (primaryVram != 0) {
+                if (primaryVram != NULL) {
                     UncompressToHalfwords(gKindChars[kind], primaryVram + 0x7000);
                 }
-                if (secondaryVram != 0) {
+                if (secondaryVram != NULL) {
                     UncompressToHalfwords(gKindChars[kind], secondaryVram + 0x7000);
                 }
                 mFirstTileSlot = 0;
@@ -1246,10 +1246,10 @@ void TouchButton::Open(s32 kind, s32 column, s32 row, s32 screen, s32 priority, 
             if (IsTileSlotInUse(screen, 2) != 0) {
                 return;
             }
-            if (primaryVram != 0) {
+            if (primaryVram != NULL) {
                 UncompressToHalfwords(gKindChars[kind], primaryVram + 0x6000);
             }
-            if (secondaryVram != 0) {
+            if (secondaryVram != NULL) {
                 UncompressToHalfwords(gKindChars[kind], secondaryVram + 0x6000);
             }
             mFirstTileSlot = 1;
@@ -1259,10 +1259,10 @@ void TouchButton::Open(s32 kind, s32 column, s32 row, s32 screen, s32 priority, 
         default:
             mUsesTwoTileSlots = 0;
             if (IsTileSlotInUse(screen, 1) == 0) {
-                if (primaryVram != 0) {
+                if (primaryVram != NULL) {
                     UncompressToHalfwords(gKindChars[kind], primaryVram + 0x6000);
                 }
-                if (secondaryVram != 0) {
+                if (secondaryVram != NULL) {
                     UncompressToHalfwords(gKindChars[kind], secondaryVram + 0x6000);
                 }
                 mFirstTileSlot = 1;
@@ -1270,10 +1270,10 @@ void TouchButton::Open(s32 kind, s32 column, s32 row, s32 screen, s32 priority, 
                 break;
             }
             if (IsTileSlotInUse(screen, 2) == 0) {
-                if (primaryVram != 0) {
+                if (primaryVram != NULL) {
                     UncompressToHalfwords(gKindChars[kind], primaryVram + 0x6800);
                 }
-                if (secondaryVram != 0) {
+                if (secondaryVram != NULL) {
                     UncompressToHalfwords(gKindChars[kind], secondaryVram + 0x6800);
                 }
                 mFirstTileSlot = 2;
@@ -1283,10 +1283,10 @@ void TouchButton::Open(s32 kind, s32 column, s32 row, s32 screen, s32 priority, 
             if (IsTileSlotInUse(screen, 0) != 0) {
                 return;
             }
-            if (primaryVram != 0) {
+            if (primaryVram != NULL) {
                 UncompressToHalfwords(gKindChars[kind], primaryVram + 0x7000);
             }
-            if (secondaryVram != 0) {
+            if (secondaryVram != NULL) {
                 UncompressToHalfwords(gKindChars[kind], secondaryVram + 0x7000);
             }
             mFirstTileSlot = 0;

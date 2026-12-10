@@ -220,7 +220,7 @@ BOOL LoadTogezoPaipoAndShellFiles(void) {
     AcquireHeapFileInActiveSlots(0xc71005ec, 0);
     AcquireHeapFileInActiveSlots(0xc70c05b0, 0);
     AcquireHeapFileInActiveSlots(0xc70e05ea, 0);
-    return 1;
+    return TRUE;
 }
 
 s32 Togezo::TryCreateModelsOrLocateTexture() {
@@ -291,9 +291,9 @@ BOOL Togezo::AdvanceUntilNotCarried() {
         mMainTileContact.SetBoundsFromObject(this, &mTopBounds, &mUndersideBounds, &mSideBounds, 0);
         mPos.z = 0x80000;
         SetCurrentFunc(func_ov042_0214e308_inline38());
-        return 1;
+        return TRUE;
     }
-    return 1;
+    return TRUE;
 }
 
 BOOL Togezo::AdvanceRollAndReflect() {
@@ -374,7 +374,7 @@ BOOL Togezo::AdvanceRollAndReflect() {
                 if (mIsInFlaggedTileOrBelowLimit == 0 && mFlaggedTileEntrancesRemaining == 0 && (mUnk_08 & 0x10) == 0) {
                     mVelocity.y = 0x2000;
                     SetCurrentFunc(GetRotatePitchUpFunc());
-                    return 1;
+                    return TRUE;
                 }
             } else if (mHasUsedSavedFacing == 0 && mVelocity.y == 0 && mFirstTimer == 0) {
                 if ((mUnk_08 & 0x10) != 0) {
@@ -384,7 +384,7 @@ BOOL Togezo::AdvanceRollAndReflect() {
                 } else {
                     mVelocity.y = 0x2000;
                     SetCurrentFunc(func_ov042_0214e308_inline36());
-                    return 1;
+                    return TRUE;
                 }
                 mHasUsedSavedFacing = mHasUsedSavedFacing + 1;
             }
@@ -406,7 +406,7 @@ BOOL Togezo::AdvanceRollAndReflect() {
         }
         mRotation.mAngleX = mRotation.mAngleX + pitchPerCall;
     }
-    return 1;
+    return TRUE;
 }
 
 BOOL Togezo::AdvanceMoveUntilWallOrTile() {
@@ -442,7 +442,7 @@ BOOL Togezo::AdvanceMoveUntilWallOrTile() {
                 mVelocity.y = 0x2000;
                 mTimer = 10;
                 SetCurrentFunc(func_ov042_0214e308_inline35());
-                return 1;
+                return TRUE;
             }
             TogezoFn rotateUpFunc = func_ov042_0214e308_inline34();
             BOOL cameFromRotateUp = mPrevFunc == rotateUpFunc;
@@ -451,17 +451,17 @@ BOOL Togezo::AdvanceMoveUntilWallOrTile() {
                     mVelocity.x = gVelocityXByParamBitAndFacing[(mUnk_08 & 0x100) >> 8][mFacing];
                 } else {
                     SetCurrentFunc(func_ov042_0214e308_inline33());
-                    return 1;
+                    return TRUE;
                 }
             }
         }
         if (IsInFlaggedTileOrBelowLimit(mPos.x, mPos.y + 0x6000, 0, -1) != 0) {
             SetCurrentFunc(func_ov042_0214e308_inline32());
-            return 1;
+            return TRUE;
         }
         if ((mMainTileContact.mContactFlags & (TILE_CONTACT_SIDE_RIGHT_MASK << mFacing)) != 0) {
             SetCurrentFunc(func_ov042_0214e308_inline31());
-            return 1;
+            return TRUE;
         }
         if (mTimer != 0) {
             if ((mMainTileContact.mContactFlags & TILE_CONTACT_TOP_MASK) == 0) {
@@ -471,13 +471,13 @@ BOOL Togezo::AdvanceMoveUntilWallOrTile() {
             mTogezoNsbmdAndNsbca.mFrameIndexCounter.AdvanceFrame();
         }
     }
-    return 1;
+    return TRUE;
 }
 
 BOOL Togezo::AdvanceRecoveryCountdown() {
     if (mRecoveryHoldRemaining != 0) {
         mRecoveryHoldRemaining = mRecoveryHoldRemaining - 1;
-        return 0;
+        return FALSE;
     }
     mCounter = mCounter - 1;
     if ((u32) mCounter < 0x60) {
@@ -488,10 +488,10 @@ BOOL Togezo::AdvanceRecoveryCountdown() {
             mRotation.mAngleX = *(u16 *) ((u8 *) gRecoveryPitchOffsets + (mCounter & 2));
         }
         if (mCounter == 0) {
-            return 1;
+            return TRUE;
         }
     }
-    return 0;
+    return FALSE;
 }
 
 BOOL Togezo::AdvanceUpsideDownUntilRecovered() {
@@ -529,7 +529,7 @@ BOOL Togezo::AdvanceUpsideDownUntilRecovered() {
         }
         if (IsInFlaggedTileOrBelowLimit(mPos.x, mPos.y + 0x6000, 0, -1) != 0) {
             SetCurrentFunc(func_ov042_0214e308_inline29());
-            return 1;
+            return TRUE;
         }
         if (AdvanceRecoveryCountdown() != 0) {
             mFacing = GetNearestHorizontalSignBit(this, &mPos);
@@ -537,10 +537,10 @@ BOOL Togezo::AdvanceUpsideDownUntilRecovered() {
             mRotation.mAngleX = 0;
             mVelocity.x = gVelocityXByParamBitAndFacing[(mUnk_08 & 0x100) >> 8][mFacing];
             SetCurrentFunc(func_ov042_0214e308_inline25());
-            return 1;
+            return TRUE;
         }
     }
-    return 1;
+    return TRUE;
 }
 
 BOOL Togezo::AdvanceMoveAlongCeiling() {
@@ -558,7 +558,7 @@ BOOL Togezo::AdvanceMoveAlongCeiling() {
             SlotPlayer *firstNearestObject = FindNearestSlotObject(&firstNearestOffset.mX, &firstNearestOffset.mY);
             if (mMainTileContact.RefreshContactFlags(0) == 0) {
                 StartSlideFromStriker((ReactiveObject *) firstNearestObject);
-                return 1;
+                return TRUE;
             }
         }
         mVelocity.x = gVelocityXByParamBitAndFacing[(mUnk_08 & 0x100) >> 8][mFacing];
@@ -578,7 +578,7 @@ BOOL Togezo::AdvanceMoveAlongCeiling() {
         if (((eventBits & 10) != 0 && ((1 << mContainingRectId) & data_ov000_020ca2c4[0]) != 0) ||
             ((eventBits & 20) != 0 && ((1 << mContainingRectId) & data_ov000_020ca2c4[1]) != 0)) {
             StartKnockedUpward();
-            return 1;
+            return TRUE;
         }
         AdvanceVelocityY();
         AdvancePositionByAngle();
@@ -588,31 +588,31 @@ BOOL Togezo::AdvanceMoveAlongCeiling() {
         }
         if (IsInFlaggedTileOrBelowLimit(mPos.x, mPos.y + 0x6000, 0, -1) != 0) {
             SetCurrentFunc(func_ov042_0214e308_inline27());
-            return 1;
+            return TRUE;
         }
         mIsFlippingFacing = 0;
         if (RefreshSideContactsByMove() != 0) {
             mVerticalAcceleration = 0;
             mIsFlippingFacing = 1;
             SetCurrentFunc(func_ov042_0214e308_inline28());
-            return 1;
+            return TRUE;
         }
         if (contactFlags == 0) {
             mVelocity.y = 0;
             mVerticalAcceleration = 0;
             mIsFlippingFacing = 1;
             SetCurrentFunc(func_ov042_0214e308_inline24());
-            return 1;
+            return TRUE;
         }
         PlaneVector secondNearestOffset;
         SlotPlayer *secondNearestObject = FindNearestSlotObject(&secondNearestOffset.mX, &secondNearestOffset.mY);
         if (secondNearestOffset.mX > -0x40 && secondNearestOffset.mX < 0x40) {
             StartSlideFromStriker((ReactiveObject *) secondNearestObject);
-            return 1;
+            return TRUE;
         }
         mTogezoNsbmdAndNsbca.mFrameIndexCounter.AdvanceFrame();
     }
-    return 1;
+    return TRUE;
 }
 
 void Togezo::StartSlideFromStriker(ReactiveObject *striker) {
@@ -662,9 +662,9 @@ BOOL Togezo::AdvanceThrownReverseKeepSpeedState() {
         StopBeingThrown();
         mBehaviorState = 0;
         SetCurrentFunc(func_ov042_0214e308_inline7());
-        return 1;
+        return TRUE;
     }
-    return 1;
+    return TRUE;
 }
 
 BOOL Togezo::AdvanceSlideState() {
@@ -673,7 +673,7 @@ BOOL Togezo::AdvanceSlideState() {
         StopSlide();
         mBehaviorState = 0;
         SetCurrentFunc(GetRotatePitchDownFunc());
-        return 1;
+        return TRUE;
     }
     if (mTargetVelocity.x == 0 && (mMainTileContact.mContactFlags & TILE_CONTACT_TOP_MASK) != 0) {
         mFlaggedTileEntrancesRemaining = 2;
@@ -681,7 +681,7 @@ BOOL Togezo::AdvanceSlideState() {
         mTargetVelocity.x = mVelocity.x;
         mMainTileContact.SetBoundsFromObject(this, &mTopBounds, &mUndersideBounds, &mSideBounds, 0);
     }
-    return 1;
+    return TRUE;
 }
 
 void Togezo::StartSlide() {
@@ -736,7 +736,7 @@ BOOL Togezo::AdvanceBeingCarriedState() {
             StartSoundId(SE_EMY_KAME_KERU, &mPos);
             AddScoreAtOffsetUnlessTwoSlots(1, 0, 0x18000, mOwnerSlot);
             StartDefeatedFlight(0, 0x3000, -0x300, 0);
-            return 1;
+            return TRUE;
         }
         StopBeingCarried();
         mBehaviorState = 0;
@@ -745,7 +745,7 @@ BOOL Togezo::AdvanceBeingCarriedState() {
         mRotation.mAngleX = 0;
         mVelocity.x = gVelocityXByParamBitAndFacing[(mUnk_08 & 0x100) >> 8][mFacing];
         SetCurrentFunc(func_ov042_0214e308_inline17());
-        return 1;
+        return TRUE;
     }
     return ReactiveObject::AdvanceBeingCarriedState();
 }
@@ -787,7 +787,7 @@ BOOL Togezo::AdvanceFlipFacingAndRotateYaw() {
             if (((eventBits & 10) != 0 && ((1 << mContainingRectId) & data_ov000_020ca2c4[0]) != 0) ||
                 ((eventBits & 20) != 0 && ((1 << mContainingRectId) & data_ov000_020ca2c4[1]) != 0)) {
                 StartKnockedUpward();
-                return 1;
+                return TRUE;
             }
             mVelocity.y = 0;
             AdvancePositionByAngle();
@@ -799,14 +799,14 @@ BOOL Togezo::AdvanceFlipFacingAndRotateYaw() {
             }
             if (IsInFlaggedTileOrBelowLimit(mPos.x, mPos.y + 0x6000, 0, -1) != 0) {
                 SetCurrentFunc(func_ov042_0214e308_inline16());
-                return 1;
+                return TRUE;
             }
             Unk02151a7c endYaws = gEndYawByFacing;
             mRotation.mAngleY = mRotation.mAngleY + gYawPerCallByParamBitAndFacing[(mUnk_08 & 0x100) >> 8][mFacing];
             if (mRotation.mAngleY == endYaws.mUnk_00[mFacing]) {
                 mVelocity.x = gVelocityXByParamBitAndFacing[(mUnk_08 & 0x100) >> 8][mFacing];
                 SetCurrentFunc(func_ov042_0214e308_inline14());
-                return 1;
+                return TRUE;
             }
         } else {
             AdvanceVelocityY();
@@ -823,17 +823,17 @@ BOOL Togezo::AdvanceFlipFacingAndRotateYaw() {
             }
             if (IsInFlaggedTileOrBelowLimit(mPos.x, mPos.y + 0x6000, 0, -1) != 0) {
                 SetCurrentFunc(func_ov042_0214e308_inline13());
-                return 1;
+                return TRUE;
             }
             mRotation.mAngleY = mRotation.mAngleY + gYawPerCallByParamBitAndFacing[(mUnk_08 & 0x100) >> 8][mFacing];
             if (mRotation.mAngleY == gFacingAngleY[mFacing]) {
                 mVelocity.x = gVelocityXByParamBitAndFacing[(mUnk_08 & 0x100) >> 8][mFacing];
                 SetCurrentFunc(func_ov042_0214e308_inline10());
-                return 1;
+                return TRUE;
             }
         }
     }
-    return 1;
+    return TRUE;
 }
 
 BOOL Togezo::AdvanceRotatePitchDown() {
@@ -902,10 +902,10 @@ BOOL Togezo::AdvanceRotatePitchDown() {
         mRotation.mAngleX = pitch - 0x800;
         if (mCounter == 0) {
             SetCurrentFunc(GetRollAndReflectFunc());
-            return 1;
+            return TRUE;
         }
     }
-    return 1;
+    return TRUE;
 }
 
 BOOL Togezo::AdvanceRotatePitchUp() {
@@ -928,7 +928,7 @@ BOOL Togezo::AdvanceRotatePitchUp() {
         RefreshSideContactsByMove();
         if (IsInFlaggedTileOrBelowLimit(mPos.x, mPos.y + 0x6000, 0, -1) != 0) {
             SetCurrentFunc(func_ov042_0214e308_inline26());
-            return 1;
+            return TRUE;
         }
         DecayVelocityOnGround(0x300, 0x1000, 0x800);
         if ((mMainTileContact.mContactFlags & TILE_CONTACT_UNDERSIDE_MASK) != 0) {
@@ -945,10 +945,10 @@ BOOL Togezo::AdvanceRotatePitchUp() {
         mRotation.mAngleX = pitch + 0xc00;
         if ((u32) mCounter > 0x8000) {
             SetCurrentFunc(func_ov042_0214e308_inline30());
-            return 1;
+            return TRUE;
         }
     }
-    return 1;
+    return TRUE;
 }
 
 s32 Togezo::TryInitOnCreate() {
@@ -1071,12 +1071,12 @@ BOOL Togezo::AdvanceNormalState() {
     if (IsPushedIntoSurface() != 0) {
         AddScoreAtOffsetUnlessTwoSlots(1, 0, 0x18000, 0);
         BurstAndRequestEnd();
-        return 1;
+        return TRUE;
     }
     if (mModelKind == 1) {
         if (TryCreateEmittersAtEndPos(&mPos) != 0) {
             BurstAndRequestEnd();
-            return 1;
+            return TRUE;
         }
         probePos.x = mPos.x;
         probePos.y = mPos.y;
@@ -1094,7 +1094,7 @@ BOOL Togezo::AdvanceNormalState() {
         RequestEndIfOutOfBounds(0);
     }
     mUnk_614 = gSurfaceHeights[gCurrentSlot];
-    return 1;
+    return TRUE;
 }
 
 void Togezo::ResetToKindZero() {
@@ -1174,14 +1174,14 @@ void Togezo::ResolveContactWithPlayer(Collider *ownCollider, ReactiveObject *oth
 s32 Togezo::DrawObject() {
     if (mIsCarried != 0) {
         Unk0214e308B *carrier = (Unk0214e308B *) FindObjectById(mFirstCarrierObjectId);
-        if (carrier != 0) {
+        if (carrier != NULL) {
             Vector *firstCarrierPos = &carrier->mUnk_59c;
             mPos.x = firstCarrierPos->x;
             mPos.y = firstCarrierPos->y;
             mPos.z = firstCarrierPos->z;
         } else {
             carrier = (Unk0214e308B *) FindObjectById(mSecondCarrierObjectId);
-            if (carrier != 0) {
+            if (carrier != NULL) {
                 Vector *secondCarrierPos = &carrier->mUnk_4c8;
                 mPos.x = secondCarrierPos->x;
                 mPos.y = secondCarrierPos->y;
@@ -1255,7 +1255,7 @@ s32 Togezo::Release() {
     s32 i;
     for (i = 0; i < GetSlotCount(); i++) {
         SlotPlayer *slotObject = GetObjectBySlot(i);
-        if (slotObject != 0 && slotObject->mLinkedObject == this) {
+        if (slotObject != NULL && slotObject->mLinkedObject == this) {
             TryUnlinkObject(slotObject, this);
         }
     }
@@ -1374,9 +1374,9 @@ BOOL Togezo::TryResolveContactAndSetFacing(ReactiveObject *otherObject) {
             mVelocity.x = -mVelocity.x;
             mTargetVelocity.x = -mTargetVelocity.x;
         }
-        return 1;
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
 BOOL Togezo::IsOutsideView() {
@@ -1388,9 +1388,9 @@ BOOL Togezo::IsOutsideView() {
     mIsHidden = 0;
     if (IsBoundsOutsideView(&mPos, &viewRect, (s8) gCurrentSlot) != 0) {
         mIsHidden = 1;
-        return 0;
+        return FALSE;
     }
-    return 0;
+    return FALSE;
 }
 
 Process *CreateWithMaskedParam(Vector *pos, u32 param) {

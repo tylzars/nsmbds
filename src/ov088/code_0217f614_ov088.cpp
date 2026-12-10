@@ -50,21 +50,21 @@ s32 ShiftingLift::TryCreateModelsOrLocateTexture() {
     return mDrawer.mTextureHolder.TryLocateBLiftTexture();
 }
 
-BOOL ShiftingLift::SetCurrentFunc(Unk021822f4FnA newFunc, s32 b) {
+BOOL ShiftingLift::SetCurrentFunc(Unk021822f4FnA newFunc, s32 funcArgument) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
             mCurrentFuncStep = -1;
-            (this->*mCurrentFunc)(b);
+            (this->*mCurrentFunc)(funcArgument);
         }
         mCurrentFunc = newFunc;
         mCurrentFuncStep = 0;
-        (this->*mCurrentFunc)(b);
+        (this->*mCurrentFunc)(funcArgument);
     }
     return TRUE;
 }
 
-void ShiftingLift::AdvanceCurrentFunc(s32 a) {
-    (this->*mCurrentFunc)(a);
+void ShiftingLift::AdvanceCurrentFunc(s32 funcArgument) {
+    (this->*mCurrentFunc)(funcArgument);
 }
 
 s32 ShiftingLift::ScanRidersAndDefeatGroupTwo(s32 *offsetSum, s32 *diveFlag, s32 *contactFlags) {
@@ -74,7 +74,7 @@ s32 ShiftingLift::ScanRidersAndDefeatGroupTwo(s32 *offsetSum, s32 *diveFlag, s32
     *contactFlags = 0;
     u8 diveTimer = mDiveTimer;
     LineAttachment *attachment = mLine.mFirstRider;
-    if (attachment != 0) {
+    if (attachment != NULL) {
         do {
             ReactiveObject *owner = attachment->mOwner;
             if (owner->mGroup == 1) {
@@ -103,7 +103,7 @@ s32 ShiftingLift::ScanRidersAndDefeatGroupTwo(s32 *offsetSum, s32 *diveFlag, s32
                 }
             }
             attachment = attachment->mNextObject;
-        } while (attachment != 0);
+        } while (attachment != NULL);
     }
     if (diveTimer != 0) {
         mDiveTimer = diveTimer - 1;
@@ -115,15 +115,15 @@ void ShiftingLift::AdvanceRotationToward(s16 targetAngle) {
     s16 angle = mRotation.mAngleZ;
     s16 newAngle;
     if ((s16) (targetAngle - angle) < 0) {
-        s16 v3 = angle - 0x100;
-        newAngle = v3;
-        if ((s16) (targetAngle - v3) > 0) {
+        s16 steppedAngle = angle - 0x100;
+        newAngle = steppedAngle;
+        if ((s16) (targetAngle - steppedAngle) > 0) {
             newAngle = targetAngle;
         }
     } else {
-        s16 v3 = angle + 0x100;
-        newAngle = v3;
-        if ((s16) (targetAngle - v3) < 0) {
+        s16 steppedAngle = angle + 0x100;
+        newAngle = steppedAngle;
+        if ((s16) (targetAngle - steppedAngle) < 0) {
             newAngle = targetAngle;
         }
     }
@@ -348,7 +348,7 @@ BOOL ShiftingLift::AdvanceNormalState() {
     }
     if (mLifetimeKind != 0 && mLifetimeRemaining <= 0) {
         RequestEnd();
-        if (mEntryFlagsPointer != 0) {
+        if (mEntryFlagsPointer != NULL) {
             *mEntryFlagsPointer = 0;
         }
         return TRUE;
@@ -402,7 +402,7 @@ void ReactiveObject::DefeatAndAddScore() {
     mDefeated = 1;
     for (s32 i = 0; i < GetSlotCount(); i++) {
         SlotPlayer *player = GetObjectBySlot(i);
-        if (player != 0 && player->mLinkedObject == this) {
+        if (player != NULL && player->mLinkedObject == this) {
             TryUnlinkObject(player, this);
         }
     }

@@ -35,8 +35,8 @@ BOOL LoadFingerTargetObjVramFiles(void) {
 }
 
 FingerTarget::FingerTarget() {
-    Vector v1 = FindNearestSlotObject(0, 0)->ComputeCenterPos();
-    mFacing = mPos.x < v1.x ? UNK_020986e0_A_0 : UNK_020986e0_A_1;
+    Vector slotObjectCenter = FindNearestSlotObject(0, 0)->ComputeCenterPos();
+    mFacing = mPos.x < slotObjectCenter.x ? UNK_020986e0_A_0 : UNK_020986e0_A_1;
     Unk02178264Fn v2 = 0;
     mCurrentFunc = v2;
     mPrevFunc = v2;
@@ -85,8 +85,8 @@ s32 FingerTarget::DrawObject() {
     return 1;
 }
 
-void FingerTarget::ResolveContactWithPlayer(Collider *a, ReactiveObject *b) {
-    if (b->func_v25(this, 0, 0x4000, 0) == 0) {
+void FingerTarget::ResolveContactWithPlayer(Collider *a, ReactiveObject *reactiveObject) {
+    if (reactiveObject->func_v25(this, 0, 0x4000, 0) == 0) {
         return;
     }
     SetCurrentFunc(&FingerTarget::AdvanceHoldShownThenPatrol, 0);
@@ -105,25 +105,25 @@ BOOL FingerTarget::AdvanceNormalState() {
     return TRUE;
 }
 
-BOOL FingerTarget::SetCurrentFunc(Unk02178264Fn newFunc, s32 b) {
+BOOL FingerTarget::SetCurrentFunc(Unk02178264Fn newFunc, s32 funcArgument) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
             mCurrentFuncStep = -1;
-            (this->*mCurrentFunc)(b);
+            (this->*mCurrentFunc)(funcArgument);
         }
         mPrevFunc = mCurrentFunc;
         mCurrentFunc = newFunc;
         mCurrentFuncStep = 0;
-        (this->*mCurrentFunc)(b);
+        (this->*mCurrentFunc)(funcArgument);
     }
     return TRUE;
 }
 
-void FingerTarget::AdvanceCurrentFuncOrDefault(s32 a) {
+void FingerTarget::AdvanceCurrentFuncOrDefault(s32 funcArgument) {
     if (mCurrentFunc == 0) {
         SetCurrentFunc(&FingerTarget::AdvancePatrolHidden, 0);
     }
-    (this->*mCurrentFunc)(a);
+    (this->*mCurrentFunc)(funcArgument);
 }
 
 BOOL FingerTarget::AdvancePatrolHidden(s32 a) {

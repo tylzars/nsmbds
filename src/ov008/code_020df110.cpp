@@ -1163,7 +1163,7 @@ void ResetGlyphState(void) {
 void DrawGlyphs(void) {
     BOOL isAllAdded = TRUE;
     s32 level;
-    s32 v3;
+    s32 levelOffset;
     s32 glyphIndex;
     GlyphLine *glyphLine;
     u8 *reachTimer;
@@ -1183,22 +1183,22 @@ void DrawGlyphs(void) {
         do {
             gGlyphOamSource.mUnk_04h = gGlyphOamSource.mUnk_04h & ~0x3ff | (u16) gGlyphTileIndices[glyphIndex] & 0x3ff;
             level = (*reachTimer >> 2) + *glyphLevel;
-            v3 = glyphLine->mUnk_03;
+            levelOffset = glyphLine->mUnk_03;
             if (level >= 7) {
                 level = 7;
             }
             if (IsGlyphBlinkOnInAnyRipple(glyphIndex) != 0) {
-                if (v3 == 0) {
-                    v3 = 8;
+                if (levelOffset == 0) {
+                    levelOffset = 8;
                 } else {
-                    v3 = 0;
+                    levelOffset = 0;
                 }
             }
             isAllAdded &= AddSubOamEntriesUnscaled(
                 &gGlyphOamSource,
                 gGlyphHomeX[glyphIndex] + (gGlyphOffsetX[glyphIndex] >> 4) + (gGlyphRippleOffsetX[glyphIndex] >> 8),
                 gGlyphHomeY[glyphIndex] + (gGlyphOffsetY[glyphIndex] >> 4) + (gGlyphRippleOffsetY[glyphIndex] >> 8), 4,
-                level + v3, 0, 0);
+                level + levelOffset, 0, 0);
             glyphIndex++;
             reachTimer++;
             glyphLevel++;
@@ -1286,12 +1286,12 @@ void StartGroupLines(s32 groupIndex) {
         }
         entryIndex++;
     }
-    s32 v4 = (gScaledFramesPerLine * (lineCount + gAddedLineCount)) >> 6;
-    gStateTimer = v4 - gPrevLineFrameSum + 90;
+    s32 scaledLineFrames = (gScaledFramesPerLine * (lineCount + gAddedLineCount)) >> 6;
+    gStateTimer = scaledLineFrames - gPrevLineFrameSum + 90;
     if (groupIndex == 0) {
         gStateTimer = 0x1be;
     }
-    gPrevLineFrameSum = v4;
+    gPrevLineFrameSum = scaledLineFrames;
     gAddedLineCount = gAddedLineCount + lineCount;
     gSubScreenState = 2;
 }
@@ -1317,7 +1317,7 @@ BOOL AdvanceToNextGroup(void) {
 }
 
 // Adds a sine of the line's wave frames to the y offset of glyphs with a distance above 0 (at most 0x400 if b is set).
-void AddSineToLineGlyphOffsetY(s32 lineIndex, s32 b) {
+void AddSineToLineGlyphOffsetY(s32 lineIndex, s32 isDistanceLimited) {
     s32 glyphIndex = gGlyphLines[lineIndex].mFirstGlyphIndex;
     s32 lastGlyphIndex = gGlyphLines[lineIndex].mLastGlyphIndex;
     if (glyphIndex > lastGlyphIndex) {
@@ -1326,7 +1326,7 @@ void AddSineToLineGlyphOffsetY(s32 lineIndex, s32 b) {
     do {
         s32 distance = gGlyphDistances[glyphIndex];
         if (distance > 0) {
-            if (b == 0 || distance <= 0x400) {
+            if (isDistanceLimited == 0 || distance <= 0x400) {
                 s32 sineScale = distance >> 6;
                 if (sineScale > 8) {
                     sineScale = 8;

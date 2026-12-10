@@ -89,7 +89,7 @@ BOOL AdvanceLinesToHome(void);
 BOOL AdvanceLineGlyphsToHome(s32 lineIndex);
 void ResetGlyphState(void);
 void UpdateGlyphOffsetsAndLevel(s32 glyphIndex);
-void AddSineToLineGlyphOffsetY(s32 lineIndex, s32 b);
+void AddSineToLineGlyphOffsetY(s32 lineIndex, s32 isDistanceLimited);
 BOOL AdvanceToNextGroup(void);
 void StartGroupLines(s32 groupIndex);
 void AddLineGlyphs(s32 homeY, u8 *text, s32 c);

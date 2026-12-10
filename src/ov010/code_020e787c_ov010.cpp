@@ -5,8 +5,8 @@
 #include "code_0205a340.h"
 #include "code_0205a094.h"
 
-static inline Vec3 *func_ov010_020e6f0c_inline(Vector *p) {
-    return p;
+static inline Vec3 *func_ov010_020e6f0c_inline(Vector *vector) {
+    return vector;
 }
 
 inline Vector::Vector() {}

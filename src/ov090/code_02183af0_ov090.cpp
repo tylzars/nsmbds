@@ -53,7 +53,7 @@ void StalkStrip::ReadTextureParams(s32 a) {
     mTexPlttBase = paletteBase;
 }
 
-void StalkStrip::RefreshStripPoints(Vector *a, s32 b) {
+void StalkStrip::RefreshStripPoints(Vector *tipPosition, s32 tiltAngle) {
     s32 bendStep;
     s32 pointIndex;
     s16 bendAngle;
@@ -61,7 +61,7 @@ void StalkStrip::RefreshStripPoints(Vector *a, s32 b) {
     s32 pathHorizontal;
     s32 pathVertical;
     s32 tipDepth;
-    bendStep = (s16) (b / 7);
+    bendStep = (s16) (tiltAngle / 7);
     pointIndex = 2;
     tipDepth = 0x1000;
     mStripPoints[0][0] = -192;
@@ -79,7 +79,7 @@ void StalkStrip::RefreshStripPoints(Vector *a, s32 b) {
         pathHorizontal += forwardStep.mX;
         pathVertical += forwardStep.mY;
         if (segmentNumber == 7) {
-            *a = Vector(pathHorizontal, pathVertical, tipDepth);
+            *tipPosition = Vector(pathHorizontal, pathVertical, tipDepth);
         }
         s32 sineSide = data_02080304[((u16) bendAngle >> 4) * 2];
         s32 cosineSide = data_02080304[((u16) bendAngle >> 4) * 2 + 1];
@@ -94,7 +94,7 @@ void StalkStrip::RefreshStripPoints(Vector *a, s32 b) {
     } while (segmentNumber < 9);
 }
 
-void StalkStrip::SetStripAndDrawTexturedStrip(Vector *a, u16 b) {
+void StalkStrip::SetStripAndDrawTexturedStrip(Vector *drawPos, u16 b) {
     Vector v1(0x100000, 0x100000, 0x100000);
     gStripPoints = (u16 *) mStripPoints;
     gStripPointCount = 0x12;
@@ -103,7 +103,7 @@ void StalkStrip::SetStripAndDrawTexturedStrip(Vector *a, u16 b) {
     gStripScale.z = 0x100000;
     gStripTextureImageParam = mTexImageParam;
     gStripTexturePaletteBase = mTexPlttBase;
-    Vector v2 = *a;
+    Vector v2 = *drawPos;
     DrawTexturedStrip((Unk02021338 *) (&v2));
 }
 
@@ -119,23 +119,23 @@ void MushroomCap::RefreshOutline() {
     mOutlinePoints[3].mY = 0xc800;
 }
 
-void MushroomCap::AddLinesAtOwner(TiltingMushroom *a) {
-    if (a == 0) {
+void MushroomCap::AddLinesAtOwner(TiltingMushroom *owner) {
+    if (owner == NULL) {
         return;
     }
-    Vector *ownerPosPtr = &a->mPos;
+    Vector *ownerPosPtr = &owner->mPos;
     Vector savedPos = *ownerPosPtr;
     PlaneVector outline[4];
-    RotateOutlinePoints(outline, a->mTiltAngle);
-    Vector *drawPosPtr = &a->mDrawPos;
+    RotateOutlinePoints(outline, owner->mTiltAngle);
+    Vector *drawPosPtr = &owner->mDrawPos;
     s32 lineIndex;
     for (lineIndex = 0; lineIndex < 3; lineIndex++) {
         s32 shiftedHorizontal = drawPosPtr->x + mTipOffset.x;
         s32 shiftedDepth = drawPosPtr->z + mTipOffset.z;
         s32 shiftedVertical = drawPosPtr->y + mTipOffset.y;
-        a->mPos.x = shiftedHorizontal;
-        a->mPos.y = shiftedVertical;
-        a->mPos.z = shiftedDepth;
+        owner->mPos.x = shiftedHorizontal;
+        owner->mPos.y = shiftedVertical;
+        owner->mPos.z = shiftedDepth;
         {
             PlaneVector lineStart;
             lineStart.mX = outline[lineIndex].mX;
@@ -143,59 +143,59 @@ void MushroomCap::AddLinesAtOwner(TiltingMushroom *a) {
             PlaneVector lineEnd;
             lineEnd.mX = outline[lineIndex + 1].mX;
             lineEnd.mY = outline[lineIndex + 1].mY;
-            mLines[lineIndex].SetupFromPoints(a, &lineStart, &lineEnd);
+            mLines[lineIndex].SetupFromPoints(owner, &lineStart, &lineEnd);
         }
         mLines[lineIndex].AddToList();
     }
-    a->mPos.x = savedPos.x;
-    a->mPos.y = savedPos.y;
-    a->mPos.z = savedPos.z;
+    owner->mPos.x = savedPos.x;
+    owner->mPos.y = savedPos.y;
+    owner->mPos.z = savedPos.z;
 }
 
-void MushroomCap::RefreshLinePoints(TiltingMushroom *a) {
-    if (a == 0) {
+void MushroomCap::RefreshLinePoints(TiltingMushroom *owner) {
+    if (owner == NULL) {
         return;
     }
-    Vector *ownerPosPtr = &a->mPos;
+    Vector *ownerPosPtr = &owner->mPos;
     Vector savedPos = *ownerPosPtr;
     PlaneVector outline[4];
-    RotateOutlinePoints(outline, a->mTiltAngle);
-    Vector *drawPosPtr = &a->mDrawPos;
+    RotateOutlinePoints(outline, owner->mTiltAngle);
+    Vector *drawPosPtr = &owner->mDrawPos;
     s32 lineIndex;
     for (lineIndex = 0; lineIndex < 3; lineIndex++) {
         s32 shiftedHorizontal = drawPosPtr->x + mTipOffset.x;
         s32 shiftedDepth = drawPosPtr->z + mTipOffset.z;
         s32 shiftedVertical = drawPosPtr->y + mTipOffset.y;
-        a->mPos.x = shiftedHorizontal;
-        a->mPos.y = shiftedVertical;
-        a->mPos.z = shiftedDepth;
+        owner->mPos.x = shiftedHorizontal;
+        owner->mPos.y = shiftedVertical;
+        owner->mPos.z = shiftedDepth;
         mLines[lineIndex].RefreshPointsFromOwner();
     }
-    a->mPos.x = savedPos.x;
-    a->mPos.y = savedPos.y;
-    a->mPos.z = savedPos.z;
+    owner->mPos.x = savedPos.x;
+    owner->mPos.y = savedPos.y;
+    owner->mPos.z = savedPos.z;
 }
 
-void MushroomCap::RotateOutlinePoints(PlaneVector *a, s32 b) {
+void MushroomCap::RotateOutlinePoints(PlaneVector *rotatedPoints, s32 angle) {
     u32 pointIndex;
-    s32 sineValue = data_02080304[((u16) b >> 4) * 2];
-    s32 cosineValue = data_02080304[((u16) b >> 4) * 2 + 1];
+    s32 sineValue = data_02080304[((u16) angle >> 4) * 2];
+    s32 cosineValue = data_02080304[((u16) angle >> 4) * 2 + 1];
     for (pointIndex = 0; pointIndex < 4; pointIndex++) {
-        a[pointIndex].mX =
+        rotatedPoints[pointIndex].mX =
             (cosineValue * mOutlinePoints[pointIndex].mX - sineValue * mOutlinePoints[pointIndex].mY) >> 12;
-        a[pointIndex].mY =
+        rotatedPoints[pointIndex].mY =
             (sineValue * mOutlinePoints[pointIndex].mX + cosineValue * mOutlinePoints[pointIndex].mY) >> 12;
     }
 }
 
-s32 MushroomCap::GetPlayerSideOnCap(s32 a) {
+s32 MushroomCap::GetPlayerSideOnCap(s32 ownerX) {
     s32 lineIndex;
     for (lineIndex = 0; lineIndex < 3; lineIndex++) {
         LineAttachment *lineAttachment = mLines[lineIndex].mFirstRider;
-        while (lineAttachment != 0) {
+        while (lineAttachment != NULL) {
             ReactiveObject *attachedObject = lineAttachment->mOwner;
             if (attachedObject->mGroup == 1) {
-                s32 distance = attachedObject->mPos.x - a;
+                s32 distance = attachedObject->mPos.x - ownerX;
                 if (distance > 0xc000) {
                     return 2;
                 }
@@ -209,15 +209,15 @@ s32 MushroomCap::GetPlayerSideOnCap(s32 a) {
     return 0;
 }
 
-void MushroomCap::FlushBufferAndDrawAtOffsetPosition(Vector *a, u16 b) {
+void MushroomCap::FlushBufferAndDrawAtOffsetPosition(Vector *basePos, u16 angle) {
     NNS_G3dGeFlushBuffer();
     G3_LoadMtx43(&gViewMatrix);
     reg_G3_MTX_PUSH = 0;
     Vector drawPos;
-    drawPos.x = a->x + mTipOffset.x;
-    drawPos.y = a->y + mTipOffset.y;
-    drawPos.z = a->z + mTipOffset.z;
-    mCapDrawer.DrawAtAngle(&drawPos, b);
+    drawPos.x = basePos->x + mTipOffset.x;
+    drawPos.y = basePos->y + mTipOffset.y;
+    drawPos.z = basePos->z + mTipOffset.z;
+    mCapDrawer.DrawAtAngle(&drawPos, angle);
     reg_G3_MTX_POP = 1;
 }
 
@@ -236,15 +236,15 @@ s32 TiltingMushroom::TryCreateModelsOrLocateTexture() {
     return mCap.mCapDrawer.TryLocateTextureByTableIndex(2);
 }
 
-BOOL TiltingMushroom::SetCurrentFunc(Unk021854d4Fn newFunc, s32 b) {
+BOOL TiltingMushroom::SetCurrentFunc(Unk021854d4Fn newFunc, s32 funcArgument) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
             mCurrentFuncStep = -1;
-            (this->*mCurrentFunc)(b);
+            (this->*mCurrentFunc)(funcArgument);
         }
         mCurrentFunc = newFunc;
         mCurrentFuncStep = 0;
-        (this->*mCurrentFunc)(b);
+        (this->*mCurrentFunc)(funcArgument);
     }
     return TRUE;
 }
@@ -271,8 +271,8 @@ BOOL TiltingMushroom::AdvanceTilt(s32 a) {
     return TRUE;
 }
 
-void TiltingMushroom::AdvanceTiltAngle(s32 a) {
-    switch (a) {
+void TiltingMushroom::AdvanceTiltAngle(s32 side) {
+    switch (side) {
         case 0:
             if (mSide != 0) {
                 mAngleAcceleration = mAngleSpeed >> 3;
@@ -334,11 +334,11 @@ void TiltingMushroom::AdvanceTiltAngle(s32 a) {
     }
 }
 
-BOOL TiltingMushroom::AdvanceCurrentFunc(s32 a) {
+BOOL TiltingMushroom::AdvanceCurrentFunc(s32 funcArgument) {
     if (mCurrentFunc == 0) {
         return FALSE;
     }
-    (this->*mCurrentFunc)(a);
+    (this->*mCurrentFunc)(funcArgument);
 }
 
 s32 TiltingMushroom::TryInitOnCreate() {

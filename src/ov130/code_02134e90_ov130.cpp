@@ -57,14 +57,14 @@ char *UnkStruct_02139140::GetEntryText(s32 entryIndex) {
 }
 
 void UnkStruct_02139140::RequestEntryScene(s32 entryIndex) {
-    BOOL v2 = 0;
-    BOOL v1 = 0;
+    BOOL v2 = FALSE;
+    BOOL v1 = FALSE;
     u16 entryCode = gMenuEntryCodes[entryIndex];
     if (gConnectionState != 0 && gConnectionState != 9) {
-        v1 = 1;
+        v1 = TRUE;
     }
     if (v1 != 0 && gConnectionState != 8) {
-        v2 = 1;
+        v2 = TRUE;
     }
     if (v2 != 0) {
         if (entryCode == 328 || entryCode == 0x14e) {
@@ -102,9 +102,9 @@ inline EntryMenuScreen::~EntryMenuScreen() {}
 
 s32 UnkStruct_02139140::TryInitOnCreate() {
     gMainDispcntFlags |= 16;
-    u8 v1 = data_ov130_0213ace4;
+    u8 savedValue = data_ov130_0213ace4;
     data_ov130_0213ace0 = 0;
-    if (v1 != 0) {
+    if (savedValue != 0) {
         SetActiveObjectFade(&gWindowFade);
     }
     data_ov130_0213ace4 = 0;

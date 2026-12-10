@@ -9,8 +9,8 @@
 
 inline Vector::Vector() {}
 
-inline BOOL GrowingBlock::func_ov111_0218a1b4_inline(Unk0218a52cFn *a) {
-    return mCurrentFuncEntry == a;
+inline BOOL GrowingBlock::func_ov111_0218a1b4_inline(Unk0218a52cFn *funcEntry) {
+    return mCurrentFuncEntry == funcEntry;
 }
 
 Unk0218a52cFn gGrowingBlockUntilBumpFuncEntry = &GrowingBlock::AdvanceUntilBump;
@@ -137,7 +137,7 @@ BOOL GrowingBlock::AdvanceBumpUp() {
                 PlaneVector tilePos;
                 tilePos.mX = mPos.x - 0x8000;
                 tilePos.mY = mPos.y + 0x10000;
-                for (s32 v4 = 0; v4 < 4; v4++) {
+                for (s32 tileIndex = 0; tileIndex < 4; tileIndex++) {
                     gTileMapView->WriteTileValueFromTable(tilePos.mX >> 12, -(tilePos.mY >> 12), 1, 0);
                     tilePos.mY = tilePos.mY + 0x10000;
                 }
@@ -192,7 +192,7 @@ s32 GrowingBlock::TryInitOnCreate() {
     mBoundsScale.z = mScale.z;
     mBoundsRecord.mTopContactFunc = RecordContactSlotAndStrikeObject;
     mBoundsRecord.mUndersideContactFunc = (BoundsContactFn) RecordStrikerSlotAndStartBump;
-    mBoundsRecord.mSideContactFunc = 0;
+    mBoundsRecord.mSideContactFunc = NULL;
     mBoundsRecord.mLeft = -0x8000;
     mBoundsRecord.mTop = 0x10000;
     mBoundsRecord.mRight = 0x8000;

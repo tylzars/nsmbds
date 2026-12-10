@@ -106,8 +106,8 @@ s32 HubScreen::TryInitOnCreate() {
 
 s32 HubScreen::AdvanceOnExecute() {
     AdvanceRandomAndSetCaller();
-    for (s32 v1 = 0; v1 < 2; v1++) {
-        mHubButtons[v1].UpdateItem();
+    for (s32 hubButtonIndex = 0; hubButtonIndex < 2; hubButtonIndex++) {
+        mHubButtons[hubButtonIndex].UpdateItem();
     }
     switch (mState) {
         case 0:
@@ -121,14 +121,14 @@ s32 HubScreen::AdvanceOnExecute() {
             if (mButtonDelayTimer == 0) {
                 PlaneVector buttonPos(0x7e000, 0x36000);
                 {
-                    PlaneVector v3(buttonPos);
-                    mHubButtons[0].StartEasedMove(&v3, 0x18000);
+                    PlaneVector firstButtonTarget(buttonPos);
+                    mHubButtons[0].StartEasedMove(&firstButtonTarget, 0x18000);
                 }
                 buttonPos.mX = 0x7e000;
                 buttonPos.mY = 0x8e000;
                 {
-                    PlaneVector v4(buttonPos);
-                    mHubButtons[1].StartEasedMove(&v4, 0x18000);
+                    PlaneVector secondButtonTarget(buttonPos);
+                    mHubButtons[1].StartEasedMove(&secondButtonTarget, 0x18000);
                 }
                 mState = 2;
             }
