@@ -44,20 +44,22 @@ Process *CreateBigPukupuku(void) {
 }
 
 BOOL LoadBigPukupukuFilesAndTexPlttBase(void) {
-    NNSG3dResMdlSet *v1;
-    NNSG3dResMdl *v2;
-    NNSG3dResMat *v3;
-    NNSG3dResMatData *v4;
+    NNSG3dResMdlSet *modelSet;
+    NNSG3dResMdl *model;
+    NNSG3dResMat *materialSet;
+    NNSG3dResMatData *materialData;
 
-    LoadedFile *v5 = AcquireHeapFileInActiveSlots(FILE_ENEMY_BIG_PUKUPUKU_NSBMD, 0);
-    if (v5 != 0) {
-        v1 = NNS_G3dGetMdlSet((NNSG3dResFileHeader *) v5);
-        NNSG3dResDictEntryHeader *e1 = PTR_AT(NNSG3dResDictEntryHeader, &v1->mDict, v1->mDict.mOfsEntry);
-        v2 = PTR_AT(NNSG3dResMdl, v1, e1->mUnk_04);
-        v3 = PTR_AT(NNSG3dResMat, v2, v2->mOfsMat);
-        NNSG3dResDictEntryHeader *e2 = PTR_AT(NNSG3dResDictEntryHeader, &v3->mDict, v3->mDict.mOfsEntry);
-        v4 = PTR_AT(NNSG3dResMatData, v3, e2->mUnk_04);
-        gBigPukupukuTexPlttBase = v4->mTexPlttBase;
+    LoadedFile *modelFile = AcquireHeapFileInActiveSlots(FILE_ENEMY_BIG_PUKUPUKU_NSBMD, 0);
+    if (modelFile != NULL) {
+        modelSet = NNS_G3dGetMdlSet((NNSG3dResFileHeader *) modelFile);
+        NNSG3dResDictEntryHeader *modelDictEntry =
+            PTR_AT(NNSG3dResDictEntryHeader, &modelSet->mDict, modelSet->mDict.mOfsEntry);
+        model = PTR_AT(NNSG3dResMdl, modelSet, modelDictEntry->mUnk_04);
+        materialSet = PTR_AT(NNSG3dResMat, model, model->mOfsMat);
+        NNSG3dResDictEntryHeader *materialDictEntry =
+            PTR_AT(NNSG3dResDictEntryHeader, &materialSet->mDict, materialSet->mDict.mOfsEntry);
+        materialData = PTR_AT(NNSG3dResMatData, materialSet, materialDictEntry->mUnk_04);
+        gBigPukupukuTexPlttBase = materialData->mTexPlttBase;
     }
     AcquireHeapFileInActiveSlots(FILE_ENEMY_BIG_PUKUPUKU_NSBCA, 0);
     return TRUE;
@@ -65,7 +67,7 @@ BOOL LoadBigPukupukuFilesAndTexPlttBase(void) {
 
 BOOL BigPukupuku::SetCurrentFunc(Unk021759a0Fn *newFuncEntry) {
     if (mCurrentFuncEntry != newFuncEntry) {
-        if (mCurrentFuncEntry != 0) {
+        if (mCurrentFuncEntry != NULL) {
             mCurrentFuncStep = -1;
             (this->*(*mCurrentFuncEntry))();
         }
@@ -77,7 +79,7 @@ BOOL BigPukupuku::SetCurrentFunc(Unk021759a0Fn *newFuncEntry) {
 }
 
 void BigPukupuku::AdvanceCurrentFuncOrDefault() {
-    if (mCurrentFuncEntry == 0) {
+    if (mCurrentFuncEntry == NULL) {
         SetCurrentFunc(&data_ov067_021768a4);
     }
     (this->*(*mCurrentFuncEntry))();
@@ -93,16 +95,16 @@ BOOL BigPukupuku::ClampHeightToLimit() {
     return FALSE;
 }
 
-void BigPukupuku::ResolveContactWithPlayer(Collider *a, ReactiveObject *b) {
-    SlotPlayer *p = (SlotPlayer *) b;
-    BOOL v1 = p->mInvulnerableTimer != 0 || p->mSecondInvulnerableTimer != 0;
-    if (v1 != 0) {
+void BigPukupuku::ResolveContactWithPlayer(Collider *a, ReactiveObject *reactiveObject) {
+    SlotPlayer *p = (SlotPlayer *) reactiveObject;
+    BOOL anyInvulnerableTimer = p->mInvulnerableTimer != 0 || p->mSecondInvulnerableTimer != 0;
+    if (anyInvulnerableTimer != 0) {
         return;
     }
-    if (GetBlueShellSlideKind(b) == 1) {
+    if (GetBlueShellSlideKind(reactiveObject) == 1) {
         return;
     }
-    b->func_v25(this, 0, 0x4000, 0);
+    reactiveObject->func_v25(this, 0, 0x4000, 0);
 }
 
 s32 BigPukupuku::ReactToHazard() {
@@ -135,35 +137,35 @@ void BigPukupuku::ReactToProjectile() {
 }
 
 BOOL BigPukupuku::func_ov067_02176150() {
-    s8 v1 = mCurrentFuncStep;
-    if (v1 == 0) {
-        mCurrentFuncStep = v1 + 1;
-    } else if (v1 != -1) {
+    s8 step = mCurrentFuncStep;
+    if (step == 0) {
+        mCurrentFuncStep = step + 1;
+    } else if (step != -1) {
         if ((gCourseFrames & 7) == 0) {
-            u8 v2 = mUnk_4cf & 1;
+            u8 tableIndex = mUnk_4cf & 1;
             if (mUnk_4c4 != 0) {
-                mVelocity.y = mVelocity.y + data_ov067_021766b8[v2];
-                if (mVelocity.y == data_ov067_021766d0[v2]) {
+                mVelocity.y = mVelocity.y + data_ov067_021766b8[tableIndex];
+                if (mVelocity.y == data_ov067_021766d0[tableIndex]) {
                     mUnk_4cf++;
                 }
             } else {
-                mVelocity.y = mVelocity.y + data_ov067_021766b0[v2];
-                if (mVelocity.y == data_ov067_021766a8[v2]) {
+                mVelocity.y = mVelocity.y + data_ov067_021766b0[tableIndex];
+                if (mVelocity.y == data_ov067_021766a8[tableIndex]) {
                     mUnk_4cf++;
                 }
             }
         }
         if (mUnk_4ce == 0) {
-            Vector a(mVelocity);
-            a.z = 0;
-            a = NormalizeUnlessZero(a);
-            s16 v3;
+            Vector velocityDirection(mVelocity);
+            velocityDirection.z = 0;
+            velocityDirection = NormalizeUnlessZero(velocityDirection);
+            s16 targetAngle;
             if (mFacing != 0) {
-                v3 = ComputeAngleFromComponents(a.x, -a.y) + 0x4000;
+                targetAngle = ComputeAngleFromComponents(velocityDirection.x, -velocityDirection.y) + 0x4000;
             } else {
-                v3 = ComputeAngleFromComponents(a.x, a.y) - 0x4000;
+                targetAngle = ComputeAngleFromComponents(velocityDirection.x, velocityDirection.y) - 0x4000;
             }
-            ApproachTargetAngle(&mRotation.mAngleX, v3, 0x40);
+            ApproachTargetAngle(&mRotation.mAngleX, targetAngle, 0x40);
         }
         AdvancePosByVelocity();
         mModel.mFrameIndexCounter.AdvanceFrame();
@@ -172,97 +174,98 @@ BOOL BigPukupuku::func_ov067_02176150() {
 }
 
 BOOL BigPukupuku::func_ov067_02175cfc() {
-    s8 v1 = mCurrentFuncStep;
-    if (v1 == 0) {
-        mCurrentFuncStep = v1 + 1;
+    s8 step = mCurrentFuncStep;
+    if (step == 0) {
+        mCurrentFuncStep = step + 1;
         mUnk_4d0 = 0;
-    } else if (v1 != -1) {
-        SlotPlayer *v2 = FindNearestSlotObject(0, 0);
+    } else if (step != -1) {
+        SlotPlayer *nearestSlotObject = FindNearestSlotObject(0, 0);
         u8 v3 = mUnk_4ce;
         if (v3 == 0 || v3 == 2) {
             if (mUnk_4d0 != 0) {
                 mUnk_4d0--;
             }
             if (mUnk_4ce == 2) {
-                Vector a(mVelocity);
-                a.z = 0;
-                a = NormalizeUnlessZero(a);
-                s16 v4;
+                Vector velocityDirection(mVelocity);
+                velocityDirection.z = 0;
+                velocityDirection = NormalizeUnlessZero(velocityDirection);
+                s16 targetAngle;
                 if (mFacing != 0) {
-                    v4 = ComputeAngleFromComponents(a.x, -a.y) + 0x4000;
+                    targetAngle = ComputeAngleFromComponents(velocityDirection.x, -velocityDirection.y) + 0x4000;
                 } else {
-                    v4 = ComputeAngleFromComponents(a.x, a.y) - 0x4000;
+                    targetAngle = ComputeAngleFromComponents(velocityDirection.x, velocityDirection.y) - 0x4000;
                 }
-                if (ApproachTargetAngle(&mRotation.mAngleX, v4, 0x100) != 0) {
+                if (ApproachTargetAngle(&mRotation.mAngleX, targetAngle, 0x100) != 0) {
                     mUnk_4ce = 0;
                 }
             }
-            Vector c(0, mPos.y - 0x60000, 0);
-            Vector *v5 = &v2->mPos;
-            Vector d(0, mPos.y + 0x60000, 0);
+            Vector maxXMinYCorner(0, mPos.y - 0x60000, 0);
+            Vector *nearestPosPtr = &nearestSlotObject->mPos;
+            Vector minXMaxYCorner(0, mPos.y + 0x60000, 0);
             if (mFacing == 0) {
-                c.x = mPos.x + data_ov067_021766a0[mFacing];
-                d.x = mPos.x;
+                maxXMinYCorner.x = mPos.x + data_ov067_021766a0[mFacing];
+                minXMaxYCorner.x = mPos.x;
             } else {
-                d.x = mPos.x + data_ov067_021766a0[mFacing];
-                c.x = mPos.x;
+                minXMaxYCorner.x = mPos.x + data_ov067_021766a0[mFacing];
+                maxXMinYCorner.x = mPos.x;
             }
-            if (c.x >= v5->x && d.x <= v5->x && c.y <= v5->y && d.y >= v5->y && mUnk_4d0 == 0) {
+            if (maxXMinYCorner.x >= nearestPosPtr->x && minXMaxYCorner.x <= nearestPosPtr->x &&
+                maxXMinYCorner.y <= nearestPosPtr->y && minXMaxYCorner.y >= nearestPosPtr->y && mUnk_4d0 == 0) {
                 mUnk_4ce = 1;
                 mModel.StartAnimation(0, 0, 0x2000, 0);
             }
             func_ov067_02176150();
             ClampHeightToLimit();
         } else {
-            Vector *v7 = &v2->mPos;
-            Vector e = *v7;
-            s32 v8 = e.x - mPos.x;
-            s32 v9 = e.y - mPos.y;
-            s16 v4;
+            Vector *nearestPosPtr = &nearestSlotObject->mPos;
+            Vector nearestPosCopy = *nearestPosPtr;
+            s32 deltaX = nearestPosCopy.x - mPos.x;
+            s32 deltaY = nearestPosCopy.y - mPos.y;
+            s16 targetAngle;
             if (mFacing != 0) {
-                v4 = ComputeAngleFromComponents(v8, -v9) + 0x4000;
+                targetAngle = ComputeAngleFromComponents(deltaX, -deltaY) + 0x4000;
             } else {
-                v4 = ComputeAngleFromComponents(v8, v9) - 0x4000;
+                targetAngle = ComputeAngleFromComponents(deltaX, deltaY) - 0x4000;
             }
-            ApproachTargetAngle(&mRotation.mAngleX, v4, 0x100);
-            Vector f = ComputeVectorDifference(e, mPos);
-            f.z = 0;
-            f = NormalizeUnlessZero(f);
-            f.MultiplyInPlace(0xc00);
-            s32 v10 = f.x;
-            s32 v11 = f.y;
-            mVelocity.x = v10;
-            mVelocity.y = v11;
+            ApproachTargetAngle(&mRotation.mAngleX, targetAngle, 0x100);
+            Vector moveVector = ComputeVectorDifference(nearestPosCopy, mPos);
+            moveVector.z = 0;
+            moveVector = NormalizeUnlessZero(moveVector);
+            moveVector.MultiplyInPlace(0xc00);
+            s32 velocityX = moveVector.x;
+            s32 velocityY = moveVector.y;
+            mVelocity.x = velocityX;
+            mVelocity.y = velocityY;
             mVelocity.z = 0;
             AdvancePosByVelocity();
-            PlaneVector h;
-            s32 v5 = e.x - mPos.x;
-            if (v5 < 0) {
-                v5 = -v5;
+            PlaneVector absDelta;
+            s32 absDeltaX = nearestPosCopy.x - mPos.x;
+            if (absDeltaX < 0) {
+                absDeltaX = -absDeltaX;
             }
-            h.mX = v5;
-            s32 v6 = e.y - mPos.y;
-            if (v6 < 0) {
-                v6 = -v6;
+            absDelta.mX = absDeltaX;
+            s32 absDeltaY = nearestPosCopy.y - mPos.y;
+            if (absDeltaY < 0) {
+                absDeltaY = -absDeltaY;
             }
-            h.mY = v6;
-            if (h.mX < 0x2000 && h.mY < 0x2000) {
+            absDelta.mY = absDeltaY;
+            if (absDelta.mX < 0x2000 && absDelta.mY < 0x2000) {
                 mUnk_4d0 = 8;
                 mUnk_4ce = 2;
             }
             ClampHeightToLimit();
             if (mFacing == 0) {
-                if (mPos.x >= e.x) {
+                if (mPos.x >= nearestPosCopy.x) {
                     mUnk_4ce = 2;
                 }
-                if (mPos.x + 0x60000 < e.x) {
+                if (mPos.x + 0x60000 < nearestPosCopy.x) {
                     mUnk_4ce = 2;
                 }
             } else {
-                if (mPos.x < e.x) {
+                if (mPos.x < nearestPosCopy.x) {
                     mUnk_4ce = 2;
                 }
-                if (mPos.x - 0x60000 >= e.x) {
+                if (mPos.x - 0x60000 >= nearestPosCopy.x) {
                     mUnk_4ce = 2;
                 }
             }
@@ -285,9 +288,9 @@ s32 BigPukupuku::TryCreateModelsOrLocateTexture() {
 }
 
 s32 BigPukupuku::TryInitOnCreate() {
-    u32 v1 = mUnk_08;
-    mUnk_4c0 = v1 & 0xf;
-    mUnk_4c4 = (v1 >> 12) & 0xf;
+    u32 creationValue = mUnk_08;
+    mUnk_4c0 = creationValue & 0xf;
+    mUnk_4c4 = (creationValue >> 12) & 0xf;
     mCenterOffset.x = 0;
     mCenterOffset.y = 0x6000;
     mCenterOffset.z = 0;
@@ -354,9 +357,9 @@ BOOL BigPukupuku::AdvanceNormalState() {
 }
 
 void BigPukupuku::NotifyBeforeDraw() {
-    NNSG3dResMatData *v1 = mModel.GetMatData(0);
-    u16 v2 = data_ov067_02176698[mUnk_4cc];
-    v1->mTexPlttBase = v2 + gBigPukupukuTexPlttBase;
+    NNSG3dResMatData *matData = mModel.GetMatData(0);
+    u16 paletteOffset = data_ov067_02176698[mUnk_4cc];
+    matData->mTexPlttBase = paletteOffset + gBigPukupukuTexPlttBase;
 }
 
 void BigPukupuku::NotifyEndRequested() {

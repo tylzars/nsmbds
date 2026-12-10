@@ -35,15 +35,17 @@ Process *CreateKabochan(void) {
 }
 
 BOOL LoadKabochanFilesAndTexPlttBase(void) {
-    void *v1 = AcquireHeapFileInActiveSlots(FILE_ENEMY_KABOCHAN_NSBMD, 0);
-    if (v1 != 0) {
-        NNSG3dResMdlSet *v2 = NNS_G3dGetMdlSet((NNSG3dResFileHeader *) v1);
-        NNSG3dResDictEntryHeader *e1 = PTR_AT(NNSG3dResDictEntryHeader, &v2->mDict, v2->mDict.mOfsEntry);
-        NNSG3dResMdl *v3 = PTR_AT(NNSG3dResMdl, v2, e1->mUnk_04);
-        NNSG3dResMat *v4 = PTR_AT(NNSG3dResMat, v3, v3->mOfsMat);
-        NNSG3dResDictEntryHeader *e2 = PTR_AT(NNSG3dResDictEntryHeader, &v4->mDict, v4->mDict.mOfsEntry);
-        NNSG3dResMatData *v5 = PTR_AT(NNSG3dResMatData, v4, e2->mUnk_04);
-        gKabochanTexPlttBase = v5->mTexPlttBase;
+    void *modelFile = AcquireHeapFileInActiveSlots(FILE_ENEMY_KABOCHAN_NSBMD, 0);
+    if (modelFile != NULL) {
+        NNSG3dResMdlSet *modelSet = NNS_G3dGetMdlSet((NNSG3dResFileHeader *) modelFile);
+        NNSG3dResDictEntryHeader *modelDictEntry =
+            PTR_AT(NNSG3dResDictEntryHeader, &modelSet->mDict, modelSet->mDict.mOfsEntry);
+        NNSG3dResMdl *model = PTR_AT(NNSG3dResMdl, modelSet, modelDictEntry->mUnk_04);
+        NNSG3dResMat *materialSet = PTR_AT(NNSG3dResMat, model, model->mOfsMat);
+        NNSG3dResDictEntryHeader *materialDictEntry =
+            PTR_AT(NNSG3dResDictEntryHeader, &materialSet->mDict, materialSet->mDict.mOfsEntry);
+        NNSG3dResMatData *materialData = PTR_AT(NNSG3dResMatData, materialSet, materialDictEntry->mUnk_04);
+        gKabochanTexPlttBase = materialData->mTexPlttBase;
     }
     AcquireHeapFileInActiveSlots(FILE_ENEMY_KABOCHAN_NSBCA, 0);
     AcquireHeapFileInActiveSlots(FILE_ENEMY_KABOCHAN_NSBTP, 0);
@@ -51,61 +53,61 @@ BOOL LoadKabochanFilesAndTexPlttBase(void) {
 }
 
 s32 Kabochan::TryCreateModelsOrLocateTexture() {
-    NNSG3dResFileHeader *v1 = FindSlotFileData(FILE_ENEMY_KABOCHAN_NSBMD);
-    NNSG3dResFileHeader *v2 = FindSlotFileData(FILE_ENEMY_KABOCHAN_NSBCA);
-    if (mKabochanNsbmdAndNsbca.TryInitModelAndAnm(v1, v2, 0, 0, 0) == 0) {
+    NNSG3dResFileHeader *nsbmdData = FindSlotFileData(FILE_ENEMY_KABOCHAN_NSBMD);
+    NNSG3dResFileHeader *nsbcaData = FindSlotFileData(FILE_ENEMY_KABOCHAN_NSBCA);
+    if (mKabochanNsbmdAndNsbca.TryInitModelAndAnm(nsbmdData, nsbcaData, 0, 0, 0) == 0) {
         return 0;
     }
-    void *v3 = FindSlotFileData(FILE_ENEMY_KABOCHAN_NSBTP);
+    void *nsbtpData = FindSlotFileData(FILE_ENEMY_KABOCHAN_NSBTP);
     return ((AnimationHolder *) &mKabochanNsbtp)
-               ->InitAnimationObject(&mKabochanNsbmdAndNsbca.mRenderObject, v3, 0,
+               ->InitAnimationObject(&mKabochanNsbmdAndNsbca.mRenderObject, nsbtpData, 0,
                                      mKabochanNsbmdAndNsbca.mTextureResource) != 0;
 }
 
-BOOL Kabochan::SetCurrentFunc(Unk02179894Fn newFunc, s32 b) {
+BOOL Kabochan::SetCurrentFunc(Unk02179894Fn newFunc, s32 funcArgument) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
             mCurrentFuncStep = -1;
-            (this->*mCurrentFunc)(b);
+            (this->*mCurrentFunc)(funcArgument);
         }
         mCurrentFunc = newFunc;
         mCurrentFuncStep = 0;
-        (this->*mCurrentFunc)(b);
+        (this->*mCurrentFunc)(funcArgument);
     }
     return TRUE;
 }
 
-void Kabochan::AdvanceCurrentFuncOrDefault(s32 a) {
+void Kabochan::AdvanceCurrentFuncOrDefault(s32 funcArgument) {
     if (mCurrentFunc == 0) {
         SetCurrentFunc(&Kabochan::AdvanceMoveUntilSideContact, 0);
     }
-    (this->*mCurrentFunc)(a);
+    (this->*mCurrentFunc)(funcArgument);
 }
 
-BOOL Kabochan::TryClaimContactFromPlayer(Collider *a, Collider *b) {
-    if (b->mOwner->mGroup != 1) {
+BOOL Kabochan::TryClaimContactFromPlayer(Collider *firstCollider, Collider *secondCollider) {
+    if (secondCollider->mOwner->mGroup != 1) {
         return FALSE;
     }
-    return ReactiveObject::TryClaimContactFromPlayer(a, b);
+    return ReactiveObject::TryClaimContactFromPlayer(firstCollider, secondCollider);
 }
 
 void Kabochan::ResolveEnemyContact(Collider *a, ReactiveObject *b) {
-    s32 v2 = mCollider.mHalfOverlapColumns[4];
-    u8 v1 = mFacing;
-    if ((v1 == 1 && v2 > 0) || (v1 == 0 && v2 < 0)) {
-        Unk02179894Fn v3 = &Kabochan::AdvanceFlipFacingAndRotateYaw;
-        BOOL v4 = mCurrentFunc == v3;
-        if (v4 != 0) {
+    s32 halfOverlapColumn = mCollider.mHalfOverlapColumns[4];
+    u8 facing = mFacing;
+    if ((facing == 1 && halfOverlapColumn > 0) || (facing == 0 && halfOverlapColumn < 0)) {
+        Unk02179894Fn flipFunc = &Kabochan::AdvanceFlipFacingAndRotateYaw;
+        BOOL isFlipping = mCurrentFunc == flipFunc;
+        if (isFlipping != 0) {
             return;
         }
         SetCurrentFunc(&Kabochan::AdvanceFlipFacingAndRotateYaw, 0);
     }
 }
 
-void Kabochan::ResolveContactWithPlayer(Collider *a, ReactiveObject *b) {
-    s32 v1 = ResolveStompContact(a, 0x480, 1, 0);
-    if (v1 != 0) {
-        if (((SlotPlayer *) b)->mPower == SLOT_PLAYER_STATE_POWER_TINY && v1 != 1) {
+void Kabochan::ResolveContactWithPlayer(Collider *collider, ReactiveObject *reactiveObject) {
+    s32 stompResult = ResolveStompContact(collider, 0x480, 1, 0);
+    if (stompResult != 0) {
+        if (((SlotPlayer *) reactiveObject)->mPower == SLOT_PLAYER_STATE_POWER_TINY && stompResult != 1) {
             return;
         }
         if (mUnk_4c9 != 0) {
@@ -123,67 +125,67 @@ void Kabochan::ResolveContactWithPlayer(Collider *a, ReactiveObject *b) {
         mVelocity.x = mVelocity.x << 1;
         mUnk_4d4 = mUnk_4d4 << 1;
         mKabochanNsbmdAndNsbca.StartAnimation(0, 0, mUnk_4d4, 0);
-        Vector v2;
-        s32 v9 = mPos.y + 0x8000;
-        v2.x = mPos.x;
-        v2.y = v9;
-        v2.z = 0x200000;
-        CreateEmitterAt(0x4f, &v2);
-        CreateEmitterAt(0x50, &v2);
+        Vector emitterPos;
+        s32 emitterY = mPos.y + 0x8000;
+        emitterPos.x = mPos.x;
+        emitterPos.y = emitterY;
+        emitterPos.z = 0x200000;
+        CreateEmitterAt(0x4f, &emitterPos);
+        CreateEmitterAt(0x50, &emitterPos);
         return;
     }
-    s32 v3 = a->mHalfOverlapColumns[0];
-    u8 v4 = (u32) (v3 & 0x80000000) >> 31;
-    if (GetBlueShellSlideKind(b) == 1) {
-        if (v3 > 0 && b->mMoveSpeed > 0) {
-            b->mMoveSpeed = 0;
-        } else if (v3 < 0 && b->mMoveSpeed < 0) {
-            b->mMoveSpeed = 0;
+    s32 halfOverlapColumn = collider->mHalfOverlapColumns[0];
+    u8 overlapSignBit = (u32) (halfOverlapColumn & 0x80000000) >> 31;
+    if (GetBlueShellSlideKind(reactiveObject) == 1) {
+        if (halfOverlapColumn > 0 && reactiveObject->mMoveSpeed > 0) {
+            reactiveObject->mMoveSpeed = 0;
+        } else if (halfOverlapColumn < 0 && reactiveObject->mMoveSpeed < 0) {
+            reactiveObject->mMoveSpeed = 0;
         }
-        if (mFacing == v4) {
+        if (mFacing == overlapSignBit) {
             return;
         }
-        Unk02179894Fn v5 = &Kabochan::AdvanceFlipFacingAndRotateYaw;
-        BOOL v10 = mCurrentFunc == v5;
-        if (v10 != 0) {
+        Unk02179894Fn flipFunc = &Kabochan::AdvanceFlipFacingAndRotateYaw;
+        BOOL isFlipping = mCurrentFunc == flipFunc;
+        if (isFlipping != 0) {
             return;
         }
         SetCurrentFunc(&Kabochan::AdvanceFlipFacingAndRotateYaw, 0);
     } else {
-        if (b->func_v25(this, 0, 0x4000, 0) == 0) {
+        if (reactiveObject->func_v25(this, 0, 0x4000, 0) == 0) {
             return;
         }
-        u8 v6 = mFacing;
-        u8 v7 = GetNearestHorizontalSignBit(this, &mPos);
-        Unk02179894Fn v8 = &Kabochan::AdvanceFlipFacingAndRotateYaw;
-        BOOL v11 = mCurrentFunc == v8;
-        if (v11 != 0) {
-            mFacing = v7;
-            if (data_ov071_021792a8[v7] > 0) {
+        u8 previousFacing = mFacing;
+        u8 nearestHorizontalSignBit = GetNearestHorizontalSignBit(this, &mPos);
+        Unk02179894Fn flipFunc = &Kabochan::AdvanceFlipFacingAndRotateYaw;
+        BOOL isFlipping = mCurrentFunc == flipFunc;
+        if (isFlipping != 0) {
+            mFacing = nearestHorizontalSignBit;
+            if (data_ov071_021792a8[nearestHorizontalSignBit] > 0) {
                 mRotation.mAngleY = 0x2000;
                 mVelocity.x = 0x800;
             } else {
                 mRotation.mAngleY = -0x2000;
                 mVelocity.x = -0x800;
             }
-        } else if (v7 != v6) {
-            mFacing = v7;
+        } else if (nearestHorizontalSignBit != previousFacing) {
+            mFacing = nearestHorizontalSignBit;
             mVelocity.x = -mVelocity.x;
-            mRotation.mAngleY = data_ov071_021792ac[v7];
+            mRotation.mAngleY = data_ov071_021792ac[nearestHorizontalSignBit];
         }
         SetCurrentFunc(&Kabochan::AdvanceMoveUntilSideContact, 0);
     }
 }
 
 void Kabochan::ReactToStomp() {
-    Vector v1;
-    s32 v2 = mPos.y + 0x8000;
-    v1.x = mPos.x;
-    v1.y = v2;
-    v1.z = 0x200000;
-    CreateEmitterAt(0x4c, &v1);
-    CreateEmitterAt(0x4d, &v1);
-    CreateEmitterAt(0x4e, &v1);
+    Vector emitterPos;
+    s32 emitterY = mPos.y + 0x8000;
+    emitterPos.x = mPos.x;
+    emitterPos.y = emitterY;
+    emitterPos.z = 0x200000;
+    CreateEmitterAt(0x4c, &emitterPos);
+    CreateEmitterAt(0x4d, &emitterPos);
+    CreateEmitterAt(0x4e, &emitterPos);
     RequestEndAndAdjustEntry(1);
 }
 
@@ -194,12 +196,12 @@ BOOL Kabochan::AdvanceMoveUntilSideContact(s32 a) {
     } else if (mCurrentFuncStep != -1) {
         AdvanceVelocityY();
         AdvancePositionByAngle();
-        u32 v1 = mMainTileContact.RefreshTopContactWithLine();
-        u32 v2 = mMainTileContact.RefreshSideContactFlags((u32 *) &mVelocity.x, 0);
-        if (v1 != 0) {
+        u32 topContact = mMainTileContact.RefreshTopContactWithLine();
+        u32 sideContactFlags = mMainTileContact.RefreshSideContactFlags((u32 *) &mVelocity.x, 0);
+        if (topContact != 0) {
             mVelocity.y = 0;
         }
-        if (v2 != 0) {
+        if (sideContactFlags != 0) {
             SetCurrentFunc(&Kabochan::AdvanceFlipFacingAndRotateYaw, 0);
         }
         mKabochanNsbmdAndNsbca.mFrameIndexCounter.AdvanceFrame();
@@ -213,14 +215,14 @@ BOOL Kabochan::AdvanceFlipFacingAndRotateYaw(s32 a) {
         mVelocity.x = -mVelocity.x;
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (mCurrentFuncStep != -1) {
-        u8 v2 = mFacing;
-        mRotation.mAngleY = mRotation.mAngleY + data_ov071_021792a8[v2];
-        if (mRotation.mAngleY == data_ov071_021792ac[v2]) {
+        u8 facing = mFacing;
+        mRotation.mAngleY = mRotation.mAngleY + data_ov071_021792a8[facing];
+        if (mRotation.mAngleY == data_ov071_021792ac[facing]) {
             SetCurrentFunc(&Kabochan::AdvanceMoveUntilSideContact, 0);
         }
         AdvanceVelocityY();
-        Vector v1(0, mVelocity.y, 0);
-        AddPosVector(&v1);
+        Vector moveOffset(0, mVelocity.y, 0);
+        AddPosVector(&moveOffset);
         if (mMainTileContact.RefreshTopContactWithLine() != 0) {
             mVelocity.y = 0;
         }
@@ -270,10 +272,10 @@ s32 Kabochan::TryInitOnCreate() {
 
 u16 gKabochanTexPlttBase;
 
-void ModelRenderAnimation::SetKabochanTexPlttBase(u32 b, s32 c) {
-    NNSG3dResMatData *v1 = GetMatData(b);
-    u16 v2 = gKabochanPaletteOffsetByIndex[c];
-    v1->mTexPlttBase = v2 + gKabochanTexPlttBase;
+void ModelRenderAnimation::SetKabochanTexPlttBase(u32 materialIndex, s32 paletteIndex) {
+    NNSG3dResMatData *matData = GetMatData(materialIndex);
+    u16 paletteOffset = gKabochanPaletteOffsetByIndex[paletteIndex];
+    matData->mTexPlttBase = paletteOffset + gKabochanTexPlttBase;
 }
 
 BOOL Kabochan::UpdatePulseAndScale() {
@@ -293,27 +295,27 @@ void Kabochan::UpdateScaleFromPulse() {
     mScale.x = 0x1200;
     mScale.y = 0x1200;
     mScale.z = 0x1200;
-    s32 v1 = mPulseScale;
-    if (v1 == 0x1000) {
+    s32 pulseScale = mPulseScale;
+    if (pulseScale == 0x1000) {
         return;
     }
-    mScale.x = MUL_FIXED12_ROUNDED(v1, mScale.x);
-    mScale.y = MUL_FIXED12_ROUNDED(v1, mScale.y);
-    mScale.z = MUL_FIXED12_ROUNDED(v1, mScale.z);
+    mScale.x = MUL_FIXED12_ROUNDED(pulseScale, mScale.x);
+    mScale.y = MUL_FIXED12_ROUNDED(pulseScale, mScale.y);
+    mScale.z = MUL_FIXED12_ROUNDED(pulseScale, mScale.z);
 }
 
 void Kabochan::UpdatePulse() {
-    s32 v1 = mPulseScale;
+    s32 pulseScale = mPulseScale;
     mPulseTimer = mPulseTimer - 1;
-    BOOL v2 = (mPulseTimer & 4) != 0;
-    if (v2 != 0) {
+    BOOL timerBit2Set = (mPulseTimer & 4) != 0;
+    if (timerBit2Set != 0) {
         DecayPulseStep();
-        v1 = v1 + mPulseStep;
+        pulseScale = pulseScale + mPulseStep;
     } else {
         DecayPulseStep();
-        v1 = v1 - mPulseStep;
+        pulseScale = pulseScale - mPulseStep;
     }
-    mPulseScale = v1;
+    mPulseScale = pulseScale;
 }
 
 void Kabochan::DecayPulseStep() {

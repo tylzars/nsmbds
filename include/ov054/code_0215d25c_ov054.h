@@ -8,7 +8,7 @@ struct ProcessKindRecord;
 extern const ColliderParams gHammerBrosColliderParams;
 extern HammerBrosFn gHammerBrosFuncEntry;
 
-void HammerBrosWriteNodeRotationY(NNSG3dRS *a);
+void HammerBrosWriteNodeRotationY(NNSG3dRS *renderState);
 
 extern const TileBoundsRecord gHammerBrosUndersideBounds;
 extern const s16 gHammerBrosProjectileAngleYByFacing[2];

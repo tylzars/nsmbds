@@ -65,33 +65,35 @@ Process *CreateHammerBros(void) {
 }
 
 BOOL LoadHammerBrosFilesAndTexPlttBase(void) {
-    NNSG3dResMdlSet *v1;
-    NNSG3dResMdl *v2;
-    NNSG3dResMat *v3;
-    NNSG3dResMatData *v4;
+    NNSG3dResMdlSet *modelSet;
+    NNSG3dResMdl *model;
+    NNSG3dResMat *materialSet;
+    NNSG3dResMatData *materialData;
 
-    LoadedFile *v5 = AcquireHeapFileInActiveSlots(FILE_ENEMY_HAMMER_BROS_NSBMD, 0);
-    if (v5 != 0) {
-        v1 = NNS_G3dGetMdlSet((NNSG3dResFileHeader *) v5);
-        NNSG3dResDictEntryHeader *e1 = PTR_AT(NNSG3dResDictEntryHeader, &v1->mDict, v1->mDict.mOfsEntry);
-        v2 = PTR_AT(NNSG3dResMdl, v1, *(u32 *) e1->mData);
-        v3 = PTR_AT(NNSG3dResMat, v2, v2->mOfsMat);
-        NNSG3dResDictEntryHeader *e2 = PTR_AT(NNSG3dResDictEntryHeader, &v3->mDict, v3->mDict.mOfsEntry);
-        v4 = PTR_AT(NNSG3dResMatData, v3, *(u32 *) e2->mData);
-        gHammerBrosTexPlttBase = v4->mTexPlttBase;
+    LoadedFile *modelFile = AcquireHeapFileInActiveSlots(FILE_ENEMY_HAMMER_BROS_NSBMD, 0);
+    if (modelFile != NULL) {
+        modelSet = NNS_G3dGetMdlSet((NNSG3dResFileHeader *) modelFile);
+        NNSG3dResDictEntryHeader *modelDictEntry =
+            PTR_AT(NNSG3dResDictEntryHeader, &modelSet->mDict, modelSet->mDict.mOfsEntry);
+        model = PTR_AT(NNSG3dResMdl, modelSet, *(u32 *) modelDictEntry->mData);
+        materialSet = PTR_AT(NNSG3dResMat, model, model->mOfsMat);
+        NNSG3dResDictEntryHeader *materialDictEntry =
+            PTR_AT(NNSG3dResDictEntryHeader, &materialSet->mDict, materialSet->mDict.mOfsEntry);
+        materialData = PTR_AT(NNSG3dResMatData, materialSet, *(u32 *) materialDictEntry->mData);
+        gHammerBrosTexPlttBase = materialData->mTexPlttBase;
     }
     AcquireHeapFileInActiveSlots(FILE_ENEMY_HAMMER_BROS_NSBCA, 0);
     AcquireHeapFileInActiveSlots(FILE_ENEMY_I_HANMMER_NSBMD, 0);
     return TRUE;
 }
 
-BOOL HammerBros::SetCurrentFunc(HammerBrosFn *a) {
-    if (mCurrentFuncEntry != a) {
-        if (mCurrentFuncEntry != 0) {
+BOOL HammerBros::SetCurrentFunc(HammerBrosFn *newFuncEntry) {
+    if (mCurrentFuncEntry != newFuncEntry) {
+        if (mCurrentFuncEntry != NULL) {
             mCurrentFuncStep = -1;
             (this->*(*mCurrentFuncEntry))();
         }
-        mCurrentFuncEntry = a;
+        mCurrentFuncEntry = newFuncEntry;
         mCurrentFuncStep = 0;
         (this->*(*mCurrentFuncEntry))();
     }
@@ -99,7 +101,7 @@ BOOL HammerBros::SetCurrentFunc(HammerBrosFn *a) {
 }
 
 void HammerBros::AdvanceCurrentFuncOrDefault() {
-    if (mCurrentFuncEntry == 0) {
+    if (mCurrentFuncEntry == NULL) {
         SetCurrentFunc(&gHammerBrosFuncEntry);
     }
     (this->*(*mCurrentFuncEntry))();
@@ -107,27 +109,27 @@ void HammerBros::AdvanceCurrentFuncOrDefault() {
 
 void HammerBros::ResolveEnemyContact(Collider *a, ReactiveObject *b) {}
 
-void HammerBros::ResolveContactWithPlayer(Collider *a, ReactiveObject *b) {
+void HammerBros::ResolveContactWithPlayer(Collider *collider, ReactiveObject *reactiveObject) {
     if (mBehaviorState == REACTIVE_OBJECT_BEHAVIOR_STATE_DEFEATED_FLIGHT) {
         return;
     }
-    s32 v1 = this->ResolveStompContact(a, 0x480, 1, 0);
-    if (v1 != 0) {
-        if (v1 == 2) {
+    s32 stompResult = this->ResolveStompContact(collider, 0x480, 1, 0);
+    if (stompResult != 0) {
+        if (stompResult == 2) {
             return;
         }
         StartDefeatedFlight(0, 0, -0x300, 1);
-        RequestStomp(b);
-        mOwnerSlot = b->mOwnerSlot;
+        RequestStomp(reactiveObject);
+        mOwnerSlot = reactiveObject->mOwnerSlot;
         return;
     }
-    if (GetBlueShellSlideKind(b) == 1) {
+    if (GetBlueShellSlideKind(reactiveObject) == 1) {
         return;
     }
-    if (b->func_v25(this, 0, 0x4000, 0) == 0) {
+    if (reactiveObject->func_v25(this, 0, 0x4000, 0) == 0) {
         return;
     }
-    mFacing = IsRightOfOther(b);
+    mFacing = IsRightOfOther(reactiveObject);
     mRotation.mAngleY = gFacingAngleY[mFacing];
 }
 
@@ -192,77 +194,77 @@ void HammerBros::StartKnockedUpward() {
 }
 
 void HammerBros::CreateRandomContent() {
-    u32 v1 = (u16) (((AdvanceRandomAndSetCaller() & 0x7fff) * 10) >> 15);
-    s32 v2;
+    u32 randomRoll = (u16) (((AdvanceRandomAndSetCaller() & 0x7fff) * 10) >> 15);
+    s32 contentKind;
     if (mDropKind == 0) {
-        if (v1 <= 2) {
-            v2 = 4;
-        } else if (v1 <= 5) {
-            v2 = 5;
-        } else if (v1 <= 8) {
-            v2 = 6;
+        if (randomRoll <= 2) {
+            contentKind = 4;
+        } else if (randomRoll <= 5) {
+            contentKind = 5;
+        } else if (randomRoll <= 8) {
+            contentKind = 6;
         } else {
-            v2 = 3;
+            contentKind = 3;
         }
     } else {
-        if (v1 <= 1) {
-            v2 = 4;
-        } else if (v1 <= 3) {
-            v2 = 5;
-        } else if (v1 <= 5) {
-            v2 = 6;
+        if (randomRoll <= 1) {
+            contentKind = 4;
+        } else if (randomRoll <= 3) {
+            contentKind = 5;
+        } else if (randomRoll <= 5) {
+            contentKind = 6;
         } else {
-            v2 = 7;
+            contentKind = 7;
         }
     }
-    Vector v3(mPos.x, mPos.y + 0x10000, 0);
-    CreateContentObjectBySlotSide(&v3, v2, GetCurrentSlotObject()->mOwnerSlot, 0x1000000, 1, 0);
+    Vector contentPos(mPos.x, mPos.y + 0x10000, 0);
+    CreateContentObjectBySlotSide(&contentPos, contentKind, GetCurrentSlotObject()->mOwnerSlot, 0x1000000, 1, 0);
     RemoveMatchingRoamingEntry(0);
 }
 
-void HammerBros::AddPendingThrow(s32 a) {
+void HammerBros::AddPendingThrow(s32 initialTimer) {
     if (FindPendingThrow() == -1) {
         mIsNodeAngleOverridden = 1;
         mNodeAngle = 0x2000;
         mNodeAngleAccumulated = 0x2000;
     }
-    for (u8 v1 = 0; v1 < 3; v1++) {
-        if (mThrowTimers[v1] == 0) {
-            mThrowTimers[v1] = a;
+    for (u8 timerIndex = 0; timerIndex < 3; timerIndex++) {
+        if (mThrowTimers[timerIndex] == 0) {
+            mThrowTimers[timerIndex] = initialTimer;
             return;
         }
     }
 }
 
 void HammerBros::UpdateThrowTimers() {
-    for (u8 v1 = 0; v1 < 3; v1++) {
-        if (mThrowTimers[v1] != 0) {
-            mThrowTimers[v1] = mThrowTimers[v1] - 1;
+    for (u8 timerIndex = 0; timerIndex < 3; timerIndex++) {
+        if (mThrowTimers[timerIndex] != 0) {
+            mThrowTimers[timerIndex] = mThrowTimers[timerIndex] - 1;
         }
     }
 }
 
 s32 HammerBros::TakeDueThrow() {
-    for (s32 v1 = 0; v1 < 3; v1++) {
-        if (mThrowTimers[v1] == 1) {
+    for (s32 timerIndex = 0; timerIndex < 3; timerIndex++) {
+        if (mThrowTimers[timerIndex] == 1) {
             if (mIsRotatingToFacing != 0) {
-                mThrowTimers[v1]++;
+                mThrowTimers[timerIndex]++;
                 return -1;
             }
-            mThrowTimers[v1] = 0;
+            mThrowTimers[timerIndex] = 0;
             if (FindPendingThrow() == -1) {
                 mNodeAngleStep = 1;
             }
-            return v1;
+            return timerIndex;
         }
     }
     return -1;
 }
 
 s32 HammerBros::FindPendingThrow() {
-    for (s32 v1 = 0; v1 < 3; v1++) {
-        if (mThrowTimers[v1] != 0) {
-            return v1;
+    for (s32 timerIndex = 0; timerIndex < 3; timerIndex++) {
+        if (mThrowTimers[timerIndex] != 0) {
+            return timerIndex;
         }
     }
     return -1;
@@ -311,17 +313,17 @@ void HammerBros::AdvanceRotationToFacing() {
 }
 
 BOOL HammerBros::AdvanceJumpAndThrowHammers() {
-    s8 v6 = mCurrentFuncStep;
-    if (v6 == 0) {
+    s8 step = mCurrentFuncStep;
+    if (step == 0) {
         mModel.StartAnimation(0, 0, 0x1000, 0);
         mCurrentFuncStep = mCurrentFuncStep + 1;
         mUnk_5bc = 0;
         mThrowStep = 0;
         mThrowHoldTimer = 0;
-    } else if (v6 != -1) {
-        u8 v1 = mFacing;
+    } else if (step != -1) {
+        u8 previousFacing = mFacing;
         RefreshFacing();
-        if (v1 != mFacing) {
+        if (previousFacing != mFacing) {
             mIsRotatingToFacing = 1;
         }
         mBackAndForthFrames = mBackAndForthFrames + 1;
@@ -337,20 +339,20 @@ BOOL HammerBros::AdvanceJumpAndThrowHammers() {
                 mVelocity.y = 0;
                 if (mJumpTimer == 0) {
                     mJumpTimer = ((AdvanceRandomAndSetCallerWrapper() >> 16) & 0x3e) + 0xc0;
-                    s32 v2 = 0;
+                    s32 jumpIndex = 0;
                     if (mIsHighJump != 0) {
-                        v2 = 2;
+                        jumpIndex = 2;
                     } else {
-                        s32 v3 = mPos.y;
-                        if (mLowerLimit > v3) {
-                            v2 = 1;
+                        s32 posY = mPos.y;
+                        if (mLowerLimit > posY) {
+                            jumpIndex = 1;
                         }
-                        if (mLowerLimit <= v3 && mUpperLimit >= v3) {
-                            v2 = 1;
+                        if (mLowerLimit <= posY && mUpperLimit >= posY) {
+                            jumpIndex = 1;
                         }
                     }
-                    mVelocity.y = gHammerBrosJumpVelocityByIndex[v2];
-                    mRiseTimer = gHammerBrosRiseTimerByIndex[v2];
+                    mVelocity.y = gHammerBrosJumpVelocityByIndex[jumpIndex];
+                    mRiseTimer = gHammerBrosRiseTimerByIndex[jumpIndex];
                 }
             }
             mMainTileContact.RefreshSideContactFlags(0, 0);
@@ -389,9 +391,9 @@ BOOL HammerBros::AdvanceJumpAndThrowHammers() {
         }
         mProjectileRotation.mAngleY = gHammerBrosProjectileAngleYByFacing[mFacing];
         if (TakeDueThrow() != -1) {
-            Vector v4 = mProjectilePos;
-            Vector v5(0x1000, 0x1000, 0x1000);
-            AddModelProjectileWithRotation(1, &v4, 0, mFacing | 0x10, &v5, 0);
+            Vector projectilePos = mProjectilePos;
+            Vector projectileScale(0x1000, 0x1000, 0x1000);
+            AddModelProjectileWithRotation(1, &projectilePos, 0, mFacing | 0x10, &projectileScale, 0);
             mThrowStep = 3;
             StartSoundId(SE_EMY_HAMMER, &mPos);
         }
@@ -401,43 +403,43 @@ BOOL HammerBros::AdvanceJumpAndThrowHammers() {
     return TRUE;
 }
 
-void HammerBros::SetRenderObjectUser(void *a) {
-    mModel.mRenderObject.mPtrUser = a;
+void HammerBros::SetRenderObjectUser(void *user) {
+    mModel.mRenderObject.mPtrUser = user;
 }
 
-void HammerBrosWriteNodeRotationY(NNSG3dRS *a) {
-    if (a->mC[1] != 2) {
+void HammerBrosWriteNodeRotationY(NNSG3dRS *renderState) {
+    if (renderState->mC[1] != 2) {
         return;
     }
-    HammerBros *v1 = (HammerBros *) a->mRenderObj->mPtrUser;
-    if (v1 == 0) {
+    HammerBros *hammerBros = (HammerBros *) renderState->mRenderObj->mPtrUser;
+    if (hammerBros == NULL) {
         return;
     }
-    if (v1->mIsNodeAngleOverridden == 0) {
+    if (hammerBros->mIsNodeAngleOverridden == 0) {
         return;
     }
-    a->mJntAnmResult->mFlag = a->mJntAnmResult->mFlag & ~2;
-    WriteRotationMatrixY(&gScratchMatrix, v1->mNodeAngle);
-    CopyMatrix(gScratchMatrix.mAxes.mElements, a->mJntAnmResult->mRot.mElements);
+    renderState->mJntAnmResult->mFlag = renderState->mJntAnmResult->mFlag & ~2;
+    WriteRotationMatrixY(&gScratchMatrix, hammerBros->mNodeAngle);
+    CopyMatrix(gScratchMatrix.mAxes.mElements, renderState->mJntAnmResult->mRot.mElements);
 }
 
-void HammerBros::SetRenderObjectCallback(NNSG3dSbcCallBackFunc a) {
-    mModel.SetRenderObjectCallback(a, 0, 6, 2);
+void HammerBros::SetRenderObjectCallback(NNSG3dSbcCallBackFunc renderCallback) {
+    mModel.SetRenderObjectCallback(renderCallback, 0, 6, 2);
 }
 
 s32 HammerBros::TryCreateModelsOrLocateTexture() {
-    NNSG3dResFileHeader *v1 = FindSlotFileData(FILE_ENEMY_HAMMER_BROS_NSBMD);
-    NNSG3dResFileHeader *v2 = FindSlotFileData(FILE_ENEMY_HAMMER_BROS_NSBCA);
-    if (mModel.TryInitModelAndAnm(v1, v2, 0, 0, 0) == 0) {
+    NNSG3dResFileHeader *nsbmdData = FindSlotFileData(FILE_ENEMY_HAMMER_BROS_NSBMD);
+    NNSG3dResFileHeader *nsbcaData = FindSlotFileData(FILE_ENEMY_HAMMER_BROS_NSBCA);
+    if (mModel.TryInitModelAndAnm(nsbmdData, nsbcaData, 0, 0, 0) == 0) {
         return FALSE;
     }
     return mProjectileModel.InitModelRenderObject(FindSlotFileData(FILE_ENEMY_I_HANMMER_NSBMD), 0, 0) != 0;
 }
 
 s32 HammerBros::TryInitOnCreate() {
-    u32 v1 = mUnk_08;
-    mDropKind = v1 & 0xf;
-    mIsHighJump = (v1 >> 8) & 0xf;
+    u32 creationValue = mUnk_08;
+    mDropKind = creationValue & 0xf;
+    mIsHighJump = (creationValue >> 8) & 0xf;
     if (TryCreateFittedHeap(0x80, gProcessHeap) == 0) {
         return FALSE;
     }
@@ -503,9 +505,9 @@ BOOL HammerBros::AdvanceNormalState() {
 }
 
 void HammerBros::NotifyBeforeDraw() {
-    NNSG3dResMatData *v1 = mModel.GetMatData(0);
-    u16 v2 = gHammerBrosPaletteOffsetByIndex[mPaletteIndex];
-    v1->mTexPlttBase = v2 + gHammerBrosTexPlttBase;
+    NNSG3dResMatData *matData = mModel.GetMatData(0);
+    u16 paletteOffset = gHammerBrosPaletteOffsetByIndex[mPaletteIndex];
+    matData->mTexPlttBase = paletteOffset + gHammerBrosTexPlttBase;
 }
 
 void HammerBros::RefreshNodePositionsAfterDraw() {
@@ -519,11 +521,11 @@ void HammerBros::RefreshNodePositionsAfterDraw() {
     mProjectilePos.x += gHammerBrosThrowOffsetXByFacing[mFacing];
     mProjectilePos.y += 0x10000;
     mProjectilePos.z += gHammerBrosThrowOffsetZByFacing[mFacing];
-    Rotation v1 = mProjectileRotation;
+    Rotation projectileRotation = mProjectileRotation;
     WriteTranslationMatrix(&gScratchMatrix, mProjectilePos.x, mProjectilePos.y, mProjectilePos.z);
-    ConcatRotationMatrixY(&gScratchMatrix, v1.mAngleY);
-    ConcatRotationMatrixX(&gScratchMatrix, v1.mAngleX);
-    ConcatRotationMatrixZ(&gScratchMatrix, v1.mAngleZ);
+    ConcatRotationMatrixY(&gScratchMatrix, projectileRotation.mAngleY);
+    ConcatRotationMatrixX(&gScratchMatrix, projectileRotation.mAngleX);
+    ConcatRotationMatrixZ(&gScratchMatrix, projectileRotation.mAngleZ);
     mProjectileModel.mDrawMatrix = gScratchMatrix;
     mProjectileModel.DrawWithScale(&mScale);
 }

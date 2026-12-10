@@ -23,8 +23,8 @@
 #include "code_02044cc8.h"
 #include "code_0205a094.h"
 
-static inline s32 func_ov069_0217743c_inline(s32 a) {
-    return a < 0 ? -a : a;
+static inline s32 func_ov069_0217743c_inline(s32 value) {
+    return value < 0 ? -value : value;
 }
 
 inline Vector::Vector() {}
@@ -46,7 +46,7 @@ BOOL LoadGoremFiles() {
 
 BOOL Gorem::SetCurrentFunc(GoremFn *newFuncEntry) {
     if (mCurrentFuncEntry != newFuncEntry) {
-        if (mCurrentFuncEntry != 0) {
+        if (mCurrentFuncEntry != NULL) {
             mCurrentFuncStep = -1;
             (this->*(*mCurrentFuncEntry))();
         }
@@ -58,40 +58,40 @@ BOOL Gorem::SetCurrentFunc(GoremFn *newFuncEntry) {
 }
 
 void Gorem::AdvanceCurrentFuncOrDefault() {
-    if (mCurrentFuncEntry == 0) {
+    if (mCurrentFuncEntry == NULL) {
         SetCurrentFunc(&gUntilPlayerNearFuncEntry);
     }
     (this->*(*mCurrentFuncEntry))();
 }
 
-void Gorem::ResolveContactWithPlayer(Collider *a, ReactiveObject *b) {
-    Collider *v1 = a;
-    Gorem *v2 = (Gorem *) v1->mOwner;
+void Gorem::ResolveContactWithPlayer(Collider *collider, ReactiveObject *reactiveObject) {
+    Collider *v1 = collider;
+    Gorem *gorem = (Gorem *) v1->mOwner;
     u8 v5;
-    s32 v3 = v1->mHalfOverlapRows[0];
-    s32 v4 = v1->mHalfOverlapColumns[0];
-    s32 v6;
-    if (v2->mHeadsRemaining == 0 && v3 < 0) {
-        v6 = v3 * 2;
-        if (v6 < 0) {
-            v6 = -v6;
+    s32 halfOverlapRow = v1->mHalfOverlapRows[0];
+    s32 halfOverlapColumn = v1->mHalfOverlapColumns[0];
+    s32 absDoubledOverlapRow;
+    if (gorem->mHeadsRemaining == 0 && halfOverlapRow < 0) {
+        absDoubledOverlapRow = halfOverlapRow * 2;
+        if (absDoubledOverlapRow < 0) {
+            absDoubledOverlapRow = -absDoubledOverlapRow;
         }
-        if (v6 < 0x8000) {
-            if (((SlotPlayer *) b)->mUnk_778 & PLAYER_FLAG_GROUND_POUND_DIVE) {
-                RequestStomp(b);
+        if (absDoubledOverlapRow < 0x8000) {
+            if (((SlotPlayer *) reactiveObject)->mUnk_778 & PLAYER_FLAG_GROUND_POUND_DIVE) {
+                RequestStomp(reactiveObject);
             }
             return;
         }
     }
     v5 = 0;
-    v6 = v3 * 2;
-    if (v6 < 0) {
-        v6 = -v6;
+    absDoubledOverlapRow = halfOverlapRow * 2;
+    if (absDoubledOverlapRow < 0) {
+        absDoubledOverlapRow = -absDoubledOverlapRow;
     }
-    if (v6 < 0x8000) {
-        if (v2->mVelocity.y < 0) {
-            if (GetBlueShellSlideKind(b) != 1) {
-                b->func_v25(this, 0, 0x4000, 0);
+    if (absDoubledOverlapRow < 0x8000) {
+        if (gorem->mVelocity.y < 0) {
+            if (GetBlueShellSlideKind(reactiveObject) != 1) {
+                reactiveObject->func_v25(this, 0, 0x4000, 0);
             }
         } else {
             v5++;
@@ -99,31 +99,31 @@ void Gorem::ResolveContactWithPlayer(Collider *a, ReactiveObject *b) {
     } else {
         v5++;
     }
-    v2->mPlayerContactResolved = 1;
+    gorem->mPlayerContactResolved = 1;
     if (v5 == 0) {
         return;
     }
-    SlotPlayer *p = (SlotPlayer *) b;
+    SlotPlayer *p = (SlotPlayer *) reactiveObject;
     p->mMoveSpeed = 0;
-    TryAddClampedPosX(p, -v4 * 2);
+    TryAddClampedPosX(p, -halfOverlapColumn * 2);
 }
 
 void Gorem::ResolveEnemyContact(Collider *a, ReactiveObject *b) {
-    s32 v2 = mCollider.mHalfOverlapColumns[4];
-    u8 v1 = mFacing;
-    if ((v1 == 1 && v2 > 0) || (v1 == 0 && v2 < 0)) {
-        GoremFn *v3 = mCurrentFuncEntry;
-        BOOL e = v3 == &gStrideFuncEntry;
-        if (e) {
+    s32 halfOverlapColumn = mCollider.mHalfOverlapColumns[4];
+    u8 facing = mFacing;
+    if ((facing == 1 && halfOverlapColumn > 0) || (facing == 0 && halfOverlapColumn < 0)) {
+        GoremFn *currentFuncEntry = mCurrentFuncEntry;
+        BOOL isStrideEntry = currentFuncEntry == &gStrideFuncEntry;
+        if (isStrideEntry) {
             SetCurrentFunc(&gRotateToZeroFuncEntry);
         }
     }
 }
 
 void Gorem::ReactToStomp() {
-    Vector v1(mPos);
-    v1.y += 0x10000;
-    func_02022244(v1);
+    Vector raisedPos(mPos);
+    raisedPos.y += 0x10000;
+    func_02022244(raisedPos);
     CreateDropFromIndex();
     mUnk_5a4.RemoveFromList();
     mCollider.RemoveFromColliderList();
@@ -154,10 +154,10 @@ void Gorem::ReactToBlueShellSlide() {
     ReactiveObject::ReactToBlueShellSlide();
 }
 
-void Gorem::StartDefeatedFlight(s32 a, s32 b, s32 c, u8 d) {
+void Gorem::StartDefeatedFlight(s32 velocityX, s32 velocityY, s32 verticalAcceleration, u8 d) {
     mUnk_5a4.RemoveFromList();
     mHeadBounds.RemoveFromList();
-    ReactiveObject::StartDefeatedFlight(a, b, c, d);
+    ReactiveObject::StartDefeatedFlight(velocityX, velocityY, verticalAcceleration, d);
 }
 
 void Gorem::RemoveAllHeads() {
@@ -188,45 +188,45 @@ void Gorem::CreateDropFromIndex() {
     CreateContentObjectBySlotSide(&dropPos, gDropKindByIndex[mDropIndex], mOwnerSlot, 0x30000000, 1, 0);
 }
 
-void RequestRemoveHeadOnContact(Gorem *a, SlotPlayer *b) {
-    BOOL v1 = b->mGroup == 1;
-    if (v1 == 0) {
+void RequestRemoveHeadOnContact(Gorem *gorem, SlotPlayer *slotPlayer) {
+    BOOL isGroupOne = slotPlayer->mGroup == 1;
+    if (isGroupOne == 0) {
         return;
     }
-    a->mPlayerContactTimer = 8;
-    s8 v2 = b->mPower;
-    if (v2 == 4) {
+    gorem->mPlayerContactTimer = 8;
+    s8 power = slotPlayer->mPower;
+    if (power == 4) {
         return;
     }
-    if ((b->mUnk_778 & PLAYER_FLAG_GROUND_POUND_DIVE) != 0) {
-        if (v2 == 0) {
-            a->mRemoveHeadRequest = 0x10;
+    if ((slotPlayer->mUnk_778 & PLAYER_FLAG_GROUND_POUND_DIVE) != 0) {
+        if (power == 0) {
+            gorem->mRemoveHeadRequest = 0x10;
         } else {
-            a->mRemoveHeadRequest = 1;
+            gorem->mRemoveHeadRequest = 1;
         }
-        a->mOwnerSlot = b->mOwnerSlot;
-        GoremFn *v3 = a->mCurrentFuncEntry;
-        BOOL e = v3 == &gLeapFuncEntry;
-        if (e) {
-            a->mVelocity.y = -0x2000;
+        gorem->mOwnerSlot = slotPlayer->mOwnerSlot;
+        GoremFn *currentFuncEntry = gorem->mCurrentFuncEntry;
+        BOOL isLeapEntry = currentFuncEntry == &gLeapFuncEntry;
+        if (isLeapEntry) {
+            gorem->mVelocity.y = -0x2000;
         }
-    } else if (v2 == 3) {
-        a->mRemoveHeadRequest = 1;
-        a->mOwnerSlot = b->mOwnerSlot;
+    } else if (power == 3) {
+        gorem->mRemoveHeadRequest = 1;
+        gorem->mOwnerSlot = slotPlayer->mOwnerSlot;
     }
 }
 
-void RequestRemoveAllHeadsOnContact(Gorem *a, SlotPlayer *b) {
-    BOOL v1 = b->mGroup == 1;
-    if (v1 == 0) {
+void RequestRemoveAllHeadsOnContact(Gorem *gorem, SlotPlayer *slotPlayer) {
+    BOOL isGroupOne = slotPlayer->mGroup == 1;
+    if (isGroupOne == 0) {
         return;
     }
-    s8 v2 = b->mPower;
-    if (v2 == 3) {
-        a->mRemoveAllHeadsRequested = 1;
-    } else if (v2 == 5) {
-        if (GetBlueShellSlideKind(b) != 0) {
-            a->mRemoveAllHeadsRequested = 2;
+    s8 power = slotPlayer->mPower;
+    if (power == 3) {
+        gorem->mRemoveAllHeadsRequested = 1;
+    } else if (power == 5) {
+        if (GetBlueShellSlideKind(slotPlayer) != 0) {
+            gorem->mRemoveAllHeadsRequested = 2;
         }
     }
 }
@@ -240,8 +240,8 @@ void Gorem::RemoveHeadOnRequest() {
         return;
     }
     if (mPlayerContactTimer != 0) {
-        SlotPlayer *v1 = GetObjectBySlot(gCurrentSlot);
-        if ((v1->mMainTileContact.mContactFlags & TILE_CONTACT_UNDERSIDE_MASK) != 0) {
+        SlotPlayer *slotPlayer = GetObjectBySlot(gCurrentSlot);
+        if ((slotPlayer->mMainTileContact.mContactFlags & TILE_CONTACT_UNDERSIDE_MASK) != 0) {
             if (mVelocity.y > 0) {
                 mVelocity.y = -0x2000;
             }
@@ -291,7 +291,7 @@ void Gorem::RemoveHeadOnRequest() {
 void Gorem::EndIfPlayerCrushes() {
     u8 crusherCount = 0;
     LineAttachment *contact = mUnk_5a4.mFirstRider;
-    while (contact != 0) {
+    while (contact != NULL) {
         SlotPlayer *player = (SlotPlayer *) contact->mOwner;
         if (player->mGroup == 1) {
             mPlayerContactTimer = 8;
@@ -896,9 +896,9 @@ BOOL Gorem::AdvanceDefeatedFlightState() {
 }
 
 s32 Gorem::TryCreateModelsOrLocateTexture() {
-    NNSG3dResFileHeader *v1 = FindSlotFileData(FILE_ENEMY_GOREM_BODY_NSBMD);
-    NNSG3dResFileHeader *v2 = FindSlotFileData(FILE_ENEMY_GOREM_NSBCA);
-    if (mModel.TryInitModelAndAnm(v1, v2, 0, 0, 0) == 0) {
+    NNSG3dResFileHeader *nsbmdData = FindSlotFileData(FILE_ENEMY_GOREM_BODY_NSBMD);
+    NNSG3dResFileHeader *nsbcaData = FindSlotFileData(FILE_ENEMY_GOREM_NSBCA);
+    if (mModel.TryInitModelAndAnm(nsbmdData, nsbcaData, 0, 0, 0) == 0) {
         return FALSE;
     }
     if (mGoremHead1Nsbmd.InitModelRenderObject(FindSlotFileData(FILE_ENEMY_GOREM_HEAD1_NSBMD), 0, 0) == 0) {
@@ -924,33 +924,33 @@ s32 Gorem::TryInitOnCreate() {
     mScale.x = 0x1000;
     mScale.y = 0x1000;
     mScale.z = 0x1000;
-    u32 v1 = mUnk_08;
-    mDropIndex = (v1 >> 8) & 0xf;
-    u8 v2 = (v1 >> 4) & 0xf;
-    if (v2 >= 2) {
-        v2 = 1;
+    u32 creationValue = mUnk_08;
+    mDropIndex = (creationValue >> 8) & 0xf;
+    u8 frameIndex = (creationValue >> 4) & 0xf;
+    if (frameIndex >= 2) {
+        frameIndex = 1;
     }
-    mGoremNsbtp.SetFrameIndex(v2);
+    mGoremNsbtp.SetFrameIndex(frameIndex);
     mGoremHeadNsbtp.SetFrameIndex(1);
-    mHeadsRemaining = v1 & 0xf;
+    mHeadsRemaining = creationValue & 0xf;
     if (mHeadsRemaining == 0) {
         mHeadsRemaining = 1;
     }
     mHeadOffsetY = 0x4000;
     mHeadBoundsRecord.mLeft = -0x8000;
-    s32 v3 = mHeadsRemaining << 12;
-    mHeadBoundsRecord.mTop = (s32) (((s64) v3 * 0x10000 + 0x800) >> 12) + 0x10000;
+    s32 countShifted = mHeadsRemaining << 12;
+    mHeadBoundsRecord.mTop = (s32) (((s64) countShifted * 0x10000 + 0x800) >> 12) + 0x10000;
     mHeadBoundsRecord.mRight = 0x8000;
     mHeadBoundsRecord.mBottom = 0x10000;
     mHeadBoundsRecord.mTopContactFunc = RequestRemoveHeadOnContact;
-    mHeadBoundsRecord.mUndersideContactFunc = 0;
+    mHeadBoundsRecord.mUndersideContactFunc = NULL;
     mHeadBoundsRecord.mSideContactFunc = (BoundsContactFn) RequestRemoveAllHeadsOnContact;
     mHeadBounds.InitFromRecord(this, &mHeadBoundsRecord, 0, 0, &mScale);
     mHeadBounds.AddToList();
     mUnk_6b4.mFlags = 1;
     mUnk_6b4.mFirst = 0x8000;
-    s32 v4 = mHeadsRemaining << 12;
-    mUnk_6b4.mSecond = (s32) (((s64) v4 * 0x10000 + 0x800) >> 12) + 0xc000;
+    s32 countShiftedSecond = mHeadsRemaining << 12;
+    mUnk_6b4.mSecond = (s32) (((s64) countShiftedSecond * 0x10000 + 0x800) >> 12) + 0xc000;
     mUnk_6b4.mThird = 0xc000;
     mMainTileContact.SetBoundsFromObject(this, (const TileBoundsRecord *) data_ov069_021781ec, 0,
                                          (TileBoundsRecord *) &mUnk_6b4, 0);
@@ -1007,17 +1007,17 @@ BOOL Gorem::AdvanceNormalState() {
     if (mPlayerContactTimer != 0) {
         mPlayerContactTimer--;
     }
-    GoremFn *v1 = mCurrentFuncEntry;
-    BOOL e1 = v1 == &gLeapFuncEntry;
-    if (!e1) {
-        BOOL e2 = v1 == &gWhilePlayerNearFuncEntry;
-        if (!e2) {
-            BOOL e3 = v1 == &gCrouchThenLeapFuncEntry;
-            if (!e3) {
-                BOOL e4 = v1 == &gLandAnimationFuncEntry;
-                if (!e4) {
-                    BOOL e5 = v1 == &gHoldAfterHeadRemovedFuncEntry;
-                    if (!e5) {
+    GoremFn *currentFuncEntry = mCurrentFuncEntry;
+    BOOL isLeapEntry = currentFuncEntry == &gLeapFuncEntry;
+    if (!isLeapEntry) {
+        BOOL isNearEntry = currentFuncEntry == &gWhilePlayerNearFuncEntry;
+        if (!isNearEntry) {
+            BOOL isCrouchEntry = currentFuncEntry == &gCrouchThenLeapFuncEntry;
+            if (!isCrouchEntry) {
+                BOOL isLandEntry = currentFuncEntry == &gLandAnimationFuncEntry;
+                if (!isLandEntry) {
+                    BOOL isHoldAfterHeadRemovedEntry = currentFuncEntry == &gHoldAfterHeadRemovedFuncEntry;
+                    if (!isHoldAfterHeadRemovedEntry) {
                         if (TryBoostOnContact(1) != 0) {
                             EnterCrouchStateOnContact();
                         }
@@ -1056,19 +1056,19 @@ s32 Gorem::Release() {
 void Gorem::RefreshNodePositionsAfterDraw() {
     mModel.TryGetNodePosition(5, &mNodePos);
     if (mHeadsRemaining != 0) {
-        Vector v1 = mNodePos;
-        s32 v3 = v1.y + mHeadOffsetY;
-        v1.y = v3 + mDrawOffset.mY;
-        s32 v2 = 0;
-        while (v2 < mHeadsRemaining) {
-            WriteTranslationMatrix(&gScratchMatrix, v1.x, v1.y, v1.z);
+        Vector headPos = mNodePos;
+        s32 headBaseY = headPos.y + mHeadOffsetY;
+        headPos.y = headBaseY + mDrawOffset.mY;
+        s32 headIndex = 0;
+        while (headIndex < mHeadsRemaining) {
+            WriteTranslationMatrix(&gScratchMatrix, headPos.x, headPos.y, headPos.z);
             ConcatRotationMatrixY(&gScratchMatrix, mRotation.mAngleY);
             ConcatRotationMatrixX(&gScratchMatrix, mRotation.mAngleX);
             ConcatRotationMatrixZ(&gScratchMatrix, mRotation.mAngleZ);
             mGoremHead1Nsbmd.mDrawMatrix = gScratchMatrix;
             mGoremHead1Nsbmd.DrawWithScale(&mScale);
-            v1.y += 0x10000;
-            v2++;
+            headPos.y += 0x10000;
+            headIndex++;
         }
     }
 }

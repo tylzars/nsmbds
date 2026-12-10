@@ -94,8 +94,8 @@ public:
     /* 705 */ u8 pad_705[3];
 };
 
-void RequestRemoveAllHeadsOnContact(Gorem *a, SlotPlayer *b);
-void RequestRemoveHeadOnContact(Gorem *a, SlotPlayer *b);
+void RequestRemoveAllHeadsOnContact(Gorem *gorem, SlotPlayer *slotPlayer);
+void RequestRemoveHeadOnContact(Gorem *gorem, SlotPlayer *slotPlayer);
 BOOL LoadGoremFiles();
 Process *CreateGorem();
 
