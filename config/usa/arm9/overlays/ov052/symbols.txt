@@ -463,7 +463,7 @@ data_ov052_0215c4a0 kind:data(any) addr:0x0215c4a0
 data_ov052_0215c4a8 kind:data(any) addr:0x0215c4a8
 data_ov052_0215c4b0 kind:data(any) addr:0x0215c4b0
 data_ov052_0215c4b8 kind:data(any) addr:0x0215c4b8
-data_ov052_0215c4c0 kind:data(any) addr:0x0215c4c0
+gSlotValueBeforeDigitEntries kind:data(any) addr:0x0215c4c0
 data_ov052_0215c4cc kind:data(any) addr:0x0215c4cc
 data_ov052_0215c4ec kind:data(any) addr:0x0215c4ec
 data_ov052_0215c50c kind:data(any) addr:0x0215c50c

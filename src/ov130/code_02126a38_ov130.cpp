@@ -42,8 +42,8 @@ s32 EntryMenuScreen::TryPassCreateGate() {
     UncompressToHalfwords(gBg1CharDataCompressed, b);
     a = SUB_BG1_CHAR_U8() + 0x400;
     UncompressToHalfwords(gBg1CharDataCompressed, a);
-    GX_LoadBGPltt(data_02039210, 0, 6);
-    GXS_LoadBGPltt(data_02039210, 0, 6);
+    GX_LoadBGPltt(gEntryMenuBgPalette, 0, 6);
+    GXS_LoadBGPltt(gEntryMenuBgPalette, 0, 6);
     mSelectedEntryIndex = 0;
     RefreshBg1Scr();
     gMainDispcntFlags = 2;

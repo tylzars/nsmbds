@@ -410,8 +410,8 @@ void LaneBridgeScene::DrawLanesAndTokens() {
     for (s32 tokenIndex = 0; tokenIndex < mTokenCount; tokenIndex++) {
         DrawEntriesOnBoth(data_ov127_020b3f74, mTokens[tokenIndex].mX, mTokens[tokenIndex].mY, -1, 0);
     }
-    DrawEntriesOnBoth(data_ov127_020b3f80, 8, 96, -1, 0);
-    DrawEntriesOnBoth(data_ov127_020b3f80, 248, 96, -1, 0);
+    DrawEntriesOnBoth(gLaneEdgeEntriesPtr, 8, 96, -1, 0);
+    DrawEntriesOnBoth(gLaneEdgeEntriesPtr, 248, 96, -1, 0);
 }
 
 void LaneBridgeScene::SetupLayout() {

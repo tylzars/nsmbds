@@ -67,7 +67,7 @@ extern UnkStruct_02088920 gCallbackQueue;
 extern OSThread gMessageThread;
 extern u8 gParentId[6];
 extern void *gLinkLevelTiles[4][2];
-extern u16 data_0203bf9c[16];
+extern u16 gConnectionObjPalette[16];
 
 BOOL DoesEveryParticipantHaveSyncBit(u32 bit);
 void ClearOwnSyncBit(u32 bit);

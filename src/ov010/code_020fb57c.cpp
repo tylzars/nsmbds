@@ -591,8 +591,8 @@ void RoundBanner::DrawSlotValues() {
     s32 firstX;
     s32 firstTens = (firstValue / 10) % 10;
     firstX = firstTens != 0 ? 50 : 56;
-    AddMainOamEntriesWithScale(data_ov052_0215c4c0[0], firstX, 0x78, 0, 0, 0, 0, 0, 0, 0);
-    AddMainOamEntriesWithScale(data_ov052_0215c4c0[2], firstX + 16, 0x78, 0, 0, 0, 0, 0, 0, 0);
+    AddMainOamEntriesWithScale(gSlotValueBeforeDigitEntries[0], firstX, 0x78, 0, 0, 0, 0, 0, 0, 0);
+    AddMainOamEntriesWithScale(gSlotValueBeforeDigitEntries[2], firstX + 16, 0x78, 0, 0, 0, 0, 0, 0, 0);
     firstX += 29;
     if (firstTens != 0) {
         AddMainOamEntriesWithScale(gDigitOamEntries[firstTens], firstX, 0x78, 0, 0, 0, 0, 0, 0, 0);
@@ -601,8 +601,8 @@ void RoundBanner::DrawSlotValues() {
     AddMainOamEntriesWithScale(gDigitOamEntries[firstValue % 10], firstX, 0x78, 0, 0, 0, 0, 0, 0, 0);
     AddMainOamEntriesWithScale(data_ov052_0215c4ec, 0x2c, 0x64, 0, 0, 0, 0, 0, 0, 0);
     s32 secondX = firstTens != 0 ? 0x90 : 0x98;
-    AddMainOamEntriesWithScale(data_ov052_0215c4c0[1], secondX, 0x78, 0, 0, 0, 0, 0, 0, 0);
-    AddMainOamEntriesWithScale(data_ov052_0215c4c0[2], secondX + 16, 0x78, 0, 0, 0, 0, 0, 0, 0);
+    AddMainOamEntriesWithScale(gSlotValueBeforeDigitEntries[1], secondX, 0x78, 0, 0, 0, 0, 0, 0, 0);
+    AddMainOamEntriesWithScale(gSlotValueBeforeDigitEntries[2], secondX + 16, 0x78, 0, 0, 0, 0, 0, 0, 0);
     secondX += 29;
     s32 secondTens = (secondValue / 10) % 10;
     if (secondTens != 0) {

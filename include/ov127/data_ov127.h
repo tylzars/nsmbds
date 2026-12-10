@@ -489,8 +489,8 @@ extern void *data_ov127_020b3f60[];
 extern void *data_ov127_020b3f74;
 extern s32 data_ov127_020b3f78[];
 
-extern void *data_ov127_020b3f80;
-extern s32 data_ov127_020b3f84[];
+extern void *gLaneEdgeEntriesPtr;
+extern s32 gLaneEdgeEntries[];
 
 extern void *data_ov127_020b3fa4[];
 extern s32 data_ov127_020b3fbc[];

@@ -861,8 +861,8 @@ data_ov127_020b3f58 kind:data(any) addr:0x020b3f58
 data_ov127_020b3f60 kind:data(word[5]) addr:0x020b3f60
 data_ov127_020b3f74 kind:data(any) addr:0x020b3f74
 data_ov127_020b3f78 kind:data(word[2]) addr:0x020b3f78
-data_ov127_020b3f80 kind:data(any) addr:0x020b3f80
-data_ov127_020b3f84 kind:data(any) addr:0x020b3f84
+gLaneEdgeEntriesPtr kind:data(any) addr:0x020b3f80
+gLaneEdgeEntries kind:data(any) addr:0x020b3f84
 data_ov127_020b3fa4 kind:data(any) addr:0x020b3fa4
 data_ov127_020b3fbc kind:data(any) addr:0x020b3fbc
 data_ov127_020b3fe4 kind:data(any) addr:0x020b3fe4

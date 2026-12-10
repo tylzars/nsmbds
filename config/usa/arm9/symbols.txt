@@ -1485,7 +1485,7 @@ data_020391e8 kind:data(any) addr:0x020391e8
 data_020391f8 kind:data(any) addr:0x020391f8
 _ZTV6Vector kind:data(any) addr:0x02039200
 data_02039208 kind:data(word[2]) addr:0x02039208
-data_02039210 kind:data(any) addr:0x02039210
+gEntryMenuBgPalette kind:data(any) addr:0x02039210
 gBg1CharDataCompressed kind:data(any) addr:0x02039218
 gIsSubScreenUpdateEnabled kind:data(any) addr:0x02039678
 gValueExchangeScreenRecord kind:data(any) addr:0x0203967c
@@ -1518,7 +1518,7 @@ gSleepOutHook kind:data(any) addr:0x02039820
 gAfterIrqWaitHook kind:data(any) addr:0x02039824
 data_02039828 kind:data(any) addr:0x02039828
 gMainFunctions kind:data(any) addr:0x02039830
-data_02039838 kind:data(word[24]) addr:0x02039838
+gHaltScreenBgPalette kind:data(word[24]) addr:0x02039838
 @1528 kind:data(any) addr:0x02039898 local
 @1529 kind:data(any) addr:0x020398b0 local
 @1530 kind:data(byte[21]) addr:0x020398c0 local
@@ -1690,7 +1690,7 @@ data_0203be9c kind:data(any) addr:0x0203be9c
 data_0203bedc kind:data(any) addr:0x0203bedc
 data_0203bf1c kind:data(any) addr:0x0203bf1c
 data_0203bf5c kind:data(word[16]) addr:0x0203bf5c
-data_0203bf9c kind:data(word[8]) addr:0x0203bf9c
+gConnectionObjPalette kind:data(word[8]) addr:0x0203bf9c
 @2144 kind:data(any) addr:0x0203bfbc local
 @2889 kind:data(any) addr:0x0203bfc4 local
 @2919 kind:data(any) addr:0x0203bfcc local

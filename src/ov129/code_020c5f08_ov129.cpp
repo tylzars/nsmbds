@@ -318,8 +318,8 @@ void MultiTokenScene::DrawLanesAndTokens() {
         }
         DrawEntriesOnBoth(data_ov127_020b3f74, tokenDrawColumn, tokenDrawRow, -1, 0);
     }
-    DrawEntriesOnBoth(data_ov127_020b3f80, 8, 96, -1, 0);
-    DrawEntriesOnBoth(data_ov127_020b3f80, 248, 96, -1, 0);
+    DrawEntriesOnBoth(gLaneEdgeEntriesPtr, 8, 96, -1, 0);
+    DrawEntriesOnBoth(gLaneEdgeEntriesPtr, 248, 96, -1, 0);
 }
 
 void MultiTokenScene::SetupLayout() {

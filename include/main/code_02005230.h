@@ -13,7 +13,7 @@ extern void (*gSleepEndHook)(void);
 extern void (*gMainFunctions[2])(void);
 extern void (*data_02039828[2])(void);
 extern u8 data_027e0000[];
-extern u16 data_02039838[48];
+extern u16 gHaltScreenBgPalette[48];
 
 #ifdef __cplusplus
 extern "C" {

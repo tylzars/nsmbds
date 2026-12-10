@@ -393,9 +393,9 @@ void UploadObjPltt(u32 a, u32 paletteIndex, u32 isSubDisplay) {
         return;
     }
     if (isSubDisplay != 0) {
-        GXS_LoadOBJPltt(&data_0203bf9c[9], paletteIndex * 32 + 0x12, 14);
+        GXS_LoadOBJPltt(&gConnectionObjPalette[9], paletteIndex * 32 + 0x12, 14);
     } else {
-        GX_LoadOBJPltt(&data_0203bf9c[9], paletteIndex * 32 + 0x12, 14);
+        GX_LoadOBJPltt(&gConnectionObjPalette[9], paletteIndex * 32 + 0x12, 14);
     }
 }
 
