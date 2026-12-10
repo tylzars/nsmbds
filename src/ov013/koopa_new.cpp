@@ -660,9 +660,9 @@ static inline BOOL func_ov013_02132570_inline(u16 value) {
     return value == 0;
 }
 
-static inline BOOL func_021388a8_v20_inline(const Unk0212f900A *a, const Unk0212f900A *b) {
-    const Unk0212f900A *p = a;
-    const Unk0212f900A *q = b;
+static inline BOOL func_021388a8_v20_inline(const Unk0212f900A *firstRecord, const Unk0212f900A *secondRecord) {
+    const Unk0212f900A *p = firstRecord;
+    const Unk0212f900A *q = secondRecord;
     BOOL r = TRUE;
     if (p->mUnk_00 == q->mUnk_00) {
         if (p->mUnk_04 == q->mUnk_04 || p->mUnk_00 == 0) {

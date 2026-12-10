@@ -1134,17 +1134,17 @@ BOOL ReactiveObject::AdvanceThrownReverseHalfSpeedState() {
 }
 
 void ReactiveObject::StartSlideFromStriker(ReactiveObject *striker) {
-    SlotPlayer *p = (SlotPlayer *) striker;
+    SlotPlayer *strikerPlayer = (SlotPlayer *) striker;
     mOwnerSlot = striker->mOwnerSlot;
-    if (p->mStompChainCount < SLOT_PLAYER_STATE_STOMP_CHAIN_COUNT_INCREMENT_LIMIT) {
-        p->mStompChainCount++;
+    if (strikerPlayer->mStompChainCount < SLOT_PLAYER_STATE_STOMP_CHAIN_COUNT_INCREMENT_LIMIT) {
+        strikerPlayer->mStompChainCount++;
     }
-    p->mStompJumpKind++;
-    p->mStompJumpKind = p->mStompJumpKind % 4;
-    if (p->mStompChainCount > SLOT_PLAYER_STATE_STOMP_CHAIN_COUNT_CLAMP) {
-        p->mStompChainCount = SLOT_PLAYER_STATE_STOMP_CHAIN_COUNT_CLAMP;
+    strikerPlayer->mStompJumpKind++;
+    strikerPlayer->mStompJumpKind = strikerPlayer->mStompJumpKind % 4;
+    if (strikerPlayer->mStompChainCount > SLOT_PLAYER_STATE_STOMP_CHAIN_COUNT_CLAMP) {
+        strikerPlayer->mStompChainCount = SLOT_PLAYER_STATE_STOMP_CHAIN_COUNT_CLAMP;
     }
-    AddScoreAtOffsetUnlessTwoSlots(p->mStompChainCount, 0, 0x18000, mOwnerSlot);
+    AddScoreAtOffsetUnlessTwoSlots(strikerPlayer->mStompChainCount, 0, 0x18000, mOwnerSlot);
     {
         Vector emitterPos;
         s32 contactMidY = (mOwnContactPoint.mY + mOtherContactPoint.mY) >> 1;
@@ -1312,34 +1312,35 @@ s32 ReactiveObject::AdvanceOnExecute() {
     }
 }
 
-void CreateTimedBumpAndAddScore(s32 posX, s32 posY, u8 c, u32 d, u8 e, s8 f, u16 g) {
+void CreateTimedBumpAndAddScore(s32 posX, s32 posY, u8 c, u32 d, u8 e, s8 slotIndex, u16 breakVariant) {
     Vector bumpPos;
     bumpPos.x = posX;
     bumpPos.y = posY;
     bumpPos.z = 0;
-    u32 startValues = (c << 4) | (d << 8) | (((u32) e << 24) & 0x3000000) | ((f & 3) << 16) | (g << 20);
+    u32 startValues =
+        (c << 4) | (d << 8) | (((u32) e << 24) & 0x3000000) | ((slotIndex & 3) << 16) | (breakVariant << 20);
     CreateWithStartValues(PROCESS_KIND_TIMED_BUMP, startValues, &bumpPos, NULL, NULL, NULL);
-    if ((f & 3) != 3) {
-        AddScore(f, 10);
+    if ((slotIndex & 3) != 3) {
+        AddScore(slotIndex, 10);
     }
     StartSoundId(SE_OBJ_BLOCK_BREAK, &bumpPos);
 }
 
-void AddBreakTransientAndScore(s32 posX, s32 posY, u32 c, s32 d, u8 e, s8 f, u16 g) {
+void AddBreakTransientAndScore(s32 posX, s32 posY, u32 c, s32 d, u8 e, s8 slotIndex, u16 breakVariant) {
     Vector transientPos;
     transientPos.x = posX;
     transientPos.y = posY;
     transientPos.z = 0;
     transientPos.x += 0x8000;
     transientPos.y -= 0x10000;
-    u32 initValue = c | (g << 8);
-    if (f >= 0) {
-        AddScore(f, 10);
+    u32 initValue = c | (breakVariant << 8);
+    if (slotIndex >= 0) {
+        AddScore(slotIndex, 10);
     }
-    if (f < 0) {
-        f = 0;
+    if (slotIndex < 0) {
+        slotIndex = 0;
     }
-    AddTransientToPool(0x16, &transientPos, 0, 0, f, initValue);
+    AddTransientToPool(0x16, &transientPos, 0, 0, slotIndex, initValue);
     StartSoundId(SE_OBJ_BLOCK_BREAK, &transientPos);
 }
 
@@ -1385,10 +1386,10 @@ u32 AddStrikeAtTile(s32 strikeX, s32 strikeY) {
     return 0;
 }
 
-BOOL ReactiveObject::func_ov000_0209ec28(s32 a, s32 b, s32 c, u8 d, u8 e) {
+BOOL ReactiveObject::func_ov000_0209ec28(s32 a, s32 slotObjectX, s32 c, u8 d, u8 e) {
     BOOL result;
     if (gWrapLevel == 1) {
-        b &= gWrapMask;
+        slotObjectX &= gWrapMask;
         a &= gWrapMask;
     }
     result = FALSE;
@@ -1396,17 +1397,17 @@ BOOL ReactiveObject::func_ov000_0209ec28(s32 a, s32 b, s32 c, u8 d, u8 e) {
         if (c == 1) {
             result = TRUE;
         } else if (c == 3) {
-            if (a < b) {
+            if (a < slotObjectX) {
                 result = TRUE;
             }
         }
     } else if (e == 0) {
         return result;
     } else if (((SlotPlayer *) this)->mPower == 0 && c == 2) {
-        if (a < b + gStrikeCompareOffsetXByFacing[mFacing]) {
+        if (a < slotObjectX + gStrikeCompareOffsetXByFacing[mFacing]) {
             result = TRUE;
         }
-    } else if (a < b) {
+    } else if (a < slotObjectX) {
         result = TRUE;
     }
     return result;
@@ -1419,23 +1420,23 @@ static inline s32 func_ov000_0209e7d0_inline(ReactiveObject *object) {
     return 0;
 }
 
-BOOL ResolveTileStrike(u32 posX, s32 posY, u32 c, s32 d, u8 e, u8 f, s8 slot, u8 h) {
-    u32 i = posX;
+BOOL ResolveTileStrike(u32 posX, s32 posY, u32 c, s32 tableKind, u8 e, u8 f, s8 slot, u8 h) {
+    u32 unwrappedPosX = posX;
     u32 r;
     u32 k1;
     u32 k2;
     u32 k3;
     u32 k6;
     u32 k5;
-    u32 k4;
+    u32 originalTileCode;
     ReactiveObject *slotObject;
     Vector *slotObjectPos;
     Unk0209dab8A *createdObject;
-    u16 n;
+    u16 tileValue;
     posX &= gWrapMask;
     if (slot == -1) {
-        if (d == 1 || d == 2) {
-            WriteTileAndBreakBlock(posX, posY, c, d, e, slot, h);
+        if (tableKind == 1 || tableKind == 2) {
+            WriteTileAndBreakBlock(posX, posY, c, tableKind, e, slot, h);
         }
         return FALSE;
     }
@@ -1445,12 +1446,12 @@ BOOL ResolveTileStrike(u32 posX, s32 posY, u32 c, s32 d, u8 e, u8 f, s8 slot, u8
     k3 = k1;
     k5 = (h << 24) & 0x3000000;
     k6 = e << 18;
-    k4 = c;
+    originalTileCode = c;
     slotObject = (ReactiveObject *) GetObjectBySlot(slot);
     slotObjectPos = &slotObject->mPos;
-    r = slotObject->func_ov000_0209ec28(i + 0x8000, slotObjectPos->x, e, h, 0);
-    if (d == 1) {
-        n = gStrikeTileValuesKind1[c & 0x3f];
+    r = slotObject->func_ov000_0209ec28(unwrappedPosX + 0x8000, slotObjectPos->x, e, h, 0);
+    if (tableKind == 1) {
+        tileValue = gStrikeTileValuesKind1[c & 0x3f];
         c = gStrikeObjectCodesKind1[c & 0x3f];
         if ((c == 15 || c == 31) && f == 0) {
             gTileMapView->WriteTileValueFromTable(posX >> 12, -(posY >> 12), 0, 0x39);
@@ -1472,7 +1473,7 @@ BOOL ResolveTileStrike(u32 posX, s32 posY, u32 c, s32 d, u8 e, u8 f, s8 slot, u8
                 k1 = 0x8000;
             }
         }
-    } else if (d == 2) {
+    } else if (tableKind == 2) {
         gTileMapView->WriteTileValueFromTable(posX >> 12, -(posY >> 12), 0, 0);
         CreateTimedBumpAndAddScore(posX, posY, e, 1, h, slot, 0);
         return FALSE;
@@ -1482,12 +1483,12 @@ BOOL ResolveTileStrike(u32 posX, s32 posY, u32 c, s32 d, u8 e, u8 f, s8 slot, u8
             case 17:
                 k2 = 0x100;
                 c &= 0x3f;
-                n = gStrikeTileValuesKind0[c];
+                tileValue = gStrikeTileValuesKind0[c];
                 c = gStrikeObjectCodesKind0[c];
-                r = slotObject->func_ov000_0209ec28((s32) i + 0x8000, slotObjectPos->x, e, h, 1);
+                r = slotObject->func_ov000_0209ec28((s32) unwrappedPosX + 0x8000, slotObjectPos->x, e, h, 1);
                 break;
             default:
-                n = gStrikeTileValuesKind0[c & 0x3f];
+                tileValue = gStrikeTileValuesKind0[c & 0x3f];
                 c = gStrikeObjectCodesKind0[c & 0x3f];
                 if (c == 27) {
                     c = func_ov000_0209e7d0_inline(slotObject) ? 1 : 2;
@@ -1496,7 +1497,7 @@ BOOL ResolveTileStrike(u32 posX, s32 posY, u32 c, s32 d, u8 e, u8 f, s8 slot, u8
         }
     }
     if (((SlotPlayer *) slotObject)->mPower == SLOT_PLAYER_STATE_POWER_TINY && k3 == 0) {
-        gTileMapView->WriteTileValueFromTable(posX >> 12, -(posY >> 12), 0x13, n);
+        gTileMapView->WriteTileValueFromTable(posX >> 12, -(posY >> 12), 0x13, tileValue);
     } else {
         gTileMapView->WriteTileValueFromTable(posX >> 12, -(posY >> 12), 0, 0);
     }
@@ -1504,10 +1505,12 @@ BOOL ResolveTileStrike(u32 posX, s32 posY, u32 c, s32 d, u8 e, u8 f, s8 slot, u8
     tilePos.y = posY;
     tilePos.z = 0;
     createdObject = (Unk0209dab8A *) CreateWithStartValues(
-        0xf0, ((k4 >= 0x30) ? 0x800000 : 0) | ((c & 31) | r << 31 | (d & 7) << 5 | k2 | k1 | slot << 16 | k5 | k6),
+        0xf0,
+        ((originalTileCode >= 0x30) ? 0x800000 : 0) |
+            ((c & 31) | r << 31 | (tableKind & 7) << 5 | k2 | k1 | slot << 16 | k5 | k6),
         &tilePos, NULL, NULL, NULL);
     if (createdObject != NULL) {
-        createdObject->mUnk_41a = n;
+        createdObject->mUnk_41a = tileValue;
     }
     if (c == 3 || c == 15) {
         return FALSE;
@@ -1515,46 +1518,46 @@ BOOL ResolveTileStrike(u32 posX, s32 posY, u32 c, s32 d, u8 e, u8 f, s8 slot, u8
     return TRUE;
 }
 
-BOOL WriteTileAndBreakBlock(u32 posX, s32 posY, u32 c, s32 d, u8 e, s8 f, u8 g) {
-    u16 n = 0;
-    u16 w = 0;
+BOOL WriteTileAndBreakBlock(u32 posX, s32 posY, u32 tileCode, s32 tableKind, u8 e, s8 slotIndex, u8 g) {
+    u16 tileValue = 0;
+    u16 breakVariant = 0;
     s32 k = 0;
 
     posX &= gWrapMask;
-    if (f == -1) {
-        f = 3;
+    if (slotIndex == -1) {
+        slotIndex = 3;
     }
-    if (d == 1) {
-        c &= 0x3f;
-        n = gStrikeTileValuesKind1[c];
-    } else if (d == 0) {
-        n = gStrikeTileValuesKind0[c & 0x3f];
-        w = 3;
-    } else if (d == 2) {
-        u32 i = c & 0x3f;
-        n = gBreakTileValuesKind2[i];
-        w = gBreakVariantsKind2[i];
+    if (tableKind == 1) {
+        tileCode &= 0x3f;
+        tileValue = gStrikeTileValuesKind1[tileCode];
+    } else if (tableKind == 0) {
+        tileValue = gStrikeTileValuesKind0[tileCode & 0x3f];
+        breakVariant = 3;
+    } else if (tableKind == 2) {
+        u32 i = tileCode & 0x3f;
+        tileValue = gBreakTileValuesKind2[i];
+        breakVariant = gBreakVariantsKind2[i];
         if (i == 4) {
             k = 1;
         }
     }
     if (k == 0) {
-        gTileMapView->WriteTileValueFromTable(posX >> 12, -(posY >> 12), 0, n);
+        gTileMapView->WriteTileValueFromTable(posX >> 12, -(posY >> 12), 0, tileValue);
     } else {
-        gTileMapView->WriteTileValueFromTable(posX >> 12, -(posY >> 12), 15, n);
+        gTileMapView->WriteTileValueFromTable(posX >> 12, -(posY >> 12), 15, tileValue);
     }
     if (e != 2) {
-        AddBreakTransientAndScore(posX, posY, e, 1, g, f, w);
+        AddBreakTransientAndScore(posX, posY, e, 1, g, slotIndex, breakVariant);
     } else {
-        CreateTimedBumpAndAddScore(posX, posY, e, 1, g, f, w);
+        CreateTimedBumpAndAddScore(posX, posY, e, 1, g, slotIndex, breakVariant);
     }
     return TRUE;
 }
 
-void ClearTileCreateCoin(u32 posX, u32 posY, s32 c) {
+void ClearTileCreateCoin(u32 posX, u32 posY, s32 slotIndex) {
     posX &= gWrapMask;
-    if (c == -1) {
-        c = 3;
+    if (slotIndex == -1) {
+        slotIndex = 3;
     }
     posY &= -0x1000;
     gTileMapView->WriteTileValueFromTable((posX & -0x1000) >> 12, -((s32) posY >> 12), 0, 0);
@@ -1562,11 +1565,11 @@ void ClearTileCreateCoin(u32 posX, u32 posY, s32 c) {
     coinPos.x = posX & -0x1000;
     coinPos.y = posY;
     coinPos.z = 0;
-    CreateWithStartValues(PROCESS_KIND_COIN, (((u8) c & 0xf) << 12) | 9, &coinPos, NULL, NULL, NULL);
+    CreateWithStartValues(PROCESS_KIND_COIN, (((u8) slotIndex & 0xf) << 12) | 9, &coinPos, NULL, NULL, NULL);
 }
 
-Unk0209dab8A *ReactiveObject::CreateContentObjectBySlotSide(Vector *position, u32 b, u32 slot, u32 startValues, u8 e,
-                                                            u8 f) {
+Unk0209dab8A *ReactiveObject::CreateContentObjectBySlotSide(Vector *position, u32 contentIndex, u32 slot,
+                                                            u32 startValues, u8 e, u8 f) {
     Unk0209dab8A *createdObject;
     s32 k;
     Vector *slotPositionPtr = &GetObjectBySlot(slot)->mPos;
@@ -1574,7 +1577,7 @@ Unk0209dab8A *ReactiveObject::CreateContentObjectBySlotSide(Vector *position, u3
     s32 deltaX;
     deltaX = slotPositionCopy.x - position->x;
     k = e != 0 && deltaX > 0;
-    u32 contentObjectCode = gContentObjectCodes[b];
+    u32 contentObjectCode = gContentObjectCodes[contentIndex];
     startValues = startValues | contentObjectCode | k << 31 | slot << 16;
     if (f != 0) {
         startValues |= 0x1000;
@@ -1591,9 +1594,10 @@ Unk0209dab8A *ReactiveObject::CreateContentObjectBySlotSide(Vector *position, u3
     return createdObject;
 }
 
-Unk0209dab8A *ReactiveObject::CreateContentObjectWithSound(Vector *position, u32 b, u32 slot, u32 startValues, u8 e) {
+Unk0209dab8A *ReactiveObject::CreateContentObjectWithSound(Vector *position, u32 contentIndex, u32 slot,
+                                                           u32 startValues, u8 e) {
     Unk0209dab8A *createdObject;
-    u32 contentObjectCode = gContentObjectCodes[b];
+    u32 contentObjectCode = gContentObjectCodes[contentIndex];
     startValues = startValues | contentObjectCode | (e << 31) | (slot << 16) | 0x1000;
     createdObject =
         (Unk0209dab8A *) CreateWithStartValues(PROCESS_KIND_CONTENT_OBJECT, startValues, position, NULL, NULL, NULL);
@@ -1627,26 +1631,26 @@ void CreateFallingBlockOrPlatform(u32 posX, s32 posY, s32 c) {
     }
 }
 
-void ReactiveObject::AddTransientAtOffsetToPool(s32 offsetX, s32 offsetY, u32 c) {
+void ReactiveObject::AddTransientAtOffsetToPool(s32 offsetX, s32 offsetY, u32 transientIndex) {
     Vector transientPos;
     transientPos.x = 0;
     transientPos.y = 0;
     transientPos.z = 0;
     transientPos.x = offsetX + mPos.x;
     transientPos.y = offsetY + mPos.y;
-    AddTransientForSlotToPool(gOffsetTransientIds[c], &transientPos, -1);
+    AddTransientForSlotToPool(gOffsetTransientIds[transientIndex], &transientPos, -1);
 }
 
 static inline BOOL func_0209e13c_inline(void) {
     return gLinkSessionKind != 0;
 }
 
-void ReactiveObject::RemoveCoinsCreateSecondPickupCoin(BOOL a, BOOL b) {
+void ReactiveObject::RemoveCoinsCreateSecondPickupCoin(BOOL a, BOOL removesUpToThree) {
     u32 removedCoinCount;
     u8 ownerSlot;
     s32 collectedCoinCount;
     s32 remainingCoinCount;
-    s32 d;
+    s32 facingBit;
     if (!func_0209e13c_inline()) {
         return;
     }
@@ -1656,7 +1660,7 @@ void ReactiveObject::RemoveCoinsCreateSecondPickupCoin(BOOL a, BOOL b) {
     if (collectedCoinCount == 0) {
         return;
     }
-    if (b != 0) {
+    if (removesUpToThree != 0) {
         if (collectedCoinCount >= 3) {
             remainingCoinCount = collectedCoinCount - 3;
             removedCoinCount = 3;
@@ -1676,10 +1680,10 @@ void ReactiveObject::RemoveCoinsCreateSecondPickupCoin(BOOL a, BOOL b) {
     if (((SlotPlayer *) this)->mPower == SLOT_PLAYER_STATE_POWER_TINY || ((SlotPlayer *) this)->mPower == 0) {
         coinPos.y -= 0x10000;
     }
-    d = (s64) mFacing << 31;
+    facingBit = (s64) mFacing << 31;
     CreateWithStartValues(PROCESS_KIND_SECOND_PICKUP_COIN,
-                          d | 2 | ((a != 0) ? (16) : (0)) | ownerSlot << 8 | removedCoinCount << 12, &coinPos, NULL,
-                          NULL, NULL);
+                          facingBit | 2 | ((a != 0) ? (16) : (0)) | ownerSlot << 8 | removedCoinCount << 12, &coinPos,
+                          NULL, NULL, NULL);
 }
 
 void CreateRandomViewTopObjectCreator(void) {
@@ -1754,12 +1758,12 @@ ReactiveObject::ReactiveObject() {
 }
 
 BOOL ReactiveObject::TryPassExecuteGate() {
-    u32 f;
+    u32 secondKnockUpBits;
     u32 endOnEventBit;
     u32 pendingReactions;
     u32 topContact;
     u32 globalReactionFlags;
-    u32 b;
+    u32 firstKnockUpBits;
     u32 nudgeKindBits;
 
     if (!ColliderObject::TryPassExecuteGate() || ((gIsExecuteHoldActive | mUnk_3ef) && mIsExecuteHoldSkipped == 0)) {
@@ -1767,15 +1771,15 @@ BOOL ReactiveObject::TryPassExecuteGate() {
     }
     topContact = mMainTileContact.mContactFlags & TILE_CONTACT_TOP_MASK;
     pendingReactions = mPendingReactions;
-    b = pendingReactions & 10;
+    firstKnockUpBits = pendingReactions & 10;
     if (topContact == 0) {
-        b &= ~6;
+        firstKnockUpBits &= ~6;
     }
-    f = pendingReactions & 20;
+    secondKnockUpBits = pendingReactions & 20;
     endOnEventBit = pendingReactions & REACTIVE_OBJECT_REACTION_END_ON_EVENT;
     globalReactionFlags = gGlobalReactionFlags;
-    if (((globalReactionFlags & b) && ((1 << mContainingRectId) & gKnockUpRectMasks[0])) ||
-        ((globalReactionFlags & f) && ((1 << mContainingRectId) & gKnockUpRectMasks[1]))) {
+    if (((globalReactionFlags & firstKnockUpBits) && ((1 << mContainingRectId) & gKnockUpRectMasks[0])) ||
+        ((globalReactionFlags & secondKnockUpBits) && ((1 << mContainingRectId) & gKnockUpRectMasks[1]))) {
         StartKnockedUpward();
     } else if ((globalReactionFlags & 0x100) && mDefeated == 0) {
         if (globalReactionFlags & endOnEventBit) {
@@ -1863,11 +1867,11 @@ BOOL ReactiveObject::TryPassExecuteGate() {
     return mEndRequested == 0;
 }
 
-void ReactiveObject::ProcessExecuteResult(s32 a) {
+void ReactiveObject::ProcessExecuteResult(s32 result) {
     if ((u8) (gExecuteBlockedMask & 0xa6) == 0) {
         mPushedSideBits = 0;
     }
-    ColliderObject::ProcessExecuteResult(a);
+    ColliderObject::ProcessExecuteResult(result);
 }
 
 s32 ReactiveObject::TryPassDrawGate() {
@@ -2237,7 +2241,7 @@ void ReactiveObject::NudgeUpLight() {
 
 void ReactiveObject::NudgeUpHeavy() {}
 
-void ReactiveObject::StartDefeatedFlight(s32 a, s32 b, s32 c, u8 d) {
+void ReactiveObject::StartDefeatedFlight(s32 velocityX, s32 velocityY, s32 verticalAcceleration, u8 d) {
     for (s32 i = 0; i < GetSlotCount(); i++) {
         SlotPlayer *slotPlayer = GetObjectBySlot(i);
         if (slotPlayer != NULL && slotPlayer->mLinkedObject == this) {
@@ -2254,18 +2258,18 @@ void ReactiveObject::StartDefeatedFlight(s32 a, s32 b, s32 c, u8 d) {
     mUnk_3e3 = d;
     mUnk_3ea = 0;
     mDefeated = 1;
-    mVerticalAcceleration = c;
+    mVerticalAcceleration = verticalAcceleration;
     mWasFallSlowedAtDefeat = mFallSlowed;
-    mVelocity.x = a;
-    mVelocity.y = b;
+    mVelocity.x = velocityX;
+    mVelocity.y = velocityY;
     mVelocity.z = 0;
     mTargetVelocity.y = -0x4000;
     mMainTileContact.mContactFlags = 0;
     mBehaviorState = REACTIVE_OBJECT_BEHAVIOR_STATE_DEFEATED_FLIGHT;
 }
 
-void ReactiveObject::StartDefeatedFlightWithSound(s32 a, s32 b, s32 c) {
-    StartDefeatedFlight(a, b, c, 0);
+void ReactiveObject::StartDefeatedFlightWithSound(s32 velocityX, s32 velocityY, s32 verticalAcceleration) {
+    StartDefeatedFlight(velocityX, velocityY, verticalAcceleration, 0);
     mBehaviorState = REACTIVE_OBJECT_BEHAVIOR_STATE_SOUND_STARTED_FLIGHT;
     StartSoundId(SE_PLY_STAR_ATTACK, &mPos);
 }
@@ -2369,8 +2373,8 @@ s32 AddCrossingRippleAndEmitters(Vector &pos, Vector *prevPos, s32 rippleAmplitu
         sprayPos.x = i;
         sprayPos.y = surfaceHeight;
         sprayPos.z = posZ;
-        u8 t = data_ov000_020cace0[gCurrentSlot];
-        if (t == 4) {
+        u8 emitterKind = data_ov000_020cace0[gCurrentSlot];
+        if (emitterKind == 4) {
             sprayPos.y = surfaceHeight + 0x8000;
             CreateEmitters163And164At(sprayPos);
             if (startSpraySound) {
@@ -2378,7 +2382,7 @@ s32 AddCrossingRippleAndEmitters(Vector &pos, Vector *prevPos, s32 rippleAmplitu
             }
             return 4;
         }
-        if (t == 2) {
+        if (emitterKind == 2) {
             CreateEmitters161And162At(pos);
             return 2;
         }
@@ -2568,84 +2572,84 @@ Unk0209bf10B *CreateObjectFromEntry(ObjectEntry *entry, ObjectKindRow *kindRow, 
 }
 
 BOOL IsEntryInSlotView(ObjectEntry *entry, ObjectKindRow *kindRow, s32 slot) {
-    s32 e = 0;
+    s32 combinedHalfSize = 0;
     s32 courseBits;
     s32 endBoundsSizeX;
     s32 endBoundsSizeY;
     s32 entryCenterX;
     s32 entryCenterY;
-    s32 d;
-    s32 h;
-    s32 j;
-    s32 k;
-    s32 l;
-    s32 i;
-    s32 g;
-    s32 c5;
-    s32 halfV1;
-    s32 c7;
-    s32 c2;
-    s32 c4;
+    s32 centerDelta;
+    s32 halfWrapWidth;
+    s32 entryTileX;
+    s32 entryTileYTimes16;
+    s32 wrapMaskPlusOne;
+    s32 centerDeltaBeforeWrap;
+    s32 wrapWidth;
+    s32 halfViewWidth;
+    s32 halfEndBoundsSizeX;
+    s32 halfViewHeight;
+    s32 viewCenterX;
+    s32 viewCenterY;
 
     courseBits = gCourseTables[0]->mBits;
     endBoundsSizeY = kindRow->mEndBoundsSizeY << 4;
-    c5 = gViewWidth[slot] >> 13;
-    c7 = gViewHeight[slot] >> 13;
-    c2 = c5 + (gViewLeft[slot] >> 12);
-    c4 = c7 + (gViewTop[slot] >> 12);
+    halfViewWidth = gViewWidth[slot] >> 13;
+    halfViewHeight = gViewHeight[slot] >> 13;
+    viewCenterX = halfViewWidth + (gViewLeft[slot] >> 12);
+    viewCenterY = halfViewHeight + (gViewTop[slot] >> 12);
     endBoundsSizeX = kindRow->mEndBoundsSizeX << 4;
-    halfV1 = endBoundsSizeX >> 1;
-    k = entry->mTileY + kindRow->mRectOffsetY << 4;
-    j = entry->mTileX + kindRow->mRectOffsetX;
-    entryCenterX = (j << 4) + halfV1;
-    entryCenterY = k + (endBoundsSizeY >> 1);
+    halfEndBoundsSizeX = endBoundsSizeX >> 1;
+    entryTileYTimes16 = entry->mTileY + kindRow->mRectOffsetY << 4;
+    entryTileX = entry->mTileX + kindRow->mRectOffsetX;
+    entryCenterX = (entryTileX << 4) + halfEndBoundsSizeX;
+    entryCenterY = entryTileYTimes16 + (endBoundsSizeY >> 1);
     if ((u8) (courseBits & 0x20)) {
         if (gWrapLevel != 1) {
-            i = c2 - entryCenterX;
-            l = gWrapMask + 1;
-            g = l >> 12;
-            if (i < 0) {
-                i = -i;
+            centerDeltaBeforeWrap = viewCenterX - entryCenterX;
+            wrapMaskPlusOne = gWrapMask + 1;
+            wrapWidth = wrapMaskPlusOne >> 12;
+            if (centerDeltaBeforeWrap < 0) {
+                centerDeltaBeforeWrap = -centerDeltaBeforeWrap;
             }
-            h = g >> 1;
-            if (i >= h) {
-                if (c2 > h) {
-                    if (entryCenterX < h) {
-                        entryCenterX += g;
+            halfWrapWidth = wrapWidth >> 1;
+            if (centerDeltaBeforeWrap >= halfWrapWidth) {
+                if (viewCenterX > halfWrapWidth) {
+                    if (entryCenterX < halfWrapWidth) {
+                        entryCenterX += wrapWidth;
                     }
                 } else {
-                    if (entryCenterX > h) {
-                        entryCenterX -= g;
+                    if (entryCenterX > halfWrapWidth) {
+                        entryCenterX -= wrapWidth;
                     }
                 }
             }
         }
     }
-    d = c2 - entryCenterX;
-    if (d < 0) {
-        d = -d;
+    centerDelta = viewCenterX - entryCenterX;
+    if (centerDelta < 0) {
+        centerDelta = -centerDelta;
     }
-    e = c5 + halfV1;
-    if (e < 0) {
-        e = -e;
+    combinedHalfSize = halfViewWidth + halfEndBoundsSizeX;
+    if (combinedHalfSize < 0) {
+        combinedHalfSize = -combinedHalfSize;
     }
-    if (d <= e) {
-        d = c4 - entryCenterY;
-        if (d < 0) {
-            d = -d;
+    if (centerDelta <= combinedHalfSize) {
+        centerDelta = viewCenterY - entryCenterY;
+        if (centerDelta < 0) {
+            centerDelta = -centerDelta;
         }
-        e = c7 + (endBoundsSizeY >> 1);
-        if (e < 0) {
-            e = -e;
+        combinedHalfSize = halfViewHeight + (endBoundsSizeY >> 1);
+        if (combinedHalfSize < 0) {
+            combinedHalfSize = -combinedHalfSize;
         }
-        if (d <= e) {
+        if (centerDelta <= combinedHalfSize) {
             return TRUE;
         }
     }
     return FALSE;
 }
 
-void CreateEntriesAtEdge(EntryScanRange *scanRange, s32 slot, s32 c) {
+void CreateEntriesAtEdge(EntryScanRange *scanRange, s32 slot, s32 isZoomUnchanged) {
     u8 rectId = GetObjectBySlot(slot)->mContainingRectId;
     u32 entryCount = gRectEntryCount[rectId];
     u8 *flagCursor;
@@ -2655,8 +2659,8 @@ void CreateEntriesAtEdge(EntryScanRange *scanRange, s32 slot, s32 c) {
     s32 x1;
     s32 y0;
     s32 y1;
-    s32 k;
-    s32 l;
+    s32 entryEdgeX;
+    s32 entryEdgeY;
     s32 wrapMask;
     s32 edgeX;
     s32 edgeY;
@@ -2684,10 +2688,10 @@ void CreateEntriesAtEdge(EntryScanRange *scanRange, s32 slot, s32 c) {
     directionX = scanRange->mDirectionX;
     directionY = scanRange->mDirectionY;
     for (i = 0; i != entryCount; i++) {
-        u16 h;
+        u16 hitCount;
         if (!(*flagCursor & 1)) {
             kindRow = &gKindIndexRows[entryCursor->mKindIndex];
-            h = 0;
+            hitCount = 0;
             x0 = entryCursor->mTileX + kindRow->mRectOffsetX;
             y0 = entryCursor->mTileY + kindRow->mRectOffsetY;
             x1 = x0 + kindRow->mEndBoundsSizeX;
@@ -2699,53 +2703,53 @@ void CreateEntriesAtEdge(EntryScanRange *scanRange, s32 slot, s32 c) {
                     x1 &= wrapMask >> 16;
                 }
             }
-            k = (directionX != 0) ? (x0) : (x1);
-            l = (directionY != 0) ? (y0) : (y1);
-            if (c == 1) {
-                if (k == edgeX) {
+            entryEdgeX = (directionX != 0) ? (x0) : (x1);
+            entryEdgeY = (directionY != 0) ? (y0) : (y1);
+            if (isZoomUnchanged == 1) {
+                if (entryEdgeX == edgeX) {
                     if (directionX != 1) {
                         if (directionX < 0) {
                             if (right == x0 && bottom >= y0 && top <= y1) {
-                                h++;
+                                hitCount++;
                             }
                         } else {
                             if (left == x1 && bottom >= y0 && top <= y1) {
-                                h++;
+                                hitCount++;
                             }
                         }
                     }
                 } else {
                     y0 = entryCursor->mTileY + kindRow->mRectOffsetY;
-                    if (l == edgeY) {
+                    if (entryEdgeY == edgeY) {
                         if (directionY != 1) {
                             if (directionY < 0) {
                                 if (bottom == y0 && right >= x0 && left <= x1) {
-                                    h++;
+                                    hitCount++;
                                 }
                             } else {
                                 if (top == y1 && right >= x0 && left <= x1) {
-                                    h++;
+                                    hitCount++;
                                 }
                             }
                         }
                     }
                 }
             } else {
-                if (k == edgeX && bottom >= y0 && top <= y1) {
-                    h++;
+                if (entryEdgeX == edgeX && bottom >= y0 && top <= y1) {
+                    hitCount++;
                 }
-                if (l == edgeY && right >= x0 && left <= x1) {
-                    h++;
+                if (entryEdgeY == edgeY && right >= x0 && left <= x1) {
+                    hitCount++;
                 }
             }
-            if (h != 0) {
+            if (hitCount != 0) {
                 if (GetSlotCount() == 2) {
                     if (IsEntryInSlotView(entryCursor, kindRow, slot ^ 1)) {
-                        h = 0;
+                        hitCount = 0;
                     }
                 }
             }
-            if (h != 0) {
+            if (hitCount != 0) {
                 CreateObjectFromEntry(entryCursor, kindRow, flagCursor, timerCursor, rectId, slot);
             }
         }
@@ -2765,12 +2769,12 @@ void CreateEntryObjectsForSlotView(s32 slot) {
     enum { M = -1, Z = 0, P = 1 } u = Z, v = Z;
     s32 edgeY;
     s32 edgeX;
-    s32 c8 = viewLeft >> 12;
-    s32 c7 = viewTop >> 12;
-    s32 p6 = (c8 - 32) >> 4;
-    s32 p5 = ((viewWidth >> 12) + 48 + c8) >> 4;
-    s32 p4 = (c7 - 16) >> 4;
-    s32 p1 = ((viewHeight >> 12) + 32 + c7) >> 4;
+    s32 viewLeftInt = viewLeft >> 12;
+    s32 viewTopInt = viewTop >> 12;
+    s32 scanLeft = (viewLeftInt - 32) >> 4;
+    s32 scanRight = ((viewWidth >> 12) + 48 + viewLeftInt) >> 4;
+    s32 scanTop = (viewTopInt - 16) >> 4;
+    s32 scanBottom = ((viewHeight >> 12) + 32 + viewTopInt) >> 4;
     s32 viewLeftDelta;
     s32 viewTopDelta;
     s32 wrapMask;
@@ -2778,81 +2782,81 @@ void CreateEntryObjectsForSlotView(s32 slot) {
     if ((u8) (gCourseTables[0]->mBits & 0x20)) {
         wrapMask = gWrapMask;
         if (wrapMask != 0xfffff) {
-            p5 &= wrapMask >> 16;
-            p6 &= wrapMask >> 16;
+            scanRight &= wrapMask >> 16;
+            scanLeft &= wrapMask >> 16;
         }
     }
     if (gZoom[slot] != gPrevZoom[slot]) {
-        scanRange.mEdgeX = p6;
-        scanRange.mEdgeY = p1;
-        scanRange.mLeft = p6;
-        scanRange.mRight = p5;
-        scanRange.mTop = p4;
-        scanRange.mBottom = p1;
+        scanRange.mEdgeX = scanLeft;
+        scanRange.mEdgeY = scanBottom;
+        scanRange.mLeft = scanLeft;
+        scanRange.mRight = scanRight;
+        scanRange.mTop = scanTop;
+        scanRange.mBottom = scanBottom;
         scanRange.mDirectionX = Z;
         v = M;
         scanRange.mDirectionY = v;
         CreateEntriesAtEdge(&scanRange, slot, 0);
-        scanRange.mEdgeX = p5;
-        scanRange.mEdgeY = p1;
-        scanRange.mLeft = p6;
-        scanRange.mRight = p5;
-        scanRange.mTop = p4;
-        scanRange.mBottom = p1;
+        scanRange.mEdgeX = scanRight;
+        scanRange.mEdgeY = scanBottom;
+        scanRange.mLeft = scanLeft;
+        scanRange.mRight = scanRight;
+        scanRange.mTop = scanTop;
+        scanRange.mBottom = scanBottom;
         scanRange.mDirectionX = v;
         scanRange.mDirectionY = v;
         CreateEntriesAtEdge(&scanRange, slot, 0);
-        gPrevEntryViewLeft[slot] = c8;
-        gPrevEntryViewTop[slot] = c7;
-        scanRange.mEdgeX = p5;
-        scanRange.mEdgeY = p4;
+        gPrevEntryViewLeft[slot] = viewLeftInt;
+        gPrevEntryViewTop[slot] = viewTopInt;
+        scanRange.mEdgeX = scanRight;
+        scanRange.mEdgeY = scanTop;
         scanRange.mDirectionX = M;
         scanRange.mDirectionY = Z;
-        edgeX = p5;
-        edgeY = p4;
+        edgeX = scanRight;
+        edgeY = scanTop;
         CreateEntriesAtEdge(&scanRange, slot, 0);
     } else {
-        viewLeftDelta = c8 - gPrevEntryViewLeft[slot];
-        viewTopDelta = c7 - gPrevEntryViewTop[slot];
+        viewLeftDelta = viewLeftInt - gPrevEntryViewLeft[slot];
+        viewTopDelta = viewTopInt - gPrevEntryViewTop[slot];
         if (viewLeftDelta != 0) {
             if (viewLeftDelta > 0) {
-                edgeX = p5;
+                edgeX = scanRight;
                 u = M;
             } else {
-                edgeX = p6;
+                edgeX = scanLeft;
             }
         } else {
             u = P;
         }
         if (viewTopDelta != 0) {
             if (viewTopDelta > 0) {
-                edgeY = p1;
+                edgeY = scanBottom;
                 v = M;
             } else {
-                edgeY = p4;
+                edgeY = scanTop;
             }
         } else {
             v = P;
         }
         if (edgeX == gPrevEntryEdgeX[slot] && edgeY == gPrevEntryEdgeY[slot]) {
-            gPrevEntryViewLeft[slot] = c8;
-            gPrevEntryViewTop[slot] = c7;
+            gPrevEntryViewLeft[slot] = viewLeftInt;
+            gPrevEntryViewTop[slot] = viewTopInt;
             gPrevEntryEdgeX[slot] = edgeX;
             gPrevEntryEdgeY[slot] = edgeY;
             return;
         }
         scanRange.mEdgeX = edgeX;
         scanRange.mEdgeY = edgeY;
-        scanRange.mLeft = p6;
-        scanRange.mRight = p5;
-        scanRange.mTop = p4;
-        scanRange.mBottom = p1;
+        scanRange.mLeft = scanLeft;
+        scanRange.mRight = scanRight;
+        scanRange.mTop = scanTop;
+        scanRange.mBottom = scanBottom;
         scanRange.mDirectionX = u;
         scanRange.mDirectionY = v;
         CreateEntriesAtEdge(&scanRange, slot, 1);
     }
-    gPrevEntryViewLeft[slot] = c8;
-    gPrevEntryViewTop[slot] = c7;
+    gPrevEntryViewLeft[slot] = viewLeftInt;
+    gPrevEntryViewTop[slot] = viewTopInt;
     gPrevEntryEdgeX[slot] = edgeX;
     gPrevEntryEdgeY[slot] = edgeY;
 }
@@ -2919,8 +2923,8 @@ void CreateEntryObjectsByRectId(s32 slot) {
     s32 wrapWidth;
     s32 x0;
     s32 y0;
-    s32 w;
-    s32 h0;
+    s32 paddedViewWidth;
+    s32 paddedViewHeight;
     s32 x1;
     s32 y1;
     s32 viewHeight = gViewHeight[slot];
@@ -2928,26 +2932,26 @@ void CreateEntryObjectsByRectId(s32 slot) {
     s32 viewLeft = gViewLeft[slot] >> 12;
     s32 viewTop = gViewTop[slot] >> 12;
     Rect entryRect;
-    u16 k;
+    u16 kindListIndex;
     u16 hitCount;
     s32 halfWrapWidth;
     s32 entrySizeX;
     s32 entrySizeY;
     s32 entryCenterX;
     s32 entryCenterY;
-    s32 d;
-    s32 q;
+    s32 centerDelta;
+    s32 combinedHalfSize;
     y1 = (viewHeight >> 12) + 32 + viewTop;
     y0 = viewTop - 16;
-    h0 = y1 - y0;
-    viewCenterY = y0 + (h0 >> 1);
+    paddedViewHeight = y1 - y0;
+    viewCenterY = y0 + (paddedViewHeight >> 1);
     x1 = (viewWidth >> 12) + 48 + viewLeft;
     x0 = viewLeft - 32;
-    w = x1 - x0;
-    viewHalfWidth = w >> 1;
-    viewCenterX = x0 + (w >> 1);
+    paddedViewWidth = x1 - x0;
+    viewHalfWidth = paddedViewWidth >> 1;
+    viewCenterX = x0 + (paddedViewWidth >> 1);
     wrapWidth = (s32) (gWrapMask + 1) >> 12;
-    viewHalfHeight = h0 >> 1;
+    viewHalfHeight = paddedViewHeight >> 1;
     halfWrapWidth = wrapWidth >> 1;
     if (entryCursor->mKindIndex == OBJECT_ENTRY_KIND_INDEX_LIST_END) {
         return;
@@ -2957,13 +2961,13 @@ void CreateEntryObjectsByRectId(s32 slot) {
         if (!(*flagCursor & 1)) {
             kindRow = &gKindIndexRows[entryCursor->mKindIndex];
             hitCount = 0;
-            for (k = 0; kindList[k] != 0xffff; k++) {
-                if (entryCursor->mKindIndex == kindList[k]) {
+            for (kindListIndex = 0; kindList[kindListIndex] != 0xffff; kindListIndex++) {
+                if (entryCursor->mKindIndex == kindList[kindListIndex]) {
                     break;
                 }
             }
 
-            if (kindList[k] != 0xffff) {
+            if (kindList[kindListIndex] != 0xffff) {
                 hitCount++;
             } else {
                 entryRect.mLeft = entryCursor->mTileX + kindRow->mRectOffsetX << 4;
@@ -2988,11 +2992,11 @@ void CreateEntryObjectsByRectId(s32 slot) {
                                        ((entrySizeY = kindRow->mEndBoundsSizeY << 4) >> 1);
                         if ((u8) (gCourseTables[0]->mBits & 0x20)) {
                             if (gWrapLevel != 1) {
-                                d = viewCenterX - entryCenterX;
-                                if (d < 0) {
-                                    d = -d;
+                                centerDelta = viewCenterX - entryCenterX;
+                                if (centerDelta < 0) {
+                                    centerDelta = -centerDelta;
                                 }
-                                if (d >= halfWrapWidth) {
+                                if (centerDelta >= halfWrapWidth) {
                                     if (viewCenterX > halfWrapWidth) {
                                         if (entryCenterX < halfWrapWidth) {
                                             entryCenterX += wrapWidth;
@@ -3005,24 +3009,24 @@ void CreateEntryObjectsByRectId(s32 slot) {
                                 }
                             }
                         }
-                        d = viewCenterX - entryCenterX;
-                        if (d < 0) {
-                            d = -d;
+                        centerDelta = viewCenterX - entryCenterX;
+                        if (centerDelta < 0) {
+                            centerDelta = -centerDelta;
                         }
-                        q = viewHalfWidth + (entrySizeX >> 1);
-                        if (q < 0) {
-                            q = -q;
+                        combinedHalfSize = viewHalfWidth + (entrySizeX >> 1);
+                        if (combinedHalfSize < 0) {
+                            combinedHalfSize = -combinedHalfSize;
                         }
-                        if (d <= q) {
-                            d = viewCenterY - entryCenterY;
-                            if (d < 0) {
-                                d = -d;
+                        if (centerDelta <= combinedHalfSize) {
+                            centerDelta = viewCenterY - entryCenterY;
+                            if (centerDelta < 0) {
+                                centerDelta = -centerDelta;
                             }
-                            q = viewHalfHeight + (entrySizeY >> 1);
-                            if (q < 0) {
-                                q = -q;
+                            combinedHalfSize = viewHalfHeight + (entrySizeY >> 1);
+                            if (combinedHalfSize < 0) {
+                                combinedHalfSize = -combinedHalfSize;
                             }
-                            if (d <= q) {
+                            if (centerDelta <= combinedHalfSize) {
                                 hitCount++;
                             }
                         }
@@ -3058,14 +3062,14 @@ void CreateEntryObjectsFromRectTable(s32 slot) {
     s32 x1;
     s32 y0;
     s32 y1;
-    s32 w;
-    s32 h0;
+    s32 paddedViewWidth;
+    s32 paddedViewHeight;
     s32 entrySizeX;
     s32 entrySizeY;
     s32 entryCenterX;
     s32 entryCenterY;
-    s32 d;
-    s32 q;
+    s32 centerDelta;
+    s32 combinedHalfSize;
     if (entryCount == 0) {
         return;
     }
@@ -3078,14 +3082,14 @@ void CreateEntryObjectsFromRectTable(s32 slot) {
     s32 viewTop = gViewTop[slot] >> 12;
     y1 = (viewHeight >> 12) + 32 + viewTop;
     y0 = viewTop - 16;
-    h0 = y1 - y0;
-    viewCenterY = y0 + (h0 >> 1);
-    viewHalfHeight = h0 >> 1;
+    paddedViewHeight = y1 - y0;
+    viewCenterY = y0 + (paddedViewHeight >> 1);
+    viewHalfHeight = paddedViewHeight >> 1;
     x1 = (viewWidth >> 12) + 48 + viewLeft;
     x0 = viewLeft - 32;
-    w = x1 - x0;
-    viewCenterX = x0 + (w >> 1);
-    viewHalfWidth = w >> 1;
+    paddedViewWidth = x1 - x0;
+    viewCenterX = x0 + (paddedViewWidth >> 1);
+    viewHalfWidth = paddedViewWidth >> 1;
     for (i = 0; i != entryCount; i++) {
         if (!(*flagCursor & 1)) {
             u16 hitCount;
@@ -3105,12 +3109,12 @@ void CreateEntryObjectsFromRectTable(s32 slot) {
                                ((entrySizeX = kindRow->mEndBoundsSizeX << 4) >> 1);
                 entryCenterY = (entryCursor->mTileY + kindRow->mRectOffsetY << 4) +
                                ((entrySizeY = kindRow->mEndBoundsSizeY << 4) >> 1);
-                d = func_ov000_0209b040_inline1(viewCenterX - entryCenterX);
-                q = func_ov000_0209b040_inline1(viewHalfWidth + (entrySizeX >> 1));
-                if (d <= q) {
-                    d = func_ov000_0209b040_inline1(viewCenterY - entryCenterY);
-                    q = func_ov000_0209b040_inline1(viewHalfHeight + (entrySizeY >> 1));
-                    if (d <= q) {
+                centerDelta = func_ov000_0209b040_inline1(viewCenterX - entryCenterX);
+                combinedHalfSize = func_ov000_0209b040_inline1(viewHalfWidth + (entrySizeX >> 1));
+                if (centerDelta <= combinedHalfSize) {
+                    centerDelta = func_ov000_0209b040_inline1(viewCenterY - entryCenterY);
+                    combinedHalfSize = func_ov000_0209b040_inline1(viewHalfHeight + (entrySizeY >> 1));
+                    if (centerDelta <= combinedHalfSize) {
                         hitCount++;
                     }
                 }
@@ -3149,32 +3153,32 @@ void CreateEntryObjectsForSlot(s32 slot, BOOL useRectTable) {
 
 BOOL IsBoundsOutsideRectById(Vector *position, const BoundsRect *bounds, u32 rectId) {
     s32 rectValues[4];
-    PlaneVector l0;
-    PlaneVector l1;
+    PlaneVector rectRelativeMinCorner;
+    PlaneVector boundsMinCorner;
     PlaneVector l2;
     if (FindRectById(rectId, rectValues) == 0) {
         return TRUE;
     }
     l2.mX = bounds->mHalfWidth + 0x80000;
     l2.mY = bounds->mHalfHeight + 0x80000;
-    l1.mX = position->x + bounds->mOffsetX - l2.mX;
-    l1.mY = -(position->y + bounds->mOffsetY) - l2.mY;
-    l0.mX = l1.mX - rectValues[0];
-    l0.mY = l1.mY + rectValues[1];
+    boundsMinCorner.mX = position->x + bounds->mOffsetX - l2.mX;
+    boundsMinCorner.mY = -(position->y + bounds->mOffsetY) - l2.mY;
+    rectRelativeMinCorner.mX = boundsMinCorner.mX - rectValues[0];
+    rectRelativeMinCorner.mY = boundsMinCorner.mY + rectValues[1];
     l2.mX = l2.mX * 2;
     l2.mY = l2.mY * 2;
     if (!(gCourseSceneFlags & COURSE_SCENE_FLAG_WRAP_LEVEL_1) && !((u8) (gCourseTables[0]->mBits & 0x20))) {
-        if ((u32) (l0.mX + l2.mX) > (u32) (rectValues[2] + l2.mX)) {
+        if ((u32) (rectRelativeMinCorner.mX + l2.mX) > (u32) (rectValues[2] + l2.mX)) {
             return TRUE;
         }
     }
-    if ((u32) (l0.mY + l2.mY) > (u32) (rectValues[3] + l2.mY)) {
+    if ((u32) (rectRelativeMinCorner.mY + l2.mY) > (u32) (rectValues[3] + l2.mY)) {
         return TRUE;
     }
     return FALSE;
 }
 
-BOOL ReactiveObject::RequestEndIfOutOfBounds(u32 a) {
+BOOL ReactiveObject::RequestEndIfOutOfBounds(u32 checkFlags) {
     BoundsRect endBounds;
 
     if (gCourseSetupFlags & 2) {
@@ -3187,9 +3191,9 @@ BOOL ReactiveObject::RequestEndIfOutOfBounds(u32 a) {
     endBounds.mOffsetY = mBoundsOffset.mY << 12;
     endBounds.mHalfWidth = mEndBoundsSize.mX << 11;
     endBounds.mHalfHeight = mEndBoundsSize.mY << 11;
-    if (((a & 2) == 0 && IsBoundsOutsideEverySlotView(&mPos, &endBounds, mContainingRectId)) ||
+    if (((checkFlags & 2) == 0 && IsBoundsOutsideEverySlotView(&mPos, &endBounds, mContainingRectId)) ||
         IsBoundsOutsideRectById(&mPos, &endBounds, mContainingRectId)) {
-        if ((a & 1) == 0) {
+        if ((checkFlags & 1) == 0) {
             RequestEndAndAdjustEntry(mDefeated);
             return TRUE;
         }
@@ -3437,7 +3441,7 @@ BOOL ReactiveObject::IsWithinStompReach(Collider *collider, SlotPlayer *player, 
     return FALSE;
 }
 
-u32 ReactiveObject::ResolvePlayerContactRecordOverlap(s32 a, u32 b, s32 slot) {
+u32 ReactiveObject::ResolvePlayerContactRecordOverlap(s32 a, u32 skipBits, s32 slot) {
     ReactiveObject *other;
     u8 yHit = 0;
     u8 xHit = 0;
@@ -3453,7 +3457,7 @@ u32 ReactiveObject::ResolvePlayerContactRecordOverlap(s32 a, u32 b, s32 slot) {
     Vector *otherPos;
     Vector *otherVelocity;
     u32 result = 0;
-    s32 k;
+    s32 selfHalfWidth;
     s32 selfSize;
     s32 selfLow;
     other = mPlayerContactRecords[slot].mObject;
@@ -3467,7 +3471,7 @@ u32 ReactiveObject::ResolvePlayerContactRecordOverlap(s32 a, u32 b, s32 slot) {
     offsetX = mPlayerContactRecords[slot].mOffsetX;
     otherVelocity = &other->mVelocity;
     otherX = otherPosX + other->mCollider.mParams.mOffsetX;
-    k = mCollider.mParams.mHalfWidth;
+    selfHalfWidth = mCollider.mParams.mHalfWidth;
     selfX = mPos.x + mCollider.mParams.mOffsetX;
     selfSize = mCollider.mParams.mHalfHeight;
     offsetY = mPlayerContactRecords[slot].mOffsetY;
@@ -3476,7 +3480,7 @@ u32 ReactiveObject::ResolvePlayerContactRecordOverlap(s32 a, u32 b, s32 slot) {
     if (otherY > selfLow && otherY < selfY + selfSize) {
         yHit++;
     }
-    if (otherX > selfX - k && otherX < selfX + k) {
+    if (otherX > selfX - selfHalfWidth && otherX < selfX + selfHalfWidth) {
         xHit++;
     }
     if ((yHit | xHit) == 0) {
@@ -3495,7 +3499,7 @@ u32 ReactiveObject::ResolvePlayerContactRecordOverlap(s32 a, u32 b, s32 slot) {
     if (xHit != 0 && offsetY != 0) {
         if (offsetY > 0) {
             if (otherVelocity->y > 0) {
-                if (!(b & 4)) {
+                if (!(skipBits & 4)) {
                     otherPos->y -= offsetY << 1;
                 }
                 yHit = 0;
@@ -3504,7 +3508,7 @@ u32 ReactiveObject::ResolvePlayerContactRecordOverlap(s32 a, u32 b, s32 slot) {
             result |= 4;
         } else {
             if (otherVelocity->y < 0) {
-                if (!(b & 8)) {
+                if (!(skipBits & 8)) {
                     s32 step = offsetY << 1;
                     if (step < 0) {
                         step = -step;
@@ -3518,7 +3522,7 @@ u32 ReactiveObject::ResolvePlayerContactRecordOverlap(s32 a, u32 b, s32 slot) {
         }
     }
     if (yHit != 0) {
-        if (!(b & 1)) {
+        if (!(skipBits & 1)) {
             if (a == 0) {
                 TryAddClampedPosX((SlotPlayer *) other, -offsetX << 1);
             } else {
@@ -3626,7 +3630,7 @@ void ResolveSlideOrThrownContact(Collider *ownCollider, Collider *otherCollider)
     s32 velocityX;
     PlaneVector *p0;
     PlaneVector *otherBoxCenter;
-    s16 c;
+    s16 slideVelocityX;
     PlaneVector *d;
     PlaneVector *e;
     ownObject = (ReactiveObject *) ownCollider->mOwner;
@@ -3755,8 +3759,8 @@ void ResolveSlideOrThrownContact(Collider *ownCollider, Collider *otherCollider)
             ownObject->mUnk_3df = 1;
             p0 = (PlaneVector *) &ownObject->mTargetVelocity;
             d = (PlaneVector *) (&ownObject->mVelocity);
-            c = *((volatile s16 *) (&gSlideVelocityXHighByFacing[t]));
-            p0->mX = c + (otherObject->mVelocity.x >> 1);
+            slideVelocityX = *((volatile s16 *) (&gSlideVelocityXHighByFacing[t]));
+            p0->mX = slideVelocityX + (otherObject->mVelocity.x >> 1);
             d->mX = p0->mX;
             ownObject->AddScoreAtOffsetUnlessTwoSlots(0, 0, 0x18000, ownObject->mOwnerSlot);
             StartSoundId(SE_EMY_KAME_KERU, &ownObject->mPos);
@@ -3856,11 +3860,11 @@ void ReactiveObject::DecayVelocityOnGround(s32 minimumVelocity, s32 horizontalFa
     }
 }
 
-void ReactiveObject::RequestEndAndAdjustEntry(u8 a) {
+void ReactiveObject::RequestEndAndAdjustEntry(u8 isDefeated) {
     this->RequestEnd();
     u8 *entryFlags = mEntryFlagsPointer;
     u16 *entryTimer = mEntryTimerPointer;
-    if (a == 0) {
+    if (isDefeated == 0) {
         if (entryFlags != NULL) {
             *entryFlags &= ~1;
         }
@@ -3874,12 +3878,12 @@ void ReactiveObject::RequestEndAndAdjustEntry(u8 a) {
     }
 }
 
-void ReactiveObject::WriteFlagAndFlagTimer(u8 flagIndex, s32 b, BOOL c, u8 d, BOOL e) {
+void ReactiveObject::WriteFlagAndFlagTimer(u8 flagIndex, s32 timerValue, BOOL c, u8 d, BOOL e) {
     if (c == 0) {
-        if (b != 0) {
+        if (timerValue != 0) {
             if (d == 0) {
                 gFlags &= ~((u64) 1 << flagIndex);
-                gFlagTimers[flagIndex] = b * 10;
+                gFlagTimers[flagIndex] = timerValue * 10;
                 gFlagTimerBits[flagIndex] |= 1;
                 if (e) {
                     gFlagTimerBits[flagIndex] |= 2;
@@ -3888,7 +3892,7 @@ void ReactiveObject::WriteFlagAndFlagTimer(u8 flagIndex, s32 b, BOOL c, u8 d, BO
                 }
             } else {
                 gFlags |= (u64) 1 << flagIndex;
-                gFlagTimers[flagIndex] = b * 10;
+                gFlagTimers[flagIndex] = timerValue * 10;
                 gFlagTimerBits[flagIndex] &= ~1;
                 if (e) {
                     gFlagTimerBits[flagIndex] |= 2;
@@ -3900,10 +3904,10 @@ void ReactiveObject::WriteFlagAndFlagTimer(u8 flagIndex, s32 b, BOOL c, u8 d, BO
             gFlags &= ~((u64) 1 << flagIndex);
         }
     } else {
-        if (b != 0) {
+        if (timerValue != 0) {
             if (d == 0) {
                 gFlags |= (u64) 1 << flagIndex;
-                gFlagTimers[flagIndex] = b * 10;
+                gFlagTimers[flagIndex] = timerValue * 10;
                 gFlagTimerBits[flagIndex] &= ~1;
                 if (e) {
                     gFlagTimerBits[flagIndex] |= 2;
@@ -3912,7 +3916,7 @@ void ReactiveObject::WriteFlagAndFlagTimer(u8 flagIndex, s32 b, BOOL c, u8 d, BO
                 }
             } else {
                 gFlags &= ~((u64) 1 << flagIndex);
-                gFlagTimers[flagIndex] = b * 10;
+                gFlagTimers[flagIndex] = timerValue * 10;
                 gFlagTimerBits[flagIndex] |= 1;
                 if (e) {
                     gFlagTimerBits[flagIndex] |= 2;
@@ -4324,8 +4328,8 @@ void ReactiveObject::ResolveContactWithPlayer(Collider *a, ReactiveObject *other
 
 s32 ReactiveObject::ResolveBlueShellSlideContact(Collider *collider, ReactiveObject *other) {
     if (GetBlueShellSlideKind(other) == 1) {
-        s32 z = collider->mHalfOverlapColumns[0];
-        if ((z > 0 && other->mMoveSpeed > 0) || (z < 0 && other->mMoveSpeed < 0)) {
+        s32 overlapColumns = collider->mHalfOverlapColumns[0];
+        if ((overlapColumns > 0 && other->mMoveSpeed > 0) || (overlapColumns < 0 && other->mMoveSpeed < 0)) {
             other->mMoveSpeed = 0;
             return 2;
         }
@@ -4369,12 +4373,12 @@ Vector ReactiveObject::NormalizeUnlessZero(Vector &vector) {
 }
 
 u8 ReactiveObject::ComputeStateDrawFlags(u32 rowOverride) {
-    u16 i;
+    u16 rowBase;
     u32 columnIndex;
     if (rowOverride != 0) {
-        i = rowOverride << 2;
+        rowBase = rowOverride << 2;
     } else {
-        i = gCourseTables[0]->mUnk_1c << 2;
+        rowBase = gCourseTables[0]->mUnk_1c << 2;
     }
     columnIndex = 0;
     if (mFallSlowed != 0 || mDepthIndex != 0) {
@@ -4382,7 +4386,7 @@ u8 ReactiveObject::ComputeStateDrawFlags(u32 rowOverride) {
     } else if (mUnk_3ea != 0) {
         columnIndex = 2;
     }
-    u8 result = gStateDrawFlags[i + columnIndex];
+    u8 result = gStateDrawFlags[rowBase + columnIndex];
     if (mReflectTimer != 0) {
         result += 16;
     }

@@ -1625,14 +1625,14 @@ void TileMapView::CycleBg3ThreeTileImageSet() {
 }
 
 void TileMapView::AdvanceFlagFadeImagesAndBg3Cycle() {
-    u8 *p;
+    u8 *charData;
     u16 i;
     u32 shiftedFlags = (u32) (gFlags >> 13);
     u8 lastFlagBits = mLastFlagBits;
     u8 currentFlagBits = shiftedFlags & 7;
     u8 fadingFlagBits = mFadingFlagBits;
     u8 changedFlagBits = currentFlagBits ^ lastFlagBits;
-    p = BG2_CHAR_U8();
+    charData = BG2_CHAR_U8();
     for (i = 0; i < 3; i++) {
         u8 *k = gFlagFadeMasks + i;
         u8 flagMask = *k;
@@ -1657,10 +1657,10 @@ void TileMapView::AdvanceFlagFadeImagesAndBg3Cycle() {
                 }
                 mImageSteps[i].mStepIndex = stepIndex;
                 s32 m = stepIndex * 3;
-                MIi_CpuCopy16(gTileImageFileBuffer + ((u16) m << 6), p + gFlagFadeCharOffsets[i], 0xc0);
+                MIi_CpuCopy16(gTileImageFileBuffer + ((u16) m << 6), charData + gFlagFadeCharOffsets[i], 0xc0);
                 m = (u16) m;
                 m += 12;
-                MIi_CpuCopy16(gTileImageFileBuffer + ((u16) m << 6), p + gFlagFadeCharOffsets[i] + 0x800, 0xc0);
+                MIi_CpuCopy16(gTileImageFileBuffer + ((u16) m << 6), charData + gFlagFadeCharOffsets[i] + 0x800, 0xc0);
             }
         } else if (changedFlagBits & flagMask) {
             if (lastFlagBits & flagMask) {
@@ -1683,12 +1683,12 @@ void TileMapView::AdvanceFlagFadeImagesAndBg3Cycle() {
     if (mImageSteps[3].mStepIndex >= 8) {
         mImageSteps[3].mStepIndex = 0;
     }
-    p = BG3_CHAR_U8();
+    charData = BG3_CHAR_U8();
     u16 cycleImageOffset = gBg3CycleImageOffsets[mImageSteps[3].mStepIndex];
-    MIi_CpuCopy16(gTileImageFileBuffer + (cycleImageOffset << 6), p + 0x4000, 0x100);
-    MIi_CpuCopy16(gTileImageFileBuffer + ((u16) (cycleImageOffset + 16) << 6), p + 0x4100, 0x100);
-    MIi_CpuCopy16(gTileImageFileBuffer + ((u16) (cycleImageOffset + 32) << 6), p + 0x4200, 0x100);
-    MIi_CpuCopy16(gTileImageFileBuffer + ((u16) (cycleImageOffset + 48) << 6), p + 0x4300, 0x100);
+    MIi_CpuCopy16(gTileImageFileBuffer + (cycleImageOffset << 6), charData + 0x4000, 0x100);
+    MIi_CpuCopy16(gTileImageFileBuffer + ((u16) (cycleImageOffset + 16) << 6), charData + 0x4100, 0x100);
+    MIi_CpuCopy16(gTileImageFileBuffer + ((u16) (cycleImageOffset + 32) << 6), charData + 0x4200, 0x100);
+    MIi_CpuCopy16(gTileImageFileBuffer + ((u16) (cycleImageOffset + 48) << 6), charData + 0x4300, 0x100);
 }
 
 void TileMapView::CycleBg1FourTileImages() {
@@ -2494,11 +2494,11 @@ void TileMapView::StoreDecodedTile(TileRectWriter *writer) {
 }
 
 void TileMapView::WriteEntryRow(TileRectWriter *writer, s32 *position, s32 count) {
-    s32 h;
+    s32 writtenCount;
     s32 i;
     s32 rowEnd;
     s32 j;
-    s32 l;
+    s32 columnsBeforeLastRun;
 
     s32 entryIndex = *position;
     s32 scanIndex = entryIndex;
@@ -2540,8 +2540,8 @@ void TileMapView::WriteEntryRow(TileRectWriter *writer, s32 *position, s32 count
             count = -count;
             writer->mColumn = startColumn + (count - 1);
             scanIndex -= 3;
-            h = 0;
-            for (; h < count; h++) {
+            writtenCount = 0;
+            for (; writtenCount < count; writtenCount++) {
                 if (writer->mEntries[scanIndex] != TILE_RECT_WRITER_ENTRY_TILE) {
                     break;
                 }
@@ -2566,7 +2566,7 @@ void TileMapView::WriteEntryRow(TileRectWriter *writer, s32 *position, s32 count
                 if (i >= entryIndex && writer->mEntries[i] == TILE_RECT_WRITER_ENTRY_TILE) {
                     s32 p = scanIndex;
                     j = count - (i / 3 + 1);
-                    for (; h < j; h++) {
+                    for (; writtenCount < j; writtenCount++) {
                         ReadTileEntry(writer, p + 1);
                         GetOrCreateTilePage(writer);
                         if (writer->mPageIndex != TILE_RECT_WRITER_NO_PAGE) {
@@ -2578,7 +2578,7 @@ void TileMapView::WriteEntryRow(TileRectWriter *writer, s32 *position, s32 count
                             p = scanIndex;
                         }
                     }
-                    for (; h < count; h++) {
+                    for (; writtenCount < count; writtenCount++) {
                         ReadTileEntry(writer, i + 1);
                         GetOrCreateTilePage(writer);
                         if (writer->mPageIndex != TILE_RECT_WRITER_NO_PAGE) {
@@ -2589,7 +2589,7 @@ void TileMapView::WriteEntryRow(TileRectWriter *writer, s32 *position, s32 count
                     }
                 } else {
                     i = scanIndex;
-                    for (; h < count; h++) {
+                    for (; writtenCount < count; writtenCount++) {
                         ReadTileEntry(writer, i + 1);
                         GetOrCreateTilePage(writer);
                         if (writer->mPageIndex != TILE_RECT_WRITER_NO_PAGE) {
@@ -2606,8 +2606,8 @@ void TileMapView::WriteEntryRow(TileRectWriter *writer, s32 *position, s32 count
             writer->mColumn = startColumn;
             writer->mRow++;
         } else {
-            h = 0;
-            for (; h < count; h++) {
+            writtenCount = 0;
+            for (; writtenCount < count; writtenCount++) {
                 if (writer->mEntries[entryIndex] != TILE_RECT_WRITER_ENTRY_TILE) {
                     break;
                 }
@@ -2632,7 +2632,7 @@ void TileMapView::WriteEntryRow(TileRectWriter *writer, s32 *position, s32 count
                 if (writer->mEntries[i] == TILE_RECT_WRITER_ENTRY_TILE) {
                     j = count - (scanIndex - i) / 3;
                     scanIndex = entryIndex;
-                    for (; h < j; h++) {
+                    for (; writtenCount < j; writtenCount++) {
                         ReadTileEntry(writer, scanIndex + 1);
                         GetOrCreateTilePage(writer);
                         if (writer->mPageIndex != TILE_RECT_WRITER_NO_PAGE) {
@@ -2644,7 +2644,7 @@ void TileMapView::WriteEntryRow(TileRectWriter *writer, s32 *position, s32 count
                             scanIndex = entryIndex;
                         }
                     }
-                    for (; h < count; h++) {
+                    for (; writtenCount < count; writtenCount++) {
                         ReadTileEntry(writer, i + 1);
                         GetOrCreateTilePage(writer);
                         if (writer->mPageIndex != TILE_RECT_WRITER_NO_PAGE) {
@@ -2657,7 +2657,7 @@ void TileMapView::WriteEntryRow(TileRectWriter *writer, s32 *position, s32 count
                     writer->mRow++;
                 } else {
                     i = entryIndex;
-                    for (; h < count; h++) {
+                    for (; writtenCount < count; writtenCount++) {
                         ReadTileEntry(writer, i + 1);
                         GetOrCreateTilePage(writer);
                         if (writer->mPageIndex != TILE_RECT_WRITER_NO_PAGE) {
@@ -2679,11 +2679,11 @@ void TileMapView::WriteEntryRow(TileRectWriter *writer, s32 *position, s32 count
         if (count < 0) {
             count = -count;
         }
-        l = count - lastRunCount;
+        columnsBeforeLastRun = count - lastRunCount;
         j = entryIndex;
-        h = 0;
-        for (; h < count; h++) {
-            if (entryIndex + h * 3 >= scanIndex) {
+        writtenCount = 0;
+        for (; writtenCount < count; writtenCount++) {
+            if (entryIndex + writtenCount * 3 >= scanIndex) {
                 break;
             }
             ReadTileEntry(writer, j + 1);
@@ -2698,8 +2698,8 @@ void TileMapView::WriteEntryRow(TileRectWriter *writer, s32 *position, s32 count
             }
         }
         entryIndex = scanIndex;
-        for (; h < count; h++) {
-            if (h >= l) {
+        for (; writtenCount < count; writtenCount++) {
+            if (writtenCount >= columnsBeforeLastRun) {
                 break;
             }
             ReadTileEntry(writer, entryIndex + 1);
@@ -2714,7 +2714,7 @@ void TileMapView::WriteEntryRow(TileRectWriter *writer, s32 *position, s32 count
             }
         }
         entryIndex = secondRunEnd;
-        for (; h < count; h++) {
+        for (; writtenCount < count; writtenCount++) {
             ReadTileEntry(writer, entryIndex + 1);
             GetOrCreateTilePage(writer);
             if (writer->mPageIndex != TILE_RECT_WRITER_NO_PAGE) {
@@ -2733,12 +2733,12 @@ void TileMapView::WriteEntryRow(TileRectWriter *writer, s32 *position, s32 count
 }
 
 void TileMapView::WriteBlockAt(TileRectWriter *writer, s32 column, s32 row, TileEntryBlock *blocks) {
-    s32 l;
+    s32 entryPosition;
     s32 i;
     s32 n;
     s32 o;
     s32 p;
-    s32 e;
+    s32 targetRow;
     s32 f;
     s32 g;
     s32 h;
@@ -2747,36 +2747,36 @@ void TileMapView::WriteBlockAt(TileRectWriter *writer, s32 column, s32 row, Tile
         s32 j;
         s32 m;
         for (i = 0; i < blocks->mRowCount; i++) {
-            e = row - i;
-            if (e < 0) {
+            targetRow = row - i;
+            if (targetRow < 0) {
                 break;
             }
-            writer->mRow = writer->mTop + e;
-            l = blocks->mRowOffsets[blocks->mRowCount - i - 1];
+            writer->mRow = writer->mTop + targetRow;
+            entryPosition = blocks->mRowOffsets[blocks->mRowCount - i - 1];
             for (j = 0; j < blocks->mColumnCount; j++) {
                 if (column + j >= writer->mWidth) {
                     break;
                 }
                 writer->mColumn = j + (writer->mLeft + column);
-                ReadTileEntry(writer, l + 1);
+                ReadTileEntry(writer, entryPosition + 1);
                 GetOrCreateTilePage(writer);
                 if (writer->mPageIndex != TILE_RECT_WRITER_NO_PAGE) {
                     StoreDecodedTile(writer);
                 }
-                l += 3;
+                entryPosition += 3;
             }
         }
         if (column + blocks->mColumnCount < writer->mWidth && blocks[2].mRowOffsets != NULL) {
             m = blocks[2].mRowCount - 1;
             for (i = 0; i < blocks->mRowCount; i++) {
-                e = row - i;
-                if (e < 0) {
+                targetRow = row - i;
+                if (targetRow < 0) {
                     break;
                 }
                 writer->mColumn = blocks->mColumnCount + (writer->mLeft + column);
-                writer->mRow = writer->mTop + e;
-                l = blocks[2].mRowOffsets[m];
-                WriteEntryRow(writer, &l, writer->mWidth - column - blocks->mColumnCount);
+                writer->mRow = writer->mTop + targetRow;
+                entryPosition = blocks[2].mRowOffsets[m];
+                WriteEntryRow(writer, &entryPosition, writer->mWidth - column - blocks->mColumnCount);
                 if (m == 0) {
                     m = blocks[2].mRowCount - 1;
                 } else {
@@ -2792,17 +2792,17 @@ void TileMapView::WriteBlockAt(TileRectWriter *writer, s32 column, s32 row, Tile
         }
         m = blocks[1].mRowCount - 1;
         for (i = 0; i < blocks->mRowCount; i++) {
-            e = row - i;
-            if (e < 0) {
+            targetRow = row - i;
+            if (targetRow < 0) {
                 return;
             }
             writer->mColumn = writer->mLeft;
-            writer->mRow = writer->mTop + e;
-            l = blocks[1].mRowOffsets[m];
+            writer->mRow = writer->mTop + targetRow;
+            entryPosition = blocks[1].mRowOffsets[m];
             if (column > writer->mWidth) {
-                WriteEntryRow(writer, &l, writer->mWidth);
+                WriteEntryRow(writer, &entryPosition, writer->mWidth);
             } else {
-                WriteEntryRow(writer, &l, column);
+                WriteEntryRow(writer, &entryPosition, column);
             }
             if (m == 0) {
                 m = blocks[1].mRowCount - 1;
@@ -2814,40 +2814,40 @@ void TileMapView::WriteBlockAt(TileRectWriter *writer, s32 column, s32 row, Tile
         s32 j;
         s32 m;
         for (p = 0; p < blocks->mRowCount; p++) {
-            e = row - p;
-            if (e < 0) {
+            targetRow = row - p;
+            if (targetRow < 0) {
                 break;
             }
             writer->mColumn = writer->mLeft + column + blocks->mColumnCount - 1;
-            writer->mRow = writer->mTop + e;
-            l = blocks->mRowOffsets[blocks->mRowCount - p - 1] + (1 - blocks->mColumnCount) * -3;
+            writer->mRow = writer->mTop + targetRow;
+            entryPosition = blocks->mRowOffsets[blocks->mRowCount - p - 1] + (1 - blocks->mColumnCount) * -3;
             for (j = blocks->mColumnCount - 1; j >= 0; j--) {
                 if (column + j < 0) {
                     break;
                 }
-                ReadTileEntry(writer, l + 1);
+                ReadTileEntry(writer, entryPosition + 1);
                 GetOrCreateTilePage(writer);
                 if (writer->mPageIndex != TILE_RECT_WRITER_NO_PAGE) {
                     StoreDecodedTile(writer);
                 }
                 writer->mColumn--;
-                l -= 3;
+                entryPosition -= 3;
             }
         }
         if (column > 0 && blocks[2].mRowOffsets != NULL) {
             m = blocks[2].mRowCount - 1;
             for (g = 0; g < blocks->mRowCount; g++) {
-                e = row - g;
-                if (e < 0) {
+                targetRow = row - g;
+                if (targetRow < 0) {
                     break;
                 }
                 writer->mColumn = writer->mLeft;
-                writer->mRow = writer->mTop + e;
-                l = blocks[2].mRowOffsets[m];
+                writer->mRow = writer->mTop + targetRow;
+                entryPosition = blocks[2].mRowOffsets[m];
                 if (column > writer->mWidth) {
-                    WriteEntryRow(writer, &l, -writer->mWidth);
+                    WriteEntryRow(writer, &entryPosition, -writer->mWidth);
                 } else {
-                    WriteEntryRow(writer, &l, -column);
+                    WriteEntryRow(writer, &entryPosition, -column);
                 }
                 if (m == 0) {
                     m = blocks[2].mRowCount - 1;
@@ -2864,18 +2864,18 @@ void TileMapView::WriteBlockAt(TileRectWriter *writer, s32 column, s32 row, Tile
         }
         m = blocks[1].mRowCount - 1;
         for (p = 0; p < blocks->mRowCount; p++) {
-            e = row - p;
-            if (e < 0) {
+            targetRow = row - p;
+            if (targetRow < 0) {
                 return;
             }
-            l = blocks[1].mRowOffsets[m];
-            writer->mRow = writer->mTop + e;
+            entryPosition = blocks[1].mRowOffsets[m];
+            writer->mRow = writer->mTop + targetRow;
             if (column + blocks->mColumnCount < 0) {
                 writer->mColumn = writer->mLeft;
-                WriteEntryRow(writer, &l, writer->mWidth);
+                WriteEntryRow(writer, &entryPosition, writer->mWidth);
             } else {
                 writer->mColumn = writer->mLeft + column + blocks->mColumnCount;
-                WriteEntryRow(writer, &l, writer->mWidth - column - blocks->mColumnCount);
+                WriteEntryRow(writer, &entryPosition, writer->mWidth - column - blocks->mColumnCount);
             }
             if (m == 0) {
                 m = blocks[1].mRowCount - 1;
@@ -2887,37 +2887,37 @@ void TileMapView::WriteBlockAt(TileRectWriter *writer, s32 column, s32 row, Tile
         s32 j;
         s32 m;
         for (o = 0; o < blocks->mRowCount; o++) {
-            e = row + o;
-            if (e >= writer->mHeight) {
+            targetRow = row + o;
+            if (targetRow >= writer->mHeight) {
                 break;
             }
             writer->mColumn = writer->mLeft + column;
-            writer->mRow = writer->mTop + e;
-            l = blocks->mRowOffsets[o];
+            writer->mRow = writer->mTop + targetRow;
+            entryPosition = blocks->mRowOffsets[o];
             for (j = 0; j < blocks->mColumnCount; j++) {
                 if (column + j >= writer->mWidth) {
                     break;
                 }
-                ReadTileEntry(writer, l + 1);
+                ReadTileEntry(writer, entryPosition + 1);
                 GetOrCreateTilePage(writer);
                 if (writer->mPageIndex != TILE_RECT_WRITER_NO_PAGE) {
                     StoreDecodedTile(writer);
                 }
                 writer->mColumn++;
-                l += 3;
+                entryPosition += 3;
             }
         }
         if (column + blocks->mColumnCount < writer->mWidth && blocks[2].mRowOffsets != NULL) {
             m = 0;
             for (o = 0; o < blocks->mRowCount; o++) {
-                e = row + o;
-                if (e >= writer->mHeight) {
+                targetRow = row + o;
+                if (targetRow >= writer->mHeight) {
                     break;
                 }
                 writer->mColumn = writer->mLeft + column + blocks->mColumnCount;
-                writer->mRow = writer->mTop + e;
-                l = blocks[2].mRowOffsets[m];
-                WriteEntryRow(writer, &l, writer->mWidth - column - blocks->mColumnCount);
+                writer->mRow = writer->mTop + targetRow;
+                entryPosition = blocks[2].mRowOffsets[m];
+                WriteEntryRow(writer, &entryPosition, writer->mWidth - column - blocks->mColumnCount);
                 m++;
                 if (m == blocks[2].mRowCount) {
                     m = 0;
@@ -2932,17 +2932,17 @@ void TileMapView::WriteBlockAt(TileRectWriter *writer, s32 column, s32 row, Tile
         }
         m = 0;
         for (o = 0; o < blocks->mRowCount; o++) {
-            e = row + o;
-            if (e >= writer->mHeight) {
+            targetRow = row + o;
+            if (targetRow >= writer->mHeight) {
                 return;
             }
             writer->mColumn = writer->mLeft;
-            writer->mRow = writer->mTop + e;
-            l = blocks[1].mRowOffsets[m];
+            writer->mRow = writer->mTop + targetRow;
+            entryPosition = blocks[1].mRowOffsets[m];
             if (column > writer->mWidth) {
-                WriteEntryRow(writer, &l, writer->mWidth);
+                WriteEntryRow(writer, &entryPosition, writer->mWidth);
             } else {
-                WriteEntryRow(writer, &l, column);
+                WriteEntryRow(writer, &entryPosition, column);
             }
             m++;
             if (m == blocks[1].mRowCount) {
@@ -2953,41 +2953,41 @@ void TileMapView::WriteBlockAt(TileRectWriter *writer, s32 column, s32 row, Tile
         s32 j;
         s32 m;
         for (n = 0; n < blocks->mRowCount; n++) {
-            e = row + n;
-            if (e >= writer->mHeight) {
+            targetRow = row + n;
+            if (targetRow >= writer->mHeight) {
                 break;
             }
             writer->mColumn = writer->mLeft + column + blocks->mColumnCount - 1;
-            writer->mRow = writer->mTop + e;
+            writer->mRow = writer->mTop + targetRow;
             f = (1 - blocks->mColumnCount) * -3;
-            l = blocks->mRowOffsets[n] + f;
+            entryPosition = blocks->mRowOffsets[n] + f;
             for (j = blocks->mColumnCount - 1; j >= 0; j--) {
                 if (column + j < 0) {
                     break;
                 }
-                ReadTileEntry(writer, l + 1);
+                ReadTileEntry(writer, entryPosition + 1);
                 GetOrCreateTilePage(writer);
                 if (writer->mPageIndex != TILE_RECT_WRITER_NO_PAGE) {
                     StoreDecodedTile(writer);
                 }
                 writer->mColumn--;
-                l -= 3;
+                entryPosition -= 3;
             }
         }
         if (column > 0 && blocks[2].mRowOffsets != NULL) {
             m = 0;
             for (h = 0; h < blocks->mRowCount; h++) {
-                e = row + h;
-                if (e >= writer->mHeight) {
+                targetRow = row + h;
+                if (targetRow >= writer->mHeight) {
                     break;
                 }
                 writer->mColumn = writer->mLeft;
-                writer->mRow = writer->mTop + e;
-                l = blocks[2].mRowOffsets[m];
+                writer->mRow = writer->mTop + targetRow;
+                entryPosition = blocks[2].mRowOffsets[m];
                 if (column > writer->mWidth) {
-                    WriteEntryRow(writer, &l, -writer->mWidth);
+                    WriteEntryRow(writer, &entryPosition, -writer->mWidth);
                 } else {
-                    WriteEntryRow(writer, &l, -column);
+                    WriteEntryRow(writer, &entryPosition, -column);
                 }
                 m++;
                 if (m == blocks[2].mRowCount) {
@@ -3003,18 +3003,18 @@ void TileMapView::WriteBlockAt(TileRectWriter *writer, s32 column, s32 row, Tile
         }
         m = 0;
         for (n = 0; n < blocks->mRowCount; n++) {
-            e = row + n;
-            if (e >= writer->mHeight) {
+            targetRow = row + n;
+            if (targetRow >= writer->mHeight) {
                 return;
             }
-            l = blocks[1].mRowOffsets[m];
-            writer->mRow = writer->mTop + e;
+            entryPosition = blocks[1].mRowOffsets[m];
+            writer->mRow = writer->mTop + targetRow;
             if (column + blocks->mColumnCount < 0) {
                 writer->mColumn = writer->mLeft;
-                WriteEntryRow(writer, &l, writer->mWidth);
+                WriteEntryRow(writer, &entryPosition, writer->mWidth);
             } else {
                 writer->mColumn = writer->mLeft + column + blocks->mColumnCount;
-                WriteEntryRow(writer, &l, writer->mWidth - column - blocks->mColumnCount);
+                WriteEntryRow(writer, &entryPosition, writer->mWidth - column - blocks->mColumnCount);
             }
             m++;
             if (m == blocks[1].mRowCount) {
@@ -3148,116 +3148,116 @@ void TileMapView::WriteRectFromBlocks(TileRectWriter *writer) {
 
 void TileMapView::WriteRectFromRowEntries(TileRectWriter *writer) {
     s32 i;
-    s32 t;
+    s32 entryPosition;
     s32 j;
-    s32 k;
-    s32 m;
+    s32 repeatEnd;
+    s32 entriesEnd;
     u8 *p;
-    u8 *q;
-    s32 n;
-    s32 o;
+    u8 *entryPointer;
+    s32 trailingRowCount;
+    s32 trailingRowStart;
     p = writer->mEntries;
     j = 0;
     for (;;) {
         if ((p[(u32) j] & 2) == 2) {
             break;
         }
-        q = p + j;
-        if (*q == TILE_RECT_WRITER_ENTRY_END) {
+        entryPointer = p + j;
+        if (*entryPointer == TILE_RECT_WRITER_ENTRY_END) {
             break;
         }
         for (;;) {
-            if (*q == TILE_RECT_WRITER_ENTRY_ROW_END) {
+            if (*entryPointer == TILE_RECT_WRITER_ENTRY_ROW_END) {
                 break;
             }
-            q += 3;
+            entryPointer += 3;
             j += 3;
         }
         j++;
     }
-    q = p + j;
-    if (*q != TILE_RECT_WRITER_ENTRY_END) {
-        k = j;
+    entryPointer = p + j;
+    if (*entryPointer != TILE_RECT_WRITER_ENTRY_END) {
+        repeatEnd = j;
         for (;;) {
-            if (*q == TILE_RECT_WRITER_ENTRY_ROW_END) {
+            if (*entryPointer == TILE_RECT_WRITER_ENTRY_ROW_END) {
                 break;
             }
-            q += 3;
-            k += 3;
+            entryPointer += 3;
+            repeatEnd += 3;
         }
-        k++;
+        repeatEnd++;
         for (;;) {
-            if ((p[(u32) k] & 2) != 2) {
+            if ((p[(u32) repeatEnd] & 2) != 2) {
                 break;
             }
-            q = p + k;
-            if (*q == TILE_RECT_WRITER_ENTRY_END) {
+            entryPointer = p + repeatEnd;
+            if (*entryPointer == TILE_RECT_WRITER_ENTRY_END) {
                 break;
             }
             for (;;) {
-                if (*q == TILE_RECT_WRITER_ENTRY_ROW_END) {
+                if (*entryPointer == TILE_RECT_WRITER_ENTRY_ROW_END) {
                     break;
                 }
-                q += 3;
-                k += 3;
+                entryPointer += 3;
+                repeatEnd += 3;
             }
-            k++;
+            repeatEnd++;
         }
-        m = k;
-        p += k;
-        n = 0;
+        entriesEnd = repeatEnd;
+        p += repeatEnd;
+        trailingRowCount = 0;
         for (;;) {
             if (*p == TILE_RECT_WRITER_ENTRY_ROW_END) {
-                n++;
+                trailingRowCount++;
             }
             if (*p == TILE_RECT_WRITER_ENTRY_END) {
                 break;
             }
             p++;
-            m++;
+            entriesEnd++;
         }
-        o = writer->mHeight - n;
+        trailingRowStart = writer->mHeight - trailingRowCount;
         writer->mColumn = writer->mLeft;
         writer->mRow = writer->mTop;
         i = 0;
-        t = 0;
+        entryPosition = 0;
         for (; i < writer->mHeight; i++) {
-            if (t >= j) {
+            if (entryPosition >= j) {
                 break;
             }
-            WriteEntryRow(writer, &t, writer->mWidth);
-            t++;
+            WriteEntryRow(writer, &entryPosition, writer->mWidth);
+            entryPosition++;
         }
-        t = j;
+        entryPosition = j;
         for (; i < writer->mHeight; i++) {
-            if (i >= o) {
+            if (i >= trailingRowStart) {
                 break;
             }
-            WriteEntryRow(writer, &t, writer->mWidth);
-            t++;
-            if (t >= k) {
-                t = j;
+            WriteEntryRow(writer, &entryPosition, writer->mWidth);
+            entryPosition++;
+            if (entryPosition >= repeatEnd) {
+                entryPosition = j;
             }
         }
-        t = k;
+        entryPosition = repeatEnd;
         for (; i < writer->mHeight; i++) {
-            if (t >= m) {
+            if (entryPosition >= entriesEnd) {
                 break;
             }
-            WriteEntryRow(writer, &t, writer->mWidth);
-            t++;
+            WriteEntryRow(writer, &entryPosition, writer->mWidth);
+            entryPosition++;
         }
         return;
     }
     writer->mColumn = writer->mLeft;
     writer->mRow = writer->mTop;
     i = 0;
-    t = 0;
+    entryPosition = 0;
     for (; i < writer->mHeight; i++) {
-        WriteEntryRow(writer, &t, writer->mWidth);
-        t++;
-        if (t >= j) {
-            t = 0;
+        WriteEntryRow(writer, &entryPosition, writer->mWidth);
+        entryPosition++;
+        if (entryPosition >= j) {
+            entryPosition = 0;
         }
     }
 }
@@ -4886,17 +4886,17 @@ void SetFileAndHandlerTableIndex(u16 index) {
 
 u16 TileMapView::StoreQuadGridValueAndGetTile(u16 tile, u16 pixelX, u16 pixelY) {
     u16 listIndex;
-    u16 t;
+    u16 cellIndexBase;
     u16 cellIndex;
     u16 *tileList;
     u8 tableValue;
     s32 fileAndHandlerTableIndex;
     u32 quadGridValue;
 
-    t = (pixelY & 0x100) << 1;
-    t = (pixelX & 0x100) + t;
-    t = (pixelY & 0xf0) + t;
-    cellIndex = t + ((pixelX & 0xf0) >> 4);
+    cellIndexBase = (pixelY & 0x100) << 1;
+    cellIndexBase = (pixelX & 0x100) + cellIndexBase;
+    cellIndexBase = (pixelY & 0xf0) + cellIndexBase;
+    cellIndex = cellIndexBase + ((pixelX & 0xf0) >> 4);
     fileAndHandlerTableIndex = gFileAndHandlerTableIndex;
     quadGridValue = 0;
     if (fileAndHandlerTableIndex == 1 || fileAndHandlerTableIndex == 0x3a || fileAndHandlerTableIndex == 0x2d ||
@@ -5378,8 +5378,8 @@ void TileMapView::RefreshQuadGridCells(s32 slotIndex) {
     u32 viewWidth;
     u32 viewHeight;
     u32 startColumn;
-    u32 w;
-    u32 v1;
+    u32 columnCount;
+    u32 rowCount;
     u32 j;
     u32 i;
     u32 column;
@@ -5395,9 +5395,9 @@ void TileMapView::RefreshQuadGridCells(s32 slotIndex) {
     viewLeft = gViewLeft[slotIndex];
     n = gViewTop[slotIndex];
     viewWidth = gViewWidth[slotIndex];
-    w = viewWidth + (viewLeft & 0xffff);
+    columnCount = viewWidth + (viewLeft & 0xffff);
     viewHeight = gViewHeight[slotIndex];
-    v1 = viewHeight + (n & 0xffff);
+    rowCount = viewHeight + (n & 0xffff);
     startColumn = (viewLeft >> 12) & ~0xf;
     if (wrapBit) {
         if (gWrapMaskAtLevel2 != 0) {
@@ -5406,17 +5406,17 @@ void TileMapView::RefreshQuadGridCells(s32 slotIndex) {
     }
     n >>= 12;
     n &= ~0xf;
-    w = (w + 0xffff) >> 16;
-    v1 = (v1 + 0xffff) >> 16;
+    columnCount = (columnCount + 0xffff) >> 16;
+    rowCount = (rowCount + 0xffff) >> 16;
     FillQuadGrid(mQuadGrid.mCells, 0);
     cells = mQuadGrid.mCells;
     cellValues = gQuadGridCellValues;
-    for (i = 0; i < v1; i++) {
+    for (i = 0; i < rowCount; i++) {
         column = startColumn;
         u32 rowOffset = ((n & 0x100) << 1) + (n & 0xf0);
 
-        cellCursor = cells[v1 - i];
-        for (j = 0; j < w; j++) {
+        cellCursor = cells[rowCount - i];
+        for (j = 0; j < columnCount; j++) {
             cellValue = (cellValues + rowOffset + ((column & 0xf0) >> 4))[column & 0x100];
             if (cellValue >= 0x5e && cellValue <= 0x61) {
                 cellValue = (u8) mBg2Screens[6].mUnk_02 + 0x5e;

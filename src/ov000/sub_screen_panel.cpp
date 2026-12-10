@@ -1090,7 +1090,7 @@ void SubScreenPanel::DrawCollectiblesAndStartPulses() {
     s32 i;
     s32 j;
     Unk020c090cB *collectibleScale;
-    u8 v1;
+    u8 entryAddend;
 
     if ((data_02085acc & 0x20) != 0) {
         return;
@@ -1103,13 +1103,13 @@ void SubScreenPanel::DrawCollectiblesAndStartPulses() {
         if (mCollectiblePulseIndex[i] == 0) {
             continue;
         }
-        v1 = 0;
+        entryAddend = 0;
         if (mCollectiblePulseIndex[i] != 0 && (u32) mCollectiblePulseIndex[i] < 11) {
             if (mCollectiblePulseCount[i] == 0) {
-                v1 = 10;
+                entryAddend = 10;
             }
         }
-        AddSubOamEntriesAtEntryPos(i + 11, &gCollectibleEntry, 0, v1, 0, (s32) collectibleScale, 0, NULL, 0,
+        AddSubOamEntriesAtEntryPos(i + 11, &gCollectibleEntry, 0, entryAddend, 0, (s32) collectibleScale, 0, NULL, 0,
                                    -gSubBgScrollHorizontal, 0);
     }
     for (j = 0; j < 3; j++) {
@@ -1128,8 +1128,8 @@ void SubScreenPanel::DrawBoxAndContent(s32 slot) {
     s32 panelOffsetY;
     s32 subBgScrollHorizontal;
     s32 slotByteOffset;
-    u8 w;
-    s32 e;
+    u8 entryAddend;
+    s32 isLinkSession;
 
     slotByteOffset = slot * 12;
     v3 = (PTR_AT(SubScreenPanel, this, slotByteOffset))->mPanelOffset[0].mUnk_00 >> 12;
@@ -1148,34 +1148,34 @@ void SubScreenPanel::DrawBoxAndContent(s32 slot) {
             }
         }
     }
-    w = 0;
+    entryAddend = 0;
     if (!func_020bd6b4_inline1()) {
         v3 = GetSlotStoredPower(slot);
         if (v3 == 0) {
             if (((reg_GX_POWCNT & 0x8000) >> 15) == 0) {
-                w = 6;
+                entryAddend = 6;
             }
         }
     } else {
         v3 = GetSlotStoredPower(slot) + 6;
     }
     if (mIsContentShown[slot] != 0 && (s32) gBoxYOffsets[slot] > -192) {
-        AddSubOamEntriesAtEntryPos(gBoxContentEntryIndices[v3], gBoxContentEntries[v3], 0, w, 0,
+        AddSubOamEntriesAtEntryPos(gBoxContentEntryIndices[v3], gBoxContentEntries[v3], 0, entryAddend, 0,
                                    (s32) ((u8 *) gBoxScales + slotByteOffset), gBoxAngles[slot], NULL, 0, screenX,
                                    screenY + gBoxYOffsets[slot]);
     }
-    e = func_020bd6b4_inline1();
-    AddSubOamEntriesAtEntryPos(gBoxFrameEntryIndices[e != 0], gBoxFrameEntries[e != 0], 0, 0, 0, 0, 0, NULL, 0, screenX,
-                               screenY);
+    isLinkSession = func_020bd6b4_inline1();
+    AddSubOamEntriesAtEntryPos(gBoxFrameEntryIndices[isLinkSession != 0], gBoxFrameEntries[isLinkSession != 0], 0, 0, 0,
+                               0, 0, NULL, 0, screenX, screenY);
     if (gStuckWatchMode == 0) {
         return;
     }
     if ((gStuckWatchMode & 0x80) != 0) {
-        w = 2;
+        entryAddend = 2;
     } else {
-        w = 0;
+        entryAddend = 0;
     }
-    AddSubOamEntriesAtEntryPos(17, gStuckWatchEntries, 0, w, 0, 0, 0, NULL, 0, screenX, screenY);
+    AddSubOamEntriesAtEntryPos(17, gStuckWatchEntries, 0, entryAddend, 0, 0, 0, NULL, 0, screenX, screenY);
 }
 
 void SubScreenPanel::DrawBoxAndProgressBar(s32 slot) {

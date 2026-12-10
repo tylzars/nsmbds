@@ -32,8 +32,8 @@ extern TilePair gColumnPairTailTilePairs[13];
 extern TilePair gColumnTailTilePairs[13];
 extern u16 data_ov000_020c7168[50];
 
-BOOL IsInFlaggedTileOrBelowLimit(s32 posX, s32 b, s32 *outY, s32 tableIndex);
-u32 GetTileBitsAlongDirection(s32 startX, s32 b, s32 length, s32 directionIndex);
+BOOL IsInFlaggedTileOrBelowLimit(s32 posX, s32 posY, s32 *outY, s32 tableIndex);
+u32 GetTileBitsAlongDirection(s32 startX, s32 startY, s32 length, s32 directionIndex);
 u32 GetTileBitsAlongSpan(u32 startX, s32 posY, s32 spanLength, u32 mask);
 u32 GetSolidBitsAtPosition(s32 posX, s32 posY);
 u32 GetTileBitsAtWrappedPos(u32 posX, s32 posY, u32 mask);

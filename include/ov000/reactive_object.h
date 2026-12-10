@@ -368,12 +368,12 @@ struct Unk0209dab8B {
 class TileMapView;
 BOOL AddTransientForSlotToPool(s8 kind, Vector *pos, s8 slotIndex);
 
-void CreateTimedBumpAndAddScore(s32 posX, s32 posY, u8 c, u32 d, u8 e, s8 f, u16 g);
-void AddBreakTransientAndScore(s32 posX, s32 posY, u32 c, s32 d, u8 e, s8 f, u16 g);
+void CreateTimedBumpAndAddScore(s32 posX, s32 posY, u8 c, u32 d, u8 e, s8 slotIndex, u16 breakVariant);
+void AddBreakTransientAndScore(s32 posX, s32 posY, u32 c, s32 d, u8 e, s8 slotIndex, u16 breakVariant);
 u32 AddStrikeAtTile(s32 strikeX, s32 strikeY);
-BOOL ResolveTileStrike(u32 posX, s32 posY, u32 c, s32 d, u8 e, u8 f, s8 slot, u8 h);
-BOOL WriteTileAndBreakBlock(u32 posX, s32 posY, u32 c, s32 d, u8 e, s8 f, u8 g);
-void ClearTileCreateCoin(u32 posX, u32 posY, s32 c);
+BOOL ResolveTileStrike(u32 posX, s32 posY, u32 c, s32 tableKind, u8 e, u8 f, s8 slot, u8 h);
+BOOL WriteTileAndBreakBlock(u32 posX, s32 posY, u32 tileCode, s32 tableKind, u8 e, s8 slotIndex, u8 g);
+void ClearTileCreateCoin(u32 posX, u32 posY, s32 slotIndex);
 void CreateFallingBlockOrPlatform(u32 posX, s32 posY, s32 c);
 void CreateRandomViewTopObjectCreator(void);
 
@@ -441,7 +441,7 @@ Unk0209bf10B *CreateObjectByKind(u32 kindIndex, u32 startValues, Vector *positio
 Unk0209bf10B *CreateObjectFromEntry(ObjectEntry *entry, ObjectKindRow *kindRow, u8 *entryFlags, u16 *entryTimer,
                                     u8 containingRectId, s32 f);
 BOOL IsEntryInSlotView(ObjectEntry *entry, ObjectKindRow *kindRow, s32 slot);
-void CreateEntriesAtEdge(EntryScanRange *scanRange, s32 slot, s32 c);
+void CreateEntriesAtEdge(EntryScanRange *scanRange, s32 slot, s32 isZoomUnchanged);
 void CreateEntryObjectsForSlotView(s32 slot);
 void AdvanceEntryObjects(void);
 void CreateObjectForEachEntry(s32 slot);
