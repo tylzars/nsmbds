@@ -7,13 +7,13 @@
 
 s32 StartMpFromParameterBlock(void (*messageHandler)(void *), void *recvBuf, s32 recvBufSize, u32 sendBuf,
                               u16 sendBufSize, Unk02070e48 *parameterBlock) {
-    Unk0206f9e4 *w;
-    Unk0206f9e4S *s;
+    Unk0206f480 *w;
+    Unk0206f480B *s;
     Unk0207101c command;
     s32 result;
 
     w = WMi_GetSystemWork();
-    s = w->mUnk_04;
+    s = w->mUnk_004;
     result = WMi_CheckStateEx(2, 7, 8);
     if (result != 0) {
         return result;
@@ -123,13 +123,13 @@ s32 WM_SetMPDataToPortEx(void (*a)(void *), void *b, void *c, s32 d, u16 e, u16 
     s32 y;
     s32 n;
     s32 x;
-    Unk0206f9e4S *s;
-    Unk0206f9e4 *w;
+    Unk0206f480B *s;
+    Unk0206f480 *w;
     s32 r;
 
     x = 1;
     w = WMi_GetSystemWork();
-    s = w->mUnk_04;
+    s = w->mUnk_004;
     r = WMi_CheckStateEx(2, 9, 10);
     if (r != 0) {
         return r;

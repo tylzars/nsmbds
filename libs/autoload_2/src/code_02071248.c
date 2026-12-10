@@ -211,13 +211,13 @@ done:
 }
 
 void WmDataSharingSetDataCallback(Unk0207176c *a) {
-    Unk0206f9e4 *w;
+    Unk0206f480 *w;
     WMDataSharingInfo *d;
     void (*cb)(void *);
     u16 t;
 
     w = WMi_GetSystemWork();
-    cb = w->mUnk_cc[a->mUnk_0a];
+    cb = w->mUnk_0cc[a->mUnk_0a];
     d = w->mUnk_10c[a->mUnk_0a];
     if (cb != (void (*)(void *)) WmDataSharingReceiveCallback_Parent &&
         cb != (void (*)(void *)) WmDataSharingReceiveCallback_Child) {

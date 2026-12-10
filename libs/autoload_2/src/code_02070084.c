@@ -3,23 +3,23 @@
 #include "code_02065cb0.h"
 
 u16 WM_GetLinkLevel(void) {
-    Unk0206f9e4 *w;
+    Unk0206f480 *w;
 
     w = WMi_GetSystemWork();
     if (WMi_CheckInitialized() != 0) {
         return 0;
     }
-    DC_InvalidateRange(w->mUnk_04, 2);
-    switch (w->mUnk_04->mUnk_00) {
+    DC_InvalidateRange(w->mUnk_004, 2);
+    switch (w->mUnk_004->mUnk_00) {
     case 9:
-        DC_InvalidateRange(&w->mUnk_04->mUnk_182, 2);
-        if (w->mUnk_04->mUnk_182 == 0) {
+        DC_InvalidateRange(&w->mUnk_004->mUnk_182, 2);
+        if (w->mUnk_004->mUnk_182 == 0) {
             return 0;
         }
     case 10:
     case 11:
-        DC_InvalidateRange(&w->mUnk_04->mUnk_bc, 2);
-        return w->mUnk_04->mUnk_bc;
+        DC_InvalidateRange(&w->mUnk_004->mUnk_bc, 2);
+        return w->mUnk_004->mUnk_bc;
     default:
         return 0;
     }

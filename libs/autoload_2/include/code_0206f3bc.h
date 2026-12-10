@@ -7,10 +7,31 @@ extern "C" {
 #endif
 
 typedef struct Unk0206f480B {
-    /* 00 */ u8 mUnk_00[0x72];
+    /* 00 */ u16 mUnk_00;
+    /* 02 */ u8 mUnk_02[10];
+    /* 0c */ u32 mUnk_0c;
+    /* 10 */ u8 mUnk_10[0x2c];
+    /* 3c */ u16 mUnk_3c;
+    /* 3e */ u16 mUnk_3e;
+    /* 40 */ u8 mUnk_40[0x32];
     /* 72 */ u16 mUnk_72;
-    /* 74 */ u8 mUnk_74[0x12];
+    /* 74 */ u8 mUnk_74[8];
+    /* 7c */ void *mUnk_7c;
+    /* 80 */ u8 mUnk_80[6];
     /* 86 */ u16 mUnk_86;
+    /* 88 */ u8 mUnk_88[0x14];
+    /* 9c */ u16 mUnk_9c;
+    /* 9e */ u8 mUnk_9e[0x1e];
+    /* bc */ u16 mUnk_bc;
+    /* be */ u8 mUnk_be[8];
+    /* c6 */ u16 mUnk_c6;
+    /* c8 */ u8 mUnk_c8[0x30];
+    /* f8 */ u16 mUnk_f8;
+    /* fa */ u8 mUnk_fa[0x88];
+    /* 182 */ u16 mUnk_182;
+    /* 184 */ u8 mUnk_184[4];
+    /* 188 */ u16 mUnk_188;
+    /* 18a */ u8 mUnk_18a[0x636];
 } Unk0206f480B;
 
 typedef struct Unk0206f558M {
@@ -56,7 +77,8 @@ typedef struct Unk0206f558P {
 typedef struct Unk0206f480 {
     /* 000 */ void *mUnk_000;
     /* 004 */ Unk0206f480B *mUnk_004;
-    /* 008 */ u8 mUnk_008[8];
+    /* 008 */ u32 mUnk_008;
+    /* 00c */ void *mUnk_00c;
     /* 010 */ Unk0206f558M *mUnk_010;
     /* 014 */ u16 mUnk_014;
     /* 016 */ u16 mUnk_016;
