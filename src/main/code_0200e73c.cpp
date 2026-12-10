@@ -102,7 +102,7 @@ void func_0200f170(void) {
 }
 
 void func_0200f144(void) {
-    MI_CpuFill8(gOwnParticipantRecord.mPayload, 0, 0x36);
+    MI_CpuFill8(gOwnParticipantRecord.mPayload.mBytes, 0, sizeof(gOwnParticipantRecord.mPayload));
     StartConnectionState(6);
 }
 
@@ -331,14 +331,14 @@ u32 func_0200eb10(u32 a) {
 }
 
 void SetOwnPayloadByte(u32 a, u32 b) {
-    gOwnParticipantRecord.mPayload[a] = b;
+    gOwnParticipantRecord.mPayload.mBytes[a] = b;
 }
 
 u32 GetParticipantPayloadByte(u32 a, u32 b) {
     SharedRecord *record = FindParticipantRecordOrOwn(a);
 
     if (record != NULL && (record->mPayloadCode & 0xf) == 3) {
-        return record->mPayload[b];
+        return record->mPayload.mBytes[b];
     }
     return 0;
 }

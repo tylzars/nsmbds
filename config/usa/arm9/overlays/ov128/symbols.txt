@@ -191,7 +191,7 @@ _Z24DrawSlotsAndSignedNumberv kind:function(arm,size=0xf0) addr:0x020bfb64
 _Z16DrawSignedNumberi kind:function(arm,size=0x8c) addr:0x020bfc54
 _Z26AdvanceSlotsAndHandlerFuncv kind:function(arm,size=0xe8) addr:0x020bfce0
 _Z10ResetSlotsv kind:function(arm,size=0xe4) addr:0x020bfdc8
-__arraydtor$1653 kind:function(arm,size=0x24) addr:0x020bfeac local
+__arraydtor$1654 kind:function(arm,size=0x24) addr:0x020bfeac local
 _ZN10AmountSlotD1Ev kind:function(arm,size=0x18) addr:0x020bfed0 weak
 _ZN10AmountSlotC1Ev kind:function(arm,size=0x18) addr:0x020bfee8 weak
 _ZN15RibbonCharacter11GetVelocityEv kind:function(arm,size=0x8) addr:0x020bff00
@@ -1507,16 +1507,16 @@ data_ov128_020fe420 kind:data(any) addr:0x020fe420
 @2935 kind:data(word[2]) addr:0x020fe5b4 local
 gSlotCountLimit kind:data(any) addr:0x020fe5bc
 gSignedNumberEnabled kind:data(any) addr:0x020fe5c0
-@2051 kind:data(any) addr:0x020fe5c4 local
-@2012 kind:data(any) addr:0x020fe5cc local
-@2084 kind:data(any) addr:0x020fe5d4 local
-@1948 kind:data(any) addr:0x020fe5dc local
-@1978 kind:data(any) addr:0x020fe5e4 local
-@2024 kind:data(any) addr:0x020fe5ec local
-@1989 kind:data(any) addr:0x020fe5f4 local
-@1997 kind:data(any) addr:0x020fe5fc local
-@2039 kind:data(any) addr:0x020fe604 local
-@2066 kind:data(word[2]) addr:0x020fe60c local
+@2052 kind:data(any) addr:0x020fe5c4 local
+@2013 kind:data(any) addr:0x020fe5cc local
+@2085 kind:data(any) addr:0x020fe5d4 local
+@1949 kind:data(any) addr:0x020fe5dc local
+@1979 kind:data(any) addr:0x020fe5e4 local
+@2025 kind:data(any) addr:0x020fe5ec local
+@1990 kind:data(any) addr:0x020fe5f4 local
+@1998 kind:data(any) addr:0x020fe5fc local
+@2040 kind:data(any) addr:0x020fe604 local
+@2067 kind:data(word[2]) addr:0x020fe60c local
 gFallOutsRemaining kind:data(any) addr:0x020fe614
 @2280 kind:data(any) addr:0x020fe618 local
 @2382 kind:data(any) addr:0x020fe620 local
@@ -2264,7 +2264,7 @@ gPacedCount kind:bss addr:0x02104878
 gSignedNumberVisible kind:bss addr:0x0210487c
 gSignedNumber kind:bss addr:0x02104880
 gSlotIndex kind:bss addr:0x02104884
-@1654 kind:bss addr:0x02104888 local
+@1655 kind:bss addr:0x02104888 local
 gSlots kind:bss(size=0x3c0) addr:0x02104894
 gOffscreenRow kind:bss(size=0x2) addr:0x02104c54
 gRibbonWalkAnimation kind:bss addr:0x02104c58

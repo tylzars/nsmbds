@@ -19,28 +19,6 @@ class MutexHolder;
 class UnkStruct_02088920;
 struct Unk02046e98;
 
-// SharedRecord: 62 bytes sent and received per participant; from offset 8 a ParticipantInfo or exchange bytes.
-struct SharedRecord {
-    /* 00 */ u16 mUnk_00;
-    /* 02 */ u16 mDownBits;
-    /* 04 */ u8 mPayloadCode;
-    /* 05 */ u8 mTouchDown;
-    /* 06 */ u8 mTouchX;
-    /* 07 */ u8 mTouchY;
-    /* 08 */ u8 mPayload[0x1c];
-    /* 24 */ u8 mIsMultiBootChild;
-    /* 25 */ u8 mUnk_25[0x19];
-};
-
-// ParticipantTouch: the touch down, x and y of one participant, handed to the touch record by value.
-// TouchData: the touch x, y and down value of one record, handed to the touch records by value.
-struct TouchData {
-    /* 00 */ u16 mX;
-    /* 02 */ u16 mY;
-    /* 04 */ u16 mDown;
-    /* 06 */ u16 mUnk_06;
-};
-
 struct Unk0200fae0A {
     /* 00 */ u16 mUnk_00[10];
 };
@@ -55,6 +33,29 @@ struct ParticipantInfo {
     /* 16 */ u8 mMacAddress[6];
     /* 1c */ u8 mIsMultiBootChild;
     /* 1d */ u8 mIsFilled;
+};
+
+// SharedRecord: 62 bytes sent and received per participant; from offset 8 a ParticipantInfo or exchange bytes.
+struct SharedRecord {
+    /* 00 */ u16 mUnk_00;
+    /* 02 */ u16 mDownBits;
+    /* 04 */ u8 mPayloadCode;
+    /* 05 */ u8 mTouchDown;
+    /* 06 */ u8 mTouchX;
+    /* 07 */ u8 mTouchY;
+    /* 08 */ union {
+        ParticipantInfo mInfo;
+        u8 mBytes[0x36];
+    } mPayload;
+};
+
+// ParticipantTouch: the touch down, x and y of one participant, handed to the touch record by value.
+// TouchData: the touch x, y and down value of one record, handed to the touch records by value.
+struct TouchData {
+    /* 00 */ u16 mX;
+    /* 02 */ u16 mY;
+    /* 04 */ u16 mDown;
+    /* 06 */ u16 mUnk_06;
 };
 
 extern RandomState gByteExchangeRandomState;

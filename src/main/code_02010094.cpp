@@ -377,9 +377,9 @@ void func_0201031c(void) {
     switch (data_020887fc) {
         case 3:
         case 4:
-            WriteParticipantInfo((ParticipantInfo *) gOwnParticipantRecord.mPayload);
-            OS_GetMacAddress(&gOwnParticipantRecord.mPayload[0x16]);
-            gOwnParticipantRecord.mIsMultiBootChild = ConnectionMB_IsMultiBootChild();
+            WriteParticipantInfo(&gOwnParticipantRecord.mPayload.mInfo);
+            OS_GetMacAddress(gOwnParticipantRecord.mPayload.mInfo.mMacAddress);
+            gOwnParticipantRecord.mPayload.mInfo.mIsMultiBootChild = ConnectionMB_IsMultiBootChild();
             break;
     }
     gOwnParticipantRecord.mPayloadCode = 0;
