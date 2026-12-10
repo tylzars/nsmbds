@@ -243,7 +243,7 @@ public:
     BOOL IsRightKeyDownWrapper();
     BOOL IsRightKeyDown();
     BOOL IsLeftKeyDown();
-    void func_ov081_02179b68(u8 b);
+    void CreateCoinAtOffsetX(u8 b);
     void DefeatAndAddScore();
     void PlaceAtCarrier(s32 a, s32 b, s32 c);
     u32 func_ov000_0209a23c(s32 a, u32 b, s32 c);

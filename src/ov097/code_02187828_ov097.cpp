@@ -89,7 +89,7 @@ s32 PendulumPlatform::ComputeRiderInputs(s32 *direction, s32 *directionInputCoun
         do {
             s32 ownerSlot = (rider->mObject)->mOwnerSlot;
             if ((u32) ownerSlot < 2) {
-                u16 buttonBits = data_02087660[ownerSlot];
+                u16 buttonBits = gSlotDownBits[ownerSlot];
                 riderCount++;
                 if ((buttonBits & 0x20) != 0) {
                     directionCount++;

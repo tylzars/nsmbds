@@ -81,8 +81,8 @@ void SetupCourseAndRequestObject(u32 objectId, s32 linkSessionKind, u8 groupInde
     } else {
         gCourseSetupFlags &= ~2;
     }
-    func_0200a784(gButtonLayouts[0], 0);
-    func_0200a784(gButtonLayouts[1], 1);
+    SetActionMasksByButtonLayout(gButtonLayouts[0], 0);
+    SetActionMasksByButtonLayout(gButtonLayouts[1], 1);
     if (func_02006968_inline()) {
         gCourseSetupFlags &= ~0x10;
     } else {

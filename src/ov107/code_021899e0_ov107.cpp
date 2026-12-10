@@ -249,7 +249,7 @@ s32 PendulumChain::AdvanceRiderDriven() {
                 if (riderPtr->mLineDistance > deepestRider) {
                     deepestRider = riderPtr->mLineDistance;
                 }
-                buttonBits = data_02087660[ownerSlot];
+                buttonBits = gSlotDownBits[ownerSlot];
                 if (buttonBits & 0x20) {
                     direction--;
                 } else if (buttonBits & 0x10) {

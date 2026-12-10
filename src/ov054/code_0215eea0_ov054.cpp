@@ -53,10 +53,10 @@ void CourseIntroScreen::LoadCourseFiles() {
 void SetupCourseEntries(u32 packedValue) {
     data_02085e0c = 1;
     s32 v1 = func_0201fbfc(((u16 *) &packedValue)[1]);
-    if (v1 != data_02085a94) {
+    if (v1 != gCurrentFlatItemIndex) {
         s32 v2;
         SplitFlatItemIndex(v1, NULL, NULL, &v2);
-        data_02085a94 = v1;
+        gCurrentFlatItemIndex = v1;
         data_02085a3c = v2;
         func_ov000_020a3114();
     }

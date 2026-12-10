@@ -60,7 +60,7 @@ void RideHeightMushroomDrawer::InitSizes(s32 maxHeight, s32 height, s32 widthInd
     mMaxHeight = maxHeight;
     mHeight = height;
     mCapDrawer.SetupWithOffsetAndWidthIndex((height >> 1) + 0x10000, widthIndex);
-    mStalkBody.func_ov090_0217edb0();
+    mStalkBody.RefreshTextureParams();
 }
 
 void RideHeightMushroomDrawer::DrawAtPosition(Vector *drawPos) {
@@ -73,7 +73,7 @@ void RideHeightMushroomDrawer::DrawAtPosition(Vector *drawPos) {
     reg_G3_MTX_POP = 1;
     Vector bodyPos = *drawPos;
     bodyPos.z = bodyPos.z - 0x400;
-    mStalkBody.func_ov090_0217ec74(&bodyPos, mMaxHeight, mHeight);
+    mStalkBody.DrawAtPositionWithHeights(&bodyPos, mMaxHeight, mHeight);
 }
 
 void RideHeightMushroomDrawer::SetHeight(s32 height) {
@@ -86,24 +86,24 @@ void LoadIKinokoKukiUNsbtx(void) {
 }
 
 BOOL UnkStruct_0217ec74::TryLocateIKinokoKukiUTexture() {
-    return mUnk_00.LocateTexture(FindSlotFileData(FILE_ENEMY_I_KINOKO_KUKI_U_NSBTX)) != 0;
+    return mTextureHolder.LocateTexture(FindSlotFileData(FILE_ENEMY_I_KINOKO_KUKI_U_NSBTX)) != 0;
 }
 
-void UnkStruct_0217ec74::func_ov090_0217edb0() {
-    u32 texImageParam = mUnk_00.GetTexImageParam(0);
-    mUnk_08 = texImageParam;
-    mUnk_0c = (texImageParam & -0x3900000) | (((texImageParam & 0xffff) + 32) & 0xffff) | 0x820000;
-    mUnk_10 = mUnk_00.GetPlttBase(0);
+void UnkStruct_0217ec74::RefreshTextureParams() {
+    u32 texImageParam = mTextureHolder.GetTexImageParam(0);
+    mTexImageParam = texImageParam;
+    mDerivedTexImageParam = (texImageParam & -0x3900000) | (((texImageParam & 0xffff) + 32) & 0xffff) | 0x820000;
+    mTexPlttBase = mTextureHolder.GetPlttBase(0);
 }
 
-void UnkStruct_0217ec74::func_ov090_0217ec74(Vector *drawPos, s32 maxHeight, s32 height) {
+void UnkStruct_0217ec74::DrawAtPositionWithHeights(Vector *drawPos, s32 maxHeight, s32 height) {
     SetTranslateScaleAndAttr(*drawPos, &gDrawScale);
     u32 shiftedTexCoordT = (u16) (maxHeight << 8 >> 16) << 16;
     s32 vertexY = height << 10 >> 16;
     u32 shiftedVertexY = (u16) vertexY << 16;
-    reg_G3_TEXPLTT_BASE = mUnk_10;
+    reg_G3_TEXPLTT_BASE = mTexPlttBase;
     s32 shiftedOffsetVertexY = (u16) ((s16) (vertexY + 0x400)) << 16;
-    reg_G3_TEXIMAGE_PARAM = mUnk_0c;
+    reg_G3_TEXIMAGE_PARAM = mDerivedTexImageParam;
     reg_G3_BEGIN_VTXS = 1;
     reg_G3_TEXCOORD = shiftedTexCoordT;
     reg_G3_VTX_16 = 0xfe00;
@@ -115,7 +115,7 @@ void UnkStruct_0217ec74::func_ov090_0217ec74(Vector *drawPos, s32 maxHeight, s32
     reg_G3_TEXCOORD = 0;
     reg_G3_VTX_XY = shiftedVertexY | 0xfe00;
     reg_G3_END_VTXS = 0;
-    reg_G3_TEXIMAGE_PARAM = mUnk_08;
+    reg_G3_TEXIMAGE_PARAM = mTexImageParam;
     reg_G3_BEGIN_VTXS = 1;
     reg_G3_TEXCOORD = 0x1000000;
     reg_G3_VTX_XY = shiftedVertexY | 0xfe00;

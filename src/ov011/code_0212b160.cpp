@@ -39,8 +39,8 @@ static inline BOOL func_ov011_0212bde0_inline(ReactiveObject *firstObject, React
 }
 
 void SlotPlayerState::RefreshInputBits() {
-    mDownBits = data_02087660[mOwnerSlot];
-    mPressedBits = data_02087664[mOwnerSlot];
+    mDownBits = gSlotDownBits[mOwnerSlot];
+    mPressedBits = gSlotPressedBits[mOwnerSlot];
 }
 
 void SlotPlayerState::ClearInputBits() {

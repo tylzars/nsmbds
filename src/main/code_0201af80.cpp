@@ -140,7 +140,7 @@ s32 LineAttachment::TrySnapToLineByKind(Unk0201cd7c *line, s32 topResult, s32 li
         tableColumn = 1;
     }
     u8 lineKind = line->mUnk_50;
-    s32 snapped = (this->*data_0208aebc.mUnk_00[lineKind][tableColumn])(line, topResult, lineFlags, 0, extendEnds);
+    s32 snapped = (this->*gLineSnapHandlers.mUnk_00[lineKind][tableColumn])(line, topResult, lineFlags, 0, extendEnds);
     if (snapped != 0) {
         mLineKind = lineKind;
         if (mTileContact != 0) {
@@ -175,7 +175,7 @@ s32 LineAttachment::TrySnapToLineByKindWithWrap(Unk0201cd7c *line, s32 topResult
         tableColumn = 1;
     }
     lineKind = line->mUnk_50;
-    handlerEntry = &data_0208aebc.mUnk_00[lineKind][tableColumn];
+    handlerEntry = &gLineSnapHandlers.mUnk_00[lineKind][tableColumn];
     snapped = (this->*handlerEntry[0])(line, topResult, lineFlags, 0, extendEnds);
     if (snapped == 0) {
         wrapMask = gWrapMask;
@@ -424,7 +424,7 @@ PointLine *gListHead;
 Unk0201d174Fn gHandlers[3] = {&LineAttachment::TrySnapToLineByKind, &LineAttachment::TrySnapToLineByKindWithWrap,
                               &LineAttachment::TrySnapToLineByKindWithWrap};
 
-Unk0208aebc data_0208aebc = {
+Unk0208aebc gLineSnapHandlers = {
     {
         {&LineAttachment::TrySnapToSlopedLine, &LineAttachment::TrySnapToSlopedLine},
         {&LineAttachment::TrySnapToRotatedLine, &LineAttachment::TrySnapToSlopedLine},

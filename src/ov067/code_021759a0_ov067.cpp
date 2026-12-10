@@ -177,13 +177,13 @@ BOOL BigPukupuku::func_ov067_02175cfc() {
     s8 step = mCurrentFuncStep;
     if (step == 0) {
         mCurrentFuncStep = step + 1;
-        mUnk_4d0 = 0;
+        mTimer = 0;
     } else if (step != -1) {
         SlotPlayer *nearestSlotObject = FindNearestSlotObject(0, 0);
         u8 v3 = mUnk_4ce;
         if (v3 == 0 || v3 == 2) {
-            if (mUnk_4d0 != 0) {
-                mUnk_4d0--;
+            if (mTimer != 0) {
+                mTimer--;
             }
             if (mUnk_4ce == 2) {
                 Vector velocityDirection(mVelocity);
@@ -210,7 +210,7 @@ BOOL BigPukupuku::func_ov067_02175cfc() {
                 maxXMinYCorner.x = mPos.x;
             }
             if (maxXMinYCorner.x >= nearestPosPtr->x && minXMaxYCorner.x <= nearestPosPtr->x &&
-                maxXMinYCorner.y <= nearestPosPtr->y && minXMaxYCorner.y >= nearestPosPtr->y && mUnk_4d0 == 0) {
+                maxXMinYCorner.y <= nearestPosPtr->y && minXMaxYCorner.y >= nearestPosPtr->y && mTimer == 0) {
                 mUnk_4ce = 1;
                 mModel.StartAnimation(0, 0, 0x2000, 0);
             }
@@ -250,7 +250,7 @@ BOOL BigPukupuku::func_ov067_02175cfc() {
             }
             absDelta.mY = absDeltaY;
             if (absDelta.mX < 0x2000 && absDelta.mY < 0x2000) {
-                mUnk_4d0 = 8;
+                mTimer = 8;
                 mUnk_4ce = 2;
             }
             ClampHeightToLimit();
@@ -289,12 +289,12 @@ s32 BigPukupuku::TryCreateModelsOrLocateTexture() {
 
 s32 BigPukupuku::TryInitOnCreate() {
     u32 creationValue = mCreationParam;
-    mUnk_4c0 = creationValue & 0xf;
+    mVariant = creationValue & 0xf;
     mBobKind = (creationValue >> 12) & 0xf;
     mCenterOffset.x = 0;
     mCenterOffset.y = 0x6000;
     mCenterOffset.z = 0;
-    if (mUnk_4c0 == 0) {
+    if (mVariant == 0) {
         if (GetNearestHorizontalSignBit(this, &mPos) == 0) {
             return FALSE;
         }
@@ -331,11 +331,11 @@ s32 BigPukupuku::TryInitOnCreate() {
     }
     mBobTableIndex = 0;
     mUnk_4ce = 0;
-    mUnk_4cc = 0;
-    if (mUnk_4c0 == 0) {
+    mPaletteIndex = 0;
+    if (mVariant == 0) {
         SetCurrentFunc(&data_ov067_021768a4);
-    } else if (mUnk_4c0 == 1) {
-        mUnk_4cc = 1;
+    } else if (mVariant == 1) {
+        mPaletteIndex = 1;
         mBobKind = 0;
         mVelocity.x = data_ov067_021766c8[mFacing];
         mVelocity.y = 0;
@@ -358,7 +358,7 @@ BOOL BigPukupuku::AdvanceNormalState() {
 
 void BigPukupuku::NotifyBeforeDraw() {
     NNSG3dResMatData *matData = mModel.GetMatData(0);
-    u16 paletteOffset = data_ov067_02176698[mUnk_4cc];
+    u16 paletteOffset = data_ov067_02176698[mPaletteIndex];
     matData->mTexPlttBase = paletteOffset + gBigPukupukuTexPlttBase;
 }
 

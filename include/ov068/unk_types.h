@@ -100,13 +100,13 @@ public:
 
     /* 3f4 */ ModelRenderAnimation mTogeMetBodyNsbmdAndMetNsbca;
     /* 49c */ Unk021792e4Fn mCurrentFunc;
-    /* 4a4 */ Vector mUnk_4a4;
-    /* 4b4 */ PlaneVector mUnk_4b4[64];
+    /* 4a4 */ Vector mCrawlPos;
+    /* 4b4 */ PlaneVector mPathPoints[64];
     /* 7b4 */ s32 mDirectionSign;
     /* 7b8 */ s8 mCurrentFuncStep;
-    /* 7b9 */ u8 mUnk_7b9;
-    /* 7ba */ u8 mUnk_7ba;
-    /* 7bb */ u8 mUnk_7bb;
+    /* 7b9 */ u8 mCrawlPathIndex;
+    /* 7ba */ u8 mPosPathIndex;
+    /* 7bb */ u8 mAnglePathIndex;
     /* 7bc */ u8 mCrawlDirection;
     /* 7bd */ u8 mCrawlSideIndex;
     /* 7be */ u8 pad_7be[2];

@@ -48,33 +48,33 @@ s32 TogeMetBody::TryInitOnCreate() {
     mViewBoundsSize.mY = 0x10;
     mMainTileContact.SetBoundsFromObject(this, &data_ov068_02178ff0, &data_ov068_02178ff0, &data_ov068_02178ff0, 0);
     u8 positionTableIndex = mCrawlSideIndex;
-    func_ov010_02105640_inline(mUnk_4a4, mPos.x + data_ov068_0217904c[positionTableIndex],
+    func_ov010_02105640_inline(mCrawlPos, mPos.x + data_ov068_0217904c[positionTableIndex],
                                mPos.y + data_ov068_0217905c[positionTableIndex], mPos.z);
-    mMainTileContact.mPosition = &mUnk_4a4;
+    mMainTileContact.mPosition = &mCrawlPos;
     mMainTileContact.SetCrawlSideAndDirection(data_ov068_02178fdc[mCrawlSideIndex], mCrawlDirection);
     mRotation.mAngleX = mMainTileContact.mSlopeAngle;
     if (mCrawlDirection == 0) {
         mRotation.mAngleX = -mRotation.mAngleX;
     }
     mDirectionSign = gSignByDirection[mCrawlDirection];
-    mUnk_7b9 = data_ov068_02178fd4[mCrawlDirection];
-    mUnk_7ba = 0x20;
-    mUnk_7bb = data_ov068_02178fd0[mCrawlDirection];
+    mCrawlPathIndex = data_ov068_02178fd4[mCrawlDirection];
+    mPosPathIndex = 0x20;
+    mAnglePathIndex = data_ov068_02178fd0[mCrawlDirection];
     s32 i;
     s32 originX = mPos.x;
     s32 originY = mPos.y;
     s32 pathX = originX - (data_ov068_021792cc[mCrawlSideIndex] << 3);
     s32 pathY = originY - (data_ov068_0217901c[mCrawlSideIndex] << 3);
     for (i = 0; i < 64; i++) {
-        mUnk_4b4[i].mX = pathX;
-        mUnk_4b4[i].mY = pathY;
+        mPathPoints[i].mX = pathX;
+        mPathPoints[i].mY = pathY;
         pathX = pathX + MUL_FIXED12_ROUNDED(data_ov068_021792cc[mCrawlSideIndex], 0x400);
         pathY = pathY + MUL_FIXED12_ROUNDED(data_ov068_0217901c[mCrawlSideIndex], 0x400);
     }
-    mUnk_4a4.x = mUnk_4b4[mUnk_7b9].mX;
-    mUnk_4a4.y = mUnk_4b4[mUnk_7b9].mY;
-    mPos.x = mUnk_4b4[mUnk_7ba].mX;
-    mPos.y = mUnk_4b4[mUnk_7ba].mY;
+    mCrawlPos.x = mPathPoints[mCrawlPathIndex].mX;
+    mCrawlPos.y = mPathPoints[mCrawlPathIndex].mY;
+    mPos.x = mPathPoints[mPosPathIndex].mX;
+    mPos.y = mPathPoints[mPosPathIndex].mY;
     SetCurrentFunc(&TogeMetBody::AdvanceCrawl, 0);
     return TRUE;
 }
@@ -122,7 +122,7 @@ BOOL TogeMetBody::AdvanceCrawl(s32 a) {
         mVelocity.x = (((s64) mMoveSpeed * data_02080304[slopeTableIndex * 2 + 1] + 0x800) >> 12);
         mVelocity.y = (((s64) mMoveSpeed * data_02080304[slopeTableIndex * 2] + 0x800) >> 12);
         mVelocity.z = 0;
-        func_ov000_020a0aac_inline(mUnk_4a4, *&mVelocity);
+        func_ov000_020a0aac_inline(mCrawlPos, *&mVelocity);
         if (mMainTileContact.AdvanceCrawl() == 0) {
             mMoveSpeed = 0;
             mCollider.RemoveFromColliderList();
@@ -133,16 +133,16 @@ BOOL TogeMetBody::AdvanceCrawl(s32 a) {
             StartDefeatedFlight(gSideVelocityX[mFacing], 0x3000, -0x300, 0);
             return TRUE;
         }
-        mUnk_7b9 = mUnk_7b9 + mDirectionSign;
-        mUnk_7ba = mUnk_7ba + mDirectionSign;
-        mUnk_7bb = mUnk_7bb + mDirectionSign;
-        mUnk_7b9 = mUnk_7b9 & 0x3f;
-        mUnk_7ba = mUnk_7ba & 0x3f;
-        mUnk_7bb = mUnk_7bb & 0x3f;
-        mUnk_4b4[mUnk_7b9].mX = mUnk_4a4.x;
-        mUnk_4b4[mUnk_7b9].mY = mUnk_4a4.y;
-        mPos.x = mUnk_4b4[mUnk_7ba].mX;
-        mPos.y = mUnk_4b4[mUnk_7ba].mY;
+        mCrawlPathIndex = mCrawlPathIndex + mDirectionSign;
+        mPosPathIndex = mPosPathIndex + mDirectionSign;
+        mAnglePathIndex = mAnglePathIndex + mDirectionSign;
+        mCrawlPathIndex = mCrawlPathIndex & 0x3f;
+        mPosPathIndex = mPosPathIndex & 0x3f;
+        mAnglePathIndex = mAnglePathIndex & 0x3f;
+        mPathPoints[mCrawlPathIndex].mX = mCrawlPos.x;
+        mPathPoints[mCrawlPathIndex].mY = mCrawlPos.y;
+        mPos.x = mPathPoints[mPosPathIndex].mX;
+        mPos.y = mPathPoints[mPosPathIndex].mY;
         if (mCrawlDirection != 0) {
             mCrawlSideIndex = ((u16) mRotation.mAngleX + 0x2000 & 0xc000) >> 14;
         } else {
@@ -150,10 +150,12 @@ BOOL TogeMetBody::AdvanceCrawl(s32 a) {
         }
         mTogeMetBodyNsbmdAndMetNsbca.mFrameIndexCounter.AdvanceFrame();
         if (mCrawlDirection != 0) {
-            mRotation.mAngleX = FX_Atan2Idx(mUnk_4b4[mUnk_7bb].mY - mUnk_4a4.y, mUnk_4b4[mUnk_7bb].mX - mUnk_4a4.x);
+            mRotation.mAngleX = FX_Atan2Idx(mPathPoints[mAnglePathIndex].mY - mCrawlPos.y,
+                                            mPathPoints[mAnglePathIndex].mX - mCrawlPos.x);
             mCollider.SetRotatedOffset(mRotation.mAngleX, 0, 0x8000);
         } else {
-            mRotation.mAngleX = FX_Atan2Idx(mUnk_4b4[mUnk_7bb].mY - mUnk_4a4.y, mUnk_4a4.x - mUnk_4b4[mUnk_7bb].mX);
+            mRotation.mAngleX = FX_Atan2Idx(mPathPoints[mAnglePathIndex].mY - mCrawlPos.y,
+                                            mCrawlPos.x - mPathPoints[mAnglePathIndex].mX);
             mCollider.SetRotatedOffset(-mRotation.mAngleX, 0, 0x8000);
         }
         mBoundsOffset.mX = mCollider.mParams.mOffsetX >> 12;
@@ -165,13 +167,13 @@ BOOL TogeMetBody::AdvanceCrawl(s32 a) {
 BOOL TogeMetBody::ReverseCrawlAndTurn(s32 a) {
     s8 step = mCurrentFuncStep;
     if (step == 0) {
-        mMainTileContact.ReverseCrawlAt(&mUnk_4b4[mUnk_7bb]);
+        mMainTileContact.ReverseCrawlAt(&mPathPoints[mAnglePathIndex]);
         mCrawlSideIndex = mMainTileContact.mCrawlSide;
         mCrawlDirection = mMainTileContact.mCrawlDirection;
         mDirectionSign = gSignByDirection[mCrawlDirection];
-        u8 swappedValue = mUnk_7b9;
-        mUnk_7b9 = mUnk_7bb;
-        mUnk_7bb = swappedValue;
+        u8 swappedValue = mCrawlPathIndex;
+        mCrawlPathIndex = mAnglePathIndex;
+        mAnglePathIndex = swappedValue;
         mRotation.mAngleX = -mRotation.mAngleX;
         mVelocity.x = 0;
         mVelocity.y = 0;

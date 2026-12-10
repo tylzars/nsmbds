@@ -2,4 +2,4 @@
 
 #include "types.h"
 
-extern u16 data_02087664[2];
+extern u16 gSlotPressedBits[2];

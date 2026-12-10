@@ -5499,7 +5499,7 @@ void SlotPlayer::StartEntranceOrEndLevel(s32 b) {
         RequestFadeOutByFlags(0);
         return;
     }
-    s32 savedItemIndex = data_02085a94;
+    s32 savedItemIndex = gCurrentFlatItemIndex;
     s32 currentItemIndex = gFlatItemIndex;
     if (currentItemIndex == savedItemIndex) {
         data_ov000_020ca8d0 |= 0x2000;

@@ -123,24 +123,24 @@ BOOL TargetPath::AdvancePath(Vector *pos) {
     return TRUE;
 }
 
-void func_0200a9d0(void) {
+void InitSlotInput(void) {
     s32 i;
     s32 j;
     s32 maskBits[3];
     Unk020876b0 *maskEntry;
 
-    data_02087674 = 0;
+    gSlotHistoryIndex = 0;
     for (i = 0; i < 2; i++) {
-        data_02087660[i] = 0;
-        data_02087664[i] = 0;
-        data_0208768c[i] = 0;
-        data_02087688[i] = 0;
-        data_02087684[i] = 16;
-        data_02087680[i] = 8;
+        gSlotDownBits[i] = 0;
+        gSlotPressedBits[i] = 0;
+        gSlotRepeatBits[i] = 0;
+        gSlotRepeatTimer[i] = 0;
+        gSlotRepeatDelay[i] = 16;
+        gSlotRepeatInterval[i] = 8;
         data_0208767c[i] = 0;
         for (j = 0; j < 4; j++) {
-            data_020876a0[i][j] = 0;
-            data_02087690[i][j] = 0;
+            gSlotDownBitsHistory[i][j] = 0;
+            gSlotPressedBitsHistory[i][j] = 0;
         }
     }
     maskBits[0] = 0x100;
@@ -157,11 +157,11 @@ void func_0200a9d0(void) {
         maskEntry->mProjectileMask = maskBits[0];
         maskEntry->mUnk_12 = maskBits[1];
         maskEntry->mUnk_14 = maskBits[2];
-        func_0200a784(gButtonLayouts[i], i);
+        SetActionMasksByButtonLayout(gButtonLayouts[i], i);
     }
 }
 
-BOOL func_0200a814(void) {
+BOOL UpdateSlotInputBits(void) {
     u32 i;
     u32 j;
     s32 v;
@@ -173,43 +173,43 @@ BOOL func_0200a814(void) {
         if (data_02087670 != 1) {
             v = data_02087650[i].mDownBits;
         } else {
-            v = func_0200a6e4(i);
+            v = ReadInputBufferBits(i);
         }
         highNibble = (v & 0xf0) >> 4;
-        data_02087664[i] = v & (v ^ data_02087660[i]);
-        data_02087660[i] = v;
+        gSlotPressedBits[i] = v & (v ^ gSlotDownBits[i]);
+        gSlotDownBits[i] = v;
         data_0208767c[i] = data_020262ec[highNibble];
-        v = data_02087664[i];
-        data_0208768c[i] = 0;
+        v = gSlotPressedBits[i];
+        gSlotRepeatBits[i] = 0;
         for (j = 0; j < 16; j++) {
             bit = 1 << j;
             if (bit & v) {
-                data_0208768c[i] |= bit;
-                data_02087688[i] = data_02087684[i];
-            } else if (bit & data_02087660[i]) {
-                if (data_02087688[i] != 0) {
-                    data_02087688[i]--;
+                gSlotRepeatBits[i] |= bit;
+                gSlotRepeatTimer[i] = gSlotRepeatDelay[i];
+            } else if (bit & gSlotDownBits[i]) {
+                if (gSlotRepeatTimer[i] != 0) {
+                    gSlotRepeatTimer[i]--;
                 } else {
-                    data_0208768c[i] |= bit;
-                    data_02087688[i] = data_02087680[i];
+                    gSlotRepeatBits[i] |= bit;
+                    gSlotRepeatTimer[i] = gSlotRepeatInterval[i];
                 }
             }
         }
-        writeIndex = data_02087674;
-        data_020876a0[i][writeIndex] = data_02087660[i];
-        data_02087690[i][writeIndex] = v;
+        writeIndex = gSlotHistoryIndex;
+        gSlotDownBitsHistory[i][writeIndex] = gSlotDownBits[i];
+        gSlotPressedBitsHistory[i][writeIndex] = v;
     }
-    data_02087674 = writeIndex + 1;
-    if (data_02087674 >= 4) {
-        data_02087674 = 0;
+    gSlotHistoryIndex = writeIndex + 1;
+    if (gSlotHistoryIndex >= 4) {
+        gSlotHistoryIndex = 0;
     }
-    if (data_02087670 != 0 && data_02087668 >= 0xfc0) {
+    if (data_02087670 != 0 && gInputBytesRead >= 0xfc0) {
         return TRUE;
     }
     return FALSE;
 }
 
-void func_0200a784(u32 buttonLayout, u32 slotIndex) {
+void SetActionMasksByButtonLayout(u32 buttonLayout, u32 slotIndex) {
     if (buttonLayout != 0) {
         gSlotActionMasks[slotIndex].mUnk_00 = 0;
         gSlotActionMasks[slotIndex].mJumpMask = 3;
@@ -223,20 +223,20 @@ void func_0200a784(u32 buttonLayout, u32 slotIndex) {
     }
 }
 
-u32 func_0200a6e4(s32 slotIndex) {
+u32 ReadInputBufferBits(s32 slotIndex) {
     u32 inputBits;
     u8 inputByte;
     if (slotIndex != 0) {
         return 0;
     }
-    if (data_02087678 == 0) {
+    if (gInputBytesRemaining == 0) {
         return 0;
     }
-    u8 *inputCursor = data_0208766c;
+    u8 *inputCursor = gInputBytePtr;
     inputByte = *inputCursor;
-    data_0208766c = inputCursor + 1;
-    data_02087678--;
-    data_02087668++;
+    gInputBytePtr = inputCursor + 1;
+    gInputBytesRemaining--;
+    gInputBytesRead++;
     inputBits = (u16) (inputByte & 0xf0);
     if (inputByte & 1) {
         inputBits |= gSlotActionMasks[0].mRunMask;
@@ -247,18 +247,18 @@ u32 func_0200a6e4(s32 slotIndex) {
     return inputBits;
 }
 
-u16 data_02087660[2];
-u16 data_02087664[2];
-u16 data_0208768c[2];
-u16 data_02087688[2];
-u16 data_02087684[2];
-u16 data_02087680[2];
+u16 gSlotDownBits[2];
+u16 gSlotPressedBits[2];
+u16 gSlotRepeatBits[2];
+u16 gSlotRepeatTimer[2];
+u16 gSlotRepeatDelay[2];
+u16 gSlotRepeatInterval[2];
 u16 data_0208767c[2];
-s32 data_02087668;
-s32 data_02087674;
+s32 gInputBytesRead;
+s32 gSlotHistoryIndex;
 s32 data_02087670;
-u8 *data_0208766c;
-s32 data_02087678;
-u16 data_02087690[2][4];
-u16 data_020876a0[2][4];
+u8 *gInputBytePtr;
+s32 gInputBytesRemaining;
+u16 gSlotPressedBitsHistory[2][4];
+u16 gSlotDownBitsHistory[2][4];
 Unk020876b0 gSlotActionMasks[2] = {0};

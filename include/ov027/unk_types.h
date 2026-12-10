@@ -30,11 +30,11 @@ public:
     void AdvanceCurrentFunc();
     BOOL SetCurrentFunc(Unk0213cd2cFn a);
 
-    /* 3f4 */ ModelRenderAnimation mUnk_3f4[2];
+    /* 3f4 */ ModelRenderAnimation mModels[2];
     /* 544 */ Unk0213cd2cFn mCurrentFunc;
     /* 54c */ s16 mReflectAngleY;
-    /* 54e */ u8 mUnk_54e;
-    /* 54f */ s8 mUnk_54f;
+    /* 54e */ u8 mModelIndex;
+    /* 54f */ s8 mNearestOwnerSlot;
     /* 550 */ s8 mCurrentFuncStep;
     /* 551 */ u8 pad_551[3];
 };

@@ -164,14 +164,14 @@ public:
 
 class UnkStruct_0217ec74 {
 public:
-    void func_ov090_0217ec74(Vector *a, s32 b, s32 c);
-    void func_ov090_0217edb0();
+    void DrawAtPositionWithHeights(Vector *a, s32 b, s32 c);
+    void RefreshTextureParams();
     BOOL TryLocateIKinokoKukiUTexture();
 
-    /* 00 */ TextureHolder mUnk_00;
-    /* 08 */ u32 mUnk_08;
-    /* 0c */ u32 mUnk_0c;
-    /* 10 */ u32 mUnk_10;
+    /* 00 */ TextureHolder mTextureHolder;
+    /* 08 */ u32 mTexImageParam;
+    /* 0c */ u32 mDerivedTexImageParam;
+    /* 10 */ u32 mTexPlttBase;
 };
 
 class RideHeightMushroomDrawer {

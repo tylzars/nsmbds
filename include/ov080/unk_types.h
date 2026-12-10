@@ -144,13 +144,13 @@ public:
     virtual void ReactToGroundPoundDive();
     virtual void ResolveContactWithPlayer(Collider *a, ReactiveObject *b);
     BOOL AdvanceCreateCoinsThenRequestEnd();
-    BOOL func_ov080_0217c32c();
+    BOOL AdvanceHideThenEndWithContent();
     BOOL AdvancePulseScaleYThenHop();
     BOOL AdvanceHopWithSoundAndEmitters();
     BOOL AdvanceFallUntilFirstTimerEnds();
     BOOL AdvanceAnimationUntilPlayerWithin();
     BOOL AdvanceUntilPlayerWithin();
-    void func_ov080_0217d0dc();
+    void CreateCoinAtOffsetY();
     void AdvanceCurrentFuncOrDefault();
     BOOL SetCurrentFunc(Unk0217bff0Fn *a);
 

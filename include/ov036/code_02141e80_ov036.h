@@ -35,7 +35,7 @@ public:
     BOOL AdvanceFlipFacingAndRotateYaw();
     BOOL AdvanceMoveUntilEdgeOrWall();
     BOOL AdvanceUntilFirstTimerEnds();
-    BOOL func_ov036_02142f74();
+    BOOL IsNearestInRangeWithTopContact();
     BOOL RequestEndIfOutsideEndBounds();
     void func_ov036_0214302c();
     void AdvanceCurrentFuncOrDefault();
@@ -58,7 +58,7 @@ public:
     /* 4f0 */ u16 mFlipDelayTimer;
     /* 4f2 */ u16 mStopDelayTimer;
     /* 4f4 */ u16 mHoldTimer;
-    /* 4f6 */ u16 mUnk_4f6;
+    /* 4f6 */ u16 mTimer;
     /* 4f8 */ u8 mSavedSurfaceFlag;
     /* 4f9 */ u8 mJumpSurfaceFlag;
     /* 4fa */ s8 mCurrentFuncStep;

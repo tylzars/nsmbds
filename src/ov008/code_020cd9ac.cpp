@@ -1790,7 +1790,7 @@ void WorldMapScene::ProcessExecuteResult(s32 a) {
 }
 
 s32 WorldMapScene::AdvanceOnExecute() {
-    func_0200a814();
+    UpdateSlotInputBits();
     mEmitterManagers.AdvanceEmitterManagers();
     (this->*gStateHandlerTable[gState])();
     if ((gSaveCache.mProgressFlags & SLOT_SAVE_PROGRESS_FLAG_SKIP_DISPLAYED_VALUE_COUNT) == 0) {

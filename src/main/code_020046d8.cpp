@@ -148,7 +148,7 @@ void func_02004f3c(void) {
     InitConnectionState(2);
     InitTick();
     func_02044ad8(0x38000, 0);
-    func_0200a9d0();
+    InitSlotInput();
     InitGlobalDefaults();
     func_0200e508();
     InitDisplay();

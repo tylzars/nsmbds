@@ -200,7 +200,7 @@ BOOL Pakkun::AdvanceShrinkCreateThenEnd(s32 a) {
                 newScale = 1;
                 if (mCreateRemaining != 0) {
                     mCreateRemaining = mCreateRemaining - 1;
-                    func_ov081_02179b68(mCreateRemaining);
+                    CreateCoinAtOffsetX(mCreateRemaining);
                 } else {
                     RequestEndAndAdjustEntry(mDefeated);
                 }

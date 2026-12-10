@@ -71,7 +71,7 @@ void Basabasa::ReactToStomp() {
 
 BOOL Basabasa::AdvanceInitialState() {
     if (mCurrentFuncStep == 0) {
-        mUnk_3f4[mUnk_54e].StartAnimation(0, 0, 0x800, 0);
+        mModels[mModelIndex].StartAnimation(0, 0, 0x800, 0);
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (mCurrentFuncStep != -1) {
         s32 nearestOffsetX;
@@ -90,7 +90,7 @@ BOOL Basabasa::AdvanceInitialState() {
         if (((v5 & 0xa) != 0 && ((1 << mContainingRectId) & data_ov000_020ca2c4[0]) != 0) ||
             ((v5 & 0x14) != 0 && ((1 << mContainingRectId) & data_ov000_020ca2c4[1]) != 0)) {
             mFacing = (nearestOffsetX & 0x80000000) >> 31;
-            mUnk_54f = nearestSlotObject->mOwnerSlot;
+            mNearestOwnerSlot = nearestSlotObject->mOwnerSlot;
             SetCurrentFunc(&Basabasa::AdvanceDiveState);
             return TRUE;
         }
@@ -103,17 +103,17 @@ BOOL Basabasa::AdvanceInitialState() {
             }
             if (distanceX < 0x50) {
                 mFacing = (nearestOffsetX & 0x80000000) >> 31;
-                mUnk_54f = nearestSlotObject->mOwnerSlot;
+                mNearestOwnerSlot = nearestSlotObject->mOwnerSlot;
                 SetCurrentFunc(&Basabasa::AdvanceDiveState);
             }
         }
-        mUnk_3f4[mUnk_54e].mFrameIndexCounter.AdvanceFrame();
+        mModels[mModelIndex].mFrameIndexCounter.AdvanceFrame();
     }
     return TRUE;
 }
 
 BOOL Basabasa::AdvanceDiveState() {
-    SlotPlayer *slotPlayer = GetObjectBySlot(mUnk_54f);
+    SlotPlayer *slotPlayer = GetObjectBySlot(mNearestOwnerSlot);
     if (mCurrentFuncStep == 0) {
         StartSoundId(SE_EMY_BASABASA, &mPos);
         mVerticalTarget = -0x2000;
@@ -132,10 +132,10 @@ BOOL Basabasa::AdvanceDiveState() {
 }
 
 BOOL Basabasa::AdvanceTurnAndReduceAngleXState() {
-    SlotPlayer *slotPlayer = GetObjectBySlot(mUnk_54f);
+    SlotPlayer *slotPlayer = GetObjectBySlot(mNearestOwnerSlot);
     if (mCurrentFuncStep == 0) {
-        mUnk_54e = 1;
-        mUnk_3f4[mUnk_54e].StartAnimation(0, 0, 0xc00, 0);
+        mModelIndex = 1;
+        mModels[mModelIndex].StartAnimation(0, 0, 0xc00, 0);
         mTargetVelocity.x = gBasabasaTargetVelocityXByFacing[mFacing];
         mVelocity.y = -0x2000;
         mVerticalTarget = 0;
@@ -163,21 +163,21 @@ BOOL Basabasa::AdvanceTurnAndReduceAngleXState() {
                 }
             }
         }
-        mUnk_3f4[mUnk_54e].mFrameIndexCounter.AdvanceFrame();
+        mModels[mModelIndex].mFrameIndexCounter.AdvanceFrame();
     }
     return TRUE;
 }
 
 BOOL Basabasa::AdvanceRiseState() {
     if (mCurrentFuncStep == 0) {
-        mUnk_3f4[mUnk_54e].StartAnimation(0, 0, 0x1000, 0);
+        mModels[mModelIndex].StartAnimation(0, 0, 0x1000, 0);
         mVerticalTarget = 0x1000;
         mVerticalAcceleration = -0x40;
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (mCurrentFuncStep != -1) {
         ApproachTargetVelocityY();
         AdvancePosByVelocity();
-        mUnk_3f4[mUnk_54e].mFrameIndexCounter.AdvanceFrame();
+        mModels[mModelIndex].mFrameIndexCounter.AdvanceFrame();
     }
     return TRUE;
 }
@@ -185,12 +185,12 @@ BOOL Basabasa::AdvanceRiseState() {
 s32 Basabasa::TryCreateModelsOrLocateTexture() {
     NNSG3dResFileHeader *modelFileData0 = FindSlotFileData(FILE_ENEMY_BASABASA_WAIT_NSBMD);
     NNSG3dResFileHeader *animationFileData0 = FindSlotFileData(FILE_ENEMY_BASABASA2_NSBCA);
-    if (mUnk_3f4[0].TryInitModelAndAnm(modelFileData0, animationFileData0, 0, 0, 0) == 0) {
+    if (mModels[0].TryInitModelAndAnm(modelFileData0, animationFileData0, 0, 0, 0) == 0) {
         return FALSE;
     }
     NNSG3dResFileHeader *modelFileData1 = FindSlotFileData(FILE_ENEMY_BASABASA_NSBMD);
     NNSG3dResFileHeader *animationFileData1 = FindSlotFileData(FILE_ENEMY_BASABASA_NSBCA);
-    if (mUnk_3f4[1].TryInitModelAndAnm(modelFileData1, animationFileData1, 0, 0, 0) != 0) {
+    if (mModels[1].TryInitModelAndAnm(modelFileData1, animationFileData1, 0, 0, 0) != 0) {
         return TRUE;
     }
     return FALSE;
@@ -200,7 +200,7 @@ s32 Basabasa::TryInitOnCreate() {
     if (IsSolidAtWrappedPosition(mPos.x, mPos.y + 0x11000) == 0) {
         return FALSE;
     }
-    mUnk_54e = 0;
+    mModelIndex = 0;
     if (TryCreateFittedHeap(0xa0, gProcessHeap) == 0) {
         return FALSE;
     }
@@ -262,8 +262,8 @@ s32 Basabasa::DrawObject() {
     ConcatRotationMatrixX(&gScratchMatrix, drawRotation.mAngleX);
     ConcatTranslationMatrix(&gScratchMatrix, 0, -pivotOffset.y, 0);
     ConcatRotationMatrixZ(&gScratchMatrix, drawRotation.mAngleZ);
-    mUnk_3f4[mUnk_54e].mDrawMatrix = gScratchMatrix;
-    mUnk_3f4[mUnk_54e].DrawWithScale(&mDrawScale);
+    mModels[mModelIndex].mDrawMatrix = gScratchMatrix;
+    mModels[mModelIndex].DrawWithScale(&mDrawScale);
     return TRUE;
 }
 

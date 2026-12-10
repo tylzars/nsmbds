@@ -5,7 +5,7 @@
 
 struct MtxFx43;
 
-extern s32 data_02085a94;
+extern s32 gCurrentFlatItemIndex;
 extern s32 gIrqsPerFrame;
 extern u32 gButtonLayouts[2];
 extern s32 gWrapLevel;

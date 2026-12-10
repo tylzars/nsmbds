@@ -11,16 +11,16 @@ public:
     /* 0x04 */ s32 mUnk_04;
 };
 
-extern u16 data_0203ae6c;
+extern u16 gExchangeHandlerMask;
 extern u32 gParticipantMasks[4];
 extern u8 gSendBytes[32];
 extern u32 gReservedMask;
-extern u8 data_02088a4c;
-extern u8 data_02088a50;
-extern u8 data_02088a54[4];
-extern u8 data_02088a58[4];
-extern u8 data_02088a5c[4];
-extern u8 data_02088a64[4];
+extern u8 gOwnSyncFlags;
+extern u8 gRandomSeedSyncState;
+extern u8 gReceiveStates[4];
+extern u8 gReceiveHandlerIndices[4];
+extern u8 gReceivedByteCounts[4];
+extern u8 gReceiveLengths[4];
 extern u8 gRandomAdvanceCount;
 
 void operator delete(void *a);

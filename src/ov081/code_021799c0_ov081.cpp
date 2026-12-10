@@ -151,7 +151,7 @@ BOOL UnkStruct_0217b728::AdvanceShrinkCreateThenEnd(s32 a) {
                 scale = 1;
                 if (mCreateRemaining != 0) {
                     mCreateRemaining = mCreateRemaining - 1;
-                    func_ov081_02179b68(mCreateRemaining);
+                    CreateCoinAtOffsetX(mCreateRemaining);
                 } else {
                     RequestEndAndAdjustEntry(mDefeated);
                 }
@@ -307,7 +307,7 @@ void UnkStruct_0217b728::ReactToBlueShellSlide() {
     SetCurrentFunc(&UnkStruct_0217b728::AdvanceShrinkCreateThenEnd, 0);
 }
 
-void ReactiveObject::func_ov081_02179b68(u8 b) {
+void ReactiveObject::CreateCoinAtOffsetX(u8 b) {
     Vector *v3 = &mPos;
     Vector v1 = *v3;
     v1.x = v1.x - 0x8000;

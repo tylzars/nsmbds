@@ -342,10 +342,10 @@ _Z13func_0200a488Pjj kind:function(arm,size=0x40) addr:0x0200a488
 _Z13func_0200a4c8Pjj kind:function(arm,size=0x40) addr:0x0200a4c8
 _Z13func_0200a508jj kind:function(arm,size=0x8c) addr:0x0200a508
 _Z24UpdateInputAndRepeatBitsv kind:function(arm,size=0x150) addr:0x0200a594
-_Z13func_0200a6e4i kind:function(arm,size=0xa0) addr:0x0200a6e4
-_Z13func_0200a784jj kind:function(arm,size=0x90) addr:0x0200a784
-_Z13func_0200a814v kind:function(arm,size=0x1bc) addr:0x0200a814
-_Z13func_0200a9d0v kind:function(arm,size=0x154) addr:0x0200a9d0
+_Z19ReadInputBufferBitsi kind:function(arm,size=0xa0) addr:0x0200a6e4
+_Z28SetActionMasksByButtonLayoutjj kind:function(arm,size=0x90) addr:0x0200a784
+_Z19UpdateSlotInputBitsv kind:function(arm,size=0x1bc) addr:0x0200a814
+_Z13InitSlotInputv kind:function(arm,size=0x154) addr:0x0200a9d0
 _ZN10TargetPath11AdvancePathEP6Vector kind:function(arm,size=0xa0) addr:0x0200ab24
 _ZN10TargetPath9StartPathEP6VectorS1_ii kind:function(arm,size=0xbc) addr:0x0200abc4
 _ZN10TargetPathD1Ev kind:function(arm,size=0x10) addr:0x0200ac80
@@ -1242,8 +1242,8 @@ _Z13func_020232bcP14ReactiveObjectP6Vector kind:function(arm,size=0xc) addr:0x02
 _Z33AllocTextureOffsetFromEndCallbacki kind:function(arm,size=0x20) addr:0x020232c8
 _Z22GetEmitterResourceFilev kind:function(arm,size=0x10) addr:0x020232e8
 _Z22SetEmitterResourceFileP10LoadedFile kind:function(arm,size=0x10) addr:0x020232f8
-_Z13func_02023308v kind:function(arm,size=0x10) addr:0x02023308
-_Z13func_02023318P10LoadedFile kind:function(arm,size=0x10) addr:0x02023318
+_Z26GetMgvsEmitterResourceFilev kind:function(arm,size=0x10) addr:0x02023308
+_Z26SetMgvsEmitterResourceFileP10LoadedFile kind:function(arm,size=0x10) addr:0x02023318
 _Z13func_02023328j kind:function(arm,size=0x24) addr:0x02023328
 _Z13func_0202334cj kind:function(arm,size=0x24) addr:0x0202334c
 _Z13func_02023370v kind:function(thumb,size=0xc) addr:0x02023370
@@ -1664,7 +1664,7 @@ gParentSessionInfoOtherRegion kind:data(any) addr:0x0203ace0
 data_0203ad1c kind:data(any) addr:0x0203ad1c
 data_0203ad6c kind:data(any) addr:0x0203ad6c
 data_0203ade8 kind:data(word[33]) addr:0x0203ade8
-data_0203ae6c kind:data(byte[2]) addr:0x0203ae6c
+gExchangeHandlerMask kind:data(byte[2]) addr:0x0203ae6c
 _ZTV12MessageQueue kind:data(any) addr:0x0203ae70
 _ZTV13ValueExchange kind:data(any) addr:0x0203ae80
 _ZTV17ReservedFourBytes kind:data(any) addr:0x0203ae90

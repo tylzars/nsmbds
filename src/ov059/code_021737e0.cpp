@@ -191,7 +191,7 @@ s32 ObjBellows::TryInitOnCreate() {
     mContactLevel = 0;
     mJointScale = 0x1000;
     mInverseJointScale = 0x1000;
-    SetRenderObjectCallback(func_ov059_02173900);
+    SetRenderObjectCallback(WriteObjBellowsJointScales);
     SetRenderObjectUser(this);
     mCurrentFunc = 0;
     SetCurrentFunc(&ObjBellows::AdvanceStepThenSwitchToContactWait, 0);
@@ -226,7 +226,7 @@ void ObjBellows::SetRenderObjectUser(void *user) {
     mObjBellowsNsbmd.mRenderObject.mPtrUser = user;
 }
 
-void func_ov059_02173900(NNSG3dRS *renderState) {
+void WriteObjBellowsJointScales(NNSG3dRS *renderState) {
     if (renderState->mC[1] == 2) {
         ObjBellows *bellows = (ObjBellows *) renderState->mRenderObj->mPtrUser;
         if (bellows != NULL) {

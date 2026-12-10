@@ -48,10 +48,10 @@ void CourseScene::InitUpperFileIdSetup() {
     if (data_02085a5c != 0) {
         flatIndex = func_0201fbfc(flatIndex);
     }
-    if (flatIndex != data_02085a94) {
+    if (flatIndex != gCurrentFlatItemIndex) {
         s32 splitResult;
         SplitFlatItemIndex(flatIndex, NULL, NULL, &splitResult);
-        data_02085a94 = flatIndex;
+        gCurrentFlatItemIndex = flatIndex;
         data_02085a3c = splitResult;
         func_ov000_020a3114();
     }

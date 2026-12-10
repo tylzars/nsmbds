@@ -97,7 +97,7 @@ struct Unk0208aebc {
     Unk0201c1e4Fn mUnk_40[8];
 };
 
-extern Unk0208aebc data_0208aebc;
+extern Unk0208aebc gLineSnapHandlers;
 
 void SetHandler(s32 a);
 

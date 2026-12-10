@@ -47,8 +47,8 @@ public:
     /* 49c */ Unk02143b04Fn mCurrentFunc;
     /* 4a4 */ Vector mUnk_4a4;
     /* 4b4 */ u8 mUnk_4b4;
-    /* 4b5 */ u8 mUnk_4b5;
-    /* 4b6 */ u8 mUnk_4b6;
+    /* 4b5 */ u8 mHitSideContact;
+    /* 4b6 */ u8 mTimer;
     /* 4b7 */ u8 pad_4b7;
     /* 4b8 */ u8 mIsOutsideEndBounds;
     /* 4b9 */ s8 mCurrentFuncStep;

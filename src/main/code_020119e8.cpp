@@ -277,7 +277,7 @@ void StopSeqIfNoRequestAndSetLoadPending(s32 fadeFrames) {
     if (func_02011df4_inline()) {
         StopSeqAndClearRequest(fadeFrames);
     }
-    data_02088b74 = 1;
+    gIsSlotSeqLoadPending = 1;
 }
 
 BOOL IsCurrentSeqSlotEmpty(void) {
@@ -380,7 +380,7 @@ void ResetHeapLoadSeqListAndGroupZero(u32 *a) {
 void LoadGroupWhenIdDiffers(void) {
     s32 groupId;
 
-    if (data_02088b5c == 0) {
+    if (gIsPlayerHeapCreated == 0) {
         LoadSlotSeqIfPending();
     }
     groupId = gCourseTables[0]->mUnk_1a;
@@ -390,11 +390,11 @@ void LoadGroupWhenIdDiffers(void) {
     if (groupId >= 57) {
         groupId = 0;
     }
-    if (data_02088b60 != groupId) {
+    if (gCurrentGroupId != groupId) {
         func_0204ee14();
         func_0204eda8(groupId);
         SetThreePlayersPlayableSeqCount(GetSlotCount());
-        data_02088b60 = groupId;
+        gCurrentGroupId = groupId;
     }
     func_02012624();
 }
@@ -409,16 +409,16 @@ void LoadSlotSeqIfPending(void) {
     if (data_02085a90 == -2) {
         return;
     }
-    if (data_02088b74 == 0) {
+    if (gIsSlotSeqLoadPending == 0) {
         return;
     }
-    if (data_02088b6c != 0) {
+    if (gIsSlotSeqLoaded != 0) {
         ((void (*)(void)) func_0204ee84)();
     }
     func_0204f194(GetSlotSeqId(gCurrentSlot));
-    data_02088b6c = 1;
-    data_02088b74 = 0;
-    data_02088b60 = 57;
+    gIsSlotSeqLoaded = 1;
+    gIsSlotSeqLoadPending = 0;
+    gCurrentGroupId = 57;
 }
 
 static inline BOOL func_020119e8_inline(void) {
@@ -427,14 +427,14 @@ static inline BOOL func_020119e8_inline(void) {
 
 void CreatePlayerHeapOrLoadSequences(void) {
     func_0204ef04();
-    data_02088b5c = 0;
+    gIsPlayerHeapCreated = 0;
     if (data_02085a90 != -2) {
         if (IsScreenIndexListed(gTileMapView, gCourseTables[2]->mBits) != 0) {
             if (CreatePlayerHeapAndSaveState() != 0) {
-                data_02088b5c = 1;
+                gIsPlayerHeapCreated = 1;
             }
         }
-        if (data_02088b5c == 0) {
+        if (gIsPlayerHeapCreated == 0) {
             func_0204f194(4);
             func_0204f194(28);
             func_0204f194(5);

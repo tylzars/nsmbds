@@ -45,10 +45,10 @@ void CourseScene::InitCourseSetup() {
     u32 params = mCreationParam;
     s32 flatIndex = ((u16 *) &params)[1];
     if (data_02085a5c == 0) {
-        if (flatIndex != data_02085a94) {
+        if (flatIndex != gCurrentFlatItemIndex) {
             s32 itemIndex;
             SplitFlatItemIndex(flatIndex, NULL, NULL, &itemIndex);
-            data_02085a94 = flatIndex;
+            gCurrentFlatItemIndex = flatIndex;
             data_02085a3c = itemIndex;
             func_ov000_020a3114();
             func_0201ec88(flatIndex);

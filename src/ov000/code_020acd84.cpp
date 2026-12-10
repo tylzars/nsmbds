@@ -4829,7 +4829,7 @@ void TileMapView::LoadTileMap() {
     page = (u16 *) func_0204c0c4(0x200);
     MIi_CpuClear16(data_ov000_020c7eac[14], page, 0x200);
     gTilePages[0] = page;
-    LoadTileMapFiles(data_02085a94);
+    LoadTileMapFiles(gCurrentFlatItemIndex);
     if ((u8) (gCourseTables[0]->mBits & 0x20)) {
         CopyTilePageIndicesLeftToRight();
     }

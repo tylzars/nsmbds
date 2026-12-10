@@ -256,7 +256,7 @@ void InitMainScreenVram(void) {
 }
 
 void func_ov000_020a3114(void) {
-    LoadAndSetupCourseTables(data_02085a94, 1);
+    LoadAndSetupCourseTables(gCurrentFlatItemIndex, 1);
     BOOL isLinkSession = gLinkSessionKind != 0;
     if (isLinkSession) {
         ResetPathProgress();
@@ -407,14 +407,14 @@ void CourseScene::AdvanceStartState() {
 
 void CourseScene::AdvanceActiveState() {
     u32 openRequested = 0;
-    if (func_0200a814()) {
+    if (UpdateSlotInputBits()) {
         RequestObjectAndFadeOut(4, 0);
     }
     RefreshTouchState();
     for (s32 slotIndex = 0; slotIndex < 2; slotIndex++) {
         if (mInputClearPending[slotIndex] != 0) {
             mInputClearPending[slotIndex] = 0;
-            data_02087664[slotIndex] = 0;
+            gSlotPressedBits[slotIndex] = 0;
         }
     }
     AdvanceToonTable();
@@ -577,7 +577,7 @@ void CourseScene::AdvanceActiveState() {
         data_ov000_020ca2bc = data_ov000_020ca8c4;
     }
 end:
-    if ((data_02087664[0] & 4) || (data_02087664[1] & 4)) {
+    if ((gSlotPressedBits[0] & 4) || (gSlotPressedBits[1] & 4)) {
         data_02085a80 ^= 1;
     }
 }
@@ -819,7 +819,7 @@ void CourseScene::AdvancePauseMenuState() {
 }
 
 void CourseScene::AdvanceCourseEndState() {
-    func_0200a814();
+    UpdateSlotInputBits();
     RefreshTouchState();
     gCourseFrames += 1;
     mEmitterManagers.AdvanceEmitterManagers();

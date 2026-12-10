@@ -896,15 +896,15 @@ void InitGlobalDefaults(void) {
     gIrqsPerFrame = 1;
     gButtonLayouts[0] = 1;
     gButtonLayouts[1] = 1;
-    func_0200a784(gButtonLayouts[0], 0);
-    func_0200a784(gButtonLayouts[1], 1);
+    SetActionMasksByButtonLayout(gButtonLayouts[0], 0);
+    SetActionMasksByButtonLayout(gButtonLayouts[1], 1);
     gWrapLevel = 0;
     gWrapLimit = 0;
     gCurrentViewLeft = 0;
     gCurrentSlot = 0;
     data_02085a80 = 0;
     gLinkSessionKind = 0;
-    data_02085a94 = 0;
+    gCurrentFlatItemIndex = 0;
     gCurrentGroup = 0;
     gCurrentSubgroup = 0;
     data_02085a3c = 0;
@@ -972,7 +972,7 @@ void ResetFlagsSlotsAndRandom(void) {
         SetSlotPositionAndCopyFlag(i, f, f);
         data_0208b08c[i] = g;
     }
-    data_02085a94 = -1;
+    gCurrentFlatItemIndex = -1;
     SetRandomSeed(&gCountedRandomState, 1);
     gCountedRandomAdvanceCount = 0;
     data_02085a08 = 0;
@@ -995,7 +995,7 @@ s32 gLinkSessionKind;
 u32 gSwapBuffersBit1;
 s32 data_02085a9c;
 s32 gWrapLevel;
-s32 data_02085a94;
+s32 gCurrentFlatItemIndex;
 s32 data_02085a90;
 s32 data_02085a8c;
 u32 gDispcntLayerBits;

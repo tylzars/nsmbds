@@ -177,7 +177,7 @@ void SetFlatItemIndexAndEntryIdFromEntry(CourseEntry *a) {
     u8 v = a->mUnk_09;
 
     if (v == 0) {
-        gFlatItemIndex = data_02085a94;
+        gFlatItemIndex = gCurrentFlatItemIndex;
     } else {
         u32 c = v - 1;
         u32 y = a->mUnk_0a;
@@ -201,7 +201,7 @@ void SetFlatItemIndexAndEntryIdFromEntry(CourseEntry *a) {
 
 void SetFlatItemIndexAndEntryId(u8 entryId, s32 itemHandle) {
     if (itemHandle == 0) {
-        gFlatItemIndex = data_02085a94;
+        gFlatItemIndex = gCurrentFlatItemIndex;
     } else {
         gFlatItemIndex = ComputeFlatItemIndex(gCurrentGroup, gCurrentSubgroup, itemHandle - 1);
     }
@@ -211,7 +211,7 @@ void SetFlatItemIndexAndEntryId(u8 entryId, s32 itemHandle) {
 void func_0201e808(u8 a) {
     data_ov000_020cbfc0[gCurrentSlot] = 2;
     data_ov000_020cbfc4[gCurrentSlot] = a;
-    gFlatItemIndex = data_02085a94;
+    gFlatItemIndex = gCurrentFlatItemIndex;
     data_ov000_020ca8d0 |= 0x400;
 }
 
@@ -378,7 +378,7 @@ void SetupSlotEntryAtPosition(s32 a, s32 b, s32 slot, u8 entranceType, s32 e, u8
     gSlotPositionEntries[slot].mNextCourseNumber = 0;
     gSlotEntries[slot] = &gSlotPositionEntries[slot];
     gSlotEntryIds[slot] = -(slot + 1);
-    gFlatItemIndex = data_02085a94;
+    gFlatItemIndex = gCurrentFlatItemIndex;
 }
 
 u16 GetSlotRectTop(s32 slot) {

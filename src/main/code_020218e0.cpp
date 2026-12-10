@@ -41,12 +41,12 @@ BOOL func_02023328(u32 a) {
     return FALSE;
 }
 
-void func_02023318(LoadedFile *a) {
-    data_0208b518 = a;
+void SetMgvsEmitterResourceFile(LoadedFile *a) {
+    gMgvsEmitterResourceFile = a;
 }
 
-LoadedFile *func_02023308(void) {
-    return data_0208b518;
+LoadedFile *GetMgvsEmitterResourceFile(void) {
+    return gMgvsEmitterResourceFile;
 }
 
 void SetEmitterResourceFile(LoadedFile *a) {
@@ -111,7 +111,7 @@ void UnkStruct_02023180::InitEmitterManagers(s32 a) {
         gFirstMaxParticles = 100;
         gEmitterEntryCount = 30;
         s = 0x8c00;
-        if ((gCourseSetupFlags & 0x40) != 0 && FindSecondResourceRow(data_02085a94) != NULL) {
+        if ((gCourseSetupFlags & 0x40) != 0 && FindSecondResourceRow(gCurrentFlatItemIndex) != NULL) {
             gSecondMaxEmitters = 30;
             gSecondMaxParticles = 200;
             gEmitterEntryCount += 30;
@@ -144,7 +144,7 @@ void UnkStruct_02023180::InitEmitterManagers(s32 a) {
         }
     } else {
         mFirstEmitterManager->mUnk_3c = 0x8000;
-        mFirstResourceFile = func_02023308();
+        mFirstResourceFile = GetMgvsEmitterResourceFile();
     }
     SPLManager_LoadResources(mFirstEmitterManager, (struct ParticleFileHeader *) mFirstResourceFile);
     if (GetMainFunctionIndex() == 0) {
@@ -161,7 +161,7 @@ void UnkStruct_02023180::InitEmitterManagers(s32 a) {
         ResizeHeapBlock((struct Heap *) h, (s32) mFirstResourceFile, v);
     }
     if (GetMainFunctionIndex() == 0 && (gCourseSetupFlags & 0x40) != 0 &&
-        FindSecondResourceRow(data_02085a94) != NULL) {
+        FindSecondResourceRow(gCurrentFlatItemIndex) != NULL) {
         InitSecondEmitterManager();
     }
     gActiveEmitterManager = mFirstEmitterManager;
@@ -185,7 +185,7 @@ const SecondResourceRow *FindSecondResourceRow(s32 flatIndex) {
 
 // Returns the file id of the row for the current flat item index, or 0x6c3 when there is none.
 u32 LookupSecondResourceFileId(void) {
-    const SecondResourceRow *row = FindSecondResourceRow(data_02085a94);
+    const SecondResourceRow *row = FindSecondResourceRow(gCurrentFlatItemIndex);
     if (row != NULL) {
         return row->mFileId;
     }
@@ -917,7 +917,7 @@ u16 gEmitterEntryCount;
 u16 gSecondMaxParticles;
 u32 gEmitterPoolCursor;
 u32 gEmitterPoolEnd;
-LoadedFile *data_0208b518;
+LoadedFile *gMgvsEmitterResourceFile;
 SPLManager *gActiveEmitterManager;
 Unk02021d78C *gEmitterManagers;
 LoadedFile *gEmitterResourceFile;

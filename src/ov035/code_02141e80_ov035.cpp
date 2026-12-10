@@ -165,20 +165,20 @@ BOOL BombMenbo::func_ov035_02142944() {
         }
         mTargetVelocity.x = 0;
         mUnk_4b4 = 0;
-        mUnk_4b5 = 0;
+        mHitSideContact = 0;
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (currentStep != -1) {
         if (mPos.y == mPrevPos.y) {
             ApproachTargetVelocityX();
             mPos.x = mPos.x + mVelocity.x;
             if (mMainTileContact.RefreshSideContactFlags(NULL, 0) != 0) {
-                mUnk_4b5 = 1;
+                mHitSideContact = 1;
                 mVelocity.x = 0;
             }
         }
         mBombMenboNsbmdAndNsbca.mFrameIndexCounter.AdvanceFrame();
         if (mBombMenboNsbmdAndNsbca.mFrameIndexCounter.IsAtEnd() != 0 && mVelocity.x == 0) {
-            if (mUnk_4b5 != 0) {
+            if (mHitSideContact != 0) {
                 SetCurrentFunc(&BombMenbo::AdvanceFlipFacingYawThenEnterState);
             } else if (isOutsideViewX != 0) {
                 if (mFacing != (u8) (((u32) nearestOffsetX & 0x80000000) >> 31)) {
@@ -209,7 +209,7 @@ BOOL BombMenbo::AdvanceFlipFacingYawThenEnterState() {
     } else if (currentStep != -1) {
         mRotation.mAngleY = mRotation.mAngleY + gRotateYawPerCallByFacing[mFacing];
         if (mRotation.mAngleY == gFacingAngleY[mFacing]) {
-            if (mUnk_4b5 != 0) {
+            if (mHitSideContact != 0) {
                 if (data_ov000_020ca294 != 0) {
                     SetCurrentFunc(&BombMenbo::func_ov035_02142944);
                 } else {
@@ -237,7 +237,7 @@ BOOL BombMenbo::func_ov035_02142568() {
         data_ov000_020ca294 = 1;
         mBombMenboNsbmdAndNsbca.StartAnimation(4, 0x40000000, 0x1000, 0);
         mBombMenboNsbmdAndNsbca.mFrameIndexCounter.mFramePosition = 0;
-        mUnk_4b6 = 0x30;
+        mTimer = 0x30;
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (currentStep == -1) {
         data_ov000_020ca294 = 0;
@@ -245,11 +245,11 @@ BOOL BombMenbo::func_ov035_02142568() {
         mBombMenboNsbmdAndNsbca.mFrameIndexCounter.AdvanceFrame();
         if (mBombMenboNsbmdAndNsbca.mFrameIndexCounter.IsAtEnd() != 0) {
             if ((mCreationParam & 1) != 0) {
-                u8 timerValue = mUnk_4b6;
+                u8 timerValue = mTimer;
                 if (timerValue != 0) {
-                    mUnk_4b6 = timerValue - 1;
+                    mTimer = timerValue - 1;
                 } else {
-                    mUnk_4b6 = 0x30;
+                    mTimer = 0x30;
                     mBombMenboNsbmdAndNsbca.mFrameIndexCounter.mFramePosition = 0;
                 }
             } else {
@@ -260,7 +260,7 @@ BOOL BombMenbo::func_ov035_02142568() {
                 if (mPos.x < viewLeft || viewLeft + gViewWidth[ownerSlot] < mPos.x) {
                     isOutsideViewX = 1;
                 }
-                if (mUnk_4b5 != 0) {
+                if (mHitSideContact != 0) {
                     SetCurrentFunc(&BombMenbo::func_ov035_02142944);
                 } else {
                     u8 facingBit;

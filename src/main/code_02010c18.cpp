@@ -15,7 +15,7 @@
 #include "code_0204e924.h"
 #include "main/code_02006b64.h"
 
-extern "C" u16 data_0203ae6c = 1;
+extern "C" u16 gExchangeHandlerMask = 1;
 
 static inline BOOL func_02011058_inline2() {
     return gConnectionState != 0 && gConnectionState != 9;
@@ -27,7 +27,7 @@ static inline BOOL func_02011058_inline() {
 
 void ResetHeapAndLoadFixedSeqs(void) {
     func_0204ef04();
-    data_02088b5c = 0;
+    gIsPlayerHeapCreated = 0;
     if (data_02085a90 != -2) {
         func_0204f194(5);
         func_0204f194(2);
@@ -134,16 +134,16 @@ void InitByteExchange(void) {
     for (j = 0; j < 4; j++) {
         gParticipantMasks[j] = 0;
     }
-    data_0203ae6c = 1;
+    gExchangeHandlerMask = 1;
     for (k = 0; k < 4; k++) {
-        data_02088adc[k].mUnk_00 = 0;
-        data_02088adc[k].mUnk_04 = 0;
+        gExchangeHandlers[k].mReceiveFunc = 0;
+        gExchangeHandlers[k].mUserData = 0;
         for (i = 0; i < 4; i++) {
-            data_02088adc[k].mUnk_08[i] = 0;
+            gExchangeHandlers[k].mBuffers[i] = 0;
         }
     }
-    data_02088a50 = 0;
-    data_02088a4c = 0;
+    gRandomSeedSyncState = 0;
+    gOwnSyncFlags = 0;
     SetRandomSeed(&gByteExchangeRandomState, ComputeLowEntropySeed());
 }
 
@@ -156,13 +156,13 @@ void ResetByteExchange(void) {
         gSendBytes[i] = 0;
     }
     for (j = 0; j < 4; j++) {
-        data_02088a64[j] = 0;
-        data_02088a5c[j] = 0;
-        data_02088a58[j] = 0;
-        data_02088a54[j] = 0;
+        gReceiveLengths[j] = 0;
+        gReceivedByteCounts[j] = 0;
+        gReceiveHandlerIndices[j] = 0;
+        gReceiveStates[j] = 0;
     }
-    data_02088a4c = 0;
-    data_02088a50 = 0;
+    gOwnSyncFlags = 0;
+    gRandomSeedSyncState = 0;
 }
 
 void WriteExchangeBytes(void) {
@@ -179,7 +179,7 @@ void WriteExchangeBytes(void) {
     SetOwnPayloadByte(33, (gReservedMask >> 8) & 0xff);
     SetOwnPayloadByte(34, (gReservedMask >> 16) & 0xff);
     SetOwnPayloadByte(35, (gReservedMask >> 24) & 0xff);
-    SetOwnPayloadByte(41, data_02088a4c);
+    SetOwnPayloadByte(41, gOwnSyncFlags);
 }
 
 void ReadExchangeBytes(void) {
@@ -211,7 +211,7 @@ void ReceiveMessageByte(u32 participant, u32 value) {
     u8 *buffer;
     u32 handlerIndex;
     void (*callback)(u32 participant, u32 value);
-    stateByte = &data_02088a54[participant];
+    stateByte = &gReceiveStates[participant];
     switch (*stateByte) {
         case 0:
             if (value == 0) {
@@ -220,30 +220,30 @@ void ReceiveMessageByte(u32 participant, u32 value) {
             if (value >= 4) {
                 return;
             }
-            if (!(data_0203ae6c & 1 << value)) {
+            if (!(gExchangeHandlerMask & 1 << value)) {
                 return;
             }
-            data_02088a58[participant] = value;
+            gReceiveHandlerIndices[participant] = value;
             (*stateByte)++;
             break;
 
         case 1:
-            data_02088a64[participant] = value;
-            data_02088a5c[participant] = 0;
+            gReceiveLengths[participant] = value;
+            gReceivedByteCounts[participant] = 0;
             (*stateByte)++;
             break;
 
         case 2:
-            buffer = data_02088adc[data_02088a58[participant]].mUnk_08[participant];
+            buffer = gExchangeHandlers[gReceiveHandlerIndices[participant]].mBuffers[participant];
             if (buffer != 0) {
-                buffer[data_02088a5c[participant]] = value;
+                buffer[gReceivedByteCounts[participant]] = value;
             }
-            data_02088a5c[participant]++;
-            if (data_02088a5c[participant] >= data_02088a64[participant]) {
-                handlerIndex = data_02088a58[participant];
-                callback = data_02088adc[handlerIndex].mUnk_00;
+            gReceivedByteCounts[participant]++;
+            if (gReceivedByteCounts[participant] >= gReceiveLengths[participant]) {
+                handlerIndex = gReceiveHandlerIndices[participant];
+                callback = gExchangeHandlers[handlerIndex].mReceiveFunc;
                 if (callback != 0) {
-                    callback(participant, data_02088adc[handlerIndex].mUnk_04);
+                    callback(participant, gExchangeHandlers[handlerIndex].mUserData);
                 }
                 *stateByte = 0;
             }
@@ -252,11 +252,11 @@ void ReceiveMessageByte(u32 participant, u32 value) {
 }
 
 void SetOwnSyncBit(u32 bit) {
-    data_02088a4c = data_02088a4c | (1 << bit);
+    gOwnSyncFlags = gOwnSyncFlags | (1 << bit);
 }
 
 void ClearOwnSyncBit(u32 bit) {
-    data_02088a4c = data_02088a4c & ~(1 << bit);
+    gOwnSyncFlags = gOwnSyncFlags & ~(1 << bit);
 }
 
 BOOL DoesEveryParticipantHaveSyncBit(u32 bit) {
@@ -306,12 +306,12 @@ BOOL AdvanceRandomSeedSync(void) {
 
     isConnected = func_02011058_inline();
     if (!isConnected) {
-        data_02088a50 = 0;
+        gRandomSeedSyncState = 0;
         return 1;
     }
-    switch (data_02088a50) {
+    switch (gRandomSeedSyncState) {
         case 0:
-            data_02088a50 = 1;
+            gRandomSeedSyncState = 1;
         case 1:
             isModeTwo = gConnectionLevel == 2 ? 1 : 0;
             if (!isModeTwo) {
@@ -327,7 +327,7 @@ BOOL AdvanceRandomSeedSync(void) {
                     SetOwnPayloadByte(39, (seedWord >> 24) & 0xff);
                 }
                 SetOwnPayloadByte(40, 1);
-                data_02088a50 = 2;
+                gRandomSeedSyncState = 2;
             }
             break;
         case 2:
@@ -340,11 +340,11 @@ BOOL AdvanceRandomSeedSync(void) {
                 SetRandomSeed(&gByteExchangeRandomState, receivedSeed);
                 gRandomAdvanceCount = 0;
                 SetOwnPayloadByte(40, 0);
-                data_02088a50 = 0;
+                gRandomSeedSyncState = 0;
             }
             break;
     }
-    isDone = data_02088a50 == 0 ? 1 : 0;
+    isDone = gRandomSeedSyncState == 0 ? 1 : 0;
     return isDone;
 }
 
@@ -403,27 +403,27 @@ s32 RegisterExchangeHandler(u8 **buffers, u8 bufferSize, void (*receiveFunc)(u32
     s32 j;
 
     for (i = 1; i < 4; i++) {
-        if (data_0203ae6c & (1 << i)) {
+        if (gExchangeHandlerMask & (1 << i)) {
             continue;
         }
-        data_0203ae6c |= 1 << i;
+        gExchangeHandlerMask |= 1 << i;
         for (j = 0; j < 4; j++) {
-            data_02088adc[i].mUnk_08[j] = buffers[j];
+            gExchangeHandlers[i].mBuffers[j] = buffers[j];
         }
-        data_02088adc[i].mUnk_00 = receiveFunc;
-        data_02088adc[i].mUnk_04 = userData;
-        data_02088adc[i].mUnk_18 = bufferSize;
+        gExchangeHandlers[i].mReceiveFunc = receiveFunc;
+        gExchangeHandlers[i].mUserData = userData;
+        gExchangeHandlers[i].mUnk_18 = bufferSize;
         return i;
     }
     return -1;
 }
 
 void ClearExchangeHandlerSlot(u32 handlerIndex) {
-    data_0203ae6c = data_0203ae6c & ~(1 << handlerIndex);
+    gExchangeHandlerMask = gExchangeHandlerMask & ~(1 << handlerIndex);
 }
 
 BOOL TrySendExchangeMessage(u32 handlerIndex, u32 bufferSize, u8 *c) {
-    if (!(data_0203ae6c & (1 << handlerIndex))) {
+    if (!(gExchangeHandlerMask & (1 << handlerIndex))) {
         return FALSE;
     }
     return gSendQueue.PushMessage(handlerIndex, bufferSize, c);
@@ -469,13 +469,13 @@ inline RandomState::RandomState() {
 u32 gParticipantMasks[4];
 RandomState gByteExchangeRandomState;
 MessageQueue gSendQueue;
-u8 data_02088a58[4];
-Unk02088adc data_02088adc[4];
-u8 data_02088a4c;
-u8 data_02088a50;
-u8 data_02088a64[4];
-u8 data_02088a54[4];
+u8 gReceiveHandlerIndices[4];
+Unk02088adc gExchangeHandlers[4];
+u8 gOwnSyncFlags;
+u8 gRandomSeedSyncState;
+u8 gReceiveLengths[4];
+u8 gReceiveStates[4];
 u32 gReservedMask;
 u8 gRandomAdvanceCount;
 u8 gSendBytes[32];
-u8 data_02088a5c[4];
+u8 gReceivedByteCounts[4];

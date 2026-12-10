@@ -299,14 +299,14 @@ void ResetSoundStateSeqCountAndGroupId(void) {
     ResetSoundState();
     func_02012624();
     SetThreePlayersPlayableSeqCount(1);
-    data_02088b60 = 57;
+    gCurrentGroupId = 57;
 }
 
 void ResetSoundState(void) {
     data_02088b84 = 0;
     gRememberedSeqId = -1;
-    data_02088b6c = 0;
-    data_02088b74 = 1;
+    gIsSlotSeqLoaded = 0;
+    gIsSlotSeqLoadPending = 1;
     gCurrentSeqId = -1;
     data_02088b94[0] = 0;
     gTempoRatio = 0x100;

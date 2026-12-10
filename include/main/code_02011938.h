@@ -3,9 +3,9 @@
 #include "types.h"
 
 struct Unk02088adc {
-    /* 00 */ void (*mUnk_00)(u32 a, u32 b);
-    /* 04 */ u32 mUnk_04;
-    /* 08 */ u8 *mUnk_08[4];
+    /* 00 */ void (*mReceiveFunc)(u32 a, u32 b);
+    /* 04 */ u32 mUserData;
+    /* 08 */ u8 *mBuffers[4];
     /* 18 */ u8 mUnk_18;
     /* 19 */ u8 pad_19[3];
 };

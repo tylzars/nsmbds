@@ -199,7 +199,7 @@ void AdvanceSelectionInput(void) {
     if (gSecondRowValue != flagBefore) {
         gButtonLayouts[0] = gSecondRowValue;
         gSaveCache.mSlotIndexBlock.mButtonLayout = gSecondRowValue;
-        func_0200a784(gSecondRowValue, 0);
+        SetActionMasksByButtonLayout(gSecondRowValue, 0);
     }
 }
 
