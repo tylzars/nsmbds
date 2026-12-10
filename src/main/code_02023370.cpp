@@ -84,7 +84,7 @@ void InitSystemBeforeMainLoop(void) {
     a = ConnectionMB_IsMultiBootChild();
     InitTick();
     GetScaledTick();
-    func_01ffd0b0();
+    NopBeforeResetDisplayRegisters();
     ResetDisplayRegisters();
     PXI_Init();
     InitTouchAndClearSourcePointers();

@@ -20,9 +20,9 @@ s32 TiledPartQuadBar::TryCreateModelsOrLocateTexture() {
 
 void NopPartQuadBarBoundsCallback(void) {}
 
-void func_ov010_020f5834(void) {}
+void NopPartQuadBarUndersideContact(void) {}
 
-void func_ov010_020f5830(void) {}
+void NopPartQuadBarSideContact(void) {}
 
 BOOL TiledPartQuadBar::SetCurrentFunc(Unk021270c8Fn newFunc, s32 handlerArg) {
     if (mCurrentFunc != newFunc) {

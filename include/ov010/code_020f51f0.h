@@ -57,8 +57,8 @@ extern const u32 gIDokanTextureIndices[6];
 extern const u8 gPartQuadBarTextureSourceIndices[56];
 extern const u8 data_ov010_02122630[];
 
-void func_ov010_020f5830(void);
-void func_ov010_020f5834(void);
+void NopPartQuadBarSideContact(void);
+void NopPartQuadBarUndersideContact(void);
 void NopPartQuadBarBoundsCallback(void);
 Process *func_ov010_020f584c(void);
 Process *CreateHiddenBlock(void);

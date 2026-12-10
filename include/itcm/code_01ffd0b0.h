@@ -19,5 +19,5 @@ extern u32 data_01ffd1c0[2];
 s32 func_01ffd524(Process *a, Unk01ffd524FnA b, Unk01ffd524FnA c, Unk01ffd524FnB d);
 void IrqWakeThreads(void);
 void IrqWakeThreadsAndStopOrResetDma(void);
-void func_01ffd0b4(void);
-void func_01ffd0b0(void);
+void IrqWakeThreadsAndWriteScroll(void);
+void NopBeforeResetDisplayRegisters(void);

@@ -380,7 +380,7 @@ gMainLoopStage kind:bss addr:0x0208b534
 gKeyHistory kind:bss(size=0x40) addr:0x0208b538
 gIsSoundEngineReady kind:bss(size=0x1) addr:0x0208b578
 data_0208b57c kind:bss(size=0x4) addr:0x0208b57c
-data_0208b580 kind:bss(size=0x2) addr:0x0208b580
+gBrightnessFadeBgPlttEntry kind:bss(size=0x2) addr:0x0208b580
 data_0208b584 kind:bss(size=0x1) addr:0x0208b584
 data_0208b588 kind:bss(size=0x1) addr:0x0208b588
 data_0208b58c kind:bss(size=0x1) addr:0x0208b58c

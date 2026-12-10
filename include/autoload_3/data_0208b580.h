@@ -2,4 +2,4 @@
 
 #include "types.h"
 
-extern u16 data_0208b580;
+extern u16 gBrightnessFadeBgPlttEntry;

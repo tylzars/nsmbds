@@ -28,7 +28,7 @@ void IrqWakeThreadsAndStopOrResetDma(void) {
     gTileMapView->StopOrResetDmaChannels();
 }
 
-void func_01ffd0b4(void) {
+void IrqWakeThreadsAndWriteScroll(void) {
     u32 *p;
 
     OS_WakeupThread(&data_020859a8);
@@ -38,5 +38,4 @@ void func_01ffd0b4(void) {
     data_ov009_020dbbac->mScrollingBackground.WriteScrollAndTileData();
 }
 
-void func_01ffd0b0(void) {
-}
+void NopBeforeResetDisplayRegisters(void) {}

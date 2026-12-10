@@ -53,8 +53,8 @@ s32 TiledPartQuadBar::TryInitOnCreate() {
             mPos.x += 0x10000;
             mPos.y -= v2;
             mBounds.InitWithBounds(this, -0x10000, v2, 0x10000, -v2, NopPartQuadBarBoundsCallback,
-                                   (BoundsContactFn) func_ov010_020f5834, (BoundsContactFn) func_ov010_020f5830, 0, 0,
-                                   NULL);
+                                   (BoundsContactFn) NopPartQuadBarUndersideContact,
+                                   (BoundsContactFn) NopPartQuadBarSideContact, 0, 0, NULL);
             v2 = (v2 >> 12) << 1;
             mEndBoundsSize.mX = v2;
             mEndBoundsSize.mY = v2;
@@ -81,8 +81,8 @@ s32 TiledPartQuadBar::TryInitOnCreate() {
             mPos.x += 0x8000;
             mPos.y -= v2;
             mBounds.InitWithBounds(this, -0x8000, v2, 0x8000, -v2, NopPartQuadBarBoundsCallback,
-                                   (BoundsContactFn) func_ov010_020f5834, (BoundsContactFn) func_ov010_020f5830, 0, 0,
-                                   NULL);
+                                   (BoundsContactFn) NopPartQuadBarUndersideContact,
+                                   (BoundsContactFn) NopPartQuadBarSideContact, 0, 0, NULL);
             mHalfTileBit = 0x100;
             v2 = (v2 >> 12) << 1;
             mEndBoundsSize.mX = v2;
@@ -101,8 +101,8 @@ s32 TiledPartQuadBar::TryInitOnCreate() {
             mPos.x += v2;
             mPos.y -= 0x10000;
             mBounds.InitWithBounds(this, -v2, 0x10000, v2, -0x10000, NopPartQuadBarBoundsCallback,
-                                   (BoundsContactFn) func_ov010_020f5834, (BoundsContactFn) func_ov010_020f5830, 0, 0,
-                                   NULL);
+                                   (BoundsContactFn) NopPartQuadBarUndersideContact,
+                                   (BoundsContactFn) NopPartQuadBarSideContact, 0, 0, NULL);
             v2 = (v2 >> 12) << 1;
             mEndBoundsSize.mX = v2;
             mEndBoundsSize.mY = v2;
@@ -120,8 +120,8 @@ s32 TiledPartQuadBar::TryInitOnCreate() {
             mPos.x += v2;
             mPos.y -= 0x8000;
             mBounds.InitWithBounds(this, -v2, 0x8000, v2, -0x8000, NopPartQuadBarBoundsCallback,
-                                   (BoundsContactFn) func_ov010_020f5834, (BoundsContactFn) func_ov010_020f5830, 0, 0,
-                                   NULL);
+                                   (BoundsContactFn) NopPartQuadBarUndersideContact,
+                                   (BoundsContactFn) NopPartQuadBarSideContact, 0, 0, NULL);
             mHalfTileBit = 0x100;
             v2 = (v2 >> 12) << 1;
             mEndBoundsSize.mX = v2;

@@ -131,7 +131,7 @@ void func_02004f3c(void) {
     ((void (*)(u32)) OS_EnableInterrupts)(1);
     GX_VBlankIntr(1);
     a = ConnectionMB_IsMultiBootChild();
-    func_01ffd0b0();
+    NopBeforeResetDisplayRegisters();
     ResetDisplayRegisters();
     PM_Init();
     InitBackupAndStoreString((void *) 0xd01, data_02039808);

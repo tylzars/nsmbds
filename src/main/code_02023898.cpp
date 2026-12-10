@@ -27,9 +27,9 @@ void BrightnessFade::UpdateFade() {
         GXx_SetMasterBrightness_(&reg_GX_MASTER_BRIGHT, a);
         GXx_SetMasterBrightness_(&reg_GXS_DB_MASTER_BRIGHT, a);
         if (a <= -16) {
-            FlushCacheRangeOrAll(&data_0208b580, 2);
-            GX_LoadBGPltt(&data_0208b580, 0, 2);
-            GXS_LoadBGPltt(&data_0208b580, 0, 2);
+            FlushCacheRangeOrAll(&gBrightnessFadeBgPlttEntry, 2);
+            GX_LoadBGPltt(&gBrightnessFadeBgPlttEntry, 0, 2);
+            GXS_LoadBGPltt(&gBrightnessFadeBgPlttEntry, 0, 2);
         }
     }
 }
@@ -109,4 +109,4 @@ void BlendBrightnessFade::UpdateFade() {
 }
 #pragma thumb off
 
-u16 data_0208b580;
+u16 gBrightnessFadeBgPlttEntry;

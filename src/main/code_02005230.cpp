@@ -195,7 +195,7 @@ void func_02005a60(void) {
 
 void func_02005a38(void) {
     OS_DisableInterrupts_IrqAndFiq();
-    OS_SetIrqFunction(1, (void (*)(u32)) func_01ffd0b4);
+    OS_SetIrqFunction(1, (void (*)(u32)) IrqWakeThreadsAndWriteScroll);
     func_01ffa600();
 }
 
