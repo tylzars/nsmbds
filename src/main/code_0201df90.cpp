@@ -382,7 +382,7 @@ void SetupSlotEntryAtPosition(s32 a, s32 b, s32 slot, u8 entranceType, s32 e, u8
 }
 
 u16 GetSlotRectTop(s32 slot) {
-    if (gSlotEntries[slot]->mContainingRectId == 255) {
+    if (gSlotEntries[slot]->mContainingRectId == COURSE_ENTRY_CONTAINING_RECT_ID_NONE) {
         return 0xffff;
     }
     RectRecord *rect = FindRectById(gSlotEntries[slot]->mContainingRectId, 0);
@@ -393,7 +393,7 @@ u16 GetSlotRectTop(s32 slot) {
 }
 
 u16 GetSlotRectBottom(s32 slot) {
-    if (gSlotEntries[slot]->mContainingRectId == 255) {
+    if (gSlotEntries[slot]->mContainingRectId == COURSE_ENTRY_CONTAINING_RECT_ID_NONE) {
         return 0xffff;
     }
     RectRecord *rect = FindRectById(gSlotEntries[slot]->mContainingRectId, 0);
@@ -404,7 +404,7 @@ u16 GetSlotRectBottom(s32 slot) {
 }
 
 u16 GetSlotRectLeft(s32 slot) {
-    if (gSlotEntries[slot]->mContainingRectId == 255) {
+    if (gSlotEntries[slot]->mContainingRectId == COURSE_ENTRY_CONTAINING_RECT_ID_NONE) {
         return 0xffff;
     }
     RectRecord *rect = FindRectById(gSlotEntries[slot]->mContainingRectId, 0);
@@ -415,7 +415,7 @@ u16 GetSlotRectLeft(s32 slot) {
 }
 
 u16 GetSlotRectRight(s32 slot) {
-    if (gSlotEntries[slot]->mContainingRectId == 255) {
+    if (gSlotEntries[slot]->mContainingRectId == COURSE_ENTRY_CONTAINING_RECT_ID_NONE) {
         return 0xffff;
     }
     RectRecord *rect = FindRectById(gSlotEntries[slot]->mContainingRectId, 0);
@@ -430,7 +430,7 @@ s32 GetSlotSeqId(s32 slot) {
     if (t) {
         return gSeqIdOverride;
     }
-    if (gSlotEntries[slot]->mContainingRectId == 255) {
+    if (gSlotEntries[slot]->mContainingRectId == COURSE_ENTRY_CONTAINING_RECT_ID_NONE) {
         return 0;
     }
     RectRecord *rect = FindRectById(gSlotEntries[slot]->mContainingRectId, 0);

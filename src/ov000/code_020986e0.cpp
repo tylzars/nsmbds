@@ -2202,11 +2202,11 @@ void ReactiveObject::ReactToNetAttackContact() {
     SlotPlayer *p = GetObjectBySlot(mOwnerSlot);
     mCollider.RemoveFromColliderList();
     mFacing = mContactSide;
-    if (p->mNetAttackChainCount < 10) {
+    if (p->mNetAttackChainCount < SLOT_PLAYER_STATE_NET_ATTACK_CHAIN_COUNT_INCREMENT_LIMIT) {
         p->mNetAttackChainCount++;
     }
-    if (p->mNetAttackChainCount > 8) {
-        p->mNetAttackChainCount = 8;
+    if (p->mNetAttackChainCount > SLOT_PLAYER_STATE_NET_ATTACK_CHAIN_COUNT_CLAMP) {
+        p->mNetAttackChainCount = SLOT_PLAYER_STATE_NET_ATTACK_CHAIN_COUNT_CLAMP;
     }
     u32 r = p->mNetAttackChainCount;
     if (mScoreKind == 0) {

@@ -5501,7 +5501,7 @@ void TileMapView::ResetSlotScreen(s32 b) {
     d = GetBg2EntryOrFirst(GetRectBg2BackgroundId(gSlotEntries[b]->mContainingRectId))->mScreenIndex;
     mBg2Screens[b].mScreenIndex = d;
     f = (gHorizontalScrolls[b].mMainScroll >> 12) - 0x80;
-    if (d == 0xff00) {
+    if (d == BACKGROUND_ENTRY_SCREEN_INDEX_MIRROR) {
         f = f + mMirrorWidth;
     }
     f &= 0xfff0;
