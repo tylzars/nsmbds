@@ -897,7 +897,7 @@ BOOL WorldMap::TryCreateModelsOrLocateTexture() {
     }
     for (index = 0; index < 5; index++) {
         if (mMapDragonNsbmd[index].InitModelRenderObject(FindSlotFileData(FILE_MAP_MAP_DRAGON_NSBMD), 0, 0) == 0) {
-            return 0;
+            return FALSE;
         }
         if (mMapDragonNsbca[index].InitAnimationObjectAndCounter(func_02019948_inline(&mMapDragonNsbmd[index]),
                                                                  FindSlotFileData(FILE_MAP_MAP_DRAGON_NSBCA), 0,
@@ -2113,9 +2113,9 @@ BOOL WorldMap::AdvancePathReveal() {
             mPathRevealIndex = mPathRevealIndex + 1;
             s32 worldIndex = gSaveCache.mWorldIndex;
             if (gPathRevealAlphas[mPathRevealIndex] != 0) {
-                for (s32 a = 0; a < gCurrentPathCount; a++) {
-                    if ((u8) (gSaveCache.mSecondEntryFlags.mFlagsByEntry[worldIndex][(u8) a] & 0x20) != 0) {
-                        mPathAlphas[a] = gPathRevealAlphas[mPathRevealIndex];
+                for (s32 i = 0; i < gCurrentPathCount; i++) {
+                    if ((u8) (gSaveCache.mSecondEntryFlags.mFlagsByEntry[worldIndex][(u8) i] & 0x20) != 0) {
+                        mPathAlphas[i] = gPathRevealAlphas[mPathRevealIndex];
                     }
                 }
             } else {
@@ -2154,9 +2154,9 @@ void WorldMap::AdvanceRemoveKinoko() {
             if (mTimer != 0) {
                 return;
             }
-            for (s32 a = 0; a < 8; a++) {
-                if ((mKinokoFlags[a] & 4) != 0) {
-                    u8 nodeKind = gCurrentNodes[gCurrentKinokoPositions[a].mNodeIndex].mKind;
+            for (s32 i = 0; i < 8; i++) {
+                if ((mKinokoFlags[i] & 4) != 0) {
+                    u8 nodeKind = gCurrentNodes[gCurrentKinokoPositions[i].mNodeIndex].mKind;
                     s32 emitterSetIndex = -1;
                     if (nodeKind == 0) {
                         emitterSetIndex = gSaveCache.mFirstEntryFlags.mFlagsByEntry[gSaveCache.mWorldIndex][0] & 3;
@@ -2165,7 +2165,7 @@ void WorldMap::AdvanceRemoveKinoko() {
                     }
                     if (emitterSetIndex >= 0) {
                         for (s32 emitterIndex = 0; emitterIndex < 3; emitterIndex++) {
-                            CreateEmitterAt(gKinokoEmitterKinds[emitterSetIndex][emitterIndex], &mKinokoPos[a]);
+                            CreateEmitterAt(gKinokoEmitterKinds[emitterSetIndex][emitterIndex], &mKinokoPos[i]);
                         }
                     }
                 }
@@ -2186,13 +2186,13 @@ void WorldMap::AdvanceRemoveKinoko() {
             mCurveScale.x = 0;
             mCurveScale.y = 0;
             mCurveScale.z = 0;
-            for (s32 b = 0; b < 8; b++) {
-                u8 flags = mKinokoFlags[b];
+            for (s32 i = 0; i < 8; i++) {
+                u8 flags = mKinokoFlags[i];
                 if ((flags & 4) != 0) {
                     if ((flags & 8) != 0) {
-                        mKinokoFlags[b] = 0;
+                        mKinokoFlags[i] = 0;
                     } else {
-                        mKinokoFlags[b] = flags & ~1;
+                        mKinokoFlags[i] = flags & ~1;
                     }
                 }
             }
@@ -2474,9 +2474,9 @@ void WorldMap::AdvanceRemoveDragon() {
                 CreateEmitterAt(1, &mDragonPos[mDragonIndex]);
                 CountSecondHighBitsAndCombineFlags();
                 mDragonVisible[mDragonIndex] = 0;
-                for (s32 a = 0; a < 2; a++) {
-                    mRevealObjects[a].mObjectId = 0;
-                    mRevealObjects[a].mUnk_04 = 0;
+                for (s32 i = 0; i < 2; i++) {
+                    mRevealObjects[i].mObjectId = 0;
+                    mRevealObjects[i].mUnk_04 = 0;
                 }
                 mUnk_2220 = 60;
                 mStep = WORLD_MAP_REMOVE_DRAGON_STEP_UPDATE_REVEAL_OBJECTS;
@@ -3027,10 +3027,10 @@ void WorldMap::RefreshRoamingKindAndEnableHandlers() {
     s32 courseIndex = gSaveCache.mCourseIndex;
     u8 roamingKind = 0xff;
     s32 i = 0;
-    u8(*c)[2] = gCurrentRoamingEntries;
+    u8(*roamingEntries)[2] = gCurrentRoamingEntries;
     for (; i < 2; i++) {
         if ((u8) courseIndex == gSaveCache.mRoamingEntries.mEntries[worldIndex][i][0]) {
-            roamingKind = c[i][1];
+            roamingKind = roamingEntries[i][1];
         }
     }
     data_ov008_020ee3a8 = roamingKind;
@@ -3233,14 +3233,14 @@ static inline void func_ov008_020d2264_inline(Vector *vector, WorldObject *world
 void WorldMap::DrawWindow(s32 windowScale) {
     Vector position;
     Vector scale;
-    s32 b;
+    s32 windowScaleY;
     WorldObject *cameraObject = gCameraObject;
     position.x = 0;
     position.y = 0;
     position.z = -0x10000;
     scale.x = ((s64) mWindowScaleAndAlpha.x * windowScale + 0x800 >> 12);
-    b = (s64) mWindowScaleAndAlpha.y * windowScale + 0x800 >> 12;
-    scale.y = b;
+    windowScaleY = (s64) mWindowScaleAndAlpha.y * windowScale + 0x800 >> 12;
+    scale.y = windowScaleY;
     scale.z = 0x1000;
     MtxFx43 *matrix;
     matrix = &gScratchMatrix;

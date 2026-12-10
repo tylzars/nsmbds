@@ -290,22 +290,31 @@ s32 LaneBridgeScene::AdvanceOnExecute() {
                         s32 particleSlot;
                         for (particleSlot = 0; particleSlot < 128; particleSlot++) {
                             if (mParticles[particleSlot].mIsActive != 1) {
-                                u32 l = AdvanceRandomState(&gTickSeededRandomState.mStateWord);
-                                u32 m = AdvanceRandomState(&gTickSeededRandomState.mStateWord);
-                                s32 n = data_02080304[((s32) ((m >> 16 & 0x7fff) << 15 >> 16) >> 4) * 2 + 1];
-                                s32 o = ((u16) ((l >> 16 & 0x7fff) * 2) >> 4) * 2;
-                                s32 p = data_02080304[o + 1];
-                                s32 q = data_02080304[o];
+                                u32 firstRandom = AdvanceRandomState(&gTickSeededRandomState.mStateWord);
+                                u32 secondRandom = AdvanceRandomState(&gTickSeededRandomState.mStateWord);
+                                s32 tableScale =
+                                    data_02080304[((s32) ((secondRandom >> 16 & 0x7fff) << 15 >> 16) >> 4) * 2 + 1];
+                                s32 tableIndex = ((u16) ((firstRandom >> 16 & 0x7fff) * 2) >> 4) * 2;
+                                s32 tableValueX = data_02080304[tableIndex + 1];
+                                s32 tableValueY = data_02080304[tableIndex];
                                 mParticles[particleSlot].mPos.mX =
-                                    (s32) ((s64) n * (s32) ((s64) p * 0x8000 + 0x800 >> 12) + 0x800 >> 12);
+                                    (s32) ((s64) tableScale * (s32) ((s64) tableValueX * 0x8000 + 0x800 >> 12) +
+                                               0x800 >>
+                                           12);
                                 mParticles[particleSlot].mPos.mY =
-                                    (s32) ((s64) n * (s32) ((s64) q * 0x8000 + 0x800 >> 12) + 0x800 >> 12);
+                                    (s32) ((s64) tableScale * (s32) ((s64) tableValueY * 0x8000 + 0x800 >> 12) +
+                                               0x800 >>
+                                           12);
                                 mParticles[particleSlot].mPos.mX += mFigurePositions[laneIndex].mX;
                                 mParticles[particleSlot].mPos.mY += mFigurePositions[laneIndex].mY;
                                 mParticles[particleSlot].mVelocity.mX =
-                                    (s32) ((s64) n * (s32) ((s64) p * 0x1000 + 0x800 >> 12) + 0x800 >> 12);
+                                    (s32) ((s64) tableScale * (s32) ((s64) tableValueX * 0x1000 + 0x800 >> 12) +
+                                               0x800 >>
+                                           12);
                                 mParticles[particleSlot].mVelocity.mY =
-                                    (s32) ((s64) n * (s32) ((s64) q * 0x1000 + 0x800 >> 12) + 0x800 >> 12);
+                                    (s32) ((s64) tableScale * (s32) ((s64) tableValueY * 0x1000 + 0x800 >> 12) +
+                                               0x800 >>
+                                           12);
                                 mParticles[particleSlot].mVelocity.mY -= 1024;
                                 mParticles[particleSlot].mIsActive = 1;
                                 mParticles[particleSlot].mAgeFrames = 0;
@@ -552,13 +561,13 @@ void LaneBridgeScene::SetupLayout() {
     OpenButton(14, 128, 96, 1, -1, 16);
     mStartTimer = 60;
     mState = 1;
-    s32 p;
-    for (p = 0; p < 4; p++) {
-        mWrongFigureShownFrames[p] = 0;
-        mWrongFigureFrameIndex[p] = 0;
-        mLaneMissed[p] = 0;
-        mCorrectFigureShownFrames[p] = 0;
-        mCorrectFigureFrameIndex[p] = 0;
+    s32 perLaneIndex;
+    for (perLaneIndex = 0; perLaneIndex < 4; perLaneIndex++) {
+        mWrongFigureShownFrames[perLaneIndex] = 0;
+        mWrongFigureFrameIndex[perLaneIndex] = 0;
+        mLaneMissed[perLaneIndex] = 0;
+        mCorrectFigureShownFrames[perLaneIndex] = 0;
+        mCorrectFigureFrameIndex[perLaneIndex] = 0;
     }
     mUnk_36c0 = 0;
     mResultTimer = 0;
@@ -596,19 +605,19 @@ void LaneBridgeScene::ShuffleLanesAndResetTokens() {
             mTokenLanes[swapIndex] = swappedLane;
         }
     } else {
-        u8 d[4];
-        u8 c[4];
-        s32 e = 1;
+        u8 newLaneUsed[4];
+        u8 previousLaneUsed[4];
+        s32 repeatShuffle = 1;
         s32 f;
         for (f = 0; f < 4; f++) {
-            c[f] = 0;
+            previousLaneUsed[f] = 0;
         }
         for (f = 0; f < mTokenCount; f++) {
-            c[mTokenLanes[f]] = 1;
+            previousLaneUsed[mTokenLanes[f]] = 1;
         }
         do {
-            for (s32 g = 0; g < 4; g++) {
-                d[g] = 0;
+            for (s32 laneIndex = 0; laneIndex < 4; laneIndex++) {
+                newLaneUsed[laneIndex] = 0;
             }
             for (s32 h = 0; h < 4; h++) {
                 mTokenLanes[h] = h;
@@ -619,20 +628,20 @@ void LaneBridgeScene::ShuffleLanesAndResetTokens() {
                 mTokenLanes[j] = mTokenLanes[k];
                 mTokenLanes[k] = tokenLane;
             }
-            for (s32 m = 0; m < mTokenCount; m++) {
-                d[mTokenLanes[m]] = 1;
+            for (s32 tokenIndex = 0; tokenIndex < mTokenCount; tokenIndex++) {
+                newLaneUsed[mTokenLanes[tokenIndex]] = 1;
             }
             if (mSolvedCount == 0) {
-                e = 0;
+                repeatShuffle = 0;
             } else {
-                for (s32 n = 0; n < 4; n++) {
-                    if (d[n] != c[n]) {
-                        e = 0;
+                for (s32 laneIndex = 0; laneIndex < 4; laneIndex++) {
+                    if (newLaneUsed[laneIndex] != previousLaneUsed[laneIndex]) {
+                        repeatShuffle = 0;
                         break;
                     }
                 }
             }
-        } while (e == 1);
+        } while (repeatShuffle == 1);
     }
     for (s32 i = 0; i < 4; i++) {
         mTokenStartTimers[i] = i * gLayouts[mLayoutIndex].mTokenStartGapSeconds * 60;
@@ -934,8 +943,9 @@ BOOL LaneBridgeScene::TryStepToken(s32 tokenIndex, s32 direction) {
         mTokenInkIds[tokenIndex] = mInkMap[cellX][cellY];
         mTokens[tokenIndex].mX = cellX;
         mTokens[tokenIndex].mY = cellY - 192;
-        s32 f = 500 * (mTokens[tokenIndex].mY + 212) / (mBottomY + 212);
-        StartSoundAndSetupTracks(NCS_SE_MGS_TURN1, 6, 0, f, ComputeSoundPanFromFixedX(mTokens[tokenIndex].mX << 12));
+        s32 soundPitch = 500 * (mTokens[tokenIndex].mY + 212) / (mBottomY + 212);
+        StartSoundAndSetupTracks(NCS_SE_MGS_TURN1, 6, 0, soundPitch,
+                                 ComputeSoundPanFromFixedX(mTokens[tokenIndex].mX << 12));
         return TRUE;
     }
     return FALSE;
@@ -1132,19 +1142,19 @@ void LaneBridgeScene::AdvanceBridgeDrawing() {
                 mBridgeSecondPoint.mY = -1;
                 return;
             }
-            u8 s;
+            u8 neighbourInk;
             if (mBridgeFirstPoint.mX < mBridgeSecondPoint.mX) {
-                s = (mInkMap[mBridgeSecondPoint.mX] + mBridgeSecondPoint.mY)[536];
-                if (s == 0) {
-                    s = (mInkMap[mBridgeFirstPoint.mX] + mBridgeFirstPoint.mY)[-152];
+                neighbourInk = (mInkMap[mBridgeSecondPoint.mX] + mBridgeSecondPoint.mY)[536];
+                if (neighbourInk == 0) {
+                    neighbourInk = (mInkMap[mBridgeFirstPoint.mX] + mBridgeFirstPoint.mY)[-152];
                 }
             } else {
-                s = (mInkMap[mBridgeSecondPoint.mX] + mBridgeSecondPoint.mY)[-152];
-                if (s == 0) {
-                    s = (mInkMap[mBridgeFirstPoint.mX] + mBridgeFirstPoint.mY)[536];
+                neighbourInk = (mInkMap[mBridgeSecondPoint.mX] + mBridgeSecondPoint.mY)[-152];
+                if (neighbourInk == 0) {
+                    neighbourInk = (mInkMap[mBridgeFirstPoint.mX] + mBridgeFirstPoint.mY)[536];
                 }
             }
-            if (s == 0) {
+            if (neighbourInk == 0) {
                 CancelStroke();
                 mIsWritingInk = 1;
                 DrawLine(trimmedFirst.mX, trimmedFirst.mY, trimmedSecond.mX, trimmedSecond.mY, mLineColor, 1);
