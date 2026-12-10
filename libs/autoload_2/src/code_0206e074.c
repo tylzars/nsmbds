@@ -17,20 +17,15 @@
 #include "code_01ff8548.h"
 #include "code_01ff8378.h"
 #include "code_0206dfdc.h"
+#include "code_0206e048.h"
+#include "code_0206ef70.h"
+#include "code_0206f3bc.h"
 
 extern void func_02000b44(u32 a);
 extern void HaltWithRegisters(void);
-extern void CARD_CheckEnabled(void);
-extern void CARDi_SetRomOp(u32 a, u32 b);
 struct OSThreadQueue;
-extern void MI_StopDma(u32 a);
 extern u32 OS_GetDTCMAddress(void);
 extern void DC_WaitWriteBufferEmpty(void);
-extern void CARDi_TaskThread(void *arg);
-extern void CARDi_OnFifoRecv(u32 tag, u32 data, s32 err);
-extern s32 CARDi_ReadFromCache(CARDRomStat *romStat);
-extern void CARDi_CheckPulledOutCore(u32 id);
-extern void CARD_InitPulledOutCallback(void);
 
 void CARDi_SetCardDma(void) {
     CARDiCommon *const d = &cardi_common;

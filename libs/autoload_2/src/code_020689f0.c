@@ -1,6 +1,5 @@
 #include "code_020689f0.h"
-
-extern void PXI_InitFifo(void);
+#include "code_02068ad8.h"
 
 void PXI_Init(void) {
     PXI_InitFifo();

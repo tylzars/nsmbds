@@ -3,21 +3,17 @@
 #include "code_0206e074.h"
 #include "code_0206605c.h"
 #include "code_02064dd8.h"
-
-extern void OS_InitArena(void);
-extern void PXI_Init(void);
-extern void OS_InitArenaEx(void);
-extern void OS_InitIrqTable(void);
-extern void OS_SetIrqStackChecker(void);
-extern void OS_InitException(void);
-extern void MI_Init(void);
-extern void OS_InitVAlarm(void);
-extern void OSi_InitVramExclusive(void);
-extern void OS_InitThread(void);
-extern void OS_InitReset(void);
-extern void CTRDG_Init(void);
-extern void PM_Init(void);
-extern void OS_InitLock(void);
+#include "code_02066084.h"
+#include "code_020689f0.h"
+#include "code_02063fd4.h"
+#include "code_02063b4c.h"
+#include "code_020663e4.h"
+#include "code_020674bc.h"
+#include "code_020664bc.h"
+#include "code_020668a4.h"
+#include "code_0207c918.h"
+#include "code_0206d1cc.h"
+#include "code_02064120.h"
 
 void *OS_AllocFromArenaLo(OSArenaId id, u32 size, u32 align) {
     u32 d = (u32) OS_GetArenaLo(id);

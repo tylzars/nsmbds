@@ -9,16 +9,11 @@
 #include "code_02066e98.h"
 
 extern void SetAndMovePlayerVolume(s32 a, s32 b);
-extern s32 NNS_SndArcPlayerStartSeq(void *handle, s32 seqNo);
-extern void NNS_SndMain(void);
-extern s32 NNS_SndArcLoadGroup(s32 groupNo, void *heap);
-extern s32 NNS_SndArcLoadSeq(u32 a, void *b);
-extern void NNS_SndCaptureCreateThread(s32 a);
-extern s32 NNS_SndCaptureStartOutputEffect(void *buffer, void *bufSize, s32 type);
-extern void NNS_SndInit(void);
-extern s32 NNS_SndArcPlayerSetup(void *heap);
 
 #include "autoload_3/data_0208fb98.h"
+#include "code_0205f7fc.h"
+#include "code_0205d1b0.h"
+#include "code_0206054c.h"
 extern char *data_02085304;
 extern s32 data_02085308;
 extern s32 data_0208530c;

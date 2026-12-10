@@ -5,8 +5,8 @@
 #include "registers.h"
 #include "code_0205339c.h"
 #include "code_02055710.h"
+#include "code_020533dc.h"
 
-extern void SPLUtil_DrawXYPlane(s32 texCoordU, s32 texCoordV, s32 centerX, s32 centerY);
 extern const s16 data_02080304[];
 
 static inline void func_02052a8c_inline(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f) {

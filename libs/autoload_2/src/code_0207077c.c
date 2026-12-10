@@ -1,8 +1,6 @@
 #include "code_0207077c.h"
 #include "code_0206f9e4.h"
-
-extern s32 WMi_CheckStateEx(s32 a, ...);
-extern s32 WMi_SendCommandDirect(void *data, u32 length);
+#include "code_0206f558.h"
 
 s32 WM_StartScan(void (*a)(void *), Unk0207077c *b) {
     Unk0207077cM m;

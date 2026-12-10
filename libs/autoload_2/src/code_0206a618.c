@@ -2,9 +2,9 @@
 #include "code_02069af8.h"
 #include "code_02060510.h"
 
-extern u32 FSi_SendCommand(FSFile *file, u32 command);
 #include "autoload_3/data_020960e0.h"
 #include "autoload_3/data_020960e4.h"
+#include "code_02069ca0.h"
 
 u32 FSi_FindPath(FSFile *dir, const u8 *path, FileCommandData *fileID, FileCommandData *dirPos) {
     FileCommandData e;

@@ -5,15 +5,12 @@
 #include "code_02072230.h"
 #include "code_02072498.h"
 
-extern s32 WBT_CallPacketRecvHook(Unk02072498 *a, s32 b, u8 *c, s32 d);
-extern s32 MBi_CommChangeParentStateCallbackOnly(s32 a, s32 b, s32 c);
-extern s32 MBi_CommParentSendMsg(u32 a, u16 b);
-extern s32 MBi_CommParentSendDLFileInfo(void);
-extern s32 MBi_CommParentSendBlock(void);
-
 #include "autoload_3/data_02097660.h"
 #include "autoload_3/data_02097664.h"
 #include "autoload_3/data_02097ec8.h"
+#include "code_020729fc.h"
+#include "code_02075688.h"
+#include "code_02074b6c.h"
 extern Unk0207495c *data_0209804c;
 
 s32 data_02085740 = 1;

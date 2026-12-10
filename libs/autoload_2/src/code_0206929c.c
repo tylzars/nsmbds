@@ -1,10 +1,6 @@
 #include "code_0206929c.h"
 #include "code_020696d0.h"
-
-extern s32 FSi_TranslateCommand(FSFile *file, u32 command);
-extern s32 FSi_SeekDirDirect(FSFile *dir, u32 id);
-extern s32 FSi_StrNICmp(const u8 *str1, const u8 *str2, u32 len);
-extern void FSi_ReadTable(FSiSyncReadParam *param, void *dst, u32 len);
+#include "code_02068ad8.h"
 
 s32 FSi_ReadDirCommand(FSFile *dir) {
     struct FSDirEntry *e;

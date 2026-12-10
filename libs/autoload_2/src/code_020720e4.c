@@ -4,9 +4,7 @@
 #include "code_02065cb0.h"
 
 #include "autoload_3/data_020975e0.h"
-
-extern s32 WMi_CheckStateEx(s32 a, ...);
-extern s32 WMi_SendCommand(u32 id, u16 paramNum, ...);
+#include "code_0206f558.h"
 
 s32 WM_SetGameInfo(void (*callback)(void *), void *userGameInfo, u32 userGameInfoSize, u32 ggid, u16 tgid, u8 attr) {
     s32 r;

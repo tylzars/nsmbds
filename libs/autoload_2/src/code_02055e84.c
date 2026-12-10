@@ -1,6 +1,5 @@
 #include "code_02055e84.h"
-
-extern s32 Abs(s32 a);
+#include "code_0207cecc.h"
 
 u32 NNS_FndGetAllocatableSizeForExpHeapEx(NNSFndHeapHandle heap, s32 alignment) {
     u32 d;

@@ -13,18 +13,14 @@
 #include "autoload_3/data_02098084.h"
 #include "code_02070ccc.h"
 #include "code_02077340.h"
+#include "code_0207012c.h"
 
 extern void _Z17HaltWithRegistersv(void);
-extern void OS_ExitThread(void);
 extern void DC_WaitWriteBufferEmpty(void);
 extern s32 WM_SetMPDataToPortEx(void (*a)(void *), void *b, void *c, s32 d, u16 e, u16 f, u16 g);
 extern void MB_CountGameInfoLifetime(void (*a)(s32, s32, s32), s32 b);
-extern u32 MB_RecvGameInfoBeacon(u32 a, u16 b, void *c);
-extern void MB_InitRecvGameInfoStatus(void);
-extern void MBi_SetBeaconRecvStatusBuffer(void *a);
 
 extern Unk0207b190 data_020848d4;
-extern u16 WM_GetAllowedChannel(void);
 
 u8 *MBi_SetRecvBufferFromParent(MBCommParentBlockHeader *a, u8 *b) {
     a->mType = *b++;

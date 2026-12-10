@@ -9,9 +9,9 @@
 #include "code_02060510.h"
 #include "code_0206c170.h"
 
-extern void PXI_Init(void);
 #include "autoload_3/data_020961b0.h"
 #include "autoload_3/data_020961d0.h"
+#include "code_020689f0.h"
 
 void PM_PrependPreSleepCallback(PMSleepCallbackInfo *info) {
     PMi_PrependList(&PMi_PreSleepCallbackList, info);

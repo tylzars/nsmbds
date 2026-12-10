@@ -7,10 +7,8 @@
 #include "code_01ffa438.h"
 #include "code_0206f3bc.h"
 #include "code_020711a0.h"
-
-extern u32 CountSetBits(u32 a);
-extern s32 WMi_CheckStateEx(s32 a, ...);
-extern u16 WM_GetAID(void);
+#include "code_0207cd98.h"
+#include "code_0206f558.h"
 
 s32 WM_EndKeySharing(WMDataSharingInfo *a) {
     return WM_EndDataSharing(a);

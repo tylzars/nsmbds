@@ -10,10 +10,10 @@
 #include "code_01ffa438.h"
 #include "code_02070944.h"
 #include "autoload_3/data_02098090.h"
+#include "code_020689fc.h"
+#include "code_02064050.h"
+#include "code_02064120.h"
 extern void WaitByLoop(s32 a);
-extern s32 PXI_SendWordByFifo(s32 a, u32 b, s32 c);
-extern u16 OS_ReadOwnerOfLockWord(OSLockWord *lockp);
-extern s32 OS_TryLockCartridge(u16 lockID);
 extern s32 OS_UnLockCartridge(u16 a);
 
 void CTRDGi_ChangeLatestAccessCycle(Unk0207c89c *a) {

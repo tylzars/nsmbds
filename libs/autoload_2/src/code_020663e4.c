@@ -2,7 +2,7 @@
 
 #include "autoload_3/data_0209450c.h"
 #include "autoload_3/data_020945a0.h"
-extern u32 OS_GetConsoleType(void);
+#include "code_02065778.h"
 extern void OSi_ExceptionHandler(void);
 
 void OSi_SetTimerReserved(u32 timerNum) {

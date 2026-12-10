@@ -6,9 +6,8 @@
 #include "autoload_3/data_02094248.h"
 #include "autoload_3/data_02094264.h"
 #include "code_0206f53c.h"
+#include "code_020640f0.h"
 
-extern void OSi_AllocateCartridgeBus(void);
-extern void OSi_FreeCartridgeBus(void);
 extern void WaitByLoop(s32 a);
 extern u32 OS_DisableInterrupts_IrqAndFiq(void);
 extern u32 OS_RestoreInterrupts_IrqAndFiq(u32 a);

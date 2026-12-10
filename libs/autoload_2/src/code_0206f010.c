@@ -8,13 +8,12 @@
 #include "autoload_3/data_02096260.h"
 #include "code_0206dfdc.h"
 #include "code_0206e074.h"
+#include "code_020689fc.h"
+#include "code_0206f3bc.h"
 
 extern void OS_SpinWait(u32 a);
 extern void DC_WaitWriteBufferEmpty(void);
-extern s32 PXI_IsCallbackReady(s32 a, s32 b);
-extern s32 PXI_SendWordByFifo(s32 a, u32 b, s32 c);
 extern void WaitByLoop(s32 a);
-extern void CARDi_PulledOutCallback(u32 a, u32 b, s32 c);
 
 void CARDi_CheckPulledOutCore(u32 id) {
     volatile u32 b;

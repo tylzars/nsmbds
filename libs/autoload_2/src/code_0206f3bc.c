@@ -4,11 +4,11 @@
 #include "code_01ffa438.h"
 
 #include "autoload_3/data_02096b40.h"
+#include "code_020689f0.h"
+#include "code_0206f37c.h"
 extern Unk0206f480 *wm9buf;
 
 extern void HaltWithRegisters(void);
-extern void PXI_Init(void);
-extern void CARD_TerminateForPulledOut(void);
 
 u16 WM_GetAID(void) {
     u16 a;

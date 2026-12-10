@@ -5,10 +5,10 @@
 
 extern Unk0206d6dc rtcWork;
 #include "autoload_3/data_02096238.h"
+#include "code_0206de50.h"
+#include "code_020689f0.h"
+#include "code_020689fc.h"
 
-extern BOOL RTCi_ReadRawTimeAsync(void);
-extern void PXI_Init(void);
-extern s32 PXI_IsCallbackReady(s32 a, s32 b);
 extern void RtcCommonCallback(s32 data, u32 err, s32 c);
 
 void RTC_Init(void) {

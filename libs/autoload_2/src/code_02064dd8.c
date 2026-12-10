@@ -9,13 +9,12 @@ extern u8 data_027e0000[];
 #include "autoload_3/data_02094248.h"
 #include "autoload_3/data_02094264.h"
 #include "code_01ff8548.h"
+#include "code_02065a28.h"
 extern OSThread data_02094384;
 extern u8 data_02094444[200];
 
 struct OSThreadQueue;
-extern void OSi_RescheduleThread(void);
 extern void HaltWithRegisters(void);
-extern void OSi_UnlockAllMutex(OSThread *thread);
 
 void OSi_InsertThreadToList(OSThread *thread) {
     OSThread *b;

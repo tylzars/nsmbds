@@ -7,15 +7,14 @@
 #include "code_0207a674.h"
 #include "code_02065cb0.h"
 #include "code_02063ff8.h"
+#include "code_020689f0.h"
+#include "code_020689fc.h"
+#include "code_02066a60.h"
 
 extern void CpuSet(void *a, void *b, u32 c);
-extern void PXI_Init(void);
-extern s32 PXI_IsCallbackReady(s32 a, s32 b);
-extern void MI_DmaCopy16(u32 dmaNo, const void *src, void *dest, u32 size);
 extern void WaitByLoop(s32 a);
 extern void DC_FlushAll(void);
 extern void HaltWithRegisters(void);
-extern void CTRDGi_SendtoPxi(u32 a);
 
 Unk020980c0 data_020980c0 __attribute__((aligned(32)));
 u16 CTRDGi_Work[2];

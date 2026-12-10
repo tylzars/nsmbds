@@ -9,13 +9,13 @@
 extern Unk02098048 *p_mbi_param;
 #include "autoload_3/data_02098080.h"
 #include "code_0207a674.h"
+#include "code_02070158.h"
+#include "code_020798c4.h"
 extern u16 mbi_life_frame;
 extern u16 mbi_life_cam;
 extern u16 mbi_life_mp;
 extern u16 mbi_life_table_no;
 
-extern s32 WM_SetIndCallback(s32 callback);
-extern void MBi_ParentCallback(WirelessMessage *a);
 extern void HaltWithRegisters(void);
 
 void MBi_InitTaskThread(Unk02098080 *a, u32 b) {

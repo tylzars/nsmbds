@@ -14,39 +14,11 @@
 #include "autoload_3/data_02093784.h"
 #include "autoload_3/data_02093c74.h"
 #include "autoload_3/data_02093c5c.h"
+#include "code_0205d4b0.h"
 
-extern void NNS_SndArcSetFileAddress(u32 fileId, void *address);
-extern void *NNS_SndArcGetFileAddress(u32 fileId);
-extern s32 NNS_SndArcReadFile(u32 fileId, void *buffer, u32 size, s32 offset);
-extern s32 NNS_SndArcGetFileSize(u32 fileId);
-extern void *NNS_SndArcGetGroupInfo(s32 groupNo);
-extern void *NNS_SndArcGetPlayerInfo(s32 playerNo);
-extern void *NNS_SndArcGetWaveArcInfo(s32 waveArcNo);
-extern void *NNS_SndArcGetBankInfo(s32 bankNo);
-extern void *NNS_SndArcGetSeqArcInfo(s32 seqArcNo);
-extern void *NNS_SndArcGetSeqInfo(s32 seqNo);
-extern void *NNS_SndArcGetCurrent(void);
 struct NNSSndHeap;
-extern s32 LoadSingleWaves(SNDWaveArc *waveArc, SNDBankData *bank, u32 waveArcNo, u32 fileId, void *heap);
-extern void WaveArcTableDisposeCallback(void *mem, s32 size, void *data1, u32 data2);
-extern void WaveArcDisposeCallback(void *mem, s32 size, void *data1, u32 data2);
-extern void BankDisposeCallback(void *mem, s32 size, void *data1, u32 data2);
-extern void SeqDisposeCallback(void *mem, s32 size, void *data1, u32 data2);
-extern void NNS_SndPlayerSetPlayableSeqCount(s32 index, s32 seqCount);
-extern void NNS_SndPlayerSetAllocatableChannel(s32 index, s32 channels);
-extern s32 NNS_SndPlayerCreateHeap(s32 index, void *heap, s32 size);
-extern void NNS_SndStrmFreeChannel(NNSSndStrm *a);
-extern void NNS_SndStrmStop(NNSSndStrm *a);
 typedef struct NNSSndSeqPlayer NNSSndSeqPlayer;
 typedef struct NNSSndHandle NNSSndHandle;
-extern NNSSndSeqPlayer *NNSi_SndPlayerAllocSeqPlayer(NNSSndHandle *handle, s32 index, s32 priority);
-extern void *NNSi_SndPlayerAllocHeap(s32 index, NNSSndSeqPlayer *seq);
-extern void NNSi_SndPlayerFreeSeqPlayer(NNSSndSeqPlayer *seq);
-extern void NNSi_SndPlayerStartSeq(NNSSndSeqPlayer *seq, const void *data, u32 offset, const void *bank);
-extern void NNS_SndPlayerSetInitialVolume(NNSSndHandle *handle, s32 volume);
-extern void NNS_SndPlayerSetChannelPriority(NNSSndHandle *handle, s32 priority);
-extern void NNS_SndPlayerSetSeqArcNo(NNSSndHandle *handle, s32 archive, s32 index);
-extern void NNS_SndPlayerSetSeqNo(NNSSndHandle *handle, s32 number);
 
 void ForceStopStrm_(Unk0205f7fcP *player) {
     OS_LockMutex(&data_02093c5c);

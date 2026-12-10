@@ -14,14 +14,11 @@
 #include "code_020659f8.h"
 #include "autoload_3/data_02093550.h"
 #include "autoload_3/data_020934c4.h"
-extern s32 SND_GetCurrentCommandTag(void);
-extern void NNS_SndFreeAlarm(s32 alarm);
-extern void SND_StopTimer(u32 a, u32 b, u32 c, u32 d);
-extern void SND_StartTimer(u32 a, u32 b, u32 c, u32 d);
-extern u32 SND_FlushCommand(u32 flags);
-extern void SND_WaitForCommandProc(u32 a);
-extern u16 SND_CalcChannelVolume(s32 dB);
-extern void SND_SetChannelVolume(u32 a, s32 b, s32 c);
+#include "code_02067ce0.h"
+#include "code_02067510.h"
+#include "code_02067e84.h"
+#include "code_02067df4.h"
+#include "code_02068474.h"
 
 void NNS_SndStrmFreeChannel(NNSSndStrm *a) {
     if (a->mChBitMask != 0) {

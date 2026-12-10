@@ -1,9 +1,8 @@
 #include "code_02067330.h"
 #include "code_01ffa438.h"
+#include "code_01ff8494.h"
+#include "code_01ffa358.h"
 #include "registers.h"
-
-extern void MIi_CheckAnotherAutoDMA(u32 a, u32 b);
-extern void MIi_CheckDma0SourceAddress(u32 a, const void *b, u32 c, u32 d);
 
 void MIi_CardDmaCopy32(u32 dmaNo, const void *src, void *dest, u32 size) {
     vu32 *channel;

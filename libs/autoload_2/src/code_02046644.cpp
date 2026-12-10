@@ -70,6 +70,7 @@ u16 *data_02085208[6] = {&gMultiBootParentState.mUnk_02, &gMultiBootParentState.
 #include "autoload_3/data_0208fae0.h"
 #include "autoload_3/data_0208b8e0.h"
 #include "autoload_3/data_0208c7c0.h"
+#include "main/code_02005230.h"
 
 
 
@@ -910,10 +911,6 @@ u16 func_0204afdc(void) {
 }
 
 extern "C" s32 _u32_div_f(s32 a, s32 b);
-extern void HaltWithRegisters(void);
-extern void WBT_End(void);
-extern void WBT_SetOwnAid(u32 a);
-extern s32 WBT_AidbitmapToAid(s32 a);
 
 static inline void func_02047f30_inline(void *a) {
     if (a) {
@@ -1048,11 +1045,6 @@ s16 func_0204ac4c(u16 a) {
     return 0;
 }
 
-extern u32 WBT_MpParentSendHook(u8 *a, s32 b);
-extern u32 WBT_MpChildSendHook(u8 *a, s32 b);
-extern void WBT_MpParentRecvHook(u8 *a, s32 b, s32 c);
-extern void WBT_MpChildRecvHook(u8 *a, s32 b);
-extern s32 WBT_SetPacketSize(s32 a, s32 b);
 
 BOOL func_0204abc0(void) {
     data_0208b828 = 0;
@@ -1279,7 +1271,6 @@ void StartMultiBootParentAndRegisterFile(const u8 **a, u16 b) {
 }
 
 
-extern void MB_EndToIdle(void);
 
 BOOL TryRegisterMultiBootFile(const u8 **a) {
     FSFile f;
@@ -1672,13 +1663,8 @@ s32 FSi_ReadMemoryCore(FSArchive *a, void *b, u32 c, u32 d) {
     return 0;
 }
 
-extern s32 WM_StepDataSharing(WMDataSharingInfo *dsInfo, void *sendData, void *receiveData);
 
 
-extern s32 MB_CommIsBootable(s32 a);
-extern void MB_DisconnectChild(u32 a);
-extern s32 MB_StartParent(u16 a);
-extern u32 MB_SetParentCommParam(s32 sendDataSize, s32 maxChildren);
 
 s32 ReloadRomArchiveWriteCallback(FSArchive *a, const void *b, u32 c, u32 d) {
     return 1;
@@ -2563,7 +2549,6 @@ void StartParentBlockSession(u16 a, void (*b)(s32 a), void *(*c)(void *, s32, vo
     OS_RestoreInterrupts(h);
 }
 
-extern void OS_GetMacAddress(void *a);
 
 void func_02048120(u16 a, void (*b)(s32 a), void *(*c)(void *, s32, void *), void *d) {
     u32 e;
@@ -3171,8 +3156,6 @@ u32 ConnectionMB_IsMultiBootChild(void) {
     return SYSTEM_WORK->mWmBootBuf.mBootType == 2;
 }
 
-extern u32 CARD_GetBackupTotalSize(void);
-extern void CARD_LockBackup(u16 lockId);
 
 u32 IsMultiBootParentActive(void) {
     return gMultiBootParentActive;

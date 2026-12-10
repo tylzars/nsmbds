@@ -14,14 +14,8 @@
 #include "autoload_3/data_02092bbc.h"
 #include "autoload_3/data_02092be0.h"
 #include "autoload_3/data_02093044.h"
-
-extern void NNSi_SndCaptureBeginSleep(void);
-extern void NNSi_SndPlayerMain(void);
-extern void NNSi_SndCaptureMain(void);
-extern void NNSi_SndArcStrmMain(void);
-extern void SND_Init(void);
-extern void NNSi_SndCaptureInit(void);
-extern void NNSi_SndPlayerInit(void);
+#include "code_0206054c.h"
+#include "code_02067b0c.h"
 
 void PlayerHeapDisposeCallback(Unk0205d6e4B *a) {
     NNSSndSeqPlayer *n;

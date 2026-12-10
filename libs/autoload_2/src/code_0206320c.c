@@ -7,19 +7,8 @@
 #include "autoload_3/data_02094248.h"
 #include "autoload_3/data_02094264.h"
 #include "code_02062530.h"
-
-extern void MI_WaitDma(u32 a);
-extern void MI_DmaCopy32(u32 dmaNo, const void *src, void *dest, u32 size);
-extern void MI_DmaCopy16(u32 dmaNo, const void *src, void *dest, u32 size);
-extern u32 GX_ResetBankForSubBGExtPltt(void);
-extern void *G2S_GetBG0CharPtr(void);
-extern void *G2S_GetBG0ScrPtr(void);
-extern void *G2S_GetBG2ScrPtr(void);
-extern void *G2S_GetBG3ScrPtr(void);
-extern void *G2_GetBG1CharPtr(void);
-extern void *G2_GetBG1ScrPtr(void);
-extern void *G2_GetBG2ScrPtr(void);
-extern void *G2_GetBG3ScrPtr(void);
+#include "code_01ffa358.h"
+#include "code_02061d7c.h"
 
 void GXS_LoadBG0Scr(const void *src, u32 offset, u32 size) {
     u8 *p = G2S_GetBG0ScrPtr();

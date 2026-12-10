@@ -1,10 +1,10 @@
 #include "code_02065f2c.h"
+#include "code_02065778.h"
 
 extern s32 OSi_MainExArenaEnabled;
 extern u8 data_027e0000[];
 extern void SDK_SYS_STACKSIZE(void);
 extern void SDK_IRQ_STACKSIZE(void);
-extern u32 OS_GetConsoleType(void);
 
 void *OS_GetInitArenaHi(s32 id) {
     switch (id) {

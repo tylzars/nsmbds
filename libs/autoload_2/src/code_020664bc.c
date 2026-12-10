@@ -15,15 +15,13 @@ extern volatile u64 OSi_TickCounter;
 #include "autoload_3/data_020945b4.h"
 #include "autoload_3/data_020945c0.h"
 #include "autoload_3/data_020945d4.h"
+#include "code_02063b4c.h"
+#include "code_0206dfbc.h"
+#include "code_020689fc.h"
+#include "code_020689f0.h"
+#include "code_020663e4.h"
 
 extern void HaltWithRegisters(void);
-extern void OSi_EnterTimerCallback(s32 timerNo, u32 callback, s32 arg);
-extern void CARD_LockRom(u16 a);
-extern void MI_StopDma(u32 a);
-extern s32 PXI_SendWordByFifo(s32 a, u32 b, s32 c);
-extern s32 PXI_IsCallbackReady(s32 a, s32 b);
-extern void PXI_Init(void);
-extern void OSi_SetTimerReserved(u32 timerNum);
 
 void OS_InitReset(void) {
     if (OSi_IsInitReset != 0) {

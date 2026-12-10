@@ -17,7 +17,6 @@
 extern Unk0209804c *data_0209804c;
 extern Unk02097edc *mbrsp;
 extern void AutoloadCallback(void);
-extern void MBi_InitCache(void *a);
 #include "autoload_3/data_02097ec8.h"
 #include "autoload_3/data_02097ecc.h"
 #include "code_02077340.h"
@@ -28,16 +27,8 @@ extern u32 MBi_defaultLoadSegList[];
 
 extern void MIi_CpuClearFast(u32 data, void *destp, u32 size);
 extern void DC_WaitWriteBufferEmpty(void);
-extern u32 MBi_SendMP(u32 a, s32 b, s32 c);
 extern void HaltWithRegisters(void);
 extern s32 _u32_div_f(s32 a, s32 b);
-extern s32 MBi_GetGgid(void);
-extern u16 MBi_GetTgid(void);
-extern u8 MBi_GetAttribute(void);
-extern void MB_SendGameInfoBeacon(s32 a, u16 b, s32 c);
-extern s32 MBi_IsStarted(void);
-extern s32 MBi_IsTaskAvailable(void);
-extern void MBi_InitTaskInfo(void *a);
 
 extern Unk02076718L data_020848bc[];
 Unk02076718L *data_0208574c = data_020848bc;

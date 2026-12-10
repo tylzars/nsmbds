@@ -6,11 +6,9 @@
 #include "autoload_3/data_02094610.h"
 #include "autoload_3/data_020960e0.h"
 #include "code_02068474.h"
+#include "code_02067c20.h"
+#include "code_0206808c.h"
 extern void OS_SpinWait(u32 a);
-extern u32 SNDi_GetFinishedCommandTag(void);
-extern void InitPXI(void);
-extern SNDCommand *SND_AllocCommand(u32 a);
-extern void SND_PushCommand(SNDCommand *command);
 
 void SND_CommandInit(void) {
     SNDCommand *c;

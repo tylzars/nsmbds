@@ -3,10 +3,9 @@
 #include "code_01ff8378.h"
 #include "code_02060510.h"
 
-extern u32 FSi_GetPackedName(const u8 *name, s32 nameLen);
-
 #include "autoload_3/data_020960e0.h"
 #include "autoload_3/data_020960e4.h"
+#include "code_02069ca0.h"
 
 FSArchive *FS_FindArchive(const u8 *name, s32 nameLen) {
     OSIntrMode e;

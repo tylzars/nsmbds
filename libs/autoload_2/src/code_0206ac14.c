@@ -5,11 +5,10 @@
 #include "code_02065cb0.h"
 #include "code_01ffa438.h"
 #include "code_0206b1a8.h"
+#include "main/code_02007f70.h"
+#include "code_0206b208.h"
 
-extern s32 FSi_GetOverlayBinarySize(FSOverlayInfo *info);
-extern void HaltWithRegisters(void);
 extern void MIi_UncompressBackward(u8 *a);
-extern void DGT_Hash2CalcHmac(u8 *digest, const u8 *binPtr, u32 binLen, const u8 *keyPtr, s32 keyLen);
 
 extern Unk0206ac14 *data_020986cc;
 extern Unk0206ae18 OverlaySignatures[];

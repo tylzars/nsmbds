@@ -1,11 +1,11 @@
 #include "code_02066084.h"
 #include "code_02065e18.h"
 #include "code_02065e40.h"
+#include "code_02065f2c.h"
+#include "code_02065778.h"
 
 extern s32 OSi_Initialized;
 extern s32 OSi_MainExArenaEnabled;
-extern void *OS_GetInitArenaHi(s32 id);
-extern u32 OS_GetConsoleType(void);
 extern void OS_SetProtectionRegion1(u32 a);
 extern void OS_SetProtectionRegion2(u32 a);
 

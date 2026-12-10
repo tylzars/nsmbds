@@ -7,12 +7,10 @@
 #include "autoload_3/data_020961d0.h"
 #include "autoload_3/data_02096210.h"
 #include "code_02064dd8.h"
-
-extern void PMi_WaitBusy(void);
-extern s32 PMi_Lock(void);
-extern void PMi_DummyCallback(u32 result, void *arg);
-extern void PXI_Init(void);
-extern s32 PXI_IsCallbackReady(s32 a, s32 b);
+#include "code_0206d674.h"
+#include "code_0206d66c.h"
+#include "code_020689f0.h"
+#include "code_020689fc.h"
 
 void PMi_CallCallbackAndUnlock(u32 result) {
     PMCallback cb;

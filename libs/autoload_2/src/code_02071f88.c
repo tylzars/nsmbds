@@ -1,8 +1,6 @@
 #include "code_02071f88.h"
 #include "code_0206f9e4.h"
-
-extern s32 WMi_CheckStateEx(s32 a, ...);
-extern s32 WMi_SendCommandDirect(void *data, u32 length);
+#include "code_0206f558.h"
 
 s32 WM_MeasureChannel(void (*a)(void *), s32 b, s32 c, s32 d, u16 e) {
     Unk02071f88 m;

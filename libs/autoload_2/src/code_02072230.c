@@ -4,15 +4,6 @@
 #include "code_02072fc4.h"
 #include "code_02072498.h"
 
-extern void AdvanceRequestId(void);
-extern u32 GetRequestId(void);
-extern s16 WBT_GetOwnPacketLength(void);
-extern s16 WBT_GetPeerPacketLength(void);
-extern s32 WriteBlockCountRequestPacket(u8 *a, s32 b, u8 c, u32 d, u32 e);
-extern s32 WriteBlockDataRequestPacket(u8 *a, s32 b, u8 c, u32 d, u32 e);
-extern s32 WriteBlockNodeRequestPacket(u8 *a, s32 b, u8 c, u32 d, u32 e);
-extern s32 WriteBytesPacket(u8 *a, s32 b, u8 c, const void *d, u8 e);
-
 s32 WBTi_SwitchNextCommand(Unk02072230 *a, void *b, s32 unused) {
     s32 r;
     s32 i;

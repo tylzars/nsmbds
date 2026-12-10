@@ -1,8 +1,7 @@
 #include "code_02060e68.h"
 #include "registers.h"
 #include "autoload_3/data_02094248.h"
-
-extern u32 GX_GetSizeOfX_(u32 a);
+#include "code_02060eb0.h"
 
 u32 GX_GetSizeOfTexPltt(void) {
     return GX_GetSizeOfX_(data_02094248.mUnk_0a);

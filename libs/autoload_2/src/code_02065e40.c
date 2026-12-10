@@ -1,8 +1,7 @@
 #include "code_02065e40.h"
+#include "code_02065778.h"
 
 extern u32 OSi_MainExArenaEnabled;
-
-extern u32 OS_GetConsoleType(void);
 
 void *OS_GetInitArenaLo(u32 id) {
     switch (id) {

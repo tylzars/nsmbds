@@ -5,8 +5,7 @@
 #include "autoload_3/data_02094240.h"
 #include "autoload_3/data_02094248.h"
 #include "code_02060e68.h"
-
-extern void OSi_UnlockVram(u16 bank, u16 lockId);
+#include "code_020668a4.h"
 
 void GX_SetBankForOBJ(s32 obj) {
     data_02094248.mUnk_00 = ~obj & (data_02094248.mUnk_00 | data_02094248.mUnk_04);

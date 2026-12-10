@@ -1,9 +1,6 @@
 #include "code_02057a8c.h"
 #include "code_02063b4c.h"
 
-extern void GX_BeginLoadTex(void);
-extern void GX_EndLoadTex(void);
-
 void NNS_G3dTexLoad(NNSG3dResTex *pTex, BOOL execBeginEnd) {
     u32 c;
     u32 d;

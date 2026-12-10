@@ -2,8 +2,6 @@
 #include "code_0206f9e4.h"
 #include "code_02065cb0.h"
 
-extern s32 WMi_CheckInitialized(void);
-
 u16 WM_GetLinkLevel(void) {
     Unk0206f9e4 *w;
 

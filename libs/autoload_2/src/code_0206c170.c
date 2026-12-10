@@ -3,10 +3,10 @@
 #include "code_02068ad8.h"
 #include "code_0206b7b8.h"
 
-extern void PXI_Init(void);
 extern void HaltWithRegisters(void);
 #include "autoload_3/data_02096170.h"
 #include "autoload_3/data_02096174.h"
+#include "code_020689f0.h"
 
 void TPi_TpCallback(u32 tag, u32 data, u32 err) {
     u32 f;

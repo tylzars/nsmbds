@@ -11,12 +11,11 @@
 
 #include "autoload_3/data_020961d0.h"
 #include "code_0206d1cc.h"
+#include "code_0207c918.h"
+#include "code_0206d05c.h"
 
 extern void OS_SpinWait(u32 a);
-extern s32 CTRDG_IsExisting(void);
 extern void OS_Halt(void);
-extern u32 PM_SetBackLight(u32 target, u32 sw);
-extern s32 PMi_SendSleepStart(u32 trigger, u16 keyIntrData);
 
 static inline u32 func_0206ccf0_inline(void) {
     return SYSTEM_WORK->mVblankCount;

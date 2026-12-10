@@ -10,20 +10,20 @@
 #include "autoload_3/data_0208b690.h"
 #include "registers.h"
 #include "code_0205339c.h"
+#include "code_0206c170.h"
 
 extern "C" {
+
+#include "main/code_02005230.h"
 
 extern const Unk02044444 data_02080224 = {0xff, 0xff, 0, 0};
 extern const MtxFx43 data_0208022c;
 extern const s16 data_02080304[];
 
-void HaltWithRegisters(void);
 void MTX_Scale43_(MtxFx43 *dst, s32 scaleX, s32 scaleY, s32 scaleZ);
 void MTX_RotZ43_(MtxFx43 *dst, s32 sinVal, s32 cosVal);
 void MTX_RotY43_(MtxFx43 *dst, s32 sinVal, s32 cosVal);
 void MTX_RotX43_(MtxFx43 *dst, s32 sinVal, s32 cosVal);
-u32 TP_GetLatestIndexInAuto(void);
-void TP_Init(void);
 
 }
 

@@ -15,12 +15,9 @@ extern Unk0209804c *data_0209804c;
 extern Unk02098060 data_02098060;
 #include "autoload_3/data_02098040.h"
 #include "code_02070ccc.h"
+#include "code_02066a60.h"
 
-extern void MBi_CheckWmErrcode(u16 a, s32 b);
-extern u32 MBi_IsSendEnabled(void);
-extern u32 MBi_CommEnd(void);
 extern void HaltWithRegisters(void);
-extern void MI_DmaCopy16(u32 dmaNo, const void *src, void *dest, u32 size);
 
 extern u16 data_0208576c[];
 u16 mbi_life_table_no __attribute__((aligned(4))) = 0xffff;

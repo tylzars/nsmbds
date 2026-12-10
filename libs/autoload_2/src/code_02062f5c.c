@@ -6,11 +6,9 @@
 #include "autoload_3/data_02094264.h"
 #include "code_02062530.h"
 #include "code_0205803c.h"
-
-extern s32 FX_Div(s32 a, s32 b);
-extern s32 FX_GetDivResult(void);
-extern s64 FX_GetDivResultFx64c(void);
-extern void MI_WaitDma(u32 a);
+#include "code_01ffc968.h"
+#include "code_01ffc808.h"
+#include "code_01ffa358.h"
 
 void GXS_EndLoadBGExtPltt(void) {
     if (data_02085714 != -1) {

@@ -13,11 +13,9 @@
 extern Unk0209804c *data_0209804c;
 #include "autoload_3/data_02097ec8.h"
 #include "code_0207a13c.h"
+#include "code_02072fc4.h"
 
 extern void HaltWithRegisters(void);
-extern void MBi_calc_sendblock(u32 a);
-extern s32 MBi_get_blockinfo(Unk02074b6cO *a, Unk02074b6cA *b, u32 c, Unk02074b6cE *d);
-extern s32 MBi_BlockHeaderEnd(s32 a, u16 b, void *c);
 
 u8 data_02085748 = 0xff;
 

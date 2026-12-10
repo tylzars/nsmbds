@@ -4,12 +4,6 @@
 #include "code_02064dd8.h"
 #include "code_0207d184.h"
 
-extern s32 fflush(FILE *stream);
-extern void ConvertNewlinesNop(u8 *a, u32 *b);
-extern void ExitViaSwi(void);
-extern void RunListNodeCallbacks(void);
-extern s32 raise(s32 a);
-
 #include "autoload_3/data_02098290.h"
 #include "autoload_3/data_02098180.h"
 
@@ -17,6 +11,9 @@ extern s32 raise(s32 a);
 #include "autoload_3/data_02094264.h"
 #include "autoload_3/data_020982b0.h"
 #include "autoload_3/data_020982d4.h"
+#include "code_0207d1b8.h"
+#include "code_0207e53c.h"
+#include "code_0207f730.h"
 FILE data_02085780[3] = {{0,
                           0,
                           1,

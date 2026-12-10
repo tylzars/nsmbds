@@ -5,13 +5,12 @@
 #include "code_02070ccc.h"
 #include "code_02074b6c.h"
 #include "code_02078f50.h"
+#include "code_02077340.h"
+#include "code_0207a13c.h"
 
 extern Unk02078f50 *p_mbi_param;
 extern Unk0209804c *data_0209804c;
 
-extern void MBi_CheckWmErrcode(u16 a, s32 b);
-extern void MBi_OnInitializeDone(void);
-extern u32 MBi_IsSendEnabled(void);
 extern void HaltWithRegisters(void);
 extern void OS_SpinWait(u32 a);
 

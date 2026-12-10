@@ -22,10 +22,9 @@
 #include "code_0205803c.h"
 #include "code_0205a094.h"
 #include "code_02055adc.h"
-
-extern void NNS_G3dGeFlushBuffer(void);
-extern s32 G3X_GetClipMtx(void *a);
-extern void NNS_G3dGetCurrentMtx(void *pos, void *vec);
+#include "code_020625d8.h"
+#include "code_02061d7c.h"
+#include "code_020580c4.h"
 
 extern s32 data_027e01a8[];
 
@@ -66,11 +65,6 @@ void NNS_G3dMdlSetMdlLightEnableFlagAll(NNSG3dResMdl *a, u32 b) {
     }
 }
 
-extern s32 G3X_GetVectorMtx(void *dest);
-extern void G3_MultMtx33(const void *mtx);
-extern void G3_MultMtx43(const void *mtx);
-extern void G3_LoadMtx43(const void *mtx);
-
 void NNS_G3dMdlSetMdlPolygonModeAll(NNSG3dResMdl *a, u32 b) {
     u32 i;
 
@@ -78,9 +72,6 @@ void NNS_G3dMdlSetMdlPolygonModeAll(NNSG3dResMdl *a, u32 b) {
         NNS_G3dMdlSetMdlPolygonMode(a, i, b);
     }
 }
-
-extern void G3X_Init(void);
-extern void NNS_G3dGlbInit(void);
 
 extern void (*NNS_G3dSendTexSRT_FuncArray[])(Unk02059950T *a);
 extern void *(*data_02085338)(u32 a, u32 b, u32 c);

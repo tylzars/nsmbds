@@ -6,8 +6,6 @@
 #include "autoload_3/data_0208fe88.h"
 #include "code_01ffbcac.h"
 
-extern void MTX_RotAxis43(MtxFx43 *dst, const Vec3 *vec, s32 sinVal, s32 cosVal);
-
 void SPLEmitter_EmitChildren(ParticleInstance *ptcl, Unk020536b0Owner *emtr, ParticleList *list) {
     ParticleInstance *e;
     Unk020536b0Info *d;

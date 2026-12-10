@@ -4,8 +4,8 @@
 
 #include "autoload_3/data_020945f4.h"
 #include "code_02064dd8.h"
-extern void SND_CommandInit(void);
-extern void SND_AlarmInit(void);
+#include "code_02068128.h"
+#include "code_02068374.h"
 
 void SND_Init(void) {
     if (data_020945f4 != 0) {

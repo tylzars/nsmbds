@@ -8,9 +8,7 @@
 #include "code_0207d1b8.h"
 #include "code_02056714.h"
 #include "code_02055adc.h"
-
-extern void NNSi_FndInitHeapHead(NNSFndHeapHandle heap, u32 signature, void *heapStart, void *heapEnd, u16 optFlag);
-extern void FS_ReleaseArchiveName(FSArchive *archive);
+#include "code_02055ce4.h"
 
 u32 ArchiveLoadFromMemory(NNSFndArchive *archive, const u8 *name, void *header) {
     Unk02056aecA *d;

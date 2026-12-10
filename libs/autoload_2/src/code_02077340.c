@@ -30,29 +30,17 @@ extern Unk02098048 *p_mbi_param;
 extern Unk0209804c *data_0209804c;
 #include "autoload_3/data_02098040.h"
 #include "code_02075688.h"
+#include "code_02070158.h"
+#include "code_020798c4.h"
 extern Unk02098060 data_02098060;
 extern u16 *data_02085764;
 
-extern void MB_DeleteRecvGameInfoWithoutBssdesc(s32 entryIndex);
-extern void MBi_LockScanTarget(s32 a);
-extern void MBi_CheckSeqNoFixed(s32 a);
-extern void MBi_CheckSeqNoVolat(s32 a);
-extern void MBi_InvalidateGameInfoBssID(u8 *a);
-extern void MBi_RecvVolatBeacon(s32 entryIndex);
-extern void MBi_RecvFixedBeacon(s32 a);
-extern void MBi_UnlockScanTarget(void);
-extern void MB_DeleteRecvGameInfo(s32 a);
-extern u16 MBi_calc_cksum(const u16 *data, s32 byteCount);
 extern s32 WM_SetGameInfo(void (*callback)(void *), void *userGameInfo, u32 userGameInfoSize, u32 ggid, u16 tgid,
                           u8 attr);
-extern s32 WM_SetIndCallback(s32 callback);
 extern void MB_CommSetParentStateCallback(void (*a)(s32, s32, s32));
-extern void MBi_ParentCallback(WirelessMessage *a);
 extern void HaltWithRegisters(void);
 extern s32 WM_Disconnect(void (*callback)(void *), u32 aid);
 extern void MBi_EndTaskThread(void (*a)(void));
-extern void MBi_OnInitializeDone(void);
-extern void MBi_ChildCallback(WirelessMessage *a);
 
 u32 MBi_GetBeaconPeriodDispersion(void) {
     u8 a[6];

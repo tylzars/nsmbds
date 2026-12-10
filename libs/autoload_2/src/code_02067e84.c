@@ -4,9 +4,9 @@
 #include "code_01ffa438.h"
 
 #include "autoload_3/data_02094610.h"
+#include "code_020689fc.h"
+#include "code_02067c20.h"
 extern void OS_SpinWait(u32 a);
-extern s32 PXI_SendWordByFifo(s32 a, u32 b, s32 c);
-extern void RequestCommandProc(void);
 
 void SND_PushCommand(SNDCommand *command) {
     u32 s = OS_DisableInterrupts();

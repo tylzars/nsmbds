@@ -1,11 +1,9 @@
 #include "code_02066a60.h"
 #include "code_01ffa438.h"
 #include "code_01ffd798.h"
+#include "code_01ffa358.h"
+#include "code_01ff8494.h"
 #include "registers.h"
-
-extern void MIi_CheckDma0SourceAddress(u32 a, const void *b, u32 c, u32 d);
-extern void MIi_CheckAnotherAutoDMA(u32 a, u32 b);
-extern void MI_WaitDma(u32 a);
 
 void MI_SendGXCommandAsyncFast(u32 dmaNo, void *src, u32 commandLength, void (*callback)(u32), u32 arg) {
     if (commandLength == 0) {

@@ -12,12 +12,12 @@
 #include "code_01ffa438.h"
 #include "code_02063ff8.h"
 
-extern void CARD_Init(void);
 extern void CARDi_ReadRom(u32 dma, u32 src, u32 dst, u32 len, void (*callback)(void *dma), void *callbackArg,
                           s32 isAsync);
-extern void HaltWithRegisters(void);
 
 #include "autoload_3/data_020960f8.h"
+#include "code_0206e074.h"
+#include "main/code_02007f70.h"
 extern u8 SDK_OVERLAYTABLE_DIGEST[];
 
 u8 data_02085720[4] = {'r', 'o', 'm', 0};

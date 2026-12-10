@@ -2,9 +2,8 @@
 #include "code_020568f8.h"
 #include "code_02056714.h"
 #include "code_02056940.h"
-
-extern void NNSi_FndFinalizeHeap(NNSFndHeapHandle a);
-extern s32 Abs(s32 a);
+#include "code_02055ce4.h"
+#include "code_0207cecc.h"
 
 NNSFndHeapHandle NNS_FndCreateFrmHeapEx(void *startAddress, u32 size, u16 optFlag) {
     u32 d;

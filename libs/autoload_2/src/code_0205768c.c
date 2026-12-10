@@ -3,10 +3,7 @@
 #include "code_02063b4c.h"
 #include "code_02057b94.h"
 #include "code_02055adc.h"
-
-extern s32 FX_Div(s32 a, s32 b);
-extern void GX_BeginLoadTexPltt(void);
-extern void GX_EndLoadTexPltt(void);
+#include "code_01ffc968.h"
 
 void NNS_G3dPlttLoad(NNSG3dResTex *a, BOOL b) {
     if (b) {

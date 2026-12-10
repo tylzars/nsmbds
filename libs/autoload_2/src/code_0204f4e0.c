@@ -7,18 +7,9 @@
 #include "code_020539c4.h"
 #include "code_020507b4.h"
 #include "code_02052a8c.h"
+#include "code_02051bf8.h"
+#include "code_02052340.h"
 
-extern void GX_BeginLoadTexPltt(void);
-extern void GX_EndLoadTexPltt(void);
-extern void GX_BeginLoadTex(void);
-extern void GX_EndLoadTex(void);
-extern void SPLUtil_SetTexture(ParticleTexture *tex);
-extern void SPLDraw_Child_DirectionalBillboard(Unk0204f4e0M *a, Unk0204f4e0P *b);
-extern void SPLDraw_Child_Polygon(Unk0204f4e0M *a, Unk0204f4e0P *b);
-extern void SPLDraw_Child_DirectionalPolygon(Unk0204f4e0M *a, Unk0204f4e0P *b);
-extern void SPLDraw_DirectionalBillboard(Unk0204f4e0M *a, Unk0204f4e0P *b);
-extern void SPLDraw_Polygon(Unk0204f4e0M *a, Unk0204f4e0P *b);
-extern void SPLDraw_DirectionalPolygon(Unk0204f4e0M *a, Unk0204f4e0P *b);
 extern u32 (*data_02085340)(s32 a, s32 b, s32 c);
 extern u32 (*data_02085338)(s32 a, s32 b, s32 c);
 

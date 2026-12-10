@@ -20,10 +20,9 @@
 #include "autoload_3/data_02093550.h"
 #include "autoload_3/data_02092be0.h"
 #include "autoload_3/data_02093044.h"
-extern s32 SND_GetPlayerLocalVariable(s32 playerNo, s32 varNo);
-extern void SND_PauseSeq(u32 a, u32 b);
-extern u32 SND_GetPlayerStatus(void);
-extern void SND_SetPlayerGlobalVariable(u32 a, u32 b);
+#include "code_02068474.h"
+#include "code_02067a54.h"
+#include "code_020679ac.h"
 extern s16 sStrmPlayer[];
 
 void NNS_SndPlayerSetPlayableSeqCount(s32 index, s32 seqCount) {

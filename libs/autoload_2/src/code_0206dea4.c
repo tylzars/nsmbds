@@ -1,8 +1,6 @@
 #include "code_0206dea4.h"
-
-extern void CARDi_UnlockResource(u32 owner, u32 target);
-extern void CARDi_LockResource(u32 owner, u32 target);
-extern s32 OS_UnlockCard(u16 lockID);
+#include "code_0206e074.h"
+#include "code_020640b8.h"
 
 void CARD_UnlockRom(u16 lockId) {
     OS_UnlockCard(lockId);

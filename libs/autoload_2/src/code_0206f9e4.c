@@ -14,15 +14,10 @@
 #include "autoload_3/data_02096bac.h"
 #include "autoload_3/data_02096bdc.h"
 #include "code_0206f53c.h"
+#include "code_020689fc.h"
+#include "code_020689f0.h"
 
 extern Unk0206f9e4 *wm9buf;
-
-extern s32 PXI_SendWordByFifo(s32 a, u32 b, s32 c);
-extern s32 PXI_IsCallbackReady(s32 a, s32 b);
-extern s32 WMi_CheckStateEx(s32 a, ...);
-extern void WmClearFifoRecvFlag(void);
-extern void PXI_Init(void);
-extern void RTC_Init(void);
 
 u32 data_02085730 = 0x10000;
 
