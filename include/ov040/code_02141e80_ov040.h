@@ -81,4 +81,4 @@ extern Unk02146734Fn gAnimationOnceFuncEntry;
 Process *func_ov040_02143b4c(void);
 BOOL LoadKoopaJrDemoAndPeachFiles(void);
 
-extern ProcessKindRecord data_ov040_02146720;
+extern ProcessKindRecord gKindRecord114;

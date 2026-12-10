@@ -301,7 +301,7 @@ s32 JumpScene::Release() {
 void NumberPopup::SetupPool(s32 popupCount) {
     gNumberPopups = this;
     gNumberPopupCount = popupCount;
-    data_ov128_02105edc = 0;
+    gNumberPopupGlyphBase = 0;
 }
 
 void AddNumberPopup(s32 popupX, s32 popupY, s32 number) {
@@ -397,7 +397,7 @@ void NumberPopup::DrawPopup() {
     if (mIsActive == 0) {
         return;
     }
-    DrawNumberUncapped(mPos.mX >> 12, mPos.mY >> 12, mNumber, -1, -1, 0, data_ov128_02105edc);
+    DrawNumberUncapped(mPos.mX >> 12, mPos.mY >> 12, mNumber, -1, -1, 0, gNumberPopupGlyphBase);
 }
 
 NumberPopup::~NumberPopup() {}
@@ -405,4 +405,4 @@ NumberPopup::~NumberPopup() {}
 NumberPopup *gNumberPopups;
 NumberPopup *gActivePopupHead;
 s32 gNumberPopupCount;
-s32 data_ov128_02105edc;
+s32 gNumberPopupGlyphBase;

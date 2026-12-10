@@ -567,7 +567,7 @@ const s32 *gMultiFollowerTargetXByCount[4] = {&gMultiFollowerTargetXSingle, &gMu
                                               gMultiFollowerTargetXPair, gMultiFollowerTargetXTriple};
 const s32 *gMultiFollowerTargetYByCount[4] = {&gMultiFollowerTargetYSingle, &gMultiFollowerTargetYSingle,
                                               gMultiFollowerTargetYPair, gMultiFollowerTargetYTriple};
-KindTableRecord data_ov129_021191a0 = {{func_ov129_020d0ae8, 0x17d, 0x17d}, 1, 0xc, data_ov129_021190d0};
+KindTableRecord gKindRecord381 = {{func_ov129_020d0ae8, 0x17d, 0x17d}, 1, 0xc, data_ov129_021190d0};
 
 void UnkStruct_020ccd94::AdvanceTimerThenSetCrashEndImages(s32 playerIndex) {
     if (mPlayers[playerIndex].mCrashEndTimer == 0) {

@@ -1332,7 +1332,7 @@ gShotGroundImages kind:data(any) addr:0x020fb98c
 gCatcherCountByLayout kind:data(any) addr:0x020fb990
 gRunnerRunRightImages kind:data(any) addr:0x020fb998
 gRunnerRunLeftImages kind:data(any) addr:0x020fb9a0
-data_ov128_020fb9a8 kind:data(any) addr:0x020fb9a8
+gCatcherEndRowsY4 kind:data(any) addr:0x020fb9a8
 data_ov128_020fb9b0 kind:data(any) addr:0x020fb9b0
 data_ov128_020fb9b8 kind:data(any) addr:0x020fb9b8
 gRunnerStartX kind:data(any) addr:0x020fb9c0
@@ -2351,7 +2351,7 @@ gSegmentImages kind:bss(size=0x2c) addr:0x02105d68
 gDropMarkers kind:bss(size=0x140) addr:0x02105d94
 gActivePopupHead kind:bss addr:0x02105ed4
 gNumberPopups kind:bss addr:0x02105ed8
-data_ov128_02105edc kind:bss addr:0x02105edc
+gNumberPopupGlyphBase kind:bss addr:0x02105edc
 gNumberPopupCount kind:bss(size=0x4) addr:0x02105ee0
 gFindCurtainMoveStepAdvanceFuncs kind:bss addr:0x02105ee4
 gFindCurtainStateAdvanceFuncs kind:bss addr:0x02105efc

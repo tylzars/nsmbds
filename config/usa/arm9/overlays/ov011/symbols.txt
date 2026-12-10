@@ -201,8 +201,8 @@ gPowerRecordRow0 kind:data(any) addr:0x0212e2f8
 gPowerRecordRows1256 kind:data(any) addr:0x0212e338
 gPowerRecordRow3 kind:data(any) addr:0x0212e378
 gAccelerationTable kind:data(any) addr:0x0212e3b8
-data_ov011_0212e404 kind:data(any) addr:0x0212e404
-data_ov011_0212e494 kind:data(word[36]) addr:0x0212e494
+gTexturePatternRowsByCharacter1 kind:data(any) addr:0x0212e404
+gTexturePatternRowsByCharacter0 kind:data(word[36]) addr:0x0212e494
 data_ov011_0212e524 kind:data(any) addr:0x0212e524
 data_ov011_0212e52c kind:data(any) addr:0x0212e52c
 gPartTexPlttBaseOffsets kind:data(any) addr:0x0212e534
@@ -331,8 +331,8 @@ data_ov011_0212ea40 kind:data(any) addr:0x0212ea40
 data_ov011_0212ea48 kind:data(any) addr:0x0212ea48
 data_ov011_0212ea50 kind:data(any) addr:0x0212ea50
 gFirstPartsFrameEntries kind:data(any) addr:0x0212ea58
-data_ov011_0212ea60 kind:data(any) addr:0x0212ea60
-data_ov011_0212ea68 kind:data(any) addr:0x0212ea68
+gFirstPartsFrameEntry1 kind:data(any) addr:0x0212ea60
+gFirstPartsFrameEntry0 kind:data(any) addr:0x0212ea68
 data_ov011_0212ea70 kind:data(any) addr:0x0212ea70
 data_ov011_0212ea78 kind:data(any) addr:0x0212ea78
 data_ov011_0212ea80 kind:data(any) addr:0x0212ea80

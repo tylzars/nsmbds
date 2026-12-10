@@ -21,9 +21,9 @@
 inline Vector::Vector() {}
 
 ProcessKindRecord gKabochanRecord = {{CreateKabochan, 0x7f, 0xb8}, LoadKabochanFilesAndTexPlttBase};
-const TileBoundsRecord data_ov071_021792b0 = {0, 0, 0};
-const TileBoundsRecord data_ov071_021792bc = {0, 0, 0x10000};
-const TileBoundsRecord data_ov071_021792c8 = {0, 0x8000, 0x8000};
+const TileBoundsRecord gKabochanTopBounds = {0, 0, 0};
+const TileBoundsRecord gKabochanUndersideBounds = {0, 0, 0x10000};
+const TileBoundsRecord gKabochanSideBounds = {0, 0x8000, 0x8000};
 const ColliderParams gKabochanColliderParams = {0, 0x8000, 0x8000, 0x8000, 4,
                                                 0, 0xd3,   0xfffe, 0,      ResolveEnemyOrPlayerContact};
 const u16 gKabochanPaletteOffsetByIndex[] = {0, 0x20};
@@ -260,7 +260,8 @@ s32 Kabochan::TryInitOnCreate() {
     mPulseTimer = 0;
     mPulseScale = 0x1000;
     mPulseStep = 0x120;
-    mMainTileContact.SetBoundsFromObject(this, &data_ov071_021792b0, &data_ov071_021792bc, &data_ov071_021792c8, NULL);
+    mMainTileContact.SetBoundsFromObject(this, &gKabochanTopBounds, &gKabochanUndersideBounds, &gKabochanSideBounds,
+                                         NULL);
     mCollider.SetupCollider(this, &gKabochanColliderParams, 0);
     mCollider.AddToColliderList();
     mCenterOffset.x = 0;

@@ -99,9 +99,9 @@ gFingerTargetColliderParams kind:data(word[7]) addr:0x02179288
 gKabochanPaletteOffsetByIndex kind:data(any) addr:0x021792a4
 data_ov071_021792a8 kind:data(any) addr:0x021792a8
 gKabochanAngleYTable kind:data(any) addr:0x021792ac
-data_ov071_021792b0 kind:data(any) addr:0x021792b0
-data_ov071_021792bc kind:data(any) addr:0x021792bc
-data_ov071_021792c8 kind:data(any) addr:0x021792c8
+gKabochanTopBounds kind:data(any) addr:0x021792b0
+gKabochanUndersideBounds kind:data(any) addr:0x021792bc
+gKabochanSideBounds kind:data(any) addr:0x021792c8
 gKabochanColliderParams kind:data(any) addr:0x021792d4
 __sinit_code_021759a0_ov071.cpp kind:function(arm,size=0x68) addr:0x021792f0 local
 .p__sinit_code_021759a0_ov071.cpp kind:data(word) addr:0x02179358 local

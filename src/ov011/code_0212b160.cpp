@@ -18,7 +18,8 @@
 #include "ov000/code_020a03ac.h"
 #include "ov000/code_020a12dc.h"
 
-const TexturePatternRow *gTexturePatternRowsByCharacter[2] = {data_ov011_0212e494, data_ov011_0212e404};
+const TexturePatternRow *gTexturePatternRowsByCharacter[2] = {gTexturePatternRowsByCharacter0,
+                                                              gTexturePatternRowsByCharacter1};
 
 inline Vector::Vector() {}
 

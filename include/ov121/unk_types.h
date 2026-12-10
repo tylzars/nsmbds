@@ -84,12 +84,12 @@ extern const s32 gIronBallSpeedPerCallTable[5];
 extern const s16 gVelocityXByIndexAndSide[4][2];
 extern const s32 gBigIronBallSpeedPerCallTable[5];
 extern const s16 data_ov121_0218df5c[4][2];
-extern const TileBoundsRecord data_ov121_0218debc;
-extern const TileBoundsRecord data_ov121_0218decc;
-extern const TileBoundsRecord data_ov121_0218dedc;
-extern const TileBoundsRecord data_ov121_0218df2c;
-extern const TileBoundsRecord data_ov121_0218df3c;
-extern const TileBoundsRecord data_ov121_0218df4c;
+extern const TileBoundsRecord gIronBallUndersideBounds;
+extern const TileBoundsRecord gIronBallTopBounds;
+extern const TileBoundsRecord gIronBallSideBounds;
+extern const TileBoundsRecord gBigIronBallUndersideBounds;
+extern const TileBoundsRecord gBigIronBallTopBounds;
+extern const TileBoundsRecord gBigIronBallSideBounds;
 extern const ColliderParams gIronBallColliderParams;
 extern const ColliderParams gBigIronBallColliderParams;
 

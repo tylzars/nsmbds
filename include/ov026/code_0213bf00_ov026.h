@@ -73,8 +73,8 @@ Process *CreateHanabi(void);
 
 extern const s16 data_ov026_0213d780[2];
 extern const s16 data_ov026_0213d784[2];
-extern const TileBoundsRecord data_ov026_0213d788;
-extern const TileBoundsRecord data_ov026_0213d794;
+extern const TileBoundsRecord gHanabiTopBounds;
+extern const TileBoundsRecord gHanabiSideBounds;
 extern const ColliderParams gHanabiColliderParams;
 
 extern ProcessKindRecord gHanabiRecord;

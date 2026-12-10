@@ -94,14 +94,14 @@ BOOL StraightQuadPlatform::AdvanceNormalState() {
 }
 
 s32 StraightQuadPlatform::DrawObject() {
-    static Vector v1(0, 0, 0);
+    static Vector origin(0, 0, 0);
     NNS_G3dGeFlushBuffer();
     Vector drawPos(mPos);
     CallWrapPositionFunc(&drawPos, NULL, 1);
     drawPos.x = drawPos.x & -0x1000;
     drawPos.y = drawPos.y & -0x1000;
     G3_LoadMtx43(&gViewMatrix);
-    mThreePartQuad.DrawQuadsOfLength(&drawPos, &v1, 0x40000, 0);
+    mThreePartQuad.DrawQuadsOfLength(&drawPos, &origin, 0x40000, 0);
     return TRUE;
 }
 

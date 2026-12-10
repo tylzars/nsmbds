@@ -835,7 +835,7 @@ static inline TitleSequenceFn h_020da90c() {
 static inline TitleMenuFn h_020da904() {
     return &TitleMenu::AdvanceSlotPairAcceptSlideOut;
 }
-void *gSlotStatusSourceEntries[3] = {data_ov009_020db654, data_ov009_020db69c, data_ov009_020db6ec};
+void *gSlotStatusSourceEntries[3] = {gSlotStatusSourceEntry0, gSlotStatusSourceEntry1, gSlotStatusSourceEntry2};
 static inline TitleMenuFn h_020da74c() {
     return &TitleMenu::AdvanceSlotPairSecondSlideOut;
 }
@@ -2165,7 +2165,7 @@ static inline TitleMenuFn h_020da914() {
 static inline TitleMenuFn h_020da934() {
     return &TitleMenu::AdvanceSlotPairEntryOffsetGrow;
 }
-void *gSlotPanelSourceEntries[3] = {data_ov009_020db764, data_ov009_020db794, data_ov009_020db7c4};
+void *gSlotPanelSourceEntries[3] = {gSlotPanelSourceEntry0, gSlotPanelSourceEntry1, gSlotPanelSourceEntry2};
 static inline TitleMenuFn h_020da694() {
     return &TitleMenu::AdvanceSlotListSlideIn;
 }
@@ -2184,8 +2184,9 @@ static inline TitleMenuFn h_020da76c() {
 static inline TitleMenuFn h_020da764() {
     return &TitleMenu::AdvanceSlotPairSlideOutToSlotList;
 }
-void *gSlotWorldSourceEntries[8] = {data_ov009_020db6cc, data_ov009_020db65c, data_ov009_020db6ac, data_ov009_020db68c,
-                                    data_ov009_020db66c, data_ov009_020db67c, data_ov009_020db6dc, data_ov009_020db6bc};
+void *gSlotWorldSourceEntries[8] = {data_ov009_020db6cc,    data_ov009_020db65c,    data_ov009_020db6ac,
+                                    data_ov009_020db68c,    gSlotWorldSourceEntry4, gSlotWorldSourceEntry5,
+                                    gSlotWorldSourceEntry6, gSlotWorldSourceEntry7};
 static inline TitleMenuFn h_020da754() {
     return &TitleMenu::AdvanceSlotPairCancelFirstSlideOut;
 }
@@ -3815,7 +3816,7 @@ static inline TitleLogoPartFn h_020da6a4() {
     return &TitleLogoPart::ThirdStartSlide;
 }
 void *gMenuEntryOamSourceEntries[4] = {data_ov009_020db4ac, data_ov009_020db56c, data_ov009_020db34c,
-                                       data_ov009_020db3fc};
+                                       gMenuEntryOamSourceEntry3};
 static inline TitleMenuFn h_020da634() {
     return &TitleMenu::ResetSlotList;
 }

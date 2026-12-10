@@ -75,7 +75,7 @@ extern Unk0208aebc gLineSnapHandlers;
 void SetHandler(s32 handlerIndex);
 
 extern const s16 data_02080304[];
-extern PointLine *data_0208ae8c;
+extern PointLine *gLineAttachmentPointLine;
 extern s32 data_0208ae98;
 extern LineAttachmentSnapFn gHandler;
 extern LineAttachmentSnapFn gHandlers[];

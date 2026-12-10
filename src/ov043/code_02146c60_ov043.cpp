@@ -68,7 +68,7 @@ BOOL UnkStruct_02148b1c::TryCreateModelsOrLocateTexture() {
 }
 
 const TileBoundsRecord gTopBounds = {0, 0, -0x8000};
-ProcessKindRecord data_ov043_02148b08 = {{func_ov043_02148888, 0x74, 0x86}, func_ov043_021487d0};
+ProcessKindRecord gKindRecord116 = {{func_ov043_02148888, 0x74, 0x86}, func_ov043_021487d0};
 const s16 gTiltAmplitude[4] = {0x400, 0x400, 0x200, 0};
 const u8 gTiltTimers[4] = {4, 4, 3, 0};
 const s16 gTiltCenterAngle[4] = {0, 0, 0x4000, 0};

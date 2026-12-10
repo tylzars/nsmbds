@@ -83,17 +83,17 @@ gFastTargetSpeedByFacing kind:data(any) addr:0x0217d27c
 gMoveTargetSpeedByFacing kind:data(any) addr:0x0217d284
 gCurveLengthDownPerCall kind:data(any) addr:0x0217d28c
 gLengthAccelPerCall kind:data(any) addr:0x0217d294
-data_ov080_0217d29c kind:data(any) addr:0x0217d29c
-data_ov080_0217d2a8 kind:data(any) addr:0x0217d2a8
+gGasagosoTopBounds kind:data(any) addr:0x0217d29c
+gGasagosoSideBounds kind:data(any) addr:0x0217d2a8
 gGasagosoColliderParams kind:data(word[7]) addr:0x0217d2b4
 gGasagosoCreatorSecondChildY kind:data(any) addr:0x0217d2d0
 gGasagosoCreatorFirstChildY kind:data(any) addr:0x0217d2e0
 gGasagosoCreatorCreateTimers kind:data(word[4]) addr:0x0217d2f0
 data_ov080_0217d300 kind:data(any) addr:0x0217d300
 data_ov080_0217d308 kind:data(any) addr:0x0217d308
-data_ov080_0217d310 kind:data(any) addr:0x0217d310
-data_ov080_0217d31c kind:data(any) addr:0x0217d31c
-data_ov080_0217d328 kind:data(any) addr:0x0217d328
+gGamaguchiUndersideBounds kind:data(any) addr:0x0217d310
+gGamaguchiSideBounds kind:data(any) addr:0x0217d31c
+gGamaguchiTopBounds kind:data(any) addr:0x0217d328
 data_ov080_0217d334 kind:data(any) addr:0x0217d334
 gGamaguchiColliderParams kind:data(any) addr:0x0217d344
 __sinit_code_021799c0_ov080.cpp kind:function(arm,size=0x1d8) addr:0x0217d360 local

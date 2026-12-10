@@ -527,7 +527,7 @@ BOOL Gasagoso::AdvanceDropToGround() {
         mVelocity.x = 0;
         mVelocity.y = 0;
         mVelocity.z = 0;
-        mMainTileContact.SetBoundsFromObject(this, &data_ov080_0217d29c, NULL, &data_ov080_0217d2a8, NULL);
+        mMainTileContact.SetBoundsFromObject(this, &gGasagosoTopBounds, NULL, &gGasagosoSideBounds, NULL);
         mTargetRotationX = 0;
         mRotationDoneFlags = 0;
         mFacing = GetNearestHorizontalSignBit(this, &mPos);
@@ -1013,8 +1013,8 @@ void Gasagoso::NotifyBeforeDraw() {
     }
 }
 
-const TileBoundsRecord data_ov080_0217d29c = {0, 0, 0};
-const TileBoundsRecord data_ov080_0217d2a8 = {0, 0x10000, 0x7000};
+const TileBoundsRecord gGasagosoTopBounds = {0, 0, 0};
+const TileBoundsRecord gGasagosoSideBounds = {0, 0x10000, 0x7000};
 const ColliderParams gGasagosoColliderParams = {0, 0x1000, 0x6000, 0x7000, 4,
                                                 0, 0x93,   0xfffe, 0,      ResolveEnemyOrPlayerContact};
 ProcessKindRecord gGasagosoRecord = {{CreateGasagoso, 0x75, 0x87}, LoadGasagosoFiles};

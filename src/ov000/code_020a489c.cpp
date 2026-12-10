@@ -1428,22 +1428,22 @@ u32 TileContact::RefreshTopContactWithLine() {
     return contactBits;
 }
 
-u32 TileContact::RefreshSideContactFlagsAndStorePrev(s32 *a, u32 b) {
+u32 TileContact::RefreshSideContactFlagsAndStorePrev(s32 *velocityPtr, u32 extraFlags) {
     TileContact *p = this;
 
     u32 result = 0;
-    result |= RefreshSideContactFlags((u32 *) a, b);
+    result |= RefreshSideContactFlags((u32 *) velocityPtr, extraFlags);
     p->mPrevPos.mX = p->mPosition->x;
     return result;
 }
 
 u32 TileContact::SetupFromPointers(Vector *position, Vector *velocity, s8 *ownerSlotPtr,
                                    const TileBoundsRecord *topBounds, const TileBoundsRecord *undersideBounds,
-                                   const TileBoundsRecord *sideBounds, LineAttachment *lineAttachment, u8 h) {
+                                   const TileBoundsRecord *sideBounds, LineAttachment *lineAttachment, u8 layer) {
     u32 contactBits;
 
     mLineAttachment = lineAttachment;
-    lineAttachment->SetupPosition(position, h);
+    lineAttachment->SetupPosition(position, layer);
     lineAttachment->mTileContact = this;
     SetBoundsFromPointers(position, velocity, ownerSlotPtr, topBounds, undersideBounds, sideBounds, NULL);
     mDamageKind = -1;
@@ -3496,8 +3496,8 @@ BOOL TileRunWriter::WriteColumnBody() {
     u16 column;
     column = mCoordColumn;
     if (mTileCountRemaining > 1) {
-        u16 *p = &mCoordRow;
-        s16 *q = &mTileCountRemaining;
+        u16 *coordRowPtr = &mCoordRow;
+        s16 *tileCountRemainingPtr = &mTileCountRemaining;
         do {
             u32 tileValue = GetTileValueAt(column = (u16) column, mCoordRow);
             u16 tile;

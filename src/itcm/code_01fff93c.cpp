@@ -115,7 +115,7 @@ void TileMapView::StopOrResetDmaChannels() {
     }
 }
 
-u32 TileContact::RefreshTopContactFlags(u32 b) {
+u32 TileContact::RefreshTopContactFlags(u32 canRetryNeighbors) {
     u32 contactFlags;
     u32 probeFlags;
     s32 deferCode;
@@ -158,7 +158,7 @@ u32 TileContact::RefreshTopContactFlags(u32 b) {
         if (mDeferredContactFlags & 0x80) {
             probeFlags &= ~0x60000000;
         }
-        contactFlags = SnapToTopSlope(probeFlags, b);
+        contactFlags = SnapToTopSlope(probeFlags, canRetryNeighbors);
         if (contactFlags & 0x300) {
             if (!(contactFlags & 0x40000000)) {
                 deferCode = 0;

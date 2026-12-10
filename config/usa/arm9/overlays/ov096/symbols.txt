@@ -91,10 +91,10 @@ gKuruma4Record kind:data(any) addr:0x02188040 ambiguous
 @4082 kind:data(any) addr:0x02188200 local
 gBarrelRecord kind:data(any) addr:0x02188208 ambiguous
 _ZGVv2$3523 kind:bss addr:0x02188340 local
-_ZGVv3$3415 kind:bss addr:0x02188344 local
+_ZGVorigin$3415 kind:bss addr:0x02188344 local
 @3418 kind:bss addr:0x02188348 local
 @3526 kind:bss addr:0x02188354 local
-v3$3415 kind:bss addr:0x02188360 local
+origin$3415 kind:bss addr:0x02188360 local
 v2$3523 kind:bss addr:0x02188370 local
 _ZTV5WTuta kind:data(word[73]) addr:0x02187eec
 _ZTV7Kuruma4 kind:data(word[69]) addr:0x0218804c

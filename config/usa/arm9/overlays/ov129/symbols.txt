@@ -2025,8 +2025,8 @@ gMultiRunnerStartX kind:data(any) addr:0x02115964
 gTwoAngleStartRowsYThreePlayers kind:data(any) addr:0x0211596c
 gRectangleStartRowsYThreePlayers kind:data(any) addr:0x02115978
 gEllipseStartRowsYThreePlayers kind:data(any) addr:0x02115984
-data_ov129_02115990 kind:data(any) addr:0x02115990
-data_ov129_021159a0 kind:data(any) addr:0x021159a0
+gMultiRunnerStandImage0 kind:data(any) addr:0x02115990
+gMultiRunnerStandImage1 kind:data(any) addr:0x021159a0
 gMultiRunnerStandImageShownFrames kind:data(any) addr:0x021159b0
 gTwoAngleStartRowsYFourPlayers kind:data(any) addr:0x021159c0
 gEllipseStartRowsYFourPlayers kind:data(any) addr:0x021159d0
@@ -2346,7 +2346,7 @@ gMultiHurtImages kind:data(any) addr:0x02119168
 gMultiHurtImageFrameCounts kind:data(any) addr:0x02119174
 gMultiFollowerTargetXByCount kind:data(any) addr:0x02119180
 gMultiFollowerTargetYByCount kind:data(any) addr:0x02119190
-data_ov129_021191a0 kind:data(any) addr:0x021191a0
+gKindRecord381 kind:data(any) addr:0x021191a0
 gMultiPlayerSequenceImages kind:data(any) addr:0x021191b4
 gMultiPlayerSequenceFrameCounts kind:data(any) addr:0x021191d4
 _ZTV18UnkStruct_020ccd94 kind:data(any) addr:0x021191f4
@@ -3312,7 +3312,7 @@ data_ov129_0211f678 kind:data(any) addr:0x0211f678
 data_ov129_0211f680 kind:data(any) addr:0x0211f680
 data_ov129_0211f688 kind:data(any) addr:0x0211f688
 data_ov129_0211f690 kind:data(any) addr:0x0211f690
-data_ov129_0211f698 kind:data(any) addr:0x0211f698
+gPieceImageRowsOfKind3 kind:data(any) addr:0x0211f698
 data_ov129_0211f6b0 kind:data(any) addr:0x0211f6b0
 data_ov129_0211f6c8 kind:data(any) addr:0x0211f6c8
 data_ov129_0211f6e0 kind:data(any) addr:0x0211f6e0
@@ -3349,7 +3349,7 @@ gPlacedCellMarkerImage kind:data(any) addr:0x0211fe58
 gPlacedCellMarkerSecondImage kind:data(any) addr:0x0211fe60
 gPlacedCellMarkerFirstImage kind:data(any) addr:0x0211fe68
 gPlacedCellMarkerRows kind:data(any) addr:0x0211fe70
-data_ov129_0211fe88 kind:data(any) addr:0x0211fe88
+gMultiDigitGlyphEntryList99 kind:data(any) addr:0x0211fe88
 data_ov129_0211fe90 kind:data(any) addr:0x0211fe90
 data_ov129_0211fe98 kind:data(any) addr:0x0211fe98
 data_ov129_0211fea0 kind:data(any) addr:0x0211fea0

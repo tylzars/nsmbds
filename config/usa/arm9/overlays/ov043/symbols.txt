@@ -42,5 +42,5 @@ gBoneStartOffset kind:data(any) addr:0x02148a58
 @3875 kind:data(any) addr:0x02148af0 local
 @3996 kind:data(any) addr:0x02148af8 local
 @4018 kind:data(any) addr:0x02148b00 local
-data_ov043_02148b08 kind:data(any) addr:0x02148b08 ambiguous
+gKindRecord116 kind:data(any) addr:0x02148b08 ambiguous
 _ZTV18UnkStruct_02148b1c kind:data(word[69]) addr:0x02148b14

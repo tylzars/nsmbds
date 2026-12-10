@@ -2315,7 +2315,7 @@ data_ov010_021276e4 kind:data(any) addr:0x021276e4
 data_ov010_02127704 kind:data(any) addr:0x02127704
 data_ov010_0212770c kind:data(any) addr:0x0212770c
 @3600 kind:data(any) addr:0x02127714 local
-data_ov010_0212771c kind:data(any) addr:0x0212771c
+gRoundBannerDrawArgumentsByVariant kind:data(any) addr:0x0212771c
 @3642 kind:data(any) addr:0x02127724 local
 @3636 kind:data(any) addr:0x0212772c local
 @3624 kind:data(any) addr:0x02127734 local

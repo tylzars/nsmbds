@@ -58,9 +58,9 @@ LoadedFile *GetEmitterResourceFile(void) {
 }
 
 s32 AllocTextureOffsetFromEndCallback(s32 a) {
-    u32 v;
-    AllocTextureOffsetFromEnd(&v, a);
-    return v;
+    u32 offset;
+    AllocTextureOffsetFromEnd(&offset, a);
+    return offset;
 }
 
 void func_020232bc(ReactiveObject *reactiveObject, Vector *position) {

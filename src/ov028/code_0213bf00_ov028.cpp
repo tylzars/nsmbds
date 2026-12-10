@@ -37,7 +37,7 @@ inline Vector::Vector() {}
 const u16 gKoopaJrAttackKind2Level1[2] = {1, 0};
 const u16 gKoopaJrAttackKind0Level1[2] = {1, 2};
 const u16 gKoopaJrAttackKindOtherLevel2[2] = {3, 1};
-const s16 data_ov028_02140e00[2] = {0x800, -0x800};
+const s16 gKoopaJrRotateYawPerCallByFacing[2] = {0x800, -0x800};
 const u16 gKoopaJrAttackKind2Level2[2] = {1, 0};
 const u16 gKoopaJrAttackKindOtherLevel1[2] = {1, 0};
 const u16 gKoopaJrAttackKind3Level1[2] = {1, 2};
@@ -70,8 +70,8 @@ const u16 gKoopaJrAttackKind0Level2[4] = {1, 1, 2, 0};
 const u16 gKoopaJrAttackCountKind3[4] = {2, 2, 3, 0};
 const s32 gKoopaJrSlowSpeedPerCallOther[3] = {0x40, 0x60, 0x80};
 const s32 gKoopaJrGuardAnimationSpeeds[3] = {0x800, 0x800, 0x1000};
-const TileBoundsRecord data_ov028_02140ef0 = {0, 0, 0};
-const TileBoundsRecord data_ov028_02140efc = {0, 0x4000, 0x6000};
+const TileBoundsRecord gKoopaJrBoundsRecord = {0, 0, 0};
+const TileBoundsRecord gKoopaJrSideBounds = {0, 0x4000, 0x6000};
 const s32 gKoopaJrGuardSpeedPerCallKind03[3] = {0x60, 0x60, 0xc0};
 const s32 gKoopaJrStompScoreIndices[3] = {4, 5, 6};
 const s32 gKoopaJrJumpRunFrameSpeeds[3] = {0x1000, 0x1000, 0x2000};
@@ -484,7 +484,7 @@ BOOL KoopaJr::TryFinishRotation(s32 rotateTableSelector) {
                 finished++;
             }
         } else {
-            if (AdvanceRotationToLimit(gFacingAngleY, data_ov028_02140e00) != 0) {
+            if (AdvanceRotationToLimit(gFacingAngleY, gKoopaJrRotateYawPerCallByFacing) != 0) {
                 finished++;
             }
         }
@@ -719,7 +719,7 @@ BOOL KoopaJr::TryStartAttack() {
                 return TRUE;
             }
             if (attackValue == 3) {
-                if (IsFirstProbeZeroOrSecondNonzero(&data_ov028_02140ef0) == 0) {
+                if (IsFirstProbeZeroOrSecondNonzero(&gKoopaJrBoundsRecord) == 0) {
                     mUnk_5a4 = attackValue;
                     SetCurrentFunc(&gKoopaJrJumpStartEntry);
                     return TRUE;
@@ -1938,7 +1938,7 @@ s32 KoopaJr::TryInitOnCreate() {
     mUnk_58c = data_ov028_02140e84[mKind];
     mDefaultVisibilityFrame = gKoopaJrDefaultVisibilityFrames[mKind];
     *mKoopaJrNsbva.mAnimationObject = mDefaultVisibilityFrame;
-    mMainTileContact.SetBoundsFromObject(this, &data_ov028_02140ef0, NULL, &data_ov028_02140efc, NULL);
+    mMainTileContact.SetBoundsFromObject(this, &gKoopaJrBoundsRecord, NULL, &gKoopaJrSideBounds, NULL);
     mCollider.SetupCollider(this, &gKoopaJrColliderParams, 0);
     s32 scaledAngleY = MUL_FIXED12_ROUNDED(mRotation.mAngleY, 0x800);
     mColliderOffsetX = MUL_FIXED12_ROUNDED(scaledAngleY, mScale.x);

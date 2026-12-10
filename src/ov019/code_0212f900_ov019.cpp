@@ -1128,7 +1128,7 @@ void Chorotank::AdvanceBodyFire(s32 a) {
 }
 
 void Chorotank::AdvanceBodySweepFire(s32 a) {
-    Vector e;
+    Vector position;
     if (mBodyStateSteps[a] == 0) {
         mBodyModels[a].StartAnimation(data_ov019_02137084[a], 0x40000000, 0x800, 0);
         mBodyModels[a].mFrameIndexCounter.mFramePosition = 0;
@@ -1150,10 +1150,10 @@ void Chorotank::AdvanceBodySweepFire(s32 a) {
             } else {
                 s16 angleY = mBodyRotations[a].mAngleY;
                 if (gChorotankFacingAngleY[1] - 0x280 < angleY && angleY < gChorotankFacingAngleY[1] + 0x280) {
-                    e.x = mPos.x + mShotNodeOffsets[a].x - 0xd000;
-                    e.z = 0;
-                    e.y = mPos.y + mShotNodeOffsets[a].y;
-                    WorldObject *smallShot = (WorldObject *) TryCreateSmallShotBelowCount(&e, 0x20000011, 0);
+                    position.x = mPos.x + mShotNodeOffsets[a].x - 0xd000;
+                    position.z = 0;
+                    position.y = mPos.y + mShotNodeOffsets[a].y;
+                    WorldObject *smallShot = (WorldObject *) TryCreateSmallShotBelowCount(&position, 0x20000011, 0);
                     smallShot->mVelocity.x = -0x2800;
                     mSweepShotTimers[a] = 6;
                     CreateBodyShotEmitters(a);
@@ -1161,10 +1161,10 @@ void Chorotank::AdvanceBodySweepFire(s32 a) {
                     StartShakeOnMatchingSlots(4, mContainingRectId);
                     mSweepShotTimer = 0x10;
                 } else if (gChorotankFacingAngleY[0] - 0x280 < angleY && angleY < gChorotankFacingAngleY[0] + 0x280) {
-                    e.x = mPos.x + mShotNodeOffsets[a].x + 0xd000;
-                    e.z = 0;
-                    e.y = mPos.y + mShotNodeOffsets[a].y;
-                    WorldObject *smallShot = (WorldObject *) TryCreateSmallShotBelowCount(&e, 0x20000001, 0);
+                    position.x = mPos.x + mShotNodeOffsets[a].x + 0xd000;
+                    position.z = 0;
+                    position.y = mPos.y + mShotNodeOffsets[a].y;
+                    WorldObject *smallShot = (WorldObject *) TryCreateSmallShotBelowCount(&position, 0x20000001, 0);
                     smallShot->mVelocity.x = 0x2000;
                     mSweepShotTimers[a] = 6;
                     CreateBodyShotEmitters(a);
@@ -1782,20 +1782,20 @@ void Chorotank::RefreshNodeOffsetPosition() {
 }
 
 s32 Chorotank::DrawObject() {
-    Vector a;
-    Rotation b;
+    Vector position;
+    Rotation rotation;
     s32 i;
     if (mDefeatActive != 0 && mDefeatFogRunning == 0) {
-        a.x = mTirePos.x;
-        a.y = mTirePos.y;
-        a.z = mTirePos.z;
-        a.z = 0x180000;
-        b.mAngleX = mRotation.mAngleX;
-        b.mAngleY = mRotation.mAngleY;
-        b.mAngleZ = mRotation.mAngleZ;
-        CallWrapPositionFunc(&a, &b, 1);
-        WriteTranslationMatrix(&gScratchMatrix, a.x, a.y, a.z);
-        ConcatRotationsYXZ(&gScratchMatrix, b.mAngleX, b.mAngleY, b.mAngleZ);
+        position.x = mTirePos.x;
+        position.y = mTirePos.y;
+        position.z = mTirePos.z;
+        position.z = 0x180000;
+        rotation.mAngleX = mRotation.mAngleX;
+        rotation.mAngleY = mRotation.mAngleY;
+        rotation.mAngleZ = mRotation.mAngleZ;
+        CallWrapPositionFunc(&position, &rotation, 1);
+        WriteTranslationMatrix(&gScratchMatrix, position.x, position.y, position.z);
+        ConcatRotationsYXZ(&gScratchMatrix, rotation.mAngleX, rotation.mAngleY, rotation.mAngleZ);
         mTireModel.mDrawMatrix = gScratchMatrix;
         if (mFogState != 0) {
             NNS_G3dMdlSetMdlFogEnableFlagAll(mTireModel.mModelResource, 1);
@@ -1805,16 +1805,16 @@ s32 Chorotank::DrawObject() {
             mTireModel.DrawWithScale(&mScale);
         }
         for (i = 0; i <= mLastBodyIndex; i++) {
-            a.x = mBodyPos[i].x;
-            a.y = mBodyPos[i].y;
-            a.z = mBodyPos[i].z;
-            a.z = 0x180000;
-            b.mAngleX = mBodyRotations[i].mAngleX;
-            b.mAngleY = mBodyRotations[i].mAngleY;
-            b.mAngleZ = mBodyRotations[i].mAngleZ;
-            CallWrapPositionFunc(&a, &b, 1);
-            WriteTranslationMatrix(&gScratchMatrix, a.x, a.y, a.z);
-            ConcatRotationsYXZ(&gScratchMatrix, b.mAngleX, b.mAngleY, b.mAngleZ);
+            position.x = mBodyPos[i].x;
+            position.y = mBodyPos[i].y;
+            position.z = mBodyPos[i].z;
+            position.z = 0x180000;
+            rotation.mAngleX = mBodyRotations[i].mAngleX;
+            rotation.mAngleY = mBodyRotations[i].mAngleY;
+            rotation.mAngleZ = mBodyRotations[i].mAngleZ;
+            CallWrapPositionFunc(&position, &rotation, 1);
+            WriteTranslationMatrix(&gScratchMatrix, position.x, position.y, position.z);
+            ConcatRotationsYXZ(&gScratchMatrix, rotation.mAngleX, rotation.mAngleY, rotation.mAngleZ);
             mBodyModels[i].mDrawMatrix = gScratchMatrix;
             if (mFogState != 0) {
                 NNS_G3dMdlSetMdlFogEnableFlagAll(mBodyModels[i].mModelResource, 1);
@@ -1824,15 +1824,15 @@ s32 Chorotank::DrawObject() {
                 mBodyModels[i].DrawWithScale(&mScale);
             }
         }
-        a.x = mChoropuPos.x;
-        a.y = mChoropuPos.y;
-        a.z = mChoropuPos.z;
-        b.mAngleX = mChoropuRotation.mAngleX;
-        b.mAngleY = mChoropuRotation.mAngleY;
-        b.mAngleZ = mChoropuRotation.mAngleZ;
-        CallWrapPositionFunc(&a, &b, 1);
-        WriteTranslationMatrix(&gScratchMatrix, a.x, a.y, a.z);
-        ConcatRotationsYXZ(&gScratchMatrix, b.mAngleX, b.mAngleY, b.mAngleZ);
+        position.x = mChoropuPos.x;
+        position.y = mChoropuPos.y;
+        position.z = mChoropuPos.z;
+        rotation.mAngleX = mChoropuRotation.mAngleX;
+        rotation.mAngleY = mChoropuRotation.mAngleY;
+        rotation.mAngleZ = mChoropuRotation.mAngleZ;
+        CallWrapPositionFunc(&position, &rotation, 1);
+        WriteTranslationMatrix(&gScratchMatrix, position.x, position.y, position.z);
+        ConcatRotationsYXZ(&gScratchMatrix, rotation.mAngleX, rotation.mAngleY, rotation.mAngleZ);
         mChoropuModel.mDrawMatrix = gScratchMatrix;
         if (mFogState != 0) {
             NNS_G3dMdlSetMdlFogEnableFlagAll(mChoropuModel.mModelResource, 1);
@@ -1844,15 +1844,15 @@ s32 Chorotank::DrawObject() {
         RefreshNodeOffsetPosition();
         return 1;
     }
-    a.x = mPos.x;
-    a.y = mPos.y;
-    a.z = mPos.z;
-    b.mAngleX = mRotation.mAngleX;
-    b.mAngleY = mRotation.mAngleY;
-    b.mAngleZ = mRotation.mAngleZ;
-    CallWrapPositionFunc(&a, &b, 1);
-    WriteTranslationMatrix(&gScratchMatrix, a.x, a.y, a.z);
-    ConcatRotationsYXZ(&gScratchMatrix, b.mAngleX, b.mAngleY, b.mAngleZ);
+    position.x = mPos.x;
+    position.y = mPos.y;
+    position.z = mPos.z;
+    rotation.mAngleX = mRotation.mAngleX;
+    rotation.mAngleY = mRotation.mAngleY;
+    rotation.mAngleZ = mRotation.mAngleZ;
+    CallWrapPositionFunc(&position, &rotation, 1);
+    WriteTranslationMatrix(&gScratchMatrix, position.x, position.y, position.z);
+    ConcatRotationsYXZ(&gScratchMatrix, rotation.mAngleX, rotation.mAngleY, rotation.mAngleZ);
     mTireModel.mDrawMatrix = gScratchMatrix;
     if (mFogState != 0) {
         NNS_G3dMdlSetMdlFogEnableFlagAll(mTireModel.mModelResource, 1);
@@ -1870,16 +1870,16 @@ s32 Chorotank::DrawObject() {
     mTireCollider.SetBoundsFromRecord(&mTireBounds, &mScale);
     for (i = 0; i < 3; i++) {
         if (i <= mLastBodyIndex) {
-            a.x = mPos.x;
-            a.y = mPos.y;
-            a.z = mPos.z;
-            a.y += gChorotankBodyOffsetsY[i];
-            b.mAngleX = mBodyRotations[i].mAngleX;
-            b.mAngleY = mBodyRotations[i].mAngleY;
-            b.mAngleZ = mBodyRotations[i].mAngleZ;
-            CallWrapPositionFunc(&a, &b, 1);
-            WriteTranslationMatrix(&gScratchMatrix, a.x, a.y, a.z);
-            ConcatRotationsYXZ(&gScratchMatrix, b.mAngleX, b.mAngleY, b.mAngleZ);
+            position.x = mPos.x;
+            position.y = mPos.y;
+            position.z = mPos.z;
+            position.y += gChorotankBodyOffsetsY[i];
+            rotation.mAngleX = mBodyRotations[i].mAngleX;
+            rotation.mAngleY = mBodyRotations[i].mAngleY;
+            rotation.mAngleZ = mBodyRotations[i].mAngleZ;
+            CallWrapPositionFunc(&position, &rotation, 1);
+            WriteTranslationMatrix(&gScratchMatrix, position.x, position.y, position.z);
+            ConcatRotationsYXZ(&gScratchMatrix, rotation.mAngleX, rotation.mAngleY, rotation.mAngleZ);
             mBodyModels[i].mDrawMatrix = gScratchMatrix;
             if (mFogState != 0) {
                 NNS_G3dMdlSetMdlFogEnableFlagAll(mBodyModels[i].mModelResource, 1);
@@ -1907,15 +1907,15 @@ s32 Chorotank::DrawObject() {
         }
     }
     RefreshDrawScale();
-    a.x = mChoropuPos.x;
-    a.y = mChoropuPos.y;
-    a.z = mChoropuPos.z;
-    b.mAngleX = mChoropuRotation.mAngleX;
-    b.mAngleY = mChoropuRotation.mAngleY;
-    b.mAngleZ = mChoropuRotation.mAngleZ;
-    CallWrapPositionFunc(&a, &b, 1);
-    WriteTranslationMatrix(&gScratchMatrix, a.x, a.y, a.z);
-    ConcatRotationsYXZ(&gScratchMatrix, b.mAngleX, b.mAngleY, b.mAngleZ);
+    position.x = mChoropuPos.x;
+    position.y = mChoropuPos.y;
+    position.z = mChoropuPos.z;
+    rotation.mAngleX = mChoropuRotation.mAngleX;
+    rotation.mAngleY = mChoropuRotation.mAngleY;
+    rotation.mAngleZ = mChoropuRotation.mAngleZ;
+    CallWrapPositionFunc(&position, &rotation, 1);
+    WriteTranslationMatrix(&gScratchMatrix, position.x, position.y, position.z);
+    ConcatRotationsYXZ(&gScratchMatrix, rotation.mAngleX, rotation.mAngleY, rotation.mAngleZ);
     mChoropuModel.mDrawMatrix = gScratchMatrix;
     if (mFogState != 0 || (mHurtTimer & 4) != 0) {
         NNS_G3dMdlSetMdlFogEnableFlagAll(mChoropuModel.mModelResource, 1);

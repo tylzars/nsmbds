@@ -61,8 +61,8 @@ gKuriboGiantEmitterOffsetX kind:data(any) addr:0x02132f50
 gKuriboRecoilVelocityX kind:data(any) addr:0x02132f58
 gKuriboKnockBackSpeed kind:data(any) addr:0x02132f60
 gKuriboScoreKindByDamageLevel kind:data(any) addr:0x02132f68
-data_ov014_02132f74 kind:data(any) addr:0x02132f74
-data_ov014_02132f84 kind:data(any) addr:0x02132f84
+gKuriboSideBounds kind:data(any) addr:0x02132f74
+gKuriboTopBounds kind:data(any) addr:0x02132f84
 gKuriboColliderParams kind:data(any) addr:0x02132f9c
 gKuriboSecondColliderParams kind:data(any) addr:0x02132fb8
 @3828 kind:data(any) addr:0x02132fe0 local

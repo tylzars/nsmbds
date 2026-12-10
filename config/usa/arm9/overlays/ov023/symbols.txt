@@ -54,8 +54,8 @@ _Z15LoadFSnakeFilesv kind:function(arm,size=0x54) addr:0x0213e8b8
 _Z12CreateFSnakev kind:function(arm,size=0xe8) addr:0x0213e90c
 _Z19func_ov023_0213e9f4v kind:function(arm,size=0xe8) addr:0x0213e9f4
 data_ov023_0213eadc kind:data(any) addr:0x0213eadc
-data_ov023_0213eae0 kind:data(any) addr:0x0213eae0
-data_ov023_0213eaec kind:data(any) addr:0x0213eaec
+gSanboTopBounds kind:data(any) addr:0x0213eae0
+gSanboSideBounds kind:data(any) addr:0x0213eaec
 gSanboColliderParams kind:data(any) addr:0x0213eaf8
 data_ov023_0213eb14 kind:data(any) addr:0x0213eb14
 gSegmentVelocityOffsets kind:data(word[18]) addr:0x0213eb38

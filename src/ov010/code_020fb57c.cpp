@@ -27,7 +27,7 @@ Process *CreateRoundBanner(void) {
 
 u8 data_ov010_021277c8[12] = {14, 14, 14, 14, 15, 15, 15, 15, 1, 1, 0, 0};
 
-u8 *data_ov010_0212771c[2] = {data_ov010_021277c8, data_ov010_021277bc};
+u8 *gRoundBannerDrawArgumentsByVariant[2] = {data_ov010_021277c8, data_ov010_021277bc};
 OamSourceEntry *data_ov010_021276e4[2] = {data_ov052_0215c84c, data_ov052_0215c84c};
 OamSourceEntry *data_ov010_02127764[2] = {data_ov054_0216f6c8, data_ov054_0216f6c8};
 static inline RoundBannerFn func_ov010_021276ec_inline() {
@@ -308,7 +308,7 @@ void RoundBanner::AdvanceSlideInAndOut() {
         return;
     }
     if (mStep == 2) {
-        if (AdvanceScaleTable(gPulseScales, data_ov010_0212771c[mVariant]) == 0) {
+        if (AdvanceScaleTable(gPulseScales, gRoundBannerDrawArgumentsByVariant[mVariant]) == 0) {
             return;
         }
         if (mVariant != 0) {

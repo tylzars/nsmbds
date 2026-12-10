@@ -171,8 +171,8 @@ const s32 gKuriboMoveVelocityFast[2] = {0x1400, -0x1400};
 const s32 gKuriboMoveVelocitySlow[2] = {0xc00, -0xc00};
 const s32 gKuriboKnockBackSpeed[2] = {0x2000, -0x2000};
 const s32 gKuriboScoreKindByDamageLevel[3] = {4, 5, 6};
-const TileBoundsRecord data_ov014_02132f74 = {1, 0x7f000, 0x10000, {0x30000}};
-const TileBoundsRecord data_ov014_02132f84 = {1, -0x2c000, 0x2c000, {0x4000, 0, 0}};
+const TileBoundsRecord gKuriboSideBounds = {1, 0x7f000, 0x10000, {0x30000}};
+const TileBoundsRecord gKuriboTopBounds = {1, -0x2c000, 0x2c000, {0x4000, 0, 0}};
 const ColliderParams gKuriboSecondColliderParams = {0, 0x18000, 0x20000, 0x16000, 4,
                                                     0, 0xd3,    0xfbfe,  0,       ResolveEnemyOrPlayerContact};
 const ColliderParams gKuriboColliderParams = {0, 0x50000, 0x30000, 0x24000, 4,
@@ -1423,7 +1423,7 @@ s32 Kuribo::TryInitOnCreate() {
     mScale.x = 0x1200;
     mScale.y = 0x1200;
     mScale.z = 0x1200;
-    mMainTileContact.SetBoundsFromObject(this, &data_ov014_02132f84, NULL, &data_ov014_02132f74, NULL);
+    mMainTileContact.SetBoundsFromObject(this, &gKuriboTopBounds, NULL, &gKuriboSideBounds, NULL);
     mFacing = GetNearestHorizontalSignBit(this, &mPos);
     mRotation.mAngleY = gFacingAngleY[mFacing];
     mUnk_754 = 0;

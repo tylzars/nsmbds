@@ -26,7 +26,7 @@
 
 inline Vector::Vector() {}
 
-ProcessKindRecord data_ov081_0217b708 = {{func_ov081_0217a704, 0x64, 0xe4}, LoadPakkunFilesAndBubbleNsbmd};
+ProcessKindRecord gKindRecord100 = {{func_ov081_0217a704, 0x64, 0xe4}, LoadPakkunFilesAndBubbleNsbmd};
 const TileBoundsRecord data_ov081_0217b638 = {0, 0, 0};
 const Vec3 gPakkunNodeOffset = {0, 0x7000, 0};
 const ColliderParams data_ov081_0217b650 = {0, 0x8000, 0x4000, 0x8000, 5,
@@ -77,7 +77,7 @@ void UnkStruct_0217b728::AdvanceCurrentFuncOrDefault(s32 funcArgument) {
     (this->*mCurrentFunc)(funcArgument);
 }
 
-ProcessKindRecord data_ov081_0217b714 = {{func_ov081_0217a764, 0x63, 0xe3}, LoadPakkunFilesAndBubbleNsbmd};
+ProcessKindRecord gKindRecord99 = {{func_ov081_0217a764, 0x63, 0xe3}, LoadPakkunFilesAndBubbleNsbmd};
 
 void UnkStruct_0217b728::RefreshNodeOffsetPosition() {
     MtxFx43 nodeMatrix;

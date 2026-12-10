@@ -959,9 +959,9 @@ void CardHandScene::AdvanceAmountTransfers() {
         for (s32 j = 0; j < 4; j++) {
             if (mAmountByWinnerAndLoser[i][j] > 0) {
                 {
-                    PlaneVector t1(0x8000, mPlayerEntryPositions[j].mY + 0x18000);
-                    PlaneVector t2(0x70000, mPlayerEntryPositions[i].mY + 0x18000);
-                    mTransferImage.StartMoveBetween(&t1, &t2, 64);
+                    PlaneVector startPos(0x8000, mPlayerEntryPositions[j].mY + 0x18000);
+                    PlaneVector targetPos(0x70000, mPlayerEntryPositions[i].mY + 0x18000);
+                    mTransferImage.StartMoveBetween(&startPos, &targetPos, 64);
                 }
                 mAmountByWinnerAndLoser[i][j]--;
                 mPendingWinner = i;

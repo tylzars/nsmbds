@@ -58,7 +58,7 @@ BOOL LineAttachment::TryFindLine(s32 topResult, s32 lineFlags, s32 extendEnds) {
     PointLine *line;
     groupBits = gExecuteBlockedMask & 0x24;
     data_0208ae98 = 0x80000000;
-    data_0208ae8c = mLine;
+    gLineAttachmentPointLine = mLine;
     mLine = NULL;
     line = gListTail;
     mFoundLine = NULL;
@@ -80,7 +80,7 @@ BOOL LineAttachment::TryFindLine(s32 topResult, s32 lineFlags, s32 extendEnds) {
 
 BOOL LineAttachment::TryKeepFoundLine(s32 topResult, s32 lineFlags, s32 extendEnds) {
     if (mFoundLine != NULL) {
-        data_0208ae8c = mFoundLine;
+        gLineAttachmentPointLine = mFoundLine;
         if (mFoundLine->mLinked != 0) {
             if ((this->*gHandler)(mFoundLine, topResult, lineFlags, extendEnds) != 0) {
                 return TRUE;
@@ -259,12 +259,13 @@ BOOL LineAttachment::TrySnapToSlopedLine(PointLine *line, BOOL topResult, u32 li
         mOwner != line->mOwner && wrappedPosition.x >= leftEnd && wrappedPosition.x < rightEnd) {
         distanceFromLeft = wrappedPosition.x - leftEnd;
         offsetFromLeft.mX = distanceFromLeft;
-        rise = FX_Div((s32) ((s64) distanceFromLeft * line->mPointDifference.mY + 0x800 >> 12), line->mPointDifference.mX);
+        rise =
+            FX_Div((s32) ((s64) distanceFromLeft * line->mPointDifference.mY + 0x800 >> 12), line->mPointDifference.mX);
         offsetFromLeft.mY = rise;
         snappedHeight = rise + lineHeight;
         lineHeight = snappedHeight;
         accepted = 0;
-        if (data_0208ae8c == line) {
+        if (gLineAttachmentPointLine == line) {
             lineBits &= ~2;
         }
         if (lineBits & 1) {
@@ -309,7 +310,7 @@ BOOL LineAttachment::TrySnapToSlopedLine(PointLine *line, BOOL topResult, u32 li
 }
 
 BOOL LineAttachment::TrySnapToRotatedLine(PointLine *line, BOOL topResult, u32 lineFlags, BOOL wrapOffset,
-                                         BOOL extendEnds) {
+                                          BOOL extendEnds) {
     Vector *position;
     u16 lineBits;
     s16 lineAngle;
@@ -364,7 +365,7 @@ BOOL LineAttachment::TrySnapToRotatedLine(PointLine *line, BOOL topResult, u32 l
     if ((mLayer == line->mLayer || mLayer == LINE_ATTACHMENT_LAYER_ANY || line->mLayer == 0xff) &&
         mOwner != line->mOwner && rotatedPosition.mX >= 0 && rotatedPosition.mX < rotatedSpan.mX) {
         accepted = 0;
-        if (data_0208ae8c == line) {
+        if (gLineAttachmentPointLine == line) {
             lineBits &= ~2;
         }
         if (lineBits & 1) {
@@ -418,7 +419,7 @@ BOOL LineAttachment::TrySnapToRotatedLine(PointLine *line, BOOL topResult, u32 l
 }
 
 s32 data_0208ae98;
-PointLine *data_0208ae8c;
+PointLine *gLineAttachmentPointLine;
 PointLine *gListTail;
 PointLine *gListHead;
 
@@ -545,7 +546,7 @@ BOOL LineAttachment::TrySnapToCircleUpperHalf(Unk0201c1e4B *line, s32 b, s32 c, 
             } else if (distanceFromCenter <= radius + 0x1000 && distanceFromCenter > radius - 0x8000) {
                 angleFromCenter = ComputeAngleFromComponents(offsetFromCenter.mY, offsetFromCenter.mX);
                 if (angleFromCenter >= 0 && (u16) (angleFromCenter - (line->mAngle - line->mUnk_80)) < line->mUnk_84) {
-                    if (data_0208ae8c == line) {
+                    if (gLineAttachmentPointLine == line) {
                         s64 squaredHeight = (s64) radius * radius;
                         squaredHeight -= (s64) offsetFromCenter.mX * offsetFromCenter.mX;
                         heightOffset = ComputeSquareRoot(squaredHeight);
@@ -626,7 +627,7 @@ BOOL LineAttachment::TrySnapToCircleLowerHalf(Unk0201c1e4B *line, s32 b, s32 c, 
             } else if (distanceFromCenter >= radius - 0x1000 && distanceFromCenter < radius + 0x8000) {
                 angleFromCenter = ComputeAngleFromComponents(offsetFromCenter.mY, offsetFromCenter.mX);
                 if (angleFromCenter < 0 && (u16) (angleFromCenter - (line->mAngle - line->mUnk_80)) < line->mUnk_84) {
-                    if (data_0208ae8c != line || angleFromCenter > -0x1000 || angleFromCenter < -0x7000) {
+                    if (gLineAttachmentPointLine != line || angleFromCenter > -0x1000 || angleFromCenter < -0x7000) {
                         sineIndex = ((u16) angleFromCenter >> 4) << 1;
                         circleOffsetHorizontal = (s32) (((s64) radius * data_02080304[sineIndex + 1] + 0x800) >> 12);
                         circleOffsetVertical = (s32) (((s64) radius * data_02080304[sineIndex] + 0x800) >> 12);

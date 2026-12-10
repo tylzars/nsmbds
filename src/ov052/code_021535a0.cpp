@@ -155,7 +155,7 @@ static inline SettingsScreenFn func_ov052_0215b6d0_inline() {
     return &SettingsScreen::DrawRowsForEnterRowsState;
 }
 
-void *gManualSelectionOamEntries[2] = {data_ov052_0215bae4, data_ov052_0215ba54};
+void *gManualSelectionOamEntries[2] = {gManualSelectionOamEntry0, gManualSelectionOamEntry1};
 
 ProcessKind data_ov052_0215b6c0 = {CreateSettingsScreen, 5, 0xd};
 
@@ -217,13 +217,13 @@ static inline SettingsScreenFn GetSlideInToEntriesFunc() {
 }
 
 void *gDecidedRoundCountOamEntries[5] = {data_ov052_0215b884, data_ov052_0215b894, data_ov052_0215b944,
-                                         data_ov052_0215b8a4, data_ov052_0215b8e4};
+                                         gDecidedRoundCountOamEntry3, data_ov052_0215b8e4};
 void *gEntryOamEntries[5] = {data_ov052_0215ba34, data_ov052_0215ba14, data_ov052_0215b9f4, data_ov052_0215b994,
                              data_ov052_0215b9b4};
-void *gLivesLevelOamEntries[3] = {data_ov052_0215b8b4, data_ov052_0215b8c4, data_ov052_0215bab4};
-void *gFirstRowLevelOamEntries[3] = {data_ov052_0215b924, data_ov052_0215b8d4, data_ov052_0215b8f4};
+void *gLivesLevelOamEntries[3] = {gLivesLevelOamEntry0, gLivesLevelOamEntry1, gLivesLevelOamEntry2};
+void *gFirstRowLevelOamEntries[3] = {gFirstRowLevelOamEntry0, gFirstRowLevelOamEntry1, gFirstRowLevelOamEntry2};
 s32 gSecondRowLevelOamIndex[3] = {0x7, 0x8, 0x9};
-void *gSecondRowLevelOamEntries[3] = {data_ov052_0215b934, data_ov052_0215b954, data_ov052_0215b974};
+void *gSecondRowLevelOamEntries[3] = {gSecondRowLevelOamEntry0, gSecondRowLevelOamEntry1, gSecondRowLevelOamEntry2};
 s32 gLivesLevelOamIndex[3] = {0xc, 0xd, 0xe};
 
 Process *CreateSettingsScreen(void) {

@@ -35,7 +35,7 @@ BakubakuFn gBakubakuSuckThenBiteFuncEntry = &Bakubaku::AdvanceSuckThenBite;
 const s16 gBakubakuAngleYTable[2] = {0x4000, -0x4000};
 BakubakuFn gBakubakuTowardOffsetFuncEntry = &Bakubaku::AdvanceTowardOffsetUntilTimerEnds;
 
-const s16 data_ov046_021483f4[2] = {0x200, -0x200};
+const s16 gBakubakuRotateYawPerCallByFacing[2] = {0x200, -0x200};
 
 static inline BOOL func_ov046_02147278_inline(s32 a) {
     return a != 0;
@@ -213,7 +213,7 @@ BOOL Bakubaku::AdvancePatrolDirection() {
 
 BOOL Bakubaku::AdvanceRotateYawIfFlipped() {
     if (mIsRotatingYaw != 0) {
-        if (AdvanceRotationToLimit(gBakubakuAngleYTable, data_ov046_021483f4)) {
+        if (AdvanceRotationToLimit(gBakubakuAngleYTable, gBakubakuRotateYawPerCallByFacing)) {
             mIsRotatingYaw = 0;
         }
         if (mIsRotatingYaw == 0) {

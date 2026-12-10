@@ -84,7 +84,7 @@ static inline SubScreenPanelIndexFn func_ov000_020ca0dc_inline() {
     return &SubScreenPanel::RefreshBoxScaleFromTable;
 }
 
-void *gBoxFrameEntries[2] = {gBoxFrameEntriesNoLink, data_ov052_0215c2dc};
+void *gBoxFrameEntries[2] = {gBoxFrameEntriesNoLink, gBoxFrameEntry1};
 
 static inline SubScreenPanelIndexFn func_ov000_020ca074_inline() {
     return &SubScreenPanel::EnterBoxResetScaleState;
@@ -94,7 +94,7 @@ static inline SubScreenPanelIndexFn func_ov000_020c9fd4_inline() {
     return &SubScreenPanel::GrowButtonScale;
 }
 
-void *gSlotCharacterMarkerEntries[2] = {data_ov052_0215c344, data_ov052_0215c31c};
+void *gSlotCharacterMarkerEntries[2] = {gSlotCharacterMarkerEntry0, gSlotCharacterMarkerEntry1};
 u32 gBoxYOffsets[2];
 void *gProgressMarkerEntriesByCharacter[2] = {gProgressMarkerEntriesCharacterZero, gProgressMarkerEntriesCharacterOne};
 extern "C" const s32 gPickLimitsFewerCoinsGoalCount3[12] = {0x1, 0x3, 0x8, 0xa, 0xd, 0x10,

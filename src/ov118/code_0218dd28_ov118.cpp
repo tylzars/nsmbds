@@ -180,7 +180,7 @@ void WTurntable::AdvanceRotateNodesAndFlip() {
     }
     if (step == 1) {
         mTargetPos.y = mJointPos.y;
-        s16 *v4 = &mSecondNodeAngle.mAngleZ;
+        s16 *secondNodeAngleZPtr = &mSecondNodeAngle.mAngleZ;
         mFirstNodeAngle.mAngleZ = mFirstNodeAngle.mAngleZ + 0x100;
         mSecondNodeAngle.mAngleZ -= 0x100;
         if ((u16) mSecondNodeAngle.mAngleZ != 0xfc00) {

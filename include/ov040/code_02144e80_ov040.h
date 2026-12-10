@@ -78,8 +78,8 @@ extern KoopaKeyFn gKoopaKeyDefaultFuncEntry;
 extern KoopaKeyFn gKoopaKeyCarriedFuncEntry;
 extern KoopaKeyFn gKoopaKeyFirstStepFuncEntry;
 
-extern const TileBoundsRecord data_ov040_021464b0;
-extern const TileBoundsRecord data_ov040_021464bc;
+extern const TileBoundsRecord gKoopaKeySideBounds;
+extern const TileBoundsRecord gKoopaKeyTopBounds;
 extern const ColliderParams gKoopaKeyColliderParams;
 
 extern const s32 gNoMarkerPositionsByIndex[8][3];

@@ -755,7 +755,7 @@ class StackedNumberPopup;
 extern NumberPopup *gNumberPopups;
 extern NumberPopup *gActivePopupHead;
 
-extern s32 data_ov128_02105edc;
+extern s32 gNumberPopupGlyphBase;
 
 extern s16 gPairRemoveTimer;
 

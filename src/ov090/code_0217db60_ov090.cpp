@@ -104,12 +104,12 @@ void StalkBand::RefreshControlPoints(s32 angle) {
     mUnk_160 = length;
 }
 
-void StalkBand::InitBand(s32 length, u8 b, s32 c, u16 angle) {
+void StalkBand::InitBand(s32 length, u8 halfWidth, s32 textureHeight, u16 angle) {
     mLength = length;
     RefreshControlPoints(angle);
     mControlPoints[1].mX = 0;
     mControlPoints[1].mY = 0;
-    ((CurveBand *) this)->InitDrawParams(b, c, 0, 3);
+    ((CurveBand *) this)->InitDrawParams(halfWidth, textureHeight, 0, 3);
 }
 
 void StalkBand::DrawAtAngle(Vector *drawPos, s32 angle) {

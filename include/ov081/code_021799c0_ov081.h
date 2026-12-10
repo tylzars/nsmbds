@@ -10,5 +10,5 @@ BOOL LoadPakkunFilesAndBubbleNsbmd(void);
 Process *func_ov081_0217a704(void);
 Process *func_ov081_0217a764(void);
 
-extern ProcessKindRecord data_ov081_0217b714;
-extern ProcessKindRecord data_ov081_0217b708;
+extern ProcessKindRecord gKindRecord99;
+extern ProcessKindRecord gKindRecord100;

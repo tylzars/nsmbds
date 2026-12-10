@@ -70,7 +70,7 @@ const s32 gRunnerStartX[2] = {0x40, 0xc0};
 const u8 gRunnerRunRightImages[8] = {0x7, 0x8, 0x9, 0xa, 0x9, 0x8, 0x0, 0x0};
 const u8 gRunnerRunLeftImages[8] = {0x0, 0x1, 0x2, 0x3, 0x2, 0x1, 0x0, 0x0};
 const s32 data_ov128_020fb9d0[2] = {-0x80, -0x80};
-const s32 data_ov128_020fb9a8[2] = {-0x50, -0x90};
+const s32 gCatcherEndRowsY4[2] = {-0x50, -0x90};
 const s32 data_ov128_020fb9e0[2] = {-0x50, -0x90};
 const u8 gCatcherCountByLayout[8] = {0x2, 0x2, 0x2, 0x2, 0x2, 0x2, 0x0, 0x0};
 const s32 gCatcherSweepRowsY[2] = {-0x68, -0x98};
@@ -111,7 +111,7 @@ KindTableRecord gCatcherSceneRecord = {{CreateCatcherScene, 343, 343}, 1, 7, dat
 const s32 *gCatcherSpeedLimitsX[6] = {data_ov128_020fb9c8, data_ov128_020fb9b8, data_ov128_020fba08,
                                       data_ov128_020fba30, data_ov128_020fba50, data_ov128_020fba00};
 const s32 *gCatcherEndRowsY[6] = {data_ov128_020fb9b0, data_ov128_020fb9f0, data_ov128_020fb9e8,
-                                  data_ov128_020fb9e0, data_ov128_020fb9a8, data_ov128_020fb9d8};
+                                  data_ov128_020fb9e0, gCatcherEndRowsY4,   data_ov128_020fb9d8};
 const s32 *gCatcherDescentRowsY[6] = {data_ov128_020fba48, data_ov128_020fba40, data_ov128_020fba38,
                                       data_ov128_020fb9d0, data_ov128_020fba28, data_ov128_020fba20};
 

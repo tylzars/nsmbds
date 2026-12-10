@@ -115,7 +115,7 @@ s32 ValueExchangeScreen::TryInitOnCreate() {
 }
 
 s32 ValueExchangeScreen::AdvanceOnExecute() {
-    s32 s;
+    s32 value;
     s32 allReceived;
     s32 i;
     ParticipantInfo *participantInfo;
@@ -142,7 +142,7 @@ s32 ValueExchangeScreen::AdvanceOnExecute() {
             }
             mState = VALUE_EXCHANGE_SCREEN_STATE_SEND_VALUE;
         case VALUE_EXCHANGE_SCREEN_STATE_SEND_VALUE:
-            if (mValueExchange.TrySendValue(&s) != 0) {
+            if (mValueExchange.TrySendValue(&value) != 0) {
                 mState = VALUE_EXCHANGE_SCREEN_STATE_UNTIL_ALL_RECEIVED;
             }
             break;

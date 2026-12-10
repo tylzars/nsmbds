@@ -125,13 +125,13 @@ BOOL Pakkun::AdvanceRotateAndAddProjectile(s32 a) {
             mRotation.mAngleY = angleY + gPakkunAngleYPerCallByFacing[mFacing];
         }
         if (mPakkunNsbmdAndNsbca.mFrameIndexCounter.mFramePosition == 0x3a000) {
-            Vector v6;
+            Vector unusedPos;
             u8 direction =
                 mFacing | (((verticalResult - (nearestSlotPlayer->mCenterOffset.y >> 12)) & 0x80000000) >> 30);
-            v6.x = 0x1e99;
-            v6.y = 0x1e99;
-            v6.z = 0x1e99;
-            AddDiagonalProjectile(mNodeOffsetPosition, direction, &v6);
+            unusedPos.x = 0x1e99;
+            unusedPos.y = 0x1e99;
+            unusedPos.z = 0x1e99;
+            AddDiagonalProjectile(mNodeOffsetPosition, direction, &unusedPos);
         }
         if (mPakkunNsbmdAndNsbca.mFrameIndexCounter.IsAtEnd() != 0) {
             SetCurrentFunc(func_ov081_0217b11c_inline(), 0);

@@ -205,7 +205,7 @@ extern const s32 gKoopaJrJumpRunFrameSpeeds[];
 BOOL LoadKoopaJrFilesAndObjVramFiles(void);
 Process *CreateKoopaJr(void);
 
-extern const s16 data_ov028_02140e00[];
+extern const s16 gKoopaJrRotateYawPerCallByFacing[];
 extern const s32 gKoopaJrKnockBackVelocityX[];
 extern const s32 gKoopaJrStompEmitterOffsetX[];
 extern const s32 gKoopaJrKnockBackEmitterOffsetX[];
@@ -225,8 +225,8 @@ void StartShakeOnMatchingSlots(s32 presetIndex, u8 matchValue);
 void SetAttackRaised(s32 value);
 
 extern const u16 data_ov028_02140e84[];
-extern const TileBoundsRecord data_ov028_02140ef0;
-extern const TileBoundsRecord data_ov028_02140efc;
+extern const TileBoundsRecord gKoopaJrBoundsRecord;
+extern const TileBoundsRecord gKoopaJrSideBounds;
 extern const s32 gKoopaJrDefaultVisibilityFrames[];
 extern const ColliderParams gKoopaJrColliderParams;
 extern KoopaJrFn gKoopaJrSlowToStopEntry;

@@ -22,4 +22,4 @@ void ResetFollowXAndHoldTimer(void);
 void StartShakeOnMatchingSlots(s32 presetIndex, u8 matchValue);
 void ClearShakesWrapper(void);
 
-extern ProcessKindRecord data_ov043_02148b08;
+extern ProcessKindRecord gKindRecord116;

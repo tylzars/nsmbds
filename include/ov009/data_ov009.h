@@ -15,32 +15,32 @@ extern OamSourceEntry data_ov009_020db274[];
 // code_020db304
 extern OamSourceEntry data_ov009_020db304[];
 extern OamSourceEntry data_ov009_020db34c[];
-extern OamSourceEntry data_ov009_020db3fc[];
+extern OamSourceEntry gMenuEntryOamSourceEntry3[];
 extern OamSourceEntry data_ov009_020db4ac[];
 extern OamSourceEntry data_ov009_020db56c[];
 
 // code_020db644
 extern OamSourceEntry data_ov009_020db644[];
 extern OamSourceEntry data_ov009_020db64c[];
-extern OamSourceEntry data_ov009_020db654[];
+extern OamSourceEntry gSlotStatusSourceEntry0[];
 extern OamSourceEntry data_ov009_020db65c[];
-extern OamSourceEntry data_ov009_020db66c[];
-extern OamSourceEntry data_ov009_020db67c[];
+extern OamSourceEntry gSlotWorldSourceEntry4[];
+extern OamSourceEntry gSlotWorldSourceEntry5[];
 extern OamSourceEntry data_ov009_020db68c[];
-extern OamSourceEntry data_ov009_020db69c[];
+extern OamSourceEntry gSlotStatusSourceEntry1[];
 extern OamSourceEntry data_ov009_020db6ac[];
-extern OamSourceEntry data_ov009_020db6bc[];
+extern OamSourceEntry gSlotWorldSourceEntry7[];
 extern OamSourceEntry data_ov009_020db6cc[];
-extern OamSourceEntry data_ov009_020db6dc[];
-extern OamSourceEntry data_ov009_020db6ec[];
+extern OamSourceEntry gSlotWorldSourceEntry6[];
+extern OamSourceEntry gSlotStatusSourceEntry2[];
 
 // code_020db704
 extern OamSourceEntry data_ov009_020db704[];
 extern OamSourceEntry data_ov009_020db724[];
 extern OamSourceEntry data_ov009_020db744[];
-extern OamSourceEntry data_ov009_020db764[];
-extern OamSourceEntry data_ov009_020db794[];
-extern OamSourceEntry data_ov009_020db7c4[];
+extern OamSourceEntry gSlotPanelSourceEntry0[];
+extern OamSourceEntry gSlotPanelSourceEntry1[];
+extern OamSourceEntry gSlotPanelSourceEntry2[];
 extern OamSourceEntry gFirstChoiceButtonEntries[];
 extern OamSourceEntry data_ov009_020db854[];
 extern OamSourceEntry gSecondChoiceButtonEntries[];

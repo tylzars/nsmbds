@@ -18,7 +18,7 @@ void AdvanceSound(void);
 void ShowTextScreenAndRestoreLcd(u32 a, u32 subBg1ScrollY, BOOL useFullSetup);
 void SetupTextScreenByMultiBootRole(void);
 s32 AdvanceSoundAndHideScreensOnPressed(void);
-void SetupScreensAndRenderText(u32 a, u32 subBg1ScrollY);
+void SetupScreensAndRenderText(u32 textIndex, u32 subBg1ScrollY);
 void LoadTextScreenBackgrounds(void);
 void SuspendAndAdvanceSound(void);
 void AddLinkLevelOamEntry(u32 tile, u32 palette);

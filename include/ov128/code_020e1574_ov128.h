@@ -6,7 +6,7 @@ struct KindTableRecord;
 
 extern KindTableRecord gCatcherSceneRecord;
 
-extern const s32 data_ov128_020fb9a8[2];
+extern const s32 gCatcherEndRowsY4[2];
 extern const s32 data_ov128_020fb9b0[2];
 extern const s32 data_ov128_020fb9b8[2];
 extern const s32 data_ov128_020fb9c8[2];

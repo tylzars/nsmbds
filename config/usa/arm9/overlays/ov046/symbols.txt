@@ -32,7 +32,7 @@ _ZN8Bakubaku27AdvanceCurrentFuncOrDefaultEv kind:function(arm,size=0x48) addr:0x
 _ZN8Bakubaku14SetCurrentFuncEPMS_FivE kind:function(arm,size=0x8c) addr:0x021482b0
 _Z17LoadBakubakuFilesv kind:function(arm,size=0x34) addr:0x0214833c
 _Z14CreateBakubakuv kind:function(arm,size=0x84) addr:0x02148370
-data_ov046_021483f4 kind:data(any) addr:0x021483f4
+gBakubakuRotateYawPerCallByFacing kind:data(any) addr:0x021483f4
 gBakubakuAngleYTable kind:data(any) addr:0x021483f8
 data_ov046_021483fc kind:data(any) addr:0x021483fc
 data_ov046_02148404 kind:data(any) addr:0x02148404

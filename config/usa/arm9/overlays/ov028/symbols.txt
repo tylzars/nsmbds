@@ -82,7 +82,7 @@ gKoopaJrAttackKind3Level1 kind:data(any) addr:0x02140df0
 gKoopaJrOscillationAngleSteps kind:data(any) addr:0x02140df4
 gKoopaJrAttackKind3Level0 kind:data(any) addr:0x02140df8
 gKoopaJrAttackKindOtherLevel2 kind:data(any) addr:0x02140dfc
-data_ov028_02140e00 kind:data(any) addr:0x02140e00
+gKoopaJrRotateYawPerCallByFacing kind:data(any) addr:0x02140e00
 gKoopaJrGuardTimerStarts kind:data(any) addr:0x02140e04
 gKoopaJrAttackKind3Level2 kind:data(any) addr:0x02140e0c
 gKoopaJrAttackCountKind0 kind:data(any) addr:0x02140e14
@@ -110,8 +110,8 @@ gKoopaJrRunSpeedPerCallOther kind:data(any) addr:0x02140ec0
 gKoopaJrSlowSpeedPerCallKind03 kind:data(any) addr:0x02140ecc
 gKoopaJrSlowSpeedPerCallOther kind:data(any) addr:0x02140ed8
 gKoopaJrGuardAnimationSpeeds kind:data(any) addr:0x02140ee4
-data_ov028_02140ef0 kind:data(any) addr:0x02140ef0
-data_ov028_02140efc kind:data(any) addr:0x02140efc
+gKoopaJrBoundsRecord kind:data(any) addr:0x02140ef0
+gKoopaJrSideBounds kind:data(any) addr:0x02140efc
 gKoopaJrGuardSpeedPerCallKind03 kind:data(any) addr:0x02140f08
 gKoopaJrStompScoreIndices kind:data(any) addr:0x02140f14
 gKoopaJrJumpRunFrameSpeeds kind:data(any) addr:0x02140f20

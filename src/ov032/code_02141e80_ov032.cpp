@@ -134,8 +134,8 @@ void VPakkun::AddProjectile() {
         highBits = mNearestSide << 1;
         packedBits |= highBits;
     }
-    Vector v3(0x1e99, 0x1e99, 0x1e99);
-    AddDiagonalProjectile(projectilePos, packedBits, &v3);
+    Vector unusedPos(0x1e99, 0x1e99, 0x1e99);
+    AddDiagonalProjectile(projectilePos, packedBits, &unusedPos);
 }
 
 void VPakkun::RefreshNodeOffsetPositions() {

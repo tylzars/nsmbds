@@ -92,8 +92,8 @@ void Kuruma4::DrawAtEachRoundedPosition() {
         roundedPos.x = roundedPos.x & -0x1000;
         roundedPos.y = roundedPos.y & -0x1000;
         G3_LoadMtx43(&gViewMatrix);
-        static Vector v3(-0x10000, 0x8000, 0);
-        mKurumaLiftNsbtx.DrawQuadsOfLength(&roundedPos, &v3, 0x20000, 0);
+        static Vector origin(-0x10000, 0x8000, 0);
+        mKurumaLiftNsbtx.DrawQuadsOfLength(&roundedPos, &origin, 0x20000, 0);
         entry++;
     } while (entry < entriesEnd);
 }

@@ -290,7 +290,7 @@ gLineTail kind:bss addr:0x0208ae64
 _ZGVadvanceFuncs$1029 kind:bss addr:0x0208ae68 local
 advanceFuncs$1029 kind:bss(size=0x10) addr:0x0208ae6c local
 attachFuncs$878 kind:bss(size=0x10) addr:0x0208ae7c local
-data_0208ae8c kind:bss addr:0x0208ae8c
+gLineAttachmentPointLine kind:bss addr:0x0208ae8c
 gListHead kind:bss addr:0x0208ae90
 gListTail kind:bss addr:0x0208ae94
 data_0208ae98 kind:bss addr:0x0208ae98

@@ -69,8 +69,8 @@ gPakkunColliderParams kind:data(any) addr:0x0217b698
 @3648 kind:data(any) addr:0x0217b6f0 local
 @3604 kind:data(any) addr:0x0217b6f8 local
 @3667 kind:data(any) addr:0x0217b700 local
-data_ov081_0217b708 kind:data(any) addr:0x0217b708 ambiguous
-data_ov081_0217b714 kind:data(any) addr:0x0217b714 ambiguous
+gKindRecord100 kind:data(any) addr:0x0217b708 ambiguous
+gKindRecord99 kind:data(any) addr:0x0217b714 ambiguous
 @3518 kind:data(any) addr:0x0217b834 local
 @3494 kind:data(any) addr:0x0217b83c local
 @3512 kind:data(any) addr:0x0217b844 local

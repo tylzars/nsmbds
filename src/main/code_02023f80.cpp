@@ -116,7 +116,7 @@ void LoadTextScreenBackgrounds(void) {
     LoadCompressedFileInto(FILE_MENU_COMMON_D_2D_MGVS_BG_LAYER13_NSC_BIN, G2S_GetBG2ScrPtr());
 }
 
-void SetupScreensAndRenderText(u32 a, u32 subBg1ScrollY) {
+void SetupScreensAndRenderText(u32 textIndex, u32 subBg1ScrollY) {
     MIi_CpuClear16(0, BG_PLTT_PTR, 2);
     MIi_CpuClear16(0, SUB_BG_PLTT_PTR, 2);
     gMainDispcntFlags = 0;
@@ -171,7 +171,7 @@ void SetupScreensAndRenderText(u32 a, u32 subBg1ScrollY) {
         u16 *subBg1Screen = SUB_BG1_SCR_U16();
         SetupTextTargetsAndClearMap(subBg1Char, 0, 15, subBg1Screen, 228, 24, 12);
     }
-    RenderTextToScreenMap(a, 0, 0, 1, 0);
+    RenderTextToScreenMap(textIndex, 0, 0, 1, 0);
 }
 
 s32 AdvanceSoundAndHideScreensOnPressed(void) {

@@ -214,9 +214,9 @@ ModelRenderAnimation::ModelRenderAnimation() {
 ModelRenderAnimation::~ModelRenderAnimation() {}
 
 BOOL ModelRenderAnimation::TryInitModelAndAnm(NNSG3dResFileHeader *modelFile, NNSG3dResFileHeader *animationFile,
-                                              u32 modelIndex, s32 animationIndex, s32 e) {
+                                              u32 modelIndex, s32 animationIndex, s32 polygonId) {
     AnimationResource *animationResource;
-    if (InitModelRenderObject(modelFile, modelIndex, e) == 0) {
+    if (InitModelRenderObject(modelFile, modelIndex, polygonId) == 0) {
         return FALSE;
     }
     mAnimationFile = animationFile;
@@ -287,11 +287,11 @@ ModelRenderAnimationBlend::~ModelRenderAnimationBlend() {}
 
 BOOL ModelRenderAnimationBlend::TryInitModelAndAnmEntries(NNSG3dResFileHeader *modelFile,
                                                           NNSG3dResFileHeader *animationFile, u32 modelIndex,
-                                                          s32 animationIndex, s32 e) {
+                                                          s32 animationIndex, s32 polygonId) {
     s32 i;
     AnimationResource *animationResource;
     u32 n;
-    if (InitModelRenderObject(modelFile, modelIndex, e) == 0) {
+    if (InitModelRenderObject(modelFile, modelIndex, polygonId) == 0) {
         return FALSE;
     }
     mAnimationFile = animationFile;

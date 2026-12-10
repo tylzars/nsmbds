@@ -67,8 +67,8 @@ data_ov040_0214646c kind:data(any) addr:0x0214646c
 data_ov040_02146474 kind:data(any) addr:0x02146474
 gTriggerDistances kind:data(word[9]) addr:0x02146480
 gPeachAndSignBoundsRecord kind:data(word[3]) addr:0x021464a4
-data_ov040_021464b0 kind:data(any) addr:0x021464b0
-data_ov040_021464bc kind:data(any) addr:0x021464bc
+gKoopaKeySideBounds kind:data(any) addr:0x021464b0
+gKoopaKeyTopBounds kind:data(any) addr:0x021464bc
 gKoopaKeyColliderParams kind:data(any) addr:0x021464c8
 gNoMarkerPositionsByIndex kind:data(any) addr:0x021464e4
 __sinit_code_02141e80_ov040.cpp kind:function(arm,size=0x110) addr:0x02146544 local
@@ -83,7 +83,7 @@ __sinit_code_02144e80_ov040.cpp kind:function(arm,size=0x68) addr:0x02146654 loc
 @4190 kind:data(any) addr:0x02146708 local
 @4184 kind:data(any) addr:0x02146710 local
 @4178 kind:data(any) addr:0x02146718 local
-data_ov040_02146720 kind:data(any) addr:0x02146720
+gKindRecord114 kind:data(any) addr:0x02146720
 _ZTV18UnkStruct_02146734 kind:data(word[71]) addr:0x0214672c
 @3573 kind:data(any) addr:0x02146848 local
 @3579 kind:data(any) addr:0x02146850 local

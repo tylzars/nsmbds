@@ -54,8 +54,8 @@ void Gamaguchi::AdvanceCurrentFuncOrDefault() {
 }
 
 void Gamaguchi::CreateCoinAtOffsetY() {
-    Vector v1(mPos.x, mPos.y + 0x8000, 0);
-    CreateWithStartValues(PROCESS_KIND_COIN, 3, &v1, NULL, NULL, NULL);
+    Vector position(mPos.x, mPos.y + 0x8000, 0);
+    CreateWithStartValues(PROCESS_KIND_COIN, 3, &position, NULL, NULL, NULL);
 }
 
 static inline BOOL func_ov080_0217c5f8_inline(GamaguchiFn *firstEntry, GamaguchiFn *secondEntry) {
@@ -420,7 +420,8 @@ s32 Gamaguchi::TryInitOnCreate() {
     mScale.x = 0x1800;
     mScale.y = 0x1800;
     mScale.z = 0x1800;
-    mMainTileContact.SetBoundsFromObject(this, &data_ov080_0217d328, &data_ov080_0217d310, &data_ov080_0217d31c, NULL);
+    mMainTileContact.SetBoundsFromObject(this, &gGamaguchiTopBounds, &gGamaguchiUndersideBounds, &gGamaguchiSideBounds,
+                                         NULL);
     mCollider.SetupCollider(this, &gGamaguchiColliderParams, 0);
     mCollider.AddToColliderList();
     mRotationOffset.mX = 0;
@@ -488,9 +489,9 @@ GamaguchiFn gGamaguchiHandler = &Gamaguchi::AdvanceCreateCoinsThenRequestEnd;
 
 const s32 data_ov080_0217d308[2] = {0x1e00, -0x1e00};
 const s32 data_ov080_0217d300[2] = {-0x34cc, 0x34cc};
-const TileBoundsRecord data_ov080_0217d310 = {0, 0, 0x10000};
-const TileBoundsRecord data_ov080_0217d31c = {0, 0xc000, 0x8000};
-const TileBoundsRecord data_ov080_0217d328 = {0, 0, 0};
+const TileBoundsRecord gGamaguchiUndersideBounds = {0, 0, 0x10000};
+const TileBoundsRecord gGamaguchiSideBounds = {0, 0xc000, 0x8000};
+const TileBoundsRecord gGamaguchiTopBounds = {0, 0, 0};
 const s32 data_ov080_0217d334[4] = {0x280, 0x280, 0x200, 0x180};
 const ColliderParams gGamaguchiColliderParams = {0, 0xc000, 0xc000, 0xc000, 4,
                                                  0, 0x93,   0xfffe, 0,      ResolveEnemyOrPlayerContact};

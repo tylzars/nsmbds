@@ -51,7 +51,7 @@ void BigIronBall::AdvanceCurrentFunc() {
 }
 
 ProcessKindRecord gBigIronBallRecord = {{CreateBigIronBall, 0xb9, 0xe2}, LoadBigIronBallNsbmd};
-const TileBoundsRecord data_ov121_0218df4c = {0x16002001, 0x4000, 0x2c000, {0x18000}};
+const TileBoundsRecord gBigIronBallSideBounds = {0x16002001, 0x4000, 0x2c000, {0x18000}};
 const s32 gBigIronBallSpeedPerCallTable[5] = {0x10, 0x20, 0x40, 0x60, 0x80};
 
 void BigIronBall::RefreshSpeedFromSlope() {
@@ -234,7 +234,8 @@ s32 BigIronBall::TryInitOnCreate() {
     mCollider.mParams.mHalfHeight = mColliderExtentY;
     mCollider.mShapeKind = 1;
     mCollider.AddToColliderList();
-    mMainTileContact.SetBoundsFromObject(this, &data_ov121_0218df3c, &data_ov121_0218df2c, &data_ov121_0218df4c, NULL);
+    mMainTileContact.SetBoundsFromObject(this, &gBigIronBallTopBounds, &gBigIronBallUndersideBounds,
+                                         &gBigIronBallSideBounds, NULL);
     mMainTileContact.RefreshTopContactWithLine();
     mPrevBits = mMainTileContact.mContactFlags & TILE_CONTACT_TOP_MASK;
     if ((mMainTileContact.mContactFlags & TILE_CONTACT_TOP_MASK) != 0) {
@@ -274,8 +275,8 @@ s32 BigIronBall::Release() {
 
 s32 BigIronBall::ReactToHazard() {}
 
-const TileBoundsRecord data_ov121_0218df3c = {0x6002001, -0x14000, 0x13000, {0}};
+const TileBoundsRecord gBigIronBallTopBounds = {0x6002001, -0x14000, 0x13000, {0}};
 const s16 data_ov121_0218df5c[4][2] = {{0, 0}, {0x1000, -0x1000}, {0x1800, -0x1800}, {0x2000, -0x2000}};
-const TileBoundsRecord data_ov121_0218df2c = {0x16002001, -0x14000, 0x13000, {0x30000}};
+const TileBoundsRecord gBigIronBallUndersideBounds = {0x16002001, -0x14000, 0x13000, {0x30000}};
 const ColliderParams gBigIronBallColliderParams = {
     0, 0x1f000, 0x18000, 0x18000, 4, 0xa, 0x93, 0, 0, (ColliderContactFn) ResolveBigIronBallContact};

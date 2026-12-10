@@ -987,11 +987,11 @@ BOOL SandWorm::AdvanceAimAndShoot() {
             if (r == 0xc000 && mLastShotFrame != r) {
                 s16 aimAngle = mAimAngle;
                 Vector v(mShotNodePos);
-                Vector w;
-                w.x = 0x1000;
-                w.y = 0x1000;
-                w.z = 0x1000;
-                AddModelProjectileWithRotation(3, &v, 0, aimAngle, &w, 0);
+                Vector scale;
+                scale.x = 0x1000;
+                scale.y = 0x1000;
+                scale.z = 0x1000;
+                AddModelProjectileWithRotation(3, &v, 0, aimAngle, &scale, 0);
                 mLastShotFrame = r;
                 StartSoundId(SE_EMY_SB_SHOOT, &mPos);
             }

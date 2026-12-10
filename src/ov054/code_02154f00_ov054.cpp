@@ -257,9 +257,9 @@ BOOL JumpStep::AdvanceCompressAndLaunch() {
             }
         }
         mInverseSquashScale = FX_Div(0x1000, mSquashScale);
-        u8 v3 = mCompressTimer;
-        if (v3 != 0) {
-            if (v3 == 1) {
+        u8 compressTimer = mCompressTimer;
+        if (compressTimer != 0) {
+            if (compressTimer == 1) {
                 mColliderOffsetY = mUnk_4d4;
                 mColliderHalfHeight = mUnk_4d8;
             } else {
