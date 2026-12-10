@@ -1,6 +1,20 @@
+#include "ov010/quad_grid.h"
+#include "autoload_3/data_02085b10.h"
+#include "main/code_02025a44.h"
+#include "ov010/code_020f51f0.h"
+#include "autoload_2/code_02045760.h"
+#include "main/code_02009560.h"
+#include "ov000/code_020adc74.h"
+#include "ov000/code_020af0cc.h"
+#include "ov010/code_020d9fe4.h"
+#include "registers.h"
+#include "code_02061d7c.h"
+#include "code_0205a340.h"
+#include "code_01ff9010.h"
+#include "code_01ffc968.h"
+#include "main/code_02006b64.h"
 #include "ov010/unk_types.h"
 #include "code_01ffcedc.h"
-#include "ov010/tile_follower_quad_grid.h"
 #include "ov010/code_020f0fd4.h"
 #include "main/code_0200c7d4.h"
 #include "ov010/code_020e8168.h"
@@ -8,6 +22,341 @@
 #include "ov010/code_02108bec.h"
 #include "ov010/code_020e9620.h"
 #include "main/code_02005230.h"
+
+static inline s32 func_ov010_020f40d0_inline(PlaneVector *planeVector) {
+    return *((volatile s32 *) (&planeVector->mX));
+}
+
+void TileFollower::ReverseSpeed() {
+    mSpeed = -mSpeed;
+    mReversed ^= 1;
+}
+
+void TileFollower::ClearBlockOffsets() {
+    PlaneVector *offset = mBlockOffsets;
+    PlaneVector *offsetsEnd = &mBlockOffsets[3];
+    do {
+        offset->mX = 0;
+        offset->mY = 0;
+        offset++;
+    } while (offset < offsetsEnd);
+}
+
+BOOL TileFollower::TryReverseOnBlock() {
+    PlaneVector *offset = mBlockOffsets;
+    PlaneVector *offsetsEnd = &mBlockOffsets[3];
+    do {
+        PlaneVector probePos;
+        probePos.mX = mPos.mX;
+        probePos.mY = mPos.mY;
+        probePos.mX += offset->mX;
+        probePos.mY += offset->mY;
+        probePos.mY += 0x10000;
+        probePos.mY &= -0x10000;
+        if (GetTileValueAtFixedPos(probePos.mX, probePos.mY) == 0x22) {
+            if (mNoReverseOnBlock == 0) {
+                ReverseSpeed();
+            }
+            mBlockedFlags |= 1;
+            return TRUE;
+        }
+        offset++;
+    } while (offset < offsetsEnd);
+    return FALSE;
+}
+
+BOOL TileFollower::TryGetCrossingOnSlopeLine(s32 lineSlope, s32 xLimit, PlaneVector *prevPos, PlaneVector *pos,
+                                             PlaneVector *outPoint) {
+    PlaneVector crossing;
+    PlaneVector delta = ComputePairDifference(pos, &prevPos->mX);
+    s32 posHorizontal;
+    if (delta.mX != 0) {
+        s32 stepSlope = FX_Div(delta.mY, delta.mX);
+        s32 stepIntercept = pos->mY - (s32) ((s64) stepSlope * pos->mX + 0x800 >> 12);
+        s32 slopeDifference = lineSlope - stepSlope;
+        if (slopeDifference != 0) {
+            s32 crossingX = FX_Div(stepIntercept, slopeDifference);
+            crossing.mX = crossingX;
+            crossing.mY = (s32) ((s64) lineSlope * crossingX + 0x800 >> 12);
+        } else {
+            if (stepIntercept != 0) {
+                return FALSE;
+            }
+            crossing.mX = func_ov010_020f40d0_inline(pos);
+            crossing.mY = pos->mY;
+        }
+        if ((u32) crossing.mX < (u32) xLimit) {
+            s32 lowX;
+            s32 highX;
+            if (pos->mX < prevPos->mX) {
+                lowX = pos->mX;
+                highX = prevPos->mX;
+            } else {
+                lowX = prevPos->mX;
+                highX = pos->mX;
+            }
+            if (crossing.mX >= lowX && crossing.mX <= highX) {
+                outPoint->mX = ((PlaneVector *) (&crossing))->mX;
+                outPoint->mY = (&crossing)->mY;
+                return TRUE;
+            }
+        }
+    } else if ((u32) pos->mX < (u32) xLimit) {
+        posHorizontal = pos->mX;
+        crossing.mX = posHorizontal;
+        crossing.mY = (s32) ((s64) lineSlope * posHorizontal + 0x800 >> 12);
+        s32 lowY;
+        s32 highY;
+        if (pos->mY < prevPos->mY) {
+            lowY = pos->mY;
+            highY = prevPos->mY;
+        } else {
+            lowY = prevPos->mY;
+            highY = pos->mY;
+        }
+        if (crossing.mY >= lowY && crossing.mY <= highY) {
+            outPoint->mX = crossing.mX;
+            outPoint->mY = crossing.mY;
+            return TRUE;
+        }
+    }
+    return FALSE;
+}
+
+BOOL TileFollower::TryGetCrossingYAtZeroX(s32 limit, PlaneVector *prevPos, PlaneVector *pos, s32 *crossingY) {
+    s32 prevX = prevPos->mX;
+    if (prevX != 0 && pos->mX != 0 && (prevX ^ pos->mX) >= 0) {
+        return FALSE;
+    }
+    PlaneVector delta = ComputePairDifference(pos, &prevPos->mX);
+    if (delta.mX != 0) {
+        s32 slope = FX_Div(delta.mY, delta.mX);
+        s32 interceptY = pos->mY - MUL_FIXED12_ROUNDED(slope, pos->mX);
+        if ((u32) interceptY < (u32) limit) {
+            s32 lowY;
+            s32 highY;
+            if (pos->mY < prevPos->mY) {
+                lowY = pos->mY;
+                highY = prevPos->mY;
+            } else {
+                lowY = prevPos->mY;
+                highY = pos->mY;
+            }
+            if (interceptY >= lowY && interceptY <= highY) {
+                *crossingY = interceptY;
+                return TRUE;
+            }
+        }
+    } else if (pos->mX == 0) {
+        if ((u32) pos->mY < (u32) limit) {
+            *crossingY = pos->mY;
+            return TRUE;
+        }
+    }
+    return FALSE;
+}
+
+BOOL TileFollower::DoesMotionCrossCircle(s32 radiusSquared, PlaneVector *prevPos, PlaneVector *pos) {
+    s32 newSide = MUL_FIXED12_ROUNDED(pos->mX, pos->mX);
+    newSide += MUL_FIXED12_ROUNDED(pos->mY, pos->mY);
+    newSide -= radiusSquared;
+    if (newSide == 0) {
+        return TRUE;
+    }
+    s32 oldSide = MUL_FIXED12_ROUNDED(prevPos->mX, prevPos->mX);
+    oldSide += MUL_FIXED12_ROUNDED(prevPos->mY, prevPos->mY);
+    oldSide -= radiusSquared;
+    if ((newSide ^ oldSide) < 0) {
+        return TRUE;
+    }
+    return FALSE;
+}
+
+BOOL TileFollower::TryStartDiagonalRise(PlaneVector *tilePos, PlaneVector *prevPos, PlaneVector *pos) {
+    tilePos->mY -= 0x10000;
+    prevPos->mX -= tilePos->mX;
+    prevPos->mY -= tilePos->mY;
+    pos->mX -= tilePos->mX;
+    pos->mY -= tilePos->mY;
+    PlaneVector hitPos;
+    BOOL hit;
+    {
+        PlaneVector relPrevPos;
+        relPrevPos.mX = prevPos->mX;
+        relPrevPos.mY = prevPos->mY;
+        PlaneVector relPos;
+        relPos.mX = pos->mX;
+        relPos.mY = pos->mY;
+        hit = TryGetCrossingOnSlopeLine(0x1000, 0x10000, &relPrevPos, &relPos, &hitPos);
+    }
+    if (hit) {
+        hitPos.mX += tilePos->mX;
+        hitPos.mY += tilePos->mY;
+        hitPos.mY = tilePos->mY;
+        mPos.mX = hitPos.mX;
+        mPos.mY = hitPos.mY;
+        StartDiagonalRise();
+    }
+    return hit;
+}
+
+BOOL TileFollower::TryStartDiagonalLower(PlaneVector *tilePos, PlaneVector *prevPos, PlaneVector *pos) {
+    prevPos->mX -= tilePos->mX;
+    prevPos->mY -= tilePos->mY;
+    pos->mX -= tilePos->mX;
+    pos->mY -= tilePos->mY;
+    PlaneVector hitPos;
+    BOOL hit;
+    {
+        PlaneVector relPrevPos;
+        relPrevPos.mX = prevPos->mX;
+        relPrevPos.mY = prevPos->mY;
+        PlaneVector relPos;
+        relPos.mX = pos->mX;
+        relPos.mY = pos->mY;
+        hit = TryGetCrossingOnSlopeLine(-0x1000, 0x10000, &relPrevPos, &relPos, &hitPos);
+    }
+    if (hit) {
+        hitPos.mX += tilePos->mX;
+        hitPos.mY += tilePos->mY;
+        hitPos.mY = tilePos->mY;
+        hitPos.mY -= 0x10000;
+        mPos.mX = hitPos.mX;
+        mPos.mY = hitPos.mY;
+        StartDiagonalLower();
+    }
+    return hit;
+}
+
+BOOL TileFollower::TryStartCornerBottomEdge(PlaneVector *tilePos, PlaneVector *prevPos, PlaneVector *pos) {
+    tilePos->mY -= 0x10000;
+    prevPos->mX -= tilePos->mX;
+    prevPos->mY -= tilePos->mY;
+    pos->mX -= tilePos->mX;
+    pos->mY -= tilePos->mY;
+    PlaneVector hitPos;
+    BOOL hit;
+    {
+        PlaneVector relPrevPos;
+        relPrevPos.mX = prevPos->mX;
+        relPrevPos.mY = prevPos->mY;
+        PlaneVector relPos;
+        relPos.mX = pos->mX;
+        relPos.mY = pos->mY;
+        hit = TryGetCrossingOnSlopeLine(0, 0x10000, &relPrevPos, &relPos, &hitPos);
+    }
+    if (hit) {
+        hitPos.mX += tilePos->mX;
+        hitPos.mY += tilePos->mY;
+        hitPos.mY = tilePos->mY;
+        mPos.mX = hitPos.mX;
+        mPos.mY = hitPos.mY;
+        StartCornerBottomEdge();
+    }
+    return hit;
+}
+
+BOOL TileFollower::TryStartCornerRightEdge(PlaneVector *tilePos, PlaneVector *prevPos, PlaneVector *pos) {
+    tilePos->mX += 0x10000;
+    tilePos->mY -= 0x10000;
+    prevPos->mX -= tilePos->mX;
+    prevPos->mY -= tilePos->mY;
+    pos->mX -= tilePos->mX;
+    pos->mY -= tilePos->mY;
+    PlaneVector hitPos;
+    BOOL hit;
+    {
+        PlaneVector relPrevPos;
+        relPrevPos.mX = prevPos->mX;
+        relPrevPos.mY = prevPos->mY;
+        PlaneVector relPos;
+        relPos.mX = pos->mX;
+        relPos.mY = pos->mY;
+        hit = TryGetCrossingYAtZeroX(0x10000, &relPrevPos, &relPos, &hitPos.mY);
+    }
+    if (hit) {
+        hitPos.mX = tilePos->mX;
+        hitPos.mY += tilePos->mY;
+        mPos.mX = hitPos.mX;
+        mPos.mY = hitPos.mY;
+        if (mVelocity.mY < 0) {
+            if (mSpeed > 0) {
+                ReverseSpeed();
+            }
+        } else {
+            if (mSpeed < 0) {
+                ReverseSpeed();
+            }
+        }
+        StartCornerRightEdge();
+    }
+    return hit;
+}
+
+BOOL TileFollower::TryStartBottomEdge(PlaneVector *tilePos, PlaneVector *prevPos, PlaneVector *pos) {
+    tilePos->mY -= 0x10000;
+    prevPos->mX -= tilePos->mX;
+    prevPos->mY -= tilePos->mY;
+    pos->mX -= tilePos->mX;
+    pos->mY -= tilePos->mY;
+    PlaneVector hitPos;
+    BOOL hit;
+    {
+        PlaneVector relPrevPos;
+        relPrevPos.mX = prevPos->mX;
+        relPrevPos.mY = prevPos->mY;
+        PlaneVector relPos;
+        relPos.mX = pos->mX;
+        relPos.mY = pos->mY;
+        hit = TryGetCrossingOnSlopeLine(0, 0x10000, &relPrevPos, &relPos, &hitPos);
+    }
+    if (hit) {
+        hitPos.mX += tilePos->mX;
+        hitPos.mY += tilePos->mY;
+        hitPos.mY = tilePos->mY;
+        mPos.mX = hitPos.mX;
+        mPos.mY = hitPos.mY;
+        StartBottomEdge();
+    }
+    return hit;
+}
+
+BOOL TileFollower::TryStartRightEdge(PlaneVector *tilePos, PlaneVector *prevPos, PlaneVector *pos) {
+    tilePos->mX += 0x10000;
+    tilePos->mY -= 0x10000;
+    prevPos->mX -= tilePos->mX;
+    prevPos->mY -= tilePos->mY;
+    pos->mX -= tilePos->mX;
+    pos->mY -= tilePos->mY;
+    PlaneVector hitPos;
+    BOOL hit;
+    {
+        PlaneVector relPrevPos;
+        relPrevPos.mX = prevPos->mX;
+        relPrevPos.mY = prevPos->mY;
+        PlaneVector relPos;
+        relPos.mX = pos->mX;
+        relPos.mY = pos->mY;
+        hit = TryGetCrossingYAtZeroX(0x10000, &relPrevPos, &relPos, &hitPos.mY);
+    }
+    if (hit) {
+        hitPos.mX = tilePos->mX;
+        hitPos.mY += tilePos->mY;
+        mPos.mX = hitPos.mX;
+        mPos.mY = hitPos.mY;
+        if (mVelocity.mY < 0) {
+            if (mSpeed > 0) {
+                ReverseSpeed();
+            }
+        } else {
+            if (mSpeed < 0) {
+                ReverseSpeed();
+            }
+        }
+        StartRightEdge();
+    }
+    return hit;
+}
 
 BOOL TileFollower::TryStartShallowRiseBottom(PlaneVector *tilePos, PlaneVector *prevPos, PlaneVector *pos) {
     tilePos->mY -= 0x10000;

@@ -344,13 +344,13 @@ src/ov010/platform_ref.cpp:
 
 src/ov010/tile_follower.cpp:
     complete
-    .text       start:0x020ea010 end:0x020f3860
+    .text       start:0x020ea010 end:0x020f438c
     .data       start:0x02126f54 end:0x0212701c
 
 // provisional: file name and boundaries
-src/ov010/tile_follower_quad_grid.cpp:
+src/ov010/quad_grid.cpp:
     complete
-    .text       start:0x020f3860 end:0x020f4734
+    .text       start:0x020f438c end:0x020f4734
     .init       start:0x02123a14 end:0x02123a18
     .rodata     start:0x02121ec0 end:0x02122568
     .ctor       start:0x02123be0 end:0x02123be4

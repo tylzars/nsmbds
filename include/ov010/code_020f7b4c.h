@@ -5,7 +5,7 @@
 #include "main/file_slot.h"
 #include "ov000/reactive_object.h"
 #include "ov000/code_020abcfc.h"
-#include "ov010/tile_follower_quad_grid.h"
+#include "ov010/quad_grid.h"
 #include "types.h"
 
 struct TextureParams;

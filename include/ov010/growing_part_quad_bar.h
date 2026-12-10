@@ -1,6 +1,6 @@
 #pragma once
 
-#include "ov010/tile_follower_quad_grid.h"
+#include "ov010/quad_grid.h"
 #include "ov000/code_020abcfc.h"
 #include "main/code_020a0edc.h"
 #include "types.h"

@@ -1,6 +1,6 @@
 #include "ov010/tiled_part_quad_bar_normal_draw.h"
 #include "autoload_3/data_02085b10.h"
-#include "ov010/tile_follower_quad_grid.h"
+#include "ov010/quad_grid.h"
 #include "code_02061d7c.h"
 #include "code_01ff9010.h"
 

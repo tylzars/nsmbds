@@ -2,7 +2,7 @@
 #include "registers.h"
 #include "main/code_02009560.h"
 #include "ov010/code_020d9fe4.h"
-#include "ov010/tile_follower_quad_grid.h"
+#include "ov010/quad_grid.h"
 #include "ov010/code_020f51f0.h"
 #include "ov106/unk_types.h"
 

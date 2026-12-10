@@ -1,7 +1,7 @@
 #include "ov010/curve_weight.h"
 #include "ov010/code_020f51f0.h"
 #include "ov010/hanging_strip.h"
-#include "ov010/tile_follower_quad_grid.h"
+#include "ov010/quad_grid.h"
 #include "code_02044cc8.h"
 
 u16 gPartQuadBarLastPartKinds[26] = {2, 0, 2, 0, 1, 0, 0, 1, 2, 2, 2, 0, 1, 1, 0, 0, 0, 0, 1, 0, 1, 0, 1, 0, 0, 0};

@@ -2,7 +2,7 @@
 #include "ov090/code_0217e190_ov090.h"
 #include "registers.h"
 #include "ov010/code_020d9fe4.h"
-#include "ov010/tile_follower_quad_grid.h"
+#include "ov010/quad_grid.h"
 #include "ov010/code_020f51f0.h"
 #include "ov000/tile_contact_find.h"
 #include "main/code_02009560.h"

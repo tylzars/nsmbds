@@ -1,5 +1,5 @@
 #include "ov010/curve_weight.h"
-#include "ov010/tile_follower_quad_grid.h"
+#include "ov010/quad_grid.h"
 
 s32 ComputeAngleFromSineRatio(s32 numerator, s32 denominator) {
     s32 signSource = numerator ^ denominator;
