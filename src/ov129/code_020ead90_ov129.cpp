@@ -19,11 +19,11 @@
 #include "code_02063894.h"
 #include "code_02067258.h"
 
-static inline BOOL func_ov129_020eba2c_inline(PlayerCycle *a) {
-    if (a->mTimer < 0) {
-        return 1;
+static inline BOOL func_ov129_020eba2c_inline(PlayerCycle *playerCycle) {
+    if (playerCycle->mTimer < 0) {
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
 Process *func_ov129_020ec1c4(void) {

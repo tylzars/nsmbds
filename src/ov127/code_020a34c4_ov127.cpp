@@ -587,6 +587,6 @@ void ResetCharactersAndSpeeds(s32 startCount, s32 startTableIndex) {
     for (i = 0; i < gCharacterTotal; i++) {
         gCharacterArray[i].StartHidden();
     }
-    ResetFallMarkers(gCharacterTotal - gCharacterFallsRemaining, 0);
+    ResetFallMarkers(gCharacterTotal - gCharacterFallsRemaining, NULL);
     data_ov127_020b8784 = 0;
 }

@@ -185,7 +185,7 @@ BOOL Dealer::LoadModelsAndStart() {
     AcquireFileHeader(&mLuigiDLoseFile);
     mCharacterModel.TryInitModelAndAnmEntries(mCharacterModelHeader, waitFileData, 0, 0, 0);
     mCharacterModel.mRenderObject.mPtrUser = this;
-    mCharacterModel.SetRenderObjectCallback(HideNodesNotInMaskCallback, 0, 2, 2);
+    mCharacterModel.SetRenderObjectCallback(HideNodesNotInMaskCallback, NULL, 2, 2);
     mCharacterModel.StartAnimationBlend(mLuigiDWaitFile.mData, 0, 0, 0, 0x800, 0);
     SetIdentityMatrices();
     mUnk_08.x = gZeroVector.mX;
@@ -285,9 +285,9 @@ void Dealer::DrawModelsWithLights() {
                         (u16) (emissionLevels[0] | (emissionLevels[1] << 5) | (emissionLevels[2] << 10)));
     NNS_G3dMdlSetMdlEmi(mBoardModel.mModelResource, slotMaterial,
                         (u16) (emissionLevels[1] | (emissionLevels[2] << 5) | (emissionLevels[0] << 10)));
-    mCharacterModel.DrawWithScale(0);
+    mCharacterModel.DrawWithScale(NULL);
     mPathModel.RefreshMatrixAndDrawModel();
-    mBoardModel.DrawWithScale(0);
+    mBoardModel.DrawWithScale(NULL);
     mPathModel.DrawShadow();
 }
 
@@ -596,9 +596,9 @@ void PathModel::LoadModelsAndStart() {
     mModel.TryInitModelAndAnmEntries(modelHeader, waitFileData, 0, 0, 0);
     mModel.StartAnimationBlend(mKinoWaitFile.mData, 0, 0, 0, 0x800, 0);
     mModel.mRenderObject.mPtrUser = this;
-    mModel.SetRenderObjectCallback(ApplyJointTiltCallback, 0, 6, 2);
+    mModel.SetRenderObjectCallback(ApplyJointTiltCallback, NULL, 6, 2);
     NNS_G3dMdlSetMdlPolygonIDAll(mModel.mModelResource, 1);
-    mShadow.LocateModelAndTex(shadowHeader, 0, 0);
+    mShadow.LocateModelAndTex(shadowHeader, 0, NULL);
     mUnk_104.x = 0x1000;
     mUnk_104.y = 0x1000;
     mUnk_104.z = 0x1000;
@@ -636,7 +636,7 @@ void PathModel::AdvanceHandlerAndFacing() {
 
 void PathModel::RefreshMatrixAndDrawModel() {
     RefreshModelMatrix();
-    mModel.DrawWithScale(0);
+    mModel.DrawWithScale(NULL);
 }
 
 void PathModel::DrawShadow() {

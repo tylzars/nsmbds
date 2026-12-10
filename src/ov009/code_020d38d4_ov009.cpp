@@ -29,17 +29,17 @@ inline Vector::Vector() {}
 inline CameraProcess::~CameraProcess() {}
 inline UnkStruct_020dab3c::~UnkStruct_020dab3c() {}
 
-static inline Vec3 *func_ov009_020d3a94_inline(Vector *p) {
-    return p;
+static inline Vec3 *func_ov009_020d3a94_inline(Vector *vector) {
+    return vector;
 }
 
 static inline void func_ov009_020daaec_inline1(Vector &v) {
     v.Normalize();
 }
 
-static inline void func_ov009_020daaec_inline2(s32 a, const Vector &v) {
+static inline void func_ov009_020daaec_inline2(s32 index, const Vector &v) {
     Vector x(v.x, v.y, v.z);
-    NormalizeAndStoreLightVector(a, &x);
+    NormalizeAndStoreLightVector(index, &x);
 }
 
 ProcessKind gOrthographicCameraRecord = {CreateOrthographicCamera, PROCESS_KIND_ORTHOGRAPHIC_CAMERA, 3};

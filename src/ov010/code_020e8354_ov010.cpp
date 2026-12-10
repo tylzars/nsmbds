@@ -9,12 +9,12 @@
 #include "code_0205a340.h"
 #include "code_0205a094.h"
 
-static inline Vec3 *func_ov010_020e8168_inline(Vector *p) {
-    return p;
+static inline Vec3 *func_ov010_020e8168_inline(Vector *vector) {
+    return vector;
 }
 
-static inline BOOL func_ov010_020e8410_inline(SlotPlayer *a) {
-    return a->mPower == SLOT_PLAYER_STATE_POWER_GIANT;
+static inline BOOL func_ov010_020e8410_inline(SlotPlayer *slotPlayer) {
+    return slotPlayer->mPower == SLOT_PLAYER_STATE_POWER_GIANT;
 }
 
 inline Vector::Vector() {}
@@ -33,7 +33,7 @@ FourthKindModel::~FourthKindModel() {}
 
 s32 FourthKindModel::TryCreateModel() {
     NNSG3dResFileHeader *modelFile = FindSlotFileData(FILE_ENEMY_I_SANDOBOSS_ISHI_NSBMD);
-    if (modelFile != 0) {
+    if (modelFile != NULL) {
         if (mModelRender.InitModelRenderObject(modelFile, 0, 0) != 0) {
             return 1;
         }
@@ -66,7 +66,7 @@ BOOL ModelProjectile::SetupFourthKind() {
     mKindModelIndex = 3;
     SetDrawFunc(&ModelProjectile::func_ov010_020e8904);
     SetCurrentFunc(&ModelProjectile::AdvanceFourthKind);
-    return 1;
+    return TRUE;
 }
 
 BOOL ModelProjectile::func_ov010_020e8904() {
@@ -75,7 +75,7 @@ BOOL ModelProjectile::func_ov010_020e8904() {
     } else {
         ((Transient *) this)->DrawWithKindModelInPool();
     }
-    return 1;
+    return TRUE;
 }
 
 BOOL ModelProjectile::AdvanceFourthKind() {
@@ -124,13 +124,13 @@ BOOL ModelProjectile::AdvanceFourthKind() {
             reverseDirection[1] = -unitVelocity.y;
             reverseDirection[2] = -unitVelocity.z;
             func_ov010_02105640_inline(emitterPos, mPos.x, mPos.y, mPos.z);
-            mUnk_8c =
-                KeepOrCreateSecondEmitterEntry(mUnk_8c, 0x14, emitterPos, reverseDirection, 0, 0, GetEmitterKeeper());
+            mUnk_8c = KeepOrCreateSecondEmitterEntry(mUnk_8c, 0x14, emitterPos, reverseDirection, NULL, NULL,
+                                                     GetEmitterKeeper());
             func_ov010_02105640_inline(emitterPos, mPos.x, mPos.y, mPos.z);
-            mUnk_90 = KeepOrCreateSecondEmitterEntry(mUnk_90, 0x15, emitterPos, reverseDirection, 0, 0, 0);
+            mUnk_90 = KeepOrCreateSecondEmitterEntry(mUnk_90, 0x15, emitterPos, reverseDirection, NULL, NULL, NULL);
         }
     }
-    return 1;
+    return TRUE;
 }
 
 BOOL ModelProjectile::ApplyFourthKindContact() {
@@ -139,7 +139,7 @@ BOOL ModelProjectile::ApplyFourthKindContact() {
     collider->ResetContactsKeepPrevBits();
     if ((collider->RecordContactsAtPosition(&mPos, &gFourthKindColliderParams, 0, 0) & 1) != 0) {
         SlotPlayer *object = GetContactSlotPlayer(collider);
-        if (object != 0) {
+        if (object != NULL) {
             Vector emitterPos;
             verticalPos = mPos.y;
             emitterPos.x = mPos.x;
@@ -148,31 +148,31 @@ BOOL ModelProjectile::ApplyFourthKindContact() {
             if (GetBlueShellSlideKind(object) == 1) {
                 StartSoundId(SE_OBJ_HIT_KOURA, &mPos);
                 CreateEmitters121And122At(emitterPos);
-                return 1;
+                return TRUE;
             }
             if (GetBlueShellSlideKind(object) == 2) {
                 StartSoundId(SE_OBJ_HIT_KOURA, &mPos);
                 CreateEmitters121And122At(emitterPos);
-                return 1;
+                return TRUE;
             }
             if (func_ov010_020e8410_inline(object)) {
                 StartSoundId(SE_EMY_KAME_KERU, &mPos);
                 CreateEmitters121And122At(emitterPos);
             } else {
                 if (IsColliderOffViewTop(mPos.y, collider, object->mOwnerSlot) != 0) {
-                    return 1;
+                    return TRUE;
                 }
                 s32 emitterArgument = -0xa0000 - gViewTop[gCurrentSlot];
                 CreateSecondEmitterAt(0x1b, emitterPos);
                 CreateSecondEmitterAt(0x1c, emitterPos);
                 CreateSecondEmitterAt(0x1d, emitterPos);
                 func_020220d8(0x1e, emitterPos, &emitterArgument);
-                object->TryTakeDamage(0, 0, 0x4000, 0);
+                object->TryTakeDamage(NULL, 0, 0x4000, 0);
             }
-            return 1;
+            return TRUE;
         }
     }
-    return 0;
+    return FALSE;
 }
 
 s32 ModelProjectile::ClassifyContact() {

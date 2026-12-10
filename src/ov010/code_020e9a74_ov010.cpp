@@ -90,7 +90,7 @@ BOOL WavePlatform::AdvanceNormalState() {
     UpdateAngleFromWave();
     AdvanceSecondCurrentFunc(0);
     RiderPlatform::AdvanceNormalState();
-    return 1;
+    return TRUE;
 }
 
 void RiderPlatform::StartWave() {

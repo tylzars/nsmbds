@@ -16,8 +16,8 @@
 inline EndFadeProcess::~EndFadeProcess() {}
 
 s32 EntryMenuScreen::TryPassCreateGate() {
-    u8 *a;
-    u8 *b;
+    u8 *subBg1CharDest;
+    u8 *mainBg1CharDest;
     if (EndFadeProcess::TryPassCreateGate() == 0) {
         return 0;
     }
@@ -38,10 +38,10 @@ s32 EntryMenuScreen::TryPassCreateGate() {
     reg_GX_POWCNT = reg_GX_POWCNT | 0x8000;
     reg_G2_BG1CNT = reg_G2_BG1CNT & 0x43 | 0x10;
     reg_G2S_DB_BG1CNT = reg_G2S_DB_BG1CNT & 0x43 | 0x10;
-    b = BG1_CHAR_U8() + 0x400;
-    UncompressToHalfwords(gBg1CharDataCompressed, b);
-    a = SUB_BG1_CHAR_U8() + 0x400;
-    UncompressToHalfwords(gBg1CharDataCompressed, a);
+    mainBg1CharDest = BG1_CHAR_U8() + 0x400;
+    UncompressToHalfwords(gBg1CharDataCompressed, mainBg1CharDest);
+    subBg1CharDest = SUB_BG1_CHAR_U8() + 0x400;
+    UncompressToHalfwords(gBg1CharDataCompressed, subBg1CharDest);
     GX_LoadBGPltt(gEntryMenuBgPalette, 0, 6);
     GXS_LoadBGPltt(gEntryMenuBgPalette, 0, 6);
     mSelectedEntryIndex = 0;

@@ -7,8 +7,8 @@
 #include "main/code_0200aed8.h"
 #include "code_0205a340.h"
 
-static inline Vec3 *func_ov010_020e8168_inline(Vector *p) {
-    return p;
+static inline Vec3 *func_ov010_020e8168_inline(Vector *vector) {
+    return vector;
 }
 
 static inline BOOL IsPlayerGiant(SlotPlayer *slotPlayer) {

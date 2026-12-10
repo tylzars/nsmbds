@@ -61,11 +61,11 @@ ProjectilePool::ProjectilePool() {
 }
 
 ProjectilePool::~ProjectilePool() {
-    gProjectilePool = 0;
+    gProjectilePool = NULL;
 }
 
 BOOL ProjectilePool::func_ov010_020e4008() {
-    return 1;
+    return TRUE;
 }
 
 void ProjectilePool::DrawProjectiles() {
@@ -117,11 +117,11 @@ BOOL ProjectilePool::AddProjectile(s8 kind, Vector *pos, u8 direction, Vector *u
         }
         projectile++;
     }
-    return 0;
+    return FALSE;
 }
 
 BOOL func_ov010_020e3e84(void) {
-    return 1;
+    return TRUE;
 }
 
 BOOL func_ov010_020e3e6c(void) {
@@ -146,7 +146,7 @@ BOOL AddProjectileToPool(s8 kind, Vector *pos, u8 direction, Vector *unusedPos) 
 
 BOOL AddSlotProjectile(s8 kind, Vector *pos, u8 direction) {
     if (gProjectileCounts[kind] >= 2) {
-        return 0;
+        return FALSE;
     }
     Vector unusedPos(0x1e99, 0x1e99, 0x1e99);
     return AddProjectileToPool(kind, pos, direction, &unusedPos);
@@ -154,14 +154,14 @@ BOOL AddSlotProjectile(s8 kind, Vector *pos, u8 direction) {
 
 BOOL AddDiagonalProjectile(Vector &pos, u8 direction, Vector *unusedPos) {
     if (gProjectileCounts[2] >= 12) {
-        return 0;
+        return FALSE;
     }
     return AddProjectileToPool(2, &pos, direction, unusedPos);
 }
 
 BOOL AddKindThreeProjectile(Vector &pos, u8 direction) {
     if (gProjectileCounts[2] >= 12) {
-        return 0;
+        return FALSE;
     }
     Vector unusedPos(0x1e99, 0x1e99, 0x1e99);
     return AddProjectileToPool(3, &pos, direction, &unusedPos);
@@ -228,7 +228,7 @@ BOOL Projectile::SetupAtPosition(s8 kind, Vector *pos, u8 direction, Vector *unu
         SetupSlotKind();
     }
     gProjectileContacts[mPoolIndex].ResetBounds();
-    return 1;
+    return TRUE;
 }
 
 void Projectile::RemoveFromPool() {
@@ -261,7 +261,7 @@ BOOL Projectile::SetCurrentFunc(Unk020e3c0cFn func, s32 argument) {
         mCurrentFuncStep = 0;
         (this->*mCurrentFunc)(argument);
     }
-    return 1;
+    return TRUE;
 }
 
 BOOL Projectile::AdvanceSlotKind(s32 a) {
@@ -271,28 +271,28 @@ BOOL Projectile::AdvanceSlotKind(s32 a) {
         if (IsBoundsOutsideEverySlotView(&mPos, &gProjectileBoundsRect, mPosRectId) != 0 ||
             IsBoundsOutsideRectById(&mPos, &gProjectileBoundsRect, mPosRectId) != 0) {
             RemoveFromPool();
-            return 1;
+            return TRUE;
         }
         TileContact *contact = &gProjectileContacts[mPoolIndex];
         LineAttachment *placement = &gProjectilePlacements[mPoolIndex];
         VEC_Add(func_ov010_020e2a3c_inline3(&mPos), &mVelocity, func_ov010_020e2a3c_inline3(&mPos));
         UpdateVelocityY();
         contact->ResetResult();
-        gProjectilePlacements[mPoolIndex].SetLine(0);
+        gProjectilePlacements[mPoolIndex].SetLine(NULL);
         contact->SetupFromPointers(&mPos, &mVelocity, &mKind, &gProjectileTopBounds, &gProjectileUndersideBounds,
                                    &gProjectileSideBounds, placement, 0);
         UpdateTileDrawBits(&mPos);
         if (AddCrossingRippleAndEmitters(mPos, &mPrevPos, 1, 1) == 2) {
             StartSoundId(SE_OBJ_FIREBALL_DISAPP, &mPos);
             CreateEmittersAndRemove();
-            return 1;
+            return TRUE;
         }
         u32 contactBits = contact->mContactFlags;
         if ((contactBits & 0xff7f) != 0) {
             if ((contactBits & 0xe03f) != 0) {
                 StartSoundId(SE_OBJ_FIREBALL_DISAPP, &mPos);
                 CreateEmittersAndRemove();
-                return 1;
+                return TRUE;
             }
             if ((contactBits & TILE_CONTACT_TOP_MASK) != 0 &&
                 ((contactBits & TILE_CONTACT_FLAG_LINE_FOUND) == 0 ||
@@ -303,18 +303,18 @@ BOOL Projectile::AdvanceSlotKind(s32 a) {
                     if (contact->GetSlopeAngle(mDirection) >= 0x2d16) {
                         StartSoundId(SE_OBJ_FIREBALL_DISAPP, &mPos);
                         CreateEmittersAndRemove();
-                        return 1;
+                        return TRUE;
                     }
                     SetVelocityFromSlope(slopeClass, slopeSide);
                 }
             } else {
                 StartSoundId(SE_OBJ_FIREBALL_DISAPP, &mPos);
                 CreateEmittersAndRemove();
-                return 1;
+                return TRUE;
             }
         }
-        if (TryContactForSlot() != 0 ||
-            (placement->GetLineOrFoundLine() != 0 && (u16) (placement->GetLineOrFoundLine()->mUnk_4e & 0x1000) != 0)) {
+        if (TryContactForSlot() != 0 || (placement->GetLineOrFoundLine() != NULL &&
+                                         (u16) (placement->GetLineOrFoundLine()->mUnk_4e & 0x1000) != 0)) {
             if ((u16) (gProjectileCollider.mContactCategoryBits & 1) != 0) {
                 Collider *collider = (Collider *) &gProjectileCollider;
                 SlotPlayer *hitObject = GetContactSlotPlayer(collider);
@@ -325,11 +325,11 @@ BOOL Projectile::AdvanceSlotKind(s32 a) {
                         StartSoundId(SE_OBJ_FIREBALL_DISAPP, &mPos);
                     }
                     CreateEmittersAndRemove();
-                    return 1;
+                    return TRUE;
                 }
             } else {
                 CreateEmittersAndRemove();
-                return 1;
+                return TRUE;
             }
         }
         mTrailFrames = mTrailFrames + 1;
@@ -338,7 +338,7 @@ BOOL Projectile::AdvanceSlotKind(s32 a) {
             AddTransientToPool(0x12, &mPos, 0, 0, 0, mTileDrawBits);
         }
     }
-    return 1;
+    return TRUE;
 }
 
 void Projectile::SetupSlotKind() {
@@ -414,7 +414,7 @@ void SlotColliderCallback(Collider *self, Collider *other) {
             return;
         }
         if (IsPlayerTiny(slotObject)) {
-            slotObject->TryTakeDamage(0, 0, 0x4000, 0);
+            slotObject->TryTakeDamage(NULL, 0, 0x4000, 0);
             return;
         }
         if ((slotObject->mUnk_77c & PLAYER_FLAG_HEAVY_KNOCK_BACK) != 0) {
@@ -447,9 +447,9 @@ BOOL Projectile::TryContactForSlot() {
         if ((u8) (collider->mSecondMismatchBits & 1) != 0) {
             StartSoundId(SE_OBJ_FIREBALL_DISAPP, &mPos);
         }
-        return 1;
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
 void Projectile::SetupDiagonal() {
@@ -486,13 +486,13 @@ BOOL Projectile::AdvanceDiagonal(s32 a) {
         if (IsBoundsOutsideEverySlotView(&mPos, &gProjectileBoundsRect, mPosRectId) != 0 ||
             IsBoundsOutsideRectById(&mPos, &gProjectileBoundsRect, mPosRectId) != 0) {
             RemoveFromPool();
-            return 1;
+            return TRUE;
         }
         VEC_Add(func_ov010_020e2a3c_inline3(&mPos), &mVelocity, func_ov010_020e2a3c_inline3(&mPos));
         if (AddCrossingRippleAndEmitters(mPos, &mPrevPos, 1, 1) == 2) {
             StartSoundId(SE_OBJ_FIREBALL_DISAPP, &mPos);
             CreateEmittersAndRemove();
-            return 1;
+            return TRUE;
         }
         if (IsOverlappingObject() != 0) {
             Collider *collider = &gProjectileCollider;
@@ -506,14 +506,14 @@ BOOL Projectile::AdvanceDiagonal(s32 a) {
                         StartSoundId(SE_OBJ_FIREBALL_DISAPP, &mPos);
                         CreateEmittersAndRemove();
                     } else {
-                        hitObject->TryTakeDamage(0, 0, 0x4000, 0);
+                        hitObject->TryTakeDamage(NULL, 0, 0x4000, 0);
                     }
-                    return 1;
+                    return TRUE;
                 }
             }
         }
     }
-    return 1;
+    return TRUE;
 }
 
 BOOL Projectile::IsOverlappingObject() {
@@ -549,26 +549,26 @@ BOOL Projectile::AdvanceKindThree(s32 a) {
         if (IsBoundsOutsideEverySlotView(&mPos, &gProjectileBoundsRect, mPosRectId) != 0 ||
             IsBoundsOutsideRectById(&mPos, &gProjectileBoundsRect, mPosRectId) != 0) {
             RemoveFromPool();
-            return 1;
+            return TRUE;
         }
         TileContact *contact = &gProjectileContacts[mPoolIndex];
         VEC_Add(func_ov010_020e2a3c_inline3(&mPos), &mVelocity, func_ov010_020e2a3c_inline3(&mPos));
         UpdateVelocityY();
         contact->ResetResult();
-        gProjectilePlacements[mPoolIndex].SetLine(0);
+        gProjectilePlacements[mPoolIndex].SetLine(NULL);
         contact->SetupFromPointers(&mPos, &mVelocity, &mKind, &gProjectileTopBounds, &gProjectileUndersideBounds,
                                    &gProjectileSideBounds, &gProjectilePlacements[mPoolIndex], 0);
         if (AddCrossingRippleAndEmitters(mPos, &mPrevPos, 1, 1) == 2) {
             StartSoundId(SE_OBJ_FIREBALL_DISAPP, &mPos);
             CreateEmittersAndRemove();
-            return 1;
+            return TRUE;
         }
         u32 contactBits = contact->mContactFlags;
         if ((contactBits & 0xff7f) != 0) {
             if ((contactBits & 0xe03f) != 0) {
                 StartSoundId(SE_OBJ_FIREBALL_DISAPP, &mPos);
                 CreateEmittersAndRemove();
-                return 1;
+                return TRUE;
             }
             if ((contactBits & TILE_CONTACT_TOP_MASK) != 0) {
                 if (contact->GetBestTileType() != 0x3000) {
@@ -577,7 +577,7 @@ BOOL Projectile::AdvanceKindThree(s32 a) {
                     if (contact->GetSlopeAngle(mDirection) >= 0x2d16) {
                         StartSoundId(SE_OBJ_FIREBALL_DISAPP, &mPos);
                         CreateEmittersAndRemove();
-                        return 1;
+                        return TRUE;
                     }
                     SetKindThreeVelocityFromSlope(slopeClass, slopeSide);
                 }
@@ -594,15 +594,15 @@ BOOL Projectile::AdvanceKindThree(s32 a) {
                         (hitObject->mUnk_778 & PLAYER_FLAG_IN_BLUE_SHELL) != 0) {
                         StartSoundId(SE_OBJ_FIREBALL_DISAPP, &mPos);
                     } else {
-                        hitObject->TryTakeDamage(0, 0, 0x4000, 0);
+                        hitObject->TryTakeDamage(NULL, 0, 0x4000, 0);
                     }
                     CreateEmittersAndRemove();
-                    return 1;
+                    return TRUE;
                 }
             }
         }
     }
-    return 1;
+    return TRUE;
 }
 
 void Projectile::UpdateSlotKindOrRemove() {

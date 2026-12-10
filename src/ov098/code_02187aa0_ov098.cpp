@@ -50,9 +50,9 @@ s32 SaggingRope::TryInitOnCreate() {
     mCurve.SetupFromPoints(this, &PlaneVector(mCurvePoints[0]), &PlaneVector(mCurvePoints[3]),
                            &PlaneVector(mCurvePoints[1]), &PlaneVector(mCurvePoints[2]));
     mCurve.AddToList();
-    mEndBounds[0].SetupFromArgs(this, mCurvePoints[0].mX, mCurvePoints[0].mY, 0x3000, 0x8000, -0x8000, 0, 0, 0);
+    mEndBounds[0].SetupFromArgs(this, mCurvePoints[0].mX, mCurvePoints[0].mY, 0x3000, 0x8000, -0x8000, 0, 0, NULL);
     mEndBounds[0].AddToList();
-    mEndBounds[1].SetupFromArgs(this, mCurvePoints[3].mX, mCurvePoints[3].mY, 0x3000, 0x8000, -0x8000, 0, 0, 0);
+    mEndBounds[1].SetupFromArgs(this, mCurvePoints[3].mX, mCurvePoints[3].mY, 0x3000, 0x8000, -0x8000, 0, 0, NULL);
     mEndBounds[1].AddToList();
     PlaneVector pointOffset;
     mRopeNsbtx.InitTextureParams();
@@ -74,8 +74,8 @@ s32 SaggingRope::TryInitOnCreate() {
     return TRUE;
 }
 
-static inline s32 func_v20_inline(s32 a, s32 b) {
-    return ((s64) a * b + 0x800) >> 12;
+static inline s32 func_v20_inline(s32 multiplicand, s32 multiplier) {
+    return ((s64) multiplicand * multiplier + 0x800) >> 12;
 }
 
 BOOL SaggingRope::TryCreateModelsOrLocateTexture() {
@@ -122,11 +122,11 @@ s32 SaggingRope::DrawObject() {
 BOOL SaggingRope::AdvanceNormalState() {
     ReactiveObject *contactObjects[2];
     s32 contactCount = 0;
-    contactObjects[0] = 0;
-    contactObjects[1] = 0;
+    contactObjects[0] = NULL;
+    contactObjects[1] = NULL;
     LineAttachment *contactNode = mCurve.mFirstRider;
     BOOL hasNoContact = TRUE;
-    while (contactNode != 0) {
+    while (contactNode != NULL) {
         ReactiveObject *contactObject = contactNode->mOwner;
         BOOL isKindOne = contactObject->mGroup == 1;
         if (isKindOne) {

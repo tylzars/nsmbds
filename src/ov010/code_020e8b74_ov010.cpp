@@ -7,12 +7,12 @@
 #include "main/code_02022a50.h"
 #include "code_0205a340.h"
 
-static inline Vec3 *func_ov010_020e8168_inline(Vector *p) {
-    return p;
+static inline Vec3 *func_ov010_020e8168_inline(Vector *vector) {
+    return vector;
 }
 
-static inline BOOL func_ov010_020e8410_inline(SlotPlayer *a) {
-    return a->mPower == SLOT_PLAYER_STATE_POWER_GIANT;
+static inline BOOL func_ov010_020e8410_inline(SlotPlayer *slotPlayer) {
+    return slotPlayer->mPower == SLOT_PLAYER_STATE_POWER_GIANT;
 }
 
 inline Vector::Vector() {}
@@ -25,7 +25,7 @@ Bone0KindModel::~Bone0KindModel() {}
 
 s32 Bone0KindModel::TryCreateModel() {
     NNSG3dResFileHeader *modelFile = FindSlotFileData(FILE_ENEMY_BONE0_NSBMD);
-    if (modelFile != 0) {
+    if (modelFile != NULL) {
         if (mModelRender.InitModelRenderObject(modelFile, 0, 0) != 0) {
             return 1;
         }
@@ -56,7 +56,7 @@ BOOL ModelProjectile::SetupFifthKind() {
     mKindModelIndex = 4;
     SetDrawFunc(&ModelProjectile::func_ov010_020e8dc8);
     SetCurrentFunc(&ModelProjectile::AdvanceFifthKind);
-    return 1;
+    return TRUE;
 }
 
 extern "C" const BoundsRect gFifthKindBoundsRect = {0, 0x8000, 0x10000, 0x10000};
@@ -68,7 +68,7 @@ BOOL ModelProjectile::func_ov010_020e8dc8() {
     } else {
         ((Transient *) this)->DrawWithKindModelInPool();
     }
-    return 1;
+    return TRUE;
 }
 
 BOOL ModelProjectile::AdvanceFifthKind() {
@@ -99,7 +99,7 @@ BOOL ModelProjectile::AdvanceFifthKind() {
             RemoveFromPool();
         }
     }
-    return 1;
+    return TRUE;
 }
 
 BOOL ModelProjectile::ApplyFifthKindContact() {
@@ -107,7 +107,7 @@ BOOL ModelProjectile::ApplyFifthKindContact() {
     collider->ResetContactsKeepPrevBits();
     if ((collider->RecordContactsAtPosition(&mPos, &gFifthKindColliderParams, 0, 0) & 1) != 0) {
         SlotPlayer *object = GetContactSlotPlayer(collider);
-        if (object != 0) {
+        if (object != NULL) {
             if (!func_ov010_020e8410_inline(object)) {
                 if (GetBlueShellSlideKind(object) == 1) {
                     StartSoundId(SE_OBJ_HONE_HIT_KOURA, &mPos);
@@ -117,7 +117,7 @@ BOOL ModelProjectile::ApplyFifthKindContact() {
                     StartSoundId(SE_OBJ_HONE_HIT_KOURA, &mPos);
                     return 2;
                 }
-                object->TryTakeDamage(0, 0, 0x4000, 0);
+                object->TryTakeDamage(NULL, 0, 0x4000, 0);
                 return 1;
             }
             StartSoundId(SE_EMY_KAME_KERU, &mPos);

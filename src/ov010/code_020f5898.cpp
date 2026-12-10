@@ -25,8 +25,8 @@ static inline void func_ov010_020f60f0_inline2(s16 x, s16 y, s16 z) {
     reg_G3_VTX_16 = (u16) z;
 }
 
-static inline void func_ov010_020f60f0_inline1(s16 s, s16 t) {
-    reg_G3_TEXCOORD = (u16) s | (t << 16);
+static inline void func_ov010_020f60f0_inline1(s16 textureS, s16 textureT) {
+    reg_G3_TEXCOORD = (u16) textureS | (textureT << 16);
 }
 
 static inline void func_ov010_020f5d4c_inline(TextureParams *textureParams) {
@@ -75,16 +75,16 @@ BOOL TryFillIDokanTextureParams(TextureParams *records) {
     u32 paletteBase;
     for (recordIndex = 0; recordIndex < 6; recordIndex++) {
         if (TryReadTextureImageParam(texture, *textureIndexPtr, &texImageParam) == 0) {
-            return 0;
+            return FALSE;
         }
         if (TryReadTexturePaletteBase(texture, 0, &paletteBase) == 0) {
-            return 0;
+            return FALSE;
         }
         records->SetTextureParams(texImageParam, paletteBase);
         textureIndexPtr++;
         records++;
     }
-    return 1;
+    return TRUE;
 }
 
 void RotatedStrip::UpdateStripVertices() {
@@ -340,7 +340,7 @@ void Collider::ShiftPlayerAndFlagUpwardContact(Collider *self, Collider *otherCo
 
 BOOL HiddenBlock::SetCurrentFunc(HiddenBlockFn *newEntry) {
     if (mCurrentFuncEntry != newEntry) {
-        if (mCurrentFuncEntry != 0) {
+        if (mCurrentFuncEntry != NULL) {
             mCurrentFuncStep = -1;
             (this->**mCurrentFuncEntry)();
         }
@@ -348,11 +348,11 @@ BOOL HiddenBlock::SetCurrentFunc(HiddenBlockFn *newEntry) {
         mCurrentFuncStep = 0;
         (this->**mCurrentFuncEntry)();
     }
-    return 1;
+    return TRUE;
 }
 
 void HiddenBlock::AdvanceCurrentFuncOrDefault() {
-    if (mCurrentFuncEntry == 0) {
+    if (mCurrentFuncEntry == NULL) {
         SetCurrentFunc(&gDefaultCurrentFunc);
     }
     (this->**mCurrentFuncEntry)();
@@ -360,7 +360,7 @@ void HiddenBlock::AdvanceCurrentFuncOrDefault() {
 
 BOOL HiddenBlock::IsOffsetTileValueZero() {
     if ((mOffsetTileCountX | mOffsetTileCountY) == 0) {
-        return 1;
+        return TRUE;
     }
     Vector probePos;
     probePos.x = mPos.x;
@@ -380,9 +380,9 @@ BOOL HiddenBlock::IsOffsetTileValueZero() {
         }
     }
     if (GetTileValueAtFixedPos(probePos.x, probePos.y) == 0) {
-        return 1;
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
 BOOL HiddenBlock::AdvanceCreateOnUpwardContact() {
@@ -404,7 +404,7 @@ BOOL HiddenBlock::AdvanceCreateOnUpwardContact() {
             }
         }
     }
-    return 1;
+    return TRUE;
 }
 
 s32 HiddenBlock::TryInitOnCreate() {
@@ -427,5 +427,5 @@ BOOL HiddenBlock::AdvanceNormalState() {
     AdvanceCurrentFuncOrDefault();
     RequestEndIfOutOfBounds(0);
     mPlayerUpwardContact = 0;
-    return 1;
+    return TRUE;
 }

@@ -49,7 +49,7 @@ void RiderPlatform::UpdateRiders() {
     p[0] = 0;
     p[1] = 0;
     LineAttachment *entry = mLine.mFirstRider;
-    if (entry != 0) {
+    if (entry != NULL) {
         do {
             ReactiveObject *carried = ((ReactiveObject **) entry)[1];
             if (carried->mGroup == 1) {
@@ -62,7 +62,7 @@ void RiderPlatform::UpdateRiders() {
                 }
             }
             entry = entry->mNextObject;
-        } while (entry != 0);
+        } while (entry != NULL);
     }
 }
 
@@ -105,7 +105,7 @@ s32 RiderPlatform::TryInitOnCreate() {
     s32 scaledSize = size << 3;
     s32 lineHalfLength = (scaledSize << 12) + 0x4000;
     mLineHalfLength = lineHalfLength;
-    mLine.SetupFromArgs(this, 0, 0, 0x8000, lineHalfLength, -lineHalfLength, mRotation.mAngleZ, 0, 0);
+    mLine.SetupFromArgs(this, 0, 0, 0x8000, lineHalfLength, -lineHalfLength, mRotation.mAngleZ, 0, NULL);
     mBoundsOffset.mX = 0;
     mBoundsOffset.mY = 0;
     mEndBoundsSize.mX = (scaledSize << 1) + 0x10;
@@ -119,7 +119,7 @@ s32 RiderPlatform::TryInitOnCreate() {
 
 BOOL RiderPlatform::AdvanceNormalState() {
     AdvanceCurrentFunc(0);
-    return 1;
+    return TRUE;
 }
 
 s32 RiderPlatform::DrawObject() {

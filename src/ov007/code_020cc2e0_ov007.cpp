@@ -51,9 +51,9 @@ s32 SlotActionMaskScene::TryInitOnCreate() {
     mSelectedIndex = 0;
     for (s32 i = 0; i < 6; i++) {
         s32 j;
-        u16 a = ((u16 *) gSlotActionMasks)[gChoiceTargetIndices[i]];
+        u16 actionMask = ((u16 *) gSlotActionMasks)[gChoiceTargetIndices[i]];
         for (j = 0; j < 6; j++) {
-            if (a == gChoiceValues[j]) {
+            if (actionMask == gChoiceValues[j]) {
                 break;
             }
         }
@@ -88,10 +88,10 @@ s32 SlotActionMaskScene::AdvanceOnExecute() {
     MoveIndexByDownUpRepeat(&mSelectedIndex, 6);
     MoveIndexByRightLeftRepeat(&mChoiceIndices[mSelectedIndex], 6);
     s32 k;
-    u16 b = data_02087650[data_02087634].mPressedBits;
-    if ((b & 0xf03) != 0) {
+    u16 pressedBits = data_02087650[data_02087634].mPressedBits;
+    if ((pressedBits & 0xf03) != 0) {
         for (k = 0; k < 6; k++) {
-            if (b == gChoiceValues[k]) {
+            if (pressedBits == gChoiceValues[k]) {
                 break;
             }
         }
