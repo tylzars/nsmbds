@@ -469,7 +469,7 @@ public:
     void RefreshJumpChain(u8 b, s8 c);
     BOOL TryStartJumpOnGroundContact();
     BOOL AdvanceFacingReversal(s32 b);
-    void func_ov010_02114d9c();
+    void SetFacingAngleFromTable();
     BOOL ApproachFacingAngle(s32 b);
     BOOL AdvanceHang(s32 b);
     void StartHangAnimationBySpeedSign();
@@ -511,16 +511,16 @@ public:
     BOOL AdvanceRunToRight(s32 b);
     void StartRunToRight(s32 b);
     void StartRunOrShellInAnimation(s32 b);
-    BOOL func_ov010_021179e8();
+    BOOL IsMKissAnimationAtEndWrapper();
     void StartMKissAnimation();
-    BOOL func_ov010_02117a20();
+    BOOL IsMShyAnimationAtEndWrapper();
     void StartMShyAnimation();
     BOOL AdvanceMEscortAnimation();
     void StartMEscortAnimation();
     void StartMFallWaitAnimation();
     void StartJrCrearAnimationAndSound();
     void StartBossKeyGetAnimationAndSound();
-    BOOL func_ov010_02117b74();
+    BOOL IsBigGoalAnimationAtEndWrapper();
     void StartBigGoalAnimationAndSound();
     BOOL AdvanceGoalPutonCapFirstPart();
     BOOL AdvanceGoalPutonCapSecondPart();

@@ -5,8 +5,8 @@
 
 class JumpStartParams;
 
-extern const u32 data_ov010_021226d0[];
-extern const u32 data_ov010_02122874[][3];
+extern const u32 gJumpHangSoundIds[];
+extern const u32 gWallJumpSoundIds[][3];
 extern s32 *gJumpStageEndAnimationTables[];
 extern s32 gJumpKindFallAnimationTable[];
 
