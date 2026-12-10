@@ -275,7 +275,7 @@ typedef void (WorldMap::*WorldMapFn)();
 extern WorldMapFn gWorldMapStateEnterFuncs[];
 extern WorldMapFn gWorldMapStateAdvanceFuncs[];
 
-void ApplyPathAlphaAndPolygonIdWrapper(NNSG3dRS *a);
+void ApplyPathAlphaAndPolygonIdWrapper(NNSG3dRS *renderState);
 extern u32 gOnGroundObjectKinds[2];
 extern u32 gInAirEmitterKinds[2];
 extern ProcessKindRecord gWorldMapRecord;
