@@ -69,7 +69,7 @@ BOOL StraightQuadPlatform::AdvanceNormalState() {
         u32 remainingSlotMask = GetSlotMask();
         for (s32 slotIndex = 0; slotIndex < 2; slotIndex++) {
             if (remainingSlotMask & 1) {
-                s32 slotTableValue = data_ov000_020cad74[slotIndex];
+                s32 slotTableValue = gSlotTopBounds[slotIndex];
                 if (slotTableValue < a) {
                     a = slotTableValue;
                 }

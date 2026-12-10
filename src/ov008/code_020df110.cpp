@@ -17,7 +17,7 @@
 #include "code_01ffcedc.h"
 
 u8 data_ov008_020e9c4c[4] = {0x12, 0x11, 3, 0x69};
-u16 data_ov008_020e9c48[2] = {0xffff, 0};
+u16 gSubBgPaletteValues[2] = {0xffff, 0};
 u8 data_ov008_020e9c50[8] = {0x0c, 0x14, 0x12, 8, 2, 0x69};
 u8 data_ov008_020e9c60[8] = {3, 4, 1, 0x14, 6, 0x69};
 u8 data_ov008_020e9c58[8] = {0x15, 0x0e, 8, 2, 4, 0x69};
@@ -1075,7 +1075,7 @@ u8 gScreenSubObjGraphics[14336] = {
 
 u8 gFlyOffStage __attribute__((aligned(4)));
 u8 gIsSubBlendFadeRequested __attribute__((aligned(4)));
-u16 data_ov008_020ee8a0 __attribute__((aligned(4)));
+u16 gMainBgPaletteValue __attribute__((aligned(4)));
 s32 gAddedLineCount;
 s32 gPrevLineFrameSum;
 s32 gFadeFrames;
@@ -1556,8 +1556,8 @@ void LoadScreenGraphics(void) {
     u32 layerBits = gDispcntLayerBits | 2;
     reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | (layerBits << 8);
     gDispcntLayerBits = layerBits;
-    GXS_LoadBGPltt(data_ov008_020e9c48, 0, 2);
-    GX_LoadBGPltt(&data_ov008_020ee8a0, 0, 2);
+    GXS_LoadBGPltt(gSubBgPaletteValues, 0, 2);
+    GX_LoadBGPltt(&gMainBgPaletteValue, 0, 2);
     ResetGlyphState();
     for (s32 i = 0; i < 4; i++) {
         gTouchRipples[i].ResetState();

@@ -434,11 +434,11 @@ void TileMapView::SetupRectRecordScroll(s32 slot) {
     gVerticalScrolls[slot].mMainScroll = y;
     x = mBg1Layers[slot].mVerticalMode;
     if (x != 0xffff) {
-        (this->*data_ov000_020caf80[((u32) x << 12) >> 16])(slot);
+        (this->*gBg1VerticalModeHandlers[((u32) x << 12) >> 16])(slot);
     }
     x = mBg3Layers[slot].mVerticalMode;
     if (x != 0xffff) {
-        (this->*data_ov000_020cafb0[((u32) x << 12) >> 16])(slot);
+        (this->*gBg3VerticalModeHandlers[((u32) x << 12) >> 16])(slot);
     }
 }
 
@@ -644,11 +644,11 @@ void TileMapView::ResetSlot(Vector *position, s32 slot, BOOL d) {
     v.z = 0;
     RefreshViewMatrix(slot);
     RefreshViewSize(slot);
-    data_ov000_020cad74[slot] = -gSlotRectTopBottomNegatedFixed[slot][0];
+    gSlotTopBounds[slot] = -gSlotRectTopBottomNegatedFixed[slot][0];
     mBottomBound[slot] = -gSlotRectTopBottomNegatedFixed[slot][1];
     k = -gSlotRectTopBottomNegatedFixed[slot][0];
-    data_ov000_020cadc4[slot] = gSlotRectLeftRightFixed[slot][0];
-    data_ov000_020cadf4[slot] = gSlotRectLeftRightFixed[slot][1];
+    gSlotLeftBounds[slot] = gSlotRectLeftRightFixed[slot][0];
+    gSlotRightBounds[slot] = gSlotRectLeftRightFixed[slot][1];
     mPrevTopTarget[slot] = k;
     mPrevBottomTarget[slot] = -gSlotRectTopBottomNegatedFixed[slot][1];
     mPrevLeftTarget[slot] = gSlotRectLeftRightFixed[slot][0];
@@ -722,7 +722,7 @@ s32 TileMapViewProcess::TryInitOnCreate() {
     mPhasePerCall = 0x1000;
     mUnk_528 = 0;
     mScrollZoneCount = 0;
-    data_ov000_020cad28 = NULL;
+    gTileFlagTable = NULL;
     gTileImageFileBuffer = NULL;
     data_ov000_020cad54 = 0;
     data_ov000_020cad2c = 0;
@@ -847,9 +847,9 @@ s32 TileMapViewProcess::Release() {
             gAttributePages[i] = NULL;
         }
     }
-    if (data_ov000_020cad28 != NULL) {
-        func_0204c0ac(data_ov000_020cad28);
-        data_ov000_020cad28 = NULL;
+    if (gTileFlagTable != NULL) {
+        func_0204c0ac(gTileFlagTable);
+        gTileFlagTable = NULL;
     }
     if (gTileImageFileBuffer != NULL) {
         func_0204c0ac(gTileImageFileBuffer);

@@ -639,7 +639,7 @@ BOOL Jugem::AdvanceCarryRider(s32 a) {
         }
         s32 slot = mRiderSlot;
         if (-gViewTop[slot] < mPos.y + 0x10000) {
-            mPos.y = -0x10000 - data_ov000_020cad74[slot];
+            mPos.y = -0x10000 - gSlotTopBounds[slot];
             if (mVelocity.y > 0) {
                 mVelocity.y = 0;
             }

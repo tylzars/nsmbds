@@ -14,7 +14,7 @@ typedef void (TileMapView::*TileMapViewIndexFn)(s32);
 
 extern RandomTileValueFn gRandomTileValueHandlers[76];
 
-extern TileMapViewIndexFn data_ov000_020caf58[5];
+extern TileMapViewIndexFn gMirrorTransitionStateHandlers[5];
 
 class PlaneVector;
 
@@ -88,10 +88,10 @@ extern s32 gSlotRectLeftRightFixed[2][2];
 extern s32 gSlotRectTopBottomNegatedFixed[2][2];
 extern TileMapViewVoidNoArgFn data_ov000_020cae80[3];
 extern u16 data_ov000_020cae98[16];
-extern TileMapViewIndexFn data_ov000_020caf80[6];
-extern TileMapViewIndexFn data_ov000_020cafb0[6];
+extern TileMapViewIndexFn gBg1VerticalModeHandlers[6];
+extern TileMapViewIndexFn gBg3VerticalModeHandlers[6];
 extern u16 *gTilePages[128];
 extern u16 *gAttributePages[128];
 extern TileMapViewVoidNoArgFn gBg3ScreenHandlers[76];
 extern TileMapViewVoidNoArgFn gBg1ScreenHandlers[76];
-extern TileMapViewVoidNoArgFn data_ov000_020cbb00[76];
+extern TileMapViewVoidNoArgFn gFileAndHandlerTableHandlers[76];

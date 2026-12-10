@@ -14,7 +14,7 @@
 
 class ReservedByte;
 
-extern u16 data_ov000_020c7eac[];
+extern u16 gTileValueTable[];
 
 typedef struct StartEntrySetup {
     /* 00 */ s32 mStartZoom;
@@ -159,7 +159,7 @@ extern u8 *gSecondPaletteTable;
 
 extern u8 *gBg2CharSourceBlock;
 
-extern u32 *data_ov000_020cad28;
+extern u32 *gTileFlagTable;
 
 extern u16 *gBg2ScreenEntryTable;
 
@@ -195,13 +195,13 @@ extern u8 gScrollEdgeKind[2];
 extern u8 gPathScrollNextPointIndex[2];
 extern u16 gBg3LineScrollKinds[2];
 extern s32 gLeftScrollBounds[2];
-extern s32 data_ov000_020cad74[2];
+extern s32 gSlotTopBounds[2];
 extern s32 gViewTop[2];
 extern s32 gViewWidth[2];
 extern s32 gZoom[2];
-extern s32 data_ov000_020cadc4[2];
+extern s32 gSlotLeftBounds[2];
 extern s32 gRightScrollBounds[2];
-extern s32 data_ov000_020cadf4[2];
+extern s32 gSlotRightBounds[2];
 extern u16 gMaterialAmbient;
 extern u16 gMaterialDiffuse;
 extern s32 gViewLeft[2];

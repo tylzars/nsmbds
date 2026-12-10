@@ -16345,7 +16345,7 @@ BOOL SlotPlayer::TryTakeCrushDamageAtLeftWall() {
                 return TRUE;
             }
         }
-        if (mPos.x <= data_ov000_020cadc4[mOwnerSlot]) {
+        if (mPos.x <= gSlotLeftBounds[mOwnerSlot]) {
             return TryStartDamageReaction(NULL, 0, 0, 5);
         }
     }
@@ -16369,7 +16369,7 @@ BOOL SlotPlayer::TryTakeCrushDamageAtRightWall() {
                 return TRUE;
             }
         }
-        if (mPos.x >= data_ov000_020cadf4[mOwnerSlot]) {
+        if (mPos.x >= gSlotRightBounds[mOwnerSlot]) {
             return TryStartDamageReaction(NULL, 0, 0, 5);
         }
     }

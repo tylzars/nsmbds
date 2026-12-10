@@ -1106,7 +1106,7 @@ gStaffrollSceneRecord kind:data(any) addr:0x020e9b88
 @1830 kind:data(any) addr:0x020e9be0 local
 @1828 kind:data(any) addr:0x020e9be8 local
 gFixedOrthographicCameraRecord kind:data(any) addr:0x020e9bf0 ambiguous
-data_ov008_020e9c48 kind:data(any) addr:0x020e9c48
+gSubBgPaletteValues kind:data(any) addr:0x020e9c48
 data_ov008_020e9c4c kind:data(any) addr:0x020e9c4c
 data_ov008_020e9c50 kind:data(any) addr:0x020e9c50
 data_ov008_020e9c58 kind:data(any) addr:0x020e9c58
@@ -1339,7 +1339,7 @@ gFixedOrthographicCameraStateFuncs kind:bss addr:0x020ee888
 gFixedOrthographicCameraEnterFuncs kind:bss(size=0x8) addr:0x020ee890
 gFlyOffStage kind:bss(size=0x1) addr:0x020ee898
 gIsSubBlendFadeRequested kind:bss(size=0x1) addr:0x020ee89c
-data_ov008_020ee8a0 kind:bss(size=0x2) addr:0x020ee8a0
+gMainBgPaletteValue kind:bss(size=0x2) addr:0x020ee8a0
 gScaledFramesPerLine kind:bss addr:0x020ee8a4
 gFadeFrames kind:bss addr:0x020ee8a8
 gStateTimer kind:bss addr:0x020ee8ac
