@@ -11,6 +11,7 @@
 #include "main/code_0201fb30.h"
 #include "main/code_02006b64.h"
 #include "ov000/code_020a12dc.h"
+#include "main/code_02005eb0.h"
 
 extern "C" s32 gSeqIdOverride = 0x1e;
 extern "C" u8 gSlotSkipFlagMasks[4] = {4, 2, 0, 0};
