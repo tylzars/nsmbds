@@ -51,7 +51,7 @@ s32 CameraProcess::DrawObject() {
 
 inline CameraProcess::~CameraProcess() {}
 
-UnkStruct_02003080 gLightVectors[4];
+Vector gLightVectors[4];
 u16 gMaterialDiffuse;
 u16 gMaterialAmbient;
 u16 gMaterialEmission;

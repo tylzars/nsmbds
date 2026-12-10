@@ -354,7 +354,7 @@ void Gesso::IncrementHistoryIndices() {
 }
 
 void Gesso::RecordHeadAndPlaceSegments() {
-    UnkStruct_02003080 *headEntry = &mPosHistory[mPositionHistoryIndices[0]];
+    Vector *headEntry = &mPosHistory[mPositionHistoryIndices[0]];
     s32 offsetY;
     headEntry->x = mPos.x;
     headEntry->y = mPos.y;
@@ -363,7 +363,7 @@ void Gesso::RecordHeadAndPlaceSegments() {
     mFramePositionHistory[mAnimationHistoryIndices[0]] = mGessoNsbmdAndNsbca[0].mFrameIndexCounter.mFramePosition;
     for (s32 i = 0; i < mSegmentCount; i++) {
         mSegmentColliders[i].ResetContactsKeepPrevBits();
-        UnkStruct_02003080 *segmentEntry = &mPosHistory[mPositionHistoryIndices[i]];
+        Vector *segmentEntry = &mPosHistory[mPositionHistoryIndices[i]];
         mSegmentPositions[i].x = segmentEntry->x;
         mSegmentPositions[i].y = segmentEntry->y;
         mSegmentPositions[i].z = segmentEntry->z;
@@ -583,7 +583,7 @@ void Gesso::ReactToPlayerAttack() {
 void Gesso::ReactToProjectile() {
     u8 segmentIndex = mContactSegmentIndex;
     if (segmentIndex != 0) {
-        UnkStruct_02003080 *segmentEntry = &mSegmentPositions[segmentIndex];
+        Vector *segmentEntry = &mSegmentPositions[segmentIndex];
         Vector coinPos;
         coinPos.x = segmentEntry->x;
         coinPos.y = segmentEntry->y;

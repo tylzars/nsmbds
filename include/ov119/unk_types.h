@@ -49,11 +49,11 @@ public:
     /* 4e8 */ ModelRender mUnk_4e8[4];
     /* 728 */ AnimationHolder mTHanachanNsbtp;
     /* 754 */ u8 pad_754[0x83c - 0x754];
-    /* 83c */ UnkStruct_02003080 mSegmentPos[29];
-    /* a0c */ UnkStruct_02003080 mPrevSegmentPos[29];
+    /* 83c */ Vector mSegmentPos[29];
+    /* a0c */ Vector mPrevSegmentPos[29];
     /* bdc */ CircleLine mUnk_bdc[30];
     /* 1c44 */ Collider mSegmentColliders[29];
-    /* 3034 */ UnkStruct_02003080 mSegmentOffset[29];
+    /* 3034 */ Vector mSegmentOffset[29];
     /* 3204 */ s16 mHeightHistory[232];
     /* 33d4 */ u8 mKindHistory[232];
     /* 34bc */ u8 mSegmentOutOfBounds[29];

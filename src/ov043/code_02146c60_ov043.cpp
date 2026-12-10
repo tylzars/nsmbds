@@ -535,7 +535,7 @@ ParabolaSet::ParabolaSet() {}
 
 ParabolaSet::~ParabolaSet() {}
 
-void ParabolaSet::ResetParabola(Vector *targetPtr, UnkStruct_02003080 *startPtr, s32 index, s32 peakHeight,
+void ParabolaSet::ResetParabola(Vector *targetPtr, Vector *startPtr, s32 index, s32 peakHeight,
                                 s32 frameCount) {
     Vector difference = ComputeVectorDifference(*targetPtr, *startPtr);
     mElapsedFrames[index] = 0;
@@ -558,7 +558,7 @@ void ParabolaSet::ResetParabola(Vector *targetPtr, UnkStruct_02003080 *startPtr,
     mHorizontalSpeedPerCall[index] = horizontalSpeed;
 }
 
-BOOL ParabolaSet::AdvanceParabola(UnkStruct_02003080 *a, s32 b) {
+BOOL ParabolaSet::AdvanceParabola(Vector *a, s32 b) {
     if (mElapsedFrames[b] < mFrameCounts[b]) {
         mElapsedFrames[b] = mElapsedFrames[b] + 1;
         s32 elapsedFrames = mElapsedFrames[b];

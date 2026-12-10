@@ -132,7 +132,7 @@ public:
     /* 3f4 */ ModelRenderAnimation mITekkyuNsbmdAndNsbca;
     /* 49c */ Unk02187180Fn mCurrentFunc;
     /* 4a4 */ Unk02187180Fn mPrevFunc;
-    /* 4ac */ UnkStruct_02003080 mUnk_4ac[2];
+    /* 4ac */ Vector mUnk_4ac[2];
     /* 4cc */ u8 pad_4cc[8];
     /* 4d4 */ s16 mUnk_4d4;
     /* 4d6 */ s8 mCurrentFuncStep;

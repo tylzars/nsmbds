@@ -337,7 +337,7 @@ BOOL Wakaba::AdvanceFall() {
         mVerticalAcceleration = -0x200;
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (mCurrentFuncStep != -1) {
-        UnkStruct_02003080 *historyEntryPtr = &mVelocityHistory[mHistoryWriteIndex];
+        Vector *historyEntryPtr = &mVelocityHistory[mHistoryWriteIndex];
         historyEntryPtr->x = mVelocity.x;
         historyEntryPtr->y = mVelocity.y;
         historyEntryPtr->z = mVelocity.z;
@@ -861,7 +861,7 @@ BOOL Wakaba::AdvanceDefeatedFall() {
         mSegmentDepthFollowsPos = 1;
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (mCurrentFuncStep != -1) {
-        UnkStruct_02003080 *historyEntryPtr = &mVelocityHistory[mHistoryWriteIndex];
+        Vector *historyEntryPtr = &mVelocityHistory[mHistoryWriteIndex];
         historyEntryPtr->x = mVelocity.x;
         historyEntryPtr->y = mVelocity.y;
         historyEntryPtr->z = mVelocity.z;

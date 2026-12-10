@@ -176,7 +176,7 @@ s32 WheelLift::DrawObject() {
     NNS_G3dGeFlushBuffer();
     DrawLineQuads();
     {
-        UnkStruct_02003080 v1 = *&mPos;
+        Vector v1 = *&mPos;
         v1.z = v1.z - 0x800;
         func_02044814(&data_0208b6e8, v1.x, v1.y, v1.z);
     }

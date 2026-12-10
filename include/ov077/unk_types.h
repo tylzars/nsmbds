@@ -72,8 +72,8 @@ public:
     /* 134c */ Unk0217c6b8Fn *mPrevFuncEntry;
     /* 1350 */ Vector mTailPos;
     /* 1360 */ Vector mEntryAcceleration;
-    /* 1370 */ UnkStruct_02003080 mSegmentPositions[3];
-    /* 13a0 */ UnkStruct_02003080 mVelocityHistory[64];
+    /* 1370 */ Vector mSegmentPositions[3];
+    /* 13a0 */ Vector mVelocityHistory[64];
     /* 17a0 */ s32 mHistoryWriteIndex;
     /* 17a4 */ s32 mHistoryReadIndex;
     /* 17a8 */ s32 mSlowMoveSpeed;

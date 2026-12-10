@@ -37,7 +37,6 @@ public:
     virtual ~Rotation();
 };
 
-typedef Vector UnkStruct_02003080;
 
 struct WorldObject;
 class LineAttachment;

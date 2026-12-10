@@ -108,7 +108,7 @@ extern u32 *gStripTextureCoords;
 extern u32 gStripTextureImageParam;
 extern s32 gStripPointCount;
 extern u32 gStripTexturePaletteBase;
-extern UnkStruct_02003080 gStripScale;
+extern Vector gStripScale;
 extern Unk02021514 data_0208b4c8[];
 extern Unk02021654 *data_0208b4d8[];
 

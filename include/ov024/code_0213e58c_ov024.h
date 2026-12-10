@@ -35,7 +35,7 @@ public:
     /* 484 */ AnimationHolder mFirebar1Nsbtp;
     /* 4b0 */ Unk0213f93cFn *mCurrentFuncEntry;
     /* 4b4 */ Collider mUnk_4b4[32];
-    /* 1ab4 */ UnkStruct_02003080 mUnk_1ab4[32];
+    /* 1ab4 */ Vector mUnk_1ab4[32];
     /* 1cb4 */ u8 pad_1cb4[4];
     /* 1cb8 */ u16 mUnk_1cb8;
     /* 1cba */ u16 mUnk_1cba;

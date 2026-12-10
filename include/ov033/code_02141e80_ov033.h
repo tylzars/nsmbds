@@ -86,14 +86,14 @@ public:
     /* 410 */ ColliderParams mColliderParams;
     /* 42c */ TileContact mSegmentContact;
     /* 4e4 */ FixedTileBoundsRecord mSegmentSpanBounds;
-    /* 4f4 */ UnkStruct_02003080 mPositionRing[120];
+    /* 4f4 */ Vector mPositionRing[120];
     /* c74 */ s32 mHeightRing[120];
     /* e54 */ s16 mAngleYRing[120];
     /* f44 */ s16 mAngleZRing[31];
     /* f82 */ u8 pad_f82[2];
     /* f84 */ ModelRenderAnimation mSegmentModels[5];
     /* 12cc */ UnkStruct_02018f28D mTexturePatternAnimations[5];
-    /* 136c */ UnkStruct_02003080 mSegmentPositions[5];
+    /* 136c */ Vector mSegmentPositions[5];
     /* 13bc */ s16 mSegmentAnglesY[5];
     /* 13c6 */ s16 mSegmentAnglesZ[5];
     /* 13d0 */ Collider mSegmentColliders[5];

@@ -14,8 +14,8 @@ class ParabolaSet {
 public:
     ParabolaSet();
     ~ParabolaSet();
-    BOOL AdvanceParabola(UnkStruct_02003080 *a, s32 b);
-    void ResetParabola(Vector *a, UnkStruct_02003080 *b, s32 c, s32 d, s32 e);
+    BOOL AdvanceParabola(Vector *a, s32 b);
+    void ResetParabola(Vector *a, Vector *b, s32 c, s32 d, s32 e);
 
     /* 00 */ Vector mTarget;
     /* 10 */ s32 mHeightFactor[7];
@@ -64,7 +64,7 @@ public:
     /* 9c4 */ Rotation mKoopaJrRotation;
     /* 9d0 */ Vector mKoopaJrScale;
     /* 9e0 */ s32 mVisibilityFrame;
-    /* 9e4 */ UnkStruct_02003080 mBonePositions[7];
+    /* 9e4 */ Vector mBonePositions[7];
     /* a54 */ Rotation mBoneRotations[7];
     /* aa8 */ Vector mBoneTarget;
     /* ab8 */ Unk02148b1cFn mCurrentFunc;

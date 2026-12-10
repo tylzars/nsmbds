@@ -46,7 +46,7 @@ public:
     BOOL SetCurrentFunc(Unk0213ec04Fn a, s32 b);
 
     /* 3f4 */ ModelRender mSegmentModels[9];
-    /* 904 */ UnkStruct_02003080 mSegmentOffsets[9];
+    /* 904 */ Vector mSegmentOffsets[9];
     /* 994 */ Collider mSegmentColliders[9];
     /* fc4 */ Unk0213ec04Fn mCurrentFunc;
     /* fcc */ Unk0213ec04Fn mPrevFunc;

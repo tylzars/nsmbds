@@ -52,11 +52,11 @@ public:
     /* 744 */ ColliderParams mColliderParams;
     /* 760 */ Collider mSegmentColliders[5];
     /* ad0 */ Vector mChildStartPos;
-    /* ae0 */ UnkStruct_02003080 mPosHistory[GESSO_HISTORY_LENGTH];
+    /* ae0 */ Vector mPosHistory[GESSO_HISTORY_LENGTH];
     /* de0 */ s32 mFramePositionHistory[GESSO_HISTORY_LENGTH];
     /* ea0 */ s32 mAnimationIndexHistory[GESSO_HISTORY_LENGTH];
     /* f60 */ u16 mUnk_f60[GESSO_HISTORY_LENGTH];
-    /* fc0 */ UnkStruct_02003080 mSegmentPositions[5];
+    /* fc0 */ Vector mSegmentPositions[5];
     /* 1010 */ s32 mSegmentFramePositions[5];
     /* 1024 */ s32 mSegmentAnimationIndices[5];
     /* 1038 */ u8 mPositionHistoryIndices[5];

@@ -104,7 +104,7 @@ public:
     BOOL SetCurrentFunc(Unk02148a5cFn *a);
 
     /* 3f4 */ Unk02148a5cFn *mCurrentFuncEntry;
-    /* 3f8 */ UnkStruct_02003080 mTrailPositions[8];
+    /* 3f8 */ Vector mTrailPositions[8];
     /* 478 */ s32 mHomeY;
     /* 47c */ u8 pad_47c[0xc];
     /* 488 */ u16 mTrailIsActive[8];

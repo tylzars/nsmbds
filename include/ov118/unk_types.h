@@ -132,7 +132,7 @@ public:
     /* 528 */ SlotPlayer *mRider;
     /* 52c */ Vector mTargetPos;
     /* 53c */ Rotation mTargetAngle;
-    /* 548 */ UnkStruct_02003080 mUnk_548[7];
+    /* 548 */ Vector mUnk_548[7];
     /* 5b8 */ Unk0218ff00Fn mStateFunc;
     /* 5c0 */ s32 mState;
     /* 5c4 */ s32 mEnterPending;

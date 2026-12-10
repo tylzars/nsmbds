@@ -220,10 +220,10 @@ public:
     /* c78 */ BoundsRecord mShotColliderBounds[3];
     /* ccc */ Unk0213746cC mTireOffsets[3];
     /* cf0 */ Rotation mTireRotations[3];
-    /* d14 */ UnkStruct_02003080 mShotNodeOffsets[3];
-    /* d44 */ UnkStruct_02003080 mBodyPos[3];
+    /* d14 */ Vector mShotNodeOffsets[3];
+    /* d44 */ Vector mBodyPos[3];
     /* d74 */ Rotation mBodyRotations[3];
-    /* d98 */ UnkStruct_02003080 mBodyVelocities[3];
+    /* d98 */ Vector mBodyVelocities[3];
 };
 
 extern const s32 data_ov019_0213704c[];

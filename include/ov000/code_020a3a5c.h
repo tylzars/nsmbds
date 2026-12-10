@@ -14,7 +14,7 @@ struct LightMaterialRow {
 };
 
 extern const LightMaterialRow gLightMaterialTable[6];
-extern UnkStruct_02003080 gLightVectors[4];
+extern Vector gLightVectors[4];
 extern u16 gLightColors[4];
 extern u16 gMaterialAmbient;
 extern u16 gMaterialDiffuse;

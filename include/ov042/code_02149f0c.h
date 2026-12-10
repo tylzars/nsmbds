@@ -43,8 +43,8 @@ public:
     /* 464 */ u8 mBelowScreenMask;
     /* 465 */ u8 mSegmentMask;
     /* 466 */ u8 pad_466[2];
-    /* 468 */ UnkStruct_02003080 mFallPositions[8];
-    /* 4e8 */ UnkStruct_02003080 mFallVelocities[8];
+    /* 468 */ Vector mFallPositions[8];
+    /* 4e8 */ Vector mFallVelocities[8];
     /* 568 */ ModelRender mModels[2];
     /* 688 */ Unk0214ab14Fn mCurrentFuncs[8];
     /* 6c8 */ BoundsRecord mBoundsRecord;
