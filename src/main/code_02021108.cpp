@@ -87,7 +87,7 @@ void DrawTexturedStripVertices(void) {
     reg_G3_END_VTXS = 0;
 }
 
-void func_02021108(NNSG3dRS *renderState) {
+void SetNodeTranslationAndRotateZ(NNSG3dRS *renderState) {
     s32 nodeIndex;
     u16 *nodeRecord;
     NNSG3dJntAnmResult *nodeAnimResult;

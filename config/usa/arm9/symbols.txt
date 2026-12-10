@@ -55,11 +55,11 @@ _Z25NopConnectionStateHandlerv kind:function(arm,size=0x4) addr:0x020014ec
 _Z28AdvanceParticipantConnectionv kind:function(arm,size=0x14c) addr:0x020014f0
 _Z25AdvanceFakeScanConnectionv kind:function(arm,size=0x5c) addr:0x0200163c
 _Z26AdvanceParentSessionByStepv kind:function(arm,size=0x10c) addr:0x02001698
-_Z13func_020017a4v kind:function(thumb,size=0xc) addr:0x020017a4
-_Z13func_020017b0v kind:function(thumb,size=0xc) addr:0x020017b0
-_ZN18UnkStruct_020ceb6419ProcessDeleteResultEi kind:function(arm,size=0x78) addr:0x020017bc
-_ZN18UnkStruct_020ceb6416AdvanceOnExecuteEv kind:function(arm,size=0xb8) addr:0x02001834
-_ZN18UnkStruct_020ceb6415TryInitOnCreateEv kind:function(arm,size=0xd4) addr:0x020018ec
+_Z36StartSleepOutSoundFrameCountNotChildv kind:function(thumb,size=0xc) addr:0x020017a4
+_Z35StartSleepInSoundFrameCountNotChildv kind:function(thumb,size=0xc) addr:0x020017b0
+_ZN19SecondStartupScreen19ProcessDeleteResultEi kind:function(arm,size=0x78) addr:0x020017bc
+_ZN19SecondStartupScreen16AdvanceOnExecuteEv kind:function(arm,size=0xb8) addr:0x02001834
+_ZN19SecondStartupScreen15TryInitOnCreateEv kind:function(arm,size=0xd4) addr:0x020018ec
 data_020019c0 kind:data(any) addr:0x020019c0
 main kind:function(arm,size=0x70) addr:0x02003000
 _ZN8RotationD1Ev kind:function(arm,size=0x10) addr:0x02003070
@@ -1157,7 +1157,7 @@ _Z19LoadSlotPlayerFilesv kind:function(arm,size=0xf4) addr:0x02020700
 _Z25LoadLuigiMatTextureParamsv kind:function(arm,size=0x470) addr:0x020207f4
 _Z25LoadMarioMatTextureParamsv kind:function(arm,size=0x478) addr:0x02020c64
 _Z13func_020210dci kind:function(arm,size=0x2c) addr:0x020210dc
-_Z13func_02021108P8NNSG3dRS kind:function(arm,size=0xe8) addr:0x02021108
+_Z28SetNodeTranslationAndRotateZP8NNSG3dRS kind:function(arm,size=0xe8) addr:0x02021108
 _Z25DrawTexturedStripVerticesv kind:function(arm,size=0x148) addr:0x020211f0
 _Z17DrawTexturedStripP11Unk02021338 kind:function(arm,size=0x1dc) addr:0x02021338
 _Z27TryGetChangedDownTouchIndexPj kind:function(arm,size=0x6c) addr:0x02021514
@@ -1813,8 +1813,8 @@ gRequestedObjectId kind:data(byte[2]) addr:0x0203d2b0
 _ZTV12EndResetHook kind:data(any) addr:0x0203d2b4
 _ZTV14EndFadeProcess kind:data(word[20]) addr:0x0203d2c8
 gNextObjectId kind:data(any) addr:0x0203d318
-data_0203d31c kind:data(any) addr:0x0203d31c
-data_0203d320 kind:data(any) addr:0x0203d320
+gLoadedObjectId kind:data(any) addr:0x0203d31c
+gNameplateScreenRecord kind:data(any) addr:0x0203d320
 _ZTV15NameplateScreen kind:data(word[20]) addr:0x0203d328
 data_0203d378 kind:data(any) addr:0x0203d378
 data_0203d380 kind:data(any) addr:0x0203d380

@@ -30,12 +30,12 @@ s32 SaggingRope::TryInitOnCreate() {
     mScale.x = 0x1000;
     mScale.y = 0x1000;
     mScale.z = 0x1000;
-    Unk02188514A params = *(Unk02188514A *) &mCreationParam;
-    mHalfLength = (u8) params.mUnk_1c << 15;
+    SaggingRopeParams params = *(SaggingRopeParams *) &mCreationParam;
+    mHalfLength = (u8) params.mHalfLengthUnits << 15;
     if (mHalfLength == 0) {
         mHalfLength = 0x80000;
     }
-    s32 endHeightUnits = (u8) params.mUnk_18;
+    s32 endHeightUnits = (u8) params.mEndHeightUnits;
     if (endHeightUnits >= 8) {
         endHeightUnits -= 16;
     }

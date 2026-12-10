@@ -10,8 +10,8 @@ _ZN13StartupScreen15TryInitOnCreateEv kind:function(arm,size=0x358) addr:0x020cc
 _Z19CreateStartupScreenv kind:function(arm,size=0x2c) addr:0x020cce88
 InitFileIdRangeFromBuildtime kind:function(arm,size=0x58) addr:0x020cceb4
 _ZN11NoLevelFadeD0Ev kind:function(arm,size=0x28) addr:0x020ccf0c
-_ZN18UnkStruct_020ceb64D1Ev kind:function(arm,size=0x50) addr:0x020ccf34
-_ZN18UnkStruct_020ceb64D0Ev kind:function(arm,size=0x58) addr:0x020ccf84
+_ZN19SecondStartupScreenD1Ev kind:function(arm,size=0x50) addr:0x020ccf34
+_ZN19SecondStartupScreenD0Ev kind:function(arm,size=0x58) addr:0x020ccf84
 _ZN11NoLevelFadeD1Ev kind:function(arm,size=0x20) addr:0x020ccfdc
 _Z19func_ov001_020ccffcv kind:function(arm,size=0x34) addr:0x020ccffc
 _ZN11NoLevelFade19func_ov001_020cd030Ev kind:function(arm,size=0x4) addr:0x020cd030
@@ -41,4 +41,4 @@ gStartupThreadDone kind:bss(size=0x1) addr:0x020cebc0
 gSecondStartupThreadDone kind:bss(size=0x1) addr:0x020cebc4
 _ZTV13StartupScreen kind:data(any) addr:0x020cd0e8
 _ZTV11NoLevelFade kind:data(any) addr:0x020ceb2c
-_ZTV18UnkStruct_020ceb64 kind:data(word[20]) addr:0x020ceb5c
+_ZTV19SecondStartupScreen kind:data(word[20]) addr:0x020ceb5c

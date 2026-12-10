@@ -10,10 +10,10 @@ struct ProcessKindRecord;
 
 BOOL LoadRopeEndNsbmdAndRopeNsbtx(void);
 
-struct Unk02188514A {
+struct SaggingRopeParams {
     u32 pad_00 : 24;
-    u32 mUnk_18 : 4;
-    u32 mUnk_1c : 4;
+    u32 mEndHeightUnits : 4;
+    u32 mHalfLengthUnits : 4;
 };
 
 Process *CreateSaggingRope(void);

@@ -31,8 +31,8 @@ struct Unk0203d320 {
 };
 
 extern u16 gNextObjectId;
-extern u16 data_0203d31c;
-extern Unk0203d320 data_0203d320;
+extern u16 gLoadedObjectId;
+extern Unk0203d320 gNameplateScreenRecord;
 
 extern "C" {
 void ClearFourWordTable(void);

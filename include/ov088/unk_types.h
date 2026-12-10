@@ -137,7 +137,7 @@ public:
 };
 
 class ShiftingLift;
-typedef BOOL (ShiftingLift::*Unk021822f4FnA)(s32);
+typedef BOOL (ShiftingLift::*ShiftingLiftFn)(s32);
 
 extern const s16 gShiftFactorByRiderCount[4];
 extern const s32 gMiddleSegmentTextureIndices[2];
@@ -175,11 +175,11 @@ public:
     void AdvanceRotationToward(s16 a);
     s32 ScanRidersAndDefeatGroupTwo(s32 *a, s32 *b, s32 *c);
     void AdvanceCurrentFunc(s32 a);
-    BOOL SetCurrentFunc(Unk021822f4FnA a, s32 b);
+    BOOL SetCurrentFunc(ShiftingLiftFn a, s32 b);
 
     /* 3f4 */ LiftDrawer mDrawer;
     /* 44c */ AngleLine mLine;
-    /* 4bc */ Unk021822f4FnA mCurrentFunc;
+    /* 4bc */ ShiftingLiftFn mCurrentFunc;
     /* 4c4 */ s32 mKeepsLineOnRelease;
     /* 4c8 */ s16 mLifetimeFrameCount;
     /* 4ca */ s16 mLifetimeRemaining;

@@ -859,8 +859,8 @@ alias func_ov001_020ccb28 _ZN13StartupScreen7ReleaseEv 0
 alias func_ov001_020ccb30 _ZN13StartupScreen15TryInitOnCreateEv 0
 alias CreateStartupScreen _Z19CreateStartupScreenv 0
 alias func_ov001_020ccf0c _ZN11NoLevelFadeD0Ev 0
-alias func_ov001_020ccf34 _ZN18UnkStruct_020ceb64D1Ev 0
-alias func_ov001_020ccf84 _ZN18UnkStruct_020ceb64D0Ev 0
+alias func_ov001_020ccf34 _ZN19SecondStartupScreenD1Ev 0
+alias func_ov001_020ccf84 _ZN19SecondStartupScreenD0Ev 0
 alias func_ov001_020ccfdc _ZN11NoLevelFadeD1Ev 0
 alias func_ov001_020ccffc _Z19func_ov001_020ccffcv 0
 alias func_ov001_020cd030 _ZN11NoLevelFade19func_ov001_020cd030Ev 0

@@ -14,7 +14,7 @@
 #include "code_0206f53c.h"
 #include "code_02046644.h"
 
-s32 UnkStruct_020ceb64::TryInitOnCreate() {
+s32 SecondStartupScreen::TryInitOnCreate() {
     u16 s;
 
     s = 0;
@@ -24,12 +24,12 @@ s32 UnkStruct_020ceb64::TryInitOnCreate() {
     gSubDispcntFlags = 0;
     reg_GX_DISPCNT &= ~0x1f00;
     reg_GXS_DB_DISPCNT &= ~0x1f00;
-    mUnk_64 = 0;
-    mUnk_6c = 0;
+    mTimer = 0;
+    mState = 0;
     mUnk_66 = 0;
     SetIrqsPerFrame(1);
     gObjectFade.mIsPositiveBrightness = 0;
-    SetActiveObjectFade(&mUnk_70);
+    SetActiveObjectFade(&mFade);
     gSecondStartupThreadDone = StartThreadOrRunDirectly((void (*)(u32)) LoadOverlayAndSetHandlers, 0, 15, NULL, 0x1000);
     return TRUE;
 }

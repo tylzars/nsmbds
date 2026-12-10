@@ -49,9 +49,9 @@ u8 gSecondStartupThreadDone;
 ProcessKind data_ov001_020ceb24 = {func_ov001_020ccffc, 0x146, 0x146};
 
 Process *func_ov001_020ccffc(void) {
-    return new UnkStruct_020ceb64();
+    return new SecondStartupScreen();
 }
 
 inline EndFadeProcess::~EndFadeProcess() {}
 
-UnkStruct_020ceb64::~UnkStruct_020ceb64() {}
+SecondStartupScreen::~SecondStartupScreen() {}

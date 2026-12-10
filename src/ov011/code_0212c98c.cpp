@@ -71,7 +71,7 @@ BOOL CharacterModel::TryInitModels(u8 characterIndex, u32 animationFileId) {
     if (mShellModel.TryInitModelRenderObject() == 0) {
         return FALSE;
     }
-    SetRenderCallback(func_02021108);
+    SetRenderCallback(SetNodeTranslationAndRotateZ);
     return TRUE;
 }
 

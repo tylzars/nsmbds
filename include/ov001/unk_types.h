@@ -20,20 +20,20 @@ public:
     /* 04 */ s32 mState;
 };
 
-class UnkStruct_020ceb64 : public EndFadeProcess {
+class SecondStartupScreen : public EndFadeProcess {
 public:
-    UnkStruct_020ceb64() {}
-    virtual ~UnkStruct_020ceb64();
+    SecondStartupScreen() {}
+    virtual ~SecondStartupScreen();
     virtual s32 TryInitOnCreate();
     virtual void ProcessDeleteResult(s32 a);
     virtual s32 AdvanceOnExecute();
 
-    /* 64 */ u16 mUnk_64;
+    /* 64 */ u16 mTimer;
     /* 66 */ u16 mUnk_66;
     /* 68 */ u8 pad_68[0x4];
-    /* 6c */ u8 mUnk_6c;
+    /* 6c */ u8 mState;
     /* 6d */ u8 pad_6d[0x3];
-    /* 70 */ NoLevelFade mUnk_70;
+    /* 70 */ NoLevelFade mFade;
 };
 
 extern u8 gStartupThreadDone;

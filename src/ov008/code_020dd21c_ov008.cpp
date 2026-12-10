@@ -8,7 +8,7 @@
 #include "code_0205a050.h"
 #include "code_0205a340.h"
 
-s32 func_ov008_020dd21c(void) {
+s32 LoadFilesAndSetMatTexParams(void) {
     NNSG3dResMat *t = 0;
     NNSG3dResMdlSet *s;
     NNSG3dResMdl *m;

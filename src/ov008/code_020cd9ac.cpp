@@ -1586,7 +1586,7 @@ s32 WorldMapScene::TryInitOnCreate() {
         G3X_SetFog(1, 0, 3, 0x1800);
     }
     data_02085e0c = 0;
-    func_ov008_020dd21c();
+    LoadFilesAndSetMatTexParams();
     LoadFilesAndTexPlttBase();
     LoadWorldMapFiles();
     func_ov008_020db28c();

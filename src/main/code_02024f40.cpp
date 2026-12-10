@@ -5,8 +5,8 @@
 #include "main/code_02023f04.h"
 
 u16 gNextObjectId = 0x181;
-u16 data_0203d31c = 0x181;
-Unk0203d320 data_0203d320 = {CreateNameplateScreen, 0x1470147};
+u16 gLoadedObjectId = 0x181;
+Unk0203d320 gNameplateScreenRecord = {CreateNameplateScreen, 0x1470147};
 
 inline EndFadeProcess::~EndFadeProcess() {}
 

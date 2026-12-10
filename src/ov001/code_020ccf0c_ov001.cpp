@@ -2,7 +2,7 @@
 
 extern "C" {
 extern u8 _ZTV11NoLevelFade[];
-extern u8 _ZTV18UnkStruct_020ceb64[];
+extern u8 _ZTV19SecondStartupScreen[];
 extern u8 _ZTV14EndFadeProcess[];
 extern u8 _ZTV24EndOnFailedCreateProcess[];
 void _ZN11VirtualRootD2Ev(void);
@@ -22,9 +22,9 @@ asm void _ZN11NoLevelFadeD0Ev(void) {
     ldmfd sp!, {r4, pc}
 }
 
-asm void _ZN18UnkStruct_020ceb64D1Ev(void) {
+asm void _ZN19SecondStartupScreenD1Ev(void) {
     stmfd sp!, {r4, lr}
-    ldr r2, =_ZTV18UnkStruct_020ceb64 + 8
+    ldr r2, =_ZTV19SecondStartupScreen + 8
     mov r4, r0
     ldr r1, =_ZTV11NoLevelFade + 8
     str r2, [r4]
@@ -41,9 +41,9 @@ asm void _ZN18UnkStruct_020ceb64D1Ev(void) {
     ldmfd sp!, {r4, pc}
 }
 
-asm void _ZN18UnkStruct_020ceb64D0Ev(void) {
+asm void _ZN19SecondStartupScreenD0Ev(void) {
     stmfd sp!, {r4, lr}
-    ldr r2, =_ZTV18UnkStruct_020ceb64 + 8
+    ldr r2, =_ZTV19SecondStartupScreen + 8
     mov r4, r0
     ldr r1, =_ZTV11NoLevelFade + 8
     str r2, [r4]

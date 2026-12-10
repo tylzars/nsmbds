@@ -184,8 +184,8 @@ void LoadOverlayAndSetHandlers(u32 b) {
         gSleepInHook = StartSleepInSoundFrameCountChild;
         gSleepOutHook = StartSleepOutSoundFrameCountChild;
     } else {
-        gSleepInHook = func_020017b0;
-        gSleepOutHook = func_020017a4;
+        gSleepInHook = StartSleepInSoundFrameCountNotChild;
+        gSleepOutHook = StartSleepOutSoundFrameCountNotChild;
     }
     gSleepEndHook = (void (*)(void)) UnmuteAndSetSeqCounts;
     gAfterIrqWaitHook = AdvanceSoundIfReady;

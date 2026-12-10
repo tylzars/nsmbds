@@ -50,7 +50,7 @@ s32 ShiftingLift::TryCreateModelsOrLocateTexture() {
     return mDrawer.mTextureHolder.TryLocateBLiftTexture();
 }
 
-BOOL ShiftingLift::SetCurrentFunc(Unk021822f4FnA newFunc, s32 funcArgument) {
+BOOL ShiftingLift::SetCurrentFunc(ShiftingLiftFn newFunc, s32 funcArgument) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
             mCurrentFuncStep = -1;

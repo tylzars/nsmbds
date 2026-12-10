@@ -202,7 +202,7 @@ void SetupSoundGroupByCode(s32 musicId) {
 }
 
 void LoadNextObjectArchivesAndSoundGroup(s32 a) {
-    u16 previousObjectId = data_0203d31c;
+    u16 previousObjectId = gLoadedObjectId;
     u16 nextObjectId = gNextObjectId;
     KindTableRecord *nextKindRecord = NULL;
     if (previousObjectId != nextObjectId) {
@@ -213,7 +213,7 @@ void LoadNextObjectArchivesAndSoundGroup(s32 a) {
             TryReloadArchiveSlotList(nextKindRecord->mArchiveSlotList,
                                      gKindRecordsByNumber[previousObjectId]->mArchiveSlotList, 1, 0);
         }
-        data_0203d31c = nextObjectId;
+        gLoadedObjectId = nextObjectId;
     }
     if (ConnectionMB_IsMultiBootChild() == 0) {
         return;

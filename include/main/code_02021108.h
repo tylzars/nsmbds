@@ -114,7 +114,7 @@ extern Unk02021654 *data_0208b4d8[];
 
 extern "C" {}
 
-void func_02021108(NNSG3dRS *renderState);
+void SetNodeTranslationAndRotateZ(NNSG3dRS *renderState);
 void DrawTexturedStripVertices(void);
 void DrawTexturedStrip(Unk02021338 *translationSource);
 s32 TryGetChangedDownTouchIndex(u32 *outIndex);

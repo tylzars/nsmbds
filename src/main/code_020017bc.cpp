@@ -7,7 +7,7 @@
 #include "main/code_020046d8.h"
 #include "code_02060d78.h"
 
-s32 UnkStruct_020ceb64::AdvanceOnExecute() {
+s32 SecondStartupScreen::AdvanceOnExecute() {
     if (gSecondStartupThreadDone == 0) {
         gSecondStartupThreadDone = TryFreeThreadStackIfTerminated();
         if (gSecondStartupThreadDone == 0) {
@@ -15,8 +15,8 @@ s32 UnkStruct_020ceb64::AdvanceOnExecute() {
         }
         InitTextRendering();
     }
-    if (mUnk_70.IsFadeClear() != 0) {
-        switch (mUnk_6c) {
+    if (mFade.IsFadeClear() != 0) {
+        switch (mState) {
             case 0:
                 switch (ReadValueTableBlock(&gSaveCache.mValueTableBlock)) {
                     case 0:
@@ -29,15 +29,15 @@ s32 UnkStruct_020ceb64::AdvanceOnExecute() {
             case 7:
                 break;
         }
-        mUnk_6c = 7;
-        if (DecrementHalfwordUnlessZero(&mUnk_64) == 0) {
+        mState = 7;
+        if (DecrementHalfwordUnlessZero(&mTimer) == 0) {
             RequestObjectIfChangedWithValue(0x148, 0, 0);
         }
     }
     return 1;
 }
 
-void UnkStruct_020ceb64::ProcessDeleteResult(s32 b) {
+void SecondStartupScreen::ProcessDeleteResult(s32 b) {
     if (b == 2) {
         data_0203ab6c = 0;
     }

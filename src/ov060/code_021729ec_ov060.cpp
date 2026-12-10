@@ -61,7 +61,7 @@ void CloudPlatform::InitSegments() {
 
 void CloudPlatform::UpdateSinkTargets() {
     s32 segmentIndex = 0;
-    Unk021734f4B onSurface = {0};
+    SlotOnSurfaceFlags onSurface = {0};
     do {
         LineAttachment *riderNode = mSegments[segmentIndex].mFirstRider;
         while (riderNode != NULL) {
@@ -75,8 +75,8 @@ void CloudPlatform::UpdateSinkTargets() {
                 if (isTiny == 0 || diveFlag != 0) {
                     u32 slot = player->mOwnerSlot;
                     if (slot < 2) {
-                        onSurface.mUnk_00[slot] = 1;
-                        if (mSlotOnSurface.mUnk_00[slot] == 0) {
+                        onSurface.mFlagBySlot[slot] = 1;
+                        if (mSlotOnSurface.mFlagBySlot[slot] == 0) {
                             CreateEmitterAt(0xa8, &riderObject->mPos);
                         }
                         s32 collisionIndex = segmentIndex;
@@ -227,7 +227,7 @@ s32 CloudPlatform::TryInitOnCreate() {
     }
     mPendingReactions = 1;
     mPos.z = 0x180000;
-    u8 *slotOnSurface = mSlotOnSurface.mUnk_00;
+    u8 *slotOnSurface = mSlotOnSurface.mFlagBySlot;
     slotOnSurface[0] = 0;
     slotOnSurface[1] = 0;
     u32 v1 = mCreationParam & 0xf;

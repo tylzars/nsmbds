@@ -14,8 +14,8 @@ extern const s32 gDefaultCollisionTargets[4];
 extern const s32 gGiantCollisionTargets[5];
 extern const s32 gGiantControlTargets[5];
 
-struct Unk021734f4B {
-    /* 00 */ u8 mUnk_00[2];
+struct SlotOnSurfaceFlags {
+    /* 00 */ u8 mFlagBySlot[2];
 };
 
 class CloudSurfaceDrawer {
@@ -56,7 +56,7 @@ public:
     /* 16cc */ PlaneVector mCurvePoints[0x89];
     /* 1d38 */ s32 mCollisionTargets[0x24];
     /* 1dc8 */ s32 mControlTargets[0x24];
-    /* 1e58 */ Unk021734f4B mSlotOnSurface;
+    /* 1e58 */ SlotOnSurfaceFlags mSlotOnSurface;
     /* 1e5a */ u8 pad_1e5a[2];
     /* 1e5c */ s32 mTargetByteCount;
     /* 1e60 */ PlaneVector *mCollisionPointsEnd;
