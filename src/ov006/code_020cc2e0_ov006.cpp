@@ -54,7 +54,7 @@ s32 UnkStruct_020cc300::TryInitOnCreate() {
 }
 
 s32 UnkStruct_020cc300::Release() {
-    func_02011d40();
+    StopSeqAndAllSeqArcSlots();
     return 1;
 }
 
@@ -78,7 +78,7 @@ s32 UnkStruct_020cc300::AdvanceOnExecute() {
             func_0200a3d0(&mFirstIndex, 0x70);
             u16 a = data_02087650[data_02087634].mPressedBits;
             if ((a & 2) != 0) {
-                func_02011d40();
+                StopSeqAndAllSeqArcSlots();
             } else if ((a & 1) != 0) {
                 StartSeqUnlessCurrent(mFirstIndex, 0);
             }
@@ -88,7 +88,7 @@ s32 UnkStruct_020cc300::AdvanceOnExecute() {
             func_0200a3d0(&mSecondIndex, 0x1c3);
             u16 a = data_02087650[data_02087634].mPressedBits;
             if ((a & 2) != 0) {
-                func_02011d40();
+                StopSeqAndAllSeqArcSlots();
             } else if ((a & 1) != 0) {
                 StartSoundId(mSecondIndex, 0);
             } else if ((a & 0x400) != 0) {

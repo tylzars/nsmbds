@@ -11,14 +11,14 @@
 const u8 data_02026cc8[12] = {0x8, 0x10, 0x20, 0x40, 0x10, 0x20, 0x20, 0x40, 0x8, 0x8, 0x10, 0x20};
 const u8 data_02026cd4[12] = {0x8, 0x10, 0x20, 0x40, 0x8, 0x8, 0x10, 0x20, 0x10, 0x20, 0x20, 0x40};
 
-void func_0202499c(void) {
+void InitScreenOamBuffers(void) {
     if (gOamBufferFirstScreen == 0) {
         gOamBufferFirstScreen = (Unk020247c8 *) func_02044a8c(0x400, 32);
     }
     if (gOamBufferSecondScreen == 0) {
         gOamBufferSecondScreen = (Unk020247c8 *) func_02044a8c(0x400, 32);
     }
-    func_0202486c();
+    ResetScreenOamBuffers();
 }
 
 void UploadOam(void) {
@@ -39,12 +39,12 @@ void UploadOam(void) {
     GXS_LoadOAM(gOamBufferFirstScreen, 0, 0x400);
 }
 
-void func_020248dc(void) {
+void FlushScreenOamBuffers(void) {
     FlushCacheRangeOrAll(gOamBufferFirstScreen, 0x400);
     FlushCacheRangeOrAll(gOamBufferSecondScreen, 0x400);
 }
 
-void func_0202486c(void) {
+void ResetScreenOamBuffers(void) {
     Unk020247c8 *p = gOamBufferFirstScreen;
     p->mUnk_00 = 0xc0;
     p->mUnk_04 = 0;
@@ -58,44 +58,45 @@ void func_0202486c(void) {
 }
 
 static inline u32 func_020247c8_inline(s32 k, s32 j, u32 b) {
-    return (b - (func_020247b8(j, k) >> 1) & 0x1ff) << 16;
+    return (b - (GetOamWidth(j, k) >> 1) & 0x1ff) << 16;
 }
 
-void func_020247c8(u32 a, u32 b, u32 c, u32 d, u32 e, s32 f, u32 g) {
+void AddCenteredScreenOamEntry(u32 screenIndex, u32 centerX, u32 centerY, u32 tile, u32 palette, s32 attributes,
+                               u32 priority) {
     s32 j;
-    Unk020247c8 *i;
-    s32 *h;
+    Unk020247c8 *entry;
+    s32 *countPtr;
     s32 k;
-    if (a == 0) {
-        h = &data_0208b610;
-        j = *h;
+    if (screenIndex == 0) {
+        countPtr = &data_0208b610;
+        j = *countPtr;
         if (j >= 128) {
             return;
         }
-        i = gOamBufferFirstScreen + j;
+        entry = gOamBufferFirstScreen + j;
     } else {
-        h = &data_0208b600;
-        j = *h;
+        countPtr = &data_0208b600;
+        j = *countPtr;
         if (j >= 128) {
             return;
         }
-        i = gOamBufferSecondScreen + j;
+        entry = gOamBufferSecondScreen + j;
     }
-    j = (f & 0xc000) >> 14;
-    c = (u32) (c - (func_020247a8(j, (s32) (((u32) f & 0xc0000000) >> 30)) >> 1));
-    c = (u32) c;
-    k = func_020247c8_inline(((u32) f & 0xc0000000) >> 30, (s64) j, b);
-    i->mUnk_00 = k | (f | c & 0xff);
-    i->mUnk_04 = e << 12 | (d | g << 10);
-    *h = *h + 1;
+    j = (attributes & 0xc000) >> 14;
+    centerY = (u32) (centerY - (GetOamHeight(j, (s32) (((u32) attributes & 0xc0000000) >> 30)) >> 1));
+    centerY = (u32) centerY;
+    k = func_020247c8_inline(((u32) attributes & 0xc0000000) >> 30, (s64) j, centerX);
+    entry->mUnk_00 = k | (attributes | centerY & 0xff);
+    entry->mUnk_04 = palette << 12 | (tile | priority << 10);
+    *countPtr = *countPtr + 1;
 }
 
-u8 func_020247b8(u32 a, u32 b) {
-    return (data_02026cc8 + b)[a * 4];
+u8 GetOamWidth(u32 shape, u32 size) {
+    return (data_02026cc8 + size)[shape * 4];
 }
 
-u8 func_020247a8(u32 a, u32 b) {
-    return (data_02026cd4 + b)[a * 4];
+u8 GetOamHeight(u32 shape, u32 size) {
+    return (data_02026cd4 + size)[shape * 4];
 }
 #pragma thumb off
 

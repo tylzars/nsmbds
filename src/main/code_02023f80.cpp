@@ -65,8 +65,8 @@ Unk02010aa8 *func_02024718(void) {
     }
 }
 
-void func_020246f4(void) {
-    func_020103bc(SuspendAndAdvanceSound, SetupTextScreenByMultiBootRole, func_02024650);
+void RegisterTextScreenCallbacks(void) {
+    func_020103bc(SuspendAndAdvanceSound, SetupTextScreenByMultiBootRole, AddLinkLevelOamEntry);
 }
 
 void func_020246d0(void) {
@@ -84,8 +84,8 @@ BOOL func_02024684(void) {
     return TryStartFakeScanConnection();
 }
 
-void func_02024650(u32 a, u32 b) {
-    func_020247c8(0, 8, 184, a, b, 0x40000000, 0);
+void AddLinkLevelOamEntry(u32 tile, u32 palette) {
+    AddCenteredScreenOamEntry(0, 8, 184, tile, palette, 0x40000000, 0);
 }
 
 void SuspendAndAdvanceSound(void) {

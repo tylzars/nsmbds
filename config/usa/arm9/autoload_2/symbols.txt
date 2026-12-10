@@ -1777,7 +1777,7 @@ gFakeScanState kind:data(byte[2]) addr:0x020851fc
 gParticipantCount kind:data(byte[2]) addr:0x02085200
 gFakeChildState kind:data(any) addr:0x02085204
 data_02085208 kind:data(word[6]) addr:0x02085208
-@4494 kind:data(any) addr:0x02085220 local
+@4484 kind:data(any) addr:0x02085220 local
 data_02085224 kind:data(any) addr:0x02085224
 @1353 kind:data(any) addr:0x02085228 local
 @1358 kind:data(any) addr:0x02085230 local

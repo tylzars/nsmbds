@@ -85,8 +85,8 @@ void AddOamEntriesWithScaleAndAngle(s32 listIndex, void *entries, s32 anchorColu
             v5 -= 512;
         }
         v6 = v1->mUnk_00s;
-        v7 = func_020247b8((v1->mUnk_00 << 16) >> 30, v1->mUnk_00 >> 30);
-        v8 = func_020247a8((v1->mUnk_00 << 16) >> 30, v1->mUnk_00 >> 30);
+        v7 = GetOamWidth((v1->mUnk_00 << 16) >> 30, v1->mUnk_00 >> 30);
+        v8 = GetOamHeight((v1->mUnk_00 << 16) >> 30, v1->mUnk_00 >> 30);
         if (horizontalScale != 0x1000 || verticalScale != 0x1000 || angle != 0) {
             s32 v38 = (v5 + (v7 >> 1)) << 12;
             s32 v39 = (v6 + (v8 >> 1)) << 12;

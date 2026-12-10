@@ -95,12 +95,12 @@ u32 TryReadSlotSaveBlockIntoCounters(u32 slotIndex, u32 startLives, SlotSaveBloc
         data_02088bdc.mLivesRemaining = startLives;
         data_02088bdc.mPower = 0;
     }
-    func_02006ca4();
+    ResetSlotsAndRememberedState();
     SetLivesRemaining(0, data_02088bdc.mLivesRemaining);
     SetCoinCount(0, data_02088bdc.mCoinCount);
     SetScore(0, data_02088bdc.mScore);
     SetSlotPower(0, data_02088bdc.mPower);
-    func_02020250(0, data_02088bdc.mUnk_5c);
+    SetSlotStoredPower(0, data_02088bdc.mUnk_5c);
     return 1;
 }
 
@@ -109,7 +109,7 @@ void CopyGameCountersToCache(void) {
     data_02088bdc.mCoinCount = GetCoinCount(0);
     data_02088bdc.mScore = GetScore(0);
     data_02088bdc.mPower = GetSlotPower(0);
-    data_02088bdc.mUnk_5c = func_02020240(0);
+    data_02088bdc.mUnk_5c = GetSlotStoredPower(0);
 }
 
 u32 TryWriteMarkedSlotSaveBlockWrapper(u32 slotIndex, SlotSaveBlock *block) {

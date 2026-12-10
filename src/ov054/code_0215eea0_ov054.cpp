@@ -65,7 +65,7 @@ void SetupCourseEntries(u32 a) {
     if ((data_02085acc & 0x20) == 0) {
         CreatePlayerHeapOrLoadSequences();
     } else {
-        func_02011988();
+        ResetHeapAndLoadFixedSeqs();
     }
     func_0200dee0((u8 *) data_0208b168[13], 1);
     data_02085a80 = 0;

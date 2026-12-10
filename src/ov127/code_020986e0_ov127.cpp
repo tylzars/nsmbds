@@ -127,7 +127,7 @@ BOOL TryActivateButtonOfKind(s32 kind) {
     s32 deltaRow;
     s32 pressIndex;
     s16 buttonRow;
-    if (func_02021514(&touchIndex)) {
+    if (TryGetChangedDownTouchIndex(&touchIndex)) {
         u8 touchColumn = data_0208b4c8[touchIndex].mX;
         u8 touchRow = data_0208b4c8[touchIndex].mY;
         for (pressIndex = 0; pressIndex < 6; pressIndex++) {

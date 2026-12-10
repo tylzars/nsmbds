@@ -144,12 +144,12 @@ void func_02004f3c(void) {
     if (a == 0) {
         LoadBuildtimeText();
     }
-    func_0202176c();
+    InitTouchAndClearSourcePointers();
     InitConnectionState(2);
     InitTick();
     func_02044ad8(0x38000, 0);
     func_0200a9d0();
-    func_02006cf4();
+    InitGlobalDefaults();
     func_0200e508();
     InitDisplay();
     if (a != 0) {
@@ -182,7 +182,7 @@ void MainLoop(void) {
         UpdateTouchRecords();
         UpdateInputAndRepeatBits();
         ResetOamBuffersWrapper();
-        if (func_02006fb8() != 0) {
+        if (ResetGeometryAndUpdateTransition() != 0) {
             CreateMainLoopRequestedObject();
             UpdateObjectLists();
             RenderTextCanvases();
@@ -194,7 +194,7 @@ void MainLoop(void) {
         SuspendUntilIrqCountThenCallback();
         AdvanceConnection();
         FlushTextCanvases();
-        func_02006f6c();
+        WriteBgScrollThenBuildAndUploadOam();
         UpdateSoundRequest();
     }
 }

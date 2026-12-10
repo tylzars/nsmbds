@@ -107,7 +107,7 @@ BOOL UnkStruct_021291d0::AdvanceToBlinkOnSlotSignal(s32 argument) {
     if (step == 0) {
         mCurrentFuncStep = step + 1;
     } else if (step != -1) {
-        if (func_020200b4(mOwnerSlot) == 3) {
+        if (GetSlotSignal(mOwnerSlot) == 3) {
             SetCurrentFunc(&UnkStruct_021291d0::AdvanceTimerBlinkAndRequestEnd, 0);
         }
     }
@@ -131,7 +131,7 @@ BOOL UnkStruct_021291d0::AdvanceGrowPartQuadBarLength(s32 argument) {
             if (mPartQuadBarLength > 0x30000) {
                 mPartQuadBarLength = 0x30000;
                 SetCurrentFunc(&UnkStruct_021291d0::AdvanceToBlinkOnSlotSignal, 0);
-                func_020200c4(mOwnerSlot, 2);
+                SetSlotSignal(mOwnerSlot, 2);
             }
             mBounds.mLocalTopLeft.mY = mPartQuadBarLength;
             mPartQuadBar.mLength = mPartQuadBarLength;

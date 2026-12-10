@@ -493,7 +493,7 @@ s32 ValueTableScene::TryPassExecuteGate() {
                 if (mButtonChoice < 0) {
                     CloseButtonPanel();
                 }
-            } else if (func_02021580(0) == 0 && gWasKindOneOrTwoPressed == 0) {
+            } else if (TryGetDownTouchIndex(0) == 0 && gWasKindOneOrTwoPressed == 0) {
                 OpenButtonPanel();
             }
         }
@@ -646,7 +646,7 @@ void ValueTableScene::AdvanceButtons() {
     ApproachTargetValueHalfword(&mSecondButtonPos.mPosX, 128, 16);
     ApproachTargetValueHalfword(&mThirdButtonPos.mPosY, 144, 5);
     touchIndex = data_020887f0;
-    if (func_02021514(&touchIndex) && mButtonChoice < 0) {
+    if (TryGetChangedDownTouchIndex(&touchIndex) && mButtonChoice < 0) {
         touchPos.mPosX = data_0208b4c8[touchIndex].mX;
         touchPos.mPosY = data_0208b4c8[touchIndex].mY;
         TouchPoint firstOffset = touchPos.ComputeDifference(&mFirstButtonPos);

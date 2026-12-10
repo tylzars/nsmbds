@@ -106,7 +106,7 @@ s32 UnkStruct_0203d330::TryInitOnCreate() {
     reg_GX_POWCNT = (reg_GX_POWCNT & 0xfffffdf1) | 0x20e;
     GX_DispOn();
     reg_GXS_DB_DISPCNT |= 0x10000;
-    func_020246f4();
+    RegisterTextScreenCallbacks();
     func_020246d0();
     mState = 0;
     gObjectFade.mUnk_0c = 0x7fff;

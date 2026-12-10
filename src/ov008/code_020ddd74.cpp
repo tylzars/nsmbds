@@ -92,7 +92,7 @@ s32 StaffrollScene::Release() {
     FreeMessageFile();
     ReleaseAllSlotFilesInBothSets();
     ClearIrqCountCallbackPointer();
-    func_02011d40();
+    StopSeqAndAllSeqArcSlots();
     return 1;
 }
 

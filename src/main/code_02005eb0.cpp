@@ -93,7 +93,7 @@ void func_0200696c(u32 objectId, s32 param_2, u8 groupIndex, u8 subgroupIndex, u
     RequestObjectAndFadeOut(objectId, objectArgument);
     gScreenTransitionHolder.mScreenTransition.EnableSubScreenBothSlots();
     gRandomSeed = randomSeed;
-    func_02006b64();
+    ResetFlagsSlotsAndRandom();
     GX_LoadBGPltt(data_02085a68, 0, 2);
 }
 
@@ -213,7 +213,7 @@ void CopyGameStateToSaved(void) {
     gSavedGameState.mCoinCount = GetCoinCount(0);
     gSavedGameState.mScore = GetScore(0);
     gSavedGameState.mUnk_14 = GetSlotPower(0);
-    gSavedGameState.mUnk_15 = func_02020240(0);
+    gSavedGameState.mUnk_15 = GetSlotStoredPower(0);
     gSavedGameState.mRunningScore = data_02088bdc.mRunningScore;
     for (i = 0; i < 2; i++) {
         gSavedGameState.mUnk_19[i] = data_02088bdc.mRoamingEntries.mEntries[data_02088bdc.mWorldIndex][i][0];
@@ -233,7 +233,7 @@ void RestoreSavedGameState(void) {
     SetCoinCount(0, gSavedGameState.mCoinCount);
     SetScore(0, gSavedGameState.mScore);
     SetSlotPower(0, gSavedGameState.mUnk_14);
-    func_02020250(0, gSavedGameState.mUnk_15);
+    SetSlotStoredPower(0, gSavedGameState.mUnk_15);
     data_02088bdc.mRunningScore = gSavedGameState.mRunningScore;
     j = data_02088bdc.mWorldIndex;
     for (i = 0; i < 2; i++) {

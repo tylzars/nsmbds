@@ -80,5 +80,5 @@ void func_02005198(void);
 void func_0200514c(u32 a);
 void AdvanceConnection(void);
 void UpdateSoundRequest(void);
-void func_02006f6c(void);
+void WriteBgScrollThenBuildAndUploadOam(void);
 void ResetOamBuffersWrapper(void);

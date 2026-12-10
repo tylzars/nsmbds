@@ -4072,7 +4072,7 @@ BOOL SlotPlayer::AdvanceEntranceBehindLayer(s32 b) {
             createPosition.z = 0;
             CreateWithStartValues(0x10b, 0, &createPosition, 0, 0, &createdSlot);
             mPos.y += 0x8000;
-            func_020200c4(createdSlot, 1);
+            SetSlotSignal(createdSlot, 1);
             break;
         case -1:
             mUnk_77c &= ~8;
@@ -4083,7 +4083,7 @@ BOOL SlotPlayer::AdvanceEntranceBehindLayer(s32 b) {
             }
             switch (mActionFuncStep) {
                 case 1:
-                    if (func_020200b4(slot) == 2) {
+                    if (GetSlotSignal(slot) == 2) {
                         mUnk_77c &= ~8;
                         StartSoundStacked(0x16a, &mPos);
                         mActionFuncStep++;
@@ -4092,7 +4092,7 @@ BOOL SlotPlayer::AdvanceEntranceBehindLayer(s32 b) {
                 case SLOT_PLAYER_ENTRANCE_BEHIND_LAYER_STEP_APPROACH_POS_Y:
                     if (ApproachTargetPosYWithOffset(0xc00, 0) != 0) {
                         StartDefaultActionAtDepthZero();
-                        func_020200c4(createdSlot, 3);
+                        SetSlotSignal(createdSlot, 3);
                         if (createdSlot == gCurrentSlot) {
                             StartSeqRememberingId(GetSlotSeqId(createdSlot));
                         }
@@ -5796,7 +5796,7 @@ BOOL SlotPlayer::AdvancePlaceAtEntrance(s32 flag) {
                 slotValue = GetSlotSeqId(slot);
                 if (isCurrentSlot != 0) {
                     if (((data_ov000_020ca8b4 + 0xfff) >> 12) != 0 && slotValue < 0x70 && slotValue != data_02088b70) {
-                        func_02011df4(30);
+                        StopSeqIfNoRequestAndSetLoadPending(30);
                     }
                 }
             }

@@ -132,7 +132,7 @@ s32 WorldSelectScene::TryInitOnCreate() {
 
 s32 WorldSelectScene::Release() {
     ReleaseAllSlotFilesInBothSets();
-    func_02011d40();
+    StopSeqAndAllSeqArcSlots();
     return 1;
 }
 

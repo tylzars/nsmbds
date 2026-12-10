@@ -259,7 +259,7 @@
   first, then give each store its global from the pool (func_0204ef5c).
 - A long run of constant stores where only two pool-address registers are swapped from the start -> the stores of
   another constant (-1, 16) are sorted together only in the output: move one of them between the later zero stores
-  (func_02006cf4).
+  (InitGlobalDefaults).
 - A pool literal for every field of one table entry is still one struct array -> index the array and name the fields
   (`t[c].a = 0; t[c].b = 0;`); each field offset comes out as its own literal. Stores to one array stay in source order;
   stores to separate arrays get reordered (SetupSlotEntryAtPosition).

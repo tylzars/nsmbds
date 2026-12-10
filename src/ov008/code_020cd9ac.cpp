@@ -1630,7 +1630,7 @@ s32 WorldMapScene::TryInitOnCreate() {
 s32 WorldMapScene::Release() {
     ReleaseAllSlotFilesInBothSets();
     if (data_0203bd30 != 9) {
-        func_02011d40();
+        StopSeqAndAllSeqArcSlots();
     }
     StopSubBgScrollWrites();
     return 1;
@@ -1755,7 +1755,7 @@ s32 WorldMapScene::DrawObject() {
             func_0200421c(10, &data_ov054_0216e744, 0, 0, 0, (s32) &mDrawScale, 0, 0, 0, 0, 0);
         }
     }
-    void *q = data_ov008_020e64d4[func_02020240(currentSlot)];
+    void *q = data_ov008_020e64d4[GetSlotStoredPower(currentSlot)];
     if (q != 0) {
         func_0200421c(7, q, 0, 0, 0, 0, 0, 0, 0, 0, 0);
     }

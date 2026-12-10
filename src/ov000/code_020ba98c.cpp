@@ -1139,7 +1139,7 @@ s32 TileMapViewProcess::AdvanceOnExecute() {
             }
             x = gHorizontalScrolls[i].mMainScroll;
             y = gVerticalScrolls[i].mMainScroll;
-            func_020201a0(i);
+            RefreshViewCenterAndVelocityBySlot(i);
             Vector *zq = &data_ov000_020caeb8[i];
             v.x = zq->x;
             v.y = zq->y;

@@ -52,7 +52,7 @@ Process *CreateTitleScreen(void) {
 }
 
 s32 TitleScreen::TryInitOnCreate() {
-    func_020246f4();
+    RegisterTextScreenCallbacks();
     GX_SetBankForBG(1);
     GX_SetBankForOBJ(2);
     GX_SetBankForSubBG(4);

@@ -72,9 +72,9 @@ void PenMarkers::DrawMarkers() {
                     }
                 }
                 if (screenIndex == 0) {
-                    func_020247c8(1, drawX, drawY, charNumber, paletteNumber, 0x40000000, 0);
+                    AddCenteredScreenOamEntry(1, drawX, drawY, charNumber, paletteNumber, 0x40000000, 0);
                 } else {
-                    func_020247c8(0, drawX, drawY, charNumber, paletteNumber, 0x40000000, 0);
+                    AddCenteredScreenOamEntry(0, drawX, drawY, charNumber, paletteNumber, 0x40000000, 0);
                 }
             }
         }
@@ -170,8 +170,7 @@ void PenMarkers::AdvanceFollowPens() {
                     } else {
                         s32 deltaY = data_0208b4c8[i].mY - mMarkers[i].mLastPosY;
                         s32 deltaX = data_0208b4c8[i].mX - mMarkers[i].mLastPosX;
-                        if (ComputeSquareRoot((s64) deltaX * deltaX +
-                                              (s64) deltaY * deltaY) >= 2) {
+                        if (ComputeSquareRoot((s64) deltaX * deltaX + (s64) deltaY * deltaY) >= 2) {
                             mMarkers[i].mPosX = data_0208b4c8[i].mX;
                             mMarkers[i].mPosY = data_0208b4c8[i].mY;
                             mMarkers[i].mLastPosX = mMarkers[i].mPosX;

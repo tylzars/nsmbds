@@ -2683,7 +2683,7 @@ void TitleMenu::ClearRecordArrays() {
 
 BOOL TitleMenu::IsTouchInRect() {
     TouchRectTable v1 = gTouchRects;
-    return func_020217a0(v1.mRects, gTouchX[0], gTouchY[0]) != -1;
+    return GetTouchRectIdAtPoint(v1.mRects, gTouchX[0], gTouchY[0]) != -1;
 }
 
 BOOL TitleMenu::IsAnySlotInUse() {
@@ -3026,7 +3026,7 @@ void TitleSequence::ResetAndEnterHiddenState() {
 void TitleSequence::Release() {
     mWindowSwitch.Request(0);
     ReleaseAllSlotFilesInBothSets();
-    func_02011d40();
+    StopSeqAndAllSeqArcSlots();
     mWindowSwitch.Release();
     mScrollingBackground.StopDmaAndFreeBuffers();
 }

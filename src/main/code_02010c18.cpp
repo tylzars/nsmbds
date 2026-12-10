@@ -25,7 +25,7 @@ static inline BOOL func_02011058_inline() {
     return func_02011058_inline2() && data_020887fc != 8;
 }
 
-void func_02011988(void) {
+void ResetHeapAndLoadFixedSeqs(void) {
     func_0204ef04();
     data_02088b5c = 0;
     if (data_02085a90 != -2) {
@@ -251,61 +251,61 @@ void ReceiveMessageByte(u32 participant, u32 value) {
     }
 }
 
-void func_02011364(u32 a) {
-    data_02088a4c = data_02088a4c | (1 << a);
+void SetOwnSyncBit(u32 bit) {
+    data_02088a4c = data_02088a4c | (1 << bit);
 }
 
-void func_02011344(u32 a) {
-    data_02088a4c = data_02088a4c & ~(1 << a);
+void ClearOwnSyncBit(u32 bit) {
+    data_02088a4c = data_02088a4c & ~(1 << bit);
 }
 
-BOOL func_02011328(u32 a) {
-    return func_02011238(41, (u8) (1 << a));
+BOOL DoesEveryParticipantHaveSyncBit(u32 bit) {
+    return DoesEveryParticipantHavePayloadBits(41, (u8) (1 << bit));
 }
 
-BOOL func_02011238(u32 a, u32 b) {
-    s32 i;
+BOOL DoesEveryParticipantHavePayloadBits(u32 byteIndex, u32 mask) {
+    s32 participant;
     u8 g;
     u32 f;
-    u32 h;
-    u32 k;
+    u32 isConnected;
+    u32 isModeTwo;
 
-    h = func_02011058_inline();
-    if (h) {
-        k = data_02088800 == 2 ? 1 : 0;
-        if (!k) {
+    isConnected = func_02011058_inline();
+    if (isConnected) {
+        isModeTwo = data_02088800 == 2 ? 1 : 0;
+        if (!isModeTwo) {
             return 0;
         }
-        for (i = 0; i < 4; i++) {
-            if (data_02088854[(u8) i] & 2) {
-                if (!(b & GetParticipantPayloadByte(i, a))) {
+        for (participant = 0; participant < 4; participant++) {
+            if (data_02088854[(u8) participant] & 2) {
+                if (!(mask & GetParticipantPayloadByte(participant, byteIndex))) {
                     return 0;
                 }
             }
         }
     } else {
-        if (!(b & GetParticipantPayloadByte(data_020887f0, a))) {
+        if (!(mask & GetParticipantPayloadByte(data_020887f0, byteIndex))) {
             return 0;
         }
     }
     return 1;
 }
 
-BOOL func_02011058(void) {
-    u32 a;
-    u32 b;
-    u32 c;
+BOOL AdvanceRandomSeedSync(void) {
+    u32 seedWord;
+    u32 receivedSeed;
+    u32 isDone;
     u32 f;
-    u32 h;
-    u32 k;
+    u32 isConnected;
+    u32 isModeTwo;
     u8 g;
-    u32 d;
-    u32 e;
-    u32 m;
-    u32 n;
+    u32 firstByte;
+    u32 secondByte;
+    u32 thirdByte;
+    u32 fourthByte;
 
-    h = func_02011058_inline();
-    if (!h) {
+    isConnected = func_02011058_inline();
+    if (!isConnected) {
         data_02088a50 = 0;
         return 1;
     }
@@ -313,39 +313,39 @@ BOOL func_02011058(void) {
         case 0:
             data_02088a50 = 1;
         case 1:
-            k = data_02088800 == 2 ? 1 : 0;
-            if (!k) {
+            isModeTwo = data_02088800 == 2 ? 1 : 0;
+            if (!isModeTwo) {
                 return 0;
             }
             if (GetParticipantPayloadByte(0, 40) == 0) {
                 if (IsMultiBootParentActive()) {
                     gRandomAdvanceCount++;
-                    a = AdvanceRandomState(&gByteExchangeRandomState.mStateWord);
-                    SetOwnPayloadByte(36, a & 0xff);
-                    SetOwnPayloadByte(37, (a >> 8) & 0xff);
-                    SetOwnPayloadByte(38, (a >> 16) & 0xff);
-                    SetOwnPayloadByte(39, (a >> 24) & 0xff);
+                    seedWord = AdvanceRandomState(&gByteExchangeRandomState.mStateWord);
+                    SetOwnPayloadByte(36, seedWord & 0xff);
+                    SetOwnPayloadByte(37, (seedWord >> 8) & 0xff);
+                    SetOwnPayloadByte(38, (seedWord >> 16) & 0xff);
+                    SetOwnPayloadByte(39, (seedWord >> 24) & 0xff);
                 }
                 SetOwnPayloadByte(40, 1);
                 data_02088a50 = 2;
             }
             break;
         case 2:
-            if (func_02011238(40, 255)) {
-                d = GetParticipantPayloadByte(0, 36);
-                e = GetParticipantPayloadByte(0, 37);
-                n = GetParticipantPayloadByte(0, 39);
-                m = GetParticipantPayloadByte(0, 38);
-                b = d | ((n << 24) | (m << 16) | (e << 8));
-                SetRandomSeed(&gByteExchangeRandomState, b);
+            if (DoesEveryParticipantHavePayloadBits(40, 255)) {
+                firstByte = GetParticipantPayloadByte(0, 36);
+                secondByte = GetParticipantPayloadByte(0, 37);
+                fourthByte = GetParticipantPayloadByte(0, 39);
+                thirdByte = GetParticipantPayloadByte(0, 38);
+                receivedSeed = firstByte | ((fourthByte << 24) | (thirdByte << 16) | (secondByte << 8));
+                SetRandomSeed(&gByteExchangeRandomState, receivedSeed);
                 gRandomAdvanceCount = 0;
                 SetOwnPayloadByte(40, 0);
                 data_02088a50 = 0;
             }
             break;
     }
-    c = data_02088a50 == 0 ? 1 : 0;
-    return c;
+    isDone = data_02088a50 == 0 ? 1 : 0;
+    return isDone;
 }
 
 s32 ReserveBytes(u32 mask) {

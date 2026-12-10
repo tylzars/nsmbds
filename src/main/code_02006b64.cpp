@@ -723,7 +723,7 @@ void ResetBgScroll(void) {
     }
 }
 
-void func_0200761c(void) {}
+void NopAfterGeometryReset(void) {}
 
 void WriteBgScrollRegisters(void) {
     if ((data_02085bc0 & 3) == 1) {
@@ -846,10 +846,10 @@ void InitDisplay(void) {
     ResetBgScroll();
 }
 
-BOOL func_02006fb8(void) {
+BOOL ResetGeometryAndUpdateTransition(void) {
     ResetGeometryEngineIfPowered();
-    func_0200761c();
-    func_02006f40();
+    NopAfterGeometryReset();
+    RunFrameHookIfSet();
     UpdateScreenTransition();
     WriteActiveWindowSwitchRegisters();
     NNS_G3dGeFlushBuffer();
@@ -863,7 +863,7 @@ void ResetOamBuffersWrapper(void) {
     ResetOamBuffers();
 }
 
-void func_02006f6c(void) {
+void WriteBgScrollThenBuildAndUploadOam(void) {
     WriteBgScrollRegisters();
     BuildAndUploadOam();
     if (data_0203bd34 == 3) {
@@ -871,7 +871,7 @@ void func_02006f6c(void) {
     }
 }
 
-void func_02006f40(void) {
+void RunFrameHookIfSet(void) {
     if (data_02085b18 != 0) {
         data_02085b18();
     }
@@ -891,7 +891,7 @@ void WriteActiveWindowSwitchRegisters(void) {
 
 RandomState::~RandomState() {}
 
-void func_02006cf4(void) {
+void InitGlobalDefaults(void) {
     SetRandomSeed(&gCountedRandomState, 1);
     data_0203996c = 1;
     data_02085ad4[0] = 1;
@@ -933,7 +933,7 @@ void func_02006cf4(void) {
     SetWrapPositionFunc(0);
 }
 
-void func_02006ca4(void) {
+void ResetSlotsAndRememberedState(void) {
     ResetAllSlots();
     func_02006c7c();
     ResetRememberedGameState();
@@ -948,7 +948,7 @@ void func_02006c7c(void) {
     data_02085acc = 0;
 }
 
-void func_02006b64(void) {
+void ResetFlagsSlotsAndRandom(void) {
     s32 i;
     s32 a = 0;
     s32 b = 0;

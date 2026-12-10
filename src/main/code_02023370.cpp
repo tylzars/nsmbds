@@ -87,7 +87,7 @@ void InitSystemBeforeMainLoop(void) {
     func_01ffd0b0();
     ResetDisplayRegisters();
     PXI_Init();
-    func_0202176c();
+    InitTouchAndClearSourcePointers();
     InitConnectionState(4);
     InitBackupAndStoreString((void *) 0xd01, gBackupString);
     InitFileSystem();
@@ -110,7 +110,7 @@ void InitSystemBeforeMainLoop(void) {
     reg_G3_SPE_EMI = 0;
     SetupKindOverlayHooks();
     data_02085aa4 = -1;
-    func_0202499c();
+    InitScreenOamBuffers();
     NopAfterSystemInit();
 }
 

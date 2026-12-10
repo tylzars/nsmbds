@@ -49,9 +49,9 @@ data_ov121_0218df4c kind:data(any) addr:0x0218df4c
 data_ov121_0218df5c kind:data(any) addr:0x0218df5c
 data_ov121_0218df6c kind:data(any) addr:0x0218df6c
 data_ov121_0218df80 kind:data(any) addr:0x0218df80
-@2227 kind:data(any) addr:0x0218dfa0 local
+@2228 kind:data(any) addr:0x0218dfa0 local
 gIronBallRecord kind:data(any) addr:0x0218dfa8 ambiguous
-@2220 kind:data(any) addr:0x0218e0c8 local
+@2221 kind:data(any) addr:0x0218e0c8 local
 gBigIronBallRecord kind:data(any) addr:0x0218e0d0 ambiguous
 gIronBallStarterRecord kind:data(any) addr:0x0218e1f0 ambiguous
 _ZTV8IronBall kind:data(word[69]) addr:0x0218dfb4

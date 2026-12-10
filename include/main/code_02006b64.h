@@ -42,23 +42,23 @@ void DC_FlushAll(void);
 void func_02006c7c(void);
 void WriteActiveWindowSwitchRegisters(void);
 void UpdateScreenTransition(void);
-void func_02006f40(void);
+void RunFrameHookIfSet(void);
 void AdvanceToonTable(void);
 void ResetToonTable(void);
 void WriteMatrixAndInverse(const MtxFx43 *a);
 void ResetGeometryEngineIfPowered(void);
 void InitOrthoView(void);
 void WriteBgScrollRegisters(void);
-void func_0200761c(void);
+void NopAfterGeometryReset(void);
 void ResetBgScroll(void);
 }
 
-void func_02006ca4(void);
+void ResetSlotsAndRememberedState(void);
 
-void func_02006cf4(void);
-void func_02006f6c(void);
+void InitGlobalDefaults(void);
+void WriteBgScrollThenBuildAndUploadOam(void);
 void ResetOamBuffersWrapper(void);
-BOOL func_02006fb8(void);
+BOOL ResetGeometryAndUpdateTransition(void);
 void InitDisplay(void);
-void func_02006b64(void);
+void ResetFlagsSlotsAndRandom(void);
 extern s32 data_02085a9c;

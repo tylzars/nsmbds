@@ -128,7 +128,7 @@ void RunFirstTwoMessageFrames(void) {
     AdvanceConnection();
     UpdateSoundRequest();
     FlushTextCanvases();
-    func_02006f6c();
+    WriteBgScrollThenBuildAndUploadOam();
     reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x1000;
     UpdateInputAndRepeatBits();
     ResetOamBuffersWrapper();
@@ -140,7 +140,7 @@ s32 UpdateMessageScreen(void) {
     AdvanceConnection();
     UpdateSoundRequest();
     FlushTextCanvases();
-    func_02006f6c();
+    WriteBgScrollThenBuildAndUploadOam();
     UpdateInputAndRepeatBits();
     ResetOamBuffersWrapper();
     gMessageScreenPanel->Draw();

@@ -80,7 +80,7 @@ void RankRows::DrawRows() {
             s32 hundredths = ((value % 60) * 100) / 60;
             if (mRows[i].mHasSecondValue != 0) {
                 DrawSixDigitNumber(column + 64, line, mRows[i].mSecondValue, drawMode, drawArg, alignment, glyphBase);
-                func_020247c8(1, column + 80, line, 536, 10, 1073741824, 0);
+                AddCenteredScreenOamEntry(1, column + 80, line, 536, 10, 1073741824, 0);
             } else {
                 if (value == -1) {
                     DrawEntriesOnScreen(data_ov129_0211bc44[19], column + 46, line, drawMode, drawArg);

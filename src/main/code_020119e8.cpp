@@ -273,9 +273,9 @@ static inline BOOL func_02011df4_inline(void) {
     return data_02088b80 == -1;
 }
 
-void func_02011df4(s32 a) {
+void StopSeqIfNoRequestAndSetLoadPending(s32 fadeFrames) {
     if (func_02011df4_inline()) {
-        StopSeqAndClearRequest(a);
+        StopSeqAndClearRequest(fadeFrames);
     }
     data_02088b74 = 1;
 }
@@ -303,7 +303,7 @@ s32 TrySetTempoRatio(u16 ratio) {
     return func_0204e52c(ratio);
 }
 
-void func_02011d40(void) {
+void StopSeqAndAllSeqArcSlots(void) {
     StopSeqAndClearRequest(0);
     StopAllSeqArcSlots(0);
 }
@@ -381,7 +381,7 @@ void LoadGroupWhenIdDiffers(void) {
     s32 groupId;
 
     if (data_02088b5c == 0) {
-        func_02011acc();
+        LoadSlotSeqIfPending();
     }
     groupId = data_0208b168[0]->mUnk_1a;
     if (groupId == 0) {
@@ -405,7 +405,7 @@ void ResetHeapAndLoadGroupOne(void) {
     ResetSoundStateSeqCountAndGroupId();
 }
 
-void func_02011acc(void) {
+void LoadSlotSeqIfPending(void) {
     if (data_02085a90 == -2) {
         return;
     }

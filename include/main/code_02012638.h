@@ -118,15 +118,15 @@ extern "C" {
 u32 GetCoinCount(s32 a);
 u32 GetScore(s32 a);
 s32 GetSlotPower(s32 a);
-u32 func_02020240(s32 a);
+u32 GetSlotStoredPower(s32 slotIndex);
 void SetCoinCount(s32 a, u32 b);
 void SetScore(s32 a, u32 b);
 void SetSlotPower(s32 slotIndex, s8 value);
-void func_02020250(s32 a, u32 b);
+void SetSlotStoredPower(s32 slotIndex, u32 storedPower);
 void RequestObjectAndFadeOut(u32 objectId, u32 objectArgument);
 }
 
-void func_02006ca4(void);
+void ResetSlotsAndRememberedState(void);
 
 void ResetSoundState(void);
 void ResetSoundStateSeqCountAndGroupId(void);

@@ -60,27 +60,27 @@ data_ov081_0217b674 kind:data(any) addr:0x0217b674
 data_ov081_0217b680 kind:data(any) addr:0x0217b680
 data_ov081_0217b68c kind:data(any) addr:0x0217b68c
 data_ov081_0217b698 kind:data(any) addr:0x0217b698
-@3660 kind:data(any) addr:0x0217b6c0 local
-@3532 kind:data(any) addr:0x0217b6c8 local
-@3686 kind:data(any) addr:0x0217b6d0 local
-@3704 kind:data(any) addr:0x0217b6d8 local
-@3697 kind:data(any) addr:0x0217b6e0 local
-@3667 kind:data(any) addr:0x0217b6e8 local
-@3655 kind:data(any) addr:0x0217b6f0 local
-@3611 kind:data(any) addr:0x0217b6f8 local
-@3674 kind:data(any) addr:0x0217b700 local
+@3645 kind:data(any) addr:0x0217b6c0 local
+@3517 kind:data(any) addr:0x0217b6c8 local
+@3671 kind:data(any) addr:0x0217b6d0 local
+@3689 kind:data(any) addr:0x0217b6d8 local
+@3682 kind:data(any) addr:0x0217b6e0 local
+@3652 kind:data(any) addr:0x0217b6e8 local
+@3640 kind:data(any) addr:0x0217b6f0 local
+@3596 kind:data(any) addr:0x0217b6f8 local
+@3659 kind:data(any) addr:0x0217b700 local
 data_ov081_0217b708 kind:data(any) addr:0x0217b708 ambiguous
 data_ov081_0217b714 kind:data(any) addr:0x0217b714 ambiguous
-@3525 kind:data(any) addr:0x0217b834 local
-@3501 kind:data(any) addr:0x0217b83c local
-@3519 kind:data(any) addr:0x0217b844 local
-@3513 kind:data(any) addr:0x0217b84c local
-@3489 kind:data(any) addr:0x0217b854 local
-@3483 kind:data(any) addr:0x0217b85c local
-@3537 kind:data(any) addr:0x0217b864 local
-@3531 kind:data(any) addr:0x0217b86c local
-@3495 kind:data(any) addr:0x0217b874 local
-@3507 kind:data(any) addr:0x0217b87c local
+@3510 kind:data(any) addr:0x0217b834 local
+@3486 kind:data(any) addr:0x0217b83c local
+@3504 kind:data(any) addr:0x0217b844 local
+@3498 kind:data(any) addr:0x0217b84c local
+@3474 kind:data(any) addr:0x0217b854 local
+@3468 kind:data(any) addr:0x0217b85c local
+@3522 kind:data(any) addr:0x0217b864 local
+@3516 kind:data(any) addr:0x0217b86c local
+@3480 kind:data(any) addr:0x0217b874 local
+@3492 kind:data(any) addr:0x0217b87c local
 gSmallPakkunRecord kind:data(any) addr:0x0217b884 ambiguous
 gLargePakkunRecord kind:data(any) addr:0x0217b890 ambiguous
 _ZTV18UnkStruct_0217b728 kind:data(word[69]) addr:0x0217b720

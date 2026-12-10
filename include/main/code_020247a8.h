@@ -12,10 +12,11 @@ extern const u8 data_02026cc8[12];
 extern const u8 data_02026cd4[12];
 extern u8 data_0208b5f8;
 
-void func_0202499c(void);
+void InitScreenOamBuffers(void);
 void UploadOam(void);
-void func_020248dc(void);
-void func_0202486c(void);
-void func_020247c8(u32 a, u32 b, u32 c, u32 d, u32 e, s32 f, u32 g);
-u8 func_020247b8(u32 a, u32 b);
-u8 func_020247a8(u32 a, u32 b);
+void FlushScreenOamBuffers(void);
+void ResetScreenOamBuffers(void);
+void AddCenteredScreenOamEntry(u32 screenIndex, u32 centerX, u32 centerY, u32 tile, u32 palette, s32 attributes,
+                               u32 priority);
+u8 GetOamWidth(u32 shape, u32 size);
+u8 GetOamHeight(u32 shape, u32 size);

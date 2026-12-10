@@ -278,7 +278,7 @@ SettingsScreen::SettingsScreen() : mUnk_6c(0) {}
 SettingsScreen::~SettingsScreen() {}
 
 s32 SettingsScreen::TryInitOnCreate() {
-    func_02006ca4();
+    ResetSlotsAndRememberedState();
     GX_ResetBankForBG();
     GX_ResetBankForOBJ();
     GX_ResetBankForBGExtPltt();

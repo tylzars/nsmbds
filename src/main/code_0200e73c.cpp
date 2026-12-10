@@ -448,15 +448,15 @@ TouchData GetParticipantTouch(u32 a) {
 }
 
 void func_0200e7c4(u32 p) {
-    func_02011364(p);
+    SetOwnSyncBit(p);
 }
 
 void func_0200e7b8(u32 p) {
-    func_02011344(p);
+    ClearOwnSyncBit(p);
 }
 
 s32 func_0200e7ac(u32 p) {
-    return func_02011328(p);
+    return DoesEveryParticipantHaveSyncBit(p);
 }
 
 void func_0200e798(void) {
@@ -471,5 +471,5 @@ void InitByteExchangeRandomState(void) {
 }
 
 BOOL func_0200e73c(void) {
-    return func_02011058();
+    return AdvanceRandomSeedSync();
 }

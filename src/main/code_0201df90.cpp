@@ -223,7 +223,7 @@ u32 func_0201e744(void) {
         if (SplitFlatItemIndex(gFlatItemIndex, 0, 0, &v)) {
             s32 t = data_0208b0f4[v];
             if (t == 0xff || t < 0x70 && t != data_02088b70) {
-                func_02011df4(30);
+                StopSeqIfNoRequestAndSetLoadPending(30);
             }
         }
     }

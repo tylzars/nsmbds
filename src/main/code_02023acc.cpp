@@ -53,7 +53,7 @@ void ResetFrameAndUpdateFades(void) {
             return;
         }
     }
-    func_0202486c();
+    ResetScreenOamBuffers();
     if (gIsG3xEnabled != 0) {
         ResetG3xAndSetIdentity();
     }
@@ -69,7 +69,7 @@ void WriteVBlankRegisters(void) {
             return;
         }
     }
-    func_020248dc();
+    FlushScreenOamBuffers();
     UploadOam();
     reg_GX_DISPCNT = (reg_GX_DISPCNT & 0xffffe0ff) | (data_0208b594 << 8);
     reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & 0xffffe0ff) | (data_0208b590 << 8);

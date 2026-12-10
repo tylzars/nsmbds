@@ -60,7 +60,7 @@ void EntryMenuScreen::PickSelectedOrTouchedEntry() {
         RequestEntryScene(mSelectedEntryIndex);
         return;
     }
-    if (func_02021514(NULL) == 0) {
+    if (TryGetChangedDownTouchIndex(NULL) == 0) {
         return;
     }
     s32 v3 = mEntryCount;

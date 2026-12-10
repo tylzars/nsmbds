@@ -27,8 +27,8 @@ void UpdateTouchRecords(void);
 void ResetOamBuffersWrapper(void);
 u32 CreateMainLoopRequestedObject(void);
 void AdvanceConnection(void);
-void func_02006f6c(void);
-void func_0202176c(void);
+void WriteBgScrollThenBuildAndUploadOam(void);
+void InitTouchAndClearSourcePointers(void);
 void ClearTouchState(void);
 void func_020133a4(void);
 

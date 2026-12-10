@@ -69,9 +69,9 @@ extern u8 gParentId[6];
 extern void *gLinkLevelTiles[4][2];
 extern u16 data_0203bf9c[16];
 
-BOOL func_02011328(u32 a);
-void func_02011344(u32 a);
-void func_02011364(u32 a);
+BOOL DoesEveryParticipantHaveSyncBit(u32 bit);
+void ClearOwnSyncBit(u32 bit);
+void SetOwnSyncBit(u32 bit);
 s32 IsCallbackEntryDone(CallbackQueue *queue, s32 entryIndex);
 s32 IsEveryCallbackEntryDone(CallbackQueue *queue);
 s32 QueueCallback(CallbackQueue *a, void (*b)(s32), s32 c, s32 d);

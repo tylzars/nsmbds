@@ -712,7 +712,7 @@ void ValueTableSceneStateMachine::AdvanceValueTableUntilTouch() {
     if (mTimer != 0) {
         return;
     }
-    if (func_02021514(0) == 0) {
+    if (TryGetChangedDownTouchIndex(0) == 0) {
         return;
     }
     StartSound(NCS_SE_SYS_TITLE_BUTTON);
@@ -733,7 +733,7 @@ void ValueTableSceneStateMachine::AdvanceValueTableShowKindThenTouch() {
     s32 a;
     s32 b;
     if (mTimer == 0) {
-        if (func_02021514(0) != 0) {
+        if (TryGetChangedDownTouchIndex(0) != 0) {
             RemoveButtonsOfKind(7);
             StartSound(NCS_SE_SYS_TITLE_BUTTON);
             mDrawFunc = 0;
@@ -773,7 +773,7 @@ void ValueTableSceneStateMachine::func_ov128_020bc55c() {
         return;
     }
     if (mTimer != 0) {
-        if (func_02021514(0) == 0) {
+        if (TryGetChangedDownTouchIndex(0) == 0) {
             return;
         }
     }
@@ -809,7 +809,7 @@ void ValueTableSceneStateMachine::AdvanceTouchThenValueTable() {
         return;
     }
     if (mTimer != 0) {
-        if (func_02021514(0) == 0) {
+        if (TryGetChangedDownTouchIndex(0) == 0) {
             return;
         }
     }

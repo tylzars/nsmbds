@@ -87,8 +87,8 @@ void AddOamEntryWithMatrix(s32 listIndex, void *entries, s32 anchorColumn, s32 a
     v6 = v1->mUnk_00s;
     v5 += anchorColumn;
     v6 += anchorRow;
-    v7 = func_020247b8((v1->mUnk_00 << 16) >> 30, v1->mUnk_00 >> 30);
-    v8 = func_020247a8((v1->mUnk_00 << 16) >> 30, v1->mUnk_00 >> 30);
+    v7 = GetOamWidth((v1->mUnk_00 << 16) >> 30, v1->mUnk_00 >> 30);
+    v8 = GetOamHeight((v1->mUnk_00 << 16) >> 30, v1->mUnk_00 >> 30);
     if (matrix != 0) {
         if (((v1->mUnk_00 << 22) >> 30) != 1) {
             v5 -= v7 >> 1;
@@ -171,8 +171,8 @@ Unk020247c8 *AddOamEntryWithScaleAndAngle(s32 listIndex, void *entries, s32 anch
         v5 -= 512;
     }
     v6 = v1->mUnk_00s;
-    v7 = func_020247b8((v1->mUnk_00 << 16) >> 30, v1->mUnk_00 >> 30);
-    v8 = func_020247a8((v1->mUnk_00 << 16) >> 30, v1->mUnk_00 >> 30);
+    v7 = GetOamWidth((v1->mUnk_00 << 16) >> 30, v1->mUnk_00 >> 30);
+    v8 = GetOamHeight((v1->mUnk_00 << 16) >> 30, v1->mUnk_00 >> 30);
     if (angle != 0) {
         s32 v12 = data_02080304[((u16) (s16) angle >> 4) * 2];
         s32 v15 = data_02080304[((u16) (s16) angle >> 4) * 2 + 1];

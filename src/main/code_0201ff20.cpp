@@ -132,12 +132,12 @@ u32 GetSlotCharacter(s32 a) {
     return gSlotCharacters[a];
 }
 
-void func_02020250(s32 a, u32 b) {
-    data_0208b32c[a] = b;
+void SetSlotStoredPower(s32 slotIndex, u32 storedPower) {
+    data_0208b32c[slotIndex] = storedPower;
 }
 
-u32 func_02020240(s32 a) {
-    return data_0208b32c[a];
+u32 GetSlotStoredPower(s32 slotIndex) {
+    return data_0208b32c[slotIndex];
 }
 
 void SetDeathStarted(s32 slotIndex, u32 value) {
@@ -172,8 +172,8 @@ s32 GetSlotPower(s32 a) {
     return gSlotPowers[a];
 }
 
-void func_020201a0(u32 a) {
-    RefreshSlotViewCenterAndVelocity(GetObjectBySlot(a), a);
+void RefreshViewCenterAndVelocityBySlot(u32 slotIndex) {
+    RefreshSlotViewCenterAndVelocity(GetObjectBySlot(slotIndex), slotIndex);
 }
 
 void SetInvincibleTimer(s8 slotIndex, u32 value) {
@@ -216,12 +216,12 @@ s32 AddGaugeValueClamped(s32 slotIndex, s32 amount) {
     return *entryPtr;
 }
 
-void func_020200c4(s32 a, s32 b) {
-    data_0208b354[a] = b;
+void SetSlotSignal(s32 slotIndex, s32 signal) {
+    data_0208b354[slotIndex] = signal;
 }
 
-s32 func_020200b4(s32 a) {
-    return data_0208b354[a];
+s32 GetSlotSignal(s32 slotIndex) {
+    return data_0208b354[slotIndex];
 }
 
 void SetMoveTargetPos(s32 a, s32 b, s32 c) {

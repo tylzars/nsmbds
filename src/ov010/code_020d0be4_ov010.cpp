@@ -162,8 +162,7 @@ BOOL func_ov010_020d4fd8(void) {
     Unk02022cb4 *v1 = func_02009c64(0xc50b0528, 0);
     if (v1 != 0) {
         NNSG3dResMdlSet *modelSet = NNS_G3dGetMdlSet((NNSG3dResFileHeader *) v1);
-        NNSG3dResDictEntryHeader *e1 =
-            PTR_AT(NNSG3dResDictEntryHeader, &modelSet->mDict, modelSet->mDict.mOfsEntry);
+        NNSG3dResDictEntryHeader *e1 = PTR_AT(NNSG3dResDictEntryHeader, &modelSet->mDict, modelSet->mDict.mOfsEntry);
         NNSG3dResMdl *model = PTR_AT(NNSG3dResMdl, modelSet, e1->mUnk_04);
         Unk020207f4A *v4 = PTR_AT(Unk020207f4A, model, model->mOfsMat);
         NNSG3dResDictEntryHeader *e2 = PTR_AT(NNSG3dResDictEntryHeader, &v4->mUnk_04, v4->mUnk_04.mOfsEntry);
@@ -393,7 +392,7 @@ BOOL ContentObject::TryGiveToPlayer() {
                 return 0;
             }
             giveResult = 0;
-            u32 storedPower = func_02020240(slotIndex);
+            u32 storedPower = GetSlotStoredPower(slotIndex);
             if (mMode == 1) {
                 collisionObject->StartInvincibleTimer(600);
                 StartSoundId(SE_PLY_CHANGE_BIG, &mPos);
@@ -1528,14 +1527,15 @@ BOOL ContentObject::AdvanceFlyUntilPlayerContact() {
             s32 currentSlot = gCurrentSlot;
             GetObjectBySlot(currentSlot);
             if (mPowerTableIndex == 4) {
-                if (func_02020240(currentSlot) == 5) {
+                if (GetSlotStoredPower(currentSlot) == 5) {
                     AddScoreAboveSlotPlayer(4, currentSlot);
                     StartSoundId(SE_SYS_STOCK_ITEM, 0);
                 } else {
                     func_ov000_020bffdc(currentSlot, 5);
                 }
             } else {
-                StorePowerIfStoredAllows(currentSlot, gPowerByTableIndex[mPowerTableIndex], func_02020240(currentSlot));
+                StorePowerIfStoredAllows(currentSlot, gPowerByTableIndex[mPowerTableIndex],
+                                         GetSlotStoredPower(currentSlot));
             }
             this->RequestEnd();
         }

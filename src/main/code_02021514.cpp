@@ -4,19 +4,20 @@
 #include "main/code_02010094.h"
 #include "code_0204430c.h"
 
-s32 func_020217a0(TouchRect *a, u32 b, u32 c) {
+s32 GetTouchRectIdAtPoint(TouchRect *rects, u32 pointX, u32 pointY) {
     for (;;) {
-        if (a->mId == -1) {
+        if (rects->mId == -1) {
             return -1;
         }
-        if (b >= a->mRectMinX && b < a->mRectLimitX && c >= a->mRectMinY && c < a->mRectLimitY) {
-            return a->mId;
+        if (pointX >= rects->mRectMinX && pointX < rects->mRectLimitX && pointY >= rects->mRectMinY &&
+            pointY < rects->mRectLimitY) {
+            return rects->mId;
         }
-        a++;
+        rects++;
     }
 }
 
-void func_0202176c(void) {
+void InitTouchAndClearSourcePointers(void) {
     s32 i;
     InitTouch();
     for (i = 0; i < 4; i++) {
@@ -28,41 +29,41 @@ void UpdateTouchRecords(void) {
     s32 i;
     if (gIsEndFadeRequested != 0) {
         for (i = 0; i < 4; i++) {
-            func_020215bc(i, 0, 0, 0);
+            SetTouchRecordFromBytes(i, 0, 0, 0);
         }
         return;
     }
     for (i = 0; i < 4; i++) {
         Unk02021654 *p = data_0208b4d8[i];
         if (p == NULL) {
-            func_020215fc(i, GetParticipantTouch(i));
+            SetTouchRecordFromTouchData(i, GetParticipantTouch(i));
         } else {
-            func_020215fc(i, p->mTouch);
+            SetTouchRecordFromTouchData(i, p->mTouch);
         }
     }
     data_0208b4c4 = data_020887f0;
 }
 
-void func_020215fc(s32 a, TouchData b) {
-    data_0208b4c8[a].mDownChanged = b.mDown ^ data_0208b4c8[a].mDown;
-    data_0208b4c8[a].mDown = b.mDown;
-    data_0208b4c8[a].mX = b.mX;
-    data_0208b4c8[a].mY = b.mY;
+void SetTouchRecordFromTouchData(s32 slotIndex, TouchData touch) {
+    data_0208b4c8[slotIndex].mDownChanged = touch.mDown ^ data_0208b4c8[slotIndex].mDown;
+    data_0208b4c8[slotIndex].mDown = touch.mDown;
+    data_0208b4c8[slotIndex].mX = touch.mX;
+    data_0208b4c8[slotIndex].mY = touch.mY;
 }
 
-void func_020215bc(s32 a, u8 b, u8 c, u8 d) {
-    data_0208b4c8[a].mDownChanged = b ^ data_0208b4c8[a].mDown;
-    data_0208b4c8[a].mDown = b;
-    data_0208b4c8[a].mX = c;
-    data_0208b4c8[a].mY = d;
+void SetTouchRecordFromBytes(s32 slotIndex, u8 down, u8 touchX, u8 touchY) {
+    data_0208b4c8[slotIndex].mDownChanged = down ^ data_0208b4c8[slotIndex].mDown;
+    data_0208b4c8[slotIndex].mDown = down;
+    data_0208b4c8[slotIndex].mX = touchX;
+    data_0208b4c8[slotIndex].mY = touchY;
 }
 
-s32 func_02021580(u32 *a) {
+s32 TryGetDownTouchIndex(u32 *outIndex) {
     u32 i;
     for (i = 0; i < 4; i++) {
         if (data_0208b4c8[i].mDown != 0) {
-            if (a != NULL) {
-                *a = i;
+            if (outIndex != NULL) {
+                *outIndex = i;
             }
             return 1;
         }
@@ -70,14 +71,14 @@ s32 func_02021580(u32 *a) {
     return 0;
 }
 
-s32 func_02021514(u32 *a) {
+s32 TryGetChangedDownTouchIndex(u32 *outIndex) {
     u32 i;
     for (i = 0; i < 4; i++) {
         Unk02021514 *p = &data_0208b4c8[(s64) i];
         s32 t = data_0208b4c8[i].mDown != 0 && data_0208b4c8[(s64) i].mDownChanged != 0;
         if (t != 0) {
-            if (a != 0) {
-                *a = i;
+            if (outIndex != 0) {
+                *outIndex = i;
             }
             return 1;
         }

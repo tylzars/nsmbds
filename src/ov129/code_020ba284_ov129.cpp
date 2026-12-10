@@ -479,7 +479,7 @@ void UnkStruct_020ba4b8::AdvanceStoreBytesThenFinish() {
     if (mDrawFunc == 0) {
         mDrawFunc = &UnkStruct_020ba4b8::DrawAlternatingEntryIfSyncBitNotSet;
     }
-    if (func_02021514(0) == 0) {
+    if (TryGetChangedDownTouchIndex(0) == 0) {
         return;
     }
     if (TryLatchSceneAllowsFinish() == 0) {

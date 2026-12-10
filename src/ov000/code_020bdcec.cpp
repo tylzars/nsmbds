@@ -457,7 +457,7 @@ void SubScreenPanel::RefreshSlotPanel(s32 b) {
     if ((s32) data_ov000_020cc0e0[b] > 3) {
         return;
     }
-    v4 = func_02020240(b);
+    v4 = GetSlotStoredPower(b);
     if (v3 == 0) {
         return;
     }
@@ -577,7 +577,7 @@ void SubScreenPanel::AdvanceCurrentSlotFadeOutAfterTimer(s32 slot) {
 }
 
 void func_ov000_020bffdc(s32 a, u32 b) {
-    func_02020250(a, b);
+    SetSlotStoredPower(a, b);
     data_ov000_020cc0e8[a] = 15;
     data_ov000_020cc0e0[a] = 8;
     func_ov000_020a8de8_inline(data_ov000_020cc14c[a], 0x1333 - data_ov000_020cc0e8[a] * 0x133,
@@ -705,7 +705,7 @@ void SubScreenPanel::AdvanceBoxState(s32 b) {
                                    func_ov000_020ca06c_inline(), func_ov000_020ca0b4_inline()};
 
     (this->*v1[data_ov000_020cc0e0[b]])(b);
-    if (func_02020240(b) == 0) {
+    if (GetSlotStoredPower(b) == 0) {
         return;
     }
     if (data_ov000_020cc0e8[b] == 0) {
@@ -824,7 +824,7 @@ void SubScreenPanel::CreateObjectAndResetBox(s32 b) {
     v1.x = mCreateX[b] & func_ov000_020bf530_inline();
     v1.y = mCreateY[b];
     CreateWithStartValues(mCreateKind[b], mCreateParam[b], &v1, 0, 0, 0);
-    func_02020250(b, 0);
+    SetSlotStoredPower(b, 0);
     data_ov000_020cc14c[b].mX = data_ov000_020cc164[0].mX;
     c = data_ov000_020cc164[0].mY;
     c = (s32) c;
@@ -1122,14 +1122,14 @@ void SubScreenPanel::DrawBoxAndContent(s32 b) {
     }
     w = 0;
     if (!func_020bd6b4_inline1()) {
-        v3 = func_02020240(b);
+        v3 = GetSlotStoredPower(b);
         if (v3 == 0) {
             if (((reg_GX_POWCNT & 0x8000) >> 15) == 0) {
                 w = 6;
             }
         }
     } else {
-        v3 = func_02020240(b) + 6;
+        v3 = GetSlotStoredPower(b) + 6;
     }
     if (mIsContentShown[b] != 0 && (s32) data_ov000_020cc0d8[b] > -192) {
         func_0200419c(data_ov000_020ca180[v3], data_ov000_020ca150[v3], 0, w, 0, (s32) ((u8 *) data_ov000_020cc14c + k),
@@ -1284,7 +1284,7 @@ void SubScreenPanel::LoadSubBg3Screen() {
 u32 SubScreenPanel::IsBoxActive(s32 b) {
     if (data_0203bd34 == 3 && (u8) (data_0208b098[b] & 1) != 0 || (reg_GX_POWCNT & 0x8000) >> 15 == 0 ||
         !func_020bd6b4_inline1() && !func_020bd6b4_inline3() || (data_ov000_020ca8c0 & 1) != 0 ||
-        (data_02085acc & 0x20) != 0 || data_ov000_020ca86c != 0 || func_02020240(b) == 0) {
+        (data_02085acc & 0x20) != 0 || data_ov000_020ca86c != 0 || GetSlotStoredPower(b) == 0) {
         return 0;
     }
     return 1;
