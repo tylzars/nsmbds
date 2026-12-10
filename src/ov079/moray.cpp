@@ -188,7 +188,8 @@ void Moray::RefreshColliderBounds() {
     mCollider.mParams.mHalfHeight = mColliderHalfHeight;
 }
 
-void Moray::RefreshSegmentBounds(Vector *firstNode, Vector *secondNode, s32 c, s32 d, s32 e, s32 f) {
+void Moray::RefreshSegmentBounds(Vector *firstNode, Vector *secondNode, s32 firstNodeMarginPlus,
+                                 s32 firstNodeMarginMinus, s32 secondNodeMarginPlus, s32 secondNodeMarginMinus) {
     s32 firstNodeOffsetHorizontal = firstNode->x - mPos.x;
     s32 secondNodeOffsetHorizontal = secondNode->x - mPos.x;
     s32 firstNodeOffsetVertical = firstNode->y - mPos.y;
@@ -203,11 +204,11 @@ void Moray::RefreshSegmentBounds(Vector *firstNode, Vector *secondNode, s32 c, s
         spanVertical = firstNodeOffsetVertical - secondNodeOffsetVertical;
         halfSpanHorizontal = spanHorizontal >> 1;
         halfSpanVertical = spanVertical >> 1;
-        mUnk_d08 = e - halfSpanVertical;
-        mUnk_d0c = -(f + halfSpanVertical);
+        mUnk_d08 = secondNodeMarginPlus - halfSpanVertical;
+        mUnk_d0c = -(secondNodeMarginMinus + halfSpanVertical);
         centerVertical = secondNodeOffsetVertical + halfSpanVertical;
-        mUnk_d10 = (firstNodeOffsetVertical + c) - centerVertical;
-        mUnk_d14 = (firstNodeOffsetVertical - d) - centerVertical;
+        mUnk_d10 = (firstNodeOffsetVertical + firstNodeMarginPlus) - centerVertical;
+        mUnk_d14 = (firstNodeOffsetVertical - firstNodeMarginMinus) - centerVertical;
         mSegmentOffsetX = secondNodeOffsetHorizontal + halfSpanHorizontal;
         mSegmentOffsetY = centerVertical;
     } else {
@@ -215,11 +216,11 @@ void Moray::RefreshSegmentBounds(Vector *firstNode, Vector *secondNode, s32 c, s
         spanVertical = secondNodeOffsetVertical - firstNodeOffsetVertical;
         halfSpanHorizontal = spanHorizontal >> 1;
         halfSpanVertical = spanVertical >> 1;
-        mUnk_d08 = c - halfSpanVertical;
-        mUnk_d0c = -(d + halfSpanVertical);
+        mUnk_d08 = firstNodeMarginPlus - halfSpanVertical;
+        mUnk_d0c = -(firstNodeMarginMinus + halfSpanVertical);
         centerVertical = firstNodeOffsetVertical + halfSpanVertical;
-        mUnk_d10 = (secondNodeOffsetVertical + e) - centerVertical;
-        mUnk_d14 = (secondNodeOffsetVertical - f) - centerVertical;
+        mUnk_d10 = (secondNodeOffsetVertical + secondNodeMarginPlus) - centerVertical;
+        mUnk_d14 = (secondNodeOffsetVertical - secondNodeMarginMinus) - centerVertical;
         mSegmentOffsetX = firstNodeOffsetHorizontal + halfSpanHorizontal;
         mSegmentOffsetY = centerVertical;
     }

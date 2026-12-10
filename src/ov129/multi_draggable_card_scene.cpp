@@ -678,8 +678,8 @@ void MultiDraggableCardScene::AdvanceCardDragsAndFinishes() {
                             mDraggedCards[i] = NULL;
                             mHandCards[i][mDragSlotByPlayer[i]] = NULL;
                             StartSound2(NCS_SE_MGM_C_KUBARU);
-                            for (s32 m = 0; m < 4; m++) {
-                                mNoTouchFramesByPlayer[m] = 0;
+                            for (s32 playerIndex = 0; playerIndex < 4; playerIndex++) {
+                                mNoTouchFramesByPlayer[playerIndex] = 0;
                             }
                             mHandCards[i][mDragSlotByPlayer[i]] = PopDeckCard(i);
                             if (mHandCards[i][mDragSlotByPlayer[i]] != NULL) {

@@ -467,14 +467,15 @@ void MaterialShapeModel::DrawMaterialShape(void *matrix, s32 b, void *threeWords
     NNS_G3dDraw1Mat1Shp(mModelResource, materialIndex, shapeIndex, b);
 }
 
-void MaterialShapeModel::DrawTwiceWithPolyAttr(MtxFx43 *matrix, s32 b, s32 c, s32 d, u8 polyAttrValue) {
+void MaterialShapeModel::DrawTwiceWithPolyAttr(MtxFx43 *matrix, s32 firstWord, s32 secondWord, s32 thirdWord,
+                                               u8 polyAttrValue) {
     (void) &data_ov130_unused;
     s32 threeWords[3];
     NNSG3dResMat *materialSet;
     NNSG3dResMatData *materialData;
-    threeWords[0] = b;
-    threeWords[1] = c;
-    threeWords[2] = d;
+    threeWords[0] = firstWord;
+    threeWords[1] = secondWord;
+    threeWords[2] = thirdWord;
     materialSet = PTR_AT(NNSG3dResMat, mModelResource, mModelResource->mOfsMat);
     NNSG3dResDictEntryHeader *firstEntryHeader =
         PTR_AT(NNSG3dResDictEntryHeader, &materialSet->mDict, materialSet->mDict.mOfsEntry);

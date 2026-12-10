@@ -18,8 +18,8 @@
 #include "main/code_020204d0.h"
 #include "code_02044cc8.h"
 
-static inline BOOL func_ov100_02188ab0_inline(s32 a, s32 b) {
-    return a == b;
+static inline BOOL func_ov100_02188ab0_inline(s32 value, s32 comparisonValue) {
+    return value == comparisonValue;
 }
 
 inline Vector::Vector() {}

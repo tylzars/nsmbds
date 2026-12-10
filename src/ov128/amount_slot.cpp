@@ -549,8 +549,8 @@ void AmountSlot::AdvanceToTargetThenVerticalMove() {
 
 void AmountSlot::AdvanceVerticalMoveThenRemove() {
     s32 removalTimerLength = gRemovalTimerLength;
-    s32 b = (-((mTimer - (removalTimerLength >> 1)) << 12)) / removalTimerLength - 1536;
-    mPos.mY += (s32) (((s64) b * 0x4000 + 0x800) >> 12);
+    s32 verticalSpeedFactor = (-((mTimer - (removalTimerLength >> 1)) << 12)) / removalTimerLength - 1536;
+    mPos.mY += (s32) (((s64) verticalSpeedFactor * 0x4000 + 0x800) >> 12);
     if (ApproachTargetValueHalfword(&mTimer, 0, 1) != 0) {
         ApproachTargetValue(&gUsedSlotCount, 0, 1);
         ResetSlot();
@@ -586,8 +586,8 @@ void AmountSlot::AdvanceApproachTargetPos() {
 
 void AmountSlot::func_ov128_020be520() {
     s32 removalTimerLength = gRemovalTimerLength;
-    s32 b = (-((mTimer - (removalTimerLength >> 1)) << 12)) / removalTimerLength - 1536;
-    mPos.mY += (s32) (((s64) b * 0x4000 + 0x800) >> 12);
+    s32 verticalSpeedFactor = (-((mTimer - (removalTimerLength >> 1)) << 12)) / removalTimerLength - 1536;
+    mPos.mY += (s32) (((s64) verticalSpeedFactor * 0x4000 + 0x800) >> 12);
     if (ApproachTargetValueHalfword(&mTimer, 0, 1) != 0) {
         ApproachTargetValue(&gUsedSlotCount, 0, 1);
         ResetSlot();

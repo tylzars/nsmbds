@@ -501,8 +501,8 @@ void UnkStruct_020d917c::AdvanceTimerThenFlagWinners() {
     mIsPayoutShown = 1;
     mPayoutAmount = payoutAmount;
     StartLiveSceneState(0);
-    for (s32 m = 0; m < 4; m++) {
-        gIsWinnerByPlayer[m] = winnerFlags.mIsTopByPlayer[m];
+    for (s32 playerIndex = 0; playerIndex < 4; playerIndex++) {
+        gIsWinnerByPlayer[playerIndex] = winnerFlags.mIsTopByPlayer[playerIndex];
     }
     StartPayoutTimers();
 }
@@ -636,10 +636,10 @@ void UnkStruct_020d917c::AdvanceTimerThenStartRankMessage() {
         StartLiveSceneState(12);
     } else {
         s32 rankMessage = 13;
-        for (s32 m = 0; m < 4; m++) {
-            if ((gParticipantFlags[m] & 2) != 0 && m != gOwnParticipantIndex) {
+        for (s32 participantIndex = 0; participantIndex < 4; participantIndex++) {
+            if ((gParticipantFlags[participantIndex] & 2) != 0 && participantIndex != gOwnParticipantIndex) {
                 s32 ownAmount = mPlayerCounters[gOwnParticipantIndex].GetAmount();
-                s32 rivalAmount = mPlayerCounters[m].GetAmount();
+                s32 rivalAmount = mPlayerCounters[participantIndex].GetAmount();
                 if (ownAmount < rivalAmount) {
                     rankMessage++;
                 }

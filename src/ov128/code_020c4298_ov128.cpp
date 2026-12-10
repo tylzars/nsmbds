@@ -183,8 +183,8 @@ void UploadRibbonTexture(void) {
 }
 
 void ClearRibbonStatusesExceptLast(s32 param_1) {
-    for (s32 a = 0; a < 3; a++) {
-        gRibbons[a].mStatus = 0;
+    for (s32 ribbonIndex = 0; ribbonIndex < 3; ribbonIndex++) {
+        gRibbons[ribbonIndex].mStatus = 0;
     }
 }
 

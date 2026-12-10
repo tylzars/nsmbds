@@ -120,16 +120,16 @@ Process *CreateMet(void) {
     return new Met;
 }
 
-BOOL Met::SetCurrentFunc(MetFn newFunc, s32 b) {
-    if (mCurrentFunc != newFunc || b != 0) {
+BOOL Met::SetCurrentFunc(MetFn newFunc, s32 funcArgument) {
+    if (mCurrentFunc != newFunc || funcArgument != 0) {
         if (mCurrentFunc != 0) {
             mCurrentFuncStep = -1;
-            (this->*mCurrentFunc)(b);
+            (this->*mCurrentFunc)(funcArgument);
         }
         mPrevFunc = mCurrentFunc;
         mCurrentFunc = newFunc;
         mCurrentFuncStep = 0;
-        (this->*mCurrentFunc)(b);
+        (this->*mCurrentFunc)(funcArgument);
     }
     return TRUE;
 }

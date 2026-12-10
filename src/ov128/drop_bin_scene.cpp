@@ -298,7 +298,7 @@ void DropBinScene::ResetAllRecords() {
     s32 i;
     s32 j;
     s32 k;
-    s32 l;
+    s32 countNumberIndex;
     for (i = 0; i < 40; i++) {
         mDrops[i].mPosX = 0;
         mDrops[i].mPosY = 0;
@@ -335,9 +335,9 @@ void DropBinScene::ResetAllRecords() {
         mFragments[k].mIsActive = 0;
         mFragments[k].mIsShown = 0;
     }
-    for (l = 0; l < 24; l++) {
-        mCountNumbers[l].mIsActive = 0;
-        mCountNumbers[l].mIsShown = 0;
+    for (countNumberIndex = 0; countNumberIndex < 24; countNumberIndex++) {
+        mCountNumbers[countNumberIndex].mIsActive = 0;
+        mCountNumbers[countNumberIndex].mIsShown = 0;
     }
     mState = 0;
     mTimer = 0;

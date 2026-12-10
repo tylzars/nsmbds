@@ -113,8 +113,8 @@ s32 KeronpaBody::DrawObject() {
     return TRUE;
 }
 
-void KeronpaBody::func_ov070_02177108(s32 a) {
-    s32 pairIndex = a >> 4;
+void KeronpaBody::func_ov070_02177108(s32 angle) {
+    s32 pairIndex = angle >> 4;
     mUnk_4a8 = data_02080304[pairIndex * 2 + 1];
     mUnk_4aa = data_02080304[pairIndex * 2];
 }

@@ -528,10 +528,10 @@ void Chain::InitAtAlternatingSide(s32 chainIndex) {
     mWaveAnglePerCall = 512;
     mSpeed = 0;
     mTargetSpeed = 0;
-    s32 k = gChainCount - 1;
-    s32 chainFraction = FX_Div(chainIndex << 12, k << 12);
-    s32 complementFraction = FX_Div((k - chainIndex) << 12, k << 12);
-    s32 m = (k - 2) * 8;
+    s32 lastChainIndex = gChainCount - 1;
+    s32 chainFraction = FX_Div(chainIndex << 12, lastChainIndex << 12);
+    s32 complementFraction = FX_Div((lastChainIndex - chainIndex) << 12, lastChainIndex << 12);
+    s32 m = (lastChainIndex - 2) * 8;
     PlaneVector basePos(0, 0);
     basePos.mY = (s32) (((s64) ((64 - m) << 12) * chainFraction + 0x800) >> 12) +
                  (s32) (((s64) ((m + 152) << 12) * complementFraction + 0x800) >> 12);
@@ -567,10 +567,10 @@ void Chain::AdvanceHeadAngleToTargetAngle() {
 void Chain::InitRowWithRandomTargetAngle(s32 chainIndex) {
     mSpeed = 2560;
     mTargetSpeed = 2560;
-    s32 k = gChainCount - 1;
-    s32 chainFraction = FX_Div(chainIndex << 12, k << 12);
-    s32 complementFraction = FX_Div((k - chainIndex) << 12, k << 12);
-    s32 m = (k - 2) * 8;
+    s32 lastChainIndex = gChainCount - 1;
+    s32 chainFraction = FX_Div(chainIndex << 12, lastChainIndex << 12);
+    s32 complementFraction = FX_Div((lastChainIndex - chainIndex) << 12, lastChainIndex << 12);
+    s32 m = (lastChainIndex - 2) * 8;
     PlaneVector basePos(0, 0);
     basePos.mY = (s32) (((s64) ((40 - m) << 12) * chainFraction + 0x800) >> 12) +
                  (s32) (((s64) ((m + 152) << 12) * complementFraction + 0x800) >> 12);

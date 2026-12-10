@@ -555,8 +555,8 @@ s32 GetMusicKind(void) {
     return 0;
 }
 
-void Scene::ResetWithStartCode(s32 a) {
-    ResetForStartCode(a);
+void Scene::ResetWithStartCode(s32 startCode) {
+    ResetForStartCode(startCode);
 }
 
 void Scene::ResetForStartCode(s32 a) {}

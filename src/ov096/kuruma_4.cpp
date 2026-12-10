@@ -210,21 +210,21 @@ void Kuruma4::FlushBufferAndDrawWithModel() {
     mKuruma4Nsbmd.DrawWithScale(&v2);
 }
 
-BOOL Kuruma4::SetCurrentFunc(Kuruma4Fn newFunc, s32 b) {
+BOOL Kuruma4::SetCurrentFunc(Kuruma4Fn newFunc, s32 funcArgument) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
             mCurrentFuncStep = -1;
-            (this->*mCurrentFunc)(b);
+            (this->*mCurrentFunc)(funcArgument);
         }
         mCurrentFunc = newFunc;
         mCurrentFuncStep = 0;
-        (this->*mCurrentFunc)(b);
+        (this->*mCurrentFunc)(funcArgument);
     }
     return TRUE;
 }
 
-void Kuruma4::AdvanceCurrentFunc(s32 a) {
-    (this->*mCurrentFunc)(a);
+void Kuruma4::AdvanceCurrentFunc(s32 funcArgument) {
+    (this->*mCurrentFunc)(funcArgument);
 }
 
 void Kuruma4::ReduceAnglePerCallTowardZero() {

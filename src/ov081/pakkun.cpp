@@ -154,13 +154,13 @@ BOOL Pakkun::AdvanceFaceUntilAnimationEnds(s32 argument) {
             mVelocity.y = 0;
         }
         mFacing = GetNearestHorizontalSignBit(this, &mPos);
-        s16 v2 = mRotation.mAngleY;
-        if (v2 != gAngleYStopByFacing[mFacing]) {
-            mRotation.mAngleY = v2 + gPakkunAngleYPerCallByFacing[mFacing];
+        s16 angleYBeforeStep = mRotation.mAngleY;
+        if (angleYBeforeStep != gAngleYStopByFacing[mFacing]) {
+            mRotation.mAngleY = angleYBeforeStep + gPakkunAngleYPerCallByFacing[mFacing];
         }
-        s16 v3 = mRotation.mAngleY;
-        if (v3 != 0) {
-            mRotation.mAngleY = v3 - gPakkunAngleYPerCallByFacing[mFacing];
+        s16 angleYAfterStep = mRotation.mAngleY;
+        if (angleYAfterStep != 0) {
+            mRotation.mAngleY = angleYAfterStep - gPakkunAngleYPerCallByFacing[mFacing];
         }
         if (mPakkunNsbmdAndNsbca.mFrameIndexCounter.IsAtEnd() != 0) {
             SetCurrentFunc(RotateFromFaceUntil(), 0);

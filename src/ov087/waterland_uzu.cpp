@@ -30,8 +30,8 @@ inline Vector::Vector() {}
 
 inline AngleLine::~AngleLine() {}
 
-static inline BOOL func_ov087_0217f388_inline(s32 a, s32 b) {
-    return a == b;
+static inline BOOL func_ov087_0217f388_inline(s32 value, s32 comparisonValue) {
+    return value == comparisonValue;
 }
 
 Process *CreateWaterlandUzu(void) {
