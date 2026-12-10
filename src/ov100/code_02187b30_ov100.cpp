@@ -40,46 +40,47 @@ s32 KaitenWaku::TryPassExecuteGate() {
     return ReactiveObject::TryPassExecuteGate();
 }
 
-void FlagKaitenWakuContact(Collider *a, Collider *b) {
-    KaitenWaku *v2;
-    SlotPlayer *v1 = (SlotPlayer *) b->mOwner;
-    v2 = (KaitenWaku *) a->mOwner;
-    if (v1->mGroup == 1) {
-        if (a->DoesContainCollider(&v1->mCollider) == 0) {
+void FlagKaitenWakuContact(Collider *wakuCollider, Collider *otherCollider) {
+    KaitenWaku *waku;
+    SlotPlayer *otherOwner = (SlotPlayer *) otherCollider->mOwner;
+    waku = (KaitenWaku *) wakuCollider->mOwner;
+    if (otherOwner->mGroup == 1) {
+        if (wakuCollider->DoesContainCollider(&otherOwner->mCollider) == 0) {
             return;
         }
-        s8 v3 = v1->mOwnerSlot;
-        v2->mContactSlots[v3] = v3;
-        if (v2->mIsTriggered != 0) {
+        s8 ownerSlot = otherOwner->mOwnerSlot;
+        waku->mContactSlots[ownerSlot] = ownerSlot;
+        if (waku->mIsTriggered != 0) {
             return;
         }
-        if (v1->func_ov010_0210dd18() == 0) {
+        if (otherOwner->func_ov010_0210dd18() == 0) {
             return;
         }
-        s32 v4 = v1->mPos.x - v2->mPos.x;
-        if (func_ov100_02188ab0_inline(v1->mRotationAngle, 0x8000) == 0) {
-            if (v4 >= 0) {
-                v2->mDirection = 1;
+        s32 horizontalOffset = otherOwner->mPos.x - waku->mPos.x;
+        if (func_ov100_02188ab0_inline(otherOwner->mRotationAngle, 0x8000) == 0) {
+            if (horizontalOffset >= 0) {
+                waku->mDirection = 1;
             } else {
-                v2->mDirection = 0;
+                waku->mDirection = 0;
             }
         } else {
-            if (v4 >= 0) {
-                v2->mDirection = 0;
+            if (horizontalOffset >= 0) {
+                waku->mDirection = 0;
             } else {
-                v2->mDirection = 1;
+                waku->mDirection = 1;
             }
         }
-        v2->mIsTriggered = 1;
+        waku->mIsTriggered = 1;
         data_ov000_020ca29c = 1;
-    } else if (v1->mGroup == WORLD_OBJECT_GROUP_REACTIVE_OBJECT) {
-        if (a->DoesContainCollider(b) == 0) {
+    } else if (otherOwner->mGroup == WORLD_OBJECT_GROUP_REACTIVE_OBJECT) {
+        if (wakuCollider->DoesContainCollider(otherCollider) == 0) {
             return;
         }
-        ReactiveObject *v5 = (ReactiveObject *) b->mOwner;
-        if (v5->mKindNumber == PROCESS_KIND_NET_NOKONOKO || v5->mKindNumber == PROCESS_KIND_BILIKYU) {
-            v2->mContactObjectIds[v2->mContactObjectCount] = v5->mId;
-            v2->mContactObjectCount++;
+        ReactiveObject *contactObject = (ReactiveObject *) otherCollider->mOwner;
+        if (contactObject->mKindNumber == PROCESS_KIND_NET_NOKONOKO ||
+            contactObject->mKindNumber == PROCESS_KIND_BILIKYU) {
+            waku->mContactObjectIds[waku->mContactObjectCount] = contactObject->mId;
+            waku->mContactObjectCount++;
         }
     }
 }
@@ -94,7 +95,7 @@ BOOL LoadKaitenWakuFiles(void) {
 
 BOOL KaitenWaku::SetCurrentFunc(Unk021897a0Fn *newFuncEntry) {
     if (mCurrentFuncEntry != newFuncEntry) {
-        if (mCurrentFuncEntry != 0) {
+        if (mCurrentFuncEntry != NULL) {
             mCurrentFuncStep = -1;
             (this->*(*mCurrentFuncEntry))();
         }
@@ -109,7 +110,7 @@ Unk021897a0Fn data_ov100_021899c8 = &KaitenWaku::AdvanceUntilTriggered;
 Unk021897a0Fn gFlipFuncEntry = &KaitenWaku::AdvanceFlip;
 
 void KaitenWaku::AdvanceCurrentFuncOrDefault() {
-    if (mCurrentFuncEntry == 0) {
+    if (mCurrentFuncEntry == NULL) {
         SetCurrentFunc(&data_ov100_021899c8);
     }
     (this->*(*mCurrentFuncEntry))();
@@ -141,7 +142,7 @@ void KaitenWaku::StartFlip() {
     for (s32 contactIndex = 0; contactIndex < 16; contactIndex++) {
         if (mContactObjectIds[contactIndex] != 0) {
             ReactiveObject *carriedObject = (ReactiveObject *) FindObjectById(mContactObjectIds[contactIndex]);
-            if (carriedObject != 0) {
+            if (carriedObject != NULL) {
                 mCarriedObjectIds[carriedCount] = mContactObjectIds[contactIndex];
                 s32 depthIndex = 0;
                 if (carriedObject->mKindNumber == PROCESS_KIND_BILIKYU) {
@@ -190,7 +191,7 @@ BOOL KaitenWaku::AdvanceUntilTriggered() {
 
 void KaitenWaku::UpdateCarriedObject(s32 angle, s32 carriedIndex) {
     ReactiveObject *carriedObject = (ReactiveObject *) FindObjectById(mCarriedObjectIds[carriedIndex]);
-    if (carriedObject == 0) {
+    if (carriedObject == NULL) {
         return;
     }
     carriedObject->mRotation.mAngleY = angle + mCarriedAngleY[carriedIndex];
@@ -226,11 +227,11 @@ void KaitenWaku::UpdateCarriedObject(s32 angle, s32 carriedIndex) {
 }
 
 void KaitenWaku::UpdateCarriedObjects(s32 angle) {
-    for (s32 v1 = 0; v1 < 16; v1++) {
-        if (mCarriedObjectIds[v1] == 0) {
+    for (s32 carriedIndex = 0; carriedIndex < 16; carriedIndex++) {
+        if (mCarriedObjectIds[carriedIndex] == 0) {
             return;
         }
-        UpdateCarriedObject(angle, v1);
+        UpdateCarriedObject(angle, carriedIndex);
     }
 }
 
@@ -238,7 +239,7 @@ void KaitenWaku::EndCarry(s32 angle) {
     for (s32 carriedIndex = 0; carriedIndex < 16; carriedIndex++) {
         if (mCarriedObjectIds[carriedIndex] != 0) {
             ReactiveObject *carriedObject = (ReactiveObject *) FindObjectById(mCarriedObjectIds[carriedIndex]);
-            if (carriedObject != 0) {
+            if (carriedObject != NULL) {
                 carriedObject->mRotation.mAngleY = angle + mCarriedAngleY[carriedIndex];
                 carriedObject->func_ov000_020a01b4();
             }
@@ -310,49 +311,49 @@ BOOL KaitenWaku::AdvanceFlip() {
         if (mIsStripKind != 0) {
             mFlipAngle += gKaitenAmiRotationSteps[mDirection];
             mRotation.mAngleY += gKaitenAmiRotationSteps[mDirection];
-            s16 v1 = gKaitenAmiRotationSteps[mDirection];
-            if (v1 < 0) {
-                v1 = -v1;
+            s16 rotationStepMagnitude = gKaitenAmiRotationSteps[mDirection];
+            if (rotationStepMagnitude < 0) {
+                rotationStepMagnitude = -rotationStepMagnitude;
             }
-            mAngleTraveled += v1;
+            mAngleTraveled += rotationStepMagnitude;
         } else {
             mFlipAngle += gKaitenWakuRotationSteps[mDirection];
             mRotation.mAngleY += gKaitenWakuRotationSteps[mDirection];
-            s16 v1 = gKaitenWakuRotationSteps[mDirection];
-            if (v1 < 0) {
-                v1 = -v1;
+            s16 rotationStepMagnitude = gKaitenWakuRotationSteps[mDirection];
+            if (rotationStepMagnitude < 0) {
+                rotationStepMagnitude = -rotationStepMagnitude;
             }
-            mAngleTraveled += v1;
+            mAngleTraveled += rotationStepMagnitude;
         }
         if (mIsStripKind != 0) {
             mStrip.mAngle = mFlipAngle;
         }
         UpdatePlayerPositions();
         UpdateCarriedObjects(mFlipAngle);
-        s32 v2 = 0;
+        s32 isFlipDone = 0;
         if (mIsStripKind != 0) {
-            s16 v3 = mFlipAngle;
-            if (v3 < 0) {
-                v3 = -v3;
+            s16 flipAngleMagnitude = mFlipAngle;
+            if (flipAngleMagnitude < 0) {
+                flipAngleMagnitude = -flipAngleMagnitude;
             }
-            if ((u16) v3 >= 0x8000) {
-                v2 = 1;
+            if ((u16) flipAngleMagnitude >= 0x8000) {
+                isFlipDone = 1;
             }
         } else {
             if ((u32) mAngleTraveled >= 0x8000) {
-                v2 = 1;
+                isFlipDone = 1;
             }
         }
-        if (v2 != 0) {
+        if (isFlipDone != 0) {
             mFlipAngle = -0x8000;
             mAngleTraveled = 0;
             EndPlayerRotations();
             EndCarry(mFlipAngle);
-            s16 v4 = mRotation.mAngleY;
-            if (v4 < 0) {
-                v4 = -v4;
+            s16 angleYMagnitude = mRotation.mAngleY;
+            if (angleYMagnitude < 0) {
+                angleYMagnitude = -angleYMagnitude;
             }
-            if (v4 >= 0x4000) {
+            if (angleYMagnitude >= 0x4000) {
                 mRotation.mAngleY = -0x8000;
             } else {
                 mRotation.mAngleY = 0;
@@ -424,8 +425,8 @@ s32 KaitenWaku::AdvanceOnExecute() {
     RequestEndIfOutOfBounds(0);
     mContactSlots[0] = -1;
     mContactSlots[1] = -1;
-    for (s32 v1 = 0; v1 < 16; v1++) {
-        mContactObjectIds[v1] = 0;
+    for (s32 contactIndex = 0; contactIndex < 16; contactIndex++) {
+        mContactObjectIds[contactIndex] = 0;
     }
     mContactObjectCount = 0;
     return TRUE;

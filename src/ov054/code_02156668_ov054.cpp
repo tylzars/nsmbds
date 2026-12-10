@@ -24,56 +24,56 @@ Process *CreateFlagTileRect(void) {
     return new FlagTileRect;
 }
 
-BOOL FlagTileRect::SetCurrentFunc(FlagTileRectFn *a) {
-    if (mCurrentFuncEntry != a) {
-        if (mCurrentFuncEntry != 0) {
+BOOL FlagTileRect::SetCurrentFunc(FlagTileRectFn *newFuncEntry) {
+    if (mCurrentFuncEntry != newFuncEntry) {
+        if (mCurrentFuncEntry != NULL) {
             mCurrentFuncStep = -1;
             (this->*(*mCurrentFuncEntry))();
         }
-        mCurrentFuncEntry = a;
+        mCurrentFuncEntry = newFuncEntry;
         mCurrentFuncStep = 0;
         (this->*(*mCurrentFuncEntry))();
     }
-    return 1;
+    return TRUE;
 }
 
 void FlagTileRect::AdvanceCurrentFuncOrDefault() {
-    if (mCurrentFuncEntry == 0) {
+    if (mCurrentFuncEntry == NULL) {
         SetCurrentFunc(&gFlagTileRectTrackFlagFuncEntry);
     }
     (this->*(*mCurrentFuncEntry))();
 }
 
-void FlagTileRect::RefreshTiles(s32 a, s32 b) {
+void FlagTileRect::RefreshTiles(s32 useTableValue, s32 skipEffects) {
     Vector emitterPosition;
-    u16 v6;
+    u16 tileValue;
     u16 i;
-    u16 v3;
-    u16 v2;
-    u16 v7;
-    u16 v4;
-    u16 v5;
-    v7 = (mPos.x >> 12) & 0xfff0;
-    v3 = (-(mPos.y >> 12)) & 0xfff0;
-    v2 = v7;
-    v4 = 1;
-    v5 = v4;
+    u16 tileY;
+    u16 startTileX;
+    u16 tileX;
+    u16 cellEnabled;
+    u16 rowStartEnabled;
+    tileX = (mPos.x >> 12) & 0xfff0;
+    tileY = (-(mPos.y >> 12)) & 0xfff0;
+    startTileX = tileX;
+    cellEnabled = 1;
+    rowStartEnabled = cellEnabled;
     if (mPattern == 2) {
-        v4 = 0;
-        v5 = v4;
+        cellEnabled = 0;
+        rowStartEnabled = cellEnabled;
     }
-    if (a != 0) {
-        v6 = gFlagTileRectTileValues[mTileIndex];
+    if (useTableValue != 0) {
+        tileValue = gFlagTileRectTileValues[mTileIndex];
     } else {
-        v6 = 0;
+        tileValue = 0;
     }
     for (i = 0; i < mRowCount; i++) {
         u16 j;
         for (j = 0; j < mColumnCount; j++) {
-            if (v4 != 0) {
-                gTileMapView->WriteTileValueFromTable(v7, v3, v6, 0);
-                if (b == 0) {
-                    if (a == 0) {
+            if (cellEnabled != 0) {
+                gTileMapView->WriteTileValueFromTable(tileX, tileY, tileValue, 0);
+                if (skipEffects == 0) {
+                    if (useTableValue == 0) {
                         if (mTileIndex != 2) {
                             u16 v10 = 0;
                             if (mTileIndex == 4) {
@@ -82,11 +82,11 @@ void FlagTileRect::RefreshTiles(s32 a, s32 b) {
                             if (mTileIndex == 3) {
                                 v10 = 1;
                             }
-                            AddBreakTransientAndScore(v7 << 12, (-v3) << 12, 2, 1, 0, 3, v10);
+                            AddBreakTransientAndScore(tileX << 12, (-tileY) << 12, 2, 1, 0, 3, v10);
                         }
                     } else {
-                        emitterPosition.y = (-(v3 + 8)) << 12;
-                        emitterPosition.x = (v7 + 8) << 12;
+                        emitterPosition.y = (-(tileY + 8)) << 12;
+                        emitterPosition.x = (tileX + 8) << 12;
                         emitterPosition.z = mPos.z;
                         if (mTileIndex != 2) {
                             IsInFlaggedTileOrBelowLimit(emitterPosition.x, emitterPosition.y, 0, -1);
@@ -99,65 +99,65 @@ void FlagTileRect::RefreshTiles(s32 a, s32 b) {
                 }
             }
             if (mPattern != 0) {
-                v4 = v4 ^ 1;
+                cellEnabled = cellEnabled ^ 1;
             }
-            v7 = v7 + 0x10;
+            tileX = tileX + 0x10;
         }
         if (mPattern != 0) {
-            v4 = v5 ^ 1;
-            v5 = v4;
+            cellEnabled = rowStartEnabled ^ 1;
+            rowStartEnabled = cellEnabled;
         }
-        v3 = v3 + 0x10;
-        v7 = v2;
+        tileY = tileY + 0x10;
+        tileX = startTileX;
     }
 }
 
 BOOL FlagTileRect::AdvanceTrackFlag() {
-    s8 v1 = mCurrentFuncStep;
-    if (v1 == 0) {
-        mCurrentFuncStep = v1 + 1;
-    } else if (v1 != -1) {
-        u64 v2 = mFlagMask & gFlags;
+    s8 step = mCurrentFuncStep;
+    if (step == 0) {
+        mCurrentFuncStep = step + 1;
+    } else if (step != -1) {
+        u64 maskedFlagBits = mFlagMask & gFlags;
         if (mIsInverted == 0) {
-            if (v2 != mPrevFlagBits) {
-                if (v2 != 0) {
+            if (maskedFlagBits != mPrevFlagBits) {
+                if (maskedFlagBits != 0) {
                     RefreshTiles(0, 0);
                     mIsFilled = 1;
                 } else {
                     RefreshTiles(1, 0);
                     mIsFilled = 0;
                 }
-                mPrevFlagBits = v2;
+                mPrevFlagBits = maskedFlagBits;
                 if (mEndsAfterChange != 0) {
                     this->RequestEnd();
                 }
             }
         } else {
-            if (v2 != mPrevFlagBits) {
-                if (v2 != 0) {
+            if (maskedFlagBits != mPrevFlagBits) {
+                if (maskedFlagBits != 0) {
                     RefreshTiles(1, 0);
                     mIsFilled = 1;
                 } else {
                     RefreshTiles(0, 0);
                     mIsFilled = 0;
                 }
-                mPrevFlagBits = v2;
+                mPrevFlagBits = maskedFlagBits;
                 if (mEndsAfterChange != 0) {
                     this->RequestEnd();
                 }
             }
         }
     }
-    return 1;
+    return TRUE;
 }
 
 s32 FlagTileRect::TryInitOnCreate() {
-    u32 v1 = mUnk_08;
-    mRowCount = v1 & 0xf;
-    mColumnCount = (v1 >> 4) & 0xf;
-    mTileIndex = (v1 >> 12) & 0xf;
-    mPattern = (v1 >> 16) & 0xf;
-    mEndsAfterChange = (v1 >> 28) & 0xf;
+    u32 packedFields = mUnk_08;
+    mRowCount = packedFields & 0xf;
+    mColumnCount = (packedFields >> 4) & 0xf;
+    mTileIndex = (packedFields >> 12) & 0xf;
+    mPattern = (packedFields >> 16) & 0xf;
+    mEndsAfterChange = (packedFields >> 28) & 0xf;
     mIsFilled = 0;
     mPendingReactions = 1;
     if (mColumnCount == 0) {
@@ -166,7 +166,7 @@ s32 FlagTileRect::TryInitOnCreate() {
     if (mRowCount == 0) {
         mRowCount = mRowCount + 1;
     }
-    mIsInverted = (v1 >> 8) & 0xf;
+    mIsInverted = (packedFields >> 8) & 0xf;
     mPrevFlagBits = gCreationFlagMask.mUnk_00 & gFlags;
     if (mPrevFlagBits != 0) {
         if (mIsInverted == 0) {
@@ -188,5 +188,5 @@ BOOL FlagTileRect::AdvanceNormalState() {
     if (mIsFilled == 0) {
         RequestEndIfOutOfBounds(0);
     }
-    return 1;
+    return TRUE;
 }

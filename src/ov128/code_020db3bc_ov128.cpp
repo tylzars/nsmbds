@@ -35,25 +35,25 @@ static inline s32 func_ov128_020e4e88_inline2(s32 k) {
     return gTouchRecords[k].mY;
 }
 
-static inline s32 func_ov128_020e0554_inline2(s32 k) {
-    return gTouchRecords[k].mY;
+static inline s32 func_ov128_020e0554_inline2(s32 recordIndex) {
+    return gTouchRecords[recordIndex].mY;
 }
 
-static inline BOOL func_ov128_020dbe9c_inline(u8 a) {
-    if (gTouchRecords[a].mDown != 0) {
-        if (gTouchRecords[a].mDownChanged != 0) {
+static inline BOOL func_ov128_020dbe9c_inline(u8 recordIndex) {
+    if (gTouchRecords[recordIndex].mDown != 0) {
+        if (gTouchRecords[recordIndex].mDownChanged != 0) {
             return 1;
         }
     }
     return 0;
 }
 
-static inline BOOL func_ov128_020dbe9c_inline2(u8 a) {
-    BOOL r = FALSE;
-    if (gTouchRecords[a].mDown != 0) {
-        r = gTouchRecords[a].mDownChanged != 0;
+static inline BOOL func_ov128_020dbe9c_inline2(u8 recordIndex) {
+    BOOL isPressed = FALSE;
+    if (gTouchRecords[recordIndex].mDown != 0) {
+        isPressed = gTouchRecords[recordIndex].mDownChanged != 0;
     }
-    return r;
+    return isPressed;
 }
 
 static inline void RemovePieceFromList(Piece *a) {

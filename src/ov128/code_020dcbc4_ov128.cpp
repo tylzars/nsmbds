@@ -32,29 +32,29 @@
 #include "code_0206320c.h"
 #include "code_02067258.h"
 
-static inline s32 func_ov128_020e0554_inline1(s32 k) {
-    return gTouchRecords[k].mX;
+static inline s32 func_ov128_020e0554_inline1(s32 recordIndex) {
+    return gTouchRecords[recordIndex].mX;
 }
 
-static inline s32 func_ov128_020e0554_inline2(s32 k) {
-    return gTouchRecords[k].mY;
+static inline s32 func_ov128_020e0554_inline2(s32 recordIndex) {
+    return gTouchRecords[recordIndex].mY;
 }
 
-static inline BOOL func_ov128_020dbe9c_inline(u8 a) {
-    if (gTouchRecords[a].mDown != 0) {
-        if (gTouchRecords[a].mDownChanged != 0) {
-            return 1;
+static inline BOOL func_ov128_020dbe9c_inline(u8 recordIndex) {
+    if (gTouchRecords[recordIndex].mDown != 0) {
+        if (gTouchRecords[recordIndex].mDownChanged != 0) {
+            return TRUE;
         }
     }
-    return 0;
+    return FALSE;
 }
 
-static inline BOOL func_ov128_020dbe9c_inline2(u8 a) {
-    BOOL r = FALSE;
-    if (gTouchRecords[a].mDown != 0) {
-        r = gTouchRecords[a].mDownChanged != 0;
+static inline BOOL func_ov128_020dbe9c_inline2(u8 recordIndex) {
+    BOOL isPressed = FALSE;
+    if (gTouchRecords[recordIndex].mDown != 0) {
+        isPressed = gTouchRecords[recordIndex].mDownChanged != 0;
     }
-    return r;
+    return isPressed;
 }
 
 Process *CreateShotScene(void) {
@@ -1099,8 +1099,8 @@ void ShotScene::AimFallerAtRandomTarget(s32 fallerIndex) {
     s32 hasAliveTarget;
     s32 reducedSpeed;
     s32 targetIndex;
-    s32 v4;
-    s32 v5;
+    s32 scaledLevel;
+    s32 soundPan;
     s32 tableValue;
     s32 targetSlot;
     hasAliveTarget = 0;
@@ -1134,9 +1134,9 @@ void ShotScene::AimFallerAtRandomTarget(s32 fallerIndex) {
     mFallers[fallerIndex].mVelocityX = MUL_FIXED12_ROUNDED(tableValue, reducedSpeed);
     tableValue = data_02080304[(mFallers[fallerIndex].mMoveAngle >> 4) * 2];
     mFallers[fallerIndex].mVelocityY = MUL_FIXED12_ROUNDED(tableValue, reducedSpeed);
-    v4 = mFallers[fallerIndex].mLevel * 384 / 40;
-    v5 = ComputeSoundPanFromFixedX(mFallers[fallerIndex].mPosX);
-    StartSoundAndSetupTracks(NCS_SE_MGM_BOMB_FALL, 6, 0, v4 - 128, v5);
+    scaledLevel = mFallers[fallerIndex].mLevel * 384 / 40;
+    soundPan = ComputeSoundPanFromFixedX(mFallers[fallerIndex].mPosX);
+    StartSoundAndSetupTracks(NCS_SE_MGM_BOMB_FALL, 6, 0, scaledLevel - 128, soundPan);
     mFallers[fallerIndex].mState = FALLER_ENTRY_STATE_ANGLE_TOWARD_MOVE_ANGLE;
     mFallers[fallerIndex].mTargetIndex = targetIndex;
 }

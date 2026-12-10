@@ -227,7 +227,7 @@ extern const StopTable data_ov100_02188ee8;
 extern const u32 gRLiftFileIds[2];
 extern const ColliderParams gKaitenWakuColliderParams;
 extern const ColliderParams gKaitenAmiColliderParams;
-void FlagKaitenWakuContact(Collider *a, Collider *b);
+void FlagKaitenWakuContact(Collider *wakuCollider, Collider *otherCollider);
 extern const StopRecord data_ov100_02188e70[4];
 extern const StopRecord data_ov100_02188eb8[3];
 extern const StopRecord data_ov100_02188ef0[4];

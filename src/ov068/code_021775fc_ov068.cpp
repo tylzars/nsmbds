@@ -39,16 +39,17 @@ s32 TogeMetBody::TryInitOnCreate() {
     }
     mCollider.SetupCollider(this, &data_ov068_0217906c, 0);
     mCollider.AddToColliderList();
-    u8 v7 = mUnk_7bd;
+    u8 boundsTableIndex = mUnk_7bd;
     mEndBoundsSize.mX = 0x30;
     mEndBoundsSize.mY = 0x30;
-    mBoundsOffset.mX = data_ov068_02178ffc[v7];
-    mBoundsOffset.mY = data_ov068_0217900c[v7];
+    mBoundsOffset.mX = data_ov068_02178ffc[boundsTableIndex];
+    mBoundsOffset.mY = data_ov068_0217900c[boundsTableIndex];
     mViewBoundsSize.mX = 0x10;
     mViewBoundsSize.mY = 0x10;
     mMainTileContact.SetBoundsFromObject(this, &data_ov068_02178ff0, &data_ov068_02178ff0, &data_ov068_02178ff0, 0);
-    u8 v1 = mUnk_7bd;
-    func_ov010_02105640_inline(mUnk_4a4, mPos.x + data_ov068_0217904c[v1], mPos.y + data_ov068_0217905c[v1], mPos.z);
+    u8 positionTableIndex = mUnk_7bd;
+    func_ov010_02105640_inline(mUnk_4a4, mPos.x + data_ov068_0217904c[positionTableIndex],
+                               mPos.y + data_ov068_0217905c[positionTableIndex], mPos.z);
     mMainTileContact.mPosition = &mUnk_4a4;
     mMainTileContact.SetCrawlSideAndDirection(data_ov068_02178fdc[mUnk_7bd], mUnk_7bc);
     mRotation.mAngleX = mMainTileContact.mSlopeAngle;
@@ -60,15 +61,15 @@ s32 TogeMetBody::TryInitOnCreate() {
     mUnk_7ba = 0x20;
     mUnk_7bb = data_ov068_02178fd0[mUnk_7bc];
     s32 i;
-    s32 v3 = mPos.x;
-    s32 v4 = mPos.y;
-    s32 v5 = v3 - (data_ov068_021792cc[mUnk_7bd] << 3);
-    s32 v6 = v4 - (data_ov068_0217901c[mUnk_7bd] << 3);
+    s32 originX = mPos.x;
+    s32 originY = mPos.y;
+    s32 pathX = originX - (data_ov068_021792cc[mUnk_7bd] << 3);
+    s32 pathY = originY - (data_ov068_0217901c[mUnk_7bd] << 3);
     for (i = 0; i < 64; i++) {
-        mUnk_4b4[i].mX = v5;
-        mUnk_4b4[i].mY = v6;
-        v5 = v5 + MUL_FIXED12_ROUNDED(data_ov068_021792cc[mUnk_7bd], 0x400);
-        v6 = v6 + MUL_FIXED12_ROUNDED(data_ov068_0217901c[mUnk_7bd], 0x400);
+        mUnk_4b4[i].mX = pathX;
+        mUnk_4b4[i].mY = pathY;
+        pathX = pathX + MUL_FIXED12_ROUNDED(data_ov068_021792cc[mUnk_7bd], 0x400);
+        pathY = pathY + MUL_FIXED12_ROUNDED(data_ov068_0217901c[mUnk_7bd], 0x400);
     }
     mUnk_4a4.x = mUnk_4b4[mUnk_7b9].mX;
     mUnk_4a4.y = mUnk_4b4[mUnk_7b9].mY;
@@ -93,33 +94,33 @@ s32 TogeMetBody::TryCreateModelsOrLocateTexture() {
     return TRUE;
 }
 
-BOOL TogeMetBody::SetCurrentFunc(Unk021792e4Fn newFunc, s32 b) {
+BOOL TogeMetBody::SetCurrentFunc(Unk021792e4Fn newFunc, s32 funcArgument) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
             mCurrentFuncStep = -1;
-            (this->*mCurrentFunc)(b);
+            (this->*mCurrentFunc)(funcArgument);
         }
         mCurrentFunc = newFunc;
         mCurrentFuncStep = 0;
-        (this->*mCurrentFunc)(b);
+        (this->*mCurrentFunc)(funcArgument);
     }
     return TRUE;
 }
 
-void TogeMetBody::AdvanceCurrentFunc(s32 a) {
-    (this->*mCurrentFunc)(a);
+void TogeMetBody::AdvanceCurrentFunc(s32 funcArgument) {
+    (this->*mCurrentFunc)(funcArgument);
 }
 
 BOOL TogeMetBody::func_ov068_02177cb0(s32 a) {
-    s8 v1 = mCurrentFuncStep;
-    if (v1 == 0) {
+    s8 step = mCurrentFuncStep;
+    if (step == 0) {
         mMoveSpeed = data_ov068_02178fe8[mUnk_7bc];
         mCurrentFuncStep = mCurrentFuncStep + 1;
-    } else if (v1 != -1 && mMoveSpeed != 0) {
+    } else if (step != -1 && mMoveSpeed != 0) {
         Vector v2;
-        s32 v3 = (u16) mMainTileContact.mSlopeAngle >> 4;
-        mVelocity.x = (((s64) mMoveSpeed * data_02080304[v3 * 2 + 1] + 0x800) >> 12);
-        mVelocity.y = (((s64) mMoveSpeed * data_02080304[v3 * 2] + 0x800) >> 12);
+        s32 slopeTableIndex = (u16) mMainTileContact.mSlopeAngle >> 4;
+        mVelocity.x = (((s64) mMoveSpeed * data_02080304[slopeTableIndex * 2 + 1] + 0x800) >> 12);
+        mVelocity.y = (((s64) mMoveSpeed * data_02080304[slopeTableIndex * 2] + 0x800) >> 12);
         mVelocity.z = 0;
         func_ov000_020a0aac_inline(mUnk_4a4, *&mVelocity);
         if (mMainTileContact.AdvanceCrawl() == 0) {
@@ -162,21 +163,21 @@ BOOL TogeMetBody::func_ov068_02177cb0(s32 a) {
 }
 
 BOOL TogeMetBody::func_ov068_02177ba4(s32 a) {
-    s8 v1 = mCurrentFuncStep;
-    if (v1 == 0) {
+    s8 step = mCurrentFuncStep;
+    if (step == 0) {
         mMainTileContact.ReverseCrawlAt(&mUnk_4b4[mUnk_7bb]);
         mUnk_7bd = mMainTileContact.mCrawlSide;
         mUnk_7bc = mMainTileContact.mCrawlDirection;
         mUnk_7b4 = gSignByDirection[mUnk_7bc];
-        u8 v2 = mUnk_7b9;
+        u8 swappedValue = mUnk_7b9;
         mUnk_7b9 = mUnk_7bb;
-        mUnk_7bb = v2;
+        mUnk_7bb = swappedValue;
         mRotation.mAngleX = -mRotation.mAngleX;
         mVelocity.x = 0;
         mVelocity.y = 0;
         mVelocity.z = 0;
         mCurrentFuncStep = mCurrentFuncStep + 1;
-    } else if (v1 != -1) {
+    } else if (step != -1) {
         mRotation.mAngleY = mRotation.mAngleY + gRotateYawPerCallByFacing[mUnk_7bc];
         if (mRotation.mAngleY == gFacingAngleY[mUnk_7bc]) {
             SetCurrentFunc(&TogeMetBody::func_ov068_02177cb0, 0);
@@ -201,25 +202,25 @@ s32 TogeMetBody::Release() {
 void TogeMetBody::NotifyEndRequested() {}
 
 s32 TogeMetBody::DrawObject() {
-    Vector v1 = mPos;
-    Rotation v2 = mRotation;
-    CallWrapPositionFunc(&v1, &v2, 1);
+    Vector drawPos = mPos;
+    Rotation drawRotation = mRotation;
+    CallWrapPositionFunc(&drawPos, &drawRotation, 1);
     RefreshDrawScale();
-    WriteTranslationMatrix(&gScratchMatrix, v1.x, v1.y, v1.z);
-    ConcatRotationMatrixY(&gScratchMatrix, v2.mAngleY);
-    ConcatRotationMatrixY(&gScratchMatrix, data_ov068_02178fe4[mUnk_7bc] - v2.mAngleY);
-    ConcatRotationMatrixX(&gScratchMatrix, v2.mAngleX);
-    ConcatRotationMatrixY(&gScratchMatrix, v2.mAngleY - data_ov068_02178fe4[mUnk_7bc]);
-    ConcatRotationMatrixZ(&gScratchMatrix, v2.mAngleZ);
+    WriteTranslationMatrix(&gScratchMatrix, drawPos.x, drawPos.y, drawPos.z);
+    ConcatRotationMatrixY(&gScratchMatrix, drawRotation.mAngleY);
+    ConcatRotationMatrixY(&gScratchMatrix, data_ov068_02178fe4[mUnk_7bc] - drawRotation.mAngleY);
+    ConcatRotationMatrixX(&gScratchMatrix, drawRotation.mAngleX);
+    ConcatRotationMatrixY(&gScratchMatrix, drawRotation.mAngleY - data_ov068_02178fe4[mUnk_7bc]);
+    ConcatRotationMatrixZ(&gScratchMatrix, drawRotation.mAngleZ);
     mTogeMetBodyNsbmdAndMetNsbca.mDrawMatrix = gScratchMatrix;
     mTogeMetBodyNsbmdAndMetNsbca.DrawWithScale(&mDrawScale);
     return TRUE;
 }
 
 BOOL TogeMetBody::AdvanceNormalState() {
-    u32 v1 = data_ov000_020ca2c0;
-    if (((v1 & 0xa) != 0 && ((1 << mContainingRectId) & data_ov000_020ca2c4[0]) != 0) ||
-        ((v1 & 0x14) != 0 && ((1 << mContainingRectId) & data_ov000_020ca2c4[1]) != 0)) {
+    u32 globalBits = data_ov000_020ca2c0;
+    if (((globalBits & 0xa) != 0 && ((1 << mContainingRectId) & data_ov000_020ca2c4[0]) != 0) ||
+        ((globalBits & 0x14) != 0 && ((1 << mContainingRectId) & data_ov000_020ca2c4[1]) != 0)) {
         StartKnockedUpward();
         return TRUE;
     }
@@ -228,24 +229,24 @@ BOOL TogeMetBody::AdvanceNormalState() {
     return TRUE;
 }
 
-void TogeMetBody::ResolveEnemyContact(Collider *a, ReactiveObject *b) {
-    if (b->mKindNumber == PROCESS_KIND_CONTENT_BLOCK) {
-        mContactSide = (a->mHalfOverlapColumns[4] & 0x80000000) >> 31;
+void TogeMetBody::ResolveEnemyContact(Collider *collider, ReactiveObject *otherObject) {
+    if (otherObject->mKindNumber == PROCESS_KIND_CONTENT_BLOCK) {
+        mContactSide = (collider->mHalfOverlapColumns[4] & 0x80000000) >> 31;
         AddScoreAtOffsetUnlessTwoSlots(1, 0, 0x18000, 0);
         StartSoundId(SE_EMY_KAME_KERU, &mPos);
         mPendingReactions = mPendingReactions | REACTIVE_OBJECT_REACTION_ENEMY_CONTACT;
         return;
     }
     if ((mUnk_7bd & 1) != 0) {
-        s32 v2 = a->mHalfOverlapRows[4];
-        s32 v1 = mVelocity.y;
-        if ((v1 < 0 && v2 > 0) || (v1 > 0 && v2 < 0)) {
+        s32 halfOverlapRow = collider->mHalfOverlapRows[4];
+        s32 velocityY = mVelocity.y;
+        if ((velocityY < 0 && halfOverlapRow > 0) || (velocityY > 0 && halfOverlapRow < 0)) {
             SetCurrentFunc(&TogeMetBody::func_ov068_02177ba4, 0);
         }
     } else {
-        s32 v2 = a->mHalfOverlapColumns[4];
-        s32 v1 = mVelocity.x;
-        if ((v1 < 0 && v2 > 0) || (v1 > 0 && v2 < 0)) {
+        s32 halfOverlapColumn = collider->mHalfOverlapColumns[4];
+        s32 velocityX = mVelocity.x;
+        if ((velocityX < 0 && halfOverlapColumn > 0) || (velocityX > 0 && halfOverlapColumn < 0)) {
             SetCurrentFunc(&TogeMetBody::func_ov068_02177ba4, 0);
         }
     }
@@ -290,10 +291,10 @@ BOOL TogeMetBody::AdvanceSoundStartedFlightState() {
     return TRUE;
 }
 
-void TogeMetBody::StartDefeatedFlight(s32 a, s32 b, s32 c, u8 d) {
-    s16 v1 = mRotation.mAngleY;
-    ReactiveObject::StartDefeatedFlight(a, b, c, d);
-    mRotation.mAngleY = v1;
+void TogeMetBody::StartDefeatedFlight(s32 horizontalVelocity, s32 verticalVelocity, s32 verticalAcceleration, u8 d) {
+    s16 savedAngleY = mRotation.mAngleY;
+    ReactiveObject::StartDefeatedFlight(horizontalVelocity, verticalVelocity, verticalAcceleration, d);
+    mRotation.mAngleY = savedAngleY;
 }
 
 s32 TogeMetBody::ReactToHazard() {}
