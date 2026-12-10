@@ -24,11 +24,11 @@ inline RotatingPlatform::~RotatingPlatform() {}
 
 inline UnkStruct_021256bc::~UnkStruct_021256bc() {}
 
-s32 UnkStruct_021257d0::TryCreateModelsOrLocateTexture() {
+s32 ThreePartQuadObject::TryCreateModelsOrLocateTexture() {
     return mThreePartQuad.TryLocateTextureById(0xc70b0596);
 }
 
-s32 UnkStruct_021257d0::TryInitOnCreate() {
+s32 ThreePartQuadObject::TryInitOnCreate() {
     if (TryCreateFittedHeap(0x40, gProcessHeap) == 0) {
         return 0;
     }
@@ -98,7 +98,7 @@ void TileFollowerPlatform::SetScaleFull() {
     mScaleState = 2;
 }
 
-UnkStruct_021257d0::~UnkStruct_021257d0() {}
+ThreePartQuadObject::~ThreePartQuadObject() {}
 
 LoadedFile *LoadFileById(u32 fileId) {
     return AcquireHeapFileInActiveSlots(fileId, 0);

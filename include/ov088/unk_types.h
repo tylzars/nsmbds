@@ -206,7 +206,7 @@ struct Unk02181cd0A {
 
 extern const Unk02181cd0A gRiderStartedQuadVelocities[3][4];
 
-class RiderStartedQuad : public UnkStruct_021257d0 {
+class RiderStartedQuad : public ThreePartQuadObject {
 public:
     virtual ~RiderStartedQuad() {}
     virtual s32 TryInitOnCreate();

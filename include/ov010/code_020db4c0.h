@@ -12,7 +12,7 @@
 class VerticalQuadMover;
 typedef BOOL (VerticalQuadMover::*Unk02125918Fn)(s32);
 
-class VerticalQuadMover : public UnkStruct_021257d0 {
+class VerticalQuadMover : public ThreePartQuadObject {
 public:
     VerticalQuadMover() {}
     virtual ~VerticalQuadMover() {}
@@ -42,7 +42,7 @@ public:
 class HorizontalQuadMover;
 typedef BOOL (HorizontalQuadMover::*Unk02125a6cFn)(s32);
 
-class HorizontalQuadMover : public UnkStruct_021257d0 {
+class HorizontalQuadMover : public ThreePartQuadObject {
 public:
     HorizontalQuadMover() {}
     virtual ~HorizontalQuadMover() {}

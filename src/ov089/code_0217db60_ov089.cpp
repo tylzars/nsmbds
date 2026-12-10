@@ -16,7 +16,7 @@ inline Vector::Vector() {}
 
 inline AngleLine::~AngleLine() {}
 
-inline UnkStruct_021257d0::~UnkStruct_021257d0() {}
+inline ThreePartQuadObject::~ThreePartQuadObject() {}
 inline UnkStruct_021256bc::~UnkStruct_021256bc() {}
 
 ProcessKindRecord gFallingQuadPlatformRecord = {{CreateFallingQuadPlatform, 0xad, 0xd4}, LoadFileAndResetNextZIndex};
@@ -82,7 +82,7 @@ BOOL FallingQuadPlatform::AdvanceFall(s32 a) {
 }
 
 s32 FallingQuadPlatform::TryInitOnCreate() {
-    if (UnkStruct_021257d0::TryInitOnCreate() == 0) {
+    if (ThreePartQuadObject::TryInitOnCreate() == 0) {
         return 0;
     }
     s32 v1 = ((mUnk_08 & 3) + 1) * 2;

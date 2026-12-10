@@ -34,7 +34,7 @@ public:
     /* 1dd */ u8 pad_1dd[0x3];
 };
 
-class TileFollowerPlatform : public UnkStruct_021257d0 {
+class TileFollowerPlatform : public ThreePartQuadObject {
 public:
     virtual s32 TryInitOnCreate();
     virtual s32 Release();

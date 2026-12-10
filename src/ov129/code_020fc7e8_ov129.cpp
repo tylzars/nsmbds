@@ -20,7 +20,7 @@
 #include "ov129/code_020b8920_ov129.h"
 #include "ov129/code_020b9e04_ov129.h"
 
-static inline Unk020fc7e8Fn data_ov129_0211b22c_inline() {
+static inline BoardSceneFn data_ov129_0211b22c_inline() {
     return &BoardScene::StartQueueAdvance;
 }
 
@@ -403,109 +403,109 @@ s32 BoardScene::TryContinueVBlankWrite() {
     return 1;
 }
 
-static inline Unk020fc7e8Fn data_ov129_0211b284_inline() {
+static inline BoardSceneFn data_ov129_0211b284_inline() {
     return &BoardScene::StartPlacement;
 }
 
-static inline Unk020fc7e8Fn data_ov129_0211b27c_inline() {
+static inline BoardSceneFn data_ov129_0211b27c_inline() {
     return &BoardScene::AdvanceUntilCellTimersEnd;
 }
 
-static inline Unk020fc7e8Fn data_ov129_0211b274_inline() {
+static inline BoardSceneFn data_ov129_0211b274_inline() {
     return &BoardScene::AdvanceUntilPlayerCycleEnds;
 }
 
-static inline Unk020fc7e8Fn data_ov129_0211b26c_inline() {
+static inline BoardSceneFn data_ov129_0211b26c_inline() {
     return &BoardScene::EnterQueueSlideInState;
 }
 
-static inline Unk020fc7e8Fn data_ov129_0211b264_inline() {
+static inline BoardSceneFn data_ov129_0211b264_inline() {
     return &BoardScene::AdvanceQueueSlideIn;
 }
 
-static inline Unk020fc7e8Fn data_ov129_0211b25c_inline() {
+static inline BoardSceneFn data_ov129_0211b25c_inline() {
     return &BoardScene::EnterNextPlayerRelayState;
 }
 
-static inline Unk020fc7e8Fn data_ov129_0211b254_inline() {
+static inline BoardSceneFn data_ov129_0211b254_inline() {
     return &BoardScene::EnterNextPlayerState;
 }
 
-static inline Unk020fc7e8Fn data_ov129_0211b24c_inline() {
+static inline BoardSceneFn data_ov129_0211b24c_inline() {
     return &BoardScene::StartNextPlayer;
 }
 
-static inline Unk020fc7e8Fn data_ov129_0211b244_inline() {
+static inline BoardSceneFn data_ov129_0211b244_inline() {
     return &BoardScene::AdvanceQueueThenNextPlayer;
 }
 
-static inline Unk020fc7e8Fn data_ov129_0211b23c_inline() {
+static inline BoardSceneFn data_ov129_0211b23c_inline() {
     return &BoardScene::StartNextPlayer;
 }
 
-static inline Unk020fc7e8Fn data_ov129_0211b234_inline() {
+static inline BoardSceneFn data_ov129_0211b234_inline() {
     return &BoardScene::AdvanceNextPlayerTimer;
 }
 
-static inline Unk020fc7e8Fn data_ov129_0211b214_inline() {
+static inline BoardSceneFn data_ov129_0211b214_inline() {
     return &BoardScene::StartFinalRankMessage;
 }
 
-static inline Unk020fc7e8Fn data_ov129_0211b1b4_inline() {
+static inline BoardSceneFn data_ov129_0211b1b4_inline() {
     return &BoardScene::StartSortPieces;
 }
 
-static inline Unk020fc7e8Fn data_ov129_0211b1bc_inline() {
+static inline BoardSceneFn data_ov129_0211b1bc_inline() {
     return &BoardScene::NopHandler;
 }
 
-static inline Unk020fc7e8Fn data_ov129_0211b28c_inline() {
+static inline BoardSceneFn data_ov129_0211b28c_inline() {
     return &BoardScene::StartQueueAdvance;
 }
 
-static inline Unk020fc7e8Fn data_ov129_0211b20c_inline() {
+static inline BoardSceneFn data_ov129_0211b20c_inline() {
     return &BoardScene::EnterUntilPlayerCycleEndsState;
 }
 
-static inline Unk020fc7e8Fn data_ov129_0211b204_inline() {
+static inline BoardSceneFn data_ov129_0211b204_inline() {
     return &BoardScene::AdvancePlacement;
 }
 
-static inline Unk020fc7e8Fn data_ov129_0211b1fc_inline() {
+static inline BoardSceneFn data_ov129_0211b1fc_inline() {
     return &BoardScene::StartElimination;
 }
 
-static inline Unk020fc7e8Fn data_ov129_0211b1f4_inline() {
+static inline BoardSceneFn data_ov129_0211b1f4_inline() {
     return &BoardScene::StartQueueAdvance;
 }
 
-static inline Unk020fc7e8Fn data_ov129_0211b1ec_inline() {
+static inline BoardSceneFn data_ov129_0211b1ec_inline() {
     return &BoardScene::AdvanceElimination;
 }
 
-static inline Unk020fc7e8Fn data_ov129_0211b1c4_inline() {
+static inline BoardSceneFn data_ov129_0211b1c4_inline() {
     return &BoardScene::StartNonHighestPieceImages;
 }
 
 s32 data_ov129_0211b1dc[2] = {0x28, 0x2f};
 
-static inline Unk020fc7e8Fn data_ov129_0211b1d4_inline() {
+static inline BoardSceneFn data_ov129_0211b1d4_inline() {
     return &BoardScene::StartEnd;
 }
 
-static inline Unk020fc7e8Fn data_ov129_0211b1cc_inline() {
+static inline BoardSceneFn data_ov129_0211b1cc_inline() {
     return &BoardScene::AdvanceSortThenBlinkHighest;
 }
 
-static inline Unk020fc7e8Fn data_ov129_0211b1e4_inline() {
+static inline BoardSceneFn data_ov129_0211b1e4_inline() {
     return &BoardScene::StartEnd;
 }
 
-static inline Unk020fc7e8Fn data_ov129_0211b21c_inline() {
+static inline BoardSceneFn data_ov129_0211b21c_inline() {
     return &BoardScene::StartEnd;
 }
 
-static inline Unk020fc7e8Fn data_ov129_0211b224_inline() {
+static inline BoardSceneFn data_ov129_0211b224_inline() {
     return &BoardScene::AdvanceEndTimerThenRank;
 }
 

@@ -174,7 +174,7 @@ public:
     /* 3fb */ u8 pad_3fb[0x1];
 };
 
-class StraightQuadPlatform : public UnkStruct_021257d0 {
+class StraightQuadPlatform : public ThreePartQuadObject {
 public:
     StraightQuadPlatform() {}
     virtual ~StraightQuadPlatform() {}

@@ -19,7 +19,7 @@ ProcessKindRecord data_ov010_02125a58 = {{CreateHorizontalQuadMover, 0xa3, 0xca}
 
 inline AngleLine::~AngleLine() {}
 
-inline UnkStruct_021257d0::~UnkStruct_021257d0() {}
+inline ThreePartQuadObject::~ThreePartQuadObject() {}
 inline UnkStruct_021256bc::~UnkStruct_021256bc() {}
 
 Process *func_ov010_020dc5e0(void) {
@@ -124,7 +124,7 @@ BOOL HorizontalQuadMover::AdvanceMovingState(s32 funcArgument) {
 extern "C" const s16 gHorizontalQuadMoverMaxSpeeds[2] = {0x1000, 0x800};
 
 s32 HorizontalQuadMover::TryInitOnCreate() {
-    if (UnkStruct_021257d0::TryInitOnCreate() == 0) {
+    if (ThreePartQuadObject::TryInitOnCreate() == 0) {
         return 0;
     }
     u32 params = mUnk_08;

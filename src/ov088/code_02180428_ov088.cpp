@@ -28,7 +28,7 @@
 
 inline AngleLine::~AngleLine() {}
 
-inline UnkStruct_021257d0::~UnkStruct_021257d0() {}
+inline ThreePartQuadObject::~ThreePartQuadObject() {}
 inline UnkStruct_021256bc::~UnkStruct_021256bc() {}
 
 inline Vector::Vector() {}
@@ -170,7 +170,7 @@ void RiderStartedQuad::FlushBufferAndDrawAtRoundedPosition() {
 }
 
 s32 RiderStartedQuad::TryInitOnCreate() {
-    if (UnkStruct_021257d0::TryInitOnCreate() == 0) {
+    if (ThreePartQuadObject::TryInitOnCreate() == 0) {
         return FALSE;
     }
     mVerticalAcceleration = 0;

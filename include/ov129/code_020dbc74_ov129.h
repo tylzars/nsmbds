@@ -134,8 +134,8 @@ struct MultiDrop {
 };
 
 class MultiDropBinScene;
-typedef void (MultiDropBinScene::*Unk020dbc74Fn)(s32);
-typedef void (MultiDropBinScene::*Unk020dbc74FnB)();
+typedef void (MultiDropBinScene::*MultiDropBinSceneIndexFn)(s32);
+typedef void (MultiDropBinScene::*MultiDropBinSceneVoidNoArgFn)();
 
 #define PENALTY_REMOVAL_COUNT 2
 
@@ -296,9 +296,9 @@ extern const u8 gMultiActorSequenceImages[];
 extern const s32 gMultiSpinnerRowExtent[];
 extern const s32 gMultiSpinnerRowY[];
 extern const u16 gMultiActorSequenceFrameCounts[];
-extern Unk020dbc74Fn gMultiSpinnerStateAdvanceFuncs[];
-extern Unk020dbc74Fn gMultiBinStateAdvanceFuncs[];
-extern Unk020dbc74Fn gMultiActorStateAdvanceFuncs[];
-extern Unk020dbc74FnB gMultiGameStateAdvanceFuncs[];
-extern Unk020dbc74Fn gMultiDropStateAdvanceFuncs[];
+extern MultiDropBinSceneIndexFn gMultiSpinnerStateAdvanceFuncs[];
+extern MultiDropBinSceneIndexFn gMultiBinStateAdvanceFuncs[];
+extern MultiDropBinSceneIndexFn gMultiActorStateAdvanceFuncs[];
+extern MultiDropBinSceneVoidNoArgFn gMultiGameStateAdvanceFuncs[];
+extern MultiDropBinSceneIndexFn gMultiDropStateAdvanceFuncs[];
 void StartSoundSeqArcAndSetTrackPan(s32 a, s32 b, s32 c, s32 d);

@@ -719,9 +719,9 @@ public:
     /* 31 */ u8 pad_31[3];
 };
 
-class UnkStruct_021257d0 : public UnkStruct_021256bc {
+class ThreePartQuadObject : public UnkStruct_021256bc {
 public:
-    virtual ~UnkStruct_021257d0();
+    virtual ~ThreePartQuadObject();
     virtual s32 TryInitOnCreate();
     virtual s32 TryCreateModelsOrLocateTexture();
 

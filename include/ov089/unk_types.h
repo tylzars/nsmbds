@@ -26,7 +26,7 @@ typedef void (Seesaw::*Unk0217fbb4FnB)();
 typedef BOOL (WCannon::*Unk0217fd20Fn)();
 
 // FallingQuadPlatform: waits for an object of group 1 on its line, then falls and asks to end when out of bounds.
-class FallingQuadPlatform : public UnkStruct_021257d0 {
+class FallingQuadPlatform : public ThreePartQuadObject {
 public:
     FallingQuadPlatform() {}
     virtual ~FallingQuadPlatform() {}

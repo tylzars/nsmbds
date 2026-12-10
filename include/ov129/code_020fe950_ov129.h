@@ -8,7 +8,7 @@
 #include "main/code_020030d8.h"
 
 class BoardScene;
-typedef void (BoardScene::*Unk020fc7e8Fn)();
+typedef void (BoardScene::*BoardSceneFn)();
 
 #define BOARD_CELL_KIND_NON_HIGHEST_PIECE_IMAGE 4
 
@@ -109,7 +109,7 @@ public:
     BOOL IsBoardFull();
     BOOL IsPlayerWithoutPlacement(s32 a);
 
-    /* c0 */ Unk020fc7e8Fn mHandlerFunc;
+    /* c0 */ BoardSceneFn mHandlerFunc;
     /* c8 */ s32 mCurrentPlayer;
     /* cc */ s32 mUnk_cc;
     /* d0 */ s32 mPieceKindByPlayer[4];
