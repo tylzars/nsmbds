@@ -49,13 +49,13 @@ UnkStruct_021249ecD gJumpAnimationFile(0xd305);
 Character::Character() {}
 
 Character::~Character() {
-    func_0204430c(&gModelFile);
-    func_0204430c(&gJumpAnimationFile);
-    func_0204430c(&gAlternateJumpAnimationFile);
-    func_0204430c(&gRollJumpAnimationFile);
-    func_0204430c(&gWjmpAnimationFile);
-    func_0204430c(&gSdownAnimationFile);
-    func_0204430c(&gStruggleAnimationFile);
+    ReleaseFileReference(&gModelFile);
+    ReleaseFileReference(&gJumpAnimationFile);
+    ReleaseFileReference(&gAlternateJumpAnimationFile);
+    ReleaseFileReference(&gRollJumpAnimationFile);
+    ReleaseFileReference(&gWjmpAnimationFile);
+    ReleaseFileReference(&gSdownAnimationFile);
+    ReleaseFileReference(&gStruggleAnimationFile);
     gJumpAnimation = NULL;
     gAlternateJumpAnimation = NULL;
     gWjmpAnimation = NULL;
@@ -65,12 +65,12 @@ Character::~Character() {
 
 BOOL Character::TryInitModelAndAnimation() {
     NNSG3dResFileHeader *modelHeader = func_ov130_02124a00(&gModelFile);
-    gJumpAnimation = func_ov130_021249cc(&gJumpAnimationFile);
-    gAlternateJumpAnimation = func_ov130_021249cc(&gAlternateJumpAnimationFile);
-    gRollJumpAnimation = func_ov130_021249cc(&gRollJumpAnimationFile);
-    gWjmpAnimation = func_ov130_021249cc(&gWjmpAnimationFile);
-    gSdownAnimation = func_ov130_021249cc(&gSdownAnimationFile);
-    gStruggleAnimation = func_ov130_021249cc(&gStruggleAnimationFile);
+    gJumpAnimation = AcquireFileHeader(&gJumpAnimationFile);
+    gAlternateJumpAnimation = AcquireFileHeader(&gAlternateJumpAnimationFile);
+    gRollJumpAnimation = AcquireFileHeader(&gRollJumpAnimationFile);
+    gWjmpAnimation = AcquireFileHeader(&gWjmpAnimationFile);
+    gSdownAnimation = AcquireFileHeader(&gSdownAnimationFile);
+    gStruggleAnimation = AcquireFileHeader(&gStruggleAnimationFile);
     if (!mModelAndAnimation.TryInitModelAndAnm(modelHeader, gJumpAnimation, 0, 0, 0)) {
         return FALSE;
     }

@@ -121,7 +121,7 @@ BOOL RLift::AdvanceNormalState() {
 
 s32 RLift::DrawObject() {
     func_02044814(&data_0208b6e8, mPos.x, mPos.y, mPos.z);
-    func_0204485c(&data_0208b6e8, mRotation.mAngleZ);
+    ConcatRotationMatrixZ(&data_0208b6e8, mRotation.mAngleZ);
     mRLiftNsbmd.mDrawMatrix = data_0208b6e8;
     mRLiftNsbmd.DrawWithScale(&mScale);
     return TRUE;

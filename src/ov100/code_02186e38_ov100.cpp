@@ -44,7 +44,7 @@ s32 TriLift::TryInitOnCreate() {
 s32 TriLift::DrawObject() {
     if (mScaleState != 0) {
         func_02044814(&data_0208b6e8, mPos.x, mPos.y, mPos.z);
-        func_0204485c(&data_0208b6e8, mRotation.mAngleZ + 0x8000);
+        ConcatRotationMatrixZ(&data_0208b6e8, mRotation.mAngleZ + 0x8000);
         mTriLiftNsbmd.mDrawMatrix = data_0208b6e8;
         mTriLiftNsbmd.DrawWithScale(&mScale);
     }

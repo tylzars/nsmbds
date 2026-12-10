@@ -35,9 +35,9 @@ struct Unk020ead90B {
     /* 13 */ u8 pad_13[0x1];
 };
 
-class UnkStruct_020ead90;
-typedef void (UnkStruct_020ead90::*Unk020ead90Fn)(s32);
-typedef void (UnkStruct_020ead90::*Unk020ead90FnB)();
+class MultiPairScene;
+typedef void (MultiPairScene::*Unk020ead90Fn)(s32);
+typedef void (MultiPairScene::*Unk020ead90FnB)();
 
 extern Unk020ead90Fn gMultiPairCardStateAdvanceFuncs[];
 extern Unk020ead90FnB gMultiPairResultStepAdvanceFuncs[];
@@ -53,10 +53,10 @@ extern u16 gMultiCardImageShownFrames[];
 extern u16 *gMultiCardSlotTables[];
 extern u16 gMultiCardImageIndices[];
 
-class UnkStruct_020ead90 : public UnkStruct_020b979c {
+class MultiPairScene : public UnkStruct_020b979c {
 public:
-    UnkStruct_020ead90() {}
-    virtual ~UnkStruct_020ead90();
+    MultiPairScene() {}
+    virtual ~MultiPairScene();
     virtual s32 TryInitOnCreate();
     void EnterResultWhenAllPairsMatched();
     void ResolveOpenedPair();

@@ -14,7 +14,7 @@ public:
     BOOL TryLocateNLiftLineTexture();
     void DrawQuadAtPosition(Vector *a, s32 b, s32 c);
 
-    /* 00 */ UnkStruct_02018b68 mUnk_00;
+    /* 00 */ TextureHolder mUnk_00;
     /* 08 */ TextureParams mUnk_08;
 };
 

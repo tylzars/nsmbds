@@ -786,7 +786,7 @@ __sinit_code_020bdcec.cpp kind:function(arm,size=0x120) addr:0x020c4d64 local
 .p__sinit_code_020ba98c.cpp kind:data(word) addr:0x020c4e9c local
 .p__sinit_code_020bdcec.cpp kind:data(word) addr:0x020c4ea0 local
 data_ov000_020c4ec0 kind:data(any) addr:0x020c4ec0
-data_ov000_020c4ec4 kind:data(any) addr:0x020c4ec4
+gSignByDirection kind:data(any) addr:0x020c4ec4
 data_ov000_020c4ec8 kind:data(any) addr:0x020c4ec8
 data_ov000_020c4ecc kind:data(any) addr:0x020c4ecc
 data_ov000_020c4ed0 kind:data(any) addr:0x020c4ed0
@@ -1389,7 +1389,7 @@ data_ov000_020cad28 kind:bss addr:0x020cad28
 data_ov000_020cad2c kind:bss addr:0x020cad2c
 data_ov000_020cad30 kind:bss addr:0x020cad30
 data_ov000_020cad34 kind:bss addr:0x020cad34
-data_ov000_020cad38 kind:bss addr:0x020cad38
+gTileImageFileBuffer kind:bss addr:0x020cad38
 gPaletteCycleTable kind:bss addr:0x020cad3c
 gTileMapView kind:bss addr:0x020cad40
 data_ov000_020cad44 kind:bss addr:0x020cad44
@@ -1420,7 +1420,7 @@ data_ov000_020cadec kind:bss addr:0x020cadec
 data_ov000_020cadf4 kind:bss addr:0x020cadf4
 data_ov000_020cadfc kind:bss addr:0x020cadfc
 data_ov000_020cae04 kind:bss addr:0x020cae04
-data_ov000_020cae0c kind:bss addr:0x020cae0c
+gSurfaceHeights kind:bss addr:0x020cae0c
 data_ov000_020cae14 kind:bss addr:0x020cae14
 gViewLeft kind:bss addr:0x020cae1c
 gZoomFactorMax kind:bss addr:0x020cae24

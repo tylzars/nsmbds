@@ -107,7 +107,7 @@ _ZN18SubScreenAnimation14ResetAnimationEv kind:function(arm,size=0xac) addr:0x02
 _ZN18SubScreenAnimation13DrawSubScreenEv kind:function(arm,size=0xb8) addr:0x02003e20
 _ZN18SubScreenAnimation15UpdateSubScreenEv kind:function(arm,size=0x64) addr:0x02003ed8
 _ZN18SubScreenAnimation13LoadSubScreenEv kind:function(arm,size=0x260) addr:0x02003f3c
-_Z13func_0200419ciPvihhitS_hii kind:function(arm,size=0x80) addr:0x0200419c
+_Z26AddSubOamEntriesAtEntryPosiPvihhitS_hii kind:function(arm,size=0x80) addr:0x0200419c
 _Z27AddMainOamEntriesAtEntryPosiPvihhitS_hii kind:function(arm,size=0x80) addr:0x0200421c
 _Z13func_0200429cP12Unk02003bf8Di kind:function(arm,size=0x3c) addr:0x0200429c
 _Z13func_020042d8P12Unk02003bf8BS0_iP11PlaneVectortiihi kind:function(arm,size=0x28c) addr:0x020042d8
@@ -840,12 +840,12 @@ _Z18FreeAndSetTextDataPv kind:function(thumb,size=0x1c) addr:0x02018aa4
 _Z17InitTextRenderingv kind:function(thumb,size=0x5c) addr:0x02018ac0
 _Z22UnloadEntryArchiveSlotv kind:function(arm,size=0x24) addr:0x02018b1c
 _Z20LoadEntryArchiveSlotv kind:function(arm,size=0x28) addr:0x02018b40
-_ZN18UnkStruct_02018b6818TryReadPaletteBaseEPjj kind:function(arm,size=0x30) addr:0x02018b68
-_ZN18UnkStruct_02018b6817TryReadImageParamEPjj kind:function(arm,size=0x30) addr:0x02018b98
-_ZN18UnkStruct_02018b6813LocateTextureEP19NNSG3dResFileHeader kind:function(arm,size=0x34) addr:0x02018bc8
-_ZN18UnkStruct_02018b68D0Ev kind:function(arm,size=0x20) addr:0x02018bfc
-_ZN18UnkStruct_02018b68D1Ev kind:function(arm,size=0x10) addr:0x02018c1c
-_ZN18UnkStruct_02018b68C1Ev kind:function(arm,size=0x10) addr:0x02018c2c
+_ZN13TextureHolder18TryReadPaletteBaseEPjj kind:function(arm,size=0x30) addr:0x02018b68
+_ZN13TextureHolder17TryReadImageParamEPjj kind:function(arm,size=0x30) addr:0x02018b98
+_ZN13TextureHolder13LocateTextureEP19NNSG3dResFileHeader kind:function(arm,size=0x34) addr:0x02018bc8
+_ZN13TextureHolderD0Ev kind:function(arm,size=0x20) addr:0x02018bfc
+_ZN13TextureHolderD1Ev kind:function(arm,size=0x10) addr:0x02018c1c
+_ZN13TextureHolderC1Ev kind:function(arm,size=0x10) addr:0x02018c2c
 _ZN15AnimationHolder13SetFrameIndexEi kind:function(arm,size=0x18) addr:0x02018c3c
 _ZN15AnimationHolder21AdvanceAnimationFrameEv kind:function(arm,size=0x20) addr:0x02018c54
 _ZN15AnimationHolder14StartAnimationEijit kind:function(arm,size=0x80) addr:0x02018c74
@@ -1725,7 +1725,7 @@ v2$2390 kind:data(word[28]) addr:0x0203c244 local
 _ZTV9TextPanel kind:data(any) addr:0x0203c2d4
 gRenderedTextIndex kind:data(byte[2]) addr:0x0203c30c
 gGlyphWidthTable kind:data(word[97]) addr:0x0203c310
-_ZTV18UnkStruct_02018b68 kind:data(any) addr:0x0203c494
+_ZTV13TextureHolder kind:data(any) addr:0x0203c494
 _ZTV18UnkStruct_02018f28 kind:data(any) addr:0x0203c4a4
 _ZTV18UnkStruct_02019bc8 kind:data(any) addr:0x0203c4b4
 _ZTV15AnimationHolder kind:data(any) addr:0x0203c4c4

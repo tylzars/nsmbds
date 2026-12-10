@@ -145,7 +145,7 @@ void UnkStruct_020ba4b8::EnterFadeInThenFinish() {
 }
 
 void UnkStruct_020ba4b8::AdvanceFadeInThenFinish() {
-    UnkStruct_020b9698 *liveScene = gLiveScene;
+    LiveScene *liveScene = gLiveScene;
     if (DoAllPlayersHaveSyncBit() != 0) {
         data_0208b614->StartFadeIn(30, 0);
         RemoveButtonsOfKind(47);
@@ -191,7 +191,7 @@ void UnkStruct_020ba4b8::EnterKindThenFinishAfterTimer() {
 }
 
 void UnkStruct_020ba4b8::AdvanceFinishAfterTimer() {
-    UnkStruct_020b9698 *liveScene = gLiveScene;
+    LiveScene *liveScene = gLiveScene;
     if (DoAllPlayersHaveSyncBit() != 0) {
         RemoveButtonsOfKind(47);
         liveScene->ResetWithStartCode(mState);
@@ -224,7 +224,7 @@ void UnkStruct_020ba4b8::EnterTimerThenFadeOut() {
 }
 
 void UnkStruct_020ba4b8::AdvanceFadeOutThenFinish() {
-    UnkStruct_020b9698 *liveScene = gLiveScene;
+    LiveScene *liveScene = gLiveScene;
     if (data_0208b614->IsFaded() != 0) {
         if (TryLatchSceneAllowsFinish() == 0) {
             return;
@@ -450,7 +450,7 @@ void UnkStruct_020ba4b8::AdvanceTimerToFinishAndClearByte() {
 }
 
 void UnkStruct_020ba4b8::AdvanceStoreBytesThenFinish() {
-    UnkStruct_020b9698 *liveScene = gLiveScene;
+    LiveScene *liveScene = gLiveScene;
     s32 i;
     if (DoAllPlayersHaveSyncBit() != 0) {
         for (i = 0; i < 4; i++) {
@@ -506,7 +506,7 @@ void UnkStruct_020ba4b8::AdvanceStoreBytesThenFinish() {
 }
 
 void UnkStruct_020ba4b8::AdvanceFinishAfterTimerClearByte() {
-    UnkStruct_020b9698 *liveScene = gLiveScene;
+    LiveScene *liveScene = gLiveScene;
     if (DoAllPlayersHaveSyncBit() != 0) {
         RemoveButtonsOfKind(47);
         liveScene->ResetWithStartCode(mState);

@@ -406,7 +406,7 @@ s32 ScrollingQuadGrid::TryInitOnCreate() {
     if (mKind <= 1) {
         s32 v4 = gCurrentSlot;
         data_ov000_020cadac[v4] = 0;
-        data_ov000_020cae0c[v4] = 0;
+        gSurfaceHeights[v4] = 0;
         mTextureCoordEnd.mX = mTextureCoordEnd.mX << 1;
         mTextureCoordEnd.mY = mTextureCoordEnd.mY << 1;
     }
@@ -547,7 +547,7 @@ BOOL ScrollingQuadGrid::AdvanceNormalState() {
     if (mKind <= 1) {
         s32 v1 = gCurrentSlot;
         data_ov000_020cadac[v1] = 0;
-        data_ov000_020cae0c[v1] = 0;
+        gSurfaceHeights[v1] = 0;
     }
     return 1;
 }
@@ -566,7 +566,7 @@ s32 ScrollingQuadGrid::DrawObject() {
     if ((!(u8) (gExecuteBlockedMask & 4) && gMenuOpen == 0) || (u8) (data_ov000_020ca880 & 8)) {
         AdvanceScroll();
     }
-    G3_LoadMtx43(&data_02085b20);
+    G3_LoadMtx43(&gViewMatrix);
     s32 v2 = v1.x + mDrawOffset.mX;
     s32 v3 = mDrawPos.z;
     s32 v4 = v1.y + mDrawOffset.mY;

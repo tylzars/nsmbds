@@ -4,7 +4,7 @@
 #include "code_02060eb0.h"
 
 u32 GX_GetSizeOfTexPltt(void) {
-    return GX_GetSizeOfX_(data_02094248.mUnk_0a);
+    return GX_GetSizeOfX_(gVramBankMasks.mUnk_0a);
 }
 
 u32 GX_HBlankIntr(s32 a) {

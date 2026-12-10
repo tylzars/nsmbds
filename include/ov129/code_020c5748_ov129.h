@@ -25,7 +25,7 @@ extern u16 gMultiRibbonTexPlttColors[16];
 #define TOKEN_SCENE_STATE_END_TIMER 2
 #define TOKEN_SCENE_STATE_COUNT_DOWN_AFTER_END 3
 
-class MultiTokenScene : public UnkStruct_020b9698 {
+class MultiTokenScene : public LiveScene {
 public:
     MultiTokenScene() {}
     virtual ~MultiTokenScene();

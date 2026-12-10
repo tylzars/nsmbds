@@ -15,7 +15,7 @@ void TP_SetCalibrateParam(TPCalibrateParam *param) {
     s32 d;
 
     if (param == 0) {
-        data_02096178.mUnk_30 = 0;
+        gTouchPanelState.mUnk_30 = 0;
         return;
     }
     b = OS_DisableInterrupts();
@@ -24,33 +24,33 @@ void TP_SetCalibrateParam(TPCalibrateParam *param) {
         reg_CP_DIVCNT = 0;
         reg_CP_DIV_NUMER_L = 0x10000000;
         reg_CP_DIV_DENOM = (u32) c;
-        data_02096178.mUnk_18.mUnk_00 = param->mX0;
-        data_02096178.mUnk_18.mUnk_04 = param->mXDotSize;
+        gTouchPanelState.mUnk_18.mUnk_00 = param->mX0;
+        gTouchPanelState.mUnk_18.mUnk_04 = param->mXDotSize;
         while (reg_CP_DIVCNT & REG_CP_DIVCNT_BUSY_MASK) {
         }
-        data_02096178.mUnk_18.mUnk_08 = reg_CP_DIV_RESULT_L;
+        gTouchPanelState.mUnk_18.mUnk_08 = reg_CP_DIV_RESULT_L;
     } else {
-        data_02096178.mUnk_18.mUnk_00 = 0;
-        data_02096178.mUnk_18.mUnk_04 = 0;
-        data_02096178.mUnk_18.mUnk_08 = 0;
+        gTouchPanelState.mUnk_18.mUnk_00 = 0;
+        gTouchPanelState.mUnk_18.mUnk_04 = 0;
+        gTouchPanelState.mUnk_18.mUnk_08 = 0;
     }
     d = param->mYDotSize;
     if (d != 0) {
         reg_CP_DIVCNT = 0;
         reg_CP_DIV_NUMER_L = 0x10000000;
         reg_CP_DIV_DENOM = (u32) d;
-        data_02096178.mUnk_18.mUnk_0c = param->mY0;
-        data_02096178.mUnk_18.mUnk_10 = param->mYDotSize;
+        gTouchPanelState.mUnk_18.mUnk_0c = param->mY0;
+        gTouchPanelState.mUnk_18.mUnk_10 = param->mYDotSize;
         while (reg_CP_DIVCNT & REG_CP_DIVCNT_BUSY_MASK) {
         }
-        data_02096178.mUnk_18.mUnk_14 = reg_CP_DIV_RESULT_L;
+        gTouchPanelState.mUnk_18.mUnk_14 = reg_CP_DIV_RESULT_L;
     } else {
-        data_02096178.mUnk_18.mUnk_0c = 0;
-        data_02096178.mUnk_18.mUnk_10 = 0;
-        data_02096178.mUnk_18.mUnk_14 = 0;
+        gTouchPanelState.mUnk_18.mUnk_0c = 0;
+        gTouchPanelState.mUnk_18.mUnk_10 = 0;
+        gTouchPanelState.mUnk_18.mUnk_14 = 0;
     }
     OS_RestoreInterrupts(b);
-    data_02096178.mUnk_30 = 1;
+    gTouchPanelState.mUnk_30 = 1;
 }
 
 void TP_RequestAutoSamplingStartAsync(u32 vcount, u32 frequence, TPData *samplingBufs, u32 bufSize) {
@@ -58,12 +58,12 @@ void TP_RequestAutoSamplingStartAsync(u32 vcount, u32 frequence, TPData *samplin
     u32 f;
     u32 g;
 
-    data_02096178.mUnk_10 = samplingBufs;
-    data_02096178.mUnk_0c = 0;
-    data_02096178.mUnk_0e = frequence;
-    data_02096178.mUnk_14 = bufSize;
+    gTouchPanelState.mUnk_10 = samplingBufs;
+    gTouchPanelState.mUnk_0c = 0;
+    gTouchPanelState.mUnk_0e = frequence;
+    gTouchPanelState.mUnk_14 = bufSize;
     for (g = 0; g < bufSize; g++) {
-        data_02096178.mUnk_10[g].mTouch = 0;
+        gTouchPanelState.mUnk_10[g].mTouch = 0;
     }
     e = OS_DisableInterrupts();
     if (PXI_SendWordByFifo(6, (frequence & 0xff) | 0x02000100, 0) < 0) {
@@ -77,17 +77,17 @@ void TP_RequestAutoSamplingStartAsync(u32 vcount, u32 frequence, TPData *samplin
     }
     if ((u8) f == 0) {
         OS_RestoreInterrupts(e);
-        data_02096178.mUnk_34 |= 2;
-        if (data_02096178.mUnk_00 != 0) {
-            data_02096178.mUnk_00(1, 4, 0);
+        gTouchPanelState.mUnk_34 |= 2;
+        if (gTouchPanelState.mUnk_00 != 0) {
+            gTouchPanelState.mUnk_00(1, 4, 0);
         }
     } else {
-        data_02096178.mUnk_36 |= 2;
-        data_02096178.mUnk_34 &= ~2;
+        gTouchPanelState.mUnk_36 |= 2;
+        gTouchPanelState.mUnk_34 &= ~2;
         OS_RestoreInterrupts(e);
     }
 }
 
 u32 TP_GetLatestIndexInAuto(void) {
-    return data_02096178.mUnk_0c;
+    return gTouchPanelState.mUnk_0c;
 }

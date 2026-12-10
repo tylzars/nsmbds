@@ -20,7 +20,7 @@
 #include "code_02044cc8.h"
 
 static inline s8 *func_ov098_0218748c_inline(s16 i) {
-    return &data_ov000_020c4ec4[i];
+    return &gSignByDirection[i];
 }
 
 inline Vector::Vector() {}
@@ -399,10 +399,10 @@ s32 UnkStruct_02189604::TryInitOnCreate() {
     if (TryCreateFittedHeap(0x40, data_0208b720) == 0) {
         return FALSE;
     }
-    func_0205a2d8(mModel.mModelResource, 1, 0x80);
-    func_0205a2d8(mModel.mModelResource, 1, 0x400);
-    func_0205a2d8(mIHatenaBlockNsbmd.mModelResource, 1, 0x80);
-    func_0205a2d8(mIHatenaBlockNsbmd.mModelResource, 1, 0x400);
+    CombineOrClearAllMaterialFlags(mModel.mModelResource, 1, 0x80);
+    CombineOrClearAllMaterialFlags(mModel.mModelResource, 1, 0x400);
+    CombineOrClearAllMaterialFlags(mIHatenaBlockNsbmd.mModelResource, 1, 0x80);
+    CombineOrClearAllMaterialFlags(mIHatenaBlockNsbmd.mModelResource, 1, 0x400);
     mScale.x = 0x1000;
     mScale.y = 0x1000;
     mScale.z = 0x1000;

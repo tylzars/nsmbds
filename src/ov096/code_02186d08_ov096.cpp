@@ -130,7 +130,7 @@ BOOL Barrel::AdvanceLowerState(s32 a) {
                 mPos.y = lowerLimit;
                 mVelocity.y = 0;
                 mVelocityYDecreasePerCall = 0x80;
-                Vector surfacePos(mPos.x, data_ov000_020cae0c[gCurrentSlot], 0x80000);
+                Vector surfacePos(mPos.x, gSurfaceHeights[gCurrentSlot], 0x80000);
                 surfacePos.y = surfacePos.y - 0x8000;
                 StartSoundId(SE_OBJ_SPRAY, &mPos);
                 AddSurfaceRipple(mPos.x, 2);
@@ -264,7 +264,7 @@ BOOL Barrel::AdvanceRiseUntilSurfaceThenBob(s32 a) {
             }
             if (mPos.y > mSurfaceY) {
                 SetCurrentFunc(&Barrel::AdvanceBobByImpactDepth, 0);
-                Vector surfacePos(mPos.x, data_ov000_020cae0c[gCurrentSlot], 0x80000);
+                Vector surfacePos(mPos.x, gSurfaceHeights[gCurrentSlot], 0x80000);
                 surfacePos.y = surfacePos.y - 0x8000;
                 StartSoundId(SE_OBJ_SPRAY, &mPos);
                 AddSurfaceRipple(mPos.x, 2);
@@ -291,7 +291,7 @@ BOOL Barrel::AdvanceRiseThenSinkNearSurface(s32 a) {
         }
         if (mPos.y > mSurfaceY) {
             SetCurrentFunc(&Barrel::AdvanceBobByImpactDepth, 0);
-            Vector surfacePos(mPos.x, data_ov000_020cae0c[gCurrentSlot], 0x80000);
+            Vector surfacePos(mPos.x, gSurfaceHeights[gCurrentSlot], 0x80000);
             surfacePos.y = surfacePos.y - 0x8000;
             StartSoundId(SE_OBJ_SPRAY, &mPos);
             AddSurfaceRipple(mPos.x, 2);
@@ -345,7 +345,7 @@ BOOL Barrel::AdvanceBobByImpactDepth(s32 a) {
 }
 
 BOOL Barrel::AdvanceNormalState() {
-    mSurfaceY = data_ov000_020cae0c[gCurrentSlot];
+    mSurfaceY = gSurfaceHeights[gCurrentSlot];
     (this->*mCurrentFunc)(0);
     if (mFirstSpinTimer != 0) {
         mFirstSpinTimer = mFirstSpinTimer - 1;
@@ -441,7 +441,7 @@ s32 Barrel::TryInitOnCreate() {
     mRotation.mAngleX = 0x4000;
     mRotation.mAngleZ = 0x4000;
     mPos.z = 0x60000;
-    mSurfaceY = data_ov000_020cae0c[gCurrentSlot];
+    mSurfaceY = gSurfaceHeights[gCurrentSlot];
     mLine.SetupFromArgs(this, 0, 0x10000, 0x4000, 0x1c000, -0x1c000, 0, 0, 0);
     mLine.mLineFlags = 6;
     mLine.AddToList();

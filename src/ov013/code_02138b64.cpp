@@ -477,7 +477,7 @@ s32 Koopafire::DrawObject() {
     Rotation drawAngles = mRotation;
     func_02044814(&data_0208b6e8, drawPos.x, drawPos.y, drawPos.z);
     func_02044888(&data_0208b6e8, drawAngles.mAngleY);
-    func_0204485c(&data_0208b6e8, drawAngles.mAngleZ);
+    ConcatRotationMatrixZ(&data_0208b6e8, drawAngles.mAngleZ);
     mModel.mDrawMatrix = data_0208b6e8;
     NNS_G3dMdlSetMdlPolygonIDAll(mModel.mModelResource, mPolygonIdOffset + 5);
     mModel.DrawWithScale(&mScale);

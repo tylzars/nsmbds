@@ -13,7 +13,7 @@ extern u16 gSecondMaxParticles;
 extern u32 *gEmitterPool;
 extern u32 gEmitterPoolCursor;
 extern LoadedFile *data_0208b518;
-extern Unk0204f4e0M *gActiveEmitterManager;
+extern SPLManager *gActiveEmitterManager;
 extern u32 gEmitterPoolEnd;
 extern Unk02021d78C *gEmitterManagers;
 extern LoadedFile *gEmitterResourceFile;

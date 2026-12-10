@@ -688,7 +688,7 @@ miss:
         BombheiFn paramVelocityFunc = func_ov042_0214bcec_inline26();
         BOOL isParamVelocity = mCurrentFunc == paramVelocityFunc;
         if (isParamVelocity) {
-            sideValue = data_ov000_020c4ec4[mFacing ^ 1];
+            sideValue = gSignByDirection[mFacing ^ 1];
             mMainTileContact.RefreshSideContactFlags((u32 *) &sideValue, 0);
         }
         mVelocity.x = 0;
@@ -778,7 +778,7 @@ s32 Bombhei::DrawObject() {
     func_02044814(&data_0208b6e8, drawPosition.x, drawPosition.y, drawPosition.z);
     func_02044888(&data_0208b6e8, drawAngles.mAngleY);
     ConcatTranslationMatrix(&data_0208b6e8, 0, 0x6000, 0);
-    func_020448b4(&data_0208b6e8, drawAngles.mAngleX);
+    ConcatRotationMatrixX(&data_0208b6e8, drawAngles.mAngleX);
     ConcatTranslationMatrix(&data_0208b6e8, 0, -0x6000, 0);
     mBombheiNsbmdAndNsbca.mDrawMatrix = data_0208b6e8;
     u16 fuseRemaining = mFuseTimer;
@@ -838,7 +838,7 @@ void Bombhei::ReactToProjectile() {
     mLastPlayerSlot = mOwnerSlot;
     mFacing = mContactSide;
     mRotation.mAngleY = data_ov000_020c4ec8[mFacing];
-    mVelocity.x = data_ov000_020c4ec4[mFacing] << 11;
+    mVelocity.x = gSignByDirection[mFacing] << 11;
     mVelocity.y = 0x1800;
     mTargetVelocity.x = 0;
     SetCurrentFunc(func_ov042_0214bcec_inline33(), 0);

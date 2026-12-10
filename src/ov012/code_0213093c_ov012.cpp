@@ -120,9 +120,9 @@ s32 Yajirusi::DrawObject() {
     CallWrapPositionFunc(&a, &b, 1);
     func_02044814(&data_0208b6e8, a.x, a.y, a.z);
     func_02044888(&data_0208b6e8, b.mAngleY);
-    func_020448b4(&data_0208b6e8, b.mAngleX);
+    ConcatRotationMatrixX(&data_0208b6e8, b.mAngleX);
     ConcatTranslationMatrix(&data_0208b6e8, 0, mRotationOffset.mY, 0);
-    func_0204485c(&data_0208b6e8, b.mAngleZ);
+    ConcatRotationMatrixZ(&data_0208b6e8, b.mAngleZ);
     ConcatTranslationMatrix(&data_0208b6e8, 0, -mRotationOffset.mY, 0);
     mModel.mDrawMatrix = data_0208b6e8;
     mModel.DrawWithScale(&mDrawScale);

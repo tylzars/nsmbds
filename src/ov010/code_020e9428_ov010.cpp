@@ -21,7 +21,7 @@ void RiderPlatform::FlushAndDraw() {
     roundedPos.x &= -0x1000;
     roundedPos.y &= -0x1000;
     NNS_G3dGeFlushBuffer();
-    G3_LoadMtx43(&data_02085b20);
+    G3_LoadMtx43(&gViewMatrix);
     mThreePartQuad.DrawQuadsOfLength(&roundedPos, &mDrawOffset, mLength, mRotation.mAngleZ);
 }
 

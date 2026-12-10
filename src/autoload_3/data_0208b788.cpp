@@ -40,7 +40,7 @@ u32 data_0208b800;
 u32 data_0208b810;
 s32 data_0208b824;
 void *data_0208b7b0;
-Unk0208b7c4 *data_0208b7c4;
+Unk0208b7c4 *gBlockSession;
 u32 (*data_0208b804)(void *a, void *b);
 u32 data_0208b828;
 s32 data_0208b7c8;

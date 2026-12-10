@@ -103,7 +103,7 @@ BOOL ObjCork::AdvanceNormalState() {
 
 s32 ObjCork::DrawObject() {
     func_02044814(&data_0208b6e8, mPos.x, mPos.y, mPos.z);
-    func_020448b4(&data_0208b6e8, mRotation.mAngleX);
+    ConcatRotationMatrixX(&data_0208b6e8, mRotation.mAngleX);
     mObjCorkNsbmd.mDrawMatrix = data_0208b6e8;
     mObjCorkNsbmd.DrawWithScale(&mScale);
     return TRUE;

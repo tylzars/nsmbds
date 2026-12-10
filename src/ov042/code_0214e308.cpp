@@ -335,14 +335,14 @@ BOOL Togezo::AdvanceRollAndReflect() {
                     mFlaggedTileEntrancesRemaining = mFlaggedTileEntrancesRemaining - 1;
                 }
                 if ((mMainTileContact.mContactFlags & TILE_CONTACT_TOP_MASK) == 0) {
-                    mPos.y = data_ov000_020cae0c[gCurrentSlot] - 0x6000;
+                    mPos.y = gSurfaceHeights[gCurrentSlot] - 0x6000;
                 }
             }
             mSpeedPerCall = 0x80;
             mVerticalTarget = 0x1800;
         } else {
             if (mFlaggedTileEntrancesRemaining == 0 && (mMainTileContact.mContactFlags & TILE_CONTACT_TOP_MASK) == 0) {
-                mPos.y = data_ov000_020cae0c[gCurrentSlot] - 0x6000;
+                mPos.y = gSurfaceHeights[gCurrentSlot] - 0x6000;
             }
             mSpeedPerCall = 0;
             mVerticalTarget = -0x3000;
@@ -875,14 +875,14 @@ BOOL Togezo::AdvanceRotatePitchDown() {
                     mFlaggedTileEntrancesRemaining = mFlaggedTileEntrancesRemaining - 1;
                 }
                 if ((mMainTileContact.mContactFlags & TILE_CONTACT_TOP_MASK) == 0) {
-                    mPos.y = data_ov000_020cae0c[gCurrentSlot] - 0x6000;
+                    mPos.y = gSurfaceHeights[gCurrentSlot] - 0x6000;
                 }
             }
             mSpeedPerCall = 0x60;
             mVerticalTarget = 0x1800;
         } else {
             if (mFlaggedTileEntrancesRemaining == 0 && (mMainTileContact.mContactFlags & TILE_CONTACT_TOP_MASK) == 0) {
-                mPos.y = data_ov000_020cae0c[gCurrentSlot] - 0x6000;
+                mPos.y = gSurfaceHeights[gCurrentSlot] - 0x6000;
             }
             mSpeedPerCall = 0;
             mVerticalTarget = -0x4000;
@@ -969,7 +969,7 @@ s32 Togezo::TryInitOnCreate() {
     mBoundsOffset.mY = 8;
     mViewBoundsSize.mX = 16;
     mViewBoundsSize.mY = 16;
-    mUnk_614 = data_ov000_020cae0c[gCurrentSlot];
+    mUnk_614 = gSurfaceHeights[gCurrentSlot];
     if (mModelKind == 4) {
         mColliderParams.mOffsetX = gColliderParams.mOffsetX;
         mColliderParams.mOffsetY = gColliderParams.mOffsetY;
@@ -1093,7 +1093,7 @@ BOOL Togezo::AdvanceNormalState() {
     if (isCarriedFunc == 0) {
         RequestEndIfOutOfBounds(0);
     }
-    mUnk_614 = data_ov000_020cae0c[gCurrentSlot];
+    mUnk_614 = gSurfaceHeights[gCurrentSlot];
     return 1;
 }
 
@@ -1200,17 +1200,17 @@ s32 Togezo::DrawObject() {
         drawPos.y = drawPos.y + 0x6000;
         func_02044814(&data_0208b6e8, drawPos.x, drawPos.y, drawPos.z);
         func_02044888(&data_0208b6e8, drawAngles.mAngleY);
-        func_0204485c(&data_0208b6e8, drawAngles.mAngleZ);
-        func_020448b4(&data_0208b6e8, drawAngles.mAngleX);
+        ConcatRotationMatrixZ(&data_0208b6e8, drawAngles.mAngleZ);
+        ConcatRotationMatrixX(&data_0208b6e8, drawAngles.mAngleX);
         mPaipoNsbmd.mDrawMatrix = data_0208b6e8;
         mPaipoNsbmd.DrawWithScale(&mDrawScale);
     } else {
         drawPos.y = drawPos.y - 0x1000;
         func_02044814(&data_0208b6e8, drawPos.x, drawPos.y, drawPos.z);
         func_02044888(&data_0208b6e8, drawAngles.mAngleY);
-        func_0204485c(&data_0208b6e8, drawAngles.mAngleZ);
+        ConcatRotationMatrixZ(&data_0208b6e8, drawAngles.mAngleZ);
         ConcatTranslationMatrix(&data_0208b6e8, 0, 0x6000, 0);
-        func_020448b4(&data_0208b6e8, drawAngles.mAngleX);
+        ConcatRotationMatrixX(&data_0208b6e8, drawAngles.mAngleX);
         ConcatTranslationMatrix(&data_0208b6e8, 0, -0x6000, 0);
         if (mModelKind == 0 || mModelKind == 4) {
             mTogezoNsbmdAndNsbca.mDrawMatrix = data_0208b6e8;
@@ -1232,9 +1232,9 @@ s32 Togezo::DrawObject() {
             if (isWrapped != 0) {
                 func_02044814(&data_0208b6e8, drawPos.x, drawPos.y, drawPos.z);
                 func_02044888(&data_0208b6e8, drawAngles.mAngleY);
-                func_0204485c(&data_0208b6e8, drawAngles.mAngleZ);
+                ConcatRotationMatrixZ(&data_0208b6e8, drawAngles.mAngleZ);
                 ConcatTranslationMatrix(&data_0208b6e8, 0, 0x6000, 0);
-                func_020448b4(&data_0208b6e8, drawAngles.mAngleX);
+                ConcatRotationMatrixX(&data_0208b6e8, drawAngles.mAngleX);
                 ConcatTranslationMatrix(&data_0208b6e8, 0, -0x6000, 0);
                 if (mModelKind == 0 || mModelKind == 4) {
                     mTogezoNsbmdAndNsbca.mDrawMatrix = data_0208b6e8;

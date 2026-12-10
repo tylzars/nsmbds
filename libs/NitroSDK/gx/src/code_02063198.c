@@ -4,8 +4,8 @@
 #include "code_02062530.h"
 
 void GXS_LoadBGExtPltt(const void *src, u32 offset, u32 size) {
-    if (data_02085714 != -1) {
-        MI_DmaCopy32Async(data_02085714, src, (void *) (offset + 0x6898000), size, 0, 0);
+    if (GXi_DmaId != -1) {
+        MI_DmaCopy32Async(GXi_DmaId, src, (void *) (offset + 0x6898000), size, 0, 0);
     } else {
         MIi_CpuCopy32(src, (void *) (offset + 0x6898000), size);
     }

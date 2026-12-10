@@ -6,11 +6,11 @@
 void TP_GetCalibratedPoint(TPData *disp, TPData *raw) {
     Unk02096178Calib *c;
 
-    if (data_02096178.mUnk_30 == 0) {
+    if (gTouchPanelState.mUnk_30 == 0) {
         *disp = *raw;
         return;
     }
-    c = &data_02096178.mUnk_18;
+    c = &gTouchPanelState.mUnk_18;
     disp->mTouch = raw->mTouch;
     disp->mValidity = raw->mValidity;
     if (raw->mTouch == 0) {
@@ -34,9 +34,9 @@ void TP_GetCalibratedPoint(TPData *disp, TPData *raw) {
 
 void TP_WaitBusy(u32 commandFlgs) {
     do {
-    } while (data_02096178.mUnk_36 & commandFlgs);
+    } while (gTouchPanelState.mUnk_36 & commandFlgs);
 }
 
 u32 TP_CheckError(u32 commandFlgs) {
-    return data_02096178.mUnk_34 & commandFlgs;
+    return gTouchPanelState.mUnk_34 & commandFlgs;
 }

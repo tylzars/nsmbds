@@ -115,7 +115,7 @@ BOOL SurfaceRebounder::IsEndPosAtOffset(s32 a) {
     if (GetTileValueAtFixedPos(mPos.x, mPos.y + a) == 0x10000004) {
         return TRUE;
     }
-    if (data_ov000_020cace0[gCurrentSlot] == 2 && data_ov000_020cae0c[gCurrentSlot] > mPos.y + a) {
+    if (data_ov000_020cace0[gCurrentSlot] == 2 && gSurfaceHeights[gCurrentSlot] > mPos.y + a) {
         return TRUE;
     }
     return FALSE;
@@ -125,7 +125,7 @@ void SurfaceRebounder::AddRippleAndEmitterOnCrossing() {
     if (data_ov000_020cace0[gCurrentSlot] != 2) {
         return;
     }
-    s32 surfaceHeight = data_ov000_020cae0c[gCurrentSlot];
+    s32 surfaceHeight = gSurfaceHeights[gCurrentSlot];
     s32 previousHeight = mPrevPos.y;
     if ((previousHeight <= surfaceHeight && surfaceHeight < mPos.y) ||
         (mPos.y <= surfaceHeight && surfaceHeight < previousHeight)) {

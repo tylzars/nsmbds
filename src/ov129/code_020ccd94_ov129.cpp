@@ -164,9 +164,9 @@ void UnkStruct_020ccd94::AdvanceCounterThenShowRankMessage() {
     ClearRankTimer();
     SetKindLayer(1);
     if (mIsAllTied != 0) {
-        func_ov129_020b91cc(12);
+        StartLiveSceneState(12);
     } else {
-        func_ov129_020b91cc(mRankByPlayer[gOwnParticipantIndex] + 21);
+        StartLiveSceneState(mRankByPlayer[gOwnParticipantIndex] + 21);
     }
 }
 

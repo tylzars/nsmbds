@@ -73,8 +73,8 @@ s32 Swing::DrawObject() {
     Rotation v2 = mRotation;
     CallWrapPositionFunc(&v1, &v2, 1);
     func_02044814(&data_0208b6e8, v1.x, v1.y, v1.z);
-    func_0204485c(&data_0208b6e8, v2.mAngleZ);
-    func_020448b4(&data_0208b6e8, v2.mAngleX);
+    ConcatRotationMatrixZ(&data_0208b6e8, v2.mAngleZ);
+    ConcatRotationMatrixX(&data_0208b6e8, v2.mAngleX);
     func_02044888(&data_0208b6e8, v2.mAngleY);
     mSwingNsbmd.mDrawMatrix = data_0208b6e8;
     mSwingNsbmd.DrawWithScale(&mScale);

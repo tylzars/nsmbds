@@ -57,12 +57,12 @@ void SPulley::DrawModelAtTwoPositions() {
     v1.z = v1.z - 0x400;
     v1.x = mPos.x + 0x4000;
     func_02044814(&data_0208b6e8, v1.x, v1.y, v1.z);
-    func_0204485c(&data_0208b6e8, mAngle);
+    ConcatRotationMatrixZ(&data_0208b6e8, mAngle);
     v2->mDrawMatrix = data_0208b6e8;
     v2->DrawWithScale(&mScale);
     v1.x = mPos.x + mPlatformSpacing - 0x4000;
     func_02044814(&data_0208b6e8, v1.x, v1.y, v1.z);
-    func_0204485c(&data_0208b6e8, mAngle);
+    ConcatRotationMatrixZ(&data_0208b6e8, mAngle);
     v2->mDrawMatrix = data_0208b6e8;
     v2->DrawWithScale(&mScale);
 }
@@ -72,7 +72,7 @@ void SPulley::NopDraw() {}
 void SPulley::DrawModelThenFlushAndDrawQuads() {
     DrawModelAtTwoPositions();
     NNS_G3dGeFlushBuffer();
-    G3_LoadMtx43(&data_02085b20);
+    G3_LoadMtx43(&gViewMatrix);
     s32 v8;
     s32 v6;
     s32 v3;

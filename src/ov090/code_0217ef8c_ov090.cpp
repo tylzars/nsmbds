@@ -251,7 +251,7 @@ BOOL RockingMushroom::AdvanceNormalState() {
 
 s32 RockingMushroom::DrawObject() {
     NNS_G3dGeFlushBuffer();
-    G3_LoadMtx43(&data_02085b20);
+    G3_LoadMtx43(&gViewMatrix);
     Vector drawPos = mDrawPos;
     Rotation rotation = mRotation;
     CallWrapPositionFunc(&drawPos, &rotation, 1);

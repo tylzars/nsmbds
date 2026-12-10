@@ -773,8 +773,8 @@ void ResetGeometryEngineIfPowered(void) {
 }
 
 void WriteMatrixAndInverse(const MtxFx43 *matrix) {
-    data_02085b20 = *matrix;
-    MTX_Inverse43(&data_02085b20, &data_02085b50);
+    gViewMatrix = *matrix;
+    MTX_Inverse43(&gViewMatrix, &data_02085b50);
 }
 
 void ResetToonTable(void) {

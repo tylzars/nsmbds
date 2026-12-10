@@ -273,9 +273,9 @@ void UnkStruct_020dbc74::AdvanceTimerShowingRankMessage() {
     }
     u8 localPlayer = gOwnParticipantIndex;
     if (mCounterGroup.DoCounterValuesMatch()) {
-        func_ov129_020b91cc(12);
+        StartLiveSceneState(12);
     } else {
-        func_ov129_020b91cc(ComputeCounterRankIfLive(localPlayer) + 13);
+        StartLiveSceneState(ComputeCounterRankIfLive(localPlayer) + 13);
     }
 }
 

@@ -297,7 +297,7 @@ BOOL FSnake::AdvanceNormalState() {
 s32 FSnake::DrawObject() {
     RefreshDrawScale();
     func_02044814(&data_0208b6e8, mPos.x, mPos.y, mPos.z);
-    func_020448b4(&data_0208b6e8, mRotation.mAngleX);
+    ConcatRotationMatrixX(&data_0208b6e8, mRotation.mAngleX);
     func_02044888(&data_0208b6e8, mRotation.mAngleY);
     mFSnakeNsbmd.mDrawMatrix = data_0208b6e8;
     mFSnakeNsbmd.DrawWithScale(&mDrawScale);

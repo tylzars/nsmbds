@@ -106,10 +106,10 @@ public:
     /* 20 */ FrameCounter mFrameCounter;
 };
 
-class UnkStruct_02018b68 {
+class TextureHolder {
 public:
-    UnkStruct_02018b68();
-    virtual ~UnkStruct_02018b68();
+    TextureHolder();
+    virtual ~TextureHolder();
     BOOL TryReadPaletteBase(u32 *a, u32 b);
     BOOL TryReadImageParam(u32 *a, u32 b);
     BOOL LocateTexture(NNSG3dResFileHeader *a);

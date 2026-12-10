@@ -411,15 +411,15 @@ void MultiChainScene::AdvanceRevealThenEnterByTouch() {
     mTimer--;
     if (mTimer == 0) {
         if (mIsTargetTouched != 0) {
-            func_ov129_020b91cc(4);
+            StartLiveSceneState(4);
             EnterNopHandler();
             return;
         }
         mTargetChain->mIsSilent = 1;
         if (mEntriesAndCounters.DoCounterValuesMatch()) {
-            func_ov129_020b91cc(12);
+            StartLiveSceneState(12);
         } else {
-            func_ov129_020b91cc(ComputeCounterRankIfLive(gOwnParticipantIndex) + 13);
+            StartLiveSceneState(ComputeCounterRankIfLive(gOwnParticipantIndex) + 13);
         }
         func_ov129_020e3590();
     } else if (mIsTargetTouched != 0) {

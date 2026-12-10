@@ -451,7 +451,7 @@ void DrawQuadWithModelTexture(s32 a, NNSG3dResMdl *b, u32 c, u32 d) {
     reg_G3_TEXPLTT_BASE = v2->mMatTexPlttBase + (d >> 4);
     func_02044814(&data_0208b6e8, 0x80000, -0x60000, a);
     func_020449f8(&data_0208b6e8, 0x20000, 0x20000, 0x20000);
-    MTX_Concat43(&data_0208b6e8, &data_02085b20, &v3);
+    MTX_Concat43(&data_0208b6e8, &gViewMatrix, &v3);
     reg_G3_MTX_MODE = 1;
     G3_LoadMtx43(&v3);
     reg_G3_MTX_MODE = 3;

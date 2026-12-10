@@ -15,7 +15,7 @@ void DrawTexturedStrip(Unk02021338 *a) {
     s32 n = gStripPointCount;
     s32 h = n >> 1;
     s32 i;
-    MtxFx43 *m = &data_02085b20;
+    MtxFx43 *m = &gViewMatrix;
     if (p == NULL || q == NULL || n < 4 || (n & 1) != 0) {
         return;
     }

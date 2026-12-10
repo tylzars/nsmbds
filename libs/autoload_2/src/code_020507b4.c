@@ -41,7 +41,7 @@ static inline void func_02050aa4_inline2(u32 a, Unk02050aa4A b) {
     reg_G3_TEXPLTT_BASE = a >> (4 - (b == 2));
 }
 
-void SPLDraw_Polygon(Unk0204f4e0M *mgr, Unk0204f4e0P *ptcl) {
+void SPLDraw_Polygon(SPLManager *mgr, Unk0204f4e0P *ptcl) {
     s32 i;
     MtxFx43 m0;
     MtxFx43 m1;
@@ -108,7 +108,7 @@ void SPLDraw_Polygon(Unk0204f4e0M *mgr, Unk0204f4e0P *ptcl) {
                                                                     mgr->mUnk_40->mUnk_20->mUnk_00->mUnk_56);
 }
 
-void SPLDraw_Child_Polygon(Unk0204f4e0M *mgr, Unk0204f4e0P *ptcl) {
+void SPLDraw_Child_Polygon(SPLManager *mgr, Unk0204f4e0P *ptcl) {
     MtxFx43 m0;
     MtxFx43 m1;
     MtxFx43 m2;
@@ -173,7 +173,7 @@ void SPLDraw_Child_Polygon(Unk0204f4e0M *mgr, Unk0204f4e0P *ptcl) {
     data_02085324[mgr->mUnk_40->mUnk_20->mUnk_14->mUnk_0d](mgr->mUnk_40->mUnk_80, mgr->mUnk_40->mUnk_82, 0, 0);
 }
 
-void SPLDraw_DirectionalPolygon(Unk0204f4e0M *mgr, Unk0204f4e0P *ptcl) {
+void SPLDraw_DirectionalPolygon(SPLManager *mgr, Unk0204f4e0P *ptcl) {
     s32 i;
     MtxFx43 m0;
     MtxFx43 m1;
@@ -274,7 +274,7 @@ void SPLDraw_DirectionalPolygon(Unk0204f4e0M *mgr, Unk0204f4e0P *ptcl) {
                                                                     mgr->mUnk_40->mUnk_20->mUnk_00->mUnk_56);
 }
 
-void SPLDraw_Child_DirectionalPolygon(Unk0204f4e0M *mgr, Unk0204f4e0P *ptcl) {
+void SPLDraw_Child_DirectionalPolygon(SPLManager *mgr, Unk0204f4e0P *ptcl) {
     s32 i;
     MtxFx43 m0;
     MtxFx43 m1;

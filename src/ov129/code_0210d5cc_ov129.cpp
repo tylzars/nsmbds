@@ -904,9 +904,9 @@ void MultiDraggedActorScene::StartRankMessage() {
         }
     }
     if (isAllEqual == 1) {
-        func_ov129_020b91cc(12);
+        StartLiveSceneState(12);
     } else {
-        func_ov129_020b91cc(ComputeCounterRankIfLive(gOwnParticipantIndex) + 13);
+        StartLiveSceneState(ComputeCounterRankIfLive(gOwnParticipantIndex) + 13);
     }
 }
 

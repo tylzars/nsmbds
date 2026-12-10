@@ -65,7 +65,7 @@
   a separate variable for the flag declared first, one counter variable for all the loops
   (PukupukuCreator::CreateNextRunChild).
 - A local in a register after the pointers stepped by the same loop where it should come before them -> a function-level
-  variable that already held another value earlier (MultiBallScene::func_v9, UnkStruct_020ee5b0::func_v9).
+  variable that already held another value earlier (MultiBallScene::func_v9, BallScene::func_v9).
 - Two values changed in place in a branch take the lowest saved registers of all, the locals around them shifted -> the
   scaled values inside the branch are locals of their own, the outer variables set once at its end
   (AddOamEntriesWithScaleAndAngle).
@@ -516,7 +516,7 @@
   (KillerCannon::func_v0).
 - A spilled flag loaded inside the first loop as the zero it stores, its store next to the counter's `mov rX, #0` -> the
   flag is first set after that loop, in a chain (`m = v = 0;`), and the loop stores 0
-  (UnkStruct_020ee5b0::ResolveContacts, ResolveContacts).
+  (BallScene::ResolveContacts, ResolveContacts).
 - The same zero stored to several stack slots before a loop and loaded back as call arguments -> plain literal `0`
   arguments, made once before the loop, not a local array of zeros; each loop has its own counter and pointer
   (TryLoadOverlayAndCountReference).
@@ -817,7 +817,7 @@
   element pointer used for that argument only (Wiggler::func_v15).
 - A call's last address sum made without a copy (`add r0, r0, r7; add r1, r0, #2`, not `mov r1, r0` first) and the value
   moved to r0 after it -> a static inline that takes the address first and the value second and swaps them in its call
-  (UnkStruct_020ee5b0::WriteTileRow, MIi_CpuClear16).
+  (BallScene::WriteTileRow, MIi_CpuClear16).
 - A call that builds a vector and takes the handle and scalars -> an inline helper that builds the vector and calls
   (KeepOrAddEmitterEntry from TallyScreen::func_v6).
 - Constants loaded into registers and then used in arithmetic that could have been folded (`mov r2, #31`, `sub r2, r2,
@@ -932,7 +932,7 @@
   PaddleBallScene::AdvanceDragUntilRelease, one pair of locals for all values, the bytes in the last part read by inlines
   that take a `u32` index).
 - Two members set from the fields of one table entry, both loaded first, the second field's load in front -> a local for
-  the second value before the first store, set to itself as `v = (u8) v` after it (UnkStruct_020ee5b0::func_v6,
+  the second value before the first store, set to itself as `v = (u8) v` after it (BallScene::func_v6,
   MultiBall::UpdateTouchDragAndMove).
 - A copied vector's members read through `add rN, base, #off`, not from the base -> a pointer to the member, then the
   copy from `*q` (UnkStruct_0212fae0::Draw, KoopaJr::RefreshAimRotation).
@@ -977,7 +977,7 @@
 - A two-word pair class whose vtable store comes after the first load of its values -> copy construction from the object
   (`T c(*p)`), not a set of the two members (ReverseCrawlAt).
 - A temporary's vtable stored first, then each member loaded and stored in turn -> copy construction `T(m)`, not `T(m.x,
-  m.y)`, which loads both first (UnkStruct_020ee5b0::ResolveContacts).
+  m.y)`, which loads both first (BallScene::ResolveContacts).
 - A vector copied through three loads and stores -> one whole-object assignment, also between array elements; a new
   object built from the three members adds stack space (UpdateSegmentPositions).
 - A whole struct copied into a table element (`table[i] = o;`) keeps the two word stores together, before the next store
@@ -1005,7 +1005,7 @@
 
 ## Statement Order
 - A zero set apart from other zeros (`mov r8, #0`, not `mov r8, rX`), or a store after a conditional -> that statement
-  belongs there: move it, it stays where written (ProbeTileSpan, UnkStruct_020ee5b0::func_v6).
+  belongs there: move it, it stays where written (ProbeTileSpan, BallScene::func_v6).
 - Many globals set from one table entry, the loads in rotated registers and the stores not in field order -> the
   statements in field order; the stores come out reordered (WorldMapScene::func_v0).
 - Values around a conditional store in r5 to r7 while r1 to r3 look free -> the store that follows the condition is

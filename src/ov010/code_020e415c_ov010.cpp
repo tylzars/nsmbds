@@ -163,15 +163,15 @@ void RemoveTransientFromPool(s32 poolIndex) {
     gTransientPool->RemoveTransient(poolIndex);
 }
 
-static inline Unk020e6334Fn func_ov010_021269e4_inline() {
+static inline TransientFn func_ov010_021269e4_inline() {
     return &Transient::DrawByKind;
 }
 
-static inline Unk020e6334Fn func_ov010_021268ac_inline() {
+static inline TransientFn func_ov010_021268ac_inline() {
     return &Transient::DrawFixedFrame;
 }
 
-static inline Unk020e6334Fn func_ov010_02126814_inline() {
+static inline TransientFn func_ov010_02126814_inline() {
     return &Transient::CopySlotValue;
 }
 
@@ -181,295 +181,295 @@ extern "C" const s32 gThrottledPartRowsPlainSecond[40] = {
     0x4000,  0x3c00, 0x3000, 0x1800, -0x3000, 0x1800, -0x1800, 0x3000, -0x1800, 0x1800,
     0,       0x6c00, 0x2800, 0x800,  -0x2800, 0x800,  0x1800,  0x3000, 0x1800,  0x1800};
 
-static inline Unk020e6334Fn func_ov010_021269cc_inline() {
+static inline TransientFn func_ov010_021269cc_inline() {
     return &Transient::DrawByKind;
 }
 
-static inline Unk020e6334Fn func_ov010_021269c4_inline() {
+static inline TransientFn func_ov010_021269c4_inline() {
     return &Transient::AdvanceUntilTimerOrChange;
 }
 
-static inline Unk020e6334Fn func_ov010_021269bc_inline() {
+static inline TransientFn func_ov010_021269bc_inline() {
     return &Transient::CopySlotValue;
 }
 
-static inline Unk020e6334Fn func_ov010_021269b4_inline() {
+static inline TransientFn func_ov010_021269b4_inline() {
     return &Transient::DrawByKind;
 }
 
-static inline Unk020e6334Fn func_ov010_021269ac_inline() {
+static inline TransientFn func_ov010_021269ac_inline() {
     return &Transient::AdvanceUntilTimerOrChange;
 }
 
-static inline Unk020e6334Fn func_ov010_021269a4_inline() {
+static inline TransientFn func_ov010_021269a4_inline() {
     return &Transient::CopySlotValue;
 }
 
-static inline Unk020e6334Fn func_ov010_0212688c_inline() {
+static inline TransientFn func_ov010_0212688c_inline() {
     return &Transient::AdvanceEntryTableThenRemove;
 }
 
-static inline Unk020e6334Fn func_ov010_02126994_inline() {
+static inline TransientFn func_ov010_02126994_inline() {
     return &Transient::AdvanceUntilTimerOrChange;
 }
 
-static inline Unk020e6334Fn func_ov010_0212698c_inline() {
+static inline TransientFn func_ov010_0212698c_inline() {
     return &Transient::CopySlotValue;
 }
 
-static inline Unk020e6334Fn func_ov010_02126984_inline() {
+static inline TransientFn func_ov010_02126984_inline() {
     return &Transient::DrawByKind;
 }
 
-static inline Unk020e6334Fn func_ov010_0212697c_inline() {
+static inline TransientFn func_ov010_0212697c_inline() {
     return &Transient::AdvanceUntilTimerOrChange;
 }
 
-static inline Unk020e6334Fn func_ov010_02126974_inline() {
+static inline TransientFn func_ov010_02126974_inline() {
     return &Transient::SetupFirstParts;
 }
 
-static inline Unk020e6334Fn func_ov010_02126874_inline() {
+static inline TransientFn func_ov010_02126874_inline() {
     return &Transient::AdvanceFramesThenRemove;
 }
 
-static inline Unk020e6334Fn func_ov010_0212695c_inline() {
+static inline TransientFn func_ov010_0212695c_inline() {
     return &Transient::AdvanceFramesThenRemove;
 }
 
-static inline Unk020e6334Fn func_ov010_02126964_inline() {
+static inline TransientFn func_ov010_02126964_inline() {
     return &Transient::SetupFrameSequence;
 }
 
-static inline Unk020e6334Fn func_ov010_02126954_inline() {
+static inline TransientFn func_ov010_02126954_inline() {
     return &Transient::AdvanceUntilTimerOrChange;
 }
 
-static inline Unk020e6334Fn func_ov010_0212694c_inline() {
+static inline TransientFn func_ov010_0212694c_inline() {
     return &Transient::AdvanceFrameSequence;
 }
 
-static inline Unk020e6334Fn func_ov010_02126944_inline() {
+static inline TransientFn func_ov010_02126944_inline() {
     return &Transient::SetupFrameSequence;
 }
 
-static inline Unk020e6334Fn func_ov010_0212693c_inline() {
+static inline TransientFn func_ov010_0212693c_inline() {
     return &Transient::DrawSequenceFrame;
 }
 
-static inline Unk020e6334Fn func_ov010_02126934_inline() {
+static inline TransientFn func_ov010_02126934_inline() {
     return &Transient::DrawByKind;
 }
 
-static inline Unk020e6334Fn func_ov010_0212692c_inline() {
+static inline TransientFn func_ov010_0212692c_inline() {
     return &Transient::SetupFrameSequence;
 }
 
-static inline Unk020e6334Fn func_ov010_02126924_inline() {
+static inline TransientFn func_ov010_02126924_inline() {
     return &Transient::DrawSequenceFrame;
 }
 
-static inline Unk020e6334Fn func_ov010_0212691c_inline() {
+static inline TransientFn func_ov010_0212691c_inline() {
     return &Transient::AdvanceFrameSequence;
 }
 
-static inline Unk020e6334Fn func_ov010_02126914_inline() {
+static inline TransientFn func_ov010_02126914_inline() {
     return &Transient::SetupFrameSequence;
 }
 
-static inline Unk020e6334Fn func_ov010_0212690c_inline() {
+static inline TransientFn func_ov010_0212690c_inline() {
     return &Transient::DrawSequenceFrame;
 }
 
-static inline Unk020e6334Fn func_ov010_02126904_inline() {
+static inline TransientFn func_ov010_02126904_inline() {
     return &Transient::AdvanceFrameSequence;
 }
 
-static inline Unk020e6334Fn func_ov010_021268fc_inline() {
+static inline TransientFn func_ov010_021268fc_inline() {
     return &Transient::SetupFrameSequence;
 }
 
-static inline Unk020e6334Fn func_ov010_021268f4_inline() {
+static inline TransientFn func_ov010_021268f4_inline() {
     return &Transient::DrawSequenceFrame;
 }
 
-static inline Unk020e6334Fn func_ov010_021268ec_inline() {
+static inline TransientFn func_ov010_021268ec_inline() {
     return &Transient::AdvanceFrameSequence;
 }
 
-static inline Unk020e6334Fn func_ov010_021268e4_inline() {
+static inline TransientFn func_ov010_021268e4_inline() {
     return &Transient::NopHandler;
 }
 
-static inline Unk020e6334Fn func_ov010_0212682c_inline() {
+static inline TransientFn func_ov010_0212682c_inline() {
     return &Transient::AdvanceThrottledParts;
 }
 
-static inline Unk020e6334Fn func_ov010_021268dc_inline() {
+static inline TransientFn func_ov010_021268dc_inline() {
     return &Transient::DrawFixedFrame;
 }
 
-static inline Unk020e6334Fn func_ov010_0212681c_inline() {
+static inline TransientFn func_ov010_0212681c_inline() {
     return &Transient::DrawScatteredParts;
 }
 
-static inline Unk020e6334Fn func_ov010_021267c4_inline() {
+static inline TransientFn func_ov010_021267c4_inline() {
     return &Transient::DrawByKind;
 }
 
-static inline Unk020e6334Fn func_ov010_021267cc_inline() {
+static inline TransientFn func_ov010_021267cc_inline() {
     return &Transient::AdvanceToCountPosition;
 }
 
-static inline Unk020e6334Fn func_ov010_021268c4_inline() {
+static inline TransientFn func_ov010_021268c4_inline() {
     return &Transient::DrawFixedFrame;
 }
 
-static inline Unk020e6334Fn func_ov010_021269f4_inline() {
+static inline TransientFn func_ov010_021269f4_inline() {
     return &Transient::AdvanceUntilTimerOrChange;
 }
 
-static inline Unk020e6334Fn func_ov010_021269ec_inline() {
+static inline TransientFn func_ov010_021269ec_inline() {
     return &Transient::CopySlotValue;
 }
 
-static inline Unk020e6334Fn func_ov010_021267bc_inline() {
+static inline TransientFn func_ov010_021267bc_inline() {
     return &Transient::AdvanceUntilTimerOrChange;
 }
 
-static inline Unk020e6334Fn func_ov010_021269d4_inline() {
+static inline TransientFn func_ov010_021269d4_inline() {
     return &Transient::CopySlotValue;
 }
 
-static inline Unk020e6334Fn func_ov010_0212689c_inline() {
+static inline TransientFn func_ov010_0212689c_inline() {
     return &Transient::SetupEntryTable;
 }
 
-static inline Unk020e6334Fn func_ov010_02126894_inline() {
+static inline TransientFn func_ov010_02126894_inline() {
     return &Transient::AdvanceUntilTimerOrChange;
 }
 
-static inline Unk020e6334Fn func_ov010_021267f4_inline() {
+static inline TransientFn func_ov010_021267f4_inline() {
     return &Transient::CopySlotValue;
 }
 
-static inline Unk020e6334Fn func_ov010_02126884_inline() {
+static inline TransientFn func_ov010_02126884_inline() {
     return &Transient::DrawByKind;
 }
 
-static inline Unk020e6334Fn func_ov010_02126804_inline() {
+static inline TransientFn func_ov010_02126804_inline() {
     return &Transient::DrawByInitValue;
 }
 
-static inline Unk020e6334Fn func_ov010_0212687c_inline() {
+static inline TransientFn func_ov010_0212687c_inline() {
     return &Transient::DrawSixFrames;
 }
 
-static inline Unk020e6334Fn func_ov010_0212696c_inline() {
+static inline TransientFn func_ov010_0212696c_inline() {
     return &Transient::DrawSequenceFrame;
 }
 
-static inline Unk020e6334Fn func_ov010_02126864_inline() {
+static inline TransientFn func_ov010_02126864_inline() {
     return &Transient::CopySlotValue;
 }
 
-static inline Unk020e6334Fn func_ov010_0212685c_inline() {
+static inline TransientFn func_ov010_0212685c_inline() {
     return &Transient::SetupFiveFrames;
 }
 
-static inline Unk020e6334Fn func_ov010_02126854_inline() {
+static inline TransientFn func_ov010_02126854_inline() {
     return &Transient::AdvanceUntilTimerOrChange;
 }
 
-static inline Unk020e6334Fn func_ov010_0212684c_inline() {
+static inline TransientFn func_ov010_0212684c_inline() {
     return &Transient::DrawFirstParts;
 }
 
-static inline Unk020e6334Fn func_ov010_02126844_inline() {
+static inline TransientFn func_ov010_02126844_inline() {
     return &Transient::AdvanceFrameSequence;
 }
 
-static inline Unk020e6334Fn func_ov010_0212683c_inline() {
+static inline TransientFn func_ov010_0212683c_inline() {
     return &Transient::SetupThrottledParts;
 }
 
-static inline Unk020e6334Fn func_ov010_02126834_inline() {
+static inline TransientFn func_ov010_02126834_inline() {
     return &Transient::DrawThrottledParts;
 }
 
-static inline Unk020e6334Fn func_ov010_021267d4_inline() {
+static inline TransientFn func_ov010_021267d4_inline() {
     return &Transient::AdvanceFirstParts;
 }
 
-static inline Unk020e6334Fn func_ov010_021268d4_inline() {
+static inline TransientFn func_ov010_021268d4_inline() {
     return &Transient::AdvanceScatteredParts;
 }
 
-static inline Unk020e6334Fn func_ov010_02126824_inline() {
+static inline TransientFn func_ov010_02126824_inline() {
     return &Transient::SetupScatteredParts;
 }
 
-static inline Unk020e6334Fn func_ov010_021269fc_inline() {
+static inline TransientFn func_ov010_021269fc_inline() {
     return &Transient::DrawByKind;
 }
 
-static inline Unk020e6334Fn func_ov010_021268b4_inline() {
+static inline TransientFn func_ov010_021268b4_inline() {
     return &Transient::NopHandler;
 }
 
-static inline Unk020e6334Fn func_ov010_021268a4_inline() {
+static inline TransientFn func_ov010_021268a4_inline() {
     return &Transient::AdvanceFallInWorld;
 }
 
-static inline Unk020e6334Fn func_ov010_021267fc_inline() {
+static inline TransientFn func_ov010_021267fc_inline() {
     return &Transient::AdvanceRiseAndPulse;
 }
 
-static inline Unk020e6334Fn func_ov010_0212686c_inline() {
+static inline TransientFn func_ov010_0212686c_inline() {
     return &Transient::DrawFiveFrames;
 }
 
-static inline Unk020e6334Fn func_ov010_0212699c_inline() {
+static inline TransientFn func_ov010_0212699c_inline() {
     return &Transient::DrawByKind;
 }
 
-static inline Unk020e6334Fn func_ov010_021267ec_inline() {
+static inline TransientFn func_ov010_021267ec_inline() {
     return &Transient::SetupSixFrames;
 }
 
-static inline Unk020e6334Fn func_ov010_021267e4_inline() {
+static inline TransientFn func_ov010_021267e4_inline() {
     return &Transient::CopySlotValue;
 }
 
-static inline Unk020e6334Fn func_ov010_021267dc_inline() {
+static inline TransientFn func_ov010_021267dc_inline() {
     return &Transient::DrawEntryTable;
 }
 
-static inline Unk020e6334Fn func_ov010_021267a4_inline() {
+static inline TransientFn func_ov010_021267a4_inline() {
     return &Transient::AdvanceRiseThenToCountPosition;
 }
 
-static inline Unk020e6334Fn func_ov010_021268cc_inline() {
+static inline TransientFn func_ov010_021268cc_inline() {
     return &Transient::NopHandler;
 }
 
-static inline Unk020e6334Fn func_ov010_021268bc_inline() {
+static inline TransientFn func_ov010_021268bc_inline() {
     return &Transient::AdvanceFallOnScreen;
 }
 
-static inline Unk020e6334Fn func_ov010_0212680c_inline() {
+static inline TransientFn func_ov010_0212680c_inline() {
     return &Transient::func_ov010_020e57c0;
 }
 
-static inline Unk020e6334Fn func_ov010_021269dc_inline() {
+static inline TransientFn func_ov010_021269dc_inline() {
     return &Transient::DrawByKind;
 }
 
-static inline Unk020e6334Fn func_ov010_021267ac_inline() {
+static inline TransientFn func_ov010_021267ac_inline() {
     return &Transient::AdvanceUntilTimerOrChange;
 }
 
-static inline Unk020e6334Fn func_ov010_021267b4_inline() {
+static inline TransientFn func_ov010_021267b4_inline() {
     return &Transient::CopySlotValue;
 }
 
@@ -479,7 +479,7 @@ Transient::Transient() {
     mPoolIndex = 0;
     mPresent = 0;
     mKind = 0;
-    Unk020e6334Fn noFunc = 0;
+    TransientFn noFunc = 0;
     mDrawFunc = noFunc;
     mCurrentFunc = noFunc;
 }
@@ -527,7 +527,7 @@ BOOL Transient::SetupAtPosition(s32 kind, Vector *pos, u32 c, s16 direction, s8 
     mVelocity.x = 0;
     mVelocity.y = 0;
     mVelocity.z = 0;
-    Unk020e6334Fn noFunc = 0;
+    TransientFn noFunc = 0;
     mCurrentFunc = noFunc;
     mDrawFunc = kindFuncs[mKind].mDrawFunc;
     (this->*kindFuncs[mKind].mSetupFunc)();
@@ -535,7 +535,7 @@ BOOL Transient::SetupAtPosition(s32 kind, Vector *pos, u32 c, s16 direction, s8 
     return 1;
 }
 
-void Transient::SetCurrentFunc(Unk020e6334Fn func) {
+void Transient::SetCurrentFunc(TransientFn func) {
     if (mCurrentFunc == func) {
         return;
     }

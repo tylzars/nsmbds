@@ -1092,7 +1092,7 @@ void Chorotank::AdvanceBodyFire(s32 a) {
                 if (mBodyModels[a].mFrameIndexCounter.IsAtEnd() != 0) {
                     mBodyModels[a].StartAnimation(data_ov019_02137084[a], 0x40000000, 0x800, 0);
                     mBodyModels[a].mFrameIndexCounter.mFramePosition = 0;
-                    e.x = mPos.x + mShotNodeOffsets[a].x + data_ov000_020c4ec4[mBodySides[a]] * 0xd000;
+                    e.x = mPos.x + mShotNodeOffsets[a].x + gSignByDirection[mBodySides[a]] * 0xd000;
                     e.y = mPos.y + mShotNodeOffsets[a].y;
                     e.z = 0;
                     StartSoundId(SE_EMY_CHORO_SHOT, &e);
@@ -1102,7 +1102,7 @@ void Chorotank::AdvanceBodyFire(s32 a) {
                     SetBodyState(a, CHOROTANK_BODY_STATE_READY);
                 } else {
                     if (mBodyModels[a].mFrameIndexCounter.mFramePosition == 0x7000) {
-                        e.x = mPos.x + mShotNodeOffsets[a].x + data_ov000_020c4ec4[(s64) mBodySides[a]] * 0xd000;
+                        e.x = mPos.x + mShotNodeOffsets[a].x + gSignByDirection[(s64) mBodySides[a]] * 0xd000;
                         e.y = mPos.y + mShotNodeOffsets[a].y;
                         e.z = 0;
                         WorldObject *o =
@@ -1263,7 +1263,7 @@ void Chorotank::AdvanceBodyActivate(s32 a) {
 void Chorotank::AdvanceBodyFallAway(s32 a) {
     if (mBodyStateSteps[a] == 0) {
         if (mDefeatedByGiant != 0) {
-            mBodyVelocities[a].x = data_ov000_020c4ec4[mContactSide] * data_ov019_021370fc[a];
+            mBodyVelocities[a].x = gSignByDirection[mContactSide] * data_ov019_021370fc[a];
             mBodyVelocities[a].y = data_ov019_02137108[a];
         } else {
             mBodyVelocities[a].x = data_ov019_021370e4[a];
@@ -1456,7 +1456,7 @@ void Chorotank::ThrowBombhei(Bombhei *a) {
     GetObjectBySlot(0);
     PlaneVector e;
     u32 v = ((AdvanceRandomAndSetCaller() & 0x7fff) * 5 >> 15) + 5;
-    s32 c = v * data_ov000_020c4ec4[mChoropuFacing];
+    s32 c = v * gSignByDirection[mChoropuFacing];
     e.mX = c * 0x500 + data_ov019_0213705c[mChoropuFacing];
     e.mY = 0x3800;
     a->mFacing = mChoropuFacing;
@@ -2111,7 +2111,7 @@ void Chorotank::StartDefeatByGiant() {
     mTirePos.x = mPos.x;
     mTirePos.y = mPos.y;
     mTirePos.z = mPos.z;
-    mTireVelocity.x = data_ov000_020c4ec4[mContactSide] * 0xe00;
+    mTireVelocity.x = gSignByDirection[mContactSide] * 0xe00;
     mTireVelocity.y = 0x5000;
     mTireVelocity.z = 0;
     SetCurrentFunc(func_ov019_021351f0_inline());
@@ -2232,7 +2232,7 @@ void ResolveTireContact(Chorotank *a, SlotPlayer *b) {
             StartKnockBackLightGrounded(b, (s32) (&e));
         } else {
             if (a->mIntroTimer == 0) {
-                e.mX = data_ov000_020c4ec4[c] * 0x1800;
+                e.mX = gSignByDirection[c] * 0x1800;
                 b->mMoveSpeed = e.mX;
             }
         }
@@ -2285,7 +2285,7 @@ void ResolveFirstBodyContact(Chorotank *a, SlotPlayer *b) {
         StartSoundId(SE_PLY_CLASH_2, &f);
     } else {
         if (a->mIntroTimer == 0) {
-            e.mX = data_ov000_020c4ec4[c] * 0x1800;
+            e.mX = gSignByDirection[c] * 0x1800;
             b->mMoveSpeed = e.mX;
         }
     }
@@ -2326,7 +2326,7 @@ void ResolveSecondBodyContact(Chorotank *a, SlotPlayer *b) {
         StartSoundId(SE_PLY_CLASH_2, &f);
     } else {
         if (a->mIntroTimer == 0) {
-            e.mX = data_ov000_020c4ec4[c] * 0x1800;
+            e.mX = gSignByDirection[c] * 0x1800;
             b->mMoveSpeed = e.mX;
         }
     }
@@ -2367,7 +2367,7 @@ void ResolveThirdBodyContact(Chorotank *a, SlotPlayer *b) {
         StartSoundId(SE_PLY_CLASH_2, &f);
     } else {
         if (a->mIntroTimer == 0) {
-            e.mX = data_ov000_020c4ec4[c] * 0x1800;
+            e.mX = gSignByDirection[c] * 0x1800;
             b->mMoveSpeed = e.mX;
         }
     }
@@ -2406,7 +2406,7 @@ void ResolveFirstShotColliderContact(Chorotank *a, SlotPlayer *b) {
             StartSoundId(SE_PLY_CLASH_2, &f);
         } else {
             if (a->mIntroTimer == 0) {
-                e.mX = data_ov000_020c4ec4[c] * 0x1800;
+                e.mX = gSignByDirection[c] * 0x1800;
                 b->mMoveSpeed = e.mX;
             }
         }
@@ -2459,7 +2459,7 @@ void ResolveSecondShotColliderContact(Chorotank *a, SlotPlayer *b) {
         StartSoundId(SE_PLY_CLASH_2, &f);
     } else {
         if (a->mIntroTimer == 0) {
-            e.mX = data_ov000_020c4ec4[c] * 0x1800;
+            e.mX = gSignByDirection[c] * 0x1800;
             b->mMoveSpeed = e.mX;
         }
     }
@@ -2500,7 +2500,7 @@ void ResolveThirdShotColliderContact(Chorotank *a, SlotPlayer *b) {
         StartSoundId(SE_PLY_CLASH_2, &f);
     } else {
         if (a->mIntroTimer == 0) {
-            e.mX = data_ov000_020c4ec4[c] * 0x1800;
+            e.mX = gSignByDirection[c] * 0x1800;
             b->mMoveSpeed = e.mX;
         }
     }

@@ -109,7 +109,7 @@ void SurfaceWaves::ClampColumnHeights() {
     } while (v1 < v4);
 }
 
-void SurfaceWaves::SetupRowOrHalt(UnkStruct_02018b68 *b, u32 c) {
+void SurfaceWaves::SetupRowOrHalt(TextureHolder *b, u32 c) {
     if (c >= 3) {
         HaltWithRegisters();
     }
@@ -209,7 +209,7 @@ const WaveParameters gWaveParameters[3] = {{1092, 2114, 0xd00, 0x888, 0xd00, 0x1
                                            {1236, 2520, 0x1f00, 0x9a9, 0x1a00, 0x13b1, 0x26a, 0xfd8a, 0xc00, 6, 1},
                                            {1024, 1927, 0x1900, 0x800, 0x1900, 0xf0f, 0x280, 0xfcb5, 0x1000, 4, 2}};
 
-void WaveStrip::CopyImageParams(UnkStruct_02018b68 *b) {
+void WaveStrip::CopyImageParams(TextureHolder *b) {
     u32 *v1 = &mImageParams[0];
     for (u32 v2 = 0; v2 < 8; v2++) {
         *v1++ = b->GetTexImageParam(v2) | 0x10000;
@@ -217,7 +217,7 @@ void WaveStrip::CopyImageParams(UnkStruct_02018b68 *b) {
     mTextureParams.mTexPlttBase = b->GetPlttBase(0);
 }
 
-void WaveStrip::ResetImages(UnkStruct_02018b68 *b, u8 c) {
+void WaveStrip::ResetImages(TextureHolder *b, u8 c) {
     mImageFrameCounts = c;
     CopyImageParams(b);
     mCurrentImageParam = &mImageParams[0];

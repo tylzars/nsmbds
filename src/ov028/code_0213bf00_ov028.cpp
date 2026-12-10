@@ -677,7 +677,7 @@ BOOL KoopaJr::TryStartAttack() {
             u8 v4 = 0;
             s32 v5 = gCurrentSlot;
             if (data_ov000_020cace0[v5] == 1) {
-                if (data_ov000_020cae0c[v5] > v2->mPos.y) {
+                if (gSurfaceHeights[v5] > v2->mPos.y) {
                     v4++;
                 }
             }

@@ -43,7 +43,7 @@ extern u32 data_0208b800;
 extern u32 data_0208b810;
 extern s32 data_0208b824;
 extern void *data_0208b7b0;
-extern Unk0208b7c4 *data_0208b7c4;
+extern Unk0208b7c4 *gBlockSession;
 extern u32 (*data_0208b804)(void *a, void *b);
 extern u32 data_0208b828;
 extern s32 data_0208b7c8;

@@ -465,9 +465,9 @@ s32 Hanabi::DrawObject() {
     func_02044814(&data_0208b6e8, a.x, a.y, a.z);
     func_02044888(&data_0208b6e8, b.mAngleY);
     ConcatTranslationMatrix(&data_0208b6e8, 0, 0x8000, 0);
-    func_020448b4(&data_0208b6e8, b.mAngleX);
+    ConcatRotationMatrixX(&data_0208b6e8, b.mAngleX);
     ConcatTranslationMatrix(&data_0208b6e8, 0, -0x8000, 0);
-    func_0204485c(&data_0208b6e8, b.mAngleZ);
+    ConcatRotationMatrixZ(&data_0208b6e8, b.mAngleZ);
     RefreshDrawScale();
     mHanabiNsbmdAndNsbca.mDrawMatrix = data_0208b6e8;
     if (mIsOutsideView != 0) {

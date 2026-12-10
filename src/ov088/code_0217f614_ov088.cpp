@@ -367,7 +367,7 @@ s32 ShiftingLift::DrawObject() {
     Rotation rotation = mRotation;
     CallWrapPositionFunc(&drawPos, &rotation, 1);
     NNS_G3dGeFlushBuffer();
-    G3_LoadMtx43(&data_02085b20);
+    G3_LoadMtx43(&gViewMatrix);
     {
         Vector roundedPos(drawPos.x & -0x1000, drawPos.y & -0x1000, drawPos.z);
         mDrawer.DrawSegments(&roundedPos, rotation.mAngleZ);
@@ -378,7 +378,7 @@ s32 ShiftingLift::DrawObject() {
         } else {
             drawPos.x = drawPos.x + 0x100000;
         }
-        G3_LoadMtx43(&data_02085b20);
+        G3_LoadMtx43(&gViewMatrix);
         Vector wrappedPos(drawPos.x & -0x1000, drawPos.y & -0x1000, drawPos.z);
         mDrawer.DrawSegments(&wrappedPos, rotation.mAngleZ);
     }

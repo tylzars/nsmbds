@@ -47,7 +47,7 @@ s32 CrowCreator::CreateChildAtViewEdgeAndSetBounds(ReactiveObject *slotObject) {
     s32 viewLeft = gViewLeft[slotIndex];
     s32 halfWidth = viewWidth >> 1;
     createPos.x = viewLeft + halfWidth;
-    createPos.x = createPos.x + data_ov000_020c4ec4[signBit] * (halfWidth + 0x20000);
+    createPos.x = createPos.x + gSignByDirection[signBit] * (halfWidth + 0x20000);
     createPos.y = mPos.y;
     createPos.z = 0x80000;
     ReactiveObject *createdObject = (ReactiveObject *) CreateWithStartValues(PROCESS_KIND_CROW, 0, &createPos, 0, 0, 0);

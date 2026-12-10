@@ -165,7 +165,7 @@ void RiderStartedQuad::FlushBufferAndDrawAtRoundedPosition() {
     position.x = position.x & -0x1000;
     position.y = position.y & -0x1000;
     NNS_G3dGeFlushBuffer();
-    G3_LoadMtx43(&data_02085b20);
+    G3_LoadMtx43(&gViewMatrix);
     mThreePartQuad.DrawQuadsOfLength(&position, &mDrawOffset, mLength, 0);
 }
 

@@ -387,9 +387,9 @@ void UnkStruct_020c2740::DrawVertexGrid() {
     MtxFx43 b;
     MtxFx43 a;
     func_02044814(&data_0208b6e8, mCenter.x, mCenter.y, mCenter.z);
-    MTX_Concat43(&data_0208b6e8, &data_02085b20, &a);
+    MTX_Concat43(&data_0208b6e8, &gViewMatrix, &a);
     func_020449f8(&data_0208b6e8, mScale.x, mScale.y, mScale.z);
-    MTX_Concat43(&data_0208b6e8, &data_02085b20, &b);
+    MTX_Concat43(&data_0208b6e8, &gViewMatrix, &b);
     reg_G3_MTX_MODE = 2;
     G3_LoadMtx43(&a);
     reg_G3_MTX_MODE = 1;

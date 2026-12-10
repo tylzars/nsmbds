@@ -914,7 +914,7 @@ u16 func_0204afdc(void) {
 static inline void func_02047f30_inline(void *a) {
     if (a) {
         u32 s = OS_DisableInterrupts();
-        data_0208b7c4->mUnk_14(data_0208b7c4->mUnk_18, 0, a);
+        gBlockSession->mUnk_14(gBlockSession->mUnk_18, 0, a);
         OS_RestoreInterrupts(s);
     }
 }
@@ -1669,7 +1669,7 @@ s32 ReloadRomArchiveWriteCallback(FSArchive *a, const void *b, u32 c, u32 d) {
 s32 ProcessRomArchiveCommand(FSFile *a, u32 b) {
     switch (b) {
     case 0:
-        if (data_0208b7c4 == 0 || data_0208b7c4->mUnk_0c != 2) {
+        if (gBlockSession == 0 || gBlockSession->mUnk_0c != 2) {
             return 5;
         }
         if (a->mArg.w.mUnk_08 == 0) {
@@ -1753,7 +1753,7 @@ void ReadHeaderRangesIntoBlock(FSFile *a, s32 b) {
         }
     }
     intr = OS_DisableInterrupts();
-    buf = (u32 *) data_0208b7c4->mUnk_14(data_0208b7c4->mUnk_18, total, 0);
+    buf = (u32 *) gBlockSession->mUnk_14(gBlockSession->mUnk_18, total, 0);
     OS_RestoreInterrupts(intr);
     *buf = o;
     t = buf + 1;
@@ -1798,8 +1798,8 @@ void ReadHeaderRangesIntoBlock(FSFile *a, s32 b) {
     DC_FlushRange(buf, total);
     DC_WaitWriteBufferEmpty();
     FS_CloseFile(&f);
-    data_0208b7c4->mUnk_20 = buf;
-    data_0208b7c4->mUnk_24 = total;
+    gBlockSession->mUnk_20 = buf;
+    gBlockSession->mUnk_24 = total;
 }
 
 u32 ReloadRomArchiveFromBlock(u32 *a) {
@@ -1825,7 +1825,7 @@ u32 ReloadRomArchiveFromBlock(u32 *a) {
 }
 
 void ProcessSendBytesMessage(Unk02049578 *a) {
-    Unk0208b7c4 *g = data_0208b7c4;
+    Unk0208b7c4 *g = gBlockSession;
 
     if (g == 0) {
         return;
@@ -1845,7 +1845,7 @@ void ProcessSendBytesMessage(Unk02049578 *a) {
 
 BOOL func_020494f8(u8 a, u16 b, u32 c, s32 d) {
     Unk020494f8 s;
-    Unk0208b7c4 *g = data_0208b7c4;
+    Unk0208b7c4 *g = gBlockSession;
     s.mUnk_00.f.mUnk_0a = a;
     s.mUnk_04 = c;
     s.mUnk_00.f.mUnk_0c = d;
@@ -1861,7 +1861,7 @@ void func_020492a0(void) {
     s32 b;
     s32 m;
     Unk02048890E *e;
-    Unk0208b7c4 *g = data_0208b7c4;
+    Unk0208b7c4 *g = gBlockSession;
     Unk02048890 *h = &g->mUnk_440;
     s32 a;
 
@@ -1961,7 +1961,7 @@ void RegisterBlockForNode(Unk02048890 *h, Unk02048890N *n, u32 k) {
     u32 a;
     u32 c;
     s = OS_DisableInterrupts();
-    if (data_0208b7c4 != 0 && data_0208b7c4->mUnk_0c != 0) {
+    if (gBlockSession != 0 && gBlockSession->mUnk_0c != 0) {
         m = n->mUnk_88;
         n->mUnk_88 = 0;
         h->mUnk_354c = h->mUnk_354c | m;
@@ -2087,17 +2087,17 @@ void func_02048f3c(Unk02048890 *h, Unk02048890N *n) {
 }
 
 void func_02048ed4(Unk02048ed4 *a) {
-    Unk02048890 *h = &data_0208b7c4->mUnk_440;
+    Unk02048890 *h = &gBlockSession->mUnk_440;
 
     func_020487c0((Unk02048120 *)h, a->mUnk_38);
-    data_0208b7c4->mUnk_1c = a;
+    gBlockSession->mUnk_1c = a;
     if (func_020494f8(0, 1, h->mUnk_0b04 + a->mUnk_2c, a->mUnk_38) == 0) {
         HaltWithRegisters();
     }
 }
 
 void SendMpDataToPort(void) {
-    Unk0208b7c4 *g = data_0208b7c4;
+    Unk0208b7c4 *g = gBlockSession;
     s32 f = g->mUnk_00;
     u16 x;
     u16 y;
@@ -2118,11 +2118,11 @@ void SendMpDataToPort(void) {
         y = WBT_MpChildSendHook(b, x);
     }
     g->mUnk_08 = WM_SetMPDataToPortEx((void (*)(void *)) func_02048db4, NULL, b, y, 0xffff, g->mUnk_30, 3) == 2;
-    g->mUnk_04 = data_0208b7c4->mUnk_08 == 0;
+    g->mUnk_04 = gBlockSession->mUnk_08 == 0;
 }
 
 void func_02048db4(void) {
-    Unk0208b7c4 *g = data_0208b7c4;
+    Unk0208b7c4 *g = gBlockSession;
 
     if (g == 0) {
         return;
@@ -2136,7 +2136,7 @@ void func_02048db4(void) {
 }
 
 void ProcessPortMessage(Unk02048c50 *a) {
-    Unk0208b7c4 *g = data_0208b7c4;
+    Unk0208b7c4 *g = gBlockSession;
     Unk02048890 *h = &g->mUnk_440;
     s32 bit;
     u32 x;
@@ -2218,7 +2218,7 @@ void ProcessBlockRequestMessage(Unk02048890M *p) {
         break;
     case 10:
         argsA = &p->mUnk_14;
-        state = &data_0208b7c4->mUnk_440;
+        state = &gBlockSession->mUnk_440;
         entryOffset = index * sizeof(Unk02048890E);
         slot = &state->mUnk_0000[index];
         slot->mUnk_00 = argsA->mUnk_00;
@@ -2231,8 +2231,8 @@ void ProcessBlockRequestMessage(Unk02048890M *p) {
             bitsC = argsA->mUnk_00.f.mUnk_0c;
             word = argsA->mUnk_04;
             joined = (argsA->mUnk_00.f.mUnk_0b << 8) | argsA->mUnk_08.b[0];
-            state = &data_0208b7c4->mUnk_440;
-            if (state->mUnk_3560 != 0 || joined != data_0208b7c4->mUnk_28) {
+            state = &gBlockSession->mUnk_440;
+            if (state->mUnk_3560 != 0 || joined != gBlockSession->mUnk_28) {
                 state->mUnk_3560 = 1;
                 state->mUnk_3568 = state->mUnk_3568 | (1 << index);
                 state->mUnk_355c = state->mUnk_355c | (1 << index);
@@ -2252,7 +2252,7 @@ void ProcessBlockRequestMessage(Unk02048890M *p) {
             state->mUnk_355c = state->mUnk_355c | mask;
             break;
         case 2:
-            stateB = &data_0208b7c4->mUnk_440;
+            stateB = &gBlockSession->mUnk_440;
             irqState = OS_DisableInterrupts();
             stateB->mUnk_354c = stateB->mUnk_354c | (1 << index);
             entryFound = func_020490bc(stateB, argsA->mUnk_04);
@@ -2273,7 +2273,7 @@ void ProcessBlockRequestMessage(Unk02048890M *p) {
         argsB = &p->mUnk_14;
         {
             u32 w = argsB->mUnk_00.w;
-            state = &data_0208b7c4->mUnk_440;
+            state = &gBlockSession->mUnk_440;
             argsB->mUnk_08.w = 0;
             target = func_020490bc(state, w);
         }
@@ -2352,11 +2352,11 @@ void func_020487c0(Unk02048120 *a, s32 b) {
     }
     a->mUnk_b08 = b;
     func_02047f30_inline(a->mUnk_b00);
-    d = data_0208b7c4->mUnk_28 - 14;
+    d = gBlockSession->mUnk_28 - 14;
     c = _u32_div_f(a->mUnk_b08 + d - 1, d);
     c = ((c + 31) >> 2) << 4;
     e = OS_DisableInterrupts();
-    f = data_0208b7c4->mUnk_14(data_0208b7c4->mUnk_18, c, 0);
+    f = gBlockSession->mUnk_14(gBlockSession->mUnk_18, c, 0);
     OS_RestoreInterrupts(e);
     a->mUnk_b00 = f;
     a->mUnk_080[0] = a->mUnk_b00;
@@ -2374,7 +2374,7 @@ void ProcessBlockReceiveMessage(Unk020484b0 *a) {
     FSArchive *j;
 
     b = WBT_AidbitmapToAid(a->mUnk_0a);
-    c = data_0208b7c4;
+    c = gBlockSession;
     d = &c->mUnk_440_a;
     switch (a->mUnk_00) {
     case 2:
@@ -2382,27 +2382,27 @@ void ProcessBlockReceiveMessage(Unk020484b0 *a) {
             return;
         }
         c->mUnk_28 = a->mUnk_14.mUnk_0b.mUnk_16 + 14;
-        data_0208b7c4->mUnk_2c = a->mUnk_14.mUnk_0b.mUnk_18 + 14;
-        if (data_0208b7c4->mUnk_20 == 0) {
+        gBlockSession->mUnk_2c = a->mUnk_14.mUnk_0b.mUnk_18 + 14;
+        if (gBlockSession->mUnk_20 == 0) {
             TryRequestBlockNode(1, 0, d, (u32) ProcessBlockReceiveMessage);
             return;
         }
-        if (data_0208b7c4->mUnk_1c == 0) {
+        if (gBlockSession->mUnk_1c == 0) {
             return;
         }
         func_020487c0(d, -1);
-        func_02048ed4(data_0208b7c4->mUnk_1c);
+        func_02048ed4(gBlockSession->mUnk_1c);
         return;
     case 6:
         c->mUnk_24 = d->mUnk_000[b]->mUnk_04;
-        h = data_0208b7c4->mUnk_24;
+        h = gBlockSession->mUnk_24;
         e = OS_DisableInterrupts();
-        f = data_0208b7c4->mUnk_14(data_0208b7c4->mUnk_18, h, 0);
+        f = gBlockSession->mUnk_14(gBlockSession->mUnk_18, h, 0);
         OS_RestoreInterrupts(e);
-        data_0208b7c4->mUnk_20 = f;
-        func_020487c0(d, data_0208b7c4->mUnk_24);
-        d->mUnk_040[b] = data_0208b7c4->mUnk_20;
-        TryRequestBlockData(1, 0x20000, d->mUnk_040, data_0208b7c4->mUnk_24, d->mUnk_080,
+        gBlockSession->mUnk_20 = f;
+        func_020487c0(d, gBlockSession->mUnk_24);
+        d->mUnk_040[b] = gBlockSession->mUnk_20;
+        TryRequestBlockData(1, 0x20000, d->mUnk_040, gBlockSession->mUnk_24, d->mUnk_080,
                             (u32) ProcessBlockReceiveMessage);
         return;
     case 4:
@@ -2411,12 +2411,12 @@ void ProcessBlockReceiveMessage(Unk020484b0 *a) {
         }
         if (c->mUnk_0c != 2) {
             DC_FlushRange(c->mUnk_20, c->mUnk_24);
-            d->mUnk_b04 = ReloadRomArchiveFromBlock((u32 *)data_0208b7c4->mUnk_20);
-            data_0208b7c4->mUnk_0c = 2;
-            if (data_0208b7c4->mUnk_10 == 0) {
+            d->mUnk_b04 = ReloadRomArchiveFromBlock((u32 *) gBlockSession->mUnk_20);
+            gBlockSession->mUnk_0c = 2;
+            if (gBlockSession->mUnk_10 == 0) {
                 return;
             }
-            data_0208b7c4->mUnk_10(0);
+            gBlockSession->mUnk_10(0);
             return;
         }
         if (func_020494f8(2, 1, d->mUnk_b0c, 1) == 0) {
@@ -2435,8 +2435,8 @@ void ProcessBlockReceiveMessage(Unk020484b0 *a) {
                 return;
             }
             d->mUnk_b0c = i->mUnk_04;
-            d->mUnk_040[b] = data_0208b7c4->mUnk_1c->mUnk_30;
-            TryRequestBlockData(1, d->mUnk_b0c, d->mUnk_040, data_0208b7c4->mUnk_1c->mUnk_38, d->mUnk_080,
+            d->mUnk_040[b] = gBlockSession->mUnk_1c->mUnk_30;
+            TryRequestBlockData(1, d->mUnk_b0c, d->mUnk_040, gBlockSession->mUnk_1c->mUnk_38, d->mUnk_080,
                                 (u32) ProcessBlockReceiveMessage);
             return;
         case 3:
@@ -2459,7 +2459,7 @@ void InitBlockSession(u32 a, void (*b)(s32 a), void *(*c)(void *, s32, void *), 
     if (e == 0) {
         HaltWithRegisters();
     }
-    data_0208b7c4 = e;
+    gBlockSession = e;
     FS_Init(-1);
     f = a;
     e->mUnk_30 = f;
@@ -2493,7 +2493,7 @@ void StartParentBlockSession(u16 a, void (*b)(s32 a), void *(*c)(void *, s32, vo
         data_0208b7ec = 1;
         InitBlockSession(a, b, c, d);
         OS_RestoreInterrupts(h);
-        i = *(Unk0208b7c4 *volatile *) &data_0208b7c4;
+        i = *(Unk0208b7c4 *volatile *) &gBlockSession;
         j = &i->mUnk_440_b;
         i->mUnk_00 = 1;
         MI_CpuFill8(j, 0, sizeof(*j));
@@ -2537,7 +2537,7 @@ void StartParentBlockSession(u16 a, void (*b)(s32 a), void *(*c)(void *, s32, vo
         l->mUnk_084 = 1;
         MI_CpuFill8(l, 0, sizeof(*l));
         WBT_RegisterBlock((Unk02072fc4N *) l->mUnk_004, 0x20000, (void *) data_0208025c, i->mUnk_20,
-                          data_0208b7c4->mUnk_24, 0);
+                          gBlockSession->mUnk_24, 0);
         i->mUnk_0c = 1;
         func_02047cf0();
         return;
@@ -2558,7 +2558,7 @@ void func_02048120(u16 a, void (*b)(s32 a), void *(*c)(void *, s32, void *), voi
         data_0208b7ec = 1;
         InitBlockSession(a, b, c, d);
         OS_RestoreInterrupts(e);
-        f = data_0208b7c4;
+        f = gBlockSession;
         g = &f->mUnk_440_a;
         f->mUnk_00 = 0;
         DC_FlushRange(g, 0xb10);
@@ -2588,8 +2588,8 @@ void func_020480a4(void) {
     Unk0208b7c4 *a;
     Unk02048120 *b;
 
-    data_0208b7c4->mUnk_04 = 1;
-    a = data_0208b7c4;
+    gBlockSession->mUnk_04 = 1;
+    a = gBlockSession;
     if (a->mUnk_00 == 0) {
         b = &a->mUnk_440_a;
         WM_ReadStatus(b->mUnk_340);
@@ -2597,8 +2597,8 @@ void func_020480a4(void) {
         TryRequestBlockCount(1, (u32) ProcessBlockReceiveMessage);
     } else {
         a->mUnk_0c = 2;
-        if (data_0208b7c4->mUnk_10 != 0) {
-            data_0208b7c4->mUnk_10(0);
+        if (gBlockSession->mUnk_10 != 0) {
+            gBlockSession->mUnk_10(0);
         }
     }
     SendMpDataToPort();
@@ -2613,7 +2613,7 @@ void StopBlockSession(void) {
     Unk02048ed4 *f;
     FSArchive *g;
 
-    a = data_0208b7c4;
+    a = gBlockSession;
     b = OS_DisableInterrupts();
     if (data_0208b7ec != 0) {
         c = a->mUnk_20;
@@ -2623,7 +2623,7 @@ void StopBlockSession(void) {
             a->mUnk_24 = 0;
         }
         a->mUnk_0c = 0;
-        if (data_0208b7c4->mUnk_00 == 0) {
+        if (gBlockSession->mUnk_00 == 0) {
             e = &a->mUnk_440_a;
             f = a->mUnk_1c;
             if (f != 0) {
@@ -2636,33 +2636,33 @@ void StopBlockSession(void) {
             func_02047cac();
         }
         WBT_End();
-        WM_SetPortCallback(data_0208b7c4->mUnk_30, (void (*)(void *)) 0, NULL);
-        d = data_0208b7c4;
+        WM_SetPortCallback(gBlockSession->mUnk_30, (void (*)(void *)) 0, NULL);
+        d = gBlockSession;
         func_02047f30_inline(d);
-        data_0208b7c4 = 0;
+        gBlockSession = 0;
         data_0208b7ec = 0;
     }
     OS_RestoreInterrupts(b);
 }
 
 u32 func_02047f14(void) {
-    if (data_0208b7c4 != 0) {
-        return data_0208b7c4->mUnk_0c;
+    if (gBlockSession != 0) {
+        return gBlockSession->mUnk_0c;
     }
     return 0;
 }
 
 u32 func_02047ed4(void) {
-    if (data_0208b7ec == 0 || data_0208b7c4->mUnk_00 == 0) {
+    if (data_0208b7ec == 0 || gBlockSession->mUnk_00 == 0) {
         return 0;
     }
-    return data_0208b7c4->mUnk_440.mUnk_3558;
+    return gBlockSession->mUnk_440.mUnk_3558;
 }
 
 void func_02047ea8(u32 a) {
     u32 s = OS_DisableInterrupts();
 
-    data_0208b7c4->mUnk_440.mUnk_3550 = a & ~1;
+    gBlockSession->mUnk_440.mUnk_3550 = a & ~1;
     OS_RestoreInterrupts(s);
 }
 
@@ -2671,7 +2671,7 @@ void func_02047e94(void) {
 }
 
 void WorkerBlockReadLoop(void *a) {
-    Unk02048890 *q = &data_0208b7c4->mUnk_440;
+    Unk02048890 *q = &gBlockSession->mUnk_440;
     s32 i;
     u32 s;
     Unk02048890N *r;
@@ -2680,7 +2680,7 @@ void WorkerBlockReadLoop(void *a) {
         s = OS_DisableInterrupts();
         r = q->mUnk_3548;
         while (r == 0) {
-            if (data_0208b7c4->mUnk_0c == 0) {
+            if (gBlockSession->mUnk_0c == 0) {
                 OS_RestoreInterrupts(s);
                 return;
             }

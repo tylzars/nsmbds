@@ -658,7 +658,7 @@ void MultiRingPieceScene::AdvanceTimerThenNextRoundOrEnd() {
                 u8 playerCount = gPresentParticipantCount;
                 randomValue = AdvanceRandomAndSetCaller() >> 16;
                 mFirstPlayer = (randomValue & 0x7fff) * playerCount >> 15;
-                func_ov129_020b91cc(4);
+                StartLiveSceneState(4);
                 return;
             }
             mIsRoundShown = 0;
@@ -677,9 +677,9 @@ void MultiRingPieceScene::StartRankMessage() {
     gSecondKindX = 128;
     gSecondKindY = 128;
     if (mEntriesAndCounters.DoCounterValuesMatch() == 1) {
-        func_ov129_020b91cc(12);
+        StartLiveSceneState(12);
     } else {
-        func_ov129_020b91cc(ComputeCounterRankIfLive(func_02046c28()) + 13);
+        StartLiveSceneState(ComputeCounterRankIfLive(func_02046c28()) + 13);
         if (ComputeCounterRankIfLive(func_02046c28()) == 0) {
             mPartDropper.StartLikeFileAnm();
             mCenterImageIndex = 0;

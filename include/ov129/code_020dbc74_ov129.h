@@ -171,7 +171,7 @@ struct TouchMarker {
     /* 06 */ u8 pad_06[0x2];
 };
 
-class UnkStruct_020dbc74 : public UnkStruct_020b9698 {
+class UnkStruct_020dbc74 : public LiveScene {
 public:
     virtual s32 TryInitOnCreate();
     virtual s32 AdvanceOnExecute();

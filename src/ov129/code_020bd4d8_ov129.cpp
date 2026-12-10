@@ -137,15 +137,15 @@ MultiCharacter::MultiCharacter() : mModelFile(0) {}
 
 MultiCharacter::~MultiCharacter() {
     if (mModelFile != 0) {
-        func_0204430c(mModelFile);
+        ReleaseFileReference(mModelFile);
         mModelFile = 0;
-        func_0204430c(&gCharacterJumpAnmFile);
-        func_0204430c(&gCharacter2jmp1AnmFile);
-        func_0204430c(&gCharacterRollJumpAnmFile);
-        func_0204430c(&gCharacterWjmpAnmFile);
-        func_0204430c(&gCharacterSdownAnmFile);
-        func_0204430c(&gCharacterStruggleAnmFile);
-        func_0204430c(&gCharacterFirejmpAnmFile);
+        ReleaseFileReference(&gCharacterJumpAnmFile);
+        ReleaseFileReference(&gCharacter2jmp1AnmFile);
+        ReleaseFileReference(&gCharacterRollJumpAnmFile);
+        ReleaseFileReference(&gCharacterWjmpAnmFile);
+        ReleaseFileReference(&gCharacterSdownAnmFile);
+        ReleaseFileReference(&gCharacterStruggleAnmFile);
+        ReleaseFileReference(&gCharacterFirejmpAnmFile);
         gCharacterJumpAnm = 0;
         gCharacter2jmp1Anm = 0;
         gCharacterWjmpAnm = 0;
@@ -165,13 +165,13 @@ BOOL MultiCharacter::TryInitModelAndAnimation(s32 playerIndex) {
             mModelFile = &gModelFileForOtherPlayers;
             break;
     }
-    gCharacterJumpAnm = func_ov130_021249cc(&gCharacterJumpAnmFile);
-    gCharacter2jmp1Anm = func_ov130_021249cc(&gCharacter2jmp1AnmFile);
-    gCharacterRollJumpAnm = func_ov130_021249cc(&gCharacterRollJumpAnmFile);
-    gCharacterWjmpAnm = func_ov130_021249cc(&gCharacterWjmpAnmFile);
-    gCharacterSdownAnm = func_ov130_021249cc(&gCharacterSdownAnmFile);
-    gCharacterStruggleAnm = func_ov130_021249cc(&gCharacterStruggleAnmFile);
-    gCharacterFirejmpAnm = func_ov130_021249cc(&gCharacterFirejmpAnmFile);
+    gCharacterJumpAnm = AcquireFileHeader(&gCharacterJumpAnmFile);
+    gCharacter2jmp1Anm = AcquireFileHeader(&gCharacter2jmp1AnmFile);
+    gCharacterRollJumpAnm = AcquireFileHeader(&gCharacterRollJumpAnmFile);
+    gCharacterWjmpAnm = AcquireFileHeader(&gCharacterWjmpAnmFile);
+    gCharacterSdownAnm = AcquireFileHeader(&gCharacterSdownAnmFile);
+    gCharacterStruggleAnm = AcquireFileHeader(&gCharacterStruggleAnmFile);
+    gCharacterFirejmpAnm = AcquireFileHeader(&gCharacterFirejmpAnmFile);
     mModelAndAnimation.TryInitModelAndAnm(func_ov130_02124a00(mModelFile), gCharacterRollJumpAnm, 0, 0, 0);
     mAnimationIndex = 0;
     if (gFirstCamera != 0) {

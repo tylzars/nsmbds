@@ -40,7 +40,7 @@ public:
     BOOL TryLocateTextureByTableIndex(u32 a);
     BOOL TryLocateIKinokoAshibSTexture();
 
-    /* 00 */ UnkStruct_02018b68 mTextureHolder;
+    /* 00 */ TextureHolder mTextureHolder;
     /* 08 */ TextureParams mTextureParams;
     /* 10 */ s16 mTopVertexY;
     /* 12 */ s16 mBottomVertexY;
@@ -59,7 +59,7 @@ public:
     BOOL TryLocateIKinokoKukiYLTexture();
     BOOL TryLocateIKinokoKukiSLTexture();
 
-    /* 000 */ UnkStruct_02018b68 mUnk_000;
+    /* 000 */ TextureHolder mUnk_000;
     /* 008 */ u8 pad_008[0x14];
     /* 01c */ UnkStruct_020030d8 mUnk_01c[9];
     /* 088 */ s32 mUnk_088[8];
@@ -93,7 +93,7 @@ public:
     void RefreshVertexYs(s32 a);
     BOOL TryLocateIKinokoAshibTTexture();
 
-    /* 00 */ UnkStruct_02018b68 mTextureHolder;
+    /* 00 */ TextureHolder mTextureHolder;
     /* 08 */ TextureParams mTextureParams;
     /* 10 */ s16 mTopVertexY;
     /* 12 */ s16 mBottomVertexY;
@@ -117,7 +117,7 @@ public:
     void RefreshTopVertexY(s32 a);
     BOOL TryLocateIKinokoAshibYTexture();
 
-    /* 00 */ UnkStruct_02018b68 mTextureHolder;
+    /* 00 */ TextureHolder mTextureHolder;
     /* 08 */ TextureParams mTextureParams;
     /* 10 */ s16 mTopVertexY;
     /* 12 */ s16 mBottomVertexY;
@@ -154,7 +154,7 @@ public:
     void RefreshVertexYs(s32 a);
     BOOL TryLocateTextureByTableIndex(u32 a);
 
-    /* 00 */ UnkStruct_02018b68 mTextureHolder;
+    /* 00 */ TextureHolder mTextureHolder;
     /* 08 */ TextureParams mTextureParams;
     /* 10 */ s16 mTopVertexY;
     /* 12 */ s16 mBottomVertexY;
@@ -168,7 +168,7 @@ public:
     void func_ov090_0217edb0();
     BOOL TryLocateIKinokoKukiUTexture();
 
-    /* 00 */ UnkStruct_02018b68 mUnk_00;
+    /* 00 */ TextureHolder mUnk_00;
     /* 08 */ u32 mUnk_08;
     /* 0c */ u32 mUnk_0c;
     /* 10 */ u32 mUnk_10;
@@ -414,7 +414,7 @@ public:
     void RefreshStripPoints(Vector *a, s32 b);
     void ReadTextureParams(s32 a);
 
-    /* 00 */ UnkStruct_02018b68 mTextureHolder;
+    /* 00 */ TextureHolder mTextureHolder;
     /* 08 */ s16 mStripPoints[18][2];
     /* 50 */ u32 mTexImageParam;
     /* 54 */ u32 mTexPlttBase;

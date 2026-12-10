@@ -205,7 +205,7 @@ BOOL Gesso::AdvanceRise(s32 a) {
             mRiseCount = 0;
             mFacing = ((AdvanceRandomAndSetCaller() & 0x7fff) << 1) >> 15;
         }
-        mTargetVelocity.x = data_ov000_020c4ec4[mFacing] * 0x2400;
+        mTargetVelocity.x = gSignByDirection[mFacing] * 0x2400;
         mTargetVelocity.y = 0x2400;
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (mCurrentFuncStep != -1) {

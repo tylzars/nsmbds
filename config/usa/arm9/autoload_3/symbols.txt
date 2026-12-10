@@ -95,7 +95,7 @@ gActiveWindowSwitch kind:bss addr:0x02085b10
 gScreenTransition kind:bss addr:0x02085b14
 data_02085b18 kind:bss addr:0x02085b18
 data_02085b1c kind:bss addr:0x02085b1c
-data_02085b20 kind:bss addr:0x02085b20
+gViewMatrix kind:bss addr:0x02085b20
 data_02085b50 kind:bss addr:0x02085b50
 data_02085b80 kind:bss(size=0x40) addr:0x02085b80
 data_02085bc0 kind:bss addr:0x02085bc0
@@ -465,7 +465,7 @@ data_0208b7b4 kind:bss addr:0x0208b7b4
 data_0208b7b8 kind:bss addr:0x0208b7b8
 data_0208b7bc kind:bss addr:0x0208b7bc
 gFakeScanActive kind:bss addr:0x0208b7c0
-data_0208b7c4 kind:bss addr:0x0208b7c4
+gBlockSession kind:bss addr:0x0208b7c4
 data_0208b7c8 kind:bss addr:0x0208b7c8
 data_0208b7cc kind:bss addr:0x0208b7cc
 gMultiBootParentActive kind:bss addr:0x0208b7d0
@@ -599,7 +599,7 @@ data_02093c74 kind:bss addr:0x02093c74
 data_02093c80 kind:bss(size=0x5c0) addr:0x02093c80
 data_02094240 kind:bss(size=0x2) addr:0x02094240
 data_02094244 kind:bss(size=0x2) addr:0x02094244
-data_02094248 kind:bss(size=0x1a) addr:0x02094248
+gVramBankMasks kind:bss(size=0x1a) addr:0x02094248
 sSubBGExtPltt kind:bss addr:0x02094264
 data_02094268 kind:bss addr:0x02094268
 sOBJExtPltt kind:bss addr:0x0209426c
@@ -670,7 +670,7 @@ fsi_ovt7 kind:bss addr:0x0209610c
 fsi_arc_rom kind:bss(size=0x5c) addr:0x02096114
 data_02096170 kind:bss(size=0x4) addr:0x02096170
 data_02096174 kind:bss(size=0x2) addr:0x02096174
-data_02096178 kind:bss(size=0x38) addr:0x02096178
+gTouchPanelState kind:bss(size=0x38) addr:0x02096178
 micInitialized kind:bss(size=0x2) addr:0x020961b0
 micWork kind:bss(size=0x1c) addr:0x020961b4
 PMi_IsInit kind:bss(size=0x2) addr:0x020961d0

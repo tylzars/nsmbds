@@ -368,7 +368,7 @@ void Projectile::SetVelocityFromSlope(s32 slopeClass, u8 slopeSide) {
     if (mDirection == slopeSide) {
         sideIndex = 1;
     }
-    mVelocity.x = data_ov000_020c4ec4[mDirection] * gSlopeVelocityXs[slopeClass][sideIndex];
+    mVelocity.x = gSignByDirection[mDirection] * gSlopeVelocityXs[slopeClass][sideIndex];
     mVelocity.y = gSlopeVelocityYs[slopeClass][sideIndex];
     mVelocity.z = 0;
 }
@@ -378,7 +378,7 @@ void Projectile::SetKindThreeVelocityFromSlope(s32 slopeClass, u8 slopeSide) {
     if (mDirection == slopeSide) {
         sideIndex = 1;
     }
-    mVelocity.x = data_ov000_020c4ec4[mDirection] * gKindThreeSlopeVelocityXs[slopeClass][sideIndex];
+    mVelocity.x = gSignByDirection[mDirection] * gKindThreeSlopeVelocityXs[slopeClass][sideIndex];
     mVelocity.y = gKindThreeSlopeVelocityYs[slopeClass][sideIndex];
     mVelocity.z = 0;
 }
@@ -430,7 +430,7 @@ void SlotColliderCallback(Collider *self, Collider *other) {
             return;
         }
         PlaneVector horizontalVector;
-        horizontalVector.mX = data_ov000_020c4ec4[(u8) ((u32) (selfOwner->mVelocity.x & 0x80000000) >> 31)] * 0x1600;
+        horizontalVector.mX = gSignByDirection[(u8) ((u32) (selfOwner->mVelocity.x & 0x80000000) >> 31)] * 0x1600;
         horizontalVector.mY = 0;
         slotObject->TryKnockBackLight(&horizontalVector);
     }

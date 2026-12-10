@@ -129,93 +129,93 @@ u8 func_0207f730(Unk0207f730 *a) {
         }
         switch (((Unk0207f730C *) p)->mUnk_00 & 0x1f) {
             case 2:
-                q = func_0207e880(p + 1, &s[0]);
+                q = ReadSignedVariableLengthValue(p + 1, &s[0]);
                 a->mUnk_00.mUnk_08 = q + 4;
                 break;
             case 3:
-                q = func_0207e880(p + 1, &s[1]);
-                q = func_0207e880(q, &s[2]);
+                q = ReadSignedVariableLengthValue(p + 1, &s[1]);
+                q = ReadSignedVariableLengthValue(q, &s[2]);
                 a->mUnk_00.mUnk_08 = q + 4;
                 break;
             case 4:
-                q = func_0207e880(p + 1, &s[3]);
+                q = ReadSignedVariableLengthValue(p + 1, &s[3]);
                 a->mUnk_00.mUnk_08 = q + 4;
                 break;
             case 5:
-                q = func_0207e880(p + 1, &s[4]);
+                q = ReadSignedVariableLengthValue(p + 1, &s[4]);
                 q = func_0207e7e8(q, &s[5]);
                 q = func_0207e7e8(q, &s[6]);
                 a->mUnk_00.mUnk_08 = q + 4;
                 break;
             case 6:
-                q = func_0207e880(p + 1, &s[7]);
-                q = func_0207e880(q, &s[8]);
+                q = ReadSignedVariableLengthValue(p + 1, &s[7]);
+                q = ReadSignedVariableLengthValue(q, &s[8]);
                 a->mUnk_00.mUnk_08 = q + 4;
                 break;
             case 7:
-                q = func_0207e880(p + 1, &s[9]);
-                q = func_0207e880(q, &s[10]);
+                q = ReadSignedVariableLengthValue(p + 1, &s[9]);
+                q = ReadSignedVariableLengthValue(q, &s[10]);
                 a->mUnk_00.mUnk_08 = q + 4;
                 break;
             case 8:
-                q = func_0207e880(p + 1, &s[11]);
-                q = func_0207e880(q, &s[12]);
-                q = func_0207e880(q, &s[13]);
+                q = ReadSignedVariableLengthValue(p + 1, &s[11]);
+                q = ReadSignedVariableLengthValue(q, &s[12]);
+                q = ReadSignedVariableLengthValue(q, &s[13]);
                 a->mUnk_00.mUnk_08 = q + 4;
                 break;
             case 9:
-                q = func_0207e880(p + 1, &s[14]);
-                q = func_0207e880(q, &s[15]);
+                q = ReadSignedVariableLengthValue(p + 1, &s[14]);
+                q = ReadSignedVariableLengthValue(q, &s[15]);
                 q = func_0207e7e8(q, &s[16]);
                 q = func_0207e7e8(q, &s[17]);
                 a->mUnk_00.mUnk_08 = q + 4;
                 break;
             case 10:
-                q = func_0207e880(p + 1, &s[18]);
+                q = ReadSignedVariableLengthValue(p + 1, &s[18]);
                 a->mUnk_00.mUnk_08 = q + 4;
                 break;
             case 11:
-                q = func_0207e880(p + 1, &s[19]);
-                q = func_0207e880(q, &s[20]);
+                q = ReadSignedVariableLengthValue(p + 1, &s[19]);
+                q = ReadSignedVariableLengthValue(q, &s[20]);
                 a->mUnk_00.mUnk_08 = q + 4;
                 break;
             case 12:
                 q = func_0207e7e8(p + 5, &s[21]);
-                q = func_0207e880(q, &s[22]);
+                q = ReadSignedVariableLengthValue(q, &s[22]);
                 a->mUnk_00.mUnk_08 = q;
                 break;
             case 13:
-                q = func_0207e880(p + 1, &s[23]);
+                q = ReadSignedVariableLengthValue(p + 1, &s[23]);
                 a->mUnk_00.mUnk_08 = q;
                 break;
             case 15:
                 q = func_0207e7e8(p + 1, &s[24]);
                 q = func_0207e7e8(q, &s[25]);
-                q = func_0207e880(q, &s[26]);
+                q = ReadSignedVariableLengthValue(q, &s[26]);
                 a->mUnk_00.mUnk_08 = q + s[24] * 4;
                 break;
             case 16:
-                q = func_0207e880(p + 1, &s[27]);
-                q = func_0207e880(q, &s[28]);
+                q = ReadSignedVariableLengthValue(p + 1, &s[27]);
+                q = ReadSignedVariableLengthValue(q, &s[28]);
                 s[30] = q[0] | q[1] << 8 | q[2] << 16 | q[3] << 24;
-                q = func_0207e880(q + 4, &s[29]);
+                q = ReadSignedVariableLengthValue(q + 4, &s[29]);
                 a->mUnk_00.mUnk_08 = q + 4;
                 break;
             case 17:
-                q = func_0207e880(p + 1, &s[31]);
-                q = func_0207e880(q, &s[33]);
-                q = func_0207e880(q + 1, &s[32]);
-                q = func_0207e880(q, &s[34]);
+                q = ReadSignedVariableLengthValue(p + 1, &s[31]);
+                q = ReadSignedVariableLengthValue(q, &s[33]);
+                q = ReadSignedVariableLengthValue(q + 1, &s[32]);
+                q = ReadSignedVariableLengthValue(q, &s[34]);
                 a->mUnk_00.mUnk_08 = q + 4;
                 break;
             case 18:
-                q = func_0207e880(p + 1, &s[35]);
-                q = func_0207e880(q + 1, &s[36]);
+                q = ReadSignedVariableLengthValue(p + 1, &s[35]);
+                q = ReadSignedVariableLengthValue(q + 1, &s[36]);
                 q = func_0207e7e8(q, &s[37]);
                 a->mUnk_00.mUnk_08 = q + 4;
                 break;
             case 19:
-                q = func_0207e880(p + 1, &s[38]);
+                q = ReadSignedVariableLengthValue(p + 1, &s[38]);
                 a->mUnk_00.mUnk_08 = q;
                 break;
             default:
@@ -225,7 +225,7 @@ u8 func_0207f730(Unk0207f730 *a) {
         break;
     }
     while ((t = func_0207f730_inline(a)) == 1) {
-        func_0207e880(*(u8 *volatile *) &a->mUnk_00.mUnk_08 + 1, &s[39]);
+        ReadSignedVariableLengthValue(*(u8 *volatile *) &a->mUnk_00.mUnk_08 + 1, &s[39]);
         a->mUnk_00.mUnk_08 += s[39];
     }
     return t;

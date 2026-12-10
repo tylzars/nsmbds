@@ -249,7 +249,7 @@ void Sanbo::StartDefeatedFlight() {
 
 void Sanbo::StartSoundStartedFlight() {
     mDefeated = 1;
-    mRotation.mAngleY = data_ov000_020c4ec4[mFacing] << 14;
+    mRotation.mAngleY = gSignByDirection[mFacing] << 14;
     mVelocity.x = data_ov000_020c4ed4[mFacing];
     mVelocity.y = 0x2000;
     mVelocity.z = 0;

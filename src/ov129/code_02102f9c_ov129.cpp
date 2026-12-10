@@ -464,7 +464,7 @@ MultiBall::MultiBall(MultiBallScene *a, s32 b) {
 }
 
 MultiBall::~MultiBall() {
-    func_0204430c(&gBallModelFile);
+    ReleaseFileReference(&gBallModelFile);
 }
 
 void MultiBall::InitModel() {
@@ -650,8 +650,8 @@ void MultiBall::RefreshModelMatrix() {
         Vector modelPos(mPos.mX - 0x80000, mScene->mScrollPosByPlayer[gOwnParticipantIndex].mY - mPos.mY + 0x110000, 0);
         func_02044814(&data_0208b6e8, modelPos.x, modelPos.y, modelPos.z);
     }
-    func_0204485c(&data_0208b6e8, mRotation.mAngleZ);
-    func_020448b4(&data_0208b6e8, mRotation.mAngleX);
+    ConcatRotationMatrixZ(&data_0208b6e8, mRotation.mAngleZ);
+    ConcatRotationMatrixX(&data_0208b6e8, mRotation.mAngleX);
     func_02044888(&data_0208b6e8, mRotation.mAngleY);
     mModel.mDrawMatrix = data_0208b6e8;
 }
@@ -1113,7 +1113,7 @@ s32 MultiBallScene::Release() {
 }
 
 s32 MultiBallScene::TryContinueFrameStart() {
-    return UnkStruct_020b9698::TryContinueFrameStart() != 0;
+    return LiveScene::TryContinueFrameStart() != 0;
 }
 
 s32 MultiBallScene::UpdateOnVBlank() {
@@ -1384,9 +1384,9 @@ s32 MultiBallScene::AdvanceOnExecute() {
             if (mRankRows.mIsRevealDone != FALSE) {
                 SetKindLayer(1);
                 if (IsAllTied()) {
-                    func_ov129_020b91cc(12);
+                    StartLiveSceneState(12);
                 } else {
-                    func_ov129_020b91cc(GetRank(gOwnParticipantIndex) + 21);
+                    StartLiveSceneState(GetRank(gOwnParticipantIndex) + 21);
                 }
                 mState = MULTI_BALL_SCENE_STATE_AFTER_RANKING;
             }

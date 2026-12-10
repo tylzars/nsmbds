@@ -60,7 +60,7 @@ void LoadObjLiftBlockNsbtx(void) {
     func_02009c64(FILE_ENEMY_OBJ_LIFT_BLOCK_NSBTX, 0);
 }
 
-BOOL UnkStruct_02018b68::TryLocateObjLiftBlockTexture() {
+BOOL TextureHolder::TryLocateObjLiftBlockTexture() {
     return LocateTexture(FindSlotFileData(FILE_ENEMY_OBJ_LIFT_BLOCK_NSBTX)) != 0;
 }
 

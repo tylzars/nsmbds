@@ -183,7 +183,7 @@ void BumpingBlock::KnockBackSlotPlayer(u32 slot) {
     SlotPlayer *slotPlayer = GetObjectBySlot(slot);
     u8 sideIndex = (((u32) (slotPlayer->mPos.x - mPos.x)) & 0x80000000) >> 31;
     PlaneVector knockBackSpeed;
-    knockBackSpeed.mX = data_ov000_020c4ec4[sideIndex] * 0xc00;
+    knockBackSpeed.mX = gSignByDirection[sideIndex] * 0xc00;
     knockBackSpeed.mY = 0x3000;
     slotPlayer->TryKnockBackHeavy(&knockBackSpeed, 0);
     mSlotLaunched[slot] = 1;

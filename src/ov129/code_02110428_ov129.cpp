@@ -281,7 +281,7 @@ void MultiRoamerTrapScene::AdvanceResultThenMessageOrRank() {
             if ((u32) mRoundIndex > 0x270e) {
                 mRoundIndex = 0x270e;
             }
-            func_ov129_020b91cc(4);
+            StartLiveSceneState(4);
             return;
         }
         mRankRows.StartRanking();
@@ -302,9 +302,9 @@ void MultiRoamerTrapScene::AdvanceResultThenMessageOrRank() {
     }
     u8 ownIndex = gOwnParticipantIndex;
     if (mEntriesAndCounters.DoCounterValuesMatch()) {
-        func_ov129_020b91cc(12);
+        StartLiveSceneState(12);
     } else {
-        func_ov129_020b91cc(ComputeCounterRankIfLive(ownIndex) + 13);
+        StartLiveSceneState(ComputeCounterRankIfLive(ownIndex) + 13);
     }
     mIsRankMessageShown++;
 }

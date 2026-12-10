@@ -50,7 +50,7 @@ struct GridPos {
     /* 04 */ s32 mRow;
 };
 
-class UnkStruct_020fc7e8 : public UnkStruct_020b9698 {
+class UnkStruct_020fc7e8 : public LiveScene {
 public:
     UnkStruct_020fc7e8() {}
     virtual ~UnkStruct_020fc7e8();

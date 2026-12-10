@@ -34,7 +34,7 @@ struct Unk020b16a0D {
     /* 0e */ u8 pad_0e[2];
 };
 
-struct Unk020b16a0C {
+struct LineScrollRow {
     /* 00 */ u16 mEndLineOffset;
     /* 02 */ u8 pad_02[2];
     /* 04 */ s32 mUnk_04;
@@ -42,6 +42,6 @@ struct Unk020b16a0C {
     /* 0a */ u8 pad_0a[2];
 };
 
-extern Unk020b16a0C *data_ov000_020c7bd8[];
-extern Unk020b16a0C *data_ov000_020c7c2c[];
+extern LineScrollRow *data_ov000_020c7bd8[];
+extern LineScrollRow *data_ov000_020c7c2c[];
 extern const s16 data_02080304[];

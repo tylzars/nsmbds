@@ -54,7 +54,7 @@ void WriteWNegiNodeRotation(NNSG3dRS *a) {
     a->mJntAnmResult->mFlag = a->mJntAnmResult->mFlag & ~2;
     WriteRotationMatrixZ(&data_0208b6e8, user->mNodeRotation.mAngleZ);
     func_02044888(&data_0208b6e8, user->mNodeRotation.mAngleY);
-    func_020448b4(&data_0208b6e8, user->mNodeRotation.mAngleX);
+    ConcatRotationMatrixX(&data_0208b6e8, user->mNodeRotation.mAngleX);
     CopyMatrix(data_0208b6e8.mAxes.mElements, a->mJntAnmResult->mRot.mElements);
 }
 
@@ -325,7 +325,7 @@ s32 PendulumPlatform::DrawObject() {
     v2.x = v2.x & -0x1000;
     v2.y = v2.y & -0x1000;
     NNS_G3dGeFlushBuffer();
-    G3_LoadMtx43(&data_02085b20);
+    G3_LoadMtx43(&gViewMatrix);
     mWBouDrawer.DrawAtAngle(&v2, mRotation.mAngleZ);
     return TRUE;
 }

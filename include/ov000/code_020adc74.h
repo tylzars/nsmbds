@@ -8,7 +8,7 @@ class QuadGrid;
 
 class TileMapView;
 class QuadGrid;
-typedef void (TileMapView::*Unk020c356cFn)();
+typedef void (TileMapView::*TileMapViewVoidNoArgFn)();
 
 extern u8 *data_ov000_020c7258;
 extern u32 data_ov000_020c76f4[];

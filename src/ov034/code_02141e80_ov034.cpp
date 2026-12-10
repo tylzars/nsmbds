@@ -193,7 +193,7 @@ BOOL NetNokonoko::AdvanceRotateToOtherDepth(s32 a) {
         mCollider.mDepthFilter = data_ov000_020c4ec0[mDepthIndex];
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (mCurrentFuncStep != -1) {
-        s32 rotationStep = data_ov000_020c4ec4[mDepthIndex] * data_ov000_020c4ed0[mFacing];
+        s32 rotationStep = gSignByDirection[mDepthIndex] * data_ov000_020c4ed0[mFacing];
         if ((mUnk_08 & 0x1000) != 0) {
             rotationStep = rotationStep << 1;
         }
@@ -250,7 +250,7 @@ BOOL NetNokonoko::AdvanceJumpRotateYawAndLand(s32 a) {
         mVelocity.y = 0x2000;
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (mCurrentFuncStep != -1) {
-        s32 rotationStep = data_ov000_020c4ec4[mDepthIndex] * data_ov000_020c4ed0[mFacing];
+        s32 rotationStep = gSignByDirection[mDepthIndex] * data_ov000_020c4ed0[mFacing];
         if (mRotation.mAngleY != data_ov034_02144f58[mDepthIndex]) {
             if ((mUnk_08 & 0x1000) != 0) {
                 rotationStep = rotationStep << 1;
@@ -357,9 +357,9 @@ s32 NetNokonoko::DrawObject() {
     RefreshDrawScale();
     func_02044888(&data_0208b6e8, b.mAngleY);
     ConcatTranslationMatrix(&data_0208b6e8, 0, 0x8000, 0);
-    func_020448b4(&data_0208b6e8, b.mAngleX);
+    ConcatRotationMatrixX(&data_0208b6e8, b.mAngleX);
     ConcatTranslationMatrix(&data_0208b6e8, 0, -0x8000, 0);
-    func_0204485c(&data_0208b6e8, b.mAngleZ);
+    ConcatRotationMatrixZ(&data_0208b6e8, b.mAngleZ);
     mNetNokonokoNsbmdAndNsbca.mDrawMatrix = data_0208b6e8;
     mNetNokonokoNsbmdAndNsbca.DrawWithScale(&mDrawScale);
     return TRUE;
@@ -381,7 +381,7 @@ s32 NetNokonoko::ReactToHazard() {
 
 s32 NetNokonoko::GetFlaggedTileValueAtBounds(const TileBoundsRecord *a) {
     u32 v4 = mFacing;
-    s32 v5 = data_ov000_020c4ec4[v4 ^ 1];
+    s32 v5 = gSignByDirection[v4 ^ 1];
     s32 v1 = a->mFirst * v5 + mPos.x;
     s32 v2;
     if (v4 != 0) {

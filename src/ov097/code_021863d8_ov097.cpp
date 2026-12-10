@@ -30,7 +30,7 @@ void ThreePartHeightBand::LoadThreePartHeightBandFiles() {
 BOOL ThreePartHeightBand::TryLocateAllTexture() {
     const u16 *v2 = gThreePartHeightBandFileIds;
     const u16 *v3 = &gThreePartHeightBandFileIds[3];
-    UnkStruct_02018b68 *v1 = mTextureHolders;
+    TextureHolder *v1 = mTextureHolders;
     do {
         if (!v1++->LocateTexture(FindSlotFileData(*v2))) {
             return FALSE;
@@ -41,8 +41,8 @@ BOOL ThreePartHeightBand::TryLocateAllTexture() {
 }
 
 void ThreePartHeightBand::SetupTextureParams() {
-    UnkStruct_02018b68 *v1 = mTextureHolders;
-    UnkStruct_02018b68 *v3 = &mTextureHolders[3];
+    TextureHolder *v1 = mTextureHolders;
+    TextureHolder *v3 = &mTextureHolders[3];
     TextureParams *v2 = mTextureParams;
     do {
         WriteTextureParams(v1, v2, 0x10000, 0, 0);

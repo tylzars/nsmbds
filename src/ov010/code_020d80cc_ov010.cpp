@@ -271,7 +271,7 @@ BOOL Coin::AdvanceStationary() {
         if (GetSlotCount() != 2) {
             s32 slot = gCurrentSlot;
             if (data_ov000_020cace0[slot] == 2) {
-                if (data_ov000_020cae0c[slot] >= mPos.y) {
+                if (gSurfaceHeights[slot] >= mPos.y) {
                     Vector centerPos(mPos);
                     Vector &centerOffset = mCenterOffset;
                     func_ov000_020a0aac_inline(centerPos, centerOffset);

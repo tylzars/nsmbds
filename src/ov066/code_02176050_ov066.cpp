@@ -811,9 +811,9 @@ s32 Jugem::DrawObject() {
         drawAngles.mAngleY = mRotation.mAngleY;
         drawAngles.mAngleZ = mRotation.mAngleZ;
         func_02044814(&data_0208b6e8, drawPos.x, drawPos.y, drawPos.z);
-        func_0204485c(&data_0208b6e8, drawAngles.mAngleZ);
+        ConcatRotationMatrixZ(&data_0208b6e8, drawAngles.mAngleZ);
         func_02044888(&data_0208b6e8, drawAngles.mAngleY);
-        func_020448b4(&data_0208b6e8, drawAngles.mAngleX);
+        ConcatRotationMatrixX(&data_0208b6e8, drawAngles.mAngleX);
         mJugemCloudAndBodyNsbmdAndNsbca[0].mDrawMatrix = data_0208b6e8;
         if (mOutsideViewFlags & 1) {
             mJugemCloudAndBodyNsbmdAndNsbca[0].mRenderObject.mFlag =
@@ -838,9 +838,9 @@ s32 Jugem::DrawObject() {
         drawAngles.mAngleY = mRotation.mAngleY;
         drawAngles.mAngleZ = mRotation.mAngleZ;
         func_02044814(&data_0208b6e8, drawPos.x, drawPos.y, drawPos.z);
-        func_0204485c(&data_0208b6e8, drawAngles.mAngleZ);
+        ConcatRotationMatrixZ(&data_0208b6e8, drawAngles.mAngleZ);
         func_02044888(&data_0208b6e8, drawAngles.mAngleY);
-        func_020448b4(&data_0208b6e8, drawAngles.mAngleX);
+        ConcatRotationMatrixX(&data_0208b6e8, drawAngles.mAngleX);
         mJugemCloudAndBodyNsbmdAndNsbca[1].mDrawMatrix = data_0208b6e8;
         if (mOutsideViewFlags & 2) {
             mJugemCloudAndBodyNsbmdAndNsbca[1].mRenderObject.mFlag =

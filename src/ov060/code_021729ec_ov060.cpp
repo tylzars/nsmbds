@@ -264,7 +264,7 @@ BOOL CloudPlatform::AdvanceNormalState() {
 
 s32 CloudPlatform::DrawObject() {
     NNS_G3dGeFlushBuffer();
-    G3_LoadMtx43(&data_02085b20);
+    G3_LoadMtx43(&gViewMatrix);
     Vector v1(mPos);
     v1.x = v1.x & -0x1000;
     v1.y = v1.y & -0x1000;

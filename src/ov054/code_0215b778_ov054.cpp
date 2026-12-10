@@ -697,8 +697,8 @@ s32 FlyingRandomBlock::DrawObject() {
     }
     func_02044814(&data_0208b6e8, v1.x, v1.y, v1.z);
     ConcatRotationsYXZ(&data_0208b6e8, v2.mAngleX, v2.mAngleY, v2.mAngleZ);
-    func_0205a2d8(v3->mModelResource, 1, 0x80);
-    func_0205a2d8(v3->mModelResource, 1, 0x400);
+    CombineOrClearAllMaterialFlags(v3->mModelResource, 1, 0x80);
+    CombineOrClearAllMaterialFlags(v3->mModelResource, 1, 0x400);
     v3->mDrawMatrix = data_0208b6e8;
     v3->DrawWithScale(&mScale);
     return 1;

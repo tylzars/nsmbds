@@ -15,7 +15,7 @@ struct ProcessKindRecord;
 
 class BossPackun;
 
-typedef BOOL (BossPackun::*Unk0213473cFn)(s32);
+typedef BOOL (BossPackun::*BossPackunFn)(s32);
 
 class Collider;
 
@@ -44,7 +44,7 @@ public:
     void UpdateBlink();
     void AdvanceCurrentFunc(s32 a);
     BOOL AdvanceDefeatFog(s32 a);
-    BOOL SetCurrentFunc(Unk0213473cFn a, s32 b);
+    BOOL SetCurrentFunc(BossPackunFn a, s32 b);
     BOOL AdvanceDefeatScaleUpThenDown(s32 a);
     BOOL AdvanceFallThenSlam(s32 a);
     BOOL AdvanceJumpAndLand(s32 a);
@@ -98,7 +98,7 @@ public:
     /* 6ac */ Rotation mFirstJointRotation;
     /* 6b8 */ Rotation mSecondJointRotation;
     /* 6c4 */ Rotation mThirdJointRotation;
-    /* 6d0 */ Unk0213473cFn mCurrentFunc;
+    /* 6d0 */ BossPackunFn mCurrentFunc;
     /* 6d8 */ s16 mCurrentFuncStep;
     /* 6da */ s16 mStep;
     /* 6dc */ s16 mBlinkTimer;

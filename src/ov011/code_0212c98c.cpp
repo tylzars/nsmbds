@@ -267,12 +267,12 @@ void CharacterModel::Draw(MtxFx43 *matrix, Vector *scale, u32 paletteRow, BOOL d
         p->mRenderObject.mFlag &= ~4;
         t->mRenderObject.mFlag &= ~4;
     }
-    func_0205a2d8(p->mModelResource, 1, 0x40);
-    func_0205a2d8(p->mModelResource, 1, 0x80);
+    CombineOrClearAllMaterialFlags(p->mModelResource, 1, 0x40);
+    CombineOrClearAllMaterialFlags(p->mModelResource, 1, 0x80);
     NNS_G3dMdlSetMdlDiffAll(p->mModelResource, diffuseColor);
     NNS_G3dMdlSetMdlAmbAll(p->mModelResource, ambientColor);
-    func_0205a2d8(t->mModelResource, 1, 0x40);
-    func_0205a2d8(t->mModelResource, 1, 0x80);
+    CombineOrClearAllMaterialFlags(t->mModelResource, 1, 0x40);
+    CombineOrClearAllMaterialFlags(t->mModelResource, 1, 0x80);
     NNS_G3dMdlSetMdlDiffAll(t->mModelResource, diffuseColor);
     NNS_G3dMdlSetMdlAmbAll(t->mModelResource, ambientColor);
     o->mFrame = mBodyFrameCounter.mFramePosition;

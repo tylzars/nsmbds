@@ -62,7 +62,7 @@ void AJiku::FlushBufferAndDrawWithModel() {
         v1.z = v1.z - 0x400;
         func_02044814(&data_0208b6e8, v1.x, v1.y, v1.z);
     }
-    func_0204485c(&data_0208b6e8, mRotation.mAngleZ);
+    ConcatRotationMatrixZ(&data_0208b6e8, mRotation.mAngleZ);
     mAJikuNsbmd.mDrawMatrix = data_0208b6e8;
     mAJikuNsbmd.DrawWithScale(&mScale);
 }
@@ -120,7 +120,7 @@ void AJiku::DrawAtFourOffsets() {
         position.y = position.y + record->mOffset.mY;
         position.x = position.x & -0x1000;
         position.y = position.y & -0x1000;
-        G3_LoadMtx43(&data_02085b20);
+        G3_LoadMtx43(&gViewMatrix);
         static Vector v3(-0x30000, 0x8000, 0);
         mWheelLiftNsbtx.DrawQuadsOfLength(&position, &v3, 0x60000, 0);
         record++;

@@ -46,8 +46,8 @@ struct Ripple {
 typedef struct WaveStrip {
     void Draw(Vector *b, u32 c, s32 d);
     void AdvanceImage();
-    void ResetImages(UnkStruct_02018b68 *b, u8 c);
-    void CopyImageParams(UnkStruct_02018b68 *b);
+    void ResetImages(TextureHolder *b, u8 c);
+    void CopyImageParams(TextureHolder *b);
     /* 000 */ s32 mColumnHeights[224];
     /* 380 */ TextureParams mTextureParams;
     /* 388 */ u32 mImageParams[8];
@@ -76,7 +76,7 @@ typedef struct SurfaceWaves {
     void Draw(Vector *b, s32 c);
     void UpdateColumnHeights(Vector *b, Vector *c);
     void Advance();
-    void SetupRowOrHalt(UnkStruct_02018b68 *b, u32 c);
+    void SetupRowOrHalt(TextureHolder *b, u32 c);
     void ClampColumnHeights();
     void AddSineWaves(s32 b);
     /* 000 */ Ripple mRipples[8];
@@ -903,7 +903,7 @@ public:
     void DrawByDrawFunc();
 
     /* 3f4 */ u8 pad_3f4[4];
-    /* 3f8 */ UnkStruct_02018b68 mTextureAnimation;
+    /* 3f8 */ TextureHolder mTextureAnimation;
     /* 400 */ Unk021702c8Fn mDrawFunc;
     /* 408 */ SurfaceStateEntry *mStateEntry;
     /* 40c */ Vector mOffsetPosition;
@@ -1125,7 +1125,7 @@ public:
     s32 ComputeThickness(s32 a, s32 b);
     BOOL TryLocateRopeTexture();
 
-    /* 00 */ UnkStruct_02018b68 mTexture;
+    /* 00 */ TextureHolder mTexture;
     /* 08 */ s32 mTexImageParam;
     /* 0c */ s32 mTexPlttBase;
     /* 10 */ PlaneVector mControlPoints[4];
@@ -1158,7 +1158,7 @@ public:
     void RefreshExtendedLengths(s32 a);
     void Draw(Vector *a, UnkStruct_0200314c *b, UnkStruct_0200314c *c);
 
-    /* 00 */ UnkStruct_02018b68 mTexture;
+    /* 00 */ TextureHolder mTexture;
     /* 08 */ s32 mPrimitiveType;
     /* 0c */ TextureParams mTextureParams;
     /* 14 */ s32 mTextureHeight;
@@ -1201,7 +1201,7 @@ public:
     void InitPartTextureParams();
     BOOL TryLocateWTutaTexture();
 
-    /* 00 */ UnkStruct_02018b68 mTexture;
+    /* 00 */ TextureHolder mTexture;
     /* 08 */ TextureParams mFirstPartTextureParams;
     /* 10 */ TextureParams mSecondPartTextureParams;
     /* 18 */ TextureParams mThirdPartTextureParams;

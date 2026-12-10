@@ -246,15 +246,15 @@ void MultiFallOutScene::AdvanceEndTimerThenShowResult() {
     }
     if (GetPlayerSide(gOwnParticipantIndex) != 0) {
         if (gFallOutsRemainingBySide[1] != 0) {
-            func_ov129_020b91cc(9);
+            StartLiveSceneState(9);
         } else {
-            func_ov129_020b91cc(11);
+            StartLiveSceneState(11);
         }
     } else {
         if (gFallOutsRemainingBySide[0] != 0) {
-            func_ov129_020b91cc(9);
+            StartLiveSceneState(9);
         } else {
-            func_ov129_020b91cc(11);
+            StartLiveSceneState(11);
         }
     }
     mHandlerFunc = &MultiFallOutScene::NopHandler;
@@ -429,7 +429,7 @@ s32 MultiFallOutScene::UpdateOnVBlank() {
 }
 
 s32 MultiFallOutScene::TryContinueFrameStart() {
-    if (UnkStruct_020b9698::TryContinueFrameStart() == 0) {
+    if (LiveScene::TryContinueFrameStart() == 0) {
         return 0;
     }
     if (data_0208b614->IsFadeClear() != 0) {

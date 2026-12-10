@@ -529,9 +529,9 @@ s32 KoopaKey::DrawObject() {
         RefreshDrawScale();
         CallWrapPositionFunc(&a, &b, 1);
         func_02044814(&data_0208b6e8, a.x, a.y, a.z);
-        func_020448b4(&data_0208b6e8, b.mAngleX);
+        ConcatRotationMatrixX(&data_0208b6e8, b.mAngleX);
         func_02044888(&data_0208b6e8, b.mAngleY);
-        func_0204485c(&data_0208b6e8, b.mAngleZ);
+        ConcatRotationMatrixZ(&data_0208b6e8, b.mAngleZ);
         mModel.mDrawMatrix = data_0208b6e8;
         mModel.DrawWithScale(&mDrawScale);
     }

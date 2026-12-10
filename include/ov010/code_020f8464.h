@@ -19,7 +19,7 @@ struct NinePartQuad {
     void RefreshVertexCoords(s32 b, s32 c);
     void RefreshExtents(s32 b, s32 c);
     void SetupTextureParams();
-    /* 00 */ UnkStruct_02018b68 mTextureParts[5];
+    /* 00 */ TextureHolder mTextureParts[5];
     /* 28 */ TextureParams mTextureParams[13];
     /* 90 */ s32 mMarginTopY;
     /* 94 */ s32 mOuterTopY;

@@ -43,8 +43,8 @@ typedef struct Unk02121410 {
 } Unk02121410;
 extern Unk02121410 data_ov129_02121410;
 
-class UnkStruct_020b9698;
-extern UnkStruct_020b9698 *gLiveScene;
+class LiveScene;
+extern LiveScene *gLiveScene;
 
 class UnkStruct_020bba38;
 extern UnkStruct_020bba38 *gLivePool;
@@ -133,10 +133,10 @@ public:
     /* 30 */ s32 mSceneAllowsFinishLatch;
 };
 
-class UnkStruct_020b9698 : public Scene {
+class LiveScene : public Scene {
 public:
-    UnkStruct_020b9698();
-    virtual ~UnkStruct_020b9698();
+    LiveScene();
+    virtual ~LiveScene();
     virtual s32 TryPassCreateGate();
     void DrawAlternatingEntry(s32 a, s32 b);
     virtual void ProcessCreateResult(s32 a);
@@ -164,7 +164,7 @@ public:
     /* bd */ u8 pad_bd[0x3];
 };
 
-class UnkStruct_020b979c : public UnkStruct_020b9698 {
+class UnkStruct_020b979c : public LiveScene {
 public:
     virtual ~UnkStruct_020b979c() {}
     virtual void ProcessCreateResult(s32 a);
@@ -178,7 +178,7 @@ public:
     /* 188 */ UnkStruct_02023180 mEmitterManagers;
 };
 
-class MultiCameraScene : public UnkStruct_020b9698 {
+class MultiCameraScene : public LiveScene {
 public:
     MultiCameraScene();
     virtual ~MultiCameraScene();
@@ -372,7 +372,7 @@ typedef void (UnkStruct_020ccd94::*Unk020ccd94Fn)(s32);
 typedef void (UnkStruct_020ccd94::*Unk020ccd94FnC)();
 typedef void (UnkStruct_020ccd94::*Unk020ccd94FnB)(s32, s32);
 
-class UnkStruct_020ccd94 : public UnkStruct_020b9698 {
+class UnkStruct_020ccd94 : public LiveScene {
 public:
     void AdvanceMicPrompt();
     void StartMicPrompt();
@@ -569,7 +569,7 @@ class MultiPieceZoneScene;
 typedef void (MultiPieceZoneScene::*Unk020d0b14Fn)(s32);
 typedef void (MultiPieceZoneScene::*Unk020d0b14FnB)();
 
-class MultiPieceZoneScene : public UnkStruct_020b9698 {
+class MultiPieceZoneScene : public LiveScene {
 public:
     MultiPieceZoneScene() {}
     virtual ~MultiPieceZoneScene();
@@ -733,7 +733,7 @@ typedef struct Unk020d3018D {
 class PaddleBallScene;
 typedef void (PaddleBallScene::*Unk020d3018Fn)(s32);
 
-class PaddleBallScene : public UnkStruct_020b9698 {
+class PaddleBallScene : public LiveScene {
 public:
     PaddleBallScene() {}
     virtual ~PaddleBallScene();

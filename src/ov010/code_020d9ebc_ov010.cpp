@@ -310,8 +310,8 @@ s32 RotatingPlatform::TryInitOnCreate() {
     if (TryCreateFittedHeap(0x40, data_0208b720) == 0) {
         return 0;
     }
-    func_0205a2d8(mModel.mModelResource, 1, 0x80);
-    func_0205a2d8(mModel.mModelResource, 1, 0x400);
+    CombineOrClearAllMaterialFlags(mModel.mModelResource, 1, 0x80);
+    CombineOrClearAllMaterialFlags(mModel.mModelResource, 1, 0x400);
     SetRenderObjectCallback(WriteNodeTranslation);
     SetCallbackUser(this);
     mPos.y -= 0xc000;

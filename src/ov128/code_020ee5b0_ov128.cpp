@@ -39,34 +39,33 @@ static inline void func_ov128_020efb20_inline(void *p, u16 v, u32 n) {
 }
 
 Process *func_ov128_020f31ac(void) {
-    return new UnkStruct_020ee5b0();
+    return new BallScene();
 }
 
 s32 data_ov128_02100810[2] = {31, 47};
 
 Unk0201f3a4B data_ov128_02100828 = {{func_ov128_020f31ac, 347, 347}, 1, 9, data_ov128_02100810};
 
-Unk020ee5b0Fn gDrifterStateAdvanceFuncs[3] = {&UnkStruct_020ee5b0::AdvanceToRandomState,
-                                              &UnkStruct_020ee5b0::AdvanceFastSteps,
-                                              &UnkStruct_020ee5b0::AdvanceSlowAndVerticalSteps};
+Unk020ee5b0Fn gDrifterStateAdvanceFuncs[3] = {&BallScene::AdvanceToRandomState, &BallScene::AdvanceFastSteps,
+                                              &BallScene::AdvanceSlowAndVerticalSteps};
 
 const s32 gDrifterNextState[2] = {1, 2};
 
-Unk020ee5b0Fn gDrifterFastStepAdvanceFuncs[4] = {
-    &UnkStruct_020ee5b0::AdvanceFastPauseThenRandomStep, &UnkStruct_020ee5b0::AdvanceFastRightThenBrake,
-    &UnkStruct_020ee5b0::AdvanceFastLeftThenBrake, &UnkStruct_020ee5b0::AdvanceFastBrake};
+Unk020ee5b0Fn gDrifterFastStepAdvanceFuncs[4] = {&BallScene::AdvanceFastPauseThenRandomStep,
+                                                 &BallScene::AdvanceFastRightThenBrake,
+                                                 &BallScene::AdvanceFastLeftThenBrake, &BallScene::AdvanceFastBrake};
 
 const u8 gDrifterSlowNextStep[4] = {1, 2, 0, 0};
 
-Unk020ee5b0Fn gDrifterSlowStepAdvanceFuncs[4] = {
-    &UnkStruct_020ee5b0::AdvanceSlowPauseThenRandomStep, &UnkStruct_020ee5b0::AdvanceSlowRightThenBrake,
-    &UnkStruct_020ee5b0::AdvanceSlowLeftThenBrake, &UnkStruct_020ee5b0::AdvanceSlowBrake};
+Unk020ee5b0Fn gDrifterSlowStepAdvanceFuncs[4] = {&BallScene::AdvanceSlowPauseThenRandomStep,
+                                                 &BallScene::AdvanceSlowRightThenBrake,
+                                                 &BallScene::AdvanceSlowLeftThenBrake, &BallScene::AdvanceSlowBrake};
 
 const u8 gDrifterFastNextStep[4] = {1, 2, 0, 0};
 
-Unk020ee5b0Fn gDrifterVerticalStepAdvanceFuncs[3] = {&UnkStruct_020ee5b0::AdvanceVerticalToRandomTarget,
-                                                     &UnkStruct_020ee5b0::AdvanceVerticalToTarget,
-                                                     &UnkStruct_020ee5b0::AdvanceVerticalRemainingThenLower};
+Unk020ee5b0Fn gDrifterVerticalStepAdvanceFuncs[3] = {&BallScene::AdvanceVerticalToRandomTarget,
+                                                     &BallScene::AdvanceVerticalToTarget,
+                                                     &BallScene::AdvanceVerticalRemainingThenLower};
 
 const Unk020fbc28 gTileEntries[33] = {
     {61952, 61952, 61952, 61952}, {62400, 62401, 62432, 62433}, {62403, 62404, 62435, 62436},
@@ -82,7 +81,7 @@ const Unk020fbc28 gTileEntries[33] = {
     {62019, 62020, 62051, 62052}, {62112, 62113, 62144, 62145}, {62115, 62116, 62147, 62148},
 };
 
-void UnkStruct_020ee5b0::ResetDrifters() {
+void BallScene::ResetDrifters() {
     for (s32 i = 0; i < 50; i++) {
         mDrifters[i].mPosX = 0;
         mDrifters[i].mPosY = 0;
@@ -119,7 +118,7 @@ void UnkStruct_020ee5b0::ResetDrifters() {
     }
 }
 
-void UnkStruct_020ee5b0::AdvanceDrifters() {
+void BallScene::AdvanceDrifters() {
     for (s32 i = 0; i < 50; i++) {
         if (mDrifters[i].mIsActive != 0) {
             (this->*gDrifterStateAdvanceFuncs[mDrifters[i].mState])(i);
@@ -135,7 +134,7 @@ void UnkStruct_020ee5b0::AdvanceDrifters() {
     }
 }
 
-void UnkStruct_020ee5b0::AdvanceToRandomState(s32 drifterIndex) {
+void BallScene::AdvanceToRandomState(s32 drifterIndex) {
     u32 randomValue = (AdvanceRandomState(&gTickSeededRandomState.mStateWord) >> 16 & 0x7fff) * 8 >> 15;
     s32 tableIndex = 0;
     if (randomValue == 5) {
@@ -145,11 +144,11 @@ void UnkStruct_020ee5b0::AdvanceToRandomState(s32 drifterIndex) {
     mDrifters[drifterIndex].mHorizontalStep = 0;
 }
 
-void UnkStruct_020ee5b0::AdvanceFastSteps(s32 drifterIndex) {
+void BallScene::AdvanceFastSteps(s32 drifterIndex) {
     (this->*gDrifterFastStepAdvanceFuncs[mDrifters[drifterIndex].mHorizontalStep])(drifterIndex);
 }
 
-void UnkStruct_020ee5b0::AdvanceFastPauseThenRandomStep(s32 drifterIndex) {
+void BallScene::AdvanceFastPauseThenRandomStep(s32 drifterIndex) {
     if (mDrifters[drifterIndex].mPauseRemaining != 0) {
         mDrifters[drifterIndex].mPauseRemaining--;
         if ((s16) mDrifters[drifterIndex].mPauseRemaining < 0) {
@@ -170,7 +169,7 @@ void UnkStruct_020ee5b0::AdvanceFastPauseThenRandomStep(s32 drifterIndex) {
 
 inline Vector::Vector() {}
 
-void UnkStruct_020ee5b0::AdvanceFastRightThenBrake(s32 drifterIndex) {
+void BallScene::AdvanceFastRightThenBrake(s32 drifterIndex) {
     mDrifters[drifterIndex].mPosX += mDrifters[drifterIndex].mVelocityX;
     mDrifters[drifterIndex].mPosY += mDrifters[drifterIndex].mVelocityY;
     if (mDrifters[drifterIndex].mPauseRemaining != 0) {
@@ -196,7 +195,7 @@ void UnkStruct_020ee5b0::AdvanceFastRightThenBrake(s32 drifterIndex) {
     }
 }
 
-void UnkStruct_020ee5b0::AdvanceFastLeftThenBrake(s32 drifterIndex) {
+void BallScene::AdvanceFastLeftThenBrake(s32 drifterIndex) {
     mDrifters[drifterIndex].mPosX += mDrifters[drifterIndex].mVelocityX;
     mDrifters[drifterIndex].mPosY += mDrifters[drifterIndex].mVelocityY;
     if (mDrifters[drifterIndex].mPauseRemaining != 0) {
@@ -222,7 +221,7 @@ void UnkStruct_020ee5b0::AdvanceFastLeftThenBrake(s32 drifterIndex) {
     }
 }
 
-void UnkStruct_020ee5b0::AdvanceFastBrake(s32 drifterIndex) {
+void BallScene::AdvanceFastBrake(s32 drifterIndex) {
     mDrifters[drifterIndex].mPosX += mDrifters[drifterIndex].mVelocityX;
     mDrifters[drifterIndex].mPosY += mDrifters[drifterIndex].mVelocityY;
     if (mDrifters[drifterIndex].mVelocityX > 0) {
@@ -240,12 +239,12 @@ void UnkStruct_020ee5b0::AdvanceFastBrake(s32 drifterIndex) {
     }
 }
 
-void UnkStruct_020ee5b0::AdvanceSlowAndVerticalSteps(s32 drifterIndex) {
+void BallScene::AdvanceSlowAndVerticalSteps(s32 drifterIndex) {
     (this->*gDrifterSlowStepAdvanceFuncs[mDrifters[drifterIndex].mHorizontalStep])(drifterIndex);
     (this->*gDrifterVerticalStepAdvanceFuncs[mDrifters[drifterIndex].mVerticalStep])(drifterIndex);
 }
 
-void UnkStruct_020ee5b0::AdvanceSlowPauseThenRandomStep(s32 drifterIndex) {
+void BallScene::AdvanceSlowPauseThenRandomStep(s32 drifterIndex) {
     if (mDrifters[drifterIndex].mPauseRemaining != 0) {
         mDrifters[drifterIndex].mPauseRemaining--;
         if ((s16) mDrifters[drifterIndex].mPauseRemaining < 0) {
@@ -262,7 +261,7 @@ void UnkStruct_020ee5b0::AdvanceSlowPauseThenRandomStep(s32 drifterIndex) {
     }
 }
 
-void UnkStruct_020ee5b0::AdvanceSlowRightThenBrake(s32 drifterIndex) {
+void BallScene::AdvanceSlowRightThenBrake(s32 drifterIndex) {
     mDrifters[drifterIndex].mPosX += mDrifters[drifterIndex].mVelocityX;
     mDrifters[drifterIndex].mPosY += mDrifters[drifterIndex].mVelocityY;
     if (mDrifters[drifterIndex].mPauseRemaining != 0) {
@@ -290,7 +289,7 @@ void UnkStruct_020ee5b0::AdvanceSlowRightThenBrake(s32 drifterIndex) {
     }
 }
 
-void UnkStruct_020ee5b0::AdvanceSlowLeftThenBrake(s32 drifterIndex) {
+void BallScene::AdvanceSlowLeftThenBrake(s32 drifterIndex) {
     mDrifters[drifterIndex].mPosX += mDrifters[drifterIndex].mVelocityX;
     mDrifters[drifterIndex].mPosY += mDrifters[drifterIndex].mVelocityY;
     if (mDrifters[drifterIndex].mPauseRemaining != 0) {
@@ -318,7 +317,7 @@ void UnkStruct_020ee5b0::AdvanceSlowLeftThenBrake(s32 drifterIndex) {
     }
 }
 
-void UnkStruct_020ee5b0::AdvanceSlowBrake(s32 drifterIndex) {
+void BallScene::AdvanceSlowBrake(s32 drifterIndex) {
     mDrifters[drifterIndex].mPosX += mDrifters[drifterIndex].mVelocityX;
     mDrifters[drifterIndex].mPosY += mDrifters[drifterIndex].mVelocityY;
     if (mDrifters[drifterIndex].mPauseRemaining != 0) {
@@ -341,7 +340,7 @@ void UnkStruct_020ee5b0::AdvanceSlowBrake(s32 drifterIndex) {
     }
 }
 
-void UnkStruct_020ee5b0::AdvanceVerticalToRandomTarget(s32 drifterIndex) {
+void BallScene::AdvanceVerticalToRandomTarget(s32 drifterIndex) {
     mDrifters[drifterIndex].mVelocityY = 0;
     mDrifters[drifterIndex].mTargetVelocityY =
         (((AdvanceRandomState(&gTickSeededRandomState.mStateWord) >> 16 & 0x7fff) * 16 >> 15) << 4) + 768;
@@ -350,7 +349,7 @@ void UnkStruct_020ee5b0::AdvanceVerticalToRandomTarget(s32 drifterIndex) {
         (u8) (((AdvanceRandomState(&gTickSeededRandomState.mStateWord) >> 16 & 0x7fff) * 32 >> 15) + 32);
 }
 
-void UnkStruct_020ee5b0::AdvanceVerticalToTarget(s32 drifterIndex) {
+void BallScene::AdvanceVerticalToTarget(s32 drifterIndex) {
     if (mDrifters[drifterIndex].mTargetVelocityY > mDrifters[drifterIndex].mVelocityY) {
         mDrifters[drifterIndex].mVelocityY += 16;
         if (mDrifters[drifterIndex].mTargetVelocityY > mDrifters[drifterIndex].mVelocityY) {
@@ -369,7 +368,7 @@ void UnkStruct_020ee5b0::AdvanceVerticalToTarget(s32 drifterIndex) {
     }
 }
 
-void UnkStruct_020ee5b0::AdvanceVerticalRemainingThenLower(s32 drifterIndex) {
+void BallScene::AdvanceVerticalRemainingThenLower(s32 drifterIndex) {
     if (mDrifters[drifterIndex].mVerticalRemaining != 0) {
         mDrifters[drifterIndex].mVerticalRemaining--;
         if ((s16) mDrifters[drifterIndex].mVerticalRemaining < 0) {
@@ -385,7 +384,7 @@ void UnkStruct_020ee5b0::AdvanceVerticalRemainingThenLower(s32 drifterIndex) {
     }
 }
 
-void UnkStruct_020ee5b0::DrawDrifters() {
+void BallScene::DrawDrifters() {
     for (s32 i = 0; i < 50; i++) {
         if (mDrifters[i].mIsVisible != 0) {
             s32 v1 = mDrifters[i].mPosX >> 12;
@@ -398,9 +397,9 @@ void UnkStruct_020ee5b0::DrawDrifters() {
 
 UnkStruct_020ee7d0::UnkStruct_020ee7d0() {}
 
-UnkStruct_020ee5b0::UnkStruct_020ee5b0() : mUnk_5c74(FILE_SNOWBALL_SNOWMAN_HEAD_NSBMD), mModelHeader(0) {}
+BallScene::BallScene() : mUnk_5c74(FILE_SNOWBALL_SNOWMAN_HEAD_NSBMD), mModelHeader(0) {}
 
-s32 UnkStruct_020ee5b0::TryInitOnCreate() {
+s32 BallScene::TryInitOnCreate() {
     func_02006674(1);
     reg_GX_POWCNT = reg_GX_POWCNT & ~0x8000;
     mMainOnBottom = 1;
@@ -453,7 +452,7 @@ s32 UnkStruct_020ee5b0::TryInitOnCreate() {
     return 1;
 }
 
-void UnkStruct_020ee5b0::ResetForStartCode(s32 a) {
+void BallScene::ResetForStartCode(s32 a) {
     SetLatestValueAndBeatBestIfLive(0);
     ResetGame();
     if (a != 19) {
@@ -463,22 +462,22 @@ void UnkStruct_020ee5b0::ResetForStartCode(s32 a) {
     WriteVisibleTileRows();
 }
 
-s32 UnkStruct_020ee5b0::Release() {
+s32 BallScene::Release() {
     if (mModelHeader != 0) {
-        func_0204430c(&mUnk_5c74);
+        ReleaseFileReference(&mUnk_5c74);
     }
     return 1;
 }
 
-s32 UnkStruct_020ee5b0::TryContinueFrameStart() {
+s32 BallScene::TryContinueFrameStart() {
     return ValueTableScene::TryContinueFrameStart() != 0;
 }
 
-s32 UnkStruct_020ee5b0::UpdateOnVBlank() {
+s32 BallScene::UpdateOnVBlank() {
     return ValueTableScene::UpdateOnVBlank() != 0;
 }
 
-s32 UnkStruct_020ee5b0::TryContinueVBlankWrite() {
+s32 BallScene::TryContinueVBlankWrite() {
     if (GetOpenCount() == 0) {
         if (mMainOnBottom == 0) {
             reg_GX_POWCNT = reg_GX_POWCNT | 0x8000;
@@ -505,7 +504,7 @@ s32 UnkStruct_020ee5b0::TryContinueVBlankWrite() {
     return ValueTableScene::TryContinueVBlankWrite() != 0;
 }
 
-s32 UnkStruct_020ee5b0::AdvanceOnExecute() {
+s32 BallScene::AdvanceOnExecute() {
     if (mBlinkCycles == 0) {
         mIsEntryEnabled = 1;
         mBlinkCycles = 1;
@@ -769,7 +768,7 @@ s32 UnkStruct_020ee5b0::AdvanceOnExecute() {
     return 1;
 }
 
-s32 UnkStruct_020ee5b0::DrawObject() {
+s32 BallScene::DrawObject() {
     mPieceCycleFrames++;
     if (mPieceCycleFrames >= 32) {
         mPieceCycleFrames = 0;
@@ -881,7 +880,7 @@ s32 UnkStruct_020ee5b0::DrawObject() {
     return 1;
 }
 
-void UnkStruct_020ee5b0::ResetGame() {
+void BallScene::ResetGame() {
     mStartY = 5824;
     mFinishY = 400;
     mRowCount = 368;
@@ -948,7 +947,7 @@ void UnkStruct_020ee5b0::ResetGame() {
     mResultRemaining = 0;
 }
 
-void UnkStruct_020ee5b0::ResetMapPiecesAndDecor() {
+void BallScene::ResetMapPiecesAndDecor() {
     s32 i;
     for (i = 0; i < 128; i++) {
         mPieceActive[i] = 0;
@@ -1193,7 +1192,7 @@ void UnkStruct_020ee5b0::ResetMapPiecesAndDecor() {
     }
 }
 
-void UnkStruct_020ee5b0::WriteTileRow(s32 row, s32 half) {
+void BallScene::WriteTileRow(s32 row, s32 half) {
     if (half == 1) {
         s32 rowOffset = (row & 15) * 64;
         for (s32 i = 0; i < 16; i++) {
@@ -1236,7 +1235,7 @@ void UnkStruct_020ee5b0::WriteTileRow(s32 row, s32 half) {
     }
 }
 
-void UnkStruct_020ee5b0::WriteVisibleTileRows() {
+void BallScene::WriteVisibleTileRows() {
     s32 firstRow = (mScrollPos.mY >> 12) / 16 - 2;
     if (firstRow < 0) {
         firstRow = 0;
@@ -1255,7 +1254,7 @@ void UnkStruct_020ee5b0::WriteVisibleTileRows() {
     }
 }
 
-void UnkStruct_020ee5b0::RefreshCameraAndModelMatrix() {
+void BallScene::RefreshCameraAndModelMatrix() {
     s32 v1 = FX_Div(0xc0000, data_02080304[0x80]);
     if (mMainOnBottom == 0) {
         mCamera.mCamTarget.x = 0;
@@ -1280,13 +1279,13 @@ void UnkStruct_020ee5b0::RefreshCameraAndModelMatrix() {
         Vector v2(mPos.mX - 0x80000, mScrollPos.mY - mPos.mY + 0x110000, 0);
         func_02044814(&data_0208b6e8, v2.x, v2.y, v2.z);
     }
-    func_0204485c(&data_0208b6e8, mRotation.mAngleZ);
-    func_020448b4(&data_0208b6e8, mRotation.mAngleX);
+    ConcatRotationMatrixZ(&data_0208b6e8, mRotation.mAngleZ);
+    ConcatRotationMatrixX(&data_0208b6e8, mRotation.mAngleX);
     func_02044888(&data_0208b6e8, mRotation.mAngleY);
     mModel.mDrawMatrix = data_0208b6e8;
 }
 
-void UnkStruct_020ee5b0::ResolveContacts() {
+void BallScene::ResolveContacts() {
     s32 v3;
     PlaneVector a;
     s32 v1;
@@ -1446,7 +1445,7 @@ void UnkStruct_020ee5b0::ResolveContacts() {
     }
 }
 
-BOOL UnkStruct_020ee5b0::IsPointSolid(PlaneVector *point) {
+BOOL BallScene::IsPointSolid(PlaneVector *point) {
     s32 fixedRow = point->mY;
     if (fixedRow < -0x20000) {
         return 1;
@@ -1541,7 +1540,7 @@ BOOL UnkStruct_020ee5b0::IsPointSolid(PlaneVector *point) {
     }
 }
 
-BOOL UnkStruct_020ee5b0::TryMarkPieceTouched(PlaneVector *point) {
+BOOL BallScene::TryMarkPieceTouched(PlaneVector *point) {
     for (s32 i = 0; i < 128; i++) {
         if (mPieceActive[i] == 1) {
             s32 pieceColumn = mPiecePos[i].mX;
@@ -1579,7 +1578,7 @@ BOOL UnkStruct_020ee5b0::TryMarkPieceTouched(PlaneVector *point) {
     return 0;
 }
 
-BOOL UnkStruct_020ee5b0::IsPointBlocked(PlaneVector *a) {
+BOOL BallScene::IsPointBlocked(PlaneVector *a) {
     s32 v1 = a->mX;
     if (v1 < 0) {
         return 1;
@@ -1669,7 +1668,7 @@ BOOL UnkStruct_020ee5b0::IsPointBlocked(PlaneVector *a) {
     }
 }
 
-void UnkStruct_020ee5b0::ClearParticles() {
+void BallScene::ClearParticles() {
     for (s32 i = 0; i < 32; i++) {
         mParticles[i].mPos.x = 0;
         mParticles[i].mPos.y = 0;
@@ -1683,7 +1682,7 @@ void UnkStruct_020ee5b0::ClearParticles() {
     }
 }
 
-void UnkStruct_020ee5b0::AdvanceParticles() {
+void BallScene::AdvanceParticles() {
     for (s32 i = 0; i < 32; i++) {
         if (mParticles[i].mIsActive != 0) {
             if (mParticles[i].mFramesRemaining > 0) {
@@ -1703,7 +1702,7 @@ void UnkStruct_020ee5b0::AdvanceParticles() {
     }
 }
 
-void UnkStruct_020ee5b0::DrawParticles() {
+void BallScene::DrawParticles() {
     for (s32 i = 0; i < 32; i++) {
         if (mParticles[i].mIsActive != 0) {
             DrawMatrixEntryOnBoth(data_ov128_02104178[mParticles[i].mImageIndex], mParticles[i].mPos.x >> 12,
@@ -1715,4 +1714,4 @@ void UnkStruct_020ee5b0::DrawParticles() {
 
 UnkStruct_020ee7d0::~UnkStruct_020ee7d0() {}
 
-inline UnkStruct_020ee5b0::~UnkStruct_020ee5b0() {}
+inline BallScene::~BallScene() {}

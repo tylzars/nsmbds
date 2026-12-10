@@ -31,13 +31,13 @@ s32 ModelObject::DrawObject() {
     func_02044814(&data_0208b6e8, drawPos.x, drawPos.y, drawPos.z);
     func_02044888(&data_0208b6e8, drawAngles.mAngleY);
     if (mRotationOffset.mY == 0) {
-        func_020448b4(&data_0208b6e8, drawAngles.mAngleX);
+        ConcatRotationMatrixX(&data_0208b6e8, drawAngles.mAngleX);
     } else {
         ConcatTranslationMatrix(&data_0208b6e8, 0, mRotationOffset.mY, 0);
-        func_020448b4(&data_0208b6e8, drawAngles.mAngleX);
+        ConcatRotationMatrixX(&data_0208b6e8, drawAngles.mAngleX);
         ConcatTranslationMatrix(&data_0208b6e8, 0, -mRotationOffset.mY, 0);
     }
-    func_0204485c(&data_0208b6e8, drawAngles.mAngleZ);
+    ConcatRotationMatrixZ(&data_0208b6e8, drawAngles.mAngleZ);
     mModel.mDrawMatrix = data_0208b6e8;
     mModel.DrawWithScale(&mDrawScale);
     RefreshNodePositionsAfterDraw();

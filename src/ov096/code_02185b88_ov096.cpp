@@ -91,7 +91,7 @@ void Kuruma4::DrawAtEachRoundedPosition() {
         v2.z = mPos.z;
         v2.x = v2.x & -0x1000;
         v2.y = v2.y & -0x1000;
-        G3_LoadMtx43(&data_02085b20);
+        G3_LoadMtx43(&gViewMatrix);
         static Vector v3(-0x10000, 0x8000, 0);
         mKurumaLiftNsbtx.DrawQuadsOfLength(&v2, &v3, 0x20000, 0);
         v1++;
@@ -204,7 +204,7 @@ void Kuruma4::FlushBufferAndDrawWithModel() {
         v1.z = v1.z - 0x400;
         func_02044814(&data_0208b6e8, v1.x, v1.y, v1.z);
     }
-    func_0204485c(&data_0208b6e8, mAngle);
+    ConcatRotationMatrixZ(&data_0208b6e8, mAngle);
     mKuruma4Nsbmd.mDrawMatrix = data_0208b6e8;
     static Vector v2(0x1000, 0x1000, 0x1000);
     mKuruma4Nsbmd.DrawWithScale(&v2);

@@ -64,8 +64,8 @@ s32 Finger::TryInitOnCreate() {
     if (TryCreateFittedHeap(0x80, data_0208b720) == 0) {
         return 0;
     }
-    func_0205a2d8(mFingerNsbmdAndNsbca.mModelResource, 1, 0x80);
-    func_0205a2d8(mFingerNsbmdAndNsbca.mModelResource, 1, 0x400);
+    CombineOrClearAllMaterialFlags(mFingerNsbmdAndNsbca.mModelResource, 1, 0x80);
+    CombineOrClearAllMaterialFlags(mFingerNsbmdAndNsbca.mModelResource, 1, 0x400);
     mRotation.mAngleX = 0x2000;
     mPos.z = -0x100000;
     return 1;
@@ -83,8 +83,8 @@ s32 Finger::DrawObject() {
     CallWrapPositionFunc(&v1, &v2, 0);
     func_02044814(&data_0208b6e8, v1.x, v1.y, v1.z);
     func_02044888(&data_0208b6e8, v2.mAngleY);
-    func_020448b4(&data_0208b6e8, v2.mAngleX);
-    func_0204485c(&data_0208b6e8, v2.mAngleZ);
+    ConcatRotationMatrixX(&data_0208b6e8, v2.mAngleX);
+    ConcatRotationMatrixZ(&data_0208b6e8, v2.mAngleZ);
     mFingerNsbmdAndNsbca.mDrawMatrix = data_0208b6e8;
     mFingerNsbmdAndNsbca.DrawWithScale(&mScale);
     return 1;

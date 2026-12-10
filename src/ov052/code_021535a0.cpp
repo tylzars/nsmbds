@@ -959,32 +959,33 @@ void SettingsScreen::DrawRowsAndButtons() {
     } else {
         a = 2;
     }
-    func_0200419c(2, &data_ov052_0215b864, 0, a, 0, 0, 0, 0, 0, 0, z);
-    func_0200419c(3, data_ov052_0215b7a0[gFirstRowLevel], 0, a, 0, 0, 0, 0, 0, 0, z);
+    AddSubOamEntriesAtEntryPos(2, &data_ov052_0215b864, 0, a, 0, 0, 0, 0, 0, 0, z);
+    AddSubOamEntriesAtEntryPos(3, data_ov052_0215b7a0[gFirstRowLevel], 0, a, 0, 0, 0, 0, 0, 0, z);
     if (mSelectedRow == 1) {
         a = 0;
     } else {
         a = 2;
     }
-    func_0200419c(6, &data_ov052_0215b904, 0, a, 0, 0, 0, 0, 0, 0, z);
-    func_0200419c(data_ov052_0215b7ac[gSecondRowLevel], data_ov052_0215b7b8[gSecondRowLevel], 0, a, 0, 0, 0, 0, 0, 0,
-                  z);
+    AddSubOamEntriesAtEntryPos(6, &data_ov052_0215b904, 0, a, 0, 0, 0, 0, 0, 0, z);
+    AddSubOamEntriesAtEntryPos(data_ov052_0215b7ac[gSecondRowLevel], data_ov052_0215b7b8[gSecondRowLevel], 0, a, 0, 0,
+                               0, 0, 0, 0, z);
     if (mSelectedRow == 2) {
         a = 0;
     } else {
         a = 2;
     }
     s32 b = data_0208ae54[gOwnParticipantIndex];
-    func_0200419c(data_ov052_0215b618[b], data_ov052_0215b628[b], 0, a, 0, 0, 0, 0, 0, 0, z);
-    func_0200419c(data_ov052_0215b788[gLivesLevel], data_ov052_0215b794[gLivesLevel], 0, a, 0, 0, 0, 0, 0, 0, z);
+    AddSubOamEntriesAtEntryPos(data_ov052_0215b618[b], data_ov052_0215b628[b], 0, a, 0, 0, 0, 0, 0, 0, z);
+    AddSubOamEntriesAtEntryPos(data_ov052_0215b788[gLivesLevel], data_ov052_0215b794[gLivesLevel], 0, a, 0, 0, 0, 0, 0,
+                               0, z);
     if (mSelectedRow == 3) {
         a = 0;
     } else {
         a = 2;
     }
-    func_0200419c(0xf, &data_ov052_0215b914, 0, a, 0, 0, 0, 0, 0, 0, z);
-    func_0200419c(data_ov052_0215b6a0[gManualSelection], data_ov052_0215b6b0[gManualSelection], 0, a, 0, 0, 0, 0, 0, 0,
-                  z);
+    AddSubOamEntriesAtEntryPos(0xf, &data_ov052_0215b914, 0, a, 0, 0, 0, 0, 0, 0, z);
+    AddSubOamEntriesAtEntryPos(data_ov052_0215b6a0[gManualSelection], data_ov052_0215b6b0[gManualSelection], 0, a, 0, 0,
+                               0, 0, 0, 0, z);
     if (IsMultiBootParentActive() == 1) {
         s32 c = RectTableFindContaining(data_02085884[1], gTouchX[0], gTouchY[0]);
         u8 d0 = 0;
@@ -1027,7 +1028,7 @@ void SettingsScreen::DrawRowsAndButtons() {
                         break;
                 }
             }
-            func_0200419c(data_ov052_0215b7ec[i], data_ov052_0215b728[i & 1], 0, e, 0, 0, 0, 0, 0, 0, z);
+            AddSubOamEntriesAtEntryPos(data_ov052_0215b7ec[i], data_ov052_0215b728[i & 1], 0, e, 0, 0, 0, 0, 0, 0, z);
         }
         u8 f;
         if (mSelectedRow == 4) {
@@ -1041,7 +1042,7 @@ void SettingsScreen::DrawRowsAndButtons() {
         } else {
             f = 2;
         }
-        func_0200419c(1, &data_ov052_0215b9d4, 0, f, 0, 0, 0, 0, 0, x, y);
+        AddSubOamEntriesAtEntryPos(1, &data_ov052_0215b9d4, 0, f, 0, 0, 0, 0, 0, x, y);
     }
     RequestSubBgScroll(1, -x, -y);
     RequestSubBgScroll(2, mSlideOffset.mX >> 12, -z);
@@ -1082,8 +1083,8 @@ void SettingsScreen::func_ov052_02153cfc() {
 void SettingsScreen::DrawEntriesAndBackButton() {
     s32 verticalOffset = -(mSlideOffset.mY >> 12);
     mTextPanel.Draw();
-    func_0200419c(1, data_ov052_0215b7c4[data_ov052_0215c884], 0, 0, 0, 0, 0, 0, 0, 0, verticalOffset);
-    func_0200419c(0, &data_ov052_0215ba84, 0, 0, 0, 0, 0, 0, 0, 0, verticalOffset);
+    AddSubOamEntriesAtEntryPos(1, data_ov052_0215b7c4[data_ov052_0215c884], 0, 0, 0, 0, 0, 0, 0, 0, verticalOffset);
+    AddSubOamEntriesAtEntryPos(0, &data_ov052_0215ba84, 0, 0, 0, 0, 0, 0, 0, 0, verticalOffset);
     s32 i;
     for (i = 0; i < 5; i++) {
         u8 isHighlighted;
@@ -1092,7 +1093,7 @@ void SettingsScreen::DrawEntriesAndBackButton() {
         } else {
             isHighlighted = 0;
         }
-        func_0200419c(i + 6, data_ov052_0215b7d8[i], 0, isHighlighted, 0, 0, 0, 0, 0, 0, verticalOffset);
+        AddSubOamEntriesAtEntryPos(i + 6, data_ov052_0215b7d8[i], 0, isHighlighted, 0, 0, 0, 0, 0, 0, verticalOffset);
     }
     if (IsMultiBootParentActive() == 1 && data_ov052_0215c884 == 0) {
         u8 isBackHighlighted;
@@ -1101,7 +1102,7 @@ void SettingsScreen::DrawEntriesAndBackButton() {
         } else {
             isBackHighlighted = 0;
         }
-        func_0200419c(0xb, &data_ov052_0215b87c, 0, isBackHighlighted, 0, 0, 0, 0, 0, 0, -verticalOffset);
+        AddSubOamEntriesAtEntryPos(0xb, &data_ov052_0215b87c, 0, isBackHighlighted, 0, 0, 0, 0, 0, 0, -verticalOffset);
     }
     RequestSubBgScroll(1, mDrawOffset.mX >> 12, mDrawOffset.mY >> 12);
     RequestSubBgScroll(2, mSlideOffset.mX >> 12, -verticalOffset);

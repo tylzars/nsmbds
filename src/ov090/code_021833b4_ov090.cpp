@@ -179,7 +179,7 @@ BOOL SpringMushroom::AdvanceNormalState() {
 
 s32 SpringMushroom::DrawObject() {
     NNS_G3dGeFlushBuffer();
-    G3_LoadMtx43(&data_02085b20);
+    G3_LoadMtx43(&gViewMatrix);
     mDrawer.DrawWithDisplacement(&mDrawPos, mDisplacement);
     return TRUE;
 }

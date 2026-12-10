@@ -148,7 +148,7 @@ public:
     void DrawSegments(Vector *a, u16 b);
     void InitSegments();
 
-    /* 00 */ UnkStruct_02018b68 mTextureHolder;
+    /* 00 */ TextureHolder mTextureHolder;
     /* 08 */ TextureParams mTextureParams[9];
     /* 50 */ u8 mSegmentTextureIndices[7];
     /* 57 */ u8 pad_57;
@@ -248,7 +248,7 @@ struct Unk0218258cA {
     void RefreshVertexPositions(s32 a, s32 b);
     void RefreshTexCoords(s32 a, s32 b);
 
-    /* 00 */ UnkStruct_02018b68 mTextureHolder;
+    /* 00 */ TextureHolder mTextureHolder;
     /* 08 */ TextureParams mTextureParams;
     /* 10 */ u32 mUnk_10;
     /* 14 */ u32 mUnk_14;

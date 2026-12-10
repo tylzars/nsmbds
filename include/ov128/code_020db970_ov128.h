@@ -319,10 +319,10 @@ struct Runner {
 #define SCROLL_STATE_DOWN_THEN_RESTART 3
 
 class ShotScene;
-typedef void (ShotScene::*Unk020e1544Fn)(s32);
-extern Unk020e1544Fn gMoverStateAdvanceFuncs[];
-extern Unk020e1544Fn gFallerStateAdvanceFuncs[];
-extern Unk020e1544Fn gScrollStateAdvanceFuncs[];
+typedef void (ShotScene::*ShotSceneFn)(s32);
+extern ShotSceneFn gMoverStateAdvanceFuncs[];
+extern ShotSceneFn gFallerStateAdvanceFuncs[];
+extern ShotSceneFn gScrollStateAdvanceFuncs[];
 extern const u8 gMoverCycleFrameCounts[];
 extern const u8 gMoverCycleImages[];
 extern const u8 gMoverRightLimitImages[];
@@ -336,15 +336,15 @@ extern const s32 gMoverStartX[];
 extern OamSourceEntry *data_ov128_02102e08[];
 extern const s32 gSoundIdBySentAwayCount[];
 extern u16 gScoreBySentAwayCount[];
-extern Unk020e1544Fn gFlyerStateAdvanceFuncs[];
+extern ShotSceneFn gFlyerStateAdvanceFuncs[];
 extern OamSourceEntry *data_ov128_02102e74[];
 extern const s32 gTargetX[];
 extern OamSourceEntry *data_ov128_02101268[];
-extern Unk020e1544Fn gShotStateAdvanceFuncs[];
+extern ShotSceneFn gShotStateAdvanceFuncs[];
 extern const s32 gFallerColumnX[];
 extern u8 gSideEntryFlagsByLevel[];
 extern OamSourceEntry *data_ov128_02103178;
-extern Unk020e1544Fn gRunnerStateAdvanceFuncs[];
+extern ShotSceneFn gRunnerStateAdvanceFuncs[];
 extern const u8 gRunnerReverseImagesFromRight[];
 extern const u8 gRunnerRunRightImages[];
 extern const s32 gRunnerRightLimitsX[];

@@ -341,9 +341,9 @@ s32 GoalFlag::DrawObject() {
         RefreshDrawScale();
         CallWrapPositionFunc(&drawPos, &drawRotation, 1);
         func_02044814(&data_0208b6e8, drawPos.x, drawPos.y, drawPos.z);
-        func_020448b4(&data_0208b6e8, drawRotation.mAngleX);
+        ConcatRotationMatrixX(&data_0208b6e8, drawRotation.mAngleX);
         func_02044888(&data_0208b6e8, drawRotation.mAngleY);
-        func_0204485c(&data_0208b6e8, drawRotation.mAngleZ);
+        ConcatRotationMatrixZ(&data_0208b6e8, drawRotation.mAngleZ);
         mAllGoalFlagNsbmd.mDrawMatrix = data_0208b6e8;
         mAllGoalFlagNsbmd.DrawWithScale(&mDrawScale);
         Vector grabbedScoreIconPos;
@@ -358,9 +358,9 @@ s32 GoalFlag::DrawObject() {
         RefreshDrawScale();
         CallWrapPositionFunc(&drawPos, &drawRotation, 1);
         func_02044814(&data_0208b6e8, drawPos.x, drawPos.y, drawPos.z);
-        func_020448b4(&data_0208b6e8, drawRotation.mAngleX);
+        ConcatRotationMatrixX(&data_0208b6e8, drawRotation.mAngleX);
         func_02044888(&data_0208b6e8, drawRotation.mAngleY);
-        func_0204485c(&data_0208b6e8, drawRotation.mAngleZ);
+        ConcatRotationMatrixZ(&data_0208b6e8, drawRotation.mAngleZ);
         mModel.mDrawMatrix = data_0208b6e8;
         mModel.DrawWithScale(&mDrawScale);
         if (mAwardHandle != 0) {

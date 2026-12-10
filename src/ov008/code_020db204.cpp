@@ -74,7 +74,7 @@ void RoamingModel::DrawModelsWithTexPlttBase(MtxFx43 *a, Vector *b, Vector *c) {
             return;
         }
         data_0208b6e8 = nodeMatrix;
-        func_020448b4(&data_0208b6e8, -0x4000);
+        ConcatRotationMatrixX(&data_0208b6e8, -0x4000);
         func_02044888(&data_0208b6e8, -0x8000);
         ConcatTranslationMatrix(&data_0208b6e8, 0, 0x5000, 0);
         mSecondNsbmd.mDrawMatrix = data_0208b6e8;

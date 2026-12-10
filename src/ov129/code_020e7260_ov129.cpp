@@ -360,7 +360,7 @@ void MultiFindScene::AdvanceResultState() {
         if (mResultFrames != 0) {
             return;
         }
-        func_ov129_020b91cc(0);
+        StartLiveSceneState(0);
         mResultFrames++;
         return;
     }
@@ -370,9 +370,9 @@ void MultiFindScene::AdvanceResultState() {
         gThirdKindX = 128;
         gThirdKindY = 160;
         if (mEntriesAndCounters.DoCounterValuesMatch()) {
-            func_ov129_020b91cc(12);
+            StartLiveSceneState(12);
         } else {
-            func_ov129_020b91cc(ComputeCounterRankIfLive(localPlayer) + 13);
+            StartLiveSceneState(ComputeCounterRankIfLive(localPlayer) + 13);
         }
     }
     if (mResultFrames >= 128) {
@@ -1511,7 +1511,7 @@ void MultiFindScene::ProcessDeleteResult(s32 deleteResult) {
         reg_OS_IME;
         reg_OS_IME = 1;
     }
-    UnkStruct_020b9698::ProcessDeleteResult(deleteResult);
+    LiveScene::ProcessDeleteResult(deleteResult);
 }
 
 void MultiFindScene::ClearTouchLockouts() {

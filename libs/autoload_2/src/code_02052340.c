@@ -22,7 +22,7 @@ static inline void func_02052340_inline2(s32 x, s32 y, s32 z) {
     reg_G3_MTX_TRANS = z;
 }
 
-void SPLDraw_DirectionalBillboard(Unk0204f4e0M *mgr, Unk0204f4e0P *ptcl) {
+void SPLDraw_DirectionalBillboard(SPLManager *mgr, Unk0204f4e0P *ptcl) {
     Vec3 u;
     Vec3 f;
     Vec3 g;

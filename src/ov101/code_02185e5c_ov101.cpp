@@ -118,7 +118,7 @@ s32 Burner1x6::DrawObject() {
     Rotation drawRotation = mFireCannonRotation;
     CallWrapPositionFunc(&drawPos, &drawRotation, 0);
     func_02044814(&data_0208b6e8, drawPos.x, drawPos.y, drawPos.z);
-    func_0204485c(&data_0208b6e8, drawRotation.mAngleZ);
+    ConcatRotationMatrixZ(&data_0208b6e8, drawRotation.mAngleZ);
     mFireCannonNsbmd.mDrawMatrix = data_0208b6e8;
     mFireCannonNsbmd.DrawWithScale(&mFireCannonScale);
     Unk02186a00Fn v4 = &Burner1x6::AdvanceBurnerShown;
@@ -136,7 +136,7 @@ s32 Burner1x6::DrawObject() {
         drawRotation.mAngleZ = mRotation.mAngleZ;
         CallWrapPositionFunc(&drawPos, &drawRotation, 0);
         func_02044814(&data_0208b6e8, drawPos.x, drawPos.y, drawPos.z);
-        func_0204485c(&data_0208b6e8, drawRotation.mAngleZ);
+        ConcatRotationMatrixZ(&data_0208b6e8, drawRotation.mAngleZ);
         mBurner1x6RightNsbmd.mDrawMatrix = data_0208b6e8;
         mBurner1x6RightNsbmd.DrawWithScale(&mScale);
     }

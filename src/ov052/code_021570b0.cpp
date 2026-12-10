@@ -993,8 +993,8 @@ void SlidingButton::AdvancePosition() {
 }
 
 void SlidingButton::DrawAtPosition() {
-    func_0200419c(mAnchorIndex, data_ov052_0215befc[mImageIndex], 0, mPaletteOffset, 0, 0, 0, 0, 0, mPos.mX >> 12,
-                  mPos.mY >> 12);
+    AddSubOamEntriesAtEntryPos(mAnchorIndex, data_ov052_0215befc[mImageIndex], 0, mPaletteOffset, 0, 0, 0, 0, 0,
+                               mPos.mX >> 12, mPos.mY >> 12);
 }
 
 void SlidingButton::SetPositionAndImage(s32 anchorIndex, s32 horizontal, s32 vertical, s32 imageIndex) {
@@ -1030,8 +1030,8 @@ void LabeledButton::AdvancePosition() {
 }
 
 void LabeledButton::DrawAtPosition() {
-    func_0200419c(mAnchorIndex, data_ov052_0215befc[mImageIndex], 0x30, mPaletteOffset, 0, 0, 0, 0, 0, mPos.mX >> 12,
-                  mPos.mY >> 12);
+    AddSubOamEntriesAtEntryPos(mAnchorIndex, data_ov052_0215befc[mImageIndex], 0x30, mPaletteOffset, 0, 0, 0, 0, 0,
+                               mPos.mX >> 12, mPos.mY >> 12);
 }
 
 void LabeledButton::StartSlideAndSetScreen(s32 horizontal, s32 vertical, OpponentSearchScreen *screen) {

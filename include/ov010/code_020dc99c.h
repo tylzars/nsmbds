@@ -154,7 +154,7 @@ Process *CreateHorizontalMover(void);
 Process *func_ov010_020ddd38(void);
 BOOL LoadKoopaTroopaObjVramFiles(void);
 
-void DrawNinePartQuad(UnkStruct_02018b68 *holders, Vector *pos);
+void DrawNinePartQuad(TextureHolder *holders, Vector *pos);
 
 extern const s16 gVerticalMoverMaxSpeeds[2];
 extern const s16 gHorizontalMoverMaxSpeeds[2];

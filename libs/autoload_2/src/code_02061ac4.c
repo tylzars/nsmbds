@@ -5,11 +5,11 @@
 #include "code_02060e68.h"
 
 void GX_SetBankForBG(s32 bg) {
-    u16 b = data_02094248.mUnk_02;
-    u16 c = data_02094248.mUnk_00;
+    u16 b = gVramBankMasks.mUnk_02;
+    u16 c = gVramBankMasks.mUnk_00;
 
-    data_02094248.mUnk_00 = ~bg & (c | b);
-    data_02094248.mUnk_02 = bg;
+    gVramBankMasks.mUnk_00 = ~bg & (c | b);
+    gVramBankMasks.mUnk_02 = bg;
     switch (bg) {
     case 8:
         reg_GX_VRAMCNT_D = 0x81;
@@ -74,5 +74,5 @@ void GX_SetBankForBG(s32 bg) {
         reg_GX_VRAMCNT_G = 0x81;
         break;
     }
-    GX_VRAMCNT_SetLCDC_(data_02094248.mUnk_00);
+    GX_VRAMCNT_SetLCDC_(gVramBankMasks.mUnk_00);
 }

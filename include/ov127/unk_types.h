@@ -86,7 +86,7 @@ public:
 };
 extern Scene *gActiveScene;
 
-typedef void (TouchButton::*Unk020b7260Fn)();
+typedef void (TouchButton::*TouchButtonFn)();
 
 typedef struct Unk020b7260A {
     /* 00 */ s16 mUnk_00;
@@ -147,8 +147,8 @@ public:
     void func_ov127_0209b6a8();
     void StartPulseWithBurst();
 
-    /* 00 */ Unk020b7260Fn mHandlerFunc;
-    /* 08 */ Unk020b7260Fn mDrawFunc;
+    /* 00 */ TouchButtonFn mHandlerFunc;
+    /* 08 */ TouchButtonFn mDrawFunc;
     /* 10 */ Unk020b7260A mPos;
     /* 14 */ s16 mFinalPosX;
     /* 16 */ s16 mFinalPosY;
@@ -174,9 +174,9 @@ typedef struct Unk020a6d00 {
     /* 00 */ s32 mUnk_00[3];
 } Unk020a6d00;
 extern const Unk020a6d00 gSlotFirstTiles;
-extern Unk020b7260Fn gStyleAdvanceFuncs[16];
-extern Unk020b7260Fn gStyleStartFuncs[16];
-extern Unk020b7260Fn gStyleDrawFuncs[16];
+extern TouchButtonFn gStyleAdvanceFuncs[16];
+extern TouchButtonFn gStyleStartFuncs[16];
+extern TouchButtonFn gStyleDrawFuncs[16];
 extern OamSourceEntry *gKindEntryLists[];
 extern const u8 *gKindChars[];
 void DrawNumberUncapped(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g);
@@ -337,7 +337,7 @@ void *func_ov130_021249ec(void *a, u32 b);
 ReferenceCountedFile *func_ov130_02124a48(ReferenceCountedFile *a);
 ReferenceCountedFile *func_ov130_021249d8(ReferenceCountedFile *a);
 NNSG3dResFileHeader *func_ov130_02124a00(ReferenceCountedFile *a);
-NNSG3dResFileHeader *func_ov130_021249cc(ReferenceCountedFile *a);
+NNSG3dResFileHeader *AcquireFileHeader(ReferenceCountedFile *a);
 
 class UnkStruct_021249ec : public ReferenceCountedFile {
 public:

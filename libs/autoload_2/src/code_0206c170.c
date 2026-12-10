@@ -19,26 +19,26 @@ void TPi_TpCallback(u32 tag, u32 data, u32 err) {
     h = data;
     f = (u32) ((h & 0x7f00) << 8) >> 16;
     if (err != 0) {
-        data_02096178.mUnk_34 |= 1 << f;
-        if (data_02096178.mUnk_00 != 0) {
-            data_02096178.mUnk_00(f, 4, 0);
+        gTouchPanelState.mUnk_34 |= 1 << f;
+        if (gTouchPanelState.mUnk_00 != 0) {
+            gTouchPanelState.mUnk_00(f, 4, 0);
         }
         return;
     }
     if (f == 0x10) {
-        data_02096178.mUnk_0c++;
-        if (data_02096178.mUnk_0c >= data_02096178.mUnk_14) {
-            data_02096178.mUnk_0c = 0;
+        gTouchPanelState.mUnk_0c++;
+        if (gTouchPanelState.mUnk_0c >= gTouchPanelState.mUnk_14) {
+            gTouchPanelState.mUnk_0c = 0;
         }
         d.mUnk_00 = *(u16 *) 0x027fffaa;
-        i = &data_02096178.mUnk_10[data_02096178.mUnk_0c];
+        i = &gTouchPanelState.mUnk_10[gTouchPanelState.mUnk_0c];
         d.mUnk_02 = *(u16 *) 0x027fffac;
         i->mX = d.mUnk_00_0;
         i->mY = d.mUnk_00_12;
         i->mTouch = (u8) d.mUnk_00_24;
         i->mValidity = (u8) d.mUnk_00_25;
-        if (data_02096178.mUnk_00 != 0) {
-            data_02096178.mUnk_00(f, 0, (u8) data_02096178.mUnk_0c);
+        if (gTouchPanelState.mUnk_00 != 0) {
+            gTouchPanelState.mUnk_00(f, 0, (u8) gTouchPanelState.mUnk_0c);
         }
         return;
     }
@@ -51,22 +51,22 @@ void TPi_TpCallback(u32 tag, u32 data, u32 err) {
             case 0:
                 e.mUnk_00 = *(u16 *) 0x027fffaa;
                 e.mUnk_02 = *(u16 *) 0x027fffac;
-                data_02096178.mUnk_32 = 0;
-                data_02096178.mUnk_04 = e.mUnk_00_0;
-                data_02096178.mUnk_06 = e.mUnk_00_12;
-                data_02096178.mUnk_08 = (u8) e.mUnk_00_24;
-                data_02096178.mUnk_0a = (u8) e.mUnk_00_25;
+                gTouchPanelState.mUnk_32 = 0;
+                gTouchPanelState.mUnk_04 = e.mUnk_00_0;
+                gTouchPanelState.mUnk_06 = e.mUnk_00_12;
+                gTouchPanelState.mUnk_08 = (u8) e.mUnk_00_24;
+                gTouchPanelState.mUnk_0a = (u8) e.mUnk_00_25;
                 break;
             case 1:
-                data_02096178.mUnk_32 = 2;
+                gTouchPanelState.mUnk_32 = 2;
                 break;
             case 2:
-                data_02096178.mUnk_32 = 0;
+                gTouchPanelState.mUnk_32 = 0;
                 break;
             }
-            data_02096178.mUnk_36 &= ~(1 << f);
-            if (data_02096178.mUnk_00 != 0) {
-                data_02096178.mUnk_00(f, 0, 0);
+            gTouchPanelState.mUnk_36 &= ~(1 << f);
+            if (gTouchPanelState.mUnk_00 != 0) {
+                gTouchPanelState.mUnk_00(f, 0, 0);
             }
             break;
         case 4:
@@ -78,10 +78,10 @@ void TPi_TpCallback(u32 tag, u32 data, u32 err) {
         case 3:
             g = 2;
         L1:
-            data_02096178.mUnk_34 |= 1 << f;
-            data_02096178.mUnk_36 &= ~(1 << f);
-            if (data_02096178.mUnk_00 != 0) {
-                data_02096178.mUnk_00(f, (u8) g, 0);
+            gTouchPanelState.mUnk_34 |= 1 << f;
+            gTouchPanelState.mUnk_36 &= ~(1 << f);
+            if (gTouchPanelState.mUnk_00 != 0) {
+                gTouchPanelState.mUnk_00(f, (u8) g, 0);
             }
             break;
         default:
@@ -96,13 +96,13 @@ void TP_Init(void) {
     }
     data_02096174 = 1;
     PXI_Init();
-    data_02096178.mUnk_32 = 0;
-    data_02096178.mUnk_36 = 0;
-    data_02096178.mUnk_0c = 0;
-    data_02096178.mUnk_00 = 0;
-    data_02096178.mUnk_10 = 0;
-    data_02096178.mUnk_30 = 0;
-    data_02096178.mUnk_34 = 0;
+    gTouchPanelState.mUnk_32 = 0;
+    gTouchPanelState.mUnk_36 = 0;
+    gTouchPanelState.mUnk_0c = 0;
+    gTouchPanelState.mUnk_00 = 0;
+    gTouchPanelState.mUnk_10 = 0;
+    gTouchPanelState.mUnk_30 = 0;
+    gTouchPanelState.mUnk_34 = 0;
     while (PXI_IsCallbackReady(6, 1) == 0) {
     }
     PXI_SetFifoRecvCallback(6, (void (*)(u32 a, u32 b))TPi_TpCallback);

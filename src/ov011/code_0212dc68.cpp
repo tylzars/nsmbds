@@ -55,8 +55,8 @@ BOOL ShellModel::Draw(BOOL drawFlag, u32 b, u32 diffuseColor, u32 ambientColor, 
         mModel.mRenderObject.mFlag &= ~4;
     }
     material = mModel.GetMatData(0);
-    func_0205a2d8(mModel.mModelResource, 1, 0x40);
-    func_0205a2d8(mModel.mModelResource, 1, 0x80);
+    CombineOrClearAllMaterialFlags(mModel.mModelResource, 1, 0x40);
+    CombineOrClearAllMaterialFlags(mModel.mModelResource, 1, 0x80);
     NNS_G3dMdlSetMdlDiffAll(mModel.mModelResource, diffuseColor);
     NNS_G3dMdlSetMdlAmbAll(mModel.mModelResource, *(u16 *) &ambientColor);
     if (drawUntexturedPass != 0) {
@@ -136,8 +136,8 @@ BOOL CapModel::Draw(BOOL drawFlag, u32 frameIndexFixed, u32 paletteRow, u32 diff
     }
     material = mModel.GetMatData(0);
     material->mTexPlttBase = gCapPaletteOffsetByRow[paletteRow] + gMatTexPlttBases[mTableIndex];
-    func_0205a2d8(mModel.mModelResource, 1, 0x40);
-    func_0205a2d8(mModel.mModelResource, 1, 0x80);
+    CombineOrClearAllMaterialFlags(mModel.mModelResource, 1, 0x40);
+    CombineOrClearAllMaterialFlags(mModel.mModelResource, 1, 0x80);
     NNS_G3dMdlSetMdlDiffAll(mModel.mModelResource, *(u16 *) &diffuseColor);
     NNS_G3dMdlSetMdlAmbAll(mModel.mModelResource, *(u16 *) &ambientColor);
     if (drawUntexturedPass != 0) {

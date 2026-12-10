@@ -312,11 +312,11 @@ void UnkStruct_020e561c::AdvanceFinishTimerThenStartResult() {
 void UnkStruct_020e561c::AdvanceUntilAllHiddenThenShowResult() {
     if (DoAllCharactersHidden() && IsEveryFloaterParked()) {
         if (mEntriesAndCounters.DoCounterValuesMatch()) {
-            func_ov129_020b91cc(12);
+            StartLiveSceneState(12);
         } else if (mEntriesAndCounters.IsCounterHighest(gOwnParticipantIndex)) {
-            func_ov129_020b91cc(9);
+            StartLiveSceneState(9);
         } else {
-            func_ov129_020b91cc(10);
+            StartLiveSceneState(10);
         }
         mHandlerFunc = data_ov129_02119ffc_inline();
     }

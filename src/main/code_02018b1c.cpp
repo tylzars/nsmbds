@@ -91,8 +91,8 @@ BOOL ModelRender::InitModelRenderObject(NNSG3dResFileHeader *a, u32 b, s32 c) {
     NNS_G3dRenderObjInit(&mRenderObject, mModelResource);
     mRenderObject.mPtrUser = 0;
     NNS_G3dMdlSetMdlPolygonIDAll(mModelResource, c);
-    func_0205a2d8(mModelResource, 0, 0x80);
-    func_0205a2d8(mModelResource, 0, 0x400);
+    CombineOrClearAllMaterialFlags(mModelResource, 0, 0x80);
+    CombineOrClearAllMaterialFlags(mModelResource, 0, 0x400);
     return TRUE;
 }
 
@@ -501,11 +501,11 @@ void AnimationHolder::SetFrameIndex(s32 frame) {
     *mAnimationObject = mFrameCounter.mFramePosition;
 }
 
-UnkStruct_02018b68::UnkStruct_02018b68() {}
+TextureHolder::TextureHolder() {}
 
-UnkStruct_02018b68::~UnkStruct_02018b68() {}
+TextureHolder::~TextureHolder() {}
 
-BOOL UnkStruct_02018b68::LocateTexture(NNSG3dResFileHeader *a) {
+BOOL TextureHolder::LocateTexture(NNSG3dResFileHeader *a) {
     if (a == NULL) {
         return FALSE;
     }
@@ -513,11 +513,11 @@ BOOL UnkStruct_02018b68::LocateTexture(NNSG3dResFileHeader *a) {
     return mUnk_04 != NULL;
 }
 
-BOOL UnkStruct_02018b68::TryReadImageParam(u32 *a, u32 b) {
+BOOL TextureHolder::TryReadImageParam(u32 *a, u32 b) {
     return TryReadTextureImageParam(mUnk_04, b, a) != 0;
 }
 
-BOOL UnkStruct_02018b68::TryReadPaletteBase(u32 *a, u32 b) {
+BOOL TextureHolder::TryReadPaletteBase(u32 *a, u32 b) {
     return TryReadTexturePaletteBase(mUnk_04, b, a) != 0;
 }
 

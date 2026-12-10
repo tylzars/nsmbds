@@ -24,7 +24,7 @@ public:
     void InitTextureParams();
     BOOL TryLocateIKumoTexture();
 
-    /* 00 */ UnkStruct_02018b68 mUnk_00;
+    /* 00 */ TextureHolder mUnk_00;
     /* 08 */ u32 mStripParams;
     /* 0c */ u32 mLeftCapParams;
     /* 10 */ u32 mRightCapParams;

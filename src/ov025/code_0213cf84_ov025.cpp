@@ -96,7 +96,7 @@ void Pukupuku::AdvanceCurrentFuncOrDefault() {
 }
 
 BOOL Pukupuku::TryClampPosY() {
-    s32 v1 = data_ov000_020cae0c[gCurrentSlot] - data_ov025_02141464[mSurfaceOffsetIndex];
+    s32 v1 = gSurfaceHeights[gCurrentSlot] - data_ov025_02141464[mSurfaceOffsetIndex];
     if (mPos.y >= v1) {
         mPos.y = v1;
         return TRUE;
@@ -227,7 +227,7 @@ void Pukupuku::ReactToProjectile() {
 BOOL Pukupuku::AdvanceDefeatedFlightState() {
     StartDropTrailCoins();
     if (mVariant == 2) {
-        if (mPos.y <= data_ov000_020cae0c[gCurrentSlot] - data_ov025_02141464[mSurfaceOffsetIndex]) {
+        if (mPos.y <= gSurfaceHeights[gCurrentSlot] - data_ov025_02141464[mSurfaceOffsetIndex]) {
             if (mHasResetDefeatFlight == 0) {
                 mTargetVelocity.y = -0x1000;
                 mVelocity.y = 0x1800;
@@ -433,7 +433,7 @@ BOOL Pukupuku::AdvanceChaseSlotObject() {
 BOOL Pukupuku::AdvanceCrawl() {
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
-        mCrawlSpeed = data_ov000_020c4ec4[mFacing] << 11;
+        mCrawlSpeed = gSignByDirection[mFacing] << 11;
         mUnk_d3a = 0;
     } else if (mCurrentFuncStep != -1) {
         if (mUnk_d3a == 0) {
@@ -490,7 +490,7 @@ BOOL Pukupuku::AdvanceHop() {
         }
         AdvanceVelocityY();
         AdvancePositionByAngle();
-        s32 v6 = data_ov000_020cae0c[gCurrentSlot];
+        s32 v6 = gSurfaceHeights[gCurrentSlot];
         if (mPos.y <= v6) {
             mPos.y = v6;
             FindNearestSlotObject(&v1, &v2);
@@ -835,12 +835,12 @@ s32 Pukupuku::DrawObject() {
         func_02044888(&data_0208b6e8, v2.mAngleY);
         ConcatTranslationMatrix(&data_0208b6e8, 0, mRotationOffset.mY, 0);
         if (mFacing != 0) {
-            func_020448b4(&data_0208b6e8, v2.mAngleX);
+            ConcatRotationMatrixX(&data_0208b6e8, v2.mAngleX);
         } else {
-            func_020448b4(&data_0208b6e8, -v2.mAngleX);
+            ConcatRotationMatrixX(&data_0208b6e8, -v2.mAngleX);
         }
         ConcatTranslationMatrix(&data_0208b6e8, 0, -mRotationOffset.mY, 0);
-        func_0204485c(&data_0208b6e8, v2.mAngleZ);
+        ConcatRotationMatrixZ(&data_0208b6e8, v2.mAngleZ);
         mModel.mDrawMatrix = data_0208b6e8;
         mModel.DrawWithScale(&mDrawScale);
     }

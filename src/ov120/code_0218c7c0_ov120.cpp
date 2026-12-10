@@ -247,7 +247,7 @@ void ITestKui::AdvanceMotion() {
     } else if (mUnk_3f3 == 3) {
         mPos.x = offset + mHomeCoord;
     }
-    s32 yLimit = data_ov000_020cae0c[gCurrentSlot];
+    s32 yLimit = gSurfaceHeights[gCurrentSlot];
     s8 atOrBelowLimit;
     if (mPos.y <= yLimit) {
         atOrBelowLimit = 1;
@@ -417,7 +417,7 @@ s32 ITestKui::TryInitOnCreate() {
     InitCurves();
     InitCycleFrames();
     InitColliders();
-    if (mPos.y <= data_ov000_020cae0c[gCurrentSlot]) {
+    if (mPos.y <= gSurfaceHeights[gCurrentSlot]) {
         mAtOrBelowLimit = 1;
     } else {
         mAtOrBelowLimit = 0;
@@ -529,7 +529,7 @@ s32 ITestKui::DrawObject() {
     }
     func_02044814(&data_0208b6e8, v1.x, v1.y, v1.z);
     func_02044888(&data_0208b6e8, v2.mAngleY);
-    func_0204485c(&data_0208b6e8, v2.mAngleZ);
+    ConcatRotationMatrixZ(&data_0208b6e8, v2.mAngleZ);
     mITestKuiNsbmd.mDrawMatrix = data_0208b6e8;
     ModelRender *p = &mITestKuiNsbmd;
     p->DrawWithScale(&mScale);

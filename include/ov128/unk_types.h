@@ -404,7 +404,7 @@ void StartSoundWithPanFromFixedX(s32 soundId, s32 b);
 
 void AddFallMarker(s32 a, s32 b);
 NNSG3dResFileHeader *func_ov130_02124a00(ReferenceCountedFile *a);
-NNSG3dResFileHeader *func_ov130_021249cc(ReferenceCountedFile *a);
+NNSG3dResFileHeader *AcquireFileHeader(ReferenceCountedFile *a);
 void *func_ov130_02124a5c(void *a, u32 b);
 ReferenceCountedFile *func_ov130_02124a48(ReferenceCountedFile *a);
 

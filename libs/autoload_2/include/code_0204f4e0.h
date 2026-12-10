@@ -241,7 +241,7 @@ typedef struct ParticleEmitter {
     /* a2 */ u16 mUnk_a2;
 } ParticleEmitter;
 
-typedef struct Unk0204f4e0M {
+typedef struct SPLManager {
     /* 00 */ void *(*mUnk_00)(u32);
     /* 04 */ Unk0204f4e0L mUnk_04;
     /* 10 */ Unk0204f4e0L mUnk_10;
@@ -262,22 +262,22 @@ typedef struct Unk0204f4e0M {
     /* 40 */ ParticleEmitter *mUnk_40;
     /* 44 */ MtxFx43 *mUnk_44;
     /* 48 */ u16 mUnk_48;
-} Unk0204f4e0M;
+} SPLManager;
 
-void SPLManager_Update(Unk0204f4e0M *mgr);
-s32 SPLManager_UploadPalettes(Unk0204f4e0M *mgr);
-s32 SPLManager_UploadTextures(Unk0204f4e0M *mgr);
-s32 SPLManager_UploadPalettesEx(Unk0204f4e0M *mgr, s32 (*vramAlloc)(s32, s32));
-s32 SPLManager_UploadTexturesEx(Unk0204f4e0M *mgr, s32 (*vramAlloc)(s32, s32));
-void SPLManager_LoadResources(Unk0204f4e0M *mgr, ParticleFileHeader *data);
-Unk0204f4e0M *SPLManager_Create(void *(*alloc)(u32), s32 maxEmitters, s32 maxParticles, s32 fixPolyId, u16 minPolyId,
-                                u16 maxPolyId);
+void SPLManager_Update(SPLManager *mgr);
+s32 SPLManager_UploadPalettes(SPLManager *mgr);
+s32 SPLManager_UploadTextures(SPLManager *mgr);
+s32 SPLManager_UploadPalettesEx(SPLManager *mgr, s32 (*vramAlloc)(s32, s32));
+s32 SPLManager_UploadTexturesEx(SPLManager *mgr, s32 (*vramAlloc)(s32, s32));
+void SPLManager_LoadResources(SPLManager *mgr, ParticleFileHeader *data);
+SPLManager *SPLManager_Create(void *(*alloc)(u32), s32 maxEmitters, s32 maxParticles, s32 fixPolyId, u16 minPolyId,
+                              u16 maxPolyId);
 s32 SPLUtil_AllocPaletteVRAM(s32 size, s32 is4Pltt);
 s32 SPLUtil_AllocTextureVRAM(s32 size, s32 is4x4);
-void func_0204fd18(Unk0204f4e0M *a, ParticleEmitter *b, Unk0204f4e0L *c);
-void SPLManager_DoDraw(Unk0204f4e0M *mgr);
-void SPLManager_DrawChildParticles(Unk0204f4e0M *mgr);
-void SPLManager_DrawParticles(Unk0204f4e0M *mgr);
+void func_0204fd18(SPLManager *a, ParticleEmitter *b, Unk0204f4e0L *c);
+void SPLManager_DoDraw(SPLManager *mgr);
+void SPLManager_DrawChildParticles(SPLManager *mgr);
+void SPLManager_DrawParticles(SPLManager *mgr);
 
 #ifdef __cplusplus
 }

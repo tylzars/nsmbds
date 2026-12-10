@@ -61,103 +61,103 @@ Process *CreateShotScene(void) {
     return new ShotScene();
 }
 
-static inline Unk020e1544Fn func_ov128_020df3b4_inline() {
+static inline ShotSceneFn func_ov128_020df3b4_inline() {
     return &ShotScene::AdvanceFallerAcceleratingFall;
 }
 
-static inline Unk020e1544Fn func_ov128_020dcf80_inline() {
+static inline ShotSceneFn func_ov128_020dcf80_inline() {
     return &ShotScene::AdvanceScrollUntilTop;
 }
 
-static inline Unk020e1544Fn func_ov128_020e04a8_inline() {
+static inline ShotSceneFn func_ov128_020e04a8_inline() {
     return &ShotScene::AdvanceShotUntilGrabbed;
 }
 
-static inline Unk020e1544Fn func_ov128_020dd804_inline() {
+static inline ShotSceneFn func_ov128_020dd804_inline() {
     return &ShotScene::AdvanceFlyerDescendAndSweep;
 }
 
-static inline Unk020e1544Fn func_ov128_020dd590_inline() {
+static inline ShotSceneFn func_ov128_020dd590_inline() {
     return &ShotScene::AdvanceFlyerTimerThenSweep;
 }
 
-static inline Unk020e1544Fn func_ov128_020dd5fc_inline() {
+static inline ShotSceneFn func_ov128_020dd5fc_inline() {
     return &ShotScene::AdvanceFlyerSweep;
 }
 
-static inline Unk020e1544Fn func_ov128_020dcde8_inline() {
+static inline ShotSceneFn func_ov128_020dcde8_inline() {
     return &ShotScene::AdvanceScrollDownThenRestart;
 }
 
-static inline Unk020e1544Fn func_ov128_020dd884_inline() {
+static inline ShotSceneFn func_ov128_020dd884_inline() {
     return &ShotScene::AdvanceFlyerTimerThenEnter;
 }
 
-static inline Unk020e1544Fn func_ov128_020de498_inline() {
+static inline ShotSceneFn func_ov128_020de498_inline() {
     return &ShotScene::AdvanceMoverCycleThenRestart;
 }
 
-static inline Unk020e1544Fn func_ov128_020e0ac0_inline() {
+static inline ShotSceneFn func_ov128_020e0ac0_inline() {
     return &ShotScene::AdvanceShotAlongAngleThenClear;
 }
 
-static inline Unk020e1544Fn func_ov128_020de784_inline() {
+static inline ShotSceneFn func_ov128_020de784_inline() {
     return &ShotScene::AdvanceMoverLeftThenRight;
 }
 
-static inline Unk020e1544Fn func_ov128_020dfabc_inline() {
+static inline ShotSceneFn func_ov128_020dfabc_inline() {
     return &ShotScene::AdvanceFallerStraightFall;
 }
 
-static inline Unk020e1544Fn func_ov128_020dcee0_inline() {
+static inline ShotSceneFn func_ov128_020dcee0_inline() {
     return &ShotScene::AdvanceScrollUntilXLimit;
 }
 
-static inline Unk020e1544Fn func_ov128_020e0c00_inline() {
+static inline ShotSceneFn func_ov128_020e0c00_inline() {
     return &ShotScene::ClearShotActiveAndShown;
 }
 
-static inline Unk020e1544Fn func_ov128_020dd4dc_inline() {
+static inline ShotSceneFn func_ov128_020dd4dc_inline() {
     return &ShotScene::AdvanceFlyerUntilOffScreen;
 }
 
-static inline Unk020e1544Fn func_ov128_020dfbf0_inline() {
+static inline ShotSceneFn func_ov128_020dfbf0_inline() {
     return &ShotScene::AdvanceFallerTimerThenStartFall;
 }
 
-static inline Unk020e1544Fn func_ov128_020e090c_inline() {
+static inline ShotSceneFn func_ov128_020e090c_inline() {
     return &ShotScene::AdvanceShotFlight;
 }
 
-static inline Unk020e1544Fn func_ov128_020df508_inline() {
+static inline ShotSceneFn func_ov128_020df508_inline() {
     return &ShotScene::AdvanceFallerSidewaysFall;
 }
 
-static inline Unk020e1544Fn func_ov128_020df0fc_inline() {
+static inline ShotSceneFn func_ov128_020df0fc_inline() {
     return &ShotScene::AdvanceFallerSpinningAway;
 }
 
-static inline Unk020e1544Fn func_ov128_020df048_inline() {
+static inline ShotSceneFn func_ov128_020df048_inline() {
     return &ShotScene::AdvanceFallerTimerThenBurst;
 }
 
-static inline Unk020e1544Fn func_ov128_020de988_inline() {
+static inline ShotSceneFn func_ov128_020de988_inline() {
     return &ShotScene::StartMoverInRandomDirection;
 }
 
-static inline Unk020e1544Fn func_ov128_020e0554_inline() {
+static inline ShotSceneFn func_ov128_020e0554_inline() {
     return &ShotScene::AdvanceShotDragThenLaunch;
 }
 
-static inline Unk020e1544Fn func_ov128_020de584_inline() {
+static inline ShotSceneFn func_ov128_020de584_inline() {
     return &ShotScene::AdvanceMoverRightThenLeft;
 }
 
-static inline Unk020e1544Fn func_ov128_020dd054_inline() {
+static inline ShotSceneFn func_ov128_020dd054_inline() {
     return &ShotScene::AdvanceScrollTimerThenStart;
 }
 
-static inline Unk020e1544Fn func_ov128_020df2bc_inline() {
+static inline ShotSceneFn func_ov128_020df2bc_inline() {
     return &ShotScene::AdvanceFallerAngleTowardMoveAngle;
 }
 
@@ -2063,21 +2063,21 @@ void ShotScene::DrawRockers() {
     }
 }
 
-Unk020e1544Fn gShotStateAdvanceFuncs[5] = {func_ov128_020e04a8_inline(), func_ov128_020e0554_inline(),
-                                           func_ov128_020e090c_inline(), func_ov128_020e0ac0_inline(),
-                                           func_ov128_020e0c00_inline()};
+ShotSceneFn gShotStateAdvanceFuncs[5] = {func_ov128_020e04a8_inline(), func_ov128_020e0554_inline(),
+                                         func_ov128_020e090c_inline(), func_ov128_020e0ac0_inline(),
+                                         func_ov128_020e0c00_inline()};
 
-Unk020e1544Fn gFallerStateAdvanceFuncs[7] = {func_ov128_020dfbf0_inline(), func_ov128_020dfabc_inline(),
-                                             func_ov128_020df508_inline(), func_ov128_020df3b4_inline(),
-                                             func_ov128_020df2bc_inline(), func_ov128_020df0fc_inline(),
-                                             func_ov128_020df048_inline()};
+ShotSceneFn gFallerStateAdvanceFuncs[7] = {func_ov128_020dfbf0_inline(), func_ov128_020dfabc_inline(),
+                                           func_ov128_020df508_inline(), func_ov128_020df3b4_inline(),
+                                           func_ov128_020df2bc_inline(), func_ov128_020df0fc_inline(),
+                                           func_ov128_020df048_inline()};
 
-Unk020e1544Fn gMoverStateAdvanceFuncs[4] = {func_ov128_020de988_inline(), func_ov128_020de784_inline(),
-                                            func_ov128_020de584_inline(), func_ov128_020de498_inline()};
+ShotSceneFn gMoverStateAdvanceFuncs[4] = {func_ov128_020de988_inline(), func_ov128_020de784_inline(),
+                                          func_ov128_020de584_inline(), func_ov128_020de498_inline()};
 
-Unk020e1544Fn gFlyerStateAdvanceFuncs[5] = {func_ov128_020dd884_inline(), func_ov128_020dd804_inline(),
-                                            func_ov128_020dd5fc_inline(), func_ov128_020dd590_inline(),
-                                            func_ov128_020dd4dc_inline()};
+ShotSceneFn gFlyerStateAdvanceFuncs[5] = {func_ov128_020dd884_inline(), func_ov128_020dd804_inline(),
+                                          func_ov128_020dd5fc_inline(), func_ov128_020dd590_inline(),
+                                          func_ov128_020dd4dc_inline()};
 
-Unk020e1544Fn gScrollStateAdvanceFuncs[4] = {func_ov128_020dd054_inline(), func_ov128_020dcf80_inline(),
-                                             func_ov128_020dcee0_inline(), func_ov128_020dcde8_inline()};
+ShotSceneFn gScrollStateAdvanceFuncs[4] = {func_ov128_020dd054_inline(), func_ov128_020dcf80_inline(),
+                                           func_ov128_020dcee0_inline(), func_ov128_020dcde8_inline()};

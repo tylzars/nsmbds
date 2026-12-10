@@ -315,15 +315,15 @@ s32 UnkStruct_020fc7e8::DrawObject() {
 }
 
 s32 UnkStruct_020fc7e8::TryContinueFrameStart() {
-    return UnkStruct_020b9698::TryContinueFrameStart() != 0;
+    return LiveScene::TryContinueFrameStart() != 0;
 }
 
 s32 UnkStruct_020fc7e8::UpdateOnVBlank() {
-    return UnkStruct_020b9698::UpdateOnVBlank() != 0;
+    return LiveScene::UpdateOnVBlank() != 0;
 }
 
 s32 UnkStruct_020fc7e8::TryContinueVBlankWrite() {
-    if (!UnkStruct_020b9698::TryContinueVBlankWrite()) {
+    if (!LiveScene::TryContinueVBlankWrite()) {
         return 0;
     }
     s32 firstTileTable[3][12] = {
@@ -1393,13 +1393,13 @@ void UnkStruct_020fc7e8::StartFinalRankMessage() {
     if (mEntriesAndCounters.DoCounterValuesMatch() == 1) {
         gTimerKindX = 128;
         gTimerKindY = 96;
-        func_ov129_020b91cc(12);
+        StartLiveSceneState(12);
     } else {
         gFirstKindX = 128;
         gFirstKindY = 96;
         gSecondKindX = 128;
         gSecondKindY = 96;
-        func_ov129_020b91cc(ComputeCounterRankIfLive(ownIndex) + 13);
+        StartLiveSceneState(ComputeCounterRankIfLive(ownIndex) + 13);
     }
 }
 

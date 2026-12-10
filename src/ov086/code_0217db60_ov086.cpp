@@ -77,7 +77,7 @@ void WheelLift::DrawLineQuads() {
         drawPosition.y = drawPosition.y + line->mOffset.mY;
         drawPosition.x = drawPosition.x & -0x1000;
         drawPosition.y = drawPosition.y & -0x1000;
-        G3_LoadMtx43(&data_02085b20);
+        G3_LoadMtx43(&gViewMatrix);
         mThreePartQuad.DrawQuadsOfLength(&drawPosition, &mQuadOffset, mQuadLength, 0);
         line++;
     } while (line < linesEnd);
@@ -114,7 +114,7 @@ void WheelLift::AddLinesToList() {
 }
 
 void WheelLift::JumpRidersBelowLimit() {
-    s32 surfaceHeight = data_ov000_020cae0c[gCurrentSlot];
+    s32 surfaceHeight = gSurfaceHeights[gCurrentSlot];
     AngleLine *line = mLines;
     AngleLine *linesEnd = line + 3;
     do {
@@ -180,7 +180,7 @@ s32 WheelLift::DrawObject() {
         v1.z = v1.z - 0x800;
         func_02044814(&data_0208b6e8, v1.x, v1.y, v1.z);
     }
-    func_0204485c(&data_0208b6e8, mAngle - 0x4000);
+    ConcatRotationMatrixZ(&data_0208b6e8, mAngle - 0x4000);
     mModel.mDrawMatrix = data_0208b6e8;
     static Vector v2(0x1000, 0x1000, 0x1000);
     mModel.DrawWithScale(&v2);

@@ -23,7 +23,7 @@ void UnkStruct_02125c9c::FlushAndDraw() {
     drawPos.x = drawPos.x & -0x1000;
     drawPos.y = drawPos.y & -0x1000;
     NNS_G3dGeFlushBuffer();
-    G3_LoadMtx43(&data_02085b20);
+    G3_LoadMtx43(&gViewMatrix);
     DrawNinePartQuad(mNinePartTextureParts, &drawPos);
 }
 

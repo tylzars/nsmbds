@@ -17,13 +17,27 @@
 inline AngleLine::~AngleLine() {}
 
 // Definition order sets the order of the member-pointer constants.
-inline Unk02189884Fn MHole::NegDecayFromPosDecay() { return &MHole::AdvanceDecayFromNegativeOffset; }
-inline Unk02189884Fn MHole::PosDecayFromWave() { return &MHole::AdvanceDecayFromPositiveOffset; }
-inline Unk02189884Fn MHole::NegDecayFromWave() { return &MHole::AdvanceDecayFromNegativeOffset; }
-inline Unk02189884Fn MHole::PosDecayFromNegDecay() { return &MHole::AdvanceDecayFromPositiveOffset; }
-inline Unk02189884Fn MHole::WaveFromNegDecay() { return &MHole::AdvanceWaveOnContact; }
-inline Unk02189884Fn MHole::WaveFromInit() { return &MHole::AdvanceWaveOnContact; }
-inline Unk02189884Fn MHole::WaveFromPosDecay() { return &MHole::AdvanceWaveOnContact; }
+inline Unk02189884Fn MHole::NegDecayFromPosDecay() {
+    return &MHole::AdvanceDecayFromNegativeOffset;
+}
+inline Unk02189884Fn MHole::PosDecayFromWave() {
+    return &MHole::AdvanceDecayFromPositiveOffset;
+}
+inline Unk02189884Fn MHole::NegDecayFromWave() {
+    return &MHole::AdvanceDecayFromNegativeOffset;
+}
+inline Unk02189884Fn MHole::PosDecayFromNegDecay() {
+    return &MHole::AdvanceDecayFromPositiveOffset;
+}
+inline Unk02189884Fn MHole::WaveFromNegDecay() {
+    return &MHole::AdvanceWaveOnContact;
+}
+inline Unk02189884Fn MHole::WaveFromInit() {
+    return &MHole::AdvanceWaveOnContact;
+}
+inline Unk02189884Fn MHole::WaveFromPosDecay() {
+    return &MHole::AdvanceWaveOnContact;
+}
 
 Process *CreateMHole(void) {
     return new MHole();
@@ -282,7 +296,7 @@ BOOL MHole::AdvanceNormalState() {
 
 s32 MHole::DrawObject() {
     func_02044814(&data_0208b6e8, mPos.x, mPos.y, mPos.z);
-    func_020448b4(&data_0208b6e8, mRotation.mAngleX);
+    ConcatRotationMatrixX(&data_0208b6e8, mRotation.mAngleX);
     mModel.mDrawMatrix = data_0208b6e8;
     mModel.DrawWithScale(&mScale);
     return TRUE;

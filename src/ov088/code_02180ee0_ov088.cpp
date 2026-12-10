@@ -337,7 +337,7 @@ s32 WNegi::DrawObject() {
     mWNegiNsbmd.mDrawMatrix = data_0208b6e8;
     mWNegiNsbmd.DrawWithScale(&mScale);
     NNS_G3dGeFlushBuffer();
-    G3_LoadMtx43(&data_02085b20);
+    G3_LoadMtx43(&gViewMatrix);
     {
         Vector v2 = mPos;
         v2.x = v2.x & -0x1000;
@@ -364,7 +364,7 @@ void WriteWNegiNodeRotationZ(NNSG3dRS *a) {
         a->mJntAnmResult->mFlag = a->mJntAnmResult->mFlag & ~2;
         WriteRotationMatrixZ(&data_0208b6e8, user->mNodeAngleZ);
         func_02044888(&data_0208b6e8, 0);
-        func_020448b4(&data_0208b6e8, 0);
+        ConcatRotationMatrixX(&data_0208b6e8, 0);
         CopyMatrix(data_0208b6e8.mAxes.mElements, a->mJntAnmResult->mRot.mElements);
     }
 }

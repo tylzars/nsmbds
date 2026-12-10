@@ -369,13 +369,13 @@ void MultiPieceScene::AdvanceTimerThenShowResult() {
         winnerIndex = 1;
     }
     if (winnerIndex == -1) {
-        func_ov129_020b91cc(12);
+        StartLiveSceneState(12);
     } else if (winnerIndex == gOwnParticipantIndex) {
         mDealer.StartWin();
-        func_ov129_020b91cc(9);
+        StartLiveSceneState(9);
     } else {
         mDealer.StartFail();
-        func_ov129_020b91cc(11);
+        StartLiveSceneState(11);
     }
     EnterNopState();
 }

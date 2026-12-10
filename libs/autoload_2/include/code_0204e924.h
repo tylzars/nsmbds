@@ -3,7 +3,7 @@
 #include "types.h"
 
 typedef struct MtxFx43 MtxFx43;
-typedef struct Unk0204f4e0M Unk0204f4e0M;
+typedef struct SPLManager SPLManager;
 typedef struct ParticleEmitter ParticleEmitter;
 
 #ifdef __cplusplus
@@ -22,11 +22,11 @@ void func_0204f1dc(void *a, s32 b);
 void func_0204f20c(u8 *a);
 void func_0204f2d4(void);
 void func_0204f2e0(void *a, s32 b);
-void func_0204f324(Unk0204f4e0M *a, ParticleEmitter *b);
-ParticleEmitter *SPLManager_CreateEmitterWithCallback(Unk0204f4e0M *mgr, s32 resourceId, Vec3 *pos, void *param,
+void func_0204f324(SPLManager *a, ParticleEmitter *b);
+ParticleEmitter *SPLManager_CreateEmitterWithCallback(SPLManager *mgr, s32 resourceId, Vec3 *pos, void *param,
                                                       void (*initCallback)(ParticleEmitter *, void *));
-ParticleEmitter *SPLManager_CreateEmitter(Unk0204f4e0M *mgr, s32 resourceId, Vec3 *pos);
-void SPLManager_Draw(Unk0204f4e0M *mgr, MtxFx43 *viewMatrix);
+ParticleEmitter *SPLManager_CreateEmitter(SPLManager *mgr, s32 resourceId, Vec3 *pos);
+void SPLManager_Draw(SPLManager *mgr, MtxFx43 *viewMatrix);
 
 #ifdef __cplusplus
 }

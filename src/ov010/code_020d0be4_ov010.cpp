@@ -1762,8 +1762,8 @@ BOOL ContentObject::TryInitOnCreate() {
         if (TryCreateFittedHeap(0x40, data_0208b720) == 0) {
             return 0;
         }
-        func_0205a2d8(mModelRender.mModelResource, 1, 0x80);
-        func_0205a2d8(mModelRender.mModelResource, 1, 0x400);
+        CombineOrClearAllMaterialFlags(mModelRender.mModelResource, 1, 0x80);
+        CombineOrClearAllMaterialFlags(mModelRender.mModelResource, 1, 0x400);
         mScale.x = 0x1000;
         mScale.y = 0x1000;
         mScale.z = 0x1000;
@@ -1786,8 +1786,8 @@ BOOL ContentObject::TryInitOnCreate() {
         if (TryCreateFittedHeap(0x80, data_0208b720) == 0) {
             return 0;
         }
-        func_0205a2d8(mModelRender.mModelResource, 1, 0x80);
-        func_0205a2d8(mModelRender.mModelResource, 1, 0x400);
+        CombineOrClearAllMaterialFlags(mModelRender.mModelResource, 1, 0x80);
+        CombineOrClearAllMaterialFlags(mModelRender.mModelResource, 1, 0x400);
         data_02085a08 = 1;
         mCenterOffset.x = 0;
         mCenterOffset.y = 0xc000;
@@ -1995,8 +1995,8 @@ s32 ContentObject::DrawObject() {
         CallWrapPositionFunc(&drawPos, &drawRotation, 1);
         func_02044814(&data_0208b6e8, drawPos.x, drawPos.y, drawPos.z);
         func_02044888(&data_0208b6e8, drawRotation.mAngleY);
-        func_020448b4(&data_0208b6e8, drawRotation.mAngleX);
-        func_0204485c(&data_0208b6e8, drawRotation.mAngleZ);
+        ConcatRotationMatrixX(&data_0208b6e8, drawRotation.mAngleX);
+        ConcatRotationMatrixZ(&data_0208b6e8, drawRotation.mAngleZ);
         mModelRender.mDrawMatrix = data_0208b6e8;
         mModelRender.DrawWithScale(&mModelScale);
     }
@@ -2010,8 +2010,8 @@ s32 ContentObject::DrawObject() {
         CallWrapPositionFunc(&drawPos, &drawRotation, 1);
         func_02044814(&data_0208b6e8, drawPos.x, drawPos.y, drawPos.z);
         func_02044888(&data_0208b6e8, drawRotation.mAngleY);
-        func_020448b4(&data_0208b6e8, drawRotation.mAngleX);
-        func_0204485c(&data_0208b6e8, drawRotation.mAngleZ);
+        ConcatRotationMatrixX(&data_0208b6e8, drawRotation.mAngleX);
+        ConcatRotationMatrixZ(&data_0208b6e8, drawRotation.mAngleZ);
         mModelAndAnimation.mDrawMatrix = data_0208b6e8;
         mModelAndAnimation.DrawWithScale(&mScale);
         return 1;

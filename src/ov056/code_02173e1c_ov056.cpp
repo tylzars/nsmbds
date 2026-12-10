@@ -589,8 +589,8 @@ void SledgeBros::RefreshNodePositionsAfterDraw() {
     Rotation v1 = mProjectileRotation;
     func_02044814(&data_0208b6e8, mProjectilePos.x, mProjectilePos.y, mProjectilePos.z);
     func_02044888(&data_0208b6e8, v1.mAngleY);
-    func_020448b4(&data_0208b6e8, v1.mAngleX);
-    func_0204485c(&data_0208b6e8, v1.mAngleZ);
+    ConcatRotationMatrixX(&data_0208b6e8, v1.mAngleX);
+    ConcatRotationMatrixZ(&data_0208b6e8, v1.mAngleZ);
     mProjectileModel.mDrawMatrix = data_0208b6e8;
     mProjectileModel.DrawWithScale(&mProjectileScale);
 }

@@ -86,11 +86,11 @@ void UnkStruct_020b979c::ProcessCreateResult(s32 a) {
     if (a == 2) {
         mEmitterManagers.InitEmitterManagers(0);
     }
-    UnkStruct_020b9698::ProcessCreateResult(a);
+    LiveScene::ProcessCreateResult(a);
 }
 
 s32 UnkStruct_020b979c::TryPassExecuteGate() {
-    if (!UnkStruct_020b9698::TryPassExecuteGate()) {
+    if (!LiveScene::TryPassExecuteGate()) {
         return 0;
     }
     if (data_0208b668 & 1) {
@@ -100,7 +100,7 @@ s32 UnkStruct_020b979c::TryPassExecuteGate() {
 }
 
 s32 UnkStruct_020b979c::TryPassDrawGate() {
-    if (!UnkStruct_020b9698::TryPassDrawGate()) {
+    if (!LiveScene::TryPassDrawGate()) {
         return 0;
     }
     func_02022be4();
@@ -112,14 +112,14 @@ void UnkStruct_020b979c::ProcessDeleteResult(s32 a) {
         NNS_G3dGlbLightVector(0, 0, -0xb50, -0xb50);
         NNS_G3dGlbLightColor(0, 0x7fff);
     }
-    UnkStruct_020b9698::ProcessDeleteResult(a);
+    LiveScene::ProcessDeleteResult(a);
 }
 
 s32 UnkStruct_020b979c::GetScreenMode() {
     return 1;
 }
 
-void UnkStruct_020b9698::LoadMainBg3() {
+void LiveScene::LoadMainBg3() {
     void *p = LoadFileToHeapAndStoreCache(FILE_CARD_D_2D_MG_BG_CARD2_NCG_BIN);
     data_0208b594 = data_0208b594 | 8;
     reg_G2_BG3CNT = (reg_G2_BG3CNT & 0x43) | 0x214;
@@ -136,7 +136,7 @@ void UnkStruct_020b9698::LoadMainBg3() {
     reg_G2_BG3CNT = (reg_G2_BG3CNT & ~3) | 1;
 }
 
-void UnkStruct_020b9698::LoadSubBg3() {
+void LiveScene::LoadSubBg3() {
     void *p = LoadFileToHeapAndStoreCache(FILE_CARD_D_2D_MG_BG_CARD2_NCG_BIN);
     data_0208b590 = data_0208b590 | 8;
     reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & 0x43) | 0x214;

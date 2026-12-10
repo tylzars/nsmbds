@@ -18308,9 +18308,9 @@ BOOL SlotPlayer::DrawObject() {
     WriteRotationMatrixZ(&data_0208b6e8, mSlopeTiltAngle);
     func_02044888(&data_0208b6e8, v1.mAngleY);
     ConcatTranslationMatrix(&data_0208b6e8, 0, v4, v5);
-    func_020448b4(&data_0208b6e8, -v1.mAngleX);
+    ConcatRotationMatrixX(&data_0208b6e8, -v1.mAngleX);
     ConcatTranslationMatrix(&data_0208b6e8, 0, -v4, 0);
-    func_0204485c(&data_0208b6e8, v1.mAngleZ);
+    ConcatRotationMatrixZ(&data_0208b6e8, v1.mAngleZ);
     v3 = data_0208b6e8;
     func_020449f8(&data_0208b6e8, data_ov010_0212afd0.x, data_ov010_0212afd0.y, data_ov010_0212afd0.z);
     mAttachMatrix = data_0208b6e8;

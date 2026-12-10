@@ -116,7 +116,7 @@ void ObjE3Ring::ApproachTargetValuePerCall(s16 *valuePtr, s16 target, s32 amount
 BOOL ObjE3Ring::AdvanceShrinkAndRemove(s32 funcArgument) {
     if (mCurrentFuncStep == 0) {
         mDefeated = 1;
-        mSpinAnglePerCall = data_ov000_020c4ec4[mFacing ^ 1] * 0xd00;
+        mSpinAnglePerCall = gSignByDirection[mFacing ^ 1] * 0xd00;
         mSpeedHoldTimer = 9;
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (mCurrentFuncStep != -1) {
@@ -135,7 +135,7 @@ BOOL ObjE3Ring::AdvanceShrinkAndRemove(s32 funcArgument) {
         if (holdTimer != 0) {
             mSpeedHoldTimer = holdTimer - 1;
         } else {
-            ApproachTargetValuePerCall(&mSpinAnglePerCall, data_ov000_020c4ec4[mFacing ^ 1] * 0x300, 0x20);
+            ApproachTargetValuePerCall(&mSpinAnglePerCall, gSignByDirection[mFacing ^ 1] * 0x300, 0x20);
         }
     }
     return TRUE;
@@ -248,7 +248,7 @@ s32 ObjE3Ring::DrawObject() {
     CallWrapPositionFunc(&a, &b, 1);
     func_02044814(&data_0208b6e8, a.x, a.y, a.z);
     func_02044888(&data_0208b6e8, b.mAngleY);
-    func_0204485c(&data_0208b6e8, b.mAngleZ);
+    ConcatRotationMatrixZ(&data_0208b6e8, b.mAngleZ);
     mObjE3RingNsbmd.mDrawMatrix = data_0208b6e8;
     mObjE3RingNsbmd.DrawWithScale(&mScale);
     return TRUE;

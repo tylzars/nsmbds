@@ -172,7 +172,7 @@ void AdvanceMultiRibbons(void) {
 void DrawMultiRibbons(void) {
     NNS_G3dGeFlushBuffer();
     reg_G3_MTX_MODE = 2;
-    G3_LoadMtx43(&data_02085b20);
+    G3_LoadMtx43(&gViewMatrix);
     Vector lightDirection(0, 0, -4088);
     RotateYZ(lightDirection, -8192);
     reg_G3_LIGHT_VECTOR = (((s16) lightDirection.x >> 3) & 0x3ff) | ((((s16) lightDirection.y >> 3) & 0x3ff) << 10) |
@@ -636,9 +636,9 @@ void MultiRibbon::DrawVertexGrid() {
     MtxFx43 scaleMatrix;
     MtxFx43 centerMatrix;
     func_02044814(&data_0208b6e8, mCenter.x, mCenter.y, mCenter.z);
-    MTX_Concat43(&data_0208b6e8, &data_02085b20, &centerMatrix);
+    MTX_Concat43(&data_0208b6e8, &gViewMatrix, &centerMatrix);
     func_020449f8(&data_0208b6e8, mScale.x, mScale.y, mScale.z);
-    MTX_Concat43(&data_0208b6e8, &data_02085b20, &scaleMatrix);
+    MTX_Concat43(&data_0208b6e8, &gViewMatrix, &scaleMatrix);
     reg_G3_MTX_MODE = 2;
     G3_LoadMtx43(&centerMatrix);
     reg_G3_MTX_MODE = 1;

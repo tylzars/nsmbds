@@ -94,7 +94,7 @@ s32 Kinoji::DrawObject() {
             Vector scaleVector(mEntries[entryIndex].mScale, mEntries[entryIndex].mScale, mEntries[entryIndex].mScale);
             func_02044814(&data_0208b6e8, mEntries[entryIndex].mPos.x, mEntries[entryIndex].mPos.y,
                           mEntries[entryIndex].mPos.z);
-            func_0204485c(&data_0208b6e8, mEntries[entryIndex].mAngleZ);
+            ConcatRotationMatrixZ(&data_0208b6e8, mEntries[entryIndex].mAngleZ);
             func_02044888(&data_0208b6e8, mEntries[entryIndex].mAngle);
             mKinojiNsbmdAndNsbca.DrawWithMatrixAndScale(&data_0208b6e8, &scaleVector);
         }

@@ -37,29 +37,29 @@ void GX_LoadTex(const void *src, u32 offset, u32 size) {
             u32 n = e - offset;
 
             f = sTexLCDCBlk1 + offset;
-            if (data_02085714 != -1 && n > 0x30) {
-                MI_DmaCopy32(data_02085714, src, (void *) f, n);
+            if (GXi_DmaId != -1 && n > 0x30) {
+                MI_DmaCopy32(GXi_DmaId, src, (void *) f, n);
             } else {
                 MIi_CpuCopy32(src, (void *) f, n);
             }
-            if (data_02085714 != -1) {
-                MI_DmaCopy32Async(data_02085714, src + n, d, size - n, 0, 0);
+            if (GXi_DmaId != -1) {
+                MI_DmaCopy32Async(GXi_DmaId, src + n, d, size - n, 0, 0);
             } else {
                 MIi_CpuCopy32(src + n, d, size - n);
             }
             return;
         }
     }
-    if (data_02085714 != -1) {
-        MI_DmaCopy32Async(data_02085714, src, (void *) f, size, 0, 0);
+    if (GXi_DmaId != -1) {
+        MI_DmaCopy32Async(GXi_DmaId, src, (void *) f, size, 0, 0);
     } else {
         MIi_CpuCopy32(src, (void *) f, size);
     }
 }
 
 void GX_EndLoadTex(void) {
-    if (data_02085714 != -1) {
-        MI_WaitDma(data_02085714);
+    if (GXi_DmaId != -1) {
+        MI_WaitDma(GXi_DmaId);
     }
     GX_SetBankForTex(data_02094288);
     sTexLCDCBlk2 = 0;
@@ -78,16 +78,16 @@ void GX_BeginLoadTexPltt(void) {
 void GX_LoadTexPltt(const void *src, u32 offset, u32 size) {
     u32 d = sTexPltt + offset;
 
-    if (data_02085714 != -1) {
-        MI_DmaCopy32Async(data_02085714, src, (void *) d, size, 0, 0);
+    if (GXi_DmaId != -1) {
+        MI_DmaCopy32Async(GXi_DmaId, src, (void *) d, size, 0, 0);
     } else {
         MIi_CpuCopy32(src, (void *) d, size);
     }
 }
 
 void GX_EndLoadTexPltt(void) {
-    if (data_02085714 != -1) {
-        MI_WaitDma(data_02085714);
+    if (GXi_DmaId != -1) {
+        MI_WaitDma(GXi_DmaId);
     }
     GX_SetBankForTexPltt(data_02094284);
     data_02094284 = 0;

@@ -22,22 +22,22 @@ PartDropper::PartDropper()
       mLikeAnimationFile(FILE_FLOWER_YOSHI_YOSHI_LIKE_NSBCA), mHateAnimationFile(FILE_FLOWER_YOSHI_YOSHI_HATE_NSBCA) {}
 
 PartDropper::~PartDropper() {
-    func_0204430c(&mModelFile);
-    func_0204430c(&mFallingPartModelFile);
-    func_0204430c(&mWaitAnimationFile);
-    func_0204430c(&mPickAnimationFile);
-    func_0204430c(&mLikeAnimationFile);
-    func_0204430c(&mHateAnimationFile);
+    ReleaseFileReference(&mModelFile);
+    ReleaseFileReference(&mFallingPartModelFile);
+    ReleaseFileReference(&mWaitAnimationFile);
+    ReleaseFileReference(&mPickAnimationFile);
+    ReleaseFileReference(&mLikeAnimationFile);
+    ReleaseFileReference(&mHateAnimationFile);
 }
 
 FallingPart::~FallingPart() {}
 
 BOOL PartDropper::InitModelAndFallingParts() {
     NNSG3dResFileHeader *modelResource = func_ov130_02124a00(&mModelFile);
-    NNSG3dResFileHeader *waitFileAnimation = func_ov130_021249cc(&mWaitAnimationFile);
-    func_ov130_021249cc(&mPickAnimationFile);
-    func_ov130_021249cc(&mLikeAnimationFile);
-    func_ov130_021249cc(&mHateAnimationFile);
+    NNSG3dResFileHeader *waitFileAnimation = AcquireFileHeader(&mWaitAnimationFile);
+    AcquireFileHeader(&mPickAnimationFile);
+    AcquireFileHeader(&mLikeAnimationFile);
+    AcquireFileHeader(&mHateAnimationFile);
     mModel.TryInitModelAndAnm(modelResource, waitFileAnimation, 0, 0, 0);
     EnterReadyState();
     NNSG3dResFileHeader *partModelResource = func_ov130_02124a00(&mFallingPartModelFile);

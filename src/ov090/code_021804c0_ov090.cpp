@@ -273,7 +273,7 @@ BOOL SeesawMushroom::AdvanceNormalState() {
 
 s32 SeesawMushroom::DrawObject() {
     NNS_G3dGeFlushBuffer();
-    G3_LoadMtx43(&data_02085b20);
+    G3_LoadMtx43(&gViewMatrix);
     mDrawer.DrawAtAngle(&mDrawPos, mAngle);
     return TRUE;
 }

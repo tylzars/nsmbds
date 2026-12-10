@@ -205,7 +205,7 @@ void ConcatRotationsYXZ(MtxFx43 *matrix, s16 angleHorizontal, s16 angleVertical,
     }
 }
 
-void func_020448b4(MtxFx43 *a, s16 b) {
+void ConcatRotationMatrixX(MtxFx43 *a, s16 b) {
     MtxFx43 c;
 
     WriteRotationMatrixX(&c, b);
@@ -219,7 +219,7 @@ void func_02044888(MtxFx43 *a, s16 b) {
     MTX_Concat43(&c, a, a);
 }
 
-void func_0204485c(MtxFx43 *a, s16 b) {
+void ConcatRotationMatrixZ(MtxFx43 *a, s16 b) {
     MtxFx43 c;
 
     WriteRotationMatrixZ(&c, b);
@@ -379,7 +379,7 @@ void func_020443a8(ReferenceCountedFile *a) {
     a->mData = 0;
 }
 
-void *func_02044358(ReferenceCountedFile *a) {
+void *AcquireFileReference(ReferenceCountedFile *a) {
     data_0208b694 = a->mId;
     if (a->mReferenceCount == 0) {
         if (func_020443d4(a) == 0) {
@@ -393,7 +393,7 @@ void *func_02044358(ReferenceCountedFile *a) {
     return a->mData;
 }
 
-void func_0204430c(ReferenceCountedFile *a) {
+void ReleaseFileReference(ReferenceCountedFile *a) {
     data_0208b694 = a->mId;
     if (a->mReferenceCount == 0) {
         return;

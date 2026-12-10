@@ -609,7 +609,7 @@ void TileMapView::ResetSlot(Vector *b, s32 c, BOOL d) {
     h = GetRectBg3BackgroundId(e);
     u = GetBg3EntryOrFirst(h)->mHorizontalMode;
     mBg3Layers[c].mHorizontalMode = u;
-    data_ov000_020cae0c[c] = 0xff000000;
+    gSurfaceHeights[c] = 0xff000000;
     data_ov000_020cadac[c] = 0xff000000;
     g = GetBg3EntryOrFirst(h)->mScreenIndex;
     if ((c == gOwnParticipantIndex || d != 0) && g != 0xffff) {
@@ -721,7 +721,7 @@ s32 TileMapViewProcess::TryInitOnCreate() {
     mUnk_528 = 0;
     mScrollZoneCount = 0;
     data_ov000_020cad28 = NULL;
-    data_ov000_020cad38 = NULL;
+    gTileImageFileBuffer = NULL;
     data_ov000_020cad54 = 0;
     data_ov000_020cad2c = 0;
     for (j = 0; j < 64; j++) {
@@ -848,9 +848,9 @@ s32 TileMapViewProcess::Release() {
         func_0204c0ac(data_ov000_020cad28);
         data_ov000_020cad28 = NULL;
     }
-    if (data_ov000_020cad38 != NULL) {
-        func_0204c0ac(data_ov000_020cad38);
-        data_ov000_020cad38 = NULL;
+    if (gTileImageFileBuffer != NULL) {
+        func_0204c0ac(gTileImageFileBuffer);
+        gTileImageFileBuffer = NULL;
     }
     if (data_ov000_020cad48 != NULL) {
         func_0204c0ac(data_ov000_020cad48);

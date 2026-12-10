@@ -21,7 +21,7 @@ void LoadBLiftNsbtx(void) {
     func_02009c64(FILE_ENEMY_B_LIFT_NSBTX, 0);
 }
 
-BOOL UnkStruct_02018b68::TryLocateBLiftTexture() {
+BOOL TextureHolder::TryLocateBLiftTexture() {
     return LocateTexture(FindSlotFileData(FILE_ENEMY_B_LIFT_NSBTX)) != 0;
 }
 

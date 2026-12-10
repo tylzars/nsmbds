@@ -177,7 +177,7 @@ public:
     /* 4b8 */ ModelRenderAnimation mSecondModel;
     /* 560 */ ModelRender mPieceModels[6];
     /* 8c0 */ UnkStruct_0212fae0 mPieces[8];
-    /* 9e0 */ Unk021388a8FnB mCurrentFunc;
+    /* 9e0 */ KoopaNewCurrentFn mCurrentFunc;
     /* 9e8 */ void (KoopaNew::*mDrawFunc)();
     /* 9f0 */ void (KoopaNew::*mTimerFunc)();
     /* 9f8 */ BOOL (KoopaNew::*mTryActionFunc)(s32);

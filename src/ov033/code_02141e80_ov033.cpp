@@ -475,7 +475,7 @@ s32 Wiggler::TryInitOnCreate() {
         mColliderParams.mSecondCategoryMask = paramSecondCategoryMask;
         mColliderParams.mFlags = paramExtraField;
         mColliderParams.mContactCallback = paramContactCallback;
-        s32 facingSign = data_ov000_020c4ec4[mFacing];
+        s32 facingSign = gSignByDirection[mFacing];
         mColliderParams.mOffsetX = mSegmentPositions[i].x +
                                    ((facingSign * gSegmentColliderRows[i].mOffsetX) << sizeFlag) -
                                    mSegmentPositions[0].x;
@@ -545,7 +545,7 @@ void Wiggler::UpdateSegmentPositions() {
                 mSegmentColliders[i].mParams.mOffsetY = gSegmentColliderRows[i].mOffsetY << sizeFlag;
             } else {
                 s32 rowOffset = gSegmentColliderRows[i].mOffsetX;
-                s32 x = mSegmentPositions[i].x + ((data_ov000_020c4ec4[mFacing] * rowOffset) << sizeFlag) -
+                s32 x = mSegmentPositions[i].x + ((gSignByDirection[mFacing] * rowOffset) << sizeFlag) -
                         mSegmentPositions[0].x;
                 s32 y =
                     (gSegmentColliderRows[i].mOffsetY << sizeFlag) + mSegmentPositions[i].y - mSegmentPositions[0].y;
@@ -576,7 +576,7 @@ void Wiggler::UpdateSegmentHeights() {
             mSegmentColliders[i].mParams.mOffsetX = headColliderOffset << sizeFlag;
             mSegmentColliders[i].mParams.mOffsetY = gSegmentColliderRows[i].mOffsetY << sizeFlag;
         } else {
-            s32 facingSign = data_ov000_020c4ec4[mFacing];
+            s32 facingSign = gSignByDirection[mFacing];
             bodyOffsetY = (s64) ((gSegmentColliderRows[i].mOffsetY << sizeFlag) + mSegmentPositions[i].y);
             bodyOffsetY -= mSegmentPositions[0].y;
             mSegmentColliders[i].mParams.mOffsetX = mSegmentPositions[i].x +
@@ -814,10 +814,10 @@ s32 Wiggler::DrawObject() {
             CallWrapPositionFunc(&segmentPos, &segmentRotation, 1);
             func_02044814(&data_0208b6e8, segmentPos.x, segmentPos.y, segmentPos.z);
             func_02044888(&data_0208b6e8, segmentRotation.mAngleY);
-            func_020448b4(&data_0208b6e8, segmentRotation.mAngleX);
+            ConcatRotationMatrixX(&data_0208b6e8, segmentRotation.mAngleX);
             s32 centerOffset = gDrawCenterOffsets[sizeFlag];
             ConcatTranslationMatrix(&data_0208b6e8, v5, centerOffset, v5);
-            func_0204485c(&data_0208b6e8, segmentRotation.mAngleZ);
+            ConcatRotationMatrixZ(&data_0208b6e8, segmentRotation.mAngleZ);
             ConcatTranslationMatrix(&data_0208b6e8, v6, -centerOffset, v6);
             mSegmentModels[i].mDrawMatrix = data_0208b6e8;
             if (mIsPulsing != 0) {
@@ -876,7 +876,7 @@ void Wiggler::ReactToPowerThreeContact() {
     AddScoreAtOffsetUnlessTwoSlots(1, 0, 0x18000, mOwnerSlot);
     AddGaugeValueClamped(mOwnerSlot, 10);
     mFacing = mContactSide;
-    s32 launchSpeed = (player)->mVelocity.x - mVelocity.x + (data_ov000_020c4ec4[mFacing] << 12);
+    s32 launchSpeed = (player)->mVelocity.x - mVelocity.x + (gSignByDirection[mFacing] << 12);
     if (launchSpeed > 0x6000) {
         launchSpeed = 0x6000;
     } else if (launchSpeed < -0x6000) {

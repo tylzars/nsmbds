@@ -63,7 +63,7 @@ BOOL WaveSurface::AdvanceNormalState() {
 
 s32 WaveSurface::DrawObject() {
     NNS_G3dGeFlushBuffer();
-    G3_LoadMtx43(&data_02085b20);
+    G3_LoadMtx43(&gViewMatrix);
     s32 v3 = mPos.z;
     s32 v5 = 0;
     s32 *v4 = mWaveValues;

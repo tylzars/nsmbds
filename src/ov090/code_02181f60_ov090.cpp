@@ -495,7 +495,7 @@ BOOL PulsingMushroom::AdvanceNormalState() {
 
 s32 PulsingMushroom::DrawObject() {
     NNS_G3dGeFlushBuffer();
-    G3_LoadMtx43(&data_02085b20);
+    G3_LoadMtx43(&gViewMatrix);
     mDrawer.DrawWithExtraWidth(mDrawExtraWidth);
     return TRUE;
 }

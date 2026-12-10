@@ -325,7 +325,7 @@ s32 Keronpa::DrawObject() {
         return TRUE;
     }
     func_02044814(&data_0208b6e8, mPos.x, mPos.y, mPos.z);
-    func_020448b4(&data_0208b6e8, -data_02080304[(mAimAngle >> 4) * 2]);
+    ConcatRotationMatrixX(&data_0208b6e8, -data_02080304[(mAimAngle >> 4) * 2]);
     func_02044888(&data_0208b6e8, data_02080304[(mAimAngle >> 4) * 2 + 1]);
     mKeronpaNsbmdAndNsbca.mDrawMatrix = data_0208b6e8;
     mKeronpaNsbmdAndNsbca.DrawWithScale(&mDrawScale);

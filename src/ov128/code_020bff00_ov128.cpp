@@ -311,19 +311,19 @@ BOOL IsEveryArrayEntryAtStart(void) {
 RibbonCharacter::RibbonCharacter() {}
 
 RibbonCharacter::~RibbonCharacter() {
-    func_0204430c(&gRibbonModelFile);
-    func_0204430c(&gRibbonJumpAnimationFile);
-    func_0204430c(&gRibbonAlternateJumpAnimationFile);
-    func_0204430c(&gRibbonWjmpAnimationFile);
-    func_0204430c(&gRibbonHangUpAnimationFile);
-    func_0204430c(&gRibbonRollJumpEndAnimationFile);
-    func_0204430c(&gRibbonWalkAnimationFile);
-    func_0204430c(&data_ov128_02104cd4);
-    func_0204430c(&gRibbonJmpedAnimationFile);
-    func_0204430c(&gRibbonTurnAnimationFile);
-    func_0204430c(&gRibbonTrnedAnimationFile);
-    func_0204430c(&gRibbonRollJumpAnimationFile);
-    func_0204430c(&gRibbonStruggleAnimationFile);
+    ReleaseFileReference(&gRibbonModelFile);
+    ReleaseFileReference(&gRibbonJumpAnimationFile);
+    ReleaseFileReference(&gRibbonAlternateJumpAnimationFile);
+    ReleaseFileReference(&gRibbonWjmpAnimationFile);
+    ReleaseFileReference(&gRibbonHangUpAnimationFile);
+    ReleaseFileReference(&gRibbonRollJumpEndAnimationFile);
+    ReleaseFileReference(&gRibbonWalkAnimationFile);
+    ReleaseFileReference(&data_ov128_02104cd4);
+    ReleaseFileReference(&gRibbonJmpedAnimationFile);
+    ReleaseFileReference(&gRibbonTurnAnimationFile);
+    ReleaseFileReference(&gRibbonTrnedAnimationFile);
+    ReleaseFileReference(&gRibbonRollJumpAnimationFile);
+    ReleaseFileReference(&gRibbonStruggleAnimationFile);
     gRibbonJumpAnimation = NULL;
     gRibbonAlternateJumpAnimation = NULL;
     gRibbonWjmpAnimation = NULL;
@@ -340,18 +340,18 @@ RibbonCharacter::~RibbonCharacter() {
 
 BOOL RibbonCharacter::TryInitModelAndAnimation() {
     NNSG3dResFileHeader *modelHeader = func_ov130_02124a00(&gRibbonModelFile);
-    gRibbonJumpAnimation = func_ov130_021249cc(&gRibbonJumpAnimationFile);
-    gRibbonAlternateJumpAnimation = func_ov130_021249cc(&gRibbonAlternateJumpAnimationFile);
-    gRibbonWjmpAnimation = func_ov130_021249cc(&gRibbonWjmpAnimationFile);
-    gRibbonHangUpAnimation = func_ov130_021249cc(&gRibbonHangUpAnimationFile);
-    gRibbonRollJumpEndAnimation = func_ov130_021249cc(&gRibbonRollJumpEndAnimationFile);
-    gRibbonWalkAnimation = func_ov130_021249cc(&gRibbonWalkAnimationFile);
-    data_ov128_02104c88 = func_ov130_021249cc(&data_ov128_02104cd4);
-    gRibbonJmpedAnimation = func_ov130_021249cc(&gRibbonJmpedAnimationFile);
-    gRibbonTurnAnimation = func_ov130_021249cc(&gRibbonTurnAnimationFile);
-    gRibbonTrnedAnimation = func_ov130_021249cc(&gRibbonTrnedAnimationFile);
-    gRibbonRollJumpAnimation = func_ov130_021249cc(&gRibbonRollJumpAnimationFile);
-    gRibbonStruggleAnimation = func_ov130_021249cc(&gRibbonStruggleAnimationFile);
+    gRibbonJumpAnimation = AcquireFileHeader(&gRibbonJumpAnimationFile);
+    gRibbonAlternateJumpAnimation = AcquireFileHeader(&gRibbonAlternateJumpAnimationFile);
+    gRibbonWjmpAnimation = AcquireFileHeader(&gRibbonWjmpAnimationFile);
+    gRibbonHangUpAnimation = AcquireFileHeader(&gRibbonHangUpAnimationFile);
+    gRibbonRollJumpEndAnimation = AcquireFileHeader(&gRibbonRollJumpEndAnimationFile);
+    gRibbonWalkAnimation = AcquireFileHeader(&gRibbonWalkAnimationFile);
+    data_ov128_02104c88 = AcquireFileHeader(&data_ov128_02104cd4);
+    gRibbonJmpedAnimation = AcquireFileHeader(&gRibbonJmpedAnimationFile);
+    gRibbonTurnAnimation = AcquireFileHeader(&gRibbonTurnAnimationFile);
+    gRibbonTrnedAnimation = AcquireFileHeader(&gRibbonTrnedAnimationFile);
+    gRibbonRollJumpAnimation = AcquireFileHeader(&gRibbonRollJumpAnimationFile);
+    gRibbonStruggleAnimation = AcquireFileHeader(&gRibbonStruggleAnimationFile);
     BOOL result = mModelAndAnimation.TryInitModelAndAnm(modelHeader, gRibbonWalkAnimation, 0, 0, 0);
     mAnimationIndex = 0;
     if (gSceneFirstCamera != NULL) {

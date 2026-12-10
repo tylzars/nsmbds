@@ -37,7 +37,7 @@ public:
 
     /* 3f4 */ Bounds mBounds;
     /* 460 */ u8 pad_460[0x480 - 0x460];
-    /* 480 */ UnkStruct_02018b68 mTextureHolder;
+    /* 480 */ TextureHolder mTextureHolder;
     /* 488 */ u32 mTexImageParam;
     /* 48c */ u32 mTexPlttBase;
     /* 490 */ Unk02186384Fn mStateFunc;

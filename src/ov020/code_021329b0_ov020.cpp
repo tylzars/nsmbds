@@ -100,7 +100,7 @@ s32 StraightQuadPlatform::DrawObject() {
     CallWrapPositionFunc(&v2, 0, 1);
     v2.x = v2.x & -0x1000;
     v2.y = v2.y & -0x1000;
-    G3_LoadMtx43(&data_02085b20);
+    G3_LoadMtx43(&gViewMatrix);
     mThreePartQuad.DrawQuadsOfLength(&v2, &v1, 0x40000, 0);
     return TRUE;
 }

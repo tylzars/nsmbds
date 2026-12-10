@@ -11,8 +11,8 @@
 #include "code_01ffa358.h"
 
 void GXS_EndLoadBGExtPltt(void) {
-    if (data_02085714 != -1) {
-        MI_WaitDma(data_02085714);
+    if (GXi_DmaId != -1) {
+        MI_WaitDma(GXi_DmaId);
     }
     GX_SetBankForSubBGExtPltt(sSubBGExtPltt);
     sSubBGExtPltt = 0;

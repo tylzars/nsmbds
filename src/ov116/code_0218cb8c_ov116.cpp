@@ -317,7 +317,7 @@ BOOL SinkingSurface::AdvanceNormalState() {
 
 s32 SinkingSurface::DrawObject() {
     NNS_G3dGeFlushBuffer();
-    G3_LoadMtx43(&data_02085b20);
+    G3_LoadMtx43(&gViewMatrix);
     Vector drawPos(mPos);
     drawPos.x &= -0x1000;
     drawPos.y &= -0x1000;

@@ -22,9 +22,9 @@ extern OamSourceEntry *data_ov128_02104178[];
 
 void WriteQuaternionBetweenVectors(Quaternion *a, Vector *b, Vector *c);
 
-class UnkStruct_020ee5b0;
+class BallScene;
 struct Unk0201f3a4B;
-typedef void (UnkStruct_020ee5b0::*Unk020ee5b0Fn)(s32);
+typedef void (BallScene::*Unk020ee5b0Fn)(s32);
 extern Unk020ee5b0Fn gDrifterVerticalStepAdvanceFuncs[];
 extern Unk020ee5b0Fn gDrifterSlowStepAdvanceFuncs[];
 extern Unk020ee5b0Fn gDrifterStateAdvanceFuncs[];
@@ -93,10 +93,10 @@ public:
 #define TILE_KIND_BLOCKED_BOTTOM_RIGHT_TRIANGLE 25
 #define TILE_KIND_BLOCKED_ALL_BUT_TOP_LEFT_TRIANGLE 26
 
-class UnkStruct_020ee5b0 : public CameraScene {
+class BallScene : public CameraScene {
 public:
-    UnkStruct_020ee5b0();
-    virtual ~UnkStruct_020ee5b0();
+    BallScene();
+    virtual ~BallScene();
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
     virtual s32 AdvanceOnExecute();

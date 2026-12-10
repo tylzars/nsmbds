@@ -478,10 +478,10 @@ void RoundResultScreen::DrawWinsAndButtons() {
         firstPaletteOffset = unselectedPaletteOffset;
         secondPaletteOffset = mSelectedPaletteOffset;
     }
-    func_0200419c(0, &data_ov052_0215bcf4, 0, firstPaletteOffset, 0, 0, 0, 0, 0, mButtonOffsets[0].mX >> 12,
-                  mButtonOffsets[0].mY >> 12);
-    func_0200419c(1, &data_ov052_0215bd54, 0, secondPaletteOffset, 0, 0, 0, 0, 0, mButtonOffsets[1].mX >> 12,
-                  mButtonOffsets[1].mY >> 12);
+    AddSubOamEntriesAtEntryPos(0, &data_ov052_0215bcf4, 0, firstPaletteOffset, 0, 0, 0, 0, 0,
+                               mButtonOffsets[0].mX >> 12, mButtonOffsets[0].mY >> 12);
+    AddSubOamEntriesAtEntryPos(1, &data_ov052_0215bd54, 0, secondPaletteOffset, 0, 0, 0, 0, 0,
+                               mButtonOffsets[1].mX >> 12, mButtonOffsets[1].mY >> 12);
 }
 
 void RoundResultScreen::func_ov052_02155fa0() {

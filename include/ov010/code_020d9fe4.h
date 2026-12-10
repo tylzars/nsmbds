@@ -30,6 +30,6 @@ BOOL ResetNextZIndex(void);
 LoadedFile *LoadFileById(u32 fileId);
 
 void SetTexImageParamAndPlttBase(TextureParams *textureParams);
-void WriteTextureParams(UnkStruct_02018b68 *holder, TextureParams *record, u32 flags, u32 textureIndex, u32 plttIndex);
+void WriteTextureParams(TextureHolder *holder, TextureParams *record, u32 flags, u32 textureIndex, u32 plttIndex);
 
 extern Unk02125368Fn gRotatingPlatformDefaultFuncEntry;

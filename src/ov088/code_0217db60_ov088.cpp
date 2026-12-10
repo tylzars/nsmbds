@@ -99,7 +99,7 @@ s32 MirroredLinePair::DrawObject() {
     Vector quadPos;
     Vector origin(0, 0, 0);
     NNS_G3dGeFlushBuffer();
-    G3_LoadMtx43(&data_02085b20);
+    G3_LoadMtx43(&gViewMatrix);
     for (s32 i = 0; i < 2; i++) {
         quadPos = drawPos;
         quadPos.x = quadPos.x + mQuadXOffsets[i];

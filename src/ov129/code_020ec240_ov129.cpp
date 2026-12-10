@@ -850,10 +850,10 @@ void MultiRisingTargetScene::AdvanceResultTimer() {
 void MultiRisingTargetScene::ShowRankAndEnterAdvanceTargets() {
     mHandlerFunc = &MultiRisingTargetScene::AdvanceTargets;
     if (mEntriesAndCounters.DoCounterValuesMatch() == 1) {
-        func_ov129_020b91cc(12);
+        StartLiveSceneState(12);
         return;
     }
-    func_ov129_020b91cc(ComputeCounterRankIfLive(func_02046c28()) + 13);
+    StartLiveSceneState(ComputeCounterRankIfLive(func_02046c28()) + 13);
 }
 
 void MultiRisingTargetScene::AdvanceTargets() {

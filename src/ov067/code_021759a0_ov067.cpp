@@ -84,7 +84,7 @@ void BigPukupuku::AdvanceCurrentFuncOrDefault() {
 }
 
 BOOL BigPukupuku::ClampHeightToLimit() {
-    s32 v1 = data_ov000_020cae0c[gCurrentSlot];
+    s32 v1 = gSurfaceHeights[gCurrentSlot];
     v1 = v1 - 0x30000;
     if (mPos.y >= v1) {
         mPos.y = v1;

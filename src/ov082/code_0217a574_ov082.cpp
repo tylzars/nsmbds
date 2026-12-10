@@ -234,10 +234,10 @@ s32 Gabon::TryInitOnCreate() {
     if (TryCreateFittedHeap(0x80, data_0208b720) == 0) {
         return FALSE;
     }
-    func_0205a2d8(mModel.mModelResource, 1, 0x80);
-    func_0205a2d8(mModel.mModelResource, 1, 0x400);
-    func_0205a2d8(mProjectileModel.mModelResource, 1, 0x80);
-    func_0205a2d8(mProjectileModel.mModelResource, 1, 0x400);
+    CombineOrClearAllMaterialFlags(mModel.mModelResource, 1, 0x80);
+    CombineOrClearAllMaterialFlags(mModel.mModelResource, 1, 0x400);
+    CombineOrClearAllMaterialFlags(mProjectileModel.mModelResource, 1, 0x80);
+    CombineOrClearAllMaterialFlags(mProjectileModel.mModelResource, 1, 0x400);
     mScale.x = 0x1000;
     mScale.y = 0x1000;
     mScale.z = 0x1000;
@@ -311,9 +311,9 @@ s32 Gabon::DrawObject() {
     func_02044814(&data_0208b6e8, drawPos.x, drawPos.y, drawPos.z);
     func_02044888(&data_0208b6e8, drawRotation.mAngleY);
     ConcatTranslationMatrix(&data_0208b6e8, 0, 0x10000, 0);
-    func_020448b4(&data_0208b6e8, drawRotation.mAngleX);
+    ConcatRotationMatrixX(&data_0208b6e8, drawRotation.mAngleX);
     ConcatTranslationMatrix(&data_0208b6e8, 0, -0x10000, 0);
-    func_0204485c(&data_0208b6e8, drawRotation.mAngleZ);
+    ConcatRotationMatrixZ(&data_0208b6e8, drawRotation.mAngleZ);
     RefreshDrawScale();
     mModel.mDrawMatrix = data_0208b6e8;
     if (mIsOutsideView != 0) {

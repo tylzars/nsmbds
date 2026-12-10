@@ -334,7 +334,7 @@ BOOL DippingSurface::AdvanceNormalState() {
 
 s32 DippingSurface::DrawObject() {
     NNS_G3dGeFlushBuffer();
-    G3_LoadMtx43(&data_02085b20);
+    G3_LoadMtx43(&gViewMatrix);
     DrawVertexStrip(&mBottomCoord, &mPos, mControlPoints, mControlPointsEnd, mCurvePoints);
     return TRUE;
 }

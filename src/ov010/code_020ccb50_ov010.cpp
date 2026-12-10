@@ -223,7 +223,7 @@ void TipCurveStrip::Update() {
 
 void TipCurveStrip::FlushAndDraw() {
     NNS_G3dGeFlushBuffer();
-    G3_LoadMtx43(&data_02085b20);
+    G3_LoadMtx43(&gViewMatrix);
     s32 z = mPosition.z;
     s32 y = mPosition.y;
     s32 x = mPosition.x;

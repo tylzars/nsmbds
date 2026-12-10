@@ -1051,48 +1051,48 @@ _ZN11RibbonScene15TryInitOnCreateEv kind:function(arm,size=0x170) addr:0x020ee1b
 _ZN11RibbonScene20LoadBgAndObjGraphicsEv kind:function(arm,size=0x16c) addr:0x020ee328
 _Z19func_ov128_020ee494v kind:function(arm,size=0x104) addr:0x020ee494
 _ZN18StackedNumberPopupC1Ev kind:function(arm,size=0x18) addr:0x020ee598 weak
-_ZN18UnkStruct_020ee5b0D1Ev kind:function(arm,size=0x10c) addr:0x020ee5b0 weak
-_ZN18UnkStruct_020ee5b0D0Ev kind:function(arm,size=0x114) addr:0x020ee6bc weak
+_ZN9BallSceneD1Ev kind:function(arm,size=0x10c) addr:0x020ee5b0 weak
+_ZN9BallSceneD0Ev kind:function(arm,size=0x114) addr:0x020ee6bc weak
 _ZN18UnkStruct_020ee7d0D1Ev kind:function(arm,size=0x14) addr:0x020ee7d0
-_ZN18UnkStruct_020ee5b013DrawParticlesEv kind:function(arm,size=0x88) addr:0x020ee7e4
-_ZN18UnkStruct_020ee5b016AdvanceParticlesEv kind:function(arm,size=0xf0) addr:0x020ee86c
-_ZN18UnkStruct_020ee5b014ClearParticlesEv kind:function(arm,size=0x44) addr:0x020ee95c
-_ZN18UnkStruct_020ee5b014IsPointBlockedEP11PlaneVector kind:function(arm,size=0x1e4) addr:0x020ee9a0
-_ZN18UnkStruct_020ee5b019TryMarkPieceTouchedEP11PlaneVector kind:function(arm,size=0x128) addr:0x020eeb84
-_ZN18UnkStruct_020ee5b012IsPointSolidEP11PlaneVector kind:function(arm,size=0x240) addr:0x020eecac
-_ZN18UnkStruct_020ee5b015ResolveContactsEv kind:function(arm,size=0xa28) addr:0x020eeeec
-_ZN18UnkStruct_020ee5b027RefreshCameraAndModelMatrixEv kind:function(arm,size=0x160) addr:0x020ef914
-_ZN18UnkStruct_020ee5b020WriteVisibleTileRowsEv kind:function(arm,size=0xac) addr:0x020efa74
-_ZN18UnkStruct_020ee5b012WriteTileRowEii kind:function(arm,size=0x350) addr:0x020efb20
-_ZN18UnkStruct_020ee5b022ResetMapPiecesAndDecorEv kind:function(arm,size=0x8ec) addr:0x020efe70
-_ZN18UnkStruct_020ee5b09ResetGameEv kind:function(arm,size=0x330) addr:0x020f075c
-_ZN18UnkStruct_020ee5b010DrawObjectEv kind:function(arm,size=0x660) addr:0x020f0a8c
-_ZN18UnkStruct_020ee5b016AdvanceOnExecuteEv kind:function(arm,size=0xb74) addr:0x020f10ec
-_ZN18UnkStruct_020ee5b022TryContinueVBlankWriteEv kind:function(arm,size=0x1f8) addr:0x020f1c60
-_ZN18UnkStruct_020ee5b014UpdateOnVBlankEv kind:function(arm,size=0x20) addr:0x020f1e58
-_ZN18UnkStruct_020ee5b021TryContinueFrameStartEv kind:function(arm,size=0x20) addr:0x020f1e78
-_ZN18UnkStruct_020ee5b07ReleaseEv kind:function(arm,size=0x34) addr:0x020f1e98
-_ZN18UnkStruct_020ee5b017ResetForStartCodeEi kind:function(arm,size=0x44) addr:0x020f1ecc
-_ZN18UnkStruct_020ee5b015TryInitOnCreateEv kind:function(arm,size=0x324) addr:0x020f1f10
-_ZN18UnkStruct_020ee5b0C1Ev kind:function(arm,size=0x154) addr:0x020f2234
+_ZN9BallScene13DrawParticlesEv kind:function(arm,size=0x88) addr:0x020ee7e4
+_ZN9BallScene16AdvanceParticlesEv kind:function(arm,size=0xf0) addr:0x020ee86c
+_ZN9BallScene14ClearParticlesEv kind:function(arm,size=0x44) addr:0x020ee95c
+_ZN9BallScene14IsPointBlockedEP11PlaneVector kind:function(arm,size=0x1e4) addr:0x020ee9a0
+_ZN9BallScene19TryMarkPieceTouchedEP11PlaneVector kind:function(arm,size=0x128) addr:0x020eeb84
+_ZN9BallScene12IsPointSolidEP11PlaneVector kind:function(arm,size=0x240) addr:0x020eecac
+_ZN9BallScene15ResolveContactsEv kind:function(arm,size=0xa28) addr:0x020eeeec
+_ZN9BallScene27RefreshCameraAndModelMatrixEv kind:function(arm,size=0x160) addr:0x020ef914
+_ZN9BallScene20WriteVisibleTileRowsEv kind:function(arm,size=0xac) addr:0x020efa74
+_ZN9BallScene12WriteTileRowEii kind:function(arm,size=0x350) addr:0x020efb20
+_ZN9BallScene22ResetMapPiecesAndDecorEv kind:function(arm,size=0x8ec) addr:0x020efe70
+_ZN9BallScene9ResetGameEv kind:function(arm,size=0x330) addr:0x020f075c
+_ZN9BallScene10DrawObjectEv kind:function(arm,size=0x660) addr:0x020f0a8c
+_ZN9BallScene16AdvanceOnExecuteEv kind:function(arm,size=0xb74) addr:0x020f10ec
+_ZN9BallScene22TryContinueVBlankWriteEv kind:function(arm,size=0x1f8) addr:0x020f1c60
+_ZN9BallScene14UpdateOnVBlankEv kind:function(arm,size=0x20) addr:0x020f1e58
+_ZN9BallScene21TryContinueFrameStartEv kind:function(arm,size=0x20) addr:0x020f1e78
+_ZN9BallScene7ReleaseEv kind:function(arm,size=0x34) addr:0x020f1e98
+_ZN9BallScene17ResetForStartCodeEi kind:function(arm,size=0x44) addr:0x020f1ecc
+_ZN9BallScene15TryInitOnCreateEv kind:function(arm,size=0x324) addr:0x020f1f10
+_ZN9BallSceneC1Ev kind:function(arm,size=0x154) addr:0x020f2234
 _ZN18UnkStruct_020ee7d0C1Ev kind:function(arm,size=0x14) addr:0x020f2388
-_ZN18UnkStruct_020ee5b012DrawDriftersEv kind:function(arm,size=0x98) addr:0x020f239c
-_ZN18UnkStruct_020ee5b033AdvanceVerticalRemainingThenLowerEi kind:function(arm,size=0x94) addr:0x020f2434
-_ZN18UnkStruct_020ee5b023AdvanceVerticalToTargetEi kind:function(arm,size=0xcc) addr:0x020f24c8
-_ZN18UnkStruct_020ee5b029AdvanceVerticalToRandomTargetEi kind:function(arm,size=0x94) addr:0x020f2594
-_ZN18UnkStruct_020ee5b016AdvanceSlowBrakeEi kind:function(arm,size=0xf8) addr:0x020f2628
-_ZN18UnkStruct_020ee5b024AdvanceSlowLeftThenBrakeEi kind:function(arm,size=0x134) addr:0x020f2720
-_ZN18UnkStruct_020ee5b025AdvanceSlowRightThenBrakeEi kind:function(arm,size=0x130) addr:0x020f2854
-_ZN18UnkStruct_020ee5b030AdvanceSlowPauseThenRandomStepEi kind:function(arm,size=0xdc) addr:0x020f2984
-_ZN18UnkStruct_020ee5b027AdvanceSlowAndVerticalStepsEi kind:function(arm,size=0x90) addr:0x020f2a60
-_ZN18UnkStruct_020ee5b016AdvanceFastBrakeEi kind:function(arm,size=0xb8) addr:0x020f2af0
-_ZN18UnkStruct_020ee5b024AdvanceFastLeftThenBrakeEi kind:function(arm,size=0x108) addr:0x020f2ba8
-_ZN18UnkStruct_020ee5b025AdvanceFastRightThenBrakeEi kind:function(arm,size=0x104) addr:0x020f2cb0
-_ZN18UnkStruct_020ee5b030AdvanceFastPauseThenRandomStepEi kind:function(arm,size=0x10c) addr:0x020f2db4
-_ZN18UnkStruct_020ee5b016AdvanceFastStepsEi kind:function(arm,size=0x4c) addr:0x020f2ec0
-_ZN18UnkStruct_020ee5b020AdvanceToRandomStateEi kind:function(arm,size=0x68) addr:0x020f2f0c
-_ZN18UnkStruct_020ee5b015AdvanceDriftersEv kind:function(arm,size=0xdc) addr:0x020f2f74
-_ZN18UnkStruct_020ee5b013ResetDriftersEv kind:function(arm,size=0x15c) addr:0x020f3050
+_ZN9BallScene12DrawDriftersEv kind:function(arm,size=0x98) addr:0x020f239c
+_ZN9BallScene33AdvanceVerticalRemainingThenLowerEi kind:function(arm,size=0x94) addr:0x020f2434
+_ZN9BallScene23AdvanceVerticalToTargetEi kind:function(arm,size=0xcc) addr:0x020f24c8
+_ZN9BallScene29AdvanceVerticalToRandomTargetEi kind:function(arm,size=0x94) addr:0x020f2594
+_ZN9BallScene16AdvanceSlowBrakeEi kind:function(arm,size=0xf8) addr:0x020f2628
+_ZN9BallScene24AdvanceSlowLeftThenBrakeEi kind:function(arm,size=0x134) addr:0x020f2720
+_ZN9BallScene25AdvanceSlowRightThenBrakeEi kind:function(arm,size=0x130) addr:0x020f2854
+_ZN9BallScene30AdvanceSlowPauseThenRandomStepEi kind:function(arm,size=0xdc) addr:0x020f2984
+_ZN9BallScene27AdvanceSlowAndVerticalStepsEi kind:function(arm,size=0x90) addr:0x020f2a60
+_ZN9BallScene16AdvanceFastBrakeEi kind:function(arm,size=0xb8) addr:0x020f2af0
+_ZN9BallScene24AdvanceFastLeftThenBrakeEi kind:function(arm,size=0x108) addr:0x020f2ba8
+_ZN9BallScene25AdvanceFastRightThenBrakeEi kind:function(arm,size=0x104) addr:0x020f2cb0
+_ZN9BallScene30AdvanceFastPauseThenRandomStepEi kind:function(arm,size=0x10c) addr:0x020f2db4
+_ZN9BallScene16AdvanceFastStepsEi kind:function(arm,size=0x4c) addr:0x020f2ec0
+_ZN9BallScene20AdvanceToRandomStateEi kind:function(arm,size=0x68) addr:0x020f2f0c
+_ZN9BallScene15AdvanceDriftersEv kind:function(arm,size=0xdc) addr:0x020f2f74
+_ZN9BallScene13ResetDriftersEv kind:function(arm,size=0x15c) addr:0x020f3050
 _Z19func_ov128_020f31acv kind:function(arm,size=0x2c) addr:0x020f31ac
 _ZN18UnkStruct_020f31d8D1Ev kind:function(arm,size=0xd4) addr:0x020f31d8 weak
 _ZN18UnkStruct_020f31d8D0Ev kind:function(arm,size=0xdc) addr:0x020f32ac weak
@@ -1955,7 +1955,7 @@ data_ov128_02100810 kind:data(any) addr:0x02100810
 @2522 kind:data(any) addr:0x02100818 local
 @2520 kind:data(any) addr:0x02100820 local
 data_ov128_02100828 kind:data(any) addr:0x02100828
-_ZTV18UnkStruct_020ee5b0 kind:data(word[40]) addr:0x0210083c
+_ZTV9BallScene kind:data(word[40]) addr:0x0210083c
 @2919 kind:data(any) addr:0x021008dc local
 @2949 kind:data(any) addr:0x021008e4 local
 @2941 kind:data(any) addr:0x021008ec local

@@ -2550,7 +2550,7 @@ u32 GetTileBitsAlongDirection(s32 a, s32 b, s32 c, s32 d) {
 }
 
 BOOL IsInFlaggedTileOrBelowLimit(s32 a, s32 b, s32 *c, s32 d) {
-    s32 r = data_ov000_020cae0c[gCurrentSlot];
+    s32 r = gSurfaceHeights[gCurrentSlot];
     u32 x;
     u16 y;
     if (c) {

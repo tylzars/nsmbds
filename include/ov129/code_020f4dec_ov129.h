@@ -167,7 +167,7 @@ extern const u8 gMultiShotGroundImages[];
 extern void *gMultiThrownShotImageEntryLists[];
 extern void *gMultiThrownShotRotatedEntryLists[];
 
-class MultiCatcherScene : public UnkStruct_020b9698 {
+class MultiCatcherScene : public LiveScene {
 public:
     MultiCatcherScene() {}
     virtual ~MultiCatcherScene();

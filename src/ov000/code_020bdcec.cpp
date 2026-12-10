@@ -989,15 +989,17 @@ void SubScreenPanel::DrawPanel(s32 b) {
 
 void SubScreenPanel::func_ov000_020beef0() {
     if (data_02085a9c == 21) {
-        func_0200419c(4, (data_ov000_020ca1b0 + 1)[data_02088bdc.mWorldIndex], 0, 0, 0, 0, 0, 0, 0,
-                      -gSubBgScrollHorizontal, 0);
-        func_0200419c(5, data_ov000_020ca1b0[data_02085a9c], 0, 0, 0, 0, 0, 0, 0, -gSubBgScrollHorizontal, 0);
-        func_0200419c(3, data_ov054_0216f354, 0, 0, 0, 0, 0, 0, 0, -gSubBgScrollHorizontal, 0);
+        AddSubOamEntriesAtEntryPos(4, (data_ov000_020ca1b0 + 1)[data_02088bdc.mWorldIndex], 0, 0, 0, 0, 0, 0, 0,
+                                   -gSubBgScrollHorizontal, 0);
+        AddSubOamEntriesAtEntryPos(5, data_ov000_020ca1b0[data_02085a9c], 0, 0, 0, 0, 0, 0, 0, -gSubBgScrollHorizontal,
+                                   0);
+        AddSubOamEntriesAtEntryPos(3, data_ov054_0216f354, 0, 0, 0, 0, 0, 0, 0, -gSubBgScrollHorizontal, 0);
     } else {
-        func_0200419c(1, (data_ov000_020ca1b0 + 1)[data_02088bdc.mWorldIndex], 0, 0, 0, 0, 0, 0, 0,
-                      -gSubBgScrollHorizontal, 0);
-        func_0200419c(2, data_ov000_020ca1b0[data_02085a9c], 0, 0, 0, 0, 0, 0, 0, -gSubBgScrollHorizontal, 0);
-        func_0200419c(0, data_ov054_0216f354, 0, 0, 0, 0, 0, 0, 0, -gSubBgScrollHorizontal, 0);
+        AddSubOamEntriesAtEntryPos(1, (data_ov000_020ca1b0 + 1)[data_02088bdc.mWorldIndex], 0, 0, 0, 0, 0, 0, 0,
+                                   -gSubBgScrollHorizontal, 0);
+        AddSubOamEntriesAtEntryPos(2, data_ov000_020ca1b0[data_02085a9c], 0, 0, 0, 0, 0, 0, 0, -gSubBgScrollHorizontal,
+                                   0);
+        AddSubOamEntriesAtEntryPos(0, data_ov054_0216f354, 0, 0, 0, 0, 0, 0, 0, -gSubBgScrollHorizontal, 0);
     }
 }
 
@@ -1020,8 +1022,8 @@ void SubScreenPanel::DrawAndAdvanceProgressMarkers() {
         slotMarkerX = 212;
     }
     if ((markerMask & data_02088bd4) != 0) {
-        func_0200419c(7, data_ov000_020ca104[data_02085a50], 0, 0, 0, 0, 0, 0, 0, slotMarkerX - gSubBgScrollHorizontal,
-                      6);
+        AddSubOamEntriesAtEntryPos(7, data_ov000_020ca104[data_02085a50], 0, 0, 0, 0, 0, 0, 0,
+                                   slotMarkerX - gSubBgScrollHorizontal, 6);
     }
     if (IsRememberedCourseCurrent() == 0) {
         return;
@@ -1029,7 +1031,8 @@ void SubScreenPanel::DrawAndAdvanceProgressMarkers() {
     savedMarkerX = (s32) (gRememberedProgress * 212) / 4096;
     switch (mUnk_73) {
         case 2:
-            func_0200419c(8, &data_ov054_0216f164, 0, 0, 0, 0, 0, 0, 0, savedMarkerX - gSubBgScrollHorizontal, 4);
+            AddSubOamEntriesAtEntryPos(8, &data_ov054_0216f164, 0, 0, 0, 0, 0, 0, 0,
+                                       savedMarkerX - gSubBgScrollHorizontal, 4);
             break;
         case 0:
             if (data_ov000_020cc0d4 == 0) {
@@ -1042,7 +1045,8 @@ void SubScreenPanel::DrawAndAdvanceProgressMarkers() {
             mUnk_74 = 0;
             break;
         case 1:
-            func_0200419c(8, &data_ov054_0216f164, 0, 0, 0, 0, 0, 0, 0, savedMarkerX - gSubBgScrollHorizontal, mUnk_0c);
+            AddSubOamEntriesAtEntryPos(8, &data_ov054_0216f164, 0, 0, 0, 0, 0, 0, 0,
+                                       savedMarkerX - gSubBgScrollHorizontal, mUnk_0c);
             if (((Unk020bde4cA *) this)->func_ov000_020bde4c() != 0) {
                 mUnk_73 = 2;
                 data_ov000_020cc0d4 = 0;
@@ -1052,11 +1056,11 @@ void SubScreenPanel::DrawAndAdvanceProgressMarkers() {
 }
 
 void SubScreenPanel::DrawLivesDigits() {
-    func_0200419c(6, data_ov000_020ca00c[data_02085a50], 0, 0, 0, 0, 0, 0, 0, -gSubBgScrollHorizontal, 0);
+    AddSubOamEntriesAtEntryPos(6, data_ov000_020ca00c[data_02085a50], 0, 0, 0, 0, 0, 0, 0, -gSubBgScrollHorizontal, 0);
 }
 
 void SubScreenPanel::DrawScoreDigits() {
-    func_0200419c(10, gScoreDigitEntries, 0, 0, 0, 0, 0, 0, 0, -gSubBgScrollHorizontal, 0);
+    AddSubOamEntriesAtEntryPos(10, gScoreDigitEntries, 0, 0, 0, 0, 0, 0, 0, -gSubBgScrollHorizontal, 0);
 }
 
 void SubScreenPanel::DrawCollectiblesAndStartPulses() {
@@ -1082,7 +1086,8 @@ void SubScreenPanel::DrawCollectiblesAndStartPulses() {
                 v1 = 10;
             }
         }
-        func_0200419c(i + 11, &data_ov054_0216f13c, 0, v1, 0, (s32) p, 0, 0, 0, -gSubBgScrollHorizontal, 0);
+        AddSubOamEntriesAtEntryPos(i + 11, &data_ov054_0216f13c, 0, v1, 0, (s32) p, 0, 0, 0, -gSubBgScrollHorizontal,
+                                   0);
     }
     for (j = 0; j < 3; j++) {
         if ((data_ov000_020cc0b8 & (1 << j)) != 0) {
@@ -1113,9 +1118,9 @@ void SubScreenPanel::DrawBoxAndContent(s32 b) {
         if (mHintTimer[b] != 0) {
             if ((s32) data_ov000_020cc0e0[b] <= 3) {
                 if (!func_020bd6b4_inline1()) {
-                    func_0200419c(16, data_ov054_0216f3b4, 0, 0, 0, 0, 0, 0, 0, v1, v2);
+                    AddSubOamEntriesAtEntryPos(16, data_ov054_0216f3b4, 0, 0, 0, 0, 0, 0, 0, v1, v2);
                 } else {
-                    func_0200419c(10, data_ov052_0215c2fc, 0, 0, 0, 0, 0, 0, 0, v1, v2);
+                    AddSubOamEntriesAtEntryPos(10, data_ov052_0215c2fc, 0, 0, 0, 0, 0, 0, 0, v1, v2);
                 }
             }
         }
@@ -1132,11 +1137,12 @@ void SubScreenPanel::DrawBoxAndContent(s32 b) {
         v3 = GetSlotStoredPower(b) + 6;
     }
     if (mIsContentShown[b] != 0 && (s32) data_ov000_020cc0d8[b] > -192) {
-        func_0200419c(data_ov000_020ca180[v3], data_ov000_020ca150[v3], 0, w, 0, (s32) ((u8 *) data_ov000_020cc14c + k),
-                      data_ov000_020cc0d0[b], 0, 0, v1, v2 + data_ov000_020cc0d8[b]);
+        AddSubOamEntriesAtEntryPos(data_ov000_020ca180[v3], data_ov000_020ca150[v3], 0, w, 0,
+                                   (s32) ((u8 *) data_ov000_020cc14c + k), data_ov000_020cc0d0[b], 0, 0, v1,
+                                   v2 + data_ov000_020cc0d8[b]);
     }
     e = func_020bd6b4_inline1();
-    func_0200419c(data_ov000_020ca01c[e != 0], data_ov000_020c9fe4[e != 0], 0, 0, 0, 0, 0, 0, 0, v1, v2);
+    AddSubOamEntriesAtEntryPos(data_ov000_020ca01c[e != 0], data_ov000_020c9fe4[e != 0], 0, 0, 0, 0, 0, 0, 0, v1, v2);
     if (gStuckWatchMode == 0) {
         return;
     }
@@ -1145,7 +1151,7 @@ void SubScreenPanel::DrawBoxAndContent(s32 b) {
     } else {
         w = 0;
     }
-    func_0200419c(17, data_ov054_0216f1c4, 0, w, 0, 0, 0, 0, 0, v1, v2);
+    AddSubOamEntriesAtEntryPos(17, data_ov054_0216f1c4, 0, w, 0, 0, 0, 0, 0, v1, v2);
 }
 
 void SubScreenPanel::DrawBoxAndProgressBar(s32 b) {
@@ -1171,7 +1177,8 @@ void SubScreenPanel::DrawProgressBar(s32 b, s32 c) {
         }
     }
     for (j = 0; j < (s32) gProgressMarkerCount; j++) {
-        func_0200419c(2, data_ov052_0215c2ac, 0, 0, 0, 0, 0, 0, 0, b + gProgressMarkerValues[j] * 209 / 4096, c);
+        AddSubOamEntriesAtEntryPos(2, data_ov052_0215c2ac, 0, 0, 0, 0, 0, 0, 0,
+                                   b + gProgressMarkerValues[j] * 209 / 4096, c);
     }
     DrawProgressMarker(b, c);
 }
@@ -1197,20 +1204,20 @@ void SubScreenPanel::DrawPlayerProgressMarker(s32 b, s32 c, s32 d) {
     v2 += c;
     v3 += d;
     v4 = GetSlotCharacter(b);
-    func_0200419c(v4, data_ov000_020ca05c[GetSlotCharacter(b)], 0, 0, 0, 0, 0, 0, 0, v2, v3);
+    AddSubOamEntriesAtEntryPos(v4, data_ov000_020ca05c[GetSlotCharacter(b)], 0, 0, 0, 0, 0, 0, 0, v2, v3);
 }
 
 void SubScreenPanel::DrawProgressMarker(s32 b, s32 c) {
     if (gProgressMarkerPresent == 0) {
         return;
     }
-    func_0200419c(2, data_ov052_0215c2ac, 0, 0, 0, (s32) &mMarkerPulse, 0, 0, 0, b + gProgressMarkerValue * 209 / 4096,
-                  c);
+    AddSubOamEntriesAtEntryPos(2, data_ov052_0215c2ac, 0, 0, 0, (s32) &mMarkerPulse, 0, 0, 0,
+                               b + gProgressMarkerValue * 209 / 4096, c);
 }
 
 void SubScreenPanel::DrawButton(s32 b) {
-    func_0200419c(11, data_ov052_0215c36c, 0, mUnk_b2[b], 0, 0, 0, 0, 0, mButtonOffset[b].mUnk_00 >> 12,
-                  mButtonOffset[b].mUnk_04 >> 12);
+    AddSubOamEntriesAtEntryPos(11, data_ov052_0215c36c, 0, mUnk_b2[b], 0, 0, 0, 0, 0, mButtonOffset[b].mUnk_00 >> 12,
+                               mButtonOffset[b].mUnk_04 >> 12);
 }
 
 s32 ComputeSavedProgressX(void) {

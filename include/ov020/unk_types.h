@@ -67,7 +67,7 @@ public:
     void AdvanceCurrentFunc(s32 a);
     BOOL SetCurrentFunc(Unk021330a4Fn a, s32 b);
 
-    /* 3f4 */ UnkStruct_02018b68 mNinePartTextureParts[5];
+    /* 3f4 */ TextureHolder mNinePartTextureParts[5];
     /* 41c */ u8 pad_41c[0x4bc - 0x41c];
     /* 4bc */ Bounds mBounds;
     /* 528 */ BoundsRect mViewBounds;

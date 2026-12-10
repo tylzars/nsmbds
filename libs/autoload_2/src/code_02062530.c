@@ -3,14 +3,14 @@
 #include "code_02066a60.h"
 #include "code_02066e98.h"
 
-u32 data_02085714 = 3;
+u32 GXi_DmaId = 3;
 
 void G3X_InitTable(void) {
     s32 i;
     u16 a;
-    if (data_02085714 != -1) {
-        MI_DmaFill32Async(data_02085714, (void *) 0x04000330, 0, 16, 0, 0);
-        MI_DmaFill32(data_02085714, (void *) 0x04000360, 0, 96);
+    if (GXi_DmaId != -1) {
+        MI_DmaFill32Async(GXi_DmaId, (void *) 0x04000330, 0, 16, 0, 0);
+        MI_DmaFill32(GXi_DmaId, (void *) 0x04000360, 0, 96);
     } else {
         MIi_CpuClear32(0, (void *) 0x04000330, 16);
         MIi_CpuClear32(0, (void *) 0x04000360, 96);

@@ -129,7 +129,7 @@ void LoadIKaitenAmiNsbtx(void) {
     func_02009c64(FILE_ENEMY_I_KAITEN_AMI_NSBTX, 0);
 }
 
-BOOL UnkStruct_02018b68::TryLocateIKaitenAmiTexture() {
+BOOL TextureHolder::TryLocateIKaitenAmiTexture() {
     return LocateTexture(FindSlotFileData(FILE_ENEMY_I_KAITEN_AMI_NSBTX)) != 0;
 }
 
@@ -147,7 +147,7 @@ void RotatedStrip::InitWithAngle(u16 angle) {
 
 void RotatedStrip::FlushAndDrawStrip(Vector *pos) {
     NNS_G3dGeFlushBuffer();
-    G3_LoadMtx43(&data_02085b20);
+    G3_LoadMtx43(&gViewMatrix);
     Vector drawPos(*pos);
     s32 translateHorizontal = drawPos.x;
     s32 translateVertical = drawPos.y;
@@ -194,7 +194,7 @@ void RotatedStrip::ProjectRotatedPoint(Vector *point, Vector *projected) {
     projected->y = FX_Div(point->y << 8, depth);
 }
 
-u32 UnkStruct_02018b68::GetTexImageParam(u32 index) {
+u32 TextureHolder::GetTexImageParam(u32 index) {
     u32 value;
     TryReadImageParam(&value, index);
     return value & 0x3ff0ffff;
@@ -202,20 +202,19 @@ u32 UnkStruct_02018b68::GetTexImageParam(u32 index) {
 
 Unk021271f0Fn gDefaultCurrentFunc = &HiddenBlock::AdvanceCreateOnUpwardContact;
 
-u32 UnkStruct_02018b68::GetPlttBase(u32 index) {
+u32 TextureHolder::GetPlttBase(u32 index) {
     u32 value;
     TryReadPaletteBase(&value, index);
     return value & 0x1fff;
 }
 
-void WriteTextureParams(UnkStruct_02018b68 *holder, TextureParams *record, u32 flags, u32 textureIndex, u32 plttIndex) {
+void WriteTextureParams(TextureHolder *holder, TextureParams *record, u32 flags, u32 textureIndex, u32 plttIndex) {
     u32 imageParam = holder->GetTexImageParam(textureIndex);
     record->mTexImageParam = imageParam | flags;
     record->mTexPlttBase = holder->GetPlttBase(plttIndex);
 }
 
-TextureParams *UnkStruct_02018b68::WriteTextureParamsForRange(TextureParams *records, u32 flags, u32 index,
-                                                              u32 endIndex) {
+TextureParams *TextureHolder::WriteTextureParamsForRange(TextureParams *records, u32 flags, u32 index, u32 endIndex) {
     if (index < endIndex) {
         do {
             WriteTextureParams(this, records, flags, index, index);

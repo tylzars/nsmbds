@@ -8,7 +8,7 @@
 
 class Process;
 
-class UnkStruct_020ead90;
+class MultiPairScene;
 
 #define MULTI_RISING_TARGET_STATE_GAIN_PRESSED_LOWER 3
 #define MULTI_RISING_TARGET_STATE_PENALTY_RISE 4
@@ -95,7 +95,7 @@ public:
 class MultiRisingTargetScene;
 typedef void (MultiRisingTargetScene::*Unk020ec240Fn)();
 
-class MultiRisingTargetScene : public UnkStruct_020b9698 {
+class MultiRisingTargetScene : public LiveScene {
 public:
     MultiRisingTargetScene() {}
     virtual ~MultiRisingTargetScene();

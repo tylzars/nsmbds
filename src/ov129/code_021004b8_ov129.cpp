@@ -811,9 +811,9 @@ void UnkStruct_02100d04::StartFinalRankMessage() {
     }
     SetKindLayer(1);
     if (isTied == 1) {
-        func_ov129_020b91cc(12);
+        StartLiveSceneState(12);
     } else {
-        func_ov129_020b91cc(mRankByPlayer[gOwnParticipantIndex] + 21);
+        StartLiveSceneState(mRankByPlayer[gOwnParticipantIndex] + 21);
     }
 }
 

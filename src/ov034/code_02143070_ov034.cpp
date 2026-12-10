@@ -841,17 +841,17 @@ s32 Battan::DrawObject() {
     CallWrapPositionFunc(&a, &b, 1);
     func_02044814(&data_0208b6e8, a.x, a.y, a.z);
     if (mStartsStill != 0) {
-        func_020448b4(&data_0208b6e8, b.mAngleX);
+        ConcatRotationMatrixX(&data_0208b6e8, b.mAngleX);
         func_02044888(&data_0208b6e8, b.mAngleY);
-        func_0204485c(&data_0208b6e8, b.mAngleZ);
+        ConcatRotationMatrixZ(&data_0208b6e8, b.mAngleZ);
     } else {
         s32 v3 = mRotationOffset.mY;
         func_02044888(&data_0208b6e8, b.mAngleY);
         ConcatTranslationMatrix(&data_0208b6e8, 0, v3, 0);
-        func_020448b4(&data_0208b6e8, b.mAngleX);
+        ConcatRotationMatrixX(&data_0208b6e8, b.mAngleX);
         ConcatTranslationMatrix(&data_0208b6e8, 0, -v3, 0);
         func_02044888(&data_0208b6e8, mDrawYawOffset);
-        func_0204485c(&data_0208b6e8, b.mAngleZ);
+        ConcatRotationMatrixZ(&data_0208b6e8, b.mAngleZ);
     }
     mModel.mDrawMatrix = data_0208b6e8;
     mModel.DrawWithScale(&mDrawScale);

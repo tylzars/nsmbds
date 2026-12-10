@@ -98,7 +98,7 @@ BOOL GoombaOrBombheiCreator::AdvanceCreateOnTimerOrEnd() {
             }
         }
         if (data_ov000_020cace0[gCurrentSlot] == 2) {
-            if (mPos.y - 0x18000 < data_ov000_020cae0c[gCurrentSlot]) {
+            if (mPos.y - 0x18000 < gSurfaceHeights[gCurrentSlot]) {
                 RequestEndAndAdjustEntry(1);
                 return TRUE;
             }

@@ -65,7 +65,7 @@ void PuyoLift::NotifyEndRequested() {}
 s32 PuyoLift::DrawObject() {
     NNS_G3dGeFlushBuffer();
     reg_G3_MTX_PUSH = 0;
-    G3_LoadMtx43(&data_02085b20);
+    G3_LoadMtx43(&gViewMatrix);
     s32 i;
     s32 v1 = mPos.x;
     s32 v3 = mPos.z;

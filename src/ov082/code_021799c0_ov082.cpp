@@ -168,8 +168,8 @@ s32 IYukidama::TryInitOnCreate() {
     if (TryCreateFittedHeap(0x40, data_0208b720) == 0) {
         return FALSE;
     }
-    func_0205a2d8(mIYukidamaNsbmd.mModelResource, 1, 0x80);
-    func_0205a2d8(mIYukidamaNsbmd.mModelResource, 1, 0x400);
+    CombineOrClearAllMaterialFlags(mIYukidamaNsbmd.mModelResource, 1, 0x80);
+    CombineOrClearAllMaterialFlags(mIYukidamaNsbmd.mModelResource, 1, 0x400);
     mEndBoundsSize.mX = 0x40;
     mEndBoundsSize.mY = 0x40;
     mBoundsOffset.mX = 0;

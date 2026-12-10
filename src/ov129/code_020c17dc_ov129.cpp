@@ -155,15 +155,15 @@ BOOL DoesEveryObjectHaveClearPosYHandler() {
 UnkStruct_020c3294::UnkStruct_020c3294() {}
 
 UnkStruct_020c3294::~UnkStruct_020c3294() {
-    func_0204430c(&data_ov129_02121b54);
-    func_0204430c(&data_ov129_02121b3c);
-    func_0204430c(&data_ov129_02121b34);
-    func_0204430c(&data_ov129_02121b14);
-    func_0204430c(&data_ov129_02121b24);
-    func_0204430c(&data_ov129_02121b1c);
-    func_0204430c(&data_ov129_02121b4c);
-    func_0204430c(&data_ov129_02121b44);
-    func_0204430c(&data_ov129_02121b2c);
+    ReleaseFileReference(&data_ov129_02121b54);
+    ReleaseFileReference(&data_ov129_02121b3c);
+    ReleaseFileReference(&data_ov129_02121b34);
+    ReleaseFileReference(&data_ov129_02121b14);
+    ReleaseFileReference(&data_ov129_02121b24);
+    ReleaseFileReference(&data_ov129_02121b1c);
+    ReleaseFileReference(&data_ov129_02121b4c);
+    ReleaseFileReference(&data_ov129_02121b44);
+    ReleaseFileReference(&data_ov129_02121b2c);
     data_ov129_02121af8 = 0;
     data_ov129_02121ae8 = 0;
     data_ov129_02121ae0 = 0;
@@ -176,14 +176,14 @@ UnkStruct_020c3294::~UnkStruct_020c3294() {
 
 BOOL UnkStruct_020c3294::TryInitModelAndAnimation() {
     NNSG3dResFileHeader *modelFile = func_ov130_02124a00(&data_ov129_02121b54);
-    data_ov129_02121af8 = func_ov130_021249cc(&data_ov129_02121b3c);
-    data_ov129_02121ae8 = func_ov130_021249cc(&data_ov129_02121b34);
-    data_ov129_02121ae0 = func_ov130_021249cc(&data_ov129_02121b14);
-    data_ov129_02121afc = func_ov130_021249cc(&data_ov129_02121b24);
-    data_ov129_02121aec = func_ov130_021249cc(&data_ov129_02121b1c);
-    data_ov129_02121af0 = func_ov130_021249cc(&data_ov129_02121b4c);
-    data_ov129_02121ae4 = func_ov130_021249cc(&data_ov129_02121b44);
-    data_ov129_02121adc = func_ov130_021249cc(&data_ov129_02121b2c);
+    data_ov129_02121af8 = AcquireFileHeader(&data_ov129_02121b3c);
+    data_ov129_02121ae8 = AcquireFileHeader(&data_ov129_02121b34);
+    data_ov129_02121ae0 = AcquireFileHeader(&data_ov129_02121b14);
+    data_ov129_02121afc = AcquireFileHeader(&data_ov129_02121b24);
+    data_ov129_02121aec = AcquireFileHeader(&data_ov129_02121b1c);
+    data_ov129_02121af0 = AcquireFileHeader(&data_ov129_02121b4c);
+    data_ov129_02121ae4 = AcquireFileHeader(&data_ov129_02121b44);
+    data_ov129_02121adc = AcquireFileHeader(&data_ov129_02121b2c);
     BOOL result = mModelAndAnimation.TryInitModelAndAnm(modelFile, data_ov129_02121af8, 0, 0, 0);
     mAnimationIndex = 0;
     if (gFirstCamera != 0) {
@@ -798,7 +798,7 @@ void UnkStruct_020c3294::AdvanceHandlerAndMove() {
 void UnkStruct_020c3294::RefreshModelMatrix() {
     func_02044814(&data_0208b6e8, mPos.x, mPos.y, mPos.z);
     func_02044888(&data_0208b6e8, mRotation.mAngleY);
-    func_0204485c(&data_0208b6e8, mRotation.mAngleZ);
+    ConcatRotationMatrixZ(&data_0208b6e8, mRotation.mAngleZ);
     mModelAndAnimation.mDrawMatrix = data_0208b6e8;
 }
 

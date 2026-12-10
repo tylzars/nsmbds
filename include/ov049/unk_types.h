@@ -21,7 +21,7 @@ public:
     void SetupTextureParams();
     BOOL TryLocateIKinokoKukiU3Texture();
 
-    /* 00 */ UnkStruct_02018b68 mTextureHolder;
+    /* 00 */ TextureHolder mTextureHolder;
     /* 08 */ u32 mSecondQuadTexImageParam;
     /* 0c */ u32 mFirstQuadTexImageParam;
     /* 10 */ u32 mTexPlttBase;
@@ -39,7 +39,7 @@ public:
     void InitSizes(s32 a, s32 b, s32 c);
     BOOL TryLocateTextures();
 
-    /* 00 */ UnkStruct_02018b68 mTextureHolder;
+    /* 00 */ TextureHolder mTextureHolder;
     /* 08 */ TextureParams mTextureParams;
     /* 10 */ s16 mTopVertexY;
     /* 12 */ s16 mBottomVertexY;

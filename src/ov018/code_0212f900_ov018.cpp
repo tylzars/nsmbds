@@ -347,7 +347,7 @@ BOOL Bosspuku::AdvanceMoveBetweenLimits(s32 a) {
         s8 r = p->mOwnerSlot;
         AdvancePosByVelocity();
         ApproachTargetVelocityX();
-        s32 g = data_ov000_020cae0c[gCurrentSlot];
+        s32 g = gSurfaceHeights[gCurrentSlot];
         if (mPos.y + 0xc000 < g) {
             mVelocity.y += 0x200;
             if (mVelocity.y > 0x400) {
@@ -381,7 +381,7 @@ BOOL Bosspuku::AdvanceMoveBetweenLimits(s32 a) {
         }
         s32 v = mVelocity.x;
         if ((v < 0 ? -v : v) > 0x1000) {
-            s16 w = ComputeAngleFromComponents(-mVelocity.y, v * data_ov000_020c4ec4[mFacing]);
+            s16 w = ComputeAngleFromComponents(-mVelocity.y, v * gSignByDirection[mFacing]);
             mRotation.mAngleX = w;
             ApproachTargetAngleByDivisorNoMin(&mRotation.mAngleX, w, 0x40, 0x800);
         }
@@ -420,7 +420,7 @@ BOOL Bosspuku::AdvanceDiveThenRise(s32 a) {
         ApproachTargetVelocityY();
         Vector *e = &gSlotViewVelocity[v7];
         mPos.x += e->x;
-        s32 g = data_ov000_020cae0c[gCurrentSlot];
+        s32 g = gSurfaceHeights[gCurrentSlot];
         if (mPos.y + 0xc000 > g) {
             Vector x(mPos.x, g, mPos.z);
             s32 h = 0x1800;
@@ -437,7 +437,7 @@ BOOL Bosspuku::AdvanceDiveThenRise(s32 a) {
         if (mVelocity.y == mVerticalTarget) {
             mVerticalTarget = 0x4e00;
         }
-        s16 t = ComputeAngleFromComponents(-mVelocity.y, mVelocity.x * data_ov000_020c4ec4[mFacing]);
+        s16 t = ComputeAngleFromComponents(-mVelocity.y, mVelocity.x * gSignByDirection[mFacing]);
         mRotation.mAngleX = t;
         ApproachTargetAngleByDivisorNoMin(&mRotation.mAngleX, t, 8, 0x1000);
         mBosspukuNsbmdAndNsbca.mFrameIndexCounter.AdvanceFrame();
@@ -460,7 +460,7 @@ BOOL Bosspuku::AdvanceJumpArc(s32 a) {
             v5 = -v5;
         }
         if (v5 < 0x1c00) {
-            mVelocity.x = data_ov000_020c4ec4[mFacing] * 0x1c00;
+            mVelocity.x = gSignByDirection[mFacing] * 0x1c00;
         }
         mVerticalAcceleration = -0x300;
         mCurrentFuncStep++;
@@ -471,12 +471,12 @@ BOOL Bosspuku::AdvanceJumpArc(s32 a) {
         AdvancePosByVelocity();
         ApproachTargetVelocityY();
         if (mRotation.mAngleX != 0) {
-            ComputeAngleFromComponents(-mVelocity.y, mVelocity.x * data_ov000_020c4ec4[mFacing]);
+            ComputeAngleFromComponents(-mVelocity.y, mVelocity.x * gSignByDirection[mFacing]);
             ApproachTargetAngleByDivisorNoMin(&mRotation.mAngleX, 0, 8, 0x2000);
         }
         u32 v = 0;
         if (mGiantContactHandled == 0 && mPos.x > mViewLeftX + 0x20000 && mPos.x < mViewRightX - 0x20000 &&
-            mPos.y + 0x5000 >= data_ov000_020cae0c[gCurrentSlot]) {
+            mPos.y + 0x5000 >= gSurfaceHeights[gCurrentSlot]) {
             v = mMainTileContact.RefreshTopContactWithLine();
         } else {
             mMainTileContact.mContactFlags = 0;
@@ -492,11 +492,11 @@ BOOL Bosspuku::AdvanceJumpArc(s32 a) {
             mVelocity.y = 0x3000;
         }
         if (mVelocity.y < 0) {
-            if (mUnk_579 != 0 && mPos.y - 0x20000 < data_ov000_020cae0c[gCurrentSlot]) {
+            if (mUnk_579 != 0 && mPos.y - 0x20000 < gSurfaceHeights[gCurrentSlot]) {
                 FinishActorAction(3);
                 mUnk_579 = 0;
             }
-            s32 v6 = data_ov000_020cae0c[gCurrentSlot];
+            s32 v6 = gSurfaceHeights[gCurrentSlot];
             if (mPos.y + 0xc000 < v6) {
                 Vector x(mPos.x, v6, mPos.z);
                 s32 h = 0x1800;
@@ -649,7 +649,7 @@ BOOL Bosspuku::AdvanceDefeatFog(s32 a) {
                         mRotation.mAngleZ = -0x8000;
                     }
                 }
-                if (mPos.y < data_ov000_020cae0c[gCurrentSlot] && mDefeatStep == BOSSPUKU_DEFEAT_STEP_FALL) {
+                if (mPos.y < gSurfaceHeights[gCurrentSlot] && mDefeatStep == BOSSPUKU_DEFEAT_STEP_FALL) {
                     Vector v(mPos);
                     CreateWithStartValues(PROCESS_KIND_KOOPA_KEY, 0, &v, 0, 0, 0);
                     mDefeatStep = BOSSPUKU_DEFEAT_STEP_FALL_AFTER_KEY;
@@ -663,9 +663,9 @@ BOOL Bosspuku::AdvanceDefeatFog(s32 a) {
                     func_02021f30();
                     RequestEndAndAdjustEntry(1);
                 }
-                if (mPos.y - 0x10000 < data_ov000_020cae0c[gCurrentSlot] && mUnk_579 == 0) {
+                if (mPos.y - 0x10000 < gSurfaceHeights[gCurrentSlot] && mUnk_579 == 0) {
                     mUnk_579 = 1;
-                    Vector x(mPos.x, data_ov000_020cae0c[gCurrentSlot], mPos.z);
+                    Vector x(mPos.x, gSurfaceHeights[gCurrentSlot], mPos.z);
                     s32 h = 0x1800;
                     CreateEmitterAt(0x10e, &x);
                     CreateEmitterAt(0x10f, &x);
@@ -687,13 +687,13 @@ BOOL Bosspuku::AdvanceDefeatFog(s32 a) {
                     func_02021f30();
                     RequestEndAndAdjustEntry(1);
                 }
-                if (mPos.y + 0x10000 < data_ov000_020cae0c[gCurrentSlot] && mUnk_579 == 1) {
+                if (mPos.y + 0x10000 < gSurfaceHeights[gCurrentSlot] && mUnk_579 == 1) {
                     mUnk_579 = 2;
                     mVelocity.y = mVelocity.y >> 10;
                     mTargetVelocity.y = mTargetVelocity.y >> 2;
                     mVerticalAcceleration = -0x300;
                 }
-                if (mPos.y + 0x60000 < data_ov000_020cae0c[gCurrentSlot]) {
+                if (mPos.y + 0x60000 < gSurfaceHeights[gCurrentSlot]) {
                     RequestEndAndAdjustEntry(1);
                 }
                 break;

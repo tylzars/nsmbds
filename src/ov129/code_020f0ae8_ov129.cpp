@@ -175,11 +175,11 @@ s32 MultiFlyerShotScene::AdvanceOnExecute() {
                 if ((s16) mEndTimer <= 0) {
                     u8 localPlayerIndex = gOwnParticipantIndex;
                     if (mEntriesAndCounters.DoCounterValuesMatch()) {
-                        func_ov129_020b91cc(12);
+                        StartLiveSceneState(12);
                     } else if (mEntriesAndCounters.IsCounterHighest(localPlayerIndex)) {
-                        func_ov129_020b91cc(9);
+                        StartLiveSceneState(9);
                     } else {
-                        func_ov129_020b91cc(11);
+                        StartLiveSceneState(11);
                     }
                 }
             }

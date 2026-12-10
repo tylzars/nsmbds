@@ -96,7 +96,7 @@ public:
 // MultiGridScene: a grid of cells whose values a touch toggles together with the neighbouring cells until they equal
 // the target values; the cells are scrambled from a pattern, a 60 second countdown runs and mState selects one of ten
 // handlers.
-class MultiGridScene : public UnkStruct_020b9698 {
+class MultiGridScene : public LiveScene {
 public:
     MultiGridScene() {}
     virtual ~MultiGridScene();

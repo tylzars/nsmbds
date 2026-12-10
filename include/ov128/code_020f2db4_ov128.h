@@ -4,6 +4,6 @@
 
 class Process;
 
-class UnkStruct_020ee5b0;
+class BallScene;
 
 Process *func_ov128_020f31ac(void);

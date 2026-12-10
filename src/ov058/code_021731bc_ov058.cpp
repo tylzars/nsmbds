@@ -41,7 +41,7 @@ s32 TogepukuCreator::CreateChildAtViewEdge(ReactiveObject *slotObject) {
     s32 viewWidth = gViewWidth[slotIndex];
     s32 viewCenter = gViewLeft[slotIndex] + (viewWidth >> 1);
     createPos.x = viewCenter;
-    createPos.x = viewCenter + data_ov000_020c4ec4[signBit] * ((viewWidth >> 1) + 0x20000);
+    createPos.x = viewCenter + gSignByDirection[signBit] * ((viewWidth >> 1) + 0x20000);
     createPos.y = mPos.y;
     createPos.z = 0x80000;
     Unk0209bf10B *createdObject = CreateObjectByKind(0x102, 0x10, &createPos);

@@ -24,7 +24,7 @@ typedef struct Unk02123e40 {
 
 extern u8 gSlideRowByPlayerCountAndPlayer[][4];
 
-NNSG3dResFileHeader *func_ov130_021249cc(ReferenceCountedFile *a);
+NNSG3dResFileHeader *AcquireFileHeader(ReferenceCountedFile *a);
 ReferenceCountedFile *func_ov130_021249d8(ReferenceCountedFile *a);
 void *func_ov130_021249ec(void *a, u32 b);
 NNSG3dResFileHeader *func_ov130_02124a00(ReferenceCountedFile *a);

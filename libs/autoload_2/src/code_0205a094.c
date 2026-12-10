@@ -2,7 +2,7 @@
 #include "code_02057b94.h"
 #include "code_02055adc.h"
 
-void func_0205a2d8(NNSG3dResMdl *a, s32 b, u16 c) {
+void CombineOrClearAllMaterialFlags(NNSG3dResMdl *a, s32 b, u16 c) {
     u32 n = a->mInfo.mNumMat;
     u32 i;
     Unk0205a094B *p = PTR_AT(Unk0205a094B, a, a->mOfsMat);

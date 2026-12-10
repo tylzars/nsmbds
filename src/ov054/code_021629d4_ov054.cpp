@@ -404,8 +404,8 @@ s32 WYougan::TryInitOnCreate() {
     if (TryCreateFittedHeap(0x40, data_0208b720) == 0) {
         return 0;
     }
-    func_0205a2d8(mWYouganNsbmd.mModelResource, 1, 0x80);
-    func_0205a2d8(mWYouganNsbmd.mModelResource, 1, 0x400);
+    CombineOrClearAllMaterialFlags(mWYouganNsbmd.mModelResource, 1, 0x80);
+    CombineOrClearAllMaterialFlags(mWYouganNsbmd.mModelResource, 1, 0x400);
     mViewSlot = FindNearestSlotObject(0, 0)->mOwnerSlot;
     v1.mX = gHorizontalScrolls[v3].mMainScroll;
     v1.mY = gVerticalScrolls[v3].mMainScroll;

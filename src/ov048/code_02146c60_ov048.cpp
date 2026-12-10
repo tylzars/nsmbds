@@ -219,7 +219,7 @@ s32 WRift::DrawObject() {
         Vector v1(mPos);
         v1.z = v1.z + 0x1000;
         func_02044814(&data_0208b6e8, v1.x, v1.y, v1.z);
-        func_0204485c(&data_0208b6e8, mRotation.mAngleZ);
+        ConcatRotationMatrixZ(&data_0208b6e8, mRotation.mAngleZ);
         mModels[1].mDrawMatrix = data_0208b6e8;
         mModels[1].DrawWithScale(&mScale);
     }

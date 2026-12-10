@@ -55,7 +55,7 @@ s32 TogeMetBody::TryInitOnCreate() {
     if (mUnk_7bc == 0) {
         mRotation.mAngleX = -mRotation.mAngleX;
     }
-    mUnk_7b4 = data_ov000_020c4ec4[mUnk_7bc];
+    mUnk_7b4 = gSignByDirection[mUnk_7bc];
     mUnk_7b9 = data_ov068_02178fd4[mUnk_7bc];
     mUnk_7ba = 0x20;
     mUnk_7bb = data_ov068_02178fd0[mUnk_7bc];
@@ -167,7 +167,7 @@ BOOL TogeMetBody::func_ov068_02177ba4(s32 a) {
         mMainTileContact.ReverseCrawlAt(&mUnk_4b4[mUnk_7bb]);
         mUnk_7bd = mMainTileContact.mCrawlSide;
         mUnk_7bc = mMainTileContact.mCrawlDirection;
-        mUnk_7b4 = data_ov000_020c4ec4[mUnk_7bc];
+        mUnk_7b4 = gSignByDirection[mUnk_7bc];
         u8 v2 = mUnk_7b9;
         mUnk_7b9 = mUnk_7bb;
         mUnk_7bb = v2;
@@ -208,9 +208,9 @@ s32 TogeMetBody::DrawObject() {
     func_02044814(&data_0208b6e8, v1.x, v1.y, v1.z);
     func_02044888(&data_0208b6e8, v2.mAngleY);
     func_02044888(&data_0208b6e8, data_ov068_02178fe4[mUnk_7bc] - v2.mAngleY);
-    func_020448b4(&data_0208b6e8, v2.mAngleX);
+    ConcatRotationMatrixX(&data_0208b6e8, v2.mAngleX);
     func_02044888(&data_0208b6e8, v2.mAngleY - data_ov068_02178fe4[mUnk_7bc]);
-    func_0204485c(&data_0208b6e8, v2.mAngleZ);
+    ConcatRotationMatrixZ(&data_0208b6e8, v2.mAngleZ);
     mTogeMetBodyNsbmdAndMetNsbca.mDrawMatrix = data_0208b6e8;
     mTogeMetBodyNsbmdAndMetNsbca.DrawWithScale(&mDrawScale);
     return TRUE;

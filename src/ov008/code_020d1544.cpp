@@ -242,7 +242,7 @@ s32 WorldMapCamera::AdvanceOnExecute() {
     b.y = 0;
     b.z = g;
     WriteRotationMatrixY(&data_0208b6e8, mRotation.mAngleY);
-    func_020448b4(&data_0208b6e8, mRotation.mAngleX);
+    ConcatRotationMatrixX(&data_0208b6e8, mRotation.mAngleX);
     MTX_MultVec43(&b, &data_0208b6e8, &b);
     gCameraRotationMatrix = data_0208b6e8;
     func_ov000_020a0aac_inline(b, a);

@@ -13,11 +13,11 @@
 extern u32 (*data_02085340)(s32 a, s32 b, s32 c);
 extern u32 (*data_02085338)(s32 a, s32 b, s32 c);
 
-void SPLManager_DrawParticles(Unk0204f4e0M *mgr) {
+void SPLManager_DrawParticles(SPLManager *mgr) {
     ParticleEmitter *n;
     Unk0204f4e0R *r;
     Unk0204f4e0P *p;
-    void (*f)(Unk0204f4e0M *, Unk0204f4e0P *);
+    void (*f)(SPLManager *, Unk0204f4e0P *);
     void (*g)(ParticleTexture *);
 
     n = mgr->mUnk_40;
@@ -26,7 +26,7 @@ void SPLManager_DrawParticles(Unk0204f4e0M *mgr) {
     SPLUtil_SetTexture(&mgr->mUnk_2c[r->mUnk_4b]);
     switch (r->mUnk_00.mUnk_t) {
     case 0:
-        f = (void (*)(Unk0204f4e0M *, Unk0204f4e0P *)) SPLDraw_Billboard;
+        f = (void (*)(SPLManager *, Unk0204f4e0P *)) SPLDraw_Billboard;
         break;
     case 1:
         f = SPLDraw_DirectionalBillboard;
@@ -57,11 +57,11 @@ void SPLManager_DrawParticles(Unk0204f4e0M *mgr) {
     } while (p != 0);
 }
 
-void SPLManager_DrawChildParticles(Unk0204f4e0M *mgr) {
+void SPLManager_DrawChildParticles(SPLManager *mgr) {
     ParticleEmitter *n;
     Unk0204f4e0F *e;
     Unk0204f4e0P *p;
-    void (*f)(Unk0204f4e0M *, Unk0204f4e0P *);
+    void (*f)(SPLManager *, Unk0204f4e0P *);
 
     n = mgr->mUnk_40;
     f = 0;
@@ -72,7 +72,7 @@ void SPLManager_DrawChildParticles(Unk0204f4e0M *mgr) {
     SPLUtil_SetTexture(&mgr->mUnk_2c[e->mUnk_14->mUnk_0f]);
     switch (e->mUnk_14->mUnk_0b) {
     case 0:
-        f = (void (*)(Unk0204f4e0M *, Unk0204f4e0P *)) SPLDraw_Child_Billboard;
+        f = (void (*)(SPLManager *, Unk0204f4e0P *)) SPLDraw_Child_Billboard;
         break;
     case 1:
         f = SPLDraw_Child_DirectionalBillboard;
@@ -97,7 +97,7 @@ void SPLManager_DrawChildParticles(Unk0204f4e0M *mgr) {
     } while (p != 0);
 }
 
-void SPLManager_DoDraw(Unk0204f4e0M *mgr) {
+void SPLManager_DoDraw(SPLManager *mgr) {
     Unk0204f4e0R *r;
 
     r = mgr->mUnk_40->mUnk_20->mUnk_00;
@@ -114,7 +114,7 @@ void SPLManager_DoDraw(Unk0204f4e0M *mgr) {
     }
 }
 
-void func_0204fd18(Unk0204f4e0M *a, ParticleEmitter *b, Unk0204f4e0L *c) {
+void func_0204fd18(SPLManager *a, ParticleEmitter *b, Unk0204f4e0L *c) {
     SPLEmitter_EmitParticles((Unk020539c4 *) b, (ParticleList *) c, a->mUnk_44);
 }
 
@@ -126,9 +126,9 @@ s32 SPLUtil_AllocPaletteVRAM(s32 size, s32 is4Pltt) {
     return (data_02085340(size, is4Pltt, 0) & 0xffff) << 3;
 }
 
-Unk0204f4e0M *SPLManager_Create(void *(*alloc)(u32), s32 maxEmitters, s32 maxParticles, s32 fixPolyId, u16 minPolyId,
-                                u16 maxPolyId) {
-    Unk0204f4e0M *m;
+SPLManager *SPLManager_Create(void *(*alloc)(u32), s32 maxEmitters, s32 maxParticles, s32 fixPolyId, u16 minPolyId,
+                              u16 maxPolyId) {
+    SPLManager *m;
     s32 i;
     void *p;
     void *q;
@@ -172,7 +172,7 @@ Unk0204f4e0M *SPLManager_Create(void *(*alloc)(u32), s32 maxEmitters, s32 maxPar
     return m;
 }
 
-void SPLManager_LoadResources(Unk0204f4e0M *mgr, ParticleFileHeader *data) {
+void SPLManager_LoadResources(SPLManager *mgr, ParticleFileHeader *data) {
     s32 i;
     u32 o;
     Unk0204f4e0F *e;
@@ -277,7 +277,7 @@ void SPLManager_LoadResources(Unk0204f4e0M *mgr, ParticleFileHeader *data) {
     }
 }
 
-s32 SPLManager_UploadTexturesEx(Unk0204f4e0M *mgr, s32 (*vramAlloc)(s32, s32)) {
+s32 SPLManager_UploadTexturesEx(SPLManager *mgr, s32 (*vramAlloc)(s32, s32)) {
     s32 i;
     ParticleTexture *e;
     ParticleTextureHeader *p;
@@ -299,7 +299,7 @@ s32 SPLManager_UploadTexturesEx(Unk0204f4e0M *mgr, s32 (*vramAlloc)(s32, s32)) {
     return 1;
 }
 
-s32 SPLManager_UploadPalettesEx(Unk0204f4e0M *mgr, s32 (*vramAlloc)(s32, s32)) {
+s32 SPLManager_UploadPalettesEx(SPLManager *mgr, s32 (*vramAlloc)(s32, s32)) {
     s32 i;
     ParticleTexture *e;
     ParticleTextureHeader *p;
@@ -320,15 +320,15 @@ s32 SPLManager_UploadPalettesEx(Unk0204f4e0M *mgr, s32 (*vramAlloc)(s32, s32)) {
     return 1;
 }
 
-s32 SPLManager_UploadTextures(Unk0204f4e0M *mgr) {
+s32 SPLManager_UploadTextures(SPLManager *mgr) {
     return SPLManager_UploadTexturesEx(mgr, SPLUtil_AllocTextureVRAM);
 }
 
-s32 SPLManager_UploadPalettes(Unk0204f4e0M *mgr) {
+s32 SPLManager_UploadPalettes(SPLManager *mgr) {
     return SPLManager_UploadPalettesEx(mgr, SPLUtil_AllocPaletteVRAM);
 }
 
-void SPLManager_Update(Unk0204f4e0M *mgr) {
+void SPLManager_Update(SPLManager *mgr) {
     ParticleEmitter *n;
     ParticleEmitter *m;
     Unk0204f4e0R *r;

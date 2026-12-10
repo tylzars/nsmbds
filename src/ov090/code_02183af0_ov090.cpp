@@ -211,7 +211,7 @@ s32 MushroomCap::GetPlayerSideOnCap(s32 a) {
 
 void MushroomCap::FlushBufferAndDrawAtOffsetPosition(Vector *a, u16 b) {
     NNS_G3dGeFlushBuffer();
-    G3_LoadMtx43(&data_02085b20);
+    G3_LoadMtx43(&gViewMatrix);
     reg_G3_MTX_PUSH = 0;
     Vector drawPos;
     drawPos.x = a->x + mTipOffset.x;

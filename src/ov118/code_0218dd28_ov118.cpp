@@ -371,14 +371,14 @@ void ApplyNodeAngles(NNSG3dRS *a) {
         a->mJntAnmResult->mFlag = a->mJntAnmResult->mFlag & ~2;
         WriteRotationMatrixZ(&data_0208b6e8, v1->mFirstNodeAngle.mAngleZ);
         func_02044888(&data_0208b6e8, v1->mFirstNodeAngle.mAngleY);
-        func_020448b4(&data_0208b6e8, v1->mFirstNodeAngle.mAngleX);
+        ConcatRotationMatrixX(&data_0208b6e8, v1->mFirstNodeAngle.mAngleX);
         CopyMatrix(data_0208b6e8.mAxes.mElements, a->mJntAnmResult->mRot.mElements);
     }
     if (a->mC[1] == 3) {
         a->mJntAnmResult->mFlag = a->mJntAnmResult->mFlag & ~2;
         WriteRotationMatrixZ(&data_0208b6e8, v1->mSecondNodeAngle.mAngleZ);
         func_02044888(&data_0208b6e8, v1->mSecondNodeAngle.mAngleY);
-        func_020448b4(&data_0208b6e8, v1->mSecondNodeAngle.mAngleX);
+        ConcatRotationMatrixX(&data_0208b6e8, v1->mSecondNodeAngle.mAngleX);
         CopyMatrix(data_0208b6e8.mAxes.mElements, a->mJntAnmResult->mRot.mElements);
     }
 }

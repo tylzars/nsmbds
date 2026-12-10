@@ -136,20 +136,20 @@ Dealer::Dealer()
 }
 
 Dealer::~Dealer() {
-    func_0204430c(&mLuigiDModelFile);
-    func_0204430c(&mCasinoBackModelFile);
-    func_0204430c(&mLuigiDWaitFile);
-    func_0204430c(&mLuigiDShuffleStartFile);
-    func_0204430c(&mLuigiDShuffleFile);
-    func_0204430c(&mLuigiDDealStartFile);
-    func_0204430c(&mLuigiDDealFile);
-    func_0204430c(&mLuigiDDealEndFile);
-    func_0204430c(&mLuigiDDealEnd2File);
-    func_0204430c(&mLuigiDDealWaitFile);
-    func_0204430c(&mLuigiDWinStartFile);
-    func_0204430c(&mLuigiDWinFile);
-    func_0204430c(&mLuigiDWinEndFile);
-    func_0204430c(&mLuigiDLoseFile);
+    ReleaseFileReference(&mLuigiDModelFile);
+    ReleaseFileReference(&mCasinoBackModelFile);
+    ReleaseFileReference(&mLuigiDWaitFile);
+    ReleaseFileReference(&mLuigiDShuffleStartFile);
+    ReleaseFileReference(&mLuigiDShuffleFile);
+    ReleaseFileReference(&mLuigiDDealStartFile);
+    ReleaseFileReference(&mLuigiDDealFile);
+    ReleaseFileReference(&mLuigiDDealEndFile);
+    ReleaseFileReference(&mLuigiDDealEnd2File);
+    ReleaseFileReference(&mLuigiDDealWaitFile);
+    ReleaseFileReference(&mLuigiDWinStartFile);
+    ReleaseFileReference(&mLuigiDWinFile);
+    ReleaseFileReference(&mLuigiDWinEndFile);
+    ReleaseFileReference(&mLuigiDLoseFile);
 }
 
 void HideNodesNotInMaskCallback(NNSG3dRS *renderState) {
@@ -171,18 +171,18 @@ void Dealer::HideNodesNotInMask(NNSG3dRS *renderState) {
 BOOL Dealer::LoadModelsAndStart() {
     NNSG3dResFileHeader *waitFileData;
     mCharacterModelHeader = func_ov130_02124a00(&mLuigiDModelFile);
-    waitFileData = func_ov130_021249cc(&mLuigiDWaitFile);
-    func_ov130_021249cc(&mLuigiDShuffleStartFile);
-    func_ov130_021249cc(&mLuigiDShuffleFile);
-    func_ov130_021249cc(&mLuigiDDealStartFile);
-    func_ov130_021249cc(&mLuigiDDealFile);
-    func_ov130_021249cc(&mLuigiDDealEndFile);
-    func_ov130_021249cc(&mLuigiDDealEnd2File);
-    func_ov130_021249cc(&mLuigiDDealWaitFile);
-    func_ov130_021249cc(&mLuigiDWinStartFile);
-    func_ov130_021249cc(&mLuigiDWinFile);
-    func_ov130_021249cc(&mLuigiDWinEndFile);
-    func_ov130_021249cc(&mLuigiDLoseFile);
+    waitFileData = AcquireFileHeader(&mLuigiDWaitFile);
+    AcquireFileHeader(&mLuigiDShuffleStartFile);
+    AcquireFileHeader(&mLuigiDShuffleFile);
+    AcquireFileHeader(&mLuigiDDealStartFile);
+    AcquireFileHeader(&mLuigiDDealFile);
+    AcquireFileHeader(&mLuigiDDealEndFile);
+    AcquireFileHeader(&mLuigiDDealEnd2File);
+    AcquireFileHeader(&mLuigiDDealWaitFile);
+    AcquireFileHeader(&mLuigiDWinStartFile);
+    AcquireFileHeader(&mLuigiDWinFile);
+    AcquireFileHeader(&mLuigiDWinEndFile);
+    AcquireFileHeader(&mLuigiDLoseFile);
     mCharacterModel.TryInitModelAndAnmEntries(mCharacterModelHeader, waitFileData, 0, 0, 0);
     mCharacterModel.mRenderObject.mPtrUser = this;
     mCharacterModel.SetRenderObjectCallback(HideNodesNotInMaskCallback, 0, 2, 2);
@@ -271,7 +271,7 @@ void Dealer::DrawModelsWithLights() {
             emissionLevels[i] = 20;
         }
     }
-    func_0205a2d8(mBoardModel.mModelResource, 1, 0x400);
+    CombineOrClearAllMaterialFlags(mBoardModel.mModelResource, 1, 0x400);
     boardMaterial = NNS_G3dGetResDictIdxByName(
         &PTR_AT(NNSG3dResMat, mBoardModel.mModelResource, mBoardModel.mModelResource->mOfsMat)->mDict,
         (const Unk0205a390K *) gDrawBoardMaterialName);
@@ -561,10 +561,10 @@ PathModel::PathModel()
 }
 
 PathModel::~PathModel() {
-    func_0204430c(&mKinoDModelFile);
-    func_0204430c(&mShadowCylinderModelFile);
-    func_0204430c(&mKinoWalkFile);
-    func_0204430c(&mKinoWaitFile);
+    ReleaseFileReference(&mKinoDModelFile);
+    ReleaseFileReference(&mShadowCylinderModelFile);
+    ReleaseFileReference(&mKinoWalkFile);
+    ReleaseFileReference(&mKinoWaitFile);
 }
 
 void ApplyJointTiltCallback(NNSG3dRS *renderState) {
@@ -591,8 +591,8 @@ void PathModel::ApplyJointTilt(NNSG3dRS *renderState) {
 void PathModel::LoadModelsAndStart() {
     NNSG3dResFileHeader *modelHeader = func_ov130_02124a00(&mKinoDModelFile);
     NNSG3dResFileHeader *shadowHeader = func_ov130_02124a00(&mShadowCylinderModelFile);
-    NNSG3dResFileHeader *waitFileData = func_ov130_021249cc(&mKinoWaitFile);
-    func_ov130_021249cc(&mKinoWalkFile);
+    NNSG3dResFileHeader *waitFileData = AcquireFileHeader(&mKinoWaitFile);
+    AcquireFileHeader(&mKinoWalkFile);
     mModel.TryInitModelAndAnmEntries(modelHeader, waitFileData, 0, 0, 0);
     mModel.StartAnimationBlend(mKinoWaitFile.mData, 0, 0, 0, 0x800, 0);
     mModel.mRenderObject.mPtrUser = this;

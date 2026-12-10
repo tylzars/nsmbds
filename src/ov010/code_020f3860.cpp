@@ -215,7 +215,7 @@ void InitQuadGrid(QuadGrid *owner) {
 
 void FlushAndDrawQuadGrid(QuadGrid *owner, void *pos, void *c, u32 alpha, u16 e) {
     NNS_G3dGeFlushBuffer();
-    G3_LoadMtx43(&data_02085b20);
+    G3_LoadMtx43(&gViewMatrix);
     DrawQuadGrid(&owner->mCells[0][0], (Vector *) pos, (s32) c, alpha, e);
 }
 

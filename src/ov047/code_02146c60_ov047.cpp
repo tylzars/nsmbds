@@ -155,8 +155,8 @@ s32 Dossy::DrawObject() {
     CallWrapPositionFunc(&drawPos, &drawRotation, 1);
     drawPos.y = drawPos.y + 0x8000;
     func_02044814(&data_0208b6e8, drawPos.x, drawPos.y, drawPos.z);
-    func_0204485c(&data_0208b6e8, drawRotation.mAngleZ);
-    func_020448b4(&data_0208b6e8, drawRotation.mAngleX);
+    ConcatRotationMatrixZ(&data_0208b6e8, drawRotation.mAngleZ);
+    ConcatRotationMatrixX(&data_0208b6e8, drawRotation.mAngleX);
     func_02044888(&data_0208b6e8, drawRotation.mAngleY);
     mDossyNsbmdAndNsbca.mDrawMatrix = data_0208b6e8;
     mDossyNsbmdAndNsbca.DrawWithScale(&mScale);
@@ -238,7 +238,7 @@ void Dossy::AdvanceFollowPath() {
         StartSoundIdUnlessRunning(SE_OBJ_DOSSY_SWIM, &mPos);
         Vector emitterPos(mPos);
         if (mEmitterMinY < mPathPos.y) {
-            emitterPos.y = data_ov000_020cae0c[gCurrentSlot] + 0x8000;
+            emitterPos.y = gSurfaceHeights[gCurrentSlot] + 0x8000;
             mEmitterHandle =
                 KeepOrAddEmitterEntry(mEmitterHandle, gDossyEmitterKindBySize[mSizeIndex], emitterPos, 0, 0, 0, 0);
         }

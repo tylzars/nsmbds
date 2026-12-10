@@ -552,8 +552,8 @@ void ThrowingBros::RefreshNodePositionsAfterDraw() {
         Rotation hammerRotation = mProjectileRotation;
         func_02044814(&data_0208b6e8, mProjectilePos.x, mProjectilePos.y, mProjectilePos.z);
         func_02044888(&data_0208b6e8, hammerRotation.mAngleY);
-        func_020448b4(&data_0208b6e8, hammerRotation.mAngleX);
-        func_0204485c(&data_0208b6e8, hammerRotation.mAngleZ);
+        ConcatRotationMatrixX(&data_0208b6e8, hammerRotation.mAngleX);
+        ConcatRotationMatrixZ(&data_0208b6e8, hammerRotation.mAngleZ);
         mProjectileModel.mDrawMatrix = data_0208b6e8;
         mProjectileModel.DrawWithScale(&mScale);
     } else if (mBroKind == 2) {
@@ -563,9 +563,9 @@ void ThrowingBros::RefreshNodePositionsAfterDraw() {
         Rotation boomerangRotation = mProjectileRotation;
         func_02044814(&data_0208b6e8, mProjectilePos.x, mProjectilePos.y, mProjectilePos.z);
         func_02044888(&data_0208b6e8, boomerangRotation.mAngleY);
-        func_020448b4(&data_0208b6e8, boomerangRotation.mAngleX);
+        ConcatRotationMatrixX(&data_0208b6e8, boomerangRotation.mAngleX);
         ConcatTranslationMatrix(&data_0208b6e8, 0, 0x8000, 0);
-        func_0204485c(&data_0208b6e8, boomerangRotation.mAngleZ);
+        ConcatRotationMatrixZ(&data_0208b6e8, boomerangRotation.mAngleZ);
         ConcatTranslationMatrix(&data_0208b6e8, 0, -0x8000, 0);
         mProjectileModel.mDrawMatrix = data_0208b6e8;
         mProjectileModel.DrawWithScale(&mScale);

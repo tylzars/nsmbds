@@ -301,7 +301,7 @@ void MultiGridScene::AdvanceSyncThenMessageOrScroll() {
             return;
         }
         mStateCounter++;
-        func_ov129_020b91cc(4);
+        StartLiveSceneState(4);
         mRoundIndex++;
         if ((u32) mRoundIndex > 0x270e) {
             mRoundIndex = 0x270e;
@@ -331,9 +331,9 @@ void MultiGridScene::AdvanceScrollThenShowRank() {
     }
     u8 localPlayerIndex = gOwnParticipantIndex;
     if (mEntriesAndCounters.DoCounterValuesMatch()) {
-        func_ov129_020b91cc(12);
+        StartLiveSceneState(12);
     } else {
-        func_ov129_020b91cc(ComputeCounterRankIfLive(localPlayerIndex) + 13);
+        StartLiveSceneState(ComputeCounterRankIfLive(localPlayerIndex) + 13);
     }
 }
 

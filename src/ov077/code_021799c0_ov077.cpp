@@ -604,8 +604,8 @@ BOOL Wakaba::AdvanceCrawl() {
         mTailPos.x = mPos.x;
         mTailPos.y = mPos.y;
         mTailPos.z = mPos.z;
-        mMoveSpeed = data_ov000_020c4ec4[mFacing] * 0xa80;
-        mSlowMoveSpeed = data_ov000_020c4ec4[mFacing] * 0x600;
+        mMoveSpeed = gSignByDirection[mFacing] * 0xa80;
+        mSlowMoveSpeed = gSignByDirection[mFacing] * 0x600;
         mStep = 0;
         mAlignedFrames = 0;
         mStateCounter = 0;
@@ -916,12 +916,12 @@ s32 Wakaba::TryInitOnCreate() {
     if (TryCreateFittedHeap(0x40, data_0208b720) == 0) {
         return FALSE;
     }
-    func_0205a2d8(mModel.mModelResource, 1, 0x80);
-    func_0205a2d8(mModel.mModelResource, 1, 0x400);
-    func_0205a2d8(mSideModel.mModelResource, 1, 0x80);
-    func_0205a2d8(mSideModel.mModelResource, 1, 0x400);
-    func_0205a2d8(mSegmentModel.mModelResource, 1, 0x80);
-    func_0205a2d8(mSegmentModel.mModelResource, 1, 0x400);
+    CombineOrClearAllMaterialFlags(mModel.mModelResource, 1, 0x80);
+    CombineOrClearAllMaterialFlags(mModel.mModelResource, 1, 0x400);
+    CombineOrClearAllMaterialFlags(mSideModel.mModelResource, 1, 0x80);
+    CombineOrClearAllMaterialFlags(mSideModel.mModelResource, 1, 0x400);
+    CombineOrClearAllMaterialFlags(mSegmentModel.mModelResource, 1, 0x80);
+    CombineOrClearAllMaterialFlags(mSegmentModel.mModelResource, 1, 0x400);
     mEntryKind = mUnk_08 & 0xf;
     if (mEntryKind < 2) {
         mSideModelShown = 0;
@@ -978,11 +978,11 @@ s32 Wakaba::DrawObject() {
     }
     CallWrapPositionFunc(&a, &b, 1);
     func_02044814(&data_0208b6e8, a.x, a.y, a.z);
-    func_0204485c(&data_0208b6e8, b.mAngleZ);
+    ConcatRotationMatrixZ(&data_0208b6e8, b.mAngleZ);
     if (mFacing != 0) {
-        func_020448b4(&data_0208b6e8, b.mAngleX);
+        ConcatRotationMatrixX(&data_0208b6e8, b.mAngleX);
     } else {
-        func_020448b4(&data_0208b6e8, -b.mAngleX);
+        ConcatRotationMatrixX(&data_0208b6e8, -b.mAngleX);
     }
     func_02044888(&data_0208b6e8, b.mAngleY);
     if (mSideModelShown == 0) {
@@ -1003,11 +1003,11 @@ s32 Wakaba::DrawObject() {
         func_02044814(&data_0208b6e8, a.x, a.y, a.z);
         func_02044888(&data_0208b6e8, b.mAngleY);
         if (mFacing != 0) {
-            func_020448b4(&data_0208b6e8, b.mAngleX);
+            ConcatRotationMatrixX(&data_0208b6e8, b.mAngleX);
         } else {
-            func_020448b4(&data_0208b6e8, -b.mAngleX);
+            ConcatRotationMatrixX(&data_0208b6e8, -b.mAngleX);
         }
-        func_0204485c(&data_0208b6e8, b.mAngleZ);
+        ConcatRotationMatrixZ(&data_0208b6e8, b.mAngleZ);
         mSegmentModel.mDrawMatrix = data_0208b6e8;
         mSegmentModel.DrawWithScale(&mScale);
     }

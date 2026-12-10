@@ -537,8 +537,8 @@ s32 Mominoki::TryInitOnCreate() {
     }
     mPendingReactions = 1;
     for (s32 v1 = 0; v1 < 4; v1++) {
-        func_0205a2d8(mModels[v1].mModelResource, 1, 0x80);
-        func_0205a2d8(mModels[v1].mModelResource, 1, 0x400);
+        CombineOrClearAllMaterialFlags(mModels[v1].mModelResource, 1, 0x80);
+        CombineOrClearAllMaterialFlags(mModels[v1].mModelResource, 1, 0x400);
     }
     mScale.x = 0x1000;
     mScale.y = 0x1000;

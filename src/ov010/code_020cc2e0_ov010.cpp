@@ -163,7 +163,7 @@ void HangingStrip::UpdateStripPointPairs() {
 
 void HangingStrip::FlushAndDrawStrip() {
     NNS_G3dGeFlushBuffer();
-    G3_LoadMtx43(&data_02085b20);
+    G3_LoadMtx43(&gViewMatrix);
     s32 z = mTranslation.z;
     s32 y = mTranslation.y;
     s32 x = mTranslation.x;

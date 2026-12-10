@@ -6,7 +6,7 @@
 #include "main/code_0200e73c.h"
 #include "code_0205339c.h"
 #include "code_02057b94.h"
-struct Unk0204f4e0M;
+struct SPLManager;
 struct Unk0204f4e0P;
 
 struct Unk02021338 {
@@ -74,8 +74,8 @@ struct EmitterEntryTable {
 
 struct Unk02021d78C {
     /* 000 */ u8 pad_000[0xc];
-    /* 00c */ Unk0204f4e0M *mFirstEmitterManager;
-    /* 010 */ Unk0204f4e0M *mSecondEmitterManager;
+    /* 00c */ SPLManager *mFirstEmitterManager;
+    /* 010 */ SPLManager *mSecondEmitterManager;
     /* 014 */ EmitterEntryTable mEntryTable;
     /* 75c */ u32 mUnk_75c;
     /* 760 */ s32 mUnk_760[2];

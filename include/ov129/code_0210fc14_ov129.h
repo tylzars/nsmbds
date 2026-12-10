@@ -136,7 +136,7 @@ typedef void (MultiRoamerTrapScene::*Unk02110428FnB)();
 // MultiRoamerTrapScene: up to 24 roamers; the own touch strokes are drawn into the sub-screen BG0 chars, and a roamer
 // with two of five sample points on stroke pixels (centre included) or already in the trapped mask of a player is
 // trapped.
-class MultiRoamerTrapScene : public UnkStruct_020b9698 {
+class MultiRoamerTrapScene : public LiveScene {
 public:
     MultiRoamerTrapScene();
     s32 func_vd0();

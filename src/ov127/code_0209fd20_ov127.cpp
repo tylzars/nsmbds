@@ -82,14 +82,14 @@ void RefreshCharacterSpeedsFromSquared(s32 squared) {
 Floater::Floater() {}
 
 Floater::~Floater() {
-    func_0204430c(&gFloaterModelFile);
-    func_0204430c(&gFloaterAnimationFile);
+    ReleaseFileReference(&gFloaterModelFile);
+    ReleaseFileReference(&gFloaterAnimationFile);
 }
 
 BOOL Floater::TryInitModelAndAnimation() {
     u16 c;
     NNSG3dResFileHeader *modelResource = func_ov130_02124a00(&gFloaterModelFile);
-    NNSG3dResFileHeader *animation = func_ov130_021249cc(&gFloaterAnimationFile);
+    NNSG3dResFileHeader *animation = AcquireFileHeader(&gFloaterAnimationFile);
     if (!mModel.TryInitModelAndAnm(modelResource, animation, 0, 0, 0)) {
         return 0;
     }

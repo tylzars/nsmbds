@@ -653,7 +653,7 @@ void UnkStruct_020d9000::AdvanceTimerThenStartPayout() {
         func_ov130_021232a8(NCS_SE_MGM_CASINO_BAD);
         mDealer.StartFail();
     }
-    func_ov129_020b91cc(0);
+    StartLiveSceneState(0);
     s32 amountPerOpponent = gMultiAmountByRepeatKind[bestRepeatKind];
     for (s32 i = 0; i < 4; i++) {
         data_ov129_021219b8[i] = winnerFlags.mIsTopByPlayer[i];
@@ -811,7 +811,7 @@ void UnkStruct_020d9000::AdvanceTimerThenStartRankMessage() {
         }
     }
     if (isAllEqual != 0) {
-        func_ov129_020b91cc(12);
+        StartLiveSceneState(12);
     } else {
         s32 rankMessage = 13;
         for (s32 i = 0; i < 4; i++) {
@@ -826,7 +826,7 @@ void UnkStruct_020d9000::AdvanceTimerThenStartRankMessage() {
         } else {
             mDealer.StartFail();
         }
-        func_ov129_020b91cc(rankMessage);
+        StartLiveSceneState(rankMessage);
     }
     StartNopHandler();
 }

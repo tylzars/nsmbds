@@ -619,9 +619,9 @@ s32 Met::DrawObject() {
     func_02044814(&data_0208b6e8, drawPos.x, drawPos.y, drawPos.z);
     func_02044888(&data_0208b6e8, drawRotation.mAngleY);
     ConcatTranslationMatrix(&data_0208b6e8, 0, 0x6000, 0);
-    func_020448b4(&data_0208b6e8, drawRotation.mAngleX);
+    ConcatRotationMatrixX(&data_0208b6e8, drawRotation.mAngleX);
     ConcatTranslationMatrix(&data_0208b6e8, 0, -0x6000, 0);
-    func_0204485c(&data_0208b6e8, drawRotation.mAngleZ);
+    ConcatRotationMatrixZ(&data_0208b6e8, drawRotation.mAngleZ);
     RefreshDrawScale();
     if (mModelKind == 2) {
         mMetShellNsbmd.mDrawMatrix = data_0208b6e8;

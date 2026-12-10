@@ -61,10 +61,10 @@ static inline Unk02127324Fn func_ov010_02127448_inline() {
 }
 
 void NinePartQuad::SetupTextureParams() {
-    UnkStruct_02018b68 *holder;
+    TextureHolder *holder;
     TextureParams *nextParams = mTextureParts[0].WriteTextureParamsForRange(&mTextureParams[0], 0x30000, 0, 9);
     holder = &mTextureParts[1];
-    for (; holder < (UnkStruct_02018b68 *) (&mTextureParams[0]); holder++, nextParams++) {
+    for (; holder < (TextureHolder *) (&mTextureParams[0]); holder++, nextParams++) {
         WriteTextureParams(holder, nextParams, 0x30000, 0, 0);
     }
 }
@@ -206,7 +206,7 @@ void NinePartQuad::DrawLeftMargin() {
                      mMarginLeftX, mOuterLeftX);
 }
 
-void UnkStruct_02018b68::SetupNinePartQuadSize(s32 centerWidth, s32 centerHeight, s32 marginBits) {
+void TextureHolder::SetupNinePartQuadSize(s32 centerWidth, s32 centerHeight, s32 marginBits) {
     NinePartQuad *ninePartQuad = (NinePartQuad *) this;
     ninePartQuad->mCenterWidth = centerWidth;
     ninePartQuad->mCenterHeight = centerHeight;
@@ -216,7 +216,7 @@ void UnkStruct_02018b68::SetupNinePartQuadSize(s32 centerWidth, s32 centerHeight
     ninePartQuad->SetupTextureParams();
 }
 
-void DrawNinePartQuad(UnkStruct_02018b68 *holders, Vector *pos) {
+void DrawNinePartQuad(TextureHolder *holders, Vector *pos) {
     NinePartQuad *ninePartQuad = (NinePartQuad *) holders;
     func_ov010_020f8e78_inline(pos->x, pos->y, pos->z);
     reg_G3_MTX_SCALE = 0x40000;

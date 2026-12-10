@@ -68,7 +68,7 @@ s32 UnkStruct_021291d0::DrawObject() {
         Rotation v2(mRotation);
         CallWrapPositionFunc(&drawPos, &v2, 1);
         NNS_G3dGeFlushBuffer();
-        G3_LoadMtx43(&data_02085b20);
+        G3_LoadMtx43(&gViewMatrix);
         DrawAtSnappedPos(&mPartQuadBar, &drawPos, 0);
     }
     return 1;

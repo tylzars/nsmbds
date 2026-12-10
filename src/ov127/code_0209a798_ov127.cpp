@@ -24,26 +24,26 @@
 #include "ov130/code_02135230_ov130.h"
 #include "ov128/code_02100cf4_ov128.h"
 
-static inline Unk020b7260Fn StartGrowAndSlide_inline();
-static inline Unk020b7260Fn StartGrowThenPulse_inline();
-static inline Unk020b7260Fn NopHandler_inline();
+static inline TouchButtonFn StartGrowAndSlide_inline();
+static inline TouchButtonFn StartGrowThenPulse_inline();
+static inline TouchButtonFn NopHandler_inline();
 static inline Unk020b7a10Fn DrawEntryByTimer_inline();
 static inline Unk020b7a10Fn AdvanceWithDragAndGravity_inline();
-static inline Unk020b7260Fn StartGrowThenPulseWithBurst_inline3();
-static inline Unk020b7260Fn AdvanceShrinkInThenRock_inline2();
-static inline Unk020b7260Fn StartShrinkInThenRock_inline2();
-static inline Unk020b7260Fn StartSlideFromRightAndProgress_inline();
-static inline Unk020b7260Fn AdvanceGrowThenPulse_inline4();
-static inline Unk020b7260Fn func_ov127_0209c464_inline2();
-static inline Unk020b7260Fn DrawEntriesGrowAndSpread_inline();
+static inline TouchButtonFn StartGrowThenPulseWithBurst_inline3();
+static inline TouchButtonFn AdvanceShrinkInThenRock_inline2();
+static inline TouchButtonFn StartShrinkInThenRock_inline2();
+static inline TouchButtonFn StartSlideFromRightAndProgress_inline();
+static inline TouchButtonFn AdvanceGrowThenPulse_inline4();
+static inline TouchButtonFn func_ov127_0209c464_inline2();
+static inline TouchButtonFn DrawEntriesGrowAndSpread_inline();
 
-static inline Unk020b7260Fn AdvanceFramesThenSlideAndRock_inline() {
+static inline TouchButtonFn AdvanceFramesThenSlideAndRock_inline() {
     return &TouchButton::AdvanceFramesThenSlideAndRock;
 }
 
 const Unk020a6d00 gSlotFirstTiles = {{0x380, 0x300, 0x340}};
 
-static inline Unk020b7260Fn DrawUnpressedEntry_inline() {
+static inline TouchButtonFn DrawUnpressedEntry_inline() {
     return &TouchButton::DrawUnpressedEntry;
 }
 
@@ -51,7 +51,7 @@ inline TouchButton::~TouchButton() {}
 
 TouchButton gButtons[6];
 
-static inline Unk020b7260Fn DrawEntriesPulse_inline() {
+static inline TouchButtonFn DrawEntriesPulse_inline() {
     return &TouchButton::DrawEntriesPulse;
 }
 
@@ -124,7 +124,7 @@ inline Particle::~Particle() {}
 
 Particle gParticles[64];
 
-static inline Unk020b7260Fn AdvanceGrowAndSlideThenBurst_inline() {
+static inline TouchButtonFn AdvanceGrowAndSlideThenBurst_inline() {
     return &TouchButton::AdvanceGrowAndSlideThenBurst;
 }
 
@@ -136,13 +136,13 @@ static inline Unk020b7a10Fn DrawFixedEntry_inline() {
     return &Particle::DrawFixedEntry;
 }
 
-static inline Unk020b7260Fn AdvanceSlideThenEnable_inline() {
+static inline TouchButtonFn AdvanceSlideThenEnable_inline() {
     return &TouchButton::AdvanceSlideThenEnable;
 }
 
 u8 gTileSlotInUse[2][3];
 
-static inline Unk020b7260Fn AdvanceSlideHorizontal_inline() {
+static inline TouchButtonFn AdvanceSlideHorizontal_inline() {
     return &TouchButton::AdvanceSlideHorizontal;
 }
 
@@ -160,31 +160,31 @@ static inline BOOL AdvancePressedProgress_inline(TouchButton *param_0) {
     return FALSE;
 }
 
-static inline Unk020b7260Fn AdvancePressedProgress_inline2() {
+static inline TouchButtonFn AdvancePressedProgress_inline2() {
     return &TouchButton::AdvancePressedProgress;
 }
 
-static inline Unk020b7260Fn StartSlideFromTop_inline() {
+static inline TouchButtonFn StartSlideFromTop_inline() {
     return &TouchButton::StartSlideFromTop;
 }
 
-static inline Unk020b7260Fn StartSlideFromBottom_inline() {
+static inline TouchButtonFn StartSlideFromBottom_inline() {
     return &TouchButton::StartSlideFromBottom;
 }
 
-static inline Unk020b7260Fn StartSlideFromLeft_inline() {
+static inline TouchButtonFn StartSlideFromLeft_inline() {
     return &TouchButton::StartSlideFromLeft;
 }
 
-static inline Unk020b7260Fn StartSlideFromRight_inline() {
+static inline TouchButtonFn StartSlideFromRight_inline() {
     return &TouchButton::StartSlideFromRight;
 }
 
-static inline Unk020b7260Fn StartGrowThenPulseWithBurst_inline() {
+static inline TouchButtonFn StartGrowThenPulseWithBurst_inline() {
     return &TouchButton::StartGrowThenPulseWithBurst;
 }
 
-static inline Unk020b7260Fn func_ov127_0209bbd8_inline() {
+static inline TouchButtonFn func_ov127_0209bbd8_inline() {
     return &TouchButton::func_ov127_0209bbd8;
 }
 
@@ -262,53 +262,53 @@ void Particle::DrawEntryByTimer() {
     DrawEntryOnScreenWithNullMatrix(entryLists[mTimer & 15], mPos.mX >> 12, mPos.mY >> 12, -1, -1);
 }
 
-static inline Unk020b7260Fn StartGrowThenPulseWithBurst_inline2() {
+static inline TouchButtonFn StartGrowThenPulseWithBurst_inline2() {
     return &TouchButton::StartGrowThenPulseWithBurst;
 }
 
-static inline Unk020b7260Fn StartShrinkInThenRock_inline() {
+static inline TouchButtonFn StartShrinkInThenRock_inline() {
     return &TouchButton::StartShrinkInThenRock;
 }
 
 s32 gShownPlayerMask;
 
-static inline Unk020b7260Fn StartSlideFromAboveScreen_inline() {
+static inline TouchButtonFn StartSlideFromAboveScreen_inline() {
     return &TouchButton::StartSlideFromAboveScreen;
 }
 
-static inline Unk020b7260Fn AdvanceGrowThenPulse_inline() {
+static inline TouchButtonFn AdvanceGrowThenPulse_inline() {
     return &TouchButton::AdvanceGrowThenPulse;
 }
 
-static inline Unk020b7260Fn DrawPressedEntry_inline() {
+static inline TouchButtonFn DrawPressedEntry_inline() {
     return &TouchButton::DrawPressedEntry;
 }
 
-static inline Unk020b7260Fn StartSlideDownAndBob_inline() {
+static inline TouchButtonFn StartSlideDownAndBob_inline() {
     return &TouchButton::StartSlideDownAndBob;
 }
 
-static inline Unk020b7260Fn AdvanceSlideDownThenBob_inline() {
+static inline TouchButtonFn AdvanceSlideDownThenBob_inline() {
     return &TouchButton::AdvanceSlideDownThenBob;
 }
 
-static inline Unk020b7260Fn func_ov127_0209c93c_inline() {
+static inline TouchButtonFn func_ov127_0209c93c_inline() {
     return &TouchButton::func_ov127_0209c93c;
 }
 
-static inline Unk020b7260Fn AdvanceSlideVertical_inline() {
+static inline TouchButtonFn AdvanceSlideVertical_inline() {
     return &TouchButton::AdvanceSlideVertical;
 }
 
-static inline Unk020b7260Fn func_ov127_0209c8dc_inline() {
+static inline TouchButtonFn func_ov127_0209c8dc_inline() {
     return &TouchButton::func_ov127_0209c8dc;
 }
 
-static inline Unk020b7260Fn AdvanceSlideDownThenBob_inline2() {
+static inline TouchButtonFn AdvanceSlideDownThenBob_inline2() {
     return &TouchButton::AdvanceSlideDownThenBob;
 }
 
-static inline Unk020b7260Fn AdvanceGrowThenPulse_inline2() {
+static inline TouchButtonFn AdvanceGrowThenPulse_inline2() {
     return &TouchButton::AdvanceGrowThenPulse;
 }
 
@@ -317,15 +317,15 @@ Unk020b7a10Fn gParticleDrawFuncs[2] = {
     DrawFixedEntry_inline(),
 };
 
-static inline Unk020b7260Fn AdvanceShrinkInThenRock_inline() {
+static inline TouchButtonFn AdvanceShrinkInThenRock_inline() {
     return &TouchButton::AdvanceShrinkInThenRock;
 }
 
-static inline Unk020b7260Fn AdvanceGrowThenPulse_inline3() {
+static inline TouchButtonFn AdvanceGrowThenPulse_inline3() {
     return &TouchButton::AdvanceGrowThenPulse;
 }
 
-Unk020b7260Fn gStyleStartFuncs[16] = {
+TouchButtonFn gStyleStartFuncs[16] = {
     0,
     StartSlideFromTop_inline(),
     StartSlideFromBottom_inline(),
@@ -346,31 +346,31 @@ Unk020b7260Fn gStyleStartFuncs[16] = {
 
 s16 gSlideSpeedPerCall = 0x10;
 
-static inline Unk020b7260Fn StartGrowAndSlide_inline() {
+static inline TouchButtonFn StartGrowAndSlide_inline() {
     return &TouchButton::StartGrowAndSlide;
 }
 
-static inline Unk020b7260Fn StartGrowThenPulse_inline() {
+static inline TouchButtonFn StartGrowThenPulse_inline() {
     return &TouchButton::StartGrowThenPulse;
 }
 
 s32 gWasKindOneOrTwoPressed;
 
-static inline Unk020b7260Fn DrawEntriesAndPlayerMarker_inline() {
+static inline TouchButtonFn DrawEntriesAndPlayerMarker_inline() {
     return &TouchButton::DrawEntriesAndPlayerMarker;
 }
 
-static inline Unk020b7260Fn func_ov127_0209c464_inline() {
+static inline TouchButtonFn func_ov127_0209c464_inline() {
     return &TouchButton::func_ov127_0209c464;
 }
 
-static inline Unk020b7260Fn DrawEntriesBigGrowThenPulse_inline() {
+static inline TouchButtonFn DrawEntriesBigGrowThenPulse_inline() {
     return &TouchButton::DrawEntriesBigGrowThenPulse;
 }
 
 s32 gIsPressEnabled = 1;
 
-Unk020b7260Fn gStyleAdvanceFuncs[16] = {
+TouchButtonFn gStyleAdvanceFuncs[16] = {
     0,
     func_ov127_0209c93c_inline(),
     AdvanceSlideVertical_inline(),
@@ -389,23 +389,23 @@ Unk020b7260Fn gStyleAdvanceFuncs[16] = {
     AdvanceSlideDownThenBob_inline(),
 };
 
-static inline Unk020b7260Fn DrawEntriesGrowThenPulse_inline() {
+static inline TouchButtonFn DrawEntriesGrowThenPulse_inline() {
     return &TouchButton::DrawEntriesGrowThenPulse;
 }
 
-static inline Unk020b7260Fn DrawEntriesShrinkInThenRock_inline() {
+static inline TouchButtonFn DrawEntriesShrinkInThenRock_inline() {
     return &TouchButton::DrawEntriesShrinkInThenRock;
 }
 
-static inline Unk020b7260Fn NopHandler_inline() {
+static inline TouchButtonFn NopHandler_inline() {
     return &TouchButton::NopHandler;
 }
 
-static inline Unk020b7260Fn DrawEntriesAndNumber_inline() {
+static inline TouchButtonFn DrawEntriesAndNumber_inline() {
     return &TouchButton::DrawEntriesAndNumber;
 }
 
-static inline Unk020b7260Fn DrawEntriesBobbing_inline() {
+static inline TouchButtonFn DrawEntriesBobbing_inline() {
     return &TouchButton::DrawEntriesBobbing;
 }
 
@@ -417,11 +417,11 @@ static inline Unk020b7a10Fn AdvanceWithDragAndGravity_inline() {
     return &Particle::AdvanceWithDragAndGravity;
 }
 
-static inline Unk020b7260Fn DrawEntriesAndPlayerEntries_inline() {
+static inline TouchButtonFn DrawEntriesAndPlayerEntries_inline() {
     return &TouchButton::DrawEntriesAndPlayerEntries;
 }
 
-Unk020b7260Fn gStyleDrawFuncs[16] = {
+TouchButtonFn gStyleDrawFuncs[16] = {
     0,
     0,
     0,
@@ -440,27 +440,27 @@ Unk020b7260Fn gStyleDrawFuncs[16] = {
     DrawEntriesBobbing_inline(),
 };
 
-static inline Unk020b7260Fn StartGrowThenPulseWithBurst_inline3() {
+static inline TouchButtonFn StartGrowThenPulseWithBurst_inline3() {
     return &TouchButton::StartGrowThenPulseWithBurst;
 }
 
-static inline Unk020b7260Fn AdvanceShrinkInThenRock_inline2() {
+static inline TouchButtonFn AdvanceShrinkInThenRock_inline2() {
     return &TouchButton::AdvanceShrinkInThenRock;
 }
 
-static inline Unk020b7260Fn func_ov127_0209b6a8_inline() {
+static inline TouchButtonFn func_ov127_0209b6a8_inline() {
     return &TouchButton::func_ov127_0209b6a8;
 }
 
-static inline Unk020b7260Fn StartShrinkInThenRock_inline2() {
+static inline TouchButtonFn StartShrinkInThenRock_inline2() {
     return &TouchButton::StartShrinkInThenRock;
 }
 
-static inline Unk020b7260Fn StartSlideFromRightAndProgress_inline() {
+static inline TouchButtonFn StartSlideFromRightAndProgress_inline() {
     return &TouchButton::StartSlideFromRightAndProgress;
 }
 
-static inline Unk020b7260Fn AdvanceGrowThenPulse_inline4() {
+static inline TouchButtonFn AdvanceGrowThenPulse_inline4() {
     return &TouchButton::AdvanceGrowThenPulse;
 }
 
@@ -928,19 +928,19 @@ void TouchButton::StartPulseWithBurst() {
     }
 }
 
-static inline Unk020b7260Fn AdvanceProgressCycle_inline() {
+static inline TouchButtonFn AdvanceProgressCycle_inline() {
     return &TouchButton::AdvanceProgressCycle;
 }
 
-static inline Unk020b7260Fn func_ov127_0209c464_inline2() {
+static inline TouchButtonFn func_ov127_0209c464_inline2() {
     return &TouchButton::func_ov127_0209c464;
 }
 
-static inline Unk020b7260Fn DrawEntriesRocking_inline() {
+static inline TouchButtonFn DrawEntriesRocking_inline() {
     return &TouchButton::DrawEntriesRocking;
 }
 
-static inline Unk020b7260Fn DrawEntriesGrowAndSpread_inline() {
+static inline TouchButtonFn DrawEntriesGrowAndSpread_inline() {
     return &TouchButton::DrawEntriesGrowAndSpread;
 }
 

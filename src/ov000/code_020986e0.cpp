@@ -399,7 +399,7 @@ extern "C" const u16 data_ov000_020c22b8[326] = {PROCESS_KIND_SLOT_PLAYER,
                                                  0xc9,
                                                  0x12b,
                                                  0x12c};
-extern "C" s8 data_ov000_020c4ec4[4] = {1, -1, 0, 0};
+extern "C" s8 gSignByDirection[4] = {1, -1, 0, 0};
 extern "C" s16 data_ov000_020c4ec8[2] = {0x2000, -8192};
 extern "C" s16 data_ov000_020c4ecc[2] = {0xc00, -3072};
 extern "C" u8 data_ov000_020c4ec0[4] = {0, 1, 0, 0};
@@ -898,7 +898,7 @@ BOOL ReactiveObject::TryStartBeingCarriedBy(SlotPlayer *player) {
 }
 
 BOOL ReactiveObject::RefreshSideContactAndIsCenterSolid() {
-    s32 facingSign = data_ov000_020c4ec4[mFacing];
+    s32 facingSign = gSignByDirection[mFacing];
     mMainTileContact.RefreshSideContactFlags((u32 *) &facingSign, 0);
     if (mFlags & REACTIVE_OBJECT_FLAG_CHECK_CENTER_SOLID) {
         Vector centerPos(mPos);
@@ -957,7 +957,7 @@ BOOL ReactiveObject::AdvanceBeingCarriedState() {
                 return 1;
             }
             if (!(mMainTileContact.mContactFlags & TILE_CONTACT_SIDE_RIGHT_MASK << mFacing)) {
-                mPos.x += data_ov000_020c4ec4[mFacing] * 0x6000;
+                mPos.x += gSignByDirection[mFacing] * 0x6000;
             }
             mVerticalAcceleration = -0x300;
             mSlidesAfterThrow = 1;
@@ -966,9 +966,9 @@ BOOL ReactiveObject::AdvanceBeingCarriedState() {
             mRotation.mAngleY = data_ov000_020c4ec8[mFacing];
             s32 x;
             if (mKindNumber == PROCESS_KIND_BOMBHEI) {
-                x = data_ov000_020c4ec4[mFacing] * 0x600;
+                x = gSignByDirection[mFacing] * 0x600;
             } else {
-                x = data_ov000_020c4ec4[mFacing] * data_ov000_020c1f9c[mThrowKind];
+                x = gSignByDirection[mFacing] * data_ov000_020c1f9c[mThrowKind];
             }
             mVelocity.x = x;
             mVelocity.y = 0;
@@ -982,7 +982,7 @@ BOOL ReactiveObject::AdvanceBeingCarriedState() {
                 return 1;
             }
             if (!(mMainTileContact.mContactFlags & TILE_CONTACT_SIDE_RIGHT_MASK << mFacing)) {
-                mPos.x += data_ov000_020c4ec4[mFacing] * 0x6000;
+                mPos.x += gSignByDirection[mFacing] * 0x6000;
             }
             mPos.y += 0x2000;
             mVerticalAcceleration = -0x300;
@@ -993,7 +993,7 @@ BOOL ReactiveObject::AdvanceBeingCarriedState() {
             BurstAndRequestEnd();
             return 1;
         }
-        mTargetVelocity.x = data_ov000_020c4ec4[mFacing] * 0x6000;
+        mTargetVelocity.x = gSignByDirection[mFacing] * 0x6000;
         mTargetVelocity.y = -0x4000;
         mTargetVelocity.z = 0;
         mThrowRequestBits &= ~REACTIVE_OBJECT_THROW_REQUEST_SLIDE_AFTER;
@@ -1172,7 +1172,7 @@ void ReactiveObject::StartSlide() {
     mMainTileContact.mDepthFilter = p->mCollider.mDepthFilter;
     if (!(p->mContactFlags & 1) && p->mVelocity.y < 0) {
         PlaneVector v;
-        s32 k = data_ov000_020c4ec4[(u8) ((u32) (mVelocity.x & 0x80000000) >> 31)];
+        s32 k = gSignByDirection[(u8) ((u32) (mVelocity.x & 0x80000000) >> 31)];
         a = mPos.y + mCenterOffset.y;
         v.mX = mPos.x + mCenterOffset.x + k * 0x10000;
         v.mY = a;
@@ -2027,7 +2027,7 @@ void ReactiveObject::ReactToPowerThreeContact() {
     AddGaugeValueClamped(mOwnerSlot, 10);
     mCollider.RemoveFromColliderList();
     mFacing = mContactSide;
-    s32 d = (p->mVelocity.x - mVelocity.x) + (data_ov000_020c4ec4[mFacing] << 12);
+    s32 d = (p->mVelocity.x - mVelocity.x) + (gSignByDirection[mFacing] << 12);
     if (d > 0x6000) {
         d = 0x6000;
     } else if (d < -0x6000) {
@@ -2351,7 +2351,7 @@ BOOL ReactiveObject::RefreshFallSlowdown(Vector *position, s32 normalAcceleratio
 
 s32 func_ov000_0209c590(Vector &pos, Vector *b, s32 c, BOOL d) {
     s32 e = data_ov000_020cadac[gCurrentSlot];
-    s32 f = data_ov000_020cae0c[gCurrentSlot];
+    s32 f = gSurfaceHeights[gCurrentSlot];
     s32 g = b->y;
     if ((g <= e && f < pos.y) || (pos.y < f && e <= g)) {
         AddSurfaceRipple(pos.x, c);
@@ -4064,7 +4064,7 @@ BOOL ReactiveObject::TryCreateEmittersAtEndPos(Vector *position) {
     if (GetTileValueAtFixedPos(position->x, position->y) == 0x10000004) {
         isEnding = TRUE;
     } else if (data_ov000_020cace0[gCurrentSlot] == 2) {
-        if (data_ov000_020cae0c[gCurrentSlot] >= position->y) {
+        if (gSurfaceHeights[gCurrentSlot] >= position->y) {
             isEnding = TRUE;
         }
     }
@@ -4105,9 +4105,9 @@ s32 ReactiveObject::RefreshSurfaceVelocity() {
 
 s32 ReactiveObject::RefreshSideContactsByMove() {
     u8 i = (u32) ((mPos.x - mMainTileContact.mPrevPos.mX) & 0x80000000) >> 31;
-    s32 v = data_ov000_020c4ec4[i];
+    s32 v = gSignByDirection[i];
     s32 r = mMainTileContact.RefreshSideContactFlagsAndStorePrev(&v, 0);
-    v = data_ov000_020c4ec4[(u8) (i ^ 1)];
+    v = gSignByDirection[(u8) (i ^ 1)];
     mMainTileContact.RefreshSideContactFlagsAndStorePrev(&v, 0x40000000);
     if (mPushedSideBits & (COLLIDER_OBJECT_PUSHED_SIDE_RIGHT_OF_CENTER | COLLIDER_OBJECT_PUSHED_SIDE_LEFT_OF_CENTER)) {
         mMainTileContact.RefreshSideContactFlagsAndStorePrev(&v, 0);

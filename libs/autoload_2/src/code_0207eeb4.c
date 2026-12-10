@@ -83,11 +83,11 @@ void func_0207eeb4(Unk0207e614 *a, Unk0207e614F *b, u8 *c) {
         hd = *b->mUnk_08;
         switch (hd & 0x1f) {
             case 1:
-                func_0207e880(b->mUnk_08 + 1, &x8);
+                ReadSignedVariableLengthValue(b->mUnk_08 + 1, &x8);
                 b->mUnk_08 = b->mUnk_08 + x8;
                 break;
             case 2:
-                r = func_0207e880(b->mUnk_08 + 1, &x12);
+                r = ReadSignedVariableLengthValue(b->mUnk_08 + 1, &x12);
                 r = func_0207eeb4_inline(r, &v);
                 f = (void (*)(u32, s32)) v;
                 f(a->mUnk_18 + x12, -1);
@@ -96,7 +96,7 @@ void func_0207eeb4(Unk0207e614 *a, Unk0207e614F *b, u8 *c) {
             case 3: {
                 s32 k = hd & 0x40;
 
-                r = func_0207e880(func_0207e880(b->mUnk_08 + 1, &x16), &x20);
+                r = ReadSignedVariableLengthValue(ReadSignedVariableLengthValue(b->mUnk_08 + 1, &x16), &x20);
                 r = func_0207eeb4_inline(r, &v);
                 f = (void (*)(u32, s32)) (k != 0 ? v : v);
                 if ((k != 0 ? (u8) a->mUnk_1c.mUnk_00[x16] : *(u8 *) (a->mUnk_18 + x16)) != 0) {
@@ -106,14 +106,14 @@ void func_0207eeb4(Unk0207e614 *a, Unk0207e614F *b, u8 *c) {
             } break;
             case 4:
                 i = hd & 0x20;
-                r = func_0207e880(b->mUnk_08 + 1, &x24);
+                r = ReadSignedVariableLengthValue(b->mUnk_08 + 1, &x24);
                 r = func_0207eeb4_inline(r, &v);
                 f = (void (*)(u32, s32)) (i != 0 ? v : v);
                 f(i != 0 ? a->mUnk_1c.mUnk_00[x24] : *(u32 *) (a->mUnk_18 + x24), -1);
                 b->mUnk_08 = r;
                 break;
             case 5:
-                r = func_0207e880(b->mUnk_08 + 1, &x28);
+                r = ReadSignedVariableLengthValue(b->mUnk_08 + 1, &x28);
                 r = func_0207e7e8(r, &x32);
                 r = func_0207e7e8(r, &x36);
                 r = func_0207eeb4_inline(r, &v);
@@ -129,7 +129,7 @@ void func_0207eeb4(Unk0207e614 *a, Unk0207e614F *b, u8 *c) {
                 break;
             case 6:
                 i = hd & 0x20;
-                r = func_0207e880(func_0207e880(b->mUnk_08 + 1, &x40), &x44);
+                r = ReadSignedVariableLengthValue(ReadSignedVariableLengthValue(b->mUnk_08 + 1, &x40), &x44);
                 r = func_0207eeb4_inline(r, &v);
                 f = (void (*)(u32, s32)) (i != 0 ? v : v);
                 m = i != 0 ? a->mUnk_1c.mUnk_00[x40] : *(u32 *) (a->mUnk_18 + x40);
@@ -138,7 +138,7 @@ void func_0207eeb4(Unk0207e614 *a, Unk0207e614F *b, u8 *c) {
                 break;
             case 7:
                 i = hd & 0x20;
-                r = func_0207e880(func_0207e880(b->mUnk_08 + 1, &x48), &x52);
+                r = ReadSignedVariableLengthValue(ReadSignedVariableLengthValue(b->mUnk_08 + 1, &x48), &x52);
                 r = func_0207eeb4_inline(r, &v);
                 f = (void (*)(u32, s32)) (i != 0 ? v : v);
                 m = i != 0 ? a->mUnk_1c.mUnk_00[x48] : *(u32 *) (a->mUnk_18 + x48);
@@ -147,7 +147,8 @@ void func_0207eeb4(Unk0207e614 *a, Unk0207e614F *b, u8 *c) {
                 break;
             case 8:
                 i2 = hd & 0x20;
-                r = func_0207e880(func_0207e880(func_0207e880(b->mUnk_08 + 1, &x56), &x60), &x64);
+                r = ReadSignedVariableLengthValue(
+                    ReadSignedVariableLengthValue(ReadSignedVariableLengthValue(b->mUnk_08 + 1, &x56), &x60), &x64);
                 r = func_0207eeb4_inline(r, &v);
                 f = (void (*)(u32, s32)) (i2 != 0 ? v : v);
                 if (((hd & 0x40) != 0 ? (s16) a->mUnk_1c.mUnk_00[x56] : *(s16 *) (a->mUnk_18 + x56)) != 0) {
@@ -158,7 +159,7 @@ void func_0207eeb4(Unk0207e614 *a, Unk0207e614F *b, u8 *c) {
                 break;
             case 9:
                 i = hd & 0x20;
-                r = func_0207e880(func_0207e880(b->mUnk_08 + 1, &x68), &x72);
+                r = ReadSignedVariableLengthValue(ReadSignedVariableLengthValue(b->mUnk_08 + 1, &x68), &x72);
                 r = func_0207e7e8(func_0207e7e8(r, &x76), &x80);
                 r = func_0207eeb4_inline(r, &v);
                 f = (void (*)(u32, s32)) (i != 0 ? v : v);
@@ -179,7 +180,7 @@ void func_0207eeb4(Unk0207e614 *a, Unk0207e614F *b, u8 *c) {
                 break;
             case 10:
                 i = hd & 0x20;
-                r = func_0207e880(b->mUnk_08 + 1, &x84);
+                r = ReadSignedVariableLengthValue(b->mUnk_08 + 1, &x84);
                 r = func_0207eeb4_inline(r, &v);
                 f = (void (*)(u32, s32)) (i != 0 ? v : v);
                 ((void (*)(u32)) f)(i != 0 ? a->mUnk_1c.mUnk_00[x84] : *(u32 *) (a->mUnk_18 + x84));
@@ -187,7 +188,7 @@ void func_0207eeb4(Unk0207e614 *a, Unk0207e614F *b, u8 *c) {
                 break;
             case 11:
                 i3 = hd & 0x20;
-                r = func_0207e880(func_0207e880(b->mUnk_08 + 1, &x88), &x92);
+                r = ReadSignedVariableLengthValue(ReadSignedVariableLengthValue(b->mUnk_08 + 1, &x88), &x92);
                 r = func_0207eeb4_inline(r, &v);
                 f = (void (*)(u32, s32)) (i3 != 0 ? v : v);
                 if (((hd & 0x40) != 0 ? (u8) a->mUnk_1c.mUnk_00[x88] : *(u8 *) (a->mUnk_18 + x88)) != 0) {
@@ -200,12 +201,12 @@ void func_0207eeb4(Unk0207e614 *a, Unk0207e614F *b, u8 *c) {
                     return;
                 }
                 r = func_0207e7e8(b->mUnk_08 + 5, &x96);
-                b->mUnk_08 = func_0207e880(r, &x100);
+                b->mUnk_08 = ReadSignedVariableLengthValue(r, &x100);
                 break;
             case 13: {
                 Unk0207e74cR *t;
 
-                r = func_0207e880(b->mUnk_08 + 1, &x104);
+                r = ReadSignedVariableLengthValue(b->mUnk_08 + 1, &x104);
                 t = (Unk0207e74cR *) (a->mUnk_18 + x104);
                 if (t->mUnk_08 != 0) {
                     if (a->mUnk_04 == (u32) t->mUnk_00) {
@@ -222,14 +223,14 @@ void func_0207eeb4(Unk0207e614 *a, Unk0207e614F *b, u8 *c) {
                 }
                 r = func_0207e7e8(b->mUnk_08 + 1, &x108);
                 r = func_0207e7e8(r, &x112);
-                b->mUnk_08 = func_0207e880(r, &x116) + (x108 << 2);
+                b->mUnk_08 = ReadSignedVariableLengthValue(r, &x116) + (x108 << 2);
                 break;
             case 16:
                 i = hd & 0x20;
-                r = func_0207e880(func_0207e880(b->mUnk_08 + 1, &x120), &x124);
+                r = ReadSignedVariableLengthValue(ReadSignedVariableLengthValue(b->mUnk_08 + 1, &x120), &x124);
                 x132 = r[0] | r[1] << 8 | r[2] << 16 | r[3] << 24;
                 r = r + 4;
-                r = func_0207e880(r, &x128);
+                r = ReadSignedVariableLengthValue(r, &x128);
                 r = func_0207eeb4_inline(r, &v);
                 g = (void (*)(u32, u32)) (i != 0 ? v : v);
                 m = i != 0 ? a->mUnk_1c.mUnk_00[x120] : *(u32 *) (a->mUnk_18 + x120);
@@ -238,9 +239,9 @@ void func_0207eeb4(Unk0207e614 *a, Unk0207e614F *b, u8 *c) {
                 break;
             case 17:
                 i = hd & 0x20;
-                r = func_0207e880(func_0207e880(b->mUnk_08 + 1, &x136), &x144);
+                r = ReadSignedVariableLengthValue(ReadSignedVariableLengthValue(b->mUnk_08 + 1, &x136), &x144);
                 q2 = *r++ & 0x20;
-                r = func_0207e880(func_0207e880(r, &x140), &x148);
+                r = ReadSignedVariableLengthValue(ReadSignedVariableLengthValue(r, &x140), &x148);
                 r = func_0207eeb4_inline(r, &v);
                 g = (void (*)(u32, u32)) (i != 0 ? v : v);
                 m = i != 0 ? a->mUnk_1c.mUnk_00[x136] : *(u32 *) (a->mUnk_18 + x136);
@@ -250,9 +251,9 @@ void func_0207eeb4(Unk0207e614 *a, Unk0207e614F *b, u8 *c) {
                 break;
             case 18:
                 i = hd & 0x20;
-                r = func_0207e880(b->mUnk_08 + 1, &x152);
+                r = ReadSignedVariableLengthValue(b->mUnk_08 + 1, &x152);
                 y = *r++ & 0x20;
-                r = func_0207e7e8(func_0207e880(r, &x156), &x160);
+                r = func_0207e7e8(ReadSignedVariableLengthValue(r, &x156), &x160);
                 r = func_0207eeb4_inline(r, &v);
                 f = (void (*)(u32, s32)) (i != 0 ? v : v);
                 if (i != 0) {
@@ -270,7 +271,7 @@ void func_0207eeb4(Unk0207e614 *a, Unk0207e614F *b, u8 *c) {
                 b->mUnk_08 = r;
                 break;
             case 19:
-                b->mUnk_08 = func_0207e880(b->mUnk_08 + 1, &x164);
+                b->mUnk_08 = ReadSignedVariableLengthValue(b->mUnk_08 + 1, &x164);
                 break;
             default:
                 CTRDG_EraseAgbFlashChip();

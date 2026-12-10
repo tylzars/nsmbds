@@ -16,7 +16,7 @@ public:
     void InitTextureParams();
     BOOL TryLocateWPileTexture();
 
-    /* 00 */ UnkStruct_02018b68 mWPileNsbtx;
+    /* 00 */ TextureHolder mWPileNsbtx;
     /* 08 */ TextureParams mTextureParams;
 };
 

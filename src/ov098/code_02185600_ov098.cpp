@@ -19,7 +19,7 @@
 #include "code_02044cc8.h"
 
 static inline s8 *func_ov098_02186124_inline(u8 i) {
-    return &data_ov000_020c4ec4[i];
+    return &gSignByDirection[i];
 }
 
 inline Vector::Vector() {}
@@ -299,10 +299,10 @@ s32 UnkStruct_021894a8::TryInitOnCreate() {
     if (TryCreateFittedHeap(0x40, data_0208b720) == 0) {
         return FALSE;
     }
-    func_0205a2d8(mModel.mModelResource, 1, 0x80);
-    func_0205a2d8(mModel.mModelResource, 1, 0x400);
-    func_0205a2d8(mIHatenaBlockNsbmd.mModelResource, 1, 0x80);
-    func_0205a2d8(mIHatenaBlockNsbmd.mModelResource, 1, 0x400);
+    CombineOrClearAllMaterialFlags(mModel.mModelResource, 1, 0x80);
+    CombineOrClearAllMaterialFlags(mModel.mModelResource, 1, 0x400);
+    CombineOrClearAllMaterialFlags(mIHatenaBlockNsbmd.mModelResource, 1, 0x80);
+    CombineOrClearAllMaterialFlags(mIHatenaBlockNsbmd.mModelResource, 1, 0x400);
     u32 param = mUnk_08;
     mContentKind = param & 0xf;
     mUnk_6cc = (param >> 4) & 1;

@@ -413,9 +413,9 @@ void MultiPieceZoneScene::FinishIfEndingSidePiecesGone() {
         }
     }
     if (isOtherSide[gOwnParticipantIndex] != 0) {
-        func_ov129_020b91cc(9);
+        StartLiveSceneState(9);
     } else {
-        func_ov129_020b91cc(11);
+        StartLiveSceneState(11);
     }
     mState = 2;
     SetLowMusicTargetBigStepFlagOn();

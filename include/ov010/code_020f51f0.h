@@ -43,7 +43,7 @@ public:
     void InitWithAngle(u16 a);
     void UpdateStripVertices();
 
-    /* 00 */ UnkStruct_02018b68 mTextureHolder;
+    /* 00 */ TextureHolder mTextureHolder;
     /* 08 */ s16 mStripVertices[18];
     /* 2c */ TextureParams mTextureParams;
     /* 34 */ u16 mAngle;

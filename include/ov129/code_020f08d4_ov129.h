@@ -172,7 +172,7 @@ extern void *gBonusImage;
 extern const s32 gSweepRowPosYs[];
 extern const s32 gMultiScoreBySentAwayCount[];
 
-class MultiFlyerShotScene : public UnkStruct_020b9698 {
+class MultiFlyerShotScene : public LiveScene {
 public:
     MultiFlyerShotScene() {}
     virtual ~MultiFlyerShotScene();

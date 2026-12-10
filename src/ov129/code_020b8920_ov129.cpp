@@ -39,7 +39,7 @@ static inline s32 func_ov129_020b9018_inline(s32 k) {
 }
 
 Camera *gCurrentCamera;
-UnkStruct_020b9698 *gLiveScene;
+LiveScene *gLiveScene;
 Camera *gSecondCamera;
 void *gObjCharsFile;
 void *gObjPlttFile;
@@ -48,7 +48,7 @@ Camera *gFirstCamera;
 
 s32 gPlayerOrder[4] = {0, 1, 2, 3};
 
-UnkStruct_020b9698::UnkStruct_020b9698() {
+LiveScene::LiveScene() {
     mUnk_b4 = 0;
     mUnk_b8 = 0;
     gLiveScene = this;
@@ -56,39 +56,39 @@ UnkStruct_020b9698::UnkStruct_020b9698() {
     mUnk_7c = 0;
 }
 
-UnkStruct_020b9698::~UnkStruct_020b9698() {
+LiveScene::~LiveScene() {
     gLiveScene = 0;
 }
 
-s32 UnkStruct_020b9698::TryContinueFrameStart() {
+s32 LiveScene::TryContinueFrameStart() {
     return 1;
 }
 
-s32 UnkStruct_020b9698::UpdateBeforeGeometryFlush() {
+s32 LiveScene::UpdateBeforeGeometryFlush() {
     return 1;
 }
 
-s32 UnkStruct_020b9698::TryContinueVBlankWrite() {
+s32 LiveScene::TryContinueVBlankWrite() {
     return 1;
 }
 
-s32 UnkStruct_020b9698::UpdateOnVBlank() {
+s32 LiveScene::UpdateOnVBlank() {
     return 1;
 }
 
-void UnkStruct_020b9698::StartNextSceneRequest() {
+void LiveScene::StartNextSceneRequest() {
     RequestObjectIfChangedWithValue(data_ov130_02137de4, 0, 0);
 }
 
-void UnkStruct_020b9698::func_v29() {
+void LiveScene::func_v29() {
     RequestObjectIfChangedWithValue(0x14f, 0, 0);
 }
 
-s32 UnkStruct_020b9698::GetScreenMode() {
+s32 LiveScene::GetScreenMode() {
     return 0;
 }
 
-s32 UnkStruct_020b9698::TryPassCreateGate() {
+s32 LiveScene::TryPassCreateGate() {
     if (!UnkStruct_0203d2d0::TryPassCreateGate()) {
         return 0;
     }
@@ -116,21 +116,21 @@ s32 UnkStruct_020b9698::TryPassCreateGate() {
     return 1;
 }
 
-void UnkStruct_020b9698::ProcessCreateResult(s32 a) {
+void LiveScene::ProcessCreateResult(s32 a) {
     if (a == 2) {
         StopMusicIfKindZeroElseStart();
     }
     Scene::ProcessCreateResult(a);
 }
 
-void UnkStruct_020b9698::ProcessDeleteResult(s32 a) {
+void LiveScene::ProcessDeleteResult(s32 a) {
     if (a == 2) {
         RemoveButtonsOfKind(47);
     }
     Scene::ProcessDeleteResult(a);
 }
 
-s32 UnkStruct_020b9698::TryPassExecuteGate() {
+s32 LiveScene::TryPassExecuteGate() {
     s32 i;
     if (!UnkStruct_0203d2d0::TryPassExecuteGate()) {
         return 0;
@@ -165,11 +165,11 @@ s32 UnkStruct_020b9698::TryPassExecuteGate() {
     return 1;
 }
 
-void UnkStruct_020b9698::ProcessExecuteResult(s32 a) {
+void LiveScene::ProcessExecuteResult(s32 a) {
     UnkStruct_0203d2d0::ProcessExecuteResult(a);
 }
 
-s32 UnkStruct_020b9698::TryPassDrawGate() {
+s32 LiveScene::TryPassDrawGate() {
     if (!UnkStruct_0203d2d0::TryPassDrawGate()) {
         return 0;
     }
@@ -182,7 +182,7 @@ s32 UnkStruct_020b9698::TryPassDrawGate() {
     return 1;
 }
 
-void UnkStruct_020b9698::SetupBanksAndLoadObjFiles() {
+void LiveScene::SetupBanksAndLoadObjFiles() {
     gScreenGap = 0;
     reg_GXS_DB_DISPCNT |= 0x10000;
     GX_SetGraphicsMode(1, 0, 0);
@@ -217,7 +217,7 @@ void UnkStruct_020b9698::SetupBanksAndLoadObjFiles() {
     func_02006674(1);
 }
 
-s32 UnkStruct_020b9698::GetOpenCount() {
+s32 LiveScene::GetOpenCount() {
     return 0;
 }
 
@@ -225,7 +225,7 @@ s32 GetPlayerInOrder(s32 slot) {
     return gPlayerOrder[slot];
 }
 
-void func_ov129_020b91cc(s32 a) {
+void StartLiveSceneState(s32 a) {
     if (gLiveScene == 0) {
         return;
     }
@@ -241,7 +241,7 @@ void DrawCenteredTimerAndEntry(s32 value) {
     DrawMatrixEntryOnUpperAsIs(gMultiEntryLists[3], 96, 12, 0);
 }
 
-void UnkStruct_020b9698::DrawAlternatingEntry(s32 drawX, s32 drawY) {
+void LiveScene::DrawAlternatingEntry(s32 drawX, s32 drawY) {
     s32 entryIndex;
     if (mUnk_7c < 20) {
         entryIndex = 20;
@@ -447,4 +447,4 @@ void DrawSixDigitNumber(s32 drawX, s32 drawY, s32 value, s32 drawMode, s32 drawA
     DrawEntryOnScreenWithNullMatrix(gDigitGlyphEntryLists[digits[0] + glyphBase], drawX, drawY, drawMode, drawArg);
 }
 
-void UnkStruct_020b9698::func_v31() {}
+void LiveScene::func_v31() {}

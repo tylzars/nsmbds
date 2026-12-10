@@ -1506,8 +1506,8 @@ s32 SandWorm::TryInitOnCreate() {
     }
     SetRenderObjectCallback(WriteNodeRotationYOrX);
     SetRenderObjectUser(this);
-    func_0205a2d8(mGroundModel.mModelResource, 1, 0x80);
-    func_0205a2d8(mGroundModel.mModelResource, 1, 0x400);
+    CombineOrClearAllMaterialFlags(mGroundModel.mModelResource, 1, 0x80);
+    CombineOrClearAllMaterialFlags(mGroundModel.mModelResource, 1, 0x400);
     mHomePos.x = mPos.x;
     mHomePos.y = mPos.y;
     mHomePos.z = mPos.z;
@@ -1693,8 +1693,8 @@ void SandWorm::RefreshNodePositionsAfterDraw() {
     MtxFx43 m;
     func_02044814(&data_0208b6e8, a.x, a.y, a.z);
     func_02044888(&data_0208b6e8, b.mAngleY);
-    func_020448b4(&data_0208b6e8, b.mAngleX);
-    func_0204485c(&data_0208b6e8, b.mAngleZ);
+    ConcatRotationMatrixX(&data_0208b6e8, b.mAngleX);
+    ConcatRotationMatrixZ(&data_0208b6e8, b.mAngleZ);
     mGroundModel.mDrawMatrix = data_0208b6e8;
     mGroundModel.DrawWithScale(&c);
     mModel.TryGetNodeMatrix(1, &m);

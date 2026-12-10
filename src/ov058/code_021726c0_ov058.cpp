@@ -51,13 +51,13 @@ BOOL Togepuku::AdvanceFollowSurfaceThenDive() {
         ApproachTargetVelocityX();
         Vector *v6 = &gSlotViewVelocity[ownerSlot];
         mPos.x += v6->x;
-        if (mPos.y + 0x10000 < data_ov000_020cae0c[gCurrentSlot]) {
+        if (mPos.y + 0x10000 < gSurfaceHeights[gCurrentSlot]) {
             mVelocity.y += 0x200;
             if (mVelocity.y > 0x400) {
                 mVelocity.y = 0x400;
             }
         } else {
-            mPos.y = data_ov000_020cae0c[gCurrentSlot] - 0x10000;
+            mPos.y = gSurfaceHeights[gCurrentSlot] - 0x10000;
             mVelocity.y = 0;
             mUnk_4b5 = 0;
             mSpeedPerCall = 0x100;
@@ -91,8 +91,7 @@ BOOL Togepuku::AdvanceFollowSurfaceThenDive() {
             }
         }
         ApproachTargetAngle(&mRotation.mAngleX,
-                            ComputeAngleFromComponents(-mVelocity.y, mVelocity.x * data_ov000_020c4ec4[mFacing]),
-                            0x180);
+                            ComputeAngleFromComponents(-mVelocity.y, mVelocity.x * gSignByDirection[mFacing]), 0x180);
         mTogepukuNsbmdAndNsbca.mFrameIndexCounter.AdvanceFrame();
         if (mUnk_4b4 != 0) {
             mUnk_4b4 = mUnk_4b4 - 1;
@@ -118,7 +117,7 @@ BOOL Togepuku::AdvanceDiveThenRise() {
         ApproachTargetVelocityY();
         Vector *v4 = &gSlotViewVelocity[ownerSlot];
         mPos.x += v4->x;
-        if (mPos.y + 0x10000 > data_ov000_020cae0c[gCurrentSlot]) {
+        if (mPos.y + 0x10000 > gSurfaceHeights[gCurrentSlot]) {
             SetCurrentFunc(&Togepuku::AdvanceJumpUntilBelowSurface);
             return TRUE;
         }
@@ -126,8 +125,7 @@ BOOL Togepuku::AdvanceDiveThenRise() {
             mVerticalTarget = 0x4e00;
         }
         ApproachTargetAngle(&mRotation.mAngleX,
-                            ComputeAngleFromComponents(-mVelocity.y, mVelocity.x * data_ov000_020c4ec4[mFacing]),
-                            0x400);
+                            ComputeAngleFromComponents(-mVelocity.y, mVelocity.x * gSignByDirection[mFacing]), 0x400);
         mTogepukuNsbmdAndNsbca.mFrameIndexCounter.AdvanceFrame();
     }
     return TRUE;
@@ -140,7 +138,7 @@ BOOL Togepuku::AdvanceJumpUntilBelowSurface() {
         mVelocity.y = 0x4e00;
         mVerticalTarget = -0x4e00;
         mUnk_4b0 = mVelocity.x;
-        mVelocity.x = data_ov000_020c4ec4[mFacing] << 13;
+        mVelocity.x = gSignByDirection[mFacing] << 13;
         mVerticalAcceleration = -0x300;
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (step == -1) {
@@ -151,9 +149,8 @@ BOOL Togepuku::AdvanceJumpUntilBelowSurface() {
         AdvancePosByVelocity();
         ApproachTargetVelocityY();
         ApproachTargetAngle(&mRotation.mAngleX,
-                            ComputeAngleFromComponents(-mVelocity.y, mVelocity.x * data_ov000_020c4ec4[mFacing]),
-                            0x200);
-        if (mVelocity.y < 0 && mPos.y + 0x10000 < data_ov000_020cae0c[gCurrentSlot]) {
+                            ComputeAngleFromComponents(-mVelocity.y, mVelocity.x * gSignByDirection[mFacing]), 0x200);
+        if (mVelocity.y < 0 && mPos.y + 0x10000 < gSurfaceHeights[gCurrentSlot]) {
             mVelocity.y = -0x1800;
             mUnk_4b5 = 1;
             SetCurrentFunc(&Togepuku::AdvanceFollowSurfaceThenDive);
@@ -200,7 +197,7 @@ s32 Togepuku::TryInitOnCreate() {
 }
 
 void Togepuku::AddRippleEmittersSoundOnCrossing() {
-    s32 surfaceHeight = data_ov000_020cae0c[gCurrentSlot];
+    s32 surfaceHeight = gSurfaceHeights[gCurrentSlot];
     s32 v1 = data_ov000_020cadac[gCurrentSlot];
     if ((mPrevPos.y <= v1 && surfaceHeight < mPos.y) || (mPos.y < surfaceHeight && v1 <= mPrevPos.y)) {
         AddSurfaceRipple(mPos.x, 2);

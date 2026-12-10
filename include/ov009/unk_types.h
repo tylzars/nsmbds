@@ -13,7 +13,7 @@
 class TitleLogoPart;
 typedef void (TitleLogoPart::*TitleLogoPartFn)(s32);
 struct TitleSequence;
-typedef void (TitleSequence::*Unk020dbbb0Fn)();
+typedef void (TitleSequence::*TitleSequenceFn)();
 
 #define VIEW_OSCILLATION_REQUESTED_KIND_LARGEST 1
 #define VIEW_OSCILLATION_REQUESTED_KIND_LARGE 2
@@ -223,7 +223,7 @@ typedef struct TitleSequence {
     void ResetToLogoScreen();
 
     /* 004 */ s32 mState;
-    /* 008 */ Unk020dbbb0Fn mStateHandler;
+    /* 008 */ TitleSequenceFn mStateHandler;
     /* 010 */ TitleCharacter *mFirstCharacter;
     /* 014 */ TitleCharacter *mSecondLuigiCharacter;
     /* 018 */ TitleKoopajr *mKoopajr;

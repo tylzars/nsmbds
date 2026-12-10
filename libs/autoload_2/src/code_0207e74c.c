@@ -58,7 +58,7 @@ u32 func_0207ed64(Unk0207e614 *a, Unk0207e614F *b) {
         op = func_0207f730(&t);
     }
 L:
-    func_0207e880(t.mUnk_00.mUnk_08 + 1, &x);
+    ReadSignedVariableLengthValue(t.mUnk_00.mUnk_08 + 1, &x);
     q = t.mUnk_18.mUnk_18;
     y = x;
     p = (u32 *) (q + y);
@@ -125,7 +125,7 @@ u8 *func_0207ea9c(Unk0207e614 *a, Unk0207e614F *b, u32 *c) {
             case 12:
                 p = t.mUnk_00.mUnk_08;
                 w[0] = p[1] | p[2] << 8 | p[3] << 16 | p[4] << 24;
-                func_0207e880(func_0207e7e8(p + 5, &w[1]), &w[2]);
+                ReadSignedVariableLengthValue(func_0207e7e8(p + 5, &w[1]), &w[2]);
                 d = w[0];
                 if (func_0207fcd4((const u8 *) a->mUnk_00, (const u8 *) d, c) != 0) {
                     goto L;
@@ -136,7 +136,7 @@ u8 *func_0207ea9c(Unk0207e614 *a, Unk0207e614F *b, u32 *c) {
             case 15:
                 p = func_0207e7e8(t.mUnk_00.mUnk_08 + 1, &s[0]);
                 p = func_0207e7e8(p, &s[1]);
-                s[3] = (u32) func_0207e880(p, &s[2]);
+                s[3] = (u32) ReadSignedVariableLengthValue(p, &s[2]);
                 if (func_0207ece0(a->mUnk_00, s) == 0) {
                     func_0207ec78(a, b, s, (u32) t.mUnk_00.mUnk_08);
                 }
@@ -224,7 +224,7 @@ void func_0207e954(Unk0207e614 *a) {
     }
     p = func_0207ea9c(a, &f, &x);
     s[0] = p[1] | p[2] << 8 | p[3] << 16 | p[4] << 24;
-    func_0207e880(func_0207e7e8(p + 5, &s[1]), &s[2]);
+    ReadSignedVariableLengthValue(func_0207e7e8(p + 5, &s[1]), &s[2]);
     func_0207eeb4(a, &f, p);
     func_0207ea34(a, s[2], x);
     func_0207e548(a, &f, f.mUnk_00 + s[1]);
@@ -243,7 +243,7 @@ void __end__catch(Unk0207e74cR *a) {
     f(a->mUnk_00, -1);
 }
 
-u8 *func_0207e880(u8 *a, u32 *b) {
+u8 *ReadSignedVariableLengthValue(u8 *a, u32 *b) {
     s32 c;
     s32 d;
     s32 e;

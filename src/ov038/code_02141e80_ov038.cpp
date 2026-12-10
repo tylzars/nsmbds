@@ -129,7 +129,7 @@ BOOL Crow::AdvanceDiveState() {
         AdvancePosByVelocity();
         s16 v1 = ComputeAngleFromComponents(mVelocity.x, -mVelocity.y);
         ApproachTargetAngle(&mRotation.mAngleY, v1, 0x200);
-        s16 v2 = ComputeAngleFromComponents(-mVelocity.y, mVelocity.x * data_ov000_020c4ec4[mFacing]);
+        s16 v2 = ComputeAngleFromComponents(-mVelocity.y, mVelocity.x * gSignByDirection[mFacing]);
         ApproachTargetAngle(&mRotation.mAngleX, v2, 0x200);
         if ((mFacing == 0 && mPos.x > q->x + 0x10000) || (mFacing != 0 && mPos.x < q->x - 0x10000)) {
             SetCurrentFunc(&Crow::func_ov038_021425b4);
@@ -156,7 +156,7 @@ BOOL Crow::func_ov038_021425b4() {
         AdvancePosByVelocity();
         ApproachTargetVelocityX();
         ApproachTargetVelocityY();
-        s16 v1 = ComputeAngleFromComponents(-(mVelocity.y - 0x1000), mVelocity.x * data_ov000_020c4ec4[mFacing]);
+        s16 v1 = ComputeAngleFromComponents(-(mVelocity.y - 0x1000), mVelocity.x * gSignByDirection[mFacing]);
         ApproachTargetAngleByDivisorNoMin(&mRotation.mAngleX, v1, 8, 0x400);
         if (mRotation.mAngleY != data_ov038_021432cc[mFacing]) {
             ApproachTargetAngleByDivisorNoMin(&mRotation.mAngleY, data_ov038_021432cc[mFacing], 0x10, 0x400);
@@ -271,7 +271,7 @@ ProcessKindRecord gCrowRecord = {{CreateCrow, 0x94, 0xac}, LoadCrowFiles};
 
 void Crow::ReactToStomp() {
     mFacing = mContactSide;
-    StartDefeatedFlight(data_ov000_020c4ec4[mFacing] << 11, 0, -0x300, 0);
+    StartDefeatedFlight(gSignByDirection[mFacing] << 11, 0, -0x300, 0);
 }
 
 const s32 data_ov038_021432d8[2] = {0x2000, -0x2000};

@@ -61,7 +61,7 @@ s32 BombMenbo::TryInitOnCreate() {
     mScale.z = 0xa3c;
     mFacing = GetNearestHorizontalSignBit(this, &mPos);
     mRotation.mAngleY = data_ov000_020c4ec8[mFacing];
-    mPos.y = data_ov000_020cae0c[gCurrentSlot];
+    mPos.y = gSurfaceHeights[gCurrentSlot];
     mCollider.SetupCollider(this, &data_ov035_02143a1c, 0);
     mCollider.AddToColliderList();
     mCenterOffset.x = 0;
@@ -116,7 +116,7 @@ s32 BombMenbo::DrawObject() {
 }
 
 BOOL BombMenbo::AdvanceNormalState() {
-    mPos.y = data_ov000_020cae0c[gCurrentSlot];
+    mPos.y = gSurfaceHeights[gCurrentSlot];
     AdvanceCurrentFunc();
     s32 v = mUnk_4a4.y + 0x4000;
     mCollider.mParams.mOffsetX = mUnk_4a4.x;
@@ -145,7 +145,7 @@ BOOL BombMenbo::func_ov035_02142944() {
         mBombMenboNsbmdAndNsbca.StartAnimation(0, 0x40000000, 0x1000, 0);
         mBombMenboNsbmdAndNsbca.mFrameIndexCounter.mFramePosition = 0;
         if (b > 0) {
-            mVelocity.x = data_ov000_020c4ec4[mFacing] << 13;
+            mVelocity.x = gSignByDirection[mFacing] << 13;
             mSpeedPerCall = 0x80;
         } else if (v4 != 0) {
             s32 t = data_ov035_02143a08[mFacing];

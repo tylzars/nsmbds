@@ -419,16 +419,16 @@ s32 KillerCannon::TryInitOnCreate() {
     }
     mPendingReactions = mPendingReactions & ~6;
     mPos.y = mPos.y - 0x1000;
-    func_0205a2d8(mBodyNsbmd.mModelResource, 1, 128);
-    func_0205a2d8(mBodyNsbmd.mModelResource, 1, 1024);
+    CombineOrClearAllMaterialFlags(mBodyNsbmd.mModelResource, 1, 128);
+    CombineOrClearAllMaterialFlags(mBodyNsbmd.mModelResource, 1, 1024);
     if (mKind != 0) {
-        func_0205a2d8(mIKillerHoudaiNsbmd.mModelResource, 1, 128);
-        func_0205a2d8(mIKillerHoudaiNsbmd.mModelResource, 1, 1024);
-        func_0205a2d8(mIKillerAshibaNsbmd.mModelResource, 1, 128);
-        func_0205a2d8(mIKillerAshibaNsbmd.mModelResource, 1, 1024);
+        CombineOrClearAllMaterialFlags(mIKillerHoudaiNsbmd.mModelResource, 1, 128);
+        CombineOrClearAllMaterialFlags(mIKillerHoudaiNsbmd.mModelResource, 1, 1024);
+        CombineOrClearAllMaterialFlags(mIKillerAshibaNsbmd.mModelResource, 1, 128);
+        CombineOrClearAllMaterialFlags(mIKillerAshibaNsbmd.mModelResource, 1, 1024);
     } else {
-        func_0205a2d8(mMagnumBatteryNsbmdAndNsbca.mModelResource, 1, 128);
-        func_0205a2d8(mMagnumBatteryNsbmdAndNsbca.mModelResource, 1, 1024);
+        CombineOrClearAllMaterialFlags(mMagnumBatteryNsbmdAndNsbca.mModelResource, 1, 128);
+        CombineOrClearAllMaterialFlags(mMagnumBatteryNsbmdAndNsbca.mModelResource, 1, 1024);
         mMagnumBatteryNsbmdAndNsbca.StartAnimation(0, 0x40000000, 0x1000, 0);
     }
     u32 param = mUnk_08;

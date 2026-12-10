@@ -13,7 +13,7 @@
 #include "code_0205d1b0.h"
 #include "code_0206054c.h"
 
-void SPLManager_Draw(Unk0204f4e0M *mgr, MtxFx43 *viewMatrix) {
+void SPLManager_Draw(SPLManager *mgr, MtxFx43 *viewMatrix) {
     ParticleEmitter *n;
 
     reg_G3X_DISP3DCNT = (reg_G3X_DISP3DCNT & ~0x3000) | 8;
@@ -45,7 +45,7 @@ void SPLManager_Draw(Unk0204f4e0M *mgr, MtxFx43 *viewMatrix) {
     }
 }
 
-ParticleEmitter *SPLManager_CreateEmitter(Unk0204f4e0M *mgr, s32 resourceId, Vec3 *pos) {
+ParticleEmitter *SPLManager_CreateEmitter(SPLManager *mgr, s32 resourceId, Vec3 *pos) {
     ParticleEmitter *n = 0;
 
     if (mgr->mUnk_10.mUnk_00 != 0) {
@@ -59,7 +59,7 @@ ParticleEmitter *SPLManager_CreateEmitter(Unk0204f4e0M *mgr, s32 resourceId, Vec
     return n;
 }
 
-ParticleEmitter *SPLManager_CreateEmitterWithCallback(Unk0204f4e0M *mgr, s32 resourceId, Vec3 *pos, void *param,
+ParticleEmitter *SPLManager_CreateEmitterWithCallback(SPLManager *mgr, s32 resourceId, Vec3 *pos, void *param,
                                                       void (*initCallback)(ParticleEmitter *, void *)) {
     ParticleEmitter *n = 0;
 
@@ -77,7 +77,7 @@ ParticleEmitter *SPLManager_CreateEmitterWithCallback(Unk0204f4e0M *mgr, s32 res
     return n;
 }
 
-void func_0204f324(Unk0204f4e0M *a, ParticleEmitter *b) {
+void func_0204f324(SPLManager *a, ParticleEmitter *b) {
     func_0204fd18(a, b, &a->mUnk_1c);
 }
 

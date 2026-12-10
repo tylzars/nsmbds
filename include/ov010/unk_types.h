@@ -135,7 +135,7 @@ public:
 };
 
 class Transient;
-typedef void (Transient::*Unk020e6334Fn)();
+typedef void (Transient::*TransientFn)();
 
 #define TRANSIENT_KIND_LIVE_THROTTLED_PARTS 22
 class Transient {
@@ -165,7 +165,7 @@ public:
     void AdvanceCurrentFunc();
     void Draw();
     void ClearPresent();
-    void SetCurrentFunc(Unk020e6334Fn a);
+    void SetCurrentFunc(TransientFn a);
     BOOL SetupAtPosition(s32 a, Vector *b, u32 c, s16 d, s8 e, u32 f);
     void AdvanceScatteredParts();
     void DrawScatteredParts();
@@ -187,8 +187,8 @@ public:
     void UpdatePos();
     void DrawWithKindModelInPool();
 
-    /* 04 */ Unk020e6334Fn mDrawFunc;
-    /* 0c */ Unk020e6334Fn mCurrentFunc;
+    /* 04 */ TransientFn mDrawFunc;
+    /* 0c */ TransientFn mCurrentFunc;
     /* 14 */ EntryTableAnimation mEntryTable;
     /* 2c */ Vector mPos;
     /* 3c */ Vector mVelocity;
@@ -710,7 +710,7 @@ public:
     void SetupTextureParams();
     BOOL TryLocateTextureById(u32 a);
 
-    /* 00 */ UnkStruct_02018b68 mTextureParts;
+    /* 00 */ TextureHolder mTextureParts;
     /* 08 */ TextureParams mFirstTextureParams;
     /* 10 */ TextureParams mMiddleTextureParams;
     /* 18 */ TextureParams mLastTextureParams;

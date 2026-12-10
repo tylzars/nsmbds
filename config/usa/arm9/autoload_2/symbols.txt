@@ -36,8 +36,8 @@ _ZN10TouchPoint17ComputeDifferenceEPS_ kind:function(arm,size=0x30) addr:0x02044
 _Z18AdvanceRandomStatePj kind:function(arm,size=0x2c) addr:0x020442b0
 ComputeLowEntropySeed kind:function(thumb,size=0x2a) addr:0x020442dc
 SetRandomSeed kind:function(thumb,size=0x4) addr:0x02044308
-func_0204430c kind:function(arm,size=0x4c) addr:0x0204430c
-func_02044358 kind:function(arm,size=0x50) addr:0x02044358
+ReleaseFileReference kind:function(arm,size=0x4c) addr:0x0204430c
+AcquireFileReference kind:function(arm,size=0x50) addr:0x02044358
 func_020443a8 kind:function(arm,size=0x2c) addr:0x020443a8
 func_020443d4 kind:function(arm,size=0x44) addr:0x020443d4
 func_02044418 kind:function(arm,size=0x18) addr:0x02044418
@@ -51,9 +51,9 @@ WriteRotationMatrixY kind:function(arm,size=0x40) addr:0x020446f4
 WriteRotationMatrixX kind:function(arm,size=0x40) addr:0x02044734
 func_02044774 kind:function(arm,size=0xa0) addr:0x02044774
 func_02044814 kind:function(arm,size=0x48) addr:0x02044814
-func_0204485c kind:function(arm,size=0x2c) addr:0x0204485c
+ConcatRotationMatrixZ kind:function(arm,size=0x2c) addr:0x0204485c
 func_02044888 kind:function(arm,size=0x2c) addr:0x02044888
-func_020448b4 kind:function(arm,size=0x2c) addr:0x020448b4
+ConcatRotationMatrixX kind:function(arm,size=0x2c) addr:0x020448b4
 ConcatRotationsYXZ kind:function(arm,size=0x8c) addr:0x020448e0
 ConcatRotationsZYX kind:function(arm,size=0x8c) addr:0x0204496c
 func_020449f8 kind:function(arm,size=0x2c) addr:0x020449f8
@@ -636,7 +636,7 @@ NNS_G3dMdlSetMdlEmi kind:function(arm,size=0x44) addr:0x0205a1a4
 NNS_G3dMdlSetMdlAmb kind:function(arm,size=0x44) addr:0x0205a1e8
 NNS_G3dMdlSetMdlDiff kind:function(arm,size=0x44) addr:0x0205a22c
 func_0205a270 kind:function(arm,size=0x68) addr:0x0205a270
-func_0205a2d8 kind:function(arm,size=0x68) addr:0x0205a2d8
+CombineOrClearAllMaterialFlags kind:function(arm,size=0x68) addr:0x0205a2d8
 NNS_G3dGetTex kind:function(arm,size=0x40) addr:0x0205a340
 NNS_G3dGetMdlSet kind:function(arm,size=0x10) addr:0x0205a380
 NNS_G3dGetResDictIdxByName kind:function(arm,size=0x154) addr:0x0205a390
@@ -1718,7 +1718,7 @@ SwiCloseFile kind:function(arm,size=0x8) addr:0x0207e74c
 SwiWriteBytes kind:function(arm,size=0x34) addr:0x0207e754
 SwiReadBytes kind:function(arm,size=0x60) addr:0x0207e788
 func_0207e7e8 kind:function(arm,size=0x98) addr:0x0207e7e8
-func_0207e880 kind:function(arm,size=0x98) addr:0x0207e880
+ReadSignedVariableLengthValue kind:function(arm,size=0x98) addr:0x0207e880
 __end__catch kind:function(arm,size=0x3c) addr:0x0207e918
 func_0207e954 kind:function(arm,size=0xe0) addr:0x0207e954
 func_0207ea34 kind:function(arm,size=0x68) addr:0x0207ea34
@@ -1837,7 +1837,7 @@ data_020855f8 kind:data(any) addr:0x020855f8
 data_02085618 kind:data(word[8]) addr:0x02085618
 data_02085638 kind:data(word[54]) addr:0x02085638
 data_02085710 kind:data(byte[2]) addr:0x02085710
-data_02085714 kind:data(word) addr:0x02085714
+GXi_DmaId kind:data(word) addr:0x02085714
 OSi_ConsoleTypeCache kind:data(word) addr:0x02085718
 data_0208571c kind:data(byte[2]) addr:0x0208571c
 data_02085720 kind:data(word) addr:0x02085720

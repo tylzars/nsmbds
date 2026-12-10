@@ -129,8 +129,8 @@ s32 WaterlandUzu::TryInitOnCreate() {
 s32 WaterlandUzu::DrawObject() {
     func_02044814(&data_0208b6e8, mPos.x, mPos.y, mPos.z);
     func_02044888(&data_0208b6e8, mRotation.mAngleY);
-    func_020448b4(&data_0208b6e8, mRotation.mAngleX + 0x800);
-    func_0204485c(&data_0208b6e8, mRotation.mAngleZ);
+    ConcatRotationMatrixX(&data_0208b6e8, mRotation.mAngleX + 0x800);
+    ConcatRotationMatrixZ(&data_0208b6e8, mRotation.mAngleZ);
     mWaterlandUzuNsbmdAndNsbca.mDrawMatrix = data_0208b6e8;
     mWaterlandUzuNsbmdAndNsbca.DrawWithScale(&mScale);
     return TRUE;

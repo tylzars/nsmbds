@@ -59,8 +59,8 @@ public:
 
     /* 04 */ LoadedFile *mFirstResourceFile;
     /* 08 */ LoadedFile *mSecondResourceFile;
-    /* 0c */ Unk0204f4e0M *mFirstEmitterManager;
-    /* 10 */ Unk0204f4e0M *mSecondEmitterManager;
+    /* 0c */ SPLManager *mFirstEmitterManager;
+    /* 10 */ SPLManager *mSecondEmitterManager;
     /* 14 */ EmitterEntryTable mEntryTable;
     /* 75c */ Unk02021eb8 mUnk_75c;
     /* 768 */ u32 mUnk_768;

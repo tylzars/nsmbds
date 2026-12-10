@@ -110,7 +110,7 @@ s32 SaggingRope::DrawObject() {
     mRopeEndNsbmd.mDrawMatrix = data_0208b6e8;
     mRopeEndNsbmd.DrawWithScale(&mScale);
     NNS_G3dGeFlushBuffer();
-    G3_LoadMtx43(&data_02085b20);
+    G3_LoadMtx43(&gViewMatrix);
     drawPos.x = mPos.x;
     drawPos.y = mPos.y;
     drawPos.z = mPos.z;

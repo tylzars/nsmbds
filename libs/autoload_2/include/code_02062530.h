@@ -2,7 +2,7 @@
 
 #include "types.h"
 
-extern u32 data_02085714;
+extern u32 GXi_DmaId;
 
 #ifdef __cplusplus
 extern "C" {

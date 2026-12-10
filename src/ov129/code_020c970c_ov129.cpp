@@ -1091,7 +1091,7 @@ void UnkStruct_020c970c::StartFinalRankMessage() {
         }
     }
     if (isAllEqual) {
-        func_ov129_020b91cc(12);
+        StartLiveSceneState(12);
     } else {
         s32 messageIndex = 13;
         for (s32 i = 0; i < 4; i++) {
@@ -1101,7 +1101,7 @@ void UnkStruct_020c970c::StartFinalRankMessage() {
                 }
             }
         }
-        func_ov129_020b91cc(messageIndex);
+        StartLiveSceneState(messageIndex);
         if (messageIndex == 13) {
             mDealer.StartWin();
         } else {

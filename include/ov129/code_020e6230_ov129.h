@@ -87,7 +87,7 @@ struct MultiFindCircleWindow {
     /* 0a */ u8 pad_0a[0xa];
 };
 
-class MultiFindScene : public UnkStruct_020b9698 {
+class MultiFindScene : public LiveScene {
 public:
     MultiFindScene() {}
     virtual ~MultiFindScene();

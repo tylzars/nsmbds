@@ -79,7 +79,7 @@ void MultiTokenScene::ProcessDeleteResult(s32 a) {
         func_02044a50(mStrokeMap);
         func_02044a50(mInkMap);
     }
-    UnkStruct_020b9698::ProcessDeleteResult(a);
+    LiveScene::ProcessDeleteResult(a);
 }
 
 s32 MultiTokenScene::TryInitOnCreate() {
@@ -201,9 +201,9 @@ s32 MultiTokenScene::AdvanceOnExecute() {
             }
             if (mEndTimer == 0) {
                 if (mIsFailureAtViewTop == 1) {
-                    func_ov129_020b91cc(9);
+                    StartLiveSceneState(9);
                 } else {
-                    func_ov129_020b91cc(11);
+                    StartLiveSceneState(11);
                 }
                 mState = TOKEN_SCENE_STATE_COUNT_DOWN_AFTER_END;
             }

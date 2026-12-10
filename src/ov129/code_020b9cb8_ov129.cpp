@@ -74,7 +74,7 @@ void MultiCameraScene::ClearMainOamOnly() {
 }
 
 s32 MultiCameraScene::TryPassCreateGate() {
-    if (!UnkStruct_020b9698::TryPassCreateGate()) {
+    if (!LiveScene::TryPassCreateGate()) {
         return 0;
     }
     mUnk_efc = 0;
@@ -86,11 +86,11 @@ void MultiCameraScene::ProcessCreateResult(s32 a) {
         mEmitterManagers.InitEmitterManagers(0);
     }
     mIsSubDispBitCleared = 0;
-    UnkStruct_020b9698::ProcessCreateResult(a);
+    LiveScene::ProcessCreateResult(a);
 }
 
 s32 MultiCameraScene::TryPassExecuteGate() {
-    if (!UnkStruct_020b9698::TryPassExecuteGate()) {
+    if (!LiveScene::TryPassExecuteGate()) {
         return 0;
     }
     if (data_0208b668 & 1) {
@@ -100,7 +100,7 @@ s32 MultiCameraScene::TryPassExecuteGate() {
 }
 
 s32 MultiCameraScene::TryPassDrawGate() {
-    if (!UnkStruct_020b9698::TryPassDrawGate()) {
+    if (!LiveScene::TryPassDrawGate()) {
         return 0;
     }
     func_02022be4();
@@ -128,11 +128,11 @@ void MultiCameraScene::ProcessDeleteResult(s32 a) {
         FreeBlockIfNotNull(gObjPlttFile);
     }
     data_ov130_0213ace0 = 0;
-    UnkStruct_020b9698::ProcessDeleteResult(a);
+    LiveScene::ProcessDeleteResult(a);
 }
 
 s32 MultiCameraScene::TryContinueVBlankWrite() {
-    if (!UnkStruct_020b9698::TryContinueVBlankWrite()) {
+    if (!LiveScene::TryContinueVBlankWrite()) {
         return 0;
     }
     if (GetOpenCount() == 0) {
@@ -165,7 +165,7 @@ s32 MultiCameraScene::TryContinueVBlankWrite() {
 }
 
 s32 MultiCameraScene::UpdateOnVBlank() {
-    return UnkStruct_020b9698::UpdateOnVBlank() != 0;
+    return LiveScene::UpdateOnVBlank() != 0;
 }
 
 s32 MultiCameraScene::GetScreenMode() {

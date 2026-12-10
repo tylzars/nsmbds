@@ -13,7 +13,7 @@ BOOL UnkStruct_021270c8::AdvanceNormalState() {
 
 s32 UnkStruct_021270c8::DrawObject() {
     NNS_G3dGeFlushBuffer();
-    G3_LoadMtx43(&data_02085b20);
+    G3_LoadMtx43(&gViewMatrix);
     Vector drawPos(mPos);
     drawPos.x += mDrawOffsetX;
     drawPos.z += 0x1000;

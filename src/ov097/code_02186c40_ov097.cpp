@@ -225,7 +225,7 @@ s32 HeightBumpSurface::DrawObject() {
     NNS_G3dGeFlushBuffer();
     Vector drawPos(mPos);
     CallWrapPositionFunc(&drawPos, NULL, 1);
-    G3_LoadMtx43(&data_02085b20);
+    G3_LoadMtx43(&gViewMatrix);
     mHeightBand.DrawWithHeights(&drawPos, mColumnHeights, mColumnCount, mLeftX, !isBumpActive);
     if (gWrapLevel == 1) {
         if ((drawPos.x >> 19) != 0) {
@@ -233,7 +233,7 @@ s32 HeightBumpSurface::DrawObject() {
         } else {
             drawPos.x += 0x100000;
         }
-        G3_LoadMtx43(&data_02085b20);
+        G3_LoadMtx43(&gViewMatrix);
         mHeightBand.DrawWithHeights(&drawPos, mColumnHeights, mColumnCount, mLeftX, !isBumpActive);
     }
     return TRUE;

@@ -224,11 +224,11 @@ void func_02022be4(void) {
     if (gEmitterManagers == NULL) {
         return;
     }
-    SPLManager_Draw(gEmitterManagers->mFirstEmitterManager, &data_02085b20);
+    SPLManager_Draw(gEmitterManagers->mFirstEmitterManager, &gViewMatrix);
     if (gEmitterManagers->mSecondEmitterManager == NULL) {
         return;
     }
-    SPLManager_Draw(gEmitterManagers->mSecondEmitterManager, &data_02085b20);
+    SPLManager_Draw(gEmitterManagers->mSecondEmitterManager, &gViewMatrix);
 }
 
 ParticleEmitter *CreateEmitterAt(u32 a, Vector *b) {
@@ -332,7 +332,7 @@ u32 KeepOrAddEmitterEntry(u32 handle, u32 emitterIndex, const Vector &position, 
 }
 
 u32 KeepOrCreateSecondEmitterEntry(u32 a, u32 b, Vector &c, const s16 *d, const s32 *e, const s16 *f, s32 *g) {
-    Unk0204f4e0M *m = gEmitterManagers->mSecondEmitterManager;
+    SPLManager *m = gEmitterManagers->mSecondEmitterManager;
     u32 r;
 
     if (m == NULL) {
@@ -576,7 +576,7 @@ void *CreateSecondEmitterAt(u32 a, Vector &b) {
 }
 
 void *func_020220d8(u32 a, Vector &b, void *c) {
-    Unk0204f4e0M *m = gEmitterManagers->mSecondEmitterManager;
+    SPLManager *m = gEmitterManagers->mSecondEmitterManager;
     void *r;
 
     if (m == NULL) {
@@ -616,7 +616,7 @@ BOOL TryStopEmitByHandle(u32 handle) {
 
 BOOL TryStopEmitInSecondManager(u32 handle) {
     BOOL result;
-    Unk0204f4e0M *m = gEmitterManagers->mSecondEmitterManager;
+    SPLManager *m = gEmitterManagers->mSecondEmitterManager;
 
     if (m == NULL) {
         return FALSE;
@@ -764,7 +764,7 @@ s32 *GetEmitterKeeper(void) {
 
 s32 CreateEmitterEntry(EmitterEntry *a, u32 b, u32 c, s32 *d, const s16 *e, const s32 *f, const s16 *g,
                        EmitterKeeper *h) {
-    Unk0204f4e0M *x = gActiveEmitterManager;
+    SPLManager *x = gActiveEmitterManager;
     Unk0204f4e0R *p = x->mUnk_28[c].mUnk_00;
     p->mUnk_00.mUnk_b14 = 0;
     a->mEmitter = SPLManager_CreateEmitter(x, c, (Vec3 *) d);
@@ -918,7 +918,7 @@ u16 gSecondMaxParticles;
 u32 gEmitterPoolCursor;
 u32 gEmitterPoolEnd;
 LoadedFile *data_0208b518;
-Unk0204f4e0M *gActiveEmitterManager;
+SPLManager *gActiveEmitterManager;
 Unk02021d78C *gEmitterManagers;
 LoadedFile *gEmitterResourceFile;
 u32 *gEmitterPool;

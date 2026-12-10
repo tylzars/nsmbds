@@ -315,10 +315,10 @@ void DrawSelectionRows(void) {
     }
     f = gSelectedRow != 0;
     firstRowOffsetX = gFirstRowOffsetX;
-    func_0200419c(2, data_ov054_0216e3cc, 0, f, 0, 0, 0, 0, 0, firstRowOffsetX, 0);
-    func_0200419c(gFirstRowValuePosIndices[gFirstRowValue], gFirstRowValueOamEntries[gFirstRowValue], 0, f, 0, 0, 0, 0,
-                  0, firstRowOffsetX, 0);
-    func_0200419c(0, data_ov054_0216e5c4, 0, f, 0, 0, 0, 0, 0, firstRowOffsetX, 0);
+    AddSubOamEntriesAtEntryPos(2, data_ov054_0216e3cc, 0, f, 0, 0, 0, 0, 0, firstRowOffsetX, 0);
+    AddSubOamEntriesAtEntryPos(gFirstRowValuePosIndices[gFirstRowValue], gFirstRowValueOamEntries[gFirstRowValue], 0, f,
+                               0, 0, 0, 0, 0, firstRowOffsetX, 0);
+    AddSubOamEntriesAtEntryPos(0, data_ov054_0216e5c4, 0, f, 0, 0, 0, 0, 0, firstRowOffsetX, 0);
     for (i = 0; i < 2; i++) {
         if ((i == 0 && touchedRect == 2) || (i == 1 && touchedRect == 3) ||
             (gSelectedRow == 0 && ((i == 0 && (data_02087650[data_02087634].mDownBits & 0x20) != 0) ||
@@ -329,7 +329,8 @@ void DrawSelectionRows(void) {
         } else {
             e = 2;
         }
-        func_0200419c(gFirstRowPairPosIndices[i], gRowPairOamEntries[i], 0, e, 0, 0, 0, 0, 0, firstRowOffsetX, 0);
+        AddSubOamEntriesAtEntryPos(gFirstRowPairPosIndices[i], gRowPairOamEntries[i], 0, e, 0, 0, 0, 0, 0,
+                                   firstRowOffsetX, 0);
     }
     secondRowOffsetX = gFirstRowOffsetX + gSecondRowExtraOffsetX;
     if (gSecondRowValue == 1) {
@@ -345,16 +346,16 @@ void DrawSelectionRows(void) {
             e = 0;
         }
     }
-    func_0200419c(9, data_ov054_0216e40c, 0, e, 0, 0, 0, 0, 0, secondRowOffsetX, 0);
+    AddSubOamEntriesAtEntryPos(9, data_ov054_0216e40c, 0, e, 0, 0, 0, 0, 0, secondRowOffsetX, 0);
     f = gSelectedRow != 1;
-    func_0200419c(6, data_ov054_0216e49c, 0, f, 0, 0, 0, 0, 0, secondRowOffsetX, 0);
+    AddSubOamEntriesAtEntryPos(6, data_ov054_0216e49c, 0, f, 0, 0, 0, 0, 0, secondRowOffsetX, 0);
     for (i = 0; i < 2; i++) {
-        func_0200419c(gSecondRowValuePairPosIndices[gSecondRowValue][i], gSecondRowValuePairOamEntries[i], 0, f, 0, 0,
-                      0, 0, 0, secondRowOffsetX, 0);
+        AddSubOamEntriesAtEntryPos(gSecondRowValuePairPosIndices[gSecondRowValue][i], gSecondRowValuePairOamEntries[i],
+                                   0, f, 0, 0, 0, 0, 0, secondRowOffsetX, 0);
     }
-    func_0200419c(gSecondRowValuePosIndices[gSecondRowValue], gSecondRowValueOamEntries[gSecondRowValue], 0, f, 0, 0, 0,
-                  0, 0, secondRowOffsetX, 0);
-    func_0200419c(1, data_ov054_0216e674, 0, f, 0, 0, 0, 0, 0, secondRowOffsetX, 0);
+    AddSubOamEntriesAtEntryPos(gSecondRowValuePosIndices[gSecondRowValue], gSecondRowValueOamEntries[gSecondRowValue],
+                               0, f, 0, 0, 0, 0, 0, secondRowOffsetX, 0);
+    AddSubOamEntriesAtEntryPos(1, data_ov054_0216e674, 0, f, 0, 0, 0, 0, 0, secondRowOffsetX, 0);
     for (i = 0; i < 2; i++) {
         if ((i == 0 && touchedRect == 4) || (i == 1 && touchedRect == 5) ||
             (gSelectedRow == 1 && ((i == 0 && (data_02087650[data_02087634].mDownBits & 0x20) != 0) ||
@@ -365,7 +366,8 @@ void DrawSelectionRows(void) {
         } else {
             e = 2;
         }
-        func_0200419c(gSecondRowPairPosIndices[i], gRowPairOamEntries[i], 0, e, 0, 0, 0, 0, 0, secondRowOffsetX, 0);
+        AddSubOamEntriesAtEntryPos(gSecondRowPairPosIndices[i], gRowPairOamEntries[i], 0, e, 0, 0, 0, 0, 0,
+                                   secondRowOffsetX, 0);
     }
     if (gSelectedRow == 2) {
         if ((u8) (gSelectionScreenState + 251) <= 1) {
@@ -377,6 +379,6 @@ void DrawSelectionRows(void) {
         e = 1;
     }
     thirdRowOffset = gThirdRowOffset;
-    func_0200419c(0x12, data_ov054_0216e4cc, 0, e, 0, 0, 0, 0, 0, thirdRowOffset,
-                  gThirdRowExtraOffsetY + thirdRowOffset);
+    AddSubOamEntriesAtEntryPos(0x12, data_ov054_0216e4cc, 0, e, 0, 0, 0, 0, 0, thirdRowOffset,
+                               gThirdRowExtraOffsetY + thirdRowOffset);
 }

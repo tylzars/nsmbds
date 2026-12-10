@@ -3,8 +3,7 @@
 #include "types.h"
 
 class TileMapView;
-typedef void (TileMapView::*Unk020c356cFn)();
-
+typedef void (TileMapView::*TileMapViewVoidNoArgFn)();
 
 extern u16 data_ov000_020c7570[];
 extern u16 data_ov000_020c7374[];

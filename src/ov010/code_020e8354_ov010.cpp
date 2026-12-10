@@ -37,8 +37,8 @@ s32 FourthKindModel::TryCreateModel() {
         if (mModelRender.InitModelRenderObject(modelFile, 0, 0) != 0) {
             return 1;
         }
-        func_0205a2d8(mModelRender.mModelResource, 1, 0x80);
-        func_0205a2d8(mModelRender.mModelResource, 1, 0x400);
+        CombineOrClearAllMaterialFlags(mModelRender.mModelResource, 1, 0x80);
+        CombineOrClearAllMaterialFlags(mModelRender.mModelResource, 1, 0x400);
     }
     return 0;
 }
@@ -54,9 +54,9 @@ void FourthKindModel::DrawProjectileModel(s32 projectileAddress) {
     CallWrapPositionFunc(&drawPos, &drawRotation, 1);
     func_02044814(&data_0208b6e8, drawPos.x, drawPos.y, drawPos.z);
     func_02044888(&data_0208b6e8, drawRotation.mAngleY);
-    func_020448b4(&data_0208b6e8, drawRotation.mAngleX);
+    ConcatRotationMatrixX(&data_0208b6e8, drawRotation.mAngleX);
     ConcatTranslationMatrix(&data_0208b6e8, 0, 0, 0);
-    func_0204485c(&data_0208b6e8, drawRotation.mAngleZ);
+    ConcatRotationMatrixZ(&data_0208b6e8, drawRotation.mAngleZ);
     ConcatTranslationMatrix(&data_0208b6e8, 0, 0, 0);
     mModelRender.mDrawMatrix = data_0208b6e8;
     mModelRender.DrawWithScale(func_ov010_020e8168_inline(&projectile->mScale));

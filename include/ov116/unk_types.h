@@ -28,7 +28,7 @@ extern const s32 data_ov116_0218ef70[7];
 extern const TileBoundsRecord gMominokiTopBounds;
 extern const ColliderParams gMominokiColliderParams;
 
-class SurfaceDrawer : public UnkStruct_02018b68 {
+class SurfaceDrawer : public TextureHolder {
 public:
     void DrawSurface(Vector *a, PlaneVector *b, PlaneVector *c, PlaneVector *d);
     void InitTextureParams();
@@ -60,7 +60,7 @@ public:
     void InitSegments();
     void InitPoints();
 
-    /* 3f4 */ UnkStruct_02018b68 mDrawer;
+    /* 3f4 */ TextureHolder mDrawer;
     /* 3fc */ TextureParams mUnk_3fc;
     /* 404 */ TextureParams mUnk_404;
     /* 40c */ TextureParams mUnk_40c;

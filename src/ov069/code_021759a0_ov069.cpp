@@ -917,10 +917,10 @@ s32 Gorem::TryInitOnCreate() {
     if (TryCreateFittedHeap(0xc0, data_0208b720) == 0) {
         return FALSE;
     }
-    func_0205a2d8(mModel.mModelResource, 1, 0x80);
-    func_0205a2d8(mModel.mModelResource, 1, 0x400);
-    func_0205a2d8(mGoremHead1Nsbmd.mModelResource, 1, 0x80);
-    func_0205a2d8(mGoremHead1Nsbmd.mModelResource, 1, 0x400);
+    CombineOrClearAllMaterialFlags(mModel.mModelResource, 1, 0x80);
+    CombineOrClearAllMaterialFlags(mModel.mModelResource, 1, 0x400);
+    CombineOrClearAllMaterialFlags(mGoremHead1Nsbmd.mModelResource, 1, 0x80);
+    CombineOrClearAllMaterialFlags(mGoremHead1Nsbmd.mModelResource, 1, 0x400);
     mScale.x = 0x1000;
     mScale.y = 0x1000;
     mScale.z = 0x1000;
@@ -1063,8 +1063,8 @@ void Gorem::RefreshNodePositionsAfterDraw() {
         while (v2 < mHeadsRemaining) {
             func_02044814(&data_0208b6e8, v1.x, v1.y, v1.z);
             func_02044888(&data_0208b6e8, mRotation.mAngleY);
-            func_020448b4(&data_0208b6e8, mRotation.mAngleX);
-            func_0204485c(&data_0208b6e8, mRotation.mAngleZ);
+            ConcatRotationMatrixX(&data_0208b6e8, mRotation.mAngleX);
+            ConcatRotationMatrixZ(&data_0208b6e8, mRotation.mAngleZ);
             mGoremHead1Nsbmd.mDrawMatrix = data_0208b6e8;
             mGoremHead1Nsbmd.DrawWithScale(&mScale);
             v1.y += 0x10000;

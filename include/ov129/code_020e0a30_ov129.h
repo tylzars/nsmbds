@@ -106,7 +106,7 @@ public:
     /* 24 */ PlaneVector mTargetPos;
 };
 
-class MultiChainScene : public UnkStruct_020b9698 {
+class MultiChainScene : public LiveScene {
 public:
     MultiChainScene() {}
     virtual ~MultiChainScene();

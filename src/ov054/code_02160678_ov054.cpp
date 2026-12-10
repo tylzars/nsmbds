@@ -220,7 +220,7 @@ void ThreePartCurveBand::FlushAndDraw(Vector *pos, s32 totalLength, s32 pointCou
     RefreshExtendedLengths(pointCount);
     PlaneVector *pointsEnd = RefreshExtendedPoints(pointCount);
     NNS_G3dGeFlushBuffer();
-    G3_LoadMtx43(&data_02085b20);
+    G3_LoadMtx43(&gViewMatrix);
     BuildPointsAndDraw(pos, mExtendedPoints, pointsEnd, &mLeadingExtendedLength, mBandPoints, totalLength);
 }
 
@@ -265,7 +265,7 @@ void CurveBand::FlushAndDraw(Vector *pos, s32 pointCount) {
     RefreshExtendedLengths(pointCount);
     PlaneVector *pointsEnd = RefreshExtendedPoints(pointCount);
     NNS_G3dGeFlushBuffer();
-    G3_LoadMtx43(&data_02085b20);
+    G3_LoadMtx43(&gViewMatrix);
     BuildPointsAndDraw(pos, mExtendedPoints, pointsEnd, &mLeadingExtendedLength, mBandPoints, 0);
 }
 

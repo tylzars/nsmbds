@@ -118,7 +118,7 @@ BOOL Bakudan::AdvanceFallWithRipple(s32 a) {
     } else if (mCurrentFuncStep != -1) {
         func_ov035_02143484();
         AdvancePositionByAngle();
-        s32 v = data_ov000_020cae0c[gCurrentSlot];
+        s32 v = gSurfaceHeights[gCurrentSlot];
         if (mPos.y <= v) {
             Vector b;
             if (mUnk_4cd == 0) {
@@ -188,7 +188,7 @@ s32 Bakudan::TryInitOnCreate() {
     mScale.z = 0x1000;
     StartSoundId(SE_EMY_MENBO_SHOOT, &mPos);
     mMainTileContact.SetBoundsFromObject(this, &data_ov035_02143a38, 0, 0, 0);
-    mUnk_4c4 = data_ov000_020cae0c[gCurrentSlot];
+    mUnk_4c4 = gSurfaceHeights[gCurrentSlot];
     mCollider.SetupCollider(this, &data_ov035_02143a48, 0);
     mCollider.AddToColliderList();
     mEndBoundsSize.mX = 0x10;
@@ -204,7 +204,7 @@ s32 Bakudan::TryInitOnCreate() {
 BOOL Bakudan::AdvanceNormalState() {
     AdvanceCurrentFunc(0);
     RequestEndIfOutOfBounds(0);
-    mUnk_4c4 = data_ov000_020cae0c[gCurrentSlot];
+    mUnk_4c4 = gSurfaceHeights[gCurrentSlot];
     return TRUE;
 }
 

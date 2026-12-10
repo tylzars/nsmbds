@@ -91,15 +91,15 @@ const s32 data_ov128_020fb9e8[2] = {-0x50, -0x90};
 const s32 gCatcherExitVelocityX[3] = {0x400, -0x400, 0x0};
 const u16 data_ov128_020fba64[8] = {0x10, 0x13, 0x14, 0x13, 0x14, 0x13, 0x10, 0x0};
 const u16 data_ov128_020fba74[8] = {0x10, 0x11, 0x12, 0x11, 0x12, 0x11, 0x10, 0x0};
-static inline Unk020e1544Fn func_ov128_020e4e88_inline();
-static inline Unk020e1544Fn func_ov128_020e56d4_inline();
-static inline Unk020e1544Fn func_ov128_020e5584_inline();
-static inline Unk020e1544Fn func_ov128_020e57f0_inline();
-static inline Unk020e1544Fn func_ov128_020e29d0_inline();
-static inline Unk020e1544Fn func_ov128_020e57d8_inline();
-static inline Unk020e1544Fn func_ov128_020e5478_inline();
+static inline ShotSceneFn func_ov128_020e4e88_inline();
+static inline ShotSceneFn func_ov128_020e56d4_inline();
+static inline ShotSceneFn func_ov128_020e5584_inline();
+static inline ShotSceneFn func_ov128_020e57f0_inline();
+static inline ShotSceneFn func_ov128_020e29d0_inline();
+static inline ShotSceneFn func_ov128_020e57d8_inline();
+static inline ShotSceneFn func_ov128_020e5478_inline();
 
-static inline Unk020e1544Fn func_ov128_020e41f4_inline() {
+static inline ShotSceneFn func_ov128_020e41f4_inline() {
     return &ShotScene::AdvanceTimerThenEnterFromSide;
 }
 
@@ -2165,104 +2165,104 @@ void ShotScene::DrawRunners() {
     }
 }
 
-static inline Unk020e1544Fn func_ov128_020e4de0_inline() {
+static inline ShotSceneFn func_ov128_020e4de0_inline() {
     return &ShotScene::AdvanceUntilGrabbedThenEnterDrag;
 }
 
-static inline Unk020e1544Fn func_ov128_020e2bac_inline() {
+static inline ShotSceneFn func_ov128_020e2bac_inline() {
     return &ShotScene::AdvanceTimerThenFlyToCenter;
 }
 
-static inline Unk020e1544Fn func_ov128_020e2b14_inline() {
+static inline ShotSceneFn func_ov128_020e2b14_inline() {
     return &ShotScene::AdvanceDropCaughtShots;
 }
 
-static inline Unk020e1544Fn func_ov128_020e19f0_inline() {
+static inline ShotSceneFn func_ov128_020e19f0_inline() {
     return &ShotScene::AdvanceRunRight;
 }
 
-static inline Unk020e1544Fn func_ov128_020e1ed4_inline() {
+static inline ShotSceneFn func_ov128_020e1ed4_inline() {
     return &ShotScene::AdvanceStandOrEndPoseImages;
 }
 
-static inline Unk020e1544Fn func_ov128_020e1c60_inline() {
+static inline ShotSceneFn func_ov128_020e1c60_inline() {
     return &ShotScene::AdvanceRunLeft;
 }
 
-static inline Unk020e1544Fn func_ov128_020e51e4_inline() {
+static inline ShotSceneFn func_ov128_020e51e4_inline() {
     return &ShotScene::AdvanceFlightThenEnterFall;
 }
 
-static inline Unk020e1544Fn func_ov128_020e17bc_inline() {
+static inline ShotSceneFn func_ov128_020e17bc_inline() {
     return &ShotScene::EnterRandomEndMove;
 }
 
-Unk020e1544Fn gThrownShotStateAdvanceFuncs[8] = {func_ov128_020e4de0_inline(), func_ov128_020e4e88_inline(),
-                                                 func_ov128_020e51e4_inline(), func_ov128_020e5478_inline(),
-                                                 func_ov128_020e5584_inline(), func_ov128_020e56d4_inline(),
-                                                 func_ov128_020e57d8_inline(), func_ov128_020e57f0_inline()};
+ShotSceneFn gThrownShotStateAdvanceFuncs[8] = {func_ov128_020e4de0_inline(), func_ov128_020e4e88_inline(),
+                                               func_ov128_020e51e4_inline(), func_ov128_020e5478_inline(),
+                                               func_ov128_020e5584_inline(), func_ov128_020e56d4_inline(),
+                                               func_ov128_020e57d8_inline(), func_ov128_020e57f0_inline()};
 
-static inline Unk020e1544Fn func_ov128_020e3a88_inline() {
+static inline ShotSceneFn func_ov128_020e3a88_inline() {
     return &ShotScene::AdvanceRectangleCycle;
 }
 
-static inline Unk020e1544Fn func_ov128_020e2e18_inline() {
+static inline ShotSceneFn func_ov128_020e2e18_inline() {
     return &ShotScene::AdvanceSideToSideUntilAtSavedX;
 }
 
-static inline Unk020e1544Fn func_ov128_020e3e14_inline() {
+static inline ShotSceneFn func_ov128_020e3e14_inline() {
     return &ShotScene::AdvanceSweepBetweenLimits;
 }
 
-static inline Unk020e1544Fn func_ov128_020e3688_inline() {
+static inline ShotSceneFn func_ov128_020e3688_inline() {
     return &ShotScene::AdvanceZigzagSweep;
 }
 
-static inline Unk020e1544Fn func_ov128_020e3274_inline() {
+static inline ShotSceneFn func_ov128_020e3274_inline() {
     return &ShotScene::AdvanceSweepAndMoveToRow;
 }
 
-static inline Unk020e1544Fn func_ov128_020e2f48_inline() {
+static inline ShotSceneFn func_ov128_020e2f48_inline() {
     return &ShotScene::AdvanceFallThenEnterSideToSide;
 }
 
-static inline Unk020e1544Fn func_ov128_020e4e88_inline() {
+static inline ShotSceneFn func_ov128_020e4e88_inline() {
     return &ShotScene::AdvanceDragThenLaunchOnRelease;
 }
 
-static inline Unk020e1544Fn func_ov128_020e31d0_inline() {
+static inline ShotSceneFn func_ov128_020e31d0_inline() {
     return &ShotScene::AdvanceTimerThenResumeMove;
 }
 
-static inline Unk020e1544Fn func_ov128_020e2038_inline() {
+static inline ShotSceneFn func_ov128_020e2038_inline() {
     return &ShotScene::ShowAndEnterStand;
 }
 
-static inline Unk020e1544Fn func_ov128_020e56d4_inline() {
+static inline ShotSceneFn func_ov128_020e56d4_inline() {
     return &ShotScene::AdvanceGroundMoveThenEnterRemove;
 }
 
-static inline Unk020e1544Fn func_ov128_020e5584_inline() {
+static inline ShotSceneFn func_ov128_020e5584_inline() {
     return &ShotScene::AdvanceLandedThenEnterGroundMove;
 }
 
-static inline Unk020e1544Fn func_ov128_020e2d78_inline() {
+static inline ShotSceneFn func_ov128_020e2d78_inline() {
     return &ShotScene::AdvanceTimerThenRiseToSavedY;
 }
 
-static inline Unk020e1544Fn func_ov128_020e4050_inline() {
+static inline ShotSceneFn func_ov128_020e4050_inline() {
     return &ShotScene::AdvanceDescentThenEnterLayoutMove;
 }
 
-static inline Unk020e1544Fn func_ov128_020e3978_inline() {
+static inline ShotSceneFn func_ov128_020e3978_inline() {
     return &ShotScene::AdvanceOrbit;
 }
 
-static inline Unk020e1544Fn func_ov128_020e3048_inline() {
+static inline ShotSceneFn func_ov128_020e3048_inline() {
     return &ShotScene::AdvanceLowerThenEnterRise;
 }
 
-Unk020e1544Fn gCatcherStateAdvanceFuncs[15] = {
+ShotSceneFn gCatcherStateAdvanceFuncs[15] = {
     func_ov128_020e41f4_inline(), func_ov128_020e4050_inline(), func_ov128_020e3e14_inline(),
     func_ov128_020e3a88_inline(), func_ov128_020e3978_inline(), func_ov128_020e3688_inline(),
     func_ov128_020e3274_inline(), func_ov128_020e31d0_inline(), func_ov128_020e3048_inline(),
@@ -2270,22 +2270,22 @@ Unk020e1544Fn gCatcherStateAdvanceFuncs[15] = {
     func_ov128_020e2bac_inline(), func_ov128_020e2b14_inline(), func_ov128_020e29d0_inline()};
 
 const u16 *gRunnerStandImages[2] = {data_ov128_020fba64, data_ov128_020fba74};
-static inline Unk020e1544Fn func_ov128_020e57f0_inline() {
+static inline ShotSceneFn func_ov128_020e57f0_inline() {
     return &ShotScene::AdvanceFallAndAddValue;
 }
 
-static inline Unk020e1544Fn func_ov128_020e29d0_inline() {
+static inline ShotSceneFn func_ov128_020e29d0_inline() {
     return &ShotScene::AdvanceTimerThenFlyUpAndOut;
 }
 
-static inline Unk020e1544Fn func_ov128_020e57d8_inline() {
+static inline ShotSceneFn func_ov128_020e57d8_inline() {
     return &ShotScene::RemoveShot;
 }
 
-static inline Unk020e1544Fn func_ov128_020e5478_inline() {
+static inline ShotSceneFn func_ov128_020e5478_inline() {
     return &ShotScene::AdvanceFallUntilGround;
 }
 
-Unk020e1544Fn gRunnerStateAdvanceFuncs[5] = {func_ov128_020e2038_inline(), func_ov128_020e1ed4_inline(),
-                                             func_ov128_020e1c60_inline(), func_ov128_020e19f0_inline(),
-                                             func_ov128_020e17bc_inline()};
+ShotSceneFn gRunnerStateAdvanceFuncs[5] = {func_ov128_020e2038_inline(), func_ov128_020e1ed4_inline(),
+                                           func_ov128_020e1c60_inline(), func_ov128_020e19f0_inline(),
+                                           func_ov128_020e17bc_inline()};

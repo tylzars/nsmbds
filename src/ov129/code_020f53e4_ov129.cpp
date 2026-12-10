@@ -165,9 +165,9 @@ s32 MultiCatcherScene::AdvanceOnExecute() {
                     gTimerKindX = 128;
                     gTimerKindY = 160;
                     if (mResultKind == 2) {
-                        func_ov129_020b91cc(12);
+                        StartLiveSceneState(12);
                     } else {
-                        func_ov129_020b91cc(ComputeCounterRankIfLive(gOwnParticipantIndex) + 5);
+                        StartLiveSceneState(ComputeCounterRankIfLive(gOwnParticipantIndex) + 5);
                     }
                 }
             }

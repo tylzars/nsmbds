@@ -321,12 +321,12 @@ void UnkStruct_021087ac::AdvanceEndTimerThenEnterResult() {
     s32 opposingScore = teamScores[opposingTeamIndex];
     s32 localScore = teamScores[localTeamIndex];
     if (localScore == opposingScore) {
-        func_ov129_020b91cc(12);
+        StartLiveSceneState(12);
     } else if (localScore > opposingScore) {
-        func_ov129_020b91cc(9);
+        StartLiveSceneState(9);
         winningTeam = localTeamIndex;
     } else {
-        func_ov129_020b91cc(11);
+        StartLiveSceneState(11);
         winningTeam = opposingTeamIndex;
     }
     if (teamScores[localTeamIndex] != teamScores[opposingTeamIndex]) {
@@ -578,32 +578,32 @@ Thrower::Thrower() : mPlayerIndex(-1) {}
 
 Thrower::~Thrower() {
     if (mPlayerIndex != -1) {
-        func_0204430c(&gBodyModelFile);
-        func_0204430c(&gStandAnmFile);
-        func_0204430c(&gRunAnmFile);
-        func_0204430c(&gThrowAnmFile);
-        func_0204430c(&gStruckAnmFile);
-        func_0204430c(&gWinnerAnmFile);
-        func_0204430c(&gLoserFirstAnmFile);
-        func_0204430c(&gLoserSecondAnmFile);
-        func_0204430c(&gLoserThirdAnmFile);
-        func_0204430c(&gHeadModelFile);
-        func_0204430c(&gHeadAnmFile);
+        ReleaseFileReference(&gBodyModelFile);
+        ReleaseFileReference(&gStandAnmFile);
+        ReleaseFileReference(&gRunAnmFile);
+        ReleaseFileReference(&gThrowAnmFile);
+        ReleaseFileReference(&gStruckAnmFile);
+        ReleaseFileReference(&gWinnerAnmFile);
+        ReleaseFileReference(&gLoserFirstAnmFile);
+        ReleaseFileReference(&gLoserSecondAnmFile);
+        ReleaseFileReference(&gLoserThirdAnmFile);
+        ReleaseFileReference(&gHeadModelFile);
+        ReleaseFileReference(&gHeadAnmFile);
     }
 }
 
 void Thrower::InitModelsAndSequences(s32 playerIndex) {
     NNSG3dResFileHeader *bodyModelFile = func_ov130_02124a00(&gBodyModelFile);
-    mBodyModel.TryInitModelAndAnmEntries(bodyModelFile, func_ov130_021249cc(&gStandAnmFile), 0, 0, 0);
-    func_ov130_021249cc(&gRunAnmFile);
-    func_ov130_021249cc(&gThrowAnmFile);
-    func_ov130_021249cc(&gStruckAnmFile);
-    func_ov130_021249cc(&gWinnerAnmFile);
-    func_ov130_021249cc(&gLoserFirstAnmFile);
-    func_ov130_021249cc(&gLoserSecondAnmFile);
-    func_ov130_021249cc(&gLoserThirdAnmFile);
+    mBodyModel.TryInitModelAndAnmEntries(bodyModelFile, AcquireFileHeader(&gStandAnmFile), 0, 0, 0);
+    AcquireFileHeader(&gRunAnmFile);
+    AcquireFileHeader(&gThrowAnmFile);
+    AcquireFileHeader(&gStruckAnmFile);
+    AcquireFileHeader(&gWinnerAnmFile);
+    AcquireFileHeader(&gLoserFirstAnmFile);
+    AcquireFileHeader(&gLoserSecondAnmFile);
+    AcquireFileHeader(&gLoserThirdAnmFile);
     NNSG3dResFileHeader *headModelFile = func_ov130_02124a00(&gHeadModelFile);
-    mHeadModel.TryInitModelAndAnmEntries(headModelFile, func_ov130_021249cc(&gHeadAnmFile), 0, 0, 0);
+    mHeadModel.TryInitModelAndAnmEntries(headModelFile, AcquireFileHeader(&gHeadAnmFile), 0, 0, 0);
     gModelTexPltt = mBodyModel.GetMatData(0)->mTexPlttBase;
     mBodyModel.mRenderObject.mPtrUser = this;
     mBodyModel.SetInitFunc(SetRenderCallbacks);
@@ -965,9 +965,9 @@ void Thrower::DrawModelsAndMarkers() {
     func_02044814(&data_0208b6e8, mPos.x, mPos.y, mPos.z);
     MtxFx43 scaledMatrix;
     MtxFx43 plainMatrix;
-    MTX_Concat43(&data_0208b6e8, &data_02085b20, &plainMatrix);
+    MTX_Concat43(&data_0208b6e8, &gViewMatrix, &plainMatrix);
     func_020449f8(&data_0208b6e8, 0xc00, 0xc00, 0xc00);
-    MTX_Concat43(&data_0208b6e8, &data_02085b20, &scaledMatrix);
+    MTX_Concat43(&data_0208b6e8, &gViewMatrix, &scaledMatrix);
     s32 v6 = 2;
     NNS_G3dGeBufferOP_N(16, &v6, 1);
     NNS_G3dGeBufferOP_N(23, &plainMatrix, 12);
@@ -1009,7 +1009,7 @@ void Thrower::DrawModelsAndMarkers() {
 
 void Thrower::RefreshModelMatrix() {
     func_02044814(&data_0208b6e8, mPos.x, mPos.y, mPos.z);
-    func_020448b4(&data_0208b6e8, mRotation.mAngleX);
+    ConcatRotationMatrixX(&data_0208b6e8, mRotation.mAngleX);
     func_02044888(&data_0208b6e8, mRotation.mAngleY);
     mBodyModel.mDrawMatrix = data_0208b6e8;
 }
@@ -1140,7 +1140,7 @@ Missile::Missile() {
 }
 
 Missile::~Missile() {
-    func_0204430c(&gMissileModelFile);
+    ReleaseFileReference(&gMissileModelFile);
 }
 
 void Missile::InitModel() {
@@ -1267,8 +1267,8 @@ void Missile::DrawModelAndTail() {
     func_02044814(&data_0208b6e8, v2.x, v2.y, v2.z);
     mModel.DrawMaterialShape(&data_0208b6e8, 1, &missileScale, 0, 0);
     NNS_G3dGeFlushBuffer();
-    MTX_Concat43(&data_0208b6e8, &data_02085b20, &positionVectorMatrix);
-    MTX_Concat43(&data_0208b6e8, &data_02085b20, &positionMatrix);
+    MTX_Concat43(&data_0208b6e8, &gViewMatrix, &positionVectorMatrix);
+    MTX_Concat43(&data_0208b6e8, &gViewMatrix, &positionMatrix);
     a = 2;
     NNS_G3dGeBufferOP_N(0x10, &a, 1);
     NNS_G3dGeBufferOP_N(0x17, &positionVectorMatrix, 12);

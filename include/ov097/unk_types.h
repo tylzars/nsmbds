@@ -68,7 +68,7 @@ public:
     /* 8c4 */ UnkStruct_020030d8 mPoints[12];
     /* 954 */ UnkStruct_020030d8 mPointRanges[12];
     /* 9e4 */ SmoothedValue mHeightFraction;
-    /* a04 */ UnkStruct_02018b68 mTexture;
+    /* a04 */ TextureHolder mTexture;
     /* a0c */ u32 mTextureImageParams[2];
     /* a14 */ u32 mTexturePaletteBase;
     /* a18 */ Unk02188844Fn mStateFunc;
@@ -106,7 +106,7 @@ public:
     static void LoadThreePartHeightBandFiles();
     static BOOL LoadThreePartHeightBandFilesWrapper();
 
-    /* 00 */ UnkStruct_02018b68 mTextureHolders[3];
+    /* 00 */ TextureHolder mTextureHolders[3];
     /* 18 */ TextureParams mTextureParams[3];
 };
 
@@ -153,7 +153,7 @@ public:
     void RefreshFromLength(s32 a);
     BOOL TryLocateWBouTexture();
 
-    /* 00 */ UnkStruct_02018b68 mTextureHolder;
+    /* 00 */ TextureHolder mTextureHolder;
     /* 08 */ TextureParams mTextureParams[2];
     /* 18 */ s32 mBottomLeftTextureCoord;
     /* 1c */ s32 mBottomRightTextureCoord;

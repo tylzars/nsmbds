@@ -156,14 +156,14 @@ void PaddleBallScene::AdvanceEndedState() {
         return;
     }
     if (mIsTie != 0) {
-        func_ov129_020b91cc(12);
+        StartLiveSceneState(12);
         return;
     }
     if (mLosingSide == gOwnParticipantIndex) {
-        func_ov129_020b91cc(11);
+        StartLiveSceneState(11);
         return;
     }
-    func_ov129_020b91cc(9);
+    StartLiveSceneState(9);
 }
 
 void PaddleBallScene::ClearBallStatus() {

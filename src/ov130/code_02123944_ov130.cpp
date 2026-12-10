@@ -75,7 +75,7 @@ BOOL func_ov130_02124a40(ReferenceCountedFile *a) {
 }
 
 NNSG3dResFileHeader *func_ov130_02124a00(ReferenceCountedFile *a) {
-    NNSG3dResFileHeader *v1 = (NNSG3dResFileHeader *) func_02044358(a);
+    NNSG3dResFileHeader *v1 = (NNSG3dResFileHeader *) AcquireFileReference(a);
     if (a->mReferenceCount == 1 && v1 != 0) {
         NNS_G3dResDefaultSetup((u32 *) v1);
         func_ov130_02124a40(a);
@@ -93,8 +93,8 @@ ReferenceCountedFile *func_ov130_021249d8(ReferenceCountedFile *a) {
     return a;
 }
 
-NNSG3dResFileHeader *func_ov130_021249cc(ReferenceCountedFile *a) {
-    return (NNSG3dResFileHeader *) func_02044358(a);
+NNSG3dResFileHeader *AcquireFileHeader(ReferenceCountedFile *a) {
+    return (NNSG3dResFileHeader *) AcquireFileReference(a);
 }
 
 Widget::Widget() {}

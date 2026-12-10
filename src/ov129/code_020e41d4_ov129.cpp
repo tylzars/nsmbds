@@ -265,7 +265,7 @@ void MultiLivesScene::AdvanceUntilAllHiddenThenShowResult() {
     if (DoAllCharactersHidden()) {
         if (mIconOffsetY == (GetScreenGap() << 12) + 786432) {
             if (mLivesRemaining[gOwnParticipantIndex] != 0) {
-                func_ov129_020b91cc(9);
+                StartLiveSceneState(9);
             } else {
                 s32 haveSameLives = 1;
                 for (s32 i = 1; i < 4; i++) {
@@ -277,9 +277,9 @@ void MultiLivesScene::AdvanceUntilAllHiddenThenShowResult() {
                     }
                 }
                 if (haveSameLives != 0) {
-                    func_ov129_020b91cc(12);
+                    StartLiveSceneState(12);
                 } else {
-                    func_ov129_020b91cc(10);
+                    StartLiveSceneState(10);
                 }
             }
             mHandlerFunc = &MultiLivesScene::NopHandler;

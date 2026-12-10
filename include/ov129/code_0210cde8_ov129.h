@@ -97,7 +97,7 @@ typedef void (MultiDraggedActorScene::*Unk0210d5ccFn)();
 
 // MultiDraggedActorScene: up to four touch-dragged actors with a life count, hurt by edge shots and fallers; the round
 // ends when all but one actor have no life left.
-class MultiDraggedActorScene : public UnkStruct_020b9698 {
+class MultiDraggedActorScene : public LiveScene {
 public:
     virtual ~MultiDraggedActorScene();
     virtual s32 TryInitOnCreate();
