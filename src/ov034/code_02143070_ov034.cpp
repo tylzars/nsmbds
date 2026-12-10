@@ -180,7 +180,8 @@ BOOL Battan::ResolveTiltedContactWithSlot(s32 slot) {
                 mCurrentFuncEntry != &gTiltedTimerAlternateDrawYawFuncEntry && (resultBits & 4) != 0) {
                 ((ReactiveObject *) slotPlayer)->func_v25(this, 0, 0x4000, 0);
             }
-            if (mCurrentFuncEntry == &gTiltToLimitAndShakeSlotsFuncEntry || mCurrentFuncEntry == &data_ov034_02145514) {
+            if (mCurrentFuncEntry == &gTiltToLimitAndShakeSlotsFuncEntry ||
+                mCurrentFuncEntry == &gTiltToLimitAndCreateEmittersFuncEntry) {
                 ((ReactiveObject *) slotPlayer)->func_v25(this, 0, 0x4000, 0);
             }
         }
@@ -353,7 +354,7 @@ BOOL Battan::AdvanceJumpThenTiltToLimit() {
             mVerticalAcceleration = 0;
         }
         if (mModel.mFrameIndexCounter.IsAtEnd() != 0 && mVelocity.y == 0) {
-            SetCurrentFunc(&data_ov034_02145514);
+            SetCurrentFunc(&gTiltToLimitAndCreateEmittersFuncEntry);
         }
         mModel.mFrameIndexCounter.AdvanceFrame();
     }
@@ -657,7 +658,7 @@ BattanFn gTiltedTimerAlternateYawFuncEntry;
 BattanFn gResetYawAndTiltBackToZeroFuncEntry;
 BattanFn gMoveFastUntilPlayerNearFuncEntry;
 BattanFn gJumpThenTiltToLimitFuncEntry;
-BattanFn data_ov034_02145514;
+BattanFn gTiltToLimitAndCreateEmittersFuncEntry;
 BattanFn gPatrolFlipOrMoveFastFuncEntry;
 BattanFn gTiltedTimerAlternateDrawYawFuncEntry;
 BattanFn gTiltBackToZeroFuncEntry;
@@ -723,7 +724,7 @@ struct Init {
         gFlipFacingAndRotateYawFuncEntry = Battan::GetAdvanceFlipFacingAndRotateYawFunc();
         gMoveFastUntilPlayerNearFuncEntry = Battan::GetAdvanceMoveFastUntilPlayerNearFunc();
         gJumpThenTiltToLimitFuncEntry = Battan::GetAdvanceJumpThenTiltToLimitFunc();
-        data_ov034_02145514 = Battan::GetAdvanceTiltToLimitAndCreateEmittersFunc();
+        gTiltToLimitAndCreateEmittersFuncEntry = Battan::GetAdvanceTiltToLimitAndCreateEmittersFunc();
         gTiltedTimerAlternateDrawYawFuncEntry = Battan::GetAdvanceTiltedTimerAlternateDrawYawFunc();
         gTiltBackToZeroFuncEntry = Battan::GetAdvanceTiltBackToZeroFunc();
         gBattanUntilPlayerNearFuncEntry = Battan::GetAdvanceUntilPlayerNearFunc();

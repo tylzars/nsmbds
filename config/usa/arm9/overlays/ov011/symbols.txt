@@ -423,11 +423,11 @@ data_ov011_0212ee2c kind:data(any) addr:0x0212ee2c
 data_ov011_0212ee44 kind:data(any) addr:0x0212ee44
 data_ov011_0212ee5c kind:data(any) addr:0x0212ee5c
 data_ov011_0212ee74 kind:data(any) addr:0x0212ee74
-data_ov011_0212ee94 kind:data(any) addr:0x0212ee94
+gFileTableSlot16Table kind:data(any) addr:0x0212ee94
 data_ov011_0212eeb4 kind:data(any) addr:0x0212eeb4
-data_ov011_0212eed4 kind:data(any) addr:0x0212eed4
+gFileTableSlot17Table kind:data(any) addr:0x0212eed4
 data_ov011_0212eef4 kind:data(any) addr:0x0212eef4
-data_ov011_0212ef14 kind:data(any) addr:0x0212ef14
+gFileTableSlot0Table kind:data(any) addr:0x0212ef14
 data_ov011_0212ef34 kind:data(any) addr:0x0212ef34
 data_ov011_0212ef58 kind:data(any) addr:0x0212ef58
 data_ov011_0212ef88 kind:data(any) addr:0x0212ef88
@@ -442,7 +442,7 @@ data_ov011_0212f180 kind:data(any) addr:0x0212f180
 data_ov011_0212f1dc kind:data(any) addr:0x0212f1dc
 data_ov011_0212f23c kind:data(any) addr:0x0212f23c
 gGoombaDrawEntries kind:data(any) addr:0x0212f2bc
-data_ov011_0212f344 kind:data(any) addr:0x0212f344
+gFileTableSlot9Table kind:data(any) addr:0x0212f344
 data_ov011_0212f3e4 kind:data(any) addr:0x0212f3e4
 data_ov011_0212f48c kind:data(any) addr:0x0212f48c
 data_ov011_0212f54c kind:data(any) addr:0x0212f54c

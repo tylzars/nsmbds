@@ -687,8 +687,8 @@ _ZTV5SHana kind:data(word[22]) addr:0x020db0bc
 gTtlBirdRecord kind:data(any) addr:0x020db134
 _ZTV7TtlBird kind:data(word[22]) addr:0x020db140
 data_ov009_020db198 kind:data(any) addr:0x020db198
-data_ov009_020db1a4 kind:data(any) addr:0x020db1a4
-data_ov009_020db1c4 kind:data(any) addr:0x020db1c4
+gFileTableSlot4Table kind:data(any) addr:0x020db1a4
+gFileTableSlot5Table kind:data(any) addr:0x020db1c4
 data_ov009_020db1e4 kind:data(any) addr:0x020db1e4
 data_ov009_020db214 kind:data(any) addr:0x020db214
 data_ov009_020db274 kind:data(word[36]) addr:0x020db274

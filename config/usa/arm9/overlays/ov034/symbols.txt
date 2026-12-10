@@ -109,7 +109,7 @@ gBattanUntilPlayerNearFuncEntry kind:bss addr:0x021454f4
 gTiltBackToZeroFuncEntry kind:bss addr:0x021454fc
 gTiltedTimerAlternateDrawYawFuncEntry kind:bss addr:0x02145504
 gPatrolFlipOrMoveFastFuncEntry kind:bss addr:0x0214550c
-data_ov034_02145514 kind:bss addr:0x02145514
+gTiltToLimitAndCreateEmittersFuncEntry kind:bss addr:0x02145514
 gJumpThenTiltToLimitFuncEntry kind:bss addr:0x0214551c
 gMoveFastUntilPlayerNearFuncEntry kind:bss(size=0x8) addr:0x02145524
 _ZTV11NetNokonoko kind:data(word[69]) addr:0x0214520c

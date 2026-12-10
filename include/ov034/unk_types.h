@@ -162,7 +162,7 @@ extern BattanFn gBattanUntilPlayerNearFuncEntry;
 extern BattanFn gTiltBackToZeroFuncEntry;
 extern BattanFn gTiltedTimerAlternateDrawYawFuncEntry;
 extern BattanFn gPatrolFlipOrMoveFastFuncEntry;
-extern BattanFn data_ov034_02145514;
+extern BattanFn gTiltToLimitAndCreateEmittersFuncEntry;
 extern BattanFn gJumpThenTiltToLimitFuncEntry;
 extern BattanFn gMoveFastUntilPlayerNearFuncEntry;
 extern const TileBoundsRecord gBattanSideBounds;
