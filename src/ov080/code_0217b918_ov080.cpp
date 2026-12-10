@@ -31,7 +31,7 @@ BOOL LoadGasagosoFilesWrapper() {
 
 BOOL GasagosoCreator::SetCurrentFunc(Unk0217b918Fn *newFuncEntry) {
     if (mCurrentFuncEntry != newFuncEntry) {
-        if (mCurrentFuncEntry != 0) {
+        if (mCurrentFuncEntry != NULL) {
             mCurrentFuncStep = -1;
             (this->*(*mCurrentFuncEntry))();
         }
@@ -43,21 +43,21 @@ BOOL GasagosoCreator::SetCurrentFunc(Unk0217b918Fn *newFuncEntry) {
 }
 
 void GasagosoCreator::AdvanceCurrentFuncOrDefault() {
-    if (mCurrentFuncEntry == 0) {
+    if (mCurrentFuncEntry == NULL) {
         SetCurrentFunc(&gGasagosoCreatorInRectFuncEntry);
     }
     (this->*(*mCurrentFuncEntry))();
 }
 
-BOOL GasagosoCreator::IsInsideRect(SlotPlayer *a) {
-    s32 v1[4];
-    FindZoneRectById(mRectId, v1);
-    s32 v3 = v1[0];
-    s32 v5 = v3 + v1[2];
-    s32 v4 = v1[1];
-    s32 v6 = v4 - v1[3];
-    Vector *v2 = &a->mPos;
-    if (v3 <= v2->x && v2->x <= v5 && v4 >= v2->y && v2->y >= v6) {
+BOOL GasagosoCreator::IsInsideRect(SlotPlayer *slotPlayer) {
+    s32 zoneRect[4];
+    FindZoneRectById(mRectId, zoneRect);
+    s32 minX = zoneRect[0];
+    s32 maxX = minX + zoneRect[2];
+    s32 maxY = zoneRect[1];
+    s32 minY = maxY - zoneRect[3];
+    Vector *position = &slotPlayer->mPos;
+    if (minX <= position->x && position->x <= maxX && maxY >= position->y && position->y >= minY) {
         return TRUE;
     }
     return FALSE;
@@ -117,7 +117,7 @@ BOOL GasagosoCreator::AdvanceCreateWhileInRect() {
         mCreateCount = 0;
     } else if (step != -1) {
         SlotPlayer *v2;
-        SlotPlayer *v3;
+        SlotPlayer *slotOneObject;
         if (GetSlotCount() == 1) {
             v2 = GetCurrentSlotObject();
             if (IsInsideRect(v2) != 0) {
@@ -125,32 +125,32 @@ BOOL GasagosoCreator::AdvanceCreateWhileInRect() {
             }
         } else {
             v2 = GetObjectBySlot(0);
-            v3 = GetObjectBySlot(1);
+            slotOneObject = GetObjectBySlot(1);
             if (mIsSecondTimerUsed == 0) {
                 u8 insideMask = 0;
                 if (v2 != NULL && IsInsideRect(v2) != 0) {
                     insideMask |= 1;
                 }
-                if (v3 != NULL && IsInsideRect(v3) != 0) {
+                if (slotOneObject != NULL && IsInsideRect(slotOneObject) != 0) {
                     insideMask = insideMask | 2;
                 }
                 if (insideMask == 3) {
-                    if (v2->mPos.x > v3->mPos.x) {
+                    if (v2->mPos.x > slotOneObject->mPos.x) {
                         CreateChildPairWhenTimerEnds(v2, 0);
                     } else {
-                        CreateChildPairWhenTimerEnds(v3, 0);
+                        CreateChildPairWhenTimerEnds(slotOneObject, 0);
                     }
                 } else if ((insideMask & 1) != 0) {
                     CreateChildPairWhenTimerEnds(v2, 0);
                 } else if ((insideMask & 2) != 0) {
-                    CreateChildPairWhenTimerEnds(v3, 0);
+                    CreateChildPairWhenTimerEnds(slotOneObject, 0);
                 }
             } else {
                 if (IsInsideRect(v2) != 0) {
                     CreateChildPairWhenTimerEnds(v2, 0);
                 }
-                if (IsInsideRect(v3) != 0) {
-                    CreateChildPairWhenTimerEnds(v3, 1);
+                if (IsInsideRect(slotOneObject) != 0) {
+                    CreateChildPairWhenTimerEnds(slotOneObject, 1);
                 }
             }
         }
@@ -168,18 +168,18 @@ s32 GasagosoCreator::TryInitOnCreate() {
 
 void GasagosoCreator::RequestEndIfNoPlayerInZone() {
     if (GetSlotCount() == 1) {
-        u8 v1 = GetObjectBySlot(gOwnParticipantIndex)->mContainingRectId;
-        if (v1 == mContainingRectId) {
+        u8 ownRectId = GetObjectBySlot(gOwnParticipantIndex)->mContainingRectId;
+        if (ownRectId == mContainingRectId) {
             return;
         }
         RequestEndAndAdjustEntry(1);
     } else {
-        u8 v1 = GetObjectBySlot(0)->mContainingRectId;
-        u8 v2 = GetObjectBySlot(1)->mContainingRectId;
-        if (v1 == mContainingRectId) {
+        u8 slotZeroRectId = GetObjectBySlot(0)->mContainingRectId;
+        u8 slotOneRectId = GetObjectBySlot(1)->mContainingRectId;
+        if (slotZeroRectId == mContainingRectId) {
             return;
         }
-        if (v2 == mContainingRectId) {
+        if (slotOneRectId == mContainingRectId) {
             return;
         }
         RequestEndAndAdjustEntry(1);

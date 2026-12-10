@@ -53,37 +53,37 @@ s32 UnkStruct_0217b728::TryCreateModelsOrLocateTexture() {
     if (mPakkunNsbmdAndNsbca.TryInitModelAndAnm(modelFile, animationFile, 0, 0, 0) == 0) {
         return FALSE;
     }
-    NNSG3dResFileHeader *v3 = FindSlotFileData(FILE_ENEMY_BUBBLE_NSBMD);
-    return mBubbleNsbmd.InitModelRenderObject(v3, 0, 0) != 0;
+    NNSG3dResFileHeader *bubbleModelFileData = FindSlotFileData(FILE_ENEMY_BUBBLE_NSBMD);
+    return mBubbleNsbmd.InitModelRenderObject(bubbleModelFileData, 0, 0) != 0;
 }
 
-BOOL UnkStruct_0217b728::SetCurrentFunc(Unk0217b728Fn newFunc, s32 b) {
+BOOL UnkStruct_0217b728::SetCurrentFunc(Unk0217b728Fn newFunc, s32 funcArgument) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
             mCurrentFuncStep = -1;
-            (this->*mCurrentFunc)(b);
+            (this->*mCurrentFunc)(funcArgument);
         }
         mCurrentFunc = newFunc;
         mCurrentFuncStep = 0;
-        (this->*mCurrentFunc)(b);
+        (this->*mCurrentFunc)(funcArgument);
     }
     return TRUE;
 }
 
-void UnkStruct_0217b728::AdvanceCurrentFuncOrDefault(s32 a) {
+void UnkStruct_0217b728::AdvanceCurrentFuncOrDefault(s32 funcArgument) {
     if (mCurrentFunc == 0) {
         SetCurrentFunc(&UnkStruct_0217b728::AdvanceRotateToSlotObjectAndSound, 0);
     }
-    (this->*mCurrentFunc)(a);
+    (this->*mCurrentFunc)(funcArgument);
 }
 
 ProcessKindRecord data_ov081_0217b714 = {{func_ov081_0217a764, 0x63, 0xe3}, LoadPakkunFilesAndBubbleNsbmd};
 
 void UnkStruct_0217b728::RefreshNodeOffsetPosition() {
-    MtxFx43 v1;
-    mPakkunNsbmdAndNsbca.TryGetNodeMatrix(6, &v1);
-    Vec3 v2 = gPakkunNodeOffset;
-    MTX_MultVec43(&v2, &v1, &mNodeOffsetPosition);
+    MtxFx43 nodeMatrix;
+    mPakkunNsbmdAndNsbca.TryGetNodeMatrix(6, &nodeMatrix);
+    Vec3 nodeOffset = gPakkunNodeOffset;
+    MTX_MultVec43(&nodeOffset, &nodeMatrix, &mNodeOffsetPosition);
 }
 
 BOOL UnkStruct_0217b728::AdvanceRotateToSlotObjectAndSound(s32 a) {
@@ -92,24 +92,26 @@ BOOL UnkStruct_0217b728::AdvanceRotateToSlotObjectAndSound(s32 a) {
         mPakkunNsbmdAndNsbca.StartAnimation(0, 0x40000000, 0x800, 0);
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (step != -1) {
-        PlaneVector v2;
-        FindNearestSlotObject(&v2.mX, &v2.mY);
+        PlaneVector nearestSlotVector;
+        FindNearestSlotObject(&nearestSlotVector.mX, &nearestSlotVector.mY);
         AdvanceVelocityY();
         AdvancePositionByAngle();
         if (RefreshSurfaceVelocity() != 0) {
             Vector v4(0, 0, 0);
             mVelocity.y = v4.y;
         }
-        if (v2.mY < 0) {
-            v2.mY = -v2.mY;
+        if (nearestSlotVector.mY < 0) {
+            nearestSlotVector.mY = -nearestSlotVector.mY;
         }
-        ApproachTargetAngleByDivisorNoMin(&mRotation.mAngleY, ComputeAngleFromComponents(v2.mX, v2.mY), 0x10, 0x200);
+        ApproachTargetAngleByDivisorNoMin(
+            &mRotation.mAngleY, ComputeAngleFromComponents(nearestSlotVector.mX, nearestSlotVector.mY), 0x10, 0x200);
         if (mPakkunNsbmdAndNsbca.mFrameIndexCounter.IsAtEnd() != 0) {
             mPakkunNsbmdAndNsbca.mFrameIndexCounter.mFramePosition = 0;
         }
         mPakkunNsbmdAndNsbca.mFrameIndexCounter.AdvanceFrame();
-        s32 v3 = mPakkunNsbmdAndNsbca.mFrameIndexCounter.mFramePosition;
-        if (v3 == 0xf000 || v3 == 0x1d000 || v3 == 0x33000 || v3 == 0x4a000) {
+        s32 framePosition = mPakkunNsbmdAndNsbca.mFrameIndexCounter.mFramePosition;
+        if (framePosition == 0xf000 || framePosition == 0x1d000 || framePosition == 0x33000 ||
+            framePosition == 0x4a000) {
             if (mKindNumber == 99) {
                 StartSoundId(SE_EMY_PAKKUN_MOUTH, &mPos);
             } else {
@@ -202,22 +204,22 @@ s32 UnkStruct_0217b728::TryInitOnCreate() {
 
 BOOL UnkStruct_0217b728::AdvanceNormalState() {
     AdvanceCurrentFuncOrDefault(0);
-    s32 v1 = mNodeOffsetPosition.x - mPos.x;
-    s32 v2 = mNodeOffsetPosition.y - mPos.y;
-    mCollider.mParams.mOffsetX = v1;
-    mCollider.mParams.mOffsetY = v2;
+    s32 colliderOffsetX = mNodeOffsetPosition.x - mPos.x;
+    s32 colliderOffsetY = mNodeOffsetPosition.y - mPos.y;
+    mCollider.mParams.mOffsetX = colliderOffsetX;
+    mCollider.mParams.mOffsetY = colliderOffsetY;
     RequestEndIfOutOfBounds(0);
     mSecondCollider.ResetContactsKeepPrevBits();
     return TRUE;
 }
 
 s32 UnkStruct_0217b728::DrawObject() {
-    Vector v1 = mPos;
-    Rotation v2 = mRotation;
-    CallWrapPositionFunc(&v1, &v2, 1);
+    Vector drawPos = mPos;
+    Rotation drawRotation = mRotation;
+    CallWrapPositionFunc(&drawPos, &drawRotation, 1);
     RefreshDrawScale();
-    WriteTranslationMatrix(&gScratchMatrix, v1.x, v1.y, v1.z);
-    ConcatRotationsYXZ(&gScratchMatrix, v2.mAngleX, v2.mAngleY, v2.mAngleZ);
+    WriteTranslationMatrix(&gScratchMatrix, drawPos.x, drawPos.y, drawPos.z);
+    ConcatRotationsYXZ(&gScratchMatrix, drawRotation.mAngleX, drawRotation.mAngleY, drawRotation.mAngleZ);
     mPakkunNsbmdAndNsbca.mDrawMatrix = gScratchMatrix;
     if (mIsOutsideView != 0) {
         mPakkunNsbmdAndNsbca.mRenderObject.mFlag = mPakkunNsbmdAndNsbca.mRenderObject.mFlag | 4;
@@ -274,14 +276,14 @@ void UnkStruct_0217b728::ReactToEnemyContact() {
 }
 
 void UnkStruct_0217b728::ReactToPlayerAttack() {
-    SlotPlayer *v1 = GetObjectBySlot(mOwnerSlot);
-    if (v1->mAttackChainCount < SLOT_PLAYER_STATE_ATTACK_CHAIN_COUNT_INCREMENT_LIMIT) {
-        v1->mAttackChainCount = v1->mAttackChainCount + 1;
+    SlotPlayer *ownerSlotObject = GetObjectBySlot(mOwnerSlot);
+    if (ownerSlotObject->mAttackChainCount < SLOT_PLAYER_STATE_ATTACK_CHAIN_COUNT_INCREMENT_LIMIT) {
+        ownerSlotObject->mAttackChainCount = ownerSlotObject->mAttackChainCount + 1;
     }
-    if (v1->mAttackChainCount > SLOT_PLAYER_STATE_ATTACK_CHAIN_COUNT_CLAMP) {
-        v1->mAttackChainCount = SLOT_PLAYER_STATE_ATTACK_CHAIN_COUNT_CLAMP;
+    if (ownerSlotObject->mAttackChainCount > SLOT_PLAYER_STATE_ATTACK_CHAIN_COUNT_CLAMP) {
+        ownerSlotObject->mAttackChainCount = SLOT_PLAYER_STATE_ATTACK_CHAIN_COUNT_CLAMP;
     }
-    AddScoreAtOffsetUnlessTwoSlots(v1->mAttackChainCount, 0, 0x18000, mOwnerSlot);
+    AddScoreAtOffsetUnlessTwoSlots(ownerSlotObject->mAttackChainCount, 0, 0x18000, mOwnerSlot);
     StartSoundId(SE_EMY_PAKKUN_DOWN, &mPos);
     SetCurrentFunc(&UnkStruct_0217b728::AdvanceShrinkCreateThenEnd, 0);
 }

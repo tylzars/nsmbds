@@ -151,12 +151,12 @@ static inline KuriboFn func_ov014_0212f900_inline22() {
     return &Kuribo::AdvanceMoveInFacing;
 }
 
-static inline BOOL func_ov014_02132264_inline(KuriboFn *a, KuriboFn *b) {
-    return *a == *b;
+static inline BOOL func_ov014_02132264_inline(KuriboFn *funcPtr, KuriboFn *otherFuncPtr) {
+    return *funcPtr == *otherFuncPtr;
 }
 
-static inline BOOL func_ov014_021329ec_inline(KuriboFn *a, KuriboFn *b) {
-    return *a == *b;
+static inline BOOL func_ov014_021329ec_inline(KuriboFn *funcPtr, KuriboFn *otherFuncPtr) {
+    return *funcPtr == *otherFuncPtr;
 }
 
 inline Vector::Vector() {}
@@ -191,27 +191,27 @@ BOOL Kuribo::LoadKuriboFiles() {
     AcquireHeapFileInActiveSlots(FILE_ENEMY_KURIBO_NSBCA, 0);
     AcquireHeapFileInActiveSlots(FILE_ENEMY_KURIBO_NSBTP, 0);
     LoadKoopaKeyNsbmd();
-    return 1;
+    return TRUE;
 }
 
-BOOL Kuribo::SetCurrentFunc(KuriboFn newFunc, s32 b) {
+BOOL Kuribo::SetCurrentFunc(KuriboFn newFunc, s32 funcArgument) {
     if (!(mCurrentFunc == newFunc)) {
         if (mCurrentFunc != 0) {
             mCurrentFuncStep = -1;
-            (this->*mCurrentFunc)(b);
+            (this->*mCurrentFunc)(funcArgument);
         }
         mCurrentFunc = newFunc;
         mCurrentFuncStep = 0;
-        (this->*mCurrentFunc)(b);
+        (this->*mCurrentFunc)(funcArgument);
     }
     return TRUE;
 }
 
-void Kuribo::AdvanceCurrentFuncOrDefault(s32 a) {
+void Kuribo::AdvanceCurrentFuncOrDefault(s32 funcArgument) {
     if (mCurrentFunc == 0) {
         SetCurrentFunc(func_ov014_0212f900_inline1(), 0);
     }
-    (this->*mCurrentFunc)(a);
+    (this->*mCurrentFunc)(funcArgument);
 }
 
 void Kuribo::UpdateScalePulse() {
@@ -312,90 +312,90 @@ void Kuribo::ResolveBoundsContacts() {
     if (mBoundsActive == 0) {
         return;
     }
-    Vector v;
-    s32 v1 = 0;
-    s32 v2 = 0;
-    SlotPlayer *v3;
-    Unk02132264A *n = (Unk02132264A *) mMiddleBounds.mFirstRider;
-    while (n != 0) {
-        SlotPlayer *p = n->mUnk_04;
-        if (p->mGroup == 1) {
-            v1 = 1;
-            v3 = p;
-        } else if (p->mGroup == 0) {
-            v2 = 1;
+    Vector riderPosition;
+    s32 hasGroupOneRider = 0;
+    s32 hasGroupZeroRider = 0;
+    SlotPlayer *groupOneRider;
+    Unk02132264A *riderNode = (Unk02132264A *) mMiddleBounds.mFirstRider;
+    while (riderNode != NULL) {
+        SlotPlayer *rider = riderNode->mUnk_04;
+        if (rider->mGroup == 1) {
+            hasGroupOneRider = 1;
+            groupOneRider = rider;
+        } else if (rider->mGroup == 0) {
+            hasGroupZeroRider = 1;
         }
-        n = n->mUnk_0c;
+        riderNode = riderNode->mUnk_0c;
     }
-    n = (Unk02132264A *) mRightBounds.mFirstRider;
-    while (n != 0) {
-        SlotPlayer *p = n->mUnk_04;
-        if (p->mGroup == 1) {
-            v1 = 1;
-            v3 = p;
-        } else if (p->mGroup == 0) {
-            v2 = 1;
+    riderNode = (Unk02132264A *) mRightBounds.mFirstRider;
+    while (riderNode != NULL) {
+        SlotPlayer *rider = riderNode->mUnk_04;
+        if (rider->mGroup == 1) {
+            hasGroupOneRider = 1;
+            groupOneRider = rider;
+        } else if (rider->mGroup == 0) {
+            hasGroupZeroRider = 1;
         }
-        n = n->mUnk_0c;
+        riderNode = riderNode->mUnk_0c;
     }
-    n = (Unk02132264A *) mLeftBounds.mFirstRider;
-    while (n != 0) {
-        SlotPlayer *p = n->mUnk_04;
-        if (p->mGroup == 1) {
-            v1 = 1;
-            v3 = p;
-        } else if (p->mGroup == 0) {
-            v2 = 1;
+    riderNode = (Unk02132264A *) mLeftBounds.mFirstRider;
+    while (riderNode != NULL) {
+        SlotPlayer *rider = riderNode->mUnk_04;
+        if (rider->mGroup == 1) {
+            hasGroupOneRider = 1;
+            groupOneRider = rider;
+        } else if (rider->mGroup == 0) {
+            hasGroupZeroRider = 1;
         }
-        n = n->mUnk_0c;
+        riderNode = riderNode->mUnk_0c;
     }
-    if (v1 != 0) {
-        mOwnerSlot = v3->mOwnerSlot;
-        if (v3->mPower == SLOT_PLAYER_STATE_POWER_GIANT) {
+    if (hasGroupOneRider != 0) {
+        mOwnerSlot = groupOneRider->mOwnerSlot;
+        if (groupOneRider->mPower == SLOT_PLAYER_STATE_POWER_GIANT) {
             if (mPlayerVelocityY < 0) {
                 mHaltPlayer = 1;
                 mDefeatWithoutPlayer = 0;
                 StartFlash();
                 SetCurrentFunc(func_ov014_0212f900_inline6(), 0);
-                mStomperSlot = v3->mOwnerSlot;
+                mStomperSlot = groupOneRider->mOwnerSlot;
                 AddGaugeValueClamped((s8) mStomperSlot, 10);
                 StartSoundId(SE_EMY_BK_FUMARE_BY_HUGE, &mPos);
                 StartSoundId(SE_PLY_HIP_ATTACK_H, &mPos);
                 AddScoreAtOffsetUnlessTwoSlots(6, 0, 0x48000, mOwnerSlot);
                 DisableContacts();
             } else {
-                Vector *s = &v3->mPos;
-                v.x = s->x;
-                v.y = s->y;
-                v.z = s->z;
+                Vector *s = &groupOneRider->mPos;
+                riderPosition.x = s->x;
+                riderPosition.y = s->y;
+                riderPosition.z = s->z;
                 s32 t = 0x4000;
-                if (v.x < mPos.x) {
+                if (riderPosition.x < mPos.x) {
                     t = -t;
                 }
-                s32 *q = (s32 *) &v3->mVelocity;
+                s32 *q = (s32 *) &groupOneRider->mVelocity;
                 q[1] = t;
-                v3->mMoveSpeed = t;
+                groupOneRider->mMoveSpeed = t;
                 s32 x2 = q[3];
                 s32 x1 = q[2];
                 s32 x0 = q[1];
-                v3->mVelocity.x = x0;
-                v3->mVelocity.y = x1;
-                v3->mVelocity.z = x2;
-                v3->TryJumpWithSpeed(0x6000, 0, 1, 1, 0);
+                groupOneRider->mVelocity.x = x0;
+                groupOneRider->mVelocity.y = x1;
+                groupOneRider->mVelocity.z = x2;
+                groupOneRider->TryJumpWithSpeed(0x6000, 0, 1, 1, 0);
             }
             return;
-        } else if (v3->mPower == SLOT_PLAYER_STATE_POWER_TINY) {
+        } else if (groupOneRider->mPower == SLOT_PLAYER_STATE_POWER_TINY) {
             KuriboFn t1 = func_ov014_0212f900_inline7();
             if (!func_ov014_02132264_inline(&mCurrentFunc, &t1)) {
                 KuriboFn t2 = func_ov014_0212f900_inline8();
                 if (!func_ov014_02132264_inline(&mCurrentFunc, &t2)) {
-                    if ((v3->mUnk_778 & PLAYER_FLAG_GROUND_POUND_DIVE) != 0) {
-                        Vector *s = &v3->mPos;
-                        v.x = s->x;
-                        v.y = s->y;
-                        v.z = s->z;
+                    if ((groupOneRider->mUnk_778 & PLAYER_FLAG_GROUND_POUND_DIVE) != 0) {
+                        Vector *s = &groupOneRider->mPos;
+                        riderPosition.x = s->x;
+                        riderPosition.y = s->y;
+                        riderPosition.z = s->z;
                         {
-                            Vector w(v.x, v.y, v.z + 0x40000);
+                            Vector w(riderPosition.x, riderPosition.y, riderPosition.z + 0x40000);
                             CreateEmitterAt(0xe2, &w);
                         }
                         mFlashRemaining = 5;
@@ -404,28 +404,28 @@ void Kuribo::ResolveBoundsContacts() {
                         StartSoundId(SE_EMY_KURIBO_FUMU, &mPos);
                         StartHurtOrDefeat(1);
                     }
-                    StartSquashAndRepelPlayerUp(v3, 1);
+                    StartSquashAndRepelPlayerUp(groupOneRider, 1);
                 }
             }
-        } else if ((v3->mUnk_778 & PLAYER_FLAG_GROUND_POUND_DIVE) != 0) {
+        } else if ((groupOneRider->mUnk_778 & PLAYER_FLAG_GROUND_POUND_DIVE) != 0) {
             KuriboFn t3 = func_ov014_0212f900_inline9();
             if (!func_ov014_02132264_inline(&mCurrentFunc, &t3)) {
                 KuriboFn t4 = func_ov014_0212f900_inline10();
                 if (!func_ov014_02132264_inline(&mCurrentFunc, &t4)) {
-                    Vector *s = &v3->mPos;
-                    v.x = s->x;
-                    v.y = s->y;
-                    v.z = s->z;
+                    Vector *s = &groupOneRider->mPos;
+                    riderPosition.x = s->x;
+                    riderPosition.y = s->y;
+                    riderPosition.z = s->z;
                     StartFlash();
-                    mStomperPosY = v.y;
-                    mStomperSlot = v3->mOwnerSlot;
+                    mStomperPosY = riderPosition.y;
+                    mStomperSlot = groupOneRider->mOwnerSlot;
                     mResumeFunc = func_ov014_0212f900_inline11();
-                    v3->TryStartBlockedWithAnimation(1);
+                    groupOneRider->TryStartBlockedWithAnimation(1);
                     StartSoundId(SE_EMY_BIG_KURIBO_DAMAGE, &mPos);
                     mDamage += 0x5a;
-                    u16 k = mDamageLevel;
+                    u16 damageLevel = mDamageLevel;
                     if (!StartHurtOrDefeat(0)) {
-                        (this)->AddScoreAtOffsetUnlessTwoSlots(gKuriboScoreKindByDamageLevel[k], 0, 0x48000,
+                        (this)->AddScoreAtOffsetUnlessTwoSlots(gKuriboScoreKindByDamageLevel[damageLevel], 0, 0x48000,
                                                                mOwnerSlot);
                     }
                 }
@@ -433,18 +433,18 @@ void Kuribo::ResolveBoundsContacts() {
         } else {
             KuriboFn t5 = func_ov014_0212f900_inline12();
             if (func_ov014_02132264_inline(&mCurrentFunc, &t5)) {
-                if (v3->mVelocity.y < 0) {
-                    v3->TryJumpWithSpeed(0x4000, 0, 1, 1, 0);
+                if (groupOneRider->mVelocity.y < 0) {
+                    groupOneRider->TryJumpWithSpeed(0x4000, 0, 1, 1, 0);
                 }
-                if ((v3->mUnk_77c & 0x80000000) == 0) {
-                    v3->TryJumpWithSpeed(0x4000, 0, 1, 1, 0);
+                if ((groupOneRider->mUnk_77c & 0x80000000) == 0) {
+                    groupOneRider->TryJumpWithSpeed(0x4000, 0, 1, 1, 0);
                 }
                 return;
             } else {
-                StartSquashAndRepelPlayerUp(v3, 0);
+                StartSquashAndRepelPlayerUp(groupOneRider, 0);
             }
         }
-    } else if (v2 != 0) {
+    } else if (hasGroupZeroRider != 0) {
         ReactiveObject *p = this;
         p->mScalePulseRemaining = 0x18;
         p->mScalePulse = 0x1000;
@@ -470,19 +470,19 @@ void Kuribo::DisableContacts() {
     mRightBounds.RemoveFromList();
 }
 
-static inline BOOL func_ov014_02130c10_inline(KuriboFn *a, KuriboFn *b) {
-    return *a == *b;
+static inline BOOL func_ov014_02130c10_inline(KuriboFn *funcPtr, KuriboFn *otherFuncPtr) {
+    return *funcPtr == *otherFuncPtr;
 }
 
 void Kuribo::RefreshColliderBounds() {
-    s32 a = GetObjectBySlot(gCurrentSlot)->mPower;
-    u16 o = mPlayerIsGiant;
-    if (a == 3) {
+    s32 power = GetObjectBySlot(gCurrentSlot)->mPower;
+    u16 previousPlayerIsGiant = mPlayerIsGiant;
+    if (power == 3) {
         mPlayerIsGiant = 1;
     } else {
         mPlayerIsGiant = 0;
     }
-    if (o != mPlayerIsGiant) {
+    if (previousPlayerIsGiant != mPlayerIsGiant) {
         if (mPlayerIsGiant != 0) {
             mColliderOffsetX = 0;
             mColliderOffsetY = 0x38000;
@@ -501,12 +501,12 @@ void Kuribo::RefreshColliderBounds() {
     mCollider.mParams.mHalfHeight = mColliderHalfHeight;
 }
 
-static inline BOOL func_ov014_02130f30_inline(KuriboFn *a, KuriboFn *b) {
-    return *a == *b;
+static inline BOOL func_ov014_02130f30_inline(KuriboFn *funcPtr, KuriboFn *otherFuncPtr) {
+    return *funcPtr == *otherFuncPtr;
 }
 
-static inline BOOL func_ov014_02131cf8_inline(KuriboFn *a, KuriboFn *b) {
-    return *a == *b;
+static inline BOOL func_ov014_02131cf8_inline(KuriboFn *funcPtr, KuriboFn *otherFuncPtr) {
+    return *funcPtr == *otherFuncPtr;
 }
 
 void Kuribo::UpdateFlash() {
@@ -531,25 +531,25 @@ void Kuribo::StartFlash() {
     mFlashRemaining = 0x40;
 }
 
-void Kuribo::ResolveContactWithPlayer(Collider *a, ReactiveObject *b) {
-    if (GetBlueShellSlideKind(b) == 1) {
-        u8 k = GetNearestHorizontalSignBit(this, &mPos);
-        PlaneVector w;
-        w.mX = gKuriboKnockBackSpeed[k];
-        w.mY = 0x2000;
+void Kuribo::ResolveContactWithPlayer(Collider *a, ReactiveObject *reactiveObject) {
+    if (GetBlueShellSlideKind(reactiveObject) == 1) {
+        u8 nearestHorizontalSignBit = GetNearestHorizontalSignBit(this, &mPos);
+        PlaneVector knockBackVector;
+        knockBackVector.mX = gKuriboKnockBackSpeed[nearestHorizontalSignBit];
+        knockBackVector.mY = 0x2000;
         if (mKnockBackTimer == 0) {
-            ((SlotPlayer *) b)->KnockBackOrNudgeLight(&w);
+            ((SlotPlayer *) reactiveObject)->KnockBackOrNudgeLight(&knockBackVector);
             mKnockBackTimer = 0x10;
-            Vector *s = &b->mPos;
-            Vector v = *s;
-            v.x += gKuriboContactEmitterOffsetX[k];
-            v.y += 0x8000;
-            v.z = 0x200000;
-            CreateEmitterAt(0x56, &v);
-            CreateEmitterAt(0x57, &v);
+            Vector *s = &reactiveObject->mPos;
+            Vector emitterPos = *s;
+            emitterPos.x += gKuriboContactEmitterOffsetX[nearestHorizontalSignBit];
+            emitterPos.y += 0x8000;
+            emitterPos.z = 0x200000;
+            CreateEmitterAt(0x56, &emitterPos);
+            CreateEmitterAt(0x57, &emitterPos);
         }
     } else {
-        b->func_v25(this, 0, 0x4000, 0);
+        reactiveObject->func_v25(this, 0, 0x4000, 0);
     }
 }
 
@@ -575,32 +575,32 @@ void Kuribo::ReactToPlayerAttack() {
 }
 
 void Kuribo::ReactToPowerThreeContact() {
-    ReactiveObject *p = (ReactiveObject *) GetObjectBySlot(mOwnerSlot);
+    ReactiveObject *ownerSlotObject = (ReactiveObject *) GetObjectBySlot(mOwnerSlot);
     if (mRecoilTimer != 0) {
         return;
     }
-    u8 k = GetNearestHorizontalSignBit(this, &mPos);
-    Vector v;
+    u8 nearestHorizontalSignBit = GetNearestHorizontalSignBit(this, &mPos);
+    Vector emitterPos;
     s32 y = mPos.y;
     s32 x = mPos.x;
-    s32 z = y + 0x50000;
-    v.x = x + gKuriboGiantEmitterOffsetX[k];
-    v.y = z;
-    v.z = 0x200000;
-    CreateSecondEmitterAt(8, v);
-    CreateSecondEmitterAt(9, v);
-    CreateSecondEmitterAt(10, v);
-    PlaneVector w;
-    w.mX = gKuriboKnockBackSpeed[k];
-    w.mY = 0x2000;
+    s32 emitterY = y + 0x50000;
+    emitterPos.x = x + gKuriboGiantEmitterOffsetX[nearestHorizontalSignBit];
+    emitterPos.y = emitterY;
+    emitterPos.z = 0x200000;
+    CreateSecondEmitterAt(8, emitterPos);
+    CreateSecondEmitterAt(9, emitterPos);
+    CreateSecondEmitterAt(10, emitterPos);
+    PlaneVector knockBackVector;
+    knockBackVector.mX = gKuriboKnockBackSpeed[nearestHorizontalSignBit];
+    knockBackVector.mY = 0x2000;
     if (mKnockBackTimer == 0) {
-        ((SlotPlayer *) p)->KnockBackOrNudgeLight(&w);
+        ((SlotPlayer *) ownerSlotObject)->KnockBackOrNudgeLight(&knockBackVector);
         mKnockBackTimer = 0x10;
     }
     KuriboFn u = func_ov014_0212f900_inline14();
     if (!func_ov014_02131cf8_inline(&mCurrentFunc, &u)) {
         mRecoilTimer = 0x20;
-        mVelocity.x = gKuriboRecoilVelocityX[k ^ 1];
+        mVelocity.x = gKuriboRecoilVelocityX[nearestHorizontalSignBit ^ 1];
         mTargetVelocity.x = 0;
         mResumeFunc = mCurrentFunc;
         SetCurrentFunc(func_ov014_0212f900_inline15(), 0);
@@ -619,9 +619,9 @@ void Kuribo::ReactToBlueShellSlide() {
     StartFlash();
     mDamage += 90;
     StartSoundId(SE_EMY_BOSS_DAMAGE, &mPos);
-    u16 s = mDamageLevel;
+    u16 damageLevel = mDamageLevel;
     if (StartHurtOrDefeat(1) == 0) {
-        AddScoreAtOffsetUnlessTwoSlots(gKuriboScoreKindByDamageLevel[s], 0, 0x48000, mOwnerSlot);
+        AddScoreAtOffsetUnlessTwoSlots(gKuriboScoreKindByDamageLevel[damageLevel], 0, 0x48000, mOwnerSlot);
     } else {
         StartSoundId(SE_EMY_KAME_KERU, &mPos);
     }
@@ -822,12 +822,12 @@ void Kuribo::StartFootstepImpactAtFrame() {
 }
 
 BOOL Kuribo::TryFlagPlayerInRect() {
-    u8 o = GetObjectBySlot((GetCurrentSlotObject())->mOwnerSlot)->mContainingRectId;
-    if (o == mContainingRectId) {
+    u8 ownerRectId = GetObjectBySlot((GetCurrentSlotObject())->mOwnerSlot)->mContainingRectId;
+    if (ownerRectId == mContainingRectId) {
         mUnk_7b0 = 1;
-        return 1;
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
 BOOL Kuribo::AdvanceUntilFlag(s32 a) {
@@ -850,7 +850,7 @@ BOOL Kuribo::AdvanceUntilFlag(s32 a) {
         }
         mModel.mFrameIndexCounter.AdvanceFrame();
     }
-    return 1;
+    return TRUE;
 }
 
 BOOL Kuribo::AdvanceMoveToHome(s32 a) {
@@ -886,7 +886,7 @@ BOOL Kuribo::AdvanceMoveToHome(s32 a) {
         }
         mModel.mFrameIndexCounter.AdvanceFrame();
     }
-    return 1;
+    return TRUE;
 }
 
 BOOL Kuribo::AdvanceGrow(s32 a) {
@@ -927,7 +927,7 @@ BOOL Kuribo::AdvanceGrow(s32 a) {
         }
         mModel.mFrameIndexCounter.AdvanceFrame();
     }
-    return 1;
+    return TRUE;
 }
 
 void Kuribo::UpdateRandomTexturePattern() {
@@ -952,25 +952,25 @@ void Kuribo::UpdateRandomTexturePattern() {
 
 BOOL Kuribo::AdvanceMoveInFacing(s32 a) {
     s32 step = mCurrentFuncStep;
-    u8 t = mFacing;
+    u8 facing = mFacing;
     if (step == 0) {
         mCurrentFuncStep = step + 1;
         mSquashTimer = 0;
         mKuriboNsbtp.StartAnimation(0, 0x40000000, 0x1000, 0);
         if (mDamageLevel == 0) {
             mModel.StartAnimation(0, 0, 0xc00, 0);
-            mVelocity.x = gKuriboMoveVelocitySlow[t];
+            mVelocity.x = gKuriboMoveVelocitySlow[facing];
             mVelocity.y = 0;
             mVelocity.z = 0;
             mKuriboNsbtp.mFrameCounter.mSpeedPerCall = 0xc00;
         } else if (mDamageLevel == 1) {
             mModel.StartAnimation(0, 0, 0x1000, 0);
-            mVelocity.x = gKuriboMoveVelocityMedium[t];
+            mVelocity.x = gKuriboMoveVelocityMedium[facing];
             mVelocity.y = 0;
             mVelocity.z = 0;
         } else {
             mModel.StartAnimation(0, 0, 0x1400, 0);
-            mVelocity.x = gKuriboMoveVelocityFast[t];
+            mVelocity.x = gKuriboMoveVelocityFast[facing];
             mVelocity.y = 0;
             mVelocity.z = 0;
             mKuriboNsbtp.mFrameCounter.mSpeedPerCall = 0x1400;
@@ -991,14 +991,14 @@ BOOL Kuribo::AdvanceMoveInFacing(s32 a) {
         if (mFlipTimer != 0) {
             mFlipTimer--;
         } else {
-            u32 r = AdvanceRandomAndSetCallerWrapper() >> 16;
+            u32 randomBits = AdvanceRandomAndSetCallerWrapper() >> 16;
             if (mDamageLevel == 2) {
-                mFlipTimer = (r & 0x7f) + 0x80;
+                mFlipTimer = (randomBits & 0x7f) + 0x80;
             } else {
-                mFlipTimer = (u16) ((r >> 8) & 0xff) + 0xc0;
+                mFlipTimer = (u16) ((randomBits >> 8) & 0xff) + 0xc0;
             }
             BOOL f = 1;
-            if ((r & 2) != 0) {
+            if ((randomBits & 2) != 0) {
                 f = 0;
             }
             if (f) {
@@ -1011,7 +1011,7 @@ BOOL Kuribo::AdvanceMoveInFacing(s32 a) {
         }
         mModel.mFrameIndexCounter.AdvanceFrame();
     }
-    return 1;
+    return TRUE;
 }
 
 BOOL Kuribo::AdvanceFlipFacingAndRotate(s32 a) {
@@ -1062,7 +1062,7 @@ BOOL Kuribo::AdvanceFlipFacingAndRotate(s32 a) {
         }
         mModel.mFrameIndexCounter.AdvanceFrame();
     }
-    return 1;
+    return TRUE;
 }
 
 BOOL Kuribo::AdvanceRecoil(s32 a) {
@@ -1086,7 +1086,7 @@ BOOL Kuribo::AdvanceRecoil(s32 a) {
         mModel.mFrameIndexCounter.AdvanceFrame();
         mKuriboNsbtp.AdvanceAnimationFrame();
     }
-    return 1;
+    return TRUE;
 }
 
 BOOL Kuribo::AdvanceHurtCarryPlayer(s32 a) {
@@ -1099,69 +1099,69 @@ BOOL Kuribo::AdvanceHurtCarryPlayer(s32 a) {
         mVelocity.y = 0;
         mVelocity.z = 0;
         mFirstTimer = 0x20;
-        Vector v = mPos;
-        func_ov010_02105640_inline(v, mPos.x, mPos.y + 0x4c000, mPos.z);
-        CreateSecondEmitterAt(11, v);
-        CreateSecondEmitterAt(12, v);
-        CreateSecondEmitterAt(13, v);
-        CreateSecondEmitterAt(14, v);
-        CreateSecondEmitterAt(15, v);
+        Vector emitterPos = mPos;
+        func_ov010_02105640_inline(emitterPos, mPos.x, mPos.y + 0x4c000, mPos.z);
+        CreateSecondEmitterAt(11, emitterPos);
+        CreateSecondEmitterAt(12, emitterPos);
+        CreateSecondEmitterAt(13, emitterPos);
+        CreateSecondEmitterAt(14, emitterPos);
+        CreateSecondEmitterAt(15, emitterPos);
     } else if (step != -1) {
         AdvanceVelocityY();
         AdvancePositionByAngle();
         RefreshTileContactsClearVelocityY();
-        SlotPlayer *p = GetObjectBySlot(mStomperSlot);
+        SlotPlayer *slotPlayer = GetObjectBySlot(mStomperSlot);
         Vector w;
-        Vector *q = &p->mPos;
+        Vector *q = &slotPlayer->mPos;
         s32 x = q->x;
         w.x = x;
         w.y = q->y;
         s32 z = q->z;
         w.z = z;
-        s32 t = mBoundsAnchorPos.y;
-        w.y = t;
-        p->mPos.x = x;
-        p->mPos.y = t;
-        p->mPos.z = z;
+        s32 anchorY = mBoundsAnchorPos.y;
+        w.y = anchorY;
+        slotPlayer->mPos.x = x;
+        slotPlayer->mPos.y = anchorY;
+        slotPlayer->mPos.z = z;
         if (mModel.mFrameIndexCounter.IsAtEnd() != 0 && mFirstTimer == 0) {
             SetCurrentFunc(func_ov014_0212f900_inline25(), 0);
         }
         mModel.mFrameIndexCounter.AdvanceFrame();
         mKuriboNsbtp.AdvanceAnimationFrame();
     }
-    return 1;
+    return TRUE;
 }
 
 BOOL Kuribo::AdvanceHurtThrowPlayerAway(s32 a) {
     s32 step = mCurrentFuncStep;
     if (step == 0) {
-        SlotPlayer *p = GetObjectBySlot(mStomperSlot);
+        SlotPlayer *slotPlayer = GetObjectBySlot(mStomperSlot);
         mThrownPlayerSlot = mStomperSlot;
-        p->EnterDefaultAction();
+        slotPlayer->EnterDefaultAction();
         Vector v;
-        Vector *w = &p->mPos;
+        Vector *w = &slotPlayer->mPos;
         v.x = w->x;
         v.y = w->y;
         v.z = w->z;
-        Vector *q = &p->mVelocity;
-        s32 f = v.x < mPos.x ? -0x6000 : 0x6000;
-        q->x = f;
-        p->mMoveSpeed = f;
+        Vector *q = &slotPlayer->mVelocity;
+        s32 horizontalSpeed = v.x < mPos.x ? -0x6000 : 0x6000;
+        q->x = horizontalSpeed;
+        slotPlayer->mMoveSpeed = horizontalSpeed;
         s32 z = q->z;
         s32 y = q->y;
         s32 x = q->x;
-        p->mVelocity.x = x;
-        p->mVelocity.y = y;
-        p->mVelocity.z = z;
-        (p)->func_ov011_0212beb8(0x3800, 8, 1, 1, 0);
-        s32 t = mStomperPosY;
+        slotPlayer->mVelocity.x = x;
+        slotPlayer->mVelocity.y = y;
+        slotPlayer->mVelocity.z = z;
+        (slotPlayer)->func_ov011_0212beb8(0x3800, 8, 1, 1, 0);
+        s32 newPosY = mStomperPosY;
         s32 c = v.z;
         s32 a = v.x;
-        v.y = t;
-        p->mPos.x = a;
-        p->mPos.y = t;
-        p->mPos.z = c;
-        p->mUnk_77c |= 0x80000000;
+        v.y = newPosY;
+        slotPlayer->mPos.x = a;
+        slotPlayer->mPos.y = newPosY;
+        slotPlayer->mPos.z = c;
+        slotPlayer->mUnk_77c |= 0x80000000;
         mCurrentFuncStep = mCurrentFuncStep + 1;
         mModel.StartAnimation(2, 0x40000000, 0x800, 0);
         mKuriboNsbtp.StartAnimation(4, 0x40000000, 0x800, 0);
@@ -1179,7 +1179,7 @@ BOOL Kuribo::AdvanceHurtThrowPlayerAway(s32 a) {
         mModel.mFrameIndexCounter.AdvanceFrame();
         mKuriboNsbtp.AdvanceAnimationFrame();
     }
-    return 1;
+    return TRUE;
 }
 
 BOOL Kuribo::AdvanceSpinThenDefeat(s32 a) {
@@ -1218,7 +1218,7 @@ BOOL Kuribo::AdvanceSpinThenDefeat(s32 a) {
             }
         }
     }
-    return 1;
+    return TRUE;
 }
 
 BOOL Kuribo::AdvanceDefeatWithoutPlayer(s32 a) {
@@ -1242,7 +1242,7 @@ BOOL Kuribo::AdvanceDefeatWithoutPlayer(s32 a) {
         mModel.mFrameIndexCounter.AdvanceFrame();
         mKuriboNsbtp.AdvanceAnimationFrame();
     }
-    return 1;
+    return TRUE;
 }
 
 BOOL Kuribo::AdvanceDefeatCarryPlayer(s32 a) {
@@ -1251,13 +1251,13 @@ BOOL Kuribo::AdvanceDefeatCarryPlayer(s32 a) {
         mCurrentFuncStep = step + 1;
         mModel.StartAnimation(1, 0x40000000, 0x800, 0);
         mKuriboNsbtp.StartAnimation(1, 0x40000000, 0x800, 0);
-        Vector v = mPos;
-        v = Vector(mPos.x, mPos.y + 0x4c000, mPos.z);
-        CreateSecondEmitterAt(11, v);
-        CreateSecondEmitterAt(12, v);
-        CreateSecondEmitterAt(13, v);
-        CreateSecondEmitterAt(14, v);
-        CreateSecondEmitterAt(15, v);
+        Vector emitterPos = mPos;
+        emitterPos = Vector(mPos.x, mPos.y + 0x4c000, mPos.z);
+        CreateSecondEmitterAt(11, emitterPos);
+        CreateSecondEmitterAt(12, emitterPos);
+        CreateSecondEmitterAt(13, emitterPos);
+        CreateSecondEmitterAt(14, emitterPos);
+        CreateSecondEmitterAt(15, emitterPos);
         mEdgeZoomActive = 0;
         data_ov000_020cad08 |= 1;
         mVelocity.x = 0;
@@ -1268,17 +1268,17 @@ BOOL Kuribo::AdvanceDefeatCarryPlayer(s32 a) {
         mUnk_796 = 1;
     } else if (step != -1) {
         if (mDefeatWithoutPlayer == 0) {
-            SlotPlayer *p = GetObjectBySlot(mStomperSlot);
-            Vector *w = &p->mPos;
+            SlotPlayer *slotPlayer = GetObjectBySlot(mStomperSlot);
+            Vector *w = &slotPlayer->mPos;
             s32 z = w->z;
             s32 x = w->x;
             s32 y = mBoundsAnchorPos.y;
-            p->mPos.x = x;
-            p->mPos.y = y;
-            p->mPos.z = z;
+            slotPlayer->mPos.x = x;
+            slotPlayer->mPos.y = y;
+            slotPlayer->mPos.z = z;
             if (mHaltPlayer != 0) {
-                p->mVelocity.x = 0;
-                p->mMoveSpeed = 0;
+                slotPlayer->mVelocity.x = 0;
+                slotPlayer->mMoveSpeed = 0;
             }
         }
         if (mModel.mFrameIndexCounter.IsAtEnd() != 0) {
@@ -1289,7 +1289,7 @@ BOOL Kuribo::AdvanceDefeatCarryPlayer(s32 a) {
         mModel.mFrameIndexCounter.AdvanceFrame();
         mKuriboNsbtp.AdvanceAnimationFrame();
     }
-    return 1;
+    return TRUE;
 }
 
 BOOL Kuribo::AdvanceDefeatReleasePlayer(s32 a) {
@@ -1323,7 +1323,7 @@ BOOL Kuribo::AdvanceDefeatReleasePlayer(s32 a) {
         mModel.mFrameIndexCounter.AdvanceFrame();
         mKuriboNsbtp.AdvanceAnimationFrame();
     }
-    return 1;
+    return TRUE;
 }
 
 BOOL Kuribo::AdvanceDefeatFog(s32 a) {
@@ -1366,7 +1366,7 @@ BOOL Kuribo::AdvanceDefeatFog(s32 a) {
             }
         }
     }
-    return 1;
+    return TRUE;
 }
 
 BOOL Kuribo::AdvanceDefeatFinish(s32 a) {
@@ -1388,17 +1388,18 @@ BOOL Kuribo::AdvanceDefeatFinish(s32 a) {
         CreateSecondEmitterAt(5, v);
         RequestEndAndAdjustEntry(1);
     }
-    return 1;
+    return TRUE;
 }
 
 s32 Kuribo::TryCreateModelsOrLocateTexture() {
-    NNSG3dResFileHeader *a = FindSlotFileData(FILE_ENEMY_KURIBO_NSBMD);
-    NNSG3dResFileHeader *b = FindSlotFileData(FILE_ENEMY_KURIBO_NSBCA);
-    if (mModel.TryInitModelAndAnm(a, b, 0, 0, 0) == 0) {
+    NNSG3dResFileHeader *modelFileData = FindSlotFileData(FILE_ENEMY_KURIBO_NSBMD);
+    NNSG3dResFileHeader *animationFileData = FindSlotFileData(FILE_ENEMY_KURIBO_NSBCA);
+    if (mModel.TryInitModelAndAnm(modelFileData, animationFileData, 0, 0, 0) == 0) {
         return 0;
     }
-    void *c = FindSlotFileData(FILE_ENEMY_KURIBO_NSBTP);
-    return mKuriboNsbtp.InitAnimationObjectAndCounter(&mModel.mRenderObject, c, 0, mModel.mTextureResource) != 0;
+    void *patternFileData = FindSlotFileData(FILE_ENEMY_KURIBO_NSBTP);
+    return mKuriboNsbtp.InitAnimationObjectAndCounter(&mModel.mRenderObject, patternFileData, 0,
+                                                      mModel.mTextureResource) != 0;
 }
 
 s32 Kuribo::TryInitOnCreate() {
@@ -1505,7 +1506,7 @@ BOOL Kuribo::AdvanceNormalState() {
     }
     mUnk_4e8.ResetContactsKeepPrevBits();
     mPlayerVelocityY = GetObjectBySlot(gCurrentSlot)->mVelocity.y;
-    return 1;
+    return TRUE;
 }
 
 void Kuribo::RefreshNodePositionsAfterDraw() {

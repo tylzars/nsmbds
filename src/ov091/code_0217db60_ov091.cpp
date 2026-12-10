@@ -11,29 +11,29 @@
 #include "autoload_3/data_02085b10.h"
 
 void WaveSurface::InitSegments() {
-    TwoPointLine *v1 = mSegments;
-    TwoPointLine *v2 = v1 + 32;
-    s32 v3 = 0;
+    TwoPointLine *segment = mSegments;
+    TwoPointLine *segmentsEnd = segment + 32;
+    s32 startX = 0;
     do {
-        v1->SetupFromArgs(this, v3, 0, v3 + 0x8000, 0);
-        v1->mLineFlags |= 1;
-        v1->AddToList();
-        v1++;
-        v3 += 0x8000;
-    } while (v1 < v2);
+        segment->SetupFromArgs(this, startX, 0, startX + 0x8000, 0);
+        segment->mLineFlags |= 1;
+        segment->AddToList();
+        segment++;
+        startX += 0x8000;
+    } while (segment < segmentsEnd);
 }
 
 void WaveSurface::SetSegmentEnds() {
-    TwoPointLine *v2 = mSegments;
-    TwoPointLine *v3 = v2 + 32;
-    s32 v4 = 0;
-    s32 *v1 = mWaveValues;
+    TwoPointLine *segment = mSegments;
+    TwoPointLine *segmentsEnd = segment + 32;
+    s32 startX = 0;
+    s32 *waveValuePtr = mWaveValues;
     do {
-        v2->SortCoordinatesLeftToRight(v4, v1[0], v4 + 0x8000, v1[1]);
-        v2++;
-        v4 += 0x8000;
-        v1++;
-    } while (v2 < v3);
+        segment->SortCoordinatesLeftToRight(startX, waveValuePtr[0], startX + 0x8000, waveValuePtr[1]);
+        segment++;
+        startX += 0x8000;
+        waveValuePtr++;
+    } while (segment < segmentsEnd);
 }
 
 void WaveSurface::UpdateSegmentPointsFromOwner() {
@@ -64,14 +64,14 @@ BOOL WaveSurface::AdvanceNormalState() {
 s32 WaveSurface::DrawObject() {
     NNS_G3dGeFlushBuffer();
     G3_LoadMtx43(&gViewMatrix);
-    s32 v3 = mPos.z;
+    s32 posZ = mPos.z;
     s32 v5 = 0;
-    s32 *v4 = mWaveValues;
-    s32 v2 = mPos.y;
-    s32 v1 = mPos.x;
-    reg_G3_MTX_TRANS = v1;
-    reg_G3_MTX_TRANS = v2;
-    reg_G3_MTX_TRANS = v3;
+    s32 *waveValuePtr = mWaveValues;
+    s32 posY = mPos.y;
+    s32 posX = mPos.x;
+    reg_G3_MTX_TRANS = posX;
+    reg_G3_MTX_TRANS = posY;
+    reg_G3_MTX_TRANS = posZ;
     reg_G3_MTX_SCALE = 0x40000;
     reg_G3_MTX_SCALE = 0x40000;
     reg_G3_MTX_SCALE = 0x40000;
@@ -85,18 +85,18 @@ s32 WaveSurface::DrawObject() {
     reg_G3_VTX_16 = v5;
     reg_G3_COLOR = 0x210;
     reg_G3_VTX_XY = v5;
-    s32 *v7 = v4 + 33;
+    s32 *waveValuesEnd = waveValuePtr + 33;
     v5 += 0x200;
-    v4++;
+    waveValuePtr++;
     do {
         reg_G3_COLOR = 0x3ff;
-        u16 v6 = (s16) v5;
-        reg_G3_VTX_XY = v6 | (u16) ((*v4 << 10) >> 16) << 16;
+        u16 vertexX = (s16) v5;
+        reg_G3_VTX_XY = vertexX | (u16) ((*waveValuePtr << 10) >> 16) << 16;
         reg_G3_COLOR = 0x210;
-        v4++;
-        reg_G3_VTX_XY = v6;
+        waveValuePtr++;
+        reg_G3_VTX_XY = vertexX;
         v5 += 0x200;
-    } while (v4 < v7);
+    } while (waveValuePtr < waveValuesEnd);
     reg_G3_END_VTXS = 0;
     return TRUE;
 }
