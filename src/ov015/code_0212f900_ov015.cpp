@@ -55,101 +55,91 @@ const ColliderParams gBossPackunColliderParams = {0x18000, 0x10000, 0x14000, 0x1
                                                   0,       0xd3,    0xfffe,  0,       ResolveEnemyOrPlayerContact};
 ProcessKindRecord gBossPackunRecord = {{CreateBossPackun, 0x77, 0x8a}, BossPackun::LoadBossPackunFiles};
 
-static inline BossPackunFn func_ov015_02134570_inline();
-static inline BossPackunFn func_ov015_021345b0_inline();
-static inline BossPackunFn func_ov015_021346e8_inline();
-static inline BossPackunFn func_ov015_021345a0_inline();
-static inline BossPackunFn func_ov015_02134568_inline();
-static inline BossPackunFn func_ov015_02134578_inline();
-static inline BossPackunFn func_ov015_02134708_inline();
-static inline BossPackunFn func_ov015_02134720_inline();
-static inline BossPackunFn func_ov015_02134718_inline();
-
-static inline BossPackunFn func_ov015_021346f8_inline() {
+inline BossPackunFn BossPackun::DefeatFogFromReactToProjectile() {
     return &BossPackun::AdvanceDefeatFog;
 }
 
-static inline BossPackunFn func_ov015_021346f0_inline() {
+inline BossPackunFn BossPackun::JumpAndLandFromAnimationThenJumpOrChaseFirst() {
     return &BossPackun::AdvanceJumpAndLand;
 }
 
-static inline BossPackunFn func_ov015_02134608_inline() {
+inline BossPackunFn BossPackun::AnimationThenJumpOrChaseFromDamageableWithEmitterFirst() {
     return &BossPackun::AdvanceAnimationThenJumpOrChase;
 }
 
-static inline BossPackunFn func_ov015_021346e0_inline() {
+inline BossPackunFn BossPackun::DefeatFogFromReactToBlueShellSlide() {
     return &BossPackun::AdvanceDefeatFog;
 }
 
-static inline BossPackunFn func_ov015_021346d8_inline() {
+inline BossPackunFn BossPackun::FallThenSlamFromReactToBlueShellSlideFirst() {
     return &BossPackun::AdvanceFallThenSlam;
 }
 
-static inline BossPackunFn func_ov015_021346d0_inline() {
+inline BossPackunFn BossPackun::FallThenSlamFromReactToBlueShellSlideSecond() {
     return &BossPackun::AdvanceFallThenSlam;
 }
 
-static inline BossPackunFn func_ov015_021346c8_inline() {
+inline BossPackunFn BossPackun::FallThenSlamFromReactToBlueShellSlideThird() {
     return &BossPackun::AdvanceFallThenSlam;
 }
 
-static inline BossPackunFn func_ov015_021346c0_inline() {
+inline BossPackunFn BossPackun::FallThenSlamFromReactToBlueShellSlideFourth() {
     return &BossPackun::AdvanceFallThenSlam;
 }
 
-static inline BossPackunFn func_ov015_021346b8_inline() {
+inline BossPackunFn BossPackun::AnimationThenResumeFromReactToGroundPoundDive() {
     return &BossPackun::AdvanceAnimationThenResume;
 }
 
-static inline BossPackunFn func_ov015_021346b0_inline() {
+inline BossPackunFn BossPackun::DefeatScaleUpThenDownFromReactToGroundPoundDive() {
     return &BossPackun::AdvanceDefeatScaleUpThenDown;
 }
 
-static inline BossPackunFn func_ov015_021345e8_inline() {
+inline BossPackunFn BossPackun::DefeatFogFromDamageableWithEmitterFirst() {
     return &BossPackun::AdvanceDefeatFog;
 }
 
-static inline BossPackunFn func_ov015_021346a0_inline() {
+inline BossPackunFn BossPackun::FallThenSlamFromReactToPlayerAttack() {
     return &BossPackun::AdvanceFallThenSlam;
 }
 
-static inline BossPackunFn func_ov015_02134698_inline() {
+inline BossPackunFn BossPackun::UntilBitSetFromApplyBoundsContactDamageFirst() {
     return &BossPackun::AdvanceUntilBitSet;
 }
 
-static inline BossPackunFn func_ov015_02134690_inline() {
+inline BossPackunFn BossPackun::AnimationThenResumeFromApplyBoundsContactDamage() {
     return &BossPackun::AdvanceAnimationThenResume;
 }
 
-static inline BossPackunFn func_ov015_02134688_inline() {
+inline BossPackunFn BossPackun::DefeatScaleUpThenDownFromApplyBoundsContactDamage() {
     return &BossPackun::AdvanceDefeatScaleUpThenDown;
 }
 
-static inline BossPackunFn func_ov015_02134680_inline() {
+inline BossPackunFn BossPackun::DefeatFogFromApplyBoundsContactDamageFirst() {
     return &BossPackun::AdvanceDefeatFog;
 }
 
-static inline BossPackunFn func_ov015_02134678_inline() {
+inline BossPackunFn BossPackun::UntilBitSetFromApplyBoundsContactDamageSecond() {
     return &BossPackun::AdvanceUntilBitSet;
 }
 
-static inline BossPackunFn func_ov015_02134670_inline() {
+inline BossPackunFn BossPackun::IntroFromApplyBoundsContactDamage() {
     return &BossPackun::AdvanceIntro;
 }
 
-static inline BossPackunFn func_ov015_02134668_inline() {
+inline BossPackunFn BossPackun::IntroWithPreludeFromApplyBoundsContactDamage() {
     return &BossPackun::AdvanceIntroWithPrelude;
 }
 
-static inline BossPackunFn func_ov015_02134660_inline() {
+inline BossPackunFn BossPackun::DefeatFogFromApplyBoundsContactDamageSecond() {
     return &BossPackun::AdvanceDefeatFog;
 }
 
-static inline BossPackunFn func_ov015_02134658_inline() {
+inline BossPackunFn BossPackun::IntroWithPreludeFromUntilBitSet() {
     return &BossPackun::AdvanceIntroWithPrelude;
 }
 
-static inline BossPackunFn func_ov015_02134650_inline() {
+inline BossPackunFn BossPackun::IntroFromUntilBitSet() {
     return &BossPackun::AdvanceIntro;
 }
 
@@ -162,95 +152,95 @@ static inline void func_ov015_02130100_inline(BossPackun *bossPackun) {
     }
 }
 
-static inline BossPackunFn func_ov015_02134640_inline() {
+inline BossPackunFn BossPackun::UntilBitSetFromTryInitOnCreate() {
     return &BossPackun::AdvanceUntilBitSet;
 }
 
-static inline BossPackunFn func_ov015_021345b8_inline() {
+inline BossPackunFn BossPackun::DefeatFogFromFallThenSlam() {
     return &BossPackun::AdvanceDefeatFog;
 }
 
-static inline BossPackunFn func_ov015_02134630_inline() {
+inline BossPackunFn BossPackun::ChaseThenLeapFromIntroWithPrelude() {
     return &BossPackun::AdvanceChaseThenLeap;
 }
 
-static inline BossPackunFn func_ov015_02134638_inline() {
+inline BossPackunFn BossPackun::ChaseThenLeapFromIntro() {
     return &BossPackun::AdvanceChaseThenLeap;
 }
 
-static inline BossPackunFn func_ov015_02134620_inline() {
+inline BossPackunFn BossPackun::FallThenSlamFromResolveContactWithPlayerFirst() {
     return &BossPackun::AdvanceFallThenSlam;
 }
 
-static inline BossPackunFn func_ov015_02134618_inline() {
+inline BossPackunFn BossPackun::IntroWithPreludeFromReactToProjectile() {
     return &BossPackun::AdvanceIntroWithPrelude;
 }
 
-static inline BossPackunFn func_ov015_02134700_inline() {
+inline BossPackunFn BossPackun::ChaseThenLeapFromAnimationThenJumpOrChaseFirst() {
     return &BossPackun::AdvanceChaseThenLeap;
 }
 
-static inline BossPackunFn func_ov015_02134598_inline() {
+inline BossPackunFn BossPackun::ChaseThenLeapFromJumpAndLandFirst() {
     return &BossPackun::AdvanceChaseThenLeap;
 }
 
-static inline BossPackunFn func_ov015_02134600_inline() {
+inline BossPackunFn BossPackun::DefeatFogFromDamageableWithEmitterSecond() {
     return &BossPackun::AdvanceDefeatFog;
 }
 
-static inline BossPackunFn func_ov015_021345f8_inline() {
+inline BossPackunFn BossPackun::AnimationThenJumpOrChaseFromDamageableWithEmitterSecond() {
     return &BossPackun::AdvanceAnimationThenJumpOrChase;
 }
 
-static inline BossPackunFn func_ov015_021345f0_inline() {
+inline BossPackunFn BossPackun::AnimationThenJumpOrChaseFromDamageableWithEmitterThird() {
     return &BossPackun::AdvanceAnimationThenJumpOrChase;
 }
 
-static inline BossPackunFn func_ov015_02134588_inline() {
+inline BossPackunFn BossPackun::SlamAndCreateEmittersFromFallThenSlamFirst() {
     return &BossPackun::AdvanceSlamAndCreateEmitters;
 }
 
-static inline BossPackunFn func_ov015_021345e0_inline() {
+inline BossPackunFn BossPackun::AnimationThenJumpOrChaseFromAnimationThenResume() {
     return &BossPackun::AdvanceAnimationThenJumpOrChase;
 }
 
-static inline BossPackunFn func_ov015_021345d8_inline() {
+inline BossPackunFn BossPackun::DefeatFogFromAnimationThenResumeFirst() {
     return &BossPackun::AdvanceDefeatFog;
 }
 
-static inline BossPackunFn func_ov015_021345d0_inline() {
+inline BossPackunFn BossPackun::DefeatFogFromAnimationThenResumeSecond() {
     return &BossPackun::AdvanceDefeatFog;
 }
 
-static inline BossPackunFn func_ov015_021345c8_inline() {
+inline BossPackunFn BossPackun::JumpAndLandFromAnimationThenJumpOrChaseSecond() {
     return &BossPackun::AdvanceJumpAndLand;
 }
 
-static inline BossPackunFn func_ov015_021345c0_inline() {
+inline BossPackunFn BossPackun::SlamAndCreateEmittersFromFallThenSlamSecond() {
     return &BossPackun::AdvanceSlamAndCreateEmitters;
 }
 
-static inline BossPackunFn func_ov015_021345a8_inline() {
+inline BossPackunFn BossPackun::UntilBitSetFromReactToProjectile() {
     return &BossPackun::AdvanceUntilBitSet;
 }
 
-static inline BossPackunFn func_ov015_02134628_inline() {
+inline BossPackunFn BossPackun::SlamAndCreateEmittersFromChaseThenLeap() {
     return &BossPackun::AdvanceSlamAndCreateEmitters;
 }
 
-static inline BossPackunFn func_ov015_021346a8_inline() {
+inline BossPackunFn BossPackun::DefeatFogFromReactToGroundPoundDive() {
     return &BossPackun::AdvanceDefeatFog;
 }
 
-static inline BossPackunFn func_ov015_02134710_inline() {
+inline BossPackunFn BossPackun::DefeatScaleUpThenDownFromResolveContactWithPlayer() {
     return &BossPackun::AdvanceDefeatScaleUpThenDown;
 }
 
-static inline BossPackunFn func_ov015_02134610_inline() {
+inline BossPackunFn BossPackun::FallThenSlamFromReactToProjectileFirst() {
     return &BossPackun::AdvanceFallThenSlam;
 }
 
-static inline BossPackunFn func_ov015_02134590_inline() {
+inline BossPackunFn BossPackun::ChaseThenLeapFromJumpAndLandSecond() {
     return &BossPackun::AdvanceChaseThenLeap;
 }
 
@@ -349,7 +339,7 @@ void BossPackun::ResolveContactWithPlayer(Collider *ownCollider, ReactiveObject 
                 StartSoundId(SE_EMY_BOSS_FUMARE, &mPos);
                 AddDamageAndStartBlink(0x5a);
                 AddGaugeValueClamped(0, 10);
-                SetCurrentFunc(func_ov015_02134710_inline(), 0);
+                SetCurrentFunc(DefeatScaleUpThenDownFromResolveContactWithPlayer(), 0);
             } else {
                 if (func_ov015_02132f80_inline(player->mPower, SLOT_PLAYER_STATE_POWER_TINY)) {
                     CreateEmitterAt(0xe2, &otherPos);
@@ -370,7 +360,7 @@ void BossPackun::ResolveContactWithPlayer(Collider *ownCollider, ReactiveObject 
                         }
                     }
                     player->mMoveSpeed = stompPushSpeed;
-                    SetCurrentFunc(func_ov015_02134718_inline(), 0);
+                    SetCurrentFunc(AnimationThenResumeFromResolveContactWithPlayer(), 0);
                 } else {
                     player->TryJumpWithSpeed(0x2480, 0, 0, 1, 0);
                     s32 finalPushSpeed;
@@ -380,7 +370,7 @@ void BossPackun::ResolveContactWithPlayer(Collider *ownCollider, ReactiveObject 
                         finalPushSpeed = -0x1800;
                     }
                     player->mMoveSpeed = finalPushSpeed;
-                    SetCurrentFunc(func_ov015_02134570_inline(), 0);
+                    SetCurrentFunc(DefeatFogFromResolveContactWithPlayer(), 0);
                 }
             }
         } else if (contactResult == 2) {
@@ -420,7 +410,7 @@ void BossPackun::ResolveContactWithPlayer(Collider *ownCollider, ReactiveObject 
         }
         player->mMoveSpeed = sidePushSpeed;
         if (func_ov015_02132f80_inline(player->mPower, SLOT_PLAYER_STATE_POWER_GIANT)) {
-            BossPackunFn fallFunc = func_ov015_02134720_inline();
+            BossPackunFn fallFunc = FallThenSlamFromResolveContactWithPlayerSecond();
             if (!func_ov015_02132f80_inline_b(&mCurrentFunc, &fallFunc) && mDamageableKind == 0 &&
                 mScalePulseRemaining == 0) {
                 mScalePulseRemaining = 0x18;
@@ -441,7 +431,7 @@ void BossPackun::ResolveContactWithPlayer(Collider *ownCollider, ReactiveObject 
                 CreateSecondEmitterAt(0xf, emitterPos);
                 CreateSecondEmitterAt(0x10, emitterPos);
                 StartSoundId(SE_PLY_CLASH_2, &mPos);
-                SetCurrentFunc(func_ov015_02134620_inline(), 0);
+                SetCurrentFunc(FallThenSlamFromResolveContactWithPlayerFirst(), 0);
             }
         } else {
             mHasPlayerContact = 1;
@@ -454,15 +444,15 @@ void BossPackun::ReactToProjectile() {
     if (mBlinkTimer != 0) {
         return;
     }
-    BossPackunFn untilBitSetFunc = func_ov015_021345a8_inline();
+    BossPackunFn untilBitSetFunc = UntilBitSetFromReactToProjectile();
     if (func_ov015_02132f80_inline_b(&mCurrentFunc, &untilBitSetFunc)) {
         return;
     }
-    BossPackunFn introFunc = func_ov015_02134708_inline();
+    BossPackunFn introFunc = IntroFromReactToProjectile();
     if (func_ov015_02132f80_inline_b(&mCurrentFunc, &introFunc)) {
         return;
     }
-    BossPackunFn preludeFunc = func_ov015_02134618_inline();
+    BossPackunFn preludeFunc = IntroWithPreludeFromReactToProjectile();
     if (func_ov015_02132f80_inline_b(&mCurrentFunc, &preludeFunc)) {
         return;
     }
@@ -473,14 +463,14 @@ void BossPackun::ReactToProjectile() {
     }
     StartSoundId(SE_EMY_KAME_KERU, &mPos);
     if (mDamageableKind == 1) {
-        SetCurrentFunc(func_ov015_021346f8_inline(), 0);
+        SetCurrentFunc(DefeatFogFromReactToProjectile(), 0);
         return;
     }
-    BossPackunFn fallFunc = func_ov015_02134610_inline();
+    BossPackunFn fallFunc = FallThenSlamFromReactToProjectileFirst();
     if (func_ov015_02132f80_inline_b(&mCurrentFunc, &fallFunc)) {
         return;
     }
-    SetCurrentFunc(func_ov015_021346e8_inline(), 0);
+    SetCurrentFunc(FallThenSlamFromReactToProjectileSecond(), 0);
 }
 
 void BossPackun::ReactToBlueShellSlide() {
@@ -504,17 +494,17 @@ void BossPackun::ReactToBlueShellSlide() {
     if (mDamageTaken >= 0x5a) {
         StartSoundId(SE_EMY_KAME_KERU, &mPos);
         if (mDamageableKind == 1) {
-            SetCurrentFunc(func_ov015_021346e0_inline(), 0);
+            SetCurrentFunc(DefeatFogFromReactToBlueShellSlide(), 0);
         } else {
-            BossPackunFn fallFunc = func_ov015_021346d8_inline();
+            BossPackunFn fallFunc = FallThenSlamFromReactToBlueShellSlideFirst();
             if (!func_ov015_02132f80_inline_b(&mCurrentFunc, &fallFunc)) {
-                SetCurrentFunc(func_ov015_021346d0_inline(), 0);
+                SetCurrentFunc(FallThenSlamFromReactToBlueShellSlideSecond(), 0);
             }
         }
     } else {
-        BossPackunFn otherFallFunc = func_ov015_021346c8_inline();
+        BossPackunFn otherFallFunc = FallThenSlamFromReactToBlueShellSlideThird();
         if (!func_ov015_02132f80_inline_b(&mCurrentFunc, &otherFallFunc)) {
-            SetCurrentFunc(func_ov015_021346c0_inline(), 0);
+            SetCurrentFunc(FallThenSlamFromReactToBlueShellSlideFourth(), 0);
         }
     }
 }
@@ -561,9 +551,9 @@ void BossPackun::ReactToGroundPoundDive() {
                 }
             }
             player->mMoveSpeed = pushSpeed;
-            SetCurrentFunc(func_ov015_021346b8_inline(), 0);
+            SetCurrentFunc(AnimationThenResumeFromReactToGroundPoundDive(), 0);
         } else if (func_ov015_02132f80_inline(player->mPower, SLOT_PLAYER_STATE_POWER_GIANT)) {
-            SetCurrentFunc(func_ov015_021346b0_inline(), 0);
+            SetCurrentFunc(DefeatScaleUpThenDownFromReactToGroundPoundDive(), 0);
         } else {
             player->TryJumpWithSpeed(0x4480, 0, 0, 1, 0);
             s32 finalPushSpeed;
@@ -573,7 +563,7 @@ void BossPackun::ReactToGroundPoundDive() {
                 finalPushSpeed = -0x1800;
             }
             player->mMoveSpeed = finalPushSpeed;
-            SetCurrentFunc(func_ov015_021346a8_inline(), 0);
+            SetCurrentFunc(DefeatFogFromReactToGroundPoundDive(), 0);
         }
     } else {
         mHasPlayerContact = 1;
@@ -596,7 +586,7 @@ void BossPackun::ReactToGroundPoundDive() {
 
 void BossPackun::ReactToPlayerAttack() {
     AddDamageAndStartBlink(0x5a);
-    SetCurrentFunc(func_ov015_021346a0_inline(), 0);
+    SetCurrentFunc(FallThenSlamFromReactToPlayerAttack(), 0);
 }
 
 s32 BossPackun::ApplyBoundsContactDamage() {
@@ -681,7 +671,7 @@ s32 BossPackun::ApplyBoundsContactDamage() {
         }
         AddDamageAndStartBlink(damageAmount);
         if (mDamageTaken < 0x5a) {
-            BossPackunFn untilBitSetFunc = func_ov015_02134698_inline();
+            BossPackunFn untilBitSetFunc = UntilBitSetFromApplyBoundsContactDamageFirst();
             s32 speedAway;
             if (!func_ov015_02132f80_inline_b(&mCurrentFunc, &untilBitSetFunc)) {
                 player->TryJumpWithSpeed(0x4480, 0, 0, 1, 0);
@@ -696,13 +686,13 @@ s32 BossPackun::ApplyBoundsContactDamage() {
                         speedAway = -speedAway;
                     }
                 }
-                SetCurrentFunc(func_ov015_02134690_inline(), 0);
+                SetCurrentFunc(AnimationThenResumeFromApplyBoundsContactDamage(), 0);
             }
             player->mMoveSpeed = speedAway;
             return 1;
         }
         if (func_ov015_02132f80_inline(player->mPower, SLOT_PLAYER_STATE_POWER_GIANT)) {
-            SetCurrentFunc(func_ov015_02134688_inline(), 0);
+            SetCurrentFunc(DefeatScaleUpThenDownFromApplyBoundsContactDamage(), 0);
         } else {
             player->TryJumpWithSpeed(0x2480, 0, 0, 1, 0);
             s32 speedBack;
@@ -712,21 +702,21 @@ s32 BossPackun::ApplyBoundsContactDamage() {
                 speedBack = -0x1800;
             }
             player->mMoveSpeed = speedBack;
-            SetCurrentFunc(func_ov015_02134680_inline(), 0);
+            SetCurrentFunc(DefeatFogFromApplyBoundsContactDamageFirst(), 0);
         }
         return -1;
     }
-    BossPackunFn otherUntilBitSetFunc = func_ov015_02134678_inline();
+    BossPackunFn otherUntilBitSetFunc = UntilBitSetFromApplyBoundsContactDamageSecond();
     if (!func_ov015_02132f80_inline_b(&mCurrentFunc, &otherUntilBitSetFunc)) {
-        BossPackunFn introFunc = func_ov015_02134670_inline();
+        BossPackunFn introFunc = IntroFromApplyBoundsContactDamage();
         if (!func_ov015_02132f80_inline_b(&mCurrentFunc, &introFunc)) {
-            BossPackunFn preludeFunc = func_ov015_02134668_inline();
+            BossPackunFn preludeFunc = IntroWithPreludeFromApplyBoundsContactDamage();
             if (!func_ov015_02132f80_inline_b(&mCurrentFunc, &preludeFunc)) {
                 StartSoundId(SE_EMY_BOSS_DAMAGE, &mPos);
                 AddDamageAndStartBlink(10);
                 if (mDamageTaken >= 0x5a) {
                     StartSoundId(SE_EMY_KAME_KERU, &mPos);
-                    SetCurrentFunc(func_ov015_02134660_inline(), 0);
+                    SetCurrentFunc(DefeatFogFromApplyBoundsContactDamageSecond(), 0);
                 }
             }
         }
@@ -769,7 +759,7 @@ BOOL BossPackun::AdvanceUntilBitSet(s32 a) {
             }
             if ((mFlagMask & gFlags) != 0) {
                 mCollider.AddToColliderList();
-                SetCurrentFunc(func_ov015_02134658_inline(), 0);
+                SetCurrentFunc(IntroWithPreludeFromUntilBitSet(), 0);
             }
         } else {
             s32 frameNumberAgain = mModelAndAnimation.mFrameIndexCounter.mFramePosition >> 12;
@@ -784,7 +774,7 @@ BOOL BossPackun::AdvanceUntilBitSet(s32 a) {
                 AddDamageAndStartBlink(0);
                 mBlinkTimer = 0x5a;
                 mCollider.AddToColliderList();
-                SetCurrentFunc(func_ov015_02134650_inline(), 0);
+                SetCurrentFunc(IntroFromUntilBitSet(), 0);
             }
         }
     }
@@ -807,7 +797,7 @@ BOOL BossPackun::AdvanceIntro(s32 a) {
         mModelAndAnimation.AdvanceAnimationBlend();
         if (mModelAndAnimation.mFrameIndexCounter.IsAtEnd() != 0) {
             mCounter = 0;
-            SetCurrentFunc(func_ov015_02134638_inline(), 0);
+            SetCurrentFunc(ChaseThenLeapFromIntro(), 0);
             StartDefaultActionWithGroundMove(GetObjectBySlot(0));
             data_ov000_020ca880 &= ~1;
             gTimeRemainingGateFlags &= ~0x10;
@@ -848,7 +838,7 @@ BOOL BossPackun::AdvanceIntroWithPrelude(s32 a) {
             case BOSS_PACKUN_INTRO_STEP_UNTIL_ANIMATION_END:
                 mModelAndAnimation.AdvanceAnimationBlend();
                 if (mModelAndAnimation.mFrameIndexCounter.IsAtEnd() != 0) {
-                    SetCurrentFunc(func_ov015_02134630_inline(), 0);
+                    SetCurrentFunc(ChaseThenLeapFromIntroWithPrelude(), 0);
                     StartDefaultActionWithGroundMove(GetObjectBySlot(0));
                     data_ov000_020ca880 &= ~1;
                     gTimeRemainingGateFlags &= ~0x10;
@@ -1092,7 +1082,7 @@ BOOL BossPackun::AdvanceChaseThenLeap(s32 startKind) {
                             StartShakeOnMatchingSlots(6, mContainingRectId);
                             mStep = BOSS_PACKUN_CHASE_STEP_UNTIL_LANDED_ANIMATION_END;
                         } else {
-                            SetCurrentFunc(func_ov015_02134628_inline(), 0);
+                            SetCurrentFunc(SlamAndCreateEmittersFromChaseThenLeap(), 0);
                         }
                         mUnk_6e6 = 0;
                     }
@@ -1228,7 +1218,7 @@ BOOL BossPackun::AdvanceSlamAndCreateEmitters(s32 a) {
                 func_020220d8(12, mPos, &mPos.y);
                 func_020220d8(13, mPos, &mPos.y);
             }
-            SetCurrentFunc(func_ov015_021345a0_inline(), 0);
+            SetCurrentFunc(DamageableWithEmitterFromSlamAndCreateEmitters(), 0);
         }
     }
     return TRUE;
@@ -1263,10 +1253,10 @@ BOOL BossPackun::AdvanceDamageableWithEmitter(s32 a) {
                             mCounter = (3 - mDamageTaken / 30) * 180;
                             mStep = BOSS_PACKUN_DAMAGEABLE_STEP_UNTIL_COUNTER_OR_DAMAGE;
                         } else {
-                            SetCurrentFunc(func_ov015_02134608_inline(), 0);
+                            SetCurrentFunc(AnimationThenJumpOrChaseFromDamageableWithEmitterFirst(), 0);
                         }
                     } else {
-                        SetCurrentFunc(func_ov015_02134600_inline(), 0);
+                        SetCurrentFunc(DefeatFogFromDamageableWithEmitterSecond(), 0);
                     }
                 }
                 break;
@@ -1280,15 +1270,15 @@ BOOL BossPackun::AdvanceDamageableWithEmitter(s32 a) {
                         mStep = BOSS_PACKUN_DAMAGEABLE_STEP_UNTIL_END_ANIMATION_END;
                     }
                 } else {
-                    SetCurrentFunc(func_ov015_021345f8_inline(), 0);
+                    SetCurrentFunc(AnimationThenJumpOrChaseFromDamageableWithEmitterSecond(), 0);
                 }
                 break;
             case BOSS_PACKUN_DAMAGEABLE_STEP_UNTIL_END_ANIMATION_END:
                 if (mModelAndAnimation.mFrameIndexCounter.IsAtEnd() != 0) {
                     if (mDamageTaken < 0x5a) {
-                        SetCurrentFunc(func_ov015_021345f0_inline(), 0);
+                        SetCurrentFunc(AnimationThenJumpOrChaseFromDamageableWithEmitterThird(), 0);
                     } else {
-                        SetCurrentFunc(func_ov015_021345e8_inline(), 0);
+                        SetCurrentFunc(DefeatFogFromDamageableWithEmitterFirst(), 0);
                     }
                 } else if ((((u32) mModelAndAnimation.mFrameIndexCounter.mFramePosition << 4) >> 16) >= 10) {
                     isEmitting = 0;
@@ -1315,12 +1305,12 @@ BOOL BossPackun::AdvanceAnimationThenResume(s32 a) {
         mModelAndAnimation.AdvanceAnimationBlend();
         if (mModelAndAnimation.mFrameIndexCounter.IsAtEnd() != 0) {
             if (mDamageTaken < 0x5a) {
-                SetCurrentFunc(func_ov015_021345e0_inline(), 0);
+                SetCurrentFunc(AnimationThenJumpOrChaseFromAnimationThenResume(), 0);
             } else {
-                SetCurrentFunc(func_ov015_021345d8_inline(), 0);
+                SetCurrentFunc(DefeatFogFromAnimationThenResumeFirst(), 0);
             }
         } else if (mDamageTaken >= 0x5a) {
-            SetCurrentFunc(func_ov015_021345d0_inline(), 0);
+            SetCurrentFunc(DefeatFogFromAnimationThenResumeSecond(), 0);
         }
     }
     return TRUE;
@@ -1337,14 +1327,14 @@ BOOL BossPackun::AdvanceAnimationThenJumpOrChase(s32 a) {
         if (mModelAndAnimation.mFrameIndexCounter.IsAtEnd() != 0) {
             if (mFacing != GetNearestHorizontalSignBit(this, &mPos)) {
                 if (mDamageTaken >= 0x3c) {
-                    SetCurrentFunc(func_ov015_021345c8_inline(), 2);
+                    SetCurrentFunc(JumpAndLandFromAnimationThenJumpOrChaseSecond(), 2);
                 } else {
-                    SetCurrentFunc(func_ov015_021345b0_inline(), 2);
+                    SetCurrentFunc(ChaseThenLeapFromAnimationThenJumpOrChaseSecond(), 2);
                 }
             } else if (mDamageTaken >= 0x3c) {
-                SetCurrentFunc(func_ov015_021346f0_inline(), 0);
+                SetCurrentFunc(JumpAndLandFromAnimationThenJumpOrChaseFirst(), 0);
             } else {
-                SetCurrentFunc(func_ov015_02134700_inline(), 1);
+                SetCurrentFunc(ChaseThenLeapFromAnimationThenJumpOrChaseFirst(), 1);
             }
         }
     }
@@ -1487,7 +1477,7 @@ BOOL BossPackun::AdvanceJumpAndLand(s32 startKind) {
                     if (mFacing != GetNearestHorizontalSignBit(this, &mPos)) {
                         mStep = BOSS_PACKUN_JUMP_STEP_ROTATE_FACING;
                     } else {
-                        SetCurrentFunc(func_ov015_02134598_inline(), 0);
+                        SetCurrentFunc(ChaseThenLeapFromJumpAndLandFirst(), 0);
                     }
                 }
                 break;
@@ -1503,7 +1493,7 @@ BOOL BossPackun::AdvanceJumpAndLand(s32 startKind) {
             case BOSS_PACKUN_JUMP_STEP_UNTIL_COUNTER_AND_FRAME:
                 if (mCounter == 0 &&
                     ((((u32) mModelAndAnimation.mFrameIndexCounter.mFramePosition) << 4) >> 16) == 25) {
-                    SetCurrentFunc(func_ov015_02134590_inline(), 0);
+                    SetCurrentFunc(ChaseThenLeapFromJumpAndLandSecond(), 0);
                 } else {
                     mModelAndAnimation.AdvanceAnimationBlend();
                     if (mCounter != 0) {
@@ -1550,11 +1540,11 @@ BOOL BossPackun::AdvanceFallThenSlam(s32 a) {
             mVerticalAcceleration = -0xc00;
             mStep = BOSS_PACKUN_FALL_STEP_UNTIL_ANIMATION_END;
         } else if (mAnimationIndex == 11) {
-            SetCurrentFunc(func_ov015_02134588_inline(), 0);
+            SetCurrentFunc(SlamAndCreateEmittersFromFallThenSlamFirst(), 0);
         } else if (mDamageTaken < 0x5a) {
-            SetCurrentFunc(func_ov015_02134578_inline(), 0);
+            SetCurrentFunc(AnimationThenResumeFromFallThenSlam(), 0);
         } else {
-            SetCurrentFunc(func_ov015_021345b8_inline(), 0);
+            SetCurrentFunc(DefeatFogFromFallThenSlam(), 0);
         }
         mCurrentFuncStep++;
     } else if (mCurrentFuncStep != -1) {
@@ -1573,7 +1563,7 @@ BOOL BossPackun::AdvanceFallThenSlam(s32 a) {
                 if (mVelocity.y < 0 && mPos.y <= mHomePos.y) {
                     mPos.y = mHomePos.y;
                     CreateSecondEmitterAt(0x11, mPos);
-                    SetCurrentFunc(func_ov015_021345c0_inline(), 0);
+                    SetCurrentFunc(SlamAndCreateEmittersFromFallThenSlamSecond(), 0);
                 }
                 break;
         }
@@ -1615,7 +1605,7 @@ BOOL BossPackun::AdvanceDefeatScaleUpThenDown(s32 a) {
             mDrawScale.x = mScale.x;
             mDrawScale.y = mScale.y;
             mDrawScale.z = mScale.z;
-            SetCurrentFunc(func_ov015_02134568_inline(), 0);
+            SetCurrentFunc(DefeatFogFromDefeatScaleUpThenDown(), 0);
         }
     }
     return TRUE;
@@ -1877,39 +1867,39 @@ BOOL BossPackun::AdvanceNormalState() {
     return TRUE;
 }
 
-static inline BossPackunFn func_ov015_02134570_inline() {
+inline BossPackunFn BossPackun::DefeatFogFromResolveContactWithPlayer() {
     return &BossPackun::AdvanceDefeatFog;
 }
 
-static inline BossPackunFn func_ov015_021345b0_inline() {
+inline BossPackunFn BossPackun::ChaseThenLeapFromAnimationThenJumpOrChaseSecond() {
     return &BossPackun::AdvanceChaseThenLeap;
 }
 
-static inline BossPackunFn func_ov015_021346e8_inline() {
+inline BossPackunFn BossPackun::FallThenSlamFromReactToProjectileSecond() {
     return &BossPackun::AdvanceFallThenSlam;
 }
 
-static inline BossPackunFn func_ov015_021345a0_inline() {
+inline BossPackunFn BossPackun::DamageableWithEmitterFromSlamAndCreateEmitters() {
     return &BossPackun::AdvanceDamageableWithEmitter;
 }
 
-static inline BossPackunFn func_ov015_02134568_inline() {
+inline BossPackunFn BossPackun::DefeatFogFromDefeatScaleUpThenDown() {
     return &BossPackun::AdvanceDefeatFog;
 }
 
-static inline BossPackunFn func_ov015_02134578_inline() {
+inline BossPackunFn BossPackun::AnimationThenResumeFromFallThenSlam() {
     return &BossPackun::AdvanceAnimationThenResume;
 }
 
-static inline BossPackunFn func_ov015_02134708_inline() {
+inline BossPackunFn BossPackun::IntroFromReactToProjectile() {
     return &BossPackun::AdvanceIntro;
 }
 
-static inline BossPackunFn func_ov015_02134720_inline() {
+inline BossPackunFn BossPackun::FallThenSlamFromResolveContactWithPlayerSecond() {
     return &BossPackun::AdvanceFallThenSlam;
 }
 
-static inline BossPackunFn func_ov015_02134718_inline() {
+inline BossPackunFn BossPackun::AnimationThenResumeFromResolveContactWithPlayer() {
     return &BossPackun::AdvanceAnimationThenResume;
 }
 
@@ -2035,7 +2025,7 @@ s32 BossPackun::TryInitOnCreate() {
     mScaleFactor.x = 0x1000;
     mScaleFactor.y = 0x1000;
     mScaleFactor.z = 0x1000;
-    SetCurrentFunc(func_ov015_02134640_inline(), 0);
+    SetCurrentFunc(UntilBitSetFromTryInitOnCreate(), 0);
     mEndBoundsSize.mX = 0x200;
     mEndBoundsSize.mY = 0x200;
     mViewBoundsSize.mX = 0x100;

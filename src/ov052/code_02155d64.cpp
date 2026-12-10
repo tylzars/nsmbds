@@ -33,23 +33,21 @@
 #include "code_02061ac4.h"
 #include "code_02066e98.h"
 
-static inline RoundResultScreenFn GetUntilSeqSlotEmptyFunc() {
+inline RoundResultScreenFn RoundResultScreen::GetUntilSeqSlotEmptyFunc() {
     return &RoundResultScreen::AdvanceUntilSeqSlotEmpty;
 }
 
-static inline RoundResultScreenFn GetButtonInputFunc() {
-    return &RoundResultScreen::AdvanceButtonInput;
-}
+inline RoundResultScreenFn RoundResultScreen::GetButtonInputFunc() { return &RoundResultScreen::AdvanceButtonInput; }
 
-static inline RoundResultScreenFn GetHoldThenRequestSceneFunc() {
+inline RoundResultScreenFn RoundResultScreen::GetHoldThenRequestSceneFunc() {
     return &RoundResultScreen::AdvanceHoldThenRequestScene;
 }
 
-static inline RoundResultScreenFn GetButtonOffsetGrowFunc() {
+inline RoundResultScreenFn RoundResultScreen::GetButtonOffsetGrowFunc() {
     return &RoundResultScreen::AdvanceButtonOffsetGrow;
 }
 
-static inline RoundResultScreenFn GetEnterSlideInStateFunc() {
+inline RoundResultScreenFn RoundResultScreen::GetEnterSlideInStateFunc() {
     return &RoundResultScreen::EnterSlideInState;
 }
 
@@ -58,47 +56,45 @@ OamSourceEntry gSecondButtonOamEntries[12] = {{0x81b040f8, 0x5c}, {0x81d040f8, 0
                                               {0x801040f8, 0x74}, {0x803040f8, 0x7c}, {0x406080f0, 0x28},
                                               {0x804000f0, 0x2c}, {0x802000f0, 0x3c}, {0x800000f0, 0x3c},
                                               {0x81e000f0, 0x3c}, {0x81c000f0, 0x3c}, {0x81a000f0, 0xffff004c}};
-static inline RoundResultScreenFn func_ov052_0215bb7c_inline() {
+inline RoundResultScreenFn RoundResultScreen::GetDrawButtonOffsetShrinkFunc() {
     return &RoundResultScreen::DrawWinsAndButtonsWrapperOffsetShrink;
 }
 
 OamSourceEntry gOtherWinsOamEntriesKindOne0[1] = {{0x41f800f8, 0xffff1340}};
-static inline RoundResultScreenFn GetRoundResultScreenUntilParticipantsReadyFunc() {
+inline RoundResultScreenFn RoundResultScreen::GetRoundResultScreenUntilParticipantsReadyFunc() {
     return &RoundResultScreen::AdvanceUntilParticipantsReady;
 }
 
-static inline RoundResultScreenFn GetSlideInButtonsFunc() {
+inline RoundResultScreenFn RoundResultScreen::GetSlideInButtonsFunc() {
     return &RoundResultScreen::AdvanceSlideInButtons;
 }
 
 s32 gOwnWinsOamIndexIfNotLastWinner[2] = {3, 4};
-static inline RoundResultScreenFn func_ov052_0215bb3c_inline() {
+inline RoundResultScreenFn RoundResultScreen::GetDrawHoldThenRequestSceneFunc() {
     return &RoundResultScreen::DrawWinsAndButtonsWrapperHold;
 }
 
-static inline RoundResultScreenFn GetButtonOffsetShrinkFunc() {
+inline RoundResultScreenFn RoundResultScreen::GetButtonOffsetShrinkFunc() {
     return &RoundResultScreen::AdvanceButtonOffsetShrink;
 }
 
 ProcessKind data_ov052_0215bb9c = {CreateRoundResultScreen, 0xa, 0x11};
-static inline RoundResultScreenFn GetDrawWinsAndButtonsFunc() {
+inline RoundResultScreenFn RoundResultScreen::GetDrawWinsAndButtonsFunc() {
     return &RoundResultScreen::DrawWinsAndButtons;
 }
 
-static inline RoundResultScreenFn GetDrawWinsAndButtonsWrapperFunc() {
+inline RoundResultScreenFn RoundResultScreen::GetDrawWinsAndButtonsWrapperFunc() {
     return &RoundResultScreen::DrawWinsAndButtonsWrapper;
 }
 
 OamSourceEntry gOtherWinsOamEntriesKindZero0[1] = {{0x41f800f8, 0xffff1346}};
-static inline RoundResultScreenFn func_ov052_0215bbb4_inline() {
+inline RoundResultScreenFn RoundResultScreen::GetDrawButtonOffsetGrowFunc() {
     return &RoundResultScreen::DrawWinsAndButtonsWrapperOffsetGrow;
 }
 
 OamSourceEntry gOwnWinsOamEntriesKindOne0[1] = {{0x81f000f0, 0xffff1347}};
 OamSourceEntry gOwnWinsOamEntriesKindZero0[1] = {{0x81f000f0, 0xffff1342}};
-static inline RoundResultScreenFn GetNopDrawFunc() {
-    return &RoundResultScreen::NopDraw;
-}
+inline RoundResultScreenFn RoundResultScreen::GetNopDrawFunc() { return &RoundResultScreen::NopDraw; }
 
 OamSourceEntry gFirstButtonOamEntries[12] = {{0x81b040f8, 0},    {0x81d040f8, 8},    {0x81f040f8, 0x10},
                                              {0x801040f8, 0x18}, {0x803040f8, 0x20}, {0x406080f0, 0x28},
@@ -415,9 +411,9 @@ s32 RoundResultScreen::DrawObject() {
         GetNopDrawFunc(),
         GetDrawWinsAndButtonsWrapperFunc(),
         GetDrawWinsAndButtonsFunc(),
-        func_ov052_0215bbb4_inline(),
-        func_ov052_0215bb7c_inline(),
-        func_ov052_0215bb3c_inline(),
+        GetDrawButtonOffsetGrowFunc(),
+        GetDrawButtonOffsetShrinkFunc(),
+        GetDrawHoldThenRequestSceneFunc(),
     };
     RefreshTouchState();
     (this->*data_ov052_0215ca0c[mState])();

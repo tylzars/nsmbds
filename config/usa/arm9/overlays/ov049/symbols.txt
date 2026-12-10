@@ -40,19 +40,19 @@ _ZN23PlainRideHeightMushroom30TryCreateModelsOrLocateTextureEv kind:function(arm
 _Z32LoadPlainRideHeightMushroomFilesv kind:function(arm,size=0x18) addr:0x02147ec4
 _Z29CreatePlainRideHeightMushroomv kind:function(arm,size=0x80) addr:0x02147edc
 gPlainRideHeightColliderParams kind:data(any) addr:0x02147f5c
-@2862 kind:data(any) addr:0x02147f80 local
-@2856 kind:data(any) addr:0x02147f88 local
-@2934 kind:data(any) addr:0x02147f90 local
-@2928 kind:data(any) addr:0x02147f98 local
-@2922 kind:data(any) addr:0x02147fa0 local
-@2916 kind:data(any) addr:0x02147fa8 local
-@2910 kind:data(any) addr:0x02147fb0 local
-@2904 kind:data(any) addr:0x02147fb8 local
-@2898 kind:data(any) addr:0x02147fc0 local
-@2892 kind:data(any) addr:0x02147fc8 local
-@2886 kind:data(any) addr:0x02147fd0 local
-@2880 kind:data(any) addr:0x02147fd8 local
-@2874 kind:data(any) addr:0x02147fe0 local
-@2868 kind:data(any) addr:0x02147fe8 local
+@2864 kind:data(any) addr:0x02147f80 local
+@2857 kind:data(any) addr:0x02147f88 local
+@2948 kind:data(any) addr:0x02147f90 local
+@2941 kind:data(any) addr:0x02147f98 local
+@2934 kind:data(any) addr:0x02147fa0 local
+@2927 kind:data(any) addr:0x02147fa8 local
+@2920 kind:data(any) addr:0x02147fb0 local
+@2913 kind:data(any) addr:0x02147fb8 local
+@2906 kind:data(any) addr:0x02147fc0 local
+@2899 kind:data(any) addr:0x02147fc8 local
+@2892 kind:data(any) addr:0x02147fd0 local
+@2885 kind:data(any) addr:0x02147fd8 local
+@2878 kind:data(any) addr:0x02147fe0 local
+@2871 kind:data(any) addr:0x02147fe8 local
 gPlainRideHeightMushroomRecord kind:data(any) addr:0x02147ff0 ambiguous
 _ZTV23PlainRideHeightMushroom kind:data(word[69]) addr:0x02147ffc

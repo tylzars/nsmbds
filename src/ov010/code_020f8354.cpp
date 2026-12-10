@@ -24,41 +24,33 @@ ProcessKindRecord gCarryingSegmentChainRecord = {{CreateCarryingSegmentChain, 0x
 
 PlaneVector gZeroTextureOffset(0, 0);
 
-static inline SegmentChainFn func_ov010_02127468_inline() {
+inline SegmentChainFn SegmentChain::CarryToTargetAngleFromCarryUntilTimer() {
     return &SegmentChain::AdvanceCarryToTargetAngle;
 }
 
-static inline SegmentChainFn func_ov010_02127460_inline() {
+inline SegmentChainFn SegmentChain::UntilZoomMatchesFromCarryToTargetAngle() {
     return &SegmentChain::AdvanceUntilZoomMatchesMinCalls;
 }
 
-static inline SegmentChainFn func_ov010_02127458_inline() {
-    return &SegmentChain::AdvanceSquashGrowth;
-}
+inline SegmentChainFn SegmentChain::SquashGrowthFromUntilZoomMatches() { return &SegmentChain::AdvanceSquashGrowth; }
 
-static inline SegmentChainFn func_ov010_02127430_inline() {
-    return &SegmentChain::AdvanceUntilCarriedFound;
-}
+inline SegmentChainFn SegmentChain::UntilCarriedFoundFromInit() { return &SegmentChain::AdvanceUntilCarriedFound; }
 
-static inline SegmentChainFn func_ov010_02127438_inline() {
+inline SegmentChainFn SegmentChain::UntilCarriedBitSetFromUntilCarriedFound() {
     return &SegmentChain::AdvanceUntilCarriedBitSet;
 }
 
-static inline SegmentChainFn func_ov010_02127470_inline() {
+inline SegmentChainFn SegmentChain::CarryUntilTimerFromUntilCarriedBitSet() {
     return &SegmentChain::AdvanceCarryUntilTimer;
 }
 
-static inline SegmentChainFn func_ov010_02127440_inline() {
+inline SegmentChainFn SegmentChain::UntilCarriedFoundFromAngleToUpright() {
     return &SegmentChain::AdvanceUntilCarriedFound;
 }
 
-static inline SegmentChainFn func_ov010_02127450_inline() {
-    return &SegmentChain::AdvanceSquashShrink;
-}
+inline SegmentChainFn SegmentChain::SquashShrinkFromSquashGrowth() { return &SegmentChain::AdvanceSquashShrink; }
 
-static inline SegmentChainFn func_ov010_02127448_inline() {
-    return &SegmentChain::AdvanceAngleToUpright;
-}
+inline SegmentChainFn SegmentChain::AngleToUprightFromSquashShrink() { return &SegmentChain::AdvanceAngleToUpright; }
 
 void NinePartQuad::SetupTextureParams() {
     TextureHolder *holder;
@@ -273,15 +265,13 @@ void SegmentChain::AdvanceCurrentFunc(s32 funcArgument) {
     (this->*mCurrentFunc)(funcArgument);
 }
 
-static inline SegmentChainFn func_ov010_020f8be4_inline();
-static inline SegmentChainFn func_ov010_020f855c_inline();
 
 BOOL SegmentChain::AdvanceUntilCarriedFound(s32 a) {
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep++;
     } else if (mCurrentFuncStep != -1) {
         if (TryFindCarried() != 0) {
-            SetCurrentFunc(func_ov010_020f8be4_inline(), 0);
+            SetCurrentFunc(UntilCarriedBitSetFromUntilCarriedFound(), 0);
         }
     }
     return TRUE;
@@ -297,7 +287,7 @@ BOOL SegmentChain::AdvanceUntilCarriedBitSet(s32 a) {
         carried->StartApproachTargetPosAndFlag(&carriedPos);
     } else if (mCurrentFuncStep != -1) {
         if ((((SlotPlayer *) mCarried)->mUnk_77c & PLAYER_FLAG_APPROACH_DONE) != 0) {
-            SetCurrentFunc(func_ov010_02127470_inline(), 0);
+            SetCurrentFunc(CarryUntilTimerFromUntilCarriedBitSet(), 0);
         }
     }
     return TRUE;
@@ -316,7 +306,7 @@ BOOL SegmentChain::AdvanceCarryUntilTimer(s32 a) {
         ((SlotPlayer *) mCarried)->TryEnterCarriedStateAtPoint(this, &carryPos, 0, mParams->mFacingAngle);
         mTimer--;
         if (mTimer == 0) {
-            SetCurrentFunc(func_ov010_02127468_inline(), 0);
+            SetCurrentFunc(CarryToTargetAngleFromCarryUntilTimer(), 0);
         }
     }
     return TRUE;
@@ -333,7 +323,7 @@ BOOL SegmentChain::AdvanceCarryToTargetAngle(s32 a) {
         Vector carryPos(mCarryOffset);
         SlotPlayer *carried = (SlotPlayer *) mCarried;
         if (reached != 0) {
-            SetCurrentFunc(func_ov010_02127460_inline(), 0);
+            SetCurrentFunc(UntilZoomMatchesFromCarryToTargetAngle(), 0);
         } else {
             carryPos.x += mPos.x;
             carryPos.y += mPos.y;
@@ -360,7 +350,7 @@ BOOL SegmentChain::AdvanceUntilZoomMatchesMinCalls(s32 a) {
             carryPos.x += mPos.x;
             carryPos.y += mPos.y;
             carried->TryEnterCarriedStateAtPoint(this, &carryPos, mTiltAngle, mParams->mFacingAngle);
-            SetCurrentFunc(func_ov010_02127458_inline(), 0);
+            SetCurrentFunc(SquashGrowthFromUntilZoomMatches(), 0);
         } else {
             carryPos.x += mPos.x;
             carryPos.y += mPos.y;
@@ -393,7 +383,7 @@ BOOL SegmentChain::AdvanceSquashGrowth(s32 a) {
                 CreateEmitterAtWithThreeHalfwords(0x98, &tipPos, angleSineCosine);
                 CreateEmitterAtWithThreeHalfwords(0x99, &tipPos, angleSineCosine);
             }
-            SetCurrentFunc(func_ov010_02127450_inline(), 0);
+            SetCurrentFunc(SquashShrinkFromSquashGrowth(), 0);
         } else {
             carryPos.x += mPos.x;
             carryPos.y += mPos.y;
@@ -406,10 +396,6 @@ BOOL SegmentChain::AdvanceSquashGrowth(s32 a) {
     return TRUE;
 }
 
-static inline SegmentChainFn func_ov010_020f8be4_inline() {
-    return func_ov010_02127438_inline();
-}
-
 BOOL SegmentChain::AdvanceSquashShrink(s32 a) {
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep++;
@@ -420,7 +406,7 @@ BOOL SegmentChain::AdvanceSquashShrink(s32 a) {
         mSquashAmount -= 0x1000;
         mTimer--;
         if (mTimer == 0) {
-            SetCurrentFunc(func_ov010_020f855c_inline(), 0);
+            SetCurrentFunc(AngleToUprightFromSquashShrink(), 0);
         }
     }
     return TRUE;
@@ -433,7 +419,7 @@ BOOL SegmentChain::AdvanceAngleToUpright(s32 a) {
     } else if (mCurrentFuncStep != -1) {
         BOOL reached = AdvanceAngleToTarget();
         if (reached != 0) {
-            SetCurrentFunc(func_ov010_02127440_inline(), 0);
+            SetCurrentFunc(UntilCarriedFoundFromAngleToUpright(), 0);
         }
         UpdateSegmentsAndOffsets();
     }
@@ -461,12 +447,8 @@ s32 CarryingSegmentChain::TryInitOnCreate() {
     mViewBoundsSize.mX = 0x80;
     mViewBoundsSize.mY = 0x60;
     mCurrentFunc = 0;
-    SetCurrentFunc(func_ov010_02127430_inline(), 0);
+    SetCurrentFunc(UntilCarriedFoundFromInit(), 0);
     return 1;
-}
-
-static inline SegmentChainFn func_ov010_020f855c_inline() {
-    return func_ov010_02127448_inline();
 }
 
 BOOL CarryingSegmentChain::AdvanceNormalState() {

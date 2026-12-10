@@ -49,6 +49,14 @@ public:
     void StartDefeatedFlight();
     void AdvanceCurrentFuncOrDefault();
     BOOL SetCurrentFunc(MorayFn newFunc);
+    MorayFn StrikeFromNear();
+    MorayFn MoveAcrossFromInit();
+    MorayFn InRectFromInit();
+    MorayFn ChaseFromInRect();
+    MorayFn NearFromInit();
+    MorayFn NearFromStrike();
+    MorayFn ChaseFromInit();
+    MorayFn MoveAcrossFromDefault();
 
     /* 4bc */ FixedTileBoundsRecord mTileBoundsRecord;
     /* 4cc */ Collider mFirstPartCollider;

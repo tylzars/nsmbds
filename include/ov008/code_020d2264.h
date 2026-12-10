@@ -10,6 +10,7 @@
 #include "ov008/unk_types.h"
 
 class WorldMap;
+typedef void (WorldMap::*WorldMapFn)();
 struct ProcessKindRecord;
 
 typedef struct Unk020d2264C {
@@ -180,6 +181,46 @@ public:
     void AdvanceInput();
     void EnterInput();
     void AdvanceRoamingMove();
+    static WorldMapFn GetEnterRevealPaths();
+    static WorldMapFn GetAdvanceTravelSecond();
+    static WorldMapFn GetEnterScriptedTravelTimer();
+    static WorldMapFn GetNopFirst();
+    static WorldMapFn GetAdvanceLeaveTimer();
+    static WorldMapFn GetAdvanceScriptedTravel();
+    static WorldMapFn GetEnterBridge();
+    static WorldMapFn GetEnterRequirementMessage();
+    static WorldMapFn GetAdvanceApproachCursor();
+    static WorldMapFn GetAdvanceTravelFirst();
+    static WorldMapFn GetEnterRemoveKinoko();
+    static WorldMapFn GetEnterScriptedCursor();
+    static WorldMapFn GetAdvanceScrollView();
+    static WorldMapFn GetAdvanceRevealPaths();
+    static WorldMapFn GetAdvanceNodeOpen();
+    static WorldMapFn GetAdvanceRemoveDragon();
+    static WorldMapFn GetEnterAppearKinoko();
+    static WorldMapFn GetEnterBlinkFanfareAndPulseScale();
+    static WorldMapFn GetAdvanceAppearKinoko();
+    static WorldMapFn GetAdvanceRoamingMove();
+    static WorldMapFn GetEnterRemoveDragon();
+    static WorldMapFn GetAdvanceInput();
+    static WorldMapFn GetAdvanceRemoveKinoko();
+    static WorldMapFn GetAdvanceRemoveRoaming();
+    static WorldMapFn GetAdvanceRequirementMessage();
+    static WorldMapFn GetEnterInput();
+    static WorldMapFn GetEnterLeaveTimer();
+    static WorldMapFn GetEnterTravelFirst();
+    static WorldMapFn GetEnterTravelSecond();
+    static WorldMapFn GetEnterScriptedTravel();
+    static WorldMapFn GetEnterBuildingEntry();
+    static WorldMapFn GetEnterNodeOpen();
+    static WorldMapFn GetEnterRoamingMove();
+    static WorldMapFn GetAdvanceBuildingEntry();
+    static WorldMapFn GetAdvanceBridge();
+    static WorldMapFn GetEnterRemoveRoaming();
+    static WorldMapFn GetAdvanceScriptedCursor();
+    static WorldMapFn GetAdvanceBlinkFanfareAndPulseScale();
+    static WorldMapFn GetNopSecond();
+    static WorldMapFn GetAdvanceScriptedTravelTimer();
 
     /* 120 */ WorldMapCharacterModel mCharacterModels[2];
     /* 8d0 */ Unk020d2264D mRoamingModels[2];
@@ -318,8 +359,6 @@ public:
     /* 22fa */ u8 mIsBuildingAnimationDone;
     /* 22fb */ u8 mScrollIndicatorFlags;
 };
-
-typedef void (WorldMap::*WorldMapFn)();
 
 extern WorldMapFn gWorldMapStateEnterFuncs[];
 extern WorldMapFn gWorldMapStateAdvanceFuncs[];

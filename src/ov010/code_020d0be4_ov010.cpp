@@ -34,119 +34,119 @@ u16 gMatTexPlttBaseAddend;
 ProcessKindRecord gContentChildRecord = {{CreateContentChild, 0x20, 0x2d}, LoadContentFiles};
 ProcessKindRecord gContentObjectRecord = {{CreateContentObject, 0x1f, 0x2c}, LoadContentFiles};
 
-static inline ContentObjectFn func_ov010_02124338_inline() {
+inline ContentObjectFn ContentObject::GetGrowTileTrailFromTryInitOnCreateSecond() {
     return &ContentObject::AdvanceGrowTileTrail;
 }
 
-static inline ContentObjectFn func_ov010_02124330_inline() {
+inline ContentObjectFn ContentObject::GetRunFromResetMotionAndSetHandlerFuncByKind() {
     return &ContentObject::AdvanceRun;
 }
 
-static inline ContentObjectFn func_ov010_02124328_inline() {
+inline ContentObjectFn ContentObject::GetRunAndJumpFromResetMotionAndSetHandlerFuncByKind() {
     return &ContentObject::AdvanceRunAndJump;
 }
 
-static inline ContentObjectFn func_ov010_02124320_inline() {
+inline ContentObjectFn ContentObject::GetRunAfterAnimationFromResetMotionAndSetHandlerFuncByKind() {
     return &ContentObject::AdvanceRunAfterAnimation;
 }
 
-static inline ContentObjectFn func_ov010_02124318_inline() {
+inline ContentObjectFn ContentObject::GetFallAndStayFromResetMotionAndSetHandlerFuncByKind() {
     return &ContentObject::AdvanceFallAndStay;
 }
 
-static inline ContentObjectFn func_ov010_02124310_inline() {
+inline ContentObjectFn ContentObject::GetRunFromDropUntilContact() {
     return &ContentObject::AdvanceRun;
 }
 
-static inline ContentObjectFn func_ov010_021242b0_inline() {
+inline ContentObjectFn ContentObject::GetFallPulseThenResetByKindFromTryInitOnCreateSecond() {
     return &ContentObject::AdvanceFallPulseThenResetByKind;
 }
 
-static inline ContentObjectFn func_ov010_02124300_inline() {
+inline ContentObjectFn ContentObject::GetFallPulseThenResetByKindFromTryInitOnCreateFirst() {
     return &ContentObject::AdvanceFallPulseThenResetByKind;
 }
 
-static inline ContentObjectFn func_ov010_021242a0_inline() {
+inline ContentObjectFn ContentObject::GetDropInFromAboveFromTryInitOnCreateFirst() {
     return &ContentObject::AdvanceDropInFromAbove;
 }
 
-static inline ContentObjectFn func_ov010_02124278_inline() {
+inline ContentObjectFn ContentObject::GetLaunchFromTryInitOnCreateSecond() {
     return &ContentObject::AdvanceLaunch;
 }
 
-static inline ContentObjectFn func_ov010_02124290_inline() {
+inline ContentObjectFn ContentObject::GetDropInFromAboveFromTryInitOnCreateSecond() {
     return &ContentObject::AdvanceDropInFromAbove;
 }
 
-static inline ContentObjectFn func_ov010_021242e0_inline() {
+inline ContentObjectFn ContentObject::GetDropInFromAboveFromTryInitOnCreateThird() {
     return &ContentObject::AdvanceDropInFromAbove;
 }
 
-static inline ContentObjectFn func_ov010_02124298_inline() {
+inline ContentObjectFn ContentObject::GetRunAfterAnimationFromTryInitOnCreate() {
     return &ContentObject::AdvanceRunAfterAnimation;
 }
 
-static inline ContentObjectFn func_ov010_02124308_inline() {
+inline ContentObjectFn ContentObject::GetLowerFromTryInitOnCreate() {
     return &ContentObject::AdvanceLower;
 }
 
-static inline ContentObjectFn func_ov010_02124348_inline() {
+inline ContentObjectFn ContentObject::GetRiseAndAddCoinFromTryInitOnCreate() {
     return &ContentObject::AdvanceRiseAndAddCoin;
 }
 
-static inline ContentObjectFn func_ov010_02124340_inline() {
+inline ContentObjectFn ContentObject::GetFallAndStayFromHandlerFuncOrDefault() {
     return &ContentObject::AdvanceFallAndStay;
 }
 
-static inline ContentObjectFn func_ov010_021242c0_inline() {
+inline ContentObjectFn ContentObject::GetUntilParentFlagFromRiseIntoPlace() {
     return &ContentObject::AdvanceUntilParentFlag;
 }
 
-static inline ContentObjectFn func_ov010_021242b8_inline() {
+inline ContentObjectFn ContentObject::GetGrowTileTrailFromTryInitOnCreateFirst() {
     return &ContentObject::AdvanceGrowTileTrail;
 }
 
-static inline ContentObjectFn func_ov010_02124280_inline() {
+inline ContentObjectFn ContentObject::GetMoveToChildHomeFromInitChildKind() {
     return &ContentObject::AdvanceMoveToChildHome;
 }
 
-static inline ContentObjectFn func_ov010_021242f8_inline() {
+inline ContentObjectFn ContentObject::GetFallAndStayFromDropUntilContact() {
     return &ContentObject::AdvanceFallAndStay;
 }
 
-static inline ContentObjectFn func_ov010_02124270_inline() {
+inline ContentObjectFn ContentObject::GetFallFromCreationFromTryInitOnCreate() {
     return &ContentObject::AdvanceFallFromCreation;
 }
 
-static inline ContentObjectFn func_ov010_021242e8_inline() {
+inline ContentObjectFn ContentObject::GetFlipFacingAndCreateFromUntilParentFlag() {
     return &ContentObject::AdvanceFlipFacingAndCreate;
 }
 
-static inline ContentObjectFn func_ov010_021242d0_inline() {
+inline ContentObjectFn ContentObject::GetRiseIntoPlaceFromInitChildKind() {
     return &ContentObject::AdvanceRiseIntoPlace;
 }
 
-static inline ContentObjectFn func_ov010_021242c8_inline() {
+inline ContentObjectFn ContentObject::GetUntilFlagSetFromTryInitOnCreate() {
     return &ContentObject::AdvanceUntilFlagSet;
 }
 
-static inline ContentObjectFn func_ov010_02124268_inline() {
+inline ContentObjectFn ContentObject::GetRiseFromTryInitOnCreate() {
     return &ContentObject::AdvanceRise;
 }
 
-static inline ContentObjectFn func_ov010_021242f0_inline() {
+inline ContentObjectFn ContentObject::GetRunAfterAnimationFromDropUntilContact() {
     return &ContentObject::AdvanceRunAfterAnimation;
 }
 
-static inline ContentObjectFn func_ov010_021242d8_inline() {
+inline ContentObjectFn ContentObject::GetRunAndJumpFromDropUntilContact() {
     return &ContentObject::AdvanceRunAndJump;
 }
 
-static inline ContentObjectFn func_ov010_02124288_inline() {
+inline ContentObjectFn ContentObject::GetFlyUntilPlayerContactFromInitPrizeKind() {
     return &ContentObject::AdvanceFlyUntilPlayerContact;
 }
 
-static inline ContentObjectFn func_ov010_021242a8_inline() {
+inline ContentObjectFn ContentObject::GetLaunchFromTryInitOnCreateFirst() {
     return &ContentObject::AdvanceLaunch;
 }
 
@@ -218,7 +218,7 @@ BOOL ContentObject::SetHandlerFunc(ContentObjectFn newFunc) {
 
 void ContentObject::AdvanceHandlerFuncOrDefault() {
     if (mHandlerFunc == 0) {
-        SetHandlerFunc(func_ov010_02124340_inline());
+        SetHandlerFunc(GetFallAndStayFromHandlerFuncOrDefault());
     }
     (this->*mHandlerFunc)();
 }
@@ -537,15 +537,15 @@ void ContentObject::ResetMotionAndSetHandlerFuncByKind() {
     StartEndTimerWhenTwoSlots();
     u16 kind = mKind;
     if (kind == 0 || kind == 6 || kind == 13) {
-        SetHandlerFunc(func_ov010_02124330_inline());
+        SetHandlerFunc(GetRunFromResetMotionAndSetHandlerFuncByKind());
     } else if (kind == 2) {
-        SetHandlerFunc(func_ov010_02124328_inline());
+        SetHandlerFunc(GetRunAndJumpFromResetMotionAndSetHandlerFuncByKind());
     } else if (kind == 4) {
-        SetHandlerFunc(func_ov010_02124320_inline());
+        SetHandlerFunc(GetRunAfterAnimationFromResetMotionAndSetHandlerFuncByKind());
         mIntroStep = 2;
         mModelAndAnimation.StartAnimation(1, 0, 0x1000, 0);
     } else {
-        SetHandlerFunc(func_ov010_02124318_inline());
+        SetHandlerFunc(GetFallAndStayFromResetMotionAndSetHandlerFuncByKind());
     }
 }
 
@@ -635,16 +635,16 @@ void ContentObject::AdvanceDropUntilContact() {
         StartEndTimerWhenTwoSlots();
         u16 kind = mKind;
         if (kind == 0 || kind == 6 || kind == 13) {
-            SetHandlerFunc(func_ov010_02124310_inline());
+            SetHandlerFunc(GetRunFromDropUntilContact());
         } else if (kind == 2) {
-            SetHandlerFunc(func_ov010_021242d8_inline());
+            SetHandlerFunc(GetRunAndJumpFromDropUntilContact());
         } else if (kind == 4) {
-            SetHandlerFunc(func_ov010_021242f0_inline());
+            SetHandlerFunc(GetRunAfterAnimationFromDropUntilContact());
             mIntroStep = 2;
             mModelAndAnimation.StartAnimation(1, 0, 0x1000, 0);
             mCollider.AddToColliderList();
         } else {
-            SetHandlerFunc(func_ov010_021242f8_inline());
+            SetHandlerFunc(GetFallAndStayFromDropUntilContact());
         }
     }
     if (this->RefreshFallSlowdown(&mPos, -0x280) == 0) {
@@ -1306,7 +1306,7 @@ BOOL ContentObject::AdvanceRiseIntoPlace() {
         this->AdvancePositionByAngle();
         if (mPos.y >= mTargetPosY) {
             mPos.y = mTargetPosY;
-            SetHandlerFunc(func_ov010_021242c0_inline());
+            SetHandlerFunc(GetUntilParentFlagFromRiseIntoPlace());
             mParent->mChildArrivedMask |= 1 << mChildIndex;
         }
     }
@@ -1349,7 +1349,7 @@ BOOL ContentObject::AdvanceUntilParentFlag() {
                     mFlipCount = 0;
                     mFacing = (((AdvanceRandomAndSetCaller() & 0x7fff) << 1) >> 15) << 4;
                     CreateWithStartValuesAtPos();
-                    SetHandlerFunc(func_ov010_021242e8_inline());
+                    SetHandlerFunc(GetFlipFacingAndCreateFromUntilParentFlag());
                 }
             }
         }
@@ -1582,7 +1582,7 @@ void ContentObject::InitChildKind() {
     if (mMode != 0) {
         mChildIndex = (initWord >> 8) & 0xf;
         if (((initWord >> 4) & 0xf) == 2) {
-            SetHandlerFunc(func_ov010_02124280_inline());
+            SetHandlerFunc(GetMoveToChildHomeFromInitChildKind());
             return;
         }
         mPos.y += 0x10000;
@@ -1592,7 +1592,7 @@ void ContentObject::InitChildKind() {
         } else {
             mTargetPosY = mPos.y + 0x10000;
         }
-        SetHandlerFunc(func_ov010_021242d0_inline());
+        SetHandlerFunc(GetRiseIntoPlaceFromInitChildKind());
         return;
     }
     mScaleStep = 0;
@@ -1627,7 +1627,7 @@ BOOL ContentObject::InitPrizeKind() {
     mPos.y += 0x10000;
     mTargetPosY = mPos.y + 0x30000;
     mUnk_5bc = 2;
-    return SetHandlerFunc(func_ov010_02124288_inline());
+    return SetHandlerFunc(GetFlyUntilPlayerContactFromInitPrizeKind());
 }
 
 BOOL ContentObject::TryInitOnCreate() {
@@ -1737,7 +1737,7 @@ BOOL ContentObject::TryInitOnCreate() {
         mKind = 3;
         mPos.y += 0x10000;
         mTargetPosY = mPos.y + 0x10000;
-        SetHandlerFunc(func_ov010_02124348_inline());
+        SetHandlerFunc(GetRiseAndAddCoinFromTryInitOnCreate());
         return TRUE;
     }
     if (mKind == 0 || mKind == 6 || mKind == 13) {
@@ -1752,7 +1752,7 @@ BOOL ContentObject::TryInitOnCreate() {
         mHomePos.mY = mPos.y + 0x80000;
         mHeightLimited = 1;
         mDirection = 2;
-        SetHandlerFunc(func_ov010_021242b8_inline());
+        SetHandlerFunc(GetGrowTileTrailFromTryInitOnCreateFirst());
         mDrawFlags = 0x20;
         mUnk_5cf = 0;
         mGroupMask &= ~4;
@@ -1770,7 +1770,7 @@ BOOL ContentObject::TryInitOnCreate() {
         mHomePos.mX = mPos.x;
         mHomePos.mY = mPos.y + 0x8000;
         mModelVisible = 1;
-        SetHandlerFunc(func_ov010_02124338_inline());
+        SetHandlerFunc(GetGrowTileTrailFromTryInitOnCreateSecond());
         mDrawFlags = 0x20;
         if (initBit80 != 0) {
             mHandlerFuncStep = 2;
@@ -1819,7 +1819,7 @@ BOOL ContentObject::TryInitOnCreate() {
         if (initBit80 != 0) {
             mModelAndAnimation.StartAnimation(1, 0, 0x1000, 0);
             mPos.y = -0x20000 - gViewTop[mSlotIndex];
-            SetHandlerFunc(func_ov010_021242a0_inline());
+            SetHandlerFunc(GetDropInFromAboveFromTryInitOnCreateFirst());
             mModelVisible = 0;
         } else if (mStartVariant == 1) {
             mStartKind = 3;
@@ -1835,12 +1835,12 @@ BOOL ContentObject::TryInitOnCreate() {
             mVelocity.x = gRunSpeedByFacing[mFacing];
             return TRUE;
         } else if (mStartKind == 5) {
-            SetHandlerFunc(func_ov010_021242a8_inline());
+            SetHandlerFunc(GetLaunchFromTryInitOnCreateFirst());
             mModelVisible = 0;
             mVelocity.y = 0x4000;
             mVelocity.x = gRunSpeedByFacing[mFacing];
         } else if (mStartKind == 6) {
-            SetHandlerFunc(func_ov010_02124300_inline());
+            SetHandlerFunc(GetFallPulseThenResetByKindFromTryInitOnCreateFirst());
             mModelVisible = 0;
             mVelocity.y = -0x4000;
             mVelocity.x = gRunSpeedByFacing[mFacing];
@@ -1849,18 +1849,18 @@ BOOL ContentObject::TryInitOnCreate() {
                 mPos.z = 0x40000;
                 mModelVisible = 0;
             }
-            SetHandlerFunc(func_ov010_02124298_inline());
+            SetHandlerFunc(GetRunAfterAnimationFromTryInitOnCreate());
         }
         return TRUE;
     }
     if (mViewRelative != 0) {
         mViewRelativePosX = mPos.x - gViewLeft[mSlotIndex];
-        SetHandlerFunc(func_ov010_02124290_inline());
+        SetHandlerFunc(GetDropInFromAboveFromTryInitOnCreateSecond());
         mDrawFlags = 0;
         return TRUE;
     }
     if (mKeepsStartVelocity != 0) {
-        SetHandlerFunc(func_ov010_02124270_inline());
+        SetHandlerFunc(GetFallFromCreationFromTryInitOnCreate());
         mDrawFlags = 0;
         mPendingReactions = 1;
         mIsExecuteHoldSkipped = 1;
@@ -1868,7 +1868,7 @@ BOOL ContentObject::TryInitOnCreate() {
     }
     if (initBit80 != 0) {
         mPos.y = -0x20000 - gViewTop[mSlotIndex];
-        SetHandlerFunc(func_ov010_021242e0_inline());
+        SetHandlerFunc(GetDropInFromAboveFromTryInitOnCreateThird());
         mDrawFlags = 0;
         return TRUE;
     }
@@ -1900,7 +1900,7 @@ BOOL ContentObject::TryInitOnCreate() {
         if (landingBits == 3) {
             mLandingStep = 1;
         }
-        SetHandlerFunc(func_ov010_021242c8_inline());
+        SetHandlerFunc(GetUntilFlagSetFromTryInitOnCreate());
         return TRUE;
     }
     if (mStartKind == 3) {
@@ -1925,13 +1925,13 @@ BOOL ContentObject::TryInitOnCreate() {
         return TRUE;
     }
     if (mStartKind == 5) {
-        SetHandlerFunc(func_ov010_02124278_inline());
+        SetHandlerFunc(GetLaunchFromTryInitOnCreateSecond());
         mVelocity.y = 0x4000;
         mVelocity.x = gRunSpeedByFacing[mFacing];
         return TRUE;
     }
     if (mStartKind == 6) {
-        SetHandlerFunc(func_ov010_021242b0_inline());
+        SetHandlerFunc(GetFallPulseThenResetByKindFromTryInitOnCreateSecond());
         mVelocity.y = -0x4000;
         mVelocity.x = gRunSpeedByFacing[mFacing];
         return TRUE;
@@ -1948,7 +1948,7 @@ BOOL ContentObject::TryInitOnCreate() {
         if (mKind == 13) {
             mTargetPosY = mPos.y - 0xc000;
         }
-        SetHandlerFunc(func_ov010_02124308_inline());
+        SetHandlerFunc(GetLowerFromTryInitOnCreate());
         return TRUE;
     }
     mTargetPosY = mPos.y + 0x10000;
@@ -1956,7 +1956,7 @@ BOOL ContentObject::TryInitOnCreate() {
     if (mKind == 13) {
         mPos.y += 0x4000;
     }
-    SetHandlerFunc(func_ov010_02124268_inline());
+    SetHandlerFunc(GetRiseFromTryInitOnCreate());
     return TRUE;
 }
 

@@ -43,126 +43,165 @@
 
 inline Vector::Vector() {}
 
-static inline WorldMapFn data_ov008_020e945c_inline() {
+inline WorldMapFn WorldMap::GetEnterRevealPaths() {
     return &WorldMap::EnterRevealPaths;
 }
-static inline WorldMapFn data_ov008_020e9414_inline() {
+
+inline WorldMapFn WorldMap::GetAdvanceTravelSecond() {
     return &WorldMap::AdvanceTravel;
 }
-static inline WorldMapFn data_ov008_020e9434_inline() {
+
+inline WorldMapFn WorldMap::GetEnterScriptedTravelTimer() {
     return &WorldMap::EnterScriptedTravelTimer;
 }
-static inline WorldMapFn data_ov008_020e9404_inline() {
+
+inline WorldMapFn WorldMap::GetNopFirst() {
     return &WorldMap::func_ov008_020d4784;
 }
-static inline WorldMapFn data_ov008_020e9424_inline() {
+
+inline WorldMapFn WorldMap::GetAdvanceLeaveTimer() {
     return &WorldMap::AdvanceLeaveTimer;
 }
-static inline WorldMapFn data_ov008_020e940c_inline() {
+
+inline WorldMapFn WorldMap::GetAdvanceScriptedTravel() {
     return &WorldMap::AdvanceScriptedTravel;
 }
-static inline WorldMapFn data_ov008_020e9444_inline() {
+
+inline WorldMapFn WorldMap::GetEnterBridge() {
     return &WorldMap::EnterBridge;
 }
-static inline WorldMapFn data_ov008_020e93fc_inline() {
+
+inline WorldMapFn WorldMap::GetEnterRequirementMessage() {
     return &WorldMap::EnterRequirementMessage;
 }
-static inline WorldMapFn data_ov008_020e93c4_inline() {
+
+inline WorldMapFn WorldMap::GetAdvanceApproachCursor() {
     return &WorldMap::AdvanceApproachCursor;
 }
-static inline WorldMapFn data_ov008_020e941c_inline() {
+
+inline WorldMapFn WorldMap::GetAdvanceTravelFirst() {
     return &WorldMap::AdvanceTravel;
 }
-static inline WorldMapFn data_ov008_020e93f4_inline() {
+
+inline WorldMapFn WorldMap::GetEnterRemoveKinoko() {
     return &WorldMap::EnterRemoveKinoko;
 }
-static inline WorldMapFn data_ov008_020e93bc_inline() {
+
+inline WorldMapFn WorldMap::GetEnterScriptedCursor() {
     return &WorldMap::EnterScriptedCursor;
 }
-static inline WorldMapFn data_ov008_020e93cc_inline() {
+
+inline WorldMapFn WorldMap::GetAdvanceScrollView() {
     return &WorldMap::AdvanceScrollView;
 }
-static inline WorldMapFn data_ov008_020e93a4_inline() {
+
+inline WorldMapFn WorldMap::GetAdvanceRevealPaths() {
     return &WorldMap::AdvanceRevealPaths;
 }
+
 u32 gInAirEmitterKinds[2] = {0xd, 0xe};
-static inline WorldMapFn data_ov008_020e942c_inline() {
+inline WorldMapFn WorldMap::GetAdvanceNodeOpen() {
     return &WorldMap::AdvanceNodeOpen;
 }
-static inline WorldMapFn data_ov008_020e93d4_inline() {
+
+inline WorldMapFn WorldMap::GetAdvanceRemoveDragon() {
     return &WorldMap::AdvanceRemoveDragon;
 }
-static inline WorldMapFn data_ov008_020e944c_inline() {
+
+inline WorldMapFn WorldMap::GetEnterAppearKinoko() {
     return &WorldMap::EnterAppearKinoko;
 }
-static inline WorldMapFn data_ov008_020e93dc_inline() {
+
+inline WorldMapFn WorldMap::GetEnterBlinkFanfareAndPulseScale() {
     return &WorldMap::EnterBlinkFanfareAndPulseScale;
 }
-static inline WorldMapFn data_ov008_020e93ac_inline() {
+
+inline WorldMapFn WorldMap::GetAdvanceAppearKinoko() {
     return &WorldMap::AdvanceAppearKinoko;
 }
-static inline WorldMapFn data_ov008_020e9454_inline() {
+
+inline WorldMapFn WorldMap::GetAdvanceRoamingMove() {
     return &WorldMap::AdvanceRoamingMove;
 }
-static inline WorldMapFn data_ov008_020e93e4_inline() {
+
+inline WorldMapFn WorldMap::GetEnterRemoveDragon() {
     return &WorldMap::EnterRemoveDragon;
 }
+
 u32 gOnGroundObjectKinds[2] = {0x15, 0x16};
-static inline WorldMapFn data_ov008_020e9394_inline() {
+inline WorldMapFn WorldMap::GetAdvanceInput() {
     return &WorldMap::AdvanceInput;
 }
-static inline WorldMapFn data_ov008_020e93b4_inline() {
+
+inline WorldMapFn WorldMap::GetAdvanceRemoveKinoko() {
     return &WorldMap::AdvanceRemoveKinoko;
 }
-static inline WorldMapFn data_ov008_020e939c_inline() {
+
+inline WorldMapFn WorldMap::GetAdvanceRemoveRoaming() {
     return &WorldMap::AdvanceRemoveRoaming;
 }
-static inline WorldMapFn data_ov008_020e94dc_inline() {
+
+inline WorldMapFn WorldMap::GetAdvanceRequirementMessage() {
     return &WorldMap::AdvanceRequirementMessage;
 }
-static inline WorldMapFn data_ov008_020e94d4_inline() {
+
+inline WorldMapFn WorldMap::GetEnterInput() {
     return &WorldMap::EnterInput;
 }
-static inline WorldMapFn data_ov008_020e94cc_inline() {
+
+inline WorldMapFn WorldMap::GetEnterLeaveTimer() {
     return &WorldMap::EnterLeaveTimer;
 }
-static inline WorldMapFn data_ov008_020e94c4_inline() {
+
+inline WorldMapFn WorldMap::GetEnterTravelFirst() {
     return &WorldMap::EnterTravel;
 }
-static inline WorldMapFn data_ov008_020e94bc_inline() {
+
+inline WorldMapFn WorldMap::GetEnterTravelSecond() {
     return &WorldMap::EnterTravel;
 }
-static inline WorldMapFn data_ov008_020e94b4_inline() {
+
+inline WorldMapFn WorldMap::GetEnterScriptedTravel() {
     return &WorldMap::EnterScriptedTravel;
 }
-static inline WorldMapFn data_ov008_020e94ac_inline() {
+
+inline WorldMapFn WorldMap::GetEnterBuildingEntry() {
     return &WorldMap::EnterBuildingEntry;
 }
-static inline WorldMapFn data_ov008_020e94a4_inline() {
+
+inline WorldMapFn WorldMap::GetEnterNodeOpen() {
     return &WorldMap::EnterNodeOpen;
 }
-static inline WorldMapFn data_ov008_020e949c_inline() {
+
+inline WorldMapFn WorldMap::GetEnterRoamingMove() {
     return &WorldMap::EnterRoamingMove;
 }
-static inline WorldMapFn data_ov008_020e9494_inline() {
+
+inline WorldMapFn WorldMap::GetAdvanceBuildingEntry() {
     return &WorldMap::AdvanceBuildingEntry;
 }
-static inline WorldMapFn data_ov008_020e948c_inline() {
+
+inline WorldMapFn WorldMap::GetAdvanceBridge() {
     return &WorldMap::AdvanceBridge;
 }
-static inline WorldMapFn data_ov008_020e9484_inline() {
+
+inline WorldMapFn WorldMap::GetEnterRemoveRoaming() {
     return &WorldMap::EnterRemoveRoaming;
 }
-static inline WorldMapFn data_ov008_020e947c_inline() {
+
+inline WorldMapFn WorldMap::GetAdvanceScriptedCursor() {
     return &WorldMap::AdvanceScriptedCursor;
 }
-static inline WorldMapFn data_ov008_020e9474_inline() {
+
+inline WorldMapFn WorldMap::GetAdvanceBlinkFanfareAndPulseScale() {
     return &WorldMap::AdvanceBlinkFanfareAndPulseScale;
 }
-static inline WorldMapFn data_ov008_020e946c_inline() {
+
+inline WorldMapFn WorldMap::GetNopSecond() {
     return &WorldMap::func_ov008_020d45c0;
 }
-static inline WorldMapFn data_ov008_020e9464_inline() {
+
+inline WorldMapFn WorldMap::GetAdvanceScriptedTravelTimer() {
     return &WorldMap::AdvanceScriptedTravelTimer;
 }
 
@@ -3224,19 +3263,47 @@ Vector gFixedObjectPositions[2] = {
 };
 
 WorldMapFn gWorldMapStateEnterFuncs[] = {
-    data_ov008_020e94d4_inline(), data_ov008_020e94cc_inline(), data_ov008_020e94c4_inline(),
-    data_ov008_020e94bc_inline(), data_ov008_020e94b4_inline(), data_ov008_020e94ac_inline(),
-    data_ov008_020e94a4_inline(), data_ov008_020e949c_inline(), data_ov008_020e9484_inline(),
-    data_ov008_020e945c_inline(), data_ov008_020e93f4_inline(), data_ov008_020e944c_inline(),
-    data_ov008_020e9404_inline(), data_ov008_020e946c_inline(), data_ov008_020e93bc_inline(),
-    data_ov008_020e9434_inline(), data_ov008_020e93e4_inline(), data_ov008_020e93fc_inline(),
-    data_ov008_020e9444_inline(), data_ov008_020e93dc_inline()};
+    WorldMap::GetEnterInput(),
+    WorldMap::GetEnterLeaveTimer(),
+    WorldMap::GetEnterTravelFirst(),
+    WorldMap::GetEnterTravelSecond(),
+    WorldMap::GetEnterScriptedTravel(),
+    WorldMap::GetEnterBuildingEntry(),
+    WorldMap::GetEnterNodeOpen(),
+    WorldMap::GetEnterRoamingMove(),
+    WorldMap::GetEnterRemoveRoaming(),
+    WorldMap::GetEnterRevealPaths(),
+    WorldMap::GetEnterRemoveKinoko(),
+    WorldMap::GetEnterAppearKinoko(),
+    WorldMap::GetNopFirst(),
+    WorldMap::GetNopSecond(),
+    WorldMap::GetEnterScriptedCursor(),
+    WorldMap::GetEnterScriptedTravelTimer(),
+    WorldMap::GetEnterRemoveDragon(),
+    WorldMap::GetEnterRequirementMessage(),
+    WorldMap::GetEnterBridge(),
+    WorldMap::GetEnterBlinkFanfareAndPulseScale(),
+};
 
 WorldMapFn gWorldMapStateAdvanceFuncs[] = {
-    data_ov008_020e9394_inline(), data_ov008_020e9424_inline(), data_ov008_020e941c_inline(),
-    data_ov008_020e9414_inline(), data_ov008_020e940c_inline(), data_ov008_020e9494_inline(),
-    data_ov008_020e942c_inline(), data_ov008_020e9454_inline(), data_ov008_020e939c_inline(),
-    data_ov008_020e93a4_inline(), data_ov008_020e93b4_inline(), data_ov008_020e93ac_inline(),
-    data_ov008_020e93cc_inline(), data_ov008_020e93c4_inline(), data_ov008_020e947c_inline(),
-    data_ov008_020e9464_inline(), data_ov008_020e93d4_inline(), data_ov008_020e94dc_inline(),
-    data_ov008_020e948c_inline(), data_ov008_020e9474_inline()};
+    WorldMap::GetAdvanceInput(),
+    WorldMap::GetAdvanceLeaveTimer(),
+    WorldMap::GetAdvanceTravelFirst(),
+    WorldMap::GetAdvanceTravelSecond(),
+    WorldMap::GetAdvanceScriptedTravel(),
+    WorldMap::GetAdvanceBuildingEntry(),
+    WorldMap::GetAdvanceNodeOpen(),
+    WorldMap::GetAdvanceRoamingMove(),
+    WorldMap::GetAdvanceRemoveRoaming(),
+    WorldMap::GetAdvanceRevealPaths(),
+    WorldMap::GetAdvanceRemoveKinoko(),
+    WorldMap::GetAdvanceAppearKinoko(),
+    WorldMap::GetAdvanceScrollView(),
+    WorldMap::GetAdvanceApproachCursor(),
+    WorldMap::GetAdvanceScriptedCursor(),
+    WorldMap::GetAdvanceScriptedTravelTimer(),
+    WorldMap::GetAdvanceRemoveDragon(),
+    WorldMap::GetAdvanceRequirementMessage(),
+    WorldMap::GetAdvanceBridge(),
+    WorldMap::GetAdvanceBlinkFanfareAndPulseScale(),
+};

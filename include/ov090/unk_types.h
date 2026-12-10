@@ -310,6 +310,24 @@ public:
     void AddLines();
     void AdvanceCurrentFunc(s32 funcArgument);
     BOOL SetCurrentFunc(RideHeightMushroomFn newFunc, s32 funcArgument);
+    RideHeightMushroomFn GetFlagControlledInitialFunc();
+    RideHeightMushroomVoidNoArgFn GetDrawFuncForTowardStartHeight();
+    RideHeightMushroomVoidNoArgFn GetNopDrawFuncForRemoved();
+    RideHeightMushroomFn GetRemovedToStartHeightFunc();
+    RideHeightMushroomFn GetRemovedToUntilRiddenFunc();
+    RideHeightMushroomVoidNoArgFn GetDrawFuncForUntilRidden();
+    RideHeightMushroomFn GetUntilRiddenToVanishingFunc();
+    RideHeightMushroomFn GetUntilRiddenToOneWayFunc();
+    RideHeightMushroomFn GetOneWayToVanishingFunc();
+    RideHeightMushroomVoidNoArgFn GetDrawFuncForTowardRiddenHeight();
+    RideHeightMushroomFn GetTowardRiddenToVanishingFunc();
+    RideHeightMushroomFn GetTowardRiddenToStartHeightFunc();
+    RideHeightMushroomVoidNoArgFn GetDrawFuncForInit();
+    RideHeightMushroomFn GetTowardStartToVanishingFunc();
+    RideHeightMushroomFn GetTowardStartToRiddenFunc();
+    RideHeightMushroomFn GetVanishingToRemovedFunc();
+    RideHeightMushroomFn GetInitialBothWaysFunc();
+    RideHeightMushroomFn GetInitialOneWayFunc();
     void FlushBufferAndDrawAtPosition();
     void NopDraw();
 

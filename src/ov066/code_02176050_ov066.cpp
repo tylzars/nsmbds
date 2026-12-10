@@ -31,55 +31,55 @@ static inline BOOL func_ov066_02177260_inline(s32 value, s32 comparand) {
 
 inline Vector::Vector() {}
 
-static inline JugemFn data_ov066_02178a80_inline() {
+inline JugemFn Jugem::GetCarryRiderForContactCheck() {
     return &Jugem::AdvanceCarryRider;
 }
-static inline JugemFn data_ov066_02178a78_inline() {
+inline JugemFn Jugem::GetEmptyCloudAfterCarry() {
     return &Jugem::AdvanceEmptyCloud;
 }
-static inline JugemFn data_ov066_02178a88_inline() {
+inline JugemFn Jugem::GetCarryRiderOnContact() {
     return &Jugem::AdvanceCarryRider;
 }
-static inline JugemFn data_ov066_02178ac8_inline() {
+inline JugemFn Jugem::GetEmptyCloudOnPlayerAttack() {
     return &Jugem::AdvanceEmptyCloud;
 }
-static inline JugemFn data_ov066_02178a68_inline() {
+inline JugemFn Jugem::GetEmptyCloudOnEnemyContact() {
     return &Jugem::AdvanceEmptyCloud;
 }
-static inline JugemFn data_ov066_02178ae8_inline() {
+inline JugemFn Jugem::GetEmptyCloudOnBlueShellSlide() {
     return &Jugem::AdvanceEmptyCloud;
 }
-static inline JugemFn data_ov066_02178ae0_inline() {
+inline JugemFn Jugem::GetFollowPlayerAfterGrowIn() {
     return &Jugem::AdvanceFollowPlayer;
 }
-static inline JugemFn data_ov066_02178ad8_inline() {
+inline JugemFn Jugem::GetFlyOffFromFollowPlayer() {
     return &Jugem::AdvanceFlyOff;
 }
-static inline JugemFn data_ov066_02178ad0_inline() {
+inline JugemFn Jugem::GetCreateAndThrowFromFollowPlayer() {
     return &Jugem::AdvanceCreateAndThrow;
 }
-static inline JugemFn data_ov066_02178a70_inline() {
+inline JugemFn Jugem::GetEmptyCloudOnProjectile() {
     return &Jugem::AdvanceEmptyCloud;
 }
-static inline JugemFn data_ov066_02178ac0_inline() {
+inline JugemFn Jugem::GetFollowPlayerAfterThrow() {
     return &Jugem::AdvanceFollowPlayer;
 }
-static inline JugemFn data_ov066_02178ab8_inline() {
+inline JugemFn Jugem::GetEmptyCloudFromCarryRider() {
     return &Jugem::AdvanceEmptyCloud;
 }
-static inline JugemFn data_ov066_02178ab0_inline() {
+inline JugemFn Jugem::GetInitialGrowInFunc() {
     return &Jugem::AdvanceGrowIn;
 }
-static inline JugemFn data_ov066_02178aa8_inline() {
+inline JugemFn Jugem::GetGrowInForContactCheck() {
     return &Jugem::AdvanceGrowIn;
 }
-static inline JugemFn data_ov066_02178aa0_inline() {
+inline JugemFn Jugem::GetInitialFollowPlayerFunc() {
     return &Jugem::AdvanceFollowPlayer;
 }
-static inline JugemFn data_ov066_02178a98_inline() {
+inline JugemFn Jugem::GetEmptyCloudForContactCheck() {
     return &Jugem::AdvanceEmptyCloud;
 }
-static inline JugemFn data_ov066_02178a90_inline() {
+inline JugemFn Jugem::GetFlyOffFromCreateAndThrow() {
     return &Jugem::AdvanceFlyOff;
 }
 
@@ -221,7 +221,7 @@ BOOL Jugem::AdvanceGrowIn(s32 a) {
                     (gJugemColliderParams.mHalfWidth * (s64) fullHorizontalScale + 0x800 >> 12);
                 mCollider.mParams.mHalfHeight =
                     ((s64) gJugemColliderParams.mHalfHeight * fullVerticalScale + 0x800 >> 12);
-                SetCurrentFunc(data_ov066_02178ae0_inline(), 0);
+                SetCurrentFunc(GetFollowPlayerAfterGrowIn(), 0);
                 return TRUE;
             }
         } else if (nextScale > 0x800) {
@@ -294,14 +294,14 @@ BOOL Jugem::AdvanceFollowPlayer(s32 a) {
         ApproachTargetAngleByDivisorNoMin(
             &mRotation.mAngleY, ComputeAngleFromComponents(offsetToPlayer[0], -offsetToPlayer[1]), 0x10, 0x200);
         if ((mCreationParam & 0x10) && mUnk_2ca != 0) {
-            SetCurrentFunc(data_ov066_02178ad8_inline(), 0);
+            SetCurrentFunc(GetFlyOffFromFollowPlayer(), 0);
             return TRUE;
         }
         if (mTimer != 0) {
             mTimer = mTimer - 1;
         } else {
             if (CountByRegisteredId(this, PROCESS_KIND_TOGEZO) < 4) {
-                SetCurrentFunc(data_ov066_02178ad0_inline(), 0);
+                SetCurrentFunc(GetCreateAndThrowFromFollowPlayer(), 0);
                 return TRUE;
             }
             mTimer = 0x8c;
@@ -382,7 +382,7 @@ BOOL Jugem::AdvanceCreateAndThrow(s32 a) {
         ApproachTargetAngleByDivisorNoMin(
             &mRotation.mAngleY, ComputeAngleFromComponents(offsetToPlayer[0], -offsetToPlayer[1]), 0x10, 0x200);
         if ((mCreationParam & 0x10) && mUnk_2ca != 0) {
-            SetCurrentFunc(data_ov066_02178a90_inline(), 0);
+            SetCurrentFunc(GetFlyOffFromCreateAndThrow(), 0);
             return TRUE;
         }
         if ((((u32) mJugemCloudAndBodyNsbmdAndNsbca[1].mFrameIndexCounter.mFramePosition << 4) >> 16) == 0x3b &&
@@ -395,7 +395,7 @@ BOOL Jugem::AdvanceCreateAndThrow(s32 a) {
             mCarriedObjectId = 0;
         }
         if (mJugemCloudAndBodyNsbmdAndNsbca[1].mFrameIndexCounter.IsAtEnd() != 0) {
-            SetCurrentFunc(data_ov066_02178ac0_inline(), 0);
+            SetCurrentFunc(GetFollowPlayerAfterThrow(), 0);
             return TRUE;
         }
         mJugemCloudAndBodyNsbmdAndNsbca[0].mFrameIndexCounter.AdvanceFrame();
@@ -528,7 +528,7 @@ BOOL Jugem::AdvanceCarryRider(s32 a) {
             return TRUE;
         }
         if (rider->mRideId != mId) {
-            SetCurrentFunc(data_ov066_02178ab8_inline(), 0);
+            SetCurrentFunc(GetEmptyCloudFromCarryRider(), 0);
             return TRUE;
         }
         if (mScale.x < 0x1000) {
@@ -549,7 +549,7 @@ BOOL Jugem::AdvanceCarryRider(s32 a) {
         }
         if (riderContact->mContactFlags & TILE_CONTACT_TOP_MASK) {
             if (func_ov066_02177260_inline(rider->mPower, SLOT_PLAYER_STATE_POWER_GIANT) != 0) {
-                SetCurrentFunc(data_ov066_02178a78_inline(), 0);
+                SetCurrentFunc(GetEmptyCloudAfterCarry(), 0);
                 return TRUE;
             }
             if (mVelocity.y < 0) {
@@ -686,14 +686,14 @@ s32 Jugem::TryInitOnCreate() {
         mScale.y = 1;
         mScale.z = 1;
         mRotation.mAngleY = 0;
-        SetCurrentFunc(data_ov066_02178ab0_inline(), 0);
+        SetCurrentFunc(GetInitialGrowInFunc(), 0);
     } else {
         mFacing = (offsetToPlayer[0] & 0x80000000) >> 31;
         mScale.x = 0x1000;
         mScale.y = 0x1000;
         mScale.z = 0x1000;
         mRotation.mAngleY = gJugemFacingAngleY[mFacing];
-        SetCurrentFunc(data_ov066_02178aa0_inline(), 0);
+        SetCurrentFunc(GetInitialFollowPlayerFunc(), 0);
     }
     return TRUE;
 }
@@ -734,7 +734,7 @@ void Jugem::ResolveContactWithPlayer(Collider *collider, ReactiveObject *otherOb
         ReactiveObject::ReactToPowerThreeContact();
         return;
     }
-    if (func_ov066_02176c28_inlineB(&mCurrentFunc, data_ov066_02178a98_inline())) {
+    if (func_ov066_02176c28_inlineB(&mCurrentFunc, GetEmptyCloudForContactCheck())) {
         mSlotContactBlockRemaining[player->mOwnerSlot] = 0;
         if (mPos.y + 0x2000 < player->mPos.y) {
             return;
@@ -754,10 +754,10 @@ void Jugem::ResolveContactWithPlayer(Collider *collider, ReactiveObject *otherOb
         player->mRideId = mId;
         player->mUnk_780 = player->mUnk_780 | 0x100000;
         mRiderSlot = player->mOwnerSlot;
-        SetCurrentFunc(data_ov066_02178a88_inline(), 0);
+        SetCurrentFunc(GetCarryRiderOnContact(), 0);
         return;
     }
-    if (func_ov066_02176c28_inlineB(&mCurrentFunc, data_ov066_02178aa8_inline())) {
+    if (func_ov066_02176c28_inlineB(&mCurrentFunc, GetGrowInForContactCheck())) {
         if (player->mContactFlags & 1) {
             return;
         }
@@ -778,7 +778,7 @@ void Jugem::ResolveContactWithPlayer(Collider *collider, ReactiveObject *otherOb
         mPendingReactions = mPendingReactions | REACTIVE_OBJECT_REACTION_STOMP;
         return;
     }
-    if (func_ov066_02176c28_inlineB(&mCurrentFunc, data_ov066_02178a80_inline())) {
+    if (func_ov066_02176c28_inlineB(&mCurrentFunc, GetCarryRiderForContactCheck())) {
         return;
     }
     s32 contactKind = ResolveStompContact(collider, 0x480, 1, 0);
@@ -929,7 +929,7 @@ void Jugem::ReactToEnemyContact() {
     mVelocity.x = 0;
     mVelocity.y = 0;
     mVelocity.z = 0;
-    SetCurrentFunc(data_ov066_02178a68_inline(), 0);
+    SetCurrentFunc(GetEmptyCloudOnEnemyContact(), 0);
 }
 
 void Jugem::ReactToProjectile() {
@@ -943,7 +943,7 @@ void Jugem::ReactToProjectile() {
     mVelocity.x = 0;
     mVelocity.y = 0;
     mVelocity.z = 0;
-    SetCurrentFunc(data_ov066_02178a70_inline(), 0);
+    SetCurrentFunc(GetEmptyCloudOnProjectile(), 0);
 }
 
 void Jugem::ReactToPlayerAttack() {
@@ -968,7 +968,7 @@ void Jugem::ReactToPlayerAttack() {
     mVelocity.x = 0;
     mVelocity.y = 0;
     mVelocity.z = 0;
-    SetCurrentFunc(data_ov066_02178ac8_inline(), 0);
+    SetCurrentFunc(GetEmptyCloudOnPlayerAttack(), 0);
 }
 
 void Jugem::ReactToBlueShellSlide() {
@@ -982,7 +982,7 @@ void Jugem::ReactToBlueShellSlide() {
     mVelocity.x = 0;
     mVelocity.y = 0;
     mVelocity.z = 0;
-    SetCurrentFunc(data_ov066_02178ae8_inline(), 0);
+    SetCurrentFunc(GetEmptyCloudOnBlueShellSlide(), 0);
 }
 
 BOOL Jugem::IsOutsideView() {

@@ -35,6 +35,12 @@ public:
     BOOL AdvanceFirstStepOnly(s32 a);
     void AdvanceCurrentFuncOrDefault(s32 argument);
     BOOL SetCurrentFunc(FlagEntranceFn newFunc, s32 argument);
+    FlagEntranceFn EnableFromMaskBit();
+    FlagEntranceFn FirstStepFromInit();
+    FlagEntranceFn FirstStepFromDefault();
+    FlagEntranceFn FirstStepFromEnable();
+    FlagEntranceFn FirstStepFromDisable();
+    FlagEntranceFn DisableFromMaskBit();
 
     /* 3f4 */ FlagEntranceFn mCurrentFunc;
     /* 3fc */ s8 mCurrentFuncStep;
@@ -66,6 +72,13 @@ public:
     BOOL AdvanceUntilRidden(s32 a);
     BOOL IsRiddenByGroupOne();
     void SetCurrentFunc(SavageLiftFn newFunc, s32 argument);
+    SavageLiftFn StoppedFunc();
+    SavageLiftFn VelocityUntilDistanceFunc();
+    SavageLiftFn LowerThenRiseFunc();
+    SavageLiftFn UntilRiddenFunc();
+    SavageLiftFn WaitTimerFunc();
+    SavageLiftFn TiltWithSineHeightFunc();
+    SavageLiftFn VelocityToZeroThenSineWaveFunc();
     void AdvanceSequence();
 
     /* 3f4 */ ModelRender mSavageLiftNsbmd;

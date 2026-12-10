@@ -181,6 +181,20 @@ public:
     void AdvanceButtonInput();
     void AdvanceSlideInButtons();
     void EnterSlideInState();
+    RoundResultScreenFn GetUntilSeqSlotEmptyFunc();
+    RoundResultScreenFn GetButtonInputFunc();
+    RoundResultScreenFn GetHoldThenRequestSceneFunc();
+    RoundResultScreenFn GetButtonOffsetGrowFunc();
+    RoundResultScreenFn GetEnterSlideInStateFunc();
+    RoundResultScreenFn GetDrawButtonOffsetShrinkFunc();
+    RoundResultScreenFn GetRoundResultScreenUntilParticipantsReadyFunc();
+    RoundResultScreenFn GetSlideInButtonsFunc();
+    RoundResultScreenFn GetDrawHoldThenRequestSceneFunc();
+    RoundResultScreenFn GetButtonOffsetShrinkFunc();
+    RoundResultScreenFn GetDrawWinsAndButtonsFunc();
+    RoundResultScreenFn GetDrawWinsAndButtonsWrapperFunc();
+    RoundResultScreenFn GetDrawButtonOffsetGrowFunc();
+    RoundResultScreenFn GetNopDrawFunc();
 
     /* 64 */ RoundResultScreenFn mStartupFunc;
     /* 6c */ s32 mIsReady;

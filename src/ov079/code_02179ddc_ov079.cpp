@@ -22,35 +22,35 @@
 #include "code_0205a340.h"
 #include "code_02044cc8.h"
 
-static inline MorayFn func_ov079_0217a8b4_inline() {
+inline MorayFn Moray::StrikeFromNear() {
     return &Moray::AdvanceStrike;
 }
 
-static inline MorayFn func_ov079_0217ae58_inline() {
+inline MorayFn Moray::MoveAcrossFromInit() {
     return &Moray::AdvanceMoveAcross;
 }
 
-static inline MorayFn func_ov079_0217ad40_inline() {
+inline MorayFn Moray::InRectFromInit() {
     return &Moray::AdvanceUntilPlayerInRect;
 }
 
-static inline MorayFn func_ov079_0217ab18_inline() {
+inline MorayFn Moray::ChaseFromInRect() {
     return &Moray::AdvanceChasePlayer;
 }
 
-static inline MorayFn func_ov079_0217a9d8_inline2() {
+inline MorayFn Moray::NearFromInit() {
     return &Moray::AdvanceUntilPlayerNear;
 }
 
-static inline MorayFn func_ov079_0217a9d8_inline() {
+inline MorayFn Moray::NearFromStrike() {
     return &Moray::AdvanceUntilPlayerNear;
 }
 
-static inline MorayFn func_ov079_0217ab18_inline2() {
+inline MorayFn Moray::ChaseFromInit() {
     return &Moray::AdvanceChasePlayer;
 }
 
-static inline MorayFn func_ov079_0217ae58_inline2() {
+inline MorayFn Moray::MoveAcrossFromDefault() {
     return &Moray::AdvanceMoveAcross;
 }
 
@@ -89,7 +89,7 @@ BOOL Moray::SetCurrentFunc(MorayFn newFunc) {
 
 void Moray::AdvanceCurrentFuncOrDefault() {
     if (mCurrentFunc == 0) {
-        SetCurrentFunc(func_ov079_0217ae58_inline2());
+        SetCurrentFunc(MoveAcrossFromDefault());
     }
     (this->*mCurrentFunc)();
 }
@@ -467,7 +467,7 @@ BOOL Moray::AdvanceUntilPlayerInRect() {
             }
         }
         if (playersInRectCount != 0) {
-            SetCurrentFunc(func_ov079_0217ab18_inline());
+            SetCurrentFunc(ChaseFromInRect());
         }
         RefreshBodyColliders();
         mModel.mFrameIndexCounter.AdvanceFrame();
@@ -574,7 +574,7 @@ BOOL Moray::AdvanceUntilPlayerNear() {
                 if (nearestPos.x - mPos.x < 0) {
                     mFacing = 1;
                 }
-                SetCurrentFunc(func_ov079_0217a8b4_inline());
+                SetCurrentFunc(StrikeFromNear());
             }
         }
         mModel.mFrameIndexCounter.AdvanceFrame();
@@ -598,7 +598,7 @@ BOOL Moray::AdvanceStrike() {
         mPos.x = homePosX + (strikeNodeOffsetX >> 2);
         mColliderOffsetX = (mStrikeNodePos.x - mPos.x) + (strikeNodeOffsetX >> 2);
         if (mModel.mFrameIndexCounter.IsAtEnd() == 1) {
-            SetCurrentFunc(func_ov079_0217a9d8_inline());
+            SetCurrentFunc(NearFromStrike());
             mNearestPlayerTimer = 0x80;
         }
         mCollider.mParams.mOffsetX = mColliderOffsetX;
@@ -726,9 +726,9 @@ s32 Moray::TryInitOnCreate() {
         mRotation.mAngleY = gMorayRotationByFacing[mFacing];
         if (mKind == 2) {
             if (mBoundToRect != 0) {
-                SetCurrentFunc(func_ov079_0217ad40_inline());
+                SetCurrentFunc(InRectFromInit());
             } else {
-                SetCurrentFunc(func_ov079_0217ab18_inline2());
+                SetCurrentFunc(ChaseFromInit());
             }
             mAlwaysInView = 1;
             mFirstPartOffsetX = 0;
@@ -869,7 +869,7 @@ s32 Moray::TryInitOnCreate() {
             mFifthSegmentCollider.AddToColliderList();
             mHasPartColliders = 1;
         } else {
-            SetCurrentFunc(func_ov079_0217ae58_inline());
+            SetCurrentFunc(MoveAcrossFromInit());
             mCollider.AddToColliderList();
         }
     } else {
@@ -878,7 +878,7 @@ s32 Moray::TryInitOnCreate() {
         mOffsetXPerRotation = -(s32) ((s64) mScale.z * 5 + 0x800 >> 12);
         mColliderOffsetY = ((s64) mScale.y * -0x2000 + 0x800 >> 12);
         mColliderHalfHeight = ((s64) mScale.y * 0xc000 + 0x800 >> 12);
-        SetCurrentFunc(func_ov079_0217a9d8_inline2());
+        SetCurrentFunc(NearFromInit());
         mCollider.AddToColliderList();
     }
     mColliderOffsetX = ((s64) mOffsetXPerRotation * (mRotation.mAngleY << 12) + 0x800 >> 12);

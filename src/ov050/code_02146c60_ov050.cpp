@@ -34,61 +34,33 @@ BOOL SurfaceJumper::TryCreateModelsOrLocateTexture() {
     return mPukupukuNsbmdAndNsbca.TryInitModelAndAnm(pukupukuNsbmd, pukupukuNsbca, 0, 0, 0) != 0;
 }
 
-static inline SurfaceJumperFn func_ov050_02146c60_inline1() {
-    return &SurfaceJumper::AdvanceJumpArc;
-}
+inline SurfaceJumperFn SurfaceJumper::JumpArcFromContact() { return &SurfaceJumper::AdvanceJumpArc; }
 
-static inline SurfaceJumperFn func_ov050_02146c60_inline14() {
-    return &SurfaceJumper::AdvanceMoveBelowSurface;
-}
+inline SurfaceJumperFn SurfaceJumper::MoveBelowFromInit() { return &SurfaceJumper::AdvanceMoveBelowSurface; }
 
-static inline SurfaceJumperFn func_ov050_02146c60_inline13() {
-    return &SurfaceJumper::AdvanceClearChildAndEnd;
-}
+inline SurfaceJumperFn SurfaceJumper::ClearChildFromDefeatedFall() { return &SurfaceJumper::AdvanceClearChildAndEnd; }
 
-static inline SurfaceJumperFn func_ov050_02146c60_inline11() {
-    return &SurfaceJumper::AdvanceJumpArc;
-}
+inline SurfaceJumperFn SurfaceJumper::JumpArcFromDiveThenRise() { return &SurfaceJumper::AdvanceJumpArc; }
 
-static inline SurfaceJumperFn func_ov050_02146c60_inline10() {
-    return &SurfaceJumper::AdvanceDiveThenRise;
-}
+inline SurfaceJumperFn SurfaceJumper::DiveThenRiseFromTimer() { return &SurfaceJumper::AdvanceDiveThenRise; }
 
-static inline SurfaceJumperFn func_ov050_02146c60_inline12() {
-    return &SurfaceJumper::AdvanceMoveBelowSurface;
-}
+inline SurfaceJumperFn SurfaceJumper::MoveBelowFromJumpArc() { return &SurfaceJumper::AdvanceMoveBelowSurface; }
 
-static inline SurfaceJumperFn func_ov050_02146c60_inline9() {
-    return &SurfaceJumper::AdvanceDiveThenRise;
-}
+inline SurfaceJumperFn SurfaceJumper::DiveThenRiseFromEnterView() { return &SurfaceJumper::AdvanceDiveThenRise; }
 
-static inline SurfaceJumperFn func_ov050_02146c60_inline4() {
-    return &SurfaceJumper::AdvanceDefeatedFall;
-}
+inline SurfaceJumperFn SurfaceJumper::DefeatedFallFromBlueShell() { return &SurfaceJumper::AdvanceDefeatedFall; }
 
-static inline SurfaceJumperFn func_ov050_02146c60_inline2() {
-    return &SurfaceJumper::AdvanceDefeatedFall;
-}
+inline SurfaceJumperFn SurfaceJumper::DefeatedFallFromContact() { return &SurfaceJumper::AdvanceDefeatedFall; }
 
-static inline SurfaceJumperFn func_ov050_02146c60_inline3() {
-    return &SurfaceJumper::AdvanceDefeatedFall;
-}
+inline SurfaceJumperFn SurfaceJumper::DefeatedFallFromProjectile() { return &SurfaceJumper::AdvanceDefeatedFall; }
 
-static inline SurfaceJumperFn func_ov050_02146c60_inline6() {
-    return &SurfaceJumper::AdvanceDefeatedFall;
-}
+inline SurfaceJumperFn SurfaceJumper::DefeatedFallFromPowerThree() { return &SurfaceJumper::AdvanceDefeatedFall; }
 
-static inline SurfaceJumperFn func_ov050_02146c60_inline5() {
-    return &SurfaceJumper::AdvanceDefeatedFall;
-}
+inline SurfaceJumperFn SurfaceJumper::DefeatedFallFromGroundPound() { return &SurfaceJumper::AdvanceDefeatedFall; }
 
-static inline SurfaceJumperFn func_ov050_02146c60_inline7() {
-    return &SurfaceJumper::AdvanceDiveThenRise;
-}
+inline SurfaceJumperFn SurfaceJumper::DiveThenRiseFromBossOrder() { return &SurfaceJumper::AdvanceDiveThenRise; }
 
-static inline SurfaceJumperFn func_ov050_02146c60_inline8() {
-    return &SurfaceJumper::AdvanceDiveThenRise;
-}
+inline SurfaceJumperFn SurfaceJumper::DiveThenRiseFromNoBoss() { return &SurfaceJumper::AdvanceDiveThenRise; }
 
 inline Vector::Vector() {}
 
@@ -112,7 +84,7 @@ void SurfaceJumper::ResolveContactWithPlayer(Collider *ownCollider, ReactiveObje
     if (GetBlueShellSlideKind(otherObject) == 1) {
         return;
     }
-    SurfaceJumperFn jumpArcFunc = func_ov050_02146c60_inline1();
+    SurfaceJumperFn jumpArcFunc = JumpArcFromContact();
     BOOL isJumpArc = mCurrentFunc == jumpArcFunc;
     if (isJumpArc != 0) {
         stompResult = ResolveStompContact(ownCollider, 0x480, 1, 1);
@@ -120,7 +92,7 @@ void SurfaceJumper::ResolveContactWithPlayer(Collider *ownCollider, ReactiveObje
     if (stompResult == 1) {
         ReactToStomp();
         mBehaviorState = 0;
-        SetCurrentFunc(func_ov050_02146c60_inline2(), 0);
+        SetCurrentFunc(DefeatedFallFromContact(), 0);
     } else if (stompResult == 2) {
         ((SlotPlayer *) otherObject)->TryJumpWithSpeed(0x3480, 0, 0, 1, 0);
         if (mVelocity.y > 0) {
@@ -144,13 +116,13 @@ void SurfaceJumper::ReactToStomp() {
 void SurfaceJumper::ReactToProjectile() {
     ReactiveObject::ReactToProjectile();
     mBehaviorState = 0;
-    SetCurrentFunc(func_ov050_02146c60_inline3(), 1);
+    SetCurrentFunc(DefeatedFallFromProjectile(), 1);
 }
 
 void SurfaceJumper::ReactToBlueShellSlide() {
     ReactiveObject::ReactToBlueShellSlide();
     mBehaviorState = 0;
-    SetCurrentFunc(func_ov050_02146c60_inline4(), 1);
+    SetCurrentFunc(DefeatedFallFromBlueShell(), 1);
 }
 
 void SurfaceJumper::ReactToGroundPoundDive() {
@@ -179,11 +151,11 @@ void SurfaceJumper::ReactToGroundPoundDive() {
     }
     StartSoundId(SE_EMY_KAME_KERU, &centerPos);
     mBehaviorState = 0;
-    SetCurrentFunc(func_ov050_02146c60_inline5(), 1);
+    SetCurrentFunc(DefeatedFallFromGroundPound(), 1);
 }
 
 void SurfaceJumper::ReactToPowerThreeContact() {
-    SetCurrentFunc(func_ov050_02146c60_inline6(), 2);
+    SetCurrentFunc(DefeatedFallFromPowerThree(), 2);
     ReactiveObject::ReactToPowerThreeContact();
     mBehaviorState = 0;
 }
@@ -284,11 +256,11 @@ BOOL SurfaceJumper::AdvanceMoveBelowSurface(s32 a) {
                         }
                         if (v8 == 0) {
                             mUnk_4c2 = 1;
-                            SetCurrentFunc(func_ov050_02146c60_inline7(), 0);
+                            SetCurrentFunc(DiveThenRiseFromBossOrder(), 0);
                         }
                     } else {
                         mUnk_4c2 = 1;
-                        SetCurrentFunc(func_ov050_02146c60_inline8(), 0);
+                        SetCurrentFunc(DiveThenRiseFromNoBoss(), 0);
                     }
                 }
             }
@@ -324,12 +296,12 @@ BOOL SurfaceJumper::AdvanceMoveBelowSurface(s32 a) {
                 }
                 if (mUnk_4c2 == 0 && v15 == 1) {
                     mUnk_4c2 = 1;
-                    SetCurrentFunc(func_ov050_02146c60_inline9(), 0);
+                    SetCurrentFunc(DiveThenRiseFromEnterView(), 0);
                 }
             } else {
                 mUnk_4c2 = mUnk_4c2 + 1;
                 if (mUnk_4c2 == 20) {
-                    SetCurrentFunc(func_ov050_02146c60_inline10(), v15);
+                    SetCurrentFunc(DiveThenRiseFromTimer(), v15);
                 }
             }
             mPukupukuNsbmdAndNsbca.mFrameIndexCounter.AdvanceFrame();
@@ -382,7 +354,7 @@ BOOL SurfaceJumper::AdvanceDiveThenRise(s32 a) {
             CreateEmitters165And166At(surfacePos);
             StartSoundId(SE_OBJ_SPRAY, &mPos);
             AddSurfaceRipple(mPos.x, 1);
-            SetCurrentFunc(func_ov050_02146c60_inline11(), 0);
+            SetCurrentFunc(JumpArcFromDiveThenRise(), 0);
             return TRUE;
         }
         if (mVelocity.y == mVerticalTarget) {
@@ -468,7 +440,7 @@ BOOL SurfaceJumper::AdvanceJumpArc(s32 a) {
                 AddSurfaceRipple(mPos.x, 1);
                 mVelocity.x = gSurfaceJumperMoveVelocitiesByLevel[mLevel][mFacing];
                 mVelocity.y = -0x1800;
-                SetCurrentFunc(func_ov050_02146c60_inline12(), 0);
+                SetCurrentFunc(MoveBelowFromJumpArc(), 0);
                 return TRUE;
             }
         }
@@ -537,7 +509,7 @@ BOOL SurfaceJumper::AdvanceDefeatedFall(s32 defeatKind) {
             mUnk_4c2 = 1;
         }
         if (mPos.y < gSurfaceHeights[gCurrentSlot] - 0x60000) {
-            SetCurrentFunc(func_ov050_02146c60_inline13(), 0);
+            SetCurrentFunc(ClearChildFromDefeatedFall(), 0);
         }
     }
     return TRUE;
@@ -599,7 +571,7 @@ s32 SurfaceJumper::TryInitOnCreate() {
     mViewLeftX = gViewLeft[0];
     mViewRightX = mViewLeftX + 0x100000;
     mPukupukuNsbmdAndNsbca.StartAnimation(0, 0, 0x800, 0);
-    SetCurrentFunc(func_ov050_02146c60_inline14(), 0);
+    SetCurrentFunc(MoveBelowFromInit(), 0);
     return 1;
 }
 

@@ -24,39 +24,43 @@ Process *CreateSavageLift(void) {
     return new SavageLift;
 }
 
-static inline SavageLiftFn func_ov118_0218d3b0_inline() {
+inline SavageLiftFn SavageLift::StoppedFunc() {
     return &SavageLift::AdvanceStopped;
 }
 
-static inline SavageLiftFn func_ov118_0218d61c_inline() {
+inline SavageLiftFn SavageLift::VelocityUntilDistanceFunc() {
     return &SavageLift::AdvanceVelocityUntilDistance;
 }
 
-static inline SavageLiftFn func_ov118_0218d950_inline() {
+inline SavageLiftFn SavageLift::LowerThenRiseFunc() {
     return &SavageLift::AdvanceLowerThenRise;
 }
 
-static inline SavageLiftFn func_ov118_0218d9f8_inline() {
+inline SavageLiftFn SavageLift::UntilRiddenFunc() {
     return &SavageLift::AdvanceUntilRidden;
 }
 
-static inline SavageLiftFn func_ov118_0218d400_inline() {
+inline SavageLiftFn SavageLift::WaitTimerFunc() {
     return &SavageLift::AdvanceWaitTimer;
 }
 
-static inline SavageLiftFn func_ov118_0218d470_inline() {
+inline SavageLiftFn SavageLift::TiltWithSineHeightFunc() {
     return &SavageLift::AdvanceTiltWithSineHeight;
 }
 
-static inline SavageLiftFn func_ov118_0218d70c_inline() {
+inline SavageLiftFn SavageLift::VelocityToZeroThenSineWaveFunc() {
     return &SavageLift::AdvanceVelocityToZeroThenSineWave;
 }
 
 void SavageLift::AdvanceSequence() {
-    static SavageLiftFn kindHandlers[7] = {func_ov118_0218d3b0_inline(), func_ov118_0218d9f8_inline(),
-                                           func_ov118_0218d61c_inline(), func_ov118_0218d470_inline(),
-                                           func_ov118_0218d70c_inline(), func_ov118_0218d950_inline(),
-                                           func_ov118_0218d400_inline()};
+    static SavageLiftFn kindHandlers[7] = {
+        StoppedFunc(),
+        UntilRiddenFunc(),
+        VelocityUntilDistanceFunc(),
+        TiltWithSineHeightFunc(),
+        VelocityToZeroThenSineWaveFunc(),
+        LowerThenRiseFunc(),
+        WaitTimerFunc()};
     mSequenceTableIndex = mSequenceTableIndex + 1;
     SetCurrentFunc(kindHandlers[gSequenceTable[mSequenceTableIndex].mKind],
                    gSequenceTable[mSequenceTableIndex].mFuncArgument);

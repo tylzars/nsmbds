@@ -68,6 +68,28 @@ public:
     BOOL AdvanceMoveAlongGround();
     void AdvanceCurrentFunc();
     BOOL SetCurrentFunc(WigglerFn newFunc);
+    WigglerFn MoveAlongGroundFromResolveEnemyContact();
+    WigglerFn MoveAlongGroundFromResolveContactWithPlayerFirst();
+    WigglerFn FlipOverFromReactToGroundPoundDive();
+    WigglerFn FlipOverFromUpdateSegments();
+    WigglerFn FlipBackFromUpdateSegments();
+    WigglerFn AfterStompFromResolveContactWithPlayer();
+    WigglerFn ReverseFromResolveContactWithPlayerFirst();
+    WigglerFn ReverseFromResolveContactWithPlayerSecond();
+    WigglerFn ReverseFromResolveEnemyContactFirst();
+    WigglerFn ReverseFromMoveAlongGroundFirst();
+    WigglerFn MoveAlongGroundFromResolveContactWithPlayerSecond();
+    WigglerFn ReverseFromResolveContactWithPlayerThird();
+    WigglerFn AfterStompFromUpdateSegments();
+    WigglerFn ReverseFromMoveAlongGroundSecond();
+    WigglerFn ReverseFromMoveAlongGroundThird();
+    WigglerFn FlipBackFromFlipOver();
+    WigglerFn MoveAlongGroundFromFlipBack();
+    WigglerFn MoveAlongGroundFromTryInitOnCreate();
+    WigglerFn MoveAlongGroundFromReverse();
+    WigglerFn ReverseFromResolveEnemyContactSecond();
+    WigglerFn MoveAlongGroundFromAfterStomp();
+    WigglerFn FlipOverFromResolveContactWithPlayer();
 
     /* 3f4 */ u32 mEmitterHandle;
     /* 3f8 */ s32 mAnimationSpeed;

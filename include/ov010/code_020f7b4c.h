@@ -50,6 +50,15 @@ public:
     BOOL AdvanceUntilCarriedFound(s32 a);
     void AdvanceCurrentFunc(s32 funcArgument);
     BOOL SetCurrentFunc(SegmentChainFn newFunc, s32 funcArgument);
+    SegmentChainFn CarryToTargetAngleFromCarryUntilTimer();
+    SegmentChainFn UntilZoomMatchesFromCarryToTargetAngle();
+    SegmentChainFn SquashGrowthFromUntilZoomMatches();
+    SegmentChainFn UntilCarriedFoundFromInit();
+    SegmentChainFn UntilCarriedBitSetFromUntilCarriedFound();
+    SegmentChainFn CarryUntilTimerFromUntilCarriedBitSet();
+    SegmentChainFn UntilCarriedFoundFromAngleToUpright();
+    SegmentChainFn SquashShrinkFromSquashGrowth();
+    SegmentChainFn AngleToUprightFromSquashShrink();
 
     /* 3f4 */ Vector mCarryOffset;
     /* 404 */ PlaneVector mTipOffset;

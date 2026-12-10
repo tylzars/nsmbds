@@ -332,27 +332,27 @@ gManualSelectionOamEntry1 kind:data(any) addr:0x0215ba54
 data_ov052_0215ba84 kind:data(any) addr:0x0215ba84
 gLivesLevelOamEntry2 kind:data(any) addr:0x0215bab4
 gManualSelectionOamEntry0 kind:data(word[12]) addr:0x0215bae4
-@1944 kind:data(any) addr:0x0215bb14 local
-@1950 kind:data(any) addr:0x0215bb1c local
+@1955 kind:data(any) addr:0x0215bb14 local
+@1962 kind:data(any) addr:0x0215bb1c local
 gOtherWinsOamEntriesKindZero0 kind:data(any) addr:0x0215bb24
-@1890 kind:data(any) addr:0x0215bb2c local
-@1908 kind:data(any) addr:0x0215bb34 local
-@1932 kind:data(any) addr:0x0215bb3c local
-@1962 kind:data(any) addr:0x0215bb44 local
+@1892 kind:data(any) addr:0x0215bb2c local
+@1913 kind:data(any) addr:0x0215bb34 local
+@1941 kind:data(any) addr:0x0215bb3c local
+@1976 kind:data(any) addr:0x0215bb44 local
 gOwnWinsOamIndexIfNotLastWinner kind:data(any) addr:0x0215bb4c
-@1902 kind:data(any) addr:0x0215bb54 local
-@1920 kind:data(any) addr:0x0215bb5c local
-@1896 kind:data(any) addr:0x0215bb64 local
-@1938 kind:data(any) addr:0x0215bb6c local
+@1906 kind:data(any) addr:0x0215bb54 local
+@1927 kind:data(any) addr:0x0215bb5c local
+@1899 kind:data(any) addr:0x0215bb64 local
+@1948 kind:data(any) addr:0x0215bb6c local
 gOtherWinsOamEntriesKindOne0 kind:data(any) addr:0x0215bb74
-@1914 kind:data(any) addr:0x0215bb7c local
-@1926 kind:data(any) addr:0x0215bb84 local
-@1884 kind:data(any) addr:0x0215bb8c local
+@1920 kind:data(any) addr:0x0215bb7c local
+@1934 kind:data(any) addr:0x0215bb84 local
+@1885 kind:data(any) addr:0x0215bb8c local
 gOtherWinsOamIndexIfLastWinner kind:data(any) addr:0x0215bb94
 data_ov052_0215bb9c kind:data(any) addr:0x0215bb9c
 gOwnWinsOamEntriesKindZero0 kind:data(any) addr:0x0215bba4
 gOwnWinsOamEntriesKindOne0 kind:data(any) addr:0x0215bbac
-@1956 kind:data(any) addr:0x0215bbb4 local
+@1969 kind:data(any) addr:0x0215bbb4 local
 gOtherWinsOamEntriesKindOne kind:data(any) addr:0x0215bbbc
 gOwnWinsOamEntriesKindOne kind:data(any) addr:0x0215bbc8
 gOwnWinsOamIndexIfLastWinner kind:data(any) addr:0x0215bbd4
@@ -526,11 +526,11 @@ data_ov052_0215c8ac kind:bss addr:0x0215c8ac
 @4422 kind:bss addr:0x0215c8b4 local
 data_ov052_0215c8c0$4067 kind:bss addr:0x0215c8c0 local
 data_ov052_0215c960$4427 kind:bss(size=0xa0) addr:0x0215c960 local
-_ZGVdata_ov052_0215ca0c$2139 kind:bss addr:0x0215ca00 local
-_ZGVdata_ov052_0215ca3c$2021 kind:bss addr:0x0215ca04 local
+_ZGVdata_ov052_0215ca0c$2153 kind:bss addr:0x0215ca00 local
+_ZGVdata_ov052_0215ca3c$2035 kind:bss addr:0x0215ca04 local
 gLastWinnerSlot kind:bss addr:0x0215ca08
-data_ov052_0215ca0c$2139 kind:bss addr:0x0215ca0c local
-data_ov052_0215ca3c$2021 kind:bss(size=0x30) addr:0x0215ca3c local
+data_ov052_0215ca0c$2153 kind:bss addr:0x0215ca0c local
+data_ov052_0215ca3c$2035 kind:bss(size=0x30) addr:0x0215ca3c local
 gSecondPage kind:bss addr:0x0215ca6c
 gOpponentLeftPage kind:bss addr:0x0215ca88
 gThirdPage kind:bss addr:0x0215caa4

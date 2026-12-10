@@ -18,53 +18,45 @@
 #include "code_0205a094.h"
 #include "ov000/code_020a03ac.h"
 
-static inline FlyingRandomBlockCurrentFn func_ov054_0215b778_inline7() {
+inline FlyingRandomBlockCurrentFn FlyingRandomBlock::UsedBlockFromDraw() {
     return &FlyingRandomBlock::AdvanceUsedBlock;
 }
 
-static inline FlyingRandomBlockEndTestFn func_ov054_0215b778_inline6() {
+inline FlyingRandomBlockEndTestFn FlyingRandomBlock::FarEndTestFromInit() {
     return &FlyingRandomBlock::IsFarFromPlayer;
 }
 
-static inline FlyingRandomBlockEndTestFn func_ov054_0215b778_inline5() {
+inline FlyingRandomBlockEndTestFn FlyingRandomBlock::OtherEndTestFromInit() {
     return &FlyingRandomBlock::func_ov054_0215bc40;
 }
 
-static inline FlyingRandomBlockCurrentFn func_ov054_0215b778_inline8() {
-    return &FlyingRandomBlock::AdvanceBumpUp;
-}
+inline FlyingRandomBlockCurrentFn FlyingRandomBlock::BumpUpFromDraw() { return &FlyingRandomBlock::AdvanceBumpUp; }
 
-static inline FlyingRandomBlockCurrentFn func_ov054_0215b778_inline3() {
+inline FlyingRandomBlockCurrentFn FlyingRandomBlock::UsedBlockFromStrike() {
     return &FlyingRandomBlock::AdvanceUsedBlock;
 }
 
-static inline FlyingRandomBlockCurrentFn func_ov054_0215b778_inline9() {
+inline FlyingRandomBlockCurrentFn FlyingRandomBlock::UsedBlockFromBumpUp() {
     return &FlyingRandomBlock::AdvanceUsedBlock;
 }
 
-static inline FlyingRandomBlockCurrentFn func_ov054_0215b778_inline4() {
+inline FlyingRandomBlockCurrentFn FlyingRandomBlock::FlyingFromInit() { return &FlyingRandomBlock::AdvanceFlying; }
+
+inline FlyingRandomBlockCurrentFn FlyingRandomBlock::FlyingFromCreateContent() {
     return &FlyingRandomBlock::AdvanceFlying;
 }
 
-static inline FlyingRandomBlockCurrentFn func_ov054_0215b778_inline1() {
-    return &FlyingRandomBlock::AdvanceFlying;
-}
-
-static inline FlyingRandomBlockEndTestFn func_ov054_0215b778_inline2() {
+inline FlyingRandomBlockEndTestFn FlyingRandomBlock::FarOrAwayEndTestFromInit() {
     return &FlyingRandomBlock::IsFarFromPlayerOrMovingAway;
 }
 
-static inline FlyingRandomBlockCurrentFn func_ov054_0215b778_inline12() {
+inline FlyingRandomBlockCurrentFn FlyingRandomBlock::UsedBlockFromNormalState() {
     return &FlyingRandomBlock::AdvanceUsedBlock;
 }
 
-static inline FlyingRandomBlockCurrentFn func_ov054_0215b778_inline11() {
-    return &FlyingRandomBlock::AdvanceFlying;
-}
+inline FlyingRandomBlockCurrentFn FlyingRandomBlock::FlyingFromDraw() { return &FlyingRandomBlock::AdvanceFlying; }
 
-static inline FlyingRandomBlockCurrentFn func_ov054_0215b778_inline10() {
-    return &FlyingRandomBlock::AdvanceBumpUp;
-}
+inline FlyingRandomBlockCurrentFn FlyingRandomBlock::BumpUpFromStrike() { return &FlyingRandomBlock::AdvanceBumpUp; }
 
 ProcessKindRecord gFlyingRandomBlockRecord = {{CreateFlyingRandomBlock, 0x105, 0x105}, LoadFlyingRandomBlockFiles};
 
@@ -191,7 +183,7 @@ BOOL FlyingRandomBlock::AdvanceBumpUp(s32 funcArg) {
             mPos.x = posBeforeWavePtr->x;
             mPos.y = posBeforeWavePtr->y;
             mPos.z = posBeforeWavePtr->z;
-            SetCurrentFunc(func_ov054_0215b778_inline9(), 1);
+            SetCurrentFunc(UsedBlockFromBumpUp(), 1);
         }
     }
     return TRUE;
@@ -237,15 +229,15 @@ BOOL FlyingRandomBlock::TryStartStrike(s32 strikeCode) {
     }
     mDefeated = 1;
     if (strikeCode == 0x80000) {
-        SetCurrentFunc(func_ov054_0215b778_inline10(), strikeCode);
+        SetCurrentFunc(BumpUpFromStrike(), strikeCode);
     } else {
-        SetCurrentFunc(func_ov054_0215b778_inline3(), strikeCode);
+        SetCurrentFunc(UsedBlockFromStrike(), strikeCode);
     }
     return TRUE;
 }
 
 BOOL FlyingRandomBlock::TryCreateContent(s32 strikeCode) {
-    FlyingRandomBlockCurrentFn flyingFunc = func_ov054_0215b778_inline1();
+    FlyingRandomBlockCurrentFn flyingFunc = FlyingFromCreateContent();
     BOOL isFlying = mCurrentFunc == flyingFunc;
     if (isFlying == 0) {
         return FALSE;
@@ -330,9 +322,9 @@ s32 FlyingRandomBlock::TryInitOnCreate() {
         mVelocity.z = 0;
     }
     FlyingRandomBlockEndTestFn endTestFuncs[3];
-    endTestFuncs[0] = func_ov054_0215b778_inline2();
-    endTestFuncs[1] = func_ov054_0215b778_inline5();
-    endTestFuncs[2] = func_ov054_0215b778_inline6();
+    endTestFuncs[0] = FarOrAwayEndTestFromInit();
+    endTestFuncs[1] = OtherEndTestFromInit();
+    endTestFuncs[2] = FarEndTestFromInit();
     mEndTestFunc = endTestFuncs[(mCreationParam >> 12) & 0xf];
     RefreshContentIndex();
     mWaveAngle = 0;
@@ -365,7 +357,7 @@ s32 FlyingRandomBlock::TryInitOnCreate() {
     mRemovesBoundsOnPause = 0;
     mCallbackTimer = -1;
     mUnk_604 = 1;
-    SetCurrentFunc(func_ov054_0215b778_inline4(), 1);
+    SetCurrentFunc(FlyingFromInit(), 1);
     return 1;
 }
 
@@ -549,7 +541,7 @@ BOOL FlyingRandomBlock::AdvanceNormalState() {
                 return TRUE;
             }
             s32 invertedNearestHorizontalSignBit = GetNearestHorizontalSignBit(this, &mPos) ^ 1;
-            FlyingRandomBlockCurrentFn usedBlockFunc = func_ov054_0215b778_inline12();
+            FlyingRandomBlockCurrentFn usedBlockFunc = UsedBlockFromNormalState();
             BOOL isUsedBlock = mCurrentFunc == usedBlockFunc;
             s32 transientInitValue;
             if (isUsedBlock) {
@@ -677,18 +669,18 @@ s32 FlyingRandomBlock::DrawObject() {
     drawRotation.mAngleY = mRotation.mAngleY;
     drawRotation.mAngleZ = mRotation.mAngleZ;
     ModelRender *drawnModel;
-    FlyingRandomBlockCurrentFn flyingFunc = func_ov054_0215b778_inline11();
+    FlyingRandomBlockCurrentFn flyingFunc = FlyingFromDraw();
     BOOL isFlying = mCurrentFunc == flyingFunc;
     if (isFlying) {
         drawnModel = &mPataBlockNsbmdAndNsbca;
     } else {
-        FlyingRandomBlockCurrentFn bumpUpFunc = func_ov054_0215b778_inline8();
+        FlyingRandomBlockCurrentFn bumpUpFunc = BumpUpFromDraw();
         BOOL isBumpUp = mCurrentFunc == bumpUpFunc;
         if (isBumpUp) {
             drawPos.y = drawPos.y + 0x8000;
             drawnModel = &mIHatenaPataNsbmd;
         } else {
-            FlyingRandomBlockCurrentFn usedBlockFunc = func_ov054_0215b778_inline7();
+            FlyingRandomBlockCurrentFn usedBlockFunc = UsedBlockFromDraw();
             BOOL isUsedBlock = mCurrentFunc == usedBlockFunc;
             if (isUsedBlock) {
                 drawPos.y = drawPos.y + 0x8000;

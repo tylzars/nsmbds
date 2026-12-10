@@ -24,31 +24,19 @@ inline UnkStruct_02125b80::~UnkStruct_02125b80() {}
 ProcessKindRecord data_ov010_02125f28 = {{CreateHorizontalMover, 0xa7, 0xce}, LoadNinePartQuadFilesWrapper};
 ProcessKindRecord data_ov010_02125f34 = {{func_ov010_020ddd38, 0xa6, 0xcd}, LoadNinePartQuadFilesWrapper};
 
-static inline Unk02125f48FnB func_ov010_02125f20_inline() {
-    return &HorizontalMover::NopDraw;
-}
+inline Unk02125f48FnB HorizontalMover::NopDrawFromHidden() { return &HorizontalMover::NopDraw; }
 
 extern "C" const s16 gHorizontalMoverMaxSpeeds[2] = {0x1000, 0x800};
 
-static inline Unk02125f48Fn func_ov010_02125f10_inline() {
-    return &HorizontalMover::AdvanceMovingState;
-}
+inline Unk02125f48Fn HorizontalMover::MovingFromHidden() { return &HorizontalMover::AdvanceMovingState; }
 
-static inline Unk02125f48Fn func_ov010_02125f08_inline() {
-    return &HorizontalMover::AdvanceHiddenState;
-}
+inline Unk02125f48Fn HorizontalMover::HiddenFromMoving() { return &HorizontalMover::AdvanceHiddenState; }
 
-static inline Unk02125f48Fn func_ov010_02125f18_inline() {
-    return &HorizontalMover::AdvanceHiddenState;
-}
+inline Unk02125f48Fn HorizontalMover::HiddenFromInit() { return &HorizontalMover::AdvanceHiddenState; }
 
-static inline Unk02125f48FnB func_ov010_02125ef8_inline() {
-    return &HorizontalMover::FlushAndDraw;
-}
+inline Unk02125f48FnB HorizontalMover::DrawFromMovingAndInit() { return &HorizontalMover::FlushAndDraw; }
 
-static inline Unk02125f48Fn func_ov010_02125f00_inline() {
-    return &HorizontalMover::AdvanceMovingState;
-}
+inline Unk02125f48Fn HorizontalMover::MovingFromInit() { return &HorizontalMover::AdvanceMovingState; }
 
 Process *func_ov010_020ddd38(void) {
     return new HorizontalMover();
@@ -145,14 +133,14 @@ BOOL HorizontalMover::AdvanceHiddenState(s32 funcArgument) {
     s32 step = mCurrentFuncStep;
     if (step == 0) {
         mCurrentFuncStep = step + 1;
-        mDrawFunc = func_ov010_02125f20_inline();
+        mDrawFunc = NopDrawFromHidden();
         mOffsetX = 0;
         mVelocityX = 0;
         mFacing = mStartLimitIndex;
         mBounds.RemoveFromList();
     } else if (step != -1) {
         if ((gFlags & mFlagMask) != 0) {
-            SetCurrentFunc(func_ov010_02125f10_inline(), 0);
+            SetCurrentFunc(MovingFromHidden(), 0);
         }
     }
     return TRUE;
@@ -172,7 +160,7 @@ BOOL HorizontalMover::AdvanceMovingState(s32 funcArgument) {
     step = mCurrentFuncStep;
     if (step == 0) {
         mCurrentFuncStep = step + 1;
-        mDrawFunc = func_ov010_02125ef8_inline();
+        mDrawFunc = DrawFromMovingAndInit();
         mBounds.AddToList();
     } else if (step != -1) {
         direction = mFacing & 1;
@@ -209,7 +197,7 @@ BOOL HorizontalMover::AdvanceMovingState(s32 funcArgument) {
         mOffsetX = offset;
         if (mFlagGated != 0) {
             if ((gFlags & mFlagMask) == 0) {
-                SetCurrentFunc(func_ov010_02125f08_inline(), 0);
+                SetCurrentFunc(HiddenFromMoving(), 0);
             }
         }
     }
@@ -261,14 +249,14 @@ s32 HorizontalMover::TryInitOnCreate() {
     }
     mMaxSpeed = gHorizontalMoverMaxSpeeds[(initWord & 0x1000000) >> 24];
     mVelocityX = 0;
-    mDrawFunc = func_ov010_02125ef8_inline();
+    mDrawFunc = DrawFromMovingAndInit();
     mCurrentFunc = 0;
     u32 gatedBit = initWord & 0x10000000;
     mFlagGated = gatedBit;
     if (gatedBit != 0) {
-        SetCurrentFunc(func_ov010_02125f18_inline(), 0);
+        SetCurrentFunc(HiddenFromInit(), 0);
     } else {
-        SetCurrentFunc(func_ov010_02125f00_inline(), 0);
+        SetCurrentFunc(MovingFromInit(), 0);
     }
     return 1;
 }

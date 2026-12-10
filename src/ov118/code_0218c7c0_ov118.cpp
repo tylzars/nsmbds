@@ -16,27 +16,27 @@
 #include "main/code_020204d0.h"
 #include "code_02044cc8.h"
 
-static inline FlagEntranceFn func_ov118_0218c7c0_inline2() {
+inline FlagEntranceFn FlagEntrance::EnableFromMaskBit() {
     return &FlagEntrance::EnableOnSecondStep;
 }
 
-static inline FlagEntranceFn func_ov118_0218c7c0_inline1() {
+inline FlagEntranceFn FlagEntrance::FirstStepFromInit() {
     return &FlagEntrance::AdvanceFirstStepOnly;
 }
 
-static inline FlagEntranceFn func_ov118_0218c7c0_inline6() {
+inline FlagEntranceFn FlagEntrance::FirstStepFromDefault() {
     return &FlagEntrance::AdvanceFirstStepOnly;
 }
 
-static inline FlagEntranceFn func_ov118_0218c7c0_inline5() {
+inline FlagEntranceFn FlagEntrance::FirstStepFromEnable() {
     return &FlagEntrance::AdvanceFirstStepOnly;
 }
 
-static inline FlagEntranceFn func_ov118_0218c7c0_inline4() {
+inline FlagEntranceFn FlagEntrance::FirstStepFromDisable() {
     return &FlagEntrance::AdvanceFirstStepOnly;
 }
 
-static inline FlagEntranceFn func_ov118_0218c7c0_inline3() {
+inline FlagEntranceFn FlagEntrance::DisableFromMaskBit() {
     return &FlagEntrance::DisableOnSecondStep;
 }
 
@@ -103,7 +103,7 @@ BOOL FlagEntrance::SetCurrentFunc(FlagEntranceFn newFunc, s32 argument) {
 
 void FlagEntrance::AdvanceCurrentFuncOrDefault(s32 argument) {
     if (mCurrentFunc == 0) {
-        SetCurrentFunc(func_ov118_0218c7c0_inline6(), 0);
+        SetCurrentFunc(FirstStepFromDefault(), 0);
     }
     (this->*mCurrentFunc)(argument);
 }
@@ -126,7 +126,7 @@ BOOL FlagEntrance::EnableOnSecondStep(s32 a) {
         burstPosition.y = mPos.y + 0x18000;
         burstPosition.z = mPos.z;
         CreateEmitters118To120At(burstPosition);
-        SetCurrentFunc(func_ov118_0218c7c0_inline5(), 0);
+        SetCurrentFunc(FirstStepFromEnable(), 0);
         mEnabled = 1;
     }
     return TRUE;
@@ -142,7 +142,7 @@ BOOL FlagEntrance::DisableOnSecondStep(s32 a) {
         burstPosition.y = mPos.y + 0x18000;
         burstPosition.z = mPos.z;
         CreateEmitters118To120At(burstPosition);
-        SetCurrentFunc(func_ov118_0218c7c0_inline4(), 0);
+        SetCurrentFunc(FirstStepFromDisable(), 0);
         mEnabled = 0;
     }
     return TRUE;
@@ -171,7 +171,7 @@ s32 FlagEntrance::TryInitOnCreate() {
         mPrevBitSet = 0;
         mEnabled = 0;
     }
-    SetCurrentFunc(func_ov118_0218c7c0_inline1(), 0);
+    SetCurrentFunc(FirstStepFromInit(), 0);
     return TRUE;
 }
 
@@ -191,9 +191,9 @@ BOOL FlagEntrance::UpdateMaskBit() {
     s8 currentBitSet = mBitSet;
     if (currentBitSet != mPrevBitSet) {
         if (currentBitSet == 1 && mEnabled == 0) {
-            SetCurrentFunc(func_ov118_0218c7c0_inline2(), 0);
+            SetCurrentFunc(EnableFromMaskBit(), 0);
         } else if (currentBitSet == 0 && mEnabled == 1) {
-            SetCurrentFunc(func_ov118_0218c7c0_inline3(), 0);
+            SetCurrentFunc(DisableFromMaskBit(), 0);
         }
     }
     mPrevBitSet = currentBitSet;

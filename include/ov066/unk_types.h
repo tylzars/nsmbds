@@ -94,6 +94,23 @@ public:
     BOOL AdvanceFlyOff(s32 a);
     void AdvanceCurrentFunc(s32 funcArgument);
     BOOL SetCurrentFunc(JugemFn newFunc, s32 funcArgument);
+    JugemFn GetCarryRiderForContactCheck();
+    JugemFn GetEmptyCloudAfterCarry();
+    JugemFn GetCarryRiderOnContact();
+    JugemFn GetEmptyCloudOnPlayerAttack();
+    JugemFn GetEmptyCloudOnEnemyContact();
+    JugemFn GetEmptyCloudOnBlueShellSlide();
+    JugemFn GetFollowPlayerAfterGrowIn();
+    JugemFn GetFlyOffFromFollowPlayer();
+    JugemFn GetCreateAndThrowFromFollowPlayer();
+    JugemFn GetEmptyCloudOnProjectile();
+    JugemFn GetFollowPlayerAfterThrow();
+    JugemFn GetEmptyCloudFromCarryRider();
+    JugemFn GetInitialGrowInFunc();
+    JugemFn GetGrowInForContactCheck();
+    JugemFn GetInitialFollowPlayerFunc();
+    JugemFn GetEmptyCloudForContactCheck();
+    JugemFn GetFlyOffFromCreateAndThrow();
 
     /* 3f4 */ ModelRenderAnimation mJugemCloudAndBodyNsbmdAndNsbca[2];
     /* 544 */ AnimationHolder mJugemWaitNsbtp;

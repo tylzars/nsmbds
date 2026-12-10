@@ -16,59 +16,59 @@
 
 inline UnkStruct_021256bc::~UnkStruct_021256bc() {}
 
-static inline PlainRideHeightMushroomFn func_ov049_021471dc_inline14() {
+inline PlainRideHeightMushroomFn PlainRideHeightMushroom::UntilRiddenFromInit() {
     return &PlainRideHeightMushroom::AdvanceUntilRidden;
 }
 
-static inline PlainRideHeightMushroomVoidNoArgFn func_ov049_021471dc_inline9() {
+inline PlainRideHeightMushroomVoidNoArgFn PlainRideHeightMushroom::DrawFromTowardStart() {
     return &PlainRideHeightMushroom::FlushBufferAndDrawAtPosition;
 }
 
-static inline PlainRideHeightMushroomFn func_ov049_021471dc_inline1() {
+inline PlainRideHeightMushroomFn PlainRideHeightMushroom::RemovedFromTryEnter() {
     return &PlainRideHeightMushroom::AdvanceRemoved;
 }
 
-static inline PlainRideHeightMushroomVoidNoArgFn func_ov049_021471dc_inline2() {
+inline PlainRideHeightMushroomVoidNoArgFn PlainRideHeightMushroom::NopDrawFromRemoved() {
     return &PlainRideHeightMushroom::NopDraw;
 }
 
-static inline PlainRideHeightMushroomFn func_ov049_021471dc_inline3() {
+inline PlainRideHeightMushroomFn PlainRideHeightMushroom::TowardStartFromRemoved() {
     return &PlainRideHeightMushroom::AdvanceTowardStartHeight;
 }
 
-static inline PlainRideHeightMushroomFn func_ov049_021471dc_inline4() {
+inline PlainRideHeightMushroomFn PlainRideHeightMushroom::UntilRiddenFromRemoved() {
     return &PlainRideHeightMushroom::AdvanceUntilRidden;
 }
 
-static inline PlainRideHeightMushroomVoidNoArgFn func_ov049_021471dc_inline5() {
+inline PlainRideHeightMushroomVoidNoArgFn PlainRideHeightMushroom::DrawFromUntilRidden() {
     return &PlainRideHeightMushroom::FlushBufferAndDrawAtPosition;
 }
 
-static inline PlainRideHeightMushroomFn func_ov049_021471dc_inline6() {
+inline PlainRideHeightMushroomFn PlainRideHeightMushroom::OneWayFromUntilRidden() {
     return &PlainRideHeightMushroom::AdvanceOneWayToRiddenHeight;
 }
 
-static inline PlainRideHeightMushroomVoidNoArgFn func_ov049_021471dc_inline7() {
+inline PlainRideHeightMushroomVoidNoArgFn PlainRideHeightMushroom::DrawFromTowardRidden() {
     return &PlainRideHeightMushroom::FlushBufferAndDrawAtPosition;
 }
 
-static inline PlainRideHeightMushroomFn func_ov049_021471dc_inline8() {
+inline PlainRideHeightMushroomFn PlainRideHeightMushroom::TowardStartFromTowardRidden() {
     return &PlainRideHeightMushroom::AdvanceTowardStartHeight;
 }
 
-static inline PlainRideHeightMushroomFn func_ov049_021471dc_inline12() {
+inline PlainRideHeightMushroomFn PlainRideHeightMushroom::RemovedFromInit() {
     return &PlainRideHeightMushroom::AdvanceRemoved;
 }
 
-static inline PlainRideHeightMushroomFn func_ov049_021471dc_inline10() {
+inline PlainRideHeightMushroomFn PlainRideHeightMushroom::TowardRiddenFromTowardStart() {
     return &PlainRideHeightMushroom::AdvanceTowardRiddenHeight;
 }
 
-static inline PlainRideHeightMushroomFn func_ov049_021471dc_inline13() {
+inline PlainRideHeightMushroomFn PlainRideHeightMushroom::TowardStartFromInit() {
     return &PlainRideHeightMushroom::AdvanceTowardStartHeight;
 }
 
-static inline PlainRideHeightMushroomVoidNoArgFn func_ov049_021471dc_inline11() {
+inline PlainRideHeightMushroomVoidNoArgFn PlainRideHeightMushroom::DrawFromInit() {
     return &PlainRideHeightMushroom::FlushBufferAndDrawAtPosition;
 }
 
@@ -232,7 +232,7 @@ BOOL PlainRideHeightMushroom::TryEnterRemovedState() {
     if (mIsFlagControlled != 0) {
         if ((gFlags & mFlagMask) == 0) {
             StartParticlesAtTop();
-            SetCurrentFunc(func_ov049_021471dc_inline1(), 0);
+            SetCurrentFunc(RemovedFromTryEnter(), 0);
             return TRUE;
         }
     }
@@ -245,7 +245,7 @@ BOOL PlainRideHeightMushroom::AdvanceRemoved(s32 a) {
         mCurrentFuncStep = funcStep + 1;
         mCollider.RemoveFromColliderList();
         RemoveLines();
-        mDrawFunc = func_ov049_021471dc_inline2();
+        mDrawFunc = NopDrawFromRemoved();
     } else if (funcStep != -1) {
         if ((gFlags & mFlagMask) != 0) {
             if (mMovesBothWays != 0) {
@@ -253,9 +253,9 @@ BOOL PlainRideHeightMushroom::AdvanceRemoved(s32 a) {
                 mHeightSpeed = 0;
                 mCollider.AddToColliderList();
                 StartParticlesAtTop();
-                SetCurrentFunc(func_ov049_021471dc_inline3(), 0);
+                SetCurrentFunc(TowardStartFromRemoved(), 0);
             } else {
-                SetCurrentFunc(func_ov049_021471dc_inline4(), 0);
+                SetCurrentFunc(UntilRiddenFromRemoved(), 0);
             }
         }
     }
@@ -272,11 +272,11 @@ BOOL PlainRideHeightMushroom::AdvanceUntilRidden(s32 a) {
         if (mIsFlagControlled != 0) {
             StartParticlesAtTop();
         }
-        mDrawFunc = func_ov049_021471dc_inline5();
+        mDrawFunc = DrawFromUntilRidden();
     } else if (funcStep != -1) {
         if (TryEnterRemovedState() == 0) {
             if (GetRiderContactCode() != 0) {
-                SetCurrentFunc(func_ov049_021471dc_inline6(), 0);
+                SetCurrentFunc(OneWayFromUntilRidden(), 0);
             }
         }
     }
@@ -301,7 +301,7 @@ BOOL PlainRideHeightMushroom::AdvanceTowardRiddenHeight(s32 a) {
         mCurrentFuncStep = funcStep + 1;
         mCollider.AddToColliderList();
         AddLines();
-        mDrawFunc = func_ov049_021471dc_inline7();
+        mDrawFunc = DrawFromTowardRidden();
     } else if (funcStep != -1) {
         if (TryEnterRemovedState() == 0) {
             if (GetRiderContactCode() != 0) {
@@ -309,7 +309,7 @@ BOOL PlainRideHeightMushroom::AdvanceTowardRiddenHeight(s32 a) {
             } else if (mPlayerTouched != 0) {
                 mHeightSpeed = 0;
             } else {
-                SetCurrentFunc(func_ov049_021471dc_inline8(), 0);
+                SetCurrentFunc(TowardStartFromTowardRidden(), 0);
             }
         }
         mPlayerTouched = 0;
@@ -324,11 +324,11 @@ BOOL PlainRideHeightMushroom::AdvanceTowardStartHeight(s32 a) {
         mCurrentFuncStep = funcStep + 1;
         mCollider.AddToColliderList();
         AddLines();
-        mDrawFunc = func_ov049_021471dc_inline9();
+        mDrawFunc = DrawFromTowardStart();
     } else if (funcStep != -1) {
         if (TryEnterRemovedState() == 0) {
             if (GetRiderContactCode() != 0) {
-                SetCurrentFunc(func_ov049_021471dc_inline10(), 0);
+                SetCurrentFunc(TowardRiddenFromTowardStart(), 0);
             } else {
                 AdvanceHeightToward(mStartHeight);
             }
@@ -397,17 +397,17 @@ s32 PlainRideHeightMushroom::TryInitOnCreate() {
     mCollider.mParams.mOffsetY = startHeight + 0x1d000;
     mPlayerTouched = 0;
     mMovesBothWays = ((creationValue & 0x1000) >> 12);
-    mDrawFunc = func_ov049_021471dc_inline11();
+    mDrawFunc = DrawFromInit();
     mCurrentFunc = 0;
     if (gCreationFlagMask.mUnk_00 != 0) {
         mIsFlagControlled = 1;
-        SetCurrentFunc(func_ov049_021471dc_inline12(), 0);
+        SetCurrentFunc(RemovedFromInit(), 0);
     } else {
         mIsFlagControlled = 0;
         if (((creationValue & 0x1000) >> 12) != 0) {
-            SetCurrentFunc(func_ov049_021471dc_inline13(), 0);
+            SetCurrentFunc(TowardStartFromInit(), 0);
         } else {
-            SetCurrentFunc(func_ov049_021471dc_inline14(), 0);
+            SetCurrentFunc(UntilRiddenFromInit(), 0);
         }
     }
     return TRUE;

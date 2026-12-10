@@ -27,43 +27,43 @@
 
 inline Vector::Vector() {}
 
-static inline PakkunFn func_ov081_0217afcc_inline6() {
+inline PakkunFn Pakkun::ShrinkFromBlueShellSlide() {
     return &Pakkun::AdvanceShrinkCreateThenEnd;
 }
 
-static inline PakkunFn func_ov081_0217afcc_inline5() {
+inline PakkunFn Pakkun::ShrinkFromPlayerAttack() {
     return &Pakkun::AdvanceShrinkCreateThenEnd;
 }
 
-static inline PakkunFn func_ov081_0217b24c_inline2() {
+inline PakkunFn Pakkun::RotateFromFaceUntil() {
     return &Pakkun::AdvanceRotateAndAddProjectile;
 }
 
-static inline PakkunFn func_ov081_0217afcc_inline2() {
+inline PakkunFn Pakkun::ShrinkFromEnemyContact() {
     return &Pakkun::AdvanceShrinkCreateThenEnd;
 }
 
-static inline PakkunFn func_ov081_0217b11c_inline() {
+inline PakkunFn Pakkun::FaceUntilFromRotate() {
     return &Pakkun::AdvanceFaceUntilAnimationEnds;
 }
 
-static inline PakkunFn func_ov081_0217afcc_inline4() {
+inline PakkunFn Pakkun::ShrinkFromProjectileDefeat() {
     return &Pakkun::AdvanceShrinkCreateThenEnd;
 }
 
-static inline PakkunFn func_ov081_0217afcc_inline3() {
+inline PakkunFn Pakkun::ShrinkFromSpinJump() {
     return &Pakkun::AdvanceShrinkCreateThenEnd;
 }
 
-static inline PakkunFn func_ov081_0217afcc_inline() {
+inline PakkunFn Pakkun::ShrinkFromPowerThree() {
     return &Pakkun::AdvanceShrinkCreateThenEnd;
 }
 
-static inline PakkunFn func_ov081_0217b24c_inline() {
+inline PakkunFn Pakkun::RotateFromInit() {
     return &Pakkun::AdvanceRotateAndAddProjectile;
 }
 
-static inline PakkunFn func_ov081_0217afcc_inline7() {
+inline PakkunFn Pakkun::ShrinkFromSmallProjectile() {
     return &Pakkun::AdvanceShrinkCreateThenEnd;
 }
 
@@ -134,7 +134,7 @@ BOOL Pakkun::AdvanceRotateAndAddProjectile(s32 a) {
             AddDiagonalProjectile(mNodeOffsetPosition, direction, &unusedPos);
         }
         if (mPakkunNsbmdAndNsbca.mFrameIndexCounter.IsAtEnd() != 0) {
-            SetCurrentFunc(func_ov081_0217b11c_inline(), 0);
+            SetCurrentFunc(FaceUntilFromRotate(), 0);
             return TRUE;
         }
         mPakkunNsbmdAndNsbca.mFrameIndexCounter.AdvanceFrame();
@@ -163,7 +163,7 @@ BOOL Pakkun::AdvanceFaceUntilAnimationEnds(s32 argument) {
             mRotation.mAngleY = v3 - gPakkunAngleYPerCallByFacing[mFacing];
         }
         if (mPakkunNsbmdAndNsbca.mFrameIndexCounter.IsAtEnd() != 0) {
-            SetCurrentFunc(func_ov081_0217b24c_inline2(), 0);
+            SetCurrentFunc(RotateFromFaceUntil(), 0);
             return TRUE;
         }
         mPakkunNsbmdAndNsbca.mFrameIndexCounter.AdvanceFrame();
@@ -251,7 +251,7 @@ s32 Pakkun::TryInitOnCreate() {
         mCollider.mParams.mHalfHeight = 0x8000;
     }
     mMainTileContact.SetBoundsFromObject(this, &gPakkunBoundsRecord, NULL, NULL, NULL);
-    SetCurrentFunc(func_ov081_0217b24c_inline(), 0);
+    SetCurrentFunc(RotateFromInit(), 0);
     mPendingReactions = mPendingReactions & ~6;
     mHasProjectileContact = 0;
     mProjectileContactCount = 0;
@@ -316,7 +316,7 @@ void Pakkun::ReactToProjectile() {
     AddScoreAtOffsetUnlessTwoSlots(1, 0, 0x18000, mOwnerSlot);
     if (mKindNumber == PROCESS_KIND_SMALL_PAKKUN) {
         StartSoundId(SE_EMY_PAKKUN_DOWN, &mPos);
-        SetCurrentFunc(func_ov081_0217afcc_inline7(), 0);
+        SetCurrentFunc(ShrinkFromSmallProjectile(), 0);
         return;
     }
     mProjectileContactCount = mProjectileContactCount + 1;
@@ -327,17 +327,17 @@ void Pakkun::ReactToProjectile() {
         return;
     }
     StartSoundId(SE_EMY_PAKKUN_DOWN, &mPos);
-    SetCurrentFunc(func_ov081_0217afcc_inline4(), 0);
+    SetCurrentFunc(ShrinkFromProjectileDefeat(), 0);
 }
 
 void Pakkun::ReactToSpinJumpContact() {
     AddScoreAtOffsetUnlessTwoSlots(1, 0, 0x18000, mOwnerSlot);
     StartSoundId(SE_EMY_PAKKUN_DOWN, &mPos);
-    SetCurrentFunc(func_ov081_0217afcc_inline3(), 0);
+    SetCurrentFunc(ShrinkFromSpinJump(), 0);
 }
 
 void Pakkun::ReactToEnemyContact() {
-    SetCurrentFunc(func_ov081_0217afcc_inline2(), 0);
+    SetCurrentFunc(ShrinkFromEnemyContact(), 0);
     StartSoundId(SE_EMY_PAKKUN_DOWN, &mPos);
 }
 
@@ -351,7 +351,7 @@ void Pakkun::ReactToPlayerAttack() {
     }
     AddScoreAtOffsetUnlessTwoSlots(slotPlayer->mAttackChainCount, 0, 0x18000, mOwnerSlot);
     StartSoundId(SE_EMY_PAKKUN_DOWN, &mPos);
-    SetCurrentFunc(func_ov081_0217afcc_inline5(), 0);
+    SetCurrentFunc(ShrinkFromPlayerAttack(), 0);
 }
 
 void Pakkun::func_v47() {
@@ -364,13 +364,13 @@ void Pakkun::ReactToPowerThreeContact() {
     AddGaugeValueClamped(mOwnerSlot, 10);
     StartSoundId(SE_PLY_STAR_ATTACK, &mPos);
     StartSoundId(SE_EMY_PAKKUN_DOWN, &mPos);
-    SetCurrentFunc(func_ov081_0217afcc_inline(), 0);
+    SetCurrentFunc(ShrinkFromPowerThree(), 0);
 }
 
 void Pakkun::ReactToBlueShellSlide() {
     AddScoreAtOffsetUnlessTwoSlots(1, 0, 0x18000, mOwnerSlot);
     StartSoundId(SE_EMY_PAKKUN_DOWN, &mPos);
-    SetCurrentFunc(func_ov081_0217afcc_inline6(), 0);
+    SetCurrentFunc(ShrinkFromBlueShellSlide(), 0);
 }
 
 BOOL Pakkun::IsOutsideView() {

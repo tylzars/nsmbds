@@ -15,154 +15,227 @@
 
 inline Vector::Vector() {}
 
-static inline TitleCharacterFn data_ov009_020dae28_inline() {
+inline TitleCharacterFn TitleCharacter::GetNotifyCreatorAtRightLimit() {
     return &TitleCharacter::NotifyCreatorAtRightLimit;
 }
-static inline TitleCharacterFn data_ov009_020dad40_inline() {
+
+inline TitleCharacterFn TitleCharacter::GetStopOnCreatorHalt() {
     return &TitleCharacter::StopOnCreatorHalt;
 }
-static inline TitleCharacterFn data_ov009_020dae98_inline() {
+
+inline TitleCharacterFn TitleCharacter::GetStartSoundAfterAnimationEnd() {
     return &TitleCharacter::StartSoundAfterAnimationEnd;
 }
-static inline TitleCharacterFn data_ov009_020dae90_inline() {
+
+inline TitleCharacterFn TitleCharacter::GetStartSoundOnCreatorSurprise() {
     return &TitleCharacter::StartSoundOnCreatorSurprise;
 }
-static inline TitleCharacterFn data_ov009_020dae88_inline() {
+
+inline TitleCharacterFn TitleCharacter::GetStartMovingAfterAnimationEnd() {
     return &TitleCharacter::StartMovingAfterAnimationEnd;
 }
-static inline TitleCharacterFn data_ov009_020dae80_inline() {
+
+inline TitleCharacterFn TitleCharacter::GetAdvanceShrinkAndIncreaseAngle() {
     return &TitleCharacter::AdvanceShrinkAndIncreaseAngle;
 }
-static inline TitleCharacterFn data_ov009_020dae78_inline() {
+
+inline TitleCharacterFn TitleCharacter::GetAdvanceShrinkAndDecreaseAngle() {
     return &TitleCharacter::AdvanceShrinkAndDecreaseAngle;
 }
-static inline TitleCharacterFn data_ov009_020dae70_inline() {
+
+inline TitleCharacterFn TitleCharacter::GetStartSoundAndAnimationAfterFrames() {
     return &TitleCharacter::StartSoundAndAnimationAfterFrames;
 }
-static inline TitleCharacterFn data_ov009_020dae68_inline() {
+
+inline TitleCharacterFn TitleCharacter::GetStartSoundOnCreatorCatch() {
     return &TitleCharacter::StartSoundOnCreatorCatch;
 }
-static inline TitleCharacterFn data_ov009_020dae60_inline() {
+
+inline TitleCharacterFn TitleCharacter::GetStartMovingAfterAnimationFrame() {
     return &TitleCharacter::StartMovingAfterAnimationFrame;
 }
-static inline TitleCharacterFn data_ov009_020dae58_inline() {
+
+inline TitleCharacterFn TitleCharacter::GetAdvanceGrowAndIncreaseAngle() {
     return &TitleCharacter::AdvanceGrowAndIncreaseAngle;
 }
-static inline TitleCharacterFn data_ov009_020dae50_inline() {
+
+inline TitleCharacterFn TitleCharacter::GetAdvanceGrowAndDecreaseAngle() {
     return &TitleCharacter::AdvanceGrowAndDecreaseAngle;
 }
-static inline TitleCharacterFn data_ov009_020dae48_inline() {
+
+inline TitleCharacterFn TitleCharacter::GetGrowAndStopAfterFrames() {
     return &TitleCharacter::GrowAndStopAfterFrames;
 }
-static inline TitleCharacterFn data_ov009_020dae40_inline() {
+
+inline TitleCharacterFn TitleCharacter::GetStartMovingLeftAfterAnimationFrame() {
     return &TitleCharacter::StartMovingLeftAfterAnimationFrame;
 }
-static inline TitleCharacterFn data_ov009_020dae38_inline() {
+
+inline TitleCharacterFn TitleCharacter::GetStopAtLeftLimitAndNotifyCreator() {
     return &TitleCharacter::StopAtLeftLimitAndNotifyCreator;
 }
-static inline TitleCharacterFn data_ov009_020dae30_inline() {
+
+inline TitleCharacterFn TitleCharacter::GetMoveRightFromEdgeOnCreator() {
     return &TitleCharacter::MoveRightFromEdgeOnCreator;
 }
-static inline TitleCharacterFn data_ov009_020dad48_inline() {
+
+inline TitleCharacterFn TitleCharacter::GetAdvanceAroundCircle() {
     return &TitleCharacter::AdvanceAroundCircle;
 }
-static inline TitleCharacterFn data_ov009_020dae20_inline() {
+
+inline TitleCharacterFn TitleCharacter::GetMoveLeftOnCreatorState() {
     return &TitleCharacter::MoveLeftOnCreatorState;
 }
-static inline TitleCharacterFn data_ov009_020dae18_inline() {
+
+inline TitleCharacterFn TitleCharacter::GetStartBrakingAtLeftPosition() {
     return &TitleCharacter::StartBrakingAtLeftPosition;
 }
-static inline TitleCharacterFn data_ov009_020dae10_inline() {
+
+inline TitleCharacterFn TitleCharacter::GetEmitAndStartAnimationWhenSlowLeft() {
     return &TitleCharacter::EmitAndStartAnimationWhenSlowLeft;
 }
-static inline TitleCharacterFn data_ov009_020dae08_inline() {
+
+inline TitleCharacterFn TitleCharacter::GetFaceRightAfterAnimationEnd() {
     return &TitleCharacter::FaceRightAfterAnimationEnd;
 }
-static inline TitleCharacterFn data_ov009_020dae00_inline() {
+
+inline TitleCharacterFn TitleCharacter::GetStartMovingLeftWithRunAnimation() {
     return &TitleCharacter::StartMovingLeftWithRunAnimation;
 }
-static inline TitleCharacterFn data_ov009_020dadf8_inline() {
+
+inline TitleCharacterFn TitleCharacter::GetResetScaleAtLeftLimit() {
     return &TitleCharacter::ResetScaleAtLeftLimit;
 }
-static inline TitleCharacterFn data_ov009_020dadf0_inline() {
+
+inline TitleCharacterFn TitleCharacter::GetMoveRightOnCreatorState() {
     return &TitleCharacter::MoveRightOnCreatorState;
 }
-static inline TitleCharacterFn data_ov009_020dade8_inline() {
+
+inline TitleCharacterFn TitleCharacter::GetNotifyCreatorAtPosition() {
     return &TitleCharacter::NotifyCreatorAtPosition;
 }
-static inline TitleCharacterFn data_ov009_020dade0_inline() {
+
+inline TitleCharacterFn TitleCharacter::GetEmitAndStartAnimationWhenSlowRight() {
     return &TitleCharacter::EmitAndStartAnimationWhenSlowRight;
 }
-static inline TitleCharacterFn data_ov009_020dadd8_inline() {
+
+inline TitleCharacterFn TitleCharacter::GetFaceLeftAfterAnimationEnd() {
     return &TitleCharacter::FaceLeftAfterAnimationEnd;
 }
-static inline TitleCharacterFn data_ov009_020dadd0_inline() {
+
+inline TitleCharacterFn TitleCharacter::GetStartJumpAfterFrames() {
     return &TitleCharacter::StartJumpAfterFrames;
 }
-static inline TitleCharacterFn data_ov009_020dadc8_inline() {
+
+inline TitleCharacterFn TitleCharacter::GetAdvanceJumpUntilLanding() {
     return &TitleCharacter::AdvanceJumpUntilLanding;
 }
-static inline TitleCharacterFn data_ov009_020dadc0_inline() {
+
+inline TitleCharacterFn TitleCharacter::GetStartAnimationWhenSlow() {
     return &TitleCharacter::StartAnimationWhenSlow;
 }
-static inline TitleCharacterFn data_ov009_020dadb8_inline() {
+
+inline TitleCharacterFn TitleCharacter::GetFaceRightWhenStopped() {
     return &TitleCharacter::FaceRightWhenStopped;
 }
-static inline TitleCharacterFn data_ov009_020dadb0_inline() {
+
+inline TitleCharacterFn TitleCharacter::GetStartMovingAfterFrames() {
     return &TitleCharacter::StartMovingAfterFrames;
 }
-static inline TitleCharacterFn data_ov009_020dad68_inline() {
+
+inline TitleCharacterFn TitleCharacter::GetStopAtLeftLimitAndResetScale() {
     return &TitleCharacter::StopAtLeftLimitAndResetScale;
 }
-static inline TitleCharacterFn data_ov009_020dada0_inline() {
+
+inline TitleCharacterFn TitleCharacter::GetStartCircleOnCreatorState() {
     return &TitleCharacter::StartCircleOnCreatorState;
 }
-static inline TitleCharacterFn data_ov009_020dad98_inline() {
+
+inline TitleCharacterFn TitleCharacter::GetAdvanceAroundCircleAndNotifyCreator() {
     return &TitleCharacter::AdvanceAroundCircleAndNotifyCreator;
 }
-static inline TitleCharacterFn data_ov009_020dad90_inline() {
+
+inline TitleCharacterFn TitleCharacter::GetStartMovingOnCreatorState() {
     return &TitleCharacter::StartMovingOnCreatorState;
 }
-static inline TitleCharacterFn data_ov009_020dad88_inline() {
+
+inline TitleCharacterFn TitleCharacter::GetStopAtRightLimitAndNotifyCreator() {
     return &TitleCharacter::StopAtRightLimitAndNotifyCreator;
 }
-static inline TitleCharacterFn data_ov009_020dad80_inline() {
+
+inline TitleCharacterFn TitleCharacter::GetStopAtPositionAndStartSound() {
     return &TitleCharacter::StopAtPositionAndStartSound;
 }
-static inline TitleCharacterFn data_ov009_020dad78_inline() {
+
+inline TitleCharacterFn TitleCharacter::GetStartSoundAndAnimationAfterStop() {
     return &TitleCharacter::StartSoundAndAnimationAfterStop;
 }
-static inline TitleCharacterFn data_ov009_020dad70_inline() {
+
+inline TitleCharacterFn TitleCharacter::GetStartMovingLeftLuigiRun() {
     return &TitleCharacter::StartMovingLeftLuigiRun;
 }
-static inline TitleCharacterFn data_ov009_020dada8_inline() {
+
+inline TitleCharacterFn TitleCharacter::GetEmitUntilRightLimit() {
     return &TitleCharacter::EmitUntilRightLimit;
 }
-static inline TitleCharacterFn data_ov009_020dad60_inline() {
+
+inline TitleCharacterFn TitleCharacter::GetMoveRightLuigiRunOnCreatorState() {
     return &TitleCharacter::MoveRightLuigiRunOnCreatorState;
 }
-static inline TitleCharacterFn data_ov009_020dad58_inline() {
+
+inline TitleCharacterFn TitleCharacter::GetStartBrakingAtRightPosition() {
     return &TitleCharacter::StartBrakingAtRightPosition;
 }
-static inline TitleCharacterFn data_ov009_020dad50_inline() {
+
+inline TitleCharacterFn TitleCharacter::GetStartCircleLuigiRunOnCreatorState() {
     return &TitleCharacter::StartCircleLuigiRunOnCreatorState;
 }
+
 TitleCharacterFn gTitleCharacterStateHandlerTable[44] = {
-    data_ov009_020dad40_inline(), data_ov009_020dae98_inline(), data_ov009_020dae90_inline(),
-    data_ov009_020dae88_inline(), data_ov009_020dae80_inline(), data_ov009_020dae78_inline(),
-    data_ov009_020dae70_inline(), data_ov009_020dae68_inline(), data_ov009_020dae60_inline(),
-    data_ov009_020dae58_inline(), data_ov009_020dae50_inline(), data_ov009_020dae48_inline(),
-    data_ov009_020dae40_inline(), data_ov009_020dae38_inline(), data_ov009_020dae30_inline(),
-    data_ov009_020dae28_inline(), data_ov009_020dae20_inline(), data_ov009_020dae18_inline(),
-    data_ov009_020dae10_inline(), data_ov009_020dae08_inline(), data_ov009_020dae00_inline(),
-    data_ov009_020dadf8_inline(), data_ov009_020dadf0_inline(), data_ov009_020dad58_inline(),
-    data_ov009_020dade0_inline(), data_ov009_020dadd8_inline(), data_ov009_020dadd0_inline(),
-    data_ov009_020dadc8_inline(), data_ov009_020dadc0_inline(), data_ov009_020dadb8_inline(),
-    data_ov009_020dadb0_inline(), data_ov009_020dada8_inline(), data_ov009_020dada0_inline(),
-    data_ov009_020dad98_inline(), data_ov009_020dad90_inline(), data_ov009_020dade8_inline(),
-    data_ov009_020dad80_inline(), data_ov009_020dad78_inline(), data_ov009_020dad70_inline(),
-    data_ov009_020dad68_inline(), data_ov009_020dad60_inline(), data_ov009_020dad88_inline(),
-    data_ov009_020dad50_inline(), data_ov009_020dad48_inline(),
+    TitleCharacter::GetStopOnCreatorHalt(),
+    TitleCharacter::GetStartSoundAfterAnimationEnd(),
+    TitleCharacter::GetStartSoundOnCreatorSurprise(),
+    TitleCharacter::GetStartMovingAfterAnimationEnd(),
+    TitleCharacter::GetAdvanceShrinkAndIncreaseAngle(),
+    TitleCharacter::GetAdvanceShrinkAndDecreaseAngle(),
+    TitleCharacter::GetStartSoundAndAnimationAfterFrames(),
+    TitleCharacter::GetStartSoundOnCreatorCatch(),
+    TitleCharacter::GetStartMovingAfterAnimationFrame(),
+    TitleCharacter::GetAdvanceGrowAndIncreaseAngle(),
+    TitleCharacter::GetAdvanceGrowAndDecreaseAngle(),
+    TitleCharacter::GetGrowAndStopAfterFrames(),
+    TitleCharacter::GetStartMovingLeftAfterAnimationFrame(),
+    TitleCharacter::GetStopAtLeftLimitAndNotifyCreator(),
+    TitleCharacter::GetMoveRightFromEdgeOnCreator(),
+    TitleCharacter::GetNotifyCreatorAtRightLimit(),
+    TitleCharacter::GetMoveLeftOnCreatorState(),
+    TitleCharacter::GetStartBrakingAtLeftPosition(),
+    TitleCharacter::GetEmitAndStartAnimationWhenSlowLeft(),
+    TitleCharacter::GetFaceRightAfterAnimationEnd(),
+    TitleCharacter::GetStartMovingLeftWithRunAnimation(),
+    TitleCharacter::GetResetScaleAtLeftLimit(),
+    TitleCharacter::GetMoveRightOnCreatorState(),
+    TitleCharacter::GetStartBrakingAtRightPosition(),
+    TitleCharacter::GetEmitAndStartAnimationWhenSlowRight(),
+    TitleCharacter::GetFaceLeftAfterAnimationEnd(),
+    TitleCharacter::GetStartJumpAfterFrames(),
+    TitleCharacter::GetAdvanceJumpUntilLanding(),
+    TitleCharacter::GetStartAnimationWhenSlow(),
+    TitleCharacter::GetFaceRightWhenStopped(),
+    TitleCharacter::GetStartMovingAfterFrames(),
+    TitleCharacter::GetEmitUntilRightLimit(),
+    TitleCharacter::GetStartCircleOnCreatorState(),
+    TitleCharacter::GetAdvanceAroundCircleAndNotifyCreator(),
+    TitleCharacter::GetStartMovingOnCreatorState(),
+    TitleCharacter::GetNotifyCreatorAtPosition(),
+    TitleCharacter::GetStopAtPositionAndStartSound(),
+    TitleCharacter::GetStartSoundAndAnimationAfterStop(),
+    TitleCharacter::GetStartMovingLeftLuigiRun(),
+    TitleCharacter::GetStopAtLeftLimitAndResetScale(),
+    TitleCharacter::GetMoveRightLuigiRunOnCreatorState(),
+    TitleCharacter::GetStopAtRightLimitAndNotifyCreator(),
+    TitleCharacter::GetStartCircleLuigiRunOnCreatorState(),
+    TitleCharacter::GetAdvanceAroundCircle(),
 };
 
 ProcessKindRecord gTitleCharacterRecord = {{CreateTitleCharacter, 0x134, 0x12b}, LoadMatTextureParamsCallback};

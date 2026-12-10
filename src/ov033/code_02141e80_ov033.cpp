@@ -14,91 +14,91 @@
 #include "code_02044cc8.h"
 #include "main/file_ids.h"
 
-static inline WigglerFn func_ov033_02141e80_inline19() {
+inline WigglerFn Wiggler::MoveAlongGroundFromResolveEnemyContact() {
     return &Wiggler::AdvanceMoveAlongGround;
 }
 
-static inline WigglerFn func_ov033_02141e80_inline15() {
+inline WigglerFn Wiggler::MoveAlongGroundFromResolveContactWithPlayerFirst() {
     return &Wiggler::AdvanceMoveAlongGround;
 }
 
-static inline WigglerFn func_ov033_02141e80_inline22() {
+inline WigglerFn Wiggler::FlipOverFromReactToGroundPoundDive() {
     return &Wiggler::AdvanceFlipOver;
 }
 
-static inline WigglerFn func_ov033_02141e80_inline9() {
+inline WigglerFn Wiggler::FlipOverFromUpdateSegments() {
     return &Wiggler::AdvanceFlipOver;
 }
 
-static inline WigglerFn func_ov033_02141e80_inline10() {
+inline WigglerFn Wiggler::FlipBackFromUpdateSegments() {
     return &Wiggler::AdvanceFlipBack;
 }
 
-static inline WigglerFn func_ov033_02141e80_inline14() {
+inline WigglerFn Wiggler::AfterStompFromResolveContactWithPlayer() {
     return &Wiggler::AdvanceAfterStomp;
 }
 
-static inline WigglerFn func_ov033_02141e80_inline17() {
+inline WigglerFn Wiggler::ReverseFromResolveContactWithPlayerFirst() {
     return &Wiggler::AdvanceReverse;
 }
 
-static inline WigglerFn func_ov033_02141e80_inline16() {
+inline WigglerFn Wiggler::ReverseFromResolveContactWithPlayerSecond() {
     return &Wiggler::AdvanceReverse;
 }
 
-static inline WigglerFn func_ov033_02141e80_inline20() {
+inline WigglerFn Wiggler::ReverseFromResolveEnemyContactFirst() {
     return &Wiggler::AdvanceReverse;
 }
 
-static inline WigglerFn func_ov033_02141e80_inline1() {
+inline WigglerFn Wiggler::ReverseFromMoveAlongGroundFirst() {
     return &Wiggler::AdvanceReverse;
 }
 
-static inline WigglerFn func_ov033_02141e80_inline12() {
+inline WigglerFn Wiggler::MoveAlongGroundFromResolveContactWithPlayerSecond() {
     return &Wiggler::AdvanceMoveAlongGround;
 }
 
-static inline WigglerFn func_ov033_02141e80_inline13() {
+inline WigglerFn Wiggler::ReverseFromResolveContactWithPlayerThird() {
     return &Wiggler::AdvanceReverse;
 }
 
-static inline WigglerFn func_ov033_02141e80_inline11() {
+inline WigglerFn Wiggler::AfterStompFromUpdateSegments() {
     return &Wiggler::AdvanceAfterStomp;
 }
 
-static inline WigglerFn func_ov033_02141e80_inline2() {
+inline WigglerFn Wiggler::ReverseFromMoveAlongGroundSecond() {
     return &Wiggler::AdvanceReverse;
 }
 
-static inline WigglerFn func_ov033_02141e80_inline3() {
+inline WigglerFn Wiggler::ReverseFromMoveAlongGroundThird() {
     return &Wiggler::AdvanceReverse;
 }
 
-static inline WigglerFn func_ov033_02141e80_inline4() {
+inline WigglerFn Wiggler::FlipBackFromFlipOver() {
     return &Wiggler::AdvanceFlipBack;
 }
 
-static inline WigglerFn func_ov033_02141e80_inline5() {
+inline WigglerFn Wiggler::MoveAlongGroundFromFlipBack() {
     return &Wiggler::AdvanceMoveAlongGround;
 }
 
-static inline WigglerFn func_ov033_02141e80_inline8() {
+inline WigglerFn Wiggler::MoveAlongGroundFromTryInitOnCreate() {
     return &Wiggler::AdvanceMoveAlongGround;
 }
 
-static inline WigglerFn func_ov033_02141e80_inline7() {
+inline WigglerFn Wiggler::MoveAlongGroundFromReverse() {
     return &Wiggler::AdvanceMoveAlongGround;
 }
 
-static inline WigglerFn func_ov033_02141e80_inline21() {
+inline WigglerFn Wiggler::ReverseFromResolveEnemyContactSecond() {
     return &Wiggler::AdvanceReverse;
 }
 
-static inline WigglerFn func_ov033_02141e80_inline6() {
+inline WigglerFn Wiggler::MoveAlongGroundFromAfterStomp() {
     return &Wiggler::AdvanceMoveAlongGround;
 }
 
-static inline WigglerFn func_ov033_02141e80_inline18() {
+inline WigglerFn Wiggler::FlipOverFromResolveContactWithPlayer() {
     return &Wiggler::AdvanceFlipOver;
 }
 
@@ -204,13 +204,13 @@ BOOL Wiggler::AdvanceMoveAlongGround() {
             mPos.y = mPrevPos.y;
             mPos.z = mPrevPos.z;
             mMainTileContact.RefreshTopContactWithLine();
-            SetCurrentFunc(func_ov033_02141e80_inline1());
+            SetCurrentFunc(ReverseFromMoveAlongGroundFirst());
             return TRUE;
         } else {
             mIsOnGround = 0;
         }
         if (mMainTileContact.RefreshSideContactFlags(NULL, 0) != 0) {
-            SetCurrentFunc(func_ov033_02141e80_inline2());
+            SetCurrentFunc(ReverseFromMoveAlongGroundSecond());
             return TRUE;
         }
         if (mSpeedLevel != 0) {
@@ -220,7 +220,7 @@ BOOL Wiggler::AdvanceMoveAlongGround() {
             } else {
                 mReverseTimer = mReverseTimer - 1;
                 if (mReverseTimer == 0) {
-                    SetCurrentFunc(func_ov033_02141e80_inline3());
+                    SetCurrentFunc(ReverseFromMoveAlongGroundThird());
                     return TRUE;
                 }
             }
@@ -269,7 +269,7 @@ BOOL Wiggler::AdvanceFlipOver() {
             if (mStateCounter != 0) {
                 mStateCounter = mStateCounter - 1;
             } else if (flipAngle == 0x8000) {
-                SetCurrentFunc(func_ov033_02141e80_inline4());
+                SetCurrentFunc(FlipBackFromFlipOver());
                 return TRUE;
             }
         }
@@ -298,7 +298,7 @@ BOOL Wiggler::AdvanceFlipBack() {
             u16 flipAngle = (u16) mRotation.mAngleZ + 0x800;
             mRotation.mAngleZ = flipAngle;
             if (flipAngle == 0) {
-                SetCurrentFunc(func_ov033_02141e80_inline5());
+                SetCurrentFunc(MoveAlongGroundFromFlipBack());
                 return TRUE;
             }
         }
@@ -337,7 +337,7 @@ BOOL Wiggler::AdvanceAfterStomp() {
             *mTexturePatternAnimations[segmentIndex].mAnimationObject = 0x2000;
         }
         if (mStateCounter > 0x60) {
-            SetCurrentFunc(func_ov033_02141e80_inline6());
+            SetCurrentFunc(MoveAlongGroundFromAfterStomp());
             return TRUE;
         }
         if (mStateCounter >= 0x4c && mStateCounter <= 0x5d) {
@@ -375,7 +375,7 @@ BOOL Wiggler::AdvanceReverse() {
             mRotation.mAngleY = gFacingAnglesY[mFacing];
         }
         if (mRotation.mAngleY == gFacingAnglesY[mFacing]) {
-            SetCurrentFunc(func_ov033_02141e80_inline7());
+            SetCurrentFunc(MoveAlongGroundFromReverse());
             return TRUE;
         }
         if (mSpeedLevel != 0) {
@@ -487,7 +487,7 @@ s32 Wiggler::TryInitOnCreate() {
         segmentCollider->AddToColliderList();
     }
     mAnimationSpeed = 0x800;
-    SetCurrentFunc(func_ov033_02141e80_inline8());
+    SetCurrentFunc(MoveAlongGroundFromTryInitOnCreate());
     return TRUE;
 }
 
@@ -629,10 +629,10 @@ void Wiggler::UpdateSegments() {
         UpdateSegmentAnimations();
         return;
     }
-    if (func_ov033_02142714_inline(&mCurrentFunc, func_ov033_02141e80_inline9()) ||
-        func_ov033_02142714_inline(&mCurrentFunc, func_ov033_02141e80_inline10())) {
+    if (func_ov033_02142714_inline(&mCurrentFunc, FlipOverFromUpdateSegments()) ||
+        func_ov033_02142714_inline(&mCurrentFunc, FlipBackFromUpdateSegments())) {
         UpdateSegmentHeights();
-    } else if (func_ov033_02142714_inline(&mCurrentFunc, func_ov033_02141e80_inline11())) {
+    } else if (func_ov033_02142714_inline(&mCurrentFunc, AfterStompFromUpdateSegments())) {
         if ((mMainTileContact.mContactFlags & TILE_CONTACT_TOP_MASK) == 0) {
             UpdateSegmentPositions();
             AdvanceSegmentIndices();
@@ -701,8 +701,8 @@ BOOL Wiggler::AdvanceSoundStartedFlightState() {
 void Wiggler::ResolveContactWithPlayer(Collider *collider, ReactiveObject *other) {
     SlotPlayer *player = (SlotPlayer *) other;
     s32 jumpSpeed = player->mPowerRecord->mJumpSpeed + 0x480;
-    if (func_ov033_02142714_inline(&mCurrentFunc, func_ov033_02141e80_inline12()) ||
-        func_ov033_02142714_inline(&mCurrentFunc, func_ov033_02141e80_inline13())) {
+    if (func_ov033_02142714_inline(&mCurrentFunc, MoveAlongGroundFromResolveContactWithPlayerSecond()) ||
+        func_ov033_02142714_inline(&mCurrentFunc, ReverseFromResolveContactWithPlayerThird())) {
         s32 stompResult = ResolveStompContact(collider, 0x480, 1, 1);
         if (stompResult != 0) {
             if (stompResult == 1) {
@@ -711,13 +711,13 @@ void Wiggler::ResolveContactWithPlayer(Collider *collider, ReactiveObject *other
                 mIsPulsing = 1;
                 if (mSpeedLevel < 1) {
                     mSpeedLevel = mSpeedLevel + 1;
-                    SetCurrentFunc(func_ov033_02141e80_inline14());
+                    SetCurrentFunc(AfterStompFromResolveContactWithPlayer());
                 }
             }
         } else if (GetBlueShellSlideKind(other) == 1) {
             u8 contactSide = (collider->mHalfOverlapColumns[0] & 0x80000000) >> 31;
-            if (!func_ov033_02142714_inline(&mCurrentFunc, func_ov033_02141e80_inline15()) &&
-                !func_ov033_02142714_inline(&mCurrentFunc, func_ov033_02141e80_inline16())) {
+            if (!func_ov033_02142714_inline(&mCurrentFunc, MoveAlongGroundFromResolveContactWithPlayerFirst()) &&
+                !func_ov033_02142714_inline(&mCurrentFunc, ReverseFromResolveContactWithPlayerSecond())) {
                 return;
             }
             if ((contactSide == 0 && other->mMoveSpeed > 0) || (contactSide != 0 && other->mMoveSpeed < 0)) {
@@ -726,11 +726,11 @@ void Wiggler::ResolveContactWithPlayer(Collider *collider, ReactiveObject *other
             if (mFacing == contactSide) {
                 return;
             }
-            SetCurrentFunc(func_ov033_02141e80_inline17());
+            SetCurrentFunc(ReverseFromResolveContactWithPlayerFirst());
         } else {
             other->func_v25(this, 0, 0x4000, 0);
         }
-    } else if (func_ov033_02142714_inline(&mCurrentFunc, func_ov033_02141e80_inline18())) {
+    } else if (func_ov033_02142714_inline(&mCurrentFunc, FlipOverFromResolveContactWithPlayer())) {
         player->TryJumpWithSpeed(jumpSpeed, 0, 1, 1, 0);
         StartSoundId(mStompSoundId, &mPos);
     } else {
@@ -748,8 +748,8 @@ void Wiggler::ResolveContactWithPlayer(Collider *collider, ReactiveObject *other
 
 void Wiggler::ResolveEnemyContact(Collider *collider, ReactiveObject *b) {
     s32 otherSpeed = collider->mHalfOverlapColumns[4];
-    if (!func_ov033_02142714_inline(&mCurrentFunc, func_ov033_02141e80_inline19()) &&
-        !func_ov033_02142714_inline(&mCurrentFunc, func_ov033_02141e80_inline20())) {
+    if (!func_ov033_02142714_inline(&mCurrentFunc, MoveAlongGroundFromResolveEnemyContact()) &&
+        !func_ov033_02142714_inline(&mCurrentFunc, ReverseFromResolveEnemyContactFirst())) {
         return;
     }
     u8 facing = mFacing;
@@ -761,7 +761,7 @@ void Wiggler::ResolveEnemyContact(Collider *collider, ReactiveObject *b) {
             return;
         }
     }
-    SetCurrentFunc(func_ov033_02141e80_inline21());
+    SetCurrentFunc(ReverseFromResolveEnemyContactSecond());
 }
 
 void Wiggler::AdvanceVisualsAfterMove() {
@@ -893,7 +893,7 @@ void Wiggler::ReactToGroundPoundDive() {
         for (s32 i = 0; i < 5; i++) {
             *mTexturePatternAnimations[i].mAnimationObject = 0x2000;
         }
-        SetCurrentFunc(func_ov033_02141e80_inline22());
+        SetCurrentFunc(FlipOverFromReactToGroundPoundDive());
     }
     player->TryJumpWithSpeed(jumpSpeed, 0, 1, 1, 0);
     StartSoundId(mStompSoundId, &mPos);

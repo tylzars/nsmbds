@@ -77,6 +77,16 @@ public:
     void RefreshNodeOffsetPosition();
     void AdvanceCurrentFunc(s32 funcArgument);
     BOOL SetCurrentFunc(PakkunFn newFunc, s32 funcArgument);
+    PakkunFn ShrinkFromBlueShellSlide();
+    PakkunFn ShrinkFromPlayerAttack();
+    PakkunFn RotateFromFaceUntil();
+    PakkunFn ShrinkFromEnemyContact();
+    PakkunFn FaceUntilFromRotate();
+    PakkunFn ShrinkFromProjectileDefeat();
+    PakkunFn ShrinkFromSpinJump();
+    PakkunFn ShrinkFromPowerThree();
+    PakkunFn RotateFromInit();
+    PakkunFn ShrinkFromSmallProjectile();
 
     /* 3f4 */ ModelRenderAnimation mPakkunNsbmdAndNsbca;
     /* 49c */ PakkunFn mCurrentFunc;
