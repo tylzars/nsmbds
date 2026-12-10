@@ -452,10 +452,10 @@ s32 BallScene::TryInitOnCreate() {
     return 1;
 }
 
-void BallScene::ResetForStartCode(s32 a) {
+void BallScene::ResetForStartCode(s32 startCode) {
     SetLatestValueAndBeatBestIfLive(0);
     ResetGame();
-    if (a != 19) {
+    if (startCode != 19) {
         return;
     }
     ResetMapPiecesAndDecor();

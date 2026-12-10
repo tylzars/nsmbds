@@ -304,21 +304,21 @@ BOOL Mominoki::AdvanceFallState(s32 a) {
         mCollider.mParams.mHalfWidth = mColliderHalfWidth;
         mCollider.mParams.mHalfHeight = mColliderHalfHeight;
         s32 containingRect[4];
-        s32 v4 = mBoundsOffset.mY << 12;
-        s32 v5 = mEndBoundsSize.mY << 11;
+        s32 scaledBoundsOffsetY = mBoundsOffset.mY << 12;
+        s32 halfEndBoundsSizeY = mEndBoundsSize.mY << 11;
         if (FindRectById(mContainingRectId, containingRect) == NULL) {
             return TRUE;
         }
         PlaneVector v6;
         PlaneVector v7;
         PlaneVector v8;
-        s32 v9 = v5 + 0x30000;
-        v8.mY = v9;
-        s32 v10 = mYukiPos.y + v4;
-        v10 = -(v10 + v9);
+        s32 paddedHalfEndBoundsSizeY = halfEndBoundsSizeY + 0x30000;
+        v8.mY = paddedHalfEndBoundsSizeY;
+        s32 v10 = mYukiPos.y + scaledBoundsOffsetY;
+        v10 = -(v10 + paddedHalfEndBoundsSizeY);
         v7.mY = v10;
         v6.mY = v10 + containingRect[1];
-        if ((u32) (v6.mY + v9) >= (u32) containingRect[3]) {
+        if ((u32) (v6.mY + paddedHalfEndBoundsSizeY) >= (u32) containingRect[3]) {
             mPos.x = mHomePos.x;
             mPos.y = mHomePos.y;
             mPos.z = mHomePos.z;

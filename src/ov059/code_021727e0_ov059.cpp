@@ -45,7 +45,7 @@ void Unk0217472cA::DrawWaveQuads(s32 amplitude) {
     reg_G3_VTX_XY = packedCoord;
     reg_G3_END_VTXS = 0;
     s16 nextWaveValue;
-    u32 v16;
+    u32 packedNextCoord;
     s32 texCoord = 0x1c000;
     v13 = MUL_FIXED12_ROUNDED(coordMultiple, coordFactor) << 12 >> 16;
     waveAngle += 0x1000;
@@ -61,10 +61,10 @@ void Unk0217472cA::DrawWaveQuads(s32 amplitude) {
         reg_G3_VTX_XY = (u16) coord << 16;
         u32 nextPackedTexCoord = (u16) (s16) (nextTexCoord >> 8) << 16;
         reg_G3_TEXCOORD = nextPackedTexCoord | 0x100;
-        v16 = (u16) v13 << 16;
-        reg_G3_VTX_XY = v16;
+        packedNextCoord = (u16) v13 << 16;
+        reg_G3_VTX_XY = packedNextCoord;
         reg_G3_TEXCOORD = nextPackedTexCoord;
-        reg_G3_VTX_XY = (u16) nextWaveValue | v16;
+        reg_G3_VTX_XY = (u16) nextWaveValue | packedNextCoord;
         reg_G3_END_VTXS = 0;
         func_ov059_021727e0_inline(&mTextureParams[2]);
         reg_G3_BEGIN_VTXS = 1;
@@ -73,9 +73,9 @@ void Unk0217472cA::DrawWaveQuads(s32 amplitude) {
         reg_G3_TEXCOORD = packedTexCoord | 0x100;
         reg_G3_VTX_XY = (u16) (s16) -waveValue | (u16) coord << 16;
         reg_G3_TEXCOORD = nextPackedTexCoord | 0x100;
-        reg_G3_VTX_XY = (u16) (s16) -nextWaveValue | v16;
+        reg_G3_VTX_XY = (u16) (s16) -nextWaveValue | packedNextCoord;
         reg_G3_TEXCOORD = nextPackedTexCoord;
-        reg_G3_VTX_XY = v16;
+        reg_G3_VTX_XY = packedNextCoord;
         reg_G3_END_VTXS = 0;
         waveValue = nextWaveValue;
         coord = v13;
@@ -91,9 +91,9 @@ void Unk0217472cA::DrawWaveQuads(s32 amplitude) {
     u16 coordPlusOne = (s16) (coord + 0x1000);
     reg_G3_BEGIN_VTXS = 1;
     reg_G3_TEXCOORD = 0x1000000;
-    reg_G3_VTX_XY = v16 | 0xf000;
+    reg_G3_VTX_XY = packedNextCoord | 0xf000;
     reg_G3_TEXCOORD = 0x1000100;
-    reg_G3_VTX_XY = v16;
+    reg_G3_VTX_XY = packedNextCoord;
     reg_G3_TEXCOORD = 0x100;
     reg_G3_VTX_XY = coordPlusOne << 16;
     reg_G3_TEXCOORD = 0;
@@ -102,9 +102,9 @@ void Unk0217472cA::DrawWaveQuads(s32 amplitude) {
     func_ov059_021727e0_inline(&mTextureParams[3]);
     reg_G3_BEGIN_VTXS = 1;
     reg_G3_TEXCOORD = 0x1000000;
-    reg_G3_VTX_XY = v16;
+    reg_G3_VTX_XY = packedNextCoord;
     reg_G3_TEXCOORD = 0x1000100;
-    reg_G3_VTX_XY = v16 | 0x1000;
+    reg_G3_VTX_XY = packedNextCoord | 0x1000;
     reg_G3_TEXCOORD = 0x100;
     reg_G3_VTX_XY = coordPlusOne << 16 | 0x1000;
     reg_G3_TEXCOORD = 0;

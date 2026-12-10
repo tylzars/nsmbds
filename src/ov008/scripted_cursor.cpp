@@ -145,12 +145,13 @@ s32 ScriptedCursor::TryInitOnCreate() {
     mScriptIndex = creationParams.mUnk_00;
     mScriptPairPtr = gCurrentScriptPairs[mScriptIndex];
     mIsAnimationReversed = 0;
-    s32 v3 = 0x1000;
+    s32 playbackSpeed = 0x1000;
     if ((mScriptPairPtr[1] & 0x10) != 0) {
         mIsAnimationReversed = 1;
-        v3 = -v3;
+        playbackSpeed = -playbackSpeed;
     }
-    mPlayerCursorNsbmdAndMoveNsbca.StartAnimation(gCurrentPaths[mScriptPairPtr[0]].mAnimationIndex, 0x40000000, v3, 0);
+    mPlayerCursorNsbmdAndMoveNsbca.StartAnimation(gCurrentPaths[mScriptPairPtr[0]].mAnimationIndex, 0x40000000,
+                                                  playbackSpeed, 0);
     mPlayerCursorNsbmdAndMoveNsbca.mRenderObject.mFlag = mPlayerCursorNsbmdAndMoveNsbca.mRenderObject.mFlag | 4;
     if (mIsAnimationReversed != 0) {
         mPlayerCursorNsbmdAndMoveNsbca.mFrameIndexCounter.mFramePosition =
@@ -335,12 +336,13 @@ void ScriptedCursor::AdvanceFollowPath() {
         return;
     }
     mIsAnimationReversed = 0;
-    s32 v6 = 0x1000;
+    s32 playbackSpeed = 0x1000;
     if ((mScriptPairPtr[1] & 0x10) != 0) {
         mIsAnimationReversed = 1;
-        v6 = -v6;
+        playbackSpeed = -playbackSpeed;
     }
-    mPlayerCursorNsbmdAndMoveNsbca.StartAnimation(gCurrentPaths[mScriptPairPtr[0]].mAnimationIndex, 0x40000000, v6, 0);
+    mPlayerCursorNsbmdAndMoveNsbca.StartAnimation(gCurrentPaths[mScriptPairPtr[0]].mAnimationIndex, 0x40000000,
+                                                  playbackSpeed, 0);
     if (mIsAnimationReversed != 0) {
         mPlayerCursorNsbmdAndMoveNsbca.mFrameIndexCounter.mFramePosition =
             mPlayerCursorNsbmdAndMoveNsbca.mFrameIndexCounter.GetFrameCount() << 12;

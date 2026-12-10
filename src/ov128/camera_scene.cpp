@@ -77,11 +77,11 @@ void CameraScene::SetupBanksAndLoadObjFiles() {
     reg_G3_LIGHT_COLOR = 0x40007fff;
 }
 
-void CameraScene::ProcessCreateResult(s32 a) {
-    if (a == 2) {
+void CameraScene::ProcessCreateResult(s32 createResult) {
+    if (createResult == 2) {
         mEmitterManagers.InitEmitterManagers(0);
     }
-    ValueTableScene::ProcessCreateResult(a);
+    ValueTableScene::ProcessCreateResult(createResult);
 }
 
 BOOL CameraScene::TryPassExecuteGate() {
@@ -102,12 +102,12 @@ s32 CameraScene::TryPassDrawGate() {
     return 1;
 }
 
-void CameraScene::ProcessDeleteResult(s32 a) {
-    if (a == 2) {
+void CameraScene::ProcessDeleteResult(s32 deleteResult) {
+    if (deleteResult == 2) {
         NNS_G3dGlbLightVector(0, 0, -2896, -2896);
         NNS_G3dGlbLightColor(0, 0x7fff);
     }
-    ValueTableScene::ProcessDeleteResult(a);
+    ValueTableScene::ProcessDeleteResult(deleteResult);
 }
 
 s32 CameraScene::GetScreenMode() {

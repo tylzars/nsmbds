@@ -442,15 +442,15 @@ void TileMapView::SetupRectRecordScroll(s32 slot) {
     }
 }
 
-void TileMapView::ResetSlot(Vector *position, s32 slot, BOOL d) {
-    Vector v;
+void TileMapView::ResetSlot(Vector *position, s32 slot, BOOL isInitOnCreate) {
+    Vector zeroVelocity;
     u32 rectId;
     u32 bg1BackgroundId;
     u16 g;
     u32 bg3BackgroundId;
-    u32 j;
+    u32 followRecordId;
     s32 k;
-    Unk0201f340 *p;
+    Unk0201f340 *followRecord;
     u8 q;
     BoundsRect *t;
     Unk020bbbdcH *slotView;
@@ -516,7 +516,7 @@ void TileMapView::ResetSlot(Vector *position, s32 slot, BOOL d) {
     mScrollCatchUps[slot].mVerticalGap = 0;
     mScrollCatchUps[slot].mHorizontalState = 0;
     mScrollCatchUps[slot].mVerticalState = 0;
-    if (d != 0 && data_02085a5c != 0) {
+    if (isInitOnCreate != 0 && data_02085a5c != 0) {
         mHorizontalLead[slot] = 0x20000;
         mHorizontalLeadPixels[slot] = 0x20;
     } else {
@@ -586,7 +586,7 @@ void TileMapView::ResetSlot(Vector *position, s32 slot, BOOL d) {
     t->mHalfWidth = 0;
     t->mHalfHeight = 0x1000;
     mFollowOffsetOverride[slot] = 0;
-    if (slot == gOwnParticipantIndex || d != 0) {
+    if (slot == gOwnParticipantIndex || isInitOnCreate != 0) {
         gDisplayLayerMask = 23;
         reg_G2_BG0CNT = reg_G2_BG0CNT & ~3;
         reg_G2_BG1CNT = (reg_G2_BG1CNT & ~3) | 3;
@@ -599,33 +599,33 @@ void TileMapView::ResetSlot(Vector *position, s32 slot, BOOL d) {
     }
     rectId = gSlotEntries[slot]->mContainingRectId;
     mRegionIndex[slot] = rectId;
-    p = func_0201f340(FindRectById(rectId, NULL)->mFollowRecordId);
-    if (p->mUnk_12 != 15) {
+    followRecord = func_0201f340(FindRectById(rectId, NULL)->mFollowRecordId);
+    if (followRecord->mUnk_12 != 15) {
         mVerticalFollows[slot].mMinVerticalTarget =
-            -0xc0000 - gSlotRectTopBottomNegatedFixed[slot][1] - (p->mUnk_12 << 16);
+            -0xc0000 - gSlotRectTopBottomNegatedFixed[slot][1] - (followRecord->mUnk_12 << 16);
     }
     bg1BackgroundId = GetRectBg1BackgroundId(rectId);
-    u16 u = GetBg1EntryOrFirst(bg1BackgroundId)->mHorizontalMode;
-    mBg1Layers[slot].mHorizontalMode = u;
+    u16 horizontalMode = GetBg1EntryOrFirst(bg1BackgroundId)->mHorizontalMode;
+    mBg1Layers[slot].mHorizontalMode = horizontalMode;
     mBg1Layers[slot].mVerticalMode = GetBg1EntryOrFirst(bg1BackgroundId)->mVerticalMode;
     bg3BackgroundId = GetRectBg3BackgroundId(rectId);
-    u = GetBg3EntryOrFirst(bg3BackgroundId)->mHorizontalMode;
-    mBg3Layers[slot].mHorizontalMode = u;
+    horizontalMode = GetBg3EntryOrFirst(bg3BackgroundId)->mHorizontalMode;
+    mBg3Layers[slot].mHorizontalMode = horizontalMode;
     gSurfaceHeights[slot] = 0xff000000;
     data_ov000_020cadac[slot] = 0xff000000;
     g = GetBg3EntryOrFirst(bg3BackgroundId)->mScreenIndex;
-    if ((slot == gOwnParticipantIndex || d != 0) && g != 0xffff) {
+    if ((slot == gOwnParticipantIndex || isInitOnCreate != 0) && g != 0xffff) {
         if (gBg3ScreenResetHandlers[(u8) g] != 0) {
             (this->*gBg3ScreenResetHandlers[(u8) g])(bg3BackgroundId);
         }
     }
-    j = GetRectFollowRecordId(rectId);
-    k = func_0201f340(j)->mUnk_00;
+    followRecordId = GetRectFollowRecordId(rectId);
+    k = func_0201f340(followRecordId)->mUnk_00;
     mVerticalFollows[slot].mTopFollowTarget = k << 12;
-    k = func_0201f340(j)->mUnk_04 << 12;
+    k = func_0201f340(followRecordId)->mUnk_04 << 12;
     mVerticalFollows[slot].mBottomFollowTarget = k;
-    mVerticalFollows[slot].mTopAlternateFollowTarget = func_0201f340(j)->mUnk_08 << 12;
-    mVerticalFollows[slot].mBottomAlternateFollowTarget = func_0201f340(j)->mUnk_0c << 12;
+    mVerticalFollows[slot].mTopAlternateFollowTarget = func_0201f340(followRecordId)->mUnk_08 << 12;
+    mVerticalFollows[slot].mBottomAlternateFollowTarget = func_0201f340(followRecordId)->mUnk_0c << 12;
     mVerticalFollows[slot].mTopFollowOffset = mVerticalFollows[slot].mTopFollowTarget;
     mVerticalFollows[slot].mBottomFollowOffset = mVerticalFollows[slot].mBottomFollowTarget;
     k = gSlotRectLeftRightFixed[slot][1] - gSlotRectLeftRightFixed[slot][0];
@@ -639,9 +639,9 @@ void TileMapView::ResetSlot(Vector *position, s32 slot, BOOL d) {
         ResetBg3Layer(slot);
     }
     gDispcntLayerBits = gDisplayLayerMask;
-    v.x = 0;
-    v.y = 0;
-    v.z = 0;
+    zeroVelocity.x = 0;
+    zeroVelocity.y = 0;
+    zeroVelocity.z = 0;
     RefreshViewMatrix(slot);
     RefreshViewSize(slot);
     gSlotTopBounds[slot] = -gSlotRectTopBottomNegatedFixed[slot][0];
@@ -657,7 +657,7 @@ void TileMapView::ResetSlot(Vector *position, s32 slot, BOOL d) {
     UpdateScrollBounds((s16) (position->x >> 12), (s16) - (position->y >> 12), slot, 1);
     SetupRectRecordScroll(slot);
     q = slot;
-    UpdateSlotScroll(position, &v, q);
+    UpdateSlotScroll(position, &zeroVelocity, q);
     RefreshViewCenter(position, q);
     mUnk_534[slot] = 0;
     mUnk_53c[slot] = 0;
@@ -792,7 +792,7 @@ s32 TileMapViewProcess::TryInitOnCreate() {
         position.x = entryPosition->x;
         position.y = entryPosition->y;
         position.z = entryPosition->z;
-        ResetSlot(&position, i, 1);
+        ResetSlot(&position, i, TRUE);
     }
     return 1;
 }

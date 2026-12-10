@@ -4,15 +4,15 @@
 #include "code_01ffc968.h"
 #include "main/code_020a0edc.h"
 
-BOOL func_0200c7d4(OamSourceEntry *sourceEntry, s32 offsetX, s32 offsetY, s32 flags, u8 e, u8 listRecordIndex,
+BOOL func_0200c7d4(OamSourceEntry *sourceEntry, s32 offsetX, s32 offsetY, s32 flags, u8 addend, u8 listRecordIndex,
                    s32 *scale, s32 matrixIndex, s32 angle, RotationCenter *rotationCenter, u8 singleEntryBits) {
     s32 x;
     u8 k;
     u32 sizeTableIndex;
-    s32 v1;
+    s32 sine;
     u8 n;
     s32 y;
-    s32 v2;
+    s32 cosine;
     OamSourceEntry outputEntry;
     s32 width;
     s16 entryX;
@@ -21,17 +21,17 @@ BOOL func_0200c7d4(OamSourceEntry *sourceEntry, s32 offsetX, s32 offsetY, s32 fl
     k = (flags & 0x30) >> 4;
     n = (flags & 0xc0) >> 6;
     PlaneVector inverseScale;
-    v1 = data_02080304[(angle >> 4) * 2];
-    v2 = data_02080304[(angle >> 4) * 2 + 1];
+    sine = data_02080304[(angle >> 4) * 2];
+    cosine = data_02080304[(angle >> 4) * 2 + 1];
     if (matrixIndex < 0) {
         if (gMainMatrixRecordCount >= 128) {
             return FALSE;
         }
         s32 scaledValues[4];
-        scaledValues[0] = (((s64) v2 * scale[0]) + 0x800) >> 12;
-        scaledValues[1] = (((s64) v1 * scale[0]) + 0x800) >> 12;
-        scaledValues[2] = (((s64) -v1 * scale[3]) + 0x800) >> 12;
-        scaledValues[3] = (((s64) v2 * scale[3]) + 0x800) >> 12;
+        scaledValues[0] = (((s64) cosine * scale[0]) + 0x800) >> 12;
+        scaledValues[1] = (((s64) sine * scale[0]) + 0x800) >> 12;
+        scaledValues[2] = (((s64) -sine * scale[3]) + 0x800) >> 12;
+        scaledValues[3] = (((s64) cosine * scale[3]) + 0x800) >> 12;
         entryMatrixIndex = gMainMatrixRecordCount / 4;
         Unk02087fe0 *matrixRecords = &gMainOamRecords[gMainMatrixRecordCount];
         matrixRecords[0].mMatrixValue = scaledValues[0] >> 4;
@@ -79,13 +79,13 @@ BOOL func_0200c7d4(OamSourceEntry *sourceEntry, s32 offsetX, s32 offsetY, s32 fl
                 s16 y0 = rotationCenter->mCenterY;
                 x -= x0;
                 y -= y0;
-                s32 yTimesV2 = func_0200b8c8_inline(y, v2);
-                s32 xTimesV1 = func_0200b8c8_inline(x, v1);
-                s32 xTimesV2 = func_0200b8c8_inline(x, v2);
-                s32 yTimesV1 = func_0200b8c8_inline(y, v1);
-                x = xTimesV2 - yTimesV1;
+                s32 yTimesCosine = func_0200b8c8_inline(y, cosine);
+                s32 xTimesSine = func_0200b8c8_inline(x, sine);
+                s32 xTimesCosine = func_0200b8c8_inline(x, cosine);
+                s32 yTimesSine = func_0200b8c8_inline(y, sine);
+                x = xTimesCosine - yTimesSine;
                 x += x0;
-                y = xTimesV1 + yTimesV2;
+                y = xTimesSine + yTimesCosine;
                 y += y0;
             }
             x -= width;
@@ -98,7 +98,7 @@ BOOL func_0200c7d4(OamSourceEntry *sourceEntry, s32 offsetX, s32 offsetY, s32 fl
                 outputEntry.mX = x;
                 outputEntry.mY = y;
                 outputEntry.mA = entryMatrixIndex;
-                outputEntry.mL = e + sourceEntry->mL;
+                outputEntry.mL = addend + sourceEntry->mL;
                 outputEntry.mP = k;
                 outputEntry.mM = n;
                 if (flags & 8) {

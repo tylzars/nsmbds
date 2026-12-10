@@ -168,16 +168,16 @@ BOOL ResolveWBenContact(Collider *collider, Collider *b) {
     return func_ov117_0218dc30_inline2(collider);
 }
 
-BOOL WBen::SetCurrentFunc(WBenFn newFunc, s32 b) {
+BOOL WBen::SetCurrentFunc(WBenFn newFunc, s32 funcArgument) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
             mCurrentFuncStep = -1;
-            (this->*mCurrentFunc)(b);
+            (this->*mCurrentFunc)(funcArgument);
         }
         mCurrentFunc = newFunc;
         if (mCurrentFunc != 0) {
             mCurrentFuncStep = 0;
-            (this->*mCurrentFunc)(b);
+            (this->*mCurrentFunc)(funcArgument);
         }
     }
     return TRUE;

@@ -26,21 +26,21 @@ BOOL ObjBellows::TryCreateModelsOrLocateTexture() {
     return mObjBellowsNsbmd.InitModelRenderObject(FindSlotFileData(FILE_ENEMY_OBJ_BELLOWS_NSBMD), 0, 0) != 0;
 }
 
-BOOL ObjBellows::SetCurrentFunc(ObjBellowsFn newFunc, s32 b) {
+BOOL ObjBellows::SetCurrentFunc(ObjBellowsFn newFunc, s32 funcArgument) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
             mCurrentFuncStep = -1;
-            (this->*mCurrentFunc)(b);
+            (this->*mCurrentFunc)(funcArgument);
         }
         mCurrentFunc = newFunc;
         mCurrentFuncStep = 0;
-        (this->*mCurrentFunc)(b);
+        (this->*mCurrentFunc)(funcArgument);
     }
     return TRUE;
 }
 
-void ObjBellows::AdvanceCurrentFunc(s32 a) {
-    (this->*mCurrentFunc)(a);
+void ObjBellows::AdvanceCurrentFunc(s32 funcArgument) {
+    (this->*mCurrentFunc)(funcArgument);
 }
 
 s32 ObjBellows::UpdateContactLevel() {

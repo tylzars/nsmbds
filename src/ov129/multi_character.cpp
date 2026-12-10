@@ -427,13 +427,13 @@ void MultiCharacter::AdvanceFallingMove() {
     s32 playerIndex = mPlayerIndex;
     if (IsTouchPressed(playerIndex)) {
         s32 touchColumn = gTouchRecords[playerIndex].mX;
-        s32 v7 = mScreenPosY - 32;
+        s32 offsetScreenLine = mScreenPosY - 32;
         s32 screenLine = mScreenPosY;
         s32 columnDelta = mScreenPosX - touchColumn;
         s32 touchLine = gTouchRecords[playerIndex].mY;
         s32 columnDistance = (columnDelta < 0) ? -columnDelta : columnDelta;
         if (columnDistance < 24) {
-            s32 lineDistance = v7 - touchLine;
+            s32 lineDistance = offsetScreenLine - touchLine;
             if (lineDistance < 0) {
                 lineDistance = -lineDistance;
             }
@@ -449,8 +449,8 @@ void MultiCharacter::AdvanceFallingMove() {
                 mModelAndAnimation.StartAnm(*gCharacterAnmTable[mAnimationIndex], 0, 0x40000000, 2048, 0);
                 mModelAndAnimation.mFrameIndexCounter.mFramePosition = 0;
                 {
-                    Vector v7(mPos.x, mPos.y, mPos.z);
-                    CreateEmitterAt(0, &v7);
+                    Vector emitterPos(mPos.x, mPos.y, mPos.z);
+                    CreateEmitterAt(0, &emitterPos);
                 }
                 if (mPlayerIndex == gOwnParticipantIndex) {
                     HideLocalCharacterIndicator();
@@ -845,11 +845,11 @@ void AdvanceCharactersAndContacts(void) {
                                 func_ov000_020a0aac_inline(gCharacters[i].mVelocity, direction);
                                 SubtractVectorInPlace(&gCharacters[j].mVelocity, direction);
                                 if (direction.y > 2048) {
-                                    Vector *v9 = &gCharacters[j].mPos;
-                                    MultiCharacter *v10 = &gCharacters[i];
-                                    v10->mContactPos.x = v9->x;
-                                    v10->mContactPos.y = v9->y;
-                                    v10->mContactPos.z = v9->z;
+                                    Vector *lowerPos = &gCharacters[j].mPos;
+                                    MultiCharacter *upperCharacter = &gCharacters[i];
+                                    upperCharacter->mContactPos.x = lowerPos->x;
+                                    upperCharacter->mContactPos.y = lowerPos->y;
+                                    upperCharacter->mContactPos.z = lowerPos->z;
                                     gCharacters[i].mRequestCode = CONTACT_TARGET_REQUEST_CODE_REQUESTED_LAUNCH;
                                     gCharacters[j].mRequestCode = CONTACT_TARGET_REQUEST_CODE_HURT_IN_PLACE;
                                     if (gContactCallback != NULL) {
@@ -866,11 +866,11 @@ void AdvanceCharactersAndContacts(void) {
                                     }
                                     gCharacters[j].mVelocity.y = lowerVelocityY;
                                 } else if (direction.y < -2048) {
-                                    Vector *v11 = &gCharacters[i].mPos;
-                                    MultiCharacter *v12 = &gCharacters[j];
-                                    v12->mContactPos.x = v11->x;
-                                    v12->mContactPos.y = v11->y;
-                                    v12->mContactPos.z = v11->z;
+                                    Vector *lowerPos = &gCharacters[i].mPos;
+                                    MultiCharacter *upperCharacter = &gCharacters[j];
+                                    upperCharacter->mContactPos.x = lowerPos->x;
+                                    upperCharacter->mContactPos.y = lowerPos->y;
+                                    upperCharacter->mContactPos.z = lowerPos->z;
                                     gCharacters[j].mRequestCode = CONTACT_TARGET_REQUEST_CODE_REQUESTED_LAUNCH;
                                     gCharacters[i].mRequestCode = CONTACT_TARGET_REQUEST_CODE_HURT_IN_PLACE;
                                     if (gContactCallback != NULL) {

@@ -1169,40 +1169,40 @@ void WorldMapScene::DrawEntries() {
         }
         PlaneVector scale = *selectedScale;
         s32 shiftedScaleDeficit = worldIndex != gTouchedWorldIndex ? 0 : (0x1000 - gScaleWave.mScaleFactor) << 4;
-        u8 d = 0;
+        u8 worldAddend = 0;
         s32 drawOffset = shiftedScaleDeficit >> 12;
         if ((u16) (gSaveCache.mWorldFlags.mWords[worldIndex] & 0x40) != 0) {
             switch (worldIndex) {
                 case 0:
                 case 7:
-                    d = 0xfd;
+                    worldAddend = 0xfd;
                     break;
                 case 1:
                 case 5:
-                    d = 0xfc;
+                    worldAddend = 0xfc;
                     break;
                 case 2:
                 case 3:
-                    d = 0xfe;
+                    worldAddend = 0xfe;
                     break;
                 case 4:
                 case 6:
-                    d = 0xff;
+                    worldAddend = 0xff;
                     break;
             }
         }
         AddOamEntriesForLayoutEntry(&(mEntries + 0x25)[worldIndex], NULL, 1, &scale, 0,
-                                    drawOffset - gSubBgScrollHorizontal, drawOffset, d, 0x10);
+                                    drawOffset - gSubBgScrollHorizontal, drawOffset, worldAddend, 0x10);
     }
     for (s32 flagIndex = 0; flagIndex < 9; flagIndex++) {
-        u8 f;
+        u8 flagAddend;
         if ((gSaveCache.mProgressFlags & gProgressFlagMasks[flagIndex]) != 0) {
-            f = 0xff;
+            flagAddend = 0xff;
         } else {
-            f = 0;
+            flagAddend = 0;
         }
-        AddOamEntriesForLayoutEntry(&(mEntries + 0x1c)[flagIndex], NULL, 1, NULL, 0, -gSubBgScrollHorizontal, 0, f,
-                                    0x10);
+        AddOamEntriesForLayoutEntry(&(mEntries + 0x1c)[flagIndex], NULL, 1, NULL, 0, -gSubBgScrollHorizontal, 0,
+                                    flagAddend, 0x10);
     }
     s32 isAnyLaterWorldFlagged = 0;
     for (i = 1; i <= 7; i++) {
@@ -1446,8 +1446,8 @@ s32 WorldMapScene::TryInitOnCreate() {
             gSaveCache.mRoamingEntries.mEntries[(u8) worldIndex][i][1] = gCurrentRoamingEntries[i][1];
         }
     }
-    s32 e = creationValue & 0x800;
-    if (e != 0) {
+    s32 creationFlagBit = creationValue & 0x800;
+    if (creationFlagBit != 0) {
         if (gTargetWorldIndex == gSaveCache.mLastWorldIndex) {
             gSaveCache.mCourseIndex = gSaveCache.mLastCourseIndex;
         } else {
@@ -1637,7 +1637,7 @@ s32 WorldMapScene::TryInitOnCreate() {
     gCameraObject = (WorldObject *) CreateChildOrNullIfEndRequested(PROCESS_KIND_WORLD_MAP_CAMERA, this, 0, 0);
     gWorldMap = (WorldMap *) CreateWithStartValues(PROCESS_KIND_WORLD_MAP, worldIndex, NULL, NULL, NULL, NULL);
     CreateChildOrNullIfEndRequested(PROCESS_KIND_NODE_MARKER_PROCESS, this, 0, 0);
-    if (e == 0) {
+    if (creationFlagBit == 0) {
         func_0204dad8(gCharacterIndex);
         ResetHeapLoadSeqListAndGroupZero(gWorldMapSeqIds);
     } else {
@@ -1741,17 +1741,17 @@ s32 WorldMapScene::DrawObject() {
         } while (j < 3);
     }
     if (gDisplayedValueDrawMode != 0) {
-        s32 l;
+        s32 valueEntryIdx;
         void *valueEntries;
         if ((gSaveCache.mProgressFlags & SLOT_SAVE_PROGRESS_FLAG_SKIP_DISPLAYED_VALUE_COUNT) != 0) {
-            l = 12;
+            valueEntryIdx = 12;
             valueEntries = data_ov054_0216e9fc;
         } else if (mDisplayedValue < 100) {
             valueEntries = &gWorldMapValueTwoDigitEntries;
-            l = 6;
+            valueEntryIdx = 6;
         } else {
             valueEntries = &gWorldMapValueThreeDigitEntries;
-            l = 6;
+            valueEntryIdx = 6;
         }
         if (gDisplayedValueDrawMode == 2) {
             s32 scaleValue = gDisplayedValueScale;
@@ -1763,9 +1763,9 @@ s32 WorldMapScene::DrawObject() {
             mDrawScale.mY = scaleValue;
         }
         if (mDrawScale.mX != 0) {
-            AddMainOamEntriesAtEntryPos(l, valueEntries, 0, 0, 0, (s32) &mDrawScale, 0, NULL, 0, 0, 0);
+            AddMainOamEntriesAtEntryPos(valueEntryIdx, valueEntries, 0, 0, 0, (s32) &mDrawScale, 0, NULL, 0, 0, 0);
         }
-        if (l == 6) {
+        if (valueEntryIdx == 6) {
             s16 angleOffset = mScaleAngle - 0xe434;
             if (angleOffset < 0) {
                 angleOffset = -angleOffset;
@@ -1787,22 +1787,22 @@ s32 WorldMapScene::DrawObject() {
     }
     AddMainOamEntriesAtEntryPos(7, data_ov054_0216e974, 0, 0, 0, 0, 0, NULL, 0, 0, 0);
     if (gStuckWatchEnabled != 0) {
-        u8 p;
+        u8 stuckWatchAddend;
         if (func_0201ed0c(gCurrentNodes[gSaveCache.mCourseIndex].mFlatItemIndex) != 0 &&
             (u8) (gSaveCache.mFirstEntryFlags.mFlagsByEntry[worldIndex][courseIndex] & 0x80) != 0) {
-            p = 0;
+            stuckWatchAddend = 0;
         } else {
-            p = 8;
+            stuckWatchAddend = 8;
         }
-        AddMainOamEntriesAtEntryPos(11, &data_ov054_0216e754, 0, p, 0, 0, 0, NULL, 0, 0, 0);
+        AddMainOamEntriesAtEntryPos(11, &data_ov054_0216e754, 0, stuckWatchAddend, 0, 0, 0, NULL, 0, 0, 0);
     }
     DrawSelectionState();
     return 1;
 }
 
-void WorldMapScene::ProcessExecuteResult(s32 a) {
+void WorldMapScene::ProcessExecuteResult(s32 executeResult) {
     gScaleWave.AdvanceWave();
-    ScreenTransitionProcess::ProcessExecuteResult(a);
+    ScreenTransitionProcess::ProcessExecuteResult(executeResult);
 }
 
 s32 WorldMapScene::AdvanceOnExecute() {

@@ -226,12 +226,12 @@ void RequestSecondStageFromFirst(void) {
     OS_UnlockMutex((struct OSMutex *) &gMutexHolder);
 }
 
-void RequestStage(u32 a) {
+void RequestStage(u32 stage) {
     if (!ConnectionMB_IsMultiBootChild()) {
         return;
     }
     if ((u8) (gConnectionState + 250) <= 1) {
-        gRequestedStage = a;
+        gRequestedStage = stage;
     }
 }
 
@@ -399,7 +399,7 @@ void UploadObjPltt(u32 a, u32 paletteIndex, u32 isSubDisplay) {
     }
 }
 
-void DrawLinkLevelTiles(u32 tileIndex, u32 b, u8 isSubDisplay) {
+void DrawLinkLevelTiles(u32 tileIndex, u32 paletteIndex, u8 isSubDisplay) {
     u32 linkLevel;
 
     if (!(gConnectionInitBits & 2)) {
@@ -419,7 +419,7 @@ void DrawLinkLevelTiles(u32 tileIndex, u32 b, u8 isSubDisplay) {
     linkLevel = GetLinkLevel();
     UploadObjTilePair(isSubDisplay ? HW_DB_OBJ_VRAM : OBJ_VRAM_PTR, gLinkLevelTiles[linkLevel][0],
                       gLinkLevelTiles[linkLevel][1], tileIndex, isSubDisplay);
-    gLinkLevelOamCallback(tileIndex, b);
+    gLinkLevelOamCallback(tileIndex, paletteIndex);
 }
 
 u32 GetParticipantDownBits(u32 participantIndex) {
