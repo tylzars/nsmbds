@@ -4,7 +4,6 @@
 #include "ov129/unk_types.h"
 #include "ov130/code_02124a70_ov130.h"
 
-extern FrameSequenceTable data_ov129_0211e678[];
 extern FrameSequenceTable data_ov129_0211e878;
 extern const Vec3 gMissileScale;
 

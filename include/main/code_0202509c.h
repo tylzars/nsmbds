@@ -4,7 +4,6 @@
 
 class UnkStruct_0203d330;
 
-extern u16 data_ov130_02137de4;
 
 void InitTextRendering(void);
 

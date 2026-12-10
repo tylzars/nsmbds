@@ -193,13 +193,11 @@ extern s32 gActiveFloaterCount;
 
 extern s16 gSecondTextIndex;
 
-extern u16 data_ov130_02137de4;
 
 extern s16 gPickedTableIndex;
 
 extern s16 gFirstTextIndex;
 
-extern u8 data_ov130_021395e0;
 
 extern u8 data_ov130_0213ace0;
 

@@ -17,6 +17,7 @@
 #include "autoload_3/data_0208b584.h"
 #include "main/code_02025f50.h"
 #include "main/unk_types.h"
+#include "ov130/code_021226e0_ov130.h"
 
 u8 data_0203d2ac = 1;
 u16 gRequestedObjectId = 0x181;

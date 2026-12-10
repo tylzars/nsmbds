@@ -196,7 +196,7 @@ extern s32 data_ov129_0211e5fc[];
 extern s32 data_ov129_0211e650[];
 extern s32 data_ov129_0211e658[];
 extern s32 data_ov129_0211e668[];
-extern FrameSequenceTable data_ov129_0211e678[];
+extern FrameSequenceTable data_ov129_0211e678[2];
 extern s32 data_ov129_0211e688[];
 extern s32 data_ov129_0211e6a0[];
 extern s32 data_ov129_0211e6b8[];

@@ -419,10 +419,10 @@ data_0208b614 kind:bss addr:0x0208b614
 gRequestedObjectArgument kind:bss addr:0x0208b618
 data_0208b61c kind:bss addr:0x0208b61c
 gEndResetHook kind:bss addr:0x0208b620
-@1421 kind:bss addr:0x0208b628 local
-@1422 kind:bss addr:0x0208b634 local
+@1496 kind:bss addr:0x0208b628 local
+@1497 kind:bss addr:0x0208b634 local
 gEndFade kind:bss addr:0x0208b640
-@1423 kind:bss addr:0x0208b64c local
+@1498 kind:bss addr:0x0208b64c local
 gObjectFade kind:bss(size=0x10) addr:0x0208b658
 data_0208b668 kind:bss addr:0x0208b668
 data_0208b66c kind:bss addr:0x0208b66c

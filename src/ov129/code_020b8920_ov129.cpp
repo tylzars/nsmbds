@@ -23,6 +23,7 @@
 #include "code_02061ac4.h"
 #include "code_0206320c.h"
 #include "code_02067258.h"
+#include "ov130/code_021226e0_ov130.h"
 
 static inline s32 func_ov129_020b9018_inline(s32 k) {
     s32 r = 3;

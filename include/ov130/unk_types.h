@@ -1148,7 +1148,6 @@ extern const u16 gTitleButtonImageIndices[2];
 
 extern const s16 gTitleButtonStartPositions[2][2];
 
-extern u16 data_ov130_02137de4;
 
 extern char *gMenuEntryLabels[];
 

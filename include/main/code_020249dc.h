@@ -12,7 +12,6 @@ struct SoundEntryPool;
 extern UnkStruct_02023920 gObjectFade;
 extern UnkStruct_02023a8c gEndFade;
 extern EndResetHook gEndResetHook;
-extern u8 data_ov130_021395e0;
 extern SoundEntryPool gSoundEntryPool;
 extern u8 data_0203d2ac;
 

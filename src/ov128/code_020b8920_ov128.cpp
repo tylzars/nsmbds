@@ -31,6 +31,7 @@
 #include "code_02066e98.h"
 #include "code_02067258.h"
 #include "main/code_0200a3d0.h"
+#include "ov130/code_021226e0_ov130.h"
 
 ValueTableScene *gLiveObject;
 s32 gScaleCycleRemaining;
