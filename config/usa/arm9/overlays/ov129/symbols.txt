@@ -1962,9 +1962,9 @@ gInitialDieOrder kind:data(word[5]) addr:0x021155c4
 gSuitOrderBySuit kind:data(any) addr:0x021155d8
 gOtherStartPosYByPlayerCount kind:data(any) addr:0x021155e0
 gOtherSpacingYByPlayerCount kind:data(word[3]) addr:0x021155ec
-data_ov129_021155f8 kind:data(any) addr:0x021155f8
-data_ov129_02115608 kind:data(any) addr:0x02115608
-data_ov129_02115618 kind:data(word[4]) addr:0x02115618
+gRankTimerTopFlagsInitial kind:data(any) addr:0x021155f8
+gWinnerFlagsInitial kind:data(any) addr:0x02115608
+gRankMessageTopFlagsInitial kind:data(word[4]) addr:0x02115618
 gMultiActorCycleImages kind:data(any) addr:0x02115628
 gMultiActorCycleFrameCounts kind:data(any) addr:0x0211562c
 gMultiSpinnerVelocityChoicesX kind:data(any) addr:0x02115630
@@ -2397,12 +2397,12 @@ data_ov129_02119428 kind:data(any) addr:0x02119428
 gFirstSetMovingImageIndices kind:data(any) addr:0x021194a8
 gSecondSetMovingImageIndices kind:data(any) addr:0x021194ac
 gBallMovingImageFrameCounts kind:data(any) addr:0x021194b0
-data_ov129_021194b4 kind:data(any) addr:0x021194b4
-data_ov129_021194b8 kind:data(any) addr:0x021194b8
-data_ov129_021194bc kind:data(any) addr:0x021194bc
-data_ov129_021194c0 kind:data(any) addr:0x021194c0
-data_ov129_021194c4 kind:data(any) addr:0x021194c4
-data_ov129_021194c8 kind:data(any) addr:0x021194c8
+gBallImageFrameCountsOfGroup1 kind:data(any) addr:0x021194b4
+gSecondSetImageIndicesOfGroup1 kind:data(any) addr:0x021194b8
+gFirstSetImageIndicesOfGroup2 kind:data(any) addr:0x021194bc
+gSecondSetImageIndicesOfGroup2 kind:data(any) addr:0x021194c0
+gFirstSetImageIndicesOfGroup1 kind:data(any) addr:0x021194c4
+gBallImageFrameCountsOfGroup2 kind:data(any) addr:0x021194c8
 gBallImageCountByGroup kind:data(any) addr:0x021194cc
 gBallRemovalImageFrameCounts kind:data(any) addr:0x021194d4
 gFirstSetRemovalImageIndices kind:data(any) addr:0x021194dc
@@ -2780,7 +2780,7 @@ data_ov129_0211acf8 kind:data(any) addr:0x0211acf8
 data_ov129_0211ad08 kind:data(any) addr:0x0211ad08
 data_ov129_0211ad18 kind:data(any) addr:0x0211ad18
 data_ov129_0211ad28 kind:data(any) addr:0x0211ad28
-data_ov129_0211ad38 kind:data(any) addr:0x0211ad38
+gMultiPatternCellsOfIndex0 kind:data(any) addr:0x0211ad38
 gMultiParticleEntry3 kind:data(any) addr:0x0211ad48
 gMultiParticleEntry6 kind:data(any) addr:0x0211ad58
 gMultiGridSceneRecord kind:data(any) addr:0x0211ad68
@@ -3006,7 +3006,7 @@ data_ov129_0211bc2c kind:data(any) addr:0x0211bc2c
 gMultiEntryLists kind:data(word[31]) addr:0x0211bc44
 gMultiLivesIndicatorEntry kind:data(any) addr:0x0211bcc0
 gMultiLivesIndicatorEntries kind:data(any) addr:0x0211bcc4
-data_ov129_0211bccc kind:data(any) addr:0x0211bccc
+gIconEntryLists kind:data(any) addr:0x0211bccc
 gIconEvenEntries kind:data(any) addr:0x0211bcd4
 gIconOddEntries kind:data(word[8]) addr:0x0211bcf4
 gRiseSwayMarkerEntry3 kind:data(any) addr:0x0211bd14
@@ -3173,7 +3173,7 @@ data_ov129_0211e1ac kind:data(any) addr:0x0211e1ac
 gKind1PieceTouchedCycle7Entries kind:data(any) addr:0x0211e29c
 data_ov129_0211e38c kind:data(any) addr:0x0211e38c
 gKind1PieceTouchedCycle4Entries kind:data(word[60]) addr:0x0211e47c
-data_ov129_0211e56c kind:data(any) addr:0x0211e56c
+gStartPosEntryPointer kind:data(any) addr:0x0211e56c
 gStartPosEntry kind:data(any) addr:0x0211e570
 gDrifterImage4 kind:data(any) addr:0x0211e578
 gDrifterImage3 kind:data(any) addr:0x0211e580
@@ -3188,7 +3188,7 @@ gDecorKind0To2Image kind:data(any) addr:0x0211e64c
 gDecorKind0To2Entries kind:data(any) addr:0x0211e650
 gSecondSequenceTableFrame5Image kind:data(any) addr:0x0211e658
 gFirstSequenceTableFrame5Image kind:data(any) addr:0x0211e668
-data_ov129_0211e678 kind:data(any) addr:0x0211e678
+gFirstAndSecondSequenceTables kind:data(any) addr:0x0211e678
 gFirstSequenceTableFrame4Image kind:data(any) addr:0x0211e688
 gSecondSequenceTableFrame3Image kind:data(any) addr:0x0211e6a0
 gSecondSequenceTableFrame4Image kind:data(any) addr:0x0211e6b8
@@ -3227,7 +3227,7 @@ gMultiBall3Entries kind:data(any) addr:0x0211ea48
 gMultiBall2Entries kind:data(any) addr:0x0211ea50
 gMultiBall1Entries kind:data(any) addr:0x0211ea58
 gMultiBall0Entries kind:data(any) addr:0x0211ea60
-data_ov129_0211ea68 kind:data(any) addr:0x0211ea68
+gMultiBallEntryLists kind:data(any) addr:0x0211ea68
 gCatcherMarkerEntry3 kind:data(any) addr:0x0211ea78
 gCatcherMarkerEntry2 kind:data(any) addr:0x0211ea80
 gCatcherMarkerEntry1 kind:data(any) addr:0x0211ea88
@@ -3491,7 +3491,7 @@ data_ov129_02120638 kind:data(any) addr:0x02120638
 data_ov129_02120650 kind:data(any) addr:0x02120650
 data_ov129_02120668 kind:data(any) addr:0x02120668
 gMultiThrownShotImageEntryLists kind:data(word[32]) addr:0x02120680
-data_ov129_02120700 kind:data(any) addr:0x02120700
+gMultiPieceEntriesPointer kind:data(any) addr:0x02120700
 gMultiPieceEntries kind:data(any) addr:0x02120704
 gOwnRankEntries kind:data(any) addr:0x02120714
 gOwnRankEntry2 kind:data(any) addr:0x02120724
@@ -3556,7 +3556,7 @@ data_ov129_02120b34 kind:data(any) addr:0x02120b34
 gRoamerBurstImage12 kind:data(any) addr:0x02120b54
 data_ov129_02120b74 kind:data(any) addr:0x02120b74
 gRoamerBurstImages kind:data(word[14]) addr:0x02120b94
-data_ov129_02120bcc kind:data(any) addr:0x02120bcc
+gReflectingImageEntriesPointer kind:data(any) addr:0x02120bcc
 gReflectingImageEntries kind:data(any) addr:0x02120bd0
 gExtraEntriesByImageIndex kind:data(any) addr:0x02120bf0
 gExtraEntriesForImageIndex3 kind:data(any) addr:0x02120c04
@@ -3635,7 +3635,7 @@ data_ov129_0212147c kind:data(any) addr:0x0212147c
 data_ov129_02121484 kind:data(any) addr:0x02121484
 data_ov129_0212148c kind:data(any) addr:0x0212148c
 data_ov129_02121494 kind:data(any) addr:0x02121494
-data_ov129_0212149c kind:data(word[4]) addr:0x0212149c
+gLifeIconEntryLists kind:data(word[4]) addr:0x0212149c
 gLiveScene kind:bss addr:0x021214c0
 gFirstCamera kind:bss addr:0x021214c4
 gCurrentCamera kind:bss addr:0x021214c8

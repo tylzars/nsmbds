@@ -696,7 +696,7 @@ s32 UnkStruct_02146734::TryInitOnCreate() {
     mKind = creationParam & 0xf;
     mFormIndex = (creationParam >> 4) & 1;
     mZoneId = (creationParam >> 20) & 0xff;
-    if (TryCreateFittedHeap(data_ov040_0214646c[mFormIndex], gProcessHeap) == 0) {
+    if (TryCreateFittedHeap(gFormHeapSizes[mFormIndex], gProcessHeap) == 0) {
         return FALSE;
     }
     if (mFormIndex == 0) {
@@ -770,7 +770,7 @@ s32 UnkStruct_02146734::Release() {
 
 Unk02146734Fn gDemoUntilPlayerNearFuncEntry = UnkStruct_02146734::AdvanceUntilPlayerNearFunc();
 Unk02146734Fn gDemoFallFuncEntry = UnkStruct_02146734::AdvanceFallFunc();
-const s32 data_ov040_0214646c[2] = {0xc0, 0xc0};
+const s32 gFormHeapSizes[2] = {0xc0, 0xc0};
 inline Unk02146734Fn UnkStruct_02146734::AdvanceAnimationOnceFunc() {
     return &UnkStruct_02146734::AdvanceAnimationOnce;
 }

@@ -375,7 +375,7 @@ void Faller::Draw() {
         return;
     }
     s32 scale = FX_Div(4096, mScaleDivisor);
-    DrawScaledEntryByRow(data_ov127_020b53bc, mPos.mX / 4096, mPos.mY / 4096, -1, 1, scale, mAngle);
+    DrawScaledEntryByRow(gFallerEntryPointer, mPos.mX / 4096, mPos.mY / 4096, -1, 1, scale, mAngle);
 }
 
 BOOL Faller::IsWithinRadius(PlaneVector *targetPos) {

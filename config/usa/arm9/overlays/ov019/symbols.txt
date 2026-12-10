@@ -90,7 +90,7 @@ gChorotankAllReadyBits kind:data(any) addr:0x0213703c
 gChorotankChoropuAngleY kind:data(any) addr:0x02137040
 gChorotankFacingAngleY kind:data(any) addr:0x02137044
 gChorotankAngleSpeedLimits kind:data(any) addr:0x02137048
-data_ov019_0213704c kind:data(any) addr:0x0213704c
+gChorotankMoveSpeedBySide kind:data(any) addr:0x0213704c
 gChorotankChoropuVelocityX kind:data(any) addr:0x02137054
 gChorotankChoropuFacingOffsetX kind:data(any) addr:0x0213705c
 gChorotankScrollOffsetsX kind:data(any) addr:0x02137064
@@ -98,7 +98,7 @@ gChorotankVelocityXBySide kind:data(any) addr:0x0213706c
 gChorotankFuseTimers kind:data(any) addr:0x02137074
 gChorotankSmallShotVelocityX kind:data(any) addr:0x0213707c
 data_ov019_02137084 kind:data(any) addr:0x02137084
-data_ov019_02137090 kind:data(any) addr:0x02137090
+gChorotankActivateAnimationIndices kind:data(any) addr:0x02137090
 gChorotankBodyEmitterOffsetsX kind:data(any) addr:0x0213709c
 gChorotankFireAnimationIndices kind:data(any) addr:0x021370a8
 gChorotankChoropuOffsetsY kind:data(any) addr:0x021370b4

@@ -27,8 +27,8 @@ _ZN6Hanabi29AdvanceMoveUntilTopLostOrSideEv kind:function(arm,size=0x148) addr:0
 _ZN6Hanabi18AdvanceCurrentFuncEv kind:function(arm,size=0x3c) addr:0x0213d648
 _ZN6Hanabi14SetCurrentFuncEMS_FivE kind:function(arm,size=0xa8) addr:0x0213d684
 _Z12CreateHanabiv kind:function(arm,size=0x54) addr:0x0213d72c
-data_ov026_0213d780 kind:data(any) addr:0x0213d780
-data_ov026_0213d784 kind:data(any) addr:0x0213d784
+gHanabiIgnitedVelocityXByFacing kind:data(any) addr:0x0213d780
+gHanabiMoveVelocityXByFacing kind:data(any) addr:0x0213d784
 gHanabiTopBounds kind:data(any) addr:0x0213d788
 gHanabiSideBounds kind:data(any) addr:0x0213d794
 gHanabiColliderParams kind:data(any) addr:0x0213d7a0

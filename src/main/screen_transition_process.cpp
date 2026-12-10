@@ -125,7 +125,7 @@ BOOL ScreenTransitionProcess::TryPassExecuteGate() {
     if (this->Process::TryPassExecuteGate() == 0) {
         return FALSE;
     }
-    if (data_0203bd30 != 0x181) {
+    if (gRequestedKind != 0x181) {
         if (gScreenTransitionHolder.mScreenTransition.IsAnySlotNotFadingOut() == 0) {
             gScreenTransitionHolder.mScreenTransition.StartFadeOutBothSlots(32);
         } else if (gScreenTransitionHolder.mScreenTransition.IsAnySlotNotFadingOut() != 0) {
@@ -190,9 +190,9 @@ void SetupScreenTransitionAndFirstKind(void) {
 
     new (&gScreenTransitionHolder) ScreenTransitionHolder;
     if (ConnectionMB_IsMultiBootChild() != 0) {
-        data_0203bd30 = 1;
+        gRequestedKind = 1;
     } else if (func_0200563c() == 0) {
-        data_0203bd30 = 0;
+        gRequestedKind = 0;
     } else {
         InitSoundLoadOverlayFilesAndHooks(0);
         InitTextRendering();
@@ -200,7 +200,7 @@ void SetupScreenTransitionAndFirstKind(void) {
         gScreenTransitionHolder.mScreenTransition.mLevel[1] = SCREEN_TRANSITION_LEVEL_FADE_OUT_END;
         readResult = ReadSlotIndexBlock(&gSaveCache.mSlotIndexBlock);
         if (readResult == 0) {
-            data_0203bd30 = 4;
+            gRequestedKind = 4;
             gButtonLayouts[0] = gSaveCache.mSlotIndexBlock.mButtonLayout;
             func_02006444(gSaveCache.mSlotIndexBlock.mCaptureOutputLevel);
         } else {
@@ -209,7 +209,7 @@ void SetupScreenTransitionAndFirstKind(void) {
             } else {
                 gRequestedKindParam = 6;
             }
-            data_0203bd30 = 11;
+            gRequestedKind = 11;
             data_02088f30 = 0;
         }
     }
@@ -221,10 +221,10 @@ u32 CreateMainLoopRequestedObject(void) {
     u16 requestedKind;
     u32 requestedObject;
 
-    if (gIsRequestedObjectCreated != 0 || data_0203bd30 == 0x181) {
+    if (gIsRequestedObjectCreated != 0 || gRequestedKind == 0x181) {
         return 0;
     }
-    requestedKind = data_0203bd30;
+    requestedKind = gRequestedKind;
     gPreviousKind = gCurrentKind;
     gCurrentKind = requestedKind;
     gSleepFlags &= ~0x40;
@@ -235,11 +235,11 @@ u32 CreateMainLoopRequestedObject(void) {
     if (requestedKind == 0x146) {
         UpdateSleepWhileStateThenForward(0x10101);
     }
-    requestedObject = (s32) CreateObjectOrNullIfEndRequested(data_0203bd30, gRequestedKindParam, 1);
+    requestedObject = (s32) CreateObjectOrNullIfEndRequested(gRequestedKind, gRequestedKindParam, 1);
     if (requestedObject == 0) {
         return 0;
     }
-    data_0203bd30 = 0x181;
+    gRequestedKind = 0x181;
     gIsRequestedObjectCreated = 1;
     return requestedObject;
 }
@@ -247,7 +247,7 @@ u32 CreateMainLoopRequestedObject(void) {
 u8 gIsRequestedObjectCreated = 1;
 u16 gPreviousKind = 0x181;
 u16 gCurrentKind = 0x181;
-u16 data_0203bd30 = 0x181;
+u16 gRequestedKind = 0x181;
 u8 data_02088f34;
 u8 data_02088f2c;
 u8 data_02088f30;

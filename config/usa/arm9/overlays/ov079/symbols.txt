@@ -41,7 +41,7 @@ _Z11CreateMorayv kind:function(arm,size=0x2c) addr:0x0217c05c
 _ZN8MorayBigD1Ev kind:function(arm,size=0x20) addr:0x0217c088 weak
 _ZN8MorayBigD0Ev kind:function(arm,size=0x28) addr:0x0217c0a8 weak
 gMorayRotationByFacing kind:data(any) addr:0x0217c0d0
-data_ov079_0217c0d4 kind:data(any) addr:0x0217c0d4
+gMorayOffsetXByFacing kind:data(any) addr:0x0217c0d4
 data_ov079_0217c0dc kind:data(any) addr:0x0217c0dc
 gMorayColliderOffsetXByFacing kind:data(any) addr:0x0217c0e4
 gMorayDefeatVelocityX kind:data(any) addr:0x0217c0ec

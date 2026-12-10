@@ -11,14 +11,14 @@
 class UnkStruct_ov123_0218c7c0;
 typedef BOOL (UnkStruct_ov123_0218c7c0::*Unk0218c7c0Fn)();
 
-extern Unk0218c7c0Fn data_ov123_0218f7a0;
-extern Unk0218c7c0Fn data_ov123_0218f7a8;
-extern Unk0218c7c0Fn data_ov123_0218f7b0;
-extern Unk0218c7c0Fn data_ov123_0218f7b8;
+extern Unk0218c7c0Fn gCreateItemsThenShuffleFuncEntry;
+extern Unk0218c7c0Fn gRequestEndAfterFirstTimerFuncEntry;
+extern Unk0218c7c0Fn gUntilNoRegisteredIdsFuncEntry;
+extern Unk0218c7c0Fn gFrameOnlyFuncEntry;
 extern Unk0218c7c0Fn gAdvanceUntilChildMaskSetFuncEntry;
-extern Unk0218c7c0Fn data_ov123_0218f7c8;
+extern Unk0218c7c0Fn gCreateBlockUntilBumpReadyFuncEntry;
 extern Unk0218c7c0Fn gRegisteredIdOrTimeoutFuncEntry;
-extern Unk0218c7c0Fn data_ov123_0218f7d8;
+extern Unk0218c7c0Fn gUntilWaitTimerEndsFuncEntry;
 extern Unk0218c7c0Fn gChildMaskRepickFuncEntry;
 
 class ChildBlock;
@@ -33,7 +33,7 @@ extern ChildBlockFn gChildBlockBumpUpFuncEntry;
 extern ChildBlockFn gChildBlockNoContactsFuncEntry;
 extern ChildBlockFn gChildBlockOnParentFlagsFuncEntry;
 
-extern const u32 data_ov123_0218f110[6];
+extern const u32 gContentChildStartValueByItem[6];
 extern const u8 gChildBlockAboveImageIndices[4];
 extern const u8 gChildBlockQuarterImageIndices[4];
 extern const u8 gChildBlockCycleImageIndices[4];

@@ -145,7 +145,7 @@ BOOL ThunderJugemLightning::AdvanceStrike(s32 funcArgument) {
     return TRUE;
 }
 
-s32 data_ov017_02133cf8[2] = {0x80, 0x81};
+s32 gLightningContactSoundIdBySlot[2] = {0x80, 0x81};
 
 s32 ThunderJugemLightning::TryInitOnCreate() {
     mContactedSlots[0] = mContactedSlots[1] = 0;
@@ -215,7 +215,7 @@ void Collider::RecordContactByIndex(Collider *ownCollider, Collider *otherCollid
     lightning->mContactPositions[ownerSlot].y = reactivePosition->y;
     lightning->mContactPositions[ownerSlot].z = 0x200000;
     lightning->mOwner->mLightningContact = 1;
-    StartSoundId(data_ov017_02133cf8[ownerSlot], &lightning->mContactPositions[ownerSlot]);
+    StartSoundId(gLightningContactSoundIdBySlot[ownerSlot], &lightning->mContactPositions[ownerSlot]);
 }
 
 ProcessKindRecord gThunderJugemLightningRecord = {{CreateThunderJugemLightning, 0x61, 0xfd}, 0};

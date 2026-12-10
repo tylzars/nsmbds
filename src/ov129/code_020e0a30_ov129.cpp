@@ -828,7 +828,7 @@ s16 gMultiMoveKind;
 u16 gMultiSharedAppearanceBits;
 u16 gMultiSharedAppearanceIndices[4];
 u16 gMultiAppearanceByIndex[16];
-void *gMultiSegmentImages[11] = {data_ov127_020b3e0c,
+void *gMultiSegmentImages[11] = {gSegmentImage0EntriesPointer,
                                  data_ov127_020b3e18,
                                  data_ov127_020b3e00,
                                  data_ov127_020b3e3c[0],

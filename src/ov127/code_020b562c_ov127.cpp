@@ -24,7 +24,7 @@ s32 gObstacle20Entries[2] = {-0x7e07ff10, -0xce79};
 s32 gObstacle21Entries[2] = {-0x6e17ff10, -0xce80};
 s32 gObstacle22Entries[2] = {-0x6e0fff10, -0xce7d};
 s32 gObstacle23Entries[2] = {-0x6e17ff10, -0xce79};
-void *data_ov127_020b56ec[24] = {gObstacle0Entries,   gObstacle1Entries,   gObstacle2Entries,   gObstacle3Entries,
+void *gObstacleEntryLists[24] = {gObstacle0Entries,   gObstacle1Entries,   gObstacle2Entries,   gObstacle3Entries,
                                  data_ov127_020b56c4, data_ov127_020b56bc, data_ov127_020b56b4, data_ov127_020b56ac,
                                  data_ov127_020b56a4, data_ov127_020b569c, data_ov127_020b5694, data_ov127_020b568c,
                                  data_ov127_020b5684, data_ov127_020b567c, data_ov127_020b5674, data_ov127_020b566c,

@@ -113,4 +113,4 @@ public:
 extern Line *gLineHead;
 extern Line *gLineTail;
 extern const s16 data_02080304[];
-extern u8 data_0208ae54[2];
+extern u8 gParticipantCharacterIndices[2];

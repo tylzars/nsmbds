@@ -641,11 +641,11 @@ public:
 
 extern const s16 gScriptedSwipeY[2];
 
-extern const s16 data_ov128_020fb344[2];
+extern const s16 gScriptedSwipeEndX[2];
 
 extern const s16 gScriptedSwipeStartX[2];
 
-extern s32 data_ov128_020fe3bc;
+extern s32 gKind5ButtonColumn;
 
 extern s32 gFinishKindY;
 
@@ -661,7 +661,7 @@ extern s32 gButtonsKindY;
 
 extern s32 gSoundKindX;
 
-extern s32 data_ov128_020fe3e4;
+extern s32 gKind5ButtonRow;
 
 extern s32 gOverridableKindX;
 
@@ -687,9 +687,9 @@ extern s32 gOffsetKindY;
 
 extern s32 gOffsetKindX;
 
-extern s32 data_ov128_020fe41c;
+extern s32 gButtonRow;
 
-extern s32 data_ov128_020fe420;
+extern s32 gButtonColumn;
 
 extern s32 gSlotCountLimit;
 

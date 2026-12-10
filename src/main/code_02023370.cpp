@@ -141,7 +141,7 @@ void KeyHistoryMainLoop(void) {
         WriteOwnRecordAndExchangeBytes();
         gMainLoopStage = 5;
         UpdateSceneHooksBeforeFlush();
-        data_0208b668++;
+        gElapsedFrames++;
         gMainLoopStage = 6;
         OS_DisableIrqMask(1);
         FlushAndSwapBuffersIfEnabled();

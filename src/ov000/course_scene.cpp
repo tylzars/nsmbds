@@ -292,7 +292,7 @@ s32 CourseScene::Release() {
     }
     NopReleaseG3d();
     ReleaseKindModelsInPool();
-    u16 a = data_0203bd30;
+    u16 a = gRequestedKind;
     gFadeInBlendPlane1 = 1;
     gFadeInBlendPlane2 = 62;
     gFadeInBlendEv1 = 16;

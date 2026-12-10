@@ -88,11 +88,11 @@ extern BoundsRecord gGoalFlagBoundsRecord;
 extern const s32 gGoalFlagKnockedVelocityXByFacing[2];
 extern const u16 gGoalFlagAwardHandles[8];
 extern const s32 gGoalFlagScores[8];
-extern const s32 data_ov012_02131f2c[3];
+extern const s32 gYajirusiOffsetsX[3];
 extern const s16 gYajirusiAngleZTable[8];
-extern const s32 data_ov012_02131f48[4];
-extern const s32 data_ov012_02131f58[7];
-extern const s32 data_ov012_02131f74[9];
+extern const s32 gYajirusiOffsetsY[4];
+extern const s32 gYajirusiScaledOffsetsY[7];
+extern const s32 gYajirusiScaledOffsetsX[9];
 extern OamSourceEntry *gHandleOrKindEntries[];
 
 class TileMapView;

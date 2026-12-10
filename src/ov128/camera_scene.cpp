@@ -88,7 +88,7 @@ BOOL CameraScene::TryPassExecuteGate() {
     if (ValueTableScene::TryPassExecuteGate() == 0) {
         return FALSE;
     }
-    if ((data_0208b668 & 1) != 0) {
+    if ((gElapsedFrames & 1) != 0) {
         mEmitterManagers.AdvanceEmitterManagers();
     }
     return TRUE;

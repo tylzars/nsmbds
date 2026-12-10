@@ -110,7 +110,7 @@ extern s32 gStripPointCount;
 extern u32 gStripTexturePaletteBase;
 extern Vector gStripScale;
 extern TouchRecord gTouchRecords[];
-extern Unk02021654 *data_0208b4d8[];
+extern Unk02021654 *gTouchSources[];
 
 extern "C" {}
 

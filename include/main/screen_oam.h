@@ -8,9 +8,9 @@ struct OamRecord {
     /* 06 */ u16 mUnk_06;
 };
 
-extern const u8 data_02026cc8[12];
-extern const u8 data_02026cd4[12];
-extern u8 data_0208b5f8;
+extern const u8 gOamWidthTable[12];
+extern const u8 gOamHeightTable[12];
+extern u8 gIsMainOamOnly;
 
 void InitScreenOamBuffers(void);
 void UploadOam(void);

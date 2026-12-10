@@ -24,7 +24,7 @@ _ZN15TogepukuCreator18AdvanceCurrentFuncEv kind:function(arm,size=0x34) addr:0x0
 _ZN15TogepukuCreator14SetCurrentFuncEMS_FivE kind:function(arm,size=0xc0) addr:0x02173528
 _Z24LoadTogepukuFilesWrapperv kind:function(arm,size=0x18) addr:0x021735e8
 _Z21CreateTogepukuCreatorv kind:function(arm,size=0x30) addr:0x02173600
-data_ov058_02173630 kind:data(any) addr:0x02173630
+gTogepukuVelocityXByFacing kind:data(any) addr:0x02173630
 gTogepukuColliderParams kind:data(any) addr:0x02173638
 @3351 kind:data(any) addr:0x02173660 local
 @3388 kind:data(any) addr:0x02173668 local

@@ -284,7 +284,7 @@ void MultiTokenScene::DrawLanesAndTokens() {
                 } else {
                     figureRow = (mFigurePositions[j][0].mY >> 12) - 4;
                 }
-                DrawEntriesOnBoth(data_ov127_020b4574[mCorrectFigureFrameIndex], figureColumn, figureRow, -1, 0);
+                DrawEntriesOnBoth(gCorrectFigureFrameEntries[mCorrectFigureFrameIndex], figureColumn, figureRow, -1, 0);
             } else {
                 frameOrderCopy = frameOrder;
                 s32 isLocalMirroredForWrong = mIsMirroredByPlayer[gOwnParticipantIndex];
@@ -316,7 +316,7 @@ void MultiTokenScene::DrawLanesAndTokens() {
             tokenDrawColumn = mTokens[i].mX;
             tokenDrawRow = mTokens[i].mY;
         }
-        DrawEntriesOnBoth(data_ov127_020b3f74, tokenDrawColumn, tokenDrawRow, -1, 0);
+        DrawEntriesOnBoth(gTokenEntriesPointer, tokenDrawColumn, tokenDrawRow, -1, 0);
     }
     DrawEntriesOnBoth(gLaneEdgeEntriesPtr, 8, 96, -1, 0);
     DrawEntriesOnBoth(gLaneEdgeEntriesPtr, 248, 96, -1, 0);

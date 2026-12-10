@@ -42,7 +42,7 @@ void InitG3xTextureBanksAndMatrix(void) {
     GX_SetBankForTex(3);
     GX_SetBankForTexPltt(0x30);
     gViewMatrix = gNoRotationMatrix;
-    MTX_Inverse43(&gViewMatrix, &data_02085b50);
+    MTX_Inverse43(&gViewMatrix, &gViewMatrixInverse);
 }
 
 void ResetG3xAndSetIdentity(void) {

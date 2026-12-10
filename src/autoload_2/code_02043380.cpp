@@ -64,7 +64,7 @@ s16 ComputeAngleToPointXZ(Vector *startPoint, Vector *endPoint) {
 }
 
 void func_02043d10(void) {
-    data_0208b668 = 0;
+    gElapsedFrames = 0;
     data_0208b66c = 0;
 }
 
@@ -528,7 +528,7 @@ inline UnkStruct_02026014::UnkStruct_02026014(s16 initialX, s16 initialY) {
     y = initialY;
 }
 
-s32 data_0208b668;
+s32 gElapsedFrames;
 UnkStruct_02026014 data_0208b674(0, 0);
 u16 gAngleByRatioTable[1026] = {
     0x0,    0xa,    0x14,   0x1f,   0x29,   0x33,   0x3d,   0x47,   0x51,   0x5c,   0x66,   0x70,   0x7a,   0x84,

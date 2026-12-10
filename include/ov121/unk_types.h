@@ -83,7 +83,7 @@ public:
 extern const s32 gIronBallSpeedPerCallTable[5];
 extern const s16 gVelocityXByIndexAndSide[4][2];
 extern const s32 gBigIronBallSpeedPerCallTable[5];
-extern const s16 data_ov121_0218df5c[4][2];
+extern const s16 gBigIronBallVelocityXByRow[4][2];
 extern const TileBoundsRecord gIronBallUndersideBounds;
 extern const TileBoundsRecord gIronBallTopBounds;
 extern const TileBoundsRecord gIronBallSideBounds;

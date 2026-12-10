@@ -2362,7 +2362,7 @@ BOOL ReactiveObject::RefreshFallSlowdown(Vector *position, s32 normalAcceleratio
 }
 
 s32 AddCrossingRippleAndEmitters(Vector &pos, Vector *prevPos, s32 rippleAmplitudeIndex, BOOL startSpraySound) {
-    s32 e = data_ov000_020cadac[gCurrentSlot];
+    s32 e = gPrevSurfaceHeights[gCurrentSlot];
     s32 surfaceHeight = gSurfaceHeights[gCurrentSlot];
     s32 prevY = prevPos->y;
     if ((prevY <= e && surfaceHeight < pos.y) || (pos.y < surfaceHeight && e <= prevY)) {
@@ -2373,7 +2373,7 @@ s32 AddCrossingRippleAndEmitters(Vector &pos, Vector *prevPos, s32 rippleAmplitu
         sprayPos.x = i;
         sprayPos.y = surfaceHeight;
         sprayPos.z = posZ;
-        u8 emitterKind = data_ov000_020cace0[gCurrentSlot];
+        u8 emitterKind = gSurfaceInitValueBySlot[gCurrentSlot];
         if (emitterKind == 4) {
             sprayPos.y = surfaceHeight + 0x8000;
             CreateEmitters163And164At(sprayPos);
@@ -4085,7 +4085,7 @@ BOOL ReactiveObject::TryCreateEmittersAtEndPos(Vector *position) {
     BOOL isEnding = FALSE;
     if (GetTileValueAtFixedPos(position->x, position->y) == 0x10000004) {
         isEnding = TRUE;
-    } else if (data_ov000_020cace0[gCurrentSlot] == 2) {
+    } else if (gSurfaceInitValueBySlot[gCurrentSlot] == 2) {
         if (gSurfaceHeights[gCurrentSlot] >= position->y) {
             isEnding = TRUE;
         }

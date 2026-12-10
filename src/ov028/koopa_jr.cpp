@@ -678,7 +678,7 @@ BOOL KoopaJr::TryStartAttack() {
         if (absFirstOffset <= 0x20 && (nearestObject->mMainTileContact.mContactFlags & TILE_CONTACT_TOP_MASK) == 0) {
             u8 isSurfaceHigher = 0;
             s32 currentSlot = gCurrentSlot;
-            if (data_ov000_020cace0[currentSlot] == 1) {
+            if (gSurfaceInitValueBySlot[currentSlot] == 1) {
                 if (gSurfaceHeights[currentSlot] > nearestObject->mPos.y) {
                     isSurfaceHigher++;
                 }

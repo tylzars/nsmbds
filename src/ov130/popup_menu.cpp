@@ -34,14 +34,14 @@
 
 inline Vector::Vector() {}
 
-u8 data_ov130_0213951c[2] = {0x78, 0xa4};
+u8 gPopupMenuButtonCenterRows[2] = {0x78, 0xa4};
 u16 data_ov130_02139528[2] = {0xcb, 0xcd};
 u8 gLevelButtonInitPosY[4] = {0x60, 0x60, 0x60, 0xac};
 u16 data_ov130_02139524[2] = {0xcf, 0xd1};
 u8 gLevelButtonInitPosX[4] = {0x80, 0x20, 0xe0, 0x80};
 u16 data_ov130_02139538[4] = {0x6c, 0x6e, 0x70, 0xd7};
 u16 data_ov130_02139530[4] = {0xb9, 0xbb, 0xbd, 0xd7};
-u8 data_ov130_02139540[6][2] = {{0x50, 0x10}, {0x50, 0x10}, {0x50, 0x10}, {0x08, 0x0c}, {0x08, 0x0c}, {0x20, 0x10}};
+u8 gLevelButtonHalfSizes[6][2] = {{0x50, 0x10}, {0x50, 0x10}, {0x50, 0x10}, {0x08, 0x0c}, {0x08, 0x0c}, {0x20, 0x10}};
 u16 gLevelButtonImageIndexTable[6] = {0x76, 0x72, 0x74, 0x48, 0x4a, 0x78};
 
 PopupMenu::PopupMenu() {
@@ -453,7 +453,7 @@ LevelButton::~LevelButton() {}
 
 void LevelButton::InitLevelButton(s32 buttonKind, s32 column, s32 row) {
     SetImageFromTable(buttonKind);
-    InitWidget(1, column, row, data_ov130_02139540[buttonKind][0], data_ov130_02139540[buttonKind][1]);
+    InitWidget(1, column, row, gLevelButtonHalfSizes[buttonKind][0], gLevelButtonHalfSizes[buttonKind][1]);
 }
 
 void LevelButton::DrawItem() {
@@ -486,7 +486,7 @@ void ConfirmButton::InitConfirmButton(s32 buttonIndex, s32 slotIndex) {
     } else {
         mImageIndex = data_ov130_02139524[buttonIndex];
     }
-    InitMovingWidget(1, 384, data_ov130_0213951c[buttonIndex], 40, 16);
+    InitMovingWidget(1, 384, gPopupMenuButtonCenterRows[buttonIndex], 40, 16);
 }
 
 void ConfirmButton::DrawItem() {

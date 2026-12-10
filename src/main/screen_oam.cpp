@@ -8,8 +8,8 @@
 #include "main/code_02008a6c.h"
 
 #pragma thumb on
-const u8 data_02026cc8[12] = {0x8, 0x10, 0x20, 0x40, 0x10, 0x20, 0x20, 0x40, 0x8, 0x8, 0x10, 0x20};
-const u8 data_02026cd4[12] = {0x8, 0x10, 0x20, 0x40, 0x8, 0x8, 0x10, 0x20, 0x10, 0x20, 0x20, 0x40};
+const u8 gOamWidthTable[12] = {0x8, 0x10, 0x20, 0x40, 0x10, 0x20, 0x20, 0x40, 0x8, 0x8, 0x10, 0x20};
+const u8 gOamHeightTable[12] = {0x8, 0x10, 0x20, 0x40, 0x8, 0x8, 0x10, 0x20, 0x10, 0x20, 0x20, 0x40};
 
 void InitScreenOamBuffers(void) {
     if (gOamBufferFirstScreen == NULL) {
@@ -22,7 +22,7 @@ void InitScreenOamBuffers(void) {
 }
 
 void UploadOam(void) {
-    if (data_0208b5f8 != 0) {
+    if (gIsMainOamOnly != 0) {
         if (((reg_GX_POWCNT & 0x8000) >> 15) == 1) {
             GX_LoadOAM(gOamBufferFirstScreen, 0, 0x400);
             return;
@@ -92,15 +92,15 @@ void AddCenteredScreenOamEntry(u32 screenIndex, u32 centerX, u32 centerY, u32 ti
 }
 
 u8 GetOamWidth(u32 shape, u32 size) {
-    return (data_02026cc8 + size)[shape * 4];
+    return (gOamWidthTable + size)[shape * 4];
 }
 
 u8 GetOamHeight(u32 shape, u32 size) {
-    return (data_02026cd4 + size)[shape * 4];
+    return (gOamHeightTable + size)[shape * 4];
 }
 #pragma thumb off
 
-u8 data_0208b5f8;
+u8 gIsMainOamOnly;
 OamRecord *gOamBufferFirstScreen;
 OamRecord *gOamBufferSecondScreen;
 s32 gFirstScreenOamEntryCount;

@@ -19,6 +19,6 @@ OamSourceEntry data_ov052_0215c038[16] = {
     {0x80244004, 0x88}, {0x802400ec, 0x34}, {0x80044004, 0x88}, {0x800400ec, 0x34},
     {0x81e44004, 0x88}, {0x81e400ec, 0x34}, {0x81c44004, 0x88}, {0x81c400ec, 0x34},
     {0x81a44004, 0x88}, {0x81a400ec, 0x34}, {0x81844004, 0x90}, {0x818400ec, 0xffff0044}};
-OamSourceEntry *data_ov052_0215befc[7] = {data_ov052_0215bef4, data_ov052_0215bf98, data_ov052_0215bfe8,
-                                          data_ov052_0215bf58, data_ov052_0215bf18, data_ov052_0215c038,
-                                          gAnchorEntry6};
+OamSourceEntry *gButtonImageOamSourceEntries[7] = {data_ov052_0215bef4, data_ov052_0215bf98, data_ov052_0215bfe8,
+                                                   data_ov052_0215bf58, data_ov052_0215bf18, data_ov052_0215c038,
+                                                   gAnchorEntry6};

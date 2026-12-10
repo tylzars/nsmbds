@@ -1653,7 +1653,7 @@ s32 WorldMapScene::TryInitOnCreate() {
 
 s32 WorldMapScene::Release() {
     ReleaseAllSlotFilesInBothSets();
-    if (data_0203bd30 != 9) {
+    if (gRequestedKind != 9) {
         StopSeqAndAllSeqArcSlots();
     }
     StopSubBgScrollWrites();
@@ -1725,7 +1725,7 @@ s32 WorldMapScene::DrawObject() {
         do {
             if ((courseBits & courseBit) != 0) {
                 s32 isDrawn = 1;
-                if ((rememberedBits & courseBit) != 0 && (data_0208b668 & 8) != 0) {
+                if ((rememberedBits & courseBit) != 0 && (gElapsedFrames & 8) != 0) {
                     isDrawn = 0;
                 }
                 if (isDrawn != 0) {

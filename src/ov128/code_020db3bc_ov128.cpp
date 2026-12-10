@@ -564,7 +564,7 @@ void Piece::DrawIfShown() {
         return;
     }
     if (mState == PIECE_STATE_TOUCHED) {
-        if ((data_0208b668 & 8) != 0) {
+        if ((gElapsedFrames & 8) != 0) {
             return;
         }
         if (gFirstTouchedPiece != NULL && gSecondTouchedPiece != NULL) {

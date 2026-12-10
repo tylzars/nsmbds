@@ -244,7 +244,7 @@ s32 TallyScreen::AdvanceOnExecute() {
     u8 v3;
     s32 soundId;
     u8 roundsLeft;
-    if (data_0208b668 & 1) {
+    if (gElapsedFrames & 1) {
         mEmitterManagers.AdvanceEmitterManagers();
     }
     switch (mState) {

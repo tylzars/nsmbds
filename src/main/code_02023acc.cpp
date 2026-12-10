@@ -33,7 +33,7 @@ void InitDisplayAndG3x(void) {
     MIi_CpuClearFast(0, BG_PLTT_PTR, 0x400);
     gSceneHooks = NULL;
     gActiveObjectFade = NULL;
-    data_0208b5dc = NULL;
+    gActiveBrightnessFade = NULL;
     gActiveEndFade = NULL;
     InitG3xTextureBanksAndMatrix();
     NopAfterG3xInit();
@@ -164,8 +164,8 @@ void UpdateActiveObjectFade(void) {
 }
 
 void func_02023af8(void) {
-    if (data_0208b5dc != NULL) {
-        data_0208b5dc->UpdateFade();
+    if (gActiveBrightnessFade != NULL) {
+        gActiveBrightnessFade->UpdateFade();
     }
 }
 

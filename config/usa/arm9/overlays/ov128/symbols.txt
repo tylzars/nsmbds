@@ -1253,7 +1253,7 @@ gInitialHeightByRow kind:data(any) addr:0x020fb2e4
 gRibbonModelDrawScale kind:data(any) addr:0x020fb2ec
 gStartPositions kind:data(any) addr:0x020fb2f8
 gScriptedSwipeY kind:data(any) addr:0x020fb340
-data_ov128_020fb344 kind:data(any) addr:0x020fb344
+gScriptedSwipeEndX kind:data(any) addr:0x020fb344
 gScriptedSwipeStartX kind:data(any) addr:0x020fb348
 gRibbonDiffuseColors kind:data(any) addr:0x020fb34c
 gRibbonAmbientColors kind:data(any) addr:0x020fb354
@@ -1428,7 +1428,7 @@ _ZTV14TwoCameraScene kind:data(word[40]) addr:0x020fde80
 gSubObjPalette kind:data(any) addr:0x020fdfc0
 data_ov128_020fe000 kind:data(word[238]) addr:0x020fe000
 gLatestValueCenteredX kind:data(any) addr:0x020fe3b8
-data_ov128_020fe3bc kind:data(any) addr:0x020fe3bc
+gKind5ButtonColumn kind:data(any) addr:0x020fe3bc
 gFinishKindY kind:data(any) addr:0x020fe3c0
 gLatestDigitsX kind:data(any) addr:0x020fe3c4
 gOverridableSoundKindY kind:data(any) addr:0x020fe3c8
@@ -1438,7 +1438,7 @@ gSecondButtonX kind:data(any) addr:0x020fe3d4
 gLatestDigitsY kind:data(any) addr:0x020fe3d8
 gButtonsKindY kind:data(any) addr:0x020fe3dc
 gSoundKindX kind:data(any) addr:0x020fe3e0
-data_ov128_020fe3e4 kind:data(any) addr:0x020fe3e4
+gKind5ButtonRow kind:data(any) addr:0x020fe3e4
 gOverridableKindX kind:data(any) addr:0x020fe3e8
 gOverridableKindY kind:data(any) addr:0x020fe3ec
 gValueTableKindX kind:data(any) addr:0x020fe3f0
@@ -1452,8 +1452,8 @@ gSecondButtonY kind:data(any) addr:0x020fe40c
 gFirstButtonX kind:data(any) addr:0x020fe410
 gOffsetKindY kind:data(any) addr:0x020fe414
 gOffsetKindX kind:data(any) addr:0x020fe418
-data_ov128_020fe41c kind:data(any) addr:0x020fe41c
-data_ov128_020fe420 kind:data(any) addr:0x020fe420
+gButtonRow kind:data(any) addr:0x020fe41c
+gButtonColumn kind:data(any) addr:0x020fe420
 @2643 kind:data(any) addr:0x020fe424 local
 @2664 kind:data(any) addr:0x020fe42c local
 @2884 kind:data(any) addr:0x020fe434 local
@@ -1868,7 +1868,7 @@ gCellFlipEntryIndices kind:data(any) addr:0x020fff8c
 gCellPosYTables kind:data(any) addr:0x020fff98
 gCellPosXTables kind:data(any) addr:0x020fffa4
 gGridParticleEntry3 kind:data(any) addr:0x020fffb0
-data_ov128_020fffc0 kind:data(any) addr:0x020fffc0
+gPattern0Cells kind:data(any) addr:0x020fffc0
 gPattern1Cells kind:data(any) addr:0x020fffd0
 gPattern2Cells kind:data(any) addr:0x020fffe0
 gGridParticleEntry6 kind:data(any) addr:0x020ffff0
@@ -1897,7 +1897,7 @@ gGridParticleEntry2 kind:data(any) addr:0x021002a4
 gGridParticleEntry4 kind:data(any) addr:0x021002cc
 gCellPosXGridFive kind:data(any) addr:0x021002f4
 gCellPosYGridFive kind:data(any) addr:0x02100328
-data_ov128_0210035c kind:data(any) addr:0x0210035c
+gGridParticleEntry0 kind:data(any) addr:0x0210035c
 gPatternCells kind:data(any) addr:0x0210039c
 gCellPosXGridSix kind:data(any) addr:0x021003e0
 gCellPosYGridSix kind:data(any) addr:0x02100428
@@ -1931,7 +1931,7 @@ data_ov128_02100510 kind:data(any) addr:0x02100510
 @3482 kind:data(any) addr:0x021005e8 local
 gRoamerTrapSceneRecord kind:data(any) addr:0x021005f0
 gStampMask kind:data(any) addr:0x02100604
-data_ov128_021006c4 kind:data(any) addr:0x021006c4
+gObjectFadeLatch kind:data(any) addr:0x021006c4
 @2540 kind:data(any) addr:0x021006c8 local
 @2559 kind:data(any) addr:0x021006d0 local
 @2626 kind:data(any) addr:0x021006d8 local

@@ -1776,7 +1776,7 @@ void ShotScene::DrawCatchBursts() {
     s32 burstIndex;
     for (burstIndex = 0; burstIndex < 16; burstIndex++) {
         if (mCatchBursts[burstIndex].mIsShown != 0) {
-            DrawEntriesOnBoth(data_ov127_020b3c44[mCatchBursts[burstIndex].mImageIndex],
+            DrawEntriesOnBoth(gCatchBurstImageEntries[mCatchBursts[burstIndex].mImageIndex],
                               mCatchBursts[burstIndex].mPosX >> 12, mCatchBursts[burstIndex].mPosY >> 12, -1, -1);
         }
     }

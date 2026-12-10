@@ -83,7 +83,7 @@ inline SettingsScreenFn SettingsScreen::GetEnterRowsStateFunc() {
     return &SettingsScreen::EnterRowsState;
 }
 
-s32 data_ov052_0215b618[2] = {10, 11};
+s32 gOwnTableAnchorIndices[2] = {10, 11};
 
 void *gOwnTableOamEntries[2] = {gOwnTableOamEntry0, gOwnTableOamEntry1};
 
@@ -412,12 +412,12 @@ void SettingsScreen::AdvanceSlideTowardZero() {
 
 s32 SettingsScreen::AdvanceOnExecute() {
     static SettingsScreenFn data_ov052_0215c8c0[20] = {
-        GetSlideInUntilReadyFunc(),       GetUntilParticipantsReadyFunc(),      GetEnterRowsStateFunc(),
-        GetRowLevelsAndSelectedRowFunc(), GetHoldThenManualOrRandomEntryFunc(), GetResetBgScreensAndStateFunc(),
-        GetSelectedEntryByInputFunc(),    GetHoldThenConfirmOrBackFunc(),       GetUntilTransitionDoneFunc(),
-        GetStartGameWithLivesFunc(),      GetUntilTransitionDoneAtState10Func(),         GetSlideInToRowsFunc(),
-        GetSlideOutToEntriesFunc(),       GetEaseOffsetThenResetFunc(),         GetSlideInToEntriesFunc(),
-        GetSlideOutToRowsFunc(),          GetEaseOffsetAndRestoreSubBg1Func(),  GetConfirmShiftAwayFunc(),
+        GetSlideInUntilReadyFunc(),       GetUntilParticipantsReadyFunc(),       GetEnterRowsStateFunc(),
+        GetRowLevelsAndSelectedRowFunc(), GetHoldThenManualOrRandomEntryFunc(),  GetResetBgScreensAndStateFunc(),
+        GetSelectedEntryByInputFunc(),    GetHoldThenConfirmOrBackFunc(),        GetUntilTransitionDoneFunc(),
+        GetStartGameWithLivesFunc(),      GetUntilTransitionDoneAtState10Func(), GetSlideInToRowsFunc(),
+        GetSlideOutToEntriesFunc(),       GetEaseOffsetThenResetFunc(),          GetSlideInToEntriesFunc(),
+        GetSlideOutToRowsFunc(),          GetEaseOffsetAndRestoreSubBg1Func(),   GetConfirmShiftAwayFunc(),
         GetConfirmShiftBackFunc(),        GetEnterEntryInputStateFunc(),
     };
     RefreshTouchState();
@@ -869,7 +869,8 @@ void SettingsScreen::StartGameWithLives() {
     s32 linkSessionKind = gLinkSessionKind;
     u8 selectedEntryValue = GetEntryArchiveIndex();
     SetupCourseAndRequestObject(0xf, (u8) linkSessionKind, 9, selectedEntryValue, 0, gOwnParticipantIndex, 3,
-                                data_0208ae54[0], data_0208ae54[1], 0, 0xff, 1, 1, 0xff, 0, 0, -1);
+                                gParticipantCharacterIndices[0], gParticipantCharacterIndices[1], 0, 0xff, 1, 1, 0xff,
+                                0, 0, -1);
     gScreenTransitionHolder.mScreenTransition.EnableMainScreenBothSlots();
     gScreenTransitionHolder.mScreenTransition.EnableSubScreenBothSlots();
     data_02085a58 = 0;
@@ -977,9 +978,9 @@ void SettingsScreen::DrawRowsAndButtons() {
     } else {
         selectionValue = 2;
     }
-    s32 tableIndex = data_0208ae54[gOwnParticipantIndex];
-    AddSubOamEntriesAtEntryPos(data_ov052_0215b618[tableIndex], gOwnTableOamEntries[tableIndex], 0, selectionValue, 0,
-                               0, 0, NULL, 0, 0, z);
+    s32 tableIndex = gParticipantCharacterIndices[gOwnParticipantIndex];
+    AddSubOamEntriesAtEntryPos(gOwnTableAnchorIndices[tableIndex], gOwnTableOamEntries[tableIndex], 0, selectionValue,
+                               0, 0, 0, NULL, 0, 0, z);
     AddSubOamEntriesAtEntryPos(gLivesLevelOamIndex[gLivesLevel], gLivesLevelOamEntries[gLivesLevel], 0, selectionValue,
                                0, 0, 0, NULL, 0, 0, z);
     if (mSelectedRow == 3) {
@@ -1033,7 +1034,7 @@ void SettingsScreen::DrawRowsAndButtons() {
                         break;
                 }
             }
-            AddSubOamEntriesAtEntryPos(data_ov052_0215b7ec[i], gButtonOamEntries[i & 1], 0, buttonValue, 0, 0, 0, NULL,
+            AddSubOamEntriesAtEntryPos(gButtonAnchorIndices[i], gButtonOamEntries[i & 1], 0, buttonValue, 0, 0, 0, NULL,
                                        0, 0, z);
         }
         u8 lastRowValue;
@@ -1170,7 +1171,7 @@ void SettingsScreen::RefreshDrawOffsetFromEntry() {
 void SettingsScreen::WriteSubBg2Tiles() {
     s32 leftWinCount;
     s32 rightWinCount;
-    if (data_0208ae54[0] == 0) {
+    if (gParticipantCharacterIndices[0] == 0) {
         leftWinCount = gWinsBySlot[0];
         rightWinCount = gWinsBySlot[1];
     } else {
@@ -1250,7 +1251,7 @@ void InitMainScreenLoadOverlaysAndFiles(void) {
             AcquireHeapFileInActiveSlots(gExtendedPaletteFileIds[i][j], 1);
         }
     }
-    if (data_0208ae54[gOwnParticipantIndex] == 0) {
+    if (gParticipantCharacterIndices[gOwnParticipantIndex] == 0) {
         LoadFileTableByIndex(0xe);
     } else {
         LoadFileTableByIndex(0xf);
@@ -1272,4 +1273,4 @@ void InitMainScreenLoadOverlaysAndFiles(void) {
     gMessageFile = AcquireHeapFileInActiveSlots(GetMessageFileId(4), 0);
 }
 
-s32 data_ov052_0215b7ec[8] = {0x12, 0x13, 0x14, 0x15, 0x16, 0x17, 0x18, 0x19};
+s32 gButtonAnchorIndices[8] = {0x12, 0x13, 0x14, 0x15, 0x16, 0x17, 0x18, 0x19};

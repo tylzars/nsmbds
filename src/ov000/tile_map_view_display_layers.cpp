@@ -523,7 +523,7 @@ void TileMapView::ResetSlot(Vector *position, s32 slot, BOOL isInitOnCreate) {
         mHorizontalLead[slot] = 0;
         mHorizontalLeadPixels[slot] = 0;
     }
-    data_ov000_020cace0[slot] = 0;
+    gSurfaceInitValueBySlot[slot] = 0;
     gRegionTransitionRecordNumber[slot] = 0;
     gRegionMovePending[slot] = 0;
     mFrozenScrollX = 0;
@@ -612,7 +612,7 @@ void TileMapView::ResetSlot(Vector *position, s32 slot, BOOL isInitOnCreate) {
     horizontalMode = GetBg3EntryOrFirst(bg3BackgroundId)->mHorizontalMode;
     mBg3Layers[slot].mHorizontalMode = horizontalMode;
     gSurfaceHeights[slot] = 0xff000000;
-    data_ov000_020cadac[slot] = 0xff000000;
+    gPrevSurfaceHeights[slot] = 0xff000000;
     g = GetBg3EntryOrFirst(bg3BackgroundId)->mScreenIndex;
     if ((slot == gOwnParticipantIndex || isInitOnCreate != 0) && g != 0xffff) {
         if (gBg3ScreenResetHandlers[(u8) g] != 0) {
@@ -700,7 +700,7 @@ s32 TileMapViewProcess::TryInitOnCreate() {
         gZoomFactorMax[i] = 0x1000;
         mHorizontalLeadPixels[i] = 0;
         mHorizontalLead[i] = 0;
-        data_ov000_020cace0[i] = 0;
+        gSurfaceInitValueBySlot[i] = 0;
         gSlotViewVelocity[i].x = 0;
         gSlotViewVelocity[i].y = 0;
         gSlotViewVelocity[i].z = 0;

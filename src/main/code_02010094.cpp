@@ -58,7 +58,7 @@ extern "C" OamSourceEntry gLinkLevelOamEntry = {0x40000000, 0xffff0000};
 u8 data_02088838;
 u8 gConnectionInitBits;
 u8 gRequestedStage;
-u8 data_020887e8;
+u8 gLanguage;
 u8 gIsMultiBootOrFakeScan;
 u8 data_02088824;
 u8 gConnectionLevel;
@@ -66,7 +66,7 @@ u8 data_02088828;
 u8 gMaxParticipantCount;
 u8 gPresentParticipantCount;
 u8 gMessageThreadCreated;
-u8 data_0208880c;
+u8 gParticipantCountThreshold;
 u8 data_02088834;
 u8 gOwnParticipantIndex;
 u8 data_0208881c;
@@ -334,17 +334,17 @@ void InitConnectionState(u32 a) {
     gConnectionLevel = 0;
     data_0208881c = a - 1;
     gPresentParticipantCount = 1;
-    data_0208880c = 0;
+    gParticipantCountThreshold = 0;
     gOwnParticipantIndex = 0;
     if (ConnectionMB_IsMultiBootChild() != 0) {
         gIsMultiBootOrFakeScan = 1;
         MI_CpuCopy8(func_02046860(), data_0208884c, 2);
-        data_020887e8 = data_0208884c[0];
+        gLanguage = data_0208884c[0];
     } else {
         gIsMultiBootOrFakeScan = 0;
         MI_CpuFill8(data_0208884c, 0, 2);
         OS_GetOwnerInfo(&ownerInfo);
-        data_020887e8 = ownerInfo.mLanguage;
+        gLanguage = ownerInfo.mLanguage;
     }
     data_020887f4 = 0;
     gCurrentStage = 0;

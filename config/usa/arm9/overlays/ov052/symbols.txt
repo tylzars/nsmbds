@@ -246,7 +246,7 @@ __sinit_code_02159680.cpp kind:function(arm,size=0x33c) addr:0x0215b274 local
 .p__sinit_opponent_search_screen.cpp kind:data(word) addr:0x0215b5b4 local
 .p__sinit_code_02159680.cpp kind:data(word) addr:0x0215b5b8 local
 gTwoPlayerCourseIntroScreenKind kind:data(any) addr:0x0215b5c0
-data_ov052_0215b618 kind:data(any) addr:0x0215b618
+gOwnTableAnchorIndices kind:data(any) addr:0x0215b618
 @3996 kind:data(any) addr:0x0215b620 local
 gOwnTableOamEntries kind:data(any) addr:0x0215b628
 @4010 kind:data(any) addr:0x0215b630 local
@@ -299,7 +299,7 @@ gSecondRowLevelOamIndex kind:data(any) addr:0x0215b7ac
 gSecondRowLevelOamEntries kind:data(any) addr:0x0215b7b8
 gDecidedRoundCountOamEntries kind:data(any) addr:0x0215b7c4
 gEntryOamEntries kind:data(any) addr:0x0215b7d8
-data_ov052_0215b7ec kind:data(any) addr:0x0215b7ec
+gButtonAnchorIndices kind:data(any) addr:0x0215b7ec
 _ZTV14SettingsScreen kind:data(word[20]) addr:0x0215b80c
 gOwnTableOamEntry0 kind:data(any) addr:0x0215b85c
 data_ov052_0215b864 kind:data(any) addr:0x0215b864
@@ -397,7 +397,7 @@ data_ov052_0215bdec kind:data(any) addr:0x0215bdec
 @2647 kind:data(any) addr:0x0215be74 local
 gAnchorEntry6 kind:data(any) addr:0x0215beec
 data_ov052_0215bef4 kind:data(any) addr:0x0215bef4
-data_ov052_0215befc kind:data(any) addr:0x0215befc
+gButtonImageOamSourceEntries kind:data(any) addr:0x0215befc
 data_ov052_0215bf18 kind:data(any) addr:0x0215bf18
 data_ov052_0215bf58 kind:data(any) addr:0x0215bf58
 data_ov052_0215bf98 kind:data(any) addr:0x0215bf98

@@ -26,7 +26,7 @@ static inline u8 ComputeRankStrength(u8 rankIndex) {
 }
 
 u64 gDeckRefillMask;
-const Unk02115608 data_ov129_021155f8 = {1, 1, 1, 1};
+const Unk02115608 gRankTimerTopFlagsInitial = {1, 1, 1, 1};
 const Unk0211554c gOtherStartPosYByPlayerCount = {-0x1000, -0x48000, -0x70000};
 
 s32 gCurrentBannerId = 0x2f;
@@ -38,8 +38,8 @@ s32 gPlayerOrderOffset;
 u64 gDeckAvailableMask;
 const Unk0211554c gOtherSpacingYByPlayerCount = {0, 0x38000, 0x38000};
 s32 gCounterPosXByPlayer[4] = {0x18000, 0x58000, 0x98000, 0xd8000};
-const Unk02115608 data_ov129_02115608 = {1, 1, 1, 1};
-const Unk02115608 data_ov129_02115618 = {1, 1, 1, 1};
+const Unk02115608 gWinnerFlagsInitial = {1, 1, 1, 1};
+const Unk02115608 gRankMessageTopFlagsInitial = {1, 1, 1, 1};
 
 inline Unk020d917cFn UnkStruct_020d917c::GetAdvanceArrivalAndStartTokensFromStartArrival() {
     return &UnkStruct_020d917c::AdvanceArrivalAndStartTokens;
@@ -458,7 +458,7 @@ void UnkStruct_020d917c::AdvanceTimerThenFlagWinners() {
     if (ApproachTargetValueHalfword(&mTimer, 0, 1) == 0) {
         return;
     }
-    Unk02115608 winnerFlags = data_ov129_02115608;
+    Unk02115608 winnerFlags = gWinnerFlagsInitial;
     for (s32 i = 0; i < 4; i++) {
         if (mPlayerCounters[i].mHasGivenUp != 0) {
             winnerFlags.mIsTopByPlayer[i] = 0;
@@ -560,7 +560,7 @@ void UnkStruct_020d917c::AdvanceCountersToFinalPositions() {
 
 void UnkStruct_020d917c::FlagTopAmountAndStartRankTimer() {
     RemoveButtonsOfKind(47);
-    Unk02115608 topFlags = data_ov129_021155f8;
+    Unk02115608 topFlags = gRankTimerTopFlagsInitial;
     if ((gMainDispcntFlags & 8) != 0) {
         gMainDispcntFlags &= ~12;
         gMainDispcntFlags |= 1;
@@ -601,7 +601,7 @@ void UnkStruct_020d917c::AdvanceTimerThenStartRankMessage() {
     if (ApproachTargetValueHalfword(&mTimer, 0, 1) == 0) {
         return;
     }
-    Unk02115608 topFlags = data_ov129_02115618;
+    Unk02115608 topFlags = gRankMessageTopFlagsInitial;
     s32 isAllEqual = 1;
     for (s32 i = 0; i < 4; i++) {
         if ((gParticipantFlags[i] & 2) != 0) {
@@ -869,7 +869,7 @@ void PlayerCard::DrawAtOffset(PlaneVector *offsetPos) {
     if (mState == 0) {
         return;
     }
-    if (mIsBlinking != 0 && (data_0208b668 & 8) != 0) {
+    if (mIsBlinking != 0 && (gElapsedFrames & 8) != 0) {
         return;
     }
     PlaneVector drawPos = ComputeSum(mPos, &offsetPos->mX);
@@ -912,7 +912,7 @@ void UnkStruct_020d917c::DrawOtherPlayerEntry() {
         return;
     }
     DrawEntryByIndex(playerInOrder, 120, 80, 0, -1);
-    if ((data_0208b668 & 16) != 0) {
+    if ((gElapsedFrames & 16) != 0) {
         DrawEntriesOnLower(data_ov129_02121410.mFirstEntries, 156, 80, -1, -1);
     } else {
         DrawEntriesOnLower(data_ov129_02121410.mSecondEntries, 156, 80, -1, -1);

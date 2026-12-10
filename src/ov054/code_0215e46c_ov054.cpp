@@ -49,7 +49,7 @@ void CourseScene::InitCourseSetup() {
             s32 itemIndex;
             SplitFlatItemIndex(flatIndex, NULL, NULL, &itemIndex);
             gCurrentFlatItemIndex = flatIndex;
-            data_02085a3c = itemIndex;
+            gFlagTableIndex = itemIndex;
             LoadCourseTablesAndPathsIfLinked();
             SetStuckWatchMode(flatIndex);
         }

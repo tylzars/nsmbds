@@ -52,7 +52,7 @@ void CourseScene::InitUpperFileIdSetup() {
         s32 splitResult;
         SplitFlatItemIndex(flatIndex, NULL, NULL, &splitResult);
         gCurrentFlatItemIndex = flatIndex;
-        data_02085a3c = splitResult;
+        gFlagTableIndex = splitResult;
         LoadCourseTablesAndPathsIfLinked();
     }
     LoadOrReleaseOverlaysByRowValues((u8 *) gCourseTables[13], 1);

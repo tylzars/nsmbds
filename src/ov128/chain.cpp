@@ -1313,7 +1313,7 @@ RiseMarker gRiseMarker[1];
 u16 gAppearanceByIndex[16];
 DropMarker gDropMarkers[16];
 
-void *gSegmentImages[11] = {data_ov127_020b3e0c,
+void *gSegmentImages[11] = {gSegmentImage0EntriesPointer,
                             data_ov127_020b3e18,
                             data_ov127_020b3e00,
                             data_ov127_020b3e3c[0],

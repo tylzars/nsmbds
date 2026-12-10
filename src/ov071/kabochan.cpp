@@ -27,7 +27,7 @@ const TileBoundsRecord gKabochanSideBounds = {0, 0x8000, 0x8000};
 const ColliderParams gKabochanColliderParams = {0, 0x8000, 0x8000, 0x8000, 4,
                                                 0, 0xd3,   0xfffe, 0,      ResolveEnemyOrPlayerContact};
 const u16 gKabochanPaletteOffsetByIndex[] = {0, 0x20};
-const s16 data_ov071_021792a8[] = {0x200, -0x200};
+const s16 gKabochanAngleYPerCallByFacing[] = {0x200, -0x200};
 const s16 gKabochanAngleYTable[] = {0x2000, -0x2000};
 
 Process *CreateKabochan(void) {
@@ -161,7 +161,7 @@ void Kabochan::ResolveContactWithPlayer(Collider *collider, ReactiveObject *reac
         BOOL isFlipping = mCurrentFunc == flipFunc;
         if (isFlipping != 0) {
             mFacing = nearestHorizontalSignBit;
-            if (data_ov071_021792a8[nearestHorizontalSignBit] > 0) {
+            if (gKabochanAngleYPerCallByFacing[nearestHorizontalSignBit] > 0) {
                 mRotation.mAngleY = 0x2000;
                 mVelocity.x = 0x800;
             } else {
@@ -216,7 +216,7 @@ BOOL Kabochan::AdvanceFlipFacingAndRotateYaw(s32 a) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (mCurrentFuncStep != -1) {
         u8 facing = mFacing;
-        mRotation.mAngleY = mRotation.mAngleY + data_ov071_021792a8[facing];
+        mRotation.mAngleY = mRotation.mAngleY + gKabochanAngleYPerCallByFacing[facing];
         if (mRotation.mAngleY == gKabochanAngleYTable[facing]) {
             SetCurrentFunc(&Kabochan::AdvanceMoveUntilSideContact, 0);
         }

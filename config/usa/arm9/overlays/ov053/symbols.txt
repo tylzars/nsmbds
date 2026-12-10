@@ -1,4 +1,4 @@
 _Z14GetArchiveHeapv kind:function(arm,size=0x10) addr:0x0215cc60
 _Z17DeleteArchiveHeapv kind:function(arm,size=0x2c) addr:0x0215cc70
 _Z17CreateArchiveHeapv kind:function(arm,size=0x2c) addr:0x0215cc9c
-data_ov053_0215cce0 kind:bss addr:0x0215cce0
+gArchiveHeapBlock kind:bss addr:0x0215cce0

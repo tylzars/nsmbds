@@ -1367,7 +1367,7 @@ data_ov000_020cacd0 kind:bss(size=0x2) addr:0x020cacd0
 gPathScrollNextPointIndex kind:bss(size=0x2) addr:0x020cacd4
 gRegionPartNumber kind:bss(size=0x2) addr:0x020cacd8
 gRegionMovePending kind:bss(size=0x2) addr:0x020cacdc
-data_ov000_020cace0 kind:bss(size=0x2) addr:0x020cace0
+gSurfaceInitValueBySlot kind:bss(size=0x2) addr:0x020cace0
 gGlobalTimerCycle kind:bss(size=0x2) addr:0x020cace4
 gIsAutoScrollActive kind:bss(size=0x2) addr:0x020cace8
 gGlobalTimerRemaining kind:bss(size=0x2) addr:0x020cacec
@@ -1408,7 +1408,7 @@ gViewHeight kind:bss addr:0x020cad8c
 gViewTop kind:bss addr:0x020cad94
 gScrollEdgeX kind:bss addr:0x020cad9c
 gViewWidth kind:bss addr:0x020cada4
-data_ov000_020cadac kind:bss addr:0x020cadac
+gPrevSurfaceHeights kind:bss addr:0x020cadac
 gZoom kind:bss addr:0x020cadb4
 gLeftBoundOverrides kind:bss addr:0x020cadbc
 gSlotLeftBounds kind:bss addr:0x020cadc4

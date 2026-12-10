@@ -58,5 +58,5 @@ public:
     /* 403 */ s8 mCurrentFuncStep;
 };
 
-extern const s32 data_ov058_02173630[2];
+extern const s32 gTogepukuVelocityXByFacing[2];
 extern const ColliderParams gTogepukuColliderParams;

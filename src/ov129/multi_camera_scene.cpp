@@ -27,7 +27,7 @@ void MultiCameraScene::SetupBanksAndLoadObjFiles() {
     gSubDispcntFlags = 16;
     ClearBgScrolls();
     DisableAllVramBanks();
-    data_0208b5f8 = 1;
+    gIsMainOamOnly = 1;
     DisableEachVramBankWrapper();
     GX_SetBankForTex(1);
     GX_SetBankForTexPltt(64);
@@ -70,7 +70,7 @@ void MultiCameraScene::SetupBanksAndLoadObjFiles() {
 }
 
 void MultiCameraScene::ClearMainOamOnly() {
-    data_0208b5f8 = 0;
+    gIsMainOamOnly = 0;
 }
 
 BOOL MultiCameraScene::TryPassCreateGate() {
@@ -93,7 +93,7 @@ BOOL MultiCameraScene::TryPassExecuteGate() {
     if (!LiveScene::TryPassExecuteGate()) {
         return FALSE;
     }
-    if (data_0208b668 & 1) {
+    if (gElapsedFrames & 1) {
         mEmitterManagers.AdvanceEmitterManagers();
     }
     return TRUE;

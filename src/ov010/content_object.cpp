@@ -230,7 +230,7 @@ s32 ContentObject::ReactToHazard() {
     mVelocity.y = 0x2800;
     u16 kind = mKind;
     if (kind == 0 || kind == 6 || kind == 13) {
-        mVelocity.x = data_ov010_021214dc[mHazardSide];
+        mVelocity.x = gContentVelocityXBySide[mHazardSide];
         mFacing = mHazardSide;
     } else if (kind == 2) {
         mVelocity.x = gRunSpeedByFacing[mHazardSide];
@@ -805,7 +805,7 @@ BOOL ContentObject::AdvanceRun() {
     if (mHandlerFuncStep == 0) {
         mHandlerFuncStep++;
         if (mLandingStep == 0) {
-            mVelocity.x = data_ov010_021214dc[mFacing];
+            mVelocity.x = gContentVelocityXBySide[mFacing];
         } else {
             mVelocity.x = 0;
         }
@@ -820,7 +820,7 @@ BOOL ContentObject::AdvanceRun() {
                     mVelocity.x = gRunSpeedByFacing[mFacing];
                 }
                 if (mLandingStep == 1) {
-                    mVelocity.x = data_ov010_021214dc[mFacing];
+                    mVelocity.x = gContentVelocityXBySide[mFacing];
                     mLandingStep = 2;
                 }
             }

@@ -123,7 +123,7 @@ s32 CourseIntroScreen::Release() {
     data_02088b54 &= ~1;
     gSleepFlags &= ~0x20;
     FreeToHeapWrapper(gMainHeap, mLayoutFileCopy);
-    if (data_0203bd30 != 3) {
+    if (gRequestedKind != 3) {
         func_ov054_0215e444();
     }
     gScreenTransitionHolder.mScreenTransition.EnableSubScreenBothSlots();

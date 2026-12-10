@@ -1414,7 +1414,7 @@ void MultiDie::DrawDieImage(PlaneVector groupPos) {
         return;
     }
     if (mIsBlinking != 0) {
-        if ((data_0208b668 & 8) != 0) {
+        if ((gElapsedFrames & 8) != 0) {
             return;
         }
     }
@@ -1451,7 +1451,7 @@ void MultiDiceScene::DrawValueColumn() {
         s32 variant = 0;
         if (isBlinkValue == 0) {
         } else {
-            if ((data_0208b668 & 8) != 0) {
+            if ((gElapsedFrames & 8) != 0) {
                 variant = 1;
             }
         }
@@ -1781,7 +1781,7 @@ BOOL TokenPayoutCounter::AdvanceTokenPayoutAndIsDone(s16 *payoutStartTimer, s16 
             return TRUE;
         }
     }
-    if ((data_0208b668 & 3) == 0) {
+    if ((gElapsedFrames & 3) == 0) {
         s32 hasMoved = 0;
         for (s32 j = 0; j < 4; j++) {
             if ((gParticipantFlags[j] & 2) != 0 && gIsWinnerByPlayer[j] != 0) {

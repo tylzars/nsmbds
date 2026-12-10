@@ -42,10 +42,10 @@ template <class T> static inline BOOL func_ov015_02132f80_inline_b(T *valuePtr, 
     return *valuePtr == *comparandPtr;
 }
 
-const s16 data_ov015_021344f4[2] = {-0x400, 0x400};
+const s16 gBossPackunAngleYPerCallByFacing[2] = {-0x400, 0x400};
 const s16 gBossPackunYawTargetByFacing[2] = {-0x3000, 0x3000};
 const s16 gBossPackunYawPerCallByFacing[2] = {-0x400, 0x400};
-const s16 data_ov015_021344ec[2] = {-0x3000, 0x3000};
+const s16 gBossPackunAngleYLimitByFacing[2] = {-0x3000, 0x3000};
 const s32 gPushVelocityXBySide[2] = {0x2000, -0x2000};
 const s16 gLeapVelocityXByTierAndFacing[3][2] = {{0x3000, -0x3000}, {0x3800, -0x3800}, {0x4000, -0x4000}};
 const Vec3 gBoundsAnchorOffset = {0x18000, 0, 0};
@@ -1111,8 +1111,8 @@ BOOL BossPackun::AdvanceChaseThenLeap(s32 startKind) {
                 break;
             case BOSS_PACKUN_CHASE_STEP_RAMP_ANIMATION_SPEED: {
                 if (mYawKind == 1) {
-                    mRotation.mAngleY += data_ov015_021344f4[mFacing];
-                    if (mRotation.mAngleY == data_ov015_021344ec[mFacing]) {
+                    mRotation.mAngleY += gBossPackunAngleYPerCallByFacing[mFacing];
+                    if (mRotation.mAngleY == gBossPackunAngleYLimitByFacing[mFacing]) {
                         mFacing ^= 1;
                         mYawKind = 0;
                     }

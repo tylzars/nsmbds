@@ -3,7 +3,7 @@
 
 void *gDecorKind0To2Image = gDecorKind0To2Entries;
 s32 gDecorKind0To2Entries[2] = {-0x3e0f7f20, -0xbffb};
-FrameSequenceTable data_ov129_0211e678[2] = {gFirstSequenceTableRows, 6, gSecondSequenceTableRows, 6};
+FrameSequenceTable gFirstAndSecondSequenceTables[2] = {gFirstSequenceTableRows, 6, gSecondSequenceTableRows, 6};
 s32 gFirstSequenceTableFrame5Image[4] = {0x401400fe, 0x584e, -0x3e1fbf0d, -0xa773};
 s32 gSecondSequenceTableFrame5Image[4] = {0x51dc00fe, 0x584e, -0x2e1fbf0d, -0xa773};
 s32 gFirstSequenceTableFrame4Image[6] = {0x400f00fa, 0x584e, -0x7e02ff0d, 0x5891, -0x7e1cff0d, -0xa773};

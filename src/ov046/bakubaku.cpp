@@ -29,8 +29,8 @@ inline Vector::Vector() {}
 BakubakuFn gBakubakuDefaultFuncEntry = &Bakubaku::AdvancePatrolUntilPlayerNear;
 ProcessKindRecord gBakubakuRecord = {{CreateBakubaku, 0x70, 0x82}, LoadBakubakuFiles};
 BakubakuFn gBakubakuTowardNearestFuncEntry = &Bakubaku::AdvanceTowardNearestUntilNear;
-const s32 data_ov046_02148414[2] = {0x800, -0x800};
-const s32 data_ov046_0214840c[2] = {0x800, -0x800};
+const s32 gBakubakuTargetVelocityXByPatrol[2] = {0x800, -0x800};
+const s32 gBakubakuVelocityXByFacing[2] = {0x800, -0x800};
 BakubakuFn gBakubakuSuckThenBiteFuncEntry = &Bakubaku::AdvanceSuckThenBite;
 const s16 gBakubakuAngleYTable[2] = {0x4000, -0x4000};
 BakubakuFn gBakubakuTowardOffsetFuncEntry = &Bakubaku::AdvanceTowardOffsetUntilTimerEnds;
@@ -193,7 +193,7 @@ BOOL Bakubaku::AdvancePatrolDirection() {
     if (zone == 1) {
         mHasFlippedFacing = 0;
         mSpeedPerCall = 0x80;
-        mTargetVelocity.x = data_ov046_02148414[mPatrolDirection];
+        mTargetVelocity.x = gBakubakuTargetVelocityXByPatrol[mPatrolDirection];
     } else if (zone == 2) {
         if (mHasFlippedFacing == 0 && mIsRotatingYaw == 0) {
             mFacing ^= 1;
@@ -226,8 +226,8 @@ BOOL Bakubaku::AdvanceRotateYawIfFlipped() {
 void Bakubaku::AdvancePatrolMovement() {
     if ((gCourseFrames & 7) == 0) {
         u8 tableIndex = (mVerticalReversalCount & 1) & 0xff;
-        mVelocity.y += data_ov046_021483fc[tableIndex];
-        if (mVelocity.y == data_ov046_02148404[tableIndex]) {
+        mVelocity.y += gBakubakuVelocityYIncrements[tableIndex];
+        if (mVelocity.y == gBakubakuVelocityYLimits[tableIndex]) {
             mVerticalReversalCount++;
         }
     }
@@ -250,7 +250,7 @@ BOOL Bakubaku::AdvancePatrolUntilPlayerNear() {
     s32 step = mCurrentFuncStep;
     if (step == 0) {
         mCurrentFuncStep = step + 1;
-        mVelocity.x = data_ov046_0214840c[mFacing];
+        mVelocity.x = gBakubakuVelocityXByFacing[mFacing];
         mVelocity.y = 0;
         mVelocity.z = 0;
         mVelocity.x = 0;
@@ -604,7 +604,7 @@ BOOL Bakubaku::TryInitOnCreate() {
     mUnk_5ca[1] = 0;
     mIsPlayerAtNode = 0;
     mFirstTimer = 0;
-    mVelocity.x = data_ov046_0214840c[mFacing];
+    mVelocity.x = gBakubakuVelocityXByFacing[mFacing];
     mVelocity.y = 0;
     mVelocity.z = 0;
     mRotation.mAngleY = gBakubakuAngleYTable[mFacing];
@@ -667,8 +667,8 @@ BOOL Bakubaku::IsOutsideView() {
     return FALSE;
 }
 
-const s32 data_ov046_02148404[2] = {-0x400, 0x400};
-const s32 data_ov046_021483fc[2] = {-0x100, 0x100};
+const s32 gBakubakuVelocityYLimits[2] = {-0x400, 0x400};
+const s32 gBakubakuVelocityYIncrements[2] = {-0x100, 0x100};
 const ColliderParams data_ov046_0214841c = {0, 0, 0xc000, 0xc000, 4, 0, 0x93, -2, 0, NULL};
 BakubakuFn gBakubakuEatenFuncEntry = &Bakubaku::AdvanceEatenUntilTimerEnds;
 const ColliderParams data_ov046_02148438 = {0, 0x6000, 0xc000, 0xc000, 4,

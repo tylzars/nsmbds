@@ -2,10 +2,10 @@
 #include "ov053/unk_types.h"
 #include "code_02044cc8.h"
 
-u8 data_ov053_0215cce0[0x2a800];
+u8 gArchiveHeapBlock[0x2a800];
 
 void CreateArchiveHeap(void) {
-    gArchiveHeap = CreateExpHeapInBlock(data_ov053_0215cce0, 0x2a800);
+    gArchiveHeap = CreateExpHeapInBlock(gArchiveHeapBlock, 0x2a800);
 }
 
 void DeleteArchiveHeap(void) {

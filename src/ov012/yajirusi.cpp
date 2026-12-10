@@ -77,11 +77,11 @@ s32 Yajirusi::TryInitOnCreate() {
     mUnk_4a4 = (creationParam >> 16) & 0xf;
     mRotation.mAngleZ = gYajirusiAngleZTable[(creationParam >> 4) & 0xf];
     if (mUnk_4a4 == 0) {
-        mPos.x += data_ov012_02131f2c[(creationParam >> 12) & 0xf];
-        mPos.y += data_ov012_02131f48[(creationParam >> 8) & 0xf];
+        mPos.x += gYajirusiOffsetsX[(creationParam >> 12) & 0xf];
+        mPos.y += gYajirusiOffsetsY[(creationParam >> 8) & 0xf];
     } else {
-        mPos.x += data_ov012_02131f74[(creationParam >> 12) & 0xf];
-        mPos.y += data_ov012_02131f58[(creationParam >> 8) & 0xf];
+        mPos.x += gYajirusiScaledOffsetsX[(creationParam >> 12) & 0xf];
+        mPos.y += gYajirusiScaledOffsetsY[(creationParam >> 8) & 0xf];
     }
     mPos.z = 0;
     if (mUnk_4a4 != 0) {
@@ -137,9 +137,9 @@ s32 Yajirusi::Release() {
 
 YajirusiFn gYajirusiHandler = &Yajirusi::func_ov012_02130d84;
 
-const s32 data_ov012_02131f2c[3] = {0, -0x20000, 0x20000};
+const s32 gYajirusiOffsetsX[3] = {0, -0x20000, 0x20000};
 const s16 gYajirusiAngleZTable[8] = {0, 0x2000, 0x4000, 0x6000, -0x8000, -0x6000, -0x4000, -0x2000};
-const s32 data_ov012_02131f48[4] = {0, -0x20000, -0x40000, -0x60000};
-const s32 data_ov012_02131f58[7] = {0, -0x4000, -0x8000, -0xc000, -0x10000, -0x18000, -0x1c000};
-const s32 data_ov012_02131f74[9] = {0, -0x4000, 0x4000, -0x8000, 0x8000, -0x10000, 0x10000, -0x14000, 0x14000};
+const s32 gYajirusiOffsetsY[4] = {0, -0x20000, -0x40000, -0x60000};
+const s32 gYajirusiScaledOffsetsY[7] = {0, -0x4000, -0x8000, -0xc000, -0x10000, -0x18000, -0x1c000};
+const s32 gYajirusiScaledOffsetsX[9] = {0, -0x4000, 0x4000, -0x8000, 0x8000, -0x10000, 0x10000, -0x14000, 0x14000};
 ProcessKindRecord gYajirusiRecord = {{CreateYajirusi, 0x4d, 0x59}, LoadYajirusiFiles};

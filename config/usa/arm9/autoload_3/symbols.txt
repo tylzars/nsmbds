@@ -49,7 +49,7 @@ gPendingCourseLowBits kind:bss(size=0x1) addr:0x02085a2c
 gRememberedWorldIndex kind:bss(size=0x1) addr:0x02085a30
 gRememberedLowBits kind:bss(size=0x1) addr:0x02085a34
 data_02085a38 kind:bss(size=0x1) addr:0x02085a38
-data_02085a3c kind:bss(size=0x1) addr:0x02085a3c
+gFlagTableIndex kind:bss(size=0x1) addr:0x02085a3c
 data_02085a40 kind:bss(size=0x1) addr:0x02085a40
 data_02085a44 kind:bss(size=0x1) addr:0x02085a44
 data_02085a48 kind:bss(size=0x1) addr:0x02085a48
@@ -96,7 +96,7 @@ gScreenTransition kind:bss addr:0x02085b14
 data_02085b18 kind:bss addr:0x02085b18
 gToonTableRotationCounter kind:bss addr:0x02085b1c
 gViewMatrix kind:bss addr:0x02085b20
-data_02085b50 kind:bss addr:0x02085b50
+gViewMatrixInverse kind:bss addr:0x02085b50
 gToonTable kind:bss(size=0x40) addr:0x02085b80
 gBgScrollModeBits kind:bss addr:0x02085bc0
 gBgAffineCenterY kind:bss addr:0x02085bc4
@@ -169,7 +169,7 @@ gSubOamRecords kind:bss(size=0x400) addr:0x02087fe0
 gSubEntryPool kind:bss(size=0x400) addr:0x020883e0
 gIsEndFadeRequested kind:bss(size=0x1) addr:0x020887e0
 gEndHook kind:bss(size=0x4) addr:0x020887e4
-data_020887e8 kind:bss(size=0x1) addr:0x020887e8
+gLanguage kind:bss(size=0x1) addr:0x020887e8
 gMessageThreadCreated kind:bss(size=0x1) addr:0x020887ec
 gOwnParticipantIndex kind:bss(size=0x1) addr:0x020887f0
 data_020887f4 kind:bss(size=0x1) addr:0x020887f4
@@ -178,7 +178,7 @@ gConnectionState kind:bss(size=0x1) addr:0x020887fc
 gConnectionLevel kind:bss(size=0x1) addr:0x02088800
 gPresentParticipantCount kind:bss(size=0x1) addr:0x02088804
 gMessageThreadBusy kind:bss(size=0x1) addr:0x02088808
-data_0208880c kind:bss(size=0x1) addr:0x0208880c
+gParticipantCountThreshold kind:bss(size=0x1) addr:0x0208880c
 gIsMultiBootOrFakeScan kind:bss(size=0x1) addr:0x02088810
 gConnectionStep kind:bss(size=0x1) addr:0x02088814
 gConnectionInitBits kind:bss(size=0x1) addr:0x02088818
@@ -282,7 +282,7 @@ gTileData kind:bss addr:0x0208ae44
 gTextData kind:bss addr:0x0208ae48
 gFontData kind:bss addr:0x0208ae4c
 gTopLineBuffer kind:bss(size=0x4) addr:0x0208ae50
-data_0208ae54 kind:bss(size=0x2) addr:0x0208ae54
+gParticipantCharacterIndices kind:bss(size=0x2) addr:0x0208ae54
 data_0208ae58 kind:bss addr:0x0208ae58
 _ZGVattachFuncs$882 kind:bss addr:0x0208ae5c local
 gLineHead kind:bss addr:0x0208ae60
@@ -356,7 +356,7 @@ gStripTexturePaletteBase kind:bss addr:0x0208b4a4
 gStripScale kind:bss(size=0x10) addr:0x0208b4b4
 gTouchRecordIndex kind:bss(size=0x1) addr:0x0208b4c4
 gTouchRecords kind:bss addr:0x0208b4c8
-data_0208b4d8 kind:bss(size=0x10) addr:0x0208b4d8
+gTouchSources kind:bss(size=0x10) addr:0x0208b4d8
 gTouchX kind:bss addr:0x0208b4e8
 gTouchChanged kind:bss addr:0x0208b4ec
 gTouchDown kind:bss addr:0x0208b4f0
@@ -403,12 +403,12 @@ gMainBg1ScrollX kind:bss(size=0x2) addr:0x0208b5cc
 gMainBg0ScrollY kind:bss(size=0x2) addr:0x0208b5d0
 gMainBg0ScrollX kind:bss(size=0x2) addr:0x0208b5d4
 gActiveObjectFade kind:bss addr:0x0208b5d8
-data_0208b5dc kind:bss addr:0x0208b5dc
+gActiveBrightnessFade kind:bss addr:0x0208b5dc
 gActiveEndFade kind:bss addr:0x0208b5e0
 gSceneHooks kind:bss(size=0x4) addr:0x0208b5e4
 gTickSeededRandomState kind:bss addr:0x0208b5e8
 @220 kind:bss(size=0xc) addr:0x0208b5ec local
-data_0208b5f8 kind:bss(size=0x1) addr:0x0208b5f8
+gIsMainOamOnly kind:bss(size=0x1) addr:0x0208b5f8
 gFirstScreenMatrixRecordCount kind:bss addr:0x0208b5fc
 gSecondScreenOamEntryCount kind:bss addr:0x0208b600
 gOamBufferSecondScreen kind:bss addr:0x0208b604
@@ -417,14 +417,14 @@ gSecondScreenMatrixRecordCount kind:bss addr:0x0208b60c
 gFirstScreenOamEntryCount kind:bss(size=0x4) addr:0x0208b610
 gLastSetObjectFade kind:bss addr:0x0208b614
 gRequestedObjectArgument kind:bss addr:0x0208b618
-data_0208b61c kind:bss addr:0x0208b61c
+gEndFadeProcess kind:bss addr:0x0208b61c
 gEndResetHook kind:bss addr:0x0208b620
 @1499 kind:bss addr:0x0208b628 local
 @1500 kind:bss addr:0x0208b634 local
 gEndFade kind:bss addr:0x0208b640
 @1501 kind:bss addr:0x0208b64c local
 gObjectFade kind:bss(size=0x10) addr:0x0208b658
-data_0208b668 kind:bss addr:0x0208b668
+gElapsedFrames kind:bss addr:0x0208b668
 data_0208b66c kind:bss addr:0x0208b66c
 data_0208b670 kind:bss addr:0x0208b670
 data_0208b674 kind:bss addr:0x0208b674

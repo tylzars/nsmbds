@@ -338,7 +338,7 @@ void Gorem::RefreshHeadBoundsFixed() {
         s32 countShiftedSecond = mHeadsRemaining << 12;
         mUnk_6b4.mSecond = (s32) (((s64) countShiftedSecond * 0x10000 + 0x800) >> 12) + 0xc000;
     } else {
-        mUnk_5a4.SetScaledSideOffset(mNodePos.y - mPos.y + data_ov069_0217821c[headCount], mScale.y);
+        mUnk_5a4.SetScaledSideOffset(mNodePos.y - mPos.y + gGoremFixedHeadBoundsOffsetsY[headCount], mScale.y);
         mUnk_6b4.mSecond = 0x10000;
     }
 }
@@ -354,7 +354,7 @@ void Gorem::RefreshHeadBoundsFromNode() {
         s32 countShiftedSecond = mHeadsRemaining << 12;
         mUnk_6b4.mSecond = (s32) (((s64) countShiftedSecond * 0x10000 + 0x800) >> 12) + 0xc000;
     } else {
-        mUnk_5a4.SetScaledSideOffset(mNodePos.y - mPos.y + data_ov069_02178208[headCount], mScale.y);
+        mUnk_5a4.SetScaledSideOffset(mNodePos.y - mPos.y + gGoremNodeHeadBoundsOffsetsY[headCount], mScale.y);
         mUnk_6b4.mSecond = 0x10000;
     }
 }
@@ -1074,7 +1074,7 @@ void Gorem::RefreshNodePositionsAfterDraw() {
 }
 
 GoremFn gUntilPlayerNearFuncEntry = Gorem::AdvanceUntilPlayerNearFunc();
-const s32 data_ov069_0217821c[5] = {0x3000, 0x14000, 0x24000, 0x34000, 0x44000};
+const s32 gGoremFixedHeadBoundsOffsetsY[5] = {0x3000, 0x14000, 0x24000, 0x34000, 0x44000};
 const s32 gStrideSpeedX[2] = {0x1000, -0x1000};
 GoremFn gWhilePlayerNearFuncEntry = Gorem::AdvanceWhilePlayerNearFunc();
 GoremFn gCrouchThenLeapFuncEntry = Gorem::AdvanceCrouchThenLeapFunc();
@@ -1111,7 +1111,7 @@ AngleLineRecord gGoremAngleLineRecord = {0, 0, 0x18000, 0xc000, -0xc000, 0, 0};
 const s32 gMoveAwayRangeX[2] = {0x9000, 0xb000};
 const ColliderParams gGoremColliderParams = {0, 0, 0, 0, 4, 0, 0x93, 0xfffe, 0, ResolveEnemyOrPlayerContact};
 const s32 gDropKindByIndex[5] = {0, 0, 1, 3, 0};
-const s32 data_ov069_02178208[5] = {0x6000, 0x14000, 0x24000, 0x34000, 0x44000};
+const s32 gGoremNodeHeadBoundsOffsetsY[5] = {0x6000, 0x14000, 0x24000, 0x34000, 0x44000};
 const s32 gLeapSpeedX[2] = {0x1200, -0x1200};
 inline GoremFn Gorem::AdvanceReverseAnimationFunc() {
     return &Gorem::AdvanceReverseAnimation;

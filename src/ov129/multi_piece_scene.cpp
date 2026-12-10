@@ -760,7 +760,7 @@ void MultiPiece::DrawIfShown() {
         return;
     }
     if (state == 3) {
-        if ((data_0208b668 & 8) != 0) {
+        if ((gElapsedFrames & 8) != 0) {
             return;
         }
     }

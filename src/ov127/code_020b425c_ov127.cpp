@@ -29,7 +29,7 @@ s32 data_ov127_020b42e8[12] = {-0x7e0cff1d, 0xc,    0x4009000a,  0x115e, 0x41f20
                                -0x7e09ff09, 0x101c, -0x7ff5bf0d, 0x109c, -0x7e147f07, -0xef70};
 s32 data_ov127_020b4498[12] = {0x4001000c,  0x115a, -0x7e0fff1a, 0,      0x41ef000c,  0x1158,
                                -0x7e0fff08, 0x101c, -0x7e187f06, 0x1090, -0x7ff77f06, -0xef6e};
-void *data_ov127_020b44c8[15] = {data_ov127_020b4498, data_ov127_020b4468, data_ov127_020b43a8, data_ov127_020b4408,
-                                 data_ov127_020b43d8, data_ov127_020b4288, data_ov127_020b42b8, data_ov127_020b42e8,
-                                 data_ov127_020b4318, data_ov127_020b4348, data_ov127_020b4378, data_ov127_020b4438,
-                                 data_ov127_020b4278, data_ov127_020b4268, data_ov127_020b4270};
+void *gDropBinActorImageEntries[15] = {
+    data_ov127_020b4498, data_ov127_020b4468, data_ov127_020b43a8, data_ov127_020b4408, data_ov127_020b43d8,
+    data_ov127_020b4288, data_ov127_020b42b8, data_ov127_020b42e8, data_ov127_020b4318, data_ov127_020b4348,
+    data_ov127_020b4378, data_ov127_020b4438, data_ov127_020b4278, data_ov127_020b4268, data_ov127_020b4270};

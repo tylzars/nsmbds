@@ -39,7 +39,7 @@ Process *func_ov128_020ee494(void) {
     return new RibbonScene();
 }
 
-s32 data_ov128_021006c4 = 1;
+s32 gObjectFadeLatch = 1;
 const u16 gDrawingBgColors[16] = {0, 0, 32767};
 const s32 gSideImageY[2] = {-48, 120};
 
@@ -173,7 +173,7 @@ void RibbonScene::AdvanceScriptedSwipe() {
     }
     s32 remainingRatio = FX_Div(mTimer << 12, 368640);
     TouchPoint prevPoint = mTouchPos;
-    s32 blendedColumn = gScriptedSwipeStartX[0] * remainingRatio + data_ov128_020fb344[0] * (4096 - remainingRatio);
+    s32 blendedColumn = gScriptedSwipeStartX[0] * remainingRatio + gScriptedSwipeEndX[0] * (4096 - remainingRatio);
     mTouchPos.mPosX = blendedColumn >> 12;
     mTouchPos.mPosY = gScriptedSwipeY[0];
     mTouchPos.mPosY += (AdvanceRandomAndSetCallerShifted() - 2048) * 4 >> 12;
@@ -465,11 +465,11 @@ BOOL RibbonScene::TryContinueFrameStart() {
         return FALSE;
     }
     if (gLastSetObjectFade->IsFadeClear() != 0) {
-        data_ov128_021006c4 = 0;
+        gObjectFadeLatch = 0;
     } else if (gLastSetObjectFade->IsFading() != 0) {
-        data_ov128_021006c4 = 1;
+        gObjectFadeLatch = 1;
     }
-    if (data_ov128_021006c4 != 0) {
+    if (gObjectFadeLatch != 0) {
         return FALSE;
     }
     if (GetOpenCount() != 0) {

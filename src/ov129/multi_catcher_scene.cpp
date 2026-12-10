@@ -1696,7 +1696,7 @@ void MultiCatcherScene::AdvanceCatchBursts() {
 void MultiCatcherScene::DrawCatchBursts() {
     for (s32 i = 0; i < 16; i++) {
         if (mCatchBursts[i].mIsShown != 0) {
-            DrawEntriesOnBoth(data_ov127_020b3c44[mCatchBursts[i].mImageIndex], mCatchBursts[i].mPosX >> 12,
+            DrawEntriesOnBoth(gCatchBurstImageEntries[mCatchBursts[i].mImageIndex], mCatchBursts[i].mPosX >> 12,
                               mCatchBursts[i].mPosY >> 12, -1, -1);
         }
     }

@@ -14,7 +14,7 @@ inline UnkStruct_020e57e0::UnkStruct_020e57e0() {}
 
 static UnkStruct_020e57e0 sUnk020e57e0;
 
-u32 data_ov008_020ee32c[5] = {0x4000, 0, 0, 0, 0};
+u32 gUploadChunkSizes[5] = {0x4000, 0, 0, 0, 0};
 s32 gQueuedUploadCount;
 QueuedUpload gQueuedUploads[10];
 
@@ -66,11 +66,11 @@ BOOL QueueModelTextureAndPalette(NNSG3dResMdl *model, const char *materialName, 
     textureOffset = extraTextureOffset + ComputeTextureOffset(materialEntry);
     paletteOffset = extraPaletteOffset + ComputePaletteOffset(materialEntry);
     allQueued = TRUE;
-    while (textureSize > data_ov008_020ee32c[0]) {
-        allQueued = allQueued & QueueUpload(textureData, textureOffset, data_ov008_020ee32c[0], 0);
-        textureSize = textureSize - data_ov008_020ee32c[0];
-        textureData = textureData + data_ov008_020ee32c[0];
-        textureOffset = textureOffset + data_ov008_020ee32c[0];
+    while (textureSize > gUploadChunkSizes[0]) {
+        allQueued = allQueued & QueueUpload(textureData, textureOffset, gUploadChunkSizes[0], 0);
+        textureSize = textureSize - gUploadChunkSizes[0];
+        textureData = textureData + gUploadChunkSizes[0];
+        textureOffset = textureOffset + gUploadChunkSizes[0];
     }
     allQueued = allQueued & QueueUpload(textureData, textureOffset, textureSize, 0);
     return allQueued & QueueUpload(palette, paletteOffset, paletteSize, 1);

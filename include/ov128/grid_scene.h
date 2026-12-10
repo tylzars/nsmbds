@@ -8,7 +8,7 @@ extern KindTableRecord gGridSceneRecord;
 
 extern s32 data_ov128_020fff6c[2];
 extern u16 gGridParticleEntry3[8];
-extern u8 data_ov128_020fffc0[16];
+extern u8 gPattern0Cells[16];
 extern u8 gPattern1Cells[16];
 extern u8 gPattern2Cells[16];
 extern u16 gGridParticleEntry6[8];
@@ -32,7 +32,7 @@ extern u16 gGridParticleEntry2[20];
 extern u16 gGridParticleEntry4[20];
 extern u16 gCellPosXGridFive[26];
 extern u16 gCellPosYGridFive[26];
-extern u16 data_ov128_0210035c[32];
+extern u16 gGridParticleEntry0[32];
 extern u16 gCellPosXGridSix[36];
 extern u16 gCellPosYGridSix[36];
 extern u16 gGridParticleEntry7[4];

@@ -85,8 +85,8 @@ void InitStateAndLoadObjFiles(void) {
     gObjVramLoadOffset = 0;
     LoadFileTableToObjVramOnce(0);
     LoadMainObjPalette(0x75c, 0, 1);
-    data_ov008_020f15d0.HidePanel();
-    data_ov008_020f15d0.CreateOptionTexts();
+    gOptionChoicePanel.HidePanel();
+    gOptionChoicePanel.CreateOptionTexts();
     gMessageFileBlock = LoadFileToHeapAndStoreCache(GetMessageFileId(0));
 }
 
@@ -207,7 +207,7 @@ void DrawChoicePanelByState(void) {
         case CHOICE_PANEL_STATE_FADE_IN_UNTIL_TIMER:
         case CHOICE_PANEL_STATE_FIRST_SELECTED:
         case CHOICE_PANEL_STATE_SECOND_SELECTED:
-            data_ov008_020f15d0.DrawSelectedEdges(gSelectedOptionIndex, 0, 0);
+            gOptionChoicePanel.DrawSelectedEdges(gSelectedOptionIndex, 0, 0);
             break;
         case CHOICE_PANEL_STATE_LINES_UNTIL_TIMER_AND_PRESS:
             if (gChoicePanelTimer == 0) {
@@ -215,7 +215,7 @@ void DrawChoicePanelByState(void) {
             }
             break;
     }
-    data_ov008_020f15d0.DrawLinesAndOptions(0, 0);
+    gOptionChoicePanel.DrawLinesAndOptions(0, 0);
     AddShiftedOamTableWithScale(0, 0, NULL);
 }
 
@@ -255,12 +255,12 @@ void StartLinesWithTimer(void) {
 void CreateLinesCanvasWithLayout(s32 layoutId, s32 useOptionsLayout) {
     s32 layoutIds[2];
     if (useOptionsLayout != 0) {
-        data_ov008_020f15d0.SetupOptionsLayout();
+        gOptionChoicePanel.SetupOptionsLayout();
     } else {
-        data_ov008_020f15d0.SetupLinesLayout();
+        gOptionChoicePanel.SetupLinesLayout();
     }
     layoutIds[0] = layoutId;
-    data_ov008_020f15d0.CreateLinesCanvas(gMessageFileBlock, &layoutIds[0]);
+    gOptionChoicePanel.CreateLinesCanvas(gMessageFileBlock, &layoutIds[0]);
 }
 
 Process *CreateStaffrollAndEnd(void) {
@@ -475,4 +475,4 @@ void DrawQuadWithModelTexture(s32 zTranslation, NNSG3dResMdl *model, u32 texture
     reg_G3_MTX_POP = 1;
 }
 
-ChoicePanel data_ov008_020f15d0;
+ChoicePanel gOptionChoicePanel;

@@ -22,24 +22,24 @@ static inline BOOL func_02006968_inline(void) {
     return gLinkSessionKind != 0;
 }
 
-const char data_02026258[] = "CPS"
-                             "R00"
-                             "R01"
-                             "R02"
-                             "R03"
-                             "R04"
-                             "R05"
-                             "R06"
-                             "R07"
-                             "R08"
-                             "R09"
-                             "R10"
-                             "R11"
-                             "R12"
-                             "SP "
-                             "LR "
-                             "PC4"
-                             "SPs";
+const char gRegisterNames[] = "CPS"
+                              "R00"
+                              "R01"
+                              "R02"
+                              "R03"
+                              "R04"
+                              "R05"
+                              "R06"
+                              "R07"
+                              "R08"
+                              "R09"
+                              "R10"
+                              "R11"
+                              "R12"
+                              "SP "
+                              "LR "
+                              "PC4"
+                              "SPs";
 
 void SetupCourseAndRequestObject(u32 objectId, s32 linkSessionKind, u8 groupIndex, u8 subgroupIndex, u8 itemIndex,
                                  u8 slotIndex, u8 slotMask, u8 firstSlotCharacter, u8 secondSlotCharacter, u8 slotPower,
@@ -393,7 +393,7 @@ void PrintHaltScreenInfo(void) {
     if (registerSnapshot != NULL) {
         for (u32 i = 0; i < 18; i++) {
             PrintFormattedToMapWithBits(&mapTextBits, haltScreenMainMap + (i + 2) * 32 + 20, "%.3s:%08X",
-                                        data_02026258 + i * 3, registerSnapshot[i]);
+                                        gRegisterNames + i * 3, registerSnapshot[i]);
         }
         u32 *spsrCp15Words = &gRegisterSnapshot[25];
         PrintFormattedToMapWithBits(&mapTextBits, haltScreenMainMap + 0x294, "SPSR%08X", spsrCp15Words[0]);

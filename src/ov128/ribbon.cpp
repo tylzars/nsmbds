@@ -345,7 +345,7 @@ void Ribbon::SetAlphaFadeHandlerFunc() {
 }
 
 void Ribbon::AdvanceAlphaFadeAndMoveGrid() {
-    if (data_0208b668 & 1) {
+    if (gElapsedFrames & 1) {
         if (ApproachTargetValueByte(&mAlpha, 0, 1) != 0) {
             mStatus = 0;
         }
@@ -521,7 +521,7 @@ void Ribbon::RefreshGridOffsets(Vector *hitPoint, Vector *hitNormal) {
 
 const u16 gRibbonDiffuseColors[4] = {0x7fff, 0x13ff, 0x11f, 0};
 const u16 gRibbonAmbientColors[4] = {0x3def, 0x18c, 0x318c, 0};
-const s16 data_ov128_020fb344[2] = {232, 0};
+const s16 gScriptedSwipeEndX[2] = {232, 0};
 const s16 gScriptedSwipeStartX[2] = {24, 0};
 const s32 gRibbonTextureCoords[16] = {0,         341,       682,       1023,      0x1550000, 0x1550155,
                                       0x15502aa, 0x15503ff, 0x2aa0000, 0x2aa0155, 0x2aa02aa, 0x2aa03ff,

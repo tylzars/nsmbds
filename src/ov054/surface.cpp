@@ -273,7 +273,7 @@ void Surface::InitSurface() {
     mOffsetPosition.y = mPos.y;
     mOffsetPosition.z = 0x280000;
     gSurfaceHeights[gCurrentSlot] = mOffsetPosition.y;
-    data_ov000_020cadac[gCurrentSlot] = mOffsetPosition.y;
+    gPrevSurfaceHeights[gCurrentSlot] = mOffsetPosition.y;
     mHasSurfaceLevel = 1;
     mFirstEmitterHandle = 0;
     mSecondEmitterHandle = 0;
@@ -322,7 +322,7 @@ BOOL Surface::TryInitWater() {
         mWaveSpeed = mWaveSpeed ^ 0x8000;
         mWaveSpeed = -mWaveSpeed;
     }
-    data_ov000_020cace0[currentSlot] = 1;
+    gSurfaceInitValueBySlot[currentSlot] = 1;
     BOOL hasLinkSession = gLinkSessionKind != 0;
     if (hasLinkSession == 0) {
         gTileMapView->ResetBgWaves(currentSlot);
@@ -352,8 +352,8 @@ BOOL Surface::TryInitLava() {
     s32 currentSlot = gCurrentSlot;
     mSurfaceDrop = 0x3000;
     gSurfaceHeights[gCurrentSlot] = mPos.y - mSurfaceDrop;
-    data_ov000_020cadac[gCurrentSlot] = mPos.y - mSurfaceDrop;
-    data_ov000_020cace0[(s8) currentSlot] = 2;
+    gPrevSurfaceHeights[gCurrentSlot] = mPos.y - mSurfaceDrop;
+    gSurfaceInitValueBySlot[(s8) currentSlot] = 2;
     mAlpha = 0x1f;
     SetDrawFunc(Surface::DrawIfSetAndNotBelowBoundFromTryInitLavaFunc());
     AdvanceNormalState();
@@ -376,8 +376,8 @@ BOOL Surface::TryInitPoison() {
     s32 currentSlot = gCurrentSlot;
     mSurfaceDrop = 0x8000;
     gSurfaceHeights[gCurrentSlot] = mPos.y - mSurfaceDrop;
-    data_ov000_020cadac[gCurrentSlot] = mPos.y - mSurfaceDrop;
-    data_ov000_020cace0[(s8) currentSlot] = 4;
+    gPrevSurfaceHeights[gCurrentSlot] = mPos.y - mSurfaceDrop;
+    gSurfaceInitValueBySlot[(s8) currentSlot] = 4;
     mAlpha = 0x18;
     SetDrawFunc(Surface::DrawIfSetAndNotBelowBoundFromTryInitPoisonFunc());
     AdvanceNormalState();
@@ -394,9 +394,9 @@ BOOL Surface::TryInitQuad() {
     gSurfaceWaves.SetupRowOrHalt(&mTextureAnimation, 0);
     s32 currentSlot = gCurrentSlot;
     gSurfaceHeights[currentSlot] = -0x1000000;
-    data_ov000_020cadac[currentSlot] = -0x1000000;
+    gPrevSurfaceHeights[currentSlot] = -0x1000000;
     mHasSurfaceLevel = 0;
-    data_ov000_020cace0[(s8) currentSlot] = 3;
+    gSurfaceInitValueBySlot[(s8) currentSlot] = 3;
     mAlpha = 0x1f;
     SetDrawFunc(Surface::DrawQuadIfInRangeFunc());
     AdvanceNormalState();
@@ -412,7 +412,7 @@ void Surface::AdvanceMoveClampedToView() {
         return;
     }
     s32 slot = gCurrentSlot;
-    if (data_ov000_020cace0[slot] == 2 && mSpeedPerCall != 0) {
+    if (gSurfaceInitValueBySlot[slot] == 2 && mSpeedPerCall != 0) {
         BOOL isTwoScreen = gLinkSessionKind != 0;
         s32 viewTop;
         if (isTwoScreen) {
@@ -438,7 +438,7 @@ void Surface::AdvanceMoveClampedToView() {
         }
     }
     if ((u8) (data_ov000_020ca880 & COURSE_START_BANNER_ACTIVE) == 0 && mHasSurfaceLevel != 0) {
-        data_ov000_020cadac[slot] = gSurfaceHeights[slot];
+        gPrevSurfaceHeights[slot] = gSurfaceHeights[slot];
         gSurfaceHeights[slot] = mOffsetPosition.y - mSurfaceDrop;
     }
     mOffsetY = mOffsetY + mSpeedPerCall;
@@ -499,7 +499,7 @@ void Surface::AdvanceMoveByFlags() {
     }
     if (mHasSurfaceLevel == 1) {
         mOffsetPosition.y = mPos.y + mOffsetY;
-        data_ov000_020cadac[gCurrentSlot] = gSurfaceHeights[gCurrentSlot];
+        gPrevSurfaceHeights[gCurrentSlot] = gSurfaceHeights[gCurrentSlot];
         gSurfaceHeights[gCurrentSlot] = mOffsetPosition.y;
     }
 }
@@ -525,7 +525,7 @@ void Surface::AdvanceWave() {
         }
         mOffsetY += offsetDelta;
         mOffsetPosition.y = mPos.y + mOffsetY;
-        data_ov000_020cadac[gCurrentSlot] = gSurfaceHeights[gCurrentSlot];
+        gPrevSurfaceHeights[gCurrentSlot] = gSurfaceHeights[gCurrentSlot];
         gSurfaceHeights[gCurrentSlot] = mOffsetPosition.y;
         mWaveCycleIndex -= 1;
         if (mWaveCycleIndex == 0) {
@@ -552,13 +552,13 @@ void Surface::AdvanceWave() {
             }
         }
         mOffsetPosition.y = mPos.y + mOffsetY;
-        data_ov000_020cadac[gCurrentSlot] = gSurfaceHeights[gCurrentSlot];
+        gPrevSurfaceHeights[gCurrentSlot] = gSurfaceHeights[gCurrentSlot];
         gSurfaceHeights[gCurrentSlot] = mOffsetPosition.y;
     } else if (mStep == 2) {
         s32 angleIndex = ((u16) (mWaveCycleIndex << 9)) >> 4;
         s32 dampedOffset = MUL_FIXED12_ROUNDED(mAmplitude, data_02080304[angleIndex * 2]);
         mOffsetPosition.y = dampedOffset + (mPos.y + mOffsetY);
-        data_ov000_020cadac[gCurrentSlot] = gSurfaceHeights[gCurrentSlot];
+        gPrevSurfaceHeights[gCurrentSlot] = gSurfaceHeights[gCurrentSlot];
         gSurfaceHeights[gCurrentSlot] = mOffsetPosition.y;
         if (mOffsetY == 0) {
             mWaveCycleIndex -= 1;
@@ -583,7 +583,7 @@ void Surface::AdvanceWave() {
         s32 holdAngleIndex = ((u16) (mWaveCycleIndex << 9)) >> 4;
         s32 holdOffset = MUL_FIXED12_ROUNDED(data_02080304[holdAngleIndex * 2], 0x3000);
         mOffsetPosition.y = holdOffset + (mPos.y + mOffsetY);
-        data_ov000_020cadac[gCurrentSlot] = gSurfaceHeights[gCurrentSlot];
+        gPrevSurfaceHeights[gCurrentSlot] = gSurfaceHeights[gCurrentSlot];
         gSurfaceHeights[gCurrentSlot] = mOffsetPosition.y;
         if (mOffsetY == 0) {
             mWaveCycleIndex -= 1;

@@ -77,19 +77,19 @@ gMetCeilingSlideTopBounds kind:data(any) addr:0x02178fa4
 gMetColliderParams kind:data(word[7]) addr:0x02178fb4
 data_ov068_02178fd0 kind:data(any) addr:0x02178fd0
 data_ov068_02178fd4 kind:data(any) addr:0x02178fd4
-data_ov068_02178fd8 kind:data(any) addr:0x02178fd8
+gTogeMetBodyDefeatedAngleXByFacing kind:data(any) addr:0x02178fd8
 data_ov068_02178fdc kind:data(any) addr:0x02178fdc
-data_ov068_02178fe0 kind:data(any) addr:0x02178fe0
-data_ov068_02178fe4 kind:data(any) addr:0x02178fe4
+gTogeMetBodySoundStartedAngleXByFacing kind:data(any) addr:0x02178fe0
+gTogeMetBodyDrawAngleYByCrawlDirection kind:data(any) addr:0x02178fe4
 gMoveSpeedByCrawlDirection kind:data(any) addr:0x02178fe8
 gTogeMetBodyZeroBoundsRecord kind:data(any) addr:0x02178ff0
-data_ov068_02178ffc kind:data(any) addr:0x02178ffc
-data_ov068_0217900c kind:data(any) addr:0x0217900c
-data_ov068_0217901c kind:data(any) addr:0x0217901c
-data_ov068_0217902c kind:data(any) addr:0x0217902c
-data_ov068_0217903c kind:data(any) addr:0x0217903c
-data_ov068_0217904c kind:data(any) addr:0x0217904c
-data_ov068_0217905c kind:data(any) addr:0x0217905c
+gTogeMetBodyBoundsOffsetsX kind:data(any) addr:0x02178ffc
+gTogeMetBodyBoundsOffsetsY kind:data(any) addr:0x0217900c
+gTogeMetBodyPathOffsetsY kind:data(any) addr:0x0217901c
+gTogeMetBodyCrawlSideOffsetsX kind:data(any) addr:0x0217902c
+gTogeMetBodyCrawlSideOffsetsY kind:data(any) addr:0x0217903c
+gTogeMetBodyCrawlPosOffsetsX kind:data(any) addr:0x0217904c
+gTogeMetBodyCrawlPosOffsetsY kind:data(any) addr:0x0217905c
 gTogeMetBodyColliderParams kind:data(word[7]) addr:0x0217906c
 gBilikyuColliderParams kind:data(any) addr:0x02179088
 @3514 kind:data(any) addr:0x021790c0 local
@@ -122,7 +122,7 @@ gMetRecord kind:data(any) addr:0x02179180 ambiguous
 @2544 kind:data(any) addr:0x021792b0 local
 @2392 kind:data(any) addr:0x021792b8 local
 gTogeMetBodyRecord kind:data(any) addr:0x021792c0 ambiguous
-data_ov068_021792cc kind:data(any) addr:0x021792cc
+gTogeMetBodyPathOffsetsX kind:data(any) addr:0x021792cc
 @2490 kind:data(any) addr:0x021793f0 local
 @2500 kind:data(any) addr:0x021793f8 local
 @2513 kind:data(any) addr:0x02179400 local

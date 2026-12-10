@@ -49,7 +49,7 @@ extern void (*gWrapPositionFuncs[3])(void *a, s32 b);
 extern u8 gCurrentGroup;
 extern u8 gCurrentSubgroup;
 extern s32 gCurrentSlot;
-extern const char data_02026258[];
+extern const char gRegisterNames[];
 
 #ifdef __cplusplus
 extern "C" {

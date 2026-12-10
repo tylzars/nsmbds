@@ -69,24 +69,24 @@ public:
 void WriteVPakkunNodeRotationX(NNSG3dRS *renderState);
 
 extern const s16 gVPakkunTimerFrameCounts[];
-extern const s16 data_ov032_02143850[];
-extern const s16 data_ov032_02143854[];
+extern const s16 gVPakkunAngleYPerCall[];
+extern const s16 gVPakkunAngleYTargets[];
 extern const s16 gVPakkunAngleZByKindIndex[];
 extern const s32 gVPakkunAnimationIndices[];
 extern const s32 gVPakkunMoveVelocities[];
 extern const Vec3 gVPakkunLocalPoint;
-extern const s32 data_ov032_0214387c[];
-extern const s32 data_ov032_0214388c[];
-extern const s32 data_ov032_0214389c[];
-extern const s32 data_ov032_021438ac[];
-extern const s32 data_ov032_021438bc[];
-extern const s32 data_ov032_021438cc[];
-extern const s32 data_ov032_021438dc[];
-extern const s32 data_ov032_021438ec[];
-extern const s32 data_ov032_021438fc[];
-extern const s32 data_ov032_0214390c[];
+extern const s32 gVPakkunCoinOffsetsX[];
+extern const s32 gVPakkunCoinOffsetsY[];
+extern const s32 gVPakkunSecondColliderOffsetsX[];
+extern const s32 gVPakkunCoinVelocityXByKind[];
+extern const s32 gVPakkunSecondColliderOffsetsY[];
+extern const s32 gVPakkunCenterOffsetsY[];
+extern const s32 gVPakkunTileCheckOffsetsX[];
+extern const s32 gVPakkunTileCheckOffsetsY[];
+extern const s32 gVPakkunCenterOffsetsX[];
+extern const s32 gVPakkunCoinVelocityYByKind[];
 extern const ColliderParams gVPakkunColliderParams;
-extern const s16 data_ov032_02143938[];
+extern const s16 gVPakkunNodeAngleXTargets[];
 
 extern ProcessKindRecord data_ov032_021439c8;
 extern ProcessKindRecord data_ov032_021439d4;

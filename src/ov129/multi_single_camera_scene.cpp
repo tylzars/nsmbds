@@ -93,7 +93,7 @@ BOOL MultiSingleCameraScene::TryPassExecuteGate() {
     if (!LiveScene::TryPassExecuteGate()) {
         return FALSE;
     }
-    if (data_0208b668 & 1) {
+    if (gElapsedFrames & 1) {
         mEmitterManagers.AdvanceEmitterManagers();
     }
     return TRUE;

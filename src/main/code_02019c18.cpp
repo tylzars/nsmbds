@@ -13,7 +13,7 @@ inline LineRiderU32S32ArgFn LineRider::AdvanceAlongSegmentedLineFunc() {
 }
 
 s32 data_0208ae58;
-u8 data_0208ae54[2];
+u8 gParticipantCharacterIndices[2];
 Line *gLineHead;
 
 void LineRider::ClearLine() {

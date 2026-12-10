@@ -28,11 +28,11 @@ BigPukupukuFn gBigPukupukuHandler = &BigPukupuku::func_ov067_02175cfc;
 u16 gBigPukupukuTexPlttBase;
 const u16 data_ov067_02176698[2] = {0, 0x20};
 const s16 gBigPukupukuAngleYByFacing[2] = {0x4000, -0x4000};
-const s32 data_ov067_021766c0[2] = {0x400, -0x400};
-const s32 data_ov067_021766b8[2] = {-0x20, 0x20};
+const s32 gBigPukupukuVelocityXByFacing[2] = {0x400, -0x400};
+const s32 gBigPukupukuVelocityYIncrements[2] = {-0x20, 0x20};
 const s32 gBigPukupukuHorizontalVelocities[2] = {0x800, -0x800};
 const s32 gBobVelocityLimitsKindZero[2] = {-0x400, 0x400};
-const s32 data_ov067_021766a0[2] = {0x68000, -0x68000};
+const s32 gBigPukupukuCornerOffsetXByFacing[2] = {0x68000, -0x68000};
 const s32 gBobVelocityStepsKindZero[2] = {-0x100, 0x100};
 const s32 gBobVelocityLimitsKindNonzero[2] = {-0x100, 0x100};
 const ColliderParams gBigPukupukuColliderParams = {0, 0,    0x16000, 0x16000, 5,
@@ -145,7 +145,7 @@ BOOL BigPukupuku::AdvanceVelocityYFromTablesAndMove() {
         if ((gCourseFrames & 7) == 0) {
             u8 tableIndex = mBobTableIndex & 1;
             if (mBobKind != 0) {
-                mVelocity.y = mVelocity.y + data_ov067_021766b8[tableIndex];
+                mVelocity.y = mVelocity.y + gBigPukupukuVelocityYIncrements[tableIndex];
                 if (mVelocity.y == gBobVelocityLimitsKindNonzero[tableIndex]) {
                     mBobTableIndex++;
                 }
@@ -204,10 +204,10 @@ BOOL BigPukupuku::func_ov067_02175cfc() {
             Vector *nearestPosPtr = &nearestSlotObject->mPos;
             Vector minXMaxYCorner(0, mPos.y + 0x60000, 0);
             if (mFacing == FACING_RIGHT) {
-                maxXMinYCorner.x = mPos.x + data_ov067_021766a0[mFacing];
+                maxXMinYCorner.x = mPos.x + gBigPukupukuCornerOffsetXByFacing[mFacing];
                 minXMaxYCorner.x = mPos.x;
             } else {
-                minXMaxYCorner.x = mPos.x + data_ov067_021766a0[mFacing];
+                minXMaxYCorner.x = mPos.x + gBigPukupukuCornerOffsetXByFacing[mFacing];
                 maxXMinYCorner.x = mPos.x;
             }
             if (maxXMinYCorner.x >= nearestPosPtr->x && minXMaxYCorner.x <= nearestPosPtr->x &&
@@ -322,7 +322,7 @@ s32 BigPukupuku::TryInitOnCreate() {
     mFacing = GetNearestHorizontalSignBit(this, &mPos);
     mRotation.mAngleY = gBigPukupukuAngleYByFacing[mFacing];
     if (mBobKind != 0) {
-        mVelocity.x = data_ov067_021766c0[mFacing];
+        mVelocity.x = gBigPukupukuVelocityXByFacing[mFacing];
         mVelocity.y = 0;
         mVelocity.z = 0;
     } else {

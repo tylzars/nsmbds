@@ -213,7 +213,7 @@ void SubScreenAnimation::LoadSubScreen() {
     } else {
         playerIndex = gOwnParticipantIndex;
     }
-    if (data_0208ae54[playerIndex] == 1) {
+    if (gParticipantCharacterIndices[playerIndex] == 1) {
         mPaletteOffset = 1;
     } else {
         mPaletteOffset = 0;

@@ -66,7 +66,7 @@ u8 *gPieceFrameLengths[4] = {gPieceZoneFrameLengths, gPieceMovingFrameLengths, g
 s32 data_ov128_020fec7c[2] = {12, 47};
 
 KindTableRecord gPieceZoneSceneRecord = {{CreatePieceZoneScene, 344, 344}, 1, 8, data_ov128_020fec7c};
-void *gPieceEntries[24] = {data_ov127_020b3118, data_ov127_020b3110, data_ov127_020b3108, data_ov127_020b3100,
+void *gPieceEntries[24] = {gPieceEntry0,        gPieceEntry1,        gPieceEntry2,        gPieceEntry3,
                            data_ov127_020b3148, data_ov127_020b3140, data_ov127_020b3138, data_ov127_020b3130,
                            data_ov127_020b3128, data_ov127_020b3120, data_ov127_020b2fe0, data_ov127_020b2fd8,
                            data_ov127_020b2fd0, data_ov127_020b2fc8, data_ov127_020b2fc0, data_ov127_020b2fb8,
@@ -1571,7 +1571,7 @@ void PieceZoneScene::DrawCycleActors() {
             s32 drawX = mCycleActors[actorIndex].mPosX >> 12;
             s32 drawY = mCycleActors[actorIndex].mPosY >> 12;
             u8 frameIndex = mCycleActors[actorIndex].mUnk_0e;
-            DrawEntriesOnLower(actorIndex != 0 ? data_ov127_020b2e48[frameIndex] : gEvenCycleActorFrames[frameIndex],
+            DrawEntriesOnLower(actorIndex != 0 ? gOddCycleActorFrames[frameIndex] : gEvenCycleActorFrames[frameIndex],
                                drawX, drawY, -1, 1);
         }
     }

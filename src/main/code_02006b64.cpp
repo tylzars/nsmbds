@@ -776,7 +776,7 @@ void ResetGeometryEngineIfPowered(void) {
 
 void WriteMatrixAndInverse(const MtxFx43 *matrix) {
     gViewMatrix = *matrix;
-    MTX_Inverse43(&gViewMatrix, &data_02085b50);
+    MTX_Inverse43(&gViewMatrix, &gViewMatrixInverse);
 }
 
 void ResetToonTable(void) {
@@ -909,7 +909,7 @@ void InitGlobalDefaults(void) {
     gCurrentFlatItemIndex = 0;
     gCurrentGroup = 0;
     gCurrentSubgroup = 0;
-    data_02085a3c = 0;
+    gFlagTableIndex = 0;
     data_02085a4c = 0;
     data_02085a40 = 0;
     data_02085a44 = 0;

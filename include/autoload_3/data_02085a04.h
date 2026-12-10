@@ -12,7 +12,7 @@ extern u8 data_02085a4c;
 extern u8 data_02085a48;
 extern u8 data_02085a44;
 extern u8 data_02085a40;
-extern u8 data_02085a3c;
+extern u8 gFlagTableIndex;
 extern u8 data_02085a38;
 extern u8 gRememberedLowBits;
 extern u8 gRememberedWorldIndex;

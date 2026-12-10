@@ -52,7 +52,7 @@ void PenMarkers::DrawMarkers() {
             }
             s32 isDrawAllowed;
             s32 currentCameraIndex = gCurrentCameraIndex;
-            s32 v6 = data_0208b5f8;
+            s32 v6 = gIsMainOamOnly;
             isDrawAllowed = 0;
             if (v6 == 1) {
                 if (currentCameraIndex == 0) {

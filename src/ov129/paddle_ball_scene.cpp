@@ -242,14 +242,14 @@ void PaddleBallScene::AddBall() {
     mAddTimer = 768;
 }
 
-u8 data_ov129_021194bc[4] = {0xa, 0xb, 0xe, 0xf};
-u8 data_ov129_021194b4[4] = {5, 5, 5, 5};
+u8 gFirstSetImageIndicesOfGroup2[4] = {0xa, 0xb, 0xe, 0xf};
+u8 gBallImageFrameCountsOfGroup1[4] = {5, 5, 5, 5};
 u8 gSecondSetMovingImageIndices[4] = {2, 3, 0, 0};
-u8 data_ov129_021194c8[4] = {3, 3, 3, 3};
+u8 gBallImageFrameCountsOfGroup2[4] = {3, 3, 3, 3};
 u8 gBallMovingImageFrameCounts[4] = {8, 8, 0, 0};
-u8 data_ov129_021194c4[4] = {4, 5, 4, 5};
-u8 data_ov129_021194c0[4] = {0xc, 0xd, 0xe, 0xf};
-u8 data_ov129_021194b8[4] = {6, 7, 6, 7};
+u8 gFirstSetImageIndicesOfGroup1[4] = {4, 5, 4, 5};
+u8 gSecondSetImageIndicesOfGroup2[4] = {0xc, 0xd, 0xe, 0xf};
+u8 gSecondSetImageIndicesOfGroup1[4] = {6, 7, 6, 7};
 u8 gFirstSetMovingImageIndices[4] = {0, 1, 0, 0};
 u8 gSecondSetRemovalImageIndices[8] = {0x11, 0x13, 0x14, 0x15, 0x16, 0x17, 0, 0};
 
@@ -268,10 +268,12 @@ inline PaddleBallSceneIndexFn PaddleBallScene::AdvanceByStepFunc() {
 u8 gFirstSetMissedImageIndices[20] = {0x18, 0x19, 0x1a, 0x1b, 0x1c, 0x1d, 0x1e, 0x1f, 0x20, 0x21,
                                       0x22, 0x23, 0x24, 0x25, 0x26, 0x27, 0x28, 0x29, 0x22, 0};
 KindTableRecord gPaddleBallSceneRecord = {{CreatePaddleBallScene, 0x170, 0x170}, 1, 8, data_ov129_02119544};
-u8 *gFirstSetImageIndices[5] = {gFirstSetMovingImageIndices, data_ov129_021194c4, data_ov129_021194bc,
-                                gFirstSetRemovalImageIndices, gFirstSetMissedImageIndices};
-u8 *gSecondSetImageIndices[5] = {gSecondSetMovingImageIndices, data_ov129_021194b8, data_ov129_021194c0,
-                                 gSecondSetRemovalImageIndices, gSecondSetMissedImageIndices};
+u8 *gFirstSetImageIndices[5] = {gFirstSetMovingImageIndices, gFirstSetImageIndicesOfGroup1,
+                                gFirstSetImageIndicesOfGroup2, gFirstSetRemovalImageIndices,
+                                gFirstSetMissedImageIndices};
+u8 *gSecondSetImageIndices[5] = {gSecondSetMovingImageIndices, gSecondSetImageIndicesOfGroup1,
+                                 gSecondSetImageIndicesOfGroup2, gSecondSetRemovalImageIndices,
+                                 gSecondSetMissedImageIndices};
 u8 gSecondSetMissedImageIndices[32] = {0x18, 0x19, 0x1a, 0x1b, 0x1c, 0x1b, 0x1c, 0x1b, 0x1c, 0x1d, 0x1e,
                                        0x1f, 0x20, 0x21, 0x22, 0x23, 0x24, 0x25, 0x26, 0x25, 0x27, 0x28,
                                        0x29, 0x2a, 0x2b, 0x2c, 0x2d, 0x2e, 0x2f, 0x28, 0,    0};
@@ -899,8 +901,9 @@ const u16 *gTileCycleChars[4] = {gFirstTileCycleChars, gSecondTileCycleChars, gT
                                  gFourthTileCycleChars};
 const u16 *gTileCycleFrameCounts[4] = {gFirstTileCycleFrameCounts, gSecondTileCycleFrameCounts,
                                        gThirdTileCycleFrameCounts, gFourthTileCycleFrameCounts};
-u8 *gBallImageFrameCountsByGroup[5] = {gBallMovingImageFrameCounts, data_ov129_021194b4, data_ov129_021194c8,
-                                       gBallRemovalImageFrameCounts, gBallMissedImageFrameCounts};
+u8 *gBallImageFrameCountsByGroup[5] = {gBallMovingImageFrameCounts, gBallImageFrameCountsOfGroup1,
+                                       gBallImageFrameCountsOfGroup2, gBallRemovalImageFrameCounts,
+                                       gBallMissedImageFrameCounts};
 void *gBallImageTable[48] = {
     data_ov129_02120e80, data_ov129_02120e78, data_ov129_02120e70, data_ov129_02120e68, data_ov127_020b3148,
     data_ov127_020b3140, data_ov127_020b3138, data_ov127_020b3130, data_ov127_020b3128, data_ov127_020b3120,

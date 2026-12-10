@@ -30,8 +30,8 @@ _ZN7Crasher27AdvanceCurrentFuncOrDefaultEv kind:function(arm,size=0x48) addr:0x0
 _ZN7Crasher14SetCurrentFuncEPMS_FivE kind:function(arm,size=0x8c) addr:0x0218acb4
 _Z16LoadCrasherFilesv kind:function(arm,size=0x34) addr:0x0218ad40
 _Z13CreateCrasherv kind:function(arm,size=0x30) addr:0x0218ad74
-data_ov108_0218ada4 kind:data(any) addr:0x0218ada4
-data_ov108_0218adac kind:data(any) addr:0x0218adac
+gCrasherTargetVelocityXByFacing kind:data(any) addr:0x0218ada4
+gCrasherVelocityXByFacing kind:data(any) addr:0x0218adac
 gCrasherColliderParams kind:data(any) addr:0x0218adb4
 __sinit_crasher.cpp kind:function(arm,size=0xd0) addr:0x0218add0 local
 .p__sinit_crasher.cpp kind:data(word) addr:0x0218aea0 local

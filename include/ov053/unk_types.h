@@ -5,4 +5,4 @@
 class Heap;
 
 extern Heap *gArchiveHeap;
-extern u8 data_ov053_0215cce0[];
+extern u8 gArchiveHeapBlock[];

@@ -1190,10 +1190,10 @@ void TitleMenu::AdvanceSlotPairCopyAfterTimer() {
             func_020131d8(17);
             mStateUpdateStopped = 1;
         }
-        if (data_0203bd30 != 11) {
+        if (gRequestedKind != 11) {
             mStep = 11;
             RefreshSlotInfos();
-            if (data_0203bd30 == 11) {
+            if (gRequestedKind == 11) {
                 func_020131d8(17);
                 mStateUpdateStopped = 1;
             }
@@ -1719,10 +1719,10 @@ void TitleMenu::AdvanceSingleSlotEraseAfterTimer() {
             func_020131d8(16);
             mStateUpdateStopped = 1;
         }
-        if (data_0203bd30 != 11) {
+        if (gRequestedKind != 11) {
             mStep = 13;
             RefreshSlotInfos();
-            if (data_0203bd30 == 11) {
+            if (gRequestedKind == 11) {
                 func_020131d8(16);
                 mStateUpdateStopped = 1;
             }
@@ -2459,7 +2459,7 @@ void TitleMenu::DrawSlotPair() {
     if (mIndicatorVisible != 0) {
         if (mIndicatorStopPending != 0 && mIndicatorImageIndex == 0) {
             mIndicatorImageIndex = 0;
-        } else if ((data_0208b668 & 3) == 0) {
+        } else if ((gElapsedFrames & 3) == 0) {
             if (mIndicatorImageIndex >= 5) {
                 mIndicatorImageIndex = 0;
             } else {

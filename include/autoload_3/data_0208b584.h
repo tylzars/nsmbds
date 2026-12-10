@@ -26,7 +26,7 @@ extern s16 gMainBg0ScrollX;
 extern s16 gSubBg0ScrollY;
 extern s16 gSubBg1ScrollY;
 extern s16 gSubBg2ScrollY;
-extern BrightnessFade *data_0208b5dc;
+extern BrightnessFade *gActiveBrightnessFade;
 extern BrightnessFade *gActiveObjectFade;
 extern BrightnessFade *gActiveEndFade;
 extern SceneHooks *gSceneHooks;

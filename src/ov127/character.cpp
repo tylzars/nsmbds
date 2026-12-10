@@ -78,7 +78,7 @@ BOOL Character::TryInitModelAndAnimation() {
     if (gSceneFirstCamera != NULL) {
         gSceneFirstCamera->ProjectToScreen(&mPos, &mScreenPosX);
     }
-    if (IsEqual(data_0208b61c->mKindNumber, 0x15a)) {
+    if (IsEqual(gEndFadeProcess->mKindNumber, 0x15a)) {
         NNS_G3dMdlSetMdlDiffAll(mModelAndAnimation.mModelResource, 0x7fff);
         NNS_G3dMdlSetMdlAmbAll(mModelAndAnimation.mModelResource, 0x210);
     }

@@ -130,7 +130,7 @@ void TwoCameraScene::SetupBanksAndLoadObjFiles() {
     gSubDispcntFlags = 16;
     ClearBgScrolls();
     DisableAllVramBanks();
-    data_0208b5f8 = 1;
+    gIsMainOamOnly = 1;
     DisableEachVramBankWrapper();
     GX_SetBankForTex(1);
     GX_SetBankForTexPltt(64);
@@ -158,7 +158,7 @@ void TwoCameraScene::SetupBanksAndLoadObjFiles() {
 }
 
 void TwoCameraScene::func_ov128_020bb91c() {
-    data_0208b5f8 = 0;
+    gIsMainOamOnly = 0;
 }
 
 BOOL TwoCameraScene::TryPassCreateGate() {
@@ -180,7 +180,7 @@ BOOL TwoCameraScene::TryPassExecuteGate() {
     if (ValueTableScene::TryPassExecuteGate() == 0) {
         return FALSE;
     }
-    if (data_0208b668 & 1) {
+    if (gElapsedFrames & 1) {
         mEmitterManagers.AdvanceEmitterManagers();
     }
     return TRUE;
@@ -273,7 +273,7 @@ void TwoCameraScene::CloseButtonPanel() {
 
 void TwoCameraScene::SaveDisplayAndUploadPanelGraphics() {
     SetupSubObjAndBgBanks();
-    data_0208b5f8 = 0;
+    gIsMainOamOnly = 0;
     mSavedSubBgBank = GX_GetBankForSubBG();
     GX_SetBankForSubBG(128);
     ValueTableScene::SaveDisplayAndUploadPanelGraphics();
@@ -281,7 +281,7 @@ void TwoCameraScene::SaveDisplayAndUploadPanelGraphics() {
 
 void TwoCameraScene::RestoreDisplayAndObjCopies() {
     GX_SetBankForSubBG(mSavedSubBgBank);
-    data_0208b5f8 = 1;
+    gIsMainOamOnly = 1;
     ValueTableScene::RestoreDisplayAndObjCopies();
     UploadSubOamEntries();
     if (gCurrentCameraIndex == 1) {

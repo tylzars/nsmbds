@@ -10561,7 +10561,7 @@ void SlotPlayer::StartPaddleStroke(s32 blendFlag) {
     if ((mSurfaceFlags & SLOT_PLAYER_STATE_SURFACE_FLAG_UNDERSIDE_THIRD_UNDER_SURFACE_POS_Y) != 0) {
         return;
     }
-    if (data_ov000_020cace0[mOwnerSlot] != 1) {
+    if (gSurfaceInitValueBySlot[mOwnerSlot] != 1) {
         return;
     }
     Vector emitterPos;
@@ -15415,7 +15415,7 @@ void SlotPlayer::RefreshContactFlags(BOOL checkCrushAndDepth) {
         slotPlayer->mPendingDamage = slotPlayer->mMainTileContact.mDamageFlags;
         slotPlayer->mPendingDamageKind = slotPlayer->mMainTileContact.mDamageKind;
         if ((slotPlayer->mContactFlags & 0x400000) != 0) {
-            u8 ownerTableValue = data_ov000_020cace0[ownerSlot];
+            u8 ownerTableValue = gSurfaceInitValueBySlot[ownerSlot];
             if (ownerTableValue != 2) {
                 if (ownerTableValue == 4) {
                     slotPlayer->mPendingDamage = 1;
@@ -17627,7 +17627,7 @@ void SlotPlayer::CreateEmittersOnSurfaceBitFlip() {
                         break;
                 }
             }
-            if (data_ov000_020cace0[mOwnerSlot] == 1) {
+            if (gSurfaceInitValueBySlot[mOwnerSlot] == 1) {
                 if (((mContactFlags & 0x400000) != 0 && (mPrevContactFlags & 0x400000) == 0) ||
                     ((mContactFlags & 0x400000) == 0 && (mPrevContactFlags & 0x400000) != 0)) {
                     AddSurfaceRipple(mPos.x, gSurfaceRippleAmplitudeIndices[mPower]);
@@ -17748,7 +17748,7 @@ void SlotPlayer::CreateEmittersByContactAndSurface() {
                     CreateEmitterAt(0x10f, &emitterPos);
                     CreateEmitterAt(0x113, &emitterPos);
                     CreateWithStartValues(PROCESS_KIND_EF_WATER, 0, &emitterPos, NULL, &sizeArgument, NULL);
-                    if (data_ov000_020cace0[mOwnerSlot] == 1) {
+                    if (gSurfaceInitValueBySlot[mOwnerSlot] == 1) {
                         AddSurfaceRipple(mPos.x, 2);
                     }
                 }

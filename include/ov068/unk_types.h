@@ -136,19 +136,19 @@ public:
     /* 7be */ u8 pad_7be[2];
 };
 
-extern const s16 data_ov068_02178fd8[2];
-extern const s16 data_ov068_02178fe0[2];
-extern const s16 data_ov068_02178fe4[2];
+extern const s16 gTogeMetBodyDefeatedAngleXByFacing[2];
+extern const s16 gTogeMetBodySoundStartedAngleXByFacing[2];
+extern const s16 gTogeMetBodyDrawAngleYByCrawlDirection[2];
 extern const s32 gMoveSpeedByCrawlDirection[2];
 
-extern const s32 data_ov068_0217902c[4];
-extern const s32 data_ov068_0217903c[4];
-extern const s32 data_ov068_0217904c[4];
-extern const s32 data_ov068_0217905c[4];
-extern const s32 data_ov068_02178ffc[4];
-extern const s32 data_ov068_0217900c[4];
-extern s32 data_ov068_021792cc[4];
-extern const s32 data_ov068_0217901c[4];
+extern const s32 gTogeMetBodyCrawlSideOffsetsX[4];
+extern const s32 gTogeMetBodyCrawlSideOffsetsY[4];
+extern const s32 gTogeMetBodyCrawlPosOffsetsX[4];
+extern const s32 gTogeMetBodyCrawlPosOffsetsY[4];
+extern const s32 gTogeMetBodyBoundsOffsetsX[4];
+extern const s32 gTogeMetBodyBoundsOffsetsY[4];
+extern s32 gTogeMetBodyPathOffsetsX[4];
+extern const s32 gTogeMetBodyPathOffsetsY[4];
 extern const u8 data_ov068_02178fdc[4];
 extern const u8 data_ov068_02178fd4[4];
 extern const u8 data_ov068_02178fd0[4];

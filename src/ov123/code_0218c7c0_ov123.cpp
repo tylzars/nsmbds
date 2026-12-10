@@ -55,8 +55,9 @@ void UnkStruct_ov123_0218c7c0::CreateItemObject() {
     Vector itemPosition = mPos;
     itemPosition.x -= 0x10000;
     itemPosition.y += 0x18000;
-    CreateWithStartValues(PROCESS_KIND_CONTENT_CHILD, data_ov123_0218f110[itemIndex] | (itemIndex << 8) | 0x20,
-                          &itemPosition, NULL, NULL, NULL);
+    CreateWithStartValues(PROCESS_KIND_CONTENT_CHILD,
+                          gContentChildStartValueByItem[itemIndex] | (itemIndex << 8) | 0x20, &itemPosition, NULL, NULL,
+                          NULL);
 }
 
 void UnkStruct_ov123_0218c7c0::CreateChildBlockAtOffset() {
@@ -192,7 +193,7 @@ BOOL UnkStruct_ov123_0218c7c0::AdvanceChildMaskAndRepick() {
                 SetSoundRequest(29);
             }
             if (otherBlocksMask == (mUnk_514 & allButSecondMask)) {
-                SetCurrentFunc(&data_ov123_0218f7d8);
+                SetCurrentFunc(&gUntilWaitTimerEndsFuncEntry);
             } else if (CountByRegisteredId(this, PROCESS_KIND_CONTENT_CHILD) == 0) {
                 SetCurrentFunc(&gRegisteredIdOrTimeoutFuncEntry);
             }
@@ -338,7 +339,7 @@ BOOL UnkStruct_ov123_0218c7c0::AdvanceUntilNoRegisteredIds() {
         s32 v5 = CountByRegisteredId(this, 0x46);
         s32 v6 = CountByRegisteredId(this, 0x5b);
         if (throwingBrosCount + fireBrosCount + boomerangBrosCount + v5 + v6 == 0) {
-            SetCurrentFunc(&data_ov123_0218f7a8);
+            SetCurrentFunc(&gRequestEndAfterFirstTimerFuncEntry);
         }
     }
     return TRUE;
@@ -397,7 +398,7 @@ s32 UnkStruct_ov123_0218c7c0::TryInitOnCreate() {
         mIsSecondRepickRequested = 0;
         mUnk_514 = 0;
         mUnk_515 = 0;
-        SetCurrentFunc(&data_ov123_0218f7a0);
+        SetCurrentFunc(&gCreateItemsThenShuffleFuncEntry);
         mEndBoundsSize.mX = 32;
         mEndBoundsSize.mY = 32;
         mBoundsOffset.mX = 0;
@@ -409,7 +410,7 @@ s32 UnkStruct_ov123_0218c7c0::TryInitOnCreate() {
         mUnk_49c = -1;
         mPendingReactions = 1;
     } else if ((u8) (mKind + 254) <= 1) {
-        SetCurrentFunc(&data_ov123_0218f7c8);
+        SetCurrentFunc(&gCreateBlockUntilBumpReadyFuncEntry);
         mEndBoundsSize.mX = 32;
         mEndBoundsSize.mY = 32;
         mBoundsOffset.mX = 0;
@@ -422,7 +423,7 @@ s32 UnkStruct_ov123_0218c7c0::TryInitOnCreate() {
         mPendingReactions = 1;
     } else if (mKind == 4) {
         mChildMask = 1;
-        SetCurrentFunc(&data_ov123_0218f7b8);
+        SetCurrentFunc(&gFrameOnlyFuncEntry);
         mEndBoundsSize.mX = 32;
         mEndBoundsSize.mY = 32;
         mBoundsOffset.mX = 0;
@@ -435,7 +436,7 @@ s32 UnkStruct_ov123_0218c7c0::TryInitOnCreate() {
         mPendingReactions = 1;
     } else {
         mVisible = 0;
-        SetCurrentFunc(&data_ov123_0218f7b0);
+        SetCurrentFunc(&gUntilNoRegisteredIdsFuncEntry);
     }
     return TRUE;
 }
@@ -455,15 +456,15 @@ void UnkStruct_ov123_0218c7c0::RefreshNodePositionsAfterDraw() {
     mModel.TryGetNodePosition(8, &mJointPos);
 }
 
-Unk0218c7c0Fn data_ov123_0218f7a0 = &UnkStruct_ov123_0218c7c0::AdvanceCreateItemsThenShuffle;
+Unk0218c7c0Fn gCreateItemsThenShuffleFuncEntry = &UnkStruct_ov123_0218c7c0::AdvanceCreateItemsThenShuffle;
 Unk0218c7c0Fn gChildMaskRepickFuncEntry = &UnkStruct_ov123_0218c7c0::AdvanceChildMaskAndRepick;
-Unk0218c7c0Fn data_ov123_0218f7d8 = &UnkStruct_ov123_0218c7c0::AdvanceUntilWaitTimerEnds;
+Unk0218c7c0Fn gUntilWaitTimerEndsFuncEntry = &UnkStruct_ov123_0218c7c0::AdvanceUntilWaitTimerEnds;
 Unk0218c7c0Fn gRegisteredIdOrTimeoutFuncEntry = &UnkStruct_ov123_0218c7c0::AdvanceUntilRegisteredIdOrTimeout;
-Unk0218c7c0Fn data_ov123_0218f7c8 = &UnkStruct_ov123_0218c7c0::AdvanceCreateBlockUntilBumpReady;
+Unk0218c7c0Fn gCreateBlockUntilBumpReadyFuncEntry = &UnkStruct_ov123_0218c7c0::AdvanceCreateBlockUntilBumpReady;
 Unk0218c7c0Fn gAdvanceUntilChildMaskSetFuncEntry = &UnkStruct_ov123_0218c7c0::AdvanceUntilChildMaskSet;
-Unk0218c7c0Fn data_ov123_0218f7b8 = &UnkStruct_ov123_0218c7c0::AdvanceFrameOnly;
-Unk0218c7c0Fn data_ov123_0218f7b0 = &UnkStruct_ov123_0218c7c0::AdvanceUntilNoRegisteredIds;
-Unk0218c7c0Fn data_ov123_0218f7a8 = &UnkStruct_ov123_0218c7c0::AdvanceRequestEndAfterFirstTimer;
+Unk0218c7c0Fn gFrameOnlyFuncEntry = &UnkStruct_ov123_0218c7c0::AdvanceFrameOnly;
+Unk0218c7c0Fn gUntilNoRegisteredIdsFuncEntry = &UnkStruct_ov123_0218c7c0::AdvanceUntilNoRegisteredIds;
+Unk0218c7c0Fn gRequestEndAfterFirstTimerFuncEntry = &UnkStruct_ov123_0218c7c0::AdvanceRequestEndAfterFirstTimer;
 
 ProcessKindRecord data_ov123_0218f3e8 = {{func_ov123_0218d7b0, 0x86, 0x98}, LoadKinojiFilesAndObjVramFiles};
-const u32 data_ov123_0218f110[6] = {1, 1, 1, 2, 3, 4};
+const u32 gContentChildStartValueByItem[6] = {1, 1, 1, 2, 3, 4};

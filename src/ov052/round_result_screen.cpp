@@ -172,7 +172,7 @@ s32 RoundResultScreen::TryInitOnCreate() {
     reg_G2_BG3CNT = (reg_G2_BG3CNT & 0x43) | 0x304;
     LoadCompressedFileInto(FILE_MENU_TITLE_USA_D_2D_UI_O_2P_GAME_RESULT_B_U_NCG_BIN, G2_GetBG0CharPtr());
     LoadCompressedFileInto(FILE_MENU_TITLE_D_2D_UI_O_2P_GAME_RESULT_B_U_NCL_BIN, BG_PLTT_PTR);
-    u8 slotKind = data_0208ae54[mOwnSlot];
+    u8 slotKind = gParticipantCharacterIndices[mOwnSlot];
     if (gLastWinnerSlot == mOwnSlot) {
         if (slotKind == 0) {
             LoadCompressedFileInto(FILE_MENU_TITLE_USA_D_2D_UI_O_2P_GAME_RESULT_WINER01_B_U_NSC_BIN, G2_GetBG0ScrPtr());
@@ -207,7 +207,7 @@ s32 RoundResultScreen::TryInitOnCreate() {
         mBg1BitsTimer = 0;
     }
     LoadCompressedFileInto(FILE_MENU_TITLE_USA_D_2D_UI_O_2P_GAME_RESULT_KABE_B_U_NSC_BIN, G2_GetBG3ScrPtr());
-    if (data_0208ae54[mOwnSlot] == 1) {
+    if (gParticipantCharacterIndices[mOwnSlot] == 1) {
         MIi_CpuCopy32(BG_PLTT_U8 + 0x20, BG_PLTT_PTR, 0x20);
     }
     u8 *objectVram = OBJ_VRAM_U8;
@@ -434,7 +434,7 @@ void RoundResultScreen::DrawWinsAndButtons() {
     mTextPanel.Draw();
     u8 ownSlot = mOwnSlot;
     if (gLastWinnerSlot == ownSlot) {
-        if (data_0208ae54[ownSlot] == 0) {
+        if (gParticipantCharacterIndices[ownSlot] == 0) {
             u8 winCount = gWinsBySlot[ownSlot];
             AddMainOamEntriesAtEntryPos(gOwnWinsOamIndexIfLastWinner[winCount - 1],
                                         gOwnWinsOamEntriesKindZero[winCount - 1], 0, NULL, 0, 0, 0, 0, 0, 0, 0);
@@ -454,7 +454,7 @@ void RoundResultScreen::DrawWinsAndButtons() {
             }
         }
     } else {
-        if ((data_0208ae54[ownSlot] ^ 1) == 0) {
+        if ((gParticipantCharacterIndices[ownSlot] ^ 1) == 0) {
             u8 winCount = gWinsBySlot[ownSlot ^ 1];
             AddMainOamEntriesAtEntryPos(gOtherWinsOamIndexIfNotLastWinner[winCount - 1],
                                         gOtherWinsOamEntriesKindOne[winCount - 1], 0, 0, 0, NULL, 0, 0, 0, 0, 0);

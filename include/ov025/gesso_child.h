@@ -36,7 +36,7 @@ public:
 };
 
 extern const u8 gGessoChildBobOffsetByFrame[];
-extern const s8 data_ov025_02141524[];
+extern const s8 gGessoChildVelocitySigns[];
 extern const u8 data_ov025_02141528[];
 extern const u8 data_ov025_0214152c[];
 extern const s8 gGessoChildStartVelocityYNegated[];

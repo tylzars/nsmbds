@@ -685,7 +685,7 @@ s32 Moray::TryInitOnCreate() {
         mMainTileContact.SetBoundsFromObject(this, NULL, NULL, (TileBoundsRecord *) &mTileBoundsRecord, NULL);
     } else {
         if (mKind == 0) {
-            mPos.x = mPos.x + data_ov079_0217c0d4[mFacing];
+            mPos.x = mPos.x + gMorayOffsetXByFacing[mFacing];
         }
         mScale.x = 0xd80;
         mScale.y = 0xd80;
@@ -900,7 +900,7 @@ ProcessKindRecord gMorayRecord = {{CreateMoray, 0x4b, 0x57}, LoadMorayFiles};
 
 ProcessKindRecord gMorayBigRecord = {{CreateMorayBig, 0x4c, 0x58}, LoadMorayFiles};
 const s16 gMorayRotationByFacing[2] = {0x4000, -0x4000};
-const s32 data_ov079_0217c0d4[2] = {0x40000, 0x40000};
+const s32 gMorayOffsetXByFacing[2] = {0x40000, 0x40000};
 const s32 gMorayMoveVelocity[2] = {0x800, -0x800};
 const s32 gMorayChaseVelocitySpeedKindOther[2] = {0xc00, -0xc00};
 const s32 gMorayChaseVelocitySpeedKindZero[2] = {0x1000, -0x1000};

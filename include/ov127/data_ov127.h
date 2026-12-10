@@ -256,9 +256,9 @@ extern s32 gUsedSlots1Entries[];
 extern void *gUsedSlotsEntries[];
 extern s32 gUsedSlots2Entries[];
 
-extern void *data_ov127_020b2e34;
+extern void *gRoamerTrapMarkerEntriesPointer;
 extern s32 gRoamerTrapMarkerEntries[];
-extern void *data_ov127_020b2e48[];
+extern void *gOddCycleActorFrames[];
 extern s32 gOddCycleActorFrame2[];
 extern s32 gOddCycleActorFrame1[];
 extern s32 gOddCycleActorFrame3[];
@@ -285,10 +285,10 @@ extern s32 data_ov127_020b3010[];
 extern s32 data_ov127_020b3030[];
 extern s32 data_ov127_020b3098[];
 
-extern s32 data_ov127_020b3100[];
-extern s32 data_ov127_020b3108[];
-extern s32 data_ov127_020b3110[];
-extern s32 data_ov127_020b3118[];
+extern s32 gPieceEntry3[];
+extern s32 gPieceEntry2[];
+extern s32 gPieceEntry1[];
+extern s32 gPieceEntry0[];
 extern s32 data_ov127_020b3120[];
 extern s32 data_ov127_020b3128[];
 extern s32 data_ov127_020b3130[];
@@ -297,7 +297,7 @@ extern s32 data_ov127_020b3140[];
 extern s32 data_ov127_020b3148[];
 extern s32 data_ov127_020b3150[];
 extern s32 data_ov127_020b3158[];
-extern void *data_ov127_020b3160[];
+extern void *gBurstImageEntries[];
 extern s32 data_ov127_020b3174[];
 extern s32 data_ov127_020b3194[];
 extern s32 data_ov127_020b31fc[];
@@ -417,7 +417,7 @@ extern s32 data_ov127_020b3bb0[];
 extern s32 data_ov127_020b3bd0[];
 extern void *gMoverRunnerImages[];
 
-extern void *data_ov127_020b3c44[];
+extern void *gCatchBurstImageEntries[];
 extern s32 gCatchBurstImage2Entries[];
 extern s32 gCatchBurstImage3Entries[];
 extern s32 gCatchBurstImage1Entries[];
@@ -442,7 +442,7 @@ extern void *gTouchesRemainingEntries[];
 extern void *data_ov127_020b3e00;
 extern s32 gSegmentImageEntry2[];
 
-extern void *data_ov127_020b3e0c;
+extern void *gSegmentImage0EntriesPointer;
 extern s32 gSegmentImage0Entries[];
 
 extern void *data_ov127_020b3e18;
@@ -486,7 +486,7 @@ extern s32 gFlyerEntriesForIndex1[];
 extern s32 gFlyerEntriesForIndex0[];
 extern void *gFlyerEntriesByIndex[];
 
-extern void *data_ov127_020b3f74;
+extern void *gTokenEntriesPointer;
 extern s32 gTokenEntries[];
 
 extern void *gLaneEdgeEntriesPtr;
@@ -500,7 +500,7 @@ extern s32 gEntriesForImageIndex2[];
 extern s32 gEntriesForImageIndex1[];
 extern s32 gEntriesForImageIndex0[];
 
-extern void *data_ov127_020b41fc[];
+extern void *gSpinnerImageEntries[];
 extern s32 gSpinnerImageEntry1[];
 extern s32 gSpinnerImageEntry0[];
 extern s32 gDropImageEntry5[];
@@ -509,7 +509,7 @@ extern s32 gDropImageEntry3[];
 extern s32 gDropImageEntry2[];
 extern s32 gDropImageEntry1[];
 extern s32 gDropImageEntry0[];
-extern void *data_ov127_020b4244[];
+extern void *gDropImageEntries[];
 
 extern void *data_ov127_020b425c[];
 extern s32 data_ov127_020b4260[];
@@ -528,7 +528,7 @@ extern s32 data_ov127_020b4408[];
 extern s32 data_ov127_020b4438[];
 extern s32 data_ov127_020b4468[];
 extern s32 data_ov127_020b4498[];
-extern void *data_ov127_020b44c8[];
+extern void *gDropBinActorImageEntries[];
 
 extern s32 data_ov127_020b4504[];
 extern s32 data_ov127_020b450c[];
@@ -544,9 +544,9 @@ extern s32 data_ov127_020b4554[];
 extern s32 data_ov127_020b455c[];
 extern s32 data_ov127_020b4564[];
 extern s32 data_ov127_020b456c[];
-extern void *data_ov127_020b4574[];
+extern void *gCorrectFigureFrameEntries[];
 
-extern void *data_ov127_020b45ac;
+extern void *gIntroImageEntriesPointer;
 extern s32 gIntroImageEntries[];
 
 extern void *gIntroActorEntriesByImageIndex[];
@@ -652,7 +652,7 @@ extern s32 data_ov127_020b5198[];
 extern FrameSequenceRow gDropperSequence1Rows[];
 extern FrameSequenceRow gDropperSequence4Rows[];
 
-extern void *data_ov127_020b53bc;
+extern void *gFallerEntryPointer;
 extern s32 gFallerEntry[];
 
 extern void *data_ov127_020b53c8;
@@ -681,7 +681,7 @@ extern s32 gMarker3Entries[];
 extern s32 gMarker2Entries[];
 extern s32 gMarker1Entries[];
 extern s32 gMarker0Entries[];
-extern void *data_ov127_020b555c[];
+extern void *gMarkerEntryLists[];
 
 extern s32 gFollowerBurstImage15[];
 extern s32 gFollowerBurstImage14[];
@@ -725,7 +725,7 @@ extern s32 gObstacle3Entries[];
 extern s32 gObstacle2Entries[];
 extern s32 gObstacle1Entries[];
 extern s32 gObstacle0Entries[];
-extern void *data_ov127_020b56ec[];
+extern void *gObstacleEntryLists[];
 
 extern s32 data_ov127_020b574c[];
 extern s32 data_ov127_020b576c[];
@@ -851,7 +851,7 @@ extern s32 data_ov127_020b6da8[];
 extern s32 data_ov127_020b6de8[];
 extern void *gImageEntryTable3[];
 
-extern void *data_ov127_020b6e9c;
+extern void *gDecorEntriesPointer;
 extern s32 gDecorEntries[];
 extern s32 gMarkerTable4Entries[];
 extern s32 gMarkerTable3Entries[];

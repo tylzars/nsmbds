@@ -8,6 +8,6 @@ s32 gDropImageEntry4[2] = {0x51fc80f0, -0xce76};
 s32 gDropImageEntry5[2] = {-0x6e087f10, -0xce78};
 s32 gSpinnerImageEntry0[2] = {-0x7e0fff10, -0xde6c};
 s32 gSpinnerImageEntry1[2] = {-0x7e0fff10, -0xde70};
-void *data_ov127_020b41fc[2] = {gSpinnerImageEntry0, gSpinnerImageEntry1};
-void *data_ov127_020b4244[6] = {gDropImageEntry0, gDropImageEntry1, gDropImageEntry2,
-                                gDropImageEntry3, gDropImageEntry4, gDropImageEntry5};
+void *gSpinnerImageEntries[2] = {gSpinnerImageEntry0, gSpinnerImageEntry1};
+void *gDropImageEntries[6] = {gDropImageEntry0, gDropImageEntry1, gDropImageEntry2,
+                              gDropImageEntry3, gDropImageEntry4, gDropImageEntry5};

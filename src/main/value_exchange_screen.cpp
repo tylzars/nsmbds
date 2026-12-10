@@ -83,11 +83,11 @@ void ValueExchangeScreen::SetupMainAndSubScreens() {
     reg_GXS_DB_DISPCNT |= 0x10000;
     mUnk_5c = 0x3de;
     if (data_0208884c[1] == 1) {
-        data_0208ae54[0] = 1;
-        data_0208ae54[1] = 0;
+        gParticipantCharacterIndices[0] = 1;
+        gParticipantCharacterIndices[1] = 0;
     } else {
-        data_0208ae54[0] = 0;
-        data_0208ae54[1] = 1;
+        gParticipantCharacterIndices[0] = 0;
+        gParticipantCharacterIndices[1] = 1;
     }
     mSubScreenAnimation.LoadSubScreen();
 }

@@ -57,7 +57,7 @@ void SetupCourseEntries(u32 packedValue) {
         s32 v2;
         SplitFlatItemIndex(v1, NULL, NULL, &v2);
         gCurrentFlatItemIndex = v1;
-        data_02085a3c = v2;
+        gFlagTableIndex = v2;
         LoadCourseTablesAndPathsIfLinked();
     }
     SetStuckWatchMode(v1);

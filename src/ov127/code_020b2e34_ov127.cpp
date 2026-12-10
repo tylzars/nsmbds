@@ -1,7 +1,8 @@
 #include "ov127/data_ov127.h"
 
-void *data_ov127_020b2e34 = gRoamerTrapMarkerEntries;
-void *data_ov127_020b2e48[4] = {gOddCycleActorFrame0, gOddCycleActorFrame1, gOddCycleActorFrame2, gOddCycleActorFrame3};
+void *gRoamerTrapMarkerEntriesPointer = gRoamerTrapMarkerEntries;
+void *gOddCycleActorFrames[4] = {gOddCycleActorFrame0, gOddCycleActorFrame1, gOddCycleActorFrame2,
+                                 gOddCycleActorFrame3};
 s32 gRoamerTrapMarkerEntries[4] = {0x1fc80f4, 0x1ad, 0x1fc0004, -0xfe13};
 s32 gOddCycleActorFrame1[6] = {0x21f040fc, 0x125, 0x200040fc, 0x126, 0x1000fc, -0xfef2};
 s32 gOddCycleActorFrame2[6] = {0x21f040fc, 0x122, 0x200040fc, 0x123, 0x1000fc, -0xfef2};

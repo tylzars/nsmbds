@@ -60,11 +60,11 @@ void BigIronBall::RefreshSpeedFromSlope() {
     mSpeedPerCall = gBigIronBallSpeedPerCallTable[slopeClass];
     s32 tableRow = mCreationParam & 3;
     if (tableRow != 0) {
-        mTargetVelocity.x = data_ov121_0218df5c[tableRow][mFacing];
+        mTargetVelocity.x = gBigIronBallVelocityXByRow[tableRow][mFacing];
         return;
     }
     if (slopeClass != 0) {
-        mTargetVelocity.x = data_ov121_0218df5c[3][slopeSide];
+        mTargetVelocity.x = gBigIronBallVelocityXByRow[3][slopeSide];
     }
 }
 
@@ -205,7 +205,7 @@ s32 BigIronBall::TryInitOnCreate() {
             return 0;
         }
     }
-    mVelocity.x = data_ov121_0218df5c[mCreationParam & 3][mFacing];
+    mVelocity.x = gBigIronBallVelocityXByRow[mCreationParam & 3][mFacing];
     mTargetVelocity.x = mVelocity.x;
     mTargetVelocity.y = -0x4000;
     mTargetVelocity.z = 0;
@@ -276,7 +276,7 @@ s32 BigIronBall::Release() {
 s32 BigIronBall::ReactToHazard() {}
 
 const TileBoundsRecord gBigIronBallTopBounds = {0x6002001, -0x14000, 0x13000, {0}};
-const s16 data_ov121_0218df5c[4][2] = {{0, 0}, {0x1000, -0x1000}, {0x1800, -0x1800}, {0x2000, -0x2000}};
+const s16 gBigIronBallVelocityXByRow[4][2] = {{0, 0}, {0x1000, -0x1000}, {0x1800, -0x1800}, {0x2000, -0x2000}};
 const TileBoundsRecord gBigIronBallUndersideBounds = {0x16002001, -0x14000, 0x13000, {0x30000}};
 const ColliderParams gBigIronBallColliderParams = {
     0, 0x1f000, 0x18000, 0x18000, 4, 0xa, 0x93, 0, 0, (ColliderContactFn) ResolveBigIronBallContact};

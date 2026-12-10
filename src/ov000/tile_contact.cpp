@@ -2545,7 +2545,7 @@ BOOL IsInFlaggedTileOrBelowLimit(s32 posX, s32 posY, s32 *outY, s32 tableIndex) 
         *outY = surfaceHeight;
     }
     if (surfaceHeight >= posY) {
-        return (tableIndex == -1) ? (1) : (data_ov000_020cace0[tableIndex]);
+        return (tableIndex == -1) ? (1) : (gSurfaceInitValueBySlot[tableIndex]);
     }
     posY = -posY;
     x = (u16) (posX >> 12);

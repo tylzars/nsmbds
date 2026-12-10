@@ -75,7 +75,7 @@ public:
     /* 53e */ u8 pad_53e[2];
 };
 
-extern const s32 data_ov040_0214646c[2];
+extern const s32 gFormHeapSizes[2];
 extern const TileBoundsRecord data_ov040_02146474;
 extern Unk02146734Fn gDemoUntilPlayerNearFuncEntry;
 extern Unk02146734Fn gDemoFallFuncEntry;

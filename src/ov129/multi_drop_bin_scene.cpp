@@ -737,7 +737,7 @@ void MultiDropBinScene::DrawDrops() {
             if (dropState == 5 && mDrops[i].mVelocityY >= -15360) {
                 drawArg = 0;
             }
-            DrawMatrixEntryOnBoth(data_ov127_020b4244[mDrops[i].mImageIndex], drawLeft, drawTop, -1, drawArg, NULL);
+            DrawMatrixEntryOnBoth(gDropImageEntries[mDrops[i].mImageIndex], drawLeft, drawTop, -1, drawArg, NULL);
         }
     }
 }
@@ -1152,7 +1152,7 @@ void MultiDropBinScene::DrawRemainingCountAndActor() {
     if (mActors[0].mIsShown == 0) {
         return;
     }
-    DrawEntriesOnUpper(data_ov127_020b44c8[mActors[0].mImageIndex], mActorPosX >> 12, mActorPosY >> 12, -1, -1);
+    DrawEntriesOnUpper(gDropBinActorImageEntries[mActors[0].mImageIndex], mActorPosX >> 12, mActorPosY >> 12, -1, -1);
 }
 
 void MultiDropBinScene::StartActorCycleUnlessBlocked() {
@@ -1277,7 +1277,7 @@ void MultiDropBinScene::DrawSpinner() {
     s32 imageIndex = mSpinnerBlock.mSpinners[0].mImageIndex;
     s32 rotationMatrix[4];
     data_02080304_inline4(rotationMatrix, mSpinnerBlock.mSpinners[0].mAngle, 0x1000);
-    DrawMatrixEntryOnBothPaletteOnly(data_ov127_020b41fc[imageIndex], drawLeft, drawTop, -1, rotationMatrix);
+    DrawMatrixEntryOnBothPaletteOnly(gSpinnerImageEntries[imageIndex], drawLeft, drawTop, -1, rotationMatrix);
 }
 
 void MultiDropBinScene::ClearPenalties() {

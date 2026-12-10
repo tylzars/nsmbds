@@ -948,7 +948,7 @@ void Thrower::DrawModelsAndMarkers() {
             ScreenPoint screenPoint;
             ConvertWorldToTeamPoint(mPlayerIndex, &mPos, &screenPoint);
             screenPoint.mPosY += 12;
-            DrawEntriesOnBoth(data_ov129_0211ea68[mPlayerIndex], screenPoint.mPosX, screenPoint.mPosY, -1, -1);
+            DrawEntriesOnBoth(gMultiBallEntryLists[mPlayerIndex], screenPoint.mPosX, screenPoint.mPosY, -1, -1);
             screenPoint.mPosY += 8;
             DrawEntryByIndex(mPlayerIndex, screenPoint.mPosX, screenPoint.mPosY, -1, -1);
         }
@@ -1529,7 +1529,7 @@ void Supply::AdvanceScaleDownThenEnterReady() {
 }
 
 void Supply::Init(ScreenPoint *screenPointPtr) {
-    mSequence.SetupFromTable(data_ov129_0211e678, 2, 1, 1, 1);
+    mSequence.SetupFromTable(gFirstAndSecondSequenceTables, 2, 1, 1, 1);
     mSequence.mIsRunning = 0;
     mSequence.mScreenGap = GetScreenGap();
     mHintSequence.SetupFromTable(&gSupplySequenceTable, 2, 0, 1, 1);

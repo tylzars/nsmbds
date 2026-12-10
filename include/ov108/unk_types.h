@@ -79,8 +79,8 @@ public:
     /* 529 */ s8 mCurrentFuncStep;
 };
 
-extern const s32 data_ov108_0218ada4[2];
-extern const s32 data_ov108_0218adac[2];
+extern const s32 gCrasherTargetVelocityXByFacing[2];
+extern const s32 gCrasherVelocityXByFacing[2];
 extern const ColliderParams gCrasherColliderParams;
 extern PendulumChainFn gCrasherDefaultFuncEntry;
 extern PendulumChainFn data_ov108_0218b028;

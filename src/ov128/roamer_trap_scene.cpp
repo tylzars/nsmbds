@@ -297,8 +297,8 @@ void RoamerTrapScene::AdvanceResultTimerThenChangeTally() {
         if (IsTopValueBeatenIfLive() != 0) {
             mIsCountdownShown = 0;
         }
-        data_ov128_020fe420 = 128;
-        data_ov128_020fe41c = -128;
+        gButtonColumn = 128;
+        gButtonRow = -128;
         StartStateAndClearRevealIfLive(18);
     }
     mIsEntryEnabled = 0;
@@ -929,7 +929,7 @@ void RoamerTrapScene::DrawMarkers() {
             if (pixelRow >= 184) {
                 pixelRow = 184;
             }
-            DrawEntriesOnLower(data_ov127_020b2e34, pixelColumn, pixelRow, -1, -1);
+            DrawEntriesOnLower(gRoamerTrapMarkerEntriesPointer, pixelColumn, pixelRow, -1, -1);
         }
     }
 }
@@ -1274,7 +1274,7 @@ void RoamerTrapScene::DrawIntroImage() {
     if (mIsIntroImageVisible == 0) {
         return;
     }
-    DrawEntriesOnUpper(data_ov127_020b45ac, mIntroImagePosX >> 12, mIntroImagePosY >> 12, -1, -1);
+    DrawEntriesOnUpper(gIntroImageEntriesPointer, mIntroImagePosX >> 12, mIntroImagePosY >> 12, -1, -1);
 }
 
 void RoamerTrapScene::AdvanceBlink() {

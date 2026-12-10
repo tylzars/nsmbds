@@ -1365,7 +1365,7 @@ typedef void (MultiChain::*MultiChainFn)();
 class MultiChainScene;
 typedef void (MultiChainScene::*MultiChainSceneFn)();
 extern void *gRiseSwayMarkerEntries[];
-extern void *data_ov129_0211bccc[];
+extern void *gIconEntryLists[];
 extern const s16 gMultiMoveKindByLatestValue[];
 extern const s32 gMultiChainCountByLatestValue[];
 extern u16 data_ov129_02121edc;
@@ -1423,7 +1423,7 @@ extern const s32 *gTeamRow;
 
 extern Vec3 gTeamStartPositions[];
 
-extern void *data_ov129_0211ea68[];
+extern void *gMultiBallEntryLists[];
 extern const Vec3 gPlayerModelScale;
 extern const u16 gShadowVertices[];
 

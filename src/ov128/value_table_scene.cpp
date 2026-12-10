@@ -594,7 +594,7 @@ void ValueTableScene::SaveDisplayAndUploadPanelGraphics() {
     GX_SetBankForSubOBJ(256);
     MIi_CpuCopy32(OBJ_PLTT_U8 + 0x20, mObjPlttCopy, 480);
     MIi_CpuCopy32(SUB_OBJ_PLTT_PTR, (u32 *) ((u8 *) GetObjPlttCopy(this) + 0x300), 64);
-    GX_LoadOBJPltt(data_ov130_021387c8, 32, 160);
+    GX_LoadOBJPltt(gValueTableObjPltt, 32, 160);
     GXS_LoadOBJPltt(gSubObjPalette, 0, 64);
     MIi_CpuClear16(0, BG_PLTT_PTR, 2);
     MIi_CpuClear16(0, SUB_BG_PLTT_PTR, 2);

@@ -51,10 +51,10 @@ BOOL LoadSanboFiles() {
 }
 
 const ColliderParams gSanboColliderParams = {0, 0, 0x8000, 0x6000, 4, 0, 0x93, -0x22, 0, ResolveSegmentContact};
-const s16 data_ov023_0213eb14[9][2] = {{0, 0},          {0x700, -0x700}, {0x600, -0x600},
-                                       {0x500, -0x500}, {0x400, -0x400}, {0x300, -0x300},
-                                       {0x200, -0x200}, {0x100, -0x100}, {0x80, -0x80}};
-const s16 data_ov023_0213eadc[2] = {0x1000, -0x1000};
+const s16 gSanboVelocityXBySegmentCount[9][2] = {{0, 0},          {0x700, -0x700}, {0x600, -0x600},
+                                                 {0x500, -0x500}, {0x400, -0x400}, {0x300, -0x300},
+                                                 {0x200, -0x200}, {0x100, -0x100}, {0x80, -0x80}};
+const s16 gSanboAngleYTargetBySign[2] = {0x1000, -0x1000};
 const TileBoundsRecord gSanboSideBounds = {0, 0x8000, 0x8000};
 const s32 gSegmentVelocityOffsets[9][2] = {{0x400, 0x1800},  {-0x800, 0x1e00}, {0x1200, 0x2a00},
                                            {-0xc00, 0x2400}, {0x1400, 0x3000}, {-0x1200, 0x3600},
@@ -178,7 +178,7 @@ BOOL Sanbo::AdvanceMoveSwayAndFall(s32 funcArgument) {
             mVelocity.x = -mVelocity.x;
         }
         u8 nearestSign = GetNearestHorizontalSignBit(this, &mPos);
-        ApproachTargetAngle(&mRotation.mAngleY, data_ov023_0213eadc[nearestSign], 0x100);
+        ApproachTargetAngle(&mRotation.mAngleY, gSanboAngleYTargetBySign[nearestSign], 0x100);
     }
     return TRUE;
 }
@@ -204,7 +204,7 @@ s32 Sanbo::TryInitOnCreate() {
     mTargetVelocity.y = -0x4000;
     mTargetVelocity.z = 0;
     mFacing = GetNearestHorizontalSignBit(this, &mPos);
-    mVelocity.x = data_ov023_0213eb14[mSegmentCount - 1][mFacing];
+    mVelocity.x = gSanboVelocityXBySegmentCount[mSegmentCount - 1][mFacing];
     mMainTileContact.SetBoundsFromObject(this, &gSanboTopBounds, NULL, &gSanboSideBounds, NULL);
     for (s32 i = 0; i < mSegmentCount; i++) {
         s32 segmentOffsetY = mSegmentCount - 1 - i << 16;
@@ -403,7 +403,7 @@ void Sanbo::RemoveContactSegmentOrDefeat() {
             }
         }
     }
-    mVelocity.x = data_ov023_0213eb14[remainingCount - 1][mFacing];
+    mVelocity.x = gSanboVelocityXBySegmentCount[remainingCount - 1][mFacing];
     remainingCount = 0;
     for (i = 0; i < mSegmentCount; i++) {
         if (!(mRemovedSegmentBits & (1 << i))) {

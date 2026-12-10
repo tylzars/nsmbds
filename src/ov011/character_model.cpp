@@ -23,12 +23,12 @@ inline void *ModelRender::operator new(unsigned long size) {
 const u32 gBodyModelFileIdByCharacter[2] = {0xc52c06dc, 0xc52606d6};
 const u16 gPartTexPlttBaseOffsets[4] = {0x0, 0x20, 0x0, 0x20};
 const u32 data_ov011_0212e524[2] = {0x0, 0x1};
-const u16 data_ov011_0212e52c[4] = {0x0, 0x20, 0x40, 0x60};
+const u16 gBodyTexPlttBaseOffsets[4] = {0x0, 0x20, 0x40, 0x60};
 u32 data_ov011_0212f850[2][2] = {{0x0, 0x1}, {0x10, 0x11}};
-const u32 data_ov011_0212e564[2][2] = {{0x4, 0x5}, {0xa, 0xb}};
+const u32 gPartHighTexPlttBaseIndices[2][2] = {{0x4, 0x5}, {0xa, 0xb}};
 const u32 data_ov011_0212e574[2][2] = {{0x0, 0x1}, {0x0, 0x1}};
-const u32 data_ov011_0212e544[2][2] = {{0x2, 0x3}, {0x8, 0x9}};
-const u32 data_ov011_0212e554[2][2] = {{0x0, 0x1}, {0x6, 0x7}};
+const u32 gPartNoFlagsTexPlttBaseIndices[2][2] = {{0x2, 0x3}, {0x8, 0x9}};
+const u32 gBodyTexPlttBaseIndices[2][2] = {{0x0, 0x1}, {0x6, 0x7}};
 const u32 gPartModelFileIdByCharacter[2][4] = {{0xc52a06d9, 0xc52b06da, 0xc52806d7, 0xc52906d8},
                                                {0xc52406d3, 0xc52506d4, 0xc52206d1, 0xc52306d2}};
 u32 data_ov011_0212f870[2][2][4] = {{{0x2, 0x6, 0xa, 0xe}, {0x4, 0x8, 0xa, 0xe}},
@@ -228,7 +228,7 @@ void CharacterModel::Draw(MtxFx43 *matrix, Vector *scale, u32 paletteRow, BOOL d
     }
     bodyMatData = mModelSets[mBodyIndex].mBodyModel->GetMatData(0);
     bodyMatData->mTexPlttBase =
-        data_ov011_0212e52c[paletteRow] + GetMatTexPlttBase(data_ov011_0212e554[mCharacterIndex][mBodyIndex]);
+        gBodyTexPlttBaseOffsets[paletteRow] + GetMatTexPlttBase(gBodyTexPlttBaseIndices[mCharacterIndex][mBodyIndex]);
     modelSet = &mModelSets[mBodyIndex];
     currentAnimationObject = mBodyAnimationObjects[mCurrentAnimationIndex];
     otherAnimationObject = mBodyAnimationObjects[mCurrentAnimationIndex ^ 1];
@@ -252,12 +252,12 @@ void CharacterModel::Draw(MtxFx43 *matrix, Vector *scale, u32 paletteRow, BOOL d
         case CHARACTER_MODEL_PART_INDEX_NO_FLAGS:
             partMatData0 = mModelSets[mBodyIndex].mPartModels[mPartIndex]->GetMatData(1);
             partMatData0->mTexPlttBase = gPartTexPlttBaseOffsets[paletteRow] +
-                                         GetMatTexPlttBase(data_ov011_0212e544[mCharacterIndex][mBodyIndex]);
+                                         GetMatTexPlttBase(gPartNoFlagsTexPlttBaseIndices[mCharacterIndex][mBodyIndex]);
             break;
         case CHARACTER_MODEL_PART_INDEX_HIGH:
             partMatData2 = mModelSets[mBodyIndex].mPartModels[mPartIndex]->GetMatData(1);
             partMatData2->mTexPlttBase = gPartTexPlttBaseOffsets[paletteRow] +
-                                         GetMatTexPlttBase(data_ov011_0212e564[mCharacterIndex][mBodyIndex]);
+                                         GetMatTexPlttBase(gPartHighTexPlttBaseIndices[mCharacterIndex][mBodyIndex]);
             break;
     }
     bodyModel->mDrawMatrix = *matrix;

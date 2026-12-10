@@ -1210,7 +1210,7 @@ void UnkStruct_020ccd94::DrawMarkers() {
             s32 column = mMarkers[i].mPosX;
             s32 line = mMarkers[i].mPosY - 224 - (mScrollY >> 12);
             DrawEntryByIndex(i, column, line - 16, -1, -1);
-            DrawEntriesOnBoth(data_ov127_020b555c[i], column, line, -1, -1);
+            DrawEntriesOnBoth(gMarkerEntryLists[i], column, line, -1, -1);
         }
     }
 }
@@ -1329,7 +1329,7 @@ void UnkStruct_020ccd94::AdvanceObstacles() {
 void UnkStruct_020ccd94::DrawObstacles() {
     for (s32 i = 0; i < 24; i++) {
         if (mObstacles[i].mIsShown != 0) {
-            DrawEntriesOnBoth(data_ov127_020b56ec[mObstacles[i].mImageIndex + mObstacles[i].mDirection * 3 +
+            DrawEntriesOnBoth(gObstacleEntryLists[mObstacles[i].mImageIndex + mObstacles[i].mDirection * 3 +
                                                   mObstacles[i].mVariant * 6],
                               mObstacles[i].mPosX >> 12, ((mObstacles[i].mPosY - mScrollY) >> 12) - 224, -1, -1);
         }
@@ -1575,7 +1575,7 @@ void UnkStruct_020ccd94::DrawDecors() {
     }
     for (s32 i = 0; i < 3; i++) {
         if (mDecors[i].mIsShown != 0) {
-            AddOamEntriesWithScaleAndAngle(0, data_ov127_020b6e9c, mDecors[i].mPosX >> 12,
+            AddOamEntriesWithScaleAndAngle(0, gDecorEntriesPointer, mDecors[i].mPosX >> 12,
                                            (mDecors[i].mPosY - mScrollY) >> 12, -1, -1, 0x1000, 0x1000,
                                            mDecors[i].mAngle, -1);
         }

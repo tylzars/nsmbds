@@ -222,4 +222,4 @@ extern const s32 gDefeatVelocityXByIndex[2];
 extern const s32 gSpinTargetVelocityXByFacing[2];
 extern const s32 gTargetVelocityXByRightOfCenter[2];
 
-extern s32 data_ov017_02133cf8[2];
+extern s32 gLightningContactSoundIdBySlot[2];

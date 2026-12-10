@@ -90,9 +90,9 @@ extern BakubakuFn gBakubakuTowardOffsetFuncEntry;
 
 extern const s16 gBakubakuRotateYawPerCallByFacing[2];
 extern const s16 gBakubakuAngleYTable[2];
-extern const s32 data_ov046_021483fc[2];
-extern const s32 data_ov046_02148404[2];
-extern const s32 data_ov046_0214840c[2];
-extern const s32 data_ov046_02148414[2];
+extern const s32 gBakubakuVelocityYIncrements[2];
+extern const s32 gBakubakuVelocityYLimits[2];
+extern const s32 gBakubakuVelocityXByFacing[2];
+extern const s32 gBakubakuTargetVelocityXByPatrol[2];
 extern const ColliderParams data_ov046_0214841c;
 extern const ColliderParams data_ov046_02148438;

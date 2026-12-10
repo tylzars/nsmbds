@@ -89,12 +89,12 @@ gGasagosoColliderParams kind:data(word[7]) addr:0x0217d2b4
 gGasagosoCreatorSecondChildY kind:data(any) addr:0x0217d2d0
 gGasagosoCreatorFirstChildY kind:data(any) addr:0x0217d2e0
 gGasagosoCreatorCreateTimers kind:data(word[4]) addr:0x0217d2f0
-data_ov080_0217d300 kind:data(any) addr:0x0217d300
+gGamaguchiEmitterOffsetXByFacing kind:data(any) addr:0x0217d300
 gGamaguchiHopVelocityXByFacing kind:data(any) addr:0x0217d308
 gGamaguchiUndersideBounds kind:data(any) addr:0x0217d310
 gGamaguchiSideBounds kind:data(any) addr:0x0217d31c
 gGamaguchiTopBounds kind:data(any) addr:0x0217d328
-data_ov080_0217d334 kind:data(any) addr:0x0217d334
+gGamaguchiScaleYPulseAmounts kind:data(any) addr:0x0217d334
 gGamaguchiColliderParams kind:data(any) addr:0x0217d344
 __sinit_gasagoso.cpp kind:function(arm,size=0x1d8) addr:0x0217d360 local
 __sinit_gasagoso_creator.cpp kind:function(arm,size=0x24) addr:0x0217d538 local

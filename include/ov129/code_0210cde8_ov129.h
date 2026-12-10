@@ -144,7 +144,7 @@ public:
 };
 
 extern const s32 gTeamRowTwoPlayers[];
-extern void *data_ov129_0212149c[];
+extern void *gLifeIconEntryLists[];
 extern void *gParticipantEntries[];
 
 Process *CreateMultiMissileScene();

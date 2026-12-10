@@ -3300,7 +3300,7 @@ void TileMapView::LoadTileMapFiles(u32 fileIndex) {
         ReadFileToBuffer(FILE_BG_UNT_I_S_NOHARA_HD_BIN, noharaOffsets);
         ReadFileToBuffer(FILE_BG_UNT_I_S_NOHARA_BIN, noharaEntries);
     }
-    writer.mFlagTableIndex = data_02085a3c;
+    writer.mFlagTableIndex = gFlagTableIndex;
     i = 0;
     while (rectRecords[i] != 0xffff) {
         writer.mEntriesId = rectRecords[i];
@@ -4179,7 +4179,7 @@ void TileMapView::RefreshLineScrollBuffers(s32 slot) {
     suspendCount = 0;
     if (gCurrentGroup == 7) {
         if (gCurrentSubgroup == 0 || gCurrentSubgroup == 5) {
-            if (data_02085a3c == 1) {
+            if (gFlagTableIndex == 1) {
                 suspendCount++;
             }
         }
@@ -5207,7 +5207,7 @@ void TileMapView::MarkTileChanged(u16 pixelX, u16 pixelY) {
     changeIndex = ((pixelY & 0xf00) >> 8) << 9;
     changeIndex = changeIndex + (u16) ((pixelY & 0xf0) >> 4);
     changeIndex = changeIndex + (u16) (((pixelX & 0x1f00) >> 8) << 4);
-    changePage = gTileChangeFlagTables[data_02085a3c];
+    changePage = gTileChangeFlagTables[gFlagTableIndex];
     changePage[changeIndex] |= gTileColumnBitMasks[(pixelX & 0xf0) >> 4];
 }
 
@@ -5223,7 +5223,7 @@ BOOL TileMapView::IsTileChanged(u16 pixelX, u16 pixelY) {
     changeIndex = ((pixelY & 0xf00) >> 8) << 9;
     changeIndex = changeIndex + (u16) ((pixelY & 0xf0) >> 4);
     changeIndex = changeIndex + (u16) (((pixelX & 0x1f00) >> 8) << 4);
-    changePage = gTileChangeFlagTables[data_02085a3c];
+    changePage = gTileChangeFlagTables[gFlagTableIndex];
     return (changePage[changeIndex] & gTileColumnBitMasks[(pixelX & 0xf0) >> 4]) != 0;
 }
 
@@ -5550,7 +5550,7 @@ void TileMapView::ResetBg1Layer(s32 slotIndex) {
     reg_G2_BG1CNT = reg_G2_BG1CNT & 0x43 | 0xc080 | d << 8 | 0x2008;
     if (screenIndex == 5 || screenIndex == 0x39) {
         gSurfaceHeights[slotIndex] = 0;
-        data_ov000_020cadac[slotIndex] = 0;
+        gPrevSurfaceHeights[slotIndex] = 0;
     }
 }
 
@@ -6703,7 +6703,7 @@ u32 gTileImageFileIds[76] = {
     0x7a5, 0xd8,       0x7a5, 0x7a5, 0x7a5, 0x7a5, 0x7a5, 0xd0,  0xdd,  0x7a5, 0xda,  0x7a5, 0x7a5, 0x7a5, 0x7a5, 0xd5,
     0x7a5, 0x7a5,      0x7a5, 0x7a5, 0x7a5, 0x7a5, 0x7a5, 0x7a5, 0x7a5, 0x7a5, 0x7a5, 0x7a5,
 };
-u8 data_ov000_020cace0[2];
+u8 gSurfaceInitValueBySlot[2];
 LineScrollRow gBg3LineScrollRowsKind3[2] = {
     {0x158, {}, 0x400, 0x2, {}},
     {0x7fff, {}, 0x1000, 0x0, {}},
@@ -6733,7 +6733,7 @@ LineScrollRow gBg1LineScrollRowsKind4[2] = {
 s32 gViewTop[2];
 u8 gDeathStartedForScroll[2];
 BgScrolls gHorizontalScrolls[2];
-s32 data_ov000_020cadac[2];
+s32 gPrevSurfaceHeights[2];
 u16 data_ov000_020c7250[2] = {0xa, 0xa};
 TileMapViewIndexFn gBg1VerticalModeHandlers[6] = {
     TileMapView::TileMapViewRefreshBg1FromBottomFunc(),

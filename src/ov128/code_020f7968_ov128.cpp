@@ -1277,7 +1277,7 @@ void UnkStruct_020f7968::DrawObstacles() {
     for (s32 obstacleIndex = 0; obstacleIndex < 24; obstacleIndex++) {
         if (mObstacles[obstacleIndex].mIsShown != 0) {
             DrawEntriesOnBoth(
-                data_ov127_020b56ec[mObstacles[obstacleIndex].mImageIndex + mObstacles[obstacleIndex].mDirection * 3 +
+                gObstacleEntryLists[mObstacles[obstacleIndex].mImageIndex + mObstacles[obstacleIndex].mDirection * 3 +
                                     mObstacles[obstacleIndex].mVariant * 6],
                 mObstacles[obstacleIndex].mPosX >> 12,
                 ((mObstacles[obstacleIndex].mPosY - mLayerScrolls[2].mScrollY) >> 12) - 224, -1, -1);
@@ -1507,7 +1507,7 @@ void UnkStruct_020f7968::DrawDecors() {
     }
     for (s32 decorIndex = 0; decorIndex < 3; decorIndex++) {
         if (mDecors[decorIndex].mIsShown != 0) {
-            AddOamEntriesWithScaleAndAngle(0, data_ov127_020b6e9c, mDecors[decorIndex].mPosX >> 12,
+            AddOamEntriesWithScaleAndAngle(0, gDecorEntriesPointer, mDecors[decorIndex].mPosX >> 12,
                                            (mDecors[decorIndex].mPosY - mLayerScrolls[2].mScrollY) >> 12, -1, -1, 4096,
                                            4096, mDecors[decorIndex].mAngle, -1);
         }

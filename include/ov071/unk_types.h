@@ -215,7 +215,7 @@ extern const u16 gImageSequenceRotate[];
 extern const s32 gFingerTargetVelocityX[];
 extern const ColliderParams gFingerTargetColliderParams;
 extern const u16 gKabochanPaletteOffsetByIndex[];
-extern const s16 data_ov071_021792a8[];
+extern const s16 gKabochanAngleYPerCallByFacing[];
 extern const s16 gKabochanAngleYTable[];
 extern const TileBoundsRecord gKabochanTopBounds;
 extern const TileBoundsRecord gKabochanUndersideBounds;

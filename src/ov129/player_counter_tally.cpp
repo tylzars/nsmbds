@@ -25,7 +25,7 @@ void PlayerCounter::DrawMarkerAmountAndTally() {
     PlaneVector markerPos = GetMarkerPos();
     s32 markerDrawX = markerPos.mX >> 12;
     s32 markerDrawY = markerPos.mY >> 12;
-    if (mIsMarkerHidden == 0 || (data_0208b668 & 16)) {
+    if (mIsMarkerHidden == 0 || (gElapsedFrames & 16)) {
         DrawEntryByIndex(mPlayerIndex, markerDrawX, markerDrawY, mLayer, -1);
     }
     if (mIsTouchEnabled != 0 && mHasGivenUp == 0 && mPlayerIndex == gOwnParticipantIndex) {
@@ -36,7 +36,7 @@ void PlayerCounter::DrawMarkerAmountAndTally() {
             s32 touchDrawX;
             touchDrawX = touchPos.mX >> 12;
             touchDrawY = touchPos.mY >> 12;
-            if (data_0208b668 & 16) {
+            if (gElapsedFrames & 16) {
                 DrawEntriesOnLower(data_ov129_02121410.mFirstEntries, touchDrawX, touchDrawY, -1, -1);
             } else {
                 DrawEntriesOnLower(data_ov129_02121410.mSecondEntries, touchDrawX, touchDrawY, -1, -1);
@@ -64,7 +64,7 @@ void PlayerCounter::DrawMarkerAmountAndTally() {
             DrawSixDigitNumber(tallyDrawX + 12, tallyDrawY, mTally, mLayer, -1, 2, 50);
         }
     }
-    if (mIsAmountHidden == 0 || (data_0208b668 & 16)) {
+    if (mIsAmountHidden == 0 || (gElapsedFrames & 16)) {
         func_ov129_020b9194(amountDrawX, amountDrawY, mLayer, -1);
         if (mAmount >= 100) {
             DrawSixDigitNumber(amountDrawX + 12, amountDrawY, mAmount, mLayer, -1, 2, 50);

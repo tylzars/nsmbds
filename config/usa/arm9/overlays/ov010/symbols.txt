@@ -1628,7 +1628,7 @@ gTileTrailFrameIndices kind:data(any) addr:0x021214bc
 gRunSpeedByFacing kind:data(any) addr:0x021214c4
 gFastRunSpeedByFacing kind:data(any) addr:0x021214cc
 gCoinFrameIndices kind:data(any) addr:0x021214d4
-data_ov010_021214dc kind:data(any) addr:0x021214dc
+gContentVelocityXBySide kind:data(any) addr:0x021214dc
 gMotionDirectionOffsetY kind:data(word[4]) addr:0x021214e4
 gTexPlttBases kind:data(any) addr:0x021214f4
 gContentTopBounds kind:data(any) addr:0x021214fc

@@ -569,7 +569,7 @@ void DropBinScene::DrawDrops() {
             u8 dropState = mDrops[i].mState;
             s32 posXPixels = mDrops[i].mPosX >> 12;
             s32 posYPixels = mDrops[i].mPosY >> 12;
-            DrawMatrixEntryOnBoth(data_ov127_020b4244[mDrops[i].mImageIndex], posXPixels, posYPixels, -1,
+            DrawMatrixEntryOnBoth(gDropImageEntries[mDrops[i].mImageIndex], posXPixels, posYPixels, -1,
                                   dropState >= 3 ? 1 : 0, NULL);
         }
     }
@@ -1001,8 +1001,8 @@ void DropBinScene::DrawActor() {
     if (mActors[0].mIsShown == 0) {
         return;
     }
-    DrawEntriesOnUpper(data_ov127_020b44c8[mActors[0].mImageIndex], mActors[0].mPosX >> 12, mActors[0].mPosY >> 12, -1,
-                       -1);
+    DrawEntriesOnUpper(gDropBinActorImageEntries[mActors[0].mImageIndex], mActors[0].mPosX >> 12,
+                       mActors[0].mPosY >> 12, -1, -1);
 }
 
 void DropBinScene::StartActorCycleUnlessBlocked() {
@@ -1126,7 +1126,7 @@ void DropBinScene::DrawSpinner() {
     s32 posYPixels = mSpinners[0].mPosY >> 12;
     s32 f[4];
     data_02080304_inline4(f, mSpinners[0].mAngle, 0x1000);
-    DrawMatrixEntryOnBothPaletteOnly(data_ov127_020b41fc[imageIndex], posXPixels, posYPixels, -1, f);
+    DrawMatrixEntryOnBothPaletteOnly(gSpinnerImageEntries[imageIndex], posXPixels, posYPixels, -1, f);
 }
 
 void DropBinScene::WriteBinTiles(s32 binIndex) {

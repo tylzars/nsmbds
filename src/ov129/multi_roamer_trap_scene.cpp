@@ -986,7 +986,7 @@ void MultiRoamerTrapScene::DrawMarkers() {
             if (pixelRow >= 184) {
                 pixelRow = 184;
             }
-            DrawEntriesOnLower(data_ov127_020b2e34, pixelColumn, pixelRow, -1, -1);
+            DrawEntriesOnLower(gRoamerTrapMarkerEntriesPointer, pixelColumn, pixelRow, -1, -1);
         }
     }
 }
@@ -1291,7 +1291,7 @@ void MultiRoamerTrapScene::DrawIntroImage() {
     if (mIsIntroImageVisible == 0) {
         return;
     }
-    DrawEntriesOnUpper(data_ov127_020b45ac, mIntroImagePosX >> 12, mIntroImagePosY >> 12, -1, -1);
+    DrawEntriesOnUpper(gIntroImageEntriesPointer, mIntroImagePosX >> 12, mIntroImagePosY >> 12, -1, -1);
 }
 
 void MultiRoamerTrapScene::AdvanceBlink() {
@@ -1430,7 +1430,8 @@ void MultiRoamerTrapScene::DrawReflectingImage() {
     if (mReflectingImages[0].mIsVisible == 0) {
         return;
     }
-    DrawEntriesOnUpper(data_ov129_02120bcc, mReflectingImages[0].mPosX >> 12, mReflectingImages[0].mPosY >> 12, -1, -1);
+    DrawEntriesOnUpper(gReflectingImageEntriesPointer, mReflectingImages[0].mPosX >> 12,
+                       mReflectingImages[0].mPosY >> 12, -1, -1);
 }
 
 void MultiRoamerTrapScene::AdvanceStartThenEnterMove(s32 reflectingImageIndex) {

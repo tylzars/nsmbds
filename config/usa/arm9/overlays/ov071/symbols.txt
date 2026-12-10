@@ -97,7 +97,7 @@ gAccelPerCallVertical kind:data(word[10]) addr:0x02179258
 gFingerTargetVelocityX kind:data(any) addr:0x02179280
 gFingerTargetColliderParams kind:data(word[7]) addr:0x02179288
 gKabochanPaletteOffsetByIndex kind:data(any) addr:0x021792a4
-data_ov071_021792a8 kind:data(any) addr:0x021792a8
+gKabochanAngleYPerCallByFacing kind:data(any) addr:0x021792a8
 gKabochanAngleYTable kind:data(any) addr:0x021792ac
 gKabochanTopBounds kind:data(any) addr:0x021792b0
 gKabochanUndersideBounds kind:data(any) addr:0x021792bc

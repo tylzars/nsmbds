@@ -1254,7 +1254,7 @@ gTextureFrameCount kind:data(any) addr:0x020ee214
 gStaffrollAndEndRecord kind:data(any) addr:0x020ee2c8
 _ZTV15StaffrollAndEnd kind:data(word[22]) addr:0x020ee2d4
 data_ov008_020ee2dc kind:data(word[20]) addr:0x020ee2dc
-data_ov008_020ee32c kind:data(any) addr:0x020ee32c
+gUploadChunkSizes kind:data(any) addr:0x020ee32c
 data_ov008_020ee340 kind:bss(size=0x4) addr:0x020ee340
 gWorldSelectCameraStateFuncs kind:bss addr:0x020ee344
 gWorldSelectCameraEnterFuncs kind:bss(size=0x8) addr:0x020ee34c
@@ -1402,7 +1402,7 @@ gChoicePanelTimer kind:bss addr:0x020f15b8
 gFadeTimer kind:bss addr:0x020f15bc
 gMessageFileBlock kind:bss addr:0x020f15c0
 @2486 kind:bss addr:0x020f15c4 local
-data_ov008_020f15d0 kind:bss(size=0x78) addr:0x020f15d0
+gOptionChoicePanel kind:bss(size=0x78) addr:0x020f15d0
 gQueuedUploadCount kind:bss addr:0x020f1648
 gQueuedUploads kind:bss(size=0xa0) addr:0x020f164c
 _ZTV13SaveSlotScene kind:data(word[20]) addr:0x020e5828

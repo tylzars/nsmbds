@@ -197,7 +197,7 @@ BOOL Crasher::AdvanceMoveByFacingState() {
     if (step == 0) {
         mCurrentFuncStep = step + 1;
         mModel.StartAnimation(0, 0, 0x1000, 0);
-        mVelocity.x = data_ov108_0218adac[mFacing];
+        mVelocity.x = gCrasherVelocityXByFacing[mFacing];
         mNextStateTimer = (AdvanceRandomAndSetCallerWrapper() & 0x3f) + 0x60;
         mUnk_51e = 0;
     } else if (step != -1) {
@@ -420,7 +420,7 @@ BOOL Crasher::AdvanceApproachVelocityState() {
         if (mSideContactPauseTimer == 0) {
             AdvanceAnimationSpeed(0x300);
         }
-        mTargetVelocity.x = data_ov108_0218ada4[mFacing];
+        mTargetVelocity.x = gCrasherTargetVelocityXByFacing[mFacing];
         if (mSideContactPauseTimer == 0) {
             ApproachTargetVelocityX();
         }
@@ -576,8 +576,8 @@ PendulumChainFn gCrasherJumpFuncEntry = &Crasher::AdvanceJumpState;
 PendulumChainFn gCrasherApproachVelocityFuncEntry = &Crasher::AdvanceApproachVelocityState;
 PendulumChainFn data_ov108_0218b028 = &Crasher::AdvanceStompedState;
 
-const s32 data_ov108_0218adac[2] = {0x800, -0x800};
-const s32 data_ov108_0218ada4[2] = {0x1800, -0x1800};
+const s32 gCrasherVelocityXByFacing[2] = {0x800, -0x800};
+const s32 gCrasherTargetVelocityXByFacing[2] = {0x1800, -0x1800};
 const ColliderParams gCrasherColliderParams = {0, 0x16000, 0xe000, 0x16000, 4,
                                                0, 0x93,    0xfffe, 0,       ResolveEnemyOrPlayerContact};
 ProcessKindRecord gCrasherRecord = {{CreateCrasher, 0x78, 0x8b}, LoadCrasherFiles};

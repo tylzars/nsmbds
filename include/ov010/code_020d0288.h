@@ -194,7 +194,7 @@ extern const TileBoundsRecord gContentSideBounds;
 extern const s32 gFlungSpeedX[6];
 extern const u16 gTileTrailValues[2];
 extern const s32 gRunSpeedByFacing[2];
-extern const s32 data_ov010_021214dc[2];
+extern const s32 gContentVelocityXBySide[2];
 extern const s32 gMotionDirectionOffsetY[4];
 extern const TileBoundsRecord gContentAlternateUndersideBounds;
 extern const TileBoundsRecord gContentLargeUndersideBounds;

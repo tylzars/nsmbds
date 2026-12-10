@@ -270,7 +270,7 @@ public:
     /* d98 */ Vector mBodyVelocities[3];
 };
 
-extern const s32 data_ov019_0213704c[];
+extern const s32 gChorotankMoveSpeedBySide[];
 extern const s32 gChorotankScoreIndices[];
 extern const s16 gChorotankChoropuAngleY[];
 extern const s32 gChorotankChoropuVelocityX[];
@@ -291,7 +291,7 @@ extern const s16 gChorotankAngleSpeedSteps[][2];
 extern const s16 gChorotankAngleSpeedsBySide[][2];
 extern const s32 gChorotankSmallShotVelocityX[];
 extern const s32 data_ov019_02137084[];
-extern const s32 data_ov019_02137090[];
+extern const s32 gChorotankActivateAnimationIndices[];
 extern const s32 gChorotankBodyEmitterOffsetsX[];
 extern const s32 gChorotankFireAnimationIndices[];
 extern const s32 gChorotankChoropuVelocitiesY[];

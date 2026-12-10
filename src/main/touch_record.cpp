@@ -21,7 +21,7 @@ void InitTouchAndClearSourcePointers(void) {
     s32 i;
     InitTouch();
     for (i = 0; i < 4; i++) {
-        data_0208b4d8[i] = NULL;
+        gTouchSources[i] = NULL;
     }
 }
 
@@ -34,7 +34,7 @@ void UpdateTouchRecords(void) {
         return;
     }
     for (i = 0; i < 4; i++) {
-        Unk02021654 *touchSource = data_0208b4d8[i];
+        Unk02021654 *touchSource = gTouchSources[i];
         if (touchSource == NULL) {
             SetTouchRecordFromTouchData(i, GetParticipantTouch(i));
         } else {
@@ -89,4 +89,4 @@ BOOL TryGetChangedDownTouchIndex(u32 *outIndex) {
 
 u8 gTouchRecordIndex;
 TouchRecord gTouchRecords[4];
-Unk02021654 *data_0208b4d8[4];
+Unk02021654 *gTouchSources[4];

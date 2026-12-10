@@ -247,7 +247,7 @@ BOOL Gamaguchi::AdvanceHopWithSoundAndEmitters() {
         StartSoundId(SE_EMY_GAMA_JUMP, &mPos);
         mHopStep = 0;
         mIsHopInPlace = 0;
-        Vector firstStepEmitterPos(mPos.x + data_ov080_0217d300[mFacing], mPos.y, mPos.z);
+        Vector firstStepEmitterPos(mPos.x + gGamaguchiEmitterOffsetXByFacing[mFacing], mPos.y, mPos.z);
         CreateEmitterAt(0x6e, &firstStepEmitterPos);
     } else if (step != -1) {
         if (mFaceNearestTimer != 0) {
@@ -306,7 +306,7 @@ BOOL Gamaguchi::AdvanceHopWithSoundAndEmitters() {
         }
         if (v3 != 0) {
             StartSoundId(SE_EMY_GAMA_JUMP, &mPos);
-            Vector hopEmitterPos(mPos.x + data_ov080_0217d300[mFacing], mPos.y, mPos.z);
+            Vector hopEmitterPos(mPos.x + gGamaguchiEmitterOffsetXByFacing[mFacing], mPos.y, mPos.z);
             CreateEmitterAt(0x6e, &hopEmitterPos);
         }
         AdvanceRotationToLimit(gFacingAngleY, gRotateYawPerCallByFacing);
@@ -345,9 +345,9 @@ BOOL Gamaguchi::AdvancePulseScaleYThenHop() {
         if (mPulseTimer == 0) {
             mPulseTimer = 4;
             if (mIsPulseShrinking == 0) {
-                mScale.y = mScale.y + data_ov080_0217d334[mPulseIndex];
+                mScale.y = mScale.y + gGamaguchiScaleYPulseAmounts[mPulseIndex];
             } else {
-                mScale.y = mScale.y - data_ov080_0217d334[mPulseIndex];
+                mScale.y = mScale.y - gGamaguchiScaleYPulseAmounts[mPulseIndex];
             }
             mPulseStepCount = mPulseStepCount + 1;
             if (mPulseStepCount >= 4) {
@@ -488,11 +488,11 @@ GamaguchiFn data_ov080_0217db38 = &Gamaguchi::AdvanceHideThenEndWithContent;
 GamaguchiFn gGamaguchiHandler = &Gamaguchi::AdvanceCreateCoinsThenRequestEnd;
 
 const s32 gGamaguchiHopVelocityXByFacing[2] = {0x1e00, -0x1e00};
-const s32 data_ov080_0217d300[2] = {-0x34cc, 0x34cc};
+const s32 gGamaguchiEmitterOffsetXByFacing[2] = {-0x34cc, 0x34cc};
 const TileBoundsRecord gGamaguchiUndersideBounds = {0, 0, 0x10000};
 const TileBoundsRecord gGamaguchiSideBounds = {0, 0xc000, 0x8000};
 const TileBoundsRecord gGamaguchiTopBounds = {0, 0, 0};
-const s32 data_ov080_0217d334[4] = {0x280, 0x280, 0x200, 0x180};
+const s32 gGamaguchiScaleYPulseAmounts[4] = {0x280, 0x280, 0x200, 0x180};
 const ColliderParams gGamaguchiColliderParams = {0, 0xc000, 0xc000, 0xc000, 4,
                                                  0, 0x93,   0xfffe, 0,      ResolveEnemyOrPlayerContact};
 ProcessKindRecord gGamaguchiRecord = {{CreateGamaguchi, 0x76, 0x88}, LoadGamaguchiFiles};

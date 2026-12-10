@@ -350,7 +350,7 @@ s32 LaneBridgeScene::DrawObject() {
                             mCorrectFigureFrameIndex[laneIndex] = 0;
                         }
                     }
-                    DrawEntriesOnBoth(data_ov127_020b4574[mCorrectFigureFrameIndex[laneIndex]],
+                    DrawEntriesOnBoth(gCorrectFigureFrameEntries[mCorrectFigureFrameIndex[laneIndex]],
                                       mFigurePositions[laneIndex].mX >> 12, (mFigurePositions[laneIndex].mY >> 12) - 4,
                                       -1, 0);
                 }
@@ -384,7 +384,7 @@ void LaneBridgeScene::DrawLanesAndTokens() {
                     mCorrectFigureFrameIndex[laneIndex] = 0;
                 }
             }
-            DrawEntriesOnBoth(data_ov127_020b4574[mCorrectFigureFrameIndex[laneIndex]],
+            DrawEntriesOnBoth(gCorrectFigureFrameEntries[mCorrectFigureFrameIndex[laneIndex]],
                               mFigurePositions[laneIndex].mX >> 12, (mFigurePositions[laneIndex].mY >> 12) - 4, -1, 0);
         } else {
             if (mLaneMissed[laneIndex] == 0) {
@@ -416,7 +416,7 @@ void LaneBridgeScene::DrawLanesAndTokens() {
         }
     }
     for (s32 tokenIndex = 0; tokenIndex < mTokenCount; tokenIndex++) {
-        DrawEntriesOnBoth(data_ov127_020b3f74, mTokens[tokenIndex].mX, mTokens[tokenIndex].mY, -1, 0);
+        DrawEntriesOnBoth(gTokenEntriesPointer, mTokens[tokenIndex].mX, mTokens[tokenIndex].mY, -1, 0);
     }
     DrawEntriesOnBoth(gLaneEdgeEntriesPtr, 8, 96, -1, 0);
     DrawEntriesOnBoth(gLaneEdgeEntriesPtr, 248, 96, -1, 0);

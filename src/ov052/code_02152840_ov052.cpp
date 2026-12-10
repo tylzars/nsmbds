@@ -97,7 +97,7 @@ s32 TwoPlayerCourseIntroScreen::Release() {
 void TwoPlayerCourseIntroScreen::NotifyEndRequested() {}
 
 s32 TwoPlayerCourseIntroScreen::DrawObject() {
-    if (data_0208ae54[gOwnParticipantIndex] == 0) {
+    if (gParticipantCharacterIndices[gOwnParticipantIndex] == 0) {
         AddMainOamEntriesAtEntryPos(0, data_ov052_0215c3f8, 0, 0, 0, 0, 0, NULL, 0, 0, 0);
     } else {
         AddMainOamEntriesAtEntryPos(1, data_ov052_0215c418, 0, 0, 0, 0, 0, NULL, 0, 0, 0);

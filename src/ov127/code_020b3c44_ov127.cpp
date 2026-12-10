@@ -1,7 +1,7 @@
 #include "ov127/data_ov127.h"
 
-void *data_ov127_020b3c44[4] = {gCatchBurstImage0Entries, gCatchBurstImage1Entries, gCatchBurstImage2Entries,
-                                gCatchBurstImage3Entries};
+void *gCatchBurstImageEntries[4] = {gCatchBurstImage0Entries, gCatchBurstImage1Entries, gCatchBurstImage2Entries,
+                                    gCatchBurstImage3Entries};
 s32 gCatchBurstImage3Entries[10] = {0x1fe00f1, 0x514c,  0x1eb00e5, 0x514d,    0x400e1,
                                     0x514e,    0xc00ea, 0x514d,    0x1f600df, -0xaeb2};
 s32 gCatchBurstImage2Entries[10] = {0x41f900ee, 0x510c,     0x1ea00e6, 0x514c,     0x200e1,

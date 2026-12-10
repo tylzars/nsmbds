@@ -32,7 +32,7 @@ void ResetPointValues(void) {
 u16 GetPointValue(u32 positionX, u32 positionY) {
     u16 x = positionX >> 12;
     u16 y = positionY >> 12;
-    u16 flagTableIndex = data_02085a3c;
+    u16 flagTableIndex = gFlagTableIndex;
     for (s32 i = 0; i < 32; i++) {
         if (flagTableIndex == gPointValues[i].mFlagTableIndex && x == gPointValues[i].mX && y == gPointValues[i].mY) {
             return gPointValues[i].mValue;
@@ -44,7 +44,7 @@ u16 GetPointValue(u32 positionX, u32 positionY) {
 void SetPointValue(u32 positionX, u32 positionY, u16 value) {
     u16 x = positionX >> 12;
     u16 y = positionY >> 12;
-    u16 flagTableIndex = data_02085a3c;
+    u16 flagTableIndex = gFlagTableIndex;
     s32 freeIndex = 32;
     for (s32 i = 0; i < 32; i++) {
         if (flagTableIndex == gPointValues[i].mFlagTableIndex && x == gPointValues[i].mX && y == gPointValues[i].mY) {

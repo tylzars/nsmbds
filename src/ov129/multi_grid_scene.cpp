@@ -454,7 +454,7 @@ u16 *gMultiCellPosXTables[3] = {gMultiCellPosXGridFour, gMultiCellPosXGridFive, 
 u16 *gMultiCellPosYTables[3] = {gMultiCellPosYGridFour, gMultiCellPosYGridFive, gMultiCellPosYGridSix};
 u8 data_ov129_0211ad28[16] = {1, 0, 1, 0, 0, 1, 0, 1, 1, 0, 1, 0, 0, 1, 0, 1};
 s32 gMultiParticleEntry6[4] = {0x41f800f8, 0x20ba, 0x600f3, -0xdf67};
-u8 data_ov129_0211ad38[16] = {0, 0, 0, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 0, 0, 0};
+u8 gMultiPatternCellsOfIndex0[16] = {0, 0, 0, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 0, 0, 0};
 u8 gMultiPatternCellsOfIndex2[16] = {0, 0, 0, 1, 0, 0, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1};
 u8 gMultiPatternCellsOfIndex3[16] = {0, 1, 1, 0, 1, 0, 0, 1, 1, 0, 0, 1, 0, 1, 1, 0};
 u8 data_ov129_0211acf8[16] = {1, 0, 0, 1, 1, 1, 0, 1, 1, 0, 1, 1, 1, 0, 0, 1};
@@ -484,7 +484,7 @@ u16 gMultiCellPosXGridFive[26] = {0x40, 0x60, 0x80, 0xa0, 0xc0, 0x40, 0x60, 0x80
 u16 gMultiCellPosYGridFive[26] = {0x20, 0x20, 0x20, 0x20, 0x20, 0x40, 0x40, 0x40, 0x40, 0x40, 0x60, 0x60, 0x60,
                                   0x60, 0x60, 0x80, 0x80, 0x80, 0x80, 0x80, 0xa0, 0xa0, 0xa0, 0xa0, 0xa0, 0};
 u8 *gMultiPatternCells[16] = {
-    data_ov129_0211ad38,         gMultiPatternCellsOfIndex1,  gMultiPatternCellsOfIndex2,  gMultiPatternCellsOfIndex3,
+    gMultiPatternCellsOfIndex0,  gMultiPatternCellsOfIndex1,  gMultiPatternCellsOfIndex2,  gMultiPatternCellsOfIndex3,
     data_ov129_0211acf8,         data_ov129_0211ad08,         data_ov129_0211ad18,         data_ov129_0211ad28,
     data_ov129_0211adc4,         data_ov129_0211ade0,         data_ov129_021223b4,         data_ov129_0211adfc,
     gMultiPatternCellsOfIndex12, gMultiPatternCellsOfIndex13, gMultiPatternCellsOfIndex14, gMultiPatternCellsOfIndex15};

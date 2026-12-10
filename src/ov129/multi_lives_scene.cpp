@@ -364,7 +364,7 @@ void MultiLivesScene::DrawLifeIcons() {
                 if (j >= livesRemaining) {
                     DrawMatrixEntryOnBothAsIs(gMultiEntryLists[1], iconHorizontal, iconVertical, NULL);
                 } else {
-                    DrawEntriesOnBoth(data_ov129_0211bccc[sideIndex], iconHorizontal, iconVertical, -1, -1);
+                    DrawEntriesOnBoth(gIconEntryLists[sideIndex], iconHorizontal, iconVertical, -1, -1);
                 }
                 iconHorizontal += 18;
             }

@@ -1,7 +1,7 @@
 #include "ov129/data_ov129.h"
 #include "ov129/code_0210378c_ov129.h"
 
-void *data_ov129_0211e56c = gStartPosEntry;
+void *gStartPosEntryPointer = gStartPosEntry;
 s32 gDrifterImage1[2] = {0x1fc00fc, -0xff7f};
 s32 gDrifterImage2[2] = {0x1fc00fc, -0xff7e};
 s32 gDrifterImage3[2] = {0x1fc00fc, -0xff7d};

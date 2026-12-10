@@ -512,10 +512,10 @@ void MultiFaller::Draw() {
     }
     if (gSelectedLevel == 0) {
         s32 verticalOffset = GetScreenGap();
-        DrawScaledEntryOnUpper(data_ov127_020b53bc, mPos.mX / 4096, mPos.mY / 4096 + 192 + verticalOffset, -1, 1,
+        DrawScaledEntryOnUpper(gFallerEntryPointer, mPos.mX / 4096, mPos.mY / 4096 + 192 + verticalOffset, -1, 1,
                                FX_Div(0x1000, mScaleDivisor), mAngle);
     } else {
-        DrawScaledEntryByRow(data_ov127_020b53bc, mPos.mX / 4096, mPos.mY / 4096, -1, 1, FX_Div(0x1000, mScaleDivisor),
+        DrawScaledEntryByRow(gFallerEntryPointer, mPos.mX / 4096, mPos.mY / 4096, -1, 1, FX_Div(0x1000, mScaleDivisor),
                              mAngle);
     }
 }
@@ -619,7 +619,7 @@ s32 MultiDraggedActorScene::DrawObject() {
                 j * 16 + (mEntriesAndCounters.mOffset.mX + mEntriesAndCounters.mCounters[i].mPosX) / 4096 - 16;
             s32 lifeIconVerticalPos = mEntriesAndCounters.ComputeCounterPosY(i) / 4096 - 192 - GetScreenGap();
             if (j < mActors[i].mLivesRemaining) {
-                DrawEntriesOnBoth(data_ov129_0212149c[i], lifeIconHorizontalPos, lifeIconVerticalPos, -1, 0);
+                DrawEntriesOnBoth(gLifeIconEntryLists[i], lifeIconHorizontalPos, lifeIconVerticalPos, -1, 0);
             } else {
                 DrawEntriesOnBoth(gMultiEntryLists[1], lifeIconHorizontalPos, lifeIconVerticalPos, -1, 0);
             }

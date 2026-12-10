@@ -271,7 +271,7 @@ public:
     /* adf */ u8 pad_adf[0x1];
 };
 
-extern void *data_ov129_02120bcc;
+extern void *gReflectingImageEntriesPointer;
 extern void *gExtraEntriesByImageIndex[];
 extern const u8 gMultiIntroActorStandImages[];
 extern const u16 gMultiBlinkStepFrameCounts[];

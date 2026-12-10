@@ -99,7 +99,7 @@ u8 gLevelNewPatternValues[32] = {1, 0, 1, 0, 1, 2, 0, 2, 0, 2, 1, 0, 1, 0, 0, 2,
                                  0, 0, 2, 0, 1, 0, 0, 2, 0, 2, 0, 0, 2, 0, 0, 0};
 u8 data_ov128_02100180[36] = {1, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 1, 1, 0, 1, 0, 0, 1,
                               1, 0, 0, 1, 0, 1, 1, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 1};
-u16 data_ov128_0210035c[32] = {245, 5, 8313, 0, 244, 16884, 8217, 0, 33012, 4,     8219, 0, 16388, 500,   8281, 0,
+u16 gGridParticleEntry0[32] = {245, 5, 8313, 0, 244, 16884, 8217, 0, 33012, 4,     8219, 0, 16388, 500,   8281, 0,
                                4,   4, 8283, 0, 239, 16877, 8314, 0, 3,     16878, 8378, 0, 1,     16386, 8378, 65535};
 u8 gScrambleTouchCountByLevel[32] = {1, 1, 1, 2, 2, 1, 1, 1, 2, 2, 1, 1, 1, 2, 2, 3,
                                      3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 0, 0};
@@ -113,7 +113,7 @@ u8 data_ov128_021001c8[36] = {0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 1, 1, 1, 1,
 u8 data_ov128_0210002c[28] = {0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 1, 1, 1, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0};
 u16 gCellPosXGridFive[26] = {64,  96,  128, 160, 192, 64,  96,  128, 160, 192, 64,  96,  128,
                              160, 192, 64,  96,  128, 160, 192, 64,  96,  128, 160, 192, 0};
-u8 data_ov128_020fffc0[16] = {0, 0, 0, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 0, 0, 0};
+u8 gPattern0Cells[16] = {0, 0, 0, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 0, 0, 0};
 u16 gGridParticleEntry2[20] = {239,  9, 8377, 0, 252,  493, 8377, 0,     241,  500,
                                8313, 0, 255,  8, 8377, 0,   248,  16888, 8378, 65535};
 u8 data_ov128_021001ec[36] = {0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 1, 0, 0, 1, 0,
@@ -124,14 +124,14 @@ u16 gCellPosXGridSix[36] = {48, 80, 112, 144, 176, 208, 48, 80, 112, 144, 176, 2
 u8 gPattern1Cells[16] = {1, 0, 0, 1, 1, 1, 0, 1, 1, 0, 1, 1, 1, 0, 0, 1};
 u8 gPattern2Cells[16] = {1, 0, 0, 1, 0, 1, 1, 0, 0, 1, 1, 0, 1, 0, 0, 1};
 u16 gGridParticleEntry6[8] = {248, 16888, 8378, 0, 243, 6, 8345, 65535};
-u8 *gPatternCells[17] = {data_ov128_020fffc0, gPattern1Cells,      gPattern2Cells,      gPattern3Cells,
+u8 *gPatternCells[17] = {gPattern0Cells,      gPattern1Cells,      gPattern2Cells,      gPattern3Cells,
                          data_ov128_0210002c, data_ov128_02100048, data_ov128_02100064, data_ov128_0210634c,
                          data_ov128_02100080, data_ov128_0210015c, data_ov128_02100180, data_ov128_021001a4,
                          data_ov128_021001c8, data_ov128_021001ec, data_ov128_02100210, data_ov128_02100234,
                          gPattern16Cells};
 u16 *gCellPosXTables[3] = {gCellPosXGridFour, gCellPosXGridFive, gCellPosXGridSix};
 u8 data_ov128_02100048[28] = {1, 0, 0, 0, 1, 1, 1, 0, 0, 1, 1, 0, 1, 0, 1, 1, 0, 0, 1, 1, 1, 0, 0, 0, 1, 0, 0, 0};
-void *gParticleEntries[8] = {data_ov128_0210035c, gGridParticleEntry1, gGridParticleEntry2, gGridParticleEntry3,
+void *gParticleEntries[8] = {gGridParticleEntry0, gGridParticleEntry1, gGridParticleEntry2, gGridParticleEntry3,
                              gGridParticleEntry4, gGridParticleEntry5, gGridParticleEntry6, gGridParticleEntry7};
 u16 gCellPosXGridFour[16] = {80, 112, 144, 176, 80, 112, 144, 176, 80, 112, 144, 176, 80, 112, 144, 176};
 

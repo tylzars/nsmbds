@@ -1053,7 +1053,7 @@ void MultiFlyerShotScene::DrawBursts() {
                 drawVertical = -(drawVertical + 32);
                 drawHorizontal = 256 - drawHorizontal;
             }
-            DrawEntriesOnBoth(data_ov127_020b3160[imageIndex], drawHorizontal, drawVertical, -1, -1);
+            DrawEntriesOnBoth(gBurstImageEntries[imageIndex], drawHorizontal, drawVertical, -1, -1);
         }
     }
 }

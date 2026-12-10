@@ -17,21 +17,21 @@ inline Vector::Vector() {}
 const s32 gVPakkunMoveVelocities[2] = {0x1000, -0x1000};
 const s16 gVPakkunTimerFrameCounts[2] = {0x30, 0x60};
 ProcessKindRecord data_ov032_021439e0 = {{CreateVPakkun, 0x19, 0x21}, LoadVPakkunFiles};
-const s16 data_ov032_02143850[2] = {0x600, -0x600};
+const s16 gVPakkunAngleYPerCall[2] = {0x600, -0x600};
 const s16 gVPakkunAngleZByKindIndex[4] = {0, -0x8000, -0x4000, 0x4000};
 const Vec3 gVPakkunLocalPoint = {0, 0xc000, 0};
 const s32 gVPakkunAnimationIndices[2] = {1, 3};
-const s32 data_ov032_0214387c[4] = {0, 0, 0x28000, -0x28000};
-const s32 data_ov032_0214388c[4] = {0x20000, -0x30000, -0x8000, -0x8000};
-const s32 data_ov032_0214389c[4] = {0, 0, 0x8000, -0x8000};
-const s32 data_ov032_021438ac[4] = {0, 0, 0x1000, -0x1000};
-const s32 data_ov032_021438bc[4] = {0, -0x10000, -0x8000, -0x8000};
+const s32 gVPakkunCoinOffsetsX[4] = {0, 0, 0x28000, -0x28000};
+const s32 gVPakkunCoinOffsetsY[4] = {0x20000, -0x30000, -0x8000, -0x8000};
+const s32 gVPakkunSecondColliderOffsetsX[4] = {0, 0, 0x8000, -0x8000};
+const s32 gVPakkunCoinVelocityXByKind[4] = {0, 0, 0x1000, -0x1000};
+const s32 gVPakkunSecondColliderOffsetsY[4] = {0, -0x10000, -0x8000, -0x8000};
 ProcessKindRecord data_ov032_021439c8 = {{func_ov032_021437e4, 0x17, 0x1f}, LoadVPakkunFiles};
-const s32 data_ov032_021438cc[4] = {0x10000, -0x10000, 0, 0};
-const s32 data_ov032_021438dc[4] = {0, 0, 0x18000, -0x18000};
-const s32 data_ov032_021438ec[4] = {0x18000, -0x18000, 0, 0};
-const s32 data_ov032_021438fc[4] = {0, 0, 0x10000, -0x10000};
-const s32 data_ov032_0214390c[4] = {0x1800, 0, 0, 0};
+const s32 gVPakkunCenterOffsetsY[4] = {0x10000, -0x10000, 0, 0};
+const s32 gVPakkunTileCheckOffsetsX[4] = {0, 0, 0x18000, -0x18000};
+const s32 gVPakkunTileCheckOffsetsY[4] = {0x18000, -0x18000, 0, 0};
+const s32 gVPakkunCenterOffsetsX[4] = {0, 0, 0x10000, -0x10000};
+const s32 gVPakkunCoinVelocityYByKind[4] = {0x1800, 0, 0, 0};
 ProcessKindRecord data_ov032_021439d4 = {{func_ov032_0214377c, 0x18, 0x20}, LoadVPakkunFiles};
 const ColliderParams gVPakkunColliderParams = {0, 0x8000, 0x8000, 0x8000, 4,
                                                0, 0x93,   -2,     2,      ResolveEnemyOrPlayerContact};
@@ -96,7 +96,7 @@ void VPakkun::RefreshFacingAndYaw() {
     if ((u8) (mKindIndex + 0xff) <= 1) {
         angleIndex = (angleIndex ^ 1) & 0xff;
     }
-    mRotation.mAngleY = data_ov032_02143854[angleIndex];
+    mRotation.mAngleY = gVPakkunAngleYTargets[angleIndex];
 }
 
 BOOL VPakkun::AdvanceRotateToFacing() {
@@ -105,8 +105,8 @@ BOOL VPakkun::AdvanceRotateToFacing() {
     if ((u8) (kindIndex + 0xff) <= 1) {
         angleIndex = (angleIndex ^ 1) & 0xff;
     }
-    s16 targetAngle = data_ov032_02143854[angleIndex];
-    mRotation.mAngleY = mRotation.mAngleY + data_ov032_02143850[angleIndex];
+    s16 targetAngle = gVPakkunAngleYTargets[angleIndex];
+    mRotation.mAngleY = mRotation.mAngleY + gVPakkunAngleYPerCall[angleIndex];
     if (angleIndex != 0) {
         if (mRotation.mAngleY <= targetAngle) {
             mFacing = mTargetFacing;
@@ -270,7 +270,7 @@ void VPakkun::UpdateNodeAngleToNearest() {
         mNearestSide = (nearestOffsetY & 0x80000000) >> 31;
     }
     ApproachTargetAngleByDivisorNoMin(
-        &mNodeAngleX, data_ov032_02143938[(mKindIndex << 2) + (outsideRange << 1) + mNearestSide], 8, 0x400);
+        &mNodeAngleX, gVPakkunNodeAngleXTargets[(mKindIndex << 2) + (outsideRange << 1) + mNearestSide], 8, 0x400);
 }
 
 BOOL VPakkun::AdvanceRotateAndAddProjectiles(s32 funcArgument) {
@@ -411,13 +411,13 @@ s32 VPakkun::TryInitOnCreate() {
         mKindIndex = 3;
     }
     u8 centerTableIndex = mKindIndex;
-    mCenterOffset.x = data_ov032_021438fc[centerTableIndex];
-    mCenterOffset.y = data_ov032_021438cc[centerTableIndex];
+    mCenterOffset.x = gVPakkunCenterOffsetsX[centerTableIndex];
+    mCenterOffset.y = gVPakkunCenterOffsetsY[centerTableIndex];
     mCenterOffset.z = 0;
-    mCoinPos.mX = mPos.x + data_ov032_0214387c[mKindIndex];
-    mCoinPos.mY = mPos.y + data_ov032_0214388c[mKindIndex];
-    mTileCheckPos.mX = mPos.x + data_ov032_021438dc[mKindIndex];
-    mTileCheckPos.mY = mPos.y + data_ov032_021438ec[mKindIndex];
+    mCoinPos.mX = mPos.x + gVPakkunCoinOffsetsX[mKindIndex];
+    mCoinPos.mY = mPos.y + gVPakkunCoinOffsetsY[mKindIndex];
+    mTileCheckPos.mX = mPos.x + gVPakkunTileCheckOffsetsX[mKindIndex];
+    mTileCheckPos.mY = mPos.y + gVPakkunTileCheckOffsetsY[mKindIndex];
     mVariant = mCreationParam & 1;
     mNodeAngleX = 0;
     mVPakkunNsbmdAndNsbca.SetRenderObjectCallback(WriteVPakkunNodeRotationX, NULL, 6, 2);
@@ -430,8 +430,10 @@ s32 VPakkun::TryInitOnCreate() {
     mCollider.AddToColliderList();
     mSecondCollider.SetupCollider(this, &gVPakkunColliderParams, 0);
     u8 colliderTableIndex = mKindIndex;
-    mSecondCollider.mParams.mOffsetX = gVPakkunColliderParams.mOffsetX + data_ov032_0214389c[colliderTableIndex];
-    mSecondCollider.mParams.mOffsetY = gVPakkunColliderParams.mOffsetY + data_ov032_021438bc[colliderTableIndex];
+    mSecondCollider.mParams.mOffsetX =
+        gVPakkunColliderParams.mOffsetX + gVPakkunSecondColliderOffsetsX[colliderTableIndex];
+    mSecondCollider.mParams.mOffsetY =
+        gVPakkunColliderParams.mOffsetY + gVPakkunSecondColliderOffsetsY[colliderTableIndex];
     mSecondCollider.AddToColliderList();
     RefreshFacingAndYaw();
     mRotation.mAngleZ = gVPakkunAngleZByKindIndex[mKindIndex];
@@ -511,8 +513,8 @@ void VPakkun::ReactToProjectile() {
     SetCurrentFunc(&VPakkun::AdvanceBurstAndRequestEnd, 0);
 }
 
-const s16 data_ov032_02143938[16] = {0x2000, 0x6000, 0x3000, 0x5000, 0x6000, 0x2000, 0x5000, 0x3000,
-                                     0x2000, 0x2000, 0x1000, 0x1000, 0x2000, 0x2000, 0x1000, 0x1000};
+const s16 gVPakkunNodeAngleXTargets[16] = {0x2000, 0x6000, 0x3000, 0x5000, 0x6000, 0x2000, 0x5000, 0x3000,
+                                           0x2000, 0x2000, 0x1000, 0x1000, 0x2000, 0x2000, 0x1000, 0x1000};
 
 void VPakkun::ReactToSpinJumpContact() {
     Vector centerPos(mPos);
@@ -529,7 +531,7 @@ void VPakkun::ReactToEnemyContact() {
     StartSoundId(SE_EMY_PAKKUN_DOWN, &mPos);
 }
 
-const s16 data_ov032_02143854[2] = {0x4000, -0x4000};
+const s16 gVPakkunAngleYTargets[2] = {0x4000, -0x4000};
 
 void VPakkun::ReactToPlayerAttack() {
     SlotPlayer *slotPlayer = GetObjectBySlot(mOwnerSlot);
@@ -584,8 +586,8 @@ void VPakkun::CreateCoinWithTableVelocity() {
     ReactiveObject *coin = (ReactiveObject *) CreateWithStartValues(PROCESS_KIND_COIN, 5, &coinPos, 0, 0, 0);
     if (coin != NULL) {
         coin->mPos.x = coin->mPos.x - 0x8000;
-        coin->mVelocity.x = data_ov032_021438ac[mKindIndex];
-        coin->mVelocity.y = data_ov032_0214390c[mKindIndex];
+        coin->mVelocity.x = gVPakkunCoinVelocityXByKind[mKindIndex];
+        coin->mVelocity.y = gVPakkunCoinVelocityYByKind[mKindIndex];
     }
 }
 

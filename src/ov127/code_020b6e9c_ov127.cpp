@@ -1,6 +1,6 @@
 #include "ov127/data_ov127.h"
 
-void *data_ov127_020b6e9c = gDecorEntries;
+void *gDecorEntriesPointer = gDecorEntries;
 s32 gMarkerTable4Entries[2] = {0x41f800f8, -0x7daa};
 s32 gDecorEntries[2] = {-0x3e168000, -0xbee4};
 s32 gMarkerTable2Entries[4] = {0x41fb00f8, 0x8200, 0x41f300f8, -0x7df5};

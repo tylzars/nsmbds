@@ -121,7 +121,7 @@ extern s32 gCourseSceneFrames;
 extern s32 gCourseFrames;
 
 extern u8 data_0203bce0[];
-extern u16 data_0203bd30;
+extern u16 gRequestedKind;
 
 extern ScreenTransitionHolder gScreenTransitionHolder;
 

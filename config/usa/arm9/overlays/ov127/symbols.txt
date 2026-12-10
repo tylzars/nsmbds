@@ -661,9 +661,9 @@ gUsedSlots0Entries kind:data(any) addr:0x020b2df8
 gUsedSlots1Entries kind:data(any) addr:0x020b2e00
 gUsedSlotsEntries kind:data(any) addr:0x020b2e08
 gUsedSlots2Entries kind:data(word[8]) addr:0x020b2e14
-data_ov127_020b2e34 kind:data(any) addr:0x020b2e34
+gRoamerTrapMarkerEntriesPointer kind:data(any) addr:0x020b2e34
 gRoamerTrapMarkerEntries kind:data(any) addr:0x020b2e38
-data_ov127_020b2e48 kind:data(any) addr:0x020b2e48
+gOddCycleActorFrames kind:data(any) addr:0x020b2e48
 gOddCycleActorFrame2 kind:data(any) addr:0x020b2e58
 gOddCycleActorFrame1 kind:data(any) addr:0x020b2e70
 gOddCycleActorFrame3 kind:data(any) addr:0x020b2e88
@@ -687,10 +687,10 @@ data_ov127_020b3008 kind:data(any) addr:0x020b3008
 data_ov127_020b3010 kind:data(any) addr:0x020b3010
 data_ov127_020b3030 kind:data(any) addr:0x020b3030
 data_ov127_020b3098 kind:data(word[26]) addr:0x020b3098
-data_ov127_020b3100 kind:data(any) addr:0x020b3100
-data_ov127_020b3108 kind:data(any) addr:0x020b3108
-data_ov127_020b3110 kind:data(any) addr:0x020b3110
-data_ov127_020b3118 kind:data(any) addr:0x020b3118
+gPieceEntry3 kind:data(any) addr:0x020b3100
+gPieceEntry2 kind:data(any) addr:0x020b3108
+gPieceEntry1 kind:data(any) addr:0x020b3110
+gPieceEntry0 kind:data(any) addr:0x020b3118
 data_ov127_020b3120 kind:data(any) addr:0x020b3120
 data_ov127_020b3128 kind:data(any) addr:0x020b3128
 data_ov127_020b3130 kind:data(any) addr:0x020b3130
@@ -699,7 +699,7 @@ data_ov127_020b3140 kind:data(any) addr:0x020b3140
 data_ov127_020b3148 kind:data(any) addr:0x020b3148
 data_ov127_020b3150 kind:data(any) addr:0x020b3150
 data_ov127_020b3158 kind:data(any) addr:0x020b3158
-data_ov127_020b3160 kind:data(any) addr:0x020b3160
+gBurstImageEntries kind:data(any) addr:0x020b3160
 data_ov127_020b3174 kind:data(any) addr:0x020b3174
 data_ov127_020b3194 kind:data(any) addr:0x020b3194
 data_ov127_020b31fc kind:data(word[26]) addr:0x020b31fc
@@ -799,7 +799,7 @@ data_ov127_020b3b98 kind:data(any) addr:0x020b3b98
 data_ov127_020b3bb0 kind:data(any) addr:0x020b3bb0
 data_ov127_020b3bd0 kind:data(any) addr:0x020b3bd0
 gMoverRunnerImages kind:data(any) addr:0x020b3bf0
-data_ov127_020b3c44 kind:data(any) addr:0x020b3c44
+gCatchBurstImageEntries kind:data(any) addr:0x020b3c44
 gCatchBurstImage2Entries kind:data(any) addr:0x020b3c54
 gCatchBurstImage3Entries kind:data(any) addr:0x020b3c7c
 gCatchBurstImage1Entries kind:data(any) addr:0x020b3ca4
@@ -820,7 +820,7 @@ gTouchesRemaining1Entries kind:data(any) addr:0x020b3ddc
 gTouchesRemainingEntries kind:data(any) addr:0x020b3dec
 data_ov127_020b3e00 kind:data(any) addr:0x020b3e00
 gSegmentImageEntry2 kind:data(any) addr:0x020b3e04
-data_ov127_020b3e0c kind:data(any) addr:0x020b3e0c
+gSegmentImage0EntriesPointer kind:data(any) addr:0x020b3e0c
 gSegmentImage0Entries kind:data(any) addr:0x020b3e10
 data_ov127_020b3e18 kind:data(any) addr:0x020b3e18
 gSegmentImage1Entries kind:data(any) addr:0x020b3e1c
@@ -859,7 +859,7 @@ gFlyerEntriesForIndex2 kind:data(any) addr:0x020b3f48
 gFlyerEntriesForIndex1 kind:data(any) addr:0x020b3f50
 gFlyerEntriesForIndex0 kind:data(any) addr:0x020b3f58
 gFlyerEntriesByIndex kind:data(word[5]) addr:0x020b3f60
-data_ov127_020b3f74 kind:data(any) addr:0x020b3f74
+gTokenEntriesPointer kind:data(any) addr:0x020b3f74
 gTokenEntries kind:data(word[2]) addr:0x020b3f78
 gLaneEdgeEntriesPtr kind:data(any) addr:0x020b3f80
 gLaneEdgeEntries kind:data(any) addr:0x020b3f84
@@ -870,7 +870,7 @@ gEntriesForImageIndex3 kind:data(any) addr:0x020b4024
 gEntriesForImageIndex2 kind:data(any) addr:0x020b4084
 gEntriesForImageIndex1 kind:data(any) addr:0x020b40e4
 gEntriesForImageIndex0 kind:data(word[36]) addr:0x020b416c
-data_ov127_020b41fc kind:data(any) addr:0x020b41fc
+gSpinnerImageEntries kind:data(any) addr:0x020b41fc
 gSpinnerImageEntry1 kind:data(any) addr:0x020b4204
 gSpinnerImageEntry0 kind:data(any) addr:0x020b420c
 gDropImageEntry5 kind:data(any) addr:0x020b4214
@@ -879,7 +879,7 @@ gDropImageEntry3 kind:data(any) addr:0x020b4224
 gDropImageEntry2 kind:data(any) addr:0x020b422c
 gDropImageEntry1 kind:data(any) addr:0x020b4234
 gDropImageEntry0 kind:data(any) addr:0x020b423c
-data_ov127_020b4244 kind:data(word[6]) addr:0x020b4244
+gDropImageEntries kind:data(word[6]) addr:0x020b4244
 data_ov127_020b425c kind:data(any) addr:0x020b425c
 data_ov127_020b4260 kind:data(any) addr:0x020b4260
 data_ov127_020b4268 kind:data(any) addr:0x020b4268
@@ -897,7 +897,7 @@ data_ov127_020b4408 kind:data(any) addr:0x020b4408
 data_ov127_020b4438 kind:data(any) addr:0x020b4438
 data_ov127_020b4468 kind:data(any) addr:0x020b4468
 data_ov127_020b4498 kind:data(any) addr:0x020b4498
-data_ov127_020b44c8 kind:data(word[15]) addr:0x020b44c8
+gDropBinActorImageEntries kind:data(word[15]) addr:0x020b44c8
 data_ov127_020b4504 kind:data(any) addr:0x020b4504
 data_ov127_020b450c kind:data(any) addr:0x020b450c
 data_ov127_020b4514 kind:data(any) addr:0x020b4514
@@ -912,8 +912,8 @@ data_ov127_020b4554 kind:data(any) addr:0x020b4554
 data_ov127_020b455c kind:data(any) addr:0x020b455c
 data_ov127_020b4564 kind:data(any) addr:0x020b4564
 data_ov127_020b456c kind:data(any) addr:0x020b456c
-data_ov127_020b4574 kind:data(word[14]) addr:0x020b4574
-data_ov127_020b45ac kind:data(any) addr:0x020b45ac
+gCorrectFigureFrameEntries kind:data(word[14]) addr:0x020b4574
+gIntroImageEntriesPointer kind:data(any) addr:0x020b45ac
 gIntroImageEntries kind:data(word[12]) addr:0x020b45b0
 gIntroActorEntriesByImageIndex kind:data(any) addr:0x020b45e0
 gIntroActorEntriesForImageIndex3 kind:data(any) addr:0x020b45f4
@@ -1008,7 +1008,7 @@ data_ov127_020b5118 kind:data(any) addr:0x020b5118
 data_ov127_020b5198 kind:data(any) addr:0x020b5198
 gDropperSequence1Rows kind:data(any) addr:0x020b5218
 gDropperSequence4Rows kind:data(word[66]) addr:0x020b52b4
-data_ov127_020b53bc kind:data(any) addr:0x020b53bc
+gFallerEntryPointer kind:data(any) addr:0x020b53bc
 gFallerEntry kind:data(any) addr:0x020b53c0
 data_ov127_020b53c8 kind:data(any) addr:0x020b53c8
 data_ov127_020b53cc kind:data(any) addr:0x020b53cc
@@ -1035,7 +1035,7 @@ gMarker3Entries kind:data(any) addr:0x020b553c
 gMarker2Entries kind:data(any) addr:0x020b5544
 gMarker1Entries kind:data(any) addr:0x020b554c
 gMarker0Entries kind:data(any) addr:0x020b5554
-data_ov127_020b555c kind:data(word[4]) addr:0x020b555c
+gMarkerEntryLists kind:data(word[4]) addr:0x020b555c
 gFollowerBurstImage15 kind:data(any) addr:0x020b556c
 gFollowerBurstImage14 kind:data(any) addr:0x020b5574
 gFollowerBurstImage13 kind:data(any) addr:0x020b557c
@@ -1077,7 +1077,7 @@ gObstacle3Entries kind:data(any) addr:0x020b56cc
 gObstacle2Entries kind:data(any) addr:0x020b56d4
 gObstacle1Entries kind:data(any) addr:0x020b56dc
 gObstacle0Entries kind:data(any) addr:0x020b56e4
-data_ov127_020b56ec kind:data(word[24]) addr:0x020b56ec
+gObstacleEntryLists kind:data(word[24]) addr:0x020b56ec
 data_ov127_020b574c kind:data(any) addr:0x020b574c
 data_ov127_020b576c kind:data(any) addr:0x020b576c
 data_ov127_020b578c kind:data(any) addr:0x020b578c
@@ -1198,7 +1198,7 @@ data_ov127_020b6d68 kind:data(any) addr:0x020b6d68
 data_ov127_020b6da8 kind:data(any) addr:0x020b6da8
 data_ov127_020b6de8 kind:data(any) addr:0x020b6de8
 gImageEntryTable3 kind:data(word[29]) addr:0x020b6e28
-data_ov127_020b6e9c kind:data(any) addr:0x020b6e9c
+gDecorEntriesPointer kind:data(any) addr:0x020b6e9c
 gDecorEntries kind:data(any) addr:0x020b6ea0
 gMarkerTable4Entries kind:data(any) addr:0x020b6ea8
 gMarkerTable3Entries kind:data(any) addr:0x020b6eb0

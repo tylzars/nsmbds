@@ -32,8 +32,8 @@ s32 TogeMetBody::TryInitOnCreate() {
     mScale.y = 0x1000;
     mScale.z = 0x1000;
     mRotation.mAngleY = gFacingAngleY[mCrawlDirection];
-    mPos.x = mPos.x + data_ov068_0217902c[mCrawlSideIndex];
-    mPos.y = mPos.y + data_ov068_0217903c[mCrawlSideIndex];
+    mPos.x = mPos.x + gTogeMetBodyCrawlSideOffsetsX[mCrawlSideIndex];
+    mPos.y = mPos.y + gTogeMetBodyCrawlSideOffsetsY[mCrawlSideIndex];
     if (IsSolidAtWrappedPosition(mPos.x, mPos.y) == 0) {
         return FALSE;
     }
@@ -42,15 +42,15 @@ s32 TogeMetBody::TryInitOnCreate() {
     u8 boundsTableIndex = mCrawlSideIndex;
     mEndBoundsSize.mX = 0x30;
     mEndBoundsSize.mY = 0x30;
-    mBoundsOffset.mX = data_ov068_02178ffc[boundsTableIndex];
-    mBoundsOffset.mY = data_ov068_0217900c[boundsTableIndex];
+    mBoundsOffset.mX = gTogeMetBodyBoundsOffsetsX[boundsTableIndex];
+    mBoundsOffset.mY = gTogeMetBodyBoundsOffsetsY[boundsTableIndex];
     mViewBoundsSize.mX = 0x10;
     mViewBoundsSize.mY = 0x10;
     mMainTileContact.SetBoundsFromObject(this, &gTogeMetBodyZeroBoundsRecord, &gTogeMetBodyZeroBoundsRecord,
                                          &gTogeMetBodyZeroBoundsRecord, NULL);
     u8 positionTableIndex = mCrawlSideIndex;
-    func_ov010_02105640_inline(mCrawlPos, mPos.x + data_ov068_0217904c[positionTableIndex],
-                               mPos.y + data_ov068_0217905c[positionTableIndex], mPos.z);
+    func_ov010_02105640_inline(mCrawlPos, mPos.x + gTogeMetBodyCrawlPosOffsetsX[positionTableIndex],
+                               mPos.y + gTogeMetBodyCrawlPosOffsetsY[positionTableIndex], mPos.z);
     mMainTileContact.mPosition = &mCrawlPos;
     mMainTileContact.SetCrawlSideAndDirection(data_ov068_02178fdc[mCrawlSideIndex], mCrawlDirection);
     mRotation.mAngleX = mMainTileContact.mSlopeAngle;
@@ -64,13 +64,13 @@ s32 TogeMetBody::TryInitOnCreate() {
     s32 i;
     s32 originX = mPos.x;
     s32 originY = mPos.y;
-    s32 pathX = originX - (data_ov068_021792cc[mCrawlSideIndex] << 3);
-    s32 pathY = originY - (data_ov068_0217901c[mCrawlSideIndex] << 3);
+    s32 pathX = originX - (gTogeMetBodyPathOffsetsX[mCrawlSideIndex] << 3);
+    s32 pathY = originY - (gTogeMetBodyPathOffsetsY[mCrawlSideIndex] << 3);
     for (i = 0; i < 64; i++) {
         mPathPoints[i].mX = pathX;
         mPathPoints[i].mY = pathY;
-        pathX = pathX + MUL_FIXED12_ROUNDED(data_ov068_021792cc[mCrawlSideIndex], 0x400);
-        pathY = pathY + MUL_FIXED12_ROUNDED(data_ov068_0217901c[mCrawlSideIndex], 0x400);
+        pathX = pathX + MUL_FIXED12_ROUNDED(gTogeMetBodyPathOffsetsX[mCrawlSideIndex], 0x400);
+        pathY = pathY + MUL_FIXED12_ROUNDED(gTogeMetBodyPathOffsetsY[mCrawlSideIndex], 0x400);
     }
     mCrawlPos.x = mPathPoints[mCrawlPathIndex].mX;
     mCrawlPos.y = mPathPoints[mCrawlPathIndex].mY;
@@ -80,8 +80,8 @@ s32 TogeMetBody::TryInitOnCreate() {
     return TRUE;
 }
 
-const s16 data_ov068_02178fd8[2] = {0x300, -0x300};
-const s32 data_ov068_0217904c[4] = {0x7000, 0x0, -0x7000, 0x0};
+const s16 gTogeMetBodyDefeatedAngleXByFacing[2] = {0x300, -0x300};
+const s32 gTogeMetBodyCrawlPosOffsetsX[4] = {0x7000, 0x0, -0x7000, 0x0};
 const ColliderParams gTogeMetBodyColliderParams = {0x0, 0x8000, 0x6000, 0x6000, 0x4,
                                                    0x0, 0x93,   0xfffc, 0x0,    ResolveEnemyOrPlayerContact};
 const s32 gMoveSpeedByCrawlDirection[2] = {0x400, -0x400};
@@ -191,12 +191,12 @@ BOOL TogeMetBody::ReverseCrawlAndTurn(s32 a) {
 }
 
 ProcessKindRecord gTogeMetBodyRecord = {{CreateTogeMetBody, 0x93, 0xaa}, LoadTogeMetBodyNsbmdAndMetNsbca};
-s32 data_ov068_021792cc[4] = {0x1000, 0x0, -0x1000, 0x0};
-const s16 data_ov068_02178fe0[2] = {0xc00, -0xc00};
+s32 gTogeMetBodyPathOffsetsX[4] = {0x1000, 0x0, -0x1000, 0x0};
+const s16 gTogeMetBodySoundStartedAngleXByFacing[2] = {0xc00, -0xc00};
 const u8 data_ov068_02178fdc[4] = {0x0, 0x1, 0x2, 0x3};
-const s32 data_ov068_02178ffc[4] = {0x0, -0x8, 0x0, 0x8};
-const s32 data_ov068_0217900c[4] = {0x8, 0x0, -0x8, 0x0};
-const s32 data_ov068_0217903c[4] = {0x0, 0x8000, 0x11000, 0x8000};
+const s32 gTogeMetBodyBoundsOffsetsX[4] = {0x0, -0x8, 0x0, 0x8};
+const s32 gTogeMetBodyBoundsOffsetsY[4] = {0x8, 0x0, -0x8, 0x0};
+const s32 gTogeMetBodyCrawlSideOffsetsY[4] = {0x0, 0x8000, 0x11000, 0x8000};
 
 s32 TogeMetBody::Release() {
     return TRUE;
@@ -211,9 +211,11 @@ s32 TogeMetBody::DrawObject() {
     RefreshDrawScale();
     WriteTranslationMatrix(&gScratchMatrix, drawPos.x, drawPos.y, drawPos.z);
     ConcatRotationMatrixY(&gScratchMatrix, drawRotation.mAngleY);
-    ConcatRotationMatrixY(&gScratchMatrix, data_ov068_02178fe4[mCrawlDirection] - drawRotation.mAngleY);
+    ConcatRotationMatrixY(&gScratchMatrix,
+                          gTogeMetBodyDrawAngleYByCrawlDirection[mCrawlDirection] - drawRotation.mAngleY);
     ConcatRotationMatrixX(&gScratchMatrix, drawRotation.mAngleX);
-    ConcatRotationMatrixY(&gScratchMatrix, drawRotation.mAngleY - data_ov068_02178fe4[mCrawlDirection]);
+    ConcatRotationMatrixY(&gScratchMatrix,
+                          drawRotation.mAngleY - gTogeMetBodyDrawAngleYByCrawlDirection[mCrawlDirection]);
     ConcatRotationMatrixZ(&gScratchMatrix, drawRotation.mAngleZ);
     mTogeMetBodyNsbmdAndMetNsbca.mDrawMatrix = gScratchMatrix;
     mTogeMetBodyNsbmdAndMetNsbca.DrawWithScale(&mDrawScale);
@@ -256,11 +258,11 @@ void TogeMetBody::ResolveEnemyContact(Collider *collider, ReactiveObject *otherO
 }
 
 const u8 data_ov068_02178fd0[4] = {0x4, 0x3c, 0x0, 0x0};
-const s16 data_ov068_02178fe4[2] = {0x4000, -0x4000};
-const s32 data_ov068_0217901c[4] = {0x0, 0x1000, 0x0, -0x1000};
-const s32 data_ov068_0217905c[4] = {0x0, -0x7000, 0x0, 0x7000};
+const s16 gTogeMetBodyDrawAngleYByCrawlDirection[2] = {0x4000, -0x4000};
+const s32 gTogeMetBodyPathOffsetsY[4] = {0x0, 0x1000, 0x0, -0x1000};
+const s32 gTogeMetBodyCrawlPosOffsetsY[4] = {0x0, -0x7000, 0x0, 0x7000};
 const u8 data_ov068_02178fd4[4] = {0x3c, 0x4, 0x0, 0x0};
-const s32 data_ov068_0217902c[4] = {0x0, 0x8000, 0x0, -0x9000};
+const s32 gTogeMetBodyCrawlSideOffsetsX[4] = {0x0, 0x8000, 0x0, -0x9000};
 const TileBoundsRecord gTogeMetBodyZeroBoundsRecord = {0, 0, 0};
 
 BOOL LoadTogeMetBodyNsbmdAndMetNsbca(void) {
@@ -271,9 +273,9 @@ BOOL LoadTogeMetBodyNsbmdAndMetNsbca(void) {
 
 BOOL TogeMetBody::AdvanceDefeatedFlightState() {
     if (mCrawlDirection != 0) {
-        mRotation.mAngleX = mRotation.mAngleX - data_ov068_02178fd8[mFacing];
+        mRotation.mAngleX = mRotation.mAngleX - gTogeMetBodyDefeatedAngleXByFacing[mFacing];
     } else {
-        mRotation.mAngleX = mRotation.mAngleX + data_ov068_02178fd8[mFacing];
+        mRotation.mAngleX = mRotation.mAngleX + gTogeMetBodyDefeatedAngleXByFacing[mFacing];
     }
     AdvanceVelocityY();
     AdvancePositionByAngle();
@@ -284,9 +286,9 @@ BOOL TogeMetBody::AdvanceDefeatedFlightState() {
 
 BOOL TogeMetBody::AdvanceSoundStartedFlightState() {
     if (mCrawlDirection != 0) {
-        mRotation.mAngleX = mRotation.mAngleX - data_ov068_02178fe0[mFacing];
+        mRotation.mAngleX = mRotation.mAngleX - gTogeMetBodySoundStartedAngleXByFacing[mFacing];
     } else {
-        mRotation.mAngleX = mRotation.mAngleX + data_ov068_02178fe0[mFacing];
+        mRotation.mAngleX = mRotation.mAngleX + gTogeMetBodySoundStartedAngleXByFacing[mFacing];
     }
     AdvancePosByVelocity();
     AdvanceVelocityY();

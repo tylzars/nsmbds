@@ -20,8 +20,8 @@ const TileBoundsRecord gHanabiSideBounds = {0, 0x6000, 0x6000};
 ProcessKindRecord gHanabiRecord = {{CreateHanabi, 0x95, 0xad}, LoadHanabiFiles};
 const ColliderParams gHanabiColliderParams = {0, 0x8000, 0x8000, 0x8000, 4,
                                               0, 0x293,  -2,     0,      ResolveEnemyOrPlayerContact};
-const s16 data_ov026_0213d784[2] = {0x800, -0x800};
-const s16 data_ov026_0213d780[2] = {0x1800, -0x1800};
+const s16 gHanabiMoveVelocityXByFacing[2] = {0x800, -0x800};
+const s16 gHanabiIgnitedVelocityXByFacing[2] = {0x1800, -0x1800};
 
 Process *CreateHanabi(void) {
     return new Hanabi;
@@ -45,7 +45,7 @@ void Hanabi::AdvanceCurrentFunc() {
 BOOL Hanabi::AdvanceMoveUntilTopLostOrSide() {
     if (mCurrentFuncStep == 0) {
         mHanabiNsbmdAndNsbca.StartAnimation(0, 0, 0x1200, 0);
-        mVelocity.x = data_ov026_0213d784[mFacing];
+        mVelocity.x = gHanabiMoveVelocityXByFacing[mFacing];
         mUnk_4f1 = 0;
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (mCurrentFuncStep != -1) {
@@ -163,7 +163,7 @@ BOOL Hanabi::AdvanceIgnitedJumpUntilLanded() {
 BOOL Hanabi::AdvanceIgnitedMoveUntilFlipOrTimer() {
     if (mCurrentFuncStep == 0) {
         mHanabiNsbmdAndNsbca.StartAnimation(1, 0, 0xc00, 0);
-        mVelocity.x = data_ov026_0213d780[mFacing];
+        mVelocity.x = gHanabiIgnitedVelocityXByFacing[mFacing];
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (mCurrentFuncStep != -1) {
         mUnk_4e0 = KeepOrAddEmitterEntry(mUnk_4e0, 0xb0, mUnk_4cc, NULL, NULL, NULL, NULL);

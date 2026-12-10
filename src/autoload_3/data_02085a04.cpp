@@ -10,7 +10,7 @@ u8 data_02085a4c;
 u8 data_02085a48;
 u8 data_02085a44;
 u8 data_02085a40;
-u8 data_02085a3c;
+u8 gFlagTableIndex;
 u8 data_02085a38;
 u8 gRememberedLowBits;
 u8 gRememberedWorldIndex;

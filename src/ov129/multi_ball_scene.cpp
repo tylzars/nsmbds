@@ -1469,7 +1469,7 @@ s32 MultiBallScene::DrawObject() {
             DrawEntryByIndex(f, (ballPtr->mPos.mX - mScrollPosByPlayer[f].mX) >> 12,
                              ((ballPtr->mPos.mY + ballPtr->mRadius - mScrollPosByPlayer[f].mY) >> 12) - 248, -1, -1);
             DrawEntriesOnBoth(
-                data_ov129_0211ea68[f], (mPlayers[f]->mPos.mX - mScrollPosByPlayer[gOwnParticipantIndex].mX) >> 12,
+                gMultiBallEntryLists[f], (mPlayers[f]->mPos.mX - mScrollPosByPlayer[gOwnParticipantIndex].mX) >> 12,
                 ((mPlayers[f]->mPos.mY + mPlayers[f]->mRadius - mScrollPosByPlayer[gOwnParticipantIndex].mY) >> 12) -
                     256,
                 -1, 0);
@@ -1529,7 +1529,7 @@ s32 MultiBallScene::DrawObject() {
                                                          12,
                                                      ((f - mScrollPosByPlayer[gOwnParticipantIndex].mY) >> 12) - 272);
                     } else {
-                        DrawEntriesOnBoth(data_ov129_02120700,
+                        DrawEntriesOnBoth(gMultiPieceEntriesPointer,
                                           (mPiecePos[i].mX - mScrollPosByPlayer[gOwnParticipantIndex].mX) >> 12,
                                           ((f - mScrollPosByPlayer[gOwnParticipantIndex].mY) >> 12) - 272, -1, 2);
                     }
@@ -1566,7 +1566,7 @@ s32 MultiBallScene::DrawObject() {
     for (s32 i = 0; i < 4; i++) {
         if (mPlayers[i] != NULL) {
             DrawEntriesOnBoth(
-                data_ov129_0211e56c, (mPlayers[i]->mStartPos.mX - mScrollPosByPlayer[gOwnParticipantIndex].mX) >> 12,
+                gStartPosEntryPointer, (mPlayers[i]->mStartPos.mX - mScrollPosByPlayer[gOwnParticipantIndex].mX) >> 12,
                 ((mPlayers[i]->mStartPos.mY - mScrollPosByPlayer[gOwnParticipantIndex].mY) >> 12) - 272, -1, 2);
         }
     }
@@ -1656,7 +1656,7 @@ void MultiBallScene::ResetMapPiecesAndDecor() {
         mPieceIsRemoved[i] = FALSE;
         mPieceKind[i] = 0;
         mPieceTouched[i] = FALSE;
-        mPieceSequences[i].SetupFromTable(data_ov129_0211e678, 2, 1, 1, 1);
+        mPieceSequences[i].SetupFromTable(gFirstAndSecondSequenceTables, 2, 1, 1, 1);
         mPieceSequences[i].mIsRunning = FALSE;
         mPieceSequences[i].mScreenGap = GetScreenGap();
         mPieceSequences[i].TryStartImage(0);

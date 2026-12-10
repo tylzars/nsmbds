@@ -124,7 +124,7 @@ void RunFirstTwoMessageFrames(void) {
     UpdateInputAndRepeatBits();
     ResetOamBuffersWrapper();
     gMessageScreenPanel->Draw();
-    data_0208b668++;
+    gElapsedFrames++;
     SuspendUntilIrqCountReached();
     AdvanceConnection();
     UpdateSoundRequest();
@@ -134,7 +134,7 @@ void RunFirstTwoMessageFrames(void) {
     UpdateInputAndRepeatBits();
     ResetOamBuffersWrapper();
     gMessageScreenPanel->Draw();
-    data_0208b668++;
+    gElapsedFrames++;
 }
 
 s32 UpdateMessageScreen(void) {
@@ -150,7 +150,7 @@ s32 UpdateMessageScreen(void) {
             UpdateSleepWhileStateThenForward(0x10100);
         }
     }
-    data_0208b668++;
+    gElapsedFrames++;
     return 1;
 }
 

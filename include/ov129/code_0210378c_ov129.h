@@ -242,6 +242,6 @@ extern void *gOwnRankEntries[];
 extern void *gProgressEntriesByParticipant[];
 extern void *gKind1PieceCycleEntries[];
 extern void *data_ov129_0211e5b4[];
-extern void *data_ov129_02120700;
+extern void *gMultiPieceEntriesPointer;
 extern void *gDecorKind0To2Image;
-extern void *data_ov129_0211e56c;
+extern void *gStartPosEntryPointer;

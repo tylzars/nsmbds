@@ -405,7 +405,7 @@ s32 ScrollingQuadGrid::TryInitOnCreate() {
     mTextureCoordEnd.mY = mQuadHeight << 8;
     if (mKind <= 1) {
         s32 currentSlot = gCurrentSlot;
-        data_ov000_020cadac[currentSlot] = 0;
+        gPrevSurfaceHeights[currentSlot] = 0;
         gSurfaceHeights[currentSlot] = 0;
         mTextureCoordEnd.mX = mTextureCoordEnd.mX << 1;
         mTextureCoordEnd.mY = mTextureCoordEnd.mY << 1;
@@ -547,7 +547,7 @@ void ScrollingQuadGrid::AdvanceScroll() {
 BOOL ScrollingQuadGrid::AdvanceNormalState() {
     if (mKind <= 1) {
         s32 currentSlot = gCurrentSlot;
-        data_ov000_020cadac[currentSlot] = 0;
+        gPrevSurfaceHeights[currentSlot] = 0;
         gSurfaceHeights[currentSlot] = 0;
     }
     return TRUE;

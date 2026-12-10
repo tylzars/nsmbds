@@ -61,7 +61,7 @@ struct ParentSessionInfo {
 extern u8 gConnectionState;
 extern u8 gConnectionLevel;
 extern u8 gPresentParticipantCount;
-extern u8 data_0208880c;
+extern u8 gParticipantCountThreshold;
 extern u8 gIsMultiBootOrFakeScan;
 extern u8 gConnectionStep;
 extern u8 gConnectionInitBits;
@@ -74,7 +74,7 @@ extern u16 data_02088844;
 extern u8 data_0208884c[];
 extern u8 *gParticipantFlags;
 extern void (*gLinkLevelOamCallback)(u32, u32);
-extern u8 data_020887e8;
+extern u8 gLanguage;
 extern u8 gOwnParticipantIndex;
 extern u8 data_020887f4;
 extern u8 gCurrentStage;

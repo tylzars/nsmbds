@@ -110,7 +110,7 @@ u8 *gSideZeroImageIndices[4] = {gSideZeroZoneImageIndices, gSideZeroMovingImageI
                                 gSideZeroRemovalImageIndices};
 u8 *gSideOneImageIndices[4] = {gSideOneZoneImageIndices, gSideOneMovingImageIndices, gSideOneExpiringImageIndices,
                                gSideOneRemovalImageIndices};
-void *gPieceImageTable[24] = {data_ov127_020b3118, data_ov127_020b3110, data_ov127_020b3108, data_ov127_020b3100,
+void *gPieceImageTable[24] = {gPieceEntry0,        gPieceEntry1,        gPieceEntry2,        gPieceEntry3,
                               data_ov127_020b3148, data_ov127_020b3140, data_ov127_020b3138, data_ov127_020b3130,
                               data_ov127_020b3128, data_ov127_020b3120, data_ov127_020b2fe0, data_ov127_020b2fd8,
                               data_ov127_020b2fd0, data_ov127_020b2fc8, data_ov127_020b2fc0, data_ov127_020b2fb8,
@@ -1039,7 +1039,7 @@ void MultiPieceZoneScene::DrawCycleActors() {
             s32 column = mCycleActors[i].mPosX >> 12;
             s32 line = mCycleActors[i].mPosY >> 12;
             u8 imageIndex = mCycleActors[i].mImageIndex;
-            void *image = ((i & 1) != 0) ? (data_ov127_020b2e48[imageIndex]) : (gEvenCycleActorFrames[imageIndex]);
+            void *image = ((i & 1) != 0) ? (gOddCycleActorFrames[imageIndex]) : (gEvenCycleActorFrames[imageIndex]);
             s32 screenIndex;
             if (mPlayerSides[gOwnParticipantIndex] == 0) {
                 if (mCycleActors[i].mPlayerSide == 0) {

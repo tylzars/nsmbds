@@ -30,7 +30,7 @@ void AdvanceParentSessionByStep(void) {
             advanceResult = AdvanceMultiBootParentSession(3);
             CopyChildInfoAndCountParticipants();
             if (advanceResult == 5) {
-                data_0208880c = gPresentParticipantCount;
+                gParticipantCountThreshold = gPresentParticipantCount;
                 TryCreateMessageThread();
             } else if (advanceResult == 0) {
                 gStatusBits = 0x1000;
@@ -68,7 +68,7 @@ void AdvanceParticipantConnection(void) {
 
     if ((ExchangeAndReadParticipantRecords(SHARED_RECORD_PAYLOAD_CODE_PARTICIPANT_INFO) & 0x10) == 0) {
         UpdateParticipantFlagsAndCount();
-        if (gIsMultiBootOrFakeScan != 0 && gPresentParticipantCount >= data_0208880c) {
+        if (gIsMultiBootOrFakeScan != 0 && gPresentParticipantCount >= gParticipantCountThreshold) {
             func_02001000();
         }
     }
@@ -88,7 +88,7 @@ void AdvanceParticipantConnection(void) {
     if (gConnectionStep != 1) {
         return;
     }
-    if (participantBitCount < data_0208880c) {
+    if (participantBitCount < gParticipantCountThreshold) {
         data_02088844++;
         if (data_02088844 > 600) {
             gStatusBits = 8;
@@ -161,7 +161,7 @@ BOOL TryStartParentSessionWithInfo(ParentSessionInfo *parentInfo) {
         return FALSE;
     }
     TryDisableWirelessOutsideConnection();
-    parentInfo->mUnk_1c = data_020887e8;
+    parentInfo->mUnk_1c = gLanguage;
     if (TryStartMultiBootParentSession(gSessionGgid, (u32) parentInfo) == 0) {
         return FALSE;
     }

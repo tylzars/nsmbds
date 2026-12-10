@@ -187,7 +187,7 @@ void MainLoop(void) {
             UpdateObjectLists();
             RenderTextCanvases();
         }
-        data_0208b668++;
+        gElapsedFrames++;
         NNS_G3dGeFlushBuffer();
         reg_G3_SWAP_BUFFERS = (gSwapBuffersBit1 << 1) | gSwapBuffersBit0;
         WriteOwnRecordAndExchangeBytes();

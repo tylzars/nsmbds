@@ -18,10 +18,10 @@ typedef struct QueuedUpload {
     /* 0d */ u8 pad_0d[3];
 } QueuedUpload;
 
-extern u32 data_ov008_020ee32c[5];
+extern u32 gUploadChunkSizes[5];
 extern s32 gFadeTimer;
 extern QueuedUpload gQueuedUploads[10];
-extern ChoicePanel data_ov008_020f15d0;
+extern ChoicePanel gOptionChoicePanel;
 
 s32 GetMaterialIndexByName(NNSG3dResMdl *model, const char *name);
 s32 GetDictionaryIndexByName(NNSG3dResDict *dict, const u8 *name);

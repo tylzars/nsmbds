@@ -205,11 +205,11 @@ BOOL Hojiro::AdvanceStopThenAccelerate() {
     if (step == 0) {
         mCurrentFuncStep = step + 1;
         if (mMoveKind == 0) {
-            mVelocity.x = data_ov078_0217b250[mFacing];
+            mVelocity.x = gHojiroStartVelocityXKind0ByFacing[mFacing];
         } else if (mMoveKind == 1) {
-            mVelocity.x = data_ov078_0217b240[mFacing];
+            mVelocity.x = gHojiroStartVelocityXKind1ByFacing[mFacing];
         } else {
-            mVelocity.x = data_ov078_0217b248[mFacing];
+            mVelocity.x = gHojiroStartVelocityXKind2ByFacing[mFacing];
         }
         mIsAngleZDecreasing = 0;
         mTargetVelocity.x = 0;
@@ -310,26 +310,26 @@ BOOL Hojiro::AdvanceStopThenAccelerate() {
                 mTargetVelocity.x += mSpeedPerCall;
                 if (mMoveKind == 0) {
                     if (v2 != 0) {
-                        if (mTargetVelocity.x >= data_ov078_0217b240[mFacing]) {
-                            mTargetVelocity.x = data_ov078_0217b240[mFacing];
+                        if (mTargetVelocity.x >= gHojiroStartVelocityXKind1ByFacing[mFacing]) {
+                            mTargetVelocity.x = gHojiroStartVelocityXKind1ByFacing[mFacing];
                         }
-                    } else if (mTargetVelocity.x >= data_ov078_0217b250[mFacing]) {
-                        mTargetVelocity.x = data_ov078_0217b250[mFacing];
+                    } else if (mTargetVelocity.x >= gHojiroStartVelocityXKind0ByFacing[mFacing]) {
+                        mTargetVelocity.x = gHojiroStartVelocityXKind0ByFacing[mFacing];
                     }
                 } else if (mMoveKind == 1) {
                     if (v2 != 0) {
                         if (mTargetVelocity.x >= data_ov078_0217b218[mFacing]) {
                             mTargetVelocity.x = data_ov078_0217b218[mFacing];
                         }
-                    } else if (mTargetVelocity.x >= data_ov078_0217b240[mFacing]) {
-                        mTargetVelocity.x = data_ov078_0217b240[mFacing];
+                    } else if (mTargetVelocity.x >= gHojiroStartVelocityXKind1ByFacing[mFacing]) {
+                        mTargetVelocity.x = gHojiroStartVelocityXKind1ByFacing[mFacing];
                     }
                 } else if (v2 != 0) {
-                    if (mTargetVelocity.x >= data_ov078_0217b250[mFacing]) {
-                        mTargetVelocity.x = data_ov078_0217b250[mFacing];
+                    if (mTargetVelocity.x >= gHojiroStartVelocityXKind0ByFacing[mFacing]) {
+                        mTargetVelocity.x = gHojiroStartVelocityXKind0ByFacing[mFacing];
                     }
-                } else if (mTargetVelocity.x >= data_ov078_0217b248[mFacing]) {
-                    mTargetVelocity.x = data_ov078_0217b248[mFacing];
+                } else if (mTargetVelocity.x >= gHojiroStartVelocityXKind2ByFacing[mFacing]) {
+                    mTargetVelocity.x = gHojiroStartVelocityXKind2ByFacing[mFacing];
                 }
             }
         }
@@ -502,9 +502,9 @@ ProcessKindRecord gHojiroRecord = {{CreateHojiro, 0x4a, 0x56}, LoadHojiroFiles};
 const s16 gAngleYLimitByFacing[2] = {0x4000, -0x4000};
 const s16 gAngleYPerCallByFacing[2] = {0x200, -0x200};
 const s32 data_ov078_0217b218[2] = {0x3000, -0x3000};
-const s32 data_ov078_0217b250[2] = {0x2800, -0x1000};
-const s32 data_ov078_0217b248[2] = {0xc00, -0xc00};
-const s32 data_ov078_0217b240[2] = {0x2000, -0x2000};
+const s32 gHojiroStartVelocityXKind0ByFacing[2] = {0x2800, -0x1000};
+const s32 gHojiroStartVelocityXKind2ByFacing[2] = {0xc00, -0xc00};
+const s32 gHojiroStartVelocityXKind1ByFacing[2] = {0x2000, -0x2000};
 const s32 gInitialVelocityXByFacing[2] = {0x800, -0x800};
 const s32 gAccelerateStartVelocityXOtherKind[2] = {0x1c00, -0x1c00};
 const s32 gAccelerateStartVelocityXKind0[2] = {0x1800, -0x2000};

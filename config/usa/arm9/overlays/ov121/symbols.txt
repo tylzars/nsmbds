@@ -46,7 +46,7 @@ gIronBallColliderParams kind:data(word[7]) addr:0x0218df10
 gBigIronBallUndersideBounds kind:data(any) addr:0x0218df2c
 gBigIronBallTopBounds kind:data(any) addr:0x0218df3c
 gBigIronBallSideBounds kind:data(any) addr:0x0218df4c
-data_ov121_0218df5c kind:data(any) addr:0x0218df5c
+gBigIronBallVelocityXByRow kind:data(any) addr:0x0218df5c
 gBigIronBallSpeedPerCallTable kind:data(any) addr:0x0218df6c
 gBigIronBallColliderParams kind:data(any) addr:0x0218df80
 @2385 kind:data(any) addr:0x0218dfa0 local

@@ -1681,7 +1681,7 @@ void ShotScene::DrawBursts() {
             if (mBursts[burstIndex].mKind != BURST_ENTRY_KIND_ALTERNATE_IMAGES) {
                 DrawEntriesOnBoth(data_ov128_02101268[imageIndex], drawHorizontal, drawVertical, -1, -1);
             } else {
-                DrawEntriesOnBoth(data_ov127_020b3160[imageIndex], drawHorizontal, drawVertical, -1, -1);
+                DrawEntriesOnBoth(gBurstImageEntries[imageIndex], drawHorizontal, drawVertical, -1, -1);
             }
         }
     }

@@ -63,7 +63,7 @@ _ZN14PositionMarkerD0Ev kind:function(arm,size=0x64) addr:0x021463c0 weak
 _ZN14PositionMarker15TryInitOnCreateEv kind:function(arm,size=0x14) addr:0x02146424
 _ZN14PositionMarker18AdvanceNormalStateEv kind:function(arm,size=0x8) addr:0x02146438
 _Z20CreatePositionMarkerv kind:function(arm,size=0x2c) addr:0x02146440
-data_ov040_0214646c kind:data(any) addr:0x0214646c
+gFormHeapSizes kind:data(any) addr:0x0214646c
 data_ov040_02146474 kind:data(any) addr:0x02146474
 gTriggerDistances kind:data(word[9]) addr:0x02146480
 gPeachAndSignBoundsRecord kind:data(word[3]) addr:0x021464a4

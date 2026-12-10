@@ -43,7 +43,7 @@ const s16 gChorotankFacingAngleY[2] = {0x4000, -0x4000};
 const s16 gChorotankAngleSpeedLimits[2] = {0x200, -0x200};
 const u8 gChorotankAllReadyBits[4] = {0x1, 0x3, 0x7, 0x0};
 const s16 gChorotankChoropuAngleY[2] = {0x800, -0x800};
-const s32 data_ov019_0213704c[2] = {0x2000, -0x2000};
+const s32 gChorotankMoveSpeedBySide[2] = {0x2000, -0x2000};
 const s32 gChorotankVelocityXBySide[2] = {0x1800, -0x1800};
 const s32 gChorotankChoropuVelocityX[2] = {0x3000, -0x3000};
 const s32 gChorotankScrollOffsetsX[2] = {-0x60000, -0xa0000};
@@ -59,7 +59,7 @@ const s32 gChorotankBodyOffsetsY[3] = {0xd000, 0x25000, 0x3d000};
 const Vec3 gChorotankNodeOffset = {0, 0, -0x3000};
 const s32 gChorotankFireAnimationIndices[3] = {0x5, 0x6, 0x7};
 const s32 data_ov019_02137084[3] = {0x2, 0x3, 0x4};
-const s32 data_ov019_02137090[3] = {0x2, 0x0, 0x1};
+const s32 gChorotankActivateAnimationIndices[3] = {0x2, 0x0, 0x1};
 const s32 gChorotankBodyEmitterOffsetsX[3] = {0x28, 0x22, 0x1f};
 ChorotankSideContactFn gChorotankBodySideContactFuncs[3] = {ResolveFirstBodyContact, ResolveSecondBodyContact,
                                                             ResolveThirdBodyContact};
@@ -935,7 +935,7 @@ void Chorotank::AdvanceBodyReady(s32 bodyIndex) {
 
 void Chorotank::AdvanceBodyUntilActivated(s32 bodyIndex) {
     if (mBodyStateSteps[bodyIndex] == 0) {
-        mBodyModels[bodyIndex].StartAnimation(data_ov019_02137090[bodyIndex], 0x40000000, 0x800, 0);
+        mBodyModels[bodyIndex].StartAnimation(gChorotankActivateAnimationIndices[bodyIndex], 0x40000000, 0x800, 0);
         mBodyModels[bodyIndex].mFrameIndexCounter.mFramePosition = 0;
         mBodyStateSteps[bodyIndex]++;
     } else if (mBodyStateSteps[bodyIndex] != -1) {
@@ -1178,7 +1178,7 @@ void Chorotank::AdvanceBodyActivate(s32 bodyIndex) {
     s8 *bodyStateStep = &mBodyStateSteps[bodyIndex];
     s16 facingAngleY;
     if (*bodyStateStep == 0) {
-        mBodyModels[bodyIndex].StartAnimation(data_ov019_02137090[bodyIndex], 0x40000000, 0x800, 0);
+        mBodyModels[bodyIndex].StartAnimation(gChorotankActivateAnimationIndices[bodyIndex], 0x40000000, 0x800, 0);
         mBodyModels[bodyIndex].mFrameIndexCounter.mFramePosition = 0;
         mBodySides[bodyIndex] = mBodySides[bodyIndex - 1] ^ 1;
         facingAngleY = gChorotankFacingAngleY[mBodySides[bodyIndex]];
@@ -1977,7 +1977,7 @@ void Chorotank::ResolveContactWithPlayer(Collider *collider, ReactiveObject *rea
     flippedOverlapSign = (collider->mHalfOverlapColumns[0] & 0x80000000) >> 31 ^ 1;
     s32 stompContactResult = ResolveStompContact(collider, 0x480, 1, 1);
     if (stompContactResult != 0) {
-        reactiveObject->mMoveSpeed = data_ov019_0213704c[flippedOverlapSign];
+        reactiveObject->mMoveSpeed = gChorotankMoveSpeedBySide[flippedOverlapSign];
         if (stompContactResult == 1) {
             s32 damage = (s64) mDamage;
             AddDamageAndStartHurtOrDefeat(0x1000);
@@ -2015,7 +2015,7 @@ void Chorotank::ReactToProjectile() {
 void Chorotank::ReactToPlayerAttack() {
     SlotPlayer *slotPlayer = GetObjectBySlot(mOwnerSlot);
     PlaneVector scoreOffset;
-    slotPlayer->mMoveSpeed = data_ov019_0213704c[mContactSide ^ 1];
+    slotPlayer->mMoveSpeed = gChorotankMoveSpeedBySide[mContactSide ^ 1];
     slotPlayer->func_ov011_0212be70(0x4000, 0, 0, 1, 0);
     s32 damageBefore = (s64) mDamage;
     AddDamageAndStartHurtOrDefeat(0x1000);
@@ -2036,7 +2036,7 @@ void Chorotank::ReactToGroundPoundDive() {
     if (slotPlayer->mUnk_778 & PLAYER_FLAG_GROUND_POUND_DIVE) {
         StartSoundId(SE_EMY_BOSS_HIP, &mPos);
     }
-    slotPlayer->mMoveSpeed = data_ov019_0213704c[mContactSide ^ 1];
+    slotPlayer->mMoveSpeed = gChorotankMoveSpeedBySide[mContactSide ^ 1];
     slotPlayer->func_ov011_0212be70(0x4000, 0, 0, 1, 0);
     s32 damageBefore = mDamage;
     AddDamageAndStartHurtOrDefeat(0x2000);
@@ -2115,7 +2115,7 @@ void Chorotank::ReactToEnemyContact() {
 void Chorotank::ReactToBlueShellSlide() {
     SlotPlayer *slotPlayer = GetObjectBySlot(mOwnerSlot);
     PlaneVector scoreOffset;
-    slotPlayer->mMoveSpeed = data_ov019_0213704c[mContactSide ^ 1];
+    slotPlayer->mMoveSpeed = gChorotankMoveSpeedBySide[mContactSide ^ 1];
     slotPlayer->func_ov011_0212be70(0x4000, 0, 0, 1, 0);
     s32 damageBefore = mDamage;
     AddDamageAndStartHurtOrDefeat(0x1000);
@@ -2196,7 +2196,7 @@ void ResolveTireContact(Chorotank *chorotank, SlotPlayer *b) {
         PlaneVector speedVector;
         u8 deltaXSignBit = ((b->mPos.x - chorotank->mPos.x) & 0x80000000) >> 31;
         if (func_ov019_0212f99c_inline(b->mPower, SLOT_PLAYER_STATE_POWER_GIANT) || GetBlueShellSlideKind(b) == 1) {
-            speedVector.mX = data_ov019_0213704c[deltaXSignBit];
+            speedVector.mX = gChorotankMoveSpeedBySide[deltaXSignBit];
             if (deltaXSignBit != b->mFacing) {
                 speedVector.mX = speedVector.mX << 1;
             }
@@ -2237,7 +2237,7 @@ void ResolveFirstBodyContact(Chorotank *chorotank, SlotPlayer *slotPlayer) {
     if (func_ov019_0212f99c_inline(slotPlayer->mPower, SLOT_PLAYER_STATE_POWER_GIANT) ||
         GetBlueShellSlideKind(slotPlayer) == 1) {
         Vector effectPosition;
-        speedVector.mX = data_ov019_0213704c[deltaXSignBit];
+        speedVector.mX = gChorotankMoveSpeedBySide[deltaXSignBit];
         if (deltaXSignBit != slotPlayer->mFacing) {
             speedVector.mX = speedVector.mX << 1;
         }
@@ -2279,7 +2279,7 @@ void ResolveSecondBodyContact(Chorotank *chorotank, SlotPlayer *slotPlayer) {
     if (func_ov019_0212f99c_inline(slotPlayer->mPower, SLOT_PLAYER_STATE_POWER_GIANT) ||
         GetBlueShellSlideKind(slotPlayer) == 1) {
         Vector effectPosition;
-        speedVector.mX = data_ov019_0213704c[deltaXSignBit];
+        speedVector.mX = gChorotankMoveSpeedBySide[deltaXSignBit];
         if (deltaXSignBit != slotPlayer->mFacing) {
             speedVector.mX = speedVector.mX << 1;
         }
@@ -2321,7 +2321,7 @@ void ResolveThirdBodyContact(Chorotank *chorotank, SlotPlayer *slotPlayer) {
     if (func_ov019_0212f99c_inline(slotPlayer->mPower, SLOT_PLAYER_STATE_POWER_GIANT) ||
         GetBlueShellSlideKind(slotPlayer) == 1) {
         Vector effectPosition;
-        speedVector.mX = data_ov019_0213704c[deltaXSignBit];
+        speedVector.mX = gChorotankMoveSpeedBySide[deltaXSignBit];
         if (deltaXSignBit != slotPlayer->mFacing) {
             speedVector.mX = speedVector.mX << 1;
         }
@@ -2360,7 +2360,7 @@ void ResolveFirstShotColliderContact(Chorotank *chorotank, SlotPlayer *b) {
         u8 deltaXSignBit = ((b->mPos.x - chorotank->mPos.x) & 0x80000000) >> 31;
         if (func_ov019_0212f99c_inline(b->mPower, SLOT_PLAYER_STATE_POWER_GIANT) || GetBlueShellSlideKind(b) == 1) {
             Vector effectPosition;
-            speedVector.mX = data_ov019_0213704c[deltaXSignBit];
+            speedVector.mX = gChorotankMoveSpeedBySide[deltaXSignBit];
             if (deltaXSignBit != b->mFacing) {
                 speedVector.mX = speedVector.mX << 1;
             }
@@ -2416,7 +2416,7 @@ void ResolveSecondShotColliderContact(Chorotank *chorotank, SlotPlayer *slotPlay
     if (func_ov019_0212f99c_inline(slotPlayer->mPower, SLOT_PLAYER_STATE_POWER_GIANT) ||
         GetBlueShellSlideKind(slotPlayer) == 1) {
         Vector effectPosition;
-        speedVector.mX = data_ov019_0213704c[deltaXSignBit];
+        speedVector.mX = gChorotankMoveSpeedBySide[deltaXSignBit];
         if (deltaXSignBit != slotPlayer->mFacing) {
             speedVector.mX = speedVector.mX << 1;
         }
@@ -2460,7 +2460,7 @@ void ResolveThirdShotColliderContact(Chorotank *chorotank, SlotPlayer *slotPlaye
     if (func_ov019_0212f99c_inline(slotPlayer->mPower, SLOT_PLAYER_STATE_POWER_GIANT) ||
         GetBlueShellSlideKind(slotPlayer) == 1) {
         Vector effectPosition;
-        speedVector.mX = data_ov019_0213704c[deltaXSignBit];
+        speedVector.mX = gChorotankMoveSpeedBySide[deltaXSignBit];
         if (deltaXSignBit != slotPlayer->mFacing) {
             speedVector.mX = speedVector.mX << 1;
         }

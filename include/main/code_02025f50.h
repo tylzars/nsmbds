@@ -55,4 +55,4 @@ extern OamRecord *gOamBufferSecondScreen;
 extern s32 gFirstScreenOamEntryCount;
 extern s32 gFirstScreenMatrixRecordCount;
 extern u32 gRequestedObjectArgument;
-extern Process *data_0208b61c;
+extern Process *gEndFadeProcess;

@@ -50,7 +50,7 @@ void ResetDisplayAndSetupG3xLight(void) {
 }
 
 BOOL EndFadeProcess::TryPassGateSetFadeResetMusic() {
-    data_0208b61c = this;
+    gEndFadeProcess = this;
     if (Process::TryPassCreateGate() == 0) {
         return FALSE;
     }
@@ -262,6 +262,6 @@ inline BlendBrightnessFade::BlendBrightnessFade() {
 BlendBrightnessFade gObjectFade;
 BrightnessFade gEndFade;
 BrightnessFade *gLastSetObjectFade;
-Process *data_0208b61c;
+Process *gEndFadeProcess;
 u32 gRequestedObjectArgument;
 EndResetHook gEndResetHook;

@@ -20,11 +20,11 @@ _Z34LoadBigPukupukuFilesAndTexPlttBasev kind:function(arm,size=0x78) addr:0x0217
 _Z17CreateBigPukupukuv kind:function(arm,size=0x30) addr:0x02176668
 data_ov067_02176698 kind:data(any) addr:0x02176698
 gBigPukupukuAngleYByFacing kind:data(any) addr:0x0217669c
-data_ov067_021766a0 kind:data(any) addr:0x021766a0
+gBigPukupukuCornerOffsetXByFacing kind:data(any) addr:0x021766a0
 gBobVelocityLimitsKindZero kind:data(any) addr:0x021766a8
 gBobVelocityStepsKindZero kind:data(any) addr:0x021766b0
-data_ov067_021766b8 kind:data(any) addr:0x021766b8
-data_ov067_021766c0 kind:data(any) addr:0x021766c0
+gBigPukupukuVelocityYIncrements kind:data(any) addr:0x021766b8
+gBigPukupukuVelocityXByFacing kind:data(any) addr:0x021766c0
 gBigPukupukuHorizontalVelocities kind:data(any) addr:0x021766c8
 gBobVelocityLimitsKindNonzero kind:data(any) addr:0x021766d0
 gBigPukupukuColliderParams kind:data(any) addr:0x021766d8

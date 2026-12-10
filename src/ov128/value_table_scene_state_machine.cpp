@@ -12,12 +12,12 @@
 #include "ov128/code_02100cf4_ov128.h"
 
 s32 gOverridableKindY = 96;
-s32 data_ov128_020fe3bc = 128;
-s32 data_ov128_020fe3e4 = 96;
+s32 gKind5ButtonColumn = 128;
+s32 gKind5ButtonRow = 96;
 s32 gValueTableKindX = 128;
 s32 gValueTableKindY = -96;
-s32 data_ov128_020fe420 = 128;
-s32 data_ov128_020fe41c = 64;
+s32 gButtonColumn = 128;
+s32 gButtonRow = 64;
 s32 gOverridableSoundKindX = 128;
 s32 gOverridableSoundKindY = 96;
 s32 gSoundKindX = 128;
@@ -57,17 +57,17 @@ void AmountSlot::AdvanceAfterTimerToTargetAddAmount() {
 
 void ResetCoordsAndOverrideKind(void) {
     gOverridableKindX = 128;
-    data_ov128_020fe3bc = 128;
+    gKind5ButtonColumn = 128;
     gValueTableKindX = 128;
     gOverridableKindY = 96;
-    data_ov128_020fe3e4 = 96;
-    data_ov128_020fe420 = 128;
+    gKind5ButtonRow = 96;
+    gButtonColumn = 128;
     gOverridableSoundKindX = 128;
     gOverridableSoundKindY = 96;
     gSoundKindX = 128;
     gSoundKindY = 96;
     gValueTableKindY = -96;
-    data_ov128_020fe41c = 64;
+    gButtonRow = 64;
     gFinishKindY = 88;
     gButtonsKindY = 40;
     gFirstButtonY = 108;
@@ -224,7 +224,7 @@ void ValueTableSceneStateMachine::AdvanceFadeOutThenFinishNoMusic() {
 
 void ValueTableSceneStateMachine::EnterKindThenFadeOut() {
     mTimer = 180;
-    OpenButton(5, data_ov128_020fe3bc, data_ov128_020fe3e4, -1, -1, 16);
+    OpenButton(5, gKind5ButtonColumn, gKind5ButtonRow, -1, -1, 16);
     StartJingle(1);
     mHandlerFunc = &ValueTableSceneStateMachine::AdvanceFadeOutThenFinishIfAllowed;
 }
@@ -268,7 +268,7 @@ void ValueTableSceneStateMachine::EnterOverridableKindThenShowButtons() {
         gOverrideKind = 47;
         kind = overrideKind;
     }
-    OpenButton(kind, data_ov128_020fe420, data_ov128_020fe41c, -1, -1, 16);
+    OpenButton(kind, gButtonColumn, gButtonRow, -1, -1, 16);
     StartJingle(2);
     mHandlerFunc = &ValueTableSceneStateMachine::AdvanceShowButtons;
 }
@@ -412,7 +412,7 @@ void ValueTableSceneStateMachine::AdvanceByTargetAmount() {
 
 void ValueTableSceneStateMachine::AdvanceShowKindThenSwitchFade() {
     if (mTimer == 179) {
-        OpenButton(8, data_ov128_020fe420, data_ov128_020fe41c, -1, -1, 16);
+        OpenButton(8, gButtonColumn, gButtonRow, -1, -1, 16);
         StartJingle(2);
         return;
     }
@@ -653,7 +653,7 @@ void ValueTableSceneStateMachine::AdvanceShowButtonsThenChoice() {
 
 void ValueTableSceneStateMachine::EnterKindThenLatestValueDigits() {
     mTimer = 180;
-    OpenButton(5, data_ov128_020fe3bc, data_ov128_020fe3e4, -1, -1, 16);
+    OpenButton(5, gKind5ButtonColumn, gKind5ButtonRow, -1, -1, 16);
     StartJingle(1);
     mHandlerFunc = &ValueTableSceneStateMachine::func_ov128_020bc934;
     mDrawFunc = &ValueTableSceneStateMachine::DrawLatestValueDigitsAndEntries;
@@ -691,7 +691,7 @@ void ValueTableSceneStateMachine::func_ov128_020bc934() {
 
 void ValueTableSceneStateMachine::EnterKindOneSecondThenFadeOut() {
     mTimer = 60;
-    OpenButton(15, data_ov128_020fe420, data_ov128_020fe41c, -1, -1, 16);
+    OpenButton(15, gButtonColumn, gButtonRow, -1, -1, 16);
     StartJingle(2);
     mHandlerFunc = &ValueTableSceneStateMachine::func_ov128_020bc934;
 }
@@ -762,7 +762,7 @@ void ValueTableSceneStateMachine::AdvanceValueTableShowKindThenTouch() {
 
 void ValueTableSceneStateMachine::EnterKindThenTouch() {
     mTimer = 180;
-    OpenButton(8, data_ov128_020fe420, data_ov128_020fe41c, -1, -1, 16);
+    OpenButton(8, gButtonColumn, gButtonRow, -1, -1, 16);
     StartJingle(2);
     mHandlerFunc = &ValueTableSceneStateMachine::func_ov128_020bc55c;
 }
@@ -869,8 +869,8 @@ void SetKindPositions(void) {
     gFinishKindY = yWithGap;
     gValueTableKindX = 128;
     gValueTableKindY = -28;
-    data_ov128_020fe420 = 128;
-    data_ov128_020fe41c = 96;
+    gButtonColumn = 128;
+    gButtonRow = 96;
 }
 
 void SetOverrideKindSix(void) {

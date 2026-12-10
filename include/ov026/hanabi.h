@@ -71,8 +71,8 @@ void ResolveHanabiContact(Collider *ownCollider, Collider *otherCollider);
 BOOL LoadHanabiFiles(void);
 Process *CreateHanabi(void);
 
-extern const s16 data_ov026_0213d780[2];
-extern const s16 data_ov026_0213d784[2];
+extern const s16 gHanabiIgnitedVelocityXByFacing[2];
+extern const s16 gHanabiMoveVelocityXByFacing[2];
 extern const TileBoundsRecord gHanabiTopBounds;
 extern const TileBoundsRecord gHanabiSideBounds;
 extern const ColliderParams gHanabiColliderParams;

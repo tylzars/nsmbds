@@ -190,7 +190,7 @@ s32 Togepuku::TryInitOnCreate() {
     mCollider.AddToColliderList();
     mUnk_4b6 = 0;
     mUnk_4b5 = 0;
-    mVelocity.x = data_ov058_02173630[mFacing];
+    mVelocity.x = gTogepukuVelocityXByFacing[mFacing];
     mTargetVelocity.x = mVelocity.x;
     SetCurrentFunc(&Togepuku::AdvanceFollowSurfaceThenDive);
     return TRUE;
@@ -198,7 +198,7 @@ s32 Togepuku::TryInitOnCreate() {
 
 void Togepuku::AddRippleEmittersSoundOnCrossing() {
     s32 surfaceHeight = gSurfaceHeights[gCurrentSlot];
-    s32 v1 = data_ov000_020cadac[gCurrentSlot];
+    s32 v1 = gPrevSurfaceHeights[gCurrentSlot];
     if ((mPrevPos.y <= v1 && surfaceHeight < mPos.y) || (mPos.y < surfaceHeight && v1 <= mPrevPos.y)) {
         AddSurfaceRipple(mPos.x, 2);
         Vector emitterPos;
@@ -210,7 +210,7 @@ void Togepuku::AddRippleEmittersSoundOnCrossing() {
     }
 }
 
-const s32 data_ov058_02173630[2] = {0x2800, -0x2800};
+const s32 gTogepukuVelocityXByFacing[2] = {0x2800, -0x2800};
 const ColliderParams gTogepukuColliderParams = {0, 0,    0x10000, 0x10000, 5,
                                                 0, 0x93, 0xfffe,  0,       ResolveEnemyOrPlayerContact};
 

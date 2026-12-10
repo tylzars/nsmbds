@@ -36,7 +36,7 @@ void RequestObjectAndFadeOut(u32 objectId, u32 objectArgument) {
     if (data_02088f34 != 0) {
         return;
     }
-    data_0203bd30 = objectId;
+    gRequestedKind = objectId;
     gSleepFlags |= 0x40;
     gRequestedKindParam = objectArgument;
     gScreenTransitionHolder.mScreenTransition.RequestFadeOutBothSlots();

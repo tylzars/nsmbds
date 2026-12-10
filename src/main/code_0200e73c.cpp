@@ -30,13 +30,13 @@ void ResetConnectionStateAndParentId(void) {
     gConnectionLevel = 0;
     gIsMultiBootOrFakeScan = 0;
     gPresentParticipantCount = 1;
-    data_0208880c = 0;
+    gParticipantCountThreshold = 0;
     gOwnParticipantIndex = 0;
     MI_CpuFill8(gParentId, 0xff, sizeof(gParentId));
     MI_CpuFill8(gParticipantFlags, 0, gMaxParticipantCount);
     data_02088834 = 0;
     OS_GetOwnerInfo(&ownerInfo);
-    data_020887e8 = ownerInfo.mLanguage;
+    gLanguage = ownerInfo.mLanguage;
 }
 
 void *FindParentEntry(u8 parentIndex) {

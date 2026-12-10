@@ -195,7 +195,7 @@ s32 OpponentSearchScreen::Release() {
     DecrementOverlayCountOrHalt((s32) SDK_OVERLAY_OV010_ID);
     DecrementOverlayCountOrHalt((s32) SDK_OVERLAY_OV011_ID);
     DecrementOverlayCountOrHalt((s32) SDK_OVERLAY_OV052_ID);
-    if (data_0203bd30 == 5) {
+    if (gRequestedKind == 5) {
         UnloadArchiveSlot(5);
         TryLoadArchiveSlotPositiveAlignment(9, NULL);
     } else {
@@ -716,11 +716,11 @@ void OpponentSearchScreen::EnterConnectPage() {
     mTextPanel.SetupMainCanvasWithArgument(&messageIndex);
     reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | 0x1800;
     if (mSearchKind == OPPONENT_SEARCH_KIND_PARENT_SESSION && mSelectedCharacter == 1) {
-        data_0208ae54[0] = 1;
-        data_0208ae54[1] = 0;
+        gParticipantCharacterIndices[0] = 1;
+        gParticipantCharacterIndices[1] = 0;
     } else {
-        data_0208ae54[0] = 0;
-        data_0208ae54[1] = 1;
+        gParticipantCharacterIndices[0] = 0;
+        gParticipantCharacterIndices[1] = 1;
     }
     if (mSearchKind != OPPONENT_SEARCH_KIND_PARENT_SESSION) {
         mStep = OPPONENT_SEARCH_CONNECT_STEP_WAIT_LINK_CONNECTED;
@@ -997,8 +997,8 @@ void SlidingButton::AdvancePosition() {
 }
 
 void SlidingButton::DrawAtPosition() {
-    AddSubOamEntriesAtEntryPos(mAnchorIndex, data_ov052_0215befc[mImageIndex], 0, mPaletteOffset, 0, 0, 0, NULL, 0,
-                               mPos.mX >> 12, mPos.mY >> 12);
+    AddSubOamEntriesAtEntryPos(mAnchorIndex, gButtonImageOamSourceEntries[mImageIndex], 0, mPaletteOffset, 0, 0, 0,
+                               NULL, 0, mPos.mX >> 12, mPos.mY >> 12);
 }
 
 void SlidingButton::SetPositionAndImage(s32 anchorIndex, s32 horizontal, s32 vertical, s32 imageIndex) {
@@ -1034,8 +1034,8 @@ void LabeledButton::AdvancePosition() {
 }
 
 void LabeledButton::DrawAtPosition() {
-    AddSubOamEntriesAtEntryPos(mAnchorIndex, data_ov052_0215befc[mImageIndex], 0x30, mPaletteOffset, 0, 0, 0, NULL, 0,
-                               mPos.mX >> 12, mPos.mY >> 12);
+    AddSubOamEntriesAtEntryPos(mAnchorIndex, gButtonImageOamSourceEntries[mImageIndex], 0x30, mPaletteOffset, 0, 0, 0,
+                               NULL, 0, mPos.mX >> 12, mPos.mY >> 12);
 }
 
 void LabeledButton::StartSlideAndSetScreen(s32 horizontal, s32 vertical, OpponentSearchScreen *screen) {

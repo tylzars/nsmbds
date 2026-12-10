@@ -52,9 +52,9 @@ gAccelerateStartVelocityXKind1 kind:data(any) addr:0x0217b220
 gAccelerateStartVelocityXKind0 kind:data(any) addr:0x0217b228
 gAccelerateStartVelocityXOtherKind kind:data(any) addr:0x0217b230
 gInitialVelocityXByFacing kind:data(any) addr:0x0217b238
-data_ov078_0217b240 kind:data(any) addr:0x0217b240
-data_ov078_0217b248 kind:data(any) addr:0x0217b248
-data_ov078_0217b250 kind:data(any) addr:0x0217b250
+gHojiroStartVelocityXKind1ByFacing kind:data(any) addr:0x0217b240
+gHojiroStartVelocityXKind2ByFacing kind:data(any) addr:0x0217b248
+gHojiroStartVelocityXKind0ByFacing kind:data(any) addr:0x0217b250
 gDefeatedVelocityXByOppositeFacing kind:data(any) addr:0x0217b258
 gAccelerateSpeedPerCallByKind kind:data(any) addr:0x0217b260
 gReverseMoveParams kind:data(any) addr:0x0217b268

@@ -10,7 +10,7 @@ class FSnake;
 
 typedef BOOL (FSnake::*FSnakeFn)(s32);
 
-extern const s16 data_ov023_0213eadc[2];
+extern const s16 gSanboAngleYTargetBySign[2];
 extern const TileBoundsRecord gSanboTopBounds;
 extern const TileBoundsRecord gSanboSideBounds;
 extern const ColliderParams gSanboColliderParams;

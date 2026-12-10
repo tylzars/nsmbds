@@ -36,24 +36,24 @@ _Z13CreateVPakkunv kind:function(arm,size=0x68) addr:0x02143714
 _Z19func_ov032_0214377cv kind:function(arm,size=0x68) addr:0x0214377c
 _Z19func_ov032_021437e4v kind:function(arm,size=0x68) addr:0x021437e4
 gVPakkunTimerFrameCounts kind:data(any) addr:0x0214384c
-data_ov032_02143850 kind:data(any) addr:0x02143850
-data_ov032_02143854 kind:data(any) addr:0x02143854
+gVPakkunAngleYPerCall kind:data(any) addr:0x02143850
+gVPakkunAngleYTargets kind:data(any) addr:0x02143854
 gVPakkunAngleZByKindIndex kind:data(any) addr:0x02143858
 gVPakkunAnimationIndices kind:data(any) addr:0x02143860
 gVPakkunMoveVelocities kind:data(any) addr:0x02143868
 gVPakkunLocalPoint kind:data(any) addr:0x02143870
-data_ov032_0214387c kind:data(any) addr:0x0214387c
-data_ov032_0214388c kind:data(any) addr:0x0214388c
-data_ov032_0214389c kind:data(any) addr:0x0214389c
-data_ov032_021438ac kind:data(any) addr:0x021438ac
-data_ov032_021438bc kind:data(any) addr:0x021438bc
-data_ov032_021438cc kind:data(any) addr:0x021438cc
-data_ov032_021438dc kind:data(any) addr:0x021438dc
-data_ov032_021438ec kind:data(any) addr:0x021438ec
-data_ov032_021438fc kind:data(any) addr:0x021438fc
-data_ov032_0214390c kind:data(any) addr:0x0214390c
+gVPakkunCoinOffsetsX kind:data(any) addr:0x0214387c
+gVPakkunCoinOffsetsY kind:data(any) addr:0x0214388c
+gVPakkunSecondColliderOffsetsX kind:data(any) addr:0x0214389c
+gVPakkunCoinVelocityXByKind kind:data(any) addr:0x021438ac
+gVPakkunSecondColliderOffsetsY kind:data(any) addr:0x021438bc
+gVPakkunCenterOffsetsY kind:data(any) addr:0x021438cc
+gVPakkunTileCheckOffsetsX kind:data(any) addr:0x021438dc
+gVPakkunTileCheckOffsetsY kind:data(any) addr:0x021438ec
+gVPakkunCenterOffsetsX kind:data(any) addr:0x021438fc
+gVPakkunCoinVelocityYByKind kind:data(any) addr:0x0214390c
 gVPakkunColliderParams kind:data(any) addr:0x0214391c
-data_ov032_02143938 kind:data(any) addr:0x02143938
+gVPakkunNodeAngleXTargets kind:data(any) addr:0x02143938
 @3632 kind:data(any) addr:0x02143960 local
 @3512 kind:data(any) addr:0x02143968 local
 @3810 kind:data(any) addr:0x02143970 local

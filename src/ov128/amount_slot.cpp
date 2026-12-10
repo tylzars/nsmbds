@@ -93,7 +93,7 @@ void DrawSignedNumber(s32 value) {
 
 void DrawSlotsAndSignedNumber(void) {
     if (gAddDisabled == 0 && gUsedSlotCount != 0) {
-        if ((data_0208b668 & 16) != 0) {
+        if ((gElapsedFrames & 16) != 0) {
             DrawEntriesOnLower(gUsedSlotsEntries[0], 20, 48, -1, -1);
         } else {
             DrawEntriesOnLower(gUsedSlotsEntries[1], 20, 48, -1, -1);

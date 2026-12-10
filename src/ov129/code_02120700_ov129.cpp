@@ -1,7 +1,7 @@
 #include "ov129/data_ov129.h"
 #include "ov129/code_0210378c_ov129.h"
 
-void *data_ov129_02120700 = gMultiPieceEntries;
+void *gMultiPieceEntriesPointer = gMultiPieceEntries;
 void *gOwnRankEntries[4] = {gOwnRankEntry0, gOwnRankEntry1, gOwnRankEntry2, gOwnRankEntry3};
 s32 gMultiPieceEntries[4] = {-0x7e0fbf08, 0x1055, 0x41f04002, -0xef87};
 s32 gOwnRankEntry1[6] = {-0x7ff57f01, 0x7114, 0x41fc0000, 0x7150, -0x7e1fff10, -0x8efc};
