@@ -47,7 +47,7 @@ public:
     virtual ~UnkStruct_ov123_0218c7c0() {}
     virtual s32 TryInitOnCreate();
     virtual s32 AdvanceOnExecute();
-    virtual s32 TryCreateModelsOrLocateTexture();
+    virtual BOOL TryCreateModelsOrLocateTexture();
     virtual void RefreshNodePositionsAfterDraw();
     BOOL AdvanceRequestEndAfterFirstTimer();
     BOOL AdvanceUntilNoRegisteredIds();

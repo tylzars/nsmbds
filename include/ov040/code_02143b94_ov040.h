@@ -45,7 +45,7 @@ public:
     virtual ~PeachAndSign() {}
     virtual s32 TryInitOnCreate();
     virtual s32 DrawObject();
-    virtual s32 TryCreateModelsOrLocateTexture();
+    virtual BOOL TryCreateModelsOrLocateTexture();
     virtual BOOL AdvanceNormalState();
     void AdvanceCurrentFunc(s32 a);
     BOOL AdvanceFlipSignAfterRequest(s32 a);

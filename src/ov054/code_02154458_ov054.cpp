@@ -198,7 +198,7 @@ BOOL StarCoin::AdvanceRiseHoldAndFall() {
     return TRUE;
 }
 
-s32 StarCoin::TryCreateModelsOrLocateTexture() {
+BOOL StarCoin::TryCreateModelsOrLocateTexture() {
     if (mIsAlreadyCollected == 0) {
         if (mModel.InitModelRenderObject(FindSlotFileData(FILE_ENEMY_COIN_NSBMD), 0, 0) == 0) {
             return FALSE;

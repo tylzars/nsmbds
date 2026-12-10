@@ -90,7 +90,7 @@ SandTornado::SandTornado() {}
 
 SandTornado::~SandTornado() {}
 
-s32 SandTornado::TryCreateModelsOrLocateTexture() {
+BOOL SandTornado::TryCreateModelsOrLocateTexture() {
     NNSG3dResFileHeader *modelFileData = FindSlotFileData(FILE_ENEMY_SAND_TORNADO_NSBMD);
     NNSG3dResFileHeader *animationFileData = FindSlotFileData(FILE_ENEMY_SAND_TORNADO_NSBCA);
     if (mSandTornadoNsbmdAndNsbca.TryInitModelAndAnm(modelFileData, animationFileData, 0, 0, 0) == 0) {

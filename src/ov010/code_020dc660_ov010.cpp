@@ -15,7 +15,7 @@ BOOL LoadNinePartQuadFilesWrapper(void) {
     return 1;
 }
 
-s32 UnkStruct_02125b80::TryCreateModelsOrLocateTexture() {
+BOOL UnkStruct_02125b80::TryCreateModelsOrLocateTexture() {
     return mNinePartTextureParts->TryLocateAllNinePartQuadTexture();
 }
 

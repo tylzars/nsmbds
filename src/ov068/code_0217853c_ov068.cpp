@@ -100,7 +100,7 @@ BOOL Bilikyu::AdvanceElecHidden(s32 a) {
     return TRUE;
 }
 
-s32 Bilikyu::TryCreateModelsOrLocateTexture() {
+BOOL Bilikyu::TryCreateModelsOrLocateTexture() {
     if (mBilikyuNsbmdAndNsbca.TryInitModelAndAnm(FindSlotFileData(FILE_ENEMY_BILIKYU_NSBMD),
                                                  FindSlotFileData(FILE_ENEMY_BILIKYU_NSBCA), 0, 0, 0) == 0) {
         return FALSE;

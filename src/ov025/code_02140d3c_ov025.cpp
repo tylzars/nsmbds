@@ -27,7 +27,7 @@ Process *CreateGessoChild(void) {
     return new GessoChild;
 }
 
-s32 GessoChild::TryCreateModelsOrLocateTexture() {
+BOOL GessoChild::TryCreateModelsOrLocateTexture() {
     NNSG3dResFileHeader *modelFileData = FindSlotFileData(FILE_ENEMY_GESSO_NSBMD);
     NNSG3dResFileHeader *animationFileData = FindSlotFileData(FILE_ENEMY_GESSO_NSBCA);
     return mGessoNsbmdAndNsbca.TryInitModelAndAnm(modelFileData, animationFileData, 0, 0, 0) != 0;

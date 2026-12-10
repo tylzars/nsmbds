@@ -29,7 +29,7 @@ BOOL LoadRLiftFilesAndResetNextZIndex(void) {
     return ResetNextZIndex();
 }
 
-s32 RLift::TryCreateModelsOrLocateTexture() {
+BOOL RLift::TryCreateModelsOrLocateTexture() {
     return mRLiftNsbmd.InitModelRenderObject(FindSlotFileData(gRLiftFileIds[mKind & 1]), 0, 0) != 0;
 }
 

@@ -336,7 +336,7 @@ BOOL func_ov109_0218b7e0() {
     return TRUE;
 }
 
-s32 PathTileChain::TryCreateModelsOrLocateTexture() {
+BOOL PathTileChain::TryCreateModelsOrLocateTexture() {
     return TRUE;
 }
 

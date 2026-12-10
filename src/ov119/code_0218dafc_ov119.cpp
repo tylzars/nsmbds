@@ -24,7 +24,7 @@ BOOL LoadPathWigglerFiles(void) {
     return TRUE;
 }
 
-s32 PathWiggler::TryCreateModelsOrLocateTexture() {
+BOOL PathWiggler::TryCreateModelsOrLocateTexture() {
     s32 i;
     NNSG3dResFileHeader *modelFileData = FindSlotFileData(FILE_ENEMY_T_HEAD_NSBMD);
     if (mTHeadNsbmdAndTHanachanHeadNsbca.TryInitModelAndAnm(

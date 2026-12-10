@@ -26,7 +26,7 @@ BOOL LoadSeesawNsbmd(void) {
 
 ProcessKindRecord gSeesawRecord = {{CreateSeesaw, 0xab, 0xd2}, LoadSeesawNsbmd};
 
-s32 Seesaw::TryCreateModelsOrLocateTexture() {
+BOOL Seesaw::TryCreateModelsOrLocateTexture() {
     NNSG3dResFileHeader *modelFileData = FindSlotFileData(FILE_ENEMY_SEESAW_NSBMD);
     return mSeesawNsbmd.InitModelRenderObject(modelFileData, 0, 0) != 0;
 }

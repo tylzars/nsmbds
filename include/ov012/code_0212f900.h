@@ -24,7 +24,7 @@ public:
     virtual s32 AdvanceOnExecute();
     virtual s32 DrawObject();
     virtual void NotifyEndRequested();
-    virtual s32 TryCreateModelsOrLocateTexture();
+    virtual BOOL TryCreateModelsOrLocateTexture();
     BOOL AdvanceAtBottom();
     BOOL AdvanceLowerFlag();
     BOOL AdvanceKnockedAway();
@@ -63,7 +63,7 @@ public:
     virtual s32 Release();
     virtual s32 DrawObject();
     virtual void NotifyEndRequested();
-    virtual s32 TryCreateModelsOrLocateTexture();
+    virtual BOOL TryCreateModelsOrLocateTexture();
     virtual BOOL AdvanceNormalState();
     BOOL func_ov012_02130d84();
     BOOL func_ov012_02130dc0();

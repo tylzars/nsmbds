@@ -622,7 +622,7 @@ BOOL Moray::AdvanceDefeatedFlightState() {
     return TRUE;
 }
 
-s32 Moray::TryCreateModelsOrLocateTexture() {
+BOOL Moray::TryCreateModelsOrLocateTexture() {
     if (mKindNumber == PROCESS_KIND_MORAY_BIG) {
         NNSG3dResFileHeader *bigModelFileData = FindSlotFileData(FILE_ENEMY_MORAY_BIG_NSBMD);
         NNSG3dResFileHeader *bigAnimationFileData = FindSlotFileData(FILE_ENEMY_MORAY_BIG_NSBCA);

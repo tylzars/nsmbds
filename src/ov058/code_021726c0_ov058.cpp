@@ -168,7 +168,7 @@ BOOL LoadTogepukuFiles(void) {
     return TRUE;
 }
 
-s32 Togepuku::TryCreateModelsOrLocateTexture() {
+BOOL Togepuku::TryCreateModelsOrLocateTexture() {
     NNSG3dResFileHeader *modelFileData = FindSlotFileData(FILE_ENEMY_TOGEPUKU_NSBMD);
     NNSG3dResFileHeader *animationFileData = FindSlotFileData(FILE_ENEMY_TOGEPUKU_NSBCA);
     return mTogepukuNsbmdAndNsbca.TryInitModelAndAnm(modelFileData, animationFileData, 0, 0, 0) != 0;

@@ -102,7 +102,7 @@ static inline BOOL func_ov010_020f8200_inline(ReactiveObject *reactiveObject) {
     return reactiveObject->mGroup == 1;
 }
 
-s32 SegmentChain::TryCreateModelsOrLocateTexture() {
+BOOL SegmentChain::TryCreateModelsOrLocateTexture() {
     return TryFillIDokanTextureParams(mTextureParams);
 }
 

@@ -24,7 +24,7 @@ inline RotatingPlatform::~RotatingPlatform() {}
 
 inline UnkStruct_021256bc::~UnkStruct_021256bc() {}
 
-s32 ThreePartQuadObject::TryCreateModelsOrLocateTexture() {
+BOOL ThreePartQuadObject::TryCreateModelsOrLocateTexture() {
     return mThreePartQuad.TryLocateTextureById(0xc70b0596);
 }
 

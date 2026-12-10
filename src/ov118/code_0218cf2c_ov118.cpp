@@ -297,7 +297,7 @@ BOOL LoadSavageLiftNsbmd(void) {
     return TRUE;
 }
 
-s32 SavageLift::TryCreateModelsOrLocateTexture() {
+BOOL SavageLift::TryCreateModelsOrLocateTexture() {
     NNSG3dResFileHeader *modelFileData = FindSlotFileData(FILE_ENEMY_SAVAGE_LIFT_NSBMD);
     return mSavageLiftNsbmd.InitModelRenderObject(modelFileData, 0, 0) != 0;
 }

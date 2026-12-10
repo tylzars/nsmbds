@@ -55,7 +55,7 @@ public:
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
     virtual s32 DrawObject();
-    virtual s32 TryCreateModelsOrLocateTexture();
+    virtual BOOL TryCreateModelsOrLocateTexture();
     virtual BOOL AdvanceNormalState();
     void DrawModelWithAngleZ();
     void NopDraw();
@@ -84,7 +84,7 @@ public:
     virtual s32 Release();
     virtual s32 DrawObject();
     virtual void NotifyEndRequested();
-    virtual s32 TryCreateModelsOrLocateTexture();
+    virtual BOOL TryCreateModelsOrLocateTexture();
     virtual BOOL AdvanceNormalState();
     virtual void AdvanceVisualsAfterMove();
     void SetupLinesAndAddToList();

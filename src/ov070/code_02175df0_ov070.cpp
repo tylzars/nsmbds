@@ -38,7 +38,7 @@ BOOL LoadKeronpaAndKeronpaBodyFiles(void) {
     return TRUE;
 }
 
-s32 Keronpa::TryCreateModelsOrLocateTexture() {
+BOOL Keronpa::TryCreateModelsOrLocateTexture() {
     if (mKeronpaNsbmdAndNsbca.TryInitModelAndAnm(FindSlotFileData(FILE_ENEMY_KERONPA_NSBMD),
                                                  FindSlotFileData(FILE_ENEMY_KERONPA_NSBCA), 0, 0, 0) == 0) {
         return FALSE;

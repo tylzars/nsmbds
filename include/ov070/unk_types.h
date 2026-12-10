@@ -38,7 +38,7 @@ public:
     virtual ~Keronpa() {}
     virtual s32 TryInitOnCreate();
     virtual s32 DrawObject();
-    virtual s32 TryCreateModelsOrLocateTexture();
+    virtual BOOL TryCreateModelsOrLocateTexture();
     virtual BOOL AdvanceNormalState();
     virtual void ReactToEnemyContact();
     virtual void ReactToProjectile();
@@ -81,7 +81,7 @@ public:
     virtual ~KeronpaBody() {}
     virtual s32 TryInitOnCreate();
     virtual s32 DrawObject();
-    virtual s32 TryCreateModelsOrLocateTexture();
+    virtual BOOL TryCreateModelsOrLocateTexture();
     virtual BOOL AdvanceNormalState();
     virtual void ReactToPlayerAttack();
     virtual void ReactToPowerThreeContact();

@@ -18,7 +18,7 @@ public:
     virtual s32 Release();
     virtual s32 DrawObject();
     virtual void NotifyEndRequested();
-    virtual s32 TryCreateModelsOrLocateTexture();
+    virtual BOOL TryCreateModelsOrLocateTexture();
     virtual BOOL AdvanceNormalState();
     virtual s32 ReactToHazard();
     virtual void StartDefeatedFlight(s32 a, s32 b, s32 c, u8 d);

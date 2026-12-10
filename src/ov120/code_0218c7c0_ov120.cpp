@@ -348,11 +348,11 @@ BOOL LoadITestKuiNsbmd(void) {
     return TRUE;
 }
 
-s32 ITestKui::TryCreateModelsOrLocateTexture() {
+BOOL ITestKui::TryCreateModelsOrLocateTexture() {
     if (!mITestKuiNsbmd.InitModelRenderObject(FindSlotFileData(FILE_ENEMY_I_TEST_KUI_NSBMD), 0, 0)) {
-        return 0;
+        return FALSE;
     }
-    return 1;
+    return TRUE;
 }
 
 s32 ITestKui::TryInitOnCreate() {

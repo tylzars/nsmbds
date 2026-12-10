@@ -45,7 +45,7 @@ BOOL LoadSpringMushroomFiles(void) {
     return ResetNextZIndex();
 }
 
-s32 SpringMushroom::TryCreateModelsOrLocateTexture() {
+BOOL SpringMushroom::TryCreateModelsOrLocateTexture() {
     return mDrawer.TryLocateTextures();
 }
 

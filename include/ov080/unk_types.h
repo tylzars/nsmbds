@@ -27,7 +27,7 @@ class Gasagoso : public AnimatedModelObject {
 public:
     virtual ~Gasagoso() {}
     virtual s32 TryInitOnCreate();
-    virtual s32 TryCreateModelsOrLocateTexture();
+    virtual BOOL TryCreateModelsOrLocateTexture();
     virtual BOOL AdvanceNormalState();
     virtual BOOL AdvanceDefeatedFlightState();
     virtual BOOL AdvanceSoundStartedFlightState();
@@ -137,7 +137,7 @@ public:
     virtual ~Gamaguchi() {}
     virtual s32 TryInitOnCreate();
     virtual s32 DrawObject();
-    virtual s32 TryCreateModelsOrLocateTexture();
+    virtual BOOL TryCreateModelsOrLocateTexture();
     virtual BOOL AdvanceNormalState();
     virtual void ReactToProjectile();
     virtual void ReactToStomp();

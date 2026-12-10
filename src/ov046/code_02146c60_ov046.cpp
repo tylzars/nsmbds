@@ -556,13 +556,13 @@ BOOL Bakubaku::AdvanceEatenUntilTimerEnds() {
     return TRUE;
 }
 
-s32 Bakubaku::TryCreateModelsOrLocateTexture() {
+BOOL Bakubaku::TryCreateModelsOrLocateTexture() {
     NNSG3dResFileHeader *modelFileData = FindSlotFileData(FILE_ENEMY_BAKUBAKU_NSBMD);
     NNSG3dResFileHeader *animationFileData = FindSlotFileData(FILE_ENEMY_BAKUBAKU_NSBCA);
     if (mModel.TryInitModelAndAnm(modelFileData, animationFileData, 0, 0, 0)) {
-        return 1;
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
 BOOL Bakubaku::TryInitOnCreate() {

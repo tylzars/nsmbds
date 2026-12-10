@@ -78,7 +78,7 @@ s32 MirroredLinePair::TryInitOnCreate() {
     return TRUE;
 }
 
-s32 MirroredLinePair::TryCreateModelsOrLocateTexture() {
+BOOL MirroredLinePair::TryCreateModelsOrLocateTexture() {
     for (s32 i = 0; i < 2; i++) {
         if (mThreePartQuads[i].TryLocateTextureById(0x4ee) == FALSE) {
             return FALSE;

@@ -28,7 +28,7 @@ public:
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
     virtual s32 DrawObject();
-    virtual s32 TryCreateModelsOrLocateTexture();
+    virtual BOOL TryCreateModelsOrLocateTexture();
     virtual BOOL AdvanceNormalState();
     void WriteLeftAndRightX(s32 *a, s32 *b);
     BOOL AdvanceTiltState(s32 a);
@@ -63,7 +63,7 @@ public:
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
     virtual s32 DrawObject();
-    virtual s32 TryCreateModelsOrLocateTexture();
+    virtual BOOL TryCreateModelsOrLocateTexture();
     virtual BOOL AdvanceNormalState();
     BOOL AdvanceFallState(s32 a);
     BOOL AdvanceTiltState(s32 a);

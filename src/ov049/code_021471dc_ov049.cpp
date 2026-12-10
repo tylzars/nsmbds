@@ -89,7 +89,7 @@ BOOL LoadPlainRideHeightMushroomFiles(void) {
     return ResetNextZIndex();
 }
 
-s32 PlainRideHeightMushroom::TryCreateModelsOrLocateTexture() {
+BOOL PlainRideHeightMushroom::TryCreateModelsOrLocateTexture() {
     return mDrawer.TryLocateTextures();
 }
 

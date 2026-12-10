@@ -19,7 +19,7 @@ public:
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
     virtual void NotifyEndRequested();
-    virtual s32 TryCreateModelsOrLocateTexture();
+    virtual BOOL TryCreateModelsOrLocateTexture();
     virtual BOOL AdvanceNormalState();
     virtual void ReactToProjectile();
     virtual void RefreshNodePositionsAfterDraw();

@@ -75,7 +75,7 @@ BOOL LoadNetNokonokoFiles(void) {
     return TRUE;
 }
 
-s32 NetNokonoko::TryCreateModelsOrLocateTexture() {
+BOOL NetNokonoko::TryCreateModelsOrLocateTexture() {
     NNSG3dResFileHeader *modelFileData = FindSlotFileData(FILE_ENEMY_NET_NOKONOKO_NSBMD);
     NNSG3dResFileHeader *animationFileData = FindSlotFileData(FILE_ENEMY_NET_NOKONOKO_NSBCA);
     if (mNetNokonokoNsbmdAndNsbca.TryInitModelAndAnm(modelFileData, animationFileData, 0, 0, 0) != 0) {

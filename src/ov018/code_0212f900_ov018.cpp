@@ -63,11 +63,11 @@ BOOL Bosspuku::LoadBosspukuFiles() {
     return TRUE;
 }
 
-s32 Bosspuku::TryCreateModelsOrLocateTexture() {
+BOOL Bosspuku::TryCreateModelsOrLocateTexture() {
     NNSG3dResFileHeader *modelFileData = FindSlotFileData(FILE_ENEMY_BOSSPUKU_NSBMD);
     NNSG3dResFileHeader *animationFileData = FindSlotFileData(FILE_ENEMY_BOSSPUKU_NSBCA);
     if (mBosspukuNsbmdAndNsbca.TryInitModelAndAnm(modelFileData, animationFileData, 0, 0, 0) == 0) {
-        return 0;
+        return FALSE;
     }
     void *patternFileData = FindSlotFileData(FILE_ENEMY_BOSSPUKU_NSBTP);
     return mBosspukuNsbtp.InitAnimationObjectAndCounter(&mBosspukuNsbmdAndNsbca.mRenderObject, patternFileData, 0,

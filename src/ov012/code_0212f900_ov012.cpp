@@ -239,27 +239,27 @@ BOOL GoalFlag::AdvanceAtBottom() {
     return 1;
 }
 
-s32 GoalFlag::TryCreateModelsOrLocateTexture() {
+BOOL GoalFlag::TryCreateModelsOrLocateTexture() {
     if (mModelKind == 0) {
         NNSG3dResFileHeader *modelFile = FindSlotFileData(FILE_ENEMY_OBJ_GOAL_FLAG_NSBMD);
         NNSG3dResFileHeader *animationFile = FindSlotFileData(FILE_ENEMY_OBJ_GOAL_FLAG_NSBCA);
         if (mModel.TryInitModelAndAnm(modelFile, animationFile, 0, 0, 0) == 0) {
-            return 0;
+            return FALSE;
         }
         if (mAllGoalFlagNsbmd.InitModelRenderObject(FindSlotFileData(FILE_ENEMY_ALL_GOAL_FLAG_NSBMD), 0, 0) == 0) {
-            return 0;
+            return FALSE;
         }
     } else {
         NNSG3dResFileHeader *modelFileOther = FindSlotFileData(FILE_ENEMY_OBJ_GOAL_FLAGR_NSBMD);
         NNSG3dResFileHeader *animationFileOther = FindSlotFileData(FILE_ENEMY_OBJ_GOAL_FLAG_NSBCA);
         if (mModel.TryInitModelAndAnm(modelFileOther, animationFileOther, 0, 0, 0) == 0) {
-            return 0;
+            return FALSE;
         }
         if (mAllGoalFlagNsbmd.InitModelRenderObject(FindSlotFileData(FILE_ENEMY_ALL_GOAL_FLAGR_NSBMD), 0, 0) == 0) {
-            return 0;
+            return FALSE;
         }
     }
-    return 1;
+    return TRUE;
 }
 
 s32 GoalFlag::TryInitOnCreate() {

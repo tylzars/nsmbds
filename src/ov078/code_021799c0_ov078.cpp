@@ -350,7 +350,7 @@ BOOL Hojiro::AdvanceDefeatedFlightState() {
     return TRUE;
 }
 
-s32 Hojiro::TryCreateModelsOrLocateTexture() {
+BOOL Hojiro::TryCreateModelsOrLocateTexture() {
     NNSG3dResFileHeader *modelFile = FindSlotFileData(FILE_ENEMY_HOJIRO_NSBMD);
     NNSG3dResFileHeader *animationFile = FindSlotFileData(FILE_ENEMY_HOJIRO_NSBCA);
     return mModel.TryInitModelAndAnm(modelFile, animationFile, 0, 0, 0) != 0;

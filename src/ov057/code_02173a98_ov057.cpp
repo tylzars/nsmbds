@@ -81,7 +81,7 @@ BOOL LoadWanwanFiles(void) {
     return TRUE;
 }
 
-s32 Wanwan::TryCreateModelsOrLocateTexture() {
+BOOL Wanwan::TryCreateModelsOrLocateTexture() {
     NNSG3dResFileHeader *modelFileData = FindSlotFileData(FILE_ENEMY_WANWAN_NSBMD);
     NNSG3dResFileHeader *animationFileData = FindSlotFileData(FILE_ENEMY_WANWAN_NSBCA);
     if (mWanwanNsbmdAndNsbca.TryInitModelAndAnm(modelFileData, animationFileData, 0, 0, 0) == 0) {

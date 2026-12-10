@@ -17,7 +17,7 @@ public:
     Crasher() {}
     virtual ~Crasher() {}
     virtual s32 TryInitOnCreate();
-    virtual s32 TryCreateModelsOrLocateTexture();
+    virtual BOOL TryCreateModelsOrLocateTexture();
     virtual BOOL AdvanceNormalState();
     virtual BOOL AdvanceDefeatedFlightState();
     virtual void ReactToEnemyContact();

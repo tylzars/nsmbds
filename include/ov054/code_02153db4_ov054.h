@@ -25,7 +25,7 @@ public:
     virtual ~StarCoin();
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
-    virtual s32 TryCreateModelsOrLocateTexture();
+    virtual BOOL TryCreateModelsOrLocateTexture();
     virtual BOOL AdvanceNormalState();
     virtual s32 ReactToHazard();
     virtual void ReactToEnemyContact();
@@ -65,7 +65,7 @@ public:
     JumpStep() {}
     virtual ~JumpStep();
     virtual s32 TryInitOnCreate();
-    virtual s32 TryCreateModelsOrLocateTexture();
+    virtual BOOL TryCreateModelsOrLocateTexture();
     virtual BOOL AdvanceNormalState();
     virtual BOOL AdvanceBeingCarriedState();
     virtual BOOL AdvanceThrownReverseKeepSpeedState();

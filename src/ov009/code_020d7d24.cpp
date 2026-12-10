@@ -74,7 +74,7 @@ s32 Kinoji::TryInitOnCreate() {
     return TRUE;
 }
 
-s32 Kinoji::TryCreateModelsOrLocateTexture() {
+BOOL Kinoji::TryCreateModelsOrLocateTexture() {
     NNSG3dResFileHeader *modelFile = FindSlotFileData(FILE_ENEMY_KINOJI_NSBMD);
     NNSG3dResFileHeader *animationFile = FindSlotFileData(FILE_ENEMY_KINOJI_NSBCA);
     return mKinojiNsbmdAndNsbca.TryInitModelAndAnm(modelFile, animationFile, 0, 0, 0) != 0;

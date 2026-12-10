@@ -280,7 +280,7 @@ BOOL BossPackun::LoadBossPackunFiles() {
     return TRUE;
 }
 
-s32 BossPackun::TryCreateModelsOrLocateTexture() {
+BOOL BossPackun::TryCreateModelsOrLocateTexture() {
     NNSG3dResFileHeader *modelFile = FindSlotFileData(FILE_ENEMY_BOSS_PACKUN_NSBMD);
     NNSG3dResFileHeader *animFile = FindSlotFileData(FILE_ENEMY_BOSS_PACKUN_NSBCA);
     return mModelAndAnimation.TryInitModelAndAnmEntries(modelFile, animFile, 0, 0, 0) != 0;

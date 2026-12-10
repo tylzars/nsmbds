@@ -20,7 +20,7 @@ public:
     virtual ~Bakubaku() {}
     virtual BOOL TryInitOnCreate();
     virtual s32 Release();
-    virtual s32 TryCreateModelsOrLocateTexture();
+    virtual BOOL TryCreateModelsOrLocateTexture();
     virtual BOOL AdvanceNormalState();
     virtual BOOL IsOutsideView();
     virtual void UpdateScalePulse();

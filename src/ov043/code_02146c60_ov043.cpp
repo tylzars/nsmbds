@@ -42,29 +42,29 @@ BOOL func_ov043_021487d0(void) {
     return TRUE;
 }
 
-s32 UnkStruct_02148b1c::TryCreateModelsOrLocateTexture() {
+BOOL UnkStruct_02148b1c::TryCreateModelsOrLocateTexture() {
     NNSG3dResFileHeader *potModelFileData = FindSlotFileData(FILE_ENEMY_POT_NSBMD);
     NNSG3dResFileHeader *potAnimationFileData = FindSlotFileData(FILE_ENEMY_POT_NSBCA);
     if (mPotModel.TryInitModelAndAnm(potModelFileData, potAnimationFileData, 0, 0, 0) == 0) {
-        return 0;
+        return FALSE;
     }
     NNSG3dResFileHeader *koopaJrModelFileData = FindSlotFileData(FILE_ENEMY_KOOPA_JR_NSBMD);
     NNSG3dResFileHeader *koopaJrAnimationFileData = FindSlotFileData(FILE_ENEMY_KOOPAJR_DEMO_LAST_NSBCA);
     if (mKoopaJrModel.TryInitModelAndAnm(koopaJrModelFileData, koopaJrAnimationFileData, 0, 0, 0) == 0) {
-        return 0;
+        return FALSE;
     }
     void *koopaJrNsbvaFileData = FindSlotFileData(FILE_ENEMY_KOOPA_JR_NSBVA);
     if (((AnimationHolder *) &mKoopaJrNsbva)
             ->InitAnimationObject(&mKoopaJrModel.mRenderObject, koopaJrNsbvaFileData, 0, NULL) == 0) {
-        return 0;
+        return FALSE;
     }
     u32 boneFileIds[5] = {0x4d3, 0x4d4, 0x4d5, 0x4d6, 0x4d7};
     for (s32 i = 0; i < 5; i++) {
         if (mBoneModels[i].InitModelRenderObject(FindSlotFileData(boneFileIds[i]), 0, 0) == 0) {
-            return 0;
+            return FALSE;
         }
     }
-    return 1;
+    return TRUE;
 }
 
 const TileBoundsRecord gTopBounds = {0, 0, -0x8000};

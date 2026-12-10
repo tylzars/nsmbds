@@ -12,7 +12,7 @@ inline Vector::Vector() {}
 
 inline AngleLine::~AngleLine() {}
 
-s32 RiderPlatform::TryCreateModelsOrLocateTexture() {
+BOOL RiderPlatform::TryCreateModelsOrLocateTexture() {
     return mThreePartQuad.TryLocateTextureById(0xc70b0596);
 }
 

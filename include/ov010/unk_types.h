@@ -515,7 +515,7 @@ public:
     virtual s32 TryInitOnCreate();
     virtual s32 TryPassExecuteGate();
     virtual s32 DrawObject();
-    virtual s32 TryCreateModelsOrLocateTexture();
+    virtual BOOL TryCreateModelsOrLocateTexture();
     virtual BOOL AdvanceNormalState();
     void AdvanceScroll();
     void AdvanceWaveOffset();
@@ -723,7 +723,7 @@ class ThreePartQuadObject : public UnkStruct_021256bc {
 public:
     virtual ~ThreePartQuadObject();
     virtual s32 TryInitOnCreate();
-    virtual s32 TryCreateModelsOrLocateTexture();
+    virtual BOOL TryCreateModelsOrLocateTexture();
 
     /* 3f4 */ ThreePartQuad mThreePartQuad;
     /* 428 */ s16 mScaleValue;
@@ -757,7 +757,7 @@ public:
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
     virtual s32 DrawObject();
-    virtual s32 TryCreateModelsOrLocateTexture();
+    virtual BOOL TryCreateModelsOrLocateTexture();
     virtual BOOL AdvanceNormalState();
     u32 IsAnyRiderOn();
     s32 AdvanceLineAndRiders(s32 a);

@@ -38,7 +38,7 @@ public:
     virtual s32 Release();
     virtual s32 DrawObject();
     virtual void NotifyEndRequested();
-    virtual s32 TryCreateModelsOrLocateTexture();
+    virtual BOOL TryCreateModelsOrLocateTexture();
     virtual BOOL AdvanceNormalState();
 
     /* 3f4 */ ModelRender mWMarutaNsbmd;
@@ -79,7 +79,7 @@ public:
     virtual ~WaterlandUzu();
     virtual s32 TryInitOnCreate();
     virtual s32 DrawObject();
-    virtual s32 TryCreateModelsOrLocateTexture();
+    virtual BOOL TryCreateModelsOrLocateTexture();
     virtual BOOL AdvanceNormalState();
     BOOL AdvanceGrowState(s32 a);
     BOOL AdvanceShrinkState(s32 a);

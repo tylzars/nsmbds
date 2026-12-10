@@ -24,7 +24,7 @@ BOOL LoadRectLiftNsbmd(void) {
     return TRUE;
 }
 
-s32 RectLift::TryCreateModelsOrLocateTexture() {
+BOOL RectLift::TryCreateModelsOrLocateTexture() {
     return mRectLiftNsbmd.InitModelRenderObject(FindSlotFileData(FILE_ENEMY_RECT_LIFT_NSBMD), 0, 0) != 0;
 }
 

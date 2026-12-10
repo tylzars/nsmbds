@@ -593,7 +593,7 @@ BOOL Pukupuku::AdvanceAccelerateAndBob() {
     return TRUE;
 }
 
-s32 Pukupuku::TryCreateModelsOrLocateTexture() {
+BOOL Pukupuku::TryCreateModelsOrLocateTexture() {
     NNSG3dResFileHeader *modelFileData = FindSlotFileData(FILE_ENEMY_PUKUPUKU_NSBMD);
     NNSG3dResFileHeader *animFileData = FindSlotFileData(FILE_ENEMY_PUKUPUKU_NSBCA);
     return mModel.TryInitModelAndAnm(modelFileData, animFileData, 0, 0, 0) != 0;

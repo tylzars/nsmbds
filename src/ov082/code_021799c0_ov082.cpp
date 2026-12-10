@@ -161,7 +161,7 @@ BOOL LoadIYukidamaNsbmd(void) {
     return TRUE;
 }
 
-s32 IYukidama::TryCreateModelsOrLocateTexture() {
+BOOL IYukidama::TryCreateModelsOrLocateTexture() {
     return mIYukidamaNsbmd.InitModelRenderObject(FindSlotFileData(FILE_ENEMY_I_YUKIDAMA_NSBMD), 0, 0) != 0;
 }
 

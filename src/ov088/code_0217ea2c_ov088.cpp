@@ -45,7 +45,7 @@ BOOL LoadAJikuFilesAndResetNextZIndex(void) {
     return ResetNextZIndex();
 }
 
-s32 AJiku::TryCreateModelsOrLocateTexture() {
+BOOL AJiku::TryCreateModelsOrLocateTexture() {
     if (mAJikuNsbmd.InitModelRenderObject(FindSlotFileData(FILE_ENEMY_A_JIKU_NSBMD), 0, 0) == 0) {
         return FALSE;
     }

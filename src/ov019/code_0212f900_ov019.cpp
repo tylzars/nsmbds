@@ -769,7 +769,7 @@ BOOL LoadChorotankFiles(void) {
     return TRUE;
 }
 
-s32 Chorotank::TryCreateModelsOrLocateTexture() {
+BOOL Chorotank::TryCreateModelsOrLocateTexture() {
     if (mTireModel.InitModelRenderObject(FindSlotFileData(FILE_ENEMY_TIRE_NSBMD), 0, 0) == 0) {
         return FALSE;
     }

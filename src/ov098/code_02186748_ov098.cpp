@@ -381,7 +381,7 @@ void UnkStruct_02189604::UpdateStripScaleThenEnd() {
     RequestEnd();
 }
 
-s32 UnkStruct_02189604::TryCreateModelsOrLocateTexture() {
+BOOL UnkStruct_02189604::TryCreateModelsOrLocateTexture() {
     if (mModel.InitModelRenderObject(FindSlotFileData(FILE_ENEMY_I_HATENA_NORMAL_NSBMD), 0, 0) == 0) {
         return FALSE;
     }

@@ -97,7 +97,7 @@ BOOL LoadJugemAndTogezoFiles(void) {
     return TRUE;
 }
 
-s32 Jugem::TryCreateModelsOrLocateTexture() {
+BOOL Jugem::TryCreateModelsOrLocateTexture() {
     NNSG3dResFileHeader *cloudModelFile = FindSlotFileData(FILE_ENEMY_JUGEM_CLOUD_NSBMD);
     NNSG3dResFileHeader *cloudAnimationFile = FindSlotFileData(FILE_ENEMY_JUGEM_CLOUD_NSBCA);
     if (mJugemCloudAndBodyNsbmdAndNsbca[0].TryInitModelAndAnm(cloudModelFile, cloudAnimationFile, 0, 0, 0) == 0) {

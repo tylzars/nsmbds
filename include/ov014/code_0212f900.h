@@ -20,7 +20,7 @@ public:
     virtual ~Kuribo() {}
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
-    virtual s32 TryCreateModelsOrLocateTexture();
+    virtual BOOL TryCreateModelsOrLocateTexture();
     virtual BOOL AdvanceNormalState();
     BOOL AdvanceDefeatFinish(s32 a);
     BOOL AdvanceDefeatFog(s32 a);

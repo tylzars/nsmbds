@@ -28,7 +28,7 @@ BOOL LoadPukupukuFiles() {
     return TRUE;
 }
 
-s32 SurfaceJumper::TryCreateModelsOrLocateTexture() {
+BOOL SurfaceJumper::TryCreateModelsOrLocateTexture() {
     NNSG3dResFileHeader *pukupukuNsbmd = FindSlotFileData(FILE_ENEMY_PUKUPUKU_NSBMD);
     NNSG3dResFileHeader *pukupukuNsbca = FindSlotFileData(FILE_ENEMY_PUKUPUKU_NSBCA);
     return mPukupukuNsbmdAndNsbca.TryInitModelAndAnm(pukupukuNsbmd, pukupukuNsbca, 0, 0, 0) != 0;

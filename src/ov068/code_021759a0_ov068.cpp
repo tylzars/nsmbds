@@ -451,7 +451,7 @@ BOOL LoadMetBodyMetShellNsbmdAndMetNsbca(void) {
     return TRUE;
 }
 
-s32 Met::TryCreateModelsOrLocateTexture() {
+BOOL Met::TryCreateModelsOrLocateTexture() {
     if (mMetBodyNsbmdAndMetNsbca.TryInitModelAndAnm(FindSlotFileData(FILE_ENEMY_MET_BODY_NSBMD),
                                                     FindSlotFileData(FILE_ENEMY_MET_NSBCA), 0, 0, 0) == 0) {
         return FALSE;

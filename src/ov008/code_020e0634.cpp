@@ -45,12 +45,12 @@ static inline StaffrollVoidFn GetStaffrollAdvanceInitialState();
 static inline EndKpBoolFn GetEndKpStartFirstAnimationOnce();
 static inline StaffrollBoolFn GetStaffrollInitModelTexture();
 
-s32 StaffrollAndEnd::TryCreateModelsOrLocateTexture() {
+BOOL StaffrollAndEnd::TryCreateModelsOrLocateTexture() {
     if (mStaffroll.TryInitModelsAndAnimations() == 0) {
-        return 0;
+        return FALSE;
     }
     if (mEndKpjr.TryInitModelAndAnmEntries() == 0) {
-        return 0;
+        return FALSE;
     }
     return mEndKp.TryInitModelAndAnmEntries() != 0;
 }

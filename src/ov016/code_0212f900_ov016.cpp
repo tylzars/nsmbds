@@ -1458,16 +1458,16 @@ BOOL SandWorm::AdvanceDefeatFinish() {
     return TRUE;
 }
 
-s32 SandWorm::TryCreateModelsOrLocateTexture() {
+BOOL SandWorm::TryCreateModelsOrLocateTexture() {
     NNSG3dResFileHeader *modelFileData = FindSlotFileData(FILE_ENEMY_SAND_WORM_NSBMD);
     NNSG3dResFileHeader *animationFileData = FindSlotFileData(FILE_ENEMY_SAND_WORM_NSBCA);
     if (!mModel.TryInitModelAndAnm(modelFileData, animationFileData, 0, 0, 0)) {
-        return 0;
+        return FALSE;
     }
     void *secondAnimationFileData = FindSlotFileData(FILE_ENEMY_SAND_WORM_NSBVA);
     if (!((AnimationHolder *) &mSandWormNsbva)
              ->InitAnimationObject(&mModel.mRenderObject, secondAnimationFileData, 0, 0)) {
-        return 0;
+        return FALSE;
     }
     NNSG3dResFileHeader *groundModelFileData = FindSlotFileData(FILE_ENEMY_I_SANDOBOSSJIMEN_NSBMD);
     return mGroundModel.InitModelRenderObject(groundModelFileData, 0, 0) != 0;

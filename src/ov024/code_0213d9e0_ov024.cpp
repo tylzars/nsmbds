@@ -224,7 +224,7 @@ BOOL Dossun::AdvanceRiseState() {
     return TRUE;
 }
 
-s32 Dossun::TryCreateModelsOrLocateTexture() {
+BOOL Dossun::TryCreateModelsOrLocateTexture() {
     NNSG3dResFileHeader *modelFileData = FindSlotFileData(FILE_ENEMY_DOSSUN_NSBMD);
     if (mModel.InitModelRenderObject(modelFileData, 0, 0) == 0) {
         return FALSE;

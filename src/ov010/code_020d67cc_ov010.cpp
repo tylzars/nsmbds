@@ -194,7 +194,7 @@ BOOL LoadEvfTcloud1BNsbtx(void) {
 
 ScrollingQuadGrid::ScrollingQuadGrid() {}
 
-s32 ScrollingQuadGrid::TryCreateModelsOrLocateTexture() {
+BOOL ScrollingQuadGrid::TryCreateModelsOrLocateTexture() {
     NNSG3dResFileHeader *textureFile;
     switch (mKindNumber) {
         case PROCESS_KIND_QUAD_GRID_HAZE:
@@ -241,18 +241,18 @@ s32 ScrollingQuadGrid::TryCreateModelsOrLocateTexture() {
             break;
     }
     if (textureFile == NULL) {
-        return 0;
+        return FALSE;
     }
     NNSG3dResTex *textureBlock = NNS_G3dGetTex(textureFile);
     if (textureBlock == NULL) {
-        return 0;
+        return FALSE;
     }
     TryReadTextureImageParam(textureBlock, 0, (u32 *) &mTexImageParam);
     TryReadTexturePaletteBase(textureBlock, 0, (u32 *) &mTexPlttBase);
     mTexImageParam &= ~0xf0000;
     mTexImageParam |= 0x20000;
     mTexImageParam |= 0x10000;
-    return 1;
+    return TRUE;
 }
 
 void ScrollingQuadGrid::SetWaveParams(u32 initWord) {

@@ -52,14 +52,14 @@ BOOL LoadFlyingBlockFiles(void) {
     return TRUE;
 }
 
-s32 FlyingBlock::TryCreateModelsOrLocateTexture() {
+BOOL FlyingBlock::TryCreateModelsOrLocateTexture() {
     NNSG3dResFileHeader *pataBlockNsbmd = FindSlotFileData(FILE_ENEMY_PATA_BLOCK_NSBMD);
     NNSG3dResFileHeader *pataBlockNsbca = FindSlotFileData(FILE_ENEMY_PATA_BLOCK_NSBCA);
     if (mPataBlockNsbmdAndNsbca.TryInitModelAndAnm(pataBlockNsbmd, pataBlockNsbca, 0, 0, 0) == 0) {
-        return 0;
+        return FALSE;
     }
     if (mIHatenaNormalNsbmd.InitModelRenderObject(FindSlotFileData(FILE_ENEMY_I_HATENA_NORMAL_NSBMD), 0, 0) == 0) {
-        return 0;
+        return FALSE;
     }
     return mIHatenaBlockNsbmd.InitModelRenderObject(FindSlotFileData(0xc50b0528), 0, 0) != 0;
 }

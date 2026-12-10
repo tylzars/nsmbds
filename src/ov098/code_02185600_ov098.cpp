@@ -283,7 +283,7 @@ BOOL UnkStruct_021894a8::AdvanceEndWhenCurveFinished() {
     return TRUE;
 }
 
-s32 UnkStruct_021894a8::TryCreateModelsOrLocateTexture() {
+BOOL UnkStruct_021894a8::TryCreateModelsOrLocateTexture() {
     if (mModel.InitModelRenderObject(FindSlotFileData(FILE_ENEMY_I_HATENA_NORMAL_NSBMD), 0, 0) == 0) {
         return FALSE;
     }

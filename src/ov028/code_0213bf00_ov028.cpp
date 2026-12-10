@@ -1904,7 +1904,7 @@ void KoopaJr::SetRenderObjectCallback(NNSG3dSbcCallBackFunc renderCallback) {
     mModel.SetRenderObjectCallback(renderCallback, 0, 6, 2);
 }
 
-s32 KoopaJr::TryCreateModelsOrLocateTexture() {
+BOOL KoopaJr::TryCreateModelsOrLocateTexture() {
     NNSG3dResFileHeader *nsbmdData = FindSlotFileData(FILE_ENEMY_KOOPA_JR_NSBMD);
     NNSG3dResFileHeader *nsbcaData = FindSlotFileData(FILE_ENEMY_KOOPAJR_NSBCA);
     if (mModel.TryInitModelAndAnm(nsbmdData, nsbcaData, 0, 0, 0) == 0) {

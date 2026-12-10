@@ -58,7 +58,7 @@ BOOL LoadVPakkunFiles(void) {
     return TRUE;
 }
 
-s32 VPakkun::TryCreateModelsOrLocateTexture() {
+BOOL VPakkun::TryCreateModelsOrLocateTexture() {
     NNSG3dResFileHeader *modelFileData = FindSlotFileData(0xc71205f1);
     NNSG3dResFileHeader *animationFileData = FindSlotFileData(0xc71105f0);
     return mVPakkunNsbmdAndNsbca.TryInitModelAndAnm(modelFileData, animationFileData, 0, 0, 0) != 0;

@@ -394,7 +394,7 @@ BOOL LoadWYouganNsbmdAndObjVramFiles(void) {
     return TRUE;
 }
 
-s32 WYougan::TryCreateModelsOrLocateTexture() {
+BOOL WYougan::TryCreateModelsOrLocateTexture() {
     return mWYouganNsbmd.InitModelRenderObject(FindSlotFileData(FILE_ENEMY_W_YOUGAN_NSBMD), 0, 0) != 0;
 }
 

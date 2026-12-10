@@ -70,7 +70,7 @@ static inline MominokiFn func_ov116_0218f0e0_inline() {
     return &Mominoki::AdvanceNoYukiState;
 }
 
-s32 Mominoki::TryCreateModelsOrLocateTexture() {
+BOOL Mominoki::TryCreateModelsOrLocateTexture() {
     if (mModels[0].InitModelRenderObject(FindSlotFileData(FILE_ENEMY_I_MOMINOKI_YUKI2_NSBMD), 0, 0) == 0) {
         return FALSE;
     }

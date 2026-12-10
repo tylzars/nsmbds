@@ -44,7 +44,7 @@ GrowingPartQuadBar::GrowingPartQuadBar() {
 
 GrowingPartQuadBar::~GrowingPartQuadBar() {}
 
-s32 GrowingPartQuadBar::TryCreateModelsOrLocateTexture() {
+BOOL GrowingPartQuadBar::TryCreateModelsOrLocateTexture() {
     return TryFillPartQuadBarTextureParams(mPartQuadBar.mTextureParams);
 }
 

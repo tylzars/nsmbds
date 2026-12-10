@@ -434,7 +434,7 @@ void ThrowingBros::SetRenderObjectCallback(NNSG3dSbcCallBackFunc renderHandler) 
     mModel.SetRenderObjectCallback(renderHandler, 0, 6, 2);
 }
 
-s32 ThrowingBros::TryCreateModelsOrLocateTexture() {
+BOOL ThrowingBros::TryCreateModelsOrLocateTexture() {
     NNSG3dResFileHeader *modelFile = FindSlotFileData(FILE_ENEMY_HAMMER_BROS_NSBMD);
     NNSG3dResFileHeader *animationFile = FindSlotFileData(FILE_ENEMY_HAMMER_BROS_NSBCA);
     if (mModel.TryInitModelAndAnm(modelFile, animationFile, 0, 0, 0) == 0) {

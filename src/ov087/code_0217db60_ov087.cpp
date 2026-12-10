@@ -40,7 +40,7 @@ s32 WMaruta::TryInitOnCreate() {
     return TRUE;
 }
 
-s32 WMaruta::TryCreateModelsOrLocateTexture() {
+BOOL WMaruta::TryCreateModelsOrLocateTexture() {
     return mWMarutaNsbmd.InitModelRenderObject(FindSlotFileData(FILE_ENEMY_W_MARUTA_NSBMD), 0, 0) != 0;
 }
 

@@ -18,7 +18,7 @@ public:
     virtual ~Basabasa() {}
     virtual s32 TryInitOnCreate();
     virtual s32 DrawObject();
-    virtual s32 TryCreateModelsOrLocateTexture();
+    virtual BOOL TryCreateModelsOrLocateTexture();
     virtual BOOL AdvanceNormalState();
     virtual void ReactToStomp();
     virtual void ResolveContactWithPlayer(Collider *a, ReactiveObject *b);

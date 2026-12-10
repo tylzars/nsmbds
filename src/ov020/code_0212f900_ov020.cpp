@@ -48,7 +48,7 @@ BOOL LoadDamagingEdgeMoverFiles() {
     return TRUE;
 }
 
-s32 DamagingEdgeMover::TryCreateModelsOrLocateTexture() {
+BOOL DamagingEdgeMover::TryCreateModelsOrLocateTexture() {
     return mNinePartTextureParts->TryLocateAllNinePartQuadTexture();
 }
 

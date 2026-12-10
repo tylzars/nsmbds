@@ -1547,22 +1547,22 @@ BOOL ContentObject::AdvanceFlyUntilPlayerContact() {
     return 1;
 }
 
-s32 ContentObject::TryCreateModelsOrLocateTexture() {
+BOOL ContentObject::TryCreateModelsOrLocateTexture() {
     if (mMode == 10) {
         if (!mModelRender.InitModelRenderObject(FindSlotFileData(0xc50b0528), 0, 0)) {
-            return 0;
+            return FALSE;
         }
     } else {
         NNSG3dResFileHeader *modelHeader = FindSlotFileData(0xc52f05a2);
         NNSG3dResFileHeader *secondFile = FindSlotFileData(0xc52e05a1);
         if (!mModelAndAnimation.TryInitModelAndAnm(modelHeader, secondFile, 0, 0, 0)) {
-            return 0;
+            return FALSE;
         }
         if (!mModelRender.InitModelRenderObject(FindSlotFileData(0xc50b0528), 0, 0)) {
-            return 0;
+            return FALSE;
         }
     }
-    return 1;
+    return TRUE;
 }
 
 void ContentObject::InitChildKind() {

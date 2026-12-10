@@ -39,7 +39,7 @@ void ResetTitleSLogo(SLogo *logo) {
     logo->SetState(S_LOGO_STATE_START_BLEND_ALPHA_ON_CREATOR_STATE);
 }
 
-s32 SLogo::TryCreateModelsOrLocateTexture() {
+BOOL SLogo::TryCreateModelsOrLocateTexture() {
     void *modelFileData = FindSlotFileData(FILE_ENEMY_S_LOGO_NSBMD);
     return mSLogoNsbmd.InitModelRenderObject((NNSG3dResFileHeader *) modelFileData, 0, 0) != 0;
 }

@@ -48,7 +48,7 @@ BOOL LoadMHoleNsbmd(void) {
     return TRUE;
 }
 
-s32 MHole::TryCreateModelsOrLocateTexture() {
+BOOL MHole::TryCreateModelsOrLocateTexture() {
     return mModel.InitModelRenderObject(FindSlotFileData(FILE_ENEMY_M_HOLE_NSBMD), 0, 0) != 0;
 }
 

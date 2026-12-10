@@ -78,7 +78,7 @@ static inline s32 func_v20_inline(s32 a, s32 b) {
     return ((s64) a * b + 0x800) >> 12;
 }
 
-s32 SaggingRope::TryCreateModelsOrLocateTexture() {
+BOOL SaggingRope::TryCreateModelsOrLocateTexture() {
     if (mRopeEndNsbmd.InitModelRenderObject(FindSlotFileData(FILE_ENEMY_ROPE_END_NSBMD), 0, 0) == 0) {
         return FALSE;
     }

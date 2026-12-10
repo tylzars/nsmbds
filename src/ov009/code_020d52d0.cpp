@@ -73,7 +73,7 @@ void ResetTitleKoopajr(TitleKoopajr *koopajr) {
     koopajr->SetState(TITLE_KOOPAJR_STATE_HOLD_THEN_START_FIRST_ANIMATION);
 }
 
-s32 TitleKoopajr::TryCreateModelsOrLocateTexture() {
+BOOL TitleKoopajr::TryCreateModelsOrLocateTexture() {
     NNSG3dResFileHeader *modelFile = FindSlotFileData(FILE_ENEMY_KOOPAJR_DEMO_NSBMD);
     NNSG3dResFileHeader *animationFile = FindSlotFileData(FILE_ENEMY_KOOPAJR_TTL_NSBCA);
     return mKoopajrDemoNsbmdAndKoopajrTtlNsbca.TryInitModelAndAnm(modelFile, animationFile, 0, 0, 0) != 0;

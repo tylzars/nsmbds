@@ -364,7 +364,7 @@ BOOL KaitenWaku::AdvanceFlip() {
     return TRUE;
 }
 
-s32 KaitenWaku::TryCreateModelsOrLocateTexture() {
+BOOL KaitenWaku::TryCreateModelsOrLocateTexture() {
     if (mIsStripKind == 0) {
         if (mIWakuSNsbmd.InitModelRenderObject(FindSlotFileData(FILE_ENEMY_I_WAKU_S_NSBMD), 0, 0) == 0) {
             return FALSE;

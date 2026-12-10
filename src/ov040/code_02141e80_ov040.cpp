@@ -30,11 +30,11 @@ BOOL LoadKoopaJrDemoAndPeachFiles(void) {
     return TRUE;
 }
 
-s32 UnkStruct_02146734::TryCreateModelsOrLocateTexture() {
+BOOL UnkStruct_02146734::TryCreateModelsOrLocateTexture() {
     NNSG3dResFileHeader *modelFile = FindSlotFileData(FILE_ENEMY_KOOPAJR_DEMO_NSBMD);
     NNSG3dResFileHeader *animationFile = FindSlotFileData(FILE_ENEMY_KOOPAJR_DEMO_NSBCA);
     if (mModel.TryInitModelAndAnm(modelFile, animationFile, 0, 0, 0) == 0) {
-        return 0;
+        return FALSE;
     }
     void *visibilityFile = FindSlotFileData(FILE_ENEMY_KOOPAJR_DEMO_NSBVA);
     return ((AnimationHolder *) &mVisibilityAnimation)

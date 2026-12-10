@@ -85,7 +85,7 @@ public:
     virtual void NotifyEndRequested();
     virtual s32 TryCreateFittedHeap(u32 a, Heap *b);
     virtual s32 TryCreateExactHeap(u32 a, Heap *b);
-    virtual s32 TryCreateModelsOrLocateTexture();
+    virtual BOOL TryCreateModelsOrLocateTexture();
     virtual ~Process() = 0;
     s32 IsAnyChildCreating();
     s32 RunDeletePass();

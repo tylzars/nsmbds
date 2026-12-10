@@ -52,11 +52,11 @@ BOOL LoadKabochanFilesAndTexPlttBase(void) {
     return TRUE;
 }
 
-s32 Kabochan::TryCreateModelsOrLocateTexture() {
+BOOL Kabochan::TryCreateModelsOrLocateTexture() {
     NNSG3dResFileHeader *nsbmdData = FindSlotFileData(FILE_ENEMY_KABOCHAN_NSBMD);
     NNSG3dResFileHeader *nsbcaData = FindSlotFileData(FILE_ENEMY_KABOCHAN_NSBCA);
     if (mKabochanNsbmdAndNsbca.TryInitModelAndAnm(nsbmdData, nsbcaData, 0, 0, 0) == 0) {
-        return 0;
+        return FALSE;
     }
     void *nsbtpData = FindSlotFileData(FILE_ENEMY_KABOCHAN_NSBTP);
     return ((AnimationHolder *) &mKabochanNsbtp)

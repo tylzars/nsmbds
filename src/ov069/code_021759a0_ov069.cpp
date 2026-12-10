@@ -895,7 +895,7 @@ BOOL Gorem::AdvanceDefeatedFlightState() {
     return TRUE;
 }
 
-s32 Gorem::TryCreateModelsOrLocateTexture() {
+BOOL Gorem::TryCreateModelsOrLocateTexture() {
     NNSG3dResFileHeader *nsbmdData = FindSlotFileData(FILE_ENEMY_GOREM_BODY_NSBMD);
     NNSG3dResFileHeader *nsbcaData = FindSlotFileData(FILE_ENEMY_GOREM_NSBCA);
     if (mModel.TryInitModelAndAnm(nsbmdData, nsbcaData, 0, 0, 0) == 0) {

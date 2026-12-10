@@ -69,7 +69,7 @@ public:
     virtual s32 AdvanceOnExecute();
     virtual s32 DrawObject();
     virtual void NotifyEndRequested();
-    virtual s32 TryCreateModelsOrLocateTexture();
+    virtual BOOL TryCreateModelsOrLocateTexture();
     void DrawWindow(s32 a);
     void ApplyPathAlphaAndPolygonId(NNSG3dRS *a);
     void UpdateRevealObjects();

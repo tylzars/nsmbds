@@ -41,7 +41,7 @@ ITekkyu::ITekkyu() {
 
 ITekkyu::~ITekkyu() {}
 
-s32 ITekkyu::TryCreateModelsOrLocateTexture() {
+BOOL ITekkyu::TryCreateModelsOrLocateTexture() {
     return mITekkyuNsbmdAndNsbca.TryInitModelAndAnm(FindSlotFileData(FILE_ENEMY_I_TEKKYU_NSBMD),
                                                     FindSlotFileData(FILE_ENEMY_I_TEKKYU_NSBCA), 0, 0, 0) != 0;
 }

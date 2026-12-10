@@ -101,7 +101,7 @@ BOOL Firebar1::AdvanceBarRotation() {
     return TRUE;
 }
 
-s32 Firebar1::TryCreateModelsOrLocateTexture() {
+BOOL Firebar1::TryCreateModelsOrLocateTexture() {
     NNSG3dResFileHeader *modelFileData = FindSlotFileData(FILE_ENEMY_FIREBAR1_NSBMD);
     if (mFirebar1Nsbmd.InitModelRenderObject(modelFileData, 0, 0) == 0) {
         return FALSE;

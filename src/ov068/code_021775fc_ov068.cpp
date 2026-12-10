@@ -85,7 +85,7 @@ const ColliderParams data_ov068_0217906c = {0x0, 0x8000, 0x6000, 0x6000, 0x4,
                                             0x0, 0x93,   0xfffc, 0x0,    ResolveEnemyOrPlayerContact};
 const s32 data_ov068_02178fe8[2] = {0x400, -0x400};
 
-s32 TogeMetBody::TryCreateModelsOrLocateTexture() {
+BOOL TogeMetBody::TryCreateModelsOrLocateTexture() {
     if (mTogeMetBodyNsbmdAndMetNsbca.TryInitModelAndAnm(FindSlotFileData(FILE_ENEMY_TOGE_MET_BODY_NSBMD),
                                                         FindSlotFileData(FILE_ENEMY_MET_NSBCA), 0, 0, 0) == 0) {
         return FALSE;

@@ -25,11 +25,11 @@ BOOL LoadIronBallNsbmd(void) {
     return TRUE;
 }
 
-s32 IronBall::TryCreateModelsOrLocateTexture() {
+BOOL IronBall::TryCreateModelsOrLocateTexture() {
     if (!mIronBallNsbmd.InitModelRenderObject(FindSlotFileData(FILE_ENEMY_IRON_BALL_NSBMD), 0, 0)) {
-        return 0;
+        return FALSE;
     }
-    return 1;
+    return TRUE;
 }
 
 BOOL IronBall::SetCurrentFunc(Unk0218dfbcFn newFunc) {

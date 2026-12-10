@@ -654,18 +654,18 @@ BOOL BalloonTeresa::AdvanceGrowWhileApproaching() {
     return TRUE;
 }
 
-s32 BalloonTeresa::TryCreateModelsOrLocateTexture() {
+BOOL BalloonTeresa::TryCreateModelsOrLocateTexture() {
     NNSG3dResFileHeader *nsbmdFileData = FindSlotFileData(FILE_ENEMY_BALLOON_TERESA_NSBMD);
     NNSG3dResFileHeader *nsbcaFileData = FindSlotFileData(FILE_ENEMY_BALLOON_TERESA_NSBCA);
     if (mModel.TryInitModelAndAnm(nsbmdFileData, nsbcaFileData, 0, 0, 0) == 0) {
-        return 0;
+        return FALSE;
     }
     void *nsbtpFileData = FindSlotFileData(FILE_ENEMY_BALLOON_TERESA_NSBTP);
     if (mBalloonTeresaNsbtp.InitAnimationObjectAndCounter(&mModel.mRenderObject, nsbtpFileData, 0,
                                                           mModel.mTextureResource)) {
-        return 1;
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
 s32 BalloonTeresa::TryInitOnCreate() {

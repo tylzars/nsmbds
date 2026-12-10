@@ -427,7 +427,7 @@ void HammerBros::SetRenderObjectCallback(NNSG3dSbcCallBackFunc renderCallback) {
     mModel.SetRenderObjectCallback(renderCallback, 0, 6, 2);
 }
 
-s32 HammerBros::TryCreateModelsOrLocateTexture() {
+BOOL HammerBros::TryCreateModelsOrLocateTexture() {
     NNSG3dResFileHeader *nsbmdData = FindSlotFileData(FILE_ENEMY_HAMMER_BROS_NSBMD);
     NNSG3dResFileHeader *nsbcaData = FindSlotFileData(FILE_ENEMY_HAMMER_BROS_NSBCA);
     if (mModel.TryInitModelAndAnm(nsbmdData, nsbcaData, 0, 0, 0) == 0) {

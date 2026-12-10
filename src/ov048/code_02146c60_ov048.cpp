@@ -20,9 +20,9 @@ BOOL LoadWRiftFiles(void) {
     return TRUE;
 }
 
-s32 WRift::TryCreateModelsOrLocateTexture() {
+BOOL WRift::TryCreateModelsOrLocateTexture() {
     if (mModels[0].InitModelRenderObject(FindSlotFileData(FILE_ENEMY_W_KUSARI_NSBMD), 0, 0) == 0) {
-        return 0;
+        return FALSE;
     }
     return mModels[1].InitModelRenderObject(FindSlotFileData(FILE_ENEMY_W_RIFT_NSBMD), 0, 0) != 0;
 }

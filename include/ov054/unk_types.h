@@ -102,7 +102,7 @@ public:
     HammerBros() {}
     virtual ~HammerBros();
     virtual s32 TryInitOnCreate();
-    virtual s32 TryCreateModelsOrLocateTexture();
+    virtual BOOL TryCreateModelsOrLocateTexture();
     virtual BOOL AdvanceNormalState();
     virtual s32 ReactToHazard();
     virtual void ReactToEnemyContact();
@@ -642,7 +642,7 @@ public:
     virtual s32 Release();
     virtual s32 DrawObject();
     virtual void NotifyEndRequested();
-    virtual s32 TryCreateModelsOrLocateTexture();
+    virtual BOOL TryCreateModelsOrLocateTexture();
     virtual BOOL AdvanceNormalState();
     virtual BOOL TryClaimContactFromPlayer(Collider *a, Collider *b);
     virtual void ResolveContactWithPlayer(Collider *a, ReactiveObject *b);
@@ -704,7 +704,7 @@ public:
     virtual s32 Release();
     virtual s32 DrawObject();
     virtual void NotifyEndRequested();
-    virtual s32 TryCreateModelsOrLocateTexture();
+    virtual BOOL TryCreateModelsOrLocateTexture();
     virtual BOOL AdvanceNormalState();
     virtual BOOL IsOutsideView();
     BOOL IsFarFromPlayer();
@@ -786,7 +786,7 @@ public:
     virtual s32 Release();
     virtual s32 DrawObject();
     virtual void NotifyEndRequested();
-    virtual s32 TryCreateModelsOrLocateTexture();
+    virtual BOOL TryCreateModelsOrLocateTexture();
     virtual BOOL AdvanceNormalState();
     BOOL IsPlayerOnOtherSide();
 
@@ -803,7 +803,7 @@ public:
     virtual s32 TryInitOnCreate();
     virtual s32 AdvanceOnExecute();
     virtual s32 DrawObject();
-    virtual s32 TryCreateModelsOrLocateTexture();
+    virtual BOOL TryCreateModelsOrLocateTexture();
     virtual ~EfWater();
 
     /* 120 */ ModelRenderAnimation mEfWaterNsbmdAndNsbca;
@@ -821,7 +821,7 @@ public:
     virtual s32 Release();
     virtual s32 DrawObject();
     virtual void NotifyEndRequested();
-    virtual s32 TryCreateModelsOrLocateTexture();
+    virtual BOOL TryCreateModelsOrLocateTexture();
     virtual BOOL AdvanceNormalState();
     virtual BOOL IsOutsideView();
     virtual s32 ReactToHazard();
@@ -883,7 +883,7 @@ public:
     virtual s32 TryInitOnCreate();
     virtual s32 TryPassExecuteGate();
     virtual s32 DrawObject();
-    virtual s32 TryCreateModelsOrLocateTexture();
+    virtual BOOL TryCreateModelsOrLocateTexture();
     virtual BOOL AdvanceNormalState();
     void AdvanceMoveClampedToView();
     BOOL TryInitQuad();

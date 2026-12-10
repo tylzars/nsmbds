@@ -1460,7 +1460,7 @@ BOOL ThunderJugem::AdvanceDefeat() {
     return TRUE;
 }
 
-s32 ThunderJugem::TryCreateModelsOrLocateTexture() {
+BOOL ThunderJugem::TryCreateModelsOrLocateTexture() {
     NNSG3dResFileHeader *modelFileData = FindSlotFileData(FILE_ENEMY_THUNDER_JUGEM_NSBMD);
     NNSG3dResFileHeader *animationFileData = FindSlotFileData(FILE_ENEMY_THUNDER_JUGEM_NSBCA);
     return mModel.TryInitModelAndAnm(modelFileData, animationFileData, 0, 0, 0) != 0;

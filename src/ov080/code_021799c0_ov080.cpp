@@ -850,7 +850,7 @@ BOOL Gasagoso::AdvanceSoundStartedFlightState() {
     return TRUE;
 }
 
-s32 Gasagoso::TryCreateModelsOrLocateTexture() {
+BOOL Gasagoso::TryCreateModelsOrLocateTexture() {
     NNSG3dResFileHeader *modelFileData = FindSlotFileData(FILE_ENEMY_GASAGOSO_NSBMD);
     NNSG3dResFileHeader *animFileData = FindSlotFileData(FILE_ENEMY_GASAGOSO_NSBCA);
     if (mModel.TryInitModelAndAnm(modelFileData, animFileData, 0, 0, 0) != 0) {

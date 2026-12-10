@@ -28,7 +28,7 @@ public:
     virtual s32 Release();
     virtual s32 TryPassExecuteGate();
     virtual void ProcessExecuteResult(s32 a);
-    virtual s32 TryCreateModelsOrLocateTexture();
+    virtual BOOL TryCreateModelsOrLocateTexture();
     virtual BOOL AdvanceNormalState();
     virtual void ReactToPlayerAttack();
     virtual void ReactToStomp();

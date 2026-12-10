@@ -58,7 +58,7 @@ BOOL LoadWNegiFiles(void) {
     return TRUE;
 }
 
-s32 WNegi::TryCreateModelsOrLocateTexture() {
+BOOL WNegi::TryCreateModelsOrLocateTexture() {
     if (mWNegiNsbmd.InitModelRenderObject(FindSlotFileData(FILE_ENEMY_W_NEGI_NSBMD), 0, 0) == 0) {
         return FALSE;
     }

@@ -170,21 +170,21 @@ s32 ScriptedCursor::TryInitOnCreate() {
     return 1;
 }
 
-s32 ScriptedCursor::TryCreateModelsOrLocateTexture() {
+BOOL ScriptedCursor::TryCreateModelsOrLocateTexture() {
     Unk020daaacA creationParams = *(Unk020daaacA *) &mCreationParam;
     s32 worldIndex = gSaveCache.mWorldIndex;
     mFilePairIndex = (creationParams.mUnk_00 >> 28) & 1;
     NNSG3dResFileHeader *cursorModelFile = FindSlotFileData(gCursorFilePairs[mFilePairIndex].mModelFileId);
     NNSG3dResFileHeader *cursorAnimationFile = FindSlotFileData(gCursorFilePairs[mFilePairIndex].mAnimationFileId);
     if (mCursorModel.TryInitModelAndAnm(cursorModelFile, cursorAnimationFile, 0, 0, 0) == 0) {
-        return 0;
+        return FALSE;
     }
     NNSG3dResFileHeader *playerCursorModelFile = FindSlotFileData(FILE_MAP_PLAYER_CURSOR_NSBMD);
     NNSG3dResFileHeader *playerCursorMoveFile = FindSlotFileData(GetWorldFileId(worldIndex, 1));
     if (mPlayerCursorNsbmdAndMoveNsbca.TryInitModelAndAnm(playerCursorModelFile, playerCursorMoveFile, 0, 0, 0) != 0) {
-        return 1;
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
 s32 ScriptedCursor::Release() {

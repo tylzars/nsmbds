@@ -46,7 +46,7 @@ BOOL LoadShiftingLiftFiles(void) {
     return TRUE;
 }
 
-s32 ShiftingLift::TryCreateModelsOrLocateTexture() {
+BOOL ShiftingLift::TryCreateModelsOrLocateTexture() {
     return mDrawer.mTextureHolder.TryLocateBLiftTexture();
 }
 

@@ -739,39 +739,39 @@ BOOL LoadThirdKindFiles() {
     return TRUE;
 }
 
-s32 KoopaNew::TryCreateModelsOrLocateTexture() {
+BOOL KoopaNew::TryCreateModelsOrLocateTexture() {
     s32 kind = mKind;
     if (kind == 0) {
         NNSG3dResFileHeader *modelFile = FindSlotFileData(FILE_ENEMY_KOOPA_NEW_NSBMD);
         NNSG3dResFileHeader *pairFile = FindSlotFileData(FILE_ENEMY_KOOPA_NEW_NSBCA);
         if (mBodyModel.TryInitModelAndAnmEntries(modelFile, pairFile, 0, 0, 0) == 0) {
-            return 0;
+            return FALSE;
         }
         modelFile = FindSlotFileData(FILE_ENEMY_BONEKOOPA_NSBMD);
         pairFile = FindSlotFileData(FILE_ENEMY_BONEKOOPA2_NSBCA);
         if (mSecondModel.TryInitModelAndAnm(modelFile, pairFile, 0, 0, 0) == 0) {
-            return 0;
+            return FALSE;
         }
     } else if (kind == 1) {
         NNSG3dResFileHeader *modelFile = FindSlotFileData(FILE_ENEMY_BONEKOOPA_NSBMD);
         NNSG3dResFileHeader *pairFile = FindSlotFileData(FILE_ENEMY_BONEKOOPA_NSBCA);
         if (mBodyModel.TryInitModelAndAnmEntries(modelFile, pairFile, 0, 0, 0) == 0) {
-            return 0;
+            return FALSE;
         }
         PieceModelFileIdTable fileIds = gPieceModelFileIds;
         for (s32 i = 0; i < 6; i++) {
             if (mPieceModels[i].InitModelRenderObject(FindSlotFileData(fileIds.mPieceModelFileIds[i]), 0, 0) == 0) {
-                return 0;
+                return FALSE;
             }
         }
     } else if (kind == 2) {
         NNSG3dResFileHeader *modelFile = FindSlotFileData(FILE_ENEMY_KOOPA_NEW_NSBMD);
         NNSG3dResFileHeader *pairFile = FindSlotFileData(FILE_ENEMY_KOOPA_NEW_NSBCA);
         if (mBodyModel.TryInitModelAndAnmEntries(modelFile, pairFile, 0, 0, 0) == 0) {
-            return 0;
+            return FALSE;
         }
     }
-    return 1;
+    return TRUE;
 }
 
 BOOL KoopaNew::TryClaimContactFromPlayer(Collider *collider, Collider *otherCollider) {

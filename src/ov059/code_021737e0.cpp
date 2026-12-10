@@ -22,7 +22,7 @@ BOOL LoadObjBellowsNsbmd(void) {
     return TRUE;
 }
 
-s32 ObjBellows::TryCreateModelsOrLocateTexture() {
+BOOL ObjBellows::TryCreateModelsOrLocateTexture() {
     return mObjBellowsNsbmd.InitModelRenderObject(FindSlotFileData(FILE_ENEMY_OBJ_BELLOWS_NSBMD), 0, 0) != 0;
 }
 

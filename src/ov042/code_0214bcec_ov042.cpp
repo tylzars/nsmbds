@@ -187,13 +187,13 @@ BOOL LoadBombheiFiles() {
     return TRUE;
 }
 
-s32 Bombhei::TryCreateModelsOrLocateTexture() {
+BOOL Bombhei::TryCreateModelsOrLocateTexture() {
     NNSG3dResFileHeader *modelFile = FindSlotFileData(0xc70904d1);
     NNSG3dResFileHeader *animationFile = FindSlotFileData(0xc70804d0);
     if (mBombheiNsbmdAndNsbca.TryInitModelAndAnm(modelFile, animationFile, 0, 0, 0) != 0) {
-        return 1;
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
 BOOL Bombhei::SetCurrentFunc(BombheiFn newFunc, s32 handlerArg) {

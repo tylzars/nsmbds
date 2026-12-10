@@ -44,7 +44,7 @@ BOOL ThreePartHeightBand::LoadThreePartHeightBandFilesWrapper() {
     return TRUE;
 }
 
-s32 HeightBumpSurface::TryCreateModelsOrLocateTexture() {
+BOOL HeightBumpSurface::TryCreateModelsOrLocateTexture() {
     return mHeightBand.TryLocateAllTexture();
 }
 

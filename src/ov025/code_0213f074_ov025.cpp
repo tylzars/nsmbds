@@ -62,7 +62,7 @@ BOOL LoadGessoFiles(void) {
     return TRUE;
 }
 
-s32 Gesso::TryCreateModelsOrLocateTexture() {
+BOOL Gesso::TryCreateModelsOrLocateTexture() {
     for (s32 i = 0; i < mSegmentCount; i++) {
         NNSG3dResFileHeader *modelFile = FindSlotFileData(FILE_ENEMY_GESSO_NSBMD);
         NNSG3dResFileHeader *animationFile = FindSlotFileData(FILE_ENEMY_GESSO_NSBCA);

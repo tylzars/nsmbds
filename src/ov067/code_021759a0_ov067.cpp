@@ -282,7 +282,7 @@ BOOL BigPukupuku::func_ov067_02175cfc() {
     return TRUE;
 }
 
-s32 BigPukupuku::TryCreateModelsOrLocateTexture() {
+BOOL BigPukupuku::TryCreateModelsOrLocateTexture() {
     return mModel.TryInitModelAndAnm(FindSlotFileData(FILE_ENEMY_BIG_PUKUPUKU_NSBMD),
                                      FindSlotFileData(FILE_ENEMY_BIG_PUKUPUKU_NSBCA), 0, 0, 0) != 0;
 }

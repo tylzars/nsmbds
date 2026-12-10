@@ -31,7 +31,7 @@ BOOL LoadBakudanFiles(void) {
     return TRUE;
 }
 
-s32 Bakudan::TryCreateModelsOrLocateTexture() {
+BOOL Bakudan::TryCreateModelsOrLocateTexture() {
     NNSG3dResFileHeader *modelFileData = FindSlotFileData(FILE_ENEMY_BAKUDAN_NSBMD);
     NNSG3dResFileHeader *animationFileData = FindSlotFileData(FILE_ENEMY_BAKUDAN_NSBCA);
     if (mBakudanNsbmdAndNsbca.TryInitModelAndAnm(modelFileData, animationFileData, 0, 0, 0) == 0) {

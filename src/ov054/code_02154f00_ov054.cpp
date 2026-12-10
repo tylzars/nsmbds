@@ -379,7 +379,7 @@ void JumpStep::SetRenderObjectCallback(NNSG3dSbcCallBackFunc renderCallback) {
     mModel.SetRenderObjectCallback(renderCallback, 0, 6, 2);
 }
 
-s32 JumpStep::TryCreateModelsOrLocateTexture() {
+BOOL JumpStep::TryCreateModelsOrLocateTexture() {
     return mModel.InitModelRenderObject(FindSlotFileData(FILE_ENEMY_JUMP_STEP_NSBMD), 0, 0) != 0;
 }
 

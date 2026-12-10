@@ -265,7 +265,7 @@ void func_ov000_020a3114(void) {
     }
 }
 
-s32 CourseScene::TryCreateModelsOrLocateTexture() {
+BOOL CourseScene::TryCreateModelsOrLocateTexture() {
     return func_ov010_020e65b4() != 0;
 }
 

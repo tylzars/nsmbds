@@ -74,7 +74,7 @@ Process *CreateWTurntable(void) {
     return new WTurntable;
 }
 
-s32 WTurntable::TryCreateModelsOrLocateTexture() {
+BOOL WTurntable::TryCreateModelsOrLocateTexture() {
     NNSG3dResFileHeader *modelFileData = FindSlotFileData(FILE_ENEMY_W_TURNTABLE_NSBMD);
     return mWTurntableNsbmd.InitModelRenderObject(modelFileData, 0, 0) != 0;
 }

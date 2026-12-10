@@ -30,9 +30,9 @@ BOOL ObjRotCannon::LoadObjRotCannonFiles() {
 
 inline Vector::Vector() {}
 
-s32 ObjRotCannon::TryCreateModelsOrLocateTexture() {
+BOOL ObjRotCannon::TryCreateModelsOrLocateTexture() {
     if (mModels[0].InitModelRenderObject(FindSlotFileData(FILE_ENEMY_OBJ_ROT_CANNON_A_NSBMD), 0, 0) == 0) {
-        return 0;
+        return FALSE;
     }
     return mModels[1].InitModelRenderObject(FindSlotFileData(FILE_ENEMY_OBJ_ROT_CANNON_B_NSBMD), 0, 0) != 0;
 }

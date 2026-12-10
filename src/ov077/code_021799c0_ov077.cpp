@@ -902,7 +902,7 @@ BOOL Wakaba::AdvanceNormalState() {
     return TRUE;
 }
 
-s32 Wakaba::TryCreateModelsOrLocateTexture() {
+BOOL Wakaba::TryCreateModelsOrLocateTexture() {
     if (mModel.InitModelRenderObject(FindSlotFileData(FILE_ENEMY_WAKABA_NSBMD), 0, 0) == 0) {
         return FALSE;
     }

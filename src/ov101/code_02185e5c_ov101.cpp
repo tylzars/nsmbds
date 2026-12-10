@@ -63,7 +63,7 @@ Burner1x6::Burner1x6() {
 
 Burner1x6::~Burner1x6() {}
 
-s32 Burner1x6::TryCreateModelsOrLocateTexture() {
+BOOL Burner1x6::TryCreateModelsOrLocateTexture() {
     if (mBurner1x6RightNsbmd.InitModelRenderObject(FindSlotFileData(FILE_ENEMY_BURNER1X6_RIGHT_NSBMD), 0, 0) == 0) {
         return FALSE;
     }

@@ -81,7 +81,7 @@ BOOL LoadPakkunFiles(void) {
     return TRUE;
 }
 
-s32 Pakkun::TryCreateModelsOrLocateTexture() {
+BOOL Pakkun::TryCreateModelsOrLocateTexture() {
     NNSG3dResFileHeader *modelFileData = FindSlotFileData(FILE_ENEMY_PAKKUN_NSBMD);
     NNSG3dResFileHeader *animationFileData = FindSlotFileData(FILE_ENEMY_PAKKUN_NSBCA);
     return mPakkunNsbmdAndNsbca.TryInitModelAndAnm(modelFileData, animationFileData, 0, 0, 0) != 0;

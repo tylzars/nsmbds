@@ -223,14 +223,14 @@ BOOL LoadTogezoPaipoAndShellFiles(void) {
     return TRUE;
 }
 
-s32 Togezo::TryCreateModelsOrLocateTexture() {
+BOOL Togezo::TryCreateModelsOrLocateTexture() {
     if (mPaipoNsbmd.InitModelRenderObject(FindSlotFileData(0xc70c05b0), 0, 0) == 0) {
-        return 0;
+        return FALSE;
     }
     NNSG3dResFileHeader *togezoModel = FindSlotFileData(0xc70f05eb);
     NNSG3dResFileHeader *togezoAnimation = FindSlotFileData(0xc70e05ea);
     if (mTogezoNsbmdAndNsbca.TryInitModelAndAnm(togezoModel, togezoAnimation, 0, 0, 0) == 0) {
-        return 0;
+        return FALSE;
     }
     return mTogezoShellNsbmd.InitModelRenderObject(FindSlotFileData(0xc71005ec), 0, 0) != 0;
 }

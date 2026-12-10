@@ -208,7 +208,7 @@ void func_ov009_020d75ac(TitleCharacter *titleCharacter) {
     }
 }
 
-s32 TitleCharacter::TryCreateModelsOrLocateTexture() {
+BOOL TitleCharacter::TryCreateModelsOrLocateTexture() {
     return mModel.TryInitModel((u8) (mCreationParam & 1), 0);
 }
 

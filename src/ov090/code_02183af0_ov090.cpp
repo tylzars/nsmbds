@@ -227,7 +227,7 @@ BOOL LoadTiltingMushroomFiles(void) {
     return TRUE;
 }
 
-s32 TiltingMushroom::TryCreateModelsOrLocateTexture() {
+BOOL TiltingMushroom::TryCreateModelsOrLocateTexture() {
     NNSG3dResFileHeader *fileData = FindSlotFileData(FILE_ENEMY_I_KINOKO_KUKI_S_NSBTX);
     BOOL isLocated = mStalk.mTextureHolder.LocateTexture(fileData) != 0;
     if (isLocated == 0) {

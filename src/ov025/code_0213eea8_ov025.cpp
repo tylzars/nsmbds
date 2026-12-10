@@ -22,7 +22,7 @@ BOOL LoadObjWakameFiles(void) {
     return TRUE;
 }
 
-s32 ObjWakame::TryCreateModelsOrLocateTexture() {
+BOOL ObjWakame::TryCreateModelsOrLocateTexture() {
     NNSG3dResFileHeader *modelFileData = FindSlotFileData(FILE_ENEMY_OBJ_WAKAME_NSBMD);
     NNSG3dResFileHeader *animationFileData = FindSlotFileData(FILE_ENEMY_OBJ_WAKAME_NSBCA);
     return mModel.TryInitModelAndAnm(modelFileData, animationFileData, 0, 0, 3) != 0;

@@ -484,7 +484,7 @@ BOOL Crasher::AdvanceDefeatedFlightState() {
     return TRUE;
 }
 
-s32 Crasher::TryCreateModelsOrLocateTexture() {
+BOOL Crasher::TryCreateModelsOrLocateTexture() {
     NNSG3dResFileHeader *modelFileData = FindSlotFileData(FILE_ENEMY_CRASHER_NSBMD);
     NNSG3dResFileHeader *animationFileData = FindSlotFileData(FILE_ENEMY_CRASHER_NSBCA);
     if (mModel.TryInitModelAndAnm(modelFileData, animationFileData, 0, 0, 0) == 0) {

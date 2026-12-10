@@ -359,7 +359,7 @@ BOOL UnkStruct_ov123_0218c7c0::AdvanceRequestEndAfterFirstTimer() {
     return TRUE;
 }
 
-s32 UnkStruct_ov123_0218c7c0::TryCreateModelsOrLocateTexture() {
+BOOL UnkStruct_ov123_0218c7c0::TryCreateModelsOrLocateTexture() {
     return mModel.TryInitModelAndAnm(FindSlotFileData(FILE_ENEMY_KINOJI_NSBMD),
                                      FindSlotFileData(FILE_ENEMY_KINOJI_NSBCA), 0, 0, 0) != 0;
 }

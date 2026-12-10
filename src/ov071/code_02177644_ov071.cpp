@@ -45,13 +45,13 @@ Finger::Finger() {
 
 Finger::~Finger() {}
 
-s32 Finger::TryCreateModelsOrLocateTexture() {
+BOOL Finger::TryCreateModelsOrLocateTexture() {
     NNSG3dResFileHeader *modelFileData = FindSlotFileData(FILE_ENEMY_FINGER_NSBMD);
     NNSG3dResFileHeader *animationFileData = FindSlotFileData(FILE_ENEMY_FINGER_NSBCA);
     if (mFingerNsbmdAndNsbca.TryInitModelAndAnmEntries(modelFileData, animationFileData, 0, 1, 0) != 0) {
-        return 1;
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
 s32 Finger::TryInitOnCreate() {

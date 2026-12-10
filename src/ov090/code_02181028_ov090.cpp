@@ -122,7 +122,7 @@ BOOL LoadRideHeightMushroomFiles(void) {
     return ResetNextZIndex();
 }
 
-s32 RideHeightMushroom::TryCreateModelsOrLocateTexture() {
+BOOL RideHeightMushroom::TryCreateModelsOrLocateTexture() {
     return mDrawer.TryLocateTextures(mTextureIndex);
 }
 

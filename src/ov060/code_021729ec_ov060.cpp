@@ -26,7 +26,7 @@ BOOL LoadIKumoNsbtxWrapper(void) {
     return TRUE;
 }
 
-s32 CloudPlatform::TryCreateModelsOrLocateTexture() {
+BOOL CloudPlatform::TryCreateModelsOrLocateTexture() {
     return mDrawer.TryLocateIKumoTexture();
 }
 

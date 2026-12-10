@@ -47,7 +47,7 @@ BOOL LoadPakkunFilesAndBubbleNsbmd(void) {
     return TRUE;
 }
 
-s32 UnkStruct_0217b728::TryCreateModelsOrLocateTexture() {
+BOOL UnkStruct_0217b728::TryCreateModelsOrLocateTexture() {
     NNSG3dResFileHeader *modelFile = FindSlotFileData(FILE_ENEMY_PAKKUN_NSBMD);
     NNSG3dResFileHeader *animationFile = FindSlotFileData(FILE_ENEMY_PAKKUN_NSBCA);
     if (mPakkunNsbmdAndNsbca.TryInitModelAndAnm(modelFile, animationFile, 0, 0, 0) == 0) {

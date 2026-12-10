@@ -132,9 +132,9 @@ BOOL LoadWBenFiles(void) {
     return TRUE;
 }
 
-s32 WBen::TryCreateModelsOrLocateTexture() {
+BOOL WBen::TryCreateModelsOrLocateTexture() {
     if (!mModels[0].InitModelRenderObject(FindSlotFileData(FILE_ENEMY_W_BEN_NSBMD), 0, 0)) {
-        return 0;
+        return FALSE;
     }
     return mModels[1].InitModelRenderObject(FindSlotFileData(FILE_ENEMY_W_BEN_01_NSBMD), 0, 0) ? 1 : 0;
 }

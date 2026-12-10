@@ -97,7 +97,7 @@ WaterlandUzu::WaterlandUzu() {
 
 WaterlandUzu::~WaterlandUzu() {}
 
-s32 WaterlandUzu::TryCreateModelsOrLocateTexture() {
+BOOL WaterlandUzu::TryCreateModelsOrLocateTexture() {
     NNSG3dResFileHeader *nsbmdFileData = FindSlotFileData(FILE_ENEMY_WATERLAND_UZU_NSBMD);
     NNSG3dResFileHeader *nsbcaFileData = FindSlotFileData(FILE_ENEMY_WATERLAND_UZU_NSBCA);
     if (mWaterlandUzuNsbmdAndNsbca.TryInitModelAndAnm(nsbmdFileData, nsbcaFileData, 0, 0, 0) == 0) {

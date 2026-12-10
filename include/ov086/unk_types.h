@@ -19,7 +19,7 @@ public:
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
     virtual s32 DrawObject();
-    virtual s32 TryCreateModelsOrLocateTexture();
+    virtual BOOL TryCreateModelsOrLocateTexture();
     virtual BOOL AdvanceNormalState();
     void JumpRidersBelowLimit();
     void AddLinesToList();
@@ -47,7 +47,7 @@ public:
     virtual ~SandTornado();
     virtual s32 TryInitOnCreate();
     virtual s32 DrawObject();
-    virtual s32 TryCreateModelsOrLocateTexture();
+    virtual BOOL TryCreateModelsOrLocateTexture();
     virtual BOOL AdvanceNormalState();
     BOOL AdvanceStepOnly(s32 a);
     void AdvanceCurrentFuncOrDefault(s32 a);

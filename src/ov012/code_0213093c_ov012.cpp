@@ -56,17 +56,17 @@ BOOL Yajirusi::func_ov012_02130d84() {
     return 1;
 }
 
-s32 Yajirusi::TryCreateModelsOrLocateTexture() {
+BOOL Yajirusi::TryCreateModelsOrLocateTexture() {
     if ((mCreationParam & 1) == 0) {
         if (mModel.InitModelRenderObject(FindSlotFileData(FILE_ENEMY_YAJIRUSI_L_NSBMD), 0, 0) == 0) {
-            return 0;
+            return FALSE;
         }
     } else {
         if (mModel.InitModelRenderObject(FindSlotFileData(FILE_ENEMY_YAJIRUSI_R_NSBMD), 0, 0) == 0) {
-            return 0;
+            return FALSE;
         }
     }
-    return 1;
+    return TRUE;
 }
 
 s32 Yajirusi::TryInitOnCreate() {

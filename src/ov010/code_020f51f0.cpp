@@ -14,7 +14,7 @@ Process *func_ov010_020f584c(void) {
     return new TiledPartQuadBar;
 }
 
-s32 TiledPartQuadBar::TryCreateModelsOrLocateTexture() {
+BOOL TiledPartQuadBar::TryCreateModelsOrLocateTexture() {
     return TryFillPartQuadBarTextureParams(mPartQuadBar.mTextureParams);
 }
 

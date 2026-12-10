@@ -17,7 +17,7 @@ public:
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
     virtual void NotifyEndRequested();
-    virtual s32 TryCreateModelsOrLocateTexture();
+    virtual BOOL TryCreateModelsOrLocateTexture();
     virtual BOOL AdvanceNormalState();
     virtual s32 ReactToHazard();
     virtual void ReactToEnemyContact();

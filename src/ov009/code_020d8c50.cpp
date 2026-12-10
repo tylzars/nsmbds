@@ -34,7 +34,7 @@ void ResetTitleSHana(SHana *sHana) {
     sHana->mTriggerObject = NULL;
 }
 
-s32 SHana::TryCreateModelsOrLocateTexture() {
+BOOL SHana::TryCreateModelsOrLocateTexture() {
     if (mCreationParam == 0) {
         NNSG3dResFileHeader *modelFile = FindSlotFileData(FILE_ENEMY_S_HANA1_NSBMD);
         NNSG3dResFileHeader *animationFile = FindSlotFileData(FILE_ENEMY_S_HANA_NSBCA);

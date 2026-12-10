@@ -65,7 +65,7 @@ class ThunderJugem : public AnimatedModelObject {
 public:
     virtual ~ThunderJugem() {}
     virtual s32 TryInitOnCreate();
-    virtual s32 TryCreateModelsOrLocateTexture();
+    virtual BOOL TryCreateModelsOrLocateTexture();
     virtual BOOL AdvanceNormalState();
     void RefreshNodePositionsAfterDraw();
     BOOL AdvanceDefeat();

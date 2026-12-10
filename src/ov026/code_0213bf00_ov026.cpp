@@ -296,7 +296,7 @@ BOOL LoadHanabiFiles(void) {
     return TRUE;
 }
 
-s32 Hanabi::TryCreateModelsOrLocateTexture() {
+BOOL Hanabi::TryCreateModelsOrLocateTexture() {
     NNSG3dResFileHeader *modelFileData = FindSlotFileData(FILE_ENEMY_HANABI_NSBMD);
     NNSG3dResFileHeader *animationFileData = FindSlotFileData(FILE_ENEMY_HANABI_NSBCA);
     if (mHanabiNsbmdAndNsbca.TryInitModelAndAnm(modelFileData, animationFileData, 0, 0, 0) == 0) {

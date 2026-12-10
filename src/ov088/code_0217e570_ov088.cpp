@@ -57,7 +57,7 @@ s32 Swing::TryInitOnCreate() {
     return TRUE;
 }
 
-s32 Swing::TryCreateModelsOrLocateTexture() {
+BOOL Swing::TryCreateModelsOrLocateTexture() {
     return mSwingNsbmd.InitModelRenderObject(FindSlotFileData(FILE_ENEMY_SWING_NSBMD), 0, 0) != 0;
 }
 

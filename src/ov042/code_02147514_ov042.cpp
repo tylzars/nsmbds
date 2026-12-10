@@ -384,28 +384,28 @@ BOOL KillerCannon::AdvanceDefeatedFlightState() {
     return 1;
 }
 
-s32 KillerCannon::TryCreateModelsOrLocateTexture() {
+BOOL KillerCannon::TryCreateModelsOrLocateTexture() {
     if (mKind == 0) {
         NNSG3dResFileHeader *modelFile = FindSlotFileData(FILE_ENEMY_MAGNUM_BATTERY_NSBMD);
         NNSG3dResFileHeader *nsbcaFile = FindSlotFileData(FILE_ENEMY_MAGNUM_BATTERY_NSBCA);
         if (mMagnumBatteryNsbmdAndNsbca.TryInitModelAndAnm(modelFile, nsbcaFile, 0, 0, 0) == 0) {
-            return 0;
+            return FALSE;
         }
         if (mBodyNsbmd.InitModelRenderObject(FindSlotFileData(FILE_ENEMY_MAGNUM_BATTERY2_NSBMD), 0, 0) == 0) {
-            return 0;
+            return FALSE;
         }
     } else {
         if (mIKillerHoudaiNsbmd.InitModelRenderObject(FindSlotFileData(0xc7070531), 0, 0) == 0) {
-            return 0;
+            return FALSE;
         }
         if (mIKillerAshibaNsbmd.InitModelRenderObject(FindSlotFileData(0xc705052f), 0, 0) == 0) {
-            return 0;
+            return FALSE;
         }
         if (mBodyNsbmd.InitModelRenderObject(FindSlotFileData(0xc7060530), 0, 0) == 0) {
-            return 0;
+            return FALSE;
         }
     }
-    return 1;
+    return TRUE;
 }
 
 s32 KillerCannon::TryInitOnCreate() {

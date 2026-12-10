@@ -47,7 +47,7 @@ BOOL LoadRockingMushroomFiles(void) {
     return ResetNextZIndex();
 }
 
-s32 RockingMushroom::TryCreateModelsOrLocateTexture() {
+BOOL RockingMushroom::TryCreateModelsOrLocateTexture() {
     return mDrawer.TryLocateTextures(mTextureTableIndex);
 }
 

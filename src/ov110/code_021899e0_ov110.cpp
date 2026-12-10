@@ -289,7 +289,7 @@ BOOL WAwa::AdvanceGrowState() {
     return TRUE;
 }
 
-s32 WAwa::TryCreateModelsOrLocateTexture() {
+BOOL WAwa::TryCreateModelsOrLocateTexture() {
     return mModel.InitModelRenderObject(FindSlotFileData(FILE_ENEMY_W_AWA_NSBMD), 0, 0) != 0;
 }
 

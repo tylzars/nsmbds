@@ -407,7 +407,7 @@ void KoopaKey::StopBeingThrown() {
     SetCurrentFunc(&gKoopaKeyDefaultFuncEntry);
 }
 
-s32 KoopaKey::TryCreateModelsOrLocateTexture() {
+BOOL KoopaKey::TryCreateModelsOrLocateTexture() {
     return mModel.InitModelRenderObject(FindSlotFileData(FILE_ENEMY_KOOPA_KEY_NSBMD), 0, 0) != 0;
 }
 

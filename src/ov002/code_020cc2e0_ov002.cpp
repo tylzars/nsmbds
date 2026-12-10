@@ -63,8 +63,8 @@ s32 EntryMenuProcess::TryInitOnCreate() {
     return 1;
 }
 
-s32 EntryMenuProcess::TryCreateModelsOrLocateTexture() {
-    return 1;
+BOOL EntryMenuProcess::TryCreateModelsOrLocateTexture() {
+    return TRUE;
 }
 
 s32 EntryMenuProcess::Release() {

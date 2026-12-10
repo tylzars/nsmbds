@@ -585,7 +585,7 @@ BOOL Donketu::AdvanceRemoveColliderRotateXThenEnd() {
     return TRUE;
 }
 
-s32 Donketu::TryCreateModelsOrLocateTexture() {
+BOOL Donketu::TryCreateModelsOrLocateTexture() {
     NNSG3dResFileHeader *modelFileData = FindSlotFileData(FILE_ENEMY_DONKETU_NSBMD);
     NNSG3dResFileHeader *animationFileData = FindSlotFileData(FILE_ENEMY_DONKETU_NSBCA);
     return mModel.TryInitModelAndAnm(modelFileData, animationFileData, 0, 0, 0) != 0;

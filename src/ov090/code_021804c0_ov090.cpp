@@ -45,7 +45,7 @@ BOOL LoadSeesawMushroomFiles(void) {
     return ResetNextZIndex();
 }
 
-s32 SeesawMushroom::TryCreateModelsOrLocateTexture() {
+BOOL SeesawMushroom::TryCreateModelsOrLocateTexture() {
     return mDrawer.TryLocateTextures();
 }
 

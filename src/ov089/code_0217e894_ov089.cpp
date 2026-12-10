@@ -279,7 +279,7 @@ void WCannon::SetRenderObjectCallback(NNSG3dSbcCallBackFunc renderCallback) {
     mWCannonNsbmdAndNsbca.SetRenderObjectCallback(renderCallback, NULL, 6, 2);
 }
 
-s32 WCannon::TryCreateModelsOrLocateTexture() {
+BOOL WCannon::TryCreateModelsOrLocateTexture() {
     NNSG3dResFileHeader *nsbmdData = FindSlotFileData(FILE_ENEMY_W_CANNON_NSBMD);
     NNSG3dResFileHeader *nsbcaData = FindSlotFileData(FILE_ENEMY_W_CANNON_NSBCA);
     if (mWCannonNsbmdAndNsbca.TryInitModelAndAnm(nsbmdData, nsbcaData, 0, 0, 0) == 0) {

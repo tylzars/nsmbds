@@ -22,7 +22,7 @@ BOOL LoadBalanceANsbmd(void) {
     return TRUE;
 }
 
-s32 BalanceA::TryCreateModelsOrLocateTexture() {
+BOOL BalanceA::TryCreateModelsOrLocateTexture() {
     return mBalanceANsbmd.InitModelRenderObject(FindSlotFileData(FILE_ENEMY_BALANCEA_NSBMD), 0, 0) != 0;
 }
 

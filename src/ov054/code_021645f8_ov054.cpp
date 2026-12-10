@@ -200,7 +200,7 @@ Surface::Surface() {
     mStateNumber = -1;
 }
 
-s32 Surface::TryCreateModelsOrLocateTexture() {
+BOOL Surface::TryCreateModelsOrLocateTexture() {
     NNSG3dResFileHeader *slotFileData;
     switch (mKindNumber) {
         case PROCESS_KIND_WATER_SURFACE:
@@ -220,11 +220,11 @@ s32 Surface::TryCreateModelsOrLocateTexture() {
             break;
     }
     if (slotFileData == NULL) {
-        return 0;
+        return FALSE;
     }
     NNSG3dResTex *textureResource = NNS_G3dGetTex(slotFileData);
     if (textureResource == NULL) {
-        return 0;
+        return FALSE;
     }
     TryReadTextureImageParam(textureResource, 0, &mTexImageParam);
     TryReadTexturePaletteBase(textureResource, 0, &mTexPlttBase);
@@ -233,21 +233,21 @@ s32 Surface::TryCreateModelsOrLocateTexture() {
     switch (mKindNumber) {
         case PROCESS_KIND_LAVA_SURFACE:
             if (mTextureAnimation.LocateTexture(FindSlotFileData(FILE_ENEMY_YOGAN_TEXANIM1_NSBTX)) == 0) {
-                return 0;
+                return FALSE;
             }
             break;
         case PROCESS_KIND_POISON_SURFACE:
             if (mTextureAnimation.LocateTexture(FindSlotFileData(FILE_ENEMY_DOKU_TEXANIM1_NSBTX)) == 0) {
-                return 0;
+                return FALSE;
             }
             break;
         default:
             if (mTextureAnimation.LocateTexture(FindSlotFileData(FILE_ENEMY_SUIMEN_TEXANIM1_NSBTX)) == 0) {
-                return 0;
+                return FALSE;
             }
             break;
     }
-    return 1;
+    return TRUE;
 }
 
 s32 Surface::TryInitOnCreate() {

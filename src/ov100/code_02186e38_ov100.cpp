@@ -25,7 +25,7 @@ BOOL LoadTriLiftNsbmd(void) {
     return TRUE;
 }
 
-s32 TriLift::TryCreateModelsOrLocateTexture() {
+BOOL TriLift::TryCreateModelsOrLocateTexture() {
     return mTriLiftNsbmd.InitModelRenderObject(FindSlotFileData(FILE_ENEMY_TRI_LIFT_NSBMD), 0, 0) != 0;
 }
 

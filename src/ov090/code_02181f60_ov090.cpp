@@ -140,7 +140,7 @@ BOOL LoadPulsingMushroomFiles(void) {
     return ResetNextZIndex();
 }
 
-s32 PulsingMushroom::TryCreateModelsOrLocateTexture() {
+BOOL PulsingMushroom::TryCreateModelsOrLocateTexture() {
     return mDrawer.TryLocateTextures();
 }
 

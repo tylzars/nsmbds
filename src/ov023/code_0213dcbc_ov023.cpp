@@ -31,7 +31,7 @@ BOOL LoadFSnakeFiles() {
     return TRUE;
 }
 
-s32 FSnake::TryCreateModelsOrLocateTexture() {
+BOOL FSnake::TryCreateModelsOrLocateTexture() {
     if (mFSnakeNsbmd.InitModelRenderObject(FindSlotFileData(FILE_ENEMY_F_SNAKE_NSBMD), 0, 0) == 0) {
         return FALSE;
     }

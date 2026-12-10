@@ -404,7 +404,7 @@ BOOL Gamaguchi::AdvanceCreateCoinsThenRequestEnd() {
     return TRUE;
 }
 
-s32 Gamaguchi::TryCreateModelsOrLocateTexture() {
+BOOL Gamaguchi::TryCreateModelsOrLocateTexture() {
     NNSG3dResFileHeader *nsbmdFileData = FindSlotFileData(FILE_ENEMY_GAMAGUCHI_NSBMD);
     NNSG3dResFileHeader *nsbcaFileData = FindSlotFileData(FILE_ENEMY_GAMAGUCHI_NSBCA);
     if (mModel.TryInitModelAndAnm(nsbmdFileData, nsbcaFileData, 0, 0, 0) != 0) {

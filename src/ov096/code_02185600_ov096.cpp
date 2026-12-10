@@ -15,7 +15,7 @@ BOOL LoadWTutaFile(void) {
     return TRUE;
 }
 
-s32 WTuta::TryCreateModelsOrLocateTexture() {
+BOOL WTuta::TryCreateModelsOrLocateTexture() {
     return mWTutaDrawer.TryLocateWTutaTexture();
 }
 

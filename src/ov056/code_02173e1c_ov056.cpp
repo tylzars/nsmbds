@@ -453,7 +453,7 @@ BOOL SledgeBros::AdvanceLandingAnimation() {
     return TRUE;
 }
 
-s32 SledgeBros::TryCreateModelsOrLocateTexture() {
+BOOL SledgeBros::TryCreateModelsOrLocateTexture() {
     NNSG3dResFileHeader *modelFileData = FindSlotFileData(FILE_ENEMY_HIMAN_NSBMD);
     NNSG3dResFileHeader *animationFileData = FindSlotFileData(FILE_ENEMY_HIMAN_NSBCA);
     if (mModel.TryInitModelAndAnm(modelFileData, animationFileData, 0, 0, 0) == 0) {

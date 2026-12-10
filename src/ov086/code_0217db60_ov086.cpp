@@ -32,7 +32,7 @@ BOOL LoadKuruma3FilesAndKurumaLiftNsbtx(void) {
     return ResetNextZIndex();
 }
 
-s32 WheelLift::TryCreateModelsOrLocateTexture() {
+BOOL WheelLift::TryCreateModelsOrLocateTexture() {
     NNSG3dResFileHeader *modelFileData = FindSlotFileData(gModelFileIds[mIsLarge & 1]);
     if (mModel.InitModelRenderObject(modelFileData, 0, 0) == 0) {
         return FALSE;

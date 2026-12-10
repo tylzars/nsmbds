@@ -136,7 +136,7 @@ Process *CreateWiggler(void) {
     return new Wiggler;
 }
 
-s32 Wiggler::TryCreateModelsOrLocateTexture() {
+BOOL Wiggler::TryCreateModelsOrLocateTexture() {
     for (s32 i = 0; i < 5; i++) {
         ModelRenderAnimation *segment = &mSegmentModels[i];
         NNSG3dResFileHeader *modelFile = FindSlotFileData(gWigglerModelFileIds[i]);

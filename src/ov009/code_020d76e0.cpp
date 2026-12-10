@@ -50,7 +50,7 @@ void ResetTitlePeach(Peach *peach) {
     peach->SetState(0);
 }
 
-s32 Peach::TryCreateModelsOrLocateTexture() {
+BOOL Peach::TryCreateModelsOrLocateTexture() {
     NNSG3dResFileHeader *modelFileData = FindSlotFileData(FILE_ENEMY_PEACH_NSBMD);
     NNSG3dResFileHeader *animationFileData = FindSlotFileData(FILE_ENEMY_PEACH_TTL_NSBCA);
     return mPeachNsbmdAndPeachTtlNsbca.TryInitModelAndAnm(modelFileData, animationFileData, 0, 0, 0) != 0;

@@ -62,7 +62,7 @@ s32 TtlBird::TryInitOnCreate() {
     return TRUE;
 }
 
-s32 TtlBird::TryCreateModelsOrLocateTexture() {
+BOOL TtlBird::TryCreateModelsOrLocateTexture() {
     NNSG3dResFileHeader *modelFile = FindSlotFileData(FILE_ENEMY_TTL_BIRD_NSBMD);
     NNSG3dResFileHeader *animationFile = FindSlotFileData(FILE_ENEMY_TTL_BIRD_NSBCA);
     return mTtlBirdNsbmdAndNsbca.TryInitModelAndAnm(modelFile, animationFile, 0, 0, 0) != 0;

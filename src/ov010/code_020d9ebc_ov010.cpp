@@ -302,7 +302,7 @@ void RotatingPlatform::SetRenderObjectCallback(NNSG3dSbcCallBackFunc callback) {
     mModel.SetRenderObjectCallback(callback, 0, 6, 2);
 }
 
-s32 RotatingPlatform::TryCreateModelsOrLocateTexture() {
+BOOL RotatingPlatform::TryCreateModelsOrLocateTexture() {
     return mModel.InitModelRenderObject(FindSlotFileData(0xc70d05d6), 0, 0) != 0;
 }
 

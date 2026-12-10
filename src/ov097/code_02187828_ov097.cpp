@@ -34,7 +34,7 @@ BOOL LoadWNegiNsbmdAndWBouNsbtx(void) {
     return TRUE;
 }
 
-s32 PendulumPlatform::TryCreateModelsOrLocateTexture() {
+BOOL PendulumPlatform::TryCreateModelsOrLocateTexture() {
     NNSG3dResFileHeader *modelFileData = FindSlotFileData(FILE_ENEMY_W_NEGI_NSBMD);
     if (mWNegiNsbmd.InitModelRenderObject(modelFileData, 0, 0) == 0) {
         return FALSE;

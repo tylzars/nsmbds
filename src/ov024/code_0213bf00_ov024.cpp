@@ -513,7 +513,7 @@ BOOL Karon::IsHeadOutsideViewsWithoutContact() {
     return FALSE;
 }
 
-s32 Karon::TryCreateModelsOrLocateTexture() {
+BOOL Karon::TryCreateModelsOrLocateTexture() {
     NNSG3dResFileHeader *bodyModelFileData = FindSlotFileData(FILE_ENEMY_KARON_BODY_NSBMD);
     NNSG3dResFileHeader *bodyAnimationFileData = FindSlotFileData(FILE_ENEMY_KARON_NSBCA);
     if (mModel.TryInitModelAndAnm(bodyModelFileData, bodyAnimationFileData, 0, 0, 0) == 0) {

@@ -18,7 +18,7 @@ BOOL LoadObjCorkNsbmd(void) {
     return TRUE;
 }
 
-s32 ObjCork::TryCreateModelsOrLocateTexture() {
+BOOL ObjCork::TryCreateModelsOrLocateTexture() {
     return mObjCorkNsbmd.InitModelRenderObject(FindSlotFileData(FILE_ENEMY_OBJ_CORK_NSBMD), 0, 0) != 0;
 }
 

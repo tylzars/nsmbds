@@ -72,13 +72,13 @@ s32 WorldSelectRing::TryInitOnCreate() {
     return 1;
 }
 
-s32 WorldSelectRing::TryCreateModelsOrLocateTexture() {
+BOOL WorldSelectRing::TryCreateModelsOrLocateTexture() {
     for (s32 i = 0; i < 8; i++) {
         if (mWorldNsbmd[i].InitModelRenderObject(FindSlotFileData(gWorldNsbmdFileIds[i]), 0, 0) == 0) {
-            return 0;
+            return FALSE;
         }
     }
-    return 1;
+    return TRUE;
 }
 
 s32 WorldSelectRing::Release() {

@@ -36,7 +36,7 @@ BOOL LoadIYukiYukaNsbtxWrapper(void) {
     return TRUE;
 }
 
-s32 SinkingSurface::TryCreateModelsOrLocateTexture() {
+BOOL SinkingSurface::TryCreateModelsOrLocateTexture() {
     return ((SurfaceDrawer *) &mDrawer)->TryLocateIYukiYukaTexture();
 }
 

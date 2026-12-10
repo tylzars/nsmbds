@@ -128,7 +128,7 @@ s32 Dossy::TryInitOnCreate() {
     return TRUE;
 }
 
-s32 Dossy::TryCreateModelsOrLocateTexture() {
+BOOL Dossy::TryCreateModelsOrLocateTexture() {
     NNSG3dResFileHeader *modelFileData = FindSlotFileData(FILE_ENEMY_DOSSY_NSBMD);
     return mDossyNsbmdAndNsbca.TryInitModelAndAnmEntries(modelFileData, FindSlotFileData(FILE_ENEMY_DOSSY_NSBCA), 0, 0,
                                                          0) != 0;

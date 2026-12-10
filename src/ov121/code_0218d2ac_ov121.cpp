@@ -26,11 +26,11 @@ BOOL LoadBigIronBallNsbmd(void) {
     return TRUE;
 }
 
-s32 BigIronBall::TryCreateModelsOrLocateTexture() {
+BOOL BigIronBall::TryCreateModelsOrLocateTexture() {
     if (!mBigIronBallNsbmd.InitModelRenderObject(FindSlotFileData(FILE_ENEMY_BIG_IRON_BALL_NSBMD), 0, 0)) {
-        return 0;
+        return FALSE;
     }
-    return 1;
+    return TRUE;
 }
 
 BOOL BigIronBall::SetCurrentFunc(Unk0218e0e4Fn newFunc) {

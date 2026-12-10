@@ -53,8 +53,8 @@ FingerTarget::~FingerTarget() {
     gFingerTargetActive = 0;
 }
 
-s32 FingerTarget::TryCreateModelsOrLocateTexture() {
-    return 1;
+BOOL FingerTarget::TryCreateModelsOrLocateTexture() {
+    return TRUE;
 }
 
 s32 FingerTarget::TryInitOnCreate() {

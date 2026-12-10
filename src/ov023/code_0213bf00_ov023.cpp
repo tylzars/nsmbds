@@ -60,7 +60,7 @@ const s32 gSegmentVelocityOffsets[9][2] = {{0x400, 0x1800},  {-0x800, 0x1e00}, {
                                            {-0xc00, 0x2400}, {0x1400, 0x3000}, {-0x1200, 0x3600},
                                            {0x800, 0x4200},  {-0x400, 0x3c00}, {0x200, 0x4800}};
 
-s32 Sanbo::TryCreateModelsOrLocateTexture() {
+BOOL Sanbo::TryCreateModelsOrLocateTexture() {
     if (mSegmentModels[0].InitModelRenderObject(FindSlotFileData(FILE_ENEMY_SANBO_HEAD_NSBMD), 0, 0) == 0) {
         return FALSE;
     }

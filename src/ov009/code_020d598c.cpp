@@ -42,7 +42,7 @@ void ResetTitleShellGreenB(ShellGreenB *shellGreenB) {
     shellGreenB->SetState(0);
 }
 
-s32 ShellGreenB::TryCreateModelsOrLocateTexture() {
+BOOL ShellGreenB::TryCreateModelsOrLocateTexture() {
     return mShellGreenBNsbmd.InitModelRenderObject(FindSlotFileData(FILE_ENEMY_SHELL_GREEN_B_NSBMD), 0, 0) != 0;
 }
 

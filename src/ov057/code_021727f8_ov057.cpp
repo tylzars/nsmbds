@@ -40,7 +40,7 @@ BOOL LoadWPileNsbtxAndWanwanFiles(void) {
     return TRUE;
 }
 
-s32 WanwanAnchor::TryCreateModelsOrLocateTexture() {
+BOOL WanwanAnchor::TryCreateModelsOrLocateTexture() {
     return mQuad.TryLocateWPileTexture();
 }
 

@@ -201,7 +201,7 @@ BOOL LoadCrowFiles(void) {
     return TRUE;
 }
 
-s32 Crow::TryCreateModelsOrLocateTexture() {
+BOOL Crow::TryCreateModelsOrLocateTexture() {
     NNSG3dResFileHeader *modelFileData = FindSlotFileData(FILE_ENEMY_CROW_NSBMD);
     NNSG3dResFileHeader *animationFileData = FindSlotFileData(FILE_ENEMY_CROW_NSBCA);
     if (mCrowNsbmdAndNsbca.TryInitModelAndAnm(modelFileData, animationFileData, 0, 0, 0) != 0) {

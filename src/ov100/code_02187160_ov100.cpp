@@ -25,7 +25,7 @@ BOOL LoadSquareLiftNsbmd(void) {
     return TRUE;
 }
 
-s32 SquareLift::TryCreateModelsOrLocateTexture() {
+BOOL SquareLift::TryCreateModelsOrLocateTexture() {
     return mSquareLiftNsbmd.InitModelRenderObject(FindSlotFileData(FILE_ENEMY_SQUARE_LIFT_NSBMD), 0, 0) != 0;
 }
 

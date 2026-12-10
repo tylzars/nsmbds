@@ -96,20 +96,20 @@ BOOL LoadFlyingRandomBlockFiles(void) {
     return TRUE;
 }
 
-s32 FlyingRandomBlock::TryCreateModelsOrLocateTexture() {
+BOOL FlyingRandomBlock::TryCreateModelsOrLocateTexture() {
     NNSG3dResFileHeader *nsbmdFileData = FindSlotFileData(FILE_ENEMY_PATA_BLOCK_NSBMD);
     NNSG3dResFileHeader *nsbcaFileData = FindSlotFileData(FILE_ENEMY_PATA_BLOCK_NSBCA);
     if (mPataBlockNsbmdAndNsbca.TryInitModelAndAnm(nsbmdFileData, nsbcaFileData, 0, 0, 0) == 0) {
-        return 0;
+        return FALSE;
     }
     void *nsbtpFileData = FindSlotFileData(FILE_ENEMY_PATA_BLOCK_NSBTP);
     if (((AnimationHolder *) &mPataBlockNsbtp)
             ->InitAnimationObject(&mPataBlockNsbmdAndNsbca.mRenderObject, nsbtpFileData, 0,
                                   mPataBlockNsbmdAndNsbca.mTextureResource) == 0) {
-        return 0;
+        return FALSE;
     }
     if (mIHatenaPataNsbmd.InitModelRenderObject(FindSlotFileData(FILE_ENEMY_I_HATENA_PATA_NSBMD), 0, 0) == 0) {
-        return 0;
+        return FALSE;
     }
     return mIHatenaBlockNsbmd.InitModelRenderObject(FindSlotFileData(0xc50b0528), 0, 0) != 0;
 }

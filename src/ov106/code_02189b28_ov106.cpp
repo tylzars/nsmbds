@@ -43,7 +43,7 @@ BOOL LoadSPulleyFilesAndResetNextZIndex(void) {
     return ResetNextZIndex();
 }
 
-s32 SPulley::TryCreateModelsOrLocateTexture() {
+BOOL SPulley::TryCreateModelsOrLocateTexture() {
     if (mSPulleyNsbmd.InitModelRenderObject(FindSlotFileData(FILE_ENEMY_S_PULLEY_NSBMD), 0, 0) == 0) {
         return FALSE;
     }

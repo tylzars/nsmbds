@@ -42,7 +42,7 @@ SFlag::SFlag() {
 
 SFlag::~SFlag() {}
 
-s32 SFlag::TryCreateModelsOrLocateTexture() {
+BOOL SFlag::TryCreateModelsOrLocateTexture() {
     NNSG3dResFileHeader *modelFileData = FindSlotFileData(FILE_ENEMY_S_FLAG_NSBMD);
     NNSG3dResFileHeader *animationFileData = FindSlotFileData(FILE_ENEMY_S_FLAG_NSBCA);
     return mSFlagNsbmdAndNsbca.TryInitModelAndAnm(modelFileData, animationFileData, 0, 0, 0) != 0;

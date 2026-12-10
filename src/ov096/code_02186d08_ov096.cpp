@@ -35,7 +35,7 @@ BOOL LoadBarrelNsbmd(void) {
     return TRUE;
 }
 
-s32 Barrel::TryCreateModelsOrLocateTexture() {
+BOOL Barrel::TryCreateModelsOrLocateTexture() {
     return mBarrelNsbmd.InitModelRenderObject(FindSlotFileData(FILE_ENEMY_BARREL_NSBMD), 0, 0) != 0;
 }
 

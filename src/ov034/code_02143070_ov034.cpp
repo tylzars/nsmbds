@@ -642,7 +642,7 @@ BOOL Battan::AdvanceCreateCoinsThenRequestEnd() {
     return TRUE;
 }
 
-s32 Battan::TryCreateModelsOrLocateTexture() {
+BOOL Battan::TryCreateModelsOrLocateTexture() {
     NNSG3dResFileHeader *modelFileData = FindSlotFileData(FILE_ENEMY_BATTAN_NSBMD);
     NNSG3dResFileHeader *animationFileData = FindSlotFileData(FILE_ENEMY_BATTAN_NSBCA);
     if (mModel.TryInitModelAndAnm(modelFileData, animationFileData, 0, 0, 0) != 0) {

@@ -94,7 +94,7 @@ s32 PendulumChain::TryInitOnCreate() {
     return TRUE;
 }
 
-s32 PendulumChain::TryCreateModelsOrLocateTexture() {
+BOOL PendulumChain::TryCreateModelsOrLocateTexture() {
     return mRopeDrawer.TryLocateTextureById(0x5c2);
 }
 

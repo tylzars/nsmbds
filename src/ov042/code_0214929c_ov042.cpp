@@ -420,17 +420,17 @@ BOOL Killer::AdvanceFlyAndCreateEmitter() {
     return 1;
 }
 
-s32 Killer::TryCreateModelsOrLocateTexture() {
+BOOL Killer::TryCreateModelsOrLocateTexture() {
     if (mIsSmall != 0) {
         if (!mModel.InitModelRenderObject(FindSlotFileData(0xc70a056f), 0, 0)) {
-            return 0;
+            return FALSE;
         }
     } else {
         if (!mModel.InitModelRenderObject(FindSlotFileData(FILE_ENEMY_MAG_KILLER_NSBMD), 0, 0)) {
-            return 0;
+            return FALSE;
         }
     }
-    return 1;
+    return TRUE;
 }
 
 s32 Killer::TryInitOnCreate() {

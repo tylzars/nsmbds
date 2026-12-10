@@ -111,7 +111,7 @@ BOOL LoadSFlagNsbmdAndNsbca(void) {
     return TRUE;
 }
 
-s32 CheckpointFlag::TryCreateModelsOrLocateTexture() {
+BOOL CheckpointFlag::TryCreateModelsOrLocateTexture() {
     NNSG3dResFileHeader *modelFileData = FindSlotFileData(FILE_ENEMY_S_FLAG_NSBMD);
     NNSG3dResFileHeader *animationFileData = FindSlotFileData(FILE_ENEMY_S_FLAG_NSBCA);
     return mSFlagNsbmdAndNsbca.TryInitModelAndAnm(modelFileData, animationFileData, 0, 0, 0) != 0;

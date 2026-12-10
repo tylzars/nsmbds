@@ -182,7 +182,7 @@ BOOL Basabasa::AdvanceRiseState() {
     return TRUE;
 }
 
-s32 Basabasa::TryCreateModelsOrLocateTexture() {
+BOOL Basabasa::TryCreateModelsOrLocateTexture() {
     NNSG3dResFileHeader *modelFileData0 = FindSlotFileData(FILE_ENEMY_BASABASA_WAIT_NSBMD);
     NNSG3dResFileHeader *animationFileData0 = FindSlotFileData(FILE_ENEMY_BASABASA2_NSBCA);
     if (mModels[0].TryInitModelAndAnm(modelFileData0, animationFileData0, 0, 0, 0) == 0) {

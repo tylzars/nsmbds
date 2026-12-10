@@ -32,11 +32,11 @@ EfWater::EfWater() {}
 
 EfWater::~EfWater() {}
 
-s32 EfWater::TryCreateModelsOrLocateTexture() {
+BOOL EfWater::TryCreateModelsOrLocateTexture() {
     NNSG3dResFileHeader *modelFileData = FindSlotFileData(FILE_ENEMY_EF_WATER_NSBMD);
     NNSG3dResFileHeader *animationFileData = FindSlotFileData(FILE_ENEMY_EF_WATER_NSBCA);
     if (mEfWaterNsbmdAndNsbca.TryInitModelAndAnm(modelFileData, animationFileData, 0, 0, 0) == 0) {
-        return 0;
+        return FALSE;
     }
     return ((AnimationHolder *) &mEfWaterNsbma)
                ->InitAnimationObject(&mEfWaterNsbmdAndNsbca.mRenderObject, FindSlotFileData(FILE_ENEMY_EF_WATER_NSBMA),

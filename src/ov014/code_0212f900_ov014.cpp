@@ -1391,11 +1391,11 @@ BOOL Kuribo::AdvanceDefeatFinish(s32 a) {
     return TRUE;
 }
 
-s32 Kuribo::TryCreateModelsOrLocateTexture() {
+BOOL Kuribo::TryCreateModelsOrLocateTexture() {
     NNSG3dResFileHeader *modelFileData = FindSlotFileData(FILE_ENEMY_KURIBO_NSBMD);
     NNSG3dResFileHeader *animationFileData = FindSlotFileData(FILE_ENEMY_KURIBO_NSBCA);
     if (mModel.TryInitModelAndAnm(modelFileData, animationFileData, 0, 0, 0) == 0) {
-        return 0;
+        return FALSE;
     }
     void *patternFileData = FindSlotFileData(FILE_ENEMY_KURIBO_NSBTP);
     return mKuriboNsbtp.InitAnimationObjectAndCounter(&mModel.mRenderObject, patternFileData, 0,

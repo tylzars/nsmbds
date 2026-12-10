@@ -750,7 +750,7 @@ static inline NNSG3dRenderObj *func_02019948_inline(ModelRender *modelRender) {
     return &modelRender->mRenderObject;
 }
 
-s32 WorldMap::TryCreateModelsOrLocateTexture() {
+BOOL WorldMap::TryCreateModelsOrLocateTexture() {
     s32 worldIndex = gSaveCache.mWorldIndex;
     s32 mapNsbmdFileId = GetWorldFileId(worldIndex, 0);
     s32 moveNsbcaFileId = GetWorldFileId(worldIndex, 1);
@@ -765,61 +765,61 @@ s32 WorldMap::TryCreateModelsOrLocateTexture() {
     mCastleNsbmdFileId = GetWorldFileId(worldIndex, 10);
     s32 castleAnimationFileId = GetWorldFileId(worldIndex, 11);
     if (mMapNsbmd.InitModelRenderObject(FindSlotFileData(mapNsbmdFileId), 0, 0) == 0) {
-        return 0;
+        return FALSE;
     }
     if (mUnk_2270 != 0) {
         if (mUnk_c94.InitAnimationObjectAndCounter(&mMapNsbmd.mRenderObject, FindSlotFileData(mUnk_2270), 0, NULL) ==
             0) {
-            return 0;
+            return FALSE;
         }
     }
     if (mMapNsbtaFileId != 0) {
         if (mMapNsbta.InitAnimationObjectAndCounter(&mMapNsbmd.mRenderObject, FindSlotFileData(mMapNsbtaFileId), 0,
                                                     NULL) == 0) {
-            return 0;
+            return FALSE;
         }
     }
     if (mMapNsbtpFileId != 0) {
         if (mMapNsbtp.InitAnimationObjectAndCounter(&mMapNsbmd.mRenderObject, FindSlotFileData(mMapNsbtpFileId), 0,
                                                     mMapNsbmd.mTextureResource) == 0) {
-            return 0;
+            return FALSE;
         }
     }
     s32 index;
     for (index = 0; index < 2; index++) {
         if (mCharacterModels[index].TryInitModel(index, GetSlotPower(0), 1) == 0) {
-            return 0;
+            return FALSE;
         }
     }
     if (mPlayerCursorNsbmdAndMoveNsbca.TryInitModelAndAnm(FindSlotFileData(FILE_MAP_PLAYER_CURSOR_NSBMD),
                                                           FindSlotFileData(moveNsbcaFileId), 0, 0, 0) == 0) {
-        return 0;
+        return FALSE;
     }
     for (index = 0; index < 2; index++) {
         s32 roamingKind = gCurrentRoamingEntries[index][1];
         mRoamingKind[index] = roamingKind;
         if (mRoamingModels[index].TryInitModelsAndAnimations(roamingKind) == 0) {
-            return 0;
+            return FALSE;
         }
         if (mRoamingCursorNsbmdAndMoveNsbca[index].TryInitModelAndAnm(
                 FindSlotFileData(FILE_MAP_PLAYER_CURSOR_NSBMD), FindSlotFileData(moveNsbcaFileId), 0, 0, 0) == 0) {
-            return 0;
+            return FALSE;
         }
     }
     if (mTreeNsbmdFileId != 0) {
         if (mTreeNsbmd.InitModelRenderObject(FindSlotFileData(mTreeNsbmdFileId), 0, 0) == 0) {
-            return 0;
+            return FALSE;
         }
         if (mTreeNsbcaFileId != 0) {
             if (mTreeNsbca.InitAnimationObjectAndCounter(&mTreeNsbmd.mRenderObject, FindSlotFileData(mTreeNsbcaFileId),
                                                          0, NULL) == 0) {
-                return 0;
+                return FALSE;
             }
         }
         if (mTreeNsbtpFileId != 0) {
             if (mTreeNsbtp.InitAnimationObjectAndCounter(&mTreeNsbmd.mRenderObject, FindSlotFileData(mTreeNsbtpFileId),
                                                          0, mTreeNsbmd.mTextureResource) == 0) {
-                return 0;
+                return FALSE;
             }
         }
     }
@@ -827,7 +827,7 @@ s32 WorldMap::TryCreateModelsOrLocateTexture() {
         for (index = 0; index < 2; index++) {
             if (mBuildings[index].TryInitModelAndAnm(FindSlotFileData(mTowerNsbmdFileId),
                                                      FindSlotFileData(towerAnimationFileId), 0, 0, 0) == 0) {
-                return 0;
+                return FALSE;
             }
         }
     }
@@ -836,24 +836,24 @@ s32 WorldMap::TryCreateModelsOrLocateTexture() {
             if (index == 3 && worldIndex == 7) {
                 if (mBuildings[index].TryInitModelAndAnm(FindSlotFileData(FILE_MAP_W8_KOPPAC_NSBMD),
                                                          FindSlotFileData(FILE_MAP_W8_KOPPAC_NSBCA), 0, 0, 0) == 0) {
-                    return 0;
+                    return FALSE;
                 }
             } else {
                 if (mBuildings[index].TryInitModelAndAnm(FindSlotFileData(mCastleNsbmdFileId),
                                                          FindSlotFileData(castleAnimationFileId), 0, 0, 0) == 0) {
-                    return 0;
+                    return FALSE;
                 }
             }
         }
     }
     for (index = 0; index < 4; index++) {
         if (mMapPointNsbmd[index].InitModelRenderObject(FindSlotFileData(FILE_MAP_MAP_POINT_NSBMD), 0, 0) == 0) {
-            return 0;
+            return FALSE;
         }
         if (mMapPointNsbtp[index].InitAnimationObjectAndCounter(func_02019948_inline(&mMapPointNsbmd[index]),
                                                                 FindSlotFileData(FILE_MAP_MAP_POINT_NSBTP), index,
                                                                 mMapPointNsbmd[index].mTextureResource) == 0) {
-            return 0;
+            return FALSE;
         }
     }
     for (index = 0; index < 5; index++) {
@@ -863,37 +863,37 @@ s32 WorldMap::TryCreateModelsOrLocateTexture() {
         if (mMapDragonNsbca[index].InitAnimationObjectAndCounter(func_02019948_inline(&mMapDragonNsbmd[index]),
                                                                  FindSlotFileData(FILE_MAP_MAP_DRAGON_NSBCA), 0,
                                                                  NULL) == 0) {
-            return 0;
+            return FALSE;
         }
         if (mMapDragonNsbtp[index].InitAnimationObjectAndCounter(func_02019948_inline(&mMapDragonNsbmd[index]),
                                                                  FindSlotFileData(FILE_MAP_MAP_DRAGON_NSBTP), 0,
                                                                  mMapDragonNsbmd[index].mTextureResource) == 0) {
-            return 0;
+            return FALSE;
         }
     }
     for (index = 0; index < 4; index++) {
         if (mKinokoNsbmd[index].InitModelRenderObject(
                 FindSlotFileData(GetWorldFileId(worldIndex, gKinokoFileColumns[index])), 0, 0) == 0) {
-            return 0;
+            return FALSE;
         }
     }
     if (worldIndex == 0) {
         if (mKinokoNsbmd[4].InitModelRenderObject(FindSlotFileData(FILE_MAP_W1_KINOKO_A_NSBMD), 0, 0) == 0) {
-            return 0;
+            return FALSE;
         }
     }
     if (mWindowNsbmd.InitModelRenderObject(FindSlotFileData(FILE_MAP_WINDOW_NSBMD), 0, 0) == 0) {
-        return 0;
+        return FALSE;
     }
     mBridgeFlags = 0;
     if (worldIndex == 7) {
         if (mBridgeNsbmdAndNsbca.TryInitModelAndAnm(FindSlotFileData(FILE_MAP_W8_BRIDGE_NSBMD),
                                                     FindSlotFileData(FILE_MAP_W8_BRIDGE_NSBCA), 0, 0, 0) == 0) {
-            return 0;
+            return FALSE;
         }
         mBridgeFlags = 1;
     }
-    return 1;
+    return TRUE;
 }
 
 s32 WorldMap::Release() {

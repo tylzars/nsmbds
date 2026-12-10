@@ -307,8 +307,8 @@ s32 Process::TryCreateExactHeap(u32 size, Heap *parentHeap) {
     return 0;
 }
 
-s32 Process::TryCreateModelsOrLocateTexture() {
-    return 1;
+BOOL Process::TryCreateModelsOrLocateTexture() {
+    return TRUE;
 }
 
 void *Process::operator new(unsigned long size) {

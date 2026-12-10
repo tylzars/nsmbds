@@ -32,7 +32,7 @@ BOOL LoadKuruma4FilesAndResetNextZIndex(void) {
     return ResetNextZIndex();
 }
 
-s32 Kuruma4::TryCreateModelsOrLocateTexture() {
+BOOL Kuruma4::TryCreateModelsOrLocateTexture() {
     if (mKuruma4Nsbmd.InitModelRenderObject(FindSlotFileData(FILE_ENEMY_KURUMA4_NSBMD), 0, 0) == 0) {
         return FALSE;
     }

@@ -147,7 +147,7 @@ BOOL LoadObjE3RingFiles(void) {
     return TRUE;
 }
 
-s32 ObjE3Ring::TryCreateModelsOrLocateTexture() {
+BOOL ObjE3Ring::TryCreateModelsOrLocateTexture() {
     if (mObjE3RingNsbmd.InitModelRenderObject(FindSlotFileData(FILE_ENEMY_OBJ_E3_RING_NSBMD), 0, 0) == 0) {
         return FALSE;
     }
