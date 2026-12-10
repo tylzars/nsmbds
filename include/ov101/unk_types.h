@@ -73,6 +73,11 @@ public:
     /* 5ea */ u8 pad_5ea[2];
 };
 
+#define BURNER_1X6_DIRECTION_RIGHT 0
+#define BURNER_1X6_DIRECTION_LEFT 1
+#define BURNER_1X6_DIRECTION_UP 2
+#define BURNER_1X6_DIRECTION_DOWN 3
+
 // Burner1x6: the stem of the file /enemy/burner1x6_right.nsbmd this object loads.
 class Burner1x6 : public ReactiveObject {
 public:

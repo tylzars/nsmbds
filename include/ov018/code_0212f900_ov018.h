@@ -24,6 +24,11 @@ struct Unk02130324 {
 
 class Collider;
 
+#define BOSSPUKU_DEFEAT_STEP_WAIT_FIRST_ANIMATION_END 0
+#define BOSSPUKU_DEFEAT_STEP_WAIT_SECOND_ANIMATION_END 1
+#define BOSSPUKU_DEFEAT_STEP_FALL 2
+#define BOSSPUKU_DEFEAT_STEP_FALL_AFTER_KEY 3
+
 class Bosspuku : public ReactiveObject {
 public:
     Bosspuku() {}

@@ -220,19 +220,19 @@ BOOL Burner1x6::AdvanceBurnerShown(s32 a) {
                     mScale.y = mScale.x;
                 }
                 switch (mDirection) {
-                    case 2:
+                    case BURNER_1X6_DIRECTION_UP:
                         UpdateColliderUp();
                         break;
 
-                    case 3:
+                    case BURNER_1X6_DIRECTION_DOWN:
                         UpdateColliderDown();
                         break;
 
-                    case 1:
+                    case BURNER_1X6_DIRECTION_LEFT:
                         UpdateColliderLeft();
                         break;
 
-                    case 0:
+                    case BURNER_1X6_DIRECTION_RIGHT:
 
                     default:
                         UpdateColliderRight();

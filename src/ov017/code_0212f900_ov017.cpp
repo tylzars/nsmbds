@@ -436,7 +436,7 @@ void ThunderJugem::AdvanceFogTable() {
                 }
             } else {
                 mFogPulseTimer = 20;
-                mFogState = 4;
+                mFogState = THUNDER_JUGEM_FOG_STATE_HOLD_AFTER_RAMP;
             }
             v = mFogTableByte;
             w = (v << 24) | (v << 16) | (v << 8) | v;
@@ -445,7 +445,7 @@ void ThunderJugem::AdvanceFogTable() {
             }
             G3X_SetFogTable(mFogTable);
             break;
-        case 4:
+        case THUNDER_JUGEM_FOG_STATE_HOLD_AFTER_RAMP:
             if (mUnk_5a9 >= 0x50) {
                 mFogState = 5;
             }

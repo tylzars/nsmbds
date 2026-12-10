@@ -70,7 +70,7 @@ s32 LobbyScreen::TryInitOnCreate() {
             break;
     }
     if (v1 == 0) {
-        mState = 14;
+        mState = LOBBY_SCREEN_STATE_WAIT_FADE_CLEAR;
     }
     TryLoadArchiveSlotPositiveAlignment(21, 0);
     if (mKind == 0) {
@@ -188,13 +188,13 @@ s32 LobbyScreen::AdvanceOnExecute() {
             if (playerCount == 4 || (playerCount > 1 && mStartButton.TryTakeStartPress(0) != 0)) {
                 if (mKind == 0) {
                     func_020010a8();
-                    mState = 2;
+                    mState = LOBBY_SCREEN_STATE_START_PRESS_RENEW_SOUND;
                     mStateCounter = 0;
                     data_0203ab6c = 1;
                 } else {
                     func_02001000();
                     mIsStartCounting = 1;
-                    mState = 7;
+                    mState = LOBBY_SCREEN_STATE_RENEW_SOUND_UNTIL_START_FRAMES;
                 }
                 PrintMainScreenMessage(151);
                 mStartButton.mIsEnabled = 0;
@@ -215,7 +215,7 @@ s32 LobbyScreen::AdvanceOnExecute() {
             }
             if (mKind == 2) {
                 PrintMainScreenMessage(147);
-                mState = 0;
+                mState = LOBBY_SCREEN_STATE_SLOT_PRESS_AFTER_BACK_PRESS;
                 for (s32 v4 = 0; v4 < 4; v4++) {
                     mSlotButtons[v4].ResetAndSlideOut();
                 }
@@ -228,7 +228,7 @@ s32 LobbyScreen::AdvanceOnExecute() {
             }
             break;
         }
-        case 0:
+        case LOBBY_SCREEN_STATE_SLOT_PRESS_AFTER_BACK_PRESS:
         case LOBBY_SCREEN_STATE_SLOT_PRESS: {
             if (mBackButton.TryTakeBackPress(-1) != 0) {
                 func_ov130_02128d38();
@@ -271,7 +271,7 @@ s32 LobbyScreen::AdvanceOnExecute() {
                     }
                     StartSound(NCS_SE_SYS_TITLE_BUTTON);
                     if (mKind == 3) {
-                        mState = 4;
+                        mState = LOBBY_SCREEN_STATE_SLOT_PRESS_POLL;
                     } else {
                         data_0208b590 |= 5;
                         mState = LOBBY_SCREEN_STATE_TAKE_START_PRESS;
@@ -282,7 +282,7 @@ s32 LobbyScreen::AdvanceOnExecute() {
             }
             break;
         }
-        case 4:
+        case LOBBY_SCREEN_STATE_SLOT_PRESS_POLL:
             if (func_020461c0() != 0) {
                 PrintMainScreenMessage(148);
                 mStateCounter = 180;
@@ -290,7 +290,7 @@ s32 LobbyScreen::AdvanceOnExecute() {
                 break;
             }
             if (func_ov130_02128fb8_inline_a() == 0) {
-                mState = 6;
+                mState = LOBBY_SCREEN_STATE_RENEW_SOUND_UNTIL_READY;
                 mStateCounter = 0;
                 PrintMainScreenMessage(151);
                 mBackButton.mIsShown = 0;
@@ -313,10 +313,10 @@ s32 LobbyScreen::AdvanceOnExecute() {
                 ResetToSlotPressState();
             }
             break;
-        case 2:
+        case LOBBY_SCREEN_STATE_START_PRESS_RENEW_SOUND:
             RenewPlayingSound();
             if (func_ov130_02128fb8_inline_b() == 0) {
-                mState = 6;
+                mState = LOBBY_SCREEN_STATE_RENEW_SOUND_UNTIL_READY;
                 mStateCounter = 0;
                 func_02009800();
                 mUnloadsArchiveSlotList = 1;
@@ -327,7 +327,7 @@ s32 LobbyScreen::AdvanceOnExecute() {
                 gStatusBits |= 0x8000;
             }
             break;
-        case 6:
+        case LOBBY_SCREEN_STATE_RENEW_SOUND_UNTIL_READY:
             RenewPlayingSound();
             if (func_ov130_02128fb8_inline_c() != 0) {
                 if (IsMultiBootParentActive() != 0) {
@@ -335,7 +335,7 @@ s32 LobbyScreen::AdvanceOnExecute() {
                 }
                 data_0208b590 &= ~5;
                 func_0200edd4(2);
-                mState = 7;
+                mState = LOBBY_SCREEN_STATE_RENEW_SOUND_UNTIL_START_FRAMES;
                 mStateCounter = 0;
                 mIsMessageTimerActive = 1;
                 mIsStartCounting = 1;
@@ -346,7 +346,7 @@ s32 LobbyScreen::AdvanceOnExecute() {
                 gStatusBits |= 0x8000;
             }
             break;
-        case 7:
+        case LOBBY_SCREEN_STATE_RENEW_SOUND_UNTIL_START_FRAMES:
             RenewPlayingSound();
             if (mStartFrames >= 300) {
                 if (func_ov130_02128fb8_inline_c() != 0) {
@@ -364,11 +364,11 @@ s32 LobbyScreen::AdvanceOnExecute() {
                 func_ov130_02122f60();
                 SetupSoundGroupWithOne(2);
                 func_0200e7c4(0);
-                mState = 9;
+                mState = LOBBY_SCREEN_STATE_WAIT_OUTPUT_EFFECT;
                 mStateCounter = 60;
             }
             break;
-        case 9:
+        case LOBBY_SCREEN_STATE_WAIT_OUTPUT_EFFECT:
             if (func_0200e7ac(0) == 0) {
                 mStateCounter -= 1;
                 if (mStateCounter == 0) {
@@ -380,13 +380,13 @@ s32 LobbyScreen::AdvanceOnExecute() {
             InitByteExchangeRandomState();
             func_0200edd4(1);
             data_ov130_02137de4 = 0x14a;
-            mState = 12;
+            mState = LOBBY_SCREEN_STATE_REQUEST_OBJECT;
             break;
-        case 12:
+        case LOBBY_SCREEN_STATE_REQUEST_OBJECT:
             RequestObjectIfChangedWithValue(data_ov130_02137de4, 0, 0x7fff);
-            mState = 15;
+            mState = LOBBY_SCREEN_STATE_OBJECT_REQUESTED;
             break;
-        case 13: {
+        case LOBBY_SCREEN_STATE_AFTER_SHUT_DOWN_CONNECTION: {
             BOOL v13 = 0;
             BOOL v12 = 0;
             u8 v14 = data_020887fc;
@@ -398,17 +398,17 @@ s32 LobbyScreen::AdvanceOnExecute() {
             }
             if (v13 == 0) {
                 RequestObjectIfChangedWithValue(0x14d, 0, 0);
-                mState = 15;
+                mState = LOBBY_SCREEN_STATE_OBJECT_REQUESTED;
             }
             break;
         }
-        case 14:
+        case LOBBY_SCREEN_STATE_WAIT_FADE_CLEAR:
             if (data_0208b614->IsFadeClear() != 0) {
                 gStatusBits |= 0x8000;
             }
             break;
     }
-    if (mState >= 7 && mState < 8) {
+    if (mState >= LOBBY_SCREEN_STATE_RENEW_SOUND_UNTIL_START_FRAMES && mState < LOBBY_SCREEN_STATE_COUNT_DOWN_THEN_STOP_AND_START_OUTPUT_EFFECT) {
         mStateCounter += 1;
         if (mStateCounter >= 0x1518) {
             gStatusBits |= 0x8000;
@@ -505,7 +505,7 @@ void LobbyScreen::ResetToSlotPressState() {
 
 void LobbyScreen::func_ov130_02128d38() {
     ShutDownConnection();
-    mState = 13;
+    mState = LOBBY_SCREEN_STATE_AFTER_SHUT_DOWN_CONNECTION;
 }
 
 void LobbyScreen::RenewPlayingSound() {

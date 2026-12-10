@@ -144,10 +144,10 @@ s32 RouletteScreen::AdvanceOnExecute() {
     switch (mState) {
         case 0:
             if (func_0200e73c() != 0) {
-                mState = 1;
+                mState = ROULETTE_SCREEN_STATE_WAIT_FADE_CLEAR;
             }
             break;
-        case 1:
+        case ROULETTE_SCREEN_STATE_WAIT_FADE_CLEAR:
             if (data_0208b614->IsFadeClear() != 0) {
                 if (mEntryIndex != 4) {
                     mSpinFrameCount = (AdvanceRandomAndSetCaller() >> 16) % 120 + 120;
@@ -164,11 +164,11 @@ s32 RouletteScreen::AdvanceOnExecute() {
                     mMoveFrameCount = 6;
                     mRandomEntryIndex = 0;
                     mPrevRandomEntryIndex = 5;
-                    mState = 2;
+                    mState = ROULETTE_SCREEN_STATE_RANDOM_ENTRY_SPIN;
                 }
             }
             break;
-        case 2:
+        case ROULETTE_SCREEN_STATE_RANDOM_ENTRY_SPIN:
             entryCount = data_02088804 != 2 ? 3 : 4;
             mSpinFrames = mSpinFrames + 1;
             mMoveFrames = mMoveFrames + 1;
@@ -212,10 +212,10 @@ s32 RouletteScreen::AdvanceOnExecute() {
                 mCycleFrames = 0;
                 mCycleIndex = 0;
                 NopOnCycleStep();
-                mState = 3;
+                mState = ROULETTE_SCREEN_STATE_CYCLE_UNTIL_TIMER_ENDS;
             }
             break;
-        case 3:
+        case ROULETTE_SCREEN_STATE_CYCLE_UNTIL_TIMER_ENDS:
             mCycleFrames = mCycleFrames + 1;
             if (mCycleFrames >= 8) {
                 mCycleFrames = 0;
@@ -252,7 +252,7 @@ s32 RouletteScreen::AdvanceOnExecute() {
                 RenderTextToScreenMap(127, 0, 0, 1, 0);
             }
             StartMusicOrStopIfNegative(19);
-            mState = 1;
+            mState = ROULETTE_SCREEN_STATE_WAIT_FADE_CLEAR;
             break;
         case ROULETTE_SCREEN_STATE_MOVE_CURSOR:
             mSpinFrames = mSpinFrames + 1;
@@ -310,7 +310,7 @@ s32 RouletteScreen::AdvanceOnExecute() {
                         RenderTextToScreenMap(129, 0, 0, 1, 0);
                         mPlayingSoundId = 0;
                         mTimer = 90;
-                        mState = 6;
+                        mState = ROULETTE_SCREEN_STATE_TIMER_THEN_SECOND_CELL_PALETTE;
                         break;
                     default:
                         StartSound(NCS_SE_VS_MENU_GAMESELECT);
@@ -318,16 +318,16 @@ s32 RouletteScreen::AdvanceOnExecute() {
                 }
             }
             break;
-        case 6:
+        case ROULETTE_SCREEN_STATE_TIMER_THEN_SECOND_CELL_PALETTE:
             if (mTimer != 0) {
                 mTimer = mTimer - 1;
                 if (mTimer == 0) {
                     LoadCursorCellPalette(1);
-                    mState = 7;
+                    mState = ROULETTE_SCREEN_STATE_SPIN_UNTIL_FRAME_COUNT;
                 }
             }
             break;
-        case 7:
+        case ROULETTE_SCREEN_STATE_SPIN_UNTIL_FRAME_COUNT:
             mSpinFrames = mSpinFrames + 1;
             if (mSpinFrames != mSpinFrameCount) {
                 mPlayingSoundId = StartOrRenewSoundEntryId(mPlayingSoundId, 132, 0);
@@ -349,10 +349,10 @@ s32 RouletteScreen::AdvanceOnExecute() {
                 RenderTextToScreenMap(130, 0, 0, 1, 0);
                 StartMusicOrStopIfNegative(20);
                 mTimer = 120;
-                mState = 8;
+                mState = ROULETTE_SCREEN_STATE_TIMER_THEN_SET_ROUND_INDEX;
             }
             break;
-        case 8:
+        case ROULETTE_SCREEN_STATE_TIMER_THEN_SET_ROUND_INDEX:
             if (mTimer != 0) {
                 mTimer = mTimer - 1;
             }
@@ -444,14 +444,14 @@ void RouletteScreen::DrawCursor() {
     } else {
         cellTableOffset = 0;
     }
-    if (mState >= 6) {
+    if (mState >= ROULETTE_SCREEN_STATE_TIMER_THEN_SECOND_CELL_PALETTE) {
         mSequenceFrames = mSequenceFrames + 1;
         if ((mSequenceFrames & 7) == 0) {
             mSequenceIndex = mSequenceIndex + 1;
             mSequenceIndex = mSequenceIndex & 3;
         }
     }
-    if (mState == 1) {
+    if (mState == ROULETTE_SCREEN_STATE_WAIT_FADE_CLEAR) {
         return;
     }
     AddOamEntriesToSecondListEx(data_02042590[gCursorImageSequence[mSequenceIndex]],
@@ -461,10 +461,10 @@ void RouletteScreen::DrawCursor() {
 
 void RouletteScreen::DrawRevealedNumber() {
     u8 v1;
-    if (mState < 7) {
+    if (mState < ROULETTE_SCREEN_STATE_SPIN_UNTIL_FRAME_COUNT) {
         return;
     }
-    if (mState < 8) {
+    if (mState < ROULETTE_SCREEN_STATE_TIMER_THEN_SET_ROUND_INDEX) {
         AddOamEntriesToSecondListEx(data_02042590[52], 104, 112, -1, 1);
         v1 = AdvanceRandomAndSetCaller() % 100;
         AddOamEntriesToSecondListEx(data_02042590[v1 / 10 + 34], 136, 112, -1, 1);

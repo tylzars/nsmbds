@@ -51,7 +51,7 @@ s32 GameOverScreen::TryInitOnCreate() {
         mSlots[i].mSlotIndex = i;
     }
     mMusicStartTimer = 20;
-    mState = 0;
+    mState = GAME_OVER_SCREEN_STATE_DROP_SLOTS;
     mStateTimer = 300;
     mSelectedIndex = 0;
     mChoicePanel.func_020144a8();
@@ -70,13 +70,13 @@ s32 GameOverScreen::Release() {
 
 s32 GameOverScreen::DrawObject() {
     switch (mState) {
-        case 0:
+        case GAME_OVER_SCREEN_STATE_DROP_SLOTS:
             for (s32 i = 0; i < 8; i++) {
                 mSlots[i].DrawByState();
             }
             break;
-        case 1:
-        case 2:
+        case GAME_OVER_SCREEN_STATE_CHOOSE_OPTION:
+        case GAME_OVER_SCREEN_STATE_LEAVING:
             mChoicePanel.DrawSelectedEdges(mSelectedIndex, 0, 0);
             mChoicePanel.DrawLinesAndOptions(0, 0);
             func_0201486c(0, 0, 0);
@@ -106,7 +106,7 @@ void GameOverScreen::AdvanceSlotsAndTimers() {
     if (mStateTimer > 0) {
         mStateTimer = mStateTimer - 1;
     } else {
-        mState = 1;
+        mState = GAME_OVER_SCREEN_STATE_CHOOSE_OPTION;
     }
 }
 
@@ -121,7 +121,7 @@ void GameOverScreen::AdvanceSelection() {
         } else {
             RequestObjectAndFadeOut(4, 0);
         }
-        mState = 2;
+        mState = GAME_OVER_SCREEN_STATE_LEAVING;
     } else if ((pressedBits & 0x40) != 0) {
         if (mSelectedIndex > 0) {
             StartSoundId(SE_SYS_CURSOR, 0);
@@ -137,10 +137,10 @@ void GameOverScreen::AdvanceSelection() {
 
 s32 GameOverScreen::AdvanceOnExecute() {
     switch (mState) {
-        case 0:
+        case GAME_OVER_SCREEN_STATE_DROP_SLOTS:
             AdvanceSlotsAndTimers();
             break;
-        case 1:
+        case GAME_OVER_SCREEN_STATE_CHOOSE_OPTION:
             AdvanceSelection();
             break;
     }

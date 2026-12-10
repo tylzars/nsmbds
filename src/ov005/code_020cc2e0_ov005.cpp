@@ -86,10 +86,10 @@ s32 SaveResetScene::TryInitOnCreate() {
         case 15:
         case 16:
         case 17:
-            mState = 0;
+            mState = SAVE_RESET_SCENE_STATE_WAIT_TO_ENABLE_LCD;
             break;
         case 5:
-            mState = 2;
+            mState = SAVE_RESET_SCENE_STATE_TIMER_BEFORE_PRESS;
             mTimer = 120;
             if (mEntryMask != SAVE_RESET_SCENE_ENTRY_SLOTS_AND_VALUE_TABLE) {
                 a = 0;
@@ -97,21 +97,21 @@ s32 SaveResetScene::TryInitOnCreate() {
             }
             break;
         case 0:
-            mState = 2;
+            mState = SAVE_RESET_SCENE_STATE_TIMER_BEFORE_PRESS;
             mTimer = 120;
             ReadArgumentTextsForCheckMask();
             break;
         case 7:
-            mState = 2;
+            mState = SAVE_RESET_SCENE_STATE_TIMER_BEFORE_PRESS;
             mTimer = 120;
             mEntryMask = SAVE_RESET_SCENE_ENTRY_SLOT_INDEX;
             break;
         case 11:
-            mState = 6;
+            mState = SAVE_RESET_SCENE_STATE_CHOICE_FIRST;
             mEntryMask = SAVE_RESET_SCENE_ENTRY_ALL;
             break;
         default:
-            mState = 0;
+            mState = SAVE_RESET_SCENE_STATE_WAIT_TO_ENABLE_LCD;
             break;
     }
     SetupMessage(a);
@@ -136,13 +136,13 @@ void SaveResetScene::NotifyEndRequested() {}
 
 s32 SaveResetScene::DrawObject() {
     switch (mState) {
-        case 6:
-        case 7:
+        case SAVE_RESET_SCENE_STATE_CHOICE_FIRST:
+        case SAVE_RESET_SCENE_STATE_CHOICE_SECOND:
             mChoicePanel.DrawSelectedEdges(mSelectedIndex, 0, 0);
             break;
-        case 3:
-        case 9:
-        case 11:
+        case SAVE_RESET_SCENE_STATE_UNTIL_PRESSED:
+        case SAVE_RESET_SCENE_STATE_UNTIL_PRESSED_AFTER_RESET:
+        case SAVE_RESET_SCENE_STATE_UNTIL_PRESSED_BEFORE_NEXT_ENTRY:
             func_02014824(0, 0);
             break;
     }
@@ -156,28 +156,28 @@ s32 SaveResetScene::AdvanceOnExecute() {
         return 1;
     }
     switch (mState) {
-        case 0:
-            mState = 1;
+        case SAVE_RESET_SCENE_STATE_WAIT_TO_ENABLE_LCD:
+            mState = SAVE_RESET_SCENE_STATE_ENABLE_LCD_AND_HALT;
             break;
-        case 1:
+        case SAVE_RESET_SCENE_STATE_ENABLE_LCD_AND_HALT:
             AdvanceEnableLcdAndHalt();
             break;
-        case 2:
-        case 4:
-        case 8:
-        case 10:
+        case SAVE_RESET_SCENE_STATE_TIMER_BEFORE_PRESS:
+        case SAVE_RESET_SCENE_STATE_TIMER_BEFORE_RESET:
+        case SAVE_RESET_SCENE_STATE_TIMER_AFTER_RESET:
+        case SAVE_RESET_SCENE_STATE_TIMER_BEFORE_NEXT_ENTRY:
             AdvanceStateTimer();
             break;
-        case 3:
-        case 9:
-        case 11:
+        case SAVE_RESET_SCENE_STATE_UNTIL_PRESSED:
+        case SAVE_RESET_SCENE_STATE_UNTIL_PRESSED_AFTER_RESET:
+        case SAVE_RESET_SCENE_STATE_UNTIL_PRESSED_BEFORE_NEXT_ENTRY:
             AdvanceUntilPressed();
             break;
-        case 5:
+        case SAVE_RESET_SCENE_STATE_RESET:
             AdvanceResetState();
             break;
-        case 6:
-        case 7:
+        case SAVE_RESET_SCENE_STATE_CHOICE_FIRST:
+        case SAVE_RESET_SCENE_STATE_CHOICE_SECOND:
             AdvanceChoiceState();
             break;
     }
@@ -203,17 +203,17 @@ void SaveResetScene::AdvanceUntilPressed() {
     }
     StartSoundId(SE_SYS_DECIDE, NULL);
     switch (mState) {
-        case 3:
+        case SAVE_RESET_SCENE_STATE_UNTIL_PRESSED:
             SetupMessage(9);
-            mState = 4;
+            mState = SAVE_RESET_SCENE_STATE_TIMER_BEFORE_RESET;
             mTimer = 120;
             gSleepFlags = gSleepFlags | 0x10;
             break;
-        case 9:
-            mState = 0;
+        case SAVE_RESET_SCENE_STATE_UNTIL_PRESSED_AFTER_RESET:
+            mState = SAVE_RESET_SCENE_STATE_WAIT_TO_ENABLE_LCD;
             RequestObjectAndFadeOut(4, 0);
             break;
-        case 11:
+        case SAVE_RESET_SCENE_STATE_UNTIL_PRESSED_BEFORE_NEXT_ENTRY:
             if (mEntryMask == SAVE_RESET_SCENE_ENTRY_SLOTS_AND_VALUE_TABLE) {
                 SetupMessage(5);
             } else {
@@ -221,7 +221,7 @@ void SaveResetScene::AdvanceUntilPressed() {
                 SetupMessage(0);
                 RefreshLineOffsetForBitCount();
             }
-            mState = 2;
+            mState = SAVE_RESET_SCENE_STATE_TIMER_BEFORE_PRESS;
             mTimer = 120;
             break;
         default:
@@ -234,10 +234,10 @@ void SaveResetScene::AdvanceResetState() {
     if (TryResetAndWriteBlocksForCheckMask() != 0) {
         u32 a = mUnk_08 & SAVE_RESET_SCENE_ENTRY_SLOTS_AND_VALUE_TABLE;
         if (mEntryMask == SAVE_RESET_SCENE_ENTRY_SLOT_INDEX && a != 0) {
-            mState = 10;
+            mState = SAVE_RESET_SCENE_STATE_TIMER_BEFORE_NEXT_ENTRY;
             mEntryMask = a;
         } else {
-            mState = 8;
+            mState = SAVE_RESET_SCENE_STATE_TIMER_AFTER_RESET;
         }
         SetupMessage(10);
         mTimer = 120;
@@ -245,7 +245,7 @@ void SaveResetScene::AdvanceResetState() {
         func_02006444(data_02088bdc.mSlotIndexBlock.mCaptureOutputLevel);
     } else {
         SetupMessage(8);
-        mState = 0;
+        mState = SAVE_RESET_SCENE_STATE_WAIT_TO_ENABLE_LCD;
     }
     gSleepFlags = gSleepFlags & ~0x10;
 }
@@ -266,16 +266,16 @@ void SaveResetScene::AdvanceChoiceState() {
         StartSoundId(SE_SYS_DECIDE, NULL);
         if (mSelectedIndex != 0) {
             RequestObjectAndFadeOut(4, 0);
-            mState = 0;
+            mState = SAVE_RESET_SCENE_STATE_WAIT_TO_ENABLE_LCD;
         } else {
             switch (mState) {
-                case 6:
-                    mState = 7;
+                case SAVE_RESET_SCENE_STATE_CHOICE_FIRST:
+                    mState = SAVE_RESET_SCENE_STATE_CHOICE_SECOND;
                     SetupMessage(14);
                     break;
-                case 7:
+                case SAVE_RESET_SCENE_STATE_CHOICE_SECOND:
                     SetupMessage(9);
-                    mState = 4;
+                    mState = SAVE_RESET_SCENE_STATE_TIMER_BEFORE_RESET;
                     mTimer = 120;
                     gSleepFlags = gSleepFlags | 0x10;
                     break;

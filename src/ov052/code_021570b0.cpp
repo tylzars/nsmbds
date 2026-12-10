@@ -122,7 +122,7 @@ s32 OpponentSearchScreen::TryInitOnCreate() {
     mUnk_5c = 0x9c;
     mUnk_60 = 0xf;
     mNextPage = 0;
-    mSearchKind = 3;
+    mSearchKind = OPPONENT_SEARCH_KIND_UNDECIDED;
     mStep = 0;
     mCounter = 0;
     mSelectedOpponentKind = 0;
@@ -422,13 +422,13 @@ void OpponentSearchScreen::DrawCenterImage() {
 
 void OpponentSearchScreen::EnterThirdPage() {
     s32 messageIndex;
-    if (mSearchKind == 3) {
+    if (mSearchKind == OPPONENT_SEARCH_KIND_UNDECIDED) {
         if (mSelectedOpponentKind != 0) {
-            mSearchKind = 0;
+            mSearchKind = OPPONENT_SEARCH_KIND_PARENT_SESSION;
         } else if (mSelectedCharacter != 0) {
-            mSearchKind = 2;
+            mSearchKind = OPPONENT_SEARCH_KIND_FIND_ENTRY;
         } else {
-            mSearchKind = 1;
+            mSearchKind = OPPONENT_SEARCH_KIND_MESSAGE_THREAD;
         }
     }
     messageIndex = gSearchMessageByKind[mSearchKind];
@@ -453,7 +453,7 @@ void OpponentSearchScreen::AdvanceThirdPage() {
         mIsGoingBack = 1;
         mButtons[2].StartNudge();
         RequestPageAndStartTimer(&gSecondPage, 30, 1);
-        mSearchKind = 3;
+        mSearchKind = OPPONENT_SEARCH_KIND_UNDECIDED;
         mHasLastFoundId = 0;
         mFoundIdTimer = 0;
         ShutDownConnection();
@@ -565,12 +565,12 @@ void OpponentSearchScreen::AdvanceFourthPage() {
                     mSelectedAnswer = pressedIndex;
                     mButtons[mSelectedAnswer].StartNudge();
                     mButtons[mSelectedAnswer ^ 1].mPaletteOffset = 2;
-                    if (mSearchKind == 0) {
+                    if (mSearchKind == OPPONENT_SEARCH_KIND_PARENT_SESSION) {
                         func_020010a8();
                         mCounter = 30;
                         mStep = 2;
                         StartSoundId(SE_SYS_DECIDE, 0);
-                    } else if (mSearchKind == 1) {
+                    } else if (mSearchKind == OPPONENT_SEARCH_KIND_MESSAGE_THREAD) {
                         func_02001000();
                         RequestPageAndStartTimer(&gConnectPage, 30, 1);
                     } else {
@@ -711,19 +711,19 @@ void OpponentSearchScreen::EnterConnectPage() {
     s32 messageIndex = 9;
     mTextPanel.SetupMainCanvasWithArgument(&messageIndex);
     reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | 0x1800;
-    if (mSearchKind == 0 && mSelectedCharacter == 1) {
+    if (mSearchKind == OPPONENT_SEARCH_KIND_PARENT_SESSION && mSelectedCharacter == 1) {
         data_0208ae54[0] = 1;
         data_0208ae54[1] = 0;
     } else {
         data_0208ae54[0] = 0;
         data_0208ae54[1] = 1;
     }
-    if (mSearchKind != 0) {
-        mStep = 1;
+    if (mSearchKind != OPPONENT_SEARCH_KIND_PARENT_SESSION) {
+        mStep = OPPONENT_SEARCH_CONNECT_STEP_WAIT_LINK_CONNECTED;
     } else {
         mSubScreen.LoadSubScreen();
         gScreenTransitionHolder.mScreenTransition.RequestFadeInBothSlots();
-        mStep = 0;
+        mStep = OPPONENT_SEARCH_CONNECT_STEP_WAIT_LINK_STATE_CHANGE;
     }
     mCounter = 0;
 }
@@ -752,7 +752,7 @@ void OpponentSearchScreen::AdvanceConnectPage() {
         gScreenTransitionHolder.mScreenTransition.EnableMainScreenBothSlots();
     }
     switch (mStep) {
-        case 0: {
+        case OPPONENT_SEARCH_CONNECT_STEP_WAIT_LINK_STATE_CHANGE: {
             BOOL isLinkStateOne = data_020887fc == 1;
             if (isLinkStateOne) {
                 mCounter++;
@@ -760,12 +760,12 @@ void OpponentSearchScreen::AdvanceConnectPage() {
                     gStatusBits |= 0x8000;
                 }
             } else {
-                mStep = 1;
+                mStep = OPPONENT_SEARCH_CONNECT_STEP_WAIT_LINK_CONNECTED;
                 mCounter = 0;
             }
             break;
         }
-        case 1: {
+        case OPPONENT_SEARCH_CONNECT_STEP_WAIT_LINK_CONNECTED: {
             BOOL isLinkConnected = data_02088800 == 2;
             if (isLinkConnected) {
                 if (data_02088804 != 2) {
@@ -780,7 +780,7 @@ void OpponentSearchScreen::AdvanceConnectPage() {
                 } else {
                     gLinkSessionKind = 2;
                 }
-                mStep = 2;
+                mStep = OPPONENT_SEARCH_CONNECT_STEP_START_MAIN_SCREEN_THREAD;
                 mCounter = 0;
             } else {
                 mCounter++;
@@ -790,25 +790,25 @@ void OpponentSearchScreen::AdvanceConnectPage() {
             }
             break;
         }
-        case 2:
+        case OPPONENT_SEARCH_CONNECT_STEP_START_MAIN_SCREEN_THREAD:
             if (IsAnyParticipantMultiBootChild() == 0 || func_02047694() != 0) {
                 StartThreadOrRunDirectly(InitMainScreenThreadEntry, 0, 20, 0, 0x1000);
-                mStep = 3;
+                mStep = OPPONENT_SEARCH_CONNECT_STEP_WAIT_THREAD_END;
             }
             break;
-        case 3: {
+        case OPPONENT_SEARCH_CONNECT_STEP_WAIT_THREAD_END: {
             BOOL isStillLinkConnected = data_02088800 == 2;
             if (!isStillLinkConnected || TryFreeThreadStackIfTerminated() == 0) {
                 break;
             }
-            mStep = 4;
+            mStep = OPPONENT_SEARCH_CONNECT_STEP_SEND_VALUE;
         }
-        case 4:
+        case OPPONENT_SEARCH_CONNECT_STEP_SEND_VALUE:
             if (mValueExchange.TrySendValue((s32 *) &mSentValue) != 0) {
-                mStep = 5;
+                mStep = OPPONENT_SEARCH_CONNECT_STEP_WAIT_RECEIVED_BITS;
             }
             break;
-        case 5: {
+        case OPPONENT_SEARCH_CONNECT_STEP_WAIT_RECEIVED_BITS: {
             u8 receivedBits = mReceivedMask;
             BOOL hasAllBits = 1;
             s32 slotIndex;
@@ -820,11 +820,11 @@ void OpponentSearchScreen::AdvanceConnectPage() {
             }
             if (hasAllBits) {
                 func_0200e7c4(0);
-                mStep = 6;
+                mStep = OPPONENT_SEARCH_CONNECT_STEP_REQUEST_OBJECT;
             }
             break;
         }
-        case 6:
+        case OPPONENT_SEARCH_CONNECT_STEP_REQUEST_OBJECT:
             if (func_0200e7ac(0) != 0) {
                 func_0200e7b8(0);
                 InitByteExchangeRandomState();
@@ -835,24 +835,24 @@ void OpponentSearchScreen::AdvanceConnectPage() {
                 } else {
                     RequestObjectAndFadeOut(5, 0);
                 }
-                mStep = 7;
+                mStep = OPPONENT_SEARCH_CONNECT_STEP_DONE;
             }
             break;
     }
-    if (mStep >= 2 && mStep < 7) {
+    if (mStep >= OPPONENT_SEARCH_CONNECT_STEP_START_MAIN_SCREEN_THREAD && mStep < OPPONENT_SEARCH_CONNECT_STEP_DONE) {
         mCounter++;
         if (mCounter >= 0x1518) {
             gStatusBits |= 0x8000;
         }
     }
-    if (mSearchKind == 0) {
+    if (mSearchKind == OPPONENT_SEARCH_KIND_PARENT_SESSION) {
         mSubScreen.UpdateSubScreen();
     }
 }
 
 void OpponentSearchScreen::DrawConnectPage() {
     AddMainOamEntriesWithScale(data_ov011_0212f54c, 0x80, 0x60, 0, 0, 0, 0, 0, 0, 0);
-    if (mSearchKind == 0) {
+    if (mSearchKind == OPPONENT_SEARCH_KIND_PARENT_SESSION) {
         mSubScreen.DrawSubScreen();
     }
 }
@@ -907,13 +907,13 @@ void OpponentSearchScreen::UpdateLabelPositions() {
 BOOL OpponentSearchScreen::TryStartSearch() {
     BOOL started = 0;
     switch (mSearchKind) {
-        case 1:
+        case OPPONENT_SEARCH_KIND_MESSAGE_THREAD:
             started = SetGgidAndTryCreateMessageThread();
             break;
-        case 2:
+        case OPPONENT_SEARCH_KIND_FIND_ENTRY:
             started = func_02010a3c();
             break;
-        case 0:
+        case OPPONENT_SEARCH_KIND_PARENT_SESSION:
             started = SetGgidAndTryStartParentSession(mSelectedCharacter);
             break;
     }
@@ -921,7 +921,7 @@ BOOL OpponentSearchScreen::TryStartSearch() {
 }
 
 u8 *OpponentSearchScreen::FindEntry() {
-    if (mSearchKind == 2) {
+    if (mSearchKind == OPPONENT_SEARCH_KIND_FIND_ENTRY) {
         s32 i;
         for (i = 0; i < 4; i++) {
             u8 *candidateEntry = func_02001050(i);
@@ -956,7 +956,7 @@ u8 *OpponentSearchScreen::FindEntry() {
 
 void OpponentSearchScreen::ReceiveSlotValue(s32 slotIndex) {
     u8 *deliveredValue = mValueExchange.mParticipantBuffers[slotIndex];
-    if (mSearchKind == 0 && slotIndex != 0) {
+    if (mSearchKind == OPPONENT_SEARCH_KIND_PARENT_SESSION && slotIndex != 0) {
         data_02085ad4[slotIndex] = data_02085ad4[0];
     } else {
         data_02085ad4[slotIndex] = *deliveredValue;

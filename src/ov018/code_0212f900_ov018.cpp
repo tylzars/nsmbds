@@ -585,7 +585,7 @@ BOOL Bosspuku::AdvanceDefeatFog(s32 a) {
         mIsExecuteHoldSkipped = 1;
         mCollider.RemoveFromColliderList();
         mUnk_579 = 0;
-        mDefeatStep = 0;
+        mDefeatStep = BOSSPUKU_DEFEAT_STEP_WAIT_FIRST_ANIMATION_END;
         mFirstDefeatEmitterEntry = 0;
         mSecondDefeatEmitterEntry = 0;
         mDefeatTimerRunning = 1;
@@ -605,7 +605,7 @@ BOOL Bosspuku::AdvanceDefeatFog(s32 a) {
         mBosspukuNsbmdAndNsbca.mFrameIndexCounter.AdvanceFrame();
         mBosspukuNsbtp.AdvanceAnimationFrame();
         switch (mDefeatStep) {
-            case 0:
+            case BOSSPUKU_DEFEAT_STEP_WAIT_FIRST_ANIMATION_END:
                 if (mBosspukuNsbmdAndNsbca.mFrameIndexCounter.IsAtEnd() != 0 && mFlashToggle == 0) {
                     mBosspukuNsbmdAndNsbca.StartAnimation(1, 0x40000000, 0x800, 0);
                     mBosspukuNsbtp.StartAnimation(1, 0x40000000, 0x800, 0);
@@ -623,10 +623,10 @@ BOOL Bosspuku::AdvanceDefeatFog(s32 a) {
                     reg_G3X_FOG_COLOR = 0x1f7fff;
                     mFlashToggle = 1;
                     func_02021f58(0x8000);
-                    mDefeatStep = 1;
+                    mDefeatStep = BOSSPUKU_DEFEAT_STEP_WAIT_SECOND_ANIMATION_END;
                 }
                 break;
-            case 1:
+            case BOSSPUKU_DEFEAT_STEP_WAIT_SECOND_ANIMATION_END:
                 if (mBosspukuNsbmdAndNsbca.mFrameIndexCounter.IsAtEnd() != 0) {
                     mBosspukuNsbmdAndNsbca.StartAnimation(2, 0, 0x800, 0);
                     mBosspukuNsbtp.StartAnimation(2, 0, 0x800, 0);
@@ -635,11 +635,11 @@ BOOL Bosspuku::AdvanceDefeatFog(s32 a) {
                     mVelocity.y = 0;
                     mVerticalAcceleration = -0x300;
                     mTargetVelocity.y = -0x4000;
-                    mDefeatStep = 2;
+                    mDefeatStep = BOSSPUKU_DEFEAT_STEP_FALL;
                 }
                 break;
-            case 2:
-            case 3:
+            case BOSSPUKU_DEFEAT_STEP_FALL:
+            case BOSSPUKU_DEFEAT_STEP_FALL_AFTER_KEY:
             case 4:
                 this->AdvanceVelocityY();
                 this->AdvancePositionByAngle();
@@ -649,10 +649,10 @@ BOOL Bosspuku::AdvanceDefeatFog(s32 a) {
                         mRotation.mAngleZ = -0x8000;
                     }
                 }
-                if (mPos.y < data_ov000_020cae0c[gCurrentSlot] && mDefeatStep == 2) {
+                if (mPos.y < data_ov000_020cae0c[gCurrentSlot] && mDefeatStep == BOSSPUKU_DEFEAT_STEP_FALL) {
                     Vector v(mPos);
                     CreateWithStartValues(PROCESS_KIND_KOOPA_KEY, 0, &v, 0, 0, 0);
-                    mDefeatStep = 3;
+                    mDefeatStep = BOSSPUKU_DEFEAT_STEP_FALL_AFTER_KEY;
                     mDefeatTimerRunning = 0;
                     CreateSecondEmitterAt(0, v);
                     CreateSecondEmitterAt(1, v);
@@ -676,7 +676,7 @@ BOOL Bosspuku::AdvanceDefeatFog(s32 a) {
                     AddSurfaceRipple(mPos.x, 3);
                     Vector y(mPos);
                     CreateWithStartValues(PROCESS_KIND_KOOPA_KEY, 0, &y, 0, 0, 0);
-                    mDefeatStep = 3;
+                    mDefeatStep = BOSSPUKU_DEFEAT_STEP_FALL_AFTER_KEY;
                     mDefeatTimerRunning = 0;
                     CreateSecondEmitterAt(0, y);
                     CreateSecondEmitterAt(1, y);

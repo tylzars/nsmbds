@@ -39,6 +39,10 @@ public:
     virtual void NotifyEndRequested();
 };
 
+#define GAME_OVER_SCREEN_STATE_DROP_SLOTS 0
+#define GAME_OVER_SCREEN_STATE_CHOOSE_OPTION 1
+#define GAME_OVER_SCREEN_STATE_LEAVING 2
+
 class GameOverScreen : public WorldObject {
 public:
     GameOverScreen();

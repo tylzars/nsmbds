@@ -60,6 +60,7 @@ typedef BOOL (ThunderJugem::*Unk0212f900Fn)();
 #define THUNDER_JUGEM_FOG_STATE_PULSE_START 1
 #define THUNDER_JUGEM_FOG_STATE_PULSE 2
 #define THUNDER_JUGEM_FOG_STATE_RAMP 3
+#define THUNDER_JUGEM_FOG_STATE_HOLD_AFTER_RAMP 4
 class ThunderJugem : public AnimatedModelObject {
 public:
     virtual ~ThunderJugem() {}

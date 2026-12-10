@@ -97,7 +97,7 @@ s32 EntryScreen::TryInitOnCreate() {
         gCommandRecordIndex = GetChoiceIndex();
         RenderTextToScreenMap(125, 0, 0, 1, 0);
     }
-    mState = 0;
+    mState = ENTRY_SCREEN_STATE_WAIT_FADE_CLEAR;
     mNextEntryButtonIndex = 0;
     mRoundCount = 4;
     ResetPlayerTables();
@@ -150,7 +150,7 @@ s32 EntryScreen::AdvanceOnExecute() {
     mBackButton.UpdateItem();
     mCornerBadge.UpdateItem();
     switch (mState) {
-        case 0:
+        case ENTRY_SCREEN_STATE_WAIT_FADE_CLEAR:
             if (data_0208b614->IsFadeClear() != 0) {
                 mTimer = 30;
                 mState = ENTRY_SCREEN_STATE_SLIDE_IN_ENTRY_BUTTONS;
@@ -187,10 +187,10 @@ s32 EntryScreen::AdvanceOnExecute() {
             if (gSubBg2ScrollX >= 256) {
                 SetSubBg2Scroll(256, 0);
                 mTimer = 30;
-                mState = 3;
+                mState = ENTRY_SCREEN_STATE_WAIT_BACK_BUTTON;
             }
             break;
-        case 3:
+        case ENTRY_SCREEN_STATE_WAIT_BACK_BUTTON:
             if (func_ov130_0212dff4_inline2(&mBackButton)) {
                 mState = ENTRY_SCREEN_STATE_TAKE_ENTRY_PRESS;
             }
@@ -233,7 +233,7 @@ s32 EntryScreen::AdvanceOnExecute() {
                     data_ov130_02137de4 = 332;
                     RequestObjectIfChangedWithValue(332, 0, 0x7fff);
                     StartSound(NCS_SE_SYS_TITLE_BUTTON);
-                    mState = 5;
+                    mState = ENTRY_SCREEN_STATE_ENTRY_TAKEN;
                 }
             } else if (mBackButton.TryTakeBackPress(0) != 0) {
                 RequestObjectIfChangedWithValue(0x14a, 0, 0);
@@ -254,7 +254,7 @@ s32 EntryScreen::AdvanceOnExecute() {
             }
             break;
         }
-        case 5:
+        case ENTRY_SCREEN_STATE_ENTRY_TAKEN:
             break;
     }
     return 1;
