@@ -178,9 +178,9 @@ gRiderStartedQuadRecord kind:data(any) addr:0x02182440 ambiguous
 gWNegiRecord kind:data(any) addr:0x02182578 ambiguous
 gMirroredLinePairStateEnterFuncs kind:bss addr:0x021826a0
 gMirroredLinePairStateAdvanceFuncs kind:bss(size=0x30) addr:0x021826d0
-_ZGVv3$3667 kind:bss addr:0x02182700 local
+_ZGVquadOffset$3667 kind:bss addr:0x02182700 local
 @3670 kind:bss addr:0x02182704 local
-v3$3667 kind:bss addr:0x02182710 local
+quadOffset$3667 kind:bss addr:0x02182710 local
 _ZTV5Swing kind:data(word[69]) addr:0x0218205c
 _ZTV5AJiku kind:data(word[69]) addr:0x021821ac
 _ZTV12ShiftingLift kind:data(word[69]) addr:0x021822ec

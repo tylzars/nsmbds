@@ -41,13 +41,13 @@ void HojiroCreator::AdvanceCurrentFuncOrDefault() {
     (this->*(*mCurrentFuncEntry))();
 }
 
-BOOL HojiroCreator::IsInsideRect(SlotPlayer *a) {
-    s32 v1[4];
-    FindZoneRectById(mRectId, v1);
-    s32 v2 = v1[0] + v1[2];
-    s32 v3 = v1[1] - v1[3];
-    Vector *v4 = &a->mPos;
-    if (v1[0] <= v4->x && v4->x <= v2 && v1[1] >= v4->y && v4->y >= v3) {
+BOOL HojiroCreator::IsInsideRect(SlotPlayer *slotPlayer) {
+    s32 zoneRect[4];
+    FindZoneRectById(mRectId, zoneRect);
+    s32 maxX = zoneRect[0] + zoneRect[2];
+    s32 minY = zoneRect[1] - zoneRect[3];
+    Vector *position = &slotPlayer->mPos;
+    if (zoneRect[0] <= position->x && position->x <= maxX && zoneRect[1] >= position->y && position->y >= minY) {
         return TRUE;
     }
     return FALSE;
@@ -64,7 +64,7 @@ void HojiroCreator::CreateNextRemainingChild() {
     Vector createPos = mUnk_3f4;
     createPos.x += gRemainingOffsetXByIndex[mCreateRemaining - 1];
     createPos.y += gRemainingOffsetYByIndex[mUnk_420];
-    CreateWithStartValues(PROCESS_KIND_COIN, (mUnk_421 << 28) | 6, &createPos, 0, 0, 0);
+    CreateWithStartValues(PROCESS_KIND_COIN, (mUnk_421 << 28) | 6, &createPos, NULL, NULL, NULL);
     mCreateRemaining--;
 }
 
@@ -75,8 +75,8 @@ Process *HojiroCreator::CreateChildPairAtRightEdge(SlotPlayer *player) {
     createPos.x = gViewLeft[slotIndex] + gViewWidth[slotIndex] + 0x30000;
     createPos.y = gChildStartYByRow[mPickedRow] - gViewTop[slotIndex];
     createPos.z = 0x80000;
-    s32 v3 = createPos.x + 0x10000;
-    s32 v4 = createPos.y + gSecondChildOffsetYByRow[mPickedRow];
+    s32 secondChildX = createPos.x + 0x10000;
+    s32 secondChildY = createPos.y + gSecondChildOffsetYByRow[mPickedRow];
     u32 param = 2;
     u32 randomValue = ((AdvanceRandomAndSetCaller() & 0x7fff) * 7) >> 15;
     if (randomValue != 4) {
@@ -84,10 +84,10 @@ Process *HojiroCreator::CreateChildPairAtRightEdge(SlotPlayer *player) {
     } else {
         param |= 0x2010;
     }
-    Process *childObject = CreateWithStartValues(PROCESS_KIND_HOJIRO, param, &createPos, 0, 0, 0);
-    createPos.x = v3;
-    createPos.y = v4;
-    CreateWithStartValues(PROCESS_KIND_HOJIRO, 0x1012, &createPos, 0, 0, 0);
+    Process *childObject = CreateWithStartValues(PROCESS_KIND_HOJIRO, param, &createPos, NULL, NULL, NULL);
+    createPos.x = secondChildX;
+    createPos.y = secondChildY;
+    CreateWithStartValues(PROCESS_KIND_HOJIRO, 0x1012, &createPos, NULL, NULL, NULL);
     return childObject;
 }
 

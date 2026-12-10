@@ -58,37 +58,37 @@ void AJiku::FlushBufferAndDrawWithModel() {
     NNS_G3dGeFlushBuffer();
     DrawAtFourOffsets();
     {
-        Vector v1 = mPos;
-        v1.z = v1.z - 0x400;
-        WriteTranslationMatrix(&gScratchMatrix, v1.x, v1.y, v1.z);
+        Vector modelPosition = mPos;
+        modelPosition.z = modelPosition.z - 0x400;
+        WriteTranslationMatrix(&gScratchMatrix, modelPosition.x, modelPosition.y, modelPosition.z);
     }
     ConcatRotationMatrixZ(&gScratchMatrix, mRotation.mAngleZ);
     mAJikuNsbmd.mDrawMatrix = gScratchMatrix;
     mAJikuNsbmd.DrawWithScale(&mScale);
 }
 
-BOOL AJiku::SetCurrentFunc(Unk021821b4FnA newFunc, s32 b) {
+BOOL AJiku::SetCurrentFunc(Unk021821b4FnA newFunc, s32 funcArgument) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
             mCurrentFuncStep = -1;
-            (this->*mCurrentFunc)(b);
+            (this->*mCurrentFunc)(funcArgument);
         }
         mCurrentFunc = newFunc;
         mCurrentFuncStep = 0;
-        (this->*mCurrentFunc)(b);
+        (this->*mCurrentFunc)(funcArgument);
     }
     return TRUE;
 }
 
-void AJiku::AdvanceCurrentFunc(s32 a) {
-    (this->*mCurrentFunc)(a);
+void AJiku::AdvanceCurrentFunc(s32 funcArgument) {
+    (this->*mCurrentFunc)(funcArgument);
 }
 
 void AJiku::InitLines() {
     AngleLine *line = mLines;
     AngleLine *linesEnd = line + 4;
     do {
-        line->SetupFromArgs(this, 0, 0, 0x8000, 0x34000, -0x34000, 0, 0, 0);
+        line->SetupFromArgs(this, 0, 0, 0x8000, 0x34000, -0x34000, 0, 0, NULL);
         line++;
     } while (line < linesEnd);
 }
@@ -121,8 +121,8 @@ void AJiku::DrawAtFourOffsets() {
         position.x = position.x & -0x1000;
         position.y = position.y & -0x1000;
         G3_LoadMtx43(&gViewMatrix);
-        static Vector v3(-0x30000, 0x8000, 0);
-        mWheelLiftNsbtx.DrawQuadsOfLength(&position, &v3, 0x60000, 0);
+        static Vector quadOffset(-0x30000, 0x8000, 0);
+        mWheelLiftNsbtx.DrawQuadsOfLength(&position, &quadOffset, 0x60000, 0);
         record++;
     } while (record < recordsEnd);
 }
@@ -143,12 +143,12 @@ void AJiku::UpdateLineOffsets() {
 }
 
 void AJiku::func_ov088_0217eeb4() {
-    AngleLine *v1 = mLines;
-    AngleLine *v2 = v1 + 4;
+    AngleLine *line = mLines;
+    AngleLine *linesEnd = line + 4;
     do {
-        v1->RemoveFromList();
-        v1++;
-    } while (v1 < v2);
+        line->RemoveFromList();
+        line++;
+    } while (line < linesEnd);
 }
 
 void AJiku::AddLinesToList() {
@@ -208,12 +208,12 @@ s32 AJiku::TryInitOnCreate() {
     mRotation.mAngleZ = 0;
     InitLines();
     UpdateLineOffsets();
-    u32 v1 = mUnk_08;
-    mAnglePerCall = gAJikuAnglesPerCall[(v1 & 0x10000) >> 16];
+    u32 parameter = mUnk_08;
+    mAnglePerCall = gAJikuAnglesPerCall[(parameter & 0x10000) >> 16];
     mCurrentFunc = 0;
-    u32 v2 = v1 & 0x10000000;
-    mFlagGated = v2;
-    if (v2 != 0) {
+    u32 gatedBit = parameter & 0x10000000;
+    mFlagGated = gatedBit;
+    if (gatedBit != 0) {
         SetCurrentFunc(&AJiku::AdvanceHiddenState, 0);
     } else {
         SetCurrentFunc(&AJiku::AdvanceShownState, 0);

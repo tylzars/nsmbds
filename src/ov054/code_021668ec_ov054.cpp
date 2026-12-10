@@ -19,33 +19,33 @@ s32 RegionPartMarker::TryInitOnCreate() {
     Unk020b063cB partBounds;
     u32 parameter = mUnk_08;
     if (mKindNumber == PROCESS_KIND_REGION_PART_MARKER) {
-        s32 v3 = -mPos.y;
-        partBounds.mNegatedVerticalMax = v3;
-        partBounds.mNegatedVerticalMin = v3 - ((parameter & 0xff000) << 4);
-        u8 v4;
+        s32 negatedY = -mPos.y;
+        partBounds.mNegatedVerticalMax = negatedY;
+        partBounds.mNegatedVerticalMin = negatedY - ((parameter & 0xff000) << 4);
+        u8 extendsLeft;
         if ((parameter & 0x800) == 0) {
-            s32 v5 = mPos.x;
-            partBounds.mHorizontalMin = v5;
-            partBounds.mHorizontalMax = v5 + ((parameter & 0xff0) << 12);
-            v4 = 0;
+            s32 posX = mPos.x;
+            partBounds.mHorizontalMin = posX;
+            partBounds.mHorizontalMax = posX + ((parameter & 0xff0) << 12);
+            extendsLeft = 0;
         } else {
-            s32 v6 = ((parameter & 0xff0) | -0x1000) * -1;
-            s32 v5 = mPos.x;
-            v4 = 1;
-            partBounds.mHorizontalMax = v5;
-            partBounds.mHorizontalMin = v5 - (v6 << 12);
+            s32 widthComplement = ((parameter & 0xff0) | -0x1000) * -1;
+            s32 posX = mPos.x;
+            extendsLeft = 1;
+            partBounds.mHorizontalMax = posX;
+            partBounds.mHorizontalMin = posX - (widthComplement << 12);
         }
-        gTileMapView->AddRegionPart(&partBounds, mPos.x, mContainingRectId, v4, parameter & 0xf);
+        gTileMapView->AddRegionPart(&partBounds, mPos.x, mContainingRectId, extendsLeft, parameter & 0xf);
     } else {
-        s32 v3 = -mPos.y;
-        partBounds.mNegatedVerticalMax = v3;
-        partBounds.mNegatedVerticalMin = v3 - ((parameter & 0xf0) << 12);
-        s32 v5 = mPos.x;
-        partBounds.mHorizontalMax = v5 + 0x10000;
-        partBounds.mHorizontalMin = v5;
+        s32 negatedY = -mPos.y;
+        partBounds.mNegatedVerticalMax = negatedY;
+        partBounds.mNegatedVerticalMin = negatedY - ((parameter & 0xf0) << 12);
+        s32 posX = mPos.x;
+        partBounds.mHorizontalMax = posX + 0x10000;
+        partBounds.mHorizontalMin = posX;
         gTileMapView->AddRegionPartEntry(&partBounds, mContainingRectId, parameter & 0xf);
     }
-    if (gLastEntryFlagsPointer != 0) {
+    if (gLastEntryFlagsPointer != NULL) {
         *gLastEntryFlagsPointer |= 1;
     }
     return 0;

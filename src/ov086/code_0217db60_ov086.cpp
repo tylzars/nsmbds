@@ -33,8 +33,8 @@ BOOL LoadKuruma3FilesAndKurumaLiftNsbtx(void) {
 }
 
 s32 WheelLift::TryCreateModelsOrLocateTexture() {
-    NNSG3dResFileHeader *v1 = FindSlotFileData(gModelFileIds[mIsLarge & 1]);
-    if (mModel.InitModelRenderObject(v1, 0, 0) == 0) {
+    NNSG3dResFileHeader *modelFileData = FindSlotFileData(gModelFileIds[mIsLarge & 1]);
+    if (mModel.InitModelRenderObject(modelFileData, 0, 0) == 0) {
         return FALSE;
     }
     return mThreePartQuad.TryLocateTextureById(0x588);
@@ -45,7 +45,7 @@ void WheelLift::InitLines(s32 sizeIndex) {
     AngleLine *line = mLines;
     AngleLine *linesEnd = line + 3;
     do {
-        line->SetupFromArgs(this, 0, 0, 0x8000, halfLength, -halfLength, 0, 0, 0);
+        line->SetupFromArgs(this, 0, 0, 0x8000, halfLength, -halfLength, 0, 0, NULL);
         line++;
     } while (line < linesEnd);
 }
@@ -119,7 +119,7 @@ void WheelLift::JumpRidersBelowLimit() {
     AngleLine *linesEnd = line + 3;
     do {
         LineAttachment *riderNode = line->mFirstRider;
-        while (riderNode != 0) {
+        while (riderNode != NULL) {
             SlotPlayer *player = (SlotPlayer *) riderNode->mOwner;
             if (player->mGroup == 1) {
                 s32 limitOffset = 0x1c000;
@@ -137,10 +137,10 @@ void WheelLift::JumpRidersBelowLimit() {
 }
 
 s32 WheelLift::TryInitOnCreate() {
-    u32 v2;
-    u32 v1 = mUnk_08;
-    v2 = v1 & 1;
-    mIsLarge = (s32) v2 & 1;
+    u32 isLargeBit;
+    u32 parameter = mUnk_08;
+    isLargeBit = parameter & 1;
+    mIsLarge = (s32) isLargeBit & 1;
     if (TryCreateFittedHeap(0x40, gProcessHeap) == 0) {
         return FALSE;
     }
@@ -148,14 +148,14 @@ s32 WheelLift::TryInitOnCreate() {
         return FALSE;
     }
     mThreePartQuad.SetupWithFlipBits(0);
-    mQuadLength = gQuadLengths[v2 & 1];
-    mQuadOffset.x = gQuadOffsetsHorizontal[v2 & 1];
+    mQuadLength = gQuadLengths[isLargeBit & 1];
+    mQuadOffset.x = gQuadOffsetsHorizontal[isLargeBit & 1];
     mQuadOffset.y = 0x8000;
     mQuadOffset.z = 0;
-    mAnglePerCall = gAnglesPerCall[(v1 & 0x1000000) >> 24][(v1 & 0x10000) >> 16];
-    mRadius = gWheelRadii[v2 & 1];
+    mAnglePerCall = gAnglesPerCall[(parameter & 0x1000000) >> 24][(parameter & 0x10000) >> 16];
+    mRadius = gWheelRadii[isLargeBit & 1];
     mAngle = 0;
-    InitLines(v2 & 1);
+    InitLines(isLargeBit & 1);
     UpdateLineOffsets();
     AddLinesToList();
     return TRUE;
@@ -176,14 +176,14 @@ s32 WheelLift::DrawObject() {
     NNS_G3dGeFlushBuffer();
     DrawLineQuads();
     {
-        Vector v1 = *&mPos;
-        v1.z = v1.z - 0x800;
-        WriteTranslationMatrix(&gScratchMatrix, v1.x, v1.y, v1.z);
+        Vector modelPosition = *&mPos;
+        modelPosition.z = modelPosition.z - 0x800;
+        WriteTranslationMatrix(&gScratchMatrix, modelPosition.x, modelPosition.y, modelPosition.z);
     }
     ConcatRotationMatrixZ(&gScratchMatrix, mAngle - 0x4000);
     mModel.mDrawMatrix = gScratchMatrix;
-    static Vector v2(0x1000, 0x1000, 0x1000);
-    mModel.DrawWithScale(&v2);
+    static Vector modelScale(0x1000, 0x1000, 0x1000);
+    mModel.DrawWithScale(&modelScale);
     return TRUE;
 }
 

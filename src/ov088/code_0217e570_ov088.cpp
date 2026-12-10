@@ -39,17 +39,17 @@ s32 Swing::TryInitOnCreate() {
     if (TryCreateFittedHeap(0x40, gProcessHeap) == 0) {
         return FALSE;
     }
-    Unk02181f44A v1 = *(Unk02181f44A *) &mUnk_08;
-    s32 v2 = v1.mUnk_1c << 11;
-    if (v2 == 0) {
-        v2 = 0x800;
+    Unk02181f44A parameterFields = *(Unk02181f44A *) &mUnk_08;
+    s32 scaleValue = parameterFields.mUnk_1c << 11;
+    if (scaleValue == 0) {
+        scaleValue = 0x800;
     }
-    mScale.x = v2;
-    mScale.y = v2;
-    mScale.z = v2;
-    mAngleAmplitude = v1.mUnk_18 << 10;
-    mWaveAnglePerCall = v1.mUnk_14 << 6;
-    mWaveAngle = (u16) (v1.mUnk_10 << 12) + mWaveAnglePerCall * gCourseFrames;
+    mScale.x = scaleValue;
+    mScale.y = scaleValue;
+    mScale.z = scaleValue;
+    mAngleAmplitude = parameterFields.mUnk_18 << 10;
+    mWaveAnglePerCall = parameterFields.mUnk_14 << 6;
+    mWaveAngle = (u16) (parameterFields.mUnk_10 << 12) + mWaveAnglePerCall * gCourseFrames;
     mRotation.mAngleZ = MUL_FIXED12_ROUNDED(mAngleAmplitude, data_02080304[(mWaveAngle >> 4) * 2]);
     mLine.SetupFromArgs(this, 0, 0, -0x70000, 0x40000, -0x40000, mRotation.mAngleZ, 0, &mScale);
     mLine.AddToList();
@@ -69,13 +69,13 @@ s32 Swing::Release() {
 void Swing::NotifyEndRequested() {}
 
 s32 Swing::DrawObject() {
-    Vector v1 = mPos;
-    Rotation v2 = mRotation;
-    CallWrapPositionFunc(&v1, &v2, 1);
-    WriteTranslationMatrix(&gScratchMatrix, v1.x, v1.y, v1.z);
-    ConcatRotationMatrixZ(&gScratchMatrix, v2.mAngleZ);
-    ConcatRotationMatrixX(&gScratchMatrix, v2.mAngleX);
-    ConcatRotationMatrixY(&gScratchMatrix, v2.mAngleY);
+    Vector drawPosition = mPos;
+    Rotation drawRotation = mRotation;
+    CallWrapPositionFunc(&drawPosition, &drawRotation, 1);
+    WriteTranslationMatrix(&gScratchMatrix, drawPosition.x, drawPosition.y, drawPosition.z);
+    ConcatRotationMatrixZ(&gScratchMatrix, drawRotation.mAngleZ);
+    ConcatRotationMatrixX(&gScratchMatrix, drawRotation.mAngleX);
+    ConcatRotationMatrixY(&gScratchMatrix, drawRotation.mAngleY);
     mSwingNsbmd.mDrawMatrix = gScratchMatrix;
     mSwingNsbmd.DrawWithScale(&mScale);
     return TRUE;
