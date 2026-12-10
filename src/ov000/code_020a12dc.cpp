@@ -144,8 +144,8 @@ void CourseScene::RefreshCounterDigits() {
     }
     if (!(data_02085acc & 0x20)) {
         s32 seconds = (gTimeRemaining + 0xfff) >> 12;
-        WriteDecimalDigitTiles(gCoinDigitEntries, data_ov054_0216ed80, coinCount, 2, 0);
-        WriteDecimalDigitTiles(gSecondsDigitEntries, data_ov054_0216ed80, seconds, 3, 0);
+        WriteDecimalDigitTiles(gCoinDigitEntries, gCounterDigitEntryLists, coinCount, 2, 0);
+        WriteDecimalDigitTiles(gSecondsDigitEntries, gCounterDigitEntryLists, seconds, 3, 0);
         return;
     }
     if (gNodeKind != 23) {
@@ -557,24 +557,24 @@ void CourseScene::AdvanceActiveState() {
     if (gCourseSceneFlags & 0x10) {
         gCourseSceneFlags &= ~0x10;
         gGlobalReactionFlags |= 0xa;
-        gKnockUpRectMasks[0] = data_ov000_020ca8e0[0];
+        gKnockUpRectMasks[0] = gShakeKnockUpRectMasks[0];
     }
     if (gCourseSceneFlags & 0x20) {
         gCourseSceneFlags &= ~0x20;
         gGlobalReactionFlags |= 0x14;
-        gKnockUpRectMasks[1] = data_ov000_020ca8e0[1];
+        gKnockUpRectMasks[1] = gShakeKnockUpRectMasks[1];
     }
     gNudgeKindBits = 0;
     gNudgeRectMask = 0;
     if (gCourseSceneFlags & 0x40) {
         gCourseSceneFlags &= ~0x40;
         gNudgeKindBits |= 1;
-        gNudgeRectMask = data_ov000_020ca8c4;
+        gNudgeRectMask = gShakeNudgeRectMask;
     }
     if (gCourseSceneFlags & 0x80) {
         gCourseSceneFlags &= ~0x80;
         gNudgeKindBits |= 2;
-        gNudgeRectMask = data_ov000_020ca8c4;
+        gNudgeRectMask = gShakeNudgeRectMask;
     }
 end:
     if ((gSlotPressedBits[0] & 4) || (gSlotPressedBits[1] & 4)) {
@@ -1114,7 +1114,7 @@ u8 gMenuChoiceIndex;
 u8 gMenuOpen;
 u8 gMenuCursorRow;
 u8 data_ov000_020ca86c;
-u32 data_ov000_020ca8c4;
+u32 gShakeNudgeRectMask;
 StartEntrySetup gStartEntrySetup;
 Vector gSlotEntryPositions[2];
 u16 gNonLinkLoadEntryIds[6] = {0xed, 0x9e, 0x9f, 0x12e, 0x181, 0};
@@ -1124,13 +1124,14 @@ u32 gExtendedPaletteFileIds[2][4] = {{0xc0140115, 0xc0100113, 0xc0120116, 0xc013
 s32 gMenuLayoutIds[4][2] = {{0xa, 0xb}, {7, 7}, {7, 7}, {6, 6}};
 u16 gCommonLoadEntryIds[4] = {0x15, 0x1f, 0x53, 0x181};
 u16 gFingerBlockedBits;
-u32 data_ov000_020ca8e0[2];
+u32 gShakeKnockUpRectMasks[2];
 u32 data_ov000_020ca988[10];
 Vector gFingerTargetPos;
 s32 gMenuPageAndNumberTable[4][2] = {{4, 0x14}, {5, 0x14}, {6, 0x14}, {7, 0x14}};
 OamSourceEntry *gCourseValueDigitEntryLists[10] = {
-    &data_ov054_0216eb80, &data_ov054_0216eb78, &data_ov054_0216eb70, &data_ov054_0216ec80, &data_ov054_0216ebb0,
-    &data_ov054_0216eba0, &data_ov054_0216eb90, &data_ov054_0216eb88, &data_ov054_0216eb50, &data_ov054_0216eb60,
+    &gCourseValueDigit0Entry, &gCourseValueDigit1Entry, &gCourseValueDigit2Entry, &gCourseValueDigit3Entry,
+    &gCourseValueDigit4Entry, &gCourseValueDigit5Entry, &gCourseValueDigit6Entry, &gCourseValueDigit7Entry,
+    &gCourseValueDigit8Entry, &gCourseValueDigit9Entry,
 };
 s32 gLinkMenuLayoutIds[2] = {0xf, 0x10};
 u8 gMenuSecondRowEnabled;

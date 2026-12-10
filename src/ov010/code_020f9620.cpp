@@ -114,15 +114,15 @@ void StartShake(s32 presetIndex, u32 bitIndex, u32 slotIndex, BOOL applyBits) {
     }
     if (shake.mBits & 1) {
         gCourseSceneFlags |= 0x10 << (slotIndex & 1);
-        data_ov000_020ca8e0[slotIndex & 1] |= 1 << bitIndex;
+        gShakeKnockUpRectMasks[slotIndex & 1] |= 1 << bitIndex;
     }
     if (shake.mBits & 2) {
         gCourseSceneFlags |= 0x40;
-        data_ov000_020ca8c4 |= 1 << bitIndex;
+        gShakeNudgeRectMask |= 1 << bitIndex;
     }
     if (shake.mBits & 4) {
         gCourseSceneFlags |= 0x80;
-        data_ov000_020ca8c4 |= 1 << bitIndex;
+        gShakeNudgeRectMask |= 1 << bitIndex;
     }
 }
 

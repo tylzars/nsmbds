@@ -1291,13 +1291,13 @@ gTimeRemaining kind:bss addr:0x020ca8b4
 gSceneDriver kind:bss addr:0x020ca8b8
 gPosXClampLimit kind:bss addr:0x020ca8bc
 gCourseEndFlags kind:bss addr:0x020ca8c0
-data_ov000_020ca8c4 kind:bss addr:0x020ca8c4
+gShakeNudgeRectMask kind:bss addr:0x020ca8c4
 gCurrentLayoutId kind:bss addr:0x020ca8c8
 gMessageFile kind:bss addr:0x020ca8cc
 gCourseSceneFlags kind:bss addr:0x020ca8d0
 data_ov000_020ca8d4 kind:bss addr:0x020ca8d4
 gSavedFramePlttVramState kind:bss addr:0x020ca8d8
-data_ov000_020ca8e0 kind:bss addr:0x020ca8e0
+gShakeKnockUpRectMasks kind:bss addr:0x020ca8e0
 @4740 kind:bss addr:0x020ca8e8 local
 gStartEntrySetup kind:bss addr:0x020ca8f4
 @4742 kind:bss addr:0x020ca900 local

@@ -1807,9 +1807,9 @@ s32 WorldMapScene::AdvanceOnExecute() {
             }
         }
         if (mDisplayedValue < 100) {
-            WriteDecimalDigitTiles(gWorldMapValueTwoDigitEntries, data_ov054_0216ea74, mDisplayedValue, 2, 3);
+            WriteDecimalDigitTiles(gWorldMapValueTwoDigitEntries, gWorldMapDigitEntryLists, mDisplayedValue, 2, 3);
         } else {
-            WriteDecimalDigitTiles(gWorldMapValueThreeDigitEntries, data_ov054_0216ea74, mDisplayedValue, 3, 3);
+            WriteDecimalDigitTiles(gWorldMapValueThreeDigitEntries, gWorldMapDigitEntryLists, mDisplayedValue, 3, 3);
         }
     }
     return 1;

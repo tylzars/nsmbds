@@ -25,5 +25,5 @@ extern u8 gTimeRemainingGateFlags;
 extern u8 data_ov000_020ca880;
 struct LoadedFile;
 extern LoadedFile *gMessageFile;
-extern u32 data_ov000_020ca8e0[];
-extern u32 data_ov000_020ca8c4;
+extern u32 gShakeKnockUpRectMasks[];
+extern u32 gShakeNudgeRectMask;

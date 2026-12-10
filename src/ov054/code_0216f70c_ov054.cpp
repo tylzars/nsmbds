@@ -122,7 +122,7 @@ extern "C" OamSourceEntry *data_ov054_0216fb34[7] = {&data_ov054_0216f900, &data
                                                      &data_ov054_0216f8d0};
 extern "C" FileTableEntry data_ov054_0216fbb0[2] = {{0x77c, data_ov054_0216f0ac, 0x20, 0},
                                                     {FILE_TABLE_ENTRY_END_FILE_ID, NULL, 1, 0}};
-extern "C" FileTableEntry data_ov054_0216fbd0[2] = {{0x789, data_ov054_0216ed80, 0x35, 0},
+extern "C" FileTableEntry data_ov054_0216fbd0[2] = {{0x789, gCounterDigitEntryLists, 0x35, 0},
                                                     {FILE_TABLE_ENTRY_END_FILE_ID, NULL, 1, 0}};
 extern "C" FileTableEntry data_ov054_0216fc10[2] = {{0x6b5, &data_ov054_0216f718, 1, 0},
                                                     {FILE_TABLE_ENTRY_END_FILE_ID, NULL, 1, 0}};
@@ -146,7 +146,7 @@ extern "C" FileTableEntry data_ov054_0216fb50[2] = {{0x6ba, data_ov054_0216fb34,
                                                     {FILE_TABLE_ENTRY_END_FILE_ID, NULL, 1, 0}};
 extern "C" FileTableEntry data_ov054_0216fb70[2] = {{0x6ab, data_ov054_0216fad8, 5, 0},
                                                     {FILE_TABLE_ENTRY_END_FILE_ID, NULL, 1, 0}};
-extern "C" FileTableEntry data_ov054_0216fb90[2] = {{0x783, data_ov054_0216ea74, 0x2f, 0},
+extern "C" FileTableEntry data_ov054_0216fb90[2] = {{0x783, gWorldMapDigitEntryLists, 0x2f, 0},
                                                     {FILE_TABLE_ENTRY_END_FILE_ID, NULL, 1, 0}};
 extern "C" FileTableEntry data_ov054_0216fbf0[2] = {{0x699, &data_ov054_0216f714, 1, 0},
                                                     {FILE_TABLE_ENTRY_END_FILE_ID, NULL, 1, 0}};
