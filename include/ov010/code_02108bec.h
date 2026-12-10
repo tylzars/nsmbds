@@ -771,8 +771,8 @@ public:
     /* b64 */ u8 pad_b64[0xb68 - 0xb64];
     /* b68 */ s16 mUnk_b68;
     /* b6a */ s16 mUnk_b6a;
-    /* b6c */ s16 mUnk_b6c;
-    /* b6e */ s16 mUnk_b6e;
+    /* b6c */ s16 mRepeatedDigit;
+    /* b6e */ s16 mGoalPoleTimer;
     /* b70 */ s16 mWallContactFrames;
     /* b72 */ s16 mUnk_b72;
     /* b74 */ u8 pad_b74[0xb76 - 0xb74];
@@ -796,7 +796,7 @@ public:
     /* b9c */ u8 mFacingAtUpdateStart;
     /* b9d */ s8 mModelIndex;
     /* b9e */ s8 mCurrentFuncStep;
-    /* b9f */ u8 mUnk_b9f;
+    /* b9f */ u8 mIsContactRefreshEnabled;
     /* ba0 */ s8 mJumpStage;
     /* ba1 */ s8 mJumpKind;
     /* ba2 */ s8 mUnk_ba2;
