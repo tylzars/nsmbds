@@ -19,7 +19,7 @@ typedef struct QueuedUpload {
 } QueuedUpload;
 
 extern u32 data_ov008_020ee32c[5];
-extern s32 data_ov008_020f15bc;
+extern s32 gFadeTimer;
 extern QueuedUpload gQueuedUploads[10];
 extern ChoicePanel data_ov008_020f15d0;
 

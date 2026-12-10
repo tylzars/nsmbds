@@ -191,7 +191,7 @@ void Donketu::ReactToMovingPlayer() {}
 
 void Donketu::func_ov036_0214302c() {}
 
-BOOL Donketu::func_ov036_02142fb8() {
+BOOL Donketu::RequestEndIfOutsideEndBounds() {
     BoundsRect endBoundsRect;
     endBoundsRect.mOffsetX = mBoundsOffset.mX << 12;
     endBoundsRect.mOffsetY = mBoundsOffset.mY << 12;
@@ -655,7 +655,7 @@ BOOL Donketu::AdvanceNormalState() {
     }
     AdvanceCurrentFuncOrDefault();
     mSavedSurfaceFlag = mUnk_3eb;
-    if (func_ov036_02142fb8() == 0) {
+    if (RequestEndIfOutsideEndBounds() == 0) {
         RequestEndIfOutOfBounds(0);
     }
     return TRUE;

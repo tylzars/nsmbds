@@ -27,7 +27,7 @@ public:
     virtual s32 TryCreateModelsOrLocateTexture();
     virtual void ReactToBlueShellSlide();
     virtual void ResolveContactWithPlayer(Collider *a, ReactiveObject *b);
-    BOOL func_ov024_0213ecc0();
+    BOOL AdvanceBarRotation();
     void AdvanceCurrentFuncOrDefault();
     BOOL SetCurrentFunc(Unk0213f93cFn *a);
 
@@ -37,11 +37,11 @@ public:
     /* 4b4 */ Collider mUnk_4b4[32];
     /* 1ab4 */ Vector mUnk_1ab4[32];
     /* 1cb4 */ u8 pad_1cb4[4];
-    /* 1cb8 */ u16 mUnk_1cb8;
-    /* 1cba */ u16 mUnk_1cba;
-    /* 1cbc */ u16 mUnk_1cbc;
-    /* 1cbe */ u16 mUnk_1cbe;
-    /* 1cc0 */ u16 mUnk_1cc0;
+    /* 1cb8 */ u16 mBarAngle;
+    /* 1cba */ u16 mBarSegmentCount;
+    /* 1cbc */ u16 mHasOppositeBar;
+    /* 1cbe */ u16 mBarAngleStepMode;
+    /* 1cc0 */ u16 mIsAngleDecreasing;
     /* 1cc2 */ s8 mCurrentFuncStep;
     /* 1cc3 */ u8 pad_1cc3;
 };

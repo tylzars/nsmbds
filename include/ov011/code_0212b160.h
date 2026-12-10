@@ -242,7 +242,7 @@ public:
     /* 774 */ s32 mUnk_774;
     /* 778 */ u32 mUnk_778;
     /* 77c */ u32 mUnk_77c;
-// Bit 0x1000000 is set by the ground pound dive and cleared when the ground pound state exits.
+    // Bit 0x1000000 is set by the ground pound dive and cleared when the ground pound state exits.
     /* 780 */ u32 mUnk_780;
     /* 784 */ u32 mUnk_784;
     /* 788 */ u32 mContactFlags;
@@ -260,7 +260,7 @@ public:
     /* 7a9 */ u8 mUnk_7a9;
     /* 7aa */ u8 mTableSetIndex;
     /* 7ab */ s8 mRequestedPower;
-// Power: 0 small, 1 bigger, 2 white and red, 3 giant, 4 tiny, 5 blue shell on the back.
+    // Power: 0 small, 1 bigger, 2 white and red, 3 giant, 4 tiny, 5 blue shell on the back.
     /* 7ac */ s8 mPower;
     /* 7ad */ s8 mPrevPower;
     /* 7ae */ u8 pad_7ae;

@@ -26,20 +26,20 @@ s32 TogeMetBody::TryInitOnCreate() {
     if (TryCreateFittedHeap(0x80, gProcessHeap) == 0) {
         return FALSE;
     }
-    mUnk_7bd = (mUnk_08 & 0x30) >> 4;
-    mUnk_7bc = mUnk_08 & 1;
+    mCrawlSideIndex = (mUnk_08 & 0x30) >> 4;
+    mCrawlDirection = mUnk_08 & 1;
     mScale.x = 0x1000;
     mScale.y = 0x1000;
     mScale.z = 0x1000;
-    mRotation.mAngleY = gFacingAngleY[mUnk_7bc];
-    mPos.x = mPos.x + data_ov068_0217902c[mUnk_7bd];
-    mPos.y = mPos.y + data_ov068_0217903c[mUnk_7bd];
+    mRotation.mAngleY = gFacingAngleY[mCrawlDirection];
+    mPos.x = mPos.x + data_ov068_0217902c[mCrawlSideIndex];
+    mPos.y = mPos.y + data_ov068_0217903c[mCrawlSideIndex];
     if (IsSolidAtWrappedPosition(mPos.x, mPos.y) == 0) {
         return FALSE;
     }
     mCollider.SetupCollider(this, &data_ov068_0217906c, 0);
     mCollider.AddToColliderList();
-    u8 boundsTableIndex = mUnk_7bd;
+    u8 boundsTableIndex = mCrawlSideIndex;
     mEndBoundsSize.mX = 0x30;
     mEndBoundsSize.mY = 0x30;
     mBoundsOffset.mX = data_ov068_02178ffc[boundsTableIndex];
@@ -47,35 +47,35 @@ s32 TogeMetBody::TryInitOnCreate() {
     mViewBoundsSize.mX = 0x10;
     mViewBoundsSize.mY = 0x10;
     mMainTileContact.SetBoundsFromObject(this, &data_ov068_02178ff0, &data_ov068_02178ff0, &data_ov068_02178ff0, 0);
-    u8 positionTableIndex = mUnk_7bd;
+    u8 positionTableIndex = mCrawlSideIndex;
     func_ov010_02105640_inline(mUnk_4a4, mPos.x + data_ov068_0217904c[positionTableIndex],
                                mPos.y + data_ov068_0217905c[positionTableIndex], mPos.z);
     mMainTileContact.mPosition = &mUnk_4a4;
-    mMainTileContact.SetCrawlSideAndDirection(data_ov068_02178fdc[mUnk_7bd], mUnk_7bc);
+    mMainTileContact.SetCrawlSideAndDirection(data_ov068_02178fdc[mCrawlSideIndex], mCrawlDirection);
     mRotation.mAngleX = mMainTileContact.mSlopeAngle;
-    if (mUnk_7bc == 0) {
+    if (mCrawlDirection == 0) {
         mRotation.mAngleX = -mRotation.mAngleX;
     }
-    mUnk_7b4 = gSignByDirection[mUnk_7bc];
-    mUnk_7b9 = data_ov068_02178fd4[mUnk_7bc];
+    mDirectionSign = gSignByDirection[mCrawlDirection];
+    mUnk_7b9 = data_ov068_02178fd4[mCrawlDirection];
     mUnk_7ba = 0x20;
-    mUnk_7bb = data_ov068_02178fd0[mUnk_7bc];
+    mUnk_7bb = data_ov068_02178fd0[mCrawlDirection];
     s32 i;
     s32 originX = mPos.x;
     s32 originY = mPos.y;
-    s32 pathX = originX - (data_ov068_021792cc[mUnk_7bd] << 3);
-    s32 pathY = originY - (data_ov068_0217901c[mUnk_7bd] << 3);
+    s32 pathX = originX - (data_ov068_021792cc[mCrawlSideIndex] << 3);
+    s32 pathY = originY - (data_ov068_0217901c[mCrawlSideIndex] << 3);
     for (i = 0; i < 64; i++) {
         mUnk_4b4[i].mX = pathX;
         mUnk_4b4[i].mY = pathY;
-        pathX = pathX + MUL_FIXED12_ROUNDED(data_ov068_021792cc[mUnk_7bd], 0x400);
-        pathY = pathY + MUL_FIXED12_ROUNDED(data_ov068_0217901c[mUnk_7bd], 0x400);
+        pathX = pathX + MUL_FIXED12_ROUNDED(data_ov068_021792cc[mCrawlSideIndex], 0x400);
+        pathY = pathY + MUL_FIXED12_ROUNDED(data_ov068_0217901c[mCrawlSideIndex], 0x400);
     }
     mUnk_4a4.x = mUnk_4b4[mUnk_7b9].mX;
     mUnk_4a4.y = mUnk_4b4[mUnk_7b9].mY;
     mPos.x = mUnk_4b4[mUnk_7ba].mX;
     mPos.y = mUnk_4b4[mUnk_7ba].mY;
-    SetCurrentFunc(&TogeMetBody::func_ov068_02177cb0, 0);
+    SetCurrentFunc(&TogeMetBody::AdvanceCrawl, 0);
     return TRUE;
 }
 
@@ -111,10 +111,10 @@ void TogeMetBody::AdvanceCurrentFunc(s32 funcArgument) {
     (this->*mCurrentFunc)(funcArgument);
 }
 
-BOOL TogeMetBody::func_ov068_02177cb0(s32 a) {
+BOOL TogeMetBody::AdvanceCrawl(s32 a) {
     s8 step = mCurrentFuncStep;
     if (step == 0) {
-        mMoveSpeed = data_ov068_02178fe8[mUnk_7bc];
+        mMoveSpeed = data_ov068_02178fe8[mCrawlDirection];
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (step != -1 && mMoveSpeed != 0) {
         Vector v2;
@@ -133,9 +133,9 @@ BOOL TogeMetBody::func_ov068_02177cb0(s32 a) {
             StartDefeatedFlight(gSideVelocityX[mFacing], 0x3000, -0x300, 0);
             return TRUE;
         }
-        mUnk_7b9 = mUnk_7b9 + mUnk_7b4;
-        mUnk_7ba = mUnk_7ba + mUnk_7b4;
-        mUnk_7bb = mUnk_7bb + mUnk_7b4;
+        mUnk_7b9 = mUnk_7b9 + mDirectionSign;
+        mUnk_7ba = mUnk_7ba + mDirectionSign;
+        mUnk_7bb = mUnk_7bb + mDirectionSign;
         mUnk_7b9 = mUnk_7b9 & 0x3f;
         mUnk_7ba = mUnk_7ba & 0x3f;
         mUnk_7bb = mUnk_7bb & 0x3f;
@@ -143,13 +143,13 @@ BOOL TogeMetBody::func_ov068_02177cb0(s32 a) {
         mUnk_4b4[mUnk_7b9].mY = mUnk_4a4.y;
         mPos.x = mUnk_4b4[mUnk_7ba].mX;
         mPos.y = mUnk_4b4[mUnk_7ba].mY;
-        if (mUnk_7bc != 0) {
-            mUnk_7bd = ((u16) mRotation.mAngleX + 0x2000 & 0xc000) >> 14;
+        if (mCrawlDirection != 0) {
+            mCrawlSideIndex = ((u16) mRotation.mAngleX + 0x2000 & 0xc000) >> 14;
         } else {
-            mUnk_7bd = (u16) ((0x2000 - mRotation.mAngleX) & 0xc000) >> 14;
+            mCrawlSideIndex = (u16) ((0x2000 - mRotation.mAngleX) & 0xc000) >> 14;
         }
         mTogeMetBodyNsbmdAndMetNsbca.mFrameIndexCounter.AdvanceFrame();
-        if (mUnk_7bc != 0) {
+        if (mCrawlDirection != 0) {
             mRotation.mAngleX = FX_Atan2Idx(mUnk_4b4[mUnk_7bb].mY - mUnk_4a4.y, mUnk_4b4[mUnk_7bb].mX - mUnk_4a4.x);
             mCollider.SetRotatedOffset(mRotation.mAngleX, 0, 0x8000);
         } else {
@@ -162,13 +162,13 @@ BOOL TogeMetBody::func_ov068_02177cb0(s32 a) {
     return TRUE;
 }
 
-BOOL TogeMetBody::func_ov068_02177ba4(s32 a) {
+BOOL TogeMetBody::ReverseCrawlAndTurn(s32 a) {
     s8 step = mCurrentFuncStep;
     if (step == 0) {
         mMainTileContact.ReverseCrawlAt(&mUnk_4b4[mUnk_7bb]);
-        mUnk_7bd = mMainTileContact.mCrawlSide;
-        mUnk_7bc = mMainTileContact.mCrawlDirection;
-        mUnk_7b4 = gSignByDirection[mUnk_7bc];
+        mCrawlSideIndex = mMainTileContact.mCrawlSide;
+        mCrawlDirection = mMainTileContact.mCrawlDirection;
+        mDirectionSign = gSignByDirection[mCrawlDirection];
         u8 swappedValue = mUnk_7b9;
         mUnk_7b9 = mUnk_7bb;
         mUnk_7bb = swappedValue;
@@ -178,9 +178,9 @@ BOOL TogeMetBody::func_ov068_02177ba4(s32 a) {
         mVelocity.z = 0;
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (step != -1) {
-        mRotation.mAngleY = mRotation.mAngleY + gRotateYawPerCallByFacing[mUnk_7bc];
-        if (mRotation.mAngleY == gFacingAngleY[mUnk_7bc]) {
-            SetCurrentFunc(&TogeMetBody::func_ov068_02177cb0, 0);
+        mRotation.mAngleY = mRotation.mAngleY + gRotateYawPerCallByFacing[mCrawlDirection];
+        if (mRotation.mAngleY == gFacingAngleY[mCrawlDirection]) {
+            SetCurrentFunc(&TogeMetBody::AdvanceCrawl, 0);
             return TRUE;
         }
     }
@@ -208,9 +208,9 @@ s32 TogeMetBody::DrawObject() {
     RefreshDrawScale();
     WriteTranslationMatrix(&gScratchMatrix, drawPos.x, drawPos.y, drawPos.z);
     ConcatRotationMatrixY(&gScratchMatrix, drawRotation.mAngleY);
-    ConcatRotationMatrixY(&gScratchMatrix, data_ov068_02178fe4[mUnk_7bc] - drawRotation.mAngleY);
+    ConcatRotationMatrixY(&gScratchMatrix, data_ov068_02178fe4[mCrawlDirection] - drawRotation.mAngleY);
     ConcatRotationMatrixX(&gScratchMatrix, drawRotation.mAngleX);
-    ConcatRotationMatrixY(&gScratchMatrix, drawRotation.mAngleY - data_ov068_02178fe4[mUnk_7bc]);
+    ConcatRotationMatrixY(&gScratchMatrix, drawRotation.mAngleY - data_ov068_02178fe4[mCrawlDirection]);
     ConcatRotationMatrixZ(&gScratchMatrix, drawRotation.mAngleZ);
     mTogeMetBodyNsbmdAndMetNsbca.mDrawMatrix = gScratchMatrix;
     mTogeMetBodyNsbmdAndMetNsbca.DrawWithScale(&mDrawScale);
@@ -237,17 +237,17 @@ void TogeMetBody::ResolveEnemyContact(Collider *collider, ReactiveObject *otherO
         mPendingReactions = mPendingReactions | REACTIVE_OBJECT_REACTION_ENEMY_CONTACT;
         return;
     }
-    if ((mUnk_7bd & 1) != 0) {
+    if ((mCrawlSideIndex & 1) != 0) {
         s32 halfOverlapRow = collider->mHalfOverlapRows[4];
         s32 velocityY = mVelocity.y;
         if ((velocityY < 0 && halfOverlapRow > 0) || (velocityY > 0 && halfOverlapRow < 0)) {
-            SetCurrentFunc(&TogeMetBody::func_ov068_02177ba4, 0);
+            SetCurrentFunc(&TogeMetBody::ReverseCrawlAndTurn, 0);
         }
     } else {
         s32 halfOverlapColumn = collider->mHalfOverlapColumns[4];
         s32 velocityX = mVelocity.x;
         if ((velocityX < 0 && halfOverlapColumn > 0) || (velocityX > 0 && halfOverlapColumn < 0)) {
-            SetCurrentFunc(&TogeMetBody::func_ov068_02177ba4, 0);
+            SetCurrentFunc(&TogeMetBody::ReverseCrawlAndTurn, 0);
         }
     }
 }
@@ -267,7 +267,7 @@ BOOL LoadTogeMetBodyNsbmdAndMetNsbca(void) {
 }
 
 BOOL TogeMetBody::AdvanceDefeatedFlightState() {
-    if (mUnk_7bc != 0) {
+    if (mCrawlDirection != 0) {
         mRotation.mAngleX = mRotation.mAngleX - data_ov068_02178fd8[mFacing];
     } else {
         mRotation.mAngleX = mRotation.mAngleX + data_ov068_02178fd8[mFacing];
@@ -280,7 +280,7 @@ BOOL TogeMetBody::AdvanceDefeatedFlightState() {
 }
 
 BOOL TogeMetBody::AdvanceSoundStartedFlightState() {
-    if (mUnk_7bc != 0) {
+    if (mCrawlDirection != 0) {
         mRotation.mAngleX = mRotation.mAngleX - data_ov068_02178fe0[mFacing];
     } else {
         mRotation.mAngleX = mRotation.mAngleX + data_ov068_02178fe0[mFacing];

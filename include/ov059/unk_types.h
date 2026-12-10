@@ -76,7 +76,7 @@ public:
     BOOL AdvanceRiseTop(s32 a);
     BOOL AdvanceLowerTopUntilNoContact(s32 a);
     BOOL AdvanceUntilContactThenLower(s32 a);
-    BOOL func_ov059_02173ddc(s32 a);
+    BOOL AdvanceStepThenSwitchToContactWait(s32 a);
     void UpdateBoundsTopAndJointScales(s32 a);
     void UpdateJointScales(s32 a);
     s32 UpdateContactLevel();

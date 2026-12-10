@@ -45,7 +45,7 @@ BOOL LoadWaterlandUzuFiles(void) {
     return TRUE;
 }
 
-void func_ov087_0217f388(Collider *collider, Collider *otherCollider) {
+void ResolveWaterlandUzuContact(Collider *collider, Collider *otherCollider) {
     SlotPlayer *ownerObject = (SlotPlayer *) collider->mOwner;
     SlotPlayer *slotPlayer = func_ov087_0217f388_inline2(otherCollider);
     if (!func_ov087_0217f388_inline(slotPlayer->mGroup, 1)) {
@@ -120,7 +120,7 @@ s32 WaterlandUzu::TryInitOnCreate() {
     NNS_G3dMdlSetMdlPolygonID(mWaterlandUzuNsbmdAndNsbca.mModelResource, 1, 6);
     mWaterlandUzuNsbmdAndNsbca.StartAnimation(0, 0, 0x800, 0);
     mWaterlandUzuNsbta.StartAnimation(0, 0, 0x800, 0);
-    mUnk_4e5 = mUnk_08 & 1;
+    mHidesWhenShrunk = mUnk_08 & 1;
     mCollider.SetupCollider(this, &data_ov087_0217f5e0, 0);
     mCollider.AddToColliderList();
     return TRUE;
@@ -181,7 +181,7 @@ BOOL WaterlandUzu::AdvanceTimerThenShrinkState(s32 a) {
     if (step != -1) {
         if (step == 0) {
             mCurrentFuncStep = step + 1;
-            mUnk_4dc = 0xd2;
+            mTimer = 0xd2;
             mCollider.AddToColliderList();
         } else {
             if (step == 1) {
@@ -190,7 +190,7 @@ BOOL WaterlandUzu::AdvanceTimerThenShrinkState(s32 a) {
                 if (isOutsideViewSlot0 == 0 || isOutsideViewSlot1 == 0) {
                     mCurrentFuncStep = mCurrentFuncStep + 1;
                 }
-            } else if (DecrementSignedHalfwordUnlessZero(&mUnk_4dc) == 0) {
+            } else if (DecrementSignedHalfwordUnlessZero(&mTimer) == 0) {
                 SetCurrentFunc(&WaterlandUzu::AdvanceShrinkState, 0);
                 return TRUE;
             }
@@ -206,19 +206,19 @@ BOOL WaterlandUzu::AdvanceShrinkState(s32 a) {
         if (step == 0) {
             mCurrentFuncStep = step + 1;
             mCollider.RemoveFromColliderList();
-            mUnk_4dc = 0xf0;
+            mTimer = 0xf0;
         } else if (step == 1) {
             s32 approachResult =
-                ApproachTargetValueByFraction(&mScale.x, mUnk_4e5 != 0 ? 0 : 0x200, 0x200, 0x1000, 0x10);
+                ApproachTargetValueByFraction(&mScale.x, mHidesWhenShrunk != 0 ? 0 : 0x200, 0x200, 0x1000, 0x10);
             mScale.z = mScale.x;
             mScale.y = mScale.z;
             if (approachResult == 0) {
                 mCurrentFuncStep = mCurrentFuncStep + 1;
-                if (mUnk_4e5 != 0) {
+                if (mHidesWhenShrunk != 0) {
                     mVisible = 0;
                 }
             }
-        } else if (DecrementSignedHalfwordUnlessZero(&mUnk_4dc) == 0) {
+        } else if (DecrementSignedHalfwordUnlessZero(&mTimer) == 0) {
             SetCurrentFunc(&WaterlandUzu::AdvanceGrowState, 0);
             return TRUE;
         }
@@ -252,4 +252,4 @@ BOOL WaterlandUzu::AdvanceGrowState(s32 a) {
 }
 
 ProcessKindRecord gWaterlandUzuRecord = {{CreateWaterlandUzu, 0xe2, 0xbd}, LoadWaterlandUzuFiles};
-const ColliderParams data_ov087_0217f5e0 = {0, 0x50000, 0x50000, 0x90000, 4, 0, 0x21, 0, 0, func_ov087_0217f388};
+const ColliderParams data_ov087_0217f5e0 = {0, 0x50000, 0x50000, 0x90000, 4, 0, 0x21, 0, 0, ResolveWaterlandUzuContact};

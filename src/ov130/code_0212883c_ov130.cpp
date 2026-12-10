@@ -224,14 +224,14 @@ s32 LobbyScreen::AdvanceOnExecute() {
                 }
                 gSubDispcntFlags &= ~5;
             } else {
-                func_ov130_02128d38();
+                StartShutDownConnection();
             }
             break;
         }
         case LOBBY_SCREEN_STATE_SLOT_PRESS_AFTER_BACK_PRESS:
         case LOBBY_SCREEN_STATE_SLOT_PRESS: {
             if (mBackButton.TryTakeBackPress(-1) != 0) {
-                func_ov130_02128d38();
+                StartShutDownConnection();
                 break;
             }
             s32 presentCount = 0;
@@ -504,7 +504,7 @@ void LobbyScreen::ResetToSlotPressState() {
     data_0203ab6c = 0;
 }
 
-void LobbyScreen::func_ov130_02128d38() {
+void LobbyScreen::StartShutDownConnection() {
     ShutDownConnection();
     mState = LOBBY_SCREEN_STATE_AFTER_SHUT_DOWN_CONNECTION;
 }

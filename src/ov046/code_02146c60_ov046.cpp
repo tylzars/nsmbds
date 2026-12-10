@@ -115,7 +115,7 @@ void Bakubaku::ReactToProjectile() {
     mScalePulse = 0x1000;
 }
 
-void Bakubaku::func_ov046_02148064(s32 entryIndex) {
+void Bakubaku::AdvanceSlotMoveEntry(s32 entryIndex) {
     if (mUnk_5ca[entryIndex] != 0) {
         mUnk_5ca[entryIndex]--;
     }
@@ -129,12 +129,12 @@ void Bakubaku::func_ov046_02148064(s32 entryIndex) {
     mUnk_5ca[entryIndex] = 0;
 }
 
-void Bakubaku::func_ov046_02148024() {
+void Bakubaku::AdvanceSlotMoveEntries() {
     if (mUnk_5d6[0] >= 0) {
-        func_ov046_02148064(0);
+        AdvanceSlotMoveEntry(0);
     }
     if (mUnk_5d6[1] >= 0) {
-        func_ov046_02148064(1);
+        AdvanceSlotMoveEntry(1);
     }
 }
 
@@ -628,7 +628,7 @@ BOOL Bakubaku::AdvanceNormalState() {
         mAnimationHoldTimer--;
     }
     AdvanceCurrentFuncOrDefault();
-    func_ov046_02148024();
+    AdvanceSlotMoveEntries();
     UpdateSecondColliderOffset();
     RequestEndIfOutOfBounds(0);
     UpdateColliderFromNodePos();

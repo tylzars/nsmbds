@@ -52,41 +52,41 @@ void Firebar1::ResolveContactWithPlayer(Collider *a, ReactiveObject *reactiveObj
 
 void Firebar1::ReactToBlueShellSlide() {}
 
-BOOL Firebar1::func_ov024_0213ecc0() {
+BOOL Firebar1::AdvanceBarRotation() {
     s8 step = mCurrentFuncStep;
     if (step == 0) {
         mCurrentFuncStep = step + 1;
         mFirebar1Nsbtp.StartAnimation(0, 0, 0x1000, 0);
     } else if (step != -1) {
         s32 v2;
-        if (mUnk_1cbe == 0) {
+        if (mBarAngleStepMode == 0) {
             v2 = 0xc0;
         } else {
             v2 = 0x100;
         }
-        if (mUnk_1cc0 == 0) {
-            mUnk_1cb8 = (s16) mUnk_1cb8 + v2;
+        if (mIsAngleDecreasing == 0) {
+            mBarAngle = (s16) mBarAngle + v2;
         } else {
-            mUnk_1cb8 = (s16) mUnk_1cb8 - v2;
+            mBarAngle = (s16) mBarAngle - v2;
         }
         u8 i = 0;
         s32 multiplier = 12;
-        for (; i < mUnk_1cba; i++) {
+        for (; i < mBarSegmentCount; i++) {
             mUnk_4b4[i].mContactCategoryBits = 0;
-            s32 tableIndex = (mUnk_1cb8 >> 4) * 2;
+            s32 tableIndex = (mBarAngle >> 4) * 2;
             mUnk_1ab4[i].x = multiplier * data_02080304[tableIndex + 1];
             mUnk_1ab4[i].y = multiplier * data_02080304[tableIndex];
             s32 x = mUnk_1ab4[i].x;
             s32 y = mUnk_1ab4[i].y + 0x8000;
             mUnk_4b4[i].mParams.mOffsetX = x;
             mUnk_4b4[i].mParams.mOffsetY = y;
-            if (mUnk_1cbc == 1) {
-                mUnk_4b4[i + mUnk_1cba].mContactCategoryBits = 0;
-                s32 halfTurnTableIndex = (u16) (s16) ((s16) mUnk_1cb8 + 0x8000) >> 4;
+            if (mHasOppositeBar == 1) {
+                mUnk_4b4[i + mBarSegmentCount].mContactCategoryBits = 0;
+                s32 halfTurnTableIndex = (u16) (s16) ((s16) mBarAngle + 0x8000) >> 4;
                 halfTurnTableIndex = halfTurnTableIndex * 2;
-                mUnk_1ab4[i + mUnk_1cba].x = multiplier * data_02080304[halfTurnTableIndex + 1];
-                mUnk_1ab4[i + mUnk_1cba].y = multiplier * data_02080304[halfTurnTableIndex];
-                s32 k = i + mUnk_1cba;
+                mUnk_1ab4[i + mBarSegmentCount].x = multiplier * data_02080304[halfTurnTableIndex + 1];
+                mUnk_1ab4[i + mBarSegmentCount].y = multiplier * data_02080304[halfTurnTableIndex];
+                s32 k = i + mBarSegmentCount;
                 s32 x = mUnk_1ab4[k].x;
                 s32 y = mUnk_1ab4[k].y + 0x8000;
                 Collider *q = &mUnk_4b4[k];
@@ -120,16 +120,16 @@ s32 Firebar1::TryInitOnCreate() {
     }
     mPos.z = 0x80000;
     u32 v1 = mUnk_08;
-    mUnk_1cb8 = 0;
-    mUnk_1cbc = v1 >> 4 & 0xf;
-    mUnk_1cbe = v1 >> 8 & 0xf;
-    mUnk_1cc0 = v1 >> 12 & 1;
-    mUnk_1cba = v1 & 0xf;
+    mBarAngle = 0;
+    mHasOppositeBar = v1 >> 4 & 0xf;
+    mBarAngleStepMode = v1 >> 8 & 0xf;
+    mIsAngleDecreasing = v1 >> 12 & 1;
+    mBarSegmentCount = v1 & 0xf;
     mScale.x = 0x1000;
     mScale.y = 0x1000;
     mScale.z = 0x1000;
-    u16 colliderCount = mUnk_1cba;
-    if (mUnk_1cbc == 1) {
+    u16 colliderCount = mBarSegmentCount;
+    if (mHasOppositeBar == 1) {
         colliderCount = colliderCount << 1;
         colliderCount = (u16) colliderCount;
     }
@@ -145,15 +145,15 @@ s32 Firebar1::TryInitOnCreate() {
     }
 
     s32 multiplier = 12;
-    for (u8 i = 0; i < mUnk_1cba; i++) {
-        s32 tableIndex = (mUnk_1cb8 >> 4) * 2;
+    for (u8 i = 0; i < mBarSegmentCount; i++) {
+        s32 tableIndex = (mBarAngle >> 4) * 2;
         mUnk_1ab4[i].x = multiplier * data_02080304[tableIndex + 1];
         mUnk_1ab4[i].y = multiplier * data_02080304[tableIndex];
-        if (mUnk_1cbc == 1) {
-            s32 halfTurnTableIndex = (u16) ((s16) ((s16) mUnk_1cb8 + 0x8000)) >> 4;
+        if (mHasOppositeBar == 1) {
+            s32 halfTurnTableIndex = (u16) ((s16) ((s16) mBarAngle + 0x8000)) >> 4;
             halfTurnTableIndex = halfTurnTableIndex * 2;
-            mUnk_1ab4[i + mUnk_1cba].x = multiplier * data_02080304[halfTurnTableIndex + 1];
-            mUnk_1ab4[i + mUnk_1cba].y = multiplier * data_02080304[halfTurnTableIndex];
+            mUnk_1ab4[i + mBarSegmentCount].x = multiplier * data_02080304[halfTurnTableIndex + 1];
+            mUnk_1ab4[i + mBarSegmentCount].y = multiplier * data_02080304[halfTurnTableIndex];
         }
         multiplier += 12;
     }
@@ -192,7 +192,7 @@ s32 Firebar1::DrawObject() {
     ConcatRotationsYXZ(&gScratchMatrix, mRotation.mAngleX, mRotation.mAngleY, mRotation.mAngleZ);
     mFirebar1Nsbmd.mDrawMatrix = gScratchMatrix;
     mFirebar1Nsbmd.DrawWithScale(&drawScale);
-    for (u8 i = 0; i < mUnk_1cba; i++) {
+    for (u8 i = 0; i < mBarSegmentCount; i++) {
         drawPosition.x = mPos.x;
         drawPosition.y = mPos.y;
         drawPosition.z = mPos.z;
@@ -202,12 +202,12 @@ s32 Firebar1::DrawObject() {
         ConcatRotationsYXZ(&gScratchMatrix, mRotation.mAngleX, mRotation.mAngleY, mRotation.mAngleZ);
         mFirebar1Nsbmd.mDrawMatrix = gScratchMatrix;
         mFirebar1Nsbmd.DrawWithScale(&mScale);
-        if (mUnk_1cbc == 1) {
+        if (mHasOppositeBar == 1) {
             drawPosition.x = mPos.x;
             drawPosition.y = mPos.y;
             drawPosition.z = mPos.z;
-            drawPosition.x = drawPosition.x + mUnk_1ab4[i + mUnk_1cba].x;
-            drawPosition.y = drawPosition.y + 0x8000 + mUnk_1ab4[i + mUnk_1cba].y;
+            drawPosition.x = drawPosition.x + mUnk_1ab4[i + mBarSegmentCount].x;
+            drawPosition.y = drawPosition.y + 0x8000 + mUnk_1ab4[i + mBarSegmentCount].y;
             WriteTranslationMatrix(&gScratchMatrix, drawPosition.x, drawPosition.y, drawPosition.z);
             ConcatRotationsYXZ(&gScratchMatrix, mRotation.mAngleX, mRotation.mAngleY, mRotation.mAngleZ);
             mFirebar1Nsbmd.mDrawMatrix = gScratchMatrix;
@@ -226,7 +226,7 @@ s32 Firebar1::Release() {
     return TRUE;
 }
 
-Unk0213f93cFn data_ov024_0213fac0 = &Firebar1::func_ov024_0213ecc0;
+Unk0213f93cFn data_ov024_0213fac0 = &Firebar1::AdvanceBarRotation;
 
 const ColliderParams data_ov024_0213f230 = {0, 0x8000, 0x4000, 0x4000, 4, 0, 0x83, 4, 0, ResolveEnemyOrPlayerContact};
 ProcessKindRecord gFirebar1Record = {{CreateFirebar1, 0x41, 0x4f}, LoadFirebar1Files};

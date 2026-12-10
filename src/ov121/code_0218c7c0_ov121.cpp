@@ -85,10 +85,10 @@ BOOL IronBall::func_ov121_0218cd6c() {
         AdvancePositionByAngle();
         mPrevBits = mMainTileContact.mContactFlags & TILE_CONTACT_TOP_MASK;
         mMainTileContact.RefreshTopContactWithLine();
-        if (mUnk_4a4 != 0) {
+        if (mIsDecayingVelocity != 0) {
             DecayVelocityOnGround(0x300, 0x1000, 0x800);
             if (mVelocity.y == 0) {
-                mUnk_4a4 = 0;
+                mIsDecayingVelocity = 0;
             }
         }
         if ((mMainTileContact.mContactFlags & TILE_CONTACT_TOP_MASK) != 0) {
@@ -103,7 +103,7 @@ BOOL IronBall::func_ov121_0218cd6c() {
             RefreshSpeedFromSlope();
             if (mPrevBits == 0) {
                 StartSoundId(SE_OBJ_TEKKYU_CRASH, &mPos);
-                mUnk_4a4 = 1;
+                mIsDecayingVelocity = 1;
             }
         } else {
             mSpeedPerCall = 0;
@@ -119,7 +119,7 @@ BOOL IronBall::func_ov121_0218cd6c() {
         mMainTileContact.RefreshSideContactFlags(NULL, 0);
         if ((mMainTileContact.mContactFlags & (TILE_CONTACT_SIDE_RIGHT_MASK << mFacing)) != 0) {
             if ((mMainTileContact.mContactFlags & TILE_CONTACT_TOP_MASK) != 0) {
-                mUnk_4a4 = 1;
+                mIsDecayingVelocity = 1;
             }
             {
                 Vector shiftedPos(mPos);
@@ -154,7 +154,7 @@ BOOL IronBall::func_ov121_0218cd6c() {
     return TRUE;
 }
 
-BOOL func_ov121_0218cc34(Collider *selfCollider, Collider *otherCollider) {
+BOOL ResolveIronBallContact(Collider *selfCollider, Collider *otherCollider) {
     IronBall *ball;
     ReactiveObject *otherObject = (ReactiveObject *) otherCollider->mOwner;
     ball = (IronBall *) selfCollider->mOwner;
@@ -248,9 +248,9 @@ s32 IronBall::TryInitOnCreate() {
     mMainTileContact.RefreshTopContactWithLine();
     mPrevBits = mMainTileContact.mContactFlags & TILE_CONTACT_TOP_MASK;
     if ((mMainTileContact.mContactFlags & TILE_CONTACT_TOP_MASK) != 0) {
-        mUnk_4a4 = 0;
+        mIsDecayingVelocity = 0;
     } else {
-        mUnk_4a4 = 1;
+        mIsDecayingVelocity = 1;
     }
     SetCurrentFunc(&IronBall::func_ov121_0218cd6c);
     mPendingReactions = 1;
@@ -288,4 +288,4 @@ const TileBoundsRecord data_ov121_0218decc = {1, -0x8000, 0x7000, {0}};
 const s16 gVelocityXByIndexAndSide[4][2] = {{0, 0}, {0x1000, -0x1000}, {0x1800, -0x1800}, {0x2000, -0x2000}};
 const TileBoundsRecord data_ov121_0218debc = {0x6002001, -0x8000, 0x7000, {0x1e000}};
 const ColliderParams data_ov121_0218df10 = {0,   0x10000, 0x10000, 0x10000, 4,
-                                            0xa, 0x93,    0,       0,       (ColliderContactFn) func_ov121_0218cc34};
+                                            0xa, 0x93,    0,       0,       (ColliderContactFn) ResolveIronBallContact};

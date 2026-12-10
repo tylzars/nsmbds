@@ -319,9 +319,9 @@ extern s32 gPrevLineFrameSum;
 
 extern s32 gAddedLineCount;
 
-extern u8 data_ov008_020f15b0;
+extern u8 gSelectedOptionIndex;
 
-extern u8 data_ov008_020f15b4;
+extern u8 gChoicePanelState;
 
 extern s32 gTextureFrameCount;
 
@@ -392,7 +392,7 @@ extern s32 gGroupIndex;
 
 extern s32 gGroupCount;
 
-extern s32 data_ov008_020f15b8;
+extern s32 gChoicePanelTimer;
 
 extern void *data_ov008_020f15c0;
 

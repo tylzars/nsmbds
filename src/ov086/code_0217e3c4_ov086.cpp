@@ -34,7 +34,7 @@ BOOL LoadSandTornadoFiles(void) {
     return TRUE;
 }
 
-void func_ov086_0217e8fc(Collider *ownerCollider, Collider *otherCollider) {
+void ResolveSandTornadoContact(Collider *ownerCollider, Collider *otherCollider) {
     SlotPlayer *slotPlayer = (SlotPlayer *) otherCollider->mOwner;
     ReactiveObject *ownObject = (ReactiveObject *) ownerCollider->mOwner;
     if (!func_ov086_0217e8fc_inline(slotPlayer->mGroup, 1)) {
@@ -162,12 +162,12 @@ BOOL SandTornado::SetCurrentFunc(Unk0217ec9cFn newFunc, s32 funcArgument) {
 
 void SandTornado::AdvanceCurrentFuncOrDefault(s32 funcArgument) {
     if (mCurrentFunc == 0) {
-        SetCurrentFunc(&SandTornado::func_ov086_0217e3c4, 0);
+        SetCurrentFunc(&SandTornado::AdvanceStepOnly, 0);
     }
     (this->*mCurrentFunc)(funcArgument);
 }
 
-BOOL SandTornado::func_ov086_0217e3c4(s32 a) {
+BOOL SandTornado::AdvanceStepOnly(s32 a) {
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
     }
@@ -175,4 +175,4 @@ BOOL SandTornado::func_ov086_0217e3c4(s32 a) {
 }
 
 ProcessKindRecord gSandTornadoRecord = {{CreateSandTornado, 0xe1, 0xbc}, LoadSandTornadoFiles};
-const ColliderParams data_ov086_0217eb40 = {0, 0x38000, 0x40000, 0x38000, 4, 0, 1, 0, 0, func_ov086_0217e8fc};
+const ColliderParams data_ov086_0217eb40 = {0, 0x38000, 0x40000, 0x38000, 4, 0, 1, 0, 0, ResolveSandTornadoContact};

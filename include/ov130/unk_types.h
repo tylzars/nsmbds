@@ -686,7 +686,7 @@ public:
     virtual s32 AdvanceOnExecute();
     virtual s32 DrawObject();
     void RenewPlayingSound();
-    void func_ov130_02128d38();
+    void StartShutDownConnection();
     void ResetToSlotPressState();
     void PrintMainScreenMessage(s32 a);
     void PrintSlotEntryTexts();

@@ -28,15 +28,15 @@ static inline BOOL func_ov087_0217e578_inline(s8 power, s32 comparedPower) {
     return power == comparedPower;
 }
 
-Process *func_ov087_0217eb3c(void) {
+Process *CreateFirstWaterCurrent(void) {
     return new WaterCurrent;
 }
 
-Process *func_ov087_0217ead4(void) {
+Process *CreateSecondWaterCurrent(void) {
     return new WaterCurrent;
 }
 
-Process *func_ov087_0217ea6c(void) {
+Process *CreateThirdWaterCurrent(void) {
     return new WaterCurrent;
 }
 
@@ -317,8 +317,8 @@ const ColliderParams gWaterCurrentColliderParams[4] = {
 
 ProcessKindRecord gFourthWaterCurrentRecord = {{CreateWaterCurrent, 0x35, 0x43}, LoadWaterCurrentFiles};
 
-ProcessKindRecord gFirstWaterCurrentRecord = {{func_ov087_0217eb3c, 0x32, 0x40}, LoadWaterCurrentFiles};
+ProcessKindRecord gFirstWaterCurrentRecord = {{CreateFirstWaterCurrent, 0x32, 0x40}, LoadWaterCurrentFiles};
 
-ProcessKindRecord gSecondWaterCurrentRecord = {{func_ov087_0217ead4, 0x33, 0x41}, LoadWaterCurrentFiles};
+ProcessKindRecord gSecondWaterCurrentRecord = {{CreateSecondWaterCurrent, 0x33, 0x41}, LoadWaterCurrentFiles};
 
-ProcessKindRecord gThirdWaterCurrentRecord = {{func_ov087_0217ea6c, 0x34, 0x42}, LoadWaterCurrentFiles};
+ProcessKindRecord gThirdWaterCurrentRecord = {{CreateThirdWaterCurrent, 0x34, 0x42}, LoadWaterCurrentFiles};

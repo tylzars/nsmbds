@@ -36,7 +36,7 @@ public:
     BOOL AdvanceMoveUntilEdgeOrWall();
     BOOL AdvanceUntilFirstTimerEnds();
     BOOL func_ov036_02142f74();
-    BOOL func_ov036_02142fb8();
+    BOOL RequestEndIfOutsideEndBounds();
     void func_ov036_0214302c();
     void AdvanceCurrentFuncOrDefault();
     BOOL SetCurrentFunc(DonketuFn *a);

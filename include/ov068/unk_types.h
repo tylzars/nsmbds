@@ -93,8 +93,8 @@ public:
     virtual s32 ReactToHazard();
     virtual void ResolveEnemyContact(Collider *a, ReactiveObject *b);
     virtual void StartDefeatedFlight(s32 a, s32 b, s32 c, u8 d);
-    BOOL func_ov068_02177ba4(s32 a);
-    BOOL func_ov068_02177cb0(s32 a);
+    BOOL ReverseCrawlAndTurn(s32 a);
+    BOOL AdvanceCrawl(s32 a);
     void AdvanceCurrentFunc(s32 a);
     BOOL SetCurrentFunc(Unk021792e4Fn a, s32 b);
 
@@ -102,13 +102,13 @@ public:
     /* 49c */ Unk021792e4Fn mCurrentFunc;
     /* 4a4 */ Vector mUnk_4a4;
     /* 4b4 */ PlaneVector mUnk_4b4[64];
-    /* 7b4 */ s32 mUnk_7b4;
+    /* 7b4 */ s32 mDirectionSign;
     /* 7b8 */ s8 mCurrentFuncStep;
     /* 7b9 */ u8 mUnk_7b9;
     /* 7ba */ u8 mUnk_7ba;
     /* 7bb */ u8 mUnk_7bb;
-    /* 7bc */ u8 mUnk_7bc;
-    /* 7bd */ u8 mUnk_7bd;
+    /* 7bc */ u8 mCrawlDirection;
+    /* 7bd */ u8 mCrawlSideIndex;
     /* 7be */ u8 pad_7be[2];
 };
 

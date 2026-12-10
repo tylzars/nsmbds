@@ -49,7 +49,7 @@ public:
     virtual s32 DrawObject();
     virtual s32 TryCreateModelsOrLocateTexture();
     virtual BOOL AdvanceNormalState();
-    BOOL func_ov086_0217e3c4(s32 a);
+    BOOL AdvanceStepOnly(s32 a);
     void AdvanceCurrentFuncOrDefault(s32 a);
     BOOL SetCurrentFunc(Unk0217ec9cFn a, s32 b);
 
@@ -72,4 +72,4 @@ extern const s32 gQuadOffsetsHorizontal[2];
 extern const s32 gQuadLengths[2];
 extern const ColliderParams data_ov086_0217eb40;
 
-void func_ov086_0217e8fc(Collider *ownerCollider, Collider *otherCollider);
+void ResolveSandTornadoContact(Collider *ownerCollider, Collider *otherCollider);

@@ -93,10 +93,10 @@ public:
     /* 4c8 */ Unk0217f8b0Fn mCurrentFunc;
     /* 4d0 */ Unk0217f8b0Fn mPrevFunc;
     /* 4d8 */ u8 pad_4d8[4];
-    /* 4dc */ s16 mUnk_4dc;
+    /* 4dc */ s16 mTimer;
     /* 4de */ u8 pad_4de[6];
     /* 4e4 */ s8 mCurrentFuncStep;
-    /* 4e5 */ u8 mUnk_4e5;
+    /* 4e5 */ u8 mHidesWhenShrunk;
     /* 4e6 */ u8 pad_4e6[2];
 };
 
@@ -112,4 +112,4 @@ extern const BoundsRect data_ov087_0217f5d0;
 extern const ColliderParams data_ov087_0217f5e0;
 extern Unk0201bc50A data_ov087_0217f60c;
 
-void func_ov087_0217f388(Collider *collider, Collider *otherCollider);
+void ResolveWaterlandUzuContact(Collider *collider, Collider *otherCollider);

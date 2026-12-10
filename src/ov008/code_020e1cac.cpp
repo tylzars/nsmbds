@@ -30,11 +30,11 @@
 
 inline ScreenTransitionHolder::~ScreenTransitionHolder() {}
 
-u8 data_ov008_020f15b0 __attribute__((aligned(4)));
+u8 gSelectedOptionIndex __attribute__((aligned(4)));
 void *data_ov008_020f15c0;
-s32 data_ov008_020f15bc;
-u8 data_ov008_020f15b4 __attribute__((aligned(4)));
-s32 data_ov008_020f15b8;
+s32 gFadeTimer;
+u8 gChoicePanelState __attribute__((aligned(4)));
+s32 gChoicePanelTimer;
 
 inline Vector::Vector() {}
 
@@ -79,8 +79,8 @@ s32 GetMaterialIndexByName(NNSG3dResMdl *model, const char *name) {
 }
 
 void InitStateAndLoadObjFiles(void) {
-    data_ov008_020f15b4 = 0;
-    data_ov008_020f15b0 = 0;
+    gChoicePanelState = 0;
+    gSelectedOptionIndex = 0;
     ClearFileTableLoadedFlags();
     data_02087700 = 0;
     LoadFileTableToObjVramOnce(0);
@@ -95,12 +95,12 @@ void FreeMessageFile(void) {
 }
 
 void AdvanceFadeAndSelectionState(void) {
-    switch (data_ov008_020f15b4) {
+    switch (gChoicePanelState) {
         case 1: {
             u32 layerBits;
-            data_ov008_020f15bc = 30;
+            gFadeTimer = 30;
             StartOptionsWithFirstSelected();
-            data_ov008_020f15b4 = 4;
+            gChoicePanelState = 4;
             layerBits = gDispcntLayerBits & ~3;
             reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | (layerBits << 8);
             gDispcntLayerBits = layerBits;
@@ -108,12 +108,12 @@ void AdvanceFadeAndSelectionState(void) {
             break;
         }
         case 4: {
-            s32 remaining = data_ov008_020f15bc - 1;
+            s32 remaining = gFadeTimer - 1;
             s32 brightness;
-            data_ov008_020f15bc = remaining;
+            gFadeTimer = remaining;
             if (remaining <= 0) {
                 G2x_SetBlendBrightness_(&reg_G2_BLDCNT, 0x3f, 0);
-                data_ov008_020f15b4 = 5;
+                gChoicePanelState = 5;
                 return;
             }
             brightness = (remaining << 4) / 30;
@@ -129,39 +129,39 @@ void AdvanceFadeAndSelectionState(void) {
         case 6: {
             u16 pressedBits = data_02087650[data_02087634].mPressedBits;
             if ((pressedBits & 0x20) != 0) {
-                if (data_ov008_020f15b0 == 0) {
+                if (gSelectedOptionIndex == 0) {
                     return;
                 }
-                data_ov008_020f15b0 = data_ov008_020f15b0 - 1;
+                gSelectedOptionIndex = gSelectedOptionIndex - 1;
                 StartSoundId(SE_SYS_CURSOR, NULL);
             } else if ((pressedBits & 0x10) != 0) {
-                if (data_ov008_020f15b0 >= 1) {
+                if (gSelectedOptionIndex >= 1) {
                     return;
                 }
-                data_ov008_020f15b0 = data_ov008_020f15b0 + 1;
+                gSelectedOptionIndex = gSelectedOptionIndex + 1;
                 StartSoundId(SE_SYS_CURSOR, NULL);
             } else if ((pressedBits & 1) != 0) {
                 StartSoundId(SE_SYS_DECIDE, NULL);
-                switch (data_ov008_020f15b4) {
+                switch (gChoicePanelState) {
                     case 5:
-                        if (data_ov008_020f15b0 != 0) {
+                        if (gSelectedOptionIndex != 0) {
                             StartOptionsWithSecondSelected();
                         } else {
                             StartLinesWithTimerAndFlag();
                         }
                         break;
                     case 6:
-                        if (data_ov008_020f15b0 != 0) {
+                        if (gSelectedOptionIndex != 0) {
                             StartOptionsWithFirstSelected();
                         } else {
                             RequestObjectAndFadeOut(4, 0);
-                            data_ov008_020f15b4 = 9;
+                            gChoicePanelState = 9;
                         }
                         break;
                 }
             } else if ((pressedBits & 2) != 0) {
                 StartSoundId(SE_SYS_DECIDE, NULL);
-                switch (data_ov008_020f15b4) {
+                switch (gChoicePanelState) {
                     case 5:
                         StartOptionsWithSecondSelected();
                         break;
@@ -173,8 +173,8 @@ void AdvanceFadeAndSelectionState(void) {
             break;
         }
         case 7:
-            if (data_ov008_020f15b8 > 0) {
-                data_ov008_020f15b8 = data_ov008_020f15b8 - 1;
+            if (gChoicePanelTimer > 0) {
+                gChoicePanelTimer = gChoicePanelTimer - 1;
                 return;
             }
             if (TryClearPositionsAndWriteSlot(gSaveCache.mSlotIndexBlock.mSlotIndex, &gSaveCache) != 0) {
@@ -185,8 +185,8 @@ void AdvanceFadeAndSelectionState(void) {
             gSleepFlags = gSleepFlags & ~0x10;
             break;
         case 8:
-            if (data_ov008_020f15b8 > 0) {
-                data_ov008_020f15b8 = data_ov008_020f15b8 - 1;
+            if (gChoicePanelTimer > 0) {
+                gChoicePanelTimer = gChoicePanelTimer - 1;
                 return;
             }
             if ((data_02087650[data_02087634].mPressedBits & 1) == 0) {
@@ -194,23 +194,23 @@ void AdvanceFadeAndSelectionState(void) {
             }
             StartSoundId(SE_SYS_DECIDE, NULL);
             RequestObjectAndFadeOut(4, 0);
-            data_ov008_020f15b4 = 9;
+            gChoicePanelState = 9;
             break;
     }
 }
 
 void DrawChoicePanelByState(void) {
-    if (data_ov008_020f15b4 <= 2) {
+    if (gChoicePanelState <= 2) {
         return;
     }
-    switch (data_ov008_020f15b4) {
+    switch (gChoicePanelState) {
         case 4:
         case 5:
         case 6:
-            data_ov008_020f15d0.DrawSelectedEdges(data_ov008_020f15b0, 0, 0);
+            data_ov008_020f15d0.DrawSelectedEdges(gSelectedOptionIndex, 0, 0);
             break;
         case 8:
-            if (data_ov008_020f15b8 == 0) {
+            if (gChoicePanelTimer == 0) {
                 func_02014824(0, 0);
             }
             break;
@@ -220,36 +220,36 @@ void DrawChoicePanelByState(void) {
 }
 
 void StartChoicePanelAndSetProgressFlag(void) {
-    if (data_ov008_020f15b4 != 0) {
+    if (gChoicePanelState != 0) {
         return;
     }
-    data_ov008_020f15b4 = 1;
+    gChoicePanelState = 1;
     gSaveCache.mProgressFlags = gSaveCache.mProgressFlags | SLOT_SAVE_PROGRESS_FLAG_CHOICE_PANEL_STARTED;
 }
 
 void StartOptionsWithFirstSelected(void) {
     CreateLinesCanvasWithLayout(7, 1);
-    data_ov008_020f15b4 = 5;
-    data_ov008_020f15b0 = 0;
+    gChoicePanelState = 5;
+    gSelectedOptionIndex = 0;
 }
 
 void StartOptionsWithSecondSelected(void) {
     CreateLinesCanvasWithLayout(9, 1);
-    data_ov008_020f15b4 = 6;
-    data_ov008_020f15b0 = 1;
+    gChoicePanelState = 6;
+    gSelectedOptionIndex = 1;
 }
 
 void StartLinesWithTimerAndFlag(void) {
     CreateLinesCanvasWithLayout(11, 0);
-    data_ov008_020f15b4 = 7;
-    data_ov008_020f15b8 = 0x78;
+    gChoicePanelState = 7;
+    gChoicePanelTimer = 0x78;
     gSleepFlags |= 0x10;
 }
 
 void StartLinesWithTimer(void) {
     CreateLinesCanvasWithLayout(12, 0);
-    data_ov008_020f15b4 = 8;
-    data_ov008_020f15b8 = 0x78;
+    gChoicePanelState = 8;
+    gChoicePanelTimer = 0x78;
 }
 
 void CreateLinesCanvasWithLayout(s32 layoutId, s32 useOptionsLayout) {

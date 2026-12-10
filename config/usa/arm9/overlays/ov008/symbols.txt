@@ -1396,10 +1396,10 @@ v1$1974 kind:bss addr:0x020f1530 local
 v1$2165 kind:bss addr:0x020f1550 local
 v1$2213 kind:bss addr:0x020f1570 local
 v1$2023 kind:bss addr:0x020f1590 local
-data_ov008_020f15b0 kind:bss(size=0x1) addr:0x020f15b0
-data_ov008_020f15b4 kind:bss(size=0x1) addr:0x020f15b4
-data_ov008_020f15b8 kind:bss addr:0x020f15b8
-data_ov008_020f15bc kind:bss addr:0x020f15bc
+gSelectedOptionIndex kind:bss(size=0x1) addr:0x020f15b0
+gChoicePanelState kind:bss(size=0x1) addr:0x020f15b4
+gChoicePanelTimer kind:bss addr:0x020f15b8
+gFadeTimer kind:bss addr:0x020f15bc
 data_ov008_020f15c0 kind:bss addr:0x020f15c0
 @2475 kind:bss addr:0x020f15c4 local
 data_ov008_020f15d0 kind:bss(size=0x78) addr:0x020f15d0

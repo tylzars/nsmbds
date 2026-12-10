@@ -44,8 +44,8 @@ public:
     void UpdateColliderFromNodePos();
     void UpdateSecondColliderOffset();
     BOOL IsSecondColliderInContact();
-    void func_ov046_02148024();
-    void func_ov046_02148064(s32 a);
+    void AdvanceSlotMoveEntries();
+    void AdvanceSlotMoveEntry(s32 a);
     void AdvanceCurrentFuncOrDefault();
     BOOL SetCurrentFunc(Unk02146c60Fn *a);
 

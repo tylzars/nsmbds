@@ -14,7 +14,7 @@ _ZN9WheelLift9InitLinesEi kind:function(arm,size=0x74) addr:0x0217e214
 _ZN9WheelLift30TryCreateModelsOrLocateTextureEv kind:function(arm,size=0x5c) addr:0x0217e288
 _Z34LoadKuruma3FilesAndKurumaLiftNsbtxv kind:function(arm,size=0x40) addr:0x0217e2e4
 _Z15CreateWheelLiftv kind:function(arm,size=0xa0) addr:0x0217e324
-_ZN11SandTornado19func_ov086_0217e3c4Ei kind:function(arm,size=0x1c) addr:0x0217e3c4
+_ZN11SandTornado15AdvanceStepOnlyEi kind:function(arm,size=0x1c) addr:0x0217e3c4
 _ZN11SandTornado27AdvanceCurrentFuncOrDefaultEi kind:function(arm,size=0x68) addr:0x0217e3e0
 _ZN11SandTornado14SetCurrentFuncEMS_FiiEi kind:function(arm,size=0xf4) addr:0x0217e448
 _ZN11SandTornado18AdvanceNormalStateEv kind:function(arm,size=0x88) addr:0x0217e53c
@@ -24,7 +24,7 @@ _ZN11SandTornado30TryCreateModelsOrLocateTextureEv kind:function(arm,size=0x98) 
 _ZN11SandTornadoD0Ev kind:function(arm,size=0x80) addr:0x0217e7cc
 _ZN11SandTornadoD1Ev kind:function(arm,size=0x78) addr:0x0217e84c
 _ZN11SandTornadoC1Ev kind:function(arm,size=0x38) addr:0x0217e8c4
-_Z19func_ov086_0217e8fcP8ColliderS0_ kind:function(arm,size=0x1a8) addr:0x0217e8fc
+_Z25ResolveSandTornadoContactP8ColliderS0_ kind:function(arm,size=0x1a8) addr:0x0217e8fc
 _Z20LoadSandTornadoFilesv kind:function(arm,size=0x44) addr:0x0217eaa4
 _Z17CreateSandTornadov kind:function(arm,size=0x2c) addr:0x0217eae8
 gWheelRadii kind:data(any) addr:0x0217eb14

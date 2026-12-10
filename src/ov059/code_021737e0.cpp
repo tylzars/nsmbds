@@ -89,7 +89,7 @@ void ObjBellows::UpdateBoundsTopAndJointScales(s32 topY) {
     UpdateJointScales(topY);
 }
 
-BOOL ObjBellows::func_ov059_02173ddc(s32 a) {
+BOOL ObjBellows::AdvanceStepThenSwitchToContactWait(s32 a) {
     s8 step = mCurrentFuncStep;
     if (step == 0) {
         mCurrentFuncStep = step + 1;
@@ -194,7 +194,7 @@ s32 ObjBellows::TryInitOnCreate() {
     SetRenderObjectCallback(func_ov059_02173900);
     SetRenderObjectUser(this);
     mCurrentFunc = 0;
-    SetCurrentFunc(&ObjBellows::func_ov059_02173ddc, 0);
+    SetCurrentFunc(&ObjBellows::AdvanceStepThenSwitchToContactWait, 0);
     return TRUE;
 }
 

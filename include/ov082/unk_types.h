@@ -29,7 +29,7 @@ public:
     virtual s32 ReactToHazard();
     virtual void ReactToEnemyContact();
     virtual void StartDefeatedFlight(s32 a, s32 b, s32 c, u8 d);
-    BOOL func_ov082_0217a0ac(s32 a);
+    BOOL AdvanceRollAndGrow(s32 a);
     void AdvanceCurrentFunc(s32 a);
     BOOL SetCurrentFunc(Unk0217b93cFn a, s32 b);
 
@@ -42,8 +42,8 @@ public:
     /* 4c0 */ s32 mUnk_4c0;
     /* 4c4 */ s32 mUnk_4c4;
     /* 4c8 */ s32 mUnk_4c8;
-    /* 4cc */ s32 mUnk_4cc;
-    /* 4d0 */ s32 mUnk_4d0;
+    /* 4cc */ s32 mSizeFactor;
+    /* 4d0 */ s32 mRolledDistance;
     /* 4d4 */ s32 mUnk_4d4;
     /* 4d8 */ u8 pad_4d8;
     /* 4d9 */ s8 mCurrentFuncStep;
@@ -108,4 +108,4 @@ extern const TileBoundsRecord gGabonTopBounds;
 extern const TileBoundsRecord gGabonSideBounds;
 extern const ColliderParams gGabonColliderParams;
 
-BOOL func_ov082_02179f7c(Collider *ownerCollider, Collider *otherCollider);
+BOOL ResolveIYukidamaContact(Collider *ownerCollider, Collider *otherCollider);

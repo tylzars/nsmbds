@@ -51,10 +51,10 @@ void IYukidama::AdvanceCurrentFunc(s32 funcArgument) {
     (this->*mCurrentFunc)(funcArgument);
 }
 
-BOOL IYukidama::func_ov082_0217a0ac(s32 a) {
+BOOL IYukidama::AdvanceRollAndGrow(s32 a) {
     s8 step = mCurrentFuncStep;
     if (step == 0) {
-        mUnk_4d0 = 0;
+        mRolledDistance = 0;
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (step != -1) {
         if (mVelocity.x > 0) {
@@ -71,32 +71,32 @@ BOOL IYukidama::func_ov082_0217a0ac(s32 a) {
             if (absVelocityX < 0) {
                 absVelocityX = -absVelocityX;
             }
-            mUnk_4d0 = mUnk_4d0 + absVelocityX;
-            if (mUnk_4d0 >= 0x1000) {
-                mUnk_4d0 = 0;
-                if (mUnk_4cc < 0x4000) {
-                    mUnk_4cc = mUnk_4cc + 0x24;
-                    if (mUnk_4cc > 0x4000) {
-                        mUnk_4cc = 0x4000;
+            mRolledDistance = mRolledDistance + absVelocityX;
+            if (mRolledDistance >= 0x1000) {
+                mRolledDistance = 0;
+                if (mSizeFactor < 0x4000) {
+                    mSizeFactor = mSizeFactor + 0x24;
+                    if (mSizeFactor > 0x4000) {
+                        mSizeFactor = 0x4000;
                     }
-                    s32 scaleValue = MUL_FIXED12_ROUNDED(mUnk_4cc, 0x400);
+                    s32 scaleValue = MUL_FIXED12_ROUNDED(mSizeFactor, 0x400);
                     mScale.x = scaleValue;
                     mScale.y = scaleValue;
                     mScale.z = scaleValue;
-                    s32 scaledFirst = MUL_FIXED12_ROUNDED(mUnk_4cc, -0x4000);
+                    s32 scaledFirst = MUL_FIXED12_ROUNDED(mSizeFactor, -0x4000);
                     mUnk_48c.mFirst = scaledFirst;
                     mUnk_49c.mFirst = scaledFirst;
-                    s32 scaledSecond = MUL_FIXED12_ROUNDED(mUnk_4cc, 0x3000);
+                    s32 scaledSecond = MUL_FIXED12_ROUNDED(mSizeFactor, 0x3000);
                     mUnk_48c.mSecond = scaledSecond;
                     mUnk_49c.mSecond = scaledSecond;
-                    mUnk_48c.mThird = MUL_FIXED12_ROUNDED(mUnk_4cc, 0x8000);
-                    mUnk_4ac.mFirst = MUL_FIXED12_ROUNDED(mUnk_4cc, 0x6000);
-                    mUnk_4ac.mSecond = MUL_FIXED12_ROUNDED(mUnk_4cc, 0x7000);
-                    mUnk_4ac.mThird = MUL_FIXED12_ROUNDED(mUnk_4cc, 0x7000);
+                    mUnk_48c.mThird = MUL_FIXED12_ROUNDED(mSizeFactor, 0x8000);
+                    mUnk_4ac.mFirst = MUL_FIXED12_ROUNDED(mSizeFactor, 0x6000);
+                    mUnk_4ac.mSecond = MUL_FIXED12_ROUNDED(mSizeFactor, 0x7000);
+                    mUnk_4ac.mThird = MUL_FIXED12_ROUNDED(mSizeFactor, 0x7000);
                     mMainTileContact.SetBoundsFromObject(this, (TileBoundsRecord *) &mUnk_49c,
                                                          (TileBoundsRecord *) &mUnk_48c, (TileBoundsRecord *) &mUnk_4ac,
                                                          NULL);
-                    s32 scaledColliderValue = MUL_FIXED12_ROUNDED(mUnk_4cc, 0x7000);
+                    s32 scaledColliderValue = MUL_FIXED12_ROUNDED(mSizeFactor, 0x7000);
                     mCollider.mParams.mHalfWidth = scaledColliderValue;
                     mCollider.mParams.mHalfHeight = scaledColliderValue;
                     mCenterOffset.y = scaledColliderValue;
@@ -126,7 +126,7 @@ BOOL IYukidama::func_ov082_0217a0ac(s32 a) {
     return TRUE;
 }
 
-BOOL func_ov082_02179f7c(Collider *ownerCollider, Collider *otherCollider) {
+BOOL ResolveIYukidamaContact(Collider *ownerCollider, Collider *otherCollider) {
     ReactiveObject *ownerObject;
     u8 isRightOfOther;
     ReactiveObject *otherObject = (ReactiveObject *) otherCollider->mOwner;
@@ -180,7 +180,7 @@ s32 IYukidama::TryInitOnCreate() {
     mScale.x = 0x400;
     mScale.y = 0x400;
     mScale.z = 0x400;
-    mUnk_4cc = 0x1000;
+    mSizeFactor = 0x1000;
     mUnk_4bc = 0;
     mUnk_4c0 = 0x8000;
     mUnk_4c4 = 0x7000;
@@ -204,7 +204,7 @@ s32 IYukidama::TryInitOnCreate() {
     mTargetVelocity.x = 0;
     mTargetVelocity.y = -0x4000;
     mTargetVelocity.z = 0;
-    SetCurrentFunc(&IYukidama::func_ov082_0217a0ac, 0);
+    SetCurrentFunc(&IYukidama::AdvanceRollAndGrow, 0);
     return TRUE;
 }
 
@@ -278,4 +278,4 @@ void IYukidama::StartDefeatedFlight(s32 velocityX, s32 velocityY, s32 verticalAc
 const FixedTileBoundsRecord data_ov082_0217b878 = {1, 0x6000, 0x7000, 0x7000};
 const FixedTileBoundsRecord data_ov082_0217b858 = {1, -0x4000, 0x3000, 0x8000};
 const ColliderParams data_ov082_0217b888 = {0,  0x8000, 0x7000, 0x7000, 4,
-                                            10, 0x93,   0,      0,      (ColliderContactFn) func_ov082_02179f7c};
+                                            10, 0x93,   0,      0,      (ColliderContactFn) ResolveIYukidamaContact};

@@ -30,7 +30,7 @@ public:
     /* 498 */ s32 mColliderExtentY;
     /* 49c */ s32 mPrevBits;
     /* 4a0 */ u32 mUnk_4a0;
-    /* 4a4 */ s8 mUnk_4a4;
+    /* 4a4 */ s8 mIsDecayingVelocity;
     /* 4a5 */ s8 mCurrentFuncStep;
     /* 4a6 */ u16 mDrawOffsetY;
     /* 4a8 */ u8 mGroupId;
@@ -64,7 +64,7 @@ public:
     /* 498 */ s32 mColliderExtentY;
     /* 49c */ u32 mUnk_49c;
     /* 4a0 */ s32 mPrevBits;
-    /* 4a4 */ s8 mUnk_4a4;
+    /* 4a4 */ s8 mIsDecayingVelocity;
     /* 4a5 */ s8 mCurrentFuncStep;
     /* 4a6 */ u8 pad_4a6[2];
 };
@@ -93,5 +93,5 @@ extern const TileBoundsRecord data_ov121_0218df4c;
 extern const ColliderParams data_ov121_0218df10;
 extern const ColliderParams data_ov121_0218df80;
 
-BOOL func_ov121_0218cc34(Collider *selfCollider, Collider *otherCollider);
-BOOL func_ov121_0218d700(Collider *selfCollider, Collider *otherCollider);
+BOOL ResolveIronBallContact(Collider *selfCollider, Collider *otherCollider);
+BOOL ResolveBigIronBallContact(Collider *selfCollider, Collider *otherCollider);

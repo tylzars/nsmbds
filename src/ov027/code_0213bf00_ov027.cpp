@@ -123,7 +123,7 @@ BOOL Basabasa::AdvanceDiveState() {
         AdvancePosByVelocity();
         if (slotPlayer != NULL) {
             if (slotPlayer->mPos.y - mPos.y > -0x20000) {
-                SetCurrentFunc(&Basabasa::func_ov027_0213c5a0);
+                SetCurrentFunc(&Basabasa::AdvanceTurnAndReduceAngleXState);
             }
         }
         mRotation.mAngleY = mRotation.mAngleY + (gRotateYawPerCallByFacing[mFacing] << 2);
@@ -131,7 +131,7 @@ BOOL Basabasa::AdvanceDiveState() {
     return TRUE;
 }
 
-BOOL Basabasa::func_ov027_0213c5a0() {
+BOOL Basabasa::AdvanceTurnAndReduceAngleXState() {
     SlotPlayer *slotPlayer = GetObjectBySlot(mUnk_54f);
     if (mCurrentFuncStep == 0) {
         mUnk_54e = 1;
@@ -272,7 +272,7 @@ BOOL Basabasa::TryResolveContactAndReflect(ReactiveObject *reactiveObject) {
         u8 isRightOfOther = IsRightOfOther(reactiveObject);
         mReflectTimer = 2;
         mReflectAngleY = mRotation.mAngleY;
-        if (func_ov027_0213bff8_inline(&mCurrentFunc, &Basabasa::func_ov027_0213c5a0) ||
+        if (func_ov027_0213bff8_inline(&mCurrentFunc, &Basabasa::AdvanceTurnAndReduceAngleXState) ||
             func_ov027_0213bff8_inline(&mCurrentFunc, &Basabasa::AdvanceRiseState)) {
             if (mFacing != isRightOfOther) {
                 mReflectAngleY = gFacingAngleY[isRightOfOther];

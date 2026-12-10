@@ -24,7 +24,7 @@ public:
     virtual void ResolveContactWithPlayer(Collider *a, ReactiveObject *b);
     BOOL TryResolveContactAndReflect(ReactiveObject *a);
     BOOL AdvanceRiseState();
-    BOOL func_ov027_0213c5a0();
+    BOOL AdvanceTurnAndReduceAngleXState();
     BOOL AdvanceDiveState();
     BOOL AdvanceInitialState();
     void AdvanceCurrentFunc();
