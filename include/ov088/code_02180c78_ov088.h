@@ -8,7 +8,7 @@ class ReactiveObject;
 class WNegi;
 
 void LoadObjLiftBlockNsbtx(void);
-void WriteWNegiNodeRotationZ(NNSG3dRS *a);
+void WriteWNegiNodeRotationZ(NNSG3dRS *nodeCallbackState);
 void ResolveWNegiRightSideContact(WNegi *owner, ReactiveObject *reactiveObject);
 void ResolveWNegiLeftSideContact(WNegi *owner, ReactiveObject *reactiveObject);
 void ResolveWNegiFullWidthSideContact(WNegi *owner, ReactiveObject *reactiveObject);

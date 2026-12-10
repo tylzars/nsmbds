@@ -38,23 +38,23 @@ static inline BOOL func_ov010_020f6640_inline() {
     return gLinkSessionKind != 0;
 }
 
-static inline s32 func_ov010_020f73d8_inline1(s64 a, s64 b) {
-    return (a * b + 0x800) >> 12;
+static inline s32 func_ov010_020f73d8_inline1(s64 firstFactor, s64 secondFactor) {
+    return (firstFactor * secondFactor + 0x800) >> 12;
 }
 
-static inline s32 func_ov010_020f73d8_inline2(s32 a, s32 b) {
-    return ((s64) a * b + 0x800) >> 12;
+static inline s32 func_ov010_020f73d8_inline2(s32 firstFactor, s32 secondFactor) {
+    return ((s64) firstFactor * secondFactor + 0x800) >> 12;
 }
 
-static inline void func_ov010_020f73d8_inline3(ChainPoint *a, const Unk020f73d8C &b) {
-    a->mX = b.mX >> 5;
-    a->mY = b.mY >> 5;
+static inline void func_ov010_020f73d8_inline3(ChainPoint *chainPoint, const Unk020f73d8C &source) {
+    chainPoint->mX = source.mX >> 5;
+    chainPoint->mY = source.mY >> 5;
 }
 
-static inline Unk020f73d8C &func_ov010_020f73d8_inline4(Unk020f73d8C &a, s32 b) {
-    a.mX = func_ov010_020f73d8_inline2(b, a.mX);
-    a.mY = func_ov010_020f73d8_inline2(b, a.mY);
-    return a;
+static inline Unk020f73d8C &func_ov010_020f73d8_inline4(Unk020f73d8C &xyPair, s32 factor) {
+    xyPair.mX = func_ov010_020f73d8_inline2(factor, xyPair.mX);
+    xyPair.mY = func_ov010_020f73d8_inline2(factor, xyPair.mY);
+    return xyPair;
 }
 
 static inline Unk020f73d8C &func_ov010_020f73d8_inline5(Unk020f73d8C &a, s32 b, s32 c) {
@@ -69,37 +69,37 @@ static inline Unk020f73d8C &func_ov010_020f73d8_inline5(Unk020f73d8C &a, const U
     return a;
 }
 
-static inline Unk020f73d8C &func_ov010_020f73d8_inline6(Unk020f73d8C &a, s32 b) {
-    a.mX <<= b;
-    a.mY <<= b;
-    return a;
+static inline Unk020f73d8C &func_ov010_020f73d8_inline6(Unk020f73d8C &xyPair, s32 shift) {
+    xyPair.mX <<= shift;
+    xyPair.mY <<= shift;
+    return xyPair;
 }
 
-static inline Unk020f73d8C &func_ov010_020f73d8_inline7(Unk020f73d8C &a, s32 b) {
-    a.mX >>= b;
-    a.mY >>= b;
-    return a;
+static inline Unk020f73d8C &func_ov010_020f73d8_inline7(Unk020f73d8C &xyPair, s32 shift) {
+    xyPair.mX >>= shift;
+    xyPair.mY >>= shift;
+    return xyPair;
 }
 
-static inline Unk020f73d8C &func_ov010_020f73d8_inline8(Unk020f73d8C &a, const Unk020f73d8C &b) {
-    a.mX += b.mX;
-    a.mY += b.mY;
-    return a;
+static inline Unk020f73d8C &func_ov010_020f73d8_inline8(Unk020f73d8C &xyPair, const Unk020f73d8C &addend) {
+    xyPair.mX += addend.mX;
+    xyPair.mY += addend.mY;
+    return xyPair;
 }
 
-static inline Unk020f73d8C &func_ov010_020f73d8_inline11(Unk020f73d8C &a, const Unk020f73d8C &b, s32 c) {
-    a.mX = func_ov010_020f73d8_inline2(c, b.mX);
-    a.mY = func_ov010_020f73d8_inline2(c, b.mY);
-    return a;
+static inline Unk020f73d8C &func_ov010_020f73d8_inline11(Unk020f73d8C &result, const Unk020f73d8C &source, s32 factor) {
+    result.mX = func_ov010_020f73d8_inline2(factor, source.mX);
+    result.mY = func_ov010_020f73d8_inline2(factor, source.mY);
+    return result;
 }
 
-static inline void func_ov010_020f5d4c_inline(TextureParams *a) {
-    reg_G3_TEXIMAGE_PARAM = a->mTexImageParam;
-    reg_G3_TEXPLTT_BASE = a->mTexPlttBase;
+static inline void func_ov010_020f5d4c_inline(TextureParams *textureParams) {
+    reg_G3_TEXIMAGE_PARAM = textureParams->mTexImageParam;
+    reg_G3_TEXPLTT_BASE = textureParams->mTexPlttBase;
 }
 
-static inline BOOL func_ov010_020f8200_inline(ReactiveObject *a) {
-    return a->mGroup == 1;
+static inline BOOL func_ov010_020f8200_inline(ReactiveObject *reactiveObject) {
+    return reactiveObject->mGroup == 1;
 }
 
 s32 SegmentChain::TryCreateModelsOrLocateTexture() {
@@ -231,7 +231,7 @@ s32 SegmentChain::TryInitOnCreate() {
     mAngle = 0x4000;
     mSquashAmount = 0;
     UpdateSegmentsAndOffsets();
-    mBounds.InitWithBounds(this, -0x10000, 0x40000, 0x10000, 0, 0, 0, 0, 0, 0, 0);
+    mBounds.InitWithBounds(this, -0x10000, 0x40000, 0x10000, 0, NULL, NULL, NULL, 0, 0, NULL);
     mBounds.AddToList();
     return 1;
 }
@@ -499,45 +499,45 @@ void PartQuadBar::SetupPartTextureParams(u32 setIndex, u32 singleBit, u32 horizo
             *partCursor++ = &mTextureParams[gSingleFirstKind0ParamIndices[horizontalBit]];
         } else {
             *partCursor++ = &mTextureParams[gDoubleFirstKind0ParamIndices[setIndex][horizontalBit][0]];
-            TextureParams *v2 = mTextureParams;
-            v2 += gDoubleFirstKind0ParamIndices[setIndex][horizontalBit][1];
-            *partCursor++ = v2;
+            TextureParams *secondTextureParams = mTextureParams;
+            secondTextureParams += gDoubleFirstKind0ParamIndices[setIndex][horizontalBit][1];
+            *partCursor++ = secondTextureParams;
         }
     } else if (firstPartKind == 2) {
         if (singleBit != 0) {
             *partCursor++ = &mTextureParams[0x12];
         } else {
             *partCursor++ = &mTextureParams[gDoubleFirstKind2ParamIndices[setIndex][0]];
-            TextureParams *v2 = mTextureParams;
-            v2 += gDoubleFirstKind2ParamIndices[setIndex][1];
-            *partCursor++ = v2;
+            TextureParams *secondTextureParams = mTextureParams;
+            secondTextureParams += gDoubleFirstKind2ParamIndices[setIndex][1];
+            *partCursor++ = secondTextureParams;
         }
     }
     if (singleBit != 0) {
         *partCursor++ = &mTextureParams[gSingleMiddleParamIndices[horizontalBit]];
     } else {
         *partCursor++ = &mTextureParams[gDoubleMiddleParamIndices[setIndex][horizontalBit][0]];
-        TextureParams *v2 = mTextureParams;
-        v2 += gDoubleMiddleParamIndices[setIndex][horizontalBit][1];
-        *partCursor++ = v2;
+        TextureParams *secondTextureParams = mTextureParams;
+        secondTextureParams += gDoubleMiddleParamIndices[setIndex][horizontalBit][1];
+        *partCursor++ = secondTextureParams;
     }
     if (lastPartKind == 0) {
         if (singleBit != 0) {
             *partCursor++ = &mTextureParams[gSingleLastKind0ParamIndices[horizontalBit]];
         } else {
             *partCursor++ = &mTextureParams[gDoubleLastKind0ParamIndices[setIndex][horizontalBit][0]];
-            TextureParams *v2 = mTextureParams;
-            v2 += gDoubleLastKind0ParamIndices[setIndex][horizontalBit][1];
-            *partCursor++ = v2;
+            TextureParams *secondTextureParams = mTextureParams;
+            secondTextureParams += gDoubleLastKind0ParamIndices[setIndex][horizontalBit][1];
+            *partCursor++ = secondTextureParams;
         }
     } else if (lastPartKind == 2) {
         if (singleBit != 0) {
             *partCursor++ = &mTextureParams[0x11];
         } else {
             *partCursor++ = &mTextureParams[gDoubleLastKind2ParamIndices[setIndex][0]];
-            TextureParams *v2 = mTextureParams;
-            v2 += gDoubleLastKind2ParamIndices[setIndex][1];
-            *partCursor++ = v2;
+            TextureParams *secondTextureParams = mTextureParams;
+            secondTextureParams += gDoubleLastKind2ParamIndices[setIndex][1];
+            *partCursor++ = secondTextureParams;
         }
     }
     mPartTextureParamsEnd = partCursor;

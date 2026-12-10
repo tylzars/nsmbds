@@ -29,9 +29,9 @@ static inline void func_ov010_020f60f0_inline1(s16 s, s16 t) {
     reg_G3_TEXCOORD = (u16) s | (t << 16);
 }
 
-static inline void func_ov010_020f5d4c_inline(TextureParams *a) {
-    reg_G3_TEXIMAGE_PARAM = a->mTexImageParam;
-    reg_G3_TEXPLTT_BASE = a->mTexPlttBase;
+static inline void func_ov010_020f5d4c_inline(TextureParams *textureParams) {
+    reg_G3_TEXIMAGE_PARAM = textureParams->mTexImageParam;
+    reg_G3_TEXPLTT_BASE = textureParams->mTexPlttBase;
 }
 
 static inline void func_ov010_020f5eb4_inline() {

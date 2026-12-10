@@ -34,15 +34,15 @@ inline Vector::Vector() {}
 const s16 gWNegiFollowerSpeeds[2][4] = {{0x1000, 0x1800, 0x2000, 0x3000}, {-0x1000, -0x1800, -0x2000, -0x3000}};
 const s16 gWNegiAnglesPerCall[2][4] = {{-0x800, -0xc00, -0x1000, -0x1800}, {0x800, 0xc00, 0x1000, 0x1800}};
 
-static inline BOOL func_ov088_02181864_inline1(ReactiveObject *a) {
-    if (a->mGroup == WORLD_OBJECT_GROUP_REACTIVE_OBJECT) {
+static inline BOOL func_ov088_02181864_inline1(ReactiveObject *reactiveObject) {
+    if (reactiveObject->mGroup == WORLD_OBJECT_GROUP_REACTIVE_OBJECT) {
         return TRUE;
     }
     return FALSE;
 }
 
-static inline BOOL func_ov088_02181864_inline2(ReactiveObject *a) {
-    if (a->mGroup == 1) {
+static inline BOOL func_ov088_02181864_inline2(ReactiveObject *reactiveObject) {
+    if (reactiveObject->mGroup == 1) {
         return TRUE;
     }
     return FALSE;
@@ -65,26 +65,26 @@ s32 WNegi::TryCreateModelsOrLocateTexture() {
     return mQuadDrawer.mTextureHolder.TryLocateObjLiftBlockTexture();
 }
 
-BOOL WNegi::SetCurrentFunc(Unk0218258cFnA newFunc, s32 b) {
+BOOL WNegi::SetCurrentFunc(Unk0218258cFnA newFunc, s32 funcArgument) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
             mCurrentFuncStep = -1;
-            (this->*mCurrentFunc)(b);
+            (this->*mCurrentFunc)(funcArgument);
         }
         mCurrentFunc = newFunc;
         mCurrentFuncStep = 0;
-        (this->*mCurrentFunc)(b);
+        (this->*mCurrentFunc)(funcArgument);
     }
     return TRUE;
 }
 
-void WNegi::AdvanceCurrentFunc(s32 a) {
-    (this->*mCurrentFunc)(a);
+void WNegi::AdvanceCurrentFunc(s32 funcArgument) {
+    (this->*mCurrentFunc)(funcArgument);
 }
 
-void WNegi::RecordSlotCarried(u32 a) {
-    if (a < 2) {
-        mIsSlotCarried[a] = 1;
+void WNegi::RecordSlotCarried(u32 slot) {
+    if (slot < 2) {
+        mIsSlotCarried[slot] = 1;
     }
 }
 
@@ -130,11 +130,11 @@ void ResolveWNegiUndersideContact(WNegi *owner, ReactiveObject *reactiveObject) 
 
 void WNegi::ResolveSideContact(ReactiveObject *reactiveObject, Bounds *bounds) {
     if (func_ov088_02181864_inline1(reactiveObject)) {
-        s32 v3 = bounds->mLocalTopLeft.mX;
-        v3 += bounds->mLocalBottomRight.mX;
-        s32 v1 = mPos.x;
-        v1 += v3 >> 1;
-        if (reactiveObject->mPos.x < v1) {
+        s32 localXSum = bounds->mLocalTopLeft.mX;
+        localXSum += bounds->mLocalBottomRight.mX;
+        s32 centerX = mPos.x;
+        centerX += localXSum >> 1;
+        if (reactiveObject->mPos.x < centerX) {
             reactiveObject->mPushedSideBits =
                 reactiveObject->mPushedSideBits | COLLIDER_OBJECT_PUSHED_SIDE_LEFT_OF_CENTER;
         } else {
@@ -145,11 +145,11 @@ void WNegi::ResolveSideContact(ReactiveObject *reactiveObject, Bounds *bounds) {
     }
     RecordContactAndCarriedSlot(reactiveObject);
     if (func_ov088_02181864_inline2(reactiveObject)) {
-        s32 v4 = bounds->mLocalTopLeft.mX;
-        v4 += bounds->mLocalBottomRight.mX;
-        s32 v2 = mPos.x;
-        v2 += v4 >> 1;
-        if (reactiveObject->mPos.x < v2) {
+        s32 localXSum = bounds->mLocalTopLeft.mX;
+        localXSum += bounds->mLocalBottomRight.mX;
+        s32 centerX = mPos.x;
+        centerX += localXSum >> 1;
+        if (reactiveObject->mPos.x < centerX) {
             if (mMoveDelta.x < 0) {
                 SlotPlayer *p = (SlotPlayer *) reactiveObject;
                 p->mMoverPushedSideBits = p->mMoverPushedSideBits | SLOT_PLAYER_MOVER_PUSHED_SIDE_LEFT_WALL;
@@ -190,16 +190,16 @@ void WNegi::CarryFlaggedPlayers() {
     for (s32 slot = 0; slot < 2; slot++) {
         if (*flags++ != 0) {
             SlotPlayer *player = GetObjectBySlot(slot);
-            if (player != 0) {
+            if (player != NULL) {
                 player->mPos.x = player->mPos.x + delta;
             }
         }
     }
 }
 
-static inline void func_0218258c_v0_inline(u8 *p) {
-    *p++ = 0;
-    *p++ = 0;
+static inline void func_0218258c_v0_inline(u8 *flags) {
+    *flags++ = 0;
+    *flags++ = 0;
 }
 
 BOOL WNegi::AdvanceUntilPlayerContact(s32 a) {
@@ -249,14 +249,14 @@ BOOL WNegi::AdvanceMovingState(s32 a) {
 ProcessKindRecord gWNegiRecord = {{CreateWNegi, 0xd1, 0x113}, LoadWNegiFiles};
 
 s32 WNegi::TryInitOnCreate() {
-    u32 v2;
-    u32 v3;
-    s32 v4;
-    u32 v5;
-    u32 v6;
-    s32 v8;
-    s32 v7;
-    u32 v1;
+    u32 widthExtra;
+    u32 heightExtra;
+    s32 halfWidth;
+    u32 tableColumn;
+    u32 tableRow;
+    s32 innerHalfWidth;
+    s32 negHeight;
+    u32 packedBits;
     if (TryCreateFittedHeap(0x40, gProcessHeap) == 0) {
         return FALSE;
     }
@@ -265,43 +265,44 @@ s32 WNegi::TryInitOnCreate() {
     mVelocity.y = 0;
     mVelocity.z = 0;
     func_0218258c_v0_inline(mIsSlotCarried);
-    v1 = mUnk_08;
-    v2 = v1 & 3;
-    v3 = (v1 & 0x3000) >> 12;
+    packedBits = mUnk_08;
+    widthExtra = packedBits & 3;
+    heightExtra = (packedBits & 0x3000) >> 12;
     SetRenderObjectCallback(WriteWNegiNodeRotationZ);
     SetRenderObjectUser(this);
-    mQuadDrawer.InitQuadsFromSize(v2 + 4, v3 + 3);
-    v4 = (v2 + 4) << 15;
-    v6 = (v1 & 0x10000) >> 16;
-    v5 = (v1 & 0x3000000) >> 24;
-    mAnglePerCall = gWNegiAnglesPerCall[v6][v5];
+    mQuadDrawer.InitQuadsFromSize(widthExtra + 4, heightExtra + 3);
+    halfWidth = (widthExtra + 4) << 15;
+    tableRow = (packedBits & 0x10000) >> 16;
+    tableColumn = (packedBits & 0x3000000) >> 24;
+    mAnglePerCall = gWNegiAnglesPerCall[tableRow][tableColumn];
     mNodeAngleZ = 0;
     mTimer = 0;
-    mFullWidthBounds.InitWithBounds(this, -v4, -0x8000, v4, -0x17000, ResolveWNegiTopContact,
+    mFullWidthBounds.InitWithBounds(this, -halfWidth, -0x8000, halfWidth, -0x17000, ResolveWNegiTopContact,
                                     (BoundsContactFn) ResolveWNegiUndersideContact,
-                                    (BoundsContactFn) ResolveWNegiFullWidthSideContact, 0, 0, 0);
+                                    (BoundsContactFn) ResolveWNegiFullWidthSideContact, 0, 0, NULL);
     mFullWidthBounds.AddToList();
-    v7 = -(v3 + 3) << 16;
-    v8 = v4 - 0x10000;
-    mLeftBounds.InitWithBounds(this, -v4, -0x17000, -v8, v7 - 0x18000, 0,
+    negHeight = -(heightExtra + 3) << 16;
+    innerHalfWidth = halfWidth - 0x10000;
+    mLeftBounds.InitWithBounds(this, -halfWidth, -0x17000, -innerHalfWidth, negHeight - 0x18000, NULL,
                                (BoundsContactFn) ResolveWNegiUndersideContact,
-                               (BoundsContactFn) ResolveWNegiLeftSideContact, 0, 0, 0);
+                               (BoundsContactFn) ResolveWNegiLeftSideContact, 0, 0, NULL);
     mLeftBounds.mScanFlags = BOUNDS_SCAN_FLAG_NO_TOP_CONTACT;
     mLeftBounds.AddToList();
-    mRightBounds.InitWithBounds(this, v8, -0x17000, v4, v7 - 0x18000, 0, (BoundsContactFn) ResolveWNegiUndersideContact,
-                                (BoundsContactFn) ResolveWNegiRightSideContact, 0, 0, 0);
+    mRightBounds.InitWithBounds(this, innerHalfWidth, -0x17000, halfWidth, negHeight - 0x18000, NULL,
+                                (BoundsContactFn) ResolveWNegiUndersideContact,
+                                (BoundsContactFn) ResolveWNegiRightSideContact, 0, 0, NULL);
     mRightBounds.mScanFlags = BOUNDS_SCAN_FLAG_NO_TOP_CONTACT;
     mRightBounds.AddToList();
     {
-        PlaneVector v9(mPos.x, mPos.y);
-        mTileFollower.InitAtPosWithSpeed(&v9, gWNegiFollowerSpeeds[v6][v5], 0);
+        PlaneVector followerPos(mPos.x, mPos.y);
+        mTileFollower.InitAtPosWithSpeed(&followerPos, gWNegiFollowerSpeeds[tableRow][tableColumn], 0);
     }
     mTileFollower.StartOnLeftTileOrFall();
     mPrevPos.x = mPos.x;
     mPrevPos.y = mPos.y;
     mPrevPos.z = mPos.z;
     mCurrentFunc = 0;
-    if (((v1 & 0x100000) >> 20) != 0) {
+    if (((packedBits & 0x100000) >> 20) != 0) {
         SetCurrentFunc(&WNegi::AdvanceUntilPlayerContact, 0);
     } else {
         SetCurrentFunc(&WNegi::AdvanceMovingState, 0);
@@ -329,21 +330,21 @@ BOOL WNegi::AdvanceNormalState() {
 
 s32 WNegi::DrawObject() {
     {
-        Vector v1 = mPos;
-        v1.x = v1.x & -0x1000;
-        v1.y = v1.y & -0x1000;
-        v1.z = v1.z + 0x400;
-        WriteTranslationMatrix(&gScratchMatrix, v1.x, v1.y, v1.z);
+        Vector modelPos = mPos;
+        modelPos.x = modelPos.x & -0x1000;
+        modelPos.y = modelPos.y & -0x1000;
+        modelPos.z = modelPos.z + 0x400;
+        WriteTranslationMatrix(&gScratchMatrix, modelPos.x, modelPos.y, modelPos.z);
     }
     mWNegiNsbmd.mDrawMatrix = gScratchMatrix;
     mWNegiNsbmd.DrawWithScale(&mScale);
     NNS_G3dGeFlushBuffer();
     G3_LoadMtx43(&gViewMatrix);
     {
-        Vector v2 = mPos;
-        v2.x = v2.x & -0x1000;
-        v2.y = v2.y & -0x1000;
-        mQuadDrawer.DrawQuadsAtPosition(&v2);
+        Vector quadsPos = mPos;
+        quadsPos.x = quadsPos.x & -0x1000;
+        quadsPos.y = quadsPos.y & -0x1000;
+        mQuadDrawer.DrawQuadsAtPosition(&quadsPos);
     }
     return TRUE;
 }
@@ -355,21 +356,21 @@ s32 WNegi::Release() {
     return TRUE;
 }
 
-void WNegi::SetRenderObjectUser(void *a) {
-    mWNegiNsbmd.mRenderObject.mPtrUser = a;
+void WNegi::SetRenderObjectUser(void *user) {
+    mWNegiNsbmd.mRenderObject.mPtrUser = user;
 }
 
-void WriteWNegiNodeRotationZ(NNSG3dRS *a) {
-    WNegi *user = (WNegi *) a->mRenderObj->mPtrUser;
-    if (a->mC[1] == 2) {
-        a->mJntAnmResult->mFlag = a->mJntAnmResult->mFlag & ~2;
+void WriteWNegiNodeRotationZ(NNSG3dRS *nodeCallbackState) {
+    WNegi *user = (WNegi *) nodeCallbackState->mRenderObj->mPtrUser;
+    if (nodeCallbackState->mC[1] == 2) {
+        nodeCallbackState->mJntAnmResult->mFlag = nodeCallbackState->mJntAnmResult->mFlag & ~2;
         WriteRotationMatrixZ(&gScratchMatrix, user->mNodeAngleZ);
         ConcatRotationMatrixY(&gScratchMatrix, 0);
         ConcatRotationMatrixX(&gScratchMatrix, 0);
-        CopyMatrix(gScratchMatrix.mAxes.mElements, a->mJntAnmResult->mRot.mElements);
+        CopyMatrix(gScratchMatrix.mAxes.mElements, nodeCallbackState->mJntAnmResult->mRot.mElements);
     }
 }
 
-void WNegi::SetRenderObjectCallback(NNSG3dSbcCallBackFunc a) {
-    mWNegiNsbmd.SetRenderObjectCallback(a, 0, 6, 2);
+void WNegi::SetRenderObjectCallback(NNSG3dSbcCallBackFunc renderCallback) {
+    mWNegiNsbmd.SetRenderObjectCallback(renderCallback, 0, 6, 2);
 }

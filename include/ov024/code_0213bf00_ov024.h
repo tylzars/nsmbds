@@ -114,7 +114,7 @@ extern Unk0213f470Fn gKaronDetachAnimationFuncEntry;
 extern Unk0213f470Fn gKaronFlipFacingFuncEntry;
 extern Unk0213f470Fn gKaronDefaultFuncEntry;
 
-void WriteKaronNodeRotationZ(NNSG3dRS *a);
+void WriteKaronNodeRotationZ(NNSG3dRS *nodeCallbackState);
 BOOL LoadKaronFiles(void);
 Process *CreateLargeKaron(void);
 Process *CreateKaron(void);

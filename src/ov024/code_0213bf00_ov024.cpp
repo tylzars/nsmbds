@@ -16,8 +16,8 @@
 #include "code_02044cc8.h"
 #include "ov000/code_020a03ac.h"
 
-static inline BOOL func_ov024_0213c1c4_inline(Unk0213f470Fn *a, Unk0213f470Fn *b) {
-    if (a == b) {
+static inline BOOL func_ov024_0213c1c4_inline(Unk0213f470Fn *funcEntry, Unk0213f470Fn *otherFuncEntry) {
+    if (funcEntry == otherFuncEntry) {
         return TRUE;
     }
     return FALSE;
@@ -43,7 +43,7 @@ BOOL LoadKaronFiles(void) {
 
 BOOL Karon::SetCurrentFunc(Unk0213f470Fn *newFuncEntry) {
     if (mCurrentFuncEntry != newFuncEntry) {
-        if (mCurrentFuncEntry != 0) {
+        if (mCurrentFuncEntry != NULL) {
             mCurrentFuncStep = -1;
             (this->*(*mCurrentFuncEntry))();
         }
@@ -55,68 +55,68 @@ BOOL Karon::SetCurrentFunc(Unk0213f470Fn *newFuncEntry) {
 }
 
 void Karon::AdvanceCurrentFuncOrDefault() {
-    if (mCurrentFuncEntry == 0) {
+    if (mCurrentFuncEntry == NULL) {
         SetCurrentFunc(&gKaronDefaultFuncEntry);
     }
     (this->*(*mCurrentFuncEntry))();
 }
 
 void Karon::ResolveEnemyContact(Collider *a, ReactiveObject *b) {
-    s32 v2 = mCollider.mHalfOverlapColumns[4];
-    u8 v1 = mFacing;
-    if ((v1 == 1 && v2 > 0) || (v1 == 0 && v2 < 0)) {
+    s32 halfOverlapColumn = mCollider.mHalfOverlapColumns[4];
+    u8 facing = mFacing;
+    if ((facing == 1 && halfOverlapColumn > 0) || (facing == 0 && halfOverlapColumn < 0)) {
         if (func_ov024_0213c1c4_inline(mCurrentFuncEntry, &gKaronDefaultFuncEntry)) {
             SetCurrentFunc(&gKaronFlipFacingFuncEntry);
         }
     }
 }
 
-void Karon::ResolveContactWithPlayer(Collider *a, ReactiveObject *b) {
+void Karon::ResolveContactWithPlayer(Collider *collider, ReactiveObject *reactiveObject) {
     if (!func_ov024_0213c1c4_inline(mCurrentFuncEntry, &gKaronDefaultFuncEntry) &&
         !func_ov024_0213c1c4_inline(mCurrentFuncEntry, &gKaronNodeAngleOscillationFuncEntry) &&
         !func_ov024_0213c1c4_inline(mCurrentFuncEntry, &gKaronFlipFacingFuncEntry)) {
         return;
     }
-    u8 v1 = 0;
+    u8 notStomped = 0;
     if (mIsLarge != 0) {
-        s32 v2 = ResolveStompContact(a, 0x480, 1, 1);
-        if (v2 != 0) {
-            if (v2 != 2) {
-                Unk0213f470Fn *v3 = mCurrentFuncEntry;
-                if (func_ov024_0213c1c4_inline(v3, &gKaronNodeAngleOscillationFuncEntry)) {
+        s32 stompResult = ResolveStompContact(collider, 0x480, 1, 1);
+        if (stompResult != 0) {
+            if (stompResult != 2) {
+                Unk0213f470Fn *funcEntry = mCurrentFuncEntry;
+                if (func_ov024_0213c1c4_inline(funcEntry, &gKaronNodeAngleOscillationFuncEntry)) {
                     mNodeAngleIndex = 0;
                 } else {
-                    mSavedFuncEntry = v3;
+                    mSavedFuncEntry = funcEntry;
                     SetCurrentFunc(&gKaronNodeAngleOscillationFuncEntry);
                 }
             }
         } else {
-            v1 += 1;
+            notStomped += 1;
         }
     } else {
-        s32 v2 = ResolveStompContact(a, 0x480, 1, 0);
-        if (v2 != 0) {
-            if (v2 != 2) {
+        s32 stompResult = ResolveStompContact(collider, 0x480, 1, 0);
+        if (stompResult != 0) {
+            if (stompResult != 2) {
                 mSavedFuncEntry = mCurrentFuncEntry;
                 SetCurrentFunc(&gKaronDetachAnimationFuncEntry);
                 mHoldTimerSelector = 0;
                 StartSoundId(SE_EMY_KALON, &mPos);
             }
         } else {
-            v1 += 1;
+            notStomped += 1;
         }
     }
-    if (v1 == 0) {
+    if (notStomped == 0) {
         return;
     }
-    if (ResolveBlueShellSlideContact(a, b) != 0) {
+    if (ResolveBlueShellSlideContact(collider, reactiveObject) != 0) {
         SetCurrentFunc(&gKaronFlipFacingFuncEntry);
         return;
     }
-    if (b->func_v25(this, 0, 0x4000, 0) == 0) {
+    if (reactiveObject->func_v25(this, 0, 0x4000, 0) == 0) {
         return;
     }
-    mFacing = IsRightOfOther(b);
+    mFacing = IsRightOfOther(reactiveObject);
     if (func_ov024_0213c1c4_inline(mCurrentFuncEntry, &gKaronFlipFacingFuncEntry)) {
         SetCurrentFunc(&gKaronDefaultFuncEntry);
     }
@@ -130,26 +130,26 @@ void Karon::ReactToGroundPoundDive() {
         !func_ov024_0213c1c4_inline(mCurrentFuncEntry, &gKaronFlipFacingFuncEntry)) {
         return;
     }
-    SlotPlayer *v1 = GetObjectBySlot(mOwnerSlot);
-    Vector a = mPos;
-    Vector &v2 = mCenterOffset;
-    if (v1->mStompChainCount < SLOT_PLAYER_STATE_STOMP_CHAIN_COUNT_INCREMENT_LIMIT) {
-        v1->mStompChainCount = v1->mStompChainCount + 1;
+    SlotPlayer *slotPlayer = GetObjectBySlot(mOwnerSlot);
+    Vector centerPos = mPos;
+    Vector &centerOffset = mCenterOffset;
+    if (slotPlayer->mStompChainCount < SLOT_PLAYER_STATE_STOMP_CHAIN_COUNT_INCREMENT_LIMIT) {
+        slotPlayer->mStompChainCount = slotPlayer->mStompChainCount + 1;
     }
-    v1->mStompJumpKind = v1->mStompJumpKind + 1;
-    v1->mStompJumpKind = v1->mStompJumpKind % 4;
-    if (v1->mStompChainCount > SLOT_PLAYER_STATE_STOMP_CHAIN_COUNT_CLAMP) {
-        v1->mStompChainCount = SLOT_PLAYER_STATE_STOMP_CHAIN_COUNT_CLAMP;
+    slotPlayer->mStompJumpKind = slotPlayer->mStompJumpKind + 1;
+    slotPlayer->mStompJumpKind = slotPlayer->mStompJumpKind % 4;
+    if (slotPlayer->mStompChainCount > SLOT_PLAYER_STATE_STOMP_CHAIN_COUNT_CLAMP) {
+        slotPlayer->mStompChainCount = SLOT_PLAYER_STATE_STOMP_CHAIN_COUNT_CLAMP;
     }
-    AddScoreAtOffsetUnlessTwoSlots(v1->mStompChainCount, 0, 0x18000, v1->mOwnerSlot);
-    func_ov000_020a0aac_inline(a, v2);
-    StartSoundId(SE_EMY_KAME_KERU, &a);
+    AddScoreAtOffsetUnlessTwoSlots(slotPlayer->mStompChainCount, 0, 0x18000, slotPlayer->mOwnerSlot);
+    func_ov000_020a0aac_inline(centerPos, centerOffset);
+    StartSoundId(SE_EMY_KAME_KERU, &centerPos);
     mSavedFuncEntry = mCurrentFuncEntry;
     if (mIsLarge == 0) {
         mHoldTimerSelector = 1;
     }
     SetCurrentFunc(&gKaronDetachAnimationFuncEntry);
-    StartSoundId(SE_EMY_KALON, &a);
+    StartSoundId(SE_EMY_KALON, &centerPos);
 }
 
 void Karon::ReactToPlayerAttack() {
@@ -182,18 +182,18 @@ u32 Karon::RefreshContactBits() {
 }
 
 BOOL Karon::AdvanceMoveByFacing() {
-    s8 v1 = mCurrentFuncStep;
-    if (v1 == 0) {
-        mCurrentFuncStep = v1 + 1;
+    s8 step = mCurrentFuncStep;
+    if (step == 0) {
+        mCurrentFuncStep = step + 1;
         mModel.StartAnimation(2, 0, 0x800, 0);
         mKaronHeadNsbmdAndNsbca.StartAnimation(0, 0, 0x800, 0);
         mVelocity.x = gKaronVelocityXByFacing[mFacing];
         mLastSurfaceVelocityX = 0;
-    } else if (v1 != -1) {
+    } else if (step != -1) {
         AdvanceVelocityY();
         AdvancePositionByAngle();
-        u32 v2 = RefreshContactBits();
-        if (v2 & 1) {
+        u32 contactBits = RefreshContactBits();
+        if (contactBits & 1) {
             mWasOnSurface = 1;
             mWasOnMovingSurface = 0;
             mVelocity.x = gKaronVelocityXByFacing[mFacing];
@@ -212,7 +212,7 @@ BOOL Karon::AdvanceMoveByFacing() {
             }
             mWasOnMovingSurface = 0;
         }
-        if (v2 & 4) {
+        if (contactBits & 4) {
             if (mVelocity.x != 0) {
                 SetCurrentFunc(&gKaronFlipFacingFuncEntry);
             }
@@ -255,21 +255,21 @@ BOOL Karon::AdvanceNodeAngleOscillation() {
         AdvancePositionByAngle();
         RefreshContactBits();
         mNodeAngle = mNodeAngle + gKaronNodeAngleStepsPerCall[mNodeAngleIndex];
-        u8 v2 = 0;
+        u8 reachedLimit = 0;
         if ((mNodeAngleIndex & 1) == 0) {
             s16 limit = gKaronNodeAngleLimits[mNodeAngleIndex];
             if (mNodeAngle <= limit) {
-                v2++;
+                reachedLimit++;
                 mNodeAngle = limit;
             }
         } else {
             s16 limit = gKaronNodeAngleLimits[mNodeAngleIndex];
             if (mNodeAngle >= limit) {
-                v2++;
+                reachedLimit++;
                 mNodeAngle = limit;
             }
         }
-        if (v2 != 0) {
+        if (reachedLimit != 0) {
             mNodeAngleIndex = mNodeAngleIndex + 1;
             if (mNodeAngleIndex >= 0xc) {
                 SetCurrentFunc(mSavedFuncEntry);
@@ -285,8 +285,8 @@ void Karon::AdvanceHeadFall() {
         mHeadVelocity.y = -0x4000;
     }
     {
-        Vector a = ComputeVectorSum(mHeadPos, mHeadVelocity);
-        Vector newPos = ComputeVectorSum(a, mHeadSurfaceVelocity);
+        Vector posAfterVelocity = ComputeVectorSum(mHeadPos, mHeadVelocity);
+        Vector newPos = ComputeVectorSum(posAfterVelocity, mHeadSurfaceVelocity);
         mHeadPos.x = newPos.x;
         mHeadPos.y = newPos.y;
         mHeadPos.z = newPos.z;
@@ -312,7 +312,7 @@ void Karon::AdvanceHeadFall() {
         mHeadSurfaceVelocity.z = 0;
     }
     mHeadTileContact.RefreshContactFlags(0);
-    if (mHeadTileContact.RefreshSideContactFlags(0, 0) != 0) {
+    if (mHeadTileContact.RefreshSideContactFlags(NULL, 0) != 0) {
         mHeadVelocity.x = -mHeadVelocity.x;
     }
 }
@@ -418,23 +418,23 @@ BOOL Karon::AdvanceHeadReattach() {
                 Vector a = ComputeVectorDifference(mHeadNodePos, mHeadPos);
                 a.z = 0;
                 {
-                    Vector b = NormalizeUnlessZero(a);
-                    a.x = b.x;
-                    a.y = b.y;
-                    a.z = b.z;
+                    Vector normalized = NormalizeUnlessZero(a);
+                    a.x = normalized.x;
+                    a.y = normalized.y;
+                    a.z = normalized.z;
                 }
                 a.MultiplyInPlace(0x2000);
                 mHeadPos.x = mHeadPos.x + a.x;
                 mHeadPos.y = mHeadPos.y + a.y;
-                s32 c = mHeadNodePos.x - mHeadPos.x;
-                if (c < 0) {
-                    c = -c;
+                s32 distanceX = mHeadNodePos.x - mHeadPos.x;
+                if (distanceX < 0) {
+                    distanceX = -distanceX;
                 }
-                s32 d = mHeadNodePos.y - mHeadPos.y;
-                if (d < 0) {
-                    d = -d;
+                s32 distanceY = mHeadNodePos.y - mHeadPos.y;
+                if (distanceY < 0) {
+                    distanceY = -distanceY;
                 }
-                if (c < 0x4000 && d < 0x4000) {
+                if (distanceX < 0x4000 && distanceY < 0x4000) {
                     mIsHeadAtNode = 1;
                 }
             }
@@ -449,18 +449,18 @@ BOOL Karon::AdvanceHeadReattach() {
             AdvanceHeadFall();
             mHeadRotation.mAngleX = mHeadRotation.mAngleX + gKaronHeadAnglePerCall[(mHeadAngleToggleFrames >> 2) & 1];
         }
-        BOOL v2;
+        BOOL isBodyAnimationHeld;
         if (mPos.y - mHeadPos.y < 0x10000) {
-            v2 = FALSE;
+            isBodyAnimationHeld = FALSE;
             if (mIsHeadAtNode == 0) {
                 if (((u32) (mModel.mFrameIndexCounter.mFramePosition << 4) >> 16) == 0x37) {
-                    v2 = TRUE;
+                    isBodyAnimationHeld = TRUE;
                 }
             }
         } else {
-            v2 = TRUE;
+            isBodyAnimationHeld = TRUE;
         }
-        if (v2 == 0 && mHasStartedReattachAnimation == 0) {
+        if (isBodyAnimationHeld == 0 && mHasStartedReattachAnimation == 0) {
             mHasStartedReattachAnimation = 1;
             StartSoundId(SE_EMY_KALON_REVIVAL, &mPos);
             mModel.StartAnimation(1, 0x40000000, 0x800, 0);
@@ -484,7 +484,7 @@ BOOL Karon::AdvanceHeadReattach() {
             }
             mAlwaysInView = 0;
         }
-        if (v2 == 0 && mHasStartedReattachAnimation != 0) {
+        if (isBodyAnimationHeld == 0 && mHasStartedReattachAnimation != 0) {
             mModel.mFrameIndexCounter.AdvanceFrame();
         }
         if (mIsHeadAnimationPaused == 0) {
@@ -501,27 +501,27 @@ BOOL Karon::func_ov024_0213c664() {
     if (func_ov000_020a6c9c(&mHeadTileContact) != 0) {
         return FALSE;
     }
-    BoundsRect a;
-    a.mOffsetX = 0;
-    a.mOffsetY = 0x8000;
-    a.mHalfWidth = 0x10000;
-    a.mHalfHeight = 0x10000;
-    if (IsBoundsOutsideEverySlotView(&mHeadPos, &a, mContainingRectId) != 0 ||
-        IsBoundsOutsideRectById(&mHeadPos, &a, mContainingRectId) != 0) {
+    BoundsRect headBounds;
+    headBounds.mOffsetX = 0;
+    headBounds.mOffsetY = 0x8000;
+    headBounds.mHalfWidth = 0x10000;
+    headBounds.mHalfHeight = 0x10000;
+    if (IsBoundsOutsideEverySlotView(&mHeadPos, &headBounds, mContainingRectId) != 0 ||
+        IsBoundsOutsideRectById(&mHeadPos, &headBounds, mContainingRectId) != 0) {
         return TRUE;
     }
     return FALSE;
 }
 
 s32 Karon::TryCreateModelsOrLocateTexture() {
-    NNSG3dResFileHeader *v1 = FindSlotFileData(FILE_ENEMY_KARON_BODY_NSBMD);
-    NNSG3dResFileHeader *v2 = FindSlotFileData(FILE_ENEMY_KARON_NSBCA);
-    if (mModel.TryInitModelAndAnm(v1, v2, 0, 0, 0) == 0) {
+    NNSG3dResFileHeader *bodyModelFileData = FindSlotFileData(FILE_ENEMY_KARON_BODY_NSBMD);
+    NNSG3dResFileHeader *bodyAnimationFileData = FindSlotFileData(FILE_ENEMY_KARON_NSBCA);
+    if (mModel.TryInitModelAndAnm(bodyModelFileData, bodyAnimationFileData, 0, 0, 0) == 0) {
         return FALSE;
     }
-    NNSG3dResFileHeader *v3 = FindSlotFileData(FILE_ENEMY_KARON_HEAD_NSBMD);
-    NNSG3dResFileHeader *v4 = FindSlotFileData(FILE_ENEMY_KARON_HEAD_NSBCA);
-    if (mKaronHeadNsbmdAndNsbca.TryInitModelAndAnm(v3, v4, 0, 0, 0) != 0) {
+    NNSG3dResFileHeader *headModelFileData = FindSlotFileData(FILE_ENEMY_KARON_HEAD_NSBMD);
+    NNSG3dResFileHeader *headAnimationFileData = FindSlotFileData(FILE_ENEMY_KARON_HEAD_NSBCA);
+    if (mKaronHeadNsbmdAndNsbca.TryInitModelAndAnm(headModelFileData, headAnimationFileData, 0, 0, 0) != 0) {
         return TRUE;
     }
     return FALSE;
@@ -531,24 +531,24 @@ void Karon::SetRenderObjectUser(void *user) {
     mModel.mRenderObject.mPtrUser = user;
 }
 
-void WriteKaronNodeRotationZ(NNSG3dRS *a) {
-    if (a->mC[1] != 3) {
+void WriteKaronNodeRotationZ(NNSG3dRS *nodeCallbackState) {
+    if (nodeCallbackState->mC[1] != 3) {
         return;
     }
-    Karon *v1 = (Karon *) a->mRenderObj->mPtrUser;
-    if (v1 == 0) {
+    Karon *karon = (Karon *) nodeCallbackState->mRenderObj->mPtrUser;
+    if (karon == NULL) {
         return;
     }
-    if (v1->mIsNodeAngleActive == 0) {
+    if (karon->mIsNodeAngleActive == 0) {
         return;
     }
-    a->mJntAnmResult->mFlag = a->mJntAnmResult->mFlag & ~2;
-    WriteRotationMatrixZ(&gScratchMatrix, v1->mNodeAngle);
-    CopyMatrix(gScratchMatrix.mAxes.mElements, a->mJntAnmResult->mRot.mElements);
+    nodeCallbackState->mJntAnmResult->mFlag = nodeCallbackState->mJntAnmResult->mFlag & ~2;
+    WriteRotationMatrixZ(&gScratchMatrix, karon->mNodeAngle);
+    CopyMatrix(gScratchMatrix.mAxes.mElements, nodeCallbackState->mJntAnmResult->mRot.mElements);
 }
 
-void Karon::SetRenderObjectCallback(NNSG3dSbcCallBackFunc a) {
-    mModel.SetRenderObjectCallback(a, 0, 6, 2);
+void Karon::SetRenderObjectCallback(NNSG3dSbcCallBackFunc renderCallback) {
+    mModel.SetRenderObjectCallback(renderCallback, 0, 6, 2);
 }
 
 s32 Karon::TryInitOnCreate() {
@@ -560,7 +560,7 @@ s32 Karon::TryInitOnCreate() {
         mScale.y = 0x1e00;
         mScale.z = 0x1e00;
         mCollider.SetupCollider(this, &gKaronColliderParams, 0);
-        mMainTileContact.SetBoundsFromObject(this, &data_ov024_0213f0fc, 0, &data_ov024_0213f108, 0);
+        mMainTileContact.SetBoundsFromObject(this, &data_ov024_0213f0fc, NULL, &data_ov024_0213f108, NULL);
         mHeadRotationOffsetY = 0x8000;
         mIsLarge = 0;
         mCenterOffset.x = 0;
@@ -579,7 +579,7 @@ s32 Karon::TryInitOnCreate() {
         mScale.y = 0x3000;
         mScale.z = 0x3000;
         mCollider.SetupCollider(this, &gLargeKaronColliderParams, 0);
-        mMainTileContact.SetBoundsFromObject(this, &data_ov024_0213f0fc, 0, &data_ov024_0213f114, 0);
+        mMainTileContact.SetBoundsFromObject(this, &data_ov024_0213f0fc, NULL, &data_ov024_0213f114, NULL);
         mHeadRotationOffsetY = 0xa000;
         mIsLarge = 1;
         mCenterOffset.x = 0;
@@ -595,7 +595,7 @@ s32 Karon::TryInitOnCreate() {
     mMainTileContact.mPrevPos.mX = mPos.x;
     mCollider.AddToColliderList();
     mHeadTileContact.SetBoundsFromPointers(&mHeadPos, &mHeadVelocity, &mOwnerSlot, &data_ov024_0213f120,
-                                           &data_ov024_0213f12c, &data_ov024_0213f138, 0);
+                                           &data_ov024_0213f12c, &data_ov024_0213f138, NULL);
     mHeadTileContact.mOwner = this;
     mHeadTileContact.mLineAttachment = &mHeadLineAttachment;
     mHeadLineAttachment.SetupPosition(&mHeadPos, 0);
@@ -628,9 +628,9 @@ s32 Karon::TryInitOnCreate() {
 
 BOOL Karon::AdvanceNormalState() {
     AdvanceCurrentFuncOrDefault();
-    Unk0213f470Fn *v1 = mCurrentFuncEntry;
-    if (func_ov024_0213c1c4_inline(v1, &gKaronDefaultFuncEntry) ||
-        func_ov024_0213c1c4_inline(v1, &gKaronFlipFacingFuncEntry)) {
+    Unk0213f470Fn *funcEntry = mCurrentFuncEntry;
+    if (func_ov024_0213c1c4_inline(funcEntry, &gKaronDefaultFuncEntry) ||
+        func_ov024_0213c1c4_inline(funcEntry, &gKaronFlipFacingFuncEntry)) {
         RequestEndIfOutOfBounds(0);
     } else if (func_ov024_0213c664() != 0) {
         RequestEndIfOutOfBounds(0);
@@ -643,15 +643,15 @@ void Karon::RefreshNodePositionsAfterDraw() {
     if (mIsHeadDetached == 0) {
         return;
     }
-    Vector a = mHeadPos;
-    Rotation b = mHeadRotation;
-    a.y = a.y - 0x2000;
-    WriteTranslationMatrix(&gScratchMatrix, a.x, a.y, a.z);
-    ConcatRotationMatrixY(&gScratchMatrix, b.mAngleY);
+    Vector drawPos = mHeadPos;
+    Rotation drawRotation = mHeadRotation;
+    drawPos.y = drawPos.y - 0x2000;
+    WriteTranslationMatrix(&gScratchMatrix, drawPos.x, drawPos.y, drawPos.z);
+    ConcatRotationMatrixY(&gScratchMatrix, drawRotation.mAngleY);
     ConcatTranslationMatrix(&gScratchMatrix, 0, mHeadRotationOffsetY, 0);
-    ConcatRotationMatrixX(&gScratchMatrix, b.mAngleX);
+    ConcatRotationMatrixX(&gScratchMatrix, drawRotation.mAngleX);
     ConcatTranslationMatrix(&gScratchMatrix, 0, -mHeadRotationOffsetY, 0);
-    ConcatRotationMatrixZ(&gScratchMatrix, b.mAngleZ);
+    ConcatRotationMatrixZ(&gScratchMatrix, drawRotation.mAngleZ);
     mKaronHeadNsbmdAndNsbca.mDrawMatrix = gScratchMatrix;
     mKaronHeadNsbmdAndNsbca.DrawWithScale(&mScale);
 }
@@ -721,8 +721,8 @@ Unk0213f470Fn gKaronHeadReattachFuncEntry = &Karon::AdvanceHeadReattach;
 const s16 gKaronAngleYByFacing[2] = {0x2000, -0x2000};
 
 void Karon::ProcessExecuteResult(s32 a) {
-    u8 v1 = gExecuteBlockedMask & mGroupMask;
-    if (v1 == 0 && mEndRequested == 0) {
+    u8 blockedBits = gExecuteBlockedMask & mGroupMask;
+    if (blockedBits == 0 && mEndRequested == 0) {
         TryAddToParentLists(&mHeadTileContact);
     }
     ReactiveObject::ProcessExecuteResult(a);

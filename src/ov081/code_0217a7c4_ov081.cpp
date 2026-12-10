@@ -82,54 +82,56 @@ BOOL LoadPakkunFiles(void) {
 }
 
 s32 Pakkun::TryCreateModelsOrLocateTexture() {
-    NNSG3dResFileHeader *v1 = FindSlotFileData(FILE_ENEMY_PAKKUN_NSBMD);
-    NNSG3dResFileHeader *v2 = FindSlotFileData(FILE_ENEMY_PAKKUN_NSBCA);
-    return mPakkunNsbmdAndNsbca.TryInitModelAndAnm(v1, v2, 0, 0, 0) != 0;
+    NNSG3dResFileHeader *modelFileData = FindSlotFileData(FILE_ENEMY_PAKKUN_NSBMD);
+    NNSG3dResFileHeader *animationFileData = FindSlotFileData(FILE_ENEMY_PAKKUN_NSBCA);
+    return mPakkunNsbmdAndNsbca.TryInitModelAndAnm(modelFileData, animationFileData, 0, 0, 0) != 0;
 }
 
-BOOL Pakkun::SetCurrentFunc(Unk0217b8a4Fn newFunc, s32 b) {
+BOOL Pakkun::SetCurrentFunc(Unk0217b8a4Fn newFunc, s32 funcArgument) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
             mCurrentFuncStep = -1;
-            (this->*mCurrentFunc)(b);
+            (this->*mCurrentFunc)(funcArgument);
         }
         mCurrentFunc = newFunc;
         mCurrentFuncStep = 0;
-        (this->*mCurrentFunc)(b);
+        (this->*mCurrentFunc)(funcArgument);
     }
     return TRUE;
 }
 
-void Pakkun::AdvanceCurrentFunc(s32 a) {
-    (this->*mCurrentFunc)(a);
+void Pakkun::AdvanceCurrentFunc(s32 funcArgument) {
+    (this->*mCurrentFunc)(funcArgument);
 }
 
 BOOL Pakkun::AdvanceRotateAndAddProjectile(s32 a) {
-    s8 v1 = mCurrentFuncStep;
-    if (v1 == 0) {
+    s8 step = mCurrentFuncStep;
+    if (step == 0) {
         mPakkunNsbmdAndNsbca.StartAnimation(2, 0x40000000, 0x800, 0);
         mCurrentFuncStep = mCurrentFuncStep + 1;
-    } else if (v1 != -1) {
+    } else if (step != -1) {
         AdvanceVelocityY();
         AdvancePositionByAngle();
         if (RefreshSurfaceVelocity() != 0) {
             mVelocity.y = 0;
         }
-        s32 v2;
-        s32 v3;
-        SlotPlayer *v4 = gNearestFinder(mNodeOffsetPosition.x >> 12, mNodeOffsetPosition.y >> 12, &v2, &v3);
-        mFacing = (v2 & 0x80000000) >> 31;
-        s16 v5 = mRotation.mAngleY;
-        if (v5 != data_ov081_0217b670[mFacing]) {
-            mRotation.mAngleY = v5 + data_ov081_0217b66c[mFacing];
+        s32 horizontalResult;
+        s32 verticalResult;
+        SlotPlayer *nearestSlotPlayer = gNearestFinder(mNodeOffsetPosition.x >> 12, mNodeOffsetPosition.y >> 12,
+                                                       &horizontalResult, &verticalResult);
+        mFacing = (horizontalResult & 0x80000000) >> 31;
+        s16 angleY = mRotation.mAngleY;
+        if (angleY != data_ov081_0217b670[mFacing]) {
+            mRotation.mAngleY = angleY + data_ov081_0217b66c[mFacing];
         }
         if (mPakkunNsbmdAndNsbca.mFrameIndexCounter.mFramePosition == 0x3a000) {
             Vector v6;
-            u8 v7 = mFacing | (((v3 - (v4->mCenterOffset.y >> 12)) & 0x80000000) >> 30);
+            u8 direction =
+                mFacing | (((verticalResult - (nearestSlotPlayer->mCenterOffset.y >> 12)) & 0x80000000) >> 30);
             v6.x = 0x1e99;
             v6.y = 0x1e99;
             v6.z = 0x1e99;
-            AddDiagonalProjectile(mNodeOffsetPosition, v7, &v6);
+            AddDiagonalProjectile(mNodeOffsetPosition, direction, &v6);
         }
         if (mPakkunNsbmdAndNsbca.mFrameIndexCounter.IsAtEnd() != 0) {
             SetCurrentFunc(func_ov081_0217b11c_inline(), 0);
@@ -170,8 +172,8 @@ BOOL Pakkun::AdvanceFaceUntilAnimationEnds(s32 argument) {
 }
 
 BOOL Pakkun::AdvanceShrinkCreateThenEnd(s32 a) {
-    s8 v1 = mCurrentFuncStep;
-    if (v1 == 0) {
+    s8 step = mCurrentFuncStep;
+    if (step == 0) {
         mCollider.RemoveFromColliderList();
         mUnk_4a4.RemoveFromColliderList();
         mPakkunNsbmdAndNsbca.StartAnimation(1, 0x40000000, 0x800, 0);
@@ -186,16 +188,16 @@ BOOL Pakkun::AdvanceShrinkCreateThenEnd(s32 a) {
             mCreateRemaining = 0;
         }
         mCurrentFuncStep = mCurrentFuncStep + 1;
-    } else if (v1 != -1) {
+    } else if (step != -1) {
         AdvanceVelocityY();
         AdvancePositionByAngle();
         if (RefreshSurfaceVelocity() != 0) {
             mVelocity.y = 0;
         }
         if (((u32) (mPakkunNsbmdAndNsbca.mFrameIndexCounter.mFramePosition << 4) >> 16) >= 0x3b) {
-            s32 v2 = mScale.x - 0x80;
-            if (v2 < 1) {
-                v2 = 1;
+            s32 newScale = mScale.x - 0x80;
+            if (newScale < 1) {
+                newScale = 1;
                 if (mCreateRemaining != 0) {
                     mCreateRemaining = mCreateRemaining - 1;
                     func_ov081_02179b68(mCreateRemaining);
@@ -203,9 +205,9 @@ BOOL Pakkun::AdvanceShrinkCreateThenEnd(s32 a) {
                     RequestEndAndAdjustEntry(mDefeated);
                 }
             }
-            mScale.x = v2;
-            mScale.y = v2;
-            mScale.z = v2;
+            mScale.x = newScale;
+            mScale.y = newScale;
+            mScale.z = newScale;
             return TRUE;
         }
         mPakkunNsbmdAndNsbca.mFrameIndexCounter.AdvanceFrame();
@@ -248,7 +250,7 @@ s32 Pakkun::TryInitOnCreate() {
         mCollider.mParams.mHalfWidth = 0x8000;
         mCollider.mParams.mHalfHeight = 0x8000;
     }
-    mMainTileContact.SetBoundsFromObject(this, &data_ov081_0217b68c, 0, 0, 0);
+    mMainTileContact.SetBoundsFromObject(this, &data_ov081_0217b68c, NULL, NULL, NULL);
     SetCurrentFunc(func_ov081_0217b24c_inline(), 0);
     mPendingReactions = mPendingReactions & ~6;
     mUnk_592 = 0;
@@ -258,27 +260,27 @@ s32 Pakkun::TryInitOnCreate() {
 
 BOOL Pakkun::AdvanceNormalState() {
     AdvanceCurrentFunc(0);
-    s32 v1 = mColliderNodePosition.x - mPos.x;
-    s32 v2 = mColliderNodePosition.y - mPos.y;
-    mCollider.mParams.mOffsetX = v1;
-    mCollider.mParams.mOffsetY = v2;
+    s32 colliderOffsetX = mColliderNodePosition.x - mPos.x;
+    s32 colliderOffsetY = mColliderNodePosition.y - mPos.y;
+    mCollider.mParams.mOffsetX = colliderOffsetX;
+    mCollider.mParams.mOffsetY = colliderOffsetY;
     RequestEndIfOutOfBounds(0);
     mUnk_4a4.ResetContactsKeepPrevBits();
     return TRUE;
 }
 
 void Pakkun::RefreshNodeOffsetPosition() {
-    MtxFx43 v1;
-    mPakkunNsbmdAndNsbca.TryGetNodeMatrix(6, &v1);
-    Vec3 v2 = data_ov081_0217b674;
-    MTX_MultVec43(&v2, &v1, &mNodeOffsetPosition);
+    MtxFx43 nodeMatrix;
+    mPakkunNsbmdAndNsbca.TryGetNodeMatrix(6, &nodeMatrix);
+    Vec3 nodeOffset = data_ov081_0217b674;
+    MTX_MultVec43(&nodeOffset, &nodeMatrix, &mNodeOffsetPosition);
 }
 
 void Pakkun::RefreshColliderNodePosition() {
-    MtxFx43 v1;
-    mPakkunNsbmdAndNsbca.TryGetNodeMatrix(6, &v1);
-    Vec3 v2 = data_ov081_0217b680;
-    MTX_MultVec43(&v2, &v1, &mColliderNodePosition);
+    MtxFx43 nodeMatrix;
+    mPakkunNsbmdAndNsbca.TryGetNodeMatrix(6, &nodeMatrix);
+    Vec3 nodeOffset = data_ov081_0217b680;
+    MTX_MultVec43(&nodeOffset, &nodeMatrix, &mColliderNodePosition);
 }
 
 s32 Pakkun::DrawObject() {
@@ -340,14 +342,14 @@ void Pakkun::ReactToEnemyContact() {
 }
 
 void Pakkun::ReactToPlayerAttack() {
-    SlotPlayer *v1 = GetObjectBySlot(mOwnerSlot);
-    if (v1->mAttackChainCount < SLOT_PLAYER_STATE_ATTACK_CHAIN_COUNT_INCREMENT_LIMIT) {
-        v1->mAttackChainCount = v1->mAttackChainCount + 1;
+    SlotPlayer *slotPlayer = GetObjectBySlot(mOwnerSlot);
+    if (slotPlayer->mAttackChainCount < SLOT_PLAYER_STATE_ATTACK_CHAIN_COUNT_INCREMENT_LIMIT) {
+        slotPlayer->mAttackChainCount = slotPlayer->mAttackChainCount + 1;
     }
-    if (v1->mAttackChainCount > SLOT_PLAYER_STATE_ATTACK_CHAIN_COUNT_CLAMP) {
-        v1->mAttackChainCount = SLOT_PLAYER_STATE_ATTACK_CHAIN_COUNT_CLAMP;
+    if (slotPlayer->mAttackChainCount > SLOT_PLAYER_STATE_ATTACK_CHAIN_COUNT_CLAMP) {
+        slotPlayer->mAttackChainCount = SLOT_PLAYER_STATE_ATTACK_CHAIN_COUNT_CLAMP;
     }
-    AddScoreAtOffsetUnlessTwoSlots(v1->mAttackChainCount, 0, 0x18000, mOwnerSlot);
+    AddScoreAtOffsetUnlessTwoSlots(slotPlayer->mAttackChainCount, 0, 0x18000, mOwnerSlot);
     StartSoundId(SE_EMY_PAKKUN_DOWN, &mPos);
     SetCurrentFunc(func_ov081_0217afcc_inline5(), 0);
 }
@@ -372,13 +374,13 @@ void Pakkun::ReactToBlueShellSlide() {
 }
 
 BOOL Pakkun::IsOutsideView() {
-    BoundsRect v1;
-    v1.mOffsetX = mBoundsOffset.mX << 12;
-    v1.mOffsetY = mBoundsOffset.mY << 12;
-    v1.mHalfWidth = mViewBoundsSize.mX << 11;
-    v1.mHalfHeight = mViewBoundsSize.mY << 11;
+    BoundsRect boundsRect;
+    boundsRect.mOffsetX = mBoundsOffset.mX << 12;
+    boundsRect.mOffsetY = mBoundsOffset.mY << 12;
+    boundsRect.mHalfWidth = mViewBoundsSize.mX << 11;
+    boundsRect.mHalfHeight = mViewBoundsSize.mY << 11;
     mUnk_593 = 0;
-    if (IsBoundsOutsideView(&mPos, &v1, gCurrentSlot) != 0) {
+    if (IsBoundsOutsideView(&mPos, &boundsRect, gCurrentSlot) != 0) {
         mUnk_593 = 1;
     }
     return FALSE;

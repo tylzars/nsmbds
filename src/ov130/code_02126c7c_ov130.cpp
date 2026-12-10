@@ -63,16 +63,16 @@ void EntryMenuScreen::PickSelectedOrTouchedEntry() {
     if (TryGetChangedDownTouchIndex(NULL) == 0) {
         return;
     }
-    s32 v3 = mEntryCount;
+    s32 visibleRowCount = mEntryCount;
     s32 touchHorizontal = gTouchRecords[0].mX;
     s32 touchVertical = gTouchRecords[0].mY;
     s32 rowIndex;
     s32 v6;
     s32 rowTop;
-    if (v3 >= 10) {
-        v3 = 10;
+    if (visibleRowCount >= 10) {
+        visibleRowCount = 10;
     }
-    for (rowIndex = 0; rowIndex < v3; rowIndex++) {
+    for (rowIndex = 0; rowIndex < visibleRowCount; rowIndex++) {
         v6 = strlen((const u8 *) GetEntryText(rowIndex));
         v6 = v6 * 8 + 32;
         rowTop = (rowIndex * 2 + 4) * 8 - 4;
@@ -158,74 +158,74 @@ void EntryMenuScreen::MoveSelectedEntry() {
 }
 
 void EntryMenuScreen::RefreshBg1Scr() {
-    u16 *a = BG1_SCR_U16();
-    u16 *b = SUB_BG1_SCR_U16();
-    s32 v1 = mSelectedEntryIndex;
+    u16 *mainScrCursor = BG1_SCR_U16();
+    u16 *subScrCursor = SUB_BG1_SCR_U16();
+    s32 firstVisibleIndex = mSelectedEntryIndex;
     s32 v2 = 0;
     s32 v3 = 0;
     s32 v4;
-    s8 *v6;
+    s8 *buildtimeCursor;
     s32 v5;
     if (mEntryCount <= 10) {
-        v1 = 0;
-    } else if (v1 > mEntryCount - 10) {
-        v1 = mEntryCount - 10;
+        firstVisibleIndex = 0;
+    } else if (firstVisibleIndex > mEntryCount - 10) {
+        firstVisibleIndex = mEntryCount - 10;
     }
     for (v4 = 0; v4 < 24; v4++) {
         if (v4 < 4) {
             if (v4 == 0) {
-                v6 = (s8 *) gBuildtimeText;
+                buildtimeCursor = (s8 *) gBuildtimeText;
                 v5 = v2;
                 do {
-                    if (*v6 != 0) {
-                        MIi_CpuClear16(*v6, a, 2);
-                        MIi_CpuClear16(*v6, b, 2);
-                        v6++;
+                    if (*buildtimeCursor != 0) {
+                        MIi_CpuClear16(*buildtimeCursor, mainScrCursor, 2);
+                        MIi_CpuClear16(*buildtimeCursor, subScrCursor, 2);
+                        buildtimeCursor++;
                     } else {
-                        MIi_CpuClear16(32, a, 2);
-                        MIi_CpuClear16(32, b, 2);
+                        MIi_CpuClear16(32, mainScrCursor, 2);
+                        MIi_CpuClear16(32, subScrCursor, 2);
                     }
                     v5++;
-                    a++;
-                    b++;
+                    mainScrCursor++;
+                    subScrCursor++;
                 } while (v5 < 32);
             } else {
-                MIi_CpuClear16(32, a, 64);
-                MIi_CpuClear16(32, b, 64);
-                a += 32;
-                b += 32;
+                MIi_CpuClear16(32, mainScrCursor, 64);
+                MIi_CpuClear16(32, subScrCursor, 64);
+                mainScrCursor += 32;
+                subScrCursor += 32;
             }
         } else {
-            s32 v7 = v1 + (v4 - 4);
-            s32 v9;
-            char *v8;
-            if (v7 >= 0 && v7 < mEntryCount) {
-                v8 = GetEntryText(v7);
+            s32 entryIndex = firstVisibleIndex + (v4 - 4);
+            s32 columnIndex;
+            char *textCursor;
+            if (entryIndex >= 0 && entryIndex < mEntryCount) {
+                textCursor = GetEntryText(entryIndex);
             } else {
-                MIi_CpuClear16(32, a, 64);
-                MIi_CpuClear16(32, b, 64);
-                a += 32;
-                b += 32;
+                MIi_CpuClear16(32, mainScrCursor, 64);
+                MIi_CpuClear16(32, subScrCursor, 64);
+                mainScrCursor += 32;
+                subScrCursor += 32;
                 continue;
             }
-            v9 = v3;
+            columnIndex = v3;
             do {
-                if (v9 > 4 && *v8 != 0) {
-                    MIi_CpuClear16(*v8, a, 2);
-                    MIi_CpuClear16(*v8, b, 2);
-                    v8++;
+                if (columnIndex > 4 && *textCursor != 0) {
+                    MIi_CpuClear16(*textCursor, mainScrCursor, 2);
+                    MIi_CpuClear16(*textCursor, subScrCursor, 2);
+                    textCursor++;
                 } else {
-                    MIi_CpuClear16(32, a, 2);
-                    MIi_CpuClear16(32, b, 2);
+                    MIi_CpuClear16(32, mainScrCursor, 2);
+                    MIi_CpuClear16(32, subScrCursor, 2);
                 }
-                v9++;
-                a++;
-                b++;
-            } while (v9 < 32);
-            MIi_CpuClear16(32, a, 64);
-            MIi_CpuClear16(32, b, 64);
-            a += 32;
-            b += 32;
+                columnIndex++;
+                mainScrCursor++;
+                subScrCursor++;
+            } while (columnIndex < 32);
+            MIi_CpuClear16(32, mainScrCursor, 64);
+            MIi_CpuClear16(32, subScrCursor, 64);
+            mainScrCursor += 32;
+            subScrCursor += 32;
         }
     }
     v4 = mEntryCount;
@@ -236,14 +236,14 @@ void EntryMenuScreen::RefreshBg1Scr() {
     }
     v5 = mSelectedEntryIndex;
     if (v5 <= v4 - 10) {
-        u16 *v8 = BG1_SCR_U16() + 130;
-        MIi_CpuClear16(0x103e, v8, 2);
-        u16 *v9 = SUB_BG1_SCR_U16() + 130;
-        MIi_CpuClear16(0x103e, v9, 2);
+        u16 *mainCell = BG1_SCR_U16() + 130;
+        MIi_CpuClear16(0x103e, mainCell, 2);
+        u16 *subCell = SUB_BG1_SCR_U16() + 130;
+        MIi_CpuClear16(0x103e, subCell, 2);
         return;
     }
-    u16 *v8 = BG1_SCR_U16() + ((v5 - v4 + 10) * 2 + 4) * 32 + 2;
-    MIi_CpuClear16(0x103e, v8, 2);
-    u16 *v9 = SUB_BG1_SCR_U16() + ((mSelectedEntryIndex - mEntryCount + 10) * 2 + 4) * 32 + 2;
-    MIi_CpuClear16(0x103e, v9, 2);
+    u16 *mainCell = BG1_SCR_U16() + ((v5 - v4 + 10) * 2 + 4) * 32 + 2;
+    MIi_CpuClear16(0x103e, mainCell, 2);
+    u16 *subCell = SUB_BG1_SCR_U16() + ((mSelectedEntryIndex - mEntryCount + 10) * 2 + 4) * 32 + 2;
+    MIi_CpuClear16(0x103e, subCell, 2);
 }
