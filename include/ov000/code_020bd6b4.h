@@ -42,5 +42,5 @@ extern u8 data_ov000_020ca86c;
 extern PlaneVector gBoxScales[2];
 extern u8 gWinsBySlot[2];
 
-void UploadSubObjPalettes(void *a);
+void UploadSubObjPalettes(void *panel);
 s32 ComputeSavedProgressX(void);

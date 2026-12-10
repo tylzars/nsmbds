@@ -1469,7 +1469,7 @@ v1$3907 kind:bss(size=0x58) addr:0x020cc05c local
 data_ov000_020cc0b4 kind:bss(size=0x1) addr:0x020cc0b4
 data_ov000_020cc0b8 kind:bss(size=0x1) addr:0x020cc0b8
 _ZGVv1$4839 kind:bss addr:0x020cc0bc local
-_ZGVv2$4399 kind:bss addr:0x020cc0c0 local
+_ZGVtimerZeroFuncs$4399 kind:bss addr:0x020cc0c0 local
 _ZGVv1$4396 kind:bss addr:0x020cc0c4 local
 _ZGVv1$4280 kind:bss addr:0x020cc0c8 local
 _ZGVv1$4105 kind:bss addr:0x020cc0cc local
@@ -1490,7 +1490,7 @@ data_ov000_020cc164 kind:bss addr:0x020cc164
 v1$4280 kind:bss addr:0x020cc194 local
 v1$4105 kind:bss addr:0x020cc1d4 local
 v1$4396 kind:bss addr:0x020cc214 local
-v2$4399 kind:bss addr:0x020cc264 local
+timerZeroFuncs$4399 kind:bss addr:0x020cc264 local
 gScrollProgress kind:bss(size=0x1) addr:0x020cc2b4
 gSelectedRow kind:bss(size=0x1) addr:0x020cc2b8
 gSelectionStateTimer kind:bss(size=0x1) addr:0x020cc2bc

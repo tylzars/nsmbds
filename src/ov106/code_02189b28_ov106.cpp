@@ -51,20 +51,20 @@ s32 SPulley::TryCreateModelsOrLocateTexture() {
 }
 
 void SPulley::DrawModelAtTwoPositions() {
-    Vector v1(mPos);
-    ModelRender *v2 = &mSPulleyNsbmd;
-    v1.y = v1.y + 0x4000;
-    v1.z = v1.z - 0x400;
-    v1.x = mPos.x + 0x4000;
-    WriteTranslationMatrix(&gScratchMatrix, v1.x, v1.y, v1.z);
+    Vector drawPos(mPos);
+    ModelRender *model = &mSPulleyNsbmd;
+    drawPos.y = drawPos.y + 0x4000;
+    drawPos.z = drawPos.z - 0x400;
+    drawPos.x = mPos.x + 0x4000;
+    WriteTranslationMatrix(&gScratchMatrix, drawPos.x, drawPos.y, drawPos.z);
     ConcatRotationMatrixZ(&gScratchMatrix, mAngle);
-    v2->mDrawMatrix = gScratchMatrix;
-    v2->DrawWithScale(&mScale);
-    v1.x = mPos.x + mPlatformSpacing - 0x4000;
-    WriteTranslationMatrix(&gScratchMatrix, v1.x, v1.y, v1.z);
+    model->mDrawMatrix = gScratchMatrix;
+    model->DrawWithScale(&mScale);
+    drawPos.x = mPos.x + mPlatformSpacing - 0x4000;
+    WriteTranslationMatrix(&gScratchMatrix, drawPos.x, drawPos.y, drawPos.z);
     ConcatRotationMatrixZ(&gScratchMatrix, mAngle);
-    v2->mDrawMatrix = gScratchMatrix;
-    v2->DrawWithScale(&mScale);
+    model->mDrawMatrix = gScratchMatrix;
+    model->DrawWithScale(&mScale);
 }
 
 void SPulley::NopDraw() {}
@@ -73,93 +73,95 @@ void SPulley::DrawModelThenFlushAndDrawQuads() {
     DrawModelAtTwoPositions();
     NNS_G3dGeFlushBuffer();
     G3_LoadMtx43(&gViewMatrix);
-    s32 v8;
-    s32 v6;
-    s32 v3;
-    s32 v1 = mPos.x;
-    s32 v2 = mPos.y;
-    v3 = mOffsetY + (mPos.y - mOffsetYLimit);
-    v8 = v1 + 0x4000;
-    s32 v4 = -(mOffsetY + 0x4000);
-    v6 = v1 + mPlatformSpacing;
-    s32 v5 = mPos.z;
+    s32 thirdQuadX;
+    s32 secondX;
+    s32 secondEndY;
+    s32 posX = mPos.x;
+    s32 posY = mPos.y;
+    secondEndY = mOffsetY + (mPos.y - mOffsetYLimit);
+    thirdQuadX = posX + 0x4000;
+    s32 firstQuadSize = -(mOffsetY + 0x4000);
+    secondX = posX + mPlatformSpacing;
+    s32 posZ = mPos.z;
     reg_G3_MTX_PUSH = 0;
     {
-        Vector v7;
-        func_ov010_02105640_inline(v7, v1, v2 + 0x4000, v5 - 0x800);
-        v7.x &= -0x1000;
-        v7.y &= -0x1000;
-        mUnk_484.DrawQuadAtPosition(&v7, v4 & -0x1000, 0);
+        Vector firstQuadPos;
+        func_ov010_02105640_inline(firstQuadPos, posX, posY + 0x4000, posZ - 0x800);
+        firstQuadPos.x &= -0x1000;
+        firstQuadPos.y &= -0x1000;
+        mUnk_484.DrawQuadAtPosition(&firstQuadPos, firstQuadSize & -0x1000, 0);
     }
     reg_G3_MTX_POP = 1;
     reg_G3_MTX_PUSH = 0;
     {
-        Vector v9;
-        s32 v10 = v2 + 0x4000;
-        v9.z = v5 - 0x800;
-        s32 v11 = v3 - v10;
-        v9.y = v10;
-        v9.y = v9.y & -0x1000;
-        v9.x = v6;
-        v9.x = v9.x & -0x1000;
-        mUnk_484.DrawQuadAtPosition(&v9, v11 & -0x1000, 0);
+        Vector secondQuadPos;
+        s32 secondQuadY = posY + 0x4000;
+        secondQuadPos.z = posZ - 0x800;
+        s32 secondQuadSize = secondEndY - secondQuadY;
+        secondQuadPos.y = secondQuadY;
+        secondQuadPos.y = secondQuadPos.y & -0x1000;
+        secondQuadPos.x = secondX;
+        secondQuadPos.x = secondQuadPos.x & -0x1000;
+        mUnk_484.DrawQuadAtPosition(&secondQuadPos, secondQuadSize & -0x1000, 0);
     }
     reg_G3_MTX_POP = 1;
     reg_G3_MTX_PUSH = 0;
     {
-        Vector v12;
-        v12.z = v5 - 0x800;
-        v12.x = v8;
-        v12.x = v12.x & -0x1000;
-        v12.y = v2 + 0x8000;
-        v12.y = v12.y & -0x1000;
-        mUnk_484.DrawQuadAtPosition(&v12, ((v6 - 0x4000) - v8) & -0x1000, 0xc000);
+        Vector thirdQuadPos;
+        thirdQuadPos.z = posZ - 0x800;
+        thirdQuadPos.x = thirdQuadX;
+        thirdQuadPos.x = thirdQuadPos.x & -0x1000;
+        thirdQuadPos.y = posY + 0x8000;
+        thirdQuadPos.y = thirdQuadPos.y & -0x1000;
+        mUnk_484.DrawQuadAtPosition(&thirdQuadPos, ((secondX - 0x4000) - thirdQuadX) & -0x1000, 0xc000);
     }
     reg_G3_MTX_POP = 1;
 }
 
-BOOL SPulley::SetCurrentFunc(Unk0218ad74Fn newFunc, s32 b) {
+BOOL SPulley::SetCurrentFunc(Unk0218ad74Fn newFunc, s32 funcArgument) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
             mCurrentFuncStep = -1;
-            (this->*mCurrentFunc)(b);
+            (this->*mCurrentFunc)(funcArgument);
         }
         mCurrentFunc = newFunc;
         mCurrentFuncStep = 0;
-        (this->*mCurrentFunc)(b);
+        (this->*mCurrentFunc)(funcArgument);
     }
     return TRUE;
 }
 
-void SPulley::AdvanceCurrentFunc(s32 a) {
-    (this->*mCurrentFunc)(a);
+void SPulley::AdvanceCurrentFunc(s32 funcArgument) {
+    (this->*mCurrentFunc)(funcArgument);
 }
 
 void SPulley::ClearPlatforms() {
     PlatformRef *platform = mPlatforms;
-    PlatformRef *v2 = platform + 2;
-    for (; platform < v2; platform++) {
-        platform->SetPlatform(0);
+    PlatformRef *platformsEnd = platform + 2;
+    for (; platform < platformsEnd; platform++) {
+        platform->SetPlatform(NULL);
     }
 }
 
 void SPulley::CreatePlatforms() {
-    Vector v1(mPos);
-    PlatformRef *v2 = mPlatforms;
-    v1.y = mPos.y;
-    v1.y = v1.y - mOffsetY;
-    v1.y = v1.y - 0x8000;
-    v2[0].SetPlatform((WavePlatform *) CreateWithStartValues(PROCESS_KIND_WAVE_PLATFORM, 3, &v1, 0, 0, 0));
-    v1.x = v1.x + mPlatformSpacing;
-    v1.y = mOffsetY + (mPos.y - mOffsetYLimit);
-    v1.y = v1.y - 0x8000;
-    v2[1].SetPlatform((WavePlatform *) CreateWithStartValues(PROCESS_KIND_WAVE_PLATFORM, 3, &v1, 0, 0, 0));
+    Vector platformPos(mPos);
+    PlatformRef *platforms = mPlatforms;
+    platformPos.y = mPos.y;
+    platformPos.y = platformPos.y - mOffsetY;
+    platformPos.y = platformPos.y - 0x8000;
+    platforms[0].SetPlatform(
+        (WavePlatform *) CreateWithStartValues(PROCESS_KIND_WAVE_PLATFORM, 3, &platformPos, 0, 0, 0));
+    platformPos.x = platformPos.x + mPlatformSpacing;
+    platformPos.y = mOffsetY + (mPos.y - mOffsetYLimit);
+    platformPos.y = platformPos.y - 0x8000;
+    platforms[1].SetPlatform(
+        (WavePlatform *) CreateWithStartValues(PROCESS_KIND_WAVE_PLATFORM, 3, &platformPos, 0, 0, 0));
 }
 
 void SPulley::RequestEndAndClearPlatforms() {
     PlatformRef *platform = mPlatforms;
-    PlatformRef *v2 = platform + 2;
-    for (; platform < v2; platform++) {
+    PlatformRef *platformsEnd = platform + 2;
+    for (; platform < platformsEnd; platform++) {
         platform->RequestEndAndClearPlatform();
     }
 }
@@ -171,32 +173,32 @@ void SPulley::UpdatePlatformY() {
 
 void SPulley::StartPlatformWaves() {
     PlatformRef *platform = mPlatforms;
-    PlatformRef *v2 = platform + 2;
-    for (; platform < v2; platform++) {
+    PlatformRef *platformsEnd = platform + 2;
+    for (; platform < platformsEnd; platform++) {
         platform->StartWave();
     }
 }
 
 void SPulley::StartFallAndClearPlatforms() {
     PlatformRef *platform = mPlatforms;
-    PlatformRef *v2 = platform + 2;
-    for (; platform < v2; platform++) {
+    PlatformRef *platformsEnd = platform + 2;
+    for (; platform < platformsEnd; platform++) {
         platform->StartFallAndClearPlatform();
     }
 }
 
 u32 SPulley::GetPlatformRiderBits() {
     PlatformRef *platform = mPlatforms;
-    PlatformRef *v3 = platform + 2;
+    PlatformRef *platformsEnd = platform + 2;
     u32 bits = 0;
-    for (; platform < v3; platform++) {
+    for (; platform < platformsEnd; platform++) {
         bits <<= 1;
         bits |= platform->IsAnyRiderOn();
     }
     return bits;
 }
 
-BOOL SPulley::AdvanceHiddenState(s32 a) {
+BOOL SPulley::AdvanceHiddenState(s32 funcArgument) {
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep++;
         mDrawFunc = &SPulley::NopDraw;
@@ -211,7 +213,7 @@ BOOL SPulley::AdvanceHiddenState(s32 a) {
     return TRUE;
 }
 
-BOOL SPulley::AdvanceUntilRiderOn(s32 a) {
+BOOL SPulley::AdvanceUntilRiderOn(s32 funcArgument) {
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep++;
         mOffsetYPerCall = 0;
@@ -222,17 +224,17 @@ BOOL SPulley::AdvanceUntilRiderOn(s32 a) {
             SetCurrentFunc(&SPulley::AdvanceHiddenState, 0);
         } else {
             UpdatePlatformY();
-            u32 v1 = GetPlatformRiderBits();
-            if (v1 != 0) {
-                PlatformRef *v2 = mPlatforms + 2;
-                PlatformRef *v3 = mPlatforms;
+            u32 platformRiderBits = GetPlatformRiderBits();
+            if (platformRiderBits != 0) {
+                PlatformRef *platformCursor = mPlatforms + 2;
+                PlatformRef *firstPlatform = mPlatforms;
                 do {
-                    v2--;
-                    if ((v1 & 1) != 0) {
-                        v2->StartWave();
+                    platformCursor--;
+                    if ((platformRiderBits & 1) != 0) {
+                        platformCursor->StartWave();
                     }
-                    v1 >>= 1;
-                } while (v2 > v3);
+                    platformRiderBits >>= 1;
+                } while (platformCursor > firstPlatform);
                 SetCurrentFunc(&SPulley::AdvanceRiderOnTimer, 0);
             }
         }
@@ -240,7 +242,7 @@ BOOL SPulley::AdvanceUntilRiderOn(s32 a) {
     return TRUE;
 }
 
-BOOL SPulley::AdvanceRiderOnTimer(s32 a) {
+BOOL SPulley::AdvanceRiderOnTimer(s32 funcArgument) {
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep++;
         mTimer = 4;
@@ -263,7 +265,7 @@ BOOL SPulley::AdvanceRiderOnTimer(s32 a) {
     return TRUE;
 }
 
-BOOL SPulley::AdvanceMoveByRiders(s32 a) {
+BOOL SPulley::AdvanceMoveByRiders(s32 funcArgument) {
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep++;
     } else if (mCurrentFuncStep != -1) {
@@ -271,84 +273,85 @@ BOOL SPulley::AdvanceMoveByRiders(s32 a) {
             RequestEndAndClearPlatforms();
             SetCurrentFunc(&SPulley::AdvanceHiddenState, 0);
         } else {
-            u32 v1 = GetPlatformRiderBits();
-            s32 v2 = mOffsetYPerCall;
+            u32 platformRiderBits = GetPlatformRiderBits();
+            s32 prevOffsetYPerCall = mOffsetYPerCall;
             s32 v3 = 0;
-            s32 v4;
-            switch (v1) {
+            s32 newOffsetYPerCall;
+            switch (platformRiderBits) {
                 case 1:
-                    v4 = v2 - 85;
+                    newOffsetYPerCall = prevOffsetYPerCall - 85;
                     break;
                 case 2:
-                    v4 = v2 + 85;
+                    newOffsetYPerCall = prevOffsetYPerCall + 85;
                     break;
                 default:
-                    if (v2 < 0) {
-                        v4 = v2 + 320;
-                        if (v4 > 0) {
-                            v4 = v3;
+                    if (prevOffsetYPerCall < 0) {
+                        newOffsetYPerCall = prevOffsetYPerCall + 320;
+                        if (newOffsetYPerCall > 0) {
+                            newOffsetYPerCall = v3;
                         }
                     } else {
-                        v4 = v2 - 320;
-                        if (v4 < 0) {
-                            v4 = v3;
+                        newOffsetYPerCall = prevOffsetYPerCall - 320;
+                        if (newOffsetYPerCall < 0) {
+                            newOffsetYPerCall = v3;
                         }
                     }
                     break;
             }
-            if (v4 < -0x1800) {
-                v4 = -0x1800;
-            } else if (v4 > 0x1800) {
-                v4 = 0x1800;
+            if (newOffsetYPerCall < -0x1800) {
+                newOffsetYPerCall = -0x1800;
+            } else if (newOffsetYPerCall > 0x1800) {
+                newOffsetYPerCall = 0x1800;
             }
-            if ((v4 > 0 && v2 < 0) || (v4 < 0 && v2 > 0)) {
-                v4 = 0;
+            if ((newOffsetYPerCall > 0 && prevOffsetYPerCall < 0) ||
+                (newOffsetYPerCall < 0 && prevOffsetYPerCall > 0)) {
+                newOffsetYPerCall = 0;
             }
-            mOffsetY = mOffsetY + v4;
+            mOffsetY = mOffsetY + newOffsetYPerCall;
             if (mOffsetY > mOffsetYLimit) {
                 mOffsetY = mOffsetYLimit;
-                v3 = v1 & 2;
-                v4 = 0;
+                v3 = platformRiderBits & 2;
+                newOffsetYPerCall = 0;
             } else if (mOffsetY < 0) {
-                v4 = 0;
-                mOffsetY = v4;
-                v3 = v1 & 1;
+                newOffsetYPerCall = 0;
+                mOffsetY = newOffsetYPerCall;
+                v3 = platformRiderBits & 1;
             }
-            if (v4 != 0) {
-                Vector v5(mPos);
-                v5.x = v5.x + (mPlatformSpacing >> 1);
-                StartSoundIdUnlessRunning(SE_OBJ_LIFT_TENBIN, &v5);
+            if (newOffsetYPerCall != 0) {
+                Vector soundPos(mPos);
+                soundPos.x = soundPos.x + (mPlatformSpacing >> 1);
+                StartSoundIdUnlessRunning(SE_OBJ_LIFT_TENBIN, &soundPos);
             }
-            mOffsetYPerCall = v4;
+            mOffsetYPerCall = newOffsetYPerCall;
             UpdatePlatformY();
             if (v3 != 0) {
                 mScorePos.x = 0;
                 mScorePos.y = 0;
                 mScorePos.z = 0;
                 mRiderSlot = -1;
-                PlatformRef *v7 = mPlatforms;
-                PlatformRef *v10 = v7 + 2;
+                PlatformRef *platform = mPlatforms;
+                PlatformRef *platformsEnd = platform + 2;
                 do {
-                    for (u32 v8 = 0; v8 < 2; v8++) {
-                        if (v7->IsRiderOn(v8) != 0) {
-                            Vector *v9 = v7->GetPlatformPos();
-                            if (v9 != 0) {
-                                mScorePos.x = v9->x;
-                                mScorePos.y = v9->y;
-                                mScorePos.z = v9->z;
+                    for (u32 slot = 0; slot < 2; slot++) {
+                        if (platform->IsRiderOn(slot) != 0) {
+                            Vector *platformPosPtr = platform->GetPlatformPos();
+                            if (platformPosPtr != NULL) {
+                                mScorePos.x = platformPosPtr->x;
+                                mScorePos.y = platformPosPtr->y;
+                                mScorePos.z = platformPosPtr->z;
                                 func_ov128_020c0abc_inline(mScorePos, mPos);
                             }
-                            mRiderSlot = v8;
+                            mRiderSlot = slot;
                             break;
                         }
                     }
                     if (mRiderSlot >= 0) {
                         break;
                     }
-                    v7++;
-                } while (v7 < v10);
+                    platform++;
+                } while (platform < platformsEnd);
                 SetCurrentFunc(&SPulley::AdvanceWaveAndScoreState, 0);
-            } else if (mOffsetYPerCall == 0 && v1 == 0) {
+            } else if (mOffsetYPerCall == 0 && platformRiderBits == 0) {
                 SetCurrentFunc(&SPulley::AdvanceUntilRiderOn, 0);
             }
         }
@@ -356,15 +359,15 @@ BOOL SPulley::AdvanceMoveByRiders(s32 a) {
     return TRUE;
 }
 
-BOOL SPulley::AdvanceWaveAndScoreState(s32 a) {
+BOOL SPulley::AdvanceWaveAndScoreState(s32 funcArgument) {
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep++;
         mTimer = 16;
         StartPlatformWaves();
     } else if (mCurrentFuncStep == -1) {
-        s32 v1 = mRiderSlot;
-        if (v1 >= 0) {
-            AddScoreAtOffsetUnlessTwoSlots(4, mScorePos.x, mScorePos.y, v1);
+        s32 riderSlot = mRiderSlot;
+        if (riderSlot >= 0) {
+            AddScoreAtOffsetUnlessTwoSlots(4, mScorePos.x, mScorePos.y, riderSlot);
         }
     } else {
         if (mFlagGated != 0 && (gFlags & mFlagMask) == 0) {
@@ -379,7 +382,7 @@ BOOL SPulley::AdvanceWaveAndScoreState(s32 a) {
     return TRUE;
 }
 
-BOOL SPulley::AdvanceFallState(s32 a) {
+BOOL SPulley::AdvanceFallState(s32 funcArgument) {
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep++;
         StartFallAndClearPlatforms();
@@ -403,16 +406,16 @@ s32 SPulley::TryInitOnCreate() {
     mScale.y = 0x1000;
     mScale.z = 0x1000;
     WriteTextureParams(&mUnk_484.mUnk_00, &mUnk_484.mUnk_08, 0, 0, 0);
-    u32 v1 = mUnk_08;
-    s32 v2 = (v1 & 0xf00) >> 8;
-    mPlatformSpacing = (v1 & 0xf) << 16;
-    s32 v3 = (v2 * 16 - 8) << 12;
-    mStartOffsetY = v3;
-    mOffsetYLimit = v3 + (((v1 & 0xf0) - 8) << 12);
+    u32 createParam = mUnk_08;
+    s32 startOffsetNibble = (createParam & 0xf00) >> 8;
+    mPlatformSpacing = (createParam & 0xf) << 16;
+    s32 startOffsetY = (startOffsetNibble * 16 - 8) << 12;
+    mStartOffsetY = startOffsetY;
+    mOffsetYLimit = startOffsetY + (((createParam & 0xf0) - 8) << 12);
     mCurrentFunc = 0;
-    s32 v4 = v1 & 0x10000000;
-    mFlagGated = v4;
-    if (v4 != 0) {
+    s32 flagGatedBit = createParam & 0x10000000;
+    mFlagGated = flagGatedBit;
+    if (flagGatedBit != 0) {
         SetCurrentFunc(&SPulley::AdvanceHiddenState, 0);
     } else {
         mOffsetY = mStartOffsetY;
@@ -428,8 +431,8 @@ BOOL SPulley::AdvanceNormalState() {
         return TRUE;
     }
     AdvanceCurrentFunc(0);
-    s32 v1 = ((s64) mOffsetYPerCall * 0x0a2f98c7 + 0x80000000) >> 32;
-    mAngle += (v1 << 20) >> 16;
+    s32 scaledOffsetYPerCall = ((s64) mOffsetYPerCall * 0x0a2f98c7 + 0x80000000) >> 32;
+    mAngle += (scaledOffsetYPerCall << 20) >> 16;
     return TRUE;
 }
 

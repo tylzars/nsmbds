@@ -66,7 +66,7 @@ public:
     /* 59b */ s8 mCurrentFuncStep;
 };
 
-void WriteVPakkunNodeRotationX(NNSG3dRS *a);
+void WriteVPakkunNodeRotationX(NNSG3dRS *renderState);
 
 extern const s16 data_ov032_0214384c[];
 extern const s16 data_ov032_02143850[];

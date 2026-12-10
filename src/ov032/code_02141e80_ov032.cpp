@@ -58,29 +58,29 @@ BOOL LoadVPakkunFiles(void) {
 }
 
 s32 VPakkun::TryCreateModelsOrLocateTexture() {
-    NNSG3dResFileHeader *v1 = FindSlotFileData(0xc71205f1);
-    NNSG3dResFileHeader *v2 = FindSlotFileData(0xc71105f0);
-    return mVPakkunNsbmdAndNsbca.TryInitModelAndAnm(v1, v2, 0, 0, 0) != 0;
+    NNSG3dResFileHeader *modelFileData = FindSlotFileData(0xc71205f1);
+    NNSG3dResFileHeader *animationFileData = FindSlotFileData(0xc71105f0);
+    return mVPakkunNsbmdAndNsbca.TryInitModelAndAnm(modelFileData, animationFileData, 0, 0, 0) != 0;
 }
 
-BOOL VPakkun::SetCurrentFunc(Unk02143a00Fn newFunc, s32 b) {
+BOOL VPakkun::SetCurrentFunc(Unk02143a00Fn newFunc, s32 funcArgument) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
             mCurrentFuncStep = -1;
-            (this->*mCurrentFunc)(b);
+            (this->*mCurrentFunc)(funcArgument);
         }
         mCurrentFunc = newFunc;
         mCurrentFuncStep = 0;
-        (this->*mCurrentFunc)(b);
+        (this->*mCurrentFunc)(funcArgument);
     }
     return TRUE;
 }
 
-void VPakkun::AdvanceCurrentFuncOrDefault(s32 a) {
+void VPakkun::AdvanceCurrentFuncOrDefault(s32 funcArgument) {
     if (mCurrentFunc == 0) {
         SetCurrentFunc(&VPakkun::AdvanceHoldThenForwardMove, 0);
     }
-    (this->*mCurrentFunc)(a);
+    (this->*mCurrentFunc)(funcArgument);
 }
 
 ProcessKindRecord data_ov032_021439ec = {{func_ov032_021436ac, 0x1a, 0x22}, LoadVPakkunFiles};
@@ -91,64 +91,64 @@ void VPakkun::RefreshFacingAndYaw() {
     } else {
         mFacing = GetNearestHorizontalSignBit(this, &mPos) ^ 1;
     }
-    u8 v1 = mFacing;
+    u8 angleIndex = mFacing;
     if ((u8) (mUnk_598 + 0xff) <= 1) {
-        v1 = (v1 ^ 1) & 0xff;
+        angleIndex = (angleIndex ^ 1) & 0xff;
     }
-    mRotation.mAngleY = data_ov032_02143854[v1];
+    mRotation.mAngleY = data_ov032_02143854[angleIndex];
 }
 
 BOOL VPakkun::AdvanceRotateToFacing() {
     u8 v1 = mUnk_598;
-    u8 v2 = mTargetFacing;
+    u8 angleIndex = mTargetFacing;
     if ((u8) (v1 + 0xff) <= 1) {
-        v2 = (v2 ^ 1) & 0xff;
+        angleIndex = (angleIndex ^ 1) & 0xff;
     }
-    s16 v3 = data_ov032_02143854[v2];
-    mRotation.mAngleY = mRotation.mAngleY + data_ov032_02143850[v2];
-    if (v2 != 0) {
-        if (mRotation.mAngleY <= v3) {
+    s16 targetAngle = data_ov032_02143854[angleIndex];
+    mRotation.mAngleY = mRotation.mAngleY + data_ov032_02143850[angleIndex];
+    if (angleIndex != 0) {
+        if (mRotation.mAngleY <= targetAngle) {
             mFacing = mTargetFacing;
-            mRotation.mAngleY = v3;
+            mRotation.mAngleY = targetAngle;
             return TRUE;
         }
-    } else if (mRotation.mAngleY >= v3) {
+    } else if (mRotation.mAngleY >= targetAngle) {
         mFacing = mTargetFacing;
-        mRotation.mAngleY = v3;
+        mRotation.mAngleY = targetAngle;
         return TRUE;
     }
     return FALSE;
 }
 
 void VPakkun::AddProjectile() {
-    Vector v1(mUnk_4a4);
-    u8 v2;
-    u8 v4;
+    Vector projectilePos(mUnk_4a4);
+    u8 packedBits;
+    u8 highBits;
     if ((mUnk_598 & 2) != 0) {
-        v2 = mUnk_598 & 1;
-        v4 = mFacing << 1;
-        v2 |= v4;
+        packedBits = mUnk_598 & 1;
+        highBits = mFacing << 1;
+        packedBits |= highBits;
     } else {
-        v2 = mFacing;
-        v4 = mUnk_597 << 1;
-        v2 |= v4;
+        packedBits = mFacing;
+        highBits = mUnk_597 << 1;
+        packedBits |= highBits;
     }
     Vector v3(0x1e99, 0x1e99, 0x1e99);
-    AddDiagonalProjectile(v1, v2, &v3);
+    AddDiagonalProjectile(projectilePos, packedBits, &v3);
 }
 
 void VPakkun::RefreshNodeOffsetPositions() {
-    MtxFx43 v1;
-    mVPakkunNsbmdAndNsbca.TryGetNodeMatrix(6, &v1);
-    Vec3 v2 = data_ov032_02143870;
-    MTX_MultVec43(&v2, &v1, &mUnk_4a4);
-    v2.y = 0x6000;
-    v2.x = 0;
-    v2.z = 0;
-    MTX_MultVec43(&v2, &v1, &mUnk_4b4);
+    MtxFx43 nodeMatrix;
+    mVPakkunNsbmdAndNsbca.TryGetNodeMatrix(6, &nodeMatrix);
+    Vec3 localPoint = data_ov032_02143870;
+    MTX_MultVec43(&localPoint, &nodeMatrix, &mUnk_4a4);
+    localPoint.y = 0x6000;
+    localPoint.x = 0;
+    localPoint.z = 0;
+    MTX_MultVec43(&localPoint, &nodeMatrix, &mUnk_4b4);
 }
 
-BOOL VPakkun::AdvanceHoldThenForwardMove(s32 a) {
+BOOL VPakkun::AdvanceHoldThenForwardMove(s32 funcArgument) {
     if (mCurrentFuncStep == 0) {
         mVPakkunNsbmdAndNsbca.StartAnimation(data_ov032_02143860[mUnk_596], 0x40000000, 0x1000, 0);
         if ((mUnk_598 & 2) != 0) {
@@ -163,15 +163,15 @@ BOOL VPakkun::AdvanceHoldThenForwardMove(s32 a) {
         mTargetVelocity.y = 0;
         mTargetVelocity.z = 0;
         mCollider.mParams.mSecondCategoryMask = mCollider.mParams.mSecondCategoryMask & ~2;
-        mCollider.mParams.mContactCallback = 0;
+        mCollider.mParams.mContactCallback = NULL;
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (mCurrentFuncStep == -1) {
         mCollider.mParams.mSecondCategoryMask = mCollider.mParams.mSecondCategoryMask | 2;
         mCollider.mParams.mContactCallback = (ColliderContactFn) ResolveEnemyOrPlayerContact;
     } else {
-        PlaneVector v1;
-        SlotPlayer *v3 = FindNearestSlotObject(&v1.mX, 0);
-        if (v3->mActionsBlocked != 0) {
+        PlaneVector nearestOffset;
+        SlotPlayer *nearestSlotObject = FindNearestSlotObject(&nearestOffset.mX, 0);
+        if (nearestSlotObject->mActionsBlocked != 0) {
             mUnk_590 = 0x38;
             return TRUE;
         }
@@ -179,13 +179,13 @@ BOOL VPakkun::AdvanceHoldThenForwardMove(s32 a) {
             mUnk_590 = mUnk_590 - 1;
             return TRUE;
         }
-        v1.mY = v3->mPos.y - (mPos.y + mCenterOffset.y);
-        func_ov011_0212bbdc(v3);
-        s32 v5 = v1.mX;
-        if (v5 < 0) {
-            v5 = -v5;
+        nearestOffset.mY = nearestSlotObject->mPos.y - (mPos.y + mCenterOffset.y);
+        func_ov011_0212bbdc(nearestSlotObject);
+        s32 distanceX = nearestOffset.mX;
+        if (distanceX < 0) {
+            distanceX = -distanceX;
         }
-        if (v5 < 0x1c && (mUnk_598 & 2) == 0 && mUnk_598 == 0) {
+        if (distanceX < 0x1c && (mUnk_598 & 2) == 0 && mUnk_598 == 0) {
             return TRUE;
         }
         SetCurrentFunc(&VPakkun::AdvanceForwardMoveAndAnimation, 0);
@@ -193,7 +193,7 @@ BOOL VPakkun::AdvanceHoldThenForwardMove(s32 a) {
     return TRUE;
 }
 
-BOOL VPakkun::AdvanceForwardMoveAndAnimation(s32 a) {
+BOOL VPakkun::AdvanceForwardMoveAndAnimation(s32 funcArgument) {
     PlaneVector v1;
     if (mCurrentFuncStep == 0) {
         mVPakkunNsbmdAndNsbca.StartAnimation(data_ov032_02143860[mUnk_596], 0x40000000, 0x1000, 0);
@@ -209,9 +209,9 @@ BOOL VPakkun::AdvanceForwardMoveAndAnimation(s32 a) {
             mVelocity.x = 0;
             mVelocity.y = data_ov032_02143868[v2 & 1];
             mVelocity.z = 0;
-            s32 v4 = data_ov032_02143868[mUnk_598 & 1];
+            s32 targetVelocityY = data_ov032_02143868[mUnk_598 & 1];
             mTargetVelocity.x = 0;
-            mTargetVelocity.y = v4;
+            mTargetVelocity.y = targetVelocityY;
             mTargetVelocity.z = 0;
         }
         mUnk_590 = 0x20;
@@ -254,25 +254,25 @@ void VPakkun::RefreshTargetFacing() {
 }
 
 void VPakkun::UpdateNodeAngleToNearest() {
-    s32 v1;
-    s32 v2;
-    FindNearestSlotObject(&v1, &v2);
-    s32 v3;
-    if (v1 > -0x50 && v1 < 0x50) {
-        v3 = 0;
+    s32 nearestOffsetX;
+    s32 nearestOffsetY;
+    FindNearestSlotObject(&nearestOffsetX, &nearestOffsetY);
+    s32 outsideRange;
+    if (nearestOffsetX > -0x50 && nearestOffsetX < 0x50) {
+        outsideRange = 0;
     } else {
-        v3 = 1;
+        outsideRange = 1;
     }
     if ((mUnk_598 & 2) != 0) {
         mUnk_597 = mFacing;
     } else {
-        mUnk_597 = (v2 & 0x80000000) >> 31;
+        mUnk_597 = (nearestOffsetY & 0x80000000) >> 31;
     }
-    ApproachTargetAngleByDivisorNoMin(&mNodeAngleX, data_ov032_02143938[(mUnk_598 << 2) + (v3 << 1) + mUnk_597], 8,
-                                      0x400);
+    ApproachTargetAngleByDivisorNoMin(&mNodeAngleX,
+                                      data_ov032_02143938[(mUnk_598 << 2) + (outsideRange << 1) + mUnk_597], 8, 0x400);
 }
 
-BOOL VPakkun::AdvanceRotateAndAddProjectiles(s32 a) {
+BOOL VPakkun::AdvanceRotateAndAddProjectiles(s32 funcArgument) {
     if (mCurrentFuncStep == 0) {
         if (mUnk_596 == 0) {
             mVPakkunNsbmdAndNsbca.StartAnimation(0, 0, 0x1000, 0);
@@ -298,11 +298,12 @@ BOOL VPakkun::AdvanceRotateAndAddProjectiles(s32 a) {
                 mUnk_590 = mUnk_590 - 1;
             }
             if (mUnk_596 != 0) {
-                u8 v2 = (mUnk_08 & 0x30) >> 4;
-                if (v2 == 0 && mUnk_590 == 0x28 || v2 == 1 && (mUnk_590 == 0x10 || mUnk_590 == 0x40) ||
-                    v2 == 2 && (mUnk_590 == 8 || mUnk_590 == 0x30 || mUnk_590 == 0x58) ||
-                    v2 == 3 && (mUnk_590 == 0x10 || mUnk_590 == 0x1b || mUnk_590 == 0x26 || mUnk_590 == 0x31 ||
-                                mUnk_590 == 0x3c || mUnk_590 == 0x47)) {
+                u8 patternIndex = (mUnk_08 & 0x30) >> 4;
+                if (patternIndex == 0 && mUnk_590 == 0x28 ||
+                    patternIndex == 1 && (mUnk_590 == 0x10 || mUnk_590 == 0x40) ||
+                    patternIndex == 2 && (mUnk_590 == 8 || mUnk_590 == 0x30 || mUnk_590 == 0x58) ||
+                    patternIndex == 3 && (mUnk_590 == 0x10 || mUnk_590 == 0x1b || mUnk_590 == 0x26 ||
+                                          mUnk_590 == 0x31 || mUnk_590 == 0x3c || mUnk_590 == 0x47)) {
                     if (rotationFinished != 0) {
                         AddProjectile();
                         mUnk_592 = 1;
@@ -324,7 +325,7 @@ BOOL VPakkun::AdvanceRotateAndAddProjectiles(s32 a) {
     return TRUE;
 }
 
-BOOL VPakkun::AdvanceReverseMoveAndAnimation(s32 a) {
+BOOL VPakkun::AdvanceReverseMoveAndAnimation(s32 funcArgument) {
     PlaneVector v1;
     if (mCurrentFuncStep == 0) {
         mVPakkunNsbmdAndNsbca.StartAnimation(data_ov032_02143860[mUnk_596], 0x40000000, -0x1000, 0);
@@ -342,9 +343,9 @@ BOOL VPakkun::AdvanceReverseMoveAndAnimation(s32 a) {
             mVelocity.x = 0;
             mVelocity.y = -data_ov032_02143868[v2 & 1];
             mVelocity.z = 0;
-            s32 v4 = -data_ov032_02143868[mUnk_598 & 1];
+            s32 targetVelocityY = -data_ov032_02143868[mUnk_598 & 1];
             mTargetVelocity.x = 0;
-            mTargetVelocity.y = v4;
+            mTargetVelocity.y = targetVelocityY;
             mTargetVelocity.z = 0;
         }
         mUnk_590 = 0x20;
@@ -381,7 +382,7 @@ BOOL VPakkun::AdvanceReverseMoveAndAnimation(s32 a) {
     return TRUE;
 }
 
-BOOL VPakkun::AdvanceBurstAndRequestEnd(s32 a) {
+BOOL VPakkun::AdvanceBurstAndRequestEnd(s32 funcArgument) {
     if (mCurrentFuncStep == 0) {
         Vector burstPos(mPos);
         Vector *centerOffset = &mCenterOffset;
@@ -409,9 +410,9 @@ s32 VPakkun::TryInitOnCreate() {
     } else if (mKindNumber == 0x1a) {
         mUnk_598 = 3;
     }
-    u8 v1 = mUnk_598;
-    mCenterOffset.x = data_ov032_021438fc[v1];
-    mCenterOffset.y = data_ov032_021438cc[v1];
+    u8 centerTableIndex = mUnk_598;
+    mCenterOffset.x = data_ov032_021438fc[centerTableIndex];
+    mCenterOffset.y = data_ov032_021438cc[centerTableIndex];
     mCenterOffset.z = 0;
     mUnk_4c4.mX = mPos.x + data_ov032_0214387c[mUnk_598];
     mUnk_4c4.mY = mPos.y + data_ov032_0214388c[mUnk_598];
@@ -428,9 +429,9 @@ s32 VPakkun::TryInitOnCreate() {
     mCollider.SetupCollider(this, &data_ov032_0214391c, 0);
     mCollider.AddToColliderList();
     mUnk_4dc.SetupCollider(this, &data_ov032_0214391c, 0);
-    u8 v2 = mUnk_598;
-    mUnk_4dc.mParams.mOffsetX = data_ov032_0214391c.mOffsetX + data_ov032_0214389c[v2];
-    mUnk_4dc.mParams.mOffsetY = data_ov032_0214391c.mOffsetY + data_ov032_021438bc[v2];
+    u8 colliderTableIndex = mUnk_598;
+    mUnk_4dc.mParams.mOffsetX = data_ov032_0214391c.mOffsetX + data_ov032_0214389c[colliderTableIndex];
+    mUnk_4dc.mParams.mOffsetY = data_ov032_0214391c.mOffsetY + data_ov032_021438bc[colliderTableIndex];
     mUnk_4dc.AddToColliderList();
     RefreshFacingAndYaw();
     mRotation.mAngleZ = data_ov032_02143858[mUnk_598];
@@ -447,40 +448,40 @@ BOOL VPakkun::AdvanceNormalState() {
     }
     AdvanceCurrentFuncOrDefault(0);
     RequestEndIfOutOfBounds(0);
-    s32 v1 = mUnk_4b4.x;
-    s32 v2 = mPos.x;
-    s32 v3 = mUnk_4b4.y;
-    s32 v4 = mPos.y;
-    mCollider.mParams.mOffsetX = v1 - v2;
-    mCollider.mParams.mOffsetY = v3 - v4;
+    s32 nodeX = mUnk_4b4.x;
+    s32 posX = mPos.x;
+    s32 nodeY = mUnk_4b4.y;
+    s32 posY = mPos.y;
+    mCollider.mParams.mOffsetX = nodeX - posX;
+    mCollider.mParams.mOffsetY = nodeY - posY;
     mUnk_4dc.ResetContactsKeepPrevBits();
     return TRUE;
 }
 
-void WriteVPakkunNodeRotationX(NNSG3dRS *a) {
-    s32 v2;
-    if ((a->mFlag & 0x10) != 0) {
-        v2 = a->mCurrentNodeDesc;
+void WriteVPakkunNodeRotationX(NNSG3dRS *renderState) {
+    s32 currentNode;
+    if ((renderState->mFlag & 0x10) != 0) {
+        currentNode = renderState->mCurrentNodeDesc;
     } else {
-        v2 = -1;
+        currentNode = -1;
     }
-    NNSG3dJntAnmResult *v1 = a->mJntAnmResult;
-    VPakkun *v3 = (VPakkun *) a->mRenderObj->mPtrUser;
-    if (v2 != 6) {
+    NNSG3dJntAnmResult *jointAnmResult = renderState->mJntAnmResult;
+    VPakkun *vPakkun = (VPakkun *) renderState->mRenderObj->mPtrUser;
+    if (currentNode != 6) {
         return;
     }
-    v1->mFlag = v1->mFlag & ~2;
-    WriteRotationMatrixX(&gScratchMatrix, v3->mNodeAngleX);
-    CopyMatrix(gScratchMatrix.mAxes.mElements, v1->mRot.mElements);
+    jointAnmResult->mFlag = jointAnmResult->mFlag & ~2;
+    WriteRotationMatrixX(&gScratchMatrix, vPakkun->mNodeAngleX);
+    CopyMatrix(gScratchMatrix.mAxes.mElements, jointAnmResult->mRot.mElements);
 }
 
 s32 VPakkun::DrawObject() {
-    Vector v1 = mPos;
-    Rotation v2 = mRotation;
-    CallWrapPositionFunc(&v1, &v2, 1);
-    WriteTranslationMatrix(&gScratchMatrix, v1.x, v1.y, v1.z);
-    ConcatRotationMatrixZ(&gScratchMatrix, v2.mAngleZ);
-    ConcatRotationMatrixY(&gScratchMatrix, v2.mAngleY);
+    Vector drawPos = mPos;
+    Rotation drawRotation = mRotation;
+    CallWrapPositionFunc(&drawPos, &drawRotation, 1);
+    WriteTranslationMatrix(&gScratchMatrix, drawPos.x, drawPos.y, drawPos.z);
+    ConcatRotationMatrixZ(&gScratchMatrix, drawRotation.mAngleZ);
+    ConcatRotationMatrixY(&gScratchMatrix, drawRotation.mAngleY);
     mVPakkunNsbmdAndNsbca.mDrawMatrix = gScratchMatrix;
     if (mIsOutsideView != 0) {
         mVPakkunNsbmdAndNsbca.mRenderObject.mFlag = mVPakkunNsbmdAndNsbca.mRenderObject.mFlag | 4;
@@ -500,13 +501,13 @@ s32 VPakkun::Release() {
 }
 
 void VPakkun::ReactToProjectile() {
-    Vector *v3 = &mCenterOffset;
-    Vector v1(mPos);
-    v1.x = v1.x + v3->x;
-    v1.y = v1.y + v3->y;
+    Vector *centerOffset = &mCenterOffset;
+    Vector centerPos(mPos);
+    centerPos.x = centerPos.x + centerOffset->x;
+    centerPos.y = centerPos.y + centerOffset->y;
     CreateCoinWithTableVelocity();
-    AddScoreAtOffsetUnlessTwoSlots(1, v3->x, v3->y, mOwnerSlot);
-    StartSoundId(SE_EMY_PAKKUN_DOWN, &v1);
+    AddScoreAtOffsetUnlessTwoSlots(1, centerOffset->x, centerOffset->y, mOwnerSlot);
+    StartSoundId(SE_EMY_PAKKUN_DOWN, &centerPos);
     SetCurrentFunc(&VPakkun::AdvanceBurstAndRequestEnd, 0);
 }
 
@@ -514,12 +515,12 @@ const s16 data_ov032_02143938[16] = {0x2000, 0x6000, 0x3000, 0x5000, 0x6000, 0x2
                                      0x2000, 0x2000, 0x1000, 0x1000, 0x2000, 0x2000, 0x1000, 0x1000};
 
 void VPakkun::ReactToSpinJumpContact() {
-    Vector v1(mPos);
-    Vector *v3 = &mCenterOffset;
-    v1.x = v1.x + v3->x;
-    v1.y = v1.y + v3->y;
-    AddScoreAtOffsetUnlessTwoSlots(1, v3->x, v3->y, mOwnerSlot);
-    StartSoundId(SE_EMY_PAKKUN_DOWN, &v1);
+    Vector centerPos(mPos);
+    Vector *centerOffset = &mCenterOffset;
+    centerPos.x = centerPos.x + centerOffset->x;
+    centerPos.y = centerPos.y + centerOffset->y;
+    AddScoreAtOffsetUnlessTwoSlots(1, centerOffset->x, centerOffset->y, mOwnerSlot);
+    StartSoundId(SE_EMY_PAKKUN_DOWN, &centerPos);
     SetCurrentFunc(&VPakkun::AdvanceBurstAndRequestEnd, 0);
 }
 
@@ -531,19 +532,19 @@ void VPakkun::ReactToEnemyContact() {
 const s16 data_ov032_02143854[2] = {0x4000, -0x4000};
 
 void VPakkun::ReactToPlayerAttack() {
-    SlotPlayer *v2 = GetObjectBySlot(mOwnerSlot);
-    Vector *v3 = &mCenterOffset;
-    Vector v1(mPos);
-    v1.x = v1.x + v3->x;
-    v1.y = v1.y + v3->y;
-    if (v2->mAttackChainCount < SLOT_PLAYER_STATE_ATTACK_CHAIN_COUNT_INCREMENT_LIMIT) {
-        v2->mAttackChainCount = v2->mAttackChainCount + 1;
+    SlotPlayer *slotPlayer = GetObjectBySlot(mOwnerSlot);
+    Vector *centerOffset = &mCenterOffset;
+    Vector centerPos(mPos);
+    centerPos.x = centerPos.x + centerOffset->x;
+    centerPos.y = centerPos.y + centerOffset->y;
+    if (slotPlayer->mAttackChainCount < SLOT_PLAYER_STATE_ATTACK_CHAIN_COUNT_INCREMENT_LIMIT) {
+        slotPlayer->mAttackChainCount = slotPlayer->mAttackChainCount + 1;
     }
-    if (v2->mAttackChainCount > SLOT_PLAYER_STATE_ATTACK_CHAIN_COUNT_CLAMP) {
-        v2->mAttackChainCount = SLOT_PLAYER_STATE_ATTACK_CHAIN_COUNT_CLAMP;
+    if (slotPlayer->mAttackChainCount > SLOT_PLAYER_STATE_ATTACK_CHAIN_COUNT_CLAMP) {
+        slotPlayer->mAttackChainCount = SLOT_PLAYER_STATE_ATTACK_CHAIN_COUNT_CLAMP;
     }
-    AddScoreAtOffsetUnlessTwoSlots(v2->mAttackChainCount, v3->x, v3->y, mOwnerSlot);
-    StartSoundId(SE_EMY_PAKKUN_DOWN, &v1);
+    AddScoreAtOffsetUnlessTwoSlots(slotPlayer->mAttackChainCount, centerOffset->x, centerOffset->y, mOwnerSlot);
+    StartSoundId(SE_EMY_PAKKUN_DOWN, &centerPos);
     SetCurrentFunc(&VPakkun::AdvanceBurstAndRequestEnd, 0);
 }
 
@@ -553,25 +554,25 @@ void VPakkun::func_v47() {
 
 void VPakkun::ReactToPowerThreeContact() {
     GetObjectBySlot(mOwnerSlot);
-    Vector v1(mPos);
-    Vector *v3 = &mCenterOffset;
-    v1.x = v1.x + v3->x;
-    v1.y = v1.y + v3->y;
-    AddScoreAtOffsetUnlessTwoSlots(1, v3->x, v3->y, mOwnerSlot);
+    Vector centerPos(mPos);
+    Vector *centerOffset = &mCenterOffset;
+    centerPos.x = centerPos.x + centerOffset->x;
+    centerPos.y = centerPos.y + centerOffset->y;
+    AddScoreAtOffsetUnlessTwoSlots(1, centerOffset->x, centerOffset->y, mOwnerSlot);
     AddGaugeValueClamped(mOwnerSlot, 10);
-    StartSoundId(SE_PLY_STAR_ATTACK, &v1);
-    StartSoundId(SE_EMY_PAKKUN_DOWN, &v1);
+    StartSoundId(SE_PLY_STAR_ATTACK, &centerPos);
+    StartSoundId(SE_EMY_PAKKUN_DOWN, &centerPos);
     SetCurrentFunc(&VPakkun::AdvanceBurstAndRequestEnd, 0);
 }
 
 void VPakkun::ReactToBlueShellSlide() {
     GetObjectBySlot(mOwnerSlot);
-    Vector v1(mPos);
-    Vector *v3 = &mCenterOffset;
-    v1.x = v1.x + v3->x;
-    v1.y = v1.y + v3->y;
-    AddScoreAtOffsetUnlessTwoSlots(1, v3->x, v3->y, mOwnerSlot);
-    StartSoundId(SE_EMY_PAKKUN_DOWN, &v1);
+    Vector centerPos(mPos);
+    Vector *centerOffset = &mCenterOffset;
+    centerPos.x = centerPos.x + centerOffset->x;
+    centerPos.y = centerPos.y + centerOffset->y;
+    AddScoreAtOffsetUnlessTwoSlots(1, centerOffset->x, centerOffset->y, mOwnerSlot);
+    StartSoundId(SE_EMY_PAKKUN_DOWN, &centerPos);
     SetCurrentFunc(&VPakkun::AdvanceBurstAndRequestEnd, 0);
 }
 
@@ -581,7 +582,7 @@ void VPakkun::CreateCoinWithTableVelocity() {
     coinPos.y = mUnk_4c4.mY;
     coinPos.z = 0x80000;
     ReactiveObject *coin = (ReactiveObject *) CreateWithStartValues(PROCESS_KIND_COIN, 5, &coinPos, 0, 0, 0);
-    if (coin != 0) {
+    if (coin != NULL) {
         coin->mPos.x = coin->mPos.x - 0x8000;
         coin->mVelocity.x = data_ov032_021438ac[mUnk_598];
         coin->mVelocity.y = data_ov032_0214390c[mUnk_598];
