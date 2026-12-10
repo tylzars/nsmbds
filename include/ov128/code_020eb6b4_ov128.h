@@ -7,8 +7,6 @@
 #include "ov128/code_020e8c54_ov128.h"
 #include "autoload_2/code_02043fe0.h"
 
-typedef void (RoamerTrapScene::*RoamerTrapSceneVoidNoArgFn)();
-
 extern RoamerTrapSceneVoidNoArgFn gRoundStateAdvanceFuncs[];
 extern RoamerTrapSceneIndexFn gRoamerStateAdvanceFuncs[];
 extern const s32 gRoamerCountByPattern[];

@@ -46,21 +46,11 @@
 // FindRound.mPieceState: the piece blinks after a wrong touch.
 #define FIND_PIECE_STATE_BLINK 9
 
-static inline FindSceneVoidNoArgFn func_ov128_020d8d90_inline();
-static inline FindSceneVoidNoArgFn func_ov128_020d8d58_inline();
-static inline FindSceneIndexFn func_ov128_020d6fa4_inline();
-static inline FindSceneIndexFn func_ov128_020d76cc_inline();
-static inline FindSceneVoidNoArgFn func_ov128_020d8bd0_inline();
-static inline FindSceneIndexFn func_ov128_020d68f0_inline();
-static inline FindSceneIndexFn func_ov128_020d7a98_inline();
-static inline FindSceneIndexFn func_ov128_020d65f8_inline();
-static inline FindSceneIndexFn func_ov128_020d693c_inline();
-
-static inline FindSceneVoidNoArgFn func_ov128_020d8df0_inline() {
+inline FindSceneVoidNoArgFn FindScene::StartCurtainsAndRefreshTargetFunc() {
     return &FindScene::StartCurtainsAndRefreshTarget;
 }
 
-static inline FindSceneIndexFn func_ov128_020d7900_inline() {
+inline FindSceneIndexFn FindScene::AdvanceMoveAtFixedAngleFunc() {
     return &FindScene::AdvanceMoveAtFixedAngle;
 }
 
@@ -1504,106 +1494,110 @@ void FindScene::ProcessDeleteResult(s32 deleteResult) {
 
 inline FindScene::~FindScene() {}
 
-static inline FindSceneIndexFn func_ov128_020d7590_inline() {
+inline FindSceneIndexFn FindScene::AdvanceMoveHorizontalFunc() {
     return &FindScene::AdvanceMoveHorizontal;
 }
 
-static inline FindSceneIndexFn func_ov128_020d7468_inline() {
+inline FindSceneIndexFn FindScene::AdvanceMoveAtRandomAngleFunc() {
     return &FindScene::AdvanceMoveAtRandomAngle;
 }
 
-static inline FindSceneIndexFn func_ov128_020d7220_inline() {
+inline FindSceneIndexFn FindScene::AdvanceMoveSideToSideFunc() {
     return &FindScene::AdvanceMoveSideToSide;
 }
 
-static inline FindSceneIndexFn func_ov128_020d7050_inline() {
+inline FindSceneIndexFn FindScene::AdvanceMoveAndReflectFunc() {
     return &FindScene::AdvanceMoveAndReflect;
 }
 
-FindSceneVoidNoArgFn gFindStateAdvanceFuncs[4] = {func_ov128_020d8df0_inline(), func_ov128_020d8d90_inline(),
-                                                  func_ov128_020d8d58_inline(), func_ov128_020d8bd0_inline()};
+FindSceneVoidNoArgFn gFindStateAdvanceFuncs[4] = {
+    FindScene::StartCurtainsAndRefreshTargetFunc(), FindScene::PlacePiecesAndAdvanceCurtainsFunc(),
+    FindScene::AdvanceSecondsPiecesTouchAndPopupsFunc(), FindScene::AdvanceResultStateFunc()};
 
-static inline FindSceneIndexFn func_ov128_020d6380_inline() {
+inline FindSceneIndexFn FindScene::AdvanceCurtainToCenterTimedFunc() {
     return &FindScene::AdvanceCurtainToCenterTimed;
 }
 
-static inline FindSceneVoidNoArgFn func_ov128_020d8d90_inline() {
+inline FindSceneVoidNoArgFn FindScene::PlacePiecesAndAdvanceCurtainsFunc() {
     return &FindScene::PlacePiecesAndAdvanceCurtains;
 }
 
 s32 gFindSceneArchiveSlotList[2] = {0x17, 0x2f};
-static inline FindSceneIndexFn func_ov128_020d6488_inline() {
+inline FindSceneIndexFn FindScene::AdvanceCurtainToCenterFunc() {
     return &FindScene::AdvanceCurtainToCenter;
 }
 
-static inline FindSceneVoidNoArgFn func_ov128_020d8d58_inline() {
+inline FindSceneVoidNoArgFn FindScene::AdvanceSecondsPiecesTouchAndPopupsFunc() {
     return &FindScene::AdvanceSecondsPiecesTouchAndPopups;
 }
 
-static inline FindSceneIndexFn func_ov128_020d67c0_inline() {
+inline FindSceneIndexFn FindScene::AdvanceCurtainToEdgeFunc() {
     return &FindScene::AdvanceCurtainToEdge;
 }
 
-static inline FindSceneIndexFn func_ov128_020d5da8_inline() {
+inline FindSceneIndexFn FindScene::GrowCircleWindowFunc() {
     return &FindScene::GrowCircleWindow;
 }
 
 u16 gTargetKindTileIndices[4] = {0x308, 0x300, 0x318, 0x310};
-static inline FindSceneIndexFn func_ov128_020d7a80_inline() {
+inline FindSceneIndexFn FindScene::ClearPieceVelocityFunc() {
     return &FindScene::ClearPieceVelocity;
 }
 
-static inline FindSceneIndexFn func_ov128_020d77ec_inline() {
+inline FindSceneIndexFn FindScene::AdvanceMoveAtKindAngleFunc() {
     return &FindScene::AdvanceMoveAtKindAngle;
 }
 
-FindSceneIndexFn gFindPieceStateAdvanceFuncs[10] = {func_ov128_020d7a98_inline(), func_ov128_020d7a80_inline(),
-                                                    func_ov128_020d7900_inline(), func_ov128_020d77ec_inline(),
-                                                    func_ov128_020d76cc_inline(), func_ov128_020d7590_inline(),
-                                                    func_ov128_020d7468_inline(), func_ov128_020d7220_inline(),
-                                                    func_ov128_020d7050_inline(), func_ov128_020d6fa4_inline()};
+FindSceneIndexFn gFindPieceStateAdvanceFuncs[10] = {
+    FindScene::EnterMovementByPatternFunc(),   FindScene::ClearPieceVelocityFunc(),
+    FindScene::AdvanceMoveAtFixedAngleFunc(),  FindScene::AdvanceMoveAtKindAngleFunc(),
+    FindScene::AdvanceMoveVerticalFunc(),      FindScene::AdvanceMoveHorizontalFunc(),
+    FindScene::AdvanceMoveAtRandomAngleFunc(), FindScene::AdvanceMoveSideToSideFunc(),
+    FindScene::AdvanceMoveAndReflectFunc(),    FindScene::AdvancePieceBlinkFunc()};
 
-static inline FindSceneIndexFn func_ov128_020d5d04_inline() {
+inline FindSceneIndexFn FindScene::DisableCircleWindowFunc() {
     return &FindScene::DisableCircleWindow;
 }
 
-static inline FindSceneIndexFn func_ov128_020d6fa4_inline() {
+inline FindSceneIndexFn FindScene::AdvancePieceBlinkFunc() {
     return &FindScene::AdvancePieceBlink;
 }
 
-static inline FindSceneIndexFn func_ov128_020d5e14_inline2() {
+inline FindSceneIndexFn FindScene::EnableCircleWindowFunc() {
     return &FindScene::EnableCircleWindow;
 }
 
-FindSceneIndexFn gFindCurtainStateAdvanceFuncs[3] = {func_ov128_020d693c_inline(), func_ov128_020d68f0_inline(),
-                                                     func_ov128_020d6380_inline()};
+FindSceneIndexFn gFindCurtainStateAdvanceFuncs[3] = {FindScene::StartCurtainSlideFunc(),
+                                                     FindScene::AdvanceCurtainMoveStepFunc(),
+                                                     FindScene::AdvanceCurtainToCenterTimedFunc()};
 
-static inline FindSceneIndexFn func_ov128_020d76cc_inline() {
+inline FindSceneIndexFn FindScene::AdvanceMoveVerticalFunc() {
     return &FindScene::AdvanceMoveVertical;
 }
 
-static inline FindSceneVoidNoArgFn func_ov128_020d8bd0_inline() {
+inline FindSceneVoidNoArgFn FindScene::AdvanceResultStateFunc() {
     return &FindScene::AdvanceResultState;
 }
 
-static inline FindSceneIndexFn func_ov128_020d68f0_inline() {
+inline FindSceneIndexFn FindScene::AdvanceCurtainMoveStepFunc() {
     return &FindScene::AdvanceCurtainMoveStep;
 }
 
-FindSceneIndexFn gFindCurtainMoveStepAdvanceFuncs[3] = {func_ov128_020d67c0_inline(), func_ov128_020d65f8_inline(),
-                                                        func_ov128_020d6488_inline()};
+FindSceneIndexFn gFindCurtainMoveStepAdvanceFuncs[3] = {FindScene::AdvanceCurtainToEdgeFunc(),
+                                                        FindScene::AdvanceCurtainBackToCenterFunc(),
+                                                        FindScene::AdvanceCurtainToCenterFunc()};
 
-static inline FindSceneIndexFn func_ov128_020d7a98_inline() {
+inline FindSceneIndexFn FindScene::EnterMovementByPatternFunc() {
     return &FindScene::EnterMovementByPattern;
 }
 
-static inline FindSceneIndexFn func_ov128_020d65f8_inline() {
+inline FindSceneIndexFn FindScene::AdvanceCurtainBackToCenterFunc() {
     return &FindScene::AdvanceCurtainBackToCenter;
 }
 
-static inline FindSceneIndexFn func_ov128_020d693c_inline() {
+inline FindSceneIndexFn FindScene::StartCurtainSlideFunc() {
     return &FindScene::StartCurtainSlide;
 }
 
-FindSceneIndexFn gFindWindowStateAdvanceFuncs[3] = {func_ov128_020d5e14_inline2(), func_ov128_020d5da8_inline(),
-                                                    func_ov128_020d5d04_inline()};
+FindSceneIndexFn gFindWindowStateAdvanceFuncs[3] = {
+    FindScene::EnableCircleWindowFunc(), FindScene::GrowCircleWindowFunc(), FindScene::DisableCircleWindowFunc()};

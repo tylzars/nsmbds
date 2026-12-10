@@ -6,6 +6,10 @@
 class Process;
 
 class CatcherScene;
+class GridScene;
+
+typedef void (GridScene::*GridSceneIndexFn)(s32);
+typedef void (GridScene::*GridSceneVoidNoArgFn)();
 
 extern const u8 gShotGroundImages[];
 extern void *gParticleEntries[];
@@ -131,6 +135,33 @@ public:
     virtual s32 AdvanceOnExecute();
     virtual s32 DrawObject();
     virtual void ResetForStartCode(s32 isReset);
+    static GridSceneVoidNoArgFn AdvanceSlideOutStateFunc();
+    static GridSceneVoidNoArgFn NopTouchCounterStepHandlerFunc();
+    static GridSceneVoidNoArgFn StartTouchCounterSlideInFunc();
+    static GridSceneVoidNoArgFn AdvanceUndoStateFunc();
+    static GridSceneVoidNoArgFn AdvanceTouchCounterStateFunc();
+    static GridSceneIndexFn AdvanceCellNoneStateFunc();
+    static GridSceneVoidNoArgFn AdvanceTouchCounterSlideInFunc();
+    static GridSceneVoidNoArgFn AdvanceTouchCounterHoldFunc();
+    static GridSceneVoidNoArgFn StartTouchCounterAndEnterNextStateFunc();
+    static GridSceneVoidNoArgFn AdvanceNextScrambleTouchFunc();
+    static GridSceneVoidNoArgFn AdvanceResultStateFunc();
+    static GridSceneVoidNoArgFn AdvanceToggleAllCellsFunc();
+    static GridSceneVoidNoArgFn AdvanceMismatchThenEnterUndoStateFunc();
+    static GridSceneVoidNoArgFn AdvanceSolutionStateFunc();
+    static GridSceneVoidNoArgFn AdvanceRebuildScrambledCellsFunc();
+    static GridSceneVoidNoArgFn AdvanceMarkerLowerFunc();
+    static GridSceneIndexFn NopOffsetStepHandlerFunc();
+    static GridSceneVoidNoArgFn NopMarkerStepHandlerFunc();
+    static GridSceneVoidNoArgFn AdvanceMarkerRiseFunc();
+    static GridSceneVoidNoArgFn StartSolutionOnButtonTouchFunc();
+    static GridSceneIndexFn AdvanceSmallOffsetStepThenFinishFunc();
+    static GridSceneVoidNoArgFn AdvanceTouchStateFunc();
+    static GridSceneIndexFn AdvanceLargeOffsetStepFunc();
+    static GridSceneIndexFn AdvanceCellSlideFunc();
+    static GridSceneIndexFn AdvanceCellFlipFunc();
+    static GridSceneIndexFn AdvanceCellBlinkFunc();
+    static GridSceneVoidNoArgFn AdvanceTouchCounterSlideOutFunc();
 
     /* 2520 */ s32 mTouchCounterPosX;
     /* 2524 */ s32 mTouchCounterPosY;

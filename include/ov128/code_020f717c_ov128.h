@@ -3,6 +3,7 @@
 #include "types.h"
 #include "ov128/unk_types.h"
 #include "ov127/code_020a4f6c_ov127.h"
+#include "ov128/code_020f8fb8_ov128.h"
 
 class Process;
 
@@ -157,6 +158,23 @@ public:
     void AdvanceFollowerBurst(s32 playerIndex, s32 followerIndex);
     void AdvanceFollowers(s32 playerIndex);
     void SetupFollowersAndFlyImageSequence();
+    static Unk020f7968Fn AdvanceRiseThenStandAtTopFunc();
+    static Unk020f7968FnB AdvanceCountdownThenStartRunFunc();
+    static Unk020f7968FnB EnterEndStateOrAdvanceRunFunc();
+    static Unk020f7968Fn AdvanceOrbitFunc();
+    static Unk020f8fb8Fn EnterFollowStateAtPlayerFunc();
+    static Unk020f8fb8Fn AdvanceMicStateStepsFunc();
+    static Unk020f7968Fn AdvanceTimerThenEnterMoveStateFunc();
+    static Unk020f7968Fn EnterFlyStateAfterCountdownFunc();
+    static Unk020f7968Fn AdvanceMoveToSideEdgeFunc();
+    static Unk020f7968Fn AdvanceTimerThenSetCrashEndImagesFunc();
+    static Unk020f7968Fn AdvanceMicFlyUntilTopFunc();
+    static Unk020f7968Fn AdvanceTimerFlippingDirectionFunc();
+    static Unk020f7968FnB StartCountdownAndMarkerFunc();
+    static Unk020f8fb8Fn EnterMicStateOrAdvanceOffsetsFunc();
+    static Unk020f7968Fn AdvanceFallUntilGroundFunc();
+    static Unk020f7968FnB AdvanceCounterThenFinishRunFunc();
+    static Unk020f7968Fn EnterFlyStateWhenHurtImagesEndFunc();
     s32 ComputeFollowerTargetOffsetY(s32 playerIndex, s32 followerIndex);
     s32 ComputeFollowerTargetOffsetX(s32 playerIndex, s32 followerIndex);
     void StartFallIfOneFollowerLive(s32 playerIndex);

@@ -1620,161 +1620,141 @@ void *gCellEntries[6] = {gCellZeroEntries.mStillEntries,      gCellZeroEntries.m
                          gCellZeroEntries.mThirdFrameEntries, gCellOneEntries.mStillEntries,
                          gCellOneEntries.mSecondFrameEntries, gCellOneEntries.mThirdFrameEntries};
 
-static inline GridSceneVoidNoArgFn func_ov128_020e8510_inline();
-static inline GridSceneVoidNoArgFn func_ov128_020e6b64_inline();
-static inline GridSceneVoidNoArgFn func_ov128_020e6cd8_inline();
-static inline GridSceneVoidNoArgFn func_ov128_020e8840_inline();
-static inline GridSceneVoidNoArgFn func_ov128_020e8a1c_inline();
-static inline GridSceneIndexFn func_ov128_020e84fc_inline();
-static inline GridSceneVoidNoArgFn func_ov128_020e6c6c_inline();
-static inline GridSceneVoidNoArgFn func_ov128_020e6c24_inline();
-static inline GridSceneVoidNoArgFn func_ov128_020e8a90_inline();
-static inline GridSceneVoidNoArgFn func_ov128_020e6e0c_inline();
-static inline GridSceneVoidNoArgFn func_ov128_020e85d8_inline();
-static inline GridSceneVoidNoArgFn func_ov128_020e7220_inline();
-static inline GridSceneVoidNoArgFn func_ov128_020e88d0_inline();
-static inline GridSceneVoidNoArgFn func_ov128_020e87bc_inline();
-static inline GridSceneVoidNoArgFn func_ov128_020e6fa8_inline();
-static inline GridSceneVoidNoArgFn func_ov128_020e68b8_inline();
-static inline GridSceneIndexFn func_ov128_020e67d8_inline();
-static inline GridSceneVoidNoArgFn func_ov128_020e68b4_inline();
-static inline GridSceneVoidNoArgFn func_ov128_020e68f8_inline();
-static inline GridSceneVoidNoArgFn func_ov128_020e72bc_inline();
-static inline GridSceneIndexFn func_ov128_020e664c_inline();
-static inline GridSceneVoidNoArgFn func_ov128_020e8980_inline();
-static inline GridSceneIndexFn func_ov128_020e672c_inline();
-static inline GridSceneIndexFn func_ov128_020e82a0_inline();
-static inline GridSceneIndexFn func_ov128_020e8420_inline();
-static inline GridSceneIndexFn func_ov128_020e8388_inline();
-static inline GridSceneVoidNoArgFn func_ov128_020e6b68_inline();
+GridSceneVoidNoArgFn gGridStateAdvanceFuncs[8] = {GridScene::StartTouchCounterAndEnterNextStateFunc(),
+                                                  GridScene::AdvanceTouchCounterStateFunc(),
+                                                  GridScene::AdvanceTouchStateFunc(),
+                                                  GridScene::AdvanceMismatchThenEnterUndoStateFunc(),
+                                                  GridScene::AdvanceUndoStateFunc(),
+                                                  GridScene::AdvanceSolutionStateFunc(),
+                                                  GridScene::AdvanceResultStateFunc(),
+                                                  GridScene::AdvanceSlideOutStateFunc()};
 
-GridSceneVoidNoArgFn gGridStateAdvanceFuncs[8] = {func_ov128_020e8a90_inline(), func_ov128_020e8a1c_inline(),
-                                                  func_ov128_020e8980_inline(), func_ov128_020e88d0_inline(),
-                                                  func_ov128_020e8840_inline(), func_ov128_020e87bc_inline(),
-                                                  func_ov128_020e85d8_inline(), func_ov128_020e8510_inline()};
+GridSceneIndexFn gGridCellStateAdvanceFuncs[4] = {GridScene::AdvanceCellNoneStateFunc(),
+                                                  GridScene::AdvanceCellFlipFunc(), GridScene::AdvanceCellBlinkFunc(),
+                                                  GridScene::AdvanceCellSlideFunc()};
 
-GridSceneIndexFn gGridCellStateAdvanceFuncs[4] = {func_ov128_020e84fc_inline(), func_ov128_020e8420_inline(),
-                                                  func_ov128_020e8388_inline(), func_ov128_020e82a0_inline()};
+GridSceneVoidNoArgFn gGridSolutionStepAdvanceFuncs[4] = {
+    GridScene::StartSolutionOnButtonTouchFunc(), GridScene::AdvanceToggleAllCellsFunc(),
+    GridScene::AdvanceRebuildScrambledCellsFunc(), GridScene::AdvanceNextScrambleTouchFunc()};
 
-GridSceneVoidNoArgFn gGridSolutionStepAdvanceFuncs[4] = {func_ov128_020e72bc_inline(), func_ov128_020e7220_inline(),
-                                                         func_ov128_020e6fa8_inline(), func_ov128_020e6e0c_inline()};
+GridSceneVoidNoArgFn gGridTouchCounterStepAdvanceFuncs[5] = {
+    GridScene::StartTouchCounterSlideInFunc(), GridScene::AdvanceTouchCounterSlideInFunc(),
+    GridScene::AdvanceTouchCounterHoldFunc(), GridScene::AdvanceTouchCounterSlideOutFunc(),
+    GridScene::NopTouchCounterStepHandlerFunc()};
 
-GridSceneVoidNoArgFn gGridTouchCounterStepAdvanceFuncs[5] = {func_ov128_020e6cd8_inline(), func_ov128_020e6c6c_inline(),
-                                                             func_ov128_020e6c24_inline(), func_ov128_020e6b68_inline(),
-                                                             func_ov128_020e6b64_inline()};
+GridSceneVoidNoArgFn gGridMarkerStepAdvanceFuncs[3] = {
+    GridScene::AdvanceMarkerRiseFunc(), GridScene::AdvanceMarkerLowerFunc(), GridScene::NopMarkerStepHandlerFunc()};
 
-GridSceneVoidNoArgFn gGridMarkerStepAdvanceFuncs[3] = {func_ov128_020e68f8_inline(), func_ov128_020e68b8_inline(),
-                                                       func_ov128_020e68b4_inline()};
+GridSceneIndexFn gGridOffsetStepAdvanceFuncs[3] = {GridScene::NopOffsetStepHandlerFunc(),
+                                                   GridScene::AdvanceLargeOffsetStepFunc(),
+                                                   GridScene::AdvanceSmallOffsetStepThenFinishFunc()};
 
-GridSceneIndexFn gGridOffsetStepAdvanceFuncs[3] = {func_ov128_020e67d8_inline(), func_ov128_020e672c_inline(),
-                                                   func_ov128_020e664c_inline()};
-
-static inline GridSceneVoidNoArgFn func_ov128_020e8510_inline() {
+inline GridSceneVoidNoArgFn GridScene::AdvanceSlideOutStateFunc() {
     return &GridScene::AdvanceSlideOutState;
 }
 
-static inline GridSceneVoidNoArgFn func_ov128_020e6b64_inline() {
+inline GridSceneVoidNoArgFn GridScene::NopTouchCounterStepHandlerFunc() {
     return &GridScene::NopTouchCounterStepHandler;
 }
 
-static inline GridSceneVoidNoArgFn func_ov128_020e6cd8_inline() {
+inline GridSceneVoidNoArgFn GridScene::StartTouchCounterSlideInFunc() {
     return &GridScene::StartTouchCounterSlideIn;
 }
 
-static inline GridSceneVoidNoArgFn func_ov128_020e8840_inline() {
+inline GridSceneVoidNoArgFn GridScene::AdvanceUndoStateFunc() {
     return &GridScene::AdvanceUndoState;
 }
 
-static inline GridSceneVoidNoArgFn func_ov128_020e8a1c_inline() {
+inline GridSceneVoidNoArgFn GridScene::AdvanceTouchCounterStateFunc() {
     return &GridScene::AdvanceTouchCounterState;
 }
 
-static inline GridSceneIndexFn func_ov128_020e84fc_inline() {
+inline GridSceneIndexFn GridScene::AdvanceCellNoneStateFunc() {
     return &GridScene::AdvanceCellNoneState;
 }
 
-static inline GridSceneVoidNoArgFn func_ov128_020e6c6c_inline() {
+inline GridSceneVoidNoArgFn GridScene::AdvanceTouchCounterSlideInFunc() {
     return &GridScene::AdvanceTouchCounterSlideIn;
 }
 
-static inline GridSceneVoidNoArgFn func_ov128_020e6c24_inline() {
+inline GridSceneVoidNoArgFn GridScene::AdvanceTouchCounterHoldFunc() {
     return &GridScene::AdvanceTouchCounterHold;
 }
 
-static inline GridSceneVoidNoArgFn func_ov128_020e8a90_inline() {
+inline GridSceneVoidNoArgFn GridScene::StartTouchCounterAndEnterNextStateFunc() {
     return &GridScene::StartTouchCounterAndEnterNextState;
 }
 
-static inline GridSceneVoidNoArgFn func_ov128_020e6e0c_inline() {
+inline GridSceneVoidNoArgFn GridScene::AdvanceNextScrambleTouchFunc() {
     return &GridScene::AdvanceNextScrambleTouch;
 }
 
 s32 data_ov128_020fff6c[2] = {0x1e, 0x2f};
-static inline GridSceneVoidNoArgFn func_ov128_020e85d8_inline() {
+inline GridSceneVoidNoArgFn GridScene::AdvanceResultStateFunc() {
     return &GridScene::AdvanceResultState;
 }
 
-static inline GridSceneVoidNoArgFn func_ov128_020e7220_inline() {
+inline GridSceneVoidNoArgFn GridScene::AdvanceToggleAllCellsFunc() {
     return &GridScene::AdvanceToggleAllCells;
 }
 
-static inline GridSceneVoidNoArgFn func_ov128_020e88d0_inline() {
+inline GridSceneVoidNoArgFn GridScene::AdvanceMismatchThenEnterUndoStateFunc() {
     return &GridScene::AdvanceMismatchThenEnterUndoState;
 }
 
-static inline GridSceneVoidNoArgFn func_ov128_020e87bc_inline() {
+inline GridSceneVoidNoArgFn GridScene::AdvanceSolutionStateFunc() {
     return &GridScene::AdvanceSolutionState;
 }
 
-static inline GridSceneVoidNoArgFn func_ov128_020e6fa8_inline() {
+inline GridSceneVoidNoArgFn GridScene::AdvanceRebuildScrambledCellsFunc() {
     return &GridScene::AdvanceRebuildScrambledCells;
 }
 
-static inline GridSceneVoidNoArgFn func_ov128_020e68b8_inline() {
+inline GridSceneVoidNoArgFn GridScene::AdvanceMarkerLowerFunc() {
     return &GridScene::AdvanceMarkerLower;
 }
 
-static inline GridSceneIndexFn func_ov128_020e67d8_inline() {
+inline GridSceneIndexFn GridScene::NopOffsetStepHandlerFunc() {
     return &GridScene::NopOffsetStepHandler;
 }
 
-static inline GridSceneVoidNoArgFn func_ov128_020e68b4_inline() {
+inline GridSceneVoidNoArgFn GridScene::NopMarkerStepHandlerFunc() {
     return &GridScene::NopMarkerStepHandler;
 }
 
-static inline GridSceneVoidNoArgFn func_ov128_020e68f8_inline() {
+inline GridSceneVoidNoArgFn GridScene::AdvanceMarkerRiseFunc() {
     return &GridScene::AdvanceMarkerRise;
 }
 
-static inline GridSceneVoidNoArgFn func_ov128_020e72bc_inline() {
+inline GridSceneVoidNoArgFn GridScene::StartSolutionOnButtonTouchFunc() {
     return &GridScene::StartSolutionOnButtonTouch;
 }
 
-static inline GridSceneIndexFn func_ov128_020e664c_inline() {
+inline GridSceneIndexFn GridScene::AdvanceSmallOffsetStepThenFinishFunc() {
     return &GridScene::AdvanceSmallOffsetStepThenFinish;
 }
 
 u16 gGridParticleEntry7[4] = {252, 508, 8345, 65535};
-static inline GridSceneVoidNoArgFn func_ov128_020e8980_inline() {
+inline GridSceneVoidNoArgFn GridScene::AdvanceTouchStateFunc() {
     return &GridScene::AdvanceTouchState;
 }
 
-static inline GridSceneIndexFn func_ov128_020e672c_inline() {
+inline GridSceneIndexFn GridScene::AdvanceLargeOffsetStepFunc() {
     return &GridScene::AdvanceLargeOffsetStep;
 }
 
-static inline GridSceneIndexFn func_ov128_020e82a0_inline() {
+inline GridSceneIndexFn GridScene::AdvanceCellSlideFunc() {
     return &GridScene::AdvanceCellSlide;
 }
 
-static inline GridSceneIndexFn func_ov128_020e8420_inline() {
+inline GridSceneIndexFn GridScene::AdvanceCellFlipFunc() {
     return &GridScene::AdvanceCellFlip;
 }
 
-static inline GridSceneIndexFn func_ov128_020e8388_inline() {
+inline GridSceneIndexFn GridScene::AdvanceCellBlinkFunc() {
     return &GridScene::AdvanceCellBlink;
 }
 
-static inline GridSceneVoidNoArgFn func_ov128_020e6b68_inline() {
+inline GridSceneVoidNoArgFn GridScene::AdvanceTouchCounterSlideOutFunc() {
     return &GridScene::AdvanceTouchCounterSlideOut;
 }

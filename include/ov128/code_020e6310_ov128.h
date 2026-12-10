@@ -2,12 +2,9 @@
 
 #include "types.h"
 #include "ov127/data_ov127.h"
+#include "ov128/code_020e4e88_ov128.h"
 
 struct OamSourceEntry;
-class GridScene;
-
-typedef void (GridScene::*GridSceneIndexFn)(s32);
-typedef void (GridScene::*GridSceneVoidNoArgFn)();
 
 extern const s32 gSmallStepOffsets[];
 extern const s32 gLargeStepOffsets[];

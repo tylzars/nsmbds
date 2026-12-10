@@ -1566,83 +1566,78 @@ void UnkStruct_020f7968::AdvanceMicPrompt() {
     }
 }
 
-static inline Unk020f7968Fn func_ov128_020fa0d0_inline();
-static inline Unk020f7968Fn func_ov128_020f9da8_inline();
-static inline Unk020f7968Fn func_ov128_020f9fd8_inline();
-static inline Unk020f7968FnB func_ov128_020fa964_inline();
-static inline Unk020f8fb8Fn func_ov128_020f8fb8_inline();
-static inline Unk020f7968Fn func_ov128_020f9e04_inline();
-static inline Unk020f7968FnB func_ov128_020fa800_inline();
-static inline Unk020f7968Fn func_ov128_020f9ec8_inline();
-
-static inline Unk020f7968Fn func_ov128_020f9f3c_inline() {
+inline Unk020f7968Fn UnkStruct_020f7968::AdvanceRiseThenStandAtTopFunc() {
     return &UnkStruct_020f7968::AdvanceRiseThenStandAtTop;
 }
 
 u8 gPlayerSequenceImageCounts[8] = {4, 3, 9, 4, 4, 8, 4, 7};
-static inline Unk020f7968FnB func_ov128_020fa8ec_inline() {
+inline Unk020f7968FnB UnkStruct_020f7968::AdvanceCountdownThenStartRunFunc() {
     return &UnkStruct_020f7968::AdvanceCountdownThenStartRun;
 }
 
-static inline Unk020f7968FnB func_ov128_020fa890_inline() {
+inline Unk020f7968FnB UnkStruct_020f7968::EnterEndStateOrAdvanceRunFunc() {
     return &UnkStruct_020f7968::EnterEndStateOrAdvanceRun;
 }
 
-Unk020f7968FnB gClimbStateAdvanceFuncs[4] = {func_ov128_020fa964_inline(), func_ov128_020fa8ec_inline(),
-                                             func_ov128_020fa890_inline(), func_ov128_020fa800_inline()};
+Unk020f7968FnB gClimbStateAdvanceFuncs[4] = {
+    UnkStruct_020f7968::StartCountdownAndMarkerFunc(), UnkStruct_020f7968::AdvanceCountdownThenStartRunFunc(),
+    UnkStruct_020f7968::EnterEndStateOrAdvanceRunFunc(), UnkStruct_020f7968::AdvanceCounterThenFinishRunFunc()};
 
-static inline Unk020f7968Fn func_ov128_020f8078_inline() {
+inline Unk020f7968Fn UnkStruct_020f7968::AdvanceOrbitFunc() {
     return &UnkStruct_020f7968::AdvanceOrbit;
 }
 
 u8 gTopImageFrameCounts[8] = {6, 1, 2, 5, 13, 2, 4, 8};
 u8 gCrashImages[8] = {11, 12, 13, 14, 15, 16, 15, 0};
 u8 gCrashImageFrameCounts[8] = {2, 4, 6, 6, 4, 4, 120, 0};
-static inline Unk020f8fb8Fn func_ov128_020f9390_inline() {
+inline Unk020f8fb8Fn UnkStruct_020f7968::EnterFollowStateAtPlayerFunc() {
     return &UnkStruct_020f7968::EnterFollowStateAtPlayer;
 }
 
-static inline Unk020f8fb8Fn func_ov128_020f8a5c_inline() {
+inline Unk020f8fb8Fn UnkStruct_020f7968::AdvanceMicStateStepsFunc() {
     return &UnkStruct_020f7968::AdvanceMicStateSteps;
 }
 
-Unk020f7968Fn gPlayerStateAdvanceFuncs[6] = {func_ov128_020fa0d0_inline(), func_ov128_020f9fd8_inline(),
-                                             func_ov128_020f9f3c_inline(), func_ov128_020f9ec8_inline(),
-                                             func_ov128_020f9e04_inline(), func_ov128_020f9da8_inline()};
+Unk020f7968Fn gPlayerStateAdvanceFuncs[6] = {
+    UnkStruct_020f7968::EnterFlyStateAfterCountdownFunc(), UnkStruct_020f7968::AdvanceMicFlyUntilTopFunc(),
+    UnkStruct_020f7968::AdvanceRiseThenStandAtTopFunc(),   UnkStruct_020f7968::EnterFlyStateWhenHurtImagesEndFunc(),
+    UnkStruct_020f7968::AdvanceFallUntilGroundFunc(),      UnkStruct_020f7968::AdvanceTimerThenSetCrashEndImagesFunc()};
 
-static inline Unk020f7968Fn func_ov128_020f83b8_inline() {
+inline Unk020f7968Fn UnkStruct_020f7968::AdvanceTimerThenEnterMoveStateFunc() {
     return &UnkStruct_020f7968::AdvanceTimerThenEnterMoveState;
 }
 
-static inline Unk020f7968Fn func_ov128_020fa0d0_inline() {
+inline Unk020f7968Fn UnkStruct_020f7968::EnterFlyStateAfterCountdownFunc() {
     return &UnkStruct_020f7968::EnterFlyStateAfterCountdown;
 }
 
-static inline Unk020f7968Fn func_ov128_020f8204_inline() {
+inline Unk020f7968Fn UnkStruct_020f7968::AdvanceMoveToSideEdgeFunc() {
     return &UnkStruct_020f7968::AdvanceMoveToSideEdge;
 }
 
-Unk020f8fb8Fn gFollowerStateAdvanceFuncs[3] = {func_ov128_020f9390_inline(), func_ov128_020f8fb8_inline(),
-                                               func_ov128_020f8a5c_inline()};
+Unk020f8fb8Fn gFollowerStateAdvanceFuncs[3] = {UnkStruct_020f7968::EnterFollowStateAtPlayerFunc(),
+                                               UnkStruct_020f7968::EnterMicStateOrAdvanceOffsetsFunc(),
+                                               UnkStruct_020f7968::AdvanceMicStateStepsFunc()};
 
-static inline Unk020f7968Fn func_ov128_020f9da8_inline() {
+inline Unk020f7968Fn UnkStruct_020f7968::AdvanceTimerThenSetCrashEndImagesFunc() {
     return &UnkStruct_020f7968::AdvanceTimerThenSetCrashEndImages;
 }
 
-static inline Unk020f7968Fn func_ov128_020f9fd8_inline() {
+inline Unk020f7968Fn UnkStruct_020f7968::AdvanceMicFlyUntilTopFunc() {
     return &UnkStruct_020f7968::AdvanceMicFlyUntilTop;
 }
 
-static inline Unk020f7968Fn func_ov128_020f8174_inline() {
+inline Unk020f7968Fn UnkStruct_020f7968::AdvanceTimerFlippingDirectionFunc() {
     return &UnkStruct_020f7968::AdvanceTimerFlippingDirection;
 }
 
-static inline Unk020f7968FnB func_ov128_020fa964_inline() {
+inline Unk020f7968FnB UnkStruct_020f7968::StartCountdownAndMarkerFunc() {
     return &UnkStruct_020f7968::StartCountdownAndMarker;
 }
 
-Unk020f7968Fn gObstacleStateAdvanceFuncs[4] = {func_ov128_020f83b8_inline(), func_ov128_020f8204_inline(),
-                                               func_ov128_020f8174_inline(), func_ov128_020f8078_inline()};
+Unk020f7968Fn gObstacleStateAdvanceFuncs[4] = {
+    UnkStruct_020f7968::AdvanceTimerThenEnterMoveStateFunc(), UnkStruct_020f7968::AdvanceMoveToSideEdgeFunc(),
+    UnkStruct_020f7968::AdvanceTimerFlippingDirectionFunc(), UnkStruct_020f7968::AdvanceOrbitFunc()};
 
 u8 gFallImageFrameCounts[4] = {4, 4, 5, 5};
 u8 gNeverSelectedSequenceFrameCounts[4] = {9, 6, 4, 120};
@@ -1654,19 +1649,19 @@ u8 gStartImageFrameCounts[4] = {12, 12, 12, 12};
 u8 gFlyImages[4] = {3, 4, 5, 0};
 u8 gCrashEndImages[4] = {17, 15, 17, 15};
 u8 gCrashEndImageFrameCounts[4] = {200, 8, 10, 8};
-static inline Unk020f8fb8Fn func_ov128_020f8fb8_inline() {
+inline Unk020f8fb8Fn UnkStruct_020f7968::EnterMicStateOrAdvanceOffsetsFunc() {
     return &UnkStruct_020f7968::EnterMicStateOrAdvanceOffsets;
 }
 
-static inline Unk020f7968Fn func_ov128_020f9e04_inline() {
+inline Unk020f7968Fn UnkStruct_020f7968::AdvanceFallUntilGroundFunc() {
     return &UnkStruct_020f7968::AdvanceFallUntilGround;
 }
 
-static inline Unk020f7968FnB func_ov128_020fa800_inline() {
+inline Unk020f7968FnB UnkStruct_020f7968::AdvanceCounterThenFinishRunFunc() {
     return &UnkStruct_020f7968::AdvanceCounterThenFinishRun;
 }
 
-static inline Unk020f7968Fn func_ov128_020f9ec8_inline() {
+inline Unk020f7968Fn UnkStruct_020f7968::EnterFlyStateWhenHurtImagesEndFunc() {
     return &UnkStruct_020f7968::EnterFlyStateWhenHurtImagesEnd;
 }
 

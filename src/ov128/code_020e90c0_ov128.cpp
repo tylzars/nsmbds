@@ -43,18 +43,7 @@ const s32 gRoamerCountByPattern[15] = {1, 2, 3, 2, 3, 4, 3, 5, 4, 2, 5, 4, 6, 4,
 const s32 gRoamerSpeedKindByPattern[15] = {1, 1, 1, 3, 3, 1, 5, 1, 2, 6, 3, 4, 1, 5, 8};
 const s32 gRoamerStartKindByPattern[15] = {0, 0, 2, 0, 0, 2, 0, 2, 0, 0, 2, 0, 2, 0, 0};
 
-static inline RoamerTrapSceneVoidNoArgFn func_ov128_020ec258_inline();
-static inline RoamerTrapSceneVoidNoArgFn func_ov128_020ec054_inline();
-static inline RoamerTrapSceneVoidNoArgFn func_ov128_020ec238_inline();
-static inline RoamerTrapSceneVoidNoArgFn func_ov128_020ec1ac_inline();
-static inline RoamerTrapSceneIndexFn func_ov128_020eb82c_inline();
-static inline RoamerTrapSceneIndexFn func_ov128_020eb0dc_inline();
-static inline RoamerTrapSceneVoidNoArgFn func_ov128_020ebf58_inline();
-static inline RoamerTrapSceneIndexFn func_ov128_020e9d44_inline();
-static inline RoamerTrapSceneIndexFn func_ov128_020eb7b0_inline();
-static inline RoamerTrapSceneIndexFn func_ov128_020e9f6c_inline();
-
-static inline RoamerTrapSceneIndexFn func_ov128_020e9c98_inline() {
+inline RoamerTrapSceneIndexFn RoamerTrapScene::AdvanceTimerThenEndIntroFunc() {
     return &RoamerTrapScene::AdvanceTimerThenEndIntro;
 }
 
@@ -1587,125 +1576,133 @@ void RoamerTrapScene::EnterDasherEndPose() {
     mIsCountdownShown = 0;
 }
 
-static inline RoamerTrapSceneIndexFn func_ov128_020e93a4_inline() {
+inline RoamerTrapSceneIndexFn RoamerTrapScene::AdvanceRunOutThenEnterStopFunc() {
     return &RoamerTrapScene::AdvanceRunOutThenEnterStop;
 }
 
-static inline RoamerTrapSceneIndexFn func_ov128_020eb49c_inline() {
+inline RoamerTrapSceneIndexFn RoamerTrapScene::AdvanceFadeThenEnterMoveAndTrapFunc() {
     return &RoamerTrapScene::AdvanceFadeThenEnterMoveAndTrap;
 }
 
-static inline RoamerTrapSceneIndexFn func_ov128_020eb420_inline() {
+inline RoamerTrapSceneIndexFn RoamerTrapScene::AdvanceMoveReverseAndTrapFunc() {
     return &RoamerTrapScene::AdvanceMoveReverseAndTrap;
 }
 
-static inline RoamerTrapSceneIndexFn func_ov128_020eb354_inline() {
+inline RoamerTrapSceneIndexFn RoamerTrapScene::AdvanceMoveAndTrapUntilTimerFunc() {
     return &RoamerTrapScene::AdvanceMoveAndTrapUntilTimer;
 }
 
-static inline RoamerTrapSceneIndexFn func_ov128_020eb2d4_inline() {
+inline RoamerTrapSceneIndexFn RoamerTrapScene::AdvanceTimerThenAddBurstAndRemoveFunc() {
     return &RoamerTrapScene::AdvanceTimerThenAddBurstAndRemove;
 }
 
-RoamerTrapSceneVoidNoArgFn gRoundStateAdvanceFuncs[5] = {func_ov128_020ec258_inline(), func_ov128_020ec238_inline(),
-                                                         func_ov128_020ec1ac_inline(), func_ov128_020ec054_inline(),
-                                                         func_ov128_020ebf58_inline()};
+RoamerTrapSceneVoidNoArgFn gRoundStateAdvanceFuncs[5] = {
+    RoamerTrapScene::AdvanceStartThenEnterIntroFunc(), RoamerTrapScene::AdvanceIntroFunc(),
+    RoamerTrapScene::AdvanceDrawingAndCountdownFunc(), RoamerTrapScene::AdvanceNumberingThenEnterResultFunc(),
+    RoamerTrapScene::AdvanceResultTimerThenChangeTallyFunc()};
 
-static inline RoamerTrapSceneIndexFn func_ov128_020eae98_inline() {
+inline RoamerTrapSceneIndexFn RoamerTrapScene::AdvanceTimerThenReverseAndFadeFunc() {
     return &RoamerTrapScene::AdvanceTimerThenReverseAndFade;
 }
 
-static inline RoamerTrapSceneVoidNoArgFn func_ov128_020ec258_inline() {
+inline RoamerTrapSceneVoidNoArgFn RoamerTrapScene::AdvanceStartThenEnterIntroFunc() {
     return &RoamerTrapScene::AdvanceStartThenEnterIntro;
 }
 
-static inline RoamerTrapSceneIndexFn func_ov128_020e96ac_inline() {
+inline RoamerTrapSceneIndexFn RoamerTrapScene::AdvanceRunLeftFunc() {
     return &RoamerTrapScene::AdvanceRunLeft;
 }
 
-static inline RoamerTrapSceneIndexFn func_ov128_020ea0c8_inline() {
+inline RoamerTrapSceneIndexFn RoamerTrapScene::AdvanceStartThenEnterMoveInFunc() {
     return &RoamerTrapScene::AdvanceStartThenEnterMoveIn;
 }
 
-static inline RoamerTrapSceneVoidNoArgFn func_ov128_020ec054_inline() {
+inline RoamerTrapSceneVoidNoArgFn RoamerTrapScene::AdvanceNumberingThenEnterResultFunc() {
     return &RoamerTrapScene::AdvanceNumberingThenEnterResult;
 }
 
-static inline RoamerTrapSceneIndexFn func_ov128_020e9ed0_inline() {
+inline RoamerTrapSceneIndexFn RoamerTrapScene::AdvanceStandThenEnterLowerFunc() {
     return &RoamerTrapScene::AdvanceStandThenEnterLower;
 }
 
-static inline RoamerTrapSceneVoidNoArgFn func_ov128_020ec238_inline() {
+inline RoamerTrapSceneVoidNoArgFn RoamerTrapScene::AdvanceIntroFunc() {
     return &RoamerTrapScene::AdvanceIntro;
 }
 
-static inline RoamerTrapSceneIndexFn func_ov128_020e9344_inline() {
+inline RoamerTrapSceneIndexFn RoamerTrapScene::NopDasherStateAdvanceFunc() {
     return &RoamerTrapScene::func_ov128_020e9344;
 }
 
-RoamerTrapSceneIndexFn gRoamerStateAdvanceFuncs[8] = {func_ov128_020eb82c_inline(), func_ov128_020eb7b0_inline(),
-                                                      func_ov128_020eb49c_inline(), func_ov128_020eb420_inline(),
-                                                      func_ov128_020eb354_inline(), func_ov128_020eb2d4_inline(),
-                                                      func_ov128_020eb0dc_inline(), func_ov128_020eae98_inline()};
+RoamerTrapSceneIndexFn gRoamerStateAdvanceFuncs[8] = {
+    RoamerTrapScene::AdvanceSetupThenEnterMoveFunc(),        RoamerTrapScene::AdvanceMoveUntilIntroEndsFunc(),
+    RoamerTrapScene::AdvanceFadeThenEnterMoveAndTrapFunc(),  RoamerTrapScene::AdvanceMoveReverseAndTrapFunc(),
+    RoamerTrapScene::AdvanceMoveAndTrapUntilTimerFunc(),     RoamerTrapScene::AdvanceTimerThenAddBurstAndRemoveFunc(),
+    RoamerTrapScene::AdvanceFadeThenEnterReverseTimerFunc(), RoamerTrapScene::AdvanceTimerThenReverseAndFadeFunc()};
 
-static inline RoamerTrapSceneVoidNoArgFn func_ov128_020ec1ac_inline() {
+inline RoamerTrapSceneVoidNoArgFn RoamerTrapScene::AdvanceDrawingAndCountdownFunc() {
     return &RoamerTrapScene::AdvanceDrawingAndCountdown;
 }
 
-static inline RoamerTrapSceneIndexFn func_ov128_020eb82c_inline() {
+inline RoamerTrapSceneIndexFn RoamerTrapScene::AdvanceSetupThenEnterMoveFunc() {
     return &RoamerTrapScene::AdvanceSetupThenEnterMove;
 }
 
-static inline RoamerTrapSceneIndexFn func_ov128_020e9348_inline() {
+inline RoamerTrapSceneIndexFn RoamerTrapScene::AdvanceStopAndLoadImagesFunc() {
     return &RoamerTrapScene::AdvanceStopAndLoadImages;
 }
 
-static inline RoamerTrapSceneIndexFn func_ov128_020e9960_inline() {
+inline RoamerTrapSceneIndexFn RoamerTrapScene::AdvanceRiseThenEnterTimerFunc() {
     return &RoamerTrapScene::AdvanceRiseThenEnterTimer;
 }
 
-static inline RoamerTrapSceneIndexFn func_ov128_020eb0dc_inline() {
+inline RoamerTrapSceneIndexFn RoamerTrapScene::AdvanceFadeThenEnterReverseTimerFunc() {
     return &RoamerTrapScene::AdvanceFadeThenEnterReverseTimer;
 }
 
-RoamerTrapSceneIndexFn gIntroActorStateAdvanceFuncs[5] = {func_ov128_020ea0c8_inline(), func_ov128_020e9f6c_inline(),
-                                                          func_ov128_020e9ed0_inline(), func_ov128_020e9d44_inline(),
-                                                          func_ov128_020e9c98_inline()};
+RoamerTrapSceneIndexFn gIntroActorStateAdvanceFuncs[5] = {
+    RoamerTrapScene::AdvanceStartThenEnterMoveInFunc(), RoamerTrapScene::AdvanceMoveInThenEnterPoseFunc(),
+    RoamerTrapScene::AdvanceStandThenEnterLowerFunc(), RoamerTrapScene::AdvanceLowerThenRiseFunc(),
+    RoamerTrapScene::AdvanceTimerThenEndIntroFunc()};
 
-static inline RoamerTrapSceneVoidNoArgFn func_ov128_020ebf58_inline() {
+inline RoamerTrapSceneVoidNoArgFn RoamerTrapScene::AdvanceResultTimerThenChangeTallyFunc() {
     return &RoamerTrapScene::AdvanceResultTimerThenChangeTally;
 }
 
-static inline RoamerTrapSceneIndexFn func_ov128_020e9d44_inline() {
+inline RoamerTrapSceneIndexFn RoamerTrapScene::AdvanceLowerThenRiseFunc() {
     return &RoamerTrapScene::AdvanceLowerThenRise;
 }
 
-static inline RoamerTrapSceneIndexFn func_ov128_020e94b8_inline() {
+inline RoamerTrapSceneIndexFn RoamerTrapScene::AdvanceTimerThenEnterOppositeRunFunc() {
     return &RoamerTrapScene::AdvanceTimerThenEnterOppositeRun;
 }
 
-static inline RoamerTrapSceneIndexFn func_ov128_020eb7b0_inline() {
+inline RoamerTrapSceneIndexFn RoamerTrapScene::AdvanceMoveUntilIntroEndsFunc() {
     return &RoamerTrapScene::AdvanceMoveUntilIntroEnds;
 }
 
-static inline RoamerTrapSceneIndexFn func_ov128_020e9588_inline() {
+inline RoamerTrapSceneIndexFn RoamerTrapScene::AdvanceRunRightFunc() {
     return &RoamerTrapScene::AdvanceRunRight;
 }
 
-static inline RoamerTrapSceneIndexFn func_ov128_020e91f8_inline() {
+inline RoamerTrapSceneIndexFn RoamerTrapScene::AdvanceEndPoseRiseThenImagesFunc() {
     return &RoamerTrapScene::AdvanceEndPoseRiseThenImages;
 }
 
-static inline RoamerTrapSceneIndexFn func_ov128_020e9f6c_inline() {
+inline RoamerTrapSceneIndexFn RoamerTrapScene::AdvanceMoveInThenEnterPoseFunc() {
     return &RoamerTrapScene::AdvanceMoveInThenEnterPose;
 }
 
 s32 data_ov128_02100510[2] = {0x19, 0x2f};
-static inline RoamerTrapSceneIndexFn func_ov128_020e97e8_inline() {
+inline RoamerTrapSceneIndexFn RoamerTrapScene::AdvanceTimerThenEnterRandomRunFunc() {
     return &RoamerTrapScene::AdvanceTimerThenEnterRandomRun;
 }
 
-RoamerTrapSceneIndexFn gDasherStateAdvanceFuncs[9] = {
-    func_ov128_020e9960_inline(), func_ov128_020e97e8_inline(), func_ov128_020e96ac_inline(),
-    func_ov128_020e9588_inline(), func_ov128_020e94b8_inline(), func_ov128_020e93a4_inline(),
-    func_ov128_020e9348_inline(), func_ov128_020e9344_inline(), func_ov128_020e91f8_inline()};
+RoamerTrapSceneIndexFn gDasherStateAdvanceFuncs[9] = {RoamerTrapScene::AdvanceRiseThenEnterTimerFunc(),
+                                                      RoamerTrapScene::AdvanceTimerThenEnterRandomRunFunc(),
+                                                      RoamerTrapScene::AdvanceRunLeftFunc(),
+                                                      RoamerTrapScene::AdvanceRunRightFunc(),
+                                                      RoamerTrapScene::AdvanceTimerThenEnterOppositeRunFunc(),
+                                                      RoamerTrapScene::AdvanceRunOutThenEnterStopFunc(),
+                                                      RoamerTrapScene::AdvanceStopAndLoadImagesFunc(),
+                                                      RoamerTrapScene::NopDasherStateAdvanceFunc(),
+                                                      RoamerTrapScene::AdvanceEndPoseRiseThenImagesFunc()};

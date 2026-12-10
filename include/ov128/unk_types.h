@@ -985,6 +985,7 @@ typedef struct Spinner {
 
 class DropBinScene;
 typedef void (DropBinScene::*DropBinSceneIndexFn)(s32);
+typedef void (DropBinScene::*DropBinSceneVoidNoArgFn)();
 
 class DropBinScene : public ValueTableScene {
 public:
@@ -1052,6 +1053,30 @@ public:
     void AdvanceFinishAfterTimerOrTouch();
     void AdvanceTimerThenBlankBinTiles();
     void AdvanceDropsBinsThenSetLatestValue();
+    static DropBinSceneIndexFn AdvanceBinImageAndHandleTouchFunc();
+    static DropBinSceneIndexFn AdvanceSpinnerTimerThenFallFunc();
+    static DropBinSceneIndexFn AdvanceDropIntoBinFunc();
+    static DropBinSceneIndexFn AdvanceDropSeekBinFunc();
+    static DropBinSceneIndexFn AdvanceDropTimerThenFallFunc();
+    static DropBinSceneIndexFn AdvanceSpinnerRiseFunc();
+    static DropBinSceneVoidNoArgFn AdvanceDropsBinsUntilAllTouchedFunc();
+    static DropBinSceneIndexFn ClearActorImageIndexFunc();
+    static DropBinSceneVoidNoArgFn AdvanceFinishAfterTimerOrTouchFunc();
+    static DropBinSceneIndexFn AdvanceDropRiseThenAddToAmountFunc();
+    static DropBinSceneIndexFn AdvanceActorCycleThenTimerFunc();
+    static DropBinSceneIndexFn AdvanceBinJumpFunc();
+    static DropBinSceneIndexFn ClearBinActiveFunc();
+    static DropBinSceneIndexFn AdvanceDropFallThroughRowsFunc();
+    static DropBinSceneIndexFn AdvanceActorSequenceAndUnblockFunc();
+    static DropBinSceneVoidNoArgFn AdvanceDropsBinsThenSetLatestValueFunc();
+    static DropBinSceneIndexFn NopSpinnerStateHandlerFunc();
+    static DropBinSceneVoidNoArgFn AdvanceDropsAndBinsBeforeTouchFunc();
+    static DropBinSceneIndexFn AdvanceActorSequenceThenNextStateFunc();
+    static DropBinSceneIndexFn NopDropStateHandlerFunc();
+    static DropBinSceneVoidNoArgFn AdvanceTimerThenBlankBinTilesFunc();
+    static DropBinSceneVoidNoArgFn NopHandlerFunc();
+    static DropBinSceneIndexFn AdvanceActorTimerFunc();
+    static DropBinSceneIndexFn AdvanceSpinnerFallFunc();
 
     /* 2520 */ Drop mDrops[40];
     /* 2980 */ Bin mBins[24];
@@ -1082,8 +1107,6 @@ public:
     /* 315f */ u8 mIsActorCycleBlocked;
     /* 3160 */ u8 mAreAllFilledBinsTouched;
 };
-
-typedef void (DropBinScene::*DropBinSceneVoidNoArgFn)();
 
 class Chain;
 typedef void (Chain::*ChainFn)();
