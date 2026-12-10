@@ -164,7 +164,7 @@ public:
     /* 560 */ s32 mKind;
     /* 564 */ s32 mUsesModel;
     /* 568 */ u32 mSpeedTableIndex;
-    /* 56c */ s32 mUnk_56c;
+    /* 56c */ s32 mCreationParamNibble;
     /* 570 */ s32 mIsConfinedToRect;
     /* 574 */ s32 mFirstShrinkEmitterHandle;
     /* 578 */ s32 mSecondShrinkEmitterHandle;
@@ -182,7 +182,7 @@ public:
     /* 59e */ u16 mImageIndex;
     /* 5a0 */ u16 mImageShownFrames;
     /* 5a2 */ u16 mIsRotating;
-    /* 5a4 */ u16 mUnk_5a4;
+    /* 5a4 */ u16 mIsApproachSkipped;
     /* 5a6 */ u16 mRotateTimer;
     /* 5a8 */ u16 mStopTimer;
     /* 5aa */ u8 mTargetOffsetIndex;

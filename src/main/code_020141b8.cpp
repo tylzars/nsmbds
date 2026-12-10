@@ -237,7 +237,7 @@ EntryParser::EntryParser() {
     mEntrySize = 0;
     mFileData = NULL;
     MI_CpuFill8(&mUnk_08, 0, 4);
-    MI_CpuFill8(&mUnk_14, 0, 0x20);
+    MI_CpuFill8(&mHeaderTag, 0, 0x20);
     MI_CpuFill8(&mEntryTableTag, 0, 0x14);
     MI_CpuFill8(&mEntryDataTag, 0, 0xc);
 }
@@ -269,7 +269,7 @@ void EntryParser::SetupFileData(void *fileData, s32 *entryIndexPtr) {
     MI_CpuFill8(&mUnk_08, 0, 4);
     mEntryOffset = 0;
     mEntrySize = 0;
-    MI_CpuFill8(&mUnk_14, 0, 0x20);
+    MI_CpuFill8(&mHeaderTag, 0, 0x20);
     MI_CpuFill8(&mEntryTableTag, 0, 0x14);
     MI_CpuFill8(&mEntryDataTag, 0, 0xc);
     mFileData = (u8 *) fileData;
@@ -278,17 +278,17 @@ void EntryParser::SetupFileData(void *fileData, s32 *entryIndexPtr) {
 bool EntryParser::TryReadHeader() {
     BOOL a, b, c;
 
-    MI_CpuCopy8(mFileData, &mUnk_14, 0x20);
-    mUnk_14 = ReadWordReversed(&mUnk_14);
-    mUnk_18 = ReadWordReversed(&mUnk_18);
+    MI_CpuCopy8(mFileData, &mHeaderTag, 0x20);
+    mHeaderTag = ReadWordReversed(&mHeaderTag);
+    mHeaderSecondTag = ReadWordReversed(&mHeaderSecondTag);
     mUnk_1c = ReadWord(&mUnk_1c);
     mUnk_20 = ReadWord(&mUnk_20);
     mUnk_24 = ReadByte(&mUnk_24);
     mUnk_30 = ReadWord(&mUnk_30);
-    a = mUnk_18 == 0x626d6731;
+    a = mHeaderSecondTag == 0x626d6731;
     b = mUnk_1c != 0;
     c = mUnk_20 == 2;
-    if (mUnk_14 == 0x4d455347 && a && b && c) {
+    if (mHeaderTag == 0x4d455347 && a && b && c) {
         return true;
     }
     return false;

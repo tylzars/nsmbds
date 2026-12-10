@@ -26,8 +26,8 @@ public:
 };
 
 struct CharacterModelSet {
-    /* 00 */ ModelRender *mUnk_00;
-    /* 04 */ ModelRender *mUnk_04[4];
+    /* 00 */ ModelRender *mBodyModel;
+    /* 04 */ ModelRender *mPartModels[4];
 };
 
 class CapModel {
@@ -124,8 +124,8 @@ public:
 typedef struct AccelerationTable {
     /* 00 */ s32 mDefaultAcceleration;
     /* 04 */ s32 mRunKeyAcceleration;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
+    /* 08 */ s32 mBelowThresholdAcceleration;
+    /* 0c */ s32 mAboveThresholdAcceleration;
     /* 10 */ s32 mBrakeAcceleration;
     /* 14 */ s32 mUnk_14;
     /* 18 */ s32 mAgainstFacingAcceleration;

@@ -146,7 +146,7 @@ void BalloonTeresa::AdvanceImageSequence() {
 
 void BalloonTeresa::func_ov071_02177194() {
     if ((s32) data_02088b94[2] > 0) {
-        mUnk_5a4 = 1;
+        mIsApproachSkipped = 1;
         mUnk_58c = 0;
         mUnk_590 = 0;
     }
@@ -576,7 +576,7 @@ BOOL BalloonTeresa::AdvanceApproachSlotObject() {
         }
         if (mIsConfinedToRect == 0) {
             if (mKind == 0) {
-                if (mUnk_5a4 == 0) {
+                if (mIsApproachSkipped == 0) {
                     UpdateApproachSlotObject();
                 }
             } else {
@@ -692,8 +692,8 @@ s32 BalloonTeresa::TryInitOnCreate() {
     mConfineRectId = 0;
     mIsConfinedToRect = 0;
     if (mKind == 1 || mKind == 2) {
-        mUnk_56c = (unk08 >> 4) & 0xf;
-        if (mUnk_56c != 0) {
+        mCreationParamNibble = (unk08 >> 4) & 0xf;
+        if (mCreationParamNibble != 0) {
             mKind = 3;
             mSpeedTableIndex = 4;
             mUniformScale = 0x2000;
@@ -770,7 +770,7 @@ s32 BalloonTeresa::TryInitOnCreate() {
     mRotateTimer = 0;
     mStopTimer = 0;
     mUnk_596 = 0;
-    mUnk_5a4 = 0;
+    mIsApproachSkipped = 0;
     mUnk_58c = 0;
     mUnk_508.x = mPos.x;
     mUnk_508.y = mPos.y;

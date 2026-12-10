@@ -311,9 +311,9 @@ void EntryMenuProcess::AdvanceRowMenu() {
         case 10: {
             u32 rowRepeatBits = func_ov002_020cc514_inline();
             if ((rowRepeatBits & 0x10) != 0 || (rowRepeatBits & 0x20) != 0) {
-                mUnk_20c ^= 1;
+                mButtonLayout ^= 1;
             }
-            gButtonLayouts[0] = mUnk_20c;
+            gButtonLayouts[0] = mButtonLayout;
             break;
         }
         case ENTRY_MENU_PROCESS_ROW_LIVES: {
@@ -351,14 +351,14 @@ void EntryMenuProcess::AdvanceRowMenu() {
         case 12: {
             u32 rowRepeatBits = func_ov002_020cc514_inline();
             if ((rowRepeatBits & 0x10) != 0) {
-                mUnk_220++;
-                if (mUnk_220 >= 3) {
-                    mUnk_220 = 0;
+                mStuckWatchSetting++;
+                if (mStuckWatchSetting >= 3) {
+                    mStuckWatchSetting = 0;
                 }
             } else if ((rowRepeatBits & 0x20) != 0) {
-                mUnk_220--;
-                if (mUnk_220 < 0) {
-                    mUnk_220 = 2;
+                mStuckWatchSetting--;
+                if (mStuckWatchSetting < 0) {
+                    mStuckWatchSetting = 2;
                 }
             }
             break;
@@ -388,14 +388,14 @@ void EntryMenuProcess::AdvanceRowMenu() {
         case 15: {
             u32 rowRepeatBits = func_ov002_020cc514_inline();
             if ((rowRepeatBits & 0x10) != 0) {
-                mUnk_22c++;
-                if (mUnk_22c >= 3) {
-                    mUnk_22c = 0;
+                mRoamingEntriesSetting++;
+                if (mRoamingEntriesSetting >= 3) {
+                    mRoamingEntriesSetting = 0;
                 }
             } else if ((rowRepeatBits & 0x20) != 0) {
-                mUnk_22c--;
-                if (mUnk_22c < 0) {
-                    mUnk_22c = 2;
+                mRoamingEntriesSetting--;
+                if (mRoamingEntriesSetting < 0) {
+                    mRoamingEntriesSetting = 2;
                 }
             }
             break;
@@ -430,11 +430,11 @@ void EntryMenuProcess::AdvanceRowMenu() {
         ResetRememberedGameState();
         data_02085a1c = 0;
     }
-    gStuckWatchEnabled = mUnk_220;
+    gStuckWatchEnabled = mStuckWatchSetting;
     SetupCourseAndRequestObject(13, 0, mGroupIndex, mSubgroupIndex, mItemIndex, 0, slotMask, firstSlotCharacter,
                                 secondSlotCharacter, (u8) data_ov002_020cd300, mSubitemIndex, gChoiceBits[mChoiceIndex],
-                                (u8) mUnk_1f0, (u8) mUnk_20c, (u8) mUnk_210, (u8) mUnk_220, -1);
-    switch (mUnk_22c) {
+                                (u8) mUnk_1f0, (u8) mButtonLayout, (u8) mUnk_210, (u8) mStuckWatchSetting, -1);
+    switch (mRoamingEntriesSetting) {
         case 0:
             gSaveCache.mRoamingEntries.mEntries[0][0][0] = 0xff;
             gSaveCache.mRoamingEntries.mEntries[0][1][0] = 0xff;
@@ -515,10 +515,10 @@ void EntryMenuProcess::AdvanceEntryGrid() {
     data_02085a4c = mItemIndex;
     u32 objectId;
     if ((pressedBits & 1) != 0) {
-        objectId = gEntryTable[mSelectedIndex].mUnk_06;
+        objectId = gEntryTable[mSelectedIndex].mObjectIdOnLowBit;
     } else {
-        objectId = gEntryTable[mSelectedIndex].mUnk_04;
+        objectId = gEntryTable[mSelectedIndex].mObjectIdOnOtherBit;
     }
-    RequestObjectAndFadeOut(objectId, gEntryTable[mSelectedIndex].mUnk_08);
+    RequestObjectAndFadeOut(objectId, gEntryTable[mSelectedIndex].mObjectArgument);
     gScreenTransitionHolder.mScreenTransition.EnableSubScreenBothSlots();
 }

@@ -50,8 +50,8 @@ public:
     /* 08 */ u32 mUnk_08;
     /* 0c */ u32 mEntryOffset;
     /* 10 */ u32 mEntrySize;
-    /* 14 */ u32 mUnk_14;
-    /* 18 */ u32 mUnk_18;
+    /* 14 */ u32 mHeaderTag;
+    /* 18 */ u32 mHeaderSecondTag;
     /* 1c */ u32 mUnk_1c;
     /* 20 */ u32 mUnk_20;
     /* 24 */ u8 mUnk_24;

@@ -13728,9 +13728,9 @@ void SlotPlayer::UpdateAccelerationBySpeed() {
         return;
     }
     if (speed < statsRow->mUnk_08) {
-        mSpeedPerCall = gAccelerationTable.mUnk_08;
+        mSpeedPerCall = gAccelerationTable.mBelowThresholdAcceleration;
     } else {
-        mSpeedPerCall = gAccelerationTable.mUnk_0c;
+        mSpeedPerCall = gAccelerationTable.mAboveThresholdAcceleration;
     }
 }
 
@@ -13933,9 +13933,9 @@ void SlotPlayer::UpdateAccelerationInAir() {
             return;
         }
         if (speed < statsRow->mUnk_08) {
-            mSpeedPerCall = gAccelerationTable.mUnk_08;
+            mSpeedPerCall = gAccelerationTable.mBelowThresholdAcceleration;
         } else {
-            mSpeedPerCall = gAccelerationTable.mUnk_0c;
+            mSpeedPerCall = gAccelerationTable.mAboveThresholdAcceleration;
         }
         return;
     }

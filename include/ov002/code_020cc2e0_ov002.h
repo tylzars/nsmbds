@@ -7,9 +7,9 @@ struct ProcessKind;
 
 struct Unk020cd118 {
     /* 00 */ char *mUnk_00;
-    /* 04 */ u16 mUnk_04;
-    /* 06 */ u16 mUnk_06;
-    /* 08 */ u32 mUnk_08;
+    /* 04 */ u16 mObjectIdOnOtherBit;
+    /* 06 */ u16 mObjectIdOnLowBit;
+    /* 08 */ u32 mObjectArgument;
 };
 
 #define ENTRY_MENU_PROCESS_ROW_GROUP 0
@@ -46,15 +46,15 @@ public:
     /* 200 */ u8 pad_200[4];
     /* 204 */ s32 mGridScroll;
     /* 208 */ u8 pad_208[4];
-    /* 20c */ s32 mUnk_20c;
+    /* 20c */ s32 mButtonLayout;
     /* 210 */ s32 mUnk_210;
     /* 214 */ s32 mUnk_214;
     /* 218 */ s32 mLives;
     /* 21c */ s32 mKeySetting;
-    /* 220 */ s32 mUnk_220;
+    /* 220 */ s32 mStuckWatchSetting;
     /* 224 */ s32 mUnk_224;
     /* 228 */ s32 mUnk_228;
-    /* 22c */ s32 mUnk_22c;
+    /* 22c */ s32 mRoamingEntriesSetting;
 };
 
 extern const Unk020cd118 gEntryTable[];
