@@ -39,27 +39,28 @@ BOOL func_ov043_021487d0(void) {
     AcquireBufferFileInActiveSlots(FILE_ENEMY_BONE4_NSBMD, 0);
     AcquireBufferFileInActiveSlots(FILE_ENEMY_BONE5_NSBMD, 0);
     LoadKoopaJrFilesAndObjVramFiles();
-    return 1;
+    return TRUE;
 }
 
 s32 UnkStruct_02148b1c::TryCreateModelsOrLocateTexture() {
-    NNSG3dResFileHeader *a = FindSlotFileData(FILE_ENEMY_POT_NSBMD);
-    NNSG3dResFileHeader *b = FindSlotFileData(FILE_ENEMY_POT_NSBCA);
-    if (mPotModel.TryInitModelAndAnm(a, b, 0, 0, 0) == 0) {
+    NNSG3dResFileHeader *potModelFileData = FindSlotFileData(FILE_ENEMY_POT_NSBMD);
+    NNSG3dResFileHeader *potAnimationFileData = FindSlotFileData(FILE_ENEMY_POT_NSBCA);
+    if (mPotModel.TryInitModelAndAnm(potModelFileData, potAnimationFileData, 0, 0, 0) == 0) {
         return 0;
     }
-    NNSG3dResFileHeader *c = FindSlotFileData(FILE_ENEMY_KOOPA_JR_NSBMD);
-    NNSG3dResFileHeader *d = FindSlotFileData(FILE_ENEMY_KOOPAJR_DEMO_LAST_NSBCA);
-    if (mKoopaJrModel.TryInitModelAndAnm(c, d, 0, 0, 0) == 0) {
+    NNSG3dResFileHeader *koopaJrModelFileData = FindSlotFileData(FILE_ENEMY_KOOPA_JR_NSBMD);
+    NNSG3dResFileHeader *koopaJrAnimationFileData = FindSlotFileData(FILE_ENEMY_KOOPAJR_DEMO_LAST_NSBCA);
+    if (mKoopaJrModel.TryInitModelAndAnm(koopaJrModelFileData, koopaJrAnimationFileData, 0, 0, 0) == 0) {
         return 0;
     }
-    void *e = FindSlotFileData(FILE_ENEMY_KOOPA_JR_NSBVA);
-    if (((AnimationHolder *) &mKoopaJrNsbva)->InitAnimationObject(&mKoopaJrModel.mRenderObject, e, 0, 0) == 0) {
+    void *koopaJrNsbvaFileData = FindSlotFileData(FILE_ENEMY_KOOPA_JR_NSBVA);
+    if (((AnimationHolder *) &mKoopaJrNsbva)
+            ->InitAnimationObject(&mKoopaJrModel.mRenderObject, koopaJrNsbvaFileData, 0, NULL) == 0) {
         return 0;
     }
-    u32 v1[5] = {0x4d3, 0x4d4, 0x4d5, 0x4d6, 0x4d7};
+    u32 boneFileIds[5] = {0x4d3, 0x4d4, 0x4d5, 0x4d6, 0x4d7};
     for (s32 i = 0; i < 5; i++) {
-        if (mBoneModels[i].InitModelRenderObject(FindSlotFileData(v1[i]), 0, 0) == 0) {
+        if (mBoneModels[i].InitModelRenderObject(FindSlotFileData(boneFileIds[i]), 0, 0) == 0) {
             return 0;
         }
     }
@@ -78,16 +79,16 @@ const s16 gBoneStartRotation[7][3] = {{0, -0x2000, 0}, {0, -0x2000, 0}, {0x4000,
                                       {0, -0x2000, 0}, {0, -0x2000, 0}, {0, -0x2000, 0}};
 const s32 gBonePeakHeight[7] = {0x60000, 0x4c000, 0x50000, 0x38000, 0x40000, 0x34000, 0x48000};
 
-BOOL UnkStruct_02148b1c::SetCurrentFunc(Unk02148b1cFn newFunc, s32 b) {
+BOOL UnkStruct_02148b1c::SetCurrentFunc(Unk02148b1cFn newFunc, s32 funcArgument) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
             mCurrentFuncStep = -1;
-            (this->*mCurrentFunc)(b);
+            (this->*mCurrentFunc)(funcArgument);
         }
         mCurrentFunc = newFunc;
         if (mCurrentFunc != 0) {
             mCurrentFuncStep = 0;
-            (this->*mCurrentFunc)(b);
+            (this->*mCurrentFunc)(funcArgument);
         }
     }
     return TRUE;
@@ -159,7 +160,7 @@ BOOL UnkStruct_02148b1c::AdvanceTiltBonesUntilPlayerNear(s32 a) {
                     }
                     mPrevTiltIndex = mTiltIndex;
                 } else {
-                    ((Unk02146c60A *) FindNextObjectOfKind(PROCESS_KIND_PEACH_AND_SIGN, 0))->mUnk_568 = 1;
+                    ((Unk02146c60A *) FindNextObjectOfKind(PROCESS_KIND_PEACH_AND_SIGN, NULL))->mUnk_568 = 1;
                     SetCurrentFunc(&UnkStruct_02148b1c::AdvanceAnimationBeforeFlyBones, 0);
                     data_ov000_020ca288 = 1;
                 }
@@ -170,10 +171,10 @@ BOOL UnkStruct_02148b1c::AdvanceTiltBonesUntilPlayerNear(s32 a) {
             }
         }
         mKoopaJrModel.mFrameIndexCounter.AdvanceFrame();
-        mFirstEmitterEntry = KeepOrCreateSecondEmitterEntry(mFirstEmitterEntry, 37, mPos, 0, 0, 0, 0);
-        mSecondEmitterEntry = KeepOrCreateSecondEmitterEntry(mSecondEmitterEntry, 38, mPos, 0, 0, 0, 0);
+        mFirstEmitterEntry = KeepOrCreateSecondEmitterEntry(mFirstEmitterEntry, 37, mPos, NULL, NULL, NULL, NULL);
+        mSecondEmitterEntry = KeepOrCreateSecondEmitterEntry(mSecondEmitterEntry, 38, mPos, NULL, NULL, NULL, NULL);
     }
-    return 1;
+    return TRUE;
 }
 
 BOOL UnkStruct_02148b1c::AdvanceAnimationBeforeFlyBones(s32 a) {
@@ -191,10 +192,10 @@ BOOL UnkStruct_02148b1c::AdvanceAnimationBeforeFlyBones(s32 a) {
             SetCurrentFunc(&UnkStruct_02148b1c::AdvanceFlyBones, 0);
         }
         mKoopaJrModel.mFrameIndexCounter.AdvanceFrame();
-        mFirstEmitterEntry = KeepOrCreateSecondEmitterEntry(mFirstEmitterEntry, 37, mPos, 0, 0, 0, 0);
-        mSecondEmitterEntry = KeepOrCreateSecondEmitterEntry(mSecondEmitterEntry, 38, mPos, 0, 0, 0, 0);
+        mFirstEmitterEntry = KeepOrCreateSecondEmitterEntry(mFirstEmitterEntry, 37, mPos, NULL, NULL, NULL, NULL);
+        mSecondEmitterEntry = KeepOrCreateSecondEmitterEntry(mSecondEmitterEntry, 38, mPos, NULL, NULL, NULL, NULL);
     }
-    return 1;
+    return TRUE;
 }
 
 const u8 gBoneModelIndex[8] = {2, 0, 4, 0, 1, 3, 1, 0};
@@ -244,12 +245,12 @@ BOOL UnkStruct_02148b1c::AdvanceFlyBones(s32 a) {
             }
             mPotModel.mFrameIndexCounter.AdvanceFrame();
         } else {
-            mFirstEmitterEntry = KeepOrCreateSecondEmitterEntry(mFirstEmitterEntry, 37, mPos, 0, 0, 0, 0);
-            mSecondEmitterEntry = KeepOrCreateSecondEmitterEntry(mSecondEmitterEntry, 38, mPos, 0, 0, 0, 0);
+            mFirstEmitterEntry = KeepOrCreateSecondEmitterEntry(mFirstEmitterEntry, 37, mPos, NULL, NULL, NULL, NULL);
+            mSecondEmitterEntry = KeepOrCreateSecondEmitterEntry(mSecondEmitterEntry, 38, mPos, NULL, NULL, NULL, NULL);
         }
         mKoopaJrModel.mFrameIndexCounter.AdvanceFrame();
     }
-    return 1;
+    return TRUE;
 }
 
 BOOL UnkStruct_02148b1c::AdvanceRotateToFirstAngle(s32 a) {
@@ -264,10 +265,11 @@ BOOL UnkStruct_02148b1c::AdvanceRotateToFirstAngle(s32 a) {
         }
         mPotModel.mFrameIndexCounter.AdvanceFrame();
         mKoopaJrModel.mFrameIndexCounter.AdvanceFrame();
-        mNodeEmitterEntry = KeepOrCreateSecondEmitterEntry(mNodeEmitterEntry, 16, mNodePosition, 0, 0, 0, 0);
+        mNodeEmitterEntry =
+            KeepOrCreateSecondEmitterEntry(mNodeEmitterEntry, 16, mNodePosition, NULL, NULL, NULL, NULL);
         mNodeEmitterFrames = mNodeEmitterFrames + 1;
     }
-    return 1;
+    return TRUE;
 }
 
 BOOL UnkStruct_02148b1c::AdvancePotSequence(s32 a) {
@@ -317,10 +319,10 @@ BOOL UnkStruct_02148b1c::AdvancePotSequence(s32 a) {
                 if (mPotModel.mFrameIndexCounter.IsAtEnd() != 0) {
                     mPotHidden = 1;
                     u16 carriedValue =
-                        ((Unk0209bf10B *) FindNextObjectOfKind(PROCESS_KIND_TILE_CLEAR_SWITCH, 0))->mFlagHandles;
+                        ((Unk0209bf10B *) FindNextObjectOfKind(PROCESS_KIND_TILE_CLEAR_SWITCH, NULL))->mFlagHandles;
                     Vector spawnPosition(mPos);
                     spawnPosition.z = 0x80000;
-                    ((Unk0209bf10B *) CreateWithStartValues(PROCESS_KIND_THIRD, 1, &spawnPosition, 0, 0, 0))
+                    ((Unk0209bf10B *) CreateWithStartValues(PROCESS_KIND_THIRD, 1, &spawnPosition, NULL, NULL, NULL))
                         ->mFlagHandles = carriedValue << 8;
                     SetCurrentFunc(&UnkStruct_02148b1c::AdvanceAnimationBeforeSecondAngle, 0);
                     CreateSecondEmitterAt(0, mPos);
@@ -333,7 +335,7 @@ BOOL UnkStruct_02148b1c::AdvancePotSequence(s32 a) {
                     StartShakeOnMatchingSlots(2, (GetCurrentSlotObject())->mContainingRectId);
                     StartSeqRememberingId(BGM_FINAL_KUPPA);
                     StartSoundId(SE_OBJ_TSUBO_BREAK, &mPos);
-                    ((Unk02146c60A *) FindNextObjectOfKind(PROCESS_KIND_PEACH_AND_SIGN, 0))->mUnk_568 = 1;
+                    ((Unk02146c60A *) FindNextObjectOfKind(PROCESS_KIND_PEACH_AND_SIGN, NULL))->mUnk_568 = 1;
                 } else if ((u16) (mPotModel.mFrameIndexCounter.mFramePosition >> 12) == 14) {
                     ClearShakesWrapper();
                 }
@@ -343,12 +345,14 @@ BOOL UnkStruct_02148b1c::AdvancePotSequence(s32 a) {
         mKoopaJrModel.mFrameIndexCounter.AdvanceFrame();
         mNodeEmitterFrames = mNodeEmitterFrames + 1;
         if (mNodeEmitterFrames < 0xf0) {
-            mNodeEmitterEntry = KeepOrCreateSecondEmitterEntry(mNodeEmitterEntry, 16, mNodePosition, 0, 0, 0, 0);
+            mNodeEmitterEntry =
+                KeepOrCreateSecondEmitterEntry(mNodeEmitterEntry, 16, mNodePosition, NULL, NULL, NULL, NULL);
         } else {
-            mNodeEmitterEntry = KeepOrCreateSecondEmitterEntry(mNodeEmitterEntry, 15, mNodePosition, 0, 0, 0, 0);
+            mNodeEmitterEntry =
+                KeepOrCreateSecondEmitterEntry(mNodeEmitterEntry, 15, mNodePosition, NULL, NULL, NULL, NULL);
         }
     }
-    return 1;
+    return TRUE;
 }
 
 BOOL UnkStruct_02148b1c::AdvanceAnimationBeforeSecondAngle(s32 a) {
@@ -362,7 +366,7 @@ BOOL UnkStruct_02148b1c::AdvanceAnimationBeforeSecondAngle(s32 a) {
         }
         mKoopaJrModel.mFrameIndexCounter.AdvanceFrame();
     }
-    return 1;
+    return TRUE;
 }
 
 BOOL UnkStruct_02148b1c::AdvanceRotateToSecondAngle(s32 a) {
@@ -377,7 +381,7 @@ BOOL UnkStruct_02148b1c::AdvanceRotateToSecondAngle(s32 a) {
         }
         mKoopaJrModel.mFrameIndexCounter.AdvanceFrame();
     }
-    return 1;
+    return TRUE;
 }
 
 const u8 gTiltCounts[4] = {0xb, 7, 0xb, 0};
@@ -404,7 +408,7 @@ BOOL UnkStruct_02148b1c::AdvanceUntilSignaled(s32 a) {
             SetCurrentFunc(&UnkStruct_02148b1c::AdvanceCreateKoopaJr, 0);
         }
     }
-    return 1;
+    return TRUE;
 }
 
 const s32 gBoneFrameCounts[8] = {0x3c, 0x32, 0x28, 0x34, 0x26, 0x2d, 0x2a, 0x30};
@@ -416,8 +420,9 @@ BOOL UnkStruct_02148b1c::AdvanceCreateKoopaJr(s32 a) {
     } else if (step != -1) {
         mKoopaJrModel.mFrameIndexCounter.AdvanceFrame();
         if ((u16) (mKoopaJrModel.mFrameIndexCounter.mFramePosition >> 12) == 0x24) {
-            ((Unk02146c60A *) FindNextObjectOfKind(PROCESS_KIND_PEACH_AND_SIGN, 0))->mUnk_568 = 1;
-            u16 carriedValue = ((Unk0209bf10B *) FindNextObjectOfKind(PROCESS_KIND_TILE_CLEAR_SWITCH, 0))->mFlagHandles;
+            ((Unk02146c60A *) FindNextObjectOfKind(PROCESS_KIND_PEACH_AND_SIGN, NULL))->mUnk_568 = 1;
+            u16 carriedValue =
+                ((Unk0209bf10B *) FindNextObjectOfKind(PROCESS_KIND_TILE_CLEAR_SWITCH, NULL))->mFlagHandles;
             Vector spawnPosition(mKoopaJrPos);
             spawnPosition.z = 0x80000;
             ((Unk0209bf10B *) CreateKoopaJrObject(spawnPosition))->mFlagHandles = carriedValue;
@@ -425,17 +430,17 @@ BOOL UnkStruct_02148b1c::AdvanceCreateKoopaJr(s32 a) {
             data_ov000_020ca8d0 = data_ov000_020ca8d0 & ~COURSE_SCENE_FLAG_COUNTER_OFFSET;
         }
     }
-    return 1;
+    return TRUE;
 }
 
-BOOL UnkStruct_02148b1c::AdvanceCurrentFunc(s32 a) {
-    return (this->*mCurrentFunc)(a);
+BOOL UnkStruct_02148b1c::AdvanceCurrentFunc(s32 funcArgument) {
+    return (this->*mCurrentFunc)(funcArgument);
 }
 
 BOOL UnkStruct_02148b1c::AdvanceNormalState() {
     AdvanceCurrentFunc(0);
     UpdateSlotPositionsAndZoom(mPos, 1, mContainingRectId);
-    return 1;
+    return TRUE;
 }
 
 s32 UnkStruct_02148b1c::TryInitOnCreate() {
@@ -457,7 +462,7 @@ s32 UnkStruct_02148b1c::TryInitOnCreate() {
     mKoopaJrScale.z = 0x1000;
     mVisibilityFrame = 0;
     *mKoopaJrNsbva.mAnimationObject = mVisibilityFrame;
-    mMainTileContact.SetBoundsFromObject(this, &gTopBounds, 0, 0, 0);
+    mMainTileContact.SetBoundsFromObject(this, &gTopBounds, NULL, NULL, NULL);
     for (s32 i = 0; i < 7; i++) {
         mBonePositions[i].x = mKoopaJrPos.x;
         mBonePositions[i].y = mKoopaJrPos.y;
@@ -481,51 +486,51 @@ s32 UnkStruct_02148b1c::TryInitOnCreate() {
 }
 
 void UnkStruct_02148b1c::RefreshNodePosition() {
-    MtxFx43 a;
-    mPotModel.TryGetNodeMatrix(1, &a);
+    MtxFx43 nodeMatrix;
+    mPotModel.TryGetNodeMatrix(1, &nodeMatrix);
     Vec3 b = {0, 0, 0};
-    MTX_MultVec43(&b, &a, &mNodePosition);
+    MTX_MultVec43(&b, &nodeMatrix, &mNodePosition);
 }
 
 s32 UnkStruct_02148b1c::DrawObject() {
-    Vector v1(mPos);
-    Rotation v2 = mRotation;
+    Vector drawPos(mPos);
+    Rotation drawRotation = mRotation;
     if (mPotHidden == 0) {
-        CallWrapPositionFunc(&v1, &v2, 1);
-        WriteTranslationMatrix(&gScratchMatrix, v1.x, v1.y, v1.z);
-        ConcatRotationsYXZ(&gScratchMatrix, v2.mAngleX, v2.mAngleY, v2.mAngleZ);
+        CallWrapPositionFunc(&drawPos, &drawRotation, 1);
+        WriteTranslationMatrix(&gScratchMatrix, drawPos.x, drawPos.y, drawPos.z);
+        ConcatRotationsYXZ(&gScratchMatrix, drawRotation.mAngleX, drawRotation.mAngleY, drawRotation.mAngleZ);
         mPotModel.mDrawMatrix = gScratchMatrix;
         mPotModel.DrawWithScale(&mScale);
         RefreshNodePosition();
     }
-    v1.x = mKoopaJrPos.x;
-    v1.y = mKoopaJrPos.y;
-    v1.z = mKoopaJrPos.z;
-    v2.mAngleX = mKoopaJrRotation.mAngleX;
-    v2.mAngleY = mKoopaJrRotation.mAngleY;
-    v2.mAngleZ = mKoopaJrRotation.mAngleZ;
-    CallWrapPositionFunc(&v1, &v2, 1);
-    WriteTranslationMatrix(&gScratchMatrix, v1.x, v1.y, v1.z);
-    ConcatRotationsYXZ(&gScratchMatrix, v2.mAngleX, v2.mAngleY, v2.mAngleZ);
+    drawPos.x = mKoopaJrPos.x;
+    drawPos.y = mKoopaJrPos.y;
+    drawPos.z = mKoopaJrPos.z;
+    drawRotation.mAngleX = mKoopaJrRotation.mAngleX;
+    drawRotation.mAngleY = mKoopaJrRotation.mAngleY;
+    drawRotation.mAngleZ = mKoopaJrRotation.mAngleZ;
+    CallWrapPositionFunc(&drawPos, &drawRotation, 1);
+    WriteTranslationMatrix(&gScratchMatrix, drawPos.x, drawPos.y, drawPos.z);
+    ConcatRotationsYXZ(&gScratchMatrix, drawRotation.mAngleX, drawRotation.mAngleY, drawRotation.mAngleZ);
     mKoopaJrModel.mDrawMatrix = gScratchMatrix;
     mKoopaJrModel.DrawWithScale(&mKoopaJrScale);
     if (mBonesShown == 1) {
-        Vector v3;
-        v3.x = 0x1000;
-        v3.y = 0x1000;
-        v3.z = 0x1000;
+        Vector boneScale;
+        boneScale.x = 0x1000;
+        boneScale.y = 0x1000;
+        boneScale.z = 0x1000;
         for (s32 i = 0; i < 7; i++) {
-            v2.mAngleX = mBoneRotations[i].mAngleX;
-            v2.mAngleY = mBoneRotations[i].mAngleY;
-            v2.mAngleZ = mBoneRotations[i].mAngleZ;
-            v1.x = mBonePositions[i].x;
-            v1.y = mBonePositions[i].y;
-            v1.z = mBonePositions[i].z;
-            CallWrapPositionFunc(&v1, &v2, 1);
-            WriteTranslationMatrix(&gScratchMatrix, v1.x, v1.y, v1.z);
-            ConcatRotationsYXZ(&gScratchMatrix, v2.mAngleX, v2.mAngleY, v2.mAngleZ);
+            drawRotation.mAngleX = mBoneRotations[i].mAngleX;
+            drawRotation.mAngleY = mBoneRotations[i].mAngleY;
+            drawRotation.mAngleZ = mBoneRotations[i].mAngleZ;
+            drawPos.x = mBonePositions[i].x;
+            drawPos.y = mBonePositions[i].y;
+            drawPos.z = mBonePositions[i].z;
+            CallWrapPositionFunc(&drawPos, &drawRotation, 1);
+            WriteTranslationMatrix(&gScratchMatrix, drawPos.x, drawPos.y, drawPos.z);
+            ConcatRotationsYXZ(&gScratchMatrix, drawRotation.mAngleX, drawRotation.mAngleY, drawRotation.mAngleZ);
             mBoneModels[gBoneModelIndex[i]].mDrawMatrix = gScratchMatrix;
-            mBoneModels[gBoneModelIndex[i]].DrawWithScale(&v3);
+            mBoneModels[gBoneModelIndex[i]].DrawWithScale(&boneScale);
         }
     }
     return 1;
@@ -557,19 +562,19 @@ void ParabolaSet::ResetParabola(Vector *targetPtr, Vector *startPtr, s32 index, 
     mHorizontalSpeedPerCall[index] = horizontalSpeed;
 }
 
-BOOL ParabolaSet::AdvanceParabola(Vector *a, s32 b) {
-    if (mElapsedFrames[b] < mFrameCounts[b]) {
-        mElapsedFrames[b] = mElapsedFrames[b] + 1;
-        s32 elapsedFrames = mElapsedFrames[b];
+BOOL ParabolaSet::AdvanceParabola(Vector *position, s32 index) {
+    if (mElapsedFrames[index] < mFrameCounts[index]) {
+        mElapsedFrames[index] = mElapsedFrames[index] + 1;
+        s32 elapsedFrames = mElapsedFrames[index];
         s32 heightOffset =
-            MUL_FIXED12_ROUNDED(mHeightFactor[b], (elapsedFrames * (mFrameCounts[b] - elapsedFrames)) << 12);
-        s32 horizontalSpeed = mHorizontalSpeedPerCall[b];
-        func_020434d8(&a->x, mTarget.x, horizontalSpeed);
-        a->y = a->y - mLastHeight[b];
-        func_020434d8(&a->y, mTarget.y, mVerticalSpeedPerCall[b]);
-        a->y = a->y + heightOffset;
-        mLastHeight[b] = heightOffset;
-        return 0;
+            MUL_FIXED12_ROUNDED(mHeightFactor[index], (elapsedFrames * (mFrameCounts[index] - elapsedFrames)) << 12);
+        s32 horizontalSpeed = mHorizontalSpeedPerCall[index];
+        func_020434d8(&position->x, mTarget.x, horizontalSpeed);
+        position->y = position->y - mLastHeight[index];
+        func_020434d8(&position->y, mTarget.y, mVerticalSpeedPerCall[index]);
+        position->y = position->y + heightOffset;
+        mLastHeight[index] = heightOffset;
+        return FALSE;
     }
-    return 1;
+    return TRUE;
 }

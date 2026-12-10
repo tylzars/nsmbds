@@ -24,13 +24,13 @@
 
 static inline BOOL IsTouchPressed(s32 playerIndex) {
     if (gTouchRecords[playerIndex].mDown != 0 && gTouchRecords[playerIndex].mDownChanged != 0) {
-        return 1;
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
-static inline void SubtractVectorInPlace(Vector *a, const Vec3 &b) {
-    VEC_Subtract(a, &b, a);
+static inline void SubtractVectorInPlace(Vector *minuend, const Vec3 &subtrahend) {
+    VEC_Subtract(minuend, &subtrahend, minuend);
 }
 
 static inline const MultiCharacterFn &func_ov129_020be3bc_inline() {
@@ -133,12 +133,12 @@ s32 gBottomScreenY = 0xbc;
 
 inline Vector::Vector() {}
 
-MultiCharacter::MultiCharacter() : mModelFile(0) {}
+MultiCharacter::MultiCharacter() : mModelFile(NULL) {}
 
 MultiCharacter::~MultiCharacter() {
-    if (mModelFile != 0) {
+    if (mModelFile != NULL) {
         ReleaseFileReference(mModelFile);
-        mModelFile = 0;
+        mModelFile = NULL;
         ReleaseFileReference(&gCharacterJumpAnmFile);
         ReleaseFileReference(&gCharacter2jmp1AnmFile);
         ReleaseFileReference(&gCharacterRollJumpAnmFile);
@@ -146,12 +146,12 @@ MultiCharacter::~MultiCharacter() {
         ReleaseFileReference(&gCharacterSdownAnmFile);
         ReleaseFileReference(&gCharacterStruggleAnmFile);
         ReleaseFileReference(&gCharacterFirejmpAnmFile);
-        gCharacterJumpAnm = 0;
-        gCharacter2jmp1Anm = 0;
-        gCharacterWjmpAnm = 0;
-        gCharacterSdownAnm = 0;
-        gCharacterStruggleAnm = 0;
-        gCharacterFirejmpAnm = 0;
+        gCharacterJumpAnm = NULL;
+        gCharacter2jmp1Anm = NULL;
+        gCharacterWjmpAnm = NULL;
+        gCharacterSdownAnm = NULL;
+        gCharacterStruggleAnm = NULL;
+        gCharacterFirejmpAnm = NULL;
     }
 }
 
@@ -174,7 +174,7 @@ BOOL MultiCharacter::TryInitModelAndAnimation(s32 playerIndex) {
     gCharacterFirejmpAnm = AcquireFileHeader(&gCharacterFirejmpAnmFile);
     mModelAndAnimation.TryInitModelAndAnm(func_ov130_02124a00(mModelFile), gCharacterRollJumpAnm, 0, 0, 0);
     mAnimationIndex = 0;
-    if (gFirstCamera != 0) {
+    if (gFirstCamera != NULL) {
         gFirstCamera->ProjectToScreen(&mPos, &mScreenPosX);
     }
     BOOL v1 = data_0208b61c->mKindNumber == 360;
@@ -184,7 +184,7 @@ BOOL MultiCharacter::TryInitModelAndAnimation(s32 playerIndex) {
     }
     mModelAndAnimation.StartAnm(gCharacterJumpAnm, 0, 0x40000000, 2048, 0);
     StartHidden();
-    return 1;
+    return TRUE;
 }
 
 void MultiCharacter::StartHiddenTimer() {
@@ -455,12 +455,12 @@ void MultiCharacter::AdvanceFallingMove() {
                 if (mPlayerIndex == gOwnParticipantIndex) {
                     HideLocalCharacterIndicator();
                     {
-                        Vector v8(touchWorldPos);
-                        CreateEmitterAt(1, &v8);
+                        Vector touchEmitterPosFirst(touchWorldPos);
+                        CreateEmitterAt(1, &touchEmitterPosFirst);
                     }
                     {
-                        Vector v9(touchWorldPos);
-                        CreateEmitterAt(2, &v9);
+                        Vector touchEmitterPosSecond(touchWorldPos);
+                        CreateEmitterAt(2, &touchEmitterPosSecond);
                     }
                 }
                 StartSoundWithIdOffsetAndPanFromX(mPlayerIndex, mAnimationIndex, mPos.x);
@@ -610,7 +610,7 @@ void MultiCharacter::AdvanceTimerThenRestart() {
         if (gIsEnding == 0) {
             ApproachTargetValue(&gFallsRemaining, 0, 1);
             StartSound2(NCS_SE_MGM_HERU_MARIO);
-            if (gFallOutCallback != 0) {
+            if (gFallOutCallback != NULL) {
                 gFallOutCallback(this);
             }
         }
@@ -618,10 +618,10 @@ void MultiCharacter::AdvanceTimerThenRestart() {
         return;
     }
     mVelocity.x = (s32) (((s64) mVelocity.x * 3072 + 0x800) >> 12);
-    s32 v1 = mPos.x;
-    if (v1 < -442368) {
+    s32 positionX = mPos.x;
+    if (positionX < -442368) {
         mPos.x = -442368;
-    } else if (v1 > 442368) {
+    } else if (positionX > 442368) {
         mPos.x = 442368;
     }
 }
@@ -640,7 +640,7 @@ void MultiCharacter::AdvanceFallOutThenRestart() {
         if (gIsEnding == 0) {
             ApproachTargetValue(&gFallsRemaining, 0, 1);
             StartSound2(NCS_SE_MGM_HERU_MARIO);
-            if (gFallOutCallback != 0) {
+            if (gFallOutCallback != NULL) {
                 gFallOutCallback(this);
             }
         }
@@ -683,11 +683,11 @@ void MultiCharacter::DrawModelAndIndicator() {
         if (gCurrentCameraIndex == 1) {
             indicatorScreenPos[1] = indicatorScreenPos[1] - (GetScreenGap() + 192);
         }
-        s32 v2 = FX_Inv((data_02080304[(gCharacterIndicatorAngle >> 4) * 2] >> 2) + 4096);
-        s32 v3 = FX_Inv((data_02080304[(gCharacterIndicatorAngle >> 4) * 2 + 1] >> 2) + 4096);
+        s32 matrixValue0 = FX_Inv((data_02080304[(gCharacterIndicatorAngle >> 4) * 2] >> 2) + 4096);
+        s32 matrixValue3 = FX_Inv((data_02080304[(gCharacterIndicatorAngle >> 4) * 2 + 1] >> 2) + 4096);
         s32 indicatorMatrix[4] = {0, 0, 0, 0};
-        indicatorMatrix[3] = -v3;
-        indicatorMatrix[0] = v2;
+        indicatorMatrix[3] = -matrixValue3;
+        indicatorMatrix[0] = matrixValue0;
         DrawMatrixEntryOnBoth(gIndicator, indicatorScreenPos[0], indicatorScreenPos[1], -1, -1, indicatorMatrix);
     }
     mModelAndAnimation.DrawWithScale(&gCharacterDrawScale);
@@ -734,7 +734,7 @@ BOOL MultiCharacter::TryInitCharacters(s32 playerCount) {
     gFallsRemaining = playerCount;
     for (s32 i = 0; i < gCharacterCount; i++) {
         if (!gCharacters[i].TryInitModelAndAnimation(gCurrentCharacterPlayerIndices[i])) {
-            return 0;
+            return FALSE;
         }
         gCharacters[i].StartHidden();
         gCharacters[i].RefreshModelMatrix();
@@ -747,9 +747,9 @@ BOOL MultiCharacter::TryInitCharacters(s32 playerCount) {
     }
     gCharacterMaxFallVelocityY = -7680;
     gAppearPosY = 0x100000;
-    gContactCallback = 0;
-    gFallOutCallback = 0;
-    return 1;
+    gContactCallback = NULL;
+    gFallOutCallback = NULL;
+    return TRUE;
 }
 
 void PlaceCharactersAndStartLaunch(void) {
@@ -787,10 +787,10 @@ s32 gFallsRemaining;
 BOOL DoAllCharactersHidden(void) {
     for (s32 characterIndex = 0; characterIndex < gCharacterCount; characterIndex++) {
         if (gCharacters[characterIndex].mHandlerFunc != func_ov129_020bf3a0_inline3()) {
-            return 0;
+            return FALSE;
         }
     }
-    return 1;
+    return TRUE;
 }
 
 s32 gCharacterCount;
@@ -848,7 +848,7 @@ void AdvanceCharactersAndContacts(void) {
                                     v10->mContactPos.z = v9->z;
                                     gCharacters[i].mRequestCode = 3;
                                     gCharacters[j].mRequestCode = 4;
-                                    if (gContactCallback != 0) {
+                                    if (gContactCallback != NULL) {
                                         gContactCallback(&gCharacters[i], &gCharacters[j]);
                                     }
                                     s32 upperVelocityY = gCharacters[i].mVelocity.y;
@@ -869,19 +869,19 @@ void AdvanceCharactersAndContacts(void) {
                                     v12->mContactPos.z = v11->z;
                                     gCharacters[j].mRequestCode = 3;
                                     gCharacters[i].mRequestCode = 4;
-                                    if (gContactCallback != 0) {
+                                    if (gContactCallback != NULL) {
                                         gContactCallback(&gCharacters[j], &gCharacters[i]);
                                     }
-                                    s32 v7 = gCharacters[i].mVelocity.y;
-                                    if (v7 < 6144) {
-                                        v7 = 6144;
+                                    s32 raisedVelocityY = gCharacters[i].mVelocity.y;
+                                    if (raisedVelocityY < 6144) {
+                                        raisedVelocityY = 6144;
                                     }
-                                    gCharacters[j].mVelocity.y = v7;
-                                    s32 v8 = gCharacters[i].mVelocity.y;
-                                    if (v8 > -6144) {
-                                        v8 = -6144;
+                                    gCharacters[j].mVelocity.y = raisedVelocityY;
+                                    s32 loweredVelocityY = gCharacters[i].mVelocity.y;
+                                    if (loweredVelocityY > -6144) {
+                                        loweredVelocityY = -6144;
                                     }
-                                    gCharacters[i].mVelocity.y = v8;
+                                    gCharacters[i].mVelocity.y = loweredVelocityY;
                                 }
                             }
                         }
@@ -893,12 +893,12 @@ void AdvanceCharactersAndContacts(void) {
 }
 
 void DrawCharacters(void) {
-    s32 v1 = 0;
+    s32 characterIndex = 0;
     if (gCharacterCount > 0) {
         do {
-            gCharacters[v1].DrawModelAndIndicator();
-            v1++;
-        } while (v1 < gCharacterCount);
+            gCharacters[characterIndex].DrawModelAndIndicator();
+            characterIndex++;
+        } while (characterIndex < gCharacterCount);
     }
 }
 
