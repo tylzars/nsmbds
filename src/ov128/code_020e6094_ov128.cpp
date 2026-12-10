@@ -38,8 +38,8 @@
 const s32 gLargeStepOffsets[5] = {0x2, -0x2, 0x2, -0x2, 0x2};
 const s32 gSmallStepOffsets[5] = {0x1, -0x1, 0x1, -0x1, 0x1};
 
-static inline s32 func_ov128_020eb6b4_inline(s32 a, s32 b) {
-    return ((s64) a * b + 0x800) >> 12;
+static inline s32 func_ov128_020eb6b4_inline(s32 multiplicand, s32 multiplier) {
+    return ((s64) multiplicand * multiplier + 0x800) >> 12;
 }
 
 static inline s32 func_ov128_020e4e88_inline2(s32 k) {

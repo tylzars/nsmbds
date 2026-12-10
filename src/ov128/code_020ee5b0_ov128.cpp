@@ -34,8 +34,8 @@
 #include "code_01ffc968.h"
 #include "ov128/code_02100cf4_ov128.h"
 
-static inline void func_ov128_020efb20_inline(void *p, u16 v, u32 n) {
-    MIi_CpuClear16(v, p, n);
+static inline void func_ov128_020efb20_inline(void *dest, u16 value, u32 size) {
+    MIi_CpuClear16(value, dest, size);
 }
 
 Process *CreateBallScene(void) {
@@ -108,12 +108,12 @@ void BallScene::ResetDrifters() {
         mDrifters[i].mState = 0;
         mDrifters[i].mHorizontalStep = 0;
         mDrifters[i].mFirstImage = (AdvanceRandomState(&gTickSeededRandomState.mStateWord) >> 16 & 0x7fff) * 5 >> 15;
-        u8 v1 = mDrifters[i].mFirstImage +
-                ((AdvanceRandomState(&gTickSeededRandomState.mStateWord) >> 16 & 0x7fff) * 4 >> 15) + 1;
-        if (v1 >= 5) {
-            v1 -= 5;
+        u8 secondImage = mDrifters[i].mFirstImage +
+                         ((AdvanceRandomState(&gTickSeededRandomState.mStateWord) >> 16 & 0x7fff) * 4 >> 15) + 1;
+        if (secondImage >= 5) {
+            secondImage -= 5;
         }
-        mDrifters[i].mSecondImage = v1;
+        mDrifters[i].mSecondImage = secondImage;
         mDrifters[i].mPauseRemaining = 0;
     }
 }
@@ -387,17 +387,17 @@ void BallScene::AdvanceVerticalRemainingThenLower(s32 drifterIndex) {
 void BallScene::DrawDrifters() {
     for (s32 i = 0; i < 50; i++) {
         if (mDrifters[i].mIsVisible != 0) {
-            s32 v1 = mDrifters[i].mPosX >> 12;
-            s32 v2 = mDrifters[i].mPosY - mScrollPos.mY >> 12;
-            DrawMatrixEntryOnLowerAsIs(data_ov128_02104178[mDrifters[i].mFirstImage], v1, v2, 0);
-            DrawMatrixEntryOnUpperAsIs(data_ov128_02104178[mDrifters[i].mSecondImage], v1, v2, 0);
+            s32 drawX = mDrifters[i].mPosX >> 12;
+            s32 drawY = mDrifters[i].mPosY - mScrollPos.mY >> 12;
+            DrawMatrixEntryOnLowerAsIs(data_ov128_02104178[mDrifters[i].mFirstImage], drawX, drawY, 0);
+            DrawMatrixEntryOnUpperAsIs(data_ov128_02104178[mDrifters[i].mSecondImage], drawX, drawY, 0);
         }
     }
 }
 
 UnkStruct_020ee7d0::UnkStruct_020ee7d0() {}
 
-BallScene::BallScene() : mUnk_5c74(FILE_SNOWBALL_SNOWMAN_HEAD_NSBMD), mModelHeader(0) {}
+BallScene::BallScene() : mUnk_5c74(FILE_SNOWBALL_SNOWMAN_HEAD_NSBMD), mModelHeader(NULL) {}
 
 s32 BallScene::TryInitOnCreate() {
     SetIrqsPerFrame(1);
@@ -425,20 +425,20 @@ s32 BallScene::TryInitOnCreate() {
     LoadCompressedFileInto(FILE_SNOWBALL_D_2D_MG_BG_YUKA_NSC_BIN, G2S_GetBG3ScrPtr());
     gMainDispcntFlags |= 12;
     gSubDispcntFlags |= 12;
-    void *v1 = LoadFileToHeapAndStoreCache(FILE_SNOWBALL_D_2D_MG_BG_YUKIDAMA_NCL_BIN);
-    FlushCacheRangeOrAll(v1, 256);
-    GX_LoadBGPltt(v1, 256, 256);
-    GXS_LoadBGPltt(v1, 256, 256);
-    FreeBlockIfNotNull(v1);
-    u8 *v2 = (u8 *) LoadFileToHeapAndStoreCache(FILE_SNOWBALL_D_2D_MG_YUKIDAMA_NCG_BIN);
-    UncompressToHalfwords(v2, OBJ_VRAM_PTR);
-    UncompressToHalfwords(v2, SUB_OBJ_VRAM_PTR);
-    FreeBlockIfNotNull(v2);
-    void *v3 = LoadFileToHeapAndStoreCache(FILE_SNOWBALL_D_2D_MG_YUKIDAMA_NCL_BIN);
-    FlushCacheRangeOrAll(v3, 256);
-    GX_LoadOBJPltt(v3, 0, 256);
-    GXS_LoadOBJPltt(v3, 0, 256);
-    FreeBlockIfNotNull(v3);
+    void *backgroundPalette = LoadFileToHeapAndStoreCache(FILE_SNOWBALL_D_2D_MG_BG_YUKIDAMA_NCL_BIN);
+    FlushCacheRangeOrAll(backgroundPalette, 256);
+    GX_LoadBGPltt(backgroundPalette, 256, 256);
+    GXS_LoadBGPltt(backgroundPalette, 256, 256);
+    FreeBlockIfNotNull(backgroundPalette);
+    u8 *objectChars = (u8 *) LoadFileToHeapAndStoreCache(FILE_SNOWBALL_D_2D_MG_YUKIDAMA_NCG_BIN);
+    UncompressToHalfwords(objectChars, OBJ_VRAM_PTR);
+    UncompressToHalfwords(objectChars, SUB_OBJ_VRAM_PTR);
+    FreeBlockIfNotNull(objectChars);
+    void *objectPalette = LoadFileToHeapAndStoreCache(FILE_SNOWBALL_D_2D_MG_YUKIDAMA_NCL_BIN);
+    FlushCacheRangeOrAll(objectPalette, 256);
+    GX_LoadOBJPltt(objectPalette, 0, 256);
+    GXS_LoadOBJPltt(objectPalette, 0, 256);
+    FreeBlockIfNotNull(objectPalette);
     reg_G2_BG0CNT = (reg_G2_BG0CNT & ~3) | 1;
     G3X_SetFog(0, 0, 2, 4096);
     reg_G3X_DISP3DCNT = (reg_G3X_DISP3DCNT & ~0x3000) | 8;
@@ -463,7 +463,7 @@ void BallScene::ResetForStartCode(s32 a) {
 }
 
 s32 BallScene::Release() {
-    if (mModelHeader != 0) {
+    if (mModelHeader != NULL) {
         ReleaseFileReference(&mUnk_5c74);
     }
     return 1;
@@ -535,48 +535,48 @@ s32 BallScene::AdvanceOnExecute() {
                     RemoveButtonsOfKind(13);
                 }
             }
-            u8 v3 = gTouchRecordIndex;
-            s32 v4 = 0;
-            u8 v5 = gTouchRecords[v3].mDown;
-            if (v5 != 0) {
-                if (gTouchRecords[v3].mDownChanged != 0) {
-                    v4 = 1;
+            u8 touchRecordIndex = gTouchRecordIndex;
+            s32 isPressed = 0;
+            u8 isDown = gTouchRecords[touchRecordIndex].mDown;
+            if (isDown != 0) {
+                if (gTouchRecords[touchRecordIndex].mDownChanged != 0) {
+                    isPressed = 1;
                 }
             }
-            if (v4 != 0) {
-                s32 v6 = gTouchRecords[v3].mY;
-                mTouchPos.mX = gTouchRecords[v3].mX;
-                v6 = (u8) v6;
-                mTouchPos.mY = v6;
-            } else if (v5 != 0) {
-                PlaneVector v5;
-                s32 v6 = gTouchRecords[v3].mX;
-                v5.mX = ((v6 - mTouchPos.mX) << 12) / 296;
-                s32 v7 = gTouchRecords[v3].mY;
-                v5.mY = ((v7 - mTouchPos.mY) << 12) / 296;
-                mTouchPos.mX = v6;
-                mTouchPos.mY = v7;
-                if (ComputeLength(v5) >= 1024) {
-                    v5.mX = 0;
-                    v5.mY = 0;
+            if (isPressed != 0) {
+                s32 pressY = gTouchRecords[touchRecordIndex].mY;
+                mTouchPos.mX = gTouchRecords[touchRecordIndex].mX;
+                pressY = (u8) pressY;
+                mTouchPos.mY = pressY;
+            } else if (isDown != 0) {
+                PlaneVector velocityDelta;
+                s32 touchX = gTouchRecords[touchRecordIndex].mX;
+                velocityDelta.mX = ((touchX - mTouchPos.mX) << 12) / 296;
+                s32 touchY = gTouchRecords[touchRecordIndex].mY;
+                velocityDelta.mY = ((touchY - mTouchPos.mY) << 12) / 296;
+                mTouchPos.mX = touchX;
+                mTouchPos.mY = touchY;
+                if (ComputeLength(velocityDelta) >= 1024) {
+                    velocityDelta.mX = 0;
+                    velocityDelta.mY = 0;
                 }
-                s16 v8 = ComputeAngleFromComponents(mVelocity.mY, mVelocity.mX);
-                Rotate(v5, (s16) -v8);
-                v5.mY *= 4;
-                Rotate(v5, v8);
+                s16 velocityAngle = ComputeAngleFromComponents(mVelocity.mY, mVelocity.mX);
+                Rotate(velocityDelta, (s16) -velocityAngle);
+                velocityDelta.mY *= 4;
+                Rotate(velocityDelta, velocityAngle);
                 if (mVelocity.mY >= 0) {
-                    if (v5.mY > 0) {
-                        v5.mY = 0;
+                    if (velocityDelta.mY > 0) {
+                        velocityDelta.mY = 0;
                     }
                 }
-                if (v5.mY > 0) {
-                    if (v5.mY >= -mVelocity.mY) {
+                if (velocityDelta.mY > 0) {
+                    if (velocityDelta.mY >= -mVelocity.mY) {
                         mVelocity.mY = 0;
-                        v5.mY = 0;
+                        velocityDelta.mY = 0;
                     }
                 }
-                mVelocity.mX += v5.mX;
-                mVelocity.mY += v5.mY;
+                mVelocity.mX += velocityDelta.mX;
+                mVelocity.mY += velocityDelta.mY;
             }
             if (mVelocity.mX != 0 || mVelocity.mY != 0) {
                 if (ComputeLength(mVelocity) >= 0x8000) {
@@ -625,8 +625,8 @@ s32 BallScene::AdvanceOnExecute() {
             }
             if (ComputeLength(mVelocity) >= 16) {
                 mRotation.mAngleX += (u16) (ComputeLength(mVelocity) * 10000 / mRadius);
-                u16 v11 = ComputeAngleFromComponents(mVelocity.mX, mVelocity.mY);
-                ApproachTargetAngle(&mRotation.mAngleZ, v11, ComputeLength(mVelocity) / 16);
+                u16 targetAngleZ = ComputeAngleFromComponents(mVelocity.mX, mVelocity.mY);
+                ApproachTargetAngle(&mRotation.mAngleZ, targetAngleZ, ComputeLength(mVelocity) / 16);
             }
             if (mAllPointsBlocked == 1 || mFramesRemaining <= 0) {
                 mIsFailed = 1;
@@ -635,12 +635,12 @@ s32 BallScene::AdvanceOnExecute() {
             }
             mFramesRemaining--;
             mElapsedFrames++;
-            s32 v12 = mFramesRemaining;
-            if (v12 % 60 == 0) {
+            s32 framesRemaining = mFramesRemaining;
+            if (framesRemaining % 60 == 0) {
                 StartSound(NCS_SE_SYS_START_COUNT_1);
-            } else if (v12 < 600 && v12 % 30 == 0) {
+            } else if (framesRemaining < 600 && framesRemaining % 30 == 0) {
                 StartSound(NCS_SE_SYS_START_COUNT_1);
-            } else if (v12 < 180 && v12 % 15 == 0) {
+            } else if (framesRemaining < 180 && framesRemaining % 15 == 0) {
                 StartSound(NCS_SE_SYS_START_COUNT_1);
             }
             if (mPos.mY - mRadius < (mFinishY << 12) + 0x10000) {
@@ -663,27 +663,27 @@ s32 BallScene::AdvanceOnExecute() {
             if (mResultRemaining > 0) {
                 mResultRemaining--;
             }
-            s32 v4 = 0;
-            u8 v3 = gTouchRecordIndex;
-            if (gTouchRecords[v3].mDown != 0) {
-                if (gTouchRecords[v3].mDownChanged != 0) {
-                    v4 = 1;
+            s32 isPressed = 0;
+            u8 touchRecordIndex = gTouchRecordIndex;
+            if (gTouchRecords[touchRecordIndex].mDown != 0) {
+                if (gTouchRecords[touchRecordIndex].mDownChanged != 0) {
+                    isPressed = 1;
                 }
             }
-            if (v4 != 0) {
+            if (isPressed != 0) {
                 mResultRemaining = 0;
             }
             ResolveContacts();
             if (mVelocity.mX != 0 || mVelocity.mY != 0) {
-                s32 v13 = ComputeLength(mVelocity);
+                s32 speed = ComputeLength(mVelocity);
                 if (mPos.mY < 0xc0000) {
-                    v13 -= 128;
+                    speed -= 128;
                 }
-                if (v13 < 0) {
+                if (speed < 0) {
                     mVelocity.mX = 0;
                     mVelocity.mY = 0;
                 } else if (mVelocity.TryNormalize() != 0) {
-                    mVelocity.MultiplyInPlace(v13);
+                    mVelocity.MultiplyInPlace(speed);
                 }
             }
             mPos.mX += mVelocity.mX;
@@ -712,12 +712,12 @@ s32 BallScene::AdvanceOnExecute() {
         case 4:
             if (mEndFrames < 60) {
                 if (mVelocity.mX != 0 || mVelocity.mY != 0) {
-                    s32 v14 = ComputeLength(mVelocity) + 256;
-                    if (v14 >= 0x8000) {
-                        v14 = 0x8000;
+                    s32 speed = ComputeLength(mVelocity) + 256;
+                    if (speed >= 0x8000) {
+                        speed = 0x8000;
                     }
                     if (mVelocity.TryNormalize() != 0) {
-                        mVelocity.MultiplyInPlace(v14);
+                        mVelocity.MultiplyInPlace(speed);
                     }
                 }
                 mEndFrames++;
@@ -726,20 +726,21 @@ s32 BallScene::AdvanceOnExecute() {
                     mRadius -= 0x1000;
                     if (mRadius <= 0) {
                         mRadius = 0;
-                        Vector v15(mPos.mX - 0x80000, mScrollPos.mY - mPos.mY + 0x110000, 0x20000);
-                        u32 v16 = KeepOrAddEmitterEntry(0, 4, Vector(v15), NULL, NULL, NULL, NULL);
-                        u32 v17 = KeepOrAddEmitterEntry(0, 5, Vector(v15), NULL, NULL, NULL, NULL);
-                        ParticleEmitter *v18 = func_02022a04(v16);
-                        if (v18 != NULL) {
-                            v18->mUnk_5c = -32222;
-                            v18->mUnk_68 = 0x2e14;
-                            v18->mUnk_6c = 0x29cf;
-                            v18->mUnk_70 = 0xc5f;
+                        Vector emitterPos(mPos.mX - 0x80000, mScrollPos.mY - mPos.mY + 0x110000, 0x20000);
+                        u32 firstEmitterEntry = KeepOrAddEmitterEntry(0, 4, Vector(emitterPos), NULL, NULL, NULL, NULL);
+                        u32 secondEmitterEntry =
+                            KeepOrAddEmitterEntry(0, 5, Vector(emitterPos), NULL, NULL, NULL, NULL);
+                        ParticleEmitter *emitter = func_02022a04(firstEmitterEntry);
+                        if (emitter != NULL) {
+                            emitter->mUnk_5c = -32222;
+                            emitter->mUnk_68 = 0x2e14;
+                            emitter->mUnk_6c = 0x29cf;
+                            emitter->mUnk_70 = 0xc5f;
                         }
-                        v18 = func_02022a04(v17);
-                        if (v18 != NULL) {
-                            v18->mUnk_68 = 0x4b17;
-                            v18->mUnk_70 = 0x3999;
+                        emitter = func_02022a04(secondEmitterEntry);
+                        if (emitter != NULL) {
+                            emitter->mUnk_68 = 0x4b17;
+                            emitter->mUnk_70 = 0x3999;
                         }
                         StartSoundWithPanFromFixedX(NCS_SE_MGM_SB_OVER, mPos.mX);
                         mEndFrames++;
@@ -773,18 +774,18 @@ s32 BallScene::DrawObject() {
     if (mPieceCycleFrames >= 32) {
         mPieceCycleFrames = 0;
     }
-    s32 v1 = ((mPos.mY >> 12) - mFinishY) * 124 / (mStartY - mFinishY);
-    DrawEntriesOnBoth(data_ov128_02104230[0], 240, v1 + 34, -1, 0);
+    s32 progressY = ((mPos.mY >> 12) - mFinishY) * 124 / (mStartY - mFinishY);
+    DrawEntriesOnBoth(data_ov128_02104230[0], 240, progressY + 34, -1, 0);
     DrawEntriesOnBoth(data_ov128_02104230[1], 240, 96, -1, 0);
-    Vector v2(0, 0, -4088);
-    RotateYZ(v2, -8192);
-    NNS_G3dGlbLightVector(0, v2.x, v2.y, v2.z);
+    Vector lightVector(0, 0, -4088);
+    RotateYZ(lightVector, -8192);
+    NNS_G3dGlbLightVector(0, lightVector.x, lightVector.y, lightVector.z);
     NNS_G3dGlbLightColor(0, 0x7fff);
     s32 v5 = mRadius;
     s32 v3 = v5 / 2 + v5 * 4;
-    Vec3 v4 = {v3, v3, v3};
+    Vec3 scale = {v3, v3, v3};
     if (mRadius > 0) {
-        mModel.DrawWithScale(&v4);
+        mModel.DrawWithScale(&scale);
     }
     WriteVisibleTileRows();
     for (s32 i = 0; i < 128; i++) {
@@ -794,11 +795,11 @@ s32 BallScene::DrawObject() {
             if (v3 >= v5 - 0x20000) {
                 if (v3 < v5 + 0x1a0000 + (GetScreenGap() << 12)) {
                     if (mPieceIsUpper[i] == 1) {
-                        s32 v7 = mPieceCycleFrames / 4 & 7;
+                        s32 pieceFrameIndex = mPieceCycleFrames / 4 & 7;
                         if (mPieceTouched[i] == 1) {
-                            v7 += 8;
+                            pieceFrameIndex += 8;
                         }
-                        DrawEntriesOnBoth(data_ov128_02103270[v7], mPiecePos[i].mX - mScrollPos.mX >> 12,
+                        DrawEntriesOnBoth(data_ov128_02103270[pieceFrameIndex], mPiecePos[i].mX - mScrollPos.mX >> 12,
                                           (v3 - v5 >> 12) - 272, -1, -1);
                     } else {
                         DrawEntriesOnBoth(data_ov128_02104130[0], mPiecePos[i].mX - mScrollPos.mX >> 12,
@@ -822,15 +823,15 @@ s32 BallScene::DrawObject() {
                                               (v3 - v5 >> 12) - 272, -1, 1);
                             break;
                         case 3: {
-                            s32 v8 = mDecorPos[i].mX;
-                            s32 v9;
-                            if (v8 < 0x80000) {
-                                v9 = 1;
+                            s32 decorX = mDecorPos[i].mX;
+                            s32 decorEntryIndex;
+                            if (decorX < 0x80000) {
+                                decorEntryIndex = 1;
                             } else {
-                                v9 = 0;
+                                decorEntryIndex = 0;
                             }
-                            DrawEntriesOnBoth(data_ov128_0210418c[v9], v8 - mScrollPos.mX >> 12, (v3 - v5 >> 12) - 272,
-                                              -1, 1);
+                            DrawEntriesOnBoth(data_ov128_0210418c[decorEntryIndex], decorX - mScrollPos.mX >> 12,
+                                              (v3 - v5 >> 12) - 272, -1, 1);
                             break;
                         }
                     }
@@ -840,39 +841,39 @@ s32 BallScene::DrawObject() {
     }
     DrawEntriesOnBoth(data_ov128_02104144[0], mStartPos.mX - mScrollPos.mX >> 12,
                       (mStartPos.mY - mScrollPos.mY >> 12) - 272, -1, 2);
-    s32 v10 = mCountdownRemaining;
-    if (v10 <= 240 && v10 > 60) {
-        s32 v11 = v10 / 60;
-        if (v11 >= 4) {
-            v11 = 3;
+    s32 countdownRemaining = mCountdownRemaining;
+    if (countdownRemaining <= 240 && countdownRemaining > 60) {
+        s32 countdownNumber = countdownRemaining / 60;
+        if (countdownNumber >= 4) {
+            countdownNumber = 3;
         }
-        DrawNumberWithMatrix(128, 96, v11, -1, -1, 0x800, 0);
+        DrawNumberWithMatrix(128, 96, countdownNumber, -1, -1, 0x800, 0);
     } else {
-        s32 v12 = mState;
-        if (v12 == 1 || v12 == 2 || (v12 == 3 && mResultRemaining > 0) || (v12 == 4 && mEndFrames <= 60)) {
-            s32 v13 = mFramesRemaining;
-            s32 v14 = v13 / 60;
-            s32 v15 = v13 % 60;
-            s32 v16 = v15 * 100;
-            s32 v17 = v16 / 60;
-            s32 v18;
-            if (v13 < 600) {
-                v18 = 12;
-            } else if (v13 >= 630) {
-                v18 = -260;
+        s32 state = mState;
+        if (state == 1 || state == 2 || (state == 3 && mResultRemaining > 0) || (state == 4 && mEndFrames <= 60)) {
+            s32 framesRemaining = mFramesRemaining;
+            s32 seconds = framesRemaining / 60;
+            s32 remainderFrames = framesRemaining % 60;
+            s32 scaledRemainder = remainderFrames * 100;
+            s32 hundredths = scaledRemainder / 60;
+            s32 timerY;
+            if (framesRemaining < 600) {
+                timerY = 12;
+            } else if (framesRemaining >= 630) {
+                timerY = -260;
             } else {
-                v18 = (600 - v13) * 272 / 30 + 12;
+                timerY = (600 - framesRemaining) * 272 / 30 + 12;
             }
-            DrawNumberUncapped(132, v18, v14, -1, -1, 1, 0);
-            DrawNumberUncapped(156, v18, v17 / 10, -1, -1, 1, 0);
-            s32 v19 = v17 % 10;
-            if (v19 == 5 || v19 == 0) {
-                DrawNumberUncapped(172, v18, v19, -1, -1, 1, 0);
+            DrawNumberUncapped(132, timerY, seconds, -1, -1, 1, 0);
+            DrawNumberUncapped(156, timerY, hundredths / 10, -1, -1, 1, 0);
+            s32 lastDigit = hundredths % 10;
+            if (lastDigit == 5 || lastDigit == 0) {
+                DrawNumberUncapped(172, timerY, lastDigit, -1, -1, 1, 0);
             } else {
-                DrawNumberUncapped(172, v18, v19 + 1, -1, -1, 1, 0);
+                DrawNumberUncapped(172, timerY, lastDigit + 1, -1, -1, 1, 0);
             }
-            DrawMatrixEntryOnBothAsIs(gOamSourceEntries[3], 92, v18, 0);
-            DrawMatrixEntryOnBothAsIs(gOamSourceEntries[7], 144, v18, 0);
+            DrawMatrixEntryOnBothAsIs(gOamSourceEntries[3], 92, timerY, 0);
+            DrawMatrixEntryOnBothAsIs(gOamSourceEntries[7], 144, timerY, 0);
         }
     }
     DrawDrifters();
@@ -888,14 +889,14 @@ void BallScene::ResetGame() {
     reg_GX_POWCNT = reg_GX_POWCNT & ~0x8000;
     mMainOnBottom = 1;
     SetScreenGap(80);
-    s32 v4 = mStartY << 12;
+    s32 startPosY = mStartY << 12;
     mPos.mX = 0x80000;
-    mPos.mY = v4;
+    mPos.mY = startPosY;
     mLastSoundPos.mX = mPos.mX;
     mLastSoundPos.mY = mPos.mY;
-    s32 v5 = mPos.mY - 0x190000;
+    s32 scrollY = mPos.mY - 0x190000;
     mScrollPos.mX = 0;
-    mScrollPos.mY = v5;
+    mScrollPos.mY = scrollY;
     SetMainBg2Scroll(256, mScrollPos.mY >> 12);
     SetMainBg3Scroll(0, mScrollPos.mY >> 12);
     SetSubBg2Scroll(0, (mScrollPos.mY >> 12) + 272);
@@ -906,9 +907,9 @@ void BallScene::ResetGame() {
     reg_G2S_DB_BG3OFS = ((mScrollPos.mY >> 12) + 272) << 16 & 0x1ff0000;
     mPrevPos.mX = mPos.mX;
     mPrevPos.mY = mPos.mY;
-    PlaneVector *v3 = &mPrevPos;
-    mStartPos.mX = v3->mX;
-    mStartPos.mY = v3->mY;
+    PlaneVector *prevPos = &mPrevPos;
+    mStartPos.mX = prevPos->mX;
+    mStartPos.mY = prevPos->mY;
     mVelocity.mX = 0;
     mVelocity.mY = 0;
     mRadius = 16384;
@@ -918,13 +919,13 @@ void BallScene::ResetGame() {
     mPrevRotation.mAngleX = 0;
     mPrevRotation.mAngleY = 0;
     mPrevRotation.mAngleZ = 0;
-    static Vector v1(0, 0x1000, 0);
-    mUnk_5c50.x = v1.x;
-    mUnk_5c50.y = v1.y;
-    mUnk_5c50.z = v1.z;
+    static Vector unitVectorY(0, 0x1000, 0);
+    mUnk_5c50.x = unitVectorY.x;
+    mUnk_5c50.y = unitVectorY.y;
+    mUnk_5c50.z = unitVectorY.z;
     { Vector v2 = mUnk_5c50.Normalize(); }
     mOrientation = gInitialQuaternion;
-    WriteQuaternionBetweenVectors(&mOrientation, &v1, &mUnk_5c50);
+    WriteQuaternionBetweenVectors(&mOrientation, &unitVectorY, &mUnk_5c50);
     mOrientation.Normalize();
     RefreshCameraAndModelMatrix();
     for (s32 i = 0; i < 32; i++) {
@@ -965,7 +966,7 @@ void BallScene::ResetMapPiecesAndDecor() {
     s32 prevLeftSlope;
     s32 prevRightSlope;
     s32 pieceCooldown = 18;
-    s32 v14;
+    s32 row;
     for (i = mRowCount - 1; i >= 0; i--) {
         prevLeftSlope = leftSlope;
         prevRightSlope = rightSlope;
@@ -978,25 +979,25 @@ void BallScene::ResetMapPiecesAndDecor() {
             leftSlope = 0;
             rightSlope = 0;
         } else {
-            s32 v9 = rightWall - leftWall;
-            if (v9 <= 10) {
+            s32 wallGap = rightWall - leftWall;
+            if (wallGap <= 10) {
                 if (leftSlope == 1) {
                     leftSlope = 0;
                 }
                 if (rightSlope == 1) {
                     rightSlope = 0;
                 }
-            } else if (v9 == 11 && leftSlope == 1 && rightSlope == 1) {
+            } else if (wallGap == 11 && leftSlope == 1 && rightSlope == 1) {
                 leftSlope = 0;
                 rightSlope = 0;
-            } else if (v9 >= 13) {
+            } else if (wallGap >= 13) {
                 if (leftSlope == 2) {
                     leftSlope = 0;
                 }
                 if (rightSlope == 2) {
                     rightSlope = 0;
                 }
-            } else if (v9 == 12 && leftSlope == 2 && rightSlope == 2) {
+            } else if (wallGap == 12 && leftSlope == 2 && rightSlope == 2) {
                 leftSlope = 0;
                 rightSlope = 0;
             }
@@ -1117,16 +1118,17 @@ void BallScene::ResetMapPiecesAndDecor() {
             } else {
                 if (rightWall - leftWall >= 13) {
                     if ((AdvanceRandomState(&gTickSeededRandomState.mStateWord) >> 16 & 0x7fff) * 16 >> 15 == 0) {
-                        s32 v11 = leftWall +
-                                  ((rightWall - leftWall - 3) *
-                                       (AdvanceRandomState(&gTickSeededRandomState.mStateWord) >> 16 & 0x7fff) >>
-                                   15) +
-                                  2;
-                        mTileKinds[v11][i] = 12;
+                        s32 randomPieceColumn =
+                            leftWall +
+                            ((rightWall - leftWall - 3) *
+                                 (AdvanceRandomState(&gTickSeededRandomState.mStateWord) >> 16 & 0x7fff) >>
+                             15) +
+                            2;
+                        mTileKinds[randomPieceColumn][i] = 12;
                         pieceCooldown = 16;
                         for (s32 j = 0; j < 128; j++) {
                             if (mPieceActive[j] == 0) {
-                                mPiecePos[j].mX = (v11 * 16 + 8) << 12;
+                                mPiecePos[j].mX = (randomPieceColumn * 16 + 8) << 12;
                                 mPiecePos[j].mY = (i * 16 + 8) << 12;
                                 mPieceActive[j] = 1;
                                 if (i < mRowCount / 2) {
@@ -1138,17 +1140,17 @@ void BallScene::ResetMapPiecesAndDecor() {
                     }
                 } else if (rightWall - leftWall >= 10) {
                     if ((AdvanceRandomState(&gTickSeededRandomState.mStateWord) >> 16 & 0x7fff) * 16 >> 15 == 0) {
-                        s32 v11;
+                        s32 edgePieceColumn;
                         if ((AdvanceRandomState(&gTickSeededRandomState.mStateWord) >> 16 & 0x7fff) * 2 >> 15 == 0) {
-                            v11 = leftWall + 2;
+                            edgePieceColumn = leftWall + 2;
                         } else {
-                            v11 = rightWall - 2;
+                            edgePieceColumn = rightWall - 2;
                         }
-                        mTileKinds[v11][i] = 12;
+                        mTileKinds[edgePieceColumn][i] = 12;
                         pieceCooldown = 16;
                         for (s32 j = 0; j < 128; j++) {
                             if (mPieceActive[j] == 0) {
-                                mPiecePos[j].mX = (v11 * 16 + 8) << 12;
+                                mPiecePos[j].mX = (edgePieceColumn * 16 + 8) << 12;
                                 mPiecePos[j].mY = (i * 16 + 8) << 12;
                                 mPieceActive[j] = 1;
                                 if (i < mRowCount / 2) {
@@ -1173,19 +1175,20 @@ void BallScene::ResetMapPiecesAndDecor() {
             }
         }
     }
-    s32 v13 = 0;
-    for (v14 = mRowCount - 1; v14 >= 0; v14--) {
+    s32 decorCount = 0;
+    for (row = mRowCount - 1; row >= 0; row--) {
         for (s32 j = 0; j < 16; j++) {
-            if (mTileKinds[j][v14] == TILE_KIND_SOLID_FULL) {
-                s32 v17 = (AdvanceRandomState(&gTickSeededRandomState.mStateWord) >> 16 & 0x7fff) * 16 >> 15;
-                if (v17 < 4) {
-                    mTileKinds[j][v14] = v17 + 29;
-                } else if (v17 == 4 && v13 < 128) {
-                    mDecorPos[v13].mX = (j * 16 + 8) << 12;
-                    mDecorPos[v13].mY = (v14 * 16 + 8) << 12;
-                    mDecorActive[v13] = 1;
-                    mDecorKind[v13] = (AdvanceRandomState(&gTickSeededRandomState.mStateWord) >> 16 & 0x7fff) * 4 >> 15;
-                    v13++;
+            if (mTileKinds[j][row] == TILE_KIND_SOLID_FULL) {
+                s32 randomValue = (AdvanceRandomState(&gTickSeededRandomState.mStateWord) >> 16 & 0x7fff) * 16 >> 15;
+                if (randomValue < 4) {
+                    mTileKinds[j][row] = randomValue + 29;
+                } else if (randomValue == 4 && decorCount < 128) {
+                    mDecorPos[decorCount].mX = (j * 16 + 8) << 12;
+                    mDecorPos[decorCount].mY = (row * 16 + 8) << 12;
+                    mDecorActive[decorCount] = 1;
+                    mDecorKind[decorCount] =
+                        (AdvanceRandomState(&gTickSeededRandomState.mStateWord) >> 16 & 0x7fff) * 4 >> 15;
+                    decorCount++;
                 }
             }
         }
@@ -1255,14 +1258,14 @@ void BallScene::WriteVisibleTileRows() {
 }
 
 void BallScene::RefreshCameraAndModelMatrix() {
-    s32 v1 = FX_Div(0xc0000, data_02080304[0x80]);
+    s32 cameraDistance = FX_Div(0xc0000, data_02080304[0x80]);
     if (mMainOnBottom == 0) {
         mCamera.mCamTarget.x = 0;
         mCamera.mCamTarget.y = 0xd0000;
         mCamera.mCamTarget.z = 0;
         mCamera.mCamPos.x = 0;
         mCamera.mCamPos.y = 0;
-        mCamera.mCamPos.z = v1;
+        mCamera.mCamPos.z = cameraDistance;
         mCamera.mFovAngle = 512;
         mCamera.RefreshMatrices();
     } else {
@@ -1271,13 +1274,13 @@ void BallScene::RefreshCameraAndModelMatrix() {
         mCamera.mCamTarget.z = 0;
         mCamera.mCamPos.x = 0;
         mCamera.mCamPos.y = 0;
-        mCamera.mCamPos.z = v1;
+        mCamera.mCamPos.z = cameraDistance;
         mCamera.mFovAngle = 512;
         mCamera.RefreshMatrices();
     }
     {
-        Vector v2(mPos.mX - 0x80000, mScrollPos.mY - mPos.mY + 0x110000, 0);
-        WriteTranslationMatrix(&gScratchMatrix, v2.x, v2.y, v2.z);
+        Vector translation(mPos.mX - 0x80000, mScrollPos.mY - mPos.mY + 0x110000, 0);
+        WriteTranslationMatrix(&gScratchMatrix, translation.x, translation.y, translation.z);
     }
     ConcatRotationMatrixZ(&gScratchMatrix, mRotation.mAngleZ);
     ConcatRotationMatrixX(&gScratchMatrix, mRotation.mAngleX);
@@ -1286,161 +1289,162 @@ void BallScene::RefreshCameraAndModelMatrix() {
 }
 
 void BallScene::ResolveContacts() {
-    s32 v3;
-    PlaneVector a;
-    s32 v1;
+    s32 hadContact;
+    PlaneVector point;
+    s32 fastContact;
     for (s32 i = 0; i < 32; i++) {
         mPointContactNow[i] = 0;
         mPointContactAny[i] = 0;
         mPointBlocked[i] = 0;
     }
-    mPieceContact = v1 = 0;
-    s32 v2 = IsPointBlocked(&PlaneVector(mPos));
+    mPieceContact = fastContact = 0;
+    s32 centerBlocked = IsPointBlocked(&PlaneVector(mPos));
     s32 k = 0;
-    PlaneVector b;
+    PlaneVector contactPoint;
     do {
-        v3 = 0;
+        hadContact = 0;
         s16 x = 0;
         for (s32 i = 0; i < 32; i++) {
             mPointContactNow[i] = 0;
-            a.mX = 0;
-            a.mY = 0;
-            a.mY += mRadius;
-            Rotate(a, x);
-            a.mX += mPos.mX;
-            a.mY += mPos.mY;
-            if (IsPointSolid(&PlaneVector(a.mX, a.mY))) {
+            point.mX = 0;
+            point.mY = 0;
+            point.mY += mRadius;
+            Rotate(point, x);
+            point.mX += mPos.mX;
+            point.mY += mPos.mY;
+            if (IsPointSolid(&PlaneVector(point.mX, point.mY))) {
                 mPointContactNow[i] = 1;
                 mPointContactAny[i] = 1;
-                v3 = 1;
+                hadContact = 1;
                 if (ComputeLength(mVelocity) >= 0x800) {
-                    v1 = 1;
+                    fastContact = 1;
                 }
-                b.mX = a.mX;
-                b.mY = a.mY;
+                contactPoint.mX = point.mX;
+                contactPoint.mY = point.mY;
             } else {
-                if (TryMarkPieceTouched(&PlaneVector(a.mX, a.mY))) {
+                if (TryMarkPieceTouched(&PlaneVector(point.mX, point.mY))) {
                     mPointContactNow[i] = 1;
                     mPointContactAny[i] = 1;
                     mPieceContact = 1;
-                    v3 = 1;
-                    b.mX = a.mX;
-                    b.mY = a.mY;
+                    hadContact = 1;
+                    contactPoint.mX = point.mX;
+                    contactPoint.mY = point.mY;
                 }
             }
-            if (IsPointBlocked(&PlaneVector(a.mX, a.mY))) {
+            if (IsPointBlocked(&PlaneVector(point.mX, point.mY))) {
                 mPointBlocked[i] = 1;
             } else {
                 mPointBlocked[i] = 0;
             }
             x += 0x800;
         }
-        PlaneVector c(0, 0);
+        PlaneVector pushVector(0, 0);
         s16 y = 0;
-        if (v3 != 0) {
+        if (hadContact != 0) {
             for (s32 i = 0; i < 32; i++) {
                 if (mPointContactNow[i] == 1) {
-                    PlaneVector d(0, 0x800);
-                    Rotate(d, y);
-                    c.mX += d.mX;
-                    c.mY += d.mY;
+                    PlaneVector contactDirection(0, 0x800);
+                    Rotate(contactDirection, y);
+                    pushVector.mX += contactDirection.mX;
+                    pushVector.mY += contactDirection.mY;
                 }
                 y += 0x800;
             }
-            c.TryNormalize();
+            pushVector.TryNormalize();
             if (ComputeLength(mVelocity) < 0x800) {
-                c.MultiplyInPlace(ComputeLength(mVelocity));
+                pushVector.MultiplyInPlace(ComputeLength(mVelocity));
             } else {
-                c.MultiplyInPlace(0x800);
+                pushVector.MultiplyInPlace(0x800);
             }
-            mPos.mX -= c.mX;
-            mPos.mY -= c.mY;
-        } else if (v2 == 1) {
-            s32 w = 1;
+            mPos.mX -= pushVector.mX;
+            mPos.mY -= pushVector.mY;
+        } else if (centerBlocked == 1) {
+            s32 allBlocked = 1;
             for (s32 i = 0; i < 32; i++) {
                 if (mPointBlocked[i] == 1) {
-                    PlaneVector e(0, 0x1000);
-                    Rotate(e, y);
-                    c.mX += e.mX;
-                    c.mY += e.mY;
+                    PlaneVector blockedDirection(0, 0x1000);
+                    Rotate(blockedDirection, y);
+                    pushVector.mX += blockedDirection.mX;
+                    pushVector.mY += blockedDirection.mY;
                 } else {
-                    w = 0;
+                    allBlocked = 0;
                 }
                 y += 0x800;
             }
-            c.TryNormalize();
-            mVelocity.mX += c.mX;
-            mVelocity.mY += c.mY;
-            if (w == 1) {
+            pushVector.TryNormalize();
+            mVelocity.mX += pushVector.mX;
+            mVelocity.mY += pushVector.mY;
+            if (allBlocked == 1) {
                 mAllPointsBlocked = 1;
             }
         }
         k++;
-    } while (v3 == 1 && k < 33);
+    } while (hadContact == 1 && k < 33);
     if (mPieceContact == 1) {
-        s32 r4 = ComputeLength(mVelocity);
-        mRadius -= r4;
+        s32 speed = ComputeLength(mVelocity);
+        mRadius -= speed;
         if (mRadius < 0x4000) {
             mRadius = 0x4000;
         }
-        if (r4 >= 0x800) {
-            Vector f(b.mX - 0x80000, mScrollPos.mY - b.mY + 0x110000, mRadius);
-            u32 g1 = KeepOrAddEmitterEntry(0, 4, Vector(f), NULL, NULL, NULL, NULL);
-            u32 g2 = KeepOrAddEmitterEntry(0, 5, Vector(f), NULL, NULL, NULL, NULL);
-            ParticleEmitter *p = func_02022a04(g1);
-            if (p != NULL) {
-                p->mUnk_5c = (s16) ((mRadius - 0x4000) * 11 / 60 + 0x3000);
-                p->mUnk_68 = (s16) ((mRadius - 0x4000) * 36 / 10 / 60 + 0x1333);
-                p->mUnk_6c = (s16) ((mRadius - 0x4000) * 26 / 10 / 60 + 0x1666);
-                p->mUnk_70 = (s16) (((mRadius - 0x4000) << 3) / 10 / 60 + 0x666);
+        if (speed >= 0x800) {
+            Vector emitterPos(contactPoint.mX - 0x80000, mScrollPos.mY - contactPoint.mY + 0x110000, mRadius);
+            u32 firstEmitterEntry = KeepOrAddEmitterEntry(0, 4, Vector(emitterPos), NULL, NULL, NULL, NULL);
+            u32 secondEmitterEntry = KeepOrAddEmitterEntry(0, 5, Vector(emitterPos), NULL, NULL, NULL, NULL);
+            ParticleEmitter *emitter = func_02022a04(firstEmitterEntry);
+            if (emitter != NULL) {
+                emitter->mUnk_5c = (s16) ((mRadius - 0x4000) * 11 / 60 + 0x3000);
+                emitter->mUnk_68 = (s16) ((mRadius - 0x4000) * 36 / 10 / 60 + 0x1333);
+                emitter->mUnk_6c = (s16) ((mRadius - 0x4000) * 26 / 10 / 60 + 0x1666);
+                emitter->mUnk_70 = (s16) (((mRadius - 0x4000) << 3) / 10 / 60 + 0x666);
             }
-            p = func_02022a04(g2);
-            if (p != NULL) {
-                p->mUnk_68 = (s16) ((mRadius - 0x4000) * 62 / 10 / 60 + 0x1ccc);
-                p->mUnk_70 = (s16) ((mRadius - 0x4000) * 45 / 10 / 60 + 0x1800);
+            emitter = func_02022a04(secondEmitterEntry);
+            if (emitter != NULL) {
+                emitter->mUnk_68 = (s16) ((mRadius - 0x4000) * 62 / 10 / 60 + 0x1ccc);
+                emitter->mUnk_70 = (s16) ((mRadius - 0x4000) * 45 / 10 / 60 + 0x1800);
             }
             if (mState == 1) {
-                StartSoundWithPanFromFixedX(NCS_SE_MGM_SB_CRASH, b.mX);
+                StartSoundWithPanFromFixedX(NCS_SE_MGM_SB_CRASH, contactPoint.mX);
                 if (mUpperPieceTouched == 1) {
                     StartSoundWithPanFromFixedX(NCS_SE_MGM_SB_PENGUIN, mUpperPiecePos.mX);
                     mUpperPieceTouched = 0;
                 }
             }
         }
-    } else if (v1 == 1) {
+    } else if (fastContact == 1) {
         if (mState == 1) {
-            StartSoundWithPanFromFixedX(NCS_SE_MGM_SB_COL, b.mX);
+            StartSoundWithPanFromFixedX(NCS_SE_MGM_SB_COL, contactPoint.mX);
         }
     }
     mUpperPieceTouched = 0;
-    PlaneVector g;
-    PlaneVector h;
-    g.mX = 0;
-    g.mY = 0;
+    PlaneVector negatedContactDirection;
+    PlaneVector anyContactDirection;
+    negatedContactDirection.mX = 0;
+    negatedContactDirection.mY = 0;
     for (s32 i = 0; i < 32; i++) {
         if (mPointContactAny[i] == 1) {
-            h.mX = 0;
-            h.mY = 0x1000;
-            Rotate(h, (s16) ((i << 16) / 32));
-            g.mX -= h.mX;
-            g.mY -= h.mY;
+            anyContactDirection.mX = 0;
+            anyContactDirection.mY = 0x1000;
+            Rotate(anyContactDirection, (s16) ((i << 16) / 32));
+            negatedContactDirection.mX -= anyContactDirection.mX;
+            negatedContactDirection.mY -= anyContactDirection.mY;
         }
     }
-    if (g.mX != 0 || g.mY != 0) {
-        g.TryNormalize();
-        s32 v4 = (s32) (((s64) mVelocity.mX * g.mX + 0x800) >> 12) + (s32) (((s64) mVelocity.mY * g.mY + 0x800) >> 12);
+    if (negatedContactDirection.mX != 0 || negatedContactDirection.mY != 0) {
+        negatedContactDirection.TryNormalize();
+        s32 velocityProjection = (s32) (((s64) mVelocity.mX * negatedContactDirection.mX + 0x800) >> 12) +
+                                 (s32) (((s64) mVelocity.mY * negatedContactDirection.mY + 0x800) >> 12);
         if (mPieceContact == 1) {
-            s32 v5 = (s32) (((s64) v4 * 0x1800 + 0x800) >> 12);
-            mVelocity.mX -= (s32) (((s64) v5 * g.mX + 0x800) >> 12);
-            mVelocity.mY -= (s32) (((s64) v5 * g.mY + 0x800) >> 12);
-            u16 v6 = ComputeAngleFromComponents(mVelocity.mY, mVelocity.mX);
-            s32 v7 = data_02080304[(v6 >> 4) * 2];
-            mVelocity.mX = mVelocity.mX / 8 + (s32) (((s64) mVelocity.mX * v7 + 0x800) >> 12) / 4;
-            mVelocity.mY = mVelocity.mY / 8 + (s32) (((s64) mVelocity.mY * v7 + 0x800) >> 12) / 4;
+            s32 pieceRemovedSpeed = (s32) (((s64) velocityProjection * 0x1800 + 0x800) >> 12);
+            mVelocity.mX -= (s32) (((s64) pieceRemovedSpeed * negatedContactDirection.mX + 0x800) >> 12);
+            mVelocity.mY -= (s32) (((s64) pieceRemovedSpeed * negatedContactDirection.mY + 0x800) >> 12);
+            u16 velocityAngle = ComputeAngleFromComponents(mVelocity.mY, mVelocity.mX);
+            s32 angleFactor = data_02080304[(velocityAngle >> 4) * 2];
+            mVelocity.mX = mVelocity.mX / 8 + (s32) (((s64) mVelocity.mX * angleFactor + 0x800) >> 12) / 4;
+            mVelocity.mY = mVelocity.mY / 8 + (s32) (((s64) mVelocity.mY * angleFactor + 0x800) >> 12) / 4;
         } else {
-            s32 v5 = (s32) (((s64) v4 * 0x1200 + 0x800) >> 12);
-            mVelocity.mX -= (s32) (((s64) v5 * g.mX + 0x800) >> 12);
-            mVelocity.mY -= (s32) (((s64) v5 * g.mY + 0x800) >> 12);
+            s32 removedSpeed = (s32) (((s64) velocityProjection * 0x1200 + 0x800) >> 12);
+            mVelocity.mX -= (s32) (((s64) removedSpeed * negatedContactDirection.mX + 0x800) >> 12);
+            mVelocity.mY -= (s32) (((s64) removedSpeed * negatedContactDirection.mY + 0x800) >> 12);
         }
     }
 }
@@ -1448,20 +1452,20 @@ void BallScene::ResolveContacts() {
 BOOL BallScene::IsPointSolid(PlaneVector *point) {
     s32 fixedRow = point->mY;
     if (fixedRow < -0x20000) {
-        return 1;
+        return TRUE;
     }
     if (fixedRow >= mRowCount << 16) {
-        return 1;
+        return TRUE;
     }
     if (fixedRow >= mScrollPos.mY + 0x1d0000) {
-        return 1;
+        return TRUE;
     }
     s32 fixedColumn = point->mX;
     if (fixedColumn < 0) {
-        return 1;
+        return TRUE;
     }
     if (fixedColumn >= 0x100000) {
-        return 1;
+        return TRUE;
     }
     u16 tileKind;
     if (fixedRow < 0) {
@@ -1478,65 +1482,65 @@ BOOL BallScene::IsPointSolid(PlaneVector *point) {
     switch (tileKind) {
         case TILE_KIND_EMPTY:
         case TILE_KIND_FINISH_ROW_EMPTY:
-            return 0;
+            return FALSE;
         case TILE_KIND_SOLID_FULL:
-            return 1;
+            return TRUE;
         case TILE_KIND_SOLID_LEFT_HALF:
         case TILE_KIND_FINISH_ROW_SOLID_LEFT_HALF:
             if ((pixelColumn & 8) == 0) {
-                return 1;
+                return TRUE;
             }
-            return 0;
+            return FALSE;
         case TILE_KIND_SOLID_ALL_BUT_BOTTOM_RIGHT_TRIANGLE:
             if (inTileSum < 24) {
-                return 1;
+                return TRUE;
             }
-            return 0;
+            return FALSE;
         case TILE_KIND_SOLID_TOP_LEFT_TRIANGLE:
             if (inTileSum < 8) {
-                return 1;
+                return TRUE;
             }
-            return 0;
+            return FALSE;
         case TILE_KIND_SOLID_ALL_BUT_TOP_RIGHT_TRIANGLE:
             if (inTileDiff < 8) {
-                return 1;
+                return TRUE;
             }
-            return 0;
+            return FALSE;
         case TILE_KIND_SOLID_BOTTOM_LEFT_TRIANGLE:
             if (inTileDiff < -8) {
-                return 1;
+                return TRUE;
             }
-            return 0;
+            return FALSE;
         case TILE_KIND_SOLID_RIGHT_HALF:
         case TILE_KIND_FINISH_ROW_SOLID_RIGHT_HALF:
             if ((pixelColumn & 8) != 0) {
-                return 1;
+                return TRUE;
             }
-            return 0;
+            return FALSE;
         case TILE_KIND_SOLID_TOP_RIGHT_TRIANGLE:
             if (inTileDiff >= 8) {
-                return 1;
+                return TRUE;
             }
-            return 0;
+            return FALSE;
         case TILE_KIND_SOLID_ALL_BUT_BOTTOM_LEFT_TRIANGLE:
             if (inTileDiff >= -8) {
-                return 1;
+                return TRUE;
             }
-            return 0;
+            return FALSE;
         case TILE_KIND_SOLID_BOTTOM_RIGHT_TRIANGLE:
             if (inTileSum >= 24) {
-                return 1;
+                return TRUE;
             }
-            return 0;
+            return FALSE;
         case TILE_KIND_SOLID_ALL_BUT_TOP_LEFT_TRIANGLE:
             if (inTileSum >= 8) {
-                return 1;
+                return TRUE;
             }
-            return 0;
+            return FALSE;
         case 12:
-            return 0;
+            return FALSE;
         default:
-            return 0;
+            return FALSE;
     }
 }
 
@@ -1572,99 +1576,99 @@ BOOL BallScene::TryMarkPieceTouched(PlaneVector *point) {
                 mUpperPiecePos.mX = mPiecePos[i].mX;
                 mUpperPiecePos.mY = mPiecePos[i].mY;
             }
-            return 1;
+            return TRUE;
         }
     }
-    return 0;
+    return FALSE;
 }
 
-BOOL BallScene::IsPointBlocked(PlaneVector *a) {
-    s32 v1 = a->mX;
-    if (v1 < 0) {
-        return 1;
+BOOL BallScene::IsPointBlocked(PlaneVector *point) {
+    s32 fixedColumn = point->mX;
+    if (fixedColumn < 0) {
+        return TRUE;
     }
-    if (v1 >= 0x100000) {
-        return 1;
+    if (fixedColumn >= 0x100000) {
+        return TRUE;
     }
-    s32 v2 = a->mY;
-    if (v2 < 0) {
-        return 0;
+    s32 fixedRow = point->mY;
+    if (fixedRow < 0) {
+        return FALSE;
     }
-    if (v2 >= mRowCount << 16) {
-        return 0;
+    if (fixedRow >= mRowCount << 16) {
+        return FALSE;
     }
-    if (v2 >= mScrollPos.mY + 0x1d0000) {
-        return 0;
+    if (fixedRow >= mScrollPos.mY + 0x1d0000) {
+        return FALSE;
     }
-    s32 v3 = v1 >> 12;
-    s32 v4 = v2 >> 12;
-    u16 v5 = mTileKinds[v3 / 16][v4 / 16];
-    s32 v7 = v4 & 15;
-    s32 v6 = v3 & 15;
-    s32 v8 = v6 + v7;
-    s32 v9 = v6 - v7;
-    switch (v5) {
+    s32 pixelColumn = fixedColumn >> 12;
+    s32 pixelRow = fixedRow >> 12;
+    u16 tileKind = mTileKinds[pixelColumn / 16][pixelRow / 16];
+    s32 localRow = pixelRow & 15;
+    s32 localColumn = pixelColumn & 15;
+    s32 inTileSum = localColumn + localRow;
+    s32 inTileDiff = localColumn - localRow;
+    switch (tileKind) {
         case TILE_KIND_EMPTY:
         case TILE_KIND_FINISH_ROW_EMPTY:
-            return 0;
+            return FALSE;
         case TILE_KIND_BLOCKED_FULL:
-            return 1;
+            return TRUE;
         case TILE_KIND_BLOCKED_LEFT_HALF:
         case 27:
-            if ((v3 & 8) == 0) {
-                return 1;
+            if ((pixelColumn & 8) == 0) {
+                return TRUE;
             }
-            return 0;
+            return FALSE;
         case TILE_KIND_BLOCKED_ALL_BUT_BOTTOM_RIGHT_TRIANGLE:
-            if (v8 < 24) {
-                return 1;
+            if (inTileSum < 24) {
+                return TRUE;
             }
-            return 0;
+            return FALSE;
         case TILE_KIND_BLOCKED_TOP_LEFT_TRIANGLE:
-            if (v8 < 8) {
-                return 1;
+            if (inTileSum < 8) {
+                return TRUE;
             }
-            return 0;
+            return FALSE;
         case TILE_KIND_BLOCKED_ALL_BUT_TOP_RIGHT_TRIANGLE:
-            if (v9 < 8) {
-                return 1;
+            if (inTileDiff < 8) {
+                return TRUE;
             }
-            return 0;
+            return FALSE;
         case TILE_KIND_BLOCKED_BOTTOM_LEFT_TRIANGLE:
-            if (v9 < -8) {
-                return 1;
+            if (inTileDiff < -8) {
+                return TRUE;
             }
-            return 0;
+            return FALSE;
         case TILE_KIND_BLOCKED_RIGHT_HALF:
         case 28:
-            if ((v3 & 8) != 0) {
-                return 1;
+            if ((pixelColumn & 8) != 0) {
+                return TRUE;
             }
-            return 0;
+            return FALSE;
         case TILE_KIND_BLOCKED_TOP_RIGHT_TRIANGLE:
-            if (v9 >= 8) {
-                return 1;
+            if (inTileDiff >= 8) {
+                return TRUE;
             }
-            return 0;
+            return FALSE;
         case TILE_KIND_BLOCKED_ALL_BUT_BOTTOM_LEFT_TRIANGLE:
-            if (v9 >= -8) {
-                return 1;
+            if (inTileDiff >= -8) {
+                return TRUE;
             }
-            return 0;
+            return FALSE;
         case TILE_KIND_BLOCKED_BOTTOM_RIGHT_TRIANGLE:
-            if (v8 >= 24) {
-                return 1;
+            if (inTileSum >= 24) {
+                return TRUE;
             }
-            return 0;
+            return FALSE;
         case TILE_KIND_BLOCKED_ALL_BUT_TOP_LEFT_TRIANGLE:
-            if (v8 >= 8) {
-                return 1;
+            if (inTileSum >= 8) {
+                return TRUE;
             }
-            return 0;
+            return FALSE;
         case 12:
-            return 0;
+            return FALSE;
         default:
-            return 0;
+            return FALSE;
     }
 }
 

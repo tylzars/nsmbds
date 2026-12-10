@@ -67,21 +67,21 @@ Process *CreateFlagSequenceGate(void) {
     return new FlagSequenceGate;
 }
 
-BOOL FlagGate::SetCurrentFunc(FlagGateFn *a) {
-    if (mCurrentFuncEntry != a) {
-        if (mCurrentFuncEntry != 0) {
+BOOL FlagGate::SetCurrentFunc(FlagGateFn *newFuncEntry) {
+    if (mCurrentFuncEntry != newFuncEntry) {
+        if (mCurrentFuncEntry != NULL) {
             mCurrentFuncStep = -1;
             (this->*(*mCurrentFuncEntry))();
         }
-        mCurrentFuncEntry = a;
+        mCurrentFuncEntry = newFuncEntry;
         mCurrentFuncStep = 0;
         (this->*(*mCurrentFuncEntry))();
     }
-    return 1;
+    return TRUE;
 }
 
 void FlagGate::AdvanceCurrentFuncOrDefault() {
-    if (mCurrentFuncEntry == 0) {
+    if (mCurrentFuncEntry == NULL) {
         SetCurrentFunc(&gFlagGateDefaultFuncEntry);
     }
     (this->*(*mCurrentFuncEntry))();
@@ -92,7 +92,7 @@ BOOL FlagGate::NopHandler() {
     if (step == 0) {
         mCurrentFuncStep = step + 1;
     }
-    return 1;
+    return TRUE;
 }
 
 BOOL FlagGate::AdvanceWriteOnAllFlags() {
@@ -127,7 +127,7 @@ BOOL FlagGate::AdvanceWriteOnAllFlags() {
             mPrevMaskedFlags = maskedFlags;
         }
     }
-    return 1;
+    return TRUE;
 }
 
 BOOL FlagGate::AdvanceWriteOnAnyFlag() {
@@ -162,7 +162,7 @@ BOOL FlagGate::AdvanceWriteOnAnyFlag() {
             mPrevMaskedFlags = maskedFlags;
         }
     }
-    return 1;
+    return TRUE;
 }
 
 BOOL FlagGate::AdvanceWriteRandomFlag() {
@@ -179,28 +179,28 @@ BOOL FlagGate::AdvanceWriteRandomFlag() {
                 u8 i;
                 u8 chosenFlag;
                 u8 candidateFlags[4];
-                u8 v7 = mFirstChoiceFlag;
-                candidateFlags[0] = v7;
-                u8 v8 = mSecondChoiceFlag;
-                candidateFlags[1] = v8;
-                u8 v9 = mThirdChoiceFlag;
-                candidateFlags[2] = v9;
-                u8 v10 = mFourthChoiceFlag;
-                candidateFlags[3] = v10;
+                u8 randomCandidate = mFirstChoiceFlag;
+                candidateFlags[0] = randomCandidate;
+                u8 secondChoiceFlag = mSecondChoiceFlag;
+                candidateFlags[1] = secondChoiceFlag;
+                u8 thirdChoiceFlag = mThirdChoiceFlag;
+                candidateFlags[2] = thirdChoiceFlag;
+                u8 fourthChoiceFlag = mFourthChoiceFlag;
+                candidateFlags[3] = fourthChoiceFlag;
                 for (i = 0; i < 4; i++) {
                     if (candidateFlags[i] != 0xff) {
                         chosenFlag = candidateFlags[i];
                     }
                 }
                 if (randomIndex == 1) {
-                    v7 = v8;
+                    randomCandidate = secondChoiceFlag;
                 } else if (randomIndex == 2) {
-                    v7 = v9;
+                    randomCandidate = thirdChoiceFlag;
                 } else if (randomIndex == 3) {
-                    v7 = v10;
+                    randomCandidate = fourthChoiceFlag;
                 }
-                if (v7 != 0xff) {
-                    chosenFlag = v7;
+                if (randomCandidate != 0xff) {
+                    chosenFlag = randomCandidate;
                 }
                 if ((mParameter & 1) != 0) {
                     WriteFlagAndFlagTimer(chosenFlag, 0, 0, 0, 0);
@@ -215,7 +215,7 @@ BOOL FlagGate::AdvanceWriteRandomFlag() {
             mPrevMaskedFlags = maskedFlags;
         }
     }
-    return 1;
+    return TRUE;
 }
 
 BOOL FlagGate::AdvanceWriteTimedFlag() {
@@ -261,7 +261,7 @@ BOOL FlagGate::AdvanceWriteTimedFlag() {
             mPrevMaskedFlags = maskedFlags;
         }
     }
-    return 1;
+    return TRUE;
 }
 
 BOOL FlagGate::IsEveryEntryInZoneFlagged() {
@@ -277,70 +277,75 @@ BOOL FlagGate::IsEveryEntryInZoneFlagged() {
         if ((data_ov000_020c529c[entry->mUnk_00].mUnk_10 & 0x2000) == 0 && zoneRect[0] <= entryColumn &&
             entryColumn <= rectRight && zoneRect[1] >= entryRow && entryRow >= rectBottom) {
             if ((*entryFlag & 8) == 0) {
-                return 0;
+                return FALSE;
             }
         }
     }
-    return 1;
+    return TRUE;
 }
 
 BOOL FlagGate::AdvanceWriteOnPlayerConditions() {
-    s8 v1 = mCurrentFuncStep;
-    if (v1 == 0) {
-        mCurrentFuncStep = v1 + 1;
-    } else if (v1 != -1) {
+    s8 step = mCurrentFuncStep;
+    if (step == 0) {
+        mCurrentFuncStep = step + 1;
+    } else if (step != -1) {
         u8 v2 = 0;
         if (mPositionZoneId == 0xff) {
             v2 |= 1;
         } else {
-            s32 v3[4];
-            u8 v6;
-            SlotPlayer *v7;
-            SlotPlayer *v8;
-            Vector *v9;
-            Vector *v10;
-            FindZoneRectById(mPositionZoneId, v3);
-            s32 v4 = v3[0] + v3[2];
-            s32 v5 = v3[1] - v3[3];
+            s32 zoneRect[4];
+            u8 playerSlot;
+            SlotPlayer *slotPlayer;
+            SlotPlayer *secondSlotPlayer;
+            Vector *slotPlayerPos;
+            Vector *secondSlotPlayerPos;
+            FindZoneRectById(mPositionZoneId, zoneRect);
+            s32 rectRight = zoneRect[0] + zoneRect[2];
+            s32 rectBottom = zoneRect[1] - zoneRect[3];
             if (mPlayerSlotPlusOne != 0) {
-                v6 = mPlayerSlotPlusOne - 1;
+                playerSlot = mPlayerSlotPlusOne - 1;
                 if (GetSlotCount() == 2) {
-                    v7 = GetObjectBySlot(0);
-                    v8 = GetObjectBySlot(1);
-                    if (v6 == v7->mOwnerSlot || v6 == v8->mOwnerSlot) {
-                        if (v6 == v8->mOwnerSlot) {
-                            v7 = v8;
+                    slotPlayer = GetObjectBySlot(0);
+                    secondSlotPlayer = GetObjectBySlot(1);
+                    if (playerSlot == slotPlayer->mOwnerSlot || playerSlot == secondSlotPlayer->mOwnerSlot) {
+                        if (playerSlot == secondSlotPlayer->mOwnerSlot) {
+                            slotPlayer = secondSlotPlayer;
                         }
-                        v9 = &v7->mPos;
-                        if (v3[0] <= v9->x && v9->x <= v4 && v3[1] >= v9->y && v9->y >= v5) {
+                        slotPlayerPos = &slotPlayer->mPos;
+                        if (zoneRect[0] <= slotPlayerPos->x && slotPlayerPos->x <= rectRight &&
+                            zoneRect[1] >= slotPlayerPos->y && slotPlayerPos->y >= rectBottom) {
                             v2 |= 1;
                         }
                     }
                 } else {
-                    v7 = GetCurrentSlotObject();
-                    if (v6 == v7->mOwnerSlot) {
-                        v9 = &v7->mPos;
-                        if (v3[0] <= v9->x && v9->x <= v4 && v3[1] >= v9->y && v9->y >= v5) {
+                    slotPlayer = GetCurrentSlotObject();
+                    if (playerSlot == slotPlayer->mOwnerSlot) {
+                        slotPlayerPos = &slotPlayer->mPos;
+                        if (zoneRect[0] <= slotPlayerPos->x && slotPlayerPos->x <= rectRight &&
+                            zoneRect[1] >= slotPlayerPos->y && slotPlayerPos->y >= rectBottom) {
                             v2 |= 1;
                         }
                     }
                 }
             } else {
                 if (GetSlotCount() == 2) {
-                    v7 = GetObjectBySlot(v2);
-                    v8 = GetObjectBySlot(1);
-                    v9 = &v7->mPos;
-                    v10 = &v8->mPos;
-                    if (v3[0] <= v9->x && v9->x <= v4 && v3[1] >= v9->y && v9->y >= v5) {
+                    slotPlayer = GetObjectBySlot(v2);
+                    secondSlotPlayer = GetObjectBySlot(1);
+                    slotPlayerPos = &slotPlayer->mPos;
+                    secondSlotPlayerPos = &secondSlotPlayer->mPos;
+                    if (zoneRect[0] <= slotPlayerPos->x && slotPlayerPos->x <= rectRight &&
+                        zoneRect[1] >= slotPlayerPos->y && slotPlayerPos->y >= rectBottom) {
                         v2 |= 1;
                     }
-                    if (v3[0] <= v10->x && v10->x <= v4 && v3[1] >= v10->y && v10->y >= v5) {
+                    if (zoneRect[0] <= secondSlotPlayerPos->x && secondSlotPlayerPos->x <= rectRight &&
+                        zoneRect[1] >= secondSlotPlayerPos->y && secondSlotPlayerPos->y >= rectBottom) {
                         v2 |= 1;
                     }
                 } else {
-                    v7 = GetCurrentSlotObject();
-                    v9 = &v7->mPos;
-                    if (v3[0] <= v9->x && v9->x <= v4 && v3[1] >= v9->y && v9->y >= v5) {
+                    slotPlayer = GetCurrentSlotObject();
+                    slotPlayerPos = &slotPlayer->mPos;
+                    if (zoneRect[0] <= slotPlayerPos->x && slotPlayerPos->x <= rectRight &&
+                        zoneRect[1] >= slotPlayerPos->y && slotPlayerPos->y >= rectBottom) {
                         v2 |= 1;
                     }
                 }
@@ -355,52 +360,52 @@ BOOL FlagGate::AdvanceWriteOnPlayerConditions() {
             v2 |= 4;
         } else {
             if (mPlayerSlotPlusOne != 0) {
-                u8 v6 = mPlayerSlotPlusOne - 1;
+                u8 playerSlot = mPlayerSlotPlusOne - 1;
                 if (GetSlotCount() == 2) {
-                    SlotPlayer *v7 = GetObjectBySlot(0);
-                    SlotPlayer *v8 = GetObjectBySlot(1);
-                    if (v6 == v7->mOwnerSlot || v6 == v8->mOwnerSlot) {
-                        if (v6 == v8->mOwnerSlot) {
-                            v7 = v8;
+                    SlotPlayer *slotPlayer = GetObjectBySlot(0);
+                    SlotPlayer *secondSlotPlayer = GetObjectBySlot(1);
+                    if (playerSlot == slotPlayer->mOwnerSlot || playerSlot == secondSlotPlayer->mOwnerSlot) {
+                        if (playerSlot == secondSlotPlayer->mOwnerSlot) {
+                            slotPlayer = secondSlotPlayer;
                         }
-                        u16 v13 = data_ov054_0216c43c[mPowerCondition - 1];
-                        if (v13 == v7->mPower) {
+                        u16 requiredPower = data_ov054_0216c43c[mPowerCondition - 1];
+                        if (requiredPower == slotPlayer->mPower) {
                             v2 |= 4;
                         }
                     }
                 } else {
-                    SlotPlayer *v7 = GetCurrentSlotObject();
+                    SlotPlayer *slotPlayer = GetCurrentSlotObject();
                     if (mPowerCondition >= 7) {
-                        if (func_ov054_02168418_inline(gInvincibleTimers, v7->mOwnerSlot)) {
+                        if (func_ov054_02168418_inline(gInvincibleTimers, slotPlayer->mOwnerSlot)) {
                             v2 |= 4;
                         }
-                    } else if (v6 == v7->mOwnerSlot) {
-                        u16 v13 = data_ov054_0216c43c[mPowerCondition - 1];
-                        if (v13 == v7->mPower) {
+                    } else if (playerSlot == slotPlayer->mOwnerSlot) {
+                        u16 requiredPower = data_ov054_0216c43c[mPowerCondition - 1];
+                        if (requiredPower == slotPlayer->mPower) {
                             v2 |= 4;
                         }
                     }
                 }
             } else {
                 if (GetSlotCount() == 2) {
-                    SlotPlayer *v7 = GetObjectBySlot(0);
-                    SlotPlayer *v8 = GetObjectBySlot(1);
-                    u16 v9 = data_ov054_0216c43c[mPowerCondition - 1];
-                    if (v9 == v7->mPower) {
+                    SlotPlayer *slotPlayer = GetObjectBySlot(0);
+                    SlotPlayer *secondSlotPlayer = GetObjectBySlot(1);
+                    u16 requiredPower = data_ov054_0216c43c[mPowerCondition - 1];
+                    if (requiredPower == slotPlayer->mPower) {
                         v2 |= 4;
                     }
-                    if (v9 == v8->mPower) {
+                    if (requiredPower == secondSlotPlayer->mPower) {
                         v2 |= 4;
                     }
                 } else {
-                    SlotPlayer *v7 = GetCurrentSlotObject();
+                    SlotPlayer *slotPlayer = GetCurrentSlotObject();
                     if (mPowerCondition >= 7) {
-                        if (func_ov054_02168418_inline(gInvincibleTimers, v7->mOwnerSlot)) {
+                        if (func_ov054_02168418_inline(gInvincibleTimers, slotPlayer->mOwnerSlot)) {
                             v2 |= 4;
                         }
                     } else {
-                        u16 v13 = data_ov054_0216c43c[mPowerCondition - 1];
-                        if (v13 == v7->mPower) {
+                        u16 requiredPower = data_ov054_0216c43c[mPowerCondition - 1];
+                        if (requiredPower == slotPlayer->mPower) {
                             v2 |= 4;
                         }
                     }
@@ -411,45 +416,45 @@ BOOL FlagGate::AdvanceWriteOnPlayerConditions() {
             v2 |= 8;
         } else {
             if (mPlayerSlotPlusOne != 0) {
-                u8 v6 = mPlayerSlotPlusOne - 1;
+                u8 playerSlot = mPlayerSlotPlusOne - 1;
                 if (GetSlotCount() == 2) {
-                    SlotPlayer *v7 = GetObjectBySlot(0);
-                    SlotPlayer *v8 = GetObjectBySlot(1);
-                    if (v6 == v7->mOwnerSlot || v6 == v8->mOwnerSlot) {
-                        if (v6 == v8->mOwnerSlot) {
-                            v7 = v8;
+                    SlotPlayer *slotPlayer = GetObjectBySlot(0);
+                    SlotPlayer *secondSlotPlayer = GetObjectBySlot(1);
+                    if (playerSlot == slotPlayer->mOwnerSlot || playerSlot == secondSlotPlayer->mOwnerSlot) {
+                        if (playerSlot == secondSlotPlayer->mOwnerSlot) {
+                            slotPlayer = secondSlotPlayer;
                         }
-                        u8 v9 = mContactCondition;
-                        if (v9 == 1) {
-                            if ((v7->mMainTileContact.mContactFlags & TILE_CONTACT_TOP_MASK) != 0) {
+                        u8 contactCondition = mContactCondition;
+                        if (contactCondition == 1) {
+                            if ((slotPlayer->mMainTileContact.mContactFlags & TILE_CONTACT_TOP_MASK) != 0) {
                                 v2 |= 8;
                             }
                         }
-                        if (v9 == 2) {
-                            if ((v7->mMainTileContact.mContactFlags & TILE_CONTACT_TOP_MASK) == 0) {
+                        if (contactCondition == 2) {
+                            if ((slotPlayer->mMainTileContact.mContactFlags & TILE_CONTACT_TOP_MASK) == 0) {
                                 v2 |= 8;
                             }
-                        } else if (v9 == 3) {
-                            if ((v7->mUnk_778 & PLAYER_FLAG_ON_NET_OR_PEA_PLANT) != 0) {
+                        } else if (contactCondition == 3) {
+                            if ((slotPlayer->mUnk_778 & PLAYER_FLAG_ON_NET_OR_PEA_PLANT) != 0) {
                                 v2 |= 8;
                             }
                         }
                     }
                 } else {
-                    SlotPlayer *v7 = GetCurrentSlotObject();
-                    if (v6 == v7->mOwnerSlot) {
-                        u8 v9 = mContactCondition;
-                        if (v9 == 1) {
-                            if ((v7->mMainTileContact.mContactFlags & TILE_CONTACT_TOP_MASK) != 0) {
+                    SlotPlayer *slotPlayer = GetCurrentSlotObject();
+                    if (playerSlot == slotPlayer->mOwnerSlot) {
+                        u8 contactCondition = mContactCondition;
+                        if (contactCondition == 1) {
+                            if ((slotPlayer->mMainTileContact.mContactFlags & TILE_CONTACT_TOP_MASK) != 0) {
                                 v2 |= 8;
                             }
                         }
-                        if (v9 == 2) {
-                            if ((v7->mMainTileContact.mContactFlags & TILE_CONTACT_TOP_MASK) == 0) {
+                        if (contactCondition == 2) {
+                            if ((slotPlayer->mMainTileContact.mContactFlags & TILE_CONTACT_TOP_MASK) == 0) {
                                 v2 |= 8;
                             }
-                        } else if (v9 == 3) {
-                            if ((v7->mUnk_778 & PLAYER_FLAG_ON_NET_OR_PEA_PLANT) != 0) {
+                        } else if (contactCondition == 3) {
+                            if ((slotPlayer->mUnk_778 & PLAYER_FLAG_ON_NET_OR_PEA_PLANT) != 0) {
                                 v2 |= 8;
                             }
                         }
@@ -457,82 +462,82 @@ BOOL FlagGate::AdvanceWriteOnPlayerConditions() {
                 }
             } else {
                 if (GetSlotCount() == 2) {
-                    SlotPlayer *v7 = GetObjectBySlot(0);
-                    SlotPlayer *v8 = GetObjectBySlot(1);
-                    u8 v9 = mContactCondition;
-                    if (v9 == 1) {
-                        if ((v7->mMainTileContact.mContactFlags & TILE_CONTACT_TOP_MASK) != 0) {
+                    SlotPlayer *slotPlayer = GetObjectBySlot(0);
+                    SlotPlayer *secondSlotPlayer = GetObjectBySlot(1);
+                    u8 contactCondition = mContactCondition;
+                    if (contactCondition == 1) {
+                        if ((slotPlayer->mMainTileContact.mContactFlags & TILE_CONTACT_TOP_MASK) != 0) {
                             v2 |= 8;
                         }
-                        if ((v8->mMainTileContact.mContactFlags & TILE_CONTACT_TOP_MASK) != 0) {
+                        if ((secondSlotPlayer->mMainTileContact.mContactFlags & TILE_CONTACT_TOP_MASK) != 0) {
                             v2 |= 8;
                         }
-                    } else if (v9 == 2) {
-                        if ((v7->mMainTileContact.mContactFlags & TILE_CONTACT_TOP_MASK) == 0) {
+                    } else if (contactCondition == 2) {
+                        if ((slotPlayer->mMainTileContact.mContactFlags & TILE_CONTACT_TOP_MASK) == 0) {
                             v2 |= 8;
                         }
-                        if ((v8->mMainTileContact.mContactFlags & TILE_CONTACT_TOP_MASK) == 0) {
+                        if ((secondSlotPlayer->mMainTileContact.mContactFlags & TILE_CONTACT_TOP_MASK) == 0) {
                             v2 |= 8;
                         }
-                    } else if (v9 == 3) {
-                        if ((v7->mUnk_778 & PLAYER_FLAG_ON_NET_OR_PEA_PLANT) != 0) {
+                    } else if (contactCondition == 3) {
+                        if ((slotPlayer->mUnk_778 & PLAYER_FLAG_ON_NET_OR_PEA_PLANT) != 0) {
                             v2 |= 8;
                         }
-                        if ((v8->mUnk_778 & PLAYER_FLAG_ON_NET_OR_PEA_PLANT) != 0) {
+                        if ((secondSlotPlayer->mUnk_778 & PLAYER_FLAG_ON_NET_OR_PEA_PLANT) != 0) {
                             v2 |= 8;
                         }
                     }
                 } else {
-                    SlotPlayer *v7 = GetCurrentSlotObject();
-                    u8 v9 = mContactCondition;
-                    if (v9 == 1) {
-                        if ((v7->mMainTileContact.mContactFlags & TILE_CONTACT_TOP_MASK) != 0) {
+                    SlotPlayer *slotPlayer = GetCurrentSlotObject();
+                    u8 contactCondition = mContactCondition;
+                    if (contactCondition == 1) {
+                        if ((slotPlayer->mMainTileContact.mContactFlags & TILE_CONTACT_TOP_MASK) != 0) {
                             v2 |= 8;
                         }
                     }
-                    if (v9 == 2) {
-                        if ((v7->mMainTileContact.mContactFlags & TILE_CONTACT_TOP_MASK) == 0) {
+                    if (contactCondition == 2) {
+                        if ((slotPlayer->mMainTileContact.mContactFlags & TILE_CONTACT_TOP_MASK) == 0) {
                             v2 |= 8;
                         }
-                    } else if (v9 == 3) {
-                        if ((v7->mUnk_778 & PLAYER_FLAG_ON_NET_OR_PEA_PLANT) != 0) {
+                    } else if (contactCondition == 3) {
+                        if ((slotPlayer->mUnk_778 & PLAYER_FLAG_ON_NET_OR_PEA_PLANT) != 0) {
                             v2 |= 8;
                         }
                     }
                 }
             }
         }
-        u64 v10 = mFlagMask & gFlags;
-        u8 v12 = 0;
-        u32 v11 = (mParameter >> 4) & 0xf;
+        u64 maskedFlags = mFlagMask & gFlags;
+        u8 writeCount = 0;
+        u32 repeatMode = (mParameter >> 4) & 0xf;
         if (v2 == 0xf) {
             if ((mParameter & 1) != 0) {
-                if (v10 != 0) {
+                if (maskedFlags != 0) {
                     WriteFlagAndFlagTimer(mOutputFlagIndex, 0, 0, 0, 0);
-                    v12++;
+                    writeCount++;
                 }
             } else {
-                if (v10 == 0) {
+                if (maskedFlags == 0) {
                     WriteFlagAndFlagTimer(mOutputFlagIndex, 0, 1, 0, 0);
-                    v12++;
+                    writeCount++;
                 }
             }
-            if (v11 == 0 && v12 != 0) {
+            if (repeatMode == 0 && writeCount != 0) {
                 this->RequestEnd();
             }
-        } else if (v11 == 2) {
+        } else if (repeatMode == 2) {
             if ((mParameter & 1) != 0) {
-                if (v10 == 0) {
+                if (maskedFlags == 0) {
                     WriteFlagAndFlagTimer(mOutputFlagIndex, 0, 1, 0, 0);
                 }
             } else {
-                if (v10 != 0) {
+                if (maskedFlags != 0) {
                     WriteFlagAndFlagTimer(mOutputFlagIndex, 0, 0, 0, 0);
                 }
             }
         }
     }
-    return 1;
+    return TRUE;
 }
 
 BOOL FlagGate::AdvanceWriteFlagSequence() {
@@ -580,77 +585,77 @@ BOOL FlagGate::AdvanceWriteFlagSequence() {
             }
         }
     }
-    return 1;
+    return TRUE;
 }
 
 s32 FlagGate::TryInitOnCreate() {
-    u16 v1 = mKindNumber;
+    u16 kindNumber = mKindNumber;
     mParameter = mUnk_08;
     mFlagMask = 0;
     mPrevMaskedFlags = 0;
     mOutputFlagIndex = gCreationFlagHandles.mUnk_00b[0] - 1;
     mPendingReactions = 1;
-    if (v1 == 0x89) {
+    if (kindNumber == 0x89) {
         if (gCreationFlagHandles.mUnk_00b[1] != 0) {
             mFlagMask |= (u64) 1 << (gCreationFlagHandles.mUnk_00b[1] - 1);
         }
-        u8 v2 = mParameter >> 24;
-        if (v2 != 0) {
-            mFlagMask |= (u64) 1 << (v2 - 1);
+        u8 flagHandle24 = mParameter >> 24;
+        if (flagHandle24 != 0) {
+            mFlagMask |= (u64) 1 << (flagHandle24 - 1);
         }
-        u8 v3 = mParameter >> 16;
-        if (v3 != 0) {
-            mFlagMask |= (u64) 1 << (v3 - 1);
+        u8 flagHandle16 = mParameter >> 16;
+        if (flagHandle16 != 0) {
+            mFlagMask |= (u64) 1 << (flagHandle16 - 1);
         }
-        u8 v4 = mParameter >> 8;
-        if (v4 != 0) {
-            mFlagMask |= (u64) 1 << (v4 - 1);
+        u8 flagHandle8 = mParameter >> 8;
+        if (flagHandle8 != 0) {
+            mFlagMask |= (u64) 1 << (flagHandle8 - 1);
         }
         SetCurrentFunc(&gWriteOnAllFlagsFuncEntry);
-    } else if (v1 == 0x8a) {
+    } else if (kindNumber == 0x8a) {
         if (gCreationFlagHandles.mUnk_00b[1] != 0) {
             mFlagMask |= (u64) 1 << (gCreationFlagHandles.mUnk_00b[1] - 1);
         }
-        u8 v5 = mParameter >> 24;
-        if (v5 != 0) {
-            mFlagMask |= (u64) 1 << (v5 - 1);
+        u8 flagHandle24 = mParameter >> 24;
+        if (flagHandle24 != 0) {
+            mFlagMask |= (u64) 1 << (flagHandle24 - 1);
         }
-        u8 v6 = mParameter >> 16;
-        if (v6 != 0) {
-            mFlagMask |= (u64) 1 << (v6 - 1);
+        u8 flagHandle16 = mParameter >> 16;
+        if (flagHandle16 != 0) {
+            mFlagMask |= (u64) 1 << (flagHandle16 - 1);
         }
-        u8 v7 = mParameter >> 8;
-        if (v7 != 0) {
-            mFlagMask |= (u64) 1 << (v7 - 1);
+        u8 flagHandle8 = mParameter >> 8;
+        if (flagHandle8 != 0) {
+            mFlagMask |= (u64) 1 << (flagHandle8 - 1);
         }
         SetCurrentFunc(&gWriteOnAnyFlagFuncEntry);
-    } else if (v1 == 0x8b) {
+    } else if (kindNumber == 0x8b) {
         mFirstChoiceFlag = mSecondChoiceFlag = mThirdChoiceFlag = mFourthChoiceFlag = 0xff;
         if (gCreationFlagHandles.mUnk_00b[1] != 0) {
             mFirstChoiceFlag = gCreationFlagHandles.mUnk_00b[1] - 1;
         }
-        u8 v8 = mParameter >> 24;
-        if (v8 != 0) {
-            mSecondChoiceFlag = v8 - 1;
+        u8 flagHandle24 = mParameter >> 24;
+        if (flagHandle24 != 0) {
+            mSecondChoiceFlag = flagHandle24 - 1;
         }
-        u8 v9 = mParameter >> 16;
-        if (v9 != 0) {
-            mThirdChoiceFlag = v9 - 1;
+        u8 flagHandle16 = mParameter >> 16;
+        if (flagHandle16 != 0) {
+            mThirdChoiceFlag = flagHandle16 - 1;
         }
-        u8 v10 = mParameter >> 8;
-        if (v10 != 0) {
-            mFourthChoiceFlag = v10 - 1;
+        u8 flagHandle8 = mParameter >> 8;
+        if (flagHandle8 != 0) {
+            mFourthChoiceFlag = flagHandle8 - 1;
         }
         mFlagMask |= (u64) 1 << mOutputFlagIndex;
         SetCurrentFunc(&gWriteRandomFlagFuncEntry);
-    } else if (v1 == 0x8c) {
+    } else if (kindNumber == 0x8c) {
         mFlagTimerValue = (u8) (mParameter >> 24);
         mIsWatchedFlagInverted = (mParameter >> 16) & 0xf;
         mUnk_416b = (mParameter >> 20) & 0xf;
         mWatchedFlagIndex = gCreationFlagHandles.mUnk_00b[1] - 1;
         mFlagMask |= (u64) 1 << mWatchedFlagIndex;
         SetCurrentFunc(&gWriteTimedFlagFuncEntry);
-    } else if (v1 == 0x8d) {
+    } else if (kindNumber == 0x8d) {
         mPlayerSlotPlusOne = gCreationFlagHandles.mUnk_00b[1];
         mPositionZoneId = mParameter >> 24;
         mEntryZoneId = mParameter >> 16;
@@ -658,7 +663,7 @@ s32 FlagGate::TryInitOnCreate() {
         mContactCondition = (mParameter >> 8) & 0xf;
         mFlagMask |= (u64) 1 << mOutputFlagIndex;
         SetCurrentFunc(&gWriteOnPlayerConditionsFuncEntry);
-    } else if (v1 == 0x8e) {
+    } else if (kindNumber == 0x8e) {
         mStartFlagIndex = gCreationFlagHandles.mUnk_00b[1] - 1;
         mPeriodTens = mParameter >> 24;
         mNextFlagIndex = mStartFlagIndex;
@@ -666,19 +671,19 @@ s32 FlagGate::TryInitOnCreate() {
         mPeriodFrameCounts = mPeriodTens * 10;
         SetCurrentFunc(&gWriteFlagSequenceFuncEntry);
     } else {
-        u32 v11 = mParameter;
-        s32 v12 = 0;
-        BOOL v13 = 0;
-        if ((v11 & 1) == 0) {
-            if ((v11 & 0x10) != 0) {
-                v13 = 1;
-                v12 = (u8) (mUnk_08 >> 24);
+        u32 parameter = mParameter;
+        s32 flagTimerValue = 0;
+        BOOL setFlag = FALSE;
+        if ((parameter & 1) == 0) {
+            if ((parameter & 0x10) != 0) {
+                setFlag = TRUE;
+                flagTimerValue = (u8) (mUnk_08 >> 24);
             }
             if (gCreationFlagHandles.mUnk_00b[0] != 0) {
-                WriteFlagAndFlagTimer((gCreationFlagHandles.mUnk_00b[0] - 1), v12, v13, 0, 0);
+                WriteFlagAndFlagTimer((gCreationFlagHandles.mUnk_00b[0] - 1), flagTimerValue, setFlag, 0, 0);
             }
             if (gCreationFlagHandles.mUnk_00b[1] != 0) {
-                WriteFlagAndFlagTimer((gCreationFlagHandles.mUnk_00b[1] - 1), v12, v13, 0, 0);
+                WriteFlagAndFlagTimer((gCreationFlagHandles.mUnk_00b[1] - 1), flagTimerValue, setFlag, 0, 0);
             }
         }
         this->RequestEnd();
@@ -709,7 +714,7 @@ void FlagGate::RequestEndIfNoPlayerInZone() {
 BOOL FlagGate::AdvanceNormalState() {
     AdvanceCurrentFuncOrDefault();
     RequestEndIfNoPlayerInZone();
-    return 1;
+    return TRUE;
 }
 
 void FlagGate::NotifyEndRequested() {}

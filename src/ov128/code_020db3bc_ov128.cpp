@@ -56,21 +56,21 @@ static inline BOOL func_ov128_020dbe9c_inline2(u8 recordIndex) {
     return isPressed;
 }
 
-static inline void RemovePieceFromList(Piece *a) {
-    if (gFirstPiece == a) {
-        gFirstPiece = a->mNextPiece;
+static inline void RemovePieceFromList(Piece *piece) {
+    if (gFirstPiece == piece) {
+        gFirstPiece = piece->mNextPiece;
     }
-    if (gLastVisiblePiece == a) {
-        gLastVisiblePiece = a->mPrevPiece;
+    if (gLastVisiblePiece == piece) {
+        gLastVisiblePiece = piece->mPrevPiece;
     }
-    if (a->mPrevPiece != NULL) {
-        a->mPrevPiece->mNextPiece = a->mNextPiece;
+    if (piece->mPrevPiece != NULL) {
+        piece->mPrevPiece->mNextPiece = piece->mNextPiece;
     }
-    if (a->mNextPiece != NULL) {
-        a->mNextPiece->mPrevPiece = a->mPrevPiece;
+    if (piece->mNextPiece != NULL) {
+        piece->mNextPiece->mPrevPiece = piece->mPrevPiece;
     }
-    a->mNextPiece = NULL;
-    a->mPrevPiece = a->mNextPiece;
+    piece->mNextPiece = NULL;
+    piece->mPrevPiece = piece->mNextPiece;
 }
 
 Piece::Piece() : mPrevPiece(NULL), mNextPiece(NULL) {}
@@ -118,15 +118,15 @@ s32 gPairMatchFound = 1;
 
 s32 UnkStruct_020db3bc::TryInitOnCreate() {
     void *v1;
-    void *v2;
+    void *paletteFile;
     SetScreenGap(32);
     LoadSubBg3();
     v1 = LoadFileToHeapAndStoreCache(FILE_CARD_US_D_2D_MG_CARD_NCG_BIN);
-    v2 = LoadFileToHeapAndStoreCache(FILE_CARD_D_2D_MG_CARD_NCL_BIN);
+    paletteFile = LoadFileToHeapAndStoreCache(FILE_CARD_D_2D_MG_CARD_NCL_BIN);
     UncompressToHalfwords(v1, SUB_OBJ_VRAM_PTR);
-    GXS_LoadOBJPltt(v2, 0, 256);
+    GXS_LoadOBJPltt(paletteFile, 0, 256);
     FreeBlockIfNotNull(v1);
-    FreeBlockIfNotNull(v2);
+    FreeBlockIfNotNull(paletteFile);
     gMainDispcntFlags = 17;
     gSubDispcntFlags = 24;
     reg_G2_BG0CNT = (reg_G2_BG0CNT & ~3) | 1;
@@ -161,9 +161,9 @@ void UnkStruct_020db3bc::ResetForStartCode(s32 a) {
 }
 
 BOOL UnkStruct_020db3bc::TryAllowSceneFinish(s32 a) {
-    Piece *v1;
+    Piece *piece;
     s32 v2;
-    s32 v3;
+    s32 stepsBack;
     switch (mState) {
         case 4:
             RemoveButtonsOfKind(47);
@@ -185,20 +185,20 @@ BOOL UnkStruct_020db3bc::TryAllowSceneFinish(s32 a) {
             if (gFirstPiece != NULL && gFirstPiece->mIsShown != 0) {
                 if (ApproachTargetValueHalfword(&mTimer, 0, 1) != 0) {
                     mTimer = 16;
-                    v3 = mDealSequenceCount;
-                    v1 = gLastVisiblePiece;
+                    stepsBack = mDealSequenceCount;
+                    piece = gLastVisiblePiece;
                     v2 = 0;
-                    if (v3 > 0) {
+                    if (stepsBack > 0) {
                         do {
-                            if (v1 == NULL) {
+                            if (piece == NULL) {
                                 break;
                             }
                             v2++;
-                            v1 = v1->mPrevPiece;
-                        } while (v2 < v3);
+                            piece = piece->mPrevPiece;
+                        } while (v2 < stepsBack);
                     }
-                    if (v1 != NULL) {
-                        v1->mIsShown = 0;
+                    if (piece != NULL) {
+                        piece->mIsShown = 0;
                     }
                     mDealSequenceCount++;
                 }
@@ -209,7 +209,7 @@ BOOL UnkStruct_020db3bc::TryAllowSceneFinish(s32 a) {
         case 7:
             v2 = gLiveObject != NULL ? gLiveObject->mTargetAmount : 0;
             if (v2 != 0) {
-                return 1;
+                return TRUE;
             }
             StartAllPiecesMoveOffLeft();
             mTimer = 30;
@@ -217,20 +217,20 @@ BOOL UnkStruct_020db3bc::TryAllowSceneFinish(s32 a) {
             break;
         case 8:
             if (ApproachTargetValueHalfword(&mTimer, 0, 1) != 0) {
-                return 1;
+                return TRUE;
             }
             break;
     }
-    return 0;
+    return FALSE;
 }
 
 s32 UnkStruct_020db3bc::AdvanceOnExecute() {
-    s32 v1;
-    s32 v2;
-    ValueTableScene *v3;
-    s32 v5;
+    s32 activePieceCount;
+    s32 targetActiveCount;
+    ValueTableScene *liveObject;
+    s32 piecesRemaining;
     s32 v6;
-    s32 v7;
+    s32 tallyCount;
     switch (mState) {
         case 1:
             mState++;
@@ -255,8 +255,9 @@ s32 UnkStruct_020db3bc::AdvanceOnExecute() {
                 if (gPairMatchFound == 1) {
                     gPairMatchFound = 0;
                 }
-                v1 = gActivePieceCountFixed >> 12;
-                if (gPiecesToStartRemaining != 0 && v1 > 10 && v1 <= 18 && mDealer.IsReady() != 0) {
+                activePieceCount = gActivePieceCountFixed >> 12;
+                if (gPiecesToStartRemaining != 0 && activePieceCount > 10 && activePieceCount <= 18 &&
+                    mDealer.IsReady() != 0) {
                     mDealSequenceCount = 0;
                     mDealer.mUnk_2ea = 0;
                     mDealer.StartDealCycles(2, &mDealSequenceCount);
@@ -264,16 +265,16 @@ s32 UnkStruct_020db3bc::AdvanceOnExecute() {
                         mDealer.mMode = 0;
                     }
                 } else {
-                    v2 = mDealSequenceCount + 18;
-                    if (v1 >= v2) {
-                        BOOL v5;
-                        if (gFirstTouchedPiece != 0 && gSecondTouchedPiece != 0) {
-                            v5 = 1;
+                    targetActiveCount = mDealSequenceCount + 18;
+                    if (activePieceCount >= targetActiveCount) {
+                        BOOL bothTouched;
+                        if (gFirstTouchedPiece != NULL && gSecondTouchedPiece != NULL) {
+                            bothTouched = TRUE;
                         } else {
-                            v5 = 0;
+                            bothTouched = FALSE;
                         }
-                        if (v5 == 0) {
-                            gActivePieceCountFixed = v2 << 12;
+                        if (bothTouched == 0) {
+                            gActivePieceCountFixed = targetActiveCount << 12;
                         }
                     }
                 }
@@ -285,38 +286,38 @@ s32 UnkStruct_020db3bc::AdvanceOnExecute() {
                         if (mDealer.mMode == 1) {
                             mDealer.mMode = 0;
                         } else if (mDealer.IsReadyInWaitFilePose() != 0) {
-                            v3 = gLiveObject;
-                            if (v3 != 0) {
-                                if (v3->mTallyCount > 0) {
-                                    v3->mTallyCount--;
+                            liveObject = gLiveObject;
+                            if (liveObject != NULL) {
+                                if (liveObject->mTallyCount > 0) {
+                                    liveObject->mTallyCount--;
                                 }
                             }
                             mDealer.StartFail();
                             StartStateAndClearRevealIfLive(5);
-                            v5 = gPiecesRemaining;
-                            v3 = gLiveObject;
-                            v6 = ((v3 != 0) ? (v3->mTargetAmount) : (0)) - v5;
-                            SetTableFirstTwoIfLive(v6, (v3 != 0) ? (v3->mTallyCount) : (0));
+                            piecesRemaining = gPiecesRemaining;
+                            liveObject = gLiveObject;
+                            v6 = ((liveObject != NULL) ? (liveObject->mTargetAmount) : (0)) - piecesRemaining;
+                            SetTableFirstTwoIfLive(v6, (liveObject != NULL) ? (liveObject->mTallyCount) : (0));
                             mIsEntryEnabled = 0;
                             mState++;
                         }
                     } else {
-                        v3 = gLiveObject;
-                        if (v3 != 0) {
-                            if (v3->mTallyCount < VALUE_TABLE_SCENE_TALLY_COUNT_MAX) {
-                                v3->mTallyCount++;
+                        liveObject = gLiveObject;
+                        if (liveObject != NULL) {
+                            if (liveObject->mTallyCount < VALUE_TABLE_SCENE_TALLY_COUNT_MAX) {
+                                liveObject->mTallyCount++;
                             }
-                            if (v3->mTallyCount > v3->mHighestTallyCount) {
-                                v3->mHighestTallyCount = v3->mTallyCount;
+                            if (liveObject->mTallyCount > liveObject->mHighestTallyCount) {
+                                liveObject->mHighestTallyCount = liveObject->mTallyCount;
                             }
                         }
                         SetLatestValueAndBeatBestIfLive(mTallyCount);
                         mDealer.StartWin();
                         StartStateAndClearRevealIfLive(4);
-                        v3 = gLiveObject;
-                        v6 = (v3 != 0) ? (v3->mTargetAmount) : (0);
-                        v7 = (v3 != 0) ? (v3->mTallyCount) : (0);
-                        SetTableFirstTwoIfLive(gWinAmount + v6, v7);
+                        liveObject = gLiveObject;
+                        v6 = (liveObject != NULL) ? (liveObject->mTargetAmount) : (0);
+                        tallyCount = (liveObject != NULL) ? (liveObject->mTallyCount) : (0);
+                        SetTableFirstTwoIfLive(gWinAmount + v6, tallyCount);
                         mIsEntryEnabled = 0;
                         mState++;
                     }
@@ -333,38 +334,38 @@ s32 UnkStruct_020db3bc::AdvanceOnExecute() {
 }
 
 s32 UnkStruct_020db3bc::DrawObject() {
-    Piece *v1;
-    s32 v3;
-    s32 v4;
-    Piece *v2;
+    Piece *firstPassPiece;
+    s32 firstPassVisited;
+    s32 secondPassVisited;
+    Piece *secondPassPiece;
     mCamera.ResetView();
     DrawShownAmount(12, 12, 0);
     DrawSlotsAndSignedNumber();
     DrawTally(224, 20, 1);
-    v1 = gLastVisiblePiece;
-    v3 = 0;
+    firstPassPiece = gLastVisiblePiece;
+    firstPassVisited = 0;
     do {
-        if (v1 == NULL) {
+        if (firstPassPiece == NULL) {
             break;
         }
-        if (v1->mSpeedPerCall.mY > 0) {
-            v1->DrawIfShown();
+        if (firstPassPiece->mSpeedPerCall.mY > 0) {
+            firstPassPiece->DrawIfShown();
         }
-        v3++;
-        v1 = v1->mPrevPiece;
-    } while (v3 < PIECE_SLOT_COUNT);
-    v2 = gLastVisiblePiece;
-    v4 = 0;
+        firstPassVisited++;
+        firstPassPiece = firstPassPiece->mPrevPiece;
+    } while (firstPassVisited < PIECE_SLOT_COUNT);
+    secondPassPiece = gLastVisiblePiece;
+    secondPassVisited = 0;
     do {
-        if (v2 == NULL) {
+        if (secondPassPiece == NULL) {
             break;
         }
-        if (v2->mSpeedPerCall.mY == 0) {
-            v2->DrawIfShown();
+        if (secondPassPiece->mSpeedPerCall.mY == 0) {
+            secondPassPiece->DrawIfShown();
         }
-        v4++;
-        v2 = v2->mPrevPiece;
-    } while (v4 < PIECE_SLOT_COUNT);
+        secondPassVisited++;
+        secondPassPiece = secondPassPiece->mPrevPiece;
+    } while (secondPassVisited < PIECE_SLOT_COUNT);
     DrawPiecesToStartRemaining();
     mDealer.DrawModelsWithLights();
     return 1;
@@ -434,51 +435,51 @@ void Piece::StartMoveOffLeft(s32 slotIndex) {
 }
 
 BOOL Piece::IsAdjacentWithSameKind(Piece *otherPiece) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
+    s32 otherSlot;
+    s32 slot;
+    s32 columnDistance;
+    s32 rowDistance;
     if (otherPiece->mKind == mKind) {
-        v1 = otherPiece->mSlotIndex;
-        v2 = mSlotIndex;
-        v3 = v2 % 5 - v1 % 5;
-        v4 = v2 / 5 - v1 / 5;
-        if (v3 < 0) {
-            v3 = -v3;
+        otherSlot = otherPiece->mSlotIndex;
+        slot = mSlotIndex;
+        columnDistance = slot % 5 - otherSlot % 5;
+        rowDistance = slot / 5 - otherSlot / 5;
+        if (columnDistance < 0) {
+            columnDistance = -columnDistance;
         }
-        if (v3 < 2) {
-            if (v4 < 0) {
-                v4 = -v4;
+        if (columnDistance < 2) {
+            if (rowDistance < 0) {
+                rowDistance = -rowDistance;
             }
-            if (v4 < 2) {
-                return 1;
+            if (rowDistance < 2) {
+                return TRUE;
             }
         }
     }
-    return 0;
+    return FALSE;
 }
 
 BOOL Piece::IsTouchedWhenReady() {
-    u8 v1;
-    s32 v3;
-    s32 v4;
+    u8 touchRecordIndex;
+    s32 touchOffsetX;
+    s32 touchOffsetY;
     if (gPairMatchFound == 0) {
-        return 0;
+        return FALSE;
     }
     if (IsAnyPieceBusy() == 0) {
-        v1 = gTouchRecordIndex;
-        if (func_ov128_020dbe9c_inline2(v1)) {
-            v3 = gTouchRecords[v1].mX - (mPos.mX >> 12);
-            v4 = gTouchRecords[v1].mY - (mPos.mY >> 12);
-            if (v3 > 7 && v3 < 40 && v4 > 0 && v4 < 49) {
-                return 1;
+        touchRecordIndex = gTouchRecordIndex;
+        if (func_ov128_020dbe9c_inline2(touchRecordIndex)) {
+            touchOffsetX = gTouchRecords[touchRecordIndex].mX - (mPos.mX >> 12);
+            touchOffsetY = gTouchRecords[touchRecordIndex].mY - (mPos.mY >> 12);
+            if (touchOffsetX > 7 && touchOffsetX < 40 && touchOffsetY > 0 && touchOffsetY < 49) {
+                return TRUE;
             }
         }
     }
-    return 0;
+    return FALSE;
 }
 
-void Piece::AdvanceStateAtSlot(s32 a) {
+void Piece::AdvanceStateAtSlot(s32 slotIndex) {
     switch (mState) {
         case PIECE_STATE_TIMER_THEN_MOVE:
             mTimer--;
@@ -486,11 +487,11 @@ void Piece::AdvanceStateAtSlot(s32 a) {
                 return;
             }
             gPiecesToStartRemaining--;
-            StartMoveToSlot(a);
+            StartMoveToSlot(slotIndex);
             return;
         case PIECE_STATE_IN_SLOT:
-            if (mSlotIndex != a) {
-                StartMoveToSlot(a);
+            if (mSlotIndex != slotIndex) {
+                StartMoveToSlot(slotIndex);
                 return;
             }
             if (IsTouchedWhenReady() == 0) {
@@ -576,25 +577,25 @@ void Piece::DrawIfShown() {
                        (mPos.mX >> 12) + 24, (mPos.mY >> 12) + 24, -1, -1);
 }
 
-void InitPiecesUntilPairExists(Piece *a) {
-    s32 v1;
-    s16 v2;
-    s16 v3;
-    s16 v8;
-    Piece *v4;
-    Piece *v5;
-    Piece *v6;
-    Piece *v7;
+void InitPiecesUntilPairExists(Piece *pieces) {
+    s32 tallyCount;
+    s16 kindIndex;
+    s16 slotIndex;
+    s16 pieceIndex;
+    Piece *initPiece;
+    Piece *currentPiece;
+    Piece *chainPiece;
+    Piece *savedNextPiece;
     if (gLiveObject != NULL) {
-        v1 = gLiveObject->mTallyCount;
+        tallyCount = gLiveObject->mTallyCount;
     } else {
-        v1 = 0;
+        tallyCount = 0;
     }
-    if (v1 < 5) {
+    if (tallyCount < 5) {
         gPiecesPerKind = 6;
         gKindCount = 6;
         gWinAmount = 5;
-    } else if (v1 < 10) {
+    } else if (tallyCount < 10) {
         gPiecesPerKind = 8;
         gKindCount = 7;
         gWinAmount = 8;
@@ -606,126 +607,127 @@ void InitPiecesUntilPairExists(Piece *a) {
     gPiecesToStartRemaining = gKindCount * gPiecesPerKind;
     gPiecesRemaining = gPiecesToStartRemaining;
     do {
-        for (v2 = 0; v2 < 8; v2++) {
-            if (v2 < gKindCount) {
-                gKindCountsRemaining[v2] = gPiecesPerKind;
+        for (kindIndex = 0; kindIndex < 8; kindIndex++) {
+            if (kindIndex < gKindCount) {
+                gKindCountsRemaining[kindIndex] = gPiecesPerKind;
             } else {
-                gKindCountsRemaining[v2] = 0;
+                gKindCountsRemaining[kindIndex] = 0;
             }
         }
-        for (v3 = 0, v4 = a; v3 < 80; v3++) {
-            v4->InitWithSlotIndex(v3);
-            if (v3 < gPiecesRemaining) {
-                v4->mKind = ComputeWeightedKindAndLowerCount();
+        for (slotIndex = 0, initPiece = pieces; slotIndex < 80; slotIndex++) {
+            initPiece->InitWithSlotIndex(slotIndex);
+            if (slotIndex < gPiecesRemaining) {
+                initPiece->mKind = ComputeWeightedKindAndLowerCount();
             }
-            v4++;
+            initPiece++;
         }
         gFirstTouchedPiece = NULL;
         gSecondTouchedPiece = NULL;
         gPairRemoveTimer = 0;
         gMovingPieceCount = 0;
         gActivePieceCountFixed = 0;
-        gFirstPiece = a;
-        for (v8 = 0; v8 < gPiecesRemaining - 1; v8++) {
-            v5 = &a[v8];
-            v6 = &a[v8 + 1];
-            v7 = v5->mNextPiece;
-            v5->mNextPiece = v6;
-            v6->mPrevPiece = v5;
-            while (v6->mNextPiece != NULL) {
-                v6 = v6->mNextPiece;
+        gFirstPiece = pieces;
+        for (pieceIndex = 0; pieceIndex < gPiecesRemaining - 1; pieceIndex++) {
+            currentPiece = &pieces[pieceIndex];
+            chainPiece = &pieces[pieceIndex + 1];
+            savedNextPiece = currentPiece->mNextPiece;
+            currentPiece->mNextPiece = chainPiece;
+            chainPiece->mPrevPiece = currentPiece;
+            while (chainPiece->mNextPiece != NULL) {
+                chainPiece = chainPiece->mNextPiece;
             }
-            v6->mNextPiece = v7;
+            chainPiece->mNextPiece = savedNextPiece;
         }
     } while (DoesAnyPiecePairMatch() == 0);
 }
 
 BOOL DoesAnyPiecePairMatch(void) {
-    Piece *v1;
-    Piece *v2;
-    for (v1 = gFirstPiece; v1 != NULL && v1->mSlotIndex < PIECE_SLOT_COUNT; v1 = v1->mNextPiece) {
-        for (v2 = v1->mNextPiece; v2 != NULL && v2->mSlotIndex < PIECE_SLOT_COUNT; v2 = v2->mNextPiece) {
-            if (v1->IsAdjacentWithSameKind(v2)) {
-                return 1;
+    Piece *piece;
+    Piece *otherPiece;
+    for (piece = gFirstPiece; piece != NULL && piece->mSlotIndex < PIECE_SLOT_COUNT; piece = piece->mNextPiece) {
+        for (otherPiece = piece->mNextPiece; otherPiece != NULL && otherPiece->mSlotIndex < PIECE_SLOT_COUNT;
+             otherPiece = otherPiece->mNextPiece) {
+            if (piece->IsAdjacentWithSameKind(otherPiece)) {
+                return TRUE;
             }
         }
     }
-    return 0;
+    return FALSE;
 }
 
 BOOL IsAnyPieceBusy(void) {
-    s32 v1;
-    s32 v2 = (s16) (gActivePieceCountFixed >> 12);
-    BOOL v3 = 1;
-    v1 = (s16) gPiecesRemaining;
-    if (v1 > 20) {
-        v1 = 20;
+    s32 targetPieceCount;
+    s32 activePieceCount = (s16) (gActivePieceCountFixed >> 12);
+    BOOL isBusy = TRUE;
+    targetPieceCount = (s16) gPiecesRemaining;
+    if (targetPieceCount > 20) {
+        targetPieceCount = 20;
     }
-    if (v2 == v1) {
+    if (activePieceCount == targetPieceCount) {
         if (gMovingPieceCount == 0) {
-            if (gFirstTouchedPiece == 0 || gSecondTouchedPiece == 0) {
-                v3 = 0;
+            if (gFirstTouchedPiece == NULL || gSecondTouchedPiece == NULL) {
+                isBusy = FALSE;
             }
         }
     }
-    return v3;
+    return isBusy;
 }
 
 BOOL IsEveryPieceReady(void) {
-    BOOL v3 = 0;
-    s32 v1;
-    s32 v2 = (s16) (gActivePieceCountFixed >> 12);
-    v1 = (s16) gPiecesRemaining;
-    if (v1 > 20) {
-        v1 = 20;
+    BOOL isReady = FALSE;
+    s32 targetPieceCount;
+    s32 activePieceCount = (s16) (gActivePieceCountFixed >> 12);
+    targetPieceCount = (s16) gPiecesRemaining;
+    if (targetPieceCount > 20) {
+        targetPieceCount = 20;
     }
-    if (v2 == v1) {
+    if (activePieceCount == targetPieceCount) {
         if (gMovingPieceCount == 0) {
-            if (gFirstTouchedPiece == 0 || gSecondTouchedPiece == 0) {
-                v3 = 1;
+            if (gFirstTouchedPiece == NULL || gSecondTouchedPiece == NULL) {
+                isReady = TRUE;
             }
         }
     }
-    return v3;
+    return isReady;
 }
 
 u8 ComputeWeightedKindAndLowerCount(void) {
-    u8 v1 = 0;
+    u8 kind = 0;
     s32 v2 = 0;
-    s32 v3;
-    for (v3 = 0; v3 < 8; v3++) {
-        v2 += gKindCountsRemaining[v3];
+    s32 kindIndex;
+    for (kindIndex = 0; kindIndex < 8; kindIndex++) {
+        v2 += gKindCountsRemaining[kindIndex];
     }
     v2 = v2 * (s32) ((AdvanceRandomAndSetCaller() & 0x7fffffff) >> 19) >> 12;
-    for (v3 = 0; v3 < 8; v3++) {
-        v2 -= gKindCountsRemaining[v3];
+    for (kindIndex = 0; kindIndex < 8; kindIndex++) {
+        v2 -= gKindCountsRemaining[kindIndex];
         if (v2 < 0) {
-            v1 = v3;
-            gKindCountsRemaining[v3]--;
+            kind = kindIndex;
+            gKindCountsRemaining[kindIndex]--;
             break;
         }
     }
-    return v1;
+    return kind;
 }
 
 void StartAllPiecesMoveOffLeft(void) {
-    Piece *v1 = gFirstPiece;
-    s16 v2 = 0;
+    Piece *piece = gFirstPiece;
+    s16 slotIndex = 0;
     if (gActivePieceCountFixed >> 12 <= 0) {
         return;
     }
     do {
-        if (v1 == NULL) {
+        if (piece == NULL) {
             return;
         }
-        v1->StartMoveOffLeft(v2);
-        v2++;
-        v1 = v1->mNextPiece;
-    } while (v2 < gActivePieceCountFixed >> 12);
+        piece->StartMoveOffLeft(slotIndex);
+        slotIndex++;
+        piece = piece->mNextPiece;
+    } while (slotIndex < gActivePieceCountFixed >> 12);
 }
 
 void func_ov128_020db4c8(void) {
-    Piece *v1 = gFirstPiece;
+    Piece *piece = gFirstPiece;
     s16 v2;
     s16 v3;
     if (gFirstTouchedPiece != NULL && gSecondTouchedPiece != NULL) {
@@ -748,14 +750,14 @@ void func_ov128_020db4c8(void) {
             return;
         }
         do {
-            if (v1 == NULL) {
+            if (piece == NULL) {
                 return;
             }
-            if (v1->mState == 1) {
-                v1->AdvanceStateAtSlot(v2);
+            if (piece->mState == 1) {
+                piece->AdvanceStateAtSlot(v2);
             }
             v2++;
-            v1 = v1->mNextPiece;
+            piece = piece->mNextPiece;
         } while (v2 < gActivePieceCountFixed >> 12);
     } else {
         v3 = gPiecesRemaining;
@@ -768,12 +770,12 @@ void func_ov128_020db4c8(void) {
             return;
         }
         do {
-            if (v1 == NULL) {
+            if (piece == NULL) {
                 return;
             }
-            v1->AdvanceStateAtSlot(v2);
+            piece->AdvanceStateAtSlot(v2);
             v2++;
-            v1 = v1->mNextPiece;
+            piece = piece->mNextPiece;
         } while (v2 < gActivePieceCountFixed >> 12);
     }
 }

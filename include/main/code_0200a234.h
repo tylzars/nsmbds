@@ -117,7 +117,7 @@ void SetTranslateScaleRotZAndAttr(Vector &pos, Vector *b, u16 c);
 void SetTranslateScaleRotZTwoSidedAttr(Vector &pos, Vector *b, u16 c);
 void UpdateSlotPositionsAndZoom(Vector &pos, u32 b, u8 c);
 void CreateEmittersAtThis(Vector &pos);
-Process *TryCreateWYouganWithSound(Vector &pos, u8 b);
+Process *TryCreateWYouganWithSound(Vector &pos, u8 rectId);
 void AddMissile(Vector &pos, Vector *b, s32 c);
 void StartBurstAtPos(Vector &pos);
 void RotateXZ(Vector &a, s32 b);

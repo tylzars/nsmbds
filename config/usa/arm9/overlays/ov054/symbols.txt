@@ -1238,17 +1238,17 @@ gRotatingBlockBumpDownFuncEntry kind:bss(size=0x8) addr:0x021717b0
 gFlagToggleBlockBumpDownFuncEntry kind:bss addr:0x021717b8
 gFlagToggleBlockBumpUpFuncEntry kind:bss addr:0x021717c0
 gFlagToggleBlockTrackFlagFuncEntry kind:bss(size=0x8) addr:0x021717c8
-_ZGVv1$4387 kind:bss addr:0x021717d0 local
+_ZGVtileContact$4387 kind:bss addr:0x021717d0 local
 @4390 kind:bss addr:0x021717d4 local
-v1$4387 kind:bss(size=0xb8) addr:0x021717e0 local
+tileContact$4387 kind:bss(size=0xb8) addr:0x021717e0 local
 gHammerBrosTexPlttBase kind:bss(size=0x2) addr:0x02171898
 gHammerBrosFuncEntry kind:bss(size=0x8) addr:0x0217189c
 gValueGauge kind:bss addr:0x021718a4
 gGaugeLaunchStateFuncs kind:bss addr:0x021718a8
 gGaugeStateFuncs kind:bss(size=0x50) addr:0x021718b8
-_ZGVv1$3084 kind:bss addr:0x02171908 local
+_ZGVinputPoints$3084 kind:bss addr:0x02171908 local
 @3086 kind:bss addr:0x0217190c local
-v1$3084 kind:bss(size=0x3c) addr:0x02171918 local
+inputPoints$3084 kind:bss(size=0x3c) addr:0x02171918 local
 gStateEntries kind:bss addr:0x02171954
 gSurfaceWaves kind:bss(size=0xc80) addr:0x0217199c
 gFallingBlockDefaultFuncEntry kind:bss(size=0x8) addr:0x0217261c

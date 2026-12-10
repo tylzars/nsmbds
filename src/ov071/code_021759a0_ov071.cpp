@@ -25,8 +25,8 @@
 
 inline Vector::Vector() {}
 
-static inline BOOL func_ov071_021772e4_inline(ReactiveObject *a) {
-    SlotPlayer *p = (SlotPlayer *) a;
+static inline BOOL func_ov071_021772e4_inline(ReactiveObject *reactiveObject) {
+    SlotPlayer *p = (SlotPlayer *) reactiveObject;
     return p->mInvulnerableTimer != 0 || p->mSecondInvulnerableTimer != 0;
 }
 
@@ -91,18 +91,18 @@ void BalloonTeresa::AdvanceCurrentFuncOrDefault() {
     (this->*(*mCurrentFuncEntry))();
 }
 
-void BalloonTeresa::ResolveContactWithPlayer(Collider *a, ReactiveObject *b) {
-    BalloonTeresa *v1 = (BalloonTeresa *) a->mOwner;
-    if (func_ov071_021772e4_inline(b)) {
+void BalloonTeresa::ResolveContactWithPlayer(Collider *collider, ReactiveObject *reactiveObject) {
+    BalloonTeresa *colliderOwner = (BalloonTeresa *) collider->mOwner;
+    if (func_ov071_021772e4_inline(reactiveObject)) {
         return;
     }
-    if (GetBlueShellSlideKind(b) == 1) {
+    if (GetBlueShellSlideKind(reactiveObject) == 1) {
         return;
     }
-    if (b->func_v25(this, 0, 0x4000, 0) == 0) {
+    if (reactiveObject->func_v25(this, 0, 0x4000, 0) == 0) {
         return;
     }
-    if (v1->mUsesModel != 0) {
+    if (colliderOwner->mUsesModel != 0) {
         return;
     }
     if (GetSlotCount() == 1) {
@@ -153,12 +153,12 @@ void BalloonTeresa::func_ov071_02177194() {
 }
 
 BOOL BalloonTeresa::IsInsideViewBounds() {
-    BoundsRect v1;
-    v1.mOffsetX = mBoundsOffset.mX << 12;
-    v1.mOffsetY = mBoundsOffset.mY << 12;
-    v1.mHalfWidth = mViewBoundsSize.mX << 11;
-    v1.mHalfHeight = mViewBoundsSize.mY << 11;
-    return IsBoundsOutsideView(&mPos, &v1, (s8) gCurrentSlot) != 0;
+    BoundsRect boundsRect;
+    boundsRect.mOffsetX = mBoundsOffset.mX << 12;
+    boundsRect.mOffsetY = mBoundsOffset.mY << 12;
+    boundsRect.mHalfWidth = mViewBoundsSize.mX << 11;
+    boundsRect.mHalfHeight = mViewBoundsSize.mY << 11;
+    return IsBoundsOutsideView(&mPos, &boundsRect, (s8) gCurrentSlot) != 0;
 }
 
 BOOL BalloonTeresa::TryFinishRotation() {
@@ -178,27 +178,27 @@ BOOL BalloonTeresa::TryFinishRotation() {
     return FALSE;
 }
 
-BOOL BalloonTeresa::IsObjectInConfineRect(ReactiveObject *a) {
-    return IsObjectInRect(a, mConfineRectId) != 0;
+BOOL BalloonTeresa::IsObjectInConfineRect(ReactiveObject *reactiveObject) {
+    return IsObjectInRect(reactiveObject, mConfineRectId) != 0;
 }
 
 BOOL BalloonTeresa::TryClampPosIntoConfineRect() {
-    s32 v1[4];
+    s32 zoneRect[4];
     if (IsObjectInRect(this, mConfineRectId) == 0) {
-        FindZoneRectById(mConfineRectId, v1);
-        s32 v3 = v1[0] + v1[2];
-        s32 v2 = v1[1] - v1[3];
-        if (v1[1] <= mPos.y) {
-            mPos.y = v1[1];
+        FindZoneRectById(mConfineRectId, zoneRect);
+        s32 zoneRectRight = zoneRect[0] + zoneRect[2];
+        s32 zoneRectBottom = zoneRect[1] - zoneRect[3];
+        if (zoneRect[1] <= mPos.y) {
+            mPos.y = zoneRect[1];
         }
-        if (mPos.y <= v2) {
-            mPos.y = v2;
+        if (mPos.y <= zoneRectBottom) {
+            mPos.y = zoneRectBottom;
         }
-        if (v1[0] >= mPos.x) {
-            mPos.x = v1[0];
+        if (zoneRect[0] >= mPos.x) {
+            mPos.x = zoneRect[0];
         }
-        if (v1[0] >= v3) {
-            mPos.x = v1[0];
+        if (zoneRect[0] >= zoneRectRight) {
+            mPos.x = zoneRect[0];
         }
         return TRUE;
     }
@@ -206,28 +206,32 @@ BOOL BalloonTeresa::TryClampPosIntoConfineRect() {
 }
 
 void BalloonTeresa::UpdateGrowEmitters() {
-    s32 v1 = (mScale.x - 0xc00) >> 4;
-    s16 v2 = v1 * 18 + 0x4400;
-    s16 v3 = v1 * 25 + 0x6000;
+    s32 scaleAboveMin = (mScale.x - 0xc00) >> 4;
+    s16 emitterParamA = scaleAboveMin * 18 + 0x4400;
+    s16 emitterParamB = scaleAboveMin * 25 + 0x6000;
     if (mFacing == 0) {
-        mFirstGrowEmitterHandle = KeepOrAddEmitterEntry(mFirstGrowEmitterHandle, 12, mGrowEmitterPos, 0, 0, &v2, 0);
-        mSecondGrowEmitterHandle = KeepOrAddEmitterEntry(mSecondGrowEmitterHandle, 13, mGrowEmitterPos, 0, 0, &v3, 0);
+        mFirstGrowEmitterHandle =
+            KeepOrAddEmitterEntry(mFirstGrowEmitterHandle, 12, mGrowEmitterPos, 0, 0, &emitterParamA, 0);
+        mSecondGrowEmitterHandle =
+            KeepOrAddEmitterEntry(mSecondGrowEmitterHandle, 13, mGrowEmitterPos, 0, 0, &emitterParamB, 0);
     } else {
-        mThirdGrowEmitterHandle = KeepOrAddEmitterEntry(mThirdGrowEmitterHandle, 14, mGrowEmitterPos, 0, 0, &v2, 0);
-        mFourthGrowEmitterHandle = KeepOrAddEmitterEntry(mFourthGrowEmitterHandle, 15, mGrowEmitterPos, 0, 0, &v3, 0);
+        mThirdGrowEmitterHandle =
+            KeepOrAddEmitterEntry(mThirdGrowEmitterHandle, 14, mGrowEmitterPos, 0, 0, &emitterParamA, 0);
+        mFourthGrowEmitterHandle =
+            KeepOrAddEmitterEntry(mFourthGrowEmitterHandle, 15, mGrowEmitterPos, 0, 0, &emitterParamB, 0);
     }
 }
 
 void BalloonTeresa::UpdateShrinkEmitters() {
-    s32 v1 = (mScale.x - 0xc00) >> 4;
-    s16 v2 = v1 * 42 + 0x3000;
-    s16 v3 = v1 * 11 + 0x990;
+    s32 scaleAboveMin = (mScale.x - 0xc00) >> 4;
+    s16 emitterParamA = scaleAboveMin * 42 + 0x3000;
+    s16 emitterParamB = scaleAboveMin * 11 + 0x990;
     if (mFacing == 0) {
         mFirstShrinkEmitterHandle =
-            func_02021f7c(mFirstShrinkEmitterHandle, 0x11, mShrinkEmitterPos, 0, 0, &v2, &v3, 0);
+            func_02021f7c(mFirstShrinkEmitterHandle, 0x11, mShrinkEmitterPos, 0, 0, &emitterParamA, &emitterParamB, 0);
     } else {
         mSecondShrinkEmitterHandle =
-            func_02021f7c(mSecondShrinkEmitterHandle, 0x12, mShrinkEmitterPos, 0, 0, &v2, &v3, 0);
+            func_02021f7c(mSecondShrinkEmitterHandle, 0x12, mShrinkEmitterPos, 0, 0, &emitterParamA, &emitterParamB, 0);
     }
 }
 
@@ -259,59 +263,59 @@ void BalloonTeresa::UpdateGrowSound() {
 }
 
 BOOL BalloonTeresa::AdvanceTowardSlotObject() {
-    s32 v3x;
-    s32 v3y;
-    s32 v4y;
-    s32 v13;
-    u8 v9a;
-    BOOL v5;
-    s32 v17;
-    s32 v6;
-    Vector *t0;
-    SlotPlayer *v1;
-    Vector *t4;
-    s32 v7;
-    s32 v12;
-    u8 v2;
-    u8 v9;
-    u8 v10;
-    u8 v8;
-    u8 v11;
-    v1 = FindNearestSlotObject(0, 0);
-    v2 = GetNearestHorizontalSignBit(this, &mPos);
-    v9a = v1->mFacing;
-    v5 = 0;
-    t0 = &v1->mPos;
-    Vector v3;
-    v3.x = t0->x;
-    v3.y = t0->y;
-    v3.z = t0->z;
-    Vector v4;
-    t4 = &v1->mCenterOffset;
-    v4.x = t4->x;
-    v4.y = t4->y;
-    v4.z = t4->z;
-    v17 = mUsesModel;
-    v3x = v3.x;
-    v3y = v3.y;
-    v4y = v4.y;
-    if (v17 == 0) {
-        v6 = v3y + v4y;
-        v6 += gTargetOffsetByIndex[mTargetOffsetIndex];
+    s32 slotObjectPosX;
+    s32 slotObjectPosY;
+    s32 slotObjectCenterOffsetY;
+    s32 absDeltaYToTarget;
+    u8 slotObjectFacing;
+    BOOL result;
+    s32 usesModel;
+    s32 targetY;
+    Vector *slotObjectPosPtr;
+    SlotPlayer *nearestSlotObject;
+    Vector *slotObjectCenterOffsetPtr;
+    s32 slotObjectDeltaX;
+    s32 deltaYToTarget;
+    u8 nearestHorizontalSignBit;
+    u8 horizontalTableIndex;
+    u8 shouldAccelerateX;
+    u8 targetFacing;
+    u8 usesDiagonalTables;
+    nearestSlotObject = FindNearestSlotObject(0, 0);
+    nearestHorizontalSignBit = GetNearestHorizontalSignBit(this, &mPos);
+    slotObjectFacing = nearestSlotObject->mFacing;
+    result = FALSE;
+    slotObjectPosPtr = &nearestSlotObject->mPos;
+    Vector slotObjectPos;
+    slotObjectPos.x = slotObjectPosPtr->x;
+    slotObjectPos.y = slotObjectPosPtr->y;
+    slotObjectPos.z = slotObjectPosPtr->z;
+    Vector slotObjectCenterOffset;
+    slotObjectCenterOffsetPtr = &nearestSlotObject->mCenterOffset;
+    slotObjectCenterOffset.x = slotObjectCenterOffsetPtr->x;
+    slotObjectCenterOffset.y = slotObjectCenterOffsetPtr->y;
+    slotObjectCenterOffset.z = slotObjectCenterOffsetPtr->z;
+    usesModel = mUsesModel;
+    slotObjectPosX = slotObjectPos.x;
+    slotObjectPosY = slotObjectPos.y;
+    slotObjectCenterOffsetY = slotObjectCenterOffset.y;
+    if (usesModel == 0) {
+        targetY = slotObjectPosY + slotObjectCenterOffsetY;
+        targetY += gTargetOffsetByIndex[mTargetOffsetIndex];
     } else {
-        v6 = v3y + v4y;
-        v6 -= 0x8000;
+        targetY = slotObjectPosY + slotObjectCenterOffsetY;
+        targetY -= 0x8000;
     }
-    v7 = (v3x - mPos.x) >> 12;
-    if ((v9a ^ v2) == 0) {
-        if (v17 == 0 && mStopTimer != 0) {
+    slotObjectDeltaX = (slotObjectPosX - mPos.x) >> 12;
+    if ((slotObjectFacing ^ nearestHorizontalSignBit) == 0) {
+        if (usesModel == 0 && mStopTimer != 0) {
             return FALSE;
         }
-        v8 = 0;
-        if (v7 < 0) {
-            v8++;
+        targetFacing = 0;
+        if (slotObjectDeltaX < 0) {
+            targetFacing++;
         }
-        if (mFacing != v8) {
+        if (mFacing != targetFacing) {
             if (mIsRotating == 0) {
                 mIsRotating = 1;
                 if (mUsesModel != 0) {
@@ -324,117 +328,117 @@ BOOL BalloonTeresa::AdvanceTowardSlotObject() {
             }
         }
         if (mFirstTimer == 0 && mIsRotating == 0) {
-            v9 = v8 + mSpeedTableIndex * 2;
-            v10 = 0;
-            v11 = 0;
+            horizontalTableIndex = targetFacing + mSpeedTableIndex * 2;
+            shouldAccelerateX = 0;
+            usesDiagonalTables = 0;
             if (mKind == 1 && mVelocity.y != 0) {
-                v11 = 1;
-                if (v8 != 0) {
-                    s32 t1 = gMaxSpeedHorizontalDiagonal[v9];
-                    if (mVelocity.x >= t1) {
-                        v10++;
+                usesDiagonalTables = 1;
+                if (targetFacing != 0) {
+                    s32 diagonalMaxSpeedXLeft = gMaxSpeedHorizontalDiagonal[horizontalTableIndex];
+                    if (mVelocity.x >= diagonalMaxSpeedXLeft) {
+                        shouldAccelerateX++;
                     } else {
-                        mVelocity.x = t1;
+                        mVelocity.x = diagonalMaxSpeedXLeft;
                     }
                 } else {
-                    s32 t1 = gMaxSpeedHorizontalDiagonal[v9];
-                    if (mVelocity.x <= t1) {
-                        v10++;
+                    s32 diagonalMaxSpeedXRight = gMaxSpeedHorizontalDiagonal[horizontalTableIndex];
+                    if (mVelocity.x <= diagonalMaxSpeedXRight) {
+                        shouldAccelerateX++;
                     } else {
-                        mVelocity.x = t1;
+                        mVelocity.x = diagonalMaxSpeedXRight;
                     }
                 }
-                if (v10 != 0) {
-                    mVelocity.x = mVelocity.x + gAccelPerCallHorizontalDiagonal[v9];
+                if (shouldAccelerateX != 0) {
+                    mVelocity.x = mVelocity.x + gAccelPerCallHorizontalDiagonal[horizontalTableIndex];
                 }
             }
-            if (v11 == 0) {
-                if (v8 != 0) {
-                    s32 t2 = gMaxSpeedHorizontal[v9];
-                    if (mVelocity.x >= t2) {
-                        v10++;
+            if (usesDiagonalTables == 0) {
+                if (targetFacing != 0) {
+                    s32 maxSpeedXLeft = gMaxSpeedHorizontal[horizontalTableIndex];
+                    if (mVelocity.x >= maxSpeedXLeft) {
+                        shouldAccelerateX++;
                     } else {
-                        mVelocity.x = t2;
+                        mVelocity.x = maxSpeedXLeft;
                     }
                 } else {
-                    s32 t2 = gMaxSpeedHorizontal[v9];
-                    if (mVelocity.x <= t2) {
-                        v10++;
+                    s32 maxSpeedXRight = gMaxSpeedHorizontal[horizontalTableIndex];
+                    if (mVelocity.x <= maxSpeedXRight) {
+                        shouldAccelerateX++;
                     } else {
-                        mVelocity.x = t2;
+                        mVelocity.x = maxSpeedXRight;
                     }
                 }
-                if (v10 != 0) {
-                    mVelocity.x = mVelocity.x + gAccelPerCallHorizontal[v9];
+                if (shouldAccelerateX != 0) {
+                    mVelocity.x = mVelocity.x + gAccelPerCallHorizontal[horizontalTableIndex];
                 }
             }
         }
-        v12 = (v6 - (mPos.y + 0x8000)) >> 12;
-        v13 = v12 < 0 ? -v12 : v12;
-        if (v13 < 4) {
+        deltaYToTarget = (targetY - (mPos.y + 0x8000)) >> 12;
+        absDeltaYToTarget = deltaYToTarget < 0 ? -deltaYToTarget : deltaYToTarget;
+        if (absDeltaYToTarget < 4) {
             mVelocity.y = 0;
         } else if (mFirstTimer == 0 && mIsRotating == 0) {
-            u8 v14 = 0;
-            if (v12 < 0) {
-                v14++;
+            u8 verticalDirectionBit = 0;
+            if (deltaYToTarget < 0) {
+                verticalDirectionBit++;
             }
-            long v15 = (u8) (v14 + mSpeedTableIndex * 2);
-            u8 v16 = 0;
-            if (v14 != 0) {
-                s32 t3 = gMaxSpeedVertical[v15];
-                if (mVelocity.y > t3) {
-                    v16++;
+            long verticalTableIndex = (u8) (verticalDirectionBit + mSpeedTableIndex * 2);
+            u8 shouldAccelerateY = 0;
+            if (verticalDirectionBit != 0) {
+                s32 maxSpeedYDown = gMaxSpeedVertical[verticalTableIndex];
+                if (mVelocity.y > maxSpeedYDown) {
+                    shouldAccelerateY++;
                 } else {
-                    mVelocity.y = t3;
+                    mVelocity.y = maxSpeedYDown;
                 }
             } else {
-                s32 t3 = gMaxSpeedVertical[v15];
-                if (mVelocity.y < t3) {
-                    v16++;
+                s32 maxSpeedYUp = gMaxSpeedVertical[verticalTableIndex];
+                if (mVelocity.y < maxSpeedYUp) {
+                    shouldAccelerateY++;
                 } else {
-                    mVelocity.y = t3;
+                    mVelocity.y = maxSpeedYUp;
                 }
             }
-            if (v16 != 0) {
-                mVelocity.y = mVelocity.y + gAccelPerCallVertical[v15];
+            if (shouldAccelerateY != 0) {
+                mVelocity.y = mVelocity.y + gAccelPerCallVertical[verticalTableIndex];
             }
         }
         AdvancePosByVelocity();
     } else {
-        v5 = 1;
+        result = TRUE;
     }
-    return v5;
+    return result;
 }
 
-void BalloonTeresa::UpdateScaleAndCollider(s32 a) {
+void BalloonTeresa::UpdateScaleAndCollider(s32 scaleRequest) {
     if (mUsesModel != 0) {
         TryFinishRotation();
         if (mKind == 1) {
-            s32 v1 = 0;
+            s32 scaleAction = 0;
             s32 v2 = 0;
-            if (a == 0) {
+            if (scaleRequest == 0) {
                 mUniformScale = mUniformScale - 0x40;
-                v1 = 1;
+                scaleAction = 1;
                 if (mUniformScale <= 0xc00) {
                     mUniformScale = 0xc00;
-                    v1 = v2;
+                    scaleAction = v2;
                 }
-            } else if (a == 1) {
+            } else if (scaleRequest == 1) {
                 mUniformScale = mUniformScale + 0x10;
-                v1 = 2;
+                scaleAction = 2;
                 if (mUniformScale >= 0x3000) {
                     mUniformScale = 0x3000;
-                    v1 = v2;
+                    scaleAction = v2;
                 }
             }
-            s32 w = mUniformScale;
-            mScale.x = w;
-            mScale.y = w;
-            mScale.z = w;
+            s32 uniformScale = mUniformScale;
+            mScale.x = uniformScale;
+            mScale.y = uniformScale;
+            mScale.z = uniformScale;
             mColliderSizeHorizontal = MUL_FIXED12_ROUNDED(mScale.x, 0x12000);
             mColliderSizeVertical = MUL_FIXED12_ROUNDED(mScale.y, 0x12000);
             mColliderOffsetVertical = mNodeOffset.y;
-            if (v1 == 1) {
+            if (scaleAction == 1) {
                 StartSoundIdUnlessRunning(SE_EMY_FO_FADE_AWAY, &mPos);
                 if (mModel.mAnimationIndex != 1) {
                     mModel.StartAnimation(1, 0, 0x800, 0);
@@ -442,7 +446,7 @@ void BalloonTeresa::UpdateScaleAndCollider(s32 a) {
                 }
                 UpdateShrinkSound();
                 UpdateShrinkEmitters();
-            } else if (v1 == 2) {
+            } else if (scaleAction == 2) {
                 UpdateGrowSound();
                 if (mModel.mAnimationIndex != 2) {
                     mModel.StartAnimation(2, 0, 0x800, 0);
@@ -474,14 +478,14 @@ void BalloonTeresa::UpdateScaleAndCollider(s32 a) {
 
 void BalloonTeresa::UpdateApproachSlotObject() {
     u32 v1 = 0;
-    u32 v2 = 0;
-    SlotPlayer *v3 = FindNearestSlotObject(0, 0);
-    Vector *t = &v3->mPos;
-    Vector v4;
-    v4.x = t->x;
-    v4.y = t->y;
-    v4.z = t->z;
-    if (((v4.x - mPos.x) >> 12) != 0) {
+    u32 scaleRequest = 0;
+    SlotPlayer *nearestSlotObject = FindNearestSlotObject(0, 0);
+    Vector *slotObjectPosPtr = &nearestSlotObject->mPos;
+    Vector slotObjectPos;
+    slotObjectPos.x = slotObjectPosPtr->x;
+    slotObjectPos.y = slotObjectPosPtr->y;
+    slotObjectPos.z = slotObjectPosPtr->z;
+    if (((slotObjectPos.x - mPos.x) >> 12) != 0) {
         if (AdvanceTowardSlotObject() == 0) {
             if (mUsesModel == 0) {
                 if (mIsRotating != 0) {
@@ -516,45 +520,45 @@ void BalloonTeresa::UpdateApproachSlotObject() {
         mVelocity.y = 0;
         mFirstTimer = 4;
         mSequenceKind = 2;
-        v2 = 1;
+        scaleRequest = 1;
     }
     mStopKind = v1;
-    UpdateScaleAndCollider(v2);
+    UpdateScaleAndCollider(scaleRequest);
 }
 
 void BalloonTeresa::UpdateApproachInsideRect() {
-    u32 v1 = 0;
-    u32 v2 = 0;
-    SlotPlayer *v3 = FindNearestSlotObject(0, 0);
-    Vector *t = &v3->mPos;
-    Vector v4;
-    v4.x = t->x;
-    v4.y = t->y;
-    v4.z = t->z;
-    s32 v5 = (v4.x - mPos.x) >> 12;
-    if (IsObjectInConfineRect((ReactiveObject *) v3) == 0) {
-        v1 = 2;
-    } else if (v5 == 0) {
-        v1 = 1;
+    u32 stopKind = 0;
+    u32 scaleRequest = 0;
+    SlotPlayer *nearestSlotObject = FindNearestSlotObject(0, 0);
+    Vector *slotObjectPosPtr = &nearestSlotObject->mPos;
+    Vector slotObjectPos;
+    slotObjectPos.x = slotObjectPosPtr->x;
+    slotObjectPos.y = slotObjectPosPtr->y;
+    slotObjectPos.z = slotObjectPosPtr->z;
+    s32 slotObjectDeltaX = (slotObjectPos.x - mPos.x) >> 12;
+    if (IsObjectInConfineRect((ReactiveObject *) nearestSlotObject) == 0) {
+        stopKind = 2;
+    } else if (slotObjectDeltaX == 0) {
+        stopKind = 1;
     } else if (AdvanceTowardSlotObject() != 0) {
-        v1 = 1;
+        stopKind = 1;
     } else {
         TryClampPosIntoConfineRect();
     }
-    if (v1 != 0) {
+    if (stopKind != 0) {
         mVelocity.x = 0;
         mVelocity.y = 0;
         mFirstTimer = 4;
-        v2 = v1;
+        scaleRequest = stopKind;
     }
-    mStopKind = v1;
-    UpdateScaleAndCollider(v2);
+    mStopKind = stopKind;
+    UpdateScaleAndCollider(scaleRequest);
 }
 
 BOOL BalloonTeresa::AdvanceApproachSlotObject() {
-    s8 v1 = mCurrentFuncStep;
-    if (v1 == 0) {
-        mCurrentFuncStep = v1 + 1;
+    s8 funcStep = mCurrentFuncStep;
+    if (funcStep == 0) {
+        mCurrentFuncStep = funcStep + 1;
         if (mUsesModel == 0) {
             mSequenceKind = 0;
             mIsRotating = 0;
@@ -562,7 +566,7 @@ BOOL BalloonTeresa::AdvanceApproachSlotObject() {
             mModel.StartAnimation(0, 0, 0x800, 0);
             mBalloonTeresaNsbtp.StartAnimation(0, 0, 0x800, 0);
         }
-    } else if (v1 != -1) {
+    } else if (funcStep != -1) {
         if (mKind == 1) {
             if (IsInsideViewBounds() != 0) {
                 mSpeedTableIndex = 3;
@@ -597,20 +601,20 @@ BOOL BalloonTeresa::AdvanceApproachSlotObject() {
 }
 
 BOOL BalloonTeresa::AdvanceShrinkOnFlag() {
-    s8 v1 = mCurrentFuncStep;
-    if (v1 == 0) {
-        mCurrentFuncStep = v1 + 1;
+    s8 funcStep = mCurrentFuncStep;
+    if (funcStep == 0) {
+        mCurrentFuncStep = funcStep + 1;
         mUniformScale = 0x3000;
-    } else if (v1 != -1) {
+    } else if (funcStep != -1) {
         mUniformScale = mUniformScale - 0x400;
         if (mUniformScale <= 0x1200) {
             mUniformScale = 0x1200;
             SetCurrentFunc(&gBalloonTeresaGrowFuncEntry);
         }
-        s32 w = mUniformScale;
-        mScale.x = w;
-        mScale.y = w;
-        mScale.z = w;
+        s32 uniformScale = mUniformScale;
+        mScale.x = uniformScale;
+        mScale.y = uniformScale;
+        mScale.z = uniformScale;
         mColliderSizeHorizontal = MUL_FIXED12_ROUNDED(mScale.x, 0x12000);
         mColliderSizeVertical = MUL_FIXED12_ROUNDED(mScale.y, 0x12000);
         mColliderOffsetVertical = mNodeOffset.y;
@@ -624,20 +628,20 @@ BOOL BalloonTeresa::AdvanceShrinkOnFlag() {
 }
 
 BOOL BalloonTeresa::AdvanceGrowWhileApproaching() {
-    s8 v1 = mCurrentFuncStep;
-    if (v1 == 0) {
-        mCurrentFuncStep = v1 + 1;
-    } else if (v1 != -1) {
+    s8 funcStep = mCurrentFuncStep;
+    if (funcStep == 0) {
+        mCurrentFuncStep = funcStep + 1;
+    } else if (funcStep != -1) {
         UpdateApproachSlotObject();
         mUniformScale = mUniformScale + 13;
         if (mUniformScale >= 0x3000) {
             mUniformScale = 0x3000;
             SetCurrentFunc(&gBalloonTeresaDefaultFuncEntry);
         }
-        s32 w = mUniformScale;
-        mScale.x = w;
-        mScale.y = w;
-        mScale.z = w;
+        s32 uniformScale = mUniformScale;
+        mScale.x = uniformScale;
+        mScale.y = uniformScale;
+        mScale.z = uniformScale;
         mColliderSizeHorizontal = MUL_FIXED12_ROUNDED(mScale.x, 0x12000);
         mColliderSizeVertical = MUL_FIXED12_ROUNDED(mScale.y, 0x12000);
         mColliderOffsetVertical = mNodeOffset.y;
@@ -651,13 +655,14 @@ BOOL BalloonTeresa::AdvanceGrowWhileApproaching() {
 }
 
 s32 BalloonTeresa::TryCreateModelsOrLocateTexture() {
-    NNSG3dResFileHeader *v1 = FindSlotFileData(FILE_ENEMY_BALLOON_TERESA_NSBMD);
-    NNSG3dResFileHeader *v2 = FindSlotFileData(FILE_ENEMY_BALLOON_TERESA_NSBCA);
-    if (mModel.TryInitModelAndAnm(v1, v2, 0, 0, 0) == 0) {
+    NNSG3dResFileHeader *nsbmdFileData = FindSlotFileData(FILE_ENEMY_BALLOON_TERESA_NSBMD);
+    NNSG3dResFileHeader *nsbcaFileData = FindSlotFileData(FILE_ENEMY_BALLOON_TERESA_NSBCA);
+    if (mModel.TryInitModelAndAnm(nsbmdFileData, nsbcaFileData, 0, 0, 0) == 0) {
         return 0;
     }
-    void *v3 = FindSlotFileData(FILE_ENEMY_BALLOON_TERESA_NSBTP);
-    if (mBalloonTeresaNsbtp.InitAnimationObjectAndCounter(&mModel.mRenderObject, v3, 0, mModel.mTextureResource)) {
+    void *nsbtpFileData = FindSlotFileData(FILE_ENEMY_BALLOON_TERESA_NSBTP);
+    if (mBalloonTeresaNsbtp.InitAnimationObjectAndCounter(&mModel.mRenderObject, nsbtpFileData, 0,
+                                                          mModel.mTextureResource)) {
         return 1;
     }
     return 0;
@@ -677,8 +682,8 @@ s32 BalloonTeresa::TryInitOnCreate() {
             return 0;
         }
     }
-    u32 v1 = mUnk_08;
-    mSpeedTableIndex = v1 & 0xf;
+    u32 unk08 = mUnk_08;
+    mSpeedTableIndex = unk08 & 0xf;
     if (mSpeedTableIndex > 1) {
         mSpeedTableIndex = 1;
     }
@@ -687,7 +692,7 @@ s32 BalloonTeresa::TryInitOnCreate() {
     mConfineRectId = 0;
     mIsConfinedToRect = 0;
     if (mKind == 1 || mKind == 2) {
-        mUnk_56c = (v1 >> 4) & 0xf;
+        mUnk_56c = (unk08 >> 4) & 0xf;
         if (mUnk_56c != 0) {
             mKind = 3;
             mSpeedTableIndex = 4;
@@ -697,8 +702,8 @@ s32 BalloonTeresa::TryInitOnCreate() {
             mScale.z = 0x2000;
         } else {
             if (mKind == 1) {
-                mConfineRectId = v1 >> 8;
-                mIsConfinedToRect = (v1 >> 16) & 0xf;
+                mConfineRectId = unk08 >> 8;
+                mIsConfinedToRect = (unk08 >> 16) & 0xf;
             }
             mSpeedTableIndex = 2;
             mUniformScale = 0x3000;
@@ -779,12 +784,12 @@ s32 BalloonTeresa::TryInitOnCreate() {
 }
 
 BOOL BalloonTeresa::TryRequestEndOutOfEndBounds() {
-    BoundsRect v1;
-    v1.mOffsetX = mBoundsOffset.mX << 12;
-    v1.mOffsetY = mBoundsOffset.mY << 12;
-    v1.mHalfWidth = mEndBoundsSize.mX << 11;
-    v1.mHalfHeight = mEndBoundsSize.mY << 11;
-    if (IsBoundsOutsideRectById(&mPos, &v1, mContainingRectId) == 0) {
+    BoundsRect boundsRect;
+    boundsRect.mOffsetX = mBoundsOffset.mX << 12;
+    boundsRect.mOffsetY = mBoundsOffset.mY << 12;
+    boundsRect.mHalfWidth = mEndBoundsSize.mX << 11;
+    boundsRect.mHalfHeight = mEndBoundsSize.mY << 11;
+    if (IsBoundsOutsideRectById(&mPos, &boundsRect, mContainingRectId) == 0) {
         return FALSE;
     }
     RequestEndAndAdjustEntry(mDefeated);
@@ -804,8 +809,8 @@ BOOL BalloonTeresa::AdvanceNormalState() {
         }
         AdvanceCurrentFuncOrDefault();
     }
-    BOOL e1 = mCurrentFuncEntry == &gBalloonTeresaDefaultFuncEntry;
-    if (e1) {
+    BOOL isDefaultFunc = mCurrentFuncEntry == &gBalloonTeresaDefaultFuncEntry;
+    if (isDefaultFunc) {
         if (mKind == 1) {
             TryRequestEndOutOfEndBounds();
         } else {
@@ -821,29 +826,29 @@ BOOL BalloonTeresa::AdvanceNormalState() {
 s32 BalloonTeresa::DrawObject() {
     if (mUsesModel != 0) {
         AnimatedModelObject::DrawObject();
-        Vector v1;
-        mModel.TryGetNodePosition(0, &v1);
-        mNodeOffset = ComputeVectorDifference(v1, mPos);
+        Vector nodePos;
+        mModel.TryGetNodePosition(0, &nodePos);
+        mNodeOffset = ComputeVectorDifference(nodePos, mPos);
         mNodeOffset.y = mNodeOffset.y - 0x6000;
         mModel.TryGetNodePosition(4, &mShrinkEmitterPos);
         mModel.TryGetNodePosition(3, &mGrowEmitterPos);
     } else {
-        Vector v3(mPos);
-        Rotation v4(mRotation);
-        v3.y = v3.y + mSineOffset;
-        CallWrapPositionFunc(&v3, &v4, 1);
-        u8 v5 = 0;
+        Vector drawPos(mPos);
+        Rotation drawRotation(mRotation);
+        drawPos.y = drawPos.y + mSineOffset;
+        CallWrapPositionFunc(&drawPos, &drawRotation, 1);
+        u8 oamFlags = 0;
         if (mSequenceKind != 1) {
-            v5 = mFacing != 0;
+            oamFlags = mFacing != 0;
         }
-        u8 v6 = ComputeStateDrawFlags(0);
-        PlaneVector v7(0x1000, 0x1000);
-        RotationCenter v8;
-        v8.mCenterX = 0;
-        v8.mCenterY = 0;
-        v5 |= v6;
-        AddMainOamEntriesScrolled(data_ov054_0216fb34[mImageIndex], v3.x, v3.y, v5, 0, 3, &v7, mRotation.mAngleX, &v8,
-                                  0);
+        u8 extraOamFlags = ComputeStateDrawFlags(0);
+        PlaneVector drawScale(0x1000, 0x1000);
+        RotationCenter rotationCenter;
+        rotationCenter.mCenterX = 0;
+        rotationCenter.mCenterY = 0;
+        oamFlags |= extraOamFlags;
+        AddMainOamEntriesScrolled(data_ov054_0216fb34[mImageIndex], drawPos.x, drawPos.y, oamFlags, 0, 3, &drawScale,
+                                  mRotation.mAngleX, &rotationCenter, 0);
     }
     return 1;
 }

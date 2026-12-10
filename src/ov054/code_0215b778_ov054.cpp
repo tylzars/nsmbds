@@ -93,18 +93,18 @@ BOOL LoadFlyingRandomBlockFiles(void) {
     AcquireHeapFileInActiveSlots(0xc50b0528, 0);
     AcquireHeapFileInActiveSlots(FILE_ENEMY_I_HATENA_PATA_NSBMD, 0);
     AcquireHeapFileInActiveSlots(FILE_ENEMY_PATA_BLOCK_NSBTP, 0);
-    return 1;
+    return TRUE;
 }
 
 s32 FlyingRandomBlock::TryCreateModelsOrLocateTexture() {
-    NNSG3dResFileHeader *v1 = FindSlotFileData(FILE_ENEMY_PATA_BLOCK_NSBMD);
-    NNSG3dResFileHeader *v2 = FindSlotFileData(FILE_ENEMY_PATA_BLOCK_NSBCA);
-    if (mPataBlockNsbmdAndNsbca.TryInitModelAndAnm(v1, v2, 0, 0, 0) == 0) {
+    NNSG3dResFileHeader *nsbmdFileData = FindSlotFileData(FILE_ENEMY_PATA_BLOCK_NSBMD);
+    NNSG3dResFileHeader *nsbcaFileData = FindSlotFileData(FILE_ENEMY_PATA_BLOCK_NSBCA);
+    if (mPataBlockNsbmdAndNsbca.TryInitModelAndAnm(nsbmdFileData, nsbcaFileData, 0, 0, 0) == 0) {
         return 0;
     }
-    void *v3 = FindSlotFileData(FILE_ENEMY_PATA_BLOCK_NSBTP);
+    void *nsbtpFileData = FindSlotFileData(FILE_ENEMY_PATA_BLOCK_NSBTP);
     if (((AnimationHolder *) &mPataBlockNsbtp)
-            ->InitAnimationObject(&mPataBlockNsbmdAndNsbca.mRenderObject, v3, 0,
+            ->InitAnimationObject(&mPataBlockNsbmdAndNsbca.mRenderObject, nsbtpFileData, 0,
                                   mPataBlockNsbmdAndNsbca.mTextureResource) == 0) {
         return 0;
     }
@@ -114,30 +114,30 @@ s32 FlyingRandomBlock::TryCreateModelsOrLocateTexture() {
     return mIHatenaBlockNsbmd.InitModelRenderObject(FindSlotFileData(0xc50b0528), 0, 0) != 0;
 }
 
-void FlyingRandomBlock::SetCurrentFunc(FlyingRandomBlockCurrentFn a, s32 b) {
+void FlyingRandomBlock::SetCurrentFunc(FlyingRandomBlockCurrentFn newFunc, s32 funcArg) {
     if (mCurrentFunc != 0) {
         mCurrentFuncStep = -1;
-        (this->*mCurrentFunc)(b);
+        (this->*mCurrentFunc)(funcArg);
     }
-    mCurrentFunc = a;
+    mCurrentFunc = newFunc;
     mCurrentFuncStep = 0;
-    (this->*mCurrentFunc)(b);
+    (this->*mCurrentFunc)(funcArg);
 }
 
-void FlyingRandomBlock::AdvanceCurrentFunc(s32 a) {
-    (this->*mCurrentFunc)(a);
+void FlyingRandomBlock::AdvanceCurrentFunc(s32 funcArg) {
+    (this->*mCurrentFunc)(funcArg);
 }
 
-BOOL FlyingRandomBlock::AdvanceFlying(s32 a) {
+BOOL FlyingRandomBlock::AdvanceFlying(s32 funcArg) {
     if (mCurrentFuncStep == 0) {
         mWaveAnglePerCall = 0x200;
         mPataBlockNsbmdAndNsbca.StartAnimation(0, 0, 0x800, 0);
         mIsInFlaggedTileOrBelowLimit = 0;
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (mCurrentFuncStep != -1) {
-        s8 v1 = IsInFlaggedTileOrBelowLimit(mPosBeforeWave.x, mPosBeforeWave.y, 0, -1);
-        if (v1 != mIsInFlaggedTileOrBelowLimit) {
-            if (v1 != 0) {
+        s8 isInFlaggedTileOrBelowLimit = IsInFlaggedTileOrBelowLimit(mPosBeforeWave.x, mPosBeforeWave.y, 0, -1);
+        if (isInFlaggedTileOrBelowLimit != mIsInFlaggedTileOrBelowLimit) {
+            if (isInFlaggedTileOrBelowLimit != 0) {
                 mWaveAnglePerCall = 0x100;
                 if (mVelocity.x > 0) {
                     mVelocity.x = 0x500;
@@ -154,32 +154,32 @@ BOOL FlyingRandomBlock::AdvanceFlying(s32 a) {
                 }
                 mPataBlockNsbmdAndNsbca.StartAnimation(0, 0, 0x800, 0);
             }
-            mIsInFlaggedTileOrBelowLimit = v1;
+            mIsInFlaggedTileOrBelowLimit = isInFlaggedTileOrBelowLimit;
         }
-        u32 v2 = (mUnk_08 >> 20) & 0xf;
-        if (v2 != 0) {
+        u32 holdTimerIndex = (mUnk_08 >> 20) & 0xf;
+        if (holdTimerIndex != 0) {
             mHoldTimer = mHoldTimer - 1;
             if (mHoldTimer <= 0) {
                 mVelocity.x = -mVelocity.x;
                 mSavedVelocityX = mVelocity.x;
-                mHoldTimer = gFlyingRandomHoldTimerStartValues[v2];
+                mHoldTimer = gFlyingRandomHoldTimerStartValues[holdTimerIndex];
             }
         }
         AdvanceWavePosition();
         mPataBlockNsbmdAndNsbca.mFrameIndexCounter.AdvanceFrame();
     }
-    return 1;
+    return TRUE;
 }
 
-BOOL FlyingRandomBlock::AdvanceBumpUp(s32 a) {
-    Vector *v1 = &mPosBeforeWave;
+BOOL FlyingRandomBlock::AdvanceBumpUp(s32 funcArg) {
+    Vector *posBeforeWavePtr = &mPosBeforeWave;
     if (mCurrentFuncStep == 0) {
         mVelocity.x = 0;
         mVelocity.y = 0x2000;
         mVelocity.z = 0;
-        v1->x = mPos.x;
-        v1->y = mPos.y;
-        v1->z = mPos.z;
+        posBeforeWavePtr->x = mPos.x;
+        posBeforeWavePtr->y = mPos.y;
+        posBeforeWavePtr->z = mPos.z;
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (mCurrentFuncStep != -1) {
         mVelocity.y = mVelocity.y - 0x480;
@@ -187,17 +187,17 @@ BOOL FlyingRandomBlock::AdvanceBumpUp(s32 a) {
             mVelocity.y = -0x2000;
         }
         mPos.y = mPos.y + mVelocity.y;
-        if (mPos.y <= v1->y) {
-            mPos.x = v1->x;
-            mPos.y = v1->y;
-            mPos.z = v1->z;
+        if (mPos.y <= posBeforeWavePtr->y) {
+            mPos.x = posBeforeWavePtr->x;
+            mPos.y = posBeforeWavePtr->y;
+            mPos.z = posBeforeWavePtr->z;
             SetCurrentFunc(func_ov054_0215b778_inline9(), 1);
         }
     }
-    return 1;
+    return TRUE;
 }
 
-BOOL FlyingRandomBlock::AdvanceUsedBlock(s32 a) {
+BOOL FlyingRandomBlock::AdvanceUsedBlock(s32 funcArg) {
     if (mCurrentFuncStep == 0) {
         mBounds.mOptionFlags = 0;
         mBounds.mOptionFlags = BOUNDS_OPTION_FLAG_NO_BUMP;
@@ -207,98 +207,98 @@ BOOL FlyingRandomBlock::AdvanceUsedBlock(s32 a) {
         mRemovesBoundsOnPause = 1;
         mCurrentFuncStep = mCurrentFuncStep + 1;
     }
-    return 1;
+    return TRUE;
 }
 
 BOOL FlyingRandomBlock::AdvanceWavePosition() {
-    s32 v1 = MUL_FIXED12_ROUNDED(data_02080304[(mWaveAngle >> 4) * 2], 0x10000);
+    s32 waveOffsetY = MUL_FIXED12_ROUNDED(data_02080304[(mWaveAngle >> 4) * 2], 0x10000);
     func_ov000_020a0aac_inline(mPosBeforeWave, *&mVelocity);
     mPos.x = mPosBeforeWave.x;
-    mPos.y = mPosBeforeWave.y + v1;
+    mPos.y = mPosBeforeWave.y + waveOffsetY;
     mPos.z = mPosBeforeWave.z;
     mWaveAngle = (mWaveAngle + mWaveAnglePerCall) & 0xffff;
     if (((mUnk_08 >> 12) & 0xf) == 1) {
-        s32 v2 = mWaveAngle;
-        s32 v3 = v2 - mWaveAnglePerCall;
-        if (v2 >= 0x8000 && v3 < 0x8000) {
+        s32 waveAngle = mWaveAngle;
+        s32 previousWaveAngle = waveAngle - mWaveAnglePerCall;
+        if (waveAngle >= 0x8000 && previousWaveAngle < 0x8000) {
             mVelocity.x = -mVelocity.x;
             mSavedVelocityX = mVelocity.x;
         }
     }
-    return 1;
+    return TRUE;
 }
 
-BOOL FlyingRandomBlock::TryStartStrike(s32 a) {
+BOOL FlyingRandomBlock::TryStartStrike(s32 strikeCode) {
     if (mContentIndex == 2) {
         gTileMapView->MarkTileChanged(mTilePos.mX, mTilePos.mY);
     }
-    if (TryCreateContent(a) == 0) {
-        return 0;
+    if (TryCreateContent(strikeCode) == 0) {
+        return FALSE;
     }
     mDefeated = 1;
-    if (a == 0x80000) {
-        SetCurrentFunc(func_ov054_0215b778_inline10(), a);
+    if (strikeCode == 0x80000) {
+        SetCurrentFunc(func_ov054_0215b778_inline10(), strikeCode);
     } else {
-        SetCurrentFunc(func_ov054_0215b778_inline3(), a);
+        SetCurrentFunc(func_ov054_0215b778_inline3(), strikeCode);
     }
-    return 1;
+    return TRUE;
 }
 
-BOOL FlyingRandomBlock::TryCreateContent(s32 a) {
-    FlyingRandomBlockCurrentFn v2 = func_ov054_0215b778_inline1();
-    BOOL v3 = mCurrentFunc == v2;
-    if (v3 == 0) {
-        return 0;
+BOOL FlyingRandomBlock::TryCreateContent(s32 strikeCode) {
+    FlyingRandomBlockCurrentFn flyingFunc = func_ov054_0215b778_inline1();
+    BOOL isFlying = mCurrentFunc == flyingFunc;
+    if (isFlying == 0) {
+        return FALSE;
     }
-    if (a == 0x80000 && mTileContact.RefreshContactFlags(0) != 0) {
-        a = 0xc0000;
-    } else if (a == 0xc0000 && mTileContact.RefreshTopContactFlags(0) != 0) {
-        a = 0x80000;
+    if (strikeCode == 0x80000 && mTileContact.RefreshContactFlags(0) != 0) {
+        strikeCode = 0xc0000;
+    } else if (strikeCode == 0xc0000 && mTileContact.RefreshTopContactFlags(0) != 0) {
+        strikeCode = 0x80000;
     }
     Vector contentPosition;
-    if (a == 0x80000) {
+    if (strikeCode == 0x80000) {
         func_ov010_02105640_inline(contentPosition, mPos.x, mPos.y + 0x3000, mPos.z);
     } else {
         func_ov010_02105640_inline(contentPosition, mPos.x, mPos.y, mPos.z);
     }
-    s32 v4 = FindWallSide();
+    s32 wallSide = FindWallSide();
     mSavedVelocityX = mVelocity.x;
-    u8 v5 = gFlyingRandomContentKinds[mContentIndex];
-    if (v4 < 0) {
-        if (v5 == 5) {
+    u8 contentKind = gFlyingRandomContentKinds[mContentIndex];
+    if (wallSide < 0) {
+        if (contentKind == 5) {
             contentPosition.y = contentPosition.y - 0x2000;
-        } else if (v5 == 7) {
+        } else if (contentKind == 7) {
             contentPosition.y = contentPosition.y - 0x3000;
             contentPosition.z = contentPosition.z - 0x4000;
         }
-        CreateContentObjectBySlotSide(&contentPosition, v5, mStrikerSlot, a, 0, 1);
+        CreateContentObjectBySlotSide(&contentPosition, contentKind, mStrikerSlot, strikeCode, 0, 1);
     } else {
-        u32 v6 = 0x50000000;
-        if (a != 0x80000) {
-            if (a == 0xc0000) {
-                v6 = 0x60000000;
+        u32 contentParam = 0x50000000;
+        if (strikeCode != 0x80000) {
+            if (strikeCode == 0xc0000) {
+                contentParam = 0x60000000;
             }
         }
-        CreateContentObjectWithSound(&contentPosition, v5, mStrikerSlot, v6, v4);
+        CreateContentObjectWithSound(&contentPosition, contentKind, mStrikerSlot, contentParam, wallSide);
     }
     RemoveMatchingRoamingEntry(1);
-    return 1;
+    return TRUE;
 }
 
 s32 FlyingRandomBlock::FindWallSide() {
-    static TileContact v1;
-    Vec3 v2 = data_ov054_0216c198;
-    for (s32 v3 = 0; v3 < 2; v3++) {
-        v1.SetBoundsFromObject(this, 0, 0, (TileBoundsRecord *) &v2, 0);
-        u32 v4 = -0x1000;
-        if (v1.RefreshSideContactFlags(&v4, 0) != 0) {
+    static TileContact tileContact;
+    Vec3 sideBounds = data_ov054_0216c198;
+    for (s32 passIndex = 0; passIndex < 2; passIndex++) {
+        tileContact.SetBoundsFromObject(this, 0, 0, (TileBoundsRecord *) &sideBounds, 0);
+        u32 velocityX = -0x1000;
+        if (tileContact.RefreshSideContactFlags(&velocityX, 0) != 0) {
             return 0;
         }
-        v4 = 0x1000;
-        if (v1.RefreshSideContactFlags(&v4, 0) != 0) {
+        velocityX = 0x1000;
+        if (tileContact.RefreshSideContactFlags(&velocityX, 0) != 0) {
             return 1;
         }
-        v2.y = v2.y - 0x10000;
+        sideBounds.y = sideBounds.y - 0x10000;
     }
     return -1;
 }
@@ -329,11 +329,11 @@ s32 FlyingRandomBlock::TryInitOnCreate() {
         mVelocity.y = 0;
         mVelocity.z = 0;
     }
-    FlyingRandomBlockEndTestFn v1[3];
-    v1[0] = func_ov054_0215b778_inline2();
-    v1[1] = func_ov054_0215b778_inline5();
-    v1[2] = func_ov054_0215b778_inline6();
-    mEndTestFunc = v1[(mUnk_08 >> 12) & 0xf];
+    FlyingRandomBlockEndTestFn endTestFuncs[3];
+    endTestFuncs[0] = func_ov054_0215b778_inline2();
+    endTestFuncs[1] = func_ov054_0215b778_inline5();
+    endTestFuncs[2] = func_ov054_0215b778_inline6();
+    mEndTestFunc = endTestFuncs[(mUnk_08 >> 12) & 0xf];
     RefreshContentIndex();
     mWaveAngle = 0;
     mPosBeforeWave.x = mPos.x;
@@ -349,10 +349,10 @@ s32 FlyingRandomBlock::TryInitOnCreate() {
                                      &gFlyingRandomSideBounds, 0);
     mUnk_606 = 0;
     mChildId = 0;
-    u32 v2 = (mUnk_08 >> 20) & 0xf;
-    if (v2 == 1) {
+    u32 holdTimerNibble = (mUnk_08 >> 20) & 0xf;
+    if (holdTimerNibble == 1) {
         mHoldTimer = 0xc0;
-    } else if (v2 == 2) {
+    } else if (holdTimerNibble == 2) {
         mHoldTimer = 0x199;
     }
     mEndBoundsSize.mX = 0x100;
@@ -370,24 +370,24 @@ s32 FlyingRandomBlock::TryInitOnCreate() {
 }
 
 void FlyingRandomBlock::RefreshContentIndex() {
-    s32 v1 = mUnk_08 & 1;
-    u32 v2 = AdvanceRandomAndSetCaller();
-    u32 v3 = (vu32) (v2 & 0x7fff) * 0x7fff >> 15;
-    s32 v9 = gSaveCache.mUnk_3c;
-    const s8 *v10 = gFlyingRandomContentIndices[0] + v1 * 10;
-    s8 v4 = v10[v3 % 10];
-    if (v9 == 0 && v4 == 1) {
-        if (v1 == 0) {
-            u32 v5 = AdvanceRandomAndSetCaller();
-            u32 v6 = (vu32) (func_ov054_0215c490_inline(v5) * 0x7fff) >> 15;
-            v4 = gFlyingRandomContentIndices[0][v6 % 7];
-        } else if (v1 == 1) {
-            u32 v7 = AdvanceRandomAndSetCaller();
-            u32 v8 = (v7 & 0x7fff) * 0x7fff >> 15;
-            v4 = gFlyingRandomContentIndices[1][v8 & 7];
+    s32 contentTableRow = mUnk_08 & 1;
+    u32 randomValue = AdvanceRandomAndSetCaller();
+    u32 scaledRandomValue = (vu32) (randomValue & 0x7fff) * 0x7fff >> 15;
+    s32 saveCacheUnk3c = gSaveCache.mUnk_3c;
+    const s8 *contentRow = gFlyingRandomContentIndices[0] + contentTableRow * 10;
+    s8 contentIndex = contentRow[scaledRandomValue % 10];
+    if (saveCacheUnk3c == 0 && contentIndex == 1) {
+        if (contentTableRow == 0) {
+            u32 rowZeroRandom = AdvanceRandomAndSetCaller();
+            u32 rowZeroScaled = (vu32) (func_ov054_0215c490_inline(rowZeroRandom) * 0x7fff) >> 15;
+            contentIndex = gFlyingRandomContentIndices[0][rowZeroScaled % 7];
+        } else if (contentTableRow == 1) {
+            u32 rowOneRandom = AdvanceRandomAndSetCaller();
+            u32 rowOneScaled = (rowOneRandom & 0x7fff) * 0x7fff >> 15;
+            contentIndex = gFlyingRandomContentIndices[1][rowOneScaled & 7];
         }
     }
-    mContentIndex = v4;
+    mContentIndex = contentIndex;
 }
 
 void FlyingRandomBlock::SetupBounds() {
@@ -405,61 +405,61 @@ void FlyingRandomBlock::SetupBounds() {
     mBounds.AddToList();
 }
 
-void ResolveFlyingRandomBottomContact(FlyingRandomBlock *a, SlotPlayer *slotPlayer) {
-    if (a->mCallbackTimer > 0) {
+void ResolveFlyingRandomBottomContact(FlyingRandomBlock *flyingRandomBlock, SlotPlayer *slotPlayer) {
+    if (flyingRandomBlock->mCallbackTimer > 0) {
         return;
     }
     if (slotPlayer->mKindNumber != PROCESS_KIND_SLOT_PLAYER) {
         return;
     }
-    a->mStrikerSlot = slotPlayer->mOwnerSlot;
+    flyingRandomBlock->mStrikerSlot = slotPlayer->mOwnerSlot;
     BOOL isGiant = slotPlayer->mPower == SLOT_PLAYER_STATE_POWER_GIANT;
     if (isGiant == 0 && slotPlayer->mVelocity.y >= 0) {
-        a->TryStartStrike(0x80000);
+        flyingRandomBlock->TryStartStrike(0x80000);
         return;
     }
     if ((slotPlayer->mPrevContactFlags & SLOT_PLAYER_STATE_CONTACT_FLAG_POSITIVE_Y_BLOCKED) != 0) {
-        a->mRemovesBoundsOnPause = 1;
-        a->mCallbackTimer = 1;
+        flyingRandomBlock->mRemovesBoundsOnPause = 1;
+        flyingRandomBlock->mCallbackTimer = 1;
     }
 }
 
-void ResolveFlyingRandomTopContact(FlyingRandomBlock *a, SlotPlayer *slotPlayer) {
-    if (a->mCallbackTimer > 0) {
+void ResolveFlyingRandomTopContact(FlyingRandomBlock *flyingRandomBlock, SlotPlayer *slotPlayer) {
+    if (flyingRandomBlock->mCallbackTimer > 0) {
         return;
     }
     switch (slotPlayer->mKindNumber) {
         case PROCESS_KIND_SLOT_PLAYER: {
-            a->mStrikerSlot = slotPlayer->mOwnerSlot;
+            flyingRandomBlock->mStrikerSlot = slotPlayer->mOwnerSlot;
             if ((slotPlayer->mUnk_778 & PLAYER_FLAG_GROUND_POUND_DIVE) != 0) {
-                BOOL v1 = slotPlayer->mPower == SLOT_PLAYER_STATE_POWER_GIANT;
-                if (v1 == 0) {
-                    a->TryStartStrike(0xc0000);
+                BOOL isGiant = slotPlayer->mPower == SLOT_PLAYER_STATE_POWER_GIANT;
+                if (isGiant == 0) {
+                    flyingRandomBlock->TryStartStrike(0xc0000);
                     return;
                 }
             }
             if ((slotPlayer->mPrevContactFlags & SLOT_PLAYER_STATE_CONTACT_FLAG_POSITIVE_Y_BLOCKED) == 0) {
                 return;
             }
-            BOOL v2 = slotPlayer->mPower == SLOT_PLAYER_STATE_POWER_GIANT;
-            if (v2 != 0) {
+            BOOL isGiant = slotPlayer->mPower == SLOT_PLAYER_STATE_POWER_GIANT;
+            if (isGiant != 0) {
                 slotPlayer->TryResistCrush();
                 return;
             }
-            a->mCallbackTimer = 0x18;
-            a->mRemovesBoundsOnPause = 1;
-            PlaneVector v3;
-            if (a->mSavedVelocityX > 0) {
-                v3 = PlaneVector(-0x800, 0);
-            } else if (a->mSavedVelocityX < 0) {
-                v3 = PlaneVector(0x800, 0);
-            } else if (GetNearestHorizontalSignBit(a, &a->mPos) != 0) {
-                v3 = PlaneVector(-0x800, 0);
+            flyingRandomBlock->mCallbackTimer = 0x18;
+            flyingRandomBlock->mRemovesBoundsOnPause = 1;
+            PlaneVector speedVector;
+            if (flyingRandomBlock->mSavedVelocityX > 0) {
+                speedVector = PlaneVector(-0x800, 0);
+            } else if (flyingRandomBlock->mSavedVelocityX < 0) {
+                speedVector = PlaneVector(0x800, 0);
+            } else if (GetNearestHorizontalSignBit(flyingRandomBlock, &flyingRandomBlock->mPos) != 0) {
+                speedVector = PlaneVector(-0x800, 0);
             } else {
-                v3 = PlaneVector(0x800, 0);
+                speedVector = PlaneVector(0x800, 0);
             }
-            slotPlayer->mMoveSpeed = v3.mX;
-            slotPlayer->mTargetSpeed = v3.mX;
+            slotPlayer->mMoveSpeed = speedVector.mX;
+            slotPlayer->mTargetSpeed = speedVector.mX;
             return;
         }
         case 0x36:
@@ -467,11 +467,12 @@ void ResolveFlyingRandomTopContact(FlyingRandomBlock *a, SlotPlayer *slotPlayer)
             if (slotPlayer->mOwnerSlot < 0) {
                 return;
             }
-            a->TryStartStrike(0xc0000);
+            flyingRandomBlock->TryStartStrike(0xc0000);
             return;
         case PROCESS_KIND_CONTENT_OBJECT: {
-            Vector *v4 = &slotPlayer->mPos;
-            func_ov010_02105640_inline(slotPlayer->mPos, v4->x, a->mPos.y + 0x8000, v4->z);
+            Vector *slotPlayerPosPtr = &slotPlayer->mPos;
+            func_ov010_02105640_inline(slotPlayer->mPos, slotPlayerPosPtr->x, flyingRandomBlock->mPos.y + 0x8000,
+                                       slotPlayerPosPtr->z);
             return;
         }
         default:
@@ -479,48 +480,48 @@ void ResolveFlyingRandomTopContact(FlyingRandomBlock *a, SlotPlayer *slotPlayer)
     }
 }
 
-void ResolveFlyingRandomSideContact(FlyingRandomBlock *a, SlotPlayer *slotPlayer) {
-    if (a->mCallbackTimer > 0) {
+void ResolveFlyingRandomSideContact(FlyingRandomBlock *flyingRandomBlock, SlotPlayer *slotPlayer) {
+    if (flyingRandomBlock->mCallbackTimer > 0) {
         return;
     }
     switch (slotPlayer->mKindNumber) {
         case PROCESS_KIND_SLOT_PLAYER: {
             if (GetBlueShellSlideKind(slotPlayer) == 2) {
-                a->TryStartStrike(0x80000);
+                flyingRandomBlock->TryStartStrike(0x80000);
                 return;
             }
-            s32 v1 = a->mSavedVelocityX;
-            s32 v2 = a->mPos.x;
-            s32 v3 = slotPlayer->mPos.x;
-            if (v1 < 0) {
-                if (v3 + 0x4000 >= v2 + 0x8000) {
+            s32 savedVelocityX = flyingRandomBlock->mSavedVelocityX;
+            s32 blockPosX = flyingRandomBlock->mPos.x;
+            s32 slotPlayerPosX = slotPlayer->mPos.x;
+            if (savedVelocityX < 0) {
+                if (slotPlayerPosX + 0x4000 >= blockPosX + 0x8000) {
                     return;
                 }
                 if ((slotPlayer->mPrevContactFlags & 0x400) == 0) {
                     return;
                 }
-                if (a->mRemovesBoundsOnPause == 0) {
-                    a->mVelocity.x = 0xa00;
-                    a->mCallbackTimer = 1;
+                if (flyingRandomBlock->mRemovesBoundsOnPause == 0) {
+                    flyingRandomBlock->mVelocity.x = 0xa00;
+                    flyingRandomBlock->mCallbackTimer = 1;
                 } else {
-                    a->mCallbackTimer = 0x20;
+                    flyingRandomBlock->mCallbackTimer = 0x20;
                 }
             } else {
-                if (v1 <= 0) {
+                if (savedVelocityX <= 0) {
                     return;
                 }
-                if (v3 - 0x4000 <= v2 - 0x8000) {
+                if (slotPlayerPosX - 0x4000 <= blockPosX - 0x8000) {
                     return;
                 }
                 if ((slotPlayer->mPrevContactFlags & 0x800) == 0) {
                     return;
                 }
-                if (a->mRemovesBoundsOnPause != 0) {
-                    a->mCallbackTimer = 0x20;
+                if (flyingRandomBlock->mRemovesBoundsOnPause != 0) {
+                    flyingRandomBlock->mCallbackTimer = 0x20;
                     return;
                 }
-                a->mVelocity.x = -0xa00;
-                a->mCallbackTimer = 1;
+                flyingRandomBlock->mVelocity.x = -0xa00;
+                flyingRandomBlock->mCallbackTimer = 1;
             }
             return;
         }
@@ -532,7 +533,7 @@ void ResolveFlyingRandomSideContact(FlyingRandomBlock *a, SlotPlayer *slotPlayer
             if (slotPlayer->mOwnerSlot < 0) {
                 return;
             }
-            a->TryStartStrike(0x80000);
+            flyingRandomBlock->TryStartStrike(0x80000);
             return;
         default:
             return;
@@ -543,26 +544,26 @@ BOOL FlyingRandomBlock::AdvanceNormalState() {
     AdvanceCurrentFunc(0);
     if (mCallbackTimer <= 0) {
         if ((mBounds.mContactFlags & 0x20000000) != 0) {
-            s32 v1 = gCurrentSlot;
+            s32 currentSlot = gCurrentSlot;
             if ((u8) (gExecuteBlockedMask & 0x24) != 0) {
-                return 1;
+                return TRUE;
             }
-            s32 v2 = GetNearestHorizontalSignBit(this, &mPos) ^ 1;
-            FlyingRandomBlockCurrentFn v3 = func_ov054_0215b778_inline12();
-            BOOL v4 = mCurrentFunc == v3;
-            s32 v5;
-            if (v4) {
-                v5 = 0x600;
+            s32 invertedNearestHorizontalSignBit = GetNearestHorizontalSignBit(this, &mPos) ^ 1;
+            FlyingRandomBlockCurrentFn usedBlockFunc = func_ov054_0215b778_inline12();
+            BOOL isUsedBlock = mCurrentFunc == usedBlockFunc;
+            s32 transientInitValue;
+            if (isUsedBlock) {
+                transientInitValue = 0x600;
             } else {
-                v5 = 0x300;
+                transientInitValue = 0x300;
             }
-            AddGaugeValueClamped((s8) v1, 10);
-            AddTransientToPool(0x16, &mPos, 0, 0, mOwnerSlot, v5 | v2);
+            AddGaugeValueClamped((s8) currentSlot, 10);
+            AddTransientToPool(0x16, &mPos, 0, 0, mOwnerSlot, transientInitValue | invertedNearestHorizontalSignBit);
             StartSoundId(SE_OBJ_BLOCK_BREAK, &mPos);
             mBounds.RemoveFromList();
             mIsDestroyed = 1;
             RequestEndAndAdjustEntry(1);
-            return 1;
+            return TRUE;
         } else {
             mBounds.RefreshBounds();
         }
@@ -583,124 +584,124 @@ BOOL FlyingRandomBlock::AdvanceNormalState() {
     if (IsReadyToEnd() != 0) {
         RequestEndAndAdjustEntry(1);
     }
-    return 1;
+    return TRUE;
 }
 
 BOOL FlyingRandomBlock::IsReadyToEnd() {
     if ((gCourseSetupFlags & 2) != 0) {
-        return 0;
+        return FALSE;
     }
     if (func_ov000_020a6c9c(&mTileContact) != 0) {
-        return 0;
+        return FALSE;
     }
     if ((u8) (gCourseTables[0]->mBits & 0x20) != 0) {
-        return 0;
+        return FALSE;
     }
     return (this->*mEndTestFunc)();
 }
 
 BOOL FlyingRandomBlock::IsFarFromPlayerOrMovingAway() {
     if (mPos.x < -0x18000) {
-        return 1;
+        return TRUE;
     }
-    Vector v1(GetObjectBySlot(gCurrentSlot)->mPos);
-    s32 v2 = v1.x;
-    s32 v3 = v1.y;
-    s32 v4 = mPos.x - v2;
-    if (v4 < 0) {
-        v4 = -v4;
+    Vector slotObjectPos(GetObjectBySlot(gCurrentSlot)->mPos);
+    s32 slotObjectPosX = slotObjectPos.x;
+    s32 slotObjectPosY = slotObjectPos.y;
+    s32 absDeltaX = mPos.x - slotObjectPosX;
+    if (absDeltaX < 0) {
+        absDeltaX = -absDeltaX;
     }
-    s32 v5 = mPos.y - v3;
-    if (v5 < 0) {
-        v5 = -v5;
+    s32 absDeltaY = mPos.y - slotObjectPosY;
+    if (absDeltaY < 0) {
+        absDeltaY = -absDeltaY;
     }
-    if (v5 >= 0x180000) {
-        return 1;
+    if (absDeltaY >= 0x180000) {
+        return TRUE;
     }
-    if (v4 >= 0x180000) {
+    if (absDeltaX >= 0x180000) {
         if (mSavedVelocityX < 0) {
-            if (mPos.x < v2) {
-                return 1;
+            if (mPos.x < slotObjectPosX) {
+                return TRUE;
             }
         } else if (mSavedVelocityX > 0) {
-            if (mPos.x > v2) {
-                return 1;
+            if (mPos.x > slotObjectPosX) {
+                return TRUE;
             }
         } else {
-            return 1;
+            return TRUE;
         }
     }
-    return 0;
+    return FALSE;
 }
 
 BOOL FlyingRandomBlock::func_ov054_0215bc40() {
-    Vector v1(GetObjectBySlot(gCurrentSlot)->mPos);
-    s32 v2 = mPos.x - v1.x;
-    if (v2 < 0) {
-        v2 = -v2;
+    Vector slotObjectPos(GetObjectBySlot(gCurrentSlot)->mPos);
+    s32 absDeltaX = mPos.x - slotObjectPos.x;
+    if (absDeltaX < 0) {
+        absDeltaX = -absDeltaX;
     }
-    if (v2 >= 0x180000) {
-        return 1;
+    if (absDeltaX >= 0x180000) {
+        return TRUE;
     }
-    s32 v3 = mPos.y - v1.y;
-    if (v3 < 0) {
-        v3 = -v3;
+    s32 absDeltaY = mPos.y - slotObjectPos.y;
+    if (absDeltaY < 0) {
+        absDeltaY = -absDeltaY;
     }
-    return v3 >= 0x180000;
+    return absDeltaY >= 0x180000;
 }
 
 BOOL FlyingRandomBlock::IsFarFromPlayer() {
-    Vector v1(GetObjectBySlot(gCurrentSlot)->mPos);
-    s32 v2 = mPos.x - v1.x;
-    if (v2 < 0) {
-        v2 = -v2;
+    Vector slotObjectPos(GetObjectBySlot(gCurrentSlot)->mPos);
+    s32 absDeltaX = mPos.x - slotObjectPos.x;
+    if (absDeltaX < 0) {
+        absDeltaX = -absDeltaX;
     }
-    if (v2 >= 0x180000) {
-        return 1;
+    if (absDeltaX >= 0x180000) {
+        return TRUE;
     }
-    s32 v3 = mPos.y - v1.y;
-    if (v3 < 0) {
-        v3 = -v3;
+    s32 absDeltaY = mPos.y - slotObjectPos.y;
+    if (absDeltaY < 0) {
+        absDeltaY = -absDeltaY;
     }
-    return v3 >= 0x180000;
+    return absDeltaY >= 0x180000;
 }
 
 s32 FlyingRandomBlock::DrawObject() {
-    Vector v1;
-    Rotation v2;
+    Vector drawPos;
+    Rotation drawRotation;
     CallWrapPositionFunc(&mPos, &mRotation, 1);
-    v1.x = mPos.x;
-    v1.y = mPos.y;
-    v1.z = mPos.z;
-    v2.mAngleX = mRotation.mAngleX;
-    v2.mAngleY = mRotation.mAngleY;
-    v2.mAngleZ = mRotation.mAngleZ;
-    ModelRender *v3;
-    FlyingRandomBlockCurrentFn v4 = func_ov054_0215b778_inline11();
-    BOOL v5 = mCurrentFunc == v4;
-    if (v5) {
-        v3 = &mPataBlockNsbmdAndNsbca;
+    drawPos.x = mPos.x;
+    drawPos.y = mPos.y;
+    drawPos.z = mPos.z;
+    drawRotation.mAngleX = mRotation.mAngleX;
+    drawRotation.mAngleY = mRotation.mAngleY;
+    drawRotation.mAngleZ = mRotation.mAngleZ;
+    ModelRender *drawnModel;
+    FlyingRandomBlockCurrentFn flyingFunc = func_ov054_0215b778_inline11();
+    BOOL isFlying = mCurrentFunc == flyingFunc;
+    if (isFlying) {
+        drawnModel = &mPataBlockNsbmdAndNsbca;
     } else {
-        FlyingRandomBlockCurrentFn v6 = func_ov054_0215b778_inline8();
-        BOOL v7 = mCurrentFunc == v6;
-        if (v7) {
-            v1.y = v1.y + 0x8000;
-            v3 = &mIHatenaPataNsbmd;
+        FlyingRandomBlockCurrentFn bumpUpFunc = func_ov054_0215b778_inline8();
+        BOOL isBumpUp = mCurrentFunc == bumpUpFunc;
+        if (isBumpUp) {
+            drawPos.y = drawPos.y + 0x8000;
+            drawnModel = &mIHatenaPataNsbmd;
         } else {
-            FlyingRandomBlockCurrentFn v8 = func_ov054_0215b778_inline7();
-            BOOL v9 = mCurrentFunc == v8;
-            if (v9) {
-                v1.y = v1.y + 0x8000;
-                v3 = &mIHatenaBlockNsbmd;
+            FlyingRandomBlockCurrentFn usedBlockFunc = func_ov054_0215b778_inline7();
+            BOOL isUsedBlock = mCurrentFunc == usedBlockFunc;
+            if (isUsedBlock) {
+                drawPos.y = drawPos.y + 0x8000;
+                drawnModel = &mIHatenaBlockNsbmd;
             }
         }
     }
-    WriteTranslationMatrix(&gScratchMatrix, v1.x, v1.y, v1.z);
-    ConcatRotationsYXZ(&gScratchMatrix, v2.mAngleX, v2.mAngleY, v2.mAngleZ);
-    CombineOrClearAllMaterialFlags(v3->mModelResource, 1, 0x80);
-    CombineOrClearAllMaterialFlags(v3->mModelResource, 1, 0x400);
-    v3->mDrawMatrix = gScratchMatrix;
-    v3->DrawWithScale(&mScale);
+    WriteTranslationMatrix(&gScratchMatrix, drawPos.x, drawPos.y, drawPos.z);
+    ConcatRotationsYXZ(&gScratchMatrix, drawRotation.mAngleX, drawRotation.mAngleY, drawRotation.mAngleZ);
+    CombineOrClearAllMaterialFlags(drawnModel->mModelResource, 1, 0x80);
+    CombineOrClearAllMaterialFlags(drawnModel->mModelResource, 1, 0x400);
+    drawnModel->mDrawMatrix = gScratchMatrix;
+    drawnModel->DrawWithScale(&mScale);
     return 1;
 }
 
@@ -709,16 +710,16 @@ void FlyingRandomBlock::NotifyEndRequested() {}
 s32 FlyingRandomBlock::Release() {
     mBounds.RemoveFromList();
     if (mIsDestroyed == 0 && mChildId != 0) {
-        Process *v1 = FindObjectById(mChildId);
-        if (v1 != 0) {
-            v1->RequestEnd();
+        Process *childProcess = FindObjectById(mChildId);
+        if (childProcess != NULL) {
+            childProcess->RequestEnd();
         }
     }
     return 1;
 }
 
 BOOL FlyingRandomBlock::IsOutsideView() {
-    return 0;
+    return FALSE;
 }
 
 inline FlyingRandomBlock::~FlyingRandomBlock() {}

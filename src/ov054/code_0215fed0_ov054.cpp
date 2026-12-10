@@ -10,15 +10,15 @@
 
 BOOL LoadRopeNsbtx(void) {
     AcquireHeapFileInActiveSlots(FILE_ENEMY_ROPE_NSBTX, 0);
-    return 1;
+    return TRUE;
 }
 
 BOOL Rope::TryLocateRopeTexture() {
     return mTexture.LocateTexture(FindSlotFileData(FILE_ENEMY_ROPE_NSBTX)) != 0;
 }
 
-s32 Rope::ComputeThickness(s32 a, s32 b) {
-    s32 slope = FX_Div(b, a);
+s32 Rope::ComputeThickness(s32 denom, s32 numer) {
+    s32 slope = FX_Div(numer, denom);
     s32 slopeSquared = MUL_FIXED12_ROUNDED(slope, slope);
     s32 root = func_01ffc8a8(slopeSquared + 0x1000);
     return MUL_FIXED12_ROUNDED(root, slopeSquared + 0x1000) << 2;
@@ -43,91 +43,91 @@ void Rope::UpdateThicknesses() {
 }
 
 void Rope::ClampThicknesses() {
-    PlaneVector *v1 = mCurvePoints;
-    PlaneVector *v7 = mCurveEnd - 1;
-    PlaneVector *v3 = v1;
-    s32 *v2 = mThicknesses;
-    s32 *v4 = v2;
-    s32 v5 = v1[0].mY;
-    s32 v6 = v1[1].mY;
-    if (v6 < v5) {
-        s32 v17 = v6 - v2[1];
-        if (v17 > v5 - v2[0]) {
-            v2[0] = v5 - v17;
+    PlaneVector *point = mCurvePoints;
+    PlaneVector *lastPoint = mCurveEnd - 1;
+    PlaneVector *prevPoint = point;
+    s32 *thickness = mThicknesses;
+    s32 *prevThickness = thickness;
+    s32 firstPointY = point[0].mY;
+    s32 secondPointY = point[1].mY;
+    if (secondPointY < firstPointY) {
+        s32 secondEdgeY = secondPointY - thickness[1];
+        if (secondEdgeY > firstPointY - thickness[0]) {
+            thickness[0] = firstPointY - secondEdgeY;
         }
     }
-    v1++;
-    v2++;
-    while (v1 < v7) {
-        s32 v9 = v1[0].mY;
-        s32 v10 = v1[1].mY;
-        if (v10 < v9) {
-            s32 v11 = v10 - v2[1];
-            if (v11 > v9 - v2[0]) {
-                v2[0] = v9 - v11;
+    point++;
+    thickness++;
+    while (point < lastPoint) {
+        s32 pointY = point[0].mY;
+        s32 nextPointY = point[1].mY;
+        if (nextPointY < pointY) {
+            s32 nextEdgeY = nextPointY - thickness[1];
+            if (nextEdgeY > pointY - thickness[0]) {
+                thickness[0] = pointY - nextEdgeY;
             }
         } else {
-            s32 v12 = v3[0].mY;
-            if (v12 < v9) {
-                s32 v13 = v12 - v4[0];
-                if (v13 > v9 - v2[0]) {
-                    v2[0] = v9 - v13;
+            s32 prevPointY = prevPoint[0].mY;
+            if (prevPointY < pointY) {
+                s32 prevEdgeY = prevPointY - prevThickness[0];
+                if (prevEdgeY > pointY - thickness[0]) {
+                    thickness[0] = pointY - prevEdgeY;
                 }
             }
         }
-        v1++;
-        v3++;
-        v2++;
-        v4++;
+        point++;
+        prevPoint++;
+        thickness++;
+        prevThickness++;
     }
-    s32 v14 = v1[0].mY;
-    s32 v15 = v3[0].mY;
-    if (v15 < v14) {
-        s32 v16 = v15 - v4[0];
-        if (v16 > v14 - v2[0]) {
-            v2[0] = v14 - v16;
+    s32 lastPointY = point[0].mY;
+    s32 beforeLastPointY = prevPoint[0].mY;
+    if (beforeLastPointY < lastPointY) {
+        s32 beforeLastEdgeY = beforeLastPointY - prevThickness[0];
+        if (beforeLastEdgeY > lastPointY - thickness[0]) {
+            thickness[0] = lastPointY - beforeLastEdgeY;
         }
     }
 }
 
 void Rope::UpdateCurve() {
-    static PlaneVector v1[5];
+    static PlaneVector inputPoints[5];
     s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
+    s32 startDoubledDeltaX;
+    s32 endDoubledDeltaY;
+    s32 endDeltaX;
+    s32 endSumY;
     switch (mCurveKind) {
         case 1:
-            v3 = mControlPoints[0].mX;
-            v3 -= mControlPoints[1].mX;
-            v3 <<= 1;
-            v1[0].mX = v3 + mControlPoints[1].mX;
+            startDoubledDeltaX = mControlPoints[0].mX;
+            startDoubledDeltaX -= mControlPoints[1].mX;
+            startDoubledDeltaX <<= 1;
+            inputPoints[0].mX = startDoubledDeltaX + mControlPoints[1].mX;
             v2 = mControlPoints[0].mY;
             v2 -= mControlPoints[1].mY;
             v2 <<= 1;
-            v1[0].mY = v2 + mControlPoints[1].mY;
-            v1[1].mX = mControlPoints[1].mX;
-            v1[1].mY = mControlPoints[1].mY;
-            v5 = mControlPoints[3].mX;
-            v5 -= mControlPoints[1].mX;
-            v1[2].mX = (v5 << 1) + mControlPoints[1].mX;
-            v4 = mControlPoints[3].mY;
-            v4 -= mControlPoints[1].mY;
-            v4 <<= 1;
-            v1[2].mY = v4 + mControlPoints[1].mY;
-            mCurveEnd = WriteCurveFromControlPoints(&v1[0], &v1[3], &mCurvePoints[0], 4, 0x400);
+            inputPoints[0].mY = v2 + mControlPoints[1].mY;
+            inputPoints[1].mX = mControlPoints[1].mX;
+            inputPoints[1].mY = mControlPoints[1].mY;
+            endDeltaX = mControlPoints[3].mX;
+            endDeltaX -= mControlPoints[1].mX;
+            inputPoints[2].mX = (endDeltaX << 1) + mControlPoints[1].mX;
+            endDoubledDeltaY = mControlPoints[3].mY;
+            endDoubledDeltaY -= mControlPoints[1].mY;
+            endDoubledDeltaY <<= 1;
+            inputPoints[2].mY = endDoubledDeltaY + mControlPoints[1].mY;
+            mCurveEnd = WriteCurveFromControlPoints(&inputPoints[0], &inputPoints[3], &mCurvePoints[0], 4, 0x400);
             break;
         case ROPE_CURVE_KIND_MIDPOINT_ENDS: {
-            v1[0].mX = (mControlPoints[0].mX + mControlPoints[1].mX) >> 1;
-            v1[0].mY = (mControlPoints[0].mY + mControlPoints[1].mY) >> 1;
-            v1[1].mX = mControlPoints[1].mX;
-            v1[1].mY = mControlPoints[1].mY;
-            v1[2].mX = (mControlPoints[3].mX + mControlPoints[1].mX) >> 1;
-            v1[2].mY = (mControlPoints[3].mY + mControlPoints[1].mY) >> 1;
+            inputPoints[0].mX = (mControlPoints[0].mX + mControlPoints[1].mX) >> 1;
+            inputPoints[0].mY = (mControlPoints[0].mY + mControlPoints[1].mY) >> 1;
+            inputPoints[1].mX = mControlPoints[1].mX;
+            inputPoints[1].mY = mControlPoints[1].mY;
+            inputPoints[2].mX = (mControlPoints[3].mX + mControlPoints[1].mX) >> 1;
+            inputPoints[2].mY = (mControlPoints[3].mY + mControlPoints[1].mY) >> 1;
             mCurvePoints[0].mX = mControlPoints[0].mX;
             mCurvePoints[0].mY = mControlPoints[0].mY;
-            mCurveEnd = WriteCurveFromControlPoints(&v1[0], &v1[3], &mCurvePoints[1], 4, 0x400);
+            mCurveEnd = WriteCurveFromControlPoints(&inputPoints[0], &inputPoints[3], &mCurvePoints[1], 4, 0x400);
             PlaneVector *v2 = mCurveEnd;
             mCurveEnd = v2 + 1;
             v2->mX = mControlPoints[3].mX;
@@ -135,21 +135,21 @@ void Rope::UpdateCurve() {
             break;
         }
         default: {
-            v1[0].mX = (mControlPoints[0].mX + mControlPoints[1].mX) >> 1;
-            v1[0].mY = (mControlPoints[0].mY + mControlPoints[1].mY) >> 1;
-            v1[1].mX = mControlPoints[1].mX;
-            v1[1].mY = mControlPoints[1].mY;
-            v1[2].mX = (mControlPoints[2].mX + mControlPoints[1].mX) >> 1;
-            v1[2].mY = (mControlPoints[2].mY + mControlPoints[1].mY) >> 1;
-            v1[3].mX = mControlPoints[2].mX;
-            v1[3].mY = mControlPoints[2].mY;
-            v1[4].mX = (mControlPoints[3].mX + mControlPoints[2].mX) >> 1;
-            v6 = mControlPoints[3].mY;
-            v6 += mControlPoints[2].mY;
-            v1[4].mY = v6 >> 1;
+            inputPoints[0].mX = (mControlPoints[0].mX + mControlPoints[1].mX) >> 1;
+            inputPoints[0].mY = (mControlPoints[0].mY + mControlPoints[1].mY) >> 1;
+            inputPoints[1].mX = mControlPoints[1].mX;
+            inputPoints[1].mY = mControlPoints[1].mY;
+            inputPoints[2].mX = (mControlPoints[2].mX + mControlPoints[1].mX) >> 1;
+            inputPoints[2].mY = (mControlPoints[2].mY + mControlPoints[1].mY) >> 1;
+            inputPoints[3].mX = mControlPoints[2].mX;
+            inputPoints[3].mY = mControlPoints[2].mY;
+            inputPoints[4].mX = (mControlPoints[3].mX + mControlPoints[2].mX) >> 1;
+            endSumY = mControlPoints[3].mY;
+            endSumY += mControlPoints[2].mY;
+            inputPoints[4].mY = endSumY >> 1;
             mCurvePoints[0].mX = mControlPoints[0].mX;
             mCurvePoints[0].mY = mControlPoints[0].mY;
-            mCurveEnd = WriteCurveFromControlPoints(&v1[0], &v1[5], &mCurvePoints[1], 4, 0x400);
+            mCurveEnd = WriteCurveFromControlPoints(&inputPoints[0], &inputPoints[5], &mCurvePoints[1], 4, 0x400);
             PlaneVector *v2 = mCurveEnd;
             mCurveEnd = v2 + 1;
             v2->mX = mControlPoints[3].mX;
@@ -162,38 +162,38 @@ void Rope::UpdateCurve() {
 }
 
 void Rope::InitTextureParams() {
-    u32 v1;
-    u32 v2;
+    u32 imageParam;
+    u32 paletteBase;
     mCurveKind = 0;
-    mTexture.TryReadImageParam(&v1, 0);
-    v1 = v1 & ~0xf0000;
-    v1 = v1 | 0x10000;
-    mTexImageParam = v1;
-    mTexture.TryReadPaletteBase(&v2, 0);
-    mTexPlttBase = v2;
+    mTexture.TryReadImageParam(&imageParam, 0);
+    imageParam = imageParam & ~0xf0000;
+    imageParam = imageParam | 0x10000;
+    mTexImageParam = imageParam;
+    mTexture.TryReadPaletteBase(&paletteBase, 0);
+    mTexPlttBase = paletteBase;
 }
 
-void Rope::Draw(Vector *a) {
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    PlaneVector *v5;
-    s32 *v6;
-    u32 v7;
-    u32 v8;
-    PlaneVector *v1;
+void Rope::Draw(Vector *translation) {
+    s32 translationZ;
+    s32 translationY;
+    s32 translationX;
+    PlaneVector *point;
+    s32 *thickness;
+    u32 firstTexCoord;
+    u32 texCoord;
+    PlaneVector *curveEnd;
     if (mCurveKind == 0) {
         return;
     }
     UpdateCurve();
-    v5 = mCurvePoints;
-    v1 = mCurveEnd;
-    v2 = a->z;
-    v3 = a->y;
-    v4 = a->x;
-    reg_G3_MTX_TRANS = v4;
-    reg_G3_MTX_TRANS = v3;
-    reg_G3_MTX_TRANS = v2;
+    point = mCurvePoints;
+    curveEnd = mCurveEnd;
+    translationZ = translation->z;
+    translationY = translation->y;
+    translationX = translation->x;
+    reg_G3_MTX_TRANS = translationX;
+    reg_G3_MTX_TRANS = translationY;
+    reg_G3_MTX_TRANS = translationZ;
     reg_G3_MTX_SCALE = 0x40000;
     reg_G3_MTX_SCALE = 0x40000;
     reg_G3_MTX_SCALE = 0x40000;
@@ -206,23 +206,23 @@ void Rope::Draw(Vector *a) {
     reg_G3_TEXIMAGE_PARAM = mTexImageParam;
     reg_G3_TEXPLTT_BASE = mTexPlttBase;
     reg_G3_BEGIN_VTXS = 3;
-    v6 = mThicknesses;
-    v7 = (u16) (s16) (v5->mX >> 7);
-    reg_G3_TEXCOORD = v7;
-    reg_G3_VTX_16 = (u16) (s16) (v5->mX >> 6) | (u16) (s16) (v5->mY >> 6) << 16;
+    thickness = mThicknesses;
+    firstTexCoord = (u16) (s16) (point->mX >> 7);
+    reg_G3_TEXCOORD = firstTexCoord;
+    reg_G3_VTX_16 = (u16) (s16) (point->mX >> 6) | (u16) (s16) (point->mY >> 6) << 16;
     reg_G3_VTX_16 = 0;
-    reg_G3_TEXCOORD = v7 | 0x800000;
-    reg_G3_VTX_XY = (u16) (s16) (v5->mX >> 6) | (u16) (s16) ((v5->mY - *v6) >> 6) << 16;
-    v5++;
-    v6++;
-    while (v5 < v1) {
-        v8 = (u16) (s16) (v5->mX >> 7);
-        reg_G3_TEXCOORD = v8;
-        reg_G3_VTX_XY = (u16) (s16) (v5->mX >> 6) | (u16) (s16) (v5->mY >> 6) << 16;
-        reg_G3_TEXCOORD = v8 | 0x800000;
-        reg_G3_VTX_XY = (u16) (s16) (v5->mX >> 6) | (u16) (s16) ((v5->mY - *v6) >> 6) << 16;
-        v5++;
-        v6++;
+    reg_G3_TEXCOORD = firstTexCoord | 0x800000;
+    reg_G3_VTX_XY = (u16) (s16) (point->mX >> 6) | (u16) (s16) ((point->mY - *thickness) >> 6) << 16;
+    point++;
+    thickness++;
+    while (point < curveEnd) {
+        texCoord = (u16) (s16) (point->mX >> 7);
+        reg_G3_TEXCOORD = texCoord;
+        reg_G3_VTX_XY = (u16) (s16) (point->mX >> 6) | (u16) (s16) (point->mY >> 6) << 16;
+        reg_G3_TEXCOORD = texCoord | 0x800000;
+        reg_G3_VTX_XY = (u16) (s16) (point->mX >> 6) | (u16) (s16) ((point->mY - *thickness) >> 6) << 16;
+        point++;
+        thickness++;
     }
     reg_G3_END_VTXS = 0;
 }

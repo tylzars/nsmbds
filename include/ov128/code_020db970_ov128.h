@@ -561,5 +561,5 @@ public:
     /* 3af5 */ u8 pad_3af5[0x3];
 };
 
-void InitPiecesUntilPairExists(Piece *a);
+void InitPiecesUntilPairExists(Piece *pieces);
 Process *func_ov128_020dcaf4(void);

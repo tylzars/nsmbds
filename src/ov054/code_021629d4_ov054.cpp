@@ -39,29 +39,29 @@ extern "C" const TileBoundsRecord data_ov054_0216c23c = {0x86002000, 0, -32768};
 
 inline Vector::Vector() {}
 
-static inline BOOL func_ov054_02162c44_inline(WYouganFn *a, WYouganFn b) {
-    return *a == b;
+static inline BOOL func_ov054_02162c44_inline(WYouganFn *handlerPtr, WYouganFn handler) {
+    return *handlerPtr == handler;
 }
 
-static inline BOOL func_ov054_021634f4_inline(SlotPlayer *a) {
-    return a->mPower == SLOT_PLAYER_STATE_POWER_GIANT;
+static inline BOOL func_ov054_021634f4_inline(SlotPlayer *slotPlayer) {
+    return slotPlayer->mPower == SLOT_PLAYER_STATE_POWER_GIANT;
 }
 
-static inline BOOL func_ov054_021634f4_inline2(SlotPlayer *a) {
-    return gInvincibleTimers[a->mOwnerSlot] != 0;
+static inline BOOL func_ov054_021634f4_inline2(SlotPlayer *slotPlayer) {
+    return gInvincibleTimers[slotPlayer->mOwnerSlot] != 0;
 }
 
 Process *CreateWYougan(void) {
     return new WYougan;
 }
 
-BOOL WYougan::SetCurrentFunc(WYouganFn a) {
-    if (mCurrentFunc != a) {
+BOOL WYougan::SetCurrentFunc(WYouganFn newFunc) {
+    if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
             mCurrentFuncStep = -1;
             (this->*mCurrentFunc)();
         }
-        mCurrentFunc = a;
+        mCurrentFunc = newFunc;
         mCurrentFuncStep = 0;
         (this->*mCurrentFunc)();
     }
@@ -121,15 +121,15 @@ BOOL WYougan::AdvanceLaunchFromOwner() {
         if (mPresentMask != 0 && mHiddenMask == 0xffff) {
             mPresentMask = 0;
             SetCurrentFunc(&WYougan::AdvanceStartTimerThenStartDrop);
-            return 1;
+            return TRUE;
         }
         if (mTimer != 0) {
             mTimer--;
         } else {
             mTimer = (((AdvanceRandomAndSetCaller() & 0x7fff) << 2) >> 15) + 2;
-            s32 v1 = GetFreeSlotIndex();
-            if (v1 != -1 && v1 < 10) {
-                SetupSlotAtOwner(v1);
+            s32 freeSlotIndex = GetFreeSlotIndex();
+            if (freeSlotIndex != -1 && freeSlotIndex < 10) {
+                SetupSlotAtOwner(freeSlotIndex);
             }
         }
         for (i = 0; i < 10; i++) {
@@ -155,14 +155,14 @@ BOOL WYougan::AdvanceLaunchFromOwner() {
             }
         }
     }
-    return 1;
+    return TRUE;
 }
 
 BOOL WYougan::AdvanceStartTimerThenStartDrop() {
     if (mCurrentFuncStep == 0) {
         if (data_ov000_020ca294 != 0) {
             RequestEndAndAdjustEntry(1);
-            return 1;
+            return TRUE;
         }
         data_ov000_020ca294++;
         mFirstTimer = 0x20;
@@ -171,50 +171,51 @@ BOOL WYougan::AdvanceStartTimerThenStartDrop() {
         data_ov000_020ca294--;
     } else if (mFirstTimer == 0) {
         SetCurrentFunc(&WYougan::AdvanceDropFromViewTop);
-        return 1;
+        return TRUE;
     }
-    return 1;
+    return TRUE;
 }
 
 const ColliderParams gWYouganColliderParams = {0, 0,    0x6000, 0x6000, 9,
                                                0, 0x93, 0,      0x8000, (ColliderContactFn) ResolveWYouganContact};
 
 void WYougan::SetupSlotAtOffset(s32 slotIndex) {
-    SlotPlayer *v1 = GetObjectBySlot(mViewSlot);
-    s32 v2;
-    s32 b;
+    SlotPlayer *viewSlotPlayer = GetObjectBySlot(mViewSlot);
+    s32 positionBaseY;
+    s32 viewLeft;
     if (gSlotKinds[mKindIndex * 10 + slotIndex] != 0) {
         mKindMask |= (u16) (1 << slotIndex);
         mSlotScales[slotIndex].mX = 0x1000;
         mSlotScales[slotIndex].mY = 0x1000;
-        v2 = 0x10000;
+        positionBaseY = 0x10000;
     } else {
         mSlotScales[slotIndex].mX = 0x800;
         mSlotScales[slotIndex].mY = 0x800;
-        v2 = 0x8000;
+        positionBaseY = 0x8000;
     }
-    u16 v8 = gSlotOffsetX[mOffsetIndex * 10 + slotIndex];
-    b = gViewLeft[mViewSlot];
-    mSlotPositions[slotIndex].mX = b + (v1->mVelocity.x << 5) + (v8 << 12);
-    mSlotPositions[slotIndex].mY = v2 - gViewTop[mViewSlot];
-    ReactiveObject *v3 = (ReactiveObject *) FindNextObjectOfKind(PROCESS_KIND_GOAL_FLAG, 0);
-    if (v3 != 0 && mContainingRectId == v3->mContainingRectId && mSlotPositions[slotIndex].mX > v3->mPos.x - 0x20000) {
+    u16 slotOffsetX = gSlotOffsetX[mOffsetIndex * 10 + slotIndex];
+    viewLeft = gViewLeft[mViewSlot];
+    mSlotPositions[slotIndex].mX = viewLeft + (viewSlotPlayer->mVelocity.x << 5) + (slotOffsetX << 12);
+    mSlotPositions[slotIndex].mY = positionBaseY - gViewTop[mViewSlot];
+    ReactiveObject *goalFlagObject = (ReactiveObject *) FindNextObjectOfKind(PROCESS_KIND_GOAL_FLAG, 0);
+    if (goalFlagObject != NULL && mContainingRectId == goalFlagObject->mContainingRectId &&
+        mSlotPositions[slotIndex].mX > goalFlagObject->mPos.x - 0x20000) {
         mBlockedMask |= (u16) (1 << slotIndex);
         return;
     }
     mSlotVelocities[slotIndex].mX = 0;
-    u32 v4 = (AdvanceRandomAndSetCaller() & 0x7fff) * 3 >> 15;
-    if ((u16) (mKindMask & (u16) (1 << slotIndex)) != 0 && v4 == 2) {
+    u32 velocityIndex = (AdvanceRandomAndSetCaller() & 0x7fff) * 3 >> 15;
+    if ((u16) (mKindMask & (u16) (1 << slotIndex)) != 0 && velocityIndex == 2) {
         if (mFastDropsRemaining != 0) {
             mFastDropsRemaining--;
         } else {
-            v4 = (AdvanceRandomAndSetCaller() & 0x7fff) << 2 >> 15;
-            if (v4 != 0) {
-                v4 = 1;
+            velocityIndex = (AdvanceRandomAndSetCaller() & 0x7fff) << 2 >> 15;
+            if (velocityIndex != 0) {
+                velocityIndex = 1;
             }
         }
     }
-    mSlotVelocities[slotIndex].mY = gSlotVelocityY[v4];
+    mSlotVelocities[slotIndex].mY = gSlotVelocityY[velocityIndex];
     mSlotAngles[slotIndex].mAngleX = (AdvanceRandomAndSetCaller() & 0x7fff) << 4 >> 15 << 12;
     mSlotAngles[slotIndex].mAngleY = (AdvanceRandomAndSetCaller() & 0x7fff) << 4 >> 15 << 12;
     mSlotAngles[slotIndex].mAngleZ = (AdvanceRandomAndSetCaller() & 0x7fff) << 4 >> 15 << 12;
@@ -224,10 +225,10 @@ void WYougan::SetupSlotAtOffset(s32 slotIndex) {
     mHiddenMask &= (u16) (~(1 << slotIndex));
     mSlotColliders[slotIndex].SetupCollider(this, &gWYouganColliderParams, 0);
     mSlotColliders[slotIndex].AddToColliderList();
-    s32 v6 = mSlotPositions[slotIndex].mX - mPos.x;
-    s32 v7 = mSlotPositions[slotIndex].mY - mPos.y;
-    mSlotColliders[slotIndex].mParams.mOffsetX = v6;
-    mSlotColliders[slotIndex].mParams.mOffsetY = v7;
+    s32 colliderOffsetX = mSlotPositions[slotIndex].mX - mPos.x;
+    s32 colliderOffsetY = mSlotPositions[slotIndex].mY - mPos.y;
+    mSlotColliders[slotIndex].mParams.mOffsetX = colliderOffsetX;
+    mSlotColliders[slotIndex].mParams.mOffsetY = colliderOffsetY;
     if ((u16) (mKindMask & (u16) (1 << slotIndex)) != 0) {
         mSlotColliders[slotIndex].mParams.mHalfWidth = 0x8000;
         mSlotColliders[slotIndex].mParams.mHalfHeight = 0x8000;
@@ -238,9 +239,9 @@ void WYougan::SetupSlotAtOffset(s32 slotIndex) {
 }
 
 BOOL WYougan::AdvanceDropFromViewTop() {
-    Vector v1;
+    Vector slotWorldPos;
     s32 i;
-    u16 v4;
+    u16 slotBit;
     if (mCurrentFuncStep == 0) {
         mTimer = 0;
         mBlockedMask = 0;
@@ -253,86 +254,86 @@ BOOL WYougan::AdvanceDropFromViewTop() {
     } else if (mCurrentFuncStep != -1) {
         if (mPresentMask != 0 && mHiddenMask == 0xffff) {
             RequestEndAndAdjustEntry(1);
-            return 1;
+            return TRUE;
         }
         if (mUnk_d57 != 0) {
             if (mTimer != 0) {
                 mTimer--;
             } else {
                 mTimer = (((AdvanceRandomAndSetCaller() & 0x7fff) << 3) >> 15) + 16;
-                s32 v2 = GetFreeSlotIndex();
-                if (v2 != -1) {
-                    SetupSlotAtOffset(v2);
+                s32 freeSlotIndex = GetFreeSlotIndex();
+                if (freeSlotIndex != -1) {
+                    SetupSlotAtOffset(freeSlotIndex);
                     mUnk_d57--;
                 }
             }
         }
         for (i = 0; i < 10; i++) {
-            v4 = 1 << i;
-            if ((u16) (mPresentMask & v4) != 0) {
-                if ((u16) (mContactMask & v4) != 0) {
+            slotBit = 1 << i;
+            if ((u16) (mPresentMask & slotBit) != 0) {
+                if ((u16) (mContactMask & slotBit) != 0) {
                     AddTransientAtSlot(i);
                     mSlotColliders[i].RemoveFromColliderList();
                     mPresentMask &= (u16) ~(1 << i);
                     mHiddenMask |= (u16) (1 << i);
                     if (mHiddenMask == 0xffff) {
                         RequestEndAndAdjustEntry(1);
-                        return 1;
+                        return TRUE;
                     }
                 } else {
                     mSlotPositions[i].mX += mSlotVelocities[i].mX;
                     mSlotPositions[i].mY += mSlotVelocities[i].mY;
                     s32 y = mSlotPositions[i].mY;
-                    v1.x = mSlotPositions[i].mX;
-                    v1.y = y;
-                    v1.z = 0x80000;
-                    if ((u16) (mKindMask & v4) != 0) {
-                        func_020225fc(v1.x, y, v1.z);
+                    slotWorldPos.x = mSlotPositions[i].mX;
+                    slotWorldPos.y = y;
+                    slotWorldPos.z = 0x80000;
+                    if ((u16) (mKindMask & slotBit) != 0) {
+                        func_020225fc(slotWorldPos.x, y, slotWorldPos.z);
                     } else {
-                        func_02022674(v1.x, y, v1.z);
+                        func_02022674(slotWorldPos.x, y, slotWorldPos.z);
                     }
-                    if ((u16) (mKindMask & v4) != 0) {
+                    if ((u16) (mKindMask & slotBit) != 0) {
                         mMainTileContact.SetBoundsFromObject(this, &data_ov054_0216c254, 0, 0, 0);
                     } else {
                         mMainTileContact.SetBoundsFromObject(this, &data_ov054_0216c23c, 0, 0, 0);
                     }
                     {
-                        Vector v5 = mPos;
+                        Vector savedPos = mPos;
                         mPos.x = mSlotPositions[i].mX;
                         mPos.y = mSlotPositions[i].mY;
                         mVelocity.y = -0x800;
                         mMainTileContact.mOwnerSlot = -1;
-                        u32 v6 = mMainTileContact.RefreshTopContactWithLine();
-                        if (v6 != 0) {
+                        u32 contactResult = mMainTileContact.RefreshTopContactWithLine();
+                        if (contactResult != 0) {
                             AddTransientAtSlot(i);
-                            if ((u16) (mKindMask & v4) != 0) {
-                                func_0202245c(v1.x, v1.y, v1.z);
+                            if ((u16) (mKindMask & slotBit) != 0) {
+                                func_0202245c(slotWorldPos.x, slotWorldPos.y, slotWorldPos.z);
                             } else {
-                                func_02022528(v1.x, v1.y, v1.z);
+                                func_02022528(slotWorldPos.x, slotWorldPos.y, slotWorldPos.z);
                             }
-                            if ((v6 & 0x10000000) == 0) {
-                                StartSoundId(SE_OBJ_ROCK, &v1);
+                            if ((contactResult & 0x10000000) == 0) {
+                                StartSoundId(SE_OBJ_ROCK, &slotWorldPos);
                             }
                             mSlotColliders[i].RemoveFromColliderList();
                             mPresentMask &= (u16) ~(1 << i);
                             mHiddenMask |= (u16) (1 << i);
                             if (mHiddenMask == 0xffff) {
                                 RequestEndAndAdjustEntry(1);
-                                return 1;
+                                return TRUE;
                             }
                         }
                         mVelocity.y = 0;
-                        mPos.x = v5.x;
-                        mPos.y = v5.y;
-                        mPos.z = v5.z;
+                        mPos.x = savedPos.x;
+                        mPos.y = savedPos.y;
+                        mPos.z = savedPos.z;
                     }
                     mSlotAngles[i].mAngleX += 0x80;
                     mSlotAngles[i].mAngleZ += 0x700;
-                    s32 v7 = mSlotPositions[i].mY - mPos.y;
-                    s32 v8 = mSlotPositions[i].mX - mPos.x;
-                    mSlotColliders[i].mParams.mOffsetX = v8;
-                    mSlotColliders[i].mParams.mOffsetY = v7;
-                    if ((u16) (mHiddenMask & v4) == 0) {
+                    s32 colliderOffsetY = mSlotPositions[i].mY - mPos.y;
+                    s32 colliderOffsetX = mSlotPositions[i].mX - mPos.x;
+                    mSlotColliders[i].mParams.mOffsetX = colliderOffsetX;
+                    mSlotColliders[i].mParams.mOffsetY = colliderOffsetY;
+                    if ((u16) (mHiddenMask & slotBit) == 0) {
                         if (mSlotPositions[i].mY < -0x20000 - (gViewTop[mViewSlot] + gViewWidth[mViewSlot])) {
                             mHiddenMask |= (u16) (1 << i);
                             mSlotColliders[i].RemoveFromColliderList();
@@ -342,55 +343,55 @@ BOOL WYougan::AdvanceDropFromViewTop() {
             }
         }
     }
-    return 1;
+    return TRUE;
 }
 
-BOOL ResolveWYouganContact(Collider *a, Collider *b) {
-    WYougan *v2 = (WYougan *) a->mOwner;
-    SlotPlayer *v1 = (SlotPlayer *) b->mOwner;
+BOOL ResolveWYouganContact(Collider *slotCollider, Collider *otherCollider) {
+    WYougan *wYougan = (WYougan *) slotCollider->mOwner;
+    SlotPlayer *otherObject = (SlotPlayer *) otherCollider->mOwner;
     s32 y;
     PlaneVector *c;
-    if (v1->mGroup == 1) {
-        if (IsColliderOffViewTop(v2->mPos.y, a, v1->mOwnerSlot) != 0) {
-            return 1;
+    if (otherObject->mGroup == 1) {
+        if (IsColliderOffViewTop(wYougan->mPos.y, slotCollider, otherObject->mOwnerSlot) != 0) {
+            return TRUE;
         }
-        if (func_ov054_021634f4_inline(v1) || func_ov054_021634f4_inline2(v1)) {
-            s32 v3 = v2->GetColliderSlotIndex(a);
-            if (v3 != -1) {
-                PlaneVector *v5 = &v2->mSlotPositions[v3];
+        if (func_ov054_021634f4_inline(otherObject) || func_ov054_021634f4_inline2(otherObject)) {
+            s32 contactSlot = wYougan->GetColliderSlotIndex(slotCollider);
+            if (contactSlot != -1) {
+                PlaneVector *slotPositionPtr = &wYougan->mSlotPositions[contactSlot];
                 Vector v4;
-                v2->mContactMask |= (u16) (1 << v3);
-                c = &v2->mSlotPositions[v3];
+                wYougan->mContactMask |= (u16) (1 << contactSlot);
+                c = &wYougan->mSlotPositions[contactSlot];
                 y = c->mY;
-                v4.x = v5->mX;
+                v4.x = slotPositionPtr->mX;
                 v4.y = y;
                 v4.z = 0x80000;
                 StartSoundId(SE_PLY_STAR_ATTACK, &v4);
                 StartSoundId(SE_OBJ_ROCK, &v4);
-                v4.x -= v2->mPos.x;
-                v4.y -= v2->mPos.y;
-                v2->AddScoreAtOffsetUnlessTwoSlots(1, v4.x, v4.y, v1->mOwnerSlot);
+                v4.x -= wYougan->mPos.x;
+                v4.y -= wYougan->mPos.y;
+                wYougan->AddScoreAtOffsetUnlessTwoSlots(1, v4.x, v4.y, otherObject->mOwnerSlot);
             }
-            a->mDisabledBits |= COLLIDER_DISABLED_UNTIL_CONTACTS_CLEARED;
-            return 1;
+            slotCollider->mDisabledBits |= COLLIDER_DISABLED_UNTIL_CONTACTS_CLEARED;
+            return TRUE;
         }
-        v1->TryTakeDamage(v2, 0, 0x4000, 0);
-    } else if (v1->mGroup == WORLD_OBJECT_GROUP_REACTIVE_OBJECT) {
-        if (v1->mKindNumber == PROCESS_KIND_CONTENT_BLOCK || v1->mKindNumber == PROCESS_KIND_HANABI) {
-            s32 v3 = v2->GetColliderSlotIndex(a);
-            if (v3 != -1) {
-                v2->mContactMask |= (u16) (1 << v3);
-                StartSoundId(SE_OBJ_ROCK, &v2->mPos);
+        otherObject->TryTakeDamage(wYougan, 0, 0x4000, 0);
+    } else if (otherObject->mGroup == WORLD_OBJECT_GROUP_REACTIVE_OBJECT) {
+        if (otherObject->mKindNumber == PROCESS_KIND_CONTENT_BLOCK || otherObject->mKindNumber == PROCESS_KIND_HANABI) {
+            s32 contactSlot = wYougan->GetColliderSlotIndex(slotCollider);
+            if (contactSlot != -1) {
+                wYougan->mContactMask |= (u16) (1 << contactSlot);
+                StartSoundId(SE_OBJ_ROCK, &wYougan->mPos);
             }
         }
     }
-    return 1;
+    return TRUE;
 }
 
 BOOL LoadWYouganNsbmdAndObjVramFiles(void) {
     AcquireHeapFileInActiveSlots(FILE_ENEMY_W_YOUGAN_NSBMD, 0);
     LoadFileTableToObjVramOnce(0x14);
-    return 1;
+    return TRUE;
 }
 
 s32 WYougan::TryCreateModelsOrLocateTexture() {
@@ -398,65 +399,65 @@ s32 WYougan::TryCreateModelsOrLocateTexture() {
 }
 
 s32 WYougan::TryInitOnCreate() {
-    PlaneVector v1;
-    PlaneVector v2;
-    s32 v3 = gCurrentSlot;
+    PlaneVector mainScroll;
+    PlaneVector bg3Scroll;
+    s32 currentSlot = gCurrentSlot;
     if (TryCreateFittedHeap(0x40, gProcessHeap) == 0) {
         return 0;
     }
     CombineOrClearAllMaterialFlags(mWYouganNsbmd.mModelResource, 1, 0x80);
     CombineOrClearAllMaterialFlags(mWYouganNsbmd.mModelResource, 1, 0x400);
     mViewSlot = FindNearestSlotObject(0, 0)->mOwnerSlot;
-    v1.mX = gHorizontalScrolls[v3].mMainScroll;
-    v1.mY = gVerticalScrolls[v3].mMainScroll;
-    v2.mX = gHorizontalScrolls[v3].mBg3Scroll;
-    v2.mY = gVerticalScrolls[v3].mBg3Scroll;
-    mPos.x = v2.mX + (mPos.x - v1.mX);
-    mPos.y = -(v2.mY - (mPos.y + v1.mY));
+    mainScroll.mX = gHorizontalScrolls[currentSlot].mMainScroll;
+    mainScroll.mY = gVerticalScrolls[currentSlot].mMainScroll;
+    bg3Scroll.mX = gHorizontalScrolls[currentSlot].mBg3Scroll;
+    bg3Scroll.mY = gVerticalScrolls[currentSlot].mBg3Scroll;
+    mPos.x = bg3Scroll.mX + (mPos.x - mainScroll.mX);
+    mPos.y = -(bg3Scroll.mY - (mPos.y + mainScroll.mY));
     SetCurrentFunc(&WYougan::AdvanceLaunchFromOwner);
     return 1;
 }
 
 BOOL WYougan::AdvanceNormalState() {
     AdvanceCurrentFuncOrDefault();
-    return 1;
+    return TRUE;
 }
 
 s32 WYougan::DrawObject() {
-    Vector v2;
-    Rotation v3;
-    PlaneVector v4;
-    PlaneVector v5;
-    PlaneVector v6;
-    s32 v7 = gCurrentSlot;
+    Vector drawPos;
+    Rotation rotation;
+    PlaneVector scrolledPos;
+    PlaneVector mainScroll;
+    PlaneVector bg3Scroll;
+    s32 currentSlot = gCurrentSlot;
     if (func_ov054_02162c44_inline(&mCurrentFunc, &WYougan::AdvanceStartTimerThenStartDrop)) {
         return 1;
     }
     if (func_ov054_02162c44_inline(&mCurrentFunc, &WYougan::AdvanceLaunchFromOwner)) {
-        v5.mX = gHorizontalScrolls[v7].mMainScroll;
-        v5.mY = gVerticalScrolls[v7].mMainScroll;
-        v6.mX = gHorizontalScrolls[v7].mBg3Scroll;
-        v6.mY = gVerticalScrolls[v7].mBg3Scroll;
+        mainScroll.mX = gHorizontalScrolls[currentSlot].mMainScroll;
+        mainScroll.mY = gVerticalScrolls[currentSlot].mMainScroll;
+        bg3Scroll.mX = gHorizontalScrolls[currentSlot].mBg3Scroll;
+        bg3Scroll.mY = gVerticalScrolls[currentSlot].mBg3Scroll;
     }
     s32 i;
     for (i = 0; i < 10; i++) {
-        u16 v13 = 1 << i;
-        if ((u16) (mHiddenMask & v13) == 0) {
+        u16 slotBit = 1 << i;
+        if ((u16) (mHiddenMask & slotBit) == 0) {
             if (func_ov054_02162c44_inline(&mCurrentFunc, &WYougan::AdvanceLaunchFromOwner)) {
-                v4.mX = mSlotPositions[i].mX - v6.mX + v5.mX;
+                scrolledPos.mX = mSlotPositions[i].mX - bg3Scroll.mX + mainScroll.mX;
                 s32 k = mSlotPositions[i].mY;
-                v4.mY = -(v5.mY - (k + v6.mY));
-                AddMainOamEntriesScrolled(&data_ov054_0216f838, v4.mX, v4.mY, mSlotDrawFlags[i], 0, 0, &mSlotScales[i],
-                                          mSlotAngles[i].mAngleX, 0, 0);
+                scrolledPos.mY = -(mainScroll.mY - (k + bg3Scroll.mY));
+                AddMainOamEntriesScrolled(&data_ov054_0216f838, scrolledPos.mX, scrolledPos.mY, mSlotDrawFlags[i], 0, 0,
+                                          &mSlotScales[i], mSlotAngles[i].mAngleX, 0, 0);
             } else {
-                func_ov010_02105640_inline(v2, mSlotPositions[i].mX, mSlotPositions[i].mY, 0x80000);
-                v3.mAngleX = mSlotAngles[i].mAngleX;
-                v3.mAngleY = mSlotAngles[i].mAngleY;
-                v3.mAngleZ = mSlotAngles[i].mAngleZ;
+                func_ov010_02105640_inline(drawPos, mSlotPositions[i].mX, mSlotPositions[i].mY, 0x80000);
+                rotation.mAngleX = mSlotAngles[i].mAngleX;
+                rotation.mAngleY = mSlotAngles[i].mAngleY;
+                rotation.mAngleZ = mSlotAngles[i].mAngleZ;
                 func_ov010_02105640_inline(mScale, mSlotScales[i].mX, mSlotScales[i].mX, mSlotScales[i].mX);
-                CallWrapPositionFunc(&v2, &v3, 1);
-                WriteTranslationMatrix(&gScratchMatrix, v2.x, v2.y, v2.z);
-                ConcatRotationsYXZ(&gScratchMatrix, v3.mAngleX, v3.mAngleY, v3.mAngleZ);
+                CallWrapPositionFunc(&drawPos, &rotation, 1);
+                WriteTranslationMatrix(&gScratchMatrix, drawPos.x, drawPos.y, drawPos.z);
+                ConcatRotationsYXZ(&gScratchMatrix, rotation.mAngleX, rotation.mAngleY, rotation.mAngleZ);
                 mWYouganNsbmd.mDrawMatrix = gScratchMatrix;
                 mWYouganNsbmd.DrawWithScale(&mScale);
             }
@@ -475,20 +476,20 @@ s32 WYougan::Release() {
     return 1;
 }
 
-Process *TryCreateWYouganWithSound(Vector &pos, u8 b) {
-    BoundsRect v1;
-    v1.mOffsetX = 0;
-    v1.mOffsetY = 0;
-    v1.mHalfWidth = 0x8000;
-    v1.mHalfHeight = 0x8000;
-    if (IsBoundsOutsideEverySlotView(&pos, &v1, b) != 0) {
+Process *TryCreateWYouganWithSound(Vector &pos, u8 rectId) {
+    BoundsRect bounds;
+    bounds.mOffsetX = 0;
+    bounds.mOffsetY = 0;
+    bounds.mHalfWidth = 0x8000;
+    bounds.mHalfHeight = 0x8000;
+    if (IsBoundsOutsideEverySlotView(&pos, &bounds, rectId) != 0) {
         return NULL;
     }
     StartSoundId(SE_AMB_ERUPT, &pos);
     return CreateWithStartValues(PROCESS_KIND_W_YOUGAN, 0, &pos, NULL, NULL, NULL);
 }
 
-void WYougan::RequestEndOnEvent(ReactiveObject *a) {
+void WYougan::RequestEndOnEvent(ReactiveObject *reactiveObject) {
     s32 i;
     for (i = 0; i < 10; i++) {
         if ((u16) (mPresentMask & (u16) (1 << i)) != 0 && (u16) (mHiddenMask & (u16) (1 << i)) == 0) {
@@ -503,20 +504,20 @@ void WYougan::RequestEndOnEvent(ReactiveObject *a) {
 
 void WYougan::AddTransientAtSlot(s32 slotIndex) {
     Vector transientPos;
-    PlaneVector v2;
-    PlaneVector v3;
+    PlaneVector mainScroll;
+    PlaneVector bg3Scroll;
     s32 currentSlot = gCurrentSlot;
     transientPos.z = 0x200000;
     if (func_ov054_02162c44_inline(&mCurrentFunc, &WYougan::AdvanceLaunchFromOwner)) {
-        v2.mX = gHorizontalScrolls[currentSlot].mMainScroll;
-        v2.mY = gVerticalScrolls[currentSlot].mMainScroll;
-        v3.mX = gHorizontalScrolls[currentSlot].mBg3Scroll;
-        v3.mY = gVerticalScrolls[currentSlot].mBg3Scroll;
+        mainScroll.mX = gHorizontalScrolls[currentSlot].mMainScroll;
+        mainScroll.mY = gVerticalScrolls[currentSlot].mMainScroll;
+        bg3Scroll.mX = gHorizontalScrolls[currentSlot].mBg3Scroll;
+        bg3Scroll.mY = gVerticalScrolls[currentSlot].mBg3Scroll;
     }
     if (func_ov054_02162c44_inline(&mCurrentFunc, &WYougan::AdvanceLaunchFromOwner)) {
-        transientPos.x = v2.mX + (mSlotPositions[slotIndex].mX - v3.mX);
+        transientPos.x = mainScroll.mX + (mSlotPositions[slotIndex].mX - bg3Scroll.mX);
         s32 k = mSlotPositions[slotIndex].mY;
-        transientPos.y = -(v2.mY - (k + v3.mY));
+        transientPos.y = -(mainScroll.mY - (k + bg3Scroll.mY));
     } else {
         transientPos.x = mSlotPositions[slotIndex].mX;
         transientPos.y = mSlotPositions[slotIndex].mY;
@@ -524,10 +525,10 @@ void WYougan::AddTransientAtSlot(s32 slotIndex) {
     AddTransientToPool(0x17, &transientPos, 0, 0, -1, (u16) (mKindMask & (u16) (1 << slotIndex)) != 0);
 }
 
-s32 WYougan::GetColliderSlotIndex(Collider *a) {
+s32 WYougan::GetColliderSlotIndex(Collider *collider) {
     s32 i;
     for (i = 0; i < 10; i++) {
-        if ((u16) (mPresentMask & (u16) (1 << i)) != 0 && a == &mSlotColliders[i]) {
+        if ((u16) (mPresentMask & (u16) (1 << i)) != 0 && collider == &mSlotColliders[i]) {
             return i;
         }
     }

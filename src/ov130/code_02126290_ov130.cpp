@@ -53,60 +53,60 @@ void AddOamEntryWithMatrix(s32 listIndex, void *entries, s32 anchorColumn, s32 a
                            s32 lowerField, void *matrix) {
     OamSourceEntry *v1 = (OamSourceEntry *) entries;
     OamSourceEntry *o = (OamSourceEntry *) entries;
-    OamRecord *v4;
-    s32 *v3;
-    s32 *v2;
-    s32 v5;
-    s32 v6;
-    s32 v7;
-    s32 v8;
-    s32 v9;
-    s32 v10;
+    OamRecord *record;
+    s32 *usedMatrixCountPointer;
+    s32 *recordCountPointer;
+    s32 column;
+    s32 row;
+    s32 oamWidth;
+    s32 oamHeight;
+    s32 matrixIndex;
+    s32 recordWordBits;
     s32 i;
     if (listIndex == 0) {
-        v2 = &gFirstScreenOamEntryCount;
-        i = *v2;
+        recordCountPointer = &gFirstScreenOamEntryCount;
+        i = *recordCountPointer;
         if (i >= 128) {
             return;
         }
-        v3 = &gFirstScreenMatrixRecordCount;
-        v4 = gOamBufferFirstScreen + i;
+        usedMatrixCountPointer = &gFirstScreenMatrixRecordCount;
+        record = gOamBufferFirstScreen + i;
     } else {
-        v2 = &gSecondScreenOamEntryCount;
-        i = *v2;
+        recordCountPointer = &gSecondScreenOamEntryCount;
+        i = *recordCountPointer;
         if (i >= 128) {
             return;
         }
-        v3 = &gSecondScreenMatrixRecordCount;
-        v4 = gOamBufferSecondScreen + i;
+        usedMatrixCountPointer = &gSecondScreenMatrixRecordCount;
+        record = gOamBufferSecondScreen + i;
     }
-    v5 = o->mX;
-    if (v5 >= 256) {
-        v5 -= 512;
+    column = o->mX;
+    if (column >= 256) {
+        column -= 512;
     }
-    v6 = v1->mUnk_00s;
-    v5 += anchorColumn;
-    v6 += anchorRow;
-    v7 = GetOamWidth((v1->mUnk_00 << 16) >> 30, v1->mUnk_00 >> 30);
-    v8 = GetOamHeight((v1->mUnk_00 << 16) >> 30, v1->mUnk_00 >> 30);
-    if (matrix != 0) {
+    row = v1->mUnk_00s;
+    column += anchorColumn;
+    row += anchorRow;
+    oamWidth = GetOamWidth((v1->mUnk_00 << 16) >> 30, v1->mUnk_00 >> 30);
+    oamHeight = GetOamHeight((v1->mUnk_00 << 16) >> 30, v1->mUnk_00 >> 30);
+    if (matrix != NULL) {
         if (((v1->mUnk_00 << 22) >> 30) != 1) {
-            v5 -= v7 >> 1;
-            v6 -= v8 >> 1;
-            v7 <<= 1;
-            v8 <<= 1;
+            column -= oamWidth >> 1;
+            row -= oamHeight >> 1;
+            oamWidth <<= 1;
+            oamHeight <<= 1;
         }
     }
-    if (v5 + v7 < 0) {
+    if (column + oamWidth < 0) {
         return;
     }
-    if (v5 > 256) {
+    if (column > 256) {
         return;
     }
-    if (v6 + v8 < 0) {
+    if (row + oamHeight < 0) {
         return;
     }
-    if (v6 > 192) {
+    if (row > 192) {
         return;
     }
     if (upperField == -1) {
@@ -115,23 +115,23 @@ void AddOamEntryWithMatrix(s32 listIndex, void *entries, s32 anchorColumn, s32 a
     if (lowerField == -1) {
         lowerField = (v1->mUnk_04 << 20) >> 30;
     }
-    if (matrix != 0) {
-        v9 = FindOrAddMatrix(v4 - *v2, v3, (s32 *) matrix);
-        if (v9 == -1) {
+    if (matrix != NULL) {
+        matrixIndex = FindOrAddMatrix(record - *recordCountPointer, usedMatrixCountPointer, (s32 *) matrix);
+        if (matrixIndex == -1) {
             return;
         }
         if (((v1->mUnk_00 << 22) >> 30) == 1) {
-            v10 = 0x100;
+            recordWordBits = 0x100;
         } else {
-            v10 = 0x300;
+            recordWordBits = 0x300;
         }
     } else {
-        v9 = 0;
-        v10 = v1->mUnk_00 & 0x30000000;
+        matrixIndex = 0;
+        recordWordBits = v1->mUnk_00 & 0x30000000;
     }
-    func_ov130_02126780_inline(v4, v5, v6, lowerField, o->mM, o->mUnk_0c, v10, o->mUnk_00 & 0xc000c000, o->mUnk_0d,
-                               o->mT, upperField, v9);
-    *v2 += 1;
+    func_ov130_02126780_inline(record, column, row, lowerField, o->mM, o->mUnk_0c, recordWordBits,
+                               o->mUnk_00 & 0xc000c000, o->mUnk_0d, o->mT, upperField, matrixIndex);
+    *recordCountPointer += 1;
 }
 
 OamRecord *AddOamEntryWithScaleAndAngle(s32 listIndex, void *entries, s32 anchorColumn, s32 anchorRow, s32 upperField,
@@ -139,76 +139,76 @@ OamRecord *AddOamEntryWithScaleAndAngle(s32 listIndex, void *entries, s32 anchor
     OamSourceEntry *v1 = (OamSourceEntry *) entries;
     OamSourceEntry *o = (OamSourceEntry *) entries;
     s32 v7;
-    OamRecord *v4;
-    s32 v5;
-    s32 v6;
-    s32 *v3;
-    s32 *v2;
-    s32 v8;
-    s32 v9;
-    s32 v10;
-    s32 m[4];
+    OamRecord *record;
+    s32 column;
+    s32 row;
+    s32 *usedMatrixCountPointer;
+    s32 *recordCountPointer;
+    s32 oamHeight;
+    s32 matrixIndex;
+    s32 recordWordBits;
+    s32 matrix[4];
     s32 i;
     if (listIndex == 0) {
-        v2 = &gFirstScreenOamEntryCount;
-        i = *v2;
+        recordCountPointer = &gFirstScreenOamEntryCount;
+        i = *recordCountPointer;
         if (i >= 128) {
-            return 0;
+            return NULL;
         }
-        v3 = &gFirstScreenMatrixRecordCount;
-        v4 = gOamBufferFirstScreen + i;
+        usedMatrixCountPointer = &gFirstScreenMatrixRecordCount;
+        record = gOamBufferFirstScreen + i;
     } else {
-        v2 = &gSecondScreenOamEntryCount;
-        i = *v2;
+        recordCountPointer = &gSecondScreenOamEntryCount;
+        i = *recordCountPointer;
         if (i >= 128) {
-            return 0;
+            return NULL;
         }
-        v3 = &gSecondScreenMatrixRecordCount;
-        v4 = gOamBufferSecondScreen + i;
+        usedMatrixCountPointer = &gSecondScreenMatrixRecordCount;
+        record = gOamBufferSecondScreen + i;
     }
-    v5 = o->mX;
-    if (v5 >= 256) {
-        v5 -= 512;
+    column = o->mX;
+    if (column >= 256) {
+        column -= 512;
     }
-    v6 = v1->mUnk_00s;
+    row = v1->mUnk_00s;
     v7 = GetOamWidth((v1->mUnk_00 << 16) >> 30, v1->mUnk_00 >> 30);
-    v8 = GetOamHeight((v1->mUnk_00 << 16) >> 30, v1->mUnk_00 >> 30);
+    oamHeight = GetOamHeight((v1->mUnk_00 << 16) >> 30, v1->mUnk_00 >> 30);
     if (angle != 0) {
-        s32 v12 = data_02080304[((u16) (s16) angle >> 4) * 2];
-        s32 v15 = data_02080304[((u16) (s16) angle >> 4) * 2 + 1];
-        s32 v16 = v6 + (v8 >> 1);
-        s32 v17 = v5 + (v7 >> 1);
-        s32 v18 = v17 * v15 - v16 * v12;
-        s32 v19 = v16 * v15 + v17 * v12;
-        v5 = (v18 >> 12) - (v7 >> 1);
-        v6 = (v19 >> 12) - (v8 >> 1);
+        s32 evenEntry = data_02080304[((u16) (s16) angle >> 4) * 2];
+        s32 oddEntry = data_02080304[((u16) (s16) angle >> 4) * 2 + 1];
+        s32 centerRow = row + (oamHeight >> 1);
+        s32 centerColumn = column + (v7 >> 1);
+        s32 rotatedColumn = centerColumn * oddEntry - centerRow * evenEntry;
+        s32 rotatedRow = centerRow * oddEntry + centerColumn * evenEntry;
+        column = (rotatedColumn >> 12) - (v7 >> 1);
+        row = (rotatedRow >> 12) - (oamHeight >> 1);
     }
     if (scale != 0x1000 || angle != 0) {
         if (((v1->mUnk_00 << 22) >> 30) != 1) {
-            v5 -= v7 >> 1;
-            v6 -= v8 >> 1;
+            column -= v7 >> 1;
+            row -= oamHeight >> 1;
             v7 <<= 1;
-            v8 <<= 1;
+            oamHeight <<= 1;
         }
     }
-    v5 += anchorColumn;
-    v6 += anchorRow;
+    column += anchorColumn;
+    row += anchorRow;
     if (angle != 0) {
-        if (v7 < v8) {
-            v7 = v8;
+        if (v7 < oamHeight) {
+            v7 = oamHeight;
         }
-        if (v5 + v7 < 0 || v5 > 256) {
-            return 0;
+        if (column + v7 < 0 || column > 256) {
+            return NULL;
         }
-        if (v6 + v7 < 0 || v6 > 192) {
-            return 0;
+        if (row + v7 < 0 || row > 192) {
+            return NULL;
         }
     } else {
-        if (v5 + v7 < 0 || v5 > 256) {
-            return 0;
+        if (column + v7 < 0 || column > 256) {
+            return NULL;
         }
-        if (v6 + v8 < 0 || v6 > 192) {
-            return 0;
+        if (row + oamHeight < 0 || row > 192) {
+            return NULL;
         }
     }
     if (upperField == -1) {
@@ -218,38 +218,38 @@ OamRecord *AddOamEntryWithScaleAndAngle(s32 listIndex, void *entries, s32 anchor
         lowerField = (v1->mUnk_04 << 20) >> 30;
     }
     if (scale != 0x1000 || angle != 0) {
-        s32 v21 = data_02080304[(angle >> 4) * 2 + 1];
-        s32 v20 = data_02080304[(angle >> 4) * 2];
-        s32 v23 = (v21 * scale + 0x800) >> 12;
-        m[0] = v23;
-        m[1] = ((v20 * scale + 0x800) >> 12);
-        m[2] = -((v20 * scale + 0x800) >> 12);
-        m[3] = v23;
+        s32 matrixOddEntry = data_02080304[(angle >> 4) * 2 + 1];
+        s32 matrixEvenEntry = data_02080304[(angle >> 4) * 2];
+        s32 scaledOddEntry = (matrixOddEntry * scale + 0x800) >> 12;
+        matrix[0] = scaledOddEntry;
+        matrix[1] = ((matrixEvenEntry * scale + 0x800) >> 12);
+        matrix[2] = -((matrixEvenEntry * scale + 0x800) >> 12);
+        matrix[3] = scaledOddEntry;
         if (o->mUnk_00 & 0x10000000) {
-            m[1] = -((v20 * scale + 0x800) >> 12);
-            m[0] = -v23;
+            matrix[1] = -((matrixEvenEntry * scale + 0x800) >> 12);
+            matrix[0] = -scaledOddEntry;
         }
         if (o->mUnk_00 & 0x20000000) {
-            m[2] = -m[2];
-            m[3] = -m[3];
+            matrix[2] = -matrix[2];
+            matrix[3] = -matrix[3];
         }
-        v9 = FindOrAddMatrix(v4 - *v2, v3, m);
-        if (v9 == -1) {
-            return 0;
+        matrixIndex = FindOrAddMatrix(record - *recordCountPointer, usedMatrixCountPointer, matrix);
+        if (matrixIndex == -1) {
+            return NULL;
         }
         if (((v1->mUnk_00 << 22) >> 30) == 1) {
-            v10 = 0x100;
+            recordWordBits = 0x100;
         } else {
-            v10 = 0x300;
+            recordWordBits = 0x300;
         }
     } else {
-        v9 = 0;
-        v10 = v1->mUnk_00 & 0x30000000;
+        matrixIndex = 0;
+        recordWordBits = v1->mUnk_00 & 0x30000000;
     }
-    func_ov130_02126780_inline(v4, v5, v6, lowerField, o->mM, o->mUnk_0c, v10, o->mUnk_00 & 0xc000c000, o->mUnk_0d,
-                               o->mT, upperField, v9);
-    *v2 += 1;
-    return v4;
+    func_ov130_02126780_inline(record, column, row, lowerField, o->mM, o->mUnk_0c, recordWordBits,
+                               o->mUnk_00 & 0xc000c000, o->mUnk_0d, o->mT, upperField, matrixIndex);
+    *recordCountPointer += 1;
+    return record;
 }
 
 void AddOamEntriesToSecondListEx(void *entries, s32 anchorColumn, s32 anchorRow, s32 upperField, s32 lowerField) {

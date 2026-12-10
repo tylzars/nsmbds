@@ -5,9 +5,9 @@
 
 struct ProcessKindRecord;
 
-void ResolveFlyingRandomSideContact(FlyingRandomBlock *a, SlotPlayer *slotPlayer);
-void ResolveFlyingRandomTopContact(FlyingRandomBlock *a, SlotPlayer *slotPlayer);
-void ResolveFlyingRandomBottomContact(FlyingRandomBlock *a, SlotPlayer *slotPlayer);
+void ResolveFlyingRandomSideContact(FlyingRandomBlock *flyingRandomBlock, SlotPlayer *slotPlayer);
+void ResolveFlyingRandomTopContact(FlyingRandomBlock *flyingRandomBlock, SlotPlayer *slotPlayer);
+void ResolveFlyingRandomBottomContact(FlyingRandomBlock *flyingRandomBlock, SlotPlayer *slotPlayer);
 
 extern const s32 gFlyingRandomHoldTimerStartValues[3];
 extern const Vec3 data_ov054_0216c198;

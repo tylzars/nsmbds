@@ -9,6 +9,6 @@ class Collider;
 class WYougan;
 
 extern const ColliderParams gWYouganColliderParams;
-BOOL ResolveWYouganContact(Collider *a, Collider *b);
+BOOL ResolveWYouganContact(Collider *slotCollider, Collider *otherCollider);
 
 Process *CreateWYougan(void);

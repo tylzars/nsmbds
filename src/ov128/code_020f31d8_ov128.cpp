@@ -27,8 +27,8 @@
 #include "code_02067258.h"
 #include "ov128/code_02100cf4_ov128.h"
 
-static inline void func_ov128_020efb20_inline(void *p, u16 v, u32 n) {
-    MIi_CpuClear16(v, p, n);
+static inline void func_ov128_020efb20_inline(void *dest, u16 value, u32 size) {
+    MIi_CpuClear16(value, dest, size);
 }
 
 RisingTarget::RisingTarget() {}

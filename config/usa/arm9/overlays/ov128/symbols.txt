@@ -2399,9 +2399,9 @@ gStackedPopupCount kind:bss addr:0x021064ec
 gStackedPopups kind:bss addr:0x021064f0
 gPixelRowScratch kind:bss addr:0x021064f4
 gSideSwapBlocked kind:bss(size=0x4) addr:0x021064f8
-_ZGVv1$3110 kind:bss addr:0x021064fc local
+_ZGVunitVectorY$3110 kind:bss addr:0x021064fc local
 @3113 kind:bss addr:0x02106500 local
-v1$3110 kind:bss(size=0x10) addr:0x0210650c local
+unitVectorY$3110 kind:bss(size=0x10) addr:0x0210650c local
 gDrifterVerticalStepAdvanceFuncs kind:bss addr:0x0210651c
 gDrifterStateAdvanceFuncs kind:bss addr:0x02106534
 gDrifterSlowStepAdvanceFuncs kind:bss addr:0x0210654c
