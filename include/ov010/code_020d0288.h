@@ -124,7 +124,7 @@ public:
     /* 5b8 */ u8 mHeightLimited;
     /* 5b9 */ u8 mScaleShrinking;
     /* 5ba */ u8 mFlipCount;
-    /* 5bb */ u8 mUnk_5bb;
+    /* 5bb */ u8 mParentFlagLatch;
     /* 5bc */ u8 mUnk_5bc;
     /* 5bd */ u8 mChildIndex;
     /* 5be */ u8 mStep;
@@ -147,7 +147,7 @@ public:
     /* 5cf */ u8 mUnk_5cf;
 };
 
-Process *CreateWithStartValuesAtPosition(Vector *a);
+Process *CreateWithStartValuesAtPosition(Vector *position);
 Process *CreateContentBlock(void);
 
 void RecordSlotOrReverseVelocityX(Collider *self, Collider *other);
@@ -159,14 +159,14 @@ extern const s32 data_ov010_02121420[2];
 extern const s32 data_ov010_02121428[2];
 extern const s32 data_ov010_02121430[2];
 extern const u8 gPowerByTableIndex[8];
-extern const TileBoundsRecord data_ov010_021214fc;
-extern const TileBoundsRecord data_ov010_02121514;
-extern const TileBoundsRecord data_ov010_0212152c;
+extern const TileBoundsRecord gContentTopBounds;
+extern const TileBoundsRecord gContentUndersideBounds;
+extern const TileBoundsRecord gContentSideBounds;
 extern const s32 gFlungSpeedX[6];
 extern const u16 gTileTrailValues[2];
 extern const s32 gRunSpeedByFacing[2];
 extern const s32 data_ov010_021214dc[2];
 extern const s32 gMotionDirectionOffsetY[4];
-extern const TileBoundsRecord data_ov010_02121508;
-extern const TileBoundsRecord data_ov010_02121520;
-extern const TileBoundsRecord data_ov010_0212153c;
+extern const TileBoundsRecord gContentAlternateUndersideBounds;
+extern const TileBoundsRecord gContentLargeUndersideBounds;
+extern const TileBoundsRecord gContentLargeSideBounds;

@@ -42,12 +42,12 @@ public:
     /* 4eb */ u8 mVariant;
 };
 
-u16 func_ov010_020d4530(s32 a);
-BOOL func_ov010_020d4fd8(void);
+u16 GetBg1ScreenIndex(s32 slotIndex);
+BOOL LoadContentFiles(void);
 Process *CreateContentChild(void);
 Process *CreateContentObject(void);
 
-extern ProcessKindRecord data_ov010_02124350;
+extern ProcessKindRecord gContentObjectRecord;
 extern ProcessKindRecord gContentChildRecord;
 
 extern const s32 gShakeOffsetX[15];

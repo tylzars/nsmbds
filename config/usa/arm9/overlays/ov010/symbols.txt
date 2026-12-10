@@ -153,7 +153,7 @@ _ZN13ContentObject12AdvanceLowerEv kind:function(arm,size=0x4c) addr:0x020d4340
 _ZN13ContentObject11AdvanceRiseEv kind:function(arm,size=0x68) addr:0x020d438c
 _ZN13ContentObject34ResetMotionAndSetHandlerFuncByKindEv kind:function(arm,size=0x110) addr:0x020d43f4
 _ZN13ContentObject16ComputeDrawFlagsEv kind:function(arm,size=0x2c) addr:0x020d4504
-_Z19func_ov010_020d4530i kind:function(arm,size=0x14) addr:0x020d4530
+_Z17GetBg1ScreenIndexi kind:function(arm,size=0x14) addr:0x020d4530
 _ZN13ContentObject17AdvanceShakeTimerEv kind:function(arm,size=0xe8) addr:0x020d4544
 _ZN13ContentObject16AdvanceHoldTimerEv kind:function(arm,size=0x38) addr:0x020d462c
 _ZN13ContentObject17EndIfCenterInTileEv kind:function(arm,size=0xf8) addr:0x020d4664
@@ -167,7 +167,7 @@ _ZN13ContentObject13ReactToHazardEv kind:function(arm,size=0x7c) addr:0x020d4de8
 _ZN13ContentObject27AdvanceHandlerFuncOrDefaultEv kind:function(arm,size=0x54) addr:0x020d4e64
 _ZN13ContentObject14SetHandlerFuncEMS_FivE kind:function(arm,size=0x98) addr:0x020d4eb8
 _Z28RecordSlotOrReverseVelocityXP8ColliderS0_ kind:function(arm,size=0x88) addr:0x020d4f50
-_Z19func_ov010_020d4fd8v kind:function(arm,size=0x94) addr:0x020d4fd8
+_Z16LoadContentFilesv kind:function(arm,size=0x94) addr:0x020d4fd8
 _Z18CreateContentChildv kind:function(arm,size=0x60) addr:0x020d506c
 _Z19CreateContentObjectv kind:function(arm,size=0x54) addr:0x020d50cc
 _ZN12ContentChildD1Ev kind:function(arm,size=0x8c) addr:0x020d5120 weak
@@ -1631,14 +1631,14 @@ gCoinFrameIndices kind:data(any) addr:0x021214d4
 data_ov010_021214dc kind:data(any) addr:0x021214dc
 gMotionDirectionOffsetY kind:data(word[4]) addr:0x021214e4
 gTexPlttBases kind:data(any) addr:0x021214f4
-data_ov010_021214fc kind:data(any) addr:0x021214fc
-data_ov010_02121508 kind:data(any) addr:0x02121508
-data_ov010_02121514 kind:data(any) addr:0x02121514
-data_ov010_02121520 kind:data(any) addr:0x02121520
-data_ov010_0212152c kind:data(any) addr:0x0212152c
-data_ov010_0212153c kind:data(any) addr:0x0212153c
+gContentTopBounds kind:data(any) addr:0x021214fc
+gContentAlternateUndersideBounds kind:data(any) addr:0x02121508
+gContentUndersideBounds kind:data(any) addr:0x02121514
+gContentLargeUndersideBounds kind:data(any) addr:0x02121520
+gContentSideBounds kind:data(any) addr:0x0212152c
+gContentLargeSideBounds kind:data(any) addr:0x0212153c
 gFlungSpeedX kind:data(any) addr:0x0212154c
-data_ov010_02121564 kind:data(any) addr:0x02121564
+gContentColliderParams kind:data(any) addr:0x02121564
 gFrameIndexByKind kind:data(any) addr:0x02121580
 gShakeOffsetX kind:data(any) addr:0x021215b0
 gShakeOffsetY kind:data(word[15]) addr:0x021215ec
@@ -1932,7 +1932,7 @@ _ZTV12BumpingBlock kind:data(word[69]) addr:0x02124154 weak
 @3936 kind:data(any) addr:0x02124338 local
 @4026 kind:data(any) addr:0x02124340 local
 @4020 kind:data(any) addr:0x02124348 local
-data_ov010_02124350 kind:data(any) addr:0x02124350
+gContentObjectRecord kind:data(any) addr:0x02124350
 gContentChildRecord kind:data(any) addr:0x0212435c
 _ZTV13ContentObject kind:data(word[69]) addr:0x02124368
 data_ov010_02124370 kind:data(word[67]) addr:0x02124370

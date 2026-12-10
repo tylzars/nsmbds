@@ -2,8 +2,8 @@
 
 const u16 gTexPlttBases[4] = {0, 0x20, 0x40, 0x60};
 const s32 gFlungSpeedX[6] = {0x1600, -5632, 0x1000, -4096, 0x1400, -5120};
-const ColliderParams data_ov010_02121564 = {0, 0x8000, 0x7000, 0x8000, 6,
-                                            0, 0x13,   0,      0x8000, RecordSlotOrReverseVelocityX};
+const ColliderParams gContentColliderParams = {0, 0x8000, 0x7000, 0x8000, 6,
+                                               0, 0x13,   0,      0x8000, RecordSlotOrReverseVelocityX};
 const u16 gFrameIndexByKind[24] = {0, 2, 1, 0, 3, 4, 0xe, 0, 4, 6, 7, 0x13, 3, 0x14, 0, 1, 2, 3, 0, 1, 2, 3, 4, 0};
 const s32 gShakeOffsetX[15] = {0,      0,      0,      0,      0,      0x4000, 0x4000, 0x4000,
                                0x4000, 0x4000, -16384, -16384, -16384, -16384, -16384};
@@ -24,15 +24,15 @@ static inline BOOL func_ov010_020cf290_inline(ReactiveObject *a) {
 
 inline Vector::Vector() {}
 
-const TileBoundsRecord data_ov010_02121520 = {0, 0, 0x18000};
-const TileBoundsRecord data_ov010_021214fc = {0, 0, 0};
-const TileBoundsRecord data_ov010_02121508 = {0, 0, 0x10000};
-const TileBoundsRecord data_ov010_02121514 = {0, 0, 0xf000};
-const TileBoundsRecord data_ov010_0212152c = {1, 0x2000, 0xd000, {0x8000}};
-const TileBoundsRecord data_ov010_0212153c = {1, 0x2000, 0x16000, {0x12000}};
+const TileBoundsRecord gContentLargeUndersideBounds = {0, 0, 0x18000};
+const TileBoundsRecord gContentTopBounds = {0, 0, 0};
+const TileBoundsRecord gContentAlternateUndersideBounds = {0, 0, 0x10000};
+const TileBoundsRecord gContentUndersideBounds = {0, 0, 0xf000};
+const TileBoundsRecord gContentSideBounds = {1, 0x2000, 0xd000, {0x8000}};
+const TileBoundsRecord gContentLargeSideBounds = {1, 0x2000, 0x16000, {0x12000}};
 u16 gMatTexPlttBaseAddend;
-ProcessKindRecord gContentChildRecord = {{CreateContentChild, 0x20, 0x2d}, func_ov010_020d4fd8};
-ProcessKindRecord data_ov010_02124350 = {{CreateContentObject, 0x1f, 0x2c}, func_ov010_020d4fd8};
+ProcessKindRecord gContentChildRecord = {{CreateContentChild, 0x20, 0x2d}, LoadContentFiles};
+ProcessKindRecord gContentObjectRecord = {{CreateContentObject, 0x1f, 0x2c}, LoadContentFiles};
 
 static inline Unk020d0be4Fn func_ov010_02124338_inline() {
     return &ContentObject::AdvanceGrowTileTrail;
@@ -158,16 +158,17 @@ Process *CreateContentChild(void) {
     return new ContentChild();
 }
 
-BOOL func_ov010_020d4fd8(void) {
-    Unk02022cb4 *v1 = func_02009c64(0xc50b0528, 0);
-    if (v1 != 0) {
-        NNSG3dResMdlSet *modelSet = NNS_G3dGetMdlSet((NNSG3dResFileHeader *) v1);
+BOOL LoadContentFiles(void) {
+    Unk02022cb4 *fileHeader = func_02009c64(0xc50b0528, 0);
+    if (fileHeader != 0) {
+        NNSG3dResMdlSet *modelSet = NNS_G3dGetMdlSet((NNSG3dResFileHeader *) fileHeader);
         NNSG3dResDictEntryHeader *e1 = PTR_AT(NNSG3dResDictEntryHeader, &modelSet->mDict, modelSet->mDict.mOfsEntry);
         NNSG3dResMdl *model = PTR_AT(NNSG3dResMdl, modelSet, e1->mUnk_04);
-        Unk020207f4A *v4 = PTR_AT(Unk020207f4A, model, model->mOfsMat);
-        NNSG3dResDictEntryHeader *e2 = PTR_AT(NNSG3dResDictEntryHeader, &v4->mUnk_04, v4->mUnk_04.mOfsEntry);
-        Unk020207f4B *v5 = PTR_AT(Unk020207f4B, v4, e2->mUnk_04);
-        gMatTexPlttBaseAddend = v5->mMatTexPlttBase;
+        Unk020207f4A *materialBlock = PTR_AT(Unk020207f4A, model, model->mOfsMat);
+        NNSG3dResDictEntryHeader *e2 =
+            PTR_AT(NNSG3dResDictEntryHeader, &materialBlock->mUnk_04, materialBlock->mUnk_04.mOfsEntry);
+        Unk020207f4B *material = PTR_AT(Unk020207f4B, materialBlock, e2->mUnk_04);
+        gMatTexPlttBaseAddend = material->mMatTexPlttBase;
     }
     func_02009c64(0xc50b0528, 0);
     func_02009c64(0xc52f05a2, 0);
@@ -185,12 +186,12 @@ void RecordSlotOrReverseVelocityX(Collider *self, Collider *other) {
             return;
         }
         owner->mUnk_5bf = 1;
-        s32 v5 = owner->mCollider.mHalfOverlapRows[4];
-        s32 v6 = owner->mCollider.mHalfOverlapColumns[4];
-        if (v5 >= 0) {
+        s32 overlapRow = owner->mCollider.mHalfOverlapRows[4];
+        s32 overlapColumn = owner->mCollider.mHalfOverlapColumns[4];
+        if (overlapRow >= 0) {
             return;
         }
-        owner->mPos.x += v6 << 1;
+        owner->mPos.x += overlapColumn << 1;
         owner->mVelocity.x = -owner->mVelocity.x;
         return;
     }
@@ -227,11 +228,11 @@ s32 ContentObject::ReactToHazard() {
         return;
     }
     mVelocity.y = 0x2800;
-    u16 v1 = mKind;
-    if (v1 == 0 || v1 == 6 || v1 == 13) {
+    u16 kind = mKind;
+    if (kind == 0 || kind == 6 || kind == 13) {
         mVelocity.x = data_ov010_021214dc[mHazardSide];
         mFacing = mHazardSide;
-    } else if (v1 == 2) {
+    } else if (kind == 2) {
         mVelocity.x = gRunSpeedByFacing[mHazardSide];
         mFacing = mHazardSide;
     }
@@ -514,12 +515,12 @@ void ContentObject::AdvanceShakeTimer() {
     AddTransientForSlotToPool(19, &position, -1);
 }
 
-u16 func_ov010_020d4530(s32 a) {
-    return data_ov000_020cad24[a];
+u16 GetBg1ScreenIndex(s32 slotIndex) {
+    return data_ov000_020cad24[slotIndex];
 }
 
 u8 ContentObject::ComputeDrawFlags() {
-    if (func_ov010_020d4530(0) == 5) {
+    if (GetBg1ScreenIndex(0) == 5) {
         return 0;
     }
     return this->func_ov000_02098798(0);
@@ -534,12 +535,12 @@ void ContentObject::ResetMotionAndSetHandlerFuncByKind() {
     mUnk_5c0 = 0;
     mDrawFlags = ComputeDrawFlags();
     StartEndTimerWhenTwoSlots();
-    u16 v1 = mKind;
-    if (v1 == 0 || v1 == 6 || v1 == 13) {
+    u16 kind = mKind;
+    if (kind == 0 || kind == 6 || kind == 13) {
         SetHandlerFunc(func_ov010_02124330_inline());
-    } else if (v1 == 2) {
+    } else if (kind == 2) {
         SetHandlerFunc(func_ov010_02124328_inline());
-    } else if (v1 == 4) {
+    } else if (kind == 4) {
         SetHandlerFunc(func_ov010_02124320_inline());
         mIntroStep = 2;
         mModelAndAnimation.StartAnimation(1, 0, 0x1000, 0);
@@ -592,17 +593,17 @@ void ContentObject::AdvanceDropUntilContact() {
         if (this->RefreshFallSlowdown(&mPos, -0x280) == 0) {
             mTargetVelocity.y = -0x8000;
         }
-        BOOL v2;
+        BOOL isClear;
         if (contactBits & 0x400) {
-            v2 = 0;
+            isClear = 0;
         } else {
             if (contactBits != 0) {
-                v2 = 0;
+                isClear = 0;
             } else {
-                v2 = 1;
+                isClear = 1;
             }
         }
-        if (v2) {
+        if (isClear) {
             mDropStep = 3;
             mTopBounds.mFlags = 0;
         } else {
@@ -615,14 +616,14 @@ void ContentObject::AdvanceDropUntilContact() {
         if (this->RefreshFallSlowdown(&mPos, -0x280) == 0) {
             mTargetVelocity.y = -0x8000;
         }
-        BOOL v2 = 0;
+        BOOL isClearOrFlagBit = 0;
         if (contactBits & 0x400) {
-            v2 = 1;
+            isClearOrFlagBit = 1;
         }
         if (contactBits == 0) {
-            v2 = 1;
+            isClearOrFlagBit = 1;
         }
-        if (v2) {
+        if (isClearOrFlagBit) {
             mDropStep = 3;
             mTopBounds.mFlags = 0;
         }
@@ -632,12 +633,12 @@ void ContentObject::AdvanceDropUntilContact() {
         mVelocity.y = 0;
         mVerticalAcceleration = -0x300;
         StartEndTimerWhenTwoSlots();
-        u16 v3 = mKind;
-        if (v3 == 0 || v3 == 6 || v3 == 13) {
+        u16 kind = mKind;
+        if (kind == 0 || kind == 6 || kind == 13) {
             SetHandlerFunc(func_ov010_02124310_inline());
-        } else if (v3 == 2) {
+        } else if (kind == 2) {
             SetHandlerFunc(func_ov010_021242d8_inline());
-        } else if (v3 == 4) {
+        } else if (kind == 4) {
             SetHandlerFunc(func_ov010_021242f0_inline());
             mIntroStep = 2;
             mModelAndAnimation.StartAnimation(1, 0, 0x1000, 0);
@@ -670,7 +671,8 @@ BOOL ContentObject::AdvanceDropInFromAbove() {
         mTopBounds.mFlags = 0xc0000400;
         mTopBounds.mFirst = 0;
         mTopBounds.mSecond = 0;
-        mMainTileContact.SetBoundsFromObject(this, &mTopBounds, &data_ov010_02121508, &data_ov010_0212152c, 0);
+        mMainTileContact.SetBoundsFromObject(this, &mTopBounds, &gContentAlternateUndersideBounds, &gContentSideBounds,
+                                             0);
         mMainTileContact.mPrevPos.mX = mPos.x;
     } else {
         if (mIntroStep == 0) {
@@ -931,7 +933,8 @@ BOOL ContentObject::AdvanceRunAndJump() {
 
 BOOL ContentObject::AdvanceRunAfterAnimation() {
     if (mHandlerFuncStep == 0) {
-        mMainTileContact.SetBoundsFromObject(this, &data_ov010_021214fc, &data_ov010_02121520, &data_ov010_0212153c, 0);
+        mMainTileContact.SetBoundsFromObject(this, &gContentTopBounds, &gContentLargeUndersideBounds,
+                                             &gContentLargeSideBounds, 0);
         mMainTileContact.mPrevPos.mX = mPos.x;
         if (mLandingStep != 0) {
             mVelocity.x = 0;
@@ -1060,7 +1063,8 @@ BOOL ContentObject::AdvanceFallFromCreation() {
         mTopBounds.mFlags = 0xc0000400;
         mTopBounds.mFirst = 0;
         mTopBounds.mSecond = 0;
-        mMainTileContact.SetBoundsFromObject(this, &mTopBounds, &data_ov010_02121508, &data_ov010_0212152c, 0);
+        mMainTileContact.SetBoundsFromObject(this, &mTopBounds, &gContentAlternateUndersideBounds, &gContentSideBounds,
+                                             0);
         mMainTileContact.mPrevPos.mX = mPos.x;
     } else {
         if (mUnk_5ae == 0) {
@@ -1264,7 +1268,7 @@ void ContentObject::StartFlungKind() {
     CreateEmitterAt(0x76, &emitterPos);
     CreateEmitterAt(0x77, &emitterPos);
     CreateEmitterAt(0x78, &emitterPos);
-    mMainTileContact.SetBoundsFromObject(this, &data_ov010_021214fc, &data_ov010_02121514, &data_ov010_0212152c, 0);
+    mMainTileContact.SetBoundsFromObject(this, &gContentTopBounds, &gContentUndersideBounds, &gContentSideBounds, 0);
     mMainTileContact.mPrevPos.mX = mPos.x;
     mKind = 6;
     mMode = 7;
@@ -1292,7 +1296,7 @@ BOOL ContentObject::AdvanceRiseIntoPlace() {
             mParent = parent;
             mStep = 1;
             if (mKind != 16) {
-                mUnk_5bb = mParent->mUnk_519;
+                mParentFlagLatch = mParent->mUnk_519;
             } else {
                 mParent->mUnk_519 = 1;
             }
@@ -1331,8 +1335,8 @@ BOOL ContentObject::AdvanceUntilParentFlag() {
                 StartSoundId(SE_EMY_KOOPA_LAUGH, &mPos);
             }
         } else {
-            if (mUnk_5bb == 0 && mParent->mUnk_519 != 0) {
-                mUnk_5bb = 1;
+            if (mParentFlagLatch == 0 && mParent->mUnk_519 != 0) {
+                mParentFlagLatch = 1;
                 mParent->mChildArrivedMask &= (u8) ((1 << mChildIndex) ^ 0xff);
                 CreateWithStartValuesAtOffsetY();
             }
@@ -1582,8 +1586,8 @@ void ContentObject::InitChildKind() {
             return;
         }
         mPos.y += 0x10000;
-        mUnk_5bb = initWord & 0x10;
-        if (mUnk_5bb != 0) {
+        mParentFlagLatch = initWord & 0x10;
+        if (mParentFlagLatch != 0) {
             mTargetPosY = mPos.y + 0x20000;
         } else {
             mTargetPosY = mPos.y + 0x10000;
@@ -1593,7 +1597,7 @@ void ContentObject::InitChildKind() {
     }
     mScaleStep = 0;
     mMode = 7;
-    mMainTileContact.SetBoundsFromObject(this, &data_ov010_021214fc, &data_ov010_02121514, &data_ov010_0212152c, 0);
+    mMainTileContact.SetBoundsFromObject(this, &gContentTopBounds, &gContentUndersideBounds, &gContentSideBounds, 0);
     mMainTileContact.mPrevPos.mX = mPos.x;
     ResetMotionAndSetHandlerFuncByKind();
     mCollider.AddToColliderList();
@@ -1627,7 +1631,7 @@ BOOL ContentObject::InitPrizeKind() {
 }
 
 BOOL ContentObject::TryInitOnCreate() {
-    mCollider.SetupCollider(this, &data_ov010_02121564, COLLIDER_DEPTH_FILTER_ANY);
+    mCollider.SetupCollider(this, &gContentColliderParams, COLLIDER_DEPTH_FILTER_ANY);
     mTimer = 0;
     mFrameTableIndex = 0;
     mDrawToggleTimer = 0;
@@ -1655,8 +1659,8 @@ BOOL ContentObject::TryInitOnCreate() {
     mBoundsOffset.mY = 0x10;
     mViewBoundsSize.mX = 0x20;
     mViewBoundsSize.mY = 0x20;
-    u32 v7;
-    u32 v6;
+    u32 landingBits;
+    u32 initBit80;
     u32 initWord;
     initWord = mUnk_08;
     if (mKindNumber == PROCESS_KIND_CONTENT_CHILD) {
@@ -1667,7 +1671,7 @@ BOOL ContentObject::TryInitOnCreate() {
         }
         return 1;
     }
-    v7 = (initWord >> 5) & 3;
+    landingBits = (initWord >> 5) & 3;
     mMode = initWord & 0x1f;
     mFacing = mUnk_08 >> 31;
     mStartsStill = initWord & 0x200;
@@ -1676,7 +1680,7 @@ BOOL ContentObject::TryInitOnCreate() {
     mStartKind = (initWord >> 28) & 7;
     mStartVariant = (initWord >> 24) & 0xf;
     mSlotIndex = (initWord >> 16) & 3;
-    mUnk_5a4 = v7;
+    mUnk_5a4 = landingBits;
     mDirection = (initWord >> 18) & 3;
     mHasFixedDepth = (initWord >> 12) & 1;
     if (mHasFixedDepth != 0) {
@@ -1694,16 +1698,18 @@ BOOL ContentObject::TryInitOnCreate() {
     mUnk_5c0 = 1;
     mIsOffsetDone = 0;
     mPendingReactions &= ~6;
-    v6 = initWord & 0x80;
+    initBit80 = initWord & 0x80;
     if (mMode == 10 || mMode == 18) {
-        mMainTileContact.SetBoundsFromObject(this, &data_ov010_021214fc, &data_ov010_02121508, &data_ov010_0212152c, 0);
+        mMainTileContact.SetBoundsFromObject(this, &gContentTopBounds, &gContentAlternateUndersideBounds,
+                                             &gContentSideBounds, 0);
     } else {
-        mMainTileContact.SetBoundsFromObject(this, &data_ov010_021214fc, &data_ov010_02121514, &data_ov010_0212152c, 0);
+        mMainTileContact.SetBoundsFromObject(this, &gContentTopBounds, &gContentUndersideBounds, &gContentSideBounds,
+                                             0);
     }
     mMainTileContact.mPrevPos.mX = mPos.x;
     if (mMode == 0) {
-        s8 v2 = GetObjectBySlot(mSlotIndex)->mPower;
-        if (v2 == 1 || v2 == 5 || v2 == 2) {
+        s8 slotPower = GetObjectBySlot(mSlotIndex)->mPower;
+        if (slotPower == 1 || slotPower == 5 || slotPower == 2) {
             mKind = 1;
         }
     } else if (mMode == 1) {
@@ -1766,7 +1772,7 @@ BOOL ContentObject::TryInitOnCreate() {
         mModelVisible = 1;
         SetHandlerFunc(func_ov010_02124338_inline());
         mDrawFlags = 0x20;
-        if (v6 != 0) {
+        if (initBit80 != 0) {
             mHandlerFuncStep = 2;
             if (GetSlotCount() == 1) {
                 mUnk_5cf = 0;
@@ -1804,12 +1810,13 @@ BOOL ContentObject::TryInitOnCreate() {
         mBoundsOffset.mY = 0x20;
         mViewBoundsSize.mX = 0x40;
         mViewBoundsSize.mY = 0x40;
-        mMainTileContact.SetBoundsFromObject(this, &data_ov010_021214fc, &data_ov010_02121520, &data_ov010_0212153c, 0);
+        mMainTileContact.SetBoundsFromObject(this, &gContentTopBounds, &gContentLargeUndersideBounds,
+                                             &gContentLargeSideBounds, 0);
         mMainTileContact.mPrevPos.mX = mPos.x;
-        if (v7 == 3) {
+        if (landingBits == 3) {
             mLandingStep = 1;
         }
-        if (v6 != 0) {
+        if (initBit80 != 0) {
             mModelAndAnimation.StartAnimation(1, 0, 0x1000, 0);
             mPos.y = -0x20000 - gViewTop[mSlotIndex];
             SetHandlerFunc(func_ov010_021242a0_inline());
@@ -1859,7 +1866,7 @@ BOOL ContentObject::TryInitOnCreate() {
         mIsExecuteHoldSkipped = 1;
         return 1;
     }
-    if (v6 != 0) {
+    if (initBit80 != 0) {
         mPos.y = -0x20000 - gViewTop[mSlotIndex];
         SetHandlerFunc(func_ov010_021242e0_inline());
         mDrawFlags = 0;
@@ -1890,7 +1897,7 @@ BOOL ContentObject::TryInitOnCreate() {
         if (mKind == 13) {
             mPos.y += 0x4000;
         }
-        if (v7 == 3) {
+        if (landingBits == 3) {
             mLandingStep = 1;
         }
         SetHandlerFunc(func_ov010_021242c8_inline());
@@ -1931,10 +1938,10 @@ BOOL ContentObject::TryInitOnCreate() {
     }
     if (data_ov010_02124020[mMode] != 0) {
         if (mDirection == 3) {
-            v7 = 3;
+            landingBits = 3;
         }
     }
-    if (v7 == 3) {
+    if (landingBits == 3) {
         mTargetPosY = mPos.y - 0x10000;
         mVelocity.y = -0x500;
         mLandingStep = 1;
@@ -1964,8 +1971,8 @@ s32 ContentObject::AdvanceOnExecute() {
     AdvanceShakeTimer();
     AdvanceEndTimerAndToggle();
     if (mMode != 10 && mMode != 18) {
-        u16 v1 = mKind;
-        if (v1 != 18 && v1 != 19 && v1 != 20 && v1 != 21 && v1 != 22) {
+        u16 kind = mKind;
+        if (kind != 18 && kind != 19 && kind != 20 && kind != 21 && kind != 22) {
             this->RequestEndIfOutOfBounds(0);
         }
     }
@@ -1975,102 +1982,107 @@ s32 ContentObject::AdvanceOnExecute() {
 }
 
 s32 ContentObject::DrawObject() {
-    Vector v1;
-    Rotation v2;
+    Vector drawPos;
+    Rotation drawRotation;
     if (mModelVisible != 0) {
         mModelRender.GetMatData(0)->mTexPlttBase = gTexPlttBases[mTexPlttBaseIndex] - -(gMatTexPlttBaseAddend);
-        v2.mAngleX = mRotation.mAngleX;
-        v2.mAngleY = mRotation.mAngleY;
-        v2.mAngleZ = *&mRotation.mAngleZ;
-        v1.x = mHomePos.mX;
-        v1.y = mHomePos.mY;
-        v1.z = 0xe0000;
-        func_ov000_020a04c0(&v1, &v2, 1);
-        func_02044814(&data_0208b6e8, v1.x, v1.y, v1.z);
-        func_02044888(&data_0208b6e8, v2.mAngleY);
-        func_020448b4(&data_0208b6e8, v2.mAngleX);
-        func_0204485c(&data_0208b6e8, v2.mAngleZ);
+        drawRotation.mAngleX = mRotation.mAngleX;
+        drawRotation.mAngleY = mRotation.mAngleY;
+        drawRotation.mAngleZ = *&mRotation.mAngleZ;
+        drawPos.x = mHomePos.mX;
+        drawPos.y = mHomePos.mY;
+        drawPos.z = 0xe0000;
+        func_ov000_020a04c0(&drawPos, &drawRotation, 1);
+        func_02044814(&data_0208b6e8, drawPos.x, drawPos.y, drawPos.z);
+        func_02044888(&data_0208b6e8, drawRotation.mAngleY);
+        func_020448b4(&data_0208b6e8, drawRotation.mAngleX);
+        func_0204485c(&data_0208b6e8, drawRotation.mAngleZ);
         mModelRender.mDrawMatrix = data_0208b6e8;
         mModelRender.DrawWithScale(&mModelScale);
     }
     if (mKind == 4) {
-        v1.x = mPos.x;
-        v1.y = mPos.y;
-        v1.z = mPos.z;
-        v2.mAngleX = mRotation.mAngleX;
-        v2.mAngleY = mRotation.mAngleY;
-        v2.mAngleZ = *&mRotation.mAngleZ;
-        func_ov000_020a04c0(&v1, &v2, 1);
-        func_02044814(&data_0208b6e8, v1.x, v1.y, v1.z);
-        func_02044888(&data_0208b6e8, v2.mAngleY);
-        func_020448b4(&data_0208b6e8, v2.mAngleX);
-        func_0204485c(&data_0208b6e8, v2.mAngleZ);
+        drawPos.x = mPos.x;
+        drawPos.y = mPos.y;
+        drawPos.z = mPos.z;
+        drawRotation.mAngleX = mRotation.mAngleX;
+        drawRotation.mAngleY = mRotation.mAngleY;
+        drawRotation.mAngleZ = *&mRotation.mAngleZ;
+        func_ov000_020a04c0(&drawPos, &drawRotation, 1);
+        func_02044814(&data_0208b6e8, drawPos.x, drawPos.y, drawPos.z);
+        func_02044888(&data_0208b6e8, drawRotation.mAngleY);
+        func_020448b4(&data_0208b6e8, drawRotation.mAngleX);
+        func_0204485c(&data_0208b6e8, drawRotation.mAngleZ);
         mModelAndAnimation.mDrawMatrix = data_0208b6e8;
         mModelAndAnimation.DrawWithScale(&mScale);
         return 1;
     }
-    u8 d = mDrawFlags;
-    PlaneVector v3;
-    u8 c = 0;
-    v3.mX = mScale.x;
-    s32 b = 0;
-    v3.mY = mScale.y;
-    u16 e = mKind;
-    s32 a;
-    if (e == 3) {
-        a = gCoinFrameIndices[mFrameTableIndex];
-    } else if (e == 7) {
-        a = gTileTrailFrameIndices[mFrameTableIndex];
+    u8 drawFlags = mDrawFlags;
+    PlaneVector drawScale;
+    u8 toggleValue = 0;
+    drawScale.mX = mScale.x;
+    s32 extraDrawFlags = 0;
+    drawScale.mY = mScale.y;
+    u16 kind = mKind;
+    s32 frameIndex;
+    if (kind == 3) {
+        frameIndex = gCoinFrameIndices[mFrameTableIndex];
+    } else if (kind == 7) {
+        frameIndex = gTileTrailFrameIndices[mFrameTableIndex];
         if (mDirection == 3) {
-            b = 2;
+            extraDrawFlags = 2;
         }
     } else {
-        a = gFrameIndexByKind[e];
+        frameIndex = gFrameIndexByKind[kind];
     }
     if (mUnk_3ea != 0) {
-        d = 0x20;
+        drawFlags = 0x20;
     }
-    if (e == 2) {
-        c = gDrawToggleValues[mDrawToggle];
+    if (kind == 2) {
+        toggleValue = gDrawToggleValues[mDrawToggle];
     }
-    v1.x = mPos.x;
-    v1.y = mPos.y;
-    v1.z = mPos.z;
-    func_ov000_020a04c0(&v1, &v2, 1);
+    drawPos.x = mPos.x;
+    drawPos.y = mPos.y;
+    drawPos.z = mPos.z;
+    func_ov000_020a04c0(&drawPos, &drawRotation, 1);
     if ((u16) (mKind + 0xfff2) <= 3) {
-        AddMainOamEntriesScrolled(data_ov054_0216fa68[a], v1.x, v1.y + (s32) (((s64) v3.mY * 0x8000 + 0x800) >> 12),
-                                  (u8) (d | b), c, 3, &v3, 0, 0, 0);
+        AddMainOamEntriesScrolled(data_ov054_0216fa68[frameIndex], drawPos.x,
+                                  drawPos.y + (s32) (((s64) drawScale.mY * 0x8000 + 0x800) >> 12),
+                                  (u8) (drawFlags | extraDrawFlags), toggleValue, 3, &drawScale, 0, 0, 0);
         return 1;
     }
     if ((u16) (mKind + 0xffee) <= 4) {
-        AddMainOamEntriesScrolled(data_ov054_0216fee4[a], v1.x, v1.y, d, 0, mUnk_5bc, &v3, mSpinAngle, 0, 0);
+        AddMainOamEntriesScrolled(data_ov054_0216fee4[frameIndex], drawPos.x, drawPos.y, drawFlags, 0, mUnk_5bc,
+                                  &drawScale, mSpinAngle, 0, 0);
         return 1;
     }
     if (mKind == 3) {
-        AddMainOamEntriesScrolled(data_ov011_0212f180[a], v1.x, v1.y + 0x8000, (u8) (d | b), c, 3, 0, 0, 0, 0);
+        AddMainOamEntriesScrolled(data_ov011_0212f180[frameIndex], drawPos.x, drawPos.y + 0x8000,
+                                  (u8) (drawFlags | extraDrawFlags), toggleValue, 3, 0, 0, 0, 0);
         return 1;
     }
-    s32 f;
+    s32 offsetY;
     if (mKind == 0 || mKind == 6 || mKind == 4 || mKind == 1 || mKind == 13) {
         if (mKind == 13) {
-            v1.y -= 0x4000;
+            drawPos.y -= 0x4000;
         }
-        f = (s32) (((s64) v3.mY * 0x8000 + 0x800) >> 12);
+        offsetY = (s32) (((s64) drawScale.mY * 0x8000 + 0x800) >> 12);
     } else {
-        f = 0x8000;
+        offsetY = 0x8000;
     }
-    AddMainOamEntriesScrolled(data_ov011_0212f0d8[a], v1.x, v1.y + f, d | b, c, 3, &v3, 0, 0, 0);
+    AddMainOamEntriesScrolled(data_ov011_0212f0d8[frameIndex], drawPos.x, drawPos.y + offsetY,
+                              drawFlags | extraDrawFlags, toggleValue, 3, &drawScale, 0, 0, 0);
     if (gWrapLevel == 1) {
-        s32 g = 0;
-        if (v1.x < 0x8000) {
-            v1.x += 0x100000;
-            g = 1;
-        } else if (v1.x > 0xf8000) {
-            v1.x -= 0x100000;
-            g = 1;
+        s32 isWrapped = 0;
+        if (drawPos.x < 0x8000) {
+            drawPos.x += 0x100000;
+            isWrapped = 1;
+        } else if (drawPos.x > 0xf8000) {
+            drawPos.x -= 0x100000;
+            isWrapped = 1;
         }
-        if (g != 0) {
-            AddMainOamEntriesScrolled(data_ov011_0212f0d8[a], v1.x, v1.y + f, d | b, c, 3, &v3, 0, 0, 2);
+        if (isWrapped != 0) {
+            AddMainOamEntriesScrolled(data_ov011_0212f0d8[frameIndex], drawPos.x, drawPos.y + offsetY,
+                                      drawFlags | extraDrawFlags, toggleValue, 3, &drawScale, 0, 0, 2);
         }
     }
     return 1;
@@ -2100,6 +2112,6 @@ void CreateWithVelocityAtThis(Vector &pos, Vector *velocity) {
     }
 }
 
-Process *CreateWithStartValuesAtPosition(Vector *a) {
-    return CreateWithStartValues(PROCESS_KIND_CONTENT_OBJECT, 0x12, a, 0, 0, 0);
+Process *CreateWithStartValuesAtPosition(Vector *position) {
+    return CreateWithStartValues(PROCESS_KIND_CONTENT_OBJECT, 0x12, position, 0, 0, 0);
 }
