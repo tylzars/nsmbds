@@ -394,7 +394,7 @@ void LoadSubBgPalette(u32 fileId, u32 offset) {
 }
 
 void *func_02009864(void *file, u32 fileId) {
-    func_02009828(file, fileId);
+    InitReferenceCountedFileById(file, fileId);
     return file;
 }
 
@@ -402,7 +402,7 @@ void SetFileLoadCallback(void) {
     data_0208b690 = LoadFileIdToHeapCallback;
 }
 
-void func_02009828(void *file, u32 fileId) {
+void InitReferenceCountedFileById(void *file, u32 fileId) {
     func_02044418((struct ReferenceCountedFile *) file, ComputeFileTableId(fileId));
 }
 

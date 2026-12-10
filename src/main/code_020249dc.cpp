@@ -108,7 +108,7 @@ s32 EndFadeProcess::TryPassExecuteGate() {
     }
     if (gIsEndFadeRequested != 0) {
         if (gActiveEndFade == 0) {
-            gEndFade.mUnk_04 = 0;
+            gEndFade.mFadeLevel = 0;
             gEndFade.StartFadeOut(16, 0);
             gActiveEndFade = &gEndFade;
         } else if (gEndFade.IsFaded() != 0) {
@@ -233,7 +233,7 @@ void SetActiveObjectFade(void *fade) {
 
 void func_02024ab8(void) {
     SetActiveObjectFade(&gObjectFade);
-    gObjectFade.mUnk_08 = 0;
+    gObjectFade.mFadeLevelPerFrame = 0;
 }
 
 EndResetHook::EndResetHook() {}
@@ -251,8 +251,8 @@ void EndResetHook::NotifyEndFadeRequestCleared() {
 #pragma thumb off
 
 inline BrightnessFade::BrightnessFade() {
-    mUnk_04 = 0x1000;
-    mUnk_08 = 0;
+    mFadeLevel = 0x1000;
+    mFadeLevelPerFrame = 0;
 }
 
 inline BlendBrightnessFade::BlendBrightnessFade() {

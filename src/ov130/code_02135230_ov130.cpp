@@ -22,8 +22,8 @@
 #include "code_02060e68.h"
 
 inline BrightnessFade::BrightnessFade() {
-    mUnk_04 = 0;
-    mUnk_08 = 0;
+    mFadeLevel = 0;
+    mFadeLevelPerFrame = 0;
 }
 
 inline BlendBrightnessFade::BlendBrightnessFade() {

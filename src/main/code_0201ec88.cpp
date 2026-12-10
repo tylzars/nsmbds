@@ -212,7 +212,7 @@ u32 TryLoadIndexedFile(u32 index, void *destination) {
 }
 
 u32 GetStuckWatchModeOfFlatItem(u32 index) {
-    return index < 0xb9 ? data_02026af8[index] : 0;
+    return index < 0xb9 ? gStuckWatchModeByFlatItem[index] : 0;
 }
 
 BOOL func_0201ed0c(u32 index) {

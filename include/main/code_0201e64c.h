@@ -69,5 +69,5 @@ BackgroundEntry *GetBg3EntryOrFirst(u32 backgroundId);
 BackgroundEntry *GetBg2EntryOrFirst(u32 backgroundId);
 
 extern const u8 data_02026bb4[188];
-extern const u8 data_02026af8[188];
+extern const u8 gStuckWatchModeByFlatItem[188];
 extern s32 gEntranceTypeOffsets[22][4];

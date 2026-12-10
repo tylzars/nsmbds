@@ -298,7 +298,7 @@ _Z26LoadStartupArchiveSlotListv kind:function(arm,size=0x1c) addr:0x020097d0
 _Z31UnloadUnloadableArchiveSlotListv kind:function(arm,size=0x14) addr:0x020097ec
 _Z32TryLoadUnloadableArchiveSlotListv kind:function(arm,size=0x1c) addr:0x02009800
 _Z24LoadFileIdToHeapCallbackj kind:function(arm,size=0xc) addr:0x0200981c
-_Z13func_02009828Pvj kind:function(arm,size=0x24) addr:0x02009828
+_Z28InitReferenceCountedFileByIdPvj kind:function(arm,size=0x24) addr:0x02009828
 _Z19SetFileLoadCallbackv kind:function(arm,size=0x18) addr:0x0200984c
 _Z13func_02009864Pvj kind:function(arm,size=0x14) addr:0x02009864
 _Z16LoadSubBgPalettejj kind:function(arm,size=0x54) addr:0x02009878
@@ -1267,7 +1267,7 @@ _ZN19BlendBrightnessFade10UpdateFadeEv kind:function(thumb,size=0x58) addr:0x020
 _ZN19BlendBrightnessFadeD2Ev kind:function(thumb,size=0x14) addr:0x020238f0
 _ZN19BlendBrightnessFadeD0Ev kind:function(thumb,size=0x1c) addr:0x02023904
 _ZN19BlendBrightnessFadeD1Ev kind:function(thumb,size=0x14) addr:0x02023920
-_ZN14BrightnessFade13func_02023934Ev kind:function(thumb,size=0x20) addr:0x02023934
+_ZN14BrightnessFade16AdvanceFadeLevelEv kind:function(thumb,size=0x20) addr:0x02023934
 _ZN14BrightnessFade12SetFadeClearEv kind:function(thumb,size=0x6) addr:0x02023954
 _ZN14BrightnessFade8SetFadedEv kind:function(thumb,size=0xc) addr:0x0202395c
 _ZN14BrightnessFade8IsFadingEv kind:function(thumb,size=0x22) addr:0x02023968
@@ -1445,7 +1445,7 @@ gGlyphMasks kind:data(any) addr:0x020267cc
 data_020267d4 kind:data(any) addr:0x020267d4
 gGlyphCodes kind:data(word[194]) addr:0x020267dc
 data_02026ae4 kind:data(word[5]) addr:0x02026ae4
-data_02026af8 kind:data(word[47]) addr:0x02026af8
+gStuckWatchModeByFlatItem kind:data(word[47]) addr:0x02026af8
 data_02026bb4 kind:data(word[47]) addr:0x02026bb4
 gSlotPlayerObjectIds kind:data(word) addr:0x02026c70
 gFirstResourceFileIds kind:data(any) addr:0x02026c74

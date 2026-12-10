@@ -23,10 +23,10 @@ public:
     virtual s32 IsFading();
     virtual void SetFaded();
     virtual void SetFadeClear();
-    void func_02023934();
+    void AdvanceFadeLevel();
 
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
+    /* 04 */ s32 mFadeLevel;
+    /* 08 */ s32 mFadeLevelPerFrame;
 };
 
 class BlendBrightnessFade : public BrightnessFade {
