@@ -762,7 +762,7 @@ void MultiPieceZoneScene::ReflectAtWallsAndCorners(s32 pieceIndex) {
     if (mPieces[pieceIndex].mTouchIndex != 0) {
         cornerNumber += 4;
     }
-    if (mZoneTileBlocks[cornerNumber].mUnk_0c == 0) {
+    if (mZoneTileBlocks[cornerNumber].mState == 0) {
         return;
     }
     StopDragAndEnterZones(pieceIndex);
@@ -1004,14 +1004,14 @@ void MultiPieceZoneScene::StartEntranceActor(s32 isBottom, s32 side) {
 
 void MultiPieceZoneScene::ClearCycleActorStates() {
     for (s32 i = 0; i < 4; i++) {
-        mCycleActors[i].mUnk_0c = 0;
-        mCycleActors[i].mUnk_0d = 0;
+        mCycleActors[i].mIsActive = 0;
+        mCycleActors[i].mIsShown = 0;
     }
 }
 
 void MultiPieceZoneScene::StartCycleActor(s32 recordIndex, u16 side) {
-    mCycleActors[recordIndex].mUnk_0c = 1;
-    mCycleActors[recordIndex].mUnk_0d = 1;
+    mCycleActors[recordIndex].mIsActive = 1;
+    mCycleActors[recordIndex].mIsShown = 1;
     mCycleActors[recordIndex].mPosX = 0x80000;
     mCycleActors[recordIndex].mPosY = gCycleActorPosY[recordIndex] << 12;
     mCycleActors[recordIndex].mImageShownFrames = 0;
@@ -1021,7 +1021,7 @@ void MultiPieceZoneScene::StartCycleActor(s32 recordIndex, u16 side) {
 
 void MultiPieceZoneScene::AdvanceCycleActors() {
     for (s32 i = 0; i < 4; i++) {
-        if (mCycleActors[i].mUnk_0c != 0) {
+        if (mCycleActors[i].mIsActive != 0) {
             mCycleActors[i].mImageShownFrames++;
             if (mCycleActors[i].mImageShownFrames >= 4) {
                 mCycleActors[i].mImageShownFrames = 0;
@@ -1034,7 +1034,7 @@ void MultiPieceZoneScene::AdvanceCycleActors() {
 
 void MultiPieceZoneScene::DrawCycleActors() {
     for (s32 i = 0; i < 4; i++) {
-        if (mCycleActors[i].mUnk_0d != 0) {
+        if (mCycleActors[i].mIsShown != 0) {
             s32 column = mCycleActors[i].mPosX >> 12;
             s32 line = mCycleActors[i].mPosY >> 12;
             u8 imageIndex = mCycleActors[i].mImageIndex;
@@ -1063,18 +1063,18 @@ void MultiPieceZoneScene::SetupZoneTileBlocks() {
         mZoneTileBlocks[i].mPosX = gZoneTileBlockColumns[i];
         mZoneTileBlocks[i].mPosY = gZoneTileBlockRows[i];
         mZoneTileBlocks[i].mImageShownFrames = 0;
-        mZoneTileBlocks[i].mUnk_0c = 0;
+        mZoneTileBlocks[i].mState = 0;
     }
 }
 
 void MultiPieceZoneScene::AdvanceZoneTileBlocks() {
     for (s32 i = 0; i < 8; i++) {
-        (this->*gZoneTileBlockStateFuncs[mZoneTileBlocks[i].mUnk_0c])(i);
+        (this->*gZoneTileBlockStateFuncs[mZoneTileBlocks[i].mState])(i);
     }
 }
 
 void MultiPieceZoneScene::StartLaunchOfZoneHalf(s32 slotIndex) {
-    if (mZoneTileBlocks[slotIndex].mUnk_0c != 0) {
+    if (mZoneTileBlocks[slotIndex].mState != 0) {
         return;
     }
     for (s32 i = 0; i < 84; i++) {
@@ -1094,9 +1094,9 @@ void MultiPieceZoneScene::StartLaunchOfZoneHalf(s32 slotIndex) {
         }
     }
     func_ov130_021232a8(NCS_SE_MGT_CUR_KORA_CLASH);
-    mZoneTileBlocks[slotIndex].mUnk_0c = 1;
+    mZoneTileBlocks[slotIndex].mState = 1;
     mZoneTileBlocks[slotIndex].mImageShownFrames = 0;
-    mZoneTileBlocks[slotIndex].mUnk_0d = 0;
+    mZoneTileBlocks[slotIndex].mFrameIndex = 0;
 }
 
 const u8 gZoneTileBlockSecondRowCounts[9] = {7, 9, 8, 9, 8, 9, 8, 7, 6};
@@ -1160,20 +1160,21 @@ void MultiPieceZoneScene::func_ov129_020d0d88(s32 a) {}
 
 void MultiPieceZoneScene::AdvanceZoneTileBlockImage(s32 slotIndex) {
     mZoneTileBlocks[slotIndex].mImageShownFrames++;
-    if (mZoneTileBlocks[slotIndex].mImageShownFrames < gZoneTileBlockFrameCounts[mZoneTileBlocks[slotIndex].mUnk_0d]) {
+    if (mZoneTileBlocks[slotIndex].mImageShownFrames <
+        gZoneTileBlockFrameCounts[mZoneTileBlocks[slotIndex].mFrameIndex]) {
         return;
     }
     mZoneTileBlocks[slotIndex].mImageShownFrames = 0;
-    mZoneTileBlocks[slotIndex].mUnk_0d++;
+    mZoneTileBlocks[slotIndex].mFrameIndex++;
     WriteZoneTileBlock(slotIndex);
-    if (mZoneTileBlocks[slotIndex].mUnk_0d >= 8) {
+    if (mZoneTileBlocks[slotIndex].mFrameIndex >= 8) {
         mZoneTileBlocks[slotIndex].mImageShownFrames = 0;
-        mZoneTileBlocks[slotIndex].mUnk_0c = 0;
+        mZoneTileBlocks[slotIndex].mState = 0;
     }
 }
 
 void MultiPieceZoneScene::StopZoneTileBlockAndWrite(s32 slotIndex) {
-    mZoneTileBlocks[slotIndex].mUnk_0c = 0;
+    mZoneTileBlocks[slotIndex].mState = 0;
     WriteZoneTileBlock(slotIndex);
 }
 
@@ -1182,7 +1183,7 @@ void MultiPieceZoneScene::WriteZoneTileBlock(s32 slotIndex) {
     u16 tileIndex;
     s32 i;
     s32 j;
-    u8 secondStartRow = 9 - gZoneTileBlockSecondRowCounts[mZoneTileBlocks[slotIndex].mUnk_0d];
+    u8 secondStartRow = 9 - gZoneTileBlockSecondRowCounts[mZoneTileBlocks[slotIndex].mFrameIndex];
     tileIndex = 0;
     for (i = 0; i < 9; i++) {
         if (i == secondStartRow) {

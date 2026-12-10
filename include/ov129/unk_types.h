@@ -265,9 +265,9 @@ typedef struct MultiPlayer {
     /* 70 */ s32 mFollowerAmplitudeX[3];
     /* 7c */ s32 mFollowerAmplitudeY[3];
     /* 88 */ s32 mPlayingSoundId;
-    /* 8c */ u16 mUnk_8c;
-    /* 8e */ u16 mUnk_8e;
-    /* 90 */ u16 mUnk_90;
+    /* 8c */ u16 mImageShownFrames;
+    /* 8e */ u16 mInvulnerableTimer;
+    /* 90 */ u16 mCrashEndTimer;
     /* 92 */ u16 mFollowerBurstShownFrames[3];
     /* 98 */ u16 mFollowerMicHoldTimer[3];
     /* 9e */ u16 mFramesRemainingAtTop;
@@ -508,8 +508,8 @@ typedef struct Unk020d0b14 {
     /* 04 */ s32 mPosY;
     /* 08 */ u16 mImageShownFrames;
     /* 0a */ u8 pad_0a[0x2];
-    /* 0c */ u8 mUnk_0c;
-    /* 0d */ u8 mUnk_0d;
+    /* 0c */ u8 mIsActive;
+    /* 0d */ u8 mIsShown;
     /* 0e */ u8 mImageIndex;
     /* 0f */ u8 mPlayerSide;
 } Unk020d0b14;
@@ -519,8 +519,8 @@ typedef struct Unk020d0b14B {
     /* 04 */ s32 mPosY;
     /* 08 */ u16 mImageShownFrames;
     /* 0a */ u8 pad_0a[0x2];
-    /* 0c */ u8 mUnk_0c;
-    /* 0d */ u8 mUnk_0d;
+    /* 0c */ u8 mState;
+    /* 0d */ u8 mFrameIndex;
     /* 0e */ u8 pad_0e[0x2];
 } Unk020d0b14B;
 
