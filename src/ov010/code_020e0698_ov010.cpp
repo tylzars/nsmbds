@@ -209,7 +209,7 @@ BOOL Goomba::SetCurrentFunc(Unk02126428Fn newFunc, s32 funcArgument) {
         mCurrentFuncStep = 0;
         (this->*mCurrentFunc)(funcArgument);
     }
-    return 1;
+    return TRUE;
 }
 
 void Goomba::AdvanceCurrentFuncOrDefault(s32 funcArgument) {
@@ -223,22 +223,22 @@ BOOL Goomba::TrySetVelocityY(s32 velocityVertical) {
     if (mIsSetup != 0 && (s32) data_02088b94[2] > 0) {
         if (velocityVertical == 0x3000) {
             mVelocity.y = velocityVertical;
-            return 1;
+            return TRUE;
         }
         if ((mMainTileContact.mContactFlags & TILE_CONTACT_TOP_MASK) != 0) {
             mVelocity.y = velocityVertical;
             mStompReachIndex = 3;
-            return 1;
+            return TRUE;
         }
     }
-    return 0;
+    return FALSE;
 }
 
-void Goomba::StartPlayerStompJump(SlotPlayer *player, s32 b) {
+void Goomba::StartPlayerStompJump(SlotPlayer *player, s32 inputAmount) {
     s32 jumpSpeed;
 
-    jumpSpeed = b + player->mPowerRecord->mJumpSpeed;
-    if (b == 1) {
+    jumpSpeed = inputAmount + player->mPowerRecord->mJumpSpeed;
+    if (inputAmount == 1) {
         jumpSpeed = 0x1000;
     } else if (player->mPower == SLOT_PLAYER_STATE_POWER_TINY) {
         jumpSpeed = (s32) (((s64) jumpSpeed * 0xd00 + 0x800) >> 12);
@@ -263,24 +263,24 @@ void Goomba::StartPlayerStompJump(SlotPlayer *player, s32 b) {
 BOOL Goomba::TryClaimContactFromPlayer(Collider *collider, Collider *otherCollider) {
     ReactiveObject *other = (ReactiveObject *) otherCollider->mOwner;
     if (other->mGroup != 1) {
-        return 0;
+        return FALSE;
     }
     if (mIsSmall != 0 && ((SlotPlayer *) other)->mPower != SLOT_PLAYER_STATE_POWER_TINY) {
         if (otherCollider->mParams.mCategory == 1) {
             if (TryRecordContactFromPlayer(other) != 0) {
-                return 1;
+                return TRUE;
             }
         } else if (TryRequestPowerThreeContact(other) != 0) {
-            return 1;
+            return TRUE;
         }
     }
     return ReactiveObject::TryClaimContactFromPlayer(collider, otherCollider);
 }
 
 void Goomba::ResolveEnemyContact(Collider *collider, ReactiveObject *other) {
-    s32 v2 = mCollider.mHalfOverlapColumns[4];
-    u8 v1 = mFacing;
-    if ((v1 == 1 && v2 > 0) || (v1 == 0 && v2 < 0)) {
+    s32 halfOverlap = mCollider.mHalfOverlapColumns[4];
+    u8 facing = mFacing;
+    if ((facing == 1 && halfOverlap > 0) || (facing == 0 && halfOverlap < 0)) {
         if (mHasWings == 1) {
             if (func_ov010_020e0764_inline(&mCurrentFunc, func_ov010_021263dc_inline()) == 0) {
                 SetCurrentFunc(func_ov010_021263d4_inline(), 0);
@@ -297,11 +297,11 @@ void Goomba::ResolveContactWithPlayer(Collider *collider, ReactiveObject *other)
     if (func_ov010_020e0764_inline(&mCurrentFunc, func_ov010_021263ac_inline()) != 0) {
         return;
     }
-    s32 v1 = 0x480;
+    s32 stompJumpSpeed = 0x480;
     if (mIsSmall != 0 && mFallSlowed != 0 && ((SlotPlayer *) other)->mPower == SLOT_PLAYER_STATE_POWER_TINY) {
-        v1 = 1;
+        stompJumpSpeed = 1;
     }
-    s32 contactResult = this->ResolveStompContact(collider, v1, 1, 0);
+    s32 contactResult = this->ResolveStompContact(collider, stompJumpSpeed, 1, 0);
     if (contactResult != 0) {
         if (mHasWings == 1) {
             if (contactResult == 2) {
@@ -317,16 +317,16 @@ void Goomba::ResolveContactWithPlayer(Collider *collider, ReactiveObject *other)
                 return;
             }
             RequestStomp(other);
-            SlotPlayer *p = (SlotPlayer *) other;
-            if (p->mStompChainCount < SLOT_PLAYER_STATE_STOMP_CHAIN_COUNT_INCREMENT_LIMIT) {
-                p->mStompChainCount = p->mStompChainCount + 1;
+            SlotPlayer *slotPlayer = (SlotPlayer *) other;
+            if (slotPlayer->mStompChainCount < SLOT_PLAYER_STATE_STOMP_CHAIN_COUNT_INCREMENT_LIMIT) {
+                slotPlayer->mStompChainCount = slotPlayer->mStompChainCount + 1;
             }
-            p->mStompJumpKind = p->mStompJumpKind + 1;
-            p->mStompJumpKind = p->mStompJumpKind % 4;
-            if (p->mStompChainCount > SLOT_PLAYER_STATE_STOMP_CHAIN_COUNT_CLAMP) {
-                p->mStompChainCount = SLOT_PLAYER_STATE_STOMP_CHAIN_COUNT_CLAMP;
+            slotPlayer->mStompJumpKind = slotPlayer->mStompJumpKind + 1;
+            slotPlayer->mStompJumpKind = slotPlayer->mStompJumpKind % 4;
+            if (slotPlayer->mStompChainCount > SLOT_PLAYER_STATE_STOMP_CHAIN_COUNT_CLAMP) {
+                slotPlayer->mStompChainCount = SLOT_PLAYER_STATE_STOMP_CHAIN_COUNT_CLAMP;
             }
-            AddScoreAtOffsetUnlessTwoSlots(p->mStompChainCount, 0, 0x18000, p->mOwnerSlot);
+            AddScoreAtOffsetUnlessTwoSlots(slotPlayer->mStompChainCount, 0, 0x18000, slotPlayer->mOwnerSlot);
             return;
         }
         if (contactResult == 2) {
@@ -395,11 +395,11 @@ void Goomba::AdvanceStepsToLanding() {
         RefreshFallSlowdown(&mPos, -0x300);
         BOOL isClear;
         if ((contactBits & 0x1440) != 0) {
-            isClear = 0;
+            isClear = FALSE;
         } else if (contactBits != 0) {
-            isClear = 0;
+            isClear = FALSE;
         } else {
-            isClear = 1;
+            isClear = TRUE;
         }
         if (isClear != 0) {
             mStep = 3;
@@ -410,9 +410,9 @@ void Goomba::AdvanceStepsToLanding() {
     } else if (mStep == 2) {
         u32 contactBits = mMainTileContact.RefreshTopContactWithLine();
         RefreshFallSlowdown(&mPos, -0x300);
-        BOOL isClear = 0;
+        BOOL isClear = FALSE;
         if (contactBits == 0) {
-            isClear = 1;
+            isClear = TRUE;
         }
         if (isClear != 0) {
             mStep = 3;
@@ -429,21 +429,22 @@ void Goomba::AdvanceStepsToLanding() {
 }
 
 BOOL Goomba::AdvanceDrawIndex() {
-    if (mUnk_448 != 0) {
-        if (mUnk_44c != 0) {
-            mUnk_44c = mUnk_44c - 1;
+// Does not run in this build: the member tested here is only ever set to 0.
+    if (mIsClearingWings != 0) {
+        if (mClearWingsTimer != 0) {
+            mClearWingsTimer = mClearWingsTimer - 1;
         } else {
-            mUnk_44a = mUnk_44a + 1;
-            mUnk_44c = 4;
-            if (mUnk_44a >= 13) {
-                mUnk_448 = 0;
+            mClearWingsCount = mClearWingsCount + 1;
+            mClearWingsTimer = 4;
+            if (mClearWingsCount >= 13) {
+                mIsClearingWings = 0;
                 mSkipMove = 0;
                 mHasWings = 0;
             }
         }
         if (mHasWings != 0) {
             mDrawIndex = 13;
-            return 0;
+            return FALSE;
         }
     }
     if (mSequenceKind == 0) {
@@ -463,7 +464,7 @@ BOOL Goomba::AdvanceDrawIndex() {
             mSequenceIndex = mSequenceIndex + 1;
             if (mSequenceIndex >= 3) {
                 mSequenceIndex = 2;
-                return 1;
+                return TRUE;
             }
         }
         mDrawIndex = gSequenceImagesKindOne[mSequenceIndex];
@@ -477,7 +478,7 @@ BOOL Goomba::AdvanceDrawIndex() {
             }
             if (mSequenceIndex >= 3) {
                 mSequenceIndex = 2;
-                return 1;
+                return TRUE;
             }
         }
         mDrawIndex = gSequenceImagesKindTwo[mSequenceIndex];
@@ -511,12 +512,12 @@ BOOL Goomba::AdvanceDrawIndex() {
             }
             if (mSequenceIndex >= 3) {
                 mSequenceIndex = 2;
-                return 1;
+                return TRUE;
             }
         }
         mDrawIndex = gSequenceImagesKindFive[mSequenceIndex];
     }
-    return 0;
+    return FALSE;
 }
 
 BOOL Goomba::AdvanceDefeatedFlightState() {
@@ -526,10 +527,10 @@ BOOL Goomba::AdvanceDefeatedFlightState() {
     RefreshFallSlowdownAndAddRipple(-0x300);
     AdvanceDrawIndex();
     RequestEndIfOutOfBounds(0);
-    return 1;
+    return TRUE;
 }
 
-BOOL Goomba::AdvanceDefaultMove(s32 a) {
+BOOL Goomba::AdvanceDefaultMove(s32 funcArgument) {
     u8 direction = mFacing;
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
@@ -562,10 +563,10 @@ BOOL Goomba::AdvanceDefaultMove(s32 a) {
         AdvanceDrawIndex();
         TrySetVelocityY(0x2000);
     }
-    return 1;
+    return TRUE;
 }
 
-BOOL Goomba::AdvanceStopFlipSequence(s32 a) {
+BOOL Goomba::AdvanceStopFlipSequence(s32 funcArgument) {
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
         mVelocity.x = 0;
@@ -586,10 +587,10 @@ BOOL Goomba::AdvanceStopFlipSequence(s32 a) {
         }
         TrySetVelocityY(0x2000);
     }
-    return 1;
+    return TRUE;
 }
 
-BOOL Goomba::AdvanceRemoveAfterTimer(s32 a) {
+BOOL Goomba::AdvanceRemoveAfterTimer(s32 funcArgument) {
     if (mCurrentFuncStep == 0) {
         mSequenceKind = 1;
         mSequenceIndex = 0;
@@ -609,10 +610,10 @@ BOOL Goomba::AdvanceRemoveAfterTimer(s32 a) {
         }
         AdvanceDrawIndex();
     }
-    return 1;
+    return TRUE;
 }
 
-BOOL Goomba::AdvanceSpinFall(s32 a) {
+BOOL Goomba::AdvanceSpinFall(s32 funcArgument) {
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
         mVerticalAcceleration = -0x300;
@@ -632,10 +633,10 @@ BOOL Goomba::AdvanceSpinFall(s32 a) {
         }
         AdvanceDrawIndex();
     }
-    return 1;
+    return TRUE;
 }
 
-BOOL Goomba::AdvanceFallUntilGround(s32 a) {
+BOOL Goomba::AdvanceFallUntilGround(s32 funcArgument) {
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
         mVerticalAcceleration = -0x300;
@@ -654,10 +655,10 @@ BOOL Goomba::AdvanceFallUntilGround(s32 a) {
         RefreshFallSlowdownAndAddRipple(-0x300);
         AdvanceDrawIndex();
     }
-    return 1;
+    return TRUE;
 }
 
-BOOL Goomba::AdvanceFacingMove(s32 a) {
+BOOL Goomba::AdvanceFacingMove(s32 funcArgument) {
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
         mSequenceKind = 3;
@@ -708,10 +709,10 @@ BOOL Goomba::AdvanceFacingMove(s32 a) {
         RefreshFallSlowdownAndAddRipple(-0x300);
         AdvanceDrawIndex();
     }
-    return 1;
+    return TRUE;
 }
 
-BOOL Goomba::AdvanceReverseFlipSequence(s32 a) {
+BOOL Goomba::AdvanceReverseFlipSequence(s32 funcArgument) {
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
         mVelocity.x = -mVelocity.x;
@@ -734,7 +735,7 @@ BOOL Goomba::AdvanceReverseFlipSequence(s32 a) {
             SetCurrentFunc(func_ov010_02126314_inline(), 0);
         }
     }
-    return 1;
+    return TRUE;
 }
 
 BOOL Goomba::AdvanceToTarget(s32 funcArgument) {
@@ -787,7 +788,7 @@ BOOL Goomba::AdvanceToTarget(s32 funcArgument) {
             mCollider.mParams.mCategoryMask = mCollider.mParams.mCategoryMask | 0x10;
         }
     }
-    return 1;
+    return TRUE;
 }
 
 s32 Goomba::TryInitOnCreate() {
@@ -828,23 +829,23 @@ s32 Goomba::TryInitOnCreate() {
     mDrawIndex = 0;
     mHidden = 0;
     mSequenceFrames = 0;
-    mUnk_448 = 0;
+    mIsClearingWings = 0;
     mSkipMove = 0;
     mHasWings = 0;
     mSpinByFacing = 1;
     mIsSetup = 1;
     if (kind == 0x54) {
         mMainTileContact.SetBoundsFromObject(this, &gGoombaTopBounds, &gParagoombaUndersideBounds, &gGoombaSideBounds,
-                                             0);
+                                             NULL);
         mFacingFrames = 0;
         mGroundContactCount = 0;
         SetCurrentFunc(func_ov010_021262e4_inline(), 0);
         mHasWings = 1;
     } else {
         if (mIsSmall != 0) {
-            mMainTileContact.SetBoundsFromObject(this, &gSmallGoombaTopBounds, 0, &gSmallGoombaSideBounds, 0);
+            mMainTileContact.SetBoundsFromObject(this, &gSmallGoombaTopBounds, NULL, &gSmallGoombaSideBounds, NULL);
         } else {
-            mMainTileContact.SetBoundsFromObject(this, &gGoombaTopBounds, 0, &gGoombaSideBounds, 0);
+            mMainTileContact.SetBoundsFromObject(this, &gGoombaTopBounds, NULL, &gGoombaSideBounds, NULL);
         }
         if (mIsSmall != 0) {
             SetCurrentFunc(func_ov010_02126304_inline(), 0);
@@ -853,7 +854,7 @@ s32 Goomba::TryInitOnCreate() {
                 mFallingTopBounds.mFlags = 0xc0000000;
                 mFallingTopBounds.mFirst = 0;
                 mFallingTopBounds.mSecond = 0;
-                mMainTileContact.SetBoundsFromObject(this, &mFallingTopBounds, 0, &gGoombaSideBounds, 0);
+                mMainTileContact.SetBoundsFromObject(this, &mFallingTopBounds, NULL, &gGoombaSideBounds, NULL);
             }
             SetCurrentFunc(func_ov010_0212637c_inline(), 0);
         } else if ((initWord & 0xf) == 2) {
@@ -872,19 +873,19 @@ BOOL Goomba::AdvanceNormalState() {
         mUnk_43c = mUnk_43c - 1;
     }
     AdvanceCurrentFuncOrDefault(0);
-    BOOL v1 = gLinkSessionKind != 0;
-    if (v1) {
+    BOOL isLinkSession = gLinkSessionKind != 0;
+    if (isLinkSession) {
         Vector centerPos = ComputeVectorSum(mPos, mCenterOffset);
         if (IsSolidAtWrappedPosition(centerPos.x, centerPos.y)) {
             BurstAndRequestEnd();
-            return 1;
+            return TRUE;
         }
     }
     RequestEndIfOutOfBounds(0);
     if (mReflectTimer != 0) {
         mReflectTimer = mReflectTimer - 1;
     }
-    return 1;
+    return TRUE;
 }
 
 s32 Goomba::DrawObject() {
@@ -895,15 +896,15 @@ s32 Goomba::DrawObject() {
     if (mFacing != 0) {
         drawFlags = 1;
     }
-    u8 v4;
+    u8 extraDrawFlags;
     if (func_ov010_020e0764_inline(&mCurrentFunc, func_ov010_02126344_inline()) != 0 && mDefeated == 0) {
-        v4 = 0x20;
+        extraDrawFlags = 0x20;
     } else {
-        v4 = func_ov000_02098798(0);
+        extraDrawFlags = func_ov000_02098798(0);
     }
     s32 imageSetOffset;
     PlaneVector drawScale(0x1000, 0x1000);
-    drawFlags |= v4;
+    drawFlags |= extraDrawFlags;
     if (mIsSmall != 0) {
         drawScale.mX = 0x880;
         drawScale.mY = 0x880;
@@ -920,13 +921,13 @@ s32 Goomba::DrawObject() {
     AddMainOamEntriesScrolled(data_ov011_0212f2bc[mDrawIndex + imageSetOffset], position.x, position.y, drawFlags, 0, 3,
                               &drawScale, (u16) rotation.mAngleX, &rotationCenter, 0);
     if (data_02085a98 == 1) {
-        BOOL shifted = 0;
+        BOOL shifted = FALSE;
         if (position.x < 0x10000) {
             position.x = position.x + 0x100000;
-            shifted = 1;
+            shifted = TRUE;
         } else if (position.x > 0xf0000) {
             position.x = position.x - 0x100000;
-            shifted = 1;
+            shifted = TRUE;
         }
         if (shifted != 0) {
             AddMainOamEntriesScrolled(data_ov011_0212f2bc[mDrawIndex + imageSetOffset], position.x, position.y,

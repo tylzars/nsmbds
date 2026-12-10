@@ -13,14 +13,14 @@ struct ChainSegment {
 };
 
 extern PlaneVector gZeroTextureOffset;
-extern const u8 data_ov010_021225b8[2];
-extern const u8 data_ov010_021225bc[2];
-extern const u8 data_ov010_021225c0[2];
-extern const u8 data_ov010_021225c4[3][2];
-extern const u8 data_ov010_021225cc[3][2];
-extern const u8 data_ov010_021225d4[3][2][2];
-extern const u8 data_ov010_021225e0[3][2][2];
-extern const u8 data_ov010_021225ec[3][2][2];
+extern const u8 gSingleFirstKind0ParamIndices[2];
+extern const u8 gSingleLastKind0ParamIndices[2];
+extern const u8 gSingleMiddleParamIndices[2];
+extern const u8 gDoubleLastKind2ParamIndices[3][2];
+extern const u8 gDoubleFirstKind2ParamIndices[3][2];
+extern const u8 gDoubleLastKind0ParamIndices[3][2][2];
+extern const u8 gDoubleFirstKind0ParamIndices[3][2][2];
+extern const u8 gDoubleMiddleParamIndices[3][2][2];
 
 void LoadPartQuadBarFiles(void);
 void DrawSegmentChainAtPos(TextureParams *textureParams, Vector *pos, ChainSegment *segments, ChainSegment *segmentsEnd,

@@ -5,7 +5,7 @@
 struct ChainSegment;
 struct TextureParams;
 
-struct Unk020f73d8A {
+struct ChainPoint {
     s16 mX;
     s16 mY;
 };

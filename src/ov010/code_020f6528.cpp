@@ -18,15 +18,16 @@
 #include "code_01ff9010.h"
 #include "main/code_02006b64.h"
 
-const u8 data_ov010_021225c0[2] __attribute__((aligned(4))) = {0x15, 0x17};
-const u8 data_ov010_021225bc[2] __attribute__((aligned(4))) = {0x10, 0x14};
-const u8 data_ov010_021225b8[2] __attribute__((aligned(4))) = {0x16, 0x13};
-const u8 data_ov010_021225cc[3][2] __attribute__((aligned(4))) = {{0xd, 0xf}, {0x25, 0x27}, {0x35, 0x37}};
-const u8 data_ov010_021225c4[3][2] __attribute__((aligned(4))) = {{0xc, 0xe}, {0x24, 0x26}, {0x34, 0x36}};
-const u8 data_ov010_021225d4[3][2][2] = {
+const u8 gSingleMiddleParamIndices[2] __attribute__((aligned(4))) = {0x15, 0x17};
+const u8 gSingleLastKind0ParamIndices[2] __attribute__((aligned(4))) = {0x10, 0x14};
+const u8 gSingleFirstKind0ParamIndices[2] __attribute__((aligned(4))) = {0x16, 0x13};
+const u8 gDoubleFirstKind2ParamIndices[3][2] __attribute__((aligned(4))) = {{0xd, 0xf}, {0x25, 0x27}, {0x35, 0x37}};
+const u8 gDoubleLastKind2ParamIndices[3][2] __attribute__((aligned(4))) = {{0xc, 0xe}, {0x24, 0x26}, {0x34, 0x36}};
+const u8 gDoubleLastKind0ParamIndices[3][2][2] = {
     {{0, 1}, {0xa, 9}}, {{0x18, 0x19}, {0x22, 0x21}}, {{0x28, 0x29}, {0x32, 0x31}}};
-const u8 data_ov010_021225e0[3][2][2] = {{{3, 5}, {8, 7}}, {{0x1b, 0x1d}, {0x20, 0x1f}}, {{0x2b, 0x2d}, {0x30, 0x2f}}};
-const u8 data_ov010_021225ec[3][2][2] = {
+const u8 gDoubleFirstKind0ParamIndices[3][2][2] = {
+    {{3, 5}, {8, 7}}, {{0x1b, 0x1d}, {0x20, 0x1f}}, {{0x2b, 0x2d}, {0x30, 0x2f}}};
+const u8 gDoubleMiddleParamIndices[3][2][2] = {
     {{2, 4}, {0xb, 6}}, {{0x1a, 0x1c}, {0x23, 0x1e}}, {{0x2a, 0x2c}, {0x33, 0x2e}}};
 const u8 gPartQuadBarTextureSourceIndices[56] = {
     0,    1,    0xa,  0xb,  0xc,  0xd,  0xe,  0xf,  0x10, 0x11, 0x12, 0x13, 0x18, 0x19, 0x1a, 0x1b, 0x6c, 0x6d, 0x6e,
@@ -45,7 +46,7 @@ static inline s32 func_ov010_020f73d8_inline2(s32 a, s32 b) {
     return ((s64) a * b + 0x800) >> 12;
 }
 
-static inline void func_ov010_020f73d8_inline3(Unk020f73d8A *a, const Unk020f73d8C &b) {
+static inline void func_ov010_020f73d8_inline3(ChainPoint *a, const Unk020f73d8C &b) {
     a->mX = b.mX >> 5;
     a->mY = b.mY >> 5;
 }
@@ -115,12 +116,12 @@ BOOL SegmentChain::TryFindCarried() {
 
     limitX = gViewLeft[(s8) gCurrentSlot] + 0xa000;
     if (limitX > mPos.x) {
-        return 0;
+        return FALSE;
     }
     boundsEntry = mBounds.mAttachedContacts[0];
-    for (; boundsEntry != 0; boundsEntry = boundsEntry->mNextAttached[0]) {
+    for (; boundsEntry != NULL; boundsEntry = boundsEntry->mNextAttached[0]) {
         owner = boundsEntry->mOwner;
-        if (owner != 0) {
+        if (owner != NULL) {
             kindMatches = func_ov010_020f8200_inline(owner);
             if (kindMatches != 0) {
                 slot = boundsEntry->mOwnerSlot;
@@ -135,14 +136,14 @@ BOOL SegmentChain::TryFindCarried() {
                             }
                             mCarried = owner;
                             mCarriedSlot = slot;
-                            return 1;
+                            return TRUE;
                         }
                     }
                 }
             }
         }
     }
-    return 0;
+    return FALSE;
 }
 
 Vector gDrawScale(0x40000, 0x40000, 0x40000);
@@ -153,25 +154,25 @@ BOOL SegmentChain::AdvanceAngleToTarget() {
     s32 signedTarget = targetAngle << 16 >> 16;
     s16 distance = signedTarget - angle;
     if (distance == 0) {
-        return 1;
+        return TRUE;
     }
     if (distance < 0) {
         angle -= 0x100;
         distance = signedTarget - angle;
         if (distance >= 0) {
             mAngle = targetAngle;
-            return 1;
+            return TRUE;
         }
     } else {
         angle = angle + 0x100;
         distance = signedTarget - angle;
         if (distance <= 0) {
             mAngle = targetAngle;
-            return 1;
+            return TRUE;
         }
     }
     mAngle = angle;
-    return 0;
+    return FALSE;
 }
 
 void SegmentChain::UpdateTiltAngle() {
@@ -237,23 +238,23 @@ s32 SegmentChain::TryInitOnCreate() {
 
 BOOL SegmentChain::AdvanceNormalState() {
     mBounds.RefreshBounds();
-    return 1;
+    return TRUE;
 }
 
 s32 SegmentChain::DrawObject() {
     NNS_G3dGeFlushBuffer();
     G3_LoadMtx43(&data_02085b20);
-    Vector v1(mPos);
+    Vector drawPos(mPos);
     if (gZoom[gCurrentSlot] != 0x1000) {
-        v1.x += 0x1000;
-        v1.y -= 0x1000;
+        drawPos.x += 0x1000;
+        drawPos.y -= 0x1000;
     }
     if (data_ov000_020caca8[gCurrentSlot] != 0) {
-        v1.z = 0x140000;
+        drawPos.z = 0x140000;
     } else {
-        v1.z = 0;
+        drawPos.z = 0;
     }
-    DrawSegmentChainAtPos(mTextureParams, &v1, mSegments, (ChainSegment *) &mTargetAngle, mSquashAmount);
+    DrawSegmentChainAtPos(mTextureParams, &drawPos, mSegments, (ChainSegment *) &mTargetAngle, mSquashAmount);
     return 1;
 }
 
@@ -264,7 +265,7 @@ s32 SegmentChain::Release() {
 
 SegmentChain::~SegmentChain() {}
 
-s32 ComputeSegmentLengthSum(void *a, ChainSegment *segment, ChainSegment *segmentsEnd) {
+s32 ComputeSegmentLengthSum(void *unusedArgument, ChainSegment *segment, ChainSegment *segmentsEnd) {
     s32 total = 0;
     do {
         total += segment->mLength;
@@ -273,13 +274,13 @@ s32 ComputeSegmentLengthSum(void *a, ChainSegment *segment, ChainSegment *segmen
     return total;
 }
 
-void DrawQuadFromPoints(void *a, Unk020f7b4cA *firstPoint, Unk020f7b4cA *secondPoint, Unk020f7b4cA *fourthPoint,
-                        Unk020f7b4cA *thirdPoint, s32 f, s32 g, TextureParams *textureParams) {
+void DrawQuadFromPoints(void *unusedArgument, QuadPoint *firstPoint, QuadPoint *secondPoint, QuadPoint *fourthPoint,
+                        QuadPoint *thirdPoint, s32 remainingBefore, s32 remainingAfter, TextureParams *textureParams) {
     func_ov010_020f5d4c_inline(textureParams);
-    u16 firstV = (f << 8) >> 16;
+    u16 firstV = (remainingBefore << 8) >> 16;
     reg_G3_BEGIN_VTXS = 1;
     reg_G3_TEXCOORD = firstV << 16;
-    u16 secondV = (g << 8) >> 16;
+    u16 secondV = (remainingAfter << 8) >> 16;
     reg_G3_VTX_16 = firstPoint->mX | (firstPoint->mY << 16);
     reg_G3_VTX_16 = 0;
     reg_G3_TEXCOORD = (firstV << 16) | 0x100;
@@ -295,165 +296,179 @@ inline Vector::Vector() {}
 
 void DrawSegmentChain(TextureParams *textureParams, ChainSegment *segment, ChainSegment *segmentsEnd,
                       s32 squashAmount) {
-    Unk020f73d8A v1;
-    Unk020f73d8A v2;
-    Unk020f73d8A v3;
-    Unk020f73d8A v4;
-    Unk020f73d8A v5;
-    Unk020f73d8A v6;
-    Unk020f73d8A v7;
-    Unk020f73d8A v8;
-    Unk020f73d8A v9;
-    Unk020f73d8A v10;
-    Unk020f73d8A v11;
-    Unk020f73d8A v12;
-    s32 v13 = ComputeSegmentLengthSum(textureParams, segment, segmentsEnd);
-    s32 v14 = segment->mAngle;
-    s32 v15;
-    s32 v16 = 0;
-    s32 v17 = 0;
-    s32 v18 = segment->mLength;
+    ChainPoint centerPoint;
+    ChainPoint plusEdgePoint;
+    ChainPoint minusEdgePoint;
+    ChainPoint nextCenterPoint;
+    ChainPoint nextPlusEdgePoint;
+    ChainPoint nextMinusEdgePoint;
+    ChainPoint arcCenterPoint;
+    ChainPoint arcPlusEdgePoint;
+    ChainPoint arcMinusEdgePoint;
+    ChainPoint endCenterPoint;
+    ChainPoint endPlusEdgePoint;
+    ChainPoint endMinusEdgePoint;
+    s32 remainingLength = ComputeSegmentLengthSum(textureParams, segment, segmentsEnd);
+    s32 segmentAngle = segment->mAngle;
+    s32 nextRemainingLength;
+    s32 positionX = 0;
+    s32 positionY = 0;
+    s32 segmentLength = segment->mLength;
     segment++;
     {
-        Unk020f73d8C v38(data_02080304[(((u16) (v14 + 0x4000) >> 4) << 1) + 1],
-                         data_02080304[((u16) (v14 + 0x4000) >> 4) << 1]);
+        Unk020f73d8C v38(data_02080304[(((u16) (segmentAngle + 0x4000) >> 4) << 1) + 1],
+                         data_02080304[((u16) (segmentAngle + 0x4000) >> 4) << 1]);
         Unk020f73d8C v39(v38.mX << 4, v38.mY << 4);
-        func_ov010_020f73d8_inline3(&v2, v39);
+        func_ov010_020f73d8_inline3(&plusEdgePoint, v39);
     }
     {
-        Unk020f73d8C v38(data_02080304[(((u16) (v14 - 0x4000) >> 4) << 1) + 1],
-                         data_02080304[((u16) (v14 - 0x4000) >> 4) << 1]);
+        Unk020f73d8C v38(data_02080304[(((u16) (segmentAngle - 0x4000) >> 4) << 1) + 1],
+                         data_02080304[((u16) (segmentAngle - 0x4000) >> 4) << 1]);
         Unk020f73d8C v39(v38.mX << 4, v38.mY << 4);
-        func_ov010_020f73d8_inline3(&v3, v39);
+        func_ov010_020f73d8_inline3(&minusEdgePoint, v39);
     }
     {
-        Unk020f73d8C v38(v16, v17);
-        func_ov010_020f73d8_inline3(&v1, v38);
+        Unk020f73d8C v38(positionX, positionY);
+        func_ov010_020f73d8_inline3(&centerPoint, v38);
     }
-    u16 v19;
+    u16 nextSegmentAngle;
     do {
-        v15 = v13 - v18;
+        nextRemainingLength = remainingLength - segmentLength;
         {
-            Unk020f73d8C v38(func_ov010_020f73d8_inline2(data_02080304[((v14 >> 4) << 1) + 1], v18),
-                             func_ov010_020f73d8_inline2(data_02080304[(v14 >> 4) << 1], v18));
-            func_ov010_020f73d8_inline5(v38, v16, v17);
-            v16 = v38.mX;
-            v17 = v38.mY;
+            Unk020f73d8C v38(func_ov010_020f73d8_inline2(data_02080304[((segmentAngle >> 4) << 1) + 1], segmentLength),
+                             func_ov010_020f73d8_inline2(data_02080304[(segmentAngle >> 4) << 1], segmentLength));
+            func_ov010_020f73d8_inline5(v38, positionX, positionY);
+            positionX = v38.mX;
+            positionY = v38.mY;
         }
         {
-            Unk020f73d8C v38(v16, v17);
-            func_ov010_020f73d8_inline3(&v4, v38);
+            Unk020f73d8C v38(positionX, positionY);
+            func_ov010_020f73d8_inline3(&nextCenterPoint, v38);
         }
-        v19 = segment->mAngle;
-        u16 v20 = v14 + ((u32) (((u16) (v19 - v14) << 16) >> 1) >> 16);
+        nextSegmentAngle = segment->mAngle;
+        u16 midAngle = segmentAngle + ((u32) (((u16) (nextSegmentAngle - segmentAngle) << 16) >> 1) >> 16);
         {
-            Unk020f73d8C v38(data_02080304[(((u16) (v20 + 0x4000) >> 4) << 1) + 1],
-                             data_02080304[((u16) (v20 + 0x4000) >> 4) << 1]);
-            func_ov010_020f73d8_inline3(&v5,
-                                        func_ov010_020f73d8_inline5(func_ov010_020f73d8_inline6(v38, 4), v16, v17));
+            Unk020f73d8C v38(data_02080304[(((u16) (midAngle + 0x4000) >> 4) << 1) + 1],
+                             data_02080304[((u16) (midAngle + 0x4000) >> 4) << 1]);
+            func_ov010_020f73d8_inline3(
+                &nextPlusEdgePoint,
+                func_ov010_020f73d8_inline5(func_ov010_020f73d8_inline6(v38, 4), positionX, positionY));
         }
         {
-            Unk020f73d8C v38(data_02080304[(((u16) (v20 - 0x4000) >> 4) << 1) + 1],
-                             data_02080304[((u16) (v20 - 0x4000) >> 4) << 1]);
-            func_ov010_020f73d8_inline3(&v6,
-                                        func_ov010_020f73d8_inline5(func_ov010_020f73d8_inline6(v38, 4), v16, v17));
+            Unk020f73d8C v38(data_02080304[(((u16) (midAngle - 0x4000) >> 4) << 1) + 1],
+                             data_02080304[((u16) (midAngle - 0x4000) >> 4) << 1]);
+            func_ov010_020f73d8_inline3(
+                &nextMinusEdgePoint,
+                func_ov010_020f73d8_inline5(func_ov010_020f73d8_inline6(v38, 4), positionX, positionY));
         }
-        DrawQuadFromPoints(textureParams, (Unk020f7b4cA *) &v2, (Unk020f7b4cA *) &v1, (Unk020f7b4cA *) &v5,
-                           (Unk020f7b4cA *) &v4, v13, v15, textureParams);
-        DrawQuadFromPoints(textureParams, (Unk020f7b4cA *) &v1, (Unk020f7b4cA *) &v3, (Unk020f7b4cA *) &v4,
-                           (Unk020f7b4cA *) &v6, v13, v15, (textureParams + 2));
-        v1.mX = v4.mX;
-        v1.mY = v4.mY;
-        v2.mX = v5.mX;
-        v2.mY = v5.mY;
-        v3.mX = v6.mX;
-        v3.mY = v6.mY;
-        v13 = v15;
-        v14 = v19;
-        v18 = segment->mLength;
+        DrawQuadFromPoints(textureParams, (QuadPoint *) &plusEdgePoint, (QuadPoint *) &centerPoint,
+                           (QuadPoint *) &nextPlusEdgePoint, (QuadPoint *) &nextCenterPoint, remainingLength,
+                           nextRemainingLength, textureParams);
+        DrawQuadFromPoints(textureParams, (QuadPoint *) &centerPoint, (QuadPoint *) &minusEdgePoint,
+                           (QuadPoint *) &nextCenterPoint, (QuadPoint *) &nextMinusEdgePoint, remainingLength,
+                           nextRemainingLength, (textureParams + 2));
+        centerPoint.mX = nextCenterPoint.mX;
+        centerPoint.mY = nextCenterPoint.mY;
+        plusEdgePoint.mX = nextPlusEdgePoint.mX;
+        plusEdgePoint.mY = nextPlusEdgePoint.mY;
+        minusEdgePoint.mX = nextMinusEdgePoint.mX;
+        minusEdgePoint.mY = nextMinusEdgePoint.mY;
+        remainingLength = nextRemainingLength;
+        segmentAngle = nextSegmentAngle;
+        segmentLength = segment->mLength;
         segment++;
     } while (segment < segmentsEnd);
-    s32 v21 = v18 - squashAmount;
-    u16 v22 = 0x6000;
-    s32 v23 = 0;
-    s16 v24 = data_02080304[(v19 >> 4) << 1];
-    s16 v25 = data_02080304[((v19 >> 4) << 1) + 1];
-    s16 v26 = data_02080304[((u16) (v14 + 0x4000) >> 4) << 1];
-    s16 v27 = data_02080304[(((u16) (v14 + 0x4000) >> 4) << 1) + 1];
-    s16 v28 = data_02080304[((u16) (v14 - 0x4000) >> 4) << 1];
-    s16 v29 = data_02080304[(((u16) (v14 - 0x4000) >> 4) << 1) + 1];
-    Unk020f73d8B v30;
+    s32 arcLength = segmentLength - squashAmount;
+    u16 arcAngle = 0x6000;
+    s32 arcStepCount = 0;
+    s16 lastSine = data_02080304[(nextSegmentAngle >> 4) << 1];
+    s16 lastCosine = data_02080304[((nextSegmentAngle >> 4) << 1) + 1];
+    s16 plusSine = data_02080304[((u16) (segmentAngle + 0x4000) >> 4) << 1];
+    s16 plusCosine = data_02080304[(((u16) (segmentAngle + 0x4000) >> 4) << 1) + 1];
+    s16 minusSine = data_02080304[((u16) (segmentAngle - 0x4000) >> 4) << 1];
+    s16 minusCosine = data_02080304[(((u16) (segmentAngle - 0x4000) >> 4) << 1) + 1];
+    Unk020f73d8B arcPosition;
     do {
-        s32 v31 = data_02080304[(v22 >> 4) << 1];
-        s32 v32 = data_02080304[((v22 >> 4) << 1) + 1];
-        s32 v33;
+        s32 arcSine = data_02080304[(arcAngle >> 4) << 1];
+        s32 arcCosine = data_02080304[((arcAngle >> 4) << 1) + 1];
+        s32 arcDistance;
         {
-            Unk020f73d8C v40(func_ov010_020f73d8_inline1(v32, v21 >> 1), 0);
-            Unk020f73d8C v41(v21, 0);
+            Unk020f73d8C v40(func_ov010_020f73d8_inline1(arcCosine, arcLength >> 1), 0);
+            Unk020f73d8C v41(arcLength, 0);
             func_ov010_020f73d8_inline8(v40, func_ov010_020f73d8_inline7(v41, 1));
-            v33 = v40.mX;
+            arcDistance = v40.mX;
         }
-        s32 v34 = v15 - v33;
+        s32 arcRemainingLength = nextRemainingLength - arcDistance;
         {
-            Unk020f73d8C v38(func_ov010_020f73d8_inline1(v25, v33), func_ov010_020f73d8_inline1(v24, v33));
-            v30 = func_ov010_020f73d8_inline5(v38, v16, v17);
+            Unk020f73d8C v38(func_ov010_020f73d8_inline1(lastCosine, arcDistance),
+                             func_ov010_020f73d8_inline1(lastSine, arcDistance));
+            arcPosition = func_ov010_020f73d8_inline5(v38, positionX, positionY);
         }
         {
-            Unk020f73d8C v38(v30.mX, v30.mY);
-            func_ov010_020f73d8_inline3(&v7, v38);
+            Unk020f73d8C v38(arcPosition.mX, arcPosition.mY);
+            func_ov010_020f73d8_inline3(&arcCenterPoint, v38);
         }
-        s32 v35 = func_ov010_020f73d8_inline1(squashAmount, v31) + 0x10000;
-        {
-            Unk020f73d8C v38;
-            v38.mY = v26;
-            v38.mX = v27;
-            func_ov010_020f73d8_inline3(&v8, func_ov010_020f73d8_inline5(func_ov010_020f73d8_inline4(v38, v35), v30));
-        }
+        s32 edgeScale = func_ov010_020f73d8_inline1(squashAmount, arcSine) + 0x10000;
         {
             Unk020f73d8C v38;
-            v38.mY = v28;
-            v38.mX = v29;
-            func_ov010_020f73d8_inline3(&v9, func_ov010_020f73d8_inline5(func_ov010_020f73d8_inline4(v38, v35), v30));
+            v38.mY = plusSine;
+            v38.mX = plusCosine;
+            func_ov010_020f73d8_inline3(
+                &arcPlusEdgePoint,
+                func_ov010_020f73d8_inline5(func_ov010_020f73d8_inline4(v38, edgeScale), arcPosition));
         }
-        DrawQuadFromPoints(textureParams, (Unk020f7b4cA *) &v2, (Unk020f7b4cA *) &v1, (Unk020f7b4cA *) &v8,
-                           (Unk020f7b4cA *) &v7, v13, v34, textureParams);
-        DrawQuadFromPoints(textureParams, (Unk020f7b4cA *) &v1, (Unk020f7b4cA *) &v3, (Unk020f7b4cA *) &v7,
-                           (Unk020f7b4cA *) &v9, v13, v34, (textureParams + 2));
-        v1.mX = v7.mX;
-        v1.mY = v7.mY;
-        v2.mX = v8.mX;
-        v2.mY = v8.mY;
-        v3.mX = v9.mX;
-        v3.mY = v9.mY;
-        v22 = v22 - 0x2000;
-        v23++;
-        v13 = v34;
-    } while (v23 < 4);
-    Unk020f73d8B v36;
+        {
+            Unk020f73d8C v38;
+            v38.mY = minusSine;
+            v38.mX = minusCosine;
+            func_ov010_020f73d8_inline3(
+                &arcMinusEdgePoint,
+                func_ov010_020f73d8_inline5(func_ov010_020f73d8_inline4(v38, edgeScale), arcPosition));
+        }
+        DrawQuadFromPoints(textureParams, (QuadPoint *) &plusEdgePoint, (QuadPoint *) &centerPoint,
+                           (QuadPoint *) &arcPlusEdgePoint, (QuadPoint *) &arcCenterPoint, remainingLength,
+                           arcRemainingLength, textureParams);
+        DrawQuadFromPoints(textureParams, (QuadPoint *) &centerPoint, (QuadPoint *) &minusEdgePoint,
+                           (QuadPoint *) &arcCenterPoint, (QuadPoint *) &arcMinusEdgePoint, remainingLength,
+                           arcRemainingLength, (textureParams + 2));
+        centerPoint.mX = arcCenterPoint.mX;
+        centerPoint.mY = arcCenterPoint.mY;
+        plusEdgePoint.mX = arcPlusEdgePoint.mX;
+        plusEdgePoint.mY = arcPlusEdgePoint.mY;
+        minusEdgePoint.mX = arcMinusEdgePoint.mX;
+        minusEdgePoint.mY = arcMinusEdgePoint.mY;
+        arcAngle = arcAngle - 0x2000;
+        arcStepCount++;
+        remainingLength = arcRemainingLength;
+    } while (arcStepCount < 4);
+    Unk020f73d8B endPosition;
     {
-        Unk020f73d8C v39((s64) v25, (s64) v24);
+        Unk020f73d8C v39((s64) lastCosine, (s64) lastSine);
         Unk020f73d8C v38;
-        func_ov010_020f73d8_inline5(func_ov010_020f73d8_inline11(v38, v39, 0x10000), v30);
-        v36 = v38;
+        func_ov010_020f73d8_inline5(func_ov010_020f73d8_inline11(v38, v39, 0x10000), arcPosition);
+        endPosition = v38;
     }
     {
-        Unk020f73d8C v38(v36.mX, v36.mY);
-        func_ov010_020f73d8_inline3(&v10, v38);
+        Unk020f73d8C v38(endPosition.mX, endPosition.mY);
+        func_ov010_020f73d8_inline3(&endCenterPoint, v38);
     }
     {
-        Unk020f73d8C v38(data_02080304[(((u16) (v19 + 0x4000) >> 4) << 1) + 1],
-                         data_02080304[((u16) (v19 + 0x4000) >> 4) << 1]);
-        func_ov010_020f73d8_inline3(&v11, func_ov010_020f73d8_inline5(func_ov010_020f73d8_inline6(v38, 4), v36));
+        Unk020f73d8C v38(data_02080304[(((u16) (nextSegmentAngle + 0x4000) >> 4) << 1) + 1],
+                         data_02080304[((u16) (nextSegmentAngle + 0x4000) >> 4) << 1]);
+        func_ov010_020f73d8_inline3(&endPlusEdgePoint,
+                                    func_ov010_020f73d8_inline5(func_ov010_020f73d8_inline6(v38, 4), endPosition));
     }
     {
-        Unk020f73d8C v38(data_02080304[(((u16) (v19 - 0x4000) >> 4) << 1) + 1],
-                         data_02080304[((u16) (v19 - 0x4000) >> 4) << 1]);
-        func_ov010_020f73d8_inline3(&v12, func_ov010_020f73d8_inline5(func_ov010_020f73d8_inline6(v38, 4), v36));
+        Unk020f73d8C v38(data_02080304[(((u16) (nextSegmentAngle - 0x4000) >> 4) << 1) + 1],
+                         data_02080304[((u16) (nextSegmentAngle - 0x4000) >> 4) << 1]);
+        func_ov010_020f73d8_inline3(&endMinusEdgePoint,
+                                    func_ov010_020f73d8_inline5(func_ov010_020f73d8_inline6(v38, 4), endPosition));
     }
-    DrawQuadFromPoints(textureParams, (Unk020f7b4cA *) &v2, (Unk020f7b4cA *) &v1, (Unk020f7b4cA *) &v11,
-                       (Unk020f7b4cA *) &v10, 0x10000, 0, (textureParams + 1));
-    DrawQuadFromPoints(textureParams, (Unk020f7b4cA *) &v1, (Unk020f7b4cA *) &v3, (Unk020f7b4cA *) &v10,
-                       (Unk020f7b4cA *) &v12, 0x10000, 0, (textureParams + 3));
+    DrawQuadFromPoints(textureParams, (QuadPoint *) &plusEdgePoint, (QuadPoint *) &centerPoint,
+                       (QuadPoint *) &endPlusEdgePoint, (QuadPoint *) &endCenterPoint, 0x10000, 0, (textureParams + 1));
+    DrawQuadFromPoints(textureParams, (QuadPoint *) &centerPoint, (QuadPoint *) &minusEdgePoint,
+                       (QuadPoint *) &endCenterPoint, (QuadPoint *) &endMinusEdgePoint, 0x10000, 0,
+                       (textureParams + 3));
 }
 
 void DrawSegmentChainAtPos(TextureParams *textureParams, Vector *pos, ChainSegment *segments, ChainSegment *segmentsEnd,
@@ -481,47 +496,47 @@ void PartQuadBar::SetupPartTextureParams(u32 setIndex, u32 singleBit, u32 horizo
     TextureParams **partCursor = mPartTextureParams;
     if (firstPartKind == 0) {
         if (singleBit != 0) {
-            *partCursor++ = &mTextureParams[data_ov010_021225b8[horizontalBit]];
+            *partCursor++ = &mTextureParams[gSingleFirstKind0ParamIndices[horizontalBit]];
         } else {
-            *partCursor++ = &mTextureParams[data_ov010_021225e0[setIndex][horizontalBit][0]];
+            *partCursor++ = &mTextureParams[gDoubleFirstKind0ParamIndices[setIndex][horizontalBit][0]];
             TextureParams *v2 = mTextureParams;
-            v2 += data_ov010_021225e0[setIndex][horizontalBit][1];
+            v2 += gDoubleFirstKind0ParamIndices[setIndex][horizontalBit][1];
             *partCursor++ = v2;
         }
     } else if (firstPartKind == 2) {
         if (singleBit != 0) {
             *partCursor++ = &mTextureParams[0x12];
         } else {
-            *partCursor++ = &mTextureParams[data_ov010_021225cc[setIndex][0]];
+            *partCursor++ = &mTextureParams[gDoubleFirstKind2ParamIndices[setIndex][0]];
             TextureParams *v2 = mTextureParams;
-            v2 += data_ov010_021225cc[setIndex][1];
+            v2 += gDoubleFirstKind2ParamIndices[setIndex][1];
             *partCursor++ = v2;
         }
     }
     if (singleBit != 0) {
-        *partCursor++ = &mTextureParams[data_ov010_021225c0[horizontalBit]];
+        *partCursor++ = &mTextureParams[gSingleMiddleParamIndices[horizontalBit]];
     } else {
-        *partCursor++ = &mTextureParams[data_ov010_021225ec[setIndex][horizontalBit][0]];
+        *partCursor++ = &mTextureParams[gDoubleMiddleParamIndices[setIndex][horizontalBit][0]];
         TextureParams *v2 = mTextureParams;
-        v2 += data_ov010_021225ec[setIndex][horizontalBit][1];
+        v2 += gDoubleMiddleParamIndices[setIndex][horizontalBit][1];
         *partCursor++ = v2;
     }
     if (lastPartKind == 0) {
         if (singleBit != 0) {
-            *partCursor++ = &mTextureParams[data_ov010_021225bc[horizontalBit]];
+            *partCursor++ = &mTextureParams[gSingleLastKind0ParamIndices[horizontalBit]];
         } else {
-            *partCursor++ = &mTextureParams[data_ov010_021225d4[setIndex][horizontalBit][0]];
+            *partCursor++ = &mTextureParams[gDoubleLastKind0ParamIndices[setIndex][horizontalBit][0]];
             TextureParams *v2 = mTextureParams;
-            v2 += data_ov010_021225d4[setIndex][horizontalBit][1];
+            v2 += gDoubleLastKind0ParamIndices[setIndex][horizontalBit][1];
             *partCursor++ = v2;
         }
     } else if (lastPartKind == 2) {
         if (singleBit != 0) {
             *partCursor++ = &mTextureParams[0x11];
         } else {
-            *partCursor++ = &mTextureParams[data_ov010_021225c4[setIndex][0]];
+            *partCursor++ = &mTextureParams[gDoubleLastKind2ParamIndices[setIndex][0]];
             TextureParams *v2 = mTextureParams;
-            v2 += data_ov010_021225c4[setIndex][1];
+            v2 += gDoubleLastKind2ParamIndices[setIndex][1];
             *partCursor++ = v2;
         }
     }
@@ -531,25 +546,25 @@ void PartQuadBar::SetupPartTextureParams(u32 setIndex, u32 singleBit, u32 horizo
 void PartQuadBar::DrawTexturedQuad(PlaneVector *pos, TextureParams *textureParams, s32 centerWidth, s32 centerHeight,
                                    PlaneVector *textureOffset) {
     SetTexImageParamAndPlttBase(textureParams);
-    s32 v1 = pos->mX;
-    s32 v2 = pos->mY;
-    s32 v4 = (s16) (v1 >> 6);
-    s32 v3 = (s16) (v2 >> 6);
+    s32 posX = pos->mX;
+    s32 posY = pos->mY;
+    s32 startX = (s16) (posX >> 6);
+    s32 startY = (s16) (posY >> 6);
     reg_G3_BEGIN_VTXS = 1;
-    s32 v7 = (s16) (v2 - centerHeight >> 6);
-    s32 v8 = (s16) (v1 + centerWidth >> 6);
+    s32 endY = (s16) (posY - centerHeight >> 6);
+    s32 endX = (s16) (posX + centerWidth >> 6);
     reg_G3_TEXCOORD = (u16) ((s16) (textureOffset->mX >> 8)) | (u16) ((s16) (textureOffset->mY >> 8)) << 16;
-    reg_G3_VTX_16 = (u16) v4 | (u16) v3 << 16;
+    reg_G3_VTX_16 = (u16) startX | (u16) startY << 16;
     reg_G3_VTX_16 = 0;
     reg_G3_TEXCOORD = (u16) ((s16) (textureOffset->mX >> 8)) | (u16) ((s16) (textureOffset->mY + centerHeight >> 8))
                                                                    << 16;
-    reg_G3_VTX_XY = (u16) v4 | (u16) v7 << 16;
+    reg_G3_VTX_XY = (u16) startX | (u16) endY << 16;
     reg_G3_TEXCOORD = (u16) ((s16) (textureOffset->mX + centerWidth >> 8)) |
                       (u16) ((s16) (textureOffset->mY + centerHeight >> 8)) << 16;
-    reg_G3_VTX_XY = (u16) v8 | (u16) v7 << 16;
+    reg_G3_VTX_XY = (u16) endX | (u16) endY << 16;
     reg_G3_TEXCOORD = (u16) ((s16) (textureOffset->mX + centerWidth >> 8)) | (u16) ((s16) (textureOffset->mY >> 8))
                                                                                  << 16;
-    reg_G3_VTX_XY = (u16) v8 | (u16) v3 << 16;
+    reg_G3_VTX_XY = (u16) endX | (u16) startY << 16;
     reg_G3_END_VTXS = 0;
 }
 
@@ -559,32 +574,32 @@ void PartQuadBar::DrawSingleVertical(Vector *pos, u16 angle) {
         return;
     }
     SetTranslateScaleRotZAndAttr(*pos, &gDrawScale, angle);
-    PlaneVector v2(-0x8000, remaining >> 1);
-    TextureParams **v3 = mPartTextureParams;
+    PlaneVector drawPos(-0x8000, remaining >> 1);
+    TextureParams **partCursor = mPartTextureParams;
     s32 partLength;
     if (mFirstPartKind != 1) {
         partLength = 0x10000;
         if (remaining < 0x10000) {
             partLength = remaining;
         }
-        DrawTexturedQuad(&v2, *v3++, 0x10000, partLength, &gZeroTextureOffset);
+        DrawTexturedQuad(&drawPos, *partCursor++, 0x10000, partLength, &gZeroTextureOffset);
         remaining -= partLength;
         if (remaining <= 0) {
             return;
         }
-        v2.mY -= partLength;
+        drawPos.mY -= partLength;
     }
     partLength = remaining;
     if (mLastPartKind != 1) {
         partLength = remaining - 0x10000;
     }
-    DrawTexturedQuad(&v2, *v3, 0x10000, partLength, &gZeroTextureOffset);
+    DrawTexturedQuad(&drawPos, *partCursor, 0x10000, partLength, &gZeroTextureOffset);
     s32 lastPartLength = remaining - partLength;
     if (lastPartLength <= 0) {
         return;
     }
-    v2.mY -= partLength;
-    DrawTexturedQuad(&v2, v3[1], 0x10000, lastPartLength, &gZeroTextureOffset);
+    drawPos.mY -= partLength;
+    DrawTexturedQuad(&drawPos, partCursor[1], 0x10000, lastPartLength, &gZeroTextureOffset);
 }
 
 void PartQuadBar::DrawSingleHorizontal(Vector *pos, u16 angle) {
@@ -593,32 +608,32 @@ void PartQuadBar::DrawSingleHorizontal(Vector *pos, u16 angle) {
         return;
     }
     SetTranslateScaleRotZAndAttr(*pos, &gDrawScale, angle);
-    PlaneVector v2(-remaining >> 1, 0x8000);
-    TextureParams **v3 = mPartTextureParams;
+    PlaneVector drawPos(-remaining >> 1, 0x8000);
+    TextureParams **partCursor = mPartTextureParams;
     s32 partLength;
     if (mFirstPartKind != 1) {
         partLength = 0x10000;
         if (remaining < 0x10000) {
             partLength = remaining;
         }
-        DrawTexturedQuad(&v2, *v3++, partLength, 0x10000, &gZeroTextureOffset);
+        DrawTexturedQuad(&drawPos, *partCursor++, partLength, 0x10000, &gZeroTextureOffset);
         remaining -= partLength;
         if (remaining <= 0) {
             return;
         }
-        v2.mX += partLength;
+        drawPos.mX += partLength;
     }
     partLength = remaining;
     if (mLastPartKind != 1) {
         partLength = remaining - 0x10000;
     }
-    DrawTexturedQuad(&v2, *v3, partLength, 0x10000, &gZeroTextureOffset);
+    DrawTexturedQuad(&drawPos, *partCursor, partLength, 0x10000, &gZeroTextureOffset);
     s32 lastPartLength = remaining - partLength;
     if (lastPartLength <= 0) {
         return;
     }
-    v2.mX += partLength;
-    DrawTexturedQuad(&v2, v3[1], lastPartLength, 0x10000, &gZeroTextureOffset);
+    drawPos.mX += partLength;
+    DrawTexturedQuad(&drawPos, partCursor[1], lastPartLength, 0x10000, &gZeroTextureOffset);
 }
 
 void PartQuadBar::DrawDoubleVertical(Vector *pos, u16 angle) {
@@ -627,38 +642,38 @@ void PartQuadBar::DrawDoubleVertical(Vector *pos, u16 angle) {
         return;
     }
     SetTranslateScaleRotZAndAttr(*pos, &gDrawScale, angle);
-    PlaneVector v2(-0x10000, remaining >> 1);
-    PlaneVector v3(0, remaining >> 1);
-    TextureParams **v4 = mPartTextureParams;
+    PlaneVector firstColumnPos(-0x10000, remaining >> 1);
+    PlaneVector secondColumnPos(0, remaining >> 1);
+    TextureParams **partCursor = mPartTextureParams;
     s32 partLength;
     if (mFirstPartKind != 1) {
         partLength = 0x10000;
         if (remaining < 0x10000) {
             partLength = remaining;
         }
-        DrawTexturedQuad(&v2, *v4++, 0x10000, partLength, &gZeroTextureOffset);
-        DrawTexturedQuad(&v3, *v4++, 0x10000, partLength, &gZeroTextureOffset);
+        DrawTexturedQuad(&firstColumnPos, *partCursor++, 0x10000, partLength, &gZeroTextureOffset);
+        DrawTexturedQuad(&secondColumnPos, *partCursor++, 0x10000, partLength, &gZeroTextureOffset);
         remaining -= partLength;
         if (remaining <= 0) {
             return;
         }
-        v2.mY -= partLength;
-        v3.mY -= partLength;
+        firstColumnPos.mY -= partLength;
+        secondColumnPos.mY -= partLength;
     }
     partLength = remaining;
     if (mLastPartKind != 1) {
         partLength = remaining - 0x10000;
     }
-    DrawTexturedQuad(&v2, v4[0], 0x10000, partLength, &gZeroTextureOffset);
-    DrawTexturedQuad(&v3, v4[1], 0x10000, partLength, &gZeroTextureOffset);
+    DrawTexturedQuad(&firstColumnPos, partCursor[0], 0x10000, partLength, &gZeroTextureOffset);
+    DrawTexturedQuad(&secondColumnPos, partCursor[1], 0x10000, partLength, &gZeroTextureOffset);
     remaining -= partLength;
     if (remaining <= 0) {
         return;
     }
-    v2.mY -= partLength;
-    v3.mY -= partLength;
-    DrawTexturedQuad(&v2, v4[2], 0x10000, remaining, &gZeroTextureOffset);
-    DrawTexturedQuad(&v3, v4[3], 0x10000, remaining, &gZeroTextureOffset);
+    firstColumnPos.mY -= partLength;
+    secondColumnPos.mY -= partLength;
+    DrawTexturedQuad(&firstColumnPos, partCursor[2], 0x10000, remaining, &gZeroTextureOffset);
+    DrawTexturedQuad(&secondColumnPos, partCursor[3], 0x10000, remaining, &gZeroTextureOffset);
 }
 
 void PartQuadBar::DrawDoubleHorizontal(Vector *pos, u16 angle) {
@@ -668,77 +683,78 @@ void PartQuadBar::DrawDoubleHorizontal(Vector *pos, u16 angle) {
     }
     SetTranslateScaleRotZAndAttr(*pos, &gDrawScale, angle);
     if (mReversed != 0) {
-        TextureParams **v2 = mPartTextureParamsEnd;
-        PlaneVector v3(remaining >> 1, 0x10000);
-        PlaneVector v4(remaining >> 1, 0);
-        s32 v5;
+        TextureParams **reverseCursor = mPartTextureParamsEnd;
+        PlaneVector reverseHighYPos(remaining >> 1, 0x10000);
+        PlaneVector reverseLowYPos(remaining >> 1, 0);
+        s32 reversePartLength;
         if (mLastPartKind != 1) {
-            v5 = 0x10000;
+            reversePartLength = 0x10000;
             if (remaining < 0x10000) {
-                v5 = remaining;
+                reversePartLength = remaining;
             }
             {
-                v3.mX -= v5;
-                v4.mX -= v5;
-                PlaneVector v6(0x10000 - v5, 0);
-                DrawTexturedQuad(&v4, v2[-1], v5, 0x10000, &v6);
-                v2 -= 2;
-                DrawTexturedQuad(&v3, *v2, v5, 0x10000, &v6);
-                remaining -= v5;
+                reverseHighYPos.mX -= reversePartLength;
+                reverseLowYPos.mX -= reversePartLength;
+                PlaneVector reverseLastPartOffset(0x10000 - reversePartLength, 0);
+                DrawTexturedQuad(&reverseLowYPos, reverseCursor[-1], reversePartLength, 0x10000,
+                                 &reverseLastPartOffset);
+                reverseCursor -= 2;
+                DrawTexturedQuad(&reverseHighYPos, *reverseCursor, reversePartLength, 0x10000, &reverseLastPartOffset);
+                remaining -= reversePartLength;
             }
             if (remaining <= 0) {
                 return;
             }
         }
-        v5 = remaining;
+        reversePartLength = remaining;
         if (mFirstPartKind != 1) {
-            v5 = remaining - 0x10000;
+            reversePartLength = remaining - 0x10000;
         }
-        v3.mX -= v5;
-        v4.mX -= v5;
-        DrawTexturedQuad(&v4, v2[-1], v5, 0x10000, &gZeroTextureOffset);
-        DrawTexturedQuad(&v3, v2[-2], v5, 0x10000, &gZeroTextureOffset);
-        remaining -= v5;
+        reverseHighYPos.mX -= reversePartLength;
+        reverseLowYPos.mX -= reversePartLength;
+        DrawTexturedQuad(&reverseLowYPos, reverseCursor[-1], reversePartLength, 0x10000, &gZeroTextureOffset);
+        DrawTexturedQuad(&reverseHighYPos, reverseCursor[-2], reversePartLength, 0x10000, &gZeroTextureOffset);
+        remaining -= reversePartLength;
         if (remaining <= 0) {
             return;
         }
-        v3.mX -= remaining;
-        v4.mX -= remaining;
-        PlaneVector v7(0x10000 - remaining, 0);
-        DrawTexturedQuad(&v4, v2[-3], remaining, 0x10000, &v7);
-        DrawTexturedQuad(&v3, v2[-4], remaining, 0x10000, &v7);
+        reverseHighYPos.mX -= remaining;
+        reverseLowYPos.mX -= remaining;
+        PlaneVector reverseFirstPartOffset(0x10000 - remaining, 0);
+        DrawTexturedQuad(&reverseLowYPos, reverseCursor[-3], remaining, 0x10000, &reverseFirstPartOffset);
+        DrawTexturedQuad(&reverseHighYPos, reverseCursor[-4], remaining, 0x10000, &reverseFirstPartOffset);
     } else {
-        PlaneVector v8(-remaining >> 1, 0x10000);
-        PlaneVector v9(-remaining >> 1, 0);
-        TextureParams **v10 = mPartTextureParams;
-        s32 v11 = 0x10000;
+        PlaneVector forwardHighYPos(-remaining >> 1, 0x10000);
+        PlaneVector forwardLowYPos(-remaining >> 1, 0);
+        TextureParams **forwardCursor = mPartTextureParams;
+        s32 forwardPartLength = 0x10000;
         if (mFirstPartKind != 1) {
             if (remaining < 0x10000) {
-                v11 = remaining;
+                forwardPartLength = remaining;
             }
-            DrawTexturedQuad(&v8, *v10++, v11, 0x10000, &gZeroTextureOffset);
-            DrawTexturedQuad(&v9, *v10++, v11, 0x10000, &gZeroTextureOffset);
-            remaining -= v11;
+            DrawTexturedQuad(&forwardHighYPos, *forwardCursor++, forwardPartLength, 0x10000, &gZeroTextureOffset);
+            DrawTexturedQuad(&forwardLowYPos, *forwardCursor++, forwardPartLength, 0x10000, &gZeroTextureOffset);
+            remaining -= forwardPartLength;
             if (remaining <= 0) {
                 return;
             }
-            v8.mX += v11;
-            v9.mX += v11;
+            forwardHighYPos.mX += forwardPartLength;
+            forwardLowYPos.mX += forwardPartLength;
         }
-        v11 = remaining;
+        forwardPartLength = remaining;
         if (mLastPartKind != 1) {
-            v11 = remaining - 0x10000;
+            forwardPartLength = remaining - 0x10000;
         }
-        DrawTexturedQuad(&v8, v10[0], v11, 0x10000, &gZeroTextureOffset);
-        DrawTexturedQuad(&v9, v10[1], v11, 0x10000, &gZeroTextureOffset);
-        remaining -= v11;
+        DrawTexturedQuad(&forwardHighYPos, forwardCursor[0], forwardPartLength, 0x10000, &gZeroTextureOffset);
+        DrawTexturedQuad(&forwardLowYPos, forwardCursor[1], forwardPartLength, 0x10000, &gZeroTextureOffset);
+        remaining -= forwardPartLength;
         if (remaining <= 0) {
             return;
         }
-        v8.mX += v11;
-        v9.mX += v11;
-        DrawTexturedQuad(&v8, v10[2], remaining, 0x10000, &gZeroTextureOffset);
-        DrawTexturedQuad(&v9, v10[3], remaining, 0x10000, &gZeroTextureOffset);
+        forwardHighYPos.mX += forwardPartLength;
+        forwardLowYPos.mX += forwardPartLength;
+        DrawTexturedQuad(&forwardHighYPos, forwardCursor[2], remaining, 0x10000, &gZeroTextureOffset);
+        DrawTexturedQuad(&forwardLowYPos, forwardCursor[3], remaining, 0x10000, &gZeroTextureOffset);
     }
 }
 
@@ -765,17 +781,17 @@ BOOL TryFillPartQuadBarTextureParams(TextureParams *textureParams) {
             row = &gTextureSourceTable[*indexCursor];
             texture = NNS_G3dGetTex(FindSlotFileData(row->mFileId));
             if (TryReadTextureImageParam(texture, row->mTextureIndex, &textureParams->mTexImageParam) == 0) {
-                return 0;
+                return FALSE;
             }
             if (TryReadTexturePaletteBase(texture, 0, &textureParams->mTexPlttBase) == 0) {
-                return 0;
+                return FALSE;
             }
             textureParams->mTexPlttBase = textureParams->mTexPlttBase + row->mPlttBaseOffset;
         }
         indexCursor++;
         textureParams++;
     } while (indexCursor < data_ov010_02122630);
-    return 1;
+    return TRUE;
 }
 
 static inline const Unk020f6528Fn &DrawSingleHorizontalPtr() {

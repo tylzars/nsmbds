@@ -10,7 +10,7 @@
 
 struct TextureParams;
 
-struct Unk020f7b4cA {
+struct QuadPoint {
     /* 00 */ u16 mX;
     /* 02 */ u16 mY;
 };
@@ -77,8 +77,8 @@ public:
     virtual BOOL AdvanceNormalState();
 };
 
-void DrawQuadFromPoints(void *a, Unk020f7b4cA *firstPoint, Unk020f7b4cA *secondPoint, Unk020f7b4cA *fourthPoint,
-                        Unk020f7b4cA *thirdPoint, s32 f, s32 g, TextureParams *textureParams);
-s32 ComputeSegmentLengthSum(void *a, ChainSegment *segment, ChainSegment *segmentsEnd);
+void DrawQuadFromPoints(void *unusedArgument, QuadPoint *firstPoint, QuadPoint *secondPoint, QuadPoint *fourthPoint,
+                        QuadPoint *thirdPoint, s32 remainingBefore, s32 remainingAfter, TextureParams *textureParams);
+s32 ComputeSegmentLengthSum(void *unusedArgument, ChainSegment *segment, ChainSegment *segmentsEnd);
 void LoadIDokanNsbtx(void);
 BOOL func_ov010_020f833c(void);

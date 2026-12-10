@@ -63,9 +63,9 @@ public:
     /* 442 */ u16 mSequenceIndex;
     /* 444 */ u16 mDrawIndex;
     /* 446 */ u16 mSequenceFrames;
-    /* 448 */ u16 mUnk_448;
-    /* 44a */ u16 mUnk_44a;
-    /* 44c */ u16 mUnk_44c;
+    /* 448 */ u16 mIsClearingWings;
+    /* 44a */ u16 mClearWingsCount;
+    /* 44c */ u16 mClearWingsTimer;
     /* 44e */ u16 mFacingFrames;
     /* 450 */ u16 mGroundContactCount;
     /* 452 */ u16 mIsSmall;
