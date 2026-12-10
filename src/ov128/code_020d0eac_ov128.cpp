@@ -18,6 +18,7 @@
 #include "ov130/code_021251b0_ov130.h"
 #include "ov128/code_020d4838_ov128.h"
 #include "main/unk_types.h"
+#include "ov128/code_02100cf4_ov128.h"
 
 s32 gInitialTargetAmount = 10;
 s32 gChainCount = 3;

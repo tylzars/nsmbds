@@ -19,6 +19,7 @@
 #include "code_02063894.h"
 #include "code_02066e64.h"
 #include "code_02067258.h"
+#include "ov128/code_02100cf4_ov128.h"
 
 const s32 gSeekRowExtent[6] = {0x10, 0x10, 0x10, 0x18, 0x18, 0x18};
 const s32 gIntoBinRowY[6] = {-0xa8, -0x6c, -0x30, 0x30, 0x70, 0xb0};

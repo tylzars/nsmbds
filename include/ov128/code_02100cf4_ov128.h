@@ -25,3 +25,4 @@ extern OamSourceEntry data_ov128_02100d8c[2];
 extern OamSourceEntry data_ov128_02100d9c[3];
 extern OamSourceEntry data_ov128_02100db4[3];
 extern OamSourceEntry data_ov128_02100dcc[4];
+extern OamSourceEntry *data_ov128_02100dec[22];

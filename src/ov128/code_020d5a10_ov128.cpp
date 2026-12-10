@@ -32,6 +32,7 @@
 #include "code_02066e98.h"
 #include "code_02067258.h"
 #include "code_01ffa438.h"
+#include "ov128/code_02100cf4_ov128.h"
 
 static inline Unk020d5a10FnB func_ov128_020d8d90_inline();
 static inline Unk020d5a10FnB func_ov128_020d8d58_inline();

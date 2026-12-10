@@ -25,6 +25,7 @@
 #include "code_020580c4.h"
 #include "code_02067258.h"
 #include "code_01ffc968.h"
+#include "ov128/code_02100cf4_ov128.h"
 
 static inline BOOL func_ov128_020d5e14_inline() {
     return data_020887fc != 8 || data_02088814 == 0;

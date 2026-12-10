@@ -29,7 +29,6 @@ typedef struct Unk020feb50 {
 
 struct NNSG3dResFileHeader;
 
-extern void *data_ov128_02100dec[];
 
 extern OamSourceEntry *data_ov128_02103088[];
 
@@ -217,7 +216,6 @@ extern u16 data_ov128_020fdfc0[];
 
 extern u8 data_ov128_020fe000[];
 
-extern u8 data_ov130_021387c8;
 
 void DrawEntryOnScreenWithNullMatrix(void *a, s32 b, s32 c, s32 d, s32 e);
 void DrawMatrixEntryOnScreen(void *a, s32 b, s32 c, s32 d, s32 e, void *f);

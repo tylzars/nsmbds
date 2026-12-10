@@ -32,6 +32,7 @@
 #include "main/code_02007f70.h"
 #include "main/code_02025f18.h"
 #include "ov127/code_02099c38_ov127.h"
+#include "ov128/code_02100cf4_ov128.h"
 
 UnkStruct_020f7968 *func_ov128_020fb27c() {
     return new UnkStruct_020f7968;

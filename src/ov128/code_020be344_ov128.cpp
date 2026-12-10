@@ -6,6 +6,7 @@
 #include "ov127/code_02099c38_ov127.h"
 #include "ov128/code_020b8920_ov128.h"
 #include "ov128/code_020ba9ac_ov128.h"
+#include "ov128/code_02100cf4_ov128.h"
 
 s16 gStatus;
 s32 gSlotCountLimit = 5;

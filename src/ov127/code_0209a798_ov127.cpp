@@ -22,6 +22,7 @@
 #include "main/code_020a0edc.h"
 #include "fixed12.h"
 #include "ov130/code_02135230_ov130.h"
+#include "ov128/code_02100cf4_ov128.h"
 
 static inline Unk020b7260Fn StartGrowAndSlide_inline();
 static inline Unk020b7260Fn StartGrowThenPulse_inline();

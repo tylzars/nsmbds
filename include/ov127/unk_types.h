@@ -183,7 +183,6 @@ void DrawNumberUncapped(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g);
 s32 GetMenuLevel(void);
 
 extern void *data_ov129_0211bc44[];
-extern void *data_ov128_02100dec[];
 extern TouchButton gButtons[6];
 
 extern s32 gStartVelocityXFactor;

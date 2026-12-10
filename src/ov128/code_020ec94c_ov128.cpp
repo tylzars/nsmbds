@@ -29,6 +29,7 @@
 #include "code_02066e98.h"
 #include "code_02067258.h"
 #include "code_01ffc968.h"
+#include "ov128/code_02100cf4_ov128.h"
 
 static inline s32 func_ov128_020eb6b4_inline(s32 a, s32 b) {
     return ((s64) a * b + 0x800) >> 12;
