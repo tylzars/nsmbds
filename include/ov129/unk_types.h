@@ -1408,6 +1408,11 @@ extern s32 gMultiMirroredRibbonCount;
 
 extern s16 gMultiSharedAppearanceCount;
 
+#define MULTI_MOVE_KIND_AT_ALTERNATING_SIDE 0
+#define MULTI_MOVE_KIND_ROW_WITH_RANDOM_TARGET_ANGLE 1
+#define MULTI_MOVE_KIND_RANDOM_POSITIONS 2
+#define MULTI_MOVE_KIND_THREE_COLUMN_GRID 3
+
 extern s16 gMultiMoveKind;
 
 extern s32 gMultiPiecesPerKind;

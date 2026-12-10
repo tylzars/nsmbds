@@ -296,10 +296,10 @@ void PieceZoneScene::AdvancePiecesThenAssignSlots() {
         if (mPieces[pieceIndex].mSlotState != 0) {
             if (mPieces[pieceIndex].mState == PIECE_ZONE_PIECE_STATE_BY_STEP) {
                 u8 step = mPieces[pieceIndex].mStep;
-                if (step != 2) {
+                if (step != PIECE_ZONE_PIECE_STEP_IDLE_AFTER_OFFSCREEN) {
                     a++;
                 }
-                if (step != 4) {
+                if (step != PIECE_ZONE_PIECE_STEP_IDLE_AT_GRID_SLOT) {
                     b++;
                 }
             }
@@ -354,7 +354,7 @@ void PieceZoneScene::AdvanceGainPerPiece() {
     for (s32 pieceIndex = 0; pieceIndex < 112; pieceIndex++) {
         if (mPieces[pieceIndex].mSlotState == 1) {
             if (mPieces[pieceIndex].mState == PIECE_ZONE_PIECE_STATE_BY_STEP) {
-                if (mPieces[pieceIndex].mStep == 4) {
+                if (mPieces[pieceIndex].mStep == PIECE_ZONE_PIECE_STEP_IDLE_AT_GRID_SLOT) {
                     b = pieceIndex + 1;
                 }
             }
@@ -388,7 +388,7 @@ void PieceZoneScene::AdvanceTimerThenAddGainedToValue() {
     for (s32 pieceIndex = 0; pieceIndex < 112; pieceIndex++) {
         if (mPieces[pieceIndex].mSlotState == PIECE_ZONE_PIECE_SLOT_STATE_GAINED) {
             if (mPieces[pieceIndex].mState == PIECE_ZONE_PIECE_STATE_BY_STEP) {
-                if (mPieces[pieceIndex].mStep == 4) {
+                if (mPieces[pieceIndex].mStep == PIECE_ZONE_PIECE_STEP_IDLE_AT_GRID_SLOT) {
                     mPieces[pieceIndex].mSlotState = 0;
                     mPieces[pieceIndex].mIsVisible = 0;
                 }
@@ -798,13 +798,13 @@ void PieceZoneScene::AdvanceMoveOffScreen(s32 pieceIndex) {
     s32 b = mPieces[pieceIndex].mPosX >> 12;
     if (mPieces[pieceIndex].mSide != 0) {
         if (b >= 272) {
-            mPieces[pieceIndex].mStep = 2;
+            mPieces[pieceIndex].mStep = PIECE_ZONE_PIECE_STEP_IDLE_AFTER_OFFSCREEN;
             mPieces[pieceIndex].mPosX = 0x80000;
             mPieces[pieceIndex].mPosY = -0xf0000;
         }
     } else {
         if (b <= -16) {
-            mPieces[pieceIndex].mStep = 2;
+            mPieces[pieceIndex].mStep = PIECE_ZONE_PIECE_STEP_IDLE_AFTER_OFFSCREEN;
             mPieces[pieceIndex].mPosX = 0x80000;
             mPieces[pieceIndex].mPosY = -0xf0000;
         }
@@ -840,7 +840,7 @@ void PieceZoneScene::AdvanceMoveToGridSlot(s32 pieceIndex) {
     f = mPieces[pieceIndex].mPosX >> 12;
     h = mPieces[pieceIndex].mPosY >> 12;
     if (e == f && g == h) {
-        mPieces[pieceIndex].mStep = 4;
+        mPieces[pieceIndex].mStep = PIECE_ZONE_PIECE_STEP_IDLE_AT_GRID_SLOT;
         if (mPieces[pieceIndex].mSide != 0) {
             StartSoundWithPanFromFixedX(NCS_SE_MGS_BSTEP_B, mPieces[pieceIndex].mPosX);
         } else {
@@ -938,7 +938,7 @@ void PieceZoneScene::DrawPieces() {
             s32 f = mPieces[pieceIndex].mPosY;
             s32 drawY = f >> 12;
             if (mPieces[pieceIndex].mState == PIECE_ZONE_PIECE_STATE_BY_STEP) {
-                if (mPieces[pieceIndex].mStep == 4) {
+                if (mPieces[pieceIndex].mStep == PIECE_ZONE_PIECE_STEP_IDLE_AT_GRID_SLOT) {
                     f -= mOffset;
                     drawY = f >> 12;
                 }

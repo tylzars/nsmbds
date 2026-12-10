@@ -210,7 +210,7 @@ void DropBinScene::AdvanceDropsBinsThenSetLatestValue() {
     for (i = 0; i < 40; i++) {
         if (mDrops[i].mIsActive != 0) {
             (this->*gDropStateAdvanceFuncs[mDrops[i].mState])(i);
-            if (mDrops[i].mState != 4) {
+            if (mDrops[i].mState != DROP_STATE_HIDDEN_NO_ADVANCE) {
                 busyCount++;
             }
             if (mDrops[i].mIsShown != 0) {
@@ -398,7 +398,7 @@ void DropBinScene::AdvanceDropsThenAllowTouch() {
     for (s32 i = 0; i < 40; i++) {
         if (mDrops[i].mIsActive != 0) {
             (this->*gDropStateAdvanceFuncs[mDrops[i].mState])(i);
-            if (mDrops[i].mState != 4) {
+            if (mDrops[i].mState != DROP_STATE_HIDDEN_NO_ADVANCE) {
                 busyCount++;
             }
             AdvanceDropImageIndex(i);
@@ -530,7 +530,7 @@ void DropBinScene::AdvanceDropIntoBin(s32 dropIndex) {
     mDrops[dropIndex].mPosY = b << 12;
     mDrops[dropIndex].mVelocityY = 0;
     mDrops[dropIndex].mVelocityX = 0;
-    mDrops[dropIndex].mState = 4;
+    mDrops[dropIndex].mState = DROP_STATE_HIDDEN_NO_ADVANCE;
     mDrops[dropIndex].mIsShown = 0;
 }
 void DropBinScene::func_ov128_020cfd38(s32 a) {}
@@ -561,7 +561,7 @@ void DropBinScene::AdvanceDropRiseThenAddToAmount(s32 dropIndex) {
     if (d <= gRiseExitRowY[e] - 32) {
         return;
     }
-    mDrops[dropIndex].mState = 4;
+    mDrops[dropIndex].mState = DROP_STATE_HIDDEN_NO_ADVANCE;
     mDrops[dropIndex].mIsShown = 0;
     mDrops[dropIndex].mIsActive = 0;
     mReleasedDropCount++;
@@ -586,7 +586,8 @@ void DropBinScene::DrawDrops() {
 
 void DropBinScene::StartDropRiseFromBin(s32 binIndex) {
     for (s32 i = 0; i < 40; i++) {
-        if (mDrops[i].mIsActive != 0 && mDrops[i].mState == 4 && binIndex == mDrops[i].mBinIndex) {
+        if (mDrops[i].mIsActive != 0 && mDrops[i].mState == DROP_STATE_HIDDEN_NO_ADVANCE &&
+            binIndex == mDrops[i].mBinIndex) {
             mDrops[i].mPosY = mBins[binIndex].mPosY - 0x20000;
             mDrops[i].mIsShown = 1;
             mDrops[i].mState = DROP_STATE_RISE_THEN_ADD_TO_AMOUNT;
@@ -697,7 +698,7 @@ void DropBinScene::AdvanceBinImageAndHandleTouch(s32 binIndex) {
         }
         StartSoundSeqArcAndSetTrackPan(1, NCS_SE_MGT_COIN_BLOCK, 0xffff, f);
         func_ov130_021232a8(NCS_SE_MGT_COIN_WARIO_VO_1);
-        mBins[binIndex].mState = 2;
+        mBins[binIndex].mState = BIN_STATE_CLEAR_ACTIVE;
         s32 g = gLiveObject != NULL ? gLiveObject->mTargetAmount : 0;
         if (g > mTopValueAtStart) {
             mDoesAmountBeatTopValue = 1;
@@ -719,7 +720,7 @@ void DropBinScene::AdvanceBinJump(s32 binIndex) {
     mBins[binIndex].mReleasedCount++;
     StartActorCycleUnlessBlocked();
     if (mBins[binIndex].mDropCount == mBins[binIndex].mReleasedCount) {
-        mBins[binIndex].mState = 2;
+        mBins[binIndex].mState = BIN_STATE_CLEAR_ACTIVE;
         mBins[binIndex].mIsShown = 0;
         WriteBinMarkerTiles(binIndex);
         StartCountNumber(binIndex);
@@ -739,11 +740,11 @@ void DropBinScene::DrawBinsAndCounts() {
     }
     for (s32 i = 0; i < 24; i++) {
         u8 a = mBins[i].mState;
-        s32 d = a == 2 ? 1 : 0;
+        s32 d = a == BIN_STATE_CLEAR_ACTIVE ? 1 : 0;
         s32 b = mBins[i].mPosX >> 12;
         s32 c = mBins[i].mPosY >> 12;
         s32 e = mState == DROP_BIN_SCENE_STATE_FINISH_AFTER_TIMER_OR_TOUCH ? 1 : 0;
-        if (a == 2) {
+        if (a == BIN_STATE_CLEAR_ACTIVE) {
             e = 1;
         }
         if (mState != DROP_BIN_SCENE_STATE_FINISH_AFTER_TIMER_OR_TOUCH) {

@@ -247,7 +247,7 @@ void UnkStruct_020e0a30::InitChainsAndTarget() {
         s16 tableMoveKind = gMultiMoveKindByLatestValue[latestValue];
         gMultiMoveKind = tableMoveKind;
         s32 tableChainCount = gMultiChainCountByLatestValue[latestValue];
-        if (tableMoveKind != 3) {
+        if (tableMoveKind != MULTI_MOVE_KIND_THREE_COLUMN_GRID) {
             switch (data_ov130_02139600) {
                 case 1:
                     tableChainCount += 1;
@@ -262,7 +262,7 @@ void UnkStruct_020e0a30::InitChainsAndTarget() {
     } else {
         s32 randomMoveKind = ComputeMultiMoveKind();
         gMultiMoveKind = randomMoveKind;
-        if (randomMoveKind == 3) {
+        if (randomMoveKind == MULTI_MOVE_KIND_THREE_COLUMN_GRID) {
             gMultiChainCount = 15;
         } else {
             s32 randomChainCount = (AdvanceRandomAndSetCallerShifted() * 2 >> 12) + 3;
@@ -340,7 +340,7 @@ BOOL UnkStruct_020e0a30::TryTargetChainTouchByPlayer(s32 playerIndex) {
             } else {
                 func_ov130_021232a8(NCS_SE_MGS_HNIKORI);
             }
-            if (gMultiMoveKind == 0) {
+            if (gMultiMoveKind == MULTI_MOVE_KIND_AT_ALTERNATING_SIDE) {
                 headPos.mX -= 163840;
             }
             {
@@ -508,16 +508,16 @@ void UnkStruct_020e0b50::InitForMoveKind(s32 chainIndex, s32 latestValue) {
     }
     mAppearance = RefreshMultiAppearance(chainIndex, 255);
     switch (gMultiMoveKind) {
-        case 0:
+        case MULTI_MOVE_KIND_AT_ALTERNATING_SIDE:
             InitAtAlternatingSide(chainIndex);
             break;
-        case 1:
+        case MULTI_MOVE_KIND_ROW_WITH_RANDOM_TARGET_ANGLE:
             InitRowWithRandomTargetAngle(chainIndex);
             break;
-        case 2:
+        case MULTI_MOVE_KIND_RANDOM_POSITIONS:
             InitRandomPositions(chainIndex);
             break;
-        case 3:
+        case MULTI_MOVE_KIND_THREE_COLUMN_GRID:
         default:
             InitInThreeColumnGrid(chainIndex);
             break;

@@ -166,7 +166,7 @@ void UnkStruct_020dbc74::AdvanceDropsBinsUntilAllTouched() {
     }
     AdvanceBins();
     AdvanceBinPuffs();
-    if (mState == 3) {
+    if (mState == MULTI_DROP_BIN_SCENE_STATE_DROPS_BINS_THEN_END_MESSAGE) {
         return;
     }
     s32 filledBinsRemaining = 0;
@@ -181,7 +181,7 @@ void UnkStruct_020dbc74::AdvanceDropsBinsUntilAllTouched() {
     if (filledBinsRemaining != 0) {
         return;
     }
-    mState = 3;
+    mState = MULTI_DROP_BIN_SCENE_STATE_DROPS_BINS_THEN_END_MESSAGE;
     mCounterGroup.StopEntryBlinking(-1);
     ClearButtons();
     mEndTimer = 48;
@@ -193,7 +193,7 @@ void UnkStruct_020dbc74::AdvanceDropsBinsThenEndMessage() {
     for (i = 0; i < 40; i++) {
         if (mDrops[i].mIsActive != 0) {
             (this->*gMultiDropStateAdvanceFuncs[mDrops[i].mState])(i);
-            if (mDrops[i].mState != 4) {
+            if (mDrops[i].mState != MULTI_DROP_STATE_HIDDEN_NO_ADVANCE) {
                 movingCount++;
             }
             if (mDrops[i].mIsShown != 0) {
@@ -239,7 +239,7 @@ void UnkStruct_020dbc74::AdvanceDropsBinsThenEndMessage() {
         mTimer = 0;
     } else {
         mTimer = 112;
-        mState = 4;
+        mState = MULTI_DROP_BIN_SCENE_STATE_TIMER_THEN_BLANK_BIN_TILES;
         mCounterGroup.StartOffsetMove(786432);
     }
 }
@@ -253,7 +253,7 @@ void UnkStruct_020dbc74::AdvanceTimerThenBlankBinTiles() {
         return;
     }
     mTimer = 1;
-    mState = 5;
+    mState = MULTI_DROP_BIN_SCENE_STATE_TIMER_SHOWING_RANK_MESSAGE;
     for (s32 i = 0; i < 24; i++) {
         if (mBins[i].mIsActive != 0) {
             mBins[i].mImageIndex = 9;
@@ -383,7 +383,7 @@ void UnkStruct_020dbc74::AdvanceDropsThenAllowTouch() {
     for (s32 i = 0; i < 40; i++) {
         if (mDrops[i].mIsActive != 0) {
             (this->*gMultiDropStateAdvanceFuncs[mDrops[i].mState])(i);
-            if (mDrops[i].mState != 4) {
+            if (mDrops[i].mState != MULTI_DROP_STATE_HIDDEN_NO_ADVANCE) {
                 movingDropCount++;
             }
             AdvanceDropImageIndex(i);
@@ -392,7 +392,7 @@ void UnkStruct_020dbc74::AdvanceDropsThenAllowTouch() {
     if (movingDropCount != 0) {
         return;
     }
-    mState = 2;
+    mState = MULTI_DROP_BIN_SCENE_STATE_DROPS_BINS_UNTIL_ALL_TOUCHED;
     func_ov130_021232a8(NCS_SE_MGM_C_CHANGE);
     mCounterGroup.StartEntryBlinking(mCurrentPlayer);
     OpenButton(mCurrentPlayer + 28, 128, 80, 0, -1, 4);
@@ -531,7 +531,7 @@ void UnkStruct_020dbc74::AdvanceDropIntoBin(s32 dropIndex) {
     mDrops[dropIndex].mPosY = binRowTop << 12;
     mDrops[dropIndex].mVelocityY = 0;
     mDrops[dropIndex].mVelocityX = 0;
-    mDrops[dropIndex].mState = 4;
+    mDrops[dropIndex].mState = MULTI_DROP_STATE_HIDDEN_NO_ADVANCE;
     mDrops[dropIndex].mIsShown = 0;
 }
 
@@ -559,7 +559,7 @@ void UnkStruct_020dbc74::AdvanceDropRiseThenStartMove(s32 dropIndex) {
     if (pixelTop <= gMultiRiseExitRowY[targetRow] - 32) {
         return;
     }
-    mDrops[dropIndex].mState = 4;
+    mDrops[dropIndex].mState = MULTI_DROP_STATE_HIDDEN_NO_ADVANCE;
     mDrops[dropIndex].mIsShown = 0;
     mDrops[dropIndex].mIsActive = 0;
     PlaneVector startPos(mDrops[dropIndex].mPosX, mDrops[dropIndex].mPosY);
@@ -721,7 +721,7 @@ const s32 gMultiRiseExitRowY[6] = {-0xa8, -0x6c, -0x30, 0x30, 0x70, 0xb0};
 const u16 gMultiActorSequenceFrameCounts[14] = {0x3c, 6, 4, 2, 2, 2, 2, 2, 2, 3, 3, 4, 0x28, 4};
 
 void UnkStruct_020dbc74::DrawDrops() {
-    if (mState == 5 && mTimer == 0) {
+    if (mState == MULTI_DROP_BIN_SCENE_STATE_TIMER_SHOWING_RANK_MESSAGE && mTimer == 0) {
         return;
     }
     for (s32 i = 0; i < 40; i++) {
@@ -740,7 +740,8 @@ void UnkStruct_020dbc74::DrawDrops() {
 
 void UnkStruct_020dbc74::StartDropRiseFromBin(s32 binIndex) {
     for (s32 i = 0; i < 40; i++) {
-        if (mDrops[i].mIsActive != 0 && mDrops[i].mState == 4 && binIndex == mDrops[i].mBinIndex) {
+        if (mDrops[i].mIsActive != 0 && mDrops[i].mState == MULTI_DROP_STATE_HIDDEN_NO_ADVANCE &&
+            binIndex == mDrops[i].mBinIndex) {
             mDrops[i].mPosY = mBins[binIndex].mPosY - 0x20000;
             mDrops[i].mIsShown = 1;
             mDrops[i].mState = MULTI_DROP_STATE_RISE_THEN_START_MOVE;
@@ -818,7 +819,7 @@ void UnkStruct_020dbc74::AdvanceBinImageAndHandleTouch(s32 binIndex) {
             WriteBinTiles(binIndex);
         }
     }
-    if (mState != 2) {
+    if (mState != MULTI_DROP_BIN_SCENE_STATE_DROPS_BINS_UNTIL_ALL_TOUCHED) {
         return;
     }
     if (mStep != 0) {
@@ -920,17 +921,17 @@ void UnkStruct_020dbc74::ClearBinActive(s32 binIndex) {
 }
 
 void UnkStruct_020dbc74::DrawBinsAndCounts() {
-    if (mState == 5 && mTimer == 0) {
+    if (mState == MULTI_DROP_BIN_SCENE_STATE_TIMER_SHOWING_RANK_MESSAGE && mTimer == 0) {
         return;
     }
     for (s32 i = 0; i < 24; i++) {
         s32 drawLeft = mBins[i].mPosX >> 12;
         s32 drawTop = mBins[i].mPosY >> 12;
-        s32 drawArg = (mState == 5) ? (1) : (0);
+        s32 drawArg = (mState == MULTI_DROP_BIN_SCENE_STATE_TIMER_SHOWING_RANK_MESSAGE) ? (1) : (0);
         if (mBins[i].mState == MULTI_BIN_STATE_CLEAR_ACTIVE) {
             drawArg = 1;
         }
-        if (mState != 5) {
+        if (mState != MULTI_DROP_BIN_SCENE_STATE_TIMER_SHOWING_RANK_MESSAGE) {
             if (mBins[i].mIsShown != 0) {
                 DrawEntriesOnBoth(data_ov127_020b425c[0], drawLeft, drawTop, -1, drawArg);
             }
@@ -1000,7 +1001,7 @@ void UnkStruct_020dbc74::AdvanceCountNumbers() {
 }
 
 void UnkStruct_020dbc74::DrawCountNumbers() {
-    if (mState == 5 && mTimer == 0) {
+    if (mState == MULTI_DROP_BIN_SCENE_STATE_TIMER_SHOWING_RANK_MESSAGE && mTimer == 0) {
         return;
     }
     for (s32 i = 0; i < 24; i++) {
@@ -1012,7 +1013,7 @@ void UnkStruct_020dbc74::DrawCountNumbers() {
 }
 
 void UnkStruct_020dbc74::DrawAlternatingEntryNearEnd() {
-    if (mState != 5) {
+    if (mState != MULTI_DROP_BIN_SCENE_STATE_TIMER_SHOWING_RANK_MESSAGE) {
         return;
     }
     if (mTimer > 128) {
@@ -1122,7 +1123,7 @@ void UnkStruct_020dbc74::AdvanceActorSequenceAndUnblock(s32 actorIndex) {
     mActors[actorIndex].mImageShownFrames = 0;
     mActors[actorIndex].mSequenceIndex++;
     if (mActors[actorIndex].mSequenceIndex >= MULTI_ACTOR_UNBLOCK_SEQUENCE_LENGTH) {
-        if (mState == 5) {
+        if (mState == MULTI_DROP_BIN_SCENE_STATE_TIMER_SHOWING_RANK_MESSAGE) {
             mActors[actorIndex].mSequenceIndex = MULTI_ACTOR_UNBLOCK_SEQUENCE_LOOP_START;
             return;
         }
@@ -1391,7 +1392,8 @@ void UnkStruct_020dbc74::AdvanceButtons() {
     for (s32 i = 0; i < 4; i++) {
         if (mButtons[i].mIsEnabled != 0) {
             if (mButtons[i].mIsTouched == 0) {
-                if (mButtons[i].mIsEnabled != 0 && mCurrentPlayer == i && mState == 2 && mStep == 0) {
+                if (mButtons[i].mIsEnabled != 0 && mCurrentPlayer == i &&
+                    mState == MULTI_DROP_BIN_SCENE_STATE_DROPS_BINS_UNTIL_ALL_TOUCHED && mStep == 0) {
                     BOOL isPressed = FALSE;
                     if (data_0208b4c8[mCurrentPlayer].mDown != 0 && data_0208b4c8[mCurrentPlayer].mDownChanged != 0) {
                         isPressed = TRUE;
@@ -1457,7 +1459,7 @@ void UnkStruct_020dbc74::ResetCurrentPlayer() {
 }
 
 void UnkStruct_020dbc74::AdvanceNextPlayerAfterStepFrames() {
-    if (mState != 2) {
+    if (mState != MULTI_DROP_BIN_SCENE_STATE_DROPS_BINS_UNTIL_ALL_TOUCHED) {
         return;
     }
     if (mStep == 1) {

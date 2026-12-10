@@ -898,47 +898,47 @@ BOOL Unk02105e3cB::IsPointSolid(PlaneVector *pointPtr) {
     s32 inTileTotal = localColumn + localRow;
     s32 inTileDifference = localColumn - localRow;
     switch (tileKind) {
-        case 0:
+        case MULTI_TILE_KIND_EMPTY:
             return 0;
 
-        case 13:
+        case MULTI_TILE_KIND_FINISH_ROW_EMPTY:
             return 0;
 
-        case 1:
+        case MULTI_TILE_KIND_SOLID_FULL:
             return 1;
 
-        case 2:
+        case MULTI_TILE_KIND_SOLID_LEFT_HALF:
 
-        case 14:
+        case MULTI_TILE_KIND_FINISH_ROW_SOLID_LEFT_HALF:
             return (fixedColumn >> 12 & 8) == 0;
 
-        case 3:
+        case MULTI_TILE_KIND_SOLID_ALL_BUT_BOTTOM_RIGHT_TRIANGLE:
             return inTileTotal < 24;
 
-        case 4:
+        case MULTI_TILE_KIND_SOLID_TOP_LEFT_TRIANGLE:
             return inTileTotal < 8;
 
-        case 5:
+        case MULTI_TILE_KIND_SOLID_ALL_BUT_TOP_RIGHT_TRIANGLE:
             return inTileDifference < 8;
 
-        case 6:
+        case MULTI_TILE_KIND_SOLID_BOTTOM_LEFT_TRIANGLE:
             return inTileDifference < -8;
 
-        case 7:
+        case MULTI_TILE_KIND_SOLID_RIGHT_HALF:
 
-        case 15:
+        case MULTI_TILE_KIND_FINISH_ROW_SOLID_RIGHT_HALF:
             return (fixedColumn >> 12 & 8) != 0;
 
-        case 8:
+        case MULTI_TILE_KIND_SOLID_TOP_RIGHT_TRIANGLE:
             return inTileDifference >= 8;
 
-        case 9:
+        case MULTI_TILE_KIND_SOLID_ALL_BUT_BOTTOM_LEFT_TRIANGLE:
             return inTileDifference >= -8;
 
-        case 10:
+        case MULTI_TILE_KIND_SOLID_BOTTOM_RIGHT_TRIANGLE:
             return inTileTotal >= 24;
 
-        case 11:
+        case MULTI_TILE_KIND_SOLID_ALL_BUT_TOP_LEFT_TRIANGLE:
             return inTileTotal >= 8;
 
         case 12:
@@ -1008,32 +1008,32 @@ BOOL Unk02105e3cB::IsPointBlocked(PlaneVector *pointPtr) {
     s32 inTileTotal = localColumn + localRow;
     s32 inTileDifference = localColumn - localRow;
     switch (tileKind) {
-        case 0:
-        case 13:
+        case MULTI_TILE_KIND_EMPTY:
+        case MULTI_TILE_KIND_FINISH_ROW_EMPTY:
             return 0;
-        case 16:
+        case MULTI_TILE_KIND_BLOCKED_FULL:
             return 1;
-        case 17:
+        case MULTI_TILE_KIND_BLOCKED_LEFT_HALF:
         case 27:
             return (pixelColumn & 8) == 0;
-        case 18:
+        case MULTI_TILE_KIND_BLOCKED_ALL_BUT_BOTTOM_RIGHT_TRIANGLE:
             return inTileTotal < 24;
-        case 19:
+        case MULTI_TILE_KIND_BLOCKED_TOP_LEFT_TRIANGLE:
             return inTileTotal < 8;
-        case 20:
+        case MULTI_TILE_KIND_BLOCKED_ALL_BUT_TOP_RIGHT_TRIANGLE:
             return inTileDifference < 8;
-        case 21:
+        case MULTI_TILE_KIND_BLOCKED_BOTTOM_LEFT_TRIANGLE:
             return inTileDifference < -8;
-        case 22:
+        case MULTI_TILE_KIND_BLOCKED_RIGHT_HALF:
         case 28:
             return (pixelColumn & 8) != 0;
-        case 23:
+        case MULTI_TILE_KIND_BLOCKED_TOP_RIGHT_TRIANGLE:
             return inTileDifference >= 8;
-        case 24:
+        case MULTI_TILE_KIND_BLOCKED_ALL_BUT_BOTTOM_LEFT_TRIANGLE:
             return inTileDifference >= -8;
-        case 25:
+        case MULTI_TILE_KIND_BLOCKED_BOTTOM_RIGHT_TRIANGLE:
             return inTileTotal >= 24;
-        case 26:
+        case MULTI_TILE_KIND_BLOCKED_ALL_BUT_TOP_LEFT_TRIANGLE:
             return inTileTotal >= 8;
         case 12:
             return 0;
@@ -1779,41 +1779,41 @@ void UnkStruct_02105e3c::ResetMapPiecesAndDecor() {
                 break;
         }
         for (s32 i = 0; i < leftWall; i++) {
-            mTileKinds[i][row] = 1;
+            mTileKinds[i][row] = MULTI_TILE_KIND_SOLID_FULL;
         }
         switch (leftSlope) {
             case 0:
-                mTileKinds[leftWall][row] = 2;
-                mTileKinds[leftWall + 1][row] = 0;
+                mTileKinds[leftWall][row] = MULTI_TILE_KIND_SOLID_LEFT_HALF;
+                mTileKinds[leftWall + 1][row] = MULTI_TILE_KIND_EMPTY;
                 break;
             case 1:
-                mTileKinds[leftWall][row] = 3;
-                mTileKinds[leftWall + 1][row] = 4;
+                mTileKinds[leftWall][row] = MULTI_TILE_KIND_SOLID_ALL_BUT_BOTTOM_RIGHT_TRIANGLE;
+                mTileKinds[leftWall + 1][row] = MULTI_TILE_KIND_SOLID_TOP_LEFT_TRIANGLE;
                 break;
             case 2:
-                mTileKinds[leftWall][row] = 5;
-                mTileKinds[leftWall + 1][row] = 6;
+                mTileKinds[leftWall][row] = MULTI_TILE_KIND_SOLID_ALL_BUT_TOP_RIGHT_TRIANGLE;
+                mTileKinds[leftWall + 1][row] = MULTI_TILE_KIND_SOLID_BOTTOM_LEFT_TRIANGLE;
                 break;
         }
         for (s32 i = leftWall + 2; i < rightWall - 1; i++) {
-            mTileKinds[i][row] = 0;
+            mTileKinds[i][row] = MULTI_TILE_KIND_EMPTY;
         }
         switch (rightSlope) {
             case 0:
-                mTileKinds[rightWall - 1][row] = 0;
-                mTileKinds[rightWall][row] = 7;
+                mTileKinds[rightWall - 1][row] = MULTI_TILE_KIND_EMPTY;
+                mTileKinds[rightWall][row] = MULTI_TILE_KIND_SOLID_RIGHT_HALF;
                 break;
             case 1:
-                mTileKinds[rightWall - 1][row] = 8;
-                mTileKinds[rightWall][row] = 9;
+                mTileKinds[rightWall - 1][row] = MULTI_TILE_KIND_SOLID_TOP_RIGHT_TRIANGLE;
+                mTileKinds[rightWall][row] = MULTI_TILE_KIND_SOLID_ALL_BUT_BOTTOM_LEFT_TRIANGLE;
                 break;
             case 2:
-                mTileKinds[rightWall - 1][row] = 10;
-                mTileKinds[rightWall][row] = 11;
+                mTileKinds[rightWall - 1][row] = MULTI_TILE_KIND_SOLID_BOTTOM_RIGHT_TRIANGLE;
+                mTileKinds[rightWall][row] = MULTI_TILE_KIND_SOLID_ALL_BUT_TOP_LEFT_TRIANGLE;
                 break;
         }
         for (s32 i = rightWall + 1; i < 16; i++) {
-            mTileKinds[i][row] = 1;
+            mTileKinds[i][row] = MULTI_TILE_KIND_SOLID_FULL;
         }
         if (leftSlope == 1) {
             leftWall++;
@@ -1882,12 +1882,12 @@ void UnkStruct_02105e3c::ResetMapPiecesAndDecor() {
     for (s32 i = mFinishY / 16 - 1; i <= mFinishY / 16; i++) {
         for (s32 pieceColumn = 0; pieceColumn < 16; pieceColumn++) {
             u16 tileKind = mTileKinds[pieceColumn][i];
-            if (tileKind == 0) {
-                mTileKinds[pieceColumn][i] = 13;
-            } else if (tileKind == 2) {
-                mTileKinds[pieceColumn][i] = 14;
-            } else if (tileKind == 7) {
-                mTileKinds[pieceColumn][i] = 15;
+            if (tileKind == MULTI_TILE_KIND_EMPTY) {
+                mTileKinds[pieceColumn][i] = MULTI_TILE_KIND_FINISH_ROW_EMPTY;
+            } else if (tileKind == MULTI_TILE_KIND_SOLID_LEFT_HALF) {
+                mTileKinds[pieceColumn][i] = MULTI_TILE_KIND_FINISH_ROW_SOLID_LEFT_HALF;
+            } else if (tileKind == MULTI_TILE_KIND_SOLID_RIGHT_HALF) {
+                mTileKinds[pieceColumn][i] = MULTI_TILE_KIND_FINISH_ROW_SOLID_RIGHT_HALF;
             }
         }
     }
@@ -1895,7 +1895,7 @@ void UnkStruct_02105e3c::ResetMapPiecesAndDecor() {
     s32 i;
     for (i = mRowCount - 1; i >= 0; i--) {
         for (s32 pieceColumn = 0; pieceColumn < 16; pieceColumn++) {
-            if (mTileKinds[pieceColumn][i] == 1) {
+            if (mTileKinds[pieceColumn][i] == MULTI_TILE_KIND_SOLID_FULL) {
                 s32 decorRoll = (AdvanceRandomAndSetCaller() >> 16 & 0x7fff) * 16 >> 15;
                 if (decorRoll < 4) {
                     mTileKinds[pieceColumn][i] = decorRoll + 29;

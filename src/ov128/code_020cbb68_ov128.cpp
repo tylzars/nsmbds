@@ -142,12 +142,12 @@ void UnkStruct_020cbb68::ResetForStartCode(s32 a) {
     data_ov128_02105c18 = 0;
     mUnk_33de = 0;
     gRerollsRemaining = 1;
-    mState = 1;
+    mState = DICE_SCENE_STATE_ENABLE_ENTRY_THEN_WAIT_FOR_DEAL;
 }
 
 BOOL UnkStruct_020cbb68::TryAllowSceneFinish(s32 a) {
-    switch (mState - 14) {
-        case 0: {
+    switch (mState) {
+        case DICE_SCENE_STATE_REMOVE_BUTTONS_BY_COMPARE_THEN_ADVANCE: {
             s32 b = mTouchDice->CompareByRepeats(mNoTouchDice);
             if (b == -1) {
                 RemoveButtonsOfKind(11);
@@ -158,7 +158,7 @@ BOOL UnkStruct_020cbb68::TryAllowSceneFinish(s32 a) {
             mState++;
             break;
         }
-        case 1:
+        case DICE_SCENE_STATE_UNTIL_READY_THEN_START_AMOUNT_CHANGE:
             if (mDealer.IsReady() != 0) {
                 s32 b = mTouchDice->CompareByRepeats(mNoTouchDice);
                 if (b == -1) {
@@ -175,7 +175,7 @@ BOOL UnkStruct_020cbb68::TryAllowSceneFinish(s32 a) {
                 mState++;
             }
             break;
-        case 2:
+        case DICE_SCENE_STATE_TIMER_REMOVE_BUTTON_UNTIL_STATUS:
             if (gStatus == 1) {
                 s32 b = mTouchDice->CompareByRepeats(mNoTouchDice);
                 mTouchDice->ComputeRepeatKindAndTopValues(0);
@@ -188,7 +188,7 @@ BOOL UnkStruct_020cbb68::TryAllowSceneFinish(s32 a) {
                 RemoveButtonsOfKind(47);
             }
             break;
-        case 3: {
+        case DICE_SCENE_STATE_MOVE_DICE_OFF_LEFT_WHEN_AMOUNT_ZERO: {
             s32 c = gLiveObject != 0 ? gLiveObject->mTargetAmount : 0;
             if (c != 0) {
                 return 1;
@@ -202,7 +202,7 @@ BOOL UnkStruct_020cbb68::TryAllowSceneFinish(s32 a) {
             mState++;
             break;
         }
-        case 4:
+        case DICE_SCENE_STATE_TIMER_THEN_FINISH:
             if (ApproachTargetValueHalfword(&mTimer, 0, 1) != 0) {
                 return 1;
             }
@@ -227,7 +227,7 @@ void UnkStruct_020cbb68::NotifyDealCycleReached() {
 
 void UnkStruct_020cbb68::AdvanceStateAndDice() {
     switch (mState) {
-        case 1:
+        case DICE_SCENE_STATE_ENABLE_ENTRY_THEN_WAIT_FOR_DEAL:
             if (mBlinkCycles == 0) {
                 mIsEntryEnabled = 1;
                 mBlinkCycles = 1;
@@ -238,7 +238,7 @@ void UnkStruct_020cbb68::AdvanceStateAndDice() {
             }
             break;
 
-        case 2:
+        case DICE_SCENE_STATE_DEAL_UNTIL_READY:
             if (mDealer.IsReady() != 0) {
                 mTimer = 16;
                 mState++;
@@ -258,14 +258,14 @@ void UnkStruct_020cbb68::AdvanceStateAndDice() {
             }
             break;
 
-        case 3:
+        case DICE_SCENE_STATE_TIMER_THEN_WAIT_FOR_CONFIRM:
             mTimer--;
             if (mTimer == 0) {
                 mState++;
             }
             break;
 
-        case 4: {
+        case DICE_SCENE_STATE_WAIT_FOR_CONFIRM: {
             u8 a = data_0208b4c4;
             s32 b = 0;
             if (data_0208b4c8[a].mDown != 0) {
@@ -345,7 +345,7 @@ void UnkStruct_020cbb68::AdvanceStateAndDice() {
             break;
         }
 
-        case 5:
+        case DICE_SCENE_STATE_REPLACE_DICE_UNTIL_READY:
             if (gConfirmLatch != 0) {
                 if (mTouchDice->DoesEveryDieHaveState(DIE_STATE_SETTLE_AT_HOME_UNTIL_TAPPED) != 0) {
                     if (mDealer.IsReady() != 0) {
@@ -373,18 +373,18 @@ void UnkStruct_020cbb68::AdvanceStateAndDice() {
             }
             break;
 
-        case 6:
+        case DICE_SCENE_STATE_START_REROLL_SINGLE_VALUES:
             mNoTouchDice->StartRerollSingleValues();
             mState++;
             break;
 
-        case 7:
+        case DICE_SCENE_STATE_REROLL_UNTIL_READY:
             if (mNoTouchDice->DoesEveryDieHaveState(1) != 0 && mDealer.IsReady() != 0) {
                 if (--gRerollsRemaining == 0) {
                     mState++;
                     break;
                 }
-                mState = 4;
+                mState = DICE_SCENE_STATE_WAIT_FOR_CONFIRM;
                 gConfirmEvent = 0;
                 gConfirmLatch = 0;
                 data_ov128_02105c18 = 0;
@@ -409,7 +409,7 @@ void UnkStruct_020cbb68::AdvanceStateAndDice() {
             }
             break;
 
-        case 8: {
+        case DICE_SCENE_STATE_SETTLE_ALL_NO_TOUCH_DICE: {
             mIsEntryEnabled = 0;
             for (s32 a = 0; a < 5; a++) {
                 mNoTouchDice[a].mState = DIE_STATE_SETTLE_AT_HOME_UNTIL_TAPPED;
@@ -419,7 +419,7 @@ void UnkStruct_020cbb68::AdvanceStateAndDice() {
             break;
         }
 
-        case 9: {
+        case DICE_SCENE_STATE_SORT_BY_REPEATS: {
             BOOL a = SortByRepeatsAndSetTargets((NoTouchDie *) mTouchDice);
             BOOL b = SortByRepeatsAndSetTargets(mNoTouchDice);
             if (a != 0 || b != 0) {
@@ -429,7 +429,7 @@ void UnkStruct_020cbb68::AdvanceStateAndDice() {
             break;
         }
 
-        case 10:
+        case DICE_SCENE_STATE_WAIT_FOR_TARGET_COLUMNS:
             if (mTouchDice->DoesEveryDieHaveState(DIE_STATE_AT_TARGET_COLUMN) != 0) {
                 if (mNoTouchDice->DoesEveryDieHaveState(DIE_STATE_AT_TARGET_COLUMN) != 0) {
                     mTimer = 20;
@@ -438,7 +438,7 @@ void UnkStruct_020cbb68::AdvanceStateAndDice() {
             }
             break;
 
-        case 11:
+        case DICE_SCENE_STATE_TIMER_THEN_REVEAL_AND_MOVE_TO_ROW_Y:
             mTimer--;
             if (mTimer == 0) {
                 for (s32 a = 0; a < 5; a++) {
@@ -454,7 +454,7 @@ void UnkStruct_020cbb68::AdvanceStateAndDice() {
             }
             break;
 
-        case 12: {
+        case DICE_SCENE_STATE_TIMER_THEN_COMPARE_BY_REPEATS: {
             mTimer--;
             if (mTimer != 0) {
                 break;
@@ -496,7 +496,7 @@ void UnkStruct_020cbb68::AdvanceStateAndDice() {
             break;
         }
 
-        case 13:
+        case DICE_SCENE_STATE_TIMER_THEN_START_RESULT:
             mTimer--;
             if (mTimer != 0) {
                 break;

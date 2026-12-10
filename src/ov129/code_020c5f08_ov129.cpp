@@ -162,15 +162,15 @@ void UnkStruct_020c5f08::ResetForStartCode(s32 a) {
 
 s32 UnkStruct_020c5f08::AdvanceOnExecute() {
     switch (mState) {
-        case 0:
+        case TOKEN_SCENE_STATE_SETUP_THEN_MOVE_TOKENS:
             SetupLayout();
-            mState = 1;
-        case 1: {
+            mState = TOKEN_SCENE_STATE_MOVE_TOKENS_AND_DRAW_BRIDGES;
+        case TOKEN_SCENE_STATE_MOVE_TOKENS_AND_DRAW_BRIDGES: {
             RefreshSpeedUpFromTouch();
             AdvanceBridgeDrawing();
             if (mFailed == 1) {
                 mEndTimer = 60;
-                mState = 2;
+                mState = TOKEN_SCENE_STATE_END_TIMER;
             }
             for (s32 i = 0; i < mTokenCount; i++) {
                 if (mIsTokenSpeedUp[i] == 1) {
@@ -181,7 +181,7 @@ s32 UnkStruct_020c5f08::AdvanceOnExecute() {
                 s32 stepCount = mTokenSpeedRemainders[i] / 32;
                 mTokenSpeedRemainders[i] = mTokenSpeedRemainders[i] & 31;
                 for (s32 j = 0; j < stepCount; j++) {
-                    if (mState != 1) {
+                    if (mState != TOKEN_SCENE_STATE_MOVE_TOKENS_AND_DRAW_BRIDGES) {
                         break;
                     }
                     AdvanceToken(i);
@@ -192,7 +192,7 @@ s32 UnkStruct_020c5f08::AdvanceOnExecute() {
             }
             break;
         }
-        case 2:
+        case TOKEN_SCENE_STATE_END_TIMER:
             for (s32 i = 0; i < 4; i++) {
                 mIsTokenSpeedUp[i] = 0;
             }
@@ -205,10 +205,10 @@ s32 UnkStruct_020c5f08::AdvanceOnExecute() {
                 } else {
                     func_ov129_020b91cc(11);
                 }
-                mState = 3;
+                mState = TOKEN_SCENE_STATE_COUNT_DOWN_AFTER_END;
             }
             break;
-        case 3:
+        case TOKEN_SCENE_STATE_COUNT_DOWN_AFTER_END:
             if (mUnk_32c > 0) {
                 mUnk_32c = mUnk_32c - 1;
             }
@@ -405,7 +405,7 @@ void UnkStruct_020c5f08::SetupLayout() {
     reg_G2_BLDCNT = 0;
     reg_G2S_DB_BLDCNT = 0;
     mStartTimer = 60;
-    mState = 1;
+    mState = TOKEN_SCENE_STATE_MOVE_TOKENS_AND_DRAW_BRIDGES;
     for (s32 i = 0; i < 2; i++) {
         for (s32 j = 0; j < 4; j++) {
             mWrongFigureShownFrames[j][i] = 0;
@@ -552,7 +552,7 @@ void UnkStruct_020c5f08::AdvanceToken(s32 tokenIndex) {
         SetLowMusicTargetBigStepFlagOn();
         StartSoundWithPanFromFixedX(NCS_SE_MGT_AMIDA_NG, mTokens[tokenIndex].mX << 12);
         mEndTimer = 60;
-        mState = 2;
+        mState = TOKEN_SCENE_STATE_END_TIMER;
         mFailed = 1;
         if (mIsMirroredByPlayer[data_020887f0] == 1) {
             mIsFailureAtViewTop = 1;
@@ -586,7 +586,7 @@ void UnkStruct_020c5f08::AdvanceToken(s32 tokenIndex) {
         SetLowMusicTargetBigStepFlagOn();
         StartSoundWithPanFromFixedX(NCS_SE_MGT_AMIDA_NG, mTokens[tokenIndex].mX << 12);
         mEndTimer = 60;
-        mState = 2;
+        mState = TOKEN_SCENE_STATE_END_TIMER;
         mFailed = 1;
         if (mIsMirroredByPlayer[data_020887f0] == 1) {
             mIsFailureAtViewTop = 0;
@@ -610,222 +610,222 @@ void UnkStruct_020c5f08::AdvanceToken(s32 tokenIndex) {
         } else {
             mTokens[tokenIndex].mY = tokenRow + 1;
         }
-        if (TryStepToken(tokenIndex, 3)) {
+        if (TryStepToken(tokenIndex, TOKEN_DIRECTION_MINUS_X)) {
             return;
         }
-        TryStepToken(tokenIndex, 4);
+        TryStepToken(tokenIndex, TOKEN_DIRECTION_PLUS_X);
         return;
     }
     s32 scaledRow = 500 * (mTokens[tokenIndex].mY + 212) / (mBottomY + 212);
     switch (mTokenDirections[tokenIndex]) {
-        case 0:
+        case TOKEN_DIRECTION_MINUS_X_MINUS_Y:
             if (mTokens[tokenIndex].mX == 33 || mTokens[tokenIndex].mX == 97 || mTokens[tokenIndex].mX == 161 ||
                 mTokens[tokenIndex].mX == 225) {
                 mTokens[tokenIndex].mX--;
                 if (mIsTokenMovingUp[tokenIndex] == 1) {
-                    mTokenDirections[tokenIndex] = 1;
+                    mTokenDirections[tokenIndex] = TOKEN_DIRECTION_MINUS_Y;
                 } else {
-                    mTokenDirections[tokenIndex] = 6;
+                    mTokenDirections[tokenIndex] = TOKEN_DIRECTION_PLUS_Y;
                 }
                 mTokenInkIds[tokenIndex] = 1;
                 StartSoundAndSetupTracks(NCS_SE_MGS_TURN2, 6, 0, scaledRow,
                                          ComputeSoundPanFromFixedX(mTokens[tokenIndex].mX << 12));
                 return;
             }
-            if (TryStepToken(tokenIndex, 0)) {
+            if (TryStepToken(tokenIndex, TOKEN_DIRECTION_MINUS_X_MINUS_Y)) {
                 return;
             }
-            if (TryStepToken(tokenIndex, 1)) {
+            if (TryStepToken(tokenIndex, TOKEN_DIRECTION_MINUS_Y)) {
                 return;
             }
-            if (TryStepToken(tokenIndex, 3)) {
+            if (TryStepToken(tokenIndex, TOKEN_DIRECTION_MINUS_X)) {
                 return;
             }
-            if (TryStepToken(tokenIndex, 5)) {
+            if (TryStepToken(tokenIndex, TOKEN_DIRECTION_MINUS_X_PLUS_Y)) {
                 return;
             }
-            if (!TryStepToken(tokenIndex, 2)) {
-                mTokenDirections[tokenIndex] = 7;
+            if (!TryStepToken(tokenIndex, TOKEN_DIRECTION_PLUS_X_MINUS_Y)) {
+                mTokenDirections[tokenIndex] = TOKEN_DIRECTION_PLUS_X_PLUS_Y;
             }
             return;
-        case 1:
-            if (TryStepToken(tokenIndex, 1)) {
+        case TOKEN_DIRECTION_MINUS_Y:
+            if (TryStepToken(tokenIndex, TOKEN_DIRECTION_MINUS_Y)) {
                 return;
             }
-            if (TryStepToken(tokenIndex, 0)) {
+            if (TryStepToken(tokenIndex, TOKEN_DIRECTION_MINUS_X_MINUS_Y)) {
                 return;
             }
-            if (TryStepToken(tokenIndex, 2)) {
+            if (TryStepToken(tokenIndex, TOKEN_DIRECTION_PLUS_X_MINUS_Y)) {
                 return;
             }
-            if (TryStepToken(tokenIndex, 3)) {
+            if (TryStepToken(tokenIndex, TOKEN_DIRECTION_MINUS_X)) {
                 return;
             }
-            if (!TryStepToken(tokenIndex, 4)) {
-                mTokenDirections[tokenIndex] = 6;
+            if (!TryStepToken(tokenIndex, TOKEN_DIRECTION_PLUS_X)) {
+                mTokenDirections[tokenIndex] = TOKEN_DIRECTION_PLUS_Y;
             }
             return;
-        case 2:
+        case TOKEN_DIRECTION_PLUS_X_MINUS_Y:
             if (mTokens[tokenIndex].mX == 31 || mTokens[tokenIndex].mX == 95 || mTokens[tokenIndex].mX == 159 ||
                 mTokens[tokenIndex].mX == 223) {
                 mTokens[tokenIndex].mX++;
                 if (mIsTokenMovingUp[tokenIndex] == 1) {
-                    mTokenDirections[tokenIndex] = 1;
+                    mTokenDirections[tokenIndex] = TOKEN_DIRECTION_MINUS_Y;
                 } else {
-                    mTokenDirections[tokenIndex] = 6;
+                    mTokenDirections[tokenIndex] = TOKEN_DIRECTION_PLUS_Y;
                 }
                 mTokenInkIds[tokenIndex] = 1;
                 StartSoundAndSetupTracks(NCS_SE_MGS_TURN2, 6, 0, scaledRow,
                                          ComputeSoundPanFromFixedX(mTokens[tokenIndex].mX << 12));
                 return;
             }
-            if (TryStepToken(tokenIndex, 2)) {
+            if (TryStepToken(tokenIndex, TOKEN_DIRECTION_PLUS_X_MINUS_Y)) {
                 return;
             }
-            if (TryStepToken(tokenIndex, 1)) {
+            if (TryStepToken(tokenIndex, TOKEN_DIRECTION_MINUS_Y)) {
                 return;
             }
-            if (TryStepToken(tokenIndex, 4)) {
+            if (TryStepToken(tokenIndex, TOKEN_DIRECTION_PLUS_X)) {
                 return;
             }
-            if (TryStepToken(tokenIndex, 0)) {
+            if (TryStepToken(tokenIndex, TOKEN_DIRECTION_MINUS_X_MINUS_Y)) {
                 return;
             }
-            if (!TryStepToken(tokenIndex, 7)) {
-                mTokenDirections[tokenIndex] = 5;
+            if (!TryStepToken(tokenIndex, TOKEN_DIRECTION_PLUS_X_PLUS_Y)) {
+                mTokenDirections[tokenIndex] = TOKEN_DIRECTION_MINUS_X_PLUS_Y;
             }
             return;
-        case 3:
+        case TOKEN_DIRECTION_MINUS_X:
             if (mTokens[tokenIndex].mX == 33 || mTokens[tokenIndex].mX == 97 || mTokens[tokenIndex].mX == 161 ||
                 mTokens[tokenIndex].mX == 225) {
                 mTokens[tokenIndex].mX--;
-                mTokenDirections[tokenIndex] = 6;
+                mTokenDirections[tokenIndex] = TOKEN_DIRECTION_PLUS_Y;
                 mTokenInkIds[tokenIndex] = 1;
                 StartSoundAndSetupTracks(NCS_SE_MGS_TURN2, 6, 0, scaledRow,
                                          ComputeSoundPanFromFixedX(mTokens[tokenIndex].mX << 12));
                 return;
             }
-            if (TryStepToken(tokenIndex, 3)) {
+            if (TryStepToken(tokenIndex, TOKEN_DIRECTION_MINUS_X)) {
                 return;
             }
-            if (TryStepToken(tokenIndex, 0)) {
+            if (TryStepToken(tokenIndex, TOKEN_DIRECTION_MINUS_X_MINUS_Y)) {
                 return;
             }
-            if (TryStepToken(tokenIndex, 5)) {
+            if (TryStepToken(tokenIndex, TOKEN_DIRECTION_MINUS_X_PLUS_Y)) {
                 return;
             }
-            if (TryStepToken(tokenIndex, 1)) {
+            if (TryStepToken(tokenIndex, TOKEN_DIRECTION_MINUS_Y)) {
                 return;
             }
-            if (!TryStepToken(tokenIndex, 6)) {
-                mTokenDirections[tokenIndex] = 4;
+            if (!TryStepToken(tokenIndex, TOKEN_DIRECTION_PLUS_Y)) {
+                mTokenDirections[tokenIndex] = TOKEN_DIRECTION_PLUS_X;
             }
             return;
-        case 4:
+        case TOKEN_DIRECTION_PLUS_X:
             if (mTokens[tokenIndex].mX == 31 || mTokens[tokenIndex].mX == 95 || mTokens[tokenIndex].mX == 159 ||
                 mTokens[tokenIndex].mX == 223) {
                 mTokens[tokenIndex].mX++;
                 if (mIsTokenMovingUp[tokenIndex] == 1) {
-                    mTokenDirections[tokenIndex] = 1;
+                    mTokenDirections[tokenIndex] = TOKEN_DIRECTION_MINUS_Y;
                 } else {
-                    mTokenDirections[tokenIndex] = 6;
+                    mTokenDirections[tokenIndex] = TOKEN_DIRECTION_PLUS_Y;
                 }
                 mTokenInkIds[tokenIndex] = 1;
                 StartSoundAndSetupTracks(NCS_SE_MGS_TURN2, 6, 0, scaledRow,
                                          ComputeSoundPanFromFixedX(mTokens[tokenIndex].mX << 12));
                 return;
             }
-            if (TryStepToken(tokenIndex, 4)) {
+            if (TryStepToken(tokenIndex, TOKEN_DIRECTION_PLUS_X)) {
                 return;
             }
-            if (TryStepToken(tokenIndex, 2)) {
+            if (TryStepToken(tokenIndex, TOKEN_DIRECTION_PLUS_X_MINUS_Y)) {
                 return;
             }
-            if (TryStepToken(tokenIndex, 7)) {
+            if (TryStepToken(tokenIndex, TOKEN_DIRECTION_PLUS_X_PLUS_Y)) {
                 return;
             }
-            if (TryStepToken(tokenIndex, 1)) {
+            if (TryStepToken(tokenIndex, TOKEN_DIRECTION_MINUS_Y)) {
                 return;
             }
-            if (!TryStepToken(tokenIndex, 6)) {
-                mTokenDirections[tokenIndex] = 3;
+            if (!TryStepToken(tokenIndex, TOKEN_DIRECTION_PLUS_Y)) {
+                mTokenDirections[tokenIndex] = TOKEN_DIRECTION_MINUS_X;
             }
             return;
-        case 5:
+        case TOKEN_DIRECTION_MINUS_X_PLUS_Y:
             if (mTokens[tokenIndex].mX == 33 || mTokens[tokenIndex].mX == 97 || mTokens[tokenIndex].mX == 161 ||
                 mTokens[tokenIndex].mX == 225) {
                 mTokens[tokenIndex].mX--;
                 if (mIsTokenMovingUp[tokenIndex] == 1) {
-                    mTokenDirections[tokenIndex] = 1;
+                    mTokenDirections[tokenIndex] = TOKEN_DIRECTION_MINUS_Y;
                 } else {
-                    mTokenDirections[tokenIndex] = 6;
+                    mTokenDirections[tokenIndex] = TOKEN_DIRECTION_PLUS_Y;
                 }
                 mTokenInkIds[tokenIndex] = 1;
                 StartSoundAndSetupTracks(NCS_SE_MGS_TURN2, 6, 0, scaledRow,
                                          ComputeSoundPanFromFixedX(mTokens[tokenIndex].mX << 12));
                 return;
             }
-            if (TryStepToken(tokenIndex, 5)) {
+            if (TryStepToken(tokenIndex, TOKEN_DIRECTION_MINUS_X_PLUS_Y)) {
                 return;
             }
-            if (TryStepToken(tokenIndex, 6)) {
+            if (TryStepToken(tokenIndex, TOKEN_DIRECTION_PLUS_Y)) {
                 return;
             }
-            if (TryStepToken(tokenIndex, 3)) {
+            if (TryStepToken(tokenIndex, TOKEN_DIRECTION_MINUS_X)) {
                 return;
             }
-            if (TryStepToken(tokenIndex, 0)) {
+            if (TryStepToken(tokenIndex, TOKEN_DIRECTION_MINUS_X_MINUS_Y)) {
                 return;
             }
-            if (!TryStepToken(tokenIndex, 7)) {
-                mTokenDirections[tokenIndex] = 2;
+            if (!TryStepToken(tokenIndex, TOKEN_DIRECTION_PLUS_X_PLUS_Y)) {
+                mTokenDirections[tokenIndex] = TOKEN_DIRECTION_PLUS_X_MINUS_Y;
             }
             return;
-        case 6:
-            if (TryStepToken(tokenIndex, 6)) {
+        case TOKEN_DIRECTION_PLUS_Y:
+            if (TryStepToken(tokenIndex, TOKEN_DIRECTION_PLUS_Y)) {
                 return;
             }
-            if (TryStepToken(tokenIndex, 5)) {
+            if (TryStepToken(tokenIndex, TOKEN_DIRECTION_MINUS_X_PLUS_Y)) {
                 return;
             }
-            if (TryStepToken(tokenIndex, 7)) {
+            if (TryStepToken(tokenIndex, TOKEN_DIRECTION_PLUS_X_PLUS_Y)) {
                 return;
             }
-            if (TryStepToken(tokenIndex, 3)) {
+            if (TryStepToken(tokenIndex, TOKEN_DIRECTION_MINUS_X)) {
                 return;
             }
-            if (!TryStepToken(tokenIndex, 4)) {
-                mTokenDirections[tokenIndex] = 1;
+            if (!TryStepToken(tokenIndex, TOKEN_DIRECTION_PLUS_X)) {
+                mTokenDirections[tokenIndex] = TOKEN_DIRECTION_MINUS_Y;
             }
             return;
-        case 7:
+        case TOKEN_DIRECTION_PLUS_X_PLUS_Y:
             if (mTokens[tokenIndex].mX == 31 || mTokens[tokenIndex].mX == 95 || mTokens[tokenIndex].mX == 159 ||
                 mTokens[tokenIndex].mX == 223) {
                 mTokens[tokenIndex].mX++;
                 if (mIsTokenMovingUp[tokenIndex] == 1) {
-                    mTokenDirections[tokenIndex] = 1;
+                    mTokenDirections[tokenIndex] = TOKEN_DIRECTION_MINUS_Y;
                 } else {
-                    mTokenDirections[tokenIndex] = 6;
+                    mTokenDirections[tokenIndex] = TOKEN_DIRECTION_PLUS_Y;
                 }
                 mTokenInkIds[tokenIndex] = 1;
                 StartSoundAndSetupTracks(NCS_SE_MGS_TURN2, 6, 0, scaledRow,
                                          ComputeSoundPanFromFixedX(mTokens[tokenIndex].mX << 12));
                 return;
             }
-            if (TryStepToken(tokenIndex, 7)) {
+            if (TryStepToken(tokenIndex, TOKEN_DIRECTION_PLUS_X_PLUS_Y)) {
                 return;
             }
-            if (TryStepToken(tokenIndex, 6)) {
+            if (TryStepToken(tokenIndex, TOKEN_DIRECTION_PLUS_Y)) {
                 return;
             }
-            if (TryStepToken(tokenIndex, 4)) {
+            if (TryStepToken(tokenIndex, TOKEN_DIRECTION_PLUS_X)) {
                 return;
             }
-            if (TryStepToken(tokenIndex, 5)) {
+            if (TryStepToken(tokenIndex, TOKEN_DIRECTION_MINUS_X_PLUS_Y)) {
                 return;
             }
-            if (!TryStepToken(tokenIndex, 2)) {
-                mTokenDirections[tokenIndex] = 0;
+            if (!TryStepToken(tokenIndex, TOKEN_DIRECTION_PLUS_X_MINUS_Y)) {
+                mTokenDirections[tokenIndex] = TOKEN_DIRECTION_MINUS_X_MINUS_Y;
             }
             return;
     }
@@ -835,31 +835,31 @@ BOOL UnkStruct_020c5f08::TryStepToken(s32 tokenIndex, s32 direction) {
     s32 column = mTokens[tokenIndex].mX;
     s32 mapRow = mTokens[tokenIndex].mY + 184;
     switch (direction) {
-        case 0:
+        case TOKEN_DIRECTION_MINUS_X_MINUS_Y:
             column--;
             mapRow--;
             break;
-        case 1:
+        case TOKEN_DIRECTION_MINUS_Y:
             mapRow--;
             break;
-        case 2:
+        case TOKEN_DIRECTION_PLUS_X_MINUS_Y:
             column++;
             mapRow--;
             break;
-        case 3:
+        case TOKEN_DIRECTION_MINUS_X:
             column--;
             break;
-        case 4:
+        case TOKEN_DIRECTION_PLUS_X:
             column++;
             break;
-        case 5:
+        case TOKEN_DIRECTION_MINUS_X_PLUS_Y:
             column--;
             mapRow++;
             break;
-        case 6:
+        case TOKEN_DIRECTION_PLUS_Y:
             mapRow++;
             break;
-        case 7:
+        case TOKEN_DIRECTION_PLUS_X_PLUS_Y:
             column++;
             mapRow++;
             break;
