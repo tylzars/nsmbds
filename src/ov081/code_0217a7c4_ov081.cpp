@@ -27,43 +27,43 @@
 
 inline Vector::Vector() {}
 
-static inline Unk0217b8a4Fn func_ov081_0217afcc_inline6() {
+static inline PakkunFn func_ov081_0217afcc_inline6() {
     return &Pakkun::AdvanceShrinkCreateThenEnd;
 }
 
-static inline Unk0217b8a4Fn func_ov081_0217afcc_inline5() {
+static inline PakkunFn func_ov081_0217afcc_inline5() {
     return &Pakkun::AdvanceShrinkCreateThenEnd;
 }
 
-static inline Unk0217b8a4Fn func_ov081_0217b24c_inline2() {
+static inline PakkunFn func_ov081_0217b24c_inline2() {
     return &Pakkun::AdvanceRotateAndAddProjectile;
 }
 
-static inline Unk0217b8a4Fn func_ov081_0217afcc_inline2() {
+static inline PakkunFn func_ov081_0217afcc_inline2() {
     return &Pakkun::AdvanceShrinkCreateThenEnd;
 }
 
-static inline Unk0217b8a4Fn func_ov081_0217b11c_inline() {
+static inline PakkunFn func_ov081_0217b11c_inline() {
     return &Pakkun::AdvanceFaceUntilAnimationEnds;
 }
 
-static inline Unk0217b8a4Fn func_ov081_0217afcc_inline4() {
+static inline PakkunFn func_ov081_0217afcc_inline4() {
     return &Pakkun::AdvanceShrinkCreateThenEnd;
 }
 
-static inline Unk0217b8a4Fn func_ov081_0217afcc_inline3() {
+static inline PakkunFn func_ov081_0217afcc_inline3() {
     return &Pakkun::AdvanceShrinkCreateThenEnd;
 }
 
-static inline Unk0217b8a4Fn func_ov081_0217afcc_inline() {
+static inline PakkunFn func_ov081_0217afcc_inline() {
     return &Pakkun::AdvanceShrinkCreateThenEnd;
 }
 
-static inline Unk0217b8a4Fn func_ov081_0217b24c_inline() {
+static inline PakkunFn func_ov081_0217b24c_inline() {
     return &Pakkun::AdvanceRotateAndAddProjectile;
 }
 
-static inline Unk0217b8a4Fn func_ov081_0217afcc_inline7() {
+static inline PakkunFn func_ov081_0217afcc_inline7() {
     return &Pakkun::AdvanceShrinkCreateThenEnd;
 }
 
@@ -87,7 +87,7 @@ s32 Pakkun::TryCreateModelsOrLocateTexture() {
     return mPakkunNsbmdAndNsbca.TryInitModelAndAnm(modelFileData, animationFileData, 0, 0, 0) != 0;
 }
 
-BOOL Pakkun::SetCurrentFunc(Unk0217b8a4Fn newFunc, s32 funcArgument) {
+BOOL Pakkun::SetCurrentFunc(PakkunFn newFunc, s32 funcArgument) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
             mCurrentFuncStep = -1;

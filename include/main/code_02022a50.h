@@ -93,7 +93,7 @@ ParticleEmitter *CreateEmitterAtWithThreeHalfwords(u32 resourceId, Vector *posit
 void StoreEmitterThreeHalfwords(ParticleEmitter *particleEmitter, void *b);
 ParticleEmitter *CreateEmitterAtWithOptionalCallback(u32 resourceId, Vector *position, void *c, Unk02022aacFn d);
 ParticleEmitter *CreateEmitterAt(u32 resourceId, Vector *position);
-void func_02022be4(void);
+void DrawEmitterManagers(void);
 u32 LookupSecondResourceFileId(void);
 const SecondResourceRow *FindSecondResourceRow(s32 flatIndex);
 u32 AllocEmitterPoolBytes(s32 a);

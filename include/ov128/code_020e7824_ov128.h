@@ -8,5 +8,5 @@ extern u16 *gCellPosYTables[];
 extern u8 gLevelNewPatternValues[];
 extern u8 gGridSideByLevel[];
 extern u8 gScrambleTouchCountByLevel[];
-extern Unk020e6094FnA gGridCellStateAdvanceFuncs[];
+extern GridSceneIndexFn gGridCellStateAdvanceFuncs[];
 extern GridSceneVoidNoArgFn gGridStateAdvanceFuncs[];

@@ -1150,13 +1150,13 @@ public:
     void InitDrawParams(u8 a, s32 b, u32 c, s32 d);
     s32 ComputeOffsetAndRoundedOr(PlaneVector *a, PlaneVector *b, PlaneVector *c);
     BOOL TryLocateTextureById(u32 a);
-    void BuildPointsAndDraw(Vector *a, PlaneVector *b, PlaneVector *c, s32 *d, UnkStruct_0200314c *e, s32 f);
-    UnkStruct_0200314c *RefreshBandPoints(PlaneVector *a, PlaneVector *b, s32 *c, UnkStruct_0200314c *d, s32 e);
+    void BuildPointsAndDraw(Vector *a, PlaneVector *b, PlaneVector *c, s32 *d, BandPoint *e, s32 f);
+    BandPoint *RefreshBandPoints(PlaneVector *a, PlaneVector *b, s32 *c, BandPoint *d, s32 e);
     void FlushAndDraw(Vector *a, s32 b);
     void ResetPointsAndParams(u8 a, s32 b);
     PlaneVector *RefreshExtendedPoints(s32 a);
     void RefreshExtendedLengths(s32 a);
-    void Draw(Vector *a, UnkStruct_0200314c *b, UnkStruct_0200314c *c);
+    void Draw(Vector *a, BandPoint *b, BandPoint *c);
 
     /* 00 */ TextureHolder mTexture;
     /* 08 */ s32 mPrimitiveType;
@@ -1166,7 +1166,7 @@ public:
     /* 19 */ u8 pad_19[3];
     /* 1c */ PlaneVector mCurvePoints[9];
     /* 88 */ s32 mCurveDistances[8];
-    /* a8 */ UnkStruct_0200314c mBandPoints[25];
+    /* a8 */ BandPoint mBandPoints[25];
     /* 238 */ PlaneVector mControlPoints[4];
     /* 268 */ PlaneVector mExtendedPoints[5];
     /* 2a4 */ s32 mSegmentLengths[3];

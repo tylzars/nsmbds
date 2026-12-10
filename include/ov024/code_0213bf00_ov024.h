@@ -16,7 +16,7 @@ struct ProcessKindRecord;
 
 class Karon;
 
-typedef BOOL (Karon::*Unk0213f470Fn)();
+typedef BOOL (Karon::*KaronFn)();
 
 class Collider;
 
@@ -49,7 +49,7 @@ public:
     BOOL AdvanceMoveByFacing();
     u32 RefreshContactBits();
     void AdvanceCurrentFuncOrDefault();
-    BOOL SetCurrentFunc(Unk0213f470Fn *a);
+    BOOL SetCurrentFunc(KaronFn *a);
 
     /* 4bc */ ModelRenderAnimation mKaronHeadNsbmdAndNsbca;
     /* 564 */ TileContact mHeadTileContact;
@@ -59,8 +59,8 @@ public:
     /* 670 */ Vector mHeadNodePos;
     /* 680 */ Vector mHeadSurfaceVelocity;
     /* 690 */ Rotation mHeadRotation;
-    /* 69c */ Unk0213f470Fn *mCurrentFuncEntry;
-    /* 6a0 */ Unk0213f470Fn *mSavedFuncEntry;
+    /* 69c */ KaronFn *mCurrentFuncEntry;
+    /* 6a0 */ KaronFn *mSavedFuncEntry;
     /* 6a4 */ s32 mHeadRotationOffsetY;
     /* 6a8 */ s32 mLastSurfaceVelocityX;
     /* 6ac */ s16 mNodeAngle;
@@ -107,12 +107,12 @@ extern const s16 gKaronNodeAngleLimits[12];
 extern const ColliderParams gLargeKaronColliderParams;
 extern const ColliderParams gKaronColliderParams;
 extern const s16 gKaronNodeAngleStepsPerCall[18];
-extern Unk0213f470Fn gKaronHoldDetachedFuncEntry;
-extern Unk0213f470Fn gKaronHeadReattachFuncEntry;
-extern Unk0213f470Fn gKaronNodeAngleOscillationFuncEntry;
-extern Unk0213f470Fn gKaronDetachAnimationFuncEntry;
-extern Unk0213f470Fn gKaronFlipFacingFuncEntry;
-extern Unk0213f470Fn gKaronDefaultFuncEntry;
+extern KaronFn gKaronHoldDetachedFuncEntry;
+extern KaronFn gKaronHeadReattachFuncEntry;
+extern KaronFn gKaronNodeAngleOscillationFuncEntry;
+extern KaronFn gKaronDetachAnimationFuncEntry;
+extern KaronFn gKaronFlipFacingFuncEntry;
+extern KaronFn gKaronDefaultFuncEntry;
 
 void WriteKaronNodeRotationZ(NNSG3dRS *nodeCallbackState);
 BOOL LoadKaronFiles(void);

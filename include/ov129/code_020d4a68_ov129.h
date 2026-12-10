@@ -9,10 +9,10 @@
 
 class Process;
 
-class UnkStruct_020d53f8 : public PlayerCounter {
+class TokenPayoutCounter : public PlayerCounter {
 public:
-    UnkStruct_020d53f8();
-    ~UnkStruct_020d53f8();
+    TokenPayoutCounter();
+    ~TokenPayoutCounter();
     virtual void InitForPlayerWithAmount(s32 a, s32 b);
     virtual PlaneVector GetAmountPos();
     virtual PlaneVector GetTouchPos();
@@ -64,13 +64,13 @@ public:
     /* 3e */ s16 mSecondValue;
 };
 
-class UnkStruct_020d9000;
-typedef void (UnkStruct_020d9000::*Unk020d9000Fn)();
+class MultiDiceScene;
+typedef void (MultiDiceScene::*MultiDiceSceneFn)();
 
-class UnkStruct_020d9000 : public UnkStruct_020b979c {
+class MultiDiceScene : public MultiSingleCameraScene {
 public:
-    UnkStruct_020d9000() {}
-    virtual ~UnkStruct_020d9000();
+    MultiDiceScene() {}
+    virtual ~MultiDiceScene();
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
     virtual s32 AdvanceOnExecute();
@@ -109,15 +109,15 @@ public:
     void StartFirstPlayerCycle();
     BOOL IsConfirmHandlerAndGroupsAtTargets();
 
-    /* 97c */ Unk020d9000Fn mHandlerFunc;
+    /* 97c */ MultiDiceSceneFn mHandlerFunc;
     /* 984 */ u8 pad_984[0x8];
-    /* 98c */ UnkStruct_020bbea0 mTokenSlots[32];
+    /* 98c */ LiveToken mTokenSlots[32];
     /* 118c */ LivePool mTokenPool;
     /* 129c */ Dealer mDealer;
     /* 160c */ PlayerCycle mPlayerCycle;
     /* 1620 */ MultiDie mDice[20];
     /* 1bc0 */ PlayerDice mPlayerDice[4];
-    /* 1cc0 */ UnkStruct_020d53f8 mPlayerCounters[4];
+    /* 1cc0 */ TokenPayoutCounter mPlayerCounters[4];
     /* 1f10 */ s32 mUnk_1f10;
     /* 1f14 */ s32 mBlinkingValueMask;
     /* 1f18 */ s32 mRoundCount;
@@ -137,4 +137,4 @@ public:
 };
 
 Process *CreatePaddleBallScene(void);
-BOOL AdvanceAllCounterOffsets(UnkStruct_020d53f8 *counters);
+BOOL AdvanceAllCounterOffsets(TokenPayoutCounter *counters);

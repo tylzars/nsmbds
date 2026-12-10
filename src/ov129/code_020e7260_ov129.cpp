@@ -247,15 +247,15 @@ s32 MultiFindScene::TryInitOnCreate() {
 s32 MultiFindScene::AdvanceOnExecute() {
     (this->*gMultiFindStateAdvanceFuncs[mState])();
     mEntriesAndCounters.AdvanceBlinkingAndOffsetMove();
-    PTR_AT(LivePool, this, 0x504)->func_ov129_020bf920();
-    PTR_AT(LivePool, this, 0x610)->func_ov129_020bf920();
+    PTR_AT(LivePool, this, 0x504)->UpdateLiveItems();
+    PTR_AT(LivePool, this, 0x610)->UpdateLiveItems();
     return 1;
 }
 
 s32 MultiFindScene::DrawObject() {
     NopBeforeDraw();
-    PTR_AT(LivePool, this, 0x504)->func_ov129_020bf8f0();
-    PTR_AT(LivePool, this, 0x610)->func_ov129_020bf8f0();
+    PTR_AT(LivePool, this, 0x504)->DrawLiveItems();
+    PTR_AT(LivePool, this, 0x610)->DrawLiveItems();
     DrawCurtains();
     mEntriesAndCounters.DrawEntriesAndCounters();
     DrawTargetKind();

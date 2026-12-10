@@ -361,7 +361,7 @@ void MultiMissileScene::EnterResultState() {
 void MultiMissileScene::NopHandler() {}
 
 s32 MultiMissileScene::AdvanceOnExecute() {
-    PTR_AT(LivePool, this, 0x29b8)->func_ov129_020bf920();
+    PTR_AT(LivePool, this, 0x29b8)->UpdateLiveItems();
     (this->*mHandlerFunc)();
     UpdateSupplies();
     UpdateMissiles();
@@ -396,7 +396,7 @@ s32 MultiMissileScene::DrawObject() {
     }
     NNS_G3dGlbLightVector(0, lightVector.x, lightVector.y, lightVector.z);
     NNS_G3dGlbLightColor(0, 0x7fff);
-    PTR_AT(LivePool, this, 0x29b8)->func_ov129_020bf8f0();
+    PTR_AT(LivePool, this, 0x29b8)->DrawLiveItems();
     DrawSupplies();
     DrawMissiles();
     DrawPlayers();
@@ -1725,13 +1725,13 @@ void Thrower::ResolveSupplyContacts() {
     }
 }
 
-void UnkStruct_0210921c::StartFromRecord(Unk020bbb7cA *tokenRequestPtr) {
+void UnkStruct_0210921c::StartFromRecord(LiveItemStartRecord *tokenRequestPtr) {
     PlaneVector tokenPos = tokenRequestPtr->mStartPos;
     StartAtPosWithAmount(&tokenPos, tokenRequestPtr->mPlayerIndex, tokenRequestPtr->mAmount);
 }
 
 void LivePool::func_ov129_021091d8(PlaneVector *posPtr, s16 playerIndex, s16 amount) {
-    Unk020bbb7cA tokenRequest;
+    LiveItemStartRecord tokenRequest;
     tokenRequest.mStartPos.mX = posPtr->mX;
     tokenRequest.mStartPos.mY = posPtr->mY;
     tokenRequest.mPlayerIndex = playerIndex;

@@ -37,13 +37,13 @@ public:
     /* 9c */ PlaneVector mDrawTargetPos;
 };
 
-class UnkStruct_02100d04;
-typedef void (UnkStruct_02100d04::*Unk02100d04Fn)();
+class MultiDraggableCardScene;
+typedef void (MultiDraggableCardScene::*MultiDraggableCardSceneFn)();
 
-class UnkStruct_02100d04 : public UnkStruct_020b979c {
+class MultiDraggableCardScene : public MultiSingleCameraScene {
 public:
-    UnkStruct_02100d04() {}
-    virtual ~UnkStruct_02100d04();
+    MultiDraggableCardScene() {}
+    virtual ~MultiDraggableCardScene();
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
     virtual s32 AdvanceOnExecute();
@@ -105,7 +105,7 @@ public:
     /* 5885 */ u8 mIsEntryShownByPlayer[4];
     /* 5889 */ u8 pad_5889[0x3];
     /* 588c */ RankRows mRankRows;
-    /* 5920 */ Unk02100d04Fn mHandlerFunc;
+    /* 5920 */ MultiDraggableCardSceneFn mHandlerFunc;
 };
 
 PlaneVector ComputeCenterPilePos(s32 pileIndex);

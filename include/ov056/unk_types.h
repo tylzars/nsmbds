@@ -86,7 +86,7 @@ public:
 
 class SledgeBros;
 
-typedef BOOL (SledgeBros::*Unk02173e1cFn)();
+typedef BOOL (SledgeBros::*SledgeBrosFn)();
 
 class Collider;
 
@@ -119,7 +119,7 @@ public:
     BOOL AdvanceAnimationThenJump();
     BOOL AdvanceThrowThenJump();
     BOOL AdvanceBackAndForth();
-    BOOL SetCurrentFunc(Unk02173e1cFn *a);
+    BOOL SetCurrentFunc(SledgeBrosFn *a);
 
     /* 4ba */ u8 pad_4ba[2];
     /* 4bc */ Collider mSecondCollider;
@@ -128,7 +128,7 @@ public:
     /* 574 */ s32 mColliderHalfWidth;
     /* 578 */ s32 mColliderHalfHeight;
     /* 57c */ ModelRender mProjectileModel;
-    /* 60c */ Unk02173e1cFn *mCurrentFuncEntry;
+    /* 60c */ SledgeBrosFn *mCurrentFuncEntry;
     /* 610 */ FixedTileBoundsRecord mTileBoundsRecord;
     /* 620 */ Vector mThrowNodePos;
     /* 630 */ Vector mProjectilePos;
@@ -167,10 +167,10 @@ extern const ColliderParams gAllKindsColliderParams;
 extern Unk021726c0Fn gJumpAndThrowHammersFuncEntry;
 extern Unk021726c0Fn gMoveAndThrowBoomerangsFuncEntry;
 extern Unk021726c0Fn gJumpAndThrowKindThreeFuncEntry;
-extern Unk02173e1cFn gBackAndForthFuncEntry;
-extern Unk02173e1cFn gThrowThenJumpFuncEntry;
-extern Unk02173e1cFn gLandingAnimationFuncEntry;
-extern Unk02173e1cFn gSledgeBrosJumpFuncEntry;
-extern Unk02173e1cFn gAnimationThenJumpFuncEntry;
+extern SledgeBrosFn gBackAndForthFuncEntry;
+extern SledgeBrosFn gThrowThenJumpFuncEntry;
+extern SledgeBrosFn gLandingAnimationFuncEntry;
+extern SledgeBrosFn gSledgeBrosJumpFuncEntry;
+extern SledgeBrosFn gAnimationThenJumpFuncEntry;
 extern const ColliderParams gMainColliderParams;
 extern const ColliderParams gSecondColliderParams;

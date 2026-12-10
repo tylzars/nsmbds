@@ -135,7 +135,7 @@ void SurfaceRebounder::AddRippleAndEmitterOnCrossing() {
         surfacePos.x = mPos.x;
         surfacePos.y = surfaceHeight;
         surfacePos.z = v4;
-        func_020221d8(surfacePos);
+        CreateEmitters161And162At(surfacePos);
     }
 }
 

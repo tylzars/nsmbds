@@ -6,7 +6,7 @@
 class PieceZoneScene;
 struct KindTableRecord;
 typedef void (PieceZoneScene::*PieceZoneSceneIndexFn)(s32);
-typedef void (PieceZoneScene::*Unk020cbb38FnB)();
+typedef void (PieceZoneScene::*PieceZoneSceneVoidNoArgFn)();
 
 typedef struct Unk020cbb38A {
     /* 00 */ s32 mPosX;
@@ -93,7 +93,7 @@ public:
     void StartTopActorFrameUp();
     void DrawTopActor();
     void AdvanceTopFrameDown(s32 a);
-    void func_ov128_020c878c(s32 a);
+    void NopTopActorStateHandler(s32 a);
     void AdvanceTopFrameUp(s32 a);
     void ClearTopActorCounter(s32 a);
     void AdvanceTopActor();
@@ -110,7 +110,7 @@ public:
     void ClearZoneActorFlags();
     void DrawEntranceActors();
     void AdvanceEntranceFrameDown(s32 a);
-    void func_ov128_020c8cec(s32 a);
+    void NopEntranceActorStateHandler(s32 a);
     void AdvanceEntranceFrameUp(s32 a);
     void ClearEntranceActorCounter(s32 a);
     void AdvanceEntranceActors();
@@ -127,7 +127,7 @@ public:
     void ReflectAtWalls(s32 a);
     void DrawPieces();
     void AssignGridSlots();
-    void func_ov128_020c9ec4(s32 a);
+    void NopPieceStepHandler(s32 a);
     void AdvanceMoveToGridSlot(s32 a);
     void NopStateHandler(s32 a);
     void AdvanceMoveOffScreen(s32 a);
@@ -185,8 +185,8 @@ public:
     /* 41b6 */ u8 pad_41b6[0x2];
 };
 
-extern Unk020cbb38FnB gMainStepAdvanceFuncs[];
-extern Unk020cbb38FnB gMainStateAdvanceFuncs[];
+extern PieceZoneSceneVoidNoArgFn gMainStepAdvanceFuncs[];
+extern PieceZoneSceneVoidNoArgFn gMainStateAdvanceFuncs[];
 extern const u16 gPieceAddDelays[];
 extern PieceZoneSceneIndexFn gTopActorStateAdvanceFuncs[];
 extern PieceZoneSceneIndexFn gZoneActorStateAdvanceFuncs[];

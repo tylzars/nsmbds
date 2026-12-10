@@ -36,10 +36,10 @@ BOOL LoadWCannonFiles(void) {
     return TRUE;
 }
 
-Unk0217fd20Fn gWCannonRotateNodesFuncEntry;
+WCannonFn gWCannonRotateNodesFuncEntry;
 ProcessKindRecord gWCannonRecord = {{CreateWCannon, 0x10d, 0x67}, LoadWCannonFiles};
-Unk0217fd20Fn gWCannonAfterLaunchFuncEntry;
-BOOL WCannon::SetCurrentFunc(Unk0217fd20Fn *newFuncEntry) {
+WCannonFn gWCannonAfterLaunchFuncEntry;
+BOOL WCannon::SetCurrentFunc(WCannonFn *newFuncEntry) {
     if (mCurrentFuncEntry != newFuncEntry) {
         if (mCurrentFuncEntry != 0) {
             mCurrentFuncStep = -1;
@@ -409,11 +409,11 @@ struct Init {
     }
 };
 
-Unk0217fd20Fn gWCannonNodeTranslateFuncEntry;
+WCannonFn gWCannonNodeTranslateFuncEntry;
 BoundsRecord gWCannonBoundsRecord = {-0xc000, 0x18000, 0xc000, -0x10000, RecordWCannonNearbyPlayer, 0, 0};
 const s16 data_ov089_0217f938[2] = {-0x1c00, 0x1c00};
-Unk0217fd20Fn gWCannonLaunchPlayerFuncEntry;
-Unk0217fd20Fn gWCannonDefaultFuncEntry;
+WCannonFn gWCannonLaunchPlayerFuncEntry;
+WCannonFn gWCannonDefaultFuncEntry;
 const ColliderParams gWCannonColliderParams = {0, -0x18000, 0x18000, 0x16000, 4, 0, 3, 0xfffe, 0, 0};
-Unk0217fd20Fn gWCannonNodeAngleToLimitFuncEntry;
+WCannonFn gWCannonNodeAngleToLimitFuncEntry;
 static Init sInit;

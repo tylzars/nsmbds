@@ -127,7 +127,7 @@ BOOL Bakudan::AdvanceFallWithRipple(s32 a) {
                 effectPos.x = v1;
                 effectPos.y = surfaceHeight;
                 effectPos.z = v2;
-                func_020221fc(effectPos);
+                CreateEmitters165And166At(effectPos);
                 StartSoundId(SE_OBJ_SPRAY, &mPos);
                 AddSurfaceRipple(mPos.x, 1);
                 mUnk_4cd = 1;

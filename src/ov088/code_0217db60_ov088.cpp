@@ -173,7 +173,7 @@ void MirroredLinePair::AdvanceHoldAfterSubtractSpeed() {
     MarkAttachedAndSetLineAngles();
 }
 
-void MirroredLinePair::func_ov088_0217df78() {}
+void MirroredLinePair::NopEnterAngleTowardZeroState() {}
 
 void MirroredLinePair::AdvanceAngleTowardZero() {
     mRotation.mAngleZ = mRotation.mAngleZ - mAnglePerCall;
@@ -183,7 +183,7 @@ void MirroredLinePair::AdvanceAngleTowardZero() {
     MarkAttachedAndSetLineAngles();
 }
 
-void MirroredLinePair::func_ov088_0217df14() {
+void MirroredLinePair::EnterAddSpeedToAngleState() {
     mSpeedAmplitude = 0x100;
     mAngleSpeed = mSpeedAmplitude;
     mSpeedReductionPerCall = 0x20;
@@ -262,48 +262,48 @@ BOOL LoadMirroredLinePairFiles(void) {
     return TRUE;
 }
 
-static inline Unk02181f44Fn data_ov088_02181ea8_inline() {
+static inline MirroredLinePairFn data_ov088_02181ea8_inline() {
     return &MirroredLinePair::AdvanceHoldAfterAddSpeed;
 }
-static inline Unk02181f44Fn data_ov088_02181ea0_inline() {
+static inline MirroredLinePairFn data_ov088_02181ea0_inline() {
     return &MirroredLinePair::AdvanceAddSpeedToAngle;
 }
-static inline Unk02181f44Fn data_ov088_02181ef8_inline() {
+static inline MirroredLinePairFn data_ov088_02181ef8_inline() {
     return &MirroredLinePair::NopStateHandler;
 }
-static inline Unk02181f44Fn data_ov088_02181ef0_inline() {
+static inline MirroredLinePairFn data_ov088_02181ef0_inline() {
     return &MirroredLinePair::EnterSpeedCyclesState;
 }
-static inline Unk02181f44Fn data_ov088_02181ee8_inline() {
+static inline MirroredLinePairFn data_ov088_02181ee8_inline() {
     return &MirroredLinePair::EnterHoldAfterSubtractSpeedState;
 }
-static inline Unk02181f44Fn data_ov088_02181ee0_inline() {
-    return &MirroredLinePair::func_ov088_0217df78;
+static inline MirroredLinePairFn data_ov088_02181ee0_inline() {
+    return &MirroredLinePair::NopEnterAngleTowardZeroState;
 }
-static inline Unk02181f44Fn data_ov088_02181ed8_inline() {
-    return &MirroredLinePair::func_ov088_0217df14;
+static inline MirroredLinePairFn data_ov088_02181ed8_inline() {
+    return &MirroredLinePair::EnterAddSpeedToAngleState;
 }
-static inline Unk02181f44Fn data_ov088_02181eb0_inline() {
+static inline MirroredLinePairFn data_ov088_02181eb0_inline() {
     return &MirroredLinePair::AdvanceHoldAfterSubtractSpeed;
 }
-static inline Unk02181f44Fn data_ov088_02181ec8_inline() {
+static inline MirroredLinePairFn data_ov088_02181ec8_inline() {
     return &MirroredLinePair::AdvanceAngleTowardZero;
 }
-static inline Unk02181f44Fn data_ov088_02181ec0_inline() {
+static inline MirroredLinePairFn data_ov088_02181ec0_inline() {
     return &MirroredLinePair::AdvanceAngleTowardLimit;
 }
-static inline Unk02181f44Fn data_ov088_02181eb8_inline() {
+static inline MirroredLinePairFn data_ov088_02181eb8_inline() {
     return &MirroredLinePair::AdvanceSubtractSpeedFromAngle;
 }
-static inline Unk02181f44Fn data_ov088_02181ed0_inline() {
+static inline MirroredLinePairFn data_ov088_02181ed0_inline() {
     return &MirroredLinePair::EnterHoldAfterAddSpeedState;
 }
-Unk02181f44Fn gMirroredLinePairStateEnterFuncs[6] = {
+MirroredLinePairFn gMirroredLinePairStateEnterFuncs[6] = {
     data_ov088_02181ed0_inline(), data_ov088_02181ef8_inline(), data_ov088_02181ef0_inline(),
     data_ov088_02181ee8_inline(), data_ov088_02181ee0_inline(), data_ov088_02181ed8_inline(),
 };
 
-Unk02181f44Fn gMirroredLinePairStateAdvanceFuncs[6] = {
+MirroredLinePairFn gMirroredLinePairStateAdvanceFuncs[6] = {
     data_ov088_02181ea8_inline(), data_ov088_02181ec0_inline(), data_ov088_02181eb8_inline(),
     data_ov088_02181eb0_inline(), data_ov088_02181ec8_inline(), data_ov088_02181ea0_inline(),
 };

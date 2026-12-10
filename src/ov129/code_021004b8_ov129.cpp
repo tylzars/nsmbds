@@ -27,7 +27,7 @@ KindTableRecord data_ov129_0211b3cc = {{func_ov129_02102ec4, 0x175, 0x175}, 2, 6
 DraggableCard::DraggableCard() {}
 
 Process *func_ov129_02102ec4() {
-    return new UnkStruct_02100d04();
+    return new MultiDraggableCardScene();
 }
 
 PlaneVector DraggableCard::GetDrawPos() {
@@ -164,7 +164,7 @@ void DraggableCard::StartDrawMoveToPosInFrames(PlaneVector *targetPosPtr, s32 fr
     mDrawSpeedPerCall.mY = speedVertical;
 }
 
-s32 UnkStruct_02100d04::TryInitOnCreate() {
+s32 MultiDraggableCardScene::TryInitOnCreate() {
     LoadMainBg3();
     LoadSubBg3();
     gMainDispcntFlags = 17;
@@ -202,12 +202,12 @@ s32 UnkStruct_02100d04::TryInitOnCreate() {
     return 1;
 }
 
-void UnkStruct_02100d04::ResetForStartCode(s32 a) {
+void MultiDraggableCardScene::ResetForStartCode(s32 a) {
     mDealSequenceCount = 0;
     mDealer.StartShuffleThenDeal(4, gPresentParticipantCount, &mDealSequenceCount);
     mDealer.mUnk_2ea = 1;
     mDealer.mMode = 2;
-    mHandlerFunc = &UnkStruct_02100d04::StartIntroDecks;
+    mHandlerFunc = &MultiDraggableCardScene::StartIntroDecks;
     for (s32 i = 0; i < 4; i++) {
         for (s32 j = 0; j < 4; j++) {
             mHandCards[i][j] = NULL;
@@ -232,7 +232,7 @@ void UnkStruct_02100d04::ResetForStartCode(s32 a) {
     SetupShuffledDecks();
 }
 
-void UnkStruct_02100d04::SetupShuffledDecks() {
+void MultiDraggableCardScene::SetupShuffledDecks() {
     for (s32 i = 0; i < 4; i++) {
         for (s32 j = 0; j < 104; j++) {
             mDecks[i][j] = NULL;
@@ -259,13 +259,13 @@ void UnkStruct_02100d04::SetupShuffledDecks() {
     }
 }
 
-s32 UnkStruct_02100d04::TryAllowSceneFinish(s32 a) {
+s32 MultiDraggableCardScene::TryAllowSceneFinish(s32 a) {
     return 1;
 }
 
-void UnkStruct_02100d04::NotifyDealCycleReached() {}
+void MultiDraggableCardScene::NotifyDealCycleReached() {}
 
-s32 UnkStruct_02100d04::AdvanceOnExecute() {
+s32 MultiDraggableCardScene::AdvanceOnExecute() {
     mRankRows.AdvanceHandlerFunc();
     mDealer.AdvanceHandlerLightsAndPathModel();
     if (mHandlerFunc != 0) {
@@ -275,7 +275,7 @@ s32 UnkStruct_02100d04::AdvanceOnExecute() {
     return 1;
 }
 
-void UnkStruct_02100d04::AdvanceCards() {
+void MultiDraggableCardScene::AdvanceCards() {
     for (s32 i = 0; i < 4; i++) {
         if (mCenterPiles[i] != NULL) {
             mCenterPiles[i]->AdvanceOpenProgressAndMove();
@@ -297,7 +297,7 @@ void UnkStruct_02100d04::AdvanceCards() {
     }
 }
 
-s32 UnkStruct_02100d04::DrawObject() {
+s32 MultiDraggableCardScene::DrawObject() {
     mUnk_c0.ResetView();
     mDealer.DrawModelsWithLights();
     mRankRows.DrawRows();
@@ -307,7 +307,7 @@ s32 UnkStruct_02100d04::DrawObject() {
     return 1;
 }
 
-void UnkStruct_02100d04::DrawRevealCountdown() {
+void MultiDraggableCardScene::DrawRevealCountdown() {
     if (mIsFinishedByPlayer[gOwnParticipantIndex] == 1) {
         return;
     }
@@ -325,7 +325,7 @@ void UnkStruct_02100d04::DrawRevealCountdown() {
     DrawFourDigitNumberWithMatrix(128, 96, digit, -1, -1, 2048, 0, 60);
 }
 
-void UnkStruct_02100d04::DrawEntriesCardsAndDeckCounts() {
+void MultiDraggableCardScene::DrawEntriesCardsAndDeckCounts() {
     for (s32 i = 0; i < 4; i++) {
         if (mIsEntryShownByPlayer[i] == 1) {
             PlaneVector entryHorizontalPos = ComputeDeckPos(i);
@@ -359,8 +359,8 @@ void UnkStruct_02100d04::DrawEntriesCardsAndDeckCounts() {
     }
 }
 
-void UnkStruct_02100d04::DrawPlayableCardHints() {
-    if (mHandlerFunc != &UnkStruct_02100d04::AdvanceCardDragsAndFinishes) {
+void MultiDraggableCardScene::DrawPlayableCardHints() {
+    if (mHandlerFunc != &MultiDraggableCardScene::AdvanceCardDragsAndFinishes) {
         return;
     }
     s32 ownIndex = gOwnParticipantIndex;
@@ -380,11 +380,11 @@ void UnkStruct_02100d04::DrawPlayableCardHints() {
     }
 }
 
-s32 UnkStruct_02100d04::Release() {
+s32 MultiDraggableCardScene::Release() {
     return 1;
 }
 
-DraggableCard *UnkStruct_02100d04::PopDeckCard(s32 playerIndex) {
+DraggableCard *MultiDraggableCardScene::PopDeckCard(s32 playerIndex) {
     DraggableCard *topCard = mDecks[playerIndex][0];
     for (s32 i = 0; i < 103; i++) {
         if (mDecks[playerIndex][i + 1] != NULL) {
@@ -397,13 +397,13 @@ DraggableCard *UnkStruct_02100d04::PopDeckCard(s32 playerIndex) {
     return topCard;
 }
 
-void UnkStruct_02100d04::StartIntroDecks() {
-    mHandlerFunc = &UnkStruct_02100d04::AdvanceIntroDecksThenDealHands;
+void MultiDraggableCardScene::StartIntroDecks() {
+    mHandlerFunc = &MultiDraggableCardScene::AdvanceIntroDecksThenDealHands;
     mIntroDeckIndex = 0;
     mIsDisplayMaskSet = 0;
 }
 
-void UnkStruct_02100d04::AdvanceIntroDecksThenDealHands() {
+void MultiDraggableCardScene::AdvanceIntroDecksThenDealHands() {
     if (mDealSequenceCount > 0 && mIsDisplayMaskSet == 0) {
         gMainDispcntFlags = gMainDispcntFlags & ~1;
         gMainDispcntFlags = gMainDispcntFlags | 8;
@@ -451,11 +451,11 @@ void UnkStruct_02100d04::AdvanceIntroDecksThenDealHands() {
             }
         }
     }
-    mHandlerFunc = &UnkStruct_02100d04::StartRevealCountdown;
+    mHandlerFunc = &MultiDraggableCardScene::StartRevealCountdown;
     mRevealTimer = 241;
 }
 
-void UnkStruct_02100d04::SetupRevealCards() {
+void MultiDraggableCardScene::SetupRevealCards() {
     RemoveButtonsOfKind(23);
     for (s32 i = 0; i < 4; i++) {
         mRevealSlotByPlayer[i] = -1;
@@ -501,10 +501,10 @@ void UnkStruct_02100d04::SetupRevealCards() {
             }
         }
     }
-    mHandlerFunc = &UnkStruct_02100d04::AdvanceUntilRevealCardsReady;
+    mHandlerFunc = &MultiDraggableCardScene::AdvanceUntilRevealCardsReady;
 }
 
-void UnkStruct_02100d04::AdvanceUntilRevealCardsReady() {
+void MultiDraggableCardScene::AdvanceUntilRevealCardsReady() {
     for (s32 i = 0; i < 4; i++) {
         if ((gParticipantFlags[i] & 2) != 0 && IsOutOfCards(i) == 0 && mIsRevealReadyByPlayer[i] == 0) {
             for (s32 j = 0; j < 4; j++) {
@@ -538,15 +538,15 @@ void UnkStruct_02100d04::AdvanceUntilRevealCardsReady() {
         }
     }
     mRevealTimer = 271;
-    mHandlerFunc = &UnkStruct_02100d04::StartRevealCountdown;
+    mHandlerFunc = &MultiDraggableCardScene::StartRevealCountdown;
 }
 
-void UnkStruct_02100d04::StartRevealCountdown() {
+void MultiDraggableCardScene::StartRevealCountdown() {
     RemoveButtonsOfKind(23);
-    mHandlerFunc = &UnkStruct_02100d04::AdvanceRevealCountdownThenReveal;
+    mHandlerFunc = &MultiDraggableCardScene::AdvanceRevealCountdownThenReveal;
 }
 
-void UnkStruct_02100d04::AdvanceRevealCountdownThenReveal() {
+void MultiDraggableCardScene::AdvanceRevealCountdownThenReveal() {
     mRevealTimer--;
     if (mRevealTimer == 60) {
         if (mIsFinishedByPlayer[gOwnParticipantIndex] == 0) {
@@ -593,11 +593,11 @@ void UnkStruct_02100d04::AdvanceRevealCountdownThenReveal() {
             }
         }
     }
-    mHandlerFunc = &UnkStruct_02100d04::StartCardDrags;
+    mHandlerFunc = &MultiDraggableCardScene::StartCardDrags;
 }
 
-void UnkStruct_02100d04::StartCardDrags() {
-    mHandlerFunc = &UnkStruct_02100d04::AdvanceCardDragsAndFinishes;
+void MultiDraggableCardScene::StartCardDrags() {
+    mHandlerFunc = &MultiDraggableCardScene::AdvanceCardDragsAndFinishes;
     for (s32 i = 0; i < 4; i++) {
         mNoTouchFramesByPlayer[i] = 0;
     }
@@ -605,7 +605,7 @@ void UnkStruct_02100d04::StartCardDrags() {
     mUnplayableFrames = 0;
 }
 
-void UnkStruct_02100d04::AdvanceCardDragsAndFinishes() {
+void MultiDraggableCardScene::AdvanceCardDragsAndFinishes() {
     s32 finishedCountAtStart = mFinishedCount;
     for (s32 i = 0; i < 4; i++) {
         if ((gParticipantFlags[i] & 2) != 0) {
@@ -722,7 +722,7 @@ void UnkStruct_02100d04::AdvanceCardDragsAndFinishes() {
         }
     }
     if (mFinishedCount >= gPresentParticipantCount - 1) {
-        mHandlerFunc = &UnkStruct_02100d04::StartEndTimer;
+        mHandlerFunc = &MultiDraggableCardScene::StartEndTimer;
         if (mIsFinishedByPlayer[gOwnParticipantIndex] == 0) {
             SetLowMusicTargetBigStepFlagOn();
         }
@@ -733,7 +733,7 @@ void UnkStruct_02100d04::AdvanceCardDragsAndFinishes() {
             }
         }
     }
-    if (mHandlerFunc == &UnkStruct_02100d04::AdvanceCardDragsAndFinishes && IsAnyHandCardPlayable() == 0) {
+    if (mHandlerFunc == &MultiDraggableCardScene::AdvanceCardDragsAndFinishes && IsAnyHandCardPlayable() == 0) {
         mUnplayableFrames++;
         if (mUnplayableFrames == 30) {
             if (mIsFinishedByPlayer[gOwnParticipantIndex] != 0) {
@@ -745,7 +745,7 @@ void UnkStruct_02100d04::AdvanceCardDragsAndFinishes() {
         if (mUnplayableFrames != 180) {
             return;
         }
-        mHandlerFunc = &UnkStruct_02100d04::SetupRevealCards;
+        mHandlerFunc = &MultiDraggableCardScene::SetupRevealCards;
         for (s32 i = 0; i < 4; i++) {
             if ((gParticipantFlags[i] & 2) != 0 && mDraggedCards[i] != NULL) {
                 mDraggedCards[i]->StartMoveToHome();
@@ -772,36 +772,36 @@ void UnkStruct_02100d04::AdvanceCardDragsAndFinishes() {
     OpenButton(23, 128, 72, 0, -1, 16);
 }
 
-void UnkStruct_02100d04::StartEndTimer() {
+void MultiDraggableCardScene::StartEndTimer() {
     mEndTimer = 120;
     RemoveButtonsOfKind(23);
-    mHandlerFunc = &UnkStruct_02100d04::AdvanceEndTimerThenStartRanking;
+    mHandlerFunc = &MultiDraggableCardScene::AdvanceEndTimerThenStartRanking;
 }
 
-void UnkStruct_02100d04::AdvanceEndTimerThenStartRanking() {
+void MultiDraggableCardScene::AdvanceEndTimerThenStartRanking() {
     mEndTimer--;
     if (mEndTimer <= 0) {
-        mHandlerFunc = &UnkStruct_02100d04::StartRankingAndClearEntries;
+        mHandlerFunc = &MultiDraggableCardScene::StartRankingAndClearEntries;
     }
 }
 
-void UnkStruct_02100d04::StartRankingAndClearEntries() {
+void MultiDraggableCardScene::StartRankingAndClearEntries() {
     RemoveButtonsOfKind(24);
     for (s32 i = 0; i < 4; i++) {
         mIsEntryShownByPlayer[i] = 0;
     }
-    mHandlerFunc = &UnkStruct_02100d04::AdvanceUntilRankingDone;
+    mHandlerFunc = &MultiDraggableCardScene::AdvanceUntilRankingDone;
     mRankRows.StartRanking();
 }
 
-void UnkStruct_02100d04::AdvanceUntilRankingDone() {
+void MultiDraggableCardScene::AdvanceUntilRankingDone() {
     if (mRankRows.mIsRevealDone != 0) {
-        mHandlerFunc = &UnkStruct_02100d04::StartFinalRankMessage;
+        mHandlerFunc = &MultiDraggableCardScene::StartFinalRankMessage;
     }
 }
 
-void UnkStruct_02100d04::StartFinalRankMessage() {
-    mHandlerFunc = &UnkStruct_02100d04::NopHandler;
+void MultiDraggableCardScene::StartFinalRankMessage() {
+    mHandlerFunc = &MultiDraggableCardScene::NopHandler;
     s32 isTied = 1;
     for (s32 i = 0; i < 4; i++) {
         if ((gParticipantFlags[i] & 2) != 0 && mRankByPlayer[i] > 0) {
@@ -817,7 +817,7 @@ void UnkStruct_02100d04::StartFinalRankMessage() {
     }
 }
 
-void UnkStruct_02100d04::NopHandler() {}
+void MultiDraggableCardScene::NopHandler() {}
 
 PlaneVector ComputeDeckPos(s32 playerIndex) {
     if (playerIndex == gOwnParticipantIndex) {
@@ -854,7 +854,7 @@ PlaneVector ComputeCenterPilePos(s32 pileIndex) {
     return PlaneVector(((pileIndex << 6) + 32) << 12, 0x28000);
 }
 
-s32 UnkStruct_02100d04::CountDeckCards(s32 playerIndex) {
+s32 MultiDraggableCardScene::CountDeckCards(s32 playerIndex) {
     s32 count = 0;
     for (s32 i = 0; i < 104; i++) {
         if (mDecks[playerIndex][i] == NULL) {
@@ -865,7 +865,7 @@ s32 UnkStruct_02100d04::CountDeckCards(s32 playerIndex) {
     return count;
 }
 
-s32 UnkStruct_02100d04::CountHandCards(s32 playerIndex) {
+s32 MultiDraggableCardScene::CountHandCards(s32 playerIndex) {
     s32 count = 0;
     for (s32 i = 0; i < 4; i++) {
         if (mHandCards[playerIndex][i] != NULL) {
@@ -875,7 +875,7 @@ s32 UnkStruct_02100d04::CountHandCards(s32 playerIndex) {
     return count;
 }
 
-BOOL UnkStruct_02100d04::IsRankAdjacent(DraggableCard *card, DraggableCard *centerCard) {
+BOOL MultiDraggableCardScene::IsRankAdjacent(DraggableCard *card, DraggableCard *centerCard) {
     u8 rank = card->mRank;
     if (rank == 1) {
         return centerCard->mRank == 2 || centerCard->mRank == 13;
@@ -886,7 +886,7 @@ BOOL UnkStruct_02100d04::IsRankAdjacent(DraggableCard *card, DraggableCard *cent
     return centerCard->mRank == rank - 1 || centerCard->mRank == rank + 1;
 }
 
-void UnkStruct_02100d04::ShuffleCards(DraggableCard **cardList, s32 cardCount) {
+void MultiDraggableCardScene::ShuffleCards(DraggableCard **cardList, s32 cardCount) {
     for (s32 i = 0; i < cardCount; i++) {
         u32 firstIndex = (cardCount * ((AdvanceRandomAndSetCaller() >> 16) & 0x7fff)) >> 15;
         u32 secondIndex = (cardCount * ((AdvanceRandomAndSetCaller() >> 16) & 0x7fff)) >> 15;
@@ -897,7 +897,7 @@ void UnkStruct_02100d04::ShuffleCards(DraggableCard **cardList, s32 cardCount) {
     }
 }
 
-BOOL UnkStruct_02100d04::IsOutOfCards(s32 playerIndex) {
+BOOL MultiDraggableCardScene::IsOutOfCards(s32 playerIndex) {
     if (CountDeckCards(playerIndex) > 0) {
         return FALSE;
     }
@@ -909,7 +909,7 @@ BOOL UnkStruct_02100d04::IsOutOfCards(s32 playerIndex) {
     return TRUE;
 }
 
-BOOL UnkStruct_02100d04::IsPlayerHandCardPlayable(s32 playerIndex) {
+BOOL MultiDraggableCardScene::IsPlayerHandCardPlayable(s32 playerIndex) {
     if ((gParticipantFlags[playerIndex] & 2) == 0) {
         return FALSE;
     }
@@ -925,7 +925,7 @@ BOOL UnkStruct_02100d04::IsPlayerHandCardPlayable(s32 playerIndex) {
     return FALSE;
 }
 
-BOOL UnkStruct_02100d04::IsAnyHandCardPlayable() {
+BOOL MultiDraggableCardScene::IsAnyHandCardPlayable() {
     for (s32 i = 0; i < 4; i++) {
         if ((gParticipantFlags[i] & 2) != 0) {
             for (s32 j = 0; j < 4; j++) {
@@ -944,4 +944,4 @@ BOOL UnkStruct_02100d04::IsAnyHandCardPlayable() {
 
 DraggableCard::~DraggableCard() {}
 
-inline UnkStruct_02100d04::~UnkStruct_02100d04() {}
+inline MultiDraggableCardScene::~MultiDraggableCardScene() {}

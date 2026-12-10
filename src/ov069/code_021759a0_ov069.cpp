@@ -123,7 +123,7 @@ void Gorem::ResolveEnemyContact(Collider *a, ReactiveObject *b) {
 void Gorem::ReactToStomp() {
     Vector raisedPos(mPos);
     raisedPos.y += 0x10000;
-    func_02022244(raisedPos);
+    CreateEmitters118To120At(raisedPos);
     CreateDropFromIndex();
     mUnk_5a4.RemoveFromList();
     mCollider.RemoveFromColliderList();
@@ -319,7 +319,7 @@ void Gorem::EndIfPlayerCrushes() {
     AddScoreAtOffsetUnlessTwoSlots(1, 0, 0x18000, mOwnerSlot);
     Vector raisedPos(mPos);
     raisedPos.y += 0x10000;
-    func_02022244(raisedPos);
+    CreateEmitters118To120At(raisedPos);
     CreateDropFromIndex();
     mUnk_5a4.RemoveFromList();
     mCollider.RemoveFromColliderList();

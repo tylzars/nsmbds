@@ -16,59 +16,59 @@
 
 inline UnkStruct_021256bc::~UnkStruct_021256bc() {}
 
-static inline Unk02148004Fn func_ov049_021471dc_inline14() {
+static inline PlainRideHeightMushroomFn func_ov049_021471dc_inline14() {
     return &PlainRideHeightMushroom::AdvanceUntilRidden;
 }
 
-static inline Unk02148004FnB func_ov049_021471dc_inline9() {
+static inline PlainRideHeightMushroomVoidNoArgFn func_ov049_021471dc_inline9() {
     return &PlainRideHeightMushroom::FlushBufferAndDrawAtPosition;
 }
 
-static inline Unk02148004Fn func_ov049_021471dc_inline1() {
+static inline PlainRideHeightMushroomFn func_ov049_021471dc_inline1() {
     return &PlainRideHeightMushroom::AdvanceRemoved;
 }
 
-static inline Unk02148004FnB func_ov049_021471dc_inline2() {
+static inline PlainRideHeightMushroomVoidNoArgFn func_ov049_021471dc_inline2() {
     return &PlainRideHeightMushroom::NopDraw;
 }
 
-static inline Unk02148004Fn func_ov049_021471dc_inline3() {
+static inline PlainRideHeightMushroomFn func_ov049_021471dc_inline3() {
     return &PlainRideHeightMushroom::AdvanceTowardStartHeight;
 }
 
-static inline Unk02148004Fn func_ov049_021471dc_inline4() {
+static inline PlainRideHeightMushroomFn func_ov049_021471dc_inline4() {
     return &PlainRideHeightMushroom::AdvanceUntilRidden;
 }
 
-static inline Unk02148004FnB func_ov049_021471dc_inline5() {
+static inline PlainRideHeightMushroomVoidNoArgFn func_ov049_021471dc_inline5() {
     return &PlainRideHeightMushroom::FlushBufferAndDrawAtPosition;
 }
 
-static inline Unk02148004Fn func_ov049_021471dc_inline6() {
+static inline PlainRideHeightMushroomFn func_ov049_021471dc_inline6() {
     return &PlainRideHeightMushroom::AdvanceOneWayToRiddenHeight;
 }
 
-static inline Unk02148004FnB func_ov049_021471dc_inline7() {
+static inline PlainRideHeightMushroomVoidNoArgFn func_ov049_021471dc_inline7() {
     return &PlainRideHeightMushroom::FlushBufferAndDrawAtPosition;
 }
 
-static inline Unk02148004Fn func_ov049_021471dc_inline8() {
+static inline PlainRideHeightMushroomFn func_ov049_021471dc_inline8() {
     return &PlainRideHeightMushroom::AdvanceTowardStartHeight;
 }
 
-static inline Unk02148004Fn func_ov049_021471dc_inline12() {
+static inline PlainRideHeightMushroomFn func_ov049_021471dc_inline12() {
     return &PlainRideHeightMushroom::AdvanceRemoved;
 }
 
-static inline Unk02148004Fn func_ov049_021471dc_inline10() {
+static inline PlainRideHeightMushroomFn func_ov049_021471dc_inline10() {
     return &PlainRideHeightMushroom::AdvanceTowardRiddenHeight;
 }
 
-static inline Unk02148004Fn func_ov049_021471dc_inline13() {
+static inline PlainRideHeightMushroomFn func_ov049_021471dc_inline13() {
     return &PlainRideHeightMushroom::AdvanceTowardStartHeight;
 }
 
-static inline Unk02148004FnB func_ov049_021471dc_inline11() {
+static inline PlainRideHeightMushroomVoidNoArgFn func_ov049_021471dc_inline11() {
     return &PlainRideHeightMushroom::FlushBufferAndDrawAtPosition;
 }
 
@@ -101,7 +101,7 @@ void PlainRideHeightMushroom::FlushBufferAndDrawAtPosition() {
     mDrawer.DrawAtPosition(&mPos);
 }
 
-BOOL PlainRideHeightMushroom::SetCurrentFunc(Unk02148004Fn newFunc, s32 b) {
+BOOL PlainRideHeightMushroom::SetCurrentFunc(PlainRideHeightMushroomFn newFunc, s32 b) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
             mCurrentFuncStep = -1;

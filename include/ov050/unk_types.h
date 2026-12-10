@@ -6,7 +6,7 @@
 #include "ov000/unk_types.h"
 
 class SurfaceJumper;
-typedef BOOL (SurfaceJumper::*Unk021483c4Fn)(s32);
+typedef BOOL (SurfaceJumper::*SurfaceJumperFn)(s32);
 
 extern const s16 gSurfaceJumperJumpAngleYByFacing[2];
 extern const s32 gSurfaceJumperMoveVelocityByFacing[2];
@@ -41,7 +41,7 @@ public:
     BOOL AdvanceJumpArc(s32 a);
     BOOL AdvanceDiveThenRise(s32 a);
     BOOL AdvanceMoveBelowSurface(s32 a);
-    BOOL SetCurrentFunc(Unk021483c4Fn a, s32 b);
+    BOOL SetCurrentFunc(SurfaceJumperFn a, s32 b);
 
     /* 3f4 */ ModelRenderAnimation mPukupukuNsbmdAndNsbca;
     /* 49c */ s32 mBosspukuId;
@@ -50,7 +50,7 @@ public:
     /* 4a8 */ s32 mViewLeftX;
     /* 4ac */ s32 mViewRightX;
     /* 4b0 */ s32 mSavedVelocityX;
-    /* 4b4 */ Unk021483c4Fn mCurrentFunc;
+    /* 4b4 */ SurfaceJumperFn mCurrentFunc;
     /* 4bc */ s16 mCurrentFuncStep;
     /* 4be */ u8 pad_4be[2];
     /* 4c0 */ u16 mLevel;

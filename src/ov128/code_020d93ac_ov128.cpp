@@ -780,7 +780,7 @@ void PairScene::AdvanceCardOpen(s32 cardIndex) {
     }
 }
 
-void PairScene::func_ov128_020d9c18(s32 a) {}
+void PairScene::NopOpenedIdleCardStateHandler(s32 a) {}
 
 void PairScene::AdvanceCardClose(s32 cardIndex) {
     mCards[cardIndex].mImageShownFrames++;
@@ -966,7 +966,7 @@ void PairScene::AdvanceMistakeIconFly(s32 iconIndex) {
     mMistakeIcons[iconIndex].mState = PAIR_MISTAKE_ICON_STATE_IDLE;
 }
 
-void PairScene::func_ov128_020d955c(s32 a) {}
+void PairScene::NopIconStateHandler(s32 a) {}
 
 void PairScene::HideTouchPrompt() {
     mIsPromptBlinking = 0;
@@ -1046,10 +1046,10 @@ static inline PairSceneVoidNoArgFn func_ov128_020da21c_inline();
 static inline PairSceneVoidNoArgFn func_ov128_020dafe8_inline();
 static inline PairSceneVoidNoArgFn func_ov128_020da890_inline();
 static inline PairSceneVoidNoArgFn func_ov128_020da0cc_inline();
-static inline Unk020db350Fn func_ov128_020d9cac_inline();
+static inline PairSceneIndexFn func_ov128_020d9cac_inline();
 
-static inline Unk020db350Fn func_ov128_020d955c_inline() {
-    return &PairScene::func_ov128_020d955c;
+static inline PairSceneIndexFn func_ov128_020d955c_inline() {
+    return &PairScene::NopIconStateHandler;
 }
 
 static inline PairSceneVoidNoArgFn func_ov128_020da824_inline() {
@@ -1076,7 +1076,7 @@ static inline PairSceneVoidNoArgFn func_ov128_020da434_inline() {
     return &PairScene::AdvanceCardsBackToSlot;
 }
 
-static inline Unk020db350Fn func_ov128_020d9dec_inline2() {
+static inline PairSceneIndexFn func_ov128_020d9dec_inline2() {
     return &PairScene::AdvanceCardToSlot;
 }
 
@@ -1084,7 +1084,7 @@ static inline PairSceneVoidNoArgFn func_ov128_020da3a8_inline() {
     return &PairScene::EnterMatchStateWhenCardsAtSlot;
 }
 
-static inline Unk020db350Fn func_ov128_020d9560_inline() {
+static inline PairSceneIndexFn func_ov128_020d9560_inline() {
     return &PairScene::AdvanceMistakeIconFly;
 }
 
@@ -1096,7 +1096,7 @@ static inline PairSceneVoidNoArgFn func_ov128_020da7a4_inline() {
     return &PairScene::AdvanceDealSecondRow;
 }
 
-static inline Unk020db350Fn func_ov128_020d96d8_inline() {
+static inline PairSceneIndexFn func_ov128_020d96d8_inline() {
     return &PairScene::AdvanceMistakeIconWait;
 }
 
@@ -1108,8 +1108,8 @@ static inline PairSceneVoidNoArgFn func_ov128_020daf3c_inline() {
     return &PairScene::AdvanceResultStep;
 }
 
-static inline Unk020db350Fn func_ov128_020d9c18_inline() {
-    return &PairScene::func_ov128_020d9c18;
+static inline PairSceneIndexFn func_ov128_020d9c18_inline() {
+    return &PairScene::NopOpenedIdleCardStateHandler;
 }
 
 PairSceneVoidNoArgFn gPairDealStepAdvanceFuncs[10] = {func_ov128_020da890_inline(), func_ov128_020da824_inline(),
@@ -1122,7 +1122,7 @@ static inline PairSceneVoidNoArgFn func_ov128_020daf18_inline() {
     return &PairScene::AdvanceCardsAndTimer;
 }
 
-static inline Unk020db350Fn func_ov128_020d9a70_inline() {
+static inline PairSceneIndexFn func_ov128_020d9a70_inline() {
     return &PairScene::AdvanceCardSlideOff;
 }
 
@@ -1141,7 +1141,7 @@ static inline PairSceneVoidNoArgFn func_ov128_020da198_inline() {
     return &PairScene::AdvanceTimerThenStartAddAmount;
 }
 
-static inline Unk020db350Fn func_ov128_020d9c1c_inline() {
+static inline PairSceneIndexFn func_ov128_020d9c1c_inline() {
     return &PairScene::AdvanceCardOpen;
 }
 
@@ -1153,7 +1153,7 @@ static inline PairSceneVoidNoArgFn func_ov128_020da21c_inline() {
     return &PairScene::AdvanceResultTimerThenChangeTally;
 }
 
-static inline Unk020db350Fn func_ov128_020d9b90_inline() {
+static inline PairSceneIndexFn func_ov128_020d9b90_inline() {
     return &PairScene::AdvanceCardClose;
 }
 
@@ -1161,14 +1161,14 @@ static inline PairSceneVoidNoArgFn func_ov128_020dafe8_inline() {
     return &PairScene::SetupCardsAndEnterDealState;
 }
 
-static inline Unk020db350Fn func_ov128_020d9de8_inline() {
+static inline PairSceneIndexFn func_ov128_020d9de8_inline() {
     return &PairScene::NopCardStateHandler;
 }
 
-Unk020db350Fn gPairCardStateAdvanceFuncs[7] = {func_ov128_020d9dec_inline2(), func_ov128_020d9de8_inline(),
-                                               func_ov128_020d9cac_inline(),  func_ov128_020d9c1c_inline(),
-                                               func_ov128_020d9c18_inline(),  func_ov128_020d9b90_inline(),
-                                               func_ov128_020d9a70_inline()};
+PairSceneIndexFn gPairCardStateAdvanceFuncs[7] = {func_ov128_020d9dec_inline2(), func_ov128_020d9de8_inline(),
+                                                  func_ov128_020d9cac_inline(),  func_ov128_020d9c1c_inline(),
+                                                  func_ov128_020d9c18_inline(),  func_ov128_020d9b90_inline(),
+                                                  func_ov128_020d9a70_inline()};
 
 static inline PairSceneVoidNoArgFn func_ov128_020da890_inline() {
     return &PairScene::StartDealSequence;
@@ -1178,9 +1178,9 @@ static inline PairSceneVoidNoArgFn func_ov128_020da0cc_inline() {
     return &PairScene::OpenRemainingCardsAndShowPrompt;
 }
 
-static inline Unk020db350Fn func_ov128_020d9cac_inline() {
+static inline PairSceneIndexFn func_ov128_020d9cac_inline() {
     return &PairScene::AdvanceCardUntilPressed;
 }
 
-Unk020db350Fn gPairIconStateAdvanceFuncs[3] = {func_ov128_020d96d8_inline(), func_ov128_020d9560_inline(),
-                                               func_ov128_020d955c_inline()};
+PairSceneIndexFn gPairIconStateAdvanceFuncs[3] = {func_ov128_020d96d8_inline(), func_ov128_020d9560_inline(),
+                                                  func_ov128_020d955c_inline()};

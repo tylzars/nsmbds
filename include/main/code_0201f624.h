@@ -30,7 +30,7 @@ struct Unk0209da0c {
     /* 08 */ u16 mUnk_08;
 };
 
-struct Unk0209b040B {
+struct ObjectKindRow {
     /* 00 */ s16 mUnk_00;
     /* 02 */ s16 mUnk_02;
     /* 04 */ u16 mUnk_04;
@@ -45,6 +45,6 @@ struct Unk0209b040B {
 
 extern u16 data_0203c83c[];
 extern Unk0209da0c gCoinPositions[];
-extern Unk0209b040B gKindIndexRows[326];
+extern ObjectKindRow gKindIndexRows[326];
 
 void LoadAndSetupCourseTables(s32 a, s32 b);

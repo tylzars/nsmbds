@@ -121,7 +121,7 @@ void Killer::RequestEndOnEvent(ReactiveObject *touchingObject) {
         if (mIsSmall != 0) {
             CreateEmitters121And122At(burstPosition);
         } else {
-            func_02022244(burstPosition);
+            CreateEmitters118To120At(burstPosition);
         }
         StartSoundId(SE_EMY_KAME_KERU, &burstPosition);
         RequestEndAndAdjustEntry(1);
@@ -397,7 +397,7 @@ BOOL Killer::AdvanceFlyAndCreateEmitter() {
                 mEmitterHandle = KeepOrAddEmitterEntry(mEmitterHandle, 0xdd, emitterOrigin, 0, 0, 0, 0);
             } else {
                 emitterOrigin.x = emitterOrigin.x + gSmallRearOffsetXByFacing[mFacing];
-                mEmitterHandle = func_02022364(emitterOrigin.x, emitterOrigin.y, emitterOrigin.z);
+                mEmitterHandle = KeepEmitter207At(emitterOrigin.x, emitterOrigin.y, emitterOrigin.z);
                 u8 shotCount = gSmallShotCount;
                 if (GetSlotCount() != 2) {
                     if (shotCount < 8) {

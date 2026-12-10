@@ -4,7 +4,7 @@
 
 class Process;
 
-class UnkStruct_02100d04;
+class MultiDraggableCardScene;
 
 extern void *gPlayableCardHintEntry;
 

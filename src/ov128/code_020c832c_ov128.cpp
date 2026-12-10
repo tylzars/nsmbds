@@ -871,7 +871,7 @@ void PieceZoneScene::AdvanceMoveToGridSlot(s32 pieceIndex) {
     }
 }
 
-void PieceZoneScene::func_ov128_020c9ec4(s32 a) {}
+void PieceZoneScene::NopPieceStepHandler(s32 a) {}
 
 void PieceZoneScene::AssignGridSlots() {
     s32 sideOneCount = 0;
@@ -1343,7 +1343,7 @@ void PieceZoneScene::AdvanceEntranceFrameUp(s32 actorIndex) {
     }
 }
 
-void PieceZoneScene::func_ov128_020c8cec(s32 a) {}
+void PieceZoneScene::NopEntranceActorStateHandler(s32 a) {}
 
 void PieceZoneScene::AdvanceEntranceFrameDown(s32 actorIndex) {
     if (mEntranceActors[actorIndex].mUnk_0f != 0) {
@@ -1502,7 +1502,7 @@ void PieceZoneScene::AdvanceTopFrameUp(s32 actorIndex) {
     }
 }
 
-void PieceZoneScene::func_ov128_020c878c(s32 a) {}
+void PieceZoneScene::NopTopActorStateHandler(s32 a) {}
 
 void PieceZoneScene::AdvanceTopFrameDown(s32 actorIndex) {
     if (mTopActor[actorIndex].mUnk_0e != 0) {
@@ -1637,19 +1637,19 @@ PieceZoneSceneIndexFn gEntranceActorStateAdvanceFuncs[4];
 
 PieceZoneSceneIndexFn gPieceStateAdvanceFuncs[7];
 
-Unk020cbb38FnB gMainStateAdvanceFuncs[5];
+PieceZoneSceneVoidNoArgFn gMainStateAdvanceFuncs[5];
 
 PieceZoneSceneIndexFn gTopActorStateAdvanceFuncs[4];
 
-Unk020cbb38FnB gMainStepAdvanceFuncs[4];
+PieceZoneSceneVoidNoArgFn gMainStepAdvanceFuncs[4];
 
 PieceZoneSceneIndexFn gZoneActorStateAdvanceFuncs[4];
 
-static inline Unk020cbb38FnB AdvanceTimerThenMovePiecesToEdge_inline() {
+static inline PieceZoneSceneVoidNoArgFn AdvanceTimerThenMovePiecesToEdge_inline() {
     return &PieceZoneScene::AdvanceTimerThenMovePiecesToEdge;
 }
 
-static inline Unk020cbb38FnB SetFlagsOnceAndEnterState_inline() {
+static inline PieceZoneSceneVoidNoArgFn SetFlagsOnceAndEnterState_inline() {
     return &PieceZoneScene::SetFlagsOnceAndEnterState;
 }
 
@@ -1696,19 +1696,19 @@ static inline PieceZoneSceneIndexFn ClearZoneActorCounter_inline() {
 static inline PieceZoneSceneIndexFn AdvanceTopFrameUp_inline() {
     return &PieceZoneScene::AdvanceTopFrameUp;
 }
-static inline Unk020cbb38FnB AdvanceEntranceActorsAndPieces_inline() {
+static inline PieceZoneSceneVoidNoArgFn AdvanceEntranceActorsAndPieces_inline() {
     return &PieceZoneScene::AdvanceEntranceActorsAndPieces;
 }
 
-static inline Unk020cbb38FnB AdvanceGainPerPiece_inline() {
+static inline PieceZoneSceneVoidNoArgFn AdvanceGainPerPiece_inline() {
     return &PieceZoneScene::AdvanceGainPerPiece;
 }
 
-static inline Unk020cbb38FnB AdvancePiecesThenAssignSlots_inline() {
+static inline PieceZoneSceneVoidNoArgFn AdvancePiecesThenAssignSlots_inline() {
     return &PieceZoneScene::AdvancePiecesThenAssignSlots;
 }
 
-static inline Unk020cbb38FnB AdvanceTimerThenAddGainedToValue_inline() {
+static inline PieceZoneSceneVoidNoArgFn AdvanceTimerThenAddGainedToValue_inline() {
     return &PieceZoneScene::AdvanceTimerThenAddGainedToValue;
 }
 
@@ -1725,7 +1725,7 @@ static inline PieceZoneSceneIndexFn AdvanceDragUntilRelease_inline() {
 }
 
 static inline PieceZoneSceneIndexFn func_ov128_020c8cec_inline() {
-    return &PieceZoneScene::func_ov128_020c8cec;
+    return &PieceZoneScene::NopEntranceActorStateHandler;
 }
 
 static inline PieceZoneSceneIndexFn AdvanceEntranceFrameDown_inline() {
@@ -1736,15 +1736,15 @@ static inline PieceZoneSceneIndexFn AdvanceByStep_inline() {
     return &PieceZoneScene::AdvanceByStep;
 }
 
-static inline Unk020cbb38FnB SetupActorsThenEnterState_inline() {
+static inline PieceZoneSceneVoidNoArgFn SetupActorsThenEnterState_inline() {
     return &PieceZoneScene::SetupActorsThenEnterState;
 }
 
 static inline PieceZoneSceneIndexFn func_ov128_020c9ec4_inline() {
-    return &PieceZoneScene::func_ov128_020c9ec4;
+    return &PieceZoneScene::NopPieceStepHandler;
 }
 
-static inline Unk020cbb38FnB AdvanceTimerThenFinish_inline() {
+static inline PieceZoneSceneVoidNoArgFn AdvanceTimerThenFinish_inline() {
     return &PieceZoneScene::AdvanceTimerThenFinish;
 }
 
@@ -1752,7 +1752,7 @@ static inline PieceZoneSceneIndexFn ClearEntranceActorCounter_inline() {
     return &PieceZoneScene::ClearEntranceActorCounter;
 }
 
-static inline Unk020cbb38FnB AdvanceStepAndActors_inline() {
+static inline PieceZoneSceneVoidNoArgFn AdvanceStepAndActors_inline() {
     return &PieceZoneScene::AdvanceStepAndActors;
 }
 
@@ -1769,7 +1769,7 @@ static inline PieceZoneSceneIndexFn AdvanceZoneFrameUpThenHold_inline() {
 }
 
 static inline PieceZoneSceneIndexFn func_ov128_020c878c_inline() {
-    return &PieceZoneScene::func_ov128_020c878c;
+    return &PieceZoneScene::NopTopActorStateHandler;
 }
 
 static inline PieceZoneSceneIndexFn AdvanceHoldStateOnRemoval_inline() {

@@ -22,7 +22,7 @@ Process *func_ov040_02143b4c(void) {
     return new UnkStruct_02146734();
 }
 
-BOOL func_ov040_02143b04(void) {
+BOOL LoadKoopaJrDemoAndPeachFiles(void) {
     AcquireHeapFileInActiveSlots(FILE_ENEMY_KOOPAJR_DEMO_NSBMD, 0);
     AcquireHeapFileInActiveSlots(FILE_ENEMY_KOOPAJR_DEMO_NSBVA, 0);
     AcquireHeapFileInActiveSlots(FILE_ENEMY_KOOPAJR_DEMO_NSBCA, 0);
@@ -804,4 +804,4 @@ Unk02146734Fn gReplaceTilesFuncEntry = data_ov040_021466f8_inline();
 Unk02146734Fn gFlagSequenceFuncEntry = data_ov040_021466f0_inline();
 const TileBoundsRecord data_ov040_02146474 = {0, 0, 0};
 const s32 gTriggerDistances[] = {0x80, 0x80, 0x60, 0x90, 0x70, 0x80, 0x80, 0x80, 0x60};
-ProcessKindRecord data_ov040_02146720 = {{func_ov040_02143b4c, 0x72, 0x84}, func_ov040_02143b04};
+ProcessKindRecord data_ov040_02146720 = {{func_ov040_02143b4c, 0x72, 0x84}, LoadKoopaJrDemoAndPeachFiles};

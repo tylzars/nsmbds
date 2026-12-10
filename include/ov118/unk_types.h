@@ -87,7 +87,7 @@ public:
     /* 524 */ u8 pad_524[4];
 };
 
-typedef void (WTurntable::*Unk0218ff00Fn)();
+typedef void (WTurntable::*WTurntableFn)();
 
 struct WTurntableCreationWord {
     u32 mUnk_00 : 4;
@@ -133,7 +133,7 @@ public:
     /* 52c */ Vector mTargetPos;
     /* 53c */ Rotation mTargetAngle;
     /* 548 */ Vector mUnk_548[7];
-    /* 5b8 */ Unk0218ff00Fn mStateFunc;
+    /* 5b8 */ WTurntableFn mStateFunc;
     /* 5c0 */ s32 mState;
     /* 5c4 */ s32 mEnterPending;
     /* 5c8 */ u8 pad_5c8[4];
@@ -226,8 +226,8 @@ public:
 extern const Vec3 gJointOffset;
 extern const s16 gAnglePerFrameBySide[2];
 extern s16 gAngleBySide[2];
-extern Unk0218ff00Fn gStateAdvanceFuncs[];
-extern Unk0218ff00Fn gStateEnterFuncs[];
+extern WTurntableFn gStateAdvanceFuncs[];
+extern WTurntableFn gStateEnterFuncs[];
 extern const ColliderParams gFlagEntranceColliderParams;
 void ResolveFlagEntranceContact(Collider *collider, Collider *otherCollider);
 struct Unk0218fa8c {

@@ -12,7 +12,7 @@
 #include "fixed12.h"
 
 struct ObjectEntry;
-struct Unk0209b040B;
+struct ObjectKindRow;
 class ScreenTransitionHolder;
 
 class PlaneVector;
@@ -336,7 +336,7 @@ s32 GetTileValueAtFixedPos(s32 posX, s32 posY);
 s32 GetBlueShellSlideKind(ColliderObject *collider);
 BOOL TryUnlinkObject(SlotPlayer *slotPlayer, ReactiveObject *reactiveObject);
 void CreateEmitters121And122At(Vector &a);
-void func_020221d8(Vector &a);
+void CreateEmitters161And162At(Vector &a);
 
 extern s32 gCurrentSlot;
 
@@ -442,9 +442,9 @@ void InitFogAndClearTables(void);
 void ResetPrevViewAndCreateEntryObjects(s32 slot);
 void DecrementEntryTimersAndClearFlags(void);
 Unk0209bf10B *CreateObjectByKind(u32 kindIndex, u32 startValues, Vector *position);
-Unk0209bf10B *CreateObjectFromEntry(ObjectEntry *entry, Unk0209b040B *kindRow, u8 *entryFlags, u16 *entryTimer,
+Unk0209bf10B *CreateObjectFromEntry(ObjectEntry *entry, ObjectKindRow *kindRow, u8 *entryFlags, u16 *entryTimer,
                                     u8 containingRectId, s32 f);
-BOOL IsEntryInSlotView(ObjectEntry *entry, Unk0209b040B *kindRow, s32 slot);
+BOOL IsEntryInSlotView(ObjectEntry *entry, ObjectKindRow *kindRow, s32 slot);
 void CreateEntriesAtEdge(EntryScanRange *scanRange, s32 slot, s32 c);
 void CreateEntryObjectsForSlotView(s32 slot);
 void AdvanceEntryObjects(void);

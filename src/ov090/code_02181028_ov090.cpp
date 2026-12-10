@@ -30,75 +30,75 @@
 #include "ov090/unk_types.h"
 #include "code_02044cc8.h"
 
-static inline Unk0218509cFnB func_ov090_02181028_inline16() {
+static inline RideHeightMushroomFn func_ov090_02181028_inline16() {
     return &RideHeightMushroom::AdvanceRemoved;
 }
 
-static inline Unk0218509cFn func_ov090_02181028_inline11() {
+static inline RideHeightMushroomVoidNoArgFn func_ov090_02181028_inline11() {
     return &RideHeightMushroom::FlushBufferAndDrawAtPosition;
 }
 
-static inline Unk0218509cFn func_ov090_02181028_inline1() {
+static inline RideHeightMushroomVoidNoArgFn func_ov090_02181028_inline1() {
     return &RideHeightMushroom::NopDraw;
 }
 
-static inline Unk0218509cFnB func_ov090_02181028_inline2() {
+static inline RideHeightMushroomFn func_ov090_02181028_inline2() {
     return &RideHeightMushroom::AdvanceTowardStartHeight;
 }
 
-static inline Unk0218509cFnB func_ov090_02181028_inline3() {
+static inline RideHeightMushroomFn func_ov090_02181028_inline3() {
     return &RideHeightMushroom::AdvanceUntilRidden;
 }
 
-static inline Unk0218509cFn func_ov090_02181028_inline4() {
+static inline RideHeightMushroomVoidNoArgFn func_ov090_02181028_inline4() {
     return &RideHeightMushroom::FlushBufferAndDrawAtPosition;
 }
 
-static inline Unk0218509cFnB func_ov090_02181028_inline5() {
+static inline RideHeightMushroomFn func_ov090_02181028_inline5() {
     return &RideHeightMushroom::AdvanceVanishing;
 }
 
-static inline Unk0218509cFnB func_ov090_02181028_inline6() {
+static inline RideHeightMushroomFn func_ov090_02181028_inline6() {
     return &RideHeightMushroom::AdvanceOneWayToRiddenHeight;
 }
 
-static inline Unk0218509cFnB func_ov090_02181028_inline7() {
+static inline RideHeightMushroomFn func_ov090_02181028_inline7() {
     return &RideHeightMushroom::AdvanceVanishing;
 }
 
-static inline Unk0218509cFn func_ov090_02181028_inline8() {
+static inline RideHeightMushroomVoidNoArgFn func_ov090_02181028_inline8() {
     return &RideHeightMushroom::FlushBufferAndDrawAtPosition;
 }
 
-static inline Unk0218509cFnB func_ov090_02181028_inline9() {
+static inline RideHeightMushroomFn func_ov090_02181028_inline9() {
     return &RideHeightMushroom::AdvanceVanishing;
 }
 
-static inline Unk0218509cFnB func_ov090_02181028_inline10() {
+static inline RideHeightMushroomFn func_ov090_02181028_inline10() {
     return &RideHeightMushroom::AdvanceTowardStartHeight;
 }
 
-static inline Unk0218509cFn func_ov090_02181028_inline15() {
+static inline RideHeightMushroomVoidNoArgFn func_ov090_02181028_inline15() {
     return &RideHeightMushroom::FlushBufferAndDrawAtPosition;
 }
 
-static inline Unk0218509cFnB func_ov090_02181028_inline12() {
+static inline RideHeightMushroomFn func_ov090_02181028_inline12() {
     return &RideHeightMushroom::AdvanceVanishing;
 }
 
-static inline Unk0218509cFnB func_ov090_02181028_inline13() {
+static inline RideHeightMushroomFn func_ov090_02181028_inline13() {
     return &RideHeightMushroom::AdvanceTowardRiddenHeight;
 }
 
-static inline Unk0218509cFnB func_ov090_02181028_inline14() {
+static inline RideHeightMushroomFn func_ov090_02181028_inline14() {
     return &RideHeightMushroom::AdvanceRemoved;
 }
 
-static inline Unk0218509cFnB func_ov090_02181028_inline17() {
+static inline RideHeightMushroomFn func_ov090_02181028_inline17() {
     return &RideHeightMushroom::AdvanceTowardStartHeight;
 }
 
-static inline Unk0218509cFnB func_ov090_02181028_inline18() {
+static inline RideHeightMushroomFn func_ov090_02181028_inline18() {
     return &RideHeightMushroom::AdvanceUntilRidden;
 }
 
@@ -134,7 +134,7 @@ void RideHeightMushroom::FlushBufferAndDrawAtPosition() {
     mDrawer.DrawAtPosition(&mPos);
 }
 
-BOOL RideHeightMushroom::SetCurrentFunc(Unk0218509cFnB newFunc, s32 funcArgument) {
+BOOL RideHeightMushroom::SetCurrentFunc(RideHeightMushroomFn newFunc, s32 funcArgument) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
             mCurrentFuncStep = -1;
@@ -267,7 +267,7 @@ void RideHeightMushroom::StartParticlesAtTop() {
     Vector particlePos = mPos;
     particlePos.y = particlePos.y + mHeight;
     particlePos.y = particlePos.y + 0x18000;
-    func_02022244(particlePos);
+    CreateEmitters118To120At(particlePos);
 }
 
 BOOL RideHeightMushroom::AdvanceRemoved(s32 a) {

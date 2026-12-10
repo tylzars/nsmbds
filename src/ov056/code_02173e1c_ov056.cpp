@@ -27,7 +27,7 @@ BOOL LoadSledgeBrosFiles(void) {
     return TRUE;
 }
 
-BOOL SledgeBros::SetCurrentFunc(Unk02173e1cFn *newFuncEntry) {
+BOOL SledgeBros::SetCurrentFunc(SledgeBrosFn *newFuncEntry) {
     if (mCurrentFuncEntry != newFuncEntry) {
         if (mCurrentFuncEntry != NULL) {
             mCurrentFuncStep = -1;
@@ -529,11 +529,11 @@ s32 SledgeBros::TryInitOnCreate() {
     return TRUE;
 }
 
-Unk02173e1cFn gThrowThenJumpFuncEntry;
-Unk02173e1cFn gBackAndForthFuncEntry;
-Unk02173e1cFn gLandingAnimationFuncEntry;
-Unk02173e1cFn gAnimationThenJumpFuncEntry;
-Unk02173e1cFn gSledgeBrosJumpFuncEntry;
+SledgeBrosFn gThrowThenJumpFuncEntry;
+SledgeBrosFn gBackAndForthFuncEntry;
+SledgeBrosFn gLandingAnimationFuncEntry;
+SledgeBrosFn gAnimationThenJumpFuncEntry;
+SledgeBrosFn gSledgeBrosJumpFuncEntry;
 const ColliderParams gSecondColliderParams = {0, 0x8000, 0xc000, 0x8000, 4,
                                               0, 0x93,   0xfffe, 0,      ResolveEnemyOrPlayerContact};
 

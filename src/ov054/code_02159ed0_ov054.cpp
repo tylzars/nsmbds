@@ -246,7 +246,7 @@ BOOL FlyingBlock::TryCreateContent(s32 strikeValue) {
         if (childObject == NULL) {
             return FALSE;
         }
-        func_02022244(burstPosition);
+        CreateEmitters118To120At(burstPosition);
         StartSoundId(SE_OBJ_SWITCH_APP, &contentPosition);
         childObject->mFlagHandles = gCreationFlagHandles.mUnk_00;
         childObject->mFlagMask = gCreationFlagMask.mUnk_00;
@@ -260,7 +260,7 @@ BOOL FlyingBlock::TryCreateContent(s32 strikeValue) {
             func_ov054_0215acd0_inline(burstPosition, mPos.x, mPos.y - 0x18000, 0x200000);
         }
         if (mIsVisible == 0) {
-            func_02022244(burstPosition);
+            CreateEmitters118To120At(burstPosition);
         }
         CreateContentObjectBySlotSide(&contentPosition, mKind, mStrikerSlot, strikeValue, 0, 1);
     }

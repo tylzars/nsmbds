@@ -22,10 +22,10 @@ extern s32 data_ov129_02121d98;
 
 u8 TakeDeckIndex(void);
 
-class UnkStruct_020d9314 {
+class PlayerCard {
 public:
-    UnkStruct_020d9314();
-    ~UnkStruct_020d9314();
+    PlayerCard();
+    ~PlayerCard();
     virtual void DrawAtOffset(PlaneVector *a);
     virtual void AdvanceByState();
     virtual s32 GetOffscreenTopPosY();
@@ -52,10 +52,10 @@ public:
     /* 52 */ u8 pad_52[0x2];
 };
 
-class UnkStruct_020d977c : public PlayerCounter {
+class TallyPayoutCounter : public PlayerCounter {
 public:
-    UnkStruct_020d977c();
-    ~UnkStruct_020d977c();
+    TallyPayoutCounter();
+    ~TallyPayoutCounter();
     virtual void InitForPlayerWithAmount(s32 a, s32 b);
     virtual void GiveUpWithTally(s32 a);
     virtual PlaneVector GetAmountPos();
@@ -72,7 +72,7 @@ public:
 class UnkStruct_020d917c;
 typedef void (UnkStruct_020d917c::*Unk020d917cFn)();
 
-class UnkStruct_020d917c : public UnkStruct_020b979c {
+class UnkStruct_020d917c : public MultiSingleCameraScene {
 public:
     UnkStruct_020d917c() {}
     virtual ~UnkStruct_020d917c();
@@ -111,12 +111,12 @@ public:
 
     /* 97c */ Unk020d917cFn mHandlerFunc;
     /* 984 */ u8 pad_984[0x8];
-    /* 98c */ UnkStruct_020bbea0 mTokenSlots[32];
+    /* 98c */ LiveToken mTokenSlots[32];
     /* 118c */ LivePool mTokenPool;
     /* 129c */ PlayerCycle mPlayerCycle;
     /* 12b0 */ Dealer mDealer;
-    /* 1620 */ UnkStruct_020d9314 mPlayerCards[5];
-    /* 17c4 */ UnkStruct_020d977c mPlayerCounters[4];
+    /* 1620 */ PlayerCard mPlayerCards[5];
+    /* 17c4 */ TallyPayoutCounter mPlayerCounters[4];
     /* 1a04 */ s32 mRoundCount;
     /* 1a08 */ PlaneVector mOwnOffsetPos;
     /* 1a14 */ s16 mRoundIndex;
@@ -134,6 +134,6 @@ public:
     /* 1a32 */ s16 mPayoutAmount;
 };
 
-Process *func_ov129_020d9000(void);
-BOOL AdvanceAllOffsetsToTargets(UnkStruct_020d977c *counters);
-BOOL AdvanceTallyPayoutAndIsDone(UnkStruct_020d977c *counters, s16 *payoutTimer, s16 *c);
+Process *CreateMultiDiceScene(void);
+BOOL AdvanceAllOffsetsToTargets(TallyPayoutCounter *counters);
+BOOL AdvanceTallyPayoutAndIsDone(TallyPayoutCounter *counters, s16 *payoutTimer, s16 *c);

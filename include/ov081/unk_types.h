@@ -10,7 +10,7 @@ class UnkStruct_0217b728;
 class Pakkun;
 
 typedef BOOL (UnkStruct_0217b728::*Unk0217b728Fn)(s32);
-typedef BOOL (Pakkun::*Unk0217b8a4Fn)(s32);
+typedef BOOL (Pakkun::*PakkunFn)(s32);
 
 class UnkStruct_0217b728 : public ReactiveObject {
 public:
@@ -76,10 +76,10 @@ public:
     void RefreshColliderNodePosition();
     void RefreshNodeOffsetPosition();
     void AdvanceCurrentFunc(s32 a);
-    BOOL SetCurrentFunc(Unk0217b8a4Fn a, s32 b);
+    BOOL SetCurrentFunc(PakkunFn a, s32 b);
 
     /* 3f4 */ ModelRenderAnimation mPakkunNsbmdAndNsbca;
-    /* 49c */ Unk0217b8a4Fn mCurrentFunc;
+    /* 49c */ PakkunFn mCurrentFunc;
     /* 4a4 */ Collider mSecondCollider;
     /* 554 */ ColliderParams mColliderParams;
     /* 570 */ Vector mNodeOffsetPosition;

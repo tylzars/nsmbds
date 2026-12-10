@@ -143,7 +143,7 @@ typedef void (SettingsScreen::*SettingsScreenFn)();
 
 class RoundResultScreen;
 
-typedef void (RoundResultScreen::*Unk02155d64Fn)();
+typedef void (RoundResultScreen::*RoundResultScreenFn)();
 
 #define ROUND_RESULT_SCREEN_STATE_SLIDE_IN_BUTTONS 1
 #define ROUND_RESULT_SCREEN_STATE_BUTTON_INPUT 2
@@ -179,7 +179,7 @@ public:
     void AdvanceSlideInButtons();
     void EnterSlideInState();
 
-    /* 64 */ Unk02155d64Fn mStartupFunc;
+    /* 64 */ RoundResultScreenFn mStartupFunc;
     /* 6c */ s32 mIsReady;
     /* 70 */ u8 mState;
     /* 71 */ u8 mSelectedButton;

@@ -25,7 +25,7 @@ class Bombhei;
 class Chorotank;
 
 typedef void (Chorotank::*ChorotankVoidNoArgFn)();
-typedef void (Chorotank::*Unk0213746cFnB)(s32);
+typedef void (Chorotank::*ChorotankIndexFn)(s32);
 typedef void (*Unk0213746cFnC)(Chorotank *, SlotPlayer *);
 
 struct ScrollLimitTracker {
@@ -238,7 +238,7 @@ extern const Vec3 gChorotankNodeOffset;
 
 class Process;
 
-extern Unk0213746cFnB gChorotankBodyStateFuncs[];
+extern ChorotankIndexFn gChorotankBodyStateFuncs[];
 extern const ColliderParams gChorotankColliderParams;
 extern Unk0213746cFnC gChorotankBodySideContactFuncs[];
 extern Unk0213746cFnC gChorotankShotSideContactFuncs[];

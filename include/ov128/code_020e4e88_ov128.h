@@ -78,7 +78,7 @@ public:
     void EnableOffsetSteps();
     void DisableOffsetSteps();
     void DrawMarker();
-    void func_ov128_020e68b4();
+    void NopMarkerStepHandler();
     void AdvanceMarkerLower();
     void AdvanceMarkerRise();
     void AdvanceMarker();
@@ -89,7 +89,7 @@ public:
     void DecrementTouchesRemaining();
     void ClearTouchCounterShown();
     void SetTouchCounterShown();
-    void func_ov128_020e6b64();
+    void NopTouchCounterStepHandler();
     void AdvanceTouchCounterSlideOut();
     void AdvanceTouchCounterHold();
     void AdvanceTouchCounterSlideIn();

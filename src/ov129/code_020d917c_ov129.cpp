@@ -85,7 +85,7 @@ static inline Unk020d917cFn func_ov129_020da6fc_inline() {
     return &UnkStruct_020d917c::AdvanceCountersToFinalPositions;
 }
 
-UnkStruct_020d9314::UnkStruct_020d9314() {}
+PlayerCard::PlayerCard() {}
 
 Process *func_ov129_020dbb30(void) {
     return new UnkStruct_020d917c();
@@ -434,7 +434,7 @@ void UnkStruct_020d917c::AdvanceStartOwnReveal() {
 void UnkStruct_020d917c::StartOwnReveal() {
     mTimer = 60;
     mPlayerCards[gOwnParticipantIndex].mIsFaceUp = 1;
-    UnkStruct_020d9314 *ownCard = &mPlayerCards[gOwnParticipantIndex];
+    PlayerCard *ownCard = &mPlayerCards[gOwnParticipantIndex];
     ownCard->mImageIndexFixed = 0;
     ownCard->mIsRevealed = 1;
     StartSound2(NCS_SE_MGM_C_TURN_POKER);
@@ -697,7 +697,7 @@ s32 UnkStruct_020d917c::DrawObject() {
         func_ov129_020b9194(112, 96, 0, -1);
     }
     DrawOtherPlayerEntry();
-    mTokenPool.func_ov129_020bf8f0();
+    mTokenPool.DrawLiveItems();
     for (s32 i = 0; i < 4; i++) {
         if ((gParticipantFlags[i] & 2) != 0) {
             if ((gMainDispcntFlags & 8) != 0 || mPlayerCounters[i].mLayer != 1) {
@@ -706,7 +706,7 @@ s32 UnkStruct_020d917c::DrawObject() {
         }
     }
     s32 j;
-    UnkStruct_020d9314 *currentCard = mPlayerCards;
+    PlayerCard *currentCard = mPlayerCards;
     for (j = 0; j < 4; j++) {
         if ((gParticipantFlags[j] & 2) != 0) {
             if (j == gOwnParticipantIndex) {
@@ -767,7 +767,7 @@ u8 TakeDeckIndex(void) {
     return takenIndex;
 }
 
-void UnkStruct_020d9314::InitWithHomePosAndPlayerIndex(PlaneVector *homePos, s32 playerIndex) {
+void PlayerCard::InitWithHomePosAndPlayerIndex(PlaneVector *homePos, s32 playerIndex) {
     mPos.mX = homePos->mX;
     mPos.mY = homePos->mY;
     PlaneVector *posPtr = &mPos;
@@ -787,7 +787,7 @@ void UnkStruct_020d9314::InitWithHomePosAndPlayerIndex(PlaneVector *homePos, s32
     mSuitOrder = gSuitOrderBySuit[mDeckIndex / 13];
 }
 
-void UnkStruct_020d9314::ResetWithNewDeckIndex() {
+void PlayerCard::ResetWithNewDeckIndex() {
     mPos.mX = mTargetPos.mX;
     mPos.mY = mTargetPos.mY;
     mPos.mY = GetOffscreenTopPosY();
@@ -808,7 +808,7 @@ void UnkStruct_020d9314::ResetWithNewDeckIndex() {
     mSuitOrder = gSuitOrderBySuit[mDeckIndex / 13];
 }
 
-void UnkStruct_020d9314::AdvanceByState() {
+void PlayerCard::AdvanceByState() {
     if (mState == 0) {
         return;
     }
@@ -865,7 +865,7 @@ void UnkStruct_020d9314::AdvanceByState() {
     ApproachTargetValue(&mPos.mX, mOffLeftPos.mX, mSpeedPerCall.mX);
 }
 
-void UnkStruct_020d9314::DrawAtOffset(PlaneVector *offsetPos) {
+void PlayerCard::DrawAtOffset(PlaneVector *offsetPos) {
     if (mState == 0) {
         return;
     }
@@ -895,7 +895,7 @@ void UnkStruct_020d9314::DrawAtOffset(PlaneVector *offsetPos) {
     }
 }
 
-s32 UnkStruct_020d9314::GetOffscreenTopPosY() {
+s32 PlayerCard::GetOffscreenTopPosY() {
     return -393216;
 }
 
@@ -919,7 +919,7 @@ void UnkStruct_020d917c::DrawOtherPlayerEntry() {
     }
 }
 
-void UnkStruct_020d9314::StartMoveOffLeft() {
+void PlayerCard::StartMoveOffLeft() {
     mOffLeftPos.mX = -163840;
     mOffLeftPos.mY = mPos.mY;
     mTimer = (524288 - mPos.mX) / 65536;
@@ -928,9 +928,9 @@ void UnkStruct_020d9314::StartMoveOffLeft() {
     mState = 7;
 }
 
-UnkStruct_020d977c::UnkStruct_020d977c() {}
+TallyPayoutCounter::TallyPayoutCounter() {}
 
-void UnkStruct_020d977c::InitForPlayerWithAmount(s32 amount, s32 playerIndex) {
+void TallyPayoutCounter::InitForPlayerWithAmount(s32 amount, s32 playerIndex) {
     PlayerCounter::InitForPlayerWithAmount(amount, playerIndex);
     mAmountPos.mX = 32768;
     mAmountPos.mY = 655360;
@@ -955,11 +955,11 @@ void UnkStruct_020d977c::InitForPlayerWithAmount(s32 amount, s32 playerIndex) {
     mTouchPos.mY = 73728;
 }
 
-PlaneVector UnkStruct_020d977c::GetAmountPos() {
+PlaneVector TallyPayoutCounter::GetAmountPos() {
     return ComputeSum(mAmountPos, &mOffsetPos.mX);
 }
 
-PlaneVector UnkStruct_020d977c::GetTouchPos() {
+PlaneVector TallyPayoutCounter::GetTouchPos() {
     PlaneVector touchScreenPos;
     touchScreenPos.mX = mTouchPos.mX;
     touchScreenPos.mY = mTouchPos.mY;
@@ -967,19 +967,19 @@ PlaneVector UnkStruct_020d977c::GetTouchPos() {
     return touchScreenPos;
 }
 
-PlaneVector UnkStruct_020d977c::GetTallyPos() {
+PlaneVector TallyPayoutCounter::GetTallyPos() {
     return ComputeSum(mTallyPos, &mOffsetPos.mX);
 }
 
-PlaneVector UnkStruct_020d977c::GetMarkerPos() {
+PlaneVector TallyPayoutCounter::GetMarkerPos() {
     return ComputeSum(mMarkerPos, &mOffsetPos.mX);
 }
 
-void UnkStruct_020d977c::GiveUpWithTally(s32 targetTally) {
+void TallyPayoutCounter::GiveUpWithTally(s32 targetTally) {
     PlayerCounter::GiveUpWithTally(targetTally);
 }
 
-BOOL AdvanceTallyPayoutAndIsDone(UnkStruct_020d977c *counters, s16 *payoutTimer, s16 *c) {
+BOOL AdvanceTallyPayoutAndIsDone(TallyPayoutCounter *counters, s16 *payoutTimer, s16 *c) {
     BOOL hasWinner = FALSE;
     for (s32 i = 0; i < 4; i++) {
         if ((gParticipantFlags[i] & 2) != 0 && gIsWinnerByPlayer[i] != 0) {
@@ -992,9 +992,9 @@ BOOL AdvanceTallyPayoutAndIsDone(UnkStruct_020d977c *counters, s16 *payoutTimer,
     if ((GetParticipantRandomSeed(gOwnParticipantIndex) & 3) == 0) {
         s32 hasMoved = 0;
         for (s32 j = 0; j < 4; j++) {
-            UnkStruct_020d977c *tallyCounter = NULL;
+            TallyPayoutCounter *tallyCounter = NULL;
             s32 k = 0;
-            UnkStruct_020d977c *currentCounter = counters;
+            TallyPayoutCounter *currentCounter = counters;
             for (; k < 4; k++) {
                 if ((gParticipantFlags[k] & 2) != 0 && currentCounter->GetTally() != 0) {
                     tallyCounter = &counters[k];
@@ -1027,7 +1027,7 @@ BOOL AdvanceTallyPayoutAndIsDone(UnkStruct_020d977c *counters, s16 *payoutTimer,
     return FALSE;
 }
 
-void UnkStruct_020d977c::StartOffsetMoveToPos(PlaneVector *targetPos) {
+void TallyPayoutCounter::StartOffsetMoveToPos(PlaneVector *targetPos) {
     if (mLayer == 1) {
         mOffsetPos.mY -= (GetScreenGap() + 192) << 12;
         mLayer = -1;
@@ -1037,7 +1037,7 @@ void UnkStruct_020d977c::StartOffsetMoveToPos(PlaneVector *targetPos) {
     mSpeedPerCall = mSpeedPerCall / 32;
 }
 
-BOOL AdvanceAllOffsetsToTargets(UnkStruct_020d977c *counters) {
+BOOL AdvanceAllOffsetsToTargets(TallyPayoutCounter *counters) {
     BOOL areAllArrived = TRUE;
     for (s32 i = 0; i < 4; i++) {
         if ((gParticipantFlags[i] & 2) != 0) {
@@ -1051,8 +1051,8 @@ BOOL AdvanceAllOffsetsToTargets(UnkStruct_020d977c *counters) {
     return areAllArrived;
 }
 
-UnkStruct_020d977c::~UnkStruct_020d977c() {}
+TallyPayoutCounter::~TallyPayoutCounter() {}
 
-UnkStruct_020d9314::~UnkStruct_020d9314() {}
+PlayerCard::~PlayerCard() {}
 
 inline UnkStruct_020d917c::~UnkStruct_020d917c() {}

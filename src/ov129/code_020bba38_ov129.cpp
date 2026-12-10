@@ -191,12 +191,12 @@ PlaneVector ComputeTallyPosOfPlayer(s32 playerIndex) {
     return tallyPos;
 }
 
-void UnkStruct_020bbea0::StartFromRecord(Unk020bbb7cA *record) {
+void LiveToken::StartFromRecord(LiveItemStartRecord *record) {
     PlaneVector pos = record->mStartPos;
     StartFromFields(&pos, record->mPlayerIndex, record->mAmount);
 }
 
-void UnkStruct_020bbea0::StartFromFields(PlaneVector *startPos, s16 playerIndex, s16 remainingSigned) {
+void LiveToken::StartFromFields(PlaneVector *startPos, s16 playerIndex, s16 remainingSigned) {
     mStartPos.mX = startPos->mX;
     mStartPos.mY = startPos->mY;
     mPos.mX = startPos->mX;
@@ -222,7 +222,7 @@ void UnkStruct_020bbea0::StartFromFields(PlaneVector *startPos, s16 playerIndex,
     mSpeedPerCall = FX_Div(ComputeLength(toTarget), 0x20000);
 }
 
-void UnkStruct_020bbea0::UpdateLiveItem() {
+void LiveToken::UpdateLiveItem() {
     if (ApproachTargetValueHalfword(&mTimer, 0, 1) != 0) {
         if (mRemainingSigned > 0) {
             gPlayerCounters[mPlayerIndex]->AddToTally(1);
@@ -251,7 +251,7 @@ void UnkStruct_020bbea0::UpdateLiveItem() {
     }
 }
 
-void UnkStruct_020bbea0::DrawLiveItem() {
+void LiveToken::DrawLiveItem() {
     PlaneVector pos = mPos;
     func_ov129_020b9194(pos.mX >> 12, pos.mY >> 12, -1, -1);
 }
@@ -266,7 +266,7 @@ LivePool::~LivePool() {
 }
 
 void LivePool::StartToken(PlaneVector *pos, s16 playerIndex, s16 remainingSigned) {
-    Unk020bbb7cA record;
+    LiveItemStartRecord record;
     record.mStartPos.mX = pos->mX;
     record.mStartPos.mY = pos->mY;
     record.mPlayerIndex = playerIndex;
@@ -302,6 +302,6 @@ void StartTokenToAmount(PlaneVector &pos, s16 playerIndex, s32 count, s32 layer)
 }
 
 void LivePool::AdvanceLiveListAndTimer() {
-    func_ov129_020bf920();
+    UpdateLiveItems();
     ApproachTargetValue(&mTimer, 0, 1);
 }

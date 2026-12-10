@@ -23,7 +23,7 @@ class WCannon;
 typedef BOOL (FallingQuadPlatform::*Unk0217fa64Fn)(s32);
 typedef BOOL (Seesaw::*Unk0217fbb4FnA)(s32);
 typedef void (Seesaw::*Unk0217fbb4FnB)();
-typedef BOOL (WCannon::*Unk0217fd20Fn)();
+typedef BOOL (WCannon::*WCannonFn)();
 
 // FallingQuadPlatform: waits for an object of group 1 on its line, then falls and asks to end when out of bounds.
 class FallingQuadPlatform : public ThreePartQuadObject {
@@ -96,7 +96,7 @@ public:
     BOOL AdvanceNodeTranslateState();
     BOOL AdvanceUntilPlayerCarried();
     void AdvanceCurrentFuncOrDefault();
-    BOOL SetCurrentFunc(Unk0217fd20Fn *a);
+    BOOL SetCurrentFunc(WCannonFn *a);
     void SetRenderObjectUser(WCannon *b);
 
     /* 3f4 */ AnimationHolder mWCannonNsbtp;
@@ -108,7 +108,7 @@ public:
     /* 564 */ TwoPointLine mMiddleLine;
     /* 5d4 */ TwoPointLine mLeftLine;
     /* 644 */ TwoPointLine mRightLine;
-    /* 6b4 */ Unk0217fd20Fn *mCurrentFuncEntry;
+    /* 6b4 */ WCannonFn *mCurrentFuncEntry;
     /* 6b8 */ Vec3 mNodeTranslation;
     /* 6c4 */ u8 pad_6c4[4];
     /* 6c8 */ s32 mUnk_6c8;
@@ -134,12 +134,12 @@ public:
 extern BoundsRecord gWCannonBoundsRecord;
 extern const s16 data_ov089_0217f938[2];
 extern const ColliderParams gWCannonColliderParams;
-extern Unk0217fd20Fn gWCannonNodeAngleToLimitFuncEntry;
-extern Unk0217fd20Fn gWCannonDefaultFuncEntry;
-extern Unk0217fd20Fn gWCannonLaunchPlayerFuncEntry;
-extern Unk0217fd20Fn gWCannonNodeTranslateFuncEntry;
-extern Unk0217fd20Fn gWCannonAfterLaunchFuncEntry;
-extern Unk0217fd20Fn gWCannonRotateNodesFuncEntry;
+extern WCannonFn gWCannonNodeAngleToLimitFuncEntry;
+extern WCannonFn gWCannonDefaultFuncEntry;
+extern WCannonFn gWCannonLaunchPlayerFuncEntry;
+extern WCannonFn gWCannonNodeTranslateFuncEntry;
+extern WCannonFn gWCannonAfterLaunchFuncEntry;
+extern WCannonFn gWCannonRotateNodesFuncEntry;
 
 void WriteNodeTransform(NNSG3dRS *renderState);
 

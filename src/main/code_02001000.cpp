@@ -153,7 +153,7 @@ BOOL TryCreateMessageThread(void) {
     return FALSE;
 }
 
-BOOL TryStartParentSessionWithInfo(Unk02010aa8 *parentInfo) {
+BOOL TryStartParentSessionWithInfo(ParentSessionInfo *parentInfo) {
     if (!func_02001000_inline()) {
         return FALSE;
     }

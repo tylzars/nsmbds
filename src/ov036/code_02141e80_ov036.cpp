@@ -523,7 +523,7 @@ BOOL Donketu::AdvanceSlideUntilVelocityZero() {
             mCollider.mParams.mCategoryMask = mCollider.mParams.mCategoryMask | 3;
         }
         if (touchedGround != 0) {
-            func_020226e4(mPos.x, mPos.y, mPos.z + 0x10000);
+            KeepEmitter227At(mPos.x, mPos.y, mPos.z + 0x10000);
         }
         mModel.mFrameIndexCounter.AdvanceFrame();
     }

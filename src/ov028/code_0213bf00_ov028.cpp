@@ -1062,7 +1062,7 @@ BOOL KoopaJr::AdvanceSlowToStop() {
         u32 tileContactFlags = RefreshTileContactsClearVelocityY();
         if ((tileContactFlags & 1) != 0) {
             if (mSkidding != 0) {
-                func_020226e4(mPos.x, mPos.y, mPos.z + 0x10000);
+                KeepEmitter227At(mPos.x, mPos.y, mPos.z + 0x10000);
             }
         } else {
             mVelocity.x = 0;
@@ -1312,7 +1312,7 @@ BOOL KoopaJr::AdvanceGuard() {
         }
         if (mKind == 0 || mKind == 3) {
             if (mVelocity.x != 0) {
-                func_020226e4(mPos.x, mPos.y, mPos.z + 0x10000);
+                KeepEmitter227At(mPos.x, mPos.y, mPos.z + 0x10000);
             }
         }
         if (mGuardTimer != 0) {

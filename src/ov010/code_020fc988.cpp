@@ -15439,7 +15439,7 @@ void SlotPlayer::RefreshContactFlags(BOOL checkCrushAndDepth) {
                     slotPlayer->mGiantContactEmitterHandle, 0x85, emitterPos.x, emitterPos.y, emitterPos.z, 0);
             } else {
                 emitterPos.z += 0x40000;
-                func_02022274(emitterPos.x, emitterPos.y, emitterPos.z);
+                KeepEmitter218At(emitterPos.x, emitterPos.y, emitterPos.z);
             }
         }
         slotPlayer->mPendingDamage = slotPlayer->mMainTileContact.mDamageFlags;
@@ -17499,7 +17499,7 @@ void SlotPlayer::CreatePairEmittersBySpeedSign() {
             }
         }
     } else {
-        func_020226e4(emitterPos.x, emitterPos.y, emitterPos.z);
+        KeepEmitter227At(emitterPos.x, emitterPos.y, emitterPos.z);
     }
 }
 

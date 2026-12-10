@@ -292,7 +292,7 @@ void MultiLivesScene::NopHandler() {}
 
 s32 MultiLivesScene::AdvanceOnExecute() {
     AdvanceLifeLostTimersAndIcons();
-    PTR_AT(LivePool, this, 0x15ac)->func_ov129_020bf920();
+    PTR_AT(LivePool, this, 0x15ac)->UpdateLiveItems();
     mPenMarkers.AdvanceFollowPensWrapper();
     (this->*mHandlerFunc)();
     return 1;
@@ -374,7 +374,7 @@ void MultiLivesScene::DrawLifeIcons() {
 
 s32 MultiLivesScene::DrawObject() {
     DrawLifeIcons();
-    PTR_AT(LivePool, this, 0x15ac)->func_ov129_020bf8f0();
+    PTR_AT(LivePool, this, 0x15ac)->DrawLiveItems();
     mPenMarkers.DrawMarkers();
     SetGlobalLight();
     DrawCharacters();

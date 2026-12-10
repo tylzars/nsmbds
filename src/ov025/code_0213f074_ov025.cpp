@@ -103,7 +103,7 @@ BOOL Gesso::AdvanceGrowIn(s32 a) {
             if (mVisible == 0) {
                 mVisible = 1;
                 Vector centerPos(mPos.x + mCenterOffset.x, mPos.y + mCenterOffset.y, 0x200000);
-                func_02022244(centerPos);
+                CreateEmitters118To120At(centerPos);
             }
             mGrowScale += 0x100;
             s32 scale = mGrowScale;

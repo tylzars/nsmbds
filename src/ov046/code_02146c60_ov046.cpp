@@ -26,14 +26,14 @@ static inline BOOL func_ov046_02148178_inline(SlotPlayer *slotPlayer) {
 
 inline Vector::Vector() {}
 
-Unk02146c60Fn gBakubakuDefaultFuncEntry = &Bakubaku::AdvancePatrolUntilPlayerNear;
+BakubakuFn gBakubakuDefaultFuncEntry = &Bakubaku::AdvancePatrolUntilPlayerNear;
 ProcessKindRecord gBakubakuRecord = {{CreateBakubaku, 0x70, 0x82}, LoadBakubakuFiles};
-Unk02146c60Fn gBakubakuTowardNearestFuncEntry = &Bakubaku::AdvanceTowardNearestUntilNear;
+BakubakuFn gBakubakuTowardNearestFuncEntry = &Bakubaku::AdvanceTowardNearestUntilNear;
 const s32 data_ov046_02148414[2] = {0x800, -0x800};
 const s32 data_ov046_0214840c[2] = {0x800, -0x800};
-Unk02146c60Fn gBakubakuSuckThenBiteFuncEntry = &Bakubaku::AdvanceSuckThenBite;
+BakubakuFn gBakubakuSuckThenBiteFuncEntry = &Bakubaku::AdvanceSuckThenBite;
 const s16 data_ov046_021483f8[2] = {0x4000, -0x4000};
-Unk02146c60Fn gBakubakuTowardOffsetFuncEntry = &Bakubaku::AdvanceTowardOffsetUntilTimerEnds;
+BakubakuFn gBakubakuTowardOffsetFuncEntry = &Bakubaku::AdvanceTowardOffsetUntilTimerEnds;
 
 const s16 data_ov046_021483f4[2] = {0x200, -0x200};
 
@@ -51,7 +51,7 @@ BOOL LoadBakubakuFiles(void) {
     return TRUE;
 }
 
-BOOL Bakubaku::SetCurrentFunc(Unk02146c60Fn *newFuncEntry) {
+BOOL Bakubaku::SetCurrentFunc(BakubakuFn *newFuncEntry) {
     if (mCurrentFuncEntry != newFuncEntry) {
         if (mCurrentFuncEntry != NULL) {
             mCurrentFuncStep = -1;
@@ -670,6 +670,6 @@ BOOL Bakubaku::IsOutsideView() {
 const s32 data_ov046_02148404[2] = {-0x400, 0x400};
 const s32 data_ov046_021483fc[2] = {-0x100, 0x100};
 const ColliderParams data_ov046_0214841c = {0, 0, 0xc000, 0xc000, 4, 0, 0x93, -2, 0, NULL};
-Unk02146c60Fn gBakubakuEatenFuncEntry = &Bakubaku::AdvanceEatenUntilTimerEnds;
+BakubakuFn gBakubakuEatenFuncEntry = &Bakubaku::AdvanceEatenUntilTimerEnds;
 const ColliderParams data_ov046_02148438 = {0, 0x6000, 0xc000, 0xc000, 4,
                                             0, 0x83,   0x406,  0,      ResolveEnemyOrPlayerContact};

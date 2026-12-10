@@ -1652,7 +1652,7 @@ s32 WorldMapScene::DrawObject() {
     u8 courseIndex = gSaveCache.mCourseIndex;
     u32 worldIndex = gSaveCache.mWorldIndex;
     s32 currentSlot = gCurrentSlot;
-    func_02022be4();
+    DrawEmitterManagers();
     s32 v1 = 0;
     if (mIsWindowVisible != 0) {
         switch (gWindowDrawMode) {

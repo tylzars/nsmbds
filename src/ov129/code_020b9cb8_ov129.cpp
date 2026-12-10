@@ -103,7 +103,7 @@ s32 MultiCameraScene::TryPassDrawGate() {
     if (!LiveScene::TryPassDrawGate()) {
         return 0;
     }
-    func_02022be4();
+    DrawEmitterManagers();
     return 1;
 }
 

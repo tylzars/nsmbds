@@ -28,7 +28,7 @@ public:
 };
 
 class Keronpa;
-typedef BOOL (Keronpa::*Unk02177634Fn)(s32);
+typedef BOOL (Keronpa::*KeronpaFn)(s32);
 
 class Collider;
 
@@ -57,14 +57,14 @@ public:
     void WriteOffsetToNearestPlayer(PlaneVector *a);
     void InitTrail();
     void AdvanceCurrentFunc(s32 a);
-    BOOL SetCurrentFunc(Unk02177634Fn a, s32 b);
+    BOOL SetCurrentFunc(KeronpaFn a, s32 b);
 
     /* 3f4 */ ModelRenderAnimation mKeronpaNsbmdAndNsbca;
     /* 49c */ ModelRender mKeronpaBodyNsbmd;
     /* 52c */ AnimationHolderBase mKeronpaBodyNsbtp;
     /* 544 */ u8 pad_544[8];
     /* 54c */ PlaneVector mTrail[64];
-    /* 84c */ Unk02177634Fn mCurrentFunc;
+    /* 84c */ KeronpaFn mCurrentFunc;
     /* 854 */ u16 mAimAngle;
     /* 856 */ s8 mCurrentFuncStep;
     /* 857 */ u8 mSegmentsRemaining;

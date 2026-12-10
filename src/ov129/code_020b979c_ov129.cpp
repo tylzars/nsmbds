@@ -43,7 +43,7 @@ s32 ComputeSoundPanFromCenterX(s32 centerOffset) {
     return ComputeSoundPanFromFixedX(centerOffset + 0x80000);
 }
 
-void UnkStruct_020b979c::SetupBanksAndLoadObjFiles() {
+void MultiSingleCameraScene::SetupBanksAndLoadObjFiles() {
     reg_GXS_DB_DISPCNT |= 0x10000;
     gScreenGap = 0;
     ClearBgScrolls();
@@ -82,14 +82,14 @@ void UnkStruct_020b979c::SetupBanksAndLoadObjFiles() {
     reg_G3_LIGHT_COLOR = 0x40007fff;
 }
 
-void UnkStruct_020b979c::ProcessCreateResult(s32 a) {
+void MultiSingleCameraScene::ProcessCreateResult(s32 a) {
     if (a == 2) {
         mEmitterManagers.InitEmitterManagers(0);
     }
     LiveScene::ProcessCreateResult(a);
 }
 
-s32 UnkStruct_020b979c::TryPassExecuteGate() {
+s32 MultiSingleCameraScene::TryPassExecuteGate() {
     if (!LiveScene::TryPassExecuteGate()) {
         return 0;
     }
@@ -99,15 +99,15 @@ s32 UnkStruct_020b979c::TryPassExecuteGate() {
     return 1;
 }
 
-s32 UnkStruct_020b979c::TryPassDrawGate() {
+s32 MultiSingleCameraScene::TryPassDrawGate() {
     if (!LiveScene::TryPassDrawGate()) {
         return 0;
     }
-    func_02022be4();
+    DrawEmitterManagers();
     return 1;
 }
 
-void UnkStruct_020b979c::ProcessDeleteResult(s32 a) {
+void MultiSingleCameraScene::ProcessDeleteResult(s32 a) {
     if (a == 2) {
         NNS_G3dGlbLightVector(0, 0, -0xb50, -0xb50);
         NNS_G3dGlbLightColor(0, 0x7fff);
@@ -115,7 +115,7 @@ void UnkStruct_020b979c::ProcessDeleteResult(s32 a) {
     LiveScene::ProcessDeleteResult(a);
 }
 
-s32 UnkStruct_020b979c::GetScreenMode() {
+s32 MultiSingleCameraScene::GetScreenMode() {
     return 1;
 }
 

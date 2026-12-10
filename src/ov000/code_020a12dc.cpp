@@ -329,7 +329,7 @@ void CourseScene::NotifyEndRequested() {}
 
 s32 CourseScene::DrawObject() {
     RefreshZoomAndFourMatrices();
-    func_02022be4();
+    DrawEmitterManagers();
     ((SubScreen *) &mSubScreen)->DrawSubScreen();
     data_02085a38 = 0;
     (this->*gCourseSceneDrawHandlers[mState])();

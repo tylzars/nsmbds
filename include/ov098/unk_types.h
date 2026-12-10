@@ -175,7 +175,7 @@ public:
 };
 
 class MHole;
-typedef BOOL (MHole::*Unk02189884Fn)(s32);
+typedef BOOL (MHole::*MHoleFn)(s32);
 
 class MHole : public ReactiveObject {
 public:
@@ -192,16 +192,16 @@ public:
     void StartSoundOnZeroCrossing();
     s32 ComputeContactKind();
     void AdvanceCurrentFunc(s32 a);
-    BOOL SetCurrentFunc(Unk02189884Fn a, s32 b);
-    Unk02189884Fn WaveFromPosDecay();
-    Unk02189884Fn WaveFromInit();
-    Unk02189884Fn WaveFromNegDecay();
-    Unk02189884Fn PosDecayFromNegDecay();
-    Unk02189884Fn NegDecayFromWave();
-    Unk02189884Fn PosDecayFromWave();
-    Unk02189884Fn NegDecayFromPosDecay();
+    BOOL SetCurrentFunc(MHoleFn a, s32 b);
+    MHoleFn WaveFromPosDecay();
+    MHoleFn WaveFromInit();
+    MHoleFn WaveFromNegDecay();
+    MHoleFn PosDecayFromNegDecay();
+    MHoleFn NegDecayFromWave();
+    MHoleFn PosDecayFromWave();
+    MHoleFn NegDecayFromPosDecay();
 
-    /* 3f4 */ Unk02189884Fn mCurrentFunc;
+    /* 3f4 */ MHoleFn mCurrentFunc;
     /* 3fc */ ModelRender mModel;
     /* 48c */ AngleLine mBounds;
     /* 4fc */ s32 mPitchOffset;

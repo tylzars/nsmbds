@@ -341,7 +341,7 @@ u8 EntryParser::CopyEntryToBuffer(TextBuffer *textBuffer) {
     return textBuffer->CopyText(mFileData + 32 + mEntryTableSize + (mEntryOffset + 8));
 }
 
-Unk02016c7c *InitCharacterAt(Unk02016c7c *decodedCharacter, u16 *text) {
+DecodedCharacter *InitCharacterAt(DecodedCharacter *decodedCharacter, u16 *text) {
     decodedCharacter->mText = text;
     decodedCharacter->mCode = 0;
     decodedCharacter->mByteSize = 0;
@@ -350,7 +350,7 @@ Unk02016c7c *InitCharacterAt(Unk02016c7c *decodedCharacter, u16 *text) {
     return decodedCharacter;
 }
 
-void ReadCharacter(Unk02016c7c *decodedCharacter) {
+void ReadCharacter(DecodedCharacter *decodedCharacter) {
     u32 code = *decodedCharacter->mText;
     u32 byteSize = 2;
     if (code <= 0xd7ff) {
@@ -442,14 +442,14 @@ void TextReader::ResetForNewText() {}
 
 void TextReader::FinishText() {}
 
-void TextReader::ProcessCharacter(Unk02016c7c *a) {}
+void TextReader::ProcessCharacter(DecodedCharacter *a) {}
 
 void TextReader::ProcessCommand(TextCommand *a) {}
 
 // One code at the read address: 0 ends or pops a saved address, 10 ends when a is nonzero, 26 reads a command.
 BOOL TextReader::ProcessNextCode(BOOL stopAtLineBreak) {
     BOOL shouldContinue = TRUE;
-    Unk02016c7c character;
+    DecodedCharacter character;
     TextCommand command;
     InitCharacterAt(&character, (u16 *) mReadPtr);
     if (character.mInvalid == 0) {
@@ -802,7 +802,7 @@ u32 TextMeasurer::GetCharacterAdvance(u32 characterCode) {
     return glyphWidths->mAdvance + mLetterSpacing;
 }
 
-void TextMeasurer::ProcessCharacter(Unk02016c7c *decodedCharacter) {
+void TextMeasurer::ProcessCharacter(DecodedCharacter *decodedCharacter) {
     s32 measureKind = mMeasureKind;
     u32 character = decodedCharacter->mCode;
     if (measureKind == 0) {
@@ -820,41 +820,41 @@ void TextMeasurer::ProcessCharacter(Unk02016c7c *decodedCharacter) {
     }
 }
 
-static inline Unk020148b4A data_0203bfbc_inline();
-static inline Unk020148b4A data_0203bfc4_inline();
-static inline Unk02015ec0Fn data_0203bfcc_inline();
-static inline Unk020148b4A data_0203bfd4_inline();
-static inline Unk020148b4A data_0203bfdc_inline();
-static inline Unk02015ec0Fn data_0203bfe4_inline();
-static inline Unk02015ec0Fn data_0203bfec_inline();
-static inline Unk02015ec0Fn data_0203bff4_inline();
-static inline Unk020148b4A data_0203bffc_inline();
-static inline Unk020148b4A data_0203c004_inline();
-static inline Unk02015ec0Fn data_0203c00c_inline();
-static inline Unk02015ec0Fn data_0203c014_inline();
-static inline Unk020148b4A data_0203c01c_inline();
+static inline TextRendererFn data_0203bfbc_inline();
+static inline TextRendererFn data_0203bfc4_inline();
+static inline TextMeasurerFn data_0203bfcc_inline();
+static inline TextRendererFn data_0203bfd4_inline();
+static inline TextRendererFn data_0203bfdc_inline();
+static inline TextMeasurerFn data_0203bfe4_inline();
+static inline TextMeasurerFn data_0203bfec_inline();
+static inline TextMeasurerFn data_0203bff4_inline();
+static inline TextRendererFn data_0203bffc_inline();
+static inline TextRendererFn data_0203c004_inline();
+static inline TextMeasurerFn data_0203c00c_inline();
+static inline TextMeasurerFn data_0203c014_inline();
+static inline TextRendererFn data_0203c01c_inline();
 
-static inline Unk020148b4A data_0203bfdc_inline() {
+static inline TextRendererFn data_0203bfdc_inline() {
     return &TextRenderer::InsertNicknameText;
 }
 
-static inline Unk020148b4A data_0203bfbc_inline() {
+static inline TextRendererFn data_0203bfbc_inline() {
     return &TextRenderer::InsertThirdArgumentText;
 }
 
-static inline Unk020148b4A data_0203bffc_inline() {
+static inline TextRendererFn data_0203bffc_inline() {
     return &TextRenderer::InsertNumberText;
 }
 
-static inline Unk02015ec0Fn data_0203bfec_inline() {
+static inline TextMeasurerFn data_0203bfec_inline() {
     return &TextMeasurer::InsertNicknameText;
 }
 
-static inline Unk02015ec0Fn data_0203bfe4_inline() {
+static inline TextMeasurerFn data_0203bfe4_inline() {
     return &TextMeasurer::InsertFourthArgumentText;
 }
 
-static inline Unk020148b4A data_0203bfd4_inline() {
+static inline TextRendererFn data_0203bfd4_inline() {
     return &TextRenderer::InsertFourthArgumentText;
 }
 
@@ -869,7 +869,7 @@ void TextMeasurer::ProcessCommand(TextCommand *command) {
     MeasurerCommandEntry *entry;
     for (entry = handlerTable; entry < tableEnd; entry++) {
         if (entry->mCommandType == commandType && entry->mCommandId == commandId) {
-            Unk02015ec0Fn *handlerSlot = &entry->mHandlerFunc;
+            TextMeasurerFn *handlerSlot = &entry->mHandlerFunc;
             (this->**handlerSlot)(command);
             return;
         }
@@ -1024,7 +1024,7 @@ void TextRenderer::FinishText() {
     }
 }
 
-void TextRenderer::ProcessCharacter(Unk02016c7c *decodedCharacter) {
+void TextRenderer::ProcessCharacter(DecodedCharacter *decodedCharacter) {
     DrawCharacter(decodedCharacter);
 }
 
@@ -1040,7 +1040,7 @@ void TextRenderer::ProcessCommand(TextCommand *command) {
     RendererCommandEntry *entry;
     for (entry = handlerTable; entry < tableEnd; entry++) {
         if (entry->mCommandType == commandType && entry->mCommandId == commandId) {
-            Unk020148b4A *handlerSlot = &entry->mHandlerFunc;
+            TextRendererFn *handlerSlot = &entry->mHandlerFunc;
             (this->**handlerSlot)(command);
             return;
         }
@@ -1064,7 +1064,7 @@ static inline NNSG2dFont *func_0201518c_inline(Unk02015258 *canvas) {
     return canvas->mFont;
 }
 
-void TextRenderer::DrawCharacter(Unk02016c7c *decodedCharacter) {
+void TextRenderer::DrawCharacter(DecodedCharacter *decodedCharacter) {
     Unk02015258 *canvas = mCurrentCanvas;
     NNSG2dFont *font = func_0201518c_inline(canvas);
     u32 character = decodedCharacter->mCode;
@@ -1568,27 +1568,27 @@ u32 ChoicePanel::GetLineCount() {
     return mLineCount;
 }
 
-static inline Unk020148b4A data_0203bfc4_inline() {
+static inline TextRendererFn data_0203bfc4_inline() {
     return &TextRenderer::InsertFirstArgumentText;
 }
 
-static inline Unk02015ec0Fn data_0203bff4_inline() {
+static inline TextMeasurerFn data_0203bff4_inline() {
     return &TextMeasurer::InsertThirdArgumentText;
 }
 
-static inline Unk02015ec0Fn data_0203c00c_inline() {
+static inline TextMeasurerFn data_0203c00c_inline() {
     return &TextMeasurer::InsertSecondArgumentText;
 }
 
-static inline Unk020148b4A data_0203c004_inline() {
+static inline TextRendererFn data_0203c004_inline() {
     return &TextRenderer::SetColorIndex;
 }
 
-static inline Unk02015ec0Fn data_0203c014_inline() {
+static inline TextMeasurerFn data_0203c014_inline() {
     return &TextMeasurer::InsertNumberText;
 }
 
-static inline Unk02015ec0Fn data_0203bfcc_inline() {
+static inline TextMeasurerFn data_0203bfcc_inline() {
     return &TextMeasurer::InsertFirstArgumentText;
 }
 
@@ -1598,7 +1598,7 @@ TileRecord gLineTileRecords[8] = {
     {0x10, 8, 0x120, 0, 0xc0004000}, {0x18, 8, 0x140, 0, 0x80000000},
 };
 
-static inline Unk020148b4A data_0203c01c_inline() {
+static inline TextRendererFn data_0203c01c_inline() {
     return &TextRenderer::InsertSecondArgumentText;
 }
 

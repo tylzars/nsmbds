@@ -65,9 +65,9 @@ struct MistakeIcon {
 
 class PairScene;
 struct KindTableRecord;
-typedef void (PairScene::*Unk020db350Fn)(s32);
-extern Unk020db350Fn gPairCardStateAdvanceFuncs[];
-extern Unk020db350Fn gPairIconStateAdvanceFuncs[];
+typedef void (PairScene::*PairSceneIndexFn)(s32);
+extern PairSceneIndexFn gPairCardStateAdvanceFuncs[];
+extern PairSceneIndexFn gPairIconStateAdvanceFuncs[];
 extern u16 gCardImageIndices[];
 extern void *gPairCardImageEntryLists[];
 extern u16 gCardImageShownFrames[];
@@ -115,7 +115,7 @@ public:
     void AdvanceTouchPromptBlink();
     void ShowTouchPrompt();
     void HideTouchPrompt();
-    void func_ov128_020d955c(s32 a);
+    void NopIconStateHandler(s32 a);
     void AdvanceMistakeIconFly(s32 a);
     void AdvanceMistakeIconWait(s32 a);
     void StartMistakeIcons();
@@ -125,7 +125,7 @@ public:
     void AdvanceCards();
     void AdvanceCardSlideOff(s32 a);
     void AdvanceCardClose(s32 a);
-    void func_ov128_020d9c18(s32 a);
+    void NopOpenedIdleCardStateHandler(s32 a);
     void AdvanceCardOpen(s32 a);
     void AdvanceCardUntilPressed(s32 a);
     void NopCardStateHandler(s32 a);

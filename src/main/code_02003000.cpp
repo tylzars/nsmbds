@@ -28,7 +28,7 @@ Vector::Vector() {}
 
 Rotation::Rotation() {}
 
-UnkStruct_0200314c::UnkStruct_0200314c() {}
+BandPoint::BandPoint() {}
 
 UnkStruct_0200313c::UnkStruct_0200313c() {
     mUnk_00 = 0;
@@ -37,7 +37,7 @@ UnkStruct_0200313c::UnkStruct_0200313c() {
 
 ObjectIdList::ObjectIdList() {}
 
-UnkStruct_0200314c::~UnkStruct_0200314c() {}
+BandPoint::~BandPoint() {}
 
 AngleLine::~AngleLine() {}
 

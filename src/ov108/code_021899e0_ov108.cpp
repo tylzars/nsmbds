@@ -10,7 +10,7 @@
 #include "code_0205a340.h"
 #include "code_02044cc8.h"
 
-inline BOOL Crasher::func_ov108_0218a5ec_inline(Unk021899e0Fn *funcEntry) {
+inline BOOL Crasher::func_ov108_0218a5ec_inline(PendulumChainFn *funcEntry) {
     return mCurrentFuncEntry == funcEntry;
 }
 
@@ -24,7 +24,7 @@ BOOL LoadCrasherFiles(void) {
     return TRUE;
 }
 
-BOOL Crasher::SetCurrentFunc(Unk021899e0Fn *newFuncEntry) {
+BOOL Crasher::SetCurrentFunc(PendulumChainFn *newFuncEntry) {
     if (mCurrentFuncEntry != newFuncEntry) {
         if (mCurrentFuncEntry != NULL) {
             mCurrentFuncStep = -1;
@@ -569,12 +569,12 @@ BOOL Crasher::AdvanceNormalState() {
     return TRUE;
 }
 
-Unk021899e0Fn gCrasherDefaultFuncEntry = &Crasher::AdvanceMoveByFacingState;
-Unk021899e0Fn data_ov108_0218b048 = &Crasher::AdvanceFlipFacingState;
-Unk021899e0Fn data_ov108_0218b040 = &Crasher::func_ov108_0218a278;
-Unk021899e0Fn data_ov108_0218b038 = &Crasher::AdvanceJumpState;
-Unk021899e0Fn data_ov108_0218b030 = &Crasher::AdvanceApproachVelocityState;
-Unk021899e0Fn data_ov108_0218b028 = &Crasher::AdvanceStompedState;
+PendulumChainFn gCrasherDefaultFuncEntry = &Crasher::AdvanceMoveByFacingState;
+PendulumChainFn data_ov108_0218b048 = &Crasher::AdvanceFlipFacingState;
+PendulumChainFn data_ov108_0218b040 = &Crasher::func_ov108_0218a278;
+PendulumChainFn data_ov108_0218b038 = &Crasher::AdvanceJumpState;
+PendulumChainFn data_ov108_0218b030 = &Crasher::AdvanceApproachVelocityState;
+PendulumChainFn data_ov108_0218b028 = &Crasher::AdvanceStompedState;
 
 const s32 data_ov108_0218adac[2] = {0x800, -0x800};
 const s32 data_ov108_0218ada4[2] = {0x1800, -0x1800};

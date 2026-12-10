@@ -318,7 +318,7 @@ void MultiFallOutScene::AdvanceSwipe() {
 }
 
 s32 MultiFallOutScene::AdvanceOnExecute() {
-    PTR_AT(LivePool, this, 0x28d4)->func_ov129_020bf920();
+    PTR_AT(LivePool, this, 0x28d4)->UpdateLiveItems();
     (this->*mHandlerFunc)();
     AdvanceSwipe();
     return 1;
@@ -328,7 +328,7 @@ s32 data_ov129_0211ba6c[3] = {0x13, 0x1a, 0x2f};
 s32 gIsFrameStartBlockedByFade = 1;
 
 s32 MultiFallOutScene::DrawObject() {
-    PTR_AT(LivePool, this, 0x28d4)->func_ov129_020bf8f0();
+    PTR_AT(LivePool, this, 0x28d4)->DrawLiveItems();
     Vector lightDirection;
     lightDirection.x = 0;
     lightDirection.y = 0;

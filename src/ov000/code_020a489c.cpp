@@ -442,7 +442,7 @@ void CreateCoinTileEmitter(Vector &pos, u32 tileValue) {
         CreateEmitterAt(149, &pos);
         return;
     }
-    func_020222ec(pos.x, pos.y, pos.z);
+    KeepEmitter156At(pos.x, pos.y, pos.z);
 }
 
 u32 TileContact::GetSlopeSnapSkipBits(u32 tileValue, u32 requestFlags) {

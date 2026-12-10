@@ -51,7 +51,7 @@ public:
 class MultiPieceScene;
 typedef void (MultiPieceScene::*Unk020f07e4Fn)();
 
-class MultiPieceScene : public UnkStruct_020b979c {
+class MultiPieceScene : public MultiSingleCameraScene {
 public:
     MultiPieceScene() {}
     virtual ~MultiPieceScene();

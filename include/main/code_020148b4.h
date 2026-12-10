@@ -44,27 +44,27 @@ struct GlyphBitmapInfo {
     /* 02 */ u16 mGlyphByteSize;
 };
 
-typedef void (TextRenderer::*Unk020148b4A)(TextCommand *a);
+typedef void (TextRenderer::*TextRendererFn)(TextCommand *a);
 
 struct RendererCommandEntry {
     /* 00 */ u32 mCommandType;
     /* 04 */ u32 mCommandId;
-    /* 08 */ Unk020148b4A mHandlerFunc;
+    /* 08 */ TextRendererFn mHandlerFunc;
 };
 
-typedef void (TextMeasurer::*Unk02015ec0Fn)(TextCommand *a);
+typedef void (TextMeasurer::*TextMeasurerFn)(TextCommand *a);
 
 struct MeasurerCommandEntry {
     /* 00 */ u32 mCommandType;
     /* 04 */ u32 mCommandId;
-    /* 08 */ Unk02015ec0Fn mHandlerFunc;
+    /* 08 */ TextMeasurerFn mHandlerFunc;
 };
 
 class TextMeasurer : public TextReader {
 public:
     TextMeasurer(TextRenderer *b);
     virtual ~TextMeasurer();
-    virtual void ProcessCharacter(Unk02016c7c *a);
+    virtual void ProcessCharacter(DecodedCharacter *a);
     virtual void ProcessCommand(TextCommand *a);
 
     /* 18 */ TextRenderer *mRenderer;
@@ -118,7 +118,7 @@ public:
     virtual ~TextRenderer();
     virtual void ResetForNewText();
     virtual void FinishText();
-    virtual void ProcessCharacter(Unk02016c7c *a);
+    virtual void ProcessCharacter(DecodedCharacter *a);
     virtual void ProcessCommand(TextCommand *a);
     /* 0018 */ Unk02015258 mCanvases[16];
     /* 15d8 */ Unk02015258 *mCurrentCanvas;
@@ -145,7 +145,7 @@ public:
     void RefreshCursorColumn();
     void ConvertRecordToTiles(const TileRecord *a);
     void BlitGlyph(GlyphSource *a);
-    void DrawCharacter(Unk02016c7c *a);
+    void DrawCharacter(DecodedCharacter *a);
     Unk02015258 *FindFreeCanvas();
     void FlushCanvasesToDestination();
     void RenderBusyCanvases();

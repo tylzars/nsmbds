@@ -16,7 +16,7 @@
 #include "code_02044cc8.h"
 #include "ov000/code_020a03ac.h"
 
-static inline BOOL func_ov024_0213c1c4_inline(Unk0213f470Fn *funcEntry, Unk0213f470Fn *otherFuncEntry) {
+static inline BOOL func_ov024_0213c1c4_inline(KaronFn *funcEntry, KaronFn *otherFuncEntry) {
     if (funcEntry == otherFuncEntry) {
         return TRUE;
     }
@@ -41,7 +41,7 @@ BOOL LoadKaronFiles(void) {
     return TRUE;
 }
 
-BOOL Karon::SetCurrentFunc(Unk0213f470Fn *newFuncEntry) {
+BOOL Karon::SetCurrentFunc(KaronFn *newFuncEntry) {
     if (mCurrentFuncEntry != newFuncEntry) {
         if (mCurrentFuncEntry != NULL) {
             mCurrentFuncStep = -1;
@@ -82,7 +82,7 @@ void Karon::ResolveContactWithPlayer(Collider *collider, ReactiveObject *reactiv
         s32 stompResult = ResolveStompContact(collider, 0x480, 1, 1);
         if (stompResult != 0) {
             if (stompResult != 2) {
-                Unk0213f470Fn *funcEntry = mCurrentFuncEntry;
+                KaronFn *funcEntry = mCurrentFuncEntry;
                 if (func_ov024_0213c1c4_inline(funcEntry, &gKaronNodeAngleOscillationFuncEntry)) {
                     mNodeAngleIndex = 0;
                 } else {
@@ -628,7 +628,7 @@ s32 Karon::TryInitOnCreate() {
 
 BOOL Karon::AdvanceNormalState() {
     AdvanceCurrentFuncOrDefault();
-    Unk0213f470Fn *funcEntry = mCurrentFuncEntry;
+    KaronFn *funcEntry = mCurrentFuncEntry;
     if (func_ov024_0213c1c4_inline(funcEntry, &gKaronDefaultFuncEntry) ||
         func_ov024_0213c1c4_inline(funcEntry, &gKaronFlipFacingFuncEntry)) {
         RequestEndIfOutOfBounds(0);
@@ -679,14 +679,14 @@ const s32 gKaronHeadVelocityXByFacing[2] = {0xc00, -0xc00};
 
 const s16 gKaronRotateYawPerCallByFacing[2] = {0x400, -0x400};
 
-Unk0213f470Fn gKaronDefaultFuncEntry = &Karon::AdvanceMoveByFacing;
+KaronFn gKaronDefaultFuncEntry = &Karon::AdvanceMoveByFacing;
 
 const s16 gKaronNodeAngleStepsPerCall[18] = {-0x800, 0x800, -0x600, 0x600, -0x400, 0x400, -0x200, 0x200, -0x100,
                                              0x100,  -0x80, 0x80,   -0x40, 0x40,   -0x20, 0x20,   -0x10, 0x10};
 
 const s32 gKaronVelocityXByFacing[2] = {0x800, -0x800};
 
-Unk0213f470Fn gKaronFlipFacingFuncEntry = &Karon::AdvanceFlipFacingAndRotateYaw;
+KaronFn gKaronFlipFacingFuncEntry = &Karon::AdvanceFlipFacingAndRotateYaw;
 
 const ColliderParams gKaronColliderParams = {0, 0x8000, 0x8000, 0x8000, 4,
                                              0, 0xd3,   0xfffc, 0,      ResolveEnemyOrPlayerContact};
@@ -697,11 +697,11 @@ const TileBoundsRecord data_ov024_0213f12c = {-0x40000000, 0, 0x8000};
 
 const TileBoundsRecord data_ov024_0213f138 = {0, 0x2000, 0x3000};
 
-Unk0213f470Fn gKaronNodeAngleOscillationFuncEntry = &Karon::AdvanceNodeAngleOscillation;
+KaronFn gKaronNodeAngleOscillationFuncEntry = &Karon::AdvanceNodeAngleOscillation;
 
 ProcessKindRecord gLargeKaronRecord = {{CreateLargeKaron, 0x38, 0x46}, LoadKaronFiles};
 
-Unk0213f470Fn gKaronDetachAnimationFuncEntry = &Karon::AdvanceDetachAnimation;
+KaronFn gKaronDetachAnimationFuncEntry = &Karon::AdvanceDetachAnimation;
 
 const TileBoundsRecord data_ov024_0213f108 = {0, 0x4000, 0x6000};
 
@@ -710,13 +710,13 @@ const TileBoundsRecord data_ov024_0213f114 = {0, 0x6000, 0x6000};
 const s16 gKaronNodeAngleLimits[12] = {-0x1000, 0x1000, -0xc00, 0xc00, -0x800, 0x800,
                                        -0x400,  0x400,  -0x200, 0x200, -0x100, 0x100};
 
-Unk0213f470Fn gKaronHoldDetachedFuncEntry = &Karon::AdvanceHoldDetached;
+KaronFn gKaronHoldDetachedFuncEntry = &Karon::AdvanceHoldDetached;
 
 const TileBoundsRecord data_ov024_0213f0fc = {0, 0, 0};
 
 const s16 gKaronHeadAnglePerCall[2] = {0x400, -0x400};
 
-Unk0213f470Fn gKaronHeadReattachFuncEntry = &Karon::AdvanceHeadReattach;
+KaronFn gKaronHeadReattachFuncEntry = &Karon::AdvanceHeadReattach;
 
 const s16 gKaronAngleYByFacing[2] = {0x2000, -0x2000};
 

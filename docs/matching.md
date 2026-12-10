@@ -107,7 +107,7 @@
 ## Reads, Reloads And Locals
 - A member loaded again although its value is at hand, or two loads of one value in a compare and the statement after it
   -> the compare or read goes through a pointer to const or a static inline taking `const T *` (AdvanceMoveWithMicLift,
-  StartFromSideDuringPlay, StartFromSideAtGameStart, FindTopContacts, UnkStruct_02100d04::AdvanceCardDragsAndFinishes, LoadAndSetupCourseTables,
+  StartFromSideDuringPlay, StartFromSideAtGameStart, FindTopContacts, MultiDraggableCardScene::AdvanceCardDragsAndFinishes, LoadAndSetupCourseTables,
   Ribbon::SetupFromPoints, MultiRibbon::SetupFromPoints).
 - A shift or sum of a local computed again after a call -> one of the two goes through a static inline whose parameter
   is a const reference (RefreshLines).
@@ -953,7 +953,7 @@
   AdvanceMoveSwayAndFall).
 - The vtable of a vector or local object stored again right after a call (that takes its address), not at the end of the
   block -> the object and that call in an inner scope of their own, `{ C v(x, y); f(&v); }`
-  (UnkStruct_02100d04::AdvanceCardDragsAndFinishes, WNegi::func_v0).
+  (MultiDraggableCardScene::AdvanceCardDragsAndFinishes, WNegi::func_v0).
 - A 16-byte frame slot above the other temporaries that nothing writes, a member set from one value three times -> the
   member is assigned a constructed vector (`m = T(k, k, k)`; Ribbon::SetupFromPoints,
   MultiRibbon::SetupFromPoints).

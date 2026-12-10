@@ -250,12 +250,12 @@ public:
     /* f51 */ u8 mIsSolved;
 };
 
-typedef void (MultiGridScene::*Unk020f9824Fn)(s32);
+typedef void (MultiGridScene::*MultiGridSceneIndexFn)(s32);
 typedef void (MultiGridScene::*MultiGridSceneVoidNoArgFn)();
 
-extern Unk020f9824Fn gMultiGridCellStateAdvanceFuncs[];
+extern MultiGridSceneIndexFn gMultiGridCellStateAdvanceFuncs[];
 extern MultiGridSceneVoidNoArgFn gMultiGridStateAdvanceFuncs[];
-extern Unk020f9824Fn gMultiGridOffsetStepAdvanceFuncs[];
+extern MultiGridSceneIndexFn gMultiGridOffsetStepAdvanceFuncs[];
 extern MultiGridSceneVoidNoArgFn gMultiTouchCounterStepAdvanceFuncs[];
 extern void *gMultiCellEntries[];
 extern const s32 gMultiLargeStepOffsets[];

@@ -29,7 +29,7 @@ struct RingPiece {
 class MultiRingPieceScene;
 typedef void (MultiRingPieceScene::*Unk020def04Fn)();
 
-class MultiRingPieceScene : public UnkStruct_020b979c {
+class MultiRingPieceScene : public MultiSingleCameraScene {
 public:
     MultiRingPieceScene() {}
     virtual s32 TryInitOnCreate();

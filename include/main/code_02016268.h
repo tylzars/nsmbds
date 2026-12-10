@@ -16,7 +16,7 @@ public:
     /* 0c */ u32 mCount;
 };
 
-struct Unk02016c7c {
+struct DecodedCharacter {
     /* 00 */ u16 *mText;
     /* 04 */ u32 mCode;
     /* 08 */ u32 mByteSize;
@@ -76,7 +76,7 @@ public:
     virtual ~TextReader();
     virtual void ResetForNewText();
     virtual void FinishText();
-    virtual void ProcessCharacter(Unk02016c7c *a);
+    virtual void ProcessCharacter(DecodedCharacter *a);
     virtual void ProcessCommand(TextCommand *a);
     void PopReadPtr();
     void PushAndReplaceReadPtr(u8 *a);
@@ -164,5 +164,5 @@ void ReadCommand(TextCommand *command, u8 *commandBytes);
 TextCommand *InitCommand(TextCommand *command, u8 *commandBytes);
 u16 ReadHalfwordAt(u8 *bytes, s32 index);
 u8 ReadByteAt(u8 *bytes, s32 index);
-void ReadCharacter(Unk02016c7c *decodedCharacter);
-Unk02016c7c *InitCharacterAt(Unk02016c7c *decodedCharacter, u16 *text);
+void ReadCharacter(DecodedCharacter *decodedCharacter);
+DecodedCharacter *InitCharacterAt(DecodedCharacter *decodedCharacter, u16 *text);

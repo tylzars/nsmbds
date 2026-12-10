@@ -34,59 +34,59 @@ s32 SurfaceJumper::TryCreateModelsOrLocateTexture() {
     return mPukupukuNsbmdAndNsbca.TryInitModelAndAnm(pukupukuNsbmd, pukupukuNsbca, 0, 0, 0) != 0;
 }
 
-static inline Unk021483c4Fn func_ov050_02146c60_inline1() {
+static inline SurfaceJumperFn func_ov050_02146c60_inline1() {
     return &SurfaceJumper::AdvanceJumpArc;
 }
 
-static inline Unk021483c4Fn func_ov050_02146c60_inline14() {
+static inline SurfaceJumperFn func_ov050_02146c60_inline14() {
     return &SurfaceJumper::AdvanceMoveBelowSurface;
 }
 
-static inline Unk021483c4Fn func_ov050_02146c60_inline13() {
+static inline SurfaceJumperFn func_ov050_02146c60_inline13() {
     return &SurfaceJumper::AdvanceClearChildAndEnd;
 }
 
-static inline Unk021483c4Fn func_ov050_02146c60_inline11() {
+static inline SurfaceJumperFn func_ov050_02146c60_inline11() {
     return &SurfaceJumper::AdvanceJumpArc;
 }
 
-static inline Unk021483c4Fn func_ov050_02146c60_inline10() {
+static inline SurfaceJumperFn func_ov050_02146c60_inline10() {
     return &SurfaceJumper::AdvanceDiveThenRise;
 }
 
-static inline Unk021483c4Fn func_ov050_02146c60_inline12() {
+static inline SurfaceJumperFn func_ov050_02146c60_inline12() {
     return &SurfaceJumper::AdvanceMoveBelowSurface;
 }
 
-static inline Unk021483c4Fn func_ov050_02146c60_inline9() {
+static inline SurfaceJumperFn func_ov050_02146c60_inline9() {
     return &SurfaceJumper::AdvanceDiveThenRise;
 }
 
-static inline Unk021483c4Fn func_ov050_02146c60_inline4() {
+static inline SurfaceJumperFn func_ov050_02146c60_inline4() {
     return &SurfaceJumper::AdvanceDefeatedFall;
 }
 
-static inline Unk021483c4Fn func_ov050_02146c60_inline2() {
+static inline SurfaceJumperFn func_ov050_02146c60_inline2() {
     return &SurfaceJumper::AdvanceDefeatedFall;
 }
 
-static inline Unk021483c4Fn func_ov050_02146c60_inline3() {
+static inline SurfaceJumperFn func_ov050_02146c60_inline3() {
     return &SurfaceJumper::AdvanceDefeatedFall;
 }
 
-static inline Unk021483c4Fn func_ov050_02146c60_inline6() {
+static inline SurfaceJumperFn func_ov050_02146c60_inline6() {
     return &SurfaceJumper::AdvanceDefeatedFall;
 }
 
-static inline Unk021483c4Fn func_ov050_02146c60_inline5() {
+static inline SurfaceJumperFn func_ov050_02146c60_inline5() {
     return &SurfaceJumper::AdvanceDefeatedFall;
 }
 
-static inline Unk021483c4Fn func_ov050_02146c60_inline7() {
+static inline SurfaceJumperFn func_ov050_02146c60_inline7() {
     return &SurfaceJumper::AdvanceDiveThenRise;
 }
 
-static inline Unk021483c4Fn func_ov050_02146c60_inline8() {
+static inline SurfaceJumperFn func_ov050_02146c60_inline8() {
     return &SurfaceJumper::AdvanceDiveThenRise;
 }
 
@@ -112,7 +112,7 @@ void SurfaceJumper::ResolveContactWithPlayer(Collider *ownCollider, ReactiveObje
     if (GetBlueShellSlideKind(otherObject) == 1) {
         return;
     }
-    Unk021483c4Fn jumpArcFunc = func_ov050_02146c60_inline1();
+    SurfaceJumperFn jumpArcFunc = func_ov050_02146c60_inline1();
     BOOL isJumpArc = mCurrentFunc == jumpArcFunc;
     if (isJumpArc != 0) {
         stompResult = ResolveStompContact(ownCollider, 0x480, 1, 1);
@@ -188,7 +188,7 @@ void SurfaceJumper::ReactToPowerThreeContact() {
     mBehaviorState = 0;
 }
 
-BOOL SurfaceJumper::SetCurrentFunc(Unk021483c4Fn newFunc, s32 funcArg) {
+BOOL SurfaceJumper::SetCurrentFunc(SurfaceJumperFn newFunc, s32 funcArg) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
             mCurrentFuncStep = -1;
@@ -379,7 +379,7 @@ BOOL SurfaceJumper::AdvanceDiveThenRise(s32 a) {
         s32 surfaceHeight = gSurfaceHeights[gCurrentSlot];
         if (mPos.y + 0xc000 > surfaceHeight) {
             Vector surfacePos(mPos.x, surfaceHeight, mPos.z);
-            func_020221fc(surfacePos);
+            CreateEmitters165And166At(surfacePos);
             StartSoundId(SE_OBJ_SPRAY, &mPos);
             AddSurfaceRipple(mPos.x, 1);
             SetCurrentFunc(func_ov050_02146c60_inline11(), 0);
@@ -463,7 +463,7 @@ BOOL SurfaceJumper::AdvanceJumpArc(s32 a) {
             s32 surfaceHeight = gSurfaceHeights[gCurrentSlot];
             if (mPos.y + 0xc000 < surfaceHeight) {
                 Vector surfacePos(mPos.x, surfaceHeight, mPos.z);
-                func_020221fc(surfacePos);
+                CreateEmitters165And166At(surfacePos);
                 StartSoundId(SE_OBJ_SPRAY, &mPos);
                 AddSurfaceRipple(mPos.x, 1);
                 mVelocity.x = gSurfaceJumperMoveVelocitiesByLevel[mLevel][mFacing];
@@ -531,7 +531,7 @@ BOOL SurfaceJumper::AdvanceDefeatedFall(s32 defeatKind) {
         s32 surfaceHeight = gSurfaceHeights[gCurrentSlot];
         if (mPos.y + 0x8000 < surfaceHeight && mUnk_4c2 == 0) {
             Vector surfacePos(mPos.x, surfaceHeight, mPos.z);
-            func_020221fc(surfacePos);
+            CreateEmitters165And166At(surfacePos);
             StartSoundId(SE_OBJ_SPRAY, &mPos);
             AddSurfaceRipple(mPos.x, 1);
             mUnk_4c2 = 1;

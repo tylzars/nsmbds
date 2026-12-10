@@ -16,7 +16,7 @@ class Gamaguchi;
 
 typedef BOOL (Gasagoso::*Unk021799c0Fn)();
 typedef BOOL (GasagosoCreator::*Unk0217b918Fn)();
-typedef BOOL (Gamaguchi::*Unk0217bff0Fn)();
+typedef BOOL (Gamaguchi::*GamaguchiFn)();
 
 class Process;
 
@@ -152,9 +152,9 @@ public:
     BOOL AdvanceUntilPlayerWithin();
     void CreateCoinAtOffsetY();
     void AdvanceCurrentFuncOrDefault();
-    BOOL SetCurrentFunc(Unk0217bff0Fn *a);
+    BOOL SetCurrentFunc(GamaguchiFn *a);
 
-    /* 4bc */ Unk0217bff0Fn *mCurrentFuncEntry;
+    /* 4bc */ GamaguchiFn *mCurrentFuncEntry;
     /* 4c0 */ u8 pad_4c0[4];
     /* 4c4 */ u16 mIsHopInPlace;
     /* 4c6 */ u16 mCoinCreateCount;
@@ -204,10 +204,10 @@ extern Unk021799c0Fn gCountdownThenCurveFuncEntry;
 extern Unk021799c0Fn gNearOrLengthDownFuncEntry;
 extern Unk021799c0Fn gUntilSlotObjectNearFuncEntry;
 extern Unk0217b918Fn gGasagosoCreatorInRectFuncEntry;
-extern Unk0217bff0Fn data_ov080_0217db18;
-extern Unk0217bff0Fn data_ov080_0217db20;
-extern Unk0217bff0Fn data_ov080_0217db28;
-extern Unk0217bff0Fn data_ov080_0217db30;
-extern Unk0217bff0Fn data_ov080_0217db38;
-extern Unk0217bff0Fn data_ov080_0217db40;
-extern Unk0217bff0Fn data_ov080_0217db48;
+extern GamaguchiFn data_ov080_0217db18;
+extern GamaguchiFn data_ov080_0217db20;
+extern GamaguchiFn data_ov080_0217db28;
+extern GamaguchiFn data_ov080_0217db30;
+extern GamaguchiFn data_ov080_0217db38;
+extern GamaguchiFn data_ov080_0217db40;
+extern GamaguchiFn data_ov080_0217db48;

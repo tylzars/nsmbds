@@ -21,25 +21,25 @@
 #include "code_0205a70c.h"
 #include "code_01ffc968.h"
 
-void UnkStruct_02119958::AddToOwnerList(LivePool *owner) {
+void LiveItem::AddToOwnerList(LivePool *owner) {
     owner->AddToActiveList(this);
 }
 
-void UnkStruct_02119958::RemoveFromOwnerList() {
+void LiveItem::RemoveFromOwnerList() {
     mOwner->RemoveFromActiveList(this);
 }
 
 void LivePool::InitSlots(void *storage, s32 stride, s32 count) {
     u8 *slotAddress = (u8 *) storage;
     for (s32 i = 0; i < count; i++) {
-        mSlots[i] = (UnkStruct_020bbea0 *) slotAddress;
+        mSlots[i] = (LiveToken *) slotAddress;
         slotAddress += stride;
     }
     mSlotCount = count;
     ClearSlots();
 }
 
-void LivePool::StartFirstFreeSlot(Unk020bbb7cA *startRecord) {
+void LivePool::StartFirstFreeSlot(LiveItemStartRecord *startRecord) {
     for (s32 i = 0; i < mSlotCount; i++) {
         if (mSlots[i]->mIsActive == 0) {
             mSlots[i]->StartFromRecord(startRecord);
@@ -49,19 +49,19 @@ void LivePool::StartFirstFreeSlot(Unk020bbb7cA *startRecord) {
     }
 }
 
-void LivePool::AddToActiveList(UnkStruct_02119958 *object) {
+void LivePool::AddToActiveList(LiveItem *object) {
     object->mNext = mActiveList;
     mActiveList = object;
     object->mOwner = this;
 }
 
-void LivePool::RemoveFromActiveList(UnkStruct_02119958 *object) {
-    UnkStruct_02119958 *previous = mActiveList;
+void LivePool::RemoveFromActiveList(LiveItem *object) {
+    LiveItem *previous = mActiveList;
     if (previous == object) {
         mActiveList = object->mNext;
         return;
     }
-    UnkStruct_02119958 *current = previous->mNext;
+    LiveItem *current = previous->mNext;
     while (current != NULL) {
         if (current == object) {
             previous->mNext = object->mNext;
@@ -79,19 +79,19 @@ void LivePool::ClearSlots() {
     mActiveList = NULL;
 }
 
-void LivePool::func_ov129_020bf920() {
-    for (UnkStruct_02119958 *liveItem = mActiveList; liveItem != NULL; liveItem = liveItem->mNext) {
+void LivePool::UpdateLiveItems() {
+    for (LiveItem *liveItem = mActiveList; liveItem != NULL; liveItem = liveItem->mNext) {
         liveItem->UpdateLiveItem();
     }
 }
 
-void LivePool::func_ov129_020bf8f0() {
-    for (UnkStruct_02119958 *liveItem = mActiveList; liveItem != NULL; liveItem = liveItem->mNext) {
+void LivePool::DrawLiveItems() {
+    for (LiveItem *liveItem = mActiveList; liveItem != NULL; liveItem = liveItem->mNext) {
         liveItem->DrawLiveItem();
     }
 }
 
-void UnkStruct_020bf8a4::StartFromRecord(Unk020bbb7cA *startRecord) {
+void UnkStruct_020bf8a4::StartFromRecord(LiveItemStartRecord *startRecord) {
     PlaneVector startPos;
     startPos.mX = startRecord->mStartPos.mX;
     startPos.mY = startRecord->mStartPos.mY;
@@ -99,7 +99,7 @@ void UnkStruct_020bf8a4::StartFromRecord(Unk020bbb7cA *startRecord) {
 }
 
 void LivePool::StartFirstFreeSlotAtPos(PlaneVector *position, s16 playerIndex) {
-    Unk020bbb7cA startRecord;
+    LiveItemStartRecord startRecord;
     startRecord.mStartPos.mX = position->mX;
     startRecord.mStartPos.mY = position->mY;
     startRecord.mPlayerIndex = playerIndex;

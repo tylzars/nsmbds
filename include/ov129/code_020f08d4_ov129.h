@@ -158,15 +158,15 @@ struct Unk020f0ae8H {
 #define FLYER_MARKER_STATE_FOLLOW_FLYER_AND_REFRESH_TILT 0
 
 class MultiFlyerShotScene;
-typedef void (MultiFlyerShotScene::*Unk020f0ae8Fn)(s32);
+typedef void (MultiFlyerShotScene::*MultiFlyerShotSceneFn)(s32);
 
-extern Unk020f0ae8Fn gMultiFlyerMarkerStateAdvanceFuncs[];
-extern Unk020f0ae8Fn gMultiFlyerWaveStepAdvanceFuncs[];
-extern Unk020f0ae8Fn gMultiBonusStateAdvanceFuncs[];
-extern Unk020f0ae8Fn gMultiFlyerOrbitStepAdvanceFuncs[];
-extern Unk020f0ae8Fn gMultiFlyerStateAdvanceFuncs[];
-extern Unk020f0ae8Fn gMultiFlyerSweepStepAdvanceFuncs[];
-extern Unk020f0ae8Fn gMultiShotStateAdvanceFuncs[];
+extern MultiFlyerShotSceneFn gMultiFlyerMarkerStateAdvanceFuncs[];
+extern MultiFlyerShotSceneFn gMultiFlyerWaveStepAdvanceFuncs[];
+extern MultiFlyerShotSceneFn gMultiBonusStateAdvanceFuncs[];
+extern MultiFlyerShotSceneFn gMultiFlyerOrbitStepAdvanceFuncs[];
+extern MultiFlyerShotSceneFn gMultiFlyerStateAdvanceFuncs[];
+extern MultiFlyerShotSceneFn gMultiFlyerSweepStepAdvanceFuncs[];
+extern MultiFlyerShotSceneFn gMultiShotStateAdvanceFuncs[];
 extern void *gShotImages[];
 extern void *gBonusImage;
 extern const s32 gSweepRowPosYs[];

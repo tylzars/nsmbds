@@ -91,7 +91,7 @@ void WAwa::ResolveContactWithPlayer(Collider *collider, ReactiveObject *reactive
 
 void WAwa::ReactToPowerThreeContact() {
     Vector v1(mPos);
-    func_02022244(v1);
+    CreateEmitters118To120At(v1);
     ReactiveObject::ReactToPowerThreeContact();
 }
 

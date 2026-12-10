@@ -9,7 +9,7 @@
 
 class PendulumChain;
 
-typedef s32 (PendulumChain::*Unk021899e0Fn)();
+typedef s32 (PendulumChain::*PendulumChainFn)();
 
 struct Unk0218a3b0A {
     /* 00 */ u32 mExtraLengthCount : 4;
@@ -23,7 +23,7 @@ struct Unk0218a3b0A {
 BOOL LoadTextureById(u32 fileId);
 s32 ComputeAngleFromSineRatio(s32 a, s32 b);
 
-extern Unk021899e0Fn data_ov107_0218a9a0[2];
+extern PendulumChainFn data_ov107_0218a9a0[2];
 
 class Vector;
 class SlotPlayer;

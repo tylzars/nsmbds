@@ -3059,7 +3059,7 @@ void TitleSequence::EnableMainAndSubScreensWrapper() {
 }
 
 void TitleSequence::func_ov009_020cd994() {
-    func_02022be4();
+    DrawEmitterManagers();
     mLogo.Draw();
 }
 

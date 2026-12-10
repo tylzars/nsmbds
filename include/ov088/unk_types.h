@@ -13,7 +13,7 @@
 class MirroredLinePair;
 class AJiku;
 
-typedef void (MirroredLinePair::*Unk02181f44Fn)();
+typedef void (MirroredLinePair::*MirroredLinePairFn)();
 typedef void (AJiku::*Unk021821b4Fn)();
 typedef BOOL (AJiku::*Unk021821b4FnA)(s32);
 
@@ -28,8 +28,8 @@ struct Unk02181f44A {
     u32 mUnk_1c : 4;
 };
 
-extern Unk02181f44Fn gMirroredLinePairStateEnterFuncs[6];
-extern Unk02181f44Fn gMirroredLinePairStateAdvanceFuncs[6];
+extern MirroredLinePairFn gMirroredLinePairStateEnterFuncs[6];
+extern MirroredLinePairFn gMirroredLinePairStateAdvanceFuncs[6];
 extern Unk0201bc50A gMirroredLinePairLineRecords[2];
 extern const s16 gAJikuAnglesPerCall[2];
 
@@ -55,9 +55,9 @@ public:
     void AdvanceState();
     void SetState(s32 a);
     void AdvanceAddSpeedToAngle();
-    void func_ov088_0217df14();
+    void EnterAddSpeedToAngleState();
     void AdvanceAngleTowardZero();
-    void func_ov088_0217df78();
+    void NopEnterAngleTowardZeroState();
     void AdvanceHoldAfterSubtractSpeed();
     void EnterHoldAfterSubtractSpeedState();
     void AdvanceSubtractSpeedFromAngle();
@@ -69,7 +69,7 @@ public:
 
     /* 3f4 */ AngleLine mLines[2];
     /* 4d4 */ ThreePartQuad mThreePartQuads[2];
-    /* 53c */ Unk02181f44Fn mStateFunc;
+    /* 53c */ MirroredLinePairFn mStateFunc;
     /* 544 */ s32 mState;
     /* 548 */ s32 mEnterPending;
     /* 54c */ s32 mTimer;

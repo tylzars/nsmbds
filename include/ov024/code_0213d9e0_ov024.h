@@ -9,7 +9,7 @@ struct ProcessKindRecord;
 
 class Dossun;
 
-typedef BOOL (Dossun::*Unk0213f6f0Fn)();
+typedef BOOL (Dossun::*DossunFn)();
 
 // Dossun is a Japanese word for the sound of a heavy thud.
 class Dossun : public ModelObject {
@@ -35,10 +35,10 @@ public:
     BOOL AdvanceTextureAnimationState();
     BOOL AdvanceUntilPlayerNear();
     void AdvanceCurrentFuncOrDefault();
-    BOOL SetCurrentFunc(Unk0213f6f0Fn *a);
+    BOOL SetCurrentFunc(DossunFn *a);
 
     /* 4a0 */ AnimationHolder mDossunNsbtp;
-    /* 4cc */ Unk0213f6f0Fn *mCurrentFuncEntry;
+    /* 4cc */ DossunFn *mCurrentFuncEntry;
     /* 4d0 */ TileBoundsRecord mTopBounds;
     /* 4dc */ s32 mUnk_4dc;
     /* 4e0 */ u8 pad_4e0[4];
@@ -64,12 +64,12 @@ extern const TileBoundsRecord gDossunTopBounds;
 extern const TileBoundsRecord gDossunUndersideBounds;
 extern const ColliderParams gDossunColliderParams;
 extern const ColliderParams gDossunBigColliderParams;
-extern Unk0213f6f0Fn gDossunFallFuncEntry;
-extern Unk0213f6f0Fn gDossunDrawOffsetFuncEntry;
-extern Unk0213f6f0Fn gDossunDefaultFuncEntry;
-extern Unk0213f6f0Fn gDossunTextureAnimationFuncEntry;
-extern Unk0213f6f0Fn gDossunRiseFuncEntry;
-extern Unk0213f6f0Fn gDossunLandedFuncEntry;
+extern DossunFn gDossunFallFuncEntry;
+extern DossunFn gDossunDrawOffsetFuncEntry;
+extern DossunFn gDossunDefaultFuncEntry;
+extern DossunFn gDossunTextureAnimationFuncEntry;
+extern DossunFn gDossunRiseFuncEntry;
+extern DossunFn gDossunLandedFuncEntry;
 
 BOOL LoadDossunFiles(void);
 Process *CreateDossunBig(void);

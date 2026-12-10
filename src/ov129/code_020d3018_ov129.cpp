@@ -253,15 +253,15 @@ u8 data_ov129_021194b8[4] = {6, 7, 6, 7};
 u8 gFirstSetMovingImageIndices[4] = {0, 1, 0, 0};
 u8 gSecondSetRemovalImageIndices[8] = {0x11, 0x13, 0x14, 0x15, 0x16, 0x17, 0, 0};
 
-static inline Unk020d3018FnB func_ov129_020d4d74_inline() {
+static inline PaddleBallSceneVoidNoArgFn func_ov129_020d4d74_inline() {
     return &PaddleBallScene::EnterMainState;
 }
 
-static inline Unk020d3018Fn func_ov129_020d4900_inline() {
+static inline PaddleBallSceneIndexFn func_ov129_020d4900_inline() {
     return &PaddleBallScene::AdvanceShowThenMove;
 }
 
-static inline Unk020d3018Fn func_ov129_020d46fc_inline() {
+static inline PaddleBallSceneIndexFn func_ov129_020d46fc_inline() {
     return &PaddleBallScene::AdvanceByStep;
 }
 
@@ -890,7 +890,7 @@ const s32 gThirdPalette[8] = {0x11df55be, 0x2e5f0e9f, 0xe9f0e9f, 0xebf0ebf,
 const s32 gFourthPalette[8] = {0x99f55be, 0x2a3f025f, 0x27f027f, 0x29f029f,
                                0x2bf02bf, 0x2df02df,  0x31f02ff, 0x4f9f033f};
 
-static inline Unk020d3018Fn func_ov129_020d4744_inline() {
+static inline PaddleBallSceneIndexFn func_ov129_020d4744_inline() {
     return &PaddleBallScene::AdvanceTimerThenStartRemoval;
 }
 
@@ -913,55 +913,55 @@ void *gBallImageTable[48] = {
     data_ov129_02120ebc, data_ov129_02120f04, data_ov129_02120f14, data_ov129_021211a4, data_ov129_0212100c,
     data_ov129_02121124, data_ov129_02120f24, data_ov129_02120f44};
 
-static inline Unk020d3018Fn func_ov129_020d47a8_inline() {
+static inline PaddleBallSceneIndexFn func_ov129_020d47a8_inline() {
     return &PaddleBallScene::AdvanceMoveAndLand;
 }
 
 s32 data_ov129_02119544[2] = {0xc, 0x2f};
 u8 gBallImageCountByGroup[8] = {2, 4, 4, 6, 0x1d, 0, 0, 0};
 
-static inline Unk020d3018Fn func_ov129_020d3910_inline() {
+static inline PaddleBallSceneIndexFn func_ov129_020d3910_inline() {
     return &PaddleBallScene::AdvanceStartDragIfDown;
 }
 
 u8 gBallRemovalImageFrameCounts[8] = {0xc, 6, 6, 6, 6, 6, 0, 0};
 
-static inline Unk020d3018Fn func_ov129_020d4740_inline() {
+static inline PaddleBallSceneIndexFn func_ov129_020d4740_inline() {
     return &PaddleBallScene::NopStateHandler;
 }
 
-static inline Unk020d3018Fn func_ov129_020d3638_inline() {
+static inline PaddleBallSceneIndexFn func_ov129_020d3638_inline() {
     return &PaddleBallScene::AdvanceDragUntilRelease;
 }
 
-static inline Unk020d3018Fn func_ov129_020d46c8_inline() {
+static inline PaddleBallSceneIndexFn func_ov129_020d46c8_inline() {
     return &PaddleBallScene::AdvanceMoveThenNextStep;
 }
 
-static inline Unk020d3018FnB func_ov129_020d4d34_inline() {
+static inline PaddleBallSceneVoidNoArgFn func_ov129_020d4d34_inline() {
     return &PaddleBallScene::AdvanceMainState;
 }
 
-static inline Unk020d3018FnB func_ov129_020d4ca4_inline() {
+static inline PaddleBallSceneVoidNoArgFn func_ov129_020d4ca4_inline() {
     return &PaddleBallScene::AdvanceEndedState;
 }
 
-static inline Unk020d3018Fn func_ov129_020d4564_inline() {
+static inline PaddleBallSceneIndexFn func_ov129_020d4564_inline() {
     return &PaddleBallScene::AdvanceReflectedMoveAndLand;
 }
 
 u8 gFirstSetRemovalImageIndices[8] = {0x10, 0x13, 0x14, 0x15, 0x16, 0x17, 0, 0};
 
-Unk020d3018FnB gBallGameStateFuncs[3] = {func_ov129_020d4d74_inline(), func_ov129_020d4d34_inline(),
-                                         func_ov129_020d4ca4_inline()};
+PaddleBallSceneVoidNoArgFn gBallGameStateFuncs[3] = {func_ov129_020d4d74_inline(), func_ov129_020d4d34_inline(),
+                                                     func_ov129_020d4ca4_inline()};
 
-Unk020d3018Fn gBallStateFuncs[5] = {func_ov129_020d4900_inline(), func_ov129_020d47a8_inline(),
-                                    func_ov129_020d4744_inline(), func_ov129_020d4740_inline(),
-                                    func_ov129_020d46fc_inline()};
+PaddleBallSceneIndexFn gBallStateFuncs[5] = {func_ov129_020d4900_inline(), func_ov129_020d47a8_inline(),
+                                             func_ov129_020d4744_inline(), func_ov129_020d4740_inline(),
+                                             func_ov129_020d46fc_inline()};
 
-Unk020d3018Fn gBallStepFuncs[2] = {func_ov129_020d46c8_inline(), func_ov129_020d4564_inline()};
+PaddleBallSceneIndexFn gBallStepFuncs[2] = {func_ov129_020d46c8_inline(), func_ov129_020d4564_inline()};
 
-Unk020d3018Fn gPaddleStateFuncs[2] = {func_ov129_020d3910_inline(), func_ov129_020d3638_inline()};
+PaddleBallSceneIndexFn gPaddleStateFuncs[2] = {func_ov129_020d3910_inline(), func_ov129_020d3638_inline()};
 
 void PaddleBallScene::AdvancePaddleScale(s32 paddleIndex) {
     if (mPaddles[paddleIndex].mScaleState == 0) {

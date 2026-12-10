@@ -477,7 +477,7 @@ s32 KoopaKey::TryInitOnCreate() {
                 effectPos.y = mushroomPos->y;
                 effectPos.z = mushroomPos->z;
                 effectPos.y = effectPos.y + 0x30000;
-                func_02022244(effectPos);
+                CreateEmitters118To120At(effectPos);
                 mushroom->RequestEnd();
             }
             mushroom =

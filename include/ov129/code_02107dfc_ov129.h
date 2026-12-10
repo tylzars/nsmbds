@@ -5,9 +5,9 @@
 #include "ov129/code_020bba38_ov129.h"
 #include "main/code_020030d8.h"
 
-class UnkStruct_0210921c : public UnkStruct_02119958 {
+class UnkStruct_0210921c : public LiveItem {
 public:
-    virtual void StartFromRecord(Unk020bbb7cA *a);
+    virtual void StartFromRecord(LiveItemStartRecord *a);
     virtual void UpdateLiveItem() = 0;
     virtual void DrawLiveItem() = 0;
     virtual void StartAtPosWithAmount(PlaneVector *a, s16 b, s16 c) = 0;

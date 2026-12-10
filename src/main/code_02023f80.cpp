@@ -40,11 +40,11 @@ u16 gMinigamesDescriptionEnglish[61] = {0x50, 0x6c, 0x61, 0x79, 0x20, 0x74, 0x6f
                                         0x6d, 0x69, 0x6e, 0x69, 0x67, 0x61, 0x6d, 0x65, 0x73, 0xa,  0x77, 0x69, 0x74,
                                         0x68, 0x20, 0x75, 0x70, 0x20, 0x74, 0x6f, 0x20, 0x66, 0x6f, 0x75, 0x72, 0x20,
                                         0x70, 0x6c, 0x61, 0x79, 0x65, 0x72, 0x73, 0x21, 0x0};
-Unk02010aa8 gMinigamesParentInfoRegion45 = {
+ParentSessionInfo gMinigamesParentInfoRegion45 = {
     0, gMinigamesTitleEnglish, gMinigamesDescriptionEnglish, gIplNcgPath, gIplNclPath, 0x00800056, 4};
-Unk02010aa8 gMinigamesParentInfoOtherRegion = {
+ParentSessionInfo gMinigamesParentInfoOtherRegion = {
     0, gMinigamesTitleEnglish, gMinigamesDescriptionEnglish, gIplNcgPath, gIplNclPath, 0x00400151, 4};
-Unk02010aa8 gMinigamesParentInfoRegion4a = {
+ParentSessionInfo gMinigamesParentInfoRegion4a = {
     0, gMinigamesTitleJapanese, gMinigamesDescriptionJapanese, gIplNcgPath, gIplNclPath, 0x103, 4};
 
 u32 GetMinigamesGgidForRegionCode(void) {
@@ -59,7 +59,7 @@ u32 GetMinigamesGgidForRegionCode(void) {
     }
 }
 
-Unk02010aa8 *GetMinigamesParentInfoForRegionCode(void) {
+ParentSessionInfo *GetMinigamesParentInfoForRegionCode(void) {
     switch (gRegionCode) {
         case 'J':
             return &gMinigamesParentInfoRegion4a;

@@ -18,18 +18,18 @@ extern "C" char gIplNewMarioNclPath[28] = "/ipl/d_2d_new_mario_ncl.bin";
 extern "C" u16 data_0203abf0[16] = L"New\x30b9\x30fc\x30d1\x30fc\x30de\x30ea\x30aa\x30d6\x30e9\x30b6\x30fc\x30ba";
 extern "C" u16 data_0203ac10[22] = L"New Super Mario Bros.";
 extern "C" u16 data_0203ac3c[22] = L"New SUPER MARIO BROS.";
-extern "C" Unk02010aa8 gParentSessionInfoRegion45 = {
+extern "C" ParentSessionInfo gParentSessionInfoRegion45 = {
     0, data_0203ac3c, data_0203ad6c, gIplNewMarioNcgPath, gIplNewMarioNclPath, 0x800055, 2, 0, 0, {0, 0, 0, 0, 0, 0,
                                                                                                    0, 0, 0, 0, 0, 0,
                                                                                                    0, 0, 0, 0, 0, 0,
                                                                                                    0, 0, 0, 0, 0, 0,
                                                                                                    0, 0, 0, 0, 0, 0}};
-extern "C" Unk02010aa8 gParentSessionInfoRegion4a = {
+extern "C" ParentSessionInfo gParentSessionInfoRegion4a = {
     0, data_0203abf0, data_0203ad1c, gIplNewMarioNcgPath, gIplNewMarioNclPath, 0x42, 2, 0, 0, {0, 0, 0, 0, 0, 0, 0, 0,
                                                                                                0, 0, 0, 0, 0, 0, 0, 0,
                                                                                                0, 0, 0, 0, 0, 0, 0, 0,
                                                                                                0, 0, 0, 0, 0, 0}};
-extern "C" Unk02010aa8 gParentSessionInfoOtherRegion = {
+extern "C" ParentSessionInfo gParentSessionInfoOtherRegion = {
     0, data_0203ac10, data_0203ade8, gIplNewMarioNcgPath, gIplNewMarioNclPath, 0x400150, 2, 0, 0, {0, 0, 0, 0, 0, 0,
                                                                                                    0, 0, 0, 0, 0, 0,
                                                                                                    0, 0, 0, 0, 0, 0,
@@ -155,7 +155,7 @@ u32 GetGgidForRegionCode(void) {
     return 0x400150;
 }
 
-Unk02010aa8 *GetParentSessionInfoForRegionCode(void) {
+ParentSessionInfo *GetParentSessionInfoForRegionCode(void) {
     switch (gRegionCode) {
         case 0x4a:
             return &gParentSessionInfoRegion4a;
@@ -184,7 +184,7 @@ BOOL SetGgidAndTryStartParentEntry(void) {
 
 BOOL SetGgidAndTryStartParentSession(u8 selectedCharacter) {
     gSessionGgid = GetGgidForRegionCode();
-    Unk02010aa8 *parentInfo = GetParentSessionInfoForRegionCode();
+    ParentSessionInfo *parentInfo = GetParentSessionInfoForRegionCode();
     parentInfo->mUnk_1d = selectedCharacter;
     return TryStartParentSessionWithInfo(parentInfo);
 }

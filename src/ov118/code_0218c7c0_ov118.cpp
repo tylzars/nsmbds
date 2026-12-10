@@ -125,7 +125,7 @@ BOOL FlagEntrance::EnableOnSecondStep(s32 a) {
         burstPosition.x = mPos.x;
         burstPosition.y = mPos.y + 0x18000;
         burstPosition.z = mPos.z;
-        func_02022244(burstPosition);
+        CreateEmitters118To120At(burstPosition);
         SetCurrentFunc(func_ov118_0218c7c0_inline5(), 0);
         mEnabled = 1;
     }
@@ -141,7 +141,7 @@ BOOL FlagEntrance::DisableOnSecondStep(s32 a) {
         burstPosition.x = mPos.x;
         burstPosition.y = mPos.y + 0x18000;
         burstPosition.z = mPos.z;
-        func_02022244(burstPosition);
+        CreateEmitters118To120At(burstPosition);
         SetCurrentFunc(func_ov118_0218c7c0_inline4(), 0);
         mEnabled = 0;
     }

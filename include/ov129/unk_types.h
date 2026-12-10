@@ -164,9 +164,9 @@ public:
     /* bd */ u8 pad_bd[0x3];
 };
 
-class UnkStruct_020b979c : public LiveScene {
+class MultiSingleCameraScene : public LiveScene {
 public:
-    virtual ~UnkStruct_020b979c() {}
+    virtual ~MultiSingleCameraScene() {}
     virtual void ProcessCreateResult(s32 a);
     virtual void ProcessDeleteResult(s32 a);
     virtual s32 TryPassExecuteGate();
@@ -731,7 +731,7 @@ typedef struct TileCycle {
 #define PADDLE_BALL_SCENE_STATE_ENDED 2
 
 class PaddleBallScene;
-typedef void (PaddleBallScene::*Unk020d3018Fn)(s32);
+typedef void (PaddleBallScene::*PaddleBallSceneIndexFn)(s32);
 
 class PaddleBallScene : public LiveScene {
 public:
@@ -805,8 +805,8 @@ public:
     /* 67a */ u8 pad_67a[0x2];
 };
 
-typedef void (PaddleBallScene::*Unk020d3018FnB)();
-extern Unk020d3018FnB gBallGameStateFuncs[];
+typedef void (PaddleBallScene::*PaddleBallSceneVoidNoArgFn)();
+extern PaddleBallSceneVoidNoArgFn gBallGameStateFuncs[];
 extern const s32 gEdgePointPosX[];
 extern const s32 gEdgePointPosY[];
 extern const u16 gBallStartAngles[];
@@ -818,9 +818,9 @@ extern const void *gPaletteTable[];
 extern const u16 gPaletteCycleFrameCounts[];
 extern void *gBallImageTable[];
 extern void *gShadowEntry;
-extern Unk020d3018Fn gBallStepFuncs[];
-extern Unk020d3018Fn gPaddleStateFuncs[];
-extern Unk020d3018Fn gBallStateFuncs[];
+extern PaddleBallSceneIndexFn gBallStepFuncs[];
+extern PaddleBallSceneIndexFn gPaddleStateFuncs[];
+extern PaddleBallSceneIndexFn gBallStateFuncs[];
 extern void *gPaddleEntries[];
 extern u8 *gSecondSetImageIndices[];
 extern u8 *gFirstSetImageIndices[];
@@ -1454,7 +1454,7 @@ extern s32 gAppearPosY;
 extern s32 gMultiChainCount;
 
 class MultiChain;
-typedef void (MultiChain::*Unk020e0b50Fn)();
+typedef void (MultiChain::*MultiChainFn)();
 class MultiChainScene;
 typedef void (MultiChainScene::*MultiChainSceneFn)();
 extern void *data_ov129_0211bd24[];

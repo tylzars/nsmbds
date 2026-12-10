@@ -461,8 +461,8 @@ void ThreePartCurveBand::BuildPointsAndDraw(Vector *pos, PlaneVector *points, Pl
     Draw(pos, bandPoints, partedEnd);
 }
 
-UnkStruct_0200314c *CurveBand::RefreshBandPoints(PlaneVector *points, PlaneVector *pointsEnd, s32 *lengths,
-                                                 UnkStruct_0200314c *bandPoints, s32 startDistance) {
+BandPoint *CurveBand::RefreshBandPoints(PlaneVector *points, PlaneVector *pointsEnd, s32 *lengths,
+                                        BandPoint *bandPoints, s32 startDistance) {
     PlaneVector *curveEnd;
     s32 windowStartDistance;
     s32 windowLength;
@@ -521,8 +521,8 @@ UnkStruct_0200314c *CurveBand::RefreshBandPoints(PlaneVector *points, PlaneVecto
 }
 
 void CurveBand::BuildPointsAndDraw(Vector *pos, PlaneVector *points, PlaneVector *pointsEnd, s32 *lengths,
-                                   UnkStruct_0200314c *bandPoints, s32 startDistance) {
-    UnkStruct_0200314c *bandEnd = RefreshBandPoints(points, pointsEnd, lengths, bandPoints, startDistance);
+                                   BandPoint *bandPoints, s32 startDistance) {
+    BandPoint *bandEnd = RefreshBandPoints(points, pointsEnd, lengths, bandPoints, startDistance);
     Draw(pos, bandPoints, bandEnd);
 }
 
@@ -553,11 +553,11 @@ void CurveBand::InitDrawParams(u8 halfWidth, s32 textureHeight, u32 textureFlags
     WriteTextureParams(&mTexture, &mTextureParams, textureFlags | 0x40000000, 0, 0);
 }
 
-void CurveBand::Draw(Vector *pos, UnkStruct_0200314c *point, UnkStruct_0200314c *bandPointsEnd) {
+void CurveBand::Draw(Vector *pos, BandPoint *point, BandPoint *bandPointsEnd) {
     PlaneVector pointOffset;
     s16 vertexY;
     s16 vertexX;
-    UnkStruct_0200314c *nextPoint;
+    BandPoint *nextPoint;
     for (nextPoint = point + 1; nextPoint < bandPointsEnd; nextPoint++) {
         if (ComputeOffsetAndRoundedOr(&point->mUnk_00, &nextPoint->mUnk_00, &pointOffset) != 0) {
             break;

@@ -288,9 +288,9 @@ BOOL WYougan::AdvanceDropFromViewTop() {
                     slotWorldPos.y = y;
                     slotWorldPos.z = 0x80000;
                     if ((u16) (mKindMask & slotBit) != 0) {
-                        func_020225fc(slotWorldPos.x, y, slotWorldPos.z);
+                        KeepEmitter212At(slotWorldPos.x, y, slotWorldPos.z);
                     } else {
-                        func_02022674(slotWorldPos.x, y, slotWorldPos.z);
+                        KeepEmitter213At(slotWorldPos.x, y, slotWorldPos.z);
                     }
                     if ((u16) (mKindMask & slotBit) != 0) {
                         mMainTileContact.SetBoundsFromObject(this, &data_ov054_0216c254, 0, 0, 0);
@@ -307,9 +307,9 @@ BOOL WYougan::AdvanceDropFromViewTop() {
                         if (contactResult != 0) {
                             AddTransientAtSlot(i);
                             if ((u16) (mKindMask & slotBit) != 0) {
-                                func_0202245c(slotWorldPos.x, slotWorldPos.y, slotWorldPos.z);
+                                KeepEmitters111And112At(slotWorldPos.x, slotWorldPos.y, slotWorldPos.z);
                             } else {
-                                func_02022528(slotWorldPos.x, slotWorldPos.y, slotWorldPos.z);
+                                KeepEmitters113And114At(slotWorldPos.x, slotWorldPos.y, slotWorldPos.z);
                             }
                             if ((contactResult & 0x10000000) == 0) {
                                 StartSoundId(SE_OBJ_ROCK, &slotWorldPos);

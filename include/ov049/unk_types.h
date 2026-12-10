@@ -9,8 +9,8 @@
 #include "main/code_020030d8.h"
 
 class PlainRideHeightMushroom;
-typedef BOOL (PlainRideHeightMushroom::*Unk02148004Fn)(s32);
-typedef void (PlainRideHeightMushroom::*Unk02148004FnB)();
+typedef BOOL (PlainRideHeightMushroom::*PlainRideHeightMushroomFn)(s32);
+typedef void (PlainRideHeightMushroom::*PlainRideHeightMushroomVoidNoArgFn)();
 
 extern const ColliderParams gPlainRideHeightColliderParams;
 
@@ -76,14 +76,14 @@ public:
     void RemoveLines();
     void AddLines();
     void AdvanceCurrentFunc(s32 a);
-    BOOL SetCurrentFunc(Unk02148004Fn a, s32 b);
+    BOOL SetCurrentFunc(PlainRideHeightMushroomFn a, s32 b);
     void FlushBufferAndDrawAtPosition();
     void NopDraw();
 
     /* 3f4 */ AngleLine mLines[3];
     /* 544 */ PlainRideHeightDrawer mDrawer;
-    /* 578 */ Unk02148004FnB mDrawFunc;
-    /* 580 */ Unk02148004Fn mCurrentFunc;
+    /* 578 */ PlainRideHeightMushroomVoidNoArgFn mDrawFunc;
+    /* 580 */ PlainRideHeightMushroomFn mCurrentFunc;
     /* 588 */ s32 mHeight;
     /* 58c */ s32 mStartHeight;
     /* 590 */ s32 mRiddenHeight;

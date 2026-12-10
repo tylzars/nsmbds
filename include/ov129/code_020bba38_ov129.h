@@ -3,9 +3,9 @@
 #include "types.h"
 #include "main/code_020030d8.h"
 
-class Unk020bbb7cA {
+class LiveItemStartRecord {
 public:
-    Unk020bbb7cA() {}
+    LiveItemStartRecord() {}
 
     /* 00 */ PlaneVector mStartPos;
     /* 0c */ s16 mPlayerIndex;
@@ -14,10 +14,10 @@ public:
 
 class LivePool;
 
-class UnkStruct_02119958 {
+class LiveItem {
 public:
-    UnkStruct_02119958() {}
-    virtual void StartFromRecord(Unk020bbb7cA *a) = 0;
+    LiveItem() {}
+    virtual void StartFromRecord(LiveItemStartRecord *a) = 0;
     virtual void UpdateLiveItem() = 0;
     virtual void DrawLiveItem() = 0;
     void RemoveFromOwnerList();
@@ -28,14 +28,14 @@ public:
     /* 12 */ u8 pad_12[0x2];
     /* 14 */ s32 mIsActive;
     /* 18 */ LivePool *mOwner;
-    /* 1c */ UnkStruct_02119958 *mNext;
+    /* 1c */ LiveItem *mNext;
 };
 
-class UnkStruct_020bbea0 : public UnkStruct_02119958 {
+class LiveToken : public LiveItem {
 public:
-    UnkStruct_020bbea0();
-    ~UnkStruct_020bbea0();
-    virtual void StartFromRecord(Unk020bbb7cA *a);
+    LiveToken();
+    ~LiveToken();
+    virtual void StartFromRecord(LiveItemStartRecord *a);
     virtual void UpdateLiveItem();
     virtual void DrawLiveItem();
     virtual void StartFromFields(PlaneVector *a, s16 b, s16 c);
@@ -55,19 +55,19 @@ public:
     LivePool();
     ~LivePool();
     void StartFirstFreeSlotAtPos(PlaneVector *a, s16 b);
-    void func_ov129_020bf8f0();
-    void func_ov129_020bf920();
+    void DrawLiveItems();
+    void UpdateLiveItems();
     void ClearSlots();
-    void RemoveFromActiveList(UnkStruct_02119958 *a);
-    void AddToActiveList(UnkStruct_02119958 *a);
-    void StartFirstFreeSlot(Unk020bbb7cA *a);
+    void RemoveFromActiveList(LiveItem *a);
+    void AddToActiveList(LiveItem *a);
+    void StartFirstFreeSlot(LiveItemStartRecord *a);
     void InitSlots(void *a, s32 b, s32 c);
     void func_ov129_020e5910(PlaneVector *b, s16 c, s16 d);
 
     /* 00 */ s32 mSlotCount;
-    /* 04 */ UnkStruct_02119958 *mSlots[64];
+    /* 04 */ LiveItem *mSlots[64];
     /* 104 */ u8 pad_104[0x4];
-    /* 108 */ UnkStruct_02119958 *mActiveList;
+    /* 108 */ LiveItem *mActiveList;
     /* 10c */ s32 mTimer;
 };
 

@@ -20,7 +20,7 @@ BOOL LoadKillerNsbmdWrapper(void) {
     return 1;
 }
 
-BOOL KillerCreator::SetCurrentFunc(Unk02151c4cFn *newFuncEntry) {
+BOOL KillerCreator::SetCurrentFunc(KillerCreatorFn *newFuncEntry) {
     if (mCurrentFuncEntry != newFuncEntry) {
         if (mCurrentFuncEntry != 0) {
             mCurrentFuncStep = -1;
@@ -223,17 +223,17 @@ s32 KillerCreator::AdvanceOnExecute() {
 }
 
 ProcessKindRecord gKillerCreatorRecord = {{CreateKillerCreator, 0x3a, 0x48}, LoadKillerNsbmdWrapper};
-static inline Unk02151c4cFn data_ov042_02151c28_inline() {
+static inline KillerCreatorFn data_ov042_02151c28_inline() {
     return &KillerCreator::AdvanceCreateWhilePlayerInRect;
 }
-static inline Unk02151c4cFn data_ov042_02151c20_inline() {
+static inline KillerCreatorFn data_ov042_02151c20_inline() {
     return &KillerCreator::AdvanceCreateAtHeadOffsets;
 }
-static inline Unk02151c4cFn data_ov042_02151c30_inline() {
+static inline KillerCreatorFn data_ov042_02151c30_inline() {
     return &KillerCreator::AdvanceCreateAtTailOffsets;
 }
 const s32 gViewOffsetXByIndex[8] = {-65536, 1048576, 262144, 786432, 1048576, -65536, -65536, 1048576};
-Unk02151c4cFn gAdvanceCreateWhilePlayerInRectFunc = data_ov042_02151c28_inline();
-Unk02151c4cFn gAdvanceCreateAtHeadOffsetsFunc = data_ov042_02151c20_inline();
-Unk02151c4cFn gAdvanceCreateAtTailOffsetsFunc = data_ov042_02151c30_inline();
+KillerCreatorFn gAdvanceCreateWhilePlayerInRectFunc = data_ov042_02151c28_inline();
+KillerCreatorFn gAdvanceCreateAtHeadOffsetsFunc = data_ov042_02151c20_inline();
+KillerCreatorFn gAdvanceCreateAtTailOffsetsFunc = data_ov042_02151c30_inline();
 const s32 gViewOffsetYByIndex[8] = {131072, 524288, -65536, 884736, 327680, -65536, 622592, 622592};

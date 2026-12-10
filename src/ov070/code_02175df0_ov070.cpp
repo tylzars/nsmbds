@@ -16,9 +16,9 @@ inline Vector::Vector() {}
 
 static const s32 data_ov070_unused[2] = {0, 0};
 
-static inline const Unk02177634Fn &func_ov070_02176904_inline1();
-static inline const Unk02177634Fn &func_ov070_02176a58_inline1();
-static inline const Unk02177634Fn &func_ov070_02176904_inline2();
+static inline const KeronpaFn &func_ov070_02176904_inline1();
+static inline const KeronpaFn &func_ov070_02176a58_inline1();
+static inline const KeronpaFn &func_ov070_02176904_inline2();
 
 static inline BOOL func_ov070_0217606c_inline(ReactiveObject *a) {
     SlotPlayer *p = (SlotPlayer *) a;
@@ -55,7 +55,7 @@ s32 Keronpa::TryCreateModelsOrLocateTexture() {
     return TRUE;
 }
 
-BOOL Keronpa::SetCurrentFunc(Unk02177634Fn newFunc, s32 b) {
+BOOL Keronpa::SetCurrentFunc(KeronpaFn newFunc, s32 b) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
             mCurrentFuncStep = -1;
@@ -131,15 +131,15 @@ void Keronpa::UpdateChaseVelocity() {
     mTargetVelocity.y = nextVelocityVertical;
 }
 
-static inline const Unk02177634Fn &func_ov070_02176770_inline2() {
+static inline const KeronpaFn &func_ov070_02176770_inline2() {
     return &Keronpa::AdvanceFall;
 }
 
-static inline const Unk02177634Fn &func_ov070_02176a58_inline3() {
+static inline const KeronpaFn &func_ov070_02176a58_inline3() {
     return &Keronpa::AdvanceChase;
 }
 
-static inline const Unk02177634Fn &func_ov070_02176808_inline1() {
+static inline const KeronpaFn &func_ov070_02176808_inline1() {
     return &Keronpa::AdvanceBurst;
 }
 
@@ -193,15 +193,15 @@ BOOL Keronpa::AdvanceShootSegment(s32 a) {
 
 ProcessKindRecord gKeronpaRecord = {{CreateKeronpa, 0x6c, 0x7c}, LoadKeronpaAndKeronpaBodyFiles};
 
-static inline const Unk02177634Fn &func_ov070_02176770_inline1() {
+static inline const KeronpaFn &func_ov070_02176770_inline1() {
     return &Keronpa::AdvanceFall;
 }
 
-static inline const Unk02177634Fn &func_ov070_02176a58_inline2() {
+static inline const KeronpaFn &func_ov070_02176a58_inline2() {
     return &Keronpa::AdvanceChase;
 }
 
-static inline const Unk02177634Fn &func_ov070_02176808_inline2() {
+static inline const KeronpaFn &func_ov070_02176808_inline2() {
     return &Keronpa::AdvanceBurst;
 }
 
@@ -357,39 +357,39 @@ s32 Keronpa::DrawObject() {
     return TRUE;
 }
 
-static inline const Unk02177634Fn &func_ov070_02176770_inline4() {
+static inline const KeronpaFn &func_ov070_02176770_inline4() {
     return &Keronpa::AdvanceFall;
 }
 
-static inline const Unk02177634Fn &func_ov070_02176904_inline2() {
+static inline const KeronpaFn &func_ov070_02176904_inline2() {
     return &Keronpa::AdvanceShootSegment;
 }
 
-static inline const Unk02177634Fn &func_ov070_02176a58_inline1() {
+static inline const KeronpaFn &func_ov070_02176a58_inline1() {
     return &Keronpa::AdvanceChase;
 }
 
-static inline const Unk02177634Fn &func_ov070_02176770_inline5() {
+static inline const KeronpaFn &func_ov070_02176770_inline5() {
     return &Keronpa::AdvanceFall;
 }
 
-static inline const Unk02177634Fn &func_ov070_02176770_inline7() {
+static inline const KeronpaFn &func_ov070_02176770_inline7() {
     return &Keronpa::AdvanceFall;
 }
 
-static inline const Unk02177634Fn &func_ov070_02176770_inline3() {
+static inline const KeronpaFn &func_ov070_02176770_inline3() {
     return &Keronpa::AdvanceFall;
 }
 
-static inline const Unk02177634Fn &func_ov070_02176770_inline6() {
+static inline const KeronpaFn &func_ov070_02176770_inline6() {
     return &Keronpa::AdvanceFall;
 }
 
-static inline const Unk02177634Fn &func_ov070_02176808_inline3() {
+static inline const KeronpaFn &func_ov070_02176808_inline3() {
     return &Keronpa::AdvanceBurst;
 }
 
-static inline const Unk02177634Fn &func_ov070_02176904_inline1() {
+static inline const KeronpaFn &func_ov070_02176904_inline1() {
     return &Keronpa::AdvanceShootSegment;
 }
 

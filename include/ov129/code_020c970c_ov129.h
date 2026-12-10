@@ -40,7 +40,7 @@ public:
 class CardHandScene;
 typedef void (CardHandScene::*Unk020c970cFn)();
 
-class CardHandScene : public UnkStruct_020b979c {
+class CardHandScene : public MultiSingleCameraScene {
 public:
     CardHandScene() {}
     virtual ~CardHandScene();

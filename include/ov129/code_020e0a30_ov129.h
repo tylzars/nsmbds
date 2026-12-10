@@ -41,9 +41,9 @@ public:
     void InitAtAlternatingSide(s32 a);
     void InitForMoveKind(s32 a, s32 b);
 
-    /* 00 */ Unk020e0b50Fn mHandlerFunc;
-    /* 08 */ Unk020e0b50Fn mMoveHandlerFunc;
-    /* 10 */ Unk020e0b50Fn mResumeHandlerFunc;
+    /* 00 */ MultiChainFn mHandlerFunc;
+    /* 08 */ MultiChainFn mMoveHandlerFunc;
+    /* 10 */ MultiChainFn mResumeHandlerFunc;
     /* 18 */ PlaneVector mSegmentPos[5];
     /* 54 */ s32 mSpeed;
     /* 58 */ s32 mTargetSpeed;
@@ -115,8 +115,8 @@ public:
     virtual s32 AdvanceOnExecute();
     virtual s32 DrawObject();
     virtual void ResetForStartCode(s32 a);
-    void func_ov129_020e358c();
-    void func_ov129_020e3590();
+    void NopTargetUntouchedHandler();
+    void EnterNopTargetUntouchedHandler();
     void NopHandler();
     void EnterNopHandler();
     void AdvanceRevealThenEnterByTouch();
@@ -145,4 +145,4 @@ public:
     /* 1058 */ u8 pad_1058[0x40];
 };
 
-Process *func_ov129_020e4064(void);
+Process *CreateMultiChainScene(void);

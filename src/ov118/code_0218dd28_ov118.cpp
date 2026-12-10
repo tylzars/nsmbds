@@ -436,38 +436,38 @@ s32 WTurntable::TryInitOnCreate() {
     return TRUE;
 }
 
-Unk0218ff00Fn gStateEnterFuncs[4];
-Unk0218ff00Fn gStateAdvanceFuncs[4];
+WTurntableFn gStateEnterFuncs[4];
+WTurntableFn gStateAdvanceFuncs[4];
 
-static inline Unk0218ff00Fn data_ov118_0218febc_inline() {
+static inline WTurntableFn data_ov118_0218febc_inline() {
     return &WTurntable::AdvanceRotateNodesAndFlip;
 }
 
-static inline Unk0218ff00Fn data_ov118_0218fee4_inline() {
+static inline WTurntableFn data_ov118_0218fee4_inline() {
     return &WTurntable::EnterRotateNodesAndFlip;
 }
 
-static inline Unk0218ff00Fn data_ov118_0218feb4_inline() {
+static inline WTurntableFn data_ov118_0218feb4_inline() {
     return &WTurntable::AdvanceFindAfterObjectGone;
 }
 
-static inline Unk0218ff00Fn data_ov118_0218fedc_inline() {
+static inline WTurntableFn data_ov118_0218fedc_inline() {
     return &WTurntable::EnterFindAfterObjectGone;
 }
 
-static inline Unk0218ff00Fn data_ov118_0218fec4_inline() {
+static inline WTurntableFn data_ov118_0218fec4_inline() {
     return &WTurntable::AdvanceRotateNodesAndFlip;
 }
 
-static inline Unk0218ff00Fn data_ov118_0218fecc_inline() {
+static inline WTurntableFn data_ov118_0218fecc_inline() {
     return &WTurntable::AdvanceFindObject;
 }
 
-static inline Unk0218ff00Fn data_ov118_0218fed4_inline() {
+static inline WTurntableFn data_ov118_0218fed4_inline() {
     return &WTurntable::EnterRotateNodesAndFlip;
 }
 
-static inline Unk0218ff00Fn data_ov118_0218feac_inline() {
+static inline WTurntableFn data_ov118_0218feac_inline() {
     return &WTurntable::EnterFindObject;
 }
 

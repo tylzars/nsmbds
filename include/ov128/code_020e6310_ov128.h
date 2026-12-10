@@ -6,7 +6,7 @@
 struct OamSourceEntry;
 class GridScene;
 
-typedef void (GridScene::*Unk020e6094FnA)(s32);
+typedef void (GridScene::*GridSceneIndexFn)(s32);
 typedef void (GridScene::*GridSceneVoidNoArgFn)();
 
 extern const s32 gSmallStepOffsets[];
@@ -16,7 +16,7 @@ extern OamSourceEntry *data_ov128_02102e2c[];
 extern u8 *gPatternCells[];
 extern u8 gCellFlipEntryIndices[];
 extern void *gCellEntries[];
-extern Unk020e6094FnA gGridOffsetStepAdvanceFuncs[];
+extern GridSceneIndexFn gGridOffsetStepAdvanceFuncs[];
 extern GridSceneVoidNoArgFn gGridMarkerStepAdvanceFuncs[];
 extern GridSceneVoidNoArgFn gGridSolutionStepAdvanceFuncs[];
 extern GridSceneVoidNoArgFn gGridTouchCounterStepAdvanceFuncs[];

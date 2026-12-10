@@ -625,7 +625,7 @@ s32 TallyScreen::AdvanceOnExecute() {
 }
 
 s32 TallyScreen::DrawObject() {
-    func_02022be4();
+    DrawEmitterManagers();
     mCycle = mCycle + 1;
     if (mCycle >= 60) {
         mCycle = 0;

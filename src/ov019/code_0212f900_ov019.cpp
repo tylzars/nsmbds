@@ -40,17 +40,17 @@ static inline ChorotankVoidNoArgFn func_ov019_021363dc_inline2();
 static inline ChorotankVoidNoArgFn func_ov019_021327a4_inline();
 static inline ChorotankVoidNoArgFn func_ov019_02135bf4_inline2();
 static inline ChorotankVoidNoArgFn func_ov019_02132c34_inline();
-static inline Unk0213746cFnB func_ov019_02134320_inline();
-static inline Unk0213746cFnB func_ov019_02133ccc_inline();
-static inline Unk0213746cFnB func_ov019_02133924_inline();
-static inline Unk0213746cFnB func_ov019_0213386c_inline();
+static inline ChorotankIndexFn func_ov019_02134320_inline();
+static inline ChorotankIndexFn func_ov019_02133ccc_inline();
+static inline ChorotankIndexFn func_ov019_02133924_inline();
+static inline ChorotankIndexFn func_ov019_0213386c_inline();
 static inline ChorotankVoidNoArgFn func_ov019_021320c8_inline();
 static inline ChorotankVoidNoArgFn func_ov019_02135920_inline();
 static inline ChorotankVoidNoArgFn func_ov019_02133008_inline2();
 static inline ChorotankVoidNoArgFn func_ov019_02132da0_inline();
 static inline ChorotankVoidNoArgFn func_ov019_021320c8_inline2();
 static inline ChorotankVoidNoArgFn func_ov019_02135bf4_inline3();
-static inline Unk0213746cFnB func_ov019_02133510_inline();
+static inline ChorotankIndexFn func_ov019_02133510_inline();
 static inline ChorotankVoidNoArgFn func_ov019_02135aa0_inline();
 static inline ChorotankVoidNoArgFn func_ov019_021353fc_inline();
 static inline ChorotankVoidNoArgFn func_ov019_021351f0_inline();
@@ -60,8 +60,8 @@ static inline ChorotankVoidNoArgFn func_ov019_02131d94_inline();
 static inline ChorotankVoidNoArgFn func_ov019_021363dc_inline3();
 static inline ChorotankVoidNoArgFn func_ov019_021357b4_inline();
 static inline ChorotankVoidNoArgFn func_ov019_02135ff4_inline2();
-static inline Unk0213746cFnB func_ov019_021332ec_inline();
-static inline Unk0213746cFnB func_ov019_02134480_inline();
+static inline ChorotankIndexFn func_ov019_021332ec_inline();
+static inline ChorotankIndexFn func_ov019_02134480_inline();
 static inline ChorotankVoidNoArgFn func_ov019_02132530_inline();
 static inline ChorotankVoidNoArgFn func_ov019_02132a74_inline();
 static inline ChorotankVoidNoArgFn func_ov019_02132a74_inline2();
@@ -69,7 +69,7 @@ static inline ChorotankVoidNoArgFn func_ov019_02135920_inline2();
 static inline ChorotankVoidNoArgFn func_ov019_02135aa0_inline2();
 static inline ChorotankVoidNoArgFn func_ov019_021321d8_inline();
 static inline ChorotankVoidNoArgFn func_ov019_02132660_inline2();
-static inline Unk0213746cFnB func_ov019_0213454c_inline2();
+static inline ChorotankIndexFn func_ov019_0213454c_inline2();
 static inline ChorotankVoidNoArgFn func_ov019_02132438_inline();
 static inline ChorotankVoidNoArgFn func_ov019_02132660_inline3();
 static inline ChorotankVoidNoArgFn func_ov019_02133008_inline4();
@@ -2564,19 +2564,19 @@ static inline ChorotankVoidNoArgFn func_ov019_02132c34_inline() {
     return &Chorotank::AdvanceChoropuJumpLand;
 }
 
-static inline Unk0213746cFnB func_ov019_02134320_inline() {
+static inline ChorotankIndexFn func_ov019_02134320_inline() {
     return &Chorotank::AdvanceBodyFlipSide;
 }
 
-static inline Unk0213746cFnB func_ov019_02133ccc_inline() {
+static inline ChorotankIndexFn func_ov019_02133ccc_inline() {
     return &Chorotank::AdvanceBodyFire;
 }
 
-static inline Unk0213746cFnB func_ov019_02133924_inline() {
+static inline ChorotankIndexFn func_ov019_02133924_inline() {
     return &Chorotank::AdvanceBodySweepFire;
 }
 
-static inline Unk0213746cFnB func_ov019_0213386c_inline() {
+static inline ChorotankIndexFn func_ov019_0213386c_inline() {
     return &Chorotank::AdvanceBodyRequestNext;
 }
 
@@ -2604,7 +2604,7 @@ static inline ChorotankVoidNoArgFn func_ov019_02135bf4_inline3() {
     return &Chorotank::AdvanceAttack;
 }
 
-static inline Unk0213746cFnB func_ov019_02133510_inline() {
+static inline ChorotankIndexFn func_ov019_02133510_inline() {
     return &Chorotank::AdvanceBodyActivate;
 }
 
@@ -2644,11 +2644,11 @@ static inline ChorotankVoidNoArgFn func_ov019_02135ff4_inline2() {
     return &Chorotank::AdvanceIntroDrive;
 }
 
-static inline Unk0213746cFnB func_ov019_021332ec_inline() {
+static inline ChorotankIndexFn func_ov019_021332ec_inline() {
     return &Chorotank::AdvanceBodyFallAway;
 }
 
-static inline Unk0213746cFnB func_ov019_02134480_inline() {
+static inline ChorotankIndexFn func_ov019_02134480_inline() {
     return &Chorotank::AdvanceBodyUntilActivated;
 }
 
@@ -2680,7 +2680,7 @@ static inline ChorotankVoidNoArgFn func_ov019_02132660_inline2() {
     return &Chorotank::AdvanceChoropuDuckAfterContact;
 }
 
-static inline Unk0213746cFnB func_ov019_0213454c_inline2() {
+static inline ChorotankIndexFn func_ov019_0213454c_inline2() {
     return &Chorotank::AdvanceBodyReady;
 }
 
@@ -2716,7 +2716,7 @@ static inline ChorotankVoidNoArgFn func_ov019_021322c0_inline() {
     return &Chorotank::AdvanceChoropuHurtSameLevel;
 }
 
-Unk0213746cFnB gChorotankBodyStateFuncs[8] = {
+ChorotankIndexFn gChorotankBodyStateFuncs[8] = {
     func_ov019_0213454c_inline2(), func_ov019_02134480_inline(), func_ov019_02134320_inline(),
     func_ov019_02133ccc_inline(),  func_ov019_02133924_inline(), func_ov019_0213386c_inline(),
     func_ov019_02133510_inline(),  func_ov019_021332ec_inline(),

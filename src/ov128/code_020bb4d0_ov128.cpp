@@ -190,7 +190,7 @@ s32 TwoCameraScene::TryPassDrawGate() {
     if (ValueTableScene::TryPassDrawGate() == 0) {
         return 0;
     }
-    func_02022be4();
+    DrawEmitterManagers();
     return 1;
 }
 

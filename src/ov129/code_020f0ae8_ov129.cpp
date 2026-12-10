@@ -37,28 +37,28 @@ static inline s32 func_ov129_020f4128_inline2(s32 k) {
 
 s32 data_ov129_0211a93c[3] = {0x27, 0x1d, 0x2f};
 KindTableRecord gMultiFlyerShotSceneRecord = {{CreateMultiFlyerShotScene, 0x171, 0x171}, 1, 8, data_ov129_0211a93c};
-Unk020f0ae8Fn gMultiShotStateAdvanceFuncs[4] = {
+MultiFlyerShotSceneFn gMultiShotStateAdvanceFuncs[4] = {
     &MultiFlyerShotScene::AdvanceUntilGrabbedThenEnterDrag, &MultiFlyerShotScene::AdvanceDragThenLaunchOnRelease,
     &MultiFlyerShotScene::AdvanceFlightThenEnterRemove, &MultiFlyerShotScene::RemoveShot};
 const s32 gMultiScoreBySentAwayCount[4] = {0x64, 0xc8, 0x190, 0x320};
-Unk020f0ae8Fn gMultiFlyerStateAdvanceFuncs[4] = {&MultiFlyerShotScene::EnterRandomPatternState,
-                                                 &MultiFlyerShotScene::AdvanceSweep, &MultiFlyerShotScene::AdvanceOrbit,
-                                                 &MultiFlyerShotScene::AdvanceWave};
-Unk020f0ae8Fn gMultiFlyerSweepStepAdvanceFuncs[4] = {
+MultiFlyerShotSceneFn gMultiFlyerStateAdvanceFuncs[4] = {
+    &MultiFlyerShotScene::EnterRandomPatternState, &MultiFlyerShotScene::AdvanceSweep,
+    &MultiFlyerShotScene::AdvanceOrbit, &MultiFlyerShotScene::AdvanceWave};
+MultiFlyerShotSceneFn gMultiFlyerSweepStepAdvanceFuncs[4] = {
     &MultiFlyerShotScene::StartSweep, &MultiFlyerShotScene::AdvanceSweepMove, &MultiFlyerShotScene::AdvanceSweepPause,
     &MultiFlyerShotScene::AdvanceSweepUntilOffScreen};
 const s32 gSweepRowPosYs[8] = {-0xb0, -0x90, -0x50, -0x30, 0x10, 0x30, 0x70, 0x90};
-Unk020f0ae8Fn gMultiFlyerOrbitStepAdvanceFuncs[3] = {&MultiFlyerShotScene::StartOrbit,
-                                                     &MultiFlyerShotScene::AdvanceOrbitUntilRepeatsEnd,
-                                                     &MultiFlyerShotScene::AdvanceOrbitUntilOffScreen};
-Unk020f0ae8Fn gMultiFlyerWaveStepAdvanceFuncs[3] = {&MultiFlyerShotScene::StartWave,
-                                                    &MultiFlyerShotScene::AdvanceWaveUntilOffScreen,
-                                                    &MultiFlyerShotScene::RemoveFlyer};
-Unk020f0ae8Fn gMultiBonusStateAdvanceFuncs[3] = {&MultiFlyerShotScene::ShowAndEnterFollowState,
-                                                 &MultiFlyerShotScene::AdvanceFollowFlyer,
-                                                 &MultiFlyerShotScene::AdvanceFloatAwayThenAddBonus};
-Unk020f0ae8Fn gMultiFlyerMarkerStateAdvanceFuncs[2] = {&MultiFlyerShotScene::FollowFlyerAndRefreshTilt,
-                                                       &MultiFlyerShotScene::func_ov129_020f1700};
+MultiFlyerShotSceneFn gMultiFlyerOrbitStepAdvanceFuncs[3] = {&MultiFlyerShotScene::StartOrbit,
+                                                             &MultiFlyerShotScene::AdvanceOrbitUntilRepeatsEnd,
+                                                             &MultiFlyerShotScene::AdvanceOrbitUntilOffScreen};
+MultiFlyerShotSceneFn gMultiFlyerWaveStepAdvanceFuncs[3] = {&MultiFlyerShotScene::StartWave,
+                                                            &MultiFlyerShotScene::AdvanceWaveUntilOffScreen,
+                                                            &MultiFlyerShotScene::RemoveFlyer};
+MultiFlyerShotSceneFn gMultiBonusStateAdvanceFuncs[3] = {&MultiFlyerShotScene::ShowAndEnterFollowState,
+                                                         &MultiFlyerShotScene::AdvanceFollowFlyer,
+                                                         &MultiFlyerShotScene::AdvanceFloatAwayThenAddBonus};
+MultiFlyerShotSceneFn gMultiFlyerMarkerStateAdvanceFuncs[2] = {&MultiFlyerShotScene::FollowFlyerAndRefreshTilt,
+                                                               &MultiFlyerShotScene::func_ov129_020f1700};
 const u8 gBonusPuffImageIndices[8] = {2, 0, 1, 3, 6, 4, 5, 7};
 const u16 gContactSparkImageFrameCounts[4] = {8, 3, 2, 2};
 const u8 gContactSparkImageIndices[4] = {2, 0, 1, 2};

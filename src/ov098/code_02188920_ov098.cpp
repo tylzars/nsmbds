@@ -17,25 +17,25 @@
 inline AngleLine::~AngleLine() {}
 
 // Definition order sets the order of the member-pointer constants.
-inline Unk02189884Fn MHole::NegDecayFromPosDecay() {
+inline MHoleFn MHole::NegDecayFromPosDecay() {
     return &MHole::AdvanceDecayFromNegativeOffset;
 }
-inline Unk02189884Fn MHole::PosDecayFromWave() {
+inline MHoleFn MHole::PosDecayFromWave() {
     return &MHole::AdvanceDecayFromPositiveOffset;
 }
-inline Unk02189884Fn MHole::NegDecayFromWave() {
+inline MHoleFn MHole::NegDecayFromWave() {
     return &MHole::AdvanceDecayFromNegativeOffset;
 }
-inline Unk02189884Fn MHole::PosDecayFromNegDecay() {
+inline MHoleFn MHole::PosDecayFromNegDecay() {
     return &MHole::AdvanceDecayFromPositiveOffset;
 }
-inline Unk02189884Fn MHole::WaveFromNegDecay() {
+inline MHoleFn MHole::WaveFromNegDecay() {
     return &MHole::AdvanceWaveOnContact;
 }
-inline Unk02189884Fn MHole::WaveFromInit() {
+inline MHoleFn MHole::WaveFromInit() {
     return &MHole::AdvanceWaveOnContact;
 }
-inline Unk02189884Fn MHole::WaveFromPosDecay() {
+inline MHoleFn MHole::WaveFromPosDecay() {
     return &MHole::AdvanceWaveOnContact;
 }
 
@@ -52,7 +52,7 @@ s32 MHole::TryCreateModelsOrLocateTexture() {
     return mModel.InitModelRenderObject(FindSlotFileData(FILE_ENEMY_M_HOLE_NSBMD), 0, 0) != 0;
 }
 
-BOOL MHole::SetCurrentFunc(Unk02189884Fn newFunc, s32 handlerArg) {
+BOOL MHole::SetCurrentFunc(MHoleFn newFunc, s32 handlerArg) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
             mCurrentFuncStep = -1;

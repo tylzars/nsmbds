@@ -53,7 +53,7 @@ extern u16 gMultiCardImageShownFrames[];
 extern u16 *gMultiCardSlotTables[];
 extern u16 gMultiCardImageIndices[];
 
-class MultiPairScene : public UnkStruct_020b979c {
+class MultiPairScene : public MultiSingleCameraScene {
 public:
     MultiPairScene() {}
     virtual ~MultiPairScene();

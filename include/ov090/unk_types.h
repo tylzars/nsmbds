@@ -63,7 +63,7 @@ public:
     /* 008 */ u8 pad_008[0x14];
     /* 01c */ PlaneVector mUnk_01c[9];
     /* 088 */ s32 mUnk_088[8];
-    /* 0a8 */ UnkStruct_0200314c mUnk_0a8[9];
+    /* 0a8 */ BandPoint mUnk_0a8[9];
     /* 138 */ PlaneVector mControlPoints[3];
     /* 15c */ s32 mUnk_15c;
     /* 160 */ s32 mUnk_160;
@@ -277,8 +277,8 @@ public:
 };
 
 class RideHeightMushroom;
-typedef void (RideHeightMushroom::*Unk0218509cFn)();
-typedef BOOL (RideHeightMushroom::*Unk0218509cFnB)(s32);
+typedef void (RideHeightMushroom::*RideHeightMushroomVoidNoArgFn)();
+typedef BOOL (RideHeightMushroom::*RideHeightMushroomFn)(s32);
 
 extern const ColliderParams gRideHeightMushroomColliderParams;
 
@@ -309,14 +309,14 @@ public:
     void RemoveLines();
     void AddLines();
     void AdvanceCurrentFunc(s32 a);
-    BOOL SetCurrentFunc(Unk0218509cFnB a, s32 b);
+    BOOL SetCurrentFunc(RideHeightMushroomFn a, s32 b);
     void FlushBufferAndDrawAtPosition();
     void NopDraw();
 
     /* 3f4 */ AngleLine mLines[3];
     /* 544 */ RideHeightMushroomDrawer mDrawer;
-    /* 578 */ Unk0218509cFn mDrawFunc;
-    /* 580 */ Unk0218509cFnB mCurrentFunc;
+    /* 578 */ RideHeightMushroomVoidNoArgFn mDrawFunc;
+    /* 580 */ RideHeightMushroomFn mCurrentFunc;
     /* 588 */ s32 mHeight;
     /* 58c */ s32 mStartHeight;
     /* 590 */ s32 mRiddenHeight;

@@ -333,10 +333,10 @@ s32 MultiJumpScene::AdvanceOnExecute() {
         emitter->mUnk_70 = 16384;
         emitter->mUnk_84 = 44;
     }
-    PTR_AT(LivePool, this, 0x2424)->func_ov129_020bf920();
-    PTR_AT(LivePool, this, 0x2530)->func_ov129_020bf920();
-    PTR_AT(LivePool, this, 0x263c)->func_ov129_020bf920();
-    PTR_AT(LivePool, this, 0x2748)->func_ov129_020bf920();
+    PTR_AT(LivePool, this, 0x2424)->UpdateLiveItems();
+    PTR_AT(LivePool, this, 0x2530)->UpdateLiveItems();
+    PTR_AT(LivePool, this, 0x263c)->UpdateLiveItems();
+    PTR_AT(LivePool, this, 0x2748)->UpdateLiveItems();
     mEntriesAndCounters.AdvanceBlinkingAndOffsetMove();
     mPenMarkers.AdvanceFollowPensWrapper();
     (this->*mHandlerFunc)();
@@ -363,10 +363,10 @@ s32 MultiJumpScene::DrawObject() {
     s32 secondsVertical = (entriesOffset->mY >> 12) - 186 - screenOffset;
     DrawMatrixEntryOnBothAsIs(gMultiEntryLists[3], secondsHorizontal, secondsVertical, 0);
     DrawNumberByDivision(secondsHorizontal, secondsVertical + 16, mSecondsRemaining, -1, -1, 0, 0);
-    PTR_AT(LivePool, this, 0x2424)->func_ov129_020bf8f0();
-    PTR_AT(LivePool, this, 0x2530)->func_ov129_020bf8f0();
-    PTR_AT(LivePool, this, 0x263c)->func_ov129_020bf8f0();
-    PTR_AT(LivePool, this, 0x2748)->func_ov129_020bf8f0();
+    PTR_AT(LivePool, this, 0x2424)->DrawLiveItems();
+    PTR_AT(LivePool, this, 0x2530)->DrawLiveItems();
+    PTR_AT(LivePool, this, 0x263c)->DrawLiveItems();
+    PTR_AT(LivePool, this, 0x2748)->DrawLiveItems();
     mEntriesAndCounters.DrawEntriesAndCounters();
     mPenMarkers.DrawMarkers();
     SetBothGlobalLights();
@@ -637,13 +637,13 @@ void StartFallOutCounterRemoveToken(PlaneVector &pos, s16 playerIndex) {
     (PTR_AT(LivePool, gLiveScene, 0x2748))->StartFirstFreeSlotAtPos(&startPos, playerIndex);
 }
 
-void UnkStruct_020e5954::StartFromRecord(Unk020bbb7cA *request) {
+void UnkStruct_020e5954::StartFromRecord(LiveItemStartRecord *request) {
     PlaneVector startPos = request->mStartPos;
     StartAtPosWithAmount(&startPos, request->mPlayerIndex, request->mAmount);
 }
 
 void LivePool::func_ov129_020e5910(PlaneVector *startPos, s16 playerIndex, s16 amount) {
-    Unk020bbb7cA startRecord;
+    LiveItemStartRecord startRecord;
     startRecord.mStartPos.mX = startPos->mX;
     startRecord.mStartPos.mY = startPos->mY;
     startRecord.mPlayerIndex = playerIndex;

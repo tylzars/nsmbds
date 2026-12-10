@@ -32,7 +32,7 @@ public:
     UnkStruct_02088920();
 };
 
-struct Unk02010aa8 {
+struct ParentSessionInfo {
     /* 00 */ u32 mUnk_00;
     /* 04 */ const u16 *mUnk_04;
     /* 08 */ const u16 *mUnk_08;
@@ -71,7 +71,7 @@ void AdvanceParentSessionByStep(void);
 void AdvanceFakeScanConnection(void);
 void AdvanceParticipantConnection(void);
 void NopConnectionStateHandler(void);
-BOOL TryStartParentSessionWithInfo(Unk02010aa8 *parentInfo);
+BOOL TryStartParentSessionWithInfo(ParentSessionInfo *parentInfo);
 BOOL TryCreateMessageThread(void);
 BOOL IsTimeLimitExceeded(CallbackQueueEntry *entry);
 void ClearEntryCallbackAndStatus(CallbackQueue *callbackQueue, s32 entryIndex);
@@ -83,7 +83,7 @@ BOOL SetGgidAndTryStartParentSession(u8 selectedCharacter);
 BOOL SetGgidAndTryStartParentEntry(void);
 BOOL SetGgidAndTryCreateMessageThread(void);
 void RegisterMessageScreenCallbacks(void);
-Unk02010aa8 *GetParentSessionInfoForRegionCode(void);
+ParentSessionInfo *GetParentSessionInfoForRegionCode(void);
 u32 GetGgidForRegionCode(void);
 void RegisterConnectionCallbacks(void (*waitLoopCallback)(void), void (*shutDownCallback)(void),
                                  void (*linkLevelOamCallback)(u32, u32));
@@ -98,10 +98,10 @@ extern char gIplNewMarioNcgPath[28];
 extern u16 data_0203abf0[16];
 extern u16 data_0203ac10[22];
 extern u16 data_0203ac3c[22];
-extern Unk02010aa8 gParentSessionInfoRegion45;
-extern Unk02010aa8 gParentSessionInfoRegion4a;
+extern ParentSessionInfo gParentSessionInfoRegion45;
+extern ParentSessionInfo gParentSessionInfoRegion4a;
 extern OamSourceEntry gLinkLevelOamEntry;
-extern Unk02010aa8 gParentSessionInfoOtherRegion;
+extern ParentSessionInfo gParentSessionInfoOtherRegion;
 extern u16 data_0203ad1c[40];
 extern u16 data_0203ad6c[62];
 extern u16 data_0203ade8[66];

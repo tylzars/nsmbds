@@ -248,7 +248,7 @@ void IYukidama::ReactToEnemyContact() {
     if (mScale.x < 0xc00) {
         CreateEmitters121And122At(centerPos);
     } else {
-        func_02022244(centerPos);
+        CreateEmitters118To120At(centerPos);
     }
     RequestEndAndAdjustEntry(1);
     StartSoundId(SE_OBJ_YUKIDAMA_BREAK, &centerPos);

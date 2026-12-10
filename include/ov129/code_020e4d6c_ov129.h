@@ -17,9 +17,9 @@ class MultiLivesScene;
 
 extern s32 *data_ov129_0211bcc0;
 
-class UnkStruct_020e5954 : public UnkStruct_02119958 {
+class UnkStruct_020e5954 : public LiveItem {
 public:
-    virtual void StartFromRecord(Unk020bbb7cA *a);
+    virtual void StartFromRecord(LiveItemStartRecord *a);
     virtual void UpdateLiveItem() = 0;
     virtual void DrawLiveItem() = 0;
     virtual void StartAtPosWithAmount(PlaneVector *a, s16 b, s16 c) = 0;

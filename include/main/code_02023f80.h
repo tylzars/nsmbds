@@ -3,11 +3,11 @@
 #include "types.h"
 #include "ov130/mgvs_sound_ids.h"
 
-struct Unk02010aa8;
+struct ParentSessionInfo;
 
-extern Unk02010aa8 gMinigamesParentInfoRegion45;
-extern Unk02010aa8 gMinigamesParentInfoRegion4a;
-extern Unk02010aa8 gMinigamesParentInfoOtherRegion;
+extern ParentSessionInfo gMinigamesParentInfoRegion45;
+extern ParentSessionInfo gMinigamesParentInfoRegion4a;
+extern ParentSessionInfo gMinigamesParentInfoOtherRegion;
 
 void SetPlayableSeqCounts(void);
 void StopSeqsAndClearCountsExceptOne(void);
@@ -26,5 +26,5 @@ BOOL SetMinigamesGgidAndTryStartFakeScan(void);
 BOOL SetMinigamesGgidAndTryStartParent(void);
 void SetMinigamesGgidAndTryParentEntry(void);
 void RegisterTextScreenCallbacks(void);
-Unk02010aa8 *GetMinigamesParentInfoForRegionCode(void);
+ParentSessionInfo *GetMinigamesParentInfoForRegionCode(void);
 u32 GetMinigamesGgidForRegionCode(void);

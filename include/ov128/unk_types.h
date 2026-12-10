@@ -988,7 +988,7 @@ public:
     void AdvanceSpinnerTimerThenFall(s32 a);
     void AdvanceSpinnerRise(s32 a);
     void StartSpinnerRise();
-    void func_ov128_020ce8e8(s32 a);
+    void NopSpinnerStateHandler(s32 a);
     void AdvanceSpinner();
     void InitSpinner();
     void ClearSpinnerActiveAndShown();
@@ -1014,7 +1014,7 @@ public:
     void DrawShownAmountRow();
     void AdvanceCatchUpCount();
     void DrawBinsAndCounts();
-    void func_ov128_020cf4f0(s32 a);
+    void ClearBinActive(s32 a);
     void AdvanceBinJump(s32 a);
     void AdvanceBinImageAndHandleTouch(s32 a);
     void AdvanceBins();
@@ -1022,7 +1022,7 @@ public:
     void StartDropRiseFromBin(s32 a);
     void DrawDrops();
     void AdvanceDropRiseThenAddToAmount(s32 a);
-    void func_ov128_020cfd38(s32 a);
+    void NopDropStateHandler(s32 a);
     void AdvanceDropIntoBin(s32 a);
     void AdvanceDropSeekBin(s32 a);
     void AdvanceDropFallThroughRows(s32 a);
@@ -1066,7 +1066,7 @@ public:
     /* 3160 */ u8 mAreAllFilledBinsTouched;
 };
 
-typedef void (DropBinScene::*Unk020ce2dcGFn)();
+typedef void (DropBinScene::*DropBinSceneVoidNoArgFn)();
 
 class Chain;
 typedef void (Chain::*ChainFn)();
@@ -1218,7 +1218,7 @@ void ResetCharactersAndSpeeds(s32 a, s32 b);
 void ClearScoreAndStartFloaters(void *a, s32 b);
 extern OamSourceEntry *data_ov128_02101508;
 
-extern Unk020ce2dcGFn gGameStateAdvanceFuncs[];
+extern DropBinSceneVoidNoArgFn gGameStateAdvanceFuncs[];
 extern DropBinSceneIndexFn gBinStateAdvanceFuncs[];
 extern DropBinSceneIndexFn gDropStateAdvanceFuncs[];
 extern DropBinSceneIndexFn gSpinnerStateAdvanceFuncs[];

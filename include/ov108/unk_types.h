@@ -8,7 +8,7 @@
 
 class Crasher;
 
-typedef BOOL (Crasher::*Unk021899e0Fn)();
+typedef BOOL (Crasher::*PendulumChainFn)();
 
 class Collider;
 
@@ -43,14 +43,14 @@ public:
     void UpdateSoundByAnimationFrame();
     void StartAnimationAndClearAngleY();
     void AdvanceCurrentFuncOrDefault();
-    BOOL SetCurrentFunc(Unk021899e0Fn *a);
-    BOOL func_ov108_0218a5ec_inline(Unk021899e0Fn *a);
+    BOOL SetCurrentFunc(PendulumChainFn *a);
+    BOOL func_ov108_0218a5ec_inline(PendulumChainFn *a);
 
     /* 4bc */ s32 mColliderOffsetX;
     /* 4c0 */ s32 mColliderOffsetY;
     /* 4c4 */ s32 mColliderHalfWidth;
     /* 4c8 */ s32 mColliderHalfHeight;
-    /* 4cc */ Unk021899e0Fn *mCurrentFuncEntry;
+    /* 4cc */ PendulumChainFn *mCurrentFuncEntry;
     /* 4d0 */ TileBoundsRecord mTopBounds;
     /* 4dc */ s32 mTopBoundsThird;
     /* 4e0 */ TileBoundsRecord mUndersideBounds;
@@ -82,9 +82,9 @@ public:
 extern const s32 data_ov108_0218ada4[2];
 extern const s32 data_ov108_0218adac[2];
 extern const ColliderParams data_ov108_0218adb4;
-extern Unk021899e0Fn gCrasherDefaultFuncEntry;
-extern Unk021899e0Fn data_ov108_0218b028;
-extern Unk021899e0Fn data_ov108_0218b030;
-extern Unk021899e0Fn data_ov108_0218b038;
-extern Unk021899e0Fn data_ov108_0218b040;
-extern Unk021899e0Fn data_ov108_0218b048;
+extern PendulumChainFn gCrasherDefaultFuncEntry;
+extern PendulumChainFn data_ov108_0218b028;
+extern PendulumChainFn data_ov108_0218b030;
+extern PendulumChainFn data_ov108_0218b038;
+extern PendulumChainFn data_ov108_0218b040;
+extern PendulumChainFn data_ov108_0218b048;

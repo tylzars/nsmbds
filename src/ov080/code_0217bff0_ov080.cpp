@@ -33,7 +33,7 @@ BOOL LoadGamaguchiFiles() {
     return TRUE;
 }
 
-BOOL Gamaguchi::SetCurrentFunc(Unk0217bff0Fn *newFuncEntry) {
+BOOL Gamaguchi::SetCurrentFunc(GamaguchiFn *newFuncEntry) {
     if (mCurrentFuncEntry != newFuncEntry) {
         if (mCurrentFuncEntry != NULL) {
             mCurrentFuncStep = -1;
@@ -58,7 +58,7 @@ void Gamaguchi::CreateCoinAtOffsetY() {
     CreateWithStartValues(PROCESS_KIND_COIN, 3, &v1, NULL, NULL, NULL);
 }
 
-static inline BOOL func_ov080_0217c5f8_inline(Unk0217bff0Fn *firstEntry, Unk0217bff0Fn *secondEntry) {
+static inline BOOL func_ov080_0217c5f8_inline(GamaguchiFn *firstEntry, GamaguchiFn *secondEntry) {
     if (firstEntry == secondEntry) {
         return TRUE;
     }
@@ -478,13 +478,13 @@ s32 Gamaguchi::DrawObject() {
     return TRUE;
 }
 
-Unk0217bff0Fn data_ov080_0217db28 = &Gamaguchi::AdvanceUntilPlayerWithin;
-Unk0217bff0Fn data_ov080_0217db18 = &Gamaguchi::AdvanceAnimationUntilPlayerWithin;
-Unk0217bff0Fn data_ov080_0217db20 = &Gamaguchi::AdvanceFallUntilFirstTimerEnds;
-Unk0217bff0Fn data_ov080_0217db48 = &Gamaguchi::AdvanceHopWithSoundAndEmitters;
-Unk0217bff0Fn data_ov080_0217db40 = &Gamaguchi::AdvancePulseScaleYThenHop;
-Unk0217bff0Fn data_ov080_0217db38 = &Gamaguchi::AdvanceHideThenEndWithContent;
-Unk0217bff0Fn data_ov080_0217db30 = &Gamaguchi::AdvanceCreateCoinsThenRequestEnd;
+GamaguchiFn data_ov080_0217db28 = &Gamaguchi::AdvanceUntilPlayerWithin;
+GamaguchiFn data_ov080_0217db18 = &Gamaguchi::AdvanceAnimationUntilPlayerWithin;
+GamaguchiFn data_ov080_0217db20 = &Gamaguchi::AdvanceFallUntilFirstTimerEnds;
+GamaguchiFn data_ov080_0217db48 = &Gamaguchi::AdvanceHopWithSoundAndEmitters;
+GamaguchiFn data_ov080_0217db40 = &Gamaguchi::AdvancePulseScaleYThenHop;
+GamaguchiFn data_ov080_0217db38 = &Gamaguchi::AdvanceHideThenEndWithContent;
+GamaguchiFn data_ov080_0217db30 = &Gamaguchi::AdvanceCreateCoinsThenRequestEnd;
 
 const s32 data_ov080_0217d308[2] = {0x1e00, -0x1e00};
 const s32 data_ov080_0217d300[2] = {-0x34cc, 0x34cc};

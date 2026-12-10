@@ -9,7 +9,7 @@
 
 class Bakubaku;
 
-typedef BOOL (Bakubaku::*Unk02146c60Fn)();
+typedef BOOL (Bakubaku::*BakubakuFn)();
 
 class Collider;
 
@@ -47,7 +47,7 @@ public:
     void AdvanceSlotMoveEntries();
     void AdvanceSlotMoveEntry(s32 a);
     void AdvanceCurrentFuncOrDefault();
-    BOOL SetCurrentFunc(Unk02146c60Fn *a);
+    BOOL SetCurrentFunc(BakubakuFn *a);
 
     /* 4bc */ Collider mSecondCollider;
     /* 56c */ s32 mColliderOffsetX;
@@ -57,7 +57,7 @@ public:
     /* 57c */ Vector mOffsetToNearest;
     /* 58c */ Vector mNodePos;
     /* 59c */ PlaneVector mUnk_59c[2];
-    /* 5b4 */ Unk02146c60Fn *mCurrentFuncEntry;
+    /* 5b4 */ BakubakuFn *mCurrentFuncEntry;
     /* 5b8 */ u32 mIsOutsideEndBounds;
     /* 5bc */ s32 mPrevAnimationFrame;
     /* 5c0 */ s32 mPatrolCenterX;
@@ -82,11 +82,11 @@ public:
     /* 5e2 */ u8 pad_5e2[2];
 };
 
-extern Unk02146c60Fn gBakubakuEatenFuncEntry;
-extern Unk02146c60Fn gBakubakuTowardNearestFuncEntry;
-extern Unk02146c60Fn gBakubakuDefaultFuncEntry;
-extern Unk02146c60Fn gBakubakuSuckThenBiteFuncEntry;
-extern Unk02146c60Fn gBakubakuTowardOffsetFuncEntry;
+extern BakubakuFn gBakubakuEatenFuncEntry;
+extern BakubakuFn gBakubakuTowardNearestFuncEntry;
+extern BakubakuFn gBakubakuDefaultFuncEntry;
+extern BakubakuFn gBakubakuSuckThenBiteFuncEntry;
+extern BakubakuFn gBakubakuTowardOffsetFuncEntry;
 
 extern const s16 data_ov046_021483f4[2];
 extern const s16 data_ov046_021483f8[2];

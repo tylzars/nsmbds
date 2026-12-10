@@ -28,16 +28,16 @@ _ZN9LiveSceneD2Ev kind:function(arm,size=0x3c) addr:0x020b9698
 _ZN9LiveSceneD0Ev kind:function(arm,size=0x44) addr:0x020b96d4
 _ZN9LiveSceneD1Ev kind:function(arm,size=0x3c) addr:0x020b9718
 _ZN9LiveSceneC2Ev kind:function(arm,size=0x48) addr:0x020b9754
-_ZN18UnkStruct_020b979cD1Ev kind:function(arm,size=0x2c) addr:0x020b979c weak
-_ZN18UnkStruct_020b979cD0Ev kind:function(arm,size=0x34) addr:0x020b97c8 weak
+_ZN22MultiSingleCameraSceneD1Ev kind:function(arm,size=0x2c) addr:0x020b979c weak
+_ZN22MultiSingleCameraSceneD0Ev kind:function(arm,size=0x34) addr:0x020b97c8 weak
 _ZN9LiveScene10LoadSubBg3Ev kind:function(arm,size=0xd0) addr:0x020b97fc
 _ZN9LiveScene11LoadMainBg3Ev kind:function(arm,size=0xd0) addr:0x020b98cc
-_ZN18UnkStruct_020b979c13GetScreenModeEv kind:function(arm,size=0x8) addr:0x020b999c
-_ZN18UnkStruct_020b979c19ProcessDeleteResultEi kind:function(arm,size=0x54) addr:0x020b99a4
-_ZN18UnkStruct_020b979c15TryPassDrawGateEv kind:function(arm,size=0x2c) addr:0x020b99f8
-_ZN18UnkStruct_020b979c18TryPassExecuteGateEv kind:function(arm,size=0x3c) addr:0x020b9a24
-_ZN18UnkStruct_020b979c19ProcessCreateResultEi kind:function(arm,size=0x38) addr:0x020b9a60
-_ZN18UnkStruct_020b979c25SetupBanksAndLoadObjFilesEv kind:function(arm,size=0x180) addr:0x020b9a98
+_ZN22MultiSingleCameraScene13GetScreenModeEv kind:function(arm,size=0x8) addr:0x020b999c
+_ZN22MultiSingleCameraScene19ProcessDeleteResultEi kind:function(arm,size=0x54) addr:0x020b99a4
+_ZN22MultiSingleCameraScene15TryPassDrawGateEv kind:function(arm,size=0x2c) addr:0x020b99f8
+_ZN22MultiSingleCameraScene18TryPassExecuteGateEv kind:function(arm,size=0x3c) addr:0x020b9a24
+_ZN22MultiSingleCameraScene19ProcessCreateResultEi kind:function(arm,size=0x38) addr:0x020b9a60
+_ZN22MultiSingleCameraScene25SetupBanksAndLoadObjFilesEv kind:function(arm,size=0x180) addr:0x020b9a98
 _Z26ComputeSoundPanFromCenterXi kind:function(arm,size=0x10) addr:0x020b9c18
 _Z30StartSoundWithPitchAndPanFromXiii kind:function(arm,size=0x38) addr:0x020b9c28
 _Z33StartSoundWithIdOffsetAndPanFromXiii kind:function(arm,size=0x48) addr:0x020b9c60
@@ -106,10 +106,10 @@ _Z27StartTokensToTallyWithSoundR11PlaneVectorssi kind:function(arm,size=0x94) ad
 _ZN8LivePool10StartTokenEP11PlaneVectorss kind:function(arm,size=0x44) addr:0x020bbb7c
 _ZN8LivePoolD1Ev kind:function(arm,size=0x14) addr:0x020bbbc0
 _ZN8LivePoolC1Ev kind:function(arm,size=0x18) addr:0x020bbbd4
-_ZN18UnkStruct_020bbea012DrawLiveItemEv kind:function(arm,size=0x48) addr:0x020bbbec
-_ZN18UnkStruct_020bbea014UpdateLiveItemEv kind:function(arm,size=0x154) addr:0x020bbc34
-_ZN18UnkStruct_020bbea015StartFromFieldsEP11PlaneVectorss kind:function(arm,size=0x118) addr:0x020bbd88
-_ZN18UnkStruct_020bbea015StartFromRecordEP12Unk020bbb7cA kind:function(arm,size=0x50) addr:0x020bbea0
+_ZN9LiveToken12DrawLiveItemEv kind:function(arm,size=0x48) addr:0x020bbbec
+_ZN9LiveToken14UpdateLiveItemEv kind:function(arm,size=0x154) addr:0x020bbc34
+_ZN9LiveToken15StartFromFieldsEP11PlaneVectorss kind:function(arm,size=0x118) addr:0x020bbd88
+_ZN9LiveToken15StartFromRecordEP19LiveItemStartRecord kind:function(arm,size=0x50) addr:0x020bbea0
 _Z23ComputeTallyPosOfPlayeri kind:function(arm,size=0x60) addr:0x020bbef0
 _Z24ComputeAmountPosOfPlayeri kind:function(arm,size=0x60) addr:0x020bbf50
 _ZN13PlayerCounter12GetMarkerPosEv kind:function(arm,size=0x20) addr:0x020bbfb0
@@ -205,16 +205,16 @@ _ZN14MultiCharacter24TryInitModelAndAnimationEi kind:function(arm,size=0x1a8) ad
 _ZN14MultiCharacterD1Ev kind:function(arm,size=0x108) addr:0x020bf710
 _ZN14MultiCharacterC1Ev kind:function(arm,size=0x4c) addr:0x020bf818
 _ZN8LivePool23StartFirstFreeSlotAtPosEP11PlaneVectors kind:function(arm,size=0x40) addr:0x020bf864
-_ZN18UnkStruct_020bf8a415StartFromRecordEP12Unk020bbb7cA kind:function(arm,size=0x4c) addr:0x020bf8a4
-_ZN8LivePool19func_ov129_020bf8f0Ev kind:function(arm,size=0x30) addr:0x020bf8f0
-_ZN8LivePool19func_ov129_020bf920Ev kind:function(arm,size=0x30) addr:0x020bf920
+_ZN18UnkStruct_020bf8a415StartFromRecordEP19LiveItemStartRecord kind:function(arm,size=0x4c) addr:0x020bf8a4
+_ZN8LivePool13DrawLiveItemsEv kind:function(arm,size=0x30) addr:0x020bf8f0
+_ZN8LivePool15UpdateLiveItemsEv kind:function(arm,size=0x30) addr:0x020bf920
 _ZN8LivePool10ClearSlotsEv kind:function(arm,size=0x3c) addr:0x020bf950
-_ZN8LivePool20RemoveFromActiveListEP18UnkStruct_02119958 kind:function(arm,size=0x44) addr:0x020bf98c
-_ZN8LivePool15AddToActiveListEP18UnkStruct_02119958 kind:function(arm,size=0x14) addr:0x020bf9d0
-_ZN8LivePool18StartFirstFreeSlotEP12Unk020bbb7cA kind:function(arm,size=0x6c) addr:0x020bf9e4
+_ZN8LivePool20RemoveFromActiveListEP8LiveItem kind:function(arm,size=0x44) addr:0x020bf98c
+_ZN8LivePool15AddToActiveListEP8LiveItem kind:function(arm,size=0x14) addr:0x020bf9d0
+_ZN8LivePool18StartFirstFreeSlotEP19LiveItemStartRecord kind:function(arm,size=0x6c) addr:0x020bf9e4
 _ZN8LivePool9InitSlotsEPvii kind:function(arm,size=0x3c) addr:0x020bfa50
-_ZN18UnkStruct_0211995819RemoveFromOwnerListEv kind:function(arm,size=0x14) addr:0x020bfa8c
-_ZN18UnkStruct_0211995814AddToOwnerListEP8LivePool kind:function(arm,size=0x18) addr:0x020bfaa0
+_ZN8LiveItem19RemoveFromOwnerListEv kind:function(arm,size=0x14) addr:0x020bfa8c
+_ZN8LiveItem14AddToOwnerListEP8LivePool kind:function(arm,size=0x18) addr:0x020bfaa0
 _ZN18EntriesAndCounters20DoCounterValuesMatchEv kind:function(arm,size=0x54) addr:0x020bfab8
 _ZN18EntriesAndCounters16IsCounterHighestEi kind:function(arm,size=0x6c) addr:0x020bfb0c
 _ZN18EntriesAndCounters18ComputeCounterRankEi kind:function(arm,size=0x140) addr:0x020bfb78
@@ -606,20 +606,20 @@ _ZN15PaddleBallScene10DrawObjectEv kind:function(arm,size=0x2c) addr:0x020d4e28
 _ZN15PaddleBallScene16AdvanceOnExecuteEv kind:function(arm,size=0x50) addr:0x020d4e54
 _ZN15PaddleBallScene15TryInitOnCreateEv kind:function(arm,size=0x334) addr:0x020d4ea4
 _Z21CreatePaddleBallScenev kind:function(arm,size=0x30) addr:0x020d51d8
-_ZN18UnkStruct_020d9000D1Ev kind:function(arm,size=0xc8) addr:0x020d5208 weak
-_ZN18UnkStruct_020d9000D0Ev kind:function(arm,size=0xd0) addr:0x020d52d0 weak
-_ZN18UnkStruct_020bbea0D1Ev kind:function(arm,size=0x30) addr:0x020d53a0
+_ZN14MultiDiceSceneD1Ev kind:function(arm,size=0xc8) addr:0x020d5208 weak
+_ZN14MultiDiceSceneD0Ev kind:function(arm,size=0xd0) addr:0x020d52d0 weak
+_ZN9LiveTokenD1Ev kind:function(arm,size=0x30) addr:0x020d53a0
 _ZN8MultiDieD1Ev kind:function(arm,size=0x28) addr:0x020d53d0
-_ZN18UnkStruct_020d53f8D1Ev kind:function(arm,size=0x3c) addr:0x020d53f8
-_Z24AdvanceAllCounterOffsetsP18UnkStruct_020d53f8 kind:function(arm,size=0x5c) addr:0x020d5434
-_ZN18UnkStruct_020d53f820StartOffsetMoveToPosEP11PlaneVector kind:function(arm,size=0xb4) addr:0x020d5490
-_ZN18UnkStruct_020d53f827AdvanceTokenPayoutAndIsDoneEPsS0_ kind:function(arm,size=0x2c4) addr:0x020d5544
-_ZN18UnkStruct_020d53f812GetMarkerPosEv kind:function(arm,size=0x48) addr:0x020d5808
-_ZN18UnkStruct_020d53f811GetTallyPosEv kind:function(arm,size=0x18) addr:0x020d5850
-_ZN18UnkStruct_020d53f811GetTouchPosEv kind:function(arm,size=0xc) addr:0x020d5868
-_ZN18UnkStruct_020d53f812GetAmountPosEv kind:function(arm,size=0x48) addr:0x020d5874
-_ZN18UnkStruct_020d53f823InitForPlayerWithAmountEii kind:function(arm,size=0xac) addr:0x020d58bc
-_ZN18UnkStruct_020d53f8C1Ev kind:function(arm,size=0x48) addr:0x020d5968
+_ZN18TokenPayoutCounterD1Ev kind:function(arm,size=0x3c) addr:0x020d53f8
+_Z24AdvanceAllCounterOffsetsP18TokenPayoutCounter kind:function(arm,size=0x5c) addr:0x020d5434
+_ZN18TokenPayoutCounter20StartOffsetMoveToPosEP11PlaneVector kind:function(arm,size=0xb4) addr:0x020d5490
+_ZN18TokenPayoutCounter27AdvanceTokenPayoutAndIsDoneEPsS0_ kind:function(arm,size=0x2c4) addr:0x020d5544
+_ZN18TokenPayoutCounter12GetMarkerPosEv kind:function(arm,size=0x48) addr:0x020d5808
+_ZN18TokenPayoutCounter11GetTallyPosEv kind:function(arm,size=0x18) addr:0x020d5850
+_ZN18TokenPayoutCounter11GetTouchPosEv kind:function(arm,size=0xc) addr:0x020d5868
+_ZN18TokenPayoutCounter12GetAmountPosEv kind:function(arm,size=0x48) addr:0x020d5874
+_ZN18TokenPayoutCounter23InitForPlayerWithAmountEii kind:function(arm,size=0xac) addr:0x020d58bc
+_ZN18TokenPayoutCounterC1Ev kind:function(arm,size=0x48) addr:0x020d5968
 _ZN10PlayerDice24ComputeBlinkingValueMaskEv kind:function(arm,size=0x48) addr:0x020d59b0
 _ZN10PlayerDice16CompareByRepeatsEPS_ kind:function(arm,size=0x14) addr:0x020d59f8
 _ZN10PlayerDice29RefreshRepeatKindAndTopValuesEv kind:function(arm,size=0x20) addr:0x020d5a0c
@@ -639,8 +639,8 @@ _ZN10PlayerDiceD1Ev kind:function(arm,size=0x14) addr:0x020d5ee8
 _ZN10PlayerDiceC1Ev kind:function(arm,size=0x2c) addr:0x020d5efc
 _ZN8MultiDie16StartMoveOffLeftEv kind:function(arm,size=0x48) addr:0x020d5f28
 _ZN8MultiDie17StartMoveToColumnEi kind:function(arm,size=0x28) addr:0x020d5f70
-_ZN18UnkStruct_020d900031DrawValueColumnAndConfirmButtonEv kind:function(arm,size=0x100) addr:0x020d5f98
-_ZN18UnkStruct_020d900015DrawValueColumnEv kind:function(arm,size=0x98) addr:0x020d6098
+_ZN14MultiDiceScene31DrawValueColumnAndConfirmButtonEv kind:function(arm,size=0x100) addr:0x020d5f98
+_ZN14MultiDiceScene15DrawValueColumnEv kind:function(arm,size=0x98) addr:0x020d6098
 _ZN8MultiDie16GetOffscreenPosYEv kind:function(arm,size=0xc) addr:0x020d6130
 _ZN8MultiDie12DrawDieImageE11PlaneVector kind:function(arm,size=0x1bc) addr:0x020d613c
 _ZN8MultiDie12AdvanceStateEv kind:function(arm,size=0x3b0) addr:0x020d62f8
@@ -656,67 +656,67 @@ _ZN8MultiDie14CountWithStateEi kind:function(arm,size=0x2c) addr:0x020d7024
 _ZN8MultiDie20GetFirstIndexByStateEi kind:function(arm,size=0x2c) addr:0x020d7050
 _Z31ComputeMultiValueAndLowerWeightv kind:function(arm,size=0xc0) addr:0x020d707c
 _Z22ResetMultiValueWeightsi kind:function(arm,size=0x30) addr:0x020d713c
-_ZN18UnkStruct_020d90007ReleaseEv kind:function(arm,size=0x8) addr:0x020d716c
-_ZN18UnkStruct_020d900010DrawObjectEv kind:function(arm,size=0x330) addr:0x020d7174
-_ZN18UnkStruct_020d900032AdvanceTimerThenStartRankMessageEv kind:function(arm,size=0x240) addr:0x020d74a4
-_ZN18UnkStruct_020d900030FlagTopAmountAndStartRankTimerEv kind:function(arm,size=0x1c0) addr:0x020d76e4
-_ZN18UnkStruct_020d900031AdvanceCountersToFinalPositionsEv kind:function(arm,size=0x24) addr:0x020d78a4
-_ZN18UnkStruct_020d900029StartCountersToFinalPositionsEv kind:function(arm,size=0xb4) addr:0x020d78c8
-_ZN18UnkStruct_020d900010NopHandlerEv kind:function(arm,size=0x4) addr:0x020d797c
-_ZN18UnkStruct_020d900015StartNopHandlerEv kind:function(arm,size=0x1c) addr:0x020d7980
-_ZN18UnkStruct_020d900031AdvancePayoutAndSendDiceOffLeftEv kind:function(arm,size=0xac) addr:0x020d799c
-_ZN18UnkStruct_020d900017StartPayoutTimersEv kind:function(arm,size=0x38) addr:0x020d7a48
-_ZN18UnkStruct_020d900027AdvanceTimerThenStartPayoutEv kind:function(arm,size=0x3d0) addr:0x020d7a80
-_ZN18UnkStruct_020d900022StartRepeatKindEntriesEv kind:function(arm,size=0xd8) addr:0x020d7e50
-_ZN18UnkStruct_020d900018AdvanceRevealTimerEv kind:function(arm,size=0x34) addr:0x020d7f28
-_ZN18UnkStruct_020d900027StartRevealOtherPlayersDiceEv kind:function(arm,size=0x88) addr:0x020d7f5c
-_ZN18UnkStruct_020d900025AdvanceUntilDiceAtColumnsEv kind:function(arm,size=0x5c) addr:0x020d7fe4
-_ZN18UnkStruct_020d900022StartSortDiceByRepeatsEv kind:function(arm,size=0x88) addr:0x020d8040
-_ZN18UnkStruct_020d900032AdvanceGroupsAtTargetsBeforeSortEv kind:function(arm,size=0x40) addr:0x020d80c8
-_ZN18UnkStruct_020d900033CountRoundAndStartGroupsAtTargetsEv kind:function(arm,size=0x2c) addr:0x020d8108
-_ZN18UnkStruct_020d900035AdvanceGroupsAtTargetsAfterConfirmsEv kind:function(arm,size=0x74) addr:0x020d8134
-_ZN18UnkStruct_020d900033StartGroupsAtTargetsAfterConfirmsEv kind:function(arm,size=0x3c) addr:0x020d81a8
-_ZN18UnkStruct_020d900018AdvanceDiceRerollsEv kind:function(arm,size=0xc0) addr:0x020d81e4
-_ZN18UnkStruct_020d900016StartDiceRerollsEv kind:function(arm,size=0x1c) addr:0x020d82a4
-_ZN18UnkStruct_020d900032AdvanceConfirmTouchByPlayerOrderEv kind:function(arm,size=0x158) addr:0x020d82c0
-_ZN18UnkStruct_020d900017StartPlayerBannerEv kind:function(arm,size=0xec) addr:0x020d8418
-_ZN18UnkStruct_020d900018AdvanceDiceArrivalEv kind:function(arm,size=0x118) addr:0x020d8504
-_ZN18UnkStruct_020d900016StartDiceArrivalEv kind:function(arm,size=0xb8) addr:0x020d861c
-_ZN18UnkStruct_020d900023AdvanceFirstPlayerCycleEv kind:function(arm,size=0x64) addr:0x020d86d4
-_ZN18UnkStruct_020d900021StartFirstPlayerCycleEv kind:function(arm,size=0x68) addr:0x020d8738
+_ZN14MultiDiceScene7ReleaseEv kind:function(arm,size=0x8) addr:0x020d716c
+_ZN14MultiDiceScene10DrawObjectEv kind:function(arm,size=0x330) addr:0x020d7174
+_ZN14MultiDiceScene32AdvanceTimerThenStartRankMessageEv kind:function(arm,size=0x240) addr:0x020d74a4
+_ZN14MultiDiceScene30FlagTopAmountAndStartRankTimerEv kind:function(arm,size=0x1c0) addr:0x020d76e4
+_ZN14MultiDiceScene31AdvanceCountersToFinalPositionsEv kind:function(arm,size=0x24) addr:0x020d78a4
+_ZN14MultiDiceScene29StartCountersToFinalPositionsEv kind:function(arm,size=0xb4) addr:0x020d78c8
+_ZN14MultiDiceScene10NopHandlerEv kind:function(arm,size=0x4) addr:0x020d797c
+_ZN14MultiDiceScene15StartNopHandlerEv kind:function(arm,size=0x1c) addr:0x020d7980
+_ZN14MultiDiceScene31AdvancePayoutAndSendDiceOffLeftEv kind:function(arm,size=0xac) addr:0x020d799c
+_ZN14MultiDiceScene17StartPayoutTimersEv kind:function(arm,size=0x38) addr:0x020d7a48
+_ZN14MultiDiceScene27AdvanceTimerThenStartPayoutEv kind:function(arm,size=0x3d0) addr:0x020d7a80
+_ZN14MultiDiceScene22StartRepeatKindEntriesEv kind:function(arm,size=0xd8) addr:0x020d7e50
+_ZN14MultiDiceScene18AdvanceRevealTimerEv kind:function(arm,size=0x34) addr:0x020d7f28
+_ZN14MultiDiceScene27StartRevealOtherPlayersDiceEv kind:function(arm,size=0x88) addr:0x020d7f5c
+_ZN14MultiDiceScene25AdvanceUntilDiceAtColumnsEv kind:function(arm,size=0x5c) addr:0x020d7fe4
+_ZN14MultiDiceScene22StartSortDiceByRepeatsEv kind:function(arm,size=0x88) addr:0x020d8040
+_ZN14MultiDiceScene32AdvanceGroupsAtTargetsBeforeSortEv kind:function(arm,size=0x40) addr:0x020d80c8
+_ZN14MultiDiceScene33CountRoundAndStartGroupsAtTargetsEv kind:function(arm,size=0x2c) addr:0x020d8108
+_ZN14MultiDiceScene35AdvanceGroupsAtTargetsAfterConfirmsEv kind:function(arm,size=0x74) addr:0x020d8134
+_ZN14MultiDiceScene33StartGroupsAtTargetsAfterConfirmsEv kind:function(arm,size=0x3c) addr:0x020d81a8
+_ZN14MultiDiceScene18AdvanceDiceRerollsEv kind:function(arm,size=0xc0) addr:0x020d81e4
+_ZN14MultiDiceScene16StartDiceRerollsEv kind:function(arm,size=0x1c) addr:0x020d82a4
+_ZN14MultiDiceScene32AdvanceConfirmTouchByPlayerOrderEv kind:function(arm,size=0x158) addr:0x020d82c0
+_ZN14MultiDiceScene17StartPlayerBannerEv kind:function(arm,size=0xec) addr:0x020d8418
+_ZN14MultiDiceScene18AdvanceDiceArrivalEv kind:function(arm,size=0x118) addr:0x020d8504
+_ZN14MultiDiceScene16StartDiceArrivalEv kind:function(arm,size=0xb8) addr:0x020d861c
+_ZN14MultiDiceScene23AdvanceFirstPlayerCycleEv kind:function(arm,size=0x64) addr:0x020d86d4
+_ZN14MultiDiceScene21StartFirstPlayerCycleEv kind:function(arm,size=0x68) addr:0x020d8738
 _Z29LoadKonomamaIconsToSubObjVramv kind:function(arm,size=0x50) addr:0x020d87a0
 _Z27LoadChangeIconsToSubObjVramv kind:function(arm,size=0x50) addr:0x020d87f0
-_ZN18UnkStruct_020d900034IsConfirmHandlerAndGroupsAtTargetsEv kind:function(arm,size=0x90) addr:0x020d8840
-_ZN18UnkStruct_020d900016AdvanceOnExecuteEv kind:function(arm,size=0xac) addr:0x020d88d0
-_ZN18UnkStruct_020d900022NotifyDealCycleReachedEv kind:function(arm,size=0x4) addr:0x020d897c
-_ZN18UnkStruct_020d900019TryAllowSceneFinishEi kind:function(arm,size=0xb0) addr:0x020d8980
-_ZN18UnkStruct_020d900022DoesAnotherRoundRemainEv kind:function(arm,size=0x78) addr:0x020d8a30
-_ZN18UnkStruct_020d900017ResetForStartCodeEi kind:function(arm,size=0x254) addr:0x020d8aa8
-_ZN18UnkStruct_020d900015TryInitOnCreateEv kind:function(arm,size=0x304) addr:0x020d8cfc
-_Z19func_ov129_020d9000v kind:function(arm,size=0x124) addr:0x020d9000
+_ZN14MultiDiceScene34IsConfirmHandlerAndGroupsAtTargetsEv kind:function(arm,size=0x90) addr:0x020d8840
+_ZN14MultiDiceScene16AdvanceOnExecuteEv kind:function(arm,size=0xac) addr:0x020d88d0
+_ZN14MultiDiceScene22NotifyDealCycleReachedEv kind:function(arm,size=0x4) addr:0x020d897c
+_ZN14MultiDiceScene19TryAllowSceneFinishEi kind:function(arm,size=0xb0) addr:0x020d8980
+_ZN14MultiDiceScene22DoesAnotherRoundRemainEv kind:function(arm,size=0x78) addr:0x020d8a30
+_ZN14MultiDiceScene17ResetForStartCodeEi kind:function(arm,size=0x254) addr:0x020d8aa8
+_ZN14MultiDiceScene15TryInitOnCreateEv kind:function(arm,size=0x304) addr:0x020d8cfc
+_Z20CreateMultiDiceScenev kind:function(arm,size=0x124) addr:0x020d9000
 _ZN8MultiDieC1Ev kind:function(arm,size=0x28) addr:0x020d9124
-_ZN18UnkStruct_020bbea0C1Ev kind:function(arm,size=0x30) addr:0x020d914c
+_ZN9LiveTokenC1Ev kind:function(arm,size=0x30) addr:0x020d914c
 _ZN18UnkStruct_020d917cD1Ev kind:function(arm,size=0xc8) addr:0x020d917c weak
 _ZN18UnkStruct_020d917cD0Ev kind:function(arm,size=0xd0) addr:0x020d9244 weak
-_ZN18UnkStruct_020d9314D1Ev kind:function(arm,size=0x2c) addr:0x020d9314
-_ZN18UnkStruct_020d977cD1Ev kind:function(arm,size=0x3c) addr:0x020d9340
-_Z26AdvanceAllOffsetsToTargetsP18UnkStruct_020d977c kind:function(arm,size=0x5c) addr:0x020d937c
-_ZN18UnkStruct_020d977c20StartOffsetMoveToPosEP11PlaneVector kind:function(arm,size=0xa4) addr:0x020d93d8
-_Z27AdvanceTallyPayoutAndIsDoneP18UnkStruct_020d977cPsS1_ kind:function(arm,size=0x1d0) addr:0x020d947c
-_ZN18UnkStruct_020d977c15GiveUpWithTallyEi kind:function(arm,size=0xc) addr:0x020d964c
-_ZN18UnkStruct_020d977c12GetMarkerPosEv kind:function(arm,size=0x18) addr:0x020d9658
-_ZN18UnkStruct_020d977c11GetTallyPosEv kind:function(arm,size=0x18) addr:0x020d9670
-_ZN18UnkStruct_020d977c11GetTouchPosEv kind:function(arm,size=0x30) addr:0x020d9688
-_ZN18UnkStruct_020d977c12GetAmountPosEv kind:function(arm,size=0x18) addr:0x020d96b8
-_ZN18UnkStruct_020d977c23InitForPlayerWithAmountEii kind:function(arm,size=0xac) addr:0x020d96d0
-_ZN18UnkStruct_020d977cC1Ev kind:function(arm,size=0x3c) addr:0x020d977c
-_ZN18UnkStruct_020d931416StartMoveOffLeftEv kind:function(arm,size=0x48) addr:0x020d97b8
+_ZN10PlayerCardD1Ev kind:function(arm,size=0x2c) addr:0x020d9314
+_ZN18TallyPayoutCounterD1Ev kind:function(arm,size=0x3c) addr:0x020d9340
+_Z26AdvanceAllOffsetsToTargetsP18TallyPayoutCounter kind:function(arm,size=0x5c) addr:0x020d937c
+_ZN18TallyPayoutCounter20StartOffsetMoveToPosEP11PlaneVector kind:function(arm,size=0xa4) addr:0x020d93d8
+_Z27AdvanceTallyPayoutAndIsDoneP18TallyPayoutCounterPsS1_ kind:function(arm,size=0x1d0) addr:0x020d947c
+_ZN18TallyPayoutCounter15GiveUpWithTallyEi kind:function(arm,size=0xc) addr:0x020d964c
+_ZN18TallyPayoutCounter12GetMarkerPosEv kind:function(arm,size=0x18) addr:0x020d9658
+_ZN18TallyPayoutCounter11GetTallyPosEv kind:function(arm,size=0x18) addr:0x020d9670
+_ZN18TallyPayoutCounter11GetTouchPosEv kind:function(arm,size=0x30) addr:0x020d9688
+_ZN18TallyPayoutCounter12GetAmountPosEv kind:function(arm,size=0x18) addr:0x020d96b8
+_ZN18TallyPayoutCounter23InitForPlayerWithAmountEii kind:function(arm,size=0xac) addr:0x020d96d0
+_ZN18TallyPayoutCounterC1Ev kind:function(arm,size=0x3c) addr:0x020d977c
+_ZN10PlayerCard16StartMoveOffLeftEv kind:function(arm,size=0x48) addr:0x020d97b8
 _ZN18UnkStruct_020d917c20DrawOtherPlayerEntryEv kind:function(arm,size=0xf0) addr:0x020d9800
-_ZN18UnkStruct_020d931419GetOffscreenTopPosYEv kind:function(arm,size=0xc) addr:0x020d98f0
-_ZN18UnkStruct_020d931412DrawAtOffsetEP11PlaneVector kind:function(arm,size=0x108) addr:0x020d98fc
-_ZN18UnkStruct_020d931414AdvanceByStateEv kind:function(arm,size=0x1e8) addr:0x020d9a04
-_ZN18UnkStruct_020d931421ResetWithNewDeckIndexEv kind:function(arm,size=0x108) addr:0x020d9bec
-_ZN18UnkStruct_020d931429InitWithHomePosAndPlayerIndexEP11PlaneVectori kind:function(arm,size=0x110) addr:0x020d9cf4
+_ZN10PlayerCard19GetOffscreenTopPosYEv kind:function(arm,size=0xc) addr:0x020d98f0
+_ZN10PlayerCard12DrawAtOffsetEP11PlaneVector kind:function(arm,size=0x108) addr:0x020d98fc
+_ZN10PlayerCard14AdvanceByStateEv kind:function(arm,size=0x1e8) addr:0x020d9a04
+_ZN10PlayerCard21ResetWithNewDeckIndexEv kind:function(arm,size=0x108) addr:0x020d9bec
+_ZN10PlayerCard29InitWithHomePosAndPlayerIndexEP11PlaneVectori kind:function(arm,size=0x110) addr:0x020d9cf4
 _Z13TakeDeckIndexv kind:function(arm,size=0x164) addr:0x020d9e04
 _Z14ResetDeckMasksi kind:function(arm,size=0x8c) addr:0x020d9f68
 _ZN18UnkStruct_020d917c7ReleaseEv kind:function(arm,size=0x8) addr:0x020d9ff4
@@ -751,7 +751,7 @@ _ZN18UnkStruct_020d917c22DoesAnotherRoundRemainEv kind:function(arm,size=0x80) a
 _ZN18UnkStruct_020d917c17ResetForStartCodeEi kind:function(arm,size=0x288) addr:0x020db56c
 _ZN18UnkStruct_020d917c15TryInitOnCreateEv kind:function(arm,size=0x33c) addr:0x020db7f4
 _Z19func_ov129_020dbb30v kind:function(arm,size=0x118) addr:0x020dbb30
-_ZN18UnkStruct_020d9314C1Ev kind:function(arm,size=0x2c) addr:0x020dbc48
+_ZN10PlayerCardC1Ev kind:function(arm,size=0x2c) addr:0x020dbc48
 _ZN17MultiDropBinSceneD1Ev kind:function(arm,size=0x2c) addr:0x020dbc74 weak
 _ZN17MultiDropBinSceneD0Ev kind:function(arm,size=0x34) addr:0x020dbca0 weak
 _ZN17MultiDropBinScene32AdvanceTimerAndAlternatingOffsetEv kind:function(arm,size=0x74) addr:0x020dbcd4
@@ -898,8 +898,8 @@ _ZN10MultiChain15InitForMoveKindEii kind:function(arm,size=0xf8) addr:0x020e3164
 _ZN15MultiChainScene7ReleaseEv kind:function(arm,size=0x8) addr:0x020e325c
 _ZN15MultiChainScene10DrawObjectEv kind:function(arm,size=0x248) addr:0x020e3264
 _ZN15MultiChainScene16AdvanceOnExecuteEv kind:function(arm,size=0xe0) addr:0x020e34ac
-_ZN15MultiChainScene19func_ov129_020e358cEv kind:function(arm,size=0x4) addr:0x020e358c
-_ZN15MultiChainScene19func_ov129_020e3590Ev kind:function(arm,size=0x1c) addr:0x020e3590
+_ZN15MultiChainScene25NopTargetUntouchedHandlerEv kind:function(arm,size=0x4) addr:0x020e358c
+_ZN15MultiChainScene30EnterNopTargetUntouchedHandlerEv kind:function(arm,size=0x1c) addr:0x020e3590
 _ZN15MultiChainScene10NopHandlerEv kind:function(arm,size=0x4) addr:0x020e35ac
 _ZN15MultiChainScene15EnterNopHandlerEv kind:function(arm,size=0x1c) addr:0x020e35b0
 _ZN15MultiChainScene29AdvanceRevealThenEnterByTouchEv kind:function(arm,size=0xd8) addr:0x020e35cc
@@ -912,7 +912,7 @@ _ZN15MultiChainScene19InitChainsAndTargetEv kind:function(arm,size=0x194) addr:0
 _ZN15MultiChainScene17ResetForStartCodeEi kind:function(arm,size=0x48) addr:0x020e3c84
 _ZN15MultiChainScene15TryInitOnCreateEv kind:function(arm,size=0x220) addr:0x020e3ccc
 _ZN15MultiChainScene17LoadMainAndSubBg3Ev kind:function(arm,size=0x178) addr:0x020e3eec
-_Z19func_ov129_020e4064v kind:function(arm,size=0xc4) addr:0x020e4064
+_Z21CreateMultiChainScenev kind:function(arm,size=0xc4) addr:0x020e4064
 _ZN18CounterRemoveTokenC1Ev kind:function(arm,size=0x38) addr:0x020e4128
 _ZN15CounterAddTokenC1Ev kind:function(arm,size=0x38) addr:0x020e4160
 _ZN10MultiChainC1Ev kind:function(arm,size=0x3c) addr:0x020e4198
@@ -953,7 +953,7 @@ _ZN18UnkStruct_020e5864D1Ev kind:function(arm,size=0x38) addr:0x020e5864
 _ZN18UnkStruct_020e589cD1Ev kind:function(arm,size=0x38) addr:0x020e589c
 _ZN18UnkStruct_020e58d4D1Ev kind:function(arm,size=0x3c) addr:0x020e58d4
 _ZN8LivePool19func_ov129_020e5910EP11PlaneVectorss kind:function(arm,size=0x44) addr:0x020e5910
-_ZN18UnkStruct_020e595415StartFromRecordEP12Unk020bbb7cA kind:function(arm,size=0x50) addr:0x020e5954
+_ZN18UnkStruct_020e595415StartFromRecordEP19LiveItemStartRecord kind:function(arm,size=0x50) addr:0x020e5954
 _Z30StartFallOutCounterRemoveTokenR11PlaneVectors kind:function(arm,size=0x58) addr:0x020e59a4
 _Z30StartContactCounterRemoveTokenR11PlaneVectors kind:function(arm,size=0x5c) addr:0x020e59fc
 _Z27StartContactCounterAddTokenR11PlaneVectors kind:function(arm,size=0x5c) addr:0x020e5a58
@@ -1490,47 +1490,47 @@ _ZN9BoardCell24AdvanceMoveAndKindSwitchEv kind:function(arm,size=0x168) addr:0x0
 _ZN9BoardCell18SetupAtPosWithKindEP11PlaneVectori kind:function(arm,size=0x78) addr:0x021002a0
 _Z19func_ov129_02100318v kind:function(arm,size=0x178) addr:0x02100318
 _ZN9BoardCellC1Ev kind:function(arm,size=0x28) addr:0x02100490
-_ZN18UnkStruct_02100d04D1Ev kind:function(arm,size=0x68) addr:0x021004b8 weak
-_ZN18UnkStruct_02100d04D0Ev kind:function(arm,size=0x70) addr:0x02100520 weak
+_ZN23MultiDraggableCardSceneD1Ev kind:function(arm,size=0x68) addr:0x021004b8 weak
+_ZN23MultiDraggableCardSceneD0Ev kind:function(arm,size=0x70) addr:0x02100520 weak
 _ZN13DraggableCardD1Ev kind:function(arm,size=0x48) addr:0x02100590
-_ZN18UnkStruct_02100d0421IsAnyHandCardPlayableEv kind:function(arm,size=0xe0) addr:0x021005d8
-_ZN18UnkStruct_02100d0424IsPlayerHandCardPlayableEi kind:function(arm,size=0xc0) addr:0x021006b8
-_ZN18UnkStruct_02100d0412IsOutOfCardsEi kind:function(arm,size=0x60) addr:0x02100778
-_ZN18UnkStruct_02100d0412ShuffleCardsEPP13DraggableCardi kind:function(arm,size=0x60) addr:0x021007d8
-_ZN18UnkStruct_02100d0414IsRankAdjacentEP13DraggableCardS1_ kind:function(arm,size=0x70) addr:0x02100838
-_ZN18UnkStruct_02100d0414CountHandCardsEi kind:function(arm,size=0x34) addr:0x021008a8
-_ZN18UnkStruct_02100d0414CountDeckCardsEi kind:function(arm,size=0x38) addr:0x021008dc
+_ZN23MultiDraggableCardScene21IsAnyHandCardPlayableEv kind:function(arm,size=0xe0) addr:0x021005d8
+_ZN23MultiDraggableCardScene24IsPlayerHandCardPlayableEi kind:function(arm,size=0xc0) addr:0x021006b8
+_ZN23MultiDraggableCardScene12IsOutOfCardsEi kind:function(arm,size=0x60) addr:0x02100778
+_ZN23MultiDraggableCardScene12ShuffleCardsEPP13DraggableCardi kind:function(arm,size=0x60) addr:0x021007d8
+_ZN23MultiDraggableCardScene14IsRankAdjacentEP13DraggableCardS1_ kind:function(arm,size=0x70) addr:0x02100838
+_ZN23MultiDraggableCardScene14CountHandCardsEi kind:function(arm,size=0x34) addr:0x021008a8
+_ZN23MultiDraggableCardScene14CountDeckCardsEi kind:function(arm,size=0x38) addr:0x021008dc
 _Z20ComputeCenterPilePosi kind:function(arm,size=0x94) addr:0x02100914
 _Z22ComputeHandSlotDrawPosii kind:function(arm,size=0xd0) addr:0x021009a8
 _Z18ComputeHandSlotPosii kind:function(arm,size=0x2c) addr:0x02100a78
 _Z14ComputeDeckPosi kind:function(arm,size=0xac) addr:0x02100aa4
-_ZN18UnkStruct_02100d0410NopHandlerEv kind:function(arm,size=0x4) addr:0x02100b50
-_ZN18UnkStruct_02100d0421StartFinalRankMessageEv kind:function(arm,size=0xb8) addr:0x02100b54
-_ZN18UnkStruct_02100d0423AdvanceUntilRankingDoneEv kind:function(arm,size=0x28) addr:0x02100c0c
-_ZN18UnkStruct_02100d0427StartRankingAndClearEntriesEv kind:function(arm,size=0x60) addr:0x02100c34
-_ZN18UnkStruct_02100d0431AdvanceEndTimerThenStartRankingEv kind:function(arm,size=0x34) addr:0x02100c94
-_ZN18UnkStruct_02100d0413StartEndTimerEv kind:function(arm,size=0x3c) addr:0x02100cc8
-_ZN18UnkStruct_02100d0427AdvanceCardDragsAndFinishesEv kind:function(arm,size=0x888) addr:0x02100d04
-_ZN18UnkStruct_02100d0414StartCardDragsEv kind:function(arm,size=0x4c) addr:0x0210158c
-_ZN18UnkStruct_02100d0432AdvanceRevealCountdownThenRevealEv kind:function(arm,size=0x240) addr:0x021015d8
-_ZN18UnkStruct_02100d0420StartRevealCountdownEv kind:function(arm,size=0x30) addr:0x02101818
-_ZN18UnkStruct_02100d0428AdvanceUntilRevealCardsReadyEv kind:function(arm,size=0x22c) addr:0x02101848
-_ZN18UnkStruct_02100d0416SetupRevealCardsEv kind:function(arm,size=0x2a8) addr:0x02101a74
-_ZN18UnkStruct_02100d0430AdvanceIntroDecksThenDealHandsEv kind:function(arm,size=0x298) addr:0x02101d1c
-_ZN18UnkStruct_02100d0415StartIntroDecksEv kind:function(arm,size=0x2c) addr:0x02101fb4
-_ZN18UnkStruct_02100d0411PopDeckCardEi kind:function(arm,size=0x68) addr:0x02101fe0
-_ZN18UnkStruct_02100d047ReleaseEv kind:function(arm,size=0x8) addr:0x02102048
-_ZN18UnkStruct_02100d0421DrawPlayableCardHintsEv kind:function(arm,size=0x184) addr:0x02102050
-_ZN18UnkStruct_02100d0429DrawEntriesCardsAndDeckCountsEv kind:function(arm,size=0x1b0) addr:0x021021d4
-_ZN18UnkStruct_02100d0419DrawRevealCountdownEv kind:function(arm,size=0xa4) addr:0x02102384
-_ZN18UnkStruct_02100d0410DrawObjectEv kind:function(arm,size=0x50) addr:0x02102428
-_ZN18UnkStruct_02100d0412AdvanceCardsEv kind:function(arm,size=0xb4) addr:0x02102478
-_ZN18UnkStruct_02100d0416AdvanceOnExecuteEv kind:function(arm,size=0x74) addr:0x0210252c
-_ZN18UnkStruct_02100d0422NotifyDealCycleReachedEv kind:function(arm,size=0x4) addr:0x021025a0
-_ZN18UnkStruct_02100d0419TryAllowSceneFinishEi kind:function(arm,size=0x8) addr:0x021025a4
-_ZN18UnkStruct_02100d0418SetupShuffledDecksEv kind:function(arm,size=0x1d4) addr:0x021025ac
-_ZN18UnkStruct_02100d0417ResetForStartCodeEi kind:function(arm,size=0x118) addr:0x02102780
-_ZN18UnkStruct_02100d0415TryInitOnCreateEv kind:function(arm,size=0x1b0) addr:0x02102898
+_ZN23MultiDraggableCardScene10NopHandlerEv kind:function(arm,size=0x4) addr:0x02100b50
+_ZN23MultiDraggableCardScene21StartFinalRankMessageEv kind:function(arm,size=0xb8) addr:0x02100b54
+_ZN23MultiDraggableCardScene23AdvanceUntilRankingDoneEv kind:function(arm,size=0x28) addr:0x02100c0c
+_ZN23MultiDraggableCardScene27StartRankingAndClearEntriesEv kind:function(arm,size=0x60) addr:0x02100c34
+_ZN23MultiDraggableCardScene31AdvanceEndTimerThenStartRankingEv kind:function(arm,size=0x34) addr:0x02100c94
+_ZN23MultiDraggableCardScene13StartEndTimerEv kind:function(arm,size=0x3c) addr:0x02100cc8
+_ZN23MultiDraggableCardScene27AdvanceCardDragsAndFinishesEv kind:function(arm,size=0x888) addr:0x02100d04
+_ZN23MultiDraggableCardScene14StartCardDragsEv kind:function(arm,size=0x4c) addr:0x0210158c
+_ZN23MultiDraggableCardScene32AdvanceRevealCountdownThenRevealEv kind:function(arm,size=0x240) addr:0x021015d8
+_ZN23MultiDraggableCardScene20StartRevealCountdownEv kind:function(arm,size=0x30) addr:0x02101818
+_ZN23MultiDraggableCardScene28AdvanceUntilRevealCardsReadyEv kind:function(arm,size=0x22c) addr:0x02101848
+_ZN23MultiDraggableCardScene16SetupRevealCardsEv kind:function(arm,size=0x2a8) addr:0x02101a74
+_ZN23MultiDraggableCardScene30AdvanceIntroDecksThenDealHandsEv kind:function(arm,size=0x298) addr:0x02101d1c
+_ZN23MultiDraggableCardScene15StartIntroDecksEv kind:function(arm,size=0x2c) addr:0x02101fb4
+_ZN23MultiDraggableCardScene11PopDeckCardEi kind:function(arm,size=0x68) addr:0x02101fe0
+_ZN23MultiDraggableCardScene7ReleaseEv kind:function(arm,size=0x8) addr:0x02102048
+_ZN23MultiDraggableCardScene21DrawPlayableCardHintsEv kind:function(arm,size=0x184) addr:0x02102050
+_ZN23MultiDraggableCardScene29DrawEntriesCardsAndDeckCountsEv kind:function(arm,size=0x1b0) addr:0x021021d4
+_ZN23MultiDraggableCardScene19DrawRevealCountdownEv kind:function(arm,size=0xa4) addr:0x02102384
+_ZN23MultiDraggableCardScene10DrawObjectEv kind:function(arm,size=0x50) addr:0x02102428
+_ZN23MultiDraggableCardScene12AdvanceCardsEv kind:function(arm,size=0xb4) addr:0x02102478
+_ZN23MultiDraggableCardScene16AdvanceOnExecuteEv kind:function(arm,size=0x74) addr:0x0210252c
+_ZN23MultiDraggableCardScene22NotifyDealCycleReachedEv kind:function(arm,size=0x4) addr:0x021025a0
+_ZN23MultiDraggableCardScene19TryAllowSceneFinishEi kind:function(arm,size=0x8) addr:0x021025a4
+_ZN23MultiDraggableCardScene18SetupShuffledDecksEv kind:function(arm,size=0x1d4) addr:0x021025ac
+_ZN23MultiDraggableCardScene17ResetForStartCodeEi kind:function(arm,size=0x118) addr:0x02102780
+_ZN23MultiDraggableCardScene15TryInitOnCreateEv kind:function(arm,size=0x1b0) addr:0x02102898
 _ZN13DraggableCard26StartDrawMoveToPosInFramesEP11PlaneVectori kind:function(arm,size=0x58) addr:0x02102a48
 _ZN13DraggableCard16AdvanceAfterMoveEv kind:function(arm,size=0x128) addr:0x02102aa0
 _ZN13DraggableCard15ResetAfterSetupEv kind:function(arm,size=0x74) addr:0x02102bc8
@@ -1620,7 +1620,7 @@ _ZN10ScoreToken12DrawLiveItemEv kind:function(arm,size=0xc0) addr:0x02109074
 _ZN10ScoreToken14UpdateLiveItemEv kind:function(arm,size=0x48) addr:0x02109134
 _ZN10ScoreToken20StartAtPosWithAmountEP11PlaneVectorss kind:function(arm,size=0x5c) addr:0x0210917c
 _ZN8LivePool19func_ov129_021091d8EP11PlaneVectorss kind:function(arm,size=0x44) addr:0x021091d8
-_ZN18UnkStruct_0210921c15StartFromRecordEP12Unk020bbb7cA kind:function(arm,size=0x50) addr:0x0210921c
+_ZN18UnkStruct_0210921c15StartFromRecordEP19LiveItemStartRecord kind:function(arm,size=0x50) addr:0x0210921c
 _ZN7Thrower21ResolveSupplyContactsEv kind:function(arm,size=0x214) addr:0x0210926c
 _Z24EnterNopStateForSuppliesv kind:function(arm,size=0x48) addr:0x02109480
 _Z26EnterReadyStateForSuppliesv kind:function(arm,size=0x48) addr:0x021094c8
@@ -2124,7 +2124,7 @@ __sinit_code_02110428_ov129.cpp kind:function(arm,size=0x228) addr:0x02118114 lo
 .p__sinit_code_02110428_ov129.cpp kind:data(word) addr:0x02118380 local
 gPlayerOrder kind:data(any) addr:0x021183a0
 _ZTV9LiveScene kind:data(word[34]) addr:0x021183b0
-_ZTV18UnkStruct_020b979c kind:data(word[34]) addr:0x02118438
+_ZTV22MultiSingleCameraScene kind:data(word[34]) addr:0x02118438
 _ZTV16MultiCameraScene kind:data(word[34]) addr:0x021184c0
 gTimerKindX kind:data(any) addr:0x02118548
 gTimerKindY kind:data(any) addr:0x0211854c
@@ -2183,7 +2183,7 @@ gThirdKindY kind:data(word) addr:0x0211856c
 @2483 kind:data(any) addr:0x021186d0 local
 @2557 kind:data(any) addr:0x021186d8 local
 @2587 kind:data(word[2]) addr:0x021186e0 local
-_ZTV18UnkStruct_020bbea0 kind:data(word[6]) addr:0x021186e8
+_ZTV9LiveToken kind:data(word[6]) addr:0x021186e8
 _ZTV13PlayerCounter kind:data(word[8]) addr:0x02118700
 _ZTV4Card kind:data(word[7]) addr:0x02118720
 gAmbientColorFirstCamera kind:data(byte[2]) addr:0x0211873c
@@ -2454,10 +2454,10 @@ _ZTV8MultiDie kind:data(word[5]) addr:0x02119808
 data_ov129_0211981c kind:data(any) addr:0x0211981c
 gMultiValueWeights kind:data(any) addr:0x02119830
 gMultiValueImageLists kind:data(any) addr:0x02119848
-_ZTV18UnkStruct_020d53f8 kind:data(any) addr:0x02119860
+_ZTV18TokenPayoutCounter kind:data(any) addr:0x02119860
 gMultiDieImageIndices kind:data(any) addr:0x02119880
-_ZTV18UnkStruct_020d9000 kind:data(any) addr:0x021198c8
-_ZTV18UnkStruct_02119958 kind:data(word[5]) addr:0x02119950 weak
+_ZTV14MultiDiceScene kind:data(any) addr:0x021198c8
+_ZTV8LiveItem kind:data(word[5]) addr:0x02119950 weak
 data_ov129_02119964 kind:data(any) addr:0x02119964
 gCurrentBannerId kind:data(any) addr:0x02119968
 @2438 kind:data(any) addr:0x0211996c local
@@ -2476,8 +2476,8 @@ gCurrentBannerId kind:data(any) addr:0x02119968
 gCounterPosXByPlayer kind:data(any) addr:0x021199d4
 data_ov129_021199e4 kind:data(any) addr:0x021199e4
 data_ov129_021199f8 kind:data(any) addr:0x021199f8
-_ZTV18UnkStruct_020d9314 kind:data(any) addr:0x02119a0c
-_ZTV18UnkStruct_020d977c kind:data(any) addr:0x02119a20
+_ZTV10PlayerCard kind:data(any) addr:0x02119a0c
+_ZTV18TallyPayoutCounter kind:data(any) addr:0x02119a20
 _ZTV18UnkStruct_020d917c kind:data(word[34]) addr:0x02119a40
 @2917 kind:data(any) addr:0x02119ac8 local
 @2887 kind:data(any) addr:0x02119ad0 local
@@ -3853,4 +3853,4 @@ gMultiIntroActorStateAdvanceFuncs kind:bss addr:0x02122668
 gMultiRoamerStateAdvanceFuncs kind:bss(size=0x40) addr:0x02122690
 gMultiPixelRowScratch kind:bss(size=0x4) addr:0x021226d0
 _ZTV13DraggableCard kind:data(any) addr:0x0211b3e0
-_ZTV18UnkStruct_02100d04 kind:data(word[34]) addr:0x0211b3fc
+_ZTV23MultiDraggableCardScene kind:data(word[34]) addr:0x0211b3fc

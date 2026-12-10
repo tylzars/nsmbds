@@ -216,7 +216,7 @@ s32 ObjBellows::Release() {
     {
         Vector offsetPos = mPos;
         offsetPos.y += 0x8000;
-        func_02022244(offsetPos);
+        CreateEmitters118To120At(offsetPos);
     }
     mUnk_484.RemoveFromList();
     return TRUE;

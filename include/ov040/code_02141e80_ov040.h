@@ -79,6 +79,6 @@ extern Unk02146734Fn gRotateToFacingFuncEntry;
 extern Unk02146734Fn gAnimationOnceFuncEntry;
 
 Process *func_ov040_02143b4c(void);
-BOOL func_ov040_02143b04(void);
+BOOL LoadKoopaJrDemoAndPeachFiles(void);
 
 extern ProcessKindRecord data_ov040_02146720;

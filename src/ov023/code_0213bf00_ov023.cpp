@@ -159,7 +159,7 @@ BOOL Sanbo::AdvanceMoveSwayAndFall(s32 a) {
             for (i = mSegmentCount - 1; i > 0; i--) {
                 if (!(mRemovedSegmentBits & (1 << i)) && !(mFallingMask & (1 << i))) {
                     partPos = ComputeVectorSum(mPos, mSegmentOffsets[i]);
-                    func_020223e4(partPos.x, partPos.y, partPos.z);
+                    KeepEmitter235At(partPos.x, partPos.y, partPos.z);
                     break;
                 }
             }

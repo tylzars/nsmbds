@@ -58,18 +58,18 @@ u16 gMultiDieImageIndices[36] = {0, 0, 0, 0, 0, 0,   1, 2, 4, 3, 0,   1,   2, 6,
                                  8, 7, 0, 1, 2, 0xa, 9, 0, 1, 2, 0xc, 0xb, 0, 1, 2, 0xe, 0xd, 0};
 s32 data_ov129_02121d98;
 const s16 gMultiAmountByRepeatKind[8] = {0, 2, 3, 4, 8, 0xa, 0x10, 0};
-KindTableRecord data_ov129_0211981c = {{func_ov129_020d9000, 0x174, 0x174}, 2, 6, data_ov129_021197f8};
+KindTableRecord data_ov129_0211981c = {{CreateMultiDiceScene, 0x174, 0x174}, 2, 6, data_ov129_021197f8};
 const Unk02115534 gPayoutStartPosYByPlayerCount = {0, -0x40, -0x80};
 
-UnkStruct_020bbea0::UnkStruct_020bbea0() {}
+LiveToken::LiveToken() {}
 
 MultiDie::MultiDie() {}
 
-Process *func_ov129_020d9000(void) {
-    return new UnkStruct_020d9000();
+Process *CreateMultiDiceScene(void) {
+    return new MultiDiceScene();
 }
 
-s32 UnkStruct_020d9000::TryInitOnCreate() {
+s32 MultiDiceScene::TryInitOnCreate() {
     SetScreenGap(16);
     LoadMainBg3();
     void *bgCharsFile = LoadFileToHeapAndStoreCache(FILE_CARD_US_D_2D_MG_BG_CARD_ROLE_NCG_BIN);
@@ -134,7 +134,7 @@ s32 UnkStruct_020d9000::TryInitOnCreate() {
     return TRUE;
 }
 
-void UnkStruct_020d9000::ResetForStartCode(s32 startCode) {
+void MultiDiceScene::ResetForStartCode(s32 startCode) {
     if (startCode == 0) {
         mShownRoundIndex++;
     }
@@ -150,7 +150,7 @@ void UnkStruct_020d9000::ResetForStartCode(s32 startCode) {
     s32 spacingY = spacingYTable.mYByPlayerCount[countIndex];
     for (s32 i = 0; i < 4; i++) {
         PlayerDice *playerDice = &mPlayerDice[i];
-        UnkStruct_020d53f8 *counter = &mPlayerCounters[i];
+        TokenPayoutCounter *counter = &mPlayerCounters[i];
         playerDice->ResetFlagsAndDice();
         counter->ResetCounterState();
         if (i == gOwnParticipantIndex) {
@@ -191,7 +191,7 @@ void UnkStruct_020d9000::ResetForStartCode(s32 startCode) {
     }
 }
 
-BOOL UnkStruct_020d9000::DoesAnotherRoundRemain() {
+BOOL MultiDiceScene::DoesAnotherRoundRemain() {
     for (s32 i = 0; i < 4; i++) {
         if ((gParticipantFlags[i] & 2) != 0) {
             if (mPlayerCounters[i].GetAmount() <= 0) {
@@ -202,11 +202,11 @@ BOOL UnkStruct_020d9000::DoesAnotherRoundRemain() {
     return mRoundIndex < mRoundCount ? TRUE : FALSE;
 }
 
-s32 UnkStruct_020d9000::TryAllowSceneFinish(s32 requestCode) {
+s32 MultiDiceScene::TryAllowSceneFinish(s32 requestCode) {
     if (IsValueBetweenInclusive(requestCode, 13, 16) != 0 || requestCode == 12) {
         return 1;
     }
-    if (mHandlerFunc == &UnkStruct_020d9000::NopHandler) {
+    if (mHandlerFunc == &MultiDiceScene::NopHandler) {
         if (DoesAnotherRoundRemain() != 0) {
             RemoveButtonsOfKind(47);
             return 1;
@@ -216,9 +216,9 @@ s32 UnkStruct_020d9000::TryAllowSceneFinish(s32 requestCode) {
     return 0;
 }
 
-void UnkStruct_020d9000::NotifyDealCycleReached() {}
+void MultiDiceScene::NotifyDealCycleReached() {}
 
-s32 UnkStruct_020d9000::AdvanceOnExecute() {
+s32 MultiDiceScene::AdvanceOnExecute() {
     mAdvanceFrames++;
     mPlayerCycle.AdvanceCycleToTargetPlayer();
     mDealer.AdvanceHandlerLightsAndPathModel();
@@ -231,20 +231,20 @@ s32 UnkStruct_020d9000::AdvanceOnExecute() {
     return 1;
 }
 
-static inline Unk020d9000Fn func_ov129_020d8134_inline() {
-    return &UnkStruct_020d9000::AdvanceGroupsAtTargetsAfterConfirms;
+static inline MultiDiceSceneFn func_ov129_020d8134_inline() {
+    return &MultiDiceScene::AdvanceGroupsAtTargetsAfterConfirms;
 }
 
-static inline Unk020d9000Fn func_ov129_020d82c0_inline() {
-    return &UnkStruct_020d9000::AdvanceConfirmTouchByPlayerOrder;
+static inline MultiDiceSceneFn func_ov129_020d82c0_inline() {
+    return &MultiDiceScene::AdvanceConfirmTouchByPlayerOrder;
 }
 
-static inline Unk020d9000Fn func_ov129_020d7f28_inline() {
-    return &UnkStruct_020d9000::AdvanceRevealTimer;
+static inline MultiDiceSceneFn func_ov129_020d7f28_inline() {
+    return &MultiDiceScene::AdvanceRevealTimer;
 }
 
-BOOL UnkStruct_020d9000::IsConfirmHandlerAndGroupsAtTargets() {
-    if (mHandlerFunc != &UnkStruct_020d9000::AdvanceConfirmTouchByPlayerOrder) {
+BOOL MultiDiceScene::IsConfirmHandlerAndGroupsAtTargets() {
+    if (mHandlerFunc != &MultiDiceScene::AdvanceConfirmTouchByPlayerOrder) {
         return FALSE;
     }
     s32 i = 0;
@@ -258,44 +258,44 @@ BOOL UnkStruct_020d9000::IsConfirmHandlerAndGroupsAtTargets() {
     return TRUE;
 }
 
-static inline Unk020d9000Fn func_ov129_020d7fe4_inline() {
-    return &UnkStruct_020d9000::AdvanceUntilDiceAtColumns;
+static inline MultiDiceSceneFn func_ov129_020d7fe4_inline() {
+    return &MultiDiceScene::AdvanceUntilDiceAtColumns;
 }
 
-static inline Unk020d9000Fn func_ov129_020d81e4_inline() {
-    return &UnkStruct_020d9000::AdvanceDiceRerolls;
+static inline MultiDiceSceneFn func_ov129_020d81e4_inline() {
+    return &MultiDiceScene::AdvanceDiceRerolls;
 }
 
-static inline Unk020d9000Fn func_ov129_020d7a80_inline() {
-    return &UnkStruct_020d9000::AdvanceTimerThenStartPayout;
+static inline MultiDiceSceneFn func_ov129_020d7a80_inline() {
+    return &MultiDiceScene::AdvanceTimerThenStartPayout;
 }
 
-static inline Unk020d9000Fn func_ov129_020d8504_inline() {
-    return &UnkStruct_020d9000::AdvanceDiceArrival;
+static inline MultiDiceSceneFn func_ov129_020d8504_inline() {
+    return &MultiDiceScene::AdvanceDiceArrival;
 }
 
-static inline Unk020d9000Fn func_ov129_020d86d4_inline() {
-    return &UnkStruct_020d9000::AdvanceFirstPlayerCycle;
+static inline MultiDiceSceneFn func_ov129_020d86d4_inline() {
+    return &MultiDiceScene::AdvanceFirstPlayerCycle;
 }
 
-static inline Unk020d9000Fn func_ov129_020d799c_inline() {
-    return &UnkStruct_020d9000::AdvancePayoutAndSendDiceOffLeft;
+static inline MultiDiceSceneFn func_ov129_020d799c_inline() {
+    return &MultiDiceScene::AdvancePayoutAndSendDiceOffLeft;
 }
 
-static inline Unk020d9000Fn func_ov129_020d74a4_inline() {
-    return &UnkStruct_020d9000::AdvanceTimerThenStartRankMessage;
+static inline MultiDiceSceneFn func_ov129_020d74a4_inline() {
+    return &MultiDiceScene::AdvanceTimerThenStartRankMessage;
 }
 
-static inline Unk020d9000Fn func_ov129_020d80c8_inline() {
-    return &UnkStruct_020d9000::AdvanceGroupsAtTargetsBeforeSort;
+static inline MultiDiceSceneFn func_ov129_020d80c8_inline() {
+    return &MultiDiceScene::AdvanceGroupsAtTargetsBeforeSort;
 }
 
-static inline Unk020d9000Fn func_ov129_020d797c_inline() {
-    return &UnkStruct_020d9000::NopHandler;
+static inline MultiDiceSceneFn func_ov129_020d797c_inline() {
+    return &MultiDiceScene::NopHandler;
 }
 
-static inline Unk020d9000Fn func_ov129_020d78a4_inline() {
-    return &UnkStruct_020d9000::AdvanceCountersToFinalPositions;
+static inline MultiDiceSceneFn func_ov129_020d78a4_inline() {
+    return &MultiDiceScene::AdvanceCountersToFinalPositions;
 }
 
 void LoadChangeIconsToSubObjVram(void) {
@@ -318,7 +318,7 @@ void LoadKonomamaIconsToSubObjVram(void) {
     }
 }
 
-void UnkStruct_020d9000::StartFirstPlayerCycle() {
+void MultiDiceScene::StartFirstPlayerCycle() {
     gMainDispcntFlags &= ~4;
     if ((gMainDispcntFlags & 8) != 0) {
         gMainDispcntFlags &= ~8;
@@ -330,7 +330,7 @@ void UnkStruct_020d9000::StartFirstPlayerCycle() {
     mHandlerFunc = func_ov129_020d86d4_inline();
 }
 
-void UnkStruct_020d9000::AdvanceFirstPlayerCycle() {
+void MultiDiceScene::AdvanceFirstPlayerCycle() {
     if (mTimer == 1) {
         mPlayerCycle.StartCycleToTargetPlayer(mFirstPlayer);
         mTimer = 0;
@@ -342,7 +342,7 @@ void UnkStruct_020d9000::AdvanceFirstPlayerCycle() {
     }
 }
 
-void UnkStruct_020d9000::StartDiceArrival() {
+void MultiDiceScene::StartDiceArrival() {
     gMainDispcntFlags &= ~4;
     if ((gMainDispcntFlags & 8) != 0) {
         gMainDispcntFlags &= ~8;
@@ -358,7 +358,7 @@ void UnkStruct_020d9000::StartDiceArrival() {
     mHandlerFunc = func_ov129_020d8504_inline();
 }
 
-void UnkStruct_020d9000::AdvanceDiceArrival() {
+void MultiDiceScene::AdvanceDiceArrival() {
     if (ApproachTargetValueHalfword(&mTimer, 0, 1) == 0) {
         if (mTimer == 1) {
             RemoveButtonsOfKind(mRoundIndex + 32);
@@ -383,7 +383,7 @@ void UnkStruct_020d9000::AdvanceDiceArrival() {
     }
 }
 
-void UnkStruct_020d9000::StartPlayerBanner() {
+void MultiDiceScene::StartPlayerBanner() {
     RemoveButtonsOfKind(47);
     s32 orderIndex = gPlayerOrderIndex;
     u8 currentPlayer = (mFirstPlayer + (orderIndex & 255)) & 3;
@@ -400,7 +400,7 @@ void UnkStruct_020d9000::StartPlayerBanner() {
     mHandlerFunc = func_ov129_020d82c0_inline();
 }
 
-void UnkStruct_020d9000::AdvanceConfirmTouchByPlayerOrder() {
+void MultiDiceScene::AdvanceConfirmTouchByPlayerOrder() {
     if (IsConfirmHandlerAndGroupsAtTargets() == 0) {
         return;
     }
@@ -443,7 +443,7 @@ void UnkStruct_020d9000::AdvanceConfirmTouchByPlayerOrder() {
     StartGroupsAtTargetsAfterConfirms();
 }
 
-void UnkStruct_020d9000::StartDiceRerolls() {
+void MultiDiceScene::StartDiceRerolls() {
     mHandlerFunc = func_ov129_020d81e4_inline();
 }
 
@@ -456,7 +456,7 @@ const u32 gChangeIconFileIds[4] = {0xcd0a, 0xcd0b, 0xcd0c, 0xcd0d};
 const u32 gKonomamaIconFileIds[4] = {0xcd0e, 0xcd0f, 0xcd10, 0xcd11};
 s32 data_ov129_021197f8[4] = {0x12, 0xe, 0xd, 0x2f};
 
-void UnkStruct_020d9000::AdvanceDiceRerolls() {
+void MultiDiceScene::AdvanceDiceRerolls() {
     u8 currentPlayer;
     s32 i = 0;
     s32 playerSlot;
@@ -476,13 +476,13 @@ void UnkStruct_020d9000::AdvanceDiceRerolls() {
     }
 }
 
-void UnkStruct_020d9000::StartGroupsAtTargetsAfterConfirms() {
+void MultiDiceScene::StartGroupsAtTargetsAfterConfirms() {
     mUnk_1f10 = 0;
     gMainDispcntFlags &= ~4;
     mHandlerFunc = func_ov129_020d8134_inline();
 }
 
-void UnkStruct_020d9000::AdvanceGroupsAtTargetsAfterConfirms() {
+void MultiDiceScene::AdvanceGroupsAtTargetsAfterConfirms() {
     s32 i = 0;
     PlayerDice *currentGroup = mPlayerDice;
     for (; i < 4; i++) {
@@ -497,12 +497,12 @@ void UnkStruct_020d9000::AdvanceGroupsAtTargetsAfterConfirms() {
     CountRoundAndStartGroupsAtTargets();
 }
 
-void UnkStruct_020d9000::CountRoundAndStartGroupsAtTargets() {
+void MultiDiceScene::CountRoundAndStartGroupsAtTargets() {
     mRoundIndex++;
     mHandlerFunc = func_ov129_020d80c8_inline();
 }
 
-void UnkStruct_020d9000::AdvanceGroupsAtTargetsBeforeSort() {
+void MultiDiceScene::AdvanceGroupsAtTargetsBeforeSort() {
     s32 i = 0;
     PlayerDice *currentGroup = mPlayerDice;
     for (; i < 4; i++) {
@@ -514,7 +514,7 @@ void UnkStruct_020d9000::AdvanceGroupsAtTargetsBeforeSort() {
     StartSortDiceByRepeats();
 }
 
-void UnkStruct_020d9000::StartSortDiceByRepeats() {
+void MultiDiceScene::StartSortDiceByRepeats() {
     BOOL isOrderChanged = FALSE;
     for (s32 i = 0; i < 4; i++) {
         if ((gParticipantFlags[i] & 2) != 0) {
@@ -529,7 +529,7 @@ void UnkStruct_020d9000::StartSortDiceByRepeats() {
     mHandlerFunc = func_ov129_020d7fe4_inline();
 }
 
-void UnkStruct_020d9000::AdvanceUntilDiceAtColumns() {
+void MultiDiceScene::AdvanceUntilDiceAtColumns() {
     for (s32 i = 0; i < 4; i++) {
         if ((gParticipantFlags[i] & 2) != 0) {
             if (mPlayerDice[i].DoesEveryDieHaveState(8) == 0) {
@@ -540,7 +540,7 @@ void UnkStruct_020d9000::AdvanceUntilDiceAtColumns() {
     StartRevealOtherPlayersDice();
 }
 
-void UnkStruct_020d9000::StartRevealOtherPlayersDice() {
+void MultiDiceScene::StartRevealOtherPlayersDice() {
     for (s32 i = 0; i < 4; i++) {
         if ((gParticipantFlags[i] & 2) != 0 && i != gOwnParticipantIndex) {
             mPlayerDice[i].StartRevealAndMoveAllToRowY();
@@ -551,14 +551,14 @@ void UnkStruct_020d9000::StartRevealOtherPlayersDice() {
     mHandlerFunc = func_ov129_020d7f28_inline();
 }
 
-void UnkStruct_020d9000::AdvanceRevealTimer() {
+void MultiDiceScene::AdvanceRevealTimer() {
     if (ApproachTargetValueHalfword(&mTimer, 0, 1) == 0) {
         return;
     }
     StartRepeatKindEntries();
 }
 
-void UnkStruct_020d9000::StartRepeatKindEntries() {
+void MultiDiceScene::StartRepeatKindEntries() {
     s32 i;
     s32 entryLeft;
     s32 entryTop;
@@ -585,7 +585,7 @@ void UnkStruct_020d9000::StartRepeatKindEntries() {
     mHandlerFunc = func_ov129_020d7a80_inline();
 }
 
-void UnkStruct_020d9000::AdvanceTimerThenStartPayout() {
+void MultiDiceScene::AdvanceTimerThenStartPayout() {
     if (ApproachTargetValueHalfword(&mTimer, 0, 1) == 0) {
         return;
     }
@@ -683,14 +683,14 @@ void UnkStruct_020d9000::AdvanceTimerThenStartPayout() {
     StartPayoutTimers();
 }
 
-void UnkStruct_020d9000::StartPayoutTimers() {
+void MultiDiceScene::StartPayoutTimers() {
     mTimer = 120;
     mPayoutStartTimer = 30;
     mPayoutTimer = 60;
     mHandlerFunc = func_ov129_020d799c_inline();
 }
 
-void UnkStruct_020d9000::AdvancePayoutAndSendDiceOffLeft() {
+void MultiDiceScene::AdvancePayoutAndSendDiceOffLeft() {
     if (ApproachTargetValueHalfword(&mTimer, 0, 1) != 0) {
         if (mPlayerCounters->AdvanceTokenPayoutAndIsDone(&mPayoutStartTimer, &mPayoutTimer) != 0) {
             StartNopHandler();
@@ -707,13 +707,13 @@ void UnkStruct_020d9000::AdvancePayoutAndSendDiceOffLeft() {
     }
 }
 
-void UnkStruct_020d9000::StartNopHandler() {
+void MultiDiceScene::StartNopHandler() {
     mHandlerFunc = func_ov129_020d797c_inline();
 }
 
-void UnkStruct_020d9000::NopHandler() {}
+void MultiDiceScene::NopHandler() {}
 
-void UnkStruct_020d9000::StartCountersToFinalPositions() {
+void MultiDiceScene::StartCountersToFinalPositions() {
     mIsRoundNumberShown = 0;
     RemoveButtonsOfKind(47);
     mBlinkingValueMask = 0;
@@ -727,14 +727,14 @@ void UnkStruct_020d9000::StartCountersToFinalPositions() {
     mHandlerFunc = func_ov129_020d78a4_inline();
 }
 
-void UnkStruct_020d9000::AdvanceCountersToFinalPositions() {
+void MultiDiceScene::AdvanceCountersToFinalPositions() {
     if (AdvanceAllCounterOffsets(mPlayerCounters) == 0) {
         return;
     }
     FlagTopAmountAndStartRankTimer();
 }
 
-void UnkStruct_020d9000::FlagTopAmountAndStartRankTimer() {
+void MultiDiceScene::FlagTopAmountAndStartRankTimer() {
     RemoveButtonsOfKind(47);
     Unk021155a4 topFlags = gInitialTopAmountFlags;
     u8 displayBits = gMainDispcntFlags;
@@ -776,7 +776,7 @@ void UnkStruct_020d9000::FlagTopAmountAndStartRankTimer() {
     mHandlerFunc = func_ov129_020d74a4_inline();
 }
 
-void UnkStruct_020d9000::AdvanceTimerThenStartRankMessage() {
+void MultiDiceScene::AdvanceTimerThenStartRankMessage() {
     if (ApproachTargetValueHalfword(&mTimer, 0, 1) == 0) {
         return;
     }
@@ -831,7 +831,7 @@ void UnkStruct_020d9000::AdvanceTimerThenStartRankMessage() {
     StartNopHandler();
 }
 
-s32 UnkStruct_020d9000::DrawObject() {
+s32 MultiDiceScene::DrawObject() {
     mPlayerCycle.DrawCurrentPlayer();
     if (mIsRoundNumberShown != 0) {
         DrawNumberPlusOneAndEntry(mShownRoundIndex, 237, 17, -1, -1);
@@ -883,7 +883,7 @@ s32 UnkStruct_020d9000::DrawObject() {
     }
 
     DrawValueColumnAndConfirmButton();
-    mTokenPool.func_ov129_020bf8f0();
+    mTokenPool.DrawLiveItems();
     for (s32 i = 0; i < 4; i++) {
         if ((gParticipantFlags[i] & 2) != 0) {
             if ((gMainDispcntFlags & 8) != 0 || mPlayerCounters[i].mLayer != 1) {
@@ -910,7 +910,7 @@ s32 UnkStruct_020d9000::DrawObject() {
     return 1;
 }
 
-s32 UnkStruct_020d9000::Release() {
+s32 MultiDiceScene::Release() {
     return 1;
 }
 
@@ -1444,7 +1444,7 @@ s32 MultiDie::GetOffscreenPosY() {
     return -393216;
 }
 
-void UnkStruct_020d9000::DrawValueColumn() {
+void MultiDiceScene::DrawValueColumn() {
     s32 columnTop = 176;
     for (s32 i = 0; i < 6; i++) {
         BOOL isBlinkValue = (mBlinkingValueMask & 1 << i) != 0;
@@ -1460,7 +1460,7 @@ void UnkStruct_020d9000::DrawValueColumn() {
     }
 }
 
-void UnkStruct_020d9000::DrawValueColumnAndConfirmButton() {
+void MultiDiceScene::DrawValueColumnAndConfirmButton() {
     DrawValueColumn();
     u8 currentPlayer = (mFirstPlayer + (gPlayerOrderIndex & 255)) & 3;
     if (currentPlayer != gOwnParticipantIndex) {
@@ -1694,9 +1694,9 @@ s32 PlayerDice::ComputeBlinkingValueMask() {
     return valueMask;
 }
 
-UnkStruct_020d53f8::UnkStruct_020d53f8() : mOffsetPos(0, 0) {}
+TokenPayoutCounter::TokenPayoutCounter() : mOffsetPos(0, 0) {}
 
-void UnkStruct_020d53f8::InitForPlayerWithAmount(s32 amount, s32 playerIndex) {
+void TokenPayoutCounter::InitForPlayerWithAmount(s32 amount, s32 playerIndex) {
     PlayerCounter::InitForPlayerWithAmount(amount, playerIndex);
     mAmountPos.mX = 32768;
     mAmountPos.mY = 655360;
@@ -1721,27 +1721,27 @@ void UnkStruct_020d53f8::InitForPlayerWithAmount(s32 amount, s32 playerIndex) {
     mTouchPos.mY = 81920;
 }
 
-PlaneVector UnkStruct_020d53f8::GetAmountPos() {
+PlaneVector TokenPayoutCounter::GetAmountPos() {
     PlaneVector anchoredAmountPos = ComputeSum(mAmountPos, &mAnchorPos->mX);
     PlaneVector amountPos = ComputeSum(anchoredAmountPos, &mOffsetPos.mX);
     return amountPos;
 }
 
-PlaneVector UnkStruct_020d53f8::GetTouchPos() {
+PlaneVector TokenPayoutCounter::GetTouchPos() {
     return PlayerCounter::GetTouchPos();
 }
 
-PlaneVector UnkStruct_020d53f8::GetTallyPos() {
+PlaneVector TokenPayoutCounter::GetTallyPos() {
     return ComputeSum(mTallyPos, &mAnchorPos->mX);
 }
 
-PlaneVector UnkStruct_020d53f8::GetMarkerPos() {
+PlaneVector TokenPayoutCounter::GetMarkerPos() {
     PlaneVector anchoredMarkerPos = ComputeSum(mMarkerPos, &mAnchorPos->mX);
     PlaneVector markerPos = ComputeSum(anchoredMarkerPos, &mOffsetPos.mX);
     return markerPos;
 }
 
-BOOL UnkStruct_020d53f8::AdvanceTokenPayoutAndIsDone(s16 *payoutStartTimer, s16 *payoutTimer) {
+BOOL TokenPayoutCounter::AdvanceTokenPayoutAndIsDone(s16 *payoutStartTimer, s16 *payoutTimer) {
     if (ApproachTargetValueHalfword(payoutTimer, 0, 1) == 0) {
         return FALSE;
     }
@@ -1756,7 +1756,7 @@ BOOL UnkStruct_020d53f8::AdvanceTokenPayoutAndIsDone(s16 *payoutStartTimer, s16 
         }
     }
     s32 i = 0;
-    UnkStruct_020d53f8 *counter = this;
+    TokenPayoutCounter *counter = this;
     for (; i < 4; i++) {
         if ((gParticipantFlags[i] & 2) != 0 && gIsWinnerByPlayer[i] != 0) {
             if (ApproachTargetPairByDistance(&counter->mOffsetPos, &winnerOffsetPos, 16384) == 0) {
@@ -1786,7 +1786,7 @@ BOOL UnkStruct_020d53f8::AdvanceTokenPayoutAndIsDone(s16 *payoutStartTimer, s16 
         for (s32 j = 0; j < 4; j++) {
             if ((gParticipantFlags[j] & 2) != 0 && gIsWinnerByPlayer[j] != 0) {
                 s32 k = 0;
-                UnkStruct_020d53f8 *loserCounter = this;
+                TokenPayoutCounter *loserCounter = this;
                 for (; k < 4; k++) {
                     if ((gParticipantFlags[k] & 2) != 0 && loserCounter->GetTally() != 0 && gIsWinnerByPlayer[k] == 0) {
                         loserCounter->RemoveFromTally(1);
@@ -1809,7 +1809,7 @@ BOOL UnkStruct_020d53f8::AdvanceTokenPayoutAndIsDone(s16 *payoutStartTimer, s16 
     return FALSE;
 }
 
-void UnkStruct_020d53f8::StartOffsetMoveToPos(PlaneVector *point) {
+void TokenPayoutCounter::StartOffsetMoveToPos(PlaneVector *point) {
     mTargetOffsetPos = ComputePairDifference(&ComputePairDifference(point, &mAnchorPos->mX), &mMarkerPos.mX);
     if (mLayer == 1) {
         mOffsetPos.mY -= (GetScreenGap() + 192) << 12;
@@ -1819,7 +1819,7 @@ void UnkStruct_020d53f8::StartOffsetMoveToPos(PlaneVector *point) {
     mSpeedPerCall = mSpeedPerCall / 32;
 }
 
-BOOL AdvanceAllCounterOffsets(UnkStruct_020d53f8 *counters) {
+BOOL AdvanceAllCounterOffsets(TokenPayoutCounter *counters) {
     BOOL areAllArrived = TRUE;
     for (s32 i = 0; i < 4; i++) {
         if ((gParticipantFlags[i] & 2) != 0) {
@@ -1833,10 +1833,10 @@ BOOL AdvanceAllCounterOffsets(UnkStruct_020d53f8 *counters) {
     return areAllArrived;
 }
 
-UnkStruct_020d53f8::~UnkStruct_020d53f8() {}
+TokenPayoutCounter::~TokenPayoutCounter() {}
 
 MultiDie::~MultiDie() {}
 
-UnkStruct_020bbea0::~UnkStruct_020bbea0() {}
+LiveToken::~LiveToken() {}
 
-inline UnkStruct_020d9000::~UnkStruct_020d9000() {}
+inline MultiDiceScene::~MultiDiceScene() {}

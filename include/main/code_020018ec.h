@@ -159,10 +159,10 @@ public:
     /* 0x8b */ u8 mUnk_8b;
 };
 
-class UnkStruct_0200314c {
+class BandPoint {
 public:
-    UnkStruct_0200314c();
-    ~UnkStruct_0200314c();
+    BandPoint();
+    ~BandPoint();
 
     /* 0x0 */ PlaneVector mUnk_00;
     /* 0xc */ s32 mUnk_0c;
