@@ -169,9 +169,9 @@ static inline const ChainFn &func_ov128_020d330c_inline1() {
     return &Chain::AdvanceTargetAngleToRandomPoint;
 }
 
-static inline void func_ov128_020d2ea4_inline(PlaneVector *p, const PlaneVector &t) {
-    p->mX = t.mX;
-    p->mY = t.mY;
+static inline void func_ov128_020d2ea4_inline(PlaneVector *destination, const PlaneVector &source) {
+    destination->mX = source.mX;
+    destination->mY = source.mY;
 }
 
 static inline void func_ov128_020d1844_inline(PlaneVector *a, const PlaneVector &b) {
@@ -181,14 +181,14 @@ static inline void func_ov128_020d1844_inline(PlaneVector *a, const PlaneVector 
 
 s32 ChainScene::TryInitOnCreate() {
     LoadMainAndSubBg3();
-    u8 *v1 = (u8 *) LoadFileToHeapAndStoreCache(FILE_HANASAGASE_D_2D_MG_HANA_SAGASE_NCG_BIN);
-    void *v2 = LoadFileToHeapAndStoreCache(FILE_HANASAGASE_D_2D_MG_HANA_SAGASE_NCL_BIN);
-    UncompressToHalfwords(v1, OBJ_VRAM_PTR);
-    UncompressToHalfwords(v1, SUB_OBJ_VRAM_PTR);
-    GXS_LoadOBJPltt(v2, 0, 192);
-    GX_LoadOBJPltt(v2, 0, 192);
-    FreeBlockIfNotNull(v1);
-    FreeBlockIfNotNull(v2);
+    u8 *objNcgData = (u8 *) LoadFileToHeapAndStoreCache(FILE_HANASAGASE_D_2D_MG_HANA_SAGASE_NCG_BIN);
+    void *objNclData = LoadFileToHeapAndStoreCache(FILE_HANASAGASE_D_2D_MG_HANA_SAGASE_NCL_BIN);
+    UncompressToHalfwords(objNcgData, OBJ_VRAM_PTR);
+    UncompressToHalfwords(objNcgData, SUB_OBJ_VRAM_PTR);
+    GXS_LoadOBJPltt(objNclData, 0, 192);
+    GX_LoadOBJPltt(objNclData, 0, 192);
+    FreeBlockIfNotNull(objNcgData);
+    FreeBlockIfNotNull(objNclData);
     mTargetAmount = gInitialTargetAmount;
     mShownAmount = mTargetAmount;
     SetScreenGap(32);
@@ -208,13 +208,13 @@ s32 ChainScene::TryInitOnCreate() {
     return 1;
 }
 
-void ChainScene::ResetForStartCode(s32 a) {
-    if (a == 1) {
+void ChainScene::ResetForStartCode(s32 startCode) {
+    if (startCode == 1) {
         mRoundIndex++;
         if ((u32) mRoundIndex > 9998) {
             mRoundIndex = 9998;
         }
-    } else if (a == 18) {
+    } else if (startCode == 18) {
         mRoundIndex = 0;
         if ((u32) mRoundIndex > 9998) {
             mRoundIndex = 9998;
@@ -225,9 +225,9 @@ void ChainScene::ResetForStartCode(s32 a) {
         SetLatestValueAndBeatBestIfLive(mTallyCount);
         mSecondsRemaining = 20;
     } else {
-        s32 b = mRoundIndex;
+        s32 roundIndex = mRoundIndex;
         if (gLiveObject != NULL) {
-            gLiveObject->mTallyCount = b;
+            gLiveObject->mTallyCount = roundIndex;
         }
         mSecondsRemaining = 20;
     }
@@ -238,14 +238,14 @@ void ChainScene::ResetForStartCode(s32 a) {
 
 void ChainScene::InitChainsAndTarget() {
     s32 a = mRoundIndex;
-    s32 b;
+    s32 randomValue;
     if (a < 10) {
         gMoveKind = gMoveKindByLatestValue[a];
         gChainCount = gChainCountByLatestValue[a];
     } else {
-        s32 v = ComputeRandomMoveKind();
-        gMoveKind = v;
-        if (v == MOVE_KIND_THREE_COLUMN_GRID) {
+        s32 moveKind = ComputeRandomMoveKind();
+        gMoveKind = moveKind;
+        if (moveKind == MOVE_KIND_THREE_COLUMN_GRID) {
             gChainCount = 15;
         } else {
             gChainCount = (AdvanceRandomAndSetCallerShifted() * 3 >> 12) + 3;
@@ -257,18 +257,18 @@ void ChainScene::InitChainsAndTarget() {
         RefreshSharedAppearanceIndices(3);
     }
     s32 i;
-    Chain *p;
+    Chain *chain;
     i = 0;
-    p = mChains;
+    chain = mChains;
     if (i < (a = gChainCount)) {
-        p = mChains;
+        chain = mChains;
         do {
-            p->InitForMoveKind(i, mRoundIndex);
-            i++, p++;
+            chain->InitForMoveKind(i, mRoundIndex);
+            i++, chain++;
         } while (i < (a = gChainCount));
     }
-    b = AdvanceRandomAndSetCallerShifted();
-    a = (s32) b * a >> 12;
+    randomValue = AdvanceRandomAndSetCallerShifted();
+    a = (s32) randomValue * a >> 12;
     mTargetChain = &mChains[a];
     mTargetChain->mIsSilent = 0;
     mStartTimer = 60;
@@ -297,17 +297,17 @@ void ChainScene::EnterTouch() {
 }
 
 void ChainScene::AdvanceTouchOrCountdown() {
-    s32 a = 0;
-    u8 b = gTouchRecordIndex;
-    if (gTouchRecords[b].mDown != 0) {
-        if (gTouchRecords[b].mDownChanged != 0) {
-            a = 1;
+    s32 isNewlyDown = 0;
+    u8 touchRecordIndex = gTouchRecordIndex;
+    if (gTouchRecords[touchRecordIndex].mDown != 0) {
+        if (gTouchRecords[touchRecordIndex].mDownChanged != 0) {
+            isNewlyDown = 1;
         }
     }
-    if (a != 0) {
-        PlaneVector p(gTouchRecords[b].mX << 12, gTouchRecords[b].mY << 12);
-        PlaneVector q = mTargetChain->mSegmentPos[0];
-        if (mTargetChain->IsTouchable() && mTargetChain->IsAnySegmentNearPoint(&p)) {
+    if (isNewlyDown != 0) {
+        PlaneVector touchPoint(gTouchRecords[touchRecordIndex].mX << 12, gTouchRecords[touchRecordIndex].mY << 12);
+        PlaneVector firstSegmentPos = mTargetChain->mSegmentPos[0];
+        if (mTargetChain->IsTouchable() && mTargetChain->IsAnySegmentNearPoint(&touchPoint)) {
             mIsTargetTouched = 1;
             StartSound(NCS_SE_SYS_CORRECT_CHIME);
             if (mTargetChain->mHandlerFunc == func_ov128_020d3734_inline1()) {
@@ -316,47 +316,47 @@ void ChainScene::AdvanceTouchOrCountdown() {
                 StartSound2(NCS_SE_MGS_HNIKORI);
             }
             if (gMoveKind == MOVE_KIND_AT_ALTERNATING_SIDE) {
-                q.mX -= 163840;
+                firstSegmentPos.mX -= 163840;
             }
-            StartRiseMarker(q.mX, q.mY);
+            StartRiseMarker(firstSegmentPos.mX, firstSegmentPos.mY);
             EnterReveal();
             return;
         }
-        s32 c = -1;
-        Chain *d;
+        s32 touchedChainIndex = -1;
+        Chain *touchedChain;
         for (s32 i = 0; i < gChainCount; i++) {
-            if (mChains[i].IsTouchable() && mChains[i].IsAnySegmentNearPoint(&p)) {
-                c = i;
+            if (mChains[i].IsTouchable() && mChains[i].IsAnySegmentNearPoint(&touchPoint)) {
+                touchedChainIndex = i;
                 break;
             }
         }
 
-        if (c != -1) {
-            d = &mChains[c];
-            if (mChains[c].mHandlerFunc == func_ov128_020d3734_inline2()) {
+        if (touchedChainIndex != -1) {
+            touchedChain = &mChains[touchedChainIndex];
+            if (mChains[touchedChainIndex].mHandlerFunc == func_ov128_020d3734_inline2()) {
                 StartSound2(NCS_SE_MGS_HMEZAME);
             } else {
                 StartSound2(NCS_SE_MGS_HDAMAGE);
             }
             for (s32 i = 0; i < gChainCount; i++) {
-                Chain *e = &mChains[i];
-                PlaneVector *u = &e->mSegmentPos[0];
-                q = *u;
-                e->StartReactionOrHeadBlink(q.ComputeDistanceTo(&p.mX));
+                Chain *chainToReact = &mChains[i];
+                PlaneVector *chainFirstSegment = &chainToReact->mSegmentPos[0];
+                firstSegmentPos = *chainFirstSegment;
+                chainToReact->StartReactionOrHeadBlink(firstSegmentPos.ComputeDistanceTo(&touchPoint.mX));
             }
 
             StartSound(NCS_SE_SYS_BUZZER);
-            PlaneVector *w = &d->mSegmentPos[0];
-            PlaneVector r = *w;
+            PlaneVector *touchedFirstSegment = &touchedChain->mSegmentPos[0];
+            PlaneVector dropPos = *touchedFirstSegment;
             if (gMoveKind == MOVE_KIND_AT_ALTERNATING_SIDE) {
-                r.mX -= 163840;
+                dropPos.mX -= 163840;
             }
-            AddDropMarker(r.mX, r.mY);
-            s32 e = mSecondsRemaining - 10;
-            if (e < 0) {
-                e = 0;
+            AddDropMarker(dropPos.mX, dropPos.mY);
+            s32 newSecondsRemaining = mSecondsRemaining - 10;
+            if (newSecondsRemaining < 0) {
+                newSecondsRemaining = 0;
             }
-            mSecondsRemaining = e;
+            mSecondsRemaining = newSecondsRemaining;
         }
     }
     if (!ApproachTargetValue(&mSecondTimer, 0, 1)) {
@@ -424,14 +424,14 @@ void ChainScene::AdvanceUntilTimerOrTouch() {
         return;
     }
     if (mTimer != 0) {
-        s32 a = 0;
-        u8 b = gTouchRecordIndex;
-        if (gTouchRecords[b].mDown != 0) {
-            if (gTouchRecords[b].mDownChanged != 0) {
-                a = 1;
+        s32 isNewlyDown = 0;
+        u8 touchRecordIndex = gTouchRecordIndex;
+        if (gTouchRecords[touchRecordIndex].mDown != 0) {
+            if (gTouchRecords[touchRecordIndex].mDownChanged != 0) {
+                isNewlyDown = 1;
             }
         }
-        if (a == 0) {
+        if (isNewlyDown == 0) {
             return;
         }
     }
@@ -475,7 +475,7 @@ s32 ChainScene::DrawObject() {
     }
     mTargetChain->DrawSegmentsInRow();
     if (mHandlerFunc != func_ov128_020d43f8_inline2()) {
-        DrawMatrixEntryOnUpperAsIs(gOamSourceEntries[3], 128, 16, 0);
+        DrawMatrixEntryOnUpperAsIs(gOamSourceEntries[3], 128, 16, NULL);
         DrawNumberWithMatrix(128, 40, mSecondsRemaining, 1, -1, 2048, 0);
     }
     return 1;
@@ -486,41 +486,41 @@ s32 ChainScene::Release() {
     return 1;
 }
 
-void Chain::InitForMoveKind(s32 a, s32 b) {
+void Chain::InitForMoveKind(s32 chainIndex, s32 roundIndex) {
     mPlayingSoundId = 0;
     mSoundId = 0;
     mIsSilent = 1;
-    mIndex = a;
+    mIndex = chainIndex;
     mReactionCount = 0;
     mWaveAngle = AdvanceRandomAndSetCaller() & 0xfff0;
     mWaveAnglePerCall = 1536;
     mIsReacting = 0;
     mIsStiff = 0;
     mHeadImageIndex = 2;
-    mUnk_9c = b;
+    mUnk_9c = roundIndex;
     mEnabled = 1;
     for (s32 i = 0; i < 5; i++) {
         mSegmentLength[i] = 65536;
     }
-    mAppearance = RefreshAppearance(a, 255);
+    mAppearance = RefreshAppearance(chainIndex, 255);
     switch (gMoveKind) {
         case MOVE_KIND_AT_ALTERNATING_SIDE:
-            InitAtAlternatingSide(a);
+            InitAtAlternatingSide(chainIndex);
             break;
         case MOVE_KIND_ROW_WITH_RANDOM_TARGET_ANGLE:
-            InitRowWithRandomTargetAngle(a);
+            InitRowWithRandomTargetAngle(chainIndex);
             break;
         case MOVE_KIND_RANDOM_POSITIONS:
-            InitRandomPositions(a);
+            InitRandomPositions(chainIndex);
             break;
         case MOVE_KIND_THREE_COLUMN_GRID:
         default:
-            InitInThreeColumnGrid(a);
+            InitInThreeColumnGrid(chainIndex);
             break;
     }
 }
 
-void Chain::InitAtAlternatingSide(s32 a) {
+void Chain::InitAtAlternatingSide(s32 chainIndex) {
     mIsStiff = 1;
     mHeadExtraImageRemaining = 12288;
     mHeadImageIndex = 0;
@@ -528,32 +528,33 @@ void Chain::InitAtAlternatingSide(s32 a) {
     mSpeed = 0;
     mTargetSpeed = 0;
     s32 k = gChainCount - 1;
-    s32 v1 = FX_Div(a << 12, k << 12);
-    s32 v2 = FX_Div((k - a) << 12, k << 12);
+    s32 chainFraction = FX_Div(chainIndex << 12, k << 12);
+    s32 complementFraction = FX_Div((k - chainIndex) << 12, k << 12);
     s32 m = (k - 2) * 8;
-    PlaneVector t(0, 0);
-    t.mY = (s32) (((s64) ((64 - m) << 12) * v1 + 0x800) >> 12) + (s32) (((s64) ((m + 152) << 12) * v2 + 0x800) >> 12);
-    if (a & 1) {
-        t.mX = 688128;
+    PlaneVector basePos(0, 0);
+    basePos.mY = (s32) (((s64) ((64 - m) << 12) * chainFraction + 0x800) >> 12) +
+                 (s32) (((s64) ((m + 152) << 12) * complementFraction + 0x800) >> 12);
+    if (chainIndex & 1) {
+        basePos.mX = 688128;
     } else {
-        t.mX = 229376;
+        basePos.mX = 229376;
     }
     mTargetAngle = -32768;
-    mSegmentPos[0].mX = t.mX;
-    mSegmentPos[0].mY = t.mY;
+    mSegmentPos[0].mX = basePos.mX;
+    mSegmentPos[0].mY = basePos.mY;
     mSegmentAngle[0] = mTargetAngle - 8192;
     for (s32 i = 1; i < 5; i++) {
         s32 j = i - 1;
-        PlaneVector u(0, (16 + i * 2) << 12);
-        Rotate(u, (s16) (mSegmentAngle[j] + 8192));
+        PlaneVector segmentOffset(0, (16 + i * 2) << 12);
+        Rotate(segmentOffset, (s16) (mSegmentAngle[j] + 8192));
         mSegmentAngle[i] = mSegmentAngle[j] + 8192;
-        func_ov128_020d2ea4_inline(&mSegmentPos[i], ComputeSum(mSegmentPos[j], &u.mX));
+        func_ov128_020d2ea4_inline(&mSegmentPos[i], ComputeSum(mSegmentPos[j], &segmentOffset.mX));
     }
     RefreshSegmentsFromAnchor();
-    PlaneVector c(0, -65536);
+    PlaneVector firstSegmentOffset(0, -65536);
     mSegmentAngle[0] = mTargetAngle - 8192;
-    Rotate(c, mSegmentAngle[0]);
-    func_ov128_020d2ea4_inline(&mSegmentPos[0], ComputeSum(mSegmentPos[1], &c.mX));
+    Rotate(firstSegmentOffset, mSegmentAngle[0]);
+    func_ov128_020d2ea4_inline(&mSegmentPos[0], ComputeSum(mSegmentPos[1], &firstSegmentOffset.mX));
     mHandlerFunc = func_ov128_020d3734_inline3();
     mMoveHandlerFunc = mHandlerFunc;
 }
@@ -562,27 +563,28 @@ void Chain::AdvanceHeadAngleToTargetAngle() {
     ApproachTargetAngle(mSegmentAngle, mTargetAngle - 8192, 256);
 }
 
-void Chain::InitRowWithRandomTargetAngle(s32 a) {
+void Chain::InitRowWithRandomTargetAngle(s32 chainIndex) {
     mSpeed = 2560;
     mTargetSpeed = 2560;
     s32 k = gChainCount - 1;
-    s32 v4 = FX_Div(a << 12, k << 12);
-    s32 v0 = FX_Div((k - a) << 12, k << 12);
+    s32 chainFraction = FX_Div(chainIndex << 12, k << 12);
+    s32 complementFraction = FX_Div((k - chainIndex) << 12, k << 12);
     s32 m = (k - 2) * 8;
-    PlaneVector t(0, 0);
-    t.mY = (s32) (((s64) ((40 - m) << 12) * v4 + 0x800) >> 12) + (s32) (((s64) ((m + 152) << 12) * v0 + 0x800) >> 12);
+    PlaneVector basePos(0, 0);
+    basePos.mY = (s32) (((s64) ((40 - m) << 12) * chainFraction + 0x800) >> 12) +
+                 (s32) (((s64) ((m + 152) << 12) * complementFraction + 0x800) >> 12);
     if (AdvanceRandomAndSetCaller() & 0x8000000) {
         mTargetAngle = -16384;
-        t.mX = 524288;
-        t.mX += AdvanceRandomAndSetCallerShifted() << 7;
+        basePos.mX = 524288;
+        basePos.mX += AdvanceRandomAndSetCallerShifted() << 7;
     } else {
         mTargetAngle = 16384;
-        t.mX = 524288;
-        t.mX -= AdvanceRandomAndSetCallerShifted() << 7;
+        basePos.mX = 524288;
+        basePos.mX -= AdvanceRandomAndSetCallerShifted() << 7;
     }
     for (s32 i = 0; i < 5; i++) {
-        mSegmentPos[i].mX = t.mX;
-        mSegmentPos[i].mY = t.mY;
+        mSegmentPos[i].mX = basePos.mX;
+        mSegmentPos[i].mY = basePos.mY;
         if (mTargetAngle < 0) {
             mSegmentPos[i].mX += i * 131072;
         } else {
@@ -628,76 +630,79 @@ void Chain::InitRandomPositions(s32 a) {
 }
 
 void Chain::AdvanceTargetAngleToRandomPoint() {
-    u8 r = ClampAnchorPosAndGetEdges();
-    if (r != 0) {
-        s32 c;
-        s32 d;
-        s32 b;
-        s32 a;
-        a = mSegmentPos[1].mX;
-        b = mSegmentPos[1].mY;
-        c = a;
-        d = b;
-        if ((r | 3) != 0) {
-            c = 524288;
+    u8 edgeBits = ClampAnchorPosAndGetEdges();
+    if (edgeBits != 0) {
+        s32 goalX;
+        s32 goalY;
+        s32 anchorY;
+        s32 anchorX;
+        anchorX = mSegmentPos[1].mX;
+        anchorY = mSegmentPos[1].mY;
+        goalX = anchorX;
+        goalY = anchorY;
+        if ((edgeBits | 3) != 0) {
+            goalX = 524288;
         }
-        if ((r | 12) != 0) {
-            d = 393216;
+        if ((edgeBits | 12) != 0) {
+            goalY = 393216;
         }
-        s16 e = ComputeAngleFromComponents(c - a, -(d - b)) - mSegmentAngle[0];
-        if (e > 8192) {
-            e = 8192;
-        } else if (e < -8192) {
-            e = -8192;
+        s16 angleOffset = ComputeAngleFromComponents(goalX - anchorX, -(goalY - anchorY)) - mSegmentAngle[0];
+        if (angleOffset > 8192) {
+            angleOffset = 8192;
+        } else if (angleOffset < -8192) {
+            angleOffset = -8192;
         }
-        mTargetAngle = mSegmentAngle[1] + e;
+        mTargetAngle = mSegmentAngle[1] + angleOffset;
     } else {
         mTimer--;
         if (mTimer >= 0) {
             return;
         }
         mTimer = (AdvanceRandomAndSetCallerShifted() * 30 >> 12) + 60;
-        s32 a = AdvanceRandomAndSetCallerShifted() << 8;
-        s32 b = AdvanceRandomAndSetCallerShifted() * 192;
-        s16 e = ComputeAngleFromComponents(a - mSegmentPos[1].mX, -(b - mSegmentPos[1].mY)) - mSegmentAngle[0];
-        if (e > 8192) {
-            e = 8192;
-        } else if (e < -8192) {
-            e = -8192;
+        s32 randomX = AdvanceRandomAndSetCallerShifted() << 8;
+        s32 randomY = AdvanceRandomAndSetCallerShifted() * 192;
+        s16 randomAngleOffset =
+            ComputeAngleFromComponents(randomX - mSegmentPos[1].mX, -(randomY - mSegmentPos[1].mY)) - mSegmentAngle[0];
+        if (randomAngleOffset > 8192) {
+            randomAngleOffset = 8192;
+        } else if (randomAngleOffset < -8192) {
+            randomAngleOffset = -8192;
         }
-        mTargetAngle = mSegmentAngle[1] + e;
+        mTargetAngle = mSegmentAngle[1] + randomAngleOffset;
     }
 }
 
-void Chain::InitInThreeColumnGrid(s32 a) {
-    s32 r = a % 3;
-    s32 m = a / 3;
+void Chain::InitInThreeColumnGrid(s32 chainIndex) {
+    s32 columnIndex = chainIndex % 3;
+    s32 rowIndex = chainIndex / 3;
     mSpeed = 2560;
     mTargetSpeed = 2560;
     s32 k = gChainCount / 3 - 1;
-    s32 v6 = FX_Div(m << 12, k << 12);
-    s32 v5 = FX_Div((k - m) << 12, k << 12);
-    s32 v4 = FX_Div(r << 12, 8192);
-    s32 v0 = FX_Div((2 - r) << 12, 8192);
-    s32 c;
-    s32 d;
-    if (m & 1) {
+    s32 rowFraction = FX_Div(rowIndex << 12, k << 12);
+    s32 rowComplement = FX_Div((k - rowIndex) << 12, k << 12);
+    s32 columnFraction = FX_Div(columnIndex << 12, 8192);
+    s32 columnComplement = FX_Div((2 - columnIndex) << 12, 8192);
+    s32 lastColumnPosX;
+    s32 firstColumnPosX;
+    if (rowIndex & 1) {
         mTargetAngle = -16384;
         mWaveAngle = -32768;
-        c = 32768;
-        d = 1040384;
+        lastColumnPosX = 32768;
+        firstColumnPosX = 1040384;
     } else {
         mTargetAngle = 16384;
         mWaveAngle = 0;
-        c = 1048576;
-        d = 40960;
+        lastColumnPosX = 1048576;
+        firstColumnPosX = 40960;
     }
-    PlaneVector t(0, 0);
-    t.mX = (s32) (((s64) c * v4 + 0x800) >> 12) + (s32) (((s64) d * v0 + 0x800) >> 12);
-    t.mY = (s32) ((((s64) v6 << 16) + 0x800) >> 12) + (s32) (((s64) v5 * 720896 + 0x800) >> 12);
+    PlaneVector basePos(0, 0);
+    basePos.mX = (s32) (((s64) lastColumnPosX * columnFraction + 0x800) >> 12) +
+                 (s32) (((s64) firstColumnPosX * columnComplement + 0x800) >> 12);
+    basePos.mY =
+        (s32) ((((s64) rowFraction << 16) + 0x800) >> 12) + (s32) (((s64) rowComplement * 720896 + 0x800) >> 12);
     for (s32 i = 0; i < 5; i++) {
-        mSegmentPos[i].mX = t.mX;
-        mSegmentPos[i].mY = t.mY;
+        mSegmentPos[i].mX = basePos.mX;
+        mSegmentPos[i].mY = basePos.mY;
         if (mTargetAngle < 0) {
             mSegmentPos[i].mX += i * 131072;
         } else {
@@ -727,111 +732,114 @@ void Chain::WrapRowAtEdges() {
 void Chain::RefreshSegmentsFromAnchor() {
     for (s32 i = 2; i < 5; i++) {
         s32 j = i - 1;
-        PlaneVector a = ComputePairDifference(&mSegmentPos[i], &mSegmentPos[j].mX);
-        if (a.TryNormalize()) {
-            a.MultiplyInPlace((16 + i * 2) << 12);
-            s16 y = -ComputeAngleFromComponents(a.mX, a.mY);
-            s16 e = mSegmentAngle[j];
+        PlaneVector segmentOffset = ComputePairDifference(&mSegmentPos[i], &mSegmentPos[j].mX);
+        if (segmentOffset.TryNormalize()) {
+            segmentOffset.MultiplyInPlace((16 + i * 2) << 12);
+            s16 y = -ComputeAngleFromComponents(segmentOffset.mX, segmentOffset.mY);
+            s16 previousAngle = mSegmentAngle[j];
             s16 x = 0;
-            s16 d = e - y;
-            if (d > 8192) {
-                x = d - 8192;
-                y = e - 8192;
-            } else if (d < -8192) {
-                x = d + 8192;
-                y = e + 8192;
+            s16 angleDifference = previousAngle - y;
+            if (angleDifference > 8192) {
+                x = angleDifference - 8192;
+                y = previousAngle - 8192;
+            } else if (angleDifference < -8192) {
+                x = angleDifference + 8192;
+                y = previousAngle + 8192;
             }
             mSegmentAngle[i] = y;
-            Rotate(a, x - (y - mSegmentAngle[i]));
+            Rotate(segmentOffset, x - (y - mSegmentAngle[i]));
         }
-        func_ov128_020d2ea4_inline(&mSegmentPos[i], ComputeSum(*(&mSegmentPos[0] + j), &a.mX));
+        func_ov128_020d2ea4_inline(&mSegmentPos[i], ComputeSum(*(&mSegmentPos[0] + j), &segmentOffset.mX));
     }
-    PlaneVector c(0, -65536);
+    PlaneVector firstSegmentOffset(0, -65536);
     mSegmentAngle[0] = mSegmentAngle[1] + (((mSegmentAngle[1] - mSegmentAngle[2]) << 14) >> 16);
-    Rotate(c, mSegmentAngle[0]);
-    func_ov128_020d2ea4_inline(&mSegmentPos[0], ComputeSum(*((PlaneVector *) &mSegmentPos[0] + 1), &c.mX));
+    Rotate(firstSegmentOffset, mSegmentAngle[0]);
+    func_ov128_020d2ea4_inline(&mSegmentPos[0],
+                               ComputeSum(*((PlaneVector *) &mSegmentPos[0] + 1), &firstSegmentOffset.mX));
 }
 
 void Chain::RefreshSegmentsFromTail() {
     for (s32 i = 4; i >= 1; i--) {
         s32 j = i - 1;
-        PlaneVector a = ComputePairDifference(&mSegmentPos[i], &mSegmentPos[j].mX);
-        if (a.TryNormalize()) {
-            a.MultiplyInPlace(mSegmentLength[i] + i * 8192);
-            s16 y = -ComputeAngleFromComponents(a.mX, a.mY);
-            s16 e = mSegmentAngle[j];
+        PlaneVector segmentOffset = ComputePairDifference(&mSegmentPos[i], &mSegmentPos[j].mX);
+        if (segmentOffset.TryNormalize()) {
+            segmentOffset.MultiplyInPlace(mSegmentLength[i] + i * 8192);
+            s16 y = -ComputeAngleFromComponents(segmentOffset.mX, segmentOffset.mY);
+            s16 previousAngle = mSegmentAngle[j];
             s16 x = 0;
-            s16 d = e - y;
-            if (d > 8192) {
-                x = d - 8192;
-                y = e - 8192;
-            } else if (d < -8192) {
-                x = d + 8192;
-                y = e + 8192;
+            s16 angleDifference = previousAngle - y;
+            if (angleDifference > 8192) {
+                x = angleDifference - 8192;
+                y = previousAngle - 8192;
+            } else if (angleDifference < -8192) {
+                x = angleDifference + 8192;
+                y = previousAngle + 8192;
             }
-            Rotate(a, x - (y - mSegmentAngle[i]));
+            Rotate(segmentOffset, x - (y - mSegmentAngle[i]));
         }
-        func_ov128_020d2ea4_inline(&mSegmentPos[j], ComputePairDifference(&mSegmentPos[i], &a.mX));
+        func_ov128_020d2ea4_inline(&mSegmentPos[j], ComputePairDifference(&mSegmentPos[i], &segmentOffset.mX));
     }
-    PlaneVector c(0, -65536);
-    Rotate(c, mSegmentAngle[0]);
-    func_ov128_020d2ea4_inline(&mSegmentPos[0], ComputeSum(*((PlaneVector *) &mSegmentPos[0] + 1), &c.mX));
+    PlaneVector firstSegmentOffset(0, -65536);
+    Rotate(firstSegmentOffset, mSegmentAngle[0]);
+    func_ov128_020d2ea4_inline(&mSegmentPos[0],
+                               ComputeSum(*((PlaneVector *) &mSegmentPos[0] + 1), &firstSegmentOffset.mX));
 }
 
 void Chain::UpdateSegmentAngles() {
-    s16 b;
+    s16 approachedAngle;
     if (mIsStiff != 0) {
         return;
     }
     ApproachTargetAngleByDivisorNoMin(&mSegmentAngle[1], mTargetAngle, 8, 256);
     for (s32 i = 2; i < 5; i++) {
         s32 j = i - 1;
-        PlaneVector a = ComputePairDifference(&mSegmentPos[i], &mSegmentPos[j].mX);
-        if (a.TryNormalize()) {
-            a.MultiplyInPlace(mSegmentLength[i] + i * 8192);
-            s16 y = -ComputeAngleFromComponents(a.mX, a.mY);
-            s16 e = mSegmentAngle[j];
+        PlaneVector segmentOffset = ComputePairDifference(&mSegmentPos[i], &mSegmentPos[j].mX);
+        if (segmentOffset.TryNormalize()) {
+            segmentOffset.MultiplyInPlace(mSegmentLength[i] + i * 8192);
+            s16 y = -ComputeAngleFromComponents(segmentOffset.mX, segmentOffset.mY);
+            s16 previousAngle = mSegmentAngle[j];
             s16 x = 0;
-            s16 d = e - y;
-            if (d > 8192) {
-                x = d - 8192;
-                y = e - 8192;
-            } else if (d < -8192) {
-                x = d + 8192;
-                y = e + 8192;
+            s16 angleDifference = previousAngle - y;
+            if (angleDifference > 8192) {
+                x = angleDifference - 8192;
+                y = previousAngle - 8192;
+            } else if (angleDifference < -8192) {
+                x = angleDifference + 8192;
+                y = previousAngle + 8192;
             }
             ApproachTargetAngleByDivisorNoMin(&mSegmentAngle[i], y, 2, 256);
-            b = mSegmentAngle[i];
-            b = (s16) b;
-            Rotate(a, x - (y - b));
+            approachedAngle = mSegmentAngle[i];
+            approachedAngle = (s16) approachedAngle;
+            Rotate(segmentOffset, x - (y - approachedAngle));
         }
-        func_ov128_020d2ea4_inline(&mSegmentPos[i], ComputeSum(mSegmentPos[j], &a.mX));
+        func_ov128_020d2ea4_inline(&mSegmentPos[i], ComputeSum(mSegmentPos[j], &segmentOffset.mX));
     }
 
-    s16 v = mTargetAngle - mSegmentAngle[1];
-    PlaneVector c(0, -65536);
-    ApproachTargetAngleByDivisorNoMin(&mSegmentAngle[0], (s16) (mSegmentAngle[1] + v), 8, 256);
-    Rotate(c, mSegmentAngle[0]);
-    func_ov128_020d2ea4_inline(&mSegmentPos[0], ComputeSum(*((PlaneVector *) &mSegmentPos[0] + 1), &c.mX));
+    s16 targetAngleDelta = mTargetAngle - mSegmentAngle[1];
+    PlaneVector firstSegmentOffset(0, -65536);
+    ApproachTargetAngleByDivisorNoMin(&mSegmentAngle[0], (s16) (mSegmentAngle[1] + targetAngleDelta), 8, 256);
+    Rotate(firstSegmentOffset, mSegmentAngle[0]);
+    func_ov128_020d2ea4_inline(&mSegmentPos[0],
+                               ComputeSum(*((PlaneVector *) &mSegmentPos[0] + 1), &firstSegmentOffset.mX));
 }
 
 u8 Chain::ClampAnchorPosAndGetEdges() {
-    u8 r = 0;
+    u8 edgeBits = 0;
     if (mSegmentPos[1].mX >= 950272) {
-        r |= 1;
+        edgeBits |= 1;
         mSegmentPos[1].mX = 950272;
     } else if (mSegmentPos[1].mX <= 98304) {
-        r |= 2;
+        edgeBits |= 2;
         mSegmentPos[1].mX = 98304;
     }
     if (mSegmentPos[1].mY >= 688128) {
-        r |= 8;
+        edgeBits |= 8;
         mSegmentPos[1].mY = 688128;
     } else if (mSegmentPos[1].mY <= 98304) {
-        r |= 4;
+        edgeBits |= 4;
         mSegmentPos[1].mY = 98304;
     }
-    return r;
+    return edgeBits;
 }
 
 s32 ComputeRandomMoveKind(void) {
@@ -893,8 +901,8 @@ u32 RefreshAppearance(s32 index, s32 mask) {
     return value;
 }
 
-s32 Chain::GetSegmentImageIndex(s32 a) {
-    switch (a) {
+s32 Chain::GetSegmentImageIndex(s32 segmentIndex) {
+    switch (segmentIndex) {
         case 0:
             return mHeadImageIndex;
         case 1:
@@ -909,33 +917,33 @@ s32 Chain::GetSegmentImageIndex(s32 a) {
 }
 
 s32 Chain::ComputeSegmentDrawArg(s32 a) {
-    s32 v = 0;
+    s32 drawArg = 0;
     if (mIsReacting != 0) {
-        s16 t = mReactionTimer;
-        if (t > 32) {
-            v = 1;
-        } else if (t > 16) {
+        s16 reactionTimer = mReactionTimer;
+        if (reactionTimer > 32) {
+            drawArg = 1;
+        } else if (reactionTimer > 16) {
             mHeadImageIndex = 3;
-            v = 5;
-        } else if (t > 0) {
-            v = 4;
+            drawArg = 5;
+        } else if (reactionTimer > 0) {
+            drawArg = 4;
         }
     } else if (mHandlerFunc == func_ov128_020d1f54_inline1() || mHandlerFunc == func_ov128_020d1d0c_inline1()) {
-        s16 t = mReactionStartTimer;
-        if (t < 16) {
-            v = 5;
-        } else if (t < 32) {
-            v = 4;
+        s16 reactionStartTimer = mReactionStartTimer;
+        if (reactionStartTimer < 16) {
+            drawArg = 5;
+        } else if (reactionStartTimer < 32) {
+            drawArg = 4;
         } else {
-            v = 0;
+            drawArg = 0;
         }
     } else {
-        v = 0;
+        drawArg = 0;
     }
-    return v;
+    return drawArg;
 }
 
-void Chain::StartReactionOrHeadBlink(s32 a) {
+void Chain::StartReactionOrHeadBlink(s32 distance) {
     mReactionCount++;
     if (mMoveHandlerFunc == func_ov128_020d3734_inline4() && mReactionCount < 3) {
         mIsReacting = 0;
@@ -953,9 +961,9 @@ void Chain::StartReactionOrHeadBlink(s32 a) {
         mHandlerFunc = func_ov128_020d200c_inline();
         return;
     }
-    s32 b = a >> 12;
+    s32 distanceInteger = distance >> 12;
     mSpeed = 0;
-    mReactionStartTimer = b / 4 + 49;
+    mReactionStartTimer = distanceInteger / 4 + 49;
     mResumeHandlerFunc = mMoveHandlerFunc;
     mHandlerFunc = func_ov128_020d1f54_inline2();
 }
@@ -1011,9 +1019,9 @@ BOOL Chain::IsTouchable() {
     return FALSE;
 }
 
-BOOL Chain::IsAnySegmentNearPoint(PlaneVector *a) {
+BOOL Chain::IsAnySegmentNearPoint(PlaneVector *point) {
     for (s32 i = 0; i < 5; i++) {
-        if (mSegmentPos[i].ComputeDistanceTo(&a->mX) < 81920) {
+        if (mSegmentPos[i].ComputeDistanceTo(&point->mX) < 81920) {
             return TRUE;
         }
     }
@@ -1022,15 +1030,15 @@ BOOL Chain::IsAnySegmentNearPoint(PlaneVector *a) {
 
 void Chain::UpdateSpeedAndHandlerFunc() {
     if (mEnabled != 0) {
-        s32 a = 4096;
+        s32 speedAmount = 4096;
         if (mSpeed < 2560) {
-            a >>= 2;
+            speedAmount >>= 2;
         }
-        ApproachTargetValue(&mSpeed, mTargetSpeed, a);
-        PlaneVector b(0, -mSpeed);
-        Rotate(b, mSegmentAngle[1]);
-        mSegmentPos[1].mX += b.mX;
-        mSegmentPos[1].mY += b.mY;
+        ApproachTargetValue(&mSpeed, mTargetSpeed, speedAmount);
+        PlaneVector moveOffset(0, -mSpeed);
+        Rotate(moveOffset, mSegmentAngle[1]);
+        mSegmentPos[1].mX += moveOffset.mX;
+        mSegmentPos[1].mY += moveOffset.mY;
         if (mIsReacting != 0) {
             mReactionTimer--;
             if (mReactionTimer == 0) {
@@ -1039,11 +1047,11 @@ void Chain::UpdateSpeedAndHandlerFunc() {
         }
     }
     if (mSoundId != 0 && mIsSilent == 0) {
-        s32 e = 0;
+        s32 pitch = 0;
         if (mIsReacting != 0) {
-            e = 500;
+            pitch = 500;
         }
-        mPlayingSoundId = StartOrRenewEntryIdAndSetupTracks(mPlayingSoundId, 1, mSoundId, 2, 0, e, 0, 0);
+        mPlayingSoundId = StartOrRenewEntryIdAndSetupTracks(mPlayingSoundId, 1, mSoundId, 2, 0, pitch, 0, 0);
     } else {
         mPlayingSoundId = 0;
     }
@@ -1057,10 +1065,10 @@ void Chain::UpdateSpeedAndHandlerFunc() {
 
 void Chain::AdvanceWaveAngle() {
     if (mHandlerFunc == func_ov128_020d3734_inline8() && mIsSilent == 0) {
-        s16 a = mWaveAngle;
-        if (a < 0 && (s16) (a + mWaveAnglePerCall) > 0) {
+        s16 waveAngle = mWaveAngle;
+        if (waveAngle < 0 && (s16) (waveAngle + mWaveAnglePerCall) > 0) {
             StartSound2(NCS_SE_MGS_HANABUE);
-        } else if (a > 0 && (s16) (a + mWaveAnglePerCall) < 0) {
+        } else if (waveAngle > 0 && (s16) (waveAngle + mWaveAnglePerCall) < 0) {
             StartSound2(NCS_SE_MGS_IBIKIH);
         }
     }
@@ -1088,13 +1096,13 @@ void Chain::AdvanceHeadAngleAndBlinkThenResume() {
         mHandlerFunc = mResumeHandlerFunc;
         return;
     }
-    PlaneVector a(0, -65536);
+    PlaneVector firstSegmentOffset(0, -65536);
     ApproachTargetAngle(mSegmentAngle, mTargetAngle - 4096, 1024);
-    Rotate(a, mSegmentAngle[0]);
+    Rotate(firstSegmentOffset, mSegmentAngle[0]);
     {
-        PlaneVector b = ComputeSum(mSegmentPos[1], &a.mX);
-        mSegmentPos[0].mX = b.mX;
-        mSegmentPos[0].mY = b.mY;
+        PlaneVector firstSegmentPos = ComputeSum(mSegmentPos[1], &firstSegmentOffset.mX);
+        mSegmentPos[0].mX = firstSegmentPos.mX;
+        mSegmentPos[0].mY = firstSegmentPos.mY;
     }
     if ((mTimer & 16) == 0 || mTimer < 56) {
         mHeadImageIndex = 1;
@@ -1135,13 +1143,13 @@ void Chain::AdvanceHeadAngleAndBlink() {
             mHeadImageIndex = 0;
         }
     } else {
-        PlaneVector a(0, -65536);
+        PlaneVector firstSegmentOffset(0, -65536);
         ApproachTargetAngle(mSegmentAngle, mTargetAngle - 4096, 1024);
-        Rotate(a, mSegmentAngle[0]);
+        Rotate(firstSegmentOffset, mSegmentAngle[0]);
         {
-            PlaneVector b = ComputeSum(mSegmentPos[1], &a.mX);
-            mSegmentPos[0].mX = b.mX;
-            mSegmentPos[0].mY = b.mY;
+            PlaneVector firstSegmentPos = ComputeSum(mSegmentPos[1], &firstSegmentOffset.mX);
+            mSegmentPos[0].mX = firstSegmentPos.mX;
+            mSegmentPos[0].mY = firstSegmentPos.mY;
         }
         if ((mTimer & 16) == 0 || mTimer < 56) {
             mHeadImageIndex = 1;
@@ -1194,51 +1202,56 @@ void Chain::AdvanceMoveThenShrink() {
 }
 
 void Chain::DrawSegments() {
-    s32 e;
+    s32 extraImageIndex;
     for (s32 i = 0; i < 5; i++) {
-        s16 c = mSegmentAngle[i];
-        PlaneVector b(mSegmentPos[i]);
-        PlaneVector a(0, 4096);
-        s16 d = mWaveAngle - i * 6144;
-        Rotate(a, c);
+        s16 drawAngle = mSegmentAngle[i];
+        PlaneVector drawPos(mSegmentPos[i]);
+        PlaneVector offsetDirection(0, 4096);
+        s16 segmentWaveAngle = mWaveAngle - i * 6144;
+        Rotate(offsetDirection, drawAngle);
         if (mIsStiff == 0) {
             if (i == 0) {
-                c += (s16) (data_02080304[((u16) d >> 4) * 2] >> 1);
+                drawAngle += (s16) (data_02080304[((u16) segmentWaveAngle >> 4) * 2] >> 1);
             } else {
-                c += (s16) data_02080304_inline1(data_02080304_inline2(d), 6144 - i * 512);
+                drawAngle += (s16) data_02080304_inline1(data_02080304_inline2(segmentWaveAngle), 6144 - i * 512);
             }
         }
         if (gChainCount >= 6) {
-            c = (s16) (c & 0xfc00);
+            drawAngle = (s16) (drawAngle & 0xfc00);
         }
-        func_ov128_020d1844_inline(&b, a.ComputeMultiplied(data_02080304[((u16) (d << 1) >> 4) * 2]));
-        s32 v = ComputeSegmentDrawArg(i);
-        s32 x = b.mY >> 12;
-        s32 y = b.mX >> 12;
-        s32 w = GetSegmentImageIndex(i);
-        AddOamEntryWithScaleAndAngle(1, gSegmentImages[w], y, x, v, -1, 4096, (u16) c);
+        func_ov128_020d1844_inline(
+            &drawPos, offsetDirection.ComputeMultiplied(data_02080304[((u16) (segmentWaveAngle << 1) >> 4) * 2]));
+        s32 drawArg = ComputeSegmentDrawArg(i);
+        s32 x = drawPos.mY >> 12;
+        s32 y = drawPos.mX >> 12;
+        s32 segmentImageIndex = GetSegmentImageIndex(i);
+        AddOamEntryWithScaleAndAngle(1, gSegmentImages[segmentImageIndex], y, x, drawArg, -1, 4096, (u16) drawAngle);
         if (i == 0) {
             if (mIsStiff != 0 && mHeadExtraImageRemaining > 0) {
-                e = (12288 - mHeadExtraImageRemaining) >> 12;
-                PlaneVector g(8192, -98304);
-                Rotate(g, c);
-                g.mX += b.mX;
-                g.mY += b.mY;
-                s32 h = e != 0 ? 4096 : FX_Inv((data_02080304[((u16) d >> 4) * 2] >> 2) + 3072);
-                AddOamEntryWithScaleAndAngle(1, data_ov127_020b3f14[e], g.mX >> 12, g.mY >> 12, -1, -1, h, (u16) c);
+                extraImageIndex = (12288 - mHeadExtraImageRemaining) >> 12;
+                PlaneVector headExtraImagePos(8192, -98304);
+                Rotate(headExtraImagePos, drawAngle);
+                headExtraImagePos.mX += drawPos.mX;
+                headExtraImagePos.mY += drawPos.mY;
+                s32 extraImageScale = extraImageIndex != 0
+                                          ? 4096
+                                          : FX_Inv((data_02080304[((u16) segmentWaveAngle >> 4) * 2] >> 2) + 3072);
+                AddOamEntryWithScaleAndAngle(1, data_ov127_020b3f14[extraImageIndex], headExtraImagePos.mX >> 12,
+                                             headExtraImagePos.mY >> 12, -1, -1, extraImageScale, (u16) drawAngle);
             } else if (mHandlerFunc == func_ov128_020d1f54_inline4()) {
                 if (mReactionStartTimer > 26 && mReactionStartTimer < 48) {
-                    PlaneVector g(0, -81920);
-                    s32 m = 0;
+                    PlaneVector headReactionImagePos(0, -81920);
+                    s32 reactionImageIndex = 0;
                     if (mReactionStartTimer < 38) {
-                        g.mY -= (48 - mReactionStartTimer) * 1536;
-                        m = 1;
+                        headReactionImagePos.mY -= (48 - mReactionStartTimer) * 1536;
+                        reactionImageIndex = 1;
                     }
-                    Rotate(g, c);
-                    g.mX += b.mX;
-                    g.mY += b.mY;
-                    AddOamEntryWithScaleAndAngle(1, data_ov127_020b3ee4[m], g.mX >> 12, g.mY >> 12, -1, -1, 4096,
-                                                 (u16) (c & 0xf800));
+                    Rotate(headReactionImagePos, drawAngle);
+                    headReactionImagePos.mX += drawPos.mX;
+                    headReactionImagePos.mY += drawPos.mY;
+                    AddOamEntryWithScaleAndAngle(1, data_ov127_020b3ee4[reactionImageIndex],
+                                                 headReactionImagePos.mX >> 12, headReactionImagePos.mY >> 12, -1, -1,
+                                                 4096, (u16) (drawAngle & 0xf800));
                 }
             }
         }
@@ -1246,43 +1259,45 @@ void Chain::DrawSegments() {
 }
 
 void Chain::DrawSegmentsInRow() {
-    PlaneVector p[5];
-    p[4].mX = 737280;
-    p[4].mY = 524288;
+    PlaneVector rowPositions[5];
+    rowPositions[4].mX = 737280;
+    rowPositions[4].mY = 524288;
     for (s32 j = 3; j >= 1; j--) {
-        p[j].mX = p[j + 1].mX;
-        p[j].mY = p[j + 1].mY;
-        p[j].mX -= mSegmentLength[j] + ((j + 1) << 13);
+        rowPositions[j].mX = rowPositions[j + 1].mX;
+        rowPositions[j].mY = rowPositions[j + 1].mY;
+        rowPositions[j].mX -= mSegmentLength[j] + ((j + 1) << 13);
     }
-    p[0].mX = p[1].mX;
-    p[0].mY = p[1].mY;
-    p[0].mX -= mSegmentLength[0] + 8192;
+    rowPositions[0].mX = rowPositions[1].mX;
+    rowPositions[0].mY = rowPositions[1].mY;
+    rowPositions[0].mX -= mSegmentLength[0] + 8192;
     for (s32 i = 0; i < 5; i++) {
-        s16 c = -16384;
-        PlaneVector q(p[i].mX, p[i].mY);
-        PlaneVector a(0, 4096);
-        s16 d = mWaveAngle - i * 6144;
-        Rotate(a, c);
+        s16 drawAngle = -16384;
+        PlaneVector drawPos(rowPositions[i].mX, rowPositions[i].mY);
+        PlaneVector offsetDirection(0, 4096);
+        s16 segmentWaveAngle = mWaveAngle - i * 6144;
+        Rotate(offsetDirection, drawAngle);
         if (mIsStiff == 0) {
             if (i == 0) {
-                c += (s16) (data_02080304[((u16) d >> 4) * 2] >> 1);
+                drawAngle += (s16) (data_02080304[((u16) segmentWaveAngle >> 4) * 2] >> 1);
             } else {
-                c += (s16) data_02080304_inline1(data_02080304_inline2(d), 6144 - i * 512);
+                drawAngle += (s16) data_02080304_inline1(data_02080304_inline2(segmentWaveAngle), 6144 - i * 512);
             }
         }
-        func_ov128_020d1844_inline(&q, a.ComputeMultiplied(data_02080304[((u16) (d << 1) >> 4) * 2]));
-        s32 v = ComputeSegmentDrawArg(i);
-        s32 x = q.mY >> 12;
-        s32 y = q.mX >> 12;
-        s32 w = GetSegmentImageIndex(i);
-        AddOamEntryWithScaleAndAngle(0, gSegmentImages[w], y, x, v, -1, 4096, (u16) c);
+        func_ov128_020d1844_inline(
+            &drawPos, offsetDirection.ComputeMultiplied(data_02080304[((u16) (segmentWaveAngle << 1) >> 4) * 2]));
+        s32 drawArg = ComputeSegmentDrawArg(i);
+        s32 x = drawPos.mY >> 12;
+        s32 y = drawPos.mX >> 12;
+        s32 segmentImageIndex = GetSegmentImageIndex(i);
+        AddOamEntryWithScaleAndAngle(0, gSegmentImages[segmentImageIndex], y, x, drawArg, -1, 4096, (u16) drawAngle);
         if (i == 0 && mIsStiff != 0 && IsTouchable()) {
-            PlaneVector t(8192, -98304);
-            Rotate(t, c);
-            t.mX += q.mX;
-            t.mY += q.mY;
-            s32 h = FX_Inv((data_02080304[((u16) d >> 4) * 2] >> 2) + 3072);
-            AddOamEntryWithScaleAndAngle(0, data_ov127_020b3f14[0], t.mX >> 12, t.mY >> 12, -1, -1, h, (u16) c);
+            PlaneVector headExtraImagePos(8192, -98304);
+            Rotate(headExtraImagePos, drawAngle);
+            headExtraImagePos.mX += drawPos.mX;
+            headExtraImagePos.mY += drawPos.mY;
+            s32 extraImageScale = FX_Inv((data_02080304[((u16) segmentWaveAngle >> 4) * 2] >> 2) + 3072);
+            AddOamEntryWithScaleAndAngle(0, data_ov127_020b3f14[0], headExtraImagePos.mX >> 12,
+                                         headExtraImagePos.mY >> 12, -1, -1, extraImageScale, (u16) drawAngle);
         }
     }
 }
@@ -1375,20 +1390,20 @@ void UpdateDropMarkers(void) {
 void DrawDropMarkers(void) {
     for (s32 i = 0; i < 16; i++) {
         if (gDropMarkers[i].mIsShown != 0) {
-            s32 b = gDropMarkers[i].mPosX >> 12;
-            s32 a = gDropMarkers[i].mPosY >> 12;
-            DrawMatrixEntryOnLowerAsIs(gOamSourceEntries[11], b - 16, a, 0);
-            DrawMatrixEntryOnLowerAsIs(gDigitGlyphEntryLists[41], b, a, 0);
-            DrawMatrixEntryOnLowerAsIs(gDigitGlyphEntryLists[40], b + 16, a, 0);
+            s32 drawColumn = gDropMarkers[i].mPosX >> 12;
+            s32 drawRow = gDropMarkers[i].mPosY >> 12;
+            DrawMatrixEntryOnLowerAsIs(gOamSourceEntries[11], drawColumn - 16, drawRow, NULL);
+            DrawMatrixEntryOnLowerAsIs(gDigitGlyphEntryLists[41], drawColumn, drawRow, NULL);
+            DrawMatrixEntryOnLowerAsIs(gDigitGlyphEntryLists[40], drawColumn + 16, drawRow, NULL);
         }
     }
 }
 
 void ClearRiseMarker(void) {
-    Unk02105d34 *a;
-    a = (Unk02105d34 *) (&gRiseMarker[0]);
-    a->mIsActive = 0;
-    a->mIsShown = 0;
+    Unk02105d34 *riseMarker;
+    riseMarker = (Unk02105d34 *) (&gRiseMarker[0]);
+    riseMarker->mIsActive = 0;
+    riseMarker->mIsShown = 0;
 }
 
 void StartRiseMarker(s32 markerX, s32 markerY) {
@@ -1411,7 +1426,7 @@ void StartRiseMarker(s32 markerX, s32 markerY) {
     marker->mVelocityY = -2048;
 }
 
-void UpdateRiseMarker(s32 *a) {
+void UpdateRiseMarker(s32 *secondsRemaining) {
     for (s32 i = 0; i < 1; i++) {
         if (gRiseMarker[i].mIsActive == 1) {
             if (gRiseMarker[i].mPosY < 0x8000) {
@@ -1439,13 +1454,13 @@ void UpdateRiseMarker(s32 *a) {
                 }
                 gRiseMarker[i].mIsShown = 0;
                 gRiseMarker[i].mStep++;
-                ValueTableScene *p = gLiveObject;
-                if (p != NULL) {
-                    if (p->mTallyCount < VALUE_TABLE_SCENE_TALLY_COUNT_MAX) {
-                        p->mTallyCount++;
+                ValueTableScene *liveObject = gLiveObject;
+                if (liveObject != NULL) {
+                    if (liveObject->mTallyCount < VALUE_TABLE_SCENE_TALLY_COUNT_MAX) {
+                        liveObject->mTallyCount++;
                     }
-                    if (p->mTallyCount > p->mHighestTallyCount) {
-                        p->mHighestTallyCount = p->mTallyCount;
+                    if (liveObject->mTallyCount > liveObject->mHighestTallyCount) {
+                        liveObject->mHighestTallyCount = liveObject->mTallyCount;
                     }
                 }
                 SetLatestValueAndBeatBestIfLive(gLiveObject != NULL ? gLiveObject->mTallyCount : 0);
@@ -1454,8 +1469,8 @@ void UpdateRiseMarker(s32 *a) {
                 if (gRiseMarker[i].mCounter >= 8) {
                     gRiseMarker[i].mCounter = 0;
                     gRiseMarker[i].mBonusSecondsRemaining--;
-                    if (a != NULL) {
-                        ApproachTargetValue(a, 50, 1);
+                    if (secondsRemaining != NULL) {
+                        ApproachTargetValue(secondsRemaining, 50, 1);
                     }
                 }
             } else {
@@ -1466,14 +1481,14 @@ void UpdateRiseMarker(s32 *a) {
 }
 
 void DrawRiseMarker(void) {
-    Unk02105d34 *p = gRiseMarker;
-    if (p->mIsShown != 1) {
+    Unk02105d34 *riseMarker = gRiseMarker;
+    if (riseMarker->mIsShown != 1) {
         return;
     }
-    s32 a = p->mPosX >> 12;
-    s32 b = p->mPosY >> 12;
-    DrawMatrixEntryOnLowerAsIs(gOamSourceEntries[10], a - 8, b, 0);
-    DrawMatrixEntryOnLowerAsIs(gDigitGlyphEntryLists[25], a + 8, b, 0);
+    s32 drawColumn = riseMarker->mPosX >> 12;
+    s32 drawRow = riseMarker->mPosY >> 12;
+    DrawMatrixEntryOnLowerAsIs(gOamSourceEntries[10], drawColumn - 8, drawRow, NULL);
+    DrawMatrixEntryOnLowerAsIs(gDigitGlyphEntryLists[25], drawColumn + 8, drawRow, NULL);
 }
 
 Chain::~Chain() {}

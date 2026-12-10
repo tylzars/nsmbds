@@ -32,7 +32,7 @@ BOOL LoadKinojiFilesAndObjVramFiles(void) {
 
 BOOL UnkStruct_ov123_0218c7c0::SetCurrentFunc(Unk0218c7c0Fn *newFuncEntry) {
     if (mCurrentFuncEntry != newFuncEntry) {
-        if (mCurrentFuncEntry != 0) {
+        if (mCurrentFuncEntry != NULL) {
             mCurrentFuncStep = -1;
             (this->*(*mCurrentFuncEntry))();
         }
@@ -44,7 +44,7 @@ BOOL UnkStruct_ov123_0218c7c0::SetCurrentFunc(Unk0218c7c0Fn *newFuncEntry) {
 }
 
 void UnkStruct_ov123_0218c7c0::AdvanceCurrentFuncOrDefault() {
-    if (mCurrentFuncEntry == 0) {
+    if (mCurrentFuncEntry == NULL) {
         SetCurrentFunc(&data_ov123_0218f7e0);
     }
     (this->*(*mCurrentFuncEntry))();
@@ -56,14 +56,14 @@ void UnkStruct_ov123_0218c7c0::CreateItemObject() {
     itemPosition.x -= 0x10000;
     itemPosition.y += 0x18000;
     CreateWithStartValues(PROCESS_KIND_CONTENT_CHILD, data_ov123_0218f110[itemIndex] | (itemIndex << 8) | 0x20,
-                          &itemPosition, 0, 0, 0);
+                          &itemPosition, NULL, NULL, NULL);
 }
 
 void UnkStruct_ov123_0218c7c0::CreateChildBlockAtOffset() {
     Vector blockPosition = mPos;
     blockPosition.x -= 0x20000;
     blockPosition.y += 0x30000;
-    CreateWithStartValues(PROCESS_KIND_CHILD_BLOCK, (mKind - 1) << 16, &blockPosition, 0, 0, 0);
+    CreateWithStartValues(PROCESS_KIND_CHILD_BLOCK, (mKind - 1) << 16, &blockPosition, NULL, NULL, NULL);
 }
 
 u8 UnkStruct_ov123_0218c7c0::PickRandomFreeIndex(u32 usedMask) {
@@ -87,7 +87,7 @@ void UnkStruct_ov123_0218c7c0::AdvanceEmittersByAnimationFrame() {
         CreateEmitterAt(0, &mPos);
     }
     if (frame >= 0x32000 && frame <= 0x64000) {
-        mEmitterHandle = KeepOrAddEmitterEntry(mEmitterHandle, 0xd9, mJointPos, 0, 0, 0, 0);
+        mEmitterHandle = KeepOrAddEmitterEntry(mEmitterHandle, 0xd9, mJointPos, NULL, NULL, NULL, NULL);
     }
 }
 
@@ -219,11 +219,11 @@ BOOL UnkStruct_ov123_0218c7c0::AdvanceChildMaskAndRepick() {
 }
 
 BOOL UnkStruct_ov123_0218c7c0::AdvanceUntilWaitTimerEnds() {
-    s8 v1 = mCurrentFuncStep;
-    if (v1 == 0) {
-        mCurrentFuncStep = v1 + 1;
+    s8 funcStep = mCurrentFuncStep;
+    if (funcStep == 0) {
+        mCurrentFuncStep = funcStep + 1;
         mWaitTimer = 120;
-    } else if (v1 != -1) {
+    } else if (funcStep != -1) {
         if (mWaitTimer != 0) {
             mWaitTimer = mWaitTimer - 1;
         }
@@ -237,15 +237,15 @@ BOOL UnkStruct_ov123_0218c7c0::AdvanceUntilWaitTimerEnds() {
 }
 
 BOOL UnkStruct_ov123_0218c7c0::AdvanceUntilRegisteredIdOrTimeout() {
-    s8 v1 = mCurrentFuncStep;
-    if (v1 == 0) {
-        mCurrentFuncStep = v1 + 1;
+    s8 funcStep = mCurrentFuncStep;
+    if (funcStep == 0) {
+        mCurrentFuncStep = funcStep + 1;
         mFirstTimer = 180;
         mTimeoutLatch = 0;
         if ((u8) (mKind + 254) <= 1) {
             GetObjectBySlot(gCurrentSlot)->mUnk_780 &= ~0x20000000;
         }
-    } else if (v1 != -1) {
+    } else if (funcStep != -1) {
         if (mTimeoutLatch == 0) {
             if (CountByRegisteredId(this, PROCESS_KIND_CONTENT_CHILD) != 0) {
                 SetCurrentFunc(&data_ov123_0218f7e0);
@@ -305,10 +305,10 @@ BOOL UnkStruct_ov123_0218c7c0::AdvanceCreateBlockUntilBumpReady() {
 }
 
 BOOL UnkStruct_ov123_0218c7c0::AdvanceUntilChildMaskSet() {
-    s8 v1 = mCurrentFuncStep;
-    if (v1 == 0) {
-        mCurrentFuncStep = v1 + 1;
-    } else if (v1 != -1) {
+    s8 funcStep = mCurrentFuncStep;
+    if (funcStep == 0) {
+        mCurrentFuncStep = funcStep + 1;
+    } else if (funcStep != -1) {
         if (mChildMask != 0) {
             SetCurrentFunc(&data_ov123_0218f7d0);
         }
@@ -328,16 +328,16 @@ BOOL UnkStruct_ov123_0218c7c0::AdvanceFrameOnly() {
 }
 
 BOOL UnkStruct_ov123_0218c7c0::AdvanceUntilNoRegisteredIds() {
-    s8 v1 = mCurrentFuncStep;
-    if (v1 == 0) {
-        mCurrentFuncStep = v1 + 1;
-    } else if (v1 != -1) {
-        s32 v2 = CountByRegisteredId(this, PROCESS_KIND_THROWING_BROS);
-        s32 v3 = CountByRegisteredId(this, PROCESS_KIND_FIRE_BROS);
-        s32 v4 = CountByRegisteredId(this, PROCESS_KIND_BOOMERANG_BROS);
+    s8 funcStep = mCurrentFuncStep;
+    if (funcStep == 0) {
+        mCurrentFuncStep = funcStep + 1;
+    } else if (funcStep != -1) {
+        s32 throwingBrosCount = CountByRegisteredId(this, PROCESS_KIND_THROWING_BROS);
+        s32 fireBrosCount = CountByRegisteredId(this, PROCESS_KIND_FIRE_BROS);
+        s32 boomerangBrosCount = CountByRegisteredId(this, PROCESS_KIND_BOOMERANG_BROS);
         s32 v5 = CountByRegisteredId(this, 0x46);
         s32 v6 = CountByRegisteredId(this, 0x5b);
-        if (v2 + v3 + v4 + v5 + v6 == 0) {
+        if (throwingBrosCount + fireBrosCount + boomerangBrosCount + v5 + v6 == 0) {
             SetCurrentFunc(&data_ov123_0218f7a8);
         }
     }
@@ -345,11 +345,11 @@ BOOL UnkStruct_ov123_0218c7c0::AdvanceUntilNoRegisteredIds() {
 }
 
 BOOL UnkStruct_ov123_0218c7c0::AdvanceRequestEndAfterFirstTimer() {
-    s8 v1 = mCurrentFuncStep;
-    if (v1 == 0) {
-        mCurrentFuncStep = v1 + 1;
+    s8 funcStep = mCurrentFuncStep;
+    if (funcStep == 0) {
+        mCurrentFuncStep = funcStep + 1;
         mFirstTimer = 180;
-    } else if (v1 != -1) {
+    } else if (funcStep != -1) {
         if (mFirstTimer == 0) {
             RequestEnd();
             StopSeqAndClearRequest(30);

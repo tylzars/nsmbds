@@ -154,9 +154,9 @@ void RankRows::AdvanceRankAndPlaceRows() {
     s32 i;
     s32 j;
     s32 lowestValue;
-    s32 b;
-    s32 c;
-    s32 d;
+    s32 timeModeIndex;
+    s32 unrankedSearchIndex;
+    s32 rankCheckIndex;
     s32 nextRank;
     s32 v6 = 0;
     if (mIsTimeMode == 0) {
@@ -179,10 +179,10 @@ void RankRows::AdvanceRankAndPlaceRows() {
         v6 = 0;
         while (1) {
             v7 = 0;
-            for (c = 0; c < 4; c++) {
-                if (ranks[c] == -1) {
+            for (unrankedSearchIndex = 0; unrankedSearchIndex < 4; unrankedSearchIndex++) {
+                if (ranks[unrankedSearchIndex] == -1) {
                     v7++;
-                    highestValue = values[c];
+                    highestValue = values[unrankedSearchIndex];
                     break;
                 }
             }
@@ -213,13 +213,13 @@ void RankRows::AdvanceRankAndPlaceRows() {
         }
     } else if (mIsTimeMode == 1) {
         s32 timeRanks[4];
-        for (b = 0; b < 4; b++) {
-            if ((gParticipantFlags[b] & 2) != 0) {
-                timeValues[b] = mRows[b].mValue;
-                timeRanks[b] = -1;
+        for (timeModeIndex = 0; timeModeIndex < 4; timeModeIndex++) {
+            if ((gParticipantFlags[timeModeIndex] & 2) != 0) {
+                timeValues[timeModeIndex] = mRows[timeModeIndex].mValue;
+                timeRanks[timeModeIndex] = -1;
             } else {
-                timeValues[b] = 0;
-                timeRanks[b] = 4;
+                timeValues[timeModeIndex] = 0;
+                timeRanks[timeModeIndex] = 4;
             }
         }
 
@@ -268,8 +268,8 @@ void RankRows::AdvanceRankAndPlaceRows() {
         }
     }
     hasDifferentRank = 0;
-    for (d = 1; d < 4; d++) {
-        if ((gParticipantFlags[d] & 2) != 0 && mRows[0].mRank != mRows[d].mRank) {
+    for (rankCheckIndex = 1; rankCheckIndex < 4; rankCheckIndex++) {
+        if ((gParticipantFlags[rankCheckIndex] & 2) != 0 && mRows[0].mRank != mRows[rankCheckIndex].mRank) {
             hasDifferentRank = 1;
             break;
         }
@@ -319,16 +319,16 @@ void RankRows::AdvanceRevealSecond() {
         mTimer--;
         return;
     }
-    s32 v1 = 0;
+    s32 shownRowCount = 0;
     for (s32 i = 0; i < 4; i++) {
         if (mRows[i].mRank == 1 && (gParticipantFlags[i] & 2) != 0) {
             mRows[i].mIsShown = 1;
             mRevealedCount++;
             StartSound2(NCS_SE_MGS_TOUCH2);
-            v1++;
+            shownRowCount++;
         }
     }
-    if (v1 == 0) {
+    if (shownRowCount == 0) {
         mTimer = 0;
     } else {
         mTimer = 48;
@@ -342,16 +342,16 @@ void RankRows::AdvanceRevealThird() {
         return;
     }
     mTimer = 48;
-    s32 v1 = 0;
+    s32 shownRowCount = 0;
     for (s32 i = 0; i < 4; i++) {
         if (mRows[i].mRank == 2 && (gParticipantFlags[i] & 2) != 0) {
             mRows[i].mIsShown = 1;
             mRevealedCount++;
             StartSound2(NCS_SE_MGS_TOUCH2);
-            v1++;
+            shownRowCount++;
         }
     }
-    if (v1 == 0) {
+    if (shownRowCount == 0) {
         mTimer = 0;
     }
     mHandlerFunc = &RankRows::AdvanceRevealSecond;
@@ -362,16 +362,16 @@ void RankRows::AdvanceRevealFourth() {
         mTimer--;
         return;
     }
-    s32 v1 = 0;
+    s32 shownRowCount = 0;
     for (s32 i = 0; i < 4; i++) {
         if (mRows[i].mRank == 3 && (gParticipantFlags[i] & 2) != 0) {
             mRows[i].mIsShown = 1;
             mRevealedCount++;
             StartSound2(NCS_SE_MGS_TOUCH2);
-            v1++;
+            shownRowCount++;
         }
     }
-    if (v1 == 0) {
+    if (shownRowCount == 0) {
         mTimer = 0;
     } else {
         mTimer = 48;

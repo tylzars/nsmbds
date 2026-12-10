@@ -54,16 +54,16 @@ const TileBoundsRecord data_ov121_0218dedc = {0x6002001, 0x8000, 0x17000, {0xe00
 const s32 data_ov121_0218defc[5] = {0x10, 0x20, 0x40, 0x60, 0x80};
 
 void IronBall::RefreshSpeedFromSlope() {
-    s32 v1 = mMainTileContact.GetSlopeClass();
-    u8 v2 = mMainTileContact.GetSlopeSide();
-    mSpeedPerCall = data_ov121_0218defc[v1];
-    s32 v3 = mUnk_08 & 3;
-    if (v3 != 0) {
-        mTargetVelocity.x = gVelocityXByIndexAndSide[v3][mFacing];
+    s32 slopeClass = mMainTileContact.GetSlopeClass();
+    u8 slopeSide = mMainTileContact.GetSlopeSide();
+    mSpeedPerCall = data_ov121_0218defc[slopeClass];
+    s32 tableRow = mUnk_08 & 3;
+    if (tableRow != 0) {
+        mTargetVelocity.x = gVelocityXByIndexAndSide[tableRow][mFacing];
         return;
     }
-    if (v1 != 0) {
-        mTargetVelocity.x = gVelocityXByIndexAndSide[3][v2];
+    if (slopeClass != 0) {
+        mTargetVelocity.x = gVelocityXByIndexAndSide[3][slopeSide];
     }
 }
 
@@ -93,9 +93,9 @@ BOOL IronBall::func_ov121_0218cd6c() {
         }
         if ((mMainTileContact.mContactFlags & TILE_CONTACT_TOP_MASK) != 0) {
             if (mVelocity.x != 0) {
-                Vector v2(mPos);
-                v2.z = 0x200000;
-                mUnk_4a0 = KeepOrAddEmitterEntry(mUnk_4a0, 0xc9, v2, 0, 0, 0, 0);
+                Vector emitterPos(mPos);
+                emitterPos.z = 0x200000;
+                mUnk_4a0 = KeepOrAddEmitterEntry(mUnk_4a0, 0xc9, emitterPos, NULL, NULL, NULL, NULL);
             }
             if (mVelocity.y < -0x2000) {
                 mVelocity.y = -0x2000;
@@ -116,21 +116,21 @@ BOOL IronBall::func_ov121_0218cd6c() {
         } else if (mVelocity.x < 0) {
             mFacing = 1;
         }
-        mMainTileContact.RefreshSideContactFlags(0, 0);
+        mMainTileContact.RefreshSideContactFlags(NULL, 0);
         if ((mMainTileContact.mContactFlags & (TILE_CONTACT_SIDE_RIGHT_MASK << mFacing)) != 0) {
             if ((mMainTileContact.mContactFlags & TILE_CONTACT_TOP_MASK) != 0) {
                 mUnk_4a4 = 1;
             }
             {
-                Vector v3(mPos);
+                Vector shiftedPos(mPos);
                 s16 v4 = 20;
-                v3.y = v3.y + 0xc000;
+                shiftedPos.y = shiftedPos.y + 0xc000;
                 if (mFacing != 0) {
-                    v3.x = v3.x - 0xc000;
-                    func_02022a30(0x109, v3, &v4);
+                    shiftedPos.x = shiftedPos.x - 0xc000;
+                    func_02022a30(0x109, shiftedPos, &v4);
                 } else {
-                    v3.x = v3.x + 0xc000;
-                    func_02022a30(0x106, v3, &v4);
+                    shiftedPos.x = shiftedPos.x + 0xc000;
+                    func_02022a30(0x106, shiftedPos, &v4);
                 }
             }
             mFacing = mFacing ^ 1;
@@ -154,35 +154,37 @@ BOOL IronBall::func_ov121_0218cd6c() {
     return TRUE;
 }
 
-BOOL func_ov121_0218cc34(Collider *a, Collider *b) {
-    IronBall *v2;
-    ReactiveObject *v1 = (ReactiveObject *) b->mOwner;
-    v2 = (IronBall *) a->mOwner;
-    if (v1->mGroup == 1) {
-        if (IsColliderOffViewTop(v2->mPos.y, a, v1->mOwnerSlot) != 0) {
+BOOL func_ov121_0218cc34(Collider *selfCollider, Collider *otherCollider) {
+    IronBall *ball;
+    ReactiveObject *otherObject = (ReactiveObject *) otherCollider->mOwner;
+    ball = (IronBall *) selfCollider->mOwner;
+    if (otherObject->mGroup == 1) {
+        if (IsColliderOffViewTop(ball->mPos.y, selfCollider, otherObject->mOwnerSlot) != 0) {
             return TRUE;
         }
-        if (v2->TryClaimContactFromPlayer(a, b) != 0) {
-            a->mDisabledBits = a->mDisabledBits | COLLIDER_DISABLED_UNTIL_CONTACTS_CLEARED;
+        if (ball->TryClaimContactFromPlayer(selfCollider, otherCollider) != 0) {
+            selfCollider->mDisabledBits = selfCollider->mDisabledBits | COLLIDER_DISABLED_UNTIL_CONTACTS_CLEARED;
             return TRUE;
         }
-        v1->func_v25(v2, 0, 0x4000, 0);
+        otherObject->func_v25(ball, 0, 0x4000, 0);
         return TRUE;
     }
-    if (v1->mGroup == WORLD_OBJECT_GROUP_REACTIVE_OBJECT) {
-        u8 v3 = v2->IsRightOfOther(v1);
-        if ((b->mParams.mSecondCategoryMask & 0x400) != 0 || v1->mKindNumber == PROCESS_KIND_IRON_BALL) {
-            if (v1->mKindNumber == PROCESS_KIND_IRON_BALL) {
-                v2->mFacing = v3 ^ 1;
-                s32 v4 = v2->mVelocity.x;
-                if (v3 == ((v4 & 0x80000000) >> 31)) {
-                    v2->mVelocity.x = -v4;
-                    StartSoundId(SE_OBJ_TEKKYU_CRASH, &v2->mPos);
+    if (otherObject->mGroup == WORLD_OBJECT_GROUP_REACTIVE_OBJECT) {
+        u8 rightOfOther = ball->IsRightOfOther(otherObject);
+        if ((otherCollider->mParams.mSecondCategoryMask & 0x400) != 0 ||
+            otherObject->mKindNumber == PROCESS_KIND_IRON_BALL) {
+            if (otherObject->mKindNumber == PROCESS_KIND_IRON_BALL) {
+                ball->mFacing = rightOfOther ^ 1;
+                s32 velocityX = ball->mVelocity.x;
+                if (rightOfOther == ((velocityX & 0x80000000) >> 31)) {
+                    ball->mVelocity.x = -velocityX;
+                    StartSoundId(SE_OBJ_TEKKYU_CRASH, &ball->mPos);
                 }
             } else {
-                v1->mContactSide = v3;
-                v1->mPendingReactions = v1->mPendingReactions | REACTIVE_OBJECT_REACTION_ENEMY_CONTACT;
-                StartSoundId(SE_EMY_KAME_KERU, &v2->mPos);
+                otherObject->mContactSide = rightOfOther;
+                otherObject->mPendingReactions =
+                    otherObject->mPendingReactions | REACTIVE_OBJECT_REACTION_ENEMY_CONTACT;
+                StartSoundId(SE_EMY_KAME_KERU, &ball->mPos);
             }
         }
     }
@@ -198,15 +200,15 @@ s32 IronBall::TryInitOnCreate() {
             return 0;
         }
     }
-    u8 v1 = (mUnk_08 & 0x30) >> 4;
-    if (v1 < 2) {
-        mFacing = v1 ^ 1;
+    u8 facingBits = (mUnk_08 & 0x30) >> 4;
+    if (facingBits < 2) {
+        mFacing = facingBits ^ 1;
     } else {
         mFacing = GetNearestHorizontalSignBit(this, &mPos);
     }
     if ((mUnk_08 & 0x100) != 0) {
         s32 v2;
-        FindNearestSlotObject(&v2, 0);
+        FindNearestSlotObject(&v2, NULL);
         if ((((u32) v2 & 0x80000000) >> 31) ^ mFacing) {
             return 0;
         }
@@ -262,12 +264,12 @@ BOOL IronBall::AdvanceNormalState() {
 }
 
 s32 IronBall::DrawObject() {
-    Vector v1(mPos);
-    Rotation v2 = mRotation;
-    v1.y = v1.y + mDrawOffsetY;
-    CallWrapPositionFunc(&v1, &v2, 1);
-    WriteTranslationMatrix(&gScratchMatrix, v1.x, v1.y, v1.z);
-    ConcatRotationsYXZ(&gScratchMatrix, v2.mAngleX, v2.mAngleY, v2.mAngleZ);
+    Vector drawPos(mPos);
+    Rotation drawRotation = mRotation;
+    drawPos.y = drawPos.y + mDrawOffsetY;
+    CallWrapPositionFunc(&drawPos, &drawRotation, 1);
+    WriteTranslationMatrix(&gScratchMatrix, drawPos.x, drawPos.y, drawPos.z);
+    ConcatRotationsYXZ(&gScratchMatrix, drawRotation.mAngleX, drawRotation.mAngleY, drawRotation.mAngleZ);
     mIronBallNsbmd.mDrawMatrix = gScratchMatrix;
     ModelRender *p = &mIronBallNsbmd;
     p->DrawWithScale(&mScale);

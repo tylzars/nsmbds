@@ -93,5 +93,5 @@ extern const TileBoundsRecord data_ov121_0218df4c;
 extern const ColliderParams data_ov121_0218df10;
 extern const ColliderParams data_ov121_0218df80;
 
-BOOL func_ov121_0218cc34(Collider *a, Collider *b);
-BOOL func_ov121_0218d700(Collider *a, Collider *b);
+BOOL func_ov121_0218cc34(Collider *selfCollider, Collider *otherCollider);
+BOOL func_ov121_0218d700(Collider *selfCollider, Collider *otherCollider);

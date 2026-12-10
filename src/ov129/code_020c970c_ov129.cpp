@@ -193,7 +193,7 @@ BOOL CardHandScene::IsAnotherRoundAllowed() {
     for (s32 i = 0; i < 4; i++) {
         if (gParticipantFlags[i] & 2) {
             if (mScores[i] <= 0) {
-                return 0;
+                return FALSE;
             }
         }
     }
@@ -209,8 +209,8 @@ BOOL CardHandScene::IsAnotherRoundAllowed() {
     return (u32) mScoredRoundCount < roundLimit;
 }
 
-s32 CardHandScene::TryAllowSceneFinish(s32 a) {
-    if (IsValueBetweenInclusive(a, 13, 16) || a == 12) {
+s32 CardHandScene::TryAllowSceneFinish(s32 callerState) {
+    if (IsValueBetweenInclusive(callerState, 13, 16) || callerState == 12) {
         return 1;
     }
     if (mHandlerFunc == &CardHandScene::AdvanceTimersThenNextRoundOrEnd) {
@@ -225,9 +225,9 @@ s32 CardHandScene::TryAllowSceneFinish(s32 a) {
 void CardHandScene::SetupShuffledDeck() {
     mDeckCount = 0;
     for (s32 i = 0; i < 208; i++) {
-        mDeck[i] = 0;
+        mDeck[i] = NULL;
         for (s32 j = 0; j < 4; j++) {
-            mHandCards[i][j] = 0;
+            mHandCards[i][j] = NULL;
         }
     }
     for (s32 i = 0; i < 4; i++) {
@@ -302,10 +302,10 @@ s32 CardHandScene::ComputeHandTotal(s32 playerIndex) {
 DrawPosCard *CardHandScene::PopDeckCard() {
     DrawPosCard *topCard = mDeck[0];
     for (s32 i = 0; i < 207; i++) {
-        if (mDeck[i + 1] != 0) {
+        if (mDeck[i + 1] != NULL) {
             mDeck[i] = mDeck[i + 1];
         } else {
-            mDeck[i] = 0;
+            mDeck[i] = NULL;
             break;
         }
     }
@@ -374,7 +374,7 @@ void CardHandScene::DrawHandsAndTotals() {
             }
             if (mIsHandVisibleByPlayer[i] != 0) {
                 for (s32 j = 207; j >= 0; j--) {
-                    if (mHandCards[j][i] != 0) {
+                    if (mHandCards[j][i] != NULL) {
                         mHandCards[j][i]->DrawIfVisible();
                     }
                 }
@@ -466,10 +466,10 @@ void CardHandScene::DrawResultLinesAndNet() {
             if (mIsWinnerByPlayer[gOwnParticipantIndex] == 1 && ComputeHandTotal(i) <= 21 ||
                 mIsWinnerByPlayer[gOwnParticipantIndex] == 0 && ComputeHandTotal(gOwnParticipantIndex) <= 21) {
                 DrawNumberByDivision(48, lineRow, ComputeHandTotal(gOwnParticipantIndex), 0, 0, 1, 60);
-                DrawMatrixEntryOnLowerAsIs(gMultiEntryLists[19], 64, lineRow, 0);
+                DrawMatrixEntryOnLowerAsIs(gMultiEntryLists[19], 64, lineRow, NULL);
                 DrawEntriesOnLower(data_ov129_0211d4f8[i], 80, lineRow, -1, -1);
                 DrawNumberByDivision(112, lineRow, ComputeHandTotal(i), 0, 0, 1, 60);
-                DrawMatrixEntryOnLowerAsIs(gMultiEntryLists[29], 128, lineRow, 0);
+                DrawMatrixEntryOnLowerAsIs(gMultiEntryLists[29], 128, lineRow, NULL);
                 totalColumn += 96;
                 localPlayer = gOwnParticipantIndex;
                 difference = ComputeHandTotal(localPlayer) - ComputeHandTotal(i);
@@ -491,20 +491,20 @@ void CardHandScene::DrawResultLinesAndNet() {
             }
             func_ov129_020b9194(totalColumn, lineRow, -1, -1);
             if (mIsWinnerByPlayer[gOwnParticipantIndex] == 1) {
-                DrawMatrixEntryOnLowerAsIs(gMultiEntryLists[10], totalColumn + 16 + digitShift, lineRow, 0);
+                DrawMatrixEntryOnLowerAsIs(gMultiEntryLists[10], totalColumn + 16 + digitShift, lineRow, NULL);
             } else {
-                DrawMatrixEntryOnLowerAsIs(gMultiEntryLists[16], totalColumn + 16 + digitShift, lineRow, 0);
+                DrawMatrixEntryOnLowerAsIs(gMultiEntryLists[16], totalColumn + 16 + digitShift, lineRow, NULL);
             }
             DrawNumberByDivision(totalColumn + 48, lineRow, difference, 0, 0, 1, 0);
             if (mIsWinnerByPlayer[gOwnParticipantIndex] == 1 && ComputeHandTotal(gOwnParticipantIndex) == 21) {
-                DrawMatrixEntryOnLowerAsIs(gMultiEntryLists[23], totalColumn + 64, lineRow, 0);
+                DrawMatrixEntryOnLowerAsIs(gMultiEntryLists[23], totalColumn + 64, lineRow, NULL);
                 if (IsTwoCardHandAtLimit(gOwnParticipantIndex)) {
                     DrawNumberByDivision(totalColumn + 80, lineRow, 3, 0, 0, 1, 0);
                 } else {
                     DrawNumberByDivision(totalColumn + 80, lineRow, 2, 0, 0, 1, 0);
                 }
             } else if (mIsWinnerByPlayer[i] == 1 && ComputeHandTotal(i) == 21) {
-                DrawMatrixEntryOnLowerAsIs(gMultiEntryLists[23], totalColumn + 64, lineRow, 0);
+                DrawMatrixEntryOnLowerAsIs(gMultiEntryLists[23], totalColumn + 64, lineRow, NULL);
                 if (IsTwoCardHandAtLimit(i)) {
                     DrawNumberByDivision(totalColumn + 80, lineRow, 3, 0, 0, 1, 0);
                 } else {
@@ -531,16 +531,16 @@ void CardHandScene::DrawResultLinesAndNet() {
         signEntry = gMultiEntryLists[16];
     }
     if (netAmount < 10) {
-        DrawMatrixEntryOnLowerAsIs(signEntry, 176, lineRow + 4, 0);
+        DrawMatrixEntryOnLowerAsIs(signEntry, 176, lineRow + 4, NULL);
     } else {
-        DrawMatrixEntryOnLowerAsIs(signEntry, 160, lineRow + 4, 0);
+        DrawMatrixEntryOnLowerAsIs(signEntry, 160, lineRow + 4, NULL);
     }
     DrawNumberByDivision(192, lineRow + 4, netAmount, 0, -1, 1, 0);
 }
 
 void CardHandScene::DrawTieResult() {
     func_ov129_020b9194(112, 60, -1, -1);
-    DrawMatrixEntryOnBothAsIs(gMultiEntryLists[10], 128, 60, 0);
+    DrawMatrixEntryOnBothAsIs(gMultiEntryLists[10], 128, 60, NULL);
     DrawNumberByDivision(144, 60, 0, -1, -1, 1, 0);
 }
 
@@ -730,7 +730,7 @@ void CardHandScene::StartRevealHands() {
     for (s32 i = 0; i < 4; i++) {
         if (gParticipantFlags[i] & 2) {
             for (s32 j = 0; j < 208; j++) {
-                if (mHandCards[j][i] != 0) {
+                if (mHandCards[j][i] != NULL) {
                     mHandCards[j][i]->SetFaceUpForAllPlayers();
                 }
             }
@@ -1125,15 +1125,15 @@ s32 CardHandScene::ComputePlayerEntryPosY(s32 playerIndex) {
 
 BOOL CardHandScene::IsInputOpenForPlayer(s32 playerIndex) {
     if (mHandlerFunc != &CardHandScene::AdvanceCardRequestOrDone) {
-        return 0;
+        return FALSE;
     }
     if (playerIndex != mCurrentPlayer) {
-        return 0;
+        return FALSE;
     }
     if (mDealer.IsReady()) {
-        return 1;
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
 BOOL CardHandScene::IsPressedOnCardButton(s32 playerIndex) {
@@ -1144,17 +1144,17 @@ BOOL CardHandScene::IsPressedOnCardButton(s32 playerIndex) {
         }
     }
     if (isPressed == 0) {
-        return 0;
+        return FALSE;
     }
     if (!IsInputOpenForPlayer(playerIndex)) {
-        return 0;
+        return FALSE;
     }
     s32 deltaColumn = gTouchRecords[playerIndex].mX - 128;
     s32 deltaRow = gTouchRecords[playerIndex].mY - 32;
     if (deltaColumn >= -64 && deltaColumn <= 64 && deltaRow >= -16 && deltaRow <= 16) {
-        return 1;
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
 BOOL CardHandScene::IsPressedOnDoneButton(s32 playerIndex) {
@@ -1165,17 +1165,17 @@ BOOL CardHandScene::IsPressedOnDoneButton(s32 playerIndex) {
         }
     }
     if (isPressed == 0) {
-        return 0;
+        return FALSE;
     }
     if (!IsInputOpenForPlayer(playerIndex)) {
-        return 0;
+        return FALSE;
     }
     s32 deltaColumn = gTouchRecords[playerIndex].mX - 128;
     s32 deltaRow = gTouchRecords[playerIndex].mY - 72;
     if (deltaColumn >= -64 && deltaColumn <= 64 && deltaRow >= -16 && deltaRow <= 16) {
-        return 1;
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
 void CardHandScene::AddDeckCardToHand(s32 playerIndex) {

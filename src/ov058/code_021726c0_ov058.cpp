@@ -46,11 +46,11 @@ BOOL Togepuku::AdvanceFollowSurfaceThenDive() {
         mTogepukuNsbmdAndNsbca.StartAnimation(0, 0, 0x800, 0);
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (step != -1) {
-        s8 ownerSlot = FindNearestSlotObject(0, 0)->mOwnerSlot;
+        s8 ownerSlot = FindNearestSlotObject(NULL, NULL)->mOwnerSlot;
         AdvancePosByVelocity();
         ApproachTargetVelocityX();
-        Vector *v6 = &gSlotViewVelocity[ownerSlot];
-        mPos.x += v6->x;
+        Vector *slotViewVelocity = &gSlotViewVelocity[ownerSlot];
+        mPos.x += slotViewVelocity->x;
         if (mPos.y + 0x10000 < gSurfaceHeights[gCurrentSlot]) {
             mVelocity.y += 0x200;
             if (mVelocity.y > 0x400) {
@@ -79,15 +79,15 @@ BOOL Togepuku::AdvanceFollowSurfaceThenDive() {
         s32 targetVelocityX = mTargetVelocity.x;
         if (targetVelocityX > 0 && mVelocity.x > -0x200) {
             mRotation.mAngleY += 0x400;
-            s16 v5 = gFacingAngleY[0];
-            if (mRotation.mAngleY > v5) {
-                mRotation.mAngleY = v5;
+            s16 maxAngleY = gFacingAngleY[0];
+            if (mRotation.mAngleY > maxAngleY) {
+                mRotation.mAngleY = maxAngleY;
             }
         } else if (targetVelocityX < 0 && mVelocity.x < 0x200) {
             mRotation.mAngleY -= 0x400;
-            s16 v5 = gFacingAngleY[1];
-            if (mRotation.mAngleY < v5) {
-                mRotation.mAngleY = v5;
+            s16 minAngleY = gFacingAngleY[1];
+            if (mRotation.mAngleY < minAngleY) {
+                mRotation.mAngleY = minAngleY;
             }
         }
         ApproachTargetAngle(&mRotation.mAngleX,
@@ -105,7 +105,7 @@ BOOL Togepuku::AdvanceFollowSurfaceThenDive() {
 }
 
 BOOL Togepuku::AdvanceDiveThenRise() {
-    SlotPlayer *nearestSlotObject = FindNearestSlotObject(0, 0);
+    SlotPlayer *nearestSlotObject = FindNearestSlotObject(NULL, NULL);
     s8 step = mCurrentFuncStep;
     if (step == 0) {
         mVerticalAcceleration = -0x400;
@@ -115,8 +115,8 @@ BOOL Togepuku::AdvanceDiveThenRise() {
         s8 ownerSlot = nearestSlotObject->mOwnerSlot;
         AdvancePosByVelocity();
         ApproachTargetVelocityY();
-        Vector *v4 = &gSlotViewVelocity[ownerSlot];
-        mPos.x += v4->x;
+        Vector *slotViewVelocity = &gSlotViewVelocity[ownerSlot];
+        mPos.x += slotViewVelocity->x;
         if (mPos.y + 0x10000 > gSurfaceHeights[gCurrentSlot]) {
             SetCurrentFunc(&Togepuku::AdvanceJumpUntilBelowSurface);
             return TRUE;
@@ -132,7 +132,7 @@ BOOL Togepuku::AdvanceDiveThenRise() {
 }
 
 BOOL Togepuku::AdvanceJumpUntilBelowSurface() {
-    FindNearestSlotObject(0, 0);
+    FindNearestSlotObject(NULL, NULL);
     s8 step = mCurrentFuncStep;
     if (step == 0) {
         mVelocity.y = 0x4e00;
@@ -169,9 +169,9 @@ BOOL LoadTogepukuFiles(void) {
 }
 
 s32 Togepuku::TryCreateModelsOrLocateTexture() {
-    NNSG3dResFileHeader *v1 = FindSlotFileData(FILE_ENEMY_TOGEPUKU_NSBMD);
-    NNSG3dResFileHeader *v2 = FindSlotFileData(FILE_ENEMY_TOGEPUKU_NSBCA);
-    return mTogepukuNsbmdAndNsbca.TryInitModelAndAnm(v1, v2, 0, 0, 0) != 0;
+    NNSG3dResFileHeader *modelFileData = FindSlotFileData(FILE_ENEMY_TOGEPUKU_NSBMD);
+    NNSG3dResFileHeader *animationFileData = FindSlotFileData(FILE_ENEMY_TOGEPUKU_NSBCA);
+    return mTogepukuNsbmdAndNsbca.TryInitModelAndAnm(modelFileData, animationFileData, 0, 0, 0) != 0;
 }
 
 s32 Togepuku::TryInitOnCreate() {
@@ -225,11 +225,11 @@ BOOL Togepuku::AdvanceNormalState() {
 }
 
 s32 Togepuku::DrawObject() {
-    Vector v1 = mPos;
-    Rotation v2 = mRotation;
-    CallWrapPositionFunc(&v1, &v2, 1);
-    WriteTranslationMatrix(&gScratchMatrix, v1.x, v1.y, v1.z);
-    ConcatRotationsYXZ(&gScratchMatrix, v2.mAngleX, v2.mAngleY, v2.mAngleZ);
+    Vector drawPos = mPos;
+    Rotation drawRotation = mRotation;
+    CallWrapPositionFunc(&drawPos, &drawRotation, 1);
+    WriteTranslationMatrix(&gScratchMatrix, drawPos.x, drawPos.y, drawPos.z);
+    ConcatRotationsYXZ(&gScratchMatrix, drawRotation.mAngleX, drawRotation.mAngleY, drawRotation.mAngleZ);
     RefreshDrawScale();
     mTogepukuNsbmdAndNsbca.mDrawMatrix = gScratchMatrix;
     mTogepukuNsbmdAndNsbca.DrawWithScale(&mDrawScale);
@@ -240,9 +240,9 @@ void Togepuku::NotifyEndRequested() {}
 
 s32 Togepuku::Release() {
     if ((mUnk_08 & 0x10) != 0) {
-        ReactiveObject *v1 = (ReactiveObject *) FindObjectById(mUnk_4ac);
-        if (v1 != 0) {
-            v1->mFirstTimer = 0xff;
+        ReactiveObject *reactiveObject = (ReactiveObject *) FindObjectById(mUnk_4ac);
+        if (reactiveObject != NULL) {
+            reactiveObject->mFirstTimer = 0xff;
         }
     }
     return TRUE;

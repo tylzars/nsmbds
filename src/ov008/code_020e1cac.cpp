@@ -53,13 +53,13 @@ void UploadTexturePalette(const void *src, u32 offset, u32 size) {
 }
 
 s32 GetDictionaryIndexByName(NNSG3dResDict *dict, const u8 *name) {
-    Unk0205a390K v1;
-    v1.mUnk_00 = 0;
-    v1.mUnk_04 = 0;
-    v1.mUnk_08 = 0;
-    v1.mUnk_0c = 0;
-    strcpy((u8 *) &v1, name);
-    return NNS_G3dGetResDictIdxByName(dict, &v1);
+    Unk0205a390K nameBuffer;
+    nameBuffer.mUnk_00 = 0;
+    nameBuffer.mUnk_04 = 0;
+    nameBuffer.mUnk_08 = 0;
+    nameBuffer.mUnk_0c = 0;
+    strcpy((u8 *) &nameBuffer, name);
+    return NNS_G3dGetResDictIdxByName(dict, &nameBuffer);
 }
 
 u32 ComputeTextureOffset(NNSG3dResMatData *material) {
@@ -97,51 +97,51 @@ void FreeMessageFile(void) {
 void AdvanceFadeAndSelectionState(void) {
     switch (data_ov008_020f15b4) {
         case 1: {
-            u32 v1;
+            u32 layerBits;
             data_ov008_020f15bc = 30;
             StartOptionsWithFirstSelected();
             data_ov008_020f15b4 = 4;
-            v1 = gDispcntLayerBits & ~3;
-            reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | (v1 << 8);
-            gDispcntLayerBits = v1;
+            layerBits = gDispcntLayerBits & ~3;
+            reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | (layerBits << 8);
+            gDispcntLayerBits = layerBits;
             G2x_SetBlendBrightness_(&reg_G2_BLDCNT, 0x3f, -16);
             break;
         }
         case 4: {
-            s32 v1 = data_ov008_020f15bc - 1;
-            s32 v2;
-            data_ov008_020f15bc = v1;
-            if (v1 <= 0) {
+            s32 remaining = data_ov008_020f15bc - 1;
+            s32 brightness;
+            data_ov008_020f15bc = remaining;
+            if (remaining <= 0) {
                 G2x_SetBlendBrightness_(&reg_G2_BLDCNT, 0x3f, 0);
                 data_ov008_020f15b4 = 5;
                 return;
             }
-            v2 = (v1 << 4) / 30;
-            if (v2 > 16) {
-                v2 = 16;
-            } else if (v2 < 0) {
-                v2 = 0;
+            brightness = (remaining << 4) / 30;
+            if (brightness > 16) {
+                brightness = 16;
+            } else if (brightness < 0) {
+                brightness = 0;
             }
-            G2x_SetBlendBrightness_(&reg_G2_BLDCNT, 0x3f, -v2);
+            G2x_SetBlendBrightness_(&reg_G2_BLDCNT, 0x3f, -brightness);
             break;
         }
         case 5:
         case 6: {
-            u16 v1 = data_02087650[data_02087634].mPressedBits;
-            if ((v1 & 0x20) != 0) {
+            u16 pressedBits = data_02087650[data_02087634].mPressedBits;
+            if ((pressedBits & 0x20) != 0) {
                 if (data_ov008_020f15b0 == 0) {
                     return;
                 }
                 data_ov008_020f15b0 = data_ov008_020f15b0 - 1;
-                StartSoundId(SE_SYS_CURSOR, 0);
-            } else if ((v1 & 0x10) != 0) {
+                StartSoundId(SE_SYS_CURSOR, NULL);
+            } else if ((pressedBits & 0x10) != 0) {
                 if (data_ov008_020f15b0 >= 1) {
                     return;
                 }
                 data_ov008_020f15b0 = data_ov008_020f15b0 + 1;
-                StartSoundId(SE_SYS_CURSOR, 0);
-            } else if ((v1 & 1) != 0) {
-                StartSoundId(SE_SYS_DECIDE, 0);
+                StartSoundId(SE_SYS_CURSOR, NULL);
+            } else if ((pressedBits & 1) != 0) {
+                StartSoundId(SE_SYS_DECIDE, NULL);
                 switch (data_ov008_020f15b4) {
                     case 5:
                         if (data_ov008_020f15b0 != 0) {
@@ -159,8 +159,8 @@ void AdvanceFadeAndSelectionState(void) {
                         }
                         break;
                 }
-            } else if ((v1 & 2) != 0) {
-                StartSoundId(SE_SYS_DECIDE, 0);
+            } else if ((pressedBits & 2) != 0) {
+                StartSoundId(SE_SYS_DECIDE, NULL);
                 switch (data_ov008_020f15b4) {
                     case 5:
                         StartOptionsWithSecondSelected();
@@ -192,7 +192,7 @@ void AdvanceFadeAndSelectionState(void) {
             if ((data_02087650[data_02087634].mPressedBits & 1) == 0) {
                 return;
             }
-            StartSoundId(SE_SYS_DECIDE, 0);
+            StartSoundId(SE_SYS_DECIDE, NULL);
             RequestObjectAndFadeOut(4, 0);
             data_ov008_020f15b4 = 9;
             break;
@@ -216,7 +216,7 @@ void DrawChoicePanelByState(void) {
             break;
     }
     data_ov008_020f15d0.DrawLinesAndOptions(0, 0);
-    func_0201486c(0, 0, 0);
+    func_0201486c(0, 0, NULL);
 }
 
 void StartChoicePanelAndSetProgressFlag(void) {
@@ -274,18 +274,18 @@ BOOL IsTextureEntryFlagged(s32 rowIndex) {
                           .mFlagsByEntry[gStaffrollTextureEntries[rowIndex].mWorldIndex]
                                         [gStaffrollTextureEntries[rowIndex].mSaveCacheEntryIndex] &
                       0x10) != 0) {
-                return 1;
+                return TRUE;
             }
         } else {
             if ((u8) (gSaveCache.mFirstEntryFlags
                           .mFlagsByEntry[gStaffrollTextureEntries[rowIndex].mWorldIndex]
                                         [gStaffrollTextureEntries[rowIndex].mSaveCacheEntryIndex] &
                       0x80) != 0) {
-                return 1;
+                return TRUE;
             }
         }
     }
-    return 0;
+    return FALSE;
 }
 
 void SetTextureEntryFlag(s32 rowIndex, s32 isSet) {
@@ -374,57 +374,59 @@ s32 ComputeNextFlaggedTextureEntry(s16 previousIndex) {
 }
 
 BOOL LoadStaffrollFiles(void) {
-    LoadedFile *v1 = AcquireHeapFileInActiveSlots(FILE_DEMO_STAFFROLL_NSBMD, 0);
-    BOOL v2 = AcquireHeapFileInActiveSlots(FILE_DEMO_STAFFROLL_BACK_NSBMD, 0) != 0;
-    BOOL v3 = AcquireHeapFileInActiveSlots(FILE_DEMO_STAFFROLL_NSBCA, 0) != 0;
-    BOOL v4 = AcquireHeapFileInActiveSlots(FILE_DEMO_STAFFROLL_NSBTP, 0) != 0;
-    if (v1 != 0 && v2 != 0 && v3 != 0 && v4 != 0) {
-        return 1;
+    LoadedFile *modelFile = AcquireHeapFileInActiveSlots(FILE_DEMO_STAFFROLL_NSBMD, 0);
+    BOOL backModelAcquired = AcquireHeapFileInActiveSlots(FILE_DEMO_STAFFROLL_BACK_NSBMD, 0) != NULL;
+    BOOL nsbcaAcquired = AcquireHeapFileInActiveSlots(FILE_DEMO_STAFFROLL_NSBCA, 0) != NULL;
+    BOOL nsbtpAcquired = AcquireHeapFileInActiveSlots(FILE_DEMO_STAFFROLL_NSBTP, 0) != NULL;
+    if (modelFile != NULL && backModelAcquired != 0 && nsbcaAcquired != 0 && nsbtpAcquired != 0) {
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
 BOOL LoadEndKpFiles(void) {
-    LoadedFile *v1 = AcquireHeapFileInActiveSlots(FILE_DEMO_END_KP_NSBMD, 0);
-    BOOL v2 = AcquireHeapFileInActiveSlots(FILE_DEMO_END_KP_NSBCA, 0) != 0;
-    if (v1 != 0 && v2 != 0) {
-        return 1;
+    LoadedFile *modelFile = AcquireHeapFileInActiveSlots(FILE_DEMO_END_KP_NSBMD, 0);
+    BOOL nsbcaAcquired = AcquireHeapFileInActiveSlots(FILE_DEMO_END_KP_NSBCA, 0) != NULL;
+    if (modelFile != NULL && nsbcaAcquired != 0) {
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
 BOOL LoadEndKpjrFiles(void) {
-    LoadedFile *v1 = AcquireHeapFileInActiveSlots(FILE_ENEMY_KOOPAJR_DEMO_NSBMD, 0);
-    BOOL v2 = AcquireHeapFileInActiveSlots(FILE_DEMO_END_KPJR_NSBCA, 0) != 0;
-    if (v1 != 0 && v2 != 0) {
-        return 1;
+    LoadedFile *modelFile = AcquireHeapFileInActiveSlots(FILE_ENEMY_KOOPAJR_DEMO_NSBMD, 0);
+    BOOL nsbcaAcquired = AcquireHeapFileInActiveSlots(FILE_DEMO_END_KPJR_NSBCA, 0) != NULL;
+    if (modelFile != NULL && nsbcaAcquired != 0) {
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
 BOOL LoadStaffrollAndEndFiles(void) {
-    BOOL v1 = LoadStaffrollFiles();
-    BOOL v2 = LoadEndKpFiles();
-    BOOL v3 = LoadEndKpjrFiles();
-    if (v1 != 0 && v2 != 0 && v3 != 0) {
-        return 1;
+    BOOL staffrollLoaded = LoadStaffrollFiles();
+    BOOL endKpLoaded = LoadEndKpFiles();
+    BOOL endKpjrLoaded = LoadEndKpjrFiles();
+    if (staffrollLoaded != 0 && endKpLoaded != 0 && endKpjrLoaded != 0) {
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
 void UploadModelTextureAndPalette(NNSG3dResMdl *model, const char *materialName, u8 *textureData, u32 textureSize,
                                   u8 *plttData, s32 plttSize) {
-    NNSG3dResMat *v1 = PTR_AT(NNSG3dResMat, model, model->mOfsMat);
-    NNSG3dResDictEntryHeader *v2;
-    NNSG3dResMatData *v3;
+    NNSG3dResMat *materialBlock = PTR_AT(NNSG3dResMat, model, model->mOfsMat);
+    NNSG3dResDictEntryHeader *firstDictEntry;
+    NNSG3dResMatData *materialData;
     u32 textureOffset;
     s32 paletteOffset;
     s32 materialIndex;
     materialIndex = GetMaterialIndexByName(model, materialName);
-    v2 = PTR_AT(NNSG3dResDictEntryHeader, &v1->mDict, v1->mDict.mOfsEntry);
-    v3 = PTR_AT(NNSG3dResMatData, v1, PTR_AT(NNSG3dResDictEntryHeader, v2, v2->mSizeUnit * materialIndex)->mUnk_04);
-    textureOffset = ComputeTextureOffset(v3);
-    paletteOffset = ComputePaletteOffset(v3);
+    firstDictEntry = PTR_AT(NNSG3dResDictEntryHeader, &materialBlock->mDict, materialBlock->mDict.mOfsEntry);
+    materialData =
+        PTR_AT(NNSG3dResMatData, materialBlock,
+               PTR_AT(NNSG3dResDictEntryHeader, firstDictEntry, firstDictEntry->mSizeUnit * materialIndex)->mUnk_04);
+    textureOffset = ComputeTextureOffset(materialData);
+    paletteOffset = ComputePaletteOffset(materialData);
     FlushCacheRangeOrAll(textureData, textureSize);
     GX_BeginLoadTex();
     GX_LoadTex(textureData, textureOffset, textureSize);
@@ -435,21 +437,22 @@ void UploadModelTextureAndPalette(NNSG3dResMdl *model, const char *materialName,
     GX_EndLoadTexPltt();
 }
 
-void DrawQuadWithModelTexture(s32 a, NNSG3dResMdl *b, u32 c, u32 d) {
-    NNSG3dResMat *v1;
-    NNSG3dResMatData *v2;
-    MtxFx43 v3;
+void DrawQuadWithModelTexture(s32 zTranslation, NNSG3dResMdl *model, u32 textureOffset, u32 paletteOffset) {
+    NNSG3dResMat *materialBlock;
+    NNSG3dResMatData *materialData;
+    MtxFx43 combinedMatrix;
     NNS_G3dGeFlushBuffer();
-    v1 = PTR_AT(NNSG3dResMat, b, b->mOfsMat);
-    NNSG3dResDictEntryHeader *e2 = PTR_AT(NNSG3dResDictEntryHeader, &v1->mDict, v1->mDict.mOfsEntry);
-    v2 = PTR_AT(NNSG3dResMatData, v1, e2->mUnk_04);
-    reg_G3_TEXIMAGE_PARAM = v2->mTexImageParam + (c >> 3);
-    reg_G3_TEXPLTT_BASE = v2->mTexPlttBase + (d >> 4);
-    WriteTranslationMatrix(&gScratchMatrix, 0x80000, -0x60000, a);
+    materialBlock = PTR_AT(NNSG3dResMat, model, model->mOfsMat);
+    NNSG3dResDictEntryHeader *firstDictEntry =
+        PTR_AT(NNSG3dResDictEntryHeader, &materialBlock->mDict, materialBlock->mDict.mOfsEntry);
+    materialData = PTR_AT(NNSG3dResMatData, materialBlock, firstDictEntry->mUnk_04);
+    reg_G3_TEXIMAGE_PARAM = materialData->mTexImageParam + (textureOffset >> 3);
+    reg_G3_TEXPLTT_BASE = materialData->mTexPlttBase + (paletteOffset >> 4);
+    WriteTranslationMatrix(&gScratchMatrix, 0x80000, -0x60000, zTranslation);
     func_020449f8(&gScratchMatrix, 0x20000, 0x20000, 0x20000);
-    MTX_Concat43(&gScratchMatrix, &gViewMatrix, &v3);
+    MTX_Concat43(&gScratchMatrix, &gViewMatrix, &combinedMatrix);
     reg_G3_MTX_MODE = 1;
-    G3_LoadMtx43(&v3);
+    G3_LoadMtx43(&combinedMatrix);
     reg_G3_MTX_MODE = 3;
     reg_G3_MTX_IDENTITY = 0;
     reg_G3_MTX_MODE = 2;

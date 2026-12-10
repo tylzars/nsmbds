@@ -110,7 +110,7 @@ BOOL QueueModelTextureAndPalette(NNSG3dResMdl *model, const char *materialName, 
                                  u8 *palette, s32 paletteSize, u32 extraTextureOffset, u32 extraPaletteOffset);
 void UploadModelTextureAndPalette(NNSG3dResMdl *model, const char *materialName, u8 *textureData, u32 textureSize,
                                   u8 *plttData, s32 plttSize);
-void DrawQuadWithModelTexture(s32 a, NNSG3dResMdl *b, u32 c, u32 d);
+void DrawQuadWithModelTexture(s32 zTranslation, NNSG3dResMdl *model, u32 textureOffset, u32 paletteOffset);
 void func_ov008_020e2d0c(void);
 void StartChoicePanelAndSetProgressFlag(void);
 BOOL IsAnyUploadQueued(void);

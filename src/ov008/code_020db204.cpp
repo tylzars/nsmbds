@@ -59,15 +59,15 @@ Unk020e98d8 gCursorFilePairs[2] = {{0x61c, 0x61b}, {0x61e, 0x61d}};
 
 inline Vector::Vector() {}
 
-void RoamingModel::DrawModelsWithTexPlttBase(MtxFx43 *a, Vector *b, Vector *c) {
+void RoamingModel::DrawModelsWithTexPlttBase(MtxFx43 *drawMatrix, Vector *scale, Vector *roamingOffset) {
     u16 tableValue = gTexturePaletteOffsetByKind[mKind];
     if (tableValue != 0xffff) {
         NNSG3dResMatData *material = mBodyNsbmdAndNsbca.GetMatData(0);
         u16 v6 = gTexturePaletteOffsetByKind[mKind];
         material->mTexPlttBase = v6 + gTexPlttBase;
     }
-    mBodyNsbmdAndNsbca.mDrawMatrix = *a;
-    mBodyNsbmdAndNsbca.DrawWithScale(b);
+    mBodyNsbmdAndNsbca.mDrawMatrix = *drawMatrix;
+    mBodyNsbmdAndNsbca.DrawWithScale(scale);
     if (mKind == 0) {
         MtxFx43 nodeMatrix;
         if (mBodyNsbmdAndNsbca.TryGetNodeMatrix(3, &nodeMatrix) == 0) {
@@ -78,14 +78,14 @@ void RoamingModel::DrawModelsWithTexPlttBase(MtxFx43 *a, Vector *b, Vector *c) {
         ConcatRotationMatrixY(&gScratchMatrix, -0x8000);
         ConcatTranslationMatrix(&gScratchMatrix, 0, 0x5000, 0);
         mSecondNsbmd.mDrawMatrix = gScratchMatrix;
-        mSecondNsbmd.DrawWithScale(b);
+        mSecondNsbmd.DrawWithScale(scale);
     } else if (mKind == 1) {
         MtxFx43 translation;
         MtxFx43 combinedMatrix;
-        WriteTranslationMatrix(&translation, 0, -c->y, 0);
-        MTX_Concat43(&translation, a, &combinedMatrix);
+        WriteTranslationMatrix(&translation, 0, -roamingOffset->y, 0);
+        MTX_Concat43(&translation, drawMatrix, &combinedMatrix);
         mSecondNsbmd.mDrawMatrix = combinedMatrix;
-        mSecondNsbmd.DrawWithScale(b);
+        mSecondNsbmd.DrawWithScale(scale);
     }
 }
 
@@ -107,14 +107,15 @@ void RoamingModel::StartAnimations(s32 animationIndex) {
 
 BOOL LoadFilesAndTexPlttBase(void) {
     LoadedFile *modelFile = AcquireHeapFileInActiveSlots(FILE_ENEMY_HAMMER_BROS_NSBMD, 0);
-    if (modelFile != 0) {
+    if (modelFile != NULL) {
         NNSG3dResMdlSet *modelSet = NNS_G3dGetMdlSet((NNSG3dResFileHeader *) modelFile);
-        NNSG3dResDictEntryHeader *e1 = PTR_AT(NNSG3dResDictEntryHeader, &modelSet->mDict, modelSet->mDict.mOfsEntry);
-        NNSG3dResMdl *model = PTR_AT(NNSG3dResMdl, modelSet, e1->mUnk_04);
+        NNSG3dResDictEntryHeader *modelDictEntry =
+            PTR_AT(NNSG3dResDictEntryHeader, &modelSet->mDict, modelSet->mDict.mOfsEntry);
+        NNSG3dResMdl *model = PTR_AT(NNSG3dResMdl, modelSet, modelDictEntry->mUnk_04);
         NNSG3dResMat *materialBlock = PTR_AT(NNSG3dResMat, model, model->mOfsMat);
-        NNSG3dResDictEntryHeader *e2 =
+        NNSG3dResDictEntryHeader *materialDictEntry =
             PTR_AT(NNSG3dResDictEntryHeader, &materialBlock->mDict, materialBlock->mDict.mOfsEntry);
-        NNSG3dResMatData *materialEntry = PTR_AT(NNSG3dResMatData, materialBlock, e2->mUnk_04);
+        NNSG3dResMatData *materialEntry = PTR_AT(NNSG3dResMatData, materialBlock, materialDictEntry->mUnk_04);
         gTexPlttBase = materialEntry->mTexPlttBase;
     }
     AcquireHeapFileInActiveSlots(FILE_ENEMY_HAMMER_BROS_NSBCA, 0);
@@ -140,8 +141,8 @@ s32 ScriptedCursor::TryInitOnCreate() {
     mScale.z = 0x1000;
     mIsModelShown = 1;
     mCursorModel.StartAnimation(0, 0, 0x1000, 0);
-    Unk020daaacB v1 = *(Unk020daaacB *) &mUnk_08;
-    mScriptIndex = v1.mUnk_00;
+    Unk020daaacB creationParams = *(Unk020daaacB *) &mUnk_08;
+    mScriptIndex = creationParams.mUnk_00;
     mScriptPairPtr = gCurrentScriptPairs[mScriptIndex];
     mIsAnimationReversed = 0;
     s32 v3 = 0x1000;
@@ -156,31 +157,31 @@ s32 ScriptedCursor::TryInitOnCreate() {
             mPlayerCursorNsbmdAndMoveNsbca.mFrameIndexCounter.GetFrameCount() << 12;
     }
     if ((mScriptPairPtr[1] & 8) != 0) {
-        s32 v2 = mPlayerCursorNsbmdAndMoveNsbca.mFrameIndexCounter.GetFrameCount() << 6;
-        v2 = 0x1000 - v2;
-        if (v2 < 0) {
-            v2 = 0;
+        s32 initialScale = mPlayerCursorNsbmdAndMoveNsbca.mFrameIndexCounter.GetFrameCount() << 6;
+        initialScale = 0x1000 - initialScale;
+        if (initialScale < 0) {
+            initialScale = 0;
         }
-        mScale.x = v2;
-        mScale.y = v2;
-        mScale.z = v2;
+        mScale.x = initialScale;
+        mScale.y = initialScale;
+        mScale.z = initialScale;
     }
     SetState(SCRIPTED_CURSOR_STATE_FOLLOW_PATH);
     return 1;
 }
 
 s32 ScriptedCursor::TryCreateModelsOrLocateTexture() {
-    Unk020daaacA v1 = *(Unk020daaacA *) &mUnk_08;
-    s32 v2 = gSaveCache.mWorldIndex;
-    mFilePairIndex = (v1.mUnk_00 >> 28) & 1;
-    NNSG3dResFileHeader *v3 = FindSlotFileData(gCursorFilePairs[mFilePairIndex].mModelFileId);
-    NNSG3dResFileHeader *v4 = FindSlotFileData(gCursorFilePairs[mFilePairIndex].mAnimationFileId);
-    if (mCursorModel.TryInitModelAndAnm(v3, v4, 0, 0, 0) == 0) {
+    Unk020daaacA creationParams = *(Unk020daaacA *) &mUnk_08;
+    s32 worldIndex = gSaveCache.mWorldIndex;
+    mFilePairIndex = (creationParams.mUnk_00 >> 28) & 1;
+    NNSG3dResFileHeader *cursorModelFile = FindSlotFileData(gCursorFilePairs[mFilePairIndex].mModelFileId);
+    NNSG3dResFileHeader *cursorAnimationFile = FindSlotFileData(gCursorFilePairs[mFilePairIndex].mAnimationFileId);
+    if (mCursorModel.TryInitModelAndAnm(cursorModelFile, cursorAnimationFile, 0, 0, 0) == 0) {
         return 0;
     }
-    NNSG3dResFileHeader *v5 = FindSlotFileData(FILE_MAP_PLAYER_CURSOR_NSBMD);
-    NNSG3dResFileHeader *v6 = FindSlotFileData(GetWorldFileId(v2, 1));
-    if (mPlayerCursorNsbmdAndMoveNsbca.TryInitModelAndAnm(v5, v6, 0, 0, 0) != 0) {
+    NNSG3dResFileHeader *playerCursorModelFile = FindSlotFileData(FILE_MAP_PLAYER_CURSOR_NSBMD);
+    NNSG3dResFileHeader *playerCursorMoveFile = FindSlotFileData(GetWorldFileId(worldIndex, 1));
+    if (mPlayerCursorNsbmdAndMoveNsbca.TryInitModelAndAnm(playerCursorModelFile, playerCursorMoveFile, 0, 0, 0) != 0) {
         return 1;
     }
     return 0;
@@ -196,9 +197,9 @@ void ScriptedCursor::NotifyEndRequested() {}
 s32 ScriptedCursor::DrawObject() {
     if ((gWorldMapFlags & 1) != 0) {
         if (mIsModelShown != 0) {
-            Vector v1(0x1000, 0x1000, 0x1000);
+            Vector unitScale(0x1000, 0x1000, 0x1000);
             WriteTranslationMatrix(&gScratchMatrix, mPos.x, mPos.y, mPos.z);
-            mPlayerCursorNsbmdAndMoveNsbca.DrawWithMatrixAndScale(&gScratchMatrix, &v1);
+            mPlayerCursorNsbmdAndMoveNsbca.DrawWithMatrixAndScale(&gScratchMatrix, &unitScale);
             mPlayerCursorNsbmdAndMoveNsbca.TryGetNodeMatrix(0, &gScratchMatrix);
             mNodePos.x = gScratchMatrix.mRows[3].x;
             mNodePos.y = gScratchMatrix.mRows[3].y;
@@ -207,23 +208,23 @@ s32 ScriptedCursor::DrawObject() {
                 if (mIsAnimationReversed != 0) {
                     ConcatRotationMatrixY(&gScratchMatrix, -0x8000);
                 }
-                MtxFx43 v2 = gScratchMatrix;
+                MtxFx43 cursorMatrix = gScratchMatrix;
                 if (mState == SCRIPTED_CURSOR_STATE_HIDE_TIMER) {
-                    v2.mRows[0].x = 0x1000;
-                    v2.mRows[0].y = 0;
-                    v2.mRows[0].z = 0;
-                    v2.mRows[1].x = 0;
-                    v2.mRows[1].y = 0x1000;
-                    v2.mRows[1].z = 0;
-                    v2.mRows[2].x = 0;
-                    v2.mRows[2].y = 0;
-                    v2.mRows[2].z = 0x1000;
+                    cursorMatrix.mRows[0].x = 0x1000;
+                    cursorMatrix.mRows[0].y = 0;
+                    cursorMatrix.mRows[0].z = 0;
+                    cursorMatrix.mRows[1].x = 0;
+                    cursorMatrix.mRows[1].y = 0x1000;
+                    cursorMatrix.mRows[1].z = 0;
+                    cursorMatrix.mRows[2].x = 0;
+                    cursorMatrix.mRows[2].y = 0;
+                    cursorMatrix.mRows[2].z = 0x1000;
                 }
-                mCursorModel.DrawWithMatrixAndScale(&v2, &mScale);
+                mCursorModel.DrawWithMatrixAndScale(&cursorMatrix, &mScale);
             }
         } else {
-            Vector v3(gCameraTargetPos.x, gCameraTargetPos.y, gCameraTargetPos.z);
-            mRemainingDistance = ApproachTargetValueByFraction(&mNodePos.x, v3.x, 0x200, 0x10000, 0x4400);
+            Vector cameraTarget(gCameraTargetPos.x, gCameraTargetPos.y, gCameraTargetPos.z);
+            mRemainingDistance = ApproachTargetValueByFraction(&mNodePos.x, cameraTarget.x, 0x200, 0x10000, 0x4400);
         }
         gCameraTargetPos.x = mNodePos.x;
         gCameraTargetPos.y = 0;
@@ -255,33 +256,33 @@ void ScriptedCursor::EnterFollowPath() {
     mOnGroundObjectId = 0;
     mPrevHeight = mNodePos.y;
     mIsInAir = 0;
-    u8 v1 = mScriptPairPtr[1];
-    if ((v1 & 4) != 0) {
-        gBuildingIndex = v1 & 3;
+    u8 pairFlags = mScriptPairPtr[1];
+    if ((pairFlags & 4) != 0) {
+        gBuildingIndex = pairFlags & 3;
     }
 }
 
 void ScriptedCursor::AdvanceFollowPath() {
-    u8 v1 = mScriptPairPtr[1];
-    if ((v1 & 4) != 0) {
+    u8 pairFlags = mScriptPairPtr[1];
+    if ((pairFlags & 4) != 0) {
         if (mScale.x != 0) {
             mScale.x = mScale.x - 0x40;
             mScale.y = mScale.y - 0x40;
             mScale.z = mScale.z - 0x40;
         }
-    } else if ((v1 & 8) != 0) {
+    } else if ((pairFlags & 8) != 0) {
         if (mScale.x < 0x1000) {
             mScale.x = mScale.x + 0x40;
             mScale.y = mScale.y + 0x40;
             mScale.z = mScale.z + 0x40;
         }
     } else {
-        s32 v2 = mNodePos.y;
+        s32 nodeHeight = mNodePos.y;
         s32 v3 = mPrevHeight;
-        mPrevHeight = v2;
-        u8 v4 = mIsInAir;
-        v3 = v2 - v3;
-        if (v4 != 0) {
+        mPrevHeight = nodeHeight;
+        u8 wasInAir = mIsInAir;
+        v3 = nodeHeight - v3;
+        if (wasInAir != 0) {
             if (v3 < 0) {
                 v3 = -v3;
             }
@@ -294,12 +295,12 @@ void ScriptedCursor::AdvanceFollowPath() {
                 CreateEmitterAt(13, &mNodePos);
                 mIsInAir = 1;
             } else {
-                mOnGroundObjectId = KeepOrAddEmitterEntry(mOnGroundObjectId, 21, mNodePos, 0, 0, 0, 0);
+                mOnGroundObjectId = KeepOrAddEmitterEntry(mOnGroundObjectId, 21, mNodePos, NULL, NULL, NULL, NULL);
             }
             if (mFilePairIndex == 0) {
                 if (mCursorModel.mFrameIndexCounter.DoesStepPassFrame(3) != 0 ||
                     mCursorModel.mFrameIndexCounter.DoesStepPassFrame(18) != 0) {
-                    StartSoundId(SE_EMY_MAP_KPJR_FOOT, 0);
+                    StartSoundId(SE_EMY_MAP_KPJR_FOOT, NULL);
                 }
             }
         }
@@ -309,21 +310,21 @@ void ScriptedCursor::AdvanceFollowPath() {
     if (mPlayerCursorNsbmdAndMoveNsbca.mFrameIndexCounter.IsAtEnd() == 0) {
         return;
     }
-    u8 v5 = mScriptPairPtr[1];
-    if ((v5 & 4) != 0) {
-        gBuildingIndex = v5 & 3;
+    u8 previousPairFlags = mScriptPairPtr[1];
+    if ((previousPairFlags & 4) != 0) {
+        gBuildingIndex = previousPairFlags & 3;
         gWorldMapFlags = gWorldMapFlags | 0x10;
-    } else if ((v5 & 8) != 0) {
+    } else if ((previousPairFlags & 8) != 0) {
         mScale.x = 0x1000;
         mScale.y = 0x1000;
         mScale.z = 0x1000;
     }
     mScriptPairPtr = mScriptPairPtr + 2;
     if ((mScriptPairPtr[1] & 4) != 0 && mFilePairIndex != 0) {
-        StartSoundId(SE_EMY_MAP_KPJR_JUMP, 0);
+        StartSoundId(SE_EMY_MAP_KPJR_JUMP, NULL);
     }
     if ((mScriptPairPtr[1] & 0x20) != 0 && mFilePairIndex != 0) {
-        StartSoundId(SE_VOC_MAP_P_HELP, 0);
+        StartSoundId(SE_VOC_MAP_P_HELP, NULL);
     }
     if (mScriptPairPtr[0] == 0xff) {
         if ((u16) (gCurrentNodes[gSaveCache.mCourseIndex].mBits & 0x10) != 0) {
@@ -386,9 +387,9 @@ void ScriptedCursor::AdvanceEndTimer() {
     this->RequestEnd();
 }
 
-void ScriptedCursor::SetState(s32 a) {
-    mState = a;
-    mStateFunc = data_ov008_020ee7bc[a];
+void ScriptedCursor::SetState(s32 newState) {
+    mState = newState;
+    mStateFunc = data_ov008_020ee7bc[newState];
     mEnterPending = 1;
 }
 
