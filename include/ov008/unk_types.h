@@ -321,6 +321,13 @@ extern s32 gAddedLineCount;
 
 extern u8 gSelectedOptionIndex;
 
+#define CHOICE_PANEL_STATE_FADE_IN_UNTIL_TIMER 4
+#define CHOICE_PANEL_STATE_FIRST_SELECTED 5
+#define CHOICE_PANEL_STATE_SECOND_SELECTED 6
+#define CHOICE_PANEL_STATE_LINES_UNTIL_TIMER_WRITE_SLOT 7
+#define CHOICE_PANEL_STATE_LINES_UNTIL_TIMER_AND_PRESS 8
+#define CHOICE_PANEL_STATE_FADE_OUT_REQUESTED 9
+
 extern u8 gChoicePanelState;
 
 extern s32 gTextureFrameCount;
@@ -358,6 +365,8 @@ typedef struct WorldMapPathPosition {
 } WorldMapPathPosition;
 extern WorldMapPathPosition *gCurrentDragonPositions;
 
+#define WORLD_MAP_NODE_EXIT_LIST_END 0xff
+
 typedef struct WorldMapNodeExit {
     BOOL IsExitAndPathBitsMatching();
     BOOL IsDestinationNodeBitsMatching();
@@ -381,6 +390,13 @@ extern WorldMapNode *gCurrentNodes;
 extern s32 gFadeFrames;
 
 extern s32 gStateTimer;
+
+#define SUB_SCREEN_STATE_UNTIL_LINES_AT_HOME 2
+#define SUB_SCREEN_STATE_UNTIL_TIMER_START_FLY_OFF 3
+#define SUB_SCREEN_STATE_LINES_FLY_OFF 4
+#define SUB_SCREEN_STATE_UNTIL_TIMER_NEXT_GROUP 5
+#define SUB_SCREEN_STATE_UNTIL_BLEND_FADE_REQUEST 6
+#define SUB_SCREEN_STATE_BLEND_FADE_UNTIL_FRAMES 7
 
 extern s32 gSubScreenState;
 

@@ -152,7 +152,7 @@ void WorldMap::PickRoamingExits() {
             exitRecord = gCurrentNodes[roamingNode].mRecords;
             n = 0;
             for (e = 0; e < 4; exitRecord++, e++) {
-                if (exitRecord->mDestinationNodeIndex == 0xff) {
+                if (exitRecord->mDestinationNodeIndex == WORLD_MAP_NODE_EXIT_LIST_END) {
                     break;
                 }
                 if (exitRecord->IsExitAndPathBitsMatching() != 0) {
@@ -165,7 +165,7 @@ void WorldMap::PickRoamingExits() {
                         s32 destinationRecordIndex;
                         for (destinationRecordIndex = 0; destinationRecordIndex < 4;
                              destinationExit++, destinationRecordIndex++) {
-                            if (destinationExit->mDestinationNodeIndex == 0xff) {
+                            if (destinationExit->mDestinationNodeIndex == WORLD_MAP_NODE_EXIT_LIST_END) {
                                 break;
                             }
                             if (destinationExit->IsExitAndPathBitsMatching() != 0 &&

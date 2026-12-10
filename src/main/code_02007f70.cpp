@@ -283,23 +283,23 @@ void ScreenTransition::SetupTransition(u8 mode, s32 isPositiveBrightness, s32 se
     mDisplayRestoreTimer = 4;
     gTransitionFrameCountOverride = 0;
     mSkipLevelStep = 0;
-    mPlacementKind = 1;
+    mPlacementKind = SCREEN_TRANSITION_PLACEMENT_KIND_CAMERA_CENTERED;
     screenFlagsPtr = &mScreenFlags[currentSlot];
     if ((u8) (*screenFlagsPtr & 1) != 0) {
         switch (mMode) {
-            case 1:
+            case SCREEN_TRANSITION_MODE_WINDOW_INSETS:
                 SetupHBlankWindows(1, currentSlot);
                 if (setsAlphaBlend != 0) {
                     G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 1, 62, 15, 15);
                 }
                 break;
-            case 2:
+            case SCREEN_TRANSITION_MODE_DRAWN_MODEL:
                 if (TryInitModelSlotsWrapper(this) != 0) {
                     gTransitionModelSlotBits = 3;
                     G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 1, 62, 15, 15);
                     break;
                 }
-                mMode = 0;
+                mMode = SCREEN_TRANSITION_MODE_BRIGHTNESS_BLEND;
             default:
                 G2x_SetBlendBrightness_(&reg_G2_BLDCNT, 63, mFullLevelBrightness);
                 reg_GX_DISPCNT &= ~0xe000;
@@ -347,7 +347,7 @@ void ScreenTransition::UpdateTransition() {
             if ((u8) (mScreenFlags[i] & SCREEN_TRANSITION_SCREEN_FLAG_MAIN_SCREEN) == 0) {
                 continue;
             }
-            if (mMode == 1) {
+            if (mMode == SCREEN_TRANSITION_MODE_WINDOW_INSETS) {
                 reg_GX_DISPCNT &= ~0xe000;
                 reg_OS_IME;
                 reg_OS_IME = 0;
@@ -372,7 +372,7 @@ void ScreenTransition::UpdateTransition() {
             isCurrentSlotActive = 0;
             if ((u8) (mScreenFlags[i] & SCREEN_TRANSITION_SCREEN_FLAG_MAIN_SCREEN) != 0) {
                 reg_GX_DISPCNT &= ~0x1f00;
-                if (mMode == 1) {
+                if (mMode == SCREEN_TRANSITION_MODE_WINDOW_INSETS) {
                     reg_G2_WIN0H = 0;
                     reg_G2_WIN0V = 0;
                     reg_G2_WIN1H = 0;
@@ -395,10 +395,10 @@ void ScreenTransition::UpdateTransition() {
     if (isCurrentSlotActive != 0) {
         if ((u8) (mScreenFlags[currentSlot] & SCREEN_TRANSITION_SCREEN_FLAG_MAIN_SCREEN) != 0) {
             switch (mMode) {
-                case 1:
+                case SCREEN_TRANSITION_MODE_WINDOW_INSETS:
                     UpdateWindowShape(currentSlot);
                     break;
-                case 2:
+                case SCREEN_TRANSITION_MODE_DRAWN_MODEL:
                     if (mDisplayRestoreTimer != 0) {
                         mDisplayRestoreTimer--;
                         if (mDisplayRestoreTimer == 0) {

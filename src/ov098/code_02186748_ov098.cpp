@@ -37,7 +37,7 @@ void UnkStruct_02189604::RecordContactAndScoreChain(UnkStruct_02189604 *self, Re
         s8 contactSlot = contactObject->mOwnerSlot;
         self->mContactSlots[contactSlot] = contactSlot;
         self->mUnk_a9e = 1;
-        if (((SlotPlayerState *) contactObject)->mPower == 3) {
+        if (((SlotPlayerState *) contactObject)->mPower == SLOT_PLAYER_STATE_POWER_GIANT) {
             self->mBreakSlots[contactSlot] = contactSlot;
             self->mBreakCodes[contactSlot] = 3;
             self->mIsBreakPending = 1;
@@ -75,7 +75,7 @@ void UnkStruct_02189604::RecordContactAndScoreChain(UnkStruct_02189604 *self, Re
         }
         self->mChainCount = chainCount;
     }
-    contactObject->mPendingReactions |= 0x80;
+    contactObject->mPendingReactions |= REACTIVE_OBJECT_REACTION_HAZARD;
     contactObject->mHazardSide = ((contactObject->mPos.x - self->mPos.x) & 0x80000000) >> 31;
 }
 
@@ -85,7 +85,7 @@ void UnkStruct_02189604::RecordVerticalStrikeAndBreak(UnkStruct_02189604 *self, 
         return;
     }
     s8 contactSlot = contactObject->mOwnerSlot;
-    if (((SlotPlayerState *) contactObject)->mPower == 3) {
+    if (((SlotPlayerState *) contactObject)->mPower == SLOT_PLAYER_STATE_POWER_GIANT) {
         self->mBreakSlots[contactSlot] = contactSlot;
         self->mBreakCodes[contactSlot] = 2;
         self->mIsBreakPending = 1;
@@ -104,7 +104,7 @@ void UnkStruct_02189604::RecordSideAndBreakOnGiant(UnkStruct_02189604 *self, Rea
     u32 sideBit = ((contactObject->mPos.x - self->mPos.x) & 0x80000000) >> 31;
     self->mSideContactCode = sideBit + 1;
     self->mSideContactSlots[contactSlot] = contactSlot;
-    if (((SlotPlayerState *) contactObject)->mPower == 3) {
+    if (((SlotPlayerState *) contactObject)->mPower == SLOT_PLAYER_STATE_POWER_GIANT) {
         self->mBreakSlots[contactSlot] = contactSlot;
         self->mBreakCodes[contactSlot] = sideBit ^ 1;
         self->mIsBreakPending = 1;

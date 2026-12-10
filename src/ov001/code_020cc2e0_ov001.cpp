@@ -44,7 +44,7 @@ Process *CreateStartupScreen(void) {
 }
 
 s32 StartupScreen::TryInitOnCreate() {
-    gScreenTransitionHolder.mScreenTransition.SetupTransition(0, 1, 0);
+    gScreenTransitionHolder.mScreenTransition.SetupTransition(SCREEN_TRANSITION_MODE_BRIGHTNESS_BLEND, 1, 0);
     if (func_0200563c() == 0) {
         ::DisableEachBank();
         GX_SetBankForBG(1);
@@ -150,7 +150,7 @@ s32 StartupScreen::AdvanceOnExecute() {
         }
         switch (mState) {
             case 0:
-            case 7:
+            case STARTUP_SCREEN_STATE_UNTIL_TIMER_CHECK_RESULTS:
                 if (mTimer == 0) {
                     RefreshResultMasks();
                     if (mResultMasks[1] != 0) {
@@ -177,7 +177,7 @@ s32 StartupScreen::AdvanceOnExecute() {
                 }
                 break;
             case 1:
-            case 3: {
+            case STARTUP_SCREEN_STATE_UNTIL_SELECTION_AFTER_SECOND_INDEX: {
                 s32 isTouchActive = func_ov001_020cc580_inline(gTouchRecordIndex);
                 if (isTouchActive == 0 && (pressedBits & 0x39) == 0) {
                     break;
@@ -196,9 +196,9 @@ s32 StartupScreen::AdvanceOnExecute() {
                         (u8) (gTouchRecords[gTouchRecordIndex].mY - 0x98) < 0x20) {
                         mStateHoldTimer = 32;
                         if (mState == 1) {
-                            mState = 2;
+                            mState = STARTUP_SCREEN_STATE_SELECT_SECOND_INDEX;
                         } else {
-                            mState = 4;
+                            mState = STARTUP_SCREEN_STATE_START_BACKGROUND_CONTROL_WRITE;
                         }
                     }
                 } else if ((func_ov001_020cc580_inline(gTouchRecordIndex) &&
@@ -214,7 +214,7 @@ s32 StartupScreen::AdvanceOnExecute() {
                     if ((u8) (gTouchRecords[gTouchRecordIndex].mX - 0x88) < 0x50 &&
                         (u8) (gTouchRecords[gTouchRecordIndex].mY - 0x98) < 0x20) {
                         mStateHoldTimer = 32;
-                        mState = 6;
+                        mState = STARTUP_SCREEN_STATE_SET_LAYER_BITS_THEN_CHECK_RESULTS;
                     }
                 } else if ((pressedBits & 9) != 0) {
                     mSelectionOffTimer = 16;
@@ -223,29 +223,29 @@ s32 StartupScreen::AdvanceOnExecute() {
                     StartSoundId(SE_SYS_CURSOR, NULL);
                     if (mSelectedIndex == 0) {
                         if (mState == 1) {
-                            mState = 2;
+                            mState = STARTUP_SCREEN_STATE_SELECT_SECOND_INDEX;
                         } else {
-                            mState = 4;
+                            mState = STARTUP_SCREEN_STATE_START_BACKGROUND_CONTROL_WRITE;
                         }
                     } else {
-                        mState = 6;
+                        mState = STARTUP_SCREEN_STATE_SET_LAYER_BITS_THEN_CHECK_RESULTS;
                     }
                 }
                 break;
             }
-            case 2:
+            case STARTUP_SCREEN_STATE_SELECT_SECOND_INDEX:
                 mSelectedIndex = 1;
                 RefreshSelectionTiles();
-                mState = 3;
+                mState = STARTUP_SCREEN_STATE_UNTIL_SELECTION_AFTER_SECOND_INDEX;
                 break;
-            case 4: {
+            case STARTUP_SCREEN_STATE_START_BACKGROUND_CONTROL_WRITE: {
                 u16 backgroundControl = reg_G2S_DB_BG1CNT;
                 reg_G2S_DB_BG1CNT = (backgroundControl & 0x43) | 0x218;
                 mDispcntTimer = 120;
-                mState = 5;
+                mState = STARTUP_SCREEN_STATE_UNTIL_DISPCNT_TIMER;
                 break;
             }
-            case 5:
+            case STARTUP_SCREEN_STATE_UNTIL_DISPCNT_TIMER:
                 if (mDispcntTimer != 0) {
                     mDispcntTimer -= timerStep;
                     if (mDispcntTimer != 60 && mDispcntTimer == 0) {
@@ -254,11 +254,11 @@ s32 StartupScreen::AdvanceOnExecute() {
                         layerBits |= 4;
                         reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | (layerBits << 8);
                         mTimer = 60;
-                        mState = 7;
+                        mState = STARTUP_SCREEN_STATE_UNTIL_TIMER_CHECK_RESULTS;
                     }
                 }
                 break;
-            case 6: {
+            case STARTUP_SCREEN_STATE_SET_LAYER_BITS_THEN_CHECK_RESULTS: {
                 u32 layerBitsAgain = (reg_GXS_DB_DISPCNT & 0x1f00) >> 8;
                 layerBitsAgain &= ~3;
                 layerBitsAgain |= 4;
@@ -271,7 +271,7 @@ s32 StartupScreen::AdvanceOnExecute() {
                 mTimer -= timerStep;
                 if (mTimer == 0) {
                     if (TryResetAndWriteSlotAndValueBlocks() == 0) {
-                        mState = 9;
+                        mState = STARTUP_SCREEN_STATE_SLOT_AND_VALUE_WRITE_FAILED;
                     } else {
                         gScreenTransitionHolder.mScreenTransition.mUnk_5c4 = 0;
                         gScreenTransitionHolder.mScreenTransition.mFullLevelBrightness = -16;
@@ -279,7 +279,7 @@ s32 StartupScreen::AdvanceOnExecute() {
                     }
                 }
                 break;
-            case 9:
+            case STARTUP_SCREEN_STATE_SLOT_AND_VALUE_WRITE_FAILED:
                 break;
         }
     }

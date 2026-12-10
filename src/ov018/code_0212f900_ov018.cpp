@@ -609,7 +609,7 @@ BOOL Bosspuku::AdvanceDefeatFog(s32 a) {
                 if (mBosspukuNsbmdAndNsbca.mFrameIndexCounter.IsAtEnd() != 0 && mFlashToggle == 0) {
                     mBosspukuNsbmdAndNsbca.StartAnimation(1, 0x40000000, 0x800, 0);
                     mBosspukuNsbtp.StartAnimation(1, 0x40000000, 0x800, 0);
-                    mFogState = 1;
+                    mFogState = BOSSPUKU_FOG_STATE_PULSE_RAISE;
                     mFogPulseTimer = 6;
                     mUnk_543 = 0;
                     mFogPulseCount = 0;
@@ -701,25 +701,25 @@ BOOL Bosspuku::AdvanceDefeatFog(s32 a) {
         if (mDefeatTimerRunning != 0) {
             mDefeatFrames++;
             if (mDefeatFrames >= mFogStartAdjustment + 0x4e) {
-                if (mFogState == 1) {
+                if (mFogState == BOSSPUKU_FOG_STATE_PULSE_RAISE) {
                     mFogTableByte += 12;
                     mFogPulseTimer--;
                     if (mFogPulseTimer == 0) {
                         mFogPulseTimer = 4;
-                        mFogState = 2;
+                        mFogState = BOSSPUKU_FOG_STATE_PULSE_LOWER;
                     }
-                } else if (mFogState == 2) {
+                } else if (mFogState == BOSSPUKU_FOG_STATE_PULSE_LOWER) {
                     mFogTableByte -= 12;
                     mFogPulseTimer--;
                     if (mFogPulseTimer == 0) {
                         mFogPulseTimer = 6;
-                        mFogState = 1;
+                        mFogState = BOSSPUKU_FOG_STATE_PULSE_RAISE;
                         mFogPulseCount++;
                         if (mFogPulseCount == 2) {
-                            mFogState = 3;
+                            mFogState = BOSSPUKU_FOG_STATE_RAISE_TO_FULL;
                         }
                     }
-                } else if (mFogState == 3) {
+                } else if (mFogState == BOSSPUKU_FOG_STATE_RAISE_TO_FULL) {
                     if (mFogTableByte < 0xff) {
                         if (mFogTableByte >= 0xf8) {
                             mFogTableByte = 0xff;

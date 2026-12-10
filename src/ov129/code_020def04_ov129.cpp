@@ -173,11 +173,11 @@ s32 MultiRingPieceScene::DrawObject() {
     if (mIsCurrentPlayerStarted == 1) {
         if (mCurrentPlayer == gOwnParticipantIndex) {
             if (mIsNextPlayerBoxOn == 1) {
-                DrawEntriesOnBoth(gNextPlayerBoxEntries[0], gRegionCode == 74 ? 24 : 38, gRegionCode == 74 ? 96 : 160,
-                                  -1, 1);
+                DrawEntriesOnBoth(gNextPlayerBoxEntries[0], gRegionCode == REGION_CODE_J ? 24 : 38,
+                                  gRegionCode == REGION_CODE_J ? 96 : 160, -1, 1);
             } else {
-                DrawEntriesOnBoth(gNextPlayerBoxEntries[1], gRegionCode == 74 ? 24 : 38, gRegionCode == 74 ? 96 : 160,
-                                  -1, 1);
+                DrawEntriesOnBoth(gNextPlayerBoxEntries[1], gRegionCode == REGION_CODE_J ? 24 : 38,
+                                  gRegionCode == REGION_CODE_J ? 96 : 160, -1, 1);
             }
         }
         DrawEntriesOnBoth(gTakenCountEntries[mPiecesTakenCount], 24, 64, -1, 1);
@@ -452,7 +452,7 @@ void MultiRingPieceScene::StartNextPlayer() {
     if (mCurrentPlayer >= gPresentParticipantCount) {
         mCurrentPlayer = 0;
     }
-    OpenButton(mCurrentPlayer + 28, 128, 184, 0, -1, 4);
+    OpenButton(mCurrentPlayer + TOUCH_BUTTON_KIND_PARTICIPANT_FIRST, 128, 184, 0, -1, 4);
     mIsCurrentPlayerStarted = 1;
     mHandlerFunc = data_ov129_02119c6c_inline();
 }

@@ -2464,7 +2464,7 @@ void DecrementEntryTimersAndClearFlags(void) {
     u16 *timerCursor = gEntryTimerTable;
     ObjectEntry *entryCursor = (ObjectEntry *) gCourseTables[6];
 
-    if (entryCursor->mKindIndex == 0xffff) {
+    if (entryCursor->mKindIndex == OBJECT_ENTRY_KIND_INDEX_LIST_END) {
         return;
     }
     do {
@@ -2477,7 +2477,7 @@ void DecrementEntryTimersAndClearFlags(void) {
         entryCursor++;
         flagCursor++;
         timerCursor++;
-    } while (entryCursor->mKindIndex != 0xffff);
+    } while (entryCursor->mKindIndex != OBJECT_ENTRY_KIND_INDEX_LIST_END);
 }
 
 Unk0209bf10B *CreateObjectByKind(u32 kindIndex, u32 startValues, Vector *position) {
@@ -2886,7 +2886,7 @@ void CreateObjectForEachEntry(s32 slot) {
     u8 *flagCursor = gEntryFlagTable;
     u16 *timerCursor = gEntryTimerTable;
 
-    if (entryCursor->mKindIndex == 0xffff) {
+    if (entryCursor->mKindIndex == OBJECT_ENTRY_KIND_INDEX_LIST_END) {
         return;
     }
     do {
@@ -2902,7 +2902,7 @@ void CreateObjectForEachEntry(s32 slot) {
         entryCursor++;
         flagCursor++;
         timerCursor++;
-    } while (entryCursor->mKindIndex != 0xffff);
+    } while (entryCursor->mKindIndex != OBJECT_ENTRY_KIND_INDEX_LIST_END);
 }
 
 void CreateEntryObjectsByRectId(s32 slot) {
@@ -2949,7 +2949,7 @@ void CreateEntryObjectsByRectId(s32 slot) {
     wrapWidth = (s32) (gWrapMask + 1) >> 12;
     viewHalfHeight = h0 >> 1;
     halfWrapWidth = wrapWidth >> 1;
-    if (entryCursor->mKindIndex == 0xffff) {
+    if (entryCursor->mKindIndex == OBJECT_ENTRY_KIND_INDEX_LIST_END) {
         return;
     }
     do {
@@ -3036,7 +3036,7 @@ void CreateEntryObjectsByRectId(s32 slot) {
         flagCursor++;
         timerCursor++;
         entryCursor++;
-    } while (entryCursor->mKindIndex != 0xffff);
+    } while (entryCursor->mKindIndex != OBJECT_ENTRY_KIND_INDEX_LIST_END);
 }
 
 static inline s32 func_ov000_0209b040_inline1(s32 x) {

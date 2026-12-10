@@ -323,14 +323,14 @@ BOOL ContentBlock::AdvanceBumpUp() {
         }
         if (mVelocity.y > 0) {
             mBumpScale.mX = mBumpScale.mX + 0xe0;
-            if (mBumpScale.mX >= 0x1480) {
-                mBumpScale.mX = 0x1480;
+            if (mBumpScale.mX >= BUMPING_BLOCK_BUMP_SCALE_MAX) {
+                mBumpScale.mX = BUMPING_BLOCK_BUMP_SCALE_MAX;
             }
         } else {
             mBumpActive = 0;
             mBumpScale.mX = mBumpScale.mX - 0xe0;
-            if (mBumpScale.mX <= 0x1000) {
-                mBumpScale.mX = 0x1000;
+            if (mBumpScale.mX <= BUMPING_BLOCK_BUMP_SCALE_MIN) {
+                mBumpScale.mX = BUMPING_BLOCK_BUMP_SCALE_MIN;
             }
         }
         mBumpScale.mY = mBumpScale.mX;
@@ -340,8 +340,8 @@ BOOL ContentBlock::AdvanceBumpUp() {
         mPos.x = mCreationPos.x + 0x8000;
         if (mHomePosY >= mPos.y) {
             mPos.y = mHomePosY;
-            mBumpScale.mX = 0x1000;
-            mBumpScale.mY = 0x1000;
+            mBumpScale.mX = BUMPING_BLOCK_BUMP_SCALE_MIN;
+            mBumpScale.mY = BUMPING_BLOCK_BUMP_SCALE_MIN;
             FinishBump();
             this->RequestEnd();
         }
@@ -362,14 +362,14 @@ BOOL ContentBlock::AdvanceBumpDown() {
         }
         if (mVelocity.y < 0) {
             mBumpScale.mX = mBumpScale.mX + 0xe0;
-            if (mBumpScale.mX >= 0x1480) {
-                mBumpScale.mX = 0x1480;
+            if (mBumpScale.mX >= BUMPING_BLOCK_BUMP_SCALE_MAX) {
+                mBumpScale.mX = BUMPING_BLOCK_BUMP_SCALE_MAX;
             }
         } else {
             mBumpActive = 0;
             mBumpScale.mX = mBumpScale.mX - 0xe0;
-            if (mBumpScale.mX <= 0x1000) {
-                mBumpScale.mX = 0x1000;
+            if (mBumpScale.mX <= BUMPING_BLOCK_BUMP_SCALE_MIN) {
+                mBumpScale.mX = BUMPING_BLOCK_BUMP_SCALE_MIN;
             }
         }
         mBumpScale.mY = mBumpScale.mX;
@@ -379,8 +379,8 @@ BOOL ContentBlock::AdvanceBumpDown() {
         u8 isHome = 0;
         if (mHomePosY <= mPos.y) {
             mPos.y = mHomePosY;
-            mBumpScale.mX = 0x1000;
-            mBumpScale.mY = 0x1000;
+            mBumpScale.mX = BUMPING_BLOCK_BUMP_SCALE_MIN;
+            mBumpScale.mY = BUMPING_BLOCK_BUMP_SCALE_MIN;
             FinishBump();
             this->RequestEnd();
             isHome = 1;

@@ -43,7 +43,7 @@ BOOL TiledPartQuadBar::AdvanceRotateAndAccelerate(s32 handlerArg) {
     if (mCurrentFuncStep == 0) {
         mVelocity.y = 0x6000;
         mAcceleration.y = 0x400;
-        if (mDirection == 0) {
+        if (mDirection == TILED_PART_QUAD_BAR_DIRECTION_POSITIVE_X) {
             mVelocity.x = 0x7000;
             mAcceleration.x = -0x100;
         } else {
@@ -68,13 +68,13 @@ BOOL TiledPartQuadBar::AdvanceRotateAndAccelerate(s32 handlerArg) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (mCurrentFuncStep != -1) {
         if (mKind == 1 || mKind == 26) {
-            if (mDirection == 0) {
+            if (mDirection == TILED_PART_QUAD_BAR_DIRECTION_POSITIVE_X) {
                 mRotation.mAngleZ += 0x800;
             } else {
                 mRotation.mAngleZ -= 0x800;
             }
         } else {
-            if (mDirection == 0) {
+            if (mDirection == TILED_PART_QUAD_BAR_DIRECTION_POSITIVE_X) {
                 mRotation.mAngleZ -= 0x800;
             } else {
                 mRotation.mAngleZ += 0x800;
@@ -121,16 +121,16 @@ BOOL TiledPartQuadBar::AdvanceMoveAndShorten(s32 handlerArg) {
         mBounds.RemoveFromList();
     } else {
         switch (mDirection) {
-            case 0:
+            case TILED_PART_QUAD_BAR_DIRECTION_POSITIVE_X:
                 distance = mPos.x - mHomePos.x;
                 break;
-            case 1:
+            case TILED_PART_QUAD_BAR_DIRECTION_NEGATIVE_X:
                 distance = mHomePos.x - mPos.x;
                 break;
-            case 2:
+            case TILED_PART_QUAD_BAR_DIRECTION_NEGATIVE_Y:
                 distance = mHomePos.y - mPos.y;
                 break;
-            case 3:
+            case TILED_PART_QUAD_BAR_DIRECTION_POSITIVE_Y:
                 distance = mPos.y - mHomePos.y;
                 break;
         }
@@ -138,19 +138,19 @@ BOOL TiledPartQuadBar::AdvanceMoveAndShorten(s32 handlerArg) {
             if ((u8) (mBounds.mScanFlags & 1) == 0) {
                 u8 remainingLength = mLengthInTiles - mOffsetTileCount;
                 switch (mDirection) {
-                    case 0:
+                    case TILED_PART_QUAD_BAR_DIRECTION_POSITIVE_X:
                         WriteTileRun(mInitialPos.x + (mOffsetTileCount << 16), mInitialPos.y, remainingLength, mKind,
                                      mSetIndex);
                         break;
-                    case 1:
+                    case TILED_PART_QUAD_BAR_DIRECTION_NEGATIVE_X:
                         WriteTileRun(mInitialPos.x - (mOffsetTileCount << 16), mInitialPos.y, remainingLength, mKind,
                                      mSetIndex);
                         break;
-                    case 2:
+                    case TILED_PART_QUAD_BAR_DIRECTION_NEGATIVE_Y:
                         WriteTileRun(mInitialPos.x, mInitialPos.y - (mOffsetTileCount << 16), remainingLength, mKind,
                                      mSetIndex);
                         break;
-                    case 3:
+                    case TILED_PART_QUAD_BAR_DIRECTION_POSITIVE_Y:
                         WriteTileRun(mInitialPos.x, mInitialPos.y + (mOffsetTileCount << 16), remainingLength, mKind,
                                      mSetIndex);
                         break;
@@ -167,16 +167,16 @@ BOOL TiledPartQuadBar::AdvanceMoveAndShorten(s32 handlerArg) {
         } else {
             if ((u8) (mBounds.mScanFlags & 1) == 0) {
                 switch (mDirection) {
-                    case 0:
+                    case TILED_PART_QUAD_BAR_DIRECTION_POSITIVE_X:
                         mPos.x += 0x1000;
                         break;
-                    case 1:
+                    case TILED_PART_QUAD_BAR_DIRECTION_NEGATIVE_X:
                         mPos.x -= 0x1000;
                         break;
-                    case 2:
+                    case TILED_PART_QUAD_BAR_DIRECTION_NEGATIVE_Y:
                         mPos.y -= 0x1000;
                         break;
-                    case 3:
+                    case TILED_PART_QUAD_BAR_DIRECTION_POSITIVE_Y:
                         mPos.y += 0x1000;
                         break;
                 }

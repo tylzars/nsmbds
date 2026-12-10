@@ -86,7 +86,7 @@ s32 EntryMenuProcess::AdvanceOnExecute() {
 
 void EntryMenuProcess::AdvanceRowMenu() {
     u32 inputIndex = data_02087634;
-    if ((data_02087650[inputIndex].mPressedBits & 4) != 0) {
+    if ((data_02087650[inputIndex].mPressedBits & DOWN_AND_PRESSED_BITS_SELECT) != 0) {
         mUnk_1d8 = 1;
         return;
     }
@@ -233,7 +233,7 @@ void EntryMenuProcess::AdvanceRowMenu() {
             }
             break;
         }
-        case 5: {
+        case ENTRY_MENU_PROCESS_ROW_SLOT_SETUP: {
             u32 rowRepeatBits = func_ov002_020cc514_inline();
             if ((rowRepeatBits & 0x10) != 0) {
                 if (++gSlotSetupIndex > 3) {
@@ -308,7 +308,7 @@ void EntryMenuProcess::AdvanceRowMenu() {
             }
             break;
         }
-        case 10: {
+        case ENTRY_MENU_PROCESS_ROW_BUTTON_LAYOUT: {
             u32 rowRepeatBits = func_ov002_020cc514_inline();
             if ((rowRepeatBits & 0x10) != 0 || (rowRepeatBits & 0x20) != 0) {
                 mButtonLayout ^= 1;
@@ -348,7 +348,7 @@ void EntryMenuProcess::AdvanceRowMenu() {
             }
             break;
         }
-        case 12: {
+        case ENTRY_MENU_PROCESS_ROW_STUCK_WATCH: {
             u32 rowRepeatBits = func_ov002_020cc514_inline();
             if ((rowRepeatBits & 0x10) != 0) {
                 mStuckWatchSetting++;
@@ -385,7 +385,7 @@ void EntryMenuProcess::AdvanceRowMenu() {
             }
             break;
         }
-        case 15: {
+        case ENTRY_MENU_PROCESS_ROW_ROAMING_ENTRIES: {
             u32 rowRepeatBits = func_ov002_020cc514_inline();
             if ((rowRepeatBits & 0x10) != 0) {
                 mRoamingEntriesSetting++;
@@ -459,7 +459,7 @@ void EntryMenuProcess::AdvanceRowMenu() {
 
 void EntryMenuProcess::AdvanceEntryGrid() {
     u32 inputIndex = data_02087634;
-    if ((data_02087650[inputIndex].mPressedBits & 4) != 0) {
+    if ((data_02087650[inputIndex].mPressedBits & DOWN_AND_PRESSED_BITS_SELECT) != 0) {
         mUnk_1d8 = 0;
         return;
     }

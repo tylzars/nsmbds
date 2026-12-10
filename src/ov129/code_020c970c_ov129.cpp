@@ -1245,7 +1245,7 @@ void CardHandScene::ShowPlayerBanner(s32 playerIndex) {
     }
     mBannerPlayer = playerIndex;
     RemoveButtonsOfKind(47);
-    OpenButton(playerIndex + 28, 128, 104, 0, -1, 4);
+    OpenButton(playerIndex + TOUCH_BUTTON_KIND_PARTICIPANT_FIRST, 128, 104, 0, -1, 4);
 }
 
 DrawPosCard::~DrawPosCard() {}

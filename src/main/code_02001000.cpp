@@ -9,7 +9,7 @@ static inline BOOL func_02001000_inline(void) {
 
 static inline BOOL func_02001000_inline_b(void) {
     BOOL r = FALSE;
-    if (gConnectionState != 0 && gConnectionState != 9) {
+    if (gConnectionState != 0 && gConnectionState != CONNECTION_STATE_SHUT_DOWN) {
         r = TRUE;
     }
     return r;
@@ -42,7 +42,7 @@ void AdvanceParentSessionByStep(void) {
             }
             break;
     }
-    if (gConnectionState == 1 && (gConnectionStep == 1 || gConnectionStep == 2)) {
+    if (gConnectionState == CONNECTION_STATE_PARENT_SESSION_STEP && (gConnectionStep == 1 || gConnectionStep == 2)) {
         if (--data_02088844 == 0) {
             gStatusBits = 0x1000;
         }
@@ -66,7 +66,7 @@ void AdvanceParticipantConnection(void) {
     s32 participantBitCount;
     s32 participantIndex;
 
-    if ((ExchangeAndReadParticipantRecords(1) & 0x10) == 0) {
+    if ((ExchangeAndReadParticipantRecords(SHARED_RECORD_PAYLOAD_CODE_PARTICIPANT_INFO) & 0x10) == 0) {
         UpdateParticipantFlagsAndCount();
         if (gIsMultiBootOrFakeScan != 0 && gPresentParticipantCount >= data_0208880c) {
             func_02001000();
@@ -130,7 +130,7 @@ BOOL TryCreateMessageThread(void) {
     if (!func_02001000_inline()) {
         return FALSE;
     }
-    if (func_02001000_inline_b() && gConnectionState != 1) {
+    if (func_02001000_inline_b() && gConnectionState != CONNECTION_STATE_PARENT_SESSION_STEP) {
         return FALSE;
     }
     TryDisableWirelessOutsideConnection();
@@ -141,7 +141,7 @@ BOOL TryCreateMessageThread(void) {
         ResetConnectionAndParticipants(1);
         gParticipantFlags[0] |= 2;
         gOwnParticipantIndex = 0;
-        StartConnectionState(3);
+        StartConnectionState(CONNECTION_STATE_PARTICIPANT_CONNECTION);
         if (gIsMultiBootOrFakeScan != 0) {
             gCurrentStage = 2;
             gConnectionStep = 1;
@@ -168,7 +168,7 @@ BOOL TryStartParentSessionWithInfo(ParentSessionInfo *parentInfo) {
     ResetConnectionAndParticipants(1);
     gOwnParticipantIndex = 0;
     gIsMultiBootOrFakeScan = 1;
-    StartConnectionState(1);
+    StartConnectionState(CONNECTION_STATE_PARENT_SESSION_STEP);
     gParticipantFlags[0] |= 2;
     return TRUE;
 }
@@ -186,12 +186,12 @@ BOOL TryStartFakeScanConnection(void) {
     }
     ResetConnectionAndParticipants(0);
     gIsMultiBootOrFakeScan = 1;
-    StartConnectionState(2);
+    StartConnectionState(CONNECTION_STATE_FAKE_SCAN);
     return TRUE;
 }
 
 void func_020010a8(void) {
-    if (gConnectionState != 1) {
+    if (gConnectionState != CONNECTION_STATE_PARENT_SESSION_STEP) {
         return;
     }
     if (gConnectionStep == 0) {

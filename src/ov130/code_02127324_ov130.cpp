@@ -39,7 +39,7 @@ static inline BOOL func_ov130_02127794_inline(s32 moveState) {
 
 static inline BOOL func_ov130_02127794_inlineB(void) {
     BOOL result = FALSE;
-    if (gConnectionState != 0 && gConnectionState != 9) {
+    if (gConnectionState != 0 && gConnectionState != CONNECTION_STATE_SHUT_DOWN) {
         result = TRUE;
     }
     return result;

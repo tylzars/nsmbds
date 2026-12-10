@@ -45,6 +45,11 @@ public:
 class TiledPartQuadBar;
 typedef BOOL (TiledPartQuadBar::*TiledPartQuadBarFn)(s32);
 
+#define TILED_PART_QUAD_BAR_DIRECTION_POSITIVE_X 0
+#define TILED_PART_QUAD_BAR_DIRECTION_NEGATIVE_X 1
+#define TILED_PART_QUAD_BAR_DIRECTION_NEGATIVE_Y 2
+#define TILED_PART_QUAD_BAR_DIRECTION_POSITIVE_Y 3
+
 class TiledPartQuadBar : public ReactiveObject {
 public:
     virtual ~TiledPartQuadBar();

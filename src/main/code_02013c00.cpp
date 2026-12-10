@@ -48,7 +48,7 @@ void ScreenTransition::DrawShapeModel(s32 shapeIndex, s32 *scaleAndLevel, s32 di
     scale.z = 0x1000;
     currentSlot = gCurrentSlot;
     h = 0;
-    if (placementKind == 1) {
+    if (placementKind == SCREEN_TRANSITION_PLACEMENT_KIND_CAMERA_CENTERED) {
         position.x = 0;
         position.y = 0;
         position.z = 0x3f0000;
@@ -61,7 +61,7 @@ void ScreenTransition::DrawShapeModel(s32 shapeIndex, s32 *scaleAndLevel, s32 di
         gScratchMatrix = gCameraRotationMatrix;
         MTX_MultVec43(&position, &gScratchMatrix, &position);
         func_02013c00_inline(&position, cameraObject);
-    } else if (placementKind == 0) {
+    } else if (placementKind == SCREEN_TRANSITION_PLACEMENT_KIND_SLOT_OBJECT_Y_OFFSET) {
         SlotPlayer *slotPlayer = GetObjectBySlot(h);
         Vector *slotPositionPointer = &slotPlayer->mPos;
         Vector slotPosition = *slotPositionPointer;
@@ -76,7 +76,8 @@ void ScreenTransition::DrawShapeModel(s32 shapeIndex, s32 *scaleAndLevel, s32 di
         position.z = 0x3f0000;
         MTX_MultVec43(&position, &gScratchMatrix, &position);
         func_02013c00_inline(&position, cameraObject);
-    } else if (placementKind == 3 || placementKind == 4) {
+    } else if (placementKind == SCREEN_TRANSITION_PLACEMENT_KIND_SLOT_TILE_ALIGNED_BY_POWER ||
+               placementKind == SCREEN_TRANSITION_PLACEMENT_KIND_SLOT_TILE_ALIGNED) {
         SlotPlayer *slotPlayer = GetObjectBySlot(h);
         Vector *slotPositionPointer = &slotPlayer->mPos;
         Vector slotPosition = *slotPositionPointer;
@@ -85,7 +86,7 @@ void ScreenTransition::DrawShapeModel(s32 shapeIndex, s32 *scaleAndLevel, s32 di
 
         position.x = x;
         position.y = y;
-        if (placementKind == 3) {
+        if (placementKind == SCREEN_TRANSITION_PLACEMENT_KIND_SLOT_TILE_ALIGNED_BY_POWER) {
             if (slotPlayer->mPower == SLOT_PLAYER_STATE_POWER_TINY) {
                 position.x = x - 0x4000;
                 position.y = 0x9c000 - y;
@@ -115,7 +116,8 @@ void ScreenTransition::DrawShapeModel(s32 shapeIndex, s32 *scaleAndLevel, s32 di
         MTX_MultVec43(&position, &gScratchMatrix, &position);
         func_02013c00_inline(&position, cameraObject);
     }
-    if (placementKind != 3 && placementKind != 4) {
+    if (placementKind != SCREEN_TRANSITION_PLACEMENT_KIND_SLOT_TILE_ALIGNED_BY_POWER &&
+        placementKind != SCREEN_TRANSITION_PLACEMENT_KIND_SLOT_TILE_ALIGNED) {
         position.x += gViewWidth[currentSlot] / 2;
         position.y += gViewHeight[currentSlot] / 2;
     }

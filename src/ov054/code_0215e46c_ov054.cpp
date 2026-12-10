@@ -214,7 +214,7 @@ void CourseScene::InitCourseSetup() {
     gCameraObject = (WorldObject *) CreateChildOrNullIfEndRequested(PROCESS_KIND_COURSE_CAMERA, this, 0, 0);
     InitFogAndClearTables();
     NopAfterFogInit();
-    gScreenTransitionHolder.mScreenTransition.SetupTransition(2, 0, 0);
+    gScreenTransitionHolder.mScreenTransition.SetupTransition(SCREEN_TRANSITION_MODE_DRAWN_MODEL, 0, 0);
     u8 firstSlotFlags = data_0208b098[0];
     if ((u8) (firstSlotFlags & 2) != 0) {
         data_0208b098[0] = firstSlotFlags & ~2;

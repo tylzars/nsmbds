@@ -81,7 +81,8 @@ s32 SaveSlotScene::AdvanceOnExecute() {
     if (gScreenTransitionHolder.mScreenTransition.IsAnySlotNotFadingIn() == 0) {
         return 1;
     }
-    if ((u16) (data_02087650[data_02087634].mDownBits & 0xc) == 0xc) {
+    if ((u16) (data_02087650[data_02087634].mDownBits & DOWN_AND_PRESSED_BITS_SELECT_AND_START) ==
+        DOWN_AND_PRESSED_BITS_SELECT_AND_START) {
         RequestObjectAndFadeOut(2, 0);
     } else if ((data_02087650[data_02087634].mPressedBits & 1) != 0) {
         if (mSelectedIndex < 3) {

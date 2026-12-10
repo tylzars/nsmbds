@@ -685,7 +685,7 @@ s32 TallyScreen::Release() {
 
 void TallyScreen::DrawRemainingToGoal() {
     s32 remaining = gPlayerCounts[gOwnParticipantIndex];
-    u8 digitColumn = gRegionCode == 74 ? 112 : 152;
+    u8 digitColumn = gRegionCode == REGION_CODE_J ? 112 : 152;
     BOOL hasHundreds = FALSE;
     if (remaining >= 200) {
         return;
@@ -751,7 +751,7 @@ void TallyScreen::DrawChoiceNotice() {
     } else {
         AddOamEntriesToSecondList(gOamSourceEntryTable[223], 128, 168);
         s32 imageColumn;
-        if (gRegionCode == 74) {
+        if (gRegionCode == REGION_CODE_J) {
             imageColumn = 128;
         } else {
             imageColumn = 80;

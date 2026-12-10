@@ -4,6 +4,9 @@
 
 class Vector;
 
+#define OBJECT_ENTRY_KIND_INDEX_LIST_END 0xffff
+#define OBJECT_ENTRY_KIND_INDEX_COIN 0xd2
+
 struct ObjectEntry {
     /* 00 */ u16 mKindIndex;
     /* 02 */ u16 mTileX;
@@ -29,6 +32,10 @@ struct Unk0209da0c {
     /* 04 */ s32 mPosY;
     /* 08 */ u16 mSortKey;
 };
+
+#define OBJECT_KIND_ROW_EXTRA_FLAG_SKIP_IN_LINK_SESSION 1
+#define OBJECT_KIND_ROW_EXTRA_FLAG_SKIP_OUTSIDE_LINK_SESSION 2
+#define OBJECT_KIND_ROW_EXTRA_FLAG_SKIP_RECT_LOOKUP 8
 
 struct ObjectKindRow {
     /* 00 */ s16 mPosOffsetX;

@@ -6,6 +6,11 @@
 
 class SlidingPlayerNameplate;
 
+#define NAMEPLATE_SCREEN_STATE_LOAD_OVERLAYS 0
+#define NAMEPLATE_SCREEN_STATE_UNTIL_QUEUED_CALLBACK_DONE 1
+#define NAMEPLATE_SCREEN_STATE_UNTIL_ALL_SYNC_BITS_SET 2
+#define NAMEPLATE_SCREEN_STATE_REQUEST_OBJECT 4
+
 class NameplateScreen : public EndFadeProcess {
 public:
     virtual ~NameplateScreen() {}

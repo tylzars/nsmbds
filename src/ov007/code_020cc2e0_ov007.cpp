@@ -79,7 +79,8 @@ s32 SlotActionMaskScene::AdvanceOnExecute() {
     if (gScreenTransitionHolder.mScreenTransition.IsAnySlotNotFadingIn() == 0) {
         return 1;
     }
-    if ((u16) (data_02087650[data_02087634].mDownBits & 0xc) == 0xc) {
+    if ((u16) (data_02087650[data_02087634].mDownBits & DOWN_AND_PRESSED_BITS_SELECT_AND_START) ==
+        DOWN_AND_PRESSED_BITS_SELECT_AND_START) {
         for (s32 i = 0; i < 6; i++) {
             ((u16 *) gSlotActionMasks)[gChoiceTargetIndices[i]] = gChoiceValues[mChoiceIndices[i]];
         }

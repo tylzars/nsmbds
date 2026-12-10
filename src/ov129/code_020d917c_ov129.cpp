@@ -336,7 +336,7 @@ BOOL UnkStruct_020d917c::AdvancePlayerOrderAndIsDone() {
         if (orderOffset < 4 && (gParticipantFlags[playerInOrder] & 2) != 0) {
             RemoveButtonsOfKind(gCurrentBannerId);
             gActedPlayerCount++;
-            OpenButton(playerInOrder + 28, 128, 119, 0, -1, 4);
+            OpenButton(playerInOrder + TOUCH_BUTTON_KIND_PARTICIPANT_FIRST, 128, 119, 0, -1, 4);
             gCurrentBannerId = playerInOrder + 28u;
             mTimer = 20;
             if (mHandlerFunc == &UnkStruct_020d917c::AdvanceArrivalAndStartTokens) {

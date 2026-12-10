@@ -13,6 +13,15 @@ struct ProcessKindRecord;
 class Kuribo;
 typedef BOOL (Kuribo::*KuriboFn)(s32);
 
+#define KURIBO_FOG_STATE_START_FOG 0
+#define KURIBO_FOG_STATE_START_FLASH 1
+#define KURIBO_FOG_STATE_PULSE_FOG 2
+#define KURIBO_FOG_STATE_RAISE_FOG_TO_FULL 3
+#define KURIBO_FOG_STATE_UNTIL_FOG_FRAMES 4
+
+#define KURIBO_FOG_PULSE_RAISE 1
+#define KURIBO_FOG_PULSE_LOWER 2
+
 // Kuribo: kuri is Japanese for a chestnut.
 class Kuribo : public AnimatedModelObject {
 public:

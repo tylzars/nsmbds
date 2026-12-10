@@ -207,7 +207,7 @@ void CourseScene::InitUpperFileIdSetup() {
     gCameraObject = (WorldObject *) CreateChildOrNullIfEndRequested(PROCESS_KIND_COURSE_CAMERA, this, 0, 0);
     InitFogAndClearTables();
     NopAfterFogInit();
-    gScreenTransitionHolder.mScreenTransition.SetupTransition(2, 0, 0);
+    gScreenTransitionHolder.mScreenTransition.SetupTransition(SCREEN_TRANSITION_MODE_DRAWN_MODEL, 0, 0);
     gScreenTransitionHolder.mScreenTransition.mShapeIndex[0] = GetShapeIndexForCharacter(GetSlotCharacter(0));
     gScreenTransitionHolder.mScreenTransition.mShapeIndex[1] = GetShapeIndexForCharacter(GetSlotCharacter(1));
     ResetZoom(initialZoom);

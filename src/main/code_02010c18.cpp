@@ -18,7 +18,7 @@
 extern "C" u16 gExchangeHandlerMask = 1;
 
 static inline BOOL func_02011058_inline2() {
-    return gConnectionState != 0 && gConnectionState != 9;
+    return gConnectionState != 0 && gConnectionState != CONNECTION_STATE_SHUT_DOWN;
 }
 
 static inline BOOL func_02011058_inline() {

@@ -52,7 +52,7 @@ u32 TileMapView::ProbeTilePointShape(TilePointRecord *b) {
     f = gAttributePages[attributePageIndex][(u16) ((((b->mPointX >> 4) & 15) + (b->mPointY & 0xf0)))];
     b->mAttributeValue = f;
     g = b->mTestMask;
-    if ((g & 0xf000 & f) == 0) {
+    if ((g & TILE_POINT_RECORD_TEST_BOUND_MASK & f) == 0) {
         return 0;
     }
     if (g & 0x80) {
@@ -61,7 +61,7 @@ u32 TileMapView::ProbeTilePointShape(TilePointRecord *b) {
         }
     }
     if (f & 0x80) {
-        if ((g & 0xc000 & mBoundFlags[currentSlot]) == 0) {
+        if ((g & TILE_POINT_RECORD_VERTICAL_BOUND_MASK & mBoundFlags[currentSlot]) == 0) {
             return 0;
         }
     }

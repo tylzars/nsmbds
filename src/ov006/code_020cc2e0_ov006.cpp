@@ -68,7 +68,8 @@ s32 SoundStartScene::AdvanceOnExecute() {
     if (gScreenTransitionHolder.mScreenTransition.IsAnySlotNotFadingIn() == 0) {
         return 1;
     }
-    if ((u16) (data_02087650[data_02087634].mDownBits & 0xc) == 0xc) {
+    if ((u16) (data_02087650[data_02087634].mDownBits & DOWN_AND_PRESSED_BITS_SELECT_AND_START) ==
+        DOWN_AND_PRESSED_BITS_SELECT_AND_START) {
         StopSeqAndClearRequest(30);
         RequestObjectAndFadeOut(2, 0);
     }

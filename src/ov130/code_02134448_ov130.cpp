@@ -89,7 +89,7 @@ s32 HubScreen::TryInitOnCreate() {
     gSubDispcntFlags = 24;
     ResetPlayerTables();
     SetChoiceIndex(0);
-    mState = 0;
+    mState = HUB_SCREEN_STATE_UNTIL_FADE_CLEAR;
     for (s32 playerIndex = 0; playerIndex < gPresentParticipantCount; playerIndex++) {
         mPlayerRows[playerIndex].InitPlayerRow(playerIndex, 0, 0);
     }
@@ -110,13 +110,13 @@ s32 HubScreen::AdvanceOnExecute() {
         mHubButtons[hubButtonIndex].UpdateItem();
     }
     switch (mState) {
-        case 0:
+        case HUB_SCREEN_STATE_UNTIL_FADE_CLEAR:
             if (gLastSetObjectFade->IsFadeClear() != 0) {
                 mButtonDelayTimer = 18;
-                mState = 1;
+                mState = HUB_SCREEN_STATE_BUTTON_DELAY_TIMER;
             }
             break;
-        case 1:
+        case HUB_SCREEN_STATE_BUTTON_DELAY_TIMER:
             mButtonDelayTimer--;
             if (mButtonDelayTimer == 0) {
                 PlaneVector buttonPos(0x7e000, 0x36000);
@@ -130,10 +130,10 @@ s32 HubScreen::AdvanceOnExecute() {
                     PlaneVector secondButtonTarget(buttonPos);
                     mHubButtons[1].StartEasedMove(&secondButtonTarget, 0x18000);
                 }
-                mState = 2;
+                mState = HUB_SCREEN_STATE_TAKE_HUB_PRESS;
             }
             break;
-        case 2:
+        case HUB_SCREEN_STATE_TAKE_HUB_PRESS:
             if (IsMultiBootParentActive() != 0) {
                 AdvanceMessageCycle();
             }
@@ -152,10 +152,10 @@ s32 HubScreen::AdvanceOnExecute() {
                 } else {
                     RequestObjectIfChangedWithValue(331, 0, 0x7fff);
                 }
-                mState = 3;
+                mState = HUB_SCREEN_STATE_OBJECT_REQUESTED;
             }
             break;
-        case 3:
+        case HUB_SCREEN_STATE_OBJECT_REQUESTED:
             break;
     }
     return 1;

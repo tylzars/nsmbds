@@ -372,7 +372,7 @@ void MultiPairScene::EnterMatchStateAndBlinkEntry() {
     mStep = 0;
     mState = 2;
     mEntriesAndCounters.StartEntryBlinking(mCurrentPlayer);
-    OpenButton(mCurrentPlayer + 28, 128, 176, 1, -1, 4);
+    OpenButton(mCurrentPlayer + TOUCH_BUTTON_KIND_PARTICIPANT_FIRST, 128, 176, 1, -1, 4);
 }
 
 void MultiPairScene::AdvanceResultTimerThenShowRank() {
@@ -605,7 +605,7 @@ void MultiPairScene::ResolveOpenedPair() {
             }
         } while ((gParticipantFlags[mCurrentPlayer] & 2) == 0);
         mEntriesAndCounters.StartEntryBlinking(mCurrentPlayer);
-        OpenButton(mCurrentPlayer + 28, 128, 176, 1, -1, 4);
+        OpenButton(mCurrentPlayer + TOUCH_BUTTON_KIND_PARTICIPANT_FIRST, 128, 176, 1, -1, 4);
     }
 }
 

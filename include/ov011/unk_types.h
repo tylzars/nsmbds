@@ -30,6 +30,11 @@ struct CharacterModelSet {
     /* 04 */ ModelRender *mPartModels[4];
 };
 
+#define CAP_MODEL_KIND_GOAL_PUTON_CAP 5
+#define CAP_MODEL_KIND_KISS 6
+#define CAP_MODEL_KIND_SHY 7
+#define CAP_MODEL_KIND_ESCORT 8
+
 class CapModel {
 public:
     CapModel();
@@ -61,6 +66,11 @@ public:
 #define CHARACTER_MODEL_DRAW_FLAG_SHELL 0x10
 #define CHARACTER_MODEL_DRAW_FLAG_PART_INDEX_LOW 4
 #define CHARACTER_MODEL_DRAW_FLAG_PART_INDEX_HIGH 8
+
+#define CHARACTER_MODEL_PART_INDEX_NO_FLAGS 0
+#define CHARACTER_MODEL_PART_INDEX_LOW_OR_CAP 1
+#define CHARACTER_MODEL_PART_INDEX_HIGH 2
+#define CHARACTER_MODEL_PART_INDEX_LOW_OR_CAP_AND_HIGH 3
 
 class CharacterModel {
 public:

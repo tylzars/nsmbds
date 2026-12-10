@@ -1820,7 +1820,8 @@ BOOL KoopaJr::AdvanceEndAfterTimer() {
         if (mFirstTimer == 0) {
             data_ov000_020ca298 = GetObjectBySlot(gCurrentSlot)->mOwnerSlot;
             RequestEnd();
-            gScreenTransitionHolder.mScreenTransition.mPlacementKind = 4;
+            gScreenTransitionHolder.mScreenTransition.mPlacementKind =
+                SCREEN_TRANSITION_PLACEMENT_KIND_SLOT_TILE_ALIGNED;
             RequestFadeOutByFlags(1);
         }
     }

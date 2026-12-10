@@ -1894,19 +1894,19 @@ void WorldMapScene::AdvanceMenuState() {
         gIsEnterPending = 0;
         mSelectedIndex = 0;
         gMenuSubState = 0;
-        mSaveStep = 0;
-        mMenuStep = 0;
+        mSaveStep = WORLD_MAP_SCENE_MENU_SAVE_STEP_SELECT_ANSWER;
+        mMenuStep = WORLD_MAP_SCENE_MENU_STEP_GROW_WINDOW;
         ClearMatchedCountWrapper();
     }
     switch (mMenuStep) {
-        case 0:
+        case WORLD_MAP_SCENE_MENU_STEP_GROW_WINDOW:
             gWindowScale = gWindowScale + 0x200;
             if (gWindowScale >= 0x1000) {
                 gWindowScale = 0x1000;
-                mMenuStep = 1;
+                mMenuStep = WORLD_MAP_SCENE_MENU_STEP_RUN_SUB_STATE;
             }
             break;
-        case 1:
+        case WORLD_MAP_SCENE_MENU_STEP_RUN_SUB_STATE:
             if (gMenuSubState == 0) {
                 if (AdvanceButtonCombo() != 0) {
                     if (SetStuckWatchMode(gCurrentNodes[gSaveCache.mCourseIndex].mFlatItemIndex) != 0) {
@@ -1919,10 +1919,10 @@ void WorldMapScene::AdvanceMenuState() {
                 }
             }
             break;
-        case 2:
-            StartSoundId(SE_SYS_PAUSE, NULL);
-            mMenuStep = 3;
-        case 3:
+        case WORLD_MAP_SCENE_MENU_STEP_START_CLOSE:
+            StartSoundId(SE_SYS_PAUSE, 0);
+            mMenuStep = WORLD_MAP_SCENE_MENU_STEP_SHRINK_WINDOW;
+        case WORLD_MAP_SCENE_MENU_STEP_SHRINK_WINDOW:
             gWindowScale = gWindowScale - 0x200;
             if (gWindowScale > 0) {
                 break;
@@ -1964,7 +1964,7 @@ void WorldMapScene::AdvanceMenuState() {
                     if (mSelectedIndex == GetMenuEntryIndex(1)) {
                         gMenuSubState = 1;
                         gSelectedChoiceIndex = 1;
-                        mSaveStep = 0;
+                        mSaveStep = WORLD_MAP_SCENE_MENU_SAVE_STEP_SELECT_ANSWER;
                         mUnk_874 = 1;
                     } else if (mSelectedIndex == GetMenuEntryIndex(2)) {
                         gMenuSubState = 2;
@@ -1982,7 +1982,7 @@ void WorldMapScene::AdvanceMenuState() {
         }
         case 1:
             switch (mSaveStep) {
-                case 0: {
+                case WORLD_MAP_SCENE_MENU_SAVE_STEP_SELECT_ANSWER: {
                     u16 repeatBits = gRepeatBits[0];
                     if (((repeatBits & 0x10) != 0 && gSelectedChoiceIndex == 0) ||
                         ((repeatBits & 0x20) != 0 && gSelectedChoiceIndex == 1)) {
@@ -1998,7 +1998,7 @@ void WorldMapScene::AdvanceMenuState() {
                             gWindowDrawMode = 3;
                             CreateWorldMapCanvasIfLayoutChanged(0xb, 0, gWorldMapMessageFile);
                             data_02088f30 = 0;
-                            mSaveStep = 1;
+                            mSaveStep = WORLD_MAP_SCENE_MENU_SAVE_STEP_UNTIL_WRITE_TIMER;
                             mSaveWriteTimer = 0x78;
                             gSleepFlags |= 0x10;
                         }
@@ -2008,7 +2008,7 @@ void WorldMapScene::AdvanceMenuState() {
                     }
                     break;
                 }
-                case 1:
+                case WORLD_MAP_SCENE_MENU_SAVE_STEP_UNTIL_WRITE_TIMER:
                     mSaveWriteTimer = mSaveWriteTimer - 1;
                     if (mSaveWriteTimer == 0) {
                         if (TryWriteMarkedSlotSaveBlockWrapper(gSaveCache.mSlotIndexBlock.mSlotIndex, &gSaveCache) !=
@@ -2016,17 +2016,17 @@ void WorldMapScene::AdvanceMenuState() {
                             gWindowDrawMode = 4;
                             CreateWorldMapCanvasIfLayoutChanged(0xc, 0, gWorldMapMessageFile);
                             data_02088f30 = 1;
-                            mSaveStep = 2;
+                            mSaveStep = WORLD_MAP_SCENE_MENU_SAVE_STEP_UNTIL_CONFIRMED;
                         } else {
                             func_020131d8(0xf);
                         }
                         gSleepFlags &= ~0x10;
                     }
                     break;
-                case 2:
+                case WORLD_MAP_SCENE_MENU_SAVE_STEP_UNTIL_CONFIRMED:
                     if ((data_02087650[data_02087634].mPressedBits & 1) != 0) {
-                        StartSoundId(SE_SYS_DECIDE, NULL);
-                        mMenuStep = 3;
+                        StartSoundId(SE_SYS_DECIDE, 0);
+                        mMenuStep = WORLD_MAP_SCENE_MENU_STEP_SHRINK_WINDOW;
                     }
                     break;
             }
@@ -2071,7 +2071,7 @@ void WorldMapScene::AdvanceMenuState() {
     }
     if (mClosePending != 0) {
         mClosePending = 0;
-        mMenuStep = 2;
+        mMenuStep = WORLD_MAP_SCENE_MENU_STEP_START_CLOSE;
     }
 }
 
@@ -2090,19 +2090,19 @@ void WorldMapScene::AdvanceSaveChoiceState() {
     if (gIsEnterPending != 0) {
         gIsEnterPending = 0;
         gSelectedChoiceIndex = 0;
-        mSaveStep = 0;
+        mSaveStep = WORLD_MAP_SCENE_SAVE_CHOICE_STEP_GROW_WINDOW;
         mUnk_874 = 1;
     }
     switch (mSaveStep) {
-        case 0:
+        case WORLD_MAP_SCENE_SAVE_CHOICE_STEP_GROW_WINDOW:
             gWindowScale = gWindowScale + 0x200;
             if (gWindowScale >= 0x1000) {
                 gWindowScale = 0x1000;
-                mSaveStep = 1;
+                mSaveStep = WORLD_MAP_SCENE_SAVE_CHOICE_STEP_SELECT_ANSWER;
             }
             break;
 
-        case 1: {
+        case WORLD_MAP_SCENE_SAVE_CHOICE_STEP_SELECT_ANSWER: {
             u16 repeatBits = gRepeatBits[0];
             if ((repeatBits & 0x10) != 0 && gSelectedChoiceIndex == 0 ||
                 (repeatBits & 0x20) != 0 && gSelectedChoiceIndex == 1) {
@@ -2115,17 +2115,17 @@ void WorldMapScene::AdvanceSaveChoiceState() {
                     gWindowDrawMode = 3;
                     CreateWorldMapCanvasIfLayoutChanged(0xb, 0, gWorldMapMessageFile);
                     data_02088f30 = 0;
-                    mSaveStep = 2;
+                    mSaveStep = WORLD_MAP_SCENE_SAVE_CHOICE_STEP_UNTIL_WRITE_TIMER;
                     mSaveWriteTimer = 0x78;
                     gSleepFlags |= 0x10;
                 } else {
-                    StartSoundId(SE_SYS_WINDOW_CLOSE, NULL);
-                    mSaveStep = 4;
+                    StartSoundId(SE_SYS_WINDOW_CLOSE, 0);
+                    mSaveStep = WORLD_MAP_SCENE_SAVE_CHOICE_STEP_SHRINK_WINDOW;
                 }
             }
         }
 
-        case 2:
+        case WORLD_MAP_SCENE_SAVE_CHOICE_STEP_UNTIL_WRITE_TIMER:
             mSaveWriteTimer = mSaveWriteTimer - 1;
             if (mSaveWriteTimer != 0) {
                 break;
@@ -2134,21 +2134,21 @@ void WorldMapScene::AdvanceSaveChoiceState() {
                 gWindowDrawMode = 4;
                 CreateWorldMapCanvasIfLayoutChanged(0xc, 0, gWorldMapMessageFile);
                 data_02088f30 = 1;
-                mSaveStep = 3;
+                mSaveStep = WORLD_MAP_SCENE_SAVE_CHOICE_STEP_UNTIL_CONFIRMED;
             } else {
                 func_020131d8(0xf);
             }
             gSleepFlags &= ~0x10;
             break;
 
-        case 3:
+        case WORLD_MAP_SCENE_SAVE_CHOICE_STEP_UNTIL_CONFIRMED:
             if ((data_02087650[data_02087634].mPressedBits & 1) != 0) {
-                StartSoundId(SE_SYS_DECIDE, NULL);
-                mSaveStep = 4;
+                StartSoundId(SE_SYS_DECIDE, 0);
+                mSaveStep = WORLD_MAP_SCENE_SAVE_CHOICE_STEP_SHRINK_WINDOW;
             }
             break;
 
-        case 4:
+        case WORLD_MAP_SCENE_SAVE_CHOICE_STEP_SHRINK_WINDOW:
             gWindowScale = gWindowScale - 0x200;
             if (gWindowScale > 0) {
                 break;

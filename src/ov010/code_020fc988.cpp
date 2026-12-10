@@ -1936,19 +1936,19 @@ void SlotPlayer::RefreshExtraModelKindByAnimation() {
     switch (mAnimationIndex) {
         case PLAYER_ANIMATION_GOAL_PUTON_CAP:
             mCharacterModel.mDrawFlags |= CHARACTER_MODEL_DRAW_FLAG_CAP;
-            mCharacterModel.mCapModel.StartKindAnimation(5, mModelIndex, mPower);
+            mCharacterModel.mCapModel.StartKindAnimation(CAP_MODEL_KIND_GOAL_PUTON_CAP, mModelIndex, mPower);
             break;
         case PLAYER_ANIMATION_M_KISS:
             mCharacterModel.mDrawFlags |= CHARACTER_MODEL_DRAW_FLAG_CAP;
-            mCharacterModel.mCapModel.StartKindAnimation(6, mModelIndex, mPower);
+            mCharacterModel.mCapModel.StartKindAnimation(CAP_MODEL_KIND_KISS, mModelIndex, mPower);
             break;
         case PLAYER_ANIMATION_M_SHY:
             mCharacterModel.mDrawFlags |= CHARACTER_MODEL_DRAW_FLAG_CAP;
-            mCharacterModel.mCapModel.StartKindAnimation(7, mModelIndex, mPower);
+            mCharacterModel.mCapModel.StartKindAnimation(CAP_MODEL_KIND_SHY, mModelIndex, mPower);
             break;
         case PLAYER_ANIMATION_M_ESCORT:
             mCharacterModel.mDrawFlags &= ~CHARACTER_MODEL_DRAW_FLAG_CAP;
-            mCharacterModel.mCapModel.StartKindAnimation(8, mModelIndex, mPower);
+            mCharacterModel.mCapModel.StartKindAnimation(CAP_MODEL_KIND_ESCORT, mModelIndex, mPower);
             break;
         default:
             mCharacterModel.mDrawFlags &= ~CHARACTER_MODEL_DRAW_FLAG_CAP;
@@ -2355,7 +2355,7 @@ void SlotPlayer::StartPowerModelChange() {
             break;
     }
     RefreshPowerChangeScale();
-    mViewCenterKind = 4;
+    mViewCenterKind = SLOT_PLAYER_STATE_VIEW_CENTER_KIND_APPROACH_PLAYER_Y;
 }
 
 BOOL SlotPlayer::AdvancePowerModelChange() {
@@ -5142,7 +5142,7 @@ BOOL SlotPlayer::AdvanceShootFlightAction(s32 b) {
             object->mVerticalAcceleration = 0;
             object->mVerticalTarget = -0x4000;
             object->BlockActions();
-            object->mViewCenterKind = 6;
+            object->mViewCenterKind = SLOT_PLAYER_STATE_VIEW_CENTER_KIND_APPROACH_PLAYER_XY;
             gIsAlternateFollowActive[object->mOwnerSlot] = 1;
             break;
         case -1:
@@ -5518,10 +5518,10 @@ void SlotPlayer::StartEntranceOrEndLevel(s32 b) {
 
 void SlotPlayer::StartAnimationByEntranceType(s32 entranceType) {
     switch (entranceType) {
-        case 5:
-        case 6:
-        case 18:
-        case 19: {
+        case COURSE_ENTRY_ENTRANCE_TYPE_EXIT_PIPE_LEFT:
+        case COURSE_ENTRY_ENTRANCE_TYPE_EXIT_PIPE_RIGHT:
+        case COURSE_ENTRY_ENTRANCE_TYPE_EXIT_PIPE_LEFT_SHORT:
+        case COURSE_ENTRY_ENTRANCE_TYPE_EXIT_PIPE_RIGHT_SHORT: {
             BOOL hasBlueShell = mPower == SLOT_PLAYER_STATE_POWER_BLUE_SHELL;
             if (hasBlueShell) {
                 StartAnm(PLAYER_ANIMATION_SHELL_IN, 0, 0, 0x1000, 0);
@@ -5532,8 +5532,8 @@ void SlotPlayer::StartAnimationByEntranceType(s32 entranceType) {
             break;
         }
         case 2:
-        case 14:
-        case 15:
+        case COURSE_ENTRY_ENTRANCE_TYPE_EXIT_WITHOUT_DOOR:
+        case COURSE_ENTRY_ENTRANCE_TYPE_EXIT_SECOND_DOOR:
             StartAnm(PLAYER_ANIMATION_DOOR_WALK, 0, 0, 0x1000, 0);
             mDiffuseColor.mChannels[0] = 0;
             mDiffuseColor.mChannels[1] = 0;
@@ -5844,7 +5844,8 @@ BOOL SlotPlayer::AdvancePlaceAtEntrance(s32 flag) {
                         mPos.x = position.x;
                         mPos.y = position.y;
                         entranceType = gSlotEntries[slot]->mEntranceType;
-                        if (entranceType != 2 && entranceType != 14 && entranceType != 15) {
+                        if (entranceType != 2 && entranceType != COURSE_ENTRY_ENTRANCE_TYPE_EXIT_WITHOUT_DOOR &&
+                            entranceType != COURSE_ENTRY_ENTRANCE_TYPE_EXIT_SECOND_DOOR) {
                             mUnk_77c &= ~PLAYER_FLAG_HIDDEN;
                             mIsVisible = 1;
                         }
@@ -5859,7 +5860,7 @@ BOOL SlotPlayer::AdvancePlaceAtEntrance(s32 flag) {
                     EndGroupObjectsOutsideSlotRect();
                     StartAnimationByEntranceType(gSlotEntries[slot]->mEntranceType);
                     SetupByEntranceType(gSlotEntries[slot]->mEntranceType);
-                    mViewCenterKind = 0;
+                    mViewCenterKind = SLOT_PLAYER_STATE_VIEW_CENTER_KIND_FOLLOW_PLAYER;
                     position.x = mPos.x;
                     position.y = mPos.y;
                     position.z = mPos.z;
@@ -9765,7 +9766,7 @@ BOOL SlotPlayer::AdvanceGuidedThenSpinJump(s32 funcArgument) {
             mUnk_77c |= 2;
             mUnk_77c |= 0x20000;
             mUnk_780 |= 0x80000000;
-            mViewCenterKind = 1;
+            mViewCenterKind = SLOT_PLAYER_STATE_VIEW_CENTER_KIND_APPROACH_ANCHOR_X;
             mKind = 6;
             break;
         case -1:
@@ -9773,7 +9774,7 @@ BOOL SlotPlayer::AdvanceGuidedThenSpinJump(s32 funcArgument) {
             mUnk_77c &= ~0x20000;
             mUnk_780 &= ~0x80000000;
             mGuidedByObjectState.mGuided = 0;
-            mViewCenterKind = 6;
+            mViewCenterKind = SLOT_PLAYER_STATE_VIEW_CENTER_KIND_APPROACH_PLAYER_XY;
             mKind = 0;
             break;
         default:
@@ -9806,14 +9807,14 @@ BOOL SlotPlayer::AdvanceGuidedThenPrevFunc(s32 funcArgument) {
             mTargetSpeed = 0;
             mUnk_77c |= 2;
             mUnk_780 |= 0x80;
-            mViewCenterKind = 1;
+            mViewCenterKind = SLOT_PLAYER_STATE_VIEW_CENTER_KIND_APPROACH_ANCHOR_X;
             mKind = 6;
             break;
         case -1:
             mUnk_77c &= ~2;
             mUnk_780 &= ~0x80;
             mGuidedByObjectState.mGuided = 0;
-            mViewCenterKind = 6;
+            mViewCenterKind = SLOT_PLAYER_STATE_VIEW_CENTER_KIND_APPROACH_PLAYER_XY;
             mKind = 0;
             break;
         default:
@@ -11344,7 +11345,7 @@ BOOL SlotPlayer::AdvanceShootPose(s32 funcArgument) {
             mIsVisible = 0;
             mIsContactRefreshEnabled = 0;
             mKind = 7;
-            mViewCenterKind = 2;
+            mViewCenterKind = SLOT_PLAYER_STATE_VIEW_CENTER_KIND_APPROACH_ANCHOR_XY;
             mMoveSpeed = 0;
             mVelocity.y = 0;
             mVerticalAcceleration = 0;
@@ -11382,7 +11383,7 @@ BOOL SlotPlayer::AdvanceShootFlight(s32 actionArgument) {
             mNoGiveTimer = 0x10;
             mUnk_77c |= 0x22060402;
             mUnk_780 |= 0xc;
-            mViewCenterKind = 6;
+            mViewCenterKind = SLOT_PLAYER_STATE_VIEW_CENTER_KIND_APPROACH_PLAYER_XY;
             gIsAlternateFollowActive[mOwnerSlot] = 1;
             mIsQuarterAngleLaunch = 0;
             s32 launchSpeed;
@@ -11539,7 +11540,7 @@ BOOL SlotPlayer::AdvanceApproachTargetPosAndFlag(s32 funcArgument) {
             mUnk_77c |= 0x260402;
             mIsContactRefreshEnabled = 0;
             mKind = 7;
-            mViewCenterKind = 2;
+            mViewCenterKind = SLOT_PLAYER_STATE_VIEW_CENTER_KIND_APPROACH_ANCHOR_XY;
             mMoveSpeed = 0;
             mTargetSpeed = 0;
             mVelocity.y = 0;
@@ -11579,7 +11580,7 @@ BOOL SlotPlayer::AdvanceApproachTargetVerticalOnly(s32 funcArgument) {
             mUnk_77c |= 0x40000;
             mIsContactRefreshEnabled = 0;
             mKind = 7;
-            mViewCenterKind = 2;
+            mViewCenterKind = SLOT_PLAYER_STATE_VIEW_CENTER_KIND_APPROACH_ANCHOR_XY;
             mMoveSpeed = 0;
             mTargetSpeed = 0;
             mVelocity.y = 0;
@@ -11597,7 +11598,7 @@ BOOL SlotPlayer::AdvanceApproachTargetVerticalOnly(s32 funcArgument) {
             mUnk_77c &= ~0x40000;
             mIsContactRefreshEnabled = 1;
             mKind = 0;
-            mViewCenterKind = 6;
+            mViewCenterKind = SLOT_PLAYER_STATE_VIEW_CENTER_KIND_APPROACH_PLAYER_XY;
             break;
         default:
             if (ApproachTargetPosYWithOffset(0x800, 0) != 0) {
@@ -11919,7 +11920,7 @@ BOOL SlotPlayer::AdvanceTreeOrRopeClimb(s32 funcArgument) {
                 mRotation.mAngleY = gFacingRotationAngles[mFacing];
                 mUnk_77c |= 0x400;
             }
-            mViewCenterKind = 5;
+            mViewCenterKind = SLOT_PLAYER_STATE_VIEW_CENTER_KIND_APPROACH_PLAYER_XY_FAST;
             break;
         case -1:
             mUnk_77c &= ~2;
@@ -17185,7 +17186,7 @@ s32 SlotPlayer::TryInitOnCreate() {
     slotPlayer->mUnk_7bd = 4;
     slotPlayer->mUnk_7be = 0;
     slotPlayer->mUnk_7a6 = 0;
-    slotPlayer->mViewCenterKind = 0;
+    slotPlayer->mViewCenterKind = SLOT_PLAYER_STATE_VIEW_CENTER_KIND_FOLLOW_PLAYER;
     s32 funcArgument;
     switch (startKind) {
         case 1:

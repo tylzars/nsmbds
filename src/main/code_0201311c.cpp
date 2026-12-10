@@ -12,8 +12,9 @@
 #include "code_02060f04.h"
 #include "code_02066e98.h"
 #include "main/code_020132a0.h"
+#include "main/code_02010094.h"
 
-s8 gRegionCode = 0x55;
+s8 gRegionCode = REGION_CODE_U;
 
 void DisableEachBank(void) {
     GX_DisableBankForLCDC();

@@ -98,12 +98,12 @@ void SetOwnIndexLevelAndStartState5(void) {
     gOwnParticipantIndex = func_02046c28();
     gConnectionLevel = 1;
     data_020887f4 = 1;
-    StartConnectionState(5);
+    StartConnectionState(CONNECTION_STATE_EXCHANGE_RECORDS_UNTIL_LEVEL);
 }
 
 void ClearOwnPayloadAndStartState6(void) {
     MI_CpuFill8(gOwnParticipantRecord.mPayload.mBytes, 0, sizeof(gOwnParticipantRecord.mPayload));
-    StartConnectionState(6);
+    StartConnectionState(CONNECTION_STATE_EXCHANGE_RECORDS_BY_STAGE);
 }
 
 void RunMessageThread(u32 a) {
@@ -159,7 +159,7 @@ s32 RunOrQueueCallbackWithStage(void (*callbackFunction)(s32), s32 callbackArgum
     BOOL f = FALSE;
     BOOL t = FALSE;
 
-    if (gConnectionState != 0 && gConnectionState != 9) {
+    if (gConnectionState != 0 && gConnectionState != CONNECTION_STATE_SHUT_DOWN) {
         t = TRUE;
     }
     if (t && gConnectionState != 8) {
@@ -192,7 +192,7 @@ void func_0200edd4(u32 stage) {
     BOOL f = FALSE;
     BOOL t = FALSE;
 
-    if (gConnectionState != 0 && gConnectionState != 9) {
+    if (gConnectionState != 0 && gConnectionState != CONNECTION_STATE_SHUT_DOWN) {
         t = TRUE;
     }
     if (t && gConnectionState != 8) {
@@ -247,7 +247,7 @@ void SetStageAndStartConnectionState(u32 stage) {
         data_020887f4 = 0;
         gConnectionLevel = 1;
     }
-    StartConnectionState(7);
+    StartConnectionState(CONNECTION_STATE_STAGE_EXCHANGE);
 }
 
 void ResetStages(void) {
@@ -289,7 +289,7 @@ SharedRecord *FindParticipantRecordOrOwn(u32 participantIndex) {
     BOOL f = FALSE;
     BOOL t = FALSE;
 
-    if (gConnectionState != 0 && gConnectionState != 9) {
+    if (gConnectionState != 0 && gConnectionState != CONNECTION_STATE_SHUT_DOWN) {
         t = TRUE;
     }
     if (t && gConnectionState != 8) {
@@ -382,7 +382,7 @@ void UploadObjPltt(u32 a, u32 paletteIndex, u32 isSubDisplay) {
     BOOL f = FALSE;
     BOOL t = FALSE;
 
-    if (gConnectionState != 0 && gConnectionState != 9) {
+    if (gConnectionState != 0 && gConnectionState != CONNECTION_STATE_SHUT_DOWN) {
         t = TRUE;
     }
     if (t && gConnectionState != 8) {
@@ -407,7 +407,7 @@ void DrawLinkLevelTiles(u32 tileIndex, u32 b, u8 isSubDisplay) {
     }
     BOOL f = FALSE;
     BOOL t = FALSE;
-    if (gConnectionState != 0 && gConnectionState != 9) {
+    if (gConnectionState != 0 && gConnectionState != CONNECTION_STATE_SHUT_DOWN) {
         t = TRUE;
     }
     if (t && gConnectionState != 8) {

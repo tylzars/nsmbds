@@ -548,6 +548,7 @@ public:
 };
 
 #define POPUP_MENU_STATE_OUTPUT_LEVEL_BUTTONS 2
+#define POPUP_MENU_STATE_END_WIRELESS_RESET_AND_REQUEST_TITLE 4
 #define POPUP_MENU_STATE_OK_THEN_POWER_OFF 5
 #define POPUP_MENU_STATE_FORCE_POWER_OFF 6
 #define POPUP_MENU_STATE_CHOICE_BUTTONS 9
@@ -676,6 +677,9 @@ public:
 #define LOBBY_SCREEN_STATE_AFTER_SHUT_DOWN_CONNECTION 13
 #define LOBBY_SCREEN_STATE_WAIT_FADE_CLEAR 14
 #define LOBBY_SCREEN_STATE_OBJECT_REQUESTED 15
+
+#define LOBBY_SCREEN_KIND_START_PARENT 0
+#define LOBBY_SCREEN_KIND_START_FAKE_SCAN 3
 
 class LobbyScreen : public EndFadeProcess {
 public:
@@ -1010,6 +1014,11 @@ public:
     /* 4cf */ u8 mValues[5][6];
     /* 4ed */ u8 pad_4ed[0x3];
 };
+
+#define HUB_SCREEN_STATE_UNTIL_FADE_CLEAR 0
+#define HUB_SCREEN_STATE_BUTTON_DELAY_TIMER 1
+#define HUB_SCREEN_STATE_TAKE_HUB_PRESS 2
+#define HUB_SCREEN_STATE_OBJECT_REQUESTED 3
 
 // HubScreen: process of kind 0x14a with four player rows and two hub buttons.
 class HubScreen : public EndFadeProcess {

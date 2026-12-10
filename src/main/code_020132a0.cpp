@@ -77,7 +77,7 @@ BOOL ScreenTransitionProcess::TryPassCreateGate() {
         return FALSE;
     }
     if (mKindNumber != PROCESS_KIND_STARTUP_SCREEN) {
-        gScreenTransitionHolder.mScreenTransition.SetupTransition(0, 0, 1);
+        gScreenTransitionHolder.mScreenTransition.SetupTransition(SCREEN_TRANSITION_MODE_BRIGHTNESS_BLEND, 0, 1);
     }
     mUnk_5c = 0x1fc;
     mUnk_60 = 15;
@@ -96,8 +96,8 @@ BOOL ScreenTransitionProcess::TryPassDeleteGate() {
     if (this->Process::TryPassDeleteGate() == 0) {
         return FALSE;
     }
-    gScreenTransitionHolder.mScreenTransition.mMode = 0;
-    return TRUE;
+    gScreenTransitionHolder.mScreenTransition.mMode = SCREEN_TRANSITION_MODE_BRIGHTNESS_BLEND;
+    return 1;
 }
 
 void ScreenTransitionProcess::ProcessDeleteResult(s32 deleteResult) {
@@ -112,7 +112,7 @@ static inline BOOL func_020137b8_inline3(s32 linkSessionKind) {
 }
 
 static inline BOOL func_020137b8_inline4() {
-    return gConnectionState != 0 && gConnectionState != 9;
+    return gConnectionState != 0 && gConnectionState != CONNECTION_STATE_SHUT_DOWN;
 }
 
 static inline BOOL func_020137b8_inline5() {

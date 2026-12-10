@@ -938,13 +938,13 @@ void BoardScene::AdvanceQueue() {
 void BoardScene::ShowPlayerPrompt(s32 playerIndex) {
     mUnk_cc = playerIndex;
     RemoveButtonsOfKind(47);
-    OpenButton(mCurrentPlayer + 28, 128, 184, 0, -1, 4);
+    OpenButton(mCurrentPlayer + TOUCH_BUTTON_KIND_PARTICIPANT_FIRST, 128, 184, 0, -1, 4);
 }
 
 void BoardScene::ShowPassPrompt(s32 playerIndex) {
     mUnk_cc = playerIndex;
     RemoveButtonsOfKind(47);
-    OpenButton(21, 128, 184, 0, -1, 4);
+    OpenButton(TOUCH_BUTTON_KIND_PLAYER_PASS, 128, 184, 0, -1, 4);
 }
 
 PlaneVector BoardScene::ComputeCellFromPixelPos(PlaneVector pixelPos) {

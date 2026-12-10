@@ -22,6 +22,14 @@ struct Unk02003bf8D {
     ~Unk02003bf8D() {}
 };
 
+#define LAYOUT_ENTRY_X_MODE_NO_SHIFT 0
+#define LAYOUT_ENTRY_X_MODE_SHIFT_BY_HALF_SIZE 1
+#define LAYOUT_ENTRY_X_MODE_SHIFT_BY_SIZE 2
+
+#define LAYOUT_ENTRY_Y_MODE_NO_SHIFT 0
+#define LAYOUT_ENTRY_Y_MODE_SHIFT_BY_HALF_SIZE 1
+#define LAYOUT_ENTRY_Y_MODE_SHIFT_BY_SIZE 2
+
 struct LayoutEntry {
     /* 0 */ s16 mX : 12;
     /* 0 */ u16 mXMode : 2;

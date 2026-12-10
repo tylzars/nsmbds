@@ -20,6 +20,8 @@ public:
     /* 04 */ s32 mState;
 };
 
+#define SECOND_STARTUP_SCREEN_STATE_AFTER_VALUE_TABLE_READ 7
+
 class SecondStartupScreen : public EndFadeProcess {
 public:
     SecondStartupScreen() {}

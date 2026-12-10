@@ -29,6 +29,10 @@ class Collider;
 #define BOSSPUKU_DEFEAT_STEP_FALL 2
 #define BOSSPUKU_DEFEAT_STEP_FALL_AFTER_KEY 3
 
+#define BOSSPUKU_FOG_STATE_PULSE_RAISE 1
+#define BOSSPUKU_FOG_STATE_PULSE_LOWER 2
+#define BOSSPUKU_FOG_STATE_RAISE_TO_FULL 3
+
 class Bosspuku : public ReactiveObject {
 public:
     Bosspuku() {}

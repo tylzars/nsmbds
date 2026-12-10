@@ -118,10 +118,10 @@ BOOL CapModel::Draw(BOOL drawFlag, u32 frameIndexFixed, u32 paletteRow, u32 diff
 
     switch (mKind) {
         case 0:
-        case 5:
-        case 6:
-        case 7:
-        case 8:
+        case CAP_MODEL_KIND_GOAL_PUTON_CAP:
+        case CAP_MODEL_KIND_KISS:
+        case CAP_MODEL_KIND_SHY:
+        case CAP_MODEL_KIND_ESCORT:
             *mAnimation.mAnimationObject = frameIndexFixed;
             break;
         default:

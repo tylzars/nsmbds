@@ -295,7 +295,7 @@ void ValueTableSceneStateMachine::AdvanceShowButtons() {
     if (mTimer != 0) {
         return;
     }
-    OpenButton(0, gFirstButtonX, gFirstButtonY, -1, -1, 16);
+    OpenButton(TOUCH_BUTTON_KIND_TITLE_BUTTON, gFirstButtonX, gFirstButtonY, -1, -1, 16);
     OpenButton(2, gSecondButtonX, gSecondButtonY, -1, -1, 16);
     mHandlerFunc = &ValueTableSceneStateMachine::AdvanceButtonChoice;
 }
@@ -558,7 +558,7 @@ void ValueTableSceneStateMachine::AdvanceShowButtonsKindZeroOne() {
     if (mTimer != 0) {
         return;
     }
-    OpenButton(0, gFirstButtonX, gFirstButtonY, -1, -1, 16);
+    OpenButton(TOUCH_BUTTON_KIND_TITLE_BUTTON, gFirstButtonX, gFirstButtonY, -1, -1, 16);
     OpenButton(1, gSecondButtonX, gSecondButtonY, -1, -1, 16);
     mHandlerFunc = &ValueTableSceneStateMachine::func_ov128_020bcd9c;
 }
@@ -645,7 +645,7 @@ void ValueTableSceneStateMachine::AdvanceShowButtonsThenChoice() {
         RequestNextScene();
         StopSeqsOfFivePlayers(60);
     } else {
-        OpenButton(0, gFirstButtonX, gFirstButtonY, -1, -1, 16);
+        OpenButton(TOUCH_BUTTON_KIND_TITLE_BUTTON, gFirstButtonX, gFirstButtonY, -1, -1, 16);
         OpenButton(2, gSecondButtonX, gSecondButtonY, -1, -1, 16);
         mTimer = 0;
     }

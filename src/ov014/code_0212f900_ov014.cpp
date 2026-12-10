@@ -630,8 +630,8 @@ void Kuribo::ReactToBlueShellSlide() {
 
 void Kuribo::AdvanceFogTable() {
     switch (mFogState) {
-        case 0: {
-            mFogPulseDirection = 1;
+        case KURIBO_FOG_STATE_START_FOG: {
+            mFogPulseDirection = KURIBO_FOG_PULSE_RAISE;
             mUnk_7db = 0;
             G3X_SetFog(1, 0, 2, 0x1800);
             mFogTableByte = 0x80;
@@ -642,35 +642,35 @@ void Kuribo::AdvanceFogTable() {
             }
             G3X_SetFogTable(mFogTable);
             reg_G3X_FOG_COLOR = 0x1f7fff;
-            mFogState = 1;
+            mFogState = KURIBO_FOG_STATE_START_FLASH;
             mFogPulseCount = 0;
             mIsFogEnabled = 1;
             break;
         }
-        case 1:
+        case KURIBO_FOG_STATE_START_FLASH:
             mUnk_7db = 1;
             mFogPulseTimer = 6;
-            mFogState = 2;
+            mFogState = KURIBO_FOG_STATE_PULSE_FOG;
             mUnk_7d9 = 0;
             func_02021f58(0x8000);
             break;
-        case 2: {
-            if (mFogPulseDirection == 1) {
+        case KURIBO_FOG_STATE_PULSE_FOG: {
+            if (mFogPulseDirection == KURIBO_FOG_PULSE_RAISE) {
                 mFogTableByte += 12;
                 mFogPulseTimer--;
                 if (mFogPulseTimer == 0) {
                     mFogPulseTimer = 4;
-                    mFogPulseDirection = 2;
+                    mFogPulseDirection = KURIBO_FOG_PULSE_LOWER;
                 }
-            } else if (mFogPulseDirection == 2) {
+            } else if (mFogPulseDirection == KURIBO_FOG_PULSE_LOWER) {
                 mFogTableByte -= 12;
                 mFogPulseTimer--;
                 if (mFogPulseTimer == 0) {
                     mFogPulseTimer = 6;
-                    mFogPulseDirection = 1;
+                    mFogPulseDirection = KURIBO_FOG_PULSE_RAISE;
                     mFogPulseCount++;
                     if (mFogPulseCount == 2) {
-                        mFogState = 3;
+                        mFogState = KURIBO_FOG_STATE_RAISE_FOG_TO_FULL;
                     }
                 }
             }
@@ -682,7 +682,7 @@ void Kuribo::AdvanceFogTable() {
             G3X_SetFogTable(mFogTable);
             break;
         }
-        case 3: {
+        case KURIBO_FOG_STATE_RAISE_FOG_TO_FULL: {
             if (mFogTableByte < 255) {
                 if (mFogTableByte >= 248) {
                     mFogTableByte = 255;
@@ -691,7 +691,7 @@ void Kuribo::AdvanceFogTable() {
                 }
             } else {
                 mFogPulseTimer = 20;
-                mFogState = 4;
+                mFogState = KURIBO_FOG_STATE_UNTIL_FOG_FRAMES;
             }
             u32 fogByte = mFogTableByte;
             u32 fogTableEntry = (fogByte << 24) | (fogByte << 16) | (fogByte << 8) | fogByte;
@@ -701,7 +701,7 @@ void Kuribo::AdvanceFogTable() {
             G3X_SetFogTable(mFogTable);
             break;
         }
-        case 4:
+        case KURIBO_FOG_STATE_UNTIL_FOG_FRAMES:
             if (mUnk_7d9 >= 0x50) {
                 mFogState = 5;
             }
@@ -1336,7 +1336,7 @@ BOOL Kuribo::AdvanceDefeatFog(s32 a) {
         gCourseEndFlags |= COURSE_END_SLOT0_BIT;
         StopSeqAndClearRequest(0x3c);
         mIsExecuteHoldSkipped = 1;
-        mFogState = 0;
+        mFogState = KURIBO_FOG_STATE_START_FOG;
         AdvanceFogTable();
         if (mDefeatWithoutPlayer == 0) {
             GetObjectBySlot(data_ov000_020ca298)->mStompChainCount = 0;

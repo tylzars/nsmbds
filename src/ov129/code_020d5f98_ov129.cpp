@@ -395,7 +395,7 @@ void MultiDiceScene::StartPlayerBanner() {
             mUnk_1f10 = 0;
             gMainDispcntFlags &= ~4;
         }
-        OpenButton(currentPlayer + 28, 128, 96, 0, -1, 4);
+        OpenButton(currentPlayer + TOUCH_BUTTON_KIND_PARTICIPANT_FIRST, 128, 96, 0, -1, 4);
     }
     mHandlerFunc = func_ov129_020d82c0_inline();
 }

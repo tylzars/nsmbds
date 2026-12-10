@@ -130,7 +130,7 @@ u8 PopupMenu::UpdateMenu() {
                 BOOL v3 = FALSE;
                 BOOL v2 = FALSE;
                 if (connectionState != 0) {
-                    if (connectionState != 9) {
+                    if (connectionState != CONNECTION_STATE_SHUT_DOWN) {
                         v2 = TRUE;
                     } else {
                         v2 = FALSE;
@@ -211,7 +211,7 @@ void PopupMenu::AdvanceOutputLevelButtons() {
 
 void PopupMenu::func_ov130_02136cf8() {
     if (mConfirmButtons[0].TryTakeConfirmPress(mSlotIndex) != 0) {
-        StartStateTimer(4, 20);
+        StartStateTimer(POPUP_MENU_STATE_END_WIRELESS_RESET_AND_REQUEST_TITLE, 20);
         StartSound(NCS_SE_SYS_TITLE_RETBUTTON);
         StopMusic(16);
     } else if (mConfirmButtons[1].TryTakeConfirmPress(mSlotIndex) != 0) {
@@ -334,7 +334,7 @@ void PopupMenu::EnterMenuState(s32 menuState) {
             mState = 10;
             return;
         }
-        case 4:
+        case POPUP_MENU_STATE_END_WIRELESS_RESET_AND_REQUEST_TITLE:
             if (TryEndWirelessResetAndRequestTitle() != 0) {
                 break;
             }

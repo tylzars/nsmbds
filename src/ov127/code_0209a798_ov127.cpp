@@ -772,7 +772,7 @@ void TouchButton::DrawEntries() {
 void TouchButton::StartPressed() {
     gIsPressEnabled = 0;
     switch (mKind) {
-        case 0:
+        case TOUCH_BUTTON_KIND_TITLE_BUTTON:
             StartSound(NCS_SE_SYS_TITLE_BUTTON);
             break;
         case 1:
@@ -791,11 +791,13 @@ void TouchButton::AdvancePressedProgress() {
 }
 
 void TouchButton::DrawUnpressedEntry() {
-    DrawEntriesOnScreen(gButtonEntryLists[mKind == 0 ? 0 : 2], mPos.mUnk_00, mPos.mUnk_02, mScreen, mPriority);
+    DrawEntriesOnScreen(gButtonEntryLists[mKind == TOUCH_BUTTON_KIND_TITLE_BUTTON ? 0 : 2], mPos.mUnk_00,
+                        mPos.mUnk_02, mScreen, mPriority);
 }
 
 void TouchButton::DrawPressedEntry() {
-    DrawEntriesOnScreen(gButtonEntryLists[mKind == 0 ? 1 : 3], mPos.mUnk_00, mPos.mUnk_02, mScreen, mPriority);
+    DrawEntriesOnScreen(gButtonEntryLists[mKind == TOUCH_BUTTON_KIND_TITLE_BUTTON ? 1 : 3], mPos.mUnk_00,
+                        mPos.mUnk_02, mScreen, mPriority);
 }
 
 BOOL TouchButton::IsPressFinished() {
@@ -1104,7 +1106,7 @@ void TouchButton::AdvanceSlideHorizontal() {
 }
 
 void TouchButton::DrawEntriesAndPlayerMarker() {
-    s32 player = mKind - 28;
+    s32 player = mKind - TOUCH_BUTTON_KIND_PARTICIPANT_FIRST;
     s32 entryOffset = mEntries->mX;
     s32 markerColumn;
     s32 shiftedColumn;
@@ -1113,7 +1115,7 @@ void TouchButton::DrawEntriesAndPlayerMarker() {
     }
     shiftedColumn = mPos.mUnk_00 + entryOffset;
     entryOffset = shiftedColumn;
-    if (gRegionCode == 74) {
+    if (gRegionCode == REGION_CODE_J) {
         markerColumn = entryOffset - 16;
     } else {
         markerColumn = entryOffset - 12;
@@ -1146,7 +1148,7 @@ void TouchButton::DrawEntriesAndPlayerEntries() {
             entryColumn -= 32;
         }
     }
-    if (gRegionCode != 74) {
+    if (gRegionCode != REGION_CODE_J) {
         entryColumn -= 8;
     }
     for (i = 0; i < 4; i++) {
@@ -1155,7 +1157,7 @@ void TouchButton::DrawEntriesAndPlayerEntries() {
                                 mPriority);
             placedCount++;
             entryOffset = entryOffset + mPlayerEntryCounts[i];
-            if (gRegionCode != 74) {
+            if (gRegionCode != REGION_CODE_J) {
                 if (playerCount - 1 == placedCount) {
                     DrawEntriesOnScreen(&mEntries[entryOffset], a[1].mUnk_00 + entryColumn + 41, a[1].mUnk_02 - 16,
                                         mScreen, mPriority);
@@ -1230,7 +1232,7 @@ void TouchButton::Open(s32 kind, s32 column, s32 row, s32 screen, s32 priority, 
     }
 
     switch (kind) {
-        case 0:
+        case TOUCH_BUTTON_KIND_TITLE_BUTTON:
             mUsesTwoTileSlots = 1;
             if (primaryVram != NULL) {
                 UncompressToHalfwords(gKindChars[kind], primaryVram + 0x6000);
@@ -1262,7 +1264,7 @@ void TouchButton::Open(s32 kind, s32 column, s32 row, s32 screen, s32 priority, 
         case 19:
         case 23:
         case 26:
-        case 46:
+        case TOUCH_BUTTON_KIND_PLAYER_ENTRIES:
             mUsesTwoTileSlots = 1;
             if (IsTileSlotInUse(screen, 0) == 0) {
                 if (primaryVram != NULL) {
@@ -1372,8 +1374,8 @@ void TouchButton::Open(s32 kind, s32 column, s32 row, s32 screen, s32 priority, 
     }
 
     entryList = gKindEntryLists[mKind];
-    if (mKind >= 28 && mKind <= 31) {
-        i = mKind - 28;
+    if (mKind >= TOUCH_BUTTON_KIND_PARTICIPANT_FIRST && mKind <= TOUCH_BUTTON_KIND_PARTICIPANT_LAST) {
+        i = mKind - TOUCH_BUTTON_KIND_PARTICIPANT_FIRST;
         if (i == gOwnParticipantIndex) {
             StartSound2(NCS_SE_VS_PLAYER_YOU);
             entryList = gOwnParticipantEntryLists[i];
@@ -1381,7 +1383,7 @@ void TouchButton::Open(s32 kind, s32 column, s32 row, s32 screen, s32 priority, 
             StartSound2(NCS_SE_VS_PLAYER_OTHERS);
             entryList = gOtherParticipantEntryLists[i];
         }
-    } else if (mKind == 21) {
+    } else if (mKind == TOUCH_BUTTON_KIND_PLAYER_PASS) {
         StartSound2(NCS_SE_VS_PLAYER_PASS);
     }
 
@@ -1394,8 +1396,8 @@ void TouchButton::Open(s32 kind, s32 column, s32 row, s32 screen, s32 priority, 
     mHandlerFunc = gStyleAdvanceFuncs[mEntranceStyle];
     mDrawFunc = gStyleDrawFuncs[mEntranceStyle];
 
-    if (mKind >= 28 && mKind <= 31) {
-        if (mKind - 28 == gOwnParticipantIndex) {
+    if (mKind >= TOUCH_BUTTON_KIND_PARTICIPANT_FIRST && mKind <= TOUCH_BUTTON_KIND_PARTICIPANT_LAST) {
+        if (mKind - TOUCH_BUTTON_KIND_PARTICIPANT_FIRST == gOwnParticipantIndex) {
             return;
         }
         mDrawFunc = DrawEntriesAndPlayerMarker_inline();
@@ -1405,7 +1407,7 @@ void TouchButton::Open(s32 kind, s32 column, s32 row, s32 screen, s32 priority, 
         mDrawFunc = DrawUnpressedEntry_inline();
         return;
     }
-    if (mKind != 46) {
+    if (mKind != TOUCH_BUTTON_KIND_PLAYER_ENTRIES) {
         return;
     }
 
@@ -1435,14 +1437,14 @@ void TouchButton::Open(s32 kind, s32 column, s32 row, s32 screen, s32 priority, 
                     CopyEntriesWithTileOffset(playerLists[i + 2], &mEntries[entryOffset], firstTile);
                 placedCount++;
                 entryOffset = entryOffset + mPlayerEntryCounts[i];
-                if (gRegionCode != 74 && playerCount - 1 == placedCount) {
+                if (gRegionCode != REGION_CODE_J && playerCount - 1 == placedCount) {
                     mAfterPlayerEntryCount =
                         CopyEntriesWithTileOffset(playerLists[6], &mEntries[entryOffset], firstTile);
                     entryOffset = entryOffset + mAfterPlayerEntryCount;
                 }
             }
         }
-        if (gRegionCode == 74) {
+        if (gRegionCode == REGION_CODE_J) {
             return;
         }
         if (playerCount <= 2) {

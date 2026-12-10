@@ -1812,7 +1812,7 @@ void TeamScore::DrawIconsAndScore() {
     BOOL isLocalTeam = FALSE;
     iconColumn = mPos.mX;
     iconRow = mPos.mY;
-    if (gRegionCode != 74) {
+    if (gRegionCode != REGION_CODE_J) {
         columnOffset = 2;
     }
     if (mPlayerMask & 1 << gOwnParticipantIndex) {

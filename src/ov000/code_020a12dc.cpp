@@ -53,7 +53,7 @@ static inline BOOL func_ov000_020a3310_inline(u8 a) {
 }
 
 static inline BOOL func_ov000_020a3b08_inline() {
-    return gConnectionState != 0 && gConnectionState != 9;
+    return gConnectionState != 0 && gConnectionState != CONNECTION_STATE_SHUT_DOWN;
 }
 
 static inline BOOL func_ov000_020a3b08_inline2() {
@@ -61,7 +61,7 @@ static inline BOOL func_ov000_020a3b08_inline2() {
 }
 
 static inline BOOL func_ov000_020a1d3c_inline() {
-    return gConnectionState != 0 && gConnectionState != 9;
+    return gConnectionState != 0 && gConnectionState != CONNECTION_STATE_SHUT_DOWN;
 }
 
 static inline BOOL func_ov000_020a1d3c_inline2() {
@@ -490,7 +490,7 @@ void CourseScene::AdvanceActiveState() {
             } else if (mMenuRequested == 0) {
                 u32 slotIndex = 0;
                 while (slotIndex < GetSlotCount()) {
-                    if (data_02087650[slotIndex].mPressedBits & 8) {
+                    if (data_02087650[slotIndex].mPressedBits & DOWN_AND_PRESSED_BITS_START) {
                         mMenuSlot = slotIndex;
                         mMenuRequested = 1;
                         break;

@@ -171,7 +171,7 @@ BOOL TileClearSwitch::AdvanceClearTilesAndCameraByStep(s32 handlerArg) {
         if (mIsLeftwardRowAtOwnPos == 0) {
             mLeftwardClearPos.y = mLeftwardClearPos.y - 0x10000;
         }
-        mStep = 0;
+        mStep = TILE_CLEAR_SWITCH_STEP_CLEAR_LEFTWARD_ROW;
         Vector *ownPosPtr = &mPos;
         mClearPos.x = ownPosPtr->x;
         mClearPos.y = ownPosPtr->y;
@@ -185,7 +185,7 @@ BOOL TileClearSwitch::AdvanceClearTilesAndCameraByStep(s32 handlerArg) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (step != -1) {
         switch (mStep) {
-            case 0:
+            case TILE_CLEAR_SWITCH_STEP_CLEAR_LEFTWARD_ROW:
                 mTimer = mTimer - 1;
                 if (mTimer == 0) {
                     CreateEmitters121And122At(mLeftwardClearPos);
@@ -198,17 +198,17 @@ BOOL TileClearSwitch::AdvanceClearTilesAndCameraByStep(s32 handlerArg) {
                     if (mKind != 8) {
                         if (mTimerEndCount >= 14) {
                             mTimer = 120;
-                            mStep = 1;
+                            mStep = TILE_CLEAR_SWITCH_STEP_ZOOM_AT_DEFEAT_PROGRESS;
                         }
                     } else if (mTimerEndCount >= 20) {
                         mTimer = 120;
-                        mStep = 1;
+                        mStep = TILE_CLEAR_SWITCH_STEP_ZOOM_AT_DEFEAT_PROGRESS;
                     }
                 } else if (mTimerEndCount == 0 && mTimer == 9) {
                     StartZoomChange(0x1000, 20, 0, 0);
                 }
                 break;
-            case 1:
+            case TILE_CLEAR_SWITCH_STEP_ZOOM_AT_DEFEAT_PROGRESS:
                 if (GetDefeatProgress() == 2) {
                     if (mKind == 8) {
                         Vector *firstFocusPlayerPosPtr = &GetObjectBySlot(0)->mPos;
@@ -227,35 +227,35 @@ BOOL TileClearSwitch::AdvanceClearTilesAndCameraByStep(s32 handlerArg) {
                     }
                     GetObjectBySlot(0)->mUnk_780 |= 0x800000;
                     mTimer = 80;
-                    mStep = 2;
+                    mStep = TILE_CLEAR_SWITCH_STEP_BRANCH_ON_COURSE_END_FLAG;
                 }
                 break;
-            case 2: {
+            case TILE_CLEAR_SWITCH_STEP_BRANCH_ON_COURSE_END_FLAG: {
                 if ((gCourseEndFlags & 0x80000) != 0) {
                     gCourseEndFlags = gCourseEndFlags | 0x20000;
                     if (mKind == 8) {
                         Vector zeroPos(0, 0, 0);
                         mTilesCleared = zeroPos.x;
-                        mStep = 3;
+                        mStep = TILE_CLEAR_SWITCH_STEP_COUNT_DOWN_THEN_START_CLEARING;
                         mStepTimer = 60;
                     } else if (IsNodeKindWorldFlagSet() != 0) {
-                        mStep = 30;
+                        mStep = TILE_CLEAR_SWITCH_STEP_UNTIL_END_FLAG_CLEARED;
                     } else {
                         mTilesCleared = 0;
-                        mStep = 3;
+                        mStep = TILE_CLEAR_SWITCH_STEP_COUNT_DOWN_THEN_START_CLEARING;
                         mStepTimer = 10;
                     }
                 }
                 break;
             }
-            case 3:
+            case TILE_CLEAR_SWITCH_STEP_COUNT_DOWN_THEN_START_CLEARING:
                 mStepTimer = mStepTimer - 1;
                 if (mStepTimer == 0) {
                     if (mKind != 8) {
                         mCameraGoalX = (gViewLeft[0] + 0xc0000) & 0xfff000;
                         mStepTimer = 68;
                         mTilesCleared = 0;
-                        mStep = 4;
+                        mStep = TILE_CLEAR_SWITCH_STEP_CLEAR_TILE_COLUMN;
                     } else {
                         data_ov000_020cacf4 = 0x70000;
                         Vector *secondFocusPlayerPosPtr = &GetObjectBySlot(0)->mPos;
@@ -271,11 +271,11 @@ BOOL TileClearSwitch::AdvanceClearTilesAndCameraByStep(s32 handlerArg) {
                         gCourseSceneFlags = gCourseSceneFlags | COURSE_SCENE_FLAG_COUNTER_OFFSET;
                         mStepTimer = 60;
                         mTilesCleared = 0;
-                        mStep = 50;
+                        mStep = TILE_CLEAR_SWITCH_STEP_COUNT_DOWN_THEN_CLEAR_ROW;
                     }
                 }
                 break;
-            case 4:
+            case TILE_CLEAR_SWITCH_STEP_CLEAR_TILE_COLUMN:
                 mStepTimer = mStepTimer - 1;
                 if (mStepTimer == 0) {
                     if (mTilesCleared == 0) {
@@ -299,7 +299,7 @@ BOOL TileClearSwitch::AdvanceClearTilesAndCameraByStep(s32 handlerArg) {
                             mClearPos.z = objectPosPtr->z;
                             mClearPos.x = mClearPos.x - 0x10000;
                             ClearTileRowRight();
-                            mStep = 50;
+                            mStep = TILE_CLEAR_SWITCH_STEP_COUNT_DOWN_THEN_CLEAR_ROW;
                             break;
                         }
                         default:
@@ -307,74 +307,75 @@ BOOL TileClearSwitch::AdvanceClearTilesAndCameraByStep(s32 handlerArg) {
                             break;
                     }
                     if (columnDone != 0) {
-                        mStep = 40;
+                        mStep = TILE_CLEAR_SWITCH_STEP_COUNT_DOWN_THEN_ZOOM;
                         mStepTimer = 31;
                     }
                 }
                 break;
-            case 40:
+            case TILE_CLEAR_SWITCH_STEP_COUNT_DOWN_THEN_ZOOM:
                 mStepTimer = mStepTimer - 1;
                 if (mStepTimer == 0) {
                     StartZoomChange(0x1000, 20, 0, 0);
                     data_ov000_020cacf4 = mCameraGoalX;
                     gHorizontalToTargetActive = 1;
                     mStepTimer = 30;
-                    mStep = 5;
+                    mStep = TILE_CLEAR_SWITCH_STEP_COUNT_DOWN_THEN_SET_END_FLAG;
                 }
                 break;
-            case 5:
+            case TILE_CLEAR_SWITCH_STEP_COUNT_DOWN_THEN_SET_END_FLAG:
                 mStepTimer = mStepTimer - 1;
                 if (mStepTimer == 0) {
                     gCourseEndFlags = gCourseEndFlags | 0x40000;
-                    mStep = 6;
+                    mStep = TILE_CLEAR_SWITCH_STEP_UNTIL_VIEW_NEAR_GOAL;
                 }
                 break;
-            case 6:
+            case TILE_CLEAR_SWITCH_STEP_UNTIL_VIEW_NEAR_GOAL:
                 if (gViewLeft[0] >= mCameraGoalX - 0x30000) {
                     gCourseEndFlags = gCourseEndFlags & ~0x40000;
-                    mStep = 7;
+                    mStep = TILE_CLEAR_SWITCH_STEP_UNTIL_VIEW_CLOSER_TO_GOAL;
                 }
                 break;
-            case 7:
+            case TILE_CLEAR_SWITCH_STEP_UNTIL_VIEW_CLOSER_TO_GOAL:
                 if (gViewLeft[0] >= mCameraGoalX - 0x38000) {
                     gCourseEndFlags = gCourseEndFlags | 0x200000;
-                    mStep = 8;
+                    mStep = TILE_CLEAR_SWITCH_STEP_STORE_SCROLL_LIMITS;
                 }
                 break;
-            case 8:
+            case TILE_CLEAR_SWITCH_STEP_STORE_SCROLL_LIMITS:
                 if (mCameraGoalX == gViewLeft[0]) {
                     gTileMapView->StoreScrollLimit((s16) (mCameraGoalX >> 12), 1);
                     gTileMapView->StoreScrollLimit((s16) ((mCameraGoalX >> 12) + 0x100), 0);
                     gViewScrollMode = 1;
                     StartZoomChange(0xc00, 20, 0, 0);
-                    mStep = 10;
+                    mStep = TILE_CLEAR_SWITCH_STEP_UNTIL_END_FLAG_SET;
                     mStepTimer = 300;
                 }
                 break;
-            case 10: {
+            case TILE_CLEAR_SWITCH_STEP_UNTIL_END_FLAG_SET: {
                 if ((gCourseEndFlags & 0x100000) != 0) {
                     gCourseEndFlags = gCourseEndFlags | 0x10;
-                    mStep = 20;
+                    mStep = TILE_CLEAR_SWITCH_STEP_DONE;
                 }
                 break;
             }
-            case 20:
+            case TILE_CLEAR_SWITCH_STEP_DONE:
                 break;
-            case 30:
+            case TILE_CLEAR_SWITCH_STEP_UNTIL_END_FLAG_CLEARED:
                 if ((gCourseEndFlags & 0x20000) == 0) {
                     mStepTimer = 90;
-                    mStep = 31;
+                    mStep = TILE_CLEAR_SWITCH_STEP_COUNT_DOWN_THEN_SET_PLACEMENT_KIND;
                 }
                 break;
-            case 31:
+            case TILE_CLEAR_SWITCH_STEP_COUNT_DOWN_THEN_SET_PLACEMENT_KIND:
                 mStepTimer = mStepTimer - 1;
                 if (mStepTimer == 0) {
-                    gScreenTransitionHolder.mScreenTransition.mPlacementKind = 3;
+                    gScreenTransitionHolder.mScreenTransition.mPlacementKind =
+                        SCREEN_TRANSITION_PLACEMENT_KIND_SLOT_TILE_ALIGNED_BY_POWER;
                     gCourseEndFlags = gCourseEndFlags | 0x10;
-                    mStep = 20;
+                    mStep = TILE_CLEAR_SWITCH_STEP_DONE;
                 }
                 break;
-            case 50:
+            case TILE_CLEAR_SWITCH_STEP_COUNT_DOWN_THEN_CLEAR_ROW:
                 mStepTimer = mStepTimer - 1;
                 if (mStepTimer == 0) {
                     Vector *laterObjectPosPtr =
@@ -384,11 +385,11 @@ BOOL TileClearSwitch::AdvanceClearTilesAndCameraByStep(s32 handlerArg) {
                     mClearPos.z = laterObjectPosPtr->z;
                     mClearPos.x = mClearPos.x - 0x20000;
                     ClearTileRowRight();
-                    mStep = 51;
+                    mStep = TILE_CLEAR_SWITCH_STEP_REQUEST_PEACH_ADVANCE;
                 }
                 break;
-            case 51:
-                ((PeachAndSign *) FindNextObjectOfKind(PROCESS_KIND_PEACH_AND_SIGN, NULL))->mAdvanceRequested = 1;
+            case TILE_CLEAR_SWITCH_STEP_REQUEST_PEACH_ADVANCE:
+                ((PeachAndSign *) FindNextObjectOfKind(PROCESS_KIND_PEACH_AND_SIGN, 0))->mAdvanceRequested = 1;
                 mStep = 52;
                 break;
             case 52:

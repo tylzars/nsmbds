@@ -133,7 +133,7 @@ BOOL TryEndWirelessResetAndRequestTitle(void) {
     BOOL v2 = FALSE;
     u8 connectionState = gConnectionState;
     if (connectionState != 0) {
-        if (connectionState != 9) {
+        if (connectionState != CONNECTION_STATE_SHUT_DOWN) {
             v2 = TRUE;
         }
     }

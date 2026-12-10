@@ -122,7 +122,7 @@ BOOL EndFadeProcess::TryPassExecuteGate() {
             c = 0;
             b = c;
             connectionState = gConnectionState;
-            if (connectionState != 0 && connectionState != 9) {
+            if (connectionState != 0 && connectionState != CONNECTION_STATE_SHUT_DOWN) {
                 b = 1;
             }
             if (b != 0 && connectionState != 8) {

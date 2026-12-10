@@ -561,6 +561,13 @@ typedef struct KinojiEntryTableRow {
     /* 09 */ u8 pad_09;
 } KinojiEntryTableRow;
 
+#define KINOJI_ENTRY_MOTION_KIND_VERTICAL_ONLY 0
+#define KINOJI_ENTRY_MOTION_KIND_COSINE_X 1
+#define KINOJI_ENTRY_MOTION_KIND_SINE_X_COSINE_Y 2
+#define KINOJI_ENTRY_MOTION_KIND_SINE_X 3
+#define KINOJI_ENTRY_MOTION_KIND_SINE_X_THEN_SWAY 4
+#define KINOJI_ENTRY_MOTION_KIND_TOWARD_POINT 5
+
 class KinojiEntry {
 public:
     KinojiEntry();

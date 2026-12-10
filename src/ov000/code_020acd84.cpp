@@ -3644,15 +3644,16 @@ void TileMapView::ApproachTopScrollBound(TilePointRecord *pointRecord, s32 perCa
     s32 previousSuspendedTarget;
     s32 steppedBound;
 
-    if ((!(pointRecord->mAttributeValue & 0x800) && !(pointRecord->mAttributeValue & 0xc000)) ||
+    if ((!(pointRecord->mAttributeValue & 0x800) &&
+         !(pointRecord->mAttributeValue & TILE_POINT_RECORD_VERTICAL_BOUND_MASK)) ||
         gPathScrollNextPointIndex[slot] > 1) {
-        if (mBoundFlags[slot] & 0x8000) {
-            mBoundFlags[slot] &= ~0x8000;
+        if (mBoundFlags[slot] & TILE_MAP_VIEW_BOUND_FLAG_TOP_SCROLL_BOUND) {
+            mBoundFlags[slot] &= ~TILE_MAP_VIEW_BOUND_FLAG_TOP_SCROLL_BOUND;
         }
         target = mScrollLimits[slot].mTopLimit;
         if (target == 0) {
             if (pointRecord->mAttributePageIndex == 0) {
-                pointRecord->mTestMask = 0x8000;
+                pointRecord->mTestMask = TILE_POINT_RECORD_TEST_TOP_BOUND;
                 StepPointWhileProbeZeroThenOne(pointRecord, 0, 0, -16, 1);
                 target = pointRecord->mPointY << 12;
             } else if (pointRecord->mAttributePageIndex == 1) {
@@ -3667,11 +3668,11 @@ void TileMapView::ApproachTopScrollBound(TilePointRecord *pointRecord, s32 perCa
             if (pointRecord->mAttributeValue & 0x80) {
                 pointRecord->mTestMask |= 0x80;
                 if (gNegativeYBlockedLatch[slot] != 0) {
-                    mBoundFlags[slot] |= 0x8000;
+                    mBoundFlags[slot] |= TILE_MAP_VIEW_BOUND_FLAG_TOP_SCROLL_BOUND;
                 }
             } else {
-                if (mBoundFlags[slot] & 0x8000) {
-                    mBoundFlags[slot] &= ~0x8000;
+                if (mBoundFlags[slot] & TILE_MAP_VIEW_BOUND_FLAG_TOP_SCROLL_BOUND) {
+                    mBoundFlags[slot] &= ~TILE_MAP_VIEW_BOUND_FLAG_TOP_SCROLL_BOUND;
                 }
             }
             if (loopUntilReached != 0) {
@@ -3720,14 +3721,15 @@ void TileMapView::ApproachBottomScrollBound(TilePointRecord *pointRecord, s32 pe
     s32 target;
     s32 steppedBound;
 
-    if (!(pointRecord->mAttributeValue & 0x800) && !(pointRecord->mAttributeValue & 0xc000)) {
-        if (mBoundFlags[slot] & 0x4000) {
-            mBoundFlags[slot] &= ~0x4000;
+    if (!(pointRecord->mAttributeValue & 0x800) &&
+        !(pointRecord->mAttributeValue & TILE_POINT_RECORD_VERTICAL_BOUND_MASK)) {
+        if (mBoundFlags[slot] & TILE_MAP_VIEW_BOUND_FLAG_BOTTOM_SCROLL_BOUND) {
+            mBoundFlags[slot] &= ~TILE_MAP_VIEW_BOUND_FLAG_BOTTOM_SCROLL_BOUND;
         }
         if (pointRecord->mAttributePageIndex == 0) {
             target = mScrollLimits[slot].mBottomLimit;
             if (target == 0) {
-                pointRecord->mTestMask = 0x4000;
+                pointRecord->mTestMask = TILE_POINT_RECORD_TEST_BOTTOM_BOUND;
                 StepPointWhileProbeZeroThenOne(pointRecord, 0, 0, 16, -1);
                 pointRecord->mPointY += 1;
                 target = pointRecord->mPointY << 12;
@@ -3735,7 +3737,7 @@ void TileMapView::ApproachBottomScrollBound(TilePointRecord *pointRecord, s32 pe
         } else if (pointRecord->mAttributePageIndex == 1) {
             target = mBottomBound[slot];
         } else {
-            pointRecord->mTestMask = 0x4000;
+            pointRecord->mTestMask = TILE_POINT_RECORD_TEST_BOTTOM_BOUND;
             StepPointWhileProbeZeroThenOne(pointRecord, 0, 0, 16, -1);
             pointRecord->mPointY += 1;
             target = pointRecord->mPointY << 12;
@@ -3749,11 +3751,11 @@ void TileMapView::ApproachBottomScrollBound(TilePointRecord *pointRecord, s32 pe
                 if (pointRecord->mAttributeValue & 0x80) {
                     pointRecord->mTestMask |= 0x80;
                     if (gNegativeYBlockedLatch[slot] != 0) {
-                        mBoundFlags[slot] |= 0x4000;
+                        mBoundFlags[slot] |= TILE_MAP_VIEW_BOUND_FLAG_BOTTOM_SCROLL_BOUND;
                     }
                 } else {
-                    if (mBoundFlags[slot] & 0x4000) {
-                        mBoundFlags[slot] &= ~0x4000;
+                    if (mBoundFlags[slot] & TILE_MAP_VIEW_BOUND_FLAG_BOTTOM_SCROLL_BOUND) {
+                        mBoundFlags[slot] &= ~TILE_MAP_VIEW_BOUND_FLAG_BOTTOM_SCROLL_BOUND;
                     }
                 }
                 if (ProbeTilePointShape(pointRecord) != 0) {
@@ -3810,11 +3812,11 @@ void TileMapView::UpdateScrollBounds(s32 xPosition, s32 yPosition, u32 slot, s32
     f = yPosition - 1;
     pointRecord.mPointX = xPosition;
     pointRecord.mPointY = f & 0xfff0;
-    pointRecord.mTestMask = 0x8000;
+    pointRecord.mTestMask = TILE_POINT_RECORD_TEST_TOP_BOUND;
     RefreshPointAttribute(&pointRecord);
     ApproachTopScrollBound(&pointRecord, e, slot, loopUntilReached);
     pointRecord.mPointY = f | 15;
-    pointRecord.mTestMask = 0x4000;
+    pointRecord.mTestMask = TILE_POINT_RECORD_TEST_BOTTOM_BOUND;
     RefreshPointAttribute(&pointRecord);
     ApproachBottomScrollBound(&pointRecord, e, slot, loopUntilReached);
     f = 0x4000;
@@ -3825,7 +3827,7 @@ void TileMapView::UpdateScrollBounds(s32 xPosition, s32 yPosition, u32 slot, s32
         f += horizontalVelocity;
     }
     pointRecord.mPointY = yPosition;
-    pointRecord.mTestMask = 0x2000;
+    pointRecord.mTestMask = TILE_POINT_RECORD_TEST_LEFT_BOUND;
     pointRecord.mPointX = xPosition & 0xfff0;
     if (gPathScrollNextPointIndex[slot] > 1) {
         e = gSlotRectLeftRightFixed[slot][0];
@@ -3862,7 +3864,7 @@ void TileMapView::UpdateScrollBounds(s32 xPosition, s32 yPosition, u32 slot, s32
             gLeftScrollBounds[slot] = e;
         }
     }
-    pointRecord.mTestMask = 0x1000;
+    pointRecord.mTestMask = TILE_POINT_RECORD_TEST_RIGHT_BOUND;
     pointRecord.mPointX = xPosition | 15;
     if (gPathScrollNextPointIndex[slot] > 1) {
         e = gSlotRectLeftRightFixed[slot][1];
@@ -4239,10 +4241,10 @@ void TileMapView::RefreshLineScrollBuffers(s32 slot) {
     for (i = 0; i < 0xc0; i++, bg1LineCursor++, bg3LineCursor++) {
         if (gBg1LineScrollKinds[slot] != 0) {
             switch (bg1Row->mMode) {
-                case 0:
+                case LINE_SCROLL_ROW_MODE_SCALED_SCROLL:
                     *bg1LineCursor = func_020b16a0_mul(gHorizontalScrolls[slot].mBg1Scroll, bg1Row->mUnk_04) >> 12;
                     break;
-                case 1: {
+                case LINE_SCROLL_ROW_MODE_WAVE: {
                     u16 y = bg1Line - (u16) (gVerticalScrolls[slot].mBg1Scroll >> 12);
                     if (bg1WaveStartLine <= y && mBg1Wave[slot].mEndLine > y) {
                         *bg1LineCursor =
@@ -4255,11 +4257,11 @@ void TileMapView::RefreshLineScrollBuffers(s32 slot) {
                     bg1Angle = bg1Angle + mBg1Wave[slot].mAnglePerLine;
                     break;
                 }
-                case 2:
-                case 3:
-                case 4:
-                case 5: {
-                    s32 z = bg1Row->mMode - 2;
+                case LINE_SCROLL_ROW_MODE_ACCUMULATED_OFFSET_FIRST:
+                case LINE_SCROLL_ROW_MODE_ACCUMULATED_OFFSET_SECOND:
+                case LINE_SCROLL_ROW_MODE_ACCUMULATED_OFFSET_THIRD:
+                case LINE_SCROLL_ROW_MODE_ACCUMULATED_OFFSET_FOURTH: {
+                    s32 z = bg1Row->mMode - LINE_SCROLL_ROW_MODE_ACCUMULATED_OFFSET_FIRST;
                     y = mBg1LineOffsets[slot][z];
                     if (bg1RowAdvanced == 0 && suspendCount == 0) {
                         y += bg1Row->mUnk_04;
@@ -4280,10 +4282,10 @@ void TileMapView::RefreshLineScrollBuffers(s32 slot) {
         }
         if (gBg3LineScrollKinds[slot] != 0) {
             switch (bg3Row->mMode) {
-                case 0:
+                case LINE_SCROLL_ROW_MODE_SCALED_SCROLL:
                     *bg3LineCursor = func_020b16a0_mul(gHorizontalScrolls[slot].mBg3Scroll, bg3Row->mUnk_04) >> 4;
                     break;
-                case 1: {
+                case LINE_SCROLL_ROW_MODE_WAVE: {
                     u16 y = bg3Line - (u16) (gVerticalScrolls[slot].mBg3Scroll >> 12);
                     if (bg3WaveStartLine <= y && mBg3Wave[slot].mEndLine > y) {
                         *bg3LineCursor =
@@ -4295,11 +4297,11 @@ void TileMapView::RefreshLineScrollBuffers(s32 slot) {
                     bg3Angle = bg3Angle + mBg3Wave[slot].mAnglePerLine;
                     break;
                 }
-                case 2:
-                case 3:
-                case 4:
-                case 5: {
-                    s32 z = bg3Row->mMode - 2;
+                case LINE_SCROLL_ROW_MODE_ACCUMULATED_OFFSET_FIRST:
+                case LINE_SCROLL_ROW_MODE_ACCUMULATED_OFFSET_SECOND:
+                case LINE_SCROLL_ROW_MODE_ACCUMULATED_OFFSET_THIRD:
+                case LINE_SCROLL_ROW_MODE_ACCUMULATED_OFFSET_FOURTH: {
+                    s32 z = bg3Row->mMode - LINE_SCROLL_ROW_MODE_ACCUMULATED_OFFSET_FIRST;
                     bg3LineOffset = mBg3LineOffsets[slot][z];
                     if (bg3RowAdvanced == 0 && suspendCount == 0) {
                         bg3LineOffset += bg3Row->mUnk_04;

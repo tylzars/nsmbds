@@ -43,7 +43,7 @@ s32 MuteAndClearSeqCounts(void) {
 }
 
 s32 StartSoundUnlessState9(s32 soundId, s32 returnValue) {
-    BOOL isConnectionState9 = gConnectionState == 9 ? 1 : 0;
+    BOOL isConnectionState9 = gConnectionState == CONNECTION_STATE_SHUT_DOWN ? 1 : 0;
     if (isConnectionState9 == 0) {
         StartSound(soundId);
         return returnValue;

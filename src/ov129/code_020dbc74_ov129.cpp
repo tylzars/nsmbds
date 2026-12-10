@@ -395,7 +395,7 @@ void MultiDropBinScene::AdvanceDropsThenAllowTouch() {
     mState = MULTI_DROP_BIN_SCENE_STATE_DROPS_BINS_UNTIL_ALL_TOUCHED;
     StartSound2(NCS_SE_MGM_C_CHANGE);
     mCounterGroup.StartEntryBlinking(mCurrentPlayer);
-    OpenButton(mCurrentPlayer + 28, 128, 80, 0, -1, 4);
+    OpenButton(mCurrentPlayer + TOUCH_BUTTON_KIND_PARTICIPANT_FIRST, 128, 80, 0, -1, 4);
     OpenButton(26, 128, 72, 1, -1, 16);
     mIsRemainingCountShown = 1;
     ShowButtons();
@@ -1140,7 +1140,7 @@ void MultiDropBinScene::AdvanceActorSequenceAndUnblock(s32 actorIndex) {
 void MultiDropBinScene::DrawRemainingCountAndActor() {
     if (mIsRemainingCountShown != 0) {
         s32 countDrawLeft = 144;
-        if (gRegionCode == 85) {
+        if (gRegionCode == REGION_CODE_U) {
             countDrawLeft += 38;
         }
         DrawNumberByDivision(countDrawLeft, 88, mFilledBinsRemaining, 1, -1, -1, 0);
@@ -1377,7 +1377,7 @@ void MultiDropBinScene::ShowButtons() {
             mButtons[i].mIsShown = 1;
             mButtons[i].mIsTouched = 0;
             mButtons[i].mPosX = 224;
-            if (gRegionCode == 85) {
+            if (gRegionCode == REGION_CODE_U) {
                 mButtons[i].mPosX -= 16;
             }
             mButtons[i].mPosY = 16;
@@ -1400,7 +1400,7 @@ void MultiDropBinScene::AdvanceButtons() {
                     }
                     if (isPressed) {
                         s32 boxHalfWidth = 24;
-                        if (gRegionCode == 85) {
+                        if (gRegionCode == REGION_CODE_U) {
                             boxHalfWidth += 16;
                         }
                         s32 touchOffsetLeft = gTouchRecords[mCurrentPlayer].mX - mButtons[i].mPosX;
@@ -1411,7 +1411,7 @@ void MultiDropBinScene::AdvanceButtons() {
                             mCounterGroup.StopEntryBlinking(mCurrentPlayer);
                             RemoveButtonsOfKind(mCurrentPlayer + 28);
                             if (mButtonTouchCount < gPresentParticipantCount) {
-                                OpenButton(21, 128, 80, 0, -1, 16);
+                                OpenButton(TOUCH_BUTTON_KIND_PLAYER_PASS, 128, 80, 0, -1, 16);
                             }
                             mStep = 1;
                             mButtons[i].mIsTouched++;
@@ -1481,7 +1481,7 @@ void MultiDropBinScene::AdvanceNextPlayerAfterStepFrames() {
         }
     } while ((gParticipantFlags[mCurrentPlayer] & 2) == 0);
     mCounterGroup.StartEntryBlinking(mCurrentPlayer);
-    OpenButton(mCurrentPlayer + 28, 128, 80, 0, -1, 4);
+    OpenButton(mCurrentPlayer + TOUCH_BUTTON_KIND_PARTICIPANT_FIRST, 128, 80, 0, -1, 4);
 }
 
 void MultiDropBinScene::ClearTouchMarkers() {

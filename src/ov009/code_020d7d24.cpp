@@ -143,7 +143,7 @@ void KinojiEntry::StartJumpAfterFrames() {
     mState = KINOJI_ENTRY_STATE_JUMP_TO_TARGET;
     mMotionQuadraticCoefficient = 0x10;
     mWaitFrames = 0;
-    StartMotion(1, 0x87);
+    StartMotion(KINOJI_ENTRY_MOTION_KIND_COSINE_X, 0x87);
     const KinojiEntryTableRow *tableRow = &gKinojiEntryTable[mTableIndex];
     mLandingY = tableRow->mLandingY << 12;
 }
@@ -155,7 +155,7 @@ void KinojiEntry::AdvanceJumpToTarget() {
         mState = KINOJI_ENTRY_STATE_RANDOM_MOTION;
         mMotionQuadraticCoefficient = 0x29;
         mWaitFrames = 0;
-        StartMotion(0, 0x11f);
+        StartMotion(KINOJI_ENTRY_MOTION_KIND_VERTICAL_ONLY, 0x11f);
         mWaitLimit = AdvanceRandomAndSetCaller() >> 16 & 0xff;
     }
     ApproachTargetValue(&mScale, 0x11f, 0x29);
@@ -164,32 +164,32 @@ void KinojiEntry::AdvanceJumpToTarget() {
 
 void KinojiEntry::AdvanceRandomMotion() {
     switch (mMotionKind) {
-        case 0:
+        case KINOJI_ENTRY_MOTION_KIND_VERTICAL_ONLY:
             if (AdvanceVerticalMotion() && mMotionFrames > 0x1e) {
-                StartRandomMotion(2, 3, 0, 1);
+                StartRandomMotion(KINOJI_ENTRY_MOTION_KIND_SINE_X_COSINE_Y, KINOJI_ENTRY_MOTION_KIND_SINE_X, 0, 1);
             }
             break;
-        case 1:
+        case KINOJI_ENTRY_MOTION_KIND_COSINE_X:
             AddCosineScaledToValue(&mPos.x, 0x4cd, mAngle);
             if (AdvanceVerticalMotion() && mMotionFrames > 0x3c) {
-                StartRandomMotion(2, 3, 0, 1);
+                StartRandomMotion(KINOJI_ENTRY_MOTION_KIND_SINE_X_COSINE_Y, KINOJI_ENTRY_MOTION_KIND_SINE_X, 0, 1);
             }
             break;
-        case 2: {
+        case KINOJI_ENTRY_MOTION_KIND_SINE_X_COSINE_Y: {
             s32 distancePerCall = mDirectionSign * 0x4cd;
             AddSineScaledToValue(&mPos.x, distancePerCall, mAngle);
             AddCosineScaledToValue(&mPos.y, distancePerCall, mAngle);
             ClampPosYToArea();
             if (mMotionFrames > 0x19) {
-                StartRandomMotion(0, 1, 0x11f, 0);
+                StartRandomMotion(KINOJI_ENTRY_MOTION_KIND_VERTICAL_ONLY, KINOJI_ENTRY_MOTION_KIND_COSINE_X, 0x11f, 0);
             }
             break;
         }
-        case 3:
+        case KINOJI_ENTRY_MOTION_KIND_SINE_X:
             AddSineScaledToValue(&mPos.x, mDirectionSign << 11, mAngle);
             ClampPosYToArea();
             if (mMotionFrames > 0x19) {
-                StartRandomMotion(0, 1, 0x171, 0);
+                StartRandomMotion(KINOJI_ENTRY_MOTION_KIND_VERTICAL_ONLY, KINOJI_ENTRY_MOTION_KIND_COSINE_X, 0x171, 0);
             }
             break;
     }
@@ -198,7 +198,7 @@ void KinojiEntry::AdvanceRandomMotion() {
         if (mWaitFrames > mWaitLimit && mMotionFrames == 0) {
             mWaitFrames = 0;
             mState = KINOJI_ENTRY_STATE_TOWARD_POINT;
-            mMotionKind = 4;
+            mMotionKind = KINOJI_ENTRY_MOTION_KIND_SINE_X_THEN_SWAY;
             mAngle = 0x4000;
             mWaitLimit = (AdvanceRandomAndSetCaller() >> 16 & 0xff) + 0x3c;
             mDirectionSign = mDirectionSign == 1 ? -1 : 1;
@@ -211,7 +211,7 @@ void KinojiEntry::AdvanceRandomMotion() {
 }
 
 void KinojiEntry::AdvanceTowardPoint() {
-    if (mMotionKind == 4) {
+    if (mMotionKind == KINOJI_ENTRY_MOTION_KIND_SINE_X_THEN_SWAY) {
         if (ApproachTargetAngle(&mAngle, 0x1000, 0x222)) {
             if (ApproachTargetAngle(&mAngleZ, mAngleZTarget, 0x500)) {
                 mAngleZTarget *= -1;
@@ -225,7 +225,7 @@ void KinojiEntry::AdvanceTowardPoint() {
                     }
                 }
                 mWaitFrames = 0;
-                mMotionKind = 5;
+                mMotionKind = KINOJI_ENTRY_MOTION_KIND_TOWARD_POINT;
                 gKinoji->mKinojiNsbmdAndNsbca.mFrameIndexCounter.mSpeedPerCall = 0x1000;
                 mAngleZ = 0;
             }
@@ -234,7 +234,7 @@ void KinojiEntry::AdvanceTowardPoint() {
             AddSineScaledToValue(&mPos.x, mDirectionSign * 0x19a, mAngle);
             ClampPosX();
         }
-    } else if (mMotionKind == 5) {
+    } else if (mMotionKind == KINOJI_ENTRY_MOTION_KIND_TOWARD_POINT) {
         Vector targetPoint(0xc0000, -0x8a000, 0x1000);
         const KinojiEntryTableRow *tableRow = &gKinojiEntryTable[mTableIndex];
         s32 lengthPerCall = (tableRow->mSpeedPercent << 12) / 100;
@@ -328,7 +328,7 @@ void KinojiEntry::InitFromTable(s32 tableIndex) {
     mWaitFrames = 0;
     mMotionFrames = 0;
     mTableIndex = tableIndex;
-    mMotionKind = 1;
+    mMotionKind = KINOJI_ENTRY_MOTION_KIND_COSINE_X;
     mDirectionSign = 1;
     mAngleZ = 0;
     mAngleZTarget = 0x2000;

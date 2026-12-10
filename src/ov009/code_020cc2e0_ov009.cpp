@@ -585,7 +585,8 @@ void TitleMenu::AdvanceSlotListSelectionInput() {
                     StopSeqAndClearRequest(30);
                     StartSoundId(SE_SYS_FILE_SELECTED, NULL);
                     mStepTimer = 3;
-                    if ((data_02087650[data_02087634].mDownBits & 0x300) != 0x300) {
+                    if ((data_02087650[data_02087634].mDownBits & DOWN_AND_PRESSED_BITS_R_AND_L) !=
+                        DOWN_AND_PRESSED_BITS_R_AND_L) {
                         gCharacterIndex = 0;
                     } else {
                         gCharacterIndex = 1;
@@ -615,7 +616,8 @@ void TitleMenu::AdvanceSlotListSelectionInput() {
             case 2:
                 StartSoundId(SE_SYS_FILE_SELECTED, NULL);
                 StopSeqAndClearRequest(30);
-                if ((data_02087650[data_02087634].mDownBits & 0x300) != 0x300) {
+                if ((data_02087650[data_02087634].mDownBits & DOWN_AND_PRESSED_BITS_R_AND_L) !=
+                    DOWN_AND_PRESSED_BITS_R_AND_L) {
                     gCharacterIndex = 0;
                 } else {
                     gCharacterIndex = 1;
@@ -3628,25 +3630,25 @@ void TransitionRequest::ApplyRequest() {
     }
     switch (mRequestedKind) {
         case TRANSITION_REQUEST_KIND_FADE_IN:
-            gScreenTransitionHolder.mScreenTransition.mMode = 0;
+            gScreenTransitionHolder.mScreenTransition.mMode = SCREEN_TRANSITION_MODE_BRIGHTNESS_BLEND;
             gScreenTransitionHolder.mScreenTransition.mShapeIndex[0] = 0;
             gScreenTransitionHolder.mScreenTransition.mShapeIndex[1] = 0;
             gScreenTransitionHolder.mScreenTransition.RequestFadeInBothSlots();
             break;
         case TRANSITION_REQUEST_KIND_FADE_OUT:
-            gScreenTransitionHolder.mScreenTransition.mMode = 0;
+            gScreenTransitionHolder.mScreenTransition.mMode = SCREEN_TRANSITION_MODE_BRIGHTNESS_BLEND;
             gScreenTransitionHolder.mScreenTransition.mShapeIndex[0] = 0;
             gScreenTransitionHolder.mScreenTransition.mShapeIndex[1] = 0;
             gScreenTransitionHolder.mScreenTransition.RequestFadeOutBothSlots();
             break;
         case TRANSITION_REQUEST_KIND_SECOND_FADE_IN:
-            gScreenTransitionHolder.mScreenTransition.mMode = 0;
+            gScreenTransitionHolder.mScreenTransition.mMode = SCREEN_TRANSITION_MODE_BRIGHTNESS_BLEND;
             gScreenTransitionHolder.mScreenTransition.mShapeIndex[0] = 0;
             gScreenTransitionHolder.mScreenTransition.mShapeIndex[1] = 0;
             gScreenTransitionHolder.mScreenTransition.RequestFadeInBothSlots();
             break;
         case TRANSITION_REQUEST_KIND_SECOND_FADE_OUT:
-            gScreenTransitionHolder.mScreenTransition.mMode = 0;
+            gScreenTransitionHolder.mScreenTransition.mMode = SCREEN_TRANSITION_MODE_BRIGHTNESS_BLEND;
             gScreenTransitionHolder.mScreenTransition.mShapeIndex[0] = 0;
             gScreenTransitionHolder.mScreenTransition.mShapeIndex[1] = 0;
             gScreenTransitionHolder.mScreenTransition.RequestFadeOutBothSlots();

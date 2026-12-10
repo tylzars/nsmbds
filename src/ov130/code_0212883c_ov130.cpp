@@ -37,11 +37,11 @@
 #include "main/data_0203d378.h"
 
 static inline BOOL func_ov130_02128fb8_inline_a(void) {
-    return gConnectionState == 2;
+    return gConnectionState == CONNECTION_STATE_FAKE_SCAN;
 }
 
 static inline BOOL func_ov130_02128fb8_inline_b(void) {
-    return gConnectionState == 1;
+    return gConnectionState == CONNECTION_STATE_PARENT_SESSION_STEP;
 }
 
 static inline BOOL func_ov130_02128fb8_inline_c(void) {
@@ -60,11 +60,11 @@ s32 LobbyScreen::TryInitOnCreate() {
     BOOL startResult;
     mKind = mCreationParam;
     switch (mKind) {
-        case 0:
+        case LOBBY_SCREEN_KIND_START_PARENT:
             startResult = SetMinigamesGgidAndTryStartParent();
             mState = LOBBY_SCREEN_STATE_TAKE_START_PRESS;
             break;
-        case 3:
+        case LOBBY_SCREEN_KIND_START_FAKE_SCAN:
             startResult = SetMinigamesGgidAndTryStartFakeScan();
             mState = LOBBY_SCREEN_STATE_SLOT_PRESS;
             break;
@@ -72,8 +72,8 @@ s32 LobbyScreen::TryInitOnCreate() {
     if (startResult == 0) {
         mState = LOBBY_SCREEN_STATE_WAIT_FADE_CLEAR;
     }
-    TryLoadArchiveSlotPositiveAlignment(21, NULL);
-    if (mKind == 0) {
+    TryLoadArchiveSlotPositiveAlignment(21, 0);
+    if (mKind == LOBBY_SCREEN_KIND_START_PARENT) {
         mUnloadsArchiveSlotList = 0;
     } else {
         TryLoadUnloadableArchiveSlotList();
@@ -186,7 +186,7 @@ s32 LobbyScreen::AdvanceOnExecute() {
 
             s32 playerCount = gPresentParticipantCount;
             if (playerCount == 4 || (playerCount > 1 && mStartButton.TryTakeStartPress(0) != 0)) {
-                if (mKind == 0) {
+                if (mKind == LOBBY_SCREEN_KIND_START_PARENT) {
                     func_020010a8();
                     mState = LOBBY_SCREEN_STATE_START_PRESS_RENEW_SOUND;
                     mStateCounter = 0;
@@ -270,7 +270,7 @@ s32 LobbyScreen::AdvanceOnExecute() {
                         }
                     }
                     StartSound(NCS_SE_SYS_TITLE_BUTTON);
-                    if (mKind == 3) {
+                    if (mKind == LOBBY_SCREEN_KIND_START_FAKE_SCAN) {
                         mState = LOBBY_SCREEN_STATE_SLOT_PRESS_POLL;
                     } else {
                         gSubDispcntFlags |= 5;
@@ -390,7 +390,7 @@ s32 LobbyScreen::AdvanceOnExecute() {
             BOOL v13 = FALSE;
             BOOL v12 = FALSE;
             u8 connectionState = gConnectionState;
-            if (connectionState != 0 && connectionState != 9) {
+            if (connectionState != 0 && connectionState != CONNECTION_STATE_SHUT_DOWN) {
                 v12 = 1;
             }
             if (v12 != 0 && connectionState != 8) {

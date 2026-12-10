@@ -265,7 +265,7 @@ void SlotPlayerState::RecordPowerForSlot() {
     switch (power) {
         case 0:
         case 1:
-        case 2:
+        case SLOT_PLAYER_STATE_POWER_PROJECTILE:
         case SLOT_PLAYER_STATE_POWER_TINY:
         case SLOT_PLAYER_STATE_POWER_BLUE_SHELL:
             SetSlotPower(slot, power);
@@ -661,7 +661,7 @@ BOOL SlotPlayerState::TryRequestAllowedPower(s32 requestedPower) {
     switch (requestedPower) {
         case SLOT_PLAYER_STATE_POWER_GIANT:
             return TryRequestPower(requestedPower);
-        case 2:
+        case SLOT_PLAYER_STATE_POWER_PROJECTILE:
             if (currentPower == 0 || currentPower == 1 || currentPower == SLOT_PLAYER_STATE_POWER_TINY) {
                 return TryRequestPower(requestedPower);
             }
@@ -802,12 +802,12 @@ void RefreshSlotViewCenterAndVelocity(SlotPlayer *slotPlayer, s32 slotIndex) {
     currentPos.z = slotPlayer->mPos.z;
     Rotation h(slotPlayer->mRotation);
     switch (slotPlayer->mViewCenterKind) {
-        case 0:
+        case SLOT_PLAYER_STATE_VIEW_CENTER_KIND_FOLLOW_PLAYER:
             viewCenterPos.x = currentPos.x;
             viewCenterPos.y = currentPos.y;
             viewCenterPos.z = currentPos.z;
             break;
-        case 1:
+        case SLOT_PLAYER_STATE_VIEW_CENTER_KIND_APPROACH_ANCHOR_X:
             viewCenterEntry = &gSlotViewCenterPos[slotIndex];
             viewCenterPos.x = viewCenterEntry->x;
             viewCenterPos.y = viewCenterEntry->y;
@@ -817,7 +817,7 @@ void RefreshSlotViewCenterAndVelocity(SlotPlayer *slotPlayer, s32 slotIndex) {
             approachTarget.mX = slotPlayer->mGuidedByObjectState.mAnchorPos.x;
             ApproachTargetValueByFraction(&viewCenterPos.x, approachTarget.mX, 0x200, 0x6000, 0x1000);
             break;
-        case 2:
+        case SLOT_PLAYER_STATE_VIEW_CENTER_KIND_APPROACH_ANCHOR_XY:
             viewCenterEntry = &gSlotViewCenterPos[slotIndex];
             viewCenterPos.x = viewCenterEntry->x;
             viewCenterPos.y = viewCenterEntry->y;
@@ -828,13 +828,13 @@ void RefreshSlotViewCenterAndVelocity(SlotPlayer *slotPlayer, s32 slotIndex) {
             ApproachTargetValueByFraction(&viewCenterPos.x, approachTarget.mX, 0x200, 0x6000, 0x1000);
             ApproachTargetValueByFraction(&viewCenterPos.y, approachTarget.mY, 0x200, 0x6000, 0x1000);
             break;
-        case 3:
+        case SLOT_PLAYER_STATE_VIEW_CENTER_KIND_HOLD_CENTER:
             viewCenterEntry = &gSlotViewCenterPos[slotIndex];
             viewCenterPos.x = viewCenterEntry->x;
             viewCenterPos.y = viewCenterEntry->y;
             viewCenterPos.z = viewCenterEntry->z;
             break;
-        case 4:
+        case SLOT_PLAYER_STATE_VIEW_CENTER_KIND_APPROACH_PLAYER_Y:
             viewCenterEntry = &gSlotViewCenterPos[slotIndex];
             viewCenterPos.x = viewCenterEntry->x;
             viewCenterPos.y = viewCenterEntry->y;
@@ -843,10 +843,10 @@ void RefreshSlotViewCenterAndVelocity(SlotPlayer *slotPlayer, s32 slotIndex) {
             viewCenterPos.x = currentPos.x;
             viewCenterPos.z = currentPos.z;
             if (ApproachTargetValueByFraction(&viewCenterPos.y, approachTarget.mY, 0x200, 0x8000, 0x1000) == 0) {
-                slotPlayer->mViewCenterKind = 0;
+                slotPlayer->mViewCenterKind = SLOT_PLAYER_STATE_VIEW_CENTER_KIND_FOLLOW_PLAYER;
             }
             break;
-        case 5: {
+        case SLOT_PLAYER_STATE_VIEW_CENTER_KIND_APPROACH_PLAYER_XY_FAST: {
             s32 r;
             viewCenterEntry = &gSlotViewCenterPos[slotIndex];
             viewCenterPos.x = viewCenterEntry->x;
@@ -858,7 +858,7 @@ void RefreshSlotViewCenterAndVelocity(SlotPlayer *slotPlayer, s32 slotIndex) {
             r = ApproachTargetValueByFraction(&viewCenterPos.x, approachTarget.mX, 0x800, 0x8000, 0x2000);
             s32 r2 = ApproachTargetValueByFraction(&viewCenterPos.y, approachTarget.mY, 0x800, 0x8000, 0x2000);
             if (r == 0 && r2 == 0) {
-                slotPlayer->mViewCenterKind = 0;
+                slotPlayer->mViewCenterKind = SLOT_PLAYER_STATE_VIEW_CENTER_KIND_FOLLOW_PLAYER;
             }
             break;
         }
@@ -874,7 +874,7 @@ void RefreshSlotViewCenterAndVelocity(SlotPlayer *slotPlayer, s32 slotIndex) {
             r = ApproachTargetValueByFraction(&viewCenterPos.x, approachTarget.mX, 0x200, 0x8000, 0x1000);
             s32 r2 = ApproachTargetValueByFraction(&viewCenterPos.y, approachTarget.mY, 0x200, 0x8000, 0x1000);
             if (r == 0 && r2 == 0) {
-                slotPlayer->mViewCenterKind = 0;
+                slotPlayer->mViewCenterKind = SLOT_PLAYER_STATE_VIEW_CENTER_KIND_FOLLOW_PLAYER;
             }
             break;
         }

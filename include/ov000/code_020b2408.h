@@ -160,6 +160,8 @@ struct BgLayer {
 };
 
 #define TILE_MAP_VIEW_WRAP_MASK_LIMIT 0x100
+#define TILE_MAP_VIEW_BOUND_FLAG_TOP_SCROLL_BOUND 0x8000
+#define TILE_MAP_VIEW_BOUND_FLAG_BOTTOM_SCROLL_BOUND 0x4000
 
 class TileMapView : public EndOnFailedCreateProcess {
 public:

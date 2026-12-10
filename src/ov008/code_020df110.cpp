@@ -1293,13 +1293,13 @@ void StartGroupLines(s32 groupIndex) {
     }
     gPrevLineFrameSum = scaledLineFrames;
     gAddedLineCount = gAddedLineCount + lineCount;
-    gSubScreenState = 2;
+    gSubScreenState = SUB_SCREEN_STATE_UNTIL_LINES_AT_HOME;
 }
 
 BOOL AdvanceToNextGroup(void) {
     gGroupIndex = gGroupIndex + 1;
     if (gGroupIndex >= gGroupCount) {
-        gSubScreenState = 6;
+        gSubScreenState = SUB_SCREEN_STATE_UNTIL_BLEND_FADE_REQUEST;
         return FALSE;
     }
     gGlyphCount = 0;
@@ -1472,7 +1472,7 @@ void StartLinesFlyOff(void) {
             ReduceLineGlyphDistances(i, 224);
         }
     }
-    gSubScreenState = 4;
+    gSubScreenState = SUB_SCREEN_STATE_LINES_FLY_OFF;
     gStateTimer = 0x41;
 }
 
@@ -1526,7 +1526,7 @@ BOOL AdvanceLinesFlyOff(void) {
 void StartSubBlendFade(void) {
     G2x_SetBlendAlpha_(&reg_G2S_DB_BLDCNT, 1, 32, 0, 16);
     reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | 0x100;
-    gSubScreenState = 7;
+    gSubScreenState = SUB_SCREEN_STATE_BLEND_FADE_UNTIL_FRAMES;
     gFadeFrames = 0;
 }
 
@@ -1585,22 +1585,22 @@ void AdvanceSubScreenState(void) {
                 data_ov008_020ee8b8 = 0;
             }
             break;
-        case 2:
+        case SUB_SCREEN_STATE_UNTIL_LINES_AT_HOME:
             if (AdvanceLinesToHome() != 0) {
-                gSubScreenState = 3;
+                gSubScreenState = SUB_SCREEN_STATE_UNTIL_TIMER_START_FLY_OFF;
             }
             if (gStateTimer > 0) {
                 gStateTimer--;
             }
             break;
-        case 3:
+        case SUB_SCREEN_STATE_UNTIL_TIMER_START_FLY_OFF:
             if (gStateTimer > 0) {
                 gStateTimer--;
                 break;
             }
             StartLinesFlyOff();
             break;
-        case 4:
+        case SUB_SCREEN_STATE_LINES_FLY_OFF:
             if (gFlyOffStage == 0) {
                 gFlyOffStage = 1;
             } else if (gFlyOffStage == 1) {
@@ -1610,13 +1610,13 @@ void AdvanceSubScreenState(void) {
                 }
             }
             if (AdvanceLinesFlyOff() != 0) {
-                gSubScreenState = 5;
+                gSubScreenState = SUB_SCREEN_STATE_UNTIL_TIMER_NEXT_GROUP;
             }
             if (gStateTimer > 0) {
                 gStateTimer--;
             }
             break;
-        case 5:
+        case SUB_SCREEN_STATE_UNTIL_TIMER_NEXT_GROUP:
             if (gStateTimer > 0) {
                 gStateTimer--;
                 break;
@@ -1625,12 +1625,12 @@ void AdvanceSubScreenState(void) {
                 AdvanceLinesToHome();
             }
             break;
-        case 6:
+        case SUB_SCREEN_STATE_UNTIL_BLEND_FADE_REQUEST:
             if (gIsSubBlendFadeRequested != 0) {
                 StartSubBlendFade();
             }
             break;
-        case 7:
+        case SUB_SCREEN_STATE_BLEND_FADE_UNTIL_FRAMES:
             gFadeFrames++;
             if (gFadeFrames >= 60) {
                 reg_G2S_DB_BLDCNT = 0;

@@ -299,7 +299,8 @@ BOOL PeachAndSign::AdvanceOhCryFallThankYouAndKiss(s32 argument) {
                 mUnk_564 = mUnk_564 - 1;
                 if (mUnk_564 == 0) {
                     gScreenTransitionHolder.mScreenTransition.mShapeIndex[0] = 0;
-                    gScreenTransitionHolder.mScreenTransition.mPlacementKind = 0;
+                    gScreenTransitionHolder.mScreenTransition.mPlacementKind =
+                        SCREEN_TRANSITION_PLACEMENT_KIND_SLOT_OBJECT_Y_OFFSET;
                     gTransitionFrameCountOverride = 100;
                     gScreenTransitionHolder.mScreenTransition.RequestFadeOutBothSlots();
                     mUnk_564 = 75;

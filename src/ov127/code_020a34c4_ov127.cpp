@@ -213,12 +213,12 @@ void Character::AdvanceRisingMove() {
             mModelAndAnimation.mFrameIndexCounter.mFramePosition = 0;
             func_ov128_020bb608(0, mAnimationIndex, mPos.x);
         }
-    } else if (mRequestCode == 1) {
+    } else if (mRequestCode == CONTACT_TARGET_REQUEST_CODE_RISE_WITH_SOUND) {
         mRequestCode = 0;
         mVelocity.y = gRequestLaunchVelocityY;
         StartRisingMoveWithSound();
         return;
-    } else if (mRequestCode == 2) {
+    } else if (mRequestCode == CONTACT_TARGET_REQUEST_CODE_HURT_WITH_PUSH) {
         mRequestCode = 0;
         StartHurtWithPush();
         return;
@@ -279,7 +279,7 @@ void Character::AdvanceFallingMove() {
     u8 touchRow;
     s32 adjustedRow;
     s32 screenRow;
-    if (requestCode == 1) {
+    if (requestCode == CONTACT_TARGET_REQUEST_CODE_RISE_WITH_SOUND) {
         mRequestCode = 0;
         mVelocity.y = gRequestLaunchVelocityY;
         if (mAnimationIndex != 0) {
@@ -290,7 +290,7 @@ void Character::AdvanceFallingMove() {
         StartRisingMoveWithSound();
         return;
     }
-    if (requestCode == 2) {
+    if (requestCode == CONTACT_TARGET_REQUEST_CODE_HURT_WITH_PUSH) {
         mRequestCode = 0;
         StartHurtWithPush();
         return;
@@ -411,7 +411,7 @@ void Character::AdvanceHurtTimer() {
         }
         mPos.x = clampedHorizontal;
     }
-    if (mRequestCode == 1) {
+    if (mRequestCode == CONTACT_TARGET_REQUEST_CODE_RISE_WITH_SOUND) {
         mRequestCode = 0;
         mVelocity.y = gRequestLaunchVelocityY;
         StartRisingMoveWithSound();

@@ -19,6 +19,10 @@ struct Quaternion;
 class Scene;
 class TouchButton;
 
+#define MIC_STATE_PEAK_FLAG_TRACK_INDEX 1
+#define MIC_STATE_PEAK_FLAG_TRACK_AMPLITUDE 2
+#define MIC_STATE_PAUSE_REMAINING_NO_COUNTDOWN 255
+
 typedef struct MicState {
     void InitMicSampleAnalysis();
     /* 00 */ MICAutoParam mAutoParam;
@@ -93,6 +97,11 @@ typedef struct Unk020b7260A {
     /* 02 */ s16 mUnk_02;
 } Unk020b7260A;
 
+#define TOUCH_BUTTON_KIND_TITLE_BUTTON 0
+#define TOUCH_BUTTON_KIND_PLAYER_PASS 21
+#define TOUCH_BUTTON_KIND_PARTICIPANT_FIRST 28
+#define TOUCH_BUTTON_KIND_PARTICIPANT_LAST 31
+#define TOUCH_BUTTON_KIND_PLAYER_ENTRIES 46
 #define TOUCH_BUTTON_KIND_REMOVED 0x2f
 class TouchButton {
 public:

@@ -49,11 +49,11 @@ ParentSessionInfo gMinigamesParentInfoRegion4a = {
 
 u32 GetMinigamesGgidForRegionCode(void) {
     switch (gRegionCode) {
-        case 'J':
+        case REGION_CODE_J:
             return 0x00000103;
-        case 'E':
+        case REGION_CODE_E:
             return 0x00800056;
-        case 'U':
+        case REGION_CODE_U:
         default:
             return 0x00400151;
     }
@@ -61,11 +61,11 @@ u32 GetMinigamesGgidForRegionCode(void) {
 
 ParentSessionInfo *GetMinigamesParentInfoForRegionCode(void) {
     switch (gRegionCode) {
-        case 'J':
+        case REGION_CODE_J:
             return &gMinigamesParentInfoRegion4a;
-        case 'E':
+        case REGION_CODE_E:
             return &gMinigamesParentInfoRegion45;
-        case 'U':
+        case REGION_CODE_U:
         default:
             return &gMinigamesParentInfoOtherRegion;
     }
@@ -179,7 +179,7 @@ s32 AdvanceSoundAndHideScreensOnPressed(void) {
     if (gIsSoundEngineReady != 0) {
         AdvanceSound();
     }
-    x = gConnectionState == 9;
+    x = gConnectionState == CONNECTION_STATE_SHUT_DOWN;
     if (x && ConnectionMB_IsMultiBootChild() == 0) {
         AdvanceConnection();
         UpdateInputAndRepeatBits();
@@ -218,7 +218,7 @@ void ShowTextScreenAndRestoreLcd(u32 a, u32 subBg1ScrollY, BOOL useFullSetup) {
     BOOL y = FALSE;
     BOOL x = FALSE;
     u8 connectionState = gConnectionState;
-    if (connectionState != 0 && connectionState != 9) {
+    if (connectionState != 0 && connectionState != CONNECTION_STATE_SHUT_DOWN) {
         x = TRUE;
     }
     if (x && connectionState != 8) {

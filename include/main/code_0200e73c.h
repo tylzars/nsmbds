@@ -35,6 +35,11 @@ struct ParticipantInfo {
     /* 1d */ u8 mIsFilled;
 };
 
+#define SHARED_RECORD_PAYLOAD_CODE_PARTICIPANT_INFO 1
+#define SHARED_RECORD_PAYLOAD_CODE_REQUEST_FIRST_STAGE 0x13
+#define SHARED_RECORD_PAYLOAD_CODE_REQUEST_SECOND_STAGE 0x23
+#define SHARED_RECORD_PAYLOAD_CODE_REQUEST_OTHER_STAGE 0x33
+
 // SharedRecord: 62 bytes sent and received per participant; from offset 8 a ParticipantInfo or exchange bytes.
 struct SharedRecord {
     /* 00 */ u16 mUnk_00;

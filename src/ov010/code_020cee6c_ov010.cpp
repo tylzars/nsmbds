@@ -238,8 +238,8 @@ void BumpingBlock::JumpContactSlots() {
 }
 
 void BumpingBlock::ResetBumpState() {
-    mBumpScale.mX = 0x1000;
-    mBumpScale.mY = 0x1000;
+    mBumpScale.mX = BUMPING_BLOCK_BUMP_SCALE_MIN;
+    mBumpScale.mY = BUMPING_BLOCK_BUMP_SCALE_MIN;
     mSlotLaunched[0] = 0;
     mSlotLaunched[1] = 0;
     mContactSlots[0] = -1;

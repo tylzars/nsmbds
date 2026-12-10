@@ -82,18 +82,18 @@ void AddOamEntriesForLayoutEntry(LayoutEntry *layoutEntry, LayoutEntry *alternat
     y = layoutEntry->mY;
     entryBytes = (u8 *) func_020559a4(v3, layoutEntry->mUnk_04);
     switch (layoutEntry->mXMode) {
-        case 0:
+        case LAYOUT_ENTRY_X_MODE_NO_SHIFT:
             x += offsetX;
             break;
 
-        case 1:
+        case LAYOUT_ENTRY_X_MODE_SHIFT_BY_HALF_SIZE:
             centerShift = (entryBytes[0] + 1) / 2;
             rotationCenter.mCenterX = centerShift;
             halfCenteredX = x - centerShift;
             x = halfCenteredX + offsetX;
             break;
 
-        case 2:
+        case LAYOUT_ENTRY_X_MODE_SHIFT_BY_SIZE:
             centerShift = entryBytes[0];
             rotationCenter.mCenterX = centerShift;
             fullCenteredX = x - centerShift;
@@ -102,18 +102,18 @@ void AddOamEntriesForLayoutEntry(LayoutEntry *layoutEntry, LayoutEntry *alternat
     }
 
     switch (layoutEntry->mYMode) {
-        case 0:
+        case LAYOUT_ENTRY_Y_MODE_NO_SHIFT:
             y += offsetY;
             break;
 
-        case 1:
+        case LAYOUT_ENTRY_Y_MODE_SHIFT_BY_HALF_SIZE:
             centerShift = (entryBytes[1] + 1) / 2;
             rotationCenter.mCenterY = centerShift;
             halfCenteredY = y - centerShift;
             y = halfCenteredY + offsetY;
             break;
 
-        case 2:
+        case LAYOUT_ENTRY_Y_MODE_SHIFT_BY_SIZE:
             centerShift = entryBytes[1];
             rotationCenter.mCenterY = centerShift;
             fullCenteredY = y - centerShift;

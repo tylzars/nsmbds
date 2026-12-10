@@ -51,10 +51,10 @@ BOOL ScreenTransition::StartFadeIn(s32 frames, s32 slot) {
         if (slot == currentSlot && (u8) (mScreenFlags[slot] & SCREEN_TRANSITION_SCREEN_FLAG_MAIN_SCREEN) != 0) {
             reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | (gDispcntLayerBits << 8);
             switch (mMode) {
-                case 1:
+                case SCREEN_TRANSITION_MODE_WINDOW_INSETS:
                     SetupHBlankWindows(1, slot);
                     break;
-                case 2:
+                case SCREEN_TRANSITION_MODE_DRAWN_MODEL:
                     mDisplayRestoreTimer = 4;
                     gTransitionModelSlotBits |= 1 << slot;
                     reg_GX_DISPCNT &= ~0x1f00;
@@ -98,10 +98,10 @@ BOOL ScreenTransition::StartFadeOut(s32 frames, s32 slot) {
         }
         if (slot == currentSlot && (u8) (mScreenFlags[slot] & SCREEN_TRANSITION_SCREEN_FLAG_MAIN_SCREEN) != 0) {
             switch (mMode) {
-                case 1:
+                case SCREEN_TRANSITION_MODE_WINDOW_INSETS:
                     SetupHBlankWindows(8, slot);
                     break;
-                case 2:
+                case SCREEN_TRANSITION_MODE_DRAWN_MODEL:
                     gTransitionModelSlotBits |= 1 << slot;
                     break;
             }
@@ -231,9 +231,9 @@ void ScreenTransition::SetupHBlankWindows(u32 flags, s32 slot) {
         }
     }
     switch (mShapeIndex[slot]) {
-        case 1:
+        case SCREEN_TRANSITION_WINDOW_SHAPE_LINEAR_LINE_INSETS:
 
-        case 2:
+        case SCREEN_TRANSITION_WINDOW_SHAPE_CIRCLE_LINE_INSETS:
             t = reg_OS_IME;
             reg_OS_IME = 0;
             OS_SetIrqFunction(2, (void (*)(u32)) ApplyWindowInsetsOnHBlank);
@@ -256,7 +256,7 @@ void ScreenTransition::UpdateWindowShape(s32 slot) {
     s32 circleEdge;
     s32 inset;
     switch (mShapeIndex[slot]) {
-        case 0:
+        case SCREEN_TRANSITION_WINDOW_SHAPE_RECTANGLE_BOUNDS:
             level = mLevel[slot];
             b = level << 7 >> 12;
             a = level * 96 >> 12;
@@ -267,7 +267,7 @@ void ScreenTransition::UpdateWindowShape(s32 slot) {
             reg_G2_WIN1V = windowVBounds;
             break;
 
-        case 1:
+        case SCREEN_TRANSITION_WINDOW_SHAPE_LINEAR_LINE_INSETS:
             for (linePair = 0; linePair < 96; linePair++) {
                 a = (s32) (((s64) mLevel[slot] << 8) + 0x800 >> 12) - (linePair << 7) / 96;
                 if (a < 0) {
@@ -284,7 +284,7 @@ void ScreenTransition::UpdateWindowShape(s32 slot) {
             reg_G2_WIN1V = 192;
             break;
 
-        case 2:
+        case SCREEN_TRANSITION_WINDOW_SHAPE_CIRCLE_LINE_INSETS:
             a = 4096 - mLevel[slot];
             reciprocal = FX_Div(0x1000, a);
             for (linePair = 0; linePair < 96; linePair++) {

@@ -196,7 +196,7 @@ BOOL KoopaKey::AdvanceCarriedState() {
         mCurrentFuncStep = step + 1;
         mStepTimer = 80;
         mRotation.mAngleY = 0;
-        mCarriedState = 0;
+        mCarriedState = KOOPA_KEY_CARRIED_STEP_BRANCH_ON_COURSE_END_FLAG;
         mUnk_51c = 0;
         StartZoomChange(0xc00, 30, 0, 0);
     } else if (step != -1) {
@@ -204,7 +204,7 @@ BOOL KoopaKey::AdvanceCarriedState() {
             mVisible = 0;
         }
         switch (mCarriedState) {
-            case 0:
+            case KOOPA_KEY_CARRIED_STEP_BRANCH_ON_COURSE_END_FLAG:
                 if ((gCourseEndFlags & 0x80000) != 0) {
                     gCourseEndFlags |= 0x20000;
                     if (IsNodeKindWorldFlagSet() == 0 || mParamIndex == 0 || mParamIndex == 2) {
@@ -232,19 +232,19 @@ BOOL KoopaKey::AdvanceCarriedState() {
                             Vector z(0, 0, 0);
                             mBreakCount = z.x;
                             mStepTimer = 68;
-                            mCarriedState = 2;
+                            mCarriedState = KOOPA_KEY_CARRIED_STEP_CLEAR_TILE_COLUMN;
                         } else {
                             mStepTimer = 68;
-                            mCarriedState = 41;
+                            mCarriedState = KOOPA_KEY_CARRIED_STEP_COUNT_DOWN_THEN_SET_FLAG_BEFORE_ZOOM;
                         }
                     } else {
-                        mCarriedState = 30;
+                        mCarriedState = KOOPA_KEY_CARRIED_STEP_UNTIL_COURSE_END_FLAG_CLEARED;
                     }
                 }
                 break;
             case 1:
                 break;
-            case 2:
+            case KOOPA_KEY_CARRIED_STEP_CLEAR_TILE_COLUMN:
                 mStepTimer = mStepTimer - 1;
                 if (mStepTimer == 0) {
                     if (mBreakCount == 0) {
@@ -277,11 +277,11 @@ BOOL KoopaKey::AdvanceCarriedState() {
                     }
                     if (reachedCountLimit != 0) {
                         mStepTimer = 31;
-                        mCarriedState = 40;
+                        mCarriedState = KOOPA_KEY_CARRIED_STEP_COUNT_DOWN_THEN_ZOOM;
                     }
                 }
                 break;
-            case 40:
+            case KOOPA_KEY_CARRIED_STEP_COUNT_DOWN_THEN_ZOOM:
                 mStepTimer = mStepTimer - 1;
                 if (mStepTimer == 0) {
                     StartZoomChange(0x1000, 20, 0, 0);
@@ -292,98 +292,99 @@ BOOL KoopaKey::AdvanceCarriedState() {
                     } else {
                         mStepTimer = 10;
                     }
-                    mCarriedState = 3;
+                    mCarriedState = KOOPA_KEY_CARRIED_STEP_COUNT_DOWN_THEN_SET_COURSE_END_FLAG;
                 }
                 break;
-            case 41:
+            case KOOPA_KEY_CARRIED_STEP_COUNT_DOWN_THEN_SET_FLAG_BEFORE_ZOOM:
                 mStepTimer = mStepTimer - 1;
                 if (mStepTimer == 0) {
                     gCourseEndFlags |= 0x4000000;
                     mStepTimer = 8;
-                    mCarriedState = 40;
+                    mCarriedState = KOOPA_KEY_CARRIED_STEP_COUNT_DOWN_THEN_ZOOM;
                 }
                 break;
-            case 3:
+            case KOOPA_KEY_CARRIED_STEP_COUNT_DOWN_THEN_SET_COURSE_END_FLAG:
                 mStepTimer = mStepTimer - 1;
                 if (mStepTimer == 0) {
                     gCourseEndFlags |= 0x40000;
-                    mCarriedState = 4;
+                    mCarriedState = KOOPA_KEY_CARRIED_STEP_UNTIL_VIEW_NEAR_GOAL;
                 }
                 break;
-            case 4:
+            case KOOPA_KEY_CARRIED_STEP_UNTIL_VIEW_NEAR_GOAL:
                 if (gViewLeft[0] >= mScrollTargetX - 0x50000) {
                     gCourseEndFlags &= ~0x40000;
                     if (IsNodeKindWorldFlagSet() == 0) {
-                        mCarriedState = 5;
+                        mCarriedState = KOOPA_KEY_CARRIED_STEP_UNTIL_VIEW_CLOSER_TO_GOAL;
                     } else {
                         mStepTimer = 30;
-                        mCarriedState = 10;
+                        mCarriedState = KOOPA_KEY_CARRIED_STEP_COUNT_DOWN_THEN_ADVANCE_PEACH;
                     }
                 }
                 break;
-            case 5:
+            case KOOPA_KEY_CARRIED_STEP_UNTIL_VIEW_CLOSER_TO_GOAL:
                 if (gViewLeft[0] >= mScrollTargetX - 0x38000) {
                     gCourseEndFlags |= 0x200000;
-                    mCarriedState = 6;
+                    mCarriedState = KOOPA_KEY_CARRIED_STEP_STORE_SCROLL_LIMITS;
                 }
                 break;
-            case 6:
+            case KOOPA_KEY_CARRIED_STEP_STORE_SCROLL_LIMITS:
                 if (mScrollTargetX == gViewLeft[0]) {
                     gTileMapView->StoreScrollLimit((mScrollTargetX << 4) >> 16, 1);
                     gTileMapView->StoreScrollLimit((s16) ((mScrollTargetX >> 12) + 0x100), 0);
                     gViewScrollMode = 1;
                     StartZoomChange(0xc00, 20, 0, 0);
-                    mCarriedState = 7;
+                    mCarriedState = KOOPA_KEY_CARRIED_STEP_UNTIL_COURSE_END_FLAG_SET;
                     mStepTimer = 300;
                 }
                 break;
-            case 7:
+            case KOOPA_KEY_CARRIED_STEP_UNTIL_COURSE_END_FLAG_SET:
                 if ((gCourseEndFlags & 0x100000) != 0) {
                     gCourseEndFlags |= 0x10;
-                    mCarriedState = 20;
+                    mCarriedState = KOOPA_KEY_CARRIED_STEP_DONE;
                 }
                 break;
             case 8:
             case 9:
                 break;
-            case 10:
+            case KOOPA_KEY_CARRIED_STEP_COUNT_DOWN_THEN_ADVANCE_PEACH:
                 mStepTimer = mStepTimer - 1;
                 if (mStepTimer == 0) {
                     Vector soundPos(GetObjectBySlot(0)->mPos);
                     StartSoundId(SE_VOC_JRDM_UN_02, &soundPos);
                     ((PeachAndSign *) FindNextObjectOfKind(PROCESS_KIND_PEACH_AND_SIGN, NULL))->mAdvanceRequested = 1;
                     mStepTimer = 60;
-                    mCarriedState = 11;
+                    mCarriedState = KOOPA_KEY_CARRIED_STEP_COUNT_DOWN_THEN_SET_FLAG_AND_COUNT_DOWN;
                 }
                 break;
-            case 11:
+            case KOOPA_KEY_CARRIED_STEP_COUNT_DOWN_THEN_SET_FLAG_AND_COUNT_DOWN:
                 mStepTimer = mStepTimer - 1;
                 if (mStepTimer == 0) {
                     gCourseEndFlags |= 0x40000;
                     mStepTimer = 120;
-                    mCarriedState = 12;
+                    mCarriedState = KOOPA_KEY_CARRIED_STEP_COUNT_DOWN_THEN_SET_COURSE_END_FLAG_BIT;
                 }
                 break;
-            case 12:
+            case KOOPA_KEY_CARRIED_STEP_COUNT_DOWN_THEN_SET_COURSE_END_FLAG_BIT:
                 mStepTimer = mStepTimer - 1;
                 if (mStepTimer == 0) {
                     gCourseEndFlags |= 0x10;
-                    mCarriedState = 20;
+                    mCarriedState = KOOPA_KEY_CARRIED_STEP_DONE;
                 }
                 break;
-            case 30:
+            case KOOPA_KEY_CARRIED_STEP_UNTIL_COURSE_END_FLAG_CLEARED:
                 if ((gCourseEndFlags & 0x20000) == 0) {
                     mStepTimer = 90;
-                    mCarriedState = 31;
+                    mCarriedState = KOOPA_KEY_CARRIED_STEP_COUNT_DOWN_THEN_SET_PLACEMENT_KIND;
                 }
                 break;
-            case 31:
+            case KOOPA_KEY_CARRIED_STEP_COUNT_DOWN_THEN_SET_PLACEMENT_KIND:
                 mStepTimer = mStepTimer - 1;
                 if (mStepTimer == 0) {
                     u32 courseEndFlags = gCourseEndFlags;
-                    gScreenTransitionHolder.mScreenTransition.mPlacementKind = 3;
+                    gScreenTransitionHolder.mScreenTransition.mPlacementKind =
+                        SCREEN_TRANSITION_PLACEMENT_KIND_SLOT_TILE_ALIGNED_BY_POWER;
                     gCourseEndFlags = courseEndFlags | 0x10;
-                    mCarriedState = 20;
+                    mCarriedState = KOOPA_KEY_CARRIED_STEP_DONE;
                 }
                 break;
         }

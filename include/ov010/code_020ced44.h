@@ -8,6 +8,9 @@
 
 #define BUMPING_BLOCK_CONTACT_KIND_GROUND_POUND_DIVE 2
 
+#define BUMPING_BLOCK_BUMP_SCALE_MAX 0x1480
+#define BUMPING_BLOCK_BUMP_SCALE_MIN 0x1000
+
 class BumpingBlock : public ReactiveObject {
 public:
     BumpingBlock() {}

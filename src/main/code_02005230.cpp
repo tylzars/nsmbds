@@ -403,7 +403,7 @@ void UpdateSleep(void) {
     d = TRUE;
     isConnectionStateNotZeroOrNine = FALSE;
     if (connectionState != 0) {
-        isConnectionStateNotZeroOrNine = connectionState != 9;
+        isConnectionStateNotZeroOrNine = connectionState != CONNECTION_STATE_SHUT_DOWN;
     }
     if (!isConnectionStateNotZeroOrNine) {
         if (IsWirelessEnabled() == 0) {

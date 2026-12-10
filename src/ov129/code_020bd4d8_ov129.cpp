@@ -288,19 +288,19 @@ void MultiCharacter::AdvanceRisingMove() {
             mModelAndAnimation.StartAnm(*gCharacterAnmTable[mAnimationIndex], 0, 0x40000000, 2048, 0);
             mModelAndAnimation.mFrameIndexCounter.mFramePosition = 0;
         }
-    } else if (mRequestCode == 1) {
+    } else if (mRequestCode == CONTACT_TARGET_REQUEST_CODE_RISE_WITH_SOUND) {
         mRequestCode = 0;
         mVelocity.y = gCharacterRequestLaunchVelocityY;
         StartRisingMoveWithSound();
         return;
-    } else if (mRequestCode == 2) {
+    } else if (mRequestCode == CONTACT_TARGET_REQUEST_CODE_HURT_WITH_PUSH) {
         mRequestCode = 0;
         StartHurtWithPush();
         return;
-    } else if (mRequestCode == 3) {
+    } else if (mRequestCode == CONTACT_TARGET_REQUEST_CODE_REQUESTED_LAUNCH) {
         StartRequestedLaunch();
         return;
-    } else if (mRequestCode == 4) {
+    } else if (mRequestCode == CONTACT_TARGET_REQUEST_CODE_HURT_IN_PLACE) {
         StartHurtInPlace();
         return;
     }
@@ -400,7 +400,7 @@ void MultiCharacter::StartFallingMove() {
 }
 
 void MultiCharacter::AdvanceFallingMove() {
-    if (mRequestCode == 1) {
+    if (mRequestCode == CONTACT_TARGET_REQUEST_CODE_RISE_WITH_SOUND) {
         mRequestCode = 0;
         mVelocity.y = gCharacterRequestLaunchVelocityY;
         if (mAnimationIndex != 0) {
@@ -411,16 +411,16 @@ void MultiCharacter::AdvanceFallingMove() {
         StartRisingMoveWithSound();
         return;
     }
-    if (mRequestCode == 2) {
+    if (mRequestCode == CONTACT_TARGET_REQUEST_CODE_HURT_WITH_PUSH) {
         mRequestCode = 0;
         StartHurtWithPush();
         return;
     }
-    if (mRequestCode == 3) {
+    if (mRequestCode == CONTACT_TARGET_REQUEST_CODE_REQUESTED_LAUNCH) {
         StartRequestedLaunch();
         return;
     }
-    if (mRequestCode == 4) {
+    if (mRequestCode == CONTACT_TARGET_REQUEST_CODE_HURT_IN_PLACE) {
         StartHurtInPlace();
         return;
     }
@@ -543,7 +543,7 @@ void MultiCharacter::AdvanceHurtTimer() {
         clamped = 442368;
     }
     mPos.x = clamped;
-    if (mRequestCode == 1) {
+    if (mRequestCode == CONTACT_TARGET_REQUEST_CODE_RISE_WITH_SOUND) {
         mRequestCode = 0;
         mVelocity.y = gCharacterRequestLaunchVelocityY;
         StartRisingMoveWithSound();
@@ -846,8 +846,8 @@ void AdvanceCharactersAndContacts(void) {
                                     v10->mContactPos.x = v9->x;
                                     v10->mContactPos.y = v9->y;
                                     v10->mContactPos.z = v9->z;
-                                    gCharacters[i].mRequestCode = 3;
-                                    gCharacters[j].mRequestCode = 4;
+                                    gCharacters[i].mRequestCode = CONTACT_TARGET_REQUEST_CODE_REQUESTED_LAUNCH;
+                                    gCharacters[j].mRequestCode = CONTACT_TARGET_REQUEST_CODE_HURT_IN_PLACE;
                                     if (gContactCallback != NULL) {
                                         gContactCallback(&gCharacters[i], &gCharacters[j]);
                                     }
@@ -867,8 +867,8 @@ void AdvanceCharactersAndContacts(void) {
                                     v12->mContactPos.x = v11->x;
                                     v12->mContactPos.y = v11->y;
                                     v12->mContactPos.z = v11->z;
-                                    gCharacters[j].mRequestCode = 3;
-                                    gCharacters[i].mRequestCode = 4;
+                                    gCharacters[j].mRequestCode = CONTACT_TARGET_REQUEST_CODE_REQUESTED_LAUNCH;
+                                    gCharacters[i].mRequestCode = CONTACT_TARGET_REQUEST_CODE_HURT_IN_PLACE;
                                     if (gContactCallback != NULL) {
                                         gContactCallback(&gCharacters[j], &gCharacters[i]);
                                     }

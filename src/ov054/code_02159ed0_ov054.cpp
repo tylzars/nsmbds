@@ -429,7 +429,7 @@ void ResolveFlyingBlockTopContact(FlyingBlock *flyingBlock, SlotPlayer *slotPlay
             slotPlayer->mTargetSpeed = speedVector.mX;
             break;
         }
-        case 54:
+        case PROCESS_KIND_MET:
         case PROCESS_KIND_CEILING_TOGEZO:
             if (slotPlayer->mOwnerSlot >= 0) {
                 flyingBlock->TryStartStrike(0xc0000);
@@ -460,7 +460,7 @@ void ResolveFlyingBlockSideContact(FlyingBlock *flyingBlock, SlotPlayer *slotPla
                 if (playerHorizontalPos + 0x4000 >= blockHorizontalPos + 0x8000) {
                     return;
                 }
-                if ((slotPlayer->mPrevContactFlags & 0x400) == 0) {
+                if ((slotPlayer->mPrevContactFlags & SLOT_PLAYER_STATE_CONTACT_FLAG_NEGATIVE_X_BLOCKED) == 0) {
                     return;
                 }
                 if (flyingBlock->mRemovesBoundsOnPause == 0) {
@@ -473,7 +473,7 @@ void ResolveFlyingBlockSideContact(FlyingBlock *flyingBlock, SlotPlayer *slotPla
                 if (playerHorizontalPos - 0x4000 <= blockHorizontalPos - 0x8000) {
                     return;
                 }
-                if ((slotPlayer->mPrevContactFlags & 0x800) == 0) {
+                if ((slotPlayer->mPrevContactFlags & SLOT_PLAYER_STATE_CONTACT_FLAG_POSITIVE_X_BLOCKED) == 0) {
                     return;
                 }
                 if (flyingBlock->mRemovesBoundsOnPause != 0) {
@@ -486,7 +486,7 @@ void ResolveFlyingBlockSideContact(FlyingBlock *flyingBlock, SlotPlayer *slotPla
             break;
         }
         case PROCESS_KIND_TOGEZO:
-        case 54:
+        case PROCESS_KIND_MET:
         case PROCESS_KIND_KOOPA_TROOPA:
         case PROCESS_KIND_PARATROOPA:
         case PROCESS_KIND_CEILING_TOGEZO:

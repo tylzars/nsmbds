@@ -188,7 +188,7 @@ s32 PickedEntryScreen::TryInitOnCreate() {
         mInitLatch = 1;
         BOOL isConnectionStateNotZeroEightOrNine = FALSE;
         BOOL isConnectionStateNotZeroOrNine = FALSE;
-        if (gConnectionState != 0 && gConnectionState != 9) {
+        if (gConnectionState != 0 && gConnectionState != CONNECTION_STATE_SHUT_DOWN) {
             isConnectionStateNotZeroOrNine = TRUE;
         }
         if (isConnectionStateNotZeroOrNine && gConnectionState != 8) {
@@ -222,7 +222,7 @@ s32 PickedEntryScreen::AdvanceOnExecute() {
             StartMusicOrStopIfNegative(21);
             BOOL isConnectionStateNotZeroEightOrNine = FALSE;
             BOOL isConnectionStateNotZeroOrNine = FALSE;
-            if (gConnectionState != 0 && gConnectionState != 9) {
+            if (gConnectionState != 0 && gConnectionState != CONNECTION_STATE_SHUT_DOWN) {
                 isConnectionStateNotZeroOrNine = TRUE;
             }
             if (isConnectionStateNotZeroOrNine && gConnectionState != 8) {
@@ -241,7 +241,7 @@ s32 PickedEntryScreen::AdvanceOnExecute() {
     if (!mIsStartReady) {
         BOOL isConnectionStateNotZeroEightOrNine = FALSE;
         BOOL isConnectionStateNotZeroOrNine = FALSE;
-        if (gConnectionState != 0 && gConnectionState != 9) {
+        if (gConnectionState != 0 && gConnectionState != CONNECTION_STATE_SHUT_DOWN) {
             isConnectionStateNotZeroOrNine = TRUE;
         }
         if (isConnectionStateNotZeroOrNine && gConnectionState != 8) {

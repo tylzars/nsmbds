@@ -108,7 +108,7 @@ s32 NameplateScreen::TryInitOnCreate() {
     reg_GXS_DB_DISPCNT |= 0x10000;
     RegisterTextScreenCallbacks();
     SetMinigamesGgidAndTryParentEntry();
-    mState = 0;
+    mState = NAMEPLATE_SCREEN_STATE_LOAD_OVERLAYS;
     gObjectFade.mIsPositiveBrightness = 0x7fff;
     InitTextRendering();
     SetupTextTargetsAndClearMap(BG0_CHAR_U8(), 0, 15, BG0_SCR_U16(), 0x264, 24, 4);
@@ -159,10 +159,10 @@ s32 NameplateScreen::AdvanceOnExecute() {
         mHasElements = 1;
     }
     switch (mState) {
-        case 0:
+        case NAMEPLATE_SCREEN_STATE_LOAD_OVERLAYS:
             if (func_0202509c_inline()) {
                 RunOrQueueCallbackWithStage(LoadOverlaysAndSetMenuLevel, 0, 90, 2);
-                mState = 1;
+                mState = NAMEPLATE_SCREEN_STATE_UNTIL_QUEUED_CALLBACK_DONE;
             } else {
                 mStateCounter++;
                 if (mStateCounter >= 900) {
@@ -170,10 +170,10 @@ s32 NameplateScreen::AdvanceOnExecute() {
                 }
             }
             break;
-        case 1:
+        case NAMEPLATE_SCREEN_STATE_UNTIL_QUEUED_CALLBACK_DONE:
             if (IsQueuedCallbackDone(-1)) {
                 SetOwnSyncBitWrapper(0);
-                mState = 2;
+                mState = NAMEPLATE_SCREEN_STATE_UNTIL_ALL_SYNC_BITS_SET;
                 mStateCounter = 60;
             } else {
                 mStateCounter++;
@@ -182,13 +182,13 @@ s32 NameplateScreen::AdvanceOnExecute() {
                 }
             }
             break;
-        case 2:
+        case NAMEPLATE_SCREEN_STATE_UNTIL_ALL_SYNC_BITS_SET:
             if (DoesAllHaveSyncBitWrapper(0)) {
                 ClearOwnSyncBitWrapper(0);
                 InitByteExchangeRandomState();
                 RunOrQueueCallbackWithStage(func_ov130_02122770, 0, 90, 1);
                 data_ov130_02137de4 = 0x14a;
-                mState = 4;
+                mState = NAMEPLATE_SCREEN_STATE_REQUEST_OBJECT;
             } else {
                 mStateCounter--;
                 if (mStateCounter == 0) {
@@ -196,7 +196,7 @@ s32 NameplateScreen::AdvanceOnExecute() {
                 }
             }
             break;
-        case 4:
+        case NAMEPLATE_SCREEN_STATE_REQUEST_OBJECT:
             RequestObjectIfChangedWithValue(data_ov130_02137de4, 0, 0x7fff);
             mState = 5;
             break;

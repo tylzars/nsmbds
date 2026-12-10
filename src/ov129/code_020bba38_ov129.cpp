@@ -44,7 +44,7 @@ void PlayerCounter::DrawMarkerAmountAndTally() {
             DrawEntriesOnLower(data_ov129_02121410.mThirdEntries, touchDrawX, touchDrawY, -1, -1);
         }
         void *entry;
-        if (gRegionCode == 74) {
+        if (gRegionCode == REGION_CODE_J) {
             entry = data_ov129_02121260[2];
         } else if (mCanGiveUp == 0) {
             entry = data_ov127_020b3488[1];

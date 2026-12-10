@@ -309,11 +309,11 @@ void OpponentSearchScreen::AdvanceInitialPage() {
             break;
         default:
             if (mSelectedOpponentKind == 0) {
-                if (data_02087650[data_02087634].mPressedBits & 0x80) {
+                if (data_02087650[data_02087634].mPressedBits & DOWN_AND_PRESSED_BITS_DOWN) {
                     mSelectedOpponentKind = 1;
                 }
             } else {
-                if (data_02087650[data_02087634].mPressedBits & 0x40) {
+                if (data_02087650[data_02087634].mPressedBits & DOWN_AND_PRESSED_BITS_UP) {
                     mSelectedOpponentKind = 0;
                 }
             }
@@ -401,11 +401,11 @@ void OpponentSearchScreen::AdvanceSecondPage() {
             break;
         default:
             if (mSelectedCharacter == 0) {
-                if (data_02087650[data_02087634].mPressedBits & 0x80) {
+                if (data_02087650[data_02087634].mPressedBits & DOWN_AND_PRESSED_BITS_DOWN) {
                     mSelectedCharacter = 1;
                 }
             } else {
-                if (data_02087650[data_02087634].mPressedBits & 0x40) {
+                if (data_02087650[data_02087634].mPressedBits & DOWN_AND_PRESSED_BITS_UP) {
                     mSelectedCharacter = 0;
                 }
             }
@@ -451,7 +451,7 @@ void OpponentSearchScreen::AdvanceThirdPage() {
     } else {
         mHasLastFoundId = 0;
     }
-    if ((data_02087650[data_02087634].mPressedBits & 2) != 0 ||
+    if ((data_02087650[data_02087634].mPressedBits & DOWN_AND_PRESSED_BITS_B) != 0 ||
         ((gTouchDown[0] != 0 && gTouchChanged[0] != 0) ? (1) : (0)) &&
             RectTableFindContaining(gRectTables[1], gTouchX[0], gTouchY[0]) == 2) {
         mIsGoingBack = 1;
@@ -521,7 +521,7 @@ void OpponentSearchScreen::EnterFourthPage() {
     mButtons[1].StartSlideTo(0, 0);
     mActiveButtons[1] = &mButtons[1];
     RefreshButtonPaletteOffsets(mSelectedAnswer);
-    mStep = 0;
+    mStep = OPPONENT_SEARCH_FOURTH_PAGE_STEP_BUTTONS_ARRIVE;
 }
 
 void OpponentSearchScreen::AdvanceFourthPage() {
@@ -529,21 +529,21 @@ void OpponentSearchScreen::AdvanceFourthPage() {
     s32 pressedIndex;
     u16 pressedBits;
     switch (mStep) {
-        case 0: {
+        case OPPONENT_SEARCH_FOURTH_PAGE_STEP_BUTTONS_ARRIVE: {
             BOOL hasFirstArrived = mButtons[0].mState == 0;
             if (!hasFirstArrived) {
                 return;
             }
             BOOL hasSecondArrived = mButtons[1].mState == 0;
             if (hasSecondArrived) {
-                mStep = 1;
+                mStep = OPPONENT_SEARCH_FOURTH_PAGE_STEP_ANSWER_INPUT;
             }
             return;
         }
-        case 1:
+        case OPPONENT_SEARCH_FOURTH_PAGE_STEP_ANSWER_INPUT:
             if (IsMultiBootParentActive() != 0 && gPresentParticipantCount < 2) {
-                StartSoundId(SE_SYS_DECIDE, NULL);
-                mStep = 4;
+                StartSoundId(SE_SYS_DECIDE, 0);
+                mStep = OPPONENT_SEARCH_FOURTH_PAGE_STEP_SHUT_DOWN_TO_OPPONENT_LEFT_PAGE;
                 return;
             }
             previousSelection = mSelectedAnswer;
@@ -572,8 +572,8 @@ void OpponentSearchScreen::AdvanceFourthPage() {
                     if (mSearchKind == OPPONENT_SEARCH_KIND_PARENT_SESSION) {
                         func_020010a8();
                         mCounter = 30;
-                        mStep = 2;
-                        StartSoundId(SE_SYS_DECIDE, NULL);
+                        mStep = OPPONENT_SEARCH_FOURTH_PAGE_STEP_COUNT_DOWN_THEN_CONNECT;
+                        StartSoundId(SE_SYS_DECIDE, 0);
                     } else if (mSearchKind == OPPONENT_SEARCH_KIND_MESSAGE_THREAD) {
                         func_02001000();
                         RequestPageAndStartTimer(&gConnectPage, 30, 1);
@@ -586,16 +586,16 @@ void OpponentSearchScreen::AdvanceFourthPage() {
                     mSelectedAnswer = pressedIndex;
                     mButtons[mSelectedAnswer].StartNudge();
                     mButtons[mSelectedAnswer ^ 1].mPaletteOffset = 2;
-                    StartSoundId(SE_SYS_DECIDE, NULL);
-                    mStep = 3;
+                    StartSoundId(SE_SYS_DECIDE, 0);
+                    mStep = OPPONENT_SEARCH_FOURTH_PAGE_STEP_SHUT_DOWN_TO_THIRD_PAGE;
                     return;
                 default:
                     if (mSelectedAnswer == 0) {
-                        if (data_02087650[data_02087634].mPressedBits & 0x80) {
+                        if (data_02087650[data_02087634].mPressedBits & DOWN_AND_PRESSED_BITS_DOWN) {
                             mSelectedAnswer = 1;
                         }
                     } else {
-                        if (data_02087650[data_02087634].mPressedBits & 0x40) {
+                        if (data_02087650[data_02087634].mPressedBits & DOWN_AND_PRESSED_BITS_UP) {
                             mSelectedAnswer = 0;
                         }
                     }
@@ -607,7 +607,7 @@ void OpponentSearchScreen::AdvanceFourthPage() {
                     break;
             }
             break;
-        case 2:
+        case OPPONENT_SEARCH_FOURTH_PAGE_STEP_COUNT_DOWN_THEN_CONNECT:
             mCounter--;
             if (mCounter > 0) {
                 return;
@@ -617,11 +617,11 @@ void OpponentSearchScreen::AdvanceFourthPage() {
             StopSeqAndClearRequest(30);
             RequestPageAndStartTimer(&gConnectPage, 33, 0);
             break;
-        case 3:
+        case OPPONENT_SEARCH_FOURTH_PAGE_STEP_SHUT_DOWN_TO_THIRD_PAGE:
             ShutDownConnection();
             RequestPageAndStartTimer(&gThirdPage, 30, 0);
             break;
-        case 4:
+        case OPPONENT_SEARCH_FOURTH_PAGE_STEP_SHUT_DOWN_TO_OPPONENT_LEFT_PAGE:
             ShutDownConnection();
             RequestPageAndStartTimer(&gOpponentLeftPage, 30, 0);
             break;
@@ -646,7 +646,7 @@ void OpponentSearchScreen::EnterEntryRequestPage() {
 void OpponentSearchScreen::AdvanceEntryRequestPage() {
     BOOL isLinkConnected;
     mTextPanel.AdvanceCycle();
-    if ((data_02087650[data_02087634].mPressedBits & 2) != 0 ||
+    if ((data_02087650[data_02087634].mPressedBits & DOWN_AND_PRESSED_BITS_B) != 0 ||
         ((gTouchRecords[gTouchRecordIndex].mDown != 0 && gTouchRecords[gTouchRecordIndex].mDownChanged != 0 ? 1 : 0) &&
          RectTableFindContaining(gRectTables[1], gTouchRecords[gTouchRecordIndex].mX,
                                  gTouchRecords[gTouchRecordIndex].mY) == 2)) {
@@ -757,7 +757,7 @@ void OpponentSearchScreen::AdvanceConnectPage() {
     }
     switch (mStep) {
         case OPPONENT_SEARCH_CONNECT_STEP_WAIT_LINK_STATE_CHANGE: {
-            BOOL isLinkStateOne = gConnectionState == 1;
+            BOOL isLinkStateOne = gConnectionState == CONNECTION_STATE_PARENT_SESSION_STEP;
             if (isLinkStateOne) {
                 mCounter++;
                 if (mCounter >= 0x708) {
@@ -973,13 +973,13 @@ void SlidingButton::AdvancePosition() {
         return;
     }
     switch (mState) {
-        case 1:
+        case SLIDING_BUTTON_STATE_SLIDE:
             mPos.ApproachTarget(&mTargetPos, 0x400, 0x30000, 0x800);
             if ((mPos.mX >> 12) == 0) {
                 mState = 0;
             }
             break;
-        case 2:
+        case SLIDING_BUTTON_STATE_NUDGE:
             mNudgeFrames++;
             switch (mNudgeFrames) {
                 case 1:
@@ -1017,13 +1017,13 @@ void SlidingButton::SetPos(s32 horizontal, s32 vertical) {
 void SlidingButton::StartSlideTo(s32 horizontal, s32 vertical) {
     mTargetPos.mX = horizontal << 12;
     mTargetPos.mY = vertical << 12;
-    mState = 1;
+    mState = SLIDING_BUTTON_STATE_SLIDE;
 }
 
 void SlidingButton::StartNudge() {
     mPaletteOffset = 1;
     mNudgeFrames = 0;
-    mState = 2;
+    mState = SLIDING_BUTTON_STATE_NUDGE;
 }
 
 void LabeledButton::AdvancePosition() {

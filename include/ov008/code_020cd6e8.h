@@ -88,6 +88,21 @@ extern void *gStoredPowerSourceEntries[6];
 extern void *gWorldMapOamEntries[24];
 extern WorldPair gWorldPairs[9];
 
+#define WORLD_MAP_SCENE_MENU_STEP_GROW_WINDOW 0
+#define WORLD_MAP_SCENE_MENU_STEP_RUN_SUB_STATE 1
+#define WORLD_MAP_SCENE_MENU_STEP_START_CLOSE 2
+#define WORLD_MAP_SCENE_MENU_STEP_SHRINK_WINDOW 3
+
+#define WORLD_MAP_SCENE_MENU_SAVE_STEP_SELECT_ANSWER 0
+#define WORLD_MAP_SCENE_MENU_SAVE_STEP_UNTIL_WRITE_TIMER 1
+#define WORLD_MAP_SCENE_MENU_SAVE_STEP_UNTIL_CONFIRMED 2
+
+#define WORLD_MAP_SCENE_SAVE_CHOICE_STEP_GROW_WINDOW 0
+#define WORLD_MAP_SCENE_SAVE_CHOICE_STEP_SELECT_ANSWER 1
+#define WORLD_MAP_SCENE_SAVE_CHOICE_STEP_UNTIL_WRITE_TIMER 2
+#define WORLD_MAP_SCENE_SAVE_CHOICE_STEP_UNTIL_CONFIRMED 3
+#define WORLD_MAP_SCENE_SAVE_CHOICE_STEP_SHRINK_WINDOW 4
+
 // WorldMapScene: the process of the world map screen; it creates the camera, the map object and the node marker process
 // and runs one of five state handlers chosen by gState.
 class WorldMapScene : public ScreenTransitionProcess {

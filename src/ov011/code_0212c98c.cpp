@@ -46,7 +46,7 @@ CharacterModel::CharacterModel() {
     mBlendRatio = 0x1000;
     mCharacterIndex = 0;
     mBodyIndex = 0;
-    mPartIndex = 0;
+    mPartIndex = CHARACTER_MODEL_PART_INDEX_NO_FLAGS;
     mPartFrameCounter.ResetFrameCounter(0, 0, 0, 0);
     nodeMatrix = mNodeMatrices;
     for (i = 0; i < 10; i++) {
@@ -233,27 +233,28 @@ void CharacterModel::Draw(MtxFx43 *matrix, Vector *scale, u32 paletteRow, BOOL d
     currentAnimationObject = mBodyAnimationObjects[mCurrentAnimationIndex];
     otherAnimationObject = mBodyAnimationObjects[mCurrentAnimationIndex ^ 1];
     bodyModel = modelSet->mBodyModel;
-    if ((u8) (mDrawFlags & 4) != 0 || (u8) (mDrawFlags & 2) != 0) {
-        if ((u8) (mDrawFlags & 8) != 0) {
-            mPartIndex = 3;
+    if ((u8) (mDrawFlags & CHARACTER_MODEL_DRAW_FLAG_PART_INDEX_LOW) != 0 ||
+        (u8) (mDrawFlags & CHARACTER_MODEL_DRAW_FLAG_CAP) != 0) {
+        if ((u8) (mDrawFlags & CHARACTER_MODEL_DRAW_FLAG_PART_INDEX_HIGH) != 0) {
+            mPartIndex = CHARACTER_MODEL_PART_INDEX_LOW_OR_CAP_AND_HIGH;
         } else {
-            mPartIndex = 1;
+            mPartIndex = CHARACTER_MODEL_PART_INDEX_LOW_OR_CAP;
         }
     } else {
-        if ((u8) (mDrawFlags & 8) != 0) {
-            mPartIndex = 2;
+        if ((u8) (mDrawFlags & CHARACTER_MODEL_DRAW_FLAG_PART_INDEX_HIGH) != 0) {
+            mPartIndex = CHARACTER_MODEL_PART_INDEX_HIGH;
         } else {
-            mPartIndex = 0;
+            mPartIndex = CHARACTER_MODEL_PART_INDEX_NO_FLAGS;
         }
     }
     partModel = modelSet->mPartModels[mPartIndex];
     switch (mPartIndex) {
-        case 0:
+        case CHARACTER_MODEL_PART_INDEX_NO_FLAGS:
             partMatData0 = mModelSets[mBodyIndex].mPartModels[mPartIndex]->GetMatData(1);
             partMatData0->mTexPlttBase = gPartTexPlttBaseOffsets[paletteRow] +
                                          GetMatTexPlttBase(data_ov011_0212e544[mCharacterIndex][mBodyIndex]);
             break;
-        case 2:
+        case CHARACTER_MODEL_PART_INDEX_HIGH:
             partMatData2 = mModelSets[mBodyIndex].mPartModels[mPartIndex]->GetMatData(1);
             partMatData2->mTexPlttBase = gPartTexPlttBaseOffsets[paletteRow] +
                                          GetMatTexPlttBase(data_ov011_0212e564[mCharacterIndex][mBodyIndex]);
@@ -316,12 +317,12 @@ void CharacterModel::Draw(MtxFx43 *matrix, Vector *scale, u32 paletteRow, BOOL d
             partModel->DrawWithoutTransformSetup();
         }
     }
-    if ((u8) (mDrawFlags & 2) != 0) {
+    if ((u8) (mDrawFlags & CHARACTER_MODEL_DRAW_FLAG_CAP) != 0) {
         v8 = 29;
         NNS_G3dGeBufferOP_N(20, &v8, 1);
         mCapModel.Draw(d, GetAnimationFrameIndexFixed(), paletteRow, diffuseColor, ambientColor, g);
     }
-    if ((u8) (mDrawFlags & 0x10) != 0) {
+    if ((u8) (mDrawFlags & CHARACTER_MODEL_DRAW_FLAG_SHELL) != 0) {
         v9 = 30;
         NNS_G3dGeBufferOP_N(20, &v9, 1);
         mShellModel.Draw(d, paletteRow, diffuseColor, ambientColor, g);

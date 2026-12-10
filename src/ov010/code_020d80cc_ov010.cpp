@@ -209,15 +209,15 @@ void Coin::AdvanceDrawFrameAndFlicker() {
 void Coin::AdvancePulseScale() {
     if (mPulseGrowing == 0) {
         mPulseScale.mX -= 0x80;
-        if (mPulseScale.mX <= 0xc00) {
-            mPulseScale.mX = 0xc00;
+        if (mPulseScale.mX <= COIN_PULSE_SCALE_MIN) {
+            mPulseScale.mX = COIN_PULSE_SCALE_MIN;
             mPulseGrowing ^= 1;
         }
         mPulseScale.mY = mPulseScale.mX;
     } else {
         mPulseScale.mX += 0x80;
-        if (mPulseScale.mX >= 0x1000) {
-            mPulseScale.mX = 0x1000;
+        if (mPulseScale.mX >= COIN_PULSE_SCALE_MAX) {
+            mPulseScale.mX = COIN_PULSE_SCALE_MAX;
             mPulseGrowing ^= 1;
         }
         mPulseScale.mY = mPulseScale.mX;
@@ -234,25 +234,25 @@ void Coin::AdvanceExtraScale() {
     }
     if (mExtraScaleState == 0) {
         mExtraScale.mY += mExtraScalePerCall;
-        if (mExtraScale.mY >= 0x1200) {
+        if (mExtraScale.mY >= COIN_EXTRA_SCALE_MAX) {
             mExtraScaleState = (mExtraScaleState + 1) & 3;
             mExtraScalePerCall = 0;
         }
     } else if (mExtraScaleState == 1) {
         mExtraScale.mY -= mExtraScalePerCall;
-        if (mExtraScale.mY <= 0x1000) {
+        if (mExtraScale.mY <= COIN_EXTRA_SCALE_MIN) {
             mExtraScaleState = (mExtraScaleState + 1) & 3;
             mExtraScalePerCall = 0;
         }
     } else if (mExtraScaleState == 2) {
         mExtraScale.mX += mExtraScalePerCall;
-        if (mExtraScale.mX >= 0x1200) {
+        if (mExtraScale.mX >= COIN_EXTRA_SCALE_MAX) {
             mExtraScaleState = (mExtraScaleState + 1) & 3;
             mExtraScalePerCall = 0;
         }
     } else {
         mExtraScale.mX -= mExtraScalePerCall;
-        if (mExtraScale.mX <= 0x1000) {
+        if (mExtraScale.mX <= COIN_EXTRA_SCALE_MIN) {
             mExtraScaleState = (mExtraScaleState + 1) & 3;
             mExtraScalePerCall = 0;
         }
@@ -669,10 +669,10 @@ void Coin::InitPulseAndExtraScale() {
     mSkipBlockBump = 1;
     mPulseGrowing = 0;
     mExtraScalePerCall = 0;
-    mPulseScale.mX = 0x1000;
-    mPulseScale.mY = 0x1000;
-    mExtraScale.mX = 0x1000;
-    mExtraScale.mY = 0x1000;
+    mPulseScale.mX = COIN_PULSE_SCALE_MAX;
+    mPulseScale.mY = COIN_PULSE_SCALE_MAX;
+    mExtraScale.mX = COIN_EXTRA_SCALE_MIN;
+    mExtraScale.mY = COIN_EXTRA_SCALE_MIN;
     mExtraScaleState = (((AdvanceRandomAndSetCaller() & 0x7fff) << 1) >> 15) << 1;
 }
 
@@ -721,8 +721,8 @@ s32 Coin::TryInitOnCreate() {
         if (mFallSlowed != 0) {
             mDrawPulsed = 1;
             mPulseGrowing = 0;
-            mPulseScale.mX = 0x1000;
-            mPulseScale.mY = 0x1000;
+            mPulseScale.mX = COIN_PULSE_SCALE_MAX;
+            mPulseScale.mY = COIN_PULSE_SCALE_MAX;
         }
         s32 tileRow = mTilePos.y;
         s32 tileColumn = mTilePos.x;

@@ -13,6 +13,11 @@ class ScrollingQuadGrid;
 class Coin;
 typedef BOOL (Coin::*CoinFn)();
 
+#define COIN_PULSE_SCALE_MIN 0xc00
+#define COIN_PULSE_SCALE_MAX 0x1000
+#define COIN_EXTRA_SCALE_MIN 0x1000
+#define COIN_EXTRA_SCALE_MAX 0x1200
+
 class Coin : public ReactiveObject {
 public:
     Coin() {}

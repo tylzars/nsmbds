@@ -33,6 +33,8 @@ struct TravelLeg {
 #define DAMAGING_EDGE_KIND_RIGHT 4
 #define DAMAGING_EDGE_KIND_LEFT 5
 #define DAMAGING_EDGE_KIND_BOTH_SIDES 6
+#define DAMAGING_EDGE_SCAN_MODE_NO_TOP_AND_SIDE_CONTACT 1
+#define DAMAGING_EDGE_SCAN_MODE_NO_UNDERSIDE_CONTACT 2
 
 class DamagingEdgeMover : public ReactiveObject {
 public:

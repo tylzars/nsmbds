@@ -36,7 +36,7 @@ void AdvanceConnectionParentEntry(void) {
             }
             break;
         case 2:
-            exchangeResult = ExchangeAndReadParticipantRecords(1);
+            exchangeResult = ExchangeAndReadParticipantRecords(SHARED_RECORD_PAYLOAD_CODE_PARTICIPANT_INFO);
             if (!(exchangeResult & 16)) {
                 UpdateParticipantFlagsAndCount();
                 if (exchangeResult & 1) {
@@ -74,11 +74,11 @@ void AdvanceConnectionStageExchange(void) {
                 gConnectionStep = 1;
             } else {
                 if (requestedStage == 1) {
-                    payloadCode = 19;
+                    payloadCode = SHARED_RECORD_PAYLOAD_CODE_REQUEST_FIRST_STAGE;
                 } else if (requestedStage == 2) {
-                    payloadCode = 35;
+                    payloadCode = SHARED_RECORD_PAYLOAD_CODE_REQUEST_SECOND_STAGE;
                 } else {
-                    payloadCode = 51;
+                    payloadCode = SHARED_RECORD_PAYLOAD_CODE_REQUEST_OTHER_STAGE;
                 }
                 exchangeResult = ExchangeAndReadParticipantRecords(payloadCode);
                 CheckParticipantsAndSeeds();
@@ -153,14 +153,14 @@ u32 ExchangeAndReadParticipantRecords(u8 payloadCode) {
             switch (record->mPayloadCode) {
                 case 2:
                     if (j == 0) {
-                        if (gConnectionState == 4) {
+                        if (gConnectionState == CONNECTION_STATE_PARENT_ENTRY) {
                             if (gConnectionStep == 2) {
                                 resultBits |= 1;
                             }
                         }
                     }
                     break;
-                case 1: {
+                case SHARED_RECORD_PAYLOAD_CODE_PARTICIPANT_INFO: {
                     ParticipantInfo *info = &gParticipantInfos[j];
                     info->mUnk_00 = record->mUnk_08;
                     info->mNickNameLength = record->mNickNameLength;
@@ -173,13 +173,13 @@ u32 ExchangeAndReadParticipantRecords(u8 payloadCode) {
                 }
                 case 3:
                     break;
-                case 19:
+                case SHARED_RECORD_PAYLOAD_CODE_REQUEST_FIRST_STAGE:
                     resultBits |= 2;
                     break;
-                case 35:
+                case SHARED_RECORD_PAYLOAD_CODE_REQUEST_SECOND_STAGE:
                     resultBits |= 4;
                     break;
-                case 51:
+                case SHARED_RECORD_PAYLOAD_CODE_REQUEST_OTHER_STAGE:
                     payloadCode51Count++;
                     break;
             }
@@ -294,11 +294,11 @@ BOOL TryStartParentEntry(void) {
     }
     b = FALSE;
     connectionState = gConnectionState;
-    if (connectionState != 0 && connectionState != 9) {
+    if (connectionState != 0 && connectionState != CONNECTION_STATE_SHUT_DOWN) {
         b = TRUE;
     }
     if (b) {
-        if (connectionState != 2) {
+        if (connectionState != CONNECTION_STATE_FAKE_SCAN) {
             return FALSE;
         }
     }
@@ -310,7 +310,7 @@ BOOL TryStartParentEntry(void) {
     }
     if (TryStartParentScan(gSessionGgid, gParentId) != 0) {
         ResetConnectionAndParticipants(FALSE);
-        StartConnectionState(4);
+        StartConnectionState(CONNECTION_STATE_PARENT_ENTRY);
         if (gIsMultiBootOrFakeScan != 0) {
             gCurrentStage = 2;
         }
@@ -323,7 +323,7 @@ BOOL TryStartParentEntry(void) {
 BOOL TryEnableWirelessOutsideConnection(void) {
     BOOL t = FALSE;
     u8 connectionState = gConnectionState;
-    if (connectionState != 0 && connectionState != 9) {
+    if (connectionState != 0 && connectionState != CONNECTION_STATE_SHUT_DOWN) {
         t = TRUE;
     }
     if (!t) {
@@ -337,7 +337,7 @@ BOOL TryEnableWirelessOutsideConnection(void) {
 BOOL TryDisableWirelessOutsideConnection(void) {
     BOOL t = FALSE;
     u8 connectionState = gConnectionState;
-    if (connectionState != 0 && connectionState != 9) {
+    if (connectionState != 0 && connectionState != CONNECTION_STATE_SHUT_DOWN) {
         t = TRUE;
     }
     if (!t) {
@@ -387,12 +387,12 @@ void ShutDownConnection(void) {
     if (connectionState == 0) {
         return;
     }
-    if (connectionState == 1) {
+    if (connectionState == CONNECTION_STATE_PARENT_SESSION_STEP) {
         gConnectionStep = 2;
         data_02088844 = 300;
         return;
     }
-    if (connectionState == 2) {
+    if (connectionState == CONNECTION_STATE_FAKE_SCAN) {
         TryEndFakeScanAndFreeBuffer();
     } else if (connectionState == 8) {
         gConnectionStep = 3;

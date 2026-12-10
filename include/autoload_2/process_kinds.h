@@ -24,6 +24,7 @@
 #define PROCESS_KIND_FIRST_WATER_CURRENT             0x32
 #define PROCESS_KIND_SECOND_WATER_CURRENT            0x33
 #define PROCESS_KIND_THIRD_WATER_CURRENT             0x34
+#define PROCESS_KIND_MET                             0x36
 #define PROCESS_KIND_KARON                           0x37
 #define PROCESS_KIND_VIEW_TOP_OBJECT_CREATOR         0x3e
 #define PROCESS_KIND_FIREBAR1 0x41

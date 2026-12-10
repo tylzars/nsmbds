@@ -169,7 +169,7 @@ s32 GetOverlayIdForLowKind(s32 kindNumber) {
             overlayId = (s32) SDK_OVERLAY_OV004_ID;
             break;
 
-        case 11:
+        case PROCESS_KIND_SAVE_RESET_SCENE:
             overlayId = (s32) SDK_OVERLAY_OV005_ID;
             break;
 
@@ -191,7 +191,7 @@ s32 GetOverlayIdForLowKind(s32 kindNumber) {
             overlayId = (s32) SDK_OVERLAY_OV008_ID;
             break;
 
-        case 2:
+        case PROCESS_KIND_ENTRY_MENU_PROCESS:
             overlayId = (s32) SDK_OVERLAY_OV002_ID;
             break;
 

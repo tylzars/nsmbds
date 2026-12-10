@@ -346,7 +346,7 @@ void MultiSceneStateMachine::func_ov129_020babf4() {
     } else {
         gSeqStartedLatch = 1;
         StartJingle(25);
-        OpenButton(46, gThirdKindX, gThirdKindY, 1, -1, 0);
+        OpenButton(TOUCH_BUTTON_KIND_PLAYER_ENTRIES, gThirdKindX, gThirdKindY, 1, -1, 0);
         OpenButton(10, gSecondKindX, gSecondKindY, 0, -1, 15);
     }
     mHandlerFunc = &MultiSceneStateMachine::AdvanceTimerToStoreBytes;
@@ -375,7 +375,7 @@ void MultiSceneStateMachine::AdvanceMaskSoundAndKindsByOwnByte() {
     } else {
         gSeqStartedLatch = 1;
         StartJingle(25);
-        OpenButton(46, gThirdKindX, gThirdKindY, 1, -1, 0);
+        OpenButton(TOUCH_BUTTON_KIND_PLAYER_ENTRIES, gThirdKindX, gThirdKindY, 1, -1, 0);
         OpenButton(10, gSecondKindX, gSecondKindY, 0, -1, 15);
     }
     mHandlerFunc = &MultiSceneStateMachine::AdvanceTimerToStoreBytes;
@@ -404,7 +404,7 @@ void MultiSceneStateMachine::AdvanceMaskSoundByOwnByteThenKind() {
         gSeqStartedLatch = 1;
         StartJingle(25);
     }
-    OpenButton(46, gFirstKindX, gFirstKindY, 1, -1, 0);
+    OpenButton(TOUCH_BUTTON_KIND_PLAYER_ENTRIES, gFirstKindX, gFirstKindY, 1, -1, 0);
     mHandlerFunc = &MultiSceneStateMachine::AdvanceTimerToStoreBytes;
 }
 
@@ -432,7 +432,7 @@ void MultiSceneStateMachine::AdvanceMaskKindThenSoundByOwnByte() {
     }
     mTimer = 6;
     gShownPlayerMask = playerMask;
-    OpenButton(46, gThirdKindX, gThirdKindY, gKindLayer, -1, 0);
+    OpenButton(TOUCH_BUTTON_KIND_PLAYER_ENTRIES, gThirdKindX, gThirdKindY, gKindLayer, -1, 0);
     if (GetParticipantByte(gOwnParticipantIndex, mReservedByte.mUnk_04) == 64) {
         StartSound2(NCS_SE_MGM_CASINO_WIN);
     } else {

@@ -321,8 +321,9 @@ void DrawSelectionRows(void) {
     AddSubOamEntriesAtEntryPos(0, data_ov054_0216e5c4, 0, f, 0, 0, 0, NULL, 0, firstRowOffsetX, 0);
     for (i = 0; i < 2; i++) {
         if ((i == 0 && touchedRect == 2) || (i == 1 && touchedRect == 3) ||
-            (gSelectedRow == 0 && ((i == 0 && (data_02087650[data_02087634].mDownBits & 0x20) != 0) ||
-                                   (i == 1 && (data_02087650[data_02087634].mDownBits & 0x10) != 0)))) {
+            (gSelectedRow == 0 &&
+             ((i == 0 && (data_02087650[data_02087634].mDownBits & DOWN_AND_PRESSED_BITS_LEFT) != 0) ||
+              (i == 1 && (data_02087650[data_02087634].mDownBits & DOWN_AND_PRESSED_BITS_RIGHT) != 0)))) {
             e = 1;
         } else if (gSelectedRow == 0) {
             e = 0;
@@ -358,8 +359,9 @@ void DrawSelectionRows(void) {
     AddSubOamEntriesAtEntryPos(1, data_ov054_0216e674, 0, f, 0, 0, 0, NULL, 0, secondRowOffsetX, 0);
     for (i = 0; i < 2; i++) {
         if ((i == 0 && touchedRect == 4) || (i == 1 && touchedRect == 5) ||
-            (gSelectedRow == 1 && ((i == 0 && (data_02087650[data_02087634].mDownBits & 0x20) != 0) ||
-                                   (i == 1 && (data_02087650[data_02087634].mDownBits & 0x10) != 0)))) {
+            (gSelectedRow == 1 &&
+             ((i == 0 && (data_02087650[data_02087634].mDownBits & DOWN_AND_PRESSED_BITS_LEFT) != 0) ||
+              (i == 1 && (data_02087650[data_02087634].mDownBits & DOWN_AND_PRESSED_BITS_RIGHT) != 0)))) {
             e = 1;
         } else if (gSelectedRow == 1) {
             e = 0;

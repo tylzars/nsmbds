@@ -528,12 +528,12 @@ void EndKp::AdvanceFollowPosAndTransition() {
     if (mTransitionStarted == 0) {
         mTransition.mScreenTransition.mScreenFlags[gCurrentSlot] |= SCREEN_TRANSITION_SCREEN_FLAG_MAIN_SCREEN;
         mTransition.mScreenTransition.mScreenFlags[gCurrentSlot] &= ~SCREEN_TRANSITION_SCREEN_FLAG_SUB_SCREEN;
-        mTransition.mScreenTransition.SetupTransition(2, 0, 0);
+        mTransition.mScreenTransition.SetupTransition(SCREEN_TRANSITION_MODE_DRAWN_MODEL, 0, 0);
         mTransition.mScreenTransition.mScreenFlags[0] |= SCREEN_TRANSITION_SCREEN_FLAG_MAIN_SCREEN;
         mTransition.mScreenTransition.mScreenFlags[0] &= ~SCREEN_TRANSITION_SCREEN_FLAG_SUB_SCREEN;
         mTransition.mScreenTransition.StartFadeOut(0x4b, 0);
         mTransitionStarted = 1;
-        mTransition.mScreenTransition.mPlacementKind = 2;
+        mTransition.mScreenTransition.mPlacementKind = SCREEN_TRANSITION_PLACEMENT_KIND_END_POSITION;
         u32 entryIndex = ComputeFirstFlaggedTextureEntry();
         if (entryIndex != -1) {
             do {

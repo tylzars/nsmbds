@@ -136,7 +136,8 @@ BOOL ValueExchange::TrySendValue(s32 *valuePtr) {
     if (mIsRegistered == 0) {
         return FALSE;
     }
-    y = (connectionState = gConnectionState) != 0 && connectionState != 9 && connectionState != 8;
+    y = (connectionState = gConnectionState) != 0 && connectionState != CONNECTION_STATE_SHUT_DOWN &&
+        connectionState != 8;
     if (y) {
         return TrySendExchangeMessage(mHandlerIndex, mMessageSize, (u8 *) valuePtr);
     }
@@ -145,11 +146,11 @@ BOOL ValueExchange::TrySendValue(s32 *valuePtr) {
 
 u32 GetGgidForRegionCode(void) {
     switch (gRegionCode) {
-        case 0x4a:
+        case REGION_CODE_J:
             return 0x42;
-        case 0x45:
+        case REGION_CODE_E:
             return 0x800055;
-        case 0x55:
+        case REGION_CODE_U:
             break;
     }
     return 0x400150;
@@ -157,11 +158,11 @@ u32 GetGgidForRegionCode(void) {
 
 ParentSessionInfo *GetParentSessionInfoForRegionCode(void) {
     switch (gRegionCode) {
-        case 0x4a:
+        case REGION_CODE_J:
             return &gParentSessionInfoRegion4a;
-        case 0x45:
+        case REGION_CODE_E:
             return &gParentSessionInfoRegion45;
-        case 0x55:
+        case REGION_CODE_U:
             break;
     }
     return &gParentSessionInfoOtherRegion;
@@ -361,7 +362,7 @@ void RegisterConnectionCallbacks(void (*waitLoopCallback)(void), void (*shutDown
                                  void (*linkLevelOamCallback)(u32, u32)) {
     u16 connectionState = gConnectionState;
     BOOL y = FALSE;
-    BOOL x = (u16) connectionState != 0 && connectionState != 9;
+    BOOL x = (u16) connectionState != 0 && connectionState != CONNECTION_STATE_SHUT_DOWN;
     if (x && (u16) connectionState != 8) {
         y = TRUE;
     }
@@ -382,8 +383,8 @@ void WriteOwnRecordAndExchangeBytes(void) {
     WriteExchangeBytes();
     gOwnParticipantRecord.mUnk_00 = data_02088840;
     switch (gConnectionState) {
-        case 3:
-        case 4:
+        case CONNECTION_STATE_PARTICIPANT_CONNECTION:
+        case CONNECTION_STATE_PARENT_ENTRY:
             WriteParticipantInfo(&gOwnParticipantRecord.mPayload.mInfo);
             OS_GetMacAddress(gOwnParticipantRecord.mPayload.mInfo.mMacAddress);
             gOwnParticipantRecord.mPayload.mInfo.mIsMultiBootChild = ConnectionMB_IsMultiBootChild();
@@ -405,42 +406,42 @@ void AdvanceConnection(void) {
     switch (gConnectionState) {
         case 0:
             break;
-        case 1:
+        case CONNECTION_STATE_PARENT_SESSION_STEP:
             AdvanceParentSessionByStep();
             break;
-        case 2:
+        case CONNECTION_STATE_FAKE_SCAN:
             AdvanceFakeScanConnection();
             break;
-        case 3:
+        case CONNECTION_STATE_PARTICIPANT_CONNECTION:
             AdvanceParticipantConnection();
             break;
-        case 4:
+        case CONNECTION_STATE_PARENT_ENTRY:
             AdvanceConnectionParentEntry();
             break;
-        case 5:
+        case CONNECTION_STATE_EXCHANGE_RECORDS_UNTIL_LEVEL:
             ExchangeAndReadParticipantRecords(2);
             CheckParticipantsAndSeeds();
             if (func_02010a14_inline(gConnectionLevel)) {
                 ClearOwnPayloadAndStartState6();
             }
             break;
-        case 6:
+        case CONNECTION_STATE_EXCHANGE_RECORDS_BY_STAGE:
             if (gRequestedStage == 1) {
-                payloadCode = 0x13;
+                payloadCode = SHARED_RECORD_PAYLOAD_CODE_REQUEST_FIRST_STAGE;
             } else if (gRequestedStage == 2) {
-                payloadCode = 0x23;
+                payloadCode = SHARED_RECORD_PAYLOAD_CODE_REQUEST_SECOND_STAGE;
             } else {
                 payloadCode = 3;
             }
             exchangeResult = ExchangeAndReadParticipantRecords(payloadCode);
             CheckParticipantsAndSeeds();
             if (exchangeResult & 2) {
-                SetStageAndStartConnectionState(1);
+                SetStageAndStartConnectionState(CONNECTION_STATE_PARENT_SESSION_STEP);
             } else if (exchangeResult & 4) {
-                SetStageAndStartConnectionState(2);
+                SetStageAndStartConnectionState(CONNECTION_STATE_FAKE_SCAN);
             }
             break;
-        case 7:
+        case CONNECTION_STATE_STAGE_EXCHANGE:
             AdvanceConnectionStageExchange();
             break;
         case 8:
@@ -451,7 +452,7 @@ void AdvanceConnection(void) {
     switch (gConnectionState) {
         case 0:
         case 8:
-        case 9:
+        case CONNECTION_STATE_SHUT_DOWN:
             return;
     }
     if (gConnectionLevel >= 1) {
@@ -470,7 +471,7 @@ void AdvanceConnection(void) {
     if ((gStatusBits & ~4) == 0) {
         return;
     }
-    if (gConnectionState == 1) {
+    if (gConnectionState == CONNECTION_STATE_PARENT_SESSION_STEP) {
         AdvanceMultiBootParentSession(6);
     } else if (IsFakeScanActive() != 0) {
         TryEndFakeScanAndFreeBuffer();
@@ -478,7 +479,7 @@ void AdvanceConnection(void) {
         TryShutDownWireless();
     }
     DeleteMessageThread();
-    gConnectionState = 9;
+    gConnectionState = CONNECTION_STATE_SHUT_DOWN;
     if (gShutDownCallback != NULL) {
         gShutDownCallback();
     }
