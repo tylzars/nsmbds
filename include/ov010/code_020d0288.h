@@ -30,6 +30,9 @@ struct Unk020d0be4A {
 class ContentObject;
 typedef BOOL (ContentObject::*Unk020d0be4Fn)();
 
+#define CONTENT_OBJECT_SCALE_STEP_GROW_Y 0
+#define CONTENT_OBJECT_SCALE_STEP_SHRINK_Y 1
+#define CONTENT_OBJECT_SCALE_STEP_GROW_X 2
 class ContentObject : public ReactiveObject {
 public:
     ContentObject() {}

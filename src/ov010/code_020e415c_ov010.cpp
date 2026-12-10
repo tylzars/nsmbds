@@ -91,7 +91,7 @@ BOOL TransientPool::AddTransient(s32 kind, Vector *pos, u32 c, s16 direction, s8
     for (; i < 32; i++) {
         if (transient->mPresent == 0) {
             transient->SetupAtPosition(kind, pos, c, direction, slotIndex, initValue);
-            if (kind == 22) {
+            if (kind == TRANSIENT_KIND_LIVE_THROTTLED_PARTS) {
                 AddLiveThrottledParts();
             }
             mActiveIndices[mActiveCount] = i;
@@ -122,7 +122,7 @@ void TransientPool::RemoveTransient(s32 poolIndex) {
     for (; i < mActiveCount; i++) {
         if (poolIndex == mActiveIndices[i]) {
             mTransients[mActiveIndices[i]].ClearPresent();
-            if (mTransients[mActiveIndices[i]].mKind == 22) {
+            if (mTransients[mActiveIndices[i]].mKind == TRANSIENT_KIND_LIVE_THROTTLED_PARTS) {
                 RemoveLiveThrottledParts();
             }
             s8 j = i + 1;
@@ -1128,7 +1128,7 @@ void Transient::AdvanceThrottledParts() {
             part->mPos.z = mPos.z;
             if (mUnk_a2 == 0) {
                 part->mDrawFrameIndex = part->mDrawFrameIndex + 1;
-                part->mDrawFrameIndex = part->mDrawFrameIndex & 3;
+                part->mDrawFrameIndex = part->mDrawFrameIndex & TRANSIENT_PART_DRAW_FRAME_INDEX_MASK;
             }
             part++;
         }
@@ -1227,7 +1227,7 @@ void Transient::AdvanceScatteredParts() {
             part->mPos.z = mPos.z;
             if ((mCounter & 3) == 0) {
                 part->mDrawFrameIndex = part->mDrawFrameIndex + 1;
-                if (part->mDrawFrameIndex == 4) {
+                if (part->mDrawFrameIndex == TRANSIENT_PART_DRAW_FRAME_COUNT) {
                     part->mDrawFrameIndex = 0;
                 }
             }

@@ -78,7 +78,7 @@ void ResolveHorizontalTopContact(HorizontalMover *mover, ReactiveObject *other) 
     if ((data_ov000_020ca8c0 & 3) != 0) {
         return;
     }
-    if (func_ov010_020dcb2c_inline(other->mGroup, 2) != 0) {
+    if (func_ov010_020dcb2c_inline(other->mGroup, WORLD_OBJECT_GROUP_REACTIVE_OBJECT) != 0) {
         other->mPushedSideBits = other->mPushedSideBits | 4;
     }
 }
@@ -87,7 +87,7 @@ void ResolveHorizontalUndersideContact(HorizontalMover *mover, ReactiveObject *o
     if ((data_ov000_020ca8c0 & 3) != 0) {
         return;
     }
-    if (func_ov010_020dcb2c_inline(other->mGroup, 2) != 0) {
+    if (func_ov010_020dcb2c_inline(other->mGroup, WORLD_OBJECT_GROUP_REACTIVE_OBJECT) != 0) {
         other->mPushedSideBits = other->mPushedSideBits | 8;
     }
 }

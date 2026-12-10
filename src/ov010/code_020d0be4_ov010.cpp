@@ -847,21 +847,21 @@ BOOL ContentObject::AdvanceRun() {
         BoostVelocityOnContact();
         if (mKind == 0 || mKind == 6 || mKind == 13) {
             switch (mScaleStep) {
-                case 0:
+                case CONTENT_OBJECT_SCALE_STEP_GROW_Y:
                     mScale.y += 0x80;
                     if (mScale.y >= 0x1400) {
                         mScale.y = 0x1400;
                         mScaleStep++;
                     }
                     break;
-                case 1:
+                case CONTENT_OBJECT_SCALE_STEP_SHRINK_Y:
                     mScale.y -= 0x80;
                     if (mScale.y <= 0x1000) {
                         mScale.y = 0x1000;
                         mScaleStep++;
                     }
                     break;
-                case 2:
+                case CONTENT_OBJECT_SCALE_STEP_GROW_X:
                     mScale.x += 0xc0;
                     if (mScale.x >= 0x1300) {
                         mScale.x = 0x1300;

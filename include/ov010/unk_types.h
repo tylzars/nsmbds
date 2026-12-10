@@ -120,6 +120,8 @@ public:
     /* 004 */ Projectile mProjectiles[16];
 };
 
+#define TRANSIENT_PART_DRAW_FRAME_COUNT 4
+#define TRANSIENT_PART_DRAW_FRAME_INDEX_MASK 3
 class TransientPart {
 public:
     TransientPart();
@@ -135,6 +137,7 @@ public:
 class Transient;
 typedef void (Transient::*Unk020e6334Fn)();
 
+#define TRANSIENT_KIND_LIVE_THROTTLED_PARTS 22
 class Transient {
 public:
     Transient();
