@@ -836,7 +836,7 @@ s32 BalloonTeresa::DrawObject() {
         if (mSequenceKind != 1) {
             v5 = mFacing != 0;
         }
-        u8 v6 = func_ov000_02098798(0);
+        u8 v6 = ComputeStateDrawFlags(0);
         PlaneVector v7(0x1000, 0x1000);
         RotationCenter v8;
         v8.mCenterX = 0;

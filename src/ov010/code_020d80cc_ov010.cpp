@@ -857,7 +857,7 @@ s32 Coin::DrawObject() {
     }
     if (mDrawPulsed != 0) {
         if (mExtraScaleEnabled == 0) {
-            u8 v1 = this->func_ov000_02098798(0);
+            u8 v1 = this->ComputeStateDrawFlags(0);
             AddMainOamEntriesScrolled(data_ov011_0212f180[mDrawFrameIndex + 15], mPos.x, mPos.y + 0x8000, v1, 0, 3,
                                       &mPulseScale, 0, 0, 0);
         } else {
@@ -877,7 +877,7 @@ s32 Coin::DrawObject() {
         } else {
             frameIndex = mDrawFrameIndex;
         }
-        u8 v3 = this->func_ov000_02098798(0);
+        u8 v3 = this->ComputeStateDrawFlags(0);
         if (mKind == 0) {
             if (mDepthIndex != 0) {
                 v3 = 32;

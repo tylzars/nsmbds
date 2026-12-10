@@ -959,7 +959,7 @@ s32 KoopaTroopa::DrawObject() {
     if (mStateNumber == 1) {
         rotationCenter.mCenterY = -8;
     }
-    u8 v2 = func_ov000_02098798(0);
+    u8 v2 = ComputeStateDrawFlags(0);
     u8 drawParam = gDrawParamByKind[mUnk_08 & 3];
     mEntryTable.AddCurrentRowMainOamEntries(position.x, position.y, v2 | direction, drawParam, 3, &drawScale,
                                             rotation.mAngleX, &rotationCenter, 0);
@@ -1100,7 +1100,7 @@ void KoopaTroopa::ReactToGroundPoundDive() {
         s8 slotIndex = mOwnerSlot;
         AddScoreAtOffsetUnlessTwoSlots(4, 0, 0x18000, slotIndex);
         if (func_ov010_020ddeec_inline(object->mPower, SLOT_PLAYER_STATE_POWER_BLUE_SHELL) != 0) {
-            func_ov000_020bffdc(mOwnerSlot, 3);
+            SetSlotPowerAndStartBoxState(mOwnerSlot, 3);
         } else {
             object->TryRequestAllowedPower(5);
             object->func_ov011_0212b9a8();

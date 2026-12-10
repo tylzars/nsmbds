@@ -76,7 +76,7 @@ extern u16 gCardSlotsEight[];
 extern u16 gCardSlotsTwelve[];
 extern u16 gCardSlotsSixteen[];
 extern u16 gCardSlotsTwenty[];
-extern s32 data_ov128_020ff744[];
+extern s32 gPairSceneArchiveSlots[];
 
 typedef void (PairScene::*PairSceneVoidNoArgFn)();
 extern PairSceneVoidNoArgFn gPairResultStepAdvanceFuncs[];

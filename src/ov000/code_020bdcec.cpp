@@ -95,7 +95,7 @@ static inline SubScreenPanelIndexFn func_ov000_020c9fd4_inline() {
 }
 
 void *data_ov000_020ca05c[2] = {data_ov052_0215c344, data_ov052_0215c31c};
-u32 data_ov000_020cc0d8[2];
+u32 gBoxYOffsets[2];
 void *data_ov000_020ca104[2] = {data_ov054_0216f3d4, data_ov054_0216f3fc};
 extern "C" const s32 data_ov000_020c2e38[12] = {0x1, 0x3, 0x8, 0xa, 0xd, 0x10, 0x0, 0x0, 0x2, 0x4, 0x8, 0x10};
 extern "C" const u16 data_ov000_020c2d68[4] = {0x80e0, 0x80e1, 0x8100, 0x8101};
@@ -132,7 +132,7 @@ static inline SubScreenPanelIndexFn func_ov000_020ca044_inline() {
 
 s32 data_ov000_020cc0f0[2];
 extern "C" const u32 data_ov000_020c2d94[5] = {0x755, 0x757, 0x756, 0x758, 0x759};
-u32 data_ov000_020cc0e8[2];
+u32 gBoxStateTimers[2];
 extern "C" const u16 data_ov000_020c2d70[6] = {0x1f, 0x1f, 0x1f, 0x1f, 0x1f, 0x0};
 extern "C" const s32 data_ov000_020c2dd4[6] = {0x2, 0x9, 0xc, 0xd, 0x10, 0x10};
 
@@ -212,7 +212,7 @@ static inline SubScreenPanelIndexFn func_ov000_020c9fcc_inline() {
 }
 
 extern "C" const s32 data_ov000_020c2e08[12] = {0x3, 0xa, 0xe, 0xf, 0x10, 0x10, 0x8, 0xe, 0xf, 0x10, 0x10, 0x10};
-u32 data_ov000_020cc0e0[2];
+u32 gBoxStates[2];
 
 static inline SubScreenPanelIndexFn func_ov000_020c9ffc_inline() {
     return &SubScreenPanel::EnterNextBoxState;
@@ -326,14 +326,14 @@ void SubScreenPanel::LoadSubScreenGraphics(s32 b) {
             reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | 0x1e00;
         }
     }
-    data_ov000_020cc0e0[b] = 0;
+    gBoxStates[b] = 0;
     m = AdvanceRandomAndSetCaller();
     m = ((m & 0x7fff) * 90) >> 15;
-    data_ov000_020cc0e8[b] = m;
+    gBoxStateTimers[b] = m;
     func_ov000_020a8de8_inline(gBoxScales[b], 0x1000, 0x1000);
     data_ov000_020cc0d0[b] = 0;
     mHintTimer[b] = 0;
-    data_ov000_020cc0d8[b] = 0;
+    gBoxYOffsets[b] = 0;
     mFallRate[b] = 0;
     k = 0;
     for (i = 0; i < 3; i++) {
@@ -407,7 +407,7 @@ void SubScreenPanel::RefreshSlotPanel(s32 b) {
             }
             mButtonState[b] = SUB_SCREEN_PANEL_BUTTON_STATE_MOVE_BUTTON_AFTER_TIMER;
             mButtonOffset[1].mUnk_08H[b] = 180;
-            if (data_ov000_020cc0e0[b] != 0) {
+            if (gBoxStates[b] != 0) {
                 mIsContentShown[b] = 0;
             }
             return;
@@ -454,7 +454,7 @@ void SubScreenPanel::RefreshSlotPanel(s32 b) {
         StartSoundId(SE_SYS_WARNING, 0);
         return;
     }
-    if ((s32) data_ov000_020cc0e0[b] > 3) {
+    if ((s32) gBoxStates[b] > 3) {
         return;
     }
     v4 = GetSlotStoredPower(b);
@@ -471,8 +471,8 @@ void SubScreenPanel::RefreshSlotPanel(s32 b) {
         mCreateX[b] = l.x;
         mCreateY[b] = -0x20000 - gViewTop[b];
         v5 = gCurrentSlot;
-        data_ov000_020cc0e0[b] = 4;
-        data_ov000_020cc0e8[b] = 5;
+        gBoxStates[b] = 4;
+        gBoxStateTimers[b] = 5;
         if (b == v5) {
             StartSoundId(SE_SYS_STOCK_ITEM_USE, 0);
         }
@@ -576,14 +576,13 @@ void SubScreenPanel::AdvanceCurrentSlotFadeOutAfterTimer(s32 slot) {
     RequestFadeOutAndEnableSubScreen(10, 0);
 }
 
-void func_ov000_020bffdc(s32 a, u32 b) {
+void SetSlotPowerAndStartBoxState(s32 a, u32 b) {
     SetSlotStoredPower(a, b);
-    data_ov000_020cc0e8[a] = 15;
-    data_ov000_020cc0e0[a] = 8;
-    func_ov000_020a8de8_inline(gBoxScales[a], 0x1333 - data_ov000_020cc0e8[a] * 0x133,
-                               0x1333 - data_ov000_020cc0e8[a] * 0x133);
+    gBoxStateTimers[a] = 15;
+    gBoxStates[a] = 8;
+    func_ov000_020a8de8_inline(gBoxScales[a], 0x1333 - gBoxStateTimers[a] * 0x133, 0x1333 - gBoxStateTimers[a] * 0x133);
     data_ov000_020cc0d0[a] = 0;
-    data_ov000_020cc0d8[a] = 0;
+    gBoxYOffsets[a] = 0;
     if (a == gCurrentSlot) {
         StartSoundId(SE_SYS_STOCK_ITEM, 0);
     }
@@ -704,14 +703,14 @@ void SubScreenPanel::AdvanceBoxState(s32 b) {
                                            func_ov000_020ca054_inline(), func_ov000_020ca064_inline(),
                                            func_ov000_020ca06c_inline(), func_ov000_020ca0b4_inline()};
 
-    (this->*v1[data_ov000_020cc0e0[b]])(b);
+    (this->*v1[gBoxStates[b]])(b);
     if (GetSlotStoredPower(b) == 0) {
         return;
     }
-    if (data_ov000_020cc0e8[b] == 0) {
-        (this->*v2[data_ov000_020cc0e0[b]])(b);
+    if (gBoxStateTimers[b] == 0) {
+        (this->*v2[gBoxStates[b]])(b);
     } else {
-        data_ov000_020cc0e8[b]--;
+        gBoxStateTimers[b]--;
     }
     if (mHintTimer[b] != 0) {
         mHintTimer[b]--;
@@ -726,7 +725,7 @@ void SubScreenPanel::RefreshBoxScaleFromTable(s32 b) {
         gBoxScales[b].mY = (s32) data_ov000_020cc164[0].mY;
         return;
     }
-    p = &data_ov000_020cc164[data_ov000_020cc0e0[b]];
+    p = &data_ov000_020cc164[gBoxStates[b]];
     gBoxScales[b].mX = p->mX;
     gBoxScales[b].mY = (s32) p->mY;
 }
@@ -734,7 +733,7 @@ void SubScreenPanel::RefreshBoxScaleFromTable(s32 b) {
 void SubScreenPanel::ShrinkBoxScaleFromNormal(s32 b) {
     s32 v1;
 
-    v1 = 0xccc + data_ov000_020cc0e8[b] * 164;
+    v1 = 0xccc + gBoxStateTimers[b] * 164;
     gBoxScales[b].mX = v1;
     gBoxScales[b].mY = v1;
 }
@@ -742,7 +741,7 @@ void SubScreenPanel::ShrinkBoxScaleFromNormal(s32 b) {
 void SubScreenPanel::GrowBoxScaleToNormal(s32 b) {
     s32 v1;
 
-    v1 = 0x1000 - data_ov000_020cc0e8[b] * 164;
+    v1 = 0x1000 - gBoxStateTimers[b] * 164;
     gBoxScales[b].mX = v1;
     gBoxScales[b].mY = v1;
 }
@@ -762,13 +761,13 @@ void SubScreenPanel::AdvanceBoxFall(s32 b) {
     if (mFallRate[b] > -16) {
         mFallRate[b]--;
     }
-    data_ov000_020cc0d8[b] -= 16;
+    gBoxYOffsets[b] -= 16;
 }
 
 void SubScreenPanel::GrowBoxScaleFromZero(s32 b) {
     s32 v1;
 
-    v1 = 0x1333 - data_ov000_020cc0e8[b] * 0x133;
+    v1 = 0x1333 - gBoxStateTimers[b] * 0x133;
     gBoxScales[b].mX = v1;
     gBoxScales[b].mY = v1;
 }
@@ -776,14 +775,14 @@ void SubScreenPanel::GrowBoxScaleFromZero(s32 b) {
 void SubScreenPanel::ShrinkBoxScaleToNormal(s32 b) {
     s32 v1;
 
-    v1 = data_ov000_020cc0e8[b] * 163 + 0x1000;
+    v1 = gBoxStateTimers[b] * 163 + 0x1000;
     gBoxScales[b].mX = v1;
     gBoxScales[b].mY = v1;
 }
 
 void SubScreenPanel::EnterNextBoxState(s32 b) {
-    data_ov000_020cc0e8[b] = 2;
-    data_ov000_020cc0e0[b] += 1;
+    gBoxStateTimers[b] = 2;
+    gBoxStates[b] += 1;
 }
 
 void SubScreenPanel::StartHintAndEnterNextBoxState(s32 b) {
@@ -794,27 +793,27 @@ void SubScreenPanel::StartHintAndEnterNextBoxState(s32 b) {
 }
 
 void SubScreenPanel::ResetBoxState(s32 b) {
-    data_ov000_020cc0e0[b] = 0;
-    data_ov000_020cc0e8[b] = ((AdvanceRandomAndSetCaller() & 0x7fff) * 41 >> 15) + 90;
+    gBoxStates[b] = 0;
+    gBoxStateTimers[b] = ((AdvanceRandomAndSetCaller() & 0x7fff) * 41 >> 15) + 90;
     data_ov000_020cc0d0[b] = 0;
-    data_ov000_020cc0d8[b] = 0;
+    gBoxYOffsets[b] = 0;
     mFallRate[b] = 0;
 }
 
 void SubScreenPanel::EnterBoxGrowToNormalState(s32 b) {
-    data_ov000_020cc0e8[b] = 5;
-    data_ov000_020cc0e0[b] = 5;
+    gBoxStateTimers[b] = 5;
+    gBoxStates[b] = 5;
 }
 
 void SubScreenPanel::EnterBoxResetScaleState(s32 b) {
-    data_ov000_020cc0e8[b] = 0;
-    data_ov000_020cc0e0[b] = 6;
+    gBoxStateTimers[b] = 0;
+    gBoxStates[b] = 6;
 }
 
 void SubScreenPanel::EnterBoxFallState(s32 b) {
-    data_ov000_020cc0e8[b] = 21;
+    gBoxStateTimers[b] = 21;
     mFallRate[b] = -1;
-    data_ov000_020cc0e0[b] = 7;
+    gBoxStates[b] = 7;
 }
 
 void SubScreenPanel::CreateObjectAndResetBox(s32 b) {
@@ -835,8 +834,8 @@ void SubScreenPanel::CreateObjectAndResetBox(s32 b) {
 }
 
 void SubScreenPanel::EnterBoxShrinkToNormalState(s32 b) {
-    data_ov000_020cc0e8[b] = 5;
-    data_ov000_020cc0e0[b] = 9;
+    gBoxStateTimers[b] = 5;
+    gBoxStates[b] = 9;
 }
 
 void SubScreenPanel::RefreshDigitsAndCollectibleScales(s32 b) {
@@ -1116,7 +1115,7 @@ void SubScreenPanel::DrawBoxAndContent(s32 b) {
     v2 = -v4;
     if (IsBoxActive(b) == 1) {
         if (mHintTimer[b] != 0) {
-            if ((s32) data_ov000_020cc0e0[b] <= 3) {
+            if ((s32) gBoxStates[b] <= 3) {
                 if (!func_020bd6b4_inline1()) {
                     AddSubOamEntriesAtEntryPos(16, data_ov054_0216f3b4, 0, 0, 0, 0, 0, 0, 0, v1, v2);
                 } else {
@@ -1136,10 +1135,10 @@ void SubScreenPanel::DrawBoxAndContent(s32 b) {
     } else {
         v3 = GetSlotStoredPower(b) + 6;
     }
-    if (mIsContentShown[b] != 0 && (s32) data_ov000_020cc0d8[b] > -192) {
+    if (mIsContentShown[b] != 0 && (s32) gBoxYOffsets[b] > -192) {
         AddSubOamEntriesAtEntryPos(data_ov000_020ca180[v3], data_ov000_020ca150[v3], 0, w, 0,
                                    (s32) ((u8 *) gBoxScales + k), data_ov000_020cc0d0[b], 0, 0, v1,
-                                   v2 + data_ov000_020cc0d8[b]);
+                                   v2 + gBoxYOffsets[b]);
     }
     e = func_020bd6b4_inline1();
     AddSubOamEntriesAtEntryPos(data_ov000_020ca01c[e != 0], data_ov000_020c9fe4[e != 0], 0, 0, 0, 0, 0, 0, 0, v1, v2);

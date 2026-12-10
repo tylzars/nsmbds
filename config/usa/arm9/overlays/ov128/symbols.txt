@@ -1093,7 +1093,7 @@ _ZN9BallScene16AdvanceFastStepsEi kind:function(arm,size=0x4c) addr:0x020f2ec0
 _ZN9BallScene20AdvanceToRandomStateEi kind:function(arm,size=0x68) addr:0x020f2f0c
 _ZN9BallScene15AdvanceDriftersEv kind:function(arm,size=0xdc) addr:0x020f2f74
 _ZN9BallScene13ResetDriftersEv kind:function(arm,size=0x15c) addr:0x020f3050
-_Z19func_ov128_020f31acv kind:function(arm,size=0x2c) addr:0x020f31ac
+_Z15CreateBallScenev kind:function(arm,size=0x2c) addr:0x020f31ac
 _ZN17RisingTargetSceneD1Ev kind:function(arm,size=0xd4) addr:0x020f31d8 weak
 _ZN17RisingTargetSceneD0Ev kind:function(arm,size=0xdc) addr:0x020f32ac weak
 _ZN12RisingTargetD1Ev kind:function(arm,size=0x54) addr:0x020f3388
@@ -1304,7 +1304,7 @@ gFixedAngleSpeeds kind:data(any) addr:0x020fb824
 gSideStartVelocitiesY kind:data(any) addr:0x020fb834
 gSideVelocityChanges kind:data(word[4]) addr:0x020fb844
 gEndRowLengths kind:data(any) addr:0x020fb854 local
-data_ov128_020fb864 kind:data(any) addr:0x020fb864 local
+gPairDealtCountsAfterFirstRow kind:data(any) addr:0x020fb864 local
 gPairDealtCountsAfterSecondRow kind:data(any) addr:0x020fb874 local
 gSlideRowLengths kind:data(any) addr:0x020fb884 local
 gPairDealtCountsAfterFourthRow kind:data(any) addr:0x020fb894 local
@@ -1752,7 +1752,7 @@ gPatternPieceCounts kind:data(any) addr:0x020ff594
 @2929 kind:data(any) addr:0x020ff72c local
 @2923 kind:data(any) addr:0x020ff734 local
 @3001 kind:data(any) addr:0x020ff73c local
-data_ov128_020ff744 kind:data(any) addr:0x020ff744
+gPairSceneArchiveSlots kind:data(any) addr:0x020ff744
 gCardImageShownFrames kind:data(any) addr:0x020ff750
 gCardSlotTables kind:data(any) addr:0x020ff75c
 gPairSceneRecord kind:data(any) addr:0x020ff76c
@@ -1762,8 +1762,8 @@ gCardSlotsSixteen kind:data(any) addr:0x020ff7d0
 gCardSlotsTwenty kind:data(any) addr:0x020ff810
 gCardImageIndices kind:data(any) addr:0x020ff860
 _ZTV9PairScene kind:data(word[40]) addr:0x020ff8d0
-data_ov128_020ff970 kind:data(any) addr:0x020ff970
-data_ov128_020ff974 kind:data(any) addr:0x020ff974
+gPairMatchFound kind:data(any) addr:0x020ff970
+gWinAmount kind:data(any) addr:0x020ff974
 gActivePieceCountFixed kind:data(any) addr:0x020ff978
 gPiecesToStartRemaining kind:data(any) addr:0x020ff97c
 gPiecesRemaining kind:data(any) addr:0x020ff980
@@ -1951,10 +1951,10 @@ data_ov128_021006fc kind:data(any) addr:0x021006fc
 @2526 kind:data(any) addr:0x021007f8 local
 @2524 kind:data(any) addr:0x02100800 local
 @2534 kind:data(any) addr:0x02100808 local
-data_ov128_02100810 kind:data(any) addr:0x02100810
+gBallSceneArchiveSlots kind:data(any) addr:0x02100810
 @2522 kind:data(any) addr:0x02100818 local
 @2520 kind:data(any) addr:0x02100820 local
-data_ov128_02100828 kind:data(any) addr:0x02100828
+gBallSceneRecord kind:data(any) addr:0x02100828
 _ZTV9BallScene kind:data(word[40]) addr:0x0210083c
 @2919 kind:data(any) addr:0x021008dc local
 @2949 kind:data(any) addr:0x021008e4 local

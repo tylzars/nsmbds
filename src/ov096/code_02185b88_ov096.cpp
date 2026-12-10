@@ -171,7 +171,7 @@ void Kuruma4::func_ov096_02186690() {
         s32 v5 = mPos.z;
         Vector v3(v1->mPos.mX, v1->mPos.mY - 0x8000, v5);
         Vector v4(v1->mPrevPos.mX, v1->mPrevPos.mY - 0x8000, v5);
-        func_ov000_0209c590(v3, &v4, 1, 1);
+        AddCrossingRippleAndEmitters(v3, &v4, 1, 1);
         v1++;
     } while (v1 < v2);
 }

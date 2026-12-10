@@ -38,13 +38,13 @@ static inline void func_ov128_020efb20_inline(void *p, u16 v, u32 n) {
     MIi_CpuClear16(v, p, n);
 }
 
-Process *func_ov128_020f31ac(void) {
+Process *CreateBallScene(void) {
     return new BallScene();
 }
 
-s32 data_ov128_02100810[2] = {31, 47};
+s32 gBallSceneArchiveSlots[2] = {31, 47};
 
-KindTableRecord data_ov128_02100828 = {{func_ov128_020f31ac, 347, 347}, 1, 9, data_ov128_02100810};
+KindTableRecord gBallSceneRecord = {{CreateBallScene, 347, 347}, 1, 9, gBallSceneArchiveSlots};
 
 Unk020ee5b0Fn gDrifterStateAdvanceFuncs[3] = {&BallScene::AdvanceToRandomState, &BallScene::AdvanceFastSteps,
                                               &BallScene::AdvanceSlowAndVerticalSteps};

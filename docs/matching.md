@@ -740,7 +740,7 @@
   (WorldMap::func_v0, WorldMapScene::DrawEntries).
 - Two tables four bytes apart, both indexed with the stride of one class -> two members of one array of that class; use
   its setter, `gBoxScales[a].func_ov000_020a8de8_inline(x, y)`, the whole expression written as both arguments
-  (func_ov000_020bffdc, LoadSubScreenGraphics, SetSlotPositionAndCopyFlag).
+  (SetSlotPowerAndStartBoxState, LoadSubScreenGraphics, SetSlotPositionAndCopyFlag).
 - Two byte tables one byte apart, indexed with `x * 2` -> an array of a two-byte struct indexed with `x`; the plain
   element type differs in registers from the `x * 2` form (AdvanceWave).
 - An index that needs `i + 1` in one place and `i` in another, or `[1].field` beside `.field` -> the array starts at

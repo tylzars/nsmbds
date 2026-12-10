@@ -900,7 +900,7 @@ s32 Goomba::DrawObject() {
     if (func_ov010_020e0764_inline(&mCurrentFunc, func_ov010_02126344_inline()) != 0 && mDefeated == 0) {
         extraDrawFlags = 0x20;
     } else {
-        extraDrawFlags = func_ov000_02098798(0);
+        extraDrawFlags = ComputeStateDrawFlags(0);
     }
     s32 imageSetOffset;
     PlaneVector drawScale(0x1000, 0x1000);

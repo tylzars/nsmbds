@@ -2356,7 +2356,7 @@ BOOL IsSolidAtWrappedPosition(s32 posX, s32 posY) {
     return GetTileBitsAtWrappedPos(posX, posY, 0x08990000);
 }
 
-BOOL func_ov000_020a7684(u32 posX, s32 posY) {
+BOOL IsSolidOrInsideAnyBounds(u32 posX, s32 posY) {
     if (GetTileBitsAtWrappedPos(posX, posY, 0x08990000)) {
         return TRUE;
     }

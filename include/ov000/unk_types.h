@@ -161,7 +161,7 @@ extern u8 *gBg2CharSourceBlock;
 
 extern u32 *data_ov000_020cad28;
 
-extern u16 *data_ov000_020cad30;
+extern u16 *gBg2ScreenEntryTable;
 
 extern u16 *gPaletteCycleTable;
 
@@ -193,7 +193,7 @@ extern u32 *gMenuOptionGraphicsData;
 extern u8 gDeathStartedForScroll[2];
 extern u8 gScrollEdgeKind[2];
 extern u8 gPathScrollNextPointIndex[2];
-extern u16 data_ov000_020cad50[2];
+extern u16 gBg3LineScrollKinds[2];
 extern s32 gLeftScrollBounds[2];
 extern s32 data_ov000_020cad74[2];
 extern s32 gViewTop[2];

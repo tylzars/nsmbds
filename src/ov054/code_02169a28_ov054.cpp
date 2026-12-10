@@ -666,7 +666,7 @@ BOOL Block::FinishBump() {
     mPrevPos.x = mPos.x;
     mPrevPos.y = mPos.y;
     mPrevPos.z = mPos.z;
-    mUnk_5e6 = func_ov000_02098798(0);
+    mUnk_5e6 = ComputeStateDrawFlags(0);
     StartObjectForm(0);
     mIsUpsideDown = 0;
     return SetCurrentFunc(&gBlockFallUntilGroundedFuncEntry);
@@ -972,7 +972,7 @@ s32 Block::TryInitOnCreate() {
         gCreationFlagMask.mUnk_00 &= ~((u64) 1 << (gCreationFlagHandles.mUnk_00b[1] - 1));
     }
     if (mIsTileKind == 0) {
-        mUnk_5e6 = func_ov000_02098798(0);
+        mUnk_5e6 = ComputeStateDrawFlags(0);
         SetupObjectForm();
         mBounds.AddToList();
         return TryEnterStartState();

@@ -63,13 +63,13 @@ void AddOamEntriesWithScaleAndAngle(s32 listIndex, void *entries, s32 anchorColu
     s32 v8;
     s32 m[4];
     if (listIndex == 0) {
-        v4 = gOamBufferFirstScreen + data_0208b610;
-        v2 = &data_0208b610;
-        v3 = &data_0208b5fc;
+        v4 = gOamBufferFirstScreen + gFirstScreenOamEntryCount;
+        v2 = &gFirstScreenOamEntryCount;
+        v3 = &gFirstScreenMatrixRecordCount;
     } else {
-        v4 = gOamBufferSecondScreen + data_0208b600;
-        v2 = &data_0208b600;
-        v3 = &data_0208b60c;
+        v4 = gOamBufferSecondScreen + gSecondScreenOamEntryCount;
+        v2 = &gSecondScreenOamEntryCount;
+        v3 = &gSecondScreenMatrixRecordCount;
     }
     s32 v15 = ((u16) (s16) angle >> 4) * 2;
     s32 v18 = 0;

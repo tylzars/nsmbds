@@ -90,26 +90,26 @@ void TileMapView::StopOrResetDmaChannels() {
     u16 a;
 
     a = gCurrentSlot;
-    if (data_ov000_020cac94 == 0) {
-        if (data_ov000_020cad00[a] != 0) {
+    if (gLineScrollBufferIndex == 0) {
+        if (gBg1LineScrollKinds[a] != 0) {
             if (MI_IsDmaBusy(2) == 1) {
                 MI_StopDma(2);
             }
         }
-        if (data_ov000_020cad50[a] != 0) {
+        if (gBg3LineScrollKinds[a] != 0) {
             if (MI_IsDmaBusy(1) == 1) {
                 MI_StopDma(1);
             }
         }
     } else {
-        if (data_ov000_020cad00[a] != 0) {
+        if (gBg1LineScrollKinds[a] != 0) {
             MI_StopDma(2);
-            func_01ff8420(2, data_ov000_020cac94 == 1 ? data_ov000_020cad18 : data_ov000_020cad34,
+            func_01ff8420(2, gLineScrollBufferIndex == 1 ? data_ov000_020cad18 : data_ov000_020cad34,
                           (void *) &reg_G2_BG1OFS, 2);
         }
-        if (data_ov000_020cad50[a] != 0) {
+        if (gBg3LineScrollKinds[a] != 0) {
             MI_StopDma(1);
-            func_01ff8420(1, data_ov000_020cac94 == 1 ? data_ov000_020cad20 : data_ov000_020cad1c,
+            func_01ff8420(1, gLineScrollBufferIndex == 1 ? data_ov000_020cad20 : data_ov000_020cad1c,
                           (void *) 0x04000038, 4);
         }
     }

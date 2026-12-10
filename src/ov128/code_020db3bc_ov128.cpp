@@ -79,7 +79,7 @@ Process *func_ov128_020dcaf4(void) {
     return new UnkStruct_020db3bc();
 }
 
-s32 data_ov128_020ff974 = 5;
+s32 gWinAmount = 5;
 s32 gKindCount;
 u16 gPieceImageIndices[46] = {0,  0, 0, 0, 0, 0,  1,  2, 4, 3, 0,  1,  2, 6, 5, 0,  1,  2, 8, 7, 0,  1,  2,
                               10, 9, 0, 1, 2, 12, 11, 0, 1, 2, 14, 13, 0, 1, 2, 16, 15, 0, 1, 2, 18, 17, 0};
@@ -114,7 +114,7 @@ void *gPieceImages[19] = {gImageEntryLists.mUnk_00,
                           gImageEntryLists.mUnk_40,
                           gImageEntryLists.mUnk_44,
                           gImageEntryLists.mUnk_48};
-s32 data_ov128_020ff970 = 1;
+s32 gPairMatchFound = 1;
 
 s32 UnkStruct_020db3bc::TryInitOnCreate() {
     void *v1;
@@ -149,7 +149,7 @@ s32 UnkStruct_020db3bc::TryInitOnCreate() {
 
 void UnkStruct_020db3bc::ResetForStartCode(s32 a) {
     InitPiecesUntilPairExists(mPieces);
-    data_ov128_020ff970 = 0;
+    gPairMatchFound = 0;
     mDealSequenceCount = 0;
     mDealer.mUnk_2ea = 1;
     mDealer.StartShuffleThenDeal(4, 4, &mDealSequenceCount);
@@ -175,7 +175,7 @@ BOOL UnkStruct_020db3bc::TryAllowSceneFinish(s32 a) {
                     StartRemoveFromFront(gPiecesRemaining);
                     mTimer = -1;
                 } else {
-                    StartAddGridToAmount(data_ov128_020ff974);
+                    StartAddGridToAmount(gWinAmount);
                 }
                 mDealSequenceCount = 0;
                 mState++;
@@ -252,8 +252,8 @@ s32 UnkStruct_020db3bc::AdvanceOnExecute() {
 
         case 3:
             if (IsEveryPieceReady() == 0) {
-                if (data_ov128_020ff970 == 1) {
-                    data_ov128_020ff970 = 0;
+                if (gPairMatchFound == 1) {
+                    gPairMatchFound = 0;
                 }
                 v1 = gActivePieceCountFixed >> 12;
                 if (gPiecesToStartRemaining != 0 && v1 > 10 && v1 <= 18 && mDealer.IsReady() != 0) {
@@ -277,9 +277,9 @@ s32 UnkStruct_020db3bc::AdvanceOnExecute() {
                         }
                     }
                 }
-            } else if (data_ov128_020ff970 == 0) {
+            } else if (gPairMatchFound == 0) {
                 if (DoesAnyPiecePairMatch() != 0) {
-                    data_ov128_020ff970 = 1;
+                    gPairMatchFound = 1;
                 } else {
                     if (gPiecesRemaining != 0) {
                         if (mDealer.mMode == 1) {
@@ -316,11 +316,11 @@ s32 UnkStruct_020db3bc::AdvanceOnExecute() {
                         v3 = gLiveObject;
                         v6 = (v3 != 0) ? (v3->mTargetAmount) : (0);
                         v7 = (v3 != 0) ? (v3->mTallyCount) : (0);
-                        SetTableFirstTwoIfLive(data_ov128_020ff974 + v6, v7);
+                        SetTableFirstTwoIfLive(gWinAmount + v6, v7);
                         mIsEntryEnabled = 0;
                         mState++;
                     }
-                    data_ov128_020ff970 = 0;
+                    gPairMatchFound = 0;
                 }
             }
             break;
@@ -462,7 +462,7 @@ BOOL Piece::IsTouchedWhenReady() {
     u8 v1;
     s32 v3;
     s32 v4;
-    if (data_ov128_020ff970 == 0) {
+    if (gPairMatchFound == 0) {
         return 0;
     }
     if (IsAnyPieceBusy() == 0) {
@@ -593,15 +593,15 @@ void InitPiecesUntilPairExists(Piece *a) {
     if (v1 < 5) {
         gPiecesPerKind = 6;
         gKindCount = 6;
-        data_ov128_020ff974 = 5;
+        gWinAmount = 5;
     } else if (v1 < 10) {
         gPiecesPerKind = 8;
         gKindCount = 7;
-        data_ov128_020ff974 = 8;
+        gWinAmount = 8;
     } else {
         gPiecesPerKind = 10;
         gKindCount = 8;
-        data_ov128_020ff974 = 10;
+        gWinAmount = 10;
     }
     gPiecesToStartRemaining = gKindCount * gPiecesPerKind;
     gPiecesRemaining = gPiecesToStartRemaining;

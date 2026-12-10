@@ -48,11 +48,11 @@ public:
 };
 
 extern BrightnessFade *gLastSetObjectFade;
-extern s32 data_0208b600;
-extern s32 data_0208b60c;
+extern s32 gSecondScreenOamEntryCount;
+extern s32 gSecondScreenMatrixRecordCount;
 extern OamRecord *gOamBufferFirstScreen;
 extern OamRecord *gOamBufferSecondScreen;
-extern s32 data_0208b610;
-extern s32 data_0208b5fc;
+extern s32 gFirstScreenOamEntryCount;
+extern s32 gFirstScreenMatrixRecordCount;
 extern u32 gRequestedObjectArgument;
 extern Process *data_0208b61c;

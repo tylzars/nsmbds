@@ -105,7 +105,7 @@ public:
     virtual ~Vector();
 };
 
-s32 func_ov000_0209c590(Vector &pos, Vector *prevPos, s32 rippleAmplitudeIndex, BOOL startSpraySound);
+s32 AddCrossingRippleAndEmitters(Vector &pos, Vector *prevPos, s32 rippleAmplitudeIndex, BOOL startSpraySound);
 BOOL TryFindTileTopBelow(Vector &pos, Vector *out);
 void CreateCoinTileEmitter(Vector &pos, u32 tileValue);
 void SetEndKpjrPos(Vector &position);
@@ -117,7 +117,7 @@ void SetTranslateScaleRotZAndAttr(Vector &pos, Vector *b, u16 c);
 void SetTranslateScaleRotZTwoSidedAttr(Vector &pos, Vector *b, u16 c);
 void UpdateSlotPositionsAndZoom(Vector &pos, u32 b, u8 c);
 void CreateEmittersAtThis(Vector &pos);
-Process *func_ov054_02162f00(Vector &pos, u8 b);
+Process *TryCreateWYouganWithSound(Vector &pos, u8 b);
 void AddMissile(Vector &pos, Vector *b, s32 c);
 void StartBurstAtPos(Vector &pos);
 void RotateXZ(Vector &a, s32 b);

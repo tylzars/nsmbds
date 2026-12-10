@@ -499,8 +499,8 @@ void TileMapView::ResetSlot(Vector *b, s32 c, BOOL d) {
     for (g = 0; g < 16; g++) {
         mScrollZones[g].mCurrentOffset = 0;
     }
-    data_ov000_020cad00[c] = 0;
-    data_ov000_020cac94 = 0;
+    gBg1LineScrollKinds[c] = 0;
+    gLineScrollBufferIndex = 0;
     SetByte(data_ov000_020cad84.mUnk_04, 0);
     mPathScroll[c].mHorizontalSpeed = 0;
     mPathScroll[c].mVerticalSpeed = 0;
@@ -662,7 +662,7 @@ void TileMapView::ResetSlot(Vector *b, s32 c, BOOL d) {
     mUnk_53c[c] = 0;
     if (c == gCurrentSlot) {
         ResetSlotScreen(c);
-        if (data_ov000_020cac94 != 0) {
+        if (gLineScrollBufferIndex != 0) {
             RefreshLineScrollBuffers(c);
             RefreshLineScrollBuffers(c);
         }
@@ -760,7 +760,7 @@ s32 TileMapViewProcess::TryInitOnCreate() {
     LoadTileFlagTable();
     if (gFileAndHandlerTableIndex != 0xffff) {
         if (data_ov000_020c9dd4[gFileAndHandlerTableIndex] != 0x7a5) {
-            ReadFileToBufferWithLimit(data_ov000_020c9dd4[gFileAndHandlerTableIndex], data_ov000_020cad30 + 0x400,
+            ReadFileToBufferWithLimit(data_ov000_020c9dd4[gFileAndHandlerTableIndex], gBg2ScreenEntryTable + 0x400,
                                       0x1800);
         }
     }
@@ -800,14 +800,14 @@ s32 TileMapViewProcess::Release() {
     u16 i;
 
     data_ov000_020cac6c = 0;
-    if (data_ov000_020cac94 != 0) {
+    if (gLineScrollBufferIndex != 0) {
         if (MI_IsDmaBusy(1) == 1) {
             MI_StopDma(1);
         }
         if (MI_IsDmaBusy(2) == 1) {
             MI_StopDma(2);
         }
-        data_ov000_020cac94 = 0;
+        gLineScrollBufferIndex = 0;
     }
     data_02085bc0 = 0;
     if (data_ov000_020cad34 != NULL) {
@@ -1114,7 +1114,7 @@ void TileMapView::AdvanceBg2ScreenFillAndLineScroll(s32 slot) {
     }
     AdvanceFilledTop(y);
     AdvanceFilledBottom(y);
-    if (data_ov000_020cac94 != 0) {
+    if (gLineScrollBufferIndex != 0) {
         RefreshLineScrollBuffers(slot);
     }
 }

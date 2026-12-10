@@ -176,8 +176,8 @@ BOOL WYougan::AdvanceStartTimerThenStartDrop() {
     return 1;
 }
 
-const ColliderParams data_ov054_0216c278 = {0, 0,    0x6000, 0x6000, 9,
-                                            0, 0x93, 0,      0x8000, (ColliderContactFn) func_ov054_021634f4};
+const ColliderParams gWYouganColliderParams = {0, 0,    0x6000, 0x6000, 9,
+                                               0, 0x93, 0,      0x8000, (ColliderContactFn) ResolveWYouganContact};
 
 void WYougan::SetupSlotAtOffset(s32 slotIndex) {
     SlotPlayer *v1 = GetObjectBySlot(mViewSlot);
@@ -222,7 +222,7 @@ void WYougan::SetupSlotAtOffset(s32 slotIndex) {
     mContactMask &= (u16) (~(1 << slotIndex));
     mPresentMask |= (u16) (1 << slotIndex);
     mHiddenMask &= (u16) (~(1 << slotIndex));
-    mSlotColliders[slotIndex].SetupCollider(this, &data_ov054_0216c278, 0);
+    mSlotColliders[slotIndex].SetupCollider(this, &gWYouganColliderParams, 0);
     mSlotColliders[slotIndex].AddToColliderList();
     s32 v6 = mSlotPositions[slotIndex].mX - mPos.x;
     s32 v7 = mSlotPositions[slotIndex].mY - mPos.y;
@@ -345,7 +345,7 @@ BOOL WYougan::AdvanceDropFromViewTop() {
     return 1;
 }
 
-BOOL func_ov054_021634f4(Collider *a, Collider *b) {
+BOOL ResolveWYouganContact(Collider *a, Collider *b) {
     WYougan *v2 = (WYougan *) a->mOwner;
     SlotPlayer *v1 = (SlotPlayer *) b->mOwner;
     s32 y;
@@ -475,7 +475,7 @@ s32 WYougan::Release() {
     return 1;
 }
 
-Process *func_ov054_02162f00(Vector &pos, u8 b) {
+Process *TryCreateWYouganWithSound(Vector &pos, u8 b) {
     BoundsRect v1;
     v1.mOffsetX = 0;
     v1.mOffsetY = 0;

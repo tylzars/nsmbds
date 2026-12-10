@@ -48,7 +48,7 @@ u32 GetTileBitsAlongDirection(s32 startX, s32 b, s32 length, s32 directionIndex)
 u32 GetTileBitsAlongSpan(u32 startX, s32 posY, s32 spanLength, u32 mask);
 u32 GetSolidBitsAtPosition(s32 posX, s32 posY);
 u32 GetTileBitsAtWrappedPos(u32 posX, s32 posY, u32 mask);
-BOOL func_ov000_020a7684(u32 posX, s32 posY);
+BOOL IsSolidOrInsideAnyBounds(u32 posX, s32 posY);
 BOOL IsSolidAtWrappedPosition(s32 posX, s32 posY);
 void NopAfterFogInit();
 u32 GetSlopeClassForAngle(s16 a);

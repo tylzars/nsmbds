@@ -262,7 +262,7 @@ s32 RedCoin::DrawObject() {
             return TRUE;
         }
         u8 cycleFrame = gCycleFrameIndex;
-        u8 v3 = func_ov000_02098798(0);
+        u8 v3 = ComputeStateDrawFlags(0);
         AddMainOamEntriesScrolled(data_ov011_0212f180[cycleFrame + 15], mPos.x, mPos.y + 0x8000, v3, 1, 3, 0, 0, 0, 0);
     }
     return TRUE;

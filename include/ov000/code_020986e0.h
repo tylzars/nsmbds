@@ -189,7 +189,7 @@ public:
 
     BOOL IsObjectInRect(ReactiveObject *a, u32 b);
     s32 ResolveBlueShellSlideContact(Collider *a, ReactiveObject *b);
-    u8 func_ov000_02098798(u32 a);
+    u8 ComputeStateDrawFlags(u32 a);
     void func_ov000_020988ac(u32 a);
     void func_ov000_020988d0(u32 a);
     void WriteFlagAndFlagTimer(u8 a, s32 b, BOOL c, u8 d, BOOL e);

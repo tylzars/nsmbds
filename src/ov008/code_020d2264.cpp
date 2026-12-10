@@ -195,7 +195,7 @@ s32 gCurveYValues[36] = {0,     0x10f, 0x236,  0x36f,  0x4b7,  0x607,  0x760,  0
                          0xe65, 0xebb, 0xf87,  0x1078, 0x1144, 0x119a, 0x117b, 0x1131, 0x10cb, 0x105e, 0x1000, -1};
 
 u32 gBuildingEmitterKinds[4] = {0x14, 0x14, 12, 12};
-BOOL func_ov008_020daa18(s32 a, WorldMapNodeExit *b) {
+BOOL IsExitDestinationEligible(s32 a, WorldMapNodeExit *b) {
     if (GetEntryBits(a, b->mDestinationNodeIndex, 8) == 0) {
         return TRUE;
     }
@@ -208,7 +208,7 @@ BOOL func_ov008_020daa18(s32 a, WorldMapNodeExit *b) {
     return TRUE;
 }
 
-BOOL func_ov008_020da9a4(s32 a, WorldMapNodeExit *b) {
+BOOL IsExitEligibleForRandomChoice(s32 a, WorldMapNodeExit *b) {
     if ((b->mExitBits & 0x10) != 0) {
         return FALSE;
     }
@@ -217,7 +217,7 @@ BOOL func_ov008_020da9a4(s32 a, WorldMapNodeExit *b) {
             return FALSE;
         }
     }
-    return func_ov008_020daa18(a, b);
+    return IsExitDestinationEligible(a, b);
 }
 
 BOOL IsEntryEligibleForRandomChoice(s32 a, s32 b, s32 entryIndex) {
@@ -257,7 +257,7 @@ BOOL IsEntryEligibleForRandomChoice(s32 a, s32 b, s32 entryIndex) {
         if (records->mDestinationNodeIndex == 0xff) {
             break;
         }
-        if (func_ov008_020da9a4(b, records) != 0) {
+        if (IsExitEligibleForRandomChoice(b, records) != 0) {
             v4++;
         }
     }

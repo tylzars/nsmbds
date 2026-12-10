@@ -64,20 +64,20 @@ void AddOamEntryWithMatrix(s32 listIndex, void *entries, s32 anchorColumn, s32 a
     s32 v10;
     s32 i;
     if (listIndex == 0) {
-        v2 = &data_0208b610;
+        v2 = &gFirstScreenOamEntryCount;
         i = *v2;
         if (i >= 128) {
             return;
         }
-        v3 = &data_0208b5fc;
+        v3 = &gFirstScreenMatrixRecordCount;
         v4 = gOamBufferFirstScreen + i;
     } else {
-        v2 = &data_0208b600;
+        v2 = &gSecondScreenOamEntryCount;
         i = *v2;
         if (i >= 128) {
             return;
         }
-        v3 = &data_0208b60c;
+        v3 = &gSecondScreenMatrixRecordCount;
         v4 = gOamBufferSecondScreen + i;
     }
     v5 = o->mX;
@@ -150,20 +150,20 @@ OamRecord *AddOamEntryWithScaleAndAngle(s32 listIndex, void *entries, s32 anchor
     s32 m[4];
     s32 i;
     if (listIndex == 0) {
-        v2 = &data_0208b610;
+        v2 = &gFirstScreenOamEntryCount;
         i = *v2;
         if (i >= 128) {
             return 0;
         }
-        v3 = &data_0208b5fc;
+        v3 = &gFirstScreenMatrixRecordCount;
         v4 = gOamBufferFirstScreen + i;
     } else {
-        v2 = &data_0208b600;
+        v2 = &gSecondScreenOamEntryCount;
         i = *v2;
         if (i >= 128) {
             return 0;
         }
-        v3 = &data_0208b60c;
+        v3 = &gSecondScreenMatrixRecordCount;
         v4 = gOamBufferSecondScreen + i;
     }
     v5 = o->mX;

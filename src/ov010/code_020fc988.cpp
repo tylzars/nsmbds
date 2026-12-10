@@ -2450,7 +2450,7 @@ BOOL SlotPlayer::AdvancePowerRevert() {
     mScale.z = scaleValue;
     if (IsAnimationAtEnd() != 0 && mPowerScale == mPowerScaleTarget) {
         FinishPowerChange();
-        func_ov000_020bffdc(mOwnerSlot, 5);
+        SetSlotPowerAndStartBoxState(mOwnerSlot, 5);
         RefreshFromPowerTable();
         RefreshColliderFromPowerTable();
         RefreshCollidersByAnimation(2);
@@ -10624,11 +10624,11 @@ void SlotPlayer::StartPaddleCarryAnimationOnce() {
 BOOL SlotPlayer::IsBlockedAboveAlongSpan() {
     s32 testHeight = mPos.y + mTopBoundsThird + 0x68000;
     for (s32 horizontalOffset = mTopBoundsFirst; horizontalOffset < mTopBoundsSecond; horizontalOffset += 0x10000) {
-        if (func_ov000_020a7684(mPos.x + horizontalOffset, testHeight) != 0) {
+        if (IsSolidOrInsideAnyBounds(mPos.x + horizontalOffset, testHeight) != 0) {
             return TRUE;
         }
     }
-    return func_ov000_020a7684(mPos.x + mTopBoundsSecond, testHeight);
+    return IsSolidOrInsideAnyBounds(mPos.x + mTopBoundsSecond, testHeight);
 }
 
 void SlotPlayer::CreateSurfaceEmitters() {

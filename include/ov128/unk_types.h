@@ -786,9 +786,9 @@ extern s32 gRerollsRemaining;
 
 extern s32 gChainCount;
 
-extern s32 data_ov128_020ff970;
+extern s32 gPairMatchFound;
 
-extern s32 data_ov128_020ff974;
+extern s32 gWinAmount;
 
 extern s32 gPiecesToStartRemaining;
 

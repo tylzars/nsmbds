@@ -25,8 +25,8 @@ u16 gCardSlotsTwenty[40] = {0xc0, 0xa8, 0xa0, 0xa8, 0x80, 0xa8, 0x60, 0xa8, 0x40
                             0x80, 0x78, 0x60, 0x78, 0x40, 0x78, 0xc0, 0x48, 0xa0, 0x48, 0x80, 0x48, 0x60, 0x48,
                             0x40, 0x48, 0xc0, 0x18, 0xa0, 0x18, 0x80, 0x18, 0x60, 0x18, 0x40, 0x18};
 const s32 gEndRowLengths[4] = {0x4, 0x4, 0x4, 0x5};
-const s32 data_ov128_020fb864[4] = {0x4, 0x4, 0x4, 0x5};
-KindTableRecord gPairSceneRecord = {{CreatePairScene, 340, 340}, 2, 6, data_ov128_020ff744};
+const s32 gPairDealtCountsAfterFirstRow[4] = {0x4, 0x4, 0x4, 0x5};
+KindTableRecord gPairSceneRecord = {{CreatePairScene, 340, 340}, 2, 6, gPairSceneArchiveSlots};
 u16 gCardImageIndices[56] = {0,  0,  0, 0, 0,  0,  1,  2, 4, 3,  0,  1,  2, 6, 5,  0,  1,  2, 8,
                              7,  0,  1, 2, 10, 9,  0,  1, 2, 12, 11, 0,  1, 2, 14, 13, 0,  1, 2,
                              16, 15, 0, 1, 2,  18, 17, 0, 1, 2,  20, 19, 0, 1, 2,  22, 21, 0};
@@ -34,7 +34,7 @@ u16 gCardSlotsEight[16] = {0xe0, 0x88, 0xa0, 0x88, 0x60, 0x88, 0x20, 0x88,
                            0xe0, 0x40, 0xa0, 0x40, 0x60, 0x40, 0x20, 0x40};
 u16 gCardSlotsTwelve[24] = {0xd1, 0xa0, 0x9b, 0xa0, 0x65, 0xa0, 0x2f, 0xa0, 0xd1, 0x68, 0x9b, 0x68,
                             0x65, 0x68, 0x2f, 0x68, 0xd1, 0x30, 0x9b, 0x30, 0x65, 0x30, 0x2f, 0x30};
-s32 data_ov128_020ff744[3] = {13, 18, 47};
+s32 gPairSceneArchiveSlots[3] = {13, 18, 47};
 
 Process *CreatePairScene(void) {
     return new PairScene();
@@ -406,7 +406,7 @@ void PairScene::AdvanceDealFirstRow() {
     }
     mCards[mPairCount * 2 - 1 - mDealtCount].mIsPresent = 1;
     mDealtCount++;
-    if (mDealtCount >= data_ov128_020fb864[mTier]) {
+    if (mDealtCount >= gPairDealtCountsAfterFirstRow[mTier]) {
         mStep = PAIR_DEAL_STEP_SECOND_ROW;
     }
 }

@@ -32,7 +32,7 @@ extern Unk020ee5b0Fn gDrifterFastStepAdvanceFuncs[];
 extern const u8 gDrifterFastNextStep[];
 extern const s32 gDrifterNextState[];
 extern const u8 gDrifterSlowNextStep[];
-extern KindTableRecord data_ov128_02100828;
+extern KindTableRecord gBallSceneRecord;
 
 typedef struct Drifter {
     /* 00 */ s32 mPosX;

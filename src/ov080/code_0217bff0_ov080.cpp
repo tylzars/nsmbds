@@ -469,7 +469,7 @@ BOOL Gamaguchi::AdvanceNormalState() {
 s32 Gamaguchi::DrawObject() {
     if (mCurrentFuncEntry == &data_ov080_0217db28) {
         u8 cycleFrameIndex = gCycleFrameIndex;
-        u8 v2 = func_ov000_02098798(0);
+        u8 v2 = ComputeStateDrawFlags(0);
         AddMainOamEntriesScrolled(data_ov011_0212f180[cycleFrameIndex + 15], mPos.x, mPos.y + 0x8000, v2, 0, 3, 0, 0, 0,
                                   0);
     } else {

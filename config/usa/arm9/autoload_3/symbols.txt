@@ -409,12 +409,12 @@ gSceneHooks kind:bss(size=0x4) addr:0x0208b5e4
 gTickSeededRandomState kind:bss addr:0x0208b5e8
 @220 kind:bss(size=0xc) addr:0x0208b5ec local
 data_0208b5f8 kind:bss(size=0x1) addr:0x0208b5f8
-data_0208b5fc kind:bss addr:0x0208b5fc
-data_0208b600 kind:bss addr:0x0208b600
+gFirstScreenMatrixRecordCount kind:bss addr:0x0208b5fc
+gSecondScreenOamEntryCount kind:bss addr:0x0208b600
 gOamBufferSecondScreen kind:bss addr:0x0208b604
 gOamBufferFirstScreen kind:bss addr:0x0208b608
-data_0208b60c kind:bss addr:0x0208b60c
-data_0208b610 kind:bss(size=0x4) addr:0x0208b610
+gSecondScreenMatrixRecordCount kind:bss addr:0x0208b60c
+gFirstScreenOamEntryCount kind:bss(size=0x4) addr:0x0208b610
 gLastSetObjectFade kind:bss addr:0x0208b614
 gRequestedObjectArgument kind:bss addr:0x0208b618
 data_0208b61c kind:bss addr:0x0208b61c

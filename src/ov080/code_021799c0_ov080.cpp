@@ -821,7 +821,7 @@ BOOL Gasagoso::AdvanceDefeatedFlightState() {
     mRotation.mAngleX += 0x300;
     AdvanceVelocityY();
     AdvancePosByVelocity();
-    func_ov000_0209c590(mPos, &mPrevPos, mRippleAmplitudeIndex, 1);
+    AddCrossingRippleAndEmitters(mPos, &mPrevPos, mRippleAmplitudeIndex, 1);
     mModel.mFrameIndexCounter.AdvanceFrame();
     if (mCurveLengthDownProgress == 2) {
         mCurve.mTargetLength = mCurveLength;

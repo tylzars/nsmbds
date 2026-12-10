@@ -2305,7 +2305,7 @@ void ReactiveObject::AdvancePositionByAngle() {
 void ReactiveObject::RefreshFallSlowdownAndAddRipple(s32 normalAcceleration) {
     RefreshFallSlowdownOrEnd(&mPos, normalAcceleration);
     if (mFlags & REACTIVE_OBJECT_FLAG_ADD_RIPPLE) {
-        func_ov000_0209c590(mPos, &mPrevPos, mRippleAmplitudeIndex, TRUE);
+        AddCrossingRippleAndEmitters(mPos, &mPrevPos, mRippleAmplitudeIndex, TRUE);
     }
 }
 
@@ -2355,7 +2355,7 @@ BOOL ReactiveObject::RefreshFallSlowdown(Vector *position, s32 normalAcceleratio
     return FALSE;
 }
 
-s32 func_ov000_0209c590(Vector &pos, Vector *prevPos, s32 rippleAmplitudeIndex, BOOL startSpraySound) {
+s32 AddCrossingRippleAndEmitters(Vector &pos, Vector *prevPos, s32 rippleAmplitudeIndex, BOOL startSpraySound) {
     s32 e = data_ov000_020cadac[gCurrentSlot];
     s32 surfaceHeight = gSurfaceHeights[gCurrentSlot];
     s32 prevY = prevPos->y;
@@ -4365,7 +4365,7 @@ Vector ReactiveObject::NormalizeUnlessZero(Vector &vector) {
     return vector;
 }
 
-u8 ReactiveObject::func_ov000_02098798(u32 a) {
+u8 ReactiveObject::ComputeStateDrawFlags(u32 a) {
     u16 i;
     u32 f;
     if (a != 0) {

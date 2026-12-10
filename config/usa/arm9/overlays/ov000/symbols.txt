@@ -1,7 +1,7 @@
 _ZN14ReactiveObjectD1Ev kind:function(arm,size=0x50) addr:0x020986e0 weak
 _ZN14ReactiveObjectD0Ev kind:function(arm,size=0x58) addr:0x02098730 weak
 _Z19func_ov000_02098788j kind:function(arm,size=0x10) addr:0x02098788
-_ZN14ReactiveObject19func_ov000_02098798Ej kind:function(arm,size=0x7c) addr:0x02098798
+_ZN14ReactiveObject21ComputeStateDrawFlagsEj kind:function(arm,size=0x7c) addr:0x02098798
 _ZN14ReactiveObject19NormalizeUnlessZeroER6Vector kind:function(arm,size=0x98) addr:0x02098814
 _ZN14ReactiveObject19func_ov000_020988acEj kind:function(arm,size=0x24) addr:0x020988ac
 _ZN14ReactiveObject19func_ov000_020988d0Ej kind:function(arm,size=0x20) addr:0x020988d0
@@ -69,7 +69,7 @@ _Z18CreateObjectByKindjjP6Vector kind:function(arm,size=0x110) addr:0x0209c178
 _Z33DecrementEntryTimersAndClearFlagsv kind:function(arm,size=0x70) addr:0x0209c288
 _Z34ResetPrevViewAndCreateEntryObjectsi kind:function(arm,size=0x58) addr:0x0209c2f8
 _Z21InitFogAndClearTablesv kind:function(arm,size=0x240) addr:0x0209c350
-_Z19func_ov000_0209c590R6VectorPS_ii kind:function(arm,size=0x144) addr:0x0209c590
+_Z28AddCrossingRippleAndEmittersR6VectorPS_ii kind:function(arm,size=0x144) addr:0x0209c590
 _ZN14ReactiveObject19RefreshFallSlowdownEP6Vectori kind:function(arm,size=0xcc) addr:0x0209c6d4
 _ZN14ReactiveObject24RefreshFallSlowdownOrEndEP6Vectori kind:function(arm,size=0x80) addr:0x0209c7a0
 _ZN14ReactiveObject31RefreshFallSlowdownAndAddRippleEi kind:function(arm,size=0x3c) addr:0x0209c820
@@ -297,7 +297,7 @@ _ZN11Unk020a70a016ProbeTilesInRectEjhah kind:function(arm,size=0x4c0) addr:0x020
 _Z20GetTileBitsAlongSpanjiij kind:function(arm,size=0x6c) addr:0x020a7560
 _Z22GetSolidBitsAtPositionii kind:function(arm,size=0x80) addr:0x020a75cc
 _Z23GetTileBitsAtWrappedPosjij kind:function(arm,size=0x38) addr:0x020a764c
-_Z19func_ov000_020a7684ji kind:function(arm,size=0x50) addr:0x020a7684
+_Z24IsSolidOrInsideAnyBoundsji kind:function(arm,size=0x50) addr:0x020a7684
 _Z24IsSolidAtWrappedPositionii kind:function(arm,size=0x14) addr:0x020a76d4
 _Z15NopAfterFogInitv kind:function(arm,size=0x4) addr:0x020a76e8
 _ZN11TileContact17ProbeDoorEntranceEP6Vector kind:function(arm,size=0x12c) addr:0x020a76ec
@@ -677,7 +677,7 @@ _ZN14SubScreenPanel24DrawBoxProgressAndButtonEi kind:function(arm,size=0x28) add
 _ZN14SubScreenPanel30DrawBoxProgressAndScrollSubBgsEi kind:function(arm,size=0x5c) addr:0x020bfe00
 _ZN14SubScreenPanel28DrawPanelOrBoxAndProgressBarEi kind:function(arm,size=0x40) addr:0x020bfe5c
 _ZN14SubScreenPanel17DrawByButtonStateEi kind:function(arm,size=0x140) addr:0x020bfe9c
-_Z19func_ov000_020bffdcij kind:function(arm,size=0xac) addr:0x020bffdc
+_Z28SetSlotPowerAndStartBoxStateij kind:function(arm,size=0xac) addr:0x020bffdc
 _ZN14SubScreenPanel35AdvanceCurrentSlotFadeOutAfterTimerEi kind:function(arm,size=0x68) addr:0x020c0088
 _ZN14SubScreenPanel24AdvanceFadeOutAfterTimerEi kind:function(arm,size=0x50) addr:0x020c00f0
 _ZN14SubScreenPanel17ShrinkButtonScaleEi kind:function(arm,size=0x54) addr:0x020c0140
@@ -1348,7 +1348,7 @@ gTileMapViewVisible kind:bss(size=0x1) addr:0x020cac84
 data_ov000_020cac88 kind:bss(size=0x1) addr:0x020cac88
 data_ov000_020cac8c kind:bss(size=0x1) addr:0x020cac8c
 gTileMapViewEnabled kind:bss(size=0x1) addr:0x020cac90
-data_ov000_020cac94 kind:bss(size=0x1) addr:0x020cac94
+gLineScrollBufferIndex kind:bss(size=0x1) addr:0x020cac94
 data_ov000_020cac98 kind:bss(size=0x1) addr:0x020cac98
 data_ov000_020cac9c kind:bss(size=0x1) addr:0x020cac9c
 gDeathStartedForScroll kind:bss(size=0x2) addr:0x020caca0
@@ -1375,7 +1375,7 @@ data_ov000_020cacf0 kind:bss addr:0x020cacf0
 data_ov000_020cacf4 kind:bss addr:0x020cacf4
 data_ov000_020cacf8 kind:bss addr:0x020cacf8
 gHorizontalScrollOffset kind:bss addr:0x020cacfc
-data_ov000_020cad00 kind:bss addr:0x020cad00
+gBg1LineScrollKinds kind:bss addr:0x020cad00
 gSecondPaletteTable kind:bss addr:0x020cad04
 data_ov000_020cad08 kind:bss addr:0x020cad08
 gDisplayLayerMask kind:bss addr:0x020cad0c
@@ -1387,7 +1387,7 @@ data_ov000_020cad20 kind:bss addr:0x020cad20
 data_ov000_020cad24 kind:bss addr:0x020cad24
 data_ov000_020cad28 kind:bss addr:0x020cad28
 data_ov000_020cad2c kind:bss addr:0x020cad2c
-data_ov000_020cad30 kind:bss addr:0x020cad30
+gBg2ScreenEntryTable kind:bss addr:0x020cad30
 data_ov000_020cad34 kind:bss addr:0x020cad34
 gTileImageFileBuffer kind:bss addr:0x020cad38
 gPaletteCycleTable kind:bss addr:0x020cad3c
@@ -1395,7 +1395,7 @@ gTileMapView kind:bss addr:0x020cad40
 gQuadGridCellValues kind:bss addr:0x020cad44
 data_ov000_020cad48 kind:bss addr:0x020cad48
 gFirstPaletteTable kind:bss addr:0x020cad4c
-data_ov000_020cad50 kind:bss addr:0x020cad50
+gBg3LineScrollKinds kind:bss addr:0x020cad50
 data_ov000_020cad54 kind:bss addr:0x020cad54
 data_ov000_020cad58 kind:bss addr:0x020cad58
 data_ov000_020cad5c kind:bss addr:0x020cad5c
@@ -1475,9 +1475,9 @@ _ZGVv1$4280 kind:bss addr:0x020cc0c8 local
 _ZGVv1$4105 kind:bss addr:0x020cc0cc local
 data_ov000_020cc0d0 kind:bss addr:0x020cc0d0
 data_ov000_020cc0d4 kind:bss addr:0x020cc0d4
-data_ov000_020cc0d8 kind:bss addr:0x020cc0d8
-data_ov000_020cc0e0 kind:bss addr:0x020cc0e0
-data_ov000_020cc0e8 kind:bss addr:0x020cc0e8
+gBoxYOffsets kind:bss addr:0x020cc0d8
+gBoxStates kind:bss addr:0x020cc0e0
+gBoxStateTimers kind:bss addr:0x020cc0e8
 data_ov000_020cc0f0 kind:bss addr:0x020cc0f0
 @3985 kind:bss addr:0x020cc0f8 local
 @3988 kind:bss addr:0x020cc104 local

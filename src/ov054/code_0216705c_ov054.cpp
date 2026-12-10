@@ -94,7 +94,7 @@ BOOL FallingBlock::AdvanceJitterThenFall() {
                 if (RefreshFallSlowdown(&mPos, -0x300) == 0) {
                     mTargetVelocity.y = -0x2000;
                 }
-                func_ov000_0209c590(mPos, &mPrevPos, mRippleAmplitudeIndex, 1);
+                AddCrossingRippleAndEmitters(mPos, &mPrevPos, mRippleAmplitudeIndex, 1);
             }
         }
     }

@@ -28,4 +28,4 @@ u8 GetGoalCount(void);
 extern "C" {
 void CreatePickedProcessByCoinsAndSound(s32 slotIndex);
 }
-void func_ov000_020bffdc(s32 a, u32 b);
+void SetSlotPowerAndStartBoxState(s32 a, u32 b);

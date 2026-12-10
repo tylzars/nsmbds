@@ -361,7 +361,7 @@ void ContentObject::StorePowerIfStoredAllows(s32 slotIndex, u8 power, u32 stored
         }
     }
     if (canStore) {
-        func_ov000_020bffdc(slotIndex, power);
+        SetSlotPowerAndStartBoxState(slotIndex, power);
         return;
     }
     if (slotIndex == gCurrentSlot) {
@@ -523,7 +523,7 @@ u8 ContentObject::ComputeDrawFlags() {
     if (GetBg1ScreenIndex(0) == 5) {
         return 0;
     }
-    return this->func_ov000_02098798(0);
+    return this->ComputeStateDrawFlags(0);
 }
 
 void ContentObject::ResetMotionAndSetHandlerFuncByKind() {
@@ -1535,7 +1535,7 @@ BOOL ContentObject::AdvanceFlyUntilPlayerContact() {
                     AddScoreAboveSlotPlayer(4, currentSlot);
                     StartSoundId(SE_SYS_STOCK_ITEM, 0);
                 } else {
-                    func_ov000_020bffdc(currentSlot, 5);
+                    SetSlotPowerAndStartBoxState(currentSlot, 5);
                 }
             } else {
                 StorePowerIfStoredAllows(currentSlot, gPowerByTableIndex[mPowerTableIndex],

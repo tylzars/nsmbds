@@ -282,7 +282,7 @@ BOOL Projectile::AdvanceSlotKind(s32 a) {
         contact->SetupFromPointers(&mPos, &mVelocity, &mKind, &data_ov010_0212189c, &data_ov010_021218a8,
                                    &data_ov010_021218b4, placement, 0);
         UpdateTileDrawBits(&mPos);
-        if (func_ov000_0209c590(mPos, &mPrevPos, 1, 1) == 2) {
+        if (AddCrossingRippleAndEmitters(mPos, &mPrevPos, 1, 1) == 2) {
             StartSoundId(SE_OBJ_FIREBALL_DISAPP, &mPos);
             CreateEmittersAndRemove();
             return 1;
@@ -342,7 +342,7 @@ BOOL Projectile::AdvanceSlotKind(s32 a) {
 }
 
 void Projectile::SetupSlotKind() {
-    if (func_ov000_020a7684(mPos.x, mPos.y) != 0) {
+    if (IsSolidOrInsideAnyBounds(mPos.x, mPos.y) != 0) {
         StartSoundId(SE_OBJ_FIREBALL_DISAPP, &mPos);
         CreateEmittersAndRemove();
         return;
@@ -489,7 +489,7 @@ BOOL Projectile::AdvanceDiagonal(s32 a) {
             return 1;
         }
         VEC_Add(func_ov010_020e2a3c_inline3(&mPos), &mVelocity, func_ov010_020e2a3c_inline3(&mPos));
-        if (func_ov000_0209c590(mPos, &mPrevPos, 1, 1) == 2) {
+        if (AddCrossingRippleAndEmitters(mPos, &mPrevPos, 1, 1) == 2) {
             StartSoundId(SE_OBJ_FIREBALL_DISAPP, &mPos);
             CreateEmittersAndRemove();
             return 1;
@@ -558,7 +558,7 @@ BOOL Projectile::AdvanceKindThree(s32 a) {
         gProjectilePlacements[mPoolIndex].SetLine(0);
         contact->SetupFromPointers(&mPos, &mVelocity, &mKind, &data_ov010_0212189c, &data_ov010_021218a8,
                                    &data_ov010_021218b4, &gProjectilePlacements[mPoolIndex], 0);
-        if (func_ov000_0209c590(mPos, &mPrevPos, 1, 1) == 2) {
+        if (AddCrossingRippleAndEmitters(mPos, &mPrevPos, 1, 1) == 2) {
             StartSoundId(SE_OBJ_FIREBALL_DISAPP, &mPos);
             CreateEmittersAndRemove();
             return 1;
