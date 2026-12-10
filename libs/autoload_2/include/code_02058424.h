@@ -2,7 +2,7 @@
 
 #include "types.h"
 
-typedef struct Unk0205a094B Unk0205a094B;
+typedef struct NNSG3dResMat NNSG3dResMat;
 
 #ifdef __cplusplus
 extern "C" {
@@ -39,7 +39,7 @@ typedef struct Unk02058424 {
     /* 9a */ u8 mUnk_9a[22];
     /* b0 */ Unk02058424R *mUnk_b0;
     /* b4 */ u8 mUnk_b4[36];
-    /* d8 */ Unk0205a094B *mUnk_d8;
+    /* d8 */ NNSG3dResMat *mUnk_d8;
 } Unk02058424;
 
 void NNSi_G3dFuncSbc_PRJMAP(Unk02058424 *state);

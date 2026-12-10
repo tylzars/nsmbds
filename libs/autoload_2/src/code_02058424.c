@@ -17,6 +17,7 @@
 #include "code_02057a8c.h"
 #include "code_0205a340.h"
 #include "code_0205a050.h"
+#include "code_02057b94.h"
 #include "autoload_3/data_020912b0.h"
 #include "autoload_3/data_02092bb0.h"
 #include "code_0205803c.h"
@@ -213,13 +214,13 @@ void NNS_G3dDraw1Mat1Shp(NNSG3dResMdl *resMdl, s32 matId, s32 shpId, s32 sendMat
     Unk02059950T t;
     u32 s0[3];
     u32 s1[3];
-    Unk0205a094B *p;
-    Unk0205a094D *dd;
+    NNSG3dResMat *p;
+    NNSG3dResDictEntryHeader *dd;
     Unk0205a094E *e;
-    Unk0205a094M *k;
+    NNSG3dResMatData *k;
     u32 *q;
     u8 *r;
-    Unk0205a094D *dd2;
+    NNSG3dResDictEntryHeader *dd2;
     Unk0205a094E *e2;
     s32 *rr;
 
@@ -235,48 +236,48 @@ void NNS_G3dDraw1Mat1Shp(NNSG3dResMdl *resMdl, s32 matId, s32 shpId, s32 sendMat
         NNS_G3dGeBufferOP_N(27, s0, 3);
     }
     if (sendMat != 0) {
-        p = PTR_AT(Unk0205a094B, resMdl, resMdl->mOfsMat);
-        dd = PTR_AT(Unk0205a094D, &p->mUnk_04, p->mUnk_04.mOfsEntry);
-        e = PTR_AT(Unk0205a094E, dd, dd->mUnk_00 * matId);
-        k = PTR_AT(Unk0205a094M, p, e->mUnk_04);
-        if ((k->mUnk_0c & 0x1f0000) == 0) {
+        p = PTR_AT(NNSG3dResMat, resMdl, resMdl->mOfsMat);
+        dd = PTR_AT(NNSG3dResDictEntryHeader, &p->mDict, p->mDict.mOfsEntry);
+        e = PTR_AT(Unk0205a094E, dd, dd->mSizeUnit * matId);
+        k = PTR_AT(NNSG3dResMatData, p, e->mUnk_04);
+        if ((k->mPolyAttr & 0x1f0000) == 0) {
             return;
         }
         w[0] = 0x293130;
-        w[1] = k->mUnk_04;
-        w[2] = k->mUnk_08;
-        v = k->mUnk_0c;
+        w[1] = k->mDiffAmb;
+        w[2] = k->mSpecEmi;
+        v = k->mPolyAttr;
         w[3] = v;
-        if (k->mUnk_1e & 0x20) {
+        if (k->mFlag & 0x20) {
             w[3] = v & ~0x1f0000;
         }
         w[4] = 0x2b2a;
-        w[5] = k->mUnk_14;
-        w[6] = k->mUnk_1c;
+        w[5] = k->mTexImageParam;
+        w[6] = k->mTexPlttBase;
         NNS_G3dGeBufferOP_N(w[0], &w[1], 6);
-        if (k->mUnk_1e & 1) {
+        if (k->mFlag & 1) {
             fn = NNS_G3dSendTexSRT_FuncArray[resMdl->mInfo.mTexMtxMode];
             t.mUnk_00 = 8;
-            t.mUnk_2c = k->mUnk_20;
-            t.mUnk_2e = k->mUnk_22;
-            t.mUnk_30 = k->mUnk_24;
-            t.mUnk_34 = k->mUnk_28;
-            q = &k->mUnk_2c;
-            if (!(k->mUnk_1e & 2)) {
+            t.mUnk_2c = k->mOrigWidth;
+            t.mUnk_2e = k->mOrigHeight;
+            t.mUnk_30 = k->mMagW;
+            t.mUnk_34 = k->mMagH;
+            q = k->mTexMtxData;
+            if (!(k->mFlag & 2)) {
                 t.mUnk_18 = q[0];
                 t.mUnk_1c = q[1];
                 q += 2;
             } else {
                 t.mUnk_00 |= 1;
             }
-            if (!(k->mUnk_1e & 4)) {
+            if (!(k->mFlag & 4)) {
                 t.mUnk_20 = ((s16 *) q)[0];
                 t.mUnk_22 = ((s16 *) q)[1];
                 q = (u32 *) ((s16 *) q + 2);
             } else {
                 t.mUnk_00 |= 2;
             }
-            if (!(k->mUnk_1e & 8)) {
+            if (!(k->mFlag & 8)) {
                 t.mUnk_24 = q[0];
                 t.mUnk_28 = q[1];
             } else {
@@ -286,8 +287,8 @@ void NNS_G3dDraw1Mat1Shp(NNSG3dResMdl *resMdl, s32 matId, s32 shpId, s32 sendMat
         }
     }
     r = (u8 *) resMdl + resMdl->mOfsShp;
-    dd2 = (Unk0205a094D *) (r + *(u16 *) (r + 6));
-    e2 = PTR_AT(Unk0205a094E, dd2, dd2->mUnk_00 * shpId);
+    dd2 = (NNSG3dResDictEntryHeader *) (r + *(u16 *) (r + 6));
+    e2 = PTR_AT(Unk0205a094E, dd2, dd2->mSizeUnit * shpId);
     rr = (s32 *) (r + e2->mUnk_04);
     NNS_G3dGeSendDL(PTR_AT(u32, rr, rr[2]), rr[3]);
     y = resMdl->mInfo.mInvPosScale;
@@ -690,14 +691,14 @@ void NNSi_G3dFuncSbc_ENVMAP(Unk02058424 *state) {
             f = 0;
         }
         if (f == 0) {
-            Unk0205a094B *p = state->mUnk_d8;
-            Unk0205a094D *d = PTR_AT(Unk0205a094D, &p->mUnk_04, p->mUnk_04.mOfsEntry);
-            Unk0205a094E *e = PTR_AT(Unk0205a094E, d, d->mUnk_00 * state->mUnk_00[1]);
-            Unk0205a094M *k = PTR_AT(Unk0205a094M, p, e->mUnk_04);
-            u32 g = k->mUnk_1e;
+            NNSG3dResMat *p = state->mUnk_d8;
+            NNSG3dResDictEntryHeader *d = PTR_AT(NNSG3dResDictEntryHeader, &p->mDict, p->mDict.mOfsEntry);
+            Unk0205a094E *e = PTR_AT(Unk0205a094E, d, d->mSizeUnit * state->mUnk_00[1]);
+            NNSG3dResMatData *k = PTR_AT(NNSG3dResMatData, p, e->mUnk_04);
+            u32 g = k->mFlag;
 
             if (g & 0x2000) {
-                u8 *q = (u8 *) &k->mUnk_2c;
+                u8 *q = (u8 *) k->mTexMtxData;
 
                 if (!(g & 2)) {
                     q += 8;
@@ -788,13 +789,13 @@ void NNSi_G3dFuncSbc_PRJMAP(Unk02058424 *state) {
             f = 0;
         }
         if (f == 0) {
-            Unk0205a094B *p = state->mUnk_d8;
-            Unk0205a094D *d = PTR_AT(Unk0205a094D, &p->mUnk_04, p->mUnk_04.mOfsEntry);
-            Unk0205a094E *e = PTR_AT(Unk0205a094E, d, d->mUnk_00 * state->mUnk_00[1]);
-            Unk0205a094M *k = PTR_AT(Unk0205a094M, p, e->mUnk_04);
-            u32 g = k->mUnk_1e;
+            NNSG3dResMat *p = state->mUnk_d8;
+            NNSG3dResDictEntryHeader *d = PTR_AT(NNSG3dResDictEntryHeader, &p->mDict, p->mDict.mOfsEntry);
+            Unk0205a094E *e = PTR_AT(Unk0205a094E, d, d->mSizeUnit * state->mUnk_00[1]);
+            NNSG3dResMatData *k = PTR_AT(NNSG3dResMatData, p, e->mUnk_04);
+            u32 g = k->mFlag;
             if (g & 0x2000) {
-                u8 *q = (u8 *) &k->mUnk_2c;
+                u8 *q = (u8 *) k->mTexMtxData;
                 if (!(g & 2)) {
                     q += 8;
                 }
